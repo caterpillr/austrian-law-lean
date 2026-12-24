@@ -5,7 +5,7 @@ import AustrianLawLean.IO.WirkungEroeffnung
 /-!
 # Prozesse und Verjährung im Insolvenzverfahren (§§ 6 bis 9 IO)
 
-Fassung: RIS, Gesetzesnummer 10001736 (Insolvenzordnung), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 6 (`NOR40236877`), § 7 (`NOR40236878`), § 8 (`NOR40236879`), § 8a (`NOR40073763`), § 9 (`NOR40236880`).
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 6 (`NOR40236877`), § 7 (`NOR40236878`), § 8 (`NOR40236879`), § 8a (`NOR40073763`), § 9 (`NOR40236880`).
 
 * **§ 6 Abs 1:** Prozesse um das Massevermögen können „gegen den Schuldner weder anhängig noch fortgesetzt werden“.
 * **§ 6 Abs 2:** Prozesse über Ab- und Aussonderung sind möglich, „jedoch nur gegen den Insolvenzverwalter“.
@@ -32,13 +32,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 6 15/105, § 7 18/139
 ## Befunde
 
 * **Die Eröffnung allein stoppt die Verjährung nicht** (`io_verjaehrung_faelle`): Wer klagen wollte und nicht mehr darf, muss vor dem Ende der Frist anmelden.
-* **Bestrittene Forderung** (`io_verjaehrung_faelle`): Es bleibt nur Zeit bis zum Ende der Klagefrist. Die Zeit des Verfahrens wird nicht angehängt.
+* **Bestrittene Forderung** (`io_verjaehrung_faelle`): Es bleibt nur Zeit, bis zum Ende der Klagefrist zu klagen. Die Zeit des Verfahrens wird nicht angehängt.
 * **Schweigen des Verwalters** (`io_schweigen_ist_ablehnung`): Der Tag nach der Frist gibt den Anspruch an den Schuldner zurück. Ohne gerichtliche Frist geschieht das nicht.
 
 ## Auslegung
 
 * **Neue Verjährungsfrist** (§ 9 Abs 1): Wie lang die neu beginnende Frist ist, sagt § 9 nicht; sie ist Eingabe (`jahre`). Eine festgestellte Forderung kann in dreißig Jahren verjähren (Judikatschuld, `ABGB.VerjaehrungHemmung.judikatEnde`); das ist hier nicht entschieden.
-* **Bestritten und trotzdem unterbrochen?** Abs 1 knüpft nur an die Anmeldung an, Abs 2 spricht bei Bestreitung von Hemmung. Das Modell liest Abs 2 als besondere Regel, wie 9 ObA 178/97k.
+* **Bestritten und trotzdem unterbrochen?** Abs 1 knüpft nur an die Anmeldung an, Abs 2 spricht bei Bestreitung von Hemmung. Das Modell liest Abs 2 als besondere Regel. 9 ObA 178/97k sagt das nicht ausdrücklich, nur dass Abs 2 eine Ablaufhemmung ist; der Vorrang ist eine Folgerung daraus, dass Abs 2 sonst leer wäre.
 * **Verwalter nach der Ablehnung** (§ 8 Abs 3): Der Text nennt ihn nicht mehr unter denen, die aufnehmen können: `nichtGeregelt`. Einen Widerruf der Ablehnung hält RS0113290 (zur KO) für unzulässig.
 
 ## Zeitlicher Bereich
@@ -80,16 +80,19 @@ inductive Streit where
   | schuldnerprozess
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 3 (OGH RS0064115): Betrifft der Streit die Masse überhaupt nicht? Ja, wenn er gar nicht vermögensrechtlich ist, oder wenn er weder Aktiva noch Passiva der Masse bildet und auch nicht so eng mit solchen Ansprüchen verknüpft ist, dass sich das Urteil zwingend auf sie auswirkt. -/
+/-- § 6 Abs 3 (OGH RS0064115): Betrifft der Streit die Masse überhaupt nicht? Ja, wenn er gar nicht vermögensrechtlich ist, oder wenn er weder Aktiva noch Passiva der Masse bildet und auch nicht so eng mit solchen Ansprüchen verknüpft ist, dass sich das Urteil zwingend auf sie auswirkt.
+    * @key p6/abs3 -/
 def istSchuldnerprozess (vermoegensrechtlich bestandteilDerMasse engVerknuepft : Wertung) : Wertung :=
   vermoegensrechtlich.nicht.oder (bestandteilDerMasse.nicht.und engVerknuepft.nicht)
 
-/-- § 6 Abs 1 bis 3: Kann der Streit nach der Eröffnung vom Schuldner oder gegen ihn anhängig gemacht oder fortgesetzt werden? Den Aktivprozess nennt § 6 nicht; das vom Schuldner allein geführte Verfahren über einen Masseanspruch ist nichtig (RS0041970). -/
+/-- § 6 Abs 1 bis 3: Kann der Streit nach der Eröffnung vom Schuldner oder gegen ihn anhängig gemacht oder fortgesetzt werden? Den Aktivprozess nennt § 6 nicht; das vom Schuldner allein geführte Verfahren über einen Masseanspruch ist nichtig (RS0041970).
+    * @key p6/abs1-3 -/
 def mitSchuldner : Streit → Ausgang
   | .schuldnerprozess => .besteht
   | _ => .ausgeschlossen
 
-/-- § 6: Kann der Streit nach der Eröffnung gegen den Insolvenzverwalter anhängig gemacht werden? Die Anmeldeforderung ist anzumelden; eine Klage kommt erst nach der Bestreitung (§ 110, hier `nichtGeregelt`). Den Schuldnerprozess führt der Verwalter nicht (RS0064107). -/
+/-- § 6: Kann der Streit nach der Eröffnung gegen den Insolvenzverwalter anhängig gemacht werden? Die Anmeldeforderung ist anzumelden; eine Klage kommt erst nach der Bestreitung (§ 110, hier `nichtGeregelt`). Den Schuldnerprozess führt der Verwalter nicht (RS0064107).
+    * @key p6/abs2 -/
 def gegenVerwalter : Streit → Ausgang
   | .absonderung | .aussonderung => .besteht
   | .schuldnerprozess => .ausgeschlossen
@@ -104,10 +107,12 @@ theorem io_prozesssperre_faelle :
 
 /-! ## Unterbrechung und Aufnahme (§§ 7 und 8) -/
 
-/-- § 7 Abs 1 Satz 1: Wird der bei der Eröffnung anhängige Streit unterbrochen? Alle außer dem Schuldnerprozess, auch jener über Aus- und Absonderung (RS0037047). -/
+/-- § 7 Abs 1 Satz 1: Wird der bei der Eröffnung anhängige Streit unterbrochen? Alle außer dem Schuldnerprozess, auch jener über Aus- und Absonderung (RS0037047).
+    * @key p7/abs1/satz1 -/
 def unterbrochen (s : Streit) : Bool := s ≠ .schuldnerprozess
 
-/-- § 7 Abs 1 Satz 2: Wirkt die Unterbrechung auch für einen Streitgenossen des Schuldners? „nur dann, wenn sie mit dem Schuldner eine einheitliche Streitpartei bilden“ (§ 14 ZPO). -/
+/-- § 7 Abs 1 Satz 2: Wirkt die Unterbrechung auch für einen Streitgenossen des Schuldners? „nur dann, wenn sie mit dem Schuldner eine einheitliche Streitpartei bilden“ (§ 14 ZPO).
+    * @key p7/abs1/satz2 -/
 def unterbrochenFuerStreitgenossen (s : Streit) (einheitlicheStreitpartei : Wertung) : Wertung := (ofBool (unterbrochen s)).und einheitlicheStreitpartei
 
 /-- Wer das unterbrochene Verfahren aufnehmen will. -/
@@ -130,6 +135,8 @@ structure Stand where
   pruefungAbgeschlossen : Bool
   /-- Der Verwalter hat den Eintritt abgelehnt, auch durch Schweigen (§ 8 Abs 1 und 2). -/
   abgelehnt : Bool
+  /-- Die Anmeldeforderung wurde in der Prüfungstagsatzung vom Verwalter oder von einem Insolvenzgläubiger bestritten; `offen`: nicht bekannt. -/
+  bestritten : Wertung
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1: Die Streitigkeiten, in denen eine Ablehnung des Eintritts das Recht aus der Masse ausscheiden lässt. -/
@@ -137,19 +144,26 @@ def ablehnbar : Streit → Bool
   | .aktivprozess | .aussonderung => true
   | _ => false
 
-/-- § 8 Abs 2: Hat der Verwalter abgelehnt? Schweigt er, ab dem Tag nach dem Ende der Frist, die das Prozessgericht bestimmt hat; ohne bestimmte Frist nicht (`EO.Anfechtungsfolgen447.stand452`). -/
+/-- § 8 Abs 2: Hat der Verwalter abgelehnt? Schweigt er, ab dem Tag nach dem Ende der Frist, die das Prozessgericht bestimmt hat; ohne bestimmte Frist nicht (`EO.Anfechtungsfolgen447.stand452`).
+    * @key p8/abs2 -/
 def hatAbgelehnt (heute : ZPO.UebergangRegel.KalenderTag) (e : EO.Anfechtungsfolgen447.Erklaerung452) : Bool := EO.Anfechtungsfolgen447.stand452 heute e = .abgelehnt
 
-/-- § 8 Abs 1: Scheidet der Anspruch oder die Sache aus der Masse aus? Für die Anmeldeforderung und den Absonderungsanspruch sagt § 8 nichts; dort kann der Verwalter den Eintritt nicht verweigern (RS0113290). Geht es um einen beiderseits nicht erfüllten Vertrag, bedeutet die Ablehnung den Rücktritt (RS0064114); das bildet das Modell nicht ab. -/
+/-- § 8 Abs 1: Scheidet der Anspruch oder die Sache aus der Masse aus? Für die Anmeldeforderung und den Absonderungsanspruch sagt § 8 nichts; dort kann der Verwalter den Eintritt nicht verweigern (RS0113290). Geht es um einen beiderseits nicht erfüllten Vertrag, bedeutet die Ablehnung den Rücktritt (RS0064114); das bildet das Modell nicht ab.
+    * @key p8/abs1 -/
 def scheidetAus (s : Streit) (abgelehnt : Bool) : Ausgang := if ablehnbar s && abgelehnt then .besteht else .nichtGeregelt
 
-/-- §§ 7 Abs 2 und 3, 8 Abs 3: Kann die Person das Verfahren aufnehmen? Bei Anmeldeforderungen vor dem Abschluss der Prüfungstagsatzung niemand. Der Schuldner nur nach einer Ablehnung (RS0064061). Hat der Verwalter abgelehnt, nennt § 8 Abs 3 ihn nicht mehr (`nichtGeregelt`). -/
+/-- §§ 7 Abs 2 und 3, 8 Abs 3: Kann die Person das Verfahren aufnehmen? Bei Anmeldeforderungen vor dem Abschluss der Prüfungstagsatzung niemand; danach, wenn die Forderung bestritten ist. Ist sie nicht bestritten, sagt § 7 Abs 3 nichts (`nichtGeregelt`); nach RS0064071 wird das Verfahren bei Anerkennung durch den Verwalter nicht fortgesetzt. Der Schuldner nur nach einer Ablehnung (RS0064061). Hat der Verwalter abgelehnt, nennt § 8 Abs 3 ihn nicht mehr (`nichtGeregelt`).
+    * @key p7/abs2
+    * @key p7/abs3
+    * @key p8/abs3 -/
 def aufnahme (s : Streit) (t : Stand) (p : Person) : Ausgang :=
   if !unterbrochen s then .nichtGeregelt
   else if s = .anmeldeforderung && !t.pruefungAbgeschlossen then .ausgeschlossen
-  else match p with
-    | .streitgenosse | .gegner => .besteht
-    | .verwalter => if ablehnbar s && t.abgelehnt then .nichtGeregelt else .besteht
+  else
+    let mitBestreitung : Ausgang := if s = .anmeldeforderung then (match t.bestritten with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen) else .besteht
+    match p with
+    | .streitgenosse | .gegner => mitBestreitung
+    | .verwalter => if ablehnbar s && t.abgelehnt then .nichtGeregelt else mitBestreitung
     | .bestreitenderGlaeubiger => if s = .anmeldeforderung then .besteht else .nichtGeregelt
     | .schuldner => if ablehnbar s then (if t.abgelehnt then .besteht else .ausgeschlossen) else .nichtGeregelt
 
@@ -159,11 +173,12 @@ theorem io_unterbrechung_faelle :
     unterbrochenFuerStreitgenossen .anmeldeforderung .ja = .ja ∧ unterbrochenFuerStreitgenossen .anmeldeforderung .nein = .nein ∧ unterbrochenFuerStreitgenossen .aktivprozess .offen = .offen ∧ unterbrochenFuerStreitgenossen .schuldnerprozess .ja = .nein := by
   decide
 
-/-- Aufnahme: Anmeldeforderung vor und nach der Prüfungstagsatzung; Aktivprozess vor und nach der Ablehnung durch den Verwalter. -/
+/-- Aufnahme: Anmeldeforderung vor und nach der Prüfungstagsatzung, bestritten, nicht bestritten und unbekannt; Aktivprozess vor und nach der Ablehnung durch den Verwalter. -/
 theorem io_aufnahme_faelle :
-    let vor : Stand := ⟨false, false⟩
-    let nach : Stand := ⟨true, false⟩
-    let abl : Stand := ⟨false, true⟩
+    let vor : Stand := ⟨false, false, .offen⟩
+    let nach : Stand := ⟨true, false, .ja⟩
+    let abl : Stand := ⟨false, true, .offen⟩
+    aufnahme .anmeldeforderung ⟨true, false, .nein⟩ .gegner = .nichtGeregelt ∧ aufnahme .anmeldeforderung ⟨true, false, .offen⟩ .gegner = .offen ∧ aufnahme .anmeldeforderung ⟨true, false, .nein⟩ .verwalter = .nichtGeregelt ∧ aufnahme .anmeldeforderung ⟨true, false, .offen⟩ .verwalter = .offen ∧ aufnahme .anmeldeforderung nach .streitgenosse = .besteht ∧ aufnahme .absonderung ⟨true, false, .nein⟩ .gegner = .besteht ∧
     aufnahme .anmeldeforderung vor .gegner = .ausgeschlossen ∧ aufnahme .anmeldeforderung vor .verwalter = .ausgeschlossen ∧ aufnahme .anmeldeforderung nach .gegner = .besteht ∧ aufnahme .anmeldeforderung nach .bestreitenderGlaeubiger = .besteht ∧ aufnahme .anmeldeforderung nach .verwalter = .besteht ∧ aufnahme .anmeldeforderung nach .schuldner = .nichtGeregelt ∧
     aufnahme .absonderung vor .gegner = .besteht ∧ aufnahme .absonderung vor .bestreitenderGlaeubiger = .nichtGeregelt ∧ aufnahme .absonderung abl .verwalter = .besteht ∧ aufnahme .absonderung abl .schuldner = .nichtGeregelt ∧
     aufnahme .aktivprozess vor .schuldner = .ausgeschlossen ∧ aufnahme .aktivprozess abl .schuldner = .besteht ∧ aufnahme .aussonderung abl .schuldner = .besteht ∧ aufnahme .aktivprozess abl .gegner = .besteht ∧ aufnahme .aktivprozess vor .verwalter = .besteht ∧ aufnahme .aktivprozess abl .verwalter = .nichtGeregelt ∧ aufnahme .aktivprozess vor .streitgenosse = .besteht ∧ aufnahme .schuldnerprozess nach .gegner = .nichtGeregelt := by
@@ -191,7 +206,8 @@ inductive Verfahren where
   | verwaltungsverfahren
   deriving DecidableEq, Repr
 
-/-- Gelten die Regeln der §§ 6 bis 8? Für Außerstreitverfahren sinngemäß (§ 8a, seit 1. März 2006), für Schiedsverfahren nach OGH RS0130016. Verwaltungsverfahren sind keine Rechtsstreitigkeiten nach § 6 (VwGH 2013/07/0174), sie laufen weiter. -/
+/-- Gelten die Regeln der §§ 6 bis 8? Für Außerstreitverfahren sinngemäß (§ 8a, seit 1. März 2006), für Schiedsverfahren nach OGH RS0130016. Verwaltungsverfahren sind keine Rechtsstreitigkeiten nach § 6 (VwGH 2013/07/0174), sie laufen weiter.
+    * @key p8a/t1 -/
 def gilt6bis8 : Verfahren → Ausgang
   | .rechtsstreit | .ausserstreit | .schiedsverfahren => .besteht
   | .verwaltungsverfahren => .ausgeschlossen
@@ -208,8 +224,8 @@ inductive Anmeldung where
   | keine
   /-- Angemeldet am Tag und nicht bestritten; rechtskräftig aufgehoben am zweiten Tag (`none`: Verfahren läuft noch). -/
   | unbestritten (am : Datum) (aufhebungRechtskraeftig : Option Datum)
-  /-- Angemeldet am Tag und bei der Prüfungstagsatzung bestritten; letzter Tag der Frist für die Klage (§ 110 Abs 4). -/
-  | bestritten (am klagefristEnde : Datum)
+  /-- Angemeldet am Tag und bei der Prüfungstagsatzung bestritten; letzter Tag der Frist für die Klage (§ 110 Abs 4). `geklagt`: Vor dem Ende der gehemmten Verjährung wurde geklagt oder der unterbrochene Prozess aufgenommen. -/
+  | bestritten (am klagefristEnde : Datum) (geklagt : Wertung)
 
 /-- Wie es um die Verjährung gegenüber dem Schuldner steht. -/
 inductive Verjaehrung where
@@ -217,10 +233,16 @@ inductive Verjaehrung where
   | endetAm (tag : Datum)
   /-- Sie ist unterbrochen und beginnt erst nach der Aufhebung neu. -/
   | unterbrochen
+  /-- Es wurde rechtzeitig geklagt; ob und wie lange das die Verjährung unterbricht, richtet sich nach § 1497 ABGB und nicht nach § 9. -/
+  | nachKlage
+  /-- Nicht bekannt, ob geklagt wurde: Ohne Klage läuft sie an diesem Tag ab. -/
+  | ohneKlageAm (tag : Datum)
   deriving DecidableEq, Repr
 
 /-- § 9: Ende der Verjährung gegenüber dem Schuldner. `ende`: der letzte Tag ohne Insolvenzverfahren; `jahre`: die Dauer der Frist, die neu beginnt.
-    Unbestritten (Abs 1): Mit der Anmeldung unterbrochen, Neubeginn mit dem Ablauf des Tages, an dem der Aufhebungsbeschluss rechtskräftig wurde. Bestritten (Abs 2): gehemmt bis zum Ablauf der Klagefrist. Das ist eine Ablaufhemmung (RS0108885): Die Frist endet nicht vor der Klagefrist, sie wird aber nicht um die Zwischenzeit verlängert. Eine Anmeldung nach dem Ende hilft nicht mehr. -/
+    Unbestritten (Abs 1): Mit der Anmeldung unterbrochen, Neubeginn mit dem Ablauf des Tages, an dem der Aufhebungsbeschluss rechtskräftig wurde. Bestritten (Abs 2), solange nicht geklagt wird: gehemmt bis zum Ablauf der Klagefrist. Das ist eine Ablaufhemmung (RS0108885): Die Frist endet nicht vor der Klagefrist, sie wird aber nicht um die Zwischenzeit verlängert. Eine Anmeldung nach dem Ende hilft nicht mehr.
+    * @key p9/abs1
+    * @key p9/abs2 -/
 def verjaehrung (ende : Datum) (jahre : Nat) : Anmeldung → Verjaehrung
   | .keine => .endetAm ende
   | .unbestritten am aufhebung =>
@@ -228,14 +250,21 @@ def verjaehrung (ende : Datum) (jahre : Nat) : Anmeldung → Verjaehrung
     else match aufhebung with
       | none => .unterbrochen
       | some r => .endetAm (Datum.ofTag (ABGB.Verjaehrung.endeNach jahre r))
-  | .bestritten am klagefrist =>
-    if Datum.lt ende am || Datum.le klagefrist ende then .endetAm ende else .endetAm klagefrist
+  | .bestritten am klagefrist geklagt =>
+    if Datum.lt ende am then .endetAm ende
+    else
+      let gehemmtBis := if Datum.le klagefrist ende then ende else klagefrist
+      match geklagt with
+      | .ja => .nachKlage
+      | .nein => .endetAm gehemmtBis
+      | .offen => .ohneKlageAm gehemmtBis
 
-/-- Die Forderung verjährt am 10. März 2027 (dreijährige Frist). Anmeldung am 10. März hilft noch, am 11. nicht mehr. Aufhebung rechtskräftig am 20. September 2027: Die drei Jahre beginnen neu. Bestritten mit Klagefrist bis 30. Juni 2027: Bis dahin ist Zeit, nicht länger; endet die Klagefrist früher, bleibt es beim 10. März. -/
+/-- Die Forderung verjährt am 10. März 2027 (dreijährige Frist). Anmeldung am 10. März hilft noch, am 11. nicht mehr. Aufhebung rechtskräftig am 20. September 2027: Die drei Jahre beginnen neu. Bestritten mit Klagefrist bis 30. Juni 2027: Bis dahin ist Zeit zu klagen, nicht länger; endet die Klagefrist früher, bleibt es beim 10. März. -/
 theorem io_verjaehrung_faelle :
     let v := verjaehrung ⟨2027, 3, 10⟩ 3
     v .keine = .endetAm ⟨2027, 3, 10⟩ ∧ v (.unbestritten ⟨2027, 3, 10⟩ none) = .unterbrochen ∧ v (.unbestritten ⟨2027, 3, 11⟩ none) = .endetAm ⟨2027, 3, 10⟩ ∧ v (.unbestritten ⟨2027, 1, 11⟩ (some ⟨2027, 9, 20⟩)) = .endetAm ⟨2030, 9, 20⟩ ∧
-    v (.bestritten ⟨2027, 1, 11⟩ ⟨2027, 6, 30⟩) = .endetAm ⟨2027, 6, 30⟩ ∧ v (.bestritten ⟨2027, 1, 11⟩ ⟨2027, 3, 1⟩) = .endetAm ⟨2027, 3, 10⟩ ∧ v (.bestritten ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩) = .endetAm ⟨2027, 6, 30⟩ ∧ v (.bestritten ⟨2027, 3, 11⟩ ⟨2027, 6, 30⟩) = .endetAm ⟨2027, 3, 10⟩ := by
+    v (.bestritten ⟨2027, 1, 11⟩ ⟨2027, 6, 30⟩ .nein) = .endetAm ⟨2027, 6, 30⟩ ∧ v (.bestritten ⟨2027, 1, 11⟩ ⟨2027, 3, 1⟩ .nein) = .endetAm ⟨2027, 3, 10⟩ ∧ v (.bestritten ⟨2027, 3, 10⟩ ⟨2027, 6, 30⟩ .nein) = .endetAm ⟨2027, 6, 30⟩ ∧ v (.bestritten ⟨2027, 3, 11⟩ ⟨2027, 6, 30⟩ .nein) = .endetAm ⟨2027, 3, 10⟩ ∧
+    v (.bestritten ⟨2027, 1, 11⟩ ⟨2027, 6, 30⟩ .ja) = .nachKlage ∧ v (.bestritten ⟨2027, 1, 11⟩ ⟨2027, 6, 30⟩ .offen) = .ohneKlageAm ⟨2027, 6, 30⟩ ∧ v (.bestritten ⟨2027, 3, 11⟩ ⟨2027, 6, 30⟩ .ja) = .endetAm ⟨2027, 3, 10⟩ := by
   decide +kernel
 
 end AustrianLawLean.IO.RechtsstreitVerjaehrung

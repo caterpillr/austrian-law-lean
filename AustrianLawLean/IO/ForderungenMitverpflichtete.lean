@@ -3,7 +3,7 @@ import AustrianLawLean.IO.WirkungEroeffnung
 /-!
 # Unfällige und bedingte Forderungen, Bürgen und Mitschuldner im Insolvenzverfahren (§§ 14 bis 18a IO)
 
-Fassung: RIS, Gesetzesnummer 10001736 (Insolvenzordnung), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 14 (`NOR40236885`), § 15 (`NOR40236886`), § 16 (`NOR40236887`), § 17 (`NOR40236888`), § 18 (`NOR40236889`), § 18a (`NOR40118396`).
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 14 (`NOR40236885`), § 15 (`NOR40236886`), § 16 (`NOR40236887`), § 17 (`NOR40236888`), § 18 (`NOR40236889`), § 18a (`NOR40118396`).
 
 * **§ 14 Abs 1:** Forderungen, „die nicht auf eine Geldleistung gerichtet sind oder deren Geldbetrag unbestimmt oder nicht in inländischer Währung festgesetzt ist“, zählen mit ihrem Schätzwert bei der Eröffnung.
 * **§ 14 Abs 2 und 3:** Noch nicht fällige Forderungen „gelten im Insolvenzverfahren als fällig“. Unverzinsliche werden auf den Betrag gekürzt, der „mit Hinzurechnung der gesetzlichen Zinsen“ bis zur Fälligkeit den vollen Betrag ergibt.
@@ -75,13 +75,15 @@ inductive Inhalt where
   | andereLeistung
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 1: Ist die Forderung mit ihrem Schätzwert in inländischer Währung zur Zeit der Eröffnung geltend zu machen? Sonst mit dem Betrag, auf den sie lautet. -/
+/-- § 14 Abs 1: Ist die Forderung mit ihrem Schätzwert in inländischer Währung zur Zeit der Eröffnung geltend zu machen? Sonst mit dem Betrag, auf den sie lautet.
+    * @key p14/abs1 -/
 def mitSchaetzwert (i : Inhalt) : Bool := i ≠ .bestimmtInEuro
 
 /-- Nur eine Forderung auf einen bestimmten Eurobetrag braucht keinen Schätzwert. -/
 theorem io_schaetzwert_faelle : mitSchaetzwert .bestimmtInEuro = false ∧ mitSchaetzwert .fremdeWaehrung = true ∧ mitSchaetzwert .unbestimmterBetrag = true ∧ mitSchaetzwert .andereLeistung = true := by decide
 
-/-- § 14 Abs 3: Der Betrag, der mit den gesetzlichen Zinsen bis zur Fälligkeit die volle Forderung ergibt, auf ganze Cent abgerundet. Einfache Zinsen, das Jahr zu 365 Tagen; `satz` in Basispunkten, nach § 1000 Abs 1 ABGB 400. -/
+/-- § 14 Abs 3: Der Betrag, der mit den gesetzlichen Zinsen bis zur Fälligkeit die volle Forderung ergibt, auf ganze Cent abgerundet. Einfache Zinsen, das Jahr zu 365 Tagen; `satz` in Basispunkten, nach § 1000 Abs 1 ABGB 400.
+    * @key p14/abs3 -/
 def abgezinstCent (betrag satz tage : Nat) : Nat := betrag * 3650000 / (3650000 + satz * tage)
 
 /-- Das Ergebnis trifft den Betrag auf den Cent: Mit Zinsen übersteigt es die volle Forderung nicht, ein Cent mehr würde es. -/
@@ -103,11 +105,15 @@ structure Forderung where
   verzinslich : Bool
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 2 und 3: Betrag, der im Insolvenzverfahren geltend gemacht werden kann, in Cent. Noch nicht fällige Forderungen „gelten … als fällig“; unverzinsliche werden für die Zeit ab der Eröffnung (Beginn der Wirkung) abgezinst. Zinsen sind im Betrag nicht enthalten. -/
+/-- § 14 Abs 2 und 3: Betrag, der im Insolvenzverfahren geltend gemacht werden kann, in Cent. Noch nicht fällige Forderungen „gelten … als fällig“; unverzinsliche werden für die Zeit ab der Eröffnung (Beginn der Wirkung) abgezinst. Zinsen sind im Betrag nicht enthalten.
+    * @key p14/abs2
+    * @key p14/abs3 -/
 def anmeldbarCent (bekanntmachung : Datum) (satz : Nat) (f : Forderung) : Nat :=
   if f.verzinslich then f.betrag else abgezinstCent f.betrag satz (f.faellig.toTag - (wirkungsbeginn bekanntmachung).toTag)
 
-/-- § 15 Abs 1: Wiederkehrende Leistungen von bestimmter Dauer: jede Rate abzinsen und zusammenrechnen. Bei unbestimmter Dauer (Abs 2) zählt der Schätzwert; ihn rechnet das Modell nicht. -/
+/-- § 15 Abs 1: Wiederkehrende Leistungen von bestimmter Dauer: jede Rate abzinsen und zusammenrechnen. Bei unbestimmter Dauer (Abs 2) zählt der Schätzwert; ihn rechnet das Modell nicht.
+    * @key p15/abs1
+    * @nicht-modelliert p15/abs2: Schätzung einer Forderung von unbestimmter Dauer; Wertung ohne Rechenregel. -/
 def ratenCent (bekanntmachung : Datum) (satz : Nat) (raten : List (Nat × Datum)) : Nat := (raten.map fun r => anmeldbarCent bekanntmachung satz ⟨r.1, r.2, false⟩).sum
 
 /-- 1040 Euro, unverzinslich, fällig genau ein Jahr nach der Eröffnung: anmeldbar sind 1000 Euro. War sie schon fällig oder ist sie verzinslich, bleibt es beim vollen Betrag. -/
@@ -144,7 +150,8 @@ inductive Begehren where
   | zahlung
   deriving DecidableEq, Repr
 
-/-- § 16: Zahlung gibt es vor der Entscheidung über die Bedingung nur bei einer auflösenden, und nur gegen Sicherheit für den Fall, dass sie eintritt. -/
+/-- § 16: Zahlung gibt es vor der Entscheidung über die Bedingung nur bei einer auflösenden, und nur gegen Sicherheit für den Fall, dass sie eintritt.
+    * @key p16/abs1 -/
 def hoechstesBegehren (b : Bedingung) (leistetSicherheit : Bool) : Begehren := if b = .aufloesend && leistetSicherheit then .zahlung else .sicherstellung
 
 /-- Zahlung vorweg nur bei auflösender Bedingung und gegen Sicherheit. -/
@@ -152,11 +159,14 @@ theorem io_bedingte_forderung : hoechstesBegehren .aufschiebend true = .sicherst
 
 /-! ## Bürgen und Mitschuldner (§ 17) -/
 
-/-- § 17 Abs 1: Was der Bürge oder Mitschuldner für seine Zahlungen begehren kann, in Cent: das vor oder nach der Eröffnung Geleistete, „soweit ihnen ein Rückgriff gegen den Schuldner zusteht“ (`rueckgriff`, etwa `ABGB.Solidarschuld` und § 1358 ABGB). `glaeubigerNimmtTeil`: Der Gläubiger ist noch nicht voll befriedigt und macht die Forderung selbst geltend. Dann bleibt er mit der ganzen Forderung beteiligt (§ 18 Abs 1), und der Bürge nimmt neben ihm nur mit dem vor der Eröffnung Gezahlten teil (RS0118698). -/
+/-- § 17 Abs 1: Was der Bürge oder Mitschuldner für seine Zahlungen begehren kann, in Cent: das vor oder nach der Eröffnung Geleistete, „soweit ihnen ein Rückgriff gegen den Schuldner zusteht“ (`rueckgriff`, etwa `ABGB.Solidarschuld` und § 1358 ABGB). `glaeubigerNimmtTeil`: Der Gläubiger ist noch nicht voll befriedigt und macht die Forderung selbst geltend. Dann bleibt er mit der ganzen Forderung beteiligt (§ 18 Abs 1), und der Bürge nimmt neben ihm nur mit dem vor der Eröffnung Gezahlten teil (RS0118698).
+    * @key p17/abs1 -/
 def ersatzCent (gezahltVorher gezahltNachher rueckgriff : Nat) (glaeubigerNimmtTeil : Bool) : Nat :=
   min (if glaeubigerNimmtTeil then gezahltVorher else gezahltVorher + gezahltNachher) rueckgriff
 
-/-- § 17 Abs 2: Kann der Bürge wegen künftiger Zahlungen teilnehmen? Anmelden kann er sie nur für den Fall, dass der Gläubiger die Forderung nicht selbst geltend macht; dieselbe Forderung nimmt nicht zweimal teil. -/
+/-- § 17 Abs 2: Kann der Bürge wegen künftiger Zahlungen teilnehmen? Anmelden kann er sie nur für den Fall, dass der Gläubiger die Forderung nicht selbst geltend macht; dieselbe Forderung nimmt nicht zweimal teil.
+    * @key p17/abs2
+    * @nicht-modelliert p17/abs3: Einlösung der Forderung vom Gläubiger oder einem Nachmann; Übergang der Rechte nach § 1422 ABGB. -/
 def kuenftigerRegress (glaeubigerMachtGeltend : Bool) : Ausgang := if glaeubigerMachtGeltend then .ausgeschlossen else .besteht
 
 /-- Ein Bürge hat vor der Eröffnung 2000 und danach 3000 Euro gezahlt und kann voll Rückgriff nehmen: 5000 Euro, solange aber der Gläubiger selbst noch teilnimmt, nur 2000. Ein Mitschuldner, der im Innenverhältnis die Hälfte trägt, nur 2500. -/
@@ -166,23 +176,26 @@ theorem io_buerge_beispiele :
 
 /-! ## Mehrere Schuldner (§ 18) -/
 
-/-- § 18 Abs 1: Mit welchem Betrag der Gläubiger teilnimmt, in Cent: „den ganzen Betrag der zur Zeit der Eröffnung … noch ausständigen Forderung“. Zahlungen davor mindern ihn, Teilzahlungen Dritter danach nicht; ist er voll befriedigt, nimmt er nicht mehr teil. -/
+/-- § 18 Abs 1: Mit welchem Betrag der Gläubiger teilnimmt, in Cent: „den ganzen Betrag der zur Zeit der Eröffnung … noch ausständigen Forderung“. Zahlungen davor mindern ihn, Teilzahlungen Dritter danach nicht; ist er voll befriedigt, nimmt er nicht mehr teil.
+    * @key p18/abs1 -/
 def teilnahmeCent (forderung gezahltVorher gezahltNachher : Nat) : Nat :=
   let offen := forderung - gezahltVorher
   if offen ≤ gezahltNachher then 0 else offen
 
-/-- § 18 Abs 1: Was er aus der Masse bekommt, in Cent: die Quote vom Teilnahmebetrag, aber zusammen mit den Teilzahlungen nie mehr als die ganze Forderung (RS0143818). `quote` in Zehntausendsteln. -/
+/-- § 18 Abs 1: Was er aus der Masse bekommt, in Cent: die Quote vom Teilnahmebetrag, aber zusammen mit den Teilzahlungen nie mehr als die ganze Forderung (RS0143818). `quote` in Zehntausendsteln.
+    * @key p18/abs1 -/
 def auszahlungCent (forderung gezahltVorher gezahltNachher quote : Nat) : Nat :=
   min (teilnahmeCent forderung gezahltVorher gezahltNachher * quote / 10000) (forderung - gezahltVorher - gezahltNachher)
 
-/-- § 18 Abs 2: Der Überschuss, um den der Rückgriff nach allgemeinem Recht stattfindet, in Cent: was von der Quote übrig bleibt, wenn der Gläubiger voll befriedigt ist. -/
+/-- § 18 Abs 2: Der Überschuss, um den der Rückgriff nach allgemeinem Recht stattfindet, in Cent: was von der Quote übrig bleibt, wenn der Gläubiger voll befriedigt ist. Nimmt er nicht mehr teil, weil ein Dritter schon alles gezahlt hat, fällt bei ihm keine Quote an und es gibt keinen Überschuss; der Bürge nimmt dann selbst teil (`ersatzCent`).
+    * @key p18/abs2 -/
 def ueberschussCent (forderung gezahltVorher gezahltNachher quote : Nat) : Nat :=
-  (forderung - gezahltVorher) * quote / 10000 - (forderung - gezahltVorher - gezahltNachher)
+  teilnahmeCent forderung gezahltVorher gezahltNachher * quote / 10000 - (forderung - gezahltVorher - gezahltNachher)
 
-/-- 10 000 Euro, Quote 20 Prozent. Der Bürge zahlt nach der Eröffnung 6000: Die Quote rechnet sich trotzdem von 10 000, der Gläubiger bekommt 2000. Zahlt der Bürge vorher, nur 800. Zahlt er danach 9000, bekommt der Gläubiger noch 1000, und 1000 sind Überschuss für den Rückgriff. Letzte Zeile: 2000 vorher und 7500 danach gezahlt. -/
+/-- 10 000 Euro, Quote 20 Prozent. Der Bürge zahlt nach der Eröffnung 6000: Die Quote rechnet sich trotzdem von 10 000, der Gläubiger bekommt 2000. Zahlt der Bürge vorher, nur 800. Zahlt er danach 9000, bekommt der Gläubiger noch 1000, und 1000 sind Überschuss für den Rückgriff. Zahlt er alles, nimmt der Gläubiger nicht mehr teil, und es gibt keinen Überschuss. Letzte Zeile: 2000 vorher und 7500 danach gezahlt. -/
 theorem io_solidarschuld_beispiele :
     teilnahmeCent 1000000 0 600000 = 1000000 ∧ auszahlungCent 1000000 0 600000 2000 = 200000 ∧ teilnahmeCent 1000000 600000 0 = 400000 ∧ auszahlungCent 1000000 600000 0 2000 = 80000 ∧
-    auszahlungCent 1000000 0 900000 2000 = 100000 ∧ ueberschussCent 1000000 0 900000 2000 = 100000 ∧ ueberschussCent 1000000 0 600000 2000 = 0 ∧ teilnahmeCent 1000000 0 1000000 = 0 ∧ teilnahmeCent 1000000 0 999999 = 1000000 ∧ auszahlungCent 1000000 0 1000000 2000 = 0 ∧ ueberschussCent 1000000 0 1000000 2000 = 200000 ∧
+    auszahlungCent 1000000 0 900000 2000 = 100000 ∧ ueberschussCent 1000000 0 900000 2000 = 100000 ∧ ueberschussCent 1000000 0 600000 2000 = 0 ∧ teilnahmeCent 1000000 0 1000000 = 0 ∧ teilnahmeCent 1000000 0 999999 = 1000000 ∧ auszahlungCent 1000000 0 1000000 2000 = 0 ∧ ueberschussCent 1000000 0 1000000 2000 = 0 ∧ ueberschussCent 1000000 0 999999 2000 = 199999 ∧
     auszahlungCent 1000000 200000 750000 2000 = 50000 ∧ ueberschussCent 1000000 200000 750000 2000 = 110000 := by
   decide
 
@@ -192,7 +205,8 @@ theorem nie_mehr_als_die_forderung (f v n q : Nat) (hv : v + n ≤ f) : v + n + 
 
 /-! ## Sicherheiten von Gesellschaftern (§ 18a) -/
 
-/-- § 18a: Liegen die Voraussetzungen des § 16 EKEG vor, kann der Gläubiger nur den Ausfall geltend machen, solange dieser nicht feststeht den mutmaßlichen, in Cent. `ausSicherheit`: was er aus der Sicherheit des Gesellschafters bekommen hat oder voraussichtlich bekommt. -/
+/-- § 18a: Liegen die Voraussetzungen des § 16 EKEG vor, kann der Gläubiger nur den Ausfall geltend machen, solange dieser nicht feststeht den mutmaßlichen, in Cent. `ausSicherheit`: was er aus der Sicherheit des Gesellschafters bekommen hat oder voraussichtlich bekommt.
+    * @key p18a/t1 -/
 def ausfallCent (paragraph16EKEG : Bool) (forderung ausSicherheit : Nat) : Nat := if paragraph16EKEG then forderung - ausSicherheit else forderung
 
 /-- Ausfall mit und ohne die Voraussetzungen des § 16 EKEG. -/
