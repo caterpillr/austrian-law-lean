@@ -62,6 +62,20 @@
       "dateien": [
         "AustrianLawLean/VbgVergNG/Nachpruefung.lean"
       ]
+    },
+    {
+      "kurz": "Vergabenachprüfungsgesetz",
+      "gesetzesnummer": "20000369",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40036012",
+      "hash": "sha256:7b65e544de1889c98ddd155271c072cc73e79b28b0ff3155c44158bcdd940614",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
     }
   ]
 }

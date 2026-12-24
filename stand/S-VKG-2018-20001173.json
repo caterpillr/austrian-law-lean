@@ -46,7 +46,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SbgVergKG/Nachpruefung.lean"
+        "AustrianLawLean/SbgVergKG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
       ]
     },
     {

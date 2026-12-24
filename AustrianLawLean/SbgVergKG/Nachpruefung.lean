@@ -27,38 +27,41 @@ der Einleitung des Vergabeverfahrens galt (§ 30 Abs 2). Für ein früher eingel
 
 ## Lesarten
 
-* **Entscheidungsfrist als Ordnungsfrist:** § 18 nennt keine Rechtsfolge für eine spätere Entscheidung. Das Modell stellt nur fest,
+* **Entscheidungsfrist als Ordnungsfrist:** § 18 nennt keine Rechtsfolge für eine spätere Entscheidung (Fristsetzungsantrag nach § 38
+  VwGG: siehe gemeinsamer Rahmen). Das Modell stellt nur fest,
   ob der Tag der Entscheidung innerhalb von sechs Wochen liegt (42 Tage, `innerhalbTage`).
 * **Kein Vorverfahren:** Im Salzburger Gesetz gibt es, anders als in Kärnten, kein Vorverfahren vor einer Ombudsstelle, das die
   Frist des § 13 hemmt. Das Modell kennt deshalb keine Hemmung.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (VwGH, Normtreffer „LVergKG Slbg 2018 §13“, zwei Rechtssätze):
+Abgefragt am 23. und 24. Dezember 2026 (VwGH, Normtreffer ‚LVergKG Slbg 2018 §13‘, zwei Rechtssätze; dazu Volltextsuche):
 * VwGH Ro 2021/04/0035, 28. März 2023, ECLI:AT:VWGH:2023:RO2021040035.J06: Bei einem Verhandlungsverfahren mit vorheriger
   Bekanntmachung ist es zulässig, für die Anfechtung der Ausschreibungsunterlagen »die verlängerte Frist des § 13 Abs. 3 Slbg LVergKG 2018
   heranzuziehen«. Das bestätigt die Verlängerung nach Abs 3 in einem Verfahrensfall.
 * ECLI:AT:VWGH:2023:RO2021040035.J04: Für die Anfechtung von Ausschreibungsunterlagen sollte in der Regel ein längerer Zeitraum
   eingeräumt werden, weil Rechtswidrigkeiten erst bei der Angebotserstellung hervorkommen. Das ist eine Begründung, keine Frist; das Modell
   übernimmt sie nicht als Regel.
+* VwGH Ro 2023/04/0002, 28. Februar 2023, ECLI:AT:VWGH:2023:RO2023040002.J00, zu § 13 Abs 3 (ein Beschluss ohne Rechtssatz): Das
+  Landesverwaltungsgericht rechnete bei Fristablauf am 3. Oktober 2022 den Sonntag, 25. September, und den Montag danach; die Richtung der
+  Verschiebung blieb offen (siehe gemeinsamer Rahmen).
 Für § 18 (sechs Wochen) gab es im Treffer keine Entscheidung. Die Lvwg-Treffer zu dieser Fassung betreffen andere Bestimmungen.
 
 ## Befunde
 
-* **Sechs Wochen für die Nichtigerklärung (`sechs_wochen_grenze`):** § 18 setzt sechs Wochen ab dem Einlangen.
+* **Sechs Wochen für die Nichtigerklärung (`sbg_sechs_wochen_grenze`):** § 18 setzt sechs Wochen ab dem Einlangen.
 
 ## Nicht modelliert
 
 * § 12 Abs 2 (gemeinsame Anfechtung des Ausscheidens mit der Zuschlagsentscheidung).
 
 * Antragsvoraussetzungen (§ 12 Abs 1: Interesse und Schaden) und der Inhalt des Antrags (§ 14); das Fristmodell setzt sie voraus.
-* § 13 Abs 3 (Verlängerung der Ausschreibung) nur insoweit, wie es das gemeinsame
-  Modell `ausschreibungsFristTage` abbildet (die Schwelle 17 Tage bzw. 22 Tage stimmt mit § 13 Abs 3 überein).
+* Zuschlag und Widerruf nur als Grenze (§ 12 Abs 1); Fristsetzungsantrag (§ 38 VwGG) und Feststellungsverfahren nicht.
 * Die Senate (§ 3), der Einzelrichter (§ 4), die Verfahrenshilfe (§ 9) und die Gebühren (§§ 10, 11).
 * Das Feststellungsverfahren (§§ 23 ff) und die Fristen dafür.
 -/
 
--- Modultabelle: § 13 Abs 1 bis 3 und § 18 S.VKG 2018: Nachprüfungsfristen, Direktvergabe, Entscheidungsfrist sechs Wochen | `sechs_wochen_grenze`
+-- Modultabelle: § 13 Abs 1 bis 3 und § 18 S.VKG 2018: Nachprüfungsfristen, Direktvergabe, Entscheidungsfrist sechs Wochen | `sbg_sechs_wochen_grenze`
 
 namespace AustrianLawLean.SbgVergKG.Nachpruefung
 
@@ -73,28 +76,41 @@ Tage ab Kenntnis. -/
 def frist (eingeleitet : Datum) (direktvergabe : Bool) (w : Zustellweg) : Option Nat :=
   abInkraft inkraft eingeleitet (if direktvergabe then direktvergabeFristTage else antragsfristTage w)
 
+/-- § 13 Abs 1 und 2 S.VKG 2018 als Datum: das Fristende ab `beginn` (Übermittlung, Bereitstellung oder Bekanntmachung), begrenzt durch Zuschlag oder
+Widerruf (siehe `LandesVergabe.Nachpruefung.mitZuschlagsgrenze`). -/
+def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
+  if beginn.jahr < inkraft.jahr then none else
+  (frist eingeleitet direktvergabe w).map fun t => antragsEnde beginn t zuschlagOderWiderruf antragstag
+
 /-- § 18 S.VKG 2018: Liegt die Entscheidung innerhalb von sechs Wochen (42 Tagen) nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
   abInkraft inkraft eingeleitet (innerhalbTage einlangen entscheidung 42)
 
-/-- § 13 Abs 3 S.VKG 2018: Nachprüfung der Ausschreibung, als Zahl der Tage ab der Bekanntmachung (`ausschreibungsFristFuer`: Schwelle 17 bzw.
-22 Tage, Ausnahme der Bekanntmachung bei einer Direktvergabe mit vorheriger Bekanntmachung). -/
-def ausschreibungsTage (eingeleitet : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg) (angebotsfrist : Nat) : Option Nat :=
-  abInkraft inkraft eingeleitet (ausschreibungsFristFuer direktMitBek elektronisch w angebotsfrist)
+/-- § 13 Abs 3 S.VKG 2018 und § 33 AVG: die Anfechtung der Ausschreibung als Kalenderdatum (`ausschreibungsEnde` im gemeinsamen Modul: letzter sicherer
+Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, freie Tage beidseitig), begrenzt durch Zuschlag oder Widerruf.
+`bekanntmachung` und `angebotsfristEnde` sind Kalendertage. Kein Ergebnis für ein früher eingeleitetes Verfahren, eine Bekanntmachung vor
+2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
+def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
+    (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
+  if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
+  abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
+    (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
 
-/-- § 13 Abs 3 S.VKG 2018: Bei 18 Tagen Angebotsfrist und elektronischen Unterlagen elf Tage, bei 17 Tagen zehn. -/
-example : ausschreibungsTage ⟨2026, 1, 5⟩ false true .elektronischOderBekanntmachung 18 = some 11 ∧
-    ausschreibungsTage ⟨2026, 1, 5⟩ false true .elektronischOderBekanntmachung 17 = some 10 := by
+/-- § 13 Abs 3 S.VKG 2018: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März; nach dem Zuschlag nicht mehr. -/
+example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 10⟩ =
+      some (.bis (.offen (⟨2026, 3, 20⟩ : Datum).toTag (⟨2026, 3, 23⟩ : Datum).toTag)) ∧
+    ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung (some ⟨2026, 3, 9⟩) ⟨2026, 3, 10⟩ =
+      some .nichtMehrZulaessig := by
   decide +kernel
 
 /-- Übergang: Am 28. August 2018 eingeleitet gilt das Gesetz, am Tag davor gibt das Modell kein Ergebnis. -/
-theorem geltungsbeginn_grenze :
+theorem sbg_vergabe_geltungsbeginn_grenze :
     frist ⟨2018, 8, 27⟩ false .elektronischOderBekanntmachung = none ∧
     frist ⟨2018, 8, 28⟩ false .elektronischOderBekanntmachung = some 10 := by
   decide +kernel
 
 /-- § 18: Bei Einlangen am 2. März 2026 ist der 13. April 2026 noch innerhalb, der 14. April nicht mehr. -/
-theorem sechs_wochen_grenze :
+theorem sbg_sechs_wochen_grenze :
     entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja ∧
     entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = some .nein := by
   decide +kernel

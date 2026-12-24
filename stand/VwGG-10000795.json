@@ -219,7 +219,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/VwGG/Fristsetzungsantrag.lean"
+        "AustrianLawLean/VwGG/Fristsetzungsantrag.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
       ]
     },
     {

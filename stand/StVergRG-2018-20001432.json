@@ -48,6 +48,20 @@
       "dateien": [
         "AustrianLawLean/StmkVergRSG/Nachpruefung.lean"
       ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40022649",
+      "hash": "sha256:f9654e0e64e1a8a680e2cdfcc7c7de4ffe29b0edf7f051e090ebcf62ffc30468",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
     }
   ]
 }

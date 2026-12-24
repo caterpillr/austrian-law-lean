@@ -48,6 +48,20 @@
       "dateien": [
         "AustrianLawLean/BgldVergRSG/Nachpruefung.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40020110",
+      "hash": "sha256:cbb7c036f138aa96f5673eecda17fc396acfd57d641d14e4eb1785c6fbb0aca6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
     }
   ]
 }

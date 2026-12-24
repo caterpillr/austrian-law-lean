@@ -77,6 +77,20 @@
       "dateien": [
         "AustrianLawLean/KtnVergRSG/Nachpruefung.lean"
       ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40012396",
+      "hash": "sha256:ea50507744366fd0271944a8dea280ae4d17d81991d36c798b19d5ecad7c3cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
     }
   ]
 }
