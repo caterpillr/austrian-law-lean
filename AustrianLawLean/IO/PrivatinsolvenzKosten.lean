@@ -24,8 +24,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 183 3/20, § 183a 0/0
 * **OGH 8 Ob 63/19a, RS0132930** (2019): Die Kosten müssen durch die Einkünfte »voraussichtlich« gedeckt sein, gesichert sein muss das nicht. §§ 183 und 184 sind mit §§ 213 und 216 »ein in sich geschlossenes Regelungssystem«: Wer die Kosten später nicht zurückzahlt, verliert deshalb nicht die Restschuldbefreiung.
 * **OGH RS0117424** (8 Ob 246/02p, zur KO): Reicht das Vermögen oder erlegt jemand einen Vorschuss, wird eröffnet »ohne Rücksicht darauf«, ob § 183 erfüllt ist.
 * **OGH RS0119707** (8 Ob 5/05a, zur KO): Fehlt etwas, muss das Gericht erst eine Verbesserung auftragen, außer der Antrag ist »offenbar missbräuchlich«. Danach geht es nur noch mit einem Vorschuss.
-* **OGH RS0117184** (8 Ob 70/02f, zur KO): Auch wenn ein Gläubiger den Antrag stellt, muss der Schuldner vor der Abweisung Gelegenheit zu einem Antrag nach § 183 bekommen. Es genügen auch künftige Einkünfte. **8 Ob 147/03f** (zur KO, 2004) verlangt »eine aus konkreten Sachverhaltselementen ableitbare Erwartung«.
-* **LG für ZRS Graz 4 R 237/23m** (2024, RGZ0000099): § 183b gilt auch ohne Bekanntmachung der offenkundigen Zahlungsunfähigkeit. Seit 1. Juli 2021 ist kostendeckendes Vermögen bei Verbrauchern »nicht mehr Voraussetzung«, außer die Eigenverwaltung ist zu entziehen und ein Verwalter zu bestellen.
+* **OGH RS0117184** (8 Ob 70/02f, zur KO): Auch wenn ein Gläubiger den Antrag stellt, muss der Schuldner vor der Abweisung Gelegenheit zu einem Antrag nach § 183 bekommen. Es genügen auch künftige Einkünfte.
+* **OGH 8 Ob 147/03f** (zur KO, 2004): Dafür braucht es »eine aus konkreten Sachverhaltselementen ableitbare Erwartung«.
+* **LG für ZRS Graz 4 R 237/23m** (2024, RGZ0000099): § 183b gilt auch ohne Bekanntmachung der offenkundigen Zahlungsunfähigkeit. Seit 1. Juli 2021 muss bei Verbrauchern kein kostendeckendes Vermögen mehr da sein, außer die Eigenverwaltung ist zu entziehen und ein Verwalter zu bestellen.
 * **OLG Wien 6 R 79/25v** (2025): § 184 erfasst nur »zwei ganz bestimmte« Fälle. Wird die Eröffnung im Rechtsmittelweg aufgehoben, zahlt der Bund die Verwalterin nicht.
 * **OLG Linz 2 R 22/25f** (2025): § 183 gilt auch beim Antrag eines Gläubigers und auch vor dem Landesgericht, aber der Schuldner muss selbst tätig werden. § 183a gilt nur im Schuldenregulierungsverfahren.
 
