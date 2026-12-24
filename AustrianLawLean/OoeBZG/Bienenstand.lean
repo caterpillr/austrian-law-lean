@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Mindestabstand
 
 /-!
 # Oö. Bienenzuchtgesetz (OoeBZG): Abstände der Heimbienenstände, Wanderbienenstände und zu Nachbargrenzen (§ 3, § 8, § 9)
@@ -13,6 +12,9 @@ Zitate (wörtlich, Fassung vom 24. Dezember 2026):
 * **§ 3 Abs 2:** „Ein geringerer Abstand als zehn Meter ist zulässig, wenn a) ein solcher mit den Eigentümern der betroffenen Nachbargrundstücke vereinbart wird, oder b) zwischen den Nachbargrundgrenzen und den Flugöffnungen in einer Entfernung von mindestens vier Metern von diesen ein die Flugöffnungen wenigstens zwei Meter überragendes zweckentsprechendes Flughindernis … besteht, … oder c) die Flugöffnungen gegenüber unbebauten Nachbargrundstücken mindestens drei Meter höher liegen.“
 * **§ 3 Abs 3:** „Der bewilligte geringere Abstand hat jedoch mindestens drei Meter zu betragen.“
 * **§ 3 Abs 4:** „Zu Grundstücken, auf denen sich Krankenanstalten, Kuranstalten, Altenheime, Schulen, Kindergärten, Spiel- und Liegewiesen, Sport- und Spielflächen, Freibäder, Campingplätze und ähnlichen Zwecken dienende Einrichtungen befinden, ist von den Flugöffnungen des Bienenstandes aus gerechnet ein Abstand von mindestens 50 Metern einzuhalten.“
+* **§ 8 Abs 1:** „Wanderbienenstände müssen in einem solchen Abstand von besiedelten Heimbienenständen und rechtmäßig aufgestellten Wanderbienenständen aufgestellt werden, daß das Halten dieser Bienenstände nicht beeinträchtigt wird; dabei ist auf die Anzahl der betroffenen Bienenvölker Bedacht zu nehmen.“
+* **§ 8 Abs 3:** „Die Mindestabstände gemäß Abs. 2 gelten jeweils nur insoweit, als nicht zwischen den beteiligten Bienenhaltern geringere Abstände vereinbart werden.“
+* **§ 3 Abs 4 Satz 2:** „Die Bestimmungen des Abs. 2 lit. a und des Abs. 3 gelten sinngemäß.“
 * **§ 8 Abs 2:** „Hat ein aufzustellender Wanderbienenstand mehr als 30 Bienenvölker, so hat der Abstand von diesem Bienenstand zu besiedelten Heimbienenständen und zu rechtmäßig aufgestellten Wanderbienenständen mindestens 1000 Meter zu betragen. Ansonsten ist zu den genannten Bienenständen ein Mindestabstand von 500 Metern einzuhalten.“
 * **§ 9:** „Bei der Aufstellung von Wanderbienenständen ist von den Flugöffnungen bis zu den der Flugfront gegenüberliegenden Nachbargrundgrenzen ein Mindestabstand von zehn Metern, soweit Grundstücke im Sinne des § 3 Abs. 4 berührt werden, von 50 Metern einzuhalten, sofern nicht mit den Eigentümern der Nachbargrundstücke ein geringerer Abstand vereinbart wird.“
 
@@ -20,126 +22,158 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 im RIS: ‚Bienenzuchtgesetz‘ bei Vwgh, Lvwg und Justiz (Rechtssätze und Entscheidungstexte): keine Treffer. Vfgh nicht abgefragt. Das Modell stützt sich auf keine Entscheidung.
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh) und mit der Norm ‚BienenzuchtG OÖ 1983 §3‘ (Vwgh). VwGH 27. 1. 2004, 2001/05/1062 (ECLI:AT:VWGH:2004:2001051062.X04): Ein baurechtliches Vorhaben mit 10,0 m zur Nachbargrenze verletzt bei Einhaltung der Auflagen und der Abstandsvorschriften des Bienenzuchtgesetzes keine Nachbarrechte; der Rechtssatz gibt die 10 m des § 3 wieder. Er ändert am Modell nichts.
 
 ## Befunde
 
-* **Zehn Meter zur Grenze gegenüber der Flugfront (`ooe_heim_zehn`):** Die Regel knüpft an die Nachbargrundgrenzen gegenüber der Flugfront (§ 3 Abs 1); neun Meter genügen nicht.
-* **Der Abstand unter zehn Metern nennt nach Vereinbarung oder Hindernis keine Zahl, nach Bescheid eine Untergrenze von drei Metern (`ooe_unter_zehn`):** Der Bürgermeister kann auf Antrag einen geringeren Abstand bewilligen, nur wenn die Nachbarn geschützt sind und keine öffentlichen Interessen entgegenstehen (§ 3 Abs 3); die bewilligte Untergrenze 3 m ist eine Schranke, kein fester Wert. Das Modell sagt deshalb `none`, mit `ooe_bescheid_untergrenze` als Schranke.
-* **Sensible Nachbarn verlangen 50 m (`ooe_sensibel_fuenfzig`):** Nach Abs 4 gilt von den Flugöffnungen aus 50 m; nur die Vereinbarung und der Bescheid (als Schranke) lassen weniger zu.
-* **Wanderstände 1000 m bei mehr als 30 Völkern, sonst 500 m (`ooe_wander_1000_500`):** Abstand zu Heimbienenständen und zu anderen rechtmäßig aufgestellten Wanderbienenständen; eine Vereinbarung nach § 8 Abs 3 macht die Zahl offen.
-* **Wanderstände zur Nachbargrenze: 10 m, bei Berührung der Grundstücke nach § 3 Abs 4 aber 50 m (`ooe_wander_grenze_50`).**
+* **Wer die Zahl hält, kann trotzdem unzulässig stehen (`ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung`):** Die Vereinbarung nach § 8 Abs 3 hebt nur die Zahlen des Abs 2 auf, nicht das Verbot der Beeinträchtigung in Abs 1.
+* **Ein bewilligter Abstand ist die neue Untergrenze (`ooe_bescheid`):** Er wirkt zwischen 3 m und dem Grundabstand; ein Bescheid unter 3 m macht das Ergebnis offen.
+* **Sensible Nachbarn verlangen 50 m, Hindernis und Höhe helfen dort nicht (`ooe_sensibel_fuenfzig`):** Abs 4 überträgt nur Abs 2 lit a und Abs 3.
+* **Wanderstände 1000 m bei mehr als 30 Völkern, sonst 500 m, 10 m oder 50 m zur Grenze (`ooe_wander_stufen`, `ooe_wander_grenze`).**
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Die Stufen nach § 8 Abs 2 zählen die Völker des neuen Wanderbienenstandes. (3) Eine Vereinbarung nach § 3 Abs 2 lit a oder § 8 Abs 3 ist eine Eingabe; die Zahl bleibt dann offen, nicht die Vereinbarung als solche. (4) Bei § 3 Abs 4 gilt die Verweisung ‚lit a und Abs 3 sinngemäß‘ so, dass nur die Vereinbarung und die Bescheid-Untergrenze übertragen werden; das ist eine Lesart und ist im Docstring als Lesart genannt.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) § 8 Abs 2 zählt die Völker des neuen Wanderbienenstandes. (3) ‚Sinngemäß‘ in Abs 4 überträgt auch die Untergrenze von 3 m. (4) § 3 Abs 4 hat keine Beschränkung auf die Aufstellung; ob er auf bestehende Stände wirkt, ist offen. (5) Ob das Halten beeinträchtigt wird, ist eine Wertung.
 
 ## Geltungsbeginn
 
-Die Abstände gelten in der Fassung vom 24. Dezember 2026. Das Gesetz trat am 1. September 1983 in Kraft (§ 20). Die Änderungen durch LGBl.Nr. 90/2001 und 63/2012 sind nicht gegen den Wortlaut verglichen; was dort stand, wird nicht gerechnet. Bestehende Heimbienenstände vor 1983 sind nicht als Bestandsschutz geregelt und nicht modelliert.
+§§ 3, 8 und 9 rechnen seit 1. September 1983 (§ 20), dem Beginn der RIS-Fassungen. Davor ist das Ergebnis `nichtModelliert`.
 
 ## Nicht modelliert
 
-§ 1 (Zweck, Anwendungsbereich), § 2 (Begriffe), § 4 (Tierfang, § 384 ABGB), § 5 (Raubbienen), § 6 (Beförderung), § 7 (Freiheit der Wanderung), § 10 und § 11 (Anzeige und Untersagung der Zuwanderung, Wanderbescheinigung, Untersagung innerhalb von acht Tagen, 3-km-Seuchenregel), § 12 bis § 14 (Belegstellen, Schutzgebiet von 4 km, Widerruf), § 15 und § 16 (Verfahren der Landwirtschaftskammer, Sachverständige), § 17 (Verwaltungsübertretungen), § 18 (Herstellung des gesetzmäßigen Zustandes), § 19 (Gemeinde). Die Wertung der Vereinbarung, die Bürgermeister-Bescheide nach § 3 Abs 3 und § 8 Abs 3 sind nicht gerechnet.
+§ 1, § 2 (Begriffe), § 4 bis § 7, § 10 bis § 19; das Verfahren nach § 3 Abs 3 (Stellungnahme, Gutachten, Parteistellung) und die Voraussetzungen der Bewilligung (lit a und b), die der Bescheid schon geprüft hat.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.OoeBZG.Bienenstand
 
+open AustrianLawLean.Grundlagen.Mindestabstand
+open AustrianLawLean.Grundlagen.Wertung
+
 /-! ## Heimbienenstand: Abstand zur Nachbargrenze (§ 3) -/
 
-/-- § 3 Abs 1 bis 4: Mindestabstand des Heimbienenstandes von der Nachbargrenze in Metern, `none`, wo das Gesetz keine feste
-Zahl nennt. `sensibel`: Abs 4 (50 m von den Flugöffnungen aus). `vereinbart`: Vereinbarung nach Abs 2 lit a. `hindernis`: Flughindernis
-nach Abs 2 lit b. `hoeher`: Flugöffnungen 3 m höher nach Abs 2 lit c. `bescheid`: Bescheid des Bürgermeisters nach Abs 3; die Zahl
-ist dann die bewilligte (Untergrenze 3 m, siehe `oeBescheidUntergrenze`), das Modell sagt `none`. -/
-def heimMindestabstand (sensibel vereinbart hindernis hoeher bescheid : Bool) : Option Nat :=
-  if sensibel then (if vereinbart || bescheid then none else some 50)
-  else if vereinbart || hindernis || hoeher || bescheid then none
-  else some 10
+/-- Festgestellte Tatsachen zu § 3. `aufstellung`: Neuaufstellung, Wiederaufstellung oder Erweiterung; `sensibel`: Grundstück
+nach Abs 4; `vereinbart`, `hindernis`, `hoeher`: Abs 2 lit a bis c; `bewilligt`: der im Bescheid nach Abs 3 bewilligte Abstand. -/
+structure Lage where
+  aufstellung : Bool
+  sensibel : Bool
+  vereinbart : Bool
+  hindernis : Bool
+  hoeher : Bool
+  bewilligt : Option Nat
 
-/-- § 3 Abs 3 Satz 2: Die bewilligte Untergrenze ist 3 m. -/
-def oeBescheidUntergrenze : Nat := 3
+/-- Grundabstand: 10 m (Abs 1), 50 m zu Grundstücken nach Abs 4. -/
+def grund (sensibel : Bool) : Nat := if sensibel then 50 else 10
 
-/-- § 3 Abs 1: Mit Flugöffnungen zur Nachbargrenze sind 9 m zu wenig; 10 m genügen. -/
+/-- § 3 Abs 1 bis 4. -/
+def heimRegel (l : Lage) : Abstandsregel :=
+  if !l.aufstellung then (if l.sensibel then .offen else .giltNicht)
+  else if l.vereinbart then .ohneMindestzahl
+  else if !l.sensibel && (l.hindernis || l.hoeher) then .ohneMindestzahl
+  else match l.bewilligt with
+    | none => .mindestens (grund l.sensibel)
+    | some b => if b < 3 then .offen else .mindestens (min b (grund l.sensibel))
+
+/-- Musterfall: Neuaufstellung neben einem gewöhnlichen Grundstück ohne Ausnahme. -/
+def musterLage : Lage := ⟨true, false, false, false, false, none⟩
+
+/-- § 3 Abs 1: 9 m sind zu wenig, 10 m genügen. -/
 theorem ooe_heim_zehn :
-    heimMindestabstand false false false false false = some 10 ∧
-    (decide (9 < 10)) = true := by
+    genuegt (heimRegel musterLage) 9 = some false ∧ genuegt (heimRegel musterLage) 10 = some true := by
   decide
 
-/-- § 3 Abs 2 und 3: Mit Vereinbarung, Hindernis, Höhe oder Bescheid gibt das Modell keine feste Zahl aus (`none`); die Untergrenze
-des Bescheids ist 3 m, nicht 0. -/
-theorem ooe_unter_zehn :
-    heimMindestabstand false true false false false = none ∧
-    heimMindestabstand false false true false false = none ∧
-    heimMindestabstand false false false true false = none ∧
-    heimMindestabstand false false false false true = none ∧
-    oeBescheidUntergrenze = 3 := by
-  decide
-
-/-- § 3 Abs 4: Zu sensiblen Grundstücken sind 50 m von den Flugöffnungen nötig; die Vereinbarung nimmt die Zahl weg. -/
+/-- § 3 Abs 4: 50 m; Hindernis und Höhe wirken hier nicht, die Vereinbarung schon. Ohne Aufstellung ist die Frage offen. -/
 theorem ooe_sensibel_fuenfzig :
-    heimMindestabstand true false false false false = some 50 ∧
-    heimMindestabstand true true false false false = none := by
+    heimRegel { musterLage with sensibel := true, hindernis := true, hoeher := true } = .mindestens 50 ∧
+    heimRegel { musterLage with sensibel := true, vereinbart := true } = .ohneMindestzahl ∧
+    heimRegel { musterLage with sensibel := true, aufstellung := false } = .offen ∧
+    heimRegel { musterLage with aufstellung := false } = .giltNicht := by
   decide
 
-/-- § 3 Abs 3 Satz 2: Die Bescheid-Untergrenze von 3 m ist keine feste Zahl des Modells; das Modell gibt `none` aus, nicht 3. -/
-theorem ooe_bescheid_untergrenze : heimMindestabstand false false false false true = none ∧ oeBescheidUntergrenze = 3 := by
+/-- § 3 Abs 3: Der bewilligte Abstand gilt, unter 3 m ist offen, mehr als der Grundabstand wird nicht verlangt. -/
+theorem ooe_bescheid :
+    heimRegel { musterLage with bewilligt := some 3 } = .mindestens 3 ∧
+    heimRegel { musterLage with bewilligt := some 2 } = .offen ∧
+    heimRegel { musterLage with bewilligt := some 12 } = .mindestens 10 ∧
+    heimRegel { musterLage with sensibel := true, bewilligt := some 20 } = .mindestens 20 := by
   decide
 
-/-- Nicht-Leerheit: je ein Beispiel für 50, 10 und `none`. -/
-example : heimMindestabstand true false false false false = some 50 ∧
-    heimMindestabstand false false false false false = some 10 ∧
-    heimMindestabstand false false true false false = none := by
+/-- § 3: Nennt die Vorschrift eine Zahl, so liegt sie zwischen 3 m und dem Grundabstand. -/
+theorem ooe_heim_grenzen (l : Lage) (m : Nat) (h : heimRegel l = .mindestens m) : 3 ≤ m ∧ m ≤ grund l.sensibel := by
+  have hg : 3 ≤ grund l.sensibel := by unfold grund; split <;> omega
+  unfold heimRegel at h
+  split at h
+  · split at h <;> cases h
+  split at h
+  · cases h
+  split at h
+  · cases h
+  split at h
+  · injection h with h
+    omega
+  · split at h
+    · cases h
+    · injection h with h
+      omega
+
+/-- Anwendung auf den Musterfall. -/
+example : 3 ≤ 10 ∧ 10 ≤ grund false := ooe_heim_grenzen musterLage 10 (by decide)
+
+/-! ## Wanderbienenstände (§ 8, § 9) -/
+
+/-- § 8 Abs 2 und 3: Zahlenabstand zu besiedelten Heimbienenständen und rechtmäßig aufgestellten Wanderbienenständen. -/
+def wanderStandRegel (voelker : Nat) (vereinbart : Bool) : Abstandsregel :=
+  if vereinbart then .ohneMindestzahl else .mindestens (if 30 < voelker then 1000 else 500)
+
+/-- § 8 Abs 1 bis 3: Zahl und Verbot der Beeinträchtigung. -/
+def wanderStandZulaessig (voelker : Nat) (vereinbart : Bool) (abstand : Nat) (beeintraechtigt : Grundlagen.Wertung.Wertung) :
+    Option Grundlagen.Wertung.Wertung :=
+  mitBeeintraechtigung (wanderStandRegel voelker vereinbart) abstand beeintraechtigt
+
+/-- § 9: Abstand zur gegenüberliegenden Nachbargrundgrenze. -/
+def wanderGrenzeRegel (sensibel vereinbart : Bool) : Abstandsregel :=
+  if vereinbart then .ohneMindestzahl else .mindestens (grund sensibel)
+
+/-- § 8 Abs 2: 30 Völker ergeben 500 m, 31 ergeben 1000 m. -/
+theorem ooe_wander_stufen :
+    wanderStandRegel 30 false = .mindestens 500 ∧ wanderStandRegel 31 false = .mindestens 1000 := by
   decide
 
-/-! ## Wanderbienenstände (§ 8 Abs 2, § 9) -/
-
-/-- § 8 Abs 2: Mindestabstand eines Wanderbienenstandes zu besiedelten Heimbienenständen und zu rechtmäßig aufgestellten
-Wanderbienenständen in Metern; `voelker` ist die Zahl der Völker des neuen Standes. Eine Vereinbarung nach § 8 Abs 3 macht die Zahl
-offen (`none`). -/
-def wanderAbstandStand (voelker : Nat) (vereinbart : Bool) : Option Nat :=
-  if vereinbart then none
-  else if 30 < voelker then some 1000
-  else some 500
-
-/-- § 9: Mindestabstand eines Wanderbienenstandes zur Nachbargrundgrenze in Metern; 50 m, wenn Grundstücke nach § 3 Abs 4 berührt
-werden, sonst 10 m. Die Vereinbarung mit den Nachbarn macht die Zahl offen. -/
-def wanderAbstandGrenze (sensibel vereinbart : Bool) : Option Nat :=
-  if vereinbart then none
-  else if sensibel then some 50
-  else some 10
-
-/-- § 8 Abs 2: 30 Völker ergeben 500 m, 31 Völker ergeben 1000 m. -/
-theorem ooe_wander_1000_500 :
-    wanderAbstandStand 30 false = some 500 ∧ wanderAbstandStand 31 false = some 1000 := by
+/-- § 8 Abs 1 und 3: Die Vereinbarung hebt die Zahl auf, nicht das Verbot der Beeinträchtigung. -/
+theorem ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung :
+    wanderStandZulaessig 40 true 100 .ja = some .nein ∧ wanderStandZulaessig 40 true 100 .nein = some .ja ∧
+    wanderStandZulaessig 40 true 100 .offen = some .offen ∧ wanderStandZulaessig 40 false 999 .nein = some .nein := by
   decide
 
-/-- § 9: Zur Nachbargrenze 10 m, zu sensiblen Grundstücken 50 m. -/
-theorem ooe_wander_grenze_50 :
-    wanderAbstandGrenze false false = some 10 ∧ wanderAbstandGrenze true false = some 50 := by
+/-- § 9: 10 m, 50 m zu Grundstücken nach § 3 Abs 4; die Vereinbarung nimmt die Zahl weg. -/
+theorem ooe_wander_grenze :
+    wanderGrenzeRegel false false = .mindestens 10 ∧ wanderGrenzeRegel true false = .mindestens 50 ∧
+    wanderGrenzeRegel true true = .ohneMindestzahl := by
   decide
 
-/-- § 8 Abs 3 und § 9: Mit Vereinbarung gibt das Modell `none` aus. -/
-theorem ooe_vereinbarung_offen :
-    wanderAbstandStand 40 true = none ∧ wanderAbstandGrenze true true = none := by
-  decide
+/-! ## Stichtag -/
 
-/-- Nicht-Leerheit: ein Stand mit 40 Völkern braucht 1000 m zu Heimbienenständen. -/
-example : wanderAbstandStand 40 false = some 1000 := by decide
-
-/-! ## Stichtag: Fassung nach Datum (§ 3, § 8, § 9 seit 1. September 1983) -/
-
-/-- Beginn der Fassung von § 3, § 8 und § 9 (RIS: ab 1983-09-01). -/
+/-- Beginn der gelesenen Fassungen. -/
 def fassungAb : Grundlagen.Datum := ⟨1983, 9, 1⟩
 
-/-- § 3 am Stichtag: Vor dem 1. September 1983 gilt das Gesetz nicht; das Modell sagt `none`. -/
-def heimMindestabstandAm (stichtag : Grundlagen.Datum) (sensibel vereinbart hindernis hoeher bescheid : Bool) : Option Nat :=
-  if Grundlagen.Datum.lt stichtag fassungAb then none
-  else heimMindestabstand sensibel vereinbart hindernis hoeher bescheid
+/-- § 3 am Stichtag. -/
+def heimRegelAm (stichtag : Grundlagen.Datum) (l : Lage) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungAb then .nichtModelliert else heimRegel l
 
-/-- Grenztage: 31. August 1983 vor dem Inkrafttreten (`none`), 1. September 1983 gilt § 3 (10 m). -/
+/-- § 8 Abs 2 und 3 am Stichtag. -/
+def wanderStandRegelAm (stichtag : Grundlagen.Datum) (voelker : Nat) (vereinbart : Bool) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungAb then .nichtModelliert else wanderStandRegel voelker vereinbart
+
+/-- § 9 am Stichtag. -/
+def wanderGrenzeRegelAm (stichtag : Grundlagen.Datum) (sensibel vereinbart : Bool) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungAb then .nichtModelliert else wanderGrenzeRegel sensibel vereinbart
+
+/-- Grenztage. -/
 theorem ooe_stichtag_inkrafttreten :
-    heimMindestabstandAm ⟨1983, 8, 31⟩ false false false false false = none ∧
-    heimMindestabstandAm ⟨1983, 9, 1⟩ false false false false false = some 10 := by
+    heimRegelAm ⟨1983, 8, 31⟩ musterLage = .nichtModelliert ∧ heimRegelAm ⟨1983, 9, 1⟩ musterLage = .mindestens 10 ∧
+    wanderStandRegelAm ⟨1983, 8, 31⟩ 31 false = .nichtModelliert ∧
+    wanderStandRegelAm ⟨1983, 9, 1⟩ 31 false = .mindestens 1000 ∧
+    wanderGrenzeRegelAm ⟨1983, 8, 31⟩ false false = .nichtModelliert ∧
+    wanderGrenzeRegelAm ⟨1983, 9, 1⟩ false false = .mindestens 10 := by
   decide
 
 end AustrianLawLean.OoeBZG.Bienenstand
