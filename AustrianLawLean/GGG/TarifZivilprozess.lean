@@ -39,8 +39,9 @@ Hälfte der Scheidungsgebühr, nicht die volle (`ggg32_par49_einstweilige_haelft
 
 ## Annahmen
 
-* Anmerkung 5 (Besitzstörung mit Kraftfahrzeug) gibt es seit 1. Jänner 2026 (BGBl. I Nr. 112/2025) und bis 31. Dezember 2033
-  (`NOR40280380` enthält sie nicht mehr).
+* Anmerkung 5 (Besitzstörung mit Kraftfahrzeug, BGBl. I Nr. 112/2025) ist auf Verfahren anzuwenden, „bei denen die Klage nach dem
+  31. Dezember 2025 und vor dem 1. Jänner 2031 bei Gericht eingebracht wird“ (Art. VI Z 84, `NOR40279825`); `tag` ist dort der Tag
+  der Klage. Aus dem Tarif verschwindet sie erst mit 31. Dezember 2033 (`NOR40280380` enthält sie nicht mehr).
 
 ## Rechtsprechung
 
@@ -194,7 +195,7 @@ def haelfte (g : Option Nat) : Option Nat := g.map (· / 2)
     `par49`: die Ziffer des § 49 Abs 2 JN, wenn die Sache darunter fällt; sie verbindet sich nur mit `klage` und
     `halbierterTatbestand` (Anm 9 zweiter Satz), sonst keine Antwort. `viertelVomTarif` siehe Lesarten.
     Vor dem 1. Oktober 2026 fällt bei `gewaltschutz` nichts an; danach entscheidet `erlassen`, ob die Verfügung erlassen wurde
-    (`none`: unbekannt, keine Antwort). Anm 5 gibt es seit 1. Jänner 2026 (davor gewöhnlicher Tarif).
+    (`none`: unbekannt, keine Antwort). Anm 5 gilt für Klagen vom 1. Jänner 2026 bis 31. Dezember 2030 (sonst gewöhnlicher Tarif).
     @key 10002667/art1p32/t1/satz3, art1p32/t1/satz4, art1p32/t1/satz7, art1p32/t1/satz9, art1p32/t1/satz10 -/
 def tp1 (v : Verfahren) (par49 : Option Ziffer49) (e : Ende) (wert : Nat) (tag : Datum)
     (viertelVomTarif : Wertung := .offen) : Option Hoehe :=
@@ -216,7 +217,7 @@ def tp1 (v : Verfahren) (par49 : Option Ziffer49) (e : Ende) (wert : Nat) (tag :
       else erlassen.map (fun b =>
         if Zahlungspflicht.schuldner7 (.verfuegungAnm9 b) tag = some [] then .fest 0 else .fest 20500)
     | .kfzStoerung, none =>
-      if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.lt ⟨2033, 12, 31⟩ tag then basis.map (fun g => .fest (ermaessigt g e))
+      if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.le ⟨2031, 1, 1⟩ tag then basis.map (fun g => .fest (ermaessigt g e))
       else
         let pauschale : Nat := if Datum.lt tag ⟨2026, 8, 1⟩ then 7000 else 7400
         match e with
@@ -225,14 +226,14 @@ def tp1 (v : Verfahren) (par49 : Option Ziffer49) (e : Ende) (wert : Nat) (tag :
         | .ausgetragen => basis.map .fest
 
 /-- Anm 2a: Der Vergleich über eine im streitigen Verfahren zu begehrende Leistung im Außerstreitverfahren kostet die halbe
-    Pauschalgebühr; die dort entrichtete Gebühr wird „nicht einzurechnen“, beide fallen an. -/
+    Pauschalgebühr; die dort entrichtete Gebühr ist „nicht einzurechnen“, beide fallen an. -/
 def vergleichImAusserstreit (wert ausserstreitGebuehr : Nat) (tag : Datum) : Option Nat :=
   (haelfte (grundgebuehr 1 wert tag)).map (· + ausserstreitGebuehr)
 
 /-- Anm 5 letzter Satz: Der Erhöhungsbetrag (Differenz zur Tarifgebühr) wird mit Beendigung der ersten Tagsatzung fällig.
     @key 10002667/art1p32/t1/satz1 -/
 def kfzErhoehungsbetrag (wert : Nat) (tag : Datum) : Option Nat :=
-  if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.lt ⟨2033, 12, 31⟩ tag then none
+  if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.le ⟨2031, 1, 1⟩ tag then none
   else match tp1 .kfzStoerung none .ausgetragen wert tag, tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis wert tag with
     | some (.fest voll), some (.fest pauschal) => some (voll - pauschal)
     | _, _ => none
@@ -792,10 +793,10 @@ example : tp1 .kfzStoerung none .ausgetragen 100000 ⟨2026, 12, 24⟩ = some (.
 example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 7, 31⟩ = some (.fest 7000) := by decide
 example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2025, 12, 31⟩ = some (.fest 14000) := by decide
 example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 1, 1⟩ = some (.fest 7000) := by decide
-example : tp1 .kfzStoerung none .vorZustellung 100000 ⟨2034, 1, 1⟩ = some (.fest 3700) := by decide
+example : tp1 .kfzStoerung none .vorZustellung 100000 ⟨2031, 1, 1⟩ = some (.fest 3700) := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2026, 12, 24⟩ = some 7400 := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2025, 12, 31⟩ = none := by decide
-example : kfzErhoehungsbetrag 100000 ⟨2034, 1, 1⟩ = none := by decide
+example : kfzErhoehungsbetrag 100000 ⟨2031, 1, 1⟩ = none := by decide
 example : sozialgerichtlicherDolmetscher 2 ⟨2026, 12, 24⟩ = some 51000 := by decide
 example : sozialgerichtlicherDolmetscher 1 ⟨2025, 4, 1⟩ = some 24100 := by decide
 example : sozialgerichtlicherDolmetscher 1 ⟨2024, 1, 1⟩ = some 19600 := by decide
@@ -868,12 +869,12 @@ example : sonderpauschale 3 ⟨2026, 10, 1⟩ = some 67100 := by decide
 example : tp1 .klage none .ausgetragen 0 ⟨2023, 8, 1⟩ = some (.fest 2500) := by decide
 example : tp1 (.gewaltschutz (some true)) none .ausgetragen 0 ⟨2026, 10, 1⟩ = some (.fest 20500) := by decide
 example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 8, 1⟩ = some (.fest 7400) := by decide
-example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2033, 12, 31⟩ = some (.fest 7400) := by decide
-example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2034, 1, 1⟩ = some (.fest 14800) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2030, 12, 31⟩ = some (.fest 7400) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2031, 1, 1⟩ = some (.fest 14800) := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2025, 12, 31⟩ = none := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2026, 1, 1⟩ = some 7000 := by decide
-example : kfzErhoehungsbetrag 100000 ⟨2033, 12, 31⟩ = some 7400 := by decide
-example : kfzErhoehungsbetrag 100000 ⟨2034, 1, 1⟩ = none := by decide
+example : kfzErhoehungsbetrag 100000 ⟨2030, 12, 31⟩ = some 7400 := by decide
+example : kfzErhoehungsbetrag 100000 ⟨2031, 1, 1⟩ = none := by decide
 example : rechtsmittel 2 .berufungOderRevision none 0 ⟨2023, 8, 1⟩ = some 2000 := by decide
 example : rechtsmittel 2 (.gewaltschutz (some false)) none 0 ⟨2026, 9, 30⟩ = some 0 := by decide
 example : rechtsmittel 2 (.gewaltschutz (some false)) none 0 ⟨2026, 10, 1⟩ = some 22400 := by decide
