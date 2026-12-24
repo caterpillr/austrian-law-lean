@@ -3,6 +3,7 @@ import AustrianLawLean.GmbHG.Generalversammlung34
 import AustrianLawLean.GmbHG.Geschaeftsanteile75
 import AustrianLawLean.GmbHG.Beschlussanfechtung41
 import AustrianLawLean.UmgrStG.Gesellschaftsrecht
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Verschmelzung (§§ 96 bis 101 GmbHG)
@@ -412,10 +413,10 @@ inductive Unterlage97 where
   | aufsichtsratsbericht
   deriving DecidableEq, Repr
 
-/-- **§ 97 Abs 1 Satz 1 mit § 221a Abs 2 Z 3 AktG:** Ist eine Zwischenbilanz nötig? Wenn das letzte Geschäftsjahr ‚mehr als sechs Monate vor dem Abschluß des Verschmelzungsvertrages oder der Aufstellung des Entwurfs abgelaufen ist‘ (`Datum.plusMonate`).
+/-- **§ 97 Abs 1 Satz 1 mit § 221a Abs 2 Z 3 AktG:** Ist eine Zwischenbilanz nötig? Wenn das letzte Geschäftsjahr ‚mehr als sechs Monate vor dem Abschluß des Verschmelzungsvertrages oder der Aufstellung des Entwurfs abgelaufen ist‘. Zurückgerechnet vom Abschluss (OGH RS0116195, 5Ob137/01k: Rückberechnungsfrist; fehlt der entsprechende Tag, gilt der letzte Tag des Monats; `Grundlagen.DatumZurueck.monateZurueck`): nötig, wenn das Geschäftsjahr vor diesem Tag endet. Vorwärts vom Geschäftsjahresende zu rechnen, gäbe am Monatsende ein anderes Ergebnis (31. August mit Ende 28. Februar).
     * @key 10001720/p97/abs1/satz1 -/
 def zwischenbilanzNoetig97 (geschaeftsjahrEnde abschluss : KalenderTag) : Bool :=
-  decide ((Datum.plusMonate geschaeftsjahrEnde.val 6).toTag < abschluss.val.toTag)
+  decide (geschaeftsjahrEnde.val.toTag < (AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck abschluss.val 6).toTag)
 
 /-- **§ 97 Abs 1 Satz 1 (‚unbeschadet von § 100‘):** Die ‚gemäß § 221a Abs. 2 AktG erforderlichen Unterlagen‘: Vertrag und Jahresabschlüsse stets, die Zwischenbilanz, wenn nötig (`zwischenbilanzNoetig97`), Verschmelzungsbericht, Prüfungsbericht und Bericht des Aufsichtsrats nur, wenn sie zu erstatten sind (nach § 100 entfallen sie bei Verzicht oder ohne Verlangen; Eingabe).
     * @key 10001720/p97/abs1/satz1 -/
@@ -887,6 +888,7 @@ theorem downstream96_wortlaut_und_rechtsprechung :
 /-- **§ 97 Abs 1 Satz 1 und 3:** Geschäftsjahr bis 31. 12. 2025, Vertrag am 1. 7. 2026: Zwischenbilanz nötig, am 30. 6. 2026 nicht. Ohne Bericht und Prüfung nur Vertrag und Jahresabschlüsse; den Bericht zu übersenden ist dann ‚nicht geregelt‘. Einreichung und Veröffentlichung nicht erforderlich, Bereitstellung und Auflegung `offen`. -/
 theorem unterlagen97_beispiele :
     zwischenbilanzNoetig97 (kt 2025 12 31) (kt 2026 7 1) = true ∧ zwischenbilanzNoetig97 (kt 2025 12 31) (kt 2026 6 30) = false ∧
+    zwischenbilanzNoetig97 (kt 2026 2 28) (kt 2026 8 31) = false ∧ zwischenbilanzNoetig97 (kt 2026 2 27) (kt 2026 8 31) = true ∧
     erforderlicheUnterlagen97 false false false false = [.vertrag, .jahresabschluesse] ∧
     erforderlicheUnterlagen97 true true false true = [.vertrag, .jahresabschluesse, .zwischenbilanz, .verschmelzungsbericht, .aufsichtsratsbericht] ∧
     erforderlicheUnterlagen97 false false true false = [.vertrag, .jahresabschluesse, .pruefungsbericht] ∧
