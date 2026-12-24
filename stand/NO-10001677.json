@@ -191,6 +191,930 @@
         "NOR40072211"
       ],
       "notiz": "Übermittlung letztwilliger Anordnungen an den Gerichtskommissär; Abs 2 (Vorbehalt des § 152 Abs 3 AußStrG) seit 1. 8. 2026 aufgehoben"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40015640",
+      "hash": "sha256:44a8ffe372845c2b902ae0d34f805bb782f59018fe1cbdcfb0dec12fe0a44c22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40015641",
+      "hash": "sha256:d0650f662ec8c821b6e9e3a39f1632697841a63c39f4ae79094d38d6fefbd842",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40015642",
+      "hash": "sha256:dcc21130d7c5b313396c5211407a4e2920538e2febcae815e6d80d3a6915c0e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40015643",
+      "hash": "sha256:0c11995fd21f5d0ea267f1380ccb9b86e38485beac968eae7321ec32aaef1cc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40015644",
+      "hash": "sha256:b1edda32c27fc02e2676d05af16ae60eb8197a5f75493870f46b794a1fdbaa67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40015645",
+      "hash": "sha256:c6d68d744533f7a4bc16f1686909868497143e4a476446b9a974c5bbd3fa71a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40015646",
+      "hash": "sha256:c8e2b911021bad9fef705137ead698aca6e5a9de9a4aad9d88bf3d4b0d61011b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40015647",
+      "hash": "sha256:631fa84b35c54ab474db8dd770f2c2eaa90cc9e3bf37da530fcec25f3d9c90fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40015648",
+      "hash": "sha256:e8857b1a89ddb0b4302d9bd8e2b225aee7ec0a55453c24b487c5d3d030c6b98b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Einfuehrung1871.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40132265",
+      "hash": "sha256:172c165bc45af5598ac7687ef0848003a972ee95eb753842ac6ca9d567d38420",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40182066",
+      "hash": "sha256:ac6f7b7e2ff7c2b75beedecfce68efd89ddaef946bc07c3e78129473d9a5cdb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40015650",
+      "hash": "sha256:bbd7e59e7d8a63babea57d78aed2926060ce6635e275068b5017baa22ef89f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40015653",
+      "hash": "sha256:f62646c75f350df3e7b85e6bd32656b0b10ab5a65cca33d1b681c7d843852191",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40156003",
+      "hash": "sha256:4bf647559b4137acf84cf14e247c096496d77d2b94192c540630b4daa057f544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40094839",
+      "hash": "sha256:b09324cad5cbda369c0b120c03699e6d9860b3a9c1b3776fe4077399dbe4b3f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40072098",
+      "hash": "sha256:0fbc63af1b552e3ad32d93830ab90f4de5c1060d9d5e9b7d11a495b8a93945a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VollstreckbarerNotariatsakt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40015652",
+      "hash": "sha256:a1ae402ba47fc1c65cf11bf4a7023182a0a16f167afd099915baad063f2c6a20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VollstreckbarerNotariatsakt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "NOR40066098",
+      "hash": "sha256:5b1deedb34d27f5925eb1970e836a76db8eba86e09b8c21dd342d0fa3e227446",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VollstreckbarerNotariatsakt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40244391",
+      "hash": "sha256:d85a708aaf0bb9c794812008a73268570af28474d36e8be60ac1686e50eb2d77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Studium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40015657",
+      "hash": "sha256:6b23c9e90242a196664e039eb87f67d5ba833ea664bedc23b9a564c04263f90a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Besetzung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40114710",
+      "hash": "sha256:b04a28fd7085bc558a2616cb1f0384310abf1c2348e7b0371bea58cae2e4f1da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Besetzung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40263734",
+      "hash": "sha256:aab41b95ce0b1ae4b36af1cfc68d452b3ff699e7e6821a8c6d71864473c5ad66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Besetzung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40015661",
+      "hash": "sha256:02ab41a318f0cf88574a5163fd8f128cb18ca42ff287f6afe74c328e93563e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Besetzung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40182067",
+      "hash": "sha256:c26b5224d294552fbc7cf7203cf9c913751c69bb07b2b67ccc47ae6178b94ca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/SiegelUndSignatur.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40114711",
+      "hash": "sha256:605d536799e3790c31f9e98e88ad194ea9280a76904a346550d42d6c320c6ab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsantritt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40015664",
+      "hash": "sha256:fc3dbb91fc0df7acfb8ae942cff32a64e627c2c3fa768bef238197bcf3121f52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsantritt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40114712",
+      "hash": "sha256:38dfc7518256b450db070dad947af1c0e941267a254d472a2b3157145fd6f239",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsantritt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40072127",
+      "hash": "sha256:999ef16e64da82bd93f112f1ee5fde33c12b13dc99a6097895ad8b346be7bfe7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsantritt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40015667",
+      "hash": "sha256:361b37195092093d124efe9016bcbbfbe2ca8856b2c93ba6c8f9fbfce8b35856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsantritt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40221767",
+      "hash": "sha256:16069745c8f47e236b9fbe6a0bae36de6c608205661514d43459f6040cfc16b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/AmtsendeUndAbwesenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40072129",
+      "hash": "sha256:5b2f615317a5683defe83478d89565d87ccf402668777b8d356e32f5a44550de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/AmtsendeUndAbwesenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40156004",
+      "hash": "sha256:320d9668bc7cc053fde78d50588654536750ca66464058b8a5ca563bd8086895",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/AmtsendeUndAbwesenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40072130",
+      "hash": "sha256:a6fb84bab0b5fc454d2057d3ab01e88653f7670dd7e863fe8db83cffdb64fd86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotarPartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40263735",
+      "hash": "sha256:5fc0326e9f4f4922783accc7fe9f403d068a6840d5616f67f59124d0c5ac7286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotarPartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40263736",
+      "hash": "sha256:eff8f6ba2e22730fe8815f782ae2037e5dae044862df263b5283e0ed9dd58e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotarPartnerschaft.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40263737",
+      "hash": "sha256:2d7c5db9260e657ef4a0ce5d9c33188cc7905a2171263a2c1cb1f01a75d7c7f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/PartnerschaftErfordernisse.lean"
+      ],
+      "notiz": "nur Z 2 in AustrianLawLean/NO/NotarPartnerschaft.lean zitiert und bei § 22 gerechnet; § 25 nicht erledigt (NO Paket 2)"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40244393",
+      "hash": "sha256:e798b9e65aeef9dee8dc3b8bcce5058f91f588d486ab0bc4be49c647b907734c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Befangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40015683",
+      "hash": "sha256:408bc02da5c36b801c488928695fcbf749ffe0aa7375a38a7b9406024aa8b75f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Befangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40015684",
+      "hash": "sha256:1b997f14a532d7cd98085e6f5f1beea0030e1db764934f886cc19a4efd136b43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Befangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40015685",
+      "hash": "sha256:48b7dbfeb9b89f82b68b91e3643f066abb0511a37c419cc9463342f419f1f5aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Befangenheit.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40263738",
+      "hash": "sha256:dd86eca1c94ed9df9ec5a132403d733e07418da8c480f6d97dde05f9d3d620cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/GeldwaescheSorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36b",
+      "dokumentnummer": "NOR40221779",
+      "hash": "sha256:0db913ffb25c9bde425e2d4ac04aaecb102f8eb8686186e7f69accdd2aa1f6a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/GeldwaescheSorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36d",
+      "dokumentnummer": "NOR40221780",
+      "hash": "sha256:8798e0216f7f3a66b7250c2dd11e09f8a3017356d8655566d472203f98e9cd09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/GeldwaescheSorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36e",
+      "dokumentnummer": "NOR40190351",
+      "hash": "sha256:745d0df17b059b0bba554ef055a91c9bc1fe38e1d62412ec01065926e55b4238",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/GeldwaescheSorgfalt.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40094846",
+      "hash": "sha256:12b1538aa8059d2f06f4dbc92d5f0ade18fe9eb6b831528a502b0d015026cce2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kanzlei.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40072133",
+      "hash": "sha256:b7482de5e03f7c184edd68136067c74c38724bce07c844ce8cb23be0639a7c37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kanzlei.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40263740",
+      "hash": "sha256:5302153d58b02a6fe1ea84031552c4fee7dc76797cbb71c101242baeccefd8ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsaktAufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40015702",
+      "hash": "sha256:6c83b565c4c1a26b4c6ff3ca8420c2e98db19bf436de782dfa8e2e70fd0c2e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsaktAufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40072150",
+      "hash": "sha256:2c1821174b119d328d0fe954cece023213085ce8b78cdd5e564e1c7e24a36c9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsaktAufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40263741",
+      "hash": "sha256:f7d062d15f119dd695268602c519937d786b14ecfbd2b8f27d477e514b8fb06d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsaktAufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40072139",
+      "hash": "sha256:8c449b2fe67541ef7697ce43be89bdffadf7fa20c22d1f6d8590b34a19ff9456",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40015694",
+      "hash": "sha256:c4d53d2acfdf36f585db3d255b4b4c647e4136fa39e978132004756423a518b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40015695",
+      "hash": "sha256:2c9baa9e208e7e553567067d8a6a210c3ad9ab0153e46645dc9e6bd0be1c641e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40072142",
+      "hash": "sha256:adda34da3468fdaab7b90dd7cc9107496cbf03bf663c20d9c80ccc381e53d65a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40072145",
+      "hash": "sha256:7ef85e5fb6af2aa9aa51bbd536efc6dff112746e4e7126140bf37d71811b7b45",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40221782",
+      "hash": "sha256:e88575035c827401def2967442ecb118f96f2f36770a9250d0a21d49ec2442cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40072147",
+      "hash": "sha256:b523cf7fd1a9cb6a05d01284936a028d48be0d83c6b3c78c9f1aed81c55f4d51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40015700",
+      "hash": "sha256:910b9c78ac76586af31c9af9798f6614c04ee15949cfb601a441aeeaeb2405c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/NotariatsurkundeForm.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40015675",
+      "hash": "sha256:fde6e0b98b3b3cda229ad06c4b9f0f88dd05abcb00f7b52c9b409f4c3c7d615a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/PartnerschaftErfordernisse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40015676",
+      "hash": "sha256:6ac2be8a49603adc9fb328c624f447b23c15bc0179d61d2f2c1be2c42e7558bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/PartnerschaftErfordernisse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40015677",
+      "hash": "sha256:f30b6debe976e5dc2da00b766999053b402ac2f911543e68f25b5927b30da525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/PartnerschaftErfordernisse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40015678",
+      "hash": "sha256:20cdece47431cb4fe566a8ed40ecf986145a0266e5eb436e23c75fa19df5ff3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/PartnerschaftErfordernisse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36f",
+      "dokumentnummer": "NOR40196783",
+      "hash": "sha256:63f3e7fa5c783df45a3c3844e465eea3bc06b0580a41c1c1ba9c8a5b793ad681",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/PolitischExponiert.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "36c",
+      "dokumentnummer": "NOR40216574",
+      "hash": "sha256:4bb82d1f76f1cfd5bfca888bac2c302272e66c3422087a10cca30748c2aa6c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Verdachtsmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40190353",
+      "hash": "sha256:b9f44351a320f02159d34df0a2ad042fbc768e63cfc65aaf0ab799a0d04445e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40015687",
+      "hash": "sha256:70e32280faea75d5a091f45bcf248cb313607a5088489d6e36241f120d2724e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40015688",
+      "hash": "sha256:88c66082c3284fad8521ba96f59c3d2988bc4220730b98bf449eb623a0c841bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40072134",
+      "hash": "sha256:8b640f7a2d6ece0d1976a4ef01a3105584c869ff3a54d071489b059f0738a4be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40182068",
+      "hash": "sha256:1fb67e6e3991156340c171f2dc291b63601e9ae723ff281612ea0afac8838bc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40097901",
+      "hash": "sha256:e5780f58a6bef82247dad3f2070f05d0cedd6265dbe9b5f68b68121618b6687d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40015692",
+      "hash": "sha256:8239dea269e338707ef021d3021414dc449cd3e70b99cfe0921ad80b50693383",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/VerwahrungUndPflichten.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -308,7 +308,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen", 9: "Kleine Vorschriften"}
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
-    1: "EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG StVfG OTPG NAeG UVG VKG AussStrG GKTG NTG ErbStG AerzteG KAKuG StKAG OoeKAG SKAG TirKAG Krankenanstalten GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG "
+    1: "EheG EPG KBGG EKPG FamZeitbG FMedG IVFFondsG FLAG PatVG StVfG OTPG NAeG UVG VKG AussStrG GKTG NTG ErbStG AerzteG KAKuG StKAG OoeKAG SKAG TirKAG Krankenanstalten GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG WrLBG BKJHG WKJHG KKJHG TKJHG StKJHG "
        "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG",
     2: "AMPFG AMSG KliBG WHKZG GebBremseG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
@@ -324,7 +324,7 @@ THEMA_GESETZ = {
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
-       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
+       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
        "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
@@ -1741,6 +1741,8 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
+    "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
@@ -1764,6 +1766,7 @@ FRAGEN_GRUPPE = {
     "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
     "Kinderschutz": 1,  # AustrianLawLean/Fragen/Kinderschutz.lean
     "JungeErwachsene": 1,  # AustrianLawLean/Fragen/JungeErwachsene.lean (Kinder- und Jugendhilfe)
+    "JungeErwachsene2": 1,  # AustrianLawLean/Fragen/JungeErwachsene2.lean (Kinder- und Jugendhilfe, Tirol und Steiermark)
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
@@ -1809,6 +1812,7 @@ FRAGEN_GRUPPE = {
     "Heime": 2,  # AustrianLawLean/Fragen/Heime.lean (Landes-Heimrecht: Anzeigen, Fristen, Anwendungsbereich)
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,
+    "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
 }
 
 

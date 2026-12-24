@@ -45,7 +45,7 @@ Abgefragt außerdem: Norm „RATG“ beim OGH (347 Treffer, erste Seite gelesen)
 ## Nicht modelliert
 
 * Welche Fassung für welche Klage gilt, außer der Anordnung des § 26a Abs 8 Z 1: Die Fassung vor der Novelle 112/2025 ist nur als Wortlaut-Vergleich modelliert (`bewertungVorfassung`), nicht mit ihrem zeitlichen Anwendungsbereich. Das Modell sagt für Klagen vor 2026 und ab 2031 nichts über den Betrag; die Folgefassung ab 1. Jänner 2034 ist nicht gelesen.
-* In diesem Modul nicht: die übrigen Z des § 10 und die Tarifposten 1 bis 9 mit ihren Beträgen und Abschnitten. Bemessungsgrundlage, Bemängelung und Neufestsetzung (§§ 4 bis 9, 11 bis 14) stehen in `AustrianLawLean.RATG.Bemessungsgrundlage.grundlage4`, `AustrianLawLean.RATG.BewertungBemaengeln.bemaengelung`, `AustrianLawLean.RATG.MehrereAnsprueche.werte12`.
+* In diesem Modul nicht: die übrigen Z des § 10. Die Tarifposten 1 bis 9 stehen in `AustrianLawLean.RATG.Tariftabelle`, `AustrianLawLean.RATG.Schriftsaetze` und den weiteren Modulen der Anlage 1. Bemessungsgrundlage, Bemängelung und Neufestsetzung (§§ 4 bis 9, 11 bis 14) stehen in `AustrianLawLean.RATG.Bemessungsgrundlage.grundlage4`, `AustrianLawLean.RATG.BewertungBemaengeln.bemaengelung`, `AustrianLawLean.RATG.MehrereAnsprueche.werte12`.
 * Die tatsächliche Erledigung in der ersten Tagsatzung: das Modell nimmt die Tatsache als Eingabe, es prüft nicht, ob eine Tagsatzung stattfand.
 * Kostenersatz, Pauschalbeträge und die Frage, wer die Kosten zu tragen hat; die Rundung nach § 1 Abs 1 steht in `AustrianLawLean.RATG.Geltung.ratgRunden`.
 

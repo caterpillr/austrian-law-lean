@@ -28,7 +28,9 @@ Elternteilen.“
 * **„wenn“ oder „nur wenn“.** Abs 1 sagt „können … gewährt werden, wenn …“, nicht „nur wenn“, und nennt zwei Bedingungen: Erziehungshilfen
   bei 18 und die dringende Notwendigkeit. Sind beide erfüllt, ist die Bedingung des Abs 1 erfüllt. Fehlt eine, hängt die Antwort an der
   Eingabe `nurWenn` (Voreinstellung `offen`): Mit `ja` ist sie „nein“, sonst „offen“, denn ein „wenn“ allein sagt für diesen Fall nichts
-  (`kkjhg_ohne_erziehungshilfe`, `kkjhg_dringend_nicht_notwendig`). Die Eingabe gilt für beide Bedingungen gleich. Für die Zustimmung und
+  (`kkjhg_ohne_erziehungshilfe`, `kkjhg_dringend_nicht_notwendig`). Die Eingabe gilt für beide Bedingungen gleich. **Analogie:**
+  Zum gleich gebauten § 31 StKJHG nennt der VwGH (Ra 2024/11/0149, 22. 10. 2025, Rz 24) beide Bedingungen als Voraussetzung; zu
+  Kärnten ist das nicht entschieden, die Eingabe bleibt. Für die Zustimmung und
   die fortdauernde Notwendigkeit trägt Abs 2 („nur …“) die notwendige Bedingung ausdrücklich.
 * **Befugnis.** „können … gewährt werden“: `hilfeMoeglich = ja` heißt, die Hilfe darf gewährt werden, nicht dass sie gewährt werden muss.
   Das ist eine Angabe zur Bedeutung von `ja`, kein bewiesener Befund.

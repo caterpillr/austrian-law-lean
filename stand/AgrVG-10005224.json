@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10005224",
+  "indizes": [
+    "40/01 Verwaltungsverfahrensgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "AgrVG",
+      "gesetzesnummer": "10005224",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40151826",
+      "hash": "sha256:5b2ee022f907a06c9f9d7bf9e45de7029add419fb8ab725bdd352821d14a7946",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ]
+    }
+  ]
+}

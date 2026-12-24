@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 
 /-!
@@ -43,6 +44,9 @@ Zitate:
 * **§ 61 VersVG:** „Der Versicherer ist von der Verpflichtung zur Leistung frei, wenn der
   Versicherungsnehmer den Versicherungsfall vorsätzlich oder durch grobe Fahrlässigkeit herbeiführt.“
 
+* **§ 96 Abs 1 VersVG** (`NOR12037690`): „Nach dem Eintritt eines Versicherungsfalles ist jeder Teil berechtigt, das
+  Versicherungsverhältnis zu kündigen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -55,6 +59,14 @@ Abfrage `ris.py judikatur "VersVG §6 Abs3 D" --gericht Justiz`:
   nicht modelliert.
 * **RS0086335** (OGH): Nach § 6 Abs 3 VersVG in der Fassung der VersVG-Nov 1994 steht dem Versicherungsnehmer auch bei »schlicht vorsätzlichen Obliegenheitsverletzungen« der
   Kausalitätsgegenbeweis offen (Modell: Vorsatz ohne Beeinflussungsvorsatz, `einfluss = false`).
+
+* **Fristende am freien Tag** (Abfrage `ris.py judikatur "ABGB §903" --gericht Justiz`, 24. Dezember 2026, 19 Rechtssätze):
+  OGH RS0017537 (`ECLI:AT:OGH0002:1992:RS0017537`): »§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).«
+  OGH RS0122645 (`ECLI:AT:OGH0002:2007:RS0122645`): »Zwar müssen Erklärungen innerhalb materiell-rechtlicher Fristen zugehen, sodass die Absendung im Gegensatz zu prozessualen Fristen nicht genügt.«
+  Das Fristenablauf-Hemmungsgesetz BGBl 1961/37, auf das sich RS0017537 bezieht, ist seit 31. Dezember 2011 aufgehoben (laut `Grundlagen.Fristende`; das Gesetz
+  selbst hier nicht gelesen). Für Fristenden bis 2011 erfasste es laut derselben Stelle den Karfreitag; das Modell lässt ihn auch dort `offen` (vorsichtiger als nötig).
+  Gegenlinie OGH RS0017546 (zu § 38 Abs 1 VersVG, siehe `VersVG.Praemienverzug`): »§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.« Nach unserer Lesart ist sie durch die neuere Rechtsprechung
+  (7 Ob 157/07z, 1 Ob 55/13i: alle materiellrechtlichen Fristen des Privatrechts) überholt; ausdrücklich aufgehoben wurde sie nicht.
 
 **Ausnahme vom Kündigungszwang (Issue #23):** Nach **OGH RS0080523** besteht der Kündigungszwang des § 6 Abs 1 VersVG »nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis davon erlangt hat«, dass ein nicht mit der gehörigen Fahrerlaubnis ausgestatteter berechtigter Fahrer den Unfallwagen gelenkt hat. Der OGH wendet das auch auf andere Obliegenheiten an: **OGH 3. 6. 2009, 7 Ob 33/09t** (Schneedruck, Obliegenheit vor dem Schadensfall, (`ECLI:AT:OGH0002:2009:0070OB00033.09T.0603.000`) »Sachen, bei versicherten Gebäuden vor allem das Dachwerk, ordnungsgemäß in Stand zu halten«, vereinbarte Sicherheitsvorschrift) (`ECLI:AT:OGH0002:2009:0070OB00033.09T.0603.000`): »Im Übrigen besteht
 der Kündigungszwang dann nicht, wenn der Versicherer erst nach dem Schadensfall Kenntnis von der
@@ -99,9 +111,15 @@ Schloss: **Analogie**).
 Obliegenheit der Äquivalenz, der Gefahrminderung oder einer bloßen Meldung dient, entscheidet der Aufrufer
 (`Zweck`). Trifft Äquivalenz und Gefahrminderung zusammen, gilt zuerst der Kausalitätsvorbehalt des
 Abs 2, dann der Verhältnisabzug des Abs 1a. (3) Die Monatsfrist rechnet kalendermonatsweise wie
-`AVG.Fristen.plusMonate`; die Verschiebung auf den nächsten Werktag (§ 903 ABGB) ist nicht modelliert.
+`AVG.Fristen.plusMonate`. Endet der Monat an einem Samstag, Sonntag oder Feiertag, genügt der Zugang am nächsten
+Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, `Grundlagen.Fristende`, `Regel.zivilrecht`; Anwendung der allgemeinen Regel:
+die Abfrage ‚VersVG §6‘ mit den Suchworten ‚Kündigung Monatsfrist‘ nennt nur RS0080523, keine Entscheidung zum
+Fristende); am Karfreitag bleibt es offen (Issue #832). Maßgeblich ist der Zugang (RS0122645).
 (4) Bei „soweit“ (Abs 2, Abs 3 Satz 2) liefert das Modell nur den Ausgang `soweitKausal`; den Umfang
-bestimmt der Aufrufer.
+bestimmt der Aufrufer. (5) Es gibt keine abweichende Vereinbarung (§ 903 Satz 3 ABGB: ‚vorbehaltlich gegenteiliger Vereinbarung‘); eine Abweichung
+von § 6 Abs 1 bis 3 und 5 zum Nachteil des Versicherungsnehmers könnte der Versicherer nach § 15a Abs 1 VersVG nicht geltend machen (Wortlaut in
+`VersVG.Beendigung`). Bei der Kündigung des Versicherers ist ein Ausschluss der Verschiebung für den Versicherungsnehmer günstig und darum durch § 15a
+nicht gesperrt.
 
 ## Nicht modelliert
 
@@ -120,6 +138,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VersVG.Obliegenheit
 
 open AVG.Fristen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.WertungSchnittstelle
+open Grundlagen.Fristende (Fristkalender Regel argKalender)
 
 /-- Grad des Verschuldens an der Obliegenheitsverletzung (Parameter des Aufrufers; § 6 Abs 1, 3 und
     § 61 VersVG unterscheiden unverschuldet, Fahrlässigkeit, grobe Fahrlässigkeit und Vorsatz). -/
@@ -174,7 +195,7 @@ structure Verletzung where
   urkundeZugegangen : Bool := true
   /-- Tag, an dem der Versicherer von der Verletzung Kenntnis erlangt hat (§ 6 Abs 1 Satz 2). -/
   kenntnis : Datum := ⟨2026, 1, 1⟩
-  /-- Tag der Kündigung durch den Versicherer, falls er gekündigt hat (§ 6 Abs 1 Satz 2). -/
+  /-- Tag, an dem die Kündigung des Versicherers zugeht (RS0122645), falls er gekündigt hat (§ 6 Abs 1 Satz 2). -/
   kuendigung : Option Datum := none
   /-- Der Versicherer hat von der Verletzung erst nach dem Versicherungsfall Kenntnis erlangt: Dann
       besteht der Kündigungszwang des § 6 Abs 1 Satz 3 nicht (OGH RS0080523, 7 Ob 33/09t). -/
@@ -202,19 +223,36 @@ inductive Folge where
   /-- Leistungsfreiheit nur soweit die Verletzung Einfluss hatte (§ 6 Abs 2, Abs 3 Satz 2); der Umfang
       ist nicht modelliert. -/
   | soweitKausal
+  /-- Ob die Kündigung binnen eines Monats erfolgte, ist offen (Ende am Karfreitag), und davon hängt die
+      Folge ab. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 1 Satz 2 und 3: Der Versicherer hat innerhalb eines Monats nach Kenntnis gekündigt. -/
-def kuendigungRechtzeitig (kenntnis : Datum) (kuendigung : Option Datum) : Bool :=
+/-- § 6 Abs 1 Satz 2 und 3: Der Versicherer hat innerhalb eines Monats nach Kenntnis gekündigt. `kuendigung` ist der
+    Tag, an dem die Kündigung zugeht (RS0122645). Endet der Monat an einem Samstag, Sonntag oder Feiertag, genügt der
+    nächste Werktag (`Regel.zivilrecht`; Annahme 3); `offen` nur beim Karfreitag. -/
+def kuendigungRechtzeitig (kenntnis : Datum) (kuendigung : Option Datum)
+    (k : Fristkalender := argKalender) : Wertung :=
   match kuendigung with
-  | none => false
-  | some k => decide (k.toTag ≤ (plusMonate kenntnis 1).toTag)
+  | none => .nein
+  | some d => (Regel.zivilrecht.ende k (plusMonate kenntnis 1).toTag).rechtzeitig d.toTag
 
-/-- § 6 Abs 1 Satz 2: Der Versicherer darf kündigen, wenn die Verletzung (vor dem Versicherungsfall)
-    nicht unverschuldet war und er es binnen eines Monats nach Kenntnis tut. -/
-def darfKuendigen (v : Verletzung) (heute : Datum) : Bool :=
-  decide (v.zeitpunkt = .vorVersicherungsfall) && decide (v.verschulden ≠ .unverschuldet)
-    && decide (heute.toTag ≤ (plusMonate v.kenntnis 1).toTag)
+/-- § 6 Abs 1 Satz 2: Der Versicherer darf wegen der Verletzung kündigen, wenn sie (vor dem Versicherungsfall)
+    nicht unverschuldet war und er es binnen eines Monats nach Kenntnis tut. Für Obliegenheiten nach dem Versicherungsfall sagt § 6 Abs 1 nichts, und
+    nach § 96 Abs 1 ist nach dem Eintritt eines Versicherungsfalles jeder Teil zur Kündigung berechtigt: `offen`. -/
+def darfKuendigen (v : Verletzung) (heute : Datum) (k : Fristkalender := argKalender) : Wertung :=
+  match v.zeitpunkt with
+  | .nachVersicherungsfall => .offen
+  | .vorVersicherungsfall =>
+    if v.verschulden = .unverschuldet then .nein else kuendigungRechtzeitig v.kenntnis (some heute) k
+
+/-- § 6 Abs 1a und 2 vor dem Versicherungsfall, wenn die Voraussetzung der Kündigung erfüllt oder entbehrlich ist. -/
+def folgeNachKuendigung (v : Verletzung) : Folge :=
+  if v.zweck.bloesseMeldung && decide (v.verschulden ≠ .vorsatz) then .keineLeistungsfreiheit
+  else if v.zweck.gefahrminderung && !v.einfluss then .keineLeistungsfreiheit
+  else if v.zweck.aequivalenz then .anteilig
+  else if v.zweck.gefahrminderung then .soweitKausal
+  else .leistungsfrei
 
 /-- § 6 Abs 1, 1a, 2, 3 und 5 VersVG: Folge der Obliegenheitsverletzung. Zuerst die Voraussetzungen
     für jede Leistungsfreiheit (Vereinbarung; bei Fahrlässigkeit Abs 5), dann je nach Zeitpunkt:
@@ -224,19 +262,18 @@ def darfKuendigen (v : Verletzung) (heute : Datum) : Bool :=
       Äquivalenz anteilig (Abs 1a Satz 1);
     * nach dem Versicherungsfall: nur bei Vorsatz oder grober Fahrlässigkeit (Abs 3 Satz 1); ohne
       Beeinflussungsvorsatz nur soweit Einfluss (Abs 3 Satz 2). -/
-def folge (v : Verletzung) : Folge :=
+def folge (v : Verletzung) (k : Fristkalender := argKalender) : Folge :=
   if !v.leistungsfreiheitVereinbart then .keineLeistungsfreiheit
   else if v.verschulden.fahrlaessig && !v.urkundeZugegangen then .keineLeistungsfreiheit
   else match v.zeitpunkt with
   | .vorVersicherungsfall =>
     if v.verschulden = .unverschuldet then .keineLeistungsfreiheit
-    else if !v.kenntnisErstNachFall && !kuendigungRechtzeitig v.kenntnis v.kuendigung then
-      .keineLeistungsfreiheit
-    else if v.zweck.bloesseMeldung && decide (v.verschulden ≠ .vorsatz) then .keineLeistungsfreiheit
-    else if v.zweck.gefahrminderung && !v.einfluss then .keineLeistungsfreiheit
-    else if v.zweck.aequivalenz then .anteilig
-    else if v.zweck.gefahrminderung then .soweitKausal
-    else .leistungsfrei
+    else if v.kenntnisErstNachFall then folgeNachKuendigung v
+    else (match kuendigungRechtzeitig v.kenntnis v.kuendigung k with
+      | .ja => folgeNachKuendigung v
+      | .nein => .keineLeistungsfreiheit
+      | .offen =>
+        if folgeNachKuendigung v = .keineLeistungsfreiheit then .keineLeistungsfreiheit else .offen)
   | .nachVersicherungsfall =>
     if v.verschulden = .unverschuldet || v.verschulden = .leichteFahrlaessigkeit then
       .keineLeistungsfreiheit
@@ -247,8 +284,8 @@ def folge (v : Verletzung) : Folge :=
 /-- Folge nach dem reinen Wortlaut des § 6 Abs 1 Satz 3: Der Kündigungszwang gilt ausnahmslos, auch wenn
     der Versicherer erst nach dem Versicherungsfall Kenntnis erlangt (kein Beleg im Wortlaut für die
     Ausnahme; siehe `## Spannungen`). Das Modell selbst verwendet `folge`. -/
-def folgeWortlaut (v : Verletzung) : Folge :=
-  folge { v with kenntnisErstNachFall := false }
+def folgeWortlaut (v : Verletzung) (k : Fristkalender := argKalender) : Folge :=
+  folge { v with kenntnisErstNachFall := false } k
 
 /-- Spannung (§ 6 Abs 1 Satz 3 gegen OGH RS0080523, 7 Ob 33/09t): Erfährt der Versicherer erst nach dem
     Versicherungsfall von der vorsätzlichen Verletzung und hat er nie gekündigt, ist er nach der
@@ -258,7 +295,7 @@ theorem folge_wortlaut_ne_rechtsprechung :
                     kenntnisErstNachFall := true } = .keineLeistungsfreiheit ∧
     folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
             kenntnisErstNachFall := true } = .leistungsfrei := by
-  decide
+  decide +kernel
 
 /-- § 6 Abs 1a Satz 1: Leistung des Versicherers bei Verletzung einer Äquivalenzobliegenheit, in Cent.
     Leistungsfreiheit tritt nur im Verhältnis ein, in dem die vereinbarte hinter der tarifmäßigen
@@ -296,24 +333,50 @@ example :
             zweck := { aequivalenz := true }, kuendigung := some ⟨2026, 1, 31⟩ } = .anteilig ∧
     folge { zeitpunkt := .nachVersicherungsfall, verschulden := .groberFahrlaessigkeit,
             beeinflussungsvorsatz := true } = .leistungsfrei := by
-  decide
+  decide +kernel
 
-/-- Beispiel: Kündigung nach Ablauf des Monats (Kenntnis 1. Jänner, Kündigung 2. Februar); erfährt der
+/-- Beispiel: Kündigung nach Ablauf des Monats (Kenntnis 1. Jänner 2026, der Monat endet am Sonntag, 1. Februar; Kündigung am Dienstag, 3. Februar); erfährt der
     Versicherer erst nach dem Versicherungsfall davon, ändert die späte Kündigung nichts. -/
 example :
     folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnisErstNachFall := true,
-            kuendigung := some ⟨2026, 2, 2⟩ } = .leistungsfrei ∧
+            kuendigung := some ⟨2026, 2, 3⟩ } = .leistungsfrei ∧
     folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnisErstNachFall := true }
       = .leistungsfrei ∧
     folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz,
-            kuendigung := some ⟨2026, 2, 2⟩ } = .keineLeistungsfreiheit ∧
-    kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 1⟩) = true ∧
-    kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 2⟩) = false ∧
+            kuendigung := some ⟨2026, 2, 3⟩ } = .keineLeistungsfreiheit ∧
+    kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 2⟩) = .ja ∧
+    kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 2, 3⟩) = .nein ∧
     darfKuendigen { zeitpunkt := .vorVersicherungsfall, verschulden := .leichteFahrlaessigkeit }
-      ⟨2026, 1, 20⟩ = true ∧
+      ⟨2026, 1, 20⟩ = .ja ∧
     darfKuendigen { zeitpunkt := .vorVersicherungsfall, verschulden := .unverschuldet }
-      ⟨2026, 1, 20⟩ = false := by
-  decide
+      ⟨2026, 1, 20⟩ = .nein ∧
+    darfKuendigen { zeitpunkt := .nachVersicherungsfall, verschulden := .vorsatz }
+      ⟨2026, 1, 20⟩ = .offen := by
+  decide +kernel
+
+/-- Eine Kündigung, die bis zum rechnerischen Ende des Monats zugeht, ist in jedem Kalender rechtzeitig: Die
+    Verschiebung über freie Tage verlängert die Frist nur. -/
+theorem kuendigung_bis_rechnerisch_rechtzeitig {k : Fristkalender} (kenntnis d : Datum)
+    (h : d.toTag ≤ (plusMonate kenntnis 1).toTag) : kuendigungRechtzeitig kenntnis (some d) k = .ja :=
+  Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
+
+/-- Anwendung: Kenntnis am 1. Jänner 2026, Zugang am 30. Jänner. -/
+example : kuendigungRechtzeitig ⟨2026, 1, 1⟩ (some ⟨2026, 1, 30⟩) = .ja :=
+  kuendigung_bis_rechnerisch_rechtzeitig _ _ (by decide)
+
+/-- **Karfreitag:** Kenntnis am 26. Februar 2027, der Monat endet am Karfreitag, 26. März. Eine Kündigung, die am
+    Ostermontag zugeht, lässt die Folge offen; hätte die Verletzung auch bei rechtzeitiger Kündigung keine Folge (bloße
+    Meldung, grob fahrlässig), steht „keine Leistungsfreiheit“ trotzdem fest. -/
+example :
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnis := ⟨2027, 2, 26⟩,
+            kuendigung := some ⟨2027, 3, 29⟩ } = .offen ∧
+    folge { zeitpunkt := .vorVersicherungsfall, verschulden := .groberFahrlaessigkeit, kenntnis := ⟨2027, 2, 26⟩,
+            zweck := { bloesseMeldung := true }, kuendigung := some ⟨2027, 3, 29⟩ } = .keineLeistungsfreiheit ∧
+    kuendigungRechtzeitig ⟨2027, 2, 26⟩ (some ⟨2027, 3, 29⟩) = .offen ∧
+    darfKuendigen { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnis := ⟨2027, 2, 26⟩ }
+      ⟨2027, 3, 29⟩ = .offen := by
+  decide +kernel
 
 /-- Beispiel (Nicht-Leerheit von `meldung_nur_bei_vorsatz`): Eine bloße Meldung, vorsätzlich verletzt
     und rechtzeitig gekündigt, führt zur Leistungsfreiheit; bei grober Fahrlässigkeit nicht. -/
@@ -323,24 +386,24 @@ example :
     folge { zeitpunkt := .vorVersicherungsfall, verschulden := .groberFahrlaessigkeit,
             zweck := { bloesseMeldung := true }, kuendigung := some ⟨2026, 1, 31⟩ }
       = .keineLeistungsfreiheit := by
-  decide
+  decide +kernel
 
 /-- Befund: Unverschuldete Verletzung einer Obliegenheit vor dem Versicherungsfall führt nie zur
     Leistungsfreiheit (§ 6 Abs 1 Satz 1). -/
-theorem unverschuldet_nie_leistungsfrei (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
-    (hv : v.verschulden = .unverschuldet) : folge v = .keineLeistungsfreiheit := by
+theorem unverschuldet_nie_leistungsfrei {k : Fristkalender} (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
+    (hv : v.verschulden = .unverschuldet) : folge v k = .keineLeistungsfreiheit := by
   simp [folge, hz, hv]
 
 /-- Befund: Nach dem Versicherungsfall bleibt eine leicht fahrlässige Verletzung folgenlos
     (§ 6 Abs 3 Satz 1). -/
-theorem nach_leicht_nie_leistungsfrei (v : Verletzung) (hz : v.zeitpunkt = .nachVersicherungsfall)
-    (hv : v.verschulden = .leichteFahrlaessigkeit) : folge v = .keineLeistungsfreiheit := by
+theorem nach_leicht_nie_leistungsfrei {k : Fristkalender} (v : Verletzung) (hz : v.zeitpunkt = .nachVersicherungsfall)
+    (hv : v.verschulden = .leichteFahrlaessigkeit) : folge v k = .keineLeistungsfreiheit := by
   simp [folge, hz, hv, Verschulden.fahrlaessig]
 
 /-- Befund (§ 6 Abs 5): Ist die Obliegenheit fahrlässig verletzt und waren dem Versicherungsnehmer
     die Bedingungen oder eine andere Urkunde mit der Obliegenheit nicht zugegangen, so folgt nichts. -/
-theorem ohne_urkunde_keine_folge (v : Verletzung) (hf : v.verschulden.fahrlaessig = true)
-    (hu : v.urkundeZugegangen = false) : folge v = .keineLeistungsfreiheit := by
+theorem ohne_urkunde_keine_folge {k : Fristkalender} (v : Verletzung) (hf : v.verschulden.fahrlaessig = true)
+    (hu : v.urkundeZugegangen = false) : folge v k = .keineLeistungsfreiheit := by
   simp [folge, hf, hu]
 
 /-- Befund (§ 6 Abs 1 Satz 3): Hat der Versicherer überhaupt nicht gekündigt (`kuendigung = none`), kann
@@ -348,31 +411,32 @@ theorem ohne_urkunde_keine_folge (v : Verletzung) (hf : v.verschulden.fahrlaessi
     dem Versicherungsfall von der Verletzung (`kenntnisErstNachFall`, OGH RS0080523, 7 Ob 33/09t; siehe
     `kenntnis_nach_fall_kein_kuendigungszwang`). Die verspätete Kündigung zeigt das Beispiel oben
     (`kuendigungRechtzeitig`). -/
-theorem ohne_kuendigung_keine_leistungsfreiheit (v : Verletzung)
+theorem ohne_kuendigung_keine_leistungsfreiheit {k : Fristkalender} (v : Verletzung)
     (hz : v.zeitpunkt = .vorVersicherungsfall) (hk : v.kuendigung = none)
     (hn : v.kenntnisErstNachFall = false) :
-    folge v = .keineLeistungsfreiheit := by
+    folge v k = .keineLeistungsfreiheit := by
   simp [folge, hz, hk, hn, kuendigungRechtzeitig]
 
 /-- Befund (OGH RS0080523, 7 Ob 33/09t): Erfährt der Versicherer erst nach dem Versicherungsfall von der
     Verletzung, hängt die Leistungsfreiheit nicht von einer Kündigung ab; ohne Kündigung bleibt sie
     erhalten, wenn die übrigen Voraussetzungen vorliegen (hier: vorsätzliche Verletzung, Bedingungen
     zugegangen). -/
-theorem kenntnis_nach_fall_kein_kuendigungszwang (v : Verletzung)
+theorem kenntnis_nach_fall_kein_kuendigungszwang {k : Fristkalender} (v : Verletzung)
     (hz : v.zeitpunkt = .vorVersicherungsfall) (hv : v.verschulden = .vorsatz)
-    (hk : v.kuendigung = none) (hn : v.kenntnisErstNachFall = true)
+    (_hk : v.kuendigung = none) (hn : v.kenntnisErstNachFall = true)
     (hz1 : v.leistungsfreiheitVereinbart = true) (hm : v.zweck.bloesseMeldung = false)
     (hg : v.zweck.gefahrminderung = false) (ha : v.zweck.aequivalenz = false) :
-    folge v = .leistungsfrei := by
-  simp [folge, hz, hv, hk, hn, hz1, hm, hg, ha, Verschulden.fahrlaessig]
+    folge v k = .leistungsfrei := by
+  simp [folge, folgeNachKuendigung, hz, hv, hn, hz1, hm, hg, ha, Verschulden.fahrlaessig]
 
 /-- Befund (§ 6 Abs 1a Satz 2): Bei einer bloßen Meldung (vor dem Versicherungsfall) kann es nur dann zu
     einer Folge kommen, wenn die Obliegenheit vorsätzlich verletzt wurde. -/
-theorem meldung_nur_bei_vorsatz (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
-    (hm : v.zweck.bloesseMeldung = true) (hf : folge v ≠ .keineLeistungsfreiheit) :
+theorem meldung_nur_bei_vorsatz {k : Fristkalender} (v : Verletzung) (hz : v.zeitpunkt = .vorVersicherungsfall)
+    (hm : v.zweck.bloesseMeldung = true) (hf : folge v k ≠ .keineLeistungsfreiheit) :
     v.verschulden = .vorsatz := by
   refine Classical.byContradiction fun hne => hf ?_
-  simp [folge, hz, hm, hne]
+  have h0 : folgeNachKuendigung v = .keineLeistungsfreiheit := by simp [folgeNachKuendigung, hm, hne]
+  cases hk : kuendigungRechtzeitig v.kenntnis v.kuendigung k <;> simp [folge, hz, h0, hk]
 
 /-- Befund (§ 6 Abs 1a Satz 1): Je höher die vereinbarte Prämie im Verhältnis zur Tarifprämie, desto
     mehr zahlt der Versicherer (monoton). Dass die Entschädigung nie überstiegen wird, beweist
@@ -411,5 +475,153 @@ theorem ruecktrittsklausel_unwirksam : ruecktrittsklauselWirksam = false := rfl
 /-- Beispiel zu § 61: Vorsatz und grobe Fahrlässigkeit, nicht aber leichte. -/
 example : herbeifuehrung .vorsatz = true ∧ herbeifuehrung .groberFahrlaessigkeit = true ∧
     herbeifuehrung .leichteFahrlaessigkeit = false := by decide
+
+/-! ## Schnittstelle für offene Ausgänge: Die offene Größe ist die Notifikation des Karfreitags -/
+
+/-- Eine offene Folge wird durch jede Folge verfeinert. -/
+instance : Verfeinerbar Folge := Verfeinerbar.flach Folge.offen
+
+/-- `kuendigungRechtzeitig` ist monoton in der Notifikation des Karfreitags. -/
+theorem kuendigungRechtzeitig_monoton (kenntnis : Datum) (kuendigung : Option Datum) (k : Fristkalender) :
+    Monoton (fun w : Wertung => kuendigungRechtzeitig kenntnis kuendigung { k with karfreitagNotifiziert := w }) := by
+  intro a a' h
+  unfold kuendigungRechtzeitig
+  cases kuendigung with
+  | none => exact Or.inr rfl
+  | some d => exact Grundlagen.Fristende.rechtzeitig_monoton (Regel.zivilrecht) k (plusMonate kenntnis 1).toTag d.toTag a a' h
+
+/-- Die Folge hängt von der Notifikation nur über die Rechtzeitigkeit der Kündigung ab. -/
+def folgeAus (v : Verletzung) (w : Wertung) : Folge :=
+  match w with
+  | .ja => folgeNachKuendigung v
+  | .nein => .keineLeistungsfreiheit
+  | .offen => if folgeNachKuendigung v = .keineLeistungsfreiheit then .keineLeistungsfreiheit else .offen
+
+/-- `folge` ist entweder von der Notifikation unabhängig und nie `offen`, oder `folgeAus` der Rechtzeitigkeit. -/
+theorem folge_form (v : Verletzung) :
+    (∃ c, c ≠ .offen ∧ ∀ k : Fristkalender, folge v k = c) ∨
+    ∀ k : Fristkalender, folge v k = folgeAus v (kuendigungRechtzeitig v.kenntnis v.kuendigung k) := by
+  have hn : folgeNachKuendigung v ≠ .offen := by
+    unfold folgeNachKuendigung
+    split
+    · simp
+    split
+    · simp
+    split
+    · simp
+    split <;> simp
+  by_cases h1 : v.leistungsfreiheitVereinbart = false
+  · exact Or.inl ⟨.keineLeistungsfreiheit, by simp, fun k => by simp [folge, h1]⟩
+  by_cases h2 : (v.verschulden.fahrlaessig && !v.urkundeZugegangen) = true
+  · exact Or.inl ⟨.keineLeistungsfreiheit, by simp, fun k => by simp [folge, h1, h2]⟩
+  cases hz : v.zeitpunkt
+  · by_cases hu : v.verschulden = .unverschuldet
+    · exact Or.inl ⟨.keineLeistungsfreiheit, by simp, fun k => by unfold folge; simp [h1, hz, hu]⟩
+    by_cases hk : v.kenntnisErstNachFall = true
+    · exact Or.inl ⟨folgeNachKuendigung v, hn, fun k => by unfold folge; simp [h1, h2, hz, hu, hk]⟩
+    refine Or.inr fun k => ?_
+    unfold folge folgeAus
+    simp only [h1, h2, hz, hu, hk]
+    cases kuendigungRechtzeitig v.kenntnis v.kuendigung k <;> simp
+  · refine Or.inl ⟨folge v argKalender, ?_, fun k => by unfold folge; simp only [hz]⟩
+    unfold folge
+    simp only [hz]
+    cases v.leistungsfreiheitVereinbart <;> cases v.verschulden <;> cases v.urkundeZugegangen <;>
+      cases v.beeinflussungsvorsatz <;> cases v.einfluss <;> decide
+
+/-- **Monotonie der Folge:** Entscheidet man die Notifikation des Karfreitags, verfeinert sich die Folge. -/
+theorem folge_monoton (v : Verletzung) (k : Fristkalender) :
+    Monoton (fun w : Wertung => folge v { k with karfreitagNotifiziert := w }) := by
+  intro a a' h
+  rcases folge_form v with ⟨c, _, hc⟩ | hc
+  · exact Or.inr (by simp only [hc])
+  have hr := kuendigungRechtzeitig_monoton v.kenntnis v.kuendigung k a a' h
+  dsimp only at hr ⊢
+  rw [hc, hc]
+  rcases hr with hr | hr
+  · rw [hr]
+    by_cases hn : folgeNachKuendigung v = .keineLeistungsfreiheit
+    · refine Or.inr ?_
+      cases kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := a' } <;> simp [folgeAus, hn]
+    · exact Or.inl (by simp [folgeAus, hn])
+  · exact Or.inr (by rw [hr])
+
+/-- `folgeNachKuendigung` ist nie `offen`. -/
+theorem folgeNachKuendigung_ne_offen (v : Verletzung) : folgeNachKuendigung v ≠ .offen := by
+  unfold folgeNachKuendigung
+  split
+  · simp
+  split
+  · simp
+  split
+  · simp
+  split <;> simp
+
+/-- Ist die Folge offen, gibt es zwei Entscheidungen der Notifikation: eine mit der Folge der rechtzeitigen Kündigung, eine ohne Leistungsfreiheit. -/
+theorem folge_offen_zwei (v : Verletzung) (k : Fristkalender) (w : Wertung)
+    (hoff : folge v { k with karfreitagNotifiziert := w } = .offen) :
+    ∃ a1 a2 : Wertung, Wertung.Verfeinert w a1 ∧ Wertung.Verfeinert w a2 ∧
+      folge v { k with karfreitagNotifiziert := a1 } = folgeNachKuendigung v ∧
+      folge v { k with karfreitagNotifiziert := a2 } = .keineLeistungsfreiheit ∧
+      folgeNachKuendigung v ≠ .keineLeistungsfreiheit := by
+  rcases folge_form v with ⟨c, hco, hc⟩ | hc
+  · rw [hc] at hoff; exact absurd hoff hco
+  rw [hc] at hoff
+  have hr : kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := w } = .offen ∧
+      folgeNachKuendigung v ≠ .keineLeistungsfreiheit := by
+    cases h : kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := w } with
+    | ja => rw [h] at hoff; exact absurd hoff (folgeNachKuendigung_ne_offen v)
+    | nein => rw [h] at hoff; cases hoff
+    | offen =>
+      rw [h] at hoff
+      refine ⟨rfl, fun hk => ?_⟩
+      simp [folgeAus, hk] at hoff
+  have hex : Exakt (fun x : Wertung => kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := x }) := by
+    intro x hx
+    unfold kuendigungRechtzeitig at hx ⊢
+    cases hk : v.kuendigung with
+    | none => rw [hk] at hx; exact absurd (show Wertung.nein ≠ .offen by simp) hx
+    | some d =>
+      rw [hk] at hx
+      exact Grundlagen.Fristende.rechtzeitig_exakt _ k _ d.toTag x hx
+  obtain ⟨a1, a2, h1, h2, e1, e2, hne⟩ := (offen_gdw wertung_maximal
+    (kuendigungRechtzeitig_monoton v.kenntnis v.kuendigung k) hex w).1 (fun hn => hn hr.1)
+  have key : ∀ x y : Wertung, Wertung.Verfeinert w x → Wertung.Verfeinert w y →
+      kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := x } = .ja →
+      kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := y } = .nein →
+      ∃ a1 a2 : Wertung, Wertung.Verfeinert w a1 ∧ Wertung.Verfeinert w a2 ∧
+        folge v { k with karfreitagNotifiziert := a1 } = folgeNachKuendigung v ∧
+        folge v { k with karfreitagNotifiziert := a2 } = .keineLeistungsfreiheit ∧
+        folgeNachKuendigung v ≠ .keineLeistungsfreiheit :=
+    fun x y hx hy hxr hyr => ⟨x, y, hx, hy, by rw [hc, hxr]; rfl, by rw [hc, hyr]; rfl, hr.2⟩
+  cases hx : kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := a1 } with
+  | offen => exact absurd hx e1
+  | ja =>
+    cases hy : kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := a2 } with
+    | offen => exact absurd hy e2
+    | ja => exact absurd (by rw [hx, hy]) hne
+    | nein => exact key a1 a2 h1 h2 hx hy
+  | nein =>
+    cases hy : kuendigungRechtzeitig v.kenntnis v.kuendigung { k with karfreitagNotifiziert := a2 } with
+    | offen => exact absurd hy e2
+    | nein => exact absurd (by rw [hx, hy]) hne
+    | ja => exact key a2 a1 h2 h1 hy hx
+
+/-- **Exaktheit der offenen Folge:** Ist die Folge offen, ergeben zwei Entscheidungen der Notifikation verschiedene Folgen. -/
+theorem folge_exakt (v : Verletzung) (k : Fristkalender) :
+    Exakt (fun w : Wertung => folge v { k with karfreitagNotifiziert := w }) := by
+  intro w hnot
+  have hoff : folge v { k with karfreitagNotifiziert := w } = .offen := Classical.byContradiction hnot
+  obtain ⟨a1, a2, h1, h2, f1, f2, hn⟩ := folge_offen_zwei v k w hoff
+  refine ⟨a1, a2, h1, h2, ?_, ?_, ?_⟩
+  · show folge v { k with karfreitagNotifiziert := a1 } ≠ .offen
+    rw [f1]; exact folgeNachKuendigung_ne_offen v
+  · show folge v { k with karfreitagNotifiziert := a2 } ≠ .offen
+    rw [f2]; simp
+  · rintro (h | h)
+    · have h' : folge v { k with karfreitagNotifiziert := a1 } = .offen := h
+      rw [f1] at h'; exact folgeNachKuendigung_ne_offen v h'
+    · have h' : folge v { k with karfreitagNotifiziert := a1 } = folge v { k with karfreitagNotifiziert := a2 } := h
+      rw [f1, f2] at h'; exact hn h'
 
 end AustrianLawLean.VersVG.Obliegenheit

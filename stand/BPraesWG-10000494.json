@@ -92,6 +92,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BPraesWG/Briefwahl.lean",
         "AustrianLawLean/BPraesWG/Ergebnis.lean"
       ]
     },
@@ -183,8 +184,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Briefwahl.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
       ]
     },
     {
@@ -200,6 +202,32 @@
         "AustrianLawLean/BPraesWG/Ergebnis.lean"
       ],
       "notiz": "nur Abs 1 lit c und d, Abs 2 lit c bis e zitiert"
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40250958",
+      "hash": "sha256:f23287b20d3b15457a48e0c63eab8966929e6dbc1b642e5743a469caa7958899",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Briefwahl.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40256589",
+      "hash": "sha256:35ac52edcda3696d3be34b911c86ebd0d3c9613b9dd3a205714b5b5a955c969f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Briefwahl.lean"
+      ]
     }
   ]
 }

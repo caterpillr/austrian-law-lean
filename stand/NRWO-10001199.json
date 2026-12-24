@@ -121,8 +121,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+        "AustrianLawLean/BPraesWG/Briefwahl.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
     },

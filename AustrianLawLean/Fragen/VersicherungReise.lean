@@ -49,15 +49,21 @@ open VersVG.Beendigung in
     Rücktrittsbelehrung am 10. Jänner bekommen. Kann ich am 5. Februar noch zurücktreten? **Antwort:**
     Ja, bei Lebensversicherungen beträgt die Rücktrittsfrist 30 Tage ab dem Tag, an dem der Vertrag
     zustande gekommen ist und ich die Informationen erhalten habe (§ 5c Abs 1 und 2 VersVG), hier ab dem
-    10. Jänner, also bis 9. Februar. Bei anderen Versicherungen wären es nur 14 Tage (bis 24. Jänner). Das
+    10. Jänner, also bis 9. Februar. Bei anderen Versicherungen wären es nur 14 Tage, hier bis Montag, 25. Jänner, weil der 14. Tag (24. Jänner)
+    ein Sonntag ist (§ 903 ABGB, Art 5 EuFrÜb). Angenommen ist: kein Großrisiko und kein Vertrag im
+    Fernabsatz (dann gälte das FAGG, § 5c Abs 7). Das
     Recht erlischt aber spätestens einen Monat nach Zugang des Versicherungsscheins samt Belehrung
     (Abs 5); ist der Schein am 10. Jänner zugegangen, wäre der 10. Februar die Grenze. -/
 theorem frage_lebensversicherung_ruecktritt :
-    status { lebensversicherung := true, zustandegekommen := ⟨2027, 1, 5⟩,
+    status { lebensversicherung := true, grossrisiko := false, fernabsatzVerbraucher := false, zustandegekommen := ⟨2027, 1, 5⟩,
              informationenVollstaendig := some ⟨2027, 1, 10⟩, abgesendet := ⟨2027, 2, 5⟩ } = .rechtzeitig ∧
-    status { zustandegekommen := ⟨2027, 1, 5⟩, informationenVollstaendig := some ⟨2027, 1, 10⟩,
-             abgesendet := ⟨2027, 2, 5⟩ } = .verfristet := by
-  decide
+    status { grossrisiko := false, fernabsatzVerbraucher := false, zustandegekommen := ⟨2027, 1, 5⟩, informationenVollstaendig := some ⟨2027, 1, 10⟩,
+             abgesendet := ⟨2027, 2, 5⟩ } = .verfristet ∧
+    status { grossrisiko := false, fernabsatzVerbraucher := false, zustandegekommen := ⟨2027, 1, 5⟩, informationenVollstaendig := some ⟨2027, 1, 10⟩,
+             abgesendet := ⟨2027, 1, 25⟩ } = .rechtzeitig ∧
+    status { grossrisiko := false, fernabsatzVerbraucher := false, zustandegekommen := ⟨2027, 1, 5⟩, informationenVollstaendig := some ⟨2027, 1, 10⟩,
+             abgesendet := ⟨2027, 1, 26⟩ } = .verfristet := by
+  decide +kernel
 
 /-! ## Pauschalreise -/
 
