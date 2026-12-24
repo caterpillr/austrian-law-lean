@@ -121,11 +121,12 @@ def fristBescheinigungen : Datum := Datum.plusJahre inkraft1997 3
 /-- § 44 Abs 2: Evidenzen sind spätestens sechs Monate nach dem Inkrafttreten zu vernichten. -/
 def fristEvidenzen : Datum := Datum.plusMonate inkraft1997 6
 
-/-- § 44 Abs 1: Sind die alten Bescheinigungen und Aufzeichnungen am Tag `heute` zu vernichten (nach Fristablauf und ohne anhängiges Verfahren)?
+/-- § 44 Abs 1: Sind die alten Bescheinigungen und Aufzeichnungen am Tag `heute` zu vernichten? Aufschub gibt nur ein Verfahren, das am 1. Juli 2000 (Ablauf der
+    drei Jahre) anhängig war und noch läuft (`verfahrenVom2000LaeuftNoch`); ein später begonnenes schiebt nichts.
 
     @key 10002936/p44/abs1 -/
-def vernichtenPflicht (heute : Datum) (verfahrenAnhaengig : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (Datum.lt fristBescheinigungen heute)) verfahrenAnhaengig.nicht
+def vernichtenPflicht (heute : Datum) (verfahrenVom2000LaeuftNoch : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (Datum.lt fristBescheinigungen heute)) verfahrenVom2000LaeuftNoch.nicht
 
 /-- § 44 Abs 2: Sind Evidenzen am Tag `heute` schon überfällig?
 
@@ -165,13 +166,14 @@ theorem ubgLoeschung_betreuung :
     betreuungLoeschen tag false true = .geprueft false := by
   decide
 
-/-- § 44: die beiden abgelaufenen Fristen (1. Juli 2000 und 1. Jänner 1998), beide Grenztage, ein anhängiges Verfahren. -/
+/-- § 44: die beiden abgelaufenen Fristen (1. Juli 2000 und 1. Jänner 1998), beide Grenztage; `.ja`/`.offen` heißt: ein am 1. Juli 2000 anhängiges Verfahren läuft (oder das ist unbekannt). -/
 theorem ubgLoeschung_alte_fristen :
     fristBescheinigungen = ⟨2000, 7, 1⟩ ∧ fristEvidenzen = ⟨1998, 1, 1⟩ ∧
     vernichtenPflicht ⟨2000, 7, 1⟩ .nein = .nein ∧ vernichtenPflicht ⟨2000, 7, 2⟩ .nein = .ja ∧
     vernichtenPflicht ⟨2024, 1, 1⟩ .ja = .nein ∧ vernichtenPflicht ⟨2024, 1, 1⟩ .offen = .offen ∧
+    vernichtenPflicht ⟨2024, 1, 1⟩ .nein = .ja ∧
     evidenzenUeberfaellig ⟨1998, 1, 1⟩ = false ∧ evidenzenUeberfaellig ⟨1998, 1, 2⟩ = true := by
-  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 /- @nicht-modelliert 10002936/p39f/abs3/satz2: Unberührtheitsklausel für andere Aufbewahrungs- und Löschungspflichten -/
 

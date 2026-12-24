@@ -142,3 +142,34 @@ Klasse 1: 3 · Klasse 2: 5 · Klasse 3: 3 · Klasse 4: 6
 | 15 | 4 | § 38 Abs 3 bei Minderjährigen; alter Wortlaut |
 | 16 | 4 | § 253 Abs 4 ABGB, ‚alte Fassung‘ ungenau |
 | 17 | 4 | Geltung alter Rechtssätze, Befund zu § 40c |
+
+## Erledigung
+
+Alle 17 Befunde am Normtext geprüft (RIS, ErläutRV 1527 BlgNR 27. GP, OGH 7 Ob 124/26z im Volltext); alle tragen. main war eingemischt; die UbG-Module bauen damit.
+
+| Nr | Erledigung |
+|---|---|
+| 1 | `gegenWeigerung` hat statt ‚missbräuchlich‘ die Wertung ‚entspricht nicht dem Willen‘; alle drei Gefahren; die Konstruktion `vertreterMissbraeuchlich` und der Parameter ‚Gericht zu spät‘ (nur § 283 Abs 3 ABGB alt, heute von der Verzögerung in § 37 erfasst) sind entfallen. § 36a Abs 1 Z 2 UbG und die ErläutRV dazu tragen § 254 Abs 3 ABGB im UbG ohne Zweifel: § 36a verdrängt § 254 Abs 1 und 2, die Ausnahme ist § 37. |
+| 2 | Schweres seelisches Leid (ErläutRV, ‚…‘) im Feld-Text, im Modulkopf und in der Frage. |
+| 3 | Frage zum Kind: Satz zu § 40d Abs 4 und § 36a Abs 2; `gerichtAbs4` und `ersetzt` im Beweis. |
+| 4 | Spannung (Wortlaut) im Modulkopf; `.offen` bei Zustimmung der Eltern ohne eigene Einwilligung des entscheidungsfähigen Kindes (`ubgMjDaten_schule_nur_eltern_offen`). |
+| 5 | `bewegungsbeschraenkung` hat die Wertung ‚durch Pflege und Erziehung gedeckt‘, neuer Ausgang `keineUnterbringung` (`ubgMj_pflege_und_erziehung`); der Satz zu § 40e selbst bleibt. |
+| 6 | `zweitesZeugnisFacharzt` hat `art`; auf Verlangen: `none`. |
+| 7 | `vernichtenPflicht`: Parameter ‚am 1. Juli 2000 anhängig und läuft noch‘; Fall ‚später begonnen‘ geprüft. |
+| 8 | `pflichten40e` (statt `mitteilungBisStunde`): Dokumentation, Grund, 72 Stunden. |
+| 9 | `tagsatzung` hat den Gegenstand (Unterbringung: `none`) und die Felder an Ort und Stelle und persönlicher Eindruck. |
+| 10 | `beruecksichtigteAntraege` entfallen, `@nicht-modelliert` mit Begründung. |
+| 11 | `pflichten39a` gibt eine Struktur; `loeschen` ist `.offen`, solange die Übernahme offen ist. |
+| 12 | Begründung zu § 42 Abs 3 Satz 3 berichtigt. |
+| 13 | Notfall-Frage beginnt mit der Unterbringung. |
+| 14 | Querverweise in `Aufnahme` und `Kontrolle` (nur Kommentare). |
+| 15 | Offene Wortlautfrage zu § 38 Abs 3 in `Ueberpruefung` und `MinderjaehrigeBehandlung`; alter Wortlaut berichtigt. |
+| 16 | § 253 Abs 4 ABGB in der Spannung; Rechtslage vor dem 2. ErwSchG (ohne starke Schmerzen) bezeichnet. |
+| 17 | Alte Rechtssätze: tragender Wortlaut verglichen (§§ 38, 38a, Stand 2013); Befund zum zweiten Zeugnis neu gefasst. |
+
+Fehlerseite § 40f: Halbsatz zur Gegenlesart. Veröffentlichte Ergebnisse älterer Module sind nicht geändert (nur Kommentare), daher keine Zeile in CORRECTIONS.md.
+
+**Mutation** (geänderte Definitionen, `-j 1`): `gegenWeigerung` 6 gültig, 1 überlebt; `zweitesZeugnisFacharzt` 10, 0; `schuleErörtern` 13, 3; `bewegungsbeschraenkung` 6, 1 (nach einer Vereinfachung neu gelaufen), `pflichten40e` ohne Überlebende;
+`vernichtenPflicht` 4, 0; `pflichten39a` und `einrichtungPflichten` 9, 1; `tagsatzung` 9, 0. Die Überlebenden sind gleichwertig (Operanden von `Wertung.und`/`oder` vertauscht; Z 2 statt Z 3 gibt dieselben Pflichten).
+
+**Offen:** `zitate_gate.py` meldet ein Zitat in `AustrianLawLean/RATG/Tarif.lean` (nicht Teil dieses Pakets, hier unverändert gegenüber main). Kein Gate, kein Vollbau, kein Linkcheck.

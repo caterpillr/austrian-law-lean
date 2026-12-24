@@ -20,6 +20,15 @@ Abgefragt: RIS (Justiz) nach Norm „UbG §40f“ und „UbG §40g“: keine Rec
 
 ## Spannungen
 
+### Schule: Zustimmt nur der Erziehungsberechtigte, obwohl das Kind entscheidungsfähig ist
+
+**Art:** Wortlaut
+
+§ 40g Abs 1 nennt die Zustimmung des Erziehungsberechtigten „oder, soweit der Minderjährige entscheidungsfähig ist, mit dessen Einwilligung“. Eine Lesart: Es sind zwei selbständige Wege, die
+Zustimmung der Eltern genügt immer. Die Gegenlesart: „soweit entscheidungsfähig“ heißt, dass es dann auf die eigene Einwilligung des Kindes ankommt; dafür spricht, dass die ErläutRV den
+Einklang mit § 39c Abs 3 betonen, wo bei Entscheidungsfähigen nur die eigene Einwilligung zählt. Die ErläutRV wiederholen sonst nur das ‚oder‘. `schuleErörtern` gibt bei Zustimmung
+der Erziehungsberechtigten ohne eigene Einwilligung des entscheidungsfähigen Minderjährigen `.offen`.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **§ 40f Abs 2 verweist auf § 32b Abs 1.** Die Betreuungsbemühung steht in § 32b Abs 3; Abs 1 regelt das Gespräch. BGBl. I Nr. 77/2023 hat denselben Verweis in § 39c Abs 3 berichtigt, in § 40f Abs 2 nicht.
@@ -28,11 +37,13 @@ Abgefragt: RIS (Justiz) nach Norm „UbG §40f“ und „UbG §40g“: keine Rec
 ## Befunde
 
 * **Die Schule erfährt ohne jede Zustimmung nichts nach § 40g** (`ubgMjDaten_schule_ohne_zustimmung`).
+* **Kann das Kind selbst entscheiden und hat nicht eingewilligt, ist offen, ob die Zustimmung der Eltern reicht** (`ubgMjDaten_schule_nur_eltern_offen`).
 
 **Annahmen:**
 
 * Übergang nach § 42 Abs 5 Z 4 (Datenverarbeitung). Die Fassung vor dem 14. Juli 2023 (ohne „erforderliche“) wird für § 40f Abs 1 nicht gerechnet.
-* „mit Zustimmung des Erziehungsberechtigten oder … mit dessen Einwilligung“ sind zwei Wege (ErläutRV).
+* „mit Zustimmung des Erziehungsberechtigten oder … mit dessen Einwilligung“: Die eigene Einwilligung des Entscheidungsfähigen und die Zustimmung für das nicht entscheidungsfähige Kind tragen sicher;
+  die Zustimmung allein für ein entscheidungsfähiges Kind ist offen (Spannung oben).
 
 ## Nicht modelliert
 
@@ -41,7 +52,7 @@ Abgefragt: RIS (Justiz) nach Norm „UbG §40f“ und „UbG §40g“: keine Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40f, 40g UbG (Auskünfte an Erziehungsberechtigte, Jugendhilfe, Schule) | `ubgMjDaten_auskunft`, `ubgMjDaten_anhoeren`, `ubgMjDaten_schule_ohne_zustimmung`, `ubgMjDaten_schule_beispiele`, `ubgMjDaten_einrichtung`
+-- Modultabelle: §§ 40f, 40g UbG (Auskünfte an Erziehungsberechtigte, Jugendhilfe, Schule) | `ubgMjDaten_auskunft`, `ubgMjDaten_anhoeren`, `ubgMjDaten_schule_ohne_zustimmung`, `ubgMjDaten_schule_nur_eltern_offen`, `ubgMjDaten_schule_beispiele`, `ubgMjDaten_einrichtung`
 
 namespace AustrianLawLean.UbG.MinderjaehrigeDaten
 
@@ -89,13 +100,16 @@ def jugendhilfeAnhoeren (verarbeitung : Option Datum) (zweckmaessig verhaeltnism
   anwendenDaten verarbeitung (Wertung.und zweckmaessig verhaeltnismaessig)
 
 /-- § 40g Abs 1: Hat der Abteilungsleiter mit der Einrichtung zu erörtern und dazu zu informieren? Zustimmung des Erziehungsberechtigten oder Einwilligung des entscheidungsfähigen
-    Minderjährigen, und zweckmäßig und verhältnismäßig.
+    Minderjährigen, und zweckmäßig und verhältnismäßig. Stimmt nur der Erziehungsberechtigte zu, obwohl das Kind entscheidungsfähig ist und nicht eingewilligt hat: `.offen` (zwei Lesarten).
 
     @key 10002936/p40g/abs1 -/
 def schuleErörtern (verarbeitung : Option Datum) (alter : Nat) (ef : Wertung) (erziehungsberechtigterStimmtZu minderjaehrigerWilligtEin : Bool)
     (zweckmaessig verhaeltnismaessig : Wertung) : Zeitlich Wertung :=
+  let fk := entscheidungsfaehigkeit alter ef
+  let kind := Wertung.ofBool minderjaehrigerWilligtEin
   anwendenDaten verarbeitung (Wertung.und (Wertung.und zweckmaessig verhaeltnismaessig)
-    (Wertung.oder (Wertung.ofBool erziehungsberechtigterStimmtZu) (Wertung.und (entscheidungsfaehigkeit alter ef) (Wertung.ofBool minderjaehrigerWilligtEin))))
+    (Wertung.oder (Wertung.und fk kind)
+      (Wertung.und (Wertung.ofBool erziehungsberechtigterStimmtZu) (Wertung.oder (Wertung.oder fk.nicht kind) .offen))))
 
 /-- Was die Einrichtung nach § 40g Abs 2 Satz 1 zu tun hat. -/
 structure Einrichtung where
@@ -138,9 +152,16 @@ theorem ubgMjDaten_schule_ohne_zustimmung (alter : Nat) (ef z v : Wertung) :
   rw [hr]
   cases z <;> cases v <;> cases entscheidungsfaehigkeit alter ef <;> simp <;> rfl
 
-/-- § 40g Abs 1: beide Wege, und die Einwilligung eines nicht entscheidungsfähigen Minderjährigen genügt nicht. -/
+/-- § 40g Abs 1: Die Zustimmung allein genügt sicher nur, wenn das Kind nicht entscheidungsfähig ist; kann es entscheiden und hat nicht eingewilligt, ist das Ergebnis offen. -/
+theorem ubgMjDaten_schule_nur_eltern_offen :
+    schuleErörtern tag 15 .ja true false .ja .ja = .geprueft .offen ∧ schuleErörtern tag 10 .ja true false .ja .ja = .geprueft .offen ∧
+    schuleErörtern tag 15 .nein true false .ja .ja = .geprueft .ja ∧ schuleErörtern tag 10 .offen true false .ja .ja = .geprueft .offen := by
+  decide
+
+/-- § 40g Abs 1: die übrigen Ausgänge. -/
 theorem ubgMjDaten_schule_beispiele :
     schuleErörtern tag 10 .nein true false .ja .ja = .geprueft .ja ∧ schuleErörtern tag 15 .offen false true .ja .ja = .geprueft .ja ∧
+    schuleErörtern tag 15 .ja true true .ja .ja = .geprueft .ja ∧ schuleErörtern tag 10 .offen true true .ja .ja = .geprueft .ja ∧
     schuleErörtern tag 10 .nein false true .ja .ja = .geprueft .nein ∧ schuleErörtern tag 10 .offen false true .ja .ja = .geprueft .offen ∧
     schuleErörtern tag 15 .ja true true .nein .ja = .geprueft .nein := by
   decide

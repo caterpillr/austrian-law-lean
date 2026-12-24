@@ -51,6 +51,7 @@ ist der für die Patientenanwälte zuständige Verein (§ 13), die Patientenanw�
 
 ## Nicht modelliert
 
+* Bei Minderjährigen: Verlangt das Kind oder die Vertretung das zweite Zeugnis, hat es ein Facharzt für Kinder- und Jugendpsychiatrie zu erstellen (§ 40c Abs 1, `UbG.Minderjaehrige.zweitesZeugnisFacharzt`).
 * Die Untersuchung und Bescheinigung im Einzelnen (§ 8 Abs 2 bis 4: Verordnung, Abklärung milderer Mittel, Inhalt der Bescheinigung), die
   Nichtaufnahme (§ 10 Abs 5 und 6), die Überstellung (RS0127805). Die Vorführung ohne Bescheinigung (§ 9 Abs 2 und 3) rechnet `UbG.Polizei`, die
   Verständigung des Gerichts (§ 17) `UbG.Verfahren`.

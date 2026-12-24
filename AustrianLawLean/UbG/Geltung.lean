@@ -208,7 +208,7 @@ theorem ubgGeltung_inKraft2023_grenztage : inKraft2023 ⟨2023, 7, 13⟩ = false
    @nicht-modelliert 10002936/p42/abs2: Inkrafttreten 1997; für § 44 siehe UbG.Loeschung
    @nicht-modelliert 10002936/p42/abs3/satz1: Inkrafttreten der Novelle 2010
    @nicht-modelliert 10002936/p42/abs3/satz2: Wechsel der Vertretung 2010, abgeschlossener Vorgang
-   @nicht-modelliert 10002936/p42/abs3/satz3: Übergang 2010, rechnet UbG.Aufnahme
+   @nicht-modelliert 10002936/p42/abs3/satz3: Übergang 2010 zu §§ 10 und 17; den Stichtag für § 17 prüft UbG.Verfahren, für § 10 rechnet kein Modul ihn (UbG.Aufnahme prüft kein Datum)
    @nicht-modelliert 10002936/p42/abs3/satz4: Übergang 2010 zur Ausfertigung des Beschlusses
    @nicht-modelliert 10002936/p42/abs3/satz5: Übergang 2010 zum Rekurs, rechnet UbG.Entscheidung
    @nicht-modelliert 10002936/p42/abs3/satz6: Übergang 2010 zur Unzulässigerklärung

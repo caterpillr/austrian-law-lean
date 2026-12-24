@@ -114,25 +114,25 @@ def uebermittlung39a (verarbeitung : Option Datum) (an : Stelle) (was : Angabe) 
     | _, _ => Erlaubnis.ofWertung erforderlich)
 
 /-- Die Pflichten eines Empfängers nach § 39a Abs 2. -/
-inductive Empfaengerpflicht where
-  /-- Geheimhaltung der Angaben über Krankheit und Betreuungsbedarf. -/
-  | geheimhaltung
-  /-- Verarbeitung nur zur Abklärung der Betreuungsübernahme und zur Betreuung. -/
-  | zweckbindung
-  /-- Unverzügliches Löschen. -/
-  | loeschen
+structure Empfaengerpflicht where
+  /-- Geheimhaltung der Angaben über Krankheit und Betreuungsbedarf (Z 1). -/
+  geheimhaltung : Bool
+  /-- Verarbeitung nur zur Abklärung der Betreuungsübernahme und zur Betreuung (Z 2 und 3). -/
+  zweckbindung : Bool
+  /-- Unverzügliches Löschen (Z 2 und 3); `.offen`, solange die Übernahme der Betreuung offen ist. -/
+  loeschen : Wertung
   deriving DecidableEq, Repr
 
-/-- § 39a Abs 2: Pflichten der Empfänger; `uebernimmt` ob die Stelle die Betreuung übernimmt (offen: noch nicht entschieden, dann noch keine Löschpflicht).
-    Für die Z 1 nur Geheimhaltung, für Z 2 und 3 Zweckbindung und Löschung.
+/-- § 39a Abs 2: Pflichten der Empfänger; `uebernimmt` ob die Stelle die Betreuung übernimmt. Für die Z 1 nur Geheimhaltung, für Z 2 und 3 Zweckbindung und,
+    wenn die Betreuung nicht übernommen wird, Löschung.
 
     @key 10002936/p39a/abs2/satz1
     @key 10002936/p39a/abs2/satz2 -/
-def pflichten39a (verarbeitung : Option Datum) (an : Stelle) (uebernimmt : Wertung) : Zeitlich (List Empfaengerpflicht) :=
+def pflichten39a (verarbeitung : Option Datum) (an : Stelle) (uebernimmt : Wertung) : Zeitlich Empfaengerpflicht :=
   anwendenDaten verarbeitung (match an with
-    | .z1 => [.geheimhaltung]
-    | .andere => []
-    | _ => .zweckbindung :: (if uebernimmt = .nein then [.loeschen] else []))
+    | .z1 => ⟨true, false, .nein⟩
+    | .andere => ⟨false, false, .nein⟩
+    | _ => ⟨false, true, uebernimmt.nicht⟩)
 
 /-! ## Sicherheitsbehörden (§ 39b) -/
 
@@ -307,7 +307,7 @@ def auskunft39c (verarbeitung : Option Datum) (f : Betreuungsfall) : Zeitlich Er
 /-- § 39c Abs 3 Satz 3: Pflichten der Einrichtungen; wie § 39a Abs 2 Satz 2.
 
     @key 10002936/p39c/abs3/satz3 -/
-def einrichtungPflichten (verarbeitung : Option Datum) (uebernimmt : Wertung) : Zeitlich (List Empfaengerpflicht) :=
+def einrichtungPflichten (verarbeitung : Option Datum) (uebernimmt : Wertung) : Zeitlich Empfaengerpflicht :=
   pflichten39a verarbeitung .z2 uebernimmt
 
 /-- Ob die Sicherheitsdienststelle zu verständigen ist. -/
@@ -409,11 +409,11 @@ theorem ubgDaten_arzt_beispiele :
     uebermittlung39a tag .andere .krankheit .ja = .geprueft .offen ∧ uebermittlung39a tag .z2 .sonstige .ja = .geprueft .offen := by
   decide
 
-/-- § 39a Abs 2: Z 1 Geheimhaltung; Z 2 und 3 Zweckbindung, Löschung bei Nichtübernahme. -/
+/-- § 39a Abs 2: Z 1 Geheimhaltung; Z 2 und 3 Zweckbindung, Löschung bei Nichtübernahme, offen solange die Übernahme offen ist. -/
 theorem ubgDaten_pflichten_beispiele :
-    pflichten39a tag .z1 .nein = .geprueft [.geheimhaltung] ∧ pflichten39a tag .z2 .nein = .geprueft [.zweckbindung, .loeschen] ∧
-    pflichten39a tag .z3 .ja = .geprueft [.zweckbindung] ∧ pflichten39a tag .z2 .offen = .geprueft [.zweckbindung] ∧
-    pflichten39a tag .andere .nein = .geprueft [] := by
+    pflichten39a tag .z1 .nein = .geprueft ⟨true, false, .nein⟩ ∧ pflichten39a tag .z2 .nein = .geprueft ⟨false, true, .ja⟩ ∧
+    pflichten39a tag .z3 .ja = .geprueft ⟨false, true, .nein⟩ ∧ pflichten39a tag .z2 .offen = .geprueft ⟨false, true, .offen⟩ ∧
+    pflichten39a tag .andere .nein = .geprueft ⟨false, false, .nein⟩ := by
   decide
 
 /-- § 39b Abs 1: die Organe. -/
@@ -471,7 +471,8 @@ theorem ubgDaten_betreuung_beispiele :
     auskunft39c tag ⟨.angehoerigerOderEinrichtung, .offen, false, false, .ja⟩ = .geprueft .nichtNachDieserBestimmung ∧
     auskunft39c tag ⟨.angehoerigerOderEinrichtung, .ja, true, false, .nein⟩ = .geprueft .nichtNachDieserBestimmung ∧
     auskunft39c tag ⟨.andere, .ja, true, true, .ja⟩ = .geprueft .offen ∧
-    einrichtungPflichten tag .nein = .geprueft [.zweckbindung, .loeschen] ∧ einrichtungPflichten tag .ja = .geprueft [.zweckbindung] := by
+    einrichtungPflichten tag .nein = .geprueft ⟨false, true, .ja⟩ ∧ einrichtungPflichten tag .ja = .geprueft ⟨false, true, .nein⟩ ∧
+    einrichtungPflichten tag .offen = .geprueft ⟨false, true, .offen⟩ := by
   decide
 
 /-- § 39c Abs 4 und 5: nur bei Nichtaufnahme; Verbot oder angenommene Gefährdung, jedes für sich. -/

@@ -32,23 +32,25 @@ Abgefragt: RIS (Justiz) nach Norm und im Volltext „§ 40b UbG“ (0 Treffer); 
 
 ## Befunde
 
-* **Das zweite Zeugnis verlangt bei Minderjährigen auch der Minderjährige oder der Vertreter** (`ubgMinderjaehrige_zweites_zeugnis`).
+* **Verlangt das Kind oder die Vertretung das zweite Zeugnis, muss es ein Facharzt für Kinder- und Jugendpsychiatrie erstellen** (`ubgMinderjaehrige_zweites_zeugnis`); verlangen können Patient und Vertretung es schon nach § 10 Abs 3, neu ist nur die Fachrichtung.
 * **Beim zweiten Sachverständigen zählt bei Minderjährigen auch das Verlangen des Abteilungsleiters** (`ubgMinderjaehrige_abteilungsleiter_zaehlt`), bei Volljährigen nicht (§ 22 Abs 1).
 
 **Annahmen:**
 
+* § 40c steht unter der Überschrift „Unterbringung ohne Verlangen“: Für eine Unterbringung auf Verlangen gibt `zweitesZeugnisFacharzt` keine Antwort.
 * „Mündig“ heißt 14 bis unter 18 Jahre (§ 21 Abs 2 ABGB); `alter` in vollendeten Jahren.
 * §§ 40, 40a, 40c knüpfen an den Beginn der Unterbringung an (§ 42 Abs 5 Z 2), § 40b an das Anhängigwerden des Verfahrens (Z 3).
 
 ## Nicht modelliert
 
+* § 40b Abs 2 Satz 2: Die Pflicht, alle Anträge inhaltlich zu berücksichtigen (auch wenn sie nicht übereinstimmen), hat kein weiteres Merkmal; eine Funktion würde nur die Eingaben weiterreichen.
 * § 40 als Verweisung: Die Antworten für Minderjährige werden in den §§ 40a bis 40g und über die Funktionen der älteren Module gerechnet.
 * Die Anhörung des Kinder- und Jugendhilfeträgers durch das Gericht (§ 40c Abs 2, Ermessen) und die Beiziehung eines Facharztes bei der Anhörung (§ 40c Abs 3, tunlichst).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40a bis 40c UbG (Anhörung der Jugendhilfe, Verfahrensfähigkeit, zweites Zeugnis, Sachverständige) | `ubgMinderjaehrige_anhoerung`, `ubgMinderjaehrige_selbstaendig`, `ubgMinderjaehrige_antraege`, `ubgMinderjaehrige_zweites_zeugnis`, `ubgMinderjaehrige_abteilungsleiter_zaehlt`
+-- Modultabelle: §§ 40a bis 40c UbG (Anhörung der Jugendhilfe, Verfahrensfähigkeit, zweites Zeugnis, Sachverständige) | `ubgMinderjaehrige_anhoerung`, `ubgMinderjaehrige_selbstaendig`, `ubgMinderjaehrige_zweites_zeugnis`, `ubgMinderjaehrige_abteilungsleiter_zaehlt`
 
 namespace AustrianLawLean.UbG.Minderjaehrige
 
@@ -56,6 +58,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ABGB.Geschaeftsfaehigkeit (minderjaehrig unmuendig)
 open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden)
+open AustrianLawLean.UbG.Voraussetzungen (Aufnahmeart)
 
 /-- § 40a Abs 1: Kann der Arzt den Kinder- und Jugendhilfeträger anhören? `.ja`: er kann; `.nein`: die Bestimmung erlaubt es nicht.
 
@@ -83,18 +86,14 @@ def abklaerungPflichten (l : Lage) (zweckmaessig verhaeltnismaessig : Wertung) :
 def handeltSelbstaendig (l : Lage) (alter : Nat) : Zeitlich (Option Wertung) :=
   anwenden .verfahren l (if minderjaehrig alter = false then none else if unmuendig alter = true then some .offen else some .ja)
 
-/-- § 40b Abs 2: Alle Anträge des Minderjährigen und des Vertreters sind inhaltlich zu berücksichtigen, auch wenn sie nicht übereinstimmen.
-
-    @key 10002936/p40b/abs2/satz2 -/
-def beruecksichtigteAntraege {α : Type} (l : Lage) (antragMinderjaehriger antragVertreter : Option α) : Zeitlich (List α) :=
-  anwenden .verfahren l (antragMinderjaehriger.toList ++ antragVertreter.toList)
-
 /-- § 40c Abs 1: Ist ein Facharzt für Kinder- und Jugendpsychiatrie zur Untersuchung und zum zweiten Zeugnis heranzuziehen? Nach erfolgter Anhörung oder Aufhebung nicht mehr
-    (§ 10 Abs 3 über § 40).
+    (§ 10 Abs 3 über § 40). `none`: Unterbringung auf Verlangen, die Bestimmung (Abschnitt „Unterbringung ohne Verlangen“) gilt nicht.
 
     @key 10002936/p40c/abs1 -/
-def zweitesZeugnisFacharzt (l : Lage) (verlangtMinderjaehriger verlangtVertreter anhoerungSchonErfolgt schonAufgehoben : Bool) : Zeitlich Bool :=
-  anwenden .ereignis l ((verlangtMinderjaehriger || verlangtVertreter) && !(anhoerungSchonErfolgt || schonAufgehoben))
+def zweitesZeugnisFacharzt (l : Lage) (art : Aufnahmeart) (verlangtMinderjaehriger verlangtVertreter anhoerungSchonErfolgt schonAufgehoben : Bool) : Zeitlich (Option Bool) :=
+  anwenden .ereignis l (match art with
+    | .aufVerlangen => none
+    | .ohneVerlangen => some ((verlangtMinderjaehriger || verlangtVertreter) && !(anhoerungSchonErfolgt || schonAufgehoben)))
 
 /-- § 40c Abs 4 iVm § 22 Abs 1: Mindestzahl der Sachverständigen bei einem Minderjährigen; auf Verlangen des Minderjährigen, des Vertreters oder des Abteilungsleiters zwei.
     Für Volljährige: `UbG.Verfahren.mindestzahlSachverstaendige`.
@@ -121,18 +120,14 @@ theorem ubgMinderjaehrige_selbstaendig :
     handeltSelbstaendig ⟨none, some ⟨2023, 6, 30⟩⟩ 15 = .nichtNeueFassung := by
   decide
 
-/-- § 40b Abs 2: widersprechende Anträge werden beide berücksichtigt. -/
-theorem ubgMinderjaehrige_antraege :
-    beruecksichtigteAntraege Geltung.neu (some true) (some false) = .geprueft [true, false] ∧
-    beruecksichtigteAntraege Geltung.neu (none : Option Bool) (some false) = .geprueft [false] ∧
-    beruecksichtigteAntraege Geltung.neu (some true) none = .geprueft [true] := by
-  decide
-
 /-- § 40c Abs 1: Verlangen eines der beiden; nach Anhörung oder Aufhebung nicht mehr. -/
 theorem ubgMinderjaehrige_zweites_zeugnis :
-    zweitesZeugnisFacharzt Geltung.neu true false false false = .geprueft true ∧ zweitesZeugnisFacharzt Geltung.neu false true false false = .geprueft true ∧
-    zweitesZeugnisFacharzt Geltung.neu false false false false = .geprueft false ∧ zweitesZeugnisFacharzt Geltung.neu true true true false = .geprueft false ∧
-    zweitesZeugnisFacharzt Geltung.neu true true false true = .geprueft false := by
+    zweitesZeugnisFacharzt Geltung.neu .ohneVerlangen true false false false = .geprueft (some true) ∧
+    zweitesZeugnisFacharzt Geltung.neu .ohneVerlangen false true false false = .geprueft (some true) ∧
+    zweitesZeugnisFacharzt Geltung.neu .ohneVerlangen false false false false = .geprueft (some false) ∧
+    zweitesZeugnisFacharzt Geltung.neu .ohneVerlangen true true true false = .geprueft (some false) ∧
+    zweitesZeugnisFacharzt Geltung.neu .ohneVerlangen true true false true = .geprueft (some false) ∧
+    zweitesZeugnisFacharzt Geltung.neu .aufVerlangen true true false false = .geprueft none := by
   decide
 
 /-- § 40c Abs 4: Das Verlangen des Abteilungsleiters zählt bei Minderjährigen; bei Volljährigen rechnet `Verfahren` die Zahl ohne ihn. -/
@@ -144,6 +139,7 @@ theorem ubgMinderjaehrige_abteilungsleiter_zaehlt :
 
 /- @nicht-modelliert 10002936/p40/t1: Verweisung auf die übrigen Abschnitte; die Funktionen für Minderjährige rechnen die Abweichungen
    @nicht-modelliert 10002936/p40b/abs2/satz1: Befugnis des Vertreters bleibt unberührt, ohne weiteres Merkmal
+   @nicht-modelliert 10002936/p40b/abs2/satz2: Pflicht zur inhaltlichen Berücksichtigung aller Anträge ohne Merkmal; eine Funktion würde nur die Eingaben weiterreichen
    @nicht-modelliert 10002936/p40c/abs2: Ermessen des Gerichts zur Anhörung der Jugendhilfe
    @nicht-modelliert 10002936/p40c/abs3: Beiziehung tunlichst, ohne weiteres Merkmal -/
 

@@ -32,14 +32,18 @@ Abgefragt: RIS (Justiz) nach Norm und im Volltext „§ 40d UbG“ und „§ 40e
   Heilbehandlung auch ohne Verlangen das Gericht entscheiden (`ubgMj_weniger_gericht`).
 * **Entscheidungsfähiger Minderjähriger, Erziehungsberechtigter verweigert.** § 40d Abs 4 erfasst nur nicht entscheidungsfähige Minderjährige. Für die besondere Heilbehandlung eines entscheidungsfähigen
   Minderjährigen, der der Erziehungsberechtigte nicht zustimmt, sieht § 40d keinen Antrag von Amts wegen und keine Ersetzung vor.
+* **Aufschiebende Wirkung nach § 38 Abs 3.** Sie hat nur der Rekurs gegen einen Beschluss „nach § 36a“; bei Minderjährigen ist § 36a Abs 1 nach den ErläutRV durch § 40d Abs 3 verdrängt. Ob ein Rekurs
+  gegen die Entscheidung nach § 40d Abs 3 oder 4 aufschiebt, sagt der Wortlaut nicht.
+* **Raumbeschränkung und Pflege und Erziehung.** § 40e Abs 1 nimmt Beschränkungen auf einen Raum nicht aus; nach 7 Ob 124/26z kann eine alterstypische, durch Pflege und Erziehung gedeckte Beschränkung gleichwohl
+  keine Unterbringung sein. Der OGH hat die Raumbeschränkung im Fall als über Pflege und Erziehung hinausgehend beurteilt.
 * **„mit dessen Einwilligung“ und Schriftform.** § 40d Abs 1 Satz 2 verlangt beide Erklärungen schriftlich; § 173 ABGB kennt für Minderjährige keine Schriftform.
 
 ## Befunde
 
 * **Wer zustimmen muss, stimmt mit § 173 ABGB überein** (`ubgMj_wie_abgb173`); § 40d verlangt bei besonderer Heilbehandlung zusätzlich die Schriftform.
-* **Starke Schmerzen allein genügen bei Gefahr im Verzug** (über § 37), § 173 Abs 3 ABGB nennt sie nicht.
+* **Ein Kind darf im Notfall auch allein wegen starker Schmerzen ohne die Erklärungen behandelt werden** (§ 37 UbG, `zustimmung40d` mit Gefahr im Verzug, `ubgMj_zustimmung_tabelle`); § 173 Abs 3 ABGB nennt Schmerzen nicht.
 * **Das Gericht entscheidet seltener als bei Erwachsenen** (`ubgMj_weniger_gericht`).
-* **Eine Beschränkung auf einen Raum ist nie krankenhaustypisch** (`ubgMj_raum_nie_typisch`).
+* **Eine Beschränkung auf einen Raum ist nie krankenhaustypisch** (`ubgMj_raum_nie_typisch`); ist sie alterstypisch und durch Pflege und Erziehung gedeckt, ist sie nach dem OGH dennoch keine Unterbringung (`ubgMj_pflege_und_erziehung`).
 
 **Annahmen:**
 
@@ -49,12 +53,12 @@ Abgefragt: RIS (Justiz) nach Norm und im Volltext „§ 40d UbG“ und „§ 40e
 
 ## Nicht modelliert
 
-* Was eine besondere Heilbehandlung ist (§ 2 Abs 3 Z 15), die Entscheidung in der Sache, § 173 ABGB außerhalb der Unterbringung.
+* Was eine besondere Heilbehandlung ist (§ 2 Abs 3 Z 15), wann eine Beschränkung durch Pflege und Erziehung gedeckt ist (7 Ob 124/26z, Einzelfall), die Entscheidung in der Sache, § 173 ABGB außerhalb der Unterbringung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 40d, 40e UbG (Behandlung Minderjähriger, Gericht, alterstypische Beschränkungen) | `ubgMj_zustimmung_tabelle`, `ubgMj_wie_abgb173`, `ubgMj_anschluss_behandlung`, `ubgMj_gericht_abs3`, `ubgMj_gericht_abs4`, `ubgMj_weniger_gericht`, `ubgMj_raum_nie_typisch`, `ubgMj_beschraenkung_beispiele`, `ubgMj_mitteilung`
+-- Modultabelle: §§ 40d, 40e UbG (Behandlung Minderjähriger, Gericht, alterstypische Beschränkungen) | `ubgMj_zustimmung_tabelle`, `ubgMj_wie_abgb173`, `ubgMj_anschluss_behandlung`, `ubgMj_gericht_abs3`, `ubgMj_gericht_abs4`, `ubgMj_weniger_gericht`, `ubgMj_raum_nie_typisch`, `ubgMj_pflege_und_erziehung`, `ubgMj_beschraenkung_beispiele`, `ubgMj_pflichten40e`
 
 namespace AustrianLawLean.UbG.MinderjaehrigeBehandlung
 
@@ -143,6 +147,8 @@ inductive MjErgebnis (α : Type) where
   | volljaehrig
   /-- § 40e Abs 1: keine Beschränkung im Sinn der §§ 33 bis 34a. -/
   | keineBeschraenkung
+  /-- Alterstypische Bewegungsbeschränkung, durch Pflege und Erziehung gedeckt: keine Unterbringung (teleologische Reduktion, OGH 7 Ob 124/26z). -/
+  | keineUnterbringung
   /-- Ob die Maßnahme alterstypisch ist, ist offen. -/
   | offen
   /-- Die §§ 33 bis 34a gelten über § 40; Ergebnis der Prüfung für Erwachsene. -/
@@ -159,9 +165,20 @@ def nach40e {α : Type} (l : Lage) (alter : Nat) (alterstypisch : Wertung) (aufE
     | .nein => .wieErwachsene x
     | .offen => .offen)
 
-/-- Die Bewegungsbeschränkung eines Minderjährigen: § 40e, sonst `UbG.Beschraenkung.pruefe` wie bei Erwachsenen (die Eingabe `volljaehrig` des Falls wird dafür gesetzt). -/
-def bewegungsbeschraenkung (l : Lage) (alter : Nat) (alterstypisch : Wertung) (b : Beschraenkung) : Zeitlich (MjErgebnis Pruefung) :=
-  nach40e l alter alterstypisch (abs3Gilt b.umfang) (pruefe { b with volljaehrig := true })
+/-- Die Bewegungsbeschränkung eines Minderjährigen: § 40e; sonst keine Unterbringung, wenn sie alterstypisch und durch Pflege und Erziehung gedeckt ist
+    (`gedecktPflegeErziehung`, OGH 7 Ob 124/26z, auch bei Beschränkung auf einen Raum); sonst `UbG.Beschraenkung.pruefe` wie bei Erwachsenen (die Eingabe
+    `volljaehrig` des Falls wird dafür gesetzt). -/
+def bewegungsbeschraenkung (l : Lage) (alter : Nat) (alterstypisch gedecktPflegeErziehung : Wertung) (b : Beschraenkung) : Zeitlich (MjErgebnis Pruefung) :=
+  match nach40e l alter alterstypisch (abs3Gilt b.umfang) (pruefe { b with volljaehrig := true }) with
+  | .geprueft .volljaehrig => .geprueft .volljaehrig
+  | .geprueft .keineBeschraenkung => .geprueft .keineBeschraenkung
+  | .geprueft r => .geprueft (match Wertung.und alterstypisch gedecktPflegeErziehung with
+    | .ja => .keineUnterbringung
+    | .nein => r
+    | .offen => .offen)
+  | .nichtNeueFassung => .nichtNeueFassung
+  | .uebergangOffen => .uebergangOffen
+  | .paragraf40ff => .paragraf40ff
 
 /-- Die Antwort der Regeln für Erwachsene (§ 34, § 34a) durch § 40e gefiltert. -/
 def mitErwachsenenRegeln (l : Lage) (alter : Nat) (alterstypisch : Wertung) : Zeitlich Zulaessigkeit → Zeitlich (MjErgebnis Zulaessigkeit)
@@ -178,11 +195,21 @@ def kontakteMj (l : Lage) (alter : Nat) (alterstypisch : Wertung) (k : Kontakt) 
 def sonstigesRechtMj (l : Lage) (alter : Nat) (alterstypisch : Wertung) (besondereVorschriftBesteht : Bool) (g : Grund) : Zeitlich (MjErgebnis Zulaessigkeit) :=
   mitErwachsenenRegeln l alter alterstypisch (UbG.Rechte.sonstigesRecht l true besondereVorschriftBesteht g)
 
-/-- § 40e Abs 2: Bis zu dieser Stunde (ab der Stunde der Durchführung gezählt) ist die Beschränkung dem Erziehungsberechtigten mitzuteilen.
+/-- Die Pflichten nach § 40e Abs 2 bei einer Beschränkung im Sinn des Abs 1. -/
+structure Pflichten40e where
+  /-- In der Krankengeschichte zu dokumentieren. -/
+  dokumentieren : Bool
+  /-- Mit Angabe des Grundes. -/
+  grundAngeben : Bool
+  /-- Bis zu dieser Stunde (ab der Stunde der Durchführung gezählt) dem Erziehungsberechtigten mitzuteilen. -/
+  mitteilungBisStunde : Nat
+  deriving DecidableEq, Repr
+
+/-- § 40e Abs 2: Dokumentation in der Krankengeschichte unter Angabe des Grundes und Mitteilung binnen 72 Stunden.
 
     @key 10002936/p40e/abs2 -/
-def mitteilungBisStunde (l : Lage) (durchfuehrungStunde : Nat) : Zeitlich Nat :=
-  anwenden .ereignis l (durchfuehrungStunde + 72)
+def pflichten40e (l : Lage) (durchfuehrungStunde : Nat) : Zeitlich Pflichten40e :=
+  anwenden .ereignis l ⟨true, true, durchfuehrungStunde + 72⟩
 
 /-! ## Sätze und Beispiele -/
 
@@ -259,13 +286,25 @@ theorem ubgMj_raum_nie_typisch {α : Type} (alter : Nat) (h : alter < 18) (t : W
   have hr : Geltung.regime .ereignis Geltung.neu = .ja := by decide
   simp [nach40e, anwenden, hr, hm]
 
+/-- § 40e Abs 1 und 7 Ob 124/26z: Eine alterstypische, durch Pflege und Erziehung gedeckte Beschränkung ist keine Unterbringung, auch auf einen Raum; ohne
+    Deckung gelten die Regeln für Erwachsene, bei offener Deckung ist nichts entschieden. -/
+theorem ubgMj_pflege_und_erziehung :
+    bewegungsbeschraenkung Geltung.neu 10 .ja .ja ⟨.einRaum, true, true, true, true, false, false⟩ = .geprueft .keineUnterbringung ∧
+    bewegungsbeschraenkung Geltung.neu 10 .ja .nein ⟨.einRaum, true, true, true, true, false, false⟩ = .geprueft (.wieErwachsene (.pflichtNichtErfuellt .mitteilung)) ∧
+    bewegungsbeschraenkung Geltung.neu 10 .ja .offen ⟨.einRaum, true, true, true, true, false, false⟩ = .geprueft .offen ∧
+    bewegungsbeschraenkung Geltung.neu 10 .nein .ja ⟨.einRaum, true, true, true, true, false, false⟩ = .geprueft (.wieErwachsene (.pflichtNichtErfuellt .mitteilung)) ∧
+    bewegungsbeschraenkung Geltung.neu 10 .offen .ja ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft .offen ∧
+    bewegungsbeschraenkung Geltung.neu 10 .offen .nein ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft .offen ∧
+    bewegungsbeschraenkung Geltung.neu 10 .nein .ja ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft (.wieErwachsene .zulaessig) ∧
+    bewegungsbeschraenkung ⟨some ⟨2023, 6, 30⟩, none⟩ 10 .ja .ja ⟨.einRaum, true, true, true, true, false, false⟩ = .nichtNeueFassung := by
+  decide
+
 /-- § 40e Abs 1: die Ausgänge, an Bewegung und Kontakten. -/
 theorem ubgMj_beschraenkung_beispiele :
-    bewegungsbeschraenkung Geltung.neu 12 .ja ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft .keineBeschraenkung ∧
-    bewegungsbeschraenkung Geltung.neu 12 .nein ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft (.wieErwachsene .zulaessig) ∧
-    bewegungsbeschraenkung Geltung.neu 12 .offen ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft .offen ∧
-    bewegungsbeschraenkung Geltung.neu 12 .ja ⟨.einRaum, true, true, true, true, false, false⟩ = .geprueft (.wieErwachsene (.pflichtNichtErfuellt .mitteilung)) ∧
-    bewegungsbeschraenkung Geltung.neu 18 .ja ⟨.mehrereRaeume, true, true, true, true, true, true⟩ = .geprueft .volljaehrig ∧
+    bewegungsbeschraenkung Geltung.neu 12 .ja .offen ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft .keineBeschraenkung ∧
+    bewegungsbeschraenkung Geltung.neu 12 .nein .nein ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft (.wieErwachsene .zulaessig) ∧
+    bewegungsbeschraenkung Geltung.neu 12 .offen .nein ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .geprueft .offen ∧
+    bewegungsbeschraenkung Geltung.neu 18 .ja .ja ⟨.mehrereRaeume, true, true, true, true, true, true⟩ = .geprueft .volljaehrig ∧
     kontakteMj Geltung.neu 12 .ja .sonstigerKontakt ⟨.nein, .nein, .nein⟩ = .geprueft .keineBeschraenkung ∧
     kontakteMj Geltung.neu 12 .nein .brief ⟨.ja, .ja, .ja⟩ = .geprueft (.wieErwachsene .nichtZulaessig) ∧
     kontakteMj Geltung.neu 12 .nein .vertreter ⟨.ja, .ja, .ja⟩ = .geprueft (.wieErwachsene .nichtZulaessig) ∧
@@ -273,8 +312,8 @@ theorem ubgMj_beschraenkung_beispiele :
     sonstigesRechtMj Geltung.neu 12 .nein true ⟨.ja, .nein, .ja⟩ = .geprueft (.wieErwachsene .besondereVorschrift) := by
   decide
 
-/-- § 40e Abs 2: 72 Stunden ab Durchführung. -/
-theorem ubgMj_mitteilung : mitteilungBisStunde Geltung.neu 10 = .geprueft 82 := by
+/-- § 40e Abs 2: Dokumentation mit Grund und 72 Stunden ab Durchführung. -/
+theorem ubgMj_pflichten40e : pflichten40e Geltung.neu 10 = .geprueft ⟨true, true, 82⟩ := by
   decide
 
 end AustrianLawLean.UbG.MinderjaehrigeBehandlung

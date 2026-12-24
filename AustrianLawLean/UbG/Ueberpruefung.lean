@@ -18,7 +18,8 @@ ein anhängiges Verfahren sei ungeachtet des Todes fortzuführen; der Patient we
 ## Rechtsprechung
 
 Abgefragt: RIS (Justiz) nach Norm „UbG §38“ und „UbG §38a“ sowie im Volltext „§ 38a UbG“ (22 Treffer); VwGH, VfGH, LVwG nach Norm „UbG §38a“ ohne Treffer.
-Die Rechtssätze zu § 38 stammen aus der Zeit vor der Novelle 2022.
+Die Rechtssätze RS0127244, RS0125865, RS0125866 (zu § 38) und RS0128806 (zu § 38a) stammen aus der Zeit vor der Novelle 2022 (Stand 2013 geprüft): Die Sätze, auf die sie sich stützen (§ 38 Abs 1 über Tagsatzung
+und Sachverständigen, Abs 2 über Niederschrift und Ausfertigung, § 38a Abs 3 mit § 28 Abs 1), lauten heute in der Sache gleich (‚Kranke‘ heißt jetzt ‚Patient‘). Ob der OGH sie weiter anwendet, ist nicht entschieden.
 
 * **OGH RS0127244** (`ECLI:AT:OGH0002:2011:RS0127244`): »Ein Rekurs ist auch ohne ein Verlangen nach der Zustellung einer Beschlussausfertigung zulässig, weil das Gericht an seine verkündete Entscheidung bereits gebunden ist.«
 * **OGH RS0125865** (`ECLI:AT:OGH0002:2010:RS0125865`): »Bei dem Erfordernis, die Entscheidung in der Niederschrift über die Tagsatzung zu beurkunden, woraus sich ergibt, dass diese Entscheidung in der Tagsatzung zu fällen und zu verkünden (vgl § 36 Abs 1 AußStrG) ist, handelt es sich um eine sanktionslose Ordnungsvorschrift.«
@@ -32,6 +33,8 @@ Die Rechtssätze zu § 38 stammen aus der Zeit vor der Novelle 2022.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **Aufschiebende Wirkung bei Minderjährigen** (§ 38 Abs 3): Sie hat nur der Rekurs gegen einen Beschluss „nach § 36a“; bei Minderjährigen ist § 36a Abs 1 nach den ErläutRV durch § 40d Abs 3 verdrängt. Ob
+  ein Rekurs gegen die Entscheidung nach § 40d Abs 3 oder 4 aufschiebt, sagt der Wortlaut nicht; `aufschiebend` antwortet nur für Beschlüsse nach § 36a.
 * **„innerhalb von sieben Tagen“** (§ 38 Abs 2 Satz 1): Der Satz nennt keinen Beginn. Gelesen wird: Das Gericht hat die Ausfertigung binnen sieben Tagen ab dem Verlangen herzustellen. Möglich wäre
   auch eine Frist für das Verlangen; § 27 stellt auf die Ausfertigung durch das Gericht ab.
 * **Verweis auf § 25 Abs 3** (§ 38 Abs 1 Satz 3): Die Novelle 2022 hat den alten § 25 Abs 3 aufgehoben; BGBl. I Nr. 77/2023 hat einen neuen Abs 3 (Videoverhandlung) und zugleich diesen Verweis eingefügt. Kein Zitierfehler.
@@ -55,7 +58,7 @@ Die Rechtssätze zu § 38 stammen aus der Zeit vor der Novelle 2022.
 ## Nicht modelliert
 
 * Die Verhandlung im Einzelnen, die Beweise und die Entscheidung in der Sache; die Anwendung der §§ 26, 28, 29 UbG, die `UbG.Kontrolle` rechnet.
-* Die alten Fassungen; § 38 Abs 1 und 3 unmittelbar vor dem 14. Juli 2023 (ohne den Verweis auf § 25 Abs 3).
+* Die alten Fassungen; unmittelbar vor dem 14. Juli 2023 fehlte in § 38 Abs 1 der Satz mit dem Verweis auf § 25 Abs 3, und Abs 3 nannte „§ 36 Abs. 2 und 3“ statt „§ 36a“.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,21 +85,42 @@ inductive Geladen where
   | sachverstaendiger
   deriving DecidableEq, Repr
 
-/-- Die Tagsatzung nach § 38 Abs 1: wer geladen ist und ob § 25 Abs 3 (Video) sinngemäß gilt. -/
+/-- Worüber das Gericht entscheiden soll. § 38 Abs 1 Satz 1 erfasst die ersten vier. -/
+inductive Gegenstand where
+  /-- Beschränkung der Bewegungsfreiheit. -/
+  | bewegungsfreiheit
+  /-- Einschränkung der Kontakte zur Außenwelt. -/
+  | kontakte
+  /-- Beschränkung eines sonstigen Rechts. -/
+  | sonstigesRecht
+  /-- Medizinische Behandlung. -/
+  | behandlung
+  /-- Die Unterbringung selbst (nicht in § 38 Abs 1). -/
+  | unterbringung
+  deriving DecidableEq, Repr
+
+/-- Die Tagsatzung nach § 38 Abs 1: wo sie stattfindet, wozu sie dient, wer geladen ist und ob § 25 Abs 3 (Video) sinngemäß gilt. -/
 structure Tagsatzung where
+  /-- An Ort und Stelle. -/
+  anOrtUndStelle : Bool
+  /-- Das Gericht hat sich einen persönlichen Eindruck vom Patienten und dessen Lage zu verschaffen. -/
+  persoenlicherEindruck : Bool
   /-- Die Geladenen. -/
   geladen : List Geladen
   /-- § 25 Abs 3 ist sinngemäß anzuwenden (ab dem 14. Juli 2023). -/
   videoSinngemaess : Bool
   deriving DecidableEq, Repr
 
-/-- § 38 Abs 1: Tagsatzung an Ort und Stelle mit persönlichem Eindruck; `sachverstaendigen` ob das Gericht ihn beizieht (es kann); `tag` der Tag der Tagsatzung.
+/-- § 38 Abs 1: Tagsatzung an Ort und Stelle mit persönlichem Eindruck vor der Entscheidung über den `gegenstand`; `none`: über ihn (Unterbringung) sagt Abs 1 nichts;
+    `sachverstaendigen` ob das Gericht ihn beizieht (es kann); `tag` der Tag der Tagsatzung.
 
     @key 10002936/p38/abs1/satz1
     @key 10002936/p38/abs1/satz2
     @key 10002936/p38/abs1/satz3 -/
-def tagsatzung (l : Lage) (sachverstaendigen : Bool) (tag : Datum) : Zeitlich Tagsatzung :=
-  anwenden .verfahren l ⟨[.vertreter, .abteilungsleiter] ++ (if sachverstaendigen = true then [.sachverstaendiger] else []), inKraft2023 tag⟩
+def tagsatzung (l : Lage) (gegenstand : Gegenstand) (sachverstaendigen : Bool) (tag : Datum) : Zeitlich (Option Tagsatzung) :=
+  anwenden .verfahren l (match gegenstand with
+    | .unterbringung => none
+    | _ => some ⟨true, true, [.vertreter, .abteilungsleiter] ++ (if sachverstaendigen = true then [.sachverstaendiger] else []), inKraft2023 tag⟩)
 
 /-- § 38 Abs 2 Satz 1: Die Ausfertigung erfolgt nur auf Verlangen des Patienten, des Vertreters oder des Abteilungsleiters; `some t` ist der Tag, bis zu dem sie
     herzustellen und allen dreien zuzustellen ist (sieben Tage ab dem Verlangen, Lesart), `none` heißt: keine Ausfertigung zu erstellen.
@@ -191,12 +215,14 @@ def rekurs38a (l : Lage) (wer : Beteiligter) (inhalt : Inhalt) (zustellung : Nat
 
 /-! ## Sätze und Beispiele -/
 
-/-- § 38 Abs 1: Sachverständiger nach Ermessen; § 25 Abs 3 gilt erst ab dem 14. Juli 2023. -/
+/-- § 38 Abs 1: an Ort und Stelle mit persönlichem Eindruck für die vier Entscheidungen, nicht für die Unterbringung; Sachverständiger nach Ermessen; § 25 Abs 3 gilt erst ab dem 14. Juli 2023. -/
 theorem ubgPruefung_tagsatzung_video :
-    tagsatzung Geltung.neu true ⟨2024, 1, 8⟩ = .geprueft ⟨[.vertreter, .abteilungsleiter, .sachverstaendiger], true⟩ ∧
-    tagsatzung Geltung.neu false ⟨2023, 7, 13⟩ = .geprueft ⟨[.vertreter, .abteilungsleiter], false⟩ ∧
-    tagsatzung Geltung.neu false ⟨2023, 7, 14⟩ = .geprueft ⟨[.vertreter, .abteilungsleiter], true⟩ ∧
-    tagsatzung ⟨none, some ⟨2023, 6, 30⟩⟩ true ⟨2024, 1, 8⟩ = .nichtNeueFassung := by
+    tagsatzung Geltung.neu .behandlung true ⟨2024, 1, 8⟩ = .geprueft (some ⟨true, true, [.vertreter, .abteilungsleiter, .sachverstaendiger], true⟩) ∧
+    tagsatzung Geltung.neu .bewegungsfreiheit false ⟨2023, 7, 13⟩ = .geprueft (some ⟨true, true, [.vertreter, .abteilungsleiter], false⟩) ∧
+    tagsatzung Geltung.neu .kontakte false ⟨2023, 7, 14⟩ = .geprueft (some ⟨true, true, [.vertreter, .abteilungsleiter], true⟩) ∧
+    tagsatzung Geltung.neu .sonstigesRecht false ⟨2024, 1, 8⟩ = .geprueft (some ⟨true, true, [.vertreter, .abteilungsleiter], true⟩) ∧
+    tagsatzung Geltung.neu .unterbringung true ⟨2024, 1, 8⟩ = .geprueft none ∧
+    tagsatzung ⟨none, some ⟨2023, 6, 30⟩⟩ .behandlung true ⟨2024, 1, 8⟩ = .nichtNeueFassung := by
   decide
 
 /-- § 38 Abs 2: Verlangt am Freitag 8. Jänner 2027: Ausfertigung bis Freitag 15. Jänner; verlangt am Samstag 9. Jänner: der siebte Tag ist ein Samstag, bis Montag 18. Jänner; ohne Verlangen keine. -/

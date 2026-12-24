@@ -13,14 +13,17 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Materialien:** ErläutRV 1527 BlgNR 27. GP, Zu § 37 UbG: die Bestimmung entspreche dem bisherigen § 37 (angeglichen an §§ 252 Abs 4, 253 Abs 3 und 254 Abs 3 ABGB), neu sei, dass der
-Patientenanwalt auch dann zu verständigen ist, wenn ein gewählter oder gesetzlicher Vertreter besteht. Zu § 37a: höchstens ‚24 Stunden‘, danach sei die Unterbringung aufzuheben.
+Patientenanwalt auch dann zu verständigen ist, wenn ein gewählter oder gesetzlicher Vertreter besteht; § 37 wolle ‚nicht bloß vor starken körperlichen Schmerzen, sondern auch vor schwerem seelischen Leid bewahren‘.
+Zu § 36a UbG: diese Bestimmung verdränge die Genehmigung und Ersetzung durch das Pflegschaftsgericht nach § 254 Abs 1 und 2 ABGB; die gerichtliche Kontrolle habe vor der Behandlung zu erfolgen, ‚es sei denn, die damit
+verbundene Verzögerung geht im Sinn des § 37 UbG‘ mit einer der Gefahren einher. Zu § 37a: höchstens ‚24 Stunden‘, danach sei die Unterbringung aufzuheben.
 
 ## Rechtsprechung
 
 Abgefragt: RIS (Justiz) nach Norm „UbG §37“ und im Volltext „§ 37 UbG“ (11 Treffer), „UbG §37a“ (0); VwGH, VfGH und LVwG nach Norm „UbG §37“ ohne Treffer.
 
-* **OGH 7 Ob 168/18h** (30. Jänner 2019, `ECLI:AT:OGH0002:2019:0070OB00168.18H.0130.000`), zu § 37 in der alten Fassung: »§ 37 UbG erlaubt unter den angegebenen Voraussetzungen eine Behandlung ohne Zustimmung bzw ohne – wirksame – gerichtliche Genehmigung, nicht aber eine Behandlung gegen den bereits wirksam erklärten Willen einer einsichtsfähigen Person oder des kompetenten Vertreters oder entgegen einer vom Gericht wirksam verweigerten Genehmigung.« Eine Ausnahme nimmt der Gerichtshof für die missbräuchliche Weigerung des Vertreters einer nicht einsichtsfähigen Person an, wenn die gerichtliche Entscheidung zu spät käme und Leben oder Gesundheit ernstlich gefährdet sind (§ 283 Abs 3 ABGB in der damaligen Fassung).
-* **OGH RS0132534** (`ECLI:AT:OGH0002:2019:RS0132534`, 7 Ob 168/18h, alte Fassung): »Einer missbräuchlichen Ausübung des Personensorgerechts kann auch gegenüber untergebrachten Personen keine endgültige Wirksamkeit zukommen.«
+* **OGH 7 Ob 168/18h** (30. Jänner 2019, `ECLI:AT:OGH0002:2019:0070OB00168.18H.0130.000`), zur Rechtslage vor dem 2. Erwachsenenschutz-Gesetz (§ 37 damals ohne starke Schmerzen): »§ 37 UbG erlaubt unter den angegebenen Voraussetzungen eine Behandlung ohne Zustimmung bzw ohne – wirksame – gerichtliche Genehmigung, nicht aber eine Behandlung gegen den bereits wirksam erklärten Willen einer einsichtsfähigen Person oder des kompetenten Vertreters oder entgegen einer vom Gericht wirksam verweigerten Genehmigung.« Eine Ausnahme nimmt der Gerichtshof für die missbräuchliche Weigerung des Vertreters einer nicht einsichtsfähigen Person an, wenn die gerichtliche Entscheidung zu spät käme und Leben oder Gesundheit ernstlich gefährdet sind (§ 283 Abs 3 ABGB in der damaligen Fassung).
+  Diese Entscheidung zur alten Rechtslage rechnet das Modul nicht mehr; heute steht die Weigerung des Vertreters gegen den Willen des Patienten in § 36a Abs 1 Z 2 UbG (§ 254 Abs 2 ABGB).
+* **OGH RS0132534** (`ECLI:AT:OGH0002:2019:RS0132534`, 7 Ob 168/18h, Rechtslage vor dem 2. Erwachsenenschutz-Gesetz): »Einer missbräuchlichen Ausübung des Personensorgerechts kann auch gegenüber untergebrachten Personen keine endgültige Wirksamkeit zukommen.«
 
 ## Spannungen
 
@@ -29,15 +32,19 @@ Abgefragt: RIS (Justiz) nach Norm „UbG §37“ und im Volltext „§ 37 UbG“
 **Art:** Höchstgericht
 
 § 37 Satz 1 sagt nur, dass die Einwilligung, die Zustimmung und die gerichtliche Entscheidung nicht erforderlich sind. Der Wortlaut könnte heißen, dass es auf eine erklärte Ablehnung im
-Eilfall nicht ankommt; OGH 7 Ob 168/18h liest § 37 (alte Fassung, gleich im Kern) als Verzicht nur auf das Einholen, nicht auf die Beachtung einer Weigerung. `gegenWeigerung` folgt dem
-Gerichtshof. Zur neuen Fassung wurde keine Entscheidung gefunden.
+Eilfall nicht ankommt; OGH 7 Ob 168/18h liest § 37 in der Fassung vor dem 2. Erwachsenenschutz-Gesetz (ohne starke Schmerzen) als Verzicht nur auf das Einholen, nicht auf die Beachtung
+einer Weigerung. `gegenWeigerung` folgt dem Gerichtshof bei der Ablehnung durch die entscheidungsfähige Person und bei einer Weigerung des Vertreters, die dem Willen des Patienten
+entspricht. Entspricht sie ihm nicht, so ist die Zustimmung des Vertreters und die gerichtliche Entscheidung im Eilfall nicht erforderlich (§ 37 iVm § 36a Abs 1 Z 2; ebenso § 254 Abs 3
+ABGB und die ErläutRV zu § 36a). Zur neuen Fassung wurde keine Entscheidung gefunden.
 
 ### Eilfall und verbindliche Patientenverfügung
 
 **Art:** Wortlaut
 
-§ 37 erwähnt die Patientenverfügung nicht. § 12 PatVG lässt die medizinische Notfallversorgung nur unberührt, wenn die Suche nach einer Verfügung Leben oder Gesundheit ernstlich gefährden würde;
-für eine bekannte verbindliche Verfügung sagt er nichts. 7 Ob 168/18h ist zur Ablehnung durch eine einsichtsfähige Person ergangen, nicht zur Verfügung. `gegenWeigerung` gibt bei
+§ 37 erwähnt die Patientenverfügung nicht. § 253 Abs 4 ABGB sagt für eine nicht entscheidungsfähige Person, die die Behandlung in einer verbindlichen Verfügung abgelehnt hat (ohne Hinweise auf
+deren Unwirksamkeit), dass die Behandlung ohne Befassung eines Vertreters unterbleiben muss; das spricht am ehesten für ‚auch im Eilfall nicht‘ (so rechnet `ABGB.ErwachsenenschutzBehandlung`).
+§ 12 PatVG lässt die medizinische Notfallversorgung nur unberührt, wenn die Suche nach einer Verfügung Leben oder Gesundheit ernstlich gefährden würde;
+für eine bekannte verbindliche Verfügung sagt er nichts, und ob § 253 Abs 4 neben § 37 UbG gilt, sagt keine der beiden Vorschriften. 7 Ob 168/18h ist zur Ablehnung durch eine einsichtsfähige Person ergangen, nicht zur Verfügung. `gegenWeigerung` gibt bei
 Gefahr im Verzug `.offen`.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
@@ -48,13 +55,14 @@ Gefahr im Verzug `.offen`.
 ## Befunde
 
 * **Ohne Verursachung durch die Verzögerung kein Eilfall** (`ubgGefahr_ohne_verzoegerung`): Die drei Gefahren allein genügen nicht.
+* **Lehnt die Vertretung gegen den Willen des Patienten ab, darf im Eilfall trotzdem behandelt werden, auch wegen starker Schmerzen** (`ubgGefahr_gegen_willen_alle_drei`); entspricht die Ablehnung seinem Willen, nicht.
 * **Die nachträgliche Verständigung trifft jeden Vertreter** (`ubgGefahr_verstaendigung_beide`).
 * **§ 37a hält die Unterbringung nur nach Maßgabe von § 32 Abs 3 Z 2 und 3 aufrecht** (`ubgGefahr_ausserhalb_rechnet_paragraf32`); eine psychiatrische Behandlung außerhalb erfasst § 37a nicht.
 
 **Annahmen:**
 
 * Die Gefahren sind Wertungen, die im Einzelfall beurteilt werden; die Verzögerung ist die durch das Einholen der in § 37 Satz 1 genannten Schritte bedingte.
-* `gegenWeigerung` für den Vertreter einer nicht entscheidungsfähigen Person, der missbräuchlich ablehnt, folgt OGH 7 Ob 168/18h (alte Fassung; heutiges Recht: § 254 Abs 2 und 3 ABGB, nicht neu geprüft).
+* `gegenWeigerung` für den Vertreter: Ob die Ablehnung dem Willen des Patienten entspricht, ist eine Wertung (§ 254 Abs 2 ABGB; im Zweifel wünscht die Person die medizinisch indizierte Behandlung). Unbekannt bleibt `.offen`.
 * Übergang: §§ 37 und 37a nach § 42 Abs 5 Z 2 (Beginn der Behandlung).
 
 ## Nicht modelliert
@@ -65,7 +73,7 @@ Gefahr im Verzug `.offen`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37, 37a UbG (Gefahr im Verzug, nachträgliche Verständigung, Behandlung außerhalb der Abteilung) | `ubgGefahr_drei_gefahren`, `ubgGefahr_ohne_verzoegerung`, `ubgGefahr_entfaellt_alle_sechs`, `ubgGefahr_verstaendigung_beide`, `ubgGefahr_weigerung_beispiele`, `ubgGefahr_missbrauch_nur_leben_oder_gesundheit`, `ubgGefahr_ausserhalb_rechnet_paragraf32`, `ubgGefahr_ausserhalb_beispiele`
+-- Modultabelle: §§ 37, 37a UbG (Gefahr im Verzug, nachträgliche Verständigung, Behandlung außerhalb der Abteilung) | `ubgGefahr_drei_gefahren`, `ubgGefahr_ohne_verzoegerung`, `ubgGefahr_entfaellt_alle_sechs`, `ubgGefahr_verstaendigung_beide`, `ubgGefahr_weigerung_beispiele`, `ubgGefahr_gegen_willen_alle_drei`, `ubgGefahr_ausserhalb_rechnet_paragraf32`, `ubgGefahr_ausserhalb_beispiele`
 
 namespace AustrianLawLean.UbG.GefahrImVerzug
 
@@ -83,7 +91,7 @@ structure Notfall where
   lebensgefahr : Wertung
   /-- Gefahr einer schweren Schädigung der Gesundheit. -/
   schwereSchaedigung : Wertung
-  /-- Starke Schmerzen. -/
+  /-- Starke Schmerzen; nach den ErläutRV zu § 37 auch schweres seelisches Leid. -/
   starkeSchmerzen : Wertung
   /-- Die Gefahr ist mit der Verzögerung der Behandlung verbunden, die durch die verzichtbaren Schritte entstünde. -/
   durchVerzoegerung : Wertung
@@ -144,25 +152,22 @@ inductive Weigerung where
   | keine
   /-- Der entscheidungsfähige Patient lehnt ab. -/
   | patient
-  /-- Der zuständige Vertreter lehnt wirksam ab. -/
+  /-- Der Vertreter des nicht entscheidungsfähigen Patienten lehnt ab (stimmt nicht zu). -/
   | vertreter
   /-- Das Gericht hat die Genehmigung wirksam verweigert. -/
   | gericht
-  /-- Der Vertreter des nicht entscheidungsfähigen Patienten lehnt missbräuchlich ab. -/
-  | vertreterMissbraeuchlich
   /-- Eine verbindliche Patientenverfügung steht entgegen. -/
   | patientenverfuegung
   deriving DecidableEq, Repr
 
-/-- Darf trotz der Weigerung nach § 37 behandelt werden? `.ja` heißt: § 37 trägt; `.nein`: er trägt nicht; `.offen`: nicht entschieden. Bei
-    missbräuchlicher Ablehnung des Vertreters nur Leben oder schwere Gesundheitsschädigung und wenn die gerichtliche Entscheidung zu spät käme (Lesart nach OGH 7 Ob 168/18h). -/
-def gegenWeigerung (n : Notfall) (gerichtZuSpaet : Wertung) : Weigerung → Wertung
+/-- Darf trotz der Weigerung nach § 37 behandelt werden? `.ja` heißt: § 37 trägt; `.nein`: er trägt nicht; `.offen`: nicht entschieden. Bei der Ablehnung
+    des Vertreters kommt es darauf an, ob sie dem Willen des Patienten entspricht (`entsprichtNichtDemWillen`, § 36a Abs 1 Z 2 UbG, § 254 Abs 2 ABGB): wenn nicht,
+    genügt der Eilfall, mit jeder der drei Gefahren; wenn doch, nicht (Lesart nach OGH 7 Ob 168/18h). -/
+def gegenWeigerung (n : Notfall) (entsprichtNichtDemWillen : Wertung) : Weigerung → Wertung
   | .keine => gefahrImVerzug n
   | .patient => .nein
-  | .vertreter => .nein
+  | .vertreter => Wertung.und (gefahrImVerzug n) entsprichtNichtDemWillen
   | .gericht => .nein
-  | .vertreterMissbraeuchlich =>
-    Wertung.und (Wertung.und (Wertung.oder n.lebensgefahr n.schwereSchaedigung) n.durchVerzoegerung) gerichtZuSpaet
   | .patientenverfuegung => Wertung.und (gefahrImVerzug n) .offen
 
 /-! ## Behandlung außerhalb der psychiatrischen Abteilung (§ 37a) -/
@@ -225,24 +230,26 @@ theorem ubgGefahr_verstaendigung_beide :
     nachtraeglich Geltung.neu false true true = .geprueft [] := by
   decide
 
-/-- Gegen eine wirksame Weigerung trägt § 37 nach der Rechtsprechung nicht; die Verfügung bleibt offen. -/
+/-- Die Ablehnung der Person und die Verweigerung des Gerichts stehen entgegen; die Verfügung bleibt offen; bei der Vertretung zählt, ob sie dem Willen entspricht. -/
 theorem ubgGefahr_weigerung_beispiele :
     gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .nein .keine = .ja ∧
     gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .patient = .nein ∧
-    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .vertreter = .nein ∧
+    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .nein .vertreter = .nein ∧
+    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .vertreter = .ja ∧
+    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .offen .vertreter = .offen ∧
+    gegenWeigerung ⟨.ja, .nein, .nein, .nein⟩ .ja .vertreter = .nein ∧
     gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .gericht = .nein ∧
-    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .vertreterMissbraeuchlich = .ja ∧
-    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .nein .vertreterMissbraeuchlich = .nein ∧
-    gegenWeigerung ⟨.ja, .nein, .nein, .nein⟩ .ja .vertreterMissbraeuchlich = .nein ∧
     gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .patientenverfuegung = .offen ∧
     gegenWeigerung ⟨.nein, .nein, .nein, .ja⟩ .ja .patientenverfuegung = .nein := by
   decide
 
-/-- Bei missbräuchlicher Weigerung genügen starke Schmerzen allein nicht (anders als ohne Weigerung). -/
-theorem ubgGefahr_missbrauch_nur_leben_oder_gesundheit :
-    gegenWeigerung ⟨.nein, .nein, .ja, .ja⟩ .ja .keine = .ja ∧
-    gegenWeigerung ⟨.nein, .nein, .ja, .ja⟩ .ja .vertreterMissbraeuchlich = .nein ∧
-    gegenWeigerung ⟨.nein, .ja, .nein, .ja⟩ .ja .vertreterMissbraeuchlich = .ja := by
+/-- § 37 iVm § 36a Abs 1 Z 2: Gegen eine dem Willen nicht entsprechende Ablehnung genügt jede der drei Gefahren, auch starke Schmerzen allein. -/
+theorem ubgGefahr_gegen_willen_alle_drei :
+    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .ja .vertreter = .ja ∧
+    gegenWeigerung ⟨.nein, .ja, .nein, .ja⟩ .ja .vertreter = .ja ∧
+    gegenWeigerung ⟨.nein, .nein, .ja, .ja⟩ .ja .vertreter = .ja ∧
+    gegenWeigerung ⟨.nein, .nein, .ja, .ja⟩ .nein .vertreter = .nein ∧
+    gegenWeigerung ⟨.nein, .nein, .nein, .ja⟩ .ja .vertreter = .nein := by
   decide
 
 /-- § 37a: Bleibt die Behandlung nicht psychiatrisch und § 3 Z 1 bestehen, entscheidet § 32 Abs 3 über die Aufhebung. -/

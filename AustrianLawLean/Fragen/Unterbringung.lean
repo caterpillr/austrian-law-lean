@@ -106,8 +106,8 @@ theorem frage_medikamente_nehmen :
 /-! ## Unterbringung: Notfall, Kinder, nachträgliche Prüfung (§§ 37, 38a, 40d UbG) -/
 
 open UbG.GefahrImVerzug in
-/-- **Frage:** Darf man mich im Notfall ohne meine Einwilligung behandeln? **Antwort:** Ja, wenn das Warten auf Aufklärung, Einwilligung oder Gericht Ihr Leben gefährden, Ihre
-    Gesundheit schwer schädigen oder starke Schmerzen bedeuten würde (§ 37 UbG). Dann werden Sie und Ihre Vertretung nicht vorher gefragt; die Vertretung wird danach verständigt.
+/-- **Frage:** Ich bin in der Psychiatrie untergebracht. Darf man mich im Notfall ohne meine Einwilligung behandeln? **Antwort:** Ja, wenn das Warten auf Aufklärung, Einwilligung oder Gericht Ihr Leben gefährden, Ihre
+    Gesundheit schwer schädigen oder starke Schmerzen bedeuten würde (§ 37 UbG). Die Erläuterungen zum Gesetz sagen, § 37 solle auch vor schwerem seelischem Leid bewahren. Dann werden Sie und Ihre Vertretung nicht vorher gefragt; die Vertretung wird danach verständigt.
     Hatten Sie schon klar abgelehnt und waren entscheidungsfähig, darf nach der Rechtsprechung zum früheren Recht trotzdem nicht behandelt werden (OGH 7 Ob 168/18h). Bei einer
     Patientenverfügung ist das nicht entschieden. Praktisch: Sagen Sie, was Sie nicht wollen, und wenden Sie sich an die Patientenanwaltschaft. In einer akuten Krise: Rettung 144
     oder Telefonseelsorge 142. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
@@ -120,13 +120,15 @@ theorem frage_notfall_behandlung :
 open UbG.MinderjaehrigeBehandlung UbG.Geltung in
 /-- **Frage:** Mein Kind ist 15 und in der Psychiatrie. Wer entscheidet über die Behandlung? **Antwort:** Kann Ihr Kind die Sache verstehen (bei 14 und älter wird das im Zweifel
     angenommen), entscheidet es selbst. Bei einem schweren Eingriff muss Ihr Kind schriftlich einwilligen und Sie als Erziehungsberechtigte schriftlich zustimmen (§ 40d Abs 1 UbG). Kann es das nicht,
-    entscheiden Sie (Abs 2). Vor der Behandlung kann das Gericht angerufen werden: von Ihrem Kind (nach Belehrung), von der Vertretung oder der Abteilungsleitung (Abs 3). Im Notfall gilt § 37.
+    entscheiden Sie (Abs 2). Vor der Behandlung kann das Gericht angerufen werden: von Ihrem Kind (nach Belehrung), von der Vertretung oder der Abteilungsleitung (Abs 3). Stimmen Sie bei einem Kind, das
+    die Sache nicht verstehen kann, nicht zu und gefährdet das sein Wohl, entscheidet das Gericht vorher von sich aus und kann die Behandlung trotz fehlender Zustimmung für zulässig erklären (Abs 4, § 36a Abs 2). Im Notfall gilt § 37.
     Praktisch: Fragen Sie nach der Patientenanwaltschaft. Hilfe für Kinder und Jugendliche: Rat auf Draht 147; in einer akuten Krise Rettung 144. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
 theorem frage_kind_behandlung :
     zustimmung40d neu 15 .offen .nein .nein = .geprueft (some (.braucht ⟨some .formfrei, none⟩)) ∧
     zustimmung40d neu 15 .ja .ja .nein = .geprueft (some (.braucht ⟨some .schriftlich, some .schriftlich⟩)) ∧
     zustimmung40d neu 15 .nein .nein .nein = .geprueft (some (.braucht ⟨none, some .formfrei⟩)) ∧
-    gerichtAbs3 neu ⟨2024, 1, 8⟩ 15 true true false false .nein = .geprueft (some .ja) := by
+    gerichtAbs3 neu ⟨2024, 1, 8⟩ 15 true true false false .nein = .geprueft (some .ja) ∧
+    gerichtAbs4 neu 15 .nein .ja .ja .nein = .geprueft (some .ja) ∧ ersetzt neu true true = .geprueft true := by
   decide
 
 open UbG.Ueberpruefung UbG.Geltung in

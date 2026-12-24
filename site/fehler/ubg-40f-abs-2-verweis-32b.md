@@ -13,7 +13,7 @@ kurz: Bei Minderjährigen ist die Kinder- und Jugendhilfe anzuhören, wenn sich 
 
 ## Was ungereimt ist
 
-Die Betreuungsbemühung steht nicht in § 32b Abs 1 (dort geht es um das Gespräch), sondern in § 32b Abs 3. In § 39c Abs 3, der denselben Verweis enthielt, hat BGBl. I Nr. 77/2023 ihn auf Abs 3 berichtigt, in § 40f Abs 2 nicht.
+Die Betreuungsbemühung steht nicht in § 32b Abs 1 (dort geht es um das Gespräch), sondern in § 32b Abs 3. In § 39c Abs 3, der denselben Verweis enthielt, hat BGBl. I Nr. 77/2023 ihn auf Abs 3 berichtigt, in § 40f Abs 2 nicht. Eine Gegenlesart ist denkbar: Die Erläuterungen (ErläutRV 1527 BlgNR 27. GP) nennen beim § 40f für die Entlassung selbst § 32b Abs 1.
 
 ## Folge
 
