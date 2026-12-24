@@ -28,9 +28,9 @@ Zu diesem Modul nicht abgefragt; die Rechtsprechung zu den Feiertagen des ARG st
 
 ## Befunde
 
-* **Gleiche Tage (`feiertage_wie_arg`, `istFeiertag_wie_arg`):** Die Liste des Feiertagsruhegesetzes und die des § 7 Abs 2 ARG nennen in
+* **Gleiche Tage (`feiertageFrg_wie_arg`, `istFeiertag_wie_arg`):** Die Liste des Feiertagsruhegesetzes und die des § 7 Abs 2 ARG nennen in
   jedem Jahr dieselben dreizehn Tage. Der Karfreitag, der 24. und der 31. Dezember fehlen in beiden.
-* **Persönlicher Feiertag (`bekanntgabe_beispiele`, `folge_arbeit_doppelt`):** Er ist kein zusätzlicher freier Tag, sondern ein
+* **Persönlicher Feiertag (`persoenlicherFeiertag_beispiele`, `folge_arbeit_doppelt`):** Er ist kein zusätzlicher freier Tag, sondern ein
   Urlaubstag, dessen Zeitpunkt man selbst bestimmt. Wer auf Ersuchen doch arbeitet, behält den Urlaubstag und bekommt Urlaubsentgelt
   und Arbeitsentgelt, das Recht ist für dieses Urlaubsjahr aber verbraucht.
 
@@ -48,7 +48,7 @@ Zu diesem Modul nicht abgefragt; die Rechtsprechung zu den Feiertagen des ARG st
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 1 § 1 Feiertagsruhegesetz 1957, § 7a ARG | `feiertage_wie_arg`, `bekanntgabe_beispiele`, `folge_arbeit_doppelt`
+-- Modultabelle: Art 1 § 1 Feiertagsruhegesetz 1957, § 7a ARG | `feiertageFrg_wie_arg`, `persoenlicherFeiertag_beispiele`, `folge_arbeit_doppelt`
 
 namespace AustrianLawLean.FeiertagsruheG.Feiertage
 
@@ -70,7 +70,7 @@ def feiertage (j : Nat) : List Tag :=
 def istFeiertag (d : Datum) : Bool := (feiertage d.jahr).contains d.toTag
 
 /-- Das Feiertagsruhegesetz und § 7 Abs 2 ARG nennen in jedem Jahr dieselben Tage. -/
-theorem feiertage_wie_arg (j : Nat) : feiertage j = AustrianLawLean.ARG.Feiertage.feiertage j := rfl
+theorem feiertageFrg_wie_arg (j : Nat) : feiertage j = AustrianLawLean.ARG.Feiertage.feiertage j := rfl
 
 /-- Ein Datum ist nach beiden Gesetzen ein Feiertag oder nach keinem. -/
 theorem istFeiertag_wie_arg (d : Datum) : istFeiertag d = AustrianLawLean.ARG.Feiertage.istFeiertag d := rfl
@@ -161,7 +161,7 @@ theorem folge_ohne_ersuchen (u a : Nat) : folge u a false true = none := rfl
 
 /-- Grenztage: Für den Urlaubstag 4. September 2026 ist der 4. Juni 2026 (Fronleichnam) der rechnerisch letzte Tag: bis 3. Juni rechtzeitig,
     am 4. Juni offen, am 5. Juni verspätet. Mündlich genügt nie. -/
-theorem bekanntgabe_beispiele :
+theorem persoenlicherFeiertag_beispiele :
     bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 3⟩ = .ja ∧
     bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 4⟩ = .offen ∧
     bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 5⟩ = .nein ∧
