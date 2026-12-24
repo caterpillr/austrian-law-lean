@@ -15,8 +15,8 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
   Informationen fehlen und das Recht nicht nach Abs 5 erloschen ist; rechtzeitig heißt Absendung nicht nach dem Ende der Frist von
   14 bzw. 30 Tagen ab dem späteren der beiden Tage (Vertrag, Informationen), das über freie Tage auf den nächsten Werktag rückt; verfristet nach
   diesem Ende; liegt das Ende am Karfreitag und kommt es darauf an, ist der Status `offen`.
-* **Der rechnerisch letzte Tag der Frist im Modell, für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`; der zweite Satz nur, wenn das Ende nicht auf einen freien Tag rückt): für jeden Beginntag
-  `b` und jede Fristlänge (14 oder 30 Tage) ist die Absendung bis zum Tag `b + 14` (bzw. `b + 30`) rechtzeitig, und, wenn das Ende nicht auf einen freien Tag rückt, am Tag danach verfristet,
+* **Der rechnerisch letzte Tag der Frist im Modell, für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`; der zweite Satz nur, wenn das rechnerische Ende auf keinen freien Tag fällt, auch nicht auf den Karfreitag): für jeden Beginntag
+  `b` und jede Fristlänge (14 oder 30 Tage) ist die Absendung bis zum Tag `b + 14` (bzw. `b + 30`) rechtzeitig, und, wenn das rechnerische Ende auf keinen freien Tag fällt, am Tag danach verfristet,
   wenn die Informationen vollständig sind, kein Erlöschen nach Abs 5 für diese Erklärung vorliegt (`erloschen … = .nein`) und kein Ausschluss nach Abs 7.
   Das gilt **nur in der Zählweise des Modells** (siehe ‚Zählweise der Rücktrittsfrist‘ unten: Beginntag nicht mitgezählt); zählt der Beginntag mit, ist der letzte Tag `b + 13` (`b + 29`).
 * **Spätere Information, spätere Absendung, längere Frist** (`spaetere_information_bleibt_rechtzeitig`, `frueher_absenden_bleibt_moeglich`,
