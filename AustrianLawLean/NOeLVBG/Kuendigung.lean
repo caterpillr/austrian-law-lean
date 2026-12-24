@@ -120,7 +120,7 @@ Kündigungsfrist auslegen.
 * § 40 Abs 1 bis 9 (Entgelt bei Dienstverhinderung), § 25 Abs 3 (Entschädigung nach unwirksamer Kündigung): nicht Gegenstand dieses Moduls.
 -/
 
--- Modultabelle: §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `frist_grenzen`, `frist_monoton`, `beispiel_anrechnung`, `ohneSchriftform_unwirksam`
+-- Modultabelle: §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `frist_grenzen`, `frist_monoton`, `beispiel_anrechnung`, `ohneSchriftform_anfechtbar`
 
 namespace AustrianLawLean.NOeLVBG.Kuendigung
 
