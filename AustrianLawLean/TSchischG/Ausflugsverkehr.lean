@@ -344,6 +344,9 @@ structure Pflichten where
   nurImGemeldetenGebiet : Bool
   /-- Die Meldungen nach § 4b Abs 1, 1b und 2 sind erstattet, soweit sie fällig waren. -/
   folgemeldungen : Bool
+  /-- Die 18-Monats-Meldung nach § 4b Abs 1a (Europäischer Berufsausweis) ist erstattet, soweit sie fällig war; § 57 Abs 1 lit i nennt
+      „§ 4b Abs. 1, 1b oder 2“, nicht Abs 1a. -/
+  ebaMeldung : Bool
   /-- Die Berufsbezeichnung ist nach § 4b Abs 3 zulässig. -/
   bezeichnungZulaessig : Wertung := .offen
   /-- Die nach § 4b Abs 4 erforderliche Aufsicht besteht (ist keine erforderlich, `ja`). -/
@@ -352,11 +355,13 @@ structure Pflichten where
   gruppenZulaessig : Wertung := .offen
   deriving Repr
 
-/-- § 57 Abs 1 lit i: der Tatbestand ist erfüllt, wenn eines der Merkmale fehlt; `nein` nur, wenn alle vorliegen. -/
+/-- § 57 Abs 1 lit i: der Tatbestand ist erfüllt, wenn eines der Merkmale fehlt; `nein` nur, wenn alle vorliegen. Fehlt nur die Meldung nach
+    § 4b Abs 1a, ist offen, ob sie mit „§ 4b Abs. 1“ mitgemeint ist (**Lesart**). -/
 def Pflichten.tatbestandLitI (p : Pflichten) : Wertung :=
   Wertung.nicht (Wertung.und p.voraussetzungen (Wertung.und p.meldungFristgerechtVollstaendig
     (Wertung.und (Wertung.ofBool (p.nurImGemeldetenGebiet && p.folgemeldungen))
-      (Wertung.und p.bezeichnungZulaessig (Wertung.und p.aufsicht p.gruppenZulaessig)))))
+      (Wertung.und p.bezeichnungZulaessig (Wertung.und p.aufsicht (Wertung.und p.gruppenZulaessig
+        (if p.ebaMeldung then .ja else .offen)))))))
 
 /-- Eine verspätete Meldung genügt für den Tatbestand, auch wenn die übrigen Merkmale offen sind. -/
 theorem verspaetete_meldung_erfuellt (p : Pflichten) (h : p.meldungFristgerechtVollstaendig = .nein) : p.tatbestandLitI = .ja := by
@@ -369,7 +374,7 @@ def strafrahmenZulaessig (cent : Nat) : Bool := decide (cent ≤ 300000)
 
 /-- Muster: alle Pflichten erfüllt. -/
 def musterPflichten : Pflichten :=
-  { voraussetzungen := .ja, meldungFristgerechtVollstaendig := .ja, nurImGemeldetenGebiet := true, folgemeldungen := true,
+  { voraussetzungen := .ja, meldungFristgerechtVollstaendig := .ja, nurImGemeldetenGebiet := true, folgemeldungen := true, ebaMeldung := true,
     bezeichnungZulaessig := .ja, aufsicht := .ja, gruppenZulaessig := .ja }
 
 example : musterPflichten.tatbestandLitI = .nein := by decide
@@ -378,6 +383,7 @@ example : ({ musterPflichten with meldungFristgerechtVollstaendig := .nein, vora
 example : ({ musterPflichten with folgemeldungen := false }).tatbestandLitI = .ja := by decide
 example : ({ musterPflichten with meldungFristgerechtVollstaendig := meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 19⟩ }).tatbestandLitI = .offen := by
   decide +kernel
+example : ({ musterPflichten with ebaMeldung := false }).tatbestandLitI = .offen := by decide
 example : strafrahmenZulaessig 300000 = true := by decide
 example : strafrahmenZulaessig 300001 = false := by decide
 

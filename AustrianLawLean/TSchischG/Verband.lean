@@ -37,8 +37,8 @@ VwGH und LVwG Tirol nach „SchischulG Tir 1995 §41“: jeweils 0 Treffer (24. 
 ## Befunde
 
 * **Dieselben Stimmen, anderes Ergebnis im Umlaufweg** (`umlauf_nur_strenger` und die Beispiele): Wer nicht abstimmt, zählt im Umlauf als Ablehnung
-  (§ 45 Abs 6), in der Sitzung zählt nur die abgegebene Stimme (§ 45 Abs 5). Drei Ja und ein Nein genügen in der Sitzung, im Umlauf unter zehn
-  Stimmberechtigten nicht.
+  (§ 45 Abs 6, nur in dringenden Fällen), in der Sitzung zählt nur die abgegebene Stimme (§ 45 Abs 5). Drei Ja und ein Nein genügen in der
+  Sitzung, im Umlauf unter neun übrigen Mitgliedern nicht.
 * **Der Beitrag ist bei kleinem Einkommen gedeckelt** (`beitrag_gedeckelt`).
 
 ## Nicht modelliert
@@ -148,29 +148,37 @@ theorem enthaltungen_egal (s : Stimmen) (n : Nat) : angenommen { s with enthaltu
 theorem gleichstand_abgelehnt (s : Stimmen) (h : s.dafuer = s.dagegen) : angenommen s = false := by
   simp [angenommen, h]
 
-/-- § 45 Abs 6: im Umlaufweg gilt eine nicht fristgerechte Stimmabgabe als Ablehnung. `stimmberechtigt` sind die übrigen Mitglieder, denen der
-    Antrag zugeleitet wurde, `dafuer` und `dagegen` die rechtzeitig abgegebenen Stimmen, `enthaltungen` die rechtzeitig abgegebenen Enthaltungen;
-    wer nichts abgegeben hat, zählt als dagegen. Ob eine rechtzeitig erklärte Enthaltung als „keine Stimmabgabe“ gilt, sagt Abs 6 nicht; das
-    Modell zählt sie wie Abs 5 nicht mit (**Lesart**). -/
-def angenommenImUmlauf (stimmberechtigt : Nat) (s : Stimmen) : Option Bool :=
-  if s.dafuer + s.dagegen + s.enthaltungen ≤ stimmberechtigt then
-    some (angenommen { s with dagegen := s.dagegen + (stimmberechtigt - (s.dafuer + s.dagegen + s.enthaltungen)) })
+/-- § 45 Abs 6: „In dringenden Fällen können Beschlüsse des Landesausschusses auch im Umlaufweg gefasst werden.“ Eine nicht fristgerechte
+    Stimmabgabe gilt als Ablehnung. `uebrige` sind die Mitglieder, denen der Antrag zugeleitet wurde („allen übrigen Mitgliedern“),
+    `s` die rechtzeitig abgegebenen Stimmen und Enthaltungen. Ob eine Enthaltung im Umlauf wie in der Sitzung nicht zählt oder als Ablehnung,
+    sagt Abs 6 nicht: beide Lesarten werden gerechnet, bei Abweichung `none`. `none` auch ohne dringenden Fall (dafür regelt Abs 6 den Umlauf
+    nicht) und bei mehr Stimmen als Mitgliedern. -/
+def angenommenImUmlauf (dringend : Bool) (uebrige : Nat) (s : Stimmen) : Option Bool :=
+  if dringend && decide (s.dafuer + s.dagegen + s.enthaltungen ≤ uebrige) then
+    let ohne := angenommen { s with dagegen := s.dagegen + (uebrige - (s.dafuer + s.dagegen + s.enthaltungen)) }
+    let mit := angenommen { s with dagegen := uebrige - s.dafuer }
+    if ohne = mit then some ohne else none
   else none
 
-/-- Was in der Sitzung abgelehnt wird, wird bei denselben Stimmen auch im Umlauf nicht angenommen. -/
-theorem umlauf_nur_strenger (n : Nat) (s : Stimmen) (h : angenommenImUmlauf n s = some true) : angenommen s = true := by
+/-- Was im Umlauf sicher angenommen ist, wäre bei denselben Stimmen auch in der Sitzung angenommen. -/
+theorem umlauf_nur_strenger (d : Bool) (n : Nat) (s : Stimmen) (h : angenommenImUmlauf d n s = some true) : angenommen s = true := by
   unfold angenommenImUmlauf at h
   split at h
-  · simp [angenommen] at h ⊢; omega
+  · dsimp only at h
+    split at h
+    · simp [angenommen] at h ⊢; omega
+    · cases h
   · cases h
 
-/- Drei Ja, ein Nein, sechs stimmen nicht ab: in der Sitzung angenommen (die sechs zählen nicht, wenn sie abwesend oder enthaltend sind),
-   im Umlaufweg abgelehnt. -/
-example : angenommen ⟨3, 1, 0⟩ = true := by decide
-example : angenommenImUmlauf 10 ⟨3, 1, 0⟩ = some false := by decide
-example : angenommenImUmlauf 10 ⟨3, 1, 6⟩ = some true := by decide
-example : angenommenImUmlauf 3 ⟨3, 1, 0⟩ = none := by decide
-example : angenommen ⟨3, 1, 6⟩ = true := umlauf_nur_strenger 10 _ (by decide)
+/- Drei Ja, ein Nein, fünf von neun antworten nicht: im Umlauf abgelehnt, mit fünf Enthaltungen in der Sitzung angenommen. -/
+example : angenommen ⟨3, 1, 5⟩ = true := by decide
+example : angenommenImUmlauf true 9 ⟨3, 1, 0⟩ = some false := by decide
+/- Die Lesart zur Enthaltung entscheidet: -/
+example : angenommenImUmlauf true 9 ⟨3, 1, 5⟩ = none := by decide
+example : angenommenImUmlauf true 9 ⟨6, 1, 2⟩ = some true := by decide
+example : angenommenImUmlauf false 9 ⟨9, 0, 0⟩ = none := by decide
+example : angenommenImUmlauf true 3 ⟨3, 1, 0⟩ = none := by decide
+example : angenommen ⟨6, 1, 2⟩ = true := umlauf_nur_strenger true 9 _ (by decide)
 example : angenommen ⟨2, 2, 0⟩ = false := gleichstand_abgelehnt _ rfl
 example : angenommen ⟨1, 0, 99⟩ = angenommen ⟨1, 0, 0⟩ := enthaltungen_egal ⟨1, 0, 0⟩ 99
 
@@ -207,7 +215,7 @@ example : ausschussBeschlussfaehig true true 6 = true := by decide
 example : ausschussBeschlussfaehig true true 5 = false := by decide
 example : ausschussBeschlussfaehig true false 9 = false := ohne_vorsitz_nie _ _
 
-/-! ## Einberufung (§ 44 Abs 2, § 45 Abs 2) -/
+/-! ## Einberufung (§ 45 Abs 2) -/
 
 /-- § 45 Abs 2: der Präsident hat den Landesausschuss binnen zwei Wochen einzuberufen, wenn mindestens drei Mitglieder dies schriftlich
     verlangen. `verlangen` ist der Tag des Verlangens; `none`, wenn weniger als drei es verlangen (dann nur „nach Bedarf“). Die Frist endet am
@@ -275,10 +283,10 @@ example : rechnungsprueferZulaessig true = false := by decide
 def fassungAb : Datum := ⟨2024, 1, 1⟩
 
 /-- Eine Abstimmung im Umlaufweg am Tag `stichtag`: vor `fassungAb` `none` (ältere Fassung des § 45, nicht modelliert). -/
-def angenommenImUmlaufAm (stichtag : Datum) (stimmberechtigt : Nat) (s : Stimmen) : Option Bool :=
-  if Datum.lt stichtag fassungAb then none else angenommenImUmlauf stimmberechtigt s
+def angenommenImUmlaufAm (stichtag : Datum) (dringend : Bool) (uebrige : Nat) (s : Stimmen) : Option Bool :=
+  if Datum.lt stichtag fassungAb then none else angenommenImUmlauf dringend uebrige s
 
-example : angenommenImUmlaufAm ⟨2024, 1, 1⟩ 10 ⟨3, 1, 6⟩ = some true := by decide
-example : angenommenImUmlaufAm ⟨2023, 12, 31⟩ 10 ⟨3, 1, 6⟩ = none := by decide
+example : angenommenImUmlaufAm ⟨2024, 1, 1⟩ true 9 ⟨6, 1, 2⟩ = some true := by decide
+example : angenommenImUmlaufAm ⟨2023, 12, 31⟩ true 9 ⟨6, 1, 2⟩ = none := by decide
 
 end AustrianLawLean.TSchischG.Verband

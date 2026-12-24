@@ -17,9 +17,16 @@ namespace AustrianLawLean.Fragen.SchischulVerband
 open TSchischG.Ausflugsverkehr in
 /-- **Frage:** Eine Schischule aus Deutschland kommt mit ihren Gästen für ein Wochenende nach Tirol. Ihre Haftpflichtversicherung deckt Tirol, aber
     nur den Betrieb, nicht die Lehrkräfte. Ist das zulässig? **Antwort:** Nein. Beim Ausflugsverkehr einer Schischule muss die Versicherung auch
-    die eingesetzten Lehrkräfte umfassen (§ 4a Abs 1 lit b TSchischG), gleich wie die übrigen Wertungen ausgehen. -/
-theorem frage_versicherung_ohne_lehrkraefte :
-    ({ musterEinsatz with haftpflichtMitLehrkraeften := false }).zulaessig = .nein := by decide
+    die eingesetzten Lehrkräfte umfassen (§ 4a Abs 1 lit b TSchischG), gleich wie die übrigen Voraussetzungen ausgehen. -/
+theorem frage_versicherung_ohne_lehrkraefte (e : Einsatz) (hs : e.alsSchischule = true) (hl : e.haftpflichtMitLehrkraeften = false) :
+    e.zulaessig = .nein := by
+  unfold Einsatz.zulaessig Einsatz.versichert
+  rw [hs, hl]
+  simp only [Bool.not_true, Bool.false_or, Bool.and_false, Bool.false_and]
+  cases e.voruebergehendUndGelegentlich <;> cases e.vorpraxisErfuellt <;> cases e.fachlichBefaehigt <;> cases e.deutschAusreichend <;> rfl
+
+open TSchischG.Ausflugsverkehr in
+example : ({ musterEinsatz with haftpflichtMitLehrkraeften := false }).zulaessig = .nein := frage_versicherung_ohne_lehrkraefte _ rfl rfl
 
 open TSchischG.Ausflugsverkehr in
 /-- **Frage:** Ich will mit einer Gruppe am 9. Jänner 2027 erstmals in Tirol unterrichten. Reicht es, wenn die Meldung am 19. Dezember 2026 beim
@@ -31,11 +38,11 @@ theorem frage_meldung_vor_wochenende :
     meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 20⟩ = .nein := by decide +kernel
 
 open TSchischG.Ausflugsverkehr in
-/-- **Frage:** Ich habe im Jänner 2027 einmal Gäste in Tirol unterrichtet. Bis wann muss ich die Jahresmeldung über Gemeinden, Zeiten und
-    Gruppen erstatten? **Antwort:** Ja, bis 31. Mai 2027: Der Bericht erfasst die Zeit vom 1. Mai 2026 bis 30. April 2027 (§ 4b Abs 2). Wer erst
-    im Mai 2027 unterrichtet, berichtet bis 31. Mai 2028. -/
+/-- **Frage:** Ich habe am 15. Jänner 2027 Gäste in Tirol unterrichtet. Muss die Jahresmeldung über Gemeinden, Zeiten und Gruppen bis 31. Mai 2027
+    erstattet sein? **Antwort:** Ja. Der Bericht erfasst die Zeit vom 1. Mai 2026 bis 30. April 2027 (§ 4b Abs 2). Eine Tätigkeit am 1. Mai 2027
+    gehört in den Bericht bis 31. Mai 2028. -/
 theorem frage_jahresmeldung :
-    berichtsFrist ⟨2027, 1, 15⟩ = ⟨2027, 5, 31⟩ ∧ berichtsjahr ⟨2027, 5, 1⟩ = 2028 := by decide +kernel
+    berichtsFrist ⟨2027, 1, 15⟩ = ⟨2027, 5, 31⟩ ∧ berichtsFrist ⟨2027, 5, 1⟩ = ⟨2028, 5, 31⟩ := by decide +kernel
 
 open TSchischG.Ausflugsverkehr in
 /-- **Frage:** Ich habe nur eine Ausbildung unter Diplomniveau und komme als Gast nach Tirol. Darf ich allein, ohne einen qualifizierten Kollegen vor
@@ -46,7 +53,7 @@ theorem frage_ohne_diplom_allein :
 
 open TSchischG.Fortbildung in
 /-- **Frage:** Ich leite eine Schischule und war zuletzt am 20. November 2023 bei der Fortbildung. Bin ich im Jänner 2027 noch gedeckt?
-    **Antwort:** Nein. Schischulinhaber müssen alle drei Jahre teilnehmen (§ 40 Abs 2); Ende November 2026 war der dritte Jahrestag, bis
+    **Antwort:** Nein, wenn keine Verhinderung nach § 40 Abs 3 vorlag. Schischulinhaber müssen alle drei Jahre teilnehmen (§ 40 Abs 2); Ende November 2026 war der dritte Jahrestag, bis
     Ende 2026 ist die Zählweise offen, 2027 ist auch nach Kalenderjahren zu spät. -/
 theorem frage_inhaber_fortbildung :
     eingehalten 3 ⟨2023, 11, 20⟩ ⟨2027, 1, 15⟩ = .nein ∧ eingehalten 3 ⟨2023, 11, 20⟩ ⟨2026, 12, 15⟩ = .offen := by decide +kernel
@@ -59,11 +66,12 @@ theorem frage_nicht_taetig :
     pflicht .gepruefteLehrkraft false = none ∧ berechtigt .gepruefteLehrkraft = some true := by decide
 
 open TSchischG.Verband in
-/-- **Frage:** Der Verband will im Umlaufweg beschließen. Drei von zehn Mitgliedern schreiben Ja, eines Nein, sechs antworten nicht. Ist der
-    Beschluss gefasst? **Antwort:** Nein. Im Umlaufweg gilt eine nicht fristgerechte Stimmabgabe als Ablehnung (§ 45 Abs 6); es stehen drei Ja
-    gegen sieben. In einer Sitzung, in der die sechs sich enthalten, wäre derselbe Antrag angenommen (§ 45 Abs 5). -/
+/-- **Frage:** Der Landesausschuss soll in einem dringenden Fall im Umlaufweg beschließen. Von den neun übrigen Mitgliedern schreiben drei Ja,
+    eines Nein, fünf antworten nicht. Ist der Beschluss gefasst? **Antwort:** Nein. Eine nicht fristgerechte Stimmabgabe gilt als Ablehnung
+    (§ 45 Abs 6); es stehen drei Ja gegen sechs. In einer Sitzung, in der die fünf sich enthalten, wäre derselbe Antrag angenommen
+    (§ 45 Abs 5). -/
 theorem frage_umlauf :
-    angenommenImUmlauf 10 ⟨3, 1, 0⟩ = some false ∧ angenommen ⟨3, 1, 6⟩ = true := by decide
+    angenommenImUmlauf true 9 ⟨3, 1, 0⟩ = some false ∧ angenommen ⟨3, 1, 5⟩ = true := by decide
 
 open TSchischG.Verband in
 /-- **Frage:** Mein festgesetzter Mitgliedsbeitrag ist 120 Euro, ich habe aber mit dem Schiunterricht nur 1.000 Euro netto verdient. Muss ich 120 Euro

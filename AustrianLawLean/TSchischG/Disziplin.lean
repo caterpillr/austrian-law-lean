@@ -33,8 +33,8 @@ VwGH und LVwG Tirol nach „SchischulG Tir 1995 §50“: jeweils 0 Treffer (24. 
 
 * **Die Verjährung läuft ab der Tat und erfasst auch die Vollstreckung** (`verjaehrt_keine_strafe`, `vollstreckbar`). Am dritten Jahrestag ist noch
   nicht „mehr als drei Jahre“ verstrichen.
-* **Die Jahresfrist des § 58 Abs 3 endet rechnerisch an einem Sonntag** (3. Jänner 2027, `neuwahlRechtzeitig`); ob der folgende Montag noch
-  genügt, ist `offen`.
+* **Die Jahresfrist des § 58 Abs 3 endet je nach Zählweise am 2. oder 3. Jänner 2027, beides ein Wochenende** (`neuwahlRechtzeitig`): Am 3. und
+  4. Jänner ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
@@ -201,14 +201,20 @@ def Verfahren.strafeVerhaengbarAm (v : Verfahren) (s : Strafe) (stichtag : Datum
 example : musterVerfahren.strafeVerhaengbarAm .verweis ⟨2026, 1, 2⟩ = none := by decide +kernel
 example : musterVerfahren.strafeVerhaengbarAm .verweis ⟨2026, 1, 3⟩ = some .ja := by decide +kernel
 
-/-- § 58 Abs 3: die neuen Mitglieder und der Disziplinaranwalt sind innerhalb eines Jahres ab dem Inkrafttreten zu wählen. Der rechnerisch letzte
-    Tag, der 3. Jänner 2027, ist ein Sonntag; ob die Wahl auch am Montag, dem 4. Jänner, noch innerhalb der Frist liegt, ist offen (**Lesart**). -/
+/-- § 58 Abs 3: die neuen Mitglieder und der Disziplinaranwalt sind innerhalb eines Jahres ab dem Inkrafttreten zu wählen. Je nachdem, ob das
+    Jahr vom Ablauf des 2. Jänner 2026 (§ 902 Abs 2 ABGB: Ende 2. Jänner 2027, ein Samstag) oder vom 3. Jänner 2026 an gerechnet wird (Ende
+    3. Jänner 2027, ein Sonntag), und ob ein freier Tag auf Montag, den 4. Jänner, rückt, ist zwischen dem 3. und dem 4. Jänner offen
+    (**Lesart**). Eine Wahl vor dem Inkrafttreten konnte nicht ‚in Anwendung des § 50 Abs 2 und 3‘ neuer Fassung erfolgen; das Modell gibt
+    `offen`. -/
 def neuwahlRechtzeitig (wahl : Datum) : Wertung :=
-  if Datum.le wahl ⟨2027, 1, 3⟩ then .ja else if Datum.le wahl ⟨2027, 1, 4⟩ then .offen else .nein
+  if Datum.lt wahl fassungAb then .offen
+  else if Datum.le wahl ⟨2027, 1, 2⟩ then .ja else if Datum.le wahl ⟨2027, 1, 4⟩ then .offen else .nein
 
-example : neuwahlRechtzeitig ⟨2027, 1, 3⟩ = .ja := by decide
+example : neuwahlRechtzeitig ⟨2027, 1, 2⟩ = .ja := by decide
+example : neuwahlRechtzeitig ⟨2027, 1, 3⟩ = .offen := by decide
 example : neuwahlRechtzeitig ⟨2027, 1, 4⟩ = .offen := by decide
 example : neuwahlRechtzeitig ⟨2027, 1, 5⟩ = .nein := by decide
+example : neuwahlRechtzeitig ⟨2025, 12, 1⟩ = .offen := by decide
 
 /-- § 58 Abs 3 Satz 1: die beim Inkrafttreten bestellten Mitglieder, Ersatzmitglieder und der Disziplinaranwalt bleiben im Amt, bis die neuen
     gewählt bzw. bestellt sind, auch nach Ablauf der Jahresfrist. -/
