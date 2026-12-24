@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Frist für die freiwillige Ausreise und Durchsetzbarkeit (§ 55, § 52 Abs 8, § 59 Abs 2 und 4 FPG)
@@ -31,7 +32,7 @@ Abgefragt: `ris.py judikatur "FPG 2005 §55" --gericht Vwgh --text` und `ris.py 
 ## Modellannahmen (Lesart)
 
 * **Vierzehn Tage nach § 32 Abs 1 AVG.** „14 Tage ab Durchsetzbarkeit“ rechnet das Modell, indem der Tag der Durchsetzbarkeit nicht mitzählt: Der letzte Tag ist der 14. Tag danach (`ausreiseRoh`). Dass § 32 AVG für diese Frist gilt, ist Lesart; § 55 sagt es nicht. Ob für das Ende auch § 33 Abs 2 AVG (Verschiebung auf einen Werktag) gilt, ist weiter offen: Das Modell zeigt beide Enden
-  (`ausreiseRoh` ohne, `ausreiseVerschoben` mit Verschiebung, `AVG.Fristen.kalender2026`).
+  (`ausreiseRoh` ohne, `ausreiseVerschoben` mit Verschiebung, `Grundlagen.Fristende.werktagAvg`, Feiertage jedes Jahres).
 * **Beginn bei Aufschub.** „Ab Wegfall des Aufschiebungsgrundes“ liest das Modell als: Beginn ist der spätere von Durchsetzbarkeit und Wegfall (`beginn`). Ob der Tag des Wegfalls oder der Tag danach der erste Tag ist, sagt das Gesetz nicht; das Modell zählt den Tag des Wegfalls als Ereignistag, der nicht mitzählt (wie bei § 32 Abs 1 AVG).
 * **Die Fristen des Abs 3** (längerer Zeitraum) sind Parameter: „besondere Umstände“ und ihr Nachweis sind Wertungen; das Modell nimmt als Rechtsfolge `tage n` mit `n > 14` an und gibt keine Obergrenze (das Gesetz nennt keine).
 * **Abs 4 Satz 2 („jedenfalls“).** Bei Einreiseverbot nach § 53 Abs 2 oder 3 ist Z 1 („Gefährdung“) und bei Aberkennung der aufschiebenden Wirkung nach § 18 Abs 4 Z 3 BFA-VG ist Z 2 („Fluchtgefahr“) als erfüllt zu behandeln (`gefaehrdungWirksam`, `fluchtgefahrWirksam`).
@@ -166,14 +167,14 @@ theorem widerruf_bei_fluchtgefahr (g : Bool) : widerrufen g true = true := by
 def ausreiseRoh (beginn : Tag) (n : Nat) : Tag := beginn + n
 
 /-- Der letzte Tag der Ausreisefrist mit Verschiebung auf den nächsten Tag, der kein Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag oder 24. Dezember ist (§ 33 Abs 2 AVG, Lesart). -/
-def ausreiseVerschoben (beginn : Tag) (n : Nat) : Tag := fristEndeTage kalender2026 beginn n
+def ausreiseVerschoben (beginn : Tag) (n : Nat) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagAvg (beginn + n)
 
 /-- Das Ende nach 14 Tagen liegt genau 14 Tage nach dem Beginn. -/
 theorem ausreiseRoh_vierzehn_tage (b : Tag) : ausreiseRoh b 14 = b + 14 := rfl
 
 /-- Die Verschiebung macht die Frist nie kürzer. -/
 theorem verschoben_nie_frueher (b : Tag) (n : Nat) : ausreiseRoh b n ≤ ausreiseVerschoben b n :=
-  verschiebe_nie_frueher kalender2026 maxVerschiebung (b + n)
+  AustrianLawLean.Grundlagen.Fristende.werktagAvg_nie_frueher (b + n)
 
 /-- Der Beginn liegt nie vor der Durchsetzbarkeit (Aufschub verschiebt nur nach hinten). -/
 theorem beginn_nie_vor_durchsetzbarkeit (d : Tag) (w : Option Tag) : d ≤ beginn d w := by
@@ -213,5 +214,8 @@ example : beginn (tagNr 2026 12 1) (some (tagNr 2026 12 10)) = tagNr 2026 12 10 
 
 /-- Die Durchsetzbarkeit richtet sich nach `Weg`. -/
 example : durchsetzbarAb 100 .mitErlassung = 100 ∧ durchsetzbarAb 100 (.mitRechtskraft 130) = 130 := by decide
+
+/-- Auch nach 2027 zählen die Feiertage: Durchsetzbar am 17. April 2028, der 14. Tag ist der 1. Mai (Feiertag); verschoben auf den 2. Mai. -/
+example : ausreiseRoh (tagNr 2028 4 17) 14 = tagNr 2028 5 1 ∧ ausreiseVerschoben (tagNr 2028 4 17) 14 = tagNr 2028 5 2 := by decide
 
 end AustrianLawLean.FPG.Ausreisefrist

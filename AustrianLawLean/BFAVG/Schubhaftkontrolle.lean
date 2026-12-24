@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Gerichtliche Kontrolle der Schubhaft (§ 22a BFA-VG)
@@ -51,7 +52,7 @@ def entscheidungRohEnde (einbringung gehemmteTage : Tag) : Tag := einbringung + 
 
 /-- § 22a Abs 2: Spätestens bis zu diesem Tag hat das Bundesverwaltungsgericht über die Fortsetzung der Schubhaft zu entscheiden (Fristende nach §§ 32, 33 AVG: Verschiebung auf den nächsten freien Tag). -/
 def entscheidungSpaetestens (einbringung gehemmteTage : Tag) : Tag :=
-  verschiebe kalender2026 maxVerschiebung (entscheidungRohEnde einbringung gehemmteTage)
+  AustrianLawLean.Grundlagen.Fristende.werktagAvg (entscheidungRohEnde einbringung gehemmteTage)
 
 /-- § 22a Abs 4 Satz 1: Der erste Termin der Überprüfung ist der Tag, an dem das vierte Monat überschritten wurde: der Tag nach dem Ende von vier Monaten ab Beginn der Schubhaft. -/
 def ersterTermin (beginn : Datum) : Tag := (plusMonate beginn 4).toTag + 1
@@ -64,7 +65,7 @@ def aktenvorlageSpaetestens (t : Tag) : Tag := t - 7
 
 /-- Das Verschieben macht die Frist nie kürzer: Das Ende liegt nie vor dem rechnerischen Ende. -/
 theorem entscheidung_nie_frueher (e h : Tag) : entscheidungRohEnde e h ≤ entscheidungSpaetestens e h :=
-  verschiebe_nie_frueher kalender2026 maxVerschiebung _
+  AustrianLawLean.Grundlagen.Fristende.werktagAvg_nie_frueher _
 
 /-- Das Gericht hat nie weniger als eine Woche Zeit: Das Ende liegt mindestens sieben Tage nach dem Einbringungstag. -/
 theorem entscheidung_nie_vor_einer_woche (e h : Tag) : e + 7 ≤ entscheidungSpaetestens e h :=
@@ -94,5 +95,8 @@ theorem entscheidung_beispiele :
     termin ⟨2027, 1, 11⟩ 1 = tagNr 2027 6 9 ∧
     aktenvorlageSpaetestens (ersterTermin ⟨2027, 1, 11⟩) = tagNr 2027 5 5 := by
   decide
+
+/-- Auch nach 2027 zählen die Feiertage: Eine Woche ab dem 24. April 2028 endet rechnerisch am 1. Mai (Feiertag), im Modell am 2. Mai. -/
+example : entscheidungRohEnde (tagNr 2028 4 24) 0 = tagNr 2028 5 1 ∧ entscheidungSpaetestens (tagNr 2028 4 24) 0 = tagNr 2028 5 2 := by decide
 
 end AustrianLawLean.BFAVG.Schubhaftkontrolle

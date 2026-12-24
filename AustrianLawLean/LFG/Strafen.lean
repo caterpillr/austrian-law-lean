@@ -1,5 +1,6 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.VStG.Verjaehrung
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Luftfahrtgesetz: Verwaltungsstrafen und Verfall bei Drohnen (§ 169 LFG, § 17 und § 24 VStG)
@@ -55,7 +56,7 @@ mit Zahlen und gefestigter Linie zur Drohnenstrafe wurde nicht gefunden; **kein 
 * **Frist der Auskunft.** § 169 Abs 5 nennt „binnen zwei Wochen nach Zustellung“, aber keine Rechenregel. Das Modell wendet § 32 AVG an (Wochenfrist: derselbe Wochentag
   zwei Wochen später, Verschiebung bei Samstag, Sonntag, Feiertag nach § 33 Abs 2 AVG), weil § 24 Satz 1 VStG das AVG im Verwaltungsstrafverfahren für anwendbar
   erklärt. Ob die Auskunftspflicht nach Abs 5 eine Frist des Verwaltungsstrafverfahrens im Sinn des § 32 AVG ist, ist **Lesart**; Rechtsprechung dazu wurde nicht
-  gefunden (siehe oben). Der Beispielkalender (`AVG.Fristen.kalender2026`) ist aus dem Osterdatum berechnet, nicht aus dem Feiertagsruhegesetz geprüft.
+  gefunden (siehe oben). Die freien Tage liefert `Grundlagen.Fristende.werktagAvg` für jedes Jahr (§ 7 Abs 2 ARG, Karfreitag, 24. Dezember).
 * **Mehrere Straftaten, Strafbemessung.** Wie die Behörde innerhalb des Rahmens bemisst (§ 19 VStG), ist nicht modelliert; das Modell prüft nur, ob eine Strafe im
   Rahmen liegt. Die Ersatzfreiheitsstrafe (§ 16 VStG) ist nicht modelliert.
 
@@ -253,19 +254,17 @@ inductive Auskunftsfrist where
   deriving DecidableEq, Repr
 
 /-- § 169 Abs 5 Satz 4 LFG: Die Auskunft ist unverzüglich, bei schriftlicher Aufforderung binnen zwei Wochen nach Zustellung zu erteilen (Frist nach § 32 AVG, Lesart,
-    mit dem Beispielkalender). -/
+    Feiertage jedes Jahres). -/
 def auskunftsfrist (schriftlich : Bool) (zustellung : Tag) : Auskunftsfrist :=
-  if schriftlich then .bis (fristEndeWochen kalender2026 zustellung 2) else .unverzueglich
+  if schriftlich then .bis (AustrianLawLean.Grundlagen.Fristende.werktagAvg (zustellung + 7 * 2)) else .unverzueglich
 
 /-- Befund: Die schriftliche Aufforderung gibt mindestens vierzehn Tage; die Frist ist nie kürzer als zwei Wochen. -/
 theorem auskunft_zwei_wochen (z : Tag) :
     ∃ e, auskunftsfrist true z = .bis e ∧ z + 14 ≤ e := by
-  refine ⟨fristEndeWochen kalender2026 z 2, by simp [auskunftsfrist], ?_⟩
-  unfold fristEndeWochen
-  have := verschiebe_nie_frueher kalender2026 maxVerschiebung (z + 7 * 2)
-  omega
+  refine ⟨AustrianLawLean.Grundlagen.Fristende.werktagAvg (z + 7 * 2), by simp [auskunftsfrist], ?_⟩
+  exact AustrianLawLean.Grundlagen.Fristende.werktagAvg_nie_frueher (z + 7 * 2)
 
-/-- Beispiele (Kalender 2026 und 2027): Zustellung am Donnerstag 3. Dezember 2026: Ende Donnerstag 17. Dezember 2026. Zustellung am Mittwoch 9. Dezember 2026: Ende Mittwoch 23.
+/-- Beispiele: Zustellung am Donnerstag 3. Dezember 2026: Ende Donnerstag 17. Dezember 2026. Zustellung am Mittwoch 9. Dezember 2026: Ende Mittwoch 23.
     Dezember 2026. Zustellung am Donnerstag 10. Dezember 2026: das rechnerische Ende, Donnerstag 24. Dezember 2026, ist nach § 33 Abs 2 AVG kein Fristende (der 24. Dezember zählt als freier Tag), dasselbe gilt für
     den 25. und 26. Dezember und den Sonntag 27.; Fristende ist Montag 28. Dezember 2026. Ohne schriftliche Aufforderung: unverzüglich. -/
 theorem auskunft_beispiele :
@@ -274,5 +273,8 @@ theorem auskunft_beispiele :
     auskunftsfrist true (tagNr 2026 12 10) = .bis (tagNr 2026 12 28) ∧
     auskunftsfrist false (tagNr 2026 12 9) = .unverzueglich := by
   decide
+
+/-- Auch nach 2027 zählen die Feiertage: Zustellung am 17. April 2028, zwei Wochen; der 1. Mai ist ein Feiertag. -/
+example : auskunftsfrist true (tagNr 2028 4 17) = .bis (tagNr 2028 5 2) := by decide
 
 end AustrianLawLean.LFG.Strafen

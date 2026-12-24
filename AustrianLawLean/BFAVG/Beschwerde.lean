@@ -1,5 +1,6 @@
 import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Beschwerdefrist und aufschiebende Wirkung (§§ 16, 18 BFA-VG)
@@ -34,8 +35,7 @@ sie sind auf die geltende Fassung nicht ohne Weiteres übertragbar und werden hi
 
 ## Modellannahmen (Lesart)
 
-* **Fristrechnung nach §§ 32, 33 AVG.** Fristen vor dem Verwaltungsgericht rechnet das Modell nach §§ 32 und 33 AVG (§ 17 VwGVG; die Anwendung auf die Beschwerdefrist ist Lesart, siehe den Dateikopf von `VwGVG.Beschwerde`): der Tag der Zustellung zählt nicht mit, Wochenenden und Feiertage verschieben das Ende (`AVG.Fristen.kalender2026`, nicht aus dem
-  Feiertagsruhegesetz geprüft).
+* **Fristrechnung nach §§ 32, 33 AVG.** Fristen vor dem Verwaltungsgericht rechnet das Modell nach §§ 32 und 33 AVG (§ 17 VwGVG; die Anwendung auf die Beschwerdefrist ist Lesart, siehe den Dateikopf von `VwGVG.Beschwerde`): der Tag der Zustellung zählt nicht mit, Wochenenden und Feiertage verschieben das Ende (`Grundlagen.Fristende.werktagAvg`: Feiertage jedes Jahres nach § 7 Abs 2 ARG, dazu Karfreitag und 24. Dezember).
 * **Die Fälle der Verfahrensverordnung sind Parameter.** Was „Fälle des Art. 67 Abs. 7 lit. a der Verfahrensverordnung“ (`Entscheidung.artikel67Abs7a`) sind, steht nicht im BFA-VG, und das Modell prüft die Verordnung nicht. Ebenso ob der Beschwerdeführer zum Verbleib berechtigt ist (`Lage.keinRechtAufVerbleib`).
 * Mit dem Bescheid verbundene Spruchpunkte (Abs 2 Z 4, Abs 1 letzter Halbsatz) teilen die Frist der Entscheidung, mit der sie verbunden sind; sie sind keine eigene Fallgruppe. Eine Rückkehrentscheidung allein (ohne Zusammenhang mit Antrag auf internationalen Schutz) hat die Frist des VwGVG: vier Wochen.
 * **Aberkennung:** Abs 4 sagt „ist … abzuerkennen“ (keine Ermessensübung), Abs 5 „kann … aberkannt werden“. Das Modell unterscheidet `abzuerkennen` und `aberkennbar`. Ob die Aberkennung tatsächlich ausgesprochen wurde, ist ein weiterer Schritt (Abs 7 setzt ihn voraus), und das Modell setzt ihn nicht voraus: `wirkungNachBVwG` fragt nach der Wirkung, wenn die Beschwerde gegen eine Aberkennung stattgegeben wird.
@@ -90,11 +90,11 @@ def beschwerdefrist : Entscheidung → Dauer
   | .ueberstellungsentscheidung => .wochen 2
   | .sonstigerBescheid => .wochen (VwGVG.Beschwerde.beschwerdefristWochen .bescheid)
 
-/-- Das Ende der Frist, wenn der Bescheid am Tag `zustellung` zugestellt wurde (§ 32 AVG: der Zustelltag zählt nicht mit; § 33 Abs 2 AVG: Verschiebung auf einen Werktag; Kalender 2026 und 2027). -/
+/-- Das Ende der Frist, wenn der Bescheid am Tag `zustellung` zugestellt wurde (§ 32 AVG: der Zustelltag zählt nicht mit; § 33 Abs 2 AVG: Verschiebung auf einen Werktag, `Grundlagen.Fristende.werktagAvg`, für jedes Jahr). -/
 def fristende (d : Dauer) (zustellung : Tag) : Tag :=
   match d with
-  | .tage n => fristEndeTage kalender2026 zustellung n
-  | .wochen n => fristEndeWochen kalender2026 zustellung n
+  | .tage n => AustrianLawLean.Grundlagen.Fristende.werktagAvg (zustellung + n)
+  | .wochen n => AustrianLawLean.Grundlagen.Fristende.werktagAvg (zustellung + 7 * n)
 
 /-- Die Beschwerde ist rechtzeitig, wenn sie spätestens am Endtag dem Zustelldienst übergeben wurde (§ 33 Abs 3 AVG, `AVG.Fristen.rechtzeitigMitPostlauf`). -/
 def rechtzeitig (e : Entscheidung) (zustellung uebergabe : Tag) : Bool :=
@@ -105,13 +105,13 @@ def entscheidungSpaetestens (einlangen : Tag) : Tag := fristende (.tage 10) einl
 
 /-- Die kürzere Frist endet nie nach der längeren: zehn Tage enden nie nach vier Wochen (beide ab demselben Zustelltag). -/
 theorem zehn_tage_nie_nach_vier_wochen (z : Tag) : fristende (.tage 10) z ≤ fristende (.wochen 4) z := by
-  show verschiebe kalender2026 maxVerschiebung (z + 10) ≤ verschiebe kalender2026 maxVerschiebung (z + 7 * 4)
-  exact BAO.Fristen.verschiebe_mono kalender2026 maxVerschiebung _ _ (by omega)
+  show AustrianLawLean.Grundlagen.Fristende.werktagAvg (z + 10) ≤ AustrianLawLean.Grundlagen.Fristende.werktagAvg (z + 7 * 4)
+  exact AustrianLawLean.Grundlagen.Fristende.werktagAvg_mono _ _ (Nat.add_le_add_left (by decide) z)
 
 /-- Zwei Wochen enden nie nach vier Wochen. -/
 theorem zwei_wochen_nie_nach_vier_wochen (z : Tag) : fristende (.wochen 2) z ≤ fristende (.wochen 4) z := by
-  show verschiebe kalender2026 maxVerschiebung (z + 7 * 2) ≤ verschiebe kalender2026 maxVerschiebung (z + 7 * 4)
-  exact BAO.Fristen.verschiebe_mono kalender2026 maxVerschiebung _ _ (by omega)
+  show AustrianLawLean.Grundlagen.Fristende.werktagAvg (z + 7 * 2) ≤ AustrianLawLean.Grundlagen.Fristende.werktagAvg (z + 7 * 4)
+  exact AustrianLawLean.Grundlagen.Fristende.werktagAvg_mono _ _ (Nat.add_le_add_left (by decide) z)
 
 /-- Ohne Verbindung mit einer aufenthaltsbeendenden Maßnahme gilt für einen unzulässigen Antrag und für den Entzug der Flüchtlingseigenschaft die Frist des VwGVG: vier Wochen. -/
 theorem unzulaessiger_antrag_ohne_massnahme_vier_wochen :
@@ -121,9 +121,9 @@ theorem unzulaessiger_antrag_ohne_massnahme_vier_wochen :
 
 /-- Eine Beschwerde, die binnen zehn Tagen ab Zustellung eingebracht wird, ist in keinem Fall zu spät: Die Frist ist nie kürzer als zehn Tage nach dem Zustelltag. -/
 theorem zehn_tage_nie_kuerzer (z : Tag) : z + 10 ≤ fristende (.tage 10) z :=
-  AVG.Fristen.verschiebe_nie_frueher kalender2026 maxVerschiebung _
+  AustrianLawLean.Grundlagen.Fristende.werktagAvg_nie_frueher _
 
-/-- Beispiele (Kalender 2026 und 2027): Zustellung Montag, 21. Dezember 2026: zehn Tage bis Donnerstag, 31. Dezember 2026; Zustellung Dienstag, 22. Dezember: zehn Tage bis Freitag, 1. Jänner 2027 (Feiertag), also Montag, 4. Jänner 2027;
+/-- Beispiele: Zustellung Montag, 21. Dezember 2026: zehn Tage bis Donnerstag, 31. Dezember 2026; Zustellung Dienstag, 22. Dezember: zehn Tage bis Freitag, 1. Jänner 2027 (Feiertag), also Montag, 4. Jänner 2027;
     Zustellung Mittwoch, 16. Dezember 2026: zwei Wochen bis Mittwoch, 30. Dezember, vier Wochen bis Mittwoch, 13. Jänner 2027; Entscheidungsfrist des Gerichts nach Einlangen am Montag, 4. Jänner 2027: Donnerstag, 14. Jänner. -/
 theorem beschwerdefrist_beispiele :
     beschwerdefrist .artikel67Abs7a = .tage 10 ∧
@@ -235,5 +235,8 @@ theorem wirkung_beispiele :
     wirkungNachBVwG .aberkennbar true = .hatWirkung ∧
     wirkungNachBVwG .keineKraftGesetz true = .keineKraftGesetz := by
   decide
+
+/-- Auch nach 2027 zählen die Feiertage: Zustellung am 3. April 2028, vier Wochen; der 1. Mai 2028 ist ein Feiertag, das Ende ist der 2. Mai. -/
+example : fristende (.wochen 4) (tagNr 2028 4 3) = tagNr 2028 5 2 := by decide
 
 end AustrianLawLean.BFAVG.Beschwerde
