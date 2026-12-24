@@ -1,6 +1,8 @@
 import AustrianLawLean.JGG.Strafdrohung
 import AustrianLawLean.JGG.Diversion
 import AustrianLawLean.JGG.Verteidigung
+import AustrianLawLean.JGG.Hauptverhandlung
+import AustrianLawLean.JGG.PrivatanklageKosten
 
 /-!
 # Fragen: Jugendliche und junge Erwachsene vor Polizei und Gericht
@@ -52,6 +54,43 @@ open AustrianLawLean.StGB.Bausteine AustrianLawLean.JGG.Geltung AustrianLawLean.
 theorem frage_ladendiebstahl_vorstrafe :
     absehen6 17 ⟨2026, 2, 1⟩ (Strafrahmen.bisOderGeld 6 360) .nein .nein false .nein = some (.geregelt .ja) ∧
     ruecktritt7 17 ⟨2026, 2, 1⟩ .ja .nein .nein .nein .keine = some (.geregelt .ja) := by
+  decide
+
+open AustrianLawLean.Grundlagen AustrianLawLean.JGG.PrivatanklageKosten in
+/-- **Frage:** Ein 16-Jähriger hat mein Fahrrad beschädigt. Kann ich im Strafverfahren Schadenersatz verlangen?
+    **Antwort:** Strafbar ist Sachbeschädigung nur bei Vorsatz (§ 125 StGB); war es ein Versehen, gibt es kein Strafverfahren, dann bleibt der Zivilweg. Gibt es ein Strafverfahren, kannst du dich als Privatbeteiligte oder Privatbeteiligter anschließen (§ 67 StPO); § 44 JGG verbietet das nicht. Einige Rechte fallen aber weg:
+    Du kannst die Anklage nicht selbst weiterführen, keinen Fortführungsantrag stellen und bei einem Freispruch nicht Nichtigkeitsbeschwerde erheben (§ 44 Abs 2 JGG). Eine
+    Privatanklage wegen einer Jugendstraftat gibt es nicht; bei Delikten, die sonst nur auf dein Verlangen verfolgt werden, verfolgt die Staatsanwaltschaft nur mit deiner Ermächtigung und
+    nur, wenn pädagogische Gründe oder berechtigte Interessen über Vergeltung hinaus dafür sprechen. Unabhängig davon kannst du den Schaden vor dem Zivilgericht einklagen.
+    Annahmen: Tat mit 16, Österreich, Stand 23. Dezember 2026. Praktisch: Melde dich bei der Polizei oder Staatsanwaltschaft als Privatbeteiligte oder Privatbeteiligter und hebe Belege auf. -/
+theorem frage_schadenersatz_sechzehnjaehrige :
+    rechtAusgeschlossen44 16 ⟨2026, 12, 23⟩ .anderes = some (.geregelt false) ∧
+    rechtAusgeschlossen44 16 ⟨2026, 12, 23⟩ .subsidiaranklage = some (.geregelt true) ∧
+    rechtAusgeschlossen44 16 ⟨2026, 12, 23⟩ .nichtigkeitsbeschwerde = some (.geregelt true) ∧
+    privatanklageUnzulaessig44 16 ⟨2026, 12, 23⟩ = some (.geregelt true) := by
+  decide
+
+open AustrianLawLean.Grundlagen AustrianLawLean.JGG.Hauptverhandlung in
+/-- **Frage:** Ist die Gerichtsverhandlung gegen meine Tochter (16) öffentlich?
+    **Antwort:** Grundsätzlich ja. Das Gericht muss die Öffentlichkeit ausschließen, wenn das in ihrem Interesse geboten ist, von Amts wegen oder auf Antrag (§ 42 Abs 1 JGG).
+    Wer den Antrag stellt, muss erklären, warum (OGH 13Os95/89, RS0087061), wenn das nicht offenkundig ist. Du darfst als gesetzliche Vertreterin oder gesetzlicher Vertreter auch bei
+    Ausschluss dabei sein (§ 42 Abs 2 JGG). Annahmen: Verhandlung in Österreich, heutige Rechtslage. Praktisch: Sprich mit der Verteidigung, ob ein Antrag sinnvoll ist. -/
+theorem frage_verhandlung_oeffentlich :
+    oeffentlichkeitAuszuschliessen42 16 (some 16) ⟨2026, 12, 23⟩ .ja = some (.geregelt .ja) ∧
+    oeffentlichkeitAuszuschliessen42 16 (some 16) ⟨2026, 12, 23⟩ .nein = some (.geregelt .nein) ∧
+    darfBeiwohnen42 16 (some 16) ⟨2026, 12, 23⟩ .gesetzlicherVertreter = some (.geregelt true) := by
+  decide
+
+open AustrianLawLean.Grundlagen AustrianLawLean.JGG.PrivatanklageKosten in
+/-- **Frage:** Mein Sohn (17) ist verurteilt worden. Muss er die Kosten des Strafverfahrens zahlen?
+    **Antwort:** Grundsätzlich ja. Würde die Zahlung sein Fortkommen erschweren, muss das Gericht die Kosten samt Pauschalkostenbeitrag ganz oder teilweise für uneinbringlich
+    erklären (§ 45 Abs 1 JGG). Kosten von Ton- und Bildaufnahmen der Vernehmung, ärztlichen Untersuchungen und Jugenderhebungen zählen seit 30. Oktober 2026 nicht mit
+    (§ 45 Abs 3 JGG). Anderer Fall: Endet das Verfahren durch Diversion statt durch ein Urteil, ist vom Pauschalbeitrag (§ 388 StPO) abzusehen, wenn die Zahlung das
+    Fortkommen erschweren würde (§ 45 Abs 2 JGG). Annahmen: Österreich, heutige Rechtslage. Praktisch: Legt dem Gericht Einkommen und Ausbildung offen. -/
+theorem frage_verfahrenskosten_sohn :
+    uneinbringlich45 17 (some 17) ⟨2026, 12, 23⟩ .ja = some (.geregelt .ja) ∧
+    pauschalbeitragAbsehen45 17 (some 17) ⟨2026, 12, 23⟩ .ja = some (.geregelt .ja) ∧
+    kostenBemessung45 17 (some 17) ⟨2026, 12, 23⟩ ⟨40000, 5000, 3000, 2000⟩ = some (.geregelt 40000) := by
   decide
 
 end AustrianLawLean.Fragen.Jugendstrafrecht

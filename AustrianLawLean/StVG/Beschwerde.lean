@@ -85,7 +85,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 119, § 121 und �
 * @nicht-modelliert p120/abs3/satz1: Die Erhebung der Beschwerde hat keine aufschiebende Wirkung, ohne Ausnahme und ohne Merkmal; die Zuerkennung rechnet `aufschiebendeWirkungZuerkennbar`.
 * @nicht-modelliert p120/abs3/satz3: Anmerkung des RIS zur Aufhebung eines Absatzes, keine Rechtsfolge.
 * @nicht-modelliert p121/abs2/satz3: Ersuchen des Gerichts um Erhebungen im Rechtshilfeweg; Ermessen ohne Merkmal.
-* Die ärztliche Beschwerde und das Aufsichtsrecht (§ 122), die Säumnisbeschwerde und der Instanzenzug darüber hinaus.
+* Die ärztliche Beschwerde und der Instanzenzug darüber hinaus. Das Aufsichtsrecht (§ 122) und die Säumnisbeschwerde (§ 121c) stehen in `StVG.Gerichtsentscheidung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

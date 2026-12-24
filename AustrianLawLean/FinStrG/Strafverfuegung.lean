@@ -1,16 +1,17 @@
 import AustrianLawLean.FinStrG.Erkenntnis
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Strafverfügung und besondere Verfahren (§§ 143 bis 149 FinStrG)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 143 `NOR40144926`, § 144 `NOR12043174`, § 145 `NOR40144927`, § 146 `NOR40264219`, § 147 `NOR40144928`, § 148 `NOR12043178`, § 149 `NOR12043179`. Sinngemäß angewendet wird § 140 Abs 2 bis 5 `NOR40144923`.
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 143 `NOR40144926`, § 144 `NOR12043174`, § 145 `NOR40144927`, § 146 `NOR40264219`, § 147 `NOR40144928`, § 148 `NOR12043178`, § 149 `NOR12043179`. Sinngemäß angewendet wird § 140 Abs 2 bis 5 `NOR40144923`. Zur Zustellung § 56 Abs 3 `NOR40273563`.
 
 * **§ 143:** Die Behörde „kann“ das Verfahren „ohne mündliche Verhandlung und ohne Fällung eines Erkenntnisses durch Strafverfügung beenden“, wenn der Sachverhalt „ausreichend geklärt ist“, und zwar durch die „Angaben des Beschuldigten“ oder durch ein Ergebnis, zu dem er „Stellung zu nehmen Gelegenheit hatte“. „ausgeschlossen“ ist sie, wenn die Entscheidung „einem Spruchsenat obliegt“, und in den Verfahren nach §§ 147 und 148.
 * **§ 144:** Für Inhalt und Zustellung gelten die Regeln über Erkenntnisse „sinngemäß“. „Statt der Rechtsmittelbelehrung ist die Belehrung über das Einspruchsrecht zu geben.“
 * **§ 145 Abs 1 und 2:** Einspruch „binnen einem Monat nach der Zustellung“. Rechtzeitig eingebracht, „tritt die Strafverfügung außer Kraft“, und das ordentliche Verfahren folgt. „Erheben nur Nebenbeteiligte rechtzeitig Einspruch“, wird nur „über ihre Rechte“ entschieden.
 * **§ 145 Abs 3 bis 5:** Verzicht „schriftlich oder zur Niederschrift“, vor Erlassung nur bei bekanntem Inhalt; ohne berufsmäßigen Parteienvertreter „binnen drei Tagen“ widerrufbar. Ein unzulässiger oder verspäteter Einspruch ist mit Bescheid zurückzuweisen. Ist keiner mehr zulässig, „hat die Strafverfügung die Wirkung eines rechtskräftigen Erkenntnisses“.
 * **§ 146:** Das Zollamt Österreich „kann“ bei „geringfügigen Finanzvergehen“ Geldstrafen bis „3 000 Euro“ verhängen, wenn der Beschuldigte „nach Bekanntgabe der in Aussicht genommenen Strafe“ „einverstanden“ ist und auf den Einspruch „schriftlich verzichtet“. „Kosten des Strafverfahrens sind nicht zu ersetzen.“
-* **§ 147:** Bei unbekanntem Aufenthalt wird nur verhandelt, „wenn feststeht“, dass der Verdächtige von einer Verfolgungshandlung „persönlich Kenntnis erlangt hat“. „Wenn die Wichtigkeit der Sache es erfordert“, ist ein Kurator zu bestellen.
+* **§ 147:** Bei unbekanntem Aufenthalt wird nur verhandelt, „wenn feststeht“, dass der Verdächtige von einer Verfolgungshandlung „persönlich Kenntnis erlangt hat“. „Wenn die Wichtigkeit der Sache es erfordert“, ist ein Kurator zu bestellen. **§ 56 Abs 3:** Zustellungen „in Verfahren nach den §§ 147 und 148 können auch durch öffentliche Bekanntmachung nach § 25 des Zustellgesetzes erfolgen“.
 * **§ 148:** Im selbständigen Verfahren „hat“ die Verhandlung „zu unterbleiben, wenn die Fällung des Erkenntnisses nicht dem Spruchsenat obliegt“.
 * **§ 149:** Das abgesonderte Verfahren „ist durchzuführen“, wenn ein Nebenbeteiligter nach § 122 Abs 2 nicht zugezogen war, auf Antrag eines Verfallsbeteiligten, der „ohne sein Verschulden nicht zugezogen war“, und nach einem Einspruch nur von Nebenbeteiligten. Drei Jahre nach der Rechtskraft ist „ein Antrag“ „nicht mehr zulässig“.
 
@@ -31,21 +32,23 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 143 (9/0/0), § 1
 
 ## Befunde
 
-* **Der Einspruch eines Nebenbeteiligten hilft dem Beschuldigten nicht** (`nebenbeteiligter_hilft_beschuldigtem_nicht`): Für ihn bleibt die Strafverfügung bestehen.
+* **Der Einspruch eines Nebenbeteiligten hilft dem Beschuldigten nicht** (`nebenbeteiligter_hilft_beschuldigtem_nicht`): Erhebt er selbst keinen, bleibt sie gegen ihn bestehen.
 * **Das Bundesfinanzgericht ist für den Einspruch die falsche Stelle, für die Beschwerde nicht** (`bundesfinanzgericht_falsche_stelle`): § 150 Abs 3 gilt für den Einspruch nicht; er muss in der Frist bei der Finanzstrafbehörde einlangen.
-* **Nach drei Jahren ist nur der Antrag abgeschnitten** (`finstrg_abgesondertes_verfahren_beispiele`): In den Fällen des § 149 Abs 1 lit a und c bleibt das Verfahren von Amts wegen durchzuführen.
+* **Nach den drei Jahren ist nur der Antrag abgeschnitten** (`finstrg_abgesondertes_verfahren_beispiele`): In den Fällen des § 149 Abs 1 lit a und c bleibt das Verfahren von Amts wegen durchzuführen.
 
 ## Auslegung
 
 * **Widerruf bei der vereinfachten Strafverfügung seit 20. Juli 2024:** § 146 sagt dazu nichts mehr. Lesart 1: Die allgemeine Regel des § 145 Abs 3 gilt; wer ohne Parteienvertreter verzichtet hat, kann binnen drei Tagen widerrufen. Lesart 2: Der Verzicht bindet; das wollten die Materialien. `offen`.
 * **Kein Verfahren ohne die Voraussetzungen:** Fehlen sie, sagt `strafverfuegungErlaubt` `nein`, weil das Gesetz sonst Verhandlung und Erkenntnis verlangt (§§ 125, 136) und der VwGH »nur dann« sagt.
 * **Verfallsbeteiligter, der selbst schuld ist:** § 149 Abs 1 lit b gibt ihm keinen Antrag, verbietet aber auch nichts: `nichtGeregelt`.
-* **Fristen, die an einem freien Tag enden** (drei Tage für den Widerruf, drei Jahre nach § 149 Abs 5): Lesart 1: Sie laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2). Lesart 2: Die drei Jahre begrenzen das Recht selbst und verlängern sich nicht. Gerechnet ist Lesart 1.
+* **Die drei Jahre nach § 149 Abs 5 enden an einem freien Tag:** Lesart 1: Sie laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2). Lesart 2: Sie begrenzen das Recht selbst und verlängern sich nicht. Dazwischen `offen`. Die drei Tage für den Widerruf sind eine Frist für eine Erklärung an die Behörde; sie laufen bis zum nächsten Werktag.
+* **Andere Finanzordnungswidrigkeiten vor 20. Juli 2022** (etwa §§ 49 und 51a): Sie galten nach § 146 Abs 2 lit a als geringfügig, Abs 1 nannte aber ihre Strafsätze nicht. Lesart 1: Ohne Strafsatz kann das Zollamt keine Strafe verhängen. Lesart 2: Die Aufnahme in Abs 2 erlaubt sie. `vereinfachteErlaubt` gibt `offen`.
+* **Öffentliche Bekanntmachung, obwohl ein Kurator nötig ist:** § 56 Abs 3 erlaubt sie im Wortlaut „auch“ dann. Der VwGH lässt sie nicht zu (91/14/0156); so rechnet `zustellweg`.
 
 ## Zeitlicher Bereich
 
-* Das Vorverfahren genügt erst seit 1. Jänner 2011. § 145 in der Fassung seit 1. Jänner 2014.
-* § 146: 3 000 Euro, die heutigen Deliktsgruppen und der schriftliche Verzicht seit 20. Juli 2022 (`NOR40246348`), damals mit Widerruf binnen drei Tagen, der seit 20. Juli 2024 fehlt. Davor 2 000 Euro Höchststrafe, 1 000 Euro Wertgrenze, Geständnis und Ausschluss des Einspruchs (`NOR40178609`, `NOR40218785`). Vor 29. Dezember 2015 rechnet `geringfuegig` nicht (`offen`); bis Ende 2020 war jedes Zollamt zuständig.
+* Alle Fristen vor dem Jahr 2000 sind `offen` oder `none`. Das Vorverfahren genügt erst seit 1. Jänner 2011. § 145 in der Fassung seit 1. Jänner 2014.
+* § 146: 3 000 Euro, die heutigen Deliktsgruppen und der schriftliche Verzicht seit 20. Juli 2022 (`NOR40246348`), damals mit Widerruf binnen drei Tagen, der seit 20. Juli 2024 fehlt. Davor 2 000 Euro Höchststrafe, 1 000 Euro Wertgrenze, alle Finanzordnungswidrigkeiten ohne Wertgrenze, Geständnis und Ausschluss des Einspruchs (`NOR40178609`, `NOR40218785`). Vor 29. Dezember 2015 rechnet `geringfuegig` nicht (`offen`); bis Ende 2020 war jedes Zollamt zuständig.
 
 ## Nicht modelliert
 
@@ -53,6 +56,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 143 (9/0/0), § 1
 * Inhalt der Strafverfügung (§ 144): Es gelten die Bestandteile nach `Erkenntnis.erkenntnisBraucht` und `Erkenntnis.spruchBraucht` sinngemäß.
 * Der Strafrahmen, innerhalb dessen auch die vereinfachte Strafverfügung bleiben muss (`Strafrahmen`), und der Verfall nach § 146 Abs 1.
 * Kosten des Kurators (§ 147), Ausforschung des Verdächtigen, wann der Verfall selbständig ausgesprochen wird (§ 18, `Verfall`), Inhalt und Form der Entscheidung im abgesonderten Verfahren samt Wertersatz (§ 149 Abs 2 bis 4): Das Gesetz ordnet sie ohne weitere Bedingung an.
+* Verschiedene Zustelltage: `folge` rechnet mit einem Fristende für alle; wurde dem Beschuldigten später zugestellt als dem Nebenbeteiligten, ist sein Fristende einzusetzen und der Einspruch des anderen für sich zu prüfen.
 * Dass die Behörde einen unzulässigen oder verspäteten Einspruch mit Bescheid zurückweist (§ 145 Abs 4): `einspruchWirksam` sagt nur, ob er wirkt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -66,6 +70,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open Geltung (seit)
 open Zustaendigkeit (Organ)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Wann eine Strafverfügung ergehen darf (§ 143) -/
 
@@ -101,8 +106,8 @@ theorem finstrg_strafverfuegung_beispiele :
 
 /-! ## Verzicht auf den Einspruch (§ 145 Abs 3) -/
 
-/-- Letzter Tag, um einen Verzicht zu widerrufen: drei Tage. § 154 gibt für die Beschwerde dieselbe Frist. -/
-def widerrufBis (k : AVG.Fristen.Kalender) (erklaert : Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.tage 3) erklaert)
+/-- Letzter Tag, um einen Verzicht zu widerrufen: drei Tage. § 154 gibt für die Beschwerde dieselbe Frist. `none`: Vor dem Jahr 2000 rechnet das Modell nicht. -/
+def widerrufBis (k : AVG.Fristen.Kalender) (erklaert : Datum) : Option Datum := if Datum.lt erklaert ⟨2000, 1, 1⟩ then none else some (Datum.ofTag (BAO.Fristen.fristEnde k (.tage 3) erklaert))
 
 /-- Ein Verzicht auf den Einspruch oder auf die Beschwerde. -/
 structure Verzicht where
@@ -111,26 +116,30 @@ structure Verzicht where
   /-- Von einem berufsmäßigen Parteienvertreter oder in dessen Beisein abgegeben. -/
   mitVertreter : Bool
   erklaert : Datum
-  /-- Tag eines Widerrufs in derselben Form. -/
+  /-- Tag eines Widerrufs, der schriftlich oder zur Niederschrift erklärt wurde. -/
   widerruf : Option Datum
   deriving DecidableEq, Repr
 
 /-- § 145 Abs 3 Satz 1 und 3, § 154: Bindet der Verzicht, wenn sein Zeitpunkt passt? -/
-def verzichtBindet (k : AVG.Fristen.Kalender) (v : Verzicht) : Bool :=
-  v.formgerecht && (v.mitVertreter || match v.widerruf with
-    | none => true
-    | some w => Datum.lt (widerrufBis k v.erklaert) w)
+def verzichtBindet (k : AVG.Fristen.Kalender) (v : Verzicht) : Wertung :=
+  if !v.formgerecht then .nein
+  else if v.mitVertreter then .ja
+  else match v.widerruf, widerrufBis k v.erklaert with
+    | none, _ => .ja
+    | some _, none => .offen
+    | some w, some bis => Wertung.ofBool (Datum.lt bis w)
 
 /-- § 145 Abs 3: Ist der Einspruch durch Verzicht verloren? `vorErlassung`: Der Verzicht wurde vor Erlassung der Strafverfügung erklärt; `inhaltBekannt`: Aus ihm geht hervor, dass der Inhalt der erwarteten Strafverfügung bekannt war. -/
-def einspruchVerzichtet (k : AVG.Fristen.Kalender) (v : Verzicht) (vorErlassung inhaltBekannt : Bool) : Bool := verzichtBindet k v && (!vorErlassung || inhaltBekannt)
+def einspruchVerzichtet (k : AVG.Fristen.Kalender) (v : Verzicht) (vorErlassung inhaltBekannt : Bool) : Wertung := Wertung.und (verzichtBindet k v) (Wertung.ofBool (!vorErlassung || inhaltBekannt))
 
 /-- Beispiele: Verzicht am Mittwoch, 9. Dezember 2026; Widerruf bis Montag, 14. Dezember, weil der dritte Tag ein Samstag ist. -/
 theorem finstrg_einspruchsverzicht_beispiele :
     let k := AVG.Fristen.kalender2026
     let v : Verzicht := ⟨true, false, ⟨2026, 12, 9⟩, none⟩
-    widerrufBis k ⟨2026, 12, 9⟩ = ⟨2026, 12, 14⟩ ∧ widerrufBis k ⟨2026, 12, 14⟩ = ⟨2026, 12, 17⟩ ∧ einspruchVerzichtet k v false false = true ∧ einspruchVerzichtet k { v with formgerecht := false } false false = false ∧
-    einspruchVerzichtet k { v with widerruf := some ⟨2026, 12, 14⟩ } false false = false ∧ einspruchVerzichtet k { v with widerruf := some ⟨2026, 12, 15⟩ } false false = true ∧ einspruchVerzichtet k { v with widerruf := some ⟨2026, 12, 10⟩, mitVertreter := true } false false = true ∧
-    einspruchVerzichtet k v true false = false ∧ einspruchVerzichtet k v true true = true := by
+    widerrufBis k ⟨2026, 12, 9⟩ = some ⟨2026, 12, 14⟩ ∧ widerrufBis k ⟨2026, 12, 14⟩ = some ⟨2026, 12, 17⟩ ∧ einspruchVerzichtet k v false false = .ja ∧ einspruchVerzichtet k { v with formgerecht := false } false false = .nein ∧
+    einspruchVerzichtet k { v with widerruf := some ⟨2026, 12, 14⟩ } false false = .nein ∧ einspruchVerzichtet k { v with widerruf := some ⟨2026, 12, 15⟩ } false false = .ja ∧ einspruchVerzichtet k { v with widerruf := some ⟨2026, 12, 10⟩, mitVertreter := true } false false = .ja ∧
+    einspruchVerzichtet k v true false = .nein ∧ einspruchVerzichtet k v true true = .ja ∧
+    widerrufBis k ⟨1999, 12, 31⟩ = none ∧ widerrufBis k ⟨2000, 1, 1⟩ = some ⟨2000, 1, 4⟩ ∧ verzichtBindet k { v with erklaert := ⟨1999, 12, 9⟩, widerruf := some ⟨1999, 12, 10⟩ } = .offen := by
   decide +kernel
 
 /-! ## Einspruch (§ 145) -/
@@ -158,7 +167,7 @@ structure Einspruch where
   von : Einspruchsfuehrer
   eingebracht : Datum
   stelle : Einspruchsstelle
-  /-- Er hat vorher bindend verzichtet (`einspruchVerzichtet`). -/
+  /-- Er hat vorher bindend verzichtet (`einspruchVerzichtet` ist `ja`). -/
   verzichtet : Bool
   deriving DecidableEq, Repr
 
@@ -178,34 +187,46 @@ inductive Folge where
   | ausserKraft
   /-- Gegen den Beschuldigten bleibt sie bestehen; über die Rechte der Nebenbeteiligten wird abgesondert entschieden (§ 149). -/
   | abgesondertesVerfahren
+  /-- Bisher haben nur Nebenbeteiligte wirksam Einspruch erhoben. Ob die Strafverfügung gegen den Beschuldigten bleibt, steht erst fest, wenn seine Frist abgelaufen ist oder er verzichtet hat. -/
+  | beschuldigterKannNoch
   /-- Es liegt kein wirksamer Einspruch vor, er ist aber noch möglich. -/
   | nochAnfechtbar
   /-- Sie wirkt wie ein rechtskräftiges Erkenntnis (Abs 5). -/
   | rechtskraeftig
   deriving DecidableEq, Repr
 
-/-- § 145 Abs 2 und 5: Folge aller Einsprüche am Tag `heute`. `alleVerzichtet`: Alle Berechtigten haben bindend verzichtet. -/
-def folge (ende : Option Datum) (es : List Einspruch) (alleVerzichtet : Bool) (heute : Datum) : Folge :=
+/-- Wer auf den Einspruch bindend verzichtet hat. -/
+inductive Verzichtsstand where
+  | niemand
+  /-- Der Beschuldigte, aber nicht jeder Nebenbeteiligte. -/
+  | nurBeschuldigter
+  | alle
+  deriving DecidableEq, Repr
+
+/-- § 145 Abs 2 und 5: Folge aller Einsprüche am Tag `heute`. `ende`: letzter Tag der Frist, `none`: Sie läuft nicht. -/
+def folge (ende : Option Datum) (es : List Einspruch) (verzicht : Verzichtsstand) (heute : Datum) : Folge :=
+  let vorbei := match ende with
+    | none => false
+    | some d => Datum.lt d heute
   if es.any (fun e => einspruchWirksam ende e && decide (e.von = .beschuldigter)) then .ausserKraft
-  else if es.any (einspruchWirksam ende) then .abgesondertesVerfahren
-  else if alleVerzichtet then .rechtskraeftig
-  else match ende with
-    | none => .nochAnfechtbar
-    | some d => if Datum.lt d heute then .rechtskraeftig else .nochAnfechtbar
+  else if es.any (einspruchWirksam ende) then (if vorbei || decide (verzicht ≠ .niemand) then .abgesondertesVerfahren else .beschuldigterKannNoch)
+  else if vorbei || decide (verzicht = .alle) then .rechtskraeftig
+  else .nochAnfechtbar
 
 /-- Beispiele: Zustellung am 16. November 2026 mit richtiger Belehrung, Einspruch bis 16. Dezember. -/
 theorem finstrg_einspruch_beispiele :
     let ende := Erkenntnis.beschwerdefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 16⟩ (.nenntFrist (.monate 1))
     let e : Einspruch := ⟨.beschuldigter, ⟨2026, 12, 16⟩, .finanzstrafbehoerde, false⟩
     let n : Einspruch := { e with von := .nebenbeteiligter }
-    let f := fun es => folge ende es false ⟨2026, 12, 23⟩
+    let f := fun es => folge ende es .niemand ⟨2026, 12, 23⟩
     ende = some ⟨2026, 12, 16⟩ ∧ f [e] = .ausserKraft ∧ f [{ e with eingebracht := ⟨2026, 12, 17⟩ }] = .rechtskraeftig ∧ f [{ e with von := .unbefugter }] = .rechtskraeftig ∧ f [{ e with verzichtet := true }] = .rechtskraeftig ∧ f [{ e with stelle := .falschAngegebene }] = .ausserKraft ∧
-    f [{ e with stelle := .andere true }] = .ausserKraft ∧ f [{ e with stelle := .andere false }] = .rechtskraeftig ∧ f [n] = .abgesondertesVerfahren ∧ f [n, e] = .ausserKraft ∧ folge ende [] false ⟨2026, 12, 16⟩ = .nochAnfechtbar ∧ folge ende [] false ⟨2026, 12, 17⟩ = .rechtskraeftig ∧ folge ende [] true ⟨2026, 11, 20⟩ = .rechtskraeftig ∧
-    folge none [] false ⟨2026, 12, 23⟩ = .nochAnfechtbar ∧ folge none [{ e with eingebracht := ⟨2026, 12, 23⟩ }] false ⟨2026, 12, 23⟩ = .ausserKraft := by
+    f [{ e with stelle := .andere true }] = .ausserKraft ∧ f [{ e with stelle := .andere false }] = .rechtskraeftig ∧ f [n] = .abgesondertesVerfahren ∧ f [n, e] = .ausserKraft ∧ folge ende [] .niemand ⟨2026, 12, 16⟩ = .nochAnfechtbar ∧ folge ende [] .niemand ⟨2026, 12, 17⟩ = .rechtskraeftig ∧ folge ende [] .alle ⟨2026, 11, 20⟩ = .rechtskraeftig ∧ folge ende [] .nurBeschuldigter ⟨2026, 11, 20⟩ = .nochAnfechtbar ∧
+    folge none [] .niemand ⟨2026, 12, 23⟩ = .nochAnfechtbar ∧ folge none [{ e with eingebracht := ⟨2026, 12, 23⟩ }] .niemand ⟨2026, 12, 23⟩ = .ausserKraft ∧
+    folge ende [n] .niemand ⟨2026, 12, 16⟩ = .beschuldigterKannNoch ∧ folge ende [n] .nurBeschuldigter ⟨2026, 12, 16⟩ = .abgesondertesVerfahren ∧ folge none [n] .niemand ⟨2026, 12, 23⟩ = .beschuldigterKannNoch := by
   decide +kernel
 
 /-- **Befund:** Haben nur Nebenbeteiligte Einspruch erhoben, tritt die Strafverfügung nie außer Kraft. -/
-theorem nebenbeteiligter_hilft_beschuldigtem_nicht (ende : Option Datum) (es : List Einspruch) (v : Bool) (heute : Datum) (h : ∀ e ∈ es, e.von = .nebenbeteiligter) : folge ende es v heute ≠ .ausserKraft := by
+theorem nebenbeteiligter_hilft_beschuldigtem_nicht (ende : Option Datum) (es : List Einspruch) (v : Verzichtsstand) (heute : Datum) (h : ∀ e ∈ es, e.von = .nebenbeteiligter) : folge ende es v heute ≠ .ausserKraft := by
   have h' : es.any (fun e => einspruchWirksam ende e && decide (e.von = .beschuldigter)) = false := by
     rw [List.any_eq_false]
     intro e he
@@ -213,13 +234,8 @@ theorem nebenbeteiligter_hilft_beschuldigtem_nicht (ende : Option Datum) (es : L
   unfold folge
   rw [h']
   simp only [Bool.false_eq_true, ite_false]
-  split
-  · simp
-  · split
-    · simp
-    · split
-      · simp
-      · split <;> simp
+  repeat' split
+  all_goals simp
 
 /-- **Befund:** Wer am letzten Tag beim Bundesfinanzgericht einbringt, wahrt die Frist für eine Beschwerde, nicht aber für einen Einspruch. -/
 theorem bundesfinanzgericht_falsche_stelle :
@@ -244,11 +260,13 @@ inductive Delikt where
   | barmittel
   /-- § 91 Alkoholsteuergesetz oder § 11 Mineralölsteuergesetz. `hinterzogen`: Die Abgaben sind hinterzogen, sonst verkürzt. -/
   | verbrauchsteuer (hinterzogen : Bool)
-  /-- Jedes andere. -/
+  /-- Jede andere Finanzordnungswidrigkeit (§§ 49 bis 51a, etwa § 49 oder § 49a). -/
+  | andereFinanzordnungswidrigkeit
+  /-- Jedes andere, etwa Abgabenbetrug (§ 39). -/
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 146 Abs 2: Ist das Finanzvergehen geringfügig? `cent`: Summe der strafbestimmenden Wertbeträge oder, bei § 48b, der Barmittel. Vor 29. Dezember 2015 `offen` (nicht modelliert). -/
+/-- § 146 Abs 2: Ist das Finanzvergehen geringfügig? `cent`: Summe der strafbestimmenden Wertbeträge oder, bei § 48b, der Barmittel. Bis 19. Juli 2022 zählten alle „Finanzordnungswidrigkeiten“, seither nur die „nach § 51“. Vor 29. Dezember 2015 `offen` (nicht modelliert). -/
 def geringfuegig (tag : Datum) (d : Delikt) (cent : Nat) : Wertung :=
   if !seit .rueckfall2015 tag then .offen
   else if seit .aufnahme2022 tag then Wertung.ofBool <| match d with
@@ -257,9 +275,9 @@ def geringfuegig (tag : Datum) (d : Delikt) (cent : Nat) : Wertung :=
     | .fahrlaessig | .monopol | .verbrauchsteuer false => decide (cent ≤ 300000)
     | .verschluss schaden => !schaden
     | .barmittel => decide (cent ≤ 3000000)
-    | .anderes => false
+    | .andereFinanzordnungswidrigkeit | .anderes => false
   else Wertung.ofBool <| match d with
-    | .p51 => true
+    | .p51 | .andereFinanzordnungswidrigkeit => true
     | .hinterziehung | .fahrlaessig | .monopol => decide (cent ≤ 100000)
     | .verschluss _ | .barmittel | .verbrauchsteuer _ | .anderes => false
 
@@ -270,6 +288,7 @@ theorem finstrg_geringfuegig_beispiele :
     g .p51 9999999 = .ja ∧ g .hinterziehung 150000 = .ja ∧ g .hinterziehung 150001 = .nein ∧ g .fahrlaessig 300000 = .ja ∧ g .fahrlaessig 300001 = .nein ∧ g .monopol 300000 = .ja ∧ g .monopol 300001 = .nein ∧ g (.verschluss false) 0 = .ja ∧ g (.verschluss true) 0 = .nein ∧ g .barmittel 3000000 = .ja ∧ g .barmittel 3000001 = .nein ∧
     g (.verbrauchsteuer true) 150000 = .ja ∧ g (.verbrauchsteuer true) 150001 = .nein ∧ g (.verbrauchsteuer false) 300000 = .ja ∧ g (.verbrauchsteuer false) 300001 = .nein ∧ g .anderes 1 = .nein ∧
     alt .p51 9999999 = .ja ∧ alt .hinterziehung 100000 = .ja ∧ alt .hinterziehung 100001 = .nein ∧ alt .fahrlaessig 100000 = .ja ∧ alt .fahrlaessig 100001 = .nein ∧ alt .monopol 100000 = .ja ∧ alt .monopol 100001 = .nein ∧ alt (.verschluss false) 0 = .nein ∧ alt .barmittel 0 = .nein ∧ alt (.verbrauchsteuer false) 0 = .nein ∧ alt .anderes 0 = .nein ∧
+    alt .andereFinanzordnungswidrigkeit 9999999 = .ja ∧ geringfuegig ⟨2022, 7, 20⟩ .andereFinanzordnungswidrigkeit 0 = .nein ∧ geringfuegig ⟨2015, 12, 29⟩ .andereFinanzordnungswidrigkeit 0 = .ja ∧ geringfuegig ⟨2015, 12, 28⟩ .andereFinanzordnungswidrigkeit 0 = .offen ∧
     geringfuegig ⟨2022, 7, 20⟩ .hinterziehung 150000 = .ja ∧ geringfuegig ⟨2015, 12, 29⟩ .monopol 100000 = .ja ∧ geringfuegig ⟨2015, 12, 28⟩ .monopol 100000 = .offen := by
   decide +kernel
 
@@ -290,10 +309,11 @@ structure Zollfall where
   gestaendnisUndBelehrung : Bool
   deriving DecidableEq, Repr
 
-/-- § 146 Abs 1: Darf das Zollamt die vereinfachte Strafverfügung erlassen? -/
+/-- § 146 Abs 1: Darf das Zollamt die vereinfachte Strafverfügung erlassen? Für andere Finanzordnungswidrigkeiten als § 51 nannte Abs 1 bis 19. Juli 2022 keinen Strafsatz: `offen`. -/
 def vereinfachteErlaubt (tag : Datum) (z : Zollfall) : Wertung :=
   let neu := seit .aufnahme2022 tag
-  Wertung.und (geringfuegig tag z.delikt z.wertCent) <| Wertung.ofBool <|
+  let strafsatz : Wertung := if z.delikt = .andereFinanzordnungswidrigkeit then .offen else .ja
+  Wertung.und (Wertung.und (geringfuegig tag z.delikt z.wertCent) strafsatz) <| Wertung.ofBool <|
     z.zollamt && decide (z.strafeCent ≤ if neu then 300000 else 200000) && z.bekanntgegeben && z.einverstanden && (if neu then z.verzichtSchriftlich else z.gestaendnisUndBelehrung)
 
 /-- Musterfall: Schmuggel mit 400 Euro Abgaben, Strafe 300 Euro. -/
@@ -305,7 +325,8 @@ theorem finstrg_vereinfachte_strafverfuegung_beispiele :
     let n := vereinfachteErlaubt ⟨2022, 7, 20⟩
     let a := vereinfachteErlaubt ⟨2022, 7, 19⟩
     n z = .ja ∧ n { z with zollamt := false } = .nein ∧ n { z with wertCent := 150001 } = .nein ∧ n { z with strafeCent := 300000 } = .ja ∧ n { z with strafeCent := 300001 } = .nein ∧ n { z with bekanntgegeben := false } = .nein ∧ n { z with einverstanden := false } = .nein ∧
-    n { z with verzichtSchriftlich := false } = .nein ∧ n { z with gestaendnisUndBelehrung := false } = .ja ∧ a z = .ja ∧ a { z with strafeCent := 200000 } = .ja ∧ a { z with strafeCent := 200001 } = .nein ∧ a { z with verzichtSchriftlich := false } = .ja ∧ a { z with gestaendnisUndBelehrung := false } = .nein := by
+    n { z with verzichtSchriftlich := false } = .nein ∧ n { z with gestaendnisUndBelehrung := false } = .ja ∧ a z = .ja ∧ a { z with strafeCent := 200000 } = .ja ∧ a { z with strafeCent := 200001 } = .nein ∧ a { z with verzichtSchriftlich := false } = .ja ∧ a { z with gestaendnisUndBelehrung := false } = .nein ∧
+    a { z with delikt := .andereFinanzordnungswidrigkeit } = .offen ∧ n { z with delikt := .andereFinanzordnungswidrigkeit } = .nein ∧ a { z with delikt := .andereFinanzordnungswidrigkeit, einverstanden := false } = .nein := by
   decide +kernel
 
 /-- § 146 Abs 1, § 145 Abs 3: Kann der Beschuldigte seinen Verzicht noch widerrufen und damit das ordentliche Verfahren erreichen? `erlassen`: Tag der vereinfachten Strafverfügung; `inDreiTagen`: Er widerruft in der Frist (`widerrufBis`) schriftlich oder zur Niederschrift. Bis 19. Juli 2022 war schon der Einspruch unzulässig. -/
@@ -344,24 +365,24 @@ theorem finstrg_sonderverfahren_verhandlung :
 inductive Zustellweg where
   /-- An den Kurator, den die Behörde durch das Bezirksgericht bestellen lassen muss; öffentliche Bekanntmachung scheidet aus. -/
   | kurator
-  /-- § 147 verlangt keinen Kurator; ob öffentlich bekanntgemacht werden darf, sagt das Zustellgesetz (§ 25). -/
-  | nachZustellgesetz
+  /-- § 147 verlangt keinen Kurator; zugestellt werden kann „auch durch öffentliche Bekanntmachung nach § 25 des Zustellgesetzes“ (§ 56 Abs 3 Satz 2). -/
+  | auchBekanntmachung
   /-- Der Aufenthalt ist bekannt; § 147 gilt nicht. -/
   | gewoehnlich
   | offen
   deriving DecidableEq, Repr
 
-/-- § 147 mit VwGH 91/14/0156. `unbekannt`: Der Aufenthalt ist unbekannt (nicht bei jemandem, der gemeldet ist und dort immer wieder erscheint); `wichtig`: Die Wichtigkeit der Sache erfordert einen Kurator. -/
+/-- § 147, § 56 Abs 3 Satz 2 mit VwGH 91/14/0156. `unbekannt`: Der Aufenthalt ist unbekannt (nicht bei jemandem, der gemeldet ist und dort immer wieder erscheint); `wichtig`: Die Wichtigkeit der Sache erfordert einen Kurator. -/
 def zustellweg (unbekannt wichtig : Wertung) : Zustellweg :=
   match unbekannt, wichtig with
   | .nein, _ => .gewoehnlich
   | .ja, .ja => .kurator
-  | .ja, .nein => .nachZustellgesetz
+  | .ja, .nein => .auchBekanntmachung
   | _, _ => .offen
 
 /-- Ausgewiesen (alle Ausgänge). -/
 theorem finstrg_zustellweg_beispiele :
-    zustellweg .ja .ja = .kurator ∧ zustellweg .ja .nein = .nachZustellgesetz ∧ zustellweg .nein .ja = .gewoehnlich ∧ zustellweg .nein .offen = .gewoehnlich ∧ zustellweg .offen .ja = .offen ∧ zustellweg .offen .nein = .offen ∧ zustellweg .ja .offen = .offen := by
+    zustellweg .ja .ja = .kurator ∧ zustellweg .ja .nein = .auchBekanntmachung ∧ zustellweg .nein .ja = .gewoehnlich ∧ zustellweg .nein .offen = .gewoehnlich ∧ zustellweg .offen .ja = .offen ∧ zustellweg .offen .nein = .offen ∧ zustellweg .ja .offen = .offen := by
   decide
 
 /-! ## Abgesondertes Verfahren (§ 149) -/
@@ -391,20 +412,27 @@ inductive Absonderung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 149 Abs 1 und 5: Ist ein abgesondertes Verfahren durchzuführen? `rechtskraft`: Rechtskraft der Entscheidung im ersten Verfahren; `antrag`: Tag des Antrags. -/
-def abgesondert (k : AVG.Fristen.Kalender) (a : Anlass) (rechtskraft : Datum) (antrag : Option Datum) : Absonderung :=
+/-- § 149 Abs 1 und 5: Ist ein abgesondertes Verfahren durchzuführen? `rechtskraft`: Rechtskraft der Entscheidung im ersten Verfahren; `antrag`: Tag des Antrags. Endet die Frist an einem freien Tag, ist ein Antrag bis zum nächsten Werktag `offen` (zwei Lesarten im Kopf). Rechtskraft vor dem Jahr 2000: `offen`. -/
+def abgesondert (a : Anlass) (rechtskraft : Datum) (antrag : Option Datum) : Absonderung :=
   match a with
   | .vorbehalten | .nurIhrEinspruch => .vonAmtsWegen
   | .nichtZugezogen .nein => .nichtGeregelt
   | .nichtZugezogen u => match antrag with
     | none => .antragFehlt
-    | some d => if decide (BAO.Fristen.fristEnde k (.jahre 3) rechtskraft < d.toTag) then .antragUnzulaessig else if u = .ja then .aufAntrag else .offen
+    | some d =>
+      if Datum.lt rechtskraft ⟨2000, 1, 1⟩ then .offen
+      else match rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre rechtskraft 3) d with
+        | .nein => .antragUnzulaessig
+        | .ja => if u = .ja then .aufAntrag else .offen
+        | .offen => .offen
 
-/-- Beispiele: Rechtskraft am 4. Dezember 2023, Antrag bis 4. Dezember 2026. -/
+/-- Beispiele: Rechtskraft am 4. Dezember 2023, Antrag bis 4. Dezember 2026; Rechtskraft am 5. Dezember 2023, die Frist endet an einem Samstag. -/
 theorem finstrg_abgesondertes_verfahren_beispiele :
-    let a := fun x => abgesondert AVG.Fristen.kalender2026 x ⟨2023, 12, 4⟩
+    let a := fun x => abgesondert x ⟨2023, 12, 4⟩
+    let s := fun d => abgesondert (.nichtZugezogen .ja) ⟨2023, 12, 5⟩ (some d)
     a .vorbehalten none = .vonAmtsWegen ∧ a .vorbehalten (some ⟨2026, 12, 23⟩) = .vonAmtsWegen ∧ a .nurIhrEinspruch none = .vonAmtsWegen ∧ a (.nichtZugezogen .ja) (some ⟨2026, 12, 4⟩) = .aufAntrag ∧ a (.nichtZugezogen .ja) (some ⟨2026, 12, 5⟩) = .antragUnzulaessig ∧
-    a (.nichtZugezogen .ja) none = .antragFehlt ∧ a (.nichtZugezogen .nein) (some ⟨2026, 12, 4⟩) = .nichtGeregelt ∧ a (.nichtZugezogen .offen) (some ⟨2026, 12, 4⟩) = .offen := by
+    a (.nichtZugezogen .ja) none = .antragFehlt ∧ a (.nichtZugezogen .nein) (some ⟨2026, 12, 4⟩) = .nichtGeregelt ∧ a (.nichtZugezogen .offen) (some ⟨2026, 12, 4⟩) = .offen ∧ a (.nichtZugezogen .offen) (some ⟨2026, 12, 5⟩) = .antragUnzulaessig ∧
+    s ⟨2026, 12, 5⟩ = .aufAntrag ∧ s ⟨2026, 12, 7⟩ = .offen ∧ s ⟨2026, 12, 8⟩ = .antragUnzulaessig ∧ abgesondert (.nichtZugezogen .ja) ⟨1999, 12, 31⟩ (some ⟨2002, 12, 31⟩) = .offen ∧ abgesondert (.nichtZugezogen .ja) ⟨2000, 1, 1⟩ (some ⟨2002, 12, 31⟩) = .aufAntrag := by
   decide +kernel
 
 end AustrianLawLean.FinStrG.Strafverfuegung

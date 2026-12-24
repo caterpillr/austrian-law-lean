@@ -60,9 +60,23 @@ inductive Fassung where
   | bgbl34_2024
   | bgbl50_2025
   | bgbl91_2026
+  /-- BGBl I 102/2006: § 55 Abs 5, § 56 Abs 1, § 57. -/
+  | bgbl102_2006
+  /-- BGBl I 142/2009: § 58 Abs 6. -/
+  | bgbl142_2009
+  /-- BGBl I 2/2013: § 58 Abs 7, § 60. -/
+  | bgbl2_2013
+  /-- BGBl I 154/2015, rückwirkend: § 46. -/
+  | bgbl154_2015_para46
+  /-- BGBl I 13/2015: § 55 Abs 5, § 56 Abs 1, § 57. -/
+  | bgbl13_2015
+  /-- BGBl I 157/2024: § 44 Abs 2 (§ 197c StPO). -/
+  | bgbl157_2024
+  /-- BGBl I 91/2026: § 52, § 58 Abs 9. -/
+  | bgbl91_2026_november
   deriving DecidableEq, Repr
 
-/-- Tag, ab dem die jeweilige Fassung gilt: 1. Jänner 1989 (§ 62), 1. Jänner 1994 (§ 35 Abs 3), 1. Juli 2001 (Altersgrenze 18), 1. Jänner 2008, 1. Juni 2009, 1. Jänner 2015, 1. Jänner 2016, 1. Jänner 2020 (§ 19 Abs 4), 1. Juni 2020, 1. Jänner 2023, 1. September 2023 (BGBl I 98/2023 und 223/2022), 18. April 2024, 1. September 2025 (§ 17c Abs 1), 30. Oktober 2026. -/
+/-- Tag, ab dem die jeweilige Fassung gilt: 1. Jänner 1989 (§ 62), 1. Jänner 1994 (§ 35 Abs 3), 1. Juli 2001 (Altersgrenze 18), 1. Jänner 2008, 1. Juni 2009, 1. Jänner 2015, 1. Jänner 2016, 1. Jänner 2020 (§ 19 Abs 4), 1. Juni 2020, 1. Jänner 2023, 1. September 2023 (BGBl I 98/2023 und 223/2022), 18. April 2024, 1. September 2025 (§ 17c Abs 1), 30. Oktober 2026; dazu für die Abschnitte ab § 40: 1. Jänner 2007, 1. Jänner 2010, 1. Jänner 2013, 1. Juli 2012 (§ 46, rückwirkend), 1. Juli 2015, 1. Jänner 2025 und 1. November 2026. -/
 def ab : Fassung → Datum
   | .stammfassung => ⟨1989, 1, 1⟩
   | .bgbl526_1993 => ⟨1994, 1, 1⟩
@@ -78,6 +92,13 @@ def ab : Fassung → Datum
   | .bgbl34_2024 => ⟨2024, 4, 18⟩
   | .bgbl50_2025 => ⟨2025, 9, 1⟩
   | .bgbl91_2026 => ⟨2026, 10, 30⟩
+  | .bgbl102_2006 => ⟨2007, 1, 1⟩
+  | .bgbl142_2009 => ⟨2010, 1, 1⟩
+  | .bgbl2_2013 => ⟨2013, 1, 1⟩
+  | .bgbl154_2015_para46 => ⟨2012, 7, 1⟩
+  | .bgbl13_2015 => ⟨2015, 7, 1⟩
+  | .bgbl157_2024 => ⟨2025, 1, 1⟩
+  | .bgbl91_2026_november => ⟨2026, 11, 1⟩
 
 /-- Ist die Fassung am Tag schon in Kraft? -/
 def gilt (f : Fassung) (tag : Datum) : Bool := Datum.le (ab f) tag
@@ -149,16 +170,18 @@ theorem jggZweifel_faelle :
     jugendBeiHandlung ⟨2024, 1, 1⟩ (some 18) = .nein ∧ jugendBeiHandlung ⟨2024, 1, 1⟩ (some 13) = .nein := by
   decide
 
-/-- Bestimmungen der Aufzählung des § 46a Abs 2, die Paket 1 braucht. -/
+/-- Bestimmungen der Aufzählung des § 46a Abs 2 (und § 37 Abs 1, das bis 2022 mit dem ganzen § 37 genannt war). -/
 inductive Abs46a where
   | p32abs1bis4 | p35abs1satz2 | p35abs1b | p35a | p36 | p37abs1 | p37abs2und3
+  | p31 | p40 | p42 | p43abs1 | p45 | p46 | p48z1und4 | p49 | p50
   deriving DecidableEq, Repr
 
-/-- Nennt § 46a Abs 2 am Tag die Bestimmung? 2001 bis 2015: ganz §§ 32 und 37, ohne § 35 Abs 1b und § 35a; 2016 bis 2022: auch § 35 Abs 1b und § 35a, weiter ganz § 37; seit 2023 von § 37 nur die Abs 2 und 3; seit 1. September 2023 von § 32 nur die Abs 1 bis 4. Vor dem 1. Juli 2001 gibt es § 46a nicht. -/
+/-- Nennt § 46a Abs 2 am Tag die Bestimmung? 2001 bis 2015: ganz §§ 32 und 37, ohne § 35 Abs 1b und § 35a; 2016 bis 2022: auch § 35 Abs 1b, § 35a und § 50, weiter ganz § 37; seit 2023 von § 37 nur die Abs 2 und 3; seit 1. September 2023 von § 32 nur die Abs 1 bis 4. Vor dem 1. Juli 2001 gibt es § 46a nicht. -/
 def nennt46a (n : Abs46a) (tag : Datum) : Bool :=
   gilt .bgbl19_2001 tag && (match n with
     | .p32abs1bis4 | .p35abs1satz2 | .p36 | .p37abs2und3 => true
-    | .p35abs1b | .p35a => gilt .bgbl154_2015 tag
+    | .p31 | .p40 | .p42 | .p43abs1 | .p45 | .p46 | .p48z1und4 | .p49 => true
+    | .p35abs1b | .p35a | .p50 => gilt .bgbl154_2015 tag
     | .p37abs1 => !gilt .bgbl223_2022 tag)
 
 /-- **Satz (§ 46a Abs 2):** Die Aufzählung wandert mit den Novellen. -/
@@ -205,6 +228,25 @@ theorem jggBereich_tabelle :
     jugendVerfahrenOderOffen 17 (some 19) ⟨2024, 1, 1⟩ = .offen ∧ jugendVerfahrenOderOffen 19 (some 19) ⟨2024, 1, 1⟩ = .nein ∧
     jugendVerfahrenOderOffen 17 (some 17) ⟨2024, 1, 1⟩ = .ja ∧
     (Jgg.aus .ja 1 : Jgg Nat) = .geregelt 1 ∧ (Jgg.aus .nein 1 : Jgg Nat) = .nichtGeregelt ∧ (Jgg.aus .offen 1 : Jgg Nat) = .bereichOffen := by
+  decide
+
+/-- **Satz (§ 46a Abs 2):** §§ 31, 40, 42, 43 Abs 1, 45, 46, § 48 Z 1 und 4 und § 49 sind seit 1. Juli 2001 genannt, § 50 erst seit 1. Jänner 2016. -/
+theorem jggAbs46a_abschnitte :
+    nennt46a .p40 ⟨2001, 7, 1⟩ = true ∧ nennt46a .p31 ⟨2001, 7, 1⟩ = true ∧ nennt46a .p42 ⟨2001, 6, 30⟩ = false ∧
+    nennt46a .p43abs1 ⟨2024, 1, 1⟩ = true ∧ nennt46a .p45 ⟨2024, 1, 1⟩ = true ∧ nennt46a .p46 ⟨2024, 1, 1⟩ = true ∧
+    nennt46a .p48z1und4 ⟨2024, 1, 1⟩ = true ∧ nennt46a .p49 ⟨2024, 1, 1⟩ = true ∧
+    nennt46a .p50 ⟨2015, 12, 31⟩ = false ∧ nennt46a .p50 ⟨2016, 1, 1⟩ = true := by
+  decide
+
+/-- **Satz (§§ 62, 63):** Stichtage der Fassungen ab § 40, je mit dem Tag davor. -/
+theorem jggStichtage_ab40 :
+    (gilt .bgbl102_2006 ⟨2007, 1, 1⟩ && !gilt .bgbl102_2006 ⟨2006, 12, 31⟩ &&
+     gilt .bgbl142_2009 ⟨2010, 1, 1⟩ && !gilt .bgbl142_2009 ⟨2009, 12, 31⟩ &&
+     gilt .bgbl2_2013 ⟨2013, 1, 1⟩ && !gilt .bgbl2_2013 ⟨2012, 12, 31⟩ &&
+     gilt .bgbl154_2015_para46 ⟨2012, 7, 1⟩ && !gilt .bgbl154_2015_para46 ⟨2012, 6, 30⟩ &&
+     gilt .bgbl13_2015 ⟨2015, 7, 1⟩ && !gilt .bgbl13_2015 ⟨2015, 6, 30⟩ &&
+     gilt .bgbl157_2024 ⟨2025, 1, 1⟩ && !gilt .bgbl157_2024 ⟨2024, 12, 31⟩ &&
+     gilt .bgbl91_2026_november ⟨2026, 11, 1⟩ && !gilt .bgbl91_2026_november ⟨2026, 10, 31⟩) = true := by
   decide
 
 /-! ## Weitere Randfälle -/

@@ -235,7 +235,8 @@ sich um“ einen Betrag, ohne „insgesamt“, und Abs 1 Halbsatz 2 halbiert nur
 Nach der Lesart `jeVoll` vermindert sich jeder Grundbetrag um den vollen Betrag, nach `jeZurHaelfte` trägt jeder die
 Hälfte. Das Modell rechnet beide (`LesartBeide` im Konstruktor `Art.beide`); Hauptlesart ist `jeZurHaelfte`, weil
 sonst, wem beide Beihilfen zustehen, weniger bekommen kann als mit der Heimbeihilfe allein
-(`jeVoll_beide_weniger`). Eine Entscheidung oder Materialien dazu wurden nicht gefunden (gesucht:
+(`jeVoll_beide_weniger`). Für die einmalige Verminderung spricht auch das Rechenbeispiel A der ErläutRV 831 BlgNR XV. GP
+zur Vorläuferbestimmung (`SchBG/Verminderung.lean`). Eine Entscheidung dazu wurde nicht gefunden (gesucht:
 `ris.py judikatur "SchBeihG 1983 §12"` beim VwGH, nur 92/10/0434; die vier BVwG-Entscheidungen, die die Abfragen
 oben liefern, rechnen keinen Fall mit beiden Beihilfen und Elterneinkommen; Erläuterungen in RV 192 d.B. XVI. GP
 und RV 1593 d.B. XVIII. GP ohne Aussage dazu). Rechnete man stattdessen einen
@@ -577,8 +578,8 @@ theorem freibetrag_allein :
 /-! ## Schul- und Heimbeihilfe -/
 
 /-- § 12 Abs 1, wenn Schul- und Heimbeihilfe zustehen: wie die Verminderungen nach Abs 5 die beiden Grundbeträge
-    treffen. Das Gesetz sagt es nicht ausdrücklich, eine Entscheidung oder Materialien dazu wurden nicht gefunden
-    (Kopf, Annahme 1). Das Modell rechnet beide Lesarten; wer einen Betrag für beide Beihilfen will, muss eine
+    treffen. Das Gesetz sagt es nicht ausdrücklich, eine Entscheidung dazu wurde nicht gefunden; die Materialien zur
+    Vorläuferbestimmung ziehen einmal ab (Kopf, Annahme 1; `SchBG/Verminderung.lean`). Das Modell rechnet beide Lesarten; wer einen Betrag für beide Beihilfen will, muss eine
     nennen. -/
 inductive LesartBeide where
   /-- Die Verminderung ist ein Betrag für beide Grundbeträge, jeder trägt die Hälfte (so wie die Erhöhung
