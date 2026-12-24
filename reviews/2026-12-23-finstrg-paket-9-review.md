@@ -201,3 +201,7 @@ Stand: 24. Dezember 2026. Alle 26 Befunde am Normtext (RIS), an den Rechtssätze
 | K4-9 | Materialien bei der Auslegung zu lit e genannt. |
 | K4-10 | Beide Stellen berichtigt; die Bedingung aus Ra 2021/16/0057 (L03) wörtlich ergänzt. |
 | K4-11 | Alle fünf Punkte: Doc-Texte zu `Verzicht.widerruf`, `beschwerdeVerzichtet` und `saeumnisende`; `betreiben` gibt `none`, wo `pruefe` `nichtGeregelt` sagt; `bfgUmlaufbeschluss` nimmt genau drei Antworten. |
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `ad5846cfa`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
