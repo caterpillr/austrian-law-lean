@@ -7,7 +7,7 @@ import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 635 (`NOR12022169`), § 636a (`NOR12022171`), § 637 (`NOR12022172`), § 638 (`NOR12022173`), § 639 (`NOR12022174`), § 641 (`NOR12022176`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an das Ende des Frachtvertrags durch Zufall. §§ 635, 637, 638, 639 und 641 stehen laut RIS seit 1. 3. 1939, § 636a seit 1. 1. 1940 in Kraft (zuletzt geändert durch dRGBl. I S 2501/1939); frühere Fassungen sind nicht gespeichert. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, kaum ein praktischer Anwendungsfall. Wo der Text schweigt, ist das Ergebnis `offen`.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an das Ende des Frachtvertrags durch Zufall. §§ 635, 637, 638, 639 und 641 stehen laut RIS seit 1. 3. 1939, § 636a seit 1. 1. 1940 in Kraft (zuletzt geändert durch dRGBl. I S 2501/1939); frühere Fassungen sind nicht gespeichert. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w. Wo der Text schweigt, ist das Ergebnis `offen`.
 
 Zitate:
 * **§ 635 UGB:**
