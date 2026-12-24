@@ -181,7 +181,7 @@ Gericht kommt so auf etwa 13 m². Nur der Überschuss über 70 cm ergäbe bei 2,
 Moduls, nicht des Gerichts). Eine Begründung für die volle Ausladung gibt die Entscheidung nicht. Für das Ergebnis kam es
 darauf nicht an: Wohnhaus (49,96 m²) und Poolhaus (5,36 m²) überschreiten die 50 m² schon ohne den Vorsprung.
 
-**Modell:** `bebauteFlaeche`, `maengel` und `zulaessigkeit` rechnen nur den Streifen über der Grenze zu (Lesart; dafür
+**Modell:** `Bebauung.bebauteFlaeche`, `maengel` und `zulaessigkeit` rechnen nur den Streifen über der Grenze zu (Lesart; dafür
 spricht, dass der folgende Satz anders formuliert: „Erker sind der bebauten Fläche zuzurechnen.“). `flaecheBeideLesarten`
 führt beide Lesarten und ist `offen`, wo sie verschieden ausgehen (`flaeche_lesart_offen_gdw`, Unterschied am Beispiel in
 `Faelle.Kleingarten.variante_haengt_an_lesart`).
