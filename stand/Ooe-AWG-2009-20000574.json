@@ -18,6 +18,48 @@
         "AustrianLawLean/GemeindeAbg/Abfall.lean"
       ],
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40022853",
+      "hash": "sha256:6d52863b21db7bdbe55a977f4e76559a2ee307b501563a5c09d08f44c13e8128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAWG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40022864",
+      "hash": "sha256:afbc67447f0fee7825bd43fd1db88b8e75eb4832a53bc8502cfa44ce20f1403b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAWG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40022868",
+      "hash": "sha256:c603231ea3e2008f7a53cef577270cbebc44fdad501f59daa1a65f97cf50614f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAWG/Strafen.lean"
+      ]
     }
   ]
 }

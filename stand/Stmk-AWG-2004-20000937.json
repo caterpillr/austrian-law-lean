@@ -18,6 +18,20 @@
         "AustrianLawLean/GemeindeAbg/Abfall.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk. AWG 2004",
+      "gesetzesnummer": "20000937",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40014028",
+      "hash": "sha256:a3f9e09a80451abf23c465d2ba876b5367171ce71284e61dec3c2d4f49487fed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StmkAWG/Strafen.lean"
+      ]
     }
   ]
 }

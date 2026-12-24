@@ -90,7 +90,8 @@ inductive Form where
   | notariatsakt
   deriving DecidableEq, Repr
 
-/-- § 97 Abs 1 und 5: Ist die Vorab-Vereinbarung der Form nach wirksam? `antrag`: Tag des Antrags oder der Klage (Fassung);
+/-- § 97 Abs 1 und 5: Steht § 97 Abs 1 der Form nach nicht entgegen? `ja` heißt nur das, nicht, dass die Vereinbarung wirksam ist:
+    Für die einvernehmliche Scheidung verlangt § 55a Abs 2 EheG eine schriftliche Vereinbarung, vor Gericht geschlossen. `antrag`: Tag des Antrags oder der Klage (Fassung);
     `imVerfahren`: im Zusammenhang mit dem Verfahren auf Scheidung, Aufhebung oder Nichtigerklärung geschlossen (dann gelten Abs 1
     bis 4 nicht).
     * @key 10001871/p97/abs1/satz1

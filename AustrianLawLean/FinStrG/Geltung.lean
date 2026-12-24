@@ -207,6 +207,13 @@ def Novelle.inkraft : Novelle → Datum
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
 
+/-- Antwort nur für Tage seit 1. Jänner 2008, dem Inkrafttreten der neuen Strafprozessordnung; davor `none` (nicht gerechnet). -/
+def nurSeit2008 {α : Type} (tag : Datum) (antwort : α) : Option α := if seit .auslieferung2008 tag then some antwort else none
+
+/-- Grenztag 1. Jänner 2008. -/
+theorem nur_seit_2008_grenztag : nurSeit2008 ⟨2008, 1, 1⟩ true = some true ∧ nurSeit2008 ⟨2007, 12, 31⟩ true = none := by
+  decide
+
 /-- Grenztage: Am Tag des Inkrafttretens gilt jede Novelle, am Tag davor nicht. -/
 theorem novellen_grenztage :
     seit .eu1995 ⟨1995, 1, 1⟩ = true ∧ seit .eu1995 ⟨1994, 12, 31⟩ = false ∧

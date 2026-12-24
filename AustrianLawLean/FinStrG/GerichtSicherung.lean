@@ -15,10 +15,10 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 206 `NOR40088
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 206 (2/2/0), § 207 (0/0/0), § 207a (6/3/2), § 208 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 206 (2/2/0), § 207 (0/0/0), § 207a (6/3/2), § 208 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
-* **OGH 11 Os 17/75:** Dass der Geldbetrag an die Stelle der Sache tritt und verfällt, ist zwingend und kein Ermessen.
-* **VwGH 87/16/0149:** Ein schon ausgesprochener Verfall erfasst den Geldbetrag ohne weiteren Rechtsakt.
+* **OGH 11 Os 17/75** (zur Fassung vor 1976)**:** Dass der Geldbetrag an die Stelle der Sache tritt und verfällt, ist zwingend und kein Ermessen.
+* **VwGH 87/16/0149** (zur Fassung vor 1976)**:** Ein schon ausgesprochener Verfall erfasst den Geldbetrag ohne weiteren Rechtsakt.
 * **OGH 13 Os 29/22x:** Die Höhe des Geldbetrags nach § 207a Abs 2 ist eine »richterliche Ermessensentscheidung«.
 * **OGH 13 Os 168/88:** Zeugen müssen in Finanzstrafverfahren auch über Umstände aussagen, die dem Abgabengeheimnis unterliegen.
 * **OGH 14 Os 175/98, 15 Os 141/98, 12 Os 95/91:** Zur einstweiligen Verfügung nach § 207a in der Fassung bis 2007; auf die heutige Regel nicht übertragen.
@@ -30,6 +30,8 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 206 (2/2/0), § 2
 * **Was die Finanzstrafbehörde darf, muss die Staatsanwaltschaft** (`freigabe_pflicht_nur_wo_behoerde_darf`): Die Hindernisse sind dieselben (§ 89 Abs 7 und § 206 Abs 2), aber vor Gericht besteht ohne Hindernis ein Anspruch auf die Freigabe.
 * **Der Erlag allein beendet die Beschlagnahme nach § 207a nicht** (`erlag_ohne_antrag_hemmt_nur`): Er hemmt den Vollzug; aufgehoben wird erst auf Antrag. Bei der Beschlagnahme für den Verfall nach § 115 Abs 6 StPO braucht es keinen Antrag.
 
+* **Auch Sachen, die nur die Geldstrafe sichern, können vor dem Urteil verwertet werden** (`gericht_verwertung_beispiele`): § 207 gilt für sie nicht, aber § 115e StPO, und dort braucht es einen Antrag der Staatsanwaltschaft.
+
 ## Auslegung
 
 * **„insbesondere“ (§ 206 Abs 2):** Es kann weitere Gründe gegen die Freigabe geben; sie sind eine eigene Eingabe.
@@ -39,7 +41,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 206 (2/2/0), § 2
 
 ## Zeitlicher Bereich
 
-* §§ 206 bis 208 in dieser Gestalt seit 2008 (§ 207 seit 2014 mit anderer Bezeichnung der Behörde). Frühere Fassungen sind nicht gerechnet.
+* §§ 206 bis 208 in dieser Gestalt seit 2008 (§ 207 seit 2014 mit anderer Bezeichnung der Behörde). Frühere Fassungen sind nicht gerechnet (`none`, wo ein Tag einzugeben ist). § 115e StPO gilt seit 1. September 2012; die „Wertschwankung“ nennt er seit 2025.
 * Sicherstellung zur Sicherung der Geldstrafe und der Haftung ausdrücklich seit 30. Dezember 2014, davor `offen`.
 
 ## Nicht modelliert
@@ -56,7 +58,7 @@ namespace AustrianLawLean.FinStrG.GerichtSicherung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open Geltung (seit)
+open Geltung (nurSeit2008 seit)
 
 /-! ## Freigabe und Verwertung (§§ 206, 207) -/
 
@@ -76,14 +78,25 @@ theorem freigabe_pflicht_nur_wo_behoerde_darf (l : Beschlagnahme.Freigabelage) (
   unfold freizugeben
   cases Beschlagnahme.freigabeErlaubt l <;> cases w <;> decide
 
-/-- § 207 Abs 1 und 3: Darf das Gericht den Gegenstand schon vor dem Urteil verwerten lassen? -/
-def verwertbar (verfallsbedroht : Bool) (l : Beschlagnahme.Verwertungslage) : Wertung := Wertung.und (Wertung.ofBool verfallsbedroht) (Beschlagnahme.verwertungErlaubt l)
+/-- Warum der Gegenstand sichergestellt oder beschlagnahmt ist. -/
+inductive Grundlage where
+  /-- Er ist vom Verfall bedroht (§ 207). -/
+  | verfallsbedroht
+  /-- Er sichert nur eine andere vermögensrechtliche Anordnung, etwa die Geldstrafe (§ 207a, § 115e StPO). `antrag`: Die Staatsanwaltschaft beantragt die Verwertung. -/
+  | sicherung (antrag : Bool)
+  deriving DecidableEq, Repr
 
-/-- Beispiele: Verderb, Wertminderung, Kosten mit und ohne Erlag, Beweismittel. -/
+/-- § 207 Abs 1 und 3 und § 115e Abs 1 bis 3 StPO (heutiges Recht): Darf das Gericht den Gegenstand schon vor dem Urteil verwerten lassen? Die Gründe und Hindernisse sind dieselben; nach § 115e zählt als Wertminderung auch eine erhebliche Wertschwankung. § 115e StPO für sich allein steht in `StPO.VerwertungVermoegenswerte`. -/
+def verwertbar (g : Grundlage) (l : Beschlagnahme.Verwertungslage) : Wertung :=
+  match g with
+  | .verfallsbedroht => Beschlagnahme.verwertungErlaubt l
+  | .sicherung antrag => Wertung.und (Wertung.ofBool antrag) (Beschlagnahme.verwertungErlaubt l)
+
+/-- **Befund:** Verderb, Wertminderung, Kosten mit und ohne Erlag, Beweismittel; Sachen, die nur die Strafe sichern, mit und ohne Antrag. -/
 theorem gericht_verwertung_beispiele :
     let l := Beschlagnahme.musterVerwertung
-    verwertbar true l = .nein ∧ verwertbar true { l with verdirbt := true } = .ja ∧ verwertbar false { l with verdirbt := true } = .nein ∧ verwertbar true { l with wertminderung := .ja } = .ja ∧ verwertbar true { l with kostenUnverhaeltnismaessig := .ja } = .ja ∧
-    verwertbar true { l with kostenUnverhaeltnismaessig := .ja, kostenErlegt := true } = .nein ∧ verwertbar true { l with verdirbt := true, alsBeweisBenoetigt := true } = .nein := by
+    verwertbar .verfallsbedroht l = .nein ∧ verwertbar .verfallsbedroht { l with verdirbt := true } = .ja ∧ verwertbar (.sicherung true) { l with verdirbt := true } = .ja ∧ verwertbar (.sicherung false) { l with verdirbt := true } = .nein ∧ verwertbar (.sicherung true) { l with wertminderung := .offen } = .offen ∧ verwertbar .verfallsbedroht { l with wertminderung := .ja } = .ja ∧ verwertbar .verfallsbedroht { l with kostenUnverhaeltnismaessig := .ja } = .ja ∧
+    verwertbar .verfallsbedroht { l with kostenUnverhaeltnismaessig := .ja, kostenErlegt := true } = .nein ∧ verwertbar .verfallsbedroht { l with verdirbt := true, alsBeweisBenoetigt := true } = .nein := by
   decide
 
 /-- Was mit dem verfallsbedrohten Gegenstand bis zum Urteil geschehen ist. -/
@@ -129,8 +142,7 @@ inductive Zweck where
 
 /-- § 207a Abs 1 mit §§ 110 Abs 1 Z 3 und 115 Abs 1 Z 3 StPO (seit 2008): Ist die Maßnahme zu diesem Zweck zulässig? `erforderlich`: Sie scheint zur Sicherung erforderlich; bei der Beschlagnahme: Die Sachen werden voraussichtlich dazu dienen. `none`: vor 2008 (einstweilige Verfügung nach der Exekutionsordnung). -/
 def sicherungZulaessig (tag : Datum) (m : Massnahme) (z : Zweck) (erforderlich : Wertung) : Option Wertung :=
-  if !seit .auslieferung2008 tag then none
-  else some <| Wertung.und erforderlich <| match m, z with
+  nurSeit2008 tag <| Wertung.und erforderlich <| match m, z with
     | .sicherstellung, .geldstrafe | .sicherstellung, .haftung => if seit .zuschlag2014 tag then .ja else .offen
     | _, _ => .ja
 
@@ -167,17 +179,21 @@ def nachErlag (bestimmt erlegt : Nat) (antragDesBetroffenen : Bool) : Stand := i
 theorem erlag_ohne_antrag_hemmt_nur : nachErlag 5000000 5000000 false = .gehemmt ∧ nachErlag 5000000 5000000 true = .aufzuheben ∧ nachErlag 5000000 4999999 true = .wirksam := by
   decide
 
-/-- § 207a Abs 3: Tag, nach dem sich der Rang der gerichtlichen Beschlagnahme richtet. `sicherstellungBehoerde`: Tag einer vorangegangenen Sicherstellungsmaßnahme der Finanzstrafbehörde. -/
-def rangtag (sicherstellungBehoerde : Option Datum) (beschlagnahme : Datum) : Datum := sicherstellungBehoerde.getD beschlagnahme
+/-- § 207a Abs 3: Tag, nach dem sich der Rang der gerichtlichen Beschlagnahme richtet. `sicherstellungBehoerde`: Tag einer Sicherstellungsmaßnahme der Finanzstrafbehörde; sie zählt nur, wenn die Beschlagnahme auf sie „folgt“. `none`: Beschlagnahme vor 2008. -/
+def rangtag (sicherstellungBehoerde : Option Datum) (beschlagnahme : Datum) : Option Datum :=
+  nurSeit2008 beschlagnahme <| match sicherstellungBehoerde with
+    | some s => if Datum.lt s beschlagnahme then s else beschlagnahme
+    | none => beschlagnahme
 
-/-- Beispiel mit und ohne Maßnahme der Behörde. -/
-theorem finstrg_rangtag_beispiele : rangtag (some ⟨2026, 9, 1⟩) ⟨2026, 11, 3⟩ = ⟨2026, 9, 1⟩ ∧ rangtag none ⟨2026, 11, 3⟩ = ⟨2026, 11, 3⟩ := by
+/-- Beispiele: Maßnahme der Behörde vor der Beschlagnahme, danach, keine; Grenztag. -/
+theorem finstrg_rangtag_beispiele :
+    rangtag (some ⟨2026, 9, 1⟩) ⟨2026, 11, 3⟩ = some ⟨2026, 9, 1⟩ ∧ rangtag (some ⟨2026, 12, 1⟩) ⟨2026, 11, 3⟩ = some ⟨2026, 11, 3⟩ ∧ rangtag none ⟨2026, 11, 3⟩ = some ⟨2026, 11, 3⟩ ∧ rangtag none ⟨2007, 12, 31⟩ = none := by
   decide
 
 /-! ## Zeugen und Sachverständige (§ 208) -/
 
 /-- § 208: Muss der Zeuge oder Sachverständige im Strafverfahren wegen eines Finanzvergehens dazu aussagen? `abgabengeheimnis`: Der Umstand fällt unter § 48a BAO. `andererGrund`: ein anderes Verbot der Vernehmung oder Recht, die Aussage zu verweigern (§§ 155 bis 157 StPO).
-    Das Abgabengeheimnis steht nie entgegen; fällt der Umstand auch unter eine andere Verschwiegenheit, ist strittig, ob § 208 auch sie aufhebt. -/
+    Das Abgabengeheimnis steht nie entgegen; fällt der Umstand auch unter eine andere Verschwiegenheit, ist nicht entschieden, ob § 208 auch sie aufhebt. -/
 def mussAussagen (abgabengeheimnis : Bool) (andererGrund : Wertung) : Wertung :=
   match andererGrund with
   | .nein => .ja
