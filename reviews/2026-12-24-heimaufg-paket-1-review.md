@@ -167,3 +167,7 @@ Mutation der geänderten und neuen Definitionen (`-j 1`):
 Die drei Überlebenden sind gleichwertig (Vertauschen der Glieder von `Wertung.oder` und `Wertung.und`; `fristendeTage z 14` gegen `fristendeTage 14 z` mit gleicher Summe).
 
 Offen: ob eine Beschränkung nach dem HeimAufG unter Art 7 PersFrBVG oder Art 5 Abs 5 EMRK fällt; wessen Anerkennung die Sechsmonatsfrist beim Rückersatz des Trägers auslöst. Gate und Vollbau nicht gelaufen.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `0a5a7f376`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.

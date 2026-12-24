@@ -189,3 +189,7 @@ gemeinnützigen Bauvereinigungen.
 
 Mutation (`-j 1`, geänderte Definitionen): `GerichtlicheAnordnungen` 31 gültige Mutanten, alle getötet; `Vereinbarungen` 20, alle
 getötet. `epgErsparnisse` und `epgSchuldenBestimmbar` haben keinen Mutanten, weil ihre Definitionen nur an das EheG weiterreichen.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `0a5a7f376`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
