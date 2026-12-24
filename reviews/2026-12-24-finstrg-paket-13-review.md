@@ -129,3 +129,7 @@ Alle Befunde sind am Normtext im RIS nachgeprüft. Zehn sind wie vorgeschlagen o
 Dazugekommen sind VwGH 2001/13/0064 und 99/13/0035: Die Verkürzung der Kommunalsteuer tritt mit dem Ablauf des Fälligkeitstages ein, und ab da läuft die Verfolgungsfrist. Die Fassungen des § 15 KommStG vor dem 26. März 2009 (`NOR12052711`, `NOR40025066`) sind jetzt gelesen, aber nur für die Frist verwendet; `hoechststrafeCent` gilt weiter für die Fassung seit damals.
 
 **Prüfungen nach dem Einarbeiten:** Die vier geänderten Module bauen mit `--wfail` ohne Fehler und Warnung. Mutation der geänderten Funktionen: Landesabgaben 76 von 76 getötet, Uebergang 17 von 19; die zwei Überlebenden vertauschen in `jugendstrafrecht1989` genannte Aufhebungsgründe mit derselben Folge und sind gleichwertig. `check_sources.sh --ohne-tests` und `zitate.py` ohne Fehler; `stellen.py --streng` und `hinweise.py` melden nur Dateien, die der Zweig nicht ändert, `zitate_gate.py` keine Erhöhung in den geänderten Dateien. Nicht gelaufen: Gate, voller Build und Linkprüfung.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `7b306fc6f` (#1328 und #1329 zusammen): alle Spalten 0, auch die Negativkontrollen.
