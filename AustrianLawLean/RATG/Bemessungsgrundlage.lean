@@ -32,6 +32,8 @@ Zitate:
 * **§ 14 RATG:**
   * § 14: „Läßt sich die Bemessungsgrundlage nicht nach den vorhergehenden Bestimmungen ermitteln, so sind folgende Werte zugrunde zu legen: in Rechtssachen vor dem Gerichtshof, die vom Senat zu entscheiden sind, 24 000 Euro, in Rechtssachen vor dem Gerichtshof, die vom Einzelrichter zu entscheiden sind, 10 000 Euro, in Rechtssachen vor dem Bezirksgericht 1 000 Euro.“
 * § 11 RATG in der Fassung von 2005 bis 2007 (`NOR40047118`): „Soweit die Kosten nicht gegeneinander aufzuheben sind, dient bei Verfahren über Anträge auf Kostenbestimmung und über Kostenrekurse der Kostenbetrag, dessen Zuspruch oder Aberkennung ersiegt wird, als Bemessungsgrundlage gegenüber dem Gegner, gegenüber der eigenen Partei der Betrag, dessen Zuspruch oder Aberkennung beantragt wird.“
+* Art 10 § 2 Abs 4 BGBl. I Nr. 113/2003 (`NOR40047128`): „sind nur dann anzuwenden, wenn die Sache nach dem 31. Dezember 2004 anhängig geworden ist.“
+* Art 17 § 16 BGBl. I Nr. 111/2007 (`NOR40095128`): „der Antrag auf Kostenbestimmung beziehungsweise der Kostenrekurs nach dem 31. Dezember 2007 bei Gericht eingebracht worden ist.“
 * § 14 RATG in der Fassung von 2002 bis 31. März 2020 (`NOR40023520`): „a) in Rechtssachen vor dem Gerichtshof, die vom Senat zu entscheiden sind, 21 800 Euro, b) in Rechtssachen vor dem Gerichtshof, die vom Einzelrichter zu entscheiden sind, 7 270 Euro, c) in Rechtssachen vor dem Bezirksgericht 730 Euro.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -90,6 +92,8 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 * Die Bewertung nach der JN (Eingabe) und der Antragswert sind Eingaben; welche Sonderregel nach §§ 5 bis 13 zutrifft, bestimmt die Wahl der Funktion.
 * Ein Kostenersatz, der gegeneinander aufzuheben ist, ergibt bei der Kostenbestimmung keine Grundlage (§ 11 Abs 1 erster Halbsatz);
   2005 bis 2007 auch beim Kostenrekurs.
+* Die Übergangsregeln (`Uebergang`): §§ 4, 5 Abs 1 und 11 nach dem Tag des Anhängigwerdens; die Fassung des § 11 von 2007 nach dem
+  Tag der Einbringung des Antrags oder Rekurses; § 5 Abs 2 und § 14 nach dem Tag der Leistung.
 
 ## Nicht modelliert
 
@@ -105,8 +109,9 @@ namespace AustrianLawLean.RATG.Bemessungsgrundlage
 
 open AustrianLawLean.Grundlagen
 
-/-- Die Fassungen der §§ 4 und 5 gelten seit 1. Jänner 2005; davor rechnet das Modell nicht. -/
-def ab2005 (leistung : Datum) : Bool := Datum.le ⟨2005, 1, 1⟩ leistung
+/-- Vor dem 1. Jänner 2005 rechnet das Modell nicht. Bei den §§ 4, 5 Abs 1 und 11 ist der maßgebliche Tag der, an dem die Sache
+    anhängig wurde (Art 10 § 2 Abs 4 BGBl. I Nr. 113/2003), bei § 5 Abs 2 der Tag der Leistung. -/
+def ab2005 (tag : Datum) : Bool := Datum.le ⟨2005, 1, 1⟩ tag
 
 /-! ## § 14: Auffangwerte -/
 
@@ -146,8 +151,8 @@ inductive Grundlage where
     sind eigene Funktionen; sie sind hier nicht enthalten. `jnBewertung` ist die Bewertung ohne den Zweifelswert des § 56 Abs 2 JN
     (siehe `jnOhneZweifelswert`).
 @key 10002143/p4/t1 -/
-def grundlage4 (leistung : Datum) (verfahren : Verfahrensart) (geldbetrag jnBewertung antragswert : Option Nat) : Grundlage :=
-  if !ab2005 leistung then .vorDerFassung
+def grundlage4 (anhaengig : Datum) (verfahren : Verfahrensart) (geldbetrag jnBewertung antragswert : Option Nat) : Grundlage :=
+  if !ab2005 anhaengig then .vorDerFassung
   else
     match geldbetrag with
     | some g => .wert g
@@ -162,9 +167,9 @@ def jnOhneZweifelswert (alternativeGeldsumme bewertung : Option Nat) : Option Na
   alternativeGeldsumme.or bewertung
 
 /-- Die Bemessungsgrundlage aus § 4 mit dem Auffangwert des § 14. `none`: vor der gelesenen Fassung. -/
-def bemessungsgrundlage (leistung : Datum) (verfahren : Verfahrensart) (g : Gericht)
+def bemessungsgrundlage (anhaengig leistung : Datum) (verfahren : Verfahrensart) (g : Gericht)
     (geldbetrag jnBewertung antragswert : Option Nat) : Option Nat :=
-  match grundlage4 leistung verfahren geldbetrag jnBewertung antragswert with
+  match grundlage4 anhaengig verfahren geldbetrag jnBewertung antragswert with
   | .wert w => some w
   | .nichtErmittelbar => wert14 leistung g
   | .vorDerFassung => none
@@ -180,9 +185,9 @@ inductive Begehren where
 /-- § 5 Abs 1: Maßgebend ist nur der begehrte Teil oder der begehrte Überschuss, nicht die ganze Forderung.
 @key 10002143/p5/abs1/satz1
 @key 10002143/p5/abs1/satz2 -/
-def grundlage5Abs1 (leistung : Datum) : Begehren → Option Nat
-  | .teilKapital begehrt _ => if ab2005 leistung then some begehrt else none
-  | .ueberschuss ueber _ _ => if ab2005 leistung then some ueber else none
+def grundlage5Abs1 (anhaengig : Datum) : Begehren → Option Nat
+  | .teilKapital begehrt _ => if ab2005 anhaengig then some begehrt else none
+  | .ueberschuss ueber _ _ => if ab2005 anhaengig then some ueber else none
 
 /-- § 5 Abs 2 Satz 1: Exszindierungsklage (§ 37 EO): der Anspruch, wegen dessen Exekution geführt wird, oder der geringere Wert der
     Sachen.
@@ -319,19 +324,31 @@ inductive Grundlage11 where
 /-- § 11: Seit 2008 der beantragte Betrag (Abs 1 Satz 1 und 2); 2005 bis 2007 gegenüber dem Gegner der ersiegte, gegenüber der
     eigenen Partei der beantragte Betrag. Bei höchstens 100 Euro nur Barauslagen im Verhältnis des Obsiegens (Abs 2). Sind die
     Kosten gegeneinander aufzuheben, ist nach Abs 1 keine Grundlage anzusetzen: seit 2008 beim Antrag auf Kostenbestimmung, 2005 bis
-    2007 auch beim Kostenrekurs, weil der Vorbehalt damals für beide in einem Satz stand. Vor 2005: nicht gerechnet.
+    2007 auch beim Kostenrekurs, weil der Vorbehalt damals für beide in einem Satz stand. Ob die Fassung 2008 oder die von 2005 gilt,
+    richtet sich nach dem Tag, an dem der Antrag auf Kostenbestimmung oder der Kostenrekurs bei Gericht eingebracht wurde (Art 17 § 16
+    BGBl. I Nr. 111/2007); ist die Sache vor 2005 anhängig geworden: nicht gerechnet.
 @key 10002143/p11@NOR40095124/abs1/satz1
 @key 10002143/p11@NOR40095124/abs1/satz2
 @key 10002143/p11@NOR40095124/abs2 -/
-def grundlage11 (leistung : Datum) (antrag : Kostenantrag) (wem : Gegenueber) (gegeneinanderAufzuheben : Bool)
+def grundlage11 (anhaengig eingebracht : Datum) (antrag : Kostenantrag) (wem : Gegenueber) (gegeneinanderAufzuheben : Bool)
     (beantragt ersiegt : Nat) : Grundlage11 :=
-  if !ab2005 leistung then .nichtGerechnet
-  else if gegeneinanderAufzuheben && (antrag == .kostenbestimmung || Datum.lt leistung ⟨2008, 1, 1⟩) then .kostenAufgehoben
+  if !ab2005 anhaengig then .nichtGerechnet
+  else if gegeneinanderAufzuheben && (antrag == .kostenbestimmung || Datum.lt eingebracht ⟨2008, 1, 1⟩) then .kostenAufgehoben
   else if beantragt ≤ 10000 then .nurBarauslagen
-  else if Datum.lt leistung ⟨2008, 1, 1⟩ && wem == .gegner then .wert ersiegt
+  else if Datum.lt eingebracht ⟨2008, 1, 1⟩ && wem == .gegner then .wert ersiegt
   else .wert beantragt
 
 /-! ## Sätze -/
+
+/-- Die Übergangsbestimmungen: §§ 4, 5 Abs 1 und 11 nach dem Tag, an dem die Sache anhängig wurde; § 14 nach dem Tag der Leistung;
+    § 11 in der Fassung 2008 nach dem Tag der Einbringung. -/
+theorem ratg4_uebergang :
+    bemessungsgrundlage ⟨2004, 12, 31⟩ ⟨2026, 1, 1⟩ .streitig .bezirksgericht (some 500) none none = none ∧
+      bemessungsgrundlage ⟨2005, 1, 1⟩ ⟨2026, 1, 1⟩ .streitig .bezirksgericht none none none = some 100000 ∧
+      bemessungsgrundlage ⟨2005, 1, 1⟩ ⟨2019, 1, 1⟩ .streitig .bezirksgericht none none none = some 73000 ∧
+      grundlage11 ⟨2005, 6, 1⟩ ⟨2008, 1, 1⟩ .kostenrekurs .gegner false 50000 20000 = .wert 50000 ∧
+      grundlage11 ⟨2005, 6, 1⟩ ⟨2007, 12, 31⟩ .kostenrekurs .gegner false 50000 20000 = .wert 20000 ∧
+      grundlage11 ⟨2004, 12, 31⟩ ⟨2026, 1, 1⟩ .kostenrekurs .gegner false 50000 20000 = .nichtGerechnet := by decide
 
 /-- § 14 an den Grenzen: bis 31. März 2020 die alten, ab 1. April 2020 die neuen Werte; vor 2002 keine Antwort. -/
 theorem ratg4_auffangwerte :
@@ -349,16 +366,16 @@ theorem ratg4_verweis :
       grundlage4 ⟨2026, 1, 1⟩ .ausserstreitig none (some 700) none = .nichtErmittelbar ∧
       grundlage4 ⟨2004, 12, 31⟩ .streitig (some 500) none none = .vorDerFassung ∧
       grundlage4 ⟨2005, 1, 1⟩ .streitig (some 500) none none = .wert 500 ∧
-      bemessungsgrundlage ⟨2026, 1, 1⟩ .streitig .bezirksgericht none none none = some 100000 ∧
-      bemessungsgrundlage ⟨2026, 1, 1⟩ .streitig .bezirksgericht none (some 700) none = some 700 ∧
-      bemessungsgrundlage ⟨2004, 12, 31⟩ .streitig .bezirksgericht (some 500) none none = none := by decide
+      bemessungsgrundlage ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .streitig .bezirksgericht none none none = some 100000 ∧
+      bemessungsgrundlage ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .streitig .bezirksgericht none (some 700) none = some 700 ∧
+      bemessungsgrundlage ⟨2004, 12, 31⟩ ⟨2004, 12, 31⟩ .streitig .bezirksgericht (some 500) none none = none := by decide
 
 /-- Die Abweichung: Nach dem Wortlaut der JN (§ 56 Abs 2 Satz 3) wäre eine unbewertete Klage mit 5 000 Euro zu bewerten, nach dem
     OGH mit dem Wert des § 14, hier 1 000 Euro beim Bezirksgericht und 10 000 beim Einzelrichter. -/
 theorem ratg4_ohne_bewertung_ogh_gegen_wortlaut :
     AustrianLawLean.JN.Streitwert.wertOhneGeldbetrag ⟨2026, 1, 1⟩ none none true false = some 500000 ∧
-      bemessungsgrundlage ⟨2026, 1, 1⟩ .streitig .bezirksgericht none (jnOhneZweifelswert none none) none = some 100000 ∧
-      bemessungsgrundlage ⟨2026, 1, 1⟩ .streitig .gerichtshofEinzelrichter none (jnOhneZweifelswert none none) none = some 1000000 ∧
+      bemessungsgrundlage ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .streitig .bezirksgericht none (jnOhneZweifelswert none none) none = some 100000 ∧
+      bemessungsgrundlage ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .streitig .gerichtshofEinzelrichter none (jnOhneZweifelswert none none) none = some 1000000 ∧
       jnOhneZweifelswert (some 100) (some 200) = some 100 ∧ jnOhneZweifelswert none (some 200) = some 200 := by decide
 
 /-- § 5 Abs 1 geht § 55 Abs 3 JN vor: Bei einer Teilklage über 3 000 von 20 000 Euro zählt für den Tarif nur der Teil, für die
@@ -437,26 +454,26 @@ theorem ratg9_grenzmonate :
 
 /-- § 11 Abs 2 an der Grenze: 100,00 Euro nur Barauslagen, 100,01 Euro Wert. -/
 theorem ratg11_hundert_euro :
-    grundlage11 ⟨2026, 1, 1⟩ .kostenrekurs .gegner false 10000 10000 = .nurBarauslagen ∧
-      grundlage11 ⟨2026, 1, 1⟩ .kostenrekurs .gegner false 10001 5000 = .wert 10001 ∧
-      grundlage11 ⟨2026, 1, 1⟩ .kostenbestimmung .gegner true 10001 0 = .kostenAufgehoben ∧
-      grundlage11 ⟨2026, 1, 1⟩ .kostenrekurs .gegner true 10001 0 = .wert 10001 ∧
-      grundlage11 ⟨2004, 12, 31⟩ .kostenrekurs .gegner false 20000 0 = .nichtGerechnet := by decide
+    grundlage11 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .kostenrekurs .gegner false 10000 10000 = .nurBarauslagen ∧
+      grundlage11 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .kostenrekurs .gegner false 10001 5000 = .wert 10001 ∧
+      grundlage11 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .kostenbestimmung .gegner true 10001 0 = .kostenAufgehoben ∧
+      grundlage11 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .kostenrekurs .gegner true 10001 0 = .wert 10001 ∧
+      grundlage11 ⟨2004, 12, 31⟩ ⟨2004, 12, 31⟩ .kostenrekurs .gegner false 20000 0 = .nichtGerechnet := by decide
 
 /-- § 11 Abs 1 am Stichtag: Kosten, die gegeneinander aufzuheben sind, geben 2007 auch beim Kostenrekurs keine Grundlage, 2008
     nur beim Antrag auf Kostenbestimmung. -/
 theorem ratg11_aufhebung :
-    grundlage11 ⟨2007, 12, 31⟩ .kostenrekurs .gegner true 50000 20000 = .kostenAufgehoben ∧
-      grundlage11 ⟨2007, 12, 31⟩ .kostenrekurs .eigenePartei true 50000 20000 = .kostenAufgehoben ∧
-      grundlage11 ⟨2008, 1, 1⟩ .kostenrekurs .gegner true 50000 20000 = .wert 50000 ∧
-      grundlage11 ⟨2007, 12, 31⟩ .kostenbestimmung .gegner true 50000 20000 = .kostenAufgehoben ∧
-      grundlage11 ⟨2008, 1, 1⟩ .kostenbestimmung .gegner true 50000 20000 = .kostenAufgehoben := by decide
+    grundlage11 ⟨2007, 12, 31⟩ ⟨2007, 12, 31⟩ .kostenrekurs .gegner true 50000 20000 = .kostenAufgehoben ∧
+      grundlage11 ⟨2007, 12, 31⟩ ⟨2007, 12, 31⟩ .kostenrekurs .eigenePartei true 50000 20000 = .kostenAufgehoben ∧
+      grundlage11 ⟨2008, 1, 1⟩ ⟨2008, 1, 1⟩ .kostenrekurs .gegner true 50000 20000 = .wert 50000 ∧
+      grundlage11 ⟨2007, 12, 31⟩ ⟨2007, 12, 31⟩ .kostenbestimmung .gegner true 50000 20000 = .kostenAufgehoben ∧
+      grundlage11 ⟨2008, 1, 1⟩ ⟨2008, 1, 1⟩ .kostenbestimmung .gegner true 50000 20000 = .kostenAufgehoben := by decide
 
 /-- § 11 bis Ende 2007: gegenüber dem Gegner zählte der ersiegte Betrag, seit 2008 der beantragte. -/
 theorem ratg11_fassungen :
-    grundlage11 ⟨2007, 12, 31⟩ .kostenrekurs .gegner false 50000 20000 = .wert 20000 ∧
-      grundlage11 ⟨2008, 1, 1⟩ .kostenrekurs .gegner false 50000 20000 = .wert 50000 ∧
-      grundlage11 ⟨2007, 12, 31⟩ .kostenrekurs .eigenePartei false 50000 20000 = .wert 50000 ∧
-      grundlage11 ⟨2005, 1, 1⟩ .kostenrekurs .gegner false 50000 20000 = .wert 20000 := by decide
+    grundlage11 ⟨2007, 12, 31⟩ ⟨2007, 12, 31⟩ .kostenrekurs .gegner false 50000 20000 = .wert 20000 ∧
+      grundlage11 ⟨2008, 1, 1⟩ ⟨2008, 1, 1⟩ .kostenrekurs .gegner false 50000 20000 = .wert 50000 ∧
+      grundlage11 ⟨2007, 12, 31⟩ ⟨2007, 12, 31⟩ .kostenrekurs .eigenePartei false 50000 20000 = .wert 50000 ∧
+      grundlage11 ⟨2005, 1, 1⟩ ⟨2005, 1, 1⟩ .kostenrekurs .gegner false 50000 20000 = .wert 20000 := by decide
 
 end AustrianLawLean.RATG.Bemessungsgrundlage

@@ -1799,6 +1799,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schischulen
+import AustrianLawLean.Fragen.SchischulenLaender
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
@@ -2475,6 +2476,7 @@ import AustrianLawLean.KtnSG.Sammlung
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
+import AustrianLawLean.KtnSSchG.Schischulbewilligung
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVbegG.Volksbegehren
@@ -2834,7 +2836,14 @@ import AustrianLawLean.RATG.Einheitssatz
 import AustrianLawLean.RATG.Entlohnung
 import AustrianLawLean.RATG.Geltung
 import AustrianLawLean.RATG.MehrereAnsprueche
+import AustrianLawLean.RATG.Nebenleistungen
+import AustrianLawLean.RATG.Reise
+import AustrianLawLean.RATG.Schriftsaetze
+import AustrianLawLean.RATG.Strafsachen
+import AustrianLawLean.RATG.Tagsatzung
 import AustrianLawLean.RATG.Tarif
+import AustrianLawLean.RATG.Tariftabelle
+import AustrianLawLean.RATG.Uebergang
 import AustrianLawLean.RATG.Zuschlaege
 import AustrianLawLean.Raumordnung.Befristung
 import AustrianLawLean.Raumordnung.Mobilisierung
@@ -2866,6 +2875,7 @@ import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
+import AustrianLawLean.SbgSSchG.Schischulbewilligung
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAVbG.Volksbegehren
