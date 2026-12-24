@@ -6,7 +6,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 71 (`NOR40117931`), § 71a (`NOR40118450`), § 71b (`NOR40117932`), § 71c (`NOR40118451`), § 71d (`NOR40117933`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 72 (`NOR40118452`), § 72a (`NOR40118453`), § 72d (`NOR40118027`), § 183 (`NOR40194007`), § 183a (`NOR40233192`).
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 72 (`NOR40118452`), § 72a (`NOR40118453`), § 72d (`NOR40118027`), § 183 (`NOR40194007`), § 183a (`NOR40233192`), § 183b (`NOR40233193`).
 
 * **§ 71 Abs 1 und 2:** Nötig ist Vermögen, das „zumindest ausreicht, um die Anlaufkosten des Insolvenzverfahrens zu decken“. Es „muß weder sofort noch ohne Aufwand verwertbar sein“.
 * **§ 71a Abs 1:** Fehlt es, ist „dennoch zu eröffnen, wenn der Antragsteller auf Anordnung des Gerichts innerhalb einer bestimmten Frist einen von diesem zu bestimmenden Betrag zur Deckung der Kosten vorschußweise erlegt“. Das Gericht kann den Vorschuss „auch dann fordern, wenn das Vermögen in einem Anfechtungsanspruch oder sonstigen Ansprüchen und Forderungen besteht“.
@@ -44,9 +44,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 71 3/34, § 71a 0/4, 
 ## Auslegung
 
 * **Vermögen nur aus Ansprüchen** (§ 71a Abs 1 letzter Satz): Das Gericht darf einen Vorschuss fordern, muss aber nicht: `kannVorschussTrotzDeckungFordern` ist eine Befugnis. Hat es ihn angeordnet, gilt auch hier Abs 2 (ErläutRV 734 BlgNR XX. GP).
-* **Eröffnung trotz fehlender Deckung** (`trotzdemEroeffnen`): §§ 72, 72d, 183 und 183a gehören zu eigenen Modulen; hier sind ihre Voraussetzungen Eingaben. Ist eine davon ungeklärt, sagt das Modell `ausnahmeKlaeren` und nicht `abweisen` (§ 72 Abs 2: „erst dann“; RS0117184). Ob das Gericht daneben schon einen Vorschuss anordnet, sagt es nicht.
+* **Eröffnung trotz fehlender Deckung** (`trotzdemEroeffnen`): §§ 72, 72d, 183, 183a und 183b gehören zu eigenen Modulen; hier sind ihre Voraussetzungen Eingaben. Ist eine davon ungeklärt, sagt das Modell `ausnahmeKlaeren` und nicht `abweisen` (§ 72 Abs 2: „erst dann“; RS0117184). Ob das Gericht daneben schon einen Vorschuss anordnet, sagt es nicht.
 * **OG, KG, Verlassenschaft:** § 72 spricht nur von juristischen Personen, und § 67 Abs 1 nennt Personengesellschaften und Verlassenschaften daneben. Für sie bleibt es bei § 71a.
-* **Verbraucher ohne Verwalter** (RGZ0000099): Der Entscheidung eines Rechtsmittelgerichts steht keine des OGH zur Seite; das Ergebnis ist `offen`, solange § 183 nicht erfüllt ist.
 * **Rekurs gegen die Abweisung:** RS0059461 und RW0001073 betreffen die Eröffnung. Das Modell überträgt sie auf die Abweisung (Analogie), weil § 71c Abs 1 für beide Beschlüsse dieselben Worte verwendet.
 * **Verjährung für Abs 2** (§ 71d): Der Satz über die drei Jahre steht in Abs 1; ob er für Abs 2 gilt, sagt der Text nicht: nach drei Jahren `offen`.
 * **Höhe nach § 71d Abs 2:** Verlangt werden kann der geleistete Betrag, begrenzt mit den 4.000 Euro des § 72a Abs 1, weil der Verpflichtete nur so viel hätte leisten müssen.
@@ -56,11 +55,11 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 71 3/34, § 71a 0/4, 
 ## Zeitlicher Bereich
 
 * §§ 71, 71b und 71d gelten so für Anträge nach dem 30. Juni 2010 (§ 273 Abs 3, `NOR40118062`). Der Rückgriff nach § 71d Abs 2 kam damit neu (davor `NOR12039487`): `rueckgriffOhneVerschulden` unterscheidet das. Die übrigen Regeln stammen aus BGBl. I Nr. 114/1997 und gelten in ihrer ersten Fassung seit 1. Oktober 1997 (§ 71 `NOR12039485`, § 71a `NOR12160331`, § 71b `NOR12160332`, § 71c `NOR12039486`).
-* § 183a gilt für Verfahren, die nach dem 30. Juni 2021 eröffnet werden (§ 282 Abs 2, `NOR40233199`); ob er schon gilt, ist Teil der Eingabe.
+* §§ 183a und 183b gelten für Verfahren, die nach dem 30. Juni 2021 eröffnet werden (§ 282 Abs 2, `NOR40233199`); ob sie schon gelten, ist Teil der Eingabe.
 
 ## Nicht modelliert
 
-* Pflicht der Organe und des Mehrheitsgesellschafters zum Vorschuss und das Verfahren dazu (§§ 72a bis 72d: `IO.KostenvorschussOrgane`), Einzelheiten der §§ 183 und 183a (hier Eingaben), Kosten des Verwalters, Vernehmung und Verzeichnis (§ 71 Abs 4), Rekursfrist (§ 260), Verjährung durch Klage unterbrochen.
+* Pflicht der Organe und des Mehrheitsgesellschafters zum Vorschuss und das Verfahren dazu (§§ 72a bis 72d: `IO.KostenvorschussOrgane`), Einzelheiten der §§ 183 bis 183b (hier Eingaben; `IO.PrivatinsolvenzKosten`), Kosten des Verwalters, Vernehmung und Verzeichnis (§ 71 Abs 4), Rekursfrist (§ 260), Verjährung durch Klage unterbrochen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -135,7 +134,7 @@ inductive Schritt where
   | vorschussAnordnen
   /-- Die Frist abwarten. -/
   | abwarten
-  /-- Zuerst klären, ob trotz fehlender Deckung zu eröffnen ist (§§ 72, 72d, 183, 183a); abweisen darf das Gericht noch nicht. -/
+  /-- Zuerst klären, ob trotz fehlender Deckung zu eröffnen ist (§§ 72, 72d, 183, 183a, 183b); abweisen darf das Gericht noch nicht. -/
   | ausnahmeKlaeren
   /-- Mangels kostendeckenden Vermögens abweisen. -/
   | abweisen
@@ -151,8 +150,8 @@ structure Privatkonkurs where
   einkuenfte : Wertung
   /-- § 183a: Ein Gläubiger beantragt ein Schuldenregulierungsverfahren, nachdem die offenkundige Zahlungsunfähigkeit öffentlich bekannt gemacht wurde. -/
   offenkundigBekannt : Bool
-  /-- Schuldenregulierungsverfahren eines Verbrauchers ab 1. Juli 2021, in dem kein Verwalter zu bestellen ist (RGZ0000099). -/
-  ohneVerwalter : Bool
+  /-- § 183b: Schuldenregulierungsverfahren ab 1. Juli 2021 ohne Grund, dem Schuldner die Eigenverwaltung zu entziehen (`IO.PrivatinsolvenzKosten.kostenEgal`). -/
+  kostenEgal : Wertung
   deriving DecidableEq, Repr
 
 /-- Der Schuldner, soweit es für die Kosten auf ihn ankommt. -/
@@ -165,13 +164,13 @@ inductive Kostenschuldner where
   | andere
   deriving DecidableEq, Repr
 
-/-- §§ 72, 72d, 183, 183a: Ist trotz fehlender Deckung zu eröffnen? Die Voraussetzungen sind Eingaben.
+/-- §§ 72, 72d, 183, 183a, 183b: Ist trotz fehlender Deckung zu eröffnen? Die Voraussetzungen sind Eingaben.
     * @key p72/abs1/satz1
     * @key p72/abs1/z1
     * @key p72/abs1/z2 -/
 def trotzdemEroeffnen : Kostenschuldner → Wertung
   | .juristischePerson erlegt vermoegenSteht => erlegt.oder vermoegenSteht
-  | .mensch p => (((p.verzeichnis.und p.zahlungsplan).und p.einkuenfte).oder (ofBool p.offenkundigBekannt)).oder (if p.ohneVerwalter then .offen else .nein)
+  | .mensch p => (((p.verzeichnis.und p.zahlungsplan).und p.einkuenfte).oder (ofBool p.offenkundigBekannt)).oder p.kostenEgal
   | .andere => .nein
 
 /-- § 71a Abs 1 letzter Satz: Darf das Gericht einen Vorschuss fordern, obwohl das Vermögen die Kosten deckt? Ja, wenn es ohne Ansprüche und Forderungen nicht reicht. Reicht das Vermögen gar nicht, gilt nicht dieser Satz, sondern `naechsterSchritt`: Dann muss das Gericht anordnen.
@@ -179,7 +178,7 @@ def trotzdemEroeffnen : Kostenschuldner → Wertung
 def kannVorschussTrotzDeckungFordern (anlaufkosten : Nat) (vs : List Vermoegensstueck) : Bool :=
   kostendeckend anlaufkosten vs && !kostendeckend anlaufkosten (vs.filter (fun v => !v.anspruch))
 
-/-- § 71a Abs 1 und 2: Nächster Schritt. Abgewiesen wird erst, wenn auch keine Ausnahme nach §§ 72, 72d, 183 oder 183a greift.
+/-- § 71a Abs 1 und 2: Nächster Schritt. Abgewiesen wird erst, wenn auch keine Ausnahme nach §§ 72, 72d, 183, 183a oder 183b greift.
     * @key p71a/abs1/satz1
     * @key p71a/abs2
     * @key p72/abs2
@@ -207,11 +206,11 @@ theorem io_gmbh_vorschuss_versaeumt :
     n .ja .nein .nichtAngeordnet = .eroeffnen ∧ n .offen .offen .nichtAngeordnet = .ausnahmeKlaeren ∧ n .nein .nein .nichtAngeordnet = .vorschussAnordnen ∧ n .offen .offen .fristLaeuft = .abwarten ∧ n .ja .nein .fristLaeuft = .eroeffnen := by
   decide
 
-/-- Ein Mensch ohne Geld für die Kosten: Mit Verzeichnis, Zahlungsplan und ausreichendem Einkommen wird eröffnet, ebenso auf Antrag eines Gläubigers nach der Bekanntmachung. Fehlt eine Unterlage, nicht; ist sie noch ungeklärt, bekommt er Gelegenheit dazu (RS0117184). -/
+/-- Ein Mensch ohne Geld für die Kosten: Mit Verzeichnis, Zahlungsplan und ausreichendem Einkommen wird eröffnet, ebenso auf Antrag eines Gläubigers nach der Bekanntmachung und immer, wenn kein Grund besteht, ihm die Eigenverwaltung zu nehmen (§ 183b). Fehlt eine Unterlage, nicht; ist sie noch ungeklärt, bekommt er Gelegenheit dazu (RS0117184). -/
 theorem io_mensch_ohne_deckung :
     let n := fun p => naechsterSchritt false (.mensch p) .versaeumt
-    n ⟨.ja, .ja, .ja, false, false⟩ = .eroeffnen ∧ n ⟨.nein, .ja, .ja, false, false⟩ = .abweisen ∧ n ⟨.ja, .nein, .ja, false, false⟩ = .abweisen ∧ n ⟨.ja, .ja, .nein, false, false⟩ = .abweisen ∧ n ⟨.ja, .offen, .ja, false, false⟩ = .ausnahmeKlaeren ∧
-    n ⟨.nein, .nein, .nein, true, false⟩ = .eroeffnen ∧ n ⟨.nein, .nein, .nein, false, true⟩ = .ausnahmeKlaeren := by
+    n ⟨.ja, .ja, .ja, false, .nein⟩ = .eroeffnen ∧ n ⟨.nein, .ja, .ja, false, .nein⟩ = .abweisen ∧ n ⟨.ja, .nein, .ja, false, .nein⟩ = .abweisen ∧ n ⟨.ja, .ja, .nein, false, .nein⟩ = .abweisen ∧ n ⟨.ja, .offen, .ja, false, .nein⟩ = .ausnahmeKlaeren ∧
+    n ⟨.nein, .nein, .nein, true, .nein⟩ = .eroeffnen ∧ n ⟨.nein, .nein, .nein, false, .ja⟩ = .eroeffnen ∧ n ⟨.nein, .nein, .nein, false, .offen⟩ = .ausnahmeKlaeren := by
   decide
 
 /-! ## Nach der Abweisung (§ 71b) -/
