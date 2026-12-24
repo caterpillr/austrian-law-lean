@@ -61,7 +61,8 @@ Regel. § 50 (Übergangsbestimmungen) betrifft Bewilligungen, Pflegeeltern und P
 * § 2 Abs 3 und § 20 (soziale Dienste und deren Arten): nur der Begriff ‚sozialer Dienst‘ als Eingabe (`sozialerDienstOderUnterstuetzung`).
 * § 5 Abs 4 (Beratungsleistungen bis zum 24. Lebensjahr): nicht modelliert; das Modell sagt zu Abs 3 nichts über Beratung.
 * § 5 Abs 1 (Hauptwohnsitz oder gewöhnlicher Aufenthalt in Tirol): Annahme, die Person ist in Tirol zuständig. Sie wird nicht geprüft.
-* § 15 Abs 1 (das Land trägt die Kosten) und Abs 8 und 9: nicht modelliert bzw. im Volltext nicht geprüft. § 15 Abs 4 und 5 (Forderungsübergang, Pflegegeld): nicht modelliert.
+* § 15 Abs 1 (das Land trägt die Kosten) sowie Abs 8 und 9 (Schulsozialarbeit, Vorschüsse der Gemeinden; ohne Wirkung auf die
+  Ersatzpflicht der Unterhaltspflichtigen): nicht modelliert. § 15 Abs 4 und 5 (Forderungsübergang, Pflegegeld): nicht modelliert.
 * Die Höhe des Kostenersatzes (§ 15 Abs 3 „nur soweit“): nicht modelliert; `ja` heißt Ersatzpflicht dem Grunde nach.
 * § 15 Abs 6 (drei Jahre rückwirkend): nicht modelliert (siehe Lesarten).
 * § 15 Abs 7 (Gemeindebeitrag): nicht modelliert.

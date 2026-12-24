@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, geltende Fassung am 24. Dezember 2026. Gesetzesnummer 20001012 (Kinder- und Jugendhilfegesetz, Steiermark).
 Dokumentnummern: § 3 `LST40014789`, § 31 `LST40014817`, § 42 `LST40031540`, § 44 `LST40014830`. Der RIS-Kopf nennt die Änderungen
 LGBl. Nr. 12/2018, 63/2018, 88/2023, 110/2023, 68/2025, 19/2026 und 43/2026 (Stammfassung LGBl. Nr. 138/2013). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
-Modelliert ist die Fassung, wie das RIS sie am 24. 12. 2026 ausgibt; Gültigkeit ab einem früheren Datum wird hier nicht geprüft.
+Modelliert ist die Fassung, wie das RIS sie am 24. 12. 2026 ausgibt; seit wann sie gilt, steht unter `## Geltungsbeginn`.
 
 ## Wortlaut
 
@@ -34,21 +34,22 @@ sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.�
 * OGH 5 Ob 187/23w (27. 6. 2024), ECLI:AT:OGH0002:2024:0050OB00187.23W.0627.000 (Entscheidungstext, Rz 15), gibt § 44 Abs 1 so
   wieder: Zu ersetzen sind die nach § 42 Abs 2 zunächst vom Sozialhilfeträger übernommenen Kosten der vollen Erziehung (§ 28) und
   der Betreuung von jungen Erwachsenen (§ 31). Das stützt die Annahme `volleErziehungOderBetreuung`.
-* Abfrage `StKJHG §31` (Justiz; Lvwg): 0 Treffer. Die Lesarten zu § 31 stützen sich deshalb nur auf den Wortlaut.
+* Abfrage `StKJHG §31` (Justiz; Lvwg): 0 Treffer. Zu § 31 stützt sich das Modell auf den Wortlaut und die oben genannte
+  Entscheidung des VwGH.
 
 ## Lesarten
 
 * **Voraussetzungen des § 31 Abs 1.** Beide Bedingungen sind notwendig; fehlt eine, ist die Antwort ‚nein‘. So liest es der
   VwGH (siehe Rechtsprechung). ‚ja‘ heißt nur, dass die Hilfe gewährt werden kann: Die Gewährung ist Ermessen.
-* **Feststehende Ausschlüsse.** Ohne Zustimmung (Abs 2 „nur mit Zustimmung“) und ab Vollendung des 21. Lebensjahres ist ‚nein‘ festzustehen.
+* **Feststehende Ausschlüsse.** Ohne Zustimmung (Abs 2 „nur mit Zustimmung“) und ab Vollendung des 21. Lebensjahres steht ‚nein‘ fest.
 * **Zeitpunkt der Erziehungshilfe.** Ob eine vor dem 18. Geburtstag beendete Erziehungshilfe genügt, sagt der Text nicht genau. Die
   Eingabe `erziehungshilfeBei18` ist daher ein Tatbestand, den der Anwender setzt; das Modell entscheidet es nicht.
-* **Kostenersatz: Zeitpunkt der Leistungsfähigkeit.** § 44 Abs 1 stellt auf die Leistungsfähigkeit „jetzt“ oder „zum Zeitpunkt der
+* **Kostenersatz: Zeitpunkt der Leistungsfähigkeit.** § 44 Abs 1 stellt auf die Leistungsfähigkeit ‚jetzt‘ oder „zum Zeitpunkt der
   Gewährung“ ab (oder-Verknüpfung). Das Modell führt beide als getrennte Wertungen.
 
 ## Geltungsbeginn
 
-Das RIS nennt für § 3, § 31 und § 44 den Geltungsbeginn 31. 12. 2013 (Stand des heutigen Wortlauts; Einzelheiten nicht rekonstruiert).
+Das RIS nennt für § 3, § 31 und § 44 den Geltungsbeginn 31. 12. 2013; § 51a nennt keine Änderung dieser drei Paragraphen.
 `hilfeMoeglichAm` gibt für einen Stichtag davor `offen`; `kostenersatzStmkAm` gibt vor dem 1. Jänner 2024 `offen`, weil § 44
 Abs 1 auf § 42 Abs 2 verweist, dessen heutige Fassung erst seit diesem Tag gilt. § 51 Abs 1: Das Gesetz trat mit 31. Dezember 2013 in Kraft. § 50 Abs 1: Hilfen zur Erziehung nach dem StJWG 1991 sind als
 Erziehungshilfen weiterzuführen; sie zählen daher zu `erziehungshilfeBei18`. § 42 Abs 2 gilt in der heutigen Fassung seit
