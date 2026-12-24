@@ -54,7 +54,7 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 ## Befunde
 
 * **Befund:** Mit ‚für behaltene Ankunft‘ haftet der Versicherer nur, wenn das Schiff total verloren, abandonniert (gegen die volle Summe dem Versicherer überlassen) oder vor dem Ziel nach einem Unfall verkauft wird, weil es nicht reparierbar oder nicht reparaturwürdig ist; bei Gütern nur, wenn sie infolge eines Unfalls nicht ankommen. Angekommene Güter sind nicht gedeckt (`schiff_850`, `gueter_850`). Die Beiträge zur großen Haverei (gemeinsam getragene Schäden) und die Rettungskosten zahlt er dabei nie.
-* **Befund:** ‚Frei von Beschädigung (oder Bruch) außer im Strandungsfall‘: Schäden durch Beschädigung zahlt der Versicherer nur nach Strandung (auf Grund gelaufen) oder gleichgestelltem Unfall, nur für dessen Folgen und nur über drei Prozent. Was ohne Beschädigung entsteht ebenso Schäden durch Beschuss, durch Feuer ohne Selbstentzündung und durch dessen Löschung, bleibt gedeckt (`strandungsfall_851`, `sonstiger_und_feuer_851`).
+* **Befund:** ‚Frei von Beschädigung (oder Bruch) außer im Strandungsfall‘: Schäden durch Beschädigung zahlt der Versicherer nur nach Strandung (auf Grund gelaufen) oder gleichgestelltem Unfall, nur für dessen Folgen und nur über drei Prozent. Was ohne Beschädigung entsteht, bleibt gedeckt, ebenso Schäden durch Beschuss, durch Feuer ohne Selbstentzündung und durch dessen Löschung (`strandungsfall_851`, `sonstiger_und_feuer_851`).
 * **Befund:** Nach der Definition ist es keine Strandung, wenn das Schiff bloß mit gewöhnlichen Manövern wieder flott wird und keinen erheblichen Schaden erlitten hat (`strandung_853_beispiele`).
 
 ## Nicht modelliert
