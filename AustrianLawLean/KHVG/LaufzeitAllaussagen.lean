@@ -413,8 +413,8 @@ theorem erhoehung_fenster_hoechstens (m : Datum) (hm : m.gueltig = true) (h2000 
     rw [ite_eq_right (Nat.not_le.2 (Nat.lt_of_le_of_lt hfr hgt)), ite_eq_left (hs.symm ▸ hgt)]
 
 /-- **Wirksamwerden der Kündigung (§ 14a Abs 1 Satz 3, Lesart des Moduls `Laufzeit`):** Der frühere der beiden möglichen Tage liegt
-    mindestens 28 Tage nach der Mitteilung, nie vor der Erhöhung (`w`) und nie später als der spätere von „31 Tage nach
-    Mitteilung“ und dem Wirksamwerden der Erhöhung. -/
+    mindestens 28 Tage nach der Mitteilung, nie vor der Erhöhung (`w`) und nie später als der spätere von ‚31 Tage nach
+    Mitteilung‘ und dem Wirksamwerden der Erhöhung. -/
 theorem wirksam_grenzen (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (w : Tag) (kal : Fristkalender) :
     Grundlagen.Datum.toTag m + 28 ≤ (kuendigungWirksamAb m w kal).frueh ∧ w ≤ (kuendigungWirksamAb m w kal).frueh ∧
     (kuendigungWirksamAb m w kal).frueh ≤ max (Grundlagen.Datum.toTag m + 31) w := by

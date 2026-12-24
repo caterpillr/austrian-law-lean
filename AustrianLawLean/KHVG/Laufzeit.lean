@@ -34,8 +34,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "KHVG §14a" --gericht Justiz`: 0 Treffer. Zu § 14 und § 16 nicht
-abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist § 26, siehe
+Abgefragt: `ris.py judikatur "KHVG §14a" --gericht Justiz`: 0 Treffer. Zu § 14 siehe
+Annahme 2 (je 0 Treffer); zu § 16 nicht abgefragt (die Kernbestimmung des Pakets ist § 26, siehe
 `KHVG/Direktanspruch.lean`).
 
 ## Befunde

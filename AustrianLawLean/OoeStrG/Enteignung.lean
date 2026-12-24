@@ -99,7 +99,7 @@ inductive Ausfuehrungsfrist where
   deriving DecidableEq, Repr
 
 /-- **§ 38 Abs 1 bis 3**: Antrag am Tag `tag` bei Rechtskraft `rechtskraft`, mit dem Tag einer nachweislichen Aufforderung
-    (`aufforderung`, `none`: keine), der Tatsache, ob der Gegenstand (ganz oder zum Teil) nicht zweckgemäß verwendet wird, und und
+    (`aufforderung`, `none`: keine), der Tatsache, ob der Gegenstand (ganz oder zum Teil) nicht zweckgemäß verwendet wird, und
     dem Stand einer nach Abs 3 gesetzten Ausführungsfrist (`frist`; solange sie läuft, ist das Verfahren auszusetzen). `none`, wenn die Rechtskraft vor dem Geltungsbeginn der Fassung liegt
     (siehe `## Geltungsbeginn`). Feststehend schlägt offen: Verwendung, Ausführungsfrist, sechs und zehn Jahre werden vor der
     Jahresfrist ausgewertet.

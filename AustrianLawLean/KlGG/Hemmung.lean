@@ -27,7 +27,7 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §5‘ 5 Treffer, ‚KlGG §11‘ 3, 24. 12
   Modell nicht.
 
 * Die Hemmung ist eine Fortlaufshemmung: Die noch offene Zeit läuft nach dem Verfahren weiter, das Ende rückt um die Tage, an
-  denen das Verfahren innerhalb der Frist anhängig war.
+  denen das Verfahren anhängig war (ab der Leistung; auch um Tage nach dem rechnerischen Ende).
 * Ob der erste und der letzte Tag der Anhängigkeit mitzählen, sagt der Text nicht: Das Modell rechnet beide Enden und gibt
   dazwischen `offen`.
 * Beginnt das Verfahren erst nach dem rechnerischen Ende, aber noch vor dem nach § 903 ABGB oder Art 5 EuFrÜb verschobenen
