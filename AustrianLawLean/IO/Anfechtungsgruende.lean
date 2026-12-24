@@ -31,11 +31,11 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 27 10/74, § 28 16/75
 * **OGH RS0110009** (zur KO, 17 Ob 1/21b zur IO): Kein Fall der Z 1 ist es, wenn die Sicherheit »dem Gläubiger nach dem Inhalt der getroffenen Vereinbarung zustand«.
 * **OGH RS0064420** (zur KO): „in der Zeit zu beanspruchen“ verlangt einen klagbaren Anspruch schon zu Beginn der 60 Tage.
 * **OGH RS0003845** (zur KO, zuletzt 2022): Die Zahlung an den Gerichtsvollzieher fällt nicht unter Z 1, wohl aber die »bloße Erwerbung eines exekutiven Pfandrechtes«.
-* **OGH RS0064489** (zur KO, zuletzt 2019): Wer aus der Sache befriedigt wird, an der er ein Pfandrecht hat, muss nichts zurückgeben.
+* **OGH RS0064489** (zur KO, zuletzt 2019): Die Befriedigung aus der Sache, an der der Gläubiger ein Pfandrecht hat, ist »nach § 30 KO nicht anfechtbar«, die aus dem übrigen Vermögen schon. Zu anderen Gründen sagt der Rechtssatz nichts.
 * **OGH RS0064426** (zur KO): § 30 Abs 1 Z 1 betrifft nur Handlungen für eine »bereits bestehende Gläubigerstellung«.
 * **OGH 17 Ob 2/24d** (zu § 32 Abs 2 IO): Der faktische Geschäftsführer zählt wie ein Mitglied des Leitungsorgans, seine Ehegattin als nahe Angehörige.
 * **OGH RS0050271** (zur KO): Maßgeblich ist der Zeitpunkt der Rechtshandlung.
-* **OGH RS0108512** (zur KO): Eine juristische Person kann nicht Angehörige sein; das betrifft Verwandtschaft und Ehe, nicht Gesellschafter nach Abs 2.
+* **OGH RS0108512** (zur KO): Die »"Angehörigeneigenschaft" einer juristischen Person kommt nicht in Betracht«.
 * **OGH RS0064256** (zur KO): Bei Einzelverkäufen scheiden § 28 Z 4, § 30 und § 31 aus.
 
 ## Befunde
@@ -46,6 +46,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 27 10/74, § 28 16/75
 
 ## Auslegung
 
+* **Juristische Personen** (RS0108512, 8 Ob 112/97x von 1997, dort ging es um eine stille Gesellschaft): Das Modell bezieht den Satz auf Verwandtschaft und Ehe nach Abs 1. Der Abs 2 in der Fassung seit 2004 nennt Gesellschafter, ohne juristische Personen auszunehmen; dazu enthalten die gelesenen Rechtssätze nichts.
 * **Jahre und Monate „vor der Eröffnung“:** zurückgerechnet vom Tag der Bekanntmachung und vom Beginn der Wirkung am Folgetag (§ 2 Abs 1); gehen die Ergebnisse auseinander, `offen`. Der Tag der Bekanntmachung liegt noch vor der Wirkung.
 * **Sechzig Tage** (§ 30): vom Tag der Zahlungsunfähigkeit oder des Antrags zurück; der sechzigste Tag gehört dazu. Bei juristischen Personen, Verlassenschaften und Personengesellschaften ohne haftende natürliche Person gilt für die Überschuldung dasselbe (§ 67 Abs 2).
 * **Absicht nach § 30 Abs 1 Z 2:** Steht fest, dass der Schuldner niemanden begünstigen wollte, gibt es nichts zu erkennen; dann greift Z 2 nicht (wie RS0064277 zu § 28 Z 3).
@@ -54,7 +55,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 27 10/74, § 28 16/75
 
 ## Zeitlicher Bereich
 
-* Verfahren, deren Edikt ab 1. Juli 2010 bekannt gemacht wurde (§ 273); davor gleichlautend mit KO-Begriffen. § 32 Abs 2 gilt seit dem Gesellschafts- und Insolvenzrechtsänderungsgesetz 2003.
+* Verfahren, deren Edikt ab 1. Juli 2010 bekannt gemacht wurde (§ 273 Abs 1, `NOR40118062`); davor gleichlautend mit KO-Begriffen. Das Modell rechnet frühere Verfahren nicht: `inLetztenMonaten` und damit alle Gründe geben `offen`.
+* § 32 Abs 2 Z 3 sagt „Gesellschafter im Sinne des EKEG“ nur für Verfahren, die „nach dem 16. Juli 2021 eröffnet“ wurden (§ 283 Abs 2, `NOR40237003`); davor hieß es „Gesellschafter im Sinne des § 5 EKEG“ (`NOR40118424`). `Stellung.erfasst` nimmt je nach Tag die eine oder die andere Eingabe.
 
 ## Nicht modelliert
 
@@ -65,7 +67,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 27 10/74, § 28 16/75
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 28, 29, 30, 32, 34 IO (Anfechtung wegen Benachteiligung, Schenkung, Begünstigung; nahe Angehörige), OGH RS0064354, RS0064277, RS0125792, 17 Ob 2/24d | `io_anfechtung_zeitraum`, `io_anfechtung_voraussetzungen`, `io_angehoerige_gesellschaft`, `io_stellung_grenztage`, `io_benachteiligung_faelle`, `io_verschleuderung_faelle`, `io_schenkung_faelle`, `io_anfechtung_grenztage`, `io_krise_sechzig_tage`, `io_beguenstigung_faelle`, `io_einzelverkauf_faelle`
+-- Modultabelle: §§ 27, 28, 29, 30, 32, 34 IO (Anfechtung wegen Benachteiligung, Schenkung, Begünstigung; nahe Angehörige), OGH RS0064354, RS0064277, RS0125792, 17 Ob 2/24d | `io_anfechtung_zeitraum`, `io_anfechtung_voraussetzungen`, `io_angehoerige_gesellschaft`, `io_stellung_grenztage`, `io_gruende_uebergang`, `io_benachteiligung_faelle`, `io_verschleuderung_faelle`, `io_schenkung_faelle`, `io_anfechtung_grenztage`, `io_krise_sechzig_tage`, `io_beguenstigung_faelle`, `io_einzelverkauf_faelle`
 
 namespace AustrianLawLean.IO.Anfechtungsgruende
 
@@ -81,9 +83,10 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Zeitraum und Voraussetzungen (§ 27) -/
 
-/-- Liegt die Handlung in den letzten `monate` Monaten vor der Eröffnung? Zurückgerechnet vom Beginn der Wirkung und vom Tag der Bekanntmachung; gehen die Ergebnisse auseinander, `offen`. Nach der Eröffnung `nein`, dafür gilt § 3. -/
+/-- Liegt die Handlung in den letzten `monate` Monaten vor der Eröffnung? Zurückgerechnet vom Beginn der Wirkung und vom Tag der Bekanntmachung; gehen die Ergebnisse auseinander, `offen`. Nach der Eröffnung `nein`, dafür gilt § 3. Verfahren vor dem 1. Juli 2010: `offen` (§ 273 Abs 1). -/
 def inLetztenMonaten (bekanntmachung handlung : Datum) (monate : Nat) : Wertung :=
   if nachEroeffnung bekanntmachung handlung then .nein
+  else if !Absonderung.erfasst bekanntmachung then .offen
   else if Datum.le (monateZurueck (wirkungsbeginn bekanntmachung) monate) handlung then .ja
   else if Datum.le (monateZurueck bekanntmachung monate) handlung then .offen else .nein
 
@@ -96,7 +99,9 @@ theorem io_anfechtung_zeitraum :
 /-- § 27: Kann die Handlung angefochten werden, wenn einer der Gründe der §§ 28 bis 31 vorliegt (`grund`)? Sie muss vor der Eröffnung liegen, das Vermögen des Schuldners betreffen und die Anfechtung muss die Aussichten der Gläubiger verbessern können (RS0064354). `besteht` heißt: Sie kann den Insolvenzgläubigern gegenüber für unwirksam erklärt werden; zwischen Schuldner und Gegner bleibt sie gültig (RS0064454 zur KO).
     * @key p27/t1 -/
 def anfechtbar (bekanntmachung handlung : Datum) (betrifftVermoegen befriedigungstauglich grund : Wertung) : Ausgang :=
-  if nachEroeffnung bekanntmachung handlung then .nichtGeregelt else folgeWenn (betrifftVermoegen.und (befriedigungstauglich.und grund))
+  if nachEroeffnung bekanntmachung handlung then .nichtGeregelt
+  else if !Absonderung.erfasst bekanntmachung then .offen
+  else folgeWenn (betrifftVermoegen.und (befriedigungstauglich.und grund))
 
 /-- Jede Voraussetzung einzeln. Zahlt ein Dritter mit eigenem Geld, ist das Vermögen des Schuldners nicht betroffen. -/
 theorem io_anfechtung_voraussetzungen :
@@ -114,21 +119,23 @@ inductive Stellung where
   | aufsicht
   /-- Unbeschränkt haftender Gesellschafter (Z 2). -/
   | unbeschraenktHaftend
-  /-- Anderer Gesellschafter; ob er einer im Sinn des EKEG ist (Z 3). -/
-  | gesellschafter (nachEKEG : Wertung)
+  /-- Anderer Gesellschafter; ob er einer im Sinn des EKEG ist (Z 3) und ob einer im Sinn des § 5 EKEG (Z 3 in Verfahren bis 16. Juli 2021). -/
+  | gesellschafter (nachEKEG nachParagraph5 : Wertung)
   /-- Keine davon, etwa leitende Angestellte. -/
   | andere
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 2 Z 1 bis 3: Zählt die Stellung?
+/-- § 32 Abs 2 Z 1 bis 3: Zählt die Stellung in einem Verfahren mit dieser Bekanntmachung? Vor dem 1. Juli 2010 `offen`; bei Z 3 zählt bis 16. Juli 2021 nur § 5 EKEG (§ 283 Abs 2).
     * @key p32/abs2/satz1
     * @key p32/abs2/z1
     * @key p32/abs2/z2
     * @key p32/abs2/z3 -/
-def Stellung.erfasst : Stellung → Wertung
-  | .leitung | .aufsicht | .unbeschraenktHaftend => .ja
-  | .gesellschafter w => w
-  | .andere => .nein
+def Stellung.erfasst (bekanntmachung : Datum) (s : Stellung) : Wertung :=
+  if !Absonderung.erfasst bekanntmachung then .offen
+  else match s with
+    | .leitung | .aufsicht | .unbeschraenktHaftend => .ja
+    | .gesellschafter heute vorher => if Datum.lt ⟨2021, 7, 16⟩ bekanntmachung then heute else vorher
+    | .andere => .nein
 
 /-- § 32 Abs 2: Hatte sie die Stellung zur Zeit der Handlung oder im letzten Jahr vor der Eröffnung? `seit` und `bis`: Dauer, `bis = none`: noch bei der Eröffnung. Erst nach der Handlung erlangt: `offen`.
     * @key p32/abs2/s1/satz2 -/
@@ -143,7 +150,7 @@ def zeitlichErfasst (bekanntmachung handlung seit : Datum) (bis : Option Datum) 
     * @key p32/abs2/s1/satz1
     * @key p32/abs2/s1/satz2 -/
 def angehoerigerGesellschaft (bekanntmachung handlung : Datum) (s : Stellung) (seit : Datum) (bis : Option Datum) (verhaeltnis : Option Naehe32) : Option Wertung :=
-  let person := s.erfasst.und (zeitlichErfasst bekanntmachung handlung seit bis)
+  let person := (s.erfasst bekanntmachung).und (zeitlichErfasst bekanntmachung handlung seit bis)
   match verhaeltnis with | none => some person | some n => (angehoeriger32 n).map person.und
 
 /-- Geschäftsführerin von 2020 bis 1. März 2026, Eröffnung am 12. November 2026: auch für eine Handlung im Juni noch nahe Angehörige. Ihr Cousin (vierter Grad) ebenso, nicht die Tochter des Cousins (fünfter Grad). -/
@@ -151,7 +158,7 @@ theorem io_angehoerige_gesellschaft :
     let a := fun s seit bis v => angehoerigerGesellschaft ⟨2026, 11, 12⟩ ⟨2026, 6, 1⟩ s seit bis v
     a .leitung ⟨2020, 1, 1⟩ (some ⟨2026, 3, 1⟩) none = some .ja ∧ a .leitung ⟨2020, 1, 1⟩ (some ⟨2025, 3, 1⟩) none = some .nein ∧ a .leitung ⟨2020, 1, 1⟩ (some ⟨2026, 6, 1⟩) none = some .ja ∧ a .leitung ⟨2026, 6, 1⟩ none none = some .ja ∧
     a .leitung ⟨2026, 7, 1⟩ none none = some .offen ∧ a .leitung ⟨2026, 11, 13⟩ none none = some .nein ∧ a .leitung ⟨2026, 7, 1⟩ (some ⟨2026, 12, 1⟩) none = some .offen ∧
-    a .aufsicht ⟨2020, 1, 1⟩ none none = some .ja ∧ a .unbeschraenktHaftend ⟨2020, 1, 1⟩ none none = some .ja ∧ a (.gesellschafter .ja) ⟨2020, 1, 1⟩ none none = some .ja ∧ a (.gesellschafter .nein) ⟨2020, 1, 1⟩ none none = some .nein ∧ a .andere ⟨2020, 1, 1⟩ none none = some .nein ∧
+    a .aufsicht ⟨2020, 1, 1⟩ none none = some .ja ∧ a .unbeschraenktHaftend ⟨2020, 1, 1⟩ none none = some .ja ∧ a (.gesellschafter .ja .nein) ⟨2020, 1, 1⟩ none none = some .ja ∧ a (.gesellschafter .nein .ja) ⟨2020, 1, 1⟩ none none = some .nein ∧ a .andere ⟨2020, 1, 1⟩ none none = some .nein ∧
     a .leitung ⟨2020, 1, 1⟩ none (some (.verwandt .seitenlinie 4)) = some .ja ∧ a .leitung ⟨2020, 1, 1⟩ none (some (.verwandt .seitenlinie 5)) = some .nein ∧ a .leitung ⟨2020, 1, 1⟩ none (some .ehegatte) = some .ja ∧ a .leitung ⟨2020, 1, 1⟩ none (some (.verwandt .seitenlinie 1)) = none ∧
     angehoerigerGesellschaft ⟨2026, 11, 12⟩ ⟨2024, 6, 1⟩ .leitung ⟨2020, 1, 1⟩ (some ⟨2025, 3, 1⟩) none = some .ja := by
   decide
@@ -160,6 +167,13 @@ theorem io_angehoerige_gesellschaft :
 theorem io_stellung_grenztage :
     let z := zeitlichErfasst ⟨2026, 11, 12⟩
     z ⟨2024, 6, 1⟩ ⟨2020, 1, 1⟩ (some ⟨2024, 6, 1⟩) = .ja ∧ z ⟨2024, 6, 1⟩ ⟨2024, 6, 1⟩ (some ⟨2025, 1, 1⟩) = .ja ∧ z ⟨2024, 6, 1⟩ ⟨2024, 7, 1⟩ (some ⟨2025, 1, 1⟩) = .nein ∧ z ⟨2026, 6, 1⟩ ⟨2020, 1, 1⟩ (some ⟨2025, 11, 13⟩) = .ja ∧ z ⟨2026, 6, 1⟩ ⟨2020, 1, 1⟩ (some ⟨2025, 11, 11⟩) = .nein := by
+  decide
+
+/-- Verfahren vor und ab dem 1. Juli 2010; Gesellschafter in Verfahren bis und nach dem 16. Juli 2021. -/
+theorem io_gruende_uebergang :
+    inLetztenMonaten ⟨2010, 6, 30⟩ ⟨2010, 6, 1⟩ 12 = .offen ∧ inLetztenMonaten ⟨2010, 7, 1⟩ ⟨2010, 6, 1⟩ 12 = .ja ∧ anfechtbar ⟨2010, 6, 30⟩ ⟨2010, 6, 1⟩ .ja .ja .ja = .offen ∧ anfechtbar ⟨2010, 7, 1⟩ ⟨2010, 6, 1⟩ .ja .ja .ja = .besteht ∧
+    Stellung.erfasst ⟨2010, 6, 30⟩ .leitung = .offen ∧ Stellung.erfasst ⟨2010, 7, 1⟩ .leitung = .ja ∧
+    Stellung.erfasst ⟨2021, 7, 16⟩ (.gesellschafter .ja .nein) = .nein ∧ Stellung.erfasst ⟨2021, 7, 17⟩ (.gesellschafter .ja .nein) = .ja := by
   decide
 
 /-! ## Benachteiligung (§ 28) -/
