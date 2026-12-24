@@ -54,7 +54,7 @@ Rücktrittsrecht besteht, entscheiden die `Bool`-Felder des bestehenden Moduls (
 
 ## Nicht modelliert
 
-* Alles, was `KSchG/Ruecktritt.lean` nicht modelliert (siehe dort): Fristenhemmung, Ablauf an Sonn- und Feiertagen, Inhalt der Urkunde, Rückabwicklung (§ 4 KSchG), § 3a.
+* Alles, was `KSchG/Ruecktritt.lean` nicht modelliert (siehe dort): Fristenhemmung, Ablauf an Sonn- und Feiertagen (dafür `KSchG.RuecktrittFristende`; wer unten `hinderung := nein` setzt, nimmt auch an, dass kein Ende rückt), Inhalt der Urkunde, Rückabwicklung (§ 4 KSchG), § 3a.
 * Die Form der Erklärung (nach Abs 4 an keine Form gebunden) und der Zugang: Das Modell nimmt den Tag der Absendung als Ereignis.
 * Die Lesart der Reihenfolge „zwölf Monate und 14 Tage“ (siehe `Ruecktritt.LesartReihenfolge`): Das Modell folgt `fristendeAbDatum` (zuerst die Monate).
 

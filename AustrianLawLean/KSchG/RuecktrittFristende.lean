@@ -1,0 +1,238 @@
+import AustrianLawLean.KSchG.Ruecktritt
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Rücktritt nach §§ 3, 3a KSchG: das Fristende mit Kalender
+
+Fassung: RIS, § 3 (`NOR40204682`) und § 3a (`NOR40204683`) KSchG (Gesetzesnummer `10002462`); Wortlaut im Kopf von
+`KSchG/Ruecktritt.lean`, dazu § 3a Abs 5: „Für die Rücktrittserklärung gilt § 3 Abs. 4 sinngemäß.“ § 41a Abs 33 KSchG
+(`NOR40280301`, abgerufen am 24. Dezember 2026): „§ 3 Abs. 1 und 3, § 3a Abs. 3 und 4 in der Fassung des Bundesgesetzes
+BGBl. I Nr. 51/2018 treten mit 1. Jänner 2019 in Kraft und sind auf Verträge anzuwenden, die nach dem 31. Dezember 2018
+geschlossen werden.“ Art 5 EuFrÜb und § 903 ABGB samt Rechtsprechung: `Grundlagen/Fristende.lean`.
+
+`KSchG.Ruecktritt` rechnet Fristen in Tageszahlen ohne Wochentage. Dieses Modul rechnet sie mit Datum und Kalender: Die
+Rücktrittserklärung ist vor Ablauf der Frist vorzunehmen (§ 3 Abs 4: „innerhalb der Frist abgesendet“), darum rückt ein Ende am
+Samstag, Sonntag oder Feiertag auf den nächsten Werktag (`Regel.zivilrecht`, Art 5 EuFrÜb). Das ist eine **Anwendung** der
+Rechtsprechung zu materiellrechtlichen Fristen des Privatrechts (OGH 7 Ob 157/07z, 1 Ob 55/13i); eine Entscheidung zu §§ 3 oder
+3a KSchG wurde nicht gefunden (RIS, OGH, 24. Dezember 2026: Norm ‚KSchG §3‘ mit den Suchworten ‚Sonntag‘ und ‚Samstag‘ und
+Norm ‚KSchG §3a‘ mit dem Suchwort ‚Frist‘, je 0 Treffer). Am Karfreitag bleibt das Ende offen (Notifikation, siehe `Grundlagen/Fristende.lean`).
+
+## Geltungsbeginn
+
+Die Funktionen rechnen die Fassung BGBl. I Nr. 51/2018, also Verträge ab dem 1. Jänner 2019 (§ 41a Abs 33). Für frühere
+Verträge geben sie `none`: Für sie galten andere Fassungen (bis 12. Juni 2014 etwa eine Woche statt 14 Tage), die hier nicht
+gerechnet werden.
+
+## Befunde
+
+* **Ein Ende am Wochenende rückt (`samstag_ende`):** Urkunde am Samstag, 10. Juli 2027: Der 14. Tag ist Samstag, der 24. Juli.
+  Wer die Erklärung am Montag, dem 26. Juli absendet, ist rechtzeitig, am Dienstag nicht.
+* **Wer bis zum rechnerischen Ende absendet, bleibt rechtzeitig (`rechnerisch_rechtzeitig`):** für jeden Kalender.
+* **Reihenfolge „zwölf Monate und 14 Tage“:** Das Modell entscheidet die Frage nicht (`Ruecktritt.LesartReihenfolge`): Gehen die
+  beiden Lesarten auseinander, ist das Ergebnis offen. Das Wochenende kann den Unterschied aufheben (`lesarten_im_wochenende_gleich`)
+  oder bestehen lassen (`lesarten_bleiben_verschieden`).
+* **§ 3a: die Grenze „spätestens einen Monat“ (`monatsgrenze_am_wochenende`):** Sie ist eine Höchstfrist, nach der das Recht
+  erlischt. Ob sie an einem freien Tag rückt, ordnet weder der Text noch eine gefundene Entscheidung an; das Modell sagt zwischen
+  dem rechnerischen und dem verschobenen Tag `offen`.
+* **§ 3a: „einen Monat“ als Kalendermonat (`monat_ist_kalendermonat`):** `Ruecktritt.monatTage` rechnet 30 Tage. Bei Erfüllung am
+  15. Jänner 2027 endet der Monat am 15. Februar, nicht am 14. Februar.
+
+**Annahmen:** (1) Die Daten sind gültig und ab dem Jahr 2000. (2) Der Tag der Ausfolgung der Urkunde und der Tag, an dem der
+Umstand erkennbar wird, zählen nicht mit (§ 902 Abs 1 ABGB). (3) Der Tag der Erklärung ist der Tag der Absendung (§ 3 Abs 4, für
+§ 3a über Abs 5).
+
+## Nicht modelliert
+
+* Ob ein Rücktrittsrecht besteht (`Ruecktritt.hatRuecktrittsrecht`, `Ruecktritt.hatRecht3a`); Hemmung der Frist; Zugang.
+* Eine abweichende Vereinbarung zugunsten des Verbrauchers.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3, 3a KSchG mit Art 5 EuFrÜb: Rücktrittsfristen an freien Tagen, mit Kalender | `samstag_ende`, `rechnerisch_rechtzeitig`, `lesarten_bleiben_verschieden`, `monatsgrenze_am_wochenende`
+
+namespace AustrianLawLean.KSchG.RuecktrittFristende
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.KSchG.Ruecktritt (LesartReihenfolge langesEnde fristendeAbDatum)
+
+/-! ## § 3: 14 Tage, zwölf Monate und 14 Tage -/
+
+/-- Das rechnerische Ende nach § 3 Abs 1 Satz 3 und 4 (Tageszahl) ab dem Fristbeginn `a` (Vertragsabschluss, bei Waren die spätere
+    Besitzerlangung), mit dem Tag `urkunde` der Ausfolgung, nach der Lesart `l` für „zwölf Monaten und 14 Tagen“. Ob die Urkunde
+    „innerhalb von zwölf Monaten“ kam, hängt von der Lesart nicht ab. -/
+def rechnerisch (l : LesartReihenfolge) (a : Datum) (urkunde : Option Datum) : Nat :=
+  match urkunde with
+  | none => langesEnde l a
+  | some u => if u.toTag ≤ (Datum.plusMonate a 12).toTag then max u.toTag a.toTag + 14 else langesEnde l a
+
+/-- Das Fristende mit Kalender `k`: das rechnerische Ende, verschoben nach Art 5 EuFrÜb. -/
+def fristende (k : Fristkalender) (l : LesartReihenfolge) (a : Datum) (urkunde : Option Datum) : Ende :=
+  Regel.zivilrecht.ende k (rechnerisch l a urkunde)
+
+/-- Zwei Lesarten zusammen: stimmen sie überein, gilt ihr Ergebnis, sonst ist es offen. -/
+def beide (x y : Wertung) : Wertung := if x = y then x else .offen
+
+/-- § 41a Abs 33: Gilt für den am Tag `vertrag` geschlossenen Vertrag die hier gerechnete Fassung? -/
+def neueFassung (vertrag : Datum) : Bool := decide ((⟨2019, 1, 1⟩ : Datum).toTag ≤ vertrag.toTag)
+
+/-- § 3 Abs 1 Satz 3: Fristbeginn ist frühestens der Vertragsabschluss, bei Warenkäufen die spätere Besitzerlangung. -/
+def anker (vertrag : Datum) (lieferung : Option Datum) : Datum :=
+  match lieferung with
+  | none => vertrag
+  | some l => Datum.ofTag (max vertrag.toTag l.toTag)
+
+/-- Ist eine am Tag `t` abgesendete Erklärung bis zum Fristende rechtzeitig? Beide Lesarten der Reihenfolge werden gerechnet. -/
+def gewahrt (k : Fristkalender) (a : Datum) (urkunde : Option Datum) (t : Datum) : Wertung :=
+  beide ((fristende k .monateZuerst a urkunde).rechtzeitig t.toTag)
+    ((fristende k .tageZuerst a urkunde).rechtzeitig t.toTag)
+
+/-- § 3 Abs 1 und 4: Ist eine am Tag `absendung` abgesendete Rücktrittserklärung rechtzeitig? `vertrag`: Vertragsabschluss;
+    `lieferung`: Besitzerlangung bei Warenkäufen; `urkunde`: Ausfolgung der Urkunde mit Belehrung. `none`: Vertrag vor 2019,
+    nicht gerechnet. -/
+def rechtzeitig (vertrag : Datum) (lieferung urkunde : Option Datum) (absendung : Datum)
+    (k : Fristkalender := argKalender) : Option Wertung :=
+  if neueFassung vertrag then some (gewahrt k (anker vertrag lieferung) urkunde absendung) else none
+
+/-- Die Lesart `monateZuerst` ist das rechnerische Ende von `Ruecktritt.fristendeAbDatum`. -/
+theorem rechnerisch_monateZuerst (a : Datum) (u : Option Datum) :
+    rechnerisch .monateZuerst a u = fristendeAbDatum a u := by
+  cases u <;> rfl
+
+/-- **Das Ende liegt nie vor dem rechnerischen Ende** (jeder Kalender, jede Lesart). -/
+theorem fristende_nie_frueher (k : Fristkalender) (l : LesartReihenfolge) (a : Datum) (u : Option Datum) :
+    rechnerisch l a u ≤ (fristende k l a u).frueh :=
+  Fristende.ende_frueh_nie_frueher _ _ _
+
+/-- **Wer bis zum rechnerischen Ende beider Lesarten absendet, ist rechtzeitig**, in jedem Kalender. -/
+theorem rechnerisch_rechtzeitig (k : Fristkalender) (a : Datum) (u : Option Datum) (t : Datum)
+    (h1 : t.toTag ≤ rechnerisch .monateZuerst a u) (h2 : t.toTag ≤ rechnerisch .tageZuerst a u) :
+    gewahrt k a u t = .ja := by
+  have e1 := Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans h1 (fristende_nie_frueher k .monateZuerst a u))
+  have e2 := Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans h2 (fristende_nie_frueher k .tageZuerst a u))
+  simp [gewahrt, beide, e1, e2]
+
+/-- Beispiel: Urkunde am 10. Juli 2027, abgesendet am 24. Juli 2027 (dem rechnerisch letzten Tag). -/
+example : gewahrt argKalender ⟨2027, 7, 10⟩ (some ⟨2027, 7, 10⟩) ⟨2027, 7, 24⟩ = .ja :=
+  rechnerisch_rechtzeitig _ _ _ _ (by decide +kernel) (by decide +kernel)
+
+/-- **Geltungsbeginn, beidseitig:** Vertrag am 1. Jänner 2019 wird gerechnet, am 31. Dezember 2018 nicht. -/
+theorem geltungsbeginn :
+    rechtzeitig ⟨2019, 1, 1⟩ none (some ⟨2019, 1, 1⟩) ⟨2019, 1, 15⟩ = some .ja ∧
+    rechtzeitig ⟨2018, 12, 31⟩ none (some ⟨2018, 12, 31⟩) ⟨2019, 1, 14⟩ = none := by decide +kernel
+
+/-- **Samstag, beidseitig:** Der 14. Tag nach Samstag, 10. Juli 2027 ist Samstag, der 24. Juli. Montag, 26. Juli ist rechtzeitig,
+    Dienstag, 27. Juli nicht. Ohne Kalender (`Ruecktritt.fristendeAbDatum`) läge der Montag nach dem Ende. -/
+theorem samstag_ende :
+    rechtzeitig ⟨2027, 7, 10⟩ none (some ⟨2027, 7, 10⟩) ⟨2027, 7, 26⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 7, 10⟩ none (some ⟨2027, 7, 10⟩) ⟨2027, 7, 27⟩ = some .nein ∧
+    fristendeAbDatum ⟨2027, 7, 10⟩ (some ⟨2027, 7, 10⟩) < (⟨2027, 7, 26⟩ : Datum).toTag := by decide +kernel
+
+/-- **Werktag, beidseitig:** Urkunde am Montag, 12. Juli 2027: Montag, 26. Juli ist der letzte Tag. -/
+theorem werktag_ende :
+    rechtzeitig ⟨2027, 7, 12⟩ none (some ⟨2027, 7, 12⟩) ⟨2027, 7, 26⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 7, 12⟩ none (some ⟨2027, 7, 12⟩) ⟨2027, 7, 27⟩ = some .nein := by decide +kernel
+
+/-- **Ware später geliefert:** Vertrag am 1. Juli 2027 mit Urkunde, Besitz an der Ware am 12. Juli: Die Frist läuft ab der Lieferung. -/
+theorem lieferung_entscheidet :
+    rechtzeitig ⟨2027, 7, 1⟩ (some ⟨2027, 7, 12⟩) (some ⟨2027, 7, 1⟩) ⟨2027, 7, 26⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 7, 1⟩ (some ⟨2027, 7, 12⟩) (some ⟨2027, 7, 1⟩) ⟨2027, 7, 27⟩ = some .nein ∧
+    rechtzeitig ⟨2027, 7, 1⟩ none (some ⟨2027, 7, 1⟩) ⟨2027, 7, 26⟩ = some .nein := by decide +kernel
+
+/-- **Karfreitag:** Urkunde am 12. März 2027: Der 14. Tag ist der Karfreitag, 26. März. Er selbst genügt; Dienstag, 30. März (nach
+    Ostern) ist offen, Mittwoch, 31. März zu spät. -/
+theorem karfreitag_ende :
+    rechtzeitig ⟨2027, 3, 12⟩ none (some ⟨2027, 3, 12⟩) ⟨2027, 3, 26⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 3, 12⟩ none (some ⟨2027, 3, 12⟩) ⟨2027, 3, 30⟩ = some .offen ∧
+    rechtzeitig ⟨2027, 3, 12⟩ none (some ⟨2027, 3, 12⟩) ⟨2027, 3, 31⟩ = some .nein := by decide +kernel
+
+/-- **Ohne Urkunde:** Vertrag am 11. März 2027: Die lange Frist endet rechnerisch am Samstag, 25. März 2028, also am Montag, 27. März. -/
+theorem lange_frist_samstag :
+    rechtzeitig ⟨2027, 3, 11⟩ none none ⟨2028, 3, 27⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 3, 11⟩ none none ⟨2028, 3, 28⟩ = some .nein := by decide +kernel
+
+/-- **Das Wochenende hebt den Unterschied der Lesarten auf:** Fristbeginn 17. Februar 2023: rechnerisch 2. März 2024 (Samstag) oder
+    3. März 2024 (Sonntag), beide rücken auf Montag, 4. März. -/
+theorem lesarten_im_wochenende_gleich :
+    rechtzeitig ⟨2023, 2, 17⟩ none none ⟨2024, 3, 4⟩ = some .ja ∧
+    rechtzeitig ⟨2023, 2, 17⟩ none none ⟨2024, 3, 5⟩ = some .nein := by decide +kernel
+
+/-- **Der Unterschied der Lesarten bleibt:** Fristbeginn 15. Februar 2023: Donnerstag, 29. Februar 2024 oder Freitag, 1. März 2024.
+    Am 1. März ist das Ergebnis offen. -/
+theorem lesarten_bleiben_verschieden :
+    rechtzeitig ⟨2023, 2, 15⟩ none none ⟨2024, 2, 29⟩ = some .ja ∧
+    rechtzeitig ⟨2023, 2, 15⟩ none none ⟨2024, 3, 1⟩ = some .offen ∧
+    rechtzeitig ⟨2023, 2, 15⟩ none none ⟨2024, 3, 2⟩ = some .nein := by decide +kernel
+
+/-! ## § 3a Abs 3: eine Woche, spätestens ein Monat -/
+
+/-- § 3a Abs 3 Satz 1 und 2: Ende der Wochenfrist ab dem Tag `beginn`, an dem das Ausbleiben erkennbar und die schriftliche Belehrung
+    erhalten ist (der spätere der beiden Tage). -/
+def wochenfrist (k : Fristkalender) (beginn : Datum) : Ende :=
+  Regel.zivilrecht.ende k (beginn.toTag + 7)
+
+/-- § 3a Abs 3 Satz 3: „spätestens einen Monat nach“ der vollständigen Erfüllung (bei Bankverträgen über ein Jahr: nach dem
+    Zustandekommen) am Tag `ab` (§ 902 Abs 2 ABGB). Höchstfrist: Zwischen dem rechnerischen und dem verschobenen Tag offen. -/
+def monatsgrenze (k : Fristkalender) (ab : Datum) : Ende :=
+  Ende.aus (Datum.plusMonate ab 1).toTag (Regel.zivilrecht.ende k (Datum.plusMonate ab 1).toTag).spaet
+
+/-- § 3a Abs 3: Ist der am Tag `absendung` erklärte Rücktritt rechtzeitig? `belehrt`: der Tag der schriftlichen Belehrung
+    (`none`: nicht erhalten, die Woche läuft nicht). `monatAb`: der Tag, ab dem die Monatsgrenze läuft (`none`: sie läuft noch
+    nicht). Ergebnis `none`: Vertrag vor 2019, nicht gerechnet. -/
+def rechtzeitig3a (vertrag erkennbar : Datum) (belehrt monatAb : Option Datum) (absendung : Datum)
+    (k : Fristkalender := argKalender) : Option Wertung :=
+  if neueFassung vertrag then
+    some (Wertung.und
+      (match belehrt with
+       | none => .ja
+       | some b => (wochenfrist k (Datum.ofTag (max erkennbar.toTag b.toTag))).rechtzeitig absendung.toTag)
+      (match monatAb with
+       | none => .ja
+       | some ab => (monatsgrenze k ab).rechtzeitig absendung.toTag))
+  else none
+
+/-- **Ohne Belehrung und vor vollständiger Erfüllung läuft keine Frist**, für jeden Tag (Vertrag ab 2019). -/
+theorem ohne_belehrung_ohne_erfuellung (v e t : Datum) (k : Fristkalender) (h : neueFassung v = true) :
+    rechtzeitig3a v e none none t k = some .ja := by
+  simp [rechtzeitig3a, h, Wertung.und]
+
+/-- Beispiel: Erkennbar am 1. März 2027, nie belehrt, nicht erfüllt: 2029 noch rechtzeitig. -/
+example : rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ none none ⟨2029, 1, 1⟩ = some .ja :=
+  ohne_belehrung_ohne_erfuellung _ _ _ _ (by decide +kernel)
+
+/-- **Wochenfrist am Wochenende:** Erkennbar am Samstag, 3. Juli 2027, belehrt am selben Tag: Tag 7 ist Samstag, der 10. Juli; Montag,
+    12. Juli genügt, Dienstag nicht. Kommt die Belehrung erst am 7. Juli, läuft die Woche ab dort. -/
+theorem wochenfrist_samstag :
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 7, 3⟩ (some ⟨2027, 7, 3⟩) none ⟨2027, 7, 12⟩ = some .ja ∧
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 7, 3⟩ (some ⟨2027, 7, 3⟩) none ⟨2027, 7, 13⟩ = some .nein ∧
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 7, 3⟩ (some ⟨2027, 7, 7⟩) none ⟨2027, 7, 14⟩ = some .ja ∧
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 7, 3⟩ (some ⟨2027, 7, 7⟩) none ⟨2027, 7, 15⟩ = some .nein ∧
+    rechtzeitig3a ⟨2018, 12, 31⟩ ⟨2027, 7, 3⟩ none none ⟨2027, 7, 3⟩ = none := by decide +kernel
+
+/-- **Ein Monat ist ein Kalendermonat:** Erfüllt am 15. Jänner 2027: Montag, 15. Februar genügt, Dienstag nicht. 30 Tage
+    (`Ruecktritt.monatTage`) endeten am 14. Februar. -/
+theorem monat_ist_kalendermonat :
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ none (some ⟨2027, 1, 15⟩) ⟨2027, 2, 15⟩ = some .ja ∧
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ none (some ⟨2027, 1, 15⟩) ⟨2027, 2, 16⟩ = some .nein ∧
+    (⟨2027, 1, 15⟩ : Datum).toTag + Ruecktritt.monatTage < (⟨2027, 2, 15⟩ : Datum).toTag := by decide +kernel
+
+/-- **Monatsgrenze am Wochenende:** Erfüllt am 31. Jänner 2027: Der Monat endet rechnerisch am Sonntag, 28. Februar (§ 902 Abs 2
+    ABGB). Er selbst genügt, Montag, 1. März ist offen, Dienstag zu spät. -/
+theorem monatsgrenze_am_wochenende :
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ none (some ⟨2027, 1, 31⟩) ⟨2027, 2, 28⟩ = some .ja ∧
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ none (some ⟨2027, 1, 31⟩) ⟨2027, 3, 1⟩ = some .offen ∧
+    rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ none (some ⟨2027, 1, 31⟩) ⟨2027, 3, 2⟩ = some .nein := by decide +kernel
+
+/-- **Die Monatsgrenze entscheidet:** Wer sie versäumt, ist auch bei laufender Woche zu spät. -/
+theorem monatsgrenze_entscheidet (v e t : Datum) (b : Option Datum) (ab : Datum) (k : Fristkalender) (hv : neueFassung v = true)
+    (h : (monatsgrenze k ab).rechtzeitig t.toTag = .nein) : rechtzeitig3a v e b (some ab) t k = some .nein := by
+  have und_nein : ∀ x : Wertung, Wertung.und x .nein = .nein := by intro x; cases x <;> rfl
+  simp [rechtzeitig3a, hv, h, und_nein]
+
+/-- Beispiel: Erfüllt am 15. Jänner 2027, belehrt erst am 14. Februar: Am 16. Februar läuft die Woche noch, der Monat ist vorbei. -/
+example : rechtzeitig3a ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ (some ⟨2027, 2, 14⟩) (some ⟨2027, 1, 15⟩) ⟨2027, 2, 16⟩ = some .nein :=
+  monatsgrenze_entscheidet _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+
+end AustrianLawLean.KSchG.RuecktrittFristende

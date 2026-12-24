@@ -124,8 +124,9 @@ Text gelesen).
   anzuwenden“): Das Modell liest Abs 5 so, dass das Recht auch bei Abgabe der Vertragserklärung in den
   Geschäftsräumen entsteht (Lesart; ob der Verweis auch den Ort aus Abs 1 Satz 1 umfasst, ist nicht
   entschieden).
-* Kalenderrechnung im Übrigen (Fristenhemmung, Ablauf an Sonn- und Feiertagen; Monate nur in
-  `fristendeAbDatum`), der Inhalt der Urkunde im
+* Kalenderrechnung im Übrigen (Fristenhemmung; Monate nur in `fristendeAbDatum`). Die Verschiebung eines Endes am
+  Wochenende oder Feiertag rechnet `KSchG.RuecktrittFristende`; die Funktionen dieses Moduls (`rechtzeitig`, `kannErklaeren`)
+  kennen keine Wochentage, ihr `false` kurz nach dem rechnerischen Ende heißt nur ‚nach dem rechnerischen Ende‘. Der Inhalt der Urkunde im
   Einzelnen (Parameter: Urkunde ausgefolgt ja oder nein) und die Zuordnung „Besitz an der Ware“.
 * Die Abgrenzung zum FAGG (§ 3 Abs 3 Z 4): ob ein Vertrag dem FAGG unterliegt, ist Parameter
   `unterFaggOderVersVG`; `FAGG/Verbraucherkauf.lean` regelt die Folgen dort.
@@ -311,7 +312,8 @@ theorem reihenfolge_maerz_gleich :
 /-- Fristende einer Fristlage (siehe `fristendeAb`). -/
 def fristende (f : Fristlage) : Nat := fristendeAb (anker f) f.urkundeTag
 
-/-- § 3 Abs 4: Die Frist ist gewahrt, wenn die Erklärung bis zum Fristende abgesendet wird. -/
+/-- § 3 Abs 4: Die Frist ist gewahrt, wenn die Erklärung bis zum Fristende abgesendet wird. Ohne Wochentage: Endet die Frist an
+    einem freien Tag, siehe `KSchG.RuecktrittFristende.rechtzeitig`. -/
 def rechtzeitig (f : Fristlage) (absendetag : Nat) : Bool := decide (absendetag ≤ fristende f)
 
 /-! ## Rücktritt bei Nichteintritt von Umständen (§ 3a KSchG) -/
