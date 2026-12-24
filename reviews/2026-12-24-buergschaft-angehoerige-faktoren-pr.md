@@ -57,3 +57,9 @@ gespeicherten Seiten. Nachgeprüft: Die Rechtssatzsuchen zu § 879 ABGB mit ‚E
 | 5 | Stand der Suche: OLG Wien vor allem zu § 25d KSchG. |
 | 6 | Datum zu 4 Ob 354/98g ergänzt. |
 | 7 | § 25c KSchG in Annahmen und „Nicht modelliert“ genannt. |
+
+## Nachtrag der Endkontrolle
+
+Klasse 3: In der Entscheidungskette von RS0048300 fehlte OGH 1 Ob 39/10g, 20. 4. 2010 (T36: Formel des Hauptsatzes wiederholt; ‚Beis ähnlich wie
+T31‘). Das ist die jüngste Entscheidung der Kette, zu der der Rechtssatz die Formel ausdrücklich anführt. Im Modulkopf und in der Spannung
+ergänzt; der Entscheidungstext ist nicht gelesen. Am Code ändert sich nichts.

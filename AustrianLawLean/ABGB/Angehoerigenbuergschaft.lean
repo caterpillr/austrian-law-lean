@@ -25,7 +25,8 @@ Merkmale unten stehen nicht im Gesetz, sondern in der Rechtsprechung.
   kumulativ vorliegen«. OGH 8 Ob 301/99v, 24. 2. 2000 (T12, »teilweise abweichend wie T6«): »Diese Voraussetzungen für ein
   Sittenwidrigkeitsurteil müssen kumulativ vorliegen.« (T5 nennt als die drei Voraussetzungen die Elemente, die das Modell führt). OGH 8 Ob 100/03v, 25. 11. 2003 (T31): »Hier: Ein
   wesentliches Eigeninteresse des Beklagten an der Kreditgewährung an jene Gesellschaft, an der sie zu 25 % beteiligt war, schließt die
-  Annahme der Sittenwidrigkeit einer Haftungsübernahme aus.«
+  Annahme der Sittenwidrigkeit einer Haftungsübernahme aus.« Zu OGH 1 Ob 39/10g, 20. 4. 2010, wiederholt der Rechtssatz die Formel des
+  Hauptsatzes (T36) und vermerkt ‚Beis ähnlich wie T31‘; der Entscheidungstext ist nicht gelesen.
 * OGH 8 Ob 253/99k, 11. 5. 2000 (ECLI:AT:OGH0002:2000:0080OB00253.99K.0511.000): Die Gesichtspunkte bildeten »ein bewegliches
   Beurteilungssystem«; ein Urteil sei erlaubt, wenn Indikatoren »in allen drei Systemelementen verwirklicht waren« und in der Gesamtschau
   erhebliches Gewicht hätten. Die drei Elemente: inhaltliche Missbilligung des Vertrags, Missbilligung seines Zustandekommens wegen verdünnter
@@ -61,7 +62,7 @@ so 8 Ob 253/99k).
 Sittenwidrigkeitsurteil dann erlaubt, wenn« (8 Ob 253/99k). In 8 Ob 253/99k traten die fehlende Unerfahrenheit und eine zugesagte Belohnung
 zurück, die kein wesentliches Motiv war; über ein wesentliches Eigeninteresse
 entscheidet die Entscheidung nicht. Dass die Lesart
-‚Umstand‘ auch trotz eines wesentlichen Eigeninteresses `ja` sagen kann, ist eine **Analogie**. T31 (8 Ob 100/03v) spricht in seinem Fall
+‚Umstand‘ auch trotz eines wesentlichen Eigeninteresses `ja` sagen kann, ist eine **Analogie**. T31 (8 Ob 100/03v, ähnlich 1 Ob 39/10g) spricht
 dagegen; gelesen ist keine Entscheidung, die trotz wesentlichen Eigeninteresses Sittenwidrigkeit bejaht. Die Antwort des Modells ist dort
 nie `ja`. Das Ergebnis `nein` heißt nur: nicht sittenwidrig nach dieser Fallgruppe.
 Andere Gründe (Wucher, § 879 Abs 2 Z 4 ABGB), die Aufklärung nach § 25c KSchG und die Mäßigung nach § 25d KSchG bleiben unberührt.
@@ -88,7 +89,8 @@ aus Geschäftsunerfahrenheit ohne wesentliches Eigeninteresse am Zustandekommen 
 beiläufig in OGH 8 Ob 61/05m, 21. 7. 2005 (die Sittenwidrigkeit war dort nicht mehr strittig). Dagegen OGH 4 Ob 354/98g, 26. 1. 1999 (T6): die
 Faktoren müssten nicht sämtlich vorliegen, und OGH 8 Ob 253/99k, 11. 5. 2000: die nicht einmal behauptete besondere Unerfahrenheit trete
 neben der Verharmlosung durch die Bank so weit zurück, »dass sie das Sittenwidrigkeitsurteil nicht abzuwenden vermag« (die Sache wurde
-zurückverwiesen). Zum Eigeninteresse spricht OGH 8 Ob 100/03v, 25. 11. 2003 (T31), in seinem Fall für `nein`.
+zurückverwiesen). Die Formel von RS0048300 führt der Rechtssatz auch noch zu OGH 1 Ob 39/10g, 20. 4. 2010 (T36), an. Zum Eigeninteresse
+spricht OGH 8 Ob 100/03v, 25. 11. 2003 (T31), in seinem Fall für `nein`; zu 1 Ob 39/10g ist Ähnliches vermerkt.
 
 **Modell:** keine der beiden Lesarten; `sittenwidrig` ist `offen`, wo sie verschieden ausgehen (`lesarten_verschieden`).
 
