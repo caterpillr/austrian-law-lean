@@ -63,6 +63,19 @@ theorem frage_handwerker :
   decide
 
 open ABGB.Verjaehrung AVG.Fristen in
+/-- **Frage:** Die drei Jahre für eine Handwerkerrechnung enden an einem Samstag (5. Dezember 2026). Ist eine
+    Klage am Montag danach schon zu spät?
+    **Antwort:** Nein. Das Ende rückt auf den nächsten Werktag (§ 903 ABGB, Art 5 des Europäischen
+    Fristenübereinkommens); eine Klage am Dienstag käme zu spät. Angenommen ist, dass die
+    Klage gehörig fortgesetzt wird, nichts anderes vereinbart ist und kein Anerkenntnis, Hindernis oder
+    Hemmungsgrund vorliegt. -/
+theorem frage_fristende_samstag :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines }
+    klageWirkt { v with klage := some (tagNr 2026 12 7), klageGehoerigFortgesetzt := .ja } = .ja ∧
+    klageWirkt { v with klage := some (tagNr 2026 12 8), klageGehoerigFortgesetzt := .ja } = .nein := by
+  decide
+
+open ABGB.Verjaehrung AVG.Fristen in
 /-- **Frage:** Ich habe vergessen, mich auf die Verjährung zu berufen. Prüft das Gericht sie von Amts
     wegen?
     **Antwort:** Nein, auf die Verjährung ist ohne Einwendung der Parteien nicht von Amts wegen Bedacht zu
