@@ -27,10 +27,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 23 2/33, § 24 2/7, �
 * **OGH RS0134783** (9 Ob 70/23v, zu § 23 IO): Der Schaden tritt schon mit der Umwandlung in einen Ersatzanspruch ein.
 * **OGH RS0118424** (zur KO): Bis das Gericht die Wohnung nach § 5 Abs 4 überlässt, kann der Verwalter kündigen.
 * **OGH RS0020908** (zur KO) nennt auch ein Kündigungsrecht des Vermieters; das ist mit dem IRÄG 2010 entfallen (siehe Materialien).
-* **OGH RS0064423** (zur KO, zuletzt 17 Ob 18/25h zur IO): Der Verwalter kann vom Mietvertrag des Schuldners als Vermieter nicht »durch jederzeitigen Rücktritt« nach § 21 loskommen.
+* **OGH RS0064423** (zur KO): Ist der Schuldner Vermieter, kann ein »mietengeschützter Bestandvertrag« nicht »durch jederzeitigen Rücktritt« nach § 21 aufgelöst werden.
+* **OGH 17 Ob 18/25h** (zur IO) sagt das allgemein: Es folgt aus § 24, »dass ein Bestandvertrag in der Bestandgeberinsolvenz nicht nach § 21 IO aufgelöst werden kann«.
 * **OGH RS0119264** (zur KO, 2 Ob 123/04h): Die Regel über die Vorauszahlung ist »im Anwendungsbereich des MRG-Kündigungsschutzes unanwendbar«; die Vorauszahlung wirkt dann ganz.
 * **OGH RS0118883** (zur KO, 8 ObS 5/04z): Die Frist beginnt erst, wenn der Beschluss über die Fortführung »tatsächlich ergeht«.
-* **OGH RS0119684** und **RS0120259** (zur KO, zuletzt 2025): Der ausgetretene Arbeitnehmer bekommt Kündigungsentschädigung bis zu dem Tag, an dem das Arbeitsverhältnis durch »ordnungsgemäße Kündigung« geendet hätte, mit der vereinbarten längeren Frist und dem Termin.
+* **OGH RS0119684** (zur KO, zuletzt 2025): Der ausgetretene Arbeitnehmer bekommt Kündigungsentschädigung bis zu dem Tag, an dem das Arbeitsverhältnis durch »ordnungsgemäße Kündigung« geendet hätte.
+* **OGH RS0120259** (zur KO, zuletzt 2025): Dabei zählen die vereinbarte längere Frist und der Kündigungstermin.
+* **OGH RS0106046** (zur KO, zuletzt 2019): Hätte er in dieser Zeit ohnehin »keine vertragsmäßigen Entgeltansprüche« gehabt (dort: Mutterschutz und Karenz), »steht Kündigungsentschädigung nicht zu«.
 * **OGH RS0134935** (8 ObS 5/23b): Für die Dauer der Dienstzeit zählt »der letztmögliche Kündigungszeitpunkt«.
 * **OGH RS0021734** (zur KO, zuletzt 2025): § 25 gilt auch für den freien Dienstvertrag.
 * **OGH RS0128505**: Verliert die Masse das Fortbetriebsrecht am Gewerbe, endet das Arbeitsverhältnis von selbst.
@@ -41,21 +44,25 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 23 2/33, § 24 2/7, �
 ## Befunde
 
 * **Bei Fortführung ist der Austritt nicht frei** (`io_austritt_faelle`): Beschließt das Gericht in der Berichtstagsatzung die Fortführung, kann nur austreten, wer nach Abs 1b gekündigt wurde.
-* **Offener Lohn von vor der Eröffnung reicht nicht** (`io_austritt_wegen_entgelt`): Ein Austritt nur deshalb ist unwirksam. Kommt neuer Rückstand dazu, gilt das Verbot nicht.
+* **Offener Lohn von vor der Eröffnung reicht nicht** (`io_austritt_wegen_entgelt`): Ein Austritt nur deshalb ist unwirksam. Es zählt, worauf der Austritt gestützt wird: Wer nur den alten Lohn nennt, dem hilft es nicht, dass auch neuer offen ist.
 
 ## Auslegung
 
 * **Ende der Monatsfristen:** Fällt es auf einen Samstag, Sonntag oder Feiertag, rückt es auf den nächsten Werktag (§ 903 ABGB, `Grundlagen.MaterielleFrist`). Rechtsprechung dazu ist in den gelesenen Rechtssätzen nicht enthalten.
+* **Arbeitgeber bei Eigenverwaltung:** § 25 Abs 1 nennt nur den Verwalter. Bei Eigenverwaltung übt der Schuldner die Rechte und Pflichten selbst aus (§ 171 Abs 1 Satz 1); die Materialien sagen ‚im Regelfall‘. Kündigungen brauchen die Genehmigung des Sanierungsverwalters (§ 171 Abs 1 Satz 2).
 * **Monat „nach Eröffnung“** (Z 1 und 3): gezählt vom Tag der Bekanntmachung und vom Beginn der Wirkung wie in `IO.Absonderung`; gehen die Ergebnisse auseinander, `offen`. Bei Z 2 und Abs 1c nennt das Gesetz die Bekanntmachung oder die Tagsatzung selbst.
 * **Austritt des gekündigten Arbeitnehmers** (Abs 1b und 1c): Bis wann er austreten kann, sagt der Text nicht. In dem Zeitraum, der für die Kündigung gilt, `besteht`, danach `offen`.
 * **Kündigungstermin bei der Miete:** Wegen der Divergenz rechnet `mietende` mit und ohne Termin.
 
 ## Zeitlicher Bereich
 
-* Verfahren, deren Edikt ab 1. Juli 2010 bekannt gemacht wurde (§ 273). Davor gab es § 25 Abs 1 Z 3 und Abs 1c nicht, und auch der Vermieter konnte kündigen.
+* Verfahren, deren Edikt ab 1. Juli 2010 bekannt gemacht wurde (§ 273). Davor fehlten in § 25 (`NOR12039479`) Abs 1 Satz 1, Abs 1 Z 3, der letzte Satz des Abs 1b, Abs 1c und das Verbot des heutigen Abs 3; `kuendigung`, `austritt` und `austrittWegenEntgelt` geben dafür `offen`.
+* Auch der Vermieter konnte bis dahin kündigen (§ 23 KO, `NOR12023264`). Das Kündigungsrecht des Verwalters und § 24 Abs 1 waren schon davor inhaltlich gleich; die Funktionen dazu fragen nicht nach dem Datum.
+* § 25 Abs 1 Z 3 sagte bis 16. Juli 2021 „in der Insolvenzdatei“ statt „öffentlich“ (§ 283 Abs 1, `NOR40237003`; Wortlaut davor `NOR40117917`).
 
 ## Nicht modelliert
 
+* Höhe des Schadenersatzes, den der Vermieter nach § 23 und der Mieter nach § 24 Abs 1 verlangen kann, wenn der Vertrag früher endet oder die Vorauszahlung nicht zählt (RS0134783).
 * Gesetzliche und kollektivvertragliche Kündigungsfristen, Anzeige beim Arbeitsmarktservice (§ 45a AMFG), Insolvenz-Entgelt (IESG). Für Journalisten rechnet `JournG.Kuendigung.fristInsolvenzverwalter`.
 * Rang der Mieten und Löhne nach der Eröffnung (§§ 46, 47): Paket 3.
 * Veräußerung des Mietobjekts durch den Verwalter (§ 24 Abs 2): dafür gilt § 1121 ABGB, siehe `ABGB.BestandAufhebung`.
@@ -63,7 +70,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 23 2/33, § 24 2/7, �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 23, 24, 25 IO (Kündigung der Miete, Zinsvorauszahlung, Kündigung und Austritt von Arbeitnehmern), OGH RS0116579, RS0064151, RS0119264 | `io_miete_kuendigung`, `io_vorauszahlung_beispiel`, `io_arbeit_zeitraum`, `io_kuendigung_faelle`, `io_austritt_faelle`, `io_kuendigungsschutz_tag`, `io_kuendigungsfrist_verwalter`, `io_kuendigungsentschaedigung`, `io_austritt_wegen_entgelt`
+-- Modultabelle: §§ 23, 24, 25 IO (Kündigung der Miete, Zinsvorauszahlung, Kündigung und Austritt von Arbeitnehmern), OGH RS0116579, RS0064151, RS0119264 | `io_miete_kuendigung`, `io_vermieter_insolvent`, `io_vorauszahlung_beispiel`, `io_arbeit_zeitraum`, `io_arbeitgeber_rechte`, `io_kuendigung_faelle`, `io_austritt_faelle`, `io_arbeit_uebergang`, `io_kuendigungsschutz_tag`, `io_kuendigungsfrist_verwalter`, `io_kuendigungsentschaedigung`, `io_austritt_wegen_entgelt`
 
 namespace AustrianLawLean.IO.BestandArbeitsvertrag
 
@@ -72,13 +79,14 @@ open AustrianLawLean.Grundlagen.Fristende (Ende argKalender)
 open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
+open AustrianLawLean.IO.Absonderung (erfasst)
 open AustrianLawLean.IO.WirkungEroeffnung (wirkungsbeginn nachEroeffnung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Der Schuldner als Mieter oder Pächter (§ 23) -/
 
-/-- § 23: Kann der Verwalter mit der kürzeren Frist kündigen? Nur, wenn die Sache dem Schuldner schon übergeben ist; davor gilt § 21 (RS0115880). Der Vermieter hat dieses Recht nicht.
+/-- § 23: Kann der Verwalter mit der kürzeren Frist kündigen? Nur, wenn die Sache dem Schuldner schon übergeben ist; davor gilt § 21 (RS0115880). Der Vermieter hat dieses Recht nicht. Seinen Schadenersatz rechnet das Modell nicht.
     * @key p23/t1 -/
 def mieteKuendbar (uebergeben : Bool) : Ausgang := if uebergeben then .besteht else .nichtGeregelt
 
@@ -99,8 +107,15 @@ theorem io_miete_kuendigung :
 
 /-! ## Der Schuldner als Vermieter oder Verpächter (§ 24) -/
 
+/-- § 24 Abs 1 Satz 1: Tritt der Verwalter in den Mietvertrag des insolventen Vermieters ein? Ja, ohne Wahlrecht nach § 21 (17 Ob 18/25h). Ist die Sache noch nicht übergeben, gilt § 21 (RS0115880).
+    * @key p24/abs1/satz1 -/
+def eintrittAlsVermieter (uebergeben : Bool) : Ausgang := if uebergeben then .besteht else .nichtGeregelt
+
+/-- Vermietete Wohnung, der Mieter wohnt schon dort oder zieht erst ein. -/
+theorem io_vermieter_insolvent : eintrittAlsVermieter true = .besteht ∧ eintrittAlsVermieter false = .nichtGeregelt := by
+  decide
+
 /-- § 24 Abs 1: Bis zu welchem Tag der Mieter dem Verwalter eine Vorauszahlung des Zinses entgegenhalten kann. `imGrundbuch`: Sie ist aus dem öffentlichen Buch ersichtlich. `kuendigungsschutz`: Das Mietverhältnis unterliegt dem Kündigungsschutz des MRG oder kann überhaupt nicht gekündigt werden (RS0119264). `endeBeiKuendigung`: Tag, an dem es bei unverzüglicher Kündigung mit der vereinbarten, sonst der gesetzlichen Frist enden würde. Den Schaden aus dem Rest kann der Mieter weiter verlangen. `none`: hängt vom offenen Kündigungsschutz ab.
-    * @key p24/abs1/satz1
     * @key p24/abs1/satz2
     * @nicht-modelliert p24/abs2: Veräußerung im Verfahren wirkt wie eine notwendige Veräußerung; Rechtsfolge in § 1121 ABGB, siehe `ABGB.BestandAufhebung`. -/
 def vorauszahlungGiltBis (imGrundbuch : Bool) (kuendigungsschutz : Wertung) (vorausbezahltBis endeBeiKuendigung : Datum) : Option Datum :=
@@ -169,6 +184,22 @@ theorem io_arbeit_zeitraum :
 
 /-! ## Kündigung und Austritt (§ 25 Abs 1 bis 1c) -/
 
+/-- Wer für den insolventen Arbeitgeber handelt. -/
+inductive Arbeitgeber where
+  /-- Der Insolvenzverwalter. -/
+  | verwalter
+  /-- Der Schuldner selbst. -/
+  | schuldner
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 1 Satz 1: Wer übt die Rechte und Pflichten des Arbeitgebers aus? Der Verwalter; bei Eigenverwaltung im Sanierungsverfahren der Schuldner (§ 171 Abs 1 Satz 1).
+    * @key p25/abs1/satz1 -/
+def arbeitgeber (eigenverwaltung : Bool) : Arbeitgeber := if eigenverwaltung then .schuldner else .verwalter
+
+/-- Mit und ohne Eigenverwaltung. -/
+theorem io_arbeitgeber_rechte : arbeitgeber false = .verwalter ∧ arbeitgeber true = .schuldner := by
+  decide
+
 /-- § 25 Abs 1b und 1c: Erfasst der Anlass diesen Arbeitnehmer, abgesehen vom Zeitraum? -/
 def Anlass.erfasst : Anlass → Wertung
   | .schuldenregulierung => .ja
@@ -178,15 +209,15 @@ def Anlass.erfasst : Anlass → Wertung
   | .ohneBerichtstag f => ofBool (!f)
   | .eigenverwaltung e g z => (e.und g).und (ofBool z)
 
-/-- § 25: Kann der Verwalter (bei Eigenverwaltung der Schuldner als Arbeitgeber) an diesem Tag mit der kürzeren Frist kündigen? `angetreten`: Die Arbeit hat schon begonnen; davor gilt § 21. `nichtGeregelt`: Dieses besondere Recht fehlt, eine gewöhnliche Kündigung ist damit nicht ausgeschlossen.
-    * @key p25/abs1/satz1
+/-- § 25: Kann der Verwalter (bei Eigenverwaltung der Schuldner als Arbeitgeber) an diesem Tag mit der kürzeren Frist kündigen? `angetreten`: Die Arbeit hat schon begonnen; davor gilt § 21. `nichtGeregelt`: Dieses besondere Recht fehlt, eine gewöhnliche Kündigung ist damit nicht ausgeschlossen. Verfahren vor dem 1. Juli 2010: `offen`.
     * @key p25/abs1/satz2
     * @key p25/abs1/s1
     * @key p25/abs1b/satz1
     * @key p25/abs1b/satz2
     * @key p25/abs1c/satz1 -/
 def kuendigung (bekanntmachung tag : Datum) (angetreten : Bool) (a : Anlass) : Ausgang :=
-  if angetreten then folgeWenn ((imZeitraum bekanntmachung tag a).und a.erfasst) else .nichtGeregelt
+  if !erfasst bekanntmachung then .offen
+  else if angetreten then folgeWenn ((imZeitraum bekanntmachung tag a).und a.erfasst) else .nichtGeregelt
 
 /-- Alle Anlässe, je mit fehlender Voraussetzung. -/
 theorem io_kuendigung_faelle :
@@ -198,7 +229,7 @@ theorem io_kuendigung_faelle :
     k ⟨2026, 12, 1⟩ true (.eigenverwaltung .ja .ja true) = .besteht ∧ k ⟨2026, 12, 1⟩ true (.eigenverwaltung .ja .ja false) = .nichtGeregelt ∧ k ⟨2026, 12, 1⟩ true (.eigenverwaltung .nein .ja true) = .nichtGeregelt ∧ k ⟨2026, 12, 1⟩ true (.eigenverwaltung .ja .offen true) = .offen := by
   decide +kernel
 
-/-- § 25: Kann der Arbeitnehmer an diesem Tag wegen der Eröffnung vorzeitig austreten? `gekuendigt`: Er wurde nach Abs 1b Satz 2 oder Abs 1c gekündigt; nur dann hat er bei Fortführung oder Eigenverwaltung dieses Recht.
+/-- § 25: Kann der Arbeitnehmer an diesem Tag wegen der Eröffnung vorzeitig austreten? `gekuendigt`: Er wurde nach Abs 1b Satz 2 oder Abs 1c gekündigt; nur dann hat er bei Fortführung oder Eigenverwaltung dieses Recht, und nur, wenn die Voraussetzungen dieser Kündigung vorlagen. Verfahren vor dem 1. Juli 2010: `offen`.
     * @key p25/abs1/s1
     * @key p25/abs1b/satz1
     * @key p25/abs1b/satz3
@@ -206,7 +237,8 @@ theorem io_kuendigung_faelle :
 def austritt (bekanntmachung tag : Datum) (angetreten gekuendigt : Bool) (a : Anlass) : Ausgang :=
   match a with
   | .berichtstagMitFortfuehrung _ _ | .eigenverwaltung _ _ _ =>
-    if angetreten && gekuendigt then (if imZeitraum bekanntmachung tag a = .ja then .besteht else .offen) else .nichtGeregelt
+    if !erfasst bekanntmachung then .offen
+    else if angetreten && gekuendigt then folgeWenn (a.erfasst.und (if imZeitraum bekanntmachung tag a = .ja then .ja else .offen)) else .nichtGeregelt
   | _ => kuendigung bekanntmachung tag angetreten a
 
 /-- Bei Schließung kann jeder Betroffene austreten, bei Fortführung nur der Gekündigte. -/
@@ -214,7 +246,14 @@ theorem io_austritt_faelle :
     let a := austritt ⟨2026, 11, 12⟩
     a ⟨2026, 12, 1⟩ true false (.schliessung ⟨2026, 11, 20⟩ .ja) = .besteht ∧ a ⟨2026, 12, 1⟩ true false (.schliessung ⟨2026, 11, 20⟩ .nein) = .nichtGeregelt ∧ a ⟨2027, 2, 1⟩ true false (.berichtstagOhneFortfuehrung ⟨2027, 1, 14⟩) = .besteht ∧ a ⟨2027, 3, 1⟩ true false (.ohneBerichtstag false) = .besteht ∧ a ⟨2026, 12, 1⟩ true false .schuldenregulierung = .besteht ∧
     a ⟨2027, 2, 1⟩ true false (.berichtstagMitFortfuehrung ⟨2027, 1, 14⟩ .ja) = .nichtGeregelt ∧ a ⟨2027, 2, 1⟩ true true (.berichtstagMitFortfuehrung ⟨2027, 1, 14⟩ .ja) = .besteht ∧ a ⟨2027, 2, 16⟩ true true (.berichtstagMitFortfuehrung ⟨2027, 1, 14⟩ .ja) = .offen ∧ a ⟨2027, 2, 1⟩ false true (.berichtstagMitFortfuehrung ⟨2027, 1, 14⟩ .ja) = .nichtGeregelt ∧
-    a ⟨2026, 12, 1⟩ true false (.eigenverwaltung .ja .ja true) = .nichtGeregelt ∧ a ⟨2026, 12, 1⟩ true true (.eigenverwaltung .ja .ja true) = .besteht := by
+    a ⟨2026, 12, 1⟩ true false (.eigenverwaltung .ja .ja true) = .nichtGeregelt ∧ a ⟨2026, 12, 1⟩ true true (.eigenverwaltung .ja .ja true) = .besteht ∧
+    a ⟨2027, 2, 1⟩ true true (.berichtstagMitFortfuehrung ⟨2027, 1, 14⟩ .nein) = .nichtGeregelt ∧ a ⟨2027, 2, 1⟩ true true (.berichtstagMitFortfuehrung ⟨2027, 1, 14⟩ .offen) = .offen ∧ a ⟨2026, 12, 1⟩ true true (.eigenverwaltung .ja .ja false) = .nichtGeregelt := by
+  decide +kernel
+
+/-- Bekanntmachung am 30. Juni und am 1. Juli 2010: Für das frühere Verfahren gilt eine andere Fassung. -/
+theorem io_arbeit_uebergang :
+    kuendigung ⟨2010, 6, 30⟩ ⟨2010, 7, 15⟩ true .schuldenregulierung = .offen ∧ kuendigung ⟨2010, 7, 1⟩ ⟨2010, 7, 15⟩ true .schuldenregulierung = .besteht ∧
+    austritt ⟨2010, 6, 30⟩ ⟨2010, 7, 15⟩ true true (.eigenverwaltung .ja .ja true) = .offen ∧ austritt ⟨2010, 7, 1⟩ ⟨2010, 7, 15⟩ true true (.eigenverwaltung .ja .ja true) = .besteht := by
   decide +kernel
 
 /-- Welcher Schritt vor der Kündigung nötig ist. -/
@@ -253,24 +292,26 @@ theorem io_kuendigungsfrist_verwalter : kuendigungsfristTage 60 none = 60 ∧ ku
 
 /-! ## Schadenersatz und offener Lohn (§ 25 Abs 2 und 3) -/
 
-/-- § 25 Abs 2: Für wie viele Tage nach dem tatsächlichen Ende der Arbeitnehmer Ersatz als Insolvenzforderung verlangen kann, wenn das Arbeitsverhältnis nach Abs 1 gelöst wurde. `ordentlichesEnde`: Tag, an dem es bei ordnungsgemäßer Kündigung mit Frist und Termin geendet hätte (RS0119684, RS0120259). Hätte er in dieser Zeit ohnehin kein Entgelt bekommen, gibt es nichts (RS0106046 zur KO).
+/-- § 25 Abs 2: Für wie viele Tage nach dem tatsächlichen Ende der Arbeitnehmer Ersatz als Insolvenzforderung verlangen kann, wenn das Arbeitsverhältnis nach Abs 1 gelöst wurde. `ordentlichesEnde`: Tag, an dem es bei ordnungsgemäßer Kündigung mit Frist und Termin geendet hätte (RS0119684, RS0120259). `ohneEntgelt`: Tage in dieser Zeit, für die er ohnehin kein Entgelt bekommen hätte, etwa in der Karenz (RS0106046); für sie gibt es nichts.
     * @key p25/abs2 -/
-def ersatzTage (tatsaechlichesEnde ordentlichesEnde : Datum) : Nat := ordentlichesEnde.toTag - tatsaechlichesEnde.toTag
+def ersatzTage (tatsaechlichesEnde ordentlichesEnde : Datum) (ohneEntgelt : Nat) : Nat := ordentlichesEnde.toTag - tatsaechlichesEnde.toTag - ohneEntgelt
 
-/-- Austritt am 1. Februar 2027, die ordentliche Kündigung hätte erst zum 30. Juni gewirkt: 149 Tage. -/
-theorem io_kuendigungsentschaedigung : ersatzTage ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ = 149 ∧ ersatzTage ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = 0 := by
+/-- Austritt am 1. Februar 2027, die ordentliche Kündigung hätte erst zum 30. Juni gewirkt: 149 Tage. War die Arbeitnehmerin die ganze Zeit in Karenz, sind es keine. -/
+theorem io_kuendigungsentschaedigung : ersatzTage ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ 0 = 149 ∧ ersatzTage ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ 149 = 0 ∧ ersatzTage ⟨2027, 2, 1⟩ ⟨2027, 6, 30⟩ 49 = 100 ∧ ersatzTage ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ 0 = 0 := by
   decide +kernel
 
-/-- § 25 Abs 3: Ist ein Austritt nach der Eröffnung wegen offenen Entgelts unwirksam? `rueckstandVorher`, `rueckstandNachher`: Entgelt aus der Zeit vor und nach der Eröffnung ist offen; `andererGrund`: Der Austritt stützt sich auch auf etwas anderes. `nichtGeregelt`: Das Verbot greift nicht, ob der Austritt berechtigt ist, richtet sich nach Arbeitsrecht.
+/-- § 25 Abs 3: Ist ein Austritt nach der Eröffnung wegen offenen Entgelts unwirksam? Es zählt, worauf der Arbeitnehmer den Austritt stützt: auf Entgelt aus der Zeit vor der Eröffnung (`aufAltes`), aus der Zeit danach (`aufNeues`) oder auf etwas anderes (`aufAnderes`). Neuer Rückstand, auf den er sich nicht stützt, ändert nichts. `nichtGeregelt`: Das Verbot greift nicht; ob der Austritt berechtigt ist, richtet sich nach Arbeitsrecht. Verfahren vor dem 1. Juli 2010: `offen`.
     * @key p25/abs3
     * @nicht-modelliert p25/abs4: Besondere Gesetze zum Einfluss der Eröffnung auf das Arbeitsverhältnis bleiben unberührt; Verweis ohne eigene Regel. -/
-def austrittWegenEntgelt (bekanntmachung tag : Datum) (rueckstandVorher rueckstandNachher andererGrund : Bool) : Ausgang :=
-  if nachEroeffnung bekanntmachung tag && rueckstandVorher && !rueckstandNachher && !andererGrund then .ausgeschlossen else .nichtGeregelt
+def austrittWegenEntgelt (bekanntmachung tag : Datum) (aufAltes aufNeues aufAnderes : Bool) : Ausgang :=
+  if !erfasst bekanntmachung then .offen
+  else if nachEroeffnung bekanntmachung tag && aufAltes && !aufNeues && !aufAnderes then .ausgeschlossen else .nichtGeregelt
 
-/-- Nur alter Rückstand, alter und neuer Rückstand, ein weiterer Grund, Austritt vor der Eröffnung. -/
+/-- Nur auf alten Rückstand gestützt (auch wenn neuer besteht, aber nicht genannt wird), auf alten und neuen, auf einen weiteren Grund, Austritt vor der Eröffnung; Verfahren vor und ab dem 1. Juli 2010. -/
 theorem io_austritt_wegen_entgelt :
     let a := austrittWegenEntgelt ⟨2026, 11, 12⟩
-    a ⟨2026, 11, 13⟩ true false false = .ausgeschlossen ∧ a ⟨2026, 11, 13⟩ true true false = .nichtGeregelt ∧ a ⟨2026, 11, 13⟩ true false true = .nichtGeregelt ∧ a ⟨2026, 11, 13⟩ false false false = .nichtGeregelt ∧ a ⟨2026, 11, 12⟩ true false false = .nichtGeregelt := by
+    a ⟨2026, 11, 13⟩ true false false = .ausgeschlossen ∧ a ⟨2026, 11, 13⟩ true true false = .nichtGeregelt ∧ a ⟨2026, 11, 13⟩ true false true = .nichtGeregelt ∧ a ⟨2026, 11, 13⟩ false false false = .nichtGeregelt ∧ a ⟨2026, 11, 12⟩ true false false = .nichtGeregelt ∧
+    austrittWegenEntgelt ⟨2010, 6, 30⟩ ⟨2010, 7, 15⟩ true false false = .offen ∧ austrittWegenEntgelt ⟨2010, 7, 1⟩ ⟨2010, 7, 15⟩ true false false = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.IO.BestandArbeitsvertrag

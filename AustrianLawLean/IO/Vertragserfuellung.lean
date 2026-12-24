@@ -26,7 +26,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 21 17/94, § 22 0/2, 
 * **OGH RS0129727**: Bei Eigenverwaltung erklärt der Schuldner den Eintritt oder Rücktritt selbst; der Rücktritt bedarf der Genehmigung des Sanierungsverwalters.
 * **OGH RS0097121** (zur KO): »Gesellschaftsverträge sind von der Vorschrift des § 21 KO nicht umfasst.«
 * **OGH RS0133366**: Auch §§ 25a und 25b sind »auf mehrseitige Verträge (hier: Gesellschaftsverträge) nicht anwendbar«.
-* **OGH RS0064423** (zur KO): Als Vermieter kann der Verwalter nicht nach § 21 zurücktreten; dafür gilt § 24.
+* **OGH RS0064423** (zur KO): Ist der Schuldner Vermieter, kann ein »mietengeschützter Bestandvertrag« nicht »durch jederzeitigen Rücktritt« nach § 21 aufgelöst werden.
+* **OGH 17 Ob 18/25h** (zur IO) sagt das allgemein: Es folgt aus § 24, »dass ein Bestandvertrag in der Bestandgeberinsolvenz nicht nach § 21 IO aufgelöst werden kann«.
 * **OGH RS0064545** (zur KO): Von einem eingeräumten einseitigen Gestaltungsrecht (Wiederkaufsrecht) kann er nicht zurücktreten.
 * **OGH RS0128988**: Beim Kauf einer Liegenschaft besteht das Wahlrecht auch, »wenn der Kaufpreis bereits zur Gänze entrichtet wurde, aber noch keine grundbuchsfähige Verkaufsurkunde vorliegt«.
 * **OGH RS0131371**: § 21 gilt »auch beim Kauf unter Eigentumsvorbehalt«.
@@ -41,7 +42,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 21 17/94, § 22 0/2, 
 * **OGH RS0134182** (17 Ob 14/22s): § 26 Abs 3 gilt für eine noch nicht ausgeübte Option »jedenfalls dann« nicht, wenn sie vor der Eröffnung eingeräumt und bezahlt wurde.
 * **OGH RS0133367**: Aufgriffsrechte im Gesellschaftsvertrag fallen nicht darunter.
 
-**Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP zu § 25a: Erfasst sind ‚nur solche Verträge, deren Aufrechterhaltung für die Fortführung erforderlich ist‘; eine ordentliche Kündigung ist ausgeschlossen. Bei Verzug mit neuen Forderungen sind die ‚Auflösungsmöglichkeiten aus wichtigem Grund überdies nicht beschränkt‘. Die Sperre gilt nur, ‚solange das Unternehmen fortgeführt wird‘.
+**Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP zu § 25a: Erfasst sind ‚nur solche Verträge, deren Aufrechterhaltung für die Fortführung erforderlich ist‘; eine ordentliche Kündigung ist ausgeschlossen. Nicht erfasst sind Verträge, ‚für die spezielle Auflösungsbestimmungen gerade für den Insolvenzfall vorgesehen sind (wie etwa in § 1210 ABGB für die Gesellschaft bürgerlichen Rechts)‘. Bei Verzug mit neuen Forderungen sind die ‚Auflösungsmöglichkeiten aus wichtigem Grund überdies nicht beschränkt‘. Die Sperre gilt nur, ‚solange das Unternehmen fortgeführt wird‘.
 
 ## Befunde
 
@@ -59,6 +60,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 21 17/94, § 22 0/2, 
 ## Zeitlicher Bereich
 
 * Verfahren, deren Edikt ab 1. Juli 2010 bekannt gemacht wurde (§ 273); § 25b gilt in diesen Verfahren auch für ältere Verträge (RS0129169). Für frühere Verfahren gibt `aufloesungGesperrt` `none`.
+* Ebenfalls neu seit 1. Juli 2010: § 21 Abs 2 Satz 4 und 5 (Verzug mit einer Sachleistung, `Frist.sachleistung`) und § 25b Abs 2 (`klausel`). Diese Funktionen kennen das Datum des Verfahrens nicht und gelten nur für Verfahren ab diesem Tag. Die übrigen Regeln (§ 21 Abs 1, Abs 2 Satz 1 bis 3, Abs 3 und 4, §§ 22, 26, 26a, 25b Abs 1, früher § 25a) sind in der Fassung davor inhaltlich gleich.
 
 ## Nicht modelliert
 
@@ -69,7 +71,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 21 17/94, § 22 0/2, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 22, 25a, 25b, 26, 26a IO (Wahlrecht des Verwalters, Fixgeschäft, Auflösungssperre, Insolvenzklauseln, Aufträge, Gebrauchsüberlassung) | `io_wahlrecht_faelle`, `io_gerichtsfrist_grenze`, `io_fuenf_arbeitstage`, `io_wahlrecht_stand`, `io_teilleistung_beispiel`, `io_vorleistung_faelle`, `io_fixgeschaeft_faelle`, `io_aufloesungssperre`, `io_klauseln_faelle`, `io_auftrag_antrag_faelle`, `io_gebrauch_ein_jahr`
+-- Modultabelle: §§ 21, 22, 25a, 25b, 26, 26a IO (Wahlrecht des Verwalters, Fixgeschäft, Auflösungssperre, Insolvenzklauseln, Aufträge, Gebrauchsüberlassung) | `io_wahlrecht_faelle`, `io_gerichtsfrist_grenze`, `io_fuenf_arbeitstage`, `io_wahlrecht_stand`, `io_teilleistung_beispiel`, `io_schaden_nach_ruecktritt`, `io_vorleistung_faelle`, `io_fixgeschaeft_faelle`, `io_aufloesungssperre`, `io_klauseln_faelle`, `io_auftrag_antrag_faelle`, `io_gebrauch_ein_jahr`
 
 namespace AustrianLawLean.IO.Vertragserfuellung
 
@@ -80,7 +82,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.IO.WirkungEroeffnung (wirkungsbeginn nachEroeffnung)
 open AustrianLawLean.IO.Absonderung (erfasst sperrende)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
 
 /-! ## Wahlrecht (§ 21 Abs 1) -/
 
@@ -96,7 +98,7 @@ inductive Vertrag where
   | gestaltungsrecht
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1: Kann der Verwalter zwischen Erfüllung und Rücktritt wählen? Nur, wenn bei der Eröffnung keiner der beiden vollständig erfüllt hat. Die übrigen Vertragsarten nimmt die Rechtsprechung aus (RS0064423, RS0097121, RS0064545).
+/-- § 21 Abs 1: Kann der Verwalter zwischen Erfüllung und Rücktritt wählen? Nur, wenn bei der Eröffnung keiner der beiden vollständig erfüllt hat. Die übrigen Vertragsarten nimmt die Rechtsprechung aus (17 Ob 18/25h, RS0097121, RS0064545).
     * @key p21/abs1 -/
 def wahlrecht (v : Vertrag) (schuldnerFertig andererFertig : Wertung) : Ausgang :=
   if v = .austausch then folgeWenn (schuldnerFertig.nicht.und andererFertig.nicht) else .ausgeschlossen
@@ -198,8 +200,7 @@ theorem io_wahlrecht_stand :
 
 /-! ## Forderungen des anderen Teils (§ 21 Abs 2 Satz 3, Abs 3 und 4) -/
 
-/-- § 21 Abs 4 mit Abs 2: Wie sich das vereinbarte Entgelt des anderen Teils verteilt, in Cent: links Insolvenzforderung, rechts Masseforderung. `vorher`: Entgelt für Leistungen, die er vor der Eröffnung erbracht hat, `nachher`: für die späteren. Der Schadenersatz nach einem Rücktritt kommt als Insolvenzforderung dazu und ist hier nicht enthalten. `none`: keine Antwort, weil der Vertrag schwebt, die Teilbarkeit offen ist oder nach einem Rücktritt eine unteilbare Leistung stecken geblieben ist.
-    * @key p21/abs2/satz3
+/-- § 21 Abs 4 mit Abs 2: Wie sich das vereinbarte Entgelt des anderen Teils verteilt, in Cent: links Insolvenzforderung, rechts Masseforderung. `vorher`: Entgelt für Leistungen, die er vor der Eröffnung erbracht hat, `nachher`: für die späteren. Der Schadenersatz nach einem Rücktritt kommt dazu (`schadenersatzNachRuecktritt`). `none`: keine Antwort, weil der Vertrag schwebt, die Teilbarkeit offen ist oder nach einem Rücktritt eine unteilbare Leistung stecken geblieben ist.
     * @key p21/abs4 -/
 def aufteilung (s : Stand) (teilbar : Wertung) (vorher nachher : Nat) : Option (Nat × Nat) :=
   match s, teilbar with
@@ -211,6 +212,18 @@ def aufteilung (s : Stand) (teilbar : Wertung) (vorher nachher : Nat) : Option (
 /-- Zehn Lieferungen zu je 1000 Euro, vier davon vor der Eröffnung und noch nicht bezahlt: Tritt der Verwalter ein, sind 4000 Euro Insolvenzforderung und 6000 Euro voll zu bezahlen. -/
 theorem io_teilleistung_beispiel :
     aufteilung .eingetreten .ja 400000 600000 = some (400000, 600000) ∧ aufteilung .eingetreten .nein 400000 600000 = some (0, 1000000) ∧ aufteilung .zurueckgetreten .ja 400000 600000 = some (400000, 0) ∧ aufteilung .zurueckgetreten .nein 400000 600000 = none ∧ aufteilung .schwebt .ja 400000 600000 = none ∧ aufteilung .eingetreten .offen 400000 600000 = none := by
+  decide
+
+/-- § 21 Abs 2 Satz 3: Kann der andere Teil Ersatz seines Schadens als Insolvenzgläubiger verlangen? Nur nach einem Rücktritt, auch einem angenommenen. Die Höhe rechnet das Modell nicht.
+    * @key p21/abs2/satz3 -/
+def schadenersatzNachRuecktritt : Stand → Ausgang
+  | .zurueckgetreten => .besteht
+  | .offen => .offen
+  | .eingetreten | .schwebt => .nichtGeregelt
+
+/-- In jedem Stand des Vertrags. -/
+theorem io_schaden_nach_ruecktritt :
+    schadenersatzNachRuecktritt .zurueckgetreten = .besteht ∧ schadenersatzNachRuecktritt .offen = .offen ∧ schadenersatzNachRuecktritt .eingetreten = .nichtGeregelt ∧ schadenersatzNachRuecktritt .schwebt = .nichtGeregelt := by
   decide
 
 /-- § 21 Abs 3: Darf der andere Teil seine Vorleistung verweigern? `lageMussteBekanntSein`: Bei Vertragsabschluss waren ihm die schlechten Vermögensverhältnisse bekannt oder mussten es sein. `gesichert`: Die Gegenleistung ist bewirkt oder sichergestellt.
@@ -279,6 +292,8 @@ inductive Ausnahme where
   | arbeitsvertrag
   /-- Mehrseitiger Vertrag wie ein Gesellschaftsvertrag (RS0133366). -/
   | mehrseitig
+  /-- Vertrag, für den ein Gesetz die Auflösung gerade für den Insolvenzfall regelt, etwa § 1210 ABGB (Materialien). -/
+  | gesetzlicheAufloesung
   deriving DecidableEq, Repr
 
 /-- § 25a Abs 2: Entfällt die Beschränkung?
@@ -301,16 +316,16 @@ theorem io_aufloesungssperre :
     let s := aufloesungGesperrt ⟨2026, 11, 12⟩
     s ⟨2026, 12, 1⟩ .ja .keinWichtiger .keine = some .ja ∧ s ⟨2026, 12, 1⟩ .ja .verschlechterung .keine = some .ja ∧ s ⟨2026, 12, 1⟩ .ja .verzugVorEroeffnung .keine = some .ja ∧ s ⟨2026, 12, 1⟩ .ja (.anderer .ja) .keine = some .nein ∧ s ⟨2026, 12, 1⟩ .ja (.anderer .offen) .keine = some .offen ∧
     s ⟨2026, 12, 1⟩ .nein .keinWichtiger .keine = some .nein ∧ s ⟨2026, 12, 1⟩ .offen .keinWichtiger .keine = some .offen ∧
-    s ⟨2026, 12, 1⟩ .ja .keinWichtiger (.schwereNachteile .ja) = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger (.schwereNachteile .nein) = some .ja ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .kreditauszahlung = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .arbeitsvertrag = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .mehrseitig = some .nein ∧
+    s ⟨2026, 12, 1⟩ .ja .keinWichtiger (.schwereNachteile .ja) = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger (.schwereNachteile .nein) = some .ja ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .kreditauszahlung = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .arbeitsvertrag = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .mehrseitig = some .nein ∧ s ⟨2026, 12, 1⟩ .ja .keinWichtiger .gesetzlicheAufloesung = some .nein ∧
     s ⟨2026, 11, 12⟩ .ja .keinWichtiger .keine = none ∧ s ⟨2027, 5, 12⟩ .ja .keinWichtiger .keine = some .ja ∧ s ⟨2027, 5, 13⟩ .ja .keinWichtiger .keine = some .offen ∧ s ⟨2027, 5, 14⟩ .ja .keinWichtiger .keine = some .nein ∧
     aufloesungGesperrt ⟨2010, 6, 30⟩ ⟨2010, 7, 5⟩ .ja .keinWichtiger .keine = none := by
   decide +kernel
 
 /-! ## Unwirksame Vereinbarungen (§ 25b) -/
 
-/-- § 25b Abs 1: Kann sich ein Vertragsteil auf eine im Voraus getroffene Vereinbarung berufen? `erschwert`: Sie schließt ein Recht aus den §§ 21 bis 25a aus oder erschwert es rechtlich oder wirtschaftlich (RS0135469), etwa eine Vertragsstrafe für den Rücktritt.
+/-- § 25b Abs 1: Kann sich ein Vertragsteil auf eine im Voraus getroffene Vereinbarung berufen? `erschwert`: Sie schließt ein Recht aus den §§ 21 bis 25a aus oder erschwert es rechtlich oder wirtschaftlich (RS0135469), etwa eine Vertragsstrafe für den Rücktritt. `mehrseitig`: ein mehrseitiger Vertrag wie ein Gesellschaftsvertrag, für den § 25b nicht gilt (RS0133366).
     * @key p25b/abs1 -/
-def berufungAuf (erschwert : Wertung) : Ausgang := match erschwert with | .ja => .ausgeschlossen | .nein => .nichtGeregelt | .offen => .offen
+def berufungAuf (mehrseitig erschwert : Wertung) : Ausgang := match mehrseitig.nicht.und erschwert with | .ja => .ausgeschlossen | .nein => .nichtGeregelt | .offen => .offen
 
 /-- Klauseln, nach denen der Vertrag endet oder ein Teil zurücktreten kann. -/
 inductive Klausel where
@@ -324,18 +339,18 @@ inductive Klausel where
   | andererGrund
   deriving DecidableEq, Repr
 
-/-- § 25b Abs 2: Ist die Klausel zulässig?
+/-- § 25b Abs 2: Ist die Klausel zulässig? Für mehrseitige Verträge sagt § 25b nichts (`mehrseitig`, RS0133366).
     * @key p25b/abs2 -/
-def klausel : Klausel → Ausgang
-  | .beiEroeffnung => .ausgeschlossen
-  | .beiEroeffnungNach20Abs4 => .besteht
-  | .sanierungsverzicht => .besteht
+def klausel (mehrseitig : Wertung) : Klausel → Ausgang
+  | .beiEroeffnung => ausschlussWenn mehrseitig.nicht
+  | .beiEroeffnungNach20Abs4 | .sanierungsverzicht => folgeWenn mehrseitig.nicht
   | .andererGrund => .nichtGeregelt
 
-/-- Alle Fälle des § 25b. -/
+/-- Alle Fälle des § 25b, auch für einen Gesellschaftsvertrag. -/
 theorem io_klauseln_faelle :
-    berufungAuf .ja = .ausgeschlossen ∧ berufungAuf .nein = .nichtGeregelt ∧ berufungAuf .offen = .offen ∧
-    klausel .beiEroeffnung = .ausgeschlossen ∧ klausel .beiEroeffnungNach20Abs4 = .besteht ∧ klausel .sanierungsverzicht = .besteht ∧ klausel .andererGrund = .nichtGeregelt := by
+    berufungAuf .nein .ja = .ausgeschlossen ∧ berufungAuf .nein .nein = .nichtGeregelt ∧ berufungAuf .nein .offen = .offen ∧ berufungAuf .ja .ja = .nichtGeregelt ∧ berufungAuf .offen .ja = .offen ∧
+    klausel .nein .beiEroeffnung = .ausgeschlossen ∧ klausel .nein .beiEroeffnungNach20Abs4 = .besteht ∧ klausel .nein .sanierungsverzicht = .besteht ∧ klausel .nein .andererGrund = .nichtGeregelt ∧
+    klausel .ja .beiEroeffnung = .nichtGeregelt ∧ klausel .offen .beiEroeffnung = .offen ∧ klausel .ja .sanierungsverzicht = .nichtGeregelt := by
   decide
 
 /-! ## Aufträge und Anträge (§ 26) -/
@@ -381,15 +396,19 @@ def rueckforderungGesperrt (bekanntmachung tag : Datum) (gesellschafterNachEKEG 
     some (((Ende.aus (bekanntmachung.plusJahre 1).toTag ((wirkungsbeginn bekanntmachung).plusJahre 1).toTag).rechtzeitig tag.toTag).und (gesellschafterNachEKEG.und gefaehrdet))
   else none
 
-/-- § 26a Satz 2: Muss das Exekutionsgericht die Räumung oder Herausgabe aufschieben? Sinngemäß § 11 Abs 3 (`IO.Absonderung.aufschiebung`).
+/-- § 26a Satz 2: Muss das Exekutionsgericht die Räumung oder Herausgabe aufschieben? Sinngemäß § 11 Abs 3 Satz 1 (`IO.Absonderung.aufschiebung`).
     * @key p26a/t1/satz2 -/
 def aufschiebungGebrauch (antragVerwalter ersuchenGericht : Bool) (gesperrt : Wertung) : Ausgang := Absonderung.aufschiebung antragVerwalter ersuchenGericht false gesperrt
+
+/-- § 26a Satz 2: Ist das aufgeschobene Verfahren wieder aufzunehmen? Sinngemäß § 11 Abs 3 Satz 3: nach Ablauf der Aufschiebung und nur auf Antrag des Gesellschafters (`IO.Absonderung.wiederaufnahme`).
+    * @key p26a/t1/satz2 -/
+def wiederaufnahmeGebrauch (aufschiebungAbgelaufen antragGesellschafter : Bool) : Ausgang := Absonderung.wiederaufnahme aufschiebungAbgelaufen antragGesellschafter
 
 /-- Die Halle gehört dem Gesellschafter, Bekanntmachung am 12. November 2026: gesperrt bis 12. oder 13. November 2027. -/
 theorem io_gebrauch_ein_jahr :
     let r := rueckforderungGesperrt ⟨2026, 11, 12⟩
     r ⟨2026, 11, 12⟩ .ja .ja = none ∧ r ⟨2026, 11, 13⟩ .ja .ja = some .ja ∧ r ⟨2027, 11, 12⟩ .ja .ja = some .ja ∧ r ⟨2027, 11, 13⟩ .ja .ja = some .offen ∧ r ⟨2027, 11, 14⟩ .ja .ja = some .nein ∧ r ⟨2027, 1, 4⟩ .nein .ja = some .nein ∧ r ⟨2027, 1, 4⟩ .ja .nein = some .nein ∧ r ⟨2027, 1, 4⟩ .ja .offen = some .offen ∧
-    aufschiebungGebrauch true false .ja = .besteht ∧ aufschiebungGebrauch false true .ja = .besteht ∧ aufschiebungGebrauch false false .ja ≠ .besteht ∧ aufschiebungGebrauch true false .nein ≠ .besteht := by
+    aufschiebungGebrauch true false .ja = .besteht ∧ aufschiebungGebrauch false true .ja = .besteht ∧ aufschiebungGebrauch false false .ja ≠ .besteht ∧ aufschiebungGebrauch true false .nein ≠ .besteht ∧ wiederaufnahmeGebrauch true true = .besteht ∧ wiederaufnahmeGebrauch true false = .ausgeschlossen ∧ wiederaufnahmeGebrauch false true = .ausgeschlossen := by
   decide +kernel
 
 end AustrianLawLean.IO.Vertragserfuellung
