@@ -1,4 +1,5 @@
 import AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen
+import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
 
 /-!
 # Fragen: Konzernabschluss (Minderheitsschwellen, Größenschwellen, Stufe der Befreiung)
@@ -37,5 +38,15 @@ open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.Konzernabsc
 theorem frage_ausreisserjahr :
     wirksamBefreit true true false = true ∧ wirksamBefreit (wirksamBefreit true true false) false true = true := by
   decide
+
+/-! ## Müssen wir einen Nachhaltigkeitsbericht erstellen? -/
+
+open UGB.UebergangNachhaltigkeitsbericht in
+/-- **Frage:** Unser österreichisches Unternehmen hat 600 Millionen Euro Umsatz und 800 Arbeitnehmer. Muss unser Unternehmen für das Geschäftsjahr 2025 (Abschlussstichtag 31. Dezember 2026) einen Nachhaltigkeitsbericht nach neuem Recht erstellen?
+    **Antwort:** Nach neuem Recht müssen Sie das nicht, weil Sie nicht mehr als 1000 Arbeitnehmer haben. Sie können es freiwillig tun. Erst wenn Umsatz über 450 Millionen Euro und mehr als 1000 Arbeitnehmer zusammenkommen, greift die neue Pflicht. Ob Sie nach dem bisherigen Recht berichten müssen, ist gesondert zu prüfen. -/
+theorem frage_nachhaltigkeitsbericht :
+    regime ⟨⟨2025, 1, 1⟩, ⟨2026, 12, 31⟩, ⟨600000000, 800⟩, false⟩ = .bisher ∧
+    regime ⟨⟨2025, 1, 1⟩, ⟨2026, 12, 31⟩, ⟨600000000, 1001⟩, false⟩ = .neu := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Konzernabschluss

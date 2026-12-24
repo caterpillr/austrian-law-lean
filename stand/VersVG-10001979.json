@@ -224,6 +224,32 @@
       "dateien": [
         "AustrianLawLean/UGB/SeeversicherungAnzeige.lean"
       ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12026489",
+      "hash": "sha256:e9be197b2ff4a6ece11e522a11168a6acd3ffa4817413513b21aae3ce7eb8725",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12037688",
+      "hash": "sha256:f7f4c03440a3045b04743ebed78756c1c1a22b1d13c3c3f0588b972a27c53562",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+      ]
     }
   ],
   "judikatur": [
