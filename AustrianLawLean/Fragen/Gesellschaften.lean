@@ -2,11 +2,20 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Anfechtung195
+import AustrianLawLean.AktG.Ersatzansprueche134
+import AustrianLawLean.AktG.Kapitalerhoehung149
+import AustrianLawLean.AktG.Kapitalherabsetzung175
+import AustrianLawLean.AktG.Sonderpruefung130
+import AustrianLawLean.AktG.VereinfachteHerabsetzung182
 import AustrianLawLean.AktG.Einzahlung57
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.AufsichtsratAufgaben
 import AustrianLawLean.AktG.AufsichtsratWahl
 import AustrianLawLean.AktG.VorstandPflichten
+import AustrianLawLean.AktG.TeilnahmeVertretung
+import AustrianLawLean.AktG.Aktionaersantraege
+import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AktG.Verteilung212
@@ -119,6 +128,46 @@ theorem frage_vorstand_konkurrenz :
     verstoss79 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .unternehmenBetreiben .nein .ja = some .ausgeschlossen ∧
     anspruch79 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .besteht .unternehmenBetreiben .schadenersatz = some .besteht ∧
     anspruch79 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .besteht .geschaefteEigeneRechnung .eintritt = some .besteht := by
+  decide
+
+open AktG.TeilnahmeVertretung in
+/-- **Frage:** Sie haben Ihre Aktien eine Woche vor der Hauptversammlung verkauft. Dürfen Sie noch teilnehmen und abstimmen?
+    **Antwort:** Bei einer börsennotierten Gesellschaft ja, wenn Sie die Aktien am Ende des zehnten Tages vor der Versammlung noch hatten (§ 111 Abs 1 AktG).
+    Sie müssen das bei Inhaberaktien rechtzeitig mit einer Depotbestätigung nachweisen (Abs 2). Wer die Aktien erst danach gekauft hat, darf nicht. Ohne
+    Börsennotierung zählt dagegen das Aktienbuch zu Beginn der Versammlung, wenn die Satzung nichts anderes bestimmt (§ 112). -/
+theorem frage_aktienverkauf_vor_hauptversammlung :
+    berechtigt111 fassung111 100 false false 1 (some 93) = some true ∧ berechtigt111 fassung111 100 false false 93 none = some false ∧
+    stand112 fassung112 100 false = some (.beginnDesTages 100) := by
+  decide
+
+open AktG.AblaufStimmrecht in
+/-- **Frage:** Der Vorstand beantwortet Ihre Frage in der Hauptversammlung nicht. Darf er das?
+    **Antwort:** Ja, aber nur aus gesetzlich genannten Gründen (§ 118 AktG). Er muss antworten, soweit Sie die Auskunft zur Beurteilung eines Tagesordnungspunkts
+    brauchen, auch zu verbundenen Unternehmen. Schweigen darf er, wenn die Antwort dem Unternehmen erheblich schaden könnte, strafbar wäre oder sieben Tage lang
+    als Frage und Antwort im Netz stand. Den Grund muss er nennen. -/
+theorem frage_auskunft_hauptversammlung :
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .beziehungZuVerbundenemUnternehmen false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .ja .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .nein .nein .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .ja none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein (some 93) true 100 = some .ausgeschlossen ∧
+    grundHinweis118 fassung118 true = some .besteht := by
+  decide
+
+open AktG.Aktionaersantraege in
+open Grundlagen.Fristende (argKalender) in
+open Grundlagen (Datum) in
+/-- **Frage:** Sie wollen einen Punkt auf die Tagesordnung der Hauptversammlung bringen. Wie viele Aktien brauchen Sie, und bis wann?
+    **Antwort:** Allein oder zusammen mit anderen mindestens fünf Prozent des Grundkapitals, die Sie seit mindestens drei Monaten halten; die Satzung kann weniger
+    genügen lassen (§ 109 AktG). Ihr schriftliches Verlangen mit Vorschlag und Begründung muss bei einer ordentlichen Versammlung spätestens am 21. Tag davor
+    zugehen, sonst spätestens am 19. Tag. -/
+theorem frage_tagesordnungsantrag :
+    antragsrecht109 50000 1000000 3 none = true ∧ antragsrecht109 49999 1000000 3 none = false ∧ antragsrecht109 50000 1000000 2 none = false ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 3⟩) (Datum.toTag ⟨2027, 6, 24⟩) true = some .ja ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 4⟩) (Datum.toTag ⟨2027, 6, 24⟩) true = some .nein ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 5⟩) (Datum.toTag ⟨2027, 6, 24⟩) false = some .ja ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 6⟩) (Datum.toTag ⟨2027, 6, 24⟩) false = some .nein := by
   decide
 
 open AktG.Nachgruendung45 in
@@ -256,6 +305,93 @@ theorem frage_ag_fortsetzung :
     fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 74 100 none .ja = some .ausgeschlossen ∧
     wirkung215 ⟨2026, 12, 25⟩ none = some .ausgeschlossen := by
   decide
+
+open AktG.Anfechtung195 in
+/-- **Frage:** Sie waren nicht bei der Hauptversammlung Ihrer AG. Können Sie einen Beschluss allein deshalb anfechten, weil er Ihnen
+    nicht passt?
+    **Antwort:** Nein, der Beschluss muss gegen Gesetz oder Satzung verstoßen. Außerdem dürfen Sie ohne Teilnahme nur in wenigen
+    Fällen klagen, etwa wenn Sie zu Unrecht nicht zugelassen wurden oder die Versammlung fehlerhaft einberufen war. Die Klage gegen
+    die Gesellschaft muss binnen eines Monats ab dem Beschluss bei Gericht einlangen (§§ 196, 197 AktG). -/
+theorem frage_nicht_teilgenommen_anfechten_ag196 :
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.inhalt .nein) = some .nein ∧
+    befugt196 ⟨2026, 1, 2⟩ (.aktionaer false false false true false false false) false = some .nein ∧
+    befugt196 ⟨2026, 1, 2⟩ (.aktionaer false false false true true false false) false = some .ja ∧
+    klageRechtzeitig197 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 3⟩ = some .ja ∧
+    klageRechtzeitig197 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 8⟩ = some .nein := by
+  decide
+
+open AktG.Kapitalherabsetzung175 in
+/-- **Frage:** Eine österreichische AG setzt ihr Grundkapital herab, und sie schuldet Ihnen Geld, das noch nicht fällig ist. Bekommen
+    Sie Sicherheit?
+    **Antwort:** Ja, meistens: Bei der ordentlichen Herabsetzung, wenn Ihre Forderung vor deren Eintragung entstanden ist und Sie sich
+    binnen sechs Monaten danach melden. Sie müssen nicht zeigen, dass Ihr Geld gefährdet ist. Zahlungen an die Aktionäre darf es erst
+    danach und nach Ihrer Sicherstellung geben. Bei der vereinfachten Herabsetzung, die Verluste ausgleicht, gibt es keine
+    Sicherheit (§§ 178, 182 AktG). -/
+theorem frage_sicherheit_bei_kapitalherabsetzung_ag178 :
+    (sicherheit178 Grundlagen.Fristende.kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 500000 0 false).map (·.anspruch)
+      = some .ja ∧
+    zahlungWirksam178 ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .nein ∧
+    AktG.VereinfachteHerabsetzung182.giltSinngemaess182 ⟨2026, 1, 2⟩ .p178 = some false := by
+  decide
+
+open AktG.Kapitalerhoehung149 in
+/-- **Frage:** Ihre AG gibt neue Aktien aus. Dürfen Sie welche kaufen, bevor andere zum Zug kommen?
+    **Antwort:** Meistens ja: Sie dürfen neue Aktien im selben Anteil kaufen, den Sie jetzt halten. Dafür haben Sie mindestens zwei Wochen Zeit. Die
+    Hauptversammlung (das Treffen der Aktionäre) kann dieses Recht ausschließen. Dafür braucht sie mehr Ja- als Nein-Stimmen und drei Viertel des
+    dabei vertretenen Kapitals, außerdem eine Ankündigung und einen Bericht des Vorstands (§ 153 AktG). -/
+theorem frage_bezugsrecht_ag153 :
+    bezugsAnteil153 ⟨2026, 12, 24⟩ 100 1000000 250000 = some (25, 0) ∧
+    bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 17⟩ = some true ∧ bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 16⟩ = some false ∧
+    erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich 10 20 80 100 = some (some .nein) ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, false, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, false, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 75 100 .ja = some .nichtGeregelt := by
+  decide +kernel
+
+open AktG.Sonderpruefung130 in
+/-- **Frage:** Sie vermuten, dass der Vorstand der AG geschadet hat. Können Sie als Kleinaktionär eine Prüfung verlangen?
+    **Antwort:** Mit wenigen Aktien allein nicht: Lehnt die Hauptversammlung (das Treffen der Aktionäre) die Prüfung ab, braucht es beim Gericht
+    Aktionäre mit zusammen zehn Prozent des Kapitals. Diese müssen ihre Aktien seit mindestens drei Monaten vor der Versammlung bis zur Entscheidung
+    halten und Gründe für einen Verdacht auf Unredlichkeit oder grobe Verstöße haben. Geht es um die Geschäftsführung, darf der Vorgang höchstens
+    zwei Jahre alt sein (§ 130 AktG). -/
+theorem frage_sonderpruefung_ag130 :
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja =
+      some .besteht ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 99 1000 ⟨2027, 3, 1⟩ .ja .ja =
+      some .ausgeschlossen ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 2⟩ .ja .ja =
+      some .ausgeschlossen ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .nein =
+      some .ausgeschlossen ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2025, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja =
+      some .ausgeschlossen := by
+  decide +kernel
+
+open AktG.Ersatzansprueche134 in
+/-- **Frage:** Die Hauptversammlung will den Vorstand nicht klagen. Können Aktionäre das erzwingen?
+    **Antwort:** Ja, aber nur Aktionäre mit zusammen zehn Prozent des Kapitals, in manchen Fällen mit fünf. Sie verlangen es in der
+    Hauptversammlung (dem Treffen der Aktionäre) und müssen ihre Aktien seit drei Monaten davor bis zum Ende des Streits halten. Der Anspruch darf
+    nicht offensichtlich unbegründet sein, und geklagt werden muss binnen sechs Monaten. Sie tragen die Kosten, die die Gesellschaft sonst selbst
+    hätte, und müssen vielleicht Geld als Sicherheit hinterlegen. Klagen Sie grundlos und handeln dabei mit Absicht oder grob fahrlässig, müssen
+    Sie den Schaden ersetzen (§§ 134, 135 AktG). -/
+theorem frage_klage_gegen_vorstand_ag134 :
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .besteht ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 50, 1000, true, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .besteht ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 50, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .nichtGeregelt ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 2⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .nichtGeregelt ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 100, 1000, false, .ja, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .nichtGeregelt ∧
+    geltendmachungRechtzeitig135 ⟨2027, 2, 1⟩ (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ = some .nein ∧
+    kostenpflichtDerMinderheit135 ⟨2027, 6, 1⟩ .ja = some .besteht ∧
+    sicherheitAnzuordnen135 ⟨2027, 6, 1⟩ .ja = some .besteht ∧
+    haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .ja = some .besteht ∧
+    haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
+  decide +kernel
 
 /-! ## Genossenschaft -/
 

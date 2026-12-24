@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10002181",
+  "indizes": [
+    "26/03 Patentrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40059500",
+      "hash": "sha256:30d3140fa731d16764b908e56b1b165001c6556cc40d542fb81f24b4e32a365b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR12028805",
+      "hash": "sha256:e837259c3c83399d2af8c374a1e5b883c62666fb52d98b7535abb3cbc13277de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40059502",
+      "hash": "sha256:c5d7f60b909024806bc7570bae23b728ef91420e033534374a48989cdabf1c80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    }
+  ]
+}
