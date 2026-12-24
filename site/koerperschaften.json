@@ -55,7 +55,17 @@
   ],
   "anmerkung": "",
   "mindestens": false,
-  "namen_web": {}
+  "namen_web": {
+   "Burgenland": "https://www.burgenland.at/",
+   "Kärnten": "https://www.ktn.gv.at/",
+   "Niederösterreich": "https://www.noe.gv.at/",
+   "Oberösterreich": "https://www.land-oberoesterreich.gv.at/",
+   "Salzburg": "https://www.salzburg.gv.at/",
+   "Steiermark": "https://www.steiermark.at/",
+   "Tirol": "https://www.tirol.gv.at/",
+   "Vorarlberg": "https://vorarlberg.at/",
+   "Wien": "https://www.wien.gv.at/"
+  }
  },
  {
   "typ": "Gemeinden",
@@ -150,7 +160,18 @@
   ],
   "anmerkung": "",
   "mindestens": false,
-  "namen_web": {}
+  "namen_web": {
+   "Wirtschaftskammer Österreich": "https://www.wko.at/",
+   "Wirtschaftskammer Burgenland": "https://www.wko.at/bgld",
+   "Wirtschaftskammer Kärnten": "https://www.wko.at/ktn",
+   "Wirtschaftskammer Niederösterreich": "https://www.wko.at/noe",
+   "Wirtschaftskammer Oberösterreich": "https://www.wko.at/ooe",
+   "Wirtschaftskammer Salzburg": "https://www.wko.at/sbg",
+   "Wirtschaftskammer Steiermark": "https://www.wko.at/stmk",
+   "Wirtschaftskammer Tirol": "https://www.wko.at/tirol",
+   "Wirtschaftskammer Vorarlberg": "https://www.wko.at/vlbg",
+   "Wirtschaftskammer Wien": "https://www.wko.at/wien"
+  }
  },
  {
   "typ": "Fachgruppen und Fachverbände der Wirtschaftskammern",
@@ -202,6 +223,7 @@
   "anmerkung": "",
   "mindestens": false,
   "namen_web": {
+   "Bundesarbeitskammer": "https://www.arbeiterkammer.at/",
    "Arbeiterkammer Burgenland": "https://bgld.arbeiterkammer.at/",
    "Arbeiterkammer Kärnten": "https://kaernten.arbeiterkammer.at/",
    "Arbeiterkammer Niederösterreich": "https://noe.arbeiterkammer.at/",
@@ -418,6 +440,7 @@
   "anmerkung": "",
   "mindestens": false,
   "namen_web": {
+   "Österreichische Ärztekammer": "https://www.aerztekammer.at/",
    "Ärztekammer für Burgenland": "https://www.aekbgld.at/",
    "Ärztekammer für Kärnten": "https://www.aekktn.at/",
    "Ärztekammer für Niederösterreich": "https://www.arztnoe.at/",
@@ -425,6 +448,7 @@
    "Ärztekammer für Salzburg": "https://www.aeksbg.at/",
    "Ärztekammer für Steiermark": "https://www.aekstmk.or.at/",
    "Ärztekammer für Tirol": "https://www.aektirol.at/",
+   "Ärztekammer für Vorarlberg": "https://www.arztinvorarlberg.at/",
    "Ärztekammer für Wien": "https://www.aekwien.at/"
   }
  },
@@ -679,7 +703,13 @@
   ],
   "anmerkung": "",
   "mindestens": false,
-  "namen_web": {}
+  "namen_web": {
+   "Wien, Niederösterreich und Burgenland": "https://ost.zt.at/",
+   "Steiermark und Kärnten": "https://sued.zt.at/",
+   "Oberösterreich und Salzburg": "https://nord.zt.at/",
+   "Tirol und Vorarlberg": "https://west.zt.at/",
+   "Bundeskammer": "https://bund.zt.at/"
+  }
  },
  {
   "typ": "Kammer der Steuerberater und Wirtschaftsprüfer (Kammer der Wirtschaftstreuhänder)",
@@ -843,7 +873,7 @@
   "dok": "NOR40205160",
   "land": "Bund",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://www.buak.at/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -1064,7 +1094,17 @@
   ],
   "anmerkung": "Das Bundeskanzleramt gibt allen den Status einer Körperschaft öffentlichen Rechts. Als Fundstellen stehen hier zwei Gesetze, die ihn für ihre Religionsgesellschaft wörtlich nennen.",
   "mindestens": false,
-  "namen_web": {}
+  "namen_web": {
+   "Katholische Kirche": "https://www.katholisch.at/",
+   "Evangelische Kirche A. u. H.B.": "https://evang.at/",
+   "Islamische Glaubensgemeinschaft in Österreich": "https://www.derislam.at/",
+   "Altkatholische Kirche Österreichs": "https://altkatholiken.at/",
+   "Evangelisch-methodistische Kirche in Österreich": "https://www.emk.at/",
+   "Neuapostolische Kirche in Österreich": "https://www.nak.at/",
+   "Österreichische Buddhistische Religionsgesellschaft": "https://www.buddhismus-austria.at/",
+   "Jehovas Zeugen in Österreich": "https://www.jw.org/de/",
+   "Freikirchen in Österreich": "https://www.freikirchen.at/"
+  }
  },
  {
   "typ": "Wassergenossenschaften",
@@ -1584,13 +1624,13 @@
   "anmerkung": "In der Steiermark nennt das Gesetz sie „Einrichtung öffentlichen Rechtes“. In Vorarlberg ist die Jägerschaft nach dem Gesetz ein Verein, im Burgenland wurde der Landesjagdverband aufgelöst.",
   "mindestens": false,
   "namen_web": {
-   "Steiermark": "https://www.jagd-stmk.at/",
-   "Wien": "https://jagd-wien.at/",
    "Kärnten": "https://www.kaerntner-jaegerschaft.at/",
+   "Niederösterreich": "https://www.noejagdverband.at/",
    "Oberösterreich": "https://www.ooeljv.at/",
    "Salzburg": "https://www.sbg-jaegerschaft.at/",
+   "Steiermark": "https://www.jagd-stmk.at/",
    "Tirol": "https://www.tjv.at/",
-   "Niederösterreich": "https://www.noejagdverband.at/"
+   "Wien": "https://jagd-wien.at/"
   }
  },
  {
@@ -2111,7 +2151,30 @@
   ],
   "anmerkung": "",
   "mindestens": false,
-  "namen_web": {}
+  "namen_web": {
+   "Universität Wien": "https://www.univie.ac.at/",
+   "Universität Graz": "https://www.uni-graz.at/",
+   "Universität Innsbruck": "https://www.uibk.ac.at/",
+   "Medizinische Universität Wien": "https://www.meduniwien.ac.at/",
+   "Medizinische Universität Graz": "https://www.medunigraz.at/",
+   "Medizinische Universität Innsbruck": "https://www.i-med.ac.at/",
+   "Universität Salzburg": "https://www.plus.ac.at/",
+   "Technische Universität Wien": "https://www.tuwien.at/",
+   "Technische Universität Graz": "https://www.tugraz.at/",
+   "Montanuniversität Leoben": "https://www.unileoben.ac.at/",
+   "Universität für Bodenkultur Wien": "https://boku.ac.at/",
+   "Veterinärmedizinische Universität Wien": "https://www.vetmeduni.ac.at/",
+   "Wirtschaftsuniversität Wien": "https://www.wu.ac.at/",
+   "Universität Linz": "https://www.jku.at/",
+   "Universität Klagenfurt": "https://www.aau.at/",
+   "Universität für angewandte Kunst Wien": "https://www.dieangewandte.at/",
+   "Universität für Musik und darstellende Kunst Wien": "https://www.mdw.ac.at/",
+   "Universität Mozarteum Salzburg": "https://www.moz.ac.at/",
+   "Universität für Musik und darstellende Kunst Graz": "https://www.kug.ac.at/",
+   "Universität für künstlerische und industrielle Gestaltung Linz": "https://www.kunstuni-linz.at/",
+   "Akademie der bildenden Künste Wien": "https://www.akbild.ac.at/",
+   "Universität für Weiterbildung Krems": "https://www.donau-uni.ac.at/"
+  }
  },
  {
   "typ": "Interdisciplinary Transformation University (IT:U)",
@@ -2387,7 +2450,7 @@
   "dok": "NOR40263313",
   "land": "Bund",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://www.tierschutzkonform.at/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -2490,6 +2553,7 @@
   "namen_web": {
    "Albertina": "https://www.albertina.at/",
    "KHM-Museumsverband (Kunsthistorisches Museum, Weltmuseum, Theatermuseum)": "https://www.khm.at/",
+   "Österreichische Galerie Belvedere": "https://www.belvedere.at/",
    "MAK – Museum für angewandte Kunst": "https://www.mak.at/",
    "mumok": "https://www.mumok.at/",
    "Naturhistorisches Museum": "https://www.nhm.at/",
@@ -2710,7 +2774,7 @@
   "dok": "LKT40010697",
   "land": "Kärnten",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://www.k-bv.at/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -2750,7 +2814,7 @@
   "dok": "LKT12004881",
   "land": "Kärnten",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://verwaltungsakademie.ktn.gv.at/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -3010,7 +3074,7 @@
   "dok": "NOR40240774",
   "land": "Bund",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://www.insolvenzentgelt.at/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -3030,7 +3094,7 @@
   "dok": "NOR40166386",
   "land": "Bund",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://www.swf-akue.at/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -3170,7 +3234,7 @@
   "dok": "NOR40059168",
   "land": "Bund",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://prikraf.info/",
   "namen": [],
   "anmerkung": "",
   "mindestens": false,
@@ -4712,7 +4776,7 @@
   "dok": "NOR40201613",
   "land": "Bund",
   "weitere": [],
-  "webseite": null,
+  "webseite": "https://www.oeaw.ac.at/",
   "namen": [],
   "anmerkung": "Besteht seit dem Patent von 1847. Das Gesetz nennt keine Rechtsform.",
   "mindestens": false,

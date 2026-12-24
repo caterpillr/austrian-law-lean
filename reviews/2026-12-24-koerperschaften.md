@@ -109,6 +109,9 @@ Landarbeiterkammertag anführt, wurde im RIS keine Grundlage gefunden.
 - Gemeinden 2 092: Statistik Austria, „Regionale Gliederungen“, erstellt am 29. 6. 2026, abgerufen am 24. 12. 2026.
 - Kirchen und Religionsgesellschaften 16: Bundeskanzleramt, Kultusamt, abgerufen am 24. 12. 2026.
 - Rechtsanwaltskammern 9: Österreichischer Rechtsanwaltskammertag, abgerufen am 24. 12. 2026.
+- Nachgetragen am 24. 12. 2026: Webadressen der Bundesländer, Wirtschaftskammern, Ziviltechnikerkammern, Universitäten, der meisten
+  Kirchen und einzelner Fonds und Anstalten (67). Jede wurde einmal abgerufen; ÖAW und Belvedere wiesen den automatischen Abruf mit 403 ab,
+  die Universität Klagenfurt zeigte nur eine Zugangsprüfung. Nicht eindeutig zuzuordnende Adressen fehlen weiterhin.
 - Webadressen (Einrichtungen und Mitglieder, letztere über die Seiten der Dachverbände) wurden am 24. 12. 2026 abgerufen
   und antworteten. Ohne Adresse, wo die Seite nicht erreichbar oder die Zugehörigkeit nicht klar war (etwa ÖAW,
   Belvedere, BUAK, die Wirtschaftskammern der Länder, die Ärztekammer für Vorarlberg).
