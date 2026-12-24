@@ -351,7 +351,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
-        "AustrianLawLean/IO/Sanierung.lean"
+        "AustrianLawLean/IO/Sanierung.lean",
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
       ]
     },
     {
@@ -365,6 +366,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Eigenverwaltung.lean",
         "AustrianLawLean/IO/Sanierung.lean"
       ]
     },
@@ -379,7 +381,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
-        "AustrianLawLean/IO/Sanierung.lean"
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
       ]
     },
     {
@@ -1136,6 +1138,7 @@
         "AustrianLawLean/IO/AuskunftSchuldner.lean",
         "AustrianLawLean/IO/AussonderungSondermasse.lean",
         "AustrianLawLean/IO/Bekanntmachung.lean",
+        "AustrianLawLean/IO/Eigenverwaltung.lean",
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Forderungsanmeldung.lean",
         "AustrianLawLean/IO/Glaeubigerversammlung.lean",
@@ -1148,11 +1151,16 @@
         "AustrianLawLean/IO/Rechnungslegung.lean",
         "AustrianLawLean/IO/SanierungsplanAntrag.lean",
         "AustrianLawLean/IO/SanierungsplanBestaetigung.lean",
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean",
         "AustrianLawLean/IO/SanierungsplanInhalt.lean",
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean",
         "AustrianLawLean/IO/SanierungsplanTagsatzung.lean",
         "AustrianLawLean/IO/SanierungsplanUeberwachung.lean",
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean",
         "AustrianLawLean/IO/SanierungsplanVerzug.lean",
         "AustrianLawLean/IO/SanierungsplanWirkung.lean",
+        "AustrianLawLean/IO/Sanierungsverfahren.lean",
+        "AustrianLawLean/IO/Sanierungsverwalter.lean",
         "AustrianLawLean/IO/Schlussverteilung.lean",
         "AustrianLawLean/IO/Unternehmensfortfuehrung.lean",
         "AustrianLawLean/IO/Verfahrensaufhebung.lean",
@@ -1177,6 +1185,7 @@
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Forderungsanmeldung.lean",
         "AustrianLawLean/IO/Insolvenzgericht.lean",
+        "AustrianLawLean/IO/Insolvenzkonzern.lean",
         "AustrianLawLean/IO/Sicherung.lean"
       ]
     },
@@ -1742,6 +1751,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean",
         "AustrianLawLean/IO/Sicherung.lean"
       ]
     },
@@ -1784,6 +1794,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean",
         "AustrianLawLean/IO/Sicherung.lean"
       ],
       "historisch": [
@@ -2062,6 +2073,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Entlohnung.lean",
+        "AustrianLawLean/IO/Sanierungsverwalter.lean",
         "AustrianLawLean/IO/Verwalterpflichten.lean"
       ]
     },
@@ -2776,6 +2788,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean",
         "AustrianLawLean/IO/Unternehmensfortfuehrung.lean"
       ]
     },
@@ -3138,6 +3151,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/SanierungsplanAntrag.lean",
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean",
         "AustrianLawLean/IO/SanierungsplanInhalt.lean",
         "AustrianLawLean/IO/SanierungsplanTagsatzung.lean"
       ]
@@ -3526,6 +3540,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean",
         "AustrianLawLean/IO/SanierungsplanUeberwachung.lean"
       ]
     },
@@ -3539,7 +3554,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/SanierungsplanUeberwachung.lean"
+        "AustrianLawLean/IO/SanierungsplanUeberwachung.lean",
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
       ]
     },
     {
@@ -3553,6 +3569,331 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/SanierungsplanUeberwachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157g",
+      "dokumentnummer": "NOR40117990",
+      "hash": "sha256:2ed153ade3a4ecfc4b0fb9fa504d1bb08a5434c14444976758653a3c094c4377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157h",
+      "dokumentnummer": "NOR40118036",
+      "hash": "sha256:396deb4cfb1a979300b4a3d6deb71b819760b08698de3271d4d39cc069b326aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157i",
+      "dokumentnummer": "NOR40118037",
+      "hash": "sha256:02c437c3e41309bfe809da2078073373c02260cf8796eb3ca6b20c2f8bbcc825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157j",
+      "dokumentnummer": "NOR40118038",
+      "hash": "sha256:5343841f099535ed3782ef32fa111c5691f7eb110057503a14e1d31101c1b64c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157k",
+      "dokumentnummer": "NOR40118039",
+      "hash": "sha256:afc052f8531ba1a067bb01bc6d5b9a048183d8f90e90f9697253b83ca5613579",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157l",
+      "dokumentnummer": "NOR40118040",
+      "hash": "sha256:ebff115ca136af95e7e7ad214e62689d08fa07f8cedc50d72db0025a3fd520e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "157m",
+      "dokumentnummer": "NOR40118041",
+      "hash": "sha256:a89619fb43566dae69ceee424f81c307c7a7d35ae6c6ec0cbd6ad352aeef69cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40117991",
+      "hash": "sha256:4606b0a057327e15cb8c0238c983b4ff43e9ed18cc3af85d3bc91b52d75a2874",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40117992",
+      "hash": "sha256:cf75d98d1f27741565f18f4c86f80f6e5971f7cdf8fce6d8a1027e8bbaf76c9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40117993",
+      "hash": "sha256:7280b464a1e0f9349057434742c13f5130422688c2284a3a7df3108378e8cfcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40117994",
+      "hash": "sha256:47c20073ff6a33ea74b8d7f66aeda39ca686d6914ea96c714aa17e947d384b1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40117995",
+      "hash": "sha256:50c3970c3acb0d9acee7b90c5d6f5f5d63071a68af9b4f9e9f950ceb58b0944a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40117996",
+      "hash": "sha256:fc0bdc9211eb55e4f1828f0c6786abf3a5fad18781766e75dccb546857a78e77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "164a",
+      "dokumentnummer": "NOR40117998",
+      "hash": "sha256:cc27d77388925413f0790041c9148fd35ffe33f73441156065eba3063ab57fd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40117999",
+      "hash": "sha256:e956db843774fc6dbf6c1d26f991b92e74701c78fc6dec2fa6c879d3bfcbd104",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40118000",
+      "hash": "sha256:f0f33922b60ac1dd629d8ac4f8253ff3e43c3daa6ef263956cfa2d29833260a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40118042",
+      "hash": "sha256:da5119d35c066997c5278fe58ad7985d7a152a71751f082a2e48a2e0fa91e058",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "180a",
+      "dokumentnummer": "NOR40118043",
+      "hash": "sha256:3358fd509623a0e752a2db177274ef56d41490a754828290fc45bedd5584c2cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40118007",
+      "hash": "sha256:a3416ea71c261018981eda5660712cc8f93a8d06c03b6bafc6f0da1e7ab50403",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40118008",
+      "hash": "sha256:378af6fd91db1667aa647223e9471dcc9760d2768971ba4f2b5f470d29f0b2e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40118009",
+      "hash": "sha256:22e90d4c40d4ccd40501386112b71413adad622fac9dc0e311b21d261afa9665",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40118012",
+      "hash": "sha256:e226abbe836817a48e8daeb41ca3ebfdfaca82fd05efeb42d67badf730e53121",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40118013",
+      "hash": "sha256:7011fe3a4e59855e5ed0c1924f818b8973b62eb389c8169d0830a4daec789824",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "180b",
+      "dokumentnummer": "NOR40193998",
+      "hash": "sha256:4a46ead5269a84a6715901916db06554ba76561b484ef3538a2cedc86ffa6215",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "180c",
+      "dokumentnummer": "NOR40193999",
+      "hash": "sha256:e331618f23f0a49e139d91a62f7089fc5da535bb8142025f82d5c1eca86805c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
       ]
     }
   ],
@@ -7401,6 +7742,822 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/SanierungsplanUeberwachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157g",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157h",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157i",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157i",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157j",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157j",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157j",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157k",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157k",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157k",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157l",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157l",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157l",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157m",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157m",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §157m",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanVermoegen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §158",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §158",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §158",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §159",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §159",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §159",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §160",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §160",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §160",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §161",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §161",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §161",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §162",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §162",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §162",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §163",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §163",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §163",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanNichtigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §164",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §164",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §164",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §164a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §164a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §164a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §165",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §165",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §165",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/SanierungsplanGesellschafter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §166",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §166",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §166",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §167",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §167",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §167",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §168",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §168",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §168",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §169",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §169",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §169",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §170",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §170",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §170",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §171",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §171",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §171",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §173",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §173",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §173",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §174",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §174",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §174",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §175",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §175",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §175",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §172",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §172",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §172",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §176",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §176",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §176",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §177",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §177",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §177",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §178",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §178",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §178",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §179",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §179",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §179",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sanierungsverwalter.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §180c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzkonzern.lean"
       ]
     }
   ]
