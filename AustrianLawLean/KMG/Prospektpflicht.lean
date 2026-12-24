@@ -210,7 +210,7 @@ def prospektpflichtWertpapier (a : Angebot) : Prospektpflicht :=
   else .prospektVO
 
 /-- **Tatfrage (Issues #780, #794, #795):** Liegt für das Angebot ein Befreiungstatbestand nach Art 1 Abs 4 der Verordnung (EU) 2017/1129 vor? `ja`, wenn es sich ausschließlich an qualifizierte Anleger richtet (lit. a, `nurQualifizierte`),
-    an weniger als 150 nicht qualifizierte Personen je Staat (lit. b, `z5`) oder eine Mindeststückelung (lit. c) oder einen Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat (`z2`). Sonst gilt `weitere`: die Antwort für die übrigen
+    an weniger als 150 nicht qualifizierte Personen je Staat (lit. b, `z5`) oder eine Mindeststückelung (lit. c) oder einen Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat (`z2`). Sonst gilt `weitere`: die Antwort für die Kombination nach Abs 6 und die übrigen
     Tatbestände des Abs 4, für die `Angebot` keine Felder hat (`KMG.ProspektVO.Weitere.tatfrage`). Voreinstellung `offen`: `nein` gibt es nur, wenn sie ausdrücklich verneint sind. -/
 def befreiungNachVOTatfrage (a : Angebot) (weitere : Grundlagen.Wertung.Wertung := .offen) : Grundlagen.Wertung.Wertung :=
   if a.nurQualifizierte = true || z5 a || z2 a then .ja
