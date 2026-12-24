@@ -155,14 +155,15 @@ structure Anzeige where
   /-- Tag, an dem die Anzeige vollständig vorliegt; `none`, solange etwas fehlt. -/
   vollstaendig : Option Datum
 
-/-- Das Ende der Sechswochenfrist ab dem Einlangen der vollständigen Anzeige. -/
-def fristEnde (einlangen : Datum) : Ende :=
-  let r := einlangen.plusTage 42
-  Ende.aus r.toTag (fristendeAvg33 r).toTag
+/-- Ab dem ersten Tag des Modells wird gerechnet. -/
+def zaehlbar (d : Datum) : Bool := !Datum.lt d modellBeginn
 
-/-- § 26 Abs 6 ab dem Einlangen der vollständigen Anzeige: Versagung innerhalb der Frist oder Genehmigungsfiktion. -/
+/-- § 26 Abs 6 ab dem Einlangen der vollständigen Anzeige: Versagung innerhalb der sechs Wochen (Ende als Spanne zwischen dem
+rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag) oder Genehmigungsfiktion. Vor dem 1. Jänner 2023: `offen`. -/
 def standAbVollstaendig (einlangen : Datum) (versagung : Option Datum) (heute : Datum) : Stand :=
-  let e := fristEnde einlangen
+  if !zaehlbar einlangen then .offen else
+  let r := einlangen.plusTage 42
+  let e := Ende.aus r.toTag (fristendeAvg33 r).toTag
   match versagung with
   | some v =>
     match e.rechtzeitig v.toTag with
@@ -211,8 +212,11 @@ inductive Grund where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 7: Ist das Fernbleiben gerechtfertigt? -/
-def fernbleibenGerechtfertigt : Grund → Wertung
+/-- § 26 Abs 7: Ist das Fernbleiben am `stichtag` gerechtfertigt? Vor dem 1. Jänner 2023 `offen`: Die frühere Fassung nannte nur
+drei Wochen Urlaub. -/
+def fernbleibenGerechtfertigt (stichtag : Datum) (g : Grund) : Wertung :=
+  if !zaehlbar stichtag then .offen else
+  match g with
   | .erkrankung => .ja
   | .urlaub t => if t ≤ 35 then .ja else .offen
   | .aussergewoehnlich => .ja
@@ -301,8 +305,9 @@ example : pflichtAmTag true false false = true := by decide
 
 /-- § 26 Abs 7: bis 35 Urlaubstage gerechtfertigt, darüber nach dem Wortlaut offen („insbesondere“), ebenso andere Gründe. -/
 theorem fernbleiben_grenzen :
-    fernbleibenGerechtfertigt (.urlaub 35) = .ja ∧ fernbleibenGerechtfertigt (.urlaub 36) = .offen ∧
-    fernbleibenGerechtfertigt .erkrankung = .ja ∧ fernbleibenGerechtfertigt .sonstiger = .offen := by
+    fernbleibenGerechtfertigt modellBeginn (.urlaub 35) = .ja ∧ fernbleibenGerechtfertigt modellBeginn (.urlaub 36) = .offen ∧
+    fernbleibenGerechtfertigt modellBeginn .erkrankung = .ja ∧ fernbleibenGerechtfertigt modellBeginn .sonstiger = .offen ∧
+    fernbleibenGerechtfertigt ⟨2022, 12, 31⟩ (.urlaub 35) = .offen := by
   decide
 
 /-! ## §§ 28, 48: Strafe -/
@@ -317,9 +322,10 @@ inductive Strafe where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 48 Abs 1 lit r und Abs 2 lit b: Höchststrafe für Eltern, die nicht für die Erfüllung der Besuchspflicht sorgen. -/
-def hoechststrafe (besuchspflichtig pflichtErfuellt : Bool) (fernbleiben : Wertung) : Strafe :=
-  if !besuchspflichtig || pflichtErfuellt then .keine
+/-- § 48 Abs 1 lit r und Abs 2 lit b: Höchststrafe für Eltern, die nicht für die Erfüllung der Besuchspflicht sorgen; Tattag vor dem 1. Jänner 2023: `offen`. -/
+def hoechststrafe (tattag : Datum) (besuchspflichtig pflichtErfuellt : Bool) (fernbleiben : Wertung) : Strafe :=
+  if !zaehlbar tattag then .offen
+  else if !besuchspflichtig || pflichtErfuellt then .keine
   else match fernbleiben with
   | .ja => .keine
   | .nein => .bis 44000
@@ -327,9 +333,9 @@ def hoechststrafe (besuchspflichtig pflichtErfuellt : Bool) (fernbleiben : Wertu
 
 /-- § 48 Abs 2 lit b: 440 Euro, nur wenn die Pflicht besteht, nicht erfüllt ist und kein Rechtfertigungsgrund vorliegt. -/
 theorem strafe_faelle :
-    hoechststrafe true false .nein = .bis 44000 ∧ hoechststrafe true true .nein = .keine ∧
-    hoechststrafe false false .nein = .keine ∧ hoechststrafe true false .ja = .keine ∧
-    hoechststrafe true false .offen = .offen := by
+    hoechststrafe modellBeginn true false .nein = .bis 44000 ∧ hoechststrafe modellBeginn true true .nein = .keine ∧
+    hoechststrafe modellBeginn false false .nein = .keine ∧ hoechststrafe modellBeginn true false .ja = .keine ∧
+    hoechststrafe modellBeginn true false .offen = .offen ∧ hoechststrafe ⟨2022, 12, 31⟩ true false .nein = .offen := by
   decide
 
 end AustrianLawLean.TKBG.Besuchsausnahmen
