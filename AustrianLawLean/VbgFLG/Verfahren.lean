@@ -128,15 +128,16 @@ def antragsfristEnde (zustellung : Datum) : Ende :=
     ((Fristfunktion.handlung Regel.avg33).ende argKalender (zustellung.toTag + 42)).spaet
 
 /-- Rechtzeitigkeit des Antrags des Naturschutzanwalts (§ 16b Abs 2 Satz 1 Vbg.) für einen Stichtag (Fassung ab 16. Juli 2025,
-davor `offen`): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+davor `offen`; ebenso für Daten vor 2000, die der Kalender nicht zählt): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
 def antragInFristAm (stichtag : Nat) (zustellung antrag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
-  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag
+  if zustellung.jahr < 2000 ∨ antrag.jahr < 2000 then .offen
+  else AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag
     ((antragsfristEnde zustellung).rechtzeitig antrag.toTag)
 
 /-- Stichtag vor dem 16. Juli 2025: die Frist ist offen, auch am Tag nach der Zustellung. -/
 theorem antrag_frist_vor_2025 :
-    antragInFristAm 20250715 ⟨2025, 7, 1⟩ ⟨2025, 7, 2⟩ = .offen :=
-  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
+    antragInFristAm 20250715 ⟨2025, 7, 1⟩ ⟨2025, 7, 2⟩ = .offen := by
+  decide
 
 /-- Frist des Naturschutzanwalts, Ende an einem Werktag: Zustellung am Montag, 2. März 2026, Ende am Montag, 13. April 2026;
 an diesem Tag rechtzeitig, am 14. April nicht mehr. -/
