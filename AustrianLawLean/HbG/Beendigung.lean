@@ -123,12 +123,12 @@ Daher ist die Sicht `zulaessigW` bei `Kuendigung.keinBenannterGrund` nicht `nein
 ## Nicht modelliert
 
 * Sonstige erhebliche Gründe außer lit a bis d, der allgemeine Kündigungsschutz nach § 105 ArbVG (RS0112895), die Unwirksamkeit
-  von Fristen über sechs Monate (Rechtsfolge im Gesetz nicht genannt), das gerichtliche Verfahren (§ 22 Abs 1 Satz 2, Abs 3),
-  die Einwendungsfrist des § 22 Abs 2 (14 Tage von der Zustellung) samt Verbesserung (RS0115562) und Verschiebung auf einen Werktag.
-* Entlassungs- und Austrittsgründe (§§ 20, 21), die Bedingungen des wirksamen Verzichts auf die Dienstwohnung (§ 13 Abs 5: entsprechende
-  Wohnung bei Begründung; im Modell ein Pflichtfeld „wirksam verzichtet“), die Räumungsfrist nach Kündigung (im Gesetz nicht genannt),
-  Widerruf der Verlängerung, Teilräumung und Weiterleistung der Dienste (§ 23 Abs 4 bis 9, § 24 Abs 4 und 5), Zeugnis und
-  Sicherstellung (§§ 25, 26).
+  von Fristen über sechs Monate (Rechtsfolge im Gesetz nicht genannt), das gerichtliche Verfahren nach der ZPO (§ 22 Abs 3) und
+  die Verbesserung der Einwendungen (RS0115562).
+* Die Bedingungen des wirksamen Verzichts auf die Dienstwohnung (§ 13 Abs 5: entsprechende Wohnung bei Begründung; im Modell ein
+  Pflichtfeld „wirksam verzichtet“), die Räumungsfrist nach Kündigung (im Gesetz nicht genannt).
+* Entlassung und Austritt: `HbG.Entlassung`; Einwendungsfrist, Verlängerung, Widerruf, Teilräumung und Räumung nach dem Tod:
+  `HbG.Raeumung`; Zeugnis (§ 25) ist eine Formvorschrift ohne berechenbaren Inhalt; Sicherstellung (§ 26): `HbG.Pflichten`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
