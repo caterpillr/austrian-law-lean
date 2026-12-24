@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000133",
+  "indizes": [
+    "30 Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "OoeSchZG",
+      "gesetzesnummer": "10000133",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40023614",
+      "hash": "sha256:7d66e8371b12ec76a95ed9732993d1c31efb6ea812f314af9503052590b7d202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Oberösterreich"
+    }
+  ]
+}

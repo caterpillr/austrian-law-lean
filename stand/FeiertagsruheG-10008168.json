@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10008168",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "FeiertagsruheG",
+      "gesetzesnummer": "10008168",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40213432",
+      "hash": "sha256:72f02c61a150580ace096b6bc6220379e89546b7b8f376fd611e264643289f75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Feiertage.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ]
+    }
+  ]
+}

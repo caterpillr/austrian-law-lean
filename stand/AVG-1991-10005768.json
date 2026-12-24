@@ -59,6 +59,7 @@
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/LDG/Ruhestand.lean",
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/VbgFLG/Verfahren.lean",
