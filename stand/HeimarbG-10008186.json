@@ -27,6 +27,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/HeimarbG/Aufloesung.lean",
         "AustrianLawLean/HeimarbG/Entgelt.lean"
       ]
     },
@@ -40,7 +41,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/HeimarbG/Entgelt.lean"
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/UrlaubEnde.lean"
       ]
     },
     {
@@ -79,6 +81,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/HeimarbG/Aufloesung.lean",
         "AustrianLawLean/HeimarbG/Entgelt.lean",
         "AustrianLawLean/HeimarbG/Pflichten.lean"
       ]
@@ -106,7 +109,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/HeimarbG/Urlaub.lean"
+        "AustrianLawLean/HeimarbG/Urlaub.lean",
+        "AustrianLawLean/HeimarbG/UrlaubEnde.lean"
       ]
     },
     {
@@ -119,7 +123,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/HeimarbG/Urlaub.lean"
+        "AustrianLawLean/HeimarbG/Urlaub.lean",
+        "AustrianLawLean/HeimarbG/UrlaubEnde.lean"
       ]
     },
     {
@@ -197,6 +202,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/HeimarbG/Aufloesung.lean",
         "AustrianLawLean/HeimarbG/Pflichten.lean"
       ]
     },
@@ -212,6 +218,48 @@
       "dateien": [
         "AustrianLawLean/HeimarbG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "NOR12094759",
+      "hash": "sha256:8b1fb1bd1254734d255630c51ae2e5c72cbc5e89b387869377eb82cf7524335a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/UrlaubEnde.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40247604",
+      "hash": "sha256:7f884bc5a82626f5ee701dbc2d846596559c4d097392809ce091371d89ed7a44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/UrlaubEnde.lean"
+      ],
+      "historisch": [
+        "NOR12094762"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12094817",
+      "hash": "sha256:aa8d0b23291a24afc3089a40cb0ce05561d82f654ac567301068b1e23e1d6cc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Aufloesung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -223,6 +271,14 @@
         "AustrianLawLean/HeimarbG/Entgelt.lean",
         "AustrianLawLean/HeimarbG/Urlaub.lean",
         "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimarbG §27b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Aufloesung.lean"
       ]
     }
   ]
