@@ -1900,6 +1900,7 @@ import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
+import AustrianLawLean.Fragen.WaehlerevidenzVerlegung
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
@@ -4082,6 +4083,7 @@ import AustrianLawLean.WettbG.Kronzeuge
 import AustrianLawLean.WEviG.Berichtigung
 import AustrianLawLean.WEviG.Eintragung
 import AustrianLawLean.WEviG.Kosten
+import AustrianLawLean.WEviG.Verlegung
 import AustrianLawLean.WFBG.BeitragAllaussagen
 import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.WG.Aufschub
