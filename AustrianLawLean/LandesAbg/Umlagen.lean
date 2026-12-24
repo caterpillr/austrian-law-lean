@@ -51,6 +51,7 @@ Zitate (Wortlaut RIS):
 
 * VfGH 1. 10. 2005, A31/04 (Oö. Landesumlagegesetz 2001 § 2): Rechtssatz: Kein Verstoß gegen das finanzausgleichsrechtliche Sachlichkeitsgebot (§ 4 F-VG 1948): Verteilungsmaßstab der Landesumlage ist die **Finanzkraft** des Vorjahres,
   ermittelt aus der Grundsteuer (Messbeträge, Hebesatz 360 vH) und 39 vH der Kommunalsteuer und Lohnsummensteuer des zweitvorangegangenen Jahres; ein solcher modifizierter Maßstab ist nicht zu beanstanden.
+* Oö. Bezirksumlagegesetz, Stand der Suche (24. 12. 2026): beim VwGH ein Rechtssatz (2005/11/0175) ohne Bezug zur Umlage selbst, beim VfGH keiner.
 * VfGH 23. 6. 1984, A6/83 (Vorarlberger Landesumlagegesetz § 2): Rechtssatz: keine Bedenken gegen die Finanzkraftregelung. **Rechtsprechung mit Zahlen** (durchgerechneter Umlagebetrag) liegt nicht vor; der **Fall** (`Faelle.Landesabgaben2`) enthält keine Umlage und ist erfunden.
 
 ## Befunde
@@ -159,11 +160,13 @@ open Grundlagen.Wertung
 /-- Ist der Hebesatz (in Hundertstel Prozent der Berechnungsgrundlage) vom Gesetz gedeckt? § 3 Abs 2 Satz 1: bis 25 v. H. (2500) liegt er im Höchstmaß
 (die Bedachtnahme nach Satz 2 ist nicht geprüft). Darüber nur durch Verordnung der Landesregierung (§ 3 Abs 4), und diese nur, wenn der unbedingt
 notwendige Bedarf durch die Umlage nach Abs 2 nicht mehr gedeckt werden kann (`bedarfNichtGedeckt`) und der Hebesatz diesem Bedarf entspricht
-(`entsprichtBedarf`). Beides sind Wertungen. Ohne Verordnung steht das Nein fest. -/
-def hebesatzImRahmen (hebesatz : Nat) (verordnung : Bool) (bedarfNichtGedeckt entsprichtBedarf : Wertung) : Wertung :=
+(`entsprichtBedarf`). Beides sind Wertungen. `verordnungssatz`: der von der Verordnung festgesetzte Hebesatz (Hundertstel Prozent), `none` ohne
+Verordnung. Ohne Verordnung und über ihrem Satz steht das Nein fest. -/
+def hebesatzImRahmen (hebesatz : Nat) (verordnungssatz : Option Nat) (bedarfNichtGedeckt entsprichtBedarf : Wertung) : Wertung :=
   if hebesatz ≤ 2500 then .ja
-  else if verordnung then bedarfNichtGedeckt.und entsprichtBedarf
-  else .nein
+  else match verordnungssatz with
+    | some satz => if hebesatz ≤ satz then bedarfNichtGedeckt.und entsprichtBedarf else .nein
+    | none => .nein
 
 /-- § 3 Abs 3: Der Bezirksgemeindeverband kann den Hebesatz im Kalenderjahr nur einmal ändern. `bisherige`: Änderungen in diesem Kalenderjahr.
 Notwendige Bedingung einer weiteren Änderung. -/
@@ -309,36 +312,47 @@ theorem ooe_festbetrag_bis_2043 : ooeFestbetrag 2043 = 300000000 ∧ ooeFestbetr
 
 /-! ## Bezirksumlage -/
 
-/-- Oberösterreich Bezirksumlage: 25 v. H. liegen im Höchstmaß, 25,01 v. H. ohne Verordnung nicht; mit Verordnung hängt es an den beiden Wertungen zum
-Bedarf. -/
+/-- Oberösterreich Bezirksumlage: 25 v. H. liegen im Höchstmaß, 25,01 v. H. ohne Verordnung nicht; mit Verordnung hängt es an ihrem Satz und an den
+beiden Wertungen zum Bedarf. -/
 theorem bezirks_hebesatz :
-    hebesatzImRahmen 2500 false .offen .offen = .ja ∧ hebesatzImRahmen 2501 false .ja .ja = .nein ∧
-    hebesatzImRahmen 2564 true .ja .ja = .ja ∧ hebesatzImRahmen 2564 true .offen .ja = .offen ∧
-    hebesatzImRahmen 2564 true .nein .offen = .nein := by decide
+    hebesatzImRahmen 2500 none .offen .offen = .ja ∧ hebesatzImRahmen 2501 none .ja .ja = .nein ∧
+    hebesatzImRahmen 2564 (some 2564) .ja .ja = .ja ∧ hebesatzImRahmen 2565 (some 2564) .ja .ja = .nein ∧
+    hebesatzImRahmen 2564 (some 2564) .offen .ja = .offen ∧ hebesatzImRahmen 2564 (some 2564) .nein .offen = .nein := by decide
 
-/-- Genau dann steht „gedeckt“ fest, wenn der Hebesatz höchstens 25 v. H. beträgt oder eine Verordnung da ist und beide Wertungen „ja“ sind. -/
-theorem hebesatz_ja_gdw (h : Nat) (v : Bool) (b e : Grundlagen.Wertung.Wertung) :
-    hebesatzImRahmen h v b e = .ja ↔ h ≤ 2500 ∨ (v = true ∧ b = .ja ∧ e = .ja) := by
+/-- Genau dann steht „gedeckt“ fest, wenn der Hebesatz höchstens 25 v. H. beträgt oder eine Verordnung mit mindestens diesem Satz da ist und beide
+Wertungen „ja“ sind. -/
+theorem hebesatz_ja_gdw (h : Nat) (v : Option Nat) (b e : Grundlagen.Wertung.Wertung) :
+    hebesatzImRahmen h v b e = .ja ↔ h ≤ 2500 ∨ ((∃ s, v = some s ∧ h ≤ s) ∧ b = .ja ∧ e = .ja) := by
   unfold hebesatzImRahmen
   by_cases h1 : h ≤ 2500
   · simp [h1]
-  · cases v <;> cases b <;> cases e <;> simp [h1, Grundlagen.Wertung.Wertung.und]
+  · cases v with
+    | none => simp [h1]
+    | some s =>
+      by_cases h2 : h ≤ s
+      · cases b <;> cases e <;> simp [h1, h2, Grundlagen.Wertung.Wertung.und]
+      · simp [h1, h2]
 
 /-- Ohne Verordnung steht das Nein über 25 v. H. fest, was immer über den Bedarf gesagt wird. -/
 theorem hebesatz_ohne_verordnung_nein (h : Nat) (hh : 2500 < h) (b e : Grundlagen.Wertung.Wertung) :
-    hebesatzImRahmen h false b e = .nein := by
+    hebesatzImRahmen h none b e = .nein := by
   unfold hebesatzImRahmen
   have : ¬ h ≤ 2500 := by omega
   simp [this]
 
 /-- Wird eine offene Wertung entschieden, bleibt jedes feststehende Ergebnis. -/
-theorem hebesatz_monoton (h : Nat) (v : Bool) (b b' e e' : Grundlagen.Wertung.Wertung)
+theorem hebesatz_monoton (h : Nat) (v : Option Nat) (b b' e e' : Grundlagen.Wertung.Wertung)
     (hb : Grundlagen.Wertung.Wertung.Verfeinert b b') (he : Grundlagen.Wertung.Wertung.Verfeinert e e') :
     Grundlagen.Wertung.Wertung.Verfeinert (hebesatzImRahmen h v b e) (hebesatzImRahmen h v b' e') := by
   unfold hebesatzImRahmen Grundlagen.Wertung.Wertung.Verfeinert at *
   by_cases h1 : h ≤ 2500
   · simp [h1]
-  · cases v <;> cases b <;> cases b' <;> cases e <;> cases e' <;> simp_all [Grundlagen.Wertung.Wertung.und]
+  · cases v with
+    | none => simp [h1]
+    | some s =>
+      by_cases h2 : h ≤ s
+      · cases b <;> cases b' <;> cases e <;> cases e' <;> simp_all [Grundlagen.Wertung.Wertung.und]
+      · simp [h1, h2]
 
 /-- § 3 Abs 3: Nach einer Änderung im Kalenderjahr ist keine weitere möglich (Definitionssatz, ausgewiesen). -/
 theorem aenderungsgrenze (n : Nat) : aenderungsgrenzeEingehalten n = true ↔ n = 0 := by

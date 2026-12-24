@@ -23,10 +23,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die Sätze sind Aussagen über die Definitionen von `LandesAbg.Sonderabgaben`, keine Rechtsprechungssätze. Die Rechtsprechung
 (VwGH Ra 2022/13/0106 zur Seuchenvorsorgeabgabe, VwGH 2013/17/0137 zur Motorbootabgabe) und die Abfragen stehen im Kopf von `LandesAbg.Sonderabgaben`.
-Zur steirischen **Bauabgabe** liegt Rechtsprechung vor, die dort nicht steht (Review 13. 12. 2026, `ris.py judikatur "Stmk BauG §15" --gericht Vwgh --text`) und die das Modell **einschränkt**: Das Modell nimmt die Bruttogeschoßfläche
-als gegebene Eingabe. Nach VwGH 28. 8. 2007, 2007/17/0084 (Rechtssatz) ist darunter »bewilligte Bruttogeschoßfläche« zu verstehen; Abgabentatbestand ist die Erteilung der Baubewilligung. Wird von ihr nicht oder nur zum Teil Gebrauch gemacht, ist die
-Bauabgabe nicht zu erstatten, sondern bei späteren Baubewilligungen anzurechnen (derselbe Rechtssatz; VwGH 26. 2. 2026, Ro 2023/13/0022, Rechtssatz); bei Zu- und Umbauten zählt nur die „neugewonnenen Bruttogeschoßfläche“ (§ 15 Abs 2 Stmk. BauG), und bei der Wiedererrichtung von Gebäuden für dasselbe Ausmaß und bei Nebengebäuden entfällt die Vorschreibung (§ 15 Abs 8).
-Die Sätze zur Bauabgabe (`bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge`, `bauabgabe_erdgeschoss_teurer`) sagen daher nichts darüber, welche Fläche anzusetzen ist, sondern nur, wie die Abgabe aus einer angesetzten Fläche folgt. Zu den anderen Abgaben dieses Moduls (Kurabgabe: VfGH kein Treffer, die VwGH-Treffer nur stichprobenartig durchgesehen; Sportförderungsbeitrag: VfGH und VwGH kein Treffer); ein Rechtssatz zur Höhe wurde nicht gelesen.
+Die Rechtsprechung zur steirischen **Bauabgabe** (Tag der Zustellung, Anrechnung, Mehrfläche, Entfall bei der Wiedererrichtung nur nach schon
+entrichteter Abgabe) steht im Kopf von `LandesAbg.Sonderabgaben`. Die Sätze `bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge` und
+`bauabgabe_erdgeschoss_teurer` sagen nur, wie die Abgabe aus einer angesetzten Fläche folgt; welche Fläche anzusetzen ist, bildet
+`bauabgabeVorschreibung` ab. Zu den anderen Abgaben dieses Moduls (Kurabgabe: VfGH kein Treffer, die VwGH-Treffer nur stichprobenartig
+durchgesehen; Sportförderungsbeitrag: VfGH und VwGH kein Treffer) wurde ein Rechtssatz zur Höhe nicht gelesen.
 
 ## Befunde
 
@@ -49,6 +50,9 @@ Alle Aussagen gelten für **jede** Anzahl, jeden Betrag (Cent), jede Fläche und
   alle anderen zahlen im Modell genau Satz mal Nächte (weitere Befreiungen und Ermäßigungen des Gesetzes, etwa Aufenthalt über ein Jahr, sind nicht modelliert), nie mehr als einen Euro je Nacht.
 * **Steiermark, Bauabgabe (`bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge`, `bauabgabe_erdgeschoss_teurer`):** Die Abrundung kostet weniger als einen Cent. Mehr Fläche wird nie billiger; Fläche im Erdgeschoss
   ist nie billiger als dieselbe Fläche in einem übrigen Geschoss.
+* **Steiermark, Vorschreibung (`wiedererrichtung_ohne_beitrag_wie_neubau`, `wiedererrichtung_gleiches_ausmass`, `anrechnung_ausgeglichen`,
+  `betriebsflaeche_viertel`, `umbau_ohne_neue_flaeche`):** Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau abgerechnet; die
+  Anrechnung erstattet nichts und lässt nichts verfallen (Lesart für den Rest).
 
 **Annahmen:** Wie in `LandesAbg.Sonderabgaben` (Beträge in Cent; Rundungen als Lesart; die Stufe `geltend` für die Motorbootabgabe 2027 und die Seuchenvorsorgeabgabe 2027 nach der dortigen Lesart).
 Aussagen über die Steigerung beim Wechsel 2027 gelten für diese Modellwerte, nicht für spätere Verordnungen.
@@ -56,13 +60,13 @@ Aussagen über die Steigerung beim Wechsel 2027 gelten für diese Modellwerte, n
 ## Nicht modelliert
 
 Was `LandesAbg.Sonderabgaben` nicht modelliert (Deckelung und Aufteilung der ORF-Beitrag-Abgaben, Anrechnung bei der Umweltabgabe, Ausnahmen der Motorbootabgabe außer der Einnahmengrenze, Frist und
-Fälligkeit der Seuchenvorsorgeabgabe, Kurorte und Kurordnungen, Salzburger Rundfunkabgabe, Verringerung der Bauabgabe für Betriebsobjekte).
-Zusätzlich (Review): die weiteren Ausnahmen der Kurabgabe (§ 2 Abs 2 lit a zweiter Teil „deren unterhaltsberechtigte Familienangehörige“, lit c bis i) und die Ermäßigung nach § 2 Abs 3, die Bewilligung als Anknüpfung der Bauabgabe (bewilligte Fläche, Anrechnung, Zu- und Umbau, Entfall nach § 15 Abs 8, siehe Rechtsprechung).
+Fälligkeit der Seuchenvorsorgeabgabe, Kurorte und Kurordnungen, Salzburger Rundfunkabgabe).
+Zusätzlich (Review): die weiteren Ausnahmen der Kurabgabe (§ 2 Abs 2 lit a zweiter Teil „deren unterhaltsberechtigte Familienangehörige“, lit c bis i) und die Ermäßigung nach § 2 Abs 3.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Rechtsprechung zur Bauabgabe im Kopf: VwGH 2007/17/0084 und Ro 2023/13/0022, bewilligte Fläche und Anrechnung nicht modelliert) | `wiedererrichtung_ohne_beitrag_wie_neubau`, `anrechnung_ausgeglichen`, `betriebsflaeche_viertel`, `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
+-- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Vorschreibung der Bauabgabe mit Zu- und Umbau, Wiedererrichtung und Anrechnung) | `wiedererrichtung_ohne_beitrag_wie_neubau`, `anrechnung_ausgeglichen`, `betriebsflaeche_viertel`, `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
 
 namespace AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 
@@ -471,12 +475,11 @@ theorem wiedererrichtung_gleiches_ausmass (d : Grundlagen.Datum) (es : Nat) (hd 
 
 /-- Abs 2: Ein Umbau ohne neu gewonnene Fläche kostet nichts, ein Guthaben bleibt ganz erhalten. -/
 theorem umbau_ohne_neue_flaeche (d : Grundlagen.Datum) (es : Nat) (hd : bauEinheitssatzAm d = some es) (f : BauFlaechen) (g : Nat) :
-    bauabgabeVorschreibung d (.zuOderUmbau f f) g = .betrag 0 g := by
+    bauabgabeVorschreibung d (.umbau f f) g = .betrag 0 g := by
   have h : f.le f = true := by simp [BauFlaechen.le]
   have z : errechnet es (f.zuwachs f) = 0 := by
     simp [errechnet, BauFlaechen.zuwachs, Flaeche.gewichtet]
-  have g2 : ¬ 2 * f.gesamt < f.gesamt := by omega
-  simp [bauabgabeVorschreibung, hd, h, mitAnrechnung, z, g2]
+  simp [bauabgabeVorschreibung, neugewonnen, hd, h, mitAnrechnung, z]
 
 /-- Beispiele an den Grenztagen: Neubau mit 100 m² Erdgeschoss und 100 m² Obergeschoss (150 m² gewichtet). -/
 theorem vorschreibung_grenztage :
@@ -486,7 +489,7 @@ theorem vorschreibung_grenztage :
     bauabgabeVorschreibung ⟨2024, 12, 31⟩ (.neubau f) 0 = .betrag 171000 0 ∧
     bauabgabeVorschreibung ⟨2025, 1, 1⟩ (.neubau f) 0 = .betrag 195600 0 := by decide
 
-/-- Beispiele zu Wiedererrichtung, Anrechnung, Zubau und Abs 7 (erfundene Zahlen, Bewilligung 2026). -/
+/-- Beispiele zu Wiedererrichtung, Anrechnung, Zubau und Abs 7 (erfundene Zahlen, Zustellung 2026). -/
 theorem vorschreibung_beispiele :
     let d : Grundlagen.Datum := ⟨2026, 3, 2⟩
     let alt : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
@@ -498,11 +501,12 @@ theorem vorschreibung_beispiele :
     bauabgabeVorschreibung d (.wiedererrichtung alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩ .entrichtet) 0 = .offen ∧
     bauabgabeVorschreibung d (.neubau alt) 100000 = .betrag 95600 0 ∧
     bauabgabeVorschreibung d (.neubau alt) 200000 = .betrag 0 4400 ∧
-    bauabgabeVorschreibung d (.zuOderUmbau alt neu) 0 = .betrag 65200 0 ∧
-    bauabgabeVorschreibung d (.zuOderUmbau neu alt) 7 = .betrag 0 7 ∧
-    bauabgabeVorschreibung d (.zuOderUmbau alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
-    bauabgabeVorschreibung d (.zuOderUmbau alt ⟨⟨300, 100⟩, ⟨0, 0⟩⟩) 0 = .betrag 260800 0 ∧
-    bauabgabeVorschreibung d (.zuOderUmbau alt ⟨⟨301, 100⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
+    bauabgabeVorschreibung d (.zubau alt neu) 0 = .betrag 65200 0 ∧
+    bauabgabeVorschreibung d (.umbau neu alt) 7 = .betrag 0 7 ∧
+    bauabgabeVorschreibung d (.umbau alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
+    bauabgabeVorschreibung d (.zubau alt ⟨⟨300, 100⟩, ⟨0, 0⟩⟩) 0 = .betrag 260800 0 ∧
+    bauabgabeVorschreibung d (.zubau alt ⟨⟨301, 100⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
+    bauabgabeVorschreibung d (.umbau alt ⟨⟨301, 100⟩, ⟨0, 0⟩⟩) 0 = .betrag 262104 0 ∧
     bauabgabeVorschreibung d (.neubau ⟨⟨0, 0⟩, ⟨100, 100⟩⟩) 0 = .betrag 48900 0 ∧
     bauabgabeVorschreibung d .nebengebaeude 5000 = .entfaellt := by decide
 

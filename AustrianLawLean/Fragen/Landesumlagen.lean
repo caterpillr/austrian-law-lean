@@ -39,7 +39,7 @@ theorem frage_ooe_festbetrag :
     „unbedingt notwendige Bedarf“ durch die Umlage nach Abs 2 nicht mehr gedeckt werden kann; ob das so ist, entscheidet das Modell nicht. -/
 theorem frage_bezirksumlage :
     bezirksumlage 4000000000 2500 = 1000000000 ∧ bezirksumlage 4000000000 2564 = 1025600000 ∧
-    hebesatzImRahmen 2564 false .offen .offen = .nein ∧ hebesatzImRahmen 2564 true .offen .offen = .offen := by
+    hebesatzImRahmen 2564 none .offen .offen = .nein ∧ hebesatzImRahmen 2564 (some 2564) .offen .offen = .offen := by
   decide
 
 /-- **Frage:** Muss eine oberösterreichische Stadt mit eigenem Statut Bezirksumlage zahlen?

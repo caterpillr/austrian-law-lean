@@ -18,7 +18,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 
 * **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
   2026 und 2027. § 7 FAG 2024 gilt nur vom 1. 1. 2024 bis zum 31. 12. 2028 (`NOR40258535`): außerhalb davon ist die Antwort `none`
-  (`rahmen_ausserhalb_fag`); „jedes Jahr“ heißt: nie „über dem Höchstsatz“, in den Jahren 2024 bis 2028 sogar „im Rahmen“ (`satz_im_rahmen_2024_2028`). Die Sätze prüfen
+  (`rahmen_ausserhalb_fag`); „jedes Jahr“ heißt: in keinem Jahr „über dem Höchstsatz“; „im Rahmen“ ist ein gelesener Satz in den Jahren 2024 bis 2028 (`satz_im_rahmen_2024_2028`). Die Sätze prüfen
   die Tabelle des Modells (Konstanten, auch die Kärntner Staffel) gegen 7,66 %; für die Gesetzeslage sagen sie nur so viel, wie die Tabelle stimmt. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:
   ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, für das ein Satz gelesen ist, für jedes Jahr und jeden Ertragsanteil im Rahmen
   (`umlage_ohne_festbetrag_im_rahmen`; „im Rahmen“ nur 2024 bis 2028, sonst `none`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
@@ -280,12 +280,12 @@ theorem bezirksumlage_mono_hebesatz (g h h' : Nat) (hh : h ≤ h') : bezirksumla
 
 /-- Ohne Verordnung steht „vom Gesetz gedeckt“ genau dann fest, wenn der Hebesatz höchstens 25 v. H. (2500 Hundertstel Prozent) beträgt. -/
 theorem hebesatz_ohne_verordnung_gdw (h : Nat) (b e : Grundlagen.Wertung.Wertung) :
-    hebesatzImRahmen h false b e = .ja ↔ h ≤ 2500 := by
+    hebesatzImRahmen h none b e = .ja ↔ h ≤ 2500 := by
   rw [hebesatz_ja_gdw]; simp
 
 /-- Bei einem Hebesatz ohne Verordnung ist die Bezirksumlage höchstens ein Viertel der Berechnungsgrundlage. -/
 theorem bezirksumlage_ohne_verordnung_hoechstens_viertel (g h : Nat) (b e : Grundlagen.Wertung.Wertung)
-    (hz : hebesatzImRahmen h false b e = .ja) : bezirksumlage g h * 4 ≤ g := by
+    (hz : hebesatzImRahmen h none b e = .ja) : bezirksumlage g h * 4 ≤ g := by
   have h25 := (hebesatz_ohne_verordnung_gdw h b e).1 hz
   unfold bezirksumlage
   have h1 : g * h / 10000 * 10000 ≤ g * h := Nat.div_mul_le_self _ _
@@ -422,7 +422,7 @@ example : 3000000000000 ≤ 73 * 41095890411 ∧ 73 * 41095890410 < 300000000000
 /-- Zu `bezirksumlage_mono_grundlage`, `bezirksumlage_mono_hebesatz` und `bezirksumlage_ohne_verordnung_hoechstens_viertel`: Grundlage 40 Mio.
     Euro: 25 v. H. sind 10 Mio. Euro, genau ein Viertel; 25,01 v. H. sind mehr als ein Viertel. -/
 example : bezirksumlage 4000000000 2500 = 1000000000 ∧ bezirksumlage 4000000000 2501 > 1000000000 ∧
-    hebesatzImRahmen 2500 false .offen .offen = .ja ∧ hebesatzImRahmen 2501 false .offen .offen = .nein := by decide
+    hebesatzImRahmen 2500 none .offen .offen = .ja ∧ hebesatzImRahmen 2501 none .offen .offen = .nein := by decide
 
 /-- Zu `anteil_mono` und `anteil_einzige_gemeinde`: Umlage 100 000 Euro, Finanzkraft 3, 7 und 10 von 20: 15 000, 35 000 und 50 000 Euro (zusammen
     ganz verteilt); eine einzelne Gemeinde bekommt alles. -/
