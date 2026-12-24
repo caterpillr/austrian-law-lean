@@ -65,6 +65,7 @@ Zitate (Wortlaut RIS):
 * VwGH 26. 2. 2026, Ro 2023/13/0022 (ECLI:AT:VWGH:2026:RO2023130022.J02): Die Anrechnung gilt auch, wenn die Baubewilligung nur zum Teil genützt wird. J03: Bei einer Teilung des Grundstücks geht der Anrechnungsanspruch anteilig auf die neuen Grundstücke über.
 * VwGH 26. 4. 1999, 99/17/0142 (ECLI:AT:VWGH:1999:1999170142.X02): »Die Abgabenpflicht gem § 15 Stmk BauG 1995 tritt nur für die zusätzlich gewonnene Fläche ein.«
 * VwGH 8. 9. 2005, 2005/17/0005 (ECLI:AT:VWGH:2005:2005170005.X01): § 15 Abs 8 Z 1 kommt nur zum Tragen, wenn für das Gebäude, an dessen Stelle wiedererrichtet wird, bereits eine Abgabe entrichtet wurde (ebenso 20. 11. 2002, 97/17/0499, und 29. 5. 2006, 2002/17/0005).
+* VwGH 29. 5. 2006, 2002/17/0005 (ECLI:AT:VWGH:2006:2002170005.X01), gibt VfGH 11. 3. 2004, B 1528/01, wieder (dort nicht selbst gelesen): Regelungen der Einmaligkeit, die an ‚entrichtete‘ Beiträge anknüpfen, »auch Beiträge erfassen, die nicht entrichtet worden sind, weil sie verjährt sind«, außer es handelt sich um einen neuen Abgabentatbestand. Im Modell deshalb `offen` (`Altbestand.verjaehrt`).
 * VwGH 5. 7. 2004, 2004/17/0034 (ECLI:AT:VWGH:2004:2004170034.X02): kein Entfall, wenn für den Altbestand weder eine Bauabgabe entrichtet noch ein Aufschließungsbeitrag auch nur vorgeschrieben wurde. X01: Abbruch und Neubau sind kein Zubau, wenn das neue Gebäude keine bauliche Verbindung mit dem verbliebenen Altbestand hat.
 * VwGH 18. 6. 2001, 2001/17/0079 (ECLI:AT:VWGH:2001:2001170079.X03): „dem Wohnen dienen“ in Abs 7 ist weit zu verstehen, auch Flächen, die dem Wohnen nur mittelbar zugutekommen.
 * Stand der Suche (24. 12. 2026): `ris.py judikatur "BauG Stmk 1995 §15"` bei VwGH (45 Rechtssätze) und LVwG (14, nur überflogen).
@@ -86,7 +87,7 @@ Zitate (Wortlaut RIS):
   steht nur der Titel, der Wortlaut in der Landesgesetzblatt-Suche); ab 1. 1. 2027 nennt das Gesetz selbst 2,46 Euro und 3,74 Euro je kW, das Modell nimmt das auch als geltenden Wert 2027 (keine spätere Verordnung gefunden; die Verordnung LGBl. Nr. 93/2024 steht im RIS am 1. 1. 2027 noch ohne Außerkrafttreten, Lesart: das Gesetz nennt die Beträge selbst und geht vor; `motorboot_drei_werte`).
 * **Niederösterreich, Seuchenvorsorgeabgabe: Die Kundmachung LGBl. Nr. 53/2026 setzt die Beträge ab 1. 1. 2027 auf 16,90 und 5,00 Euro** (bisher 15,00 und 4,40 Euro, `noe_seuche_stufen`); das bestehende Verzeichnis nannte keinen Betrag.
 * **Steiermark, Bauabgabe: Grundbetrag 11,40 Euro, geltend 13,04 Euro je m²** (Verordnung LGBl. Nr. 23/2025, `stmk_bau_einheitssatz`); der Betrag richtet sich nach der Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte).
-* **Steiermark, Bauabgabe: Der Wortlaut befreit mehr als der VwGH.** Die Wiedererrichtung im selben Ausmaß ist nach schon entrichteter Abgabe befreit; wurde für das alte Gebäude nie etwas vorgeschrieben, ist wie beim Neubau zu zahlen; wurde nur vorgeschrieben, lässt das Modell den Fall offen (siehe „Spannungen“).
+* **Steiermark, Bauabgabe: Der Wortlaut befreit mehr als der VwGH.** Die Wiedererrichtung im selben Ausmaß ist nach schon entrichteter Abgabe befreit; wurde für das alte Gebäude nie etwas vorgeschrieben, ist wie beim Neubau zu zahlen; wurde nur vorgeschrieben oder war der frühere Anspruch verjährt, lässt das Modell den Fall offen (siehe „Spannungen“).
 * **Steiermark, Kurabgabe:** Im Modul `TourismusAbg.Naechtigungsabgabe` war sie ausdrücklich nicht modelliert; hier ist der Rahmen (höchstens 1 Euro) und die Befreiung der unter 15-Jährigen abgebildet. Die Sätze je Kurort stehen in der Verordnung (z. B. 0,40 Euro Die Krakau, 1,00 Euro Altaussee), das Modell nimmt den Satz als Eingabe.
 
 **Annahmen:** (1) Beträge in Cent. (2) ORF-Beitrag-Abgaben: `anzahl` ist die Zahl der ORF-Beiträge (ein Haushalt: 1); Deckelung und Aufteilung auf Länder nach Arbeitslöhnen (Kärnten § 3 Abs 3, Tirol § 2 Abs 2) sind nicht modelliert.
@@ -105,7 +106,7 @@ die Funktion `bauabgabe` rechnet nur die Formel des Abs 3; Abs 1 Satz 3, Abs 2, 
 
 **Rechtsprechung:** VwGH 8. 9. 2005, 2005/17/0005: »§ 15 Abs. 8 Z 1 Stmk BauG 1995 ist in verfassungskonformer Interpretation dahingehend zu verstehen, dass er nur zum Tragen kommt, wenn für das Gebäude, an dessen Stelle das neue Gebäude wieder errichtet wurde, bereits eine Aufschließungsabgabe entrichtet wurde«
 
-**Modell:** folgt der Rechtsprechung: `bauabgabeVorschreibung` mit `Altbestand.keinBeitrag` schreibt die volle Abgabe vor (ausgewiesen: `wiedererrichtung_ohne_beitrag_wie_neubau`); der Wortlaut ließe sie entfallen. `Altbestand.nurVorgeschrieben` bleibt `offen` (2004/17/0034, X02).
+**Modell:** folgt der Rechtsprechung: `bauabgabeVorschreibung` mit `Altbestand.keinBeitrag` schreibt die volle Abgabe vor (ausgewiesen: `wiedererrichtung_ohne_beitrag_wie_neubau`); der Wortlaut ließe sie entfallen. `Altbestand.nurVorgeschrieben` (2004/17/0034, X02) und `Altbestand.verjaehrt` (2002/17/0005, X01) bleiben `offen`.
 
 ## Nicht modelliert
 
@@ -298,7 +299,10 @@ inductive Altbestand where
   /-- Vorgeschrieben, aber nicht entrichtet. 2005/17/0005 verlangt Entrichtung, 2004/17/0034 (X02) lässt mit »auch nur vorgeschrieben« offen,
   ob die Vorschreibung genügt; das Modell entscheidet das nicht. -/
   | nurVorgeschrieben
-  /-- Weder entrichtet noch vorgeschrieben. -/
+  /-- Nie vorgeschrieben, weil der frühere Abgabenanspruch verjährt ist. Nach dem in 2002/17/0005 (X01) wiedergegebenen Erkenntnis des VfGH erfassen
+  Einmaligkeitsregeln auch verjährte Beiträge, außer bei einem neuen Abgabentatbestand; das Modell entscheidet das für Abs 8 Z 1 nicht. -/
+  | verjaehrt
+  /-- Weder entrichtet noch vorgeschrieben, und es gab auch keinen inzwischen verjährten Anspruch. -/
   | keinBeitrag
   deriving DecidableEq, Repr
 
@@ -364,6 +368,7 @@ def bauabgabeVorschreibung (bewilligung : Grundlagen.Datum) (v : Vorhaben) (guth
         match a with
         | .keinBeitrag => mitAnrechnung es guthaben neu
         | .nurVorgeschrieben => .offen
+        | .verjaehrt => .offen
         | .entrichtet =>
             if neu.le alt then .entfaellt
             else if alt.le neu then mitAnrechnung es guthaben (alt.zuwachs neu)

@@ -39,3 +39,10 @@ Ohne Abweichung: die Fragen (Tirol 2024 bis 2028 nie über 7,66 %; Oberösterrei
 | 8 (K4) „bewilligte“ Bruttogeschoßfläche | im Doc-Kommentar von `bauabgabeVorschreibung` |
 | 9 (K4) 2004/17/0034 X01 | Bedingung ergänzt |
 | 10 (K4) spätere Tage beim Einheitssatz | im Doc-Kommentar von `bauEinheitssatzAm` ausgewiesen |
+
+## Nachtrag aus der Schlussprüfung
+
+| Befund | Was geschah |
+|---|---|
+| (K2) Verjährter Anspruch: War für den Altbestand ein Anspruch entstanden, aber nie vorgeschrieben und verjährt, rechnete `.keinBeitrag` die volle Abgabe. 2002/17/0005 (X01) gibt dazu VfGH B 1528/01 wieder, wonach Einmaligkeitsregeln auch verjährte Beiträge erfassen (Ausnahme: neuer Abgabentatbestand). | behoben: eigener Fall `Altbestand.verjaehrt`, Ergebnis `offen`; Kopf, Spannung, Frage, Beispiel und `site/befunde.md` nachgezogen |
+| (K4) Geänderte veröffentlichte Antworten zur Landesumlage und zum Hebesatz fehlten in der Korrekturenliste | zwei Zeilen in `CORRECTIONS.md` |

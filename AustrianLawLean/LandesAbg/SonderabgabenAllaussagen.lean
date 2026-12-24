@@ -497,6 +497,7 @@ theorem vorschreibung_beispiele :
     bauabgabeVorschreibung d (.wiedererrichtung alt alt .entrichtet) 0 = .entfaellt ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt alt .keinBeitrag) 0 = .betrag 195600 0 ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt alt .nurVorgeschrieben) 0 = .offen ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt alt .verjaehrt) 0 = .offen ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt neu .entrichtet) 0 = .betrag 65200 0 ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩ .entrichtet) 0 = .offen ∧
     bauabgabeVorschreibung d (.neubau alt) 100000 = .betrag 95600 0 ∧

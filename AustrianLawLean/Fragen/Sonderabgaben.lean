@@ -53,13 +53,14 @@ theorem frage_bau_erdgeschoss :
   exact ⟨fun s e u x => bauabgabe_erdgeschoss_teurer s e u x, by decide⟩
 
 /-- **Frage:** Ich reiße mein altes Haus in der Steiermark ab und baue 2026 ein gleich großes. Für das alte Haus wurde nie eine Bauabgabe oder ein
-    Aufschließungsbeitrag vorgeschrieben. Muss ich die Bauabgabe zahlen?
+    Aufschließungsbeitrag vorgeschrieben, und es ist auch kein früherer Anspruch darauf verjährt. Muss ich die Bauabgabe zahlen?
     **Antwort:** Ja, nach der Rechtsprechung des VwGH: Der Wortlaut des § 15 Abs 8 Z 1 Stmk. BauG („Wiedererrichtung von Gebäuden für dasselbe
-    Ausmaß“) ließe die Abgabe entfallen, der VwGH wendet ihn aber nur an, wenn für das alte Gebäude schon eine Abgabe entrichtet wurde (bei nur vorgeschriebener, nicht gezahlter Abgabe lässt das Modell den Fall offen)
+    Ausmaß“) ließe die Abgabe entfallen, der VwGH wendet ihn aber nur an, wenn für das alte Gebäude schon eine Abgabe entrichtet wurde (bei nur vorgeschriebener, nicht gezahlter oder bei verjährter Abgabe lässt das Modell den Fall offen)
     (2005/17/0005). Beispiel: je 100 m² Erdgeschoss und Obergeschoss, Zustellung der Bewilligung am 2. 3. 2026: 1.956 Euro. -/
 theorem frage_bau_wiedererrichtung :
     let f : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
     bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.wiedererrichtung f f .keinBeitrag) 0 = .betrag 195600 0 ∧
+    bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.wiedererrichtung f f .verjaehrt) 0 = .offen ∧
     bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.wiedererrichtung f f .entrichtet) 0 = .entfaellt := by decide
 
 /-- **Frage:** Ich habe eine steirische Baubewilligung nicht genützt und die vorgeschriebene Bauabgabe schon bezahlt. Bekomme ich sie zurück, wenn ich
