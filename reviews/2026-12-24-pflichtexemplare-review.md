@@ -202,3 +202,7 @@ LVwG NÖ AV-1123/001-2023: Bescheid ersatzlos behoben, weil die Leistungsfrist n
 
 ### 11. Werkzeuge
 `tools/stellen.py --streng` (neue Lean-Dateien): 68/68 Absätze, 148/148 Sätze, 0 Fehler. `tools/hinweise.py --nur-fehler` (ganzes Repo): 0 Fehler. `tools/zitate.py` (neue Dateien und Seite): OK. `verify/kernlogik.py`: 0 harte Verstöße, 2 bestehende Warnungen. `verify/test_pflichtexemplare.py`: 2 Tests OK; er prüft nur die Tabellen, nicht die Sätze daneben (deshalb blieb K1-1 unbemerkt). `site/build.py`: Seite in Seitenliste und Menü eingetragen, in Ordnung; die Seite wurde hier nicht gebaut.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `1131517de`: alle Spalten 0, auch die Negativkontrollen.
