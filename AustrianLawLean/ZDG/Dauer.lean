@@ -77,10 +77,10 @@ Vollendung des 35. Lebensjahres zu leisten“ wie heute. Materialien zu spätere
 
 ## Nicht modelliert
 
-* Teilung der Dienstleistung (§ 7 Abs 3), Unterbrechungen (Abs 4), Verlängerung nach § 13, Dauer des
-  außerordentlichen Zivildienstes (§ 21) und Einberufung dazu.
+* Unterbrechungen (§ 7 Abs 4), Dauer des außerordentlichen Zivildienstes (§ 21) und Einberufung dazu. Teilung (§ 7 Abs 3), Befreiung und
+  Aufschub siehe `ZDG.Aufschub`, Verlängerung nach § 16 siehe `ZDG.Dienstfreistellung`.
 * Wie die Zivildienstkommission entscheidet (§ 1 Abs 5 Z 3 verlangt nur die Dauer von acht Monaten),
-  Zuweisung und Einrichtungen (§§ 4, 8).
+  Zuweisung und Einrichtungen (§§ 4, 8; die Zuweisung selbst teilweise in `ZDG.Zuweisung`).
 * Die Anrechnung nur teilweise geleisteter Monate und der Zeitpunkt der Zuweisung.
 
 Keine Rechtsauskunft. Siehe README.
