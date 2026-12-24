@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10011191",
+  "indizes": [
+    "94/02 Schiffsregister, Zivilrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BinnSchG",
+      "gesetzesnummer": "10011191",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12144159",
+      "hash": "sha256:96dbfe5f6d75c0378338000c2d59fa6c8a4c39ee06a2210c3dd3ac0a5c26ef1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ],
+      "notiz": "Dispache in der Binnenschifffahrt; nur zitiert"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20003737",
+  "indizes": [
+    "99/06 See- und Binnenschifffahrt"
+  ],
+  "normen": [
+    {
+      "kurz": "SeeUebkGeltung1935",
+      "gesetzesnummer": "20003737",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40057651",
+      "hash": "sha256:4068e63c03dd42159a66856f937e17a7a5357b9e87edd1702daa21d805fa2f7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean",
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    }
+  ]
+}

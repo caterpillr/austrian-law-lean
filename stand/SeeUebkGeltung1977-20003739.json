@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20003739",
+  "indizes": [
+    "99/06 See- und Binnenschifffahrt"
+  ],
+  "normen": [
+    {
+      "kurz": "SeeUebkGeltung1977",
+      "gesetzesnummer": "20003739",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40057653",
+      "hash": "sha256:04d23f4b1669ca914fbd74bc63b8a52bbe1db57d6a9e8272462682786e183328",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    }
+  ]
+}
