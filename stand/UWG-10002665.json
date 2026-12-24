@@ -8,6 +8,17 @@
       "kurz": "UWG",
       "gesetzesnummer": "10002665",
       "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40218109",
+      "ohne_normtext": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40279746",
       "hash": "sha256:2a11c1ef34c57481ec55d71e603a02b41dd0492b1cb19f779d11bf753e645733",

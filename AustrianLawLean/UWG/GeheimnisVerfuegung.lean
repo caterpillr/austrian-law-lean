@@ -86,12 +86,12 @@ inductive Ziel where
   | beweise (gefahr : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 26i Abs 1 und § 26j Abs 1 bis 3: Kann das Gericht die Verfügung erlassen? `verhaeltnismaessig`: nach den besonderen Umständen. `endgueltig`: Sie würde schon alles endgültig regeln. Für die Unterlassung ist keine Gefahr nach § 381 EO nötig (`VerfahrenUndVeroeffentlichung.verfuegungMoeglich`). Eine angebotene Sicherheit ersetzt die Bescheinigung nicht; sie ist daher keine Eingabe.
+/-- § 26i Abs 1 und § 26j Abs 1 bis 3: Kann das Gericht die Verfügung erlassen? `verhaeltnismaessig`: nach den besonderen Umständen. `unumkehrbar`: Was sie anordnet, lässt sich nicht rückgängig machen. Für die Unterlassung ist keine Gefahr nach § 381 EO nötig (`VerfahrenUndVeroeffentlichung.verfuegungMoeglich`). Eine angebotene Sicherheit ersetzt die Bescheinigung nicht; sie ist daher keine Eingabe.
     * @key p26i/abs1/satz1, p26i/abs1/s1/satz2
     * @key p26j/abs1-3 -/
-def Bescheinigung.verfuegung (b : Bescheinigung) (ziel : Ziel) (verhaeltnismaessig endgueltig : Wertung) : Ausgang :=
+def Bescheinigung.verfuegung (b : Bescheinigung) (ziel : Ziel) (verhaeltnismaessig unumkehrbar : Wertung) : Ausgang :=
   let bescheinigt := und b.geheimnis (und b.inhaber b.verletzung)
-  let ohneZiel := match verhaeltnismaessig, VerfahrenUndVeroeffentlichung.verfuegungMoeglich true bescheinigt EO.Verfuegung378.musterOhneGefahr381 endgueltig with
+  let ohneZiel := match verhaeltnismaessig, VerfahrenUndVeroeffentlichung.verfuegungMoeglich true bescheinigt EO.Verfuegung378.musterOhneGefahr381 unumkehrbar with
     | .nein, _ => Ausgang.ausgeschlossen
     | .offen, .besteht => .offen
     | _, a => a

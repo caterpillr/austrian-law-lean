@@ -23,7 +23,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Anhang 17 (Justiz), VwGH 0, VfGH 1. Alle
 * **OGH RS0126196** (Z 10): Es muss »als Besonderheit des Angebots präsentiert werden«, also als etwas, was andere nicht bieten.
 * **OGH RS0143751** (Z 11): Bezahlte Werbung im redaktionellen Teil ist »jedenfalls unlauter«, wenn das nicht eindeutig hervorgeht.
 * **OGH 4 Ob 102/21k** (Z 20), Rn 24: Als Kosten gelten auch »vergütungspflichtige Folgeverpflichtungen (zB kostenpflichtige Abonnements, Mitgliedschaften)« und entgeltliche Vertragsbindungen.
-* **OGH 4 Ob 76/24s** (Z 20), Rn 27: Ergibt der Gesamteindruck, dass die Leistung »gerade nicht „gratis, umsonst oder kostenfrei“ für den Umworbenen ist, liegt kein Verstoß vor«. **RS0135297:** Eine »nachträgliche Aufklärung« beseitigt den Verstoß nicht, wenn schon der Blickfang gratis verspricht.
+* **OGH 4 Ob 76/24s** (Z 20), Rn 27: Ergibt der Gesamteindruck, dass die Leistung für den Umworbenen gerade nicht gratis ist, »liegt kein Verstoß vor«. **RS0135297:** Eine »nachträgliche Aufklärung« beseitigt den Verstoß nicht, wenn schon der Blickfang gratis verspricht.
 * **OGH RS0127113** (Z 26): Auch Drucksachen fallen darunter, nicht nur Telefon und E-Mail. **RS0127114:** Nötig ist »eine zumindest wiederholte Anwerbung«, und dass der Werbende wusste oder wissen musste, dass sie unerwünscht ist.
 * **OGH RS0128245** (Z 28): Kinder sind »jedenfalls minderjährige unter vierzehn Jahren«. **RS0128246:** Ein Imperativ ist eine direkte Aufforderung. **RS0130876:** Sie muss »auf den Abschluss eines entgeltlichen Geschäfts gerichtet sein.« **RS0123823, RS0128919:** Werbung an Kinder ist sonst »nicht absolut unzulässig«.
 * **OGH RS0132105** (Z 29): Wie eine Zahlungsaufforderung zählt, wenn der Verbraucher widersprechen muss, »um die vom Unternehmer behauptete Zahlungspflicht abzuwenden.« **RS0132106:** Das kann »auch im Rahmen einer Geschäftsbeziehung« vorkommen.
@@ -190,7 +190,9 @@ def Fall.ziffer : Fall → Ziffer
   | .nochmalsFragen .. => ⟨31, 1⟩ | .bestpreis .. => ⟨32, 0⟩
 
 /-- Sind die Voraussetzungen der Ziffer erfüllt?
-    * @key anl1/z1-25, anl1/z26/satz1, anl1/z27-32 -/
+    * @key anl1/z1-25, anl1/z26/satz1, anl1/z27-32
+    * @key anl1/z2a, anl1/z4a, anl1/z4b, anl1/z4c, anl1/z10a, anl1/z11a, anl1/z23a, anl1/z23b, anl1/z23c
+    * @key anl1/z23d, anl1/z23e, anl1/z23f, anl1/z23g, anl1/z23h, anl1/z23i, anl1/z23j, anl1/z31a -/
 def Fall.erfuellt : Fall → Wertung
   | .kodexUnterzeichnet b u | .kodexGebilligt b u | .verkaufErlaubt b u | .angst b u | .geschaeftsaufgabe b u | .gluecksspiel b u
   | .heilung b u | .kundendienst b u => und b u
@@ -347,7 +349,7 @@ theorem uwg_klimaneutral_kompensation :
     let t : Datum := ⟨2026, 9, 27⟩
     (Fall.klimaneutral .ja .ja .ja).verboten t = some .ja ∧ (Fall.klimaneutral .ja .nein .ja).verboten t = some .nein ∧ (Fall.klimaneutral .ja .ja .ja).verboten ⟨2026, 9, 26⟩ = none ∧
     (Fall.umweltaussage (allgemeineUmweltaussage .ja true false .nein) .ja .nein).verboten t = some .ja ∧ (Fall.umweltaussage (allgemeineUmweltaussage .ja true false .ja) .ja .nein).verboten t = some .nein ∧
-    (Fall.nachhaltigkeitssiegel .ja (zertifizierungssystem .ja .ja .ja .ja .nein) .nein).verboten t = some .ja ∧ (Fall.nachhaltigkeitssiegel .ja (zertifizierungssystem .ja .ja .ja .ja .ja) .nein).verboten t = some .nein := by
+    (Fall.nachhaltigkeitssiegel .ja (zertifizierungssystem .ja .ja .ja .ja .ja .nein) .nein).verboten t = some .ja ∧ (Fall.nachhaltigkeitssiegel .ja (zertifizierungssystem .ja .ja .ja .ja .ja .ja) .nein).verboten t = some .nein := by
   decide
 
 /-- „Handy um 0 Euro“, und im Kleingedruckten stehen 3 Euro Abgabe: verboten. Nur das Porto für die Zusendung: erlaubt. Sieht man gleich, dass die Zugabe an einen bezahlten Kauf gebunden ist, greift Z 20 nicht. Ist der Gesamteindruck strittig, bleibt es offen. -/

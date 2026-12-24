@@ -66,7 +66,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: ‚AktG §65‘ (12 Tr
 
 ## Nicht modelliert
 
-* Befugnis der Hauptversammlung, den Vorstand zur Einziehung zu ermächtigen; die Einziehung selbst rechnet kein Modul.
+* Befugnis der Hauptversammlung, den Vorstand zur Einziehung zu ermächtigen; die Einziehung selbst rechnet `AktG/Einziehung192`.
 * @nicht-modelliert p65/abs3: Berichtspflicht des Vorstands; keine Rechtsfolge.
 * Die sinngemäße Anwendung der §§ 153 und 169 bis 171 bei anderer Veräußerung.
 

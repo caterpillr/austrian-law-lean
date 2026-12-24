@@ -11,7 +11,7 @@ Dazu gerechnet: § 26b Abs 2 bis 4 (`NOR40212408`), § 26c Abs 1, 3 und 4 (`NOR4
 
 * **Erwerb:** Verboten ist der unbefugte Zugang zu Unterlagen oder Dateien und jedes andere unseriöse Vorgehen. Erlaubt sind die eigene Entdeckung und das Zerlegen eines Produkts, das man rechtmäßig besitzt.
 * **Wer das Geheimnis über Dritte bekommt,** handelt rechtswidrig, sobald er weiß oder wissen muss, dass es aus einer verbotenen Quelle kommt.
-* **Der Inhaber kann verlangen:** Unterlassung, Beseitigung, bei Verschulden Schadenersatz. Statt den Schaden zu beweisen, kann er ein Entgelt wie für eine Erlaubnis verlangen.
+* **Der Inhaber kann verlangen:** Unterlassung, Beseitigung, bei Verschulden Schadenersatz. Der Gewinn, der ihm entgangen ist, steht im Gesetz ohne dieses Wort. Statt den Schaden zu beweisen, kann er ein Entgelt wie für eine Erlaubnis verlangen.
 * **Frist:** drei Jahre, seit er Verletzung und Verletzer kennt, längstens sechs Jahre.
 * **Im Prozess** muss das Geheimnis nicht gleich offengelegt werden. Wer es dort erfährt, muss es geheim halten.
 
@@ -34,7 +34,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 26a 2, § 26b 10, § 26h 1, §§ 26c 
 * **Gutgläubig begonnen, später gewarnt** (`uwg_mittelbar_ab_kenntnis`): Dieselbe Nutzung ist bis zum Tag der Kenntnis nicht nach Abs 3 rechtswidrig, ab dann schon.
 * **Ein Verkaufsangebot ist immer erfasst, das Lagern nur für den Verkauf** (`uwg_produkte`).
 * **Ist das Geheimnis allgemein bekannt geworden, endet das Verbot** (`uwg_unterlassung_erlischt`), aber nicht für den, der es selbst bekannt gemacht hat.
-* **Ohne Verschulden gibt es keinen Schadenersatz** (`uwg_geheimnis_ansprueche`). Ob der Verletzer dann wenigstens seinen Gewinn herausgeben muss, sagt das Gesetz nicht: `offen`.
+* **Ohne Verschulden ist nur ein Teil klar** (`uwg_geheimnis_ansprueche`): Den erlittenen Schaden und das Entgelt nach § 26e Abs 2 gibt es nicht. Ob der Verletzer dann den entgangenen Gewinn, seinen eigenen Gewinn und den immateriellen Schaden schuldet, sagt das Gesetz nicht: `offen`.
 
 ## Auslegung
 
@@ -42,7 +42,8 @@ Abfrage am 24. Dezember 2026 nach Norm: § 26a 2, § 26b 10, § 26h 1, §§ 26c 
 * **§ 26d Abs 2 Z 2:** Die Bedingung „der keiner rechtsgültigen Pflicht zur Beschränkung … unterliegt“ gilt nur beim rechtmäßigen Besitz, nicht bei öffentlich verfügbaren Produkten.
 * **§ 26c Abs 3 und 4, „wusste oder … hätte wissen müssen“:** Das Modell nimmt einen Tag (`kenntnisAb`), ab dem das zutrifft. An diesem Tag selbst gilt es schon.
 * **§ 26c Abs 4:** Er verlangt eine rechtswidrige Nutzung oder Offenlegung. Ein rechtswidriger Erwerb allein genügt dort nicht, obwohl § 26b Abs 4 ihn nennt; wer selbst rechtswidrig erworben hat, fällt schon unter Abs 2 Z 1.
-* **Gewinn und immaterieller Schaden** (§ 26e Abs 1 Satz 2): Der Satz nennt das Verschulden nicht. Fehlt es, antwortet das Modell `offen`.
+* **Entgangener Gewinn, Gewinn des Verletzers und immaterieller Schaden** (§ 26e Abs 1 Satz 2): Alle drei stehen in einem Satz, und der nennt das Verschulden nicht. Fehlt es, antwortet das Modell bei allen dreien `offen`.
+* **Akteneinsicht nach einem Auftrag** (§ 26h Abs 3): Das Gericht kann auftragen, das Geheimnis offenzulegen. Ob der Gegner damit auch Unterlagen, Befund und Gutachten im Akt einsehen darf, sagt der Text nicht: `offen`.
 * **Sechs Jahre** (§ 26e Abs 4): Der Text nennt keinen Beginn. Das Modell rechnet ab der Verletzung, wie § 20 Abs 1 bei den drei Jahren. Dauert die Verletzung noch an, ist eine abgelaufene Frist `offen`.
 * **„erst nach Beginn“** (§ 26e Abs 3 Z 1): Fallen Beginn der Nutzung und Kenntnis auf denselben Tag, ist es `offen`.
 
@@ -54,6 +55,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 26a 2, § 26b 10, § 26h 1, §§ 26c 
 
 * Einstweilige Verfügungen (§§ 26i und 26j). Strafen stehen in §§ 11 und 12.
 * @nicht-modelliert p26a: Zweck des Abschnitts; Pflichten zur Offenlegung gegenüber Behörden und Rechte der Sozialpartner bleiben.
+* @nicht-modelliert p26d/abs2/z4: Jede andere seriöse Vorgehensweise. Was damit unvereinbar ist, prüft schon § 26c Abs 1 Z 2 (`unserioes`); beim unbefugten Zugang hilft Z 4 nicht (siehe Auslegung).
 * @nicht-modelliert p26f/abs1: Welche Handlungen das Verbot umfasst; die Handlungen stehen in § 26c Abs 1 bis 4.
 * @nicht-modelliert p26h/abs1: Wie genau die Klage das Geheimnis beschreiben muss.
 * @nicht-modelliert p26h/abs2/satz1-2: Welche Maßnahmen das Gericht trifft.
@@ -111,7 +113,6 @@ structure Erwerb where
     * @key p26d/abs2/satz1
     * @key p26d/abs2/z1
     * @key p26d/abs2/z3
-    * @key p26d/abs2/z4
     * @key p26d/abs2/s1 -/
 def Erwerb.rechtswidrig (e : Erwerb) : Wertung :=
   und e.geheimnis (und (oder e.unbefugt e.unserioes)
@@ -151,19 +152,20 @@ inductive Produkthandlung where
   | einfuhrOderLager (fuerVerkauf : Bool)
   deriving DecidableEq, Repr
 
-/-- § 26c Abs 4 mit § 26b Abs 4: Ist die Handlung eine rechtswidrige Nutzung? `erheblich`: Das Produkt beruht in erheblichem Umfang auf dem Geheimnis. `vortat`: Dieses wurde rechtswidrig genutzt oder offengelegt.
+/-- § 26c Abs 4 mit § 26b Abs 4: Ist die Handlung eine rechtswidrige Nutzung? `geheimnis`: Es ist ein Geschäftsgeheimnis. `ausnahme`: Zustimmung des Inhabers oder ein Fall des § 26d Abs 3. `erheblich`: Das Produkt beruht in erheblichem Umfang auf dem Geheimnis. `vortat`: Dieses wurde rechtswidrig genutzt oder offengelegt.
     * @key p26b/abs4
     * @key p26c/abs4 -/
-def Produkthandlung.rechtswidrig (h : Produkthandlung) (erheblich vortat : Wertung) (kenntnisAb : Option Datum) (tag : Datum) : Wertung :=
+def Produkthandlung.rechtswidrig (h : Produkthandlung) (geheimnis erheblich vortat ausnahme : Wertung) (kenntnisAb : Option Datum) (tag : Datum) : Wertung :=
   let erfasst := match h with
     | .herstellenOderVerkaufen => true
     | .einfuhrOderLager v => v
-  und (ofBool (erfasst && schlechtglaeubig kenntnisAb tag)) (und erheblich vortat)
+  und (ofBool (erfasst && schlechtglaeubig kenntnisAb tag)) (und geheimnis (und erheblich (und vortat (nicht ausnahme))))
 
-/-- Verkaufen ist ab der Kenntnis verboten, Lagern nur, wenn es dem Verkauf dient. Beruht das Produkt nur zu einem kleinen Teil auf dem Geheimnis, greift Abs 4 nicht. -/
+/-- Verkaufen ist ab der Kenntnis verboten, Lagern nur, wenn es dem Verkauf dient. Beruht das Produkt nur zu einem kleinen Teil auf dem Geheimnis, greift Abs 4 nicht. Hat der Inhaber dem Händler zugestimmt, darf dieser verkaufen. -/
 theorem uwg_produkte :
     let k : Option Datum := some ⟨2026, 3, 10⟩
-    Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja k ⟨2026, 3, 9⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja k ⟨2026, 3, 10⟩ = .ja ∧ (Produkthandlung.einfuhrOderLager true).rechtswidrig .ja .ja k ⟨2026, 3, 10⟩ = .ja ∧ (Produkthandlung.einfuhrOderLager false).rechtswidrig .ja .ja k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .nein .ja k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .nein k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .offen .ja k ⟨2026, 3, 10⟩ = .offen := by
+    Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja .ja .nein k ⟨2026, 3, 9⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja .ja .nein k ⟨2026, 3, 10⟩ = .ja ∧ (Produkthandlung.einfuhrOderLager true).rechtswidrig .ja .ja .ja .nein k ⟨2026, 3, 10⟩ = .ja ∧ (Produkthandlung.einfuhrOderLager false).rechtswidrig .ja .ja .ja .nein k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .nein .ja .nein k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja .nein .nein k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .offen .ja .nein k ⟨2026, 3, 10⟩ = .offen ∧
+    Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja .ja .ja k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .nein .ja .ja .nein k ⟨2026, 3, 10⟩ = .nein ∧ Produkthandlung.herstellenOderVerkaufen.rechtswidrig .ja .ja .ja .offen k ⟨2026, 3, 10⟩ = .offen := by
   decide
 
 /-! ## Ansprüche (§§ 26e bis 26g) -/
@@ -174,8 +176,10 @@ inductive Anspruch where
   | unterlassung
   /-- Beseitigung. -/
   | beseitigung
-  /-- Schadenersatz mit entgangenem Gewinn. -/
+  /-- Ersatz des erlittenen Schadens. -/
   | schadenersatz
+  /-- Ersatz des Gewinns, der dem Inhaber entgangen ist. -/
+  | entgangenerGewinn
   /-- Entgelt wie für eine Einwilligung (§ 26e Abs 2). -/
   | entgelt
   /-- Den Gewinn, den der Verletzer gemacht hat. -/
@@ -222,6 +226,7 @@ def Streit.anspruch (s : Streit) : Anspruch → Ausgang
     | .offen => if entstanden = .besteht then .offen else entstanden
   | .beseitigung => folgeWenn (und s.inhaber (und s.verletzt s.verfuegung))
   | .schadenersatz | .entgelt => folgeWenn (und s.inhaber (und s.verletzt (und s.verschulden s.schaden)))
+  | .entgangenerGewinn => folgeWenn (und s.inhaber (und s.verletzt (und s.schaden (oder s.verschulden .offen))))
   | .gewinn => folgeWenn (und s.inhaber (und s.verletzt (oder s.verschulden .offen)))
   | .immateriell => folgeWenn (und s.inhaber (und s.verletzt (und s.billig (oder s.verschulden .offen))))
 
@@ -229,16 +234,16 @@ def Streit.anspruch (s : Streit) : Anspruch → Ausgang
 def kundenliste : Streit := ⟨.ja, .ja, .ja, .ja, .ja, .nein, .nein, .nein, .ja⟩
 
 /-- Alle Ansprüche. -/
-def ansprueche : List Anspruch := [.unterlassung, .beseitigung, .schadenersatz, .entgelt, .gewinn, .immateriell]
+def ansprueche : List Anspruch := [.unterlassung, .beseitigung, .schadenersatz, .entgangenerGewinn, .entgelt, .gewinn, .immateriell]
 
-/-- Bei der Kundenliste bestehen alle Ansprüche außer dem Ersatz des immateriellen Schadens. Ohne Verschulden bleiben Unterlassung und Beseitigung, der Gewinn ist offen. Droht die Verletzung erst, gibt es nur die Unterlassung. Wer nicht Inhaber ist, kann nichts verlangen. -/
+/-- Bei der Kundenliste bestehen alle Ansprüche außer dem Ersatz des immateriellen Schadens. Ohne Verschulden bleiben Unterlassung und Beseitigung; entgangener Gewinn, Gewinn des Verletzers und immaterieller Schaden sind offen. Ist noch nichts verletzt und droht es nur, gibt es allein die Unterlassung (§ 26f Abs 1 nennt auch die drohende Verletzung). Wer nicht Inhaber ist, kann nichts verlangen. -/
 theorem uwg_geheimnis_ansprueche :
-    ansprueche.map kundenliste.anspruch = [.besteht, .besteht, .besteht, .besteht, .besteht, .nichtGeregelt] ∧
-    ansprueche.map { kundenliste with verschulden := .nein, billig := .ja }.anspruch = [.besteht, .besteht, .nichtGeregelt, .nichtGeregelt, .offen, .offen] ∧
-    ansprueche.map { kundenliste with verletzt := .nein, billig := .ja }.anspruch = [.besteht, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt] ∧
-    ansprueche.map { kundenliste with droht := .nein, billig := .ja }.anspruch = [.besteht, .besteht, .besteht, .besteht, .besteht, .besteht] ∧
-    ansprueche.map { kundenliste with inhaber := .nein, billig := .ja }.anspruch = List.replicate 6 .nichtGeregelt ∧
-    { kundenliste with verfuegung := .nein }.anspruch .beseitigung = .nichtGeregelt ∧ { kundenliste with schaden := .nein }.anspruch .entgelt = .nichtGeregelt ∧ { kundenliste with schaden := .nein }.anspruch .gewinn = .besteht := by
+    ansprueche.map kundenliste.anspruch = [.besteht, .besteht, .besteht, .besteht, .besteht, .besteht, .nichtGeregelt] ∧
+    ansprueche.map { kundenliste with verschulden := .nein, billig := .ja }.anspruch = [.besteht, .besteht, .nichtGeregelt, .offen, .nichtGeregelt, .offen, .offen] ∧
+    ansprueche.map { kundenliste with verletzt := .nein, billig := .ja }.anspruch = (.besteht :: List.replicate 6 .nichtGeregelt) ∧
+    ansprueche.map { kundenliste with droht := .nein, billig := .ja }.anspruch = List.replicate 7 .besteht ∧
+    ansprueche.map { kundenliste with inhaber := .nein, billig := .ja }.anspruch = List.replicate 7 .nichtGeregelt ∧
+    { kundenliste with verfuegung := .nein }.anspruch .beseitigung = .nichtGeregelt ∧ { kundenliste with schaden := .nein }.anspruch .entgelt = .nichtGeregelt ∧ { kundenliste with schaden := .nein }.anspruch .entgangenerGewinn = .nichtGeregelt ∧ { kundenliste with schaden := .nein }.anspruch .gewinn = .besteht := by
   decide
 
 /-- Wird die Information allgemein bekannt, ohne dass der Beklagte etwas dafür kann, erlischt der Anspruch auf Unterlassung. Hat er sie selbst bekannt gemacht, bleibt er. Schadenersatz bleibt in beiden Fällen. -/
@@ -247,21 +252,21 @@ theorem uwg_unterlassung_erlischt :
     w.anspruch .unterlassung = .ausgeschlossen ∧ { w with zuzurechnen := .ja }.anspruch .unterlassung = .besteht ∧ { w with zuzurechnen := .offen }.anspruch .unterlassung = .offen ∧ { w with zuzurechnen := .offen, inhaber := .nein }.anspruch .unterlassung = .nichtGeregelt ∧ w.anspruch .schadenersatz = .besteht := by
   decide
 
-/-- § 26e Abs 3: Kann das Gericht statt Verbot oder Beseitigung eine Entschädigung auftragen? `antrag`: Der Beklagte beantragt es. `beginn`: erster Tag der Nutzung oder Offenlegung. `schadenUnverhaeltnismaessig`: Das Verbot träfe ihn unverhältnismäßig schwer. `ersatzAngemessen`: Die Entschädigung ist für den Kläger ein angemessener Ersatz. Auch bei `ja` entscheidet das Gericht.
+/-- § 26e Abs 3: Kann das Gericht statt Verbot oder Beseitigung eine Entschädigung auftragen? `antrag`: Der Beklagte beantragt es. `beginn`: erster Tag der Nutzung oder Offenlegung. `schadenUnverhaeltnismaessig`: Das Verbot träfe ihn unverhältnismäßig schwer. `ersatzAngemessen`: Die Entschädigung ist für den Kläger ein angemessener Ersatz. `ueberAndere`: Der Beklagte hat das Geheimnis über jemanden erfahren, der es rechtswidrig genutzt oder offengelegt hat; `kenntnisAb` ist der Tag, ab dem er das wusste oder wissen musste. Wer selbst rechtswidrig erworben hat, kann sich darauf nicht berufen. Auch bei `ja` entscheidet das Gericht.
     * @key p26e/abs3/satz1
     * @key p26e/abs3/z1
     * @key p26e/abs3/z2
     * @key p26e/abs3/z3 -/
-def entschaedigungMoeglich (antrag : Bool) (beginn : Datum) (kenntnisAb : Option Datum) (schadenUnverhaeltnismaessig ersatzAngemessen : Wertung) : Wertung :=
+def entschaedigungMoeglich (antrag : Bool) (ueberAndere : Wertung) (beginn : Datum) (kenntnisAb : Option Datum) (schadenUnverhaeltnismaessig ersatzAngemessen : Wertung) : Wertung :=
   let spaeterErfahren : Wertung := match kenntnisAb with
     | none => .nein
     | some k => if Datum.lt beginn k then .ja else if k = beginn then .offen else .nein
-  und (ofBool antrag) (und spaeterErfahren (und schadenUnverhaeltnismaessig ersatzAngemessen))
+  und (ofBool antrag) (und (und ueberAndere spaeterErfahren) (und schadenUnverhaeltnismaessig ersatzAngemessen))
 
-/-- Nutzung seit 1. Februar 2026, Kenntnis am 10. März: Eine Entschädigung ist möglich. Wer es schon am Tag davor wusste, muss aufhören. Ohne Antrag gibt es sie nicht. -/
+/-- Nutzung seit 1. Februar 2026, Kenntnis am 10. März: Eine Entschädigung ist möglich. Wer es schon am Tag davor wusste oder das Geheimnis selbst gestohlen hat, muss aufhören. Ohne Antrag gibt es sie nicht. -/
 theorem uwg_entschaedigung_statt_verbot :
     let b : Datum := ⟨2026, 2, 1⟩
-    entschaedigungMoeglich true b (some ⟨2026, 3, 10⟩) .ja .ja = .ja ∧ entschaedigungMoeglich true b (some ⟨2026, 2, 2⟩) .ja .ja = .ja ∧ entschaedigungMoeglich true b (some b) .ja .ja = .offen ∧ entschaedigungMoeglich true b (some ⟨2026, 1, 31⟩) .ja .ja = .nein ∧ entschaedigungMoeglich true b none .ja .ja = .nein ∧ entschaedigungMoeglich false b (some ⟨2026, 3, 10⟩) .ja .ja = .nein ∧ entschaedigungMoeglich true b (some ⟨2026, 3, 10⟩) .nein .ja = .nein ∧ entschaedigungMoeglich true b (some ⟨2026, 3, 10⟩) .ja .nein = .nein := by
+    entschaedigungMoeglich true .ja b (some ⟨2026, 3, 10⟩) .ja .ja = .ja ∧ entschaedigungMoeglich true .ja b (some ⟨2026, 2, 2⟩) .ja .ja = .ja ∧ entschaedigungMoeglich true .ja b (some b) .ja .ja = .offen ∧ entschaedigungMoeglich true .ja b (some ⟨2026, 1, 31⟩) .ja .ja = .nein ∧ entschaedigungMoeglich true .ja b none .ja .ja = .nein ∧ entschaedigungMoeglich false .ja b (some ⟨2026, 3, 10⟩) .ja .ja = .nein ∧ entschaedigungMoeglich true .ja b (some ⟨2026, 3, 10⟩) .nein .ja = .nein ∧ entschaedigungMoeglich true .ja b (some ⟨2026, 3, 10⟩) .ja .nein = .nein ∧ entschaedigungMoeglich true .nein b (some ⟨2026, 3, 10⟩) .ja .ja = .nein ∧ entschaedigungMoeglich true .offen b (some ⟨2026, 3, 10⟩) .ja .ja = .offen := by
   decide
 
 /-- § 26e Abs 4: Ist eine Klage an diesem Tag noch rechtzeitig? Drei Jahre ab Kenntnis von Verletzung und Verletzer (`kenntnis`, `none`: noch nicht bekannt), längstens sechs Jahre ab der Verletzung. `dauertAn`: Die Verletzung dauert an, oder eine Hemmung oder Unterbrechung ist behauptet; dann ist eine abgelaufene Frist `offen`. `none`: Verletzung vor dem 29. Jänner 2019, oder die Tage passen nicht zusammen.
@@ -317,10 +322,10 @@ inductive Aktenteil where
   | geheimerTeil
   deriving DecidableEq, Repr
 
-/-- § 26h Abs 2 Satz 3 bis 6: Darf der Gegner diesen Teil sehen? Den geheimen nur, wenn das Gericht die Offenlegung aufgetragen hat (Abs 3).
+/-- § 26h Abs 2 Satz 3 bis 6: Darf der Gegner diesen Teil sehen? Den geheimen nicht. Hat das Gericht aufgetragen, das Geheimnis offenzulegen (Abs 3), ist es `offen`.
     * @key p26h/abs2/satz3-6 -/
 def Aktenteil.einsicht (t : Aktenteil) (aufgetragen : Bool) : Ausgang :=
-  if t = .zusammenfassung || aufgetragen then .besteht else .ausgeschlossen
+  if t = .zusammenfassung then .besteht else if aufgetragen then .offen else .ausgeschlossen
 
 /-- § 26h Abs 3: Kann das Gericht die Offenlegung auftragen? `antrag`: Eine Partei hat das mit Begründung beantragt. `erforderlich`: Sie braucht die Kenntnis für ihre Rechtsverfolgung oder Verteidigung, auch gemessen am möglichen Schaden. `besteht` heißt: Das Gericht darf, der Text sagt „kann“.
     * @key p26h/abs3/satz1-2 -/
@@ -330,9 +335,9 @@ def offenlegungAuftragbar (antrag : Bool) (erforderlich : Wertung) : Ausgang :=
   | true, .ja => .besteht
   | true, .offen => .offen
 
-/-- Die Zusammenfassung sieht der Gegner immer, den geheimen Teil nur nach einem Auftrag des Gerichts. Diesen gibt es nur auf Antrag und nur, wenn der Gegner die Kenntnis braucht. -/
+/-- Die Zusammenfassung sieht der Gegner immer, den geheimen Teil nicht. Trägt das Gericht die Offenlegung auf, ist offen, ob er ihn dann einsehen darf. Diesen Auftrag gibt es nur auf Antrag und nur, wenn der Gegner die Kenntnis braucht. -/
 theorem uwg_akteneinsicht :
-    Aktenteil.zusammenfassung.einsicht false = .besteht ∧ Aktenteil.geheimerTeil.einsicht false = .ausgeschlossen ∧ Aktenteil.geheimerTeil.einsicht true = .besteht ∧
+    Aktenteil.zusammenfassung.einsicht false = .besteht ∧ Aktenteil.geheimerTeil.einsicht false = .ausgeschlossen ∧ Aktenteil.zusammenfassung.einsicht true = .besteht ∧ Aktenteil.geheimerTeil.einsicht true = .offen ∧
     offenlegungAuftragbar true .ja = .besteht ∧ offenlegungAuftragbar true .nein = .ausgeschlossen ∧ offenlegungAuftragbar true .offen = .offen ∧ offenlegungAuftragbar false .ja = .ausgeschlossen := by
   decide
 

@@ -44,16 +44,18 @@ Abfrage am 25. Dezember 2026 nach Norm: Zu §§ 32, 33d und 35 bis 38 sind alle 
 
 ## Nicht modelliert
 
-* @nicht-modelliert p32/abs3, p32/abs4: Wie eine Verordnung die Angaben im Einzelnen regeln kann.
-* @nicht-modelliert p33/abs1a: Zuständigkeit des Bundesamts für Eich- und Vermessungswesen; Verweise auf die EU-Marktüberwachung.
-* @nicht-modelliert p36/abs2: Wie die Behörde eine falsche Bezeichnung entfernt; § 33 Abs 3 bis 6 gelten entsprechend.
-* @nicht-modelliert p37/abs3, p37/abs4: Verständigung zwischen den Behörden; Zollstrafen bleiben daneben möglich.
-* @nicht-modelliert p41: Vergeltung bei schlechter Behandlung österreichischer Waren im Ausland; es braucht eine Verordnung der Bundesregierung.
-* @nicht-modelliert p42/abs1-2: Übergang für Klagen und Fristen aus der Zeit vor dem 23. Juli 1999.
-* @nicht-modelliert p43: Zuständige Ministerien und Anhörung der Kammern.
-* @nicht-modelliert p44/abs1-9, p44/abs11-15: Inkrafttreten; die Tage stehen in den Modulen, die sie brauchen.
-* @nicht-modelliert p45, art4: Welche EU-Richtlinien umgesetzt sind.
-* @nicht-modelliert p46: Sprachliche Gleichbehandlung.
+* @nicht-modelliert 10002665/p32/abs3, 10002665/p32/abs4: Wie eine Verordnung die Angaben im Einzelnen regeln kann.
+* @nicht-modelliert 10002665/p33/abs1a: Zuständigkeit des Bundesamts für Eich- und Vermessungswesen; Verweise auf die EU-Marktüberwachung.
+* @nicht-modelliert 10002665/p36/abs2: Wie die Behörde eine falsche Bezeichnung entfernt; § 33 Abs 3 bis 6 gelten entsprechend.
+* @nicht-modelliert 10002665/p37/abs3, 10002665/p37/abs4: Verständigung zwischen den Behörden; Zollstrafen bleiben daneben möglich.
+* @nicht-modelliert 10002665/p41: Vergeltung bei schlechter Behandlung österreichischer Waren im Ausland; es braucht eine Verordnung der Bundesregierung.
+* @nicht-modelliert 10002665/p42/abs1-2: Übergang für Klagen und Fristen aus der Zeit vor dem 23. Juli 1999.
+* @nicht-modelliert 10002665/p43: Zuständige Ministerien und Anhörung der Kammern.
+* @nicht-modelliert 10002665/p44/abs1-9, 10002665/p44/abs11-14: Inkrafttreten; die Tage stehen in den Modulen, die sie brauchen.
+* @nicht-modelliert 10002665/p45/t1, 10002665/p45/z1-6, 10002665/art4: Welche EU-Richtlinien umgesetzt sind.
+* @nicht-modelliert 10002665/p46: Sprachliche Gleichbehandlung.
+* @nicht-modelliert 10007517/p371c/abs1/satz2: Die Aufforderung der Behörde gilt als Verfolgungshandlung.
+* @nicht-modelliert 10007517/p371c/abs3-5: Wann eine Übertretung als geringfügig gilt und wann Beraten ausgeschlossen ist; das ist die Eingabe `ausnahme371c`.
 * Welche Angaben eine bestimmte Verordnung verlangt, etwa für Textilien oder Schuhe.
 * Was die Verordnung (EU) 2018/302 über Geoblocking im Einzelnen verbietet.
 
@@ -110,8 +112,8 @@ inductive Vorgabe where
 def vorgaben : List Vorgabe := [.mengeneinheiten, .verpackung, .name, .menge, .beschaffenheit, .pflege, .herkunft, .preis, .grundpreis, .bezeichnung]
 
 /-- § 32 Abs 1, 2, 5 und 6: Kann eine Verordnung nach § 32 das vorschreiben? `false` heißt: nicht auf Grund des § 32. Andere Gesetze, etwa das Preisauszeichnungsgesetz, können es erlauben.
-    * @key p32/abs1-2
-    * @key p32/abs5-6 -/
+    * @key 10002665/p32/abs1-2
+    * @key 10002665/p32/abs5-6 -/
 def verordnungMoeglich : Gegenstand → Vorgabe → Bool
   | .ware, v => decide (v ∉ [.preis, .grundpreis])
   | .lebensmittel, v => decide (v ∈ [.mengeneinheiten, .grundpreis])
@@ -138,8 +140,8 @@ inductive Warenfolge where
   deriving DecidableEq, Repr
 
 /-- § 33 Abs 2, 3 und 5: Was muss oder kann mit falsch gekennzeichneter Ware geschehen? `bestraft`: Jemand ist wegen der Kennzeichnung bestraft. `verfuegbar`: Er kann über die Ware verfügen. `nichtVerfolgbar`: Niemand kann verfolgt oder verurteilt werden. `fuerHandel`: Die Ware ist für den geschäftlichen Verkehr bestimmt. `behebbar`: Man kann sie richtigstellen, notfalls an der Verpackung.
-    * @key p33/abs2-3
-    * @key p33/abs5/satz1 -/
+    * @key 10002665/p33/abs2-3
+    * @key 10002665/p33/abs5/satz1 -/
 def warenfolge (bestraft verfuegbar nichtVerfolgbar fuerHandel : Bool) (behebbar : Wertung) : Warenfolge :=
   if (bestraft && verfuegbar) || (!bestraft && nichtVerfolgbar && fuerHandel) then
     match behebbar with | .ja => .richtigstellen | .nein => .verfall | .offen => .offen
@@ -151,12 +153,12 @@ theorem uwg_kennzeichnung_verfall :
   decide
 
 /-- § 33 Abs 4: Kann die Behörde die Ware schon während des Verfahrens beschlagnahmen? `vorschriftswidrig`: Sie entspricht der Verordnung nicht, und damit wurde die Übertretung begangen. `sicherung`: Es dient dazu, Richtigstellen oder Verfall zu sichern.
-    * @key p33/abs4 -/
+    * @key 10002665/p33/abs4 -/
 def beschlagnahmeMoeglich (vorschriftswidrig sicherung : Wertung) : Ausgang := folgeWenn (und vorschriftswidrig sicherung)
 
 /-- § 33 Abs 5 Satz 2 und Abs 6: Ein Beteiligter beschwert sich. Ist die Beschwerde möglich, und hält sie die Verfügung auf? `beschlagnahme`: Sie richtet sich gegen die Beschlagnahme. Sonst sagt § 33 dazu nichts, und es bleibt beim allgemeinen Verfahrensrecht.
-    * @key p33/abs5/satz2
-    * @key p33/abs6 -/
+    * @key 10002665/p33/abs5/satz2
+    * @key 10002665/p33/abs6 -/
 def beschwerde (beteiligt beschlagnahme : Bool) : Ausgang × Ausgang :=
   (if beteiligt then .besteht else .nichtGeregelt, if beschlagnahme then .ausgeschlossen else .nichtGeregelt)
 
@@ -166,8 +168,8 @@ theorem uwg_beschlagnahme :
   decide
 
 /-- § 42 Abs 3: Gelten für ein Verfahren nach § 33, das an diesem Tag anhängig wurde, die Regeln über die Marktüberwachung (Abs 1 und 1a in der Fassung vom 28. April 2023)? Sonst führt es die Bezirksverwaltungsbehörde weiter.
-    * @key p42/abs3
-    * @key p33/abs1 -/
+    * @key 10002665/p42/abs3
+    * @key 10002665/p33/abs1 -/
 def neueMarktueberwachung (anhaengigSeit : Datum) : Bool := Datum.le ⟨2023, 4, 28⟩ anhaengigSeit
 
 /-- Der erste Tag der neuen Regeln und der Tag davor. -/
@@ -191,14 +193,14 @@ structure Geoblocking where
   deriving DecidableEq, Repr
 
 /-- § 33d Abs 2 mit § 371c Abs 1 GewO: Muss die Behörde zuerst beraten und eine Frist setzen?
-    * @key p33d/abs2
+    * @key 10002665/p33d/abs2
     * @key 10007517/p371c/abs1/satz1 -/
 def Geoblocking.zuerstBeraten (g : Geoblocking) : Wertung :=
   let nach1 := und g.verstoss (und (ofBool g.kleinOderMittel) (und g.geringfuegig g.leichtesVerschulden))
   if g.ausnahme371c = .nein then nach1 else und nach1 .offen
 
 /-- § 33d Abs 1 und § 371c Abs 2 GewO: Darf er bestraft werden? `rechtzeitigBehoben`: Er hat innerhalb der gesetzten Frist alles in Ordnung gebracht; das zählt nur, wenn zuerst zu beraten war.
-    * @key p33d/abs1
+    * @key 10002665/p33d/abs1
     * @key 10007517/p371c/abs2 -/
 def Geoblocking.strafbar (g : Geoblocking) (rechtzeitigBehoben : Bool) : Wertung :=
   if rechtzeitigBehoben then und g.verstoss (nicht g.zuerstBeraten) else und g.verstoss (nicht (und g.zuerstBeraten .offen))
@@ -226,8 +228,8 @@ inductive Zollgrund where
   deriving DecidableEq, Repr
 
 /-- § 35, § 36 Abs 1: Kann das Zollamt die Ware bei Einfuhr oder Ausfuhr zurückhalten? `naehereRegeln`: Es gibt die Verordnung, die das im Einzelnen regelt. `liegtVor`: Der Grund liegt vor.
-    * @key p35
-    * @key p36/abs1 -/
+    * @key 10002665/p35
+    * @key 10002665/p36/abs1 -/
 def zurueckhalten (g : Zollgrund) (naehereRegeln : Bool) (liegtVor : Wertung) : Ausgang :=
   if g = .anderer || !naehereRegeln then .nichtGeregelt else folgeWenn liegtVor
 
@@ -247,7 +249,7 @@ inductive Zollfolge where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 1 und 2: Was muss das Zollamt an diesem Tag tun? `fristBis`: letzter Tag der angemessenen Frist, um den Mangel zu beheben. `behobenAm`: der Tag, an dem das geschehen ist.
-    * @key p37/abs1-2 -/
+    * @key 10002665/p37/abs1-2 -/
 def zollfolge (fristBis : Datum) (behobenAm : Option Datum) (tag : Datum) : Zollfolge :=
   if behobenAm.any (fun b => Datum.le b tag && Datum.le b fristBis) then .freigeben
   else if Datum.le tag fristBis then .abwarten

@@ -13,7 +13,7 @@ Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 24. Dezember 
 
 Dazu gerechnet: § 7a Abs 1 und 4 (`NOR40279753`), § 9 Abs 3 bis 5 (`NOR40245451`). § 9 verweist auf § 150 PatG (`NOR40059500`), § 151 PatG (`NOR12028805`), § 152 PatG (`NOR40059502`) und § 58 MSchG (`MarkSchG.Schutz`). Die übrigen Absätze der §§ 7a und 9 rechnet `UWG.Ansprueche`.
 
-* **Der Betrieb haftet für seine Leute:** Unlautere Werbung eines Mitarbeiters muss das Unternehmen abstellen, auch wenn die Leitung nichts davon wusste. Schadenersatz schuldet es nur, wenn sie davon wusste oder wissen musste.
+* **Der Betrieb haftet für seine Leute:** Unlautere Werbung eines Mitarbeiters muss das Unternehmen abstellen, auch wenn die Leitung nichts davon wusste. Nach § 18 schuldet es Schadenersatz nur, wenn sie davon wusste oder wissen musste. Andere Gesetze, etwa §§ 1313a und 1315 ABGB, können weiter gehen.
 * **Frist:** Wer Verstoß und Verletzer kennt, hat sechs Monate für die Klage auf Unterlassung, längstens drei Jahre. Solange der Verstoß dauert, läuft keine Frist.
 * **Auskunft:** Arbeiterkammer, VKI und ähnliche Stellen erfahren vom Telefon- oder Postanbieter, wer hinter einer geheimen Nummer oder einem Postfach steht.
 
@@ -27,7 +27,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 * **OGH RS0079809:** Diese rechtliche Möglichkeit muss sich »aus dem Wesen des Rechtsverhältnisses zum Dritten« ergeben. Der Unternehmer muss seine Verträge nicht so gestalten, dass er Einfluss bekommt.
 * **OGH RS0115631:** Die Handlung muss »in den gewerblichen Tätigkeitsbereich des Unternehmensinhabers« fallen.
 * **OGH RS0079924:** Dass der Verstoß dem Unternehmen nützt, »reicht für sich allein in der Regel zur Begründung einer Haftung nach § 18 UWG nicht aus.«
-* **OGH RS0143750** (4 Ob 76/25t vom 26. März 2026): Volltext gelesen. Eine Muttergesellschaft haftet nicht schon wegen der Beteiligung und auch nicht, weil sie Marken und Domains zur Verfügung stellt; es ist »auch zu fragen, ob „im Betrieb ihres Unternehmens“ gehandelt wurde.«
+* **OGH RS0143750** (4 Ob 76/25t vom 26. März 2026): Volltext gelesen. Eine Muttergesellschaft haftet nicht schon wegen der Beteiligung und auch nicht, weil sie Marken und Domains zur Verfügung stellt; es ist auch zu fragen, ob im Betrieb ihres eigenen Unternehmens gehandelt wurde.
 * **OGH RS0143752** (4 Ob 76/25t): Inhaber ist, wer »das Unternehmen kraft eigenen Rechts und im eigenen Namen betreibt.«
 * **OGH RS0079752:** »Bei einer juristischen Person bleibt die Haftung nach § 18 UWG auf diese selbst beschränkt und kann nicht auf ihre Organe ausgedehnt werden.«
 * **OGH RS0079491:** Organe haften für eigene Beteiligung und auch, »wenn ihnen der Wettbewerbsverstoß bekannt geworden ist und sie diesen nicht verhindert haben, obwohl sie dazu infolge ihrer Organstellung in der Lage gewesen wären.«
@@ -39,7 +39,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 * **OGH RS0079945:** Als bekannt gilt der Verletzer schon, wenn man ihn »in zumutbarer Weise ohne besondere Mühe« feststellen kann. Das Modell nimmt den Tag der Kenntnis als Angabe.
 * **OGH RS0104576:** Was erst mehr als sechs Monate nach Kenntnis zusätzlich eingeklagt wird, »ist […] bereits verjährt.«
 * **OGH RS0079947:** Die kurze Frist »gilt bloß für Unterlassungsansprüche aber nicht für Schadenersatzansprüche.«
-* **OGH RS0014254:** »Ablehnung der Verwirkungslehre auch im Wettbewerbsrecht.« Verwirken können Ansprüche nur nach § 9 Abs 5.
+* **OGH RS0014254:** »Ablehnung der Verwirkungslehre auch im Wettbewerbsrecht.«
 
 **Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu § 7a: Auf Unterlassung klagen können die ‚aktivlegitimierten juristischen Personen im Sinne des § 14 Abs. 1‘.
 
@@ -58,7 +58,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 * **§ 13:** Er nennt das Verschulden nicht. Für Schadenersatz gilt die allgemeine Regel des § 1295 ABGB.
 * **§ 9 Abs 5 „sinngemäß“:** § 58 MSchG betrifft jüngere registrierte Marken. Ob auch die Duldung eines nicht registrierten jüngeren Zeichens schadet, ist `offen`.
 * **§ 9 Abs 4** nennt § 150 Abs 3 und 4 PatG (doppeltes Entgelt, immaterieller Schaden) nicht. Das Modell antwortet beim doppelten Entgelt `nichtGeregelt`.
-* **Missbrauch durch Mitarbeiter** (§ 9 Abs 4 mit § 152 Abs 2 PatG): Das Entgelt schuldet nur der Inhaber. Wusste er nichts und hatte er nichts davon, sagt der Text nicht, ob stattdessen der Mitarbeiter zahlt: `offen`.
+* **Missbrauch durch Mitarbeiter** (§ 9 Abs 4 mit § 152 Abs 2 PatG): Das Entgelt schuldet nur der Inhaber. Wusste er nichts und hatte er nichts davon, sagt der Text nicht ausdrücklich, ob stattdessen der Mitarbeiter zahlt: `offen`. Der Aufbau spricht dafür: § 152 Abs 2 nimmt die Pflicht nur zugunsten des Mitarbeiters weg, und greift die Ausnahme, gilt wieder § 150 Abs 1 PatG für den Verletzer selbst.
 * **§ 152 Abs 2 PatG** nennt heute auch die Auskunft (§ 151a PatG); der Klammerausdruck in § 9 Abs 4 nennt nur die Unternehmerhaftung. Gerechnet ist nur das Entgelt.
 
 ## Zeitlicher Bereich
@@ -138,7 +138,7 @@ def inhaberHaftet (a : Anspruch) (v : Verstoss) (t : Taeter) (geschaeftlich kenn
   let schuld := match a with | .unterlassung => .ja | .schadenersatz => kenntnis
   folgeWenn (und (ofBool v.inListe) (und imBetrieb schuld))
 
-/-- Ein Verkäufer führt Kunden in die Irre, die Chefin weiß nichts davon: Der Betrieb muss es trotzdem abstellen, Schadenersatz schuldet er nicht. Für einen selbständigen Händler haftet der Hersteller nur, wenn er dessen Werbung rechtlich verhindern kann. -/
+/-- Ein Verkäufer führt Kunden in die Irre, die Chefin weiß nichts davon: Der Betrieb muss es trotzdem abstellen, Schadenersatz schuldet er nach § 18 nicht. Für einen selbständigen Händler haftet der Hersteller nur, wenn er dessen Werbung rechtlich verhindern kann. -/
 theorem uwg_inhaber_haftet :
     inhaberHaftet .unterlassung .unlautereWerbung .arbeitnehmer .ja .nein = .besteht ∧ inhaberHaftet .schadenersatz .unlautereWerbung .arbeitnehmer .ja .nein = .nichtGeregelt ∧ inhaberHaftet .schadenersatz .unlautereWerbung .arbeitnehmer .ja .ja = .besteht ∧ inhaberHaftet .schadenersatz .unlautereWerbung .arbeitnehmer .ja .offen = .offen ∧
     inhaberHaftet .unterlassung .unlautereWerbung (.andere .ja) .ja .nein = .besteht ∧ inhaberHaftet .unterlassung .unlautereWerbung (.andere .nein) .ja .ja = .nichtGeregelt ∧ inhaberHaftet .unterlassung .unlautereWerbung .arbeitnehmer .nein .ja = .nichtGeregelt := by
@@ -167,9 +167,9 @@ theorem uwg_organ_haftet :
 def nochForderbarCent (schaden anteil : Nat) (bezahlt : List Nat) : Nat :=
   ABGB.SchadenMehrere.haftungCent .solidarisch schaden anteil - bezahlt.sum
 
-/-- 9000 Euro Schaden, drei Verantwortliche: Jeder schuldet alles, auch wer nur zu einem Drittel beteiligt war. Hat einer 5000 bezahlt, schulden alle noch 4000. Mehr als den Schaden gibt es nicht. -/
+/-- 9000 Euro Schaden, drei Verantwortliche: Jeder schuldet alles, gleich wie groß sein Anteil ist. Hat einer 5000 bezahlt, schulden alle noch 4000. Mehr als den Schaden gibt es nicht. -/
 theorem uwg_mehrere_haften_ganz :
-    nochForderbarCent 900000 300000 [] = 900000 ∧ nochForderbarCent 900000 300000 [500000] = 400000 ∧ nochForderbarCent 900000 300000 [500000, 400000] = 0 := by
+    nochForderbarCent 900000 300000 [] = 900000 ∧ nochForderbarCent 900000 300000 [500000] = 400000 ∧ nochForderbarCent 900000 300000 [500000, 400000] = 0 ∧ nochForderbarCent 900000 900000 [500000] = 400000 ∧ nochForderbarCent 900000 0 [500000] = 400000 := by
   decide
 
 /-! ## Verjährung (§ 20) -/
@@ -260,12 +260,12 @@ structure Verlangen where
   verdacht : Wertung
   deriving DecidableEq, Repr
 
-/-- § 14a Abs 1 und 2: Muss der Post- oder Telekomanbieter Auskunft geben? Fehlt die Begründung, ist der Anspruch verloren (`ausgeschlossen`).
+/-- § 14a Abs 1 und 2: Muss der Post- oder Telekomanbieter Auskunft geben? Fehlt die Begründung, ist der Anspruch verloren (`ausgeschlossen`). Müsste der Anbieter erst nachforschen, ist er dazu nicht verpflichtet, auch `ausgeschlossen`.
     * @key p14a/abs1
     * @key p14a/abs2 -/
 def Verlangen.auskunft (v : Verlangen) : Ausgang :=
-  if v.werber = .andere || !v.schriftlich || !v.postfachOderGeheimnummer || !v.vorhanden then .nichtGeregelt
-  else if !v.begruendet then .ausgeschlossen
+  if v.werber = .andere || !v.schriftlich || !v.postfachOderGeheimnummer then .nichtGeregelt
+  else if !v.begruendet || !v.vorhanden then .ausgeschlossen
   else folgeWenn v.verdacht
 
 /-- § 14a Abs 3 Satz 1: Muss, wer die Auskunft bekommt, die angemessenen Kosten zahlen? Die Bundeswettbewerbsbehörde nicht. `none`: Diese Person kann keine Auskunft verlangen.
@@ -298,7 +298,7 @@ def geheimeNummer : Verlangen := ⟨.vki, true, true, true, true, .ja⟩
 /-- Die Arbeiterkammer, der VKI oder der Schutzverband erfahren, wem eine geheime Nummer gehört. Verbraucher und Mitbewerber haben diesen Anspruch nicht. Ohne Begründung gibt es keine Auskunft. -/
 theorem uwg_auskunft :
     geheimeNummer.auskunft = .besteht ∧ [Auskunftswerber.kammerOderOegb, .bundeswettbewerbsbehoerde, .schutzverband].all (fun w => { geheimeNummer with werber := w }.auskunft = .besteht) = true ∧ { geheimeNummer with werber := .andere }.auskunft = .nichtGeregelt ∧
-    { geheimeNummer with begruendet := false }.auskunft = .ausgeschlossen ∧ { geheimeNummer with schriftlich := false }.auskunft = .nichtGeregelt ∧ { geheimeNummer with postfachOderGeheimnummer := false }.auskunft = .nichtGeregelt ∧ { geheimeNummer with vorhanden := false }.auskunft = .nichtGeregelt ∧ { geheimeNummer with verdacht := .offen }.auskunft = .offen ∧
+    { geheimeNummer with begruendet := false }.auskunft = .ausgeschlossen ∧ { geheimeNummer with schriftlich := false }.auskunft = .nichtGeregelt ∧ { geheimeNummer with postfachOderGeheimnummer := false }.auskunft = .nichtGeregelt ∧ { geheimeNummer with vorhanden := false }.auskunft = .ausgeschlossen ∧ { geheimeNummer with verdacht := .offen }.auskunft = .offen ∧
     [Auskunftswerber.kammerOderOegb, .bundeswettbewerbsbehoerde, .vki, .schutzverband, .andere].map (·.zahltKosten) = [some true, some false, some true, some true, none] := by
   decide
 
@@ -427,7 +427,7 @@ def namensmissbrauch : ABGB.VerjaehrungSchadenersatz.Fall :=
   let k : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨2026, 3, 5⟩ }
   { handlung := ⟨2026, 3, 2⟩, schadenseintritt := ⟨2026, 3, 2⟩, schaden := k, schaediger := k, ursache := k, geburt := .volljaehrig, hindernis := .keines }
 
-/-- Geld kann man drei Jahre lang verlangen, bis 5. März 2029. Wer vorher auf Rechnungslegung klagt, wahrt die Frist auch für das Geld. -/
+/-- Geld kann man drei Jahre lang verlangen, bis 5. März 2029. Wer vorher auf Rechnungslegung klagt und diese Klage gehörig fortsetzt (§ 1497 ABGB), wahrt die Frist auch für das Geld. -/
 theorem uwg_rechnungslegung_unterbricht :
     geldklageRechtzeitig namensmissbrauch none .nein ⟨2029, 3, 5⟩ = some .ja ∧ geldklageRechtzeitig namensmissbrauch none .ja ⟨2029, 3, 6⟩ = some .nein ∧
     geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .ja ⟨2030, 1, 8⟩ = some .ja ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 6⟩) .ja ⟨2030, 1, 8⟩ = some .nein ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .nein ⟨2030, 1, 8⟩ = some .nein ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .offen ⟨2030, 1, 8⟩ = some .offen ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2028, 2, 2⟩) .ja ⟨2028, 2, 1⟩ = none := by

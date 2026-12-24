@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Besondere Fälle der Irreführung: Umweltaussagen, Rankings, Bewertungen, Verhaltenskodex (§ 2 Abs 3 bis 5 und 6a bis 6c, § 1 Abs 4 Z 12 und 14 UWG)
 
-Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 1 (`NOR40279746`), § 2 (`NOR40279748`). Frühere Fassungen von § 2: `NOR40091888`, `NOR40169932`, `NOR40245448`.
+Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. Titel des Gesetzes § 0 (`NOR40218109`), § 1 (`NOR40279746`), § 2 (`NOR40279748`). Frühere Fassungen von § 2: `NOR40091888`, `NOR40169932`, `NOR40245448`.
 
 * **Wer mit „klimaneutral bis 2035“ wirbt,** braucht einen genauen, öffentlichen und von außen geprüften Plan. Sonst ist die Werbung irreführend.
 * **Suchportale** müssen sagen, wonach sie die Treffer reihen. **Wer Bewertungen zeigt,** muss sagen, ob und wie er prüft, dass sie echt sind.
@@ -18,14 +18,14 @@ Die allgemeinen Tatbestände und den Anspruch rechnet `UWG.Geschaeftspraktik`.
 Abfrage am 24. Dezember 2026 nach Norm: § 2 736 (Justiz), davon § 2 Abs 3 13, Abs 4 4, Abs 5 5, Abs 6, 6a und 6b 0; VwGH: § 2 13; VfGH: § 2 1. Gelesen sind die Rechtssätze zu Abs 3 bis 6b.
 
 * **OGH RS0127266** (zu § 2 Abs 3 Z 1): Für Ansprüche wegen Verwechslung ist »Verkehrsgeltung der Ausstattung bzw des zur Kennzeichnung der Waren oder Dienstleistungen verwendeten Kennzeichens erforderlich.«
-* **OGH RS0124842:** Z 1 ist erfüllt, »wenn eine Produktverpackung, die geeignet ist, beim Verbraucher eine Herkunftsvorstellung auszulösen (also wettbewerbliche Eigenart besitzt), herkunftstäuschend nachgeahmt wird.«
+* **OGH RS0124842:** Z 1 ist erfüllt, »wenn eine Produktverpackung, die geeignet ist, beim Verbraucher eine Herkunftsvorstellung auszulösen (also wettbewerbliche Eigenart besitzt), herkunftstäuschend nachgeahmt wird.« Hier genügt die wettbewerbliche Eigenart; RS0127266 verlangt Verkehrsgeltung. Der Gesetzestext nennt nur die Verwechslungsgefahr.
 * **OGH RS0126780:** Ein Verstoß gegen Z 1 »kann von allen in § 14 Abs 1 und 2 UWG genannten Personen klageweise geltend gemacht werden«, nicht nur der nachgeahmte Mitbewerber.
 * **OGH RS0124472** (zu Abs 4): Es kommt darauf an, »ob wesentliche Umstände verschwiegen werden, die der Durchschnittsverbraucher zu einer informierten geschäftlichen Entscheidung benötigt« und ob sich das auswirken kann; dabei ist »den allenfalls beschränkten Möglichkeiten zur Informationsvermittlung Rechnung zu tragen.«
 * **OGH RS0124471:** Es genügt, dass die Werbung anlockt, auch wenn der Irrtum vor der endgültigen Entscheidung aufgeklärt wird.
 * **OGH RS0132621** (zu Abs 5): Es macht »keinen Unterschied, in welchem (rechtmäßig zustande gekommenen) Unionsrechtsakt die jeweilige Informationsanforderung normiert ist.«
 * **OGH RS0132620:** Ob eine Information »„vorenthalten“ wurde«, dazu enthält Abs 5 »keine Rechtsvermutung.«
 
-**Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu § 2 Abs 3 Z 4: Umweltaussagen über die Zukunft sollen untersagt werden, wenn sie ‚keine klaren, objektiven, öffentlich zugänglichen und überprüfbaren Verpflichtungen‘ haben. Zu Z 5: Es kommt darauf an, ob der Unternehmer etwas als Alleinstellungsmerkmal hervorhebt, das ‚nahezu allen Produkten in dieser Produktgruppe‘ fremd ist, etwa glutenfreies Wasser. ErläutRV 1530 BlgNR XXVII. GP zu Z 3: Zum Vergleich ‚sind […] mindestens zwei andere Mitgliedstaaten heranzuziehen‘; keine Irreführung, wenn Unterschiede leicht zu erkennen sind. Zu Abs 6a: Webshops, ‚die nur eigene Produkte anbieten‘, sind nicht umfasst. Zu Abs 6b: Zur Prüfung der Bewertung selbst ist der Unternehmer ‚nicht verpflichtet‘.
+**Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu § 2 Abs 3 Z 4: Umweltaussagen über die Zukunft sollen untersagt werden, wenn sie ‚keine klaren, objektiven, öffentlich zugänglichen und überprüfbaren Verpflichtungen‘ haben. Zu Z 5: Es kommt darauf an, ob der Unternehmer etwas als Alleinstellungsmerkmal hervorhebt, das ‚nahezu allen Produkten in dieser Produktgruppe‘ fremd ist, etwa glutenfreies Wasser. ErläutRV 1530 BlgNR XXVII. GP zu Z 3: Zum Vergleich ‚sind […] mindestens zwei andere Mitgliedstaaten heranzuziehen‘; keine Irreführung, ‚wenn die Unterschiede für Verbraucher leicht zu erkennen sind bzw. diese über die Unterschiede informiert wurden‘. Zu Abs 6a: Webshops, ‚die nur eigene Produkte anbieten‘, sind nicht umfasst. Zu Abs 6b: Zur Prüfung der Bewertung selbst ist der Unternehmer ‚nicht verpflichtet‘.
 
 ## Befunde
 
@@ -35,9 +35,10 @@ Abfrage am 24. Dezember 2026 nach Norm: § 2 736 (Justiz), davon § 2 Abs 3 13, 
 
 ## Auslegung
 
+* **Verwechslung** (§ 2 Abs 3 Z 1): Beide Rechtssätze verlangen, dass die Kunden in der Aufmachung einen Hinweis auf den Mitbewerber sehen. Ob dafür Verkehrsgeltung nötig ist oder Eigenart genügt, entscheidet das Modell nicht; es ist die Eingabe `bekannt`.
 * **„in anderen Mitgliedstaaten“** (§ 2 Abs 3 Z 3): Der Text sagt nicht, wie viele es sein müssen. Die Materialien verlangen zwei. Bei nur einem anderen Staat antwortet das Modell `offen`.
-* **§ 2 Abs 5 „sind … zu berücksichtigen“:** Fehlt im Medium der Platz und steht die Information anderswo, ist die Werbung nicht automatisch erlaubt. Das Modell antwortet `offen`.
-* **„Bis drei Jahre nach Inkrafttreten“** (§ 44 Abs 16): Der letzte Tag ist der 27. September 2029.
+* **§ 2 Abs 5 „sind … zu berücksichtigen“:** Fehlt im Medium der Platz oder die Zeit, zählt das mit, und auch, ob die Information anderswo steht. Wie viel, sagt der Text nicht. Das Modell antwortet dann immer `offen`.
+* **‚Bis drei Jahre nach Inkrafttreten‘** (§ 44 Abs 16): Der letzte Tag ist der 27. September 2029.
 * **Alle Fälle** des Abs 3 und 4 sind nur irreführend, wenn sie jemanden zu einer Entscheidung veranlassen können, die er sonst nicht getroffen hätte.
 
 ## Zeitlicher Bereich
@@ -46,8 +47,10 @@ Abfrage am 24. Dezember 2026 nach Norm: § 2 736 (Justiz), davon § 2 Abs 3 13, 
 
 ## Nicht modelliert
 
+* @nicht-modelliert p0: Titel und Änderungsverlauf des Gesetzes.
 * @nicht-modelliert p1/abs4/z1-11, p1/abs4/z13, p1/abs4/z15-17: Begriffe ohne eigene Rechtsfolge; sie sind Eingaben oder im Text der Eingaben erklärt.
 * @nicht-modelliert p1/abs6: Vorrang besonderer Regeln des Unionsrechts; welche das sind, sagt der Absatz nicht.
+* Vorbeugende Klagen gegen Ware, die noch nicht in Verkehr ist: `warenansprueche` antwortet mit `none`.
 * Der Anhang (schwarze Liste) mit den Verboten zu Siegeln und allgemeinen Umweltaussagen: siehe `UWG.SchwarzeListe`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -135,7 +138,7 @@ theorem uwg_klimaversprechen :
     (Fall.zukunft { klimaneutral2035 with umweltaussage := .nein }).irrefuehrend .ja t = some .nein ∧ (Fall.zukunft klimaneutral2035).irrefuehrend .nein t = some .nein ∧ (Fall.zukunft klimaneutral2035).irrefuehrend .ja ⟨2026, 9, 26⟩ = none := by
   decide
 
-/-- „Glutenfreies Mineralwasser“ ist seit 27. September 2026 irreführend, wenn es Kunden beeinflussen kann: Wasser enthält nie Gluten. -/
+/-- ‚Glutenfreies Mineralwasser‘ ist seit 27. September 2026 irreführend, wenn es Kunden beeinflussen kann: Wasser enthält nie Gluten. -/
 theorem uwg_irrelevanter_vorteil :
     (Fall.vorteil .ja .nein).irrefuehrend .ja ⟨2026, 9, 27⟩ = some .ja ∧ (Fall.vorteil .ja .nein).irrefuehrend .ja ⟨2026, 9, 26⟩ = none ∧ (Fall.vorteil .nein .nein).irrefuehrend .ja ⟨2026, 9, 27⟩ = some .nein ∧ (Fall.vorteil .ja .ja).irrefuehrend .ja ⟨2026, 9, 27⟩ = some .nein := by
   decide
@@ -171,26 +174,26 @@ theorem uwg_ranking_bewertungen :
     (Dienst.nachhaltigkeitsvergleich true true true).informationFehlt t = some false ∧ (Dienst.nachhaltigkeitsvergleich false true true).informationFehlt t = some true ∧ (Dienst.nachhaltigkeitsvergleich true false true).informationFehlt t = some true ∧ (Dienst.nachhaltigkeitsvergleich true true false).informationFehlt ⟨2026, 9, 27⟩ = some true ∧ (Dienst.nachhaltigkeitsvergleich true true false).informationFehlt ⟨2026, 9, 26⟩ = none := by
   decide
 
-/-- § 2 Abs 4 Z 1 und Abs 5: Wird eine wesentliche Information vorenthalten? `wesentlich`: Der Kunde braucht sie für seine Entscheidung. `unionsrecht`: Das EU-Recht schreibt sie für Werbung vor; dann gilt sie immer als wesentlich. `platzFehlt` und `anderswo`: Das Medium lässt keinen Platz, und der Unternehmer gibt sie auf anderem Weg.
+/-- § 2 Abs 4 Z 1 und Abs 5: Wird eine wesentliche Information vorenthalten? `wesentlich`: Der Kunde braucht sie für seine Entscheidung. `unionsrecht`: Das EU-Recht schreibt sie für Werbung vor; dann gilt sie immer als wesentlich. `platzFehlt`: Das Medium lässt dafür zu wenig Platz oder Zeit; das ist zu berücksichtigen, auch ob die Information anderswo steht. Dann ist das Ergebnis `offen`.
     * @key p2/abs4/z1
     * @key p2/abs5/satz1-2 -/
-def vorenthalten (wesentlich unionsrecht genannt : Wertung) (platzFehlt anderswo : Bool) : Wertung :=
-  und (oder wesentlich unionsrecht) (und (nicht genannt) (if platzFehlt && anderswo then .offen else .ja))
+def vorenthalten (wesentlich unionsrecht genannt : Wertung) (platzFehlt : Bool) : Wertung :=
+  und (oder wesentlich unionsrecht) (und (nicht genannt) (if platzFehlt then .offen else .ja))
 
-/-- § 2 Abs 4 Z 2: Ist eine wesentliche Information zwar vorhanden, aber versteckt, unklar oder zu spät? Oder erkennt man nicht, dass es Werbung ist? `ausUmstaenden`: Der kommerzielle Zweck ergibt sich schon aus den Umständen.
+/-- § 2 Abs 4 Z 2 und Abs 5: Ist eine wesentliche Information (`wesentlich`, `unionsrecht` wie bei `vorenthalten`) zwar vorhanden, aber versteckt, unklar oder zu spät? Oder erkennt man nicht, dass es Werbung ist? `ausUmstaenden`: Der kommerzielle Zweck ergibt sich schon aus den Umständen.
     * @key p2/abs4/z2 -/
-def verschleiert (wesentlich verstecktUnklarOderSpaet zweckNichtKenntlich ausUmstaenden : Wertung) : Wertung :=
-  oder (und wesentlich verstecktUnklarOderSpaet) (und zweckNichtKenntlich (nicht ausUmstaenden))
+def verschleiert (wesentlich unionsrecht verstecktUnklarOderSpaet zweckNichtKenntlich ausUmstaenden : Wertung) : Wertung :=
+  oder (und (oder wesentlich unionsrecht) verstecktUnklarOderSpaet) (und zweckNichtKenntlich (nicht ausUmstaenden))
 
 /-- § 2 Abs 4: Ist die Praktik wegen fehlender oder verschleierter Information irreführend?
     * @key p2/abs4/satz1
     * @key p2/abs4/s1 -/
 def irrefuehrendAbs4 (vorenthalten verschleiert veranlasst : Wertung) : Wertung := und (oder vorenthalten verschleiert) veranlasst
 
-/-- Unmarkierte Werbung einer Influencerin ist irreführend, wenn man den Werbezweck nicht erkennt. Kleingedrucktes, das niemand lesen kann, hilft nicht. Passt eine Information nicht auf das Plakat und steht sie auf der Website, ist es offen. -/
+/-- Unmarkierte Werbung einer Influencerin ist irreführend, wenn man den Werbezweck nicht erkennt. Kleingedrucktes, das niemand lesen kann, hilft nicht. Passt eine Information nicht auf das Plakat, ist es offen, auch wenn sie auf der Website steht. -/
 theorem uwg_unklare_information :
-    irrefuehrendAbs4 .nein (verschleiert .nein .nein .ja .nein) .ja = .ja ∧ verschleiert .nein .nein .ja .ja = .nein ∧ verschleiert .ja .ja .nein .nein = .ja ∧ verschleiert .nein .ja .nein .nein = .nein ∧
-    vorenthalten .ja .nein .nein false false = .ja ∧ vorenthalten .nein .ja .nein false false = .ja ∧ vorenthalten .nein .nein .nein false false = .nein ∧ vorenthalten .ja .nein .ja false false = .nein ∧ vorenthalten .ja .nein .nein true true = .offen ∧ vorenthalten .ja .nein .nein true false = .ja ∧ vorenthalten .ja .nein .nein false true = .ja ∧
+    irrefuehrendAbs4 .nein (verschleiert .nein .nein .nein .ja .nein) .ja = .ja ∧ verschleiert .nein .nein .nein .ja .ja = .nein ∧ verschleiert .ja .nein .ja .nein .nein = .ja ∧ verschleiert .nein .ja .ja .nein .nein = .ja ∧ verschleiert .nein .nein .ja .nein .nein = .nein ∧ verschleiert .ja .nein .nein .nein .nein = .nein ∧
+    vorenthalten .ja .nein .nein false = .ja ∧ vorenthalten .nein .ja .nein false = .ja ∧ vorenthalten .nein .nein .nein false = .nein ∧ vorenthalten .ja .nein .ja false = .nein ∧ vorenthalten .ja .nein .nein true = .offen ∧ vorenthalten .ja .nein .ja true = .nein ∧
     irrefuehrendAbs4 .ja .nein .ja = .ja ∧ irrefuehrendAbs4 .ja .nein .nein = .nein := by
   decide
 
@@ -208,20 +211,21 @@ theorem uwg_ranking_fehlt_irrefuehrend :
 def allgemeineUmweltaussage (umweltaussage : Wertung) (inWorten aufSiegel : Bool) (naeherErklaert : Wertung) : Wertung :=
   und umweltaussage (und (ofBool (inWorten && !aufSiegel)) (nicht naeherErklaert))
 
-/-- § 1 Abs 4 Z 14: Ist das System hinter einem Siegel ein „Zertifizierungssystem“? Es muss öffentlich einsehbare Bedingungen haben, allen offenstehen (lit a), mit Fachleuten erarbeitet sein (lit b), bei Verstößen den Entzug vorsehen (lit c) und von einem unabhängigen Dritten überwacht werden (lit d).
+/-- § 1 Abs 4 Z 14: Ist das System hinter einem Siegel ein „Zertifizierungssystem“? `durchDritte`: Dritte prüfen und zertifizieren, dass Produkt, Verfahren oder Betrieb die Anforderungen erfüllt. `oeffentlich`: Die Bedingungen sind öffentlich einsehbar. `allenOffen` (lit a): Es steht allen geeigneten Unternehmern zu fairen Bedingungen offen. `gemeinsamErarbeitet` (lit b): Die Anforderungen sind mit Sachverständigen und Interessenträgern abgesprochen. `beiVerstoessen` (lit c): Es gibt ein Verfahren für Verstöße, und das Siegel kann entzogen oder ausgesetzt werden. `unabhaengigUeberwacht` (lit d): Ein kompetenter, unabhängiger Dritter überwacht in einem objektiven Verfahren.
     * @key p1/abs4/z14 -/
-def zertifizierungssystem (oeffentlich allenOffen mitFachleuten entzug unabhaengigUeberwacht : Wertung) : Wertung :=
-  und oeffentlich (und allenOffen (und mitFachleuten (und entzug unabhaengigUeberwacht)))
+def zertifizierungssystem (durchDritte oeffentlich allenOffen gemeinsamErarbeitet beiVerstoessen unabhaengigUeberwacht : Wertung) : Wertung :=
+  und durchDritte (und oeffentlich (und allenOffen (und gemeinsamErarbeitet (und beiVerstoessen unabhaengigUeberwacht))))
 
-/-- „Klimafreundliche Verpackung“ ist eine allgemeine Umweltaussage. „100 % der Energie für diese Verpackung stammen aus erneuerbaren Quellen“ erklärt sich selbst und ist keine. Ein Siegel, das sich eine Firma selbst ausstellt, hat kein Zertifizierungssystem. -/
+/-- ‚Klimafreundliche Verpackung‘ ist eine allgemeine Umweltaussage. ‚100 % der Energie für diese Verpackung stammen aus erneuerbaren Quellen‘ erklärt sich selbst und ist keine. Ein Siegel, das sich eine Firma selbst ausstellt, hat kein Zertifizierungssystem. -/
 theorem uwg_umweltaussage_und_siegel :
     allgemeineUmweltaussage .ja true false .nein = .ja ∧ allgemeineUmweltaussage .ja true false .ja = .nein ∧ allgemeineUmweltaussage .ja true true .nein = .nein ∧ allgemeineUmweltaussage .ja false false .nein = .nein ∧ allgemeineUmweltaussage .nein true false .nein = .nein ∧
-    zertifizierungssystem .ja .ja .ja .ja .nein = .nein ∧ zertifizierungssystem .ja .ja .ja .ja .ja = .ja ∧ zertifizierungssystem .nein .ja .ja .ja .ja = .nein ∧ zertifizierungssystem .ja .nein .ja .ja .ja = .nein ∧ zertifizierungssystem .ja .ja .nein .ja .ja = .nein ∧ zertifizierungssystem .ja .ja .ja .nein .ja = .nein := by
+    zertifizierungssystem .ja .ja .ja .ja .ja .nein = .nein ∧ zertifizierungssystem .ja .ja .ja .ja .ja .ja = .ja ∧ zertifizierungssystem .nein .ja .ja .ja .ja .ja = .nein ∧ zertifizierungssystem .ja .nein .ja .ja .ja .ja = .nein ∧ zertifizierungssystem .ja .ja .nein .ja .ja .ja = .nein ∧ zertifizierungssystem .ja .ja .ja .nein .ja .ja = .nein ∧ zertifizierungssystem .ja .ja .ja .ja .nein .ja = .nein := by
   decide
 
 /-! ## Übergang für alte Waren (§ 44 Abs 16) -/
 
-/-- § 44 Abs 16 dritter Satz: Können zivilrechtliche Ansprüche wegen der Regeln vom 27. September 2026 bei dieser Ware geltend gemacht werden? `inVerkehr`: Tag, an dem sie in Verkehr gebracht wurde. `klage`: Tag der Geltendmachung. `none`: vor dem 27. September 2026, oder die Ware war am Tag der Klage noch nicht in Verkehr. -/
+/-- § 44 Abs 16 dritter Satz: Können zivilrechtliche Ansprüche wegen der Regeln vom 27. September 2026 bei dieser Ware geltend gemacht werden? `inVerkehr`: Tag, an dem sie in Verkehr gebracht wurde. `klage`: Tag der Geltendmachung. `none`: vor dem 27. September 2026, oder die Ware war am Tag der Klage noch nicht in Verkehr.
+    * @key p44/abs16/satz3 -/
 def warenansprueche (inVerkehr klage : Datum) : Option Bool :=
   if Datum.lt klage novelle2026 || Datum.lt klage inVerkehr then none
   else some (Datum.lt novelle2026 inVerkehr || Datum.lt ⟨2029, 9, 27⟩ klage)
