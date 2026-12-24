@@ -66,3 +66,7 @@ Klasse 3: `BUAG/Abfertigung.abfertigungVerfallen` sagt nach drei Jahren `ja`, oh
 sagt, dass § 13g auf die gerichtliche Geltendmachung abstellt; der Modulkopf zählte den Rechtssatz nur und meldete an anderer Stelle, zu
 §§ 13c und 13g gebe es keine. Die Lücke bestand schon vor dem Beitrag. Erledigt: RS0052529 und RS0106134 stehen im Abschnitt
 `## Rechtsprechung`, die Annahme (keine Klage innerhalb der Frist) steht im Docstring der Funktion und unter `## Nicht modelliert`.
+
+Klasse 3: `WEG/Minderheit.antragInFrist` gab für einen Anschlag vor dem Jahr 2000 immer `ja`, weil die Tageszählung erst dort beginnt (der
+frühere Vergleich ohne Kalender rechnete auch davor). Erledigt: `offen` für ein Ereignis vor 2000, mit Beispiel an der Grenze; in
+`BUAG/Abfertigung` steht die Grenze bei den Annahmen.

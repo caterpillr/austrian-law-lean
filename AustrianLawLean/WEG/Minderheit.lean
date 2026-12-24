@@ -171,9 +171,15 @@ open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 def antragsfristEnde (k : Fristkalender) (start : Tag) (n : Nat) : Ende :=
   Regel.zivilrecht.ende k (Datum.toTag (start.fristende n))
 
-/-- Ist ein Antrag am Tag `heute` in der Frist von `n` Monaten ab `start`? Vor dem Ereignis `nein` (wie `Frist.innerhalb`). -/
+/-- Ist ein Antrag am Tag `heute` in der Frist von `n` Monaten ab `start`? Vor dem Ereignis `nein` (wie `Frist.innerhalb`).
+    Für ein Ereignis vor dem Jahr 2000 `offen`: Die Tageszählung beginnt dort, und das WEG 2002 gilt erst seit 1. Juli 2002. -/
 def antragInFrist (start heute : Tag) (n : Nat) (k : Fristkalender) : Wertung :=
-  if start.hoechstens heute then (antragsfristEnde k start n).rechtzeitig (Datum.toTag heute) else .nein
+  if start.jahr < 2000 then .offen
+  else if start.hoechstens heute then (antragsfristEnde k start n).rechtzeitig (Datum.toTag heute) else .nein
+
+/-- Grenze der Tageszählung: Anschlag am 31. Dezember 1999 `offen`, am 1. Jänner 2000 wird gerechnet. -/
+example : antragInFrist ⟨1999, 12, 31⟩ ⟨2003, 1, 1⟩ 1 argKalender = .offen ∧
+    antragInFrist ⟨2000, 1, 1⟩ ⟨2003, 1, 1⟩ 1 argKalender = .nein := by decide +kernel
 
 /-- § 24 Abs 6: Ein Monat ab dem Anschlag des Beschlusses im Haus. `heute` ist der Tag des Antrags. -/
 def anfechtungInFrist (anschlag heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
@@ -199,18 +205,19 @@ def aufhebungsantragRechtzeitig (verstaendigt : Bool) (anschlag heute : Tag) (k 
 def antragGegenMehrheitseigentuemerInFrist (erkennbar heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
   antragInFrist erkennbar heute 3 k
 
-/-- Wer spätestens am rechnerischen Tag beantragt, ist in jedem Kalender in der Frist: Die Verschiebung über freie Tage
+/-- Wer spätestens am rechnerischen Tag beantragt, ist in jedem Kalender in der Frist (Ereignis ab dem Jahr 2000): Die Verschiebung über freie Tage
     verlängert sie nur. -/
 theorem antrag_bis_rechnerisch_rechtzeitig (start heute : Tag) (n : Nat) (k : Fristkalender)
-    (hv : start.hoechstens heute = true) (h : Datum.toTag heute ≤ Datum.toTag (start.fristende n)) :
+    (h2000 : 2000 ≤ start.jahr) (hv : start.hoechstens heute = true) (h : Datum.toTag heute ≤ Datum.toTag (start.fristende n)) :
     antragInFrist start heute n k = .ja := by
-  simp only [antragInFrist, hv, ite_true, antragsfristEnde]
+  have hj : ¬ start.jahr < 2000 := Nat.not_lt.mpr h2000
+  simp only [antragInFrist, hj, hv, ite_true, ite_false, antragsfristEnde]
   exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
     (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
 
 /-- Anwendung: Anschlag am 15. März 2027, Antrag am 9. April. -/
 example : anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 9⟩ = .ja :=
-  antrag_bis_rechnerisch_rechtzeitig _ _ _ _ (by decide) (by decide +kernel)
+  antrag_bis_rechnerisch_rechtzeitig _ _ _ _ (by decide) (by decide) (by decide +kernel)
 
 /-- Anschlag am 31. Jänner 2027: Das rechnerische Ende 28. Februar ist ein Sonntag, ein Antrag am Montag, 1. März ist
     noch in der Frist, am 2. März nicht mehr. Anschlag am 15. März: 15. April (Donnerstag) ist noch in der Frist,
@@ -251,6 +258,8 @@ theorem frist_verlaengert_sich :
 theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.gueltig = true) (h2000 : 2000 ≤ a.jahr)
     (hja : aufhebungsantragRechtzeitig true a h k = .ja) : aufhebungsantragRechtzeitig false a h k = .ja := by
   unfold aufhebungsantragRechtzeitig antragInFrist at hja ⊢
+  have hj : ¬ a.jahr < 2000 := Nat.not_lt.mpr h2000
+  simp only [hj, ite_false] at hja ⊢
   cases hv : a.hoechstens h with
   | false => simp [hv] at hja
   | true =>

@@ -64,6 +64,7 @@ Zu §§ 13a und 13d keine Rechtssätze gefunden; kein Praxisfall (kein gefestigt
   24. Dezember 2026: ein Rechtssatz zu § 13g, RS0052529, zwei zu § 13c, keiner zum Fristende). Das BUAG verweist nicht auf das AVG. Beide Paragraphen
   wurden in der heute geltenden Fassung gelesen; § 13g gilt seit 1. Jänner 2001, § 13c Abs 8 nennt seit 1. April 2021 dieselben Fristen (ältere
   Fassungen nicht gelesen). Die Fristenhemmung im Frühjahr 2020 ist nicht modelliert.
+  Die Tageszählung beginnt mit dem Jahr 2000: Für frühere Tage sagen die Fristfunktionen nichts Verlässliches (§ 13g gilt in dieser Fassung ohnehin erst seit 2001).
 
 ## Befunde
 
