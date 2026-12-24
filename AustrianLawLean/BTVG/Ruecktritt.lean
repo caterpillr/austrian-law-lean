@@ -97,7 +97,7 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
   Lesart; die Gegenlesart zeigt `hoechstfrist_gegenlesart`).
 * **Die 14 Tage laufen frühestens ab Vertragsschluss** (`info_vor_vertrag_wie_bei_vertrag`): Ist die Information zwar vor dem
   Vertrag, aber zu spät (weniger als eine Woche vor der Erklärung) gekommen, endet die Frist rechnerisch an Tag 14, wie bei
-  einer Information am Tag des Vertragsschlusses (`grenze_samstag`).
+  einer Information am Tag des Vertragsschlusses (`samstag_als_fristende`).
 * **Ab Tag 29 schneidet die Sechs-Wochen-Grenze die 14 Tage ab** (`kappe_ab_tag_28`, `kappe_grenze`): Ab einer Information an
   Tag 28 endet die Frist immer an Tag 42; an Tag 28 sind das noch genau 14 Tage, ab Tag 29 weniger (an Tag 35: sieben Tage,
   `spaete_info_sieben_tage`). Das Ende der Frist rückt durch eine spätere Information nie nach vorn
@@ -191,7 +191,7 @@ def pruefen (w : Wertung) (schluss : Nat) (vorlaufTage : Option Nat) (infoTag : 
 /-- **Samstag als Fristende, beidseitig (Art 5):** Information und Belehrung am Tag des Vertragsschlusses (zu spät, das Recht entsteht), Vertragsschluss am Samstag,
     10. Juli 2027: Tag 14 ist Samstag, 24. Juli; das Ende rückt auf Montag, 26. Juli (Tag 16). Tag 14 bis 16 rechtzeitig, Tag 17 verspätet.
     Ein Vertragsschluss am Montag, 12. Juli 2027: Tag 14 ist Montag, 26. Juli, Tag 15 verspätet. -/
-theorem grenze_samstag :
+theorem samstag_als_fristende :
     pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 14 = .rechtzeitig ∧
     pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 15 = .rechtzeitig ∧
     pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) (some 2) (some 0) 16 = .rechtzeitig ∧
