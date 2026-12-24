@@ -99,18 +99,12 @@ andere Inhalte.
 
 ## Spannungen
 
-### `stimmen123`: Voll eingezahlte Aktien neben teileingezahlten
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Abs 3 gilt nur, ‚wenn noch auf keine Aktie die volle Einlage geleistet‘ ist. Ist auf irgendeine Aktie voll eingezahlt und bestimmt die Satzung keinen früheren
-Beginn, bleibt nach Abs 1 nur die vollständige Einlage: Teileingezahlte Aktien haben dann kein Stimmrecht. Nennbetragsaktien sind nicht gerechnet.
-
-### `vorabStimmenNichtig126`: Anderer Inhalt
-
-Wann der Beschluss einen anderen Inhalt hat, ist eine Eingabe; nach dem Wortlaut genügt jede Abweichung.
-
-### `beschlussOhneNiederschrift120`: Folgen weiterer Mängel
-
-Das Modul beurteilt nur das Fehlen der notariellen Niederschrift. Anfechtung und Nichtigkeit (§§ 195 ff) folgen in einem späteren Paket.
+* `stimmen123`: Abs 3 gilt nur, ‚wenn noch auf keine Aktie die volle Einlage geleistet‘ ist. Ist auf irgendeine Aktie voll eingezahlt und bestimmt die Satzung keinen
+  früheren Beginn, bleibt nach Abs 1 nur die vollständige Einlage: Teileingezahlte Aktien haben dann kein Stimmrecht. Nennbetragsaktien sind nicht gerechnet.
+* `fernstimmeWirksam126`: Wann der Beschluss einen anderen Inhalt hat, ist eine Eingabe; nach dem Wortlaut genügt jede Abweichung.
+* `niederschrift120`: Gerechnet ist nur das Fehlen der notariellen Niederschrift; Anfechtung und Nichtigkeit (§§ 195 ff) folgen in einem späteren Paket.
 
 ## Befunde
 
@@ -120,6 +114,7 @@ Das Modul beurteilt nur das Fehlen der notariellen Niederschrift. Anfechtung und
 * **Teileingezahlte Aktien (`teileinzahlung_beispiele123`):** Solange keine Aktie voll bezahlt ist, zählt das Verhältnis der Einzahlungen; danach nur die voll bezahlten, außer die Satzung sieht den früheren Beginn vor.
 * **Selbst betroffen darf man nicht mitstimmen (`stimmverbot_beispiele125`),** auch nicht durch einen anderen. Anders als bei der GmbH gilt das nicht schon bei Verträgen mit der Gesellschaft (`unterschied_gmbh125`).
 * **Briefwahl und Fernabstimmung verlieren die Gültigkeit, wenn der Beschluss geändert wird (`fernstimme_beispiele126`).**
+* **Ruhen und Stimmverbot (`stimmverbot_beispiele125`):** Ein Ruhen nach der Satzung gilt für jeden Beschluss.
 
 **Annahmen:** (1) Stückaktien; Einzahlungen je Aktie in Cent. (2) Betroffenheit, Erforderlichkeit und Nachteil sind Wertungen als Eingaben.
 
@@ -127,10 +122,10 @@ Das Modul beurteilt nur das Fehlen der notariellen Niederschrift. Anfechtung und
 
 * Die Anfechtung und Nichtigkeit von Beschlüssen (§§ 195 ff), die Durchsetzung des Auskunftsrechts und frühere Fassungen.
 * @nicht-modelliert p116/abs2/satz1: Anwesenheit ‚tunlichst‘; keine durchsetzbare Schwelle.
+* @nicht-modelliert p116/abs2/satz2: Die Satzung kann die Zuschaltung gestatten; das Ergebnis wäre nur diese Eingabe selbst.
 * @nicht-modelliert p118/abs2: Grundsatz der gewissenhaften und getreuen Rechenschaft; unbestimmter Maßstab ohne eigenes Ergebnis.
 * @nicht-modelliert p120/abs4: Pflicht des Vorstands zur unverzüglichen Einreichung beim Firmenbuch.
 * @nicht-modelliert p126/abs1/satz4: Pflicht, das Widerspruchsverfahren zu regeln.
-* @nicht-modelliert p126/abs2/satz1: Registrierungspflicht.
 * @nicht-modelliert p126/abs2/satz2: Empfangsbestätigung.
 * @nicht-modelliert p126/abs3: Geheimhaltung des Stimmverhaltens.
 * @nicht-modelliert p127/abs2/satz2: Vermerk des Einlangens.
@@ -169,11 +164,6 @@ def leitung116 (tag : Datum) (vorsitzenderAnwesend stellvertreterAnwesend : Bool
     if vorsitzenderAnwesend then .vorsitzenderDesAufsichtsrats else if stellvertreterAnwesend then .stellvertreter
     else .notarBisZurWahlEinesVorsitzenden)
 
-/-- **§ 116 Abs 2 Satz 2:** Dürfen Organmitglieder zugeschaltet werden? Wenn die Satzung es gestattet.
-    * @key p116/abs2/satz2 -/
-def zuschaltungOrgan116 (tag : Datum) (satzungGestattet : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if satzungGestattet then .besteht else .nichtGeregelt)
-
 /-- Angaben je Teilnehmer im Verzeichnis (§ 117 Satz 1). -/
 inductive Angabe117 where
   | nameOderFirma
@@ -203,14 +193,6 @@ inductive Thema118 where
   | lageDesKonzerns
   deriving DecidableEq, Repr
 
-/-- **§ 118 Abs 1 Satz 1 bis 3:** Reicht das Auskunftsrecht auf dieses Thema? Die Lage des Konzerns nur in der Hauptversammlung eines Mutterunternehmens, in der
-    Konzernabschluss und Konzernlagebericht vorgelegt werden.
-    * @key p118/abs1/satz1
-    * @key p118/abs1/satz2
-    * @key p118/abs1/satz3 -/
-def themaErfasst118 (tag : Datum) (t : Thema118) (mutterMitVorgelegtemKonzernabschluss : Bool) : Option Bool :=
-  seitTag fassung118 tag (match t with | .lageDesKonzerns => mutterMitVorgelegtemKonzernabschluss | _ => true)
-
 /-- **§ 118 Abs 4 Satz 1:** War die Frage mit Antwort lange genug im Netz? Mindestens sieben Tage vor Beginn durchgehend.
     * @key p118/abs4/satz1 -/
 def imNetzGenuegt118 (imNetzSeit : Option Nat) (durchgehendBisZurVersammlung : Bool) (hv : Nat) : Bool :=
@@ -218,21 +200,30 @@ def imNetzGenuegt118 (imNetzSeit : Option Nat) (durchgehendBisZurVersammlung : B
   | some s => decide (s + 7 ≤ hv) && durchgehendBisZurVersammlung
   | none => false
 
-/-- **§ 118 Abs 1 bis 4:** Muss die Auskunft erteilt werden? Nur, soweit sie zur Beurteilung eines Tagesordnungspunkts erforderlich ist; verweigert werden darf
-    bei erheblichem Nachteil nach vernünftiger unternehmerischer Beurteilung, bei Strafbarkeit oder wenn Frage und Antwort im Netz waren.
+/-- **§ 118 Abs 1 bis 4:** Muss die Auskunft erteilt werden? Nur, soweit sie zur Beurteilung eines Tagesordnungspunkts erforderlich ist; Fragen zur Lage des
+    Konzerns nur in der Hauptversammlung eines Mutterunternehmens, in der Konzernabschluss und Konzernlagebericht vorgelegt werden (sonst sagt Abs 1 Satz 3 nichts);
+    verweigert werden darf bei erheblichem Nachteil nach vernünftiger unternehmerischer Beurteilung, bei Strafbarkeit oder wenn Frage und Antwort im Netz waren.
     * @key p118/abs1/satz1
+    * @key p118/abs1/satz2
+    * @key p118/abs1/satz3
     * @key p118/abs3/satz1
     * @key p118/abs3/z1
     * @key p118/abs3/z2
     * @key p118/abs4/satz1 -/
-def auskunft118 (tag : Datum) (erforderlich erheblicherNachteil strafbar : Wertung) (imNetzSeit : Option Nat) (durchgehend : Bool) (hv : Nat) :
-    Option Ausgang :=
+def auskunft118 (tag : Datum) (thema : Thema118) (mutterMitVorgelegtemKonzernabschluss : Bool) (erforderlich erheblicherNachteil strafbar : Wertung)
+    (imNetzSeit : Option Nat) (durchgehend : Bool) (hv : Nat) : Option Ausgang :=
   seitTag fassung118 tag (
-    match erforderlich, Wertung.oder erheblicherNachteil (Wertung.oder strafbar (if imNetzGenuegt118 imNetzSeit durchgehend hv then .ja else .nein)) with
-    | .nein, _ => .ausgeschlossen
-    | _, .ja => .ausgeschlossen
-    | .ja, .nein => .besteht
-    | _, _ => .offen)
+    if thema = .lageDesKonzerns && !mutterMitVorgelegtemKonzernabschluss then .nichtGeregelt
+    else match erforderlich, Wertung.oder erheblicherNachteil (Wertung.oder strafbar (if imNetzGenuegt118 imNetzSeit durchgehend hv then .ja else .nein)) with
+      | .nein, _ => .ausgeschlossen
+      | _, .ja => .ausgeschlossen
+      | .ja, .nein => .besteht
+      | _, _ => .offen)
+
+/-- **§ 118 Abs 4 Satz 1 mit § 108 Abs 4 letzter Satz:** Bis wann müssen Frage und Antwort durchgehend im Netz bleiben? Bis zum Ablauf eines Monats nach der
+    Hauptversammlung (`versammlung`, § 902 ABGB: Tag mit derselben Zahl).
+    * @key p118/abs4/satz1 -/
+def fragenImNetzBis118 (tag : Datum) (versammlung : Datum) : Option Datum := seitTag fassung118 tag (Datum.plusMonate versammlung 1)
 
 /-- **§ 118 Abs 4 Satz 2:** Muss auf den Grund der Verweigerung hingewiesen werden? Ja, wenn verweigert wird.
     * @key p118/abs4/satz2 -/
@@ -293,11 +284,6 @@ def stimmverfahren122 (tag : Datum) (satzungRegelt : Bool) : Option Bestimmer :=
 
 /-! ## Niederschrift (§ 120) -/
 
-/-- **§ 120 Abs 1:** Ist der Beschluss ohne notarielle Niederschrift gültig? Nein; mit ihr sagt der Absatz nichts über die Gültigkeit im Übrigen.
-    * @key p120/abs1 -/
-def beschlussOhneNiederschrift120 (tag : Datum) (vomNotarAufgenommeneNiederschrift : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if vomNotarAufgenommeneNiederschrift then .nichtGeregelt else .ausgeschlossen)
-
 /-- Angaben der Niederschrift (§ 120 Abs 2). -/
 inductive Angabe120 where
   | ort
@@ -308,11 +294,22 @@ inductive Angabe120 where
   | feststellungDesVorsitzenden
   deriving DecidableEq, Repr
 
-/-- **§ 120 Abs 2:** Was fehlt in der Niederschrift?
+/-- Befund zur Niederschrift. -/
+inductive Niederschrift120 where
+  /-- Ohne notarielle Niederschrift ist der Beschluss nicht gültig (Abs 1). -/
+  | beschlussUngueltig
+  /-- Mit Niederschrift: diese Angaben fehlen (Abs 2); über die Gültigkeit sagt der Paragraph sonst nichts. -/
+  | fehlendeAngaben (angaben : List Angabe120)
+  deriving DecidableEq, Repr
+
+/-- **§ 120 Abs 1 und 2:** Fehlt die notarielle Niederschrift, ist der Beschluss ungültig; sonst: Welche Angaben fehlen in ihr?
+    * @key p120/abs1
     * @key p120/abs2 -/
-def fehlendeAngaben120 (tag : Datum) (enthalten : List Angabe120) : Option (List Angabe120) :=
-  seitTag fassungHV2009 tag (([.ort, .tag, .nameDesNotars, .artDerAbstimmung, .ergebnisDerAbstimmung, .feststellungDesVorsitzenden]
-    : List Angabe120).filter (fun a => !enthalten.contains a))
+def niederschrift120 (tag : Datum) (vomNotarAufgenommen : Bool) (enthalten : List Angabe120) : Option Niederschrift120 :=
+  seitTag fassungHV2009 tag (
+    if !vomNotarAufgenommen then .beschlussUngueltig
+    else .fehlendeAngaben (([.ort, .tag, .nameDesNotars, .artDerAbstimmung, .ergebnisDerAbstimmung, .feststellungDesVorsitzenden]
+      : List Angabe120).filter (fun a => !enthalten.contains a)))
 
 /-- Anlagen der Niederschrift (§ 120 Abs 3). -/
 inductive Anlage120 where
@@ -366,11 +363,6 @@ def nurFuerGattungZulaessig123 (tag : Datum) (nurFuerEinzelneGattungen : Bool) :
 
 /-! ## Ruhen und Ausschluss des Stimmrechts (§§ 124, 125) -/
 
-/-- **§ 124:** Ruht das Stimmrecht bei Verstoß gegen Meldepflichten über den Anteilsbesitz? Wenn die Satzung das vorsieht.
-    * @key p124/t1 -/
-def ruhen124 (tag : Datum) (satzungSiehtRuhenVor meldepflichtVerletzt : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if satzungSiehtRuhenVor && meldepflichtVerletzt then .besteht else .nichtGeregelt)
-
 /-- Worüber beschlossen wird (§ 125 Satz 1). -/
 inductive Beschlussart125 where
   | entlastung
@@ -379,14 +371,18 @@ inductive Beschlussart125 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 125:** Besteht ein Stimmverbot? Bei Entlastung, Befreiung oder Geltendmachung eines Anspruchs, wenn der Abstimmende selbst oder der Aktionär, dessen
-    Aktien er vertritt, betroffen ist (auch kein anderer darf aus diesen Aktien stimmen). Wann jemand betroffen ist, ist eine Wertung. Für andere Beschlüsse
-    enthält § 125 kein Verbot.
+/-- **§§ 124 und 125:** Ruht oder fehlt das Stimmrecht? Ruht es, weil die Satzung dies bei einem Verstoß gegen Meldepflichten über den Anteilsbesitz vorsieht und
+    verstoßen wurde, besteht das Verbot für jeden Beschluss (§ 124). Sonst bei Entlastung, Befreiung oder Geltendmachung eines Anspruchs, wenn der Abstimmende selbst
+    oder der Aktionär, dessen Aktien er vertritt, betroffen ist (auch kein anderer darf aus diesen Aktien stimmen). Wann jemand betroffen ist, ist eine Wertung. Für
+    andere Beschlüsse enthält § 125 kein Verbot.
+    * @key p124/t1
     * @key p125/t1/satz1
     * @key p125/t1/satz2 -/
-def stimmverbot125 (tag : Datum) (art : Beschlussart125) (abstimmenderBetroffen aktionaerDerAktienBetroffen : Wertung) : Option Ausgang :=
+def stimmverbot125 (tag : Datum) (art : Beschlussart125) (abstimmenderBetroffen aktionaerDerAktienBetroffen : Wertung)
+    (satzungSiehtRuhenVor meldepflichtVerletzt : Bool) : Option Ausgang :=
   seitTag fassungHV2009 tag (
-    if art = .anderer then .nichtGeregelt
+    if satzungSiehtRuhenVor && meldepflichtVerletzt then .besteht
+    else if art = .anderer then .nichtGeregelt
     else match Wertung.oder abstimmenderBetroffen aktionaerDerAktienBetroffen with
       | .ja => .besteht
       | .nein => .nichtGeregelt
@@ -419,6 +415,13 @@ def fernstimmeRechtzeitig126 (tag : Datum) (v : Verfahren126) (z : Zeitpunkt126)
     | .nurWaehrend, .waehrendBisZurAbstimmungDerAnwesenden => true
     | _, _ => false)
 
+/-- **§ 126 Abs 1 und Abs 4 Satz 2:** Zählt die elektronische Stimme? Sie muss zum zulässigen Zeitpunkt eingelangt sein; wurde sie auf einem Formular oder in
+    einer Eingabemaske abgegeben und der Beschluss mit anderem Inhalt gefasst, ist sie nichtig.
+    * @key p126/abs1/satz2
+    * @key p126/abs4/satz2 -/
+def fernstimmeWirksam126 (tag : Datum) (v : Verfahren126) (z : Zeitpunkt126) (perFormular beschlussMitAnderemInhalt : Bool) : Option Bool :=
+  (fernstimmeRechtzeitig126 tag v z).map (fun r => r && !(perFormular && beschlussMitAnderemInhalt))
+
 /-- **§ 126 Abs 1 Satz 3:** Widerruf und neue Abstimmung? Wenn das Verfahren es zulässt.
     * @key p126/abs1/satz3 -/
 def widerrufFernstimme126 (tag : Datum) (verfahrenLaesstZu : Bool) : Option Ausgang :=
@@ -429,13 +432,6 @@ def widerrufFernstimme126 (tag : Datum) (verfahrenLaesstZu : Bool) : Option Ausg
     * @key p127/abs4/satz1 -/
 def formularVollstaendig126 (tag : Datum) (angekuendigt abstimmbar : List Nat) : Option Bool :=
   seitTag fassung119 tag (angekuendigt.all (fun a => abstimmbar.contains a))
-
-/-- **§ 126 Abs 4 Satz 2, § 127 Abs 4 Satz 2:** Sind die vorab abgegebenen Stimmen nichtig? Wenn der Beschluss in der Versammlung mit anderem Inhalt gefasst wird
-    als im Formular (oder der Eingabemaske) vorgesehen.
-    * @key p126/abs4/satz2
-    * @key p127/abs4/satz2 -/
-def vorabStimmenNichtig126 (tag : Datum) (beschlussMitAnderemInhalt : Bool) : Option Ausgang :=
-  seitTag fassung119 tag (if beschlussMitAnderemInhalt then .besteht else .nichtGeregelt)
 
 /-- **§ 127 Abs 1 Satz 1 und 2:** Ist die Briefstimme ordnungsgemäß? Schriftlich (§ 886 ABGB: Unterschrift) und auf dem Formular der Gesellschaft.
     * @key p127/abs1/satz1
@@ -461,6 +457,28 @@ def fehlendeSatzungsregeln127 (tag : Datum) (geregelt : List Satzungsregel127) :
 def briefstimmeRechtzeitig127 (tag : Datum) (eingelangt : Nat) (satzungsZeitpunkt : Option Nat) : Option Wertung :=
   seitTag fassung119 tag (match satzungsZeitpunkt with | some s => (if eingelangt ≤ s then .ja else .nein) | none => .offen)
 
+/-- **§ 127 Abs 1 und Abs 4 Satz 2:** Zählt die Briefstimme? Schriftlich auf dem Formular der Gesellschaft, rechtzeitig nach der Satzung und der Beschluss nicht
+    mit anderem Inhalt als im Formular (sonst nichtig). Ohne Satzungszeitpunkt ist die Rechtzeitigkeit offen.
+    * @key p127/abs1/satz2
+    * @key p127/abs4/satz2 -/
+def briefstimmeWirksam127 (tag : Datum) (schriftlichNach886 aufFormularDerGesellschaft : Bool) (eingelangt : Nat) (satzungsZeitpunkt : Option Nat)
+    (beschlussMitAnderemInhalt : Bool) : Option Wertung :=
+  (briefstimmeFormGewahrt127 tag schriftlichNach886 aufFormularDerGesellschaft).bind (fun form =>
+    (briefstimmeRechtzeitig127 tag eingelangt satzungsZeitpunkt).map (fun r =>
+      if form && !beschlussMitAnderemInhalt then r else .nein))
+
+/-- Was die Gesellschaft bei der Fernabstimmung registrieren muss (§ 126 Abs 2). -/
+inductive Registrierung126 where
+  | zeitpunktDesEinlangens
+  | angabe (a : Angabe117)
+  deriving DecidableEq, Repr
+
+/-- **§ 126 Abs 2 Satz 1:** Was fehlt in der Registrierung einer Stimmabgabe oder ihres Widerrufs? Der Zeitpunkt des Einlangens und die Angaben nach § 117 Satz 1.
+    * @key p126/abs2/satz1 -/
+def fehlendeRegistrierung126 (tag : Datum) (nennbetragsaktien zeitpunktRegistriert : Bool) (angaben : List Angabe117) : Option (List Registrierung126) :=
+  (fehlendeAngaben117 tag nennbetragsaktien angaben).bind (fun f => seitTag fassung119 tag (
+    (if zeitpunktRegistriert then [] else [Registrierung126.zeitpunktDesEinlangens]) ++ f.map Registrierung126.angabe))
+
 /-- **§ 127 Abs 2 Satz 1:** Sind die Angaben nach § 117 zusammen mit dem Stimmzettel übersandt?
     * @key p127/abs2/satz1 -/
 def angabenZumStimmzettel127 (tag : Datum) (nennbetragsaktien : Bool) (uebersandt : List Angabe117) : Option (List Angabe117) :=
@@ -472,27 +490,28 @@ def angabenZumStimmzettel127 (tag : Datum) (nennbetragsaktien : Bool) (uebersand
 theorem ablauf_beispiele116 :
     leitung116 fassungHV2009 true true = some .vorsitzenderDesAufsichtsrats ∧ leitung116 fassungHV2009 false true = some .stellvertreter ∧
     leitung116 fassungHV2009 false false = some .notarBisZurWahlEinesVorsitzenden ∧ leitung116 ⟨2009, 7, 31⟩ true true = none ∧
-    zuschaltungOrgan116 fassungHV2009 true = some .besteht ∧ zuschaltungOrgan116 fassungHV2009 false = some .nichtGeregelt ∧
     fehlendeAngaben117 fassungHV2009 true [.nameOderFirma, .gattung] = some [.wohnortOderSitz, .betragDerAktien] ∧
     fehlendeAngaben117 fassungHV2009 false [.nameOderFirma, .wohnortOderSitz, .zahlDerAktien, .gattung] = some [] ∧
     verzeichnisRechtzeitig117 fassungHV2009 1 2 = some true ∧ verzeichnisRechtzeitig117 fassungHV2009 2 2 = some false := by decide
 
 /-- **Auskunft** (§ 118): erforderlich und kein Grund: zu erteilen; erheblicher Nachteil, Strafbarkeit oder sieben Tage im Netz: verweigerbar; nicht
-    erforderlich: kein Anspruch. -/
+    erforderlich: kein Anspruch; Lage des Konzerns nur beim Mutterunternehmen mit Vorlage. -/
 theorem auskunft_beispiele118 :
-    auskunft118 fassung118 .ja .nein .nein none false 100 = some .besteht ∧
-    auskunft118 fassung118 .nein .nein .nein none false 100 = some .ausgeschlossen ∧
-    auskunft118 fassung118 .ja .ja .nein none false 100 = some .ausgeschlossen ∧
-    auskunft118 fassung118 .ja .nein .ja none false 100 = some .ausgeschlossen ∧
-    auskunft118 fassung118 .ja .nein .nein (some 93) true 100 = some .ausgeschlossen ∧
-    auskunft118 fassung118 .ja .nein .nein (some 94) true 100 = some .besteht ∧
-    auskunft118 fassung118 .ja .nein .nein (some 93) false 100 = some .besteht ∧
-    auskunft118 fassung118 .offen .nein .nein none false 100 = some .offen ∧
-    auskunft118 fassung118 .ja .offen .nein none false 100 = some .offen ∧
-    auskunft118 ⟨2015, 7, 19⟩ .ja .nein .nein none false 100 = none ∧
-    themaErfasst118 fassung118 .lageDesKonzerns false = some false ∧ themaErfasst118 fassung118 .lageDesKonzerns true = some true ∧
-    themaErfasst118 fassung118 .beziehungZuVerbundenemUnternehmen false = some true ∧ grundHinweis118 fassung118 true = some .besteht ∧
-    grundHinweis118 fassung118 false = some .nichtGeregelt := by decide
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .nein .nein .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .beziehungZuVerbundenemUnternehmen false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .lageDesKonzerns false .ja .nein .nein none false 100 = some .nichtGeregelt ∧
+    auskunft118 fassung118 .lageDesKonzerns true .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .ja .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .ja none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein (some 93) true 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein (some 94) true 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein (some 93) false 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .offen .nein .nein none false 100 = some .offen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .offen .nein none false 100 = some .offen ∧
+    auskunft118 ⟨2015, 7, 19⟩ .angelegenheitDerGesellschaft false .ja .nein .nein none false 100 = none ∧
+    fragenImNetzBis118 fassung118 ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧ fragenImNetzBis118 ⟨2015, 7, 19⟩ ⟨2027, 1, 31⟩ = none ∧
+    grundHinweis118 fassung118 true = some .besteht ∧ grundHinweis118 fassung118 false = some .nichtGeregelt := by decide
 
 /-- **Anträge** (§ 119): ohne Bekanntmachung kein Beschluss, außer Einberufungsantrag oder Vollversammlung einer nicht börsennotierten Gesellschaft. -/
 theorem antraege_beispiele119 :
@@ -512,10 +531,10 @@ theorem antraege_beispiele119 :
 
 /-- **Niederschrift** (§ 120). -/
 theorem niederschrift_beispiele120 :
-    beschlussOhneNiederschrift120 fassungHV2009 false = some .ausgeschlossen ∧
-    beschlussOhneNiederschrift120 fassungHV2009 true = some .nichtGeregelt ∧
-    fehlendeAngaben120 fassungHV2009 [.ort, .tag, .nameDesNotars, .artDerAbstimmung, .ergebnisDerAbstimmung]
-      = some [.feststellungDesVorsitzenden] ∧
+    niederschrift120 fassungHV2009 false [] = some .beschlussUngueltig ∧
+    niederschrift120 fassungHV2009 true [.ort, .tag, .nameDesNotars, .artDerAbstimmung, .ergebnisDerAbstimmung]
+      = some (.fehlendeAngaben [.feststellungDesVorsitzenden]) ∧
+    niederschrift120 ⟨2009, 7, 31⟩ false [] = none ∧
     fehlendeAnlagen120 fassungHV2009 false true [.teilnehmerverzeichnis] = some [] ∧
     fehlendeAnlagen120 fassungHV2009 true false [.teilnehmerverzeichnis]
       = some [.verzeichnisFernabstimmungUndBrief, .belegeEinberufung] := by decide
@@ -538,19 +557,21 @@ theorem teileinzahlung_beispiele123 :
 
 /-- **Ruhen und Stimmverbot** (§§ 124, 125). -/
 theorem stimmverbot_beispiele125 :
-    ruhen124 fassungHV2009 true true = some .besteht ∧ ruhen124 fassungHV2009 false true = some .nichtGeregelt ∧
-    stimmverbot125 fassungHV2009 .entlastung .ja .nein = some .besteht ∧
-    stimmverbot125 fassungHV2009 .entlastung .nein .ja = some .besteht ∧
-    stimmverbot125 fassungHV2009 .befreiungVonVerbindlichkeit .ja .ja = some .besteht ∧
-    stimmverbot125 fassungHV2009 .geltendmachungEinesAnspruchs .nein .nein = some .nichtGeregelt ∧
-    stimmverbot125 fassungHV2009 .entlastung .offen .nein = some .offen ∧
-    stimmverbot125 fassungHV2009 .anderer .ja .ja = some .nichtGeregelt ∧
-    stimmverbot125 ⟨2009, 7, 31⟩ .entlastung .ja .ja = none := by decide
+    stimmverbot125 fassungHV2009 .anderer .nein .nein true true = some .besteht ∧
+    stimmverbot125 fassungHV2009 .anderer .nein .nein false true = some .nichtGeregelt ∧
+    stimmverbot125 fassungHV2009 .anderer .nein .nein true false = some .nichtGeregelt ∧
+    stimmverbot125 fassungHV2009 .entlastung .ja .nein false false = some .besteht ∧
+    stimmverbot125 fassungHV2009 .entlastung .nein .ja false false = some .besteht ∧
+    stimmverbot125 fassungHV2009 .befreiungVonVerbindlichkeit .ja .ja false false = some .besteht ∧
+    stimmverbot125 fassungHV2009 .geltendmachungEinesAnspruchs .nein .nein false false = some .nichtGeregelt ∧
+    stimmverbot125 fassungHV2009 .entlastung .offen .nein false false = some .offen ∧
+    stimmverbot125 fassungHV2009 .anderer .ja .ja false false = some .nichtGeregelt ∧
+    stimmverbot125 ⟨2009, 7, 31⟩ .entlastung .ja .ja false false = none := by decide
 
 /-- **Unterschied zur GmbH:** Bei einem Rechtsgeschäft mit einem Gesellschafter schließt § 39 Abs 4 GmbHG (`GmbHG.Generalversammlung34.stimmrecht39`) sein
     Stimmrecht aus, § 125 AktG enthält dafür kein Verbot. -/
 theorem unterschied_gmbh125 (v : Wertung) :
-    stimmverbot125 fassungHV2009 .anderer .ja v = some .nichtGeregelt ∧
+    stimmverbot125 fassungHV2009 .anderer .ja v false false = some .nichtGeregelt ∧
     AustrianLawLean.GmbHG.Generalversammlung34.stimmrecht39 v true false = .ausgeschlossen := by
   cases v <;> decide
 
@@ -564,7 +585,17 @@ theorem fernstimme_beispiele126 :
     fernstimmeRechtzeitig126 fassung119 .vorUndWaehrend .danach = some false ∧
     widerrufFernstimme126 fassung119 true = some .besteht ∧ widerrufFernstimme126 fassung119 false = some .nichtGeregelt ∧
     formularVollstaendig126 fassung119 [1, 2] [2, 1] = some true ∧ formularVollstaendig126 fassung119 [1, 2] [1] = some false ∧
-    vorabStimmenNichtig126 fassung119 true = some .besteht ∧ vorabStimmenNichtig126 fassung119 false = some .nichtGeregelt ∧
+    fernstimmeWirksam126 fassung119 .vorUndWaehrend (.vorDerVersammlung true) true false = some true ∧
+    fernstimmeWirksam126 fassung119 .vorUndWaehrend (.vorDerVersammlung true) true true = some false ∧
+    fernstimmeWirksam126 fassung119 .vorUndWaehrend .waehrendBisZurAbstimmungDerAnwesenden false true = some true ∧
+    fernstimmeWirksam126 fassung119 .vorUndWaehrend .danach false false = some false ∧
+    briefstimmeWirksam127 fassung119 true true 5 (some 5) false = some .ja ∧ briefstimmeWirksam127 fassung119 true true 5 (some 5) true = some .nein ∧
+    briefstimmeWirksam127 fassung119 false true 5 (some 5) false = some .nein ∧ briefstimmeWirksam127 fassung119 true true 6 (some 5) false = some .nein ∧
+    briefstimmeWirksam127 fassung119 true true 6 none false = some .offen ∧ briefstimmeWirksam127 ⟨2011, 7, 31⟩ true true 6 none false = none ∧
+    fehlendeRegistrierung126 fassung119 false false [.nameOderFirma, .wohnortOderSitz, .zahlDerAktien]
+      = some [.zeitpunktDesEinlangens, .angabe .gattung] ∧
+    fehlendeRegistrierung126 fassung119 true true [.nameOderFirma, .wohnortOderSitz, .betragDerAktien, .gattung] = some [] ∧
+    fehlendeRegistrierung126 ⟨2011, 7, 31⟩ false true [] = none ∧
     briefstimmeFormGewahrt127 fassung119 true true = some true ∧ briefstimmeFormGewahrt127 fassung119 false true = some false ∧
     fehlendeSatzungsregeln127 fassung119 [.einlangenBis] = some [.widerrufOderAenderung, .widerspruch] ∧
     briefstimmeRechtzeitig127 fassung119 5 (some 5) = some .ja ∧ briefstimmeRechtzeitig127 fassung119 6 (some 5) = some .nein ∧
@@ -575,20 +606,20 @@ theorem fernstimme_beispiele126 :
 
 /-- **Ein Grund zum Verweigern genügt:** Bei erheblichem Nachteil gibt es nie `besteht` (§ 118 Abs 3 Z 1). -/
 theorem nachteil_schliesst_aus118 (e s : Wertung) (seit : Option Nat) (d : Bool) (hv : Nat) :
-    auskunft118 fassung118 e .ja s seit d hv = some .ausgeschlossen := by
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false e .ja s seit d hv = some .ausgeschlossen := by
   have h : Datum.lt fassung118 fassung118 = false := by decide
   cases e <;> simp [auskunft118, seitTag, h, Wertung.oder]
 
 /-- **Erste Tage der Fassungen und Vortage.** -/
 theorem fassungen118 :
-    themaErfasst118 ⟨2015, 7, 20⟩ .angelegenheitDerGesellschaft false = some true ∧ themaErfasst118 ⟨2015, 7, 19⟩ .angelegenheitDerGesellschaft false = none ∧
+    fragenImNetzBis118 ⟨2015, 7, 20⟩ ⟨2027, 5, 3⟩ = some ⟨2027, 6, 3⟩ ∧
     grundHinweis118 ⟨2015, 7, 19⟩ true = none ∧ reihenfolge119 ⟨2011, 8, 1⟩ false = some .vorsitzender := by decide
 
 /-- **Leere Listen nennen alles; beide Verfahren mit Abgabe zur passenden Zeit.** -/
 theorem vollstaendig_beispiele117 :
     fehlendeAngaben117 fassungHV2009 true [] = some [.nameOderFirma, .wohnortOderSitz, .betragDerAktien, .gattung] ∧
-    fehlendeAngaben120 fassungHV2009 []
-      = some [.ort, .tag, .nameDesNotars, .artDerAbstimmung, .ergebnisDerAbstimmung, .feststellungDesVorsitzenden] ∧
+    niederschrift120 fassungHV2009 true []
+      = some (.fehlendeAngaben [.ort, .tag, .nameDesNotars, .artDerAbstimmung, .ergebnisDerAbstimmung, .feststellungDesVorsitzenden]) ∧
     fehlendeSatzungsregeln127 fassung119 [] = some [.einlangenBis, .widerrufOderAenderung, .widerspruch] ∧
     fernstimmeRechtzeitig126 fassung119 .vorUndWaehrend (.vorDerVersammlung false) = some true ∧
     fernstimmeRechtzeitig126 fassung119 .nurWaehrend .waehrendBisZurAbstimmungDerAnwesenden = some true := by decide

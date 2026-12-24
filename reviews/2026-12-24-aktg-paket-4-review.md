@@ -281,3 +281,53 @@ Klasse 1: 5. Klasse 2: 7. Klasse 3: 6. Klasse 4: 3.
 21. Doc zu § 100: ‚Aktionäre‘ fehlt.
 
 **Urteil: nach kleinem Fix.** Die fünf Fehler sind örtlich begrenzt und vor dem Merge zu beheben.
+
+## Erledigung
+
+Alle 21 Befunde am Normtext nachgeprüft; alle tragen. Pfade relativ zu `AustrianLawLean/AktG/`.
+
+### Klasse 1
+
+1. `bewilligungErsterAufsichtsrat98` nimmt die Zeitlage (vor, in, nach der Entlastungs-Versammlung): vorher ausgeschlossen, in dieser und jeder späteren zulässig.
+2. `ersatz99` führt Sorgfaltsbeweis und gesetzmäßigen Beschluss der Hauptversammlung (§ 84 Abs 4 Satz 1) als `Wertung`; Ergebnis Betrag oder offen. Satz 2 (Billigung durch den Aufsichtsrat befreit nicht) braucht keine Eingabe. Neu: `glaeubigerAnspruch99` (§ 84 Abs 5). `Grundzuege.vorstandHaftet` rechnet nur § 84 Abs 2 und führt den Ausschluss nach Abs 4 als nicht modelliert; dort nichts geändert, im Modulkopf von `AufsichtsratVerantwortung` genannt.
+3. `pflichtangaben106`: die weitergehende Information ist nur verlangt, wenn beides fehlt (Satzbau am HTML geprüft); Lage106 führt Netz und Hinweis getrennt.
+4. `vorschlagendeOrgane108`, `zuWaehlen108`, `fehlendeWahlangaben108`, `beilage110` hängen am Tag der Versammlung und antworten davor `none` (die alte Fassung verweist auf andere Absätze des § 86). `mindestsitzAngabe110` ist in `beilage110` aufgegangen. § 262 Abs 48 nennt aus diesem Paket nur §§ 108 und 110; Grenztage geprüft.
+5. `vorschlagBeachtlich110` nimmt die abweichende Satzungsbestimmung als `Option Wertung`; ihr Inhalt entscheidet.
+
+### Klasse 2
+
+6. `verjaehrungRechtzeitig101`: ohne Kenntnisdatum offen, innerhalb von fünf Jahren ja, danach nein nur bei verneinter Straftat (§ 1489 Satz 2 ABGB), sonst offen. RS0034409 und 6Ob3/15g im Volltext gelesen; Spannung (Art: Analogie) im Modulkopf. Vergleich: `GmbHG.Haftung25.klageRechtzeitig25` antwortet nach fünf Jahren ab Kenntnis mit ‚nein‘, auch wenn eine Straftat in Frage käme; dort nichts geändert (außerhalb dieses Pakets, siehe Offenes). `Gruendungshaftung39` (§ 44) zählt ab der Eintragung und verdrängt nach RS0128185 beide Fristen des § 1489: anderer Wortlaut, andere Antwort.
+7. `bekanntmachungErforderlich95a` nimmt Einzelwert und Summe; nur die Summe über 10 % ergibt offen.
+8. Neu `fragenImNetzBis118` (ein Monat nach der Versammlung).
+9. Neu `anmeldungSpracheAnzunehmen111`, `telefaxAnmeldung111` und `fehlendeRegistrierung126`.
+10. `vollmachtOrdnungsgemaess114` kennt den Weg über die Bankerklärung.
+11. `organHaftetMit100`, `beguenstigterHaftetMit100`: sonst `nichtGeregelt`.
+12. § 108 Abs 5 Satz 3 an `internetBis108`; `uebersendungsEnde108` prüft Verlangen und Zugänglichkeit im Netz; `unterlagenErgaenzung109` rechnet Abs 3 bis 5.
+
+### Klasse 3
+
+13. Die Werktagzählung liegt in `FormKonzern.werktagKern13`; `werktag13` und `werktagAktG` bauen darauf (Satz `werktag_wie_13`). Ergebnis von `werktag13` unverändert.
+14. Frage Tagesordnungsantrag: neue Antwort, der Satz prüft den 21. und 19. Tag.
+15. Frage Auskunft: ‚Ja, aber nur aus gesetzlich genannten Gründen‘, mit verbundenem Unternehmen.
+16. Zwei Spannungen mit Art (Widerruf der Vollmacht: Novelle; Verjährung § 101: Analogie), alles Übrige unter ‚Wortlautfragen‘.
+17. § 100 antwortet ab 1966 (`fassung100`).
+18. Gestrichen und als nicht modelliert geführt, wo nichts zu rechnen ist, oder zusammengefasst: `teilnahmeform102` mit `hatMerkmale102` statt fünf Funktionen, `auskunft118` mit dem Konzernabschluss statt `themaErfasst118`, `niederschrift120`, `stimmverbot125` mit § 124, `fernstimmeWirksam126`, `briefstimmeWirksam127`; `aufhebungGegenGlaeubiger101`, `verguetungspolitikAufsichtsrat98a`, `zuschaltungOrgan116`, `vertreterRecht113` entfallen.
+
+### Klasse 4
+
+19. Tageszahl gestrichen.
+20. § 262 Abs 41 und 45 im Modulkopf.
+21. ‚oder ihrer Aktionäre‘ ergänzt.
+
+### Offenes
+
+* `GmbHG.Haftung25`: Verhältnis von § 25 Abs 6 GmbHG zur langen Frist des § 1489 Satz 2 ABGB prüfen.
+* `Grundzuege.vorstandHaftet`: § 84 Abs 4 bleibt dort nicht modelliert.
+
+### Geänderte Ergebnisse
+
+Keine veröffentlichten: die geänderten Funktionen des Pakets sind neu, `werktag13` rechnet wie zuvor. Keine CORRECTIONS-Zeile.
+
+### Mutation
+
+909 Mutanten, 822 gültig, 801 getötet, 21 überlebt (gleichwertig oder Testwert), 87 ungültig. Einzelheiten im Paketbericht.

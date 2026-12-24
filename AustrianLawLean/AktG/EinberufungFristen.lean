@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.AktG.FormKonzern
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 /-!
@@ -10,7 +11,7 @@ Versammlung zurückgerechnet werden. Dieses Modul rechnet den gemeinsamen Zeitpl
 dazu die Pflichtangaben der Einberufung, die Wege der Bekanntmachung und die Pflichten zu den Unterlagen. **Werktage** sind Montag bis Freitag ohne gesetzliche
 Feiertage (§ 13 Abs 6).
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 106 (`NOR40109243`), § 107 (`NOR40194644`), § 108 (`NOR40277159`). § 107 gilt seit 3. Jänner 2018, § 108 seit 30. Juni 2026; davor geben die Funktionen keine Antwort.
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 106 (`NOR40109243`), § 107 (`NOR40194644`), § 108 (`NOR40277159`). § 107 gilt seit 3. Jänner 2018, § 108 seit 30. Juni 2026; davor geben die Funktionen keine Antwort. § 108 Abs 1 und 2 gilt nach § 262 Abs 48 für Hauptversammlungen nach dem 31. Dezember 2026: die Funktionen dazu nehmen den Tag der Versammlung und antworten davor `none`.
 
 Zitate:
 * **§ 106 AktG:**
@@ -76,21 +77,17 @@ Zu §§ 106 bis 108 in der heutigen Fassung wurde in diesen Abfragen keine Entsc
 
 ## Spannungen
 
-### `tagVorVersammlung`: Zählweise und freie Tage
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Das Gesetz sagt ‚am 28. Tag vor der Hauptversammlung‘ und definiert nur den Werktag (§ 13 Abs 6). Gelesen wird: Der Tag der Versammlung zählt nicht mit. Ob eine
-auf einen Sonntag oder Feiertag zurückgerechnete Tagesfrist auf den Werktag davor rückt, regelt das Gesetz nicht; § 903 ABGB und Art 5 EuFrÜb verschieben
-nur Fristen, die vorwärts laufen. Das Ergebnis bleibt darum offen zwischen dem rechnerischen Tag und dem davor liegenden Tag, der kein Sonntag oder Feiertag ist; ein Samstag
-wird dabei nicht übersprungen. Entscheidungen dazu wurden nicht gefunden.
-
-### `bekanntmachungstag107`: Elektronische Post
-
-Für Brief und Veröffentlichung bestimmt das Gesetz den Tag der Bekanntmachung, für die elektronische Post nicht. Die Funktion gibt dort keinen Tag aus.
-
-### `internetBis108`: Ende der Monatsfrist
-
-‚Bis zum Ablauf eines Monats nach der Hauptversammlung‘ ist nach § 902 ABGB als Tag mit derselben Zahl gerechnet; eine Verschiebung an freien Tagen ist bei
-bloßem Zeitablauf nicht angenommen.
+* `tagVorVersammlung`: Das Gesetz sagt ‚am 28. Tag vor der Hauptversammlung‘ und definiert nur den Werktag (§ 13 Abs 6). Gelesen wird: Der Tag der Versammlung zählt nicht mit. Ob eine
+  auf einen Sonntag oder Feiertag zurückgerechnete Tagesfrist auf den Werktag davor rückt, regelt das Gesetz nicht; § 903 ABGB und Art 5 EuFrÜb verschieben
+  nur Fristen, die vorwärts laufen. Das Ergebnis bleibt darum offen zwischen dem rechnerischen Tag und dem davor liegenden Tag, der kein Sonntag oder Feiertag ist; ein Samstag
+  wird dabei nicht übersprungen. Entscheidungen dazu wurden nicht gefunden.
+* `bekanntmachungstag107`: Für Brief und Veröffentlichung bestimmt das Gesetz den Tag der Bekanntmachung, für die elektronische Post nicht. Die Funktion gibt dort keinen Tag aus.
+* `internetBis108`: ‚Bis zum Ablauf eines Monats nach der Hauptversammlung‘ ist nach § 902 ABGB als Tag mit derselben Zahl gerechnet; eine Verschiebung an freien Tagen ist bei
+  bloßem Zeitablauf nicht angenommen.
+* `pflichtangaben106`: Die weitergehende Information ist nach Z 5 ‚nur erforderlich, wenn‘ sie nicht im Netz zugänglich ist und die Einberufung keinen Hinweis enthält; gerechnet
+  wird sie genau dann als Angabe. Ob der Nachweis der Aktionärseigenschaft nur bei Börsennotierung zu erläutern ist, lässt die Gliederung offen; gerechnet wird er nur dort.
 
 ## Befunde
 
@@ -101,7 +98,7 @@ bloßem Zeitablauf nicht angenommen.
 * **Manche Angaben gibt es nur bei bestimmten Gesellschaften (`angaben_beispiele106`):** Börsenotierte Gesellschaften müssen unter anderem Rechte, Vollmachtswege und die Zahl der Aktien nennen.
 * **Brief nur an namentlich bekannte Aktionäre (`wege_beispiele107`):** Sonst wird gemäß § 18 veröffentlicht; die elektronische Post braucht eine Einwilligung.
 
-**Annahmen:** (1) Die Satzungsfristen und die Einstufung als ordentliche Versammlung sind Eingaben. (2) Feiertage nach § 7 Abs 2 ARG; der Karfreitag ist keiner. (3) Die Fassung wird nach dem Tag der Bekanntmachung oder der Handlung gewählt, nicht nach dem Tag der Versammlung.
+**Annahmen:** (1) Die Satzungsfristen und die Einstufung als ordentliche Versammlung sind Eingaben. (2) Feiertage nach § 7 Abs 2 ARG; der Karfreitag ist keiner. (3) Die Fassung wird nach dem Tag der Bekanntmachung oder der Handlung gewählt, außer bei § 108 Abs 1 und 2 (Tag der Versammlung).
 
 ## Nicht modelliert
 
@@ -130,12 +127,14 @@ def fassungHV2009 : Datum := ⟨2009, 8, 1⟩
 def fassung107 : Datum := ⟨2018, 1, 3⟩
 /-- Beginn der gelesenen Fassung des § 108. -/
 def fassung108 : Datum := ⟨2026, 6, 30⟩
+/-- § 262 Abs 48: § 108 Abs 1 und 2 sowie § 110 Abs 2 gelten für Hauptversammlungen nach dem 31. Dezember 2026. -/
+def versammlungen2027 : Datum := ⟨2027, 1, 1⟩
 
 /-! ## Werktage und Rückwärtszählen (§ 13 Abs 6) -/
 
 /-- **§ 13 Abs 6 AktG:** Werktag ist Montag bis Freitag ohne gesetzlichen Feiertag (§ 7 Abs 2 ARG); der Samstag ist kein Werktag. Der Karfreitag ist kein
-    gesetzlicher Feiertag und zählt mit. -/
-def werktagAktG (t : Nat) : Bool := decide ((t + 5) % 7 < 5) && !ARG.Feiertage.istFeiertag (Datum.ofTag t)
+    gesetzlicher Feiertag und zählt mit. Dieselbe Regel wie `FormKonzern.werktag13` (Satz `werktag_wie_13`), mit dem Kalender aller Jahre. -/
+def werktagAktG (t : Nat) : Bool := AktG.FormKonzern.werktagKern13 (argKalender .offen) t
 
 /-- Zählt `n` Werktage (§ 13 Abs 6) vor dem Tag `t` zurück; `t` selbst zählt nicht. Höchstens `fuel` Schritte (Termination). -/
 def werktagVorFuel : Nat → Nat → Nat → Nat
@@ -299,8 +298,10 @@ structure Lage106 where
   uebertragung : Bool
   gesonderteAbstimmungNoetig : Bool
   unterlagenImNetz : Bool
-  /-- Die weitergehende Information über die Aktionärsrechte steht auf der Internetseite und die Einberufung weist darauf hin. -/
-  rechteImNetzMitHinweis : Bool
+  /-- Die weitergehende Information über die Aktionärsrechte ist auf der Internetseite der Gesellschaft zugänglich. -/
+  rechteImNetz : Bool
+  /-- Die Einberufung weist darauf hin. -/
+  einberufungWeistDaraufHin : Bool
   nachweisErforderlich : Bool
   nachweisstichtagGilt : Bool
   fernteilnahmeFernabstimmungOderBrief : Bool
@@ -331,7 +332,7 @@ def pflichtangaben106 (l : Lage106) : List Angabe106 :=
     ++ [.einsichtsmoeglichkeiten]
     ++ (if l.unterlagenImNetz then [.internetadresseDerUnterlagen] else [])
     ++ (if l.boersenotiert then
-          [.rechteUndZeitpunkte] ++ (if l.rechteImNetzMitHinweis then [] else [.weitergehendeRechteinformation])
+          [.rechteUndZeitpunkte] ++ (if !l.rechteImNetz && !l.einberufungWeistDaraufHin then [.weitergehendeRechteinformation] else [])
         else [])
     ++ (if l.boersenotiert && l.nachweisErforderlich then [.nachweisErlaeutern] else [])
     ++ (if l.nachweisstichtagGilt then [.nachweisstichtagMitHinweis] else [])
@@ -363,19 +364,19 @@ inductive Organ108 where
   deriving DecidableEq, Repr
 
 /-- **§ 108 Abs 1 Satz 1 und 3:** Wer muss zu einem Punkt mit Beschlussfassung einen Vorschlag machen? Bei Aufsichtsratswahlen, Vergütungspolitik und Prüfern nur der
-    Aufsichtsrat. Die Pflicht entfällt (leere Liste), wenn die Versammlung nach § 105 Abs 3 oder 4 einberufen oder der Punkt nach § 109 aufgenommen wurde.
+    Aufsichtsrat. `versammlung` ist der Tag der Hauptversammlung: § 108 Abs 1 und 2 gilt für Versammlungen nach dem 31. Dezember 2026 (§ 262 Abs 48), davor `none`. Die Pflicht entfällt (leere Liste), wenn die Versammlung nach § 105 Abs 3 oder 4 einberufen oder der Punkt nach § 109 aufgenommen wurde.
     * @key p108/abs1/satz1
     * @key p108/abs1/satz3 -/
-def vorschlagendeOrgane108 (tag : Datum) (g : Gegenstand108) (einberufenNach105Abs3oder4 nach109Aufgenommen : Bool) : Option (List Organ108) :=
-  seitTag fassung108 tag (
+def vorschlagendeOrgane108 (versammlung : Datum) (g : Gegenstand108) (einberufenNach105Abs3oder4 nach109Aufgenommen : Bool) : Option (List Organ108) :=
+  seitTag versammlungen2027 versammlung (
     if einberufenNach105Abs3oder4 || nach109Aufgenommen then []
     else match g with
       | .anderer => [.vorstand, .aufsichtsrat]
       | _ => [.aufsichtsrat])
 
-/-- **§ 108 Abs 2 Satz 1:** Wie viele Mitglieder wären zu wählen, um die bisherige Zahl wieder zu erreichen?
+/-- **§ 108 Abs 2 Satz 1:** Wie viele Mitglieder wären zu wählen, um die bisherige Zahl wieder zu erreichen? Ab dem Versammlungstag 1. Jänner 2027 (§ 262 Abs 48).
     * @key p108/abs2/satz1 -/
-def zuWaehlen108 (tag : Datum) (bisher verbleibend : Nat) : Option Nat := seitTag fassung108 tag (bisher - verbleibend)
+def zuWaehlen108 (versammlung : Datum) (bisher verbleibend : Nat) : Option Nat := seitTag versammlungen2027 versammlung (bisher - verbleibend)
 
 /-- Angaben eines Wahlvorschlags (§ 108 Abs 2). -/
 inductive Wahlangabe108 where
@@ -386,10 +387,11 @@ inductive Wahlangabe108 where
   deriving DecidableEq, Repr
 
 /-- **§ 108 Abs 2:** Was fehlt in einem Wahlvorschlag? Die Mindestsitze und der Widerspruch nach § 86 Abs 9 nur in Gesellschaften mit Mindestanteilsgebot.
+    Für Versammlungen ab dem 1. Jänner 2027 (§ 262 Abs 48), davor `none`.
     * @key p108/abs2/satz2
     * @key p108/abs2/satz3 -/
-def fehlendeWahlangaben108 (tag : Datum) (mindestanteilsgebot : Bool) (enthalten : List Wahlangabe108) : Option (List Wahlangabe108) :=
-  seitTag fassung108 tag (
+def fehlendeWahlangaben108 (versammlung : Datum) (mindestanteilsgebot : Bool) (enthalten : List Wahlangabe108) : Option (List Wahlangabe108) :=
+  seitTag versammlungen2027 versammlung (
     ([.bisherigeZahl, .zuWaehlendeZahl] ++ (if mindestanteilsgebot then [.mindestsitzeUndWiderspruch] else []) ++ [.erklaerungDerPerson]
       : List Wahlangabe108).filter (fun a => !enthalten.contains a))
 
@@ -427,26 +429,41 @@ def internetUnterlagen108Abs4 (tag : Datum) (boersenotiert ordentlich vertragZur
     else [])
 
 /-- **§ 108 Abs 4 Schlussteil:** Bis wann die Informationen durchgehend im Netz bleiben müssen: Ablauf eines Monats nach der Versammlung (§ 902 ABGB:
-    Tag mit derselben Zahl, `Datum.plusMonate`).
-    * @key p108/abs4/s1 -/
+    Tag mit derselben Zahl, `Datum.plusMonate`). Nach Abs 5 Satz 3 gilt das sinngemäß für die Dauer, in der eine nicht börsennotierte Gesellschaft die
+    Unterlagen auf ihrer Internetseite zugänglich macht, um die Abschrift zu ersparen.
+    * @key p108/abs4/s1
+    * @key p108/abs5/satz3 -/
 def internetBis108 (tag : Datum) (versammlung : Datum) : Option Datum := seitTag fassung108 tag (Datum.plusMonate versammlung 1)
 
 /-- **§ 108 Abs 5:** Muss eine nicht börsenotierte Gesellschaft auf Verlangen eine Abschrift erteilen? Entfällt, wenn die Unterlagen im Netz stehen.
     * @key p108/abs5/satz1
-    * @key p108/abs5/satz2
-    * @key p108/abs5/satz3 -/
+    * @key p108/abs5/satz2 -/
 def abschriftPflicht108 (tag : Datum) (boersenotiert verlangt imNetzZugaenglich : Bool) : Option Ausgang :=
   seitTag fassung108 tag (
     if boersenotiert || !verlangt then .nichtGeregelt else if imNetzZugaenglich then .ausgeschlossen else .besteht)
 
-/-- **§ 108 Abs 5 Satz 1, zweiter Halbsatz:** Spätester Tag der Übersendung der Einberufung und Abschrift, wenn der Aktionär sie verlangt (21. Tag).
-    * @key p108/abs5/satz1 -/
-def uebersendungsEnde108 (k : Fristkalender) (tag : Datum) (hv : Nat) : Option Ende :=
-  seitTag fassung108 tag (tagVorVersammlung k 21 hv)
+/-- Ergebnis zur Übersendung auf Verlangen (§ 108 Abs 5). -/
+inductive Uebersendung108 where
+  /-- Börsennotiert oder nicht verlangt: Abs 5 regelt keine Übersendung. -/
+  | nichtGeregelt
+  /-- Die Unterlagen stehen im Netz (Satz 2). -/
+  | entfaellt
+  /-- Übersendung bis zu diesem Tag. -/
+  | bis (e : Ende)
+  deriving DecidableEq, Repr
+
+/-- **§ 108 Abs 5 Satz 1, zweiter Halbsatz, und Satz 2:** Bis wann müssen Einberufung und Abschrift übersendet werden? Nur bei der nicht börsennotierten
+    Gesellschaft, auf Verlangen und solange die Unterlagen nicht auf der Internetseite stehen: spätestens am 21. Tag vor der Versammlung.
+    * @key p108/abs5/satz1
+    * @key p108/abs5/satz2 -/
+def uebersendungsEnde108 (k : Fristkalender) (tag : Datum) (hv : Nat) (boersenotiert verlangt imNetzZugaenglich : Bool) : Option Uebersendung108 :=
+  seitTag fassung108 tag (
+    if boersenotiert || !verlangt then .nichtGeregelt
+    else if imNetzZugaenglich then .entfaellt else .bis (tagVorVersammlung k 21 hv))
 
 /-! ## Sätze -/
 
-/-- **Die Tagesfristen an einem Beispiel:** ordentliche Hauptversammlung am Donnerstag, 24. Juni 2027 (Tag `9671`): Der 28. Tag davor ist der 27. Mai 2027
+/-- **Die Tagesfristen an einem Beispiel:** ordentliche Hauptversammlung am Donnerstag, 24. Juni 2027: Der 28. Tag davor ist der 27. Mai 2027
     (Fronleichnam), darum offen zwischen Mittwoch 26. und Donnerstag 27. Mai; eine außerordentliche braucht nur 21 Tage; eine längere Satzungsfrist gilt,
     eine kürzere nicht. -/
 theorem einberufungstage107_beispiele :
@@ -526,33 +543,35 @@ theorem verbreitung_beispiele107 :
 /-- **Inhalt der Einberufung:** Eine nicht börsenotierte Gesellschaft ohne Besonderheiten braucht fünf Angaben; bei Börsenotierung kommen die Rechte,
     Wege für Vollmachten und die Zahlen hinzu; die Information über die Rechte entfällt, wenn sie mit Hinweis im Netz steht. -/
 theorem angaben_beispiele106 :
-    pflichtangaben106 ⟨false, false, false, false, false, false, false, false, false, false, false⟩
+    pflichtangaben106 ⟨false, false, false, false, false, false, false, false, false, false, false, false⟩
       = [.firmaTagBeginnzeitOrt, .tagesordnung, .einsichtsmoeglichkeiten, .teilnahmeAdresseFormZeitpunkt, .vertreterBestellungUndVerfahren] ∧
-    pflichtangaben106 ⟨true, true, true, true, true, false, true, true, true, true, true⟩
+    pflichtangaben106 ⟨true, true, true, true, true, false, false, true, true, true, true, true⟩
       = [.firmaTagBeginnzeitOrt, .satellitenversammlung, .uebertragung, .tagesordnung, .gesonderteAbstimmung, .einsichtsmoeglichkeiten,
          .internetadresseDerUnterlagen, .rechteUndZeitpunkte, .weitergehendeRechteinformation, .nachweisErlaeutern, .nachweisstichtagMitHinweis,
          .teilnahmeAdresseFormZeitpunkt, .verfahrenElektronischUndBrief, .vertreterBestellungUndVerfahren, .formulare,
          .elektronischeWegeFuerVollmachten, .gesamtzahlAktienUndStimmrechte, .gesondertJeGattung] ∧
-    (pflichtangaben106 ⟨true, false, false, false, false, true, false, false, false, false, false⟩).contains .weitergehendeRechteinformation = false ∧
-    (pflichtangaben106 ⟨false, false, false, false, false, false, true, false, false, false, true⟩).contains .nachweisErlaeutern = false ∧
-    (pflichtangaben106 ⟨false, false, false, false, false, false, true, false, false, false, true⟩).contains .gesondertJeGattung = false ∧
-    fehlendeAngaben106 fassungHV2009 ⟨false, false, false, false, false, false, false, false, false, false, false⟩
+    (pflichtangaben106 ⟨true, false, false, false, false, true, false, false, false, false, false, false⟩).contains .weitergehendeRechteinformation = false ∧
+    (pflichtangaben106 ⟨true, false, false, false, false, false, true, false, false, false, false, false⟩).contains .weitergehendeRechteinformation = false ∧
+    (pflichtangaben106 ⟨true, false, false, false, false, false, false, false, false, false, false, false⟩).contains .weitergehendeRechteinformation = true ∧
+    (pflichtangaben106 ⟨false, false, false, false, false, false, false, true, false, false, false, true⟩).contains .nachweisErlaeutern = false ∧
+    (pflichtangaben106 ⟨false, false, false, false, false, false, false, true, false, false, false, true⟩).contains .gesondertJeGattung = false ∧
+    fehlendeAngaben106 fassungHV2009 ⟨false, false, false, false, false, false, false, false, false, false, false, false⟩
       [.firmaTagBeginnzeitOrt, .tagesordnung, .einsichtsmoeglichkeiten, .teilnahmeAdresseFormZeitpunkt]
       = some [.vertreterBestellungUndVerfahren] ∧
-    fehlendeAngaben106 ⟨2009, 7, 31⟩ ⟨false, false, false, false, false, false, false, false, false, false, false⟩ [] = none := by decide
+    fehlendeAngaben106 ⟨2009, 7, 31⟩ ⟨false, false, false, false, false, false, false, false, false, false, false, false⟩ [] = none := by decide
 
-/-- **Wer Vorschläge macht** (§ 108 Abs 1 und 2). -/
+/-- **Wer Vorschläge macht** (§ 108 Abs 1 und 2), ab Versammlungen am 1. Jänner 2027. -/
 theorem vorschlaege_beispiele108 :
-    vorschlagendeOrgane108 fassung108 .anderer false false = some [.vorstand, .aufsichtsrat] ∧
-    vorschlagendeOrgane108 fassung108 .wahlAufsichtsrat false false = some [.aufsichtsrat] ∧
-    vorschlagendeOrgane108 fassung108 .verguetungspolitik false false = some [.aufsichtsrat] ∧
-    vorschlagendeOrgane108 fassung108 .abschlussOderSonderpruefer false false = some [.aufsichtsrat] ∧
-    vorschlagendeOrgane108 fassung108 .anderer true false = some [] ∧ vorschlagendeOrgane108 fassung108 .anderer false true = some [] ∧
-    vorschlagendeOrgane108 ⟨2026, 6, 29⟩ .anderer false false = none ∧
-    zuWaehlen108 fassung108 10 8 = some 2 ∧ zuWaehlen108 fassung108 6 6 = some 0 ∧ zuWaehlen108 ⟨2026, 6, 29⟩ 10 8 = none ∧
-    fehlendeWahlangaben108 fassung108 true [.bisherigeZahl] = some [.zuWaehlendeZahl, .mindestsitzeUndWiderspruch, .erklaerungDerPerson] ∧
-    fehlendeWahlangaben108 fassung108 false [.bisherigeZahl, .zuWaehlendeZahl, .erklaerungDerPerson] = some [] ∧
-    fehlendeWahlangaben108 ⟨2026, 6, 29⟩ true [] = none := by decide
+    vorschlagendeOrgane108 versammlungen2027 .anderer false false = some [.vorstand, .aufsichtsrat] ∧
+    vorschlagendeOrgane108 versammlungen2027 .wahlAufsichtsrat false false = some [.aufsichtsrat] ∧
+    vorschlagendeOrgane108 versammlungen2027 .verguetungspolitik false false = some [.aufsichtsrat] ∧
+    vorschlagendeOrgane108 versammlungen2027 .abschlussOderSonderpruefer false false = some [.aufsichtsrat] ∧
+    vorschlagendeOrgane108 versammlungen2027 .anderer true false = some [] ∧ vorschlagendeOrgane108 versammlungen2027 .anderer false true = some [] ∧
+    vorschlagendeOrgane108 ⟨2026, 12, 31⟩ .anderer false false = none ∧
+    zuWaehlen108 versammlungen2027 10 8 = some 2 ∧ zuWaehlen108 versammlungen2027 6 6 = some 0 ∧ zuWaehlen108 ⟨2026, 12, 31⟩ 10 8 = none ∧
+    fehlendeWahlangaben108 versammlungen2027 true [.bisherigeZahl] = some [.zuWaehlendeZahl, .mindestsitzeUndWiderspruch, .erklaerungDerPerson] ∧
+    fehlendeWahlangaben108 versammlungen2027 false [.bisherigeZahl, .zuWaehlendeZahl, .erklaerungDerPerson] = some [] ∧
+    fehlendeWahlangaben108 ⟨2026, 12, 31⟩ true [] = none := by decide
 
 /-- **Unterlagen, Netz und Abschrift** (§ 108 Abs 3 bis 5). -/
 theorem unterlagen_beispiele108 :
@@ -565,8 +584,11 @@ theorem unterlagen_beispiele108 :
     abschriftPflicht108 fassung108 false true false = some .besteht ∧ abschriftPflicht108 fassung108 false true true = some .ausgeschlossen ∧
     abschriftPflicht108 fassung108 true true false = some .nichtGeregelt ∧ abschriftPflicht108 fassung108 false false false = some .nichtGeregelt ∧
     abschriftPflicht108 ⟨2026, 6, 29⟩ false true false = none ∧
-    uebersendungsEnde108 (argKalender .offen) fassung108 (Datum.toTag ⟨2027, 6, 24⟩) = some (.am (Datum.toTag ⟨2027, 6, 3⟩)) ∧
-    uebersendungsEnde108 (argKalender .offen) ⟨2026, 6, 29⟩ 9000 = none := by decide
+    uebersendungsEnde108 (argKalender .offen) fassung108 (Datum.toTag ⟨2027, 6, 24⟩) false true false = some (.bis (.am (Datum.toTag ⟨2027, 6, 3⟩))) ∧
+    uebersendungsEnde108 (argKalender .offen) fassung108 (Datum.toTag ⟨2027, 6, 24⟩) false true true = some .entfaellt ∧
+    uebersendungsEnde108 (argKalender .offen) fassung108 (Datum.toTag ⟨2027, 6, 24⟩) true true false = some .nichtGeregelt ∧
+    uebersendungsEnde108 (argKalender .offen) fassung108 (Datum.toTag ⟨2027, 6, 24⟩) false false false = some .nichtGeregelt ∧
+    uebersendungsEnde108 (argKalender .offen) ⟨2026, 6, 29⟩ 9000 false true false = none := by decide
 
 /-- **Die Zeitplan-Tage stimmen mit den Einzelfunktionen überein** (dieselbe Frage, eine Antwort): Einberufungsende und Übersendung. -/
 theorem zeitplan_einig_107 (k : Fristkalender) (tag : Datum) (hv : Nat) (o : Bool) (s : Option Nat) (h : Datum.lt tag fassung108 = false)
@@ -576,16 +598,25 @@ theorem zeitplan_einig_107 (k : Fristkalender) (tag : Datum) (hv : Nat) (o : Boo
 
 /-- **Erste Tage der Fassungen.** -/
 theorem fassungen106 :
-    (fehlendeAngaben106 ⟨2009, 8, 1⟩ ⟨false, false, false, false, false, false, false, false, false, false, false⟩ []).isSome = true ∧
-    wegZulaessig107 ⟨2018, 1, 3⟩ .veroeffentlichung false false false = some .besteht ∧ zuWaehlen108 ⟨2026, 6, 30⟩ 3 1 = some 2 := by decide
+    (fehlendeAngaben106 ⟨2009, 8, 1⟩ ⟨false, false, false, false, false, false, false, false, false, false, false, false⟩ []).isSome = true ∧
+    wegZulaessig107 ⟨2018, 1, 3⟩ .veroeffentlichung false false false = some .besteht ∧ zuWaehlen108 ⟨2027, 1, 1⟩ 3 1 = some 2 := by decide
 
 /-- **Weitere Grenzen:** ein Werktag nach Freitag und nach Samstag ist der Montag; Werktag davor vom Sonntag der Freitag; alle Wahlangaben; Unterlagen der
     außerordentlichen Versammlung mit Vertrag. -/
 theorem grenzen13 :
     werktagNach 1 (Datum.toTag ⟨2027, 6, 4⟩) = Datum.toTag ⟨2027, 6, 7⟩ ∧ werktagNach 1 (Datum.toTag ⟨2027, 6, 5⟩) = Datum.toTag ⟨2027, 6, 7⟩ ∧
     werktagNach 2 (Datum.toTag ⟨2027, 6, 3⟩) = Datum.toTag ⟨2027, 6, 7⟩ ∧ werktagVor 1 (Datum.toTag ⟨2027, 6, 6⟩) = Datum.toTag ⟨2027, 6, 4⟩ ∧
-    fehlendeWahlangaben108 fassung108 false [] = some [.bisherigeZahl, .zuWaehlendeZahl, .erklaerungDerPerson] ∧
+    fehlendeWahlangaben108 versammlungen2027 false [] = some [.bisherigeZahl, .zuWaehlendeZahl, .erklaerungDerPerson] ∧
     internetUnterlagen108Abs4 fassung108 true false true = some [.einberufung, .beschlussvorschlaege, .vertragsentwurf, .sonstigeBerichte,
       .vollmachtsformulare, .verguetungspolitikUndBericht] := by decide
+
+/-- **Ein Werktagsbegriff:** `werktagAktG` ist für Tage ab dem 1. August 2011 dieselbe Regel wie § 13 Abs 6 in `FormKonzern.werktag13`. -/
+theorem werktag_wie_13 :
+    AktG.FormKonzern.werktag13 (argKalender .offen) ⟨2027, 6, 11⟩ = some (werktagAktG (Datum.toTag ⟨2027, 6, 11⟩)) ∧
+    AktG.FormKonzern.werktag13 (argKalender .offen) ⟨2027, 3, 26⟩ = some (werktagAktG (Datum.toTag ⟨2027, 3, 26⟩)) ∧
+    AktG.FormKonzern.werktag13 (argKalender .offen) ⟨2027, 6, 12⟩ = some (werktagAktG (Datum.toTag ⟨2027, 6, 12⟩)) := by decide
+
+/-- **Erster Tag der Fassung von § 108:** 30. Juni 2026. -/
+theorem erster_tag108 : abschriftPflicht108 ⟨2026, 6, 30⟩ false true false = some .besteht := by decide
 
 end AustrianLawLean.AktG.EinberufungFristen

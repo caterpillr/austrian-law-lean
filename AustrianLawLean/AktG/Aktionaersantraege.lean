@@ -8,7 +8,7 @@ Aktionäre mit zusammen 5 % können Punkte auf die Tagesordnung setzen lassen (�
 **Beschlussvorschläge** ins Netz stellen lassen (§ 110). Das Modul prüft Anteil, Haltedauer, Form und Fristen und die Gründe, aus denen die Gesellschaft
 ablehnen darf. **Textform** ist eine lesbare Erklärung ohne Unterschrift (etwa E-Mail, § 13 Abs 2).
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 109 (`NOR40130143`), § 110 (`NOR40277160`). § 109 gilt seit 1. August 2011, § 110 seit 30. Juni 2026; davor `none`.
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 109 (`NOR40130143`), § 110 (`NOR40277160`). § 109 gilt seit 1. August 2011, § 110 seit 30. Juni 2026; davor `none`. § 110 Abs 2 gilt nach § 262 Abs 48 für Hauptversammlungen nach dem 31. Dezember 2026: `beilage110` nimmt den Tag der Versammlung.
 
 Zitate:
 * **§ 109 AktG:**
@@ -55,18 +55,12 @@ Zum heutigen § 109 und § 110 wurde nichts gefunden.
 
 ## Spannungen
 
-### `antragsrecht109`: Haltedauer und Zeitpunkt
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-§ 109 Abs 1 verlangt drei Monate vor Antragstellung; anders als § 105 Abs 3 (Einberufungsverlangen) verlangt er kein Halten bis zur Entscheidung.
-
-### `ergaenzteTagesordnungEnde109`: Offene Zugangsfrist
-
-Ist die Zugangsfrist selbst offen, liegen zwischen beiden Lesarten nur Sonn- und Feiertage. ‚Der zweite Werktag nach dem im ersten Satz bezeichneten Fristende‘ ist
-darum in beiden derselbe Tag (`ergaenzung_feiertag109`).
-
-### `vorschlagBeachtlich110`: Verhältnis zu § 105 und § 109
-
-§ 110 Abs 1 spricht von Aktionären mit 1 % und verlangt keine Haltedauer; der Zeitpunkt des Anteilsbesitzes ist nicht genannt.
+* `antragsrecht109`: § 109 Abs 1 verlangt drei Monate vor Antragstellung; anders als § 105 Abs 3 (Einberufungsverlangen) verlangt er kein Halten bis zur Entscheidung.
+* `ergaenzteTagesordnungEnde109`: Ist die Zugangsfrist selbst offen, liegen zwischen beiden Lesarten nur Sonn- und Feiertage. ‚Der zweite Werktag nach dem im ersten Satz
+  bezeichneten Fristende‘ ist darum in beiden derselbe Tag (`ergaenzung_feiertag109`).
+* `vorschlagBeachtlich110`: § 110 Abs 1 spricht von Aktionären mit 1 % und verlangt keine Haltedauer; der Zeitpunkt des Anteilsbesitzes ist nicht genannt.
 
 ## Befunde
 
@@ -93,7 +87,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.AktG.EinberufungFristen (seitTag fassungHV2009 tagVorVersammlung werktagVor werktagNach)
+open AustrianLawLean.AktG.EinberufungFristen (seitTag fassungHV2009 versammlungen2027 tagVorVersammlung werktagVor werktagNach)
 
 /-- Beginn der gelesenen Fassung des § 109. -/
 def fassung109 : Datum := ⟨2011, 8, 1⟩
@@ -138,27 +132,43 @@ def ergaenzteTagesordnungEnde109 (k : Fristkalender) (tag : Datum) (hv : Nat) (b
       Ende.aus (werktagNach 2 e.frueh) (werktagNach 2 e.spaet)
     else tagVorVersammlung k 14 hv)
 
-/-- **§ 109 Abs 2 Satz 4:** Für die ergänzte Tagesordnung gilt im Übrigen § 108 Abs 3 bis 5 sinngemäß: was bei der ursprünglichen Einberufung an Unterlagen
-    aufliegen muss (`EinberufungFristen.unterlagen108Abs3`).
+/-- Was für die ergänzte Tagesordnung sinngemäß nach § 108 Abs 3 bis 5 gilt. -/
+structure Ergaenzung109 where
+  /-- Abs 3: Unterlagen zur Einsicht oder im Netz. -/
+  auflegen : List AustrianLawLean.AktG.EinberufungFristen.Unterlage108
+  /-- Abs 4: zusätzlich auf der Internetseite der börsennotierten Gesellschaft. -/
+  netz : List AustrianLawLean.AktG.EinberufungFristen.Unterlage108
+  /-- Abs 5: Abschrift auf Verlangen (nicht börsennotiert). -/
+  abschrift : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 109 Abs 2 Satz 4:** Für die ergänzte Tagesordnung gilt im Übrigen § 108 Abs 3 bis 5 sinngemäß: die Unterlagen (Abs 3), bei Börsenotierung die
+    Internetseite (Abs 4) und sonst die Abschrift auf Verlangen (Abs 5). Die Fassung des § 108 gilt seit 30. Juni 2026; davor `none`.
     * @key p109/abs2/satz4 -/
-def unterlagenErgaenzung109 (tag : Datum) (ordentlich vertragZurZustimmung : Bool) :
-    Option (List AustrianLawLean.AktG.EinberufungFristen.Unterlage108) :=
-  seitTag fassung109 tag (AustrianLawLean.AktG.EinberufungFristen.unterlagen108Abs3 ordentlich vertragZurZustimmung)
+def unterlagenErgaenzung109 (tag : Datum) (boersenotiert ordentlich vertragZurZustimmung verlangt imNetzZugaenglich : Bool) : Option Ergaenzung109 :=
+  (AustrianLawLean.AktG.EinberufungFristen.internetUnterlagen108Abs4 tag boersenotiert ordentlich vertragZurZustimmung).bind fun netz =>
+    (AustrianLawLean.AktG.EinberufungFristen.abschriftPflicht108 tag boersenotiert verlangt imNetzZugaenglich).map fun abschrift =>
+      ⟨AustrianLawLean.AktG.EinberufungFristen.unterlagen108Abs3 ordentlich vertragZurZustimmung, netz, abschrift⟩
 
 /-! ## Beschlussvorschläge (§ 110) -/
 
 /-- **§ 110 Abs 1 Satz 1 bis 3, Abs 5:** Ist der Vorschlag zu einem Tagesordnungspunkt beachtlich? Börsennotiert (sonst nur bei Satzungsbestimmung, Abs 5), 1 %
-    (Satzung weniger), Textform, Zugang spätestens am siebenten Werktag vor der Versammlung.
+    (Satzung weniger), Textform, Zugang spätestens am siebenten Werktag vor der Versammlung. Bei der nicht börsennotierten Gesellschaft gelten die Abs 1 bis 4
+    nur, ‚soweit keine abweichenden Bestimmungen getroffen werden‘: Trifft die Satzung eine, entscheidet ihr Inhalt; `abweichung` ist dann das Ergebnis nach der
+    Satzung (`none`: keine abweichende Bestimmung). Bei Börsennotierung bleibt `abweichung` ohne Wirkung.
     * @key p110/abs1/satz1
     * @key p110/abs1/satz2
     * @key p110/abs1/satz3
     * @key p110/abs5/satz1
     * @key p110/abs5/satz2 -/
-def vorschlagBeachtlich110 (tag : Datum) (boersenotiert satzungSiehtBekanntmachungVor : Bool) (anteil grundkapital : Nat) (satzungPromille : Option Nat)
-    (textform : Bool) (zugang hv : Nat) : Option Bool :=
+def vorschlagBeachtlich110 (tag : Datum) (boersenotiert satzungSiehtBekanntmachungVor : Bool) (abweichung : Option Wertung) (anteil grundkapital : Nat)
+    (satzungPromille : Option Nat) (textform : Bool) (zugang hv : Nat) : Option Wertung :=
   seitTag fassung110 tag (
-    (boersenotiert || satzungSiehtBekanntmachungVor) && decide (0 < grundkapital)
-      && decide (grundkapital * schwellePromille 10 satzungPromille ≤ 1000 * anteil) && textform && decide (zugang ≤ werktagVor 7 hv))
+    let regel := Wertung.ofBool (decide (0 < grundkapital) && decide (grundkapital * schwellePromille 10 satzungPromille ≤ 1000 * anteil) && textform
+      && decide (zugang ≤ werktagVor 7 hv))
+    if boersenotiert then regel
+    else if !satzungSiehtBekanntmachungVor then .nein
+    else abweichung.getD regel)
 
 /-- **§ 110 Abs 1 Satz 4 und 5:** Spätester Tag des Zugänglichmachens (zweiter Werktag nach Zugang) und Ende des Zeitraums, in dem er im Netz bleibt (ein Monat
     nach der Versammlung, § 108 Abs 4).
@@ -171,17 +181,20 @@ def zugaenglichZeitraum110 (tag : Datum) (zugang : Nat) (versammlung : Datum) : 
 inductive Beilage110 where
   | begruendung
   | erklaerungDerVorgeschlagenen
+  /-- Von der Gesellschaft: Mindestsitze von Frauen und Männern und ein Widerspruch nach § 86 Abs 9. -/
+  | mindestsitzeUndWiderspruch
   deriving DecidableEq, Repr
 
-/-- **§ 110 Abs 2:** Bei der Wahl eines Aufsichtsratsmitglieds tritt die Erklärung nach § 87 Abs 2 an die Stelle der Begründung.
-    * @key p110/abs2/satz1 -/
-def beilage110 (tag : Datum) (wahlAufsichtsrat : Bool) : Option Beilage110 :=
-  seitTag fassung110 tag (if wahlAufsichtsrat then .erklaerungDerVorgeschlagenen else .begruendung)
-
-/-- **§ 110 Abs 2 Satz 2:** Muss die Gesellschaft Mindestsitze und Widerspruch angeben? Bei einem Wahlvorschlag in Gesellschaften mit Mindestanteilsgebot.
+/-- **§ 110 Abs 2:** Bei der Wahl eines Aufsichtsratsmitglieds tritt die Erklärung nach § 87 Abs 2 an die Stelle der Begründung; in Gesellschaften mit
+    Mindestanteilsgebot gibt die Gesellschaft zusätzlich Mindestsitze und Widerspruch an. `versammlung` ist der Tag der Hauptversammlung: Abs 2 gilt für
+    Versammlungen nach dem 31. Dezember 2026 (§ 262 Abs 48), davor `none`.
+    * @key p110/abs2/satz1
     * @key p110/abs2/satz2 -/
-def mindestsitzAngabe110 (tag : Datum) (wahlAufsichtsrat mindestanteilsgebot : Bool) : Option Ausgang :=
-  seitTag fassung110 tag (if wahlAufsichtsrat && mindestanteilsgebot then .besteht else .nichtGeregelt)
+def beilage110 (versammlung : Datum) (wahlAufsichtsrat mindestanteilsgebot : Bool) : Option (List Beilage110) :=
+  seitTag versammlungen2027 versammlung (
+    if wahlAufsichtsrat then
+      [.erklaerungDerVorgeschlagenen] ++ (if mindestanteilsgebot then [.mindestsitzeUndWiderspruch] else [])
+    else [.begruendung])
 
 /-- **§ 110 Abs 3 Satz 2:** Ist die Übermittlung per Telefax jedenfalls zulässig? Wenn die Satzung keinen anderen elektronischen Weg vorsieht.
     * @key p110/abs3/satz2 -/
@@ -252,8 +265,14 @@ theorem ergaenzung_beispiele109 :
     ergaenzteTagesordnungEnde109 (argKalender .offen) fassung109 (Datum.toTag ⟨2027, 6, 24⟩) true true = some (.am (Datum.toTag ⟨2027, 6, 7⟩)) ∧
     ergaenzteTagesordnungEnde109 (argKalender .offen) fassung109 (Datum.toTag ⟨2027, 6, 24⟩) false true = some (.am (Datum.toTag ⟨2027, 6, 10⟩)) ∧
     ergaenzteTagesordnungEnde109 (argKalender .offen) ⟨2011, 7, 31⟩ 9671 false true = none ∧
-    unterlagenErgaenzung109 fassung109 true false = some [.beschlussvorschlaege, .unterlagen96UndBericht, .sonstigeBerichte] ∧
-    unterlagenErgaenzung109 ⟨2011, 7, 31⟩ true false = none := by decide
+    unterlagenErgaenzung109 ⟨2026, 6, 30⟩ true true false false false
+      = some ⟨[.beschlussvorschlaege, .unterlagen96UndBericht, .sonstigeBerichte],
+          [.einberufung, .beschlussvorschlaege, .unterlagen96UndBericht, .sonstigeBerichte, .vollmachtsformulare, .verguetungspolitikUndBericht],
+          .nichtGeregelt⟩ ∧
+    unterlagenErgaenzung109 ⟨2026, 6, 30⟩ false false true true false
+      = some ⟨[.beschlussvorschlaege, .vertragsentwurf, .sonstigeBerichte], [], .besteht⟩ ∧
+    unterlagenErgaenzung109 ⟨2026, 6, 30⟩ false false false true true = some ⟨[.beschlussvorschlaege, .sonstigeBerichte], [], .ausgeschlossen⟩ ∧
+    unterlagenErgaenzung109 ⟨2026, 6, 29⟩ true true false false false = none := by decide
 
 /-- **Zugangsfrist auf einem Feiertag:** Versammlung am 17. Juni 2027, der 21. Tag davor ist Fronleichnam (27. Mai): die ergänzte Tagesordnung ist in beiden
     Lesarten am Montag, 31. Mai, fällig. -/
@@ -261,17 +280,21 @@ theorem ergaenzung_feiertag109 :
     ergaenzteTagesordnungEnde109 (argKalender .offen) fassung109 (Datum.toTag ⟨2027, 6, 17⟩) true true = some (.am (Datum.toTag ⟨2027, 5, 31⟩)) := by decide
 
 /-- **Beschlussvorschlag** (Versammlung Montag, 14. Juni 2027: siebenter Werktag davor ist Donnerstag, 3. Juni): 1 % genügt, an diesem Tag ja, am nächsten
-    nein; nicht börsennotiert nur bei Satzungsbestimmung. -/
+    nein; nicht börsennotiert nur bei Satzungsbestimmung, und eine abweichende Bestimmung der Satzung entscheidet. -/
 theorem vorschlag_grenze110 :
-    vorschlagBeachtlich110 fassung110 true false 10000 1000000 none true (Datum.toTag ⟨2027, 6, 3⟩) (Datum.toTag ⟨2027, 6, 14⟩) = some true ∧
-    vorschlagBeachtlich110 fassung110 true false 10000 1000000 none true (Datum.toTag ⟨2027, 6, 4⟩) (Datum.toTag ⟨2027, 6, 14⟩) = some false ∧
-    vorschlagBeachtlich110 fassung110 true false 9999 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some false ∧
-    vorschlagBeachtlich110 fassung110 true false 5000 1000000 (some 5) true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some true ∧
-    vorschlagBeachtlich110 fassung110 false false 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some false ∧
-    vorschlagBeachtlich110 fassung110 false true 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some true ∧
-    vorschlagBeachtlich110 fassung110 true false 10000 1000000 none false 0 (Datum.toTag ⟨2027, 6, 14⟩) = some false ∧
-    vorschlagBeachtlich110 fassung110 true false 0 0 none true 0 100 = some false ∧
-    vorschlagBeachtlich110 ⟨2026, 6, 29⟩ true false 10000 1000000 none true 0 9661 = none := by decide
+    vorschlagBeachtlich110 fassung110 true false none 10000 1000000 none true (Datum.toTag ⟨2027, 6, 3⟩) (Datum.toTag ⟨2027, 6, 14⟩) = some .ja ∧
+    vorschlagBeachtlich110 fassung110 true false none 10000 1000000 none true (Datum.toTag ⟨2027, 6, 4⟩) (Datum.toTag ⟨2027, 6, 14⟩) = some .nein ∧
+    vorschlagBeachtlich110 fassung110 true false none 9999 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .nein ∧
+    vorschlagBeachtlich110 fassung110 true false none 5000 1000000 (some 5) true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .ja ∧
+    vorschlagBeachtlich110 fassung110 false false none 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .nein ∧
+    vorschlagBeachtlich110 fassung110 false true none 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .ja ∧
+    vorschlagBeachtlich110 fassung110 false true (some .offen) 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .offen ∧
+    vorschlagBeachtlich110 fassung110 false true (some .nein) 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .nein ∧
+    vorschlagBeachtlich110 fassung110 false false (some .ja) 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .nein ∧
+    vorschlagBeachtlich110 fassung110 true false (some .nein) 10000 1000000 none true 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .ja ∧
+    vorschlagBeachtlich110 fassung110 true false none 10000 1000000 none false 0 (Datum.toTag ⟨2027, 6, 14⟩) = some .nein ∧
+    vorschlagBeachtlich110 fassung110 true false none 0 0 none true 0 100 = some .nein ∧
+    vorschlagBeachtlich110 ⟨2026, 6, 29⟩ true false none 10000 1000000 none true 0 9661 = none := by decide
 
 /-- **Gründe und Begründung:** ein Grund genügt; alle geprüft und keiner: nein; über 5 000 Zeichen nur die Begründung. -/
 theorem gruende_beispiele110 :
@@ -290,18 +313,17 @@ theorem gruende_beispiele110 :
 theorem weitere_beispiele110 :
     zugaenglichZeitraum110 fassung110 (Datum.toTag ⟨2027, 6, 4⟩) ⟨2027, 6, 14⟩ = some (Datum.toTag ⟨2027, 6, 8⟩, ⟨2027, 7, 14⟩) ∧
     zugaenglichZeitraum110 ⟨2026, 6, 29⟩ 0 ⟨2027, 6, 14⟩ = none ∧
-    beilage110 fassung110 true = some .erklaerungDerVorgeschlagenen ∧ beilage110 fassung110 false = some .begruendung ∧
-    mindestsitzAngabe110 fassung110 true true = some .besteht ∧ mindestsitzAngabe110 fassung110 true false = some .nichtGeregelt ∧
-    mindestsitzAngabe110 fassung110 false true = some .nichtGeregelt ∧ telefaxZulaessig110 fassung110 false = some .besteht ∧
+    beilage110 versammlungen2027 true true = some [.erklaerungDerVorgeschlagenen, .mindestsitzeUndWiderspruch] ∧
+    beilage110 versammlungen2027 true false = some [.erklaerungDerVorgeschlagenen] ∧ beilage110 versammlungen2027 false true = some [.begruendung] ∧
+    beilage110 ⟨2026, 12, 31⟩ true true = none ∧ telefaxZulaessig110 fassung110 false = some .besteht ∧
     telefaxZulaessig110 fassung110 true = some .nichtGeregelt ∧ zusammenfassenErlaubt110 fassung110 true = some .besteht ∧
     zusammenfassenErlaubt110 fassung110 false = some .nichtGeregelt ∧ haftungFuerBekanntmachung110 fassung110 true = some .ausgeschlossen ∧
-    haftungFuerBekanntmachung110 fassung110 false = some .nichtGeregelt ∧ beilage110 ⟨2026, 6, 29⟩ true = none := by decide
+    haftungFuerBekanntmachung110 fassung110 false = some .nichtGeregelt := by decide
 
 /-- **Erste Tage der Fassungen und Vortage.** -/
 theorem fassungen109 :
     (ergaenzteTagesordnungEnde109 (argKalender .offen) ⟨2011, 8, 1⟩ 9671 false true).isSome = true ∧
-    beilage110 ⟨2026, 6, 30⟩ false = some .begruendung ∧ mindestsitzAngabe110 ⟨2026, 6, 29⟩ true true = none ∧
-    telefaxZulaessig110 ⟨2026, 6, 29⟩ false = none ∧ zusammenfassenErlaubt110 ⟨2026, 6, 29⟩ true = none ∧
+    beilage110 ⟨2027, 1, 1⟩ false false = some [.begruendung] ∧ telefaxZulaessig110 ⟨2026, 6, 29⟩ false = none ∧ zusammenfassenErlaubt110 ⟨2026, 6, 29⟩ true = none ∧
     haftungFuerBekanntmachung110 ⟨2026, 6, 29⟩ true = none := by decide
 
 /-- **Außerordentliche Versammlung am Montag, 28. Juni 2027:** 19. Tag davor ist der 9. Juni; ergänzte Tagesordnung börsennotiert am 11. Juni.
@@ -312,6 +334,9 @@ theorem ausserordentlich_grenze109 :
     verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 10⟩) (Datum.toTag ⟨2027, 6, 28⟩) false
       = some .nein ∧
     ergaenzteTagesordnungEnde109 (argKalender .offen) fassung109 (Datum.toTag ⟨2027, 6, 28⟩) true false = some (.am (Datum.toTag ⟨2027, 6, 11⟩)) ∧
-    vorschlagBeachtlich110 fassung110 true false 1 1 none true 0 100 = some true := by decide
+    vorschlagBeachtlich110 fassung110 true false none 1 1 none true 0 100 = some .ja := by decide
+
+/-- **Erster Tag der Fassung von § 110:** 30. Juni 2026. -/
+theorem erster_tag110 : telefaxZulaessig110 ⟨2026, 6, 30⟩ false = some .besteht := by decide
 
 end AustrianLawLean.AktG.Aktionaersantraege

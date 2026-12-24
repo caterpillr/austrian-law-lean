@@ -91,20 +91,32 @@ theorem frage_aktienverkauf_vor_hauptversammlung :
 
 open AktG.AblaufStimmrecht in
 /-- **Frage:** Der Vorstand beantwortet meine Frage in der Hauptversammlung nicht. Darf er das?
-    **Antwort:** Nur aus bestimmten Gründen. Er muss antworten, soweit Sie die Auskunft zur Beurteilung eines Tagesordnungspunkts brauchen (§ 118 AktG). Er darf
-    schweigen, wenn die Antwort dem Unternehmen erheblich schaden könnte, strafbar wäre oder sieben Tage lang als Frage und Antwort im Netz stand. Den Grund
-    muss er nennen. -/
+    **Antwort:** Ja, aber nur aus gesetzlich genannten Gründen (§ 118 AktG). Er muss antworten, soweit Sie die Auskunft zur Beurteilung eines Tagesordnungspunkts
+    brauchen, auch zu verbundenen Unternehmen. Schweigen darf er, wenn die Antwort dem Unternehmen erheblich schaden könnte, strafbar wäre oder sieben Tage lang
+    als Frage und Antwort im Netz stand. Den Grund muss er nennen. -/
 theorem frage_auskunft_hauptversammlung :
-    auskunft118 fassung118 .ja .nein .nein none false 100 = some .besteht ∧ auskunft118 fassung118 .ja .ja .nein none false 100 = some .ausgeschlossen ∧
-    auskunft118 fassung118 .nein .nein .nein none false 100 = some .ausgeschlossen ∧ grundHinweis118 fassung118 true = some .besteht := by
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .beziehungZuVerbundenemUnternehmen false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .ja .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .nein .nein .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .ja none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein (some 93) true 100 = some .ausgeschlossen ∧
+    grundHinweis118 fassung118 true = some .besteht := by
   decide
 
 open AktG.Aktionaersantraege in
+open Grundlagen.Fristende (argKalender) in
+open Grundlagen (Datum) in
 /-- **Frage:** Wie viele Aktien brauche ich, um einen Punkt auf die Tagesordnung zu bringen, und bis wann?
-    **Antwort:** Zusammen mit anderen fünf Prozent des Grundkapitals, seit mindestens drei Monaten; die Satzung kann weniger genügen lassen (§ 109 AktG).
-    Das Verlangen muss schriftlich mit Vorschlag und Begründung zugehen, bei einer ordentlichen Versammlung spätestens am 21. Tag davor, sonst am 19. -/
+    **Antwort:** Allein oder zusammen mit anderen mindestens fünf Prozent des Grundkapitals, die Sie seit mindestens drei Monaten halten; die Satzung kann weniger
+    genügen lassen (§ 109 AktG). Ihr schriftliches Verlangen mit Vorschlag und Begründung muss bei einer ordentlichen Versammlung spätestens am 21. Tag davor
+    zugehen, sonst spätestens am 19. Tag. -/
 theorem frage_tagesordnungsantrag :
-    antragsrecht109 50000 1000000 3 none = true ∧ antragsrecht109 49999 1000000 3 none = false ∧ antragsrecht109 50000 1000000 2 none = false := by
+    antragsrecht109 50000 1000000 3 none = true ∧ antragsrecht109 49999 1000000 3 none = false ∧ antragsrecht109 50000 1000000 2 none = false ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 3⟩) (Datum.toTag ⟨2027, 6, 24⟩) true = some .ja ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 4⟩) (Datum.toTag ⟨2027, 6, 24⟩) true = some .nein ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 5⟩) (Datum.toTag ⟨2027, 6, 24⟩) false = some .ja ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 6⟩) (Datum.toTag ⟨2027, 6, 24⟩) false = some .nein := by
   decide
 
 open AktG.Nachgruendung45 in

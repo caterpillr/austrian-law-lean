@@ -56,13 +56,10 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, nur Rechtssätze: ‚AktG §96
 
 ## Spannungen
 
-### `vertagung104`: Beschluss der Mehrheit nach einer Vertagung
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Satz 5 sagt, dass ‚keine neuerliche Vertagung verlangt werden‘ kann. Gelesen wird das auf das Verlangen der Minderheit; ein Beschluss der Mehrheit bleibt möglich.
-
-### `tagesordnung104`: Vergütungspolitik
-
-Ob die Vergütungspolitik der Hauptversammlung vorzulegen ist, regeln §§ 78a und 78b (Paket 3); hier ist es eine Eingabe.
+* `vertagung104`: Satz 5 sagt, dass ‚keine neuerliche Vertagung verlangt werden‘ kann. Gelesen wird das auf das Verlangen der Minderheit; ein Beschluss der Mehrheit bleibt möglich.
+* `tagesordnung104`: Ob die Vergütungspolitik der Hauptversammlung vorzulegen ist, regeln §§ 78a und 78b (Paket 3); hier ist es eine Eingabe.
 
 ## Befunde
 

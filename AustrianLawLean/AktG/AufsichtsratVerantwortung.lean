@@ -8,7 +8,7 @@ import AustrianLawLean.GmbHG.Aufsichtsrat30k
 Der **Aufsichtsrat** vertritt die Gesellschaft gegenüber den eigenen Vorstandsmitgliedern (sonst vertritt der Vorstand), seine Mitglieder können eine Vergütung
 bekommen und haften wie Vorstände für mangelnde Sorgfalt. Die Grundregel zur Haftung (§ 84) steht in `AktG/Grundzuege`, dessen Funktionen hier verwendet werden.
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 97 (`NOR40109234`), § 98 (`NOR40109235`), § 98a (`NOR40216768`), § 99 (`NOR40109236`). §§ 97 bis 99 antworten ab dem 1. August 2009, § 98a ab dem 10. Juni 2019, davor `none`.
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 97 (`NOR40109234`), § 98 (`NOR40109235`), § 98a (`NOR40216768`), § 99 (`NOR40109236`). §§ 97 bis 99 antworten ab dem 1. August 2009, davor `none`. § 98a (seit 10. Juni 2019, `NOR40216768`) rechnet das Modul nicht.
 
 Zitate:
 * **§ 97 AktG:**
@@ -43,31 +43,31 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, nur Rechtssätze: ‚AktG §97
 
 ## Spannungen
 
-### `befugnis97`: Besondere Vertreter
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-§ 97 nennt keine besonderen Vertreter; die Bestellung solcher für Ersatzansprüche (§ 134, Paket 5) bleibt hier außer Betracht.
-
-### `ersatz99`: Sinngemäße Geltung des § 84
-
-§ 99 verweist auf § 84. Gerechnet ist der Grundfall (Obliegenheitsverletzung und Sorgfaltsbeweis); die Sonderfälle des § 84 Abs 3 und die Verjährung sind nicht übernommen.
+* `befugnis97`: § 97 nennt keine besonderen Vertreter; die Bestellung solcher für Ersatzansprüche (§ 134, Paket 5) bleibt hier außer Betracht.
+* `ersatz99`: § 99 verweist auf § 84 ‚sinngemäß‘. Gerechnet sind der Grundfall, der Ausschluss durch Hauptversammlungsbeschluss und der Gläubigeranspruch; die Verjährung
+  nach § 84 Abs 6 und der Verzicht nach Abs 4 sind nicht übernommen. `Grundzuege.vorstandHaftet` rechnet nur § 84 Abs 2 und führt den Ausschluss nach Abs 4 als
+  nicht modelliert; der Modul `Grundzuege` bleibt unverändert.
 
 ## Befunde
 
 * **Vertreter der Gesellschaft gegen den Vorstand ist der Aufsichtsrat (`vertretung_beispiele97`):** bei Verträgen mit Vorstandsmitgliedern und beschlossenen Prozessen; bei Verdacht gegen eines seiner Mitglieder auch gegen den Willen der Versammlung.
 * **Ähnlich wie bei der GmbH (`vertretung_wie_gmbh97`).**
-* **Die Vergütung muss zu Aufgaben und Lage passen (`verguetung_beispiele98`);** dem ersten Aufsichtsrat bewilligt sie nur die Hauptversammlung, die über seine Entlastung beschließt.
-* **Wer Sorgfalt nicht beweist, ersetzt den Schaden (`haftung_beispiele99`).**
+* **Die Vergütung muss zu Aufgaben und Lage passen (`verguetung_beispiele98`);** dem ersten Aufsichtsrat kann sie erst ab der Hauptversammlung bewilligt werden, die über seine Entlastung beschließt.
+* **Wer Sorgfalt nicht beweist, ersetzt den Schaden, außer die Hauptversammlung hat die Handlung gesetzmäßig beschlossen (`haftung_beispiele99`).** Gläubiger bekommen nur den Ausfall (`glaeubiger_beispiele99`).
 
-**Annahmen:** (1) Verantwortlichkeit und Angemessenheit sind Wertungen als Eingaben. (2) Bei `ersatz99` sind Schaden und Ursächlichkeit festgestellt.
+**Annahmen:** (1) Verantwortlichkeit, Angemessenheit, Sorgfalt und die Gesetzmäßigkeit eines Beschlusses sind Wertungen als Eingaben. (2) Bei `ersatz99` sind Schaden und Ursächlichkeit festgestellt.
 
 ## Nicht modelliert
 
-* Die Vergütungspolitik und der Vergütungsbericht selbst (§§ 78a bis 78e, Paket 3), die Sonderfälle des § 84 Abs 3 und die Verjährung.
+* Die Fälle des § 84 Abs 3 im Einzelnen (Eingabe `fallDesAbs3`), die Ausübung des Gläubigerrechts in der Insolvenz und die Verjährung.
+* @nicht-modelliert p98a/t1: Verweist für die Vergütungspolitik und den Vergütungsbericht des Aufsichtsrats auf §§ 78a bis 78e sinngemäß (Paket 3); hier ohne eigene Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 97–99 AktG, OGH RS0049403, RS0049309 | `vertretung_beispiele97`, `vertretung_wie_gmbh97`, `verguetung_beispiele98`, `haftung_beispiele99`
+-- Modultabelle: §§ 97–99 AktG, OGH RS0049403, RS0049309 | `vertretung_beispiele97`, `vertretung_wie_gmbh97`, `verguetung_beispiele98`, `haftung_beispiele99`, `glaeubiger_beispiele99`
 
 namespace AustrianLawLean.AktG.AufsichtsratVerantwortung
 
@@ -76,9 +76,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.AktG.EinberufungFristen (seitTag fassungHV2009)
-
-/-- Beginn der gelesenen Fassung des § 98a. -/
-def fassung98a : Datum := ⟨2019, 6, 10⟩
 
 /-! ## Vertretung gegenüber dem Vorstand (§ 97) -/
 
@@ -109,7 +106,7 @@ def befugnis97 (tag : Datum) (a : Akt97) (b : Beschluss97) (verantwortlichkeitEi
       | .klageBeschlossen => .besteht
       | _ => folgeWenn verantwortlichkeitEinesMitglieds)
 
-/-! ## Vergütung (§§ 98, 98a) -/
+/-! ## Vergütung (§ 98) -/
 
 /-- **§ 98 Abs 1 Satz 1:** Darf eine Vergütung gewährt werden? Nur eine, die mit den Aufgaben und der Lage der Gesellschaft in Einklang steht.
     * @key p98/abs1/satz1 -/
@@ -127,12 +124,20 @@ def herabsetzung98 (tag : Datum) (inSatzungFestgesetzt : Bool) (ja nein : Nat) :
     if !inSatzungFestgesetzt then .nichtGeregelt
     else if AustrianLawLean.AktG.Grundzuege.einfacheMehrheit ja nein then .besteht else .ausgeschlossen)
 
-/-- **§ 98 Abs 2:** Kann dem ersten Aufsichtsrat eine Vergütung bewilligt werden? Nur durch die Hauptversammlung und erst in jener, die über seine Entlastung
-    beschließt.
+/-- Wann die Vergütung des ersten Aufsichtsrats bewilligt wird, gemessen an der Versammlung, die über seine Entlastung beschließt. -/
+inductive Zeitlage98 where
+  | vorDerEntlastungsHauptversammlung
+  | inDerEntlastungsHauptversammlung
+  | inSpaetererHauptversammlung
+  deriving DecidableEq, Repr
+
+/-- **§ 98 Abs 2:** Kann dem ersten Aufsichtsrat eine Vergütung bewilligt werden? Nur durch die Hauptversammlung und frühestens in jener, die über seine
+    Entlastung beschließt (‚erst‘): vorher nicht, in dieser und in jeder späteren Versammlung ja.
     * @key p98/abs2/satz1
     * @key p98/abs2/satz2 -/
-def bewilligungErsterAufsichtsrat98 (tag : Datum) (durchHauptversammlung inDerEntlastungsHauptversammlung : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if durchHauptversammlung && inDerEntlastungsHauptversammlung then .besteht else .ausgeschlossen)
+def bewilligungErsterAufsichtsrat98 (tag : Datum) (durchHauptversammlung : Bool) (zeit : Zeitlage98) : Option Ausgang :=
+  seitTag fassungHV2009 tag (
+    if durchHauptversammlung && zeit != .vorDerEntlastungsHauptversammlung then .besteht else .ausgeschlossen)
 
 /-- **§ 98 Abs 3:** Muss der Vorstand einen Bericht gemäß § 159 Abs 2 Z 3 erstatten und offenlegen? Bei Optionen an Aufsichtsratsmitglieder der Gesellschaft
     oder eines verbundenen Unternehmens, die mit eigenen oder mit Aktien von Dritten (nicht unter § 66) bedient werden.
@@ -140,18 +145,40 @@ def bewilligungErsterAufsichtsrat98 (tag : Datum) (durchHauptversammlung inDerEn
 def optionenBericht98 (tag : Datum) (optionenAnAufsichtsratsmitglieder mitEigenenOderDrittaktienBedient : Bool) : Option Ausgang :=
   seitTag fassungHV2009 tag (if optionenAnAufsichtsratsmitglieder && mitEigenenOderDrittaktienBedient then .besteht else .nichtGeregelt)
 
-/-- **§ 98a:** Sind Vergütungspolitik und Vergütungsbericht auch für den Aufsichtsrat zu erstellen (§§ 78a bis 78e sinngemäß)? Bei Börsenotierung.
-    * @key p98a/t1 -/
-def verguetungspolitikAufsichtsrat98a (tag : Datum) (boersenotiert : Bool) : Option Ausgang :=
-  seitTag fassung98a tag (if boersenotiert then .besteht else .nichtGeregelt)
-
 /-! ## Sorgfalt und Haftung (§ 99) -/
 
-/-- **§ 99 mit § 84 Abs 2:** Wie viel vom Schaden (Cent) hat ein Aufsichtsratsmitglied zu ersetzen, das seine Obliegenheiten verletzt hat? Den ganzen, wenn es
-    die Sorgfalt nicht beweist (dieselbe Prüfung wie beim Vorstand, `Grundzuege.vorstandHaftet`), sonst nichts. Kausalität und Höhe des Schadens sind Eingaben.
+/-- Ergebnis einer Ersatzberechnung: ein Betrag in Cent oder offen. -/
+inductive Ersatz99 where
+  | betrag (cent : Nat)
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 99 mit § 84 Abs 2 und Abs 4 Satz 1 und 2:** Wie viel vom Schaden (Cent) hat ein Aufsichtsratsmitglied der Gesellschaft zu ersetzen? Nichts, wenn es keine
+    Obliegenheit verletzt hat, wenn es die Sorgfalt beweist oder wenn die Handlung auf einem gesetzmäßigen Beschluss der Hauptversammlung beruht; sonst den ganzen.
+    Ob Sorgfalt und Gesetzmäßigkeit vorliegen, ist eine Wertung. Die Billigung durch den Aufsichtsrat schließt nach Satz 2 nicht aus und ist darum keine Eingabe.
+    Kausalität und Höhe des Schadens sind Eingaben.
     * @key p99/t1 -/
-def ersatz99 (tag : Datum) (obliegenheitVerletzt sorgfaltBewiesen : Bool) (schaden : Nat) : Option Nat :=
-  seitTag fassungHV2009 tag (if AustrianLawLean.AktG.Grundzuege.vorstandHaftet obliegenheitVerletzt sorgfaltBewiesen then schaden else 0)
+def ersatz99 (tag : Datum) (obliegenheitVerletzt : Bool) (sorgfaltBewiesen beruhtAufGesetzmaessigemBeschluss : Wertung) (schaden : Nat) : Option Ersatz99 :=
+  seitTag fassungHV2009 tag (
+    if !obliegenheitVerletzt then .betrag 0
+    else match Wertung.oder sorgfaltBewiesen beruhtAufGesetzmaessigemBeschluss with
+      | .ja => .betrag 0
+      | .nein => .betrag schaden
+      | .offen => .offen)
+
+/-- **§ 99 mit § 84 Abs 5:** Wie viel (Cent) kann ein Gläubiger der Gesellschaft selbst vom Aufsichtsratsmitglied verlangen? Nur soweit er von der Gesellschaft
+    keine Befriedigung erlangen kann (höchstens Forderung und Schaden); außerhalb der Fälle des § 84 Abs 3 nur bei grober Verletzung der Sorgfalt; der Gegenbeweis
+    nach § 84 Abs 2 gilt sinngemäß. Ein Verzicht, Vergleich, Hauptversammlungsbeschluss oder eine Billigung wirken gegenüber Gläubigern nicht und sind darum keine
+    Eingabe.
+    * @key p99/t1 -/
+def glaeubigerAnspruch99 (tag : Datum) (obliegenheitVerletzt : Bool) (sorgfaltBewiesen : Wertung) (fallDesAbs3 : Bool) (groebliche : Wertung)
+    (schaden forderung vonGesellschaftErlangbar : Nat) : Option Ersatz99 :=
+  seitTag fassungHV2009 tag (
+    if !obliegenheitVerletzt || sorgfaltBewiesen == .ja then .betrag 0
+    else match Wertung.und (match sorgfaltBewiesen with | .nein => .ja | _ => .offen) (if fallDesAbs3 then .ja else groebliche) with
+      | .ja => .betrag (min schaden (forderung - vonGesellschaftErlangbar))
+      | .nein => .betrag 0
+      | .offen => .offen)
 
 /-! ## Sätze -/
 
@@ -176,38 +203,53 @@ theorem vertretung_wie_gmbh97 (v : Wertung) :
       = some (AustrianLawLean.GmbHG.Aufsichtsrat30k.befugnis30l .rechtsgeschaeftMitGeschaeftsfuehrer .keiner false v) := by
   cases v <;> decide
 
-/-- **Vergütung:** angemessen ja, unangemessen nein; Herabsetzung mit Mehrheit, Gleichstand genügt nicht; der erste Aufsichtsrat nur in der Entlastungsversammlung. -/
+/-- **Vergütung:** angemessen ja, unangemessen nein; Herabsetzung mit Mehrheit, Gleichstand genügt nicht; der erste Aufsichtsrat nur durch die Hauptversammlung, ab der
+    Entlastungsversammlung. -/
 theorem verguetung_beispiele98 :
     verguetungZulaessig98 fassungHV2009 .ja = some .besteht ∧ verguetungZulaessig98 fassungHV2009 .nein = some .ausgeschlossen ∧
     verguetungZulaessig98 fassungHV2009 .offen = some .offen ∧ verguetungZulaessig98 ⟨2009, 7, 31⟩ .ja = none ∧
     herabsetzung98 fassungHV2009 true 51 49 = some .besteht ∧ herabsetzung98 fassungHV2009 true 50 50 = some .ausgeschlossen ∧
     herabsetzung98 fassungHV2009 false 100 0 = some .nichtGeregelt ∧ herabsetzung98 ⟨2009, 7, 31⟩ true 1 0 = none ∧
-    bewilligungErsterAufsichtsrat98 fassungHV2009 true true = some .besteht ∧
-    bewilligungErsterAufsichtsrat98 fassungHV2009 true false = some .ausgeschlossen ∧
-    bewilligungErsterAufsichtsrat98 fassungHV2009 false true = some .ausgeschlossen ∧
-    bewilligungErsterAufsichtsrat98 ⟨2009, 7, 31⟩ true true = none := by decide
+    bewilligungErsterAufsichtsrat98 fassungHV2009 true .inDerEntlastungsHauptversammlung = some .besteht ∧
+    bewilligungErsterAufsichtsrat98 fassungHV2009 true .inSpaetererHauptversammlung = some .besteht ∧
+    bewilligungErsterAufsichtsrat98 fassungHV2009 true .vorDerEntlastungsHauptversammlung = some .ausgeschlossen ∧
+    bewilligungErsterAufsichtsrat98 fassungHV2009 false .inDerEntlastungsHauptversammlung = some .ausgeschlossen ∧
+    bewilligungErsterAufsichtsrat98 ⟨2009, 7, 31⟩ true .inDerEntlastungsHauptversammlung = none := by decide
 
-/-- **Optionen und Vergütungspolitik.** -/
+/-- **Optionen.** -/
 theorem optionen_beispiele98 :
     optionenBericht98 fassungHV2009 true true = some .besteht ∧ optionenBericht98 fassungHV2009 true false = some .nichtGeregelt ∧
-    optionenBericht98 fassungHV2009 false true = some .nichtGeregelt ∧ optionenBericht98 ⟨2009, 7, 31⟩ true true = none ∧
-    verguetungspolitikAufsichtsrat98a fassung98a true = some .besteht ∧
-    verguetungspolitikAufsichtsrat98a fassung98a false = some .nichtGeregelt ∧
-    verguetungspolitikAufsichtsrat98a ⟨2019, 6, 9⟩ true = none := by decide
+    optionenBericht98 fassungHV2009 false true = some .nichtGeregelt ∧ optionenBericht98 ⟨2009, 7, 31⟩ true true = none := by decide
 
-/-- **Haftung:** ohne Verletzung oder mit Sorgfaltsbeweis nichts, sonst der ganze Schaden. -/
+/-- **Haftung gegenüber der Gesellschaft:** ohne Verletzung, mit Sorgfaltsbeweis oder auf gesetzmäßigen Beschluss nichts, sonst der ganze Schaden; offene
+    Wertungen lassen den Betrag offen. -/
 theorem haftung_beispiele99 :
-    ersatz99 fassungHV2009 true false 5000000 = some 5000000 ∧ ersatz99 fassungHV2009 true true 5000000 = some 0 ∧
-    ersatz99 fassungHV2009 false false 5000000 = some 0 ∧ ersatz99 ⟨2009, 7, 31⟩ true false 1 = none := by decide
+    ersatz99 fassungHV2009 true .nein .nein 5000000 = some (.betrag 5000000) ∧ ersatz99 fassungHV2009 true .ja .nein 5000000 = some (.betrag 0) ∧
+    ersatz99 fassungHV2009 true .nein .ja 5000000 = some (.betrag 0) ∧ ersatz99 fassungHV2009 true .offen .ja 5000000 = some (.betrag 0) ∧
+    ersatz99 fassungHV2009 true .offen .nein 5000000 = some .offen ∧ ersatz99 fassungHV2009 true .nein .offen 5000000 = some .offen ∧
+    ersatz99 fassungHV2009 false .nein .nein 5000000 = some (.betrag 0) ∧ ersatz99 ⟨2009, 7, 31⟩ true .nein .nein 1 = none := by decide
+
+/-- **Gläubiger:** nur der Ausfall, außerhalb des § 84 Abs 3 nur bei grober Verletzung; beim Sorgfaltsbeweis nichts. -/
+theorem glaeubiger_beispiele99 :
+    glaeubigerAnspruch99 fassungHV2009 true .nein false .ja 5000000 8000000 3000000 = some (.betrag 5000000) ∧
+    glaeubigerAnspruch99 fassungHV2009 true .nein true .nein 9000000 8000000 3000000 = some (.betrag 5000000) ∧
+    glaeubigerAnspruch99 fassungHV2009 true .nein false .nein 5000000 8000000 3000000 = some (.betrag 0) ∧
+    glaeubigerAnspruch99 fassungHV2009 true .nein false .offen 5000000 8000000 3000000 = some .offen ∧
+    glaeubigerAnspruch99 fassungHV2009 true .offen true .nein 5000000 8000000 3000000 = some .offen ∧
+    glaeubigerAnspruch99 fassungHV2009 true .ja true .ja 5000000 8000000 3000000 = some (.betrag 0) ∧
+    glaeubigerAnspruch99 fassungHV2009 false .nein true .ja 5000000 8000000 3000000 = some (.betrag 0) ∧
+    glaeubigerAnspruch99 ⟨2009, 7, 31⟩ true .nein true .ja 1 1 0 = none := by decide
 
 /-- **Der Ersatz übersteigt den Schaden nie.** -/
-theorem ersatz_hoechstens_schaden99 (t : Datum) (a b : Bool) (s x : Nat) (h : ersatz99 t a b s = some x) : x ≤ s := by
+theorem ersatz_hoechstens_schaden99 (t : Datum) (a : Bool) (b c : Wertung) (s x : Nat) (h : ersatz99 t a b c s = some (.betrag x)) : x ≤ s := by
   simp only [ersatz99, seitTag] at h
   split at h
   · exact absurd h (by simp)
-  · injection h with h'; split at h' <;> omega
-
-/-- **Erster Tag der Fassung** des § 98a. -/
-theorem grenze98a : verguetungspolitikAufsichtsrat98a ⟨2019, 6, 10⟩ true = some .besteht := by decide
+  · injection h with h'; split at h'
+    · injection h' with h''; omega
+    · split at h'
+      · injection h' with h''; omega
+      · injection h' with h''; omega
+      · exact absurd h' (by simp)
 
 end AustrianLawLean.AktG.AufsichtsratVerantwortung

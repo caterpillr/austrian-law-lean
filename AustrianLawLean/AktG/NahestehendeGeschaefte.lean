@@ -7,7 +7,7 @@ Bei **börsennotierten** Gesellschaften braucht ein großes Geschäft mit einer 
 Angehörigen eines Organmitglieds; der Begriff folgt den internationalen Rechnungslegungsstandards) die Zustimmung des Aufsichtsrats und bei besonders großen
 die öffentliche Bekanntmachung. Das Modul erfasst die Schwellen, das Zusammenrechnen kleinerer Geschäfte, die Ausnahmen und die Inhalte der Veröffentlichung.
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 95a (`NOR40254306`). Die Funktionen antworten ab dem 1. August 2023, davor `none`.
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 95a (`NOR40254306`). Die Funktionen antworten ab dem 1. August 2023, davor `none`. § 95a gilt seit 10. Juni 2019 und ist auf Geschäfte anzuwenden, die nach dem 31. Juli 2019 abgeschlossen werden (§ 262 Abs 41); § 95a Abs 7 in der heutigen Fassung trat erst am 1. August 2023 in Kraft (§ 262 Abs 45). Das Modul rechnet die heutige Fassung darum erst ab diesem Tag.
 
 Zitate:
 * **§ 95a AktG:**
@@ -47,24 +47,14 @@ Rechtssatz, elf Entscheidungstexte, keiner zu § 95a. VwGH und VfGH nicht abgefr
 
 ## Spannungen
 
-### `tochterBekanntmachung95a`: 5 % oder 10 %
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Abs 8 nennt ‚wesentliche Geschäfte (Abs. 3)‘ (5 %) und zugleich die Bekanntmachung ‚(Abs. 5)‘, die erst über 10 % vorgesehen ist. Zwischen 5 % und 10 % bleibt das
-Ergebnis offen.
-
-### `ersteUeberschreitung95a`: Was nach der Überschreitung gilt
-
-Das Gesetz sagt nur, dass die Werte zusammenzurechnen sind. Die Funktion nennt das Geschäft, mit dem die Summe 5 % übersteigt; ob danach neu gezählt wird, ist
-nicht geregelt. Ausgenommene Geschäfte (Abs 6, 7) lässt der Aufrufer weg.
-
-### `bekanntmachungErforderlich95a`: Zusammenrechnung und 10 %
-
-Abs 3 Satz 4 rechnet für die Wesentlichkeit zusammen; Abs 5 spricht vom Wert ‚eines Geschäfts‘. Ob zusammengerechnete Werte auch für die 10-%-Schwelle zählen, ist offen;
-die Funktion nimmt den Wert des einzelnen Geschäfts.
-
-### `zustimmungErforderlich95a`: Fehlende Zustimmung
-
-Die Rechtsfolge eines ohne Zustimmung geschlossenen Geschäfts regelt § 95a nicht; die Funktion sagt nur, ob sie erforderlich ist.
+* `tochterBekanntmachung95a`: Abs 8 nennt ‚wesentliche Geschäfte (Abs. 3)‘ (5 %) und zugleich die Bekanntmachung ‚(Abs. 5)‘, die erst über 10 % vorgesehen ist. Zwischen 5 % und 10 % bleibt das
+  Ergebnis offen.
+* `ersteUeberschreitung95a`: Das Gesetz sagt nur, dass die Werte zusammenzurechnen sind. Die Funktion nennt das Geschäft, mit dem die Summe 5 % übersteigt; ob danach neu gezählt wird, ist
+  nicht geregelt. Ausgenommene Geschäfte (Abs 6, 7) lässt der Aufrufer weg.
+* `bekanntmachungErforderlich95a`: Abs 3 Satz 4 rechnet für die Wesentlichkeit zusammen; Abs 5 spricht vom Wert ‚eines Geschäfts‘. Übersteigt nur die Summe 10 %, ist das Ergebnis offen.
+* `zustimmungErforderlich95a`: Die Rechtsfolge eines ohne Zustimmung geschlossenen Geschäfts regelt § 95a nicht; die Funktion sagt nur, ob sie erforderlich ist.
 
 ## Befunde
 
@@ -201,10 +191,16 @@ def nicht (w : Wertung) : Wertung :=
 def zustimmungErforderlich95a (tag : Datum) (boersenotiert : Bool) (wert basis : Nat) (ausgenommen : Wertung) : Option Wertung :=
   seitTag fassung95a tag (if boersenotiert && uebersteigt 5 wert basis then nicht ausgenommen else .nein)
 
-/-- **§ 95a Abs 5 Satz 1:** Muss öffentlich bekannt gemacht werden? Wie die Zustimmung, aber erst über 10 % der Basis; `wert` ist der Wert des einzelnen Geschäfts.
+/-- **§ 95a Abs 5 Satz 1:** Muss öffentlich bekannt gemacht werden? Wie die Zustimmung, aber erst über 10 % der Basis. `einzelwert` ist der Wert des Geschäfts,
+    `zusammengerechnet` die nach Abs 3 Satz 4 zusammengerechnete Summe mit diesem Geschäft. Übersteigt schon der Einzelwert 10 %, gilt er; übersteigt nur die
+    Summe, ist offen, weil Abs 5 vom Wert ‚eines Geschäfts‘ spricht.
     * @key p95a/abs5/satz1 -/
-def bekanntmachungErforderlich95a (tag : Datum) (boersenotiert : Bool) (wert basis : Nat) (ausgenommen : Wertung) : Option Wertung :=
-  seitTag fassung95a tag (if boersenotiert && uebersteigt 10 wert basis then nicht ausgenommen else .nein)
+def bekanntmachungErforderlich95a (tag : Datum) (boersenotiert : Bool) (einzelwert zusammengerechnet basis : Nat) (ausgenommen : Wertung) : Option Wertung :=
+  seitTag fassung95a tag (
+    if !boersenotiert then .nein
+    else if uebersteigt 10 einzelwert basis then nicht ausgenommen
+    else if uebersteigt 10 zusammengerechnet basis then (match ausgenommen with | .ja => .nein | _ => .offen)
+    else .nein)
 
 /-- **§ 95a Abs 5 Satz 1:** Rechtzeitig, wenn spätestens zum Zeitpunkt des Abschlusses (Zeitpunkte als laufende Zahlen).
     * @key p95a/abs5/satz1 -/
@@ -282,8 +278,14 @@ def ausschussUebertragung95a (tag : Datum) (a : Aufgabe95a) : Option Ausgang :=
 theorem schwellen_grenze95a :
     zustimmungErforderlich95a fassung95a true 500000000 10000000000 .nein = some .nein ∧
     zustimmungErforderlich95a fassung95a true 500000001 10000000000 .nein = some .ja ∧
-    bekanntmachungErforderlich95a fassung95a true 1000000000 10000000000 .nein = some .nein ∧
-    bekanntmachungErforderlich95a fassung95a true 1000000001 10000000000 .nein = some .ja ∧
+    bekanntmachungErforderlich95a fassung95a true 1000000000 1000000000 10000000000 .nein = some .nein ∧
+    bekanntmachungErforderlich95a fassung95a true 1000000001 1000000001 10000000000 .nein = some .ja ∧
+    bekanntmachungErforderlich95a fassung95a true 600000000 1000000001 10000000000 .nein = some .offen ∧
+    bekanntmachungErforderlich95a fassung95a true 600000000 1000000001 10000000000 .ja = some .nein ∧
+    bekanntmachungErforderlich95a fassung95a true 600000000 1000000000 10000000000 .nein = some .nein ∧
+    bekanntmachungErforderlich95a fassung95a false 1100000000 1100000000 10000000000 .nein = some .nein ∧
+    bekanntmachungErforderlich95a fassung95a true 1100000000 1100000000 10000000000 .offen = some .offen ∧
+    bekanntmachungErforderlich95a ⟨2023, 7, 31⟩ true 1100000000 1100000000 10000000000 .nein = none ∧
     zustimmungErforderlich95a fassung95a false 900000000 10000000000 .nein = some .nein ∧
     zustimmungErforderlich95a fassung95a true 900000000 10000000000 .ja = some .nein ∧
     zustimmungErforderlich95a fassung95a true 900000000 10000000000 .offen = some .offen ∧
@@ -335,17 +337,17 @@ theorem verfahren_beispiele95a :
     ausschussUebertragung95a fassung95a .ueberwachung = some .besteht ∧ ausschussUebertragung95a fassung95a .entscheidung = some .nichtGeregelt ∧
     bewertungsteilnahme95a fassung95a true = some .ausgeschlossen ∧ bewertungsteilnahme95a fassung95a false = some .nichtGeregelt := by decide
 
-/-- **Bekanntmachung setzt immer auch die Zustimmung voraus:** Muss ein Geschäft bekannt gemacht werden, braucht es auch die Zustimmung (10 % liegt über 5 %). -/
-theorem bekanntmachung_nur_mit_zustimmung95a (b : Bool) (w g : Nat) (a : Wertung)
-    (h : bekanntmachungErforderlich95a fassung95a b w g a = some .ja) : zustimmungErforderlich95a fassung95a b w g a = some .ja := by
+/-- **Bekanntmachung nach dem Einzelwert setzt auch die Zustimmung voraus:** Muss ein Geschäft wegen seines Einzelwerts bekannt gemacht werden, braucht es auch
+    die Zustimmung (10 % liegt über 5 %). -/
+theorem bekanntmachung_nur_mit_zustimmung95a (b : Bool) (w s g : Nat) (a : Wertung) (hw : uebersteigt 10 w g = true)
+    (h : bekanntmachungErforderlich95a fassung95a b w s g a = some .ja) : zustimmungErforderlich95a fassung95a b w g a = some .ja := by
   have hd : Datum.lt fassung95a fassung95a = false := by decide
-  simp only [bekanntmachungErforderlich95a, zustimmungErforderlich95a, seitTag, hd] at h ⊢
-  by_cases h10 : (b && uebersteigt 10 w g) = true
-  · have h5 : (b && uebersteigt 5 w g) = true := by
-      simp only [uebersteigt, Bool.and_eq_true, decide_eq_true_eq] at h10 ⊢
-      exact ⟨h10.1, by omega⟩
-    simp_all
-  · simp [h10] at h
+  have h5 : uebersteigt 5 w g = true := by
+    simp only [uebersteigt, decide_eq_true_eq] at hw ⊢; omega
+  cases b
+  · simp [bekanntmachungErforderlich95a, seitTag, hd] at h
+  · simp [bekanntmachungErforderlich95a, seitTag, hd, hw] at h
+    simp [zustimmungErforderlich95a, seitTag, hd, h5, h]
 
 /-- **Grenzen:** erster Tag der Fassung; Einzelgeschäfte knapp unter und über 5 %, Tochtergeschäfte zwischen 5 und 10 %. -/
 theorem grenzen95a :

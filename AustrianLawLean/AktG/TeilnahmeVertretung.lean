@@ -7,7 +7,7 @@ Wer darf an der **Hauptversammlung** teilnehmen, wo und in welcher Form, und wer
 Gesellschaften der **Nachweisstichtag**: der Stand am Ende des zehnten Tages vor der Versammlung. Eine **Depotbestätigung** ist die Bestätigung der Bank über den
 Aktienbesitz (§ 10a). Eine **Satellitenversammlung** ist eine zweite Versammlung an anderem Ort, verbunden mit Bild und Ton.
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 102 (`NOR40109239`), § 103 (`NOR40109240`), § 111 (`NOR40208815`), § 112 (`NOR40130146`), § 113 (`NOR40109250`), § 114 (`NOR40130147`), § 115 (`NOR40109252`). §§ 102, 103, 113 und 115 antworten ab dem 1. August 2009, § 111 ab dem 1. Jänner 2019, § 112 ab dem 1. Jänner 2014, § 114 ab dem 1. August 2011. Die Regeln für virtuelle
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, AktG (Gesetzesnummer `10002070`): § 102 (`NOR40109239`), § 103 (`NOR40109240`), § 111 (`NOR40208815`), § 112 (`NOR40130146`), § 113 (`NOR40109250`), § 114 (`NOR40130147`), § 115 (`NOR40109252`). §§ 102, 103, 113 und 115 antworten ab dem 1. August 2009 (§ 10a Abs 4, `NOR40277157`, gilt für § 111 Abs 3 Satz 2), § 111 ab dem 1. Jänner 2019, § 112 ab dem 1. Jänner 2014, § 114 ab dem 1. August 2011. Die Regeln für virtuelle
 Versammlungen (VirtGesG) sind nicht erfasst.
 
 Zitate:
@@ -76,18 +76,19 @@ keiner, ‚AktG §114‘ fünfzehn, ‚AktG §115‘ zwei; Themensuche ‚Vollma
 
 ## Spannungen
 
-### `vollmachtFormGewahrt114`: Widerruf der Vollmacht
+### Widerruf der Vollmacht: früher formfrei, heute an die Form gebunden
+**Art:** Novelle
 
-RS0118806 (zur früheren Rechtslage) hält den Widerruf für formfrei; § 114 Abs 4 des geltenden Gesetzes erklärt die Formregeln auf den Widerruf für sinngemäß anwendbar. Die
-Funktion folgt dem heutigen Gesetz.
+**Wortlaut:** § 114 Abs 4 AktG „Abs. 1 bis 3 gelten sinngemäß für den Widerruf der Vollmacht.“ (`NOR40130147`)
 
-### `beschlussZustaendig103`: ‚ausdrücklich‘
+**Rechtsprechung:** OGH RS0118806 (5Ob262/02v), zum früheren § 114 Abs 3: »ein Widerruf der Vollmacht ist jederzeit formfrei möglich«.
 
-Weil das Gesetz von ausdrücklich bestimmten Fällen spricht, ist eine unbenannte Zuständigkeit als ausgeschlossen gelesen.
+**Modell:** `vollmachtFormGewahrt114` folgt dem heutigen Gesetz und prüft den Widerruf wie die Erteilung.
 
-### `anmeldeschluss111`: Späterer oder früherer Zeitpunkt
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Abs 2 und 3 erlauben nur einen späteren Zeitpunkt; Abs 4 auch einen früheren für die gesonderte Anmeldung.
+* `beschlussZustaendig103`: Weil das Gesetz von ausdrücklich bestimmten Fällen spricht, ist eine unbenannte Zuständigkeit als ausgeschlossen gelesen.
+* `anmeldeschluss111`: Abs 2 und 3 erlauben nur einen späteren Zeitpunkt; Abs 4 auch einen früheren für die gesonderte Anmeldung.
 
 ## Befunde
 
@@ -95,17 +96,17 @@ Abs 2 und 3 erlauben nur einen späteren Zeitpunkt; Abs 4 auch einen früheren f
 * **Ohne Börsennotierung gilt das Aktienbuch zu Beginn (`nichtBoersennotiert_beispiele112`).**
 * **Nachweise drei Werktage vorher (`anmeldung_beispiele111`).**
 * **Vorstand und Aufsichtsrat stimmen nur mit Weisung für andere (`vertretung_beispiele113`).**
-* **Die Vollmacht: schriftlich, bei Börsenotierung genügt Textform (`vollmacht_beispiele114`).**
+* **Die Vollmacht: schriftlich, bei Börsenotierung genügt Textform (`vollmacht_beispiele114`);** über die Depotbank genügt deren Erklärung.
 * **Eine Störung der Technik gibt nur bei Verschulden etwas her (`formen_beispiele102`).**
 
-**Annahmen:** (1) Der Tag der Versammlung ist als Zahl der Tage seit dem 1. Jänner 2000 angegeben. (2) Eintragung oder Erwerb und Verlust sind ganze Tage.
+**Annahmen:** (1) Der Tag der Versammlung ist als Zahl der Tage seit dem 1. Jänner 2000 angegeben. (2) Eintragung oder Erwerb und Verlust sind ganze Tage. (3) Beim Weg über das Kreditinstitut (§ 114 Abs 1 Satz 4) ersetzt dessen Erklärung die Übermittlung, nicht die Form der Vollmacht.
 
 ## Nicht modelliert
 
 * Die Depotbestätigung selbst (§ 10a), § 10 Abs 1 Z 2 und § 61 Abs 2 (Pakete 1 und 2) sowie das VirtGesG und frühere Fassungen.
 * @nicht-modelliert p102/abs1: Beschreibt den Zweck der Hauptversammlung.
-* @nicht-modelliert p111/abs3/satz2: Verweist auf §§ 10a Abs 4 und 114 Abs 2 sinngemäß.
 * @nicht-modelliert p112/abs1/satz2: Bloße Anmerkung zum aufgehobenen Abs 2.
+* @nicht-modelliert p113/abs1/satz1: Wer zur Teilnahme berechtigt ist, darf sich vertreten lassen; das Ergebnis wäre nur die Teilnahmeberechtigung (§§ 111, 112) selbst.
 * @nicht-modelliert p113/abs1/satz2: Der Vertreter hat dieselben Rechte wie der Aktionär; keine eigene Prüfung.
 * @nicht-modelliert p113/abs1/satz3: Ausübung in jeder angebotenen Teilnahmeform; keine eigene Prüfung.
 * @nicht-modelliert p114/abs2/satz1: Maßstab, dass nur notwendige und angemessene Formerfordernisse zulässig sind; ohne eigene Rechnung.
@@ -141,28 +142,52 @@ def ortZulaessig102 (tag : Datum) (imInland satzungBestimmtOrt amSatzungsort amS
     else if satzungBestimmtOrt then (if amSatzungsort then .besteht else .ausgeschlossen)
     else if amSitz || amSitzDerInlaendischenBoerseDerNotierung then .besteht else .ausgeschlossen)
 
-/-- **§ 102 Abs 3 Satz 1 und 2:** Darf elektronisch teilgenommen werden? Wenn die Satzung es vorsieht oder der von ihr ermächtigte Vorstand es vorgesehen hat.
-    Sonst sagt der Absatz nichts.
+/-- Die besonderen Formen der Teilnahme (§ 102 Abs 3 Z 1 bis 3, Abs 6). -/
+inductive Form102 where
+  | satellitenversammlung
+  | fernteilnahme
+  | fernabstimmung
+  | brief
+  deriving DecidableEq, Repr
+
+/-- Die Merkmale der Formen. -/
+structure Merkmale102 where
+  /-- Z 1: zeitgleich an einem anderen Ort. -/
+  zeitgleichAnderemOrt : Bool
+  /-- Z 1: wie die Hauptversammlung einberufen und durchgeführt. -/
+  wieHauptversammlungEinberufenUndDurchgefuehrt : Bool
+  /-- Z 1: die ganze Dauer Bild und Ton in beide Richtungen in Echtzeit. -/
+  bildUndTonZweiwegGanzeDauer : Bool
+  /-- Z 2: während der ganzen Dauer von jedem Ort. -/
+  ganzeDauerVonJedemOrt : Bool
+  /-- Z 2: Ton in beide Richtungen in Echtzeit. -/
+  tonZweiwegEchtzeit : Bool
+  /-- Z 2: wer das Wort erhält, kann sich selbst an die Versammlung wenden. -/
+  wortmeldungMoeglich : Bool
+  /-- Z 3: die Stimme auf elektronischem Weg von jedem Ort. -/
+  stimmeElektronischVonJedemOrt : Bool
+
+/-- Hat die Gestaltung die Merkmale der Form? Brief: keine weiteren (Abs 6, § 127). -/
+def hatMerkmale102 (f : Form102) (m : Merkmale102) : Bool :=
+  match f with
+  | .satellitenversammlung => m.zeitgleichAnderemOrt && m.wieHauptversammlungEinberufenUndDurchgefuehrt && m.bildUndTonZweiwegGanzeDauer
+  | .fernteilnahme => m.ganzeDauerVonJedemOrt && m.tonZweiwegEchtzeit && m.wortmeldungMoeglich
+  | .fernabstimmung => m.stimmeElektronischVonJedemOrt
+  | .brief => true
+
+/-- **§ 102 Abs 3 und 6:** Darf diese Form angeboten werden? Die elektronischen Formen, wenn die Satzung die elektronische Teilnahme vorsieht oder der von ihr
+    ermächtigte Vorstand sie vorgesehen hat; die Abstimmung per Brief nur, wenn die Satzung sie vorsieht. Sonst sagt das Gesetz nichts; erlaubt, aber ohne die
+    Merkmale der Form: ausgeschlossen (es ist diese Form nicht).
     * @key p102/abs3/satz1
-    * @key p102/abs3/satz2 -/
-def elektronischeTeilnahme102 (tag : Datum) (satzungSiehtVor vorstandErmaechtigtUndVorgesehen : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if satzungSiehtVor || vorstandErmaechtigtUndVorgesehen then .besteht else .nichtGeregelt)
-
-/-- **§ 102 Abs 3 Z 1:** Ist es eine Satellitenversammlung? Zeitgleich an einem anderen Ort, wie die Hauptversammlung einberufen und durchgeführt, die ganze
-    Dauer in Echtzeit mit Bild und Ton in beide Richtungen verbunden.
-    * @key p102/abs3/z1 -/
-def satellitenversammlung102 (zeitgleichAnderemOrt wieHauptversammlungEinberufenUndDurchgefuehrt bildUndTonZweiwegGanzeDauer : Bool) : Bool :=
-  zeitgleichAnderemOrt && wieHauptversammlungEinberufenUndDurchgefuehrt && bildUndTonZweiwegGanzeDauer
-
-/-- **§ 102 Abs 3 Z 2:** Ist es Fernteilnahme? Während der ganzen Dauer von jedem Ort, mit Ton in beide Richtungen in Echtzeit, und wer vom Vorsitzenden das Wort
-    erhält, kann sich selbst an die Versammlung wenden.
-    * @key p102/abs3/z2 -/
-def fernteilnahme102 (ganzeDauerVonJedemOrt tonZweiwegEchtzeit wortmeldungMoeglich : Bool) : Bool :=
-  ganzeDauerVonJedemOrt && tonZweiwegEchtzeit && wortmeldungMoeglich
-
-/-- **§ 102 Abs 3 Z 3:** Ist es Fernabstimmung (§ 126)? Die Stimme wird auf elektronischem Weg von jedem Ort aus abgegeben.
-    * @key p102/abs3/z3 -/
-def fernabstimmung102 (stimmeElektronisch vonJedemOrt : Bool) : Bool := stimmeElektronisch && vonJedemOrt
+    * @key p102/abs3/satz2
+    * @key p102/abs3/z1
+    * @key p102/abs3/z2
+    * @key p102/abs3/z3
+    * @key p102/abs6 -/
+def teilnahmeform102 (tag : Datum) (satzungSiehtVor vorstandErmaechtigtUndVorgesehen : Bool) (f : Form102) (m : Merkmale102) : Option Ausgang :=
+  seitTag fassungHV2009 tag (
+    if !(match f with | .brief => satzungSiehtVor | _ => satzungSiehtVor || vorstandErmaechtigtUndVorgesehen) then .nichtGeregelt
+    else if hatMerkmale102 f m then .besteht else .ausgeschlossen)
 
 /-- **§ 102 Abs 4:** Darf die Versammlung für nicht Anwesende übertragen werden? Wenn die Satzung es vorsieht oder den Vorstand dazu ermächtigt; öffentlich
     nur bei Börsenotierung (für nicht börsennotierte sagt der Absatz nichts).
@@ -188,11 +213,6 @@ def anspruchAusStoerung102 (tag : Datum) (satellitenversammlung : Bool) (verschu
       | .nein => .ausgeschlossen
       | .ja => .nichtGeregelt
       | .offen => .offen)
-
-/-- **§ 102 Abs 6:** Darf man durch Abstimmung per Brief teilnehmen? Wenn die Satzung es vorsieht.
-    * @key p102/abs6 -/
-def briefwahl102 (tag : Datum) (satzungSiehtVor : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if satzungSiehtVor then .besteht else .nichtGeregelt)
 
 /-! ## Zuständigkeit (§ 103) -/
 
@@ -271,6 +291,30 @@ def anmeldungNamensaktien111 (tag : Datum) (einberufungVerlangtAnmeldung textfor
     !einberufungVerlangtAnmeldung
       || (textform && (match zugang with | some z => decide (z ≤ anmeldeschluss111 hv spaetererTagLautEinberufung false) | none => false)))
 
+/-- Die Sprache einer Anmeldung. -/
+inductive Sprache111 where
+  | deutsch
+  | englisch
+  | andere
+  deriving DecidableEq, Repr
+
+/-- **§ 111 Abs 3 Satz 2 mit § 10a Abs 4:** Muss die Gesellschaft eine Anmeldung in dieser Sprache entgegennehmen? Deutsch immer, Englisch bei Börsenotierung,
+    weitere, wenn die Satzung oder die Einberufung sie vorsieht; sonst sagt der Absatz nichts.
+    * @key p111/abs3/satz2 -/
+def anmeldungSpracheAnzunehmen111 (tag : Datum) (boersenotiert : Bool) (sprache : Sprache111) (vorgesehen : Bool) : Option Ausgang :=
+  seitTag fassung111 tag (
+    if vorgesehen then .besteht
+    else match sprache with
+      | .deutsch => .besteht
+      | .englisch => if boersenotiert then .besteht else .nichtGeregelt
+      | .andere => .nichtGeregelt)
+
+/-- **§ 111 Abs 3 Satz 2 mit § 114 Abs 2:** Ist Telefax für die Anmeldung jedenfalls zulässig? In der börsennotierten Gesellschaft, wenn die Satzung keinen anderen
+    elektronischen Weg vorsieht (wie bei der Vollmacht, `telefaxVollmacht114`).
+    * @key p111/abs3/satz2 -/
+def telefaxAnmeldung111 (tag : Datum) (boersenotiert satzungSiehtAnderenWegVor : Bool) : Option Ausgang :=
+  seitTag fassung111 tag (if boersenotiert && !satzungSiehtAnderenWegVor then .besteht else .nichtGeregelt)
+
 /-- **§ 111 Abs 4, § 112 Abs 4:** Kann eine gesonderte Anmeldung für elektronische Teilnahme oder Briefwahl verlangt werden? In der Satzung oder, soweit sie
     dazu ermächtigt, in der Einberufung.
     * @key p111/abs4
@@ -293,11 +337,6 @@ def zulassungNachAnmeldung112 (tag : Datum) (satzungRegeltAbweichend : Bool) (zu
 
 /-! ## Vertretung (§§ 113 bis 115) -/
 
-/-- **§ 113 Abs 1 Satz 1:** Darf man sich vertreten lassen? Jeder zur Teilnahme Berechtigte.
-    * @key p113/abs1/satz1 -/
-def vertreterRecht113 (tag : Datum) (teilnahmeberechtigt : Bool) : Option Ausgang :=
-  seitTag fassungHV2009 tag (if teilnahmeberechtigt then .besteht else .ausgeschlossen)
-
 /-- **§ 113 Abs 2:** Darf eine börsennotierte Gesellschaft Anforderungen an Vertreter stellen oder ihre Zahl beschränken? Nein.
     * @key p113/abs2 -/
 def vertreterBeschraenkung113 (tag : Datum) (boersenotiert : Bool) : Option Ausgang :=
@@ -319,19 +358,23 @@ def organStimmrechtsvertretung113 (tag : Datum) (boersenotiert vertreterIstGesel
 def vollmachtFormGewahrt114 (tag : Datum) (boersenotiert satzungLaesstTextformGenuegen schriftlich textform : Bool) : Option Bool :=
   seitTag fassung114 tag (schriftlich || (textform && (satzungLaesstTextformGenuegen || boersenotiert)))
 
-/-- **§ 114 Abs 1 Satz 1 und 3:** Ist die Vollmacht ordnungsgemäß? Einer bestimmten Person in gewahrter Form erteilt und der Gesellschaft übermittelt.
-    * @key p114/abs1/satz1
-    * @key p114/abs1/satz3 -/
-def vollmachtOrdnungsgemaess114 (tag : Datum) (boersenotiert satzungLaesstTextformGenuegen bestimmtePerson schriftlich textform uebermittelt : Bool) :
-    Option Bool :=
-  (vollmachtFormGewahrt114 tag boersenotiert satzungLaesstTextformGenuegen schriftlich textform).map (fun f => bestimmtePerson && f && uebermittelt)
-
 /-- **§ 114 Abs 1 Satz 4:** Genügt eine Erklärung des depotführenden Kreditinstituts? Wenn ihm Vollmacht erteilt wurde und es die Erklärung zusätzlich zur
     Depotbestätigung abgibt.
     * @key p114/abs1/satz4 -/
 def bankErklaerungGenuegt114 (tag : Datum) (vollmachtAnDepotfuehrendesInstitut erklaerungZusaetzlichZurDepotbestaetigung : Bool) : Option Ausgang :=
   seitTag fassung114 tag (
     if vollmachtAnDepotfuehrendesInstitut && erklaerungZusaetzlichZurDepotbestaetigung then .besteht else .nichtGeregelt)
+
+/-- **§ 114 Abs 1 Satz 1, 3 und 4:** Ist die Vollmacht ordnungsgemäß? Einer bestimmten Person in gewahrter Form erteilt und der Gesellschaft übermittelt; die
+    Übermittlung ersetzt beim depotführenden Kreditinstitut dessen Erklärung zur Depotbestätigung (Satz 4).
+    * @key p114/abs1/satz1
+    * @key p114/abs1/satz3
+    * @key p114/abs1/satz4 -/
+def vollmachtOrdnungsgemaess114 (tag : Datum) (boersenotiert satzungLaesstTextformGenuegen bestimmtePerson schriftlich textform uebermittelt
+    vollmachtAnDepotfuehrendesInstitut erklaerungZusaetzlichZurDepotbestaetigung : Bool) : Option Bool :=
+  (vollmachtFormGewahrt114 tag boersenotiert satzungLaesstTextformGenuegen schriftlich textform).map (fun f =>
+    bestimmtePerson && f && (uebermittelt
+      || bankErklaerungGenuegt114 tag vollmachtAnDepotfuehrendesInstitut erklaerungZusaetzlichZurDepotbestaetigung == some .besteht))
 
 /-- **§ 114 Abs 2:** Ist Telefax jedenfalls zulässig? In der börsennotierten Gesellschaft, wenn die Satzung keinen anderen elektronischen Weg vorsieht; die
     Formerfordernisse des Wegs müssen notwendig und angemessen sein.
@@ -361,19 +404,29 @@ theorem ort_beispiele102 :
     ortZulaessig102 fassungHV2009 false false false true true = some .ausgeschlossen ∧ ortZulaessig102 ⟨2009, 7, 31⟩ true true true false false = none := by
   decide
 
-/-- **Elektronische Formen und Störungen** (§ 102 Abs 3 bis 6). -/
+/-- Alle Merkmale einer Satellitenversammlung, Fernteilnahme und Fernabstimmung. -/
+def alleMerkmale102 : Merkmale102 := ⟨true, true, true, true, true, true, true⟩
+
+/-- **Elektronische Formen, Brief und Störungen** (§ 102 Abs 3 bis 6). -/
 theorem formen_beispiele102 :
-    elektronischeTeilnahme102 fassungHV2009 true false = some .besteht ∧ elektronischeTeilnahme102 fassungHV2009 false true = some .besteht ∧
-    elektronischeTeilnahme102 fassungHV2009 false false = some .nichtGeregelt ∧
-    satellitenversammlung102 true true true = true ∧ satellitenversammlung102 true false true = false ∧
-    fernteilnahme102 true true true = true ∧ fernteilnahme102 true true false = false ∧
-    fernabstimmung102 true true = true ∧ fernabstimmung102 true false = false ∧
+    teilnahmeform102 fassungHV2009 true false .satellitenversammlung alleMerkmale102 = some .besteht ∧
+    teilnahmeform102 fassungHV2009 false true .fernteilnahme alleMerkmale102 = some .besteht ∧
+    teilnahmeform102 fassungHV2009 false false .fernabstimmung alleMerkmale102 = some .nichtGeregelt ∧
+    teilnahmeform102 fassungHV2009 true false .satellitenversammlung ⟨true, false, true, true, true, true, true⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .satellitenversammlung ⟨false, true, true, true, true, true, true⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .satellitenversammlung ⟨true, true, false, true, true, true, true⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .fernteilnahme ⟨true, true, true, false, true, true, true⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .fernteilnahme ⟨true, true, true, true, false, true, true⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .fernteilnahme ⟨true, true, true, true, true, false, true⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .fernabstimmung ⟨true, true, true, true, true, true, false⟩ = some .ausgeschlossen ∧
+    teilnahmeform102 fassungHV2009 true false .brief ⟨false, false, false, false, false, false, false⟩ = some .besteht ∧
+    teilnahmeform102 fassungHV2009 false true .brief alleMerkmale102 = some .nichtGeregelt ∧
+    teilnahmeform102 ⟨2009, 7, 31⟩ true true .brief alleMerkmale102 = none ∧
     uebertragung102 fassungHV2009 true true true = some .besteht ∧ uebertragung102 fassungHV2009 true true false = some .nichtGeregelt ∧
     uebertragung102 fassungHV2009 true false false = some .besteht ∧ uebertragung102 fassungHV2009 false false true = some .nichtGeregelt ∧
     unterbrechungPflicht102 fassungHV2009 true true = some .besteht ∧ unterbrechungPflicht102 fassungHV2009 false true = some .nichtGeregelt ∧
     anspruchAusStoerung102 fassungHV2009 false .nein = some .ausgeschlossen ∧ anspruchAusStoerung102 fassungHV2009 false .ja = some .nichtGeregelt ∧
-    anspruchAusStoerung102 fassungHV2009 false .offen = some .offen ∧ anspruchAusStoerung102 fassungHV2009 true .nein = some .nichtGeregelt ∧
-    briefwahl102 fassungHV2009 true = some .besteht ∧ briefwahl102 fassungHV2009 false = some .nichtGeregelt := by decide
+    anspruchAusStoerung102 fassungHV2009 false .offen = some .offen ∧ anspruchAusStoerung102 fassungHV2009 true .nein = some .nichtGeregelt := by decide
 
 /-- **Zuständigkeit** (§ 103): Geschäftsführungsfragen nur auf Verlangen. -/
 theorem zustaendigkeit_beispiele103 :
@@ -424,7 +477,6 @@ theorem nichtBoersennotiert_beispiele112 :
 
 /-- **Vertretung** (§§ 113 bis 115). -/
 theorem vertretung_beispiele113 :
-    vertreterRecht113 fassungHV2009 true = some .besteht ∧ vertreterRecht113 fassungHV2009 false = some .ausgeschlossen ∧
     vertreterBeschraenkung113 fassungHV2009 true = some .ausgeschlossen ∧ vertreterBeschraenkung113 fassungHV2009 false = some .nichtGeregelt ∧
     organStimmrechtsvertretung113 fassungHV2009 true true true = some .besteht ∧
     organStimmrechtsvertretung113 fassungHV2009 true true false = some .ausgeschlossen ∧
@@ -438,9 +490,12 @@ theorem vollmacht_beispiele114 :
     vollmachtFormGewahrt114 fassung114 false false true false = some true ∧ vollmachtFormGewahrt114 fassung114 false false false true = some false ∧
     vollmachtFormGewahrt114 fassung114 false true false true = some true ∧ vollmachtFormGewahrt114 fassung114 true false false true = some true ∧
     vollmachtFormGewahrt114 fassung114 true true false false = some false ∧ vollmachtFormGewahrt114 ⟨2011, 7, 31⟩ true true true true = none ∧
-    vollmachtOrdnungsgemaess114 fassung114 false false true true false true = some true ∧
-    vollmachtOrdnungsgemaess114 fassung114 false false false true false true = some false ∧
-    vollmachtOrdnungsgemaess114 fassung114 false false true true false false = some false ∧
+    vollmachtOrdnungsgemaess114 fassung114 false false true true false true false false = some true ∧
+    vollmachtOrdnungsgemaess114 fassung114 false false false true false true false false = some false ∧
+    vollmachtOrdnungsgemaess114 fassung114 false false true true false false false false = some false ∧
+    vollmachtOrdnungsgemaess114 fassung114 false false true true false false true true = some true ∧
+    vollmachtOrdnungsgemaess114 fassung114 false false true true false false true false = some false ∧
+    vollmachtOrdnungsgemaess114 fassung114 false false true false false false true true = some false ∧
     bankErklaerungGenuegt114 fassung114 true true = some .besteht ∧ bankErklaerungGenuegt114 fassung114 true false = some .nichtGeregelt ∧
     telefaxVollmacht114 fassung114 true false = some .besteht ∧ telefaxVollmacht114 fassung114 true true = some .nichtGeregelt ∧
     telefaxVollmacht114 fassung114 false false = some .nichtGeregelt ∧
@@ -463,8 +518,19 @@ theorem fassungen111 :
 theorem anmeldung_grenze111 :
     depotbestaetigungRechtzeitig111 fassung111 (Datum.toTag ⟨2027, 6, 9⟩) (Datum.toTag ⟨2027, 6, 14⟩) (some 0) = some true ∧
     anmeldungNamensaktien111 fassung111 true true (some (Datum.toTag ⟨2027, 6, 9⟩)) (Datum.toTag ⟨2027, 6, 14⟩) (some 0) = some true ∧
-    vollmachtOrdnungsgemaess114 fassung114 true false true false true true = some true ∧
-    vollmachtOrdnungsgemaess114 fassung114 false true true false true true = some true ∧
-    vollmachtOrdnungsgemaess114 fassung114 true false true false false true = some false := by decide
+    vollmachtOrdnungsgemaess114 fassung114 true false true false true true false false = some true ∧
+    vollmachtOrdnungsgemaess114 fassung114 false true true false true true false false = some true ∧
+    vollmachtOrdnungsgemaess114 fassung114 true false true false false true false false = some false := by decide
+
+/-- **Anmeldung in Textform** (§ 111 Abs 3 Satz 2): Deutsch und bei Börsenotierung Englisch, Telefax ohne anderen Weg. -/
+theorem anmeldung_wege111 :
+    anmeldungSpracheAnzunehmen111 fassung111 false .deutsch false = some .besteht ∧
+    anmeldungSpracheAnzunehmen111 fassung111 true .englisch false = some .besteht ∧
+    anmeldungSpracheAnzunehmen111 fassung111 false .englisch false = some .nichtGeregelt ∧
+    anmeldungSpracheAnzunehmen111 fassung111 true .andere false = some .nichtGeregelt ∧
+    anmeldungSpracheAnzunehmen111 fassung111 false .andere true = some .besteht ∧
+    anmeldungSpracheAnzunehmen111 ⟨2018, 12, 31⟩ true .deutsch true = none ∧
+    telefaxAnmeldung111 fassung111 true false = some .besteht ∧ telefaxAnmeldung111 fassung111 true true = some .nichtGeregelt ∧
+    telefaxAnmeldung111 fassung111 false false = some .nichtGeregelt ∧ telefaxAnmeldung111 ⟨2018, 12, 31⟩ true false = none := by decide
 
 end AustrianLawLean.AktG.TeilnahmeVertretung
