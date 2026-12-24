@@ -280,6 +280,7 @@ theorem io_neuer_plan_frist :
 def anrechnung (antrag : Datum) (abgelaufen mitZahlung : Nat) : Nat := if Datum.lt ⟨2021, 7, 16⟩ antrag then mitZahlung else abgelaufen
 
 /-- § 198 Abs 1 Z 1: Einkommen welcher Zeit muss der neue Plan mindestens bieten, in halben Monaten?
+    * @key p198/abs1/satz2
     * @key p198/abs1/z1 -/
 def bemessung (antrag : Datum) (abgelaufen mitZahlung : Nat) : Nat := 2 * einkommensMonate antrag - anrechnung antrag abgelaufen mitZahlung
 

@@ -217,18 +217,21 @@ theorem io_zahlungsplan_sperre :
 /-- Der Antrag auf Annahme eines Zahlungsplans. -/
 structure Antrag where
   /-- Z 1: Der Schuldner ist flüchtig. -/
-  fluechtig : Bool := false
+  fluechtig : Bool
   /-- Z 2: Er hat das Vermögensverzeichnis trotz Auftrag nicht vorgelegt oder nicht vor Gericht unterschrieben. -/
-  verzeichnisFehlt : Bool := false
+  verzeichnisFehlt : Bool
   /-- Z 3: Der Inhalt verstößt gegen die §§ 149 bis 151 oder gegen anderes zwingendes Recht als § 194 Abs 1. -/
-  verbotenerInhalt : Wertung := .nein
+  verbotenerInhalt : Wertung
   /-- Z 3 mit Abs 1: Das Angebot entspricht der Einkommenslage, siehe `Angebot.genuegt`. -/
-  quoteGenuegt : Wertung := .ja
+  quoteGenuegt : Wertung
   /-- Z 3 mit Abs 1: Die letzte Zahlung liegt in den sieben Jahren, siehe `inSiebenJahren`. -/
-  fristEingehalten : Wertung := .ja
+  fristEingehalten : Wertung
   /-- Z 4: siehe `inZehnJahren`. -/
-  abschoepfungZuNahe : Wertung := .nein
+  abschoepfungZuNahe : Wertung
   deriving DecidableEq, Repr
+
+/-- Ein Antrag, gegen den nichts spricht. -/
+def unbedenklich : Antrag := ⟨false, false, .nein, .ja, .ja, .nein⟩
 
 /-- § 194 Abs 2 mit RS0115316: Ist der Antrag unzulässig?
     * @key p194/abs2/satz1
@@ -240,7 +243,7 @@ def Antrag.unzulaessig (a : Antrag) : Wertung :=
 
 /-- Jeder Grund für sich genügt. -/
 theorem zahlungsplan_zulaessig :
-    ({} : Antrag).unzulaessig = .nein ∧ ({ fluechtig := true } : Antrag).unzulaessig = .ja ∧ ({ verzeichnisFehlt := true } : Antrag).unzulaessig = .ja ∧ ({ verbotenerInhalt := .ja } : Antrag).unzulaessig = .ja ∧ ({ quoteGenuegt := .nein } : Antrag).unzulaessig = .ja ∧ ({ fristEingehalten := .nein } : Antrag).unzulaessig = .ja ∧ ({ abschoepfungZuNahe := .ja } : Antrag).unzulaessig = .ja ∧ ({ quoteGenuegt := .offen } : Antrag).unzulaessig = .offen ∧ ({ quoteGenuegt := .offen, fluechtig := true } : Antrag).unzulaessig = .ja := by
+    unbedenklich.unzulaessig = .nein ∧ ({ unbedenklich with fluechtig := true }).unzulaessig = .ja ∧ ({ unbedenklich with verzeichnisFehlt := true }).unzulaessig = .ja ∧ ({ unbedenklich with verbotenerInhalt := .ja }).unzulaessig = .ja ∧ ({ unbedenklich with quoteGenuegt := .nein }).unzulaessig = .ja ∧ ({ unbedenklich with fristEingehalten := .nein }).unzulaessig = .ja ∧ ({ unbedenklich with abschoepfungZuNahe := .ja }).unzulaessig = .ja ∧ ({ unbedenklich with quoteGenuegt := .offen }).unzulaessig = .offen ∧ ({ unbedenklich with quoteGenuegt := .offen, fluechtig := true }).unzulaessig = .ja := by
   decide
 
 /-- Was Gläubiger sonst gegen einen Plan vorbringen. -/
@@ -329,8 +332,8 @@ theorem annahme_braucht_beide_mehrheiten :
 
 /-- Nur wenn ein zulässiger Plan scheitert, geht es zum Abschöpfungsverfahren. Ein unzulässiger Plan, den niemand rügt, wird bestätigt. -/
 theorem weg_abschoepfung_nur_bei_ablehnung :
-    let gut : Antrag := {}
-    let schlecht : Antrag := { quoteGenuegt := .nein }
+    let gut := unbedenklich
+    let schlecht := { unbedenklich with quoteGenuegt := .nein }
     let fehler : Mangel := ⟨.nein, .ja⟩
     weg gut .nein [] .nein .angenommen = .zahlungsplanBestaetigen ∧ weg gut .nein [] .nein .abgelehnt = .abschoepfungPruefen ∧ weg gut .nein [] .nein .neuerlicheTagsatzungBegehrbar = .neuerlicheTagsatzung ∧ weg gut .nein [] .ja .angenommen = .abschoepfungPruefen ∧ weg gut .nein [] .offen .angenommen = .offen ∧
     weg schlecht .ja [] .nein .angenommen = .unzulaessig ∧ weg schlecht .ja [] .nein .abgelehnt = .unzulaessig ∧ weg schlecht .nein [] .nein .angenommen = .zahlungsplanBestaetigen ∧ weg schlecht .nein [] .nein .abgelehnt = .offen ∧ weg schlecht .nein [] .ja .angenommen = .offen ∧ weg schlecht .offen [] .nein .angenommen = .offen ∧ weg gut .nein [fehler] .nein .angenommen = .unzulaessig ∧ weg gut .nein [⟨.ja, .ja⟩] .nein .angenommen = .zahlungsplanBestaetigen := by

@@ -136,6 +136,9 @@ theorem jonas_beide_kinder :
 /-- Der Zahlungsplan: Jonas bietet 10 770 Euro an, die letzte Rate am 1. März 2034. Abgestimmt wird am
     1. März 2027. `abschoepfung`: Tag, an dem früher ein Abschöpfungsverfahren eingeleitet wurde. -/
 def zahlungsplan (abschoepfung : Option Grundlagen.Datum) : Schuldenregulierung.Antrag where
+  fluechtig := false
+  verzeichnisFehlt := false
+  verbotenerInhalt := .nein
   quoteGenuegt := (⟨1077000, Schuldenregulierung.mindestbetrag ⟨2026, 12, 4⟩ 28500 17000, .nein⟩ : Schuldenregulierung.Angebot).genuegt
   fristEingehalten := Schuldenregulierung.inSiebenJahren ⟨2027, 3, 1⟩ ⟨2034, 3, 1⟩
   abschoepfungZuNahe := Schuldenregulierung.inZehnJahren abschoepfung ⟨2026, 12, 4⟩ ⟨2027, 3, 1⟩

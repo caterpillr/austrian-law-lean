@@ -45,7 +45,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: § 189b 1; VwGH und VfGH je
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 189b IO (Existenzminimum im Privatkonkurs: Zusammenrechnung, Erhöhung, Abänderung, Rekursfrist), OGH RS0135477, 8 Ob 113/23k, 8 Ob 97/12s | `io_privat_lohn_antrag`, `io_privat_lohn_abaendern`, `io_privat_lohn_rueckwirkung`, `io_privat_lohn_rueckwirkung_grenze`, `io_privat_lohn_rekurs`
+-- Modultabelle: § 189b IO (Existenzminimum im Privatkonkurs: Zusammenrechnung, Erhöhung, Abänderung, Rekursfrist), 8 Ob 113/23k, 8 Ob 97/12s, OGH RS0135477 | `io_privat_lohn_antrag`, `io_privat_lohn_abaendern`, `io_privat_lohn_rueckwirkung`, `io_privat_lohn_rueckwirkung_grenze`, `io_privat_lohn_rekurs`
 
 namespace AustrianLawLean.IO.PrivatinsolvenzEinkommen
 

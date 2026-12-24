@@ -12,7 +12,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Kostendeckung
 
 * **§ 183 Abs 1:** Fehlt Geld für die Kosten, wird trotzdem eröffnet, wenn der Schuldner „ein genaues Vermögensverzeichnis“ und „einen zulässigen Zahlungsplan“ vorlegt und bescheinigt, dass er ihn erfüllen wird und „dass seine Einkünfte die Kosten des Verfahrens voraussichtlich decken werden“.
 * **§ 183 Abs 2 und 3:** Die Bescheinigungen „müssen in urkundlicher Form erfolgen“. Für Verzeichnis und Plan kann das Gericht „eine Frist“ bewilligen.
-* **§ 183a:** Ist die „offenkundige Zahlungsunfähigkeit“ öffentlich bekannt gemacht, scheitert der Antrag eines Gläubigers nicht an den Kosten.
+* **§ 183a:** Ist die offenkundige Zahlungsunfähigkeit öffentlich bekannt gemacht, scheitert der Antrag eines Gläubigers nicht an den Kosten.
 * **§ 183b:** Kostendeckendes Vermögen ist im Schuldenregulierungsverfahren nur nötig, „wenn die Voraussetzungen zur Entziehung der Eigenverwaltung vorliegen“.
 * **§ 184:** Kosten eines nach § 183 eröffneten Verfahrens zahlt vorläufig der Bund. Der Schuldner muss sie zurückzahlen, „soweit und sobald er ohne Beeinträchtigung des notwendigen Unterhalts dazu imstande ist“; drei Jahre „nach Beendigung oder Einstellung des Abschöpfungsverfahrens“ kann das Gericht es ihm nicht mehr auferlegen.
 * **§ 185:** Das Verzeichnis nennt jedes Vermögensstück und jede Schuld, das Einkommen der „letzten drei Monaten“ und Verfügungen zugunsten naher Angehöriger „innerhalb der letzten zehn Jahre vor Stellung des Antrages“.
@@ -260,9 +260,11 @@ inductive Grundlage where
 def amtsgelderCent (g : Grundlage) (faellig : Bool) (kosten ausMasse : Nat) : Nat := if faellig && g ≠ .andere then kosten - ausMasse else 0
 
 /-- Kosten 1.500 Euro, in der Masse sind 400 Euro: Den Rest zahlt der Bund. Was er gezahlt hat, wird wie die übrigen Kosten des Verfahrens vor anderen Masseforderungen ersetzt.
-    * @key p184/abs2
+    * @key p184/abs2/satz1
     * @key p184/abs2/z1
-    * @key p184/abs2/satz2
+    * @key p184/abs2/s1
+    * @key p184/abs2/s1/satz1
+    * @key p184/abs2/s1/satz2
     * @nicht-modelliert p184/abs2/z2: Ersatz im Abschöpfungsverfahren, siehe `IO.Abschoepfung`. -/
 theorem io_privat_amtsgelder :
     amtsgelderCent .nach183 true 150000 40000 = 110000 ∧ amtsgelderCent .festgestellt true 150000 40000 = 110000 ∧ amtsgelderCent .andere true 150000 40000 = 0 ∧ amtsgelderCent .nach183 false 150000 40000 = 0 ∧ amtsgelderCent .nach183 true 150000 200000 = 0 ∧

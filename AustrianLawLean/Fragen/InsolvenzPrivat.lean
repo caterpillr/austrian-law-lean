@@ -21,7 +21,7 @@ theorem frage_wie_viel_anbieten :
 /-- **Frage:** Ich lebe von der Mindestpension, pfändbar ist nichts. Kann ich trotzdem einen Zahlungsplan vorlegen?
     **Antwort:** Ja. Wer kein pfändbares Einkommen hat oder nur geringfügig mehr als das Existenzminimum, muss keine Zahlungen anbieten (§ 194 Insolvenzordnung). Stimmen die Gläubiger nicht zu, kommt das Abschöpfungsverfahren in Frage. Beantragen Sie es spätestens zusammen mit dem Zahlungsplan. -/
 theorem frage_nichts_pfaendbar :
-    (⟨0, Schuldenregulierung.mindestbetrag ⟨2027, 1, 4⟩ 0 0, .nein⟩ : Schuldenregulierung.Angebot).genuegt = .ja ∧ (⟨0, 36000, .ja⟩ : Schuldenregulierung.Angebot).genuegt = .ja ∧ Schuldenregulierung.weg {} .nein [] .nein .abgelehnt = .abschoepfungPruefen := by
+    (⟨0, Schuldenregulierung.mindestbetrag ⟨2027, 1, 4⟩ 0 0, .nein⟩ : Schuldenregulierung.Angebot).genuegt = .ja ∧ (⟨0, 36000, .ja⟩ : Schuldenregulierung.Angebot).genuegt = .ja ∧ Schuldenregulierung.weg Schuldenregulierung.unbedenklich .nein [] .nein .abgelehnt = .abschoepfungPruefen := by
   decide
 
 /-- **Frage:** Kann ich im Privatkonkurs meine Eigentumswohnung behalten, wenn ich einen Zahlungsplan anbiete?
@@ -34,7 +34,7 @@ theorem frage_wohnung_behalten :
     **Antwort:** Nein, aber der Zahlungsplan ist so nicht angenommen: Es braucht die Mehrheit der anwesenden Gläubiger und mehr als die Hälfte ihrer Forderungen (§ 147 Insolvenzordnung). Fehlt nur eine der beiden Mehrheiten, können Sie eine zweite Abstimmung verlangen. Lehnen die Gläubiger endgültig ab, entscheidet das Gericht über das Abschöpfungsverfahren. Das geht nur, wenn Sie es spätestens mit dem Zahlungsplan beantragt haben. -/
 theorem frage_bank_dagegen :
     let abst := Sanierung.abstimmung [⟨7500000, true, false, false⟩, ⟨1500000, true, true, false⟩, ⟨1000000, true, true, false⟩]
-    abst = .neuerlicheTagsatzungBegehrbar ∧ Schuldenregulierung.weg {} .nein [] .nein abst = .neuerlicheTagsatzung ∧ Schuldenregulierung.weg {} .nein [] .nein .abgelehnt = .abschoepfungPruefen := by
+    abst = .neuerlicheTagsatzungBegehrbar ∧ Schuldenregulierung.weg Schuldenregulierung.unbedenklich .nein [] .nein abst = .neuerlicheTagsatzung ∧ Schuldenregulierung.weg Schuldenregulierung.unbedenklich .nein [] .nein .abgelehnt = .abschoepfungPruefen := by
   decide
 
 /-- **Frage:** Ich habe meinen Job verloren und kann die Raten meines Zahlungsplans nicht mehr zahlen. Leben jetzt alle Schulden wieder auf?

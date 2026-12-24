@@ -1666,6 +1666,7 @@ import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.InsolvenzEigenverwaltung
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
 import AustrianLawLean.Fragen.InsolvenzForderungenAntrag
+import AustrianLawLean.Fragen.InsolvenzPrivat
 import AustrianLawLean.Fragen.InsolvenzSanierungsplan
 import AustrianLawLean.Fragen.InsolvenzVerteilung
 import AustrianLawLean.Fragen.InsolvenzVertraegeAnfechtung
@@ -2323,6 +2324,10 @@ import AustrianLawLean.IO.KostenvorschussOrgane
 import AustrianLawLean.IO.Masseforderungen
 import AustrianLawLean.IO.Masseunzulaenglichkeit
 import AustrianLawLean.IO.Pfandverwertung
+import AustrianLawLean.IO.PrivatinsolvenzEigenverwaltung
+import AustrianLawLean.IO.PrivatinsolvenzEinkommen
+import AustrianLawLean.IO.PrivatinsolvenzKosten
+import AustrianLawLean.IO.PrivatinsolvenzVerlauf
 import AustrianLawLean.IO.Pruefungsprozess
 import AustrianLawLean.IO.Rechnungslegung
 import AustrianLawLean.IO.RechtsstreitVerjaehrung
@@ -2350,6 +2355,7 @@ import AustrianLawLean.IO.Verwalterbestellung
 import AustrianLawLean.IO.Verwalterpflichten
 import AustrianLawLean.IO.Verwertungsgeschaefte
 import AustrianLawLean.IO.WirkungEroeffnung
+import AustrianLawLean.IO.ZahlungsplanAenderung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Behandlungskosten
