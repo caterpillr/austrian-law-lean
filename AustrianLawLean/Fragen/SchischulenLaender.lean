@@ -32,7 +32,7 @@ theorem frage_salzburg_unbeschraenkt :
   decide
 
 open AustrianLawLean.KtnSSchG.Schischulbewilligung in
-/-- **Frage:** Eine Person in Kärnten wird am 24. Dezember 2000 geboren; die Bewilligung wird am 23. Dezember 2024 erteilt.
+/-- **Frage:** Eine Person in Kärnten wurde am 24. Dezember 2000 geboren; die Bewilligung wird am 23. Dezember 2024 erteilt.
     Darf sie die Schischulbewilligung erhalten, wenn alle anderen Voraussetzungen erfüllt sind?
     **Antwort:** Nein, sie ist 23 Jahre alt und erreicht das Mindestalter von 24 Jahren erst am folgenden Tag (§ 3 Abs 1 Z 4). -/
 theorem frage_kaernten_alter :
@@ -41,7 +41,7 @@ theorem frage_kaernten_alter :
   decide
 
 open AustrianLawLean.KtnSSchG.Schischulbewilligung in
-/-- **Frage:** Eine Person in Kärnten wurde wegen einer vorsätzlichen Handlung mit mehr als einjähriger Freiheitsstrafe
+/-- **Frage:** Eine Person in Kärnten wurde wegen einer vorsätzlichen, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung
     rechtskräftig verurteilt, und die Verurteilung ist im Strafregister aufzunehmen. Kann sie die Bewilligung erhalten?
     **Antwort:** Nein, eine solche Verurteilung schließt die Verläßlichkeit nach § 3 Abs 3 lit a aus. -/
 theorem frage_kaernten_verurteilung :

@@ -25,23 +25,22 @@ für einen Stichtag davor `offen` aus. Der Stichtag ist der Tag der Entscheidung
 
 ## Rechtsprechung
 
-Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schischulgesetz“ und „Schischule“. Zum Kärntner Schischulgesetz wurde kein Rechtssatz gefunden, der sich auf §§ 1, 3 oder 4 bezieht. Nicht abgefragt: die Treffer jenseits der ersten Seite (Vwgh „Schischule“, 226 Treffer, nur Seite 1 gelesen). Dieses Modul zieht daher keine Rechtsprechung heran.
+Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schischulgesetz“ und „Schischule“. In den gelesenen Rechtssätzen und Listeneinträgen wurde nichts zu §§ 1, 3 oder 4 des Kärntner Schischulgesetzes gefunden. Die Trefferlisten nennen Entscheidungen, deren Text nicht gelesen wurde (etwa VwGH 2004/09/0135); ob sie diese Paragraphen betreffen, ist nicht geprüft. Nicht gelesen auch: die Treffer jenseits der ersten Seite (Vwgh „Schischule“, 226 Treffer, nur Seite 1 gelesen). Dieses Modul zieht daher keine Rechtsprechung heran.
 
 ## Befunde
 
-* **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`verlaesslich_feststehend`, `erteilung`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 Abs 1 erfüllt sind. Fehlt eine Tatsache, ist das Ergebnis `nein`.
-* **Die Verläßlichkeit hat einen Vorrang der Tatbestände (`verlaesslich_feststehend`):** Liegt eine Verurteilung nach Abs 3 vor, die in die Strafregisterbescheinigung aufzunehmen ist, ist die Verläßlichkeit `nein` für jede Persönlichkeitsprüfung. Sonst entscheidet Abs 2 (Wertung).
+* **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`mangel_schlaegt_offen`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 erfüllt sind. Fehlt eine Tatsache oder liegt eine Verurteilung nach § 3 Abs 3 mit Aufnahme ins Strafregister vor, ist das Ergebnis `nein`; sonst entscheidet für die Verläßlichkeit die Wertung nach Abs 2.
 * **Das Alter von 24 Jahren ist eine Grenze auf den Tag (`alter_grenze`):** Am Tag vor dem 24. Geburtstag ist die Person 23, am 24. Geburtstag ist die Grenze erreicht. Gerechnet werden vollendete Lebensjahre (Lesart, siehe `Grundlagen/Lebensalter.lean`).
 
 ## Nicht modelliert
 
-* § 2 (Schischulen als Unternehmen, Auskunftspflichten), § 3a (juristische Personen und Gesellschaften), § 1a (Dienstleistungsfreiheit und Mitgliedstaaten), die Standorte in §§ 1 Abs 3 und 3b.
+* § 2 (Ausnahmen vom Gesetz; die Funktion setzt die Bewilligungspflicht voraus), § 2a (Dienstleistungsfreiheit), § 3a (juristische Personen und Gesellschaften), die weiteren Standorte nach § 1 Abs 3 bis 3b.
 * Die Verordnung zu § 3 Abs 1 Z 6 bis 8a und zu § 4 Abs 4 (Prüfungen und Anforderungen im Einzelnen): die Nachweise sind Eingaben.
 * Die Übergangsbestimmungen der Anlage 1 (Artikel II der Novellen LGBl 3/1990, 29/1992, 4/2007, 34/2010 und folgende): sie betreffen Bewilligungen vor den genannten Fassungen; das Modell gilt für die heutige Fassung.
 * **Lücke (nur LGBl 51/2024):** Der Inkrafttretenssatz dieser Novelle steht im PDF der Kundmachung nicht (Reader); das RIS-Feld nennt 5. 7. 2024. Das Modell beruht auf LGBl 69/2022, Art IV, nicht auf 51/2024.
 * Der Nachweis der Verläßlichkeit durch Strafregister (Tilgung, Auskunftsbeschränkung) und die Wertung der Persönlichkeit (Abs 2) sind Eingaben.
 * § 1a Abs 1 (Gleichstellung von Personen aus anderen Staaten der EU, Dienstleistungsfreiheit): Staatsbürgerschaft ist Eingabe.
-* § 4 Abs 4: ob die Flächen in einem Schigebiet (§ 1 Abs 4) liegen, ist die Eingabe `imSchigebiet`; die Verordnung zu den sachlichen Anforderungen ist nicht modelliert.
+* § 4 Abs 4 (Satz 4: Flächen außerhalb Kärntens zählen, wenn sie zum Schigebiet des Standortes gehören würden): ob die Flächen in einem Schigebiet (§ 1 Abs 4) liegen, ist die Eingabe `imSchigebiet`; die Verordnung zu den sachlichen Anforderungen ist nicht modelliert.
 * § 3 Abs 1 Z 1 bis 9 ohne Prüfung der Zeiträume (Saisonen, Ausbildung) und die Verordnung zu Z 8a: die Nachweise sind Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -65,7 +64,7 @@ structure Bewerber where
   geburt : Datum
   /-- Stichtag der Entscheidung (Erteilung). -/
   stichtag : Datum
-  /-- § 3 Abs 3 lit a: vorsätzliche Handlung mit mehr als einjähriger Freiheitsstrafe, rechtskräftig verurteilt. -/
+  /-- § 3 Abs 3 lit a: rechtskräftig verurteilt wegen einer vorsätzlichen, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung. -/
   verurteiltVorsatz : Bool
   /-- § 3 Abs 3 lit b: Gewinnsucht oder Sittlichkeit, rechtskräftig verurteilt. -/
   verurteiltGewinnsucht : Bool
@@ -79,13 +78,13 @@ structure Bewerber where
   diplomschilehrer : Bool
   /-- § 3 Abs 1 Z 7: Schiführerprüfung. -/
   schifuehrer : Bool
-  /-- § 3 Abs 1 Z 8: Verwendung als Diplomschilehrer durch mindestens zwei Saisonen. -/
+  /-- § 3 Abs 1 Z 8: Verwendung als Diplomschilehrer an einer inländischen Schischule durch mindestens zwei Saisonen nach der Prüfung. -/
   zweiSaisonen : Bool
   /-- § 3 Abs 1 Z 8a: unternehmerisches Wissen und Können nach Verordnung. -/
   unternehmerWissen : Bool
   /-- § 3 Abs 1 Z 9: Kenntnisse der deutschen Sprache. -/
   deutsch : Bool
-  /-- § 4 Abs 1 lit a: Räumlichkeiten für das Schischulbüro (oder bindende Zusage, Abs 4). -/
+  /-- § 4 Abs 1 lit a: Räumlichkeiten für das Schischulbüro samt sanitären Anlagen (oder bindende Zusage, Abs 4). -/
   raeume : Bool
   /-- § 4 Abs 1 lit b: Schischulsammelplatz. -/
   sammelplatz : Bool
@@ -93,7 +92,7 @@ structure Bewerber where
   anfaengerGelaende : Bool
   /-- § 4 Abs 1 lit d: ausreichende Haftpflichtversicherung. -/
   haftpflicht : Bool
-  /-- § 4 Abs 4: die Grundflächen nach Abs 1 lit a bis c liegen in einem Schigebiet. -/
+  /-- § 4 Abs 4 Sätze 3 und 4: die Grundflächen liegen in einem Schigebiet (außerhalb Kärntens: sie gehörten zu dem des Standortes). -/
   imSchigebiet : Bool
 
 /-- § 3 Abs 1 Z 4: vollendete Lebensjahre mindestens 24 (Lesart: vollendete Jahre am Stichtag). -/
@@ -149,10 +148,21 @@ def beispielOffen : Bewerber := { beispielBewerber with persoenlichkeit := offen
 def beispielVerurteilt : Bewerber :=
   { beispielBewerber with verurteiltVorsatz := true, strafregisterAufnahme := true }
 
-/-- Grenze des Alters (§ 3 Abs 1 Z 4): am Tag vor dem 24. Geburtstag fehlt es noch, am 24. Geburtstag ist es erreicht. -/
+/-- Grenze des Alters (§ 3 Abs 1 Z 4): am Tag vor dem 24. Geburtstag `nein`, am 24. Geburtstag `ja`. -/
 theorem alter_grenze :
-    AustrianLawLean.Grundlagen.Datum.lebensalter ⟨2000, 12, 24⟩ ⟨2024, 12, 23⟩ = 23 ∧
-    AustrianLawLean.Grundlagen.Datum.lebensalter ⟨2000, 12, 24⟩ ⟨2024, 12, 24⟩ = 24 := by
+    erteilung { beispielBewerber with geburt := ⟨2000, 12, 24⟩, stichtag := ⟨2024, 12, 23⟩ } = nein ∧
+    erteilung { beispielBewerber with geburt := ⟨2000, 12, 24⟩, stichtag := ⟨2024, 12, 24⟩ } = ja := by
+  decide
+
+/-- Eine fehlende Tatsache ergibt `nein`, auch wenn die Persönlichkeit offen ist. -/
+theorem mangel_schlaegt_offen : erteilung { beispielOffen with haftpflicht := false } = nein := by
+  decide
+
+/-- Gewinnsucht, Verurteilung ohne Aufnahme ins Strafregister und der Ausgang `nein` zum Stichtag. -/
+example :
+    erteilung { beispielBewerber with verurteiltGewinnsucht := true, strafregisterAufnahme := true } = nein ∧
+    erteilung { beispielBewerber with verurteiltVorsatz := true } = ja ∧
+    erteilungGeltend { beispielBewerber with haftpflicht := false } = nein := by
   decide
 
 /-- Ausgewiesen (entfaltet die Definition). Ein feststehender Mangel schlägt eine offene Wertung: eine rechtskräftige Verurteilung macht die Verläßlichkeit `nein`, auch wenn die Persönlichkeit offen ist. -/

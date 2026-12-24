@@ -15,24 +15,24 @@ zuletzt geändert durch LGBl Nr 76/2018 (§ 37 Abs 9: in Kraft 1. Dezember 2018)
 
 ## Geltungsbeginn
 
-Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026 für §§ 6, 7 und 8 zusammen; die jeweils geltende Fassung der drei gilt ab 1. Dezember 2018 (§ 6 `LSB40021500` ab 1. 12. 2018, § 7 `LSB40019482` ab 1. 7. 2017, § 8 `LSB40017780` ab 19. 11. 2015). `erteilungGeltend` gibt für einen Stichtag davor `offen` aus, statt die heutige Regel auf alte Fälle anzuwenden. Ebenso `offen` ist ein Verfahren, das am 1. Dezember 2018 schon anhängig war: nach § 37 Abs 9 sind die beim Inkrafttreten anhängigen Verfahren nach den bis dahin geltenden Vorschriften zu Ende zu führen. Die Übergangsbestimmungen des § 35 (Bewilligungen nach dem Schischulgesetz 1955 oder 1976) und § 34 (Inkrafttreten des Gesetzes, Außerkrafttreten des Gesetzes 1976) sind nicht modelliert.
+Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026 für §§ 6, 7 und 8 zusammen; alle drei gelten gemeinsam in dieser Fassung seit 1. Dezember 2018 (§ 6 `LSB40021500` ab 1. 12. 2018, § 7 `LSB40019482` ab 1. 7. 2017, § 8 `LSB40017780` ab 19. 11. 2015). `erteilungGeltend` gibt für einen Stichtag davor `offen` aus, statt die heutige Regel auf alte Fälle anzuwenden. Ebenso `offen` ist ein Verfahren, das am 1. Dezember 2018 schon anhängig war: nach § 37 Abs 9 sind die beim Inkrafttreten anhängigen Verfahren nach den bis dahin geltenden Vorschriften zu Ende zu führen. Die Übergangsbestimmungen des § 35 (Bewilligungen nach dem Schischulgesetz 1955 oder 1976) und § 34 (Inkrafttreten des Gesetzes, Außerkrafttreten des Gesetzes 1976) sind nicht modelliert.
 
 ## Rechtsprechung
 
-* **VwGH Ro 2020/10/0024, Erkenntnis 19. 4. 2021** (`JWT_2020100024_20210419J00`), Rechtssatz 3 (`JWR_2020100024_20210419J03`), zu § 8 Abs 5 SSchG (in der damaligen Fassung des Verfahrens): »Regelungszweck des § 8 Abs. 5 Slbg SchischulG 1989 ist die Vermeidung der groben Beeinträchtigung des öffentlichen Interesses an der Aufrechterhaltung eines geordneten Schischulwesens, wobei auch die Hintanhaltung von »mit dem Schisport im allgemeinen und dem Schiunterricht im besonderen verbundenen« Gefahren eine wesentliche Rolle spielt.« Dasselbe Erkenntnis (Rechtssatz 2) legt fest, daß die Behörde im Verfahren prüft, ob unbeschränkt oder beschränkt zu erteilen ist. Auslegung, keine Gesetzesabschrift.
+* **VwGH Ro 2020/10/0024, Erkenntnis 19. 4. 2021** (`JWT_2020100024_20210419J00`), Rechtssatz 3 (`JWR_2020100024_20210419J03`), zu § 8 Abs 5 SSchG: »Regelungszweck des § 8 Abs. 5 Slbg SchischulG 1989 ist die Vermeidung der groben Beeinträchtigung des öffentlichen Interesses an der Aufrechterhaltung eines geordneten Schischulwesens, wobei auch die Hintanhaltung von »mit dem Schisport im allgemeinen und dem Schiunterricht im besonderen verbundenen« Gefahren eine wesentliche Rolle spielt.« Dasselbe Erkenntnis (Rechtssatz 2) legt fest, daß die Behörde im Verfahren prüft, ob unbeschränkt oder beschränkt zu erteilen ist. Auslegung, keine Gesetzesabschrift. Nach Rechtssatz 1 desselben Erkenntnisses umschreibt § 8 Abs 2 die Eignung nach § 8 Abs 1 lit a nicht abschließend; sie ist hier die Wertung `raeumeGeeignet`.
 * **VfGH G 69/99 u. a., Erkenntnis 16. 12. 1999** (`JFR_10008784_99G00069_01`): § 8 Abs 5 lit b SSchG in der Fassung LGBl 83/1989 (Mindestgröße bestehender und neuer Schischulen) wird als verfassungswidrig aufgehoben, die Aufhebung wirkt mit Ablauf des 30. 9. 2000. Die Mindestgröße-Klausel kommt im heutigen Text nicht mehr vor.
 
 ## Befunde
 
 * **Ein feststehender Mangel schlägt eine offene Wertung (`mangel_schlaegt_offen`):** Ist eine Voraussetzung nach §§ 7, 8 aus den Tatsachen klar nicht erfüllt, ist die Erteilung `nein`, auch wenn die Verläßlichkeit offen bleibt.
-* **Die gerichtliche Verurteilung nach § 7 Abs 2 schließt die Verläßlichkeit aus (`verurteilung_schliesst_aus`):** `nein` für jede Wertung der Persönlichkeit. **Lesart:** Entziehung und Untersagung stehen im Satz ohne „oder“ hinter der Verurteilung; ohne Verurteilung geben sie im Modell `offen` (`entzug_bleibt_offen`), wenn die übrige Wertung nicht schon `nein` ist.
-* **Unbeschränkte Bewilligung in einem besetzten Ort (`unbeschraenkt_ohne_schulen_immer`, `unbeschraenkt_beeintraechtigt_nicht_ja`):** Bestehen in der Gemeinde schon unbeschränkte Schischulen und ist der Antrag unbeschränkt, ist die Bewilligung nur zulässig, solange die grobe Beeinträchtigung nicht zu erwarten ist. Liegt sie vor, ist die Antwort `nein`; ein offener Befund bleibt offen. Ohne andere Schulen in der Gemeinde ist der Satz 1 nicht einschlägig (`unbeschraenkt_ohne_schulen_immer`).
-* **Die Berufspraxis ist eine Grenze bei 25 Wochen (`praxis_grenze`):** 24 Wochen genügen ohne Absehen nach § 7 Abs 6 nicht, 25 Wochen mit zwei Dritteln alpin und drei Saisonen schon. Ob Abs 6 greift, ist eine Wertung (`ausnahme6`); von der staatlichen Schilehrerprüfung kann nicht abgesehen werden (`schilehrerpruefung_unverzichtbar`).
+* **Verurteilung, Entziehung und Untersagung nach § 7 Abs 2 schließen die Verläßlichkeit aus (`entzug_schliesst_aus`):** die Erteilung ist dann `nein`, auch wenn die übrige Wertung offen ist. **Lesart:** Der Satz reiht „wenn … verurteilt ist, wenn ihm … entzogen … oder … untersagt worden ist“ ohne „oder“ nach dem ersten Glied; das Modell liest eine Aufzählung.
+* **Unbeschränkte Bewilligung in einem besetzten Ort (`unbeschraenkt_gesamt`):** Bestehen in der Gemeinde schon unbeschränkte Schischulen und ist der Antrag unbeschränkt, ist bei zu erwartender grober Beeinträchtigung zu versagen, bei offener Prognose bleibt das Ergebnis offen. Der beschränkte Antrag ist davon nicht berührt.
+* **Die Berufspraxis ist eine Grenze bei 25 Wochen (`praxis_grenze`):** 24 Wochen genügen ohne Absehen nach § 7 Abs 6 nicht, 25 Wochen mit zwei Dritteln alpin und drei Saisonen schon. Von der staatlichen Schilehrerprüfung kann nicht abgesehen werden (`schilehrerpruefung_unverzichtbar`). Das Absehen vom Hauptwohnsitz und das von Befähigung und Praxis sind getrennte Wertungen, weil Abs 6 lit c nur für das zweite gilt.
 
 ## Nicht modelliert
 
 * Die Kriterien des Satzes 2 zu § 8 Abs 5 (Gelände, Aufstiegshilfen, Auslastung) und die Beeinträchtigung selbst: Wertung `beeintraechtigt` des Aufrufers. Die durch Verordnung gebildeten Schischulgebiete (Satz 3) sind nur über die Eingabe `vorhandeneSchulen` erfasst.
-* § 7 Abs 3 (ärztliches Zeugnis), Abs 4 (Vorlage der Zeugnisse, Fortbildungsbestätigung). Die Voraussetzungen des Absehens nach § 7 Abs 6 lit a bis c sind nicht geprüft (Wertung `ausnahme6`).
+* § 7 Abs 3 (ärztliches Zeugnis), Abs 4 (Vorlage der Zeugnisse, Fortbildungsbestätigung). Die Voraussetzungen des Absehens nach § 7 Abs 6 lit a bis c sind nicht geprüft (Wertungen `absehenWohnsitz` und `absehenBefaehigung`).
 * § 7 Abs 5 Satz 3 und 4 (frühester Abschluss drei Kalenderjahre nach der Prüfung, Überprüfung nach mehr als zehn Jahren): nicht berechnet, Eingabe `praxisZeitregel`.
 * § 7 Abs 2 letzter Satz (Nachweise aus anderen Staaten).
 * § 8 Abs 2 (Lage und Größe von Büro und Sammelplatz): Wertung `raeumeGeeignet`; § 8 Abs 3 (Bestätigung des Versicherers).
@@ -43,7 +43,7 @@ Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026 für §§ 6,
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7, 8 Salzburger Schischul- und Snowboardschulgesetz (Schischulbewilligung), § 37 Abs 9 | `verurteilung_schliesst_aus`, `schilehrerpruefung_unverzichtbar`, `altverfahren_offen`
+-- Modultabelle: §§ 6, 7, 8 Salzburger Schischul- und Snowboardschulgesetz (Schischulbewilligung), § 37 Abs 9 | `entzug_schliesst_aus`, `schilehrerpruefung_unverzichtbar`, `altverfahren_offen`
 
 namespace AustrianLawLean.SbgSSchG.Schischulbewilligung
 
@@ -60,8 +60,11 @@ structure Bewerber where
   hauptwohnsitz : Bool
   /-- § 7 Abs 1 Einleitung: der Bewerber ist eine natürliche Person. -/
   natuerlichePerson : Bool
-  /-- § 7 Abs 6: Wertung, ob von lit b und d abgesehen wird (ohne die staatliche Schilehrerprüfung). -/
-  ausnahme6 : Wertung
+  /-- § 7 Abs 6 lit a und b: Wertung, ob vom Hauptwohnsitz (Abs 1 lit b) abgesehen wird. -/
+  absehenWohnsitz : Wertung
+  /-- § 7 Abs 6 lit a bis c: Wertung, ob von Befähigung und Berufspraxis (Abs 1 lit d) abgesehen wird, nie von der
+      staatlichen Schilehrerprüfung. -/
+  absehenBefaehigung : Wertung
   /-- § 7 Abs 1 lit c: erforderliche Verläßlichkeit und gesundheitliche Eignung im Übrigen (Wertung des Aufrufers). -/
   verlaesslichUndGesund : Wertung
   /-- § 7 Abs 2 Satz 1: laut Strafregisterbescheinigung wegen eines dort genannten Verhaltens gerichtlich verurteilt. -/
@@ -99,9 +102,9 @@ structure Bewerber where
   /-- § 37 Abs 9 Satz 2: das Verfahren war am 1. Dezember 2018 schon anhängig. -/
   altverfahren : Bool
 
-/-- § 7 Abs 2 Satz 1: die Verurteilung schließt die Verläßlichkeit aus. Lesart: Entziehung oder Untersagung allein bleibt `offen`. -/
+/-- § 7 Abs 2 Satz 1: Verurteilung, Entziehung oder Untersagung schließen die Verläßlichkeit aus (Lesart: Aufzählung). -/
 def verlaesslich (verurteilt entzogen : Bool) (uebrige : Wertung) : Wertung :=
-  if verurteilt then nein else if entzogen then und offen uebrige else uebrige
+  if verurteilt || entzogen then nein else uebrige
 
 /-- § 7 Abs 5 Sätze 1 und 2: mindestens 25 Wochen, zwei Drittel alpin, drei Saisonen (eine Grenze bei 25 Wochen). -/
 def praxisGenug (wochen : Nat) (alpin dreiSaisonen : Bool) : Bool :=
@@ -112,10 +115,10 @@ def praxisGenug (wochen : Nat) (alpin dreiSaisonen : Bool) : Bool :=
 def persoenlich (b : Bewerber) : Wertung :=
   und (ofBool b.natuerlichePerson)
     (und (ofBool b.staatsangehoerigkeit)
-      (und (oder (ofBool b.hauptwohnsitz) b.ausnahme6)
+      (und (oder (ofBool b.hauptwohnsitz) b.absehenWohnsitz)
         (und (ofBool b.schilehrerpruefung)
-          (und (oder (ofBool b.uebrigeBefaehigung) b.ausnahme6)
-            (und (oder (ofBool (praxisGenug b.praxisWochen b.praxisAlpin b.praxisDreiSaisonen && b.praxisZeitregel)) b.ausnahme6)
+          (und (oder (ofBool b.uebrigeBefaehigung) b.absehenBefaehigung)
+            (und (oder (ofBool (praxisGenug b.praxisWochen b.praxisAlpin b.praxisDreiSaisonen && b.praxisZeitregel)) b.absehenBefaehigung)
               (ofBool b.keineSchischulbewilligung))))))
 
 /-- § 8 Abs 1 lit b und c: Haftpflicht und, bei auswärtigem Standort, der Stellvertreter. -/
@@ -146,7 +149,7 @@ def erteilungGeltend (b : Bewerber) (stichtag : Datum) : Wertung :=
 
 /-- Beispiel: ein Bewerber, der alle Voraussetzungen erfüllt (25 Wochen, zwei Drittel alpin, drei Saisonen), beschränkt beantragt. -/
 def beispielBewerber : Bewerber :=
-  { natuerlichePerson := true, staatsangehoerigkeit := true, hauptwohnsitz := true, ausnahme6 := nein,
+  { natuerlichePerson := true, staatsangehoerigkeit := true, hauptwohnsitz := true, absehenWohnsitz := nein, absehenBefaehigung := nein,
     verlaesslichUndGesund := ja, verurteilt := false, entzogenOderUntersagt := false,
     schilehrerpruefung := true, uebrigeBefaehigung := true, praxisZeitregel := true, altverfahren := false, praxisWochen := 25, praxisAlpin := true, praxisDreiSaisonen := true,
     keineSchischulbewilligung := true, raeumeGeeignet := ja, haftpflicht := true,
@@ -169,21 +172,21 @@ theorem praxis_grenze : praxisGenug 24 true true = false ∧ praxisGenug 25 true
 /-- Beispiel für ein Ergebnis `ja`: alle Voraussetzungen erfüllt. -/
 example : erteilung beispielBewerber = ja := by decide
 
-/-- Ein feststehender Mangel schlägt eine offene Wertung: ohne Haftpflicht ist die Erteilung `nein`, nicht `offen`. -/
-theorem mangel_schlaegt_offen : erteilung beispielOhneHaftpflicht = nein ∧ erteilung beispielOffen = offen := by
+/-- Ein feststehender Mangel schlägt eine offene Wertung: ohne Haftpflicht ist die Erteilung trotz offener Verläßlichkeit `nein`. -/
+theorem mangel_schlaegt_offen : erteilung { beispielOffen with haftpflicht := false } = nein ∧ erteilung beispielOffen = offen := by
   decide
 
 /-- Eine zu kurze Praxis verhindert die Erteilung, wenn keine Ausnahme nach Abs 6 greift. -/
 example : erteilung beispielZuWenigPraxis = nein := by decide
 
 /-- Eine Ausnahme nach Abs 6 offen lassen heißt, die Erteilung offen lassen, nicht `nein`. -/
-example : erteilung { beispielZuWenigPraxis with ausnahme6 := offen } = offen := by decide
+example : erteilung { beispielZuWenigPraxis with absehenBefaehigung := offen } = offen := by decide
 
 /-- Ausgewiesen (entfaltet die Definition). § 8 Abs 5: ohne bestehende Schulen in der Gemeinde ist die unbeschränkte Bewilligung nicht eingeschränkt. -/
 theorem unbeschraenkt_ohne_schulen_immer (w : Wertung) : unbeschraenktZulaessig false w = ja := by
   rfl
 
-/-- § 8 Abs 5: liegt die grobe Beeinträchtigung vor, ist die unbeschränkte Bewilligung `nein`, bei offener Wertung `offen`. -/
+/-- Ausgewiesen (entfaltet die Definition). § 8 Abs 5: liegt die grobe Beeinträchtigung vor, ist die unbeschränkte Bewilligung `nein`, bei offener Wertung `offen`. -/
 theorem unbeschraenkt_beeintraechtigt_nicht_ja :
     unbeschraenktZulaessig true ja = nein ∧ unbeschraenktZulaessig true offen = offen := by
   decide
@@ -196,21 +199,40 @@ theorem geltung_grenze :
     erteilungGeltend beispielBewerber ⟨2018, 11, 30⟩ = offen ∧ erteilungGeltend beispielBewerber ⟨2018, 12, 1⟩ = ja := by
   decide
 
-/-- § 7 Abs 2: mit Verurteilung ist die Verläßlichkeit `nein`, welche Wertung auch im Übrigen gilt. -/
-theorem verurteilung_schliesst_aus (e : Bool) (w : Wertung) : verlaesslich true e w = nein := by
-  rfl
+/-- § 7 Abs 2: Verurteilung, Entziehung oder Untersagung geben `nein`, auch bei offener übriger Wertung. -/
+theorem entzug_schliesst_aus :
+    erteilung { beispielOffen with verurteilt := true } = nein ∧
+    erteilung { beispielOffen with entzogenOderUntersagt := true } = nein := by
+  decide
 
-/-- Beispiel: eine Verurteilung verhindert die Erteilung. -/
-example : erteilung { beispielBewerber with verurteilt := true } = nein := by decide
+/-- § 8 Abs 5 an der Erteilung: unbeschränkt neben bestehenden Schulen je nach Prognose; beschränkt nicht berührt. -/
+theorem unbeschraenkt_gesamt :
+    erteilung { beispielBewerber with unbeschraenkt := true, vorhandeneSchulen := true, beeintraechtigt := ja } = nein ∧
+    erteilung { beispielBewerber with unbeschraenkt := true, vorhandeneSchulen := true, beeintraechtigt := offen } = offen ∧
+    erteilung { beispielBewerber with unbeschraenkt := true, vorhandeneSchulen := true, beeintraechtigt := nein } = ja ∧
+    erteilung { beispielBewerber with vorhandeneSchulen := true, beeintraechtigt := ja } = ja := by
+  decide
 
-/-- Lesart zu § 7 Abs 2: Entziehung oder Untersagung ohne Verurteilung lässt die Erteilung offen. -/
-theorem entzug_bleibt_offen : erteilung { beispielBewerber with entzogenOderUntersagt := true } = offen := by
+/-- Die übrigen Voraussetzungen, je einzeln verneint; der Stellvertreter beim auswärtigen Standort. -/
+example :
+    erteilung { beispielBewerber with praxisAlpin := false } = nein ∧
+    erteilung { beispielBewerber with praxisDreiSaisonen := false } = nein ∧
+    erteilung { beispielBewerber with staatsangehoerigkeit := false } = nein ∧
+    erteilung { beispielBewerber with keineSchischulbewilligung := false } = nein ∧
+    erteilung { beispielBewerber with hauptwohnsitz := false } = nein ∧
+    erteilung { beispielBewerber with hauptwohnsitz := false, absehenWohnsitz := ja } = ja ∧
+    erteilung { beispielBewerber with praxisWochen := 0, absehenWohnsitz := ja } = nein ∧
+    erteilung { beispielBewerber with raeumeGeeignet := nein } = nein ∧
+    erteilung { beispielBewerber with raeumeGeeignet := offen } = offen ∧
+    erteilung { beispielBewerber with auswaertigerStandort := true } = nein ∧
+    erteilung { beispielBewerber with auswaertigerStandort := true, stellvertreter := true } = ja ∧
+    erteilungGeltend beispielOhneHaftpflicht ⟨2019, 1, 1⟩ = nein := by
   decide
 
 /-- § 7 Abs 6: ohne Schilehrerprüfung auch bei Absehen `nein`; die übrigen Nachweise können nachgesehen werden. -/
 theorem schilehrerpruefung_unverzichtbar :
-    erteilung { beispielBewerber with schilehrerpruefung := false, ausnahme6 := ja } = nein ∧
-    erteilung { beispielBewerber with uebrigeBefaehigung := false, ausnahme6 := ja } = ja ∧
+    erteilung { beispielBewerber with schilehrerpruefung := false, absehenBefaehigung := ja } = nein ∧
+    erteilung { beispielBewerber with uebrigeBefaehigung := false, absehenBefaehigung := ja } = ja ∧
     erteilung { beispielBewerber with uebrigeBefaehigung := false } = nein := by
   decide
 
