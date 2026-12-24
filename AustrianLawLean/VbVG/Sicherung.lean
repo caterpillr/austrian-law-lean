@@ -35,7 +35,7 @@ Abgefragt am 24. Dezember 2026: Rechtssätze zu § 20 VbVG: 0 Treffer; Volltexts
 
 **Materialien:** ErläutRV 994 BlgNR 22. GP S 36 (zur Stammfassung): ‚nur soweit nicht mit bedingter Nachsicht zu rechnen ist, wird eine einstweilige Verfügung zulässig sein‘.
 
-**Modell:** folgt den Materialien: Die Eingabe `erwarteterUnbedingterTeil` ist der erwartete nicht bedingt nachgesehene Teil.
+**Modell:** folgt den Materialien: Als erwartete Buße zählt nur der nicht bedingt nachgesehene Teil (`vbvgSicherung_faelle`).
 
 **Annahmen:** Die Verdachtsstufe, die Erwartung der Geldbuße und die Befürchtung auf Grund bestimmter Tatsachen sind Wertungen; der Umfang
 („wenn und soweit“) ist der gefährdete Betrag in Cent, höchstens der erwartete unbedingte Teil.
