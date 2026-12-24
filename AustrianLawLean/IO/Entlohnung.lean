@@ -121,6 +121,10 @@ def stufen82 : List Stufe := [⟨2200000, 2000⟩, ⟨10000000, 1500⟩, ⟨5000
 /-- Stufen des § 82a Abs 1. -/
 def stufen82a : List Stufe := [⟨5000000, 400⟩, ⟨50000000, 300⟩, ⟨150000000, 200⟩]
 
+/-- Prozentsätze des § 82 Abs 1, in Cent, ohne festen Betrag; über 6 Millionen Euro 1 %. -/
+def prozente82 (betrag : Nat) : Nat := staffel stufen82 100 betrag
+/-- Prozentsätze des § 82a Abs 1, in Cent, ohne festen Betrag; über 1,5 Millionen Euro 1 %. -/
+def prozente82a (betrag : Nat) : Nat := staffel stufen82a 100 betrag
 /-- Der Entlohnungsantrag wird nach dem 15. Juli 2017 gestellt (§ 278 Abs 6). -/
 def neueBetraege (antrag : Datum) : Bool := Datum.lt ⟨2017, 7, 15⟩ antrag
 
@@ -130,17 +134,17 @@ def neueBetraege (antrag : Datum) : Bool := Datum.lt ⟨2017, 7, 15⟩ antrag
     * @key p82/abs1/satz2
     * @nicht-modelliert p82/abs1/satz1: Umsatzsteuer und Barauslagen. -/
 def regelentlohnung (antrag : Datum) (grundlage : Nat) : Nat :=
-  if neueBetraege antrag then 300000 + staffel stufen82 100 grundlage else max 200000 (staffel stufen82 100 grundlage)
+  if neueBetraege antrag then 300000 + prozente82 grundlage else max 200000 (prozente82 grundlage)
 
 /-- 10.000 Euro Erlös: heute 5.000 Euro, bei einem Antrag bis 15. Juli 2017 nur 2.000. Ohne Erlös 3.000. -/
 theorem io_entlohnung_regel :
-    regelentlohnung ⟨2027, 6, 1⟩ 1000000 = 500000 ∧ regelentlohnung ⟨2017, 7, 16⟩ 1000000 = 500000 ∧ regelentlohnung ⟨2017, 7, 15⟩ 1000000 = 200000 ∧ regelentlohnung ⟨2017, 7, 15⟩ 2200000 = 440000 ∧ regelentlohnung ⟨2027, 6, 1⟩ 0 = 300000 := by
+    regelentlohnung ⟨2027, 6, 1⟩ 1000000 = 500000 ∧ regelentlohnung ⟨2017, 7, 16⟩ 1000000 = 500000 ∧ regelentlohnung ⟨2017, 7, 15⟩ 1000000 = 200000 ∧ regelentlohnung ⟨2017, 7, 15⟩ 500000 = 200000 ∧ regelentlohnung ⟨2017, 7, 15⟩ 2200000 = 440000 ∧ regelentlohnung ⟨2027, 6, 1⟩ 0 = 300000 := by
   decide
 
 /-- Die Staffel des § 82 an jeder Grenze: 22.000 Euro geben 4.400, 100.000 geben 16.100, 500.000 geben 56.100, eine Million 96.100, zwei Millionen 156.100, drei 196.100, sechs 256.100, sieben 266.100 Euro. -/
 theorem io_entlohnung_staffel :
-    ([2200000, 10000000, 50000000, 100000000, 200000000, 300000000, 600000000, 700000000].map (staffel stufen82 100)) = [440000, 1610000, 5610000, 9610000, 15610000, 19610000, 25610000, 26610000] ∧
-    ([5000000, 50000000, 150000000, 250000000].map (staffel stufen82a 100)) = [200000, 1550000, 3550000, 4550000] := by
+    ([2200000, 10000000, 50000000, 100000000, 200000000, 300000000, 600000000, 700000000].map prozente82) = [440000, 1610000, 5610000, 9610000, 15610000, 19610000, 25610000, 26610000] ∧ staffelRoh 700000000 100 0 stufen82 = 266100000000 ∧ staffelRoh 250000000 100 0 stufen82a = 45500000000 ∧
+    ([5000000, 50000000, 150000000, 250000000].map prozente82a) = [200000, 1550000, 3550000, 4550000] := by
   decide
 
 /-- § 82a: Entlohnung bei angenommenem Sanierungsplan, in Cent. `erfordernis`: was die Insolvenzgläubiger nach dem Plan bekommen. `erloes`: Bemessungsgrundlage nach § 82, 0 ohne Verwertung; dafür gibt es nur die Prozente, nicht noch einmal den festen Betrag.
@@ -148,8 +152,8 @@ theorem io_entlohnung_staffel :
     * @key p82a/abs2/satz1
     * @key p82a/abs2/satz2 -/
 def beiSanierungsplan (antrag : Datum) (erfordernis erloes : Nat) : Nat :=
-  let plan := staffel stufen82a 100 erfordernis
-  (if neueBetraege antrag then 300000 + plan else max 200000 plan) + staffel stufen82 100 erloes
+  let plan := prozente82a erfordernis
+  (if neueBetraege antrag then 300000 + plan else max 200000 plan) + prozente82 erloes
 
 /-- Plan mit 200.000 Euro für die Gläubiger: 9.500 Euro. Mit einer Verwertung von 10.000 Euro kommen 2.000 dazu, nicht 5.000. Kleiner Plan bis 15. Juli 2017: mindestens 2.000. -/
 theorem io_entlohnung_sanierungsplan :
@@ -159,7 +163,7 @@ theorem io_entlohnung_sanierungsplan :
 /-- § 191 Abs 1 mit § 82: Regelentlohnung im Schuldenregulierungsverfahren, in Cent (Lesart, siehe Kopf).
     * @key p191/abs1 -/
 def imPrivatkonkurs (antrag : Datum) (grundlage : Nat) : Nat :=
-  max (if neueBetraege antrag then 100000 else 75000) (staffel stufen82 100 grundlage)
+  max (if neueBetraege antrag then 100000 else 75000) (prozente82 grundlage)
 
 /-- Wenig Vermögen: 1.000 Euro, früher 750. Bei 20.000 Euro Erlös 4.000. -/
 theorem io_entlohnung_privatkonkurs :
@@ -274,7 +278,7 @@ def sondermasse (v : Verwertung) (erloes : Nat) : Option Nat :=
 
 /-- Hausverkauf um 300.000 Euro für die Bank: gerichtlich 8.500, freihändig 11.375 Euro. Bei zwei Millionen 32.500 und 45.625 Euro. -/
 theorem io_entlohnung_sondermasse :
-    sondermasse .gerichtlich 30000000 = some 850000 ∧ sondermasse .anders 30000000 = some 1137500 ∧ sondermasse .gerichtlich 200000000 = some 3250000 ∧ sondermasse .anders 200000000 = some 4562500 ∧ sondermasse .durchPfandglaeubiger 30000000 = none := by
+    sondermasse .gerichtlich 30000000 = some 850000 ∧ sondermasse .anders 30000000 = some 1137500 ∧ sondermasse .gerichtlich 200000000 = some 3250000 ∧ sondermasse .anders 200000000 = some 4562500 ∧ sondermasse .gerichtlich 100000099 = some 2250000 ∧ sondermasse .anders 100000066 = some 3062500 ∧ sondermasse .durchPfandglaeubiger 30000000 = none := by
   decide
 
 /-! ## Gläubigerschutzverbände (§ 87a, § 191 Abs 2) -/
