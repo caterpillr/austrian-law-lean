@@ -193,3 +193,7 @@ Alle Befunde sind am Normtext nachgeprüft. Alle tragen und sind eingearbeitet; 
 | K4.9 | Antwort nennt „nach dem Akt“ und trennt Ermittlungsverfahren (§ 106 StPO) und Zeit nach der Anklage (§§ 87, 88 StPO). |
 
 Nicht geändert: `zweiRichter` bleibt ohne Datum. Seit wann § 32 Abs 1a StPO in der heutigen Form gilt, ist auch hier nicht geprüft.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `01bb1a32c`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
