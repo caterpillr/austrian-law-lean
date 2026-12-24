@@ -6752,7 +6752,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/StPO/SelbstaendigesVermoegensverfahren.lean"
+        "AustrianLawLean/StPO/SelbstaendigesVermoegensverfahren.lean",
+        "AustrianLawLean/SMG/Einziehung.lean"
       ]
     },
     {

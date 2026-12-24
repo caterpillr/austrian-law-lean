@@ -5,6 +5,10 @@ import AustrianLawLean.SMG.ErlaubterVerkehr
 import AustrianLawLean.SMG.Substitution
 import AustrianLawLean.SMG.Register
 import AustrianLawLean.SMG.Anzeigepflicht
+import AustrianLawLean.SMG.Aufschub
+import AustrianLawLean.SMG.Nachsicht
+import AustrianLawLean.SMG.Therapiekosten
+import AustrianLawLean.SMG.PsychotropeStoffe
 import AustrianLawLean.TNRSG.Rauchverbot
 import AustrianLawLean.TNRSG.Jugendliche
 
@@ -114,6 +118,60 @@ theorem frage_substitution_meldung :
     apothekenmeldung ⟨2026, 12, 23⟩ ⟨true, false, false, .ja, true⟩ = some ⟨.ja, .ja⟩ ∧
     mitteilen ⟨2026, 12, 23⟩ ⟨.arzt, .psychotherapeut, false, .nein, false⟩ = some .nichtErlaubt ∧
     pflicht ⟨2026, 12, 23⟩ { verweigerer with nurSubstitutionsmeldung := true } = some .keine := by
+  decide
+
+/-! ## Therapie statt Gefängnis, Kosten und Tabletten -/
+
+open SMG.Aufschub in
+open SMG.Nachsicht in
+open Grundlagen.Wertung in
+/-- **Frage:** Ich bin in Österreich wegen einer Suchtmittelstraftat zu einem Jahr unbedingter Freiheitsstrafe verurteilt
+    worden und bin abhängig. Kann ich statt ins Gefängnis eine Therapie machen?
+    **Antwort:** Ja, das ist vorgesehen (§ 39 SMG): Der Vollzug ist für höchstens zwei Jahre aufzuschieben, wenn du an
+    Suchtmittel gewöhnt bist, das mit der Tat zusammenhängt, du zu einer passenden, zumutbaren und nicht aussichtslosen
+    Maßnahme bereit bist und die Strafe drei Jahre nicht übersteigt. Nicht bei § 28a Abs 2 (ohne die Milderung des
+    Abs 3), 4 oder 5. Gelingt es, wird die Strafe bedingt nachgesehen (§ 40 SMG). Stell den Antrag beim Gericht, bevor
+    du ins Gefängnis kommst. Bist du schon in Haft (etwa in Untersuchungshaft), dann stell ihn sofort, wenn das Urteil
+    rechtskräftig ist, bevor du in den Strafvollzug übernommen wirst; die Entscheidung darf später kommen. Hilfe geben dir
+    deine Verteidigung oder eine Suchtberatungsstelle, auch in der Haft. Brichst du die
+    Therapie ab, kann der Aufschub widerrufen werden. -/
+theorem frage_therapie_statt_haft :
+    ergebnis ⟨2026, 12, 24⟩ nurSmg (.freiheitsstrafe 12 12) bereit .nein musterStand = some .ja ∧
+    ergebnis ⟨2026, 12, 24⟩ nurSmg (.freiheitsstrafe 12 12) bereit .nein
+      ⟨some ⟨2026, 12, 23⟩, some ⟨2026, 12, 22⟩, false⟩ = some .nein ∧
+    nachzusehen ⟨true, .nein, .ja, .ja, .nein, true⟩ = .ja ∧
+    zuWiderrufen ⟨true, false⟩ .ja = .ja := by
+  decide
+
+open SMG.Therapiekosten in
+/-- **Frage:** Die Justiz in Österreich verlangt von mir wegen Suchtmitteln eine Psychotherapie (etwa beim vorläufigen
+    Rücktritt, beim Strafaufschub oder als Weisung), und ich kann sie mir nicht leisten. Wer zahlt?
+    **Antwort:** § 41 SMG gilt nur in diesen Fällen: bei einem vorläufigen Rücktritt oder einer Einstellung nach den §§ 35 bis
+    37 SMG, beim Aufschub nach § 39 SMG, bei gelinderen Mitteln nach § 173 Abs 5 Z 9 StPO oder bei einer Weisung wegen einer
+    Verurteilung, die mit deiner Gewöhnung an Suchtmittel zusammenhängt. Eine Therapie, die ein Gericht aus anderem Anlass
+    verlangt, fällt nicht darunter. Dann zahlt der Bund, wenn du die Therapie in einer dafür anerkannten Einrichtung (§ 15 SMG) machst, weder eine
+    Versicherung noch ein Landesgesetz dafür aufkommt und die Zahlung dein Fortkommen erschweren würde (§ 41 Abs 1
+    SMG). Er zahlt höchstens, was die Versicherung der öffentlich Bediensteten zahlen würde; du kannst einen
+    Pauschalbeitrag leisten müssen, soweit das deinen Unterhalt nicht gefährdet. Frag die Einrichtung vor Beginn
+    nach der Kostenübernahme. -/
+theorem frage_therapiekosten :
+    ergebnis ⟨2026, 12, 24⟩ (.verfahren .psychotherapie) true .nein .ja = some .ja ∧
+    ergebnis ⟨2026, 12, 24⟩ .sonstiger true .nein .ja = some .nein ∧
+    bundAnteilCent 100000 80000 = 80000 := by
+  decide
+
+open SMG.PsychotropeStoffe in
+/-- **Frage:** Ich habe einer Freundin in Österreich eine meiner verschriebenen Beruhigungstabletten gegeben, ohne etwas
+    dafür zu verlangen. Ist das strafbar?
+    **Antwort:** Nach § 30 SMG nicht, wenn die Tablette ein Arzneimittel mit einem psychotropen Stoff ist, die
+    Grenzmenge nicht überschritten wird und du nichts davon hast (§ 30 Abs 3 Z 2). Verlangst du Geld oder einen anderen
+    Vorteil, ist es strafbar. Erlaubt ist die Weitergabe damit nicht automatisch, andere Vorschriften bleiben. Bei
+    Suchtgift (etwa manchen Schmerzmitteln) gilt die Ausnahme nicht. Schick deine Freundin zu einer Ärztin oder
+    einem Arzt. -/
+theorem frage_tablette_weitergeben :
+    ergebnis ⟨2026, 12, 24⟩ { muster { handlung := .ueberlassen, menge := ⟨1, 100⟩ } with arzneimittel := true }
+      = some .straflosArzneimittel ∧
+    ergebnis ⟨2026, 12, 24⟩ { muster { handlung := .ueberlassen, menge := ⟨1, 100⟩ } with arzneimittel := true, vorteil := true } = some (.strafbar .s30 (.freiheitsstrafeMonate 0 12)) := by
   decide
 
 /-! ## Rauchverbot und Jugendliche -/

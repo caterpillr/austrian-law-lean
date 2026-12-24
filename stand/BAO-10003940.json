@@ -721,6 +721,19 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Erkenntnis.lean"
       ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR40145123",
+      "hash": "sha256:d2808072aa7fac643f56535810147cd2c2a109f23ccb82f92bd85bcbac31342b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+      ]
     }
   ],
   "judikatur": [

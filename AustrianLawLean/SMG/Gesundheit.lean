@@ -7,6 +7,8 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Suchtmittelgesetz (Gesetzesnummer
 10011040): § 11 (`NOR12141020`), § 12 (`NOR40203911`), § 13 (`NOR40244887`).
 
+Gerechnet ist nur die heutige Rechtslage; die gerechneten Teile der §§ 11 bis 13 gelten so seit dem 1. Jänner 2016. Für frühere Tage gibt das Modul keine verlässliche Antwort.
+
 Zitate:
 * **§ 11 Abs 1 SMG:** „Personen, die wegen Suchtgiftmißbrauchs oder der Gewöhnung an Suchtgift
   gesundheitsbezogener Maßnahmen gemäß Abs. 2 bedürfen, haben sich den notwendigen und zweckmäßigen,
