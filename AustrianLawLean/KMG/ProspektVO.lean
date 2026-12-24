@@ -72,7 +72,7 @@ natürliche oder juristische Personen pro EWR-Staat richten, bei denen es sich n
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6a und 6b der Verordnung (EU) 2017/1129 | `weitere_nein_gdw`, `litDa_genau_30_nein`, `litDb_grenze`, `litDb_ab_18`, `litJ_genau_150_mio_nein`, `litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`, `weitere_vor_fassung_offen`
+-- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6a und 6b der Verordnung (EU) 2017/1129 | `weitere_nein_gdw`, `litDa_genau_30_nein`, `litDb_grenze`, `litDb_ab_18`, `litJ_genau_150_mio_nein`, `litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`
 
 namespace AustrianLawLean.KMG.ProspektVO
 
@@ -237,7 +237,7 @@ def Weitere.keine : Weitere :=
 
 /-! ## Sätze -/
 
-/-- Vor dem 4. 12. 2024 sagt das Modell zu den übrigen Tatbeständen nichts. -/
+/-- Vor dem 4. 12. 2024 sagt das Modell zu den übrigen Tatbeständen nichts. Ausgewiesen: entfaltet `Weitere.tatfrage`. -/
 theorem weitere_vor_fassung_offen (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = true) : w.tatfrage t = .offen := by
   simp [Weitere.tatfrage, h]
 

@@ -413,7 +413,7 @@ theorem tatfrage_nein_gdw (a : Angebot) (x : Grundlagen.Wertung.Wertung) :
   unfold befreiungNachVOTatfrage
   by_cases h1 : a.nurQualifizierte = true <;> by_cases h2 : z5 a = true <;> by_cases h3 : z2 a = true <;> simp_all
 
-/-- **Keine Pflicht ohne Verneinung:** Ist die Rechtsfrage nicht verneint und lautet das Ergebnis dennoch „vereinfachter Prospekt ist zu erstellen“, dann scheiden lit. a bis d aus und die übrigen Tatbestände sind ausdrücklich verneint. -/
+/-- **Keine Pflicht ohne Verneinung:** Ist die Rechtsfrage nicht verneint und lautet das Ergebnis dennoch ‚vereinfachter Prospekt ist zu erstellen‘, dann scheiden lit. a bis d aus und die übrigen Tatbestände sind ausdrücklich verneint. -/
 theorem anlageD_nur_bei_verneinung (a : Angebot) (w x : Grundlagen.Wertung.Wertung) (hw : w ≠ .nein)
     (h : prospektpflichtWertpapierMitVO a w x = .prospektAnlageD) :
     a.nurQualifizierte = false ∧ z5 a = false ∧ z2 a = false ∧ x = .nein := by
