@@ -274,9 +274,23 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean",
         "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
       ],
-      "notiz": "nur Abs 1 (Strafart und Strafsatz richten sich nach den Verwaltungsvorschriften) zitiert"
+      "notiz": "Abs 1 (Strafart und Strafsatz richten sich nach den Verwaltungsvorschriften) und Abs 2 (Rahmen ohne besondere Strafe) zitiert"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40024044",
+      "hash": "sha256:64fddb8f5296565f5cf8c9db9f113c7bbc8078eed58bac22db826217605c8405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ]
     }
   ],
   "judikatur": [

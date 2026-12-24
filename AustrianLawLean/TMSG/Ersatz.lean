@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
-# Tiroler Mindestsicherung: Rückerstattung, Kostenersatz, Verjährung und Hilfe Dritter (§§ 20, 22 bis 26 MSG Tir)
+# Tiroler Mindestsicherung: Rückerstattung, Kostenersatz, Verjährung und Hilfe Dritter (§§ 20, 22, 23, 25, 26 MSG Tir)
 
 Fassung: RIS, Stand 24. Dezember 2026, CC BY 4.0. Mindestsicherungsgesetz, Tiroler (Gesetzesnummer 20000455).
 Dokumentnummern: § 20 `LTI40054554` (seit 1. Juli 2026), § 22 `LTI40030324`, § 23 `LTI40047019` (seit 1. Jänner 2022),
@@ -41,7 +41,7 @@ und beim `Lvwg` (56, 25, 5, 3, 5 Treffer, nicht durchgesehen).
 ## Befunde
 
 * **Die Verjährung nach § 25 Abs 1 beginnt erst mit dem Jahresende (`verjaehrung_grenze`):** Eine Leistung vom 2. Jänner und
-  eine vom 31. Dezember desselben Jahres verjähren am selben Tag.
+  eine vom 31. Dezember desselben Jahres verjähren am selben Tag (ausgewiesen: die Funktion nimmt nur das Jahr der Leistung).
 * **Die Eltern haften nur für Leistungen vor der Volljährigkeit (`eltern_nur_minderjaehrige`), die Kinder, Enkel und Großeltern
   nie (`nachkommen_nie`).**
 
@@ -222,7 +222,7 @@ theorem eltern_nur_minderjaehrige :
     dritteErsatzpflicht ⟨2027, 1, 1⟩ false .sonstige true = some false := by
   decide
 
-/-- § 25 Abs 1: Jeder Tag eines Jahres hat dieselbe Frist. -/
+/-- § 25 Abs 1: Die Frist hängt nur am Kalenderjahr der Leistung (Eingabe) und endet am 31. Dezember des dritten Folgejahres. -/
 theorem verjaehrung_grenze :
     verjaehrt false false 2027 ⟨2030, 12, 31⟩ = some nein ∧
     verjaehrt false false 2027 ⟨2031, 1, 1⟩ = some ja ∧

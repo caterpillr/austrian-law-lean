@@ -98,3 +98,11 @@ Aus dem Prüfblatt, „kein Einfluss“: K-KBBG § 16a und § 51c, TKBG § 18 na
 | 6 | Die Fassung vom 1. Jänner 2023 (LKT40017042) wurde abgefragt: lit j ‚(entfällt)‘, lit i 110 bis 440 Euro. Fundstelle im Kopf ergänzt. |
 | 7, 8 | Lesarten in den Docstrings genannt. |
 | 9 | Beide Antworten beginnen mit Nein. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+* **Klasse 1, von beiden Reviews übersehen:** `strafrahmen` gab für § 57 Abs 1 lit j K-KBBG `none`, der Befund nannte die
+  Übertretung ohne Strafrahmen. § 10 Abs 2 VStG setzt für Übertretungen ohne besondere Strafe Geldstrafe bis zu 218 Euro oder
+  Freiheitsstrafe bis zu zwei Wochen fest (NOR40095487, im RIS gelesen). Modell, Satz, Befund und Webseitentext sind berichtigt.
+* **Klasse 4:** Im Docstring von `TMSG.Kuerzung.erloeschen_grenze` standen die Grenzen um einen Tag verschoben (richtig: 41 nein,
+  42 offen, 43 ja); der Satz selbst war richtig.

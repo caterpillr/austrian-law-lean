@@ -240,7 +240,7 @@ theorem ruhen_grenze :
   decide +kernel
 
 /-- § 19a Abs 4: Mit allen 14 freien Tagen 55 Tage nicht, 56 offen, 57 erloschen; sind die freien Tage schon verbraucht,
-    42 nein, 43 offen (mit dem Tag nach der Rückkehr 43 Ruhenstage) und ab 43 ja. -/
+    41 nein, 42 offen (mit dem Tag nach der Rückkehr 43 Ruhenstage) und ab 43 ja. -/
 theorem erloeschen_grenze :
     erloschen ⟨2027, 1, 1⟩ 55 0 none 0 = some nein ∧ erloschen ⟨2027, 1, 1⟩ 56 0 none 0 = some offen ∧
     erloschen ⟨2027, 1, 1⟩ 57 0 none 0 = some ja ∧ erloschen ⟨2027, 1, 1⟩ 10 0 none 0 = some nein ∧

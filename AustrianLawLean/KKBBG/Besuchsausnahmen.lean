@@ -61,12 +61,18 @@ ein Kindergartenplatz nach § 22 zur Verfügung gestellt wird. j) nicht dafür S
 bis zu 300 Euro und Verwaltungsübertretungen nach Abs. 1 lit. i mit einer Geldstrafe von 110 bis 440 Euro zu bestrafen.
 Ersatzfreiheitsstrafen werden nicht verhängt.“
 
+§ 10 Abs 2 VStG (NOR40095487, Gesetzesnummer 10005770, seit 1. Jänner 2008): „Soweit für Verwaltungsübertretungen, insbesondere auch
+für die Übertretung ortspolizeilicher Vorschriften, keine besondere Strafe festgesetzt ist, werden sie mit Geldstrafe bis zu 218 Euro
+oder mit Freiheitsstrafe bis zu zwei Wochen bestraft.“ § 13 VStG (NOR40024044): „Abgesehen von Organstrafverfügungen ist mindestens
+eine Geldstrafe von 7 Euro zu verhängen.“
+
 ## Befunde
 
-* **Keine Strafhöhe für lit j.** § 57 Abs 1 lit j erklärt das Unterschreiten des Besuchsausmaßes zur Verwaltungsübertretung, Abs 2
+* **Keine eigene Strafhöhe für lit j, daher der allgemeine Rahmen des VStG.** § 57 Abs 1 lit j erklärt das Unterschreiten des Besuchsausmaßes zur Verwaltungsübertretung, Abs 2
   nennt aber nur Strafen für lit a bis i. Lit j lautete bis 31. August 2024 ‚(entfällt)‘ (LKT40017042, Fassung vom 1. Jänner 2023,
   mit demselben Rahmen für lit i; abgefragt am 24. 12. 2026) und kam mit der Fassung LKT40019751
-  dazu, ohne dass Abs 2 ergänzt wurde. Das Modell gibt dafür keinen Rahmen (`strafrahmen` ist `none`).
+  dazu, ohne dass Abs 2 ergänzt wurde. Straflos ist die Übertretung deshalb nicht: § 10 Abs 2 VStG sieht für Übertretungen ohne
+  besondere Strafe Geldstrafe bis zu 218 Euro oder Freiheitsstrafe bis zu zwei Wochen vor (`strafrahmen`, `strafrahmen_faelle`).
 * **Verweis auf den entfallenen § 22.** Lit i setzt voraus, dass ein Kindergartenplatz „nach § 22 zur Verfügung gestellt wird“; § 22 ist
   in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht. Das Modell gibt nur den
   Strafrahmen; ob ein Platz bereitgestellt wurde, prüft es nicht.
@@ -99,11 +105,13 @@ unverändert. § 57 Abs 1 lit j gilt seit 1. September 2024. Die Funktionen mit 
 
 Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH nach der Norm ‚K-KBBG‘ ohne Treffer. Die Suche
 ‚Kindergarten UND Besuchspflicht‘ (LVwG, 20 Treffer) wurde nach Kärntner Entscheidungen zu §§ 3a, 20a bis 24 und 57
-durchsucht. Keine Rechtssätze zu diesen Bestimmungen gefunden.
+durchsucht. Keine Rechtssätze zu diesen Bestimmungen gefunden. `VStG §10 Abs2` beim VwGH: drei
+Rechtssätze (1932, 1958, 1992), keiner zur Frage, wann eine besondere Strafe fehlt.
 
 ## Nicht modelliert
 
 * § 3a Abs 3 bis 5 (Verbleib in der Kindertagesstätte, Aufnahme Schulpflichtiger in den Kindergarten, Mutter-Kind-Pass).
+* § 11 VStG (wann eine Freiheitsstrafe verhängt werden darf) und § 16 VStG (Ersatzfreiheitsstrafe).
 * § 15 Abs 2 (mindestens fünf Wochen Ferien außerhalb der Einrichtung).
 
 * § 14a Abs 3 und 4: befristeter Ausschluss im Pflichtjahr (höchstens im Ausmaß des zulässigen Fernbleibens nach § 23) und das
@@ -354,14 +362,26 @@ inductive Uebertretung where
   | ausmass
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 2: der Strafrahmen in Cent `(Mindeststrafe, Höchststrafe)` für eine Tat am `tattag`; für lit j nennt Abs 2
-keinen, vor dem 1. Jänner 2023 ist der Wortlaut nicht gelesen. -/
-def strafrahmen (tattag : Datum) : Uebertretung → Option (Nat × Nat)
-  | .keinBesuch => if Datum.lt tattag modellBeginn then none else some (11000, 44000)
-  | .ausmass => none
-
 /-- § 57 Abs 1 lit j: Ist das Unterschreiten des Besuchsausmaßes am `tattag` eine Übertretung? Erst seit 1. September 2024. -/
 def ausmassStrafbar (tattag : Datum) : Bool := Datum.le ⟨2024, 9, 1⟩ tattag
+
+/-- Ein Strafrahmen: Geldstrafe in Cent von `mindestens` bis `hoechstens`; `freiheitsstrafeTage` ist die Höchstdauer der wahlweise
+angedrohten Freiheitsstrafe (0: keine angedroht). -/
+structure Strafrahmen where
+  /-- Mindeste Geldstrafe in Cent. -/
+  mindestens : Nat
+  /-- Höchste Geldstrafe in Cent. -/
+  hoechstens : Nat
+  /-- Höchstdauer der Freiheitsstrafe in Tagen. -/
+  freiheitsstrafeTage : Nat
+  deriving DecidableEq, Repr
+
+/-- Der Strafrahmen für eine Tat am `tattag`. Lit i: § 57 Abs 2. Lit j: Abs 2 nennt keine Strafe, daher § 10 Abs 2 VStG mit der
+Untergrenze des § 13 VStG; ob eine Freiheitsstrafe im Einzelfall verhängt werden darf (§ 11 VStG), prüft das Modell nicht. `none`:
+vor dem 1. Jänner 2023 (lit i, Wortlaut nicht gelesen) und vor dem 1. September 2024 (lit j, keine Übertretung). -/
+def strafrahmen (tattag : Datum) : Uebertretung → Option Strafrahmen
+  | .keinBesuch => if Datum.lt tattag modellBeginn then none else some ⟨11000, 44000, 0⟩
+  | .ausmass => if ausmassStrafbar tattag then some ⟨700, 21800, 14⟩ else none
 
 /-! ### Sätze zu §§ 3a, 20a, 24, 57 -/
 
@@ -423,9 +443,11 @@ theorem anzeige24_grenzen :
     anzeige24Rechtzeitig 2027 ⟨2027, 5, 4⟩ = .nein := by
   decide +kernel
 
-/-- § 57 Abs 1 und 2: lit i hat einen Rahmen von 110 bis 440 Euro, lit j keinen und ist erst seit September 2024 Übertretung. -/
+/-- § 57 Abs 1 und 2: lit i hat einen Rahmen von 110 bis 440 Euro; lit j ist erst seit September 2024 Übertretung und hat den
+allgemeinen Rahmen des § 10 Abs 2 VStG (7 bis 218 Euro oder bis zu 14 Tage Freiheitsstrafe). -/
 theorem strafrahmen_faelle :
-    strafrahmen ⟨2026, 12, 24⟩ .keinBesuch = some (11000, 44000) ∧ strafrahmen ⟨2026, 12, 24⟩ .ausmass = none ∧
+    strafrahmen ⟨2026, 12, 24⟩ .keinBesuch = some ⟨11000, 44000, 0⟩ ∧
+    strafrahmen ⟨2024, 9, 1⟩ .ausmass = some ⟨700, 21800, 14⟩ ∧ strafrahmen ⟨2024, 8, 31⟩ .ausmass = none ∧
     strafrahmen ⟨2022, 12, 31⟩ .keinBesuch = none ∧ ausmassStrafbar ⟨2024, 8, 31⟩ = false ∧
     ausmassStrafbar ⟨2024, 9, 1⟩ = true := by
   decide
