@@ -59,3 +59,10 @@ RS0135296 nicht. Abhilfe: je ein Listenpunkt, 1 Ob 55/13i als Anwendung gekennze
 | --- | --- |
 | 1 | Docstring von `WEG/Minderheit.antragsfristEnde`: Ausschussbericht 1050 BlgNR 21. GP (nur in der Wiedergabe in 5 Ob 183/24h gelesen) für § 29 genannt, „nicht belegt“ auf § 30 Abs 2 beschränkt. |
 | 2 | `WEG/Minderheit`, `## Rechtsprechung`: 1 Ob 55/13i (als Anwendung) und 5 Ob 183/24h (RS0135296) als Listenpunkte ergänzt. |
+
+## Nachtrag bei der Schlussprüfung
+
+Klasse 3: `BUAG/Abfertigung.abfertigungVerfallen` sagt nach drei Jahren `ja`, ohne nach einer Klage zu fragen. RS0052529 (OGH 9 ObA 103/94)
+sagt, dass § 13g auf die gerichtliche Geltendmachung abstellt; der Modulkopf zählte den Rechtssatz nur und meldete an anderer Stelle, zu
+§§ 13c und 13g gebe es keine. Die Lücke bestand schon vor dem Beitrag. Erledigt: RS0052529 und RS0106134 stehen im Abschnitt
+`## Rechtsprechung`, die Annahme (keine Klage innerhalb der Frist) steht im Docstring der Funktion und unter `## Nicht modelliert`.

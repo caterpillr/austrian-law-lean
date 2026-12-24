@@ -44,7 +44,10 @@ Abgefragt: `ris.py judikatur "BUAG §13b" --gericht Justiz --text` (sechs Rechts
 * **RS0052540** (OGH 9 ObA 116/90, 23.5.1990, zu § 13b): »Werden aber die Beschäftigungszeiten aus einem den Abfertigungsbestimmungen des BUAG unterliegenden Arbeitsverhältnis bei der Übernahme ins Angestelltenverhältnis als Vordienstzeiten gemäß § 23 Abs 1 AngG angerechnet und in die Berechnung der Angestelltenabfertigung einbezogen,
   so können sie nicht mehr für die Berechnung einer Abfertigung nach dem BUAG herangezogen werden.« (in `zaehltFuerBuag` modelliert)
 * **RS0029058** (OGH 9 ObA 182/94 u. a., zu § 13b): »Die Zeiten der Aussetzung der Arbeitspflicht und Entgeltpflicht während der Winterszeit sind für den Erwerb eines Abfertigungsanspruches nicht anzurechnen« (nicht modelliert: betrifft Zeiten vor dem 1.10.1987, Art V Abs 4).
-Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
+* **RS0052529** (OGH 9 ObA 103/94, 13.7.1994, zu § 13g): »§ 13 g BUAG enthält eine abschließende Regelung über den Verfall und stellt - anders als § 11 Abs 2 BUAG - auf gerichtliche Geltendmachung ab.« Das Modell kennt die Geltendmachung nicht als Eingabe:
+  `abfertigungVerfallen` gilt für einen Anspruch, der nicht vor Ablauf der Frist gerichtlich geltend gemacht wurde (Annahme).
+* **RS0106134** (OGH 8 ObA 2313/96x, 14.11.1996, zu § 13c Abs 7 und 4): betrifft Mitteilungspflichten des Arbeitgebers, keine Frist (nicht modelliert).
+Zu §§ 13a und 13d keine Rechtssätze gefunden; kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
 
 ## Annahmen (Lesart)
 
@@ -78,7 +81,7 @@ Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein
 * § 13b Abs 3 (zeitgerechte Wiederaufnahme: nur als Fallgruppe in `Wiedereinstellung`), Abs 4 (Beschäftigungszeiten bei anderen Arbeitgebern in Unterbrechungen), Abs 5 (Meldung), Abs 6 (Konzern), Abs 7 (Personalbereitstellung, Mischbetriebe), Abs 8 (Refundierung an den Arbeitgeber, Bemessung).
 * § 13c Abs 1 (Anrechnung der nachfolgenden Zeiten, acht Zuschlagszeiträume), Abs 3 (Kalenderwoche als Beschäftigungswoche), Abs 6 Satz 2 bis 4 (nach der Lehrzeit muss die Wartezeit des § 13b erfüllt werden, Vorzeiten beim selben Arbeitgeber, § 13e Abs 2 sinngemäß), Abs 7.
 * § 13d Abs 2 Satz 2 und 3 (überwiegende Einstufung, Lohnerhöhung, vereinbarter Stundenlohn), Abs 3, 3a und 3b (Stundenzahl bei Teilzeit, Teilpension), Abs 4 Satz 2 und 3 (kollektivvertragliche Regelung der Sonderzahlungen).
-* § 13e Abs 3 (Insolvenz des Arbeitgebers), § 13g Satz 2 und 3 (Verlust der Zeiten nach dem Verfall), § 13f (Zahlung), die Verwaltung der Auszahlung durch die Kasse.
+* § 13e Abs 3 (Insolvenz des Arbeitgebers), § 13g Satz 2 und 3 (Verlust der Zeiten nach dem Verfall) und die gerichtliche Geltendmachung innerhalb der Frist (RS0052529), § 13f (Zahlung), die Verwaltung der Auszahlung durch die Kasse.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -481,7 +484,8 @@ def bestreitungRechtzeitig (beendigung : Datum) (gericht : Bool) (tag : Tag) (k 
   (fristEnde k beendigung (if gericht then 4 else 3)).rechtzeitig tag
 
 /-- § 13g: Ist der Abfertigungsanspruch am Tag `heute` verfallen? Ja nach Ablauf von drei Jahren ab der Fälligkeit, außer der Arbeitnehmer hat
-    innerhalb der Frist wieder eine BUAG-Beschäftigung aufgenommen (neueBeschaeftigung: Tag der Aufnahme). -/
+    innerhalb der Frist wieder eine BUAG-Beschäftigung aufgenommen (neueBeschaeftigung: Tag der Aufnahme). **Annahme:** Der Anspruch wurde
+    nicht innerhalb der Frist gerichtlich geltend gemacht; darauf stellt § 13g nach OGH RS0052529 ab, und das Modell fragt nicht danach. -/
 def abfertigungVerfallen (faelligkeit : Datum) (neueBeschaeftigung : Option Tag) (heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
   Wertung.und (Wertung.nicht ((fristEnde k faelligkeit 3).rechtzeitig heute))
     (match neueBeschaeftigung with
@@ -526,7 +530,7 @@ example : abfertigungVerfallen ⟨2024, 3, 14⟩ (some (⟨2027, 3, 1⟩ : Datum
   neue_beschaeftigung_verhindert_verfall _ _ _ _ (by decide +kernel)
 
 /-- Beispiele zum Wochenende: Beendigung und Fälligkeit am 13. März 2024, drei Jahre später ist der 13. März 2027 ein Samstag: Die Frist endet am
-    Montag, 15. März. Am 16. März ist die Bestreitung zu spät und der Anspruch verfallen; eine neue Beschäftigung am 15. März verhindert den
+    Montag, 15. März. Am 16. März ist die Bestreitung zu spät und der (nicht eingeklagte) Anspruch verfallen; eine neue Beschäftigung am 15. März verhindert den
     Verfall, am 16. März nicht. -/
 theorem beispiele_fristen :
     bestreitungRechtzeitig ⟨2024, 3, 13⟩ false (⟨2027, 3, 15⟩ : Datum).toTag = .ja ∧
