@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Mindestabstand
 
 /-!
 # Vorarlberger Bienenzuchtgesetz (VbgBZG): Mindestabstände des Bienenstandes und Wanderbienenstände (§ 2, § 3)
@@ -21,151 +21,173 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 im RIS: ‚Bienenzuchtgesetz‘ und ‚Bienenstand‘ bei Vwgh, Lvwg und Justiz (Rechtssätze und Entscheidungstexte): keine Treffer. Vfgh nicht abgefragt. Das Modell stützt sich auf keine Entscheidung.
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh) und mit der Norm
+‚BienenzuchtG Vlbg 1990 §2‘ (Vwgh). Zu den heutigen Zahlen wurde nichts gefunden. Ergangen ist zur früheren Gliederung:
+
+* VwGH 22. 9. 1992, 92/07/0132 (ECLI:AT:VWGH:1992:1992070132.X01): Aus § 1 Abs 1 kann »nicht … ein Anspruch auf größere als die im Gesetz vorgesehenen Abstände abgeleitet werden«. Der Rechtssatz kennt in § 2 Abs 3 eine Ausnahmebewilligung; die heutige Fassung hat dort die 7 m für sensible Nachbarn.
+* VwGH 9. 7. 1992, 92/06/0062 (ECLI:AT:VWGH:1992:1992060062.X05): Neben dem Bienenzuchtgesetz sind die baurechtlichen Abstände einzuhalten.
+* VfGH 25. 11. 1991, G205/91 (ECLI:AT:VFGH:1991:G205.1991): Individualantrag eines Nachbarn gegen §§ 2 und 8 zurückgewiesen; keine Aussage zu den Abständen.
 
 ## Befunde
 
-* **Auf der Flugseite zählen 7 m, nicht 2 m (`vbg_flugseite_sieben`):** Ein Stand 6 m vor der Grenze mit der Flugöffnung zum Nachbarn ist zu nah, 7 m genügt. Auf den übrigen Seiten reichen 2 m.
-* **Ein Flughindernis senkt nur die Flugseite auf 5 m (`vbg_hindernis_fuenf`):** Die Reduktion gilt nach dem Wortlaut nur für den gegenüberliegenden Nachbarn der Flugseite, nicht für die übrigen Seiten.
-* **Sensible Nachbarn bleiben bei 7 m (`vbg_sensibel_sieben`):** Auf jeder Seite, auch mit Hindernis und mit Zustimmung nach Abs 4, weil Abs 4 nur die Abstände aus Abs 1 und 2 nennt.
-* **Wanderbienenstände: 400 m zum Heimbienenstand, 100 m zum nächsten Wanderbienenstand (`vbg_wander_heim_400`, `vbg_wander_100_200`):** Hat der Wanderplatz schon vor dem Heimbienenstand gedient (Eingabe `altplatz`, § 3 Abs 2), gilt die 400-m-Regel nicht; das Modell sagt dafür `0` (`vbg_altplatz_ohne_regel`), was „keine Mindestentfernung“ heißt.
-* **Mit mehr als 30 Bienenstöcken auf einem Wanderbienenstand gilt 200 m statt 100 m zu den betroffenen Wanderständen (`vbg_wander_100_200`).** Gemeint ist die Anzahl der Bienenstöcke des besetzten Standes.
+* **Ein Abstand nach diesem Gesetz macht einen Stand nicht schon zulässig:** Nach VwGH 92/06/0062 bleiben die baurechtlichen Abstände daneben. Die Funktionen sagen nur, ob diese Vorschrift entgegensteht.
+* **Auf der Flugseite zählen 7 m, mit Flughindernis 5 m, sonst 2 m (`vbg_heim_hoechstens_sieben`):** Mehr als 7 m verlangt § 2 in keinem Fall.
+* **Sensible Nachbarn bleiben bei 7 m (`vbg_sensibel_sieben`):** Auch mit Flughindernis und mit Zustimmung nach Abs 4, weil Abs 4 nur die Abstände aus Abs 1 und 2 nennt.
+* **Der Bestandsschutz des § 10 Abs 2 gilt nur Heimbienenständen (`vbg_bestand_nur_heim`):** Ein Wanderbienenstand fällt unter § 2, auch wenn er schon stand.
+* **400 m zum Heimbienenstand sind nur die Untergrenze (`vbg_wander_vierhundert_genuegt_nicht`):** Wer 400 m hält, aber die Bienenhaltung im Heimbienenstand beeinträchtigt, verfehlt § 3 Abs 1 Satz 1.
 
-**Annahmen (Lesarten):** (1) Die Abstände werden in ganzen Metern gerechnet; die Grenze gilt inklusive (‚mindestens‘). (2) ‚Zustimmung‘ nach Abs 4 setzt keine feste Zahl; das Modell gibt dann `none` aus (‚nicht festgelegt‘), nie 0. (3) Die Eingaben (Flugseite, Hindernis, sensibler Nachbar, Zustimmung, Altplatz, Stockzahl) werden vom Aufrufer festgestellt; das Modell prüft sie nicht. (4) Ob ein Nachbargrundstück ‚sensibel‘ im Sinn von Abs 3 ist, ist eine Tatsachenfrage des Aufrufers.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Die Zustimmung nach § 2 Abs 4 setzt keine Zahl. (3) Flugseite, Flughindernis, sensibler Nachbar, Zustimmung und Bestand sind festgestellte Tatsachen. (4) Ob die Haltung im Heimbienenstand beeinträchtigt wird, ist eine Wertung.
 
 ## Geltungsbeginn
 
-Die Abstände gelten in der Fassung vom 24. Dezember 2026. Für Heimbienenstände, die bei Inkrafttreten des Gesetzes bereits bestanden, gilt § 2 nach § 10 Abs 2 nicht (Eingabe `bestandsschutz`); das Modell gibt dafür `none` aus, nicht ‚zulässig‘. Für ältere Fassungen wird nichts gerechnet.
+§ 2 rechnet seit 1. Jänner 2023 (`LVB40042999`), § 3 seit 15. Juni 2018 (`LVB40035283`). Die Vorfassung von § 2 (`LVB40035282`, gelesen zum Stichtag 1. Jänner 2020) nennt in Abs 3 ‚Kindergärten‘ statt ‚Kinderbildungs- und -betreuungseinrichtungen‘; sie ist nicht modelliert. Vor diesen Tagen ist das Ergebnis `nichtModelliert`. § 10 Abs 2 nimmt Heimbienenstände aus, die beim Inkrafttreten des Gesetzes (1990) bestanden.
 
 ## Nicht modelliert
 
-§ 1 (Begriffe Heim- und Wanderbienenstand), § 4 (Beförderung), § 5 (Raubbienen), § 6 (Reinzuchtbelegstellen und Schutzgebiet von 4 km, Zustimmung der Landwirtschaftskammer), § 7 (Überwachung), § 8 (Strafen bis 2.000 Euro, nur als Hinweis), § 9 (Herstellung des rechtmäßigen Zustandes). Die Strafen und die Anordnungen sind nicht gerechnet.
+§ 1 (Allgemeines, Begriffe; das Verbot unzumutbarer Belästigungen in Abs 1), § 2 Abs 5 bis 7 (Anspruch des Nachbarn, Kennzeichnung, Aufsicht), § 3 Abs 4 (Anspruch auf Herstellung), § 4 (Beförderung), § 5 (Raubbienen), § 6 (Reinzuchtbelegstellen), § 7 (Überwachung), § 8 (Strafen), § 9 (Herstellung des rechtmäßigen Zustandes), Widerruf der Zustimmung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.VbgBZG.Bienenstand
 
-/-! ## Mindestabstand des Heimbienenstandes zum Nachbargrundstück (§ 2 Abs 1 bis 4) -/
+open AustrianLawLean.Grundlagen.Mindestabstand
+open AustrianLawLean.Grundlagen.Wertung
 
-/-- § 2 Abs 1 bis 4: der Mindestabstand des Bienenstandes zur gegenüberliegenden Grenze des Nachbargrundstücks in Metern,
-`none`, wo das Gesetz keine feste Zahl nennt.
-`flugseite`: die Flugöffnung zeigt zum Nachbarn. `sensibel`: Schule, Krankenanstalt, Sportfläche, Campingplatz oder öffentliche
-Verkehrsfläche (Abs 3); dann gilt 7 m an jeder Stelle, auch mit Hindernis und Zustimmung. `hindernis`: ein Flughindernis nach
-Abs 2 (senkt die Flugseite auf 5 m). `zustimmung`: schriftliche Zustimmung nach Abs 4, dann keine feste Zahl (`none`).
-`bestandsschutz`: Heimbienenstand, der vor Inkrafttreten bestand (§ 10 Abs 2); dann gilt § 2 nicht (`none`). -/
-def heimMindestabstand (flugseite sensibel hindernis zustimmung bestandsschutz : Bool) : Option Nat :=
-  if bestandsschutz then none
-  else if sensibel then some 7
-  else if zustimmung then none
-  else if flugseite then (if hindernis then some 5 else some 7)
-  else some 2
+/-! ## Bienenstand zum Nachbargrundstück (§ 2 Abs 1 bis 4, § 10 Abs 2) -/
 
-/-- § 2 Abs 1 bis 4: Ob ein Stand mit gemessenem `abstand` (Meter) passt. `none`, wo keine feste Zahl gilt (offen).
-Die Grenze gilt inklusive: 7 m genügen auf der Flugseite, 6 m nicht. -/
-def heimEingehalten (abstand : Nat) (flugseite sensibel hindernis zustimmung bestandsschutz : Bool) : Option Bool :=
-  (heimMindestabstand flugseite sensibel hindernis zustimmung bestandsschutz).map (fun m => decide (m ≤ abstand))
+/-- Festgestellte Tatsachen zu § 2. `flugseite`: die Seite mit der Flugöffnung; `sensibel`: öffentliche Verkehrsfläche oder
+Grundstück nach Abs 3; `hindernis`: Flughindernis nach Abs 2; `zustimmung`: schriftliche Zustimmung nach Abs 4; `heimbienenstand`
+und `bestandVorInkrafttreten`: die beiden Merkmale des § 10 Abs 2. -/
+structure Lage where
+  flugseite : Bool
+  sensibel : Bool
+  hindernis : Bool
+  zustimmung : Bool
+  heimbienenstand : Bool
+  bestandVorInkrafttreten : Bool
 
-/-- § 2 Abs 1 Satz 2: Auf der Flugseite sind 6 m zu wenig und 7 m genug. -/
+/-- § 2 Abs 1 bis 4 mit § 10 Abs 2. -/
+def heimRegel (l : Lage) : Abstandsregel :=
+  if l.heimbienenstand && l.bestandVorInkrafttreten then .giltNicht
+  else if l.sensibel then .mindestens 7
+  else if l.zustimmung then .ohneMindestzahl
+  else if l.flugseite then .mindestens (if l.hindernis then 5 else 7)
+  else .mindestens 2
+
+/-- Musterfall: neuer Heimbienenstand, Flugseite, gewöhnlicher Nachbar. -/
+def musterLage : Lage := ⟨true, false, false, false, true, false⟩
+
+/-- § 2 Abs 1 Satz 2: Auf der Flugseite sind 6 m zu wenig und 7 m genug; auf den übrigen Seiten (Satz 1) genügen 2 m. -/
 theorem vbg_flugseite_sieben :
-    heimEingehalten 6 true false false false false = some false ∧
-    heimEingehalten 7 true false false false false = some true := by
+    genuegt (heimRegel musterLage) 6 = some false ∧ genuegt (heimRegel musterLage) 7 = some true ∧
+    genuegt (heimRegel { musterLage with flugseite := false }) 1 = some false ∧
+    genuegt (heimRegel { musterLage with flugseite := false }) 2 = some true := by
   decide
 
-/-- § 2 Abs 1 Satz 1: Auf den übrigen Seiten genügen 2 m; 1 m ist zu wenig. -/
-theorem vbg_uebrige_seiten_zwei :
-    heimEingehalten 1 false false false false false = some false ∧
-    heimEingehalten 2 false false false false false = some true := by
-  decide
-
-/-- § 2 Abs 2: Ein Flughindernis senkt nur die Flugseite auf 5 m; die übrigen Seiten bleiben bei 2 m. -/
+/-- § 2 Abs 2: Das Flughindernis senkt nur die Flugseite auf 5 m; die übrigen Seiten bleiben bei 2 m. -/
 theorem vbg_hindernis_fuenf :
-    heimMindestabstand true false true false false = some 5 ∧
-    heimMindestabstand false false true false false = some 2 := by
+    heimRegel { musterLage with hindernis := true } = .mindestens 5 ∧
+    heimRegel { musterLage with flugseite := false, hindernis := true } = .mindestens 2 := by
   decide
 
-/-- § 2 Abs 3: Sensibler Nachbar verlangt 7 m an jeder Seite, auch mit Hindernis (Abs 2) und Zustimmung (Abs 4). -/
-theorem vbg_sensibel_sieben (flugseite hindernis zustimmung : Bool) :
-    heimMindestabstand flugseite true hindernis zustimmung false = some 7 := by
-  cases flugseite <;> cases hindernis <;> cases zustimmung <;> decide
+/-- § 2 Abs 3 und 4: Ein sensibler Nachbar verlangt 7 m, was immer Hindernis und Zustimmung sagen. -/
+theorem vbg_sensibel_sieben (l : Lage) (hs : l.sensibel = true) (hb : l.bestandVorInkrafttreten = false) :
+    heimRegel l = .mindestens 7 := by
+  simp [heimRegel, hs, hb]
 
-/-- § 2 Abs 4: Mit Zustimmung gibt es keine feste Zahl; das Modell sagt `none` (offen), nicht 0 und nicht ‚zulässig‘. -/
-theorem vbg_zustimmung_offen :
-    heimEingehalten 0 true false false true false = none ∧
-    heimEingehalten 0 false false false true false = none := by
+/-- Anwendung: Hindernis und Zustimmung helfen gegenüber einer Schule nicht. -/
+example : heimRegel ⟨false, true, true, true, true, false⟩ = .mindestens 7 :=
+  vbg_sensibel_sieben _ rfl rfl
+
+/-- § 2: Mehr als 7 m verlangt die Vorschrift in keinem Fall. -/
+theorem vbg_heim_hoechstens_sieben (l : Lage) (m : Nat) (h : heimRegel l = .mindestens m) : m ≤ 7 := by
+  unfold heimRegel at h
+  repeat' split at h
+  all_goals first
+    | (injection h with h; subst h; decide)
+    | cases h
+
+/-- Anwendung: Die 5 m mit Hindernis liegen unter der Obergrenze. -/
+example : (5 : Nat) ≤ 7 :=
+  vbg_heim_hoechstens_sieben { musterLage with hindernis := true } 5 (by decide)
+
+/-- § 10 Abs 2: Nur ein bestehender Heimbienenstand ist von § 2 ausgenommen, ein Wanderbienenstand nicht. -/
+theorem vbg_bestand_nur_heim :
+    heimRegel { musterLage with bestandVorInkrafttreten := true } = .giltNicht ∧
+    heimRegel { musterLage with heimbienenstand := false, bestandVorInkrafttreten := true } = .mindestens 7 := by
   decide
 
-/-- § 10 Abs 2: Heimbienenstände aus der Zeit vor Inkrafttreten: § 2 gilt nicht, das Modell sagt `none`. -/
-theorem vbg_bestandsschutz_offen :
-    heimEingehalten 0 true true true true true = none := by
-  decide
-
-/-- Nicht-Leerheit: je ein Beispiel für 7, 5, 2 und `none`. -/
-example : heimMindestabstand true false false false false = some 7 ∧
-    heimMindestabstand true false true false false = some 5 ∧
-    heimMindestabstand false false false false false = some 2 ∧
-    heimMindestabstand false false false true false = none := by
+/-- § 2 Abs 4: Mit schriftlicher Zustimmung nennt das Gesetz keine Zahl. -/
+theorem vbg_zustimmung_ohne_zahl : heimRegel { musterLage with zustimmung := true } = .ohneMindestzahl := by
   decide
 
 /-! ## Wanderbienenstände (§ 3) -/
 
-/-- § 3 Abs 1 und 2: Mindestabstand des Wanderbienenstandes zum Heimbienenstand in Metern. Gilt er nicht, wenn der Wanderplatz in
-den letzten fünf Jahren vor der Errichtung des Heimbienenstandes benützt worden ist (`altplatz`), gibt es nach Abs 1 keine
-Mindestentfernung; das Modell sagt dafür `0` und nennt das im Namen des Satzes (`vbg_altplatz_ohne_regel`). -/
-def wanderAbstandHeim (altplatz : Bool) : Nat :=
-  if altplatz then 0 else 400
+/-- § 3 Abs 1 Satz 2 und Abs 2: Zahlenabstand zum Heimbienenstand. `altplatz`: Der Wanderbienenstand wurde innerhalb der letzten
+fünf Jahre vor der Errichtung des Heimbienenstandes benützt; dann ‚gilt‘ Abs 1 nicht. -/
+def wanderHeimRegel (altplatz : Bool) : Abstandsregel :=
+  if altplatz then .giltNicht else .mindestens 400
 
-/-- § 3 Abs 3: Mindestabstand zwischen zwei Wanderbienenständen: 100 m, ist einer von beiden mit mehr als 30 Bienenstöcken
-besetzt, 200 m. -/
-def wanderAbstandWander (stoeckeEins stoeckeZwei : Nat) : Nat :=
-  if 30 < stoeckeEins ∨ 30 < stoeckeZwei then 200 else 100
+/-- § 3 Abs 1 beide Sätze: 400 m und keine Beeinträchtigung des Heimbienenstandes. `none` beim Altplatz (Abs 2). -/
+def wanderHeimZulaessig (altplatz : Bool) (abstand : Nat) (beeintraechtigt : Grundlagen.Wertung.Wertung) : Option Grundlagen.Wertung.Wertung :=
+  mitBeeintraechtigung (wanderHeimRegel altplatz) abstand beeintraechtigt
 
-/-- § 3 Abs 1: 399 m zum Heimbienenstand sind zu wenig, 400 m genügen. -/
+/-- § 3 Abs 3: Abstand zwischen zwei Wanderbienenständen: 200 m, wenn einer der betroffenen mit mehr als 30 Bienenstöcken
+besetzt ist, sonst 100 m. -/
+def wanderWanderRegel (stoeckeEins stoeckeZwei : Nat) : Abstandsregel :=
+  .mindestens (if 30 < stoeckeEins ∨ 30 < stoeckeZwei then 200 else 100)
+
+/-- § 3 Abs 1: 399 m sind zu wenig; 400 m genügen der Zahl. -/
 theorem vbg_wander_heim_400 :
-    (decide (wanderAbstandHeim false ≤ 399)) = false ∧ (decide (wanderAbstandHeim false ≤ 400)) = true := by
+    genuegt (wanderHeimRegel false) 399 = some false ∧ genuegt (wanderHeimRegel false) 400 = some true := by
   decide
 
-/-- § 3 Abs 2: Hat der Wanderplatz in den letzten fünf Jahren bestanden, verlangt Abs 1 keine Mindestentfernung. -/
-theorem vbg_altplatz_ohne_regel : wanderAbstandHeim true = 0 := by
+/-- § 3 Abs 1 Satz 1: 400 m genügen nicht, wenn die Haltung im Heimbienenstand beeinträchtigt wird; bei offener Wertung bleibt das
+Ergebnis offen. -/
+theorem vbg_wander_vierhundert_genuegt_nicht :
+    wanderHeimZulaessig false 400 .ja = some .nein ∧ wanderHeimZulaessig false 400 .nein = some .ja ∧
+    wanderHeimZulaessig false 400 .offen = some .offen ∧ wanderHeimZulaessig false 399 .offen = some .nein := by
   decide
 
-/-- § 3 Abs 3: Ohne Stand über 30 Stöcke genügen 100 m; 30 Stöcke zählen noch nicht, 31 schon. -/
+/-- § 3 Abs 2: Beim Altplatz beantwortet Abs 1 den Fall nicht. -/
+theorem vbg_altplatz (abstand : Nat) (w : Grundlagen.Wertung.Wertung) : wanderHeimZulaessig true abstand w = none := rfl
+
+/-- § 3 Abs 3: 30 Stöcke zählen noch nicht, 31 schon, auf jeder der beiden Seiten. -/
 theorem vbg_wander_100_200 :
-    wanderAbstandWander 30 30 = 100 ∧ wanderAbstandWander 31 30 = 200 ∧ wanderAbstandWander 30 31 = 200 := by
+    wanderWanderRegel 30 30 = .mindestens 100 ∧ wanderWanderRegel 31 30 = .mindestens 200 ∧
+    wanderWanderRegel 30 31 = .mindestens 200 := by
   decide
 
-/-- Nicht-Leerheit: Ein Wanderstand mit 40 Stöcken neben einem mit 10 verlangt 200 m. -/
-example : wanderAbstandWander 40 10 = 200 := by decide
+/-! ## Stichtag -/
 
-/-! ## Stichtag: Fassung nach Datum (§ 2 seit 1. Jänner 2023, § 3 seit 15. Juni 2018) -/
-
-/-- Beginn der Fassung von § 2 (`LVB40042999`, RIS: ab 2023-01-01). -/
+/-- Beginn der gelesenen Fassung von § 2 (`LVB40042999`). -/
 def fassungSection2 : Grundlagen.Datum := ⟨2023, 1, 1⟩
 
-/-- Beginn der Fassung von § 3 (`LVB40035283`, RIS: ab 2018-06-15). -/
+/-- Beginn der gelesenen Fassung von § 3 (`LVB40035283`). -/
 def fassungSection3 : Grundlagen.Datum := ⟨2018, 6, 15⟩
 
-/-- § 2 am Stichtag: Vor dem 1. Jänner 2023 gilt die jetzige Fassung nicht; das Modell sagt `none`. -/
-def heimMindestabstandAm (stichtag : Grundlagen.Datum) (flugseite sensibel hindernis zustimmung bestandsschutz : Bool) :
-    Option Nat :=
-  if Grundlagen.Datum.lt stichtag fassungSection2 then none
-  else heimMindestabstand flugseite sensibel hindernis zustimmung bestandsschutz
+/-- § 2 am Stichtag. -/
+def heimRegelAm (stichtag : Grundlagen.Datum) (l : Lage) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungSection2 then .nichtModelliert else heimRegel l
 
-/-- § 3 am Stichtag: Vor dem 15. Juni 2018 gilt die jetzige Fassung nicht; das Modell sagt `none`, nicht 400. -/
-def wanderAbstandHeimAm (stichtag : Grundlagen.Datum) (altplatz : Bool) : Option Nat :=
-  if Grundlagen.Datum.lt stichtag fassungSection3 then none
-  else some (wanderAbstandHeim altplatz)
+/-- § 3 Abs 1 und 2 am Stichtag. -/
+def wanderHeimRegelAm (stichtag : Grundlagen.Datum) (altplatz : Bool) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungSection3 then .nichtModelliert else wanderHeimRegel altplatz
 
-/-- Grenztage: Am 31. Dezember 2022 sagt das Modell `none`, am 1. Jänner 2023 gilt § 2 in der jetzigen Fassung (7 m). -/
+/-- § 3 Abs 3 am Stichtag. -/
+def wanderWanderRegelAm (stichtag : Grundlagen.Datum) (stoeckeEins stoeckeZwei : Nat) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungSection3 then .nichtModelliert else wanderWanderRegel stoeckeEins stoeckeZwei
+
+/-- Grenztage von § 2. -/
 theorem vbg_stichtag_section2 :
-    heimMindestabstandAm ⟨2022, 12, 31⟩ true false false false false = none ∧
-    heimMindestabstandAm ⟨2023, 1, 1⟩ true false false false false = some 7 := by
+    heimRegelAm ⟨2022, 12, 31⟩ musterLage = .nichtModelliert ∧ heimRegelAm ⟨2023, 1, 1⟩ musterLage = .mindestens 7 := by
   decide
 
-/-- Grenztage: Am 14. Juni 2018 gilt § 3 noch nicht in dieser Fassung, am 15. Juni 2018 schon. -/
+/-- Grenztage von § 3. -/
 theorem vbg_stichtag_section3 :
-    wanderAbstandHeimAm ⟨2018, 6, 14⟩ false = none ∧
-    wanderAbstandHeimAm ⟨2018, 6, 15⟩ false = some 400 := by
+    wanderHeimRegelAm ⟨2018, 6, 14⟩ false = .nichtModelliert ∧ wanderHeimRegelAm ⟨2018, 6, 15⟩ false = .mindestens 400 ∧
+    wanderWanderRegelAm ⟨2018, 6, 14⟩ 31 1 = .nichtModelliert ∧ wanderWanderRegelAm ⟨2018, 6, 15⟩ 31 1 = .mindestens 200 := by
   decide
 
 end AustrianLawLean.VbgBZG.Bienenstand

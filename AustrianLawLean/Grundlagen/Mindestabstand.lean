@@ -1,0 +1,70 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Mindestabstand als Rechtsfolge
+
+Ergebnistyp für Vorschriften, die einen Mindestabstand in Metern anordnen und Ausnahmen davon kennen. Er hält auseinander, was
+`Option Nat` in einem Wert mischt: eine feste Zahl, eine Abweichung ohne Zahl, eine nicht anwendbare Regel, eine offene Frage und
+eine nicht gelesene frühere Fassung. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Grundlagen.Mindestabstand
+
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- Was eine Abstandsvorschrift für einen Fall anordnet. -/
+inductive Abstandsregel where
+  /-- Mindestens so viele Meter. -/
+  | mindestens (meter : Nat)
+  /-- Die Vorschrift nennt für diesen Fall keine Mindestzahl (etwa ‚ein geringerer Abstand ist zulässig, wenn …‘). -/
+  | ohneMindestzahl
+  /-- Diese Vorschrift gilt für den Fall nicht; ob anderes verbietet oder erlaubt, sagt sie nicht. -/
+  | giltNicht
+  /-- Das Ergebnis hängt an einer offenen Wertung, einem Bescheid oder einer offenen Lesart. -/
+  | offen
+  /-- Stichtag vor der gelesenen Fassung. -/
+  | nichtModelliert
+  deriving DecidableEq
+
+/-- Genügt ein Abstand von `abstand` Metern dieser Vorschrift? Die Grenze zählt mit (‚mindestens‘). `none`: die Vorschrift
+beantwortet das nicht (gilt nicht, offen, nicht gelesen). `some true` heißt nur, dass diese Vorschrift nicht entgegensteht. -/
+def genuegt : Abstandsregel → Nat → Option Bool
+  | .mindestens m, abstand => some (decide (m ≤ abstand))
+  | .ohneMindestzahl, _ => some true
+  | _, _ => none
+
+/-- Was bei einem Abstand genügt, genügt auch bei jedem größeren. -/
+theorem genuegt_mono (r : Abstandsregel) (a b : Nat) (h : genuegt r a = some true) (hab : a ≤ b) :
+    genuegt r b = some true := by
+  cases r with
+  | mindestens m =>
+    simp [genuegt] at h ⊢
+    omega
+  | ohneMindestzahl => rfl
+  | giltNicht => simp [genuegt] at h
+  | offen => simp [genuegt] at h
+  | nichtModelliert => simp [genuegt] at h
+
+/-- Anwendung von `genuegt_mono`: Genügen 10 m, so genügen 12 m. -/
+example : genuegt (.mindestens 10) 12 = some true :=
+  genuegt_mono _ 10 12 (by decide) (by decide)
+
+/-- Zahlenabstand und Verbot der Beeinträchtigung zusammen (Wanderbienenstände in Vorarlberg und Oberösterreich): Zulässig nach
+beiden ist nur, wer die Zahl einhält und nicht beeinträchtigt. Fehlt die Zahl, steht ‚nein‘ fest, auch bei offener Wertung.
+`none` wie bei `genuegt`: Die Zahlenvorschrift beantwortet den Fall nicht. -/
+def mitBeeintraechtigung (r : Abstandsregel) (abstand : Nat) (beeintraechtigt : Wertung.Wertung) : Option Wertung.Wertung :=
+  (genuegt r abstand).map fun zahl =>
+    Wertung.und (if zahl then .ja else .nein) (Wertung.nicht beeintraechtigt)
+
+/-- Wird die Zahl unterschritten, ist das Ergebnis ‚nein‘, was immer die Wertung sagt. -/
+theorem mitBeeintraechtigung_zu_nah (m abstand : Nat) (w : Wertung.Wertung) (h : abstand < m) :
+    mitBeeintraechtigung (.mindestens m) abstand w = some .nein := by
+  have : ¬ m ≤ abstand := by omega
+  cases w <;> simp [mitBeeintraechtigung, genuegt, this, Wertung.und]
+
+/-- Anwendung: 399 m bei 400 m Mindestabstand. -/
+example : mitBeeintraechtigung (.mindestens 400) 399 .offen = some .nein :=
+  mitBeeintraechtigung_zu_nah 400 399 .offen (by decide)
+
+end AustrianLawLean.Grundlagen.Mindestabstand
