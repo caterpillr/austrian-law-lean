@@ -775,6 +775,35 @@ theorem anerkenntnis_rechtzeitig (v : Sachverhalt) (a : Datum)
   simp only [verschoben] at this
   simp [verschoben, ende, endeRechnerisch, endeNachAnerkenntnisMit, hw, this]
 
+example :
+    ende { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines,
+           anerkenntnisse := [⟨2026, 12, 8⟩] }
+    = ende { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines } :=
+  anerkenntnis_nach_ablauf_wirkungslos
+    { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines }
+    ⟨2026, 12, 8⟩ rfl rfl (by decide)
+
+example :
+    ende { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines,
+           anerkenntnisse := [⟨2026, 12, 5⟩] } = some (endeNach 3 ⟨2026, 12, 5⟩) :=
+  anerkenntnis_rechtzeitig
+    { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines }
+    ⟨2026, 12, 5⟩ rfl (by decide)
+
+example :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines,
+                             klageGehoerigFortgesetzt := .ja, klage := some (tagNr 2026 12 7) }
+    ∃ k, v.klage = some k ∧
+      match letzterTag v with
+      | some e => k ≤ e.frueh
+      | none => k ≤ grundEnde v :=
+  klage_wirkt_nur_rechtzeitig _ (by decide)
+
+example :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines }
+    klageWirkt v = .nein ∧ ∃ e, letzterTag v = some e ∧ e.frueh < tagNr 2026 12 8 ∧ e.spaet < tagNr 2026 12 8 :=
+  verjaehrt_nur_ohne_klage _ _ (by decide)
+
 /-! ## Ende an einem freien Tag -/
 
 /-- Befund (§ 903 Satz 3, Art 5): Das frühe Ende von `letzterTag` liegt nie vor dem rechnerischen. -/
