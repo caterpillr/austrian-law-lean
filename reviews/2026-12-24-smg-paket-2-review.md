@@ -205,3 +205,7 @@ gültigen Mutanten; `smg48UrteilVorInkrafttreten` legt beide Seiten des Stichtag
 Offen: Antrag am Tag der Übernahme; SMG-Tat, die zugleich Beschaffungstat ist; Weitergabe von Suchtmittelregister-Daten an
 eine andere Gesundheitsbehörde. Kein Gate und kein Vollbau.
 
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `bd2ac83a5`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
