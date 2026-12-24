@@ -1791,6 +1791,7 @@ import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
 import AustrianLawLean.Fragen.PflegekarenzVersicherung
 import AustrianLawLean.Fragen.Pflichten
+import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
@@ -2624,6 +2625,9 @@ import AustrianLawLean.MaklerG.Uebergang
 import AustrianLawLean.MaklerG.Versicherungsmakler
 import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Verletzung
+import AustrianLawLean.MedienG.Bibliotheksstuecke
+import AustrianLawLean.MedienG.BibliotheksstueckeOnline
+import AustrianLawLean.MedienG.DiagrammPflichtexemplare
 import AustrianLawLean.MedienG.Entschaedigung
 import AustrianLawLean.MedienG.Gegendarstellung
 import AustrianLawLean.MedienG.Impressum
@@ -2687,8 +2691,10 @@ import AustrianLawLean.NISG.Einstufung
 import AustrianLawLean.NISG.Meldung
 import AustrianLawLean.NISG.Registrierung
 import AustrianLawLean.NISG.Strafen
+import AustrianLawLean.NO.Aktenverwahrung
 import AustrianLawLean.NO.Amtsantritt
 import AustrianLawLean.NO.AmtsendeUndAbwesenheit
+import AustrianLawLean.NO.Ausfertigung
 import AustrianLawLean.NO.Befangenheit
 import AustrianLawLean.NO.Beglaubigungen
 import AustrianLawLean.NO.Bekanntmachung
@@ -2699,7 +2705,9 @@ import AustrianLawLean.NO.Einfuehrung1871
 import AustrianLawLean.NO.Ernennung
 import AustrianLawLean.NO.FreiwilligeFeilbietung
 import AustrianLawLean.NO.GeldwaescheSorgfalt
+import AustrianLawLean.NO.Geschaeftsregister
 import AustrianLawLean.NO.Haftpflicht
+import AustrianLawLean.NO.Herausgabe
 import AustrianLawLean.NO.Kanzlei
 import AustrianLawLean.NO.NotariatsaktAufnahme
 import AustrianLawLean.NO.NotariatsaktMaengel
@@ -2707,13 +2715,18 @@ import AustrianLawLean.NO.NotariatsaktOnline
 import AustrianLawLean.NO.NotariatsaktSprache
 import AustrianLawLean.NO.NotariatsaktVollmacht
 import AustrianLawLean.NO.NotariatsaktZeugen
+import AustrianLawLean.NO.Notariatskandidaten
 import AustrianLawLean.NO.NotariatsurkundeForm
 import AustrianLawLean.NO.NotariellesTestament
 import AustrianLawLean.NO.NotarPartnerschaft
+import AustrianLawLean.NO.NotarTreuhand
 import AustrianLawLean.NO.PartnerschaftErfordernisse
 import AustrianLawLean.NO.PolitischExponiert
+import AustrianLawLean.NO.RegisterBestaetigung
 import AustrianLawLean.NO.SiegelUndSignatur
 import AustrianLawLean.NO.Studium
+import AustrianLawLean.NO.TatsaechlicheVorgaenge
+import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll
 import AustrianLawLean.NO.VerwahrungUndPflichten
