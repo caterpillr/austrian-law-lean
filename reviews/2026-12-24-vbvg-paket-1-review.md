@@ -189,3 +189,7 @@ Umgestellt: `aufwandUnverhaeltnis`, der Verdacht in `vbvgAmtsverteidiger`. Als E
 ### Mutation
 
 `tools/mutiere.py -j 1` über die zehn Module des Pakets. Ein Überlebender in `vbvgEinbringung` (Tag des Aufschubendes) und zwei in `vbvgZustaendigkeitGemeinsam` wurden durch Beispiele geschlossen und die zwei Funktionen neu geprüft (keine Überlebenden). Es bleiben elf gleichwertige Mutanten: vertauschte Argumente von `Wertung.und`/`Wertung.oder` bzw. einer Summe (`vbvgTrifftNachfolger`, `vbvgVerfolgungspflicht`, `vbvgBekanntgabeAnNachfolger`, `vbvgAlsBeschuldigter`, `vbvgVerzichtbar`, `vbvgGeboten`, `vbvgAbsehenZulaessig`, `vbvgBeschlagnahme`, `vbvgZahlungsfristEnde`, `vbvgAufschub`) und in `vbvgZustaendigkeit` der Platzhalter für den Sitz der Staatsanwaltschaft, der nie im Ergebnis steht. Für `vbvgVollstreckbarBis` und `vbvgVerbandsAnknuepfung` gibt es keinen gültigen Mutanten.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `e8fd1a275`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
