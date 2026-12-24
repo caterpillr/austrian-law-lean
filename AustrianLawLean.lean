@@ -1924,6 +1924,7 @@ import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zeugengebuehr
+import AustrianLawLean.Fragen.Zivildienst
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
@@ -4180,9 +4181,13 @@ import AustrianLawLean.WWFSG.Beguenstigte
 import AustrianLawLean.WWFSG.Eigenmittelersatz
 import AustrianLawLean.WWFSG.Finanzierungsbeitrag
 import AustrianLawLean.ZaDiG.NichtAutorisiert
+import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Freiwilligendienst
+import AustrianLawLean.ZDG.Strafen
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZDG.Zuweisung
 import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
