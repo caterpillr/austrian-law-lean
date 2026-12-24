@@ -271,14 +271,13 @@ hält RS0134454 später für unschädlich. 10 ObS 88/26b (Zurückweisung der Rev
 Rechtsprechung, dass eine Wiederaufnahme, die erst mehr als ein Jahr später erfolgt, nicht schadet. Ob die
 Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
 
-**Modell:** folgt der Rechtsprechung: Der Anschluss ändert nichts (`anschluss_unerheblich`,
+**Modell:** folgt der Rechtsprechung für die abgebildeten Verläufe: Dort ändert der Anschluss nichts (`anschluss_unerheblich`,
 `spaetere_wiederaufnahme_10ObS88_26b`). Eine Beendigung ohne Wiederaufnahme ist nicht abgebildet
 (`## Nicht modelliert`).
 
 ## Befunde
 
-* **Ein Überhang nach dem Bezug führt im Modell nie zum Nein** (`ueberhang_schliesst_nie_aus`,
-  `ueberhang_nein_wie_offen`): Deckt die vereinbarte Unterbrechung den Bezug und fließen keine schädlichen
+* **Ein Überhang nach dem Bezug führt im Modell nie zum Nein** (`ueberhang_schliesst_nie_aus`): Deckt die vereinbarte Unterbrechung den Bezug und fließen keine schädlichen
   Einkünfte, verneint `Familienzeit.pruefen` die Familienzeit bei keiner Länge des Überhangs; nur die Wertung
   ‚wenige Tage‘ (`ja`) entscheidet, `nein` wirkt wie `offen`, weil weder RS0132552 noch eine gefundene
   Entscheidung sagt, dass ein längerer Überhang schadet.
@@ -315,6 +314,8 @@ Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
 
 ## Nicht modelliert
 
+* Einkünfte oder andere Erwerbstätigkeit, die erst im Überhang nach dem Bezug anfallen (`schaedlicheEinkuenfte` meint die Zeit des
+  Bezugs; die Folge ist offen).
 * Adoptiv- und Dauerpflegekinder (Dauerpflege nach § 2 Abs 6, frühester Beginn ab der Übernahme in Pflege nach
   § 3 Abs 3 Satz 1), § 2 Abs 5 (Frau als Elternteil nach
   § 144 ABGB gilt als Vater; Vorrecht bei Zweifeln) und § 2 Abs 7 (Karenz nach dem VKG als gleichgestellte Zeit):
@@ -397,7 +398,7 @@ Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h, 10 ObS 10/19x, 10 ObS 68/26m, 10 ObS 88/26b | `ueberhang_schliesst_nie_aus`, `ueberhang_nein_wie_offen`, `ueberhang_10ObS10_19x`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
+-- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h, 10 ObS 10/19x, 10 ObS 68/26m, 10 ObS 88/26b | `ueberhang_schliesst_nie_aus`, `ueberhang_10ObS10_19x`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
 
 namespace AustrianLawLean.FamZeitbG.Anspruch
 
@@ -580,7 +581,8 @@ structure Familienzeit where
       (`bisTag_ist_das_vereinbarte_ende`). -/
   bisTag : Nat
   /-- In der Unterbrechung eine andere Erwerbstätigkeit, Leistungen aus der Arbeitslosenversicherung,
-      Entgeltfortzahlung aufgrund von oder Leistungen bei Krankheit (§ 2 Abs 4). -/
+      Entgeltfortzahlung aufgrund von oder Leistungen bei Krankheit (§ 2 Abs 4). Ob solche Einkünfte, die erst im Überhang nach dem Bezug
+      zufließen, schaden, ist in keiner gelesenen Entscheidung gesagt; das Feld meint die Zeit des Bezugs. -/
   schaedlicheEinkuenfte : Bool
   /-- Wertung nach RS0132552: Geht die Unterbrechung nur „wenige Tage“ über den Bezug hinaus? Nur bei einem
       Überhang von Bedeutung. Voreinstellung `offen` (sichtbar, entscheidet nichts). -/
@@ -629,7 +631,7 @@ theorem ueberhang_schliesst_nie_aus (f : Familienzeit) (beginn dauer : Nat)
 example : Familienzeit.pruefen ⟨0, 400, false, .nein, .rueckkehr⟩ 0 31 ≠ .nein :=
   ueberhang_schliesst_nie_aus _ 0 31 rfl (by decide) (by decide)
 
-/-- Die Wertung `nein` (‚mehr als wenige Tage‘) wirkt wie `offen`: RS0132552 sagt nur, wann der Überhang nicht
+/-- Ausgewiesen (entfaltet nur die Definition). Die Wertung `nein` (‚mehr als wenige Tage‘) wirkt wie `offen`: RS0132552 sagt nur, wann der Überhang nicht
     schadet, nicht, wann er schadet. -/
 theorem ueberhang_nein_wie_offen (f : Familienzeit) (beginn dauer : Nat) :
     ({ f with ueberhangGering := .nein } : Familienzeit).pruefen beginn dauer
@@ -653,7 +655,7 @@ theorem ueberhang_10ObS10_19x (beginn : Nat) :
   have hlt : ¬ beginn + 31 + 1 < beginn + 28 := by omega
   constructor <;> simp [Familienzeit.pruefen, h, h', hlt]
 
-/-- Beispiel: im Anlassfall ab dem Tag 10 nach der Geburt gerechnet. -/
+/-- Beispiel: dieselben Längen ab dem Tag 10 nach der Geburt gerechnet. -/
 example : Familienzeit.pruefen ⟨10, 41, false, .ja, .rueckkehr⟩ 10 28 = .ja := (ueberhang_10ObS10_19x 10).1
 
 /-- OGH 10 ObS 88/26b (ECLI:AT:OGH0002:2026:010OBS00088.26B.1020.000): Geburt am 22. 7. 2024, Familienzeit und
@@ -669,7 +671,7 @@ theorem wiedereinstellung_10ObS68_26m :
     Familienzeit.pruefen ⟨4, 33, false, .offen, .wiedereinstellungNachKurzem⟩ 4 30 = .ja := by decide
 
 /-- Zum Fall 10 ObS 88/26b: Wer als letzten Tag der Unterbrechung den Tag vor der Wiederaufnahme eingibt (Tag 425,
-    der 20. 9. 2025), bekommt `offen`, obwohl der Fall entschieden ist. `bisTag` ist das vereinbarte Ende der
+    der 20. 9. 2025), bekommt bei offener Wertung `offen` (ein Beispiel, kein Allsatz), obwohl der Fall entschieden ist. `bisTag` ist das vereinbarte Ende der
     Familienzeit. -/
 theorem bisTag_ist_das_vereinbarte_ende :
     Familienzeit.pruefen ⟨10, 425, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .offen ∧
