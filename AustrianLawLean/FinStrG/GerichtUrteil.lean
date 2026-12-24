@@ -47,7 +47,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 209 (2/0/0), § 2
 ## Befunde
 
 * **Bejahende Entscheidungen binden nicht, verneinende sperren** (`zustaendigkeit_bindet_nur_verneinend`): Das Gericht kann seine Zuständigkeit bis zum Urteil verneinen; ist sie einmal rechtskräftig verneint, hilft nur die Wiederaufnahme. Das gilt nicht für die Einstellung durch die Staatsanwaltschaft nach § 202 (`sperre_je_entscheidung`).
-* **Seit 1. September 2025 reicht der Wunsch des Angeklagten nicht mehr, um das Publikum auszuschließen** (`verlangen_genuegt_nicht_mehr`).
+* **Seit 1. September 2025 reicht der Wunsch des Angeklagten nicht mehr, um das Publikum auszuschließen** (`verlangen_genuegt_vor_gericht_nicht_mehr`).
 * **Für die abwesende Finanzstrafbehörde ist die Zustellung nötig, damit überhaupt eine Frist läuft** (`ohne_zustellung_keine_frist`).
 
 ## Auslegung
@@ -72,7 +72,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 209 (2/0/0), § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 209 bis 219 FinStrG (Unzuständigkeitsentscheidungen, Rücktritt von der Anklage, Öffentlichkeit, Freispruch wegen Unzuständigkeit, Inhalt des Urteils, Fristen der Finanzstrafbehörde), OGH 13 Os 72/00, 14 Os 18/91, 13 Os 71/06z, VwGH 2002/13/0222 | `zustaendigkeit_bindet_nur_verneinend`, `verlangen_genuegt_nicht_mehr`, `ohne_zustellung_keine_frist`, `finstrg_urteil_beispiele`
+-- Modultabelle: §§ 209 bis 219 FinStrG (Unzuständigkeitsentscheidungen, Rücktritt von der Anklage, Öffentlichkeit, Freispruch wegen Unzuständigkeit, Inhalt des Urteils, Fristen der Finanzstrafbehörde), OGH 13 Os 72/00, 14 Os 18/91, 13 Os 71/06z, VwGH 2002/13/0222 | `zustaendigkeit_bindet_nur_verneinend`, `verlangen_genuegt_vor_gericht_nicht_mehr`, `ohne_zustellung_keine_frist`, `finstrg_urteil_beispiele`
 
 namespace AustrianLawLean.FinStrG.GerichtUrteil
 
@@ -145,7 +145,7 @@ def gruendeMitzuteilen (inHauptverhandlung behoerdeVertreten : Bool) : Bool := !
 def beschwerdeBis (k : Fristkalender) (zustellung : Datum) : Datum := Datum.ofTag (fristende k zustellung.toTag 14)
 
 /-- Beispiele zu Rücktritt, Mitteilung und Frist (Zustellung am 9., 10. und 11. Dezember 2026; der 24. Dezember zählt hier, anders als vor der Finanzstrafbehörde, als Werktag). -/
-theorem ruecktritt_beispiele :
+theorem anklageruecktritt_beispiele :
     vorgehen false false = .ruecktritt ∧ vorgehen false true = .ruecktritt ∧ vorgehen true false = .beschlussEinholen ∧ vorgehen true true = .urteilAbwarten ∧ gruendeMitzuteilen false true = true ∧ gruendeMitzuteilen true false = true ∧ gruendeMitzuteilen true true = false ∧
     beschwerdeBis kalender2026 ⟨2026, 12, 9⟩ = ⟨2026, 12, 23⟩ ∧ beschwerdeBis kalender2026 ⟨2026, 12, 10⟩ = ⟨2026, 12, 24⟩ ∧ beschwerdeBis kalender2026 ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ := by
   decide +kernel
@@ -161,13 +161,13 @@ def ausschliessen (tag : Datum) (stpoGrund geheimnisNoetig : Wertung) (verlangen
 def gruendeNichtOeffentlich (ausgeschlossen : Bool) (zurSprache : Wertung) : Wertung := Wertung.und (Wertung.ofBool ausgeschlossen) zurSprache
 
 /-- Beispiele zu jedem Grund. -/
-theorem finstrg_oeffentlichkeit_beispiele :
+theorem hauptverhandlung_oeffentlichkeit_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
     ausschliessen t .nein .nein false = .nein ∧ ausschliessen t .nein .ja false = .ja ∧ ausschliessen t .ja .nein false = .ja ∧ ausschliessen t .nein .offen false = .offen ∧ gruendeNichtOeffentlich true .ja = .ja ∧ gruendeNichtOeffentlich true .nein = .nein ∧ gruendeNichtOeffentlich false .ja = .nein := by
   decide
 
 /-- **Befund** mit Grenztag 1. September 2025. -/
-theorem verlangen_genuegt_nicht_mehr : ausschliessen ⟨2025, 8, 31⟩ .nein .nein true = .ja ∧ ausschliessen ⟨2025, 9, 1⟩ .nein .nein true = .nein := by
+theorem verlangen_genuegt_vor_gericht_nicht_mehr : ausschliessen ⟨2025, 8, 31⟩ .nein .nein true = .ja ∧ ausschliessen ⟨2025, 9, 1⟩ .nein .nein true = .nein := by
   decide
 
 /-! ## Schuldspruch und Freispruch (§ 214) -/

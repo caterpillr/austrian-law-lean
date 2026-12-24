@@ -119,7 +119,7 @@ def einstellung (tag : Datum) (o : Zustaendigkeit.Organ) (andererGrund : Bool) :
   else .wegenUnzustaendigkeit
 
 /-- Beispiele und Grenztage 1. Jänner 2011 und 23. Oktober 2019. -/
-theorem finstrg_einstellung_beispiele :
+theorem finstrg_einstellung202_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
     einstellung t .gericht false = .keine ∧ einstellung t .gericht true = .ausAnderemGrund ∧ einstellung t .spruchsenatWertbetrag false = .wegenUnzustaendigkeit ∧ einstellung t .spruchsenatWertbetrag true = .wegenUnzustaendigkeit ∧
     einstellung ⟨2019, 10, 23⟩ .spruchsenatWertbetrag true = .wegenUnzustaendigkeit ∧ einstellung ⟨2019, 10, 22⟩ .spruchsenatWertbetrag true = .nichtGereiht ∧ einstellung ⟨2019, 10, 22⟩ .spruchsenatWertbetrag false = .wegenUnzustaendigkeit ∧ einstellung ⟨2011, 1, 1⟩ .spruchsenatWertbetrag false = .wegenUnzustaendigkeit ∧ einstellung ⟨2010, 12, 31⟩ .spruchsenatWertbetrag true = .gerichtEntscheidet := by
