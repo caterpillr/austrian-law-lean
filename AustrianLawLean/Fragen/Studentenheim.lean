@@ -82,8 +82,8 @@ open StudHG.Ausnahmen in
     Der Grund (die Tat) steht fest; ob Gefahr in Verzug vorliegt, ist hier als Tatsache angenommen. Die schriftliche Verständigung
     nach Abs 6 Satz 2 ist nicht modelliert (eine Pflicht ohne eigene Rechtsfolge). -/
 theorem frage_sofortaufloesung :
-    aufloesungZulaessig ⟨.strafbareHandlung, .ja, false, false, .ja⟩ = .nein ∧
-    aufloesungZulaessig ⟨.strafbareHandlung, .ja, false, true, .ja⟩ = .ja := by
+    aufloesungZulaessig ⟨.ja, .nein, false, .ja⟩ = .nein ∧
+    aufloesungZulaessig ⟨.ja, .nein, true, .ja⟩ = .ja := by
   decide
 
 open StudHG.Ausnahmen in
@@ -101,11 +101,11 @@ open StudHG.Ausnahmen in
 /-- **Frage:** Ich bin Studienanfänger und möchte einen Vertrag über 24 Monate. Muss ich das ausdrücklich verlangen?
     **Antwort:** Ja, im Modell (für Studienanfänger). Nach § 5a Abs 2 Satz 1 StudHG ist der Vertrag mit Studienanfängern „auf 24 Monate abzuschließen, wenn
     dies vom Studierenden ausdrücklich verlangt wird“. Ohne Verlangen gilt Abs 1 (12 Monate). Für andere Studierende nennt der Text
-    keine 24-Monats-Form ausdrücklich; das Modell lässt sie daher „offen“ (nicht „nein“, denn das wäre ein Umkehrschluss, Lesart).
+    keine 24-Monats-Form; das Modell gibt dafür „nein“ (Lesart: Abs 2 ist die einzige Abweichung von Abs 1).
     Die Information nach Satz 2 ist nicht modelliert. -/
 theorem frage_zweijahresvertrag :
     zweijahresvertragZulaessig true true = .ja ∧ zweijahresvertragZulaessig true false = .nein ∧
-    zweijahresvertragZulaessig false true = .offen := by
+    zweijahresvertragZulaessig false true = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Studentenheim

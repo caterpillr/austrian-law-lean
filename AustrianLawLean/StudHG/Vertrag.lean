@@ -103,10 +103,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 * § 12 Abs 4 (gerichtliche Kündigung nach §§ 561 ff ZPO), die Verschiebung von Fristenden auf freie Tage, die Pflicht zur
   schriftlichen Verständigung nach Abs 6 Satz 2, die Folgen einer unterlassenen Anhörung (Wirksamkeit der Kündigung).
 * **§ 1117 ABGB** neben § 12 StudHG (RS0133964, siehe oben).
-* § 5b Abs 1 Satz 1 (Gastvertrag nur bei fehlender Auslastung) und § 5b Abs 2: nur die Höchstdauer ist modelliert.
-* **§ 12 Abs 5 und 6** (sofortige Auflösung durch den Betreiber, Entfall der Anhörung bei Gefahr in Verzug): im Kopf zitiert, aber
-  nicht modelliert; ebenso § 5a Abs 2 (ausdrückliches Verlangen, Information des Studienanfängers) und Abs 5 (Wunsch des
-  Studierenden) als Voraussetzungen der Vertragsarten.
+* § 5b Abs 2: nicht modelliert; § 5b Abs 1 Satz 1 (Gastvertrag nur bei fehlender Auslastung) in `StudHG/Ausnahmen.lean`.
+* **§ 12 Abs 5 und 6** (sofortige Auflösung, Ausnahme ohne Anhörung) und **§ 5a Abs 2 Satz 1** (Verlangen für die 24-Monats-Form): in `StudHG/Ausnahmen.lean`. § 5a Abs 2 Satz 2 (Information) und Abs 5 (Wunsch des Studierenden) als Voraussetzungen der Vertragsarten bleiben nicht modelliert.
 * § 12 Abs 2 Satz 2 (Anhörung durch den Sprecher der Heimvertretungen oder die Ombudsstelle, wenn keine Heimvertretung eingerichtet
   ist): Das Modell kennt nur „angehört: ja oder nein“.
 
