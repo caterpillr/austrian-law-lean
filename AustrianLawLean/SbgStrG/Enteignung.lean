@@ -97,7 +97,7 @@ def rueckersatzCent (entschaedigung minderung erhoehungAufwand : Nat) (zulaessig
     then rueckerstattungCent entschaedigung minderung 0 weitere else none
 
 /-- **§ 15a Abs 3**: Wiederherstellung der Rechte Nebenberechtigter binnen drei Monaten ab Verständigung (Lesart).
-    Die Frist läuft in einem anhängigen Verfahren; § 1 Abs 1 COVID-19-VwBG (`NOR40222502`) unterbricht solche Fristen bis 30. 4. 2020 und
+    Die Frist läuft in einem anhängigen Verfahren; § 1 Abs 1 COVID-19-VwBG (BGBl. I Nr. 16/2020) unterbricht solche Fristen bis 30. 4. 2020 und
     lässt sie neu laufen (ob er diese Frist erfasst, entscheidet das Modell nicht: `offen` bis 3. 8. 2020). -/
 def wiederherstellungRechtzeitig (k : Fristkalender) (verstaendigung tag : Datum) : Option Wertung :=
   if verstaendigung.lt giltAb then none else
