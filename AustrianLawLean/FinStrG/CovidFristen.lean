@@ -151,7 +151,7 @@ theorem covid_verhandlung_luecken :
     v ⟨2021, 12, 30⟩ = some false ∧ v ⟨2021, 12, 31⟩ = some true ∧ v ⟨2022, 6, 30⟩ = some true ∧ v ⟨2022, 7, 1⟩ = some false ∧ pandemieregelFuerVideo ⟨2021, 3, 1⟩ false false = some false ∧ pandemieregelFuerVideo ⟨2021, 3, 1⟩ true true = some false := by
   decide
 
-/-- § 265a Abs 3a: Durfte der Vorsitzende die Beratung des Senats durch einen Umlaufbeschluss ersetzen? `alleStimmenZu`: Beide anderen Mitglieder haben dem Entwurf zugestimmt; `widerspruch`: Eines hat widersprochen. Schweigt ein Mitglied, ist es `offen`: Verlangt ist „die Einholung der Zustimmung“, aber auch nur, dass „keines dieser Mitglieder widerspricht“ (wie bei `Abstimmung.umlaufbeschluss`, der späteren Regel des § 125 Abs 4). `none` außerhalb von 5. April bis 30. September 2020. -/
+/-- § 265a Abs 3a: Durfte der Vorsitzende die Beratung des Senats durch einen Umlaufbeschluss ersetzen? `alleStimmenZu`: Alle anderen Mitglieder haben dem Entwurf zugestimmt; `widerspruch`: Mindestens eines hat widersprochen. Schweigt ein Mitglied, ist es `offen`: Verlangt ist „die Einholung der Zustimmung“, aber auch nur, dass „keines dieser Mitglieder widerspricht“ (wie bei `Abstimmung.umlaufbeschluss`, der späteren Regel des § 125 Abs 4). `none` außerhalb von 5. April bis 30. September 2020. -/
 def umlaufInPandemie (tag : Datum) (ohneVerhandlung alleStimmenZu widerspruch : Bool) : Option Wertung :=
   if Datum.le ⟨2020, 4, 5⟩ tag && Datum.le tag ⟨2020, 9, 30⟩ then some (if !ohneVerhandlung || widerspruch then .nein else if alleStimmenZu then .ja else .offen) else none
 

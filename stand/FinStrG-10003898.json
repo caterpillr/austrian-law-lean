@@ -2588,7 +2588,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Erkenntnis.lean"
+        "AustrianLawLean/FinStrG/Erkenntnis.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ],
+      "historisch": [
+        "NOR12043164"
       ]
     },
     {
@@ -2918,9 +2922,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+        "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
       ],
       "historisch": [
+        "NOR12043187",
         "NOR40144934"
       ]
     },

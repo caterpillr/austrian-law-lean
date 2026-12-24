@@ -111,6 +111,10 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/FinStrG/Landesabgaben.lean"
+      ],
+      "historisch": [
+        "NOR12052711",
+        "NOR40025066"
       ]
     }
   ],

@@ -15,26 +15,27 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 256 `NOR12050
 * **§ 265 Abs 1v:** Wer vor dem 1. August 2013 gemeinnützige Leistungen angeboten hat: Die Monatsfrist für die Einigung mit einer Einrichtung beginnt „erst ab der Kontaktaufnahme mit einem Vermittler“, „spätestens jedoch mit Inkrafttreten dieses Bundesgesetzes“.
 * **§ 265 Abs 2c:** Für Taten vor 2021 wird der Spruchsenat nicht zuständig, wenn das „ausschließlich aufgrund“ der Behördenreform so wäre.
 * **§ 265 Abs 2g:** „In zum Ablauf des 31. Dezember 2020 bereits anhängigen Finanzstrafverfahren“ können Eingaben „auch noch unter Verwendung der Bezeichnung“ der alten Behörde und ihrer „bis zu diesem Zeitpunkt kundgemachten Anschrift“ „wirksam eingebracht werden“.
-* **§ 256:** Verweise auf andere Gesetze meinen deren jeweils geltende Fassung.
+* **§ 256:** Verweise auf „Bestimmungen anderer Bundesgesetze“ meinen deren jeweils geltende Fassung.
 
 ## Rechtsprechung
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 256 (0/5/0), § 265 (0/12/4). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
-* **VwGH 2003/15/0033:** Eine Berufung ist bis zur Zustellung der Entscheidung »unerledigt«, auch wenn die Entscheidung ein früheres Datum trägt. Der Bescheid vom 15. November 2002, zugestellt am 23. Jänner 2003, hätte daher vom unabhängigen Finanzsenat stammen müssen.
-* **VfGH G 94/2017:** Der Verfassungsgerichtshof hob die Übergangsregel in § 265 Abs 1p auf, die für anhängige Verfahren die alten Wertgrenzen weitergelten ließ (siehe `Zustaendigkeit`).
+* **VwGH 2003/15/0033** (schriftliche Entscheidung): Die Berufung ist bis zur Zustellung »unerledigt«, auch wenn die Entscheidung ein früheres Datum trägt. Der Bescheid vom 15. November 2002, zugestellt am 23. Jänner 2003, hätte daher vom unabhängigen Finanzsenat stammen müssen.
+* **VwGH 2002/16/0149 und 97/14/0150** (Verjährung nach § 31 Abs 5, Berufungen vor 2003): Der Bescheid ist »bereits mit seiner mündlichen Verkündung rechtlich existent geworden«; auf die spätere Zustellung kommt es nicht an. Im Fall 2002/16/0149 stand der Spruch wörtlich in der Niederschrift.
+* **VfGH G 94/2017:** Der Verfassungsgerichtshof hob den vorletzten Satz des § 265 Abs 1p auf, der für anhängige Verfahren die alten Wertgrenzen weitergelten ließ (siehe `Zustaendigkeit`).
 
 ## Befunde
 
 * **Bei Gleichstand gilt nach den Novellen 1975 und 1985 das neue Recht, nach § 4 Abs 2 das alte** (`gleichstand_novellen_gegen_paragraph4`).
 * **Wer 2020 ein Verfahren laufen hatte, darf heute noch an die alte Adresse schreiben** (`alte_anschrift_beispiele`). § 265 Abs 2g hat kein Enddatum.
 * **Ein vor 2021 verkündetes Erkenntnis trägt den alten Namen, ein nur geschriebenes den neuen, wenn es erst 2021 zugestellt wurde** (`behoerdenwechsel_beispiele`).
-* **Einspruch gegen eine Strafverfügung:** Die Novellen 1975 und 1985 nennen ihn als Grund für den Günstigkeitsvergleich, Art IX des BGBl. Nr. 599/1988 nicht (`jugendstrafrecht_1989_beispiele`).
 * **Kleine Schreibfehler im Gesetz:** § 266 Abs 1 (`NOR40246356`) spricht von „diese Bundesgesetzes“, § 265 Abs 1s lit b vom „Bundesfinanzgerichtshofes“.
 
 ## Auslegung
 
-* **Aufhebung aus einem anderen Grund** als Rechtsmittel, Einspruch oder Wiederaufnahme, etwa durch den Verwaltungsgerichtshof: Lesart 1: Die Aufzählung ist abschließend, es bleibt beim alten Recht. Lesart 2: Der Zweck ist derselbe, es wird verglichen. `rechtNachNovelle` gibt `none`, wenn beide Lesarten verschiedenes Recht ergeben.
+* **Aufhebung aus einem anderen Grund** als Rechtsmittel, Einspruch oder Wiederaufnahme, etwa durch den Verwaltungsgerichtshof: Lesart 1: Die Aufzählung ist abschließend, es bleibt beim alten Recht. Lesart 2: Der Zweck ist derselbe, es wird verglichen. `rechtNachNovelle` gibt `none`, wenn beide Lesarten verschiedenes Recht ergeben. Dieselbe Frage stellt sich bei Art IX Abs 1 des BGBl. Nr. 599/1988; `jugendstrafrecht1989` gibt dann ebenfalls `none`.
+* **2002 verkündet, 2003 zugestellt (§ 265 Abs 1b):** Über eine Berufung in diesem Fall ist keine Entscheidung gefunden. Das Modell überträgt VwGH 2002/16/0149: Das Rechtsmittel war mit der Verkündung erledigt. Dafür spricht der Text von 2002: § 157 `NOR12043187` erklärte § 134 `NOR12043164` (Verkündung des Erkenntnisses) auch im Rechtsmittelverfahren für sinngemäß anwendbar, und VwGH 2003/15/0033 stellt auf das Wirksamwerden ab.
 * **Verfahren erst nach 2020 begonnen, aber alte Adresse benützt (Abs 2g):** Der Text sagt dazu nichts. Ob das Schreiben wirkt, hängt davon ab, wann es bei der richtigen Behörde einlangt: `offen`. Ebenso bei einer Anschrift, die Ende 2020 nicht kundgemacht war.
 * **Verkündet und erst danach zugestellt:** Abs 2 lit b spricht von verkündeten „Erkenntnissen“, Abs 1s lit a von „Rechtsmittelentscheidungen“. Das Modell unterscheidet nicht.
 
@@ -48,12 +49,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 256 (0/5/0), § 26
 * BGBl. Nr. 681/1994 Art X Z 29: Auf Taten gegen das Branntwein- und das Salzmonopol ist „unabhängig vom Zeitpunkt ihrer Begehung“ das bis Ende 1994 geltende Finanzstrafgesetz anzuwenden.
 * Bestellung der Mitglieder, Geschäftsverteilung und Zuweisung der Akten nach einem Behördenwechsel (§ 265 Abs 1b, 1s lit b und c, 2 lit c bis f); die örtliche Zuständigkeit von Staatsanwaltschaft und Gericht für Ende 2020 anhängige Verfahren (Abs 2f: keine Änderung); Abs 2d und 2e (`Zustaendigkeit`), Abs 10 lit b (`Datentraeger.geltungsumfang`), Abs 1h, 1p und 1w (`Geltung`).
 * Die Zuständigkeit der Wiener Gerichte bei Verfahren vor 1989 und vor März 1993 (BGBl. Nr. 233/1988 `NOR12160590`, `NOR12160591`; BGBl. Nr. 91/1993 `NOR12160669`) und Art IX Abs 2 bis 8 des BGBl. Nr. 599/1988.
-* Ohne eigene Regel für den Einzelfall: § 257 `NOR40273581` (umgesetzte Richtlinien), §§ 262 bis 264 `NOR12043295`, `NOR12043296`, `NOR12043297` (Anpassung und Aufhebung alter Vorschriften), § 266 (Vollziehung), `NOR12160676`, `NOR40007724` (Inkrafttreten), `NOR40196810`, `NOR40154150`, `NOR12160636` (Hinweise zur Umsetzung und Kundmachung).
+* § 265 Abs 2 lit i: Bis Ende 2020 meinten die neuen Behördennamen in anderen Vorschriften die alte Behörde. Die übrigen, hier nicht genannten Absätze des § 265 regeln überwiegend, wann eine Änderung in Kraft tritt (`Geltung`).
+* Ohne eigene Regel für den Einzelfall: § 257 `NOR40273581` (umgesetzte Richtlinien), §§ 262 bis 264 `NOR12043295`, `NOR12043296`, `NOR12043297` (Anpassung und Aufhebung alter Vorschriften), § 266 (Vollziehung; ab wann Verordnungen erlassen werden dürfen), `NOR12160676`, `NOR40007724` (Inkrafttreten), `NOR40196810`, `NOR40154150`, `NOR12160636` (Hinweise zur Umsetzung und Kundmachung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 256, 265 Abs 1b, 1s, 1v, 2, 2c, 2g FinStrG, BGBl. Nr. 335/1975, 571/1985, 599/1988 (alte Taten, laufende Verfahren, Behördenwechsel 2003, 2014 und 2021, alte Anschrift), VwGH 2003/15/0033 | `gleichstand_novellen_gegen_paragraph4`, `novellen_1975_1985_beispiele`, `behoerdenwechsel_beispiele`, `alte_anschrift_beispiele`, `spruchsenat_2c_beispiele`, `jugendstrafrecht_1989_beispiele`
+-- Modultabelle: §§ 256, 265 Abs 1b, 1s, 1v, 2, 2c, 2g FinStrG, BGBl. Nr. 335/1975, 571/1985, 599/1988 (alte Taten, laufende Verfahren, Behördenwechsel 2003, 2014 und 2021, alte Anschrift), VwGH 2003/15/0033, 2002/16/0149 | `gleichstand_novellen_gegen_paragraph4`, `novellen_1975_1985_beispiele`, `behoerdenwechsel_beispiele`, `alte_anschrift_beispiele`, `spruchsenat_2c_beispiele`, `jugendstrafrecht_1989_beispiele`
 
 namespace AustrianLawLean.FinStrG.Uebergang
 
@@ -135,15 +137,30 @@ theorem vollzug_jugendliche_1986 :
     vollzugEntfaellt1986 ⟨1985, 12, 31⟩ true = true ∧ vollzugEntfaellt1986 ⟨1986, 1, 1⟩ true = false ∧ vollzugEntfaellt1986 ⟨1985, 12, 31⟩ false = false := by
   decide
 
-/-- BGBl. Nr. 599/1988 Art IX Abs 1: Gelten die neuen Bestimmungen über Jugendliche in einer Sache mit Urteil oder Erkenntnis vor dem 1. Jänner 1989? Genannt sind nur Nichtigkeitsbeschwerde, Berufung und Wiederaufnahme. `none`: Die Regel sagt nichts, weil die Entscheidung nicht davor gefällt ist. -/
-def jugendstrafrecht1989 (urteil : Option Datum) (schicksal : Option Schicksal) : Option Vorgehen :=
-  uebergang [.nichtigkeitsbeschwerde, .berufung, .wiederaufnahme] ⟨1989, 1, 1⟩ urteil schicksal
+/-- Weshalb Urteil oder Erkenntnis erster Instanz aufgehoben wurde (Art IX Abs 1). -/
+inductive Grund1989 where
+  | nichtigkeitsbeschwerde
+  | berufung
+  | wiederaufnahme
+  /-- Ein Grund, den Art IX Abs 1 nicht nennt, etwa die Aufhebung durch den Verwaltungsgerichtshof. -/
+  | andererGrund
+  deriving DecidableEq, Repr
 
-/-- Jeder genannte Grund, der nicht genannte Einspruch und der Grenztag. -/
+/-- BGBl. Nr. 599/1988 Art IX Abs 1: Wie ist mit den neuen Bestimmungen über Jugendliche umzugehen, wenn Urteil oder Erkenntnis erster Instanz vor dem 1. Jänner 1989 gefällt ist? `aufgehoben`: der Grund der Aufhebung, `none`, wenn die Entscheidung besteht. Ergebnis `none`: Aus Art IX Abs 1 folgt keine Antwort, weil die Entscheidung nicht davor gefällt ist oder weil er den Grund nicht nennt (siehe Auslegung). -/
+def jugendstrafrecht1989 (urteil : Option Datum) (aufgehoben : Option Grund1989) : Option Vorgehen :=
+  let regel := fun (s : Schicksal) => uebergang [.nichtigkeitsbeschwerde, .berufung, .wiederaufnahme] ⟨1989, 1, 1⟩ urteil (some s)
+  match aufgehoben with
+  | none => regel .bestehend
+  | some .nichtigkeitsbeschwerde => regel (.aufgehoben .nichtigkeitsbeschwerde)
+  | some .berufung => regel (.aufgehoben .berufung)
+  | some .wiederaufnahme => regel (.aufgehoben .wiederaufnahme)
+  | some .andererGrund => none
+
+/-- Jeder genannte Grund, ein nicht genannter und der Grenztag. -/
 theorem jugendstrafrecht_1989_beispiele :
     let j := jugendstrafrecht1989 (some ⟨1988, 12, 31⟩)
-    j (some .bestehend) = some .nichtAnzuwenden ∧ j (some (.aufgehoben .nichtigkeitsbeschwerde)) = some .nachParagraphen1Und61 ∧ j (some (.aufgehoben .berufung)) = some .nachParagraphen1Und61 ∧ j (some (.aufgehoben .wiederaufnahme)) = some .nachParagraphen1Und61 ∧
-    j (some (.aufgehoben .einspruch)) = some .nichtAnzuwenden ∧ jugendstrafrecht1989 (some ⟨1989, 1, 1⟩) (some .bestehend) = none := by
+    j none = some .nichtAnzuwenden ∧ j (some .nichtigkeitsbeschwerde) = some .nachParagraphen1Und61 ∧ j (some .berufung) = some .nachParagraphen1Und61 ∧ j (some .wiederaufnahme) = some .nachParagraphen1Und61 ∧ j (some .andererGrund) = none ∧
+    jugendstrafrecht1989 (some ⟨1989, 1, 1⟩) none = none ∧ jugendstrafrecht1989 (some ⟨1989, 1, 1⟩) (some .berufung) = none ∧ jugendstrafrecht1989 none none = none := by
   decide
 
 /-! ## Neue Zuständigkeit in laufenden Verfahren -/
@@ -188,15 +205,16 @@ theorem spruchsenat_2c_beispiele :
 
 /-! ## Neue Behörden 2003, 2014 und 2021 (§ 265 Abs 1b, 1s und 2) -/
 
-/-- § 265 Abs 1b mit VwGH 2003/15/0033: Hatte über ein vor 2003 eingebrachtes Rechtsmittel der unabhängige Finanzsenat zu entscheiden? `zugestellt`: Tag, an dem die Entscheidung zugestellt wurde; das Datum auf der Entscheidung zählt nicht. -/
-def finanzsenatEntscheidet (zugestellt : Option Datum) : Bool :=
-  match zugestellt with
+/-- § 265 Abs 1b: Hatte über ein vor 2003 eingebrachtes Rechtsmittel der unabhängige Finanzsenat zu entscheiden? `verkuendet`: Tag, an dem die Entscheidung über das Rechtsmittel mündlich verkündet wurde; `zugestellt`: Tag der Zustellung, maßgebend nur, wenn nichts verkündet wurde. Das Datum auf der Entscheidung zählt nicht (VwGH 2003/15/0033). -/
+def finanzsenatEntscheidet (verkuendet zugestellt : Option Datum) : Bool :=
+  match verkuendet.or zugestellt with
   | none => true
   | some d => !Datum.lt d ⟨2003, 1, 1⟩
 
-/-- Der Fall des VwGH (zugestellt am 23. Jänner 2003) und der Grenztag. -/
+/-- Der Fall des VwGH (nur geschrieben, zugestellt am 23. Jänner 2003): Finanzsenat. Am 12. Dezember 2002 verkündet und erst am 23. Jänner zugestellt: nicht der Finanzsenat. Grenztage. -/
 theorem finanzsenat_2003_beispiele :
-    finanzsenatEntscheidet (some ⟨2003, 1, 23⟩) = true ∧ finanzsenatEntscheidet (some ⟨2002, 12, 31⟩) = false ∧ finanzsenatEntscheidet (some ⟨2003, 1, 1⟩) = true ∧ finanzsenatEntscheidet none = true := by
+    finanzsenatEntscheidet none (some ⟨2003, 1, 23⟩) = true ∧ finanzsenatEntscheidet (some ⟨2002, 12, 12⟩) (some ⟨2003, 1, 23⟩) = false ∧ finanzsenatEntscheidet none (some ⟨2002, 12, 31⟩) = false ∧ finanzsenatEntscheidet none (some ⟨2003, 1, 1⟩) = true ∧
+    finanzsenatEntscheidet (some ⟨2002, 12, 31⟩) none = false ∧ finanzsenatEntscheidet (some ⟨2003, 1, 1⟩) none = true ∧ finanzsenatEntscheidet none none = true := by
   decide
 
 /-- Die beiden Wechsel mit gleich gebauter Regel. -/
