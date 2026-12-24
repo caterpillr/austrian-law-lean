@@ -68,7 +68,10 @@ keinen Treffer. Ein Rechtssatz, der über den Wortlaut hinausgeht, ist nicht zit
 * Subsidiär Schutzberechtigte: Der Wortlaut nennt sie nicht; sie fallen als Fremde unter Satz 1 (fünf Jahre) und gegebenenfalls unter
   § 3 Abs 4 lit b (Grundversorgung); das Modell unterscheidet sie nicht von anderen Fremden. Ein anderes Land (Kärnten) schließt sie ausdrücklich aus.
 * Die Wartefrist im Einzelnen (genaue Tage, Unterbrechungen, Zählung bei Wechsel des Bundeslandes).
-* Die Leistungsarten und ihre Höhe (§§ 4 bis 14), siehe `TMSG/Leistungen.lean`.
+* Die Höhe der Grundleistungen (§§ 5 bis 5e), siehe `TMSG/Bemessung.lean`; Wohnung und Zusatzleistungen (§§ 6, 14), siehe
+  `TMSG/Leistungen.lean`; eigene Mittel (§§ 15, 18), Kürzung und Ruhen (§§ 16 bis 19a) und Ersatz (§§ 20 bis 26), siehe
+  `TMSG/Mittel.lean`, `TMSG/Kuerzung.lean` und `TMSG/Ersatz.lean`. Nicht modelliert bleiben die übrigen Leistungsarten
+  (§§ 4, 7 bis 13, 14a).
 
 Keine Rechtsauskunft. Siehe README.
 -/
