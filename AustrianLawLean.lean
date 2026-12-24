@@ -1687,6 +1687,7 @@ import AustrianLawLean.Fragen.Immobiliengesellschaft
 import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.InsolvenzAbschoepfung
+import AustrianLawLean.Fragen.InsolvenzAlteVerfahren
 import AustrianLawLean.Fragen.InsolvenzAusland
 import AustrianLawLean.Fragen.InsolvenzEigenverwaltung
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
@@ -2364,6 +2365,7 @@ import AustrianLawLean.IO.InsolvenzUebergang
 import AustrianLawLean.IO.InsolvenzVerbaende
 import AustrianLawLean.IO.InsolvenzVerfahrensregeln
 import AustrianLawLean.IO.Inventar
+import AustrianLawLean.IO.KonkursordnungUebergang
 import AustrianLawLean.IO.Kostendeckung
 import AustrianLawLean.IO.KostenvorschussOrgane
 import AustrianLawLean.IO.Masseforderungen

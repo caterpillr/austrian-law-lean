@@ -74,7 +74,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 273 1/0, § 280 5/0, 
 
 ## Zeitlicher Bereich
 
-* Das Modul rechnet selbst mit den Stichtagen. Verfahren vor 2010 und die Novellen in § 272 sind nicht erfasst.
+* Das Modul rechnet selbst mit den Stichtagen. Verfahren vor 2010 rechnet `IO.KonkursordnungUebergang`; die Novellen in § 272 sind nicht erfasst.
 
 ## Nicht modelliert
 
