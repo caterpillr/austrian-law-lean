@@ -31,6 +31,7 @@ ab 16. 7. 1964, 27. 11. 1969 und 1. 4. 2002, nicht ausgewertet).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000068/p52/abs1: Verordnungserlassung (Voraussetzungen, Anhörung), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * Die Voraussetzungen der Verordnung (Abs 1), Anhörung und Verständigung; Bedingungen und Auflagen einer Ausnahme (Abs 2).
 * §§ 47 bis 51 (Enteignung, Verfahren, Entschädigung, Betretung). Eine eigene Rückübereignungsregel enthält das Gesetz nicht;
   was sich aus dem sinngemäß anzuwendenden Eisenbahn-Enteignungsentschädigungsgesetz (§ 50 Abs 1) ergibt, ist nicht geprüft.

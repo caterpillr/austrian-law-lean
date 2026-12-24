@@ -32,6 +32,11 @@ jeweiligen Tag sagen die Funktionen `none`.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000303/p38/abs1: Antragstellung und Beilagen, Verfahrensablauf der Behörde ohne Frist, Zahl oder Ausnahme für die modellierten Fragen
+* @nicht-modelliert 20000303/p38/abs2: Zuständigkeit für Notwendigkeit und Umfang, Verfahrensablauf der Behörde ohne Frist, Zahl oder Ausnahme für die modellierten Fragen
+* @nicht-modelliert 20000303/p38/abs3: Bestimmung der Entschädigung durch Sachverständige nach dem EisbEG, das nicht gelesen ist
+* @nicht-modelliert 20000303/p38/abs7: Vollzug nach Erlag, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p38/abs8: Verweis auf das Verfahren nach dem EisbEG, das nicht gelesen ist
 * **COVID-19:** Lief die Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende `offen`
   (`mitHemmung`); die Rechtsfrage ist nicht geprüft.
 * § 36, § 37 (Enteignung und Entschädigung), § 38 Abs 1 bis 3, 7 und 8 (Verfahren, Vollzug), die Höhe des Rückersatzes und die Ratenzahlung des § 39 Abs 1 Satz 2 bis 5.

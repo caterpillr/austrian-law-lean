@@ -28,6 +28,7 @@ steht unter dem früheren Straßengesetz.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000303/p72/abs3: Entscheidung über privatrechtliche Ansprüche, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * § 72 Abs 3 (Entscheidung über privatrechtliche Ansprüche im Straferkenntnis); Verschulden nach § 5 VStG, Verjährung nach § 31 VStG; die Verweise auf §§ 1 Abs 2, 31 Abs 1, 34 Abs 3 und 45 sind als Paragraphennummern übernommen, ihr Inhalt ist nicht modelliert.
 -/
 

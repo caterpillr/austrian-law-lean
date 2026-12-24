@@ -34,6 +34,8 @@ Novelle LGBl. Nr. 82/1997) nennen §§ 19 und 20 nicht.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10000313/p20/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Bescheid bei verweigerter Zustimmung und Beseitigung
+* @nicht-modelliert 10000313/p20/abs5: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * § 20 Abs 3 (sinngemäße Geltung des Abs 1 an Gemeindestraßen), Abs 4 (Entscheidung der Behörde mit Auflagen und Befristungen, Beseitigungsauftrag) und Abs 5 (Kosten).
 * § 40a Abs 3 Z 5: Zustimmungen der Bundesstraßenverwaltung nach dem Bundesstraßengesetz 1971 gelten an übertragenen Straßen als Zustimmung nach § 20;
   bestehende Zustimmungen sind keine Eingabe.
@@ -128,6 +130,9 @@ inductive Anschluss where
     Benützbarkeit zu erwarten sind. Außerhalb darf sie zusätzlich nur erteilt werden, wenn die Aufschließung in wirtschaftlich
     vertretbarer Weise nur über die Verkehrsfläche des Landes möglich ist und für deren Leistungsfähigkeit keine Nachteile zu erwarten
     sind; dort wertet das Modell die Voraussetzungen des Abs 2 zuerst (feststehend schlägt offen).
+    Für Anschlüsse nichtöffentlicher Straßen an Verkehrsflächen der Gemeinde gilt Abs 1 sinngemäß (Abs 3): Dort ist „im Ortsgebiet“ einzugeben,
+    weil Abs 2 nicht verwiesen ist.
+    @key 10000313/p20/abs3
     @key 10000313/p20/abs1/satz2
     @key 10000313/p20/abs2/satz1 -/
 def anschlussZustimmung (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesflaeche leistungsNachteil : Wertung) : Anschluss :=

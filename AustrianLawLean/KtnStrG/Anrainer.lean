@@ -37,6 +37,11 @@ ohne frühere Fassung), für § 56 vor dem 1. 7. 2023 (frühere Fassung ab 10. 3
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000303/p50/t1/satz1: Gestaltungsgebot (nicht gefährdend, nicht störend), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p54/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p56/abs1: Ableitungsverbot und Schneeentfernung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000303/p56/abs2a: Behinderungsverbot; die Strafe dafür steht in `KtnStrG/Strafen.lean` (§ 72 Abs 1 lit b)
+* @nicht-modelliert 20000303/p56/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Beseitigungsauftrag auf Antrag der Straßenverwaltung
 * § 50 Satz 1 (Ausführung, die die Straße nicht gefährdet und das Straßenbild nicht stört), § 51 (Bäume, Sträucher und Hecken), § 55 (Benützung von Straßengut).
 * § 54 Abs 2 (Abstand bei Materiallagerung als Wertung der Beeinträchtigung), § 56 Abs 2a (Behinderung des Gemeingebrauchs; nur Tatsache der Tat) und Abs 3 (Beseitigung).
 -/
@@ -79,8 +84,8 @@ inductive Ergebnis where
 /-- **§ 50 Satz 2 und 3**: Stacheln und Stacheldraht an Einfriedungen, die nicht mehr als 200 cm vom Straßenrand entfernt sind, nur ab
     200 cm Höhe über der Straßenfläche und gefährdungsfrei. Ob die Anbringung jede Gefährdung ausschließt, sagt der Aufrufer (`gefaehrdungsfrei`).
     Weiter entfernte Einfriedungen regelt § 50 nicht.
-    @key 20000303/p50/satz2
-    @key 20000303/p50/satz3 -/
+    @key 20000303/p50/t1/satz2
+    @key 20000303/p50/t1/satz3 -/
 def stacheldraht (abstandCm hoeheCm : Nat) (gefaehrdungsfrei : Bool) : Ergebnis :=
   if 200 < abstandCm then .nichtErfasst
   else if 200 ≤ hoeheCm && gefaehrdungsfrei then .zulaessig else .verboten
