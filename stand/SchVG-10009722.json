@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "10009722",
+  "indizes": [
+    "70/01 Schulverwaltung, Schulaufsicht"
+  ],
+  "normen": [
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40197193",
+      "hash": "sha256:d676bfacedd9e6711107b0b35f99373b9b9bacd53f14492307f948a98b318c9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12122931",
+      "hash": "sha256:1d015a98bacb35d2e62007301f5e230a0f511fbdfc962b34cdd961d1ce8ecd8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12122932",
+      "hash": "sha256:6b6fdfc5e2025187f68deed4abfc1aa9b29ebabb5811fb940d895a55eab9212c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40197177",
+      "hash": "sha256:4f4935988af921a2bcfe62788ffd9702b804c540127f4f174dab42ef2d7c6597",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40197178",
+      "hash": "sha256:5e37169728f21fde6a434ec8ae326ec24a543b3370bda544bee20d1e011257c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40204233",
+      "hash": "sha256:ae4346d3ff9d91e72e8f88af733024a2a6bb97c764b8cd68a2b48825fe1964fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    }
+  ]
+}

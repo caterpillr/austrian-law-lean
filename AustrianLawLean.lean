@@ -1837,6 +1837,7 @@ import AustrianLawLean.Fragen.Schuelerbeihilfe
 import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
+import AustrianLawLean.Fragen.SchulNebengesetze
 import AustrianLawLean.Fragen.Schulorganisation
 import AustrianLawLean.Fragen.Schulversuche
 import AustrianLawLean.Fragen.Sonderabgaben
@@ -3090,6 +3091,8 @@ import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
+import AustrianLawLean.SchUGBKV.Dauer
+import AustrianLawLean.SchVG.Landesvertretung
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.SeilbG.Konzession
 import AustrianLawLean.SHGG.Anrechnung
