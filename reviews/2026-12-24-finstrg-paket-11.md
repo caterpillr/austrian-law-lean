@@ -82,3 +82,12 @@ OGH, VwGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 ## Veröffentlichte Ergebnisse, die sich ändern
 
 * Keine. Neun Fragen sind neu.
+
+## Prüfungen
+
+* **Build:** `lake build --wfail` aller Module, die `FinStrG.Geltung` importieren, nach dem Einmischen von main mit Paket 10 (336 Schritte): ohne Fehler und Warnung. Danach ein Beispiel in `GerichtUrteil` und der Name einer Frage geändert; beide Module neu gebaut.
+* **Mutation,** getötete von gültigen Mutanten: GerichtZustaendigkeit 83 von 87, GerichtErmittlung 43 von 43, GerichtSicherung 32 von 34, GerichtUrteil 56 von 61. Ein Überlebender zeigte ein fehlendes Beispiel in `gegenausfuehrungBis`; es ist ergänzt, und der Mutant ist beim zweiten Lauf getötet. Die übrigen zehn sind gleichwertig: vertauschte Seiten von `Wertung.und` oder einer Summe, der Strafrahmen im Muster von `zweiRichter`, auf den es bei Finanzvergehen nicht ankommt, und zwei Wohnsitze mit demselben ersten Tag in `zuletzt`.
+* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+* **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, Zitate mit Auslassung von Hand.
+* **Doppelte Satznamen:** keine neuen.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.

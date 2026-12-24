@@ -309,7 +309,7 @@ theorem finstrg_219_fristen_beispiele :
     let a : Ausfuehrung := ⟨false, false, ⟨2026, 12, 23⟩, some ⟨2026, 12, 21⟩⟩
     anmeldungBis k ⟨2026, 12, 7⟩ true none = some ⟨2026, 12, 10⟩ ∧ anmeldungBis k ⟨2026, 12, 7⟩ false (some ⟨2026, 12, 21⟩) = some ⟨2026, 12, 24⟩ ∧ anmeldungBis k ⟨2026, 12, 7⟩ false (some ⟨2026, 12, 22⟩) = some ⟨2026, 12, 28⟩ ∧
     ausfuehrungBis k a = some ⟨2027, 1, 20⟩ ∧ ausfuehrungBis k { a with gekuerzt := true, vollstaendig := some ⟨2027, 1, 13⟩ } = some ⟨2027, 2, 10⟩ ∧ ausfuehrungBis k { a with vertreten := true } = some ⟨2027, 1, 20⟩ ∧ ausfuehrungBis k { a with vertreten := true, vollstaendig := some ⟨2027, 1, 13⟩ } = some ⟨2027, 2, 10⟩ ∧
-    ausfuehrungBis k { a with vollstaendig := some ⟨2027, 1, 13⟩ } = some ⟨2027, 1, 20⟩ ∧ gegenausfuehrungBis k ⟨2026, 12, 21⟩ = ⟨2027, 1, 18⟩ ∧ gegenausfuehrungBis k ⟨2011, 1, 3⟩ = ⟨2011, 1, 31⟩ ∧ gegenausfuehrungBis k ⟨2010, 12, 31⟩ = ⟨2011, 1, 14⟩ := by
+    ausfuehrungBis k { a with vollstaendig := some ⟨2027, 1, 13⟩ } = some ⟨2027, 1, 20⟩ ∧ gegenausfuehrungBis k ⟨2026, 12, 21⟩ = ⟨2027, 1, 18⟩ ∧ gegenausfuehrungBis k ⟨2026, 12, 22⟩ = ⟨2027, 1, 19⟩ ∧ gegenausfuehrungBis k ⟨2011, 1, 3⟩ = ⟨2011, 1, 31⟩ ∧ gegenausfuehrungBis k ⟨2010, 12, 31⟩ = ⟨2011, 1, 14⟩ := by
   decide +kernel
 
 /-- **Befund:** Solange der nicht vertretenen Finanzstrafbehörde kein Urteil zugestellt ist, läuft keine Frist zur Anmeldung, und nach einer gekürzten Ausfertigung ohne die vollständige keine zur Ausführung. -/
