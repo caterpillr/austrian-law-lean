@@ -115,3 +115,14 @@ das Zitat aus 6 Ob 230/23a Rn 32; die Angaben zu den leeren Trefferlisten und zu
 | 7 (Docstring `erfasst`) | behoben. |
 | 8 (§ 55 VStG, Vorstrafen am Parameter) | behoben. |
 | 9 (Kleinigkeiten) | behoben. |
+
+## Schlussprüfung
+
+Ein weiterer Agent hat die Definitionen Satz für Satz mit den gespeicherten Gesetzestexten und den Entscheidungstexten verglichen;
+kein falsches Ergebnis. Ergänzt: ECLI der beiden OGH-Entscheidungen, Annahme zu anhängigen Verfahren (§ 29 Abs 5 BSG 1999) an
+`BSG.Strafen.entziehungZurZeit`, Vorbehalt Blutbestandteile in `frage_gewinn_nichtig`, kleine Textfehler.
+
+Mutationstest (`tools/mutiere.py`, vier Module): Ungebunden waren der 1. Jänner 2006, eine Strafe vom Entziehungstag selbst, die
+Trennung der Strafen nach Abs 1 und Abs 2 und `lebend` in `zahlungZurZeit`. Neu dazu: `entzug_zeitgrenze_2006`,
+`strafe_am_entziehungstag` (beide Gesetze), je ein weiterer Fall in `GSG.Strafen.entzug_ausgaenge` und `zahlung_zeitgrenze`.
+Übrig bleibt je Gesetz nur die vertauschte Reihenfolge in `Wertung.oder`, die am Ergebnis nichts ändert.

@@ -25,7 +25,8 @@ Zitat (RIS, geltende Fassung):
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026 beim OGH (`Justiz`, Suchworte ‚Blutsicherheitsgesetz‘, Rechtssätze und Text): ein Treffer,
-OGH 4 Ob 183/20w (26. November 2020, Dokumentnummer `JJT_20201126_OGH0002_0040OB00183_20W0000_000`, Blutplasmaspende).
+OGH 4 Ob 183/20w (26. November 2020, Dokumentnummer `JJT_20201126_OGH0002_0040OB00183_20W0000_000`,
+ECLI:AT:OGH0002:2021:E130205, Blutplasmaspende).
 Entschieden wurde über einen Sicherungsantrag in einem Lauterkeitsstreit: Das Rekursgericht hielt es für vertretbar,
 pauschalierte Aufwandersätze für Reisekosten und Zeitaufwand von 25 EUR je Plasmaspende als mit § 8 Abs 4 BSG 1999 vereinbar
 anzusehen (Rn 11); der OGH sah darin keine aufzugreifende Fehlbeurteilung und wies den Revisionsrekurs zurück (Rn 12 bis 19),

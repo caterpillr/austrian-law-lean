@@ -230,6 +230,15 @@ theorem z4_eine_strafe :
     entziehungZ4 { jahr := 2020, monat := 1, tag := 1 } [ ⟨{ jahr := 2019, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2021, monat := 1, tag := 1 }, 100⟩ ] = .nein := by
   decide
 
+/-- Innenrand: Eine Strafe vom Tag der Entziehung selbst zählt mit, auch neben einer älteren Strafe (`offen`) und beim Abstand
+zwischen den Strafen. -/
+theorem strafe_am_entziehungstag :
+    entziehungZ4 { jahr := 2020, monat := 1, tag := 1 }
+        [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2020, monat := 1, tag := 1 }, 100⟩ ] = .offen ∧
+    (abErster { jahr := 2020, monat := 1, tag := 1 } ⟨{ jahr := 2018, monat := 1, tag := 1 }, 100⟩
+        [ ⟨{ jahr := 2020, monat := 1, tag := 1 }, 100⟩ ]).length = 1 := by
+  decide
+
 /-- Eine weitere Strafe in der Liste hebt ein `ja` nach Z 4 nie auf. -/
 theorem weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : Strafe) (l : List Strafe) (h : entziehungZ4 e l = .ja) :
     entziehungZ4 e (s :: l) = .ja := by
@@ -245,11 +254,14 @@ theorem weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : Strafe) (l : List Stra
     · exact h2
   simp [entziehungZ4, h3]
 
-/-- Ab 2008: Z 3 allein führt zu `ja`, ohne Strafen ist das Ergebnis `nein`. -/
+/-- Ab 2008: Z 3 allein führt zu `ja`, ohne Strafen ist das Ergebnis `nein`. Zwei Strafen nach Abs 1 genügen nicht: Sie zählen nur
+für Z 3, nicht für Z 4. -/
 theorem entzug_ausgaenge :
     entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2010, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩ ] [] = some .ja ∧
     entziehungZurZeit { jahr := 2018, monat := 6, tag := 1 } [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2010, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩ ] [] = some .offen ∧
-    entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [] [] = some .nein := by
+    entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [] [] = some .nein ∧
+    entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 }
+        [ ⟨{ jahr := 2010, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩ ] [] = some .nein := by
   decide
 
 /-- Zeitgrenze des Strafrahmens: am 28. April 2017 nicht festgestellt, am 29. April 2017 der Rahmen von 7 270 Euro, bei zwei

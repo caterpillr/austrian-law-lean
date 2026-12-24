@@ -65,6 +65,7 @@ open GSG.Spende in
 Ersatz ihrer Auslagen. Ist die Zahlung wirksam?
 **Antwort:** Nein, soweit es ein Gewinn ist. Nach § 4 Abs 6 GSG ist ein finanzieller Gewinn verboten und das Rechtsgeschäft
 nichtig. Eine angemessene Entschädigung für Verdienstentgang und Auslagen eines lebenden Spenders bleibt nach § 4 Abs 7 erlaubt.
+Vorausgesetzt ist, dass die Zellen keine Blutbestandteile sind (§ 1 Abs 3 Z 2 GSG; dort gilt das Gewinnverbot des § 8 Abs 4 BSG 1999).
 Das Modell führt den Gewinn als eigenen Zweck (`gewinn`); wo die Grenze zwischen Entschädigung und Gewinn liegt, sagt der Wortlaut
 nicht. -/
 theorem frage_gewinn_nichtig :

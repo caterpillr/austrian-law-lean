@@ -174,7 +174,8 @@ def entziehungZ4 (entziehung : Datum) (schwere : List Strafe) : Wertung :=
   lesarten (2 ≤ (schwere.filter (imFenster entziehung)).length)
     (schwere.any fun erste => 2 ≤ (abErster entziehung erste schwere).length)
 
-/-- Die Entziehung nach § 20 (Z 3 oder Z 4) ab dem 1. Jänner 2006 (Titelliste); vorher `none`. -/
+/-- Die Entziehung nach § 20 (Z 3 oder Z 4) ab dem 1. Jänner 2006 (§ 29 Abs 4); vorher `none`. Annahme: Das Verfahren
+war am 31. Dezember 2005 nicht schon anhängig, sonst gilt die frühere Rechtslage weiter (§ 29 Abs 5). -/
 def entziehungZurZeit (entziehung : Datum) (abs1 : List Strafe) (abs2 : List Strafe) : Option Wertung :=
   if Datum.le { jahr := 2006, monat := 1, tag := 1 } entziehung then
     some (Wertung.oder (entziehungZ3 entziehung abs1) (entziehungZ4 entziehung abs2))
@@ -286,6 +287,23 @@ theorem entzug_ausgaenge :
     entziehungZurZeit { jahr := 2010, monat := 6, tag := 1 } [ ⟨{ jahr := 2008, monat := 1, tag := 1 }, 500000⟩, ⟨{ jahr := 2009, monat := 1, tag := 1 }, 500000⟩ ] [] = some .ja ∧
     entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [] [ ⟨{ jahr := 2002, monat := 1, tag := 1 }, 0⟩, ⟨{ jahr := 2004, monat := 1, tag := 1 }, 0⟩ ] = some .offen ∧
     entziehungZurZeit { jahr := 2010, monat := 6, tag := 1 } [] [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩ ] = some .nein := by
+  decide
+
+/-- Zeitgrenze des § 20: Am 1. Jänner 2006 ist die Entziehung festgestellt. Strafen nach Abs 1 zählen nur für Z 3: Zwei solche
+Strafen ohne die nötige Summe führen zu `nein`, obwohl zwei Strafen nach Abs 2 genügen würden. -/
+theorem entzug_zeitgrenze_2006 :
+    entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 }
+        [ ⟨{ jahr := 2004, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2005, monat := 1, tag := 1 }, 100⟩ ] [] = some .nein ∧
+    entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 } []
+        [ ⟨{ jahr := 2004, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2005, monat := 1, tag := 1 }, 100⟩ ] = some .ja := by
+  decide
+
+/-- Innenrand: Eine Strafe vom Tag der Entziehung selbst zählt mit, in der Rückschau und beim Abstand zwischen den Strafen. -/
+theorem strafe_am_entziehungstag :
+    entziehungZ4 { jahr := 2010, monat := 6, tag := 1 }
+        [ ⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, ⟨{ jahr := 2010, monat := 6, tag := 1 }, 0⟩ ] = .ja ∧
+    (abErster { jahr := 2010, monat := 6, tag := 1 } ⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩
+        [ ⟨{ jahr := 2010, monat := 6, tag := 1 }, 0⟩ ]).length = 1 := by
   decide
 
 /-- Eine weitere schwere Strafe in der Liste hebt ein `ja` nach § 20 Z 4 nie auf. -/
