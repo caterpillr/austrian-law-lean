@@ -219,11 +219,16 @@ def dreiViertelKapital (jaKapital vertretenesKapital : Nat) : Bool :=
 def satzungsaenderungBeschlossen (ja nein jaKapital vertretenesKapital : Nat) : Bool :=
   einfacheMehrheit ja nein && dreiViertelKapital jaKapital vertretenesKapital
 
+/-- Fünf vom Hundert des Grundkapitals, für die Minderheitsrechte (§§ 105 Abs 3, 196 Abs 2, 206 Abs 2): die Anteile erreichen
+    sie. Ein Grundkapital von null gibt es nicht (§ 7); dann ist nichts erreicht. -/
+def fuenfVomHundert (anteil grundkapital : Nat) : Bool :=
+  decide (0 < grundkapital) && decide (grundkapital ≤ 20 * anteil)
+
 /-- § 105 Abs 3: Aktionäre können die Einberufung der Hauptversammlung verlangen, wenn ihre Anteile zusammen
     fünf vom Hundert des Grundkapitals erreichen und sie die Aktien seit mindestens drei Monaten halten.
     Ein Grundkapital von null gibt es nicht (§ 7); damit genügt auch kein Anteil von null. -/
 def einberufungVerlangen (anteil grundkapital besitzMonate : Nat) : Bool :=
-  decide (0 < grundkapital) && decide (grundkapital ≤ 20 * anteil) && decide (3 ≤ besitzMonate)
+  fuenfVomHundert anteil grundkapital && decide (3 ≤ besitzMonate)
 
 /-- § 84 Abs 2: Ein Vorstandsmitglied, das seine Obliegenheiten verletzt, haftet der Gesellschaft, es sei
     denn, es beweist, dass es die Sorgfalt eines ordentlichen und gewissenhaften Geschäftsleiters
@@ -322,5 +327,11 @@ theorem mehrheiten_beispiele :
 theorem ag_ist_unternehmer :
     UGB.Unternehmer.istUnternehmer { rechtsform := .kapitalgesellschaftOderAehnlich } = true :=
   UGB.Unternehmer.kraftRechtsform_ist_unternehmer _ rfl
+
+/-- § 105 Abs 3, § 196 Abs 2, § 206 Abs 2: genau ein Zwanzigstel genügt, auch bei sehr kleinem Grundkapital; darunter und
+    bei Grundkapital null nicht. -/
+theorem fuenf_vom_hundert_grenze :
+    fuenfVomHundert 1 20 = true ∧ fuenfVomHundert 1 1 = true ∧ fuenfVomHundert 1 21 = false
+      ∧ fuenfVomHundert 0 0 = false := by decide
 
 end AustrianLawLean.AktG.Grundzuege

@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Unlautere Geschäftspraktiken (§§ 1, 1a, 2, 39 UWG samt Anhang)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. UWG § 1 (`NOR40279746`), § 1a (`NOR40279747`),
+Fassung: RIS, geltende Fassung am 4. Dezember 2026. UWG (Gesetzesnummer `10002665`): § 1 (`NOR40279746`), § 1a (`NOR40279747`),
 § 2 (`NOR40279748`), § 39 (`NOR12033612`), Anhang (Anl. 1, `NOR40279754`). Die Fassungen von § 1, § 1a,
 § 2 und Anhang gelten seit 27. September 2026 (BGBl. I Nr. 58/2026).
 
@@ -192,12 +192,15 @@ Parameter. Stütze im inländischen Recht: OGH 4 Ob 68/18f (ohne weitere Beurtei
 
 ## Nicht modelliert
 
-* Der Inhalt der einzelnen Ziffern des Anhangs (nur ihre Nummer und ihre Zuordnung zu irreführend oder
-  aggressiv), § 2 Abs 3 (Verwechslungsgefahr, Verhaltenskodex, Umweltaussagen, irrelevante Vorteile),
-  Abs 5 und Abs 6a bis 6c (Ranking, Bewertungen, Vergleichsdienste), § 1a Abs 2 (Gesichtspunkte der
-  Feststellung), § 1 Abs 4 (Begriffsbestimmungen), § 1 Abs 6 (Vorrang von Unionsvorschriften), § 2 Abs 7.
+* Der Inhalt der einzelnen Ziffern des Anhangs (nur ihre Nummer und ihre Zuordnung zu irreführend oder aggressiv).
+  § 2 Abs 3 bis 5 und 6a bis 6c rechnet `UWG.Irrefuehrung`, § 2 Abs 7 `UWG.VergleichUndMedien`.
+* @nicht-modelliert p1/t1: Redaktionelle Anmerkung des RIS, kein Normtext.
+* @nicht-modelliert p1/abs4/satz1: Einleitung der Begriffsbestimmungen, siehe `UWG.Irrefuehrung`.
+* @nicht-modelliert p1a/abs2: Gesichtspunkte für die Beurteilung (Ort, Drohung, Notlage, Hindernisse); das Gesetz gewichtet sie nicht.
+* @nicht-modelliert p1a/abs4/satz2: Die Nichtigkeit der Vereinbarung zeigt der Ausgang `schwarzeListeBuchungsplattform` an.
+* @nicht-modelliert p39/abs1, p39/abs2: Bilder zählen wie Worte, und Kleingedrucktes schützt nicht; das prüft, wer `unrichtigeAngabe` angibt.
 * Der Beweis selbst; nur die Verteilung der Beweislast nach § 1 Abs 5 ist ein Parameter.
-* Übergangsrecht zur Fassung vom 27. September 2026.
+* Übergangsrecht zur Fassung vom 27. September 2026, siehe `UWG.Irrefuehrung.warenansprueche`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -256,7 +259,8 @@ inductive Massstab where
 
 /-- § 1 Abs 2 Satz 1 und 2: Maßstab der Beurteilung. Die Gruppeneigenschaften sind Parameter.
     Die Voraussetzungen des Satzes 2 (vorhersehbar, nur eine eindeutig identifizierbare Gruppe, besonders
-    schutzbedürftig) gibt der Aufrufer als Parameter vor. -/
+    schutzbedürftig) gibt der Aufrufer als Parameter vor.
+    * @key p1/abs2/satz1-2 -/
 def massstab (wendetSichAnGruppe vorhersehbarSchutzbeduerftigeGruppe : Bool) : Massstab :=
   if vorhersehbarSchutzbeduerftigeGruppe then .schutzbeduerftigeGruppe
   else if wendetSichAnGruppe then .durchschnittlichesGruppenmitglied
@@ -323,30 +327,34 @@ structure Praktik where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 6: die Informationen, die bei einer Aufforderung zum Kauf fehlen (weder angegeben noch
-    entbehrlich). Ohne Aufforderung zum Kauf: keine. -/
+    entbehrlich). Ohne Aufforderung zum Kauf: keine.
+    * @key p2/abs6 -/
 def fehlendeInfos (p : Praktik) : List Info :=
   if p.aufforderungZumKauf then
     alleInfos.filter fun i => !(p.angegeben.contains i) && !(p.entbehrlich.contains i)
   else []
 
-/-- § 2 Abs 4: wesentliche Informationen werden vorenthalten (§ 2 Abs 6 oder sonst). Die Auslassung nach Abs 6 ist eine Tatsache,
-    das sonstige Fehlen wesentlicher Informationen eine Wertung (Kleene-`oder`): Fehlt nach Abs 6 etwas, steht das Ergebnis fest. -/
-def informationenVorenthaltenW (p : Praktik) : Wertung :=
-  Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) p.sonstWesentlichesFehlt
+/-- § 2 Abs 4: wesentliche Informationen werden vorenthalten (§ 2 Abs 6 oder sonst), mit `w` anstelle der Wertung
+    `sonstWesentlichesFehlt`. Die Auslassung nach Abs 6 ist eine Tatsache, das sonstige Fehlen wesentlicher Informationen eine
+    Wertung (Kleene-`oder`): Fehlt nach Abs 6 etwas, steht das Ergebnis fest. -/
+def informationenVorenthaltenG (p : Praktik) (w : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) w
 
 /-- § 2: irreführend im Sinn von Abs 1 (unrichtige oder täuschende Angabe, die zu einer Entscheidung
     veranlasst) oder Abs 4 (wesentliche Informationen vorenthalten, die zu einer Entscheidung
-    veranlassen), mit `w` anstelle der Wertung `sonstWesentlichesFehlt`. Der Anhang (Abs 2) steht in `einordnung` davor. -/
+    veranlassen), mit `w` anstelle der Wertung `sonstWesentlichesFehlt`. Der Anhang (Abs 2) steht in `einordnung` davor.
+    * @key p2/abs1 -/
 def irrefuehrendG (p : Praktik) (w : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool p.veranlasstEntscheidung)
     (Wertung.oder (Wertung.ofBool (p.unrichtigeAngabe || p.taeuscht))
-      (Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) w))
+      (informationenVorenthaltenG p w))
 
 /-- § 2: irreführend im Sinn von Abs 1 oder 4 (`irrefuehrendG` mit der Wertung der Praktik). `offen`, wenn es an
     `sonstWesentlichesFehlt` hängt. -/
 def irrefuehrendNachAbs1Oder4W (p : Praktik) : Wertung := irrefuehrendG p p.sonstWesentlichesFehlt
 
-/-- § 1a Abs 1: aggressiv. -/
+/-- § 1a Abs 1: aggressiv.
+    * @key p1a/abs1 -/
 def aggressivNachAbs1 (p : Praktik) : Bool :=
   p.beeintraechtigtFreiheit && p.veranlasstEntscheidung
 
@@ -373,7 +381,11 @@ inductive Einordnung where
   deriving DecidableEq, Repr
 
 /-- Einordnung nach §§ 1, 1a, 2 samt Anhang, mit `w` anstelle der Wertung `sonstWesentlichesFehlt`: zuerst der Anhang (§ 2 Abs 2,
-    § 1a Abs 3 und 4), dann § 2 Abs 1 und 4, dann § 1a Abs 1, dann die Generalklausel. -/
+    § 1a Abs 3 und 4), dann § 2 Abs 1 und 4, dann § 1a Abs 1, dann die Generalklausel.
+    * @key p1/abs3
+    * @key p1a/abs3
+    * @key p1a/abs4/satz1
+    * @key p2/abs2 -/
 def einordnungG (p : Praktik) (w : Wertung) : Einordnung :=
   match p.anhangZiffer.bind anhangArt with
   | some .irrefuehrend => .schwarzeListeIrrefuehrend
@@ -402,7 +414,8 @@ def unlauterG (p : Praktik) (w : Wertung) : Wertung :=
 /-- § 1 Abs 1: unlautere Geschäftspraktik oder sonstige unlautere Handlung (`unlauterG` mit der Wertung der Praktik). -/
 def unlauterW (p : Praktik) : Wertung := unlauterG p p.sonstWesentlichesFehlt
 
-/-- § 1 Abs 1 Z 1: Anspruch wegen Beeinträchtigung des Wettbewerbs. -/
+/-- § 1 Abs 1 Z 1: Anspruch wegen Beeinträchtigung des Wettbewerbs.
+    * @key p1/abs1/z1 -/
 def anspruchZ1W (p : Praktik) : Wertung := Wertung.und (unlauterW p) (Wertung.ofBool p.beeintraechtigtWettbewerb)
 
 /-- § 1 Abs 1 Z 2 nach dem Wortlaut allein: Anspruch wegen Verstoßes gegen die berufliche Sorgfalt und
@@ -425,20 +438,24 @@ def istAnhangPraktik (p : Praktik) : Bool :=
 /-- § 1 Abs 1 Z 2 in der Lesart des Unionsrechts (EuGH C-435/11 Rn 38, C-515/12 Rn 31, siehe
     Spannungen): Eine Praktik des Anhangs ist ohne Prüfung nach Art 5 bis 9 der Richtlinie unlauter, also
     auch ohne Sorgfaltswidrigkeit und wesentliche Beeinflussung; sonst gilt der Wortlaut. Die Sorgfaltswidrigkeit ist eine
-    Wertung (Kleene), die Beeinflussung eine Tatsache: Ohne wesentliche Beeinflussung steht fest, dass die Z 2 ausscheidet. -/
+    Wertung (Kleene), die Beeinflussung eine Tatsache: Ohne wesentliche Beeinflussung steht fest, dass die Z 2 ausscheidet.
+    * @key p1/abs1/z2 -/
 def anspruchZ2W (p : Praktik) : Wertung :=
   Wertung.und (unlauterW p)
     (Wertung.oder (Wertung.ofBool (istAnhangPraktik p)) (Wertung.und (Wertung.ofBool p.beeinflusstVerbraucher) p.sorgfaltswidrig))
 
-/-- § 1 Abs 1: Anspruch auf Unterlassung (Z 1 oder Z 2). -/
+/-- § 1 Abs 1: Anspruch auf Unterlassung (Z 1 oder Z 2).
+    * @key p1/abs1/satz1 -/
 def unterlassungsanspruchW (p : Praktik) : Wertung := Wertung.oder (anspruchZ1W p) (anspruchZ2W p)
 
-/-- § 1 Abs 1: Schadenersatz im Sinne des § 16 nur „bei Verschulden“. -/
+/-- § 1 Abs 1: Schadenersatz im Sinne des § 16 nur „bei Verschulden“.
+    * @key p1/abs1/s1 -/
 def schadenersatzanspruchW (p : Praktik) (verschulden : Bool) : Wertung :=
   Wertung.und (Wertung.ofBool verschulden) (unterlassungsanspruchW p)
 
 /-- § 1 Abs 5: Der Unternehmer muss die Richtigkeit seiner Tatsachenbehauptungen beweisen, wenn das
-    Verlangen im Einzelfall angemessen erscheint (Parameter `angemessen`). -/
+    Verlangen im Einzelfall angemessen erscheint (Parameter `angemessen`).
+    * @key p1/abs5 -/
 def unternehmerBeweistRichtigkeit (angemessen : Bool) : Bool := angemessen
 
 /-- Der Anhang hat 49 Ziffern: 39 irreführende, 9 aggressive und die Z 32. -/
@@ -578,7 +595,7 @@ theorem irrefuehrend_wie_bisher (p : Praktik) (h : p.sonstWesentlichesFehlt ≠ 
     irrefuehrendNachAbs1Oder4W p =
       Wertung.ofBool (p.veranlasstEntscheidung &&
         (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) := by
-  unfold irrefuehrendNachAbs1Oder4W irrefuehrendG
+  unfold irrefuehrendNachAbs1Oder4W irrefuehrendG informationenVorenthaltenG
   revert h
   generalize p.sonstWesentlichesFehlt = w
   cases w <;> cases p.veranlasstEntscheidung <;> cases p.unrichtigeAngabe <;> cases p.taeuscht <;>
@@ -668,7 +685,7 @@ theorem unlauter_feststehend_schlaegt_offen (p : Praktik)
   · exact hc (by simp [h])
   · exact hc (by simp [h])
   · have hi : irrefuehrendG p p.sonstWesentlichesFehlt = .ja := by
-      unfold irrefuehrendG
+      unfold irrefuehrendG informationenVorenthaltenG
       rcases h with h | h | h
       · simp [hv, h, Wertung.und, Wertung.oder, Wertung.ofBool]
       · simp [hv, h, Wertung.und, Wertung.oder, Wertung.ofBool]

@@ -8,6 +8,17 @@
       "kurz": "UWG",
       "gesetzesnummer": "10002665",
       "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40218109",
+      "ohne_normtext": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40279746",
       "hash": "sha256:2a11c1ef34c57481ec55d71e603a02b41dd0492b1cb19f779d11bf753e645733",
@@ -15,7 +26,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Sonnenbrot.lean",
-        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean",
+        "AustrianLawLean/UWG/Irrefuehrung.lean"
       ],
       "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026)"
     },
@@ -44,9 +56,16 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Sonnenbrot.lean",
-        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean",
+        "AustrianLawLean/UWG/Irrefuehrung.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
       ],
-      "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026); Abs 1, 2, 4, 6 zitiert"
+      "notiz": "ab 27.9.2026 (BGBl. I Nr. 58/2026); Abs 1, 2, 4, 6 zitiert",
+      "historisch": [
+        "NOR40091888",
+        "NOR40169932",
+        "NOR40245448"
+      ]
     },
     {
       "kurz": "UWG",
@@ -84,7 +103,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UWG/Ansprueche.lean"
+        "AustrianLawLean/UWG/Ansprueche.lean",
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
       ],
       "notiz": "Abs 1 bis 3 und 5 zitiert"
     },
@@ -99,7 +119,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Sonnenbrot.lean",
-        "AustrianLawLean/UWG/Ansprueche.lean"
+        "AustrianLawLean/UWG/Ansprueche.lean",
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
       ],
       "notiz": "nur Abs 1 und 2 zitiert"
     },
@@ -170,6 +191,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean",
         "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
       ],
       "notiz": "Geschäftsgeheimnis"
@@ -185,6 +207,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean",
         "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
       ],
       "notiz": "Rechtswidrigkeit"
@@ -201,9 +224,358 @@
       "dateien": [
         "AustrianLawLean/Fragen/Meinung.lean",
         "AustrianLawLean/StGG/Schranken.lean",
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean",
         "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
       ],
       "notiz": "Ausnahmen, Meinungsfreiheit und Aufdeckung"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40212407",
+      "hash": "sha256:851e0ea1c7b3c9980504baf5c303c27f5a86b705b07c4e66d0a89a6364423676",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26f",
+      "dokumentnummer": "NOR40212412",
+      "hash": "sha256:9dbbede4558de8713329363de3d9af63cf1bd04d9c35a02364c0092aeddd7ee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26g",
+      "dokumentnummer": "NOR40212413",
+      "hash": "sha256:c719bab76a5ca30f211048607c5d6825b3fa8f0d61ec1fabbd5a1e70823650c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26h",
+      "dokumentnummer": "NOR40212414",
+      "hash": "sha256:ea25b17478639b994bac0c46a342c9cd961e304fcb8ce229d19e7475442c2aa7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26e",
+      "dokumentnummer": "NOR40245458",
+      "hash": "sha256:6bdca5b8ed77f9053005ba15376b0b81dc8acd3835a5916617321d79f253dce1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12033583",
+      "hash": "sha256:1f036c7dc0e5ac6a4c8832088f7afa9fa9ac869d1d5386137b96ed289556f4a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40091891",
+      "hash": "sha256:bb92f56587d0c1cc33f0e219f8f99f2bbc810fc573e193e8b75c4d70ae52250f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40091892",
+      "hash": "sha256:c521d816fca3c99e7134ab44a8063b0a4b0369bcdcdf05881ca55901a0ada658",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40091893",
+      "hash": "sha256:763c6aa7f6cc76115904f11e54da6749092283a454f6183474f780d63956c710",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40091894",
+      "hash": "sha256:1f6f4d79f21d1adc3a1e32fb536152b502f1d17246fbe6c9fdf8bda1766cb089",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40091898",
+      "hash": "sha256:ecee457d07e1f8e8a54d55ec77ee5051d0128666201ce8b2c20b46ebc27566e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40245463",
+      "hash": "sha256:b03a8ad547a8f6467188bd50a4e390ec0e4443354f93b556be122cfca0941b78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40245464",
+      "hash": "sha256:1c5465d157927cac2ed2221dc7f9ea655683a0df7259e9766e7bb1ca8ebc61bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40254205",
+      "hash": "sha256:ed6aa88b9cbb3fa3721ef4db9fcf9edaf4cb3622c13b5ec282129418a8fd56e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ],
+      "historisch": [
+        "NOR12033584"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254206",
+      "hash": "sha256:160df8f1d91ebd4a70dcbafb6ae7e7359ecb70dffe3b1b9f5d57a4e14b069519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ],
+      "historisch": [
+        "NOR12033585"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40091890",
+      "hash": "sha256:fc45f914799263b66677ed76de0d459942368222a1060b14a55a4006c6a09114",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40245449",
+      "hash": "sha256:d8e483a73f31d9ac355d40eb97bc17123a01e9de192a5e89986fbc2e3185ca87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ],
+      "historisch": [
+        "NOR40091889"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12033590",
+      "hash": "sha256:7a66785f7a05d581f98da3b1c7a2d4b6a9caba0bf3eebdaea4f3598e39c1bbce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12033593",
+      "hash": "sha256:250b8de9a1a8130910e9558d3aee429d5027d9da3d89fc916677ca3c7d645650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40245452",
+      "hash": "sha256:51c79e9ded953a627eb85a40ed85c03bb53c1cc2ce47d0134abe61be3625747f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40245454",
+      "hash": "sha256:54bd404004f097e19775d77f192d914ae3d94fd07bf27873ae551a5b399f13cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40245456",
+      "hash": "sha256:9e0c5e2bec7e9f1d3bcec6701ffa36a8416cdabdd65c66ae1aeafdb19bb3a3a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12033597",
+      "hash": "sha256:28c80c13911028146d8ba56f975369a0e45ff1699bf98f541450cd374e390939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12033599",
+      "hash": "sha256:8e79767404541a963d67a40482fa0ee52e223f7cdb76a8f0b0d8a1d1e1d87f95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40212404",
+      "hash": "sha256:352a88ea33a4658fa30ae27b997c61754e5a223b02ef82b47b8632f4a31ee875",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40245457",
+      "hash": "sha256:0d64b42c195dc5d989085ef7d872547af789d4ce9a1eb38bd6e554a9faf81286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -212,7 +584,9 @@
       "norm": "UWG §2",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/UWG/Geschaeftspraktik.lean"
+        "AustrianLawLean/UWG/Geschaeftspraktik.lean",
+        "AustrianLawLean/UWG/Irrefuehrung.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
       ]
     },
     {
@@ -237,9 +611,791 @@
       "norm": "UWG §26b",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean",
         "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
       ],
       "notiz": "OGH RS0133480, RS0133481, RS0133483, RS0135255, RS0133484 (Geschäftsgeheimnis); zu § 26d keine Rechtssätze gefunden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26g",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26h",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/GeheimnisAnsprueche.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §11",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §19",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §22",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §23",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §2a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §2a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §2a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean",
+        "AustrianLawLean/UWG/VergleichUndMedien.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/Irrefuehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §14a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §14a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §14a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §17",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §18",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §20",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §7a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §7a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §7a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/HaftungUndFristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §21",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §24",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §25",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/UWG/VerfahrenUndVeroeffentlichung.lean"
+      ]
     }
   ]
 }

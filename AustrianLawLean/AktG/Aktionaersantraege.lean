@@ -238,7 +238,7 @@ def haftungFuerBekanntmachung110 (tag : Datum) (schadenAlleinAusBekanntmachung :
 theorem antragsrecht_wie_grundzuege109 (a g m : Nat) :
     antragsrecht109 a g m none = AustrianLawLean.AktG.Grundzuege.einberufungVerlangen a g m := by
   have h : (decide (g * 50 ≤ 1000 * a) : Bool) = decide (g ≤ 20 * a) := decide_eq_decide.mpr (by omega)
-  unfold antragsrecht109 AustrianLawLean.AktG.Grundzuege.einberufungVerlangen
+  unfold antragsrecht109 AustrianLawLean.AktG.Grundzuege.einberufungVerlangen AustrianLawLean.AktG.Grundzuege.fuenfVomHundert
   rw [show schwellePromille 50 none = 50 from rfl, h]
 
 /-- **Schwelle an der Grenze:** genau 5 % und drei Monate genügen; ein Cent weniger oder zwei Monate nicht; die Satzung kann senken, nicht erhöhen. -/
