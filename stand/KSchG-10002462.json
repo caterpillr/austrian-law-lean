@@ -86,6 +86,7 @@
         "AustrianLawLean/KSchG/Reihenfolge.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/KSchG/RuecktrittAblauf.lean",
+        "AustrianLawLean/KSchG/RuecktrittFristende.lean",
         "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
@@ -99,8 +100,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+        "AustrianLawLean/KSchG/RuecktrittFristende.lean"
       ]
     },
     {
