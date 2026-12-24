@@ -71,10 +71,13 @@ Abgefragt am 24. Dezember 2026 (Justiz, nur Rechtssätze): Norm `MSchG §15n` (2
 
 ## Lesarten
 
-1. „Ablauf von vier Wochen nach Beendigung“: Der letzte geschützte Tag ist der 28. Tag nach dem letzten Tag der Karenz oder
-   Teilzeit (§ 902 Abs 2 ABGB). Der Zeitraum ist ein bloßer Zeitablauf und wird nicht auf einen Werktag verschoben.
+1. ‚Ablauf von vier Wochen nach Beendigung‘: Der letzte geschützte Tag ist der 28. Tag nach dem letzten Tag der Karenz oder
+   Teilzeit (§ 902 Abs 2 ABGB). Der Zeitraum ist ein bloßer Zeitablauf und wird nicht auf einen Werktag verschoben. Die
+   Gegenlesart (Verschiebung eines Endes an einem freien Tag, § 903 ABGB) folgt das Modell nicht, weil am Ende keine Handlung
+   hängt.
 2. „frühestens jedoch vier Monate vor Antritt“: derselbe Tag vier Monate davor zählt schon. Ist der Antritt ein Monatsletzter, ist bis
-   zum Monatsletzten des Zielmonats offen.
+   zum Monatsletzten des Zielmonats offen (gleiche Tageszahl wie in § 902 Abs 2 ABGB gegen Zählung von Monatsende zu
+   Monatsende).
 3. „Ablauf des vierten Lebensjahres“: der Vortag des vierten Geburtstags oder der Geburtstag selbst; dazwischen offen.
 4. Beginnt die Teilzeit erst nach dem Ablauf des vierten Lebensjahres, ist offen, ob Abs 1 vor dem Ende seiner Höchstdauer
    schon mit der Bekanntgabe schützt: Abs 1 schließt es nicht aus, Abs 2 regelt diesen Fall gesondert.
@@ -113,6 +116,7 @@ der Teilzeitbeschäftigung gegeben und während des außergerichtlichen und des 
   Ausstellung der Begründung durch den Dienstgeber (Abs 2 Sätze 5 und 6: ohne Belang für die Wirksamkeit).
 * § 15c Abs 4 (Adoption und Pflege: Mitteilung statt Bekanntgabe der Schwangerschaft), § 15e (geringfügige Beschäftigung),
   § 15q (spätere Geltendmachung), Anspruch, Dauer und Meldefristen der Karenz und Teilzeit selbst (§§ 15 bis 15m), die
+  Karenz an Stelle der Teilzeit (§ 15m), die längere Karenz bei Adoption und Pflege (§ 15c Abs 2 Z 3, Abs 3), die
   Kündigungsschutzregeln des VKG (siehe `VKG/Karenz`) und der Länder, befristete Dienstverhältnisse (§ 10a), Teilzeit bei einem
   anderen Dienstgeber (OGH RS0111912, zum früheren § 15c).
 * § 15b Abs 7: Die aufgeschobene Karenz hat eine eigene Anfechtung mit derselben Begründungsfrist von fünf Kalendertagen;
@@ -188,7 +192,8 @@ inductive Karenzart where
     `letzter` noch von der Erstreckung des Schutzes erfasst? Gemeint ist die Karenz nach § 15 Abs 1 und 3 oder ein Karenzteil
     nach § 15a. `none`: Geburt vor dem 1. Juli 2004, Tag vor dem Antritt (dazu sagt diese Funktion nichts), eine vereinbarte
     Karenzierung (RS0124516: sie erstreckt nichts), ein letzter Tag vor dem Antritt oder nach dem zweiten Geburtstag (so lange
-    dauert diese Karenz nicht, §§ 15 Abs 1, 1a, 3a, 15a Abs 1; aufgeschobene Karenz nach § 15b ist nicht modelliert). -/
+    dauert die Karenz der leiblichen Mutter nicht, §§ 15 Abs 1, 1a, 3a, 15a Abs 1; aufgeschobene Karenz nach § 15b und die
+    längere Karenz von Adoptiv- und Pflegemüttern nach § 15c Abs 2 Z 3 und Abs 3 sind nicht modelliert). -/
 def karenzSchutz (geburt antritt letzter tag : Datum) (art : Karenzart) : Option Wertung :=
   if !anwendbar geburt tag || art == .vereinbartAusserhalb || Datum.lt antritt geburt || Datum.lt tag antritt
       || Datum.lt letzter antritt
@@ -240,7 +245,8 @@ example :
   decide
 
 /-- **§ 15d Abs 5:** Karenz oder Teilzeit wegen Verhinderung des anderen Elternteils: Schutz aus diesem Absatz von der Meldung
-    bis vier Wochen nach dem Ende. `nein` heißt nur ‚nicht aus § 15d Abs 5‘. `none` auch für ein Ende vor der Meldung oder nach dem
+    bis vier Wochen nach dem Ende. `nein` heißt nur ‚nicht aus § 15d Abs 5‘. `none`: Geburt vor dem 1. Juli 2004, Tag vor der
+    Geburt, Meldung vor dem Jahr 2000, ein Ende vor der Meldung oder nach dem
     zweiten Geburtstag (Höchstdauer der Karenz, § 15d Abs 1 Satz 1; die Ausnahme in Satz 2 und eine längere Teilzeit sind nicht
     modelliert). -/
 def verhinderungSchutz (geburt meldung letzter tag : Datum) : Option Wertung :=
@@ -343,18 +349,23 @@ theorem teilzeitSchutz_grenzen :
 
 /-- **§ 15n Abs 1 Satz 3 mit RS0130879 und RS0131787:** Endet ein Verfahren nach §§ 15k und 15l am Tag `verfahrensende`, ohne
     dass anderer Schutz eintritt, läuft der Schutz vier Wochen danach ab. Liegt ein solcher Tag nach der Höchstdauer des Satzes 2
-    (vierter Geburtstag und vier Wochen), ist das offen: Keiner der Rechtssätze hatte diesen Fall vor Augen. `none` auch für Tage
-    vor dem `verfahrensbeginn` und für ein Ende vor dem Beginn. -/
+    (vierter Geburtstag und vier Wochen), ist das offen: Keiner der Rechtssätze hatte diesen Fall vor Augen; der Grenztag, an
+    dem die Lesart 3 auseinandergeht, ist ebenfalls offen. Die Rechtssätze ergingen zum Verfahren nach § 15l; die Anwendung auf
+    § 15k, den Abs 1 Satz 3 daneben nennt, ist eine Analogie. `nein` heißt nur ‚nicht aus dieser Nachfrist‘. `none`: Tag vor dem
+    `verfahrensende` (während des Verfahrens siehe `teilzeitSchutz`) oder ein Ende vor dem `verfahrensbeginn`. -/
 def nachVerfahrenSchutz (geburt verfahrensbeginn verfahrensende tag : Datum) : Option Wertung :=
   if !anwendbar geburt tag || Datum.lt verfahrensbeginn geburt || Datum.lt verfahrensende verfahrensbeginn
-      || Datum.lt tag verfahrensbeginn then none
+      || Datum.lt tag verfahrensende then none
   else some (
     if !innerhalbNachfrist verfahrensende tag then .nein
-    else if tag.toTag ≤ (geburt.plusJahre 4).toTag + 28 then .ja
+    else if tag.toTag ≤ (geburt.plusJahre 4).toTag + 27 then .ja
     else .offen)
 
 example :
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 1, 31⟩ = none ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 5, 9⟩ = none ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = some .ja ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2030, 1, 2⟩ ⟨2030, 1, 10⟩ ⟨2030, 1, 28⟩ = some .ja ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2030, 1, 2⟩ ⟨2030, 1, 10⟩ ⟨2030, 1, 29⟩ = some .offen ∧
     nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 7⟩ = some .ja ∧
     nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 8⟩ = some .nein ∧
     nachVerfahrenSchutz ⟨2020, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 1⟩ = some .offen ∧

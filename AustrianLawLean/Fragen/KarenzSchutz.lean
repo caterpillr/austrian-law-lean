@@ -18,7 +18,8 @@ theorem frage_kuendigung_nach_karenz :
     karenzSchutz ⟨2025, 6, 1⟩ ⟨2025, 8, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 20⟩ .gesetzlich = some .ja := by
   decide
 
-/-- **Frage:** Im Anschluss an die gesetzliche Karenz wurde eine weitere unbezahlte Karenzierung vereinbart. Verlängert sie
+/-- **Frage:** Die gesetzliche Karenz (Kind geboren am 1. 6. 2025) endet mit 31. 3. 2027; im Anschluss wurde eine unbezahlte
+    Karenzierung bis 30. 9. 2027 vereinbart. Verlängert sie
     den Kündigungsschutz aus § 15 Abs 4?
     **Antwort:** Nein (OGH RS0124516). Das Modell leitet aus der vereinbarten Zeit nichts ab; es bleibt beim Ende vier Wochen
     nach der gesetzlichen Karenz, hier am 28. 4. 2027. -/
