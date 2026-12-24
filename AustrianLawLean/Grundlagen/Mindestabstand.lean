@@ -18,7 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 inductive Abstandsregel where
   /-- Mindestens so viele Meter. -/
   | mindestens (meter : Nat)
-  /-- Die Vorschrift nennt für diesen Fall keine Mindestzahl (etwa ‚ein geringerer Abstand ist zulässig, wenn …‘). -/
+  /-- Die Vorschrift nennt für diesen Fall keine Mindestzahl (etwa ‚ein geringerer Abstand ist zulässig, wenn …‘). Beruht das auf einer
+  Vereinbarung oder Zustimmung, setzt die Eingabe voraus, dass sie den geprüften Abstand deckt. -/
   | ohneMindestzahl
   /-- Diese Vorschrift gilt für den Fall nicht; ob anderes verbietet oder erlaubt, sagt sie nicht. -/
   | giltNicht

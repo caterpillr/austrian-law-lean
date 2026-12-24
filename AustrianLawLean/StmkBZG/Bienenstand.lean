@@ -30,12 +30,12 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 ## Befunde
 
 * **Ein Abstand nach diesem Gesetz schließt einen Anspruch nach § 364 ABGB nicht aus** (**Analogie** vom Gesetz 1956, RS0033302).
-* **Sieben Meter zur Grenze, außer der Grundeigentümer gestattet weniger, Scheidemittel oder Höhe (`stmk_heim_sieben`).**
+* **Sieben Meter zur Grenze, außer der Grundeigentümer gestattet weniger, Scheidemittel oder Höhe (`stmk_heim_sieben`, `stmk_ausnahmen`).**
 * **Ein Bescheid des Bürgermeisters macht das Ergebnis offen (`stmk_bescheid_offen`):** ‚Abweichungen‘ können nach beiden Seiten gehen; welche Zahl gilt, sagt der Bescheid.
-* **Wanderstände 500 m bei bis zu 50 Völkern, 1000 m darüber, außer bei Einverständnis (`stmk_wander_mono`).**
+* **Wanderstände 500 m bei bis zu 50 Völkern, 1000 m darüber, außer bei Einverständnis (`stmk_wander_500_1000`).**
 * **Die Zahlen für Waldtracht und Spättracht betreffen nur die Flugfront zum Verkehrsweg (`stmk_verkehrsweg`).**
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Gestattung, Scheidemittel, Höhe, Einverständnis und Bescheid sind festgestellte Tatsachen. (3) § 12 zählt die Völker des neuen Wanderbienenstandes. (4) Der Bescheid nach § 4 Abs 3 (über § 16 Abs 5 auch bei § 16) wird nicht ausgewertet. Er steht vor allen Ausnahmen, weil er die Abstände auch vergrößern kann.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Gestattung, Scheidemittel, Höhe, Einverständnis und Bescheid sind festgestellte Tatsachen. (3) § 12 zählt die Völker des neuen Wanderbienenstandes. (4) Der Bescheid nach § 4 Abs 3 (über § 16 Abs 5 auch bei § 16) wird nicht ausgewertet. Er steht vor allen Ausnahmen, weil er die Abstände auch vergrößern kann. (5) `front := false` meint seitlich; für einen Stand dahinter nennt § 16 Abs 1 nichts. `gestattet` und `einverstaendnis` meinen: für den geprüften Abstand.
 
 ## Geltungsbeginn
 
@@ -43,12 +43,12 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1 bis § 3 (die Ausnahme vom Begriff der Neuaufstellung in § 3 Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen; § 2 lässt andere Abstandsvorschriften unberührt), § 4 Abs 4 (Abrücken nach Verlegung eines Verkehrsweges), § 5 bis § 11, § 13 bis § 15, § 16 Abs 3 und 4 (Trachtschutz im Umkreis von 3 km), § 17 bis § 26. Nicht modelliert ist auch § 12 Abs 1 (‚genügend
+§ 1 bis § 3 (die Ausnahme vom Begriff der Neuaufstellung in § 3 Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen; § 2 lässt andere Abstandsvorschriften unberührt), § 4 Abs 4 (Abrücken nach Verlegung eines Verkehrsweges), § 5 bis § 11, § 13 bis § 15 (darunter § 13 Abs 2: Zustimmung der Nachbarn, wenn die Flugfront näher als 25 m liegt, nicht gerechnet), § 16 Abs 3 und 4 (Trachtschutz im Umkreis von 3 km), § 17 bis § 26. Nicht modelliert ist auch § 12 Abs 1 (‚genügend
 weiter Abstand‘ von den besiedelten Ortsbienenständen): `wanderOrtRegel` prüft nur die Zahl des Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4, 12, 16 Stmk. Bienenzuchtgesetz | `stmk_bescheid_offen`, `stmk_wander_mono`
+-- Modultabelle: §§ 4, 12, 16 Stmk. Bienenzuchtgesetz | `stmk_wander_mono`
 
 namespace AustrianLawLean.StmkBZG.Bienenstand
 
@@ -119,7 +119,7 @@ inductive Tracht where
   | andere
   deriving DecidableEq
 
-/-- § 16 Abs 2 und 5: Abstand der Flugfront von öffentlichen Verkehrswegen. -/
+/-- § 16 Abs 2 und 5: Abstand der Flugfront von Wanderbienenständen zu öffentlichen Verkehrswegen. -/
 def verkehrswegRegel (t : Tracht) (bescheid : Bool) : Abstandsregel :=
   if bescheid then .offen
   else match t with

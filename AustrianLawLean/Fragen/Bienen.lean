@@ -51,7 +51,7 @@ open AustrianLawLean.BgldBZG.Bienenstand in
 /-- **Frage:** Ich will meinen Wanderbienenstand 550 m vom nächsten besiedelten Hausbienenstand aufstellen. Die Ortsimker haben
 einem geringeren Abstand zugestimmt. Ist das nach § 9 zulässig?
 **Antwort:** Ja, geringere Abstände als 600 m können mit den benachbarten Ortsimkern vereinbart werden (§ 9 Abs 3). Annahme: Die
-550 m sind das Vereinbarte. -/
+550 m sind das Vereinbarte. Nicht geprüft ist § 9 Abs 1 Satz 2 (‚genügend weiter Abstand‘). -/
 theorem frage_bgld_wander_vereinbart : genuegt (wanderHausRegel ⟨false, true, false⟩) 550 = some true := by
   decide
 

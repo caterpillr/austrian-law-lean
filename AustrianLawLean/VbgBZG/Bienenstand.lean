@@ -34,7 +34,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 * **Auf der Flugseite zählen 7 m, mit Flughindernis 5 m, auf den übrigen Seiten 2 m (`vbg_heim_hoechstens_sieben`):** Mehr als 7 m verlangt § 2 in keinem Fall.
 * **Sensible Nachbarn bleiben bei 7 m (`vbg_sensibel_sieben`):** Auch mit Flughindernis und mit Zustimmung nach Abs 4, weil Abs 4 nur die Abstände aus Abs 1 und 2 nennt.
 * **Der Bestandsschutz des § 10 Abs 2 gilt nur Heimbienenständen (`vbg_bestand_nur_heim`):** Ein Wanderbienenstand fällt unter § 2, auch wenn er schon stand.
-* **400 m zum Heimbienenstand sind nur die Untergrenze (`vbg_wander_vierhundert_genuegt_nicht`):** Wer 400 m hält, aber die Bienenhaltung im Heimbienenstand beeinträchtigt, verfehlt § 3 Abs 1 Satz 1.
+* **400 m zum Heimbienenstand sind nur die Untergrenze (`vbg_wander_vierhundert_und_beeintraechtigung`):** Wer 400 m hält, aber die Bienenhaltung im Heimbienenstand beeinträchtigt, verfehlt § 3 Abs 1 Satz 1.
 
 **Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Die Zustimmung nach § 2 Abs 4 setzt keine Zahl. (3) Flugseite, Flughindernis, sensibler Nachbar, Zustimmung und Bestand sind festgestellte Tatsachen. (4) Ob die Haltung im Heimbienenstand beeinträchtigt wird, ist eine Wertung.
 
@@ -48,7 +48,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_genuegt_nicht`
+-- Modultabelle: §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_und_beeintraechtigung`
 
 namespace AustrianLawLean.VbgBZG.Bienenstand
 
@@ -146,13 +146,16 @@ theorem vbg_wander_heim_400 :
 
 /-- § 3 Abs 1 Satz 1: 400 m genügen nicht, wenn die Haltung im Heimbienenstand beeinträchtigt wird; bei offener Wertung bleibt das
 Ergebnis offen. -/
-theorem vbg_wander_vierhundert_genuegt_nicht :
+theorem vbg_wander_vierhundert_und_beeintraechtigung :
     wanderHeimZulaessig false 400 .ja = some .nein ∧ wanderHeimZulaessig false 400 .nein = some .ja ∧
     wanderHeimZulaessig false 400 .offen = some .offen ∧ wanderHeimZulaessig false 399 .offen = some .nein := by
   decide
 
 /-- § 3 Abs 2: Beim Altplatz beantwortet Abs 1 den Fall nicht. -/
 theorem vbg_altplatz (abstand : Nat) (w : Grundlagen.Wertung.Wertung) : wanderHeimZulaessig true abstand w = none := rfl
+
+/-- Anwendung: 100 m beim Altplatz. -/
+example : wanderHeimZulaessig true 100 .nein = none := vbg_altplatz 100 .nein
 
 /-- § 3 Abs 3: 30 Stöcke zählen noch nicht, 31 schon, auf jeder der beiden Seiten. -/
 theorem vbg_wander_100_200 :

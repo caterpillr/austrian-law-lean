@@ -25,10 +25,10 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Befunde
 
-* **20, 15 und 10 m, verringerbar nur ohne zu befürchtende Belästigung (`ktn_heim_stufen`, `ktn_reduktion_nur_mit_wertung`).** Ohne Hindernis (und bei sonstigen Nachbarn ohne die 3 m Höhe) kommt es auf die Wertung nicht an.
+* **20, 15 und 10 m, verringerbar nur ohne zu befürchtende Belästigung (`ktn_heim_stufen`, `ktn_reduktion_mit_hindernis`).** Ohne Hindernis (und bei sonstigen Nachbarn ohne die 3 m Höhe) kommt es auf die Wertung nicht an.
 * **Die 3-m-Höhe allein lässt zwei Lesarten zu (`ktn_hoehe_ohne_hindernis`):** Ob der zweite Satz des Abs 2 auch die Belästigungsfreiheit verlangt, sagt ‚auch dann‘ nicht eindeutig. Fehlt sie oder ist sie offen, ist das Ergebnis offen.
 * **Unter 20 Stöcken ist der Abstand zu anderen Wanderständen offen (`ktn_wander_unter_zwanzig`):** Ob die 200 m und 100 m an die Stockzahl anknüpfen, lässt der Satzbau offen.
-* **Die Zustimmung der benachbarten Halter nimmt die Wanderzahlen weg (`ktn_wander_zustimmung`).**
+* **Die Zustimmung der benachbarten Halter nimmt die Wanderzahlen weg (`ktn_wander_zustimmung`, `ktn_wander_heim_zustimmung`).**
 
 **Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) § 4 Abs 1 misst von den Flugöffnungen zur gegenüberliegenden Grenze; für die anderen Seiten nennt die Vorschrift nichts. (3) Hindernis, Höhe, Zustimmung und Bestand sind festgestellte Tatsachen. (4) Ob Belästigungen nicht zu befürchten sind, ist eine Wertung (`Grundlagen.Wertung`). (5) Die Frist des § 19 Abs 2 läuft vom 1. Jänner 2008 bis einschließlich 1. Juli 2008.
 
@@ -42,7 +42,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 4, 19 K-BiWG | `ktn_reduktion_nur_mit_wertung`, `ktn_stichtag`
+-- Modultabelle: §§ 4, 19 K-BiWG | `ktn_reduktion_mit_hindernis`, `ktn_hoehe_ohne_hindernis`
 
 namespace AustrianLawLean.KtnBiWG.Bienenstand
 
@@ -96,8 +96,11 @@ theorem ktn_heim_stufen (w : Grundlagen.Wertung.Wertung) :
     heimRegel ⟨.sonst, false, false, false, w⟩ = .mindestens 10 := by
   cases w <;> decide
 
+/-- Anwendung mit offener Wertung. -/
+example : heimRegel ⟨.sensibel, false, false, false, .offen⟩ = .mindestens 20 := (ktn_heim_stufen .offen).1
+
 /-- § 4 Abs 2 Satz 1: Mit Hindernis sinkt der Abstand auf 15, 10 und 4 m, nur wenn Belästigungen nicht zu befürchten sind. -/
-theorem ktn_reduktion_nur_mit_wertung :
+theorem ktn_reduktion_mit_hindernis :
     heimRegel ⟨.sensibel, true, false, false, .ja⟩ = .mindestens 15 ∧
     heimRegel ⟨.strasse, true, false, false, .ja⟩ = .mindestens 10 ∧
     heimRegel ⟨.sonst, true, false, false, .ja⟩ = .mindestens 4 ∧
@@ -155,6 +158,13 @@ theorem ktn_wander_unter_zwanzig :
 /-- § 4 Abs 3: Mit Zustimmung der benachbarten Halter nennt das Gesetz keine Zahl, was immer die Stockzahl ist. -/
 theorem ktn_wander_zustimmung (stoecke : Nat) (front : Bool) :
     wanderWanderRegel true stoecke front true = .ohneMindestzahl := rfl
+
+/-- Anwendung. -/
+example : wanderWanderRegel true 60 true true = .ohneMindestzahl := ktn_wander_zustimmung 60 true
+
+/-- § 4 Abs 3: Auch zum Heimbienenstand nennt das Gesetz bei Zustimmung keine Zahl (Musterfall 60 Stöcke). -/
+theorem ktn_wander_heim_zustimmung : wanderHeimRegel true 60 true true = .ohneMindestzahl := by
+  decide
 
 /-- § 4 Abs 3: Außer bei Neuaufstellung gilt der Absatz nicht. -/
 theorem ktn_wander_nur_neu :

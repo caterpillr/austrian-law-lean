@@ -28,7 +28,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 * **7 m auf der Flugseite, 4 m sonst; mit Reduktion 4 m und auf den übrigen Seiten keine Zahl (`tirol_reduktion`).**
 * **Sensible Nachbarn bleiben bei 7 m an jeder Seite (`tirol_sensibel_sieben`):** Weder Zustimmung (Abs 1) noch Reduktion (Abs 2) wirken.
-* **Mehr Bienenstöcke verlangen nie weniger Abstand (`tirol_stand_mono`).**
+* **In der heutigen Fassung des § 4, ohne Vereinbarung und Übergangsrecht, verlangen mehr Bienenstöcke nie weniger Abstand (`tirol_stand_mono`).**
 * **Alte große Stände sind von der 500-m-Stufe ausgenommen (`tirol_altbestand_sechzig`):** Ein 2025 rechtmäßig stehender, eingetragener Stand mit 61 Stöcken braucht nach § 14 Abs 6 nur 200 m, bis er verlegt oder erweitert wird.
 
 **Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) `stoecke` ohne Begattungskästchen (§ 4 Satz 2) und die Stockzahl des Standes, der aufgestellt ist. (3) Ob ein Stand unter § 14 Abs 2 bis 4 oder Abs 6 fällt und ob er verlegt oder (über 20 bzw. 40 Stöcke) erweitert wurde, stellt der Aufrufer fest; die Wendung ‚20 bzw. 40‘ wird nicht ausgelegt. (4) Treffen Abs 2 bis 4 und Abs 6 zusammen, geht die Ausnahme von § 4 vor.
@@ -171,7 +171,7 @@ theorem tirol_stand_mono (a b m n : Nat) (h : a ≤ b)
 example : (100 : Nat) ≤ 500 := tirol_stand_mono 30 70 100 500 (by decide) (by decide) (by decide)
 
 /-- § 14 Abs 6 und Abs 2 bis 4: Der 2025 bestehende Stand mit 61 Stöcken braucht 200 statt 500 m, der Bestandsstand von 2020 fällt
-nicht unter § 4. Unter 60 Stöcken wirkt Abs 6 nicht. -/
+nicht unter § 4. Bei 59 Stöcken ergeben beide Fassungen 200 m. -/
 theorem tirol_altbestand_sechzig :
     standRegel .bestand2025 61 false = .mindestens 200 ∧ standRegel .bestand2025 60 false = .mindestens 200 ∧
     standRegel .bestand2025 59 false = .mindestens 200 ∧ standRegel .bestand2020 61 false = .giltNicht := by

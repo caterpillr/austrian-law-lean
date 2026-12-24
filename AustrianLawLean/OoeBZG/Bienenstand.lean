@@ -67,15 +67,20 @@ structure Lage where
 /-- Grundabstand: 10 m (Abs 1), 50 m zu Grundstücken nach Abs 4. -/
 def grund (sensibel : Bool) : Nat := if sensibel then 50 else 10
 
-/-- § 3 Abs 1 bis 4. -/
+/-- § 3 Abs 1 bis 4. `vereinbart`: für den geprüften Abstand vereinbart. Ohne Aufstellung ist zu sensiblen Grundstücken offen, ob
+Abs 4 überhaupt gilt; mehr als ein bewilligter Abstand oder 50 m wird in keiner Lesart verlangt. Ein Bescheid unter 3 m
+widerspricht Abs 3 (offen zwischen ihm und dem Grundabstand), ein `bewilligt` über dem Grundabstand erhöht ihn nicht. -/
 def heimRegel (l : Lage) : Abstandsregel :=
-  if !l.aufstellung then (if l.sensibel then .offenZwischen 0 50 else .giltNicht)
+  if !l.aufstellung then
+    (if !l.sensibel then .giltNicht
+     else if l.vereinbart then .ohneMindestzahl
+     else .offenZwischen 0 (match l.bewilligt with | none => grund true | some b => min b (grund true)))
   else if !l.sensibel && !l.gegenueberFlugfront then .giltNicht
   else if l.vereinbart then .ohneMindestzahl
   else if !l.sensibel && (l.hindernis || l.hoeher) then .ohneMindestzahl
   else match l.bewilligt with
     | none => .mindestens (grund l.sensibel)
-    | some b => if b < 3 then .offen else .mindestens (min b (grund l.sensibel))
+    | some b => if b < 3 then .offenZwischen b (grund l.sensibel) else .mindestens (min b (grund l.sensibel))
 
 /-- Musterfall: Neuaufstellung neben einem gewöhnlichen Grundstück ohne Ausnahme. -/
 def musterLage : Lage := ⟨true, false, false, false, false, none, true⟩
@@ -95,10 +100,12 @@ theorem ooe_sensibel_fuenfzig :
     heimRegel { musterLage with sensibel := true, gegenueberFlugfront := false } = .mindestens 50 := by
   decide
 
-/-- § 3 Abs 3: Der bewilligte Abstand gilt, unter 3 m ist offen, mehr als der Grundabstand wird nicht verlangt. -/
+/-- § 3 Abs 3: Der bewilligte Abstand gilt, unter 3 m ist zwischen ihm und dem Grundabstand offen, mehr als der Grundabstand wird nicht verlangt. -/
 theorem ooe_bescheid :
     heimRegel { musterLage with bewilligt := some 3 } = .mindestens 3 ∧
-    heimRegel { musterLage with bewilligt := some 2 } = .offen ∧
+    heimRegel { musterLage with bewilligt := some 2 } = .offenZwischen 2 10 ∧
+    heimRegel { musterLage with sensibel := true, aufstellung := false, vereinbart := true } = .ohneMindestzahl ∧
+    heimRegel { musterLage with sensibel := true, aufstellung := false, bewilligt := some 20 } = .offenZwischen 0 20 ∧
     heimRegel { musterLage with bewilligt := some 12 } = .mindestens 10 ∧
     heimRegel { musterLage with sensibel := true, bewilligt := some 20 } = .mindestens 20 := by
   decide
@@ -106,22 +113,9 @@ theorem ooe_bescheid :
 /-- § 3: Nennt die Vorschrift eine Zahl, so liegt sie zwischen 3 m und dem Grundabstand. -/
 theorem ooe_heim_grenzen (l : Lage) (m : Nat) (h : heimRegel l = .mindestens m) : 3 ≤ m ∧ m ≤ grund l.sensibel := by
   have hg : 3 ≤ grund l.sensibel := by unfold grund; split <;> omega
-  unfold heimRegel at h
-  split at h
-  · split at h <;> cases h
-  split at h
-  · cases h
-  split at h
-  · cases h
-  split at h
-  · cases h
-  split at h
-  · injection h with h
-    omega
-  · split at h
-    · cases h
-    · injection h with h
-      omega
+  obtain ⟨aufstellung, sensibel, vereinbart, hindernis, hoeher, bewilligt, gegenueber⟩ := l
+  cases aufstellung <;> cases sensibel <;> cases vereinbart <;> cases hindernis <;> cases hoeher <;> cases gegenueber <;>
+    cases bewilligt <;> simp_all [heimRegel, grund] <;> (try split at h) <;> simp_all <;> omega
 
 /-- Anwendung auf den Musterfall. -/
 example : 3 ≤ 10 ∧ 10 ≤ grund false := ooe_heim_grenzen musterLage 10 (by decide)

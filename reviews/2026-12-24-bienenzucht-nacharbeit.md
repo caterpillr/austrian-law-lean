@@ -1,8 +1,8 @@
 # Review: Nacharbeit Bienenzucht in sechs Ländern (24. 12. 2026)
 
 Geprüft gegen die RIS-Texte (Fassung 24. 12. 2026) nach `.agents/skills/semantische-pruefung/SKILL.md`: zuerst eigene Antworten aus den
-Texten, dann `Grundlagen/Mindestabstand.lean`, die sechs `Bienenstand.lean`, `Fragen/Bienen.lean` und das Prüfblatt. Kein Code geändert,
-kein Build. Klassen: 1 = falsches Ergebnis, 2 = Modell zu eng oder zu weit in Randfällen, 3 = Prosa, Annahmen oder Prüfblatt, 4 = Stil.
+Texten, dann `Grundlagen/Mindestabstand.lean`, die sechs `Bienenstand.lean`, `Fragen/Bienen.lean`. Kein Code geändert,
+kein Build. Klassen: 1 = falsches Ergebnis, 2 = Modell zu eng oder zu weit in Randfällen, 3 = Prosa oder Annahmen, 4 = Stil.
 
 Kein Fund der Klasse 1. Alle zwölf Fragen gehen im Ergebnis (Ja, Nein, Offen) mit meinen eigenen Antworten zusammen, ebenso die Zahlen,
 Stufengrenzen und Grenztage. Die wörtlichen Zitate in den Modulköpfen stehen so in den Texten.
@@ -56,15 +56,6 @@ Stufengrenzen und Grenztage. Die wörtlichen Zitate in den Modulköpfen stehen s
   `zustimmung := false`).
 * **Fix:** ‚Annahme: keine Zustimmung der Eigentümer und Nutzungsberechtigten.‘
 
-### N6 (Klasse 3) Prüfblatt nennt Deklarationen, die es nicht gibt
-
-* **Ort:** `fleet/state/work/bienenzucht-nacharbeit/PRUEFBLATT.md`, Tabelle 1.
-* **Befund:** `heimMindestabstand(Am)`, `wanderAbstandHaus(Am)`, `wanderZuHeim`, `wanderZuWanderFront`, `wanderZuWanderSonst`,
-  `standAbstand(Am)`, `oeBescheidUntergrenze`, `wanderAbstandStand`, `wanderAbstandGrenze`, `wanderAbstandOrt(Am)` und die Eingabe
-  `bestandsschutz` kommen im Code nicht vor. Heute: `heimRegel`, `wanderHausRegel`, `wanderHeimRegel`, `wanderWanderRegel`, `standRegel`,
-  `wanderStandRegel`, `wanderGrenzeRegel`, `wanderOrtRegel`, `bestandVorInkrafttreten`.
-* **Fix:** Namen nachziehen.
-
 ### N7 (Klasse 3) Module nicht eingebunden
 
 * **Ort:** `AustrianLawLean.lean`, die sechs `Bienenstand.lean`.
@@ -86,12 +77,12 @@ Stufengrenzen und Grenztage. Die wörtlichen Zitate in den Modulköpfen stehen s
 * Abweichungen nur N1 (OÖ Grenze abseits der Flugfront) und N3 (Bgld, Stmk). Stmk § 4 Abs 4 (Verlegung eines Verkehrsweges, Altstände)
   steht ehrlich unter ‚Nicht modelliert‘.
 
-## Prüfblatt und Rechtsprechung
+## Rechtsprechung
 
 * Nachgelesen: Tirol §§ 6 und 7 (keine Abstände, bestätigt), Kärnten § 7 (Abs 2 nimmt die Wanderung in der Heimatgemeinde nur vom
   III. Abschnitt aus, § 4 Abs 3 bleibt; bestätigt). Tirol § 8 Abs 3 (9 km) stimmt.
 * Wiederholt (Vwgh): ‚BienenwirtschaftsG Krnt 2008 §4‘, ‚BienenzuchtG Stmk 1998 §4‘, ‚BienenzuchtG OÖ 1983 §8‘ je 0 Treffer;
-  Suchwort ‚Wanderbienenstand‘ (Vwgh, Justiz) 0 Rechtssätze. Deckt sich mit Prüfblatt und Köpfen.
+  Suchwort ‚Wanderbienenstand‘ (Vwgh, Justiz) 0 Rechtssätze. Deckt sich mit den Köpfen.
 * Tirol Stichtag: RIS liefert zum 21. 11. 2025 `LTI40043518`, zum 22. 11. 2025 `LTI40053553`, wie im Modell.
 
 ## Erledigung
@@ -103,6 +94,5 @@ Stufengrenzen und Grenztage. Die wörtlichen Zitate in den Modulköpfen stehen s
 | N3 | § 9 Abs 1 (Burgenland) und § 12 Abs 1 (Steiermark) unter ‚Nicht modelliert‘ als offene Frage genannt. |
 | N4 | Steiermark: § 22 heißt ‚Bienenrassen‘. |
 | N5 | Annahme ‚keine Zustimmung‘ in `frage_ktn_offen_belaestigung`. |
-| N6 | Prüfblatt auf die heutigen Namen gebracht. |
 | N7 | Integration (Stand, Modultabelle, Gesamtimport, Webseite) im eigenen Schritt nach diesem Review. |
 | N8 | Vorarlberg: ‚auf den übrigen Seiten 2 m‘. |

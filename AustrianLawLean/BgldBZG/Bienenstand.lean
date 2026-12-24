@@ -29,10 +29,10 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 * **Die Zustimmung des Nachbarn hilft nicht gegenüber der Straße (`bgld_verkehrsweg_trotz_zustimmung`):** Trennwand, Höhe und Einverständnis heben die 10 m zur Grundgrenze auf, nicht aber die 10 m (Autobahn 40 m) der Flugfront zum Verkehrsweg. Die Wegeregel gilt ohne Rücksicht auf Neuaufstellung.
 * **Ohne Blick zum fremden Grundstück nennt § 3 keine Zahl (`bgld_abgewendet`).**
-* **Wanderstände: 600 m zum Hausbienenstand, außer bei Vereinbarung, Zulassung durch den Bürgermeister oder im Altplatzrecht (`bgld_wander_600`).**
+* **Wanderstände: 600 m zum Hausbienenstand, außer bei Vereinbarung oder im Altplatzrecht; eine Zulassung des Bürgermeisters macht kleinere Abstände offen (`bgld_wander_600`).**
 * **Untereinander 300 m seitlich, 500 m zur Flugfront, außer bei Einverständnis (`bgld_wander_wander`).**
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Trennwand, Höhe, Einverständnis, Vereinbarung und Bürgermeisterentscheidung sind festgestellte Tatsachen. (3) Ob das Recht des § 9 Abs 2 Satz 2, den Platz weitere 5 Jahre zu behalten, gerade besteht, stellt der Aufrufer fest. (4) Die Zulassung nach § 9 Abs 4 wird als Aufhebung der Zahl geführt; welchen Abstand sie zulässt, steht im Bescheid und wird nicht gerechnet.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Trennwand, Höhe, Einverständnis, Vereinbarung und Bürgermeisterentscheidung sind festgestellte Tatsachen. (3) Ob das Recht des § 9 Abs 2 Satz 2, den Platz weitere 5 Jahre zu behalten, gerade besteht, stellt der Aufrufer fest. (4) Die Zulassung nach § 9 Abs 4 macht Abstände unter 600 m offen; welchen Abstand sie zulässt, steht in der Entscheidung des Bürgermeisters und wird nicht gerechnet. `vereinbart` und `einverstaendnis` meinen: für den geprüften Abstand. (5) `front := false` meint seitlich; für einen Stand dahinter nennt § 13 Abs 1 nichts.
 
 ## Geltungsbeginn
 
@@ -45,7 +45,7 @@ Wandervölker von besiedelten Hausbienenständen): Ob 600 m ihn immer erfüllen,
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 9, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung`, `bgld_heim_zahl`
+-- Modultabelle: §§ 3, 9, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung`
 
 namespace AustrianLawLean.BgldBZG.Bienenstand
 
@@ -114,18 +114,19 @@ structure Wanderlage where
 /-- § 9 Abs 2 bis 4: Abstand zum nächsten besiedelten Hausbienenstand (Luftlinie). -/
 def wanderHausRegel (l : Wanderlage) : Abstandsregel :=
   if l.altplatzRecht then .giltNicht
-  else if l.vereinbart || l.zugelassen then .ohneMindestzahl
+  else if l.vereinbart then .ohneMindestzahl
+  else if l.zugelassen then .offenZwischen 0 600
   else .mindestens 600
 
 /-- § 13 Abs 1: Abstand zu anderen Wanderbienenständen; `front`: zur Flugfront bereits stehender Stände, sonst seitlich. -/
 def wanderWanderRegel (front einverstaendnis : Bool) : Abstandsregel :=
   if einverstaendnis then .ohneMindestzahl else .mindestens (if front then 500 else 300)
 
-/-- § 9 Abs 2 bis 4: 599 m sind zu wenig; Vereinbarung oder Zulassung heben die Zahl auf; im Altplatzrecht gilt die Regel nicht. -/
+/-- § 9 Abs 2 bis 4: 599 m sind zu wenig; die Vereinbarung hebt die Zahl auf, bei einer Zulassung entscheidet deren Inhalt; im Altplatzrecht gilt die Regel nicht. -/
 theorem bgld_wander_600 :
     genuegt (wanderHausRegel ⟨false, false, false⟩) 599 = some false ∧
     genuegt (wanderHausRegel ⟨false, false, false⟩) 600 = some true ∧
-    wanderHausRegel ⟨false, true, false⟩ = .ohneMindestzahl ∧ wanderHausRegel ⟨false, false, true⟩ = .ohneMindestzahl ∧
+    wanderHausRegel ⟨false, true, false⟩ = .ohneMindestzahl ∧ wanderHausRegel ⟨false, false, true⟩ = .offenZwischen 0 600 ∧
     wanderHausRegel ⟨true, false, false⟩ = .giltNicht := by
   decide
 
