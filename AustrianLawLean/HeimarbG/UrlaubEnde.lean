@@ -1,6 +1,7 @@
 import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.UrlG.Anspruch
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Heimarbeitsgesetz 1960: Vordienstzeiten, Urlaubsantritt, Krankheit im Urlaub, Abfindung und Entschädigung
@@ -49,7 +50,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. 12. 2026 (Justiz): Norm „HeimarbG §21a“ und „HeimarbG §23“: je 0 Treffer; Volltext „Heimarbeiter Urlaubsentschädigung“: 2
+Abgefragt am 24. 12. 2026 (Justiz): Norm ‚HeimarbG §21a‘ und ‚HeimarbG §23‘: je 0 Treffer; Volltext ‚Heimarbeiter Urlaubsentschädigung‘: 2
 Treffer (8 ObA 306/95 und 8 ObS 249/00a, beide nicht zu diesen Regeln). Nach §§ 20a, 21 und 22 wurde nicht abgefragt. **Keine Entscheidung zu den
 Regeln dieses Moduls gefunden**; sie stützen sich auf den Wortlaut.
 
@@ -58,8 +59,8 @@ Regeln dieses Moduls gefunden**; sie stützen sich auf den Wortlaut.
 * Der Anrechnungskatalog des § 20a Abs 2 und 3 stimmt in den Höchstgrenzen mit § 3 Abs 2 und 3 UrlG überein; das Modell rechnet ihn mit
   `UrlG.Anspruch.Anrechnung.monate`. Ein Beschäftigungsverhältnis von 18 Jahren mit fünf Jahren anderer Beschäftigung und zwei Jahren Schule
   kommt auf 300 Monate, noch zweieinhalb Werktage je Monat; ein Monat mehr gibt drei (`vordienstzeiten_schwelle`).
-* Die Erkrankung im Urlaub verlängert nach dem Wortlaut den Urlaub nur bei mehr als drei Kalendertagen; vier Tage genügen
-  (`krankheit_drei_tage_grenze`). Steht fest, dass die Mitteilung oder der Nachweis fehlt, ist das Ergebnis „angerechnet“, auch wenn das
+* Krankheitstage im Urlaub werden nur bei mehr als drei Kalendertagen nicht angerechnet; vier Tage genügen
+  (`krankheit_drei_tage_grenze`). Steht fest, dass der Nachweis fehlt, ist das Ergebnis „angerechnet“, auch wenn das
   Verschulden offen ist (`pflichtverletzung_schlaegt_offen`).
 * Die Klage des Auftraggebers gegen den Urlaubstermin wirkt nur, wenn sie zwischen acht und sechs Wochen vor dem Antritt eingebracht wird;
   eine frühere oder spätere Klage hindert den Antritt nach § 21 Abs 4 nicht (`klagefenster`).
@@ -152,24 +153,32 @@ structure Wunsch where
   bekanntgabe : Datum
   /-- Der vorgeschlagene erste Urlaubstag. -/
   antritt : Datum
-  /-- Eine Einigung ist zustande gekommen, auch unter Beiziehung des Betriebsrats nicht. -/
+  /-- Eine Einigung ist zustande gekommen (auch erst unter Beiziehung des Betriebsrats). -/
   einigung : Bool
   /-- Tag, an dem der Auftraggeber wegen des Zeitpunkts geklagt hat (`none`: keine Klage). -/
   klage : Option Datum
 
 /-- § 21 Abs 4 Satz 2 HeimarbG: Liegt die Klage in dem Zeitraum, der nicht mehr als acht und nicht weniger als sechs Wochen vor dem Antritt liegt?
-    **Lesart:** Die Wochen sind 56 und 42 Tage vor dem Antrittstag, beide Ränder eingeschlossen; eine Verschiebung wegen Samstag, Sonntag oder
-    Feiertag rechnet das Modell nicht. -/
-def klageImFenster (antritt klage : Datum) : Bool :=
-  decide (antritt.toTag ≤ klage.toTag + 56) && decide (klage.toTag + 42 ≤ antritt.toTag)
+    **Lesart:** Die Wochen sind 56 und 42 Tage vor dem Antrittstag, beide Ränder eingeschlossen. Ist der letzte Tag des Zeitraums ein Samstag,
+    Sonntag oder Feiertag, ist offen, ob er sich verschiebt (§ 903 ABGB, Art 5 EuFrÜb): Eine Klage nach ihm bis zum nächsten Werktag gibt
+    `offen`. -/
+def klageImFenster (antritt klage : Datum) : Wertung :=
+  if antritt.toTag ≤ klage.toTag + 56 then
+    if klage.toTag + 42 ≤ antritt.toTag then .ja
+    else if klage.toTag ≤ (Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (antritt.toTag - 42)).spaet then .offen
+    else .nein
+  else .nein
 
 /-- § 21 Abs 4 HeimarbG: Darf der Heimarbeiter den Urlaub ohne Einigung zum vorgeschlagenen Zeitpunkt antreten? Voraussetzungen: Betriebsrat,
     mindestens zwölf Werktage, Bekanntgabe mindestens drei Monate vorher (**Lesart:** drei Monate nach der Bekanntgabe nicht später als der
-    Antritt), keine Einigung und keine Klage im Zeitfenster. `false` heißt nur, dass Abs 4 kein einseitiges Recht gibt; dann gilt Abs 1
+    Antritt), keine Einigung und keine Klage im Zeitfenster. `nein` heißt nur, dass Abs 4 kein einseitiges Recht gibt; dann gilt Abs 1
     (Vereinbarung). -/
-def antrittOhneEinigung (w : Wunsch) : Bool :=
-  w.betriebsrat && decide (12 ≤ w.werktage) && Datum.le (w.bekanntgabe.plusMonate 3) w.antritt && !w.einigung &&
-    !(match w.klage with | some k => klageImFenster w.antritt k | none => false)
+def antrittOhneEinigung (w : Wunsch) : Wertung :=
+  if w.betriebsrat && decide (12 ≤ w.werktage) && Datum.le (w.bekanntgabe.plusMonate 3) w.antritt && !w.einigung then
+    match w.klage with
+    | some k => nicht (klageImFenster w.antritt k)
+    | none => .ja
+  else .nein
 
 /-- Muster: Betriebsrat, zwölf Werktage, Bekanntgabe am 1. 3. 2027, Antritt am 1. 8. 2027, keine Einigung, keine Klage. -/
 def musterWunsch : Wunsch :=
@@ -177,22 +186,23 @@ def musterWunsch : Wunsch :=
 
 /-- § 21 Abs 4: Muster tritt an; elf Werktage, kein Betriebsrat oder eine Einigung nehmen das einseitige Recht. -/
 theorem antritt_voraussetzungen :
-    antrittOhneEinigung musterWunsch = true ∧ antrittOhneEinigung { musterWunsch with werktage := 11 } = false ∧
-    antrittOhneEinigung { musterWunsch with betriebsrat := false } = false ∧
-    antrittOhneEinigung { musterWunsch with einigung := true } = false := by decide +kernel
+    antrittOhneEinigung musterWunsch = .ja ∧ antrittOhneEinigung { musterWunsch with werktage := 11 } = .nein ∧
+    antrittOhneEinigung { musterWunsch with betriebsrat := false } = .nein ∧
+    antrittOhneEinigung { musterWunsch with einigung := true } = .nein := by decide +kernel
 
 /-- § 21 Abs 4: Bekanntgabe genau drei Monate vorher (1. 5. 2027) genügt, einen Tag später nicht. -/
 theorem bekanntgabe_grenze :
-    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 1⟩ } = true ∧
-    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 2⟩ } = false := by decide +kernel
+    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 1⟩ } = .ja ∧
+    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 2⟩ } = .nein := by decide +kernel
 
-/-- § 21 Abs 4: Zum Antritt am 1. 8. 2027 wirkt eine Klage von 6. 6. (56 Tage vorher) bis 20. 6. (42 Tage vorher); am 5. 6. und am 21. 6.
-    eingebracht hindert sie den Antritt nicht. -/
+/-- § 21 Abs 4: Zum Antritt am 1. 8. 2027 wirkt eine Klage vom 6. 6. (56 Tage vorher) bis zum 20. 6. (42 Tage vorher, ein Sonntag). Am 5. 6.
+    eingebracht hindert sie nicht; am Montag, dem 21. 6., ist es offen, am 22. 6. hindert sie nicht. -/
 theorem klagefenster :
-    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 5⟩ } = true ∧
-    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 6⟩ } = false ∧
-    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 20⟩ } = false ∧
-    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 21⟩ } = true := by decide +kernel
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 5⟩ } = .ja ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 6⟩ } = .nein ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 20⟩ } = .nein ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 21⟩ } = .offen ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 22⟩ } = .ja := by decide +kernel
 
 /-! ## Erkrankung während des Urlaubs (§ 21a) -/
 
@@ -204,29 +214,28 @@ inductive Nachweis where
   | zeugnisBehoerdlich
   /-- Bestätigung des zuständigen Krankenversicherungsträgers. -/
   | traeger
-  /-- Bestätigung einer Krankenanstalt über stationäre oder ambulante Behandlung. -/
-  | anstalt
+  /-- Ärztliches Zeugnis mit der Bestätigung einer Krankenanstalt über die dortige stationäre oder ambulante Behandlung. -/
+  | zeugnisAnstalt
   /-- Kein Nachweis. -/
   | keiner
   deriving DecidableEq, Repr
 
 /-- § 21a Abs 3 Satz 3 bis 5: Genügt der Nachweis? Im Ausland braucht das ärztliche Zeugnis die behördliche Bestätigung, außer die Behandlung
-    erfolgte in einer Krankenanstalt, deren Bestätigung vorgelegt wird. **Lesart:** Die Bestätigung des Krankenversicherungsträgers (Satz 3)
-    genügt auch nach einem Urlaub im Ausland; Satz 4 spricht nur vom ärztlichen Zeugnis. **Lesart:** Die Bestätigung der Anstalt (Satz 5)
-    ersetzt auch im Inland das Zeugnis nicht ausdrücklich; sie zählt nur im Ausland. -/
-def nachweisGenuegt (imAusland : Bool) : Nachweis → Option Bool
-  | .zeugnis => some (!imAusland)
-  | .zeugnisBehoerdlich => some true
-  | .traeger => some true
-  | .anstalt => if imAusland then some true else none
-  | .keiner => some false
+    erfolgte in einer Krankenanstalt, deren Bestätigung vorgelegt wird (Satz 5: dann entfällt nur die behördliche Bestätigung, nicht das
+    Zeugnis). **Lesart:** Die Bestätigung des Krankenversicherungsträgers (Satz 3)
+    genügt auch nach einem Urlaub im Ausland; Satz 4 spricht nur vom ärztlichen Zeugnis. -/
+def nachweisGenuegt (imAusland : Bool) : Nachweis → Bool
+  | .zeugnis => !imAusland
+  | .zeugnisBehoerdlich => true
+  | .traeger => true
+  | .zeugnisAnstalt => true
+  | .keiner => false
 
 /-- § 21a Abs 3: die Ausgänge des Nachweises. -/
 theorem nachweis_ausgaenge :
-    nachweisGenuegt false .zeugnis = some true ∧ nachweisGenuegt true .zeugnis = some false ∧
-    nachweisGenuegt true .zeugnisBehoerdlich = some true ∧ nachweisGenuegt true .anstalt = some true ∧
-    nachweisGenuegt false .anstalt = none ∧ nachweisGenuegt true .traeger = some true ∧
-    nachweisGenuegt false .keiner = some false := by decide
+    nachweisGenuegt false .zeugnis = true ∧ nachweisGenuegt true .zeugnis = false ∧
+    nachweisGenuegt true .zeugnisBehoerdlich = true ∧ nachweisGenuegt true .zeugnisAnstalt = true ∧
+    nachweisGenuegt true .traeger = true ∧ nachweisGenuegt false .keiner = false := by decide
 
 /-- § 21a HeimarbG: die Lage der Erkrankung. Die Wertungen haben keine Voreinstellung außer `offen`. -/
 structure Krankheit where
@@ -254,8 +263,7 @@ structure Krankheit where
 /-- § 21a Abs 3: Sind Mitteilung und Nachweis erfüllt? -/
 def pflichtenErfuellt (k : Krankheit) : Wertung :=
   und (oder k.unverzueglichMitgeteilt k.entschuldigtNachgeholt)
-    (und k.rechtzeitigVorgelegt
-      (match nachweisGenuegt k.imAusland k.nachweis with | some b => ofBool b | none => .offen))
+    (und k.rechtzeitigVorgelegt (ofBool (nachweisGenuegt k.imAusland k.nachweis)))
 
 /-- § 21a Abs 1 bis 3 HeimarbG: Werden die Krankheitstage nicht auf das Urlaubsausmaß angerechnet? Voraussetzungen: mehr als drei Kalendertage,
     nicht vorsätzlich oder grob fahrlässig herbeigeführt, keine ursächliche Erwerbstätigkeit gegen den Erholungszweck, Pflichten nach Abs 3
@@ -328,7 +336,8 @@ theorem teilentgelt_beispiel :
 /-! ## Abfindung und Urlaubsentschädigung (§ 23) -/
 
 /-- § 23 Abs 1 HeimarbG: Abfindung der Anwartschaft in Cent: der nach § 22 in Betracht kommende Hundertsatz (10 vH oder 12 vH, je nach der
-    Gesamtdauer des Beschäftigungsverhältnisses) des Arbeitsentgelts für den durch keinen Urlaubsanspruch erfassten Zeitraum, abgerundet. -/
+    Gesamtdauer des Beschäftigungsverhältnisses) des Arbeitsentgelts für den durch keinen Urlaubsanspruch erfassten Zeitraum, abgerundet.
+    Ob zur Gesamtdauer auch nach § 20a angerechnete Zeiten zählen, entscheidet das Modell nicht: `gesamtMonate` gibt der Aufrufer vor. -/
 def abfindungCent (gesamtMonate entgeltNichtErfasstCent : Nat) : Nat :=
   entgeltNichtErfasstCent * (if 300 < gesamtMonate then 12 else 10) / 100
 
@@ -360,13 +369,15 @@ structure Loesung where
   aliquoteSonderzahlungenCent : Nat
   /-- Die Lösung erfolgt durch den Tod des Heimarbeiters. -/
   durchTod : Bool
+  /-- Verliert der Heimarbeiter nach § 27a Abs 8 die aliquoten Sonderzahlungen (`Aufloesung.verliertSonderzahlungen`)? -/
+  verlustNachAbs8 : Wertung
 
 /-- § 23 HeimarbG: Ergebnis: wem wie viel gebührt. -/
 structure Ergebnis where
   /-- Abfindung der Anwartschaft (Abs 1) in Cent. -/
   abfindung : Nat
-  /-- Urlaubsentschädigung samt aliquoten Sonderzahlungen (Abs 2) in Cent. -/
-  entschaedigung : Nat
+  /-- Urlaubsentschädigung samt aliquoten Sonderzahlungen (Abs 2) in Cent; `none`: offen, ob § 27a Abs 8 die Sonderzahlungen nimmt. -/
+  entschaedigung : Option Nat
   /-- Die Ansprüche gebühren den Erben (Abs 4). -/
   anDieErben : Bool
   deriving DecidableEq, Repr
@@ -376,29 +387,36 @@ def ohneAbs3Seit : Datum := ⟨2022, 11, 1⟩
 
 /-- § 23 Abs 1, 2 und 4 HeimarbG: Abfindung und Urlaubsentschädigung. Die Abfindung betrifft den nicht erfassten Zeitraum, die Entschädigung den
     erworbenen, nicht verbrauchten Urlaub; **Lesart:** beide können bei einer Lösung zusammentreffen (nicht erfasste Monate nach einem erworbenen,
-    offenen Anspruch). `none` vor dem Außerkrafttreten des Abs 3, den das Modell nicht abbildet. -/
+    offenen Anspruch). § 27a Abs 8 nennt nur die aliquoten Teile nach § 27 Abs 2 letzter Satz; ob der Verlust auch die in Abs 2 enthaltenen Teile
+    trifft, ist offen. `none` vor dem Außerkrafttreten des Abs 3, den das Modell nicht abbildet, und wenn bei weniger als sechs Monaten
+    Gesamtdauer ein erworbener Urlaub angegeben ist (§ 20 Abs 1: unmögliche Eingabe). -/
 def beiLoesung (l : Loesung) : Option Ergebnis :=
-  if Datum.lt l.tag ohneAbs3Seit then none
+  if Datum.lt l.tag ohneAbs3Seit || (decide (l.gesamtMonate < 6) && l.offenesUrlaubsentgeltCent != 0) then none
   else some
     { abfindung := abfindungCent l.gesamtMonate l.entgeltNichtErfasstCent
-      entschaedigung := if l.offenesUrlaubsentgeltCent = 0 then 0
-        else l.offenesUrlaubsentgeltCent + l.aliquoteSonderzahlungenCent
+      entschaedigung :=
+        if l.offenesUrlaubsentgeltCent = 0 then some 0
+        else if l.verlustNachAbs8 = .nein ∨ l.aliquoteSonderzahlungenCent = 0 then
+          some (l.offenesUrlaubsentgeltCent + l.aliquoteSonderzahlungenCent)
+        else none
       anDieErben := l.durchTod }
 
 /-- Muster: Lösung am 30. 6. 2027 nach 20 Monaten, 6 000 € noch nicht erfasstes Entgelt, 900 € offenes Urlaubsentgelt, 250 € aliquote
     Sonderzahlungen. -/
 def musterLoesung : Loesung :=
   { tag := ⟨2027, 6, 30⟩, gesamtMonate := 20, entgeltNichtErfasstCent := 600000, offenesUrlaubsentgeltCent := 90000,
-    aliquoteSonderzahlungenCent := 25000, durchTod := false }
+    aliquoteSonderzahlungenCent := 25000, durchTod := false, verlustNachAbs8 := .nein }
 
 /-- § 23: Muster, Tod (Erben), kein offener Urlaub (keine Entschädigung) und die Grenze zum Außerkrafttreten des Abs 3
     (31. 10. und 1. 11. 2022). -/
 theorem loesung_ausgaenge :
-    beiLoesung musterLoesung = some ⟨60000, 115000, false⟩ ∧
-    beiLoesung { musterLoesung with durchTod := true } = some ⟨60000, 115000, true⟩ ∧
-    beiLoesung { musterLoesung with offenesUrlaubsentgeltCent := 0 } = some ⟨60000, 0, false⟩ ∧
+    beiLoesung musterLoesung = some ⟨60000, some 115000, false⟩ ∧
+    beiLoesung { musterLoesung with durchTod := true } = some ⟨60000, some 115000, true⟩ ∧
+    beiLoesung { musterLoesung with offenesUrlaubsentgeltCent := 0 } = some ⟨60000, some 0, false⟩ ∧
+    beiLoesung { musterLoesung with verlustNachAbs8 := .ja } = some ⟨60000, none, false⟩ ∧
+    beiLoesung { musterLoesung with gesamtMonate := 5 } = none ∧
     beiLoesung { musterLoesung with tag := ⟨2022, 10, 31⟩ } = none ∧
-    beiLoesung { musterLoesung with tag := ⟨2022, 11, 1⟩ } = some ⟨60000, 115000, false⟩ := by decide
+    beiLoesung { musterLoesung with tag := ⟨2022, 11, 1⟩ } = some ⟨60000, some 115000, false⟩ := by decide
 
 /-- § 23 Abs 4: Der Tod ändert nur die Empfänger, nicht die Höhe. -/
 theorem tod_aendert_nur_empfaenger (l : Loesung) :

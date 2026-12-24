@@ -53,19 +53,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
    kein Arbeitsverhältnis. Das Modell wendet § 27b deshalb ohne Rücksicht auf den Beginn an, auch nach dem 31. Dezember 2002. Dazu wurde keine
    Entscheidung gefunden.
 2. **Art der Beendigung:** Die Auflösungserklärung des Auftraggebers (§ 27a Abs 1 Z 1) steht der Kündigung durch den Arbeitgeber gleich, die des
-   Heimarbeiters der Selbstkündigung (§ 23 Abs 7 AngG), das Ende mangels weiterer Aufträge (Z 2) der Kündigung durch den Arbeitgeber. Für die
+   Heimarbeiters der Selbstkündigung (§ 23 Abs 7 AngG; mit wichtigem Grund dem Austritt), eine vom Heimarbeiter verschuldete Auflösung durch den Auftraggeber der verschuldeten
+   Entlassung, das Ende mangels weiterer Aufträge (Z 2) der Kündigung durch den Arbeitgeber. Für die
    grundlose Weigerung (Z 3) nimmt § 27a Abs 8 nur die aliquoten Sonderzahlungen; ob sie auch die Abfertigung ausschließt, lässt das Modell
    offen (`nichtGeregelt`).
 3. **Dienstjahre:** vollendete Monate zwischen erster Auftragsvergabe und Ende, durch zwölf geteilt.
-4. **Zeiten vor 1993** sind, wenn sie unterbrochen sind, gar nicht berücksichtigt; ob dann ein letzter ununterbrochener Abschnitt zählt, entscheidet
-   das Modell nicht (`none`).
+4. **Zeiten vor 1993:** Sind sie unterbrochen, entscheidet das Modell nicht, was von ihnen zählt (`none`). § 75 Abs 2 spricht von der
+   Entstehung des Anspruchs.
 5. **Arbeitsjahr (§ 27b Abs 3):** Der Durchschnitt wird über die Monate des letzten Arbeitsjahres gebildet (höchstens zwölf; bei kürzerer Dauer
    über die tatsächlichen Monate) und auf ganze Cent abgerundet.
 
 ## Rechtsprechung
 
-Abgefragt am 24. 12. 2026 (Justiz): Norm „HeimarbG §27a“: 0 Treffer; „HeimarbG §27b“: 1 Treffer; „HeimarbG §21a“ und „§23“: 0 Treffer; Volltext
-„Heimarbeiter Abfertigung“: 13 Treffer (die zehn neuesten gelesen).
+Abgefragt am 24. 12. 2026 (Justiz): Norm ‚HeimarbG §27a‘: 0 Treffer; ‚HeimarbG §27b‘: 1 Treffer; ‚HeimarbG §21a‘ und ‚§23‘: 0 Treffer; Volltext
+‚Heimarbeiter Abfertigung‘: 13 Treffer (die zehn neuesten gelesen).
 
 * OGH RS0115628 (`ECLI:AT:OGH0002:2001:008OBA00092.01I.0913.000`, 8 ObA 92/01i, 8 ObA 47/05b): »Grundsätzlich ist eine Novation anzunehmen, wenn ein typischer Heimarbeitervertrag in einen echten Arbeitsvertrag umgewandelt wird oder umgekehrt. Damit tritt eine Beendigung des früheren Arbeitsverhältnisses im Sinne des § 1377 ABGB ein und entsteht der Abfertigungsanspruch.« Der Rechtssatz sagt auch, dass nicht geltend gemachte Zeiten nach § 27b Abs 5 angerechnet werden (`endeDurchUmwandlung`, `arbeitsverhaeltnisZaehlt`).
 
@@ -102,7 +103,8 @@ def ersteZahlungNachStichtag (vorige diese : Datum) : Bool :=
     (fun s => Datum.le vorige s && Datum.lt s diese)
 
 /-- § 18 Abs 4: Ist das Feiertagsentgelt mit dieser Zahlung abzurechnen und auszuzahlen? Ja bei der ersten Zahlung nach dem 15. Juni oder
-    15. Dezember (Satz 1) und bei der letzten Abrechnung, wenn das Verhältnis früher endet (Satz 3). -/
+    15. Dezember (Satz 1) und bei der letzten Abrechnung, wenn das Verhältnis früher endet (Satz 3). Satz 2 erlaubt die gemeinsame Abrechnung
+    mit den Sonderzahlungen (Befugnis, nicht modelliert). -/
 def feiertagsentgeltAuszuzahlen (vorige diese : Datum) (letzteAbrechnung : Bool) : Bool :=
   letzteAbrechnung || ersteZahlungNachStichtag vorige diese
 
@@ -120,10 +122,11 @@ theorem feiertagsentgelt_termine :
 
 /-- Art der Beendigung eines Heimarbeitsverhältnisses (§ 27a Abs 1, Tod und Umwandlung). -/
 inductive Ende where
-  /-- Auflösungserklärung des Auftraggebers (Abs 1 Z 1). -/
-  | erklaerungAuftraggeber
-  /-- Auflösungserklärung des Heimarbeiters (Abs 1 Z 1). -/
-  | erklaerungHeimarbeiter
+  /-- Auflösungserklärung des Auftraggebers (Abs 1 Z 1); `verschuldet`: Den Heimarbeiter trifft ein Verschulden an einer vorzeitigen
+      Auflösung (§ 23 Abs 7 AngG). -/
+  | erklaerungAuftraggeber (verschuldet : Wertung)
+  /-- Auflösungserklärung des Heimarbeiters (Abs 1 Z 1); `wichtigerGrund`: vorzeitige Auflösung aus wichtigem Grund (§ 23 Abs 7 AngG). -/
+  | erklaerungHeimarbeiter (wichtigerGrund : Wertung)
   /-- 30 Tage ohne weiteren Auftrag (Abs 1 Z 2). -/
   | keinWeitererAuftrag
   /-- Grundlose Weigerung, einen weiteren Auftrag anzunehmen (Abs 1 Z 3). -/
@@ -138,16 +141,17 @@ inductive Ende where
     Nichteinhaltung der Wochenfrist seiner eigenen Auflösungserklärung (`fristGrundlosVerletzt`) und bei Beendigung nach Abs 1 Z 3. -/
 def verliertSonderzahlungen (e : Ende) (fristGrundlosVerletzt : Wertung) : Wertung :=
   match e with
-  | .erklaerungHeimarbeiter => fristGrundlosVerletzt
+  | .erklaerungHeimarbeiter _ => fristGrundlosVerletzt
   | .grundloseWeigerung => .ja
   | _ => .nein
 
 /-- § 27a Abs 8: beide Gründe und die Ausnahmen. Nur die eigene Erklärung hängt an der Frist: Eine Fristverletzung des Auftraggebers nimmt dem
     Heimarbeiter nichts. -/
 theorem sonderzahlungen_verlust :
-    verliertSonderzahlungen .grundloseWeigerung .nein = .ja ∧ verliertSonderzahlungen .erklaerungHeimarbeiter .ja = .ja ∧
-    verliertSonderzahlungen .erklaerungHeimarbeiter .nein = .nein ∧ verliertSonderzahlungen .erklaerungHeimarbeiter .offen = .offen ∧
-    verliertSonderzahlungen .erklaerungAuftraggeber .ja = .nein ∧ verliertSonderzahlungen .keinWeitererAuftrag .ja = .nein := by decide
+    verliertSonderzahlungen .grundloseWeigerung .nein = .ja ∧ verliertSonderzahlungen (.erklaerungHeimarbeiter .nein) .ja = .ja ∧
+    verliertSonderzahlungen (.erklaerungHeimarbeiter .nein) .nein = .nein ∧
+    verliertSonderzahlungen (.erklaerungHeimarbeiter .nein) .offen = .offen ∧
+    verliertSonderzahlungen (.erklaerungAuftraggeber .nein) .ja = .nein ∧ verliertSonderzahlungen .keinWeitererAuftrag .ja = .nein := by decide
 
 /-! ## Abfertigung: Zeiten (§ 27b Abs 2, 4 und 5, § 75 Abs 2) -/
 
@@ -162,17 +166,17 @@ theorem anwartschaft_vor_1993 :
     anwartschaftsMonate 60 24 false = none := by decide
 
 /-- § 27b Abs 4 HeimarbG: Werden die Anwartschaftszeiten zweier Heimarbeitsverhältnisse zusammengerechnet? Nur für die Auflösung durch
-    Erklärung des Auftraggebers: ja bei einem weiteren Auftrag innerhalb von 30 Tagen, nein danach. Für andere Enden ordnet Abs 4 nichts an
-    (`none`). -/
+    Erklärung des Auftraggebers: ja bei einem weiteren Auftrag innerhalb von 30 Tagen. Für spätere Aufträge und andere Enden ordnet Abs 4 nichts
+    an (`none`). -/
 def zusammenNachAbs4 (e : Ende) (tageBisNeuerAuftrag : Nat) : Option Bool :=
   match e with
-  | .erklaerungAuftraggeber => some (Pflichten.anwartschaftZusammen tageBisNeuerAuftrag)
+  | .erklaerungAuftraggeber _ => if Pflichten.anwartschaftZusammen tageBisNeuerAuftrag then some true else none
   | _ => none
 
-/-- § 27b Abs 4: 30 Tage genügen, 31 nicht; bei Selbstauflösung ist nichts geregelt. -/
+/-- § 27b Abs 4: 30 Tage genügen, für 31 und für die Selbstauflösung ist nichts angeordnet. -/
 theorem abs4_grenzen :
-    zusammenNachAbs4 .erklaerungAuftraggeber 30 = some true ∧ zusammenNachAbs4 .erklaerungAuftraggeber 31 = some false ∧
-    zusammenNachAbs4 .erklaerungHeimarbeiter 10 = none := by decide
+    zusammenNachAbs4 (.erklaerungAuftraggeber .nein) 30 = some true ∧ zusammenNachAbs4 (.erklaerungAuftraggeber .nein) 31 = none ∧
+    zusammenNachAbs4 (.erklaerungHeimarbeiter .nein) 10 = none := by decide
 
 /-- § 27b Abs 5 HeimarbG: Zählen Zeiten eines Arbeitsverhältnisses beim selben Auftraggeber für die Abfertigung? Nur wenn es dem
     Heimarbeitsverhältnis unmittelbar vorangegangen ist und dafür noch keine Abfertigung bezogen wurde. -/
@@ -189,7 +193,7 @@ theorem abs5_lagen :
     (`none`). -/
 def endeDurchUmwandlung (typisch : Bool) : Option Ende := if typisch then some .umwandlung else none
 
-/-- RS0115628: Die typische Umwandlung ist ein Ende, das § 27b Abs 1 erfasst: Es gibt die Abfertigung. -/
+/-- RS0115628: Die typische Umwandlung ist ein Ende; die Abfertigung dafür zeigt `abfertigung_beispiele`. -/
 theorem umwandlung_beendet : endeDurchUmwandlung true = some .umwandlung ∧ endeDurchUmwandlung false = none := by decide
 
 /-! ## Abfertigung: Etappen, Grundlage und Höhe -/
@@ -238,24 +242,31 @@ inductive Ergebnis where
   | betrag (cent : Nat)
   /-- Nach § 23 Abs 7 AngG ausgeschlossen, vorbehaltlich § 23a. -/
   | vorbehalt23a
-  /-- § 27b sagt zu diesem Fall nichts, das Modell entscheidet nicht. -/
+  /-- § 27b sagt zu diesem Fall nichts, oder eine nötige Wertung ist offen. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 27b Abs 1 HeimarbG mit § 23 AngG (Lesart 2): die Beendigungsart des AngG zum Heimarbeits-Ende; `none` für Z 3. -/
+/-- § 27b Abs 1 HeimarbG mit § 23 Abs 7 AngG (Lesart 2): die Beendigungsart des AngG zum Heimarbeits-Ende; `none` für Z 3 und bei offenem
+    Verschulden oder wichtigem Grund. -/
 def angBeendigung : Ende → Option BMSVG.Abfertigung.Beendigung
-  | .erklaerungAuftraggeber => some .kuendigungDurchArbeitgeber
-  | .erklaerungHeimarbeiter => some .kuendigungDurchArbeitnehmer
+  | .erklaerungAuftraggeber .nein => some .kuendigungDurchArbeitgeber
+  | .erklaerungAuftraggeber .ja => some .entlassungVerschuldet
+  | .erklaerungAuftraggeber .offen => none
+  | .erklaerungHeimarbeiter .ja => some .austrittBerechtigt
+  | .erklaerungHeimarbeiter .nein => some .kuendigungDurchArbeitnehmer
+  | .erklaerungHeimarbeiter .offen => none
   | .keinWeitererAuftrag => some .kuendigungDurchArbeitgeber
   | .grundloseWeigerung => none
   | .tod => some .tod
   | .umwandlung => some .einvernehmlich
 
 /-- § 27b HeimarbG mit § 23 Abs 1, 6 und 7 AngG und § 75 Abs 1: Abfertigung aus Anwartschaftsmonaten und Monatsgrundlage, mit dem Hundertsatz der
-    Etappe. Beim Tod die Hälfte an die gesetzlichen Erben, zu deren Erhaltung der Heimarbeiter verpflichtet war (`erbenUnterhaltsberechtigt`).
+    Etappe. Unter drei Jahren besteht nach § 23 Abs 1 AngG keine Abfertigung (auch § 23a setzt mehr voraus), gleich wie das Verhältnis endet.
+    Beim Tod die Hälfte an die gesetzlichen Erben, zu deren Erhaltung der Heimarbeiter verpflichtet war (`erbenUnterhaltsberechtigt`).
     Abgerundet auf ganze Cent. `none` vor 1993. -/
 def abfertigung (e : Ende) (ende : Datum) (anwartschaftsMonate grundlageCent : Nat) (erbenUnterhaltsberechtigt : Bool) : Option Ergebnis :=
   (etappe ende).map fun satz =>
+    if anwartschaftsMonate < 36 then .betrag 0 else
     match angBeendigung e with
     | none => .nichtGeregelt
     | some b =>
@@ -265,17 +276,22 @@ def abfertigung (e : Ende) (ende : Datum) (anwartschaftsMonate grundlageCent : N
       | .halbeAnGesetzlicheErben => .betrag (if erbenUnterhaltsberechtigt then voll / 2 else 0)
       | .ausgeschlossenVorbehalt23a => .vorbehalt23a
 
-/-- § 27b: zehn Jahre, 1 140 € Grundlage, Ende 2027: vierfach (4 560 €) bei Auflösung durch den Auftraggeber, mangels Aufträgen oder Umwandlung,
-    halb beim Tod; bei eigener Auflösung Vorbehalt § 23a; knapp unter drei Jahren 0; ab drei Jahren zweifach. -/
+/-- § 27b: zehn Jahre, 1 140 € Grundlage, Ende 2027: vierfach (4 560 €) bei Auflösung durch den Auftraggeber ohne Verschulden, berechtigter
+    Auflösung durch den Heimarbeiter, mangels Aufträgen oder Umwandlung, halb beim Tod; bei verschuldeter Auflösung oder eigener ohne wichtigen
+    Grund Vorbehalt § 23a; offenes Verschulden offen; 35 Monate nichts, 36 zweifach. -/
 theorem abfertigung_beispiele :
-    abfertigung .erklaerungAuftraggeber ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
+    abfertigung (.erklaerungAuftraggeber .nein) ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
+    abfertigung (.erklaerungAuftraggeber .ja) ⟨2027, 6, 30⟩ 120 114000 false = some .vorbehalt23a ∧
+    abfertigung (.erklaerungAuftraggeber .offen) ⟨2027, 6, 30⟩ 120 114000 false = some .nichtGeregelt ∧
+    abfertigung (.erklaerungHeimarbeiter .ja) ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
+    abfertigung (.erklaerungHeimarbeiter .nein) ⟨2027, 6, 30⟩ 120 114000 false = some .vorbehalt23a ∧
     abfertigung .keinWeitererAuftrag ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
     abfertigung .umwandlung ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
     abfertigung .tod ⟨2027, 6, 30⟩ 120 114000 true = some (.betrag 228000) ∧
     abfertigung .tod ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 0) ∧
-    abfertigung .erklaerungHeimarbeiter ⟨2027, 6, 30⟩ 120 114000 false = some .vorbehalt23a ∧
-    abfertigung .erklaerungAuftraggeber ⟨2027, 6, 30⟩ 35 114000 false = some (.betrag 0) ∧
-    abfertigung .erklaerungAuftraggeber ⟨2027, 6, 30⟩ 36 114000 false = some (.betrag 228000) := by decide
+    abfertigung (.erklaerungHeimarbeiter .nein) ⟨2027, 6, 30⟩ 35 114000 false = some (.betrag 0) ∧
+    abfertigung .grundloseWeigerung ⟨2027, 6, 30⟩ 35 114000 false = some (.betrag 0) ∧
+    abfertigung (.erklaerungAuftraggeber .nein) ⟨2027, 6, 30⟩ 36 114000 false = some (.betrag 228000) := by decide
 
 /-- § 27a Abs 8 und § 27b: Die grundlose Weigerung entscheidet das Modell für die Abfertigung nicht, verliert aber die Sonderzahlungen. -/
 theorem weigerung_ungeregelt :
@@ -284,8 +300,8 @@ theorem weigerung_ungeregelt :
 
 /-- § 75 Abs 1: 25 Dienstjahre (zwölffach), 1 000 € Grundlage: am 30. 6. 1997 80 vH, ab 1. 7. 1997 die volle Abfertigung. -/
 theorem etappe_wirkt_auf_betrag :
-    abfertigung .erklaerungAuftraggeber ⟨1997, 6, 30⟩ 300 100000 false = some (.betrag 960000) ∧
-    abfertigung .erklaerungAuftraggeber ⟨1997, 7, 1⟩ 300 100000 false = some (.betrag 1200000) ∧
-    abfertigung .erklaerungAuftraggeber ⟨1992, 12, 31⟩ 300 100000 false = none := by decide
+    abfertigung (.erklaerungAuftraggeber .nein) ⟨1997, 6, 30⟩ 300 100000 false = some (.betrag 960000) ∧
+    abfertigung (.erklaerungAuftraggeber .nein) ⟨1997, 7, 1⟩ 300 100000 false = some (.betrag 1200000) ∧
+    abfertigung (.erklaerungAuftraggeber .nein) ⟨1992, 12, 31⟩ 300 100000 false = none := by decide
 
 end AustrianLawLean.HeimarbG.Aufloesung
