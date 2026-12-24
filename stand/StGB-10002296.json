@@ -435,7 +435,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
-        "AustrianLawLean/StGB/Koerperverletzung.lean"
+        "AustrianLawLean/StGB/Koerperverletzung.lean",
+        "AustrianLawLean/VbVG/Geltung.lean"
       ],
       "notiz": "zitiert (Übergangsrecht)"
     },
@@ -601,7 +602,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
-        "AustrianLawLean/StGB/Analogieverbot.lean"
+        "AustrianLawLean/StGB/Analogieverbot.lean",
+        "AustrianLawLean/VbVG/Geltung.lean"
       ],
       "notiz": "Abs 1 zitiert; Abs 2 (Rückwirkungsverbot) nicht modelliert"
     },
