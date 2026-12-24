@@ -133,7 +133,7 @@ theorem io_forderung_festgestellt :
     f .anerkannt [(.schuldner false, .richtigkeit), (.glaeubiger false true false, .richtigkeit)] = some false ∧ f .anerkannt [(.glaeubiger true true true, .richtigkeit)] = some true ∧ f .anerkannt [(.schuldner true, .richtigkeit)] = none ∧ f .anerkannt [(.glaeubiger true false false, .rang), (.verwalter, .rang)] = none := by
   decide
 
-/-- § 109 Abs 2 allgemein: Eine Bestreitung durch den Schuldner der nicht an der Stelle des Verwalters steht, ändert am Ergebnis nie etwas. -/
+/-- § 109 Abs 2 allgemein: Eine Bestreitung durch den Schuldner, der nicht an der Stelle des Verwalters steht, ändert am Ergebnis nie etwas. -/
 theorem io_feststellung_ohne_schuldner (v : Erklaerung) (l : List (Person × Punkt)) (q : Punkt) : festgestellt v ((.schuldner false, q) :: l) = festgestellt v l := rfl
 
 /-- RS0065463: Kann der Verwalter sein Anerkenntnis zurücknehmen? `zustimmung`: Der Gläubiger stimmt zu. `abgeschlossen`: Die Prüfungsverhandlung ist zu Ende. `glaeubigerVerhandelte`: Er war dabei und hat verhandelt. -/
