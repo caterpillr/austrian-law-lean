@@ -66,9 +66,15 @@
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/MSchG/KarenzSchutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/VKG/Karenz.lean"
+      ],
+      "historisch": [
+        "NOR40057690",
+        "NOR40111596",
+        "NOR40178136"
       ]
     },
     {
@@ -81,9 +87,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/MSchG/KarenzSchutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/VKG/Karenz.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/VKG/Karenz.lean"
+      ],
+      "historisch": [
+        "NOR40111597"
       ]
     },
     {
@@ -139,6 +149,48 @@
         "AustrianLawLean/Faelle/Wochenbett.lean"
       ],
       "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "NOR40154093",
+      "hash": "sha256:24f8ad9bb88099c8cc2d557881861ab3c4b21a47a30d5505586cbb3b26ad91c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "15n",
+      "dokumentnummer": "NOR40255819",
+      "hash": "sha256:dd30809a7be3b47b506556e15d1e1482b664afafdbbc6bdd36bf632a9dcac480",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
+      ],
+      "historisch": [
+        "NOR40052565"
+      ]
+    },
+    {
+      "kurz": "MSchG",
+      "gesetzesnummer": "10008464",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40274676",
+      "hash": "sha256:837716b68959ace31b2b4f456759616068dd7f6379c7ebf62ecdfa261f81c84e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
+      ]
     }
   ]
 }

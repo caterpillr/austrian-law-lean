@@ -1657,6 +1657,7 @@ import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
 import AustrianLawLean.Fragen.Kapitalmarkt
+import AustrianLawLean.Fragen.KarenzSchutz
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.KennzeichenMiete
@@ -2575,6 +2576,7 @@ import AustrianLawLean.MRG.Verfahren
 import AustrianLawLean.MRG.Vollziehung
 import AustrianLawLean.MRG.Wertsicherung
 import AustrianLawLean.MSchG.Entlassungsschutz
+import AustrianLawLean.MSchG.KarenzSchutz
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
