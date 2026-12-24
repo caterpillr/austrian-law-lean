@@ -28,6 +28,7 @@ abgefragt.
   nicht mehr. Der reine Zeitablauf wird nicht verschoben.
 * **Ende eines Jahres und der zehn Jahre (Abs 2):** An Samstag, Sonntag und Feiertag rückt das Ende wie in `KtnStrG.Enteignung.bisEnde` auf den
   nächsten Werktag (Art 5 EuFrÜb); Karfreitag und 24. Dezember bleiben `offen`. Die Ausführungsfrist wird als Zahl von Tagen an die zehn Jahre angehängt.
+* **COVID-19:** Lief eine Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell 44 Tage lang `offen` statt `nein` (`fristWahrt`).
 * **Aufforderung so früh, dass das Jahr vor dem Ende der drei Jahre abläuft:** Nach dem Wortlaut wäre das Recht erloschen, bevor es
   beantragt werden kann. Das Modell antwortet dann `offen`.
 
@@ -62,10 +63,15 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.KtnStrG.Enteignung (bisEnde rueckerstattungCent)
+open AustrianLawLean.KtnStrG.Enteignung (bisEnde mitHemmung rueckerstattungCent)
 
 /-- Ab diesem Tag gelten die modellierten Fassungen der §§ 11 und 11a. -/
 def giltAb : Datum := ⟨2015, 1, 1⟩
+
+/-- Frist von `beginn` bis `ende`, gefragt am `tag`: Ende an freien Tagen nach `KtnStrG.Enteignung.bisEnde`; lief sie über den Zeitraum
+    22. 3. bis 30. 4. 2020, wird ein ‚verspätet‘ für 44 Tage zu `offen` (`KtnStrG.Enteignung.mitHemmung`, COVID-Gesetze nicht gelesen). -/
+def fristWahrt (k : Fristkalender) (beginn ende tag : Datum) : Wertung :=
+  mitHemmung beginn ende tag (bisEnde k ende tag)
 
 /-- Zeitliche Lage eines Rückübereignungsanspruchs am Tag der Geltendmachung. -/
 inductive Stand where
@@ -82,18 +88,18 @@ inductive Stand where
 /-- **Gemeinsame Zeitrechnung.** `anspruchAb` ist der letzte Tag, an dem noch nicht beantragt werden darf; `zehnEnde` das Ende der
     Höchstfrist (`none`: keine); `aufforderung` der Tag der nachweislichen Aufforderung (zählt nur, wenn sie bis `tag` erfolgt ist).
     Liegt das Ende des Jahres ab Aufforderung nicht nach `anspruchAb`, ist das Ergebnis offen (siehe `## Lesarten`). -/
-def stand (k : Fristkalender) (anspruchAb : Datum) (zehnEnde aufforderung : Option Datum) (tag : Datum) : Stand :=
+def stand (k : Fristkalender) (rechtskraft anspruchAb : Datum) (zehnEnde aufforderung : Option Datum) (tag : Datum) : Stand :=
   if tag.le anspruchAb then .zuFrueh
   else
     let zehn : Wertung := match zehnEnde with
       | none => .ja
-      | some e => bisEnde k e tag
+      | some e => fristWahrt k rechtskraft e tag
     let jahr : Wertung := match aufforderung with
       | none => .ja
       | some a =>
         if tag.lt a then .ja
         else if (a.plusJahre 1).le anspruchAb then .offen
-        else bisEnde k (a.plusJahre 1) tag
+        else fristWahrt k a (a.plusJahre 1) tag
     match zehn.und jahr with
     | .ja => .moeglich
     | .nein => .erloschen
@@ -139,7 +145,7 @@ def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraf
     (ausfuehrungsTage : Nat) (ausfuehrung : Option Wertung) (tag : Datum) : Option Ergebnis :=
   if tag.lt giltAb then none
   else some (entscheidung nichtVerwendet
-    (stand k (rechtskraft.plusJahre 3) (some (zehnEnde rechtskraft ausfuehrungsTage)) aufforderung tag) ausfuehrung)
+    (stand k rechtskraft (rechtskraft.plusJahre 3) (some (zehnEnde rechtskraft ausfuehrungsTage)) aufforderung tag) ausfuehrung)
 
 /-- **§ 11a Abs 3**: Die Ausführungsfrist ist zu bestimmen, wenn den Straßenerhalter kein Verschulden trifft und die Verwendung unmittelbar
     bevorsteht oder wenigstens in absehbarer Zeit erfolgt. -/
@@ -157,27 +163,27 @@ def restEinzuloesen (antrag : Bool) (nichtMehrNutzbar : Wertung) : Wertung :=
 
 /-- **§ 11 Abs 5**: Neufestsetzung der Entschädigung beim Landesgericht binnen drei Monaten ab Rechtskraft. `none` vor dem 1. 1. 2015. -/
 def neufestsetzungRechtzeitig (k : Fristkalender) (rechtskraft tag : Datum) : Option Wertung :=
-  if rechtskraft.lt giltAb then none else some (bisEnde k (rechtskraft.plusMonate 3) tag)
+  if rechtskraft.lt giltAb then none else some (fristWahrt k rechtskraft (rechtskraft.plusMonate 3) tag)
 
 /-- **§ 11 Abs 6**: Einverleibung des Eigentums. Drei Monate „vergangen“ sind erst nach dem Tag, an dem sie enden (Lesart). -/
 def einverleibbar (rechtskraft tag : Datum) (bezahlt hinterlegt : Bool) : Bool :=
   (rechtskraft.plusMonate 3).lt tag && (bezahlt || hinterlegt)
 
 /-- **Kommt die Aufforderung so früh, dass ihr Jahr spätestens mit den drei Jahren endet, ist kein Antrag je sicher möglich.** -/
-theorem frueheAufforderung_nie_moeglich (k : Fristkalender) (ab a tag : Datum) (z : Option Datum)
+theorem frueheAufforderung_nie_moeglich (k : Fristkalender) (rk ab a tag : Datum) (z : Option Datum)
     (h : (a.plusJahre 1).le ab = true) (ha : tag.lt a = false) :
-    stand k ab z (some a) tag ≠ .moeglich := by
+    stand k rk ab z (some a) tag ≠ .moeglich := by
   unfold stand
   split
   · simp
   · simp only [ha, h, ite_true, Bool.false_eq_true, ite_false]
-    cases (match z with | none => Wertung.ja | some e => bisEnde k e tag) <;> simp [Wertung.und]
+    cases (match z with | none => Wertung.ja | some e => fristWahrt k rk e tag) <;> simp [Wertung.und]
 
 /-- **Vor dem Ablauf der drei Jahre wird nie stattgegeben**, was immer sonst gilt. -/
 theorem vor_drei_jahren_nie (k : Fristkalender) (v : Wertung) (rk tag : Datum) (a : Option Datum) (n : Nat) (w : Option Wertung)
     (h : tag.le (rk.plusJahre 3) = true) :
     rueckuebereignung k v rk a n w tag ≠ some .stattzugeben := by
-  have hs : stand k (rk.plusJahre 3) (some (zehnEnde rk n)) a tag = .zuFrueh := by
+  have hs : stand k rk (rk.plusJahre 3) (some (zehnEnde rk n)) a tag = .zuFrueh := by
     simp [stand, h]
   unfold rueckuebereignung
   split
@@ -203,25 +209,28 @@ def beispielKalender : Fristkalender := {}
 
 /-- Die Höchstfrist von zehn Jahren läuft ab: Ein Antrag im elften Jahr ist erloschen. -/
 theorem erloschen_bleibt_nach_zehn :
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 0 none ⟨2027, 3, 1⟩ = some .erloschen := by decide
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2032, 3, 1⟩ = some .erloschen := by decide
 
--- Am dritten Jahrestag (1. 3. 2019) zu früh, am Tag danach möglich.
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 0 none ⟨2019, 3, 1⟩ = some .zuFrueh := by decide
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 0 none ⟨2019, 3, 2⟩ = some .stattzugeben := by decide
--- Zehn Jahre: am 2. 3. 2026 (der 1. 3. 2026 ist ein Sonntag) noch rechtzeitig, am 3. 3. 2026 nicht mehr.
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 0 none ⟨2026, 3, 2⟩ = some .stattzugeben := by decide
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 0 none ⟨2026, 3, 3⟩ = some .erloschen := by decide
--- Eine Ausführungsfrist von 365 Tagen verlängert die zehn Jahre bis zum 1. 3. 2027.
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 365 (some .nein) ⟨2027, 3, 1⟩ = some .stattzugeben := by decide
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 365 (some .ja) ⟨2027, 3, 1⟩ = some .abzuweisen := by decide
--- Aufforderung am 10. 5. 2022: bis 10. 5. 2023 rechtzeitig, am 11. 5. 2023 erloschen.
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 5, 10⟩) 0 none ⟨2023, 5, 10⟩ = some .stattzugeben := by decide
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 5, 10⟩) 0 none ⟨2023, 5, 11⟩ = some .erloschen := by decide
+-- Am dritten Jahrestag (1. 3. 2024) zu früh, am Tag danach möglich.
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2024, 3, 1⟩ = some .zuFrueh := by decide
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2024, 3, 2⟩ = some .stattzugeben := by decide
+-- Zehn Jahre: Der 1. 3. 2031 ist ein Samstag; am 3. 3. 2031 noch rechtzeitig, am 4. 3. 2031 nicht mehr.
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2031, 3, 3⟩ = some .stattzugeben := by decide
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2031, 3, 4⟩ = some .erloschen := by decide
+-- Eine Ausführungsfrist von 365 Tagen verlängert die zehn Jahre bis zum 1. 3. 2032.
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 365 (some .nein) ⟨2032, 3, 1⟩ = some .stattzugeben := by decide
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 365 (some .ja) ⟨2032, 3, 1⟩ = some .abzuweisen := by decide
+-- Aufforderung am 10. 5. 2027: bis 10. 5. 2028 rechtzeitig, am 11. 5. 2028 erloschen.
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 5, 10⟩) 0 none ⟨2028, 5, 10⟩ = some .stattzugeben := by decide
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 5, 10⟩) 0 none ⟨2028, 5, 11⟩ = some .erloschen := by decide
+-- Zehn Jahre enden am 6. 4. 2020, während der COVID-Unterbrechung: danach 44 Tage offen, dann erloschen.
+example : rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 5, 4⟩ = some .offen ∧
+    rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 6, 30⟩ = some .erloschen := by decide
 -- Aufforderung schon im ersten Jahr: offen. Vor dem 1. 1. 2015: keine Aussage.
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2017, 1, 10⟩) 0 none ⟨2019, 3, 4⟩ = some .offen := by decide
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2022, 1, 10⟩) 0 none ⟨2024, 3, 4⟩ = some .offen := by decide
 example : rueckuebereignung beispielKalender .ja ⟨2010, 3, 1⟩ none 0 none ⟨2014, 12, 31⟩ = none := by decide
-example : rueckuebereignung beispielKalender .offen ⟨2016, 3, 1⟩ none 0 none ⟨2019, 3, 4⟩ = some .offen := by decide
-example : rueckuebereignung beispielKalender .nein ⟨2016, 3, 1⟩ none 0 none ⟨2019, 3, 4⟩ = some .keinAnspruch := by decide
+example : rueckuebereignung beispielKalender .offen ⟨2021, 3, 1⟩ none 0 none ⟨2024, 3, 4⟩ = some .offen := by decide
+example : rueckuebereignung beispielKalender .nein ⟨2021, 3, 1⟩ none 0 none ⟨2024, 3, 4⟩ = some .keinAnspruch := by decide
 example : ausfuehrungsfristZuBestimmen .nein .nein .ja = .ja ∧ ausfuehrungsfristZuBestimmen .nein .nein .nein = .nein ∧
     ausfuehrungsfristZuBestimmen .offen .ja .nein = .offen := by decide
 example : rueckersatzCent 100000 20000 0 0 = some 80000 ∧ rueckersatzCent 100000 0 30000 0 = some 100000 ∧
@@ -232,9 +241,9 @@ example : neufestsetzungRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4
     neufestsetzungRechtzeitig beispielKalender ⟨2014, 1, 7⟩ ⟨2014, 4, 7⟩ = none := by decide
 example : einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 7⟩ true false = false ∧ einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ false true = true ∧
     einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ false false = false := by decide
-example : stand beispielKalender ⟨2019, 3, 1⟩ none (some ⟨2017, 1, 10⟩) ⟨2019, 3, 4⟩ ≠ .moeglich :=
-  frueheAufforderung_nie_moeglich _ _ _ _ _ (by decide) (by decide)
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none 0 none ⟨2018, 1, 1⟩ ≠ some .stattzugeben :=
+example : stand beispielKalender ⟨2016, 3, 1⟩ ⟨2019, 3, 1⟩ none (some ⟨2017, 1, 10⟩) ⟨2019, 3, 4⟩ ≠ .moeglich :=
+  frueheAufforderung_nie_moeglich _ _ _ _ _ _ (by decide) (by decide)
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2023, 1, 1⟩ ≠ some .stattzugeben :=
   vor_drei_jahren_nie _ _ _ _ _ _ _ (by decide)
 
 end AustrianLawLean.NOeStrG.Enteignung

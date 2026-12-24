@@ -51,7 +51,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung beispielKalender)
+open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt beispielKalender)
 
 /-- Ab diesem Tag gilt § 31 in der modellierten Fassung. -/
 def giltAb : Datum := ⟨2014, 1, 1⟩
@@ -62,7 +62,7 @@ def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraf
     (ausfuehrung : Option Wertung) (tag : Datum) : Option Ergebnis :=
   if tag.lt giltAb then none
   else some (entscheidung nichtVerwendet
-    (stand k (rechtskraft.plusJahre 3) (some (rechtskraft.plusJahre 10)) aufforderung tag) ausfuehrung)
+    (stand k rechtskraft (rechtskraft.plusJahre 3) (some (rechtskraft.plusJahre 10)) aufforderung tag) ausfuehrung)
 
 /-- **§ 31 Abs 1**: Die Ausführungsfrist ist zu bestimmen, wenn die Verwendung unmittelbar bevorsteht oder aus nicht zu vertretenden
     Gründen vorläufig unmöglich ist, aber in absehbarer Zeit erfolgt, und den Straßenerhalter kein Verschulden trifft. -/
@@ -112,10 +112,10 @@ example : ausfuehrungsfristZulaessig ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = some 
     ausfuehrungsfristZulaessig ⟨2013, 1, 15⟩ ⟨2013, 6, 1⟩ = none := by decide
 example : ausfuehrungsfristZuBestimmen .nein .nein .ja .ja = .ja ∧ ausfuehrungsfristZuBestimmen .nein .nein .nein .ja = .nein := by decide
 example : ausfuehrungsfristZuBestimmen .ja .ja .ja .ja = .nein := verschulden_keine_frist _ _ _
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none none ⟨2019, 3, 1⟩ = some .zuFrueh ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none none ⟨2019, 3, 2⟩ = some .stattzugeben ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none none ⟨2026, 3, 3⟩ = some .erloschen ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none (some .ja) ⟨2019, 3, 4⟩ = some .abzuweisen ∧
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2024, 3, 1⟩ = some .zuFrueh ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2024, 3, 2⟩ = some .stattzugeben ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2031, 3, 4⟩ = some .erloschen ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none (some .ja) ⟨2024, 3, 4⟩ = some .abzuweisen ∧
     rueckuebereignung beispielKalender .ja ⟨2010, 3, 1⟩ none none ⟨2013, 12, 31⟩ = none := by decide
 example : restEinzuloesen true .ja = .ja ∧ restEinzuloesen false .ja = .nein := by decide
 
