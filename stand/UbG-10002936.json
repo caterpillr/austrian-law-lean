@@ -214,6 +214,344 @@
         "AustrianLawLean/UbG/Fristen.lean"
       ],
       "notiz": "Abs 2: Außerstreitgesetz anzuwenden (Fristen, Review 9. 12. 2026)"
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40245844",
+      "hash": "sha256:47ad252b5a7a958722e4a0b52904326df026ea48ea427f72e367cd1e5c5e6469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/AufnahmeAufVerlangen.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40245873",
+      "hash": "sha256:fc50e09dafd3c2437034aa5a9bae587fe2c0b53ccfb8d8fc42a39855daa8e346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Behandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40245874",
+      "hash": "sha256:91dfbc08cb94d5bfd248eadaece22ba028f0462251fcbe65d3cdea043d30083f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Behandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40245887",
+      "hash": "sha256:06ebb92aea9e2ac0655bae12bb9214d62c041b1a59835d044e60a213b469a82b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Behandlung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40245869",
+      "hash": "sha256:e61d9ef8acfaeda5438ff38135a047327ce45f9a26edc8df886d07969f3323a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Entlassungsgespraech.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "NOR40245886",
+      "hash": "sha256:50075387ca91fc6687173b721915e605bde23ac95023a381e9435ed6f1f5fa83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Entlassungsgespraech.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40245863",
+      "hash": "sha256:1e975fdb1535f750025e05dd831b499e685f2c2803c34b0dba80f1fc18216a48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Entscheidung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40254148",
+      "hash": "sha256:232a7e87376d987459fef35051bd47f6c5c5e032f507bf5505c1306adb982a1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Entscheidung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "NOR40116661",
+      "hash": "sha256:7f6f2bcd16aa703b3ef94efebc62b8616c51847ae7b3d930cbd4836e3cd540cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Entscheidung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40254154",
+      "hash": "sha256:7412f50751c581b7828e3b8c4989832f7ec874aed7dca6b7ecdb903dcb2cb26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40245849",
+      "hash": "sha256:67c6190018e12ffdb50bbacbb0f646bd9ed05662f6077387814c73f97eaca80d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/NachtraeglicheAufnahme.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40245840",
+      "hash": "sha256:3deed18d42e1ee0a4c7daf6302b1fb24d2f36260b66e0d7376a3b952db80c884",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Persoenlichkeitsrechte.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40245847",
+      "hash": "sha256:b5992e8100f24b6e90f8f742fcaf6e61fca16dd79f18851829a3ab228fae50b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Polizei.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40245871",
+      "hash": "sha256:f4c58ae93aad5fb72581ea2a22698d7d6fa1217193d077723db6f640e58990d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Rechte.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "34a",
+      "dokumentnummer": "NOR40245872",
+      "hash": "sha256:b3371fc9de5e66c4b0ab72f8b16bdea9a92e955bd9db793ee81ddaba39dcecf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Rechte.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40116639",
+      "hash": "sha256:d0b979fc080045a85e6c9c1ac1146e0db7ca8d99a5d27182f4a4035410183ca7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40245855",
+      "hash": "sha256:d34f0eca379ea99616bc84da2661794e832544cfda8003bf88e56cdcdc2426f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40245858",
+      "hash": "sha256:c2f63eb9adacd9a233811327bc715e8e4633d036e34d8ef086088ef5a84b9430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40245859",
+      "hash": "sha256:40da599cf74766b0510c1564f780160b54d027fe9c1c73041e5585b55cb7aacb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40245860",
+      "hash": "sha256:71ee79ae27bdc784218e36d86d10b35340e6a4801f45c0c88f5d29bcad13afbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40254147",
+      "hash": "sha256:4f9ad7e4e0e91be7a2adc4d43d5eac3ee5799c4dfe2f040c570700f1eb5d9c22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40254149",
+      "hash": "sha256:bb8faf4cf7df97abdf0a23ec25a0269f8e1576e5a8fe35b8c00d1fd68769b909",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40245851",
+      "hash": "sha256:fda8f81569b56cc56b2ddcfb97a8f2eb9062529d3008a8729a20e62f8e3a175f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Vertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40245853",
+      "hash": "sha256:fb81c9955a7063a5568f4b7c18db45d101e5e9809a9412261f69ca4a86e7a9ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Vertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40245854",
+      "hash": "sha256:6dd0807073fc3d901902b351d32ae3bbcee2f0e17f5b2c588810df1eb13fe233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Vertretung.lean"
+      ]
+    },
+    {
+      "kurz": "UbG",
+      "gesetzesnummer": "10002936",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40245885",
+      "hash": "sha256:fcf3a0788637a17b792294c95e0cd254df96018d05df07e7519a02bafb185e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UbG/Vertretung.lean"
+      ]
     }
   ],
   "judikatur": [
