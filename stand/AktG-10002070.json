@@ -493,6 +493,447 @@
       "kurz": "AktG",
       "gesetzesnummer": "10002070",
       "art": "§",
+      "nummer": "66a",
+      "dokumentnummer": "NOR40194165",
+      "hash": "sha256:184fdb13988de47b3bdabb7d40814f2ceef0e62d3d52d171fd195a010031fa4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ErwerbFinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40130136",
+      "hash": "sha256:4804f1e93cd84a072aa5239c0ee59239e029244b3b1da98503eb2486bc9546c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ErwerbFinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40130137",
+      "hash": "sha256:59355c364d3aa57041beca92f7068fbcf6c5988f2e50c115fcca77267b8623f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ErwerbFinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40130138",
+      "hash": "sha256:73c0fac3702e12229ebaedde895c7ecb40f7061b1d57842b5e11066ecb93451d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ErwerbFinanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40109205",
+      "hash": "sha256:d9f5e512deb970d719e8be90ba039b4d3a67af6ea74dc8329ea6095291c9ab26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40109206",
+      "hash": "sha256:3ea4719e092800716a960187a85fed4289bb5748aaac71cce825d9e3e717a17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40109207",
+      "hash": "sha256:8a97f64fd1f694a1a4c24edb19083e75ae636aee4ce61ddf8b548dc4ae784d9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40109208",
+      "hash": "sha256:68e6cf94c0d6cad6c03ceb2e312010242c3a8b4ca970a1cf824ad8a96f2a85d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40109210",
+      "hash": "sha256:1b78ab8abf562bef96d841570d39abcc966eae08c8e94de90de38e438476c52f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40109219",
+      "hash": "sha256:3fc68ab983f3a452ad48a4e7410f7e3e0aa60bd4af25ddf9dc91316c97413c22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandVertretung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40137565",
+      "hash": "sha256:3c9af0d66c64c065b27e49a4aa57799fdc9aa6c2950a4d7783469b73ec9e2467",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "NOR40216762",
+      "hash": "sha256:c7c96a83ac953bb564795e08fc9b682b12f6032c9c0adcde9b414d54f8fb32cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78b",
+      "dokumentnummer": "NOR40216763",
+      "hash": "sha256:799c47dff845264b811c43b0be600b88fac9b30f24c16540e6760d1bcbae4d17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78c",
+      "dokumentnummer": "NOR40216764",
+      "hash": "sha256:d4e8f8e941ac41828cfacd3de8665cc966aa6333b841b6285812ee83f78ae365",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78d",
+      "dokumentnummer": "NOR40216765",
+      "hash": "sha256:82d00d5c6f7ee2fc24e3d06650b6af57f7d66b8e598c6aa9d894e5ab72936d07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78e",
+      "dokumentnummer": "NOR40216766",
+      "hash": "sha256:da4abdcb2e92ee8eeab6ebe6d24c1643835da646ed6d070d1ebc17d6ec709a47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandBezuege.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40279674",
+      "hash": "sha256:f3d02bd11032a9ce3600bd4cab9f25313b10b708ff40724ef224e7493ed77a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratAufgaben.lean",
+        "AustrianLawLean/AktG/AufsichtsratSitzungen.lean",
+        "AustrianLawLean/AktG/AufsichtsratWahl.lean",
+        "AustrianLawLean/AktG/Inhaberaktien.lean",
+        "AustrianLawLean/AktG/VorstandBezuege.lean",
+        "AustrianLawLean/AktG/VorstandPflichten.lean",
+        "AustrianLawLean/AktG/ZugangsportalVorstand.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78f",
+      "dokumentnummer": "NOR40279675",
+      "hash": "sha256:bb4296ebe5fce78c6170547d6201e80559925f4bb468272594d5533f9c04be86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ZugangsportalVorstand.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78g",
+      "dokumentnummer": "NOR40279676",
+      "hash": "sha256:c89f64d8a138326e0fd9d34fc0e160de56ffc377fabb57d10599a72a4783ec59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ZugangsportalVorstand.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "78h",
+      "dokumentnummer": "NOR40279677",
+      "hash": "sha256:5ad061e91a4719f60c1355ac040c4c272f18808e2cd51eedfe4a05766649b8af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/ZugangsportalVorstand.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40167750",
+      "hash": "sha256:50379891826f7cc7280bbb44db3f817216b980c780841ef519dd6ce612b5d01b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40109214",
+      "hash": "sha256:663e57e6d3e36c588008af033ad08a0f36bab956a7a0fe75f73630902a567178",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR12039575",
+      "hash": "sha256:14ecb39a1e04f233949a44e9a3886106dca85865be0092106a4bd80e449cf90b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12039576",
+      "hash": "sha256:faa713448b23cdac5d07ba0851c892bb2b1215fdff044646a34115f76c6cd193",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40109217",
+      "hash": "sha256:16b86396f0b762928428ea6cfa3b4ed9fe4da22ea5be5dde4642dd98f6962d58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/VorstandPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40137567",
+      "hash": "sha256:e7a2d2155c7e86b35218eff7126eaf1e4a6d024f3e5225df3d399c047d22b302",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratWahl.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40109225",
+      "hash": "sha256:604203164280d42d9ba3a6c5cb46e36a873644ad45c7012443995322bd3dd289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratWahl.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40109226",
+      "hash": "sha256:db18f9944d63209f181ecf2db215a5afd8ad906230bfa5efea13b23260e03358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratWahl.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40109228",
+      "hash": "sha256:63cfcd8663303bdb53fd978a8a99e554c82e88964d2ed662eb5c5fb51a01a764",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratWahl.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40275537",
+      "hash": "sha256:a5909220bc8bd6b224404968b400f63ce3e50843e48dcb8dc178d52abf862447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratSitzungen.lean"
+      ],
+      "historisch": [
+        "NOR40181334"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40275538",
+      "hash": "sha256:c78c3640cf6f17e3fc43403604f2be6c0f8fa55be729543239e82df5227c7792",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratSitzungen.lean"
+      ],
+      "historisch": [
+        "NOR40109230"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40109231",
+      "hash": "sha256:496e83cc8ac63557f4709b9eca329adc86be4780b34904aca1f023725883f68f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratSitzungen.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40194643",
+      "hash": "sha256:25960bc30703f93b685cb3b2c9a721068240dc1575de2508da38b48a945ea163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/AufsichtsratAufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
       "nummer": "39",
       "dokumentnummer": "NOR40109168",
       "hash": "sha256:ced7100b8206d76c4c0fa46dcc9e31a4bc164c74c44bf26de210fa6ea56f1b9d",
@@ -1360,19 +1801,6 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/AktG/PruefungAnmeldung.lean"
-      ]
-    },
-    {
-      "kurz": "AktG",
-      "gesetzesnummer": "10002070",
-      "art": "§",
-      "nummer": "262",
-      "dokumentnummer": "NOR40279674",
-      "hash": "sha256:f3d02bd11032a9ce3600bd4cab9f25313b10b708ff40724ef224e7493ed77a50",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
-      "dateien": [
-        "AustrianLawLean/AktG/Inhaberaktien.lean"
       ]
     },
     {
