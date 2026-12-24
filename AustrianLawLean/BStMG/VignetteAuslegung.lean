@@ -27,7 +27,8 @@ Das Bundesstraßen-Mautgesetz ist öffentliches Recht. Ein Rechtssatz zum BStMG 
 (ECLI:AT:VWGH:2017:RA2014080056.L02, 2); für § 7 nennt der VfGH B54/72 (1 Entscheidung, 1972) die „auch für den Bereich des öffentlichen Rechtes
 geltende allgemeine Auslegungsregel“ des § 7 ABGB. Das Modell nimmt § 6 mit der Schwelle 6 als belegt (`geltung_paragraph6_schwelle`), § 7 mit der Schwelle 4
 (`geltung_belegt`). **Ausgewiesen:** Das sind Untergrenzen des Lesestands; für § 7 stehen die VfGH-Sätze von 1950 bis 1972, ein VwGH-Satz zur Analogie und
-vier weitere VwGH-Sätze (Analogie, Verjährung, Lückenfüllung), keiner zum BStMG.
+vier weitere VwGH-Sätze (Analogie, Verjährung, Lückenfüllung), keiner zum BStMG. Die 4 trägt der Stammrechtssatz 2012/04/0145 zur Analogie,
+der selbst weder § 7 noch das ABGB nennt; die Sätze, die § 7 selbst nennen, haben höchstens 2 Entscheidungen.
 
 ## Die Argumente (`argumente`)
 
@@ -143,8 +144,8 @@ def argumente : List (Argument LesartAb) :=
   [argWortsinnBerechtigung, argWortsinnFahrttag, argZusammenhangBerechtigung, argZusammenhangPreisformel, argZweckRueckwirkung,
    argMaterialienVignettenjahr]
 
-/-- Die Rechtssätze, die die Geltung des § 7 ABGB im öffentlichen Recht belegen (`Auslegung.geltungParagraph7Oeffentlich`): Schwelle 4 ja, 5 nein; die
-    Rechtssätze zu § 6 trägt `Auslegung.geltung_paragraph6_schwelle`. -/
+/-- Die Rechtssätze, die die Geltung des § 7 ABGB im öffentlichen Recht belegen (`Auslegung.geltungParagraph7Oeffentlich`): Schwelle 4 ja, 5 nein (die 4
+    trägt ein Satz zur Analogie, der § 7 nicht selbst nennt); die Rechtssätze zu § 6 trägt `Auslegung.geltung_paragraph6_schwelle`. -/
 theorem geltung_belegt : belegt 4 geltungParagraph7Oeffentlich = true ∧ belegt 5 geltungParagraph7Oeffentlich = false := by decide
 
 /-- **Satz (Rangfolge entscheidet):** Mit Wortsinn-Vorrang gewinnt die wörtliche Lesart, mit Zweck-Vorrang die Beginn-Lesart, mit dem VwGH-Muster

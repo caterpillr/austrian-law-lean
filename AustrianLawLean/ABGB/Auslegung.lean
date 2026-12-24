@@ -67,7 +67,8 @@ Zitate:
 * **Teleologische Reduktion:** RS0008979 (55): »Die (verdeckte) Lücke besteht im Fehlen einer nach der ratio notwendigen Ausnahme.« Vorausgesetzt sei „stets der Nachweis“ einer Fallgruppe, die vom Zweck nicht getroffen wird, und dass die Gleichbehandlung »sachlich
   ungerechtfertigt und willkürlich wäre«; zur Gänze entkleiden dürfe man die Vorschrift nicht. RS0106113 (42): Nachweis des Gesetzeszwecks.
 * **Im öffentlichen Recht:** OGH RS0008912 (4): »Analogie ist zwar grundsätzlich auch im Verwaltungsrecht erlaubt«, aber „im Zweifel“ dürfe »aus dem Fehlen einer ausdrücklichen Gesetzesregelung nicht auf eine Lücke geschlossen werden«. VwGH
-  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke »im Zweifel als beabsichtigt«.
+  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a.): Lücke »im Zweifel als beabsichtigt«. Denselben Wortlaut hat der Stammrechtssatz 2012/04/0145
+  (`vwghAnalogieStamm`, 4 gezählte Entscheidungen), der in `lueckeZweifelOeffentlich` nicht mitzählt.
 * **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** Zu § 6 sagt der VwGH es in ständiger Rechtsprechung seit 2001: Unter den 38 Treffern der Abfrage tragen
   16 Rechtssätze den Satz, der älteste Stammrechtssatz ECLI:AT:VWGH:2001:1998060240.X01 (98/06/0240) mit 6 Entscheidungen, ebenso
   ECLI:AT:VWGH:2018:RO2018080019.J01 (5): »Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
@@ -122,9 +123,11 @@ Zitate:
   mit bis zu 40 Entscheidungen belegt, der Größenschluss nur mit je einer; mit der Schwelle 2 fällt er heraus.
 * **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** (`geltung_paragraph6_schwelle`, `geltung_paragraph7_schwelle`, `luecke_zweifel_oeffentlich_schwelle`): Für § 6
   ja, nach dem VwGH in ständiger Rechtsprechung (der stärkste Rechtssatz, 98/06/0240, hat 6 Entscheidungen, mit der Schwelle 7 fehlt er);
-  für § 7 (Lücke und Analogie) stehen die VfGH-Sätze von 1950 bis 1972 und der VwGH-Satz zur Analogie (je eine Entscheidung), der Stammrechtssatz 2012/04/0145 zur Analogie (4 gezählte Entscheidungen) und zwei
+  für § 7 (Lücke und Analogie) stehen die VfGH-Sätze von 1950 bis 1972 und der VwGH-Satz zur Analogie (je eine Entscheidung), der Stammrechtssatz 2012/04/0145 zur Analogie (4 gezählte Entscheidungen; er nennt selbst weder § 7 noch das ABGB, die Zuordnung zu § 7
+  folgt der Norm, mit der die Abfrage gesucht hat) und zwei
   VwGH-Sätze zur Verjährung (je 2); Satz 2 nennt ein VwGH-Rechtssatz mit einer Entscheidung
-  (`geltung_grundsaetze_schwelle`). Der Zweifelssatz zur Lücke trägt RS0008912
+  (`geltung_grundsaetze_schwelle`). Von den 31 Treffern der VwGH-Abfrage zu § 7 mit dem Suchwort „öffentlichen Recht“ ist nur ein Teil
+  gelesen. Der Zweifelssatz zur Lücke trägt RS0008912
   mit 4 Entscheidungen, bei Schwelle 5 fehlt er. Die Zahlen sind Untergrenzen (Lesestand), keine Aussage über die Rechtslage.
 
 ## Nicht modelliert
@@ -1128,7 +1131,9 @@ example : ({ lageBsp .privatrecht with planwidrig := fun _ => none } : Lage (Fin
 theorem geltung_paragraph6_schwelle :
     belegt 6 geltungParagraph6Oeffentlich = true ∧ belegt 7 geltungParagraph6Oeffentlich = false := by decide
 
-/-- **Satz (§ 7 im öffentlichen Recht, Schwelle):** Der stärkste Rechtssatz zu § 7 (`vwghAnalogieStamm`) hat 4 gezählte Entscheidungen:
+/-- **Satz (§ 7 im öffentlichen Recht, Schwelle):** Der stärkste Rechtssatz der Liste zu § 7 oder zur
+    Analogie (`vwghAnalogieStamm`) hat 4 gezählte Entscheidungen; er nennt selbst weder § 7 noch das ABGB (die Sätze, die § 7 selbst nennen,
+    haben höchstens 2):
     mit der Schwelle 4 belegt, mit 5 nicht (Untergrenze, keine Aussage über die Rechtslage). -/
 theorem geltung_paragraph7_schwelle :
     belegt 4 geltungParagraph7Oeffentlich = true ∧ belegt 5 geltungParagraph7Oeffentlich = false := by decide
@@ -1168,7 +1173,7 @@ inductive AbgbRueckgriff where
   | ergaenzend
   deriving DecidableEq, Repr
 
-/-- § 7 ABGB nach `vwghVerjaehrungErgaenzung` und `vwghKeineAnalogieAzhg`: ergänzender Rückgriff nur, wenn eine Verjährungsbestimmung des
+/-- § 7 ABGB nach `vwghVerjaehrungErgaenzung` (er nennt § 7), eingeschränkt nach `vwghKeineAnalogieAzhg` (er nennt § 7 nicht): ergänzender Rückgriff nur, wenn eine Verjährungsbestimmung des
     öffentlichen Rechts auf den Anspruch anwendbar ist. **Lesart:** Der Stammrechtssatz spricht von Bestimmungen, die ‚in Vorschriften des
     öffentlichen Rechts‘ aufgenommen sind; dass es auf die Anwendbarkeit für den Anspruch ankommt, folgt dem Satz zum AZHG 1999 (eine
     Entscheidung). `ergaenzend` sagt nicht, dass eine bestimmte Vorschrift des ABGB passt oder der Anspruch verjährt ist. -/
