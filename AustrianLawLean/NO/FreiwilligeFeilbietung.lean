@@ -83,6 +83,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87a‘ bis ‚§87d‘ (0 Treffe
 
 ## Annahmen
 
+* Die §§ 87a bis 87e gelten für Aufträge, die dem Notar nach dem 31. Dezember 2008 erteilt werden (Art. 12 § 1 Abs 2, `NO.Uebergangsrecht`). Die Funktionen fragen nach dem Stichtag; wer für einen früheren Auftrag fragt, muss dessen Tag als Stichtag angeben.
 * Ob die Versicherung dem § 21a RAO entspricht und ob jemand in einem Naheverhältnis nach § 6a Abs 2 GKG steht, ist Eingabe (das GKG ist hier nicht gelesen). Die Funktionen gelten ab den Fassungen: §§ 87a, 87b und 87d ab 1. 1. 2009, § 87c ab 1. 7. 2021; davor `none`.
 
 ## Nicht modelliert

@@ -1761,6 +1761,7 @@ import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
+import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
@@ -2688,6 +2689,7 @@ import AustrianLawLean.NISG.Strafen
 import AustrianLawLean.NO.Aktenverwahrung
 import AustrianLawLean.NO.Amtsantritt
 import AustrianLawLean.NO.AmtsendeUndAbwesenheit
+import AustrianLawLean.NO.Amtsunfaehigkeit
 import AustrianLawLean.NO.Ausfertigung
 import AustrianLawLean.NO.Befangenheit
 import AustrianLawLean.NO.Beglaubigungen
@@ -2697,7 +2699,10 @@ import AustrianLawLean.NO.Beschluesse
 import AustrianLawLean.NO.Besetzung
 import AustrianLawLean.NO.Beurkundung
 import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.DisziplinarKosten
+import AustrianLawLean.NO.Disziplinarsenat
 import AustrianLawLean.NO.Einfuehrung1871
+import AustrianLawLean.NO.EinleitungUndKundmachung
 import AustrianLawLean.NO.Ernennung
 import AustrianLawLean.NO.FreiwilligeFeilbietung
 import AustrianLawLean.NO.GeldwaescheSorgfalt
@@ -2710,6 +2715,7 @@ import AustrianLawLean.NO.KandidatenEintragung
 import AustrianLawLean.NO.KandidatenStreichung
 import AustrianLawLean.NO.Kanzlei
 import AustrianLawLean.NO.Kollegium
+import AustrianLawLean.NO.Loeschung
 import AustrianLawLean.NO.NotariatsaktAufnahme
 import AustrianLawLean.NO.NotariatsaktMaengel
 import AustrianLawLean.NO.NotariatsaktOnline
@@ -2726,11 +2732,15 @@ import AustrianLawLean.NO.PolitischExponiert
 import AustrianLawLean.NO.Rechtsmittel
 import AustrianLawLean.NO.Register
 import AustrianLawLean.NO.RegisterBestaetigung
+import AustrianLawLean.NO.Schiedsgerichte
 import AustrianLawLean.NO.SiegelUndSignatur
+import AustrianLawLean.NO.Strafbestimmungen
 import AustrianLawLean.NO.Studium
 import AustrianLawLean.NO.Substitutenbestellung
 import AustrianLawLean.NO.SubstitutWirkung
+import AustrianLawLean.NO.Suspension
 import AustrianLawLean.NO.TatsaechlicheVorgaenge
+import AustrianLawLean.NO.Uebergangsrecht
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll

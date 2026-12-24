@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10008187",
+  "indizes": [
+    "64/05 Sonstiges Besonderes Dienst- und Besoldungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "RStDG",
+      "gesetzesnummer": "10008187",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40048468",
+      "hash": "sha256:b0a06d42478a85d46335bf750768a70bc6d8dbd8b7b658068bf8e063572918dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Suspension.lean"
+      ]
+    }
+  ]
+}
