@@ -1,0 +1,162 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.TKJHG.JungeErwachsene
+
+/-!
+# Steiermärkisches Kinder- und Jugendhilfegesetz (StKJHG): Hilfen für junge Erwachsene (§ 3 Z 2, § 31) und Kostenersatz (§ 44)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 24. Dezember 2026. Gesetzesnummer 20001012 (Kinder- und Jugendhilfegesetz, Steiermark).
+Dokumentnummern: § 3 `LST40014789`, § 31 `LST40014817`, § 44 `LST40014830`. Der RIS-Kopf nennt die Änderungen
+LGBl. Nr. 130/2014, 63/2018, 88/2023 und 68/2025. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Modelliert ist die Fassung, wie das RIS sie am 24. 12. 2026 ausgibt; Gültigkeit ab einem früheren Datum wird hier nicht geprüft.
+
+## Wortlaut
+
+§ 3 Z 2: „junge Erwachsene: Personen, die das 18., aber noch nicht das 21. Lebensjahr vollendet haben“.
+
+§ 31 Abs 1 und 2: „(1) Jungen Erwachsenen können mobile oder ambulante Hilfen und Hilfen durch Betreuung in sozialpädagogischen
+Einrichtungen oder bei Pflegepersonen gewährt werden, wenn zum Zeitpunkt der Vollendung des 18. Lebensjahres bereits
+Erziehungshilfen gewährt wurden und dies zur Erreichung der im Hilfeplan definierten Ziele dringend notwendig ist. (2) Die Hilfe
+kann nur mit Zustimmung der jungen Erwachsenen und nur solange gewährt werden, als dies aufgrund der individuellen
+Lebenssituation notwendig ist. Die Hilfen enden jedenfalls mit der Vollendung des 21. Lebensjahres.“
+
+§ 44 Abs 1 (Auszug): „Die vorläufig gemäß § 42 Abs. 2 übernommenen Kosten sind, soweit dadurch der Unterhalt tatsächlich geleistet
+wurde, von den zivilrechtlich zum Unterhalt Verpflichteten zu ersetzen, soweit sie nach ihren Lebensverhältnissen dazu imstande
+sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.“
+
+## Rechtsprechung
+
+* RS0135490, OGH 8 Ob 147/24m (12. 8. 2025), ECLI:AT:OGH0002:2025:RS0135490, nennt StKJHG § 44: »Leistungen, die für erbrachte Arbeitstätigkeiten im Rahmen einer Tageswerkstätte erbracht werden, sind selbst dann in die Unterhaltsbemessungsgrundlage einzubeziehen, wenn auf diese Leistungen kein Rechtsanspruch des Unterhaltspflichtigen besteht.« Der Satz betrifft die Unterhaltsbemessung und nicht die Leistungsfähigkeit nach § 44 selbst; er ist deshalb hier nicht modelliert.
+* RS0134319, OGH 1 Ob 263/22s (28. 2. 2023), ECLI:AT:OGH0002:2023:RS0134319, nennt StKJHG § 44 neben § 43 B-KJHG: »Das Verfahren über den Ersatz von Kosten der vollen Erziehung und der Betreuung von jungen Erwachsenen nach § 43 B-KJHG fällt als Unterhaltsverfahren in die Zuständigkeit der Rechtspfleger.« Der Satz betrifft das Verfahren (Zuständigkeit) und nicht den Inhalt von § 44; nicht modelliert.
+* Abfrage `StKJHG §31` (Justiz; Lvwg): 0 Treffer. Die Lesarten zu § 31 stützen sich deshalb nur auf den Wortlaut.
+
+## Lesarten
+
+* **‚wenn‘ bei § 31 Abs 1.** Die Voraussetzungen „bereits Erziehungshilfen“ und „dringend notwendig“ sind mit ‚wenn‘ verbunden,
+  nicht mit ‚nur wenn‘. Ein fehlendes ‚ja‘ ist daher nur ‚offen‘, nicht ‚nein‘ (wie bei § 5 Abs 3 TKJHG; `wennOhneNein`).
+* **Feststehende Ausschlüsse.** Ohne Zustimmung (Abs 2 „nur mit Zustimmung“) und ab Vollendung des 21. Lebensjahres ist ‚nein‘ festzustehen.
+* **Zeitpunkt der Erziehungshilfe.** Ob eine vor dem 18. Geburtstag beendete Erziehungshilfe genügt, sagt der Text nicht genau. Die
+  Eingabe `erziehungshilfeBei18` ist daher ein Tatbestand, den der Anwender setzt; das Modell entscheidet es nicht.
+* **Kostenersatz: Zeitpunkt der Leistungsfähigkeit.** § 44 Abs 1 stellt auf die Leistungsfähigkeit „jetzt“ oder „zum Zeitpunkt der
+  Gewährung“ ab (oder-Verknüpfung). Das Modell führt beide als getrennte Wertungen.
+
+## Nicht modelliert
+
+* § 3 Z 1, 3 bis 7 (Begriffe „Kinder und Jugendliche“, „Eltern“ usw.): nur Z 2 als Altersspanne.
+* § 31: die Art der Hilfe (mobil, ambulant, Betreuung) und die Hilfeplanung (§ 38-ähnlich): nicht modelliert.
+* § 44 Abs 2 (drei Jahre rückwirkend) und Abs 3 (Forderungsübergang): nicht modelliert; die Dreijahresfrist ist kein Fristende
+  (`Grundlagen.Fristende` wird hier nicht angewandt).
+* § 42 Abs 2 (vorläufige Übernahme der Kosten): nur als Tatsache (`vorlaeufigUebernommen`), die Voraussetzungen des § 42 nicht.
+* Übergangs- und Schlussbestimmungen (§ 50, § 51 Inkrafttreten): nicht geprüft.
+-/
+
+-- Modultabelle: §§ 3 Z 2, 31, 44 StKJHG | `hilfeMoeglich`, `kostenersatzStmk`, `stmk_tirol_grosseltern_unterschied`
+
+namespace AustrianLawLean.StKJHG.JungeErwachsene
+
+open AustrianLawLean.Grundlagen
+
+/-- Junger Erwachsener nach § 3 Z 2 StKJHG: vollendetes 18. und noch nicht vollendetes 21. Lebensjahr. -/
+def jungerErwachsener (alter : Nat) : Bool := 18 ≤ alter && alter < 21
+
+/-- Kleene-Verknüpfung: ein ‚nein‘ rechts entscheidet (Hilfssatz). -/
+theorem und_nein (w : Wertung.Wertung) : Wertung.Wertung.und w .nein = .nein := by
+  cases w <;> rfl
+
+/-- ‚wenn‘ als bloße Bedingung: ein ‚nein‘ wird ‚offen‘ (Lesart im Dateikopf). -/
+def wennOhneNein : Wertung.Wertung → Wertung.Wertung
+  | .nein => .offen
+  | w => w
+
+/-- Tatsachen (Pflichtfelder) und Wertungen für eine Hilfe nach § 31 StKJHG. -/
+structure HilfeLage where
+  /-- Vollendete Lebensjahre (ganze Jahre; Vollendungen 18 und 21 sind exakt). -/
+  alter : Nat
+  /-- § 31 Abs 1: Erziehungshilfen waren bei Vollendung des 18. Lebensjahres bereits gewährt (Tatsache). -/
+  erziehungshilfeBei18 : Bool
+  /-- § 31 Abs 2: Zustimmung der jungen Erwachsenen (Tatsache). -/
+  zustimmung : Bool
+  /-- § 31 Abs 1: „dringend notwendig“ zur Erreichung der Hilfeplan-Ziele (Wertung). -/
+  dringendNotwendig : Wertung.Wertung
+  /-- § 31 Abs 2: „solange … notwendig“ (Wertung; notwendige Bedingung). -/
+  weiterNotwendig : Wertung.Wertung
+
+/-- § 31 Abs 1 und 2 StKJHG. `none`: die Vorschrift betrifft die Person nicht (unter 18). Feststehend ‚nein‘: Alter ab 21 und
+fehlende Zustimmung. Sonst: ‚wenn‘-Bedingungen (Abs 1) und die fortdauernde Notwendigkeit (Abs 2) nach Kleene. -/
+def hilfeMoeglich (l : HilfeLage) : Option Wertung.Wertung :=
+  if l.alter < 18 then none
+  else if 21 ≤ l.alter then some .nein
+  else if !l.zustimmung then some .nein
+  else some (Wertung.Wertung.und
+    (Wertung.Wertung.und (wennOhneNein (Wertung.Wertung.ofBool l.erziehungshilfeBei18))
+      (wennOhneNein l.dringendNotwendig))
+    l.weiterNotwendig)
+
+/-- Tatsachen und Wertungen für den Kostenersatz nach § 44 Abs 1 StKJHG. -/
+structure KostenLage where
+  /-- Zivilrechtlich zum Unterhalt verpflichtet (Tatsache). -/
+  unterhaltspflichtig : Bool
+  /-- Kosten sind vorläufig nach § 42 Abs 2 übernommen (Tatsache; sonst gibt es nichts zu ersetzen). -/
+  vorlaeufigUebernommen : Bool
+  /-- „soweit dadurch der Unterhalt tatsächlich geleistet wurde“ (Tatsache). -/
+  unterhaltGeleistet : Bool
+  /-- „soweit … nach ihren Lebensverhältnissen dazu imstande sind“ (Wertung). -/
+  jetztImstande : Wertung.Wertung
+  /-- „… zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren“ (Wertung). -/
+  damalsImstande : Wertung.Wertung
+
+/-- § 44 Abs 1 StKJHG: Ersatzpflicht der Unterhaltspflichtigen. Feststehende Ausschlüsse zuerst (keine Unterhaltspflicht, keine
+vorläufige Übernahme, kein tatsächlich geleisteter Unterhalt); sonst ‚jetzt oder damals imstande‘ (oder-Verknüpfung). Anders als § 15
+Abs 3 TKJHG nennt diese Vorschrift keine Großeltern-Ausnahme und keine Härteklausel (siehe Vergleich unten). -/
+def kostenersatzStmk (k : KostenLage) : Wertung.Wertung :=
+  if !k.unterhaltspflichtig || !k.vorlaeufigUebernommen || !k.unterhaltGeleistet then .nein
+  else Wertung.Wertung.oder k.jetztImstande k.damalsImstande
+
+/-! ## Beispiele und Sätze -/
+
+/-- Beispiel: eine 19-Jährige mit Zustimmung, vorheriger Erziehungshilfe und notwendigen Hilfen: ‚ja‘. -/
+example : hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung := true, dringendNotwendig := .ja, weiterNotwendig := .ja } = some .ja := by decide
+
+/-- Beispiel: „wenn … dringend notwendig“ ist nicht ‚nur wenn‘: fehlt die Notwendigkeit, bleibt es ‚offen‘. -/
+example : hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung := true, dringendNotwendig := .nein, weiterNotwendig := .ja } = some .offen := by decide
+
+/-- **Satz (Grenze 21):** Ab Vollendung des 21. Lebensjahres endet die Hilfe („enden jedenfalls mit der Vollendung des 21.“). -/
+theorem stkjhg_grenze_21 (l : HilfeLage) (h : 21 ≤ l.alter) : hilfeMoeglich l = some .nein := by
+  have h1 : ¬ l.alter < 18 := by omega
+  unfold hilfeMoeglich
+  simp [h1, h]
+
+/-- **Satz (unter 18):** Eine Person unter 18 fällt nicht unter § 31 (`none`). -/
+theorem stkjhg_unter_18 (l : HilfeLage) (h : l.alter < 18) : hilfeMoeglich l = none := by
+  unfold hilfeMoeglich
+  simp [h]
+
+/-- **Satz (Zustimmung):** Ohne Zustimmung ist die Hilfe feststehend ausgeschlossen (Abs 2 „nur mit Zustimmung“). -/
+theorem stkjhg_ohne_zustimmung (l : HilfeLage) (h : 18 ≤ l.alter) (hu : l.alter < 21)
+    (hz : l.zustimmung = false) : hilfeMoeglich l = some .nein := by
+  have h1 : ¬ l.alter < 18 := by omega
+  have h2 : ¬ 21 ≤ l.alter := by omega
+  unfold hilfeMoeglich
+  simp [h1, h2, hz]
+
+/-- **Satz (Kostenersatz, Leistungsfähigkeit):** Ist man „jetzt“ oder „damals“ imstande, ist der Ersatz nicht feststehend ausgeschlossen. -/
+theorem stkjhg_kostenersatz_oder (k : KostenLage) (hu : k.unterhaltspflichtig = true)
+    (hv : k.vorlaeufigUebernommen = true) (hg : k.unterhaltGeleistet = true) :
+    kostenersatzStmk k = Wertung.Wertung.oder k.jetztImstande k.damalsImstande := by
+  unfold kostenersatzStmk
+  simp [hu, hv, hg]
+
+/-- Beispiel: Ein Großelternteil zahlt in der Steiermark, wenn er imstande ist. Der Unterschied zu Tirol (§ 15 Abs 3 Satz 2
+TKJHG: Großeltern sind ausgenommen): hier fehlt die Ausnahme, also ‚ja‘. -/
+example : kostenersatzStmk { unterhaltspflichtig := true, vorlaeufigUebernommen := true, unterhaltGeleistet := true, jetztImstande := .ja, damalsImstande := .nein } = .ja := by decide
+
+/-- **Vergleich (Großeltern):** Mit denselben Tatsachen zahlt ein Großelternteil in Tirol nicht (`nein`), in der Steiermark schon (`ja`).
+Das ist ein Unterschied der beiden Gesetze, kein Fehler im Modell. -/
+theorem stmk_tirol_grosseltern_unterschied :
+    kostenersatzStmk { unterhaltspflichtig := true, vorlaeufigUebernommen := true, unterhaltGeleistet := true, jetztImstande := .ja, damalsImstande := .nein } = .ja ∧
+    AustrianLawLean.TKJHG.JungeErwachsene.kostenersatzTirol
+      { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := true, leistungsfaehig := .ja, haerte := .nein } = .nein := by
+  constructor <;> decide
+
+end AustrianLawLean.StKJHG.JungeErwachsene
