@@ -1,11 +1,14 @@
 import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UbG.Kontrolle
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
+import AustrianLawLean.HeimAufG.Vertretung
+import AustrianLawLean.HeimAufG.Nachpruefung
+import AustrianLawLean.HeimAufG.Haftung
 
 /-!
 # Fragen: Unterbringung und Freiheitsbeschränkung
 
-Beispielfragen an die Module von AP 135 (Unterbringungsgesetz, Heimaufenthaltsgesetz). Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an die Module von AP 135 und später (Unterbringungsgesetz, Heimaufenthaltsgesetz). Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -72,6 +75,30 @@ open HeimAufG.Freiheitsbeschraenkung in
 theorem frage_behinderung_ohne_krankheit :
     UbG.Voraussetzungen.pruefe ⟨false, true, false⟩ = .keinePsychischeKrankheit ∧
     zulaessigkeit ⟨false, true, true, true, true, false⟩ = .zulaessig := by
+  decide
+
+open HeimAufG.Nachpruefung in
+/-- **Frage:** Meine Mutter wurde im Pflegeheim ans Bett gegurtet, jetzt ist es vorbei. Kann man das noch prüfen lassen? **Antwort:** Ja, wenn der Gurt schon weg war, bevor jemand die Überprüfung beantragt hat: Dann entscheidet das Bezirksgericht nachträglich, ob die Freiheitsbeschränkung zulässig war (§ 19a HeimAufG).
+    Den Antrag stellen die Bewohnerin selbst oder ihre Vertretung; die Vertrauensperson ist hier nicht genannt. Praktisch: An die Bewohnervertretung des Vereins wenden, die das Heim kennt, oder den Antrag beim Bezirksgericht stellen, in dessen Sprengel das Heim liegt. Gegen den Beschluss gibt es 14 Tage Rekurs. Eine Frist für den Antrag nennt das Gesetz an dieser Stelle nicht.
+    Angenommen: Der Gurt wurde nach dem 30. Juni 2010 entfernt. Endet er erst nach einem Antrag, läuft das Verfahren dort normal weiter (OGH 7 Ob 131/26d). Stand: 24. Dezember 2026. -/
+theorem frage_gurt_nachtraeglich :
+    nachtraeglich .bewohner (some ⟨2026, 11, 2⟩) none = .zuEntscheiden ∧ nachtraeglich .vertreter (some ⟨2026, 11, 2⟩) none = .zuEntscheiden ∧
+    nachtraeglich .vertrauensperson (some ⟨2026, 11, 2⟩) none = .nichtGenannt := by
+  decide
+
+open HeimAufG.Vertretung in
+/-- **Frage:** Im Heim ist meine Zimmertür nachts abgesperrt. Wer vertritt mich, und was kostet das? **Antwort:** Sobald die Freiheitsbeschränkung vorgenommen oder in Aussicht gestellt wird, vertritt Sie kraft Gesetzes auch der örtlich zuständige Verein mit seinen Bewohnervertreterinnen und Bewohnervertretern (§ 8 Abs 2 HeimAufG);
+    Sie müssen dafür nichts unterschreiben, und andere Vertretungen bleiben bestehen. Sie können zusätzlich jemanden schriftlich und ausdrücklich für diese Frage bevollmächtigen, nur niemanden mit Abhängigkeit oder enger Beziehung zum Heim (§ 8 Abs 1). Die Kosten des Gerichtsverfahrens trägt der Bund (§ 11 Abs 4);
+    zu einem Entgelt für die Bewohnervertretung sagt das Heimaufenthaltsgesetz nichts. Praktisch: Bewohnervertretung des Vereins anrufen (die Namen stehen in der Ediktsdatei) oder selbst beim Bezirksgericht die Überprüfung beantragen (§ 11). Angenommen: Sie haben der versperrten Tür nicht zugestimmt. Stand: 24. Dezember 2026. -/
+theorem frage_tuer_versperrt :
+    vertreter true false false false = [.verein] ∧ vertreter false false true false = [.bevollmaechtigt] := by
+  decide
+
+open HeimAufG.Haftung in
+/-- **Frage:** Eine unzulässige Fixierung hat jemanden im Heim verletzt. Wer haftet? **Antwort:** Wurde in Vollziehung des Heimaufenthaltsgesetzes rechtswidrig und schuldhaft gehandelt, haftet der Bund nach dem Amtshaftungsgesetz, für Schäden am Körper und am Vermögen (§ 24 Abs 1 HeimAufG). Die Pflegeperson selbst haftet der verletzten Person nicht.
+    Bei Vorsatz oder grober Fahrlässigkeit kann sich der Bund beim Träger des Heims schadlos halten, der Träger beim Personal. Ob eine gewöhnliche Pflegehandlung, etwa beim Sturz, darunter fällt, hat nach unserer Suche kein Gericht entschieden. Praktisch: Den Schaden zuerst schriftlich beim Bund geltend machen (§ 8 AHG); die Ansprüche verjähren grundsätzlich in drei Jahren (§ 6 AHG). Stand: 24. Dezember 2026. -/
+theorem frage_haftung_fixierung :
+    bediensteteHaftung .ja = .keine ∧ rueckersatz .leicht 500 = .keiner ∧ rueckersatz .grob 500 = .ersatz 500 := by
   decide
 
 end AustrianLawLean.Fragen.Unterbringung
