@@ -41,12 +41,14 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 44 1/81, § 45 0/1, �
 
 ## Befunde
 
-* **Wer nur einen Anspruch auf Lieferung hat, bekommt die Sache nicht heraus** (`io_aussonderung_faelle`); das Eigentum entscheidet.
+* **Wer nur einen Anspruch auf Lieferung hat, bekommt die Sache in der Regel nicht heraus** (`io_aussonderung_faelle`); auch das Eigentum genügt nicht, solange der Schuldner sie behalten darf.
 * **Ist der Erlös vermischt, hilft nur noch eine Masseforderung** (`io_ersatzaussonderung_faelle`). Es kommt darauf an, dass das Geld getrennt gehalten wird.
 * **Der Pfandgläubiger meldet alles an, bekommt die Quote aber nur für den Ausfall** (`io_doppelstellung_beispiel`).
 
 ## Auslegung
 
+* **Recht des Schuldners zum Besitz:** § 44 Abs 1 verweist auf die allgemeinen Rechtsgrundsätze. Wer dem Schuldner die Sache vermietet oder geliehen hat, bekommt sie erst heraus, wenn dieses Recht endet (zu Miete und Pacht §§ 23, 24, `IO.BestandArbeitsvertrag`). Ob es noch besteht, ist Eingabe; bis dahin `ausgeschlossen`, ungeklärt `offen`.
+* **Bloßer Anspruch auf Übertragung:** RS0012642 (Legatar gegen den Erben) und RS0125600 (Rückkaufpreis) betreffen einzelne Fälle. Das Modell verallgemeinert sie zu `nurUebertragungsanspruch`.
 * **Verkauf vor der Eröffnung:** § 44 Abs 2 erfasst nur den Verkauf danach. Ob der Eigentümer nach allgemeinen Regeln auf den Erlös greifen kann (etwa bei Verkaufskommission), sagt § 44 nicht: `nichtGeregelt`.
 * **Vermengter Erlös bei Verkauf durch den Schuldner:** RS0039222 verlangt für beide Fälle die Voraussetzungen des § 46; das Modell nennt die Masseforderung nur, wenn der Erlös in die Masse gelangt ist.
 * **Vorbehaltskauf:** Solange der Verwalter nicht zurückgetreten ist, hängt die Aussonderung vom Vertrag ab (§ 21, `IO.Vertragserfuellung`): `offen`.
@@ -84,8 +86,8 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-- Worauf jemand die Herausgabe einer Sache stützt, die sich beim Schuldner befindet. -/
 inductive Grund where
-  /-- Die Sache gehört ihm ganz oder zum Teil. -/
-  | eigentum
+  /-- Die Sache gehört ihm ganz oder zum Teil; ob der Schuldner kein Recht (mehr) hat, sie zu behalten, etwa aus einem laufenden Mietvertrag. -/
+  | eigentum (ohneBesitzrecht : Wertung)
   /-- Er hat sie unter Eigentumsvorbehalt verkauft; ob der Verwalter vom Kauf zurückgetreten ist. -/
   | eigentumsvorbehalt (verwalterZurueckgetreten : Bool)
   /-- Der Schuldner hält sie treuhändig für ihn (RS0107635). -/
@@ -103,7 +105,8 @@ inductive Grund where
 def aussonderung (vorhanden : Bool) (g : Grund) : Ausgang :=
   if !vorhanden then .ausgeschlossen
   else match g with
-    | .eigentum | .treuhand | .eigentumsvorbehalt true => .besteht
+    | .treuhand | .eigentumsvorbehalt true => .besteht
+    | .eigentum w => match w with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
     | .eigentumsvorbehalt false => .offen
     | .sicherungsgeber w => folgeWenn w
     | .nurUebertragungsanspruch => .ausgeschlossen
@@ -111,8 +114,8 @@ def aussonderung (vorhanden : Bool) (g : Grund) : Ausgang :=
 
 /-- Alle Gründe; ist die Sache nicht mehr da, bleibt nur Abs 2. -/
 theorem io_aussonderung_faelle :
-    aussonderung true .eigentum = .besteht ∧ aussonderung true .treuhand = .besteht ∧ aussonderung true (.eigentumsvorbehalt true) = .besteht ∧ aussonderung true (.eigentumsvorbehalt false) = .offen ∧
-    aussonderung true (.sicherungsgeber .ja) = .besteht ∧ aussonderung true (.sicherungsgeber .nein) = .nichtGeregelt ∧ aussonderung true .nurUebertragungsanspruch = .ausgeschlossen ∧ aussonderung true (.anderes .ja) = .besteht ∧ aussonderung true (.anderes .offen) = .offen ∧ aussonderung false .eigentum = .ausgeschlossen := by
+    aussonderung true (.eigentum .ja) = .besteht ∧ aussonderung true (.eigentum .nein) = .ausgeschlossen ∧ aussonderung true (.eigentum .offen) = .offen ∧ aussonderung true .treuhand = .besteht ∧ aussonderung true (.eigentumsvorbehalt true) = .besteht ∧ aussonderung true (.eigentumsvorbehalt false) = .offen ∧
+    aussonderung true (.sicherungsgeber .ja) = .besteht ∧ aussonderung true (.sicherungsgeber .nein) = .nichtGeregelt ∧ aussonderung true .nurUebertragungsanspruch = .ausgeschlossen ∧ aussonderung true (.anderes .ja) = .besteht ∧ aussonderung true (.anderes .offen) = .offen ∧ aussonderung false (.eigentum .ja) = .ausgeschlossen := by
   decide
 
 /-! ## Die Sache ist verkauft (§ 44 Abs 2 und 3) -/

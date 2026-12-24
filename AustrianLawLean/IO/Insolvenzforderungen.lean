@@ -47,6 +47,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 51 3/38, § 54 0/14, 
 
 ## Auslegung
 
+* **Vereinbarter Nachrang außerhalb des § 57a Abs 3:** Dazu sagt § 57a nichts. Ist die Forderung nicht schon als Eigenkapitalersatz nachrangig, ist die Antwort `offen`, nicht `nein`.
+* **Pflichtteil:** RS0015388 nennt nur die Ergänzung. § 58 Z 3 nennt weder sie noch den Pflichtteil; für diesen ist die Antwort im Insolvenzverfahren über einen Nachlass `offen`.
+* **§ 57** setzt voraus, dass auch über das Vermögen der Gesellschaft ein Insolvenzverfahren eröffnet ist; sonst gibt `gegenGesellschafter` `none`.
 * **„zur Zeit der Eröffnung … zustehen“** (§ 51 Abs 1): Es genügt, dass der Anspruch schon begründet ist (RS0128127). Fällig muss er nicht sein (§ 14 Abs 2, § 70 Abs 1). Ob er begründet war, ist Eingabe.
 * **Gesetzlicher Unterhalt des Schuldners selbst** für die Zeit nach der Eröffnung ist keine Insolvenzforderung: Abs 2 Z 1 nimmt nur die Erbenhaftung auf, sonst `nichtGeregelt`.
 * **Begünstigung aus dem Sanierungsplan der Gesellschaft** (§ 57 Satz 2): als Obergrenze gerechnet; `nachPlan` ist, was der Gläubiger vom Gesellschafter nach dem Plan noch verlangen kann.
@@ -160,7 +163,9 @@ inductive Anspruch where
   | schenkung
   /-- Ein Vermächtnis. -/
   | vermaechtnis
-  /-- Pflichtteil oder dessen Ergänzung (RS0015388). -/
+  /-- Ergänzung des Pflichtteils (RS0015388). -/
+  | pflichtteilsergaenzung
+  /-- Der Pflichtteil selbst. -/
   | pflichtteil
   /-- Ein anderer Anspruch. -/
   | anderer
@@ -171,13 +176,14 @@ inductive Anspruch where
     * @key p58/z3 -/
 def ausgeschlossenerAnspruch (verlassenschaft : Bool) : Anspruch → Ausgang
   | .geldstrafe | .schenkung => .ausgeschlossen
-  | .vermaechtnis | .pflichtteil => if verlassenschaft then .ausgeschlossen else .nichtGeregelt
+  | .vermaechtnis | .pflichtteilsergaenzung => if verlassenschaft then .ausgeschlossen else .nichtGeregelt
+  | .pflichtteil => if verlassenschaft then .offen else .nichtGeregelt
   | .verfall | .anderer => .nichtGeregelt
 
 /-- Alle Arten, im gewöhnlichen Verfahren und im Verfahren über einen Nachlass. -/
 theorem io_ausgeschlossene_ansprueche :
     ausgeschlossenerAnspruch false .geldstrafe = .ausgeschlossen ∧ ausgeschlossenerAnspruch false .schenkung = .ausgeschlossen ∧ ausgeschlossenerAnspruch true .vermaechtnis = .ausgeschlossen ∧ ausgeschlossenerAnspruch false .vermaechtnis = .nichtGeregelt ∧
-    ausgeschlossenerAnspruch true .pflichtteil = .ausgeschlossen ∧ ausgeschlossenerAnspruch false .pflichtteil = .nichtGeregelt ∧ ausgeschlossenerAnspruch true .verfall = .nichtGeregelt ∧ ausgeschlossenerAnspruch true .anderer = .nichtGeregelt := by
+    ausgeschlossenerAnspruch true .pflichtteilsergaenzung = .ausgeschlossen ∧ ausgeschlossenerAnspruch false .pflichtteilsergaenzung = .nichtGeregelt ∧ ausgeschlossenerAnspruch true .pflichtteil = .offen ∧ ausgeschlossenerAnspruch false .pflichtteil = .nichtGeregelt ∧ ausgeschlossenerAnspruch true .verfall = .nichtGeregelt ∧ ausgeschlossenerAnspruch true .anderer = .nichtGeregelt := by
   decide
 
 /-! ## Ehepakte (§ 56) -/
@@ -204,28 +210,31 @@ theorem io_ehepakt_nur_umverteilt (m u e r : Nat) :
 
 /-! ## Insolvenz des haftenden Gesellschafters (§ 57) -/
 
-/-- § 57: Betrag in Cent, mit dem ein Gläubiger der Gesellschaft in der Insolvenz des Gesellschafters teilnimmt. `anderweitig`: was er anderswo bekommen hat, vor allem aus der Insolvenz der Gesellschaft. `nachPlan`: was er nach einem Sanierungsplan der Gesellschaft vom Gesellschafter noch verlangen kann.
+/-- § 57: Betrag in Cent, mit dem ein Gläubiger der Gesellschaft in der Insolvenz des Gesellschafters teilnimmt; `none`, wenn über das Vermögen der Gesellschaft kein Insolvenzverfahren eröffnet ist, denn dann gibt § 57 keine Regel. `anderweitig`: was er anderswo bekommen hat, vor allem aus der Insolvenz der Gesellschaft. `nachPlan`: was er nach einem Sanierungsplan der Gesellschaft vom Gesellschafter noch verlangen kann.
     * @key p57/t1/satz1
     * @key p57/t1/satz2 -/
-def gegenGesellschafter (forderung anderweitig : Nat) (nachPlan : Option Nat) : Nat :=
-  match nachPlan with | none => forderung - anderweitig | some p => min (forderung - anderweitig) p
+def gegenGesellschafter (gesellschaftInsolvent : Bool) (forderung anderweitig : Nat) (nachPlan : Option Nat) : Option Nat :=
+  if !gesellschaftInsolvent then none
+  else match nachPlan with | none => some (forderung - anderweitig) | some p => some (min (forderung - anderweitig) p)
 
-/-- Forderung 50.000 Euro, aus der Insolvenz der KG kamen 10.000 Euro; nach einem Plan sind nur noch 5.000 Euro offen. -/
-theorem io_gesellschafter_ausfall : gegenGesellschafter 5000000 1000000 none = 4000000 ∧ gegenGesellschafter 5000000 1000000 (some 500000) = 500000 ∧ gegenGesellschafter 5000000 4800000 (some 500000) = 200000 := by
+/-- Forderung 50.000 Euro, aus der Insolvenz der KG kamen 10.000 Euro; nach einem Plan sind nur noch 5.000 Euro offen. Ist die KG nicht insolvent, sagt § 57 nichts. -/
+theorem io_gesellschafter_ausfall : gegenGesellschafter true 5000000 1000000 none = some 4000000 ∧ gegenGesellschafter true 5000000 1000000 (some 500000) = some 500000 ∧ gegenGesellschafter true 5000000 4800000 (some 500000) = some 200000 ∧ gegenGesellschafter false 5000000 1000000 none = none := by
   decide
 
 /-! ## Nachrangige Forderungen (§ 57a) -/
 
-/-- § 57a Abs 1 und 3: Ist die Forderung nachrangig? `nach36a`: Sie stammt aus einer Finanzierung oder Transaktion nach §§ 36a und 36b. `vereinbart`: Die Nachrangigkeit wurde vereinbart.
+/-- § 57a Abs 1 und 3: Ist die Forderung nachrangig? `nach36a`: Sie stammt aus einer Finanzierung oder Transaktion nach §§ 36a und 36b. `vereinbart`: Die Nachrangigkeit wurde vereinbart; außerhalb des Abs 3 macht das die Antwort `offen`, wenn die Forderung nicht ohnehin nachrangig ist.
     * @key p57a/abs1
     * @key p57a/abs3 -/
 def nachrangig (bekanntmachung : Datum) (eigenkapitalersetzend : Wertung) (nach36a vereinbart : Bool) : Wertung :=
-  if nach36a && Datum.le ⟨2021, 7, 17⟩ bekanntmachung then ofBool vereinbart else eigenkapitalersetzend
+  if nach36a && Datum.le ⟨2021, 7, 17⟩ bekanntmachung then ofBool vereinbart
+  else if vereinbart && eigenkapitalersetzend != .ja then .offen else eigenkapitalersetzend
 
-/-- Der Schutz neuer Finanzierungen gilt für Verfahren ab 17. Juli 2021. -/
+/-- Der Schutz neuer Finanzierungen gilt für Verfahren ab 17. Juli 2021. Ein vereinbarter Nachrang für einen gewöhnlichen Kredit bleibt offen. -/
 theorem io_nachrang_grenztage :
     nachrangig ⟨2026, 11, 12⟩ .ja false false = .ja ∧ nachrangig ⟨2026, 11, 12⟩ .offen false false = .offen ∧ nachrangig ⟨2026, 11, 12⟩ .ja true false = .nein ∧ nachrangig ⟨2026, 11, 12⟩ .nein true true = .ja ∧
-    nachrangig ⟨2021, 7, 17⟩ .ja true false = .nein ∧ nachrangig ⟨2021, 7, 16⟩ .ja true false = .ja := by
+    nachrangig ⟨2021, 7, 17⟩ .ja true false = .nein ∧ nachrangig ⟨2021, 7, 16⟩ .ja true false = .ja ∧
+    nachrangig ⟨2026, 11, 12⟩ .nein false false = .nein ∧ nachrangig ⟨2026, 11, 12⟩ .nein false true = .offen ∧ nachrangig ⟨2026, 11, 12⟩ .ja false true = .ja := by
   decide
 
 /-- § 57a Abs 1 und Abs 2 letzter Satz: Was Insolvenzgläubiger und nachrangige Gläubiger zusammen bekommen, in Cent.

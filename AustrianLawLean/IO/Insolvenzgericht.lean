@@ -1,10 +1,9 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.ZPO.Revisionszulaessigkeit502
+import AustrianLawLean.IO.Eroeffnungsantrag
 
 /-!
-# Welches Gericht für das Insolvenzverfahren zuständig ist (§§ 63 bis 65 IO)
+# Welches Gericht für das Insolvenzverfahren zuständig ist (§§ 63 bis 65, 181, 182 IO)
 
-Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 63 (`NOR40236927`), § 63a (`NOR40193980`), § 64 (`NOR40118446`), § 65 (`NOR40236928`).
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 63 (`NOR40236927`), § 63a (`NOR40193980`), § 64 (`NOR40118446`), § 65 (`NOR40236928`). § 181 (`NOR40193996`), § 182 (`NOR40193997`).
 
 * **§ 63 Abs 1:** Zuständig ist der Gerichtshof erster Instanz, „in dessen Sprengel der Schuldner im Zeitpunkt der Antragstellung sein Unternehmen betreibt oder mangels eines solchen seinen gewöhnlichen Aufenthalt hat“.
 * **§ 63 Abs 2:** Gibt es beides im Inland nicht, zählt der Sprengel, in dem „sich eine Niederlassung, mangels einer solchen Vermögen des Schuldners befindet“.
@@ -12,6 +11,8 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 * **§ 63a:** Das Insolvenzgericht ist für Klagen, „die unmittelbar aus dem Insolvenzverfahren hervorgehen und in engem Zusammenhang damit stehen, sowie für andere zivil- oder unternehmensrechtliche Klagen, die mit jenen im Zusammenhang stehen, ausschließlich zuständig“. „Dies gilt nicht, wenn der Insolvenzverwalter in einen anhängigen Rechtsstreit eintritt.“
 * **§ 64:** „Das Handelsgericht Wien ist Insolvenzgericht für den Bereich des Landesgerichts für Zivilrechtssachen Wien.“
 * **§ 65:** Für das Verfahren über das Privatvermögen eines unbeschränkt haftenden Gesellschafters ist das Gericht zuständig, „bei dem das Verfahren im Gesellschaftsinsolvenzverfahren anhängig ist“.
+
+* **§§ 181, 182 Abs 1:** Nur wenn der Schuldner „eine natürliche Person“ ist, gelten die Besonderheiten der §§ 182 bis 216: „Betreibt der Schuldner kein Unternehmen, so ist Insolvenzgericht das zum Zeitpunkt der Antragstellung örtlich zuständige Bezirksgericht“.
 
 ## Rechtsprechung
 
@@ -29,13 +30,15 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 63 9/14, § 63a 0/0, 
 
 ## Befunde
 
-* **Privatpersonen ohne Unternehmen gehen zum Bezirksgericht,** nicht zum Landesgericht (`io_gericht_art`).
+* **Menschen ohne Unternehmen gehen zum Bezirksgericht,** nicht zum Landesgericht; eine GmbH oder ein Verein ohne Unternehmen aber zum Landesgericht (`io_gericht_art`).
 * **Ein Umzug nach dem Antrag ändert nichts** (`io_zustaendigkeit_stichtag`).
 * **Haftet der Gesellschafter einer insolventen OG,** folgt sein Verfahren dem der Gesellschaft, auch wenn sonst das Bezirksgericht zuständig wäre (`io_gericht_art`).
 
 ## Auslegung
 
 * **§ 65 geht § 182 vor:** Der Wortlaut nennt „das Gericht“ des Gesellschaftsverfahrens; ebenso der Vorbehalt in RL0000137.
+* **GmbH, Verein, OG ohne Unternehmen:** § 182 Abs 1 gilt nach § 181 nur für Menschen; sonst bleibt es beim Gerichtshof erster Instanz (§ 63 Abs 1).
+* **Verlassenschaft ohne Unternehmen:** Nach dem Wortlaut des § 181 ist sie keine „natürliche Person“, dann wäre das Landesgericht zuständig. Dagegen lässt sich sagen, dass das Verfahren die Schulden eines Menschen ohne Unternehmen betrifft. Eine Entscheidung dazu hat die Suche in den Entscheidungstexten nicht gezeigt (RIS Justiz, 24. Dezember 2026, fünf Abfragen): `none`. Betreibt sie ein Unternehmen, gilt § 63 Abs 1.
 * **RS0143788** betrifft die internationale Zuständigkeit. § 63a hat denselben Wortlaut wie Art 6 Abs 1 EuInsVO; der Rechtssatz gilt für § 63a daher nur als Hinweis. Ob eine Klage insolvenznah ist, bleibt Eingabe.
 
 ## Zeitlicher Bereich
@@ -50,13 +53,14 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 63 9/14, § 63a 0/0, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 63, 63a, 64, 65 IO (Zuständigkeit des Insolvenzgerichts, Klagen aus dem Insolvenzverfahren, Gesellschafter), OGH RS0051651, RS0130839 | `io_zustaendigkeit_reihenfolge`, `io_zustaendigkeit_stichtag`, `io_gericht_art`, `io_zuvorkommen`, `io_insolvenznahe_klage`
+-- Modultabelle: §§ 63, 63a, 64, 65, 181, 182 IO (Zuständigkeit des Insolvenzgerichts, Klagen aus dem Insolvenzverfahren, Gesellschafter), OGH RS0051651, RS0130839 | `io_zustaendigkeit_reihenfolge`, `io_zustaendigkeit_stichtag`, `io_gericht_art`, `io_zuvorkommen`, `io_insolvenznahe_klage`
 
 namespace AustrianLawLean.IO.Insolvenzgericht
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (oder)
+open AustrianLawLean.IO.Eroeffnungsantrag (Rechtsform)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
@@ -131,15 +135,26 @@ inductive Gericht where
   | gerichtDerGesellschaft
   deriving DecidableEq, Repr
 
-/-- §§ 63, 64, 65: Welche Art Gericht ist zuständig? `gesellschaftInsolvent`: Der Schuldner haftet unbeschränkt für eine eingetragene Personengesellschaft, deren Verfahren zugleich eröffnet wird oder schon läuft. `unternehmen`: Er betreibt bei der Antragstellung ein Unternehmen. `wien`: Der Ort liegt im Sprengel des Landesgerichts für Zivilrechtssachen Wien.
+/-- §§ 63, 64, 65, 181, 182: Welche Art Gericht ist zuständig? `none`: offen, bei einer Verlassenschaft ohne Unternehmen. `gesellschaftInsolvent`: Der Schuldner haftet unbeschränkt für eine eingetragene Personengesellschaft, deren Verfahren zugleich eröffnet wird oder schon läuft. `unternehmen`: Er betreibt bei der Antragstellung ein Unternehmen. `wien`: Der Ort liegt im Sprengel des Landesgerichts für Zivilrechtssachen Wien.
     * @key p63/abs1
     * @key p64/t1
-    * @key p65/t1 -/
-def gericht (gesellschaftInsolvent unternehmen wien : Bool) : Gericht :=
-  if gesellschaftInsolvent then .gerichtDerGesellschaft else if !unternehmen then .bezirksgericht else if wien then .handelsgerichtWien else .landesgericht
+    * @key p65/t1
+    * @key p181/t1
+    * @key p182/abs1
+    * @nicht-modelliert p182/abs2: Überweisung an das sachlich zuständige Gericht. -/
+def gericht (r : Rechtsform) (gesellschaftInsolvent unternehmen wien : Bool) : Option Gericht :=
+  if gesellschaftInsolvent then some .gerichtDerGesellschaft
+  else match r, unternehmen with
+    | .natuerlichePerson, false => some .bezirksgericht
+    | .verlassenschaft, false => none
+    | _, _ => some (if wien then .handelsgerichtWien else .landesgericht)
 
-/-- Betrieb in Linz, Betrieb in Wien, Privatperson, Gesellschafterin einer insolventen OG. -/
-theorem io_gericht_art : gericht false true false = .landesgericht ∧ gericht false true true = .handelsgerichtWien ∧ gericht false false true = .bezirksgericht ∧ gericht true false false = .gerichtDerGesellschaft ∧ gericht true true true = .gerichtDerGesellschaft := by
+/-- Einzelunternehmerin in Linz und in Wien, Privatperson, Gesellschafterin einer insolventen OG; GmbH, die kein Unternehmen mehr betreibt, in Linz und in Wien; Verlassenschaft ohne und mit Betrieb. -/
+theorem io_gericht_art :
+    let m := gericht .natuerlichePerson
+    m false true false = some .landesgericht ∧ m false true true = some .handelsgerichtWien ∧ m false false true = some .bezirksgericht ∧ m true false false = some .gerichtDerGesellschaft ∧ m true true true = some .gerichtDerGesellschaft ∧
+    gericht .juristischePerson false false false = some .landesgericht ∧ gericht .juristischePerson false false true = some .handelsgerichtWien ∧ gericht (.personengesellschaft true) false false false = some .landesgericht ∧
+    gericht .verlassenschaft false false false = none ∧ gericht .verlassenschaft false true false = some .landesgericht := by
   decide
 
 /-! ## Klagen aus dem Insolvenzverfahren (§ 63a) -/
