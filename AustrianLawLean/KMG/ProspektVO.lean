@@ -47,6 +47,10 @@ Einleitung: „Die Pflicht zur Veröffentlichung eines Prospekts gemäß Artikel
 RIS-Volltextsuche nach ‚2017/1129‘ am 24. 12. 2026 (Justiz, VwGH, VfGH, BVwG): sechs Treffer (OGH 1 Ob 261/22x, VwGH Ra 2019/02/0020, VfGH E 3982/2025, BVwG W276 2282010-1, W204 2281982-1, W172 2224700-1); keiner legt Art 1 Abs 4 aus. Zur
 Norm ‚KMG 2019 §12‘ (Justiz, VwGH): kein Treffer. Rechtsprechung des EuGH ist nicht gesichtet.
 
+**EFTA-Gerichtshof, 18. 6. 2021, E-10/20 (ADCADA), zu lit. b** (Tenor Nr. 3, ABl C 417 vom 14. 10. 2021, S. 23, CELEX `E2020J0010`, über CELLAR gelesen am 24. 12. 2026; ein Urteil zum EWR-Recht, kein österreichisches Gericht und nicht der EuGH): »muss sich das Wertpapierangebot tatsächlich an weniger als 150
+natürliche oder juristische Personen pro EWR-Staat richten, bei denen es sich nicht um qualifizierte Anleger handelt.« Die Grenze kann nach demselben Tenor nicht dadurch umgangen werden, dass das Angebot in einem EWR-Staat über verschiedene Medien verbreitet wird. Das passt zum Feld
+`nichtQualifizierteJeStaat` (angesprochene Personen) in `KMG.Prospektpflicht`: Der Aufrufer zählt alle Angesprochenen über alle Wege zusammen.
+
 ## Befunde
 
 * **Ein einziger verneinter Buchstabe reicht nicht (`weitere_nein_gdw`):** Die übrigen Tatbestände sind erst verneint, wenn jeder der neun Werte `nein` ist; ein bejahter genügt für `ja` (`weitere_ja_gdw`).
