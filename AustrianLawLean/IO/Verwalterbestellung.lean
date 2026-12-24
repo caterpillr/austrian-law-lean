@@ -1,3 +1,4 @@
+import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
@@ -6,7 +7,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 80 (`NOR40237144`), § 80a (`NOR40118461`), § 80b (`NOR40236935`), § 85 (`NOR40236938`), § 86 (`NOR40236939`), § 87 (`NOR40118472`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 91 (`NOR40236942`), § 190 (`NOR40236980`), § 283 (`NOR40237003`).
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 90 (`NOR40236941`, gerechnet in `IO.Glaeubigerausschuss`), § 91 (`NOR40236942`), § 190 (`NOR40236980`), § 283 (`NOR40237003`).
 
 * **§ 80 Abs 1:** Das Gericht hat „von Amts wegen einen Insolvenzverwalter zu bestellen“, bei Ablehnung, Enthebung oder sonstigem Wegfall „eine andere Person“.
 * **§ 80 Abs 2 und 3:** Zu bestellen ist „eine unbescholtene, verlässliche und geschäftskundige Person“, „die Kenntnisse im Insolvenzwesen hat“. Bei Unternehmen braucht sie auch „ausreichende Fachkenntnisse des Wirtschaftsrechts oder der Betriebswirtschaft“ oder ist „eine erfahrene Persönlichkeit des Wirtschaftslebens“; bei wirtschaftlich bedeutenden Unternehmen ist „eine im Insolvenzwesen besonders erfahrene Person“ nötig.
@@ -21,11 +22,11 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 91 (`NOR40
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 80 0/11, § 80a 0/0, § 80b 1/0, § 85 1/5, § 86 1/3, § 87 0/4; VwGH: § 80 2/75 (nicht ausgewertet); VfGH: § 80 0/0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. 8 Ob 75/15k, 8 Ob 99/21y, 8 Ob 97/10p, 8 Ob 131/13t, 8 Ob 26/90 und 5 Ob 315/86 sind im Volltext gelesen; 8 Ob 49/08a nur, wie es 8 Ob 97/10p wiedergibt.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 80 0/11, § 80a 0/0, § 80b 1/0, § 85 1/5, § 86 1/3, § 87 0/4; VwGH: § 80 2/75 (nicht ausgewertet); VfGH: § 80 0/0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. 8 Ob 75/15k, 8 Ob 99/21y, 8 Ob 97/10p, 8 Ob 49/08a, 8 Ob 131/13t, 8 Ob 26/90 und 5 Ob 315/86 sind im Volltext gelesen.
 
 * **OGH 8 Ob 75/15k, RS0130251** (2015): Der mittlerweilige Stellvertreter eines Rechtsanwalts kann nicht zugleich dessen Insolvenzverwalter sein. Wer den Schuldner bisher vertreten oder beraten hat, ist »in der Regel nicht geeignet«. Mangelnde Unabhängigkeit »stellt ein Bestellungshindernis dar«. Den Bestellungsbeschluss kann anfechten, wer die Eröffnung anfechten kann, und der Verwalter.
 * **OGH 8 Ob 99/21y** (2021): »Einzelnen Insolvenzgläubigern kommt bezüglich der Enthebung des Insolvenzverwalters hingegen kein Antragsrecht zu«; ihr Antrag gilt als Beschwerde nach § 84 Abs 3, über die unanfechtbar entschieden wird. Der Verwalter selbst kann den Antrag stellen (RS0065336).
-* **OGH 8 Ob 97/10p** (zur KO, 2010) mit 8 Ob 49/08a: Weist das Gericht den Enthebungsantrag des Schuldners ab, kann dieser Rekurs erheben.
+* **OGH 8 Ob 49/08a** (zur KO, 2008): Weist das Gericht den Enthebungsantrag des Schuldners ab, kann dieser Rekurs erheben, weil ihm das Gesetz seit 2002 ein »ausdrückliches Antragsrecht« gibt; ältere Entscheidungen sind »überholt«. Wird enthoben, ohne vorher die Mitglieder des Gläubigerausschusses zu vernehmen, ist das Verfahren mangelhaft. Ebenso zum Rekurs 8 Ob 97/10p (2010).
 * **OGH 8 Ob 131/13t, RS0129477** (2014): Anordnungen nach §§ 85 und 86 »sind daher gemäß § 84 Abs 3 IO (KO) unanfechtbar«.
 * **OGH RS0065329** (zur KO, 1986): Ist zwischen Gericht und Verwalter »keine Vertrauensbasis mehr vorhanden«, ist die Abberufung zulässig.
 
@@ -67,6 +68,7 @@ namespace AustrianLawLean.IO.Verwalterbestellung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.IO.Glaeubigerausschuss (ausschussOderGericht)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
@@ -381,14 +383,14 @@ inductive Enthebung where
   | grundOffen
   deriving DecidableEq, Repr
 
-/-- § 87 Abs 1 und 3: `ausschussVernommen`: `none`, wenn es keinen Gläubigerausschuss gibt. `verwalterVernommen`; `tunlich`: ob seine Vernehmung möglich und sinnvoll ist. Auch ohne Antrag, von Amts wegen.
+/-- § 87 Abs 1 und 3: `ausschussVernommen`: `none`, wenn es keinen Gläubigerausschuss gibt; dann hat das Gericht seine Aufgaben (§ 90). `verwalterVernommen`; `tunlich`: ob seine Vernehmung möglich und sinnvoll ist. Auch ohne Antrag, von Amts wegen.
     * @key p87/abs1
     * @key p87/abs3 -/
 def enthebung (wichtigerGrund : Wertung) (ausschussVernommen : Option Bool) (verwalterVernommen tunlich : Bool) : Enthebung :=
   match wichtigerGrund with
   | .nein => .keinGrund
   | .offen => .grundOffen
-  | .ja => if ausschussVernommen.getD true && (verwalterVernommen || !tunlich) then .moeglich else .zuerstVernehmen
+  | .ja => if ausschussOderGericht ausschussVernommen true && (verwalterVernommen || !tunlich) then .moeglich else .zuerstVernehmen
 
 /-- Mit Grund und nach den nötigen Vernehmungen. -/
 theorem io_enthebung_entscheidung :

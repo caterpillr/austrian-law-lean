@@ -21,11 +21,12 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 123b (`NOR
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 82 3/8, § 82a 0/0, § 82b 0/0, § 82c 0/2, § 82d 0/2, § 87a 3/0; VwGH: § 82 0/2 (nicht ausgewertet); VfGH: § 82 0/0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: OLG Graz 3 R 120/00t, OLG Linz 2 R 106/04b, LG Wiener Neustadt 17 R 80/19i, LG Feldkirch 2 R 309/12z.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 82 3/8, § 82a 0/0, § 82b 0/0, § 82c 0/2, § 82d 0/2, § 87a 3/0; VwGH: § 82 0/2 (nicht ausgewertet); VfGH: § 82 0/0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Dazu eine Suche in den Entscheidungstexten zu § 191 und zur Mindestentlohnung im Schuldenregulierungsverfahren. Im Volltext gelesen: OLG Graz 3 R 120/00t, OLG Linz 3 R 115/25i, OLG Linz 2 R 106/04b, LG Wiener Neustadt 17 R 80/19i, LG Feldkirch 2 R 309/12z.
 
 * **OLG Graz 3 R 120/00t, RG0000001** (zur KO, 2000): Der Gewinn einer gesondert entlohnten Fortführung »ist in die Bemessungsgrundlage der Regelentlohnung nicht einzubeziehen«.
 * **OLG Innsbruck RI0000101** (zur KO, 2001): „verdient gemacht“ verlangt nicht mehr als einen »Kausalzusammenhang«; bei Mieten aus alten Verträgen ist er in der Regel gegeben, die Entlohnung kann dann aber nach § 82c Z 3 sinken.
-* **OLG Linz 2 R 106/04b, RL0000054** (zur KO, 2004): § 82d setzt voraus, dass der Verwalter die Sondermasse verwertet oder »zumindest in nennenswerter Weise an der Verwertung mitgewirkt hat«; die bloße Aufforderung an den Pfandgläubiger genügt nicht. Anders OLG Wien 28 R 152/02g, wie es das OLG Linz wiedergibt.
+* **OLG Linz 2 R 106/04b, RL0000054** (zur KO, 2004): § 82d setzt voraus, dass der Verwalter die Sondermasse verwertet oder »zumindest in nennenswerter Weise an der Verwertung mitgewirkt hat«; die bloße Aufforderung an den Pfandgläubiger genügt nicht. Es stützt sich auf den Justizausschuss (JAB 1680 BlgNR XX. GP): ‚Die Entlohnung steht aber nur zu, wenn der Masseverwalter für die Verwertung tätig geworden ist‘. Anders OLG Wien 28 R 152/02g, wie es das OLG Linz wiedergibt.
+* **OLG Linz 3 R 115/25i** (8. Oktober 2025): Die 3.000 Euro des § 82 sind ein »Sockelbetrag, der in der Regel dem Insolvenzverwalter zuzusprechen ist«. Es ging um Verfahrenshilfe für den Verwalter in einem Schuldenregulierungsverfahren; § 191 erwähnt die Entscheidung nicht.
 * **OLG Linz RL0000060** (zur KO, 2005): Dass der Käufer den Verwalter für die Errichtung des Kaufvertrags bezahlt, vermindert die Entlohnung nach § 82d nicht.
 * **OGH RS0064656** (zur KO, 1987): Entlohnung und Barauslagen sind Masseforderungen; »fällig« werden sie erst mit der Entscheidung nach § 125 Abs 2.
 * **LG Wiener Neustadt 17 R 80/19i, RWN0000031** (2019): Im Schuldenregulierungsverfahren ist die Annahme des Zahlungsplans »keine Voraussetzung« für eine Belohnung der Verbände.
@@ -35,7 +36,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 82 3/8, § 82a 0/0, �
 
 ## Befunde
 
-* **Auch ohne Vermögen kostet ein Verwalter mindestens 3.000 Euro** (`io_entlohnung_regel`), im Privatkonkurs 1.000 Euro (`io_entlohnung_privatkonkurs`), jeweils zuzüglich Umsatzsteuer.
+* **Auch ohne Vermögen kostet ein Verwalter mindestens 3.000 Euro** (`io_entlohnung_regel`), im Privatkonkurs je nach Lesart 1.000 oder 3.000 Euro (`io_entlohnung_privatkonkurs`), jeweils zuzüglich Umsatzsteuer.
 * **Schon vorhandenes Geld auf dem Konto erhöht die Entlohnung meist nicht** (`io_entlohnung_bemessung`), nur was der Verwalter einbringt.
 * **Bei einem Sanierungsplan zählt, was die Gläubiger bekommen sollen** (`io_entlohnung_sanierungsplan`), nicht, wie hoch die Schulden sind.
 * **Wer den Kostenvoranschlag zu spät vorlegt, verliert die Entlohnung für die Zeit davor** (`io_entlohnung_fortfuehrung`).
@@ -44,8 +45,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 82 3/8, § 82a 0/0, �
 ## Auslegung
 
 * **Rundung:** Das Gesetz regelt sie nicht. Das Modell rechnet in Cent und schneidet Bruchteile eines Cents ab.
-* **Schuldenregulierungsverfahren** (§ 191 Abs 1): „mindestens 1 000 Euro“ hätte neben einem festen Betrag von 3.000 Euro keine Bedeutung. Das Modell liest § 191 deshalb so, dass er den festen Betrag ersetzt: Die Entlohnung ist der Prozentsatz nach § 82, wenigstens aber 1.000 Euro. Rechtsprechung dazu ist nicht gefunden.
-* **„Mindestentlohnung“ in § 82a Abs 2:** Seit 2017 steht in § 82 Abs 1 kein Mindestbetrag mehr, sondern ein fester Betrag von 3.000 Euro. Gemeint ist dieser (ErläutRV 1589 BlgNR XX. GP); er kommt nicht doppelt dazu.
+* **Schuldenregulierungsverfahren** (§ 191 Abs 1): Ob „mindestens 1 000 Euro“ den festen Betrag von 3.000 Euro ersetzt, ist nicht geklärt. Das Modell rechnet beide Lesarten (`Lesart191`). Für den Ersatz spricht, dass § 191 sonst keine Bedeutung hätte und seit jeher die niedrigere Untergrenze für diese Verfahren war. Dagegen spricht, dass § 82 seinem Wortlaut nach auch hier gilt; ebenso, ohne § 191 zu erwähnen, OLG Linz 3 R 115/25i. ErläutRV 1588 BlgNR XXV. GP entscheidet es nicht. Bis 15. Juli 2017 standen einander zwei Mindestbeträge gegenüber (2.000 und 750 Euro); da geht der besondere vor.
+* **„Mindestentlohnung“ in § 82a Abs 2:** Seit 2017 steht in § 82 Abs 1 kein Mindestbetrag mehr, sondern ein fester Betrag von 3.000 Euro. Das Modell bezieht das Wort auf diesen; er kommt nicht noch einmal dazu (eigene Auslegung). ErläutRV 1589 BlgNR XX. GP sagt ‚nur einmal‘ zum damaligen Mindestbetrag.
 * **Verdienstlichkeit:** `verdient` ist je Einnahme eine Wertung. Ist eine offen, gibt das Modell keine Bemessungsgrundlage an (`none`).
 * **Ein Monat für den Kostenvoranschlag** (§ 82 Abs 3): Frist für eine Handlung bei Gericht, mit der Verschiebung nach § 126 Abs 2 ZPO (§ 252 IO).
 * **15 %** (§ 82 Abs 3): Obergrenze; wie viel darunter gebührt, setzt das Gericht fest.
@@ -160,14 +161,30 @@ theorem io_entlohnung_sanierungsplan :
     beiSanierungsplan ⟨2027, 6, 1⟩ 20000000 0 = 950000 ∧ beiSanierungsplan ⟨2027, 6, 1⟩ 20000000 1000000 = 1150000 ∧ beiSanierungsplan ⟨2017, 7, 15⟩ 1000000 0 = 200000 ∧ beiSanierungsplan ⟨2017, 7, 15⟩ 20000000 0 = 650000 ∧ beiSanierungsplan ⟨2017, 7, 16⟩ 1000000 0 = 340000 := by
   decide
 
-/-- § 191 Abs 1 mit § 82: Regelentlohnung im Schuldenregulierungsverfahren, in Cent (Lesart, siehe Kopf).
-    * @key p191/abs1 -/
-def imPrivatkonkurs (antrag : Datum) (grundlage : Nat) : Nat :=
-  max (if neueBetraege antrag then 100000 else 75000) (prozente82 grundlage)
+/-- Wie sich § 191 Abs 1 („mindestens 1 000 Euro“) zum festen Betrag von 3.000 Euro in § 82 Abs 1 verhält. Nicht geklärt, siehe Kopf. -/
+inductive Lesart191 where
+  /-- Er ersetzt den festen Betrag: Prozentsätze, wenigstens 1.000 Euro. -/
+  | ersetztFestenBetrag
+  /-- § 82 gilt ganz, § 191 ist nur eine Untergrenze: 3.000 Euro und die Prozentsätze. Die 1.000 Euro sind dann immer erreicht. -/
+  | nurUntergrenze
+  deriving DecidableEq, Repr
 
-/-- Wenig Vermögen: 1.000 Euro, früher 750. Bei 20.000 Euro Erlös 4.000. -/
+/-- § 191 Abs 1 mit § 82: Regelentlohnung im Schuldenregulierungsverfahren nach dieser Lesart, in Cent. Anträge bis 15. Juli 2017: wenigstens 750 Euro.
+    * @key p191/abs1 -/
+def imPrivatkonkursNach (l : Lesart191) (antrag : Datum) (grundlage : Nat) : Nat :=
+  if neueBetraege antrag then
+    match l with
+    | .ersetztFestenBetrag => max 100000 (prozente82 grundlage)
+    | .nurUntergrenze => regelentlohnung antrag grundlage
+  else max 75000 (prozente82 grundlage)
+
+/-- Spanne der Regelentlohnung im Schuldenregulierungsverfahren, in Cent: von der niedrigeren zur höheren Lesart. -/
+def imPrivatkonkurs (antrag : Datum) (grundlage : Nat) : Nat × Nat :=
+  (imPrivatkonkursNach .ersetztFestenBetrag antrag grundlage, imPrivatkonkursNach .nurUntergrenze antrag grundlage)
+
+/-- Wenig Vermögen (2.000 Euro Erlös): 1.000 oder 3.400 Euro, bei einem Antrag bis 15. Juli 2017 750. Bei 20.000 Euro Erlös 4.000 oder 7.000: Die Lesarten liegen dann genau um den festen Betrag auseinander. -/
 theorem io_entlohnung_privatkonkurs :
-    imPrivatkonkurs ⟨2027, 6, 1⟩ 200000 = 100000 ∧ imPrivatkonkurs ⟨2017, 7, 15⟩ 200000 = 75000 ∧ imPrivatkonkurs ⟨2017, 7, 16⟩ 200000 = 100000 ∧ imPrivatkonkurs ⟨2027, 6, 1⟩ 2000000 = 400000 := by
+    imPrivatkonkurs ⟨2027, 6, 1⟩ 200000 = (100000, 340000) ∧ imPrivatkonkurs ⟨2027, 6, 1⟩ 0 = (100000, 300000) ∧ imPrivatkonkurs ⟨2017, 7, 15⟩ 200000 = (75000, 75000) ∧ imPrivatkonkurs ⟨2017, 7, 16⟩ 200000 = (100000, 340000) ∧ imPrivatkonkurs ⟨2027, 6, 1⟩ 2000000 = (400000, 700000) ∧ imPrivatkonkurs ⟨2017, 7, 15⟩ 2000000 = (400000, 400000) := by
   decide
 
 /-! ## Fortführung, Abweichungen, Dritte (§ 82 Abs 3 und 4, §§ 82b, 82c) -/
@@ -333,7 +350,7 @@ theorem io_belohnung_aufteilung :
     aufteilung 100000 [⟨30, false⟩, ⟨10, false⟩, ⟨50, true⟩] = some [62500, 27500, 10000] ∧ aufteilung 100000 [⟨50, true⟩] = none ∧ aufteilung 100000 [] = none := by
   decide
 
-/-- § 87a Abs 1 Satz 1 mit § 191 Abs 2: Gebührt einem Verband im Schuldenregulierungsverfahren eine Belohnung? Ihre Höhe setzt das Gericht nach Ermessen fest. `taetigkeit`: Er hat das Gericht unterstützt oder den Plan vorbereitet, zum Vorteil aller Gläubiger, nicht nur seine eigenen vertreten. `unsachlich`: Er hat den Zahlungsplan aus unsachlichen Motiven abgelehnt. Ob der Plan angenommen wurde, zählt nicht.
+/-- § 87a Abs 1 Satz 1 mit § 191 Abs 2: Gebührt einem Verband im Schuldenregulierungsverfahren eine Belohnung? Ihre Höhe setzt das Gericht nach Ermessen fest. `taetigkeit`: Er hat das Gericht unterstützt, einen Plan vorbereitet oder Vermögen ermittelt und gesichert, zum Vorteil aller Gläubiger, nicht nur seine eigenen vertreten. `unsachlich`: Er hat den Zahlungsplan aus unsachlichen Motiven abgelehnt. Ob der Plan angenommen wurde, zählt nicht.
     * @key p87a/abs1/satz1
     * @key p191/abs2 -/
 def belohnungImPrivatkonkurs (taetigkeit unsachlich : Wertung) : Ausgang := folgeWenn (taetigkeit.und unsachlich.nicht)
