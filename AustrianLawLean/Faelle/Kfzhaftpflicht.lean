@@ -55,7 +55,9 @@ allgemeinen Versicherungsvertragsrecht (VersVG § 6).
   verlängert er sich um ein Jahr (strengere Lesart zu „spätestens einen Monat vor Ablauf“, Standard des
   Modells, siehe `KHVG/Laufzeit.lean`, Annahme 2; nur als Analogie zu OGH RS0028133 gestützt, keine
   Rechtsprechung zu § 14 KHVG). Nach der milderen Gegenlesart reichte noch der 1. März
-  (`fall_laufzeit_grenze`). Am 2. März ist die Kündigung nach beiden Lesarten zu spät.
+  (`fall_laufzeit_grenze`). Am 2. März ist die Kündigung nach beiden Lesarten zu spät. Der 28. Februar 2027
+  ist ein Sonntag: Sicher rechtzeitig ist die Kündigung nur, wenn sie bis Samstag, 27. Februar, zugeht, weil eine
+  zurückgerechnete Frist auch schon am vorangehenden Werktag enden kann (hier nicht gerechnet, Issue #932).
 
 ## Verwendete Normen
 
