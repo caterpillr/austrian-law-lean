@@ -53,7 +53,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: § 220 1, sonst je 0; VwGH 
 
 ## Nicht modelliert
 
-* Die EuInsVO selbst, Belohnung der Gläubigerschutzverbände, Kostenvorschuss, Verteilung nach §§ 129 bis 137, Insolvenzen mit Bezug zu Staaten außerhalb der EU (§§ 221 ff).
+* Die EuInsVO selbst, Belohnung der Gläubigerschutzverbände, Kostenvorschuss, Verteilung nach §§ 129 bis 137, Insolvenzen mit Bezug zu Staaten außerhalb der EU (§§ 221 bis 242: `IO.InsolvenzAnwendbaresRecht`, `IO.Auslandsvermoegen`, `IO.InsolvenzAnerkennung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

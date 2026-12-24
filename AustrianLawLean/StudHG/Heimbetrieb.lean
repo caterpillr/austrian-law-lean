@@ -70,7 +70,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
 * § 6 Abs 1 Z 1, 3 und 4, Abs 2 und 3, § 7 Abs 3 und 4 (Heimvertretungsordnung, Unterstützung durch den Betreiber), § 8 Abs 1 und
   3 bis 6, § 8 Abs 2 Satz 3 (das Anhörungsrecht der Ombudsstelle für Studierende nach § 12 Abs 2 bleibt unberührt), § 8 Abs 2 Satz 2 (Maßnahmen bei Gefahr in Verzug oder ohne Heimvertretung nach § 7 Abs 2 „auch vor Ablauf des ersten
   Monats“; Satz 2 knüpft mit „auch“ an den ersten Monat an, Satz 1 dagegen an zwei Monate, sodass offen bleibt, was zwischen dem Ablauf
-  des ersten und des zweiten Monats gilt; das Modell löst das nicht auf), § 13 (Entgelt), § 14 Abs 2 und 3 (Veranlagung der Kaution nach § 16b MRG, Verbot nachteiliger Abweichungen von den
+  des ersten und des zweiten Monats gilt; dieses Modul rechnet es nicht, `StudHG.Ausnahmen.mitwirkungEntbehrlich` liest die
+  Befugnis bei Gefahr oder Untersagung als durchgehend), § 13 (Entgelt), § 14 Abs 2 und 3 (Veranlagung der Kaution nach § 16b MRG, Verbot nachteiliger Abweichungen von den
   §§ 1109, 1096 und 1111 ABGB), § 15 Abs 1, 2, 3 Satz 1, 2 und 4 (Heimstatut: Einvernehmen, Inhalt, frühere Vereinbarung, Mitteilung vor Vertragsverlängerung), § 17 und § 17b, § 18 (Schlichtung), § 20 (kirchliche Heime).
 * Wer „Heimträger bevollmächtigte Personen“ sind und ob eine Ankündigung „schriftlich“ auch elektronisch sein kann.
 * Ob eine Gefahr „unmittelbar drohend“ ist: Eingabe als Zweck `gefahr` (Tatsachenfeststellung).

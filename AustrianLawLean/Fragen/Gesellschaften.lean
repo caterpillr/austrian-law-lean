@@ -1,10 +1,15 @@
 import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
+import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Einzahlung57
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.AufsichtsratAufgaben
 import AustrianLawLean.AktG.AufsichtsratWahl
+import AustrianLawLean.AktG.Nachgruendung45
+import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.UGB.UebergangHandelsrechtsaenderung
 
 /-!
 # Fragen: Gesellschaften, Verein, AG, Genossenschaft
@@ -100,6 +105,111 @@ theorem frage_minderheit_aufsichtsrat :
     minderheitsvertreter87 ⟨2026, 12, 24⟩ false 3 false false [⟨35, 100, false⟩, ⟨35, 100, false⟩] = some .nichtGeregelt := by
   decide
 
+open AktG.Nachgruendung45 in
+/-- **Frage:** Ihre junge AG will ein Grundstück von einem Gründer kaufen. Reicht der Beschluss des Vorstands?
+    **Antwort:** Nein, nicht bei einem Preis ab einem Zehntel des Grundkapitals in den ersten zwei Jahren seit der Eintragung. Dann
+    braucht der Vertrag die Zustimmung der Hauptversammlung und die Eintragung ins Firmenbuch, sonst ist auch die Erfüllung unwirksam.
+    Vorher prüfen ihn der Aufsichtsrat, der einen Nachgründungsbericht schreibt, und Gründungsprüfer. Dasselbe gilt beim Kauf von
+    Personen, die den Gründern gleichstehen, etwa nahen Angehörigen; ausgenommen sind Käufe, die Gegenstand des Unternehmens sind,
+    und solche in der Zwangsvollstreckung (§§ 45, 46 AktG). -/
+theorem frage_grundstueck_vom_gruender_ag45 :
+    pflicht45 beispiel45 = some .besteht ∧ unwirksam45 .besteht false false = .besteht ∧
+    pflicht45 { beispiel45 with verguetung := 699999 } = some .nichtGeregelt ∧
+    pflicht45 { beispiel45 with gegenstandDesUnternehmens := .ja } = some .ausgeschlossen ∧
+    pruefpunkte45 ⟨2026, 1, 1⟩ = some [.angaben, .wert] := by
+  decide
+
+open AktG.Aktienbuch61 in
+/-- **Frage:** Sie haben Namensaktien, stehen aber nicht im Aktienbuch. Bekommen Sie trotzdem eine Dividende?
+    **Antwort:** Nein, denn gegenüber der Gesellschaft gilt nur als Aktionärin oder Aktionär, wer im Aktienbuch steht. Steht dort noch
+    die Person, von der Sie gekauft haben, gilt diese. Ist niemand eingetragen, verfällt die Dividende mit Ablauf des Geschäftsjahres,
+    in dem die Gewinnverteilung beschlossen wurde. Melden Sie die Übertragung deshalb vor diesem Ablauf an und weisen Sie sie nach
+    (§ 61 AktG). -/
+theorem frage_dividende_ohne_aktienbuch_ag61 :
+    giltAlsAktionaer61 ⟨2026, 1, 1⟩ true false = some .ausgeschlossen ∧
+    dividendeVerfallen61 ⟨2026, 5, 1⟩ ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ false = some false ∧
+    dividendeVerfallen61 ⟨2026, 5, 1⟩ ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ false = some true ∧
+    umschreibung61 ⟨2026, 1, 1⟩ true true = some .besteht := by
+  decide
+
+open AktG.Aktienbuch61 in
+/-- **Frage:** Die AG verweigert die Zustimmung zum Verkauf Ihrer Aktien. Was können Sie tun?
+    **Antwort:** Ja, Sie können etwas tun: Verweigern darf die Gesellschaft nur aus wichtigem Grund, und Sie können beim Gericht die
+    Gestattung der Übertragung beantragen. Dafür muss der eingeforderte Betrag eingezahlt sein, und die Übertragung darf weder die
+    Gesellschaft noch die übrigen Aktionäre oder die Gläubiger schädigen. Die Gesellschaft kann das abwenden, wenn sie binnen eines
+    Monats nach Rechtskraft mit eingeschriebenem Brief einen anderen Erwerber zu den gleichen Bedingungen nennt (§ 62 AktG). -/
+theorem frage_zustimmung_verweigert_ag62 :
+    verweigerungErlaubt62 ⟨2026, 1, 1⟩ true .nein = some .ausgeschlossen ∧
+    entscheidung62 ⟨2026, 1, 1⟩ beispiel62 = some .gestatten ∧
+    entscheidung62 ⟨2026, 1, 1⟩ { beispiel62 with eingeforderterBetragEingezahlt := false } = some .abweisen ∧
+    ersatzerwerberSperrt62 AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2026, 3, 2⟩
+      { eingeschrieben := true, gleicheBedingungen := false, andererErwerberBezeichnet := true,
+        abgesendet := ⟨2026, 3, 30⟩, zugegangen := some ⟨2026, 4, 2⟩ } = some .nein := by
+  decide
+
+open AktG.Einzahlung57 in
+/-- **Frage:** Sie haben Ihre Einlage nicht gezahlt. Können Sie die Aktie verlieren?
+    **Antwort:** Ja, aber nicht sofort. Die Gesellschaft muss Ihnen zuerst eine Nachfrist setzen und androhen, dass Sie sonst Aktie und
+    Einzahlungen verlieren. Die Nachfrist wird dreimal veröffentlicht; ist die Übertragung an die Zustimmung der Gesellschaft
+    gebunden, genügt eine Aufforderung an Sie mit mindestens einem Monat. Zahlen Sie auch dann nicht, wird der Verlust durch
+    Veröffentlichung erklärt, und für den Ausfall der Gesellschaft haften Sie bis zur Höhe des Rückstands und der später
+    eingeforderten Beträge weiter (§§ 57, 58 AktG). -/
+theorem frage_einlage_nicht_gezahlt_ag58 :
+    nachfristGenuegt58 AustrianLawLean.Grundlagen.Fristende.argKalender beispielNachfrist58 = some .ja ∧
+    verlustig58 ⟨2026, 6, 2⟩ true .ja true true = some .besteht ∧
+    verlustig58 ⟨2026, 6, 2⟩ false .ja true true = some .ausgeschlossen ∧
+    verlustig58 ⟨2026, 6, 2⟩ true .ja true false = some .ausgeschlossen ∧
+    ausfallHaftung58 ⟨2026, 6, 2⟩ true 100 0 150 = some 100 := by
+  decide +kernel
+
+open AktG.Stimmrecht in
+/-- **Frage:** Sie haben Vorzugsaktien ohne Stimmrecht. Können Sie trotzdem einmal mitstimmen?
+    **Antwort:** Ja, wenn Ihr Vorzug ausfällt. Ein Jahr Ausfall genügt noch nicht: Erst wenn auch im nächsten Jahr der Rückstand nicht zusätzlich
+    zum vollen Vorzug dieses Jahres nachgezahlt wird, haben Sie das Stimmrecht (§ 12a Abs 2 AktG). Es bleibt, bis alle Rückstände bezahlt sind, auch später entstandene.
+    Zahlt die Gesellschaft im Folgejahr alles nach, bekommen Sie keines. -/
+theorem frage_vorzugsaktien_stimmrecht :
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 100)] = some [⟨100, .nein⟩, ⟨100, .ja⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 200)] = some [⟨100, .nein⟩, ⟨0, .nein⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 100)] = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨50, .ja⟩] := by
+  decide
+
+open AktG.Inhaberaktien in
+/-- **Frage:** Darf unsere nicht börsennotierte AG Inhaberaktien ausgeben?
+    **Antwort:** Nur in zwei Fällen: wenn ihre Aktien mit ihrem Wissen über ein multilaterales Handelssystem (eine Handelsplattform) gehandelt werden
+    oder die Satzung eine Börsennotierung oder einen solchen Handel als Absicht vorsieht (§ 10 Abs 1 AktG). Sonst müssen die Aktien auf Namen
+    lauten (§ 9 Abs 1). Inhaberaktien dürfen außerdem erst nach voller Einzahlung ausgegeben werden. Und bis die Aktien tatsächlich an einer Börse
+    oder Handelsplattform zugelassen sind, gelten auch für diese Inhaberaktien die Regeln für Namensaktien (§ 10 Abs 3); eine Absicht in der Satzung
+    allein gibt also vorerst keine gewöhnlichen Inhaberaktien. -/
+theorem frage_inhaberaktien_nicht_boersennotiert :
+    inhaberaktieZulaessig10 ⟨2026, 12, 24⟩ .nein false false false = some .nein ∧
+    inhaberaktieZulaessig10 ⟨2026, 12, 24⟩ .nein false false true = some .ja ∧
+    inhaberaktieZulaessig10 ⟨2026, 12, 24⟩ .nein true true false = some .ja ∧
+    ausgabeInhaberaktie10 ⟨2026, 12, 24⟩ .ja false = some .ausgeschlossen ∧
+    namensregelnAufInhaberaktien10 ⟨2026, 12, 24⟩ none none = some .besteht := by
+  decide
+
+open AktG.Inhaberaktien in
+/-- **Frage:** Sie haben alte Inhaberaktien auf Papier. Was sind sie noch wert?
+    **Antwort:** Durfte Ihre Gesellschaft keine Inhaberaktien mehr haben (etwa weil sie weder an der Börse ist noch eine Notierung beabsichtigt), gilt
+    Ihre Aktie seit 2014 als Namensaktie: Die Beteiligung ist also nicht weg. Die Papierurkunde selbst gilt dann seit 1. Oktober 2014 als kraftlos.
+    Verlangen Sie von der Gesellschaft eine Namensaktie im Austausch (§ 262 Abs 28 und 33 AktG). -/
+theorem frage_alte_inhaberaktien :
+    giltAlsNamensaktie262 ⟨2026, 12, 24⟩ false true .nein = some .besteht ∧
+    urkundeKraftlos262 ⟨2026, 12, 24⟩ .ja = some .besteht ∧
+    umtauschAnspruch262 ⟨2026, 12, 24⟩ true false true .nein = some .besteht := by
+  decide +kernel
+
+open AktG.Inhaberaktien in
+/-- **Frage:** Genügt eine zehn Tage alte Depotbestätigung, um zu zeigen, dass Sie jetzt Aktionär sind?
+    **Antwort:** Nein. Soll die heutige Aktionärseigenschaft bewiesen werden, darf die Bestätigung bei der Vorlage höchstens sieben Tage alt sein
+    (§ 10a Abs 2 AktG). Die Satzung darf die Frist nur verkürzen, nicht verlängern. Für die Teilnahme an der Hauptversammlung einer
+    börsennotierten Gesellschaft gilt ein eigener Stichtag (§ 111), der hier nicht gerechnet ist. -/
+theorem frage_alte_depotbestaetigung :
+    alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true none false = some .ausgeschlossen ∧
+    alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true (some 30) true = some .ausgeschlossen ∧
+    alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ true none false = some .nichtGeregelt := by
+  decide +kernel
+
 /-! ## Genossenschaft -/
 
 open GenG.Genossenschaft in
@@ -125,5 +235,15 @@ open GenG.Genossenschaft in
 theorem frage_revision :
     revisionsabstand 45 false = 1 ∧ revisionsabstand 12 false = 2 := by
   decide
+
+/-! ## Dürfen wir „OHG“ im Namen behalten? -/
+
+open UGB.UebergangHandelsrechtsaenderung in
+/-- **Frage:** Unsere offene Handelsgesellschaft mit Sitz in Österreich führte am 1. Jänner 2007 „OHG“ in der Firma. Dürfen wir „OHG“ im Namen behalten?
+    **Antwort:** Ja, Sie dürfen „OHG“ weiterführen. Die Gesellschaft gilt seit 2007 als offene Gesellschaft. Haftet in ihr keine natürliche Person unbeschränkt, muss die Firma darauf zusätzlich hinweisen (§ 19 Abs 2 UGB; OGH 6Ob132/07s). Für Gesellschaften, die den Zusatz damals nicht führten, sagt diese Regel nichts. -/
+theorem frage_ohg_behalten :
+    darfOhgBeibehalten .ja .ja = .ja ∧ alsNeueRechtsform .ohg ⟨2005, 1, 1⟩ = some .og ∧
+    rechtsformzusatzPflicht ⟨2005, 1, 1⟩ .ja .ja .ja ⟨2026, 1, 1⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Gesellschaften
