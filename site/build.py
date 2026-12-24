@@ -1791,6 +1791,7 @@ FRAGEN_GRUPPE = {
     "Monatsfrist": 6,  # AustrianLawLean/Fragen/Monatsfrist.lean
     "Bautraeger": 3,  # AustrianLawLean/Fragen/Bautraeger.lean
     "Teilzeitnutzung": 4,  # AustrianLawLean/Fragen/Teilzeitnutzung.lean
+    "TimesharingDokument": 4,  # AustrianLawLean/Fragen/TimesharingDokument.lean
     "StartUpBeteiligung": 2,  # AustrianLawLean/Fragen/StartUpBeteiligung.lean (Arbeitnehmerbesteuerung)
     "Streitbeilegung": 4,  # AustrianLawLean/Fragen/Streitbeilegung.lean
     "StreitbeilegungFristen": 4,  # AustrianLawLean/Fragen/StreitbeilegungFristen.lean
