@@ -179,7 +179,8 @@ def letzterTag : Option Int → Int
     jedenfalls möglich). schluss ist die Tageszahl des Vertragsschlusses (Tag 0, `Grundlagen.Datum.toTag`), ‚w‘ die Wertung zur
     Notifikation des Karfreitags. Das rechnerische Ende (`letzterTag`) rückt nach Art 5 des Fristenübereinkommens auf den nächsten Werktag, wenn es auf einen Samstag, Sonntag, Feiertag
     nach § 7 Abs 2 ARG oder (nach der Wertung) den Karfreitag fällt (`Grundlagen.Fristende.Regel.zivilrecht`, `argKalender`): `rechtzeitig`, `verspaetet`, und nur `offen`, wenn es
-    vom Karfreitag abhängt und ‚w‘ offen ist.
+    vom Karfreitag abhängt und ‚w‘ offen ist. Dass auch das Erlöschen nach sechs Wochen (Tag 42) so weiterrückt, ist eine Lesart;
+    die Gegenlesart ohne Verschiebung zeigt `hoechstfrist_gegenlesart`.
     @key 10003474/p5/abs2/satz1 -/
 def pruefen (w : Wertung) (schluss : Nat) (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Ergebnis :=
   if !rechtEntsteht vorlaufTage then .keinRecht
@@ -358,7 +359,7 @@ def letzterTagFoerderung : Option Nat → Nat
     Tatsache) „ganz oder in erheblichem Ausmaß aus nicht bei ihm gelegenen Gründen nicht gewährt wird“. Die beiden letzten Teile
     sind Wertungen: `erheblich` (bei völligem Ausbleiben `ja`) und nichtBeimErwerber. ‚w‘ ist die Wertung zur Notifikation des
     Karfreitags, information die Tageszahl des Tages, an dem der Erwerber vom Unterbleiben erfährt (Tag 0). Das rechnerische Ende
-    rückt wie bei `pruefen` nach Art 5.
+    rückt wie bei `pruefen` nach Art 5, auch das Erlöschen nach sechs Wochen (Lesart).
     @key 10003474/p5/abs3/satz1-4 -/
 def pruefenFoerderung (zugrundeGelegt : Bool) (erheblich nichtBeimErwerber w : Wertung) (information : Nat)
     (belehrungTag : Option Nat) (tag : Nat) : Ergebnis :=
