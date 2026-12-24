@@ -35,6 +35,7 @@
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
         "AustrianLawLean/ZustG/OeffentlicheBekanntmachung.lean",

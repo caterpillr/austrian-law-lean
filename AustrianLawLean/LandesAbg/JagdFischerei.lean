@@ -13,20 +13,38 @@ Artikel 2: Jagdkartenabgabe ab 1. 1. 2027), Steiermark (Steiermärkisches Abgabe
 mit früherem `--datum` lesbar).
 
 Das Modell trennt **Grundbetrag** (Wortlaut des Gesetzes für das Jahr) und **geltenden Wert** (Verordnung oder Kundmachung) und rechnet
-den Betrag aus Satz und Bemessungsgrundlage. Alle Abgaben sind **ausschließliche Landesabgaben** (Abgabenerfindungsrecht der Länder,
+den Betrag aus Satz und Bemessungsgrundlage. Kartenbeträge gibt es nur für Zeiträume, die ein gelesenes Dokument belegt (siehe ‚Zeitraum der
+Kartenbeträge‘); für andere Jahre antwortet das Modell mit `geltenderWertNichtGelesen`. Die Kartenbeträge sind gegen Gesetz und Kundmachungen verglichen
+(Dokumentnummern in der Tabelle). Alle Abgaben sind **ausschließliche Landesabgaben** (Abgabenerfindungsrecht der Länder,
 § 8 Abs 3 F-VG 1948; die Landesgesetze nennen es teils ausdrücklich, etwa Tirol und Vorarlberg „ausschließliche Landesabgabe“).
 
 | Land | Jagdkartenabgabe | Jagdabgabe (Prozent des Jagdwerts) | Fischereiabgabe, Fischerkartenabgabe | RIS-Dokumente der gelesenen Bestimmungen |
 |---|---|---|---|---|
-| Burgenland | Bgld. JagdG 2017 § 68, Verordnung je Jagdjahr (Kalenderjahr) | nicht gefunden | Bgld. FischG 2022 § 31, Verordnung je Kalenderjahr | `LBG40023464`, `LBG40028753`, `LBG40028754`, `LBG40024447`, `LBG40028757`, `LBG40028758` |
+| Burgenland | Bgld. JagdG 2017 § 68, Verordnung je Jagdjahr (Kalenderjahr) | nicht gefunden | Bgld. FischG 2022 § 31, Verordnung je Kalenderjahr | `LBG40023464`, `LBG40018956`, `LBG40028753`, `LBG40028754`, `LBG40024447`, `LBG40028757`, `LBG40028758` |
 | Kärnten | nicht gefunden | K-JAG §§ 4, 5, 6a: 22 und 30 vH | nicht gefunden | `LKT40011973`, `LKT12000310`, `LKT12000312` |
-| Niederösterreich | NÖ JG 1974 § 63, NÖ Jagdverordnung § 43 | nicht gefunden | NÖ FischG 2001 § 15: Höhe durch Verordnung des Landesfischereiverbands, nicht gelesen | `LNO40085773`, `LNO40070400`, `LNO40010860` |
+| Niederösterreich | NÖ JG 1974 § 63, NÖ Jagdverordnung § 43 | nicht gefunden | NÖ FischG 2001 § 15: Höhe durch Verordnung des Landesfischereiverbands, nicht gelesen; Fischergastkarten ausgenommen | `LNO40085773`, `LNO40070400`, `LNO40010860`, `LNO40058526`, `LNO40003922` |
 | Oberösterreich | nicht gefunden | Oö. Jagdabgabegesetz §§ 3, 4: 30 vH | nicht gefunden | `LOO40001942`, `LOO40001943` |
 | Salzburg | nicht gefunden | nicht gefunden | Sbg. FischG 2002 § 50: 10 vH der Fischereiumlage | `LSB40011199` |
-| Steiermark | Stmk. Jagdkartenabgabegesetz 1999 §§ 1, 1a | Stmk. Jagdabgabegesetz §§ 3, 8: 28 vH | Stmk. FischG 2000 § 9: Fischerkartenabgabe, Fischergastkarten | `LST40036618`, `LST40009688`, `LST40036620`, `LST40036619`, `LST40009800`, `LST40009805`, `LST40036621`, `LST40035343`, `LST40036622` |
+| Steiermark | Stmk. Jagdkartenabgabegesetz 1999 §§ 1, 1a | Stmk. Jagdabgabegesetz §§ 3, 8: 28 vH | Stmk. FischG 2000 § 9: Fischerkartenabgabe, Fischergastkarten | `LST40036618`, `LST40009688`, `LST40036620`, `LST40036619`, `LST40009800`, `LST40009805`, `LST40036621`, `LST40035343`, `LST40033159`, `LST40033147`, `LST40016583`, `LST40012405`, `LST40036622` |
 | Tirol | nicht gefunden | Tiroler Jagdabgabegesetz §§ 4, 6: 20 vH | Tiroler Fischereiabgabegesetz §§ 4, 5: 20 vH | `LTI40009618`, `LTI40009620`, `LTI40035575`, `LTI40004819` |
 | Vorarlberg | nicht gefunden | Jagdabgabegesetz §§ 3, 4: 15 und 35 vH | nicht gefunden | `LVB40004798`, `LVB40004799` |
 | Wien | nicht gefunden | nicht gefunden | nicht gefunden | – |
+
+## Zeitraum der Kartenbeträge
+
+| Karte | Beträge ab | Beleg |
+|---|---|---|
+| Burgenland, Jagdkarte (Grundbetrag) | 2018 | Bgld. JagdG 2017 § 68 in Kraft seit 1. Mai 2017 (`LBG40018956`); 2017 nur zum Teil, daher nicht gerechnet |
+| Burgenland, Jagdkarte (geltend) | 2026, 2027 | Verordnungen 2026 und 2027 |
+| Burgenland, Fischereikarte | 2025 | § 31 Abs 1 und 2 Bgld. FischG 2022 in Kraft seit 1. Jänner 2025 (Anmerkung des RIS zu `LBG40024447`); geltend 2026 und 2027 |
+| NÖ, Jagdkarte (Grundbetrag) | 2015 | § 63 NÖ JG, älteste gelesene Fassung `LNO40003922` (Erfassungsstichtag 1. Jänner 2015) |
+| NÖ, Jagdkarte (geltend) | 2022 bis 2027 | § 43 NÖ Jagdverordnung: 35,40 Euro ab 1. 1. 2022 (`LNO40058526`), 37,90 Euro ab 1. 1. 2024, 40,40 Euro ab 1. 1. 2027 |
+| NÖ, Fischereidokumente | 2015 | § 15 NÖ FischG 2001 (`LNO40010860`, Erfassungsstichtag 1. Jänner 2015) |
+| Steiermark, Jagdkarte | Jagdjahr 2013 | § 5 Abs 5 JKAG: die Fassung LGBl. Nr. 24/2013 „tritt mit 1. Jänner 2013 in Kraft“ (`LST40009688`) |
+| Steiermark, Fischer- und Gastkarten | 2013 | § 30 Abs 2 Stmk. FischG 2000: „tritt mit 1. Jänner 2013 in Kraft“ (Fassungen `LST40012405`, `LST40016583`, `LST40033147`, `LST40033159`, `LST40035343`: je 29 und 24 Euro) |
+
+Die Grundbeträge nach dem Beginn gelten im Modell weiter, weil die gelesenen Gesetze kein Ende nennen (Steiermark ab 2027 die neuen Beträge). Der
+geltende Wert nach 2027 ist nicht gelesen.
 
 ## Gegenstand, Schuldner und Bemessung
 
@@ -50,7 +68,12 @@ Zitate (Wortlaut RIS):
   Verordnung 2027, LGBl. Nr. 80/2026 (`LGBLA_BU_20261127_80`): „a) bei jährlicher Bezahlung 26,10 Euro b) bei dreijähriger Bezahlung 52,30 Euro 2. für die Fischereigastkarte 15,70 Euro“.
 * **Niederösterreich, § 63 Abs 1 NÖ JG 1974 (`LNO40085773`):** „deren Höhe durch Verordnung der Landesregierung unter Berücksichtigung der Verbraucherpreise ausgehend von einer Abgabenhöhe von € 13,08 zum 1. Jänner 1980 festgesetzt wird“;
   NÖ Jagdverordnung § 43 (`LNO40070400`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2024 € 37,90.“;
+  davor (`LNO40058526`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2022 € 35,40.“;
   Verordnung LGBl. Nr. 62/2026, Artikel 2 Z 31 (Landesgesetzblatt-Suche, `LGBLA_NI_20261204_62`): „Die jährliche Jagdkartenabgabe gemäß § 63 NÖ JG beträgt ab 1. Jänner 2027 € 40,40.“
+* **Niederösterreich, § 15 Abs 1 NÖ FischG 2001 (`LNO40010860`):** „Besitzer von Fischereidokumenten (ausgenommen Fischergastkarten)“ sind zur Fischerkartenabgabe
+  verpflichtet; Fischergastkarten sind davon ausgenommen (über eine Verwaltungsabgabe für die Ausstellung sagt das nichts).
+* **Steiermark, § 9 Abs 4 Stmk. FischG 2000 (`LST40035343`):** „Fischergastkarten als Block zu 20 Stück ohne Angabe des Namens des Fischergastes gegen Entrichtung einer Abgabe von 24 Euro auszufolgen“;
+  neu (`LST40036621`): „gegen Entrichtung einer Abgabe von 33,60 Euro auszufolgen“.
 * **Niederösterreich, § 15 Abs 2 NÖ FischG 2001 (`LNO40010860`):** „Der NÖ Landesfischereiverband hat durch Verordnung jährlich die Höhe der Fischerkartenabgabe und des Verbandsbeitrages unter Berücksichtigung der Verbraucherpreise ausgehend von € 15,– für die Fischerkartenabgabe und € 5,– für den Verbandsbeitrag zum 1. Jänner 2002 festzusetzen.“
 * **Steiermark, § 1 Abs 1 Jagdkartenabgabegesetz 1999 in der Fassung LGBl. Nr. 84/2026 (`LST40036618`):** „Die Jagdkartenabgabe je Jagdjahr (1. April bis 31. März) beträgt: 1. je Jagdkarte 38,40 2. je ermäßigter Jagdkarte des beeideten Jagdschutzpersonals 18,20“;
   davor (`LST40009688`, Fassung vom 31. 8. 2026): „a) je Landesjagdkarte für Angehörige der Mitgliedsstaaten der Europäischen Union und sonstiger Vertragspartner des EWR-Abkommens € 27,50 b) je Landesjagdkarte für Angehörige von Staaten, die nicht unter lit. a fallen € 209,00 c) sowie je ermäßigte Jagdkarte des beeideten Jagdschutzpersonals € 13,00“;
@@ -78,7 +101,7 @@ Zitate (Wortlaut RIS):
   Beide Gesetze ermächtigen die Landesregierung zur jährlichen Inflationsanpassung durch Verordnung; eine solche ist nicht gelesen: der **geltende Wert 2027 ist `geltenderWertNichtGelesen`**, der Gesetzesbetrag der Grundbetrag.
 * **Burgenland: drei Beträge je Abgabe.** Jagdkarte 57,40 Euro im Gesetz, 77,40 Euro (2026) und 79,90 Euro (2027) nach den Verordnungen; Fischereikarte 25 Euro im Gesetz, 25,30 Euro (2026) und 26,10 Euro (2027) (`bgld_grund_und_geltend`).
   Die Verordnung gilt nur für Karten des jeweiligen Kalenderjahres (Geltungsbereich, § 2).
-* **Niederösterreich: der Jagdkartenabgabe-Betrag steht in der Verordnung, nicht im Gesetz.** Das Gesetz nennt nur den Ausgangswert 13,08 Euro (1. 1. 1980); die Jagdverordnung nennt 37,90 Euro ab 1. 1. 2024, ab 1. 1. 2027
+* **Niederösterreich: der Jagdkartenabgabe-Betrag steht in der Verordnung, nicht im Gesetz.** Das Gesetz nennt nur den Ausgangswert 13,08 Euro (1. 1. 1980); die Jagdverordnung nennt 35,40 Euro ab 1. 1. 2022, 37,90 Euro ab 1. 1. 2024, ab 1. 1. 2027
   40,40 Euro nach LGBl. Nr. 62/2026, das im konsolidierten RIS-Landesrecht noch nicht eingearbeitet ist (`noe_jagdkarte_2027`). Die Höhe der NÖ Fischerkartenabgabe setzt der Landesfischereiverband durch Verordnung fest und ist nicht im gelesenen Landesrecht: `geltenderWertNichtGelesen`.
 * **Jagdabgabe: fünf Länder, vier Bemessungsregeln.** Kärnten 22 vH und 30 vH mit Mindestjagdwert (75 vH des Landesdurchschnitts je Hektar, § 6a); Oberösterreich 30 vH mit Neubemessung bei Änderung um mehr als 75 Euro;
   Steiermark 28 vH; Tirol 20 vH; Vorarlberg 15 vH und 35 vH. Die Sätze gelten jeweils vom Jagdwert, der bei verpachteten Jagden der Pachtzins samt Nebenleistungen ist
@@ -92,7 +115,7 @@ Zitate (Wortlaut RIS):
 
 **Annahmen:** (1) Beträge in Cent, Prozentbeträge ganzzahlig und auf ganze Cent **abgerundet** (der Wortlaut regelt die Rundung des Betrags nicht; Lesart). (2) Das Jahr der Karte: Burgenland und
 Niederösterreich Kalenderjahr (Jagdjahr = Kalenderjahr, Bgld.-Verordnung § 2; NÖ: „jährliche“ Abgabe mit Datum ab 1. Jänner), Steiermark das Jagdjahr, das am 1. April des genannten Jahres beginnt, bei der Fischerkarte das Kalenderjahr.
-(3) Die Jagdkartenabgabe des Burgenlandes und der Steiermark hat die Arten Jahreskarte, ermäßigte Karte (nur Steiermark), Gastkarte kurz und lang; die steirische Drittstaaten-Jahreskarte (209 Euro) gibt es nur im Gesetz bis 31. 8. 2026 (Jagdjahr 2026/27). Die Gastkarte kurz ist burgenländisch „einen Tag“ und steirisch „dreitägig“,
+(3) Die Jagdkartenabgabe des Burgenlandes und der Steiermark hat die Arten Jahreskarte, ermäßigte Karte (nur Steiermark), Gastkarte kurz und lang; die steirische Drittstaaten-Jahreskarte (209 Euro) gibt es nur im Gesetz bis 31. 8. 2026 (bis Jagdjahr 2026/27). Wo das Gesetz keine eigene Karte für Drittstaatsangehörige oder keine ermäßigte Karte kennt (Burgenland; Steiermark ab dem Jagdjahr 2027), antwortet das Modell `nichtGeregelt`: Die Jagdkarte gilt dort ohne Rücksicht auf die Staatsangehörigkeit, die Antwort heißt nicht ‚abgabenfrei‘. Die Gastkarte kurz ist burgenländisch „einen Tag“ und steirisch „dreitägig“,
 lang „einen Monat“ und „vierwöchig“ (Lesart: gleiche Kategorie). (4) Bei der Jagdabgabe sind die Schuldnergruppen auf zwei Gruppen verkürzt (`Schuldner`): Kärnten 22 vH für Staatsangehörige von EU/EWR-Staaten, Personen mit Hauptwohnsitz in Österreich nur hinsichtlich ihrer Kärntner Eigenjagdgebiete,
 juristische Personen mit Hauptniederlassung in Österreich oder einem EU/EWR-Staat (Z 4) und Vereine im Sinn des § 18 Abs 4 Kärntner Jagdgesetz 2000 (Z 5; der Verein wird im Modell nicht eigens geprüft, er gilt als `euEwr`, Lesart), hier verkürzt auf `euEwr` oder, bei Eigenjagd, Hauptwohnsitz im Inland, 30 vH für alle übrigen; Vorarlberg 15 vH für Hauptwohnsitz im Inland, Unionsbürger oder nach dem Recht der Union Gleichgestellte (der Wortlaut nennt den EWR nicht; Lesart: EWR-Angehörige sind den Unionsbürgern gleichgestellt), sonst 35 vH.
 (5) Mindestjagdwert in Kärnten: 75 vH des Durchschnittspachtzinses je Hektar mal Hektar, auf ganze Cent abgerundet; der Antrag auf 20 vH bei Schalenwildbeschränkung (§ 6a Abs 2) ist nicht modelliert.
@@ -100,14 +123,14 @@ juristische Personen mit Hauptniederlassung in Österreich oder einem EU/EWR-Sta
 ## Nicht modelliert
 
 * Fälligkeit, Zahlungserinnerung, Abgabenerklärung, Strafen, Verwendung der Erträge (außer die steirische Verteilung 85 zu 15), Befreiungen (NÖ § 63 Abs 2: Jagdaufseher, Anwärter, Jägerlehrlinge; steirische Ermäßigung der Fischerkarte um 50 % für Minderjährige und andere),
-  die Fischergastkartenblöcke der Steiermark (24 Euro, ab 2027 33,60 Euro) und das Burgenländische Dreijahreszahlen nur als Betrag.
+  die Abgabe je einzelner steirischer Fischergastkarte (das Gesetz bemisst je Block zu 20 Stück, siehe `Wert.blockabgabe`); die burgenländische Dreijahreszahlung nur als Betrag.
 * Der Jagdwert bei nicht verpachteten Jagden (Durchschnittswerte je Hektar nach Land, Bezirk oder Nachbarjagd) ist Eingabe, nicht berechnet; ebenso Tiroler Pachtwert und Vorarlberger Jagdwert.
 * Die Jagdkartenabgabe in Kärnten und Oberösterreich (nicht gefunden) und die Fischerkartenabgabe Niederösterreichs (Verordnung des Landesfischereiverbands, nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Jagd- und Fischereiabgaben der Länder: Jagdkartenabgabe (Burgenland, Niederösterreich, Steiermark) und Fischerkartenabgabe (Burgenland, Steiermark, Niederösterreich) mit Grundbetrag des Gesetzes und geltendem Wert nach Verordnung oder Kundmachung getrennt (Burgenland 2026 und 2027, NÖ Verordnung LGBl. Nr. 62/2026, Steiermark erst ab Jagdjahr 2027), Jagdabgabe in Prozent des Jagdwerts (Kärnten mit Mindestjagdwert, Oberösterreich mit Neubemessung, Steiermark mit Ertragsverteilung, Tirol, Vorarlberg), Fischereiabgabe als Prozent (Tirol, Salzburg); Salzburger Jagdabgabe und weitere Länder: nicht gefunden (nicht „gibt es nicht“); VfGH G36/11, G212/98 | `bgld_grund_und_geltend`, `bgld_2027_gast`, `noe_jagdkarte_2027`, `stmk_jagdkarte_erst_ab_2027`, `stmk_fischerkarte_erst_ab_2027`, `noe_fischerkarte_nicht_gelesen`, `sbg_jagd_nicht_gefunden`, `jagdabgabe_laender`, `ktn_beispiel_inlaender`, `ktn_beispiel_drittstaat`, `ktn_mindestjagdwert`, `ooe_neubemessung_grenze`, `stmk_ertrag_verteilung`, `fischereiabgabe_laender`
+-- Modultabelle: Jagd- und Fischereiabgaben der Länder: Jagdkartenabgabe (Burgenland, Niederösterreich, Steiermark) und Fischerkartenabgabe (Burgenland, Steiermark, Niederösterreich) mit Grundbetrag des Gesetzes und geltendem Wert nach Verordnung oder Kundmachung getrennt (Burgenland 2026 und 2027, NÖ Verordnung LGBl. Nr. 62/2026, Steiermark erst ab Jagdjahr 2027; Beträge nur für belegte Zeiträume; steirische Gastkarten je Block zu 20 Stück, niederösterreichische Gastfischer abgabenfrei), Jagdabgabe in Prozent des Jagdwerts (Kärnten mit Mindestjagdwert, Oberösterreich mit Neubemessung, Steiermark mit Ertragsverteilung, Tirol, Vorarlberg), Fischereiabgabe als Prozent (Tirol, Salzburg); Salzburger Jagdabgabe und weitere Länder: nicht gefunden (nicht „gibt es nicht“); VfGH G36/11, G212/98 | `bgld_grund_und_geltend`, `bgld_2027_gast`, `noe_jagdkarte_2027`, `stmk_jagdkarte_erst_ab_2027`, `stmk_fischerkarte_erst_ab_2027`, `noe_fischerkarte_nicht_gelesen`, `sbg_jagd_nicht_gefunden`, `jagdabgabe_laender`, `ktn_beispiel_inlaender`, `ktn_beispiel_drittstaat`, `ktn_mindestjagdwert`, `ooe_neubemessung_grenze`, `stmk_ertrag_verteilung`, `fischereiabgabe_laender`
 
 namespace AustrianLawLean.LandesAbg.JagdFischerei
 
@@ -117,9 +140,13 @@ open Wohnsitzabgaben (Land Stufe)
 inductive Wert where
   /-- Der Betrag in Cent. -/
   | cent (n : Nat)
-  /-- Der geltende Wert steht nicht im gelesenen Landesrecht. -/
+  /-- Steirische Fischergastkarten: Abgabe in Cent für einen **Block zu 20 Stück** (§ 9 Abs 4 Stmk. FischG 2000), kein Betrag je Karte. -/
+  | blockabgabe (cent : Nat)
+  /-- Das Gesetz nimmt die Karte von der Abgabe aus (niederösterreichische Fischergastkarte, § 15 Abs 1 NÖ FischG 2001). -/
+  | abgabenfrei
+  /-- Für diese Stufe und dieses Jahr steht kein Betrag in den gelesenen Dokumenten. -/
   | geltenderWertNichtGelesen
-  /-- Der gelesene Wortlaut nennt diese Karte oder Art nicht. -/
+  /-- Das gelesene Gesetz kennt keine eigene Karte dieser Art. Das heißt nicht ‚abgabenfrei‘ und nicht, dass die Person nichts zahlt. -/
   | nichtGeregelt
   /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
   | nichtGefunden
@@ -128,7 +155,7 @@ inductive Wert where
 /-- Die Art der Jagdkarte (Annahme 3). -/
 inductive JagdKarte where
   | jahreskarte
-  /-- Steiermark bis zum Jagdjahr 2026/27: Jahreskarte für Angehörige von Staaten außerhalb von EU und EWR. -/
+  /-- Steiermark bis zum Jagdjahr 2026/27 (sonst keine eigene Karte): Jahreskarte für Angehörige von Staaten außerhalb von EU und EWR. -/
   | jahreskarteDrittstaat
   /-- Steiermark: ermäßigte Karte des beeideten Jagdschutzpersonals. -/
   | ermaessigt
@@ -147,73 +174,95 @@ inductive FischKarte where
   deriving DecidableEq, Repr
 
 /-- Die Jagdkartenabgabe in Cent. `jahr`: Burgenland und Niederösterreich das Kalenderjahr, Steiermark das Jagdjahr, das am 1. April
-des Jahres beginnt. `grundbetrag` ist der Wortlaut des Gesetzes für dieses Jahr, `geltend` der Wert nach Verordnung oder Kundmachung. -/
+des Jahres beginnt. `grundbetrag` ist der Wortlaut des Gesetzes für dieses Jahr, `geltend` der Wert nach Verordnung oder Kundmachung
+(Steiermark bis zum Jagdjahr 2026: das Gesetz selbst). Zeiträume: siehe Dateikopf. -/
 def jagdkartenabgabe (l : Land) (jahr : Nat) (s : Stufe) (k : JagdKarte) : Wert :=
   match l with
   | .burgenland =>
       match s, jahr, k with
-      | .grundbetrag, _, .jahreskarte => .cent 5740
-      | .grundbetrag, _, .gastKurz => .cent 1800
-      | .grundbetrag, _, .gastLang => .cent 3490
+      | .grundbetrag, _, k =>
+          if jahr < 2018 then .geltenderWertNichtGelesen
+          else match k with
+            | .jahreskarte => .cent 5740
+            | .gastKurz => .cent 1800
+            | .gastLang => .cent 3490
+            | _ => .nichtGeregelt
       | .geltend, 2026, .jahreskarte => .cent 7740
       | .geltend, 2026, .gastKurz => .cent 2430
       | .geltend, 2026, .gastLang => .cent 4690
+      | .geltend, 2026, _ => .nichtGeregelt
       | .geltend, 2027, .jahreskarte => .cent 7990
       | .geltend, 2027, .gastKurz => .cent 2510
       | .geltend, 2027, .gastLang => .cent 4840
+      | .geltend, 2027, _ => .nichtGeregelt
       | .geltend, _, _ => .geltenderWertNichtGelesen
-      | _, _, _ => .nichtGeregelt
   | .niederoesterreich =>
-      match s, k with
-      | .grundbetrag, .jahreskarte => .cent 1308
-      | .geltend, .jahreskarte =>
-          if jahr = 2027 then .cent 4040
-          else if 2024 ≤ jahr ∧ jahr ≤ 2026 then .cent 3790
-          else .geltenderWertNichtGelesen
-      | _, _ => .nichtGeregelt
+      if jahr < 2015 then .geltenderWertNichtGelesen
+      else match s, k with
+        | .grundbetrag, .jahreskarte => .cent 1308
+        | .geltend, .jahreskarte =>
+            if jahr = 2027 then .cent 4040
+            else if 2024 ≤ jahr ∧ jahr ≤ 2026 then .cent 3790
+            else if 2022 ≤ jahr ∧ jahr ≤ 2023 then .cent 3540
+            else .geltenderWertNichtGelesen
+        | _, _ => .nichtGeregelt
   | .steiermark =>
-      match s, jahr, k with
-      | _, 2026, .jahreskarte => .cent 2750
-      | _, 2026, .jahreskarteDrittstaat => .cent 20900
-      | _, 2026, .ermaessigt => .cent 1300
-      | _, 2026, .gastKurz => .cent 1650
-      | _, 2026, .gastLang => .cent 4100
-      | .grundbetrag, 2027, .jahreskarte => .cent 3840
-      | .grundbetrag, 2027, .ermaessigt => .cent 1820
-      | .grundbetrag, 2027, .gastKurz => .cent 2310
-      | .grundbetrag, 2027, .gastLang => .cent 5730
-      | .geltend, 2027, _ => .geltenderWertNichtGelesen
-      | _, 2027, _ => .nichtGeregelt
-      | _, _, _ => .geltenderWertNichtGelesen
+      if jahr < 2013 then .geltenderWertNichtGelesen
+      else if jahr ≤ 2026 then
+        match k with
+        | .jahreskarte => .cent 2750
+        | .jahreskarteDrittstaat => .cent 20900
+        | .ermaessigt => .cent 1300
+        | .gastKurz => .cent 1650
+        | .gastLang => .cent 4100
+      else
+        match s, k with
+        | _, .jahreskarteDrittstaat => .nichtGeregelt
+        | .geltend, _ => .geltenderWertNichtGelesen
+        | .grundbetrag, .jahreskarte => .cent 3840
+        | .grundbetrag, .ermaessigt => .cent 1820
+        | .grundbetrag, .gastKurz => .cent 2310
+        | .grundbetrag, .gastLang => .cent 5730
   | _ => .nichtGefunden
 
-/-- Die Fischerkartenabgabe in Cent. `jahr` ist das Kalenderjahr der Karte. -/
+/-- Die Fischerkartenabgabe in Cent. `jahr` ist das Kalenderjahr der Karte, bei steirischen Gastkartenblöcken das Jahr der Ausfolgung
+(Lesart). Zeiträume: siehe Dateikopf. -/
 def fischkartenabgabe (l : Land) (jahr : Nat) (s : Stufe) (k : FischKarte) : Wert :=
   match l with
   | .burgenland =>
-      match s, jahr, k with
-      | .grundbetrag, _, .jahreskarte => .cent 2500
-      | .grundbetrag, _, .dreijahreskarte => .cent 5000
-      | .grundbetrag, _, .gastkarte => .cent 1500
-      | .geltend, 2026, .jahreskarte => .cent 2530
-      | .geltend, 2026, .dreijahreskarte => .cent 5070
-      | .geltend, 2026, .gastkarte => .cent 1520
-      | .geltend, 2027, .jahreskarte => .cent 2610
-      | .geltend, 2027, .dreijahreskarte => .cent 5230
-      | .geltend, 2027, .gastkarte => .cent 1570
-      | .geltend, _, _ => .geltenderWertNichtGelesen
+      if jahr < 2025 then .geltenderWertNichtGelesen
+      else match s, jahr, k with
+        | .grundbetrag, _, .jahreskarte => .cent 2500
+        | .grundbetrag, _, .dreijahreskarte => .cent 5000
+        | .grundbetrag, _, .gastkarte => .cent 1500
+        | .geltend, 2026, .jahreskarte => .cent 2530
+        | .geltend, 2026, .dreijahreskarte => .cent 5070
+        | .geltend, 2026, .gastkarte => .cent 1520
+        | .geltend, 2027, .jahreskarte => .cent 2610
+        | .geltend, 2027, .dreijahreskarte => .cent 5230
+        | .geltend, 2027, .gastkarte => .cent 1570
+        | .geltend, _, _ => .geltenderWertNichtGelesen
   | .steiermark =>
-      match s, jahr, k with
-      | _, 2026, .jahreskarte => .cent 2900
-      | .grundbetrag, 2027, .jahreskarte => .cent 4050
-      | .geltend, 2027, .jahreskarte => .geltenderWertNichtGelesen
-      | _, _, .jahreskarte => .geltenderWertNichtGelesen
-      | _, _, _ => .nichtGeregelt
+      if jahr < 2013 then .geltenderWertNichtGelesen
+      else match s, k with
+        | _, .dreijahreskarte => .nichtGeregelt
+        | s, .jahreskarte =>
+            if jahr ≤ 2026 then .cent 2900
+            else match s with
+              | .grundbetrag => .cent 4050
+              | .geltend => .geltenderWertNichtGelesen
+        | s, .gastkarte =>
+            if jahr ≤ 2026 then .blockabgabe 2400
+            else match s with
+              | .grundbetrag => .blockabgabe 3360
+              | .geltend => .geltenderWertNichtGelesen
   | .niederoesterreich =>
-      match s, k with
-      | .grundbetrag, .jahreskarte => .cent 1500
-      | .geltend, .jahreskarte => .geltenderWertNichtGelesen
-      | _, _ => .nichtGeregelt
+      if jahr < 2015 then .geltenderWertNichtGelesen
+      else match s, k with
+        | .grundbetrag, .jahreskarte => .cent 1500
+        | .geltend, .jahreskarte => .geltenderWertNichtGelesen
+        | _, .gastkarte => .abgabenfrei
+        | _, .dreijahreskarte => .nichtGeregelt
   | _ => .nichtGefunden
 
 /-- Schuldnergruppe der Jagdabgabe (Annahme 4). -/

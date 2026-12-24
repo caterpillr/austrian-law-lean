@@ -1,4 +1,5 @@
 import AustrianLawLean.WEG.Frist
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.WEG.Beschluss
 
 /-!
@@ -92,13 +93,18 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   Parteiwille ist irrelevant.
 * **RS0121904** (ECLI:AT:OGH0002:2007:RS0121904, zu § 30): Besteht die Willensbildung in einem Willensakt des Mehrheitseigentümers und kommt es zu einer fristauslösenden Bekanntmachung, richtet sich die Bekämpfung »formell nach Beschlussrecht (und zunächst nicht nach § 30 Abs 2 WEG)«. Das Modell prüft
   deshalb die Frist von § 30 Abs 2 getrennt und nicht gegen die des § 24 Abs 6.
+* **1 Ob 55/13i** (11. April 2013, ECLI:AT:OGH0002:2013:0010OB00055.13I.0411.000, zur Verjährung nach § 1489 ABGB, **Anwendung** auf das WEG): Für alle
+  materiellrechtlichen Fristen des Privatrechts gelten § 903 Satz 3 ABGB und Art 5 EuFrÜb (`antragsfristEnde`).
+* **5 Ob 183/24h** (ECLI:AT:OGH0002:2024:0050OB00183.24H.1218.000, RS0135296): Die Frist des § 24 Abs 6 ist eine
+  materiell-rechtliche Ausschlussfrist; sie läuft ab dem tatsächlichen Anschlag, auch wenn der Anschlag einen falschen Tag nennt.
 
 ## Befunde
 
 * **Anfechtungsfristen (`monatsfrist_ab_anschlag`, `frist_verlaengert_sich`):** Die Frist des § 24 Abs 6
   (ein Monat) und die des § 29 (drei Monate, sechs bei unterbliebener Verständigung) laufen ab dem
   Anschlag des Beschlusses im Haus, nicht ab der Übersendung oder Kenntnis. Der Anschlag am 31. Jänner
-  gibt Zeit bis zum letzten Februartag.
+  gibt rechnerisch Zeit bis zum letzten Februartag; 2027 ist das ein Sonntag, die Frist endet am 1. März
+  (**Anwendung** von § 903 ABGB und Art 5 EuFrÜb, `antragsfristEnde`).
 * **Zwei Wege zum Gericht (`zwei_fristen_zwei_wege`):** Bei außerordentlicher Verwaltung kann auch noch
   nach Ablauf des einen Monats nach § 24 Abs 6 binnen drei Monaten nach § 29 angefochten werden, aber nur
   aus den Gründen des § 29 Abs 2.
@@ -135,7 +141,10 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
 * § 30 Abs 2 Satz 3: Der Stimmenmehrheit eines einzelnen Wohnungseigentümers ist es gleichzuhalten, wenn
   mehrere durch ein familiäres oder wirtschaftliches Naheverhältnis verbundene Personen zusammen über die
   Mehrheit verfügen. `hatMehrheitAllein` rechnet nur die Anteile eines einzelnen.
-* Fristende an Samstagen, Sonntagen und Feiertagen (siehe `Frist`).
+* Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetzgebung) und die Frage, ob ein Antrag bei einem unzuständigen Gericht
+  die Frist wahrt. Der Postlauf wahrt sie nicht: Der Antrag muss innerhalb der Frist bei Gericht einlangen (OGH 5 Ob 183/24h,
+  Rz 19); `antragInFrist` nimmt als `heute` diesen Tag.
+* Anschläge vor dem 1. Juli 2002 (§ 56 Abs 9: § 13b Abs 4 WEG 1975) und die verfrühte Antragstellung; beides ist `offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -145,52 +154,152 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.WEG.Minderheit
 
 open Frist
+open Grundlagen (Datum)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 
 /-! ## Fristen (§ 24 Abs 6, § 29 Abs 1, § 30 Abs 2) -/
 
+/-- Das Ende einer Antragsfrist von `n` Monaten ab dem Tag `start`: rechnerisch der entsprechende Tag (sonst der letzte
+    Tag des Monats, `Frist.Tag.fristende`); fällt er auf einen Samstag, Sonntag oder anerkannten Feiertag, rückt das Ende
+    auf den nächsten Werktag (`Regel.zivilrecht`, § 903 ABGB, Art 5 EuFrÜb). Das ist eine **Anwendung** auf die Fristen
+    des WEG: OGH 1 Ob 55/13i (zur Verjährung nach § 1489 ABGB) sagt es für alle materiellrechtlichen Fristen des
+    Privatrechts; die Frist des § 24 Abs 6 ist nach OGH 5 Ob 183/24h (18. Dezember 2024, Rz 19, mit RS0106946) eine
+    materiell-rechtliche Ausschlussfrist. Nach dem Ausschussbericht 1050 BlgNR 21. GP (gelesen nur in der Wiedergabe in
+    Rz 32 dieser Entscheidung) gilt das für die ein-, drei- oder sechsmonatige Anfechtungsfrist, also auch für § 29; für
+    § 30 Abs 2 ist es nicht belegt. Eine Entscheidung zum Fristende der §§ 24, 29, 30 WEG an einem freien Tag wurde nicht gefunden
+    (RIS-Rechtssätze zur Norm nach Überschriften gesichtet, 24. Dezember 2026). Am Karfreitag ist das Ende bei offener
+    Notifikation `offen`. Der Antragstag ist der Tag des Einlangens bei Gericht. -/
+def antragsfristEnde (k : Fristkalender) (start : Tag) (n : Nat) : Ende :=
+  monatsfristEnde k start n
+
+/-- Ist ein Antrag am Tag `heute` in der Frist von `n` Monaten ab `start`? Zwei Fälle bleiben `offen`:
+    * Das Ereignis liegt vor dem 1. Juli 2002: Das WEG 2002 galt noch nicht. Für § 24 Abs 6 gilt nach § 56 Abs 9 für früher
+      bekannt gemachte Beschlüsse § 13b Abs 4 WEG 1975 weiter (nicht modelliert); für die §§ 29 und 30 sagt § 56 nichts Eigenes.
+    * Der Antrag wird vor dem Ereignis eingebracht (vor dem Anschlag, vor der Erkennbarkeit): Ob er als verfrüht abgewiesen
+      wird oder wirkt, sagt das Gesetz nicht; eine Entscheidung dazu wurde nicht gefunden (RIS-Volltextsuche, 24. Dezember 2026).
+      5 Ob 18/07v betrifft einen anderen Antrag (auf Feststellung der Rechtswirksamkeit vor der Bekanntmachung). -/
+def antragInFrist (start heute : Tag) (n : Nat) (k : Fristkalender) : Wertung :=
+  if !Tag.hoechstens ⟨2002, 7, 1⟩ start then .offen
+  else if start.hoechstens heute then (antragsfristEnde k start n).rechtzeitig (Datum.toTag heute) else .offen
+
+/-- Grenze des Übergangsrechts: Anschlag am 30. Juni 2002 `offen`, am 1. Juli 2002 wird gerechnet (Ende 1. August). -/
+example : antragInFrist ⟨2002, 6, 30⟩ ⟨2002, 7, 15⟩ 1 argKalender = .offen ∧
+    antragInFrist ⟨2002, 7, 1⟩ ⟨2002, 8, 1⟩ 1 argKalender = .ja ∧
+    antragInFrist ⟨2002, 7, 1⟩ ⟨2002, 8, 2⟩ 1 argKalender = .nein := by decide +kernel
+
 /-- § 24 Abs 6: Ein Monat ab dem Anschlag des Beschlusses im Haus. `heute` ist der Tag des Antrags. -/
-def anfechtungInFrist (anschlag heute : Tag) : Bool := innerhalb anschlag heute 1
+def anfechtungInFrist (anschlag heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
+  antragInFrist anschlag heute 1 k
 
 /-- § 29 Abs 1 Satz 2: Die Frist für den Antrag gegen einen Beschluss der außerordentlichen Verwaltung
     beträgt drei Monate, bei unterbliebener Verständigung von der beabsichtigten Beschlussfassung und
     ihrem Gegenstand (§ 25 Abs 2) sechs Monate. -/
 def fristMonateP29 (verstaendigt : Bool) : Nat := if verstaendigt then 3 else 6
 
-/-- § 29 Abs 1: Der Antrag auf Aufhebung des Mehrheitsbeschlusses liegt in der Frist. -/
-def aufhebungsantragInFrist (verstaendigt : Bool) (anschlag heute : Tag) : Bool :=
-  innerhalb anschlag heute (fristMonateP29 verstaendigt)
+/-- § 29 Abs 1: Ist der Antrag auf Aufhebung des Mehrheitsbeschlusses in der Frist (drei oder sechs Monate, mit
+    Verschiebung über freie Tage)? -/
+def aufhebungsantragRechtzeitig (verstaendigt : Bool) (anschlag heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
+  antragInFrist anschlag heute (fristMonateP29 verstaendigt) k
 
 /-- § 30 Abs 2 Satz 1: Drei Monate ab Erkennbarkeit der getroffenen oder aufgetragenen Maßnahme. -/
-def antragGegenMehrheitseigentuemerInFrist (erkennbar heute : Tag) : Bool := innerhalb erkennbar heute 3
+def antragGegenMehrheitseigentuemerInFrist (erkennbar heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
+  antragInFrist erkennbar heute 3 k
 
-/-- Anschlag am 31. Jänner 2027: Ein Antrag am 28. Februar ist rechtzeitig, am 1. März zu spät.
-    Anschlag am 15. März: 15. April ist noch rechtzeitig, 16. April nicht. -/
+/-- Wer spätestens am rechnerischen Tag beantragt, ist in jedem Kalender in der Frist (Ereignis ab dem 1. Juli 2002, Antrag nicht
+    davor): Die Verschiebung über freie Tage verlängert sie nur. -/
+theorem antrag_bis_rechnerisch_rechtzeitig (start heute : Tag) (n : Nat) (k : Fristkalender)
+    (h2002 : Tag.hoechstens ⟨2002, 7, 1⟩ start = true) (hv : start.hoechstens heute = true) (h : Datum.toTag heute ≤ Datum.toTag (start.fristende n)) :
+    antragInFrist start heute n k = .ja := by
+  simp only [antragInFrist, h2002, hv, Bool.not_true, Bool.false_eq_true, ite_true, ite_false, antragsfristEnde,
+    monatsfristEnde]
+  exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
+
+/-- Anwendung: Anschlag am 15. März 2027, Antrag am 9. April. -/
+example : anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 9⟩ = .ja :=
+  antrag_bis_rechnerisch_rechtzeitig _ _ _ _ (by decide) (by decide) (by decide +kernel)
+
+/-- Anschlag am 31. Jänner 2027: Das rechnerische Ende 28. Februar ist ein Sonntag, ein Antrag am Montag, 1. März ist
+    noch in der Frist, am 2. März nicht mehr. Anschlag am 15. März: 15. April (Donnerstag) ist noch in der Frist,
+    16. April nicht. -/
 theorem monatsfrist_ab_anschlag :
-    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = true ∧
-    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = false ∧
-    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 15⟩ = true ∧
-    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 16⟩ = false := by decide
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 15⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 16⟩ = .nein ∧
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen := by decide +kernel
+
+/-- **Karfreitag:** Anschlag am 26. Februar 2027, rechnerisches Ende Karfreitag, 26. März. Bis dahin ist der Antrag in der
+    Frist; am Dienstag nach Ostern, 30. März, ist es `offen`, solange die Notifikation des Karfreitags nicht geklärt ist; am
+    31. März ist er zu spät. -/
+theorem monatsfrist_karfreitag :
+    anfechtungInFrist ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    anfechtungInFrist ⟨2027, 2, 26⟩ ⟨2027, 3, 31⟩ = .nein := by decide +kernel
 
 /-- Der Anschlag am 15. März 2027: Am 20. April ist die Monatsfrist des § 24 Abs 6 abgelaufen, die
     Dreimonatsfrist des § 29 Abs 1 läuft noch. -/
 theorem zwei_fristen_zwei_wege :
-    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 20⟩ = false ∧
-    aufhebungsantragInFrist true ⟨2027, 3, 15⟩ ⟨2027, 4, 20⟩ = true := by decide
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 20⟩ = .nein ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 3, 15⟩ ⟨2027, 4, 20⟩ = .ja := by decide +kernel
 
 /-- Wer von der Beschlussfassung nicht verständigt wurde, hat doppelt so lang: Anschlag am 1. März 2027,
-    Antrag am 1. August 2027 nur mit unterbliebener Verständigung rechtzeitig. -/
+    Antrag am 2. August 2027 nur mit unterbliebener Verständigung in der Frist. Die sechs Monate enden am
+    Mittwoch, 1. September; am 2. September ist der Antrag zu spät. -/
 theorem frist_verlaengert_sich :
-    aufhebungsantragInFrist true ⟨2027, 3, 1⟩ ⟨2027, 8, 1⟩ = false ∧
-    aufhebungsantragInFrist false ⟨2027, 3, 1⟩ ⟨2027, 8, 1⟩ = true ∧
-    aufhebungsantragInFrist true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = true := by decide
+    aufhebungsantragRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 8, 2⟩ = .nein ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 8, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja := by decide +kernel
 
-/-- Eine Frist für Verständigte ist nie länger als für Nichtverständigte: Wer verständigt war und in der
-    Frist ist, wäre es auch unverständigt. -/
-theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (v : aufhebungsantragInFrist true a h = true) :
-    aufhebungsantragInFrist false a h = true := by
-  simp only [aufhebungsantragInFrist, fristMonateP29] at v ⊢
-  have := laengere_frist_umfasst a h 3 3 v
-  simpa using this
+/-- **Drei und sechs Monate, Ende an freien Tagen:** Ereignis am 31. Juli 2027; das rechnerische Ende 31. Oktober ist ein
+    Sonntag, der 1. November Allerheiligen, die Frist läuft bis Dienstag, 2. November (§§ 29 Abs 1 und 30 Abs 2). Sechs Monate ab
+    31. Jänner 2027 enden am Samstag, 31. Juli, also am Montag, 2. August. -/
+theorem lange_fristen_ueber_freie_tage :
+    aufhebungsantragRechtzeitig true ⟨2027, 7, 31⟩ ⟨2027, 11, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 7, 31⟩ ⟨2027, 11, 3⟩ = .nein ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 7, 31⟩ ⟨2027, 11, 2⟩ = .ja ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 7, 31⟩ ⟨2027, 11, 3⟩ = .nein ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 7, 31⟩ ⟨2027, 7, 30⟩ = .offen ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 1, 31⟩ ⟨2027, 8, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 1, 31⟩ ⟨2027, 8, 3⟩ = .nein := by decide +kernel
+
+/-- Die Frist für Verständigte endet nie später als die für Nichtverständigte: Wer verständigt in der Frist ist, wäre es
+    auch unverständigt (für gültige Tage ab 2000, in jedem Kalender). -/
+theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.gueltig = true) (h2000 : 2000 ≤ a.jahr)
+    (hja : aufhebungsantragRechtzeitig true a h k = .ja) : aufhebungsantragRechtzeitig false a h k = .ja := by
+  unfold aufhebungsantragRechtzeitig antragInFrist at hja ⊢
+  cases h02 : Tag.hoechstens ⟨2002, 7, 1⟩ a with
+  | false => simp [h02] at hja
+  | true =>
+  simp only [h02, Bool.not_true, Bool.false_eq_true, ite_false] at hja ⊢
+  cases hv : a.hoechstens h with
+  | false => simp [hv] at hja
+  | true =>
+    simp only [hv, ite_true] at hja ⊢
+    have hle : Datum.toTag h ≤ (antragsfristEnde k a (fristMonateP29 true)).frueh := by
+      revert hja
+      cases antragsfristEnde k a (fristMonateP29 true) with
+      | am t =>
+        simp only [Ende.rechtzeitig, Ende.frueh]
+        by_cases ht : Datum.toTag h ≤ t
+        · intro _; exact ht
+        · simp [Wertung.ofBool, ht]
+      | offen f s =>
+        simp only [Ende.rechtzeitig, Ende.frueh]
+        split
+        · intro _; assumption
+        · split <;> simp
+    have hm := (Grundlagen.Fristende.ende_mono Regel.zivilrecht k _ _
+      (Grundlagen.Datum.plusMonate_mono_monate a 3 6 hg h2000 (by omega))).1
+    exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle hm)
+
+/-- Anwendung: Anschlag am 15. März 2027, Antrag am 14. Juni. -/
+example : aufhebungsantragRechtzeitig false ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ = .ja :=
+  verstaendigt_hat_nie_mehr_zeit _ _ _ (by decide) (by decide) (by decide +kernel)
 
 /-! ## Aufhebung eines Beschlusses der außerordentlichen Verwaltung (§ 29 Abs 2 bis 4) -/
 
@@ -376,8 +485,8 @@ def hatMehrheitAllein (gesamt anteile : Nat) : Bool :=
 theorem mehrheitseigentuemer_beispiele :
     hatMehrheitAllein 100 51 = true ∧ hatMehrheitAllein 100 50 = false ∧
     hatMehrheitAllein 100 34 = false ∧
-    antragGegenMehrheitseigentuemerInFrist ⟨2027, 4, 5⟩ ⟨2027, 7, 5⟩ = true ∧
-    antragGegenMehrheitseigentuemerInFrist ⟨2027, 4, 5⟩ ⟨2027, 7, 6⟩ = false := by decide
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 4, 5⟩ ⟨2027, 7, 5⟩ = .ja ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 4, 5⟩ ⟨2027, 7, 6⟩ = .nein := by decide +kernel
 
 /-- Ein Wohnungseigentümer mit höchstens der Hälfte der Anteile ist nie Mehrheitseigentümer (wenn es
     überhaupt Anteile gibt). -/

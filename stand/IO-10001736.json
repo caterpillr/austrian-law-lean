@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     },
@@ -43,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     },
@@ -218,8 +220,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
         "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
       ],
       "notiz": "nur Abs 9 zitiert (Tilgungsplan für Verbraucher)"
     },
@@ -248,6 +251,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Insolvenzgruende.lean"
       ]
     },
@@ -262,6 +266,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Insolvenzgruende.lean"
       ]
     },
@@ -1108,7 +1113,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/AnfechtungKrise.lean"
+        "AustrianLawLean/IO/AnfechtungKrise.lean",
+        "AustrianLawLean/IO/AufhebungWirkungen.lean",
+        "AustrianLawLean/IO/AussonderungSondermasse.lean",
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean",
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/Masseforderungen.lean"
       ]
     },
     {
@@ -1121,7 +1131,511 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean",
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean",
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40236916",
+      "hash": "sha256:87d86a7d2f34af4a3f405355d81c9a5f5935e5eaf289e26d9f5d1efd23e14980",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40236917",
+      "hash": "sha256:df30641304e6755386b256d81fcefed63e8425914423f2da96504f4f48c4fd60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40236919",
+      "hash": "sha256:252885f78c8c75eb2fa291c3a8b4f4d1ccd5ae219b5d9accec1a0640345ebe8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ],
+      "historisch": [
+        "NOR12023289"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40236920",
+      "hash": "sha256:75a66f4d92d49e2372e22b96c03e25a720384a176a97962be02421965e75d65a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40117921",
+      "hash": "sha256:dab275fd2264f9641aeb1937a01355d1904bd458e7015f746759d0ed206bc032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40236918",
+      "hash": "sha256:3bb0509bfabe3d1038eaa182d17f97191f170e11899086a823a8ce4ff62f1c04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40118438",
+      "hash": "sha256:64ad9503fd2c458d4d182f480957a80f3e99e92cee89e23456e7565551e194db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40117924",
+      "hash": "sha256:92a3122fcbd56fb326dcf20cf7fb11e02de864831781918ac3caee7b6c9195cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean",
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40236921",
+      "hash": "sha256:e2d5a4ec2e88660cda971316c2623cf0b35a104d63d433baca6eaabafb7bd641",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40118440",
+      "hash": "sha256:12e86b9791e1e7aa5eced3626ac81475fff988d7e4addbddc6949442f4fbe3af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40117925",
+      "hash": "sha256:d178f649f6f3c20ae3a7a5bd31a4d2642ea12ffa6e10accdc86c67a8eafa2c64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40236922",
+      "hash": "sha256:8cad45ca0a43a91b83a32c5159604c8841703d5090ebbcc492d7850a0c44d9c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ],
+      "historisch": [
+        "NOR40118441"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40236923",
+      "hash": "sha256:a34c542130188d68cc63ec6084560a224e623ff39aa94c41ba0696298fd7cfc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40236924",
+      "hash": "sha256:45f0f3cec431b0a147dca9bcb473ed9cadfb9808fc998362068a9b204c573ac3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ],
+      "historisch": [
+        "NOR12023300"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40236925",
+      "hash": "sha256:f86438ae4205f0739ef2acc0534fb2bdb36e5a0cd23e503737eb745e0cbb7445",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ],
+      "historisch": [
+        "NOR40073771"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40118444",
+      "hash": "sha256:93637bde011e7feda8c1c90426d12a1c9d073b4f1324e421eb05f131c54c087e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40236926",
+      "hash": "sha256:5819e8ec514fe5e52405b5bda9bb76c5e0734d996280e758de9c98cad681ef85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40236927",
+      "hash": "sha256:cfc67813fbdbed21edf6f3c3cc4fb37c2f2e4e50ba979e41d980cb6c1c93371d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ],
+      "historisch": [
+        "NOR40117927"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "NOR40193980",
+      "hash": "sha256:f1758b76600b5c7c4f0f88c5b4bd5ae2c14c3f50bca4640cc9f6329a048f36d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40118446",
+      "hash": "sha256:ade335345a9702583959374f5feb5bb01bc0b687aa1aa6c94d32ae52dcbf8a26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40236928",
+      "hash": "sha256:c1864843deb353aa7a0ef0db913ff8219ff8866eedb9e095ab0c119febe4a598",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40193973",
+      "hash": "sha256:48ad09fbc7aea9505bf6a92de68992a630017dcf6defe51458f7e2e122db8f1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ],
+      "historisch": [
+        "NOR40118449"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40236932",
+      "hash": "sha256:5c3fe2c372512a343dd904dbc29bd8c34aead99b11c11f27152ea56a8d7ab423",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "276",
+      "dokumentnummer": "NOR40152097",
+      "hash": "sha256:a33b0265c4f177165b6065fb7276e7efae23b1714e3434a1c526f9a4a07bc3eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40117931",
+      "hash": "sha256:bbadb96f6802d12b81a662d6afd9b6d5a5d567a2e93a64200ec3bffe45abaa5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12039485"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "71a",
+      "dokumentnummer": "NOR40118450",
+      "hash": "sha256:10a44889c7fffb706724a101808d509831eebb33c6013bb5f07ab60a929d14e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12160331"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "71b",
+      "dokumentnummer": "NOR40117932",
+      "hash": "sha256:5b29a55ec81b22a53af89dd53943d280a19ecbae19a165c8fcc552d2e9f44d5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12160332"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "71c",
+      "dokumentnummer": "NOR40118451",
+      "hash": "sha256:0fbc199a86c551d7290ac2643d1143cb5aefb81a44292f6db11b71df41357aa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12039486"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "71d",
+      "dokumentnummer": "NOR40117933",
+      "hash": "sha256:1b526f586bb151c93581ba8c07de026dfbce6e48dedd60580e96375ba31d0fd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12039487"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40118452",
+      "hash": "sha256:8d66f67a4585342556f816e41d86ab0610e0ac033d22b81243e564916714be4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "NOR40118453",
+      "hash": "sha256:bc81f993872273ef6640cf7f1c0233cd033824e856b248a2a684df9a8540e2e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72d",
+      "dokumentnummer": "NOR40118027",
+      "hash": "sha256:456102e513a43e41a38b095f3ebae9eb995faa2038498728919e7bd7829b968f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40194007",
+      "hash": "sha256:6e6099bd1219b6145615170532eddbda411627622a8285c04f8b42ea7e85b728",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "183a",
+      "dokumentnummer": "NOR40233192",
+      "hash": "sha256:e17b4334042fbfd9f112dca6e741c92ba8f3ee10541dea217a8dddb8c75ac1b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "206",
+      "dokumentnummer": "NOR40236989",
+      "hash": "sha256:1ea62f2241818f34d0ce6dcddc958a7c34a28ef5b9756bb903d08aa9ef21a39c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40233199",
+      "hash": "sha256:79569a9c3438b690848e887b1c172d1abe37242ea6d5bde7d82fd1fcdcd9c382",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
       ]
     }
   ],
@@ -1164,6 +1678,7 @@
       "norm": "IO §69",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Insolvenzgruende.lean"
       ]
     },
@@ -1877,6 +2392,449 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §45",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean",
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §54",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §56",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §57",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §57a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §58",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §59",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §60",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §63",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §63a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §64",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §65",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §67",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §68",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §70",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean",
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §57a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §58",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §60",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §61",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §63",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §67",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §70",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §47",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §48",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AussonderungSondermasse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §51",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Masseforderungen.lean",
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §57a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §58",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §60",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §61",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §63",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §67",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §69",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §70",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Eroeffnungsantrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §71",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
       ]
     }
   ]

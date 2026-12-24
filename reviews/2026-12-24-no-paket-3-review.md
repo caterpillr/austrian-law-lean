@@ -229,3 +229,7 @@ BGBl I 62/2026, Art. 20: Die NO-Änderungen stimmen mit dem gerechneten Stichtag
 * Verstoß gegen § 68 Abs 2 in `urkundenkraftAkt66`: 3; er nimmt die Kraft in keinem Fall.
 
 Nicht gelaufen: Gate und Vollbau.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `727dcf5d0`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
