@@ -147,7 +147,7 @@ def antragsfristGewahrt (art : Aufloesung) (antrag ablauf : Datum) : Wertung :=
 set_option maxRecDepth 20000 in
 /-- **Beispiele (Antragsfrist):** Ablauf Sonntag, 14. Juni 2026: der 14. Tag davor ist Sonntag, 31. Mai; Antrag an diesem Tag
     rechtzeitig, am Montag, 1. Juni, offen, am 2. Juni verspätet. -/
-theorem antragsfrist_beispiele :
+theorem raeumung_antragsfrist_beispiele :
     antragsfristGewahrt .kuendigung ⟨2026, 5, 31⟩ ⟨2026, 6, 14⟩ = .ja ∧
     antragsfristGewahrt .kuendigung ⟨2026, 6, 1⟩ ⟨2026, 6, 14⟩ = .offen ∧
     antragsfristGewahrt .kuendigung ⟨2026, 6, 2⟩ ⟨2026, 6, 14⟩ = .nein ∧
