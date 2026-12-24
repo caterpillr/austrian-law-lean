@@ -26,14 +26,14 @@ theorem frage_ktn_zehn_tage_nein :
       = some (.am (⟨2026, 3, 12⟩ : Datum).toTag) := by
   decide +kernel
 
-/-- **Frage:** In Salzburg langt am 2. März 2026 ein Antrag auf Nichtigerklärung ein. Entscheidet das Landesverwaltungsgericht am
+/-- **Frage:** In Salzburg langt in einem 2026 eingeleiteten Vergabeverfahren am 2. März 2026 ein Antrag auf Nichtigerklärung ein. Entscheidet das Landesverwaltungsgericht am
 20. April 2026 innerhalb der Frist?
 **Antwort:** Nein. Sechs Wochen (§ 18) enden am 13. April 2026. Die Bestimmung nennt keine Folge für eine spätere Entscheidung. -/
 theorem frage_sbg_sechs_wochen_nein :
     AustrianLawLean.SbgVergKG.Nachpruefung.entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 20⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** In Vorarlberg wird eine Entscheidung am Montag, 2. März 2026, veröffentlicht. Kann der Antrag am Donnerstag,
+/-- **Frage:** In Vorarlberg wird in einem 2026 eingeleiteten Vergabeverfahren eine Entscheidung am Montag, 2. März 2026, veröffentlicht. Kann der Antrag am Donnerstag,
 12. März 2026, noch gestellt werden?
 **Antwort:** Offen. Zählt der Tag der Veröffentlichung mit, endet die Frist am Mittwoch, 11. März 2026, sonst am Donnerstag,
 12. März 2026 (§ 7 Abs 1 lit b). -/
@@ -42,7 +42,7 @@ theorem frage_vbg_veroeffentlichung_offen :
       = some (.offen (⟨2026, 3, 11⟩ : Datum).toTag (⟨2026, 3, 12⟩ : Datum).toTag) := by
   decide +kernel
 
-/-- **Frage:** Eine Ausschreibung in Vorarlberg hat eine Angebotsfrist von zehn Tagen. Kann der Antrag gegen die Ausschreibung am
+/-- **Frage:** Eine Ausschreibung in Vorarlberg aus dem Jahr 2026 hat eine Angebotsfrist von zehn Tagen. Kann der Antrag gegen die Ausschreibung am
 fünften Tag noch gestellt werden?
 **Antwort:** Offen. Nach Lesart A (§ 7 Abs 2 allein) endet die Frist am dritten Tag, nach Lesart B (mindestens zehn Tage) am zehnten. -/
 theorem frage_vbg_ausschreibung_offen :
@@ -57,7 +57,7 @@ theorem frage_bgld_altes_verfahren_offen :
     AustrianLawLean.BgldVergRSG.Nachpruefung.frist ⟨2018, 6, 1⟩ .elektronischOderBekanntmachung = none := by
   decide +kernel
 
-/-- **Frage:** In der Steiermark wird im Verhandlungsverfahren ohne Bekanntmachung aus dringlichen Gründen im Nachprüfungsverfahren
+/-- **Frage:** In der Steiermark wird bei einem 2026 eingeleiteten Verhandlungsverfahren ohne vorherige Bekanntmachung aus dringlichen, zwingenden Gründen im Nachprüfungsverfahren
 eine einstweilige Verfügung erlassen. Ist am 14. April 2026 noch rechtzeitig entschieden, wenn der Antrag am 2. März 2026 eingelangt ist?
 **Antwort:** Nein. Hier gilt die Frist von sechs Wochen (§ 11 Abs 2); sie endet am 13. April 2026. -/
 theorem frage_stmk_dringlich_nein :

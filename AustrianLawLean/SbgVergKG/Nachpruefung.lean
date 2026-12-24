@@ -36,8 +36,8 @@ der Einleitung des Vergabeverfahrens galt (§ 30 Abs 2). Für ein früher eingel
 
 Abgefragt am 23. Dezember 2026 (VwGH, Normtreffer „LVergKG Slbg 2018 §13“, zwei Rechtssätze):
 * VwGH Ro 2021/04/0035, 28. März 2023, ECLI:AT:VWGH:2023:RO2021040035.J06: Bei einem Verhandlungsverfahren mit vorheriger
-  Bekanntmachung ist es zulässig, die Ausschreibungsunterlagen anzufechten »die verlängerte Frist des § 13 Abs. 3 Slbg LVergKG 2018«
-  heranzuziehen. Das bestätigt die Verlängerung nach Abs 3 in einem Verfahrensfall.
+  Bekanntmachung ist es zulässig, für die Anfechtung der Ausschreibungsunterlagen »die verlängerte Frist des § 13 Abs. 3 Slbg LVergKG 2018
+  heranzuziehen«. Das bestätigt die Verlängerung nach Abs 3 in einem Verfahrensfall.
 * ECLI:AT:VWGH:2023:RO2021040035.J04: Für die Anfechtung von Ausschreibungsunterlagen sollte in der Regel ein längerer Zeitraum
   eingeräumt werden, weil Rechtswidrigkeiten erst bei der Angebotserstellung hervorkommen. Das ist eine Begründung, keine Frist; das Modell
   übernimmt sie nicht als Regel.
@@ -52,7 +52,7 @@ Für § 18 (sechs Wochen) gab es im Treffer keine Entscheidung. Die Lvwg-Treffer
 * § 12 Abs 2 (gemeinsame Anfechtung des Ausscheidens mit der Zuschlagsentscheidung).
 
 * Antragsvoraussetzungen (§ 12 Abs 1: Interesse und Schaden) und der Inhalt des Antrags (§ 14); das Fristmodell setzt sie voraus.
-* § 12 Abs 2 (Ausscheiden und Zuschlag zusammen), § 13 Abs 3 (Verlängerung der Ausschreibung) nur insoweit, wie es das gemeinsame
+* § 13 Abs 3 (Verlängerung der Ausschreibung) nur insoweit, wie es das gemeinsame
   Modell `ausschreibungsFristTage` abbildet (die Schwelle 17 Tage bzw. 22 Tage stimmt mit § 13 Abs 3 überein).
 * Die Senate (§ 3), der Einzelrichter (§ 4), die Verfahrenshilfe (§ 9) und die Gebühren (§§ 10, 11).
 * Das Feststellungsverfahren (§§ 23 ff) und die Fristen dafür.

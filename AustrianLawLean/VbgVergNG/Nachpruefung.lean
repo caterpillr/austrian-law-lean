@@ -141,8 +141,8 @@ example : ende ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .persoenlich =
     some (.offen (⟨2026, 3, 16⟩ : Datum).toTag (⟨2026, 3, 17⟩ : Datum).toTag) := by
   decide +kernel
 
-/-- § 21 Abs 2: Einlangen am 2. März 2026. Der Monat endet am Donnerstag, 2. April; am 3. April (Karfreitag) ist offen, ob das Ende
-rückt; die zwei Monate enden am Samstag, 2. Mai. -/
+/-- § 21 Abs 2: Einlangen am 2. März 2026. Der Monat endet am Donnerstag, 2. April, einem Werktag; am 3. April ist die Frist vorbei.
+Die zwei Monate enden rechnerisch am Samstag, 2. Mai; ob sie bis Montag, 4. Mai, reichen, ist offen. -/
 example : entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ true = some .ja ∧
     entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ true = some .nein ∧
     entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ false = some .ja ∧

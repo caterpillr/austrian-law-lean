@@ -93,3 +93,14 @@ ohne Angabe, bei einer nicht offenkundig unzuständigen Stelle ist rechtzeitig. 
 | Ausschreibungsregel ohne Deklaration je Land | Behoben: `ausschreibungsTage` in Kärnten, Salzburg, Burgenland und der Steiermark, mit Übergang. |
 | Zweite Prüfung der Sätze: Sätze, die nur eine Definition entfalten; fehlende Beispiele | Behoben: `stmk_sechs_wochen_nur_dringlich` und `ausschreibung_ohne_schwelle` neu formuliert, Beispiele an den Grenzen ergänzt, Modellgrenzen aus den Befunden genommen. |
 | Prüfblatt | Berichtigt. |
+
+## Nachprüfung der Korrekturen
+
+Die Korrekturen wurden danach noch einmal gegen Gesetzestext und Rechtsprechung gelesen (KI-Agent). Gefunden und behoben:
+
+| Befund | Erledigung |
+|---|---|
+| **Klasse 1**, `KtnVergRSG.Nachpruefung.fristEnde`: Der Rest nach dem Vorverfahren wurde immer bis zum verschobenen Fristende gezählt. Zustellung 5. März 2026, Vorverfahren 9. bis 23. März: Ergebnis 31. März als feststehend, obwohl von zehn Tagen drei verbraucht sind (30. März). VwGH Ra 2023/04/0014 (L01) spricht für das rechnerische Ende, das LVwG Kärnten entscheidet nur den Antrag am verschobenen letzten Tag. | Beide Rechnungen, Spanne bei Abweichung (`rest_freier_tag_offen`); als Lesart im Kopf. |
+| **Klasse 1**, dieselbe Funktion: Ein Antrag bei der Ombudsstelle vor dem Fristbeginn verkürzte die Frist. | Kein Ergebnis (`none`), mit Beispiel. |
+| Klasse 2, Beispiel in `VbgVergNG` zu § 21 Abs 2: Der Kommentar nannte den 3. April offen, der Satz sagt `nein`. | Kommentar berichtigt: Der Monat endet am 2. April, einem Werktag. |
+| Klasse 3: Fragen ohne Angabe, dass das Verfahren 2026 eingeleitet wurde; Modultabelle Kärnten ohne § 15 Abs 3. | Ergänzt. |

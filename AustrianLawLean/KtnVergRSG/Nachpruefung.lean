@@ -34,11 +34,17 @@ Für ein vor dem 18. Dezember 2018 eingeleitetes Vergabeverfahren gibt das Model
 * **Hemmung (§ 15 Abs 4) als Fortlaufshemmung:** Die Frist ruht, und der Rest läuft nach dem Ende des Vorverfahrens weiter
   (VwGH Ra 2023/04/0014, ECLI:AT:VWGH:2025:RA2023040014.L01). Das Vorverfahren beginnt mit dem Einlangen bei der Ombudsstelle und
   endet mit der Übermittlung der Empfehlung, spätestens mit Ablauf der zwei Wochen (§ 4 Abs 2; L05). Der Rest sind die Tage der Frist
-  ab dem Einlangenstag (der nicht zählt, § 15 Abs 4 Satz 2) bis zum nach § 33 Abs 2 AVG verschobenen Fristende; er läuft ab dem Tag
-  nach dem Ende weiter. So auch das LVwG Kärnten (KLVwG-S1-962/14/2022, ECLI:AT:LVWGKA:2022:KLVwG.S1.962.14.2022): Antrag am
-  letzten Tag, ein Tag Rest (`hemmung_lvwg`). Eine Hemmung setzt voraus, dass der Antrag bei der Ombudsstelle zulässig ist (§ 3
+  ab dem Einlangenstag (der nicht zählt, § 15 Abs 4 Satz 2); er läuft ab dem Tag nach dem Ende weiter.
+* **Rest, wenn die Frist ohne Vorverfahren an einem freien Tag geendet hätte:** Ob der Rest bis zum rechnerischen oder bis zum nach
+  § 33 Abs 2 AVG verschobenen Fristende zählt, sagt der Wortlaut nicht. Für das rechnerische Ende spricht, dass nach dem VwGH »der noch
+  nicht abgelaufene Teil der Frist« weiterläuft (ECLI:AT:VWGH:2025:RA2023040014.L01). Das LVwG Kärnten (KLVwG-S1-962/14/2022,
+  ECLI:AT:LVWGKA:2022:KLVwG.S1.962.14.2022) nimmt bei einem Antrag am verschobenen letzten Tag einen Tag Rest an (`hemmung_lvwg`); über
+  einen früheren Antrag sagt es nichts. Das Modell rechnet beides, mindestens aber einen Tag Rest, und gibt eine Spanne, wenn die
+  Ergebnisse auseinandergehen (`rest_freier_tag_offen`).
+* **Grenzen der Rechnung mit Vorverfahren:** Eine Hemmung setzt voraus, dass der Antrag bei der Ombudsstelle zulässig ist (§ 3
   Abs 6 und 7: Eingabe `vorverfahrenZulaessig`) und binnen der Frist einlangt. Für ein Ende mehr als 14 Tage nach dem Einlangen
-  gibt es kein Ergebnis: Ob die zwei Wochen verlängert werden, wenn sie an einem freien Tag enden, ist nicht modelliert.
+  gibt es kein Ergebnis: Ob die zwei Wochen verlängert werden, wenn sie an einem freien Tag enden, ist nicht modelliert. Ebenso keines
+  für einen Antrag bei der Ombudsstelle vor dem Fristbeginn.
   Die Hemmung gilt nur für die vorwärts laufenden Fristen der Abs 1 und 2; bei dem rückwärts bestimmten Tag des Abs 3 verneint sie
   das LVwG Kärnten (dieselbe Entscheidung), und das Modell rechnet dort keine.
 * **Entscheidungsfrist (§ 20) als Ordnungsfrist:** Das Gesetz knüpft an die Überschreitung keine Rechtsfolge. Das Modell
@@ -46,7 +52,7 @@ Für ein vor dem 18. Dezember 2018 eingeleitetes Vergabeverfahren gibt das Model
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (VwGH, Normtreffer „LVergRG Krnt 2018 §15“, dazu die Rechtssätze L01 bis L06):
+Abgefragt am 23. und 24. Dezember 2026 (VwGH und Lvwg, Normtreffer ‚LVergRG Krnt 2018 §15‘; VwGH: Rechtssätze L01, L03 bis L06):
 * VwGH Ra 2023/04/0014, 26. November 2025, ECLI:AT:VWGH:2025:RA2023040014.L01: »der noch nicht abgelaufene Teil der Frist läuft bei
   Wegfall des Hemmungsgrundes weiter« (Fortlaufshemmung).
 * ECLI:AT:VWGH:2025:RA2023040014.L03: Die Frist für den Antrag bei der Ombudsstelle richtet sich nach § 15 (dieselbe Frist, ob Vorverfahren
@@ -76,7 +82,7 @@ Zu § 20 gab es unter den abgefragten Treffern keine Entscheidung.
 * Die Übergangsbestimmung (§ 33 Abs 2 und 3): Verfahren nach dem K-VergRG 2014 laufen nach dem alten Recht weiter.
 -/
 
--- Modultabelle: § 15 Abs 1, 2 und 4, § 20 K-VergRG 2018: Nachprüfungsfristen, Hemmung im Vorverfahren, Entscheidungsfrist | `hemmung_lvwg`
+-- Modultabelle: § 15 Abs 1 bis 4, § 20 K-VergRG 2018: Nachprüfungsfristen, Ausschreibung, Hemmung im Vorverfahren, Entscheidungsfrist | `hemmung_lvwg`, `rest_freier_tag_offen`
 
 namespace AustrianLawLean.KtnVergRSG.Nachpruefung
 
@@ -93,8 +99,10 @@ def frist (eingeleitet : Datum) (direktvergabe : Bool) (w : Zustellweg) : Option
 
 /-- § 15 Abs 1, 2 und 4 K-VergRG 2018: das Fristende. `beginn` ist die Übermittlung, Bereitstellung oder Bekanntmachung, bei der
 Direktvergabe die Kenntnis. Mit einem zulässigen eigenen Vorverfahren (`vorverfahren` = Tag des Einlangens bei der Ombudsstelle und Tag
-des Endes, Übermittlung der Empfehlung oder Ablauf der zwei Wochen) läuft der Rest der Frist ab dem Tag nach dem Ende weiter. Kein
-Ergebnis (`none`) für ein Ende vor dem Einlangen oder mehr als 14 Tage danach, wenn das Fristende ohne Vorverfahren offen ist, und für Daten vor 2018 (`Datum.toTag` zählt
+des Endes, Übermittlung der Empfehlung oder Ablauf der zwei Wochen) läuft der Rest der Frist ab dem Tag nach dem Ende weiter. Der Rest
+zählt bis zum rechnerischen (mindestens ein Tag) oder bis zum verschobenen Fristende; gehen beide auseinander, ist das Ergebnis eine
+Spanne (Lesart, siehe Kopf). Kein Ergebnis (`none`) für ein Einlangen vor dem Fristbeginn, ein Ende vor dem Einlangen oder mehr als 14
+Tage danach, wenn das Fristende ohne Vorverfahren offen ist, und für Daten vor 2018 (`Datum.toTag` zählt
 erst ab 2000; das Gesetz gilt seit Ende 2018). -/
 def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellweg) (vorverfahren : Option (Datum × Datum))
     (vorverfahrenZulaessig : Bool) : Option Fristende.Ende :=
@@ -106,15 +114,20 @@ def fristEnde (eingeleitet beginn : Datum) (direktvergabe : Bool) (w : Zustellwe
     | some (eingang, ende) =>
       if eingang.jahr < inkraft.jahr || ende.jahr < inkraft.jahr then none
       else if !vorverfahrenZulaessig || ohne.spaet < eingang.toTag then some ohne
-      else if ende.toTag < eingang.toTag || 14 < ende.toTag - eingang.toTag || ohne.frueh != ohne.spaet then none
-      else some (fristende ende (ohne.spaet + 1 - max eingang.toTag (beginn.toTag + 1)))
+      else if eingang.toTag < beginn.toTag || ende.toTag < eingang.toTag || 14 < ende.toTag - eingang.toTag || ohne.frueh != ohne.spaet then none
+      else
+        let ab := max eingang.toTag (beginn.toTag + 1)
+        let restRechnerisch := max 1 ((beginn.plusTage t).toTag + 1 - ab)
+        let restVerschoben := ohne.spaet + 1 - ab
+        some (Fristende.Ende.aus (fristende ende restRechnerisch).frueh (fristende ende restVerschoben).spaet)
 
 /-- § 20 K-VergRG 2018: Liegt die Entscheidung über den Antrag auf Nichtigerklärung innerhalb von zwei Monaten nach Einlangen? -/
 def entscheidungInnerhalb (eingeleitet einlangen entscheidung : Datum) : Option Wertung.Wertung :=
   abInkraft inkraft eingeleitet (innerhalbMonate einlangen entscheidung 2)
 
 /-- § 15 Abs 3 K-VergRG 2018: Nachprüfung der Ausschreibung, als Zahl der Tage ab der Bekanntmachung (`ausschreibungsFristFuer`: Schwelle 17 bzw.
-22 Tage, Ausnahme der Bekanntmachung bei einer Direktvergabe mit vorheriger Bekanntmachung). -/
+22 Tage, Ausnahme der Bekanntmachung bei einer Direktvergabe mit vorheriger Bekanntmachung). Ohne Vorverfahren; eine Hemmung nach Abs 4
+ist hier nicht gerechnet. -/
 def ausschreibungsTage (eingeleitet : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg) (angebotsfrist : Nat) : Option Nat :=
   abInkraft inkraft eingeleitet (ausschreibungsFristFuer direktMitBek elektronisch w angebotsfrist)
 
@@ -139,6 +152,14 @@ theorem hemmung_lvwg :
     fristende ⟨2022, 6, 3⟩ 1 = .am (⟨2022, 6, 7⟩ : Datum).toTag := by
   decide +kernel
 
+/-- Zustellung elektronisch am Donnerstag, 5. März 2026: Die zehn Tage enden rechnerisch am Sonntag, 15. März, verschoben am Montag,
+16. März. Antrag bei der Ombudsstelle am 9. März, Ende des Vorverfahrens am 23. März: Verbraucht sind drei Tage. Bis zum rechnerischen
+Ende gezählt bleiben sieben Tage (bis 30. März), bis zum verschobenen acht (bis 31. März); das Modell lässt das offen. -/
+theorem rest_freier_tag_offen :
+    fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 5⟩ false .elektronischOderBekanntmachung (some (⟨2026, 3, 9⟩, ⟨2026, 3, 23⟩)) true =
+      some (.offen (⟨2026, 3, 30⟩ : Datum).toTag (⟨2026, 3, 31⟩ : Datum).toTag) := by
+  decide +kernel
+
 /-- Zustellung elektronisch am Montag, 2. März 2026, ohne Vorverfahren Ende am 12. März. Antrag bei der Ombudsstelle am selben Tag
 und Ende am 16. März: der ganze Rest von zehn Tagen läuft bis 26. März. Antrag am 9. März und Ende am 23. März: vier Tage Rest, bis
 27. März. -/
@@ -148,6 +169,10 @@ example :
       some (.am (⟨2026, 3, 26⟩ : Datum).toTag) ∧
     fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ false .elektronischOderBekanntmachung (some (⟨2026, 3, 9⟩, ⟨2026, 3, 23⟩)) true =
       some (.am (⟨2026, 3, 27⟩ : Datum).toTag) := by
+  decide +kernel
+
+/-- Kein Ergebnis für einen Antrag bei der Ombudsstelle vor dem Fristbeginn. -/
+example : fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 10⟩ false .elektronischOderBekanntmachung (some (⟨2026, 3, 2⟩, ⟨2026, 3, 4⟩)) true = none := by
   decide +kernel
 
 /-- Keine Hemmung bei unzulässigem oder verspätetem Antrag bei der Ombudsstelle; kein Ergebnis für 15 Tage Vorverfahren. -/
