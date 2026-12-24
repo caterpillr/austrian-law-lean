@@ -79,9 +79,9 @@ theorem frage_stmk_nicht_dringend :
     hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung := true, dringendNotwendig := .nein, weiterNotwendig := .ja } = some .nein := by
   decide
 
-/-- **Frage:** Wie weit zurück kann das Land Kosten der vollen Erziehung von den Eltern verlangen, in Tirol und in der
-Steiermark?
-**Antwort:** Nein, nicht beliebig weit: höchstens drei Jahre rückwirkend (§ 15 Abs 6 TKJHG, § 44 Abs 2 StKJHG, gelesen als
+/-- **Frage:** Kann das Land in Tirol oder in der Steiermark Kosten der vollen Erziehung beliebig weit zurück von den Eltern
+verlangen?
+**Antwort:** Nein, höchstens drei Jahre rückwirkend (§ 15 Abs 6 TKJHG, § 44 Abs 2 StKJHG, gelesen als
 Grenze). Wie man die drei Jahre genau zählt, sagt das Gesetz nicht. Kosten vom März 2026 können im April 2029 nicht mehr
 verlangt werden. -/
 theorem frage_drei_jahre_rueckwirkend :
