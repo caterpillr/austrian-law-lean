@@ -11,6 +11,13 @@ import AustrianLawLean.NO.Bekanntmachung
 import AustrianLawLean.NO.NotariatsaktOnline
 import AustrianLawLean.NO.NotariatsaktSprache
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.Register
+import AustrianLawLean.NO.Substitutenbestellung
+import AustrianLawLean.NO.SubstitutWirkung
+import AustrianLawLean.NO.Kammeraufgaben
+import AustrianLawLean.NO.Herausgabe
+import AustrianLawLean.NO.Uebernahme
+import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
@@ -18,11 +25,11 @@ import AustrianLawLean.WTBG.Disziplinar
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den acht Notariatsfragen am Ende der 24. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den elf Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Dreizehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`
+-- Modultabelle: Neunzehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen, Testament beim Notar zu Lebzeiten, zweite Ausfertigung, Geld beim Notar, Testament im Register, Notar krank oder gestorben, Rechnung des Notars | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`, `frage_notar_testament_einsicht`, `frage_notar_zweite_ausfertigung`, `frage_notar_geld`, `frage_testament_register`, `frage_notar_ausfall`, `frage_notar_rechnung`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -184,6 +191,81 @@ theorem frage_notar_zugang :
     ersatzweg85 ⟨2026, 12, 24⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧
     antwortAufnehmen83 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen ∧
     offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben] = some [.fortsetzungNachFristablauf] := by
+  decide
+
+/-! ## Notare: Testament, Ausfertigungen, Geld -/
+
+open NO.Herausgabe AussStrG.Nachlasssicherung in
+/-- **Frage:** Ich habe mein Testament beim Notar als Notariatsakt gemacht. Kann meine Schwester zu meinen Lebzeiten hineinschauen oder eine Kopie bekommen?
+    **Antwort:** Eine Kopie bekommt sie nicht, solange Sie leben, und ohne Ihre Zustimmung und ohne eigenes rechtliches Interesse darf sie auch nicht hineinschauen (§§ 95, 96 Notariatsordnung; angenommen ist, dass sie am Testament nicht beteiligt ist).
+    Hat sie ein solches Interesse, ist die Einsicht im Gesetz nicht klar geregelt; bei Bedenken lehnt der Notar jedenfalls ab. Nach Ihrem Tod läuft alles über das Verlassenschaftsverfahren: Der Gerichtskommissär übernimmt das Testament und stellt den Parteien und den gesetzlichen Erben Abschriften zu (§ 152 Außerstreitgesetz). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Soll jemand schon jetzt für Sie eine Kopie holen, braucht er eine beglaubigte Vollmacht von Ihnen, die dieses Testament nennt. -/
+theorem frage_notar_testament_einsicht :
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einfacheAbschrift lebend (dritter .ja .nein) = some .ausgeschlossen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einsicht lebend (dritter .nein .nein) = some .ausgeschlossen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einsicht lebend (dritter .ja .nein) = some .offen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einsicht lebend (dritter .ja .ja) = some .ausgeschlossen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einfacheAbschrift lebend { niemand with machthaberMitSpezialvollmacht := true }
+      = some .besteht ∧
+    abschriftZuzustellen .gesetzlicherErbeNachAktenlage = .besteht := by
+  decide
+
+open NO.Herausgabe in
+/-- **Frage:** Ich habe beim Notar einen Vertrag unterschrieben und brauche noch eine Ausfertigung. Muss er sie mir geben?
+    **Antwort:** Das gilt nur, wenn der Vertrag ein Notariatsakt ist; hat der Notar bloß Ihre Unterschrift beglaubigt, gibt es keine Ausfertigungen. Beim Notariatsakt bekommen Sie als Vertragspartei Ausfertigungen auch wiederholt (§ 93 Notariatsordnung), wenn im Akt nichts anderes steht.
+    Ist ihre Zahl im Akt beschränkt, gibt es eine weitere nur mit Zustimmung der Beteiligten, gegen Rückgabe einer beschädigten oder nach Kraftloserklärung einer verlorenen Ausfertigung oder auf gerichtlichen Auftrag. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Verlangen Sie die Ausfertigung in der Kanzlei. Kleine Stücke bis drei Bogen muss der Notar ohne Verzug und längstens binnen drei Tagen besorgen (§ 103); bei Verzögerung können Sie sich an die Notariatskammer wenden. -/
+theorem frage_notar_zweite_ausfertigung :
+    herausgabe ⟨2026, 12, 24⟩ .notariatsakt .ausfertigung lebend partei = some .besteht ∧
+    weitereAusfertigung93 ⟨2026, 12, 24⟩ false ⟨false, false, false⟩ = some .besteht ∧
+    weitereAusfertigung93 ⟨2026, 12, 24⟩ true ⟨false, false, false⟩ = some .ausgeschlossen ∧
+    weitereAusfertigung93 ⟨2026, 12, 24⟩ true ⟨false, false, true⟩ = some .besteht := by
+  decide
+
+open NO.Uebernahme in
+/-- **Frage:** Ich habe dem Notar beim Vertrag Geld für die Verkäuferin gegeben. Wie lange darf er es behalten?
+    **Antwort:** Beim Kaufpreis läuft die Zahlung meist über eine Treuhandschaft: Dann zahlt der Notar so aus, wie es im schriftlichen Treuhandauftrag steht (§ 109a Notariatsordnung).
+    Verwahrt er das Geld ohne Treuhandschaft aus Anlass des Vertrags, hat er höchstens 14 Tage, wenn Sie nichts anderes bestimmt haben (§ 108); endet die Frist an einem Samstag, Sonntag oder Feiertag, hat er bis zum nächsten Werktag Zeit.
+    Kann er nicht auszahlen, muss er das Geld danach sofort an Sie zurückschicken oder bei Gericht hinterlegen. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Bewahren Sie Treuhandauftrag oder Empfangsschein auf und fragen Sie nach der Auszahlung; bleibt sie aus, wenden Sie sich an die Notariatskammer. -/
+theorem frage_notar_geld :
+    ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = some .ja ∧
+    ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = some .nein ∧
+    ausfolgungRechtzeitig108 ⟨2026, 11, 28⟩ none ⟨2026, 12, 14⟩ = some .ja ∧
+    ruecksendungOderErlag108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ false = some .besteht := by
+  decide
+
+/-! ## Notare: Testamentsregister, Ausfall, Rechnung -/
+
+open NO.Register in
+/-- **Frage:** Muss mein Testament ins Testamentsregister, und gilt es auch ohne Eintrag?
+    **Antwort:** Sie selbst müssen nichts melden. Liegt Ihr Testament bei einem Gericht oder Notar, muss dieses es an das Österreichische Zentrale Testamentsregister melden; ein Rechtsanwalt darf es melden, muss aber nicht (§ 140c Abs 2 Notariatsordnung). Ein Testament, das zu Hause liegt, ist damit nicht erfasst.
+    Ob ein Testament gültig ist, hängt an seiner Form (§§ 577 ff ABGB); die dort gelesenen Formvorschriften verlangen keine Registrierung. Die Registrierung macht umgekehrt ein formwidriges Testament nicht gültig. Auskunft aus dem Register bekommen nach dem Gesetz das Verlassenschaftsgericht und der Notar als Gerichtskommissär in Ihrer Verlassenschaft, Ihre Erben nicht direkt; über Registrierungen, die Sie selbst betreffen, bekommen Sie nach den Richtlinien des Registers Auskunft, wenn Sie Ihre Identität nachweisen (OGH 6 Ob 147/24x). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Lassen Sie das Testament bei einem Notar oder Rechtsanwalt verwahren und fragen Sie, ob er es registriert; dann wird es nach Ihrem Tod eher gefunden. -/
+theorem frage_testament_register :
+    meldepflicht140c ⟨2026, 12, 24⟩ .notar = some true ∧ meldepflicht140c ⟨2026, 12, 24⟩ .gericht = some true ∧
+    meldepflicht140c ⟨2026, 12, 24⟩ .rechtsanwalt = some false ∧
+    uebermittlung140c ⟨2026, 12, 24⟩ (.gerichtskommissaer true) = some .ja ∧ uebermittlung140c ⟨2026, 12, 24⟩ .erbe = some .nein := by
+  decide
+
+open NO.Substitutenbestellung NO.SubstitutWirkung in
+/-- **Frage:** Mein Notar ist krank oder gestorben. Wer macht weiter?
+    **Antwort:** Für die Vertretung wird ein Substitut bestellt (§ 119 Notariatsordnung). Bei Urlaub oder Krankheit, wenn es notwendig ist, ein Notarsubstitut; ist die Stelle durch Tod oder Verzicht verwaist, ein Notariatssubstitut. Manche Notare haben schon vorab einen Dauersubstituten (§ 120).
+    Ihre Vollmacht für den Notar gilt auch für den Substituten. Aufträge an den Notar erlöschen aber, wenn die Stelle verwaist ist, etwa bei Tod (§ 123 Abs 1). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Fragen Sie in der Kanzlei oder bei der Notariatskammer, wer der Substitut ist. Nach einem Todesfall erteilen Sie den Auftrag am besten neu und fragen nach Ihren Unterlagen. -/
+theorem frage_notar_ausfall :
+    substitutsart119 ⟨2026, 12, 24⟩ .krankheit .ja = some (.ja, .notarsubstitut) ∧ substitutsart119 ⟨2026, 12, 24⟩ .tod .nein = some (.ja, .notariatssubstitut) ∧
+    vollmachtGilt123 ⟨2026, 12, 24⟩ .derNotar = some .ja ∧ auftrag123 ⟨2026, 12, 24⟩ true = some .erloschen ∧ auftrag123 ⟨2026, 12, 24⟩ false = some .bleibt := by
+  decide
+
+open NO.Kammeraufgaben AussStrG.Rekurs Grundlagen Grundlagen.Fristende in
+/-- **Frage:** Ich halte die Rechnung des Notars für zu hoch. An wen wende ich mich?
+    **Antwort:** War der Notar als Gerichtskommissär tätig (Verlassenschaft), setzt das Gericht die Gebühr mit Beschluss fest (§ 10 Abs 2 GKTG). Dagegen gibt es den Rekurs, in der Regel binnen 14 Tagen ab Zustellung (§ 46 Abs 1 AußStrG), und die Kammer wahrt diese Frist nicht. Sonst vermittelt die Notariatskammer, wenn Sie und der Notar über die verlangten Gebühren streiten (§ 134 Abs 2 Z 4 Notariatsordnung). Ein vor ihr beurkundeter Vergleich kann vollstreckt werden. Angenommen ist: Der Notar gehört zum Sprengel der Kammer. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Ist ein Gerichtsbeschluss gekommen, achten Sie sofort auf die Frist. Sonst lassen Sie sich die Rechnung aufschlüsseln und schicken Ihre Einwände schriftlich an die Notariatskammer Ihres Bundeslandes. -/
+theorem frage_notar_rechnung :
+    vermittelt134 ⟨2026, 12, 24⟩ .notarUndPartei = some .notariatskammer ∧
+    exekutionstitel134 ⟨2026, 12, 24⟩ .vergleichGebuehrenBeurkundetVonKammer = some .ja ∧
+    rekursfristEnde46 kalender2026 (⟨2026, 3, 2⟩ : Datum).toTag = (⟨2026, 3, 16⟩ : Datum).toTag := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe
