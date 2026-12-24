@@ -80,8 +80,9 @@ dem Wortlaut.
   `ausdruecklicher_widerruf_braucht_form`):** Ein ausdrücklicher Widerruf muss in einer Testamentsform
   erfolgen (§ 719, über `TestamentForm`); ein Widerruf im Zustand der Testierunfähigkeit ist ungültig
   (§ 718), gleich in welcher Form.
-* **Zerstören ist Widerruf, Zufall nicht (`zerstoerung_vs_zufall`):** Wer sein Testament zerreißt,
-  widerruft es (§ 721). Geht die Urkunde zufällig verloren, bleibt es wirksam, wenn Verlust und Inhalt
+* **Zerstören ist Widerruf, Zufall nicht (`zerstoerung_vs_zufall`):** Wer sein Testament mit dem Willen, es aufzuheben,
+  und ohne beachtlichen Irrtum zerreißt, widerruft es (§ 721, OGH RS0012774, RS0153228). Die Definitionen hier folgen nur
+  dem Wortlaut und kennen diese beiden Voraussetzungen nicht (siehe `ABGB.TestamentZerstoerung`). Geht die Urkunde zufällig verloren, bleibt es wirksam, wenn Verlust und Inhalt
   bewiesen werden (§ 722). Von mehreren gleichlautenden Urkunden genügt die Zerstörung einer im
   Zweifel nicht.
 * **Das Nottestament und der Widerruf (`nottestament_verfall_haengt_widerruf_auf`):** Verfällt das
@@ -181,7 +182,8 @@ inductive Folge where
   | beweisFehlt
   deriving DecidableEq, Repr
 
-/-- §§ 721, 722 ABGB. -/
+/-- §§ 721, 722 ABGB, **Wortlautmodell**: ohne Aufhebungswillen und Irrtum. Mit der Rechtsprechung dazu rechnet
+    `ABGB.TestamentZerstoerung.folge`. -/
 def folgeZerstoerung (z : Zerstoerung) : Folge :=
   if z.durchVerfuegenden then
     (if z.nurEineVonMehreren then .imZweifelKeinWiderruf else .widerrufen)
@@ -280,7 +282,7 @@ theorem ausdruecklicher_widerruf_braucht_form (m : Mangel) :
     widerruft true (.ausdruecklich .formgueltig) = true := by
   simp [widerruft, Pruefung.istGueltig]
 
-/-- §§ 721, 722: Selbst zerstört ist widerrufen; zufällig verloren und bewiesen bleibt wirksam; ohne
+/-- §§ 721, 722, im Wortlautmodell: Selbst zerstört ist widerrufen; zufällig verloren und bewiesen bleibt wirksam; ohne
     Beweis nicht durchsetzbar; eine von mehreren gleichlautenden zerstört: im Zweifel kein Widerruf.
     Alle vier Ausgänge kommen vor. -/
 theorem zerstoerung_vs_zufall :

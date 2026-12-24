@@ -993,7 +993,9 @@ def satz2Erfasst : Bezieher → Wertung
 def satz2Beginn : Datum := ⟨2013, 9, 1⟩
 
 /-- § 3 Abs 6 Satz 2: Zählt ein steuerfreier Bezug nach § 5 Z 1 oder 3 bei der Bedürftigkeit? `stichtag` ist der Tag der
-    Antragstellung (§ 3 Abs 2); vor dem 1. September 2013 `none` (andere Fassung, nicht modelliert).
+    Antragstellung; vor dem 1. September 2013 `none` (andere Fassung, nicht modelliert). Lesart: § 3 Abs 2 bestimmt nur den
+    Zeitpunkt für Einkommen, Familienstand und Familiengröße, § 26 Abs 17 nur das Inkrafttreten; dass der Antragstag auch
+    die Fassung bestimmt, steht nicht im Text.
     `einJahrOhneEinkommen`: „ab der Zuerkennung“ wird „mindestens ein Jahr kein Einkommen mehr bezogen“; bei der
     Antragstellung ist das noch nicht vergangen (Wertung). `aufgegeben`: die Berufstätigkeit wurde aus schulischen Gründen
     aufgegeben (Wertung). Der Satz verlangt das nicht; BVwG W128 2344811-2 liest es aus den Erläuterungen in Abs 6 hinein
@@ -1027,8 +1029,8 @@ theorem steuerfreie_ausgaenge :
     steuerfreieZaehlen ⟨2026, 9, 7⟩ .elternteil .ja .ja = some .offen ∧
     steuerfreieZaehlen ⟨2026, 9, 7⟩ .elternteil .nein .ja = some .ja := by decide
 
-/-- **Satz:** Wird nicht mindestens ein Jahr ohne Einkommen erreicht, zählt der Bezug, gleich wessen er ist, an jedem
-    Stichtag ab dem 1. September 2013. -/
+/-- **Satz:** Wird nicht mindestens ein Jahr ohne Einkommen erreicht, nimmt Satz 2 den Bezug nicht aus, gleich wessen
+    er ist, an jedem Stichtag ab dem 1. September 2013 (die Schätzung nach § 3 Abs 4 und 5 ist hier nicht geprüft). -/
 theorem ohne_jahr_zaehlt (stichtag : Datum) (h : Datum.lt stichtag satz2Beginn = false) (wer : Bezieher)
     (aufgegeben : Wertung) : steuerfreieZaehlen stichtag wer .nein aufgegeben = some .ja := by
   cases wer <;> cases aufgegeben <;>

@@ -36,7 +36,13 @@ zählte nur Durchschneiden der Unterschrift, Durchstreichen und Auslöschen auf)
 ## Rechtsprechung
 
 Abfragen `ris.py judikatur "ABGB §721"` (12 Treffer), `"ABGB §722"` und `"ABGB §717"`, jeweils `--gericht Justiz --text`, und die
-Entscheidung 2 Ob 111/26a im Volltext, alle am 24. Dezember 2026.
+Entscheidungen 2 Ob 111/26a, 2 Ob 19/19m und 5 Ob 785/81 im Volltext, alle am 24. Dezember 2026.
+
+* **OGH 2 Ob 19/19m** (25. 7. 2019, `ECLI:AT:OGH0002:2021:E125836`): § 722 idF ErbRÄG 2015 weicht vom früheren § 722 nur sprachlich ab, »sodass dazu
+  auf die bisherige Rechtsprechung zurückgegriffen werden kann«. Das trägt die Verwendung der älteren Rechtssätze zu § 722.
+* **OGH 5 Ob 785/81** (26. 1. 1982, `ECLI:AT:OGH0002:1982:0050OB00785.81.0126.000`, zur früheren Fassung): »Kein schlüssiger Widerruf des Testamentes liegt
+  vor, wenn die Testamentsurkunde ohne Wissen und Willen des Erblassers - sei es ohne Widerrufsabsicht, etwa irrtümlich, durch ihn selbst, sei es
+  durch Dritte«. Entschieden war die Beweislast für das verschwundene Testament; der Satz steht in der Begründung.
 
 * **OGH RS0012774** (`ECLI:AT:OGH0002:1981:RS0012774`): »Um einen konkludenten Widerruf einer letztwilligen Verfügung annehmen zu können,
   muss die Handlung des Erblassers einen unzweideutigen Schluss darauf zulassen, dass er die früher errichtete Anordnung außer Kraft setzen will.«
@@ -67,18 +73,20 @@ Entscheidung 2 Ob 111/26a im Volltext, alle am 24. Dezember 2026.
 **Art:** Einschränkung
 
 **Wortlaut:** § 721 Satz 1 ABGB „Wer seine letztwillige Verfügung zerstört, etwa indem er sie zerreißt, zerschneidet, verbrennt oder die Unterschrift oder
-den ganzen Inhalt durchstreicht, widerruft sie.“ (`NOR40172947`)
+den ganzen Inhalt durchstreicht, widerruft sie.“ (`NOR40172947`). § 722 ABGB „Wenn die Urkunde nur zufällig zerstört wird oder verloren geht, bleibt
+der letzte Wille wirksam, sofern der Zufall oder Verlust und der Inhalt der Urkunde bewiesen werden.“ (`NOR40172948`)
 
 **Rechtsprechung:** OGH RS0012774 (`ECLI:AT:OGH0002:1981:RS0012774`): »Um einen konkludenten Widerruf einer letztwilligen Verfügung annehmen zu können,
 muss die Handlung des Erblassers einen unzweideutigen Schluss darauf zulassen, dass er die früher errichtete Anordnung außer Kraft setzen will.«
 
-**Modell:** Dieses Modul verlangt den Aufhebungswillen (`ohne_aufhebungswille_nie_widerrufen`), `TestamentWiderruf.folgeZerstoerung` folgt dem Wortlaut;
-den Unterschied an einem Beispiel zeigt `zerstoerung_wortlaut_zu_weit`.
+**Modell:** Für das bloße Versehen sagt schon § 722, dass der letzte Wille (bei Beweis) wirksam bleibt. Die Spannung besteht beim absichtlichen
+Zerreißen ohne Aufhebungswillen oder unter beachtlichem Irrtum: Dieses Modul verlangt den Aufhebungswillen (`ohne_aufhebungswille_nie_widerrufen`),
+`TestamentWiderruf.folgeZerstoerung` folgt dem Wortlaut; den Unterschied an einem Beispiel zeigt `zerstoerung_wortlaut_zu_weit`.
 
 ## Befunde
 
-* **Der Wortlaut reicht weiter als die Rechtsprechung (`zerstoerung_wortlaut_zu_weit`):** Wer sein einziges Testament selbst vernichtet, widerruft es im Modell
-  nur, wenn er testierfähig ist, aufheben will und sich nicht beachtlich irrt (`widerrufW_ja_gdw`, für alle Eingaben).
+* **§ 721 Satz 1 allein reicht weiter als die Rechtsprechung (`zerstoerung_wortlaut_zu_weit`):** Wer sein einziges Testament selbst vernichtet, widerruft es
+  im Modell nur, wenn er testierfähig ist, aufheben will und sich nicht beachtlich irrt (`widerrufW_ja_gdw`, für alle Eingaben).
 * **Ein Ausnahmefall geht umgekehrt (`zweites_original_aus_irrtum`):** Bleibt von zwei Originalen eines nur aus Irrtum erhalten und war der Wille klar auf die
   Vernichtung gerichtet, ist widerrufen, obwohl § 721 Satz 2 im Zweifel dagegen spricht.
 * **Nach dem Irrtum lebt das vernichtete Testament weiter, wenn sein Inhalt feststeht (`fall_2ob111`).**
@@ -94,6 +102,11 @@ den Unterschied an einem Beispiel zeigt `zerstoerung_wortlaut_zu_weit`.
   `beweisFehlt`, ohne Rücksicht auf Willen und Irrtum. Steht trotz ungeklärter Hand fest, dass die Vernichtung nicht auf den
   Willen des Verfügenden zurückgeht (etwa weil er seither durchgehend testierunfähig war, RS0099181), ist der Zufall im Sinn
   von RS0012801 bewiesen; dann ist `Hand.ohneWillen` einzugeben, nicht `Hand.ungeklaert`.
+* `offen` beim Willen, etwa bei selbst vernichteter Urkunde, heißt: noch zu würdigen. Gelingt dem, der sich auf die Urkunde beruft, der Beweis
+  des Zufalls nicht (RS0012797), ist `.nein` beim Aufhebungswillen nicht gemeint: Das hieße, das Fehlen des Willens stehe fest. Für diese
+  Beweislastlage ist `.ja` einzugeben; das Ergebnis `widerrufen` heißt dann nur, dass sich die Verfügung nicht durchsetzen lässt.
+* Sind von drei oder mehr gleichlautenden Urkunden zwei oder mehr, aber nicht alle vernichtet (`Urkunden.mehrereNichtAlle`), spricht § 721
+  Satz 2 nicht davon: Ohne andere Umstände (`weitereUmstaende`) ist der Widerruf offen.
 * „Im Zweifel“ nach § 721 Satz 2: Neben dem Fall RS0120603 steht die Wertung `weitereUmstaende` für andere Umstände, die den Zweifel beseitigen.
 * § 572 spricht vom angegebenen Beweggrund; verlangt wird die Angabe nicht (2 Ob 111/26a, siehe die Spannung in `ABGB.LetzterWilleIrrtum`).
 
@@ -137,6 +150,8 @@ inductive Urkunden where
   | alle
   /-- Von mehreren gleichlautenden Urkunden wurde nur eine vernichtet. -/
   | nurEine
+  /-- Zwei oder mehr, aber nicht alle gleichlautenden Urkunden sind vernichtet. -/
+  | mehrereNichtAlle
   deriving DecidableEq, Repr
 
 /-- Die Lage nach der Vernichtung. Alle Felder sind anzugeben. -/
@@ -155,8 +170,8 @@ structure Vernichtung where
   willeKlarAufVernichtung : Wertung
   /-- RS0120603, nur bei `Urkunden.nurEine` von Bedeutung. -/
   zweitesNurAusIrrtumErhalten : Wertung
-  /-- § 721 Satz 2, nur bei `Urkunden.nurEine` von Bedeutung: Andere Umstände als der Fall RS0120603 beseitigen den
-      Zweifel am Widerruf. -/
+  /-- § 721 Satz 2, nur von Bedeutung, wenn nicht alle Urkunden vernichtet sind: Andere Umstände als der Fall
+      RS0120603 beseitigen den Zweifel am Widerruf. -/
   weitereUmstaende : Wertung
   /-- § 722, RS0012797: Der Inhalt der Urkunde ist bewiesen. -/
   inhaltBewiesen : Wertung
@@ -179,6 +194,7 @@ def umfang (v : Vernichtung) : Wertung :=
   match v.urkunden with
   | .alle => .ja
   | .nurEine => (v.willeKlarAufVernichtung.und v.zweitesNurAusIrrtumErhalten).oder v.weitereUmstaende
+  | .mehrereNichtAlle => v.weitereUmstaende.oder .offen
 
 /-- Ist die Verfügung durch die Vernichtung widerrufen? -/
 def widerrufW (v : Vernichtung) : Wertung :=
@@ -209,11 +225,39 @@ def folge (v : Vernichtung) : Folge :=
     | .nein =>
       match v.urkunden with
       | .nurEine => .imZweifelKeinWiderruf
+      | .mehrereNichtAlle => .imZweifelKeinWiderruf
       | .alle =>
         match v.inhaltBewiesen with
         | .nein => .beweisFehlt
         | .offen => .offen
         | .ja => if v.hand = .dritterMitErmessen then .offen else .bleibtWirksam
+
+/-- Sicht auf `folge`: Lässt sich aus der Urkunde die Verfügung durchsetzen? `nein`, wenn widerrufen oder der Beweis
+    fehlt, auch wenn nur offen ist, welcher der beiden Gründe zutrifft (einzige Urkunde, Inhalt nicht bewiesen). -/
+def giltW (v : Vernichtung) : Wertung :=
+  match folge v with
+  | .widerrufen => .nein
+  | .beweisFehlt => .nein
+  | .bleibtWirksam => .ja
+  | .imZweifelKeinWiderruf => .ja
+  | .offen => if v.urkunden = .alle ∧ v.inhaltBewiesen = .nein then .nein else .offen
+
+/-- § 722: Ist die einzige Urkunde vernichtet und ihr Inhalt nicht bewiesen, gilt die Verfügung nicht, für alle
+    übrigen Eingaben, auch wenn offen bleibt, ob widerrufen wurde. -/
+theorem ohne_inhaltsbeweis_gilt_nicht (v : Vernichtung) (hu : v.urkunden = .alle) (hi : v.inhaltBewiesen = .nein) :
+    giltW v = .nein := by
+  have h : folge v = .widerrufen ∨ folge v = .beweisFehlt ∨ folge v = .offen := by
+    unfold folge
+    by_cases hg : v.hand = .ungeklaert ∧ v.urkunden = .alle
+    · rw [ite_eq_left hg]; exact Or.inr (Or.inl rfl)
+    · rw [ite_eq_right hg, hu, hi]
+      cases widerrufW v <;> simp
+  unfold giltW
+  rcases h with h | h | h <;> rw [h]
+  simp [hu, hi]
+
+example : folge ⟨.selbst, .alle, .ja, .offen, .nein, .nein, .nein, .nein, .nein, .nein⟩ = .offen ∧
+    giltW ⟨.selbst, .alle, .ja, .offen, .nein, .nein, .nein, .nein, .nein, .nein⟩ = .nein := by decide
 
 /-- § 1503 Abs 7 Z 2 ABGB: erster Todestag, für den die modellierten Fassungen gelten. -/
 def geltungsbeginn : Grundlagen.Datum := ⟨2017, 1, 1⟩
@@ -233,12 +277,13 @@ theorem folgeAm_grenze :
 
 /-- Widerrufen ist genau dann, wenn dem Verfügenden die Handlung zuzurechnen ist, er testierfähig ist, aufheben will,
     weder wesentlich noch im einzigen Beweggrund irrt und entweder alle Urkunden vernichtet sind, der Fall
-    RS0120603 vorliegt oder andere Umstände den Zweifel beseitigen. -/
+    RS0120603 bei nur einer vernichteten Urkunde vorliegt oder andere Umstände den Zweifel beseitigen. -/
 theorem widerrufW_ja_gdw (v : Vernichtung) :
     widerrufW v = .ja ↔
       (v.hand = .selbst ∨ v.hand = .werkzeug) ∧ v.testierfaehig = .ja ∧ v.aufhebungswille = .ja ∧
       v.wesentlicherIrrtum = .nein ∧ v.motivirrtumEinzigerGrund = .nein ∧
-      (v.urkunden = .alle ∨ (v.willeKlarAufVernichtung = .ja ∧ v.zweitesNurAusIrrtumErhalten = .ja) ∨
+      (v.urkunden = .alle ∨
+        (v.urkunden = .nurEine ∧ v.willeKlarAufVernichtung = .ja ∧ v.zweitesNurAusIrrtumErhalten = .ja) ∨
         v.weitereUmstaende = .ja) := by
   obtain ⟨h, u, a, b, c, d, e, f, x, g⟩ := v
   simp only [widerrufW, wille, umfang]
@@ -291,8 +336,8 @@ theorem irrtum_hindert_widerruf (v : Vernichtung)
     unfold wille; rw [hw]; cases v.testierfaehig <;> cases v.aufhebungswille <;> rfl
   unfold widerrufW; rw [this]; cases zurechnung v.hand <;> rfl
 
-/-- RS0099181: Ohne Testierfähigkeit bleibt die einzige Urkunde wirksam, wenn ihr Inhalt bewiesen und der Hergang
-    geklärt ist. -/
+/-- § 718: Ohne Testierfähigkeit gibt es keinen gültigen Widerruf; die einzige Urkunde bleibt dann wirksam, wenn ihr
+    Inhalt bewiesen und der Hergang geklärt ist (so auch nicht gesetzwidrig: RS0099181). -/
 theorem ohne_testierfaehigkeit_bleibt (v : Vernichtung) (h : v.testierfaehig = .nein) (hu : v.urkunden = .alle)
     (hh : v.hand ≠ .dritterMitErmessen) (hk : v.hand ≠ .ungeklaert) (hi : v.inhaltBewiesen = .ja) : folge v = .bleibtWirksam := by
   simp [folge, ohne_testierfaehigkeit_nie_widerrufen v h, hu, hh, hk, hi]
@@ -402,6 +447,7 @@ theorem widerrufW_monoton : Monoton widerrufW := by
   cases a'.urkunden
   · exact Wertung.verfeinert_refl _
   · exact Wertung.oder_mono (Wertung.und_mono h5 h6) h7
+  · exact Wertung.oder_mono h7 (Wertung.verfeinert_refl _)
 
 /-- Entschiedene Folgen bleiben, wenn man offene Wertungen entscheidet. -/
 theorem zerstoerungsfolge_monoton : letI := Verfeinerbar.flach Folge.offen; Monoton folge := by
@@ -425,11 +471,13 @@ theorem zerstoerungsfolge_monoton : letI := Verfeinerbar.flach Folge.offen; Mono
           · left; simp only [hi]
           · right; simp only [hi]
         · exact Or.inr rfl
+        · exact Or.inr rfl
       · exact Or.inl rfl
 
-/-- Ist geklärt, wer vernichtet hat, hängt ein offener Widerruf an einer offenen Wertung: Es gibt eine
-    Verfeinerung mit `ja` und eine mit `nein`. -/
-theorem offen_haengt_an_wertung (v : Vernichtung) (hg : v.hand ≠ .ungeklaert) (ho : widerrufW v = .offen) :
+/-- Ist geklärt, wer vernichtet hat, und nicht der Fall mehrerer, aber nicht aller Urkunden, hängt ein offener
+    Widerruf an einer offenen Wertung: Es gibt eine Verfeinerung mit `ja` und eine mit `nein`. -/
+theorem offen_haengt_an_wertung (v : Vernichtung) (hg : v.hand ≠ .ungeklaert) (hm : v.urkunden ≠ .mehrereNichtAlle)
+    (ho : widerrufW v = .offen) :
     ∃ a b : Vernichtung, Verfeinerbar.Verfeinert v a ∧ Verfeinerbar.Verfeinert v b ∧
       widerrufW a = .ja ∧ widerrufW b = .nein := by
   have hz : zurechnung v.hand = .ja := by
