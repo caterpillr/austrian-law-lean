@@ -27,11 +27,12 @@ für die Gemeinden und das
 [Bundeskanzleramt](https://www.bundeskanzleramt.gv.at/agenda/kultusamt/kirchen-und-religionsgesellschaften.html) für die
 Kirchen und Religionsgesellschaften, beide abgerufen am 24. Dezember 2026.
 
-**Was fehlen kann.** Gesucht wurde im RIS nach Wörtern wie „Körperschaft öffentlichen Rechts“ oder „wird errichtet“, und
-gelesen wurden die passenden Stellen, nicht jedes Gesetz ganz. Nennt eine Zeile nur einige Länder, heißt das nicht, dass
-es die Einrichtung anderswo nicht gibt. Nicht aufgenommen sind das Rote Kreuz (sein Gesetz nennt es nicht Körperschaft),
-die Akademie der Wissenschaften (keine Grundlage gefunden), aufgelöste Einrichtungen, die eigenen Rechte von Schulen und
-Gesellschaften, an denen der Staat nur beteiligt ist.
+**Was fehlen kann.** Gesucht wurde im RIS nach Wörtern wie „Körperschaft öffentlichen Rechts“ oder „wird errichtet“,
+dazu in den Titeln der Gesetze nach Wörtern wie „Gesellschaft“, „Fonds“ oder „Anstalt“. Gelesen wurden die passenden
+Stellen, nicht jedes Gesetz ganz. Nennt eine Zeile nur einige Länder, heißt das nicht, dass es die Einrichtung anderswo
+nicht gibt. Nicht aufgenommen sind aufgelöste Einrichtungen, die eigenen Rechte von Schulen und Gesellschaften, an denen
+der Staat nur beteiligt ist. Auch das Rote Kreuz fehlt: Sein Gesetz spricht von der „anerkannten nationalen Gesellschaft
+des Roten Kreuzes“ und ihren „Zweigvereinen“, errichtet sie aber nicht.
 
 Fehlt etwas oder stimmt ein Eintrag nicht, bitte als
 [Issue](https://github.com/haraldschilly/austrian-law-lean/issues) melden.

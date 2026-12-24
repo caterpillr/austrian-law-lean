@@ -15,7 +15,9 @@
   "weitere": [],
   "webseite": "https://www.oesterreich.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesländer",
@@ -51,7 +53,9 @@
    "Vorarlberg",
    "Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gemeinden",
@@ -77,7 +81,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gemeindeverbände",
@@ -103,7 +109,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Wirtschaftskammern (Bundeskammer und Landeskammern)",
@@ -140,7 +148,9 @@
    "Wirtschaftskammer Vorarlberg",
    "Wirtschaftskammer Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fachgruppen und Fachverbände der Wirtschaftskammern",
@@ -158,7 +168,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Arbeiterkammern (mit Bundesarbeitskammer)",
@@ -187,7 +199,19 @@
    "Arbeiterkammer Vorarlberg",
    "Arbeiterkammer Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Arbeiterkammer Burgenland": "https://bgld.arbeiterkammer.at/",
+   "Arbeiterkammer Kärnten": "https://kaernten.arbeiterkammer.at/",
+   "Arbeiterkammer Niederösterreich": "https://noe.arbeiterkammer.at/",
+   "Arbeiterkammer Oberösterreich": "https://ooe.arbeiterkammer.at/",
+   "Arbeiterkammer Salzburg": "https://sbg.arbeiterkammer.at/",
+   "Arbeiterkammer Steiermark": "https://stmk.arbeiterkammer.at/",
+   "Arbeiterkammer Tirol": "https://tirol.arbeiterkammer.at/",
+   "Arbeiterkammer Vorarlberg": "https://vbg.arbeiterkammer.at/",
+   "Arbeiterkammer Wien": "https://wien.arbeiterkammer.at/"
+  }
  },
  {
   "typ": "Landwirtschaftskammern der Länder",
@@ -272,7 +296,19 @@
    "Landwirtschaftskammer Vorarlberg",
    "Landwirtschaftskammer Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Landwirtschaftskammer Burgenland": "https://bgld.lko.at/",
+   "Landwirtschaftskammer Kärnten": "https://ktn.lko.at/",
+   "Landwirtschaftskammer Niederösterreich": "https://noe.lko.at/",
+   "Landwirtschaftskammer Oberösterreich": "https://ooe.lko.at/",
+   "Landwirtschaftskammer Salzburg": "https://sbg.lko.at/",
+   "Landwirtschaftskammer Steiermark": "https://stmk.lko.at/",
+   "Landwirtschaftskammer Tirol": "https://tirol.lko.at/",
+   "Landwirtschaftskammer Vorarlberg": "https://vbg.lko.at/",
+   "Landwirtschaftskammer Wien": "https://wien.lko.at/"
+  }
  },
  {
   "typ": "Landarbeiterkammern der Länder",
@@ -333,7 +369,16 @@
    "Steiermark",
    "Tirol"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {
+   "Kärnten": "https://www.lakktn.at/",
+   "Niederösterreich": "https://noe.landarbeiterkammer.at/",
+   "Oberösterreich": "https://www.lak-ooe.at/",
+   "Salzburg": "https://www.lak-salzburg.at/",
+   "Steiermark": "https://www.lak-stmk.at/",
+   "Tirol": "https://www.lak-tirol.at/"
+  }
  },
  {
   "typ": "Österreichische Ärztekammer und Ärztekammern der Länder",
@@ -370,7 +415,18 @@
    "Ärztekammer für Vorarlberg",
    "Ärztekammer für Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Ärztekammer für Burgenland": "https://www.aekbgld.at/",
+   "Ärztekammer für Kärnten": "https://www.aekktn.at/",
+   "Ärztekammer für Niederösterreich": "https://www.arztnoe.at/",
+   "Ärztekammer für Oberösterreich": "https://www.aekooe.at/",
+   "Ärztekammer für Salzburg": "https://www.aeksbg.at/",
+   "Ärztekammer für Steiermark": "https://www.aekstmk.or.at/",
+   "Ärztekammer für Tirol": "https://www.aektirol.at/",
+   "Ärztekammer für Wien": "https://www.aekwien.at/"
+  }
  },
  {
   "typ": "Österreichische Zahnärztekammer",
@@ -388,7 +444,9 @@
   "weitere": [],
   "webseite": "https://www.zahnaerztekammer.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Apothekerkammer",
@@ -406,7 +464,9 @@
   "weitere": [],
   "webseite": "https://www.apothekerkammer.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Tierärztekammer",
@@ -424,7 +484,9 @@
   "weitere": [],
   "webseite": "https://www.tieraerztekammer.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichisches Hebammengremium",
@@ -442,7 +504,9 @@
   "weitere": [],
   "webseite": "https://www.hebammen.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Pharmazeutische Gehaltskasse",
@@ -460,16 +524,18 @@
   "weitere": [],
   "webseite": "https://www.gehaltskasse.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Rechtsanwaltskammern",
   "gruppe": "Körperschaften öffentlichen Rechts",
   "abschnitt": "Kammern",
   "rechtsform": "Die Rechtsanwaltskammern sind Körperschaften des öffentlichen Rechtes",
-  "anzahl": null,
-  "anzahl_quelle": "Zahl nicht erhoben",
-  "anzahl_url": null,
+  "anzahl": 9,
+  "anzahl_quelle": "Österreichischer Rechtsanwaltskammertag, abgerufen am 24. 12. 2026",
+  "anzahl_url": "https://www.oerak.at/wer-wir-sind/die-rechtsanwaltskammern",
   "stand": "2026-12-24",
   "gesetz": "Rechtsanwaltsordnung",
   "paragraph": "§ 22",
@@ -477,8 +543,30 @@
   "land": "Bund",
   "weitere": [],
   "webseite": null,
-  "namen": [],
-  "anmerkung": "Das Gesetz knüpft an die Sprengel der Kammern an, nennt ihre Zahl aber nicht."
+  "namen": [
+   "Rechtsanwaltskammer Burgenland",
+   "Rechtsanwaltskammer für Kärnten",
+   "Rechtsanwaltskammer Niederösterreich",
+   "Oberösterreichische Rechtsanwaltskammer",
+   "Salzburger Rechtsanwaltskammer",
+   "Steiermärkische Rechtsanwaltskammer",
+   "Tiroler Rechtsanwaltskammer",
+   "Vorarlberger Rechtsanwaltskammer",
+   "Rechtsanwaltskammer Wien"
+  ],
+  "anmerkung": "Das Gesetz nennt die Zahl nicht.",
+  "mindestens": false,
+  "namen_web": {
+   "Rechtsanwaltskammer Burgenland": "https://www.rechtsanwaltskammer.net/",
+   "Rechtsanwaltskammer für Kärnten": "https://www.rechtsanwaelte-kaernten.at/",
+   "Rechtsanwaltskammer Niederösterreich": "https://www.raknoe.at/",
+   "Oberösterreichische Rechtsanwaltskammer": "https://www.ooerak.at/",
+   "Salzburger Rechtsanwaltskammer": "https://www.srak.at/",
+   "Steiermärkische Rechtsanwaltskammer": "https://www.rakstmk.at/",
+   "Tiroler Rechtsanwaltskammer": "https://www.tiroler-rak.at/",
+   "Vorarlberger Rechtsanwaltskammer": "https://www.rechtsanwaelte-vorarlberg.at/",
+   "Rechtsanwaltskammer Wien": "https://www.rakwien.at/"
+  }
  },
  {
   "typ": "Österreichischer Rechtsanwaltskammertag",
@@ -496,7 +584,9 @@
   "weitere": [],
   "webseite": "https://www.oerak.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Versorgungseinrichtung der österreichischen Rechtsanwaltschaft",
@@ -514,7 +604,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Notariatskollegien",
@@ -539,7 +631,9 @@
    "Kärnten",
    "Tirol und Vorarlberg"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Notariatskammer",
@@ -557,7 +651,9 @@
   "weitere": [],
   "webseite": "https://ihr-notariat.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Ziviltechnikerkammern (vier Länderkammern und Bundeskammer)",
@@ -581,7 +677,9 @@
    "Tirol und Vorarlberg",
    "Bundeskammer"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Kammer der Steuerberater und Wirtschaftsprüfer (Kammer der Wirtschaftstreuhänder)",
@@ -599,7 +697,9 @@
   "weitere": [],
   "webseite": "https://www.ksw.or.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Patentanwaltskammer",
@@ -617,7 +717,9 @@
   "weitere": [],
   "webseite": "https://www.patentanwalt.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Sozialversicherungsträger",
@@ -677,7 +779,15 @@
    "Sozialversicherungsanstalt der Selbständigen",
    "Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Österreichische Gesundheitskasse": "https://www.oegk.at/",
+   "Allgemeine Unfallversicherungsanstalt": "https://www.auva.at/",
+   "Pensionsversicherungsanstalt": "https://www.pv.at/",
+   "Sozialversicherungsanstalt der Selbständigen": "https://www.svs.at/",
+   "Versicherungsanstalt öffentlich Bediensteter, Eisenbahnen und Bergbau": "https://www.bvaeb.at/"
+  }
  },
  {
   "typ": "Dachverband der Sozialversicherungsträger",
@@ -695,7 +805,9 @@
   "weitere": [],
   "webseite": "https://www.sozialversicherung.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Versorgungsanstalt des österreichischen Notariates",
@@ -713,7 +825,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bauarbeiter-Urlaubs- und Abfertigungskasse",
@@ -731,7 +845,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Krankenfürsorge für oö. Gemeinden",
@@ -749,7 +865,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Hochschülerinnen- und Hochschülerschaft",
@@ -767,7 +885,9 @@
   "weitere": [],
   "webseite": "https://www.oeh.ac.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Hochschülerschaften an Universitäten",
@@ -808,7 +928,9 @@
    "Akademie der bildenden Künste Wien",
    "Universität für Weiterbildung Krems"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Hochschülerschaften an Pädagogischen Hochschulen",
@@ -835,7 +957,9 @@
    "Kirchliche Pädagogische Hochschule Wien/Krems",
    "Private Pädagogische Hochschule der Diözese Linz"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Hochschülerschaften an Fachhochschulen",
@@ -870,7 +994,9 @@
    "Fachhochschule Kufstein Tirol",
    "Fachhochschule Campus Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Hochschülerschaften an Privathochschulen",
@@ -891,7 +1017,9 @@
    "Sigmund Freud PrivatUniversität Wien",
    "UMIT TIROL – Private Universität für Gesundheitswissenschaften und -technologie"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Anerkannte Kirchen und Religionsgesellschaften",
@@ -934,7 +1062,9 @@
    "Jehovas Zeugen in Österreich",
    "Freikirchen in Österreich"
   ],
-  "anmerkung": "Das Bundeskanzleramt gibt allen den Status einer Körperschaft öffentlichen Rechts. Als Fundstellen stehen hier zwei Gesetze, die ihn für ihre Religionsgesellschaft wörtlich nennen."
+  "anmerkung": "Das Bundeskanzleramt gibt allen den Status einer Körperschaft öffentlichen Rechts. Als Fundstellen stehen hier zwei Gesetze, die ihn für ihre Religionsgesellschaft wörtlich nennen.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Wassergenossenschaften",
@@ -952,7 +1082,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Wasserverbände",
@@ -970,7 +1102,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Jagdgenossenschaften",
@@ -988,7 +1122,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": "Belegt ist der Wortlaut hier nur für das Burgenland."
+  "anmerkung": "Belegt ist der Wortlaut hier nur für das Burgenland.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Agrarische Gemeinschaften der Flurbereinigung (Zusammenlegungsgemeinschaften)",
@@ -1049,7 +1185,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bringungsgemeinschaften (Güter- und Seilwege)",
@@ -1103,7 +1241,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Straßeninteressentschaften",
@@ -1136,7 +1276,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Siedlungsgemeinschaften (landwirtschaftliche Siedlung)",
@@ -1162,29 +1304,24 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Tourismusverbände",
   "gruppe": "Körperschaften öffentlichen Rechts",
   "abschnitt": "Genossenschaften, Verbände und andere",
-  "rechtsform": "den als Körperschaften öffentlichen Rechts eingerichteten Tourismusverbänden",
+  "rechtsform": "als Körperschaften öffentlichen Rechts eingerichteten",
   "anzahl": null,
   "anzahl_quelle": "Zahl nicht erhoben",
   "anzahl_url": null,
   "stand": "2026-12-24",
-  "gesetz": "Mustergeschäftsordnung - M-GOTV",
-  "paragraph": "§ 2",
-  "dok": "LBG40017047",
-  "land": "Burgenland",
+  "gesetz": "Kärntner Tourismusgesetz - K-TG",
+  "paragraph": "§ 4",
+  "dok": "LKT40010079",
+  "land": "Kärnten",
   "weitere": [
-   {
-    "land": "Kärnten",
-    "gesetz": "Kärntner Tourismusgesetz - K-TG",
-    "paragraph": "§ 4",
-    "dok": "LKT40010079",
-    "wortlaut": "als Körperschaften öffentlichen Rechts eingerichteten"
-   },
    {
     "land": "Oberösterreich",
     "gesetz": "Oö. Tourismusgesetz 2018 ",
@@ -1209,7 +1346,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Freiwillige Feuerwehren und Ortsfeuerwehren",
@@ -1256,7 +1395,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bezirks- und Bereichsfeuerwehrverbände",
@@ -1282,14 +1423,16 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Landesfeuerwehrverbände",
   "gruppe": "Körperschaften öffentlichen Rechts",
   "abschnitt": "Genossenschaften, Verbände und andere",
   "rechtsform": "Der Landesfeuerwehrverband ist eine Körperschaft öffentlichen Rechts",
-  "anzahl": 7,
+  "anzahl": 8,
   "anzahl_quelle": "je ein Landesgesetz",
   "anzahl_url": null,
   "stand": "2026-12-24",
@@ -1334,6 +1477,13 @@
     "wortlaut": "Der Landesfeuerwehrverband Steiermark ist eine Körperschaft öffentlichen Rechts."
    },
    {
+    "land": "Tirol",
+    "gesetz": "Landes-Feuerwehrgesetz 2001",
+    "paragraph": "§ 14",
+    "dok": "LTI40008813",
+    "wortlaut": "bilden den Landes-Feuerwehrverband. Er ist eine Körperschaft öffentlichen Rechts."
+   },
+   {
     "land": "Vorarlberg",
     "gesetz": "Feuerpolizeiordnung",
     "paragraph": "§ 42",
@@ -1349,16 +1499,27 @@
    "Oberösterreich",
    "Salzburg",
    "Steiermark",
+   "Tirol",
    "Vorarlberg"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Burgenland": "https://www.lfv-bgld.at/",
+   "Kärnten": "https://www.feuerwehr-ktn.at/",
+   "Oberösterreich": "https://www.ooelfv.at/",
+   "Salzburg": "https://www.lfv-sbg.at/",
+   "Steiermark": "https://www.lfv.steiermark.at/",
+   "Tirol": "https://www.feuerwehr.tirol/",
+   "Vorarlberg": "https://www.lfv-vorarlberg.at/"
+  }
  },
  {
   "typ": "Jagdverbände und Jägerschaften der Länder",
   "gruppe": "Körperschaften öffentlichen Rechts",
   "abschnitt": "Genossenschaften, Verbände und andere",
   "rechtsform": "Die Kärntner Jägerschaft ist eine Körperschaft öffentlichen Rechts",
-  "anzahl": 6,
+  "anzahl": 7,
   "anzahl_quelle": "je ein Landesgesetz",
   "anzahl_url": null,
   "stand": "2026-12-24",
@@ -1389,6 +1550,13 @@
     "wortlaut": "Die Salzburger Jägerschaft ist eine Körperschaft des öffentlichen Rechts"
    },
    {
+    "land": "Steiermark",
+    "gesetz": "Steiermärkisches Jagdgesetz 1986",
+    "paragraph": "§ 43",
+    "dok": "LST40033394",
+    "wortlaut": "Der Steirischen Landesjägerschaft kommt Rechtspersönlichkeit zu."
+   },
+   {
     "land": "Tirol",
     "gesetz": "Jagdgesetz 2004, Tiroler",
     "paragraph": "§ 57",
@@ -1409,10 +1577,21 @@
    "Niederösterreich",
    "Oberösterreich",
    "Salzburg",
+   "Steiermark",
    "Tirol",
    "Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "In der Steiermark nennt das Gesetz sie „Einrichtung öffentlichen Rechtes“. In Vorarlberg ist die Jägerschaft nach dem Gesetz ein Verein, im Burgenland wurde der Landesjagdverband aufgelöst.",
+  "mindestens": false,
+  "namen_web": {
+   "Steiermark": "https://www.jagd-stmk.at/",
+   "Wien": "https://jagd-wien.at/",
+   "Kärnten": "https://www.kaerntner-jaegerschaft.at/",
+   "Oberösterreich": "https://www.ooeljv.at/",
+   "Salzburg": "https://www.sbg-jaegerschaft.at/",
+   "Tirol": "https://www.tjv.at/",
+   "Niederösterreich": "https://www.noejagdverband.at/"
+  }
  },
  {
   "typ": "Landesfischereiverbände",
@@ -1457,7 +1636,9 @@
    "Salzburg",
    "Tirol"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Fischereirevierverbände",
@@ -1475,14 +1656,16 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Landessportorganisationen",
   "gruppe": "Körperschaften öffentlichen Rechts",
   "abschnitt": "Genossenschaften, Verbände und andere",
   "rechtsform": "Sie ist eine Körperschaft öffentlichen Rechts",
-  "anzahl": 3,
+  "anzahl": 4,
   "anzahl_quelle": "je ein Landesgesetz",
   "anzahl_url": null,
   "stand": "2026-12-24",
@@ -1504,15 +1687,25 @@
     "paragraph": "§ 5",
     "dok": "LST40018962",
     "wortlaut": "Die Landessportorganisation ist eine Körperschaft öffentlichen Rechts"
+   },
+   {
+    "land": "Wien",
+    "gesetz": "Landessportgesetz für Wien",
+    "paragraph": "§ 1",
+    "dok": "LWI40003662",
+    "wortlaut": "Die Landessportorganisation Wien ist eine Körperschaft öffentlichen Rechtes"
    }
   ],
   "webseite": null,
   "namen": [
    "Oberösterreich",
    "Salzburg",
-   "Steiermark"
+   "Steiermark",
+   "Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Berg- und Schiführerverbände",
@@ -1557,7 +1750,9 @@
    "Tirol",
    "Vorarlberg"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Schilehrerverbände",
@@ -1602,7 +1797,9 @@
    "Tirol",
    "Vorarlberg"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Berg- und Naturwachten",
@@ -1639,7 +1836,9 @@
    "Steiermark",
    "Tirol"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Abfallverbände",
@@ -1657,7 +1856,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Hegegemeinschaften (Salzburg)",
@@ -1675,25 +1876,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
- },
- {
-  "typ": "Landesverband „Burgenland Tourismus“",
-  "gruppe": "Körperschaften öffentlichen Rechts",
-  "abschnitt": "Genossenschaften, Verbände und andere",
-  "rechtsform": "Der Landesverband „Burgenland Tourismus“ ist eine Körperschaft öffentlichen Rechts",
-  "anzahl": 1,
-  "anzahl_quelle": "Gesetzestext",
-  "anzahl_url": null,
-  "stand": "2026-12-24",
-  "gesetz": "Burgenländisches Tourismusgesetz 1992",
-  "paragraph": "§ 17",
-  "dok": "LBG40014484",
-  "land": "Burgenland",
-  "weitere": [],
-  "webseite": null,
-  "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gemeindewasserleitungsverband der Triestingtal- und Südbahngemeinden",
@@ -1711,7 +1896,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Ethikkommission für Krankenanstalten und Pflegeheime (Vorarlberg)",
@@ -1729,7 +1916,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Weinkomitees (nationales und regionale)",
@@ -1747,7 +1936,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Verband der Tanzlehrer Steiermarks",
@@ -1765,7 +1956,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Sparkassen-Prüfungsverband",
@@ -1783,7 +1976,9 @@
   "weitere": [],
   "webseite": "https://s-pv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Marchfeldkanal-Betriebsgesellschaft",
@@ -1801,7 +1996,9 @@
   "weitere": [],
   "webseite": "https://www.marchfeldkanal.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Nationalparkgesellschaft Neusiedler See-Seewinkel",
@@ -1819,7 +2016,9 @@
   "weitere": [],
   "webseite": "https://www.nationalparkneusiedlersee.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Personalvertretungen mit eigener Körperschaft (Land und Gemeinden)",
@@ -1859,7 +2058,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Universitäten nach dem Universitätsgesetz",
@@ -1908,7 +2109,9 @@
    "Akademie der bildenden Künste Wien",
    "Universität für Weiterbildung Krems"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Interdisciplinary Transformation University (IT:U)",
@@ -1926,7 +2129,9 @@
   "weitere": [],
   "webseite": "https://it-u.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Institute of Science and Technology Austria",
@@ -1944,7 +2149,9 @@
   "weitere": [],
   "webseite": "https://ista.ac.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Agentur für Qualitätssicherung und Akkreditierung (AQ Austria)",
@@ -1962,7 +2169,9 @@
   "weitere": [],
   "webseite": "https://www.aq.ac.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Diplomatische Akademie Wien",
@@ -1980,7 +2189,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gustav Mahler Privatuniversität für Musik (Kärnten)",
@@ -1998,7 +2209,9 @@
   "weitere": [],
   "webseite": "https://www.gmpu.ac.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Abschlussprüferaufsichtsbehörde (APAB)",
@@ -2016,7 +2229,9 @@
   "weitere": [],
   "webseite": "https://www.apab.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Finanzmarktaufsicht (FMA)",
@@ -2034,7 +2249,9 @@
   "weitere": [],
   "webseite": "https://www.fma.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "E-Control",
@@ -2052,7 +2269,9 @@
   "weitere": [],
   "webseite": "https://www.e-control.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesanstalt Statistik Österreich",
@@ -2070,7 +2289,9 @@
   "weitere": [],
   "webseite": "https://www.statistik.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Buchhaltungsagentur des Bundes",
@@ -2088,7 +2309,9 @@
   "weitere": [],
   "webseite": "https://www.bhag.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Justizbetreuungsagentur",
@@ -2106,7 +2329,9 @@
   "weitere": [],
   "webseite": "https://jba.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Arbeitsmarktservice (AMS)",
@@ -2124,7 +2349,9 @@
   "weitere": [],
   "webseite": "https://www.ams.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Agrarmarkt Austria (AMA)",
@@ -2142,7 +2369,9 @@
   "weitere": [],
   "webseite": "https://www.ama.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fachstelle für tiergerechte Tierhaltung und Tierschutz",
@@ -2160,7 +2389,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesstelle für Sektenfragen",
@@ -2178,7 +2409,9 @@
   "weitere": [],
   "webseite": "https://bundesstelle-sektenfragen.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fachstelle für Beteiligung an der Normung",
@@ -2196,7 +2429,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Salzburger Landesumweltanwaltschaft",
@@ -2214,7 +2449,9 @@
   "weitere": [],
   "webseite": "https://www.lua-sbg.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesmuseen",
@@ -2248,7 +2485,16 @@
    "Naturhistorisches Museum",
    "Technisches Museum"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Albertina": "https://www.albertina.at/",
+   "KHM-Museumsverband (Kunsthistorisches Museum, Weltmuseum, Theatermuseum)": "https://www.khm.at/",
+   "MAK – Museum für angewandte Kunst": "https://www.mak.at/",
+   "mumok": "https://www.mumok.at/",
+   "Naturhistorisches Museum": "https://www.nhm.at/",
+   "Technisches Museum": "https://www.technischesmuseum.at/"
+  }
  },
  {
   "typ": "Österreichische Nationalbibliothek",
@@ -2266,7 +2512,9 @@
   "weitere": [],
   "webseite": "https://www.onb.ac.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "KZ-Gedenkstätte Mauthausen",
@@ -2284,7 +2532,9 @@
   "weitere": [],
   "webseite": "https://www.mauthausen-memorial.org/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "GeoSphere Austria",
@@ -2302,7 +2552,9 @@
   "weitere": [],
   "webseite": "https://www.geosphere.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesforschungszentrum für Wald (BFW)",
@@ -2320,7 +2572,9 @@
   "weitere": [],
   "webseite": "https://www.bfw.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichisches Filminstitut",
@@ -2338,7 +2592,9 @@
   "weitere": [],
   "webseite": "https://filminstitut.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Landesmuseum für Kärnten",
@@ -2356,7 +2612,9 @@
   "weitere": [],
   "webseite": "https://landesmuseum.ktn.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Kärntner Landesarchiv",
@@ -2374,7 +2632,9 @@
   "weitere": [],
   "webseite": "https://landesarchiv.ktn.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Museen der Stadt Wien (Wien Museum)",
@@ -2392,7 +2652,9 @@
   "weitere": [],
   "webseite": "https://www.wienmuseum.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "NÖ Landesgesundheitsagentur",
@@ -2410,7 +2672,9 @@
   "weitere": [],
   "webseite": "https://www.landesgesundheitsagentur.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "KABEG (Kärntner Landeskrankenanstalten)",
@@ -2428,7 +2692,9 @@
   "weitere": [],
   "webseite": "https://www.kabeg.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Kärntner Beteiligungsverwaltung",
@@ -2446,7 +2712,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gemeinde-Servicezentrum (Kärnten)",
@@ -2464,7 +2732,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Kärntner Verwaltungsakademie",
@@ -2482,7 +2752,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichischer Rundfunk (ORF)",
@@ -2500,7 +2772,9 @@
   "weitere": [],
   "webseite": "https://der.orf.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Stiftung Forum Verfassung",
@@ -2518,7 +2792,9 @@
   "weitere": [],
   "webseite": "https://forumverfassung.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Nationalstiftung für Forschung, Technologie und Entwicklung",
@@ -2536,7 +2812,9 @@
   "weitere": [],
   "webseite": "https://www.stiftung-fte.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Innovationsstiftung für Bildung",
@@ -2554,7 +2832,9 @@
   "weitere": [],
   "webseite": "https://innovationsstiftung-bildung.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Stipendienstiftung der Republik Österreich",
@@ -2572,7 +2852,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Wissenschaftsfonds (FWF)",
@@ -2590,7 +2872,9 @@
   "weitere": [],
   "webseite": "https://www.fwf.ac.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "ERP-Fonds",
@@ -2608,7 +2892,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Klima- und Energiefonds",
@@ -2626,7 +2912,9 @@
   "weitere": [],
   "webseite": "https://www.klimafonds.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Nationalfonds für Opfer des Nationalsozialismus",
@@ -2644,7 +2932,9 @@
   "weitere": [],
   "webseite": "https://www.nationalfonds.org/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Zukunftsfonds der Republik Österreich",
@@ -2662,7 +2952,9 @@
   "weitere": [],
   "webseite": "https://www.zukunftsfonds-austria.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fonds zur Instandsetzung der jüdischen Friedhöfe",
@@ -2680,7 +2972,9 @@
   "weitere": [],
   "webseite": "https://www.friedhofsfonds.org/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Künstler-Sozialversicherungsfonds",
@@ -2698,7 +2992,9 @@
   "weitere": [],
   "webseite": "https://www.ksvf.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Insolvenz-Entgelt-Fonds",
@@ -2716,7 +3012,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Sozial- und Weiterbildungsfonds (Leiharbeit)",
@@ -2734,7 +3032,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "IVF-Fonds",
@@ -2752,7 +3052,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fonds für Arbeitskräfte im Tourismus",
@@ -2770,7 +3072,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Unterstützungsfonds für Alleinerziehende",
@@ -2788,7 +3092,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fonds zur Armutsbekämpfung und Sozialen Innovation",
@@ -2806,7 +3112,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Anerkennungsfonds für Freiwilligenarbeit",
@@ -2824,7 +3132,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Auslandsösterreicher-Fonds",
@@ -2842,7 +3152,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Privatkrankenanstalten-Finanzierungsfonds",
@@ -2860,7 +3172,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Ausgleichstaxfonds",
@@ -2878,7 +3192,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Reservefonds für Familienbeihilfen",
@@ -2896,7 +3212,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Binnenschifffahrtsfonds",
@@ -2914,7 +3232,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Salzburger Festspielfonds",
@@ -2932,7 +3252,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Linzer Hochschulfonds",
@@ -2950,7 +3272,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gesundheitsfonds der Länder",
@@ -3035,7 +3359,9 @@
    "Vorarlberg",
    "Wien"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Tierseuchen- und Tiergesundheitsfonds",
@@ -3072,7 +3398,9 @@
    "Tirol",
    "Vorarlberg"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Patientenentschädigungsfonds",
@@ -3125,7 +3453,9 @@
    "Steiermark",
    "Tirol"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Nationalpark- und Biosphärenparkfonds",
@@ -3158,7 +3488,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": "In Kärnten gibt es je Nationalpark und Biosphärenpark einen eigenen Fonds."
+  "anmerkung": "In Kärnten gibt es je Nationalpark und Biosphärenpark einen eigenen Fonds.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Kurfonds",
@@ -3184,7 +3516,9 @@
   ],
   "webseite": null,
   "namen": [],
-  "anmerkung": "Je anerkanntem Kurort ein Fonds."
+  "anmerkung": "Je anerkanntem Kurort ein Fonds.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Weitere Fonds in Kärnten",
@@ -3253,7 +3587,9 @@
    "Wohn- und Siedlungsfonds",
    "Wirtschaftsförderungsfonds"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Weitere Fonds in Niederösterreich",
@@ -3298,7 +3634,9 @@
    "Schul- und Kindergartenfonds",
    "Wasserwirtschaftsfonds"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Weitere Fonds in Salzburg",
@@ -3351,14 +3689,16 @@
    "Altstadterhaltungsfonds",
    "Wachstumsfonds"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Weitere Fonds in Tirol",
   "gruppe": "Stiftungen und Fonds",
   "abschnitt": "Fonds der Länder",
   "rechtsform": "besitzt Rechtspersönlichkeit",
-  "anzahl": 4,
+  "anzahl": 5,
   "anzahl_quelle": "je ein Landesgesetz",
   "anzahl_url": null,
   "stand": "2026-12-24",
@@ -3387,6 +3727,13 @@
     "paragraph": "§ 43",
     "dok": "LTI40049646",
     "wortlaut": "Der Fonds besitzt Rechtspersönlichkeit"
+   },
+   {
+    "land": "Tirol",
+    "gesetz": "Gemeinde-Investitionsfonds, Gesetz über den",
+    "paragraph": "§ 1",
+    "dok": "LTI40055490",
+    "wortlaut": "Der Fonds besitzt Rechtspersönlichkeit"
    }
   ],
   "webseite": null,
@@ -3394,9 +3741,12 @@
    "Landeskulturfonds",
    "Landeswohnbaufonds",
    "Bodenfonds",
-   "Tourismusförderungsfonds"
+   "Tourismusförderungsfonds",
+   "Gemeinde-Investitionsfonds"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Weitere Fonds in Vorarlberg",
@@ -3425,7 +3775,9 @@
    "Rettungsfonds",
    "Sozialfonds"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Weitere Fonds in der Steiermark und in Oberösterreich",
@@ -3462,7 +3814,9 @@
    "Landwirtschaftlicher Grundauffangfonds (Steiermark)",
    "Landwirtschaftlicher Siedlungsfonds für Oberösterreich"
   ],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": true,
+  "namen_web": {}
  },
  {
   "typ": "Gemeindefonds im Burgenland",
@@ -3480,7 +3834,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Tiroler Landesgedächtnisstiftung",
@@ -3498,7 +3854,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "ÖBB-Holding AG",
@@ -3516,7 +3874,9 @@
   "weitere": [],
   "webseite": "https://holding.oebb.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "ÖBB-Personenverkehr AG",
@@ -3534,7 +3894,9 @@
   "weitere": [],
   "webseite": "https://personenverkehr.oebb.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "ÖBB-Infrastruktur AG",
@@ -3552,7 +3914,9 @@
   "weitere": [],
   "webseite": "https://infrastruktur.oebb.at/",
   "namen": [],
-  "anmerkung": "Das Gesetz ordnete die Gründung der ÖBB-Infrastruktur Betrieb AG an; heute spricht es von der ÖBB-Infrastruktur AG (§ 31)."
+  "anmerkung": "Das Gesetz ordnete die Gründung der ÖBB-Infrastruktur Betrieb AG an; heute spricht es von der ÖBB-Infrastruktur AG (§ 31).",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "ASFINAG",
@@ -3570,7 +3934,9 @@
   "weitere": [],
   "webseite": "https://www.asfinag.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "via donau",
@@ -3588,7 +3954,9 @@
   "weitere": [],
   "webseite": "https://www.viadonau.org/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Schienen-Control GmbH",
@@ -3606,7 +3974,9 @@
   "weitere": [],
   "webseite": "https://www.schienencontrol.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Rundfunk und Telekom Regulierungs-GmbH (RTR)",
@@ -3624,7 +3994,9 @@
   "weitere": [],
   "webseite": "https://www.rtr.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesrechenzentrum GmbH",
@@ -3642,7 +4014,9 @@
   "weitere": [],
   "webseite": "https://www.brz.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Beteiligungs AG (ÖBAG)",
@@ -3660,7 +4034,9 @@
   "weitere": [],
   "webseite": "https://oebag.gv.at/",
   "namen": [],
-  "anmerkung": "Entstand durch die vom Gesetz angeordnete Umwandlung der ÖBIB."
+  "anmerkung": "Entstand durch die vom Gesetz angeordnete Umwandlung der ÖBIB.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "ABBAG – Abbaumanagementgesellschaft des Bundes",
@@ -3678,7 +4054,9 @@
   "weitere": [],
   "webseite": "https://www.abbag.at/",
   "namen": [],
-  "anmerkung": "Entstand durch die vom Gesetz angeordnete Umwandlung."
+  "anmerkung": "Entstand durch die vom Gesetz angeordnete Umwandlung.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Austria Wirtschaftsservice (aws)",
@@ -3696,7 +4074,9 @@
   "weitere": [],
   "webseite": "https://www.aws.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Bundesforste AG",
@@ -3714,7 +4094,9 @@
   "weitere": [],
   "webseite": "https://www.bundesforste.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "IEF-Service GmbH",
@@ -3732,7 +4114,9 @@
   "weitere": [],
   "webseite": "https://www.insolvenzentgelt.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Forschungsförderungsgesellschaft (FFG)",
@@ -3750,7 +4134,9 @@
   "weitere": [],
   "webseite": "https://www.ffg.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "OeAD-GmbH",
@@ -3768,7 +4154,9 @@
   "weitere": [],
   "webseite": "https://oead.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Bibliothekenverbund und Service GmbH",
@@ -3786,7 +4174,9 @@
   "weitere": [],
   "webseite": "https://www.obvsg.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Gesundheit Österreich GmbH",
@@ -3804,7 +4194,9 @@
   "weitere": [],
   "webseite": "https://goeg.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "AGES (Gesundheit und Ernährungssicherheit)",
@@ -3822,7 +4214,9 @@
   "weitere": [],
   "webseite": "https://www.ages.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Gesellschaft für Qualitätssicherung in der Medizin",
@@ -3840,7 +4234,9 @@
   "weitere": [],
   "webseite": "https://www.oeqmed.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesagentur für Betreuungs- und Unterstützungsleistungen (BBU)",
@@ -3858,7 +4254,9 @@
   "weitere": [],
   "webseite": "https://www.bbu.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Umweltbundesamt",
@@ -3876,7 +4274,9 @@
   "weitere": [],
   "webseite": "https://www.umweltbundesamt.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Gesellschaft für Entwicklungszusammenarbeit (ADA)",
@@ -3894,7 +4294,9 @@
   "weitere": [],
   "webseite": "https://www.entwicklung.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundes-Sport GmbH",
@@ -3912,7 +4314,9 @@
   "weitere": [],
   "webseite": "https://www.bundes-sport-gmbh.at/",
   "namen": [],
-  "anmerkung": "Entstand durch die vom Gesetz angeordnete Umwandlung eines Fonds. Das Gesetz nennt sie eine juristische Person öffentlichen Rechts."
+  "anmerkung": "Entstand durch die vom Gesetz angeordnete Umwandlung eines Fonds. Das Gesetz nennt sie eine juristische Person öffentlichen Rechts.",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Spanische Hofreitschule – Lipizzanergestüt Piber",
@@ -3930,7 +4334,9 @@
   "weitere": [],
   "webseite": "https://www.srs.at/",
   "namen": [],
-  "anmerkung": "Die einzige Bestimmung im RIS, die eine „Gesellschaft öffentlichen Rechts“ nennt."
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Tirol Kliniken GmbH",
@@ -3948,7 +4354,9 @@
   "weitere": [],
   "webseite": "https://www.tirol-kliniken.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Burgenländische Mobilitätsorganisationsgesellschaft",
@@ -3966,7 +4374,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Austro Control",
@@ -3984,7 +4394,9 @@
   "weitere": [],
   "webseite": "https://www.austrocontrol.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreichische Bundesfinanzierungsagentur (OeBFA)",
@@ -4002,7 +4414,9 @@
   "weitere": [],
   "webseite": "https://www.oebfa.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundesbeschaffung GmbH",
@@ -4020,7 +4434,9 @@
   "weitere": [],
   "webseite": "https://www.bbg.gv.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Schönbrunner Tiergarten-GmbH",
@@ -4038,7 +4454,9 @@
   "weitere": [],
   "webseite": "https://www.zoovienna.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Schloß Schönbrunn Kultur- und Betriebsges.m.b.H.",
@@ -4056,7 +4474,9 @@
   "weitere": [],
   "webseite": "https://www.schoenbrunn.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "MuseumsQuartier-Errichtungs- und BetriebsgesmbH",
@@ -4074,7 +4494,9 @@
   "weitere": [],
   "webseite": "https://www.mqw.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Österreich Institut GmbH",
@@ -4092,7 +4514,9 @@
   "weitere": [],
   "webseite": "https://www.oesterreichinstitut.com/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Nationalpark Thayatal GmbH",
@@ -4110,7 +4534,9 @@
   "weitere": [],
   "webseite": "https://www.np-thayatal.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Nationalpark Donau-Auen GmbH",
@@ -4128,7 +4554,9 @@
   "weitere": [],
   "webseite": "https://www.donauauen.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "One Mobility GmbH",
@@ -4146,7 +4574,9 @@
   "weitere": [],
   "webseite": "https://www.one-mobility.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Monopolverwaltung GmbH",
@@ -4164,7 +4594,9 @@
   "weitere": [],
   "webseite": "https://www.mvg.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Landwirtschaftliche Bundesversuchswirtschaften GmbH",
@@ -4182,7 +4614,9 @@
   "weitere": [],
   "webseite": "https://www.bvw.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Bundessporteinrichtungen GmbH",
@@ -4200,7 +4634,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Landesimmobilien-Bau- und Sanierungs-GmbH (Tirol)",
@@ -4218,7 +4654,9 @@
   "weitere": [],
   "webseite": null,
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Fernpassstraße GmbH",
@@ -4236,7 +4674,9 @@
   "weitere": [],
   "webseite": "https://www.fernpassstrasse.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
  },
  {
   "typ": "Tiroler Landesmuseen-Betriebsgesellschaft",
@@ -4254,6 +4694,160 @@
   "weitere": [],
   "webseite": "https://www.tiroler-landesmuseen.at/",
   "namen": [],
-  "anmerkung": ""
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
+ },
+ {
+  "typ": "Österreichische Akademie der Wissenschaften",
+  "gruppe": "Anstalten und andere juristische Personen öffentlichen Rechts",
+  "abschnitt": "Universitäten und Forschung",
+  "rechtsform": "führt fortan den Namen „Österreichische Akademie der Wissenschaften“",
+  "anzahl": 1,
+  "anzahl_quelle": "Gesetzestext",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "ÖAW-Gesetz",
+  "paragraph": "§ 1",
+  "dok": "NOR40201613",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": null,
+  "namen": [],
+  "anmerkung": "Besteht seit dem Patent von 1847. Das Gesetz nennt keine Rechtsform.",
+  "mindestens": false,
+  "namen_web": {}
+ },
+ {
+  "typ": "Bundestheater-Gesellschaften",
+  "gruppe": "Gesellschaften, zu deren Gründung das Gesetz ermächtigt",
+  "abschnitt": "Kultur, Wissen und Natur",
+  "rechtsform": "wird der Bundeskanzler ermächtigt, im Einvernehmen mit dem Bundesminister für Finanzen folgende Gesellschaften mit beschränkter Haftung",
+  "anzahl": 5,
+  "anzahl_quelle": "Aufzählung in § 3",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "Bundestheaterorganisationsgesetz",
+  "paragraph": "§ 3",
+  "dok": "NOR40173356",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": null,
+  "namen": [
+   "Bundestheater-Holding",
+   "Burgtheater",
+   "Wiener Staatsoper",
+   "Volksoper Wien",
+   "ART for ART Theaterservice"
+  ],
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {
+   "Bundestheater-Holding": "https://www.bundestheater.at/",
+   "Burgtheater": "https://www.burgtheater.at/",
+   "Wiener Staatsoper": "https://www.wiener-staatsoper.at/",
+   "Volksoper Wien": "https://www.volksoper.at/",
+   "ART for ART Theaterservice": "https://artforart.at/"
+  }
+ },
+ {
+  "typ": "Familie & Beruf Management GmbH",
+  "gruppe": "Gesellschaften, die das Gesetz errichtet",
+  "abschnitt": "Wissenschaft, Bildung, Gesundheit, Soziales und Umwelt",
+  "rechtsform": "Es wird die Gesellschaft mit dem Firmenwortlaut „Familie & Beruf Management GmbH“ (im Folgenden: die Gesellschaft) errichtet.",
+  "anzahl": 1,
+  "anzahl_quelle": "Gesetzestext",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "Familie & Beruf Management GmbH",
+  "paragraph": "§ 1",
+  "dok": "NOR40270916",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": "https://www.familieundberuf.at/",
+  "namen": [],
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
+ },
+ {
+  "typ": "Bundespensionskasse AG",
+  "gruppe": "Gesellschaften, zu deren Gründung das Gesetz ermächtigt",
+  "abschnitt": "Verwaltung, Vermögen und Wirtschaft",
+  "rechtsform": "eine Aktiengesellschaft als einziger Gründer zu errichten",
+  "anzahl": 1,
+  "anzahl_quelle": "Gesetzestext",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "Bundespensionskassengesetz",
+  "paragraph": "§ 1",
+  "dok": "NOR40108492",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": "https://bundespensionskasse.at/",
+  "namen": [],
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
+ },
+ {
+  "typ": "Bundesimmobiliengesellschaft mbH (BIG)",
+  "gruppe": "Gesellschaften, die das Gesetz errichtet",
+  "abschnitt": "Verwaltung, Vermögen und Wirtschaft",
+  "rechtsform": "auf Grund des BIG-Gesetzes, BGBl. Nr. 419/1992, errichteten Bundesimmobiliengesellschaft mbH",
+  "anzahl": 1,
+  "anzahl_quelle": "Gesetzestext",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "Bundesimmobiliengesetz",
+  "paragraph": "§ 2",
+  "dok": "NOR40210485",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": "https://www.big.at/",
+  "namen": [],
+  "anmerkung": "Errichtet auf Grund des früheren BIG-Gesetzes; das geltende Gesetz regelt ihre Ausrichtung.",
+  "mindestens": false,
+  "namen_web": {}
+ },
+ {
+  "typ": "Nationalpark Oö. Kalkalpen GmbH",
+  "gruppe": "Gesellschaften, zu deren Gründung das Gesetz ermächtigt",
+  "abschnitt": "Kultur, Wissen und Natur",
+  "rechtsform": "wird ermächtigt, im Einvernehmen mit dem Bundesminister für Finanzen, unter der Beteiligung des Landes Oberösterreich, eine gemeinnützige Gesellschaft mit beschränkter Haftung mit dem Firmennamen \"Nationalpark Oberösterreichische Kalkalpen Gesellschaft m. b. H.\" (im folgenden als \"Nationalparkgesellschaft\" bezeichnet) zu gründen",
+  "anzahl": 1,
+  "anzahl_quelle": "Gesetzestext",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "Nationalpark Oberösterreichische Kalkalpen GmbH",
+  "paragraph": "§ 1",
+  "dok": "NOR12141652",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": "https://www.kalkalpen.at/",
+  "namen": [],
+  "anmerkung": "",
+  "mindestens": false,
+  "namen_web": {}
+ },
+ {
+  "typ": "Nationalpark Gesäuse GmbH",
+  "gruppe": "Gesellschaften, die das Gesetz errichtet",
+  "abschnitt": "Kultur, Wissen und Natur",
+  "rechtsform": "Die Vertragsparteien gründen eine gemeinnützige Gesellschaft mit beschränkter Haftung",
+  "anzahl": 1,
+  "anzahl_quelle": "Gesetzestext",
+  "anzahl_url": null,
+  "stand": "2026-12-24",
+  "gesetz": "Vereinbarung Nationalpark Gesäuse",
+  "paragraph": "Art. 4",
+  "dok": "NOR40046560",
+  "land": "Bund",
+  "weitere": [],
+  "webseite": "https://nationalpark-gesaeuse.at/",
+  "namen": [],
+  "anmerkung": "Angeordnet in einer Vereinbarung zwischen Bund und Steiermark.",
+  "mindestens": false,
+  "namen_web": {}
  }
 ]

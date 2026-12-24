@@ -755,3 +755,5 @@ table.sortierbar thead th { white-space: nowrap; }
 .rs-uebersicht td:last-child { font-size: .92rem; overflow-wrap: anywhere; }
 details.lean-code, details.fachlich { margin: .5rem 0; }
 details.lean-code summary, details.fachlich summary { color: var(--muted); font-size: .92rem; cursor: pointer; }
+
+table.koerperschaften .code-links { font-size: 0.85em; margin-top: 0.25rem; }

@@ -102,7 +102,8 @@ from markdown.extensions.toc import slugify as toc_slugify  # Anker wie im Inhal
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import rechtsprechung_seite  # noqa: E402  (Rechtsprechung als Tabelle und Detailseiten)
-from koerperschaften import KOERPER_GRUPPEN, koerper_laden, koerper_summen, koerper_zahl  # noqa: E402
+from koerperschaften import (KOERPER_GRUPPEN, koerper_ist_mindestens, koerper_laden, koerper_summen, koerper_zahl,
+                             link_zahlen, ziele, zuordnung)  # noqa: E402
 REPO = "https://github.com/haraldschilly/austrian-law-lean"
 TITEL = "Österreichisches Recht in Lean 4"
 
@@ -2155,19 +2156,26 @@ def _gesetze_zahl() -> int:
 
 # --- Körperschaften und Gesellschaften: Daten in site/koerperschaften.json ----------------------------
 
+def koerper_menge(zeilen: list[dict]) -> str:
+    vor = "mindestens " if koerper_ist_mindestens(zeilen) else ""
+    return vor + koerper_zahl(koerper_summen(zeilen)[1])
+
+
 def koerper_uebersicht(zeilen: list[dict]) -> str:
     reihen = []
     for gruppe in KOERPER_GRUPPEN:
-        arten, einrichtungen, ohne = koerper_summen([z for z in zeilen if z["gruppe"] == gruppe])
+        drin = [z for z in zeilen if z["gruppe"] == gruppe]
+        arten, _, ohne = koerper_summen(drin)
         reihen.append(f'<tr><td><a href="#{toc_slugify(gruppe, "-")}">{html.escape(gruppe)}</a></td><td>{arten}</td>'
-                      f'<td>{koerper_zahl(einrichtungen)}</td><td>{ohne}</td></tr>')
-    arten, einrichtungen, ohne = koerper_summen(zeilen)
-    reihen.append(f'<tr><td><b>Zusammen</b></td><td><b>{arten}</b></td><td><b>{koerper_zahl(einrichtungen)}</b></td>'
+                      f'<td>{koerper_menge(drin)}</td><td>{ohne}</td></tr>')
+    arten, _, ohne = koerper_summen(zeilen)
+    reihen.append(f'<tr><td><b>Zusammen</b></td><td><b>{arten}</b></td><td><b>{koerper_menge(zeilen)}</b></td>'
                   f'<td><b>{ohne}</b></td></tr>')
     gemeinden = sum(z["anzahl"] for z in zeilen if z["typ"] == "Gemeinden")
     return ('<table class="koerperschaften-summen"><thead><tr><th>Gruppe</th><th>Arten</th><th>Gezählte Einrichtungen</th>'
             '<th>Arten ohne Zahl</th></tr></thead><tbody>' + "".join(reihen) + "</tbody></table>\n\n"
-            f"Von den gezählten Einrichtungen sind {koerper_zahl(gemeinden)} Gemeinden.")
+            f"Von den gezählten Einrichtungen sind {koerper_zahl(gemeinden)} Gemeinden. „Mindestens“ heißt: Es kann mehr "
+            "geben, als wir gefunden haben.")
 
 
 def koerper_fundstelle(x: dict) -> str:
@@ -2176,15 +2184,17 @@ def koerper_fundstelle(x: dict) -> str:
     return f'<a class="ris" href="{e(ris_url(x["dok"]))}">{e(x["gesetz"])} {e(x["paragraph"])}</a>{ort}'
 
 
-def koerper_tabelle(drin: list[dict]) -> str:
+def koerper_tabelle(drin: list[dict], z_links: dict) -> str:
     """Typ | Anzahl | Gesetz | Webseite; Namen, Wortlaut und Quelle der Zahl zum Aufklappen."""
     e = html.escape
     reihen = []
     for z in drin:
         namen = ""
         if z["namen"]:
-            namen = ("<details><summary>Namen</summary><ul>" + "".join(f"<li>{e(n)}</li>" for n in z["namen"])
-                     + "</ul></details>")
+            web_je = z.get("namen_web") or {}
+            namen = ("<details><summary>Namen</summary><ul>"
+                     + "".join(f'<li><a href="{e(web_je[n])}">{e(n)}</a></li>' if n in web_je else f"<li>{e(n)}</li>"
+                               for n in z["namen"]) + "</ul></details>")
         quelle = e(z["anzahl_quelle"])
         if z["anzahl_url"]:
             quelle = f'<a href="{e(z["anzahl_url"])}">{quelle}</a>, abgerufen am {e(koerper_datum(z["stand"]))}'
@@ -2197,10 +2207,18 @@ def koerper_tabelle(drin: list[dict]) -> str:
         else:
             grundlage = (f"{len(alle)} Fundstellen<details><summary>zeigen</summary><ul>"
                          + "".join(f"<li>{koerper_fundstelle(x)}</li>" for x in alle) + "</ul></details>")
+        lean, bei_uns = ziele(z, z_links)
+        code = [f'<a href="{e(href)}" title="{e(name)}">Lean{f" {i}" if len(lean) > 1 else ""}</a>'
+                for i, (href, name) in enumerate(lean, 1)]
+        code += [f'<a href="{e(href)}">Gesetz bei uns{f": {e(kurz)}" if len(bei_uns) > 1 else ""}</a>'
+                 for href, kurz in bei_uns]
+        if code:
+            grundlage += f'<div class="code-links">{" · ".join(code)}</div>'
         if z["anzahl"] is None:
             anzahl = '<td data-wert="-1"><span class="leer">nicht erhoben</span></td>'
         else:
-            anzahl = f'<td data-wert="{z["anzahl"]}">{koerper_zahl(z["anzahl"])}</td>'
+            vor = "mindestens " if z.get("mindestens") else ""
+            anzahl = f'<td data-wert="{z["anzahl"]}">{vor}{koerper_zahl(z["anzahl"])}</td>'
         web = ""
         if z["webseite"]:
             host = z["webseite"].split("//", 1)[1].rstrip("/").removeprefix("www.")
@@ -2217,7 +2235,11 @@ def koerper_datum(iso: str) -> str:
 
 
 def koerper_listen(zeilen: list[dict]) -> str:
-    teile = []
+    z_links = zuordnung()
+    lean, nur_gesetz, _ = link_zahlen(zeilen, z_links)
+    teile = [f"Der Link „Lean“ führt zu unserem Programmcode, der die genannte Bestimmung erfasst. Das gibt es bei "
+             f"{koerper_zahl(lean)} von {koerper_zahl(len(zeilen))} Zeilen. „Gesetz bei uns“ steht bei "
+             f"{koerper_zahl(nur_gesetz)} weiteren: Dort ist anderes aus dem Gesetz erfasst, nicht diese Bestimmung."]
     for gruppe, satz in KOERPER_GRUPPEN.items():
         teile.append(f"## {gruppe}")
         if satz:
@@ -2225,7 +2247,7 @@ def koerper_listen(zeilen: list[dict]) -> str:
         drin = [z for z in zeilen if z["gruppe"] == gruppe]
         for abschnitt in dict.fromkeys(z["abschnitt"] for z in drin):
             teile.append(f"### {abschnitt}")
-            teile.append(koerper_tabelle([z for z in drin if z["abschnitt"] == abschnitt]))
+            teile.append(koerper_tabelle([z for z in drin if z["abschnitt"] == abschnitt], z_links))
     return "\n\n".join(teile)
 
 

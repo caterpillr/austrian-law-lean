@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline-Prüfung von site/koerperschaften.json: Pflichtfelder, eindeutige Typen, bekannte Gruppen, Dokumentnummern des RIS,
-https-Adressen, Webseite nur bei Einzelstücken, Zahl der Namen passt zur Anzahl. Die Summen der Seite rechnet
+https-Adressen, Webseite nur bei Einzelstücken, Zahl der Namen passt zur Anzahl, jeder abgeleitete Link zum Code und zu
+den Gesetzesseiten hat ein Ziel. Die Summen der Seite rechnet
 site/build.py (tools/koerperschaften.py) aus denselben Daten."""
 import json
 import re
@@ -47,6 +48,13 @@ def pruefe(zeilen: list, gruppen) -> list[str]:
         for url in (z.get("webseite"), z.get("anzahl_url")):
             if url and not (url.startswith("https://") and "utm_" not in url and "?" not in url):
                 fehler.append(f"{wo}: Adresse ohne https oder mit Parametern: {url}")
+        if not isinstance(z.get("mindestens", False), bool) or (z.get("mindestens") and n is None):
+            fehler.append(f"{wo}: mindestens braucht wahr/falsch und eine Anzahl")
+        for name, url in (z.get("namen_web") or {}).items():
+            if name not in namen:
+                fehler.append(f"{wo}: Webseite zu unbekanntem Namen {name!r}")
+            if not (url.startswith("https://") and "utm_" not in url and "?" not in url):
+                fehler.append(f"{wo}: Adresse ohne https oder mit Parametern: {url}")
         if z.get("webseite") and n != 1:
             fehler.append(f"{wo}: Webseite nur bei Einzelstücken")
     for gruppe in gruppen:
@@ -56,7 +64,10 @@ def pruefe(zeilen: list, gruppen) -> list[str]:
 
 
 def main() -> int:
-    fehler = pruefe(koerperschaften.koerper_laden(), koerperschaften.KOERPER_GRUPPEN)
+    zeilen = koerperschaften.koerper_laden()
+    fehler = pruefe(zeilen, koerperschaften.KOERPER_GRUPPEN)
+    if not fehler:
+        fehler = koerperschaften.pruefe_links(zeilen, koerperschaften.zuordnung())
     for f in fehler:
         print(f)
     return 1 if fehler else 0
