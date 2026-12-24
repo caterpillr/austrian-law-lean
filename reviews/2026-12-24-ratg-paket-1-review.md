@@ -163,3 +163,7 @@ ergänzt, das Ergebnis bleibt offen.
 beiden gültigen sind getötet.
 
 **Offen:** Kein Gate und kein Vollbau (Auftrag).
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `d69f634ad`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
