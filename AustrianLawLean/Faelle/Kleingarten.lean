@@ -26,6 +26,8 @@ am 5. Juli 2027.
   § 13 (265 m³, 5,50 m) und die Abstände sind eingehalten. Dazu scheitert die Terrasse am Drittel (unten).
 * **Der Balkon zählt zum Teil (§ 12 Abs 5, `variante_passt`):** Verkleinert die Eigentümerin das Haus auf 44 m², kommen vom Balkon nur die
   20 cm über 1,20 m dazu, mal 5 m Länge: 1 m². Die bebaute Fläche ist dann genau 45 m². Mit 1 cm² mehr Haus wäre sie zu groß.
+  Das gilt nur nach der Lesart, dass bloß der Streifen über der Grenze zählt. Zählt der ganze Balkon (7 m²), sind es 51 m²
+  (`variante_haengt_an_lesart`, offene Frage, Issue #1058).
 * **Die Terrasse scheitert an beiden Grenzen des § 16, am Drittel deutlicher (`variante_passt`, `terrasse`):** Nach § 16 Abs 2
   darf die Terrasse zwei Drittel der bebauten Fläche des Hauses haben, beim 44-m²-Haus 29,3333 m²; 30 m² sind zu viel
   (Lesart: Bezug ist die Fläche des Hauses selbst, ohne den zugerechneten Balkon; mit 45 m² wären 30 m² genau zulässig, am
@@ -98,6 +100,17 @@ theorem variante_passt :
     maengel garten (vorhaben (quadratmeter 44 + 1) (quadratmeter 16)) = [.bebauteFlaeche, .gaertnerischeFlaeche] ∧
     zulaessigkeit garten (vorhaben (quadratmeter 44) (quadratmeter 16)) .offen = .offen ∧
     zulaessigkeit garten (vorhaben (quadratmeter 44) (quadratmeter 16)) .ja = .ja := by
+  decide
+
+/-- **Die Variante hängt an der Lesart zum Balkon** (§ 12 Abs 5, Issue #1058): Zählt der überschreitende Balkon ganz, sind es
+    mit 44 m² Haus 51 m² statt 45 m², und die Fläche ist zu groß. Unter beiden Lesarten passt ein Haus bis 38 m²; 1 cm² mehr,
+    und das Ergebnis ist bis einschließlich 44 m² offen; darüber passt es nach keiner. -/
+theorem variante_haengt_an_lesart :
+    bebauteFlaecheNach .ganzerBauteil (vorhaben (quadratmeter 44) (quadratmeter 16)) = quadratmeter 51 ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 44) (quadratmeter 16)) = .offen ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 38) (quadratmeter 16)) = .ja ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 38 + 1) (quadratmeter 16)) = .offen ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 44 + 1) (quadratmeter 16)) = .nein := by
   decide
 
 /-- Terrasse neben dem 44-m²-Haus: 30 m² verletzen § 16 Abs 2 (höchstens 29,3333 m²; mit 45 m² als Bezug wären sie genau
