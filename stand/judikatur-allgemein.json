@@ -1714,6 +1714,22 @@
       "dateien": [
         "AustrianLawLean/BgldVergRSG/Nachpruefung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §15n",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
+      ]
     }
   ]
 }
