@@ -1,5 +1,6 @@
 import AustrianLawLean.HGG.Familienunterhalt
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Heeresgebühren: Einkommensbemessung Selbständiger und gemischter Einkommen, Kürzung und Vorrang beim Familienunterhalt (§§ 26, 27, 28, 30, 38 HGG 2001)
@@ -11,8 +12,8 @@ Gesetzesnummer `20001214`: § 26 (`NOR40262482`), § 27 (`NOR40017195`), § 28 (
 ## Geltungsbeginn
 
 § 27 gilt seit 2001, § 28 seit 1. 1. 2010 (§ 60 Abs 2k), § 30 Abs 5 seit 1. 1. 2014 (Abs 2p), § 38 Abs 4 und 5 seit
-1. 12. 2019 (Abs 2t), § 26 Abs 1 in der geltenden Formulierung seit 1. 9. 2024 (Abs 2x). Die Funktionen führen keinen
-Stichtag; sie gelten für Einberufungen ab dem 1. 9. 2024.
+1. 12. 2019 (Abs 2t), § 26 Abs 1 in der geltenden Formulierung seit 1. 9. 2024 (Abs 2x). Nur `basis` führt einen Stichtag (für die
+Entschädigung ab 1. 12. 2019); die übrigen Funktionen führen keinen und gelten für Einberufungen ab dem 1. 9. 2024.
 
 Zitate:
 * **§ 27 Abs 3 (Satz 2):** „Liegt eine solche Erklärung nicht vor, so ist zunächst die Mindestbemessungsgrundlage
@@ -42,9 +43,9 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 26 (4 Tref
 
 ## Befunde
 
-* Wo keine Unterlage vorliegt, gehen §§ 27 und 38 verschiedene Wege: Familienunterhalt zunächst nach der
-  Mindestbemessungsgrundlage, Entschädigung erst nach der Steuererklärung (`ohne_erklaerung_unterschied`).
-* Bei gemischtem Einkommen ohne Unterlage für die selbständige Seite zählt vorläufig nur das Einkommen aus nicht
+* Bei erstmaliger Veranlagung ohne Unterlage für das maßgebliche Jahr gehen §§ 27 und 38 verschiedene Wege:
+  Familienunterhalt zunächst nach der Mindestbemessungsgrundlage, Entschädigung erst nach der Steuererklärung (`ohne_erklaerung_unterschied`).
+* Bei gemischtem Einkommen ohne Unterlage für die selbständige Seite in den Fällen des § 27 Abs 3 und 4 zählt vorläufig nur das Einkommen aus nicht
   selbständiger Arbeit, nicht die Mindestbemessungsgrundlage allein (`gemischt_vorlaeufig`).
 * Der zweite Antragsteller bekommt nie mehr als seinen eigenen Anspruch (`zweiter_hoechstens_eigener`).
 
@@ -65,6 +66,7 @@ namespace AustrianLawLean.HGG.Einkommen
 open GehG.Bezuege (rundeKaufm)
 open HGG.Familienunterhalt (grundbetrag)
 open Grundlagen Grundlagen.Datum
+open Grundlagen.Wertung (Wertung)
 
 /-! ## § 26 Abs 2, 4 und 6: nicht selbständig Erwerbstätige -/
 
@@ -79,6 +81,8 @@ structure Monat where
     vorhanden sind.
     @key 20001214/p26/abs2
     @nicht-modelliert 20001214/p26/abs1: Grundbetrag und Zuschläge stehen in `HGG.Familienunterhalt`.
+    Annahme: § 26 Abs 2 lässt nur die Zeiten ohne vollen Lohn außer Betracht und ersetzt sie im fehlenden Ausmaß; das Modell
+    rechnet in ganzen Monaten und verwirft einen Monat mit einer solchen Zeit ganz.
     @nicht-modelliert 20001214/p26/abs3: welche Bezüge und Abzüge zum Nettoeinkommen gehören, entscheidet der Aufrufer; die Monatsbeträge sind Eingaben.
     @nicht-modelliert 20001214/p26/abs5: die Zuschläge für sonstige Bezüge stehen in `HGG.Familienunterhalt`. -/
 def dreiMonate (antrag : Bool) (monate : List Monat) : Option (List Nat) :=
@@ -99,8 +103,13 @@ def familienbetrieb (kvBezug : Option Nat) (mindest : Nat) : Nat := kvBezug.getD
 /-- § 26 Abs 6: Für veranlagte Unselbständige ohne eigenes Verschulden ohne Arbeitgeberbestätigung gelten die Regeln der
     Selbständigen.
     @key 20001214/p26/abs6 -/
-def selbstaendigenRegeln (veranlagt bestaetigungFehlt ohneVerschulden : Bool) : Bool :=
-  veranlagt && bestaetigungFehlt && ohneVerschulden
+def selbstaendigenRegeln (veranlagt bestaetigungFehlt : Bool) (verschuldet : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (veranlagt && bestaetigungFehlt)) verschuldet.nicht
+
+/-- § 26 Abs 6: Ohne Verschulden gelten die Regeln der Selbständigen, mit Verschulden nicht, ungeklärt bleibt es offen. -/
+theorem selbstaendigenRegeln_beispiele :
+    selbstaendigenRegeln true true .nein = .ja ∧ selbstaendigenRegeln true true .ja = .nein ∧
+    selbstaendigenRegeln true true .offen = .offen ∧ selbstaendigenRegeln false true .nein = .nein := by decide
 
 /-! ## §§ 27 und 38: die Unterlage für selbständig Erwerbstätige -/
 
@@ -143,7 +152,8 @@ inductive Veranlagung where
 
 /-- §§ 27 Abs 1, 3, 4 und 38 Abs 1, 3, 4. Bei `erstmalsLaufendesJahr` sind die Felder `…Vorjahr` die Unterlagen des laufenden
     Jahres. Ohne jede Unterlage gilt beim Familienunterhalt die Mindestbemessungsgrundlage (§ 29 Abs 2). Vor dem 1. 12. 2019 ist
-    für die Entschädigung die frühere Fassung maßgeblich. `vorWirksamkeitAufgenommen`: die Tätigkeit wurde vor dem Wehrdienst aufgenommen (Abs 4).
+    für die Entschädigung die frühere Fassung maßgeblich. `vorWirksamkeitAufgenommen`: beim Familienunterhalt wurde die Tätigkeit vor der Wirksamkeit der Einberufung aufgenommen
+    (§ 27 Abs 4, § 23 Abs 3), bei der Entschädigung vor dem Antritt des Wehrdienstes (§ 38 Abs 4).
     @key 20001214/p27/abs3
     @key 20001214/p27/abs4
     @key 20001214/p38/abs3
@@ -265,7 +275,7 @@ theorem kuerzen_nie_ueber_grenze (bg : Nat) (l : List Nat) : (kuerzen bg l).sum 
     exact h _ _ l
 
 /-- Ehegatte 50 vH und vier weitere Personen zu je 10 vH sind 90 vH; gekürzt auf 80 vH. -/
-theorem kuerzung_hoechstens :
+theorem hgg_kuerzung_hoechstens :
     (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]) = [88888, 17777, 17777, 17777, 17777] ∧
     (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]).sum = 159996 ∧
     kuerzen 200000 [100000, 20000, 20000, 20000] = [100000, 20000, 20000, 20000] := by decide

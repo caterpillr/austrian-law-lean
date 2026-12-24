@@ -45,21 +45,27 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). §§ 19 und 22 bis 24 haben nur
 die ursprüngliche Fassung (seit 1. 7. 1970). Die Fristen rechnen mit dem Kalender `Grundlagen.Fristende.argKalender`;
 die Tageszählung rechnet ab dem 1. Jänner 2000: Für
-frühere Tage geben die Fristfunktionen `none` bzw. `offen`, obwohl das Gesetz seit 1970 gilt.
+frühere Tage geben die Fristfunktionen `none` bzw. `offen`, obwohl das Gesetz seit 1970 gilt. Ausgenommen ist
+`titelAusserKraft`, das nur Kalendermonate zählt.
+
+## Rechtsprechung
+
+Abgefragt am 24. Dezember 2026 (RIS-Webseite, Justiz): Norm „HbG §23“ und „HbG §24“, keine Treffer.
 
 ## Befunde
 
-* **14 statt vier Wochen** (`einwendungen_beispiele`): § 22 Abs 2 HbG gibt dem Hausbesorger 14 Tage für Einwendungen (ab
+* **14 statt vier Wochen** (`hbg_einwendungen_beispiele`): § 22 Abs 2 HbG gibt dem Hausbesorger 14 Tage für Einwendungen (ab
   Zustellung), endet das auf einen Samstag, Sonntag, Feiertag oder Karfreitag, am nächsten Werktag (§ 126 Abs 2 ZPO).
 * **Weiterdienst schließt die Teilung aus** (`teilraeumung_nie_bei_weiterdienst`, `tod_teilraeumung_nie_bei_weiterdienst`): Während
   der Hauseigentümer die Dienste weiter verlangt (Kündigung) oder die Hinterbliebenen sie verrichten (Tod), kann er nicht auf einen
   Teil der Wohnung beschränken.
-* **Widerruf** (`widerruf_beispiele`): Er braucht den Antrag des Hauseigentümers und die laufende Verlängerung; die
+* **Widerruf** (`hbg_widerruf_beispiele`): Er braucht den Antrag des Hauseigentümers und die laufende Verlängerung; die
   Dienstverweigerung zählt, wenn die Dienste verlangt waren (**Lesart**), ein während der Verlängerung eingetretener
   Entlassungsgrund nach § 20 auch ohne dieses Verlangen.
 
 ## Nicht modelliert
 
+* § 23 Abs 8 (kein Kostenersatz zwischen den Parteien).
 * Ob eine Wohnung Ersatz und „offenbar unzulänglich“ ist, ob die Umstände die Verzögerung zulassen: Wertungen (Eingaben).
 * § 22 Abs 3 (Exekutionstitel nach § 1 Z 4 EO) und die Anwendung der §§ 562 bis 564 und 567 bis 575 ZPO.
 * Die Rekursfrist nach § 23 Abs 6, wenn sie in eine Zeit des § 222 ZPO fällt: Ob die Hemmung in diesem Verfahren gilt, ist nicht
@@ -69,7 +75,7 @@ frühere Tage geben die Fristfunktionen `none` bzw. `offen`, obwohl das Gesetz s
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19 Abs 2, 22 bis 24 HbG | `teilraeumung_nie_bei_weiterdienst`, `verlaengerung_nie_bei_feststehendem_mangel`, `einwendungen_beispiele`
+-- Modultabelle: §§ 19 Abs 2, 22 bis 24 HbG | `teilraeumung_nie_bei_weiterdienst`, `verlaengerung_nie_bei_feststehendem_mangel`, `hbg_einwendungen_beispiele`
 
 namespace AustrianLawLean.HbG.Raeumung
 
@@ -111,7 +117,7 @@ set_option maxRecDepth 20000 in
 /-- **Beispiele (Grenzen):** Zustellung am Montag, 2. März 2026: letzter Tag 16. März, der 17. ist zu spät. Zustellung am
     Freitag, 20. März 2026: der 14. Tag ist Karfreitag, 3. April, die Frist endet am Dienstag, 7. April (Ostermontag am 6.).
     Zustellung vor 2000: nicht gerechnet. -/
-theorem einwendungen_beispiele :
+theorem hbg_einwendungen_beispiele :
     einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
     einwendungenRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = some .ja ∧
@@ -127,6 +133,11 @@ def raeumungsfristEnde (a : Aufloesung) (aufgeloestAm : Datum) : Option Ende :=
   else (HbG.Beendigung.raeumungsfristTage a).map (fun n => Regel.zivilrecht.ende argKalender (Datum.toTag aufgeloestAm + n))
 
 set_option maxRecDepth 20000 in
+/-- **Sperre vor 2000:** Die Fristfunktionen rechnen dort nicht, ab 1. Jänner 2000 schon. -/
+theorem raeumung_vor_2000 :
+    raeumungsfristEnde .entlassung ⟨1999, 12, 31⟩ = none ∧ (raeumungsfristEnde .entlassung ⟨2000, 1, 1⟩).isSome = true := by
+  decide
+
 /-- **Beispiel:** Entlassung am Montag, 2. März 2026: Räumung bis Montag, 16. März; nach Kündigung nennt das Gesetz keine Frist. -/
 theorem raeumungsfrist_beispiele :
     (raeumungsfristEnde .entlassung ⟨2026, 3, 2⟩).map (·.spaet) = some (Datum.toTag ⟨2026, 3, 16⟩) ∧
@@ -136,10 +147,12 @@ theorem raeumungsfrist_beispiele :
 
 /-- § 23 Abs 2 Satz 1: Ist der Antrag rechtzeitig? `ja`, wenn er die Vorlaufzeit ohne Verschiebung wahrt
     (`HbG.Beendigung.antragRechtzeitig`). Ob der letzte Tag einer rückwärts gerechneten Frist von einem freien Tag auf den
-    nächsten Werktag rückt, sagt der Text nicht: Liegt der Antrag nur dann rechtzeitig, `offen`; ebenso vor 2000. -/
+    nächsten Werktag rückt, sagt der Text nicht: Liegt der Antrag nur dann rechtzeitig, `offen`; ebenso vor 2000, auch wenn nur
+    der rechnerisch letzte Antragstag vor 2000 liegt. -/
 def antragsfristGewahrt (art : Aufloesung) (antrag ablauf : Datum) : Wertung :=
   if !(zaehlbar antrag && zaehlbar ablauf) then .offen
   else if antragRechtzeitig art antrag ablauf then .ja
+  else if Datum.toTag ablauf < HbG.Beendigung.antragVorlaufTage art then .offen
   else if (Regel.zivilrecht.ende argKalender
       (Datum.toTag ablauf - HbG.Beendigung.antragVorlaufTage art)).rechtzeitig (Datum.toTag antrag) = .nein then .nein
   else .offen
@@ -223,7 +236,7 @@ def neueFristNoetig (widerrufen ursprueglicheFristAbgelaufen : Bool) : Bool := w
 
 /-- **Beispiele (Widerruf):** Verweigerung nach verlangter Weiterleistung; ohne Verlangen nicht (**Lesart**); Entlassungsgrund
     genügt; offener Grund bleibt offen; ohne Antrag oder nach Ende der Verlängerung nie. -/
-theorem widerruf_beispiele :
+theorem hbg_widerruf_beispiele :
     widerruf true true true true .nein = .ja ∧ widerruf true true false true .nein = .nein ∧
     widerruf true true false false .ja = .ja ∧ widerruf true true false false .offen = .offen ∧
     widerruf false true true true .ja = .nein ∧ widerruf true false true true .ja = .nein ∧
@@ -251,7 +264,7 @@ def titelAusserKraft (beginn : Datum) : Datum := Datum.plusMonate beginn 6
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 23 Abs 6, 7 und 9):** Zustellung am 2. März 2026: letzter Tag für den Rekurs 16. März; im Juli nicht beurteilt
     (§ 222 ZPO). Kein Rechtsmittel gegen den zweitinstanzlichen Beschluss. Sechs Monate ab 30. April: 30. Oktober. -/
-theorem verfahren_beispiele :
+theorem hbg_raeumungsverfahren_beispiele :
     (rekursfrist ⟨2026, 3, 2⟩).map (·.spaet) = some (Datum.toTag ⟨2026, 3, 16⟩) ∧ rekursfrist ⟨2026, 7, 10⟩ = none ∧
     rekursfrist ⟨2026, 12, 15⟩ = none ∧ weiteresRechtsmittel true true = some false ∧
     weiteresRechtsmittel false true = none ∧ titelAusserKraft ⟨2026, 4, 30⟩ = ⟨2026, 10, 30⟩ := by decide
@@ -281,12 +294,24 @@ theorem tod_teilraeumung_nie_bei_weiterdienst (e : Wertung) : teilraeumungNachTo
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 24):** Tod am 15. Jänner 2026, 12 Dienstjahre, ohne Weiterarbeit drei Monate: 15. April; mit Weiterarbeit fünf
     Monate: der 15. Juni. Antrag auf Verlängerung bis 1. April (14 Tage vorher) rechtzeitig, am 2. April nicht. -/
-theorem tod_beispiele :
+theorem hbg_raeumung_tod_beispiele :
     (raeumungsfristNachTod ⟨2026, 1, 15⟩ 12 false).map (·.spaet) = some (Datum.toTag ⟨2026, 4, 15⟩) ∧
     (raeumungsfristNachTod ⟨2026, 1, 15⟩ 12 true).map (·.spaet) = some (Datum.toTag ⟨2026, 6, 15⟩) ∧
     raeumungsfristNachTod ⟨1970, 6, 30⟩ 12 false = none ∧
     antragsfristGewahrt verlaengerungNachTod ⟨2026, 4, 1⟩ ⟨2026, 4, 15⟩ = .ja ∧
     antragsfristGewahrt verlaengerungNachTod ⟨2026, 4, 2⟩ ⟨2026, 4, 15⟩ = .nein ∧
     teilraeumungNachTod .ja false = .ja ∧ teilraeumungNachTod .offen false = .offen := by decide
+
+set_option maxRecDepth 20000 in
+/-- **Sperre vor 2000 (§§ 23, 24):** Rekursfrist, Höchsttermin, Frist nach dem Tod, Einwendungen und Antragsfrist. Liegt nur
+    der rechnerisch letzte Antragstag vor 2000, `offen`. -/
+theorem raeumung_verfahren_vor_2000 :
+    rekursfrist ⟨1999, 12, 31⟩ = none ∧ (rekursfrist ⟨2000, 3, 1⟩).isSome = true ∧
+    hoechstTermin .entlassung ⟨1999, 12, 31⟩ = none ∧ (hoechstTermin .entlassung ⟨2000, 1, 1⟩).isSome = true ∧
+    raeumungsfristNachTod ⟨1999, 12, 31⟩ 12 false = none ∧ (raeumungsfristNachTod ⟨2000, 1, 1⟩ 12 false).isSome = true ∧
+    einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨1999, 12, 31⟩ = none ∧
+    antragsfristGewahrt .kuendigung ⟨2000, 1, 3⟩ ⟨2000, 1, 3⟩ = .offen ∧
+    antragsfristGewahrt .kuendigung ⟨2000, 1, 1⟩ ⟨2000, 6, 1⟩ = .ja ∧
+    antragsfristGewahrt .kuendigung ⟨1999, 12, 31⟩ ⟨2000, 6, 1⟩ = .offen := by decide
 
 end AustrianLawLean.HbG.Raeumung

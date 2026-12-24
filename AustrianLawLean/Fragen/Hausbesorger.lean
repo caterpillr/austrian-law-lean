@@ -116,9 +116,9 @@ theorem frage_mitbewohner :
 
 open HbG.Entlassung in
 /-- **Frage:** Ich habe den Hauseigentümer am 2. März 2026 zur Zahlung eines fälligen Entgelts aufgefordert; er zahlt erst am
-    11. März. Berechtigt mich das zum Austritt? **Antwort:** Ja: Die Zahlung liegt nach den acht Tagen (§ 21 Z 2 HbG, letzter Tag
-    war der 10. März), ein Beispiel des § 21. -/
-theorem frage_verzug :
+    11. März. War damit ein Austrittsgrund erfüllt? **Antwort:** Ja: Die Zahlung liegt nach den acht Tagen (§ 21 Z 2 HbG, letzter Tag
+    war der 10. März), ein Beispiel des § 21. Ob ein Austritt nach der Zahlung noch zulässig ist, prüft das Modell nicht. -/
+theorem frage_hausbesorger_verzug :
     austrittsgrund [.zahlungsverzug true ⟨2026, 3, 2⟩ (some ⟨2026, 3, 11⟩) ⟨2026, 4, 1⟩] = .ja := by decide
 
 open HbG.Raeumung in
@@ -146,7 +146,7 @@ theorem frage_fenster :
 open HbG.Pflichten in
 /-- **Frage:** Mein Hauseigentümer will eine Kaution, obwohl ich keine Miete einhebe. Darf er das? **Antwort:** Nein: Ohne
     Vereinbarung über das Mietzinsinkasso ist es verboten, und Geleistetes kann ich jederzeit zurückfordern (§ 26 HbG). -/
-theorem frage_kaution :
+theorem frage_hausbesorger_kaution :
     sicherstellungZulaessig false 100000 0 true = .nein ∧ rueckforderbar (sicherstellungZulaessig false 100000 0 true) = .ja := by
   decide
 

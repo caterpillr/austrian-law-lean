@@ -106,23 +106,25 @@ inductive Ergebnis where
   | fruehereFassung
   deriving DecidableEq, Repr
 
-/-- § 36 Abs 1 und 2: Pauschalentschädigung und Zusatz eines Monats. `dienstNachAbs1`: Milizübung, freiwillige Waffenübung oder
+/-- § 36 Abs 1 und 2: Pauschalentschädigung und Zusatz eines Monats. `nettoDesWehrdienstes`: die Entschädigung nach Abzug
+    der Lohnsteuer für den jeweiligen Wehrdienst insgesamt (§ 36 Abs 2 Satz 3), nicht nur für den gerechneten Monat. `dienstNachAbs1`: Milizübung, freiwillige Waffenübung oder
     Funktionsdienst, außerordentliche Übung oder Einsatzpräsenzdienst (§ 36 Abs 1 Z 1 bis 4).
     @key 20001214/p36/abs1
     @key 20001214/p36/abs2 -/
-def entschaedigung (stichtag : Datum) (dienstNachAbs1 antragGestellt : Bool) (entgang netto kleinbetrag r : Nat) : Ergebnis :=
+def entschaedigung (stichtag : Datum) (dienstNachAbs1 antragGestellt : Bool) (entgang nettoDesWehrdienstes kleinbetrag r : Nat) :
+    Ergebnis :=
   if lt stichtag beginnEntschaedigung then .fruehereFassung
   else if !dienstNachAbs1 then .kein
   else
     .betrag (pauschal r +
-      if antragGestellt && kleinbetragUeberschritten netto kleinbetrag then zusatz entgang r else 0)
+      if antragGestellt && kleinbetragUeberschritten nettoDesWehrdienstes kleinbetrag then zusatz entgang r else 0)
 
 /-- Der Zusatz ist nie mehr als 360 vH minus 48 vH des Bezugsansatzes. -/
 theorem zusatz_hoechstens (e r : Nat) : zusatz e r ≤ hoechstbetrag r - pauschal r := by
   unfold zusatz; omega
 
 /-- Entschädigung und Pauschale zusammen nie mehr als der Höchstbetrag. -/
-theorem summe_hoechstens (e r : Nat) : pauschal r + zusatz e r ≤ hoechstbetrag r := by
+theorem entschaedigung_summe_hoechstens (e r : Nat) : pauschal r + zusatz e r ≤ hoechstbetrag r := by
   have h : pauschal r ≤ hoechstbetrag r := by
     unfold pauschal hoechstbetrag betrag rundeKaufm
     exact Nat.div_le_div_right (by omega)
@@ -143,6 +145,13 @@ theorem entschaedigung_grenzen :
     entschaedigung ⟨2026, 7, 1⟩ true false 200000 26 100 352235 = .betrag 169073 ∧
     entschaedigung ⟨2019, 11, 30⟩ true true 200000 26 100 352235 = .fruehereFassung ∧
     entschaedigung ⟨2026, 7, 1⟩ false true 200000 26 100 352235 = .kein := by decide
+
+/-- § 36 Abs 2 Satz 3 vergleicht die Entschädigung des ganzen Wehrdienstes: zwei Monate zu je 200 € (zusammen 400 €) liegen bei
+    einem als Beispiel angenommenen Kleinbetrag von 1.000 € über dem Viertel, ein Monat allein nicht. -/
+theorem kleinbetrag_ganzer_wehrdienst :
+    kleinbetragUeberschritten 40000 100000 = true ∧ kleinbetragUeberschritten 20000 100000 = false ∧
+    entschaedigung ⟨2026, 7, 1⟩ true true 189073 40000 100000 352235 = .betrag 189073 ∧
+    entschaedigung ⟨2026, 7, 1⟩ true true 189073 20000 100000 352235 = .betrag 169073 := by decide
 
 /-- Ohne Einkommensentgang kein Zusatz, nur die Pauschale (VwGH 2003/11/0303). -/
 theorem ohne_entgang_kein_zusatz (r : Nat) : zusatz 0 r = 0 := by
@@ -166,9 +175,10 @@ def grundbetragKurz (einkommen tage tageDreiMonate : Nat) : Nat := rundeKaufm (e
 def bemessung (grund sonstige monatsbezug : Nat) : Nat :=
   HGG.Familienunterhalt.bemessungsgrundlageUnselbstaendig grund (HGG.Familienunterhalt.zuschlagSatz sonstige monatsbezug)
 
-/-- § 37 Abs 1 und 5 an Zahlen: ein Bezug von 30 Tagen (je 30.000 ct) ergibt bei 92 Tagen 306 667 ct je Monat; 4,25 vH
+/-- § 37 Abs 1 und 5 an Zahlen: 300 000 ct aus 30 Tagen, auf drei
+    Monate mit 92 Tagen umgerechnet, ergeben 306 667 ct je Monat; 4,25 vH
     Zuschlag. -/
-theorem bemessung_beispiele :
+theorem hgg_bemessung_beispiele :
     grundbetragKurz 900000 30 90 = 900000 ∧ grundbetragKurz 300000 30 92 = 306667 ∧
     bemessung 200000 0 200000 = 200000 ∧ bemessung 200000 100000 200000 = 208500 := by decide
 
@@ -187,7 +197,7 @@ def einkommen (laufend familienbeihilfe sonstigeBezuege beitraege : Nat) (beitra
   laufend - familienbeihilfe - sonstigeBezuege - (if beitraegeWeiter then 0 else beitraege)
 
 /-- § 37 Abs 3: weiter zu entrichtende Beiträge vermindern nicht. -/
-theorem einkommen_beispiel :
+theorem hgg_einkommen_beispiel :
     einkommen 300000 20000 10000 50000 false = 220000 ∧ einkommen 300000 20000 10000 50000 true = 270000 := by decide
 
 /-- § 37 Abs 6 Satz 1: Für Unselbständige mit Einkommensteuerveranlagung gelten die Regeln der Selbständigen, wenn sie die
@@ -254,11 +264,13 @@ theorem anderer_arbeitgeber :
     anderArbeitgeber 200000 200000 = .entfaellt ∧ anderArbeitgeber 199999 200000 = .hoeheNichtGeregelt := by decide
 
 /-- § 41 Abs 2 und 3: Kostenersatz an den Arbeitgeber auf Antrag, höchstens die Entschädigung und höchstens bis 360 vH mit
-    der Pauschale, nicht unterhalb der Kleinbetragsgrenze. `nettoFortgezahlt` sind die Bezüge nach Lohnsteuer.
+    der Pauschale, nicht unterhalb der Kleinbetragsgrenze. `nettoFortgezahltDesWehrdienstes` sind die Bezüge nach Lohnsteuer
+    für den jeweiligen Wehrdienst insgesamt, nicht nur für den gerechneten Monat.
     @key 20001214/p41/abs2
     @key 20001214/p41/abs3 -/
-def kostenersatz (antragGestellt : Bool) (fortgezahlt entschaedigungsHoehe nettoFortgezahlt kleinbetrag r : Nat) : Nat :=
-  if antragGestellt && kleinbetragUeberschritten nettoFortgezahlt kleinbetrag then
+def kostenersatz (antragGestellt : Bool) (fortgezahlt entschaedigungsHoehe nettoFortgezahltDesWehrdienstes kleinbetrag r : Nat) :
+    Nat :=
+  if antragGestellt && kleinbetragUeberschritten nettoFortgezahltDesWehrdienstes kleinbetrag then
     min (min fortgezahlt entschaedigungsHoehe) (hoechstbetrag r - pauschal r)
   else 0
 
@@ -288,7 +300,7 @@ def Aufwand.summe (a : Aufwand) : Nat := a.pauschale + a.entschaedigung + a.fort
     @key 20001214/p42/abs4 -/
 def uebergenussSumme (a : Aufwand) (r : Nat) : Nat := a.summe - hoechstbetrag r
 
-/-- § 42 Abs 4 Satz 2: Nicht ersetzte Aufwendungen eines anderen Arbeitgebers aus der Fortzahlung sind Übergenuss des
+/-- § 42 Abs 4 Satz 2: Nicht ersetzte Aufwendungen eines Arbeitgebers nach § 40 Abs 1 Z 2 aus der Fortzahlung sind Übergenuss des
     Anspruchsberechtigten aus dem Dienstverhältnis.
     @key 20001214/p42/abs4 -/
 def uebergenussNichtErsetzt (aufwendungen ersetzt : Nat) : Nat := aufwendungen - ersetzt
@@ -309,7 +321,7 @@ theorem zusatz_neben_fortzahlung_gedeckelt (a : Aufwand) (e r : Nat) (h : a.summ
     a.summe + zusatzNebenFortzahlung a e r ≤ hoechstbetrag r := by
   unfold zusatzNebenFortzahlung; omega
 
-theorem zusammenrechnung_beispiele :
+theorem hgg_zusammenrechnung_beispiele :
     uebergenussSumme ⟨169073, 600000, 500000, 0⟩ 352235 = 1027 ∧ uebergenussSumme ⟨169073, 0, 500000, 0⟩ 352235 = 0 ∧
     zusatzNebenFortzahlung ⟨169073, 0, 500000, 0⟩ 900000 352235 = 598973 ∧
     mehrereArbeitgeber true 1 ⟨169073, 0, 0, 0⟩ 352235 = 0 ∧ mehrereArbeitgeber true 3 ⟨169073, 0, 0, 0⟩ 352235 = 338146 := by decide

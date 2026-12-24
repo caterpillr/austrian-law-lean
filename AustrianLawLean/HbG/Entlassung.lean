@@ -59,14 +59,14 @@ Abgefragt am 24. Dezember 2026 (RIS-Webseite, Justiz): Norm „HbG §20“ (zehn
 
 * **Nie ein Nein** (`entlassung_nie_nein`, `austritt_nie_nein`): §§ 20 und 21 zählen mit „insbesondere“ Beispiele auf. Trifft keiner
   der benannten Tatbestände zu, kann ein anderer wichtiger Grund bestehen: Das Ergebnis ist dann `offen`, nie `nein`.
-* **Ein Jahr Strafdrohung reicht in Z 1 erster Fall nicht** (`strafdrohung_grenze`): „mit mehr als einjähriger Freiheitsstrafe
+* **Ein Jahr Strafdrohung reicht in Z 1 erster Fall nicht** (`entlassung_strafdrohung_grenze`): „mit mehr als einjähriger Freiheitsstrafe
   bedroht“. Die zweite Fallgruppe (von Amts wegen zu verfolgen, aus Gewinnsucht oder gegen die öffentliche Sittlichkeit) kennt keine
   Mindeststrafe.
 * **Ehrverletzung gegen Bewohner nennt Z 3 nicht** (`ehre_gegen_bewohner_nicht_benannt`): Z 2 schützt Hauseigentümer, Stellvertreter
   und Hausbewohner, Z 3 nur Hauseigentümer, Stellvertreter und deren Angehörige.
-* **Das Verhalten der Mitbewohner zählt nur in Z 2** (`mitbewohner_nur_nach_aufforderung`) und nur, soweit die mögliche Abhilfe nach
-  Aufforderung unterblieb.
-* **Acht Tage** (`verzug_beispiele`): Zahlung am achten Tag nach der Aufforderung ist rechtzeitig; endet die Frist an einem freien
+* **Mitbewohner in Z 2** (`mitbewohner_nur_nach_aufforderung`): Ihr Verhalten zählt dort nur, soweit die mögliche Abhilfe nach
+  Aufforderung unterblieb. Die anderen Ziffern modelliert das Modell nur für Handlungen des Hausbesorgers selbst.
+* **Acht Tage** (`hbg_zahlungsverzug_beispiele`): Zahlung am achten Tag nach der Aufforderung ist rechtzeitig; endet die Frist an einem freien
   Tag, verschiebt sich ihr Ende (Art 5 EuFrÜb, **Lesart** zur Regel des § 903 ABGB, siehe `Grundlagen.Fristende`).
 
 ## Geltungsbeginn
@@ -78,7 +78,8 @@ nicht vor). `entlassungsgrundAm` gibt für frühere Tage `none`; die übrigen Fu
 ## Nicht modelliert
 
 * Ob eine Handlung strafbar ist, mit welcher Höchststrafe, ob sie von Amts wegen zu verfolgen ist: Eingaben (Strafrecht).
-* Weitere wichtige Gründe („insbesondere“), die Verwirkung bei verspäteter Entlassung und die Rechtsfolge einer unberechtigten
+* Weitere wichtige Gründe („insbesondere“), die Verwirkung bei verspäteter Entlassung oder verspätetem Austritt (etwa ein Austritt, nachdem der Rückstand schon
+  bezahlt ist) und die Rechtsfolge einer unberechtigten
   Entlassung oder eines unberechtigten Austritts (das Gesetz nennt sie nicht).
 * Die Befristung ohne Schriftform: Das Gesetz sagt nur, dass sie nicht rechtswirksam vereinbart werden kann; dass das
   Dienstverhältnis dann unbefristet ist, ist die naheliegende Folge (**Lesart**).
@@ -86,7 +87,7 @@ nicht vor). `entlassungsgrundAm` gibt für frühere Tage `none`; die übrigen Fu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 Abs 1, 19 bis 21 HbG | `entlassung_nie_nein`, `ehre_gegen_bewohner_nicht_benannt`, `mitbewohner_nur_nach_aufforderung`, `strafdrohung_grenze`
+-- Modultabelle: §§ 18 Abs 1, 19 bis 21 HbG | `entlassung_nie_nein`, `ehre_gegen_bewohner_nicht_benannt`, `mitbewohner_nur_nach_aufforderung`, `entlassung_strafdrohung_grenze`
 
 namespace AustrianLawLean.HbG.Entlassung
 
@@ -101,7 +102,7 @@ open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende)
 def befristungsEnde (schriftlich : Bool) (ende : Datum) : Option Datum := if schriftlich then some ende else none
 
 /-- **Beispiel:** Schriftlich endet es am vereinbarten Tag, mündlich nicht. -/
-theorem befristung_beispiele :
+theorem hbg_befristung_beispiele :
     befristungsEnde true ⟨2026, 12, 31⟩ = some ⟨2026, 12, 31⟩ ∧ befristungsEnde false ⟨2026, 12, 31⟩ = none := by decide
 
 /-! ## Entlassungsgründe (§ 20) -/
@@ -142,7 +143,8 @@ inductive Taeter where
   | mitbewohner (aufgefordert abhilfeMoeglichUnterlassen : Bool)
   deriving DecidableEq, Repr
 
-/-- Ein Vorfall nach § 20 Z 1 bis 5. -/
+/-- Ein Vorfall nach § 20 Z 1 bis 5. `straftat`, `ehre`, `pflicht` und `wohnungsfuersorge` führen keinen Täter: Sie meinen
+    eine Handlung des Hausbesorgers selbst. -/
 inductive Vorfall where
   | straftat (s : Straftat)
   | angriff (t : Taeter) (g : Rechtsgut) (o : Opfer) (strafbar geringfuegig : Wertung)
@@ -246,7 +248,7 @@ theorem ehre_gegen_bewohner_nicht_benannt :
 
 /-- **Beispiele (Z 1, Grenze der Strafdrohung):** Höchstens ein Jahr genügt im ersten Fall nicht, 13 Monate schon; die
     Fallgruppe ‚von Amts wegen, aus Gewinnsucht‘ braucht keine Mindeststrafe; ohne Entscheidung über die Gewinnsucht offen. -/
-theorem strafdrohung_grenze :
+theorem entlassung_strafdrohung_grenze :
     z1 ⟨true, true, 12, false, .nein, .nein⟩ = .nein ∧ z1 ⟨true, true, 13, false, .nein, .nein⟩ = .ja ∧
     z1 ⟨true, false, 60, false, .nein, .nein⟩ = .nein ∧ z1 ⟨true, false, 1, true, .ja, .nein⟩ = .ja ∧
     z1 ⟨true, false, 1, true, .offen, .nein⟩ = .offen ∧ z1 ⟨true, false, 1, true, .offen, .ja⟩ = .ja := by decide
@@ -254,7 +256,7 @@ theorem strafdrohung_grenze :
 /-- **Beispiele (Z 2, Z 4, Z 5):** Geringfügige oder nicht strafbare Sachbeschädigung nicht, erhebliche
     strafbare schon; Pflichtvernachlässigung nur mit
     schriftlicher Verwarnung; offene Beharrlichkeit bleibt offen; ohne Vorfall ist die Entlassung offen, nicht verneint. -/
-theorem entlassung_beispiele :
+theorem hbg_entlassung_beispiele :
     z2 .hausbesorger .eigentum .hauseigentuemer .ja .ja = .nein ∧
     z2 .hausbesorger .eigentum .hauseigentuemer .ja .nein = .ja ∧
     z2 .hausbesorger .eigentum .hauseigentuemer .nein .nein = .nein ∧
@@ -375,7 +377,7 @@ set_option maxRecDepth 20000 in
 /-- **Beispiele (acht Tage, Grenzen):** Aufforderung am Montag, 2. März 2026: Fristende Dienstag, 10. März; Zahlung an diesem Tag
     rechtzeitig, am 11. März verspätet; unbezahlt am 10. noch kein Verzug, am 11. schon. Aufforderung am Freitag, 10. April 2026:
     der achte Tag ist Samstag, 18. April, die Frist endet Montag, 20. April (Art 5 EuFrÜb). -/
-theorem verzug_beispiele :
+theorem hbg_zahlungsverzug_beispiele :
     verzug true ⟨2026, 3, 2⟩ (some ⟨2026, 3, 10⟩) ⟨2026, 4, 1⟩ = .nein ∧
     verzug true ⟨2026, 3, 2⟩ (some ⟨2026, 3, 11⟩) ⟨2026, 4, 1⟩ = .ja ∧
     verzug true ⟨2026, 3, 2⟩ none ⟨2026, 3, 10⟩ = .nein ∧ verzug true ⟨2026, 3, 2⟩ none ⟨2026, 3, 11⟩ = .ja ∧
@@ -386,7 +388,7 @@ theorem verzug_beispiele :
 
 /-- **Beispiele (§ 21):** Ehrverletzung des Eigentümers gegen einen Angehörigen des Hausbesorgers; Handlung eines Bewohners nur
     bei verweigertem Schutz; geringfügige zählt nicht; Schmälerung der Wohnung genügt; ohne Vorfall offen. -/
-theorem austritt_beispiele :
+theorem hbg_austritt_beispiele :
     austrittZ1 .hauseigentuemer .ehre .angehoerigerDesHausbesorgers false .ja .nein = .ja ∧
     austrittZ1 .hausbewohner .koerperlicheSicherheit .hausbesorger true .ja .nein = .ja ∧
     austrittZ1 .hausbewohner .koerperlicheSicherheit .hausbesorger false .ja .nein = .nein ∧

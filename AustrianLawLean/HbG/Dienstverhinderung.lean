@@ -73,14 +73,14 @@ andere Stellen (`gleichgehalten`). § 14b Abs 1 und § 17 Abs 3 in dieser Fassun
 ## Befunde
 
 * **Die Fassung bis 2000 gibt in keiner Woche mehr** (`fassung2000_nie_mehr`): Für Arbeitsjahre bis 2000 sind es je nach
-  Dienstdauer zwei Wochen weniger volles Entgelt und kein halbes (`entgelt_beispiele`).
+  Dienstdauer bei Krankheit zwei Wochen weniger volles Entgelt und kein halbes (`hbg_entgelt_beispiele`).
 * **Ein Arbeitsunfall schließt die Verschuldensfrage nicht** (`entgelt_unfall_verschuldet_offen`): Die Ausnahme ‚vorsätzlich oder
   durch grobe Fahrlässigkeit‘ steht in § 14 Abs 1; Abs 4 nennt sie für Arbeitsunfall und Berufskrankheit nicht und sagt „ohne
   Rücksicht auf andere Zeiten“. Ob sie dort gilt, lässt das Modell offen (**Lesart**).
 * **Beschäftigungsverbote nennt § 17 Abs 3 Satz 3 nicht** (`vereinbarung_beschaeftigungsverbot_offen`): Zulässig erklärt sind
   Vereinbarungen über wohnungsnahe Tätigkeiten für Karenzurlaub und die Freistellungen nach §§ 117 und 119 ArbVG, obwohl Satz 1
   auch die Beschäftigungsverbote nennt. Ob sie dort unzulässig sind, sagt der Text nicht: `offen`.
-* **Der Kostenersatz ist doppelt gedeckelt** (`ersatz_le_kosten`, `ersatz_le_deckel`): Ersetzt werden die Kosten der
+* **Der Kostenersatz ist doppelt gedeckelt** (`vertretungsersatz_le_kosten`, `ersatz_le_deckel`): Ersetzt werden die Kosten der
   Vertretung, nie mehr als sie sind und nie mehr als das durchschnittliche Monatsbruttoentgelt des Zeitraums.
 
 ## Nicht modelliert
@@ -204,7 +204,7 @@ theorem entgelt_unverschuldet (v : Verhinderung) (hv : v.vorsaetzlichOderGrobFah
     Dienstjahre: 4 Wochen, Woche 5 nichts); ab dem 1. Jänner 2001 die neue (Woche 5 voll). Vor dem 1. September 1974 nicht
     geregelt; vor Dienstantritt nur in der neuen Fassung nicht. Vier Dienstjahre: Woche 7 halb, 11 nichts; verschuldete Krankheit
     nichts, offene Wertung offen. -/
-theorem entgelt_beispiele :
+theorem hbg_entgelt_beispiele :
     entgelt ⟨.krankheit, true, .nein, ⟨2000, 12, 31⟩, 4, 4⟩ = .prozent 100 ∧
     entgelt ⟨.krankheit, true, .nein, ⟨2000, 12, 31⟩, 4, 5⟩ = .prozent 0 ∧
     entgelt ⟨.krankheit, false, .nein, ⟨2000, 12, 31⟩, 5, 6⟩ = .prozent 100 ∧
@@ -309,7 +309,7 @@ theorem zuzahlung_unerheblich (s : Datum) (a : Aufenthalt) (z : Bool) :
 /-- **Beispiele:** Rehabilitation auf Rechnung der Sozialversicherung zählt, auch mit Zuzahlung; ein privat bezahlter Aufenthalt,
     ein anderer Zweck oder ein sonstiger Aufenthalt nicht. Das Sozialministeriumservice zählt seit dem 1. Juni 2014, davor das
     Bundessozialamt, bis 30. Dezember 2010 das Landesinvalidenamt. Nach Arbeitsunfall gilt Abs 4. -/
-theorem aufenthalt_beispiele :
+theorem hbg_aufenthalt_beispiele :
     gleichgehalten ⟨2026, 3, 1⟩ ⟨.rehabilitationszentrum, true, .sozialversicherungstraeger, true, true⟩ = some true ∧
     gleichgehalten ⟨2026, 3, 1⟩ ⟨.kurOderErholung, true, .landesregierungBehindertengesetz, true, false⟩ = some true ∧
     gleichgehalten ⟨2026, 3, 1⟩ ⟨.kurOderErholung, true, .sozialversicherungstraeger, false, true⟩ = some false ∧
@@ -389,7 +389,7 @@ def vertretungskostenErsatz (a : Abwesenheit) (kostenCent entgeltImZeitraumCent 
 theorem absonderung_kein_ersatz (k e : Nat) : vertretungskostenErsatz .absonderungEpidemieG k e = none := rfl
 
 /-- **Satz (nie mehr als die Kosten):** Der Ersatz übersteigt die Kosten der Vertretung nicht. -/
-theorem ersatz_le_kosten (a : Abwesenheit) (k e x : Nat) (h : vertretungskostenErsatz a k e = some x) : x ≤ k := by
+theorem vertretungsersatz_le_kosten (a : Abwesenheit) (k e x : Nat) (h : vertretungskostenErsatz a k e = some x) : x ≤ k := by
   cases a <;> simp [vertretungskostenErsatz] at h <;> omega
 
 /-- **Satz (Deckel):** Der Ersatz übersteigt das durchschnittliche Monatsbruttoentgelt des Zeitraums nicht. -/
@@ -404,7 +404,7 @@ theorem abs3_kein_ersatz (a : Abwesenheit) (h : inAbs3 a = true) (k e : Nat) : v
 /-- **Beispiele (Grenzen):** Plötzlich krank und außerstande: die Pflicht ruht; krank mit Vorsorge möglich und Urlaub: der
     Hausbesorger; Karenz: der Hauseigentümer; vor 1993 nicht beurteilt. Vertretung 1 200 € bei 1 000 € Monatsentgelt: ersetzt
     werden 1 000 €; 800 € voll. -/
-theorem vertretung_beispiele :
+theorem hbg_vertretung_beispiele :
     vertretungSorgt ⟨2026, 3, 1⟩ .krankheitOderUnfall true = some .ruht ∧
     vertretungSorgt ⟨2026, 3, 1⟩ .krankheitOderUnfall false = some .hausbesorger ∧
     vertretungSorgt ⟨2026, 3, 1⟩ .urlaub true = some .hausbesorger ∧
@@ -495,7 +495,7 @@ def weitereVerhinderung (ausgeschoepft selbesDienstjahr : Bool) (u : Ursache) (d
 /-- **Beispiele (§ 14 Abs 3):** Ausgeschöpft, selbes Dienstjahr, Krankheit ohne Verschulden, sechs Dienstjahre: 49 v.H. bis
     28 Tage; mit Verschulden oder offener Wertung offen; ohne Ausschöpfung, in einem neuen Dienstjahr oder bei Arbeitsunfall
     gilt Abs 3 nicht. -/
-theorem weitere_beispiele :
+theorem hbg_weitere_verhinderung_beispiele :
     weitereVerhinderung true true .krankheit 6 .nein = .anspruch 49 28 ∧
     weitereVerhinderung true true .krankheit 1 .nein = .anspruch 49 14 ∧
     weitereVerhinderung true true .krankheit 6 .ja = .offen ∧ weitereVerhinderung true true .krankheit 6 .offen = .offen ∧

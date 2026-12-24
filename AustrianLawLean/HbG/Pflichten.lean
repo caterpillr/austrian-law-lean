@@ -227,7 +227,7 @@ theorem fenster_nur_bei_allen_sicherungen (l : Fensterlage) (h : fensterputzenJa
   · cases h
 
 /-- **Beispiele:** Alle Voraussetzungen: dreimal jährlich; ohne Sicherheitsgürtel keine Pflicht. -/
-theorem fenster_beispiele :
+theorem hbg_fenster_beispiele :
     fensterputzenJaehrlich ⟨true, true, true, true, true, true⟩ = some 3 ∧
     fensterputzenJaehrlich ⟨true, true, true, false, true, true⟩ = none ∧
     fensterputzenJaehrlich ⟨true, true, true, true, true, false⟩ = none := by decide
@@ -314,7 +314,7 @@ theorem sicherstellung_ohne_inkasso (b a : Nat) (v : Bool) :
 
 /-- **Beispiele (§ 26):** Mit Inkasso in Höhe des anvertrauten Betrags zulässig, ein Cent mehr nicht, in Bargeld nicht, weniger
     offen. -/
-theorem sicherstellung_grenzen :
+theorem hbg_sicherstellung_grenzen :
     sicherstellungZulaessig true 100000 100000 true = .ja ∧ sicherstellungZulaessig true 100001 100000 true = .nein ∧
     sicherstellungZulaessig true 100000 100000 false = .nein ∧ sicherstellungZulaessig true 99999 100000 true = .offen ∧
     rueckforderbar (sicherstellungZulaessig true 100001 100000 true) = .ja := by decide

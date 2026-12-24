@@ -39,9 +39,11 @@ Lesarten:
    Z 2 ist die Rechnung der Z 1 über die angefallenen Prämien der ersten sechs Monate.
 3. Der Ablauf des n-ten Monats ist der Tag vor dem gleichbezifferten Tag n Monate nach Dienstbeginn (§ 902 ABGB).
 4. § 9b: Der Tagessatz wird auf Cent gerundet, dann mit den Tagen vervielfacht, höchstens die Kosten.
+5. § 61 Abs 20: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint BGBl. I Nr. 77/2024, also ab 1. 9. 2024.
 6. § 61 Abs 20: Die Tage einer Übung zählen einzeln nach ihrem Datum (Übungstage aufeinanderfolgend).
 7. Ein Monatsablauf, dessen Tag im Zielmonat fehlt, fällt auf dessen letzten Tag.
-5. § 61 Abs 20: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint BGBl. I Nr. 77/2024, also ab 1. 9. 2024.
+7. § 9b: „geleistet“ sind von einer Übung die Tage bis einschließlich des Antragstags; ob der Antragstag selbst schon zählt,
+   sagt der Text nicht.
 
 ## Rechtsprechung
 
@@ -49,6 +51,7 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
 
 * **VwGH 20. 5. 2008, 2006/11/0124** (ECLI:AT:VWGH:2008:2006110124.X01): »Weder nach § 6 Abs. 4 HGG 2001 noch nach § 6 Abs. 5
   HGG 2001 kommt es auf den guten Glauben des Betreffenden bei Empfangnahme der Bezüge an.« **Rechtsprechungssatz**:
+  Der Rechtssatz erging zu § 6 idF BGBl. I Nr. 58/2005.
   `erstattung` hat keine Eingabe zum guten Glauben, anders als `HGG.Verjaehrung.ersatzpflichtig` (§ 55 Abs 1).
 
 ## Befunde
@@ -58,6 +61,9 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
   des fiktiven Betrags (`zwoelfter_monat_grenze`).
 * Einsatzmonatsgeld: Offiziere vor Unteroffizieren vor Rekruten und Chargen, lit. a nie weniger als lit. b und c
   (`einsatzsatz_ordnung`).
+
+* **Zum „Inkrafttreten“ in § 61 Abs 20** (`inkrafttreten_lesarten`): Meint der Satz das Stammgesetz von 2001 statt die Novelle,
+  zählen Übungen ab 2020 auch ohne fünf Tage seit September 2024.
 
 ## Nicht modelliert
 
@@ -72,7 +78,7 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3 Abs 2, 6, 9a, 9b, 61 Abs 20 HGG 2001 | `verordnung_2026_nachgerechnet`, `zwoelfter_monat_grenze`, `fuenf_tage_grenze`
+-- Modultabelle: §§ 3 Abs 2, 6, 9a, 9b, 61 Abs 20 HGG 2001 | `verordnung_2026_nachgerechnet`, `zwoelfter_monat_grenze`, `milizuebung_fuenf_tage_grenze`
 
 namespace AustrianLawLean.HGG.Besoldung
 
@@ -251,9 +257,9 @@ def faktor (beginn ende : Datum) : Option Nat :=
     @key 20001214/p6/abs4/z1 -/
 def rueckSatzJePraemie (r : Nat) : Nat := betrag 2858 r
 
-/-- § 6 Abs 4 und 5: Erstattungsbetrag. Bei Ende vor Ablauf des sechsten Monats sind `volle` die vollständig angefallenen
-    Monatsprämien und `teilTage` von `monatsTage` die angefallene Teilprämie; sonst zählt der fiktive Betrag aus sechs
-    Prämien (Lesart 2). `.kein`: Ausnahme des Abs 5 oder kein Fall des Abs 4. Der Betrag ist wie ein Übergenuss
+/-- § 6 Abs 4 und 5: Erstattungsbetrag. `volle` sind die vollständig angefallenen
+    Monatsprämien (höchstens sechs zählen), `teilTage` von `monatsTage` die angefallene Teilprämie, solange weniger als sechs voll
+    sind; der Faktor des `ende` gilt für diesen Betrag (Lesart 2). `.kein`: Ausnahme des Abs 5 oder kein Fall des Abs 4. Der Betrag ist wie ein Übergenuss
     hereinzubringen (§ 6 Abs 4 Z 3).
     @key 20001214/p6/abs4
     @key 20001214/p6/abs5 -/
@@ -281,7 +287,7 @@ theorem ablauf_monatsende : ablauf ⟨2027, 8, 31⟩ 6 = ⟨2028, 2, 29⟩ ∧ f
 
 /-- § 6 Abs 4 und 5 an Zahlen (Bezugsansatz 2026): nach drei vollen Prämien und 15 von 30 Tagen; im neunten Monat 57 vH von
     sechs Prämien; bei Geburt nichts. -/
-theorem erstattung_beispiele :
+theorem hgg_erstattung_beispiele :
     erstattung ⟨2027, 3, 1⟩ ⟨2027, 6, 15⟩ .sonstig 3 15 30 352235 = .betrag 352342 ∧
     erstattung ⟨2027, 3, 1⟩ ⟨2027, 11, 15⟩ .sonstig 6 0 30 352235 = .betrag 344288 ∧
     erstattung ⟨2027, 3, 1⟩ ⟨2027, 11, 15⟩ .geburt 6 0 30 352235 = .kein := by decide
@@ -340,11 +346,19 @@ def tageAb (ab : Datum) (u : Uebung) : Nat :=
 def anrechenbareTage (uebungen : List Uebung) : Nat :=
   if (uebungen.map (tageAb ⟨2024, 9, 1⟩)).sum < 5 then 0 else (uebungen.map (tageAb ⟨2020, 1, 1⟩)).sum
 
+/-- § 9b Satz 2 („einer geleisteten Milizübung“) und § 61 Abs 20: Von einer Übung zählen nur die Tage bis einschließlich
+    `antrag` als geleistet (Lesart 7).
+    @key 20001214/p9b/t1/satz2 -/
+def geleistetBis (antrag : Datum) (u : Uebung) : Uebung :=
+  if lt antrag u.beginn then { u with tage := 0 }
+  else if lt u.beginn ⟨2000, 1, 1⟩ then u
+  else { u with tage := min u.tage (antrag.toTag + 1 - u.beginn.toTag) }
+
 /-- § 9b Satz 2 und 3: 3,31 vH des Bezugsansatzes zum Antrag je anrechenbarem Tag, höchstens die Kosten der Maßnahme.
     @key 20001214/p9b/t1/satz2
     @key 20001214/p9b/t1/satz3 -/
-def verguetung (uebungen : List Uebung) (kosten rBeiAntrag : Nat) : Nat :=
-  min kosten (betrag 331 rBeiAntrag * anrechenbareTage uebungen)
+def verguetung (antrag : Datum) (uebungen : List Uebung) (kosten rBeiAntrag : Nat) : Nat :=
+  min kosten (betrag 331 rBeiAntrag * anrechenbareTage (uebungen.map (geleistetBis antrag)))
 
 /-- § 9b Satz 4: letzter Tag der Antragsfrist, sechs Monate nach Abschluss der Maßnahme. Ob § 33 Abs 2 AVG oder Art 5 EuFrÜb
     verschiebt, ist nicht entschieden (`Grundlagen.Fristende.endeAvgOderArt5`).
@@ -374,23 +388,44 @@ def anspruchOffen (letzterTag antrag : Datum) : Wertung :=
     @key 20001214/p9b/t1/satz1 -/
 def anspruch (antrag abschluss letzterTag : Datum) (maszZivil : Wertung) (uebungen : List Uebung) : Wertung :=
   if lt antrag ⟨2024, 9, 1⟩ then .nein
-  else if anrechenbareTage uebungen = 0 then .nein
+  else if anrechenbareTage (uebungen.map (geleistetBis antrag)) = 0 then .nein
   else Wertung.und maszZivil (Wertung.und ((antragsEnde abschluss).rechtzeitig antrag.toTag) (anspruchOffen letzterTag antrag))
 
 /-- § 61 Abs 20: fünf Tage ab 1. 9. 2024 sind nötig; mit ihnen zählen auch die Übungen ab 2020. -/
-theorem fuenf_tage_grenze :
+theorem milizuebung_fuenf_tage_grenze :
     anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 0 ∧
     anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] = 17 ∧
     anrechenbareTage [⟨⟨2019, 12, 30⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = 15 ∧
     anrechenbareTage [⟨⟨2024, 8, 31⟩, 10⟩] = 10 ∧ anrechenbareTage [⟨⟨2024, 8, 27⟩, 9⟩] = 0 := by decide
 
 /-- § 9b Satz 3: nie mehr als die Kosten. -/
-theorem verguetung_hoechstens_kosten (u : List Uebung) (k r : Nat) : verguetung u k r ≤ k := Nat.min_le_left _ _
+theorem verguetung_hoechstens_kosten (antrag : Datum) (u : List Uebung) (k r : Nat) : verguetung antrag u k r ≤ k :=
+  Nat.min_le_left _ _
 
 /-- § 9b: 17 Tage beim Bezugsansatz 2026 (1.982,03 €); Kosten von 1.500 € begrenzen die Vergütung. -/
-theorem verguetung_beispiel :
-    verguetung [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] 500000 352235 = 198203 ∧
-    verguetung [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] 150000 352235 = 150000 := by decide
+theorem milizverguetung_beispiel :
+    verguetung ⟨2025, 1, 7⟩ [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] 500000 352235 = 198203 ∧
+    verguetung ⟨2025, 1, 7⟩ [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] 150000 352235 = 150000 := by decide
+
+/-- § 9b Satz 1 und 2 mit § 61 Abs 20: Eine erst bevorstehende Übung zählt nicht. Beginn am 3. 3. 2025, fünf Tage: Antrag am
+    6. 3. ergibt vier geleistete Tage und keinen Anspruch, am 7. 3. fünf. -/
+theorem geleistet_grenze :
+    anspruch ⟨2024, 10, 1⟩ ⟨2024, 9, 15⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .nein ∧
+    anspruch ⟨2025, 3, 6⟩ ⟨2025, 3, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .nein ∧
+    anspruch ⟨2025, 3, 7⟩ ⟨2025, 3, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .ja ∧
+    verguetung ⟨2025, 3, 6⟩ [⟨⟨2025, 3, 3⟩, 5⟩] 500000 352235 = 0 := by decide
+
+/-! ## § 61 Abs 20: die Gegenlesart zum „Inkrafttreten“ -/
+
+/-- Gegenlesart zu Lesart 4: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint das Stammgesetz (1. April 2001, § 60
+    Abs 1); dann zählt die Fünf-Tage-Schwelle schon seit 2001. -/
+def anrechenbareTageGegenlesart (uebungen : List Uebung) : Nat :=
+  if (uebungen.map (tageAb ⟨2001, 4, 1⟩)).sum < 5 then 0 else (uebungen.map (tageAb ⟨2020, 1, 1⟩)).sum
+
+/-- § 61 Abs 20: Zwölf Tage 2021 und vier Tage im Oktober 2024: nach der Lesart des Moduls keiner, nach der Gegenlesart 16. -/
+theorem inkrafttreten_lesarten :
+    anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 0 ∧
+    anrechenbareTageGegenlesart [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 16 := by decide
 
 /-- § 9b Satz 5: letzter Tag der Heranziehbarkeit 30. 6. 2027: bis 30. 6. 2031 ja, ab 1. 1. 2032 nein, dazwischen offen. -/
 theorem anspruchsende_grenzen :

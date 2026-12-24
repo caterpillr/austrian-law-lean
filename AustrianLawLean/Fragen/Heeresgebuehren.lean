@@ -62,9 +62,9 @@ theorem frage_wohngemeinschaft :
     eigeneWohnungBis2019 false true = false := by decide
 
 open HGG.Besoldung in
-/-- **Frage:** Ich bin seit 1. März 2027 im Ausbildungsdienst und höre am 15. November 2027 auf, ohne eine Ausnahme nach § 6 Abs 5. Muss ich Geld zurückzahlen?
+/-- **Frage:** Ich bin wehrpflichtig, seit 1. März 2027 im Ausbildungsdienst und höre am 15. November 2027 auf, ohne eine Ausnahme nach § 6 Abs 5. Muss ich Geld zurückzahlen?
     **Antwort:** Ja, 3.442,88 Euro beim Bezugsansatz 2026: Das Ende liegt nach dem Ablauf des achten und bis zum Ablauf des neunten Monats, also 57 vH von sechs Monatsprämien zu je 28,58 vH (§ 6 Abs 4 Z 2 HGG 2001). Der Bezugsansatz für 2027 steht noch nicht fest; ich rechne mit dem von Juli 2026. -/
-theorem frage_erstattung :
+theorem frage_wehrdienst_erstattung :
     erstattung ⟨2027, 3, 1⟩ ⟨2027, 11, 15⟩ .sonstig 6 0 30 352235 = .betrag 344288 := by decide
 
 open HGG.Besoldung in
@@ -83,14 +83,14 @@ theorem frage_milizausbildung :
 
 open HGG.Entschaedigung in
 /-- **Frage:** Ich verliere durch eine Milizübung im August 2026 in einem Monat 2.000 Euro. Bekomme ich auf Antrag nur 1.690,73 Euro?
-    **Antwort:** Nein, 2.000 Euro: die Pauschalentschädigung von 1.690,73 Euro (§ 36 Abs 1) und den Rest als Entschädigung (Abs 2), sofern diese nach Lohnsteuer ein Viertel des Kleinbetrages übersteigt (hier mit 1 Euro angenommen). -/
-theorem frage_entschaedigung :
+    **Antwort:** Nein, 2.000 Euro: die Pauschalentschädigung von 1.690,73 Euro (§ 36 Abs 1) und den Rest als Entschädigung (Abs 2), sofern diese für den ganzen Wehrdienst nach Lohnsteuer ein Viertel des Kleinbetrages übersteigt (hier mit 1 Euro angenommen). Annahme: Die 2.000 Euro sind der Entgang, wie er nach § 37 oder § 38 bemessen wird, nicht bloß der tatsächliche Verlust im Monat. -/
+theorem frage_milizentschaedigung :
     entschaedigung ⟨2026, 8, 1⟩ true true 200000 30000 100 352235 = .betrag 200000 := by decide
 
 open HGG.Entschaedigung in
 /-- **Frage:** Ich wurde am 30. April 2027 entlassen. Ist mein Antrag auf Entschädigung am 3. November 2027 rechtzeitig?
-    **Antwort:** Nein. Die sechs Monate enden am Samstag, 30. Oktober, verschoben auf Dienstag, 2. November 2027 (§ 43 Abs 1 HGG 2001; der 1. November ist Feiertag). Die Wiedereinsetzung nach § 71 AVG ist aber zulässig (§ 43 Abs 3). -/
-theorem frage_antragsfrist :
+    **Antwort:** Nein. Die sechs Monate enden am Samstag, 30. Oktober, verschoben auf Dienstag, 2. November 2027 (§ 43 Abs 1 HGG 2001; der 1. November ist Feiertag). Gemeint ist der Tag des Einlangens; der Postenlauf zählt nicht (§ 33 Abs 3 AVG). Eine Wiedereinsetzung ist zulässig (§ 43 Abs 3), aber nur unter den Voraussetzungen des § 71 AVG. -/
+theorem frage_heeresantragsfrist :
     lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ = .versaeumtWiedereinsetzungZulaessig := by decide
 
 open HGG.Einkommen in

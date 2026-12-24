@@ -24,8 +24,9 @@ Zitate:
 * **§ 56a Abs 3:** „Was trotz Verjährung geleistet worden ist, kann nicht zurückgefordert werden.“
 
 Lesarten:
-1. Die drei Jahre enden am gleich bezeichneten Tag drei Jahre später; ob eine Verschiebung am Wochenende oder Feiertag nach
-   § 33 Abs 2 AVG oder Art 5 EuFrÜb läuft, ist nicht entschieden (`Grundlagen.Fristende.endeAvgOderArt5`).
+1. Die drei Jahre enden rechnerisch am gleich bezeichneten Tag drei Jahre später; ob das Ende an einem freien Tag auf den
+   nächsten Werktag rückt (§ 33 Abs 2 AVG, Art 5 EuFrÜb oder gar nicht), ist nicht entschieden: Zwischen dem rechnerischen und
+   dem spätesten verschobenen Tag ist die Antwort `offen` (`hgg_verjaehrung_wochenende`).
 2. Tage der Hemmung (§ 56a Abs 4 mit ABGB) verlängern die Frist um dieselbe Zahl von Tagen vor der Verschiebung.
 3. Ansprüche aus Zeiten vor dem 1. 12. 2019: Das Gesetz enthält dafür keine Übergangsregel; das Modell antwortet `offen`.
 
@@ -41,9 +42,10 @@ sechs davon gelesen), § 56a (0 Treffer).
 
 ## Befunde
 
-* Vor dem 1. 12. 2019 regelte das HGG nur die Verjährung der Rückforderung (`rueckforderung_vor_2019`); ob ein früher
+* Vor dem 1. 12. 2019 regelte das HGG nur die Verjährung der Rückforderung (VwGH 2005/11/0138; das Modell rechnet sie,
+  `rueckforderung_vor_2019`); ob ein früher
   entstandener Anspruch auf Leistungen verjährt ist, lässt das Modell offen (`anspruch_vor_2019_offen`).
-* Ein Härteausgleich kommt für Übergenüsse nicht in Betracht (`haerte_beispiele`) und hebt nie über das vorgesehene
+* Ein Härteausgleich kommt für Übergenüsse nicht in Betracht (`kein_ausgleich_bei_uebergenuss`) und hebt nie über das vorgesehene
   Ausmaß hinaus (`haerte_hoechstens_ausmass`).
 
 ## Nicht modelliert
@@ -52,6 +54,8 @@ sechs davon gelesen), § 56a (0 Treffer).
 * Ratenfestsetzung, Abzug und Vollstreckung nach dem VVG (§ 55 Abs 2 Satz 2 bis 8), der Vorrang vor anderen Forderungen.
 * Die gesetzlichen Unterbrechungen von Fristen während der Pandemie 2020; sie wären Teil der gehemmten Tage.
 * Die Hemmungs- und Unterbrechungsgründe des ABGB selbst (§ 56a Abs 4); das Modell nimmt die gehemmten Tage als Eingabe.
+* Die Unterbrechung der Verjährung (etwa durch Anerkenntnis, § 1497 ABGB): Die Frist beginnt dann neu; wer das hat, gibt den
+  neuen Beginn ein.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,7 +125,9 @@ def beginn56a : Datum := ⟨2019, 12, 1⟩
     @key 20001214/p56a/abs1
     @key 20001214/p56a/abs2
     @key 20001214/p56a/abs4 -/
-def fristEnde (beginn : Datum) (gehemmt : Nat) : Ende := endeAvgOderArt5 (plusTage (plusJahre beginn 3) gehemmt)
+def fristEnde (beginn : Datum) (gehemmt : Nat) : Ende :=
+  let rechnerisch := plusTage (plusJahre beginn 3) gehemmt
+  Ende.aus rechnerisch.toTag (endeAvgOderArt5 rechnerisch).spaet
 
 /-- § 56a Abs 1: Ist der Anspruch auf eine Leistung am Tag `geltend` noch nicht verjährt? `stichtag`: Tag der Leistung oder des
     Entstehens. Vor dem 1. 12. 2019 `offen` (Lesart 3).
@@ -151,5 +157,17 @@ theorem verjaehrung_grenzen :
     anspruchRechtzeitig ⟨2027, 5, 3⟩ ⟨2030, 5, 3⟩ 0 = .ja ∧ anspruchRechtzeitig ⟨2027, 5, 3⟩ ⟨2030, 5, 4⟩ 0 = .nein ∧
     anspruchRechtzeitig ⟨2027, 5, 3⟩ ⟨2030, 5, 13⟩ 10 = .ja ∧ anspruchRechtzeitig ⟨2027, 5, 3⟩ ⟨2030, 5, 14⟩ 10 = .nein := by
   decide
+
+/-- § 56a Abs 1 und 2, Lesart 1: Auszahlung am 4. 5. 2027, rechnerisches Ende Samstag, 4. 5. 2030: an diesem Tag rechtzeitig,
+    am Montag, 6. 5., offen, am Dienstag, 7. 5., verjährt. -/
+theorem hgg_verjaehrung_wochenende :
+    rueckforderungRechtzeitig ⟨2027, 5, 4⟩ ⟨2030, 5, 4⟩ 0 = .ja ∧
+    rueckforderungRechtzeitig ⟨2027, 5, 4⟩ ⟨2030, 5, 6⟩ 0 = .offen ∧
+    rueckforderungRechtzeitig ⟨2027, 5, 4⟩ ⟨2030, 5, 7⟩ 0 = .nein ∧
+    anspruchRechtzeitig ⟨2027, 5, 4⟩ ⟨2030, 5, 6⟩ 0 = .offen := by decide
+
+/-- § 56 Abs 1: Bei Übergenüssen kommt ein Härteausgleich nie in Betracht. -/
+theorem kein_ausgleich_bei_uebergenuss (w : Wertung) : ausgleichMoeglich true w = .nein := by
+  cases w <;> rfl
 
 end AustrianLawLean.HGG.Verjaehrung
