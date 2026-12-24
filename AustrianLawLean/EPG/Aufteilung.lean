@@ -100,10 +100,10 @@ Geltendmachung in § 38 kann auch vor der Rechtskraft liegen (der Wortlaut nennt
 
 ## Nicht modelliert
 
-* Die Billigkeitsabwägung (§ 26), das Vermeidungsgebot für Berührung (§ 27), die gerichtlichen Anordnungen
-  (§§ 28 bis 33, 36), Dienstwohnungen (§ 31), Unternehmen (§ 34 Abs 2 und 3), Schulden (§ 35), die Stundung und
-  Teilbeträge der Ausgleichszahlung (§ 37 Abs 2), Übergang des Anspruchs (§ 39), Verträge im Voraus (§ 40), Haftung
-  für Kredite (§ 41), Bewertung.
+* Die Billigkeitsabwägung (§ 26), das Vermeidungsgebot für Berührung (§ 27), Unternehmen (§ 34 Abs 2 und 3), die
+  Stundung und Teilbeträge der Ausgleichszahlung (§ 37 Abs 2), Bewertung. Die §§ 26 bis 33 und 35 stehen, soweit prüfbar, in
+  `EPG.Aufteilungsgrundsaetze` und `EPG.GerichtlicheAnordnungen`, die §§ 39 bis 41 in `EPG.Aufteilungsanspruch`,
+  `EPG.Vereinbarungen` und `EPG.Kredithaftung`.
 * Die Aufteilung im Todesfall (Erbrecht: `ABGB.Erbrecht`, §§ 744 ff ABGB).
 
 Keine Rechtsauskunft. Siehe README.

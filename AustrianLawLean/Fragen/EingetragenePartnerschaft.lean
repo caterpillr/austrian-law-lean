@@ -2,11 +2,13 @@ import AustrianLawLean.EPG.Begruendung
 import AustrianLawLean.EPG.Aufloesung
 import AustrianLawLean.EPG.Unterhalt
 import AustrianLawLean.EPG.Aufteilung
+import AustrianLawLean.EPG.GerichtlicheAnordnungen
+import AustrianLawLean.EPG.Kredithaftung
 
 /-!
 # Fragen: Eingetragene Partnerschaft
 
-Beispielfragen an die Module von AP 162 (Eingetragene Partnerschaft-Gesetz). Die Antworten gelten im Modell (siehe
+Beispielfragen an die Module zum Eingetragene-Partnerschaft-Gesetz. Die Antworten gelten im Modell (siehe
 Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -90,6 +92,42 @@ theorem frage_aufteilung_frist :
     anspruchBleibt Grundlagen.Fristende.argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true false = .ja ∧
     anspruchBleibt Grundlagen.Fristende.argKalender ⟨2025, 12, 8⟩ ⟨2026, 12, 9⟩ true false = .ja ∧
     anspruchBleibt Grundlagen.Fristende.argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ true false = .offen := by
+  decide +kernel
+
+/-! ## Wohnung und Kredit -/
+
+open EPG.GerichtlicheAnordnungen in
+/-- **Frage:** Wir trennen uns als eingetragene Partner. Wer bekommt die Wohnung?
+    **Antwort:** Das können Sie zuerst selbst vereinbaren. Einigen Sie sich nicht, entscheidet auf Antrag das Gericht, wenn die
+    Wohnung in die Aufteilung fällt; den Antrag stellen Sie binnen eines Jahres nach Rechtskraft der Auflösung. Ist es eine
+    Eigentumswohnung oder ein Haus eines Partners oder beider, kann das Gericht zum Beispiel eine Miete für den anderen anordnen;
+    das Eigentum selbst überträgt es nur, wenn es anders nicht gerecht geht. Für eine gemietete Wohnung gibt es anders als bei
+    Eheleuten keine Befugnis des Gerichts, ohne Rücksicht auf den Mietvertrag den anderen Partner einzusetzen. Ein Mietrecht kann es nach den Erläuterungen nur mit Zustimmung des Vermieters übertragen. Im
+    Geltungsbereich
+    des Mietrechtsgesetzes kann aber der Hauptmieter, der auszieht, die Miete an den Partner abtreten, der in der Regel seit zwei
+    Jahren mit ihm dort wohnt, und muss das dem Vermieter anzeigen (§ 12 MRG). Praktischer Weg: Mietvertrag ansehen, die Lösung
+    schriftlich festhalten und sich beraten lassen. Annahmen: Stand 24. Dezember 2026, keine Dienstwohnung. -/
+theorem frage_epg_wohnung :
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .schuldrechtlich .ja = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .eigentumUebertragen .ja = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ false false false .eintritt .nein = none ∧
+    beiDrittemEigentum true false = false := by
+  decide
+
+open EPG.Kredithaftung in
+/-- **Frage:** Wir haben gemeinsam einen Kredit und lösen die Partnerschaft auf. Hafte ich danach weiter?
+    **Antwort:** Gegenüber der Bank zunächst ja, auch wenn Sie untereinander regeln, dass der andere zahlt. Stellen Sie beim Gericht
+    innerhalb eines Jahres nach Rechtskraft der Auflösung den Antrag, Sie nur als Ausfallsbürgen zu belassen: Dann kann die Bank von Ihnen
+    nur verlangen, was sie beim anderen trotz Exekution und Verwertung der Sicherheiten nicht bekommt, außer etwa bei dessen
+    Insolvenz. Voraussetzung ist, dass das Gericht oder Sie beide geregelt haben, wer intern zahlt. Praktischer Weg: Antrag zugleich
+    mit dem Aufteilungsantrag stellen und die Frist notieren. Annahmen: Stand 24. Dezember 2026, Auflösung am 15. März 2027
+    rechtskräftig, Frist nicht gehemmt. -/
+theorem frage_epg_kredit :
+    ausspruch true true .vereinbarung = true ∧ ausspruch true false .vereinbarung = false ∧
+    antragRechtzeitig Grundlagen.Fristende.argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ false false = some .ja ∧
+    antragRechtzeitig Grundlagen.Fristende.argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 16⟩ false false = some .nein ∧
+    buergeBelangbar 10000 3000 .erledigt .erledigt .erledigt false = 7000 ∧
+    buergeBelangbar 10000 3000 .offenGeblieben .erledigt .erledigt false = 0 := by
   decide +kernel
 
 end AustrianLawLean.Fragen.EingetragenePartnerschaft
