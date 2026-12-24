@@ -4497,6 +4497,9 @@
       "art": "§",
       "nummer": "222",
       "dokumentnummer": "NOR40041866",
+      "hash": "sha256:87bd75170e3e7999a2b1eda88ce6a0ec0293a55bcd99b350f529b0e85116f4cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4507,6 +4510,9 @@
       "art": "§",
       "nummer": "223",
       "dokumentnummer": "NOR40041867",
+      "hash": "sha256:4d37379a233a835526dd1ddc14df7081f90b8211c793bd6fa4266caacb4e2488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4517,6 +4523,9 @@
       "art": "§",
       "nummer": "224",
       "dokumentnummer": "NOR40041868",
+      "hash": "sha256:c30f2a774bf17cc3a190cb6ff05c10b7e16ff539312fdfd9aedd5e4da70cbff7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4527,6 +4536,9 @@
       "art": "§",
       "nummer": "225",
       "dokumentnummer": "NOR40041869",
+      "hash": "sha256:3b0f14682f9383c0287163a106a3f7f7fa72f1a6a0ae25d74f8d3cf6667d0758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4537,6 +4549,9 @@
       "art": "§",
       "nummer": "227",
       "dokumentnummer": "NOR40041871",
+      "hash": "sha256:9cc409bd73083b33b27ba78d49084c5bfdeb3779846dfa25dd403f21e7073199",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4547,6 +4562,9 @@
       "art": "§",
       "nummer": "228",
       "dokumentnummer": "NOR40041872",
+      "hash": "sha256:d7123a871f78cf310117afbe6b5897ac703da00a73cf43d243889464949b01b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4557,6 +4575,9 @@
       "art": "§",
       "nummer": "229",
       "dokumentnummer": "NOR40041873",
+      "hash": "sha256:5b64b863917c27f5985af80024cdf110c2f16f0a6a0b37bc3be5ad78ac0f746d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4567,6 +4588,9 @@
       "art": "§",
       "nummer": "231",
       "dokumentnummer": "NOR40041875",
+      "hash": "sha256:837fbbfe70b7bef8a4834076012e010bfa6b9725869373e6f8d8f28d63f2fe92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4577,6 +4601,9 @@
       "art": "§",
       "nummer": "235",
       "dokumentnummer": "NOR40041879",
+      "hash": "sha256:1dc025fd6d20f3d044dd025b0425d5acfd4b10f0bf262fde01e106bfbe412649",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4587,6 +4614,9 @@
       "art": "§",
       "nummer": "226",
       "dokumentnummer": "NOR40166909",
+      "hash": "sha256:2552bd89ac6d83f34f7291ee4a1f8fa33808a2f4ea29afa2846756b0e8a4fd01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4597,6 +4627,9 @@
       "art": "§",
       "nummer": "232",
       "dokumentnummer": "NOR40166911",
+      "hash": "sha256:fcac7382c07afde1817be21d9ca1a96072836c51f4fcbd06488e0e0561588661",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4607,6 +4640,9 @@
       "art": "§",
       "nummer": "233",
       "dokumentnummer": "NOR40166912",
+      "hash": "sha256:b3326791437ce23f1ddba99cfb92ca26d8f3bf14b95287d38159105073068f13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4617,6 +4653,9 @@
       "art": "§",
       "nummer": "234",
       "dokumentnummer": "NOR40166913",
+      "hash": "sha256:161b9f8ad74bb40debf1d9cf76803f48cabf369dabc3e0a53ea2cb7e37fa4139",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4627,6 +4666,9 @@
       "art": "§",
       "nummer": "230",
       "dokumentnummer": "NOR40194037",
+      "hash": "sha256:de8949ebe5600bcd9a4fca0cc4d1a429024368d9d33227d430d25cc34ee3c718",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4637,6 +4679,9 @@
       "art": "§",
       "nummer": "221",
       "dokumentnummer": "NOR40194580",
+      "hash": "sha256:c14128ab12733b55807b42573451e4d1f4850917d690acddf79a9ac576b0109d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
       ]
@@ -4647,6 +4692,9 @@
       "art": "§",
       "nummer": "236",
       "dokumentnummer": "NOR40118537",
+      "hash": "sha256:86c261f7b0454ec5398e8875e0ddadc9a48c2e40b7ad2b583147581338b34c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Auslandsvermoegen.lean"
       ]
@@ -4657,6 +4705,9 @@
       "art": "§",
       "nummer": "239",
       "dokumentnummer": "NOR40118540",
+      "hash": "sha256:0f5114fa72647c5bf8111507accc6b28cd7fba67197469913218b48beb4b1148",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Auslandsvermoegen.lean"
       ]
@@ -4667,6 +4718,9 @@
       "art": "§",
       "nummer": "238",
       "dokumentnummer": "NOR40166914",
+      "hash": "sha256:8d78462d03ef79501857471ecd3a3e6c33f739c6d8a6ad3d824dad6c4098fd17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Auslandsvermoegen.lean"
       ]
@@ -4677,6 +4731,9 @@
       "art": "§",
       "nummer": "237",
       "dokumentnummer": "NOR40194038",
+      "hash": "sha256:d7730f35e7cd92940c9d91302a11568aae9cfc993f3191ea7d887104cdec6128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Auslandsvermoegen.lean"
       ]
@@ -4687,6 +4744,9 @@
       "art": "§",
       "nummer": "241",
       "dokumentnummer": "NOR40041885",
+      "hash": "sha256:74b0a9cb9f56bf80acbc3d6aeddb216fa1d136ba541eb882be70ea0445c28c06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnerkennung.lean"
       ]
@@ -4697,6 +4757,9 @@
       "art": "§",
       "nummer": "240",
       "dokumentnummer": "NOR40194039",
+      "hash": "sha256:75d05ae3f13a7cb8ed99c3664bfa6078a3f9b3619fbd4c254d063931dedf946b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnerkennung.lean"
       ]
@@ -4707,6 +4770,9 @@
       "art": "§",
       "nummer": "242",
       "dokumentnummer": "NOR40194057",
+      "hash": "sha256:1d32ec6e30b7e38014dfc2cba68a84d3246ede749caca08c5d5237f850567084",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnerkennung.lean"
       ]
@@ -4717,6 +4783,9 @@
       "art": "§",
       "nummer": "250",
       "dokumentnummer": "NOR40041894",
+      "hash": "sha256:d837ae2c3ca9aff5dd781346c2c2ae5c00df5f0f560f34499a416e8ba4260edb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4727,6 +4796,9 @@
       "art": "§",
       "nummer": "245",
       "dokumentnummer": "NOR40118543",
+      "hash": "sha256:6d52950947bd51e6680e18f3b0a5f5e8d2a93d2e06b2a295911e0047f22d9b0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4737,6 +4809,9 @@
       "art": "§",
       "nummer": "248",
       "dokumentnummer": "NOR40118545",
+      "hash": "sha256:0423fd6f2778578d085b97b399e31574b32f77def88fa9f63d0769368b662bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4747,6 +4822,9 @@
       "art": "§",
       "nummer": "249",
       "dokumentnummer": "NOR40118546",
+      "hash": "sha256:ff63ecfb0498ded851c72f66fae4c8d8090a17bac94f873b81f1ded3dee514b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4757,6 +4835,9 @@
       "art": "§",
       "nummer": "247",
       "dokumentnummer": "NOR40166917",
+      "hash": "sha256:178122912277fca5b6e965bf488aa64cc7c35783b9a2bec5e76bae815bff0b33",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4767,6 +4848,9 @@
       "art": "§",
       "nummer": "244",
       "dokumentnummer": "NOR40168779",
+      "hash": "sha256:9410846843e7e02dadbf56a25b22f4a9c22f398e2d1bba44c23bc9d517892e3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4777,6 +4861,9 @@
       "art": "§",
       "nummer": "246",
       "dokumentnummer": "NOR40168780",
+      "hash": "sha256:3410572292eae8f1d243d61d93d9c95c26ef772d88604045f96a8ecb9bf950c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4787,6 +4874,9 @@
       "art": "§",
       "nummer": "251",
       "dokumentnummer": "NOR40194058",
+      "hash": "sha256:c0986422d011496389e9a3d554ac361d07a8c55ef9c7aba3abe133ab84d5a501",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
@@ -4797,6 +4887,9 @@
       "art": "§",
       "nummer": "243",
       "dokumentnummer": "NOR40236996",
+      "hash": "sha256:7c35058c95873157958ced0683a0f99f4a91416b8d3475b8899da86b706e2e02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
