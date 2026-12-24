@@ -1,13 +1,16 @@
+import AustrianLawLean.FinStrG.Auskunft
+import AustrianLawLean.FinStrG.Beschlagnahme
 import AustrianLawLean.FinStrG.Strafverfuegung
 
 /-!
 # Die Beschwerde an das Bundesfinanzgericht (§§ 150 bis 156 FinStrG)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 150 `NOR40144929`, § 151 `NOR40144930`, § 152 `NOR40144931`, § 153 `NOR40144932`, § 154 `NOR12043184`, § 155 `NOR12043185`, § 156 `NOR40163384`. Zur Säumnis auch § 161 Abs 5 `NOR40161305`. Frist, Anmeldung und Einbringung gegen Erkenntnisse stehen in `Erkenntnis`.
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 150 `NOR40144929`, § 151 `NOR40144930`, § 152 `NOR40144931`, § 153 `NOR40144932`, § 154 `NOR12043184`, § 155 `NOR12043185`, § 156 `NOR40163384`. Zur Säumnis auch § 161 Abs 5 `NOR40161305`; zur Berechtigung § 93 Abs 7 `NOR40273577` und § 99 Abs 3a und 6 `NOR40278433`, zu ausgeschlossenen Rechtsmitteln § 79 Abs 4 `NOR40273572`, § 124 Abs 1 `NOR40144914`, § 127 Abs 7 `NOR40271141`. Frist, Anmeldung und Einbringung gegen Erkenntnisse stehen in `Erkenntnis`.
 
 * **§ 150 Abs 2:** Ein Monat; bei Befehls- und Zwangsgewalt ab „deren Kenntnis“, bei einer Behinderung durch den Akt „ab dem Wegfall dieser Behinderung“.
 * **§ 151:** Gegen Erkenntnisse sind „berechtigt“: der Beschuldigte, „soweit das Erkenntnis nicht auf Einstellung lautet“, der Amtsbeauftragte bei Erkenntnissen eines Spruchsenates und Nebenbeteiligte, die von einem Ausspruch nach „§ 138 Abs. 2 lit. f bis i“ betroffen sind. Die rechtzeitige Beschwerde „hat aufschiebende Wirkung“, außer bei der Haft nach § 142.
-* **§ 152 Abs 1:** Gegen „alle sonstigen“ Bescheide und gegen Befehls- und Zwangsgewalt ist die Beschwerde zulässig, „soweit nicht ein Rechtsmittel für unzulässig erklärt ist“; „das Verfahren betreffende Anordnungen“ können „erst mit einer Beschwerde gegen das das Verfahren abschließende Erkenntnis (Bescheid) angefochten werden“.
+* **§ 152 Abs 1:** Gegen „alle sonstigen“ Bescheide und gegen Befehls- und Zwangsgewalt ist die Beschwerde zulässig, „soweit nicht ein Rechtsmittel für unzulässig erklärt ist“; „das Verfahren betreffende Anordnungen“ können „erst mit einer Beschwerde gegen das das Verfahren abschließende Erkenntnis (Bescheid) angefochten werden“. Berechtigt ist, „an den der angefochtene Bescheid ergangen ist“ oder wer behauptet, durch Befehls- und Zwangsgewalt verletzt zu sein.
+* **Eigene Beschwerderechte:** § 93 Abs 7 (Durchsuchung: „Jeder, der“ „in seinem Hausrecht betroffen ist“), § 99 Abs 3a („Der Beschuldigte und jeder durch die Ermittlungsmaßnahme Betroffene“) und § 99 Abs 6 („dem Beschuldigten und den aus der Geschäftsverbindung verfügungsberechtigten Personen“).
 * **§ 152 Abs 2:** Diese Beschwerde schiebt „kraft Gesetzes nicht“ auf. Auf Antrag „hat“ die Behörde die Wirkung „zuzuerkennen“, wenn „ein nicht wieder gutzumachender Schaden eintreten würde und nicht öffentliche Rücksichten die sofortige Vollziehung gebieten“.
 * **§ 152 Abs 3:** Säumnisbeschwerde „nur“, wenn über einen gesetzlich vorgesehenen Antrag „innerhalb von sechs Monaten nicht entschieden worden ist“. Das Gericht setzt eine Frist „bis zu drei Monaten“, die „einmal verlängert werden“ kann.
 * **§ 153:** Inhalt der Beschwerde. **§ 154:** Verzicht nach „Verkündung oder Zustellung“, ohne berufsmäßigen Parteienvertreter „binnen drei Tagen“ widerrufbar. **§ 155:** Zurücknahme „bis zur Unterzeichnung der Rechtsmittelentscheidung, falls aber mündlich verhandelt wird, bis zum Schluß der mündlichen Verhandlung“.
@@ -32,49 +35,56 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 150 (26/0/2), § 
 
 * **Eine Einstellung kann der Beschuldigte nicht anfechten, der Amtsbeauftragte schon** (`einstellung_nur_amtsbeauftragter`), aber nur, wenn ein Spruchsenat entschieden hat.
 * **Gegen ein Erkenntnis schiebt die Beschwerde von selbst auf, gegen andere Bescheide nur auf Antrag** (`finstrg_beschwerdeaufschub_beispiele`).
-* **Wer auf die Beschwerde verzichtet, bevor das Erkenntnis verkündet oder zugestellt ist, hat nach § 154 nicht verzichtet** (`finstrg_beschwerdeverzicht_beispiele`): Anders als beim Einspruch (§ 145 Abs 3) sieht das Gesetz keinen Verzicht im Voraus vor.
+* **Ob ein Verzicht auf die Beschwerde vor Verkündung oder Zustellung bindet, ist offen** (`finstrg_beschwerdeverzicht_beispiele`): Anders als beim Einspruch (§ 145 Abs 3) sagt das Gesetz dazu nichts.
+* **Auch wer nicht Adressat ist, kann sich gegen eine Hausdurchsuchung oder eine Auskunft über seine Bankdaten beschweren** (`finstrg_sonderbeschwerde_beispiele`).
 
 ## Auslegung
 
 * **Beschuldigter, der nicht Adressat eines Bescheides ist:** Lesart 1: Nur der Adressat ist berechtigt (Wortlaut). Lesart 2: Was der VfGH für die Beschlagnahme sagt, gilt auch für andere Bescheide, die in Rechte des Beschuldigten eingreifen. `offen`.
 * **Verzicht vor der Verkündung:** § 154 regelt ihn nicht. Lesart 1: Er ist unwirksam. Lesart 2: Er bindet, wenn der Inhalt bekannt war, wie nach § 145 Abs 3. `offen`.
-* **Sechs Monate enden an einem freien Tag:** Lesart 1: Die Frist endet am sechsten Monatstag. Lesart 2: Sie verlängert sich nach § 108 Abs 3 BAO bis zum nächsten Werktag. Dazwischen `offen`.
-* **Die Behörde entscheidet noch, die Verspätung war aber nicht überwiegend ihre Schuld:** § 152 Abs 3 verlangt die Einstellung, § 161 Abs 5 die Abweisung. `offen`.
+* **Die sechs Monate für die Entscheidung oder die drei Monate zur Nachholung enden an einem freien Tag:** Lesart 1: Die Frist endet am rechnerischen Tag. Lesart 2: Sie verlängert sich nach § 108 Abs 3 BAO bis zum nächsten Werktag. Dazwischen `offen`.
+* **Verfahrensanordnung nach Abschluss des Verfahrens:** Lesart 1: Was der VwGH zur Akteneinsicht sagt (Ro 2023/16/0010), gilt für jede Anordnung, weil keine abschließende Entscheidung mehr kommt. Lesart 2: § 152 Abs 1 Satz 2 lässt sie nur mit der Beschwerde gegen diese Entscheidung zu, danach nicht mehr. `offen`; nur bei der Akteneinsicht `sofort`.
+* **Die Behörde entscheidet noch, die Verspätung war aber nicht überwiegend ihre Schuld:** Lesart 1: § 152 Abs 3 geht vor, das Verfahren ist einzustellen. Lesart 2: § 161 Abs 5 geht vor, die Beschwerde ist abzuweisen. `offen`.
 * **Beschwerdefrist gegen Befehls- und Zwangsgewalt, Ende an einem freien Tag:** Gerechnet ist der nächste Werktag (§ 108 Abs 3 BAO über § 56 Abs 2), weil es dieselbe Rechtsmittelfrist ist wie gegen Erkenntnisse (§ 150 Abs 2).
-* **Befehls- und Zwangsgewalt:** § 152 Abs 2 kennt den Antrag auf Aufschub nur bei Bescheiden: `nichtGeregelt`.
+* **Aufschub bei Haft nach § 142 und bei Befehls- und Zwangsgewalt:** § 151 Abs 2 nimmt die Haft nur von der Wirkung kraft Gesetzes aus, und § 152 Abs 2 kennt den Antrag nur bei Bescheiden: `nichtGeregelt`.
 
 ## Zeitlicher Bereich
 
-* Alle Funktionen gelten für Beschwerden seit 1. Jänner 2014. Davor unterschied das Gesetz Berufung und Beschwerde; eine Säumnisbeschwerde gab es nicht. § 156 Abs 5 (Bescheide des Bundesministeriums) gilt seit 12. August 2014.
+* Alle Funktionen gelten für Beschwerden seit 1. Jänner 2014. Davor unterschied das Gesetz Berufung und Beschwerde; eine Säumnisbeschwerde gab es nicht (`nein`). Die Frist gegen Befehls- und Zwangsgewalt ist davor `none`. § 156 Abs 5 (Bescheide des Bundesministeriums) gilt seit 12. August 2014.
 
 ## Nicht modelliert
 
-* Ob ein Rechtsmittel für unzulässig erklärt ist (Eingabe; etwa § 79 Abs 4, § 83 Abs 2, § 166 Abs 2), Zahl der Ausfertigungen (§ 153 Abs 2), Inhalt des Vorlageberichts und Zustellungen (§ 156 Abs 3), Bescheide des Bundesministeriums (§ 156 Abs 5).
+* Ob ein Rechtsmittel für unzulässig erklärt ist (Eingabe; abgesondert unzulässig etwa § 79 Abs 4 und § 152 Abs 2 Satz 3, ganz unzulässig etwa § 124 Abs 1, § 127 Abs 7, § 166 Abs 2), Zahl der Ausfertigungen (§ 153 Abs 2), Inhalt des Vorlageberichts und Zustellungen (§ 156 Abs 3), Bescheide des Bundesministeriums (§ 156 Abs 5).
 * Wo die Beschwerde gegen Befehls- und Zwangsgewalt einzubringen ist (§ 150 Abs 3 Satz 3: „auch bei der Finanzstrafbehörde“, in deren Bereich der Akt gesetzt wurde); für Erkenntnisse und Bescheide `Erkenntnis.stelleRichtig`.
 * Wer über den Antrag auf Aufschub entscheidet, wenn der Vorsitzende den Bescheid erlassen hat (er selbst), und dass die Verweigerung nicht abgesondert anfechtbar ist (§ 152 Abs 2 letzter Satz).
 * Die Prüfung durch das Bundesfinanzgericht (§ 156 Abs 4): Es geht nach denselben Regeln vor, also nach `erledigung`.
 * Form der Zurücknahme und die Zurücknahme nur eines Teils (§ 155 Satz 1 und 3).
-* Besondere Regeln für Beschwerden gegen Durchsuchung, Beschlagnahme, Auskünfte und Haft (`Durchsuchung`, `Beschlagnahme`, `Auskunft`, `Untersuchungshaft`).
+* Ob ein Gesetz jemandem die Beschwerde eigens einräumt (Eingabe). Das Nähere zu Durchsuchung, Beschlagnahme, Auskünften und Haft steht dort (`Durchsuchung`, `Beschlagnahme`, `Auskunft`, `Untersuchungshaft`).
 * Wie lange die Frist zur Nachholung verlängert werden kann: Das Gesetz nennt keine Dauer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 150 bis 156 FinStrG (Beschwerde: Berechtigung, aufschiebende Wirkung, Säumnis, Inhalt, Verzicht, Zurücknahme, Mängel), VwGH Ro 2023/16/0010, Ra 2026/16/0048, Ra 2023/16/0075, VfGH B1552/92 | `einstellung_nur_amtsbeauftragter`, `finstrg_beschwerdeaufschub_beispiele`, `finstrg_saeumnis_beispiele`, `finstrg_erledigung_beispiele`
+-- Modultabelle: §§ 150 bis 156 FinStrG (Beschwerde: Berechtigung, eigene Beschwerderechte nach §§ 93 und 99, aufschiebende Wirkung, Säumnis, Inhalt, Verzicht, Zurücknahme, Mängel), VwGH Ro 2023/16/0010, Ra 2026/16/0048, Ra 2023/16/0075, VfGH B1552/92 | `einstellung_nur_amtsbeauftragter`, `finstrg_sonderbeschwerde_beispiele`, `finstrg_beschwerdeaufschub_beispiele`, `finstrg_saeumnis_beispiele`, `finstrg_erledigung_beispiele`
 
 namespace AustrianLawLean.FinStrG.Beschwerde
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open Geltung (seit)
 
 /-! ## Frist gegen Befehls- und Zwangsgewalt (§ 150 Abs 2) -/
 
-/-- § 150 Abs 2: Letzter Tag der Beschwerde gegen unmittelbare Befehls- und Zwangsgewalt. `wegfall`: Tag, an dem eine Behinderung durch den Akt selbst endete (etwa eine Festhaltung). -/
-def massnahmenfristEnde (k : AVG.Fristen.Kalender) (kenntnis : Datum) (wegfall : Option Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.monate 1) (wegfall.getD kenntnis))
+/-- § 150 Abs 2: Letzter Tag der Beschwerde gegen unmittelbare Befehls- und Zwangsgewalt. `wegfall`: Tag, an dem eine Behinderung durch den Akt selbst endete (etwa eine Festhaltung). `none` vor 1. Jänner 2014. -/
+def massnahmenfristEnde (k : AVG.Fristen.Kalender) (kenntnis : Datum) (wegfall : Option Datum) : Option Datum :=
+  let beginn := wegfall.getD kenntnis
+  if !seit .bundesfinanzgericht2014 beginn then none else some (Datum.ofTag (BAO.Fristen.fristEnde k (.monate 1) beginn))
 
-/-- Beispiele: Durchsuchung am 16. November 2026; war der Betroffene bis 23. November festgehalten, zählt dieser Tag. -/
+/-- Beispiele: Durchsuchung am 16. November 2026; war der Betroffene bis 23. November festgehalten, zählt dieser Tag. Durchsuchung am 26. November: Der 26. Dezember ist ein Samstag und Feiertag, die Frist läuft bis Montag, 28. Dezember. -/
 theorem finstrg_massnahmenfrist_beispiele :
-    massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 16⟩ none = ⟨2026, 12, 16⟩ ∧ massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 16⟩ (some ⟨2026, 11, 23⟩) = ⟨2026, 12, 23⟩ := by
+    massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 16⟩ none = some ⟨2026, 12, 16⟩ ∧ massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 16⟩ (some ⟨2026, 11, 23⟩) = some ⟨2026, 12, 23⟩ ∧ massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 26⟩ none = some ⟨2026, 12, 28⟩ ∧
+    massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2013, 12, 31⟩ none = none ∧ massnahmenfristEnde AVG.Fristen.kalender2026 ⟨2014, 1, 1⟩ none = some ⟨2014, 2, 3⟩ := by
   decide +kernel
 
 /-! ## Wer Beschwerde erheben darf (§ 151 Abs 1, § 152 Abs 1) -/
@@ -99,13 +109,26 @@ theorem einstellung_nur_amtsbeauftragter :
     darfErkenntnisAnfechten false true (.nebenbeteiligter true) = true ∧ darfErkenntnisAnfechten false true (.nebenbeteiligter false) = false := by
   decide
 
+/-- Was das Gesetz über ein Rechtsmittel gegen den Akt ausdrücklich sagt. -/
+inductive Sonderregel where
+  | keine
+  /-- Nur ein abgesondertes Rechtsmittel ist ausgeschlossen, etwa nach § 152 Abs 2 Satz 3 gegen die Verweigerung der aufschiebenden Wirkung. -/
+  | abgesondertUnzulaessig
+  /-- Jedes Rechtsmittel ist ausgeschlossen, etwa gegen die Einstellung nach § 124 Abs 1 oder die Ordnungsstrafe des Senatsvorsitzenden nach § 127 Abs 7. -/
+  | ganzUnzulaessig
+  /-- Ein Rechtsmittel ist eigens zugelassen, etwa gegen die Anordnung einer Auskunft nach § 99 Abs 3a. -/
+  | zulaessig
+  deriving DecidableEq, Repr
+
 /-- Was sonst angefochten wird. -/
 inductive Akt where
   /-- Ein Bescheid, der kein Erkenntnis ist. -/
-  | bescheid
-  | befehlsgewalt
+  | bescheid (r : Sonderregel)
+  | befehlsgewalt (r : Sonderregel)
   /-- Eine das Verfahren betreffende Anordnung. -/
-  | verfahrensanordnung
+  | verfahrensanordnung (r : Sonderregel)
+  /-- Die Verweigerung der Akteneinsicht (§ 79 Abs 4: „ein abgesondertes Rechtsmittel nicht zulässig“). -/
+  | akteneinsichtVerweigert
   deriving DecidableEq, Repr
 
 /-- Ob und wann der Akt angefochten werden kann. -/
@@ -114,51 +137,61 @@ inductive Anfechtbarkeit where
   /-- Erst mit der Beschwerde gegen die abschließende Entscheidung. -/
   | mitEndentscheidung
   | unzulaessig
-  deriving DecidableEq, Repr
-
-/-- Was das Gesetz über ein Rechtsmittel gegen den Akt ausdrücklich sagt. -/
-inductive Sonderregel where
-  | keine
-  | fuerUnzulaessig
-  | fuerZulaessig
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 152 Abs 1 Satz 1 und 2 mit VwGH Ro 2023/16/0010: Ist der Akt anfechtbar? `abgeschlossen`: Das Strafverfahren ist beendet, eine abschließende Entscheidung kommt nicht mehr. -/
-def anfechtbar (a : Akt) (r : Sonderregel) (abgeschlossen : Bool) : Anfechtbarkeit :=
-  match a, r with
-  | .verfahrensanordnung, .fuerZulaessig => .sofort
-  | .verfahrensanordnung, _ => if abgeschlossen then .sofort else .mitEndentscheidung
-  | _, .fuerUnzulaessig => .unzulaessig
-  | _, _ => .sofort
+def anfechtbar (a : Akt) (abgeschlossen : Bool) : Anfechtbarkeit :=
+  match a with
+  | .akteneinsichtVerweigert => if abgeschlossen then .sofort else .mitEndentscheidung
+  | .bescheid .ganzUnzulaessig | .befehlsgewalt .ganzUnzulaessig | .verfahrensanordnung .ganzUnzulaessig => .unzulaessig
+  | .bescheid .zulaessig | .befehlsgewalt .zulaessig | .verfahrensanordnung .zulaessig | .bescheid .keine | .befehlsgewalt .keine => .sofort
+  | .verfahrensanordnung .keine | .bescheid .abgesondertUnzulaessig | .befehlsgewalt .abgesondertUnzulaessig | .verfahrensanordnung .abgesondertUnzulaessig => if abgeschlossen then .offen else .mitEndentscheidung
 
-/-- Beispiele zu jedem Akt. Die Verweigerung der Akteneinsicht ist im laufenden Verfahren eine Anordnung mit dem Ausschluss des § 79 Abs 4. -/
+/-- Ausgewiesen (alle Akte und Sonderregeln). -/
 theorem finstrg_anfechtbar_beispiele :
-    anfechtbar .bescheid .keine false = .sofort ∧ anfechtbar .bescheid .fuerUnzulaessig false = .unzulaessig ∧ anfechtbar .befehlsgewalt .keine false = .sofort ∧ anfechtbar .befehlsgewalt .fuerUnzulaessig false = .unzulaessig ∧ anfechtbar .verfahrensanordnung .keine false = .mitEndentscheidung ∧
-    anfechtbar .verfahrensanordnung .fuerUnzulaessig false = .mitEndentscheidung ∧ anfechtbar .verfahrensanordnung .fuerUnzulaessig true = .sofort ∧ anfechtbar .verfahrensanordnung .fuerZulaessig false = .sofort := by
+    let regeln : List Sonderregel := [.keine, .abgesondertUnzulaessig, .ganzUnzulaessig, .zulaessig]
+    regeln.map (fun r => anfechtbar (.bescheid r) false) = [.sofort, .mitEndentscheidung, .unzulaessig, .sofort] ∧ regeln.map (fun r => anfechtbar (.befehlsgewalt r) false) = [.sofort, .mitEndentscheidung, .unzulaessig, .sofort] ∧ regeln.map (fun r => anfechtbar (.verfahrensanordnung r) false) = [.mitEndentscheidung, .mitEndentscheidung, .unzulaessig, .sofort] ∧
+    regeln.map (fun r => anfechtbar (.bescheid r) true) = [.sofort, .offen, .unzulaessig, .sofort] ∧ regeln.map (fun r => anfechtbar (.befehlsgewalt r) true) = [.sofort, .offen, .unzulaessig, .sofort] ∧ regeln.map (fun r => anfechtbar (.verfahrensanordnung r) true) = [.offen, .offen, .unzulaessig, .sofort] ∧
+    anfechtbar .akteneinsichtVerweigert false = .mitEndentscheidung ∧ anfechtbar .akteneinsichtVerweigert true = .sofort := by
   decide
 
-/-- Wer einen Akt nach § 152 anfechten will. -/
-inductive Betroffener where
-  | adressat
-  /-- Der Beschuldigte, an den der Bescheid nicht ergangen ist. -/
-  | beschuldigterNichtAdressat
-  /-- Wer behauptet, durch den Akt in seinen Rechten verletzt zu sein, ohne Adressat oder Beschuldigter zu sein. -/
-  | verletzter
-  | amtsbeauftragter
+/-- Wer was nach § 152 anfechten will. Bei Befehls- und Zwangsgewalt gibt es keinen Adressaten; dort zählt nur, ob jemand behauptet, verletzt zu sein, auch als Beschuldigter. -/
+inductive Anfechtungsfall where
+  /-- Der Bescheid ist an ihn ergangen. -/
+  | bescheidAdressat
+  /-- Der Beschuldigte; der Bescheid ist an jemand anderen ergangen. -/
+  | bescheidBeschuldigter
+  /-- Der Amtsbeauftragte. `vomSenat`: Der Bescheid stammt von einem Spruchsenat oder dessen Vorsitzendem. -/
+  | bescheidAmtsbeauftragter (vomSenat : Bool)
+  /-- Wer weder Adressat noch Beschuldigter noch Amtsbeauftragter ist. -/
+  | bescheidAnderer
+  /-- `behauptetVerletzung`: Er behauptet, dadurch in seinen Rechten verletzt worden zu sein. -/
+  | befehlsgewalt (behauptetVerletzung : Bool)
   deriving DecidableEq, Repr
 
-/-- § 152 Abs 1 Satz 3: Darf er Beschwerde erheben? `gewalt`: Angefochten wird Befehls- und Zwangsgewalt; `vomSenat`: Der Bescheid stammt von einem Spruchsenat oder dessen Vorsitzendem. Bei Befehls- und Zwangsgewalt gibt es keinen Adressaten; wer sich verletzt fühlt, ist `verletzter`, auch als Beschuldigter. Bei der Beschlagnahme gilt für Beschuldigte und Eigentümer eine Ausnahme, die hier nicht erfasst ist (`Beschlagnahme`). -/
-def darfAktAnfechten (gewalt vomSenat : Bool) : Betroffener → Wertung
-  | .adressat => Wertung.ofBool (!gewalt)
-  | .beschuldigterNichtAdressat => if gewalt then .nein else .offen
-  | .verletzter => Wertung.ofBool gewalt
-  | .amtsbeauftragter => Wertung.ofBool (!gewalt && vomSenat)
+/-- § 152 Abs 1 Satz 3: Darf er Beschwerde erheben? `eigens`: Ein Gesetz räumt ihm die Beschwerde gegen diesen Akt eigens ein, etwa § 93 Abs 7 dem im Hausrecht Betroffenen, § 99 Abs 3a dem Beschuldigten und jedem Betroffenen, § 99 Abs 6 dem Beschuldigten und den Verfügungsberechtigten; das geht vor. Ohne ein solches Recht sind andere als die Genannten nicht berechtigt (VwGH Ra 2026/16/0048). Gegen einen Beschlagnahmebescheid gilt `Beschlagnahme.darfBeschlagnahmeAnfechten`; der Eigentümer ist hier mit `eigens` einzusetzen. -/
+def darfAktAnfechten (eigens : Bool) (f : Anfechtungsfall) : Wertung :=
+  if eigens then .ja
+  else match f with
+    | .bescheidAdressat => .ja
+    | .bescheidBeschuldigter => .offen
+    | .bescheidAmtsbeauftragter vomSenat => Wertung.ofBool vomSenat
+    | .bescheidAnderer => .nein
+    | .befehlsgewalt behauptetVerletzung => Wertung.ofBool behauptetVerletzung
 
-/-- Ausgewiesen (alle Personen). -/
+/-- Ausgewiesen (alle Fälle ohne eigenes Recht). -/
 theorem finstrg_akt_anfechten_beispiele :
-    darfAktAnfechten false false .adressat = .ja ∧ darfAktAnfechten true false .adressat = .nein ∧ darfAktAnfechten false false .beschuldigterNichtAdressat = .offen ∧ darfAktAnfechten true false .beschuldigterNichtAdressat = .nein ∧ darfAktAnfechten true false .verletzter = .ja ∧ darfAktAnfechten false false .verletzter = .nein ∧
-    darfAktAnfechten false true .amtsbeauftragter = .ja ∧ darfAktAnfechten false false .amtsbeauftragter = .nein ∧ darfAktAnfechten true true .amtsbeauftragter = .nein := by
+    darfAktAnfechten false .bescheidAdressat = .ja ∧ darfAktAnfechten false .bescheidBeschuldigter = .offen ∧ darfAktAnfechten false (.bescheidAmtsbeauftragter true) = .ja ∧ darfAktAnfechten false (.bescheidAmtsbeauftragter false) = .nein ∧ darfAktAnfechten false .bescheidAnderer = .nein ∧ darfAktAnfechten false (.befehlsgewalt true) = .ja ∧ darfAktAnfechten false (.befehlsgewalt false) = .nein := by
   decide
+
+/-- **Befund** und Beispiele zu den eigenen Beschwerderechten: Wer im Hausrecht betroffen ist (§ 93 Abs 7, gegen Anordnung und Durchführung), Beschuldigter und Betroffener einer Abfrage nach § 99 Abs 3a, Beschuldigter und Verfügungsberechtigter nach § 99 Abs 6, Eigentümer einer beschlagnahmten Sache. Die Ergebnisse stimmen mit `Auskunft` und `Beschlagnahme` überein. -/
+theorem finstrg_sonderbeschwerde_beispiele :
+    let d := Auskunft.darfBeschwerde ⟨2026, 12, 23⟩
+    darfAktAnfechten true .bescheidAnderer = .ja ∧ darfAktAnfechten true (.befehlsgewalt false) = .ja ∧
+    d .ipAdresse .beschuldigter = some (darfAktAnfechten true .bescheidBeschuldigter) ∧ d .ipAdresse .betroffener = some (darfAktAnfechten true .bescheidAnderer) ∧ d .bank .beschuldigter = some (darfAktAnfechten true .bescheidBeschuldigter) ∧ d .bank .betroffener = some (darfAktAnfechten true .bescheidAnderer) ∧
+    Wertung.ofBool (Beschlagnahme.darfBeschlagnahmeAnfechten .eigentuemer) = darfAktAnfechten true .bescheidAnderer ∧ Wertung.ofBool (Beschlagnahme.darfBeschlagnahmeAnfechten .nutzungsberechtigter) = darfAktAnfechten false .bescheidAnderer := by
+  decide +kernel
 
 /-! ## Aufschiebende Wirkung (§ 151 Abs 2, § 152 Abs 2) -/
 
@@ -177,9 +210,9 @@ inductive Aufschub where
   | kraftGesetzes
   /-- Die Behörde muss die aufschiebende Wirkung zuerkennen. -/
   | zuzuerkennen
-  /-- Kein Aufschub, und kein Anspruch darauf. -/
+  /-- Kein Aufschub: Der Antrag oder eine Voraussetzung des § 152 Abs 2 fehlt. -/
   | keiner
-  /-- Kein Aufschub kraft Gesetzes; einen Antrag darauf regelt § 152 Abs 2 nicht. -/
+  /-- Kein Aufschub kraft Gesetzes; einen Antrag darauf regeln § 151 Abs 2 und § 152 Abs 2 für diesen Fall nicht. -/
   | nichtGeregelt
   | offen
   deriving DecidableEq, Repr
@@ -191,8 +224,7 @@ def auszusetzen (schaden oeffentlich : Wertung) : Wertung := Wertung.und schaden
 def aufschub (g : Vollzugsgegenstand) (beantragt : Bool) (schaden oeffentlich : Wertung) : Aufschub :=
   match g with
   | .erkenntnis => .kraftGesetzes
-  | .haftNachErkenntnis => .keiner
-  | .befehlsgewalt => .nichtGeregelt
+  | .haftNachErkenntnis | .befehlsgewalt => .nichtGeregelt
   | .bescheid =>
     if !beantragt then .keiner
     else match auszusetzen schaden oeffentlich with
@@ -202,19 +234,19 @@ def aufschub (g : Vollzugsgegenstand) (beantragt : Bool) (schaden oeffentlich : 
 
 /-- Beispiele zu jedem Gegenstand und jeder Voraussetzung. -/
 theorem finstrg_beschwerdeaufschub_beispiele :
-    aufschub .erkenntnis false .nein .ja = .kraftGesetzes ∧ aufschub .haftNachErkenntnis true .ja .nein = .keiner ∧ aufschub .bescheid true .ja .nein = .zuzuerkennen ∧ aufschub .bescheid false .ja .nein = .keiner ∧ aufschub .bescheid true .nein .nein = .keiner ∧ aufschub .bescheid true .ja .ja = .keiner ∧ aufschub .bescheid true .offen .nein = .offen ∧ aufschub .bescheid true .ja .offen = .offen ∧
+    aufschub .erkenntnis false .nein .ja = .kraftGesetzes ∧ aufschub .haftNachErkenntnis true .ja .nein = .nichtGeregelt ∧ aufschub .bescheid true .ja .nein = .zuzuerkennen ∧ aufschub .bescheid false .ja .nein = .keiner ∧ aufschub .bescheid true .nein .nein = .keiner ∧ aufschub .bescheid true .ja .ja = .keiner ∧ aufschub .bescheid true .offen .nein = .offen ∧ aufschub .bescheid true .ja .offen = .offen ∧
     aufschub .befehlsgewalt true .ja .nein = .nichtGeregelt := by
   decide
 
 /-! ## Säumnisbeschwerde (§ 152 Abs 3, § 161 Abs 5) -/
 
-/-- § 152 Abs 3: Ist die Säumnisbeschwerde am Tag `heute` zulässig? `vorgesehen`: Das Finanzstrafgesetz sieht den Antrag im verwaltungsbehördlichen Verfahren vor; `eingelangt`: Tag, an dem er bei der zuständigen Behörde einlangte; über ihn ist nicht entschieden. -/
+/-- § 152 Abs 3: Ist die Säumnisbeschwerde am Tag `heute` zulässig? `vorgesehen`: Das Finanzstrafgesetz sieht den Antrag im verwaltungsbehördlichen Verfahren vor; `eingelangt`: Tag, an dem er bei der zuständigen Behörde einlangte; über ihn ist nicht entschieden. Vor 1. Jänner 2014 `nein`, weil es diese Beschwerde nicht gab. -/
 def saeumnisbeschwerde (k : AVG.Fristen.Kalender) (vorgesehen : Bool) (eingelangt heute : Datum) : Wertung :=
-  if !vorgesehen || Datum.le heute (Datum.plusMonate eingelangt 6) then .nein
+  if !vorgesehen || !seit .bundesfinanzgericht2014 heute || Datum.le heute (Datum.plusMonate eingelangt 6) then .nein
   else if decide (BAO.Fristen.fristEnde k (.monate 6) eingelangt < heute.toTag) then .ja else .offen
 
-/-- § 152 Abs 3 Satz 3: Darf das Bundesfinanzgericht der Behörde eine Frist bis zum Tag `ende` setzen? -/
-def nachholfristErlaubt (k : AVG.Fristen.Kalender) (auftrag ende : Datum) : Bool := decide (ende.toTag ≤ BAO.Fristen.fristEnde k (.monate 3) auftrag)
+/-- § 152 Abs 3 Satz 3: Darf das Bundesfinanzgericht der Behörde eine Frist bis zum Tag `ende` setzen? Enden die drei Monate an einem freien Tag, ist ein Tag bis zum nächsten Werktag `offen` (zwei Lesarten im Kopf). Vor 1. Jänner 2014 `nein`. -/
+def nachholfristErlaubt (auftrag ende : Datum) : Wertung := if !seit .bundesfinanzgericht2014 auftrag then .nein else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate auftrag 3) ende
 
 /-- § 152 Abs 3 Satz 4: Darf es die Frist verlängern? `schonVerlaengert`: Das ist bereits einmal geschehen; `sachgruende`: Die Behörde weist Gründe in der Sache nach, die eine rechtzeitige Entscheidung unmöglich machen. -/
 def verlaengerungErlaubt (schonVerlaengert : Bool) (sachgruende : Wertung) : Wertung := Wertung.und (Wertung.ofBool (!schonVerlaengert)) sachgruende
@@ -230,7 +262,7 @@ inductive Saeumnisende where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 152 Abs 3 Satz 5, § 161 Abs 5: Ende des Säumnisverfahrens nach Ablauf der gesetzten Frist. `nachgeholt`: Die Behörde wurde in der Frist tätig; `verschulden`: Die Verspätung beruht auf ihrem überwiegenden Verschulden. -/
+/-- § 152 Abs 3 Satz 5, § 161 Abs 5: Ende des Säumnisverfahrens nach Ablauf der gesetzten Frist. `nachgeholt`: Die Behörde wurde in der Frist tätig; `verschulden`: Die Verspätung beruht auf ihrem überwiegenden Verschulden. Hat sie nachgeholt und trifft sie kein überwiegendes Verschulden, ist nach § 152 Abs 3 einzustellen, nach § 161 Abs 5 abzuweisen: `offen`. -/
 def saeumnisende (nachgeholt : Bool) (verschulden : Wertung) : Saeumnisende :=
   match nachgeholt, verschulden with
   | true, .ja => .einstellung
@@ -238,12 +270,13 @@ def saeumnisende (nachgeholt : Bool) (verschulden : Wertung) : Saeumnisende :=
   | false, .nein => .abweisung
   | _, _ => .offen
 
-/-- Beispiele: Antrag am 23. Februar 2026 eingelangt; die sechs Monate enden am Sonntag, 23. August. -/
+/-- Beispiele: Antrag am 23. Februar 2026 eingelangt; die sechs Monate enden am Sonntag, 23. August. Auftrag am 26. September: Die drei Monate enden am Samstag, 26. Dezember. -/
 theorem finstrg_saeumnis_beispiele :
     let k := AVG.Fristen.kalender2026
     let s := saeumnisbeschwerde k true ⟨2026, 2, 23⟩
     s ⟨2026, 8, 23⟩ = .nein ∧ s ⟨2026, 8, 24⟩ = .offen ∧ s ⟨2026, 8, 25⟩ = .ja ∧ saeumnisbeschwerde k false ⟨2026, 2, 23⟩ ⟨2026, 12, 23⟩ = .nein ∧ saeumnisbeschwerde k true ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = .nein ∧ saeumnisbeschwerde k true ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .ja ∧
-    nachholfristErlaubt k ⟨2026, 9, 9⟩ ⟨2026, 12, 9⟩ = true ∧ nachholfristErlaubt k ⟨2026, 9, 9⟩ ⟨2026, 12, 10⟩ = false ∧ verlaengerungErlaubt false .ja = .ja ∧ verlaengerungErlaubt true .ja = .nein ∧ verlaengerungErlaubt false .nein = .nein ∧ verlaengerungErlaubt false .offen = .offen ∧
+    saeumnisbeschwerde k true ⟨2013, 1, 7⟩ ⟨2013, 12, 31⟩ = .nein ∧ saeumnisbeschwerde k true ⟨2013, 1, 7⟩ ⟨2014, 1, 1⟩ = .ja ∧
+    nachholfristErlaubt ⟨2026, 9, 9⟩ ⟨2026, 12, 9⟩ = .ja ∧ nachholfristErlaubt ⟨2026, 9, 9⟩ ⟨2026, 12, 10⟩ = .nein ∧ nachholfristErlaubt ⟨2026, 9, 26⟩ ⟨2026, 12, 26⟩ = .ja ∧ nachholfristErlaubt ⟨2026, 9, 26⟩ ⟨2026, 12, 28⟩ = .offen ∧ nachholfristErlaubt ⟨2026, 9, 26⟩ ⟨2026, 12, 29⟩ = .nein ∧ nachholfristErlaubt ⟨2013, 12, 31⟩ ⟨2014, 1, 31⟩ = .nein ∧ nachholfristErlaubt ⟨2014, 1, 1⟩ ⟨2014, 4, 1⟩ = .ja ∧ verlaengerungErlaubt false .ja = .ja ∧ verlaengerungErlaubt true .ja = .nein ∧ verlaengerungErlaubt false .nein = .nein ∧ verlaengerungErlaubt false .offen = .offen ∧
     saeumnisende true .ja = .einstellung ∧ saeumnisende false .ja = .gerichtEntscheidet ∧ saeumnisende false .nein = .abweisung ∧ saeumnisende true .nein = .offen ∧ saeumnisende false .offen = .offen := by
   decide +kernel
 
@@ -296,15 +329,16 @@ theorem finstrg_beschwerdeinhalt_beispiele :
     fehlend .saeumnis [.saeumigeBehoerde, .sachverhalt, .verletztesRecht, .bestimmtesBegehren] = [.ablaufDerSechsMonate] ∧ (inhalt (.gegenEntscheidung true)).Nodup ∧ (inhalt (.gegenBefehlsgewalt true)).Nodup ∧ (inhalt .saeumnis).Nodup := by
   decide
 
-/-- § 154: Ist die Beschwerde durch Verzicht verloren? `nachBekanntgabe`: Der Verzicht wurde nach Verkündung oder Zustellung ausdrücklich erklärt. -/
+/-- § 154: Ist die Beschwerde durch Verzicht verloren? `nachBekanntgabe`: Der Verzicht wurde nach Verkündung oder Zustellung ausdrücklich erklärt. Formgerecht ist er, wenn er „der Behörde, die das Erkenntnis (den Bescheid) erlassen hat, schriftlich“ bekanntgegeben oder „zu Protokoll“ erklärt wurde (Satz 2). -/
 def beschwerdeVerzichtet (k : AVG.Fristen.Kalender) (v : Strafverfuegung.Verzicht) (nachBekanntgabe : Bool) : Wertung :=
-  if !Strafverfuegung.verzichtBindet k v then .nein else if nachBekanntgabe then .ja else .offen
+  let bindet := Strafverfuegung.verzichtBindet k v
+  if nachBekanntgabe || bindet = .nein then bindet else .offen
 
 /-- Beispiele: Verzicht im Saal am 9. Dezember 2026 ohne Vertreter, Widerruf bis 14. Dezember. -/
 theorem finstrg_beschwerdeverzicht_beispiele :
     let k := AVG.Fristen.kalender2026
     let v : Strafverfuegung.Verzicht := ⟨true, false, ⟨2026, 12, 9⟩, none⟩
-    beschwerdeVerzichtet k v true = .ja ∧ beschwerdeVerzichtet k v false = .offen ∧ beschwerdeVerzichtet k { v with formgerecht := false } true = .nein ∧ beschwerdeVerzichtet k { v with widerruf := some ⟨2026, 12, 14⟩ } true = .nein ∧ beschwerdeVerzichtet k { v with widerruf := some ⟨2026, 12, 15⟩ } true = .ja ∧
+    beschwerdeVerzichtet k v true = .ja ∧ beschwerdeVerzichtet k v false = .offen ∧ beschwerdeVerzichtet k { v with formgerecht := false } true = .nein ∧ beschwerdeVerzichtet k { v with formgerecht := false } false = .nein ∧ beschwerdeVerzichtet k { v with widerruf := some ⟨2026, 12, 14⟩ } true = .nein ∧ beschwerdeVerzichtet k { v with widerruf := some ⟨2026, 12, 15⟩ } true = .ja ∧
     beschwerdeVerzichtet k { v with widerruf := some ⟨2026, 12, 10⟩, mitVertreter := true } true = .ja := by
   decide +kernel
 

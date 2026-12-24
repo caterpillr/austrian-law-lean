@@ -375,7 +375,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
         "AustrianLawLean/FinStrG/Verfahrensgrundsaetze.lean",
-        "AustrianLawLean/FinStrG/Zeugen.lean"
+        "AustrianLawLean/FinStrG/Zeugen.lean",
+        "AustrianLawLean/FinStrG/Strafverfuegung.lean"
       ],
       "notiz": "nur Abs 2 zitiert (Fristen nach dem 3. Abschnitt der BAO; Issue #41)",
       "historisch": [
@@ -1567,7 +1568,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Beteiligte.lean"
+        "AustrianLawLean/FinStrG/Beteiligte.lean",
+        "AustrianLawLean/FinStrG/Beschwerde.lean"
       ],
       "historisch": [
         "NOR12057319"
@@ -1930,7 +1932,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+        "AustrianLawLean/FinStrG/Durchsuchung.lean",
+        "AustrianLawLean/FinStrG/Beschwerde.lean"
       ],
       "historisch": [
         "NOR12043123",
@@ -2156,7 +2159,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Beweise.lean",
         "AustrianLawLean/FinStrG/Auskunft.lean",
-        "AustrianLawLean/FinStrG/Zeugen.lean"
+        "AustrianLawLean/FinStrG/Zeugen.lean",
+        "AustrianLawLean/FinStrG/Beschwerde.lean"
       ],
       "historisch": [
         "NOR12043129",
@@ -2480,7 +2484,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean"
+        "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean",
+        "AustrianLawLean/FinStrG/Beschwerde.lean"
       ],
       "historisch": [
         "NOR40123247"
@@ -2513,7 +2518,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Verhandlung.lean",
-        "AustrianLawLean/FinStrG/Geltung.lean"
+        "AustrianLawLean/FinStrG/Geltung.lean",
+        "AustrianLawLean/FinStrG/Beschwerde.lean"
       ],
       "historisch": [
         "NOR12057323",
@@ -2887,6 +2893,9 @@
         "AustrianLawLean/FinStrG/Beschwerde.lean",
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean",
         "AustrianLawLean/FinStrG/Wiederaufnahme.lean"
+      ],
+      "historisch": [
+        "NOR40144938"
       ]
     },
     {
@@ -2900,6 +2909,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40144934"
       ]
     },
     {
@@ -2956,6 +2968,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40144939"
       ]
     },
     {
@@ -2999,6 +3014,9 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean",
         "AustrianLawLean/FinStrG/Wiederaufnahme.lean"
+      ],
+      "historisch": [
+        "NOR40144946"
       ]
     },
     {

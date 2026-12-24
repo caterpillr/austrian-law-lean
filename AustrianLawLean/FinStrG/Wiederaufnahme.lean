@@ -4,7 +4,7 @@ import AustrianLawLean.FinStrG.Verjaehrung
 /-!
 # Wiederaufnahme und Wiedereinsetzung (§§ 165 bis 168 FinStrG)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 165 `NOR40144941`, § 166 `NOR40144942`, § 167 `NOR40144943`, § 168 `NOR40144944`. Zum Vergleich der Rechtsmittel § 145 `NOR40144927`, § 161 `NOR40161305`, § 170 `NOR40161307`.
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 165 `NOR40144941`, § 166 `NOR40144942`, § 167 `NOR40144943`, § 168 `NOR40144944`. Die Fristen des § 31 Abs 2 stehen in `Verjaehrung`. Zum Vergleich der Rechtsmittel § 145 `NOR40144927`, § 161 `NOR40161305`, § 170 `NOR40161307`.
 
 * **§ 165 Abs 1:** Die Wiederaufnahme „ist auf Antrag oder von Amts wegen zu verfügen, wenn ein ordentliches Rechtsmittel gegen die Entscheidung nicht oder nicht mehr zulässig ist“, ein Grund der lit a bis e vorliegt und dessen Kenntnis „voraussichtlich eine im Spruch anders lautende Entscheidung herbeigeführt hätte“. Neue Tatsachen zählen nach lit b nur, wenn sie „im abgeschlossenen Verfahren nicht geltend gemacht werden konnten“.
 * **§ 165 Abs 2:** In den Fällen der „lit. b bis d“ von Amts wegen „nur“, „wenn das abgeschlossene Verfahren durch Einstellung beendet worden ist“.
@@ -27,8 +27,8 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 165 (36/3/6), § 
 * **OGH RS0039251:** Wegen § 165 Abs 1 lit c ist das Urteil eines Zivilgerichts über eine Vorfrage »nicht ohne Bedeutung«.
 * **VfGH B 420/78:** »keine Bedenken« gegen die Beschränkung des Antragsrechts in § 165 Abs 3.
 * **VwGH 2002/15/0109** (X02): Ein Verschulden, »das über einen minderen Grad des Versehens hinausgeht, schließt die Wiedereinsetzung in den vorigen Stand aus«; minderer Grad ist »leichte Fahrlässigkeit«.
-* **VwGH Ra 2021/16/0057** (L03): Unterblieb die Belehrung über die Anmeldung der Beschwerde, ist das ein »unvorhergesehenes Ereignis«, das »einen Wiedereinsetzungsgrund herstellen kann«. **VwGH 91/16/0046** (X08): Wer eine Belehrung nicht liest, kann sich auf Unkenntnis nicht berufen.
-* **VwGH 2013/16/0215** (X01): Wiedereinsetzung gibt es nur bei verfahrensrechtlichen Fristen, nicht bei materiell-rechtlichen.
+* **VwGH Ra 2021/16/0057** (L03): Unterblieb die Belehrung über die Anmeldung der Beschwerde, ist das ein »unvorhergesehenes Ereignis«, das »einen Wiedereinsetzungsgrund herstellen kann«, »wenn hiedurch mangelnde Rechtskenntnis oder Rechtsirrtum über das Erfordernis einer Anmeldung der Beschwerde veranlasst wurde«. **VwGH 91/16/0046** (X08): Wer eine Belehrung nicht liest, kann sich auf Unkenntnis nicht berufen.
+* **VwGH 2013/16/0215** (X01): Die Bestimmungen »gelten nur für sogenannte verfahrensrechtliche Fristen«. Die Frist, nach einer Selbstanzeige zu zahlen (§ 29 Abs 2), ist eine »materiell-rechtliche Frist« (X03).
 * **VwGH 96/13/0208** (X01): Der Antrag allein ändert nichts; »Erst die Bewilligung« versetzt in die Lage vor der Versäumung zurück.
 * **VwGH Ra 2017/16/0101** (L03 und L04): Der Parteienvertreter ist für die Berechnung der Frist selbst verantwortlich; sein Verschulden steht dem der Partei gleich, das anderer Personen nicht.
 
@@ -37,40 +37,44 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 165 (36/3/6), § 
 ## Befunde
 
 * **Nach einer Bestrafung kann die Behörde wegen neuer Tatsachen nicht zum Nachteil wiederaufnehmen** (`neue_tatsachen_nach_bestrafung`): Von Amts wegen geht das nur nach einer Einstellung oder wenn die Entscheidung erschlichen war oder die Selbstanzeige ihre Wirkung verlor.
-* **Nur der Einspruch gegen eine Strafverfügung setzt den Beschuldigten einer strengeren Strafe aus** (`nur_einspruch_kann_schaden`): Seine Beschwerde und sein Antrag auf Wiederaufnahme können das nicht.
+* **Von den Schritten des Beschuldigten setzt ihn nach dem Gesetz nur der Einspruch gegen eine Strafverfügung einer strengeren Strafe aus** (`verschlechterung_je_weg`), nicht seine Beschwerde und nicht sein Antrag auf Wiederaufnahme. Ausnahme aus der Rechtsprechung: Hatte eine unzuständige Behörde oder ein falsch zusammengesetzter Senat entschieden, schützt ihn das Verbot danach nicht (VwGH 83/15/0161).
 * **Der Antrag auf Wiedereinsetzung ohne die versäumte Handlung genügt nicht** (`finstrg_wiedereinsetzung_beispiele`).
 * **Die Wiederaufnahme ist enger als im Abgabenverfahren:** Nach § 303 Abs 1 lit b BAO genügt es, dass Tatsachen neu hervorgekommen sind (`BAO.Wiederaufnahme`); hier müssen sie auch früher nicht geltend zu machen gewesen sein.
 
 ## Auslegung
 
-* **Antrag des Amtsbeauftragten wegen lit a oder e:** Abs 3 erlaubt ihn „unter den Voraussetzungen des Abs. 2“, der nur lit b bis d nennt. Lesart 1: Bei lit a und e gibt es keine weitere Voraussetzung, der Antrag ist möglich. Lesart 2: Der Amtsbeauftragte darf nur in den Fällen des Abs 2, also lit b bis d nach einer Einstellung. `offen`.
+* **Antrag des Amtsbeauftragten wegen lit a oder e:** Abs 3 erlaubt ihn „unter den Voraussetzungen des Abs. 2“, der nur lit b bis d nennt. Lesart 1: Bei lit a und e gibt es keine weitere Voraussetzung, der Antrag ist möglich. Lesart 2: Der Amtsbeauftragte darf nur in den Fällen des Abs 2, also lit b bis d nach einer Einstellung. `offen`. Für Lesart 1 sprechen bei lit e die Materialien (‚ein eigenes Recht zur Beantragung einer solchen Wiederaufnahme‘).
 * **Strengere Entscheidung auf Antrag des Amtsbeauftragten:** Lesart 1: § 166 Abs 6 gilt für jede Wiederaufnahme „über Antrag“, auch für diese; dann wäre sein Antrag nach einer Einstellung zwecklos. Lesart 2: Das Verbot schützt nur den, der selbst beantragt hat. `offen`.
-* **Fristen, die an einem freien Tag enden:** Drei Monate, ein Monat und das Jahr nach § 168 Abs 4 laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2), die Frist des § 31 Abs 2 nicht, weil sie die Verjährung betrifft. Gegenlesart: Auch das Jahr begrenzt das Recht selbst und verlängert sich nicht.
+* **Fristen, die an einem freien Tag enden:** Die drei Monate und der eine Monat für den Antrag sind Fristen für ein Anbringen und laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2). Beim Jahr nach § 168 Abs 4 und bei den Fristen des § 31 Abs 2: Lesart 1: Auch sie verlängern sich so. Lesart 2: Sie begrenzen das Recht selbst und verlängern sich nicht. Dazwischen `offen`.
+* **Die Frist des § 31 Abs 2 wurde nach der Rechtskraft verlängert** (schwerer Abgabenbetrug von fünf auf zehn Jahre am 22. Juli 2023, § 49b von einem auf drei Jahre am 15. August 2018): Lesart 1: § 165 Abs 6 verweist auf die Fristen am Tag des Antrags. Lesart 2: Es zählt die kürzere Frist, die bei der Tat oder der Rechtskraft galt (Günstigkeitsvergleich, siehe `Verjaehrung`). Zwischen beiden Enden `offen`.
+* **Das Hindernis endete vor der versäumten Frist oder Verhandlung:** Lesart 1: Dann hat es an der Versäumung nicht gehindert. Lesart 2: Es genügt, wenn die Zeit danach nicht mehr reichte. `offen`.
 * **Schwereres Verschulden an der Versäumung:** Der Satz über den minderen Grad des Versehens setzt voraus, dass jedes größere hindert; so auch die Rechtsprechung.
 * **Antrag des Amtsbeauftragten auf Wiedereinsetzung:** § 167 Abs 1 nennt ihn nicht: `nichtGeregelt`.
 
 ## Zeitlicher Bereich
 
-* Alle Funktionen gelten seit 1. Jänner 2014. Lit e, das Antragsrecht des Amtsbeauftragten und die drei Monate gibt es seit 1. Jänner 2011 (`NOR40123257`); davor betrug die Frist einen Monat (`NOR12043195`).
+* Alle Funktionen gelten seit 1. Jänner 2014; `pruefe` und `wiedereinsetzung` sind davor `offen`. Lit e, das Antragsrecht des Amtsbeauftragten und die drei Monate gibt es seit 1. Jänner 2011 (`NOR40123257`); davor betrug die Frist einen Monat (`NOR12043195`).
 * Bis 17. Juli 1987 war gegen die versäumte Frist für den Antrag selbst keine Wiedereinsetzung möglich (`NOR12043197`); dieser Satz fehlt seither.
 
 ## Nicht modelliert
 
 * Wo der Antrag einzubringen ist und wer entscheidet (§ 165 Abs 4, § 166 Abs 1): dort, wo die abschließende Entscheidung gefällt wurde. In welchem Umfang wiederaufgenommen wird (§ 166 Abs 2 Satz 1); bis zur neuen Entscheidung bleibt die alte bestehen (Satz 2).
 * Dass die Verjährung nach der Rechtskraft einer Bestrafung nicht entgegensteht (§ 165 Abs 6 Satz 2) und dass der Antrag wegen einer versäumten Verhandlung die Beschwerdefrist nicht verlängert (§ 168 Abs 2).
-* Was im wiederaufgenommenen Verfahren zu entscheiden ist (§ 166 Abs 4), welche Beweise zu wiederholen sind (Abs 3 Satz 2), Wertersatz (Abs 5), Wirkung für andere Antragsberechtigte (Abs 6 Satz 2).
+* Was im wiederaufgenommenen Verfahren zu entscheiden ist (§ 166 Abs 4), welche Beweise zu wiederholen sind (Abs 3 Satz 2), Wertersatz (Abs 5, wie `Beschwerdeverfahren.verfallsfolge`). Wäre auch ein anderer antragsberechtigt gewesen, ist er so zu behandeln, als hätte er den Antrag gestellt (Abs 6 Satz 2); ob er es war, sagt `betreiben`.
 * Die aufschiebende Wirkung nach § 165 Abs 5 und § 166 Abs 2: Es gilt `Beschwerde.auszusetzen`, ohne dass ein Antrag nötig ist. Bei der Wiedereinsetzung liegt sie im Ermessen (§ 167 Abs 4).
 * Ob ein Grund, ein Ereignis oder ein Verschulden vorliegt (Eingaben).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 165 bis 168 FinStrG, § 31 Abs 2 FinStrG (Wiederaufnahme, Wiedereinsetzung, Fristen, Verbot der strengeren Entscheidung) | `neue_tatsachen_nach_bestrafung`, `nur_einspruch_kann_schaden`, `finstrg_wiederaufnahme_beispiele`, `finstrg_wiedereinsetzung_beispiele`
+-- Modultabelle: §§ 165 bis 168 FinStrG, § 31 Abs 2 FinStrG (Wiederaufnahme, Wiedereinsetzung, Fristen, Verbot der strengeren Entscheidung) | `neue_tatsachen_nach_bestrafung`, `verschlechterung_je_weg`, `finstrg_wiederaufnahme_beispiele`, `finstrg_wiedereinsetzung_beispiele`
 
 namespace AustrianLawLean.FinStrG.Wiederaufnahme
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+open Geltung (seit)
 
 /-! ## Wiederaufnahme (§ 165) -/
 
@@ -122,14 +126,14 @@ structure Lage where
   tag : Datum
   deriving DecidableEq, Repr
 
-/-- Darf der Betreiber die Wiederaufnahme aus diesem Grund betreiben (Abs 2 und 3)? -/
-def betreiben (l : Lage) : Wertung :=
+/-- Darf der Betreiber die Wiederaufnahme aus diesem Grund betreiben (Abs 2 und 3)? `none`: § 165 sagt dazu nichts. -/
+def betreiben (l : Lage) : Option Wertung :=
   match l.wer with
-  | .beschuldigter => .ja
-  | .nebenbeteiligter f => Wertung.ofBool f
-  | .vonAmtsWegen => Wertung.ofBool (!l.grund.litBbisD || l.eingestellt)
-  | .amtsbeauftragter false => .offen
-  | .amtsbeauftragter true => if l.grund.litBbisD then Wertung.ofBool l.eingestellt else .offen
+  | .beschuldigter => some .ja
+  | .nebenbeteiligter f => some (Wertung.ofBool f)
+  | .vonAmtsWegen => some (Wertung.ofBool (!l.grund.litBbisD || l.eingestellt))
+  | .amtsbeauftragter false => none
+  | .amtsbeauftragter true => some (if l.grund.litBbisD then Wertung.ofBool l.eingestellt else .offen)
 
 /-- Ergebnis der Prüfung. -/
 inductive Ergebnis where
@@ -150,23 +154,40 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 165 Abs 6: letzter Tag für Antrag oder Verfügung. -/
-def letzterTag (art : Verjaehrung.Tatart) (rechtskraft : Datum) : Datum := Datum.plusJahre rechtskraft (Verjaehrung.fristJahre art)
+/-- § 165 Abs 6 mit § 31 Abs 2: Ist die Frist seit der Rechtskraft am Tag `tag` noch offen? `ja`: noch nicht verstrichen. War die Frist früher kürzer (`Verjaehrung.fruehereFrist`), gilt bis zur Änderung die kürzere; danach ist zwischen beiden Enden `offen`, ebenso zwischen einem freien Tag am Ende und dem nächsten Werktag. -/
+def fristOffen (art : Verjaehrung.Tatart) (rechtskraft tag : Datum) : Wertung :=
+  let bis := fun n => rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre rechtskraft n) tag
+  let heutige := bis (Verjaehrung.fristJahre art)
+  match Verjaehrung.fruehereFrist art with
+  | none => heutige
+  | some (n, ab) => if Datum.lt tag ab then bis n else if bis n = .ja then .ja else if heutige = .nein then .nein else .offen
 
-/-- § 165 Abs 1 bis 4 und 6. -/
+/-- Beispiele: Rechtskraft am 5. Dezember 2021, fünf Jahre enden an einem Samstag; Abgabenbetrug über 500 000 Euro vor und nach dem 22. Juli 2023; § 49b vor und nach dem 15. August 2018. -/
+theorem finstrg_wiederaufnahmefrist_beispiele :
+    let f := fristOffen .uebrige ⟨2021, 12, 5⟩
+    let b := fristOffen (.abgabenbetrug true)
+    f ⟨2026, 12, 5⟩ = .ja ∧ f ⟨2026, 12, 7⟩ = .offen ∧ f ⟨2026, 12, 8⟩ = .nein ∧ fristOffen .andereFinanzordnungswidrigkeit ⟨2024, 12, 9⟩ ⟨2025, 12, 9⟩ = .ja ∧ fristOffen .andereFinanzordnungswidrigkeit ⟨2024, 12, 9⟩ ⟨2025, 12, 10⟩ = .nein ∧
+    b ⟨2018, 7, 20⟩ ⟨2023, 7, 20⟩ = .ja ∧ b ⟨2018, 7, 20⟩ ⟨2023, 7, 21⟩ = .nein ∧ b ⟨2018, 7, 20⟩ ⟨2023, 7, 22⟩ = .offen ∧ b ⟨2020, 7, 20⟩ ⟨2025, 7, 20⟩ = .ja ∧ b ⟨2020, 7, 20⟩ ⟨2026, 12, 23⟩ = .offen ∧ b ⟨2014, 12, 9⟩ ⟨2024, 12, 9⟩ = .offen ∧ b ⟨2014, 12, 9⟩ ⟨2024, 12, 10⟩ = .nein ∧
+    fristOffen .p49b ⟨2017, 8, 11⟩ ⟨2018, 8, 14⟩ = .nein ∧ fristOffen .p49b ⟨2017, 8, 11⟩ ⟨2018, 8, 16⟩ = .offen := by
+  decide +kernel
+
+/-- § 165 Abs 1 bis 4 und 6. Vor 1. Jänner 2014 `offen`. -/
 def pruefe (k : AVG.Fristen.Kalender) (l : Lage) : Ergebnis :=
   let genuegt := Wertung.und l.andererSpruch (match l.grund with
     | .neueTatsachen u => u
     | _ => .ja)
-  if l.rechtsmittelMoeglich then .rechtsmittelOffen
-  else if l.wer = .amtsbeauftragter false then .nichtGeregelt
-  else if betreiben l = .nein then .nichtBerechtigt
-  else if Datum.lt (letzterTag l.art l.rechtskraft) l.tag then .ausgeschlossen
-  else if decide (l.wer ≠ .vonAmtsWegen) && decide (BAO.Fristen.fristEnde k (.monate 3) l.kenntnis < l.tag.toTag) then .antragVerspaetet
-  else match Wertung.und (betreiben l) genuegt with
-    | .ja => .zuVerfuegen
-    | .nein => .grundGenuegtNicht
-    | .offen => .offen
+  if !seit .bundesfinanzgericht2014 l.tag then .offen
+  else if l.rechtsmittelMoeglich then .rechtsmittelOffen
+  else match betreiben l with
+    | none => .nichtGeregelt
+    | some .nein => .nichtBerechtigt
+    | some darf =>
+      let frist := fristOffen l.art l.rechtskraft l.tag
+      if frist = .nein then .ausgeschlossen
+      else if decide (l.wer ≠ .vonAmtsWegen) && decide (BAO.Fristen.fristEnde k (.monate 3) l.kenntnis < l.tag.toTag) then .antragVerspaetet
+      else if genuegt = .nein then .grundGenuegtNicht
+      else if Wertung.und frist (Wertung.und darf genuegt) = .ja then .zuVerfuegen
+      else .offen
 
 /-- Musterfall: Der Bestrafte erfährt am 9. September 2026 von einem Zeugen, den er nicht kennen konnte; Rechtskraft am 9. Dezember 2024. -/
 def musterLage : Lage := ⟨.beschuldigter, .neueTatsachen .ja, .ja, false, false, .uebrige, ⟨2024, 12, 9⟩, ⟨2026, 9, 9⟩, ⟨2026, 12, 9⟩⟩
@@ -178,19 +199,20 @@ theorem finstrg_wiederaufnahme_beispiele :
     let amt := { l with wer := .vonAmtsWegen, eingestellt := true }
     let ab := { l with wer := .amtsbeauftragter true, eingestellt := true }
     p l = .zuVerfuegen ∧ p { l with tag := ⟨2026, 12, 10⟩ } = .antragVerspaetet ∧ p { l with grund := .neueTatsachen .nein } = .grundGenuegtNicht ∧ p { l with grund := .neueTatsachen .offen } = .offen ∧ p { l with andererSpruch := .nein } = .grundGenuegtNicht ∧ p { l with rechtsmittelMoeglich := true } = .rechtsmittelOffen ∧
-    p { l with grund := .erschlichen } = .zuVerfuegen ∧ p { l with grund := .vorfrage } = .zuVerfuegen ∧ p { l with grund := .abgabenbetrag } = .zuVerfuegen ∧ p { l with rechtskraft := ⟨2021, 12, 9⟩ } = .zuVerfuegen ∧ p { l with rechtskraft := ⟨2021, 12, 8⟩ } = .ausgeschlossen ∧ p { l with art := .andereFinanzordnungswidrigkeit } = .ausgeschlossen ∧
+    p { l with grund := .erschlichen } = .zuVerfuegen ∧ p { l with grund := .vorfrage } = .zuVerfuegen ∧ p { l with grund := .abgabenbetrag } = .zuVerfuegen ∧ p { l with rechtskraft := ⟨2021, 12, 9⟩ } = .zuVerfuegen ∧ p { l with rechtskraft := ⟨2021, 12, 8⟩ } = .offen ∧ p { l with rechtskraft := ⟨2021, 12, 7⟩ } = .ausgeschlossen ∧ p { l with art := .andereFinanzordnungswidrigkeit } = .ausgeschlossen ∧
     p { l with wer := .nebenbeteiligter true } = .zuVerfuegen ∧ p { l with wer := .nebenbeteiligter false } = .nichtBerechtigt ∧ p { amt with tag := ⟨2026, 12, 23⟩ } = .zuVerfuegen ∧ p { amt with eingestellt := false } = .nichtBerechtigt ∧ p { amt with eingestellt := false, grund := .erschlichen } = .zuVerfuegen ∧ p { amt with eingestellt := false, grund := .selbstanzeige } = .zuVerfuegen ∧
-    p ab = .zuVerfuegen ∧ p { ab with eingestellt := false } = .nichtBerechtigt ∧ p { ab with wer := .amtsbeauftragter false } = .nichtGeregelt ∧ betreiben { ab with wer := .amtsbeauftragter false } = .offen ∧ p { ab with grund := .erschlichen } = .offen ∧ p { ab with grund := .selbstanzeige, andererSpruch := .nein } = .grundGenuegtNicht := by
+    p ab = .zuVerfuegen ∧ p { ab with eingestellt := false } = .nichtBerechtigt ∧ p { ab with wer := .amtsbeauftragter false } = .nichtGeregelt ∧ betreiben { ab with wer := .amtsbeauftragter false } = none ∧ p { ab with grund := .erschlichen } = .offen ∧ p { ab with grund := .selbstanzeige, andererSpruch := .nein } = .grundGenuegtNicht ∧
+    p { l with kenntnis := ⟨2026, 9, 26⟩, tag := ⟨2026, 12, 28⟩ } = .zuVerfuegen ∧ p { l with kenntnis := ⟨2026, 9, 26⟩, tag := ⟨2026, 12, 29⟩ } = .antragVerspaetet ∧ p { l with rechtskraft := ⟨2021, 12, 5⟩, tag := ⟨2026, 12, 7⟩ } = .offen ∧
+    p { l with rechtskraft := ⟨2013, 6, 3⟩, kenntnis := ⟨2013, 11, 4⟩, tag := ⟨2013, 12, 31⟩ } = .offen ∧ p { l with rechtskraft := ⟨2013, 6, 3⟩, kenntnis := ⟨2013, 11, 4⟩, tag := ⟨2014, 1, 1⟩ } = .zuVerfuegen := by
   decide +kernel
 
 /-- **Befund:** Hat das Verfahren mit einer Bestrafung geendet, verfügt die Behörde wegen neuer Tatsachen, einer Vorfrage oder eines geänderten Abgabenbetrags nie von Amts wegen die Wiederaufnahme. -/
 theorem neue_tatsachen_nach_bestrafung (k : AVG.Fristen.Kalender) (l : Lage) (hw : l.wer = .vonAmtsWegen) (he : l.eingestellt = false) (hg : l.grund.litBbisD = true) : pruefe k l ≠ .zuVerfuegen := by
-  have hb : betreiben l = .nein := by simp [betreiben, hw, he, hg, Wertung.ofBool]
+  have hb : betreiben l = some .nein := by simp [betreiben, hw, he, hg, Wertung.ofBool]
   unfold pruefe
-  simp only [hb, ite_true, hw]
-  split
-  · simp
-  · simp
+  simp only [hb]
+  repeat' split
+  all_goals simp_all
 
 /-! ## Folgen der Wiederaufnahme (§ 166) -/
 
@@ -232,26 +254,28 @@ inductive Weg where
   | wiederaufnahmeVonAmtsWegen
   /-- Aufhebung nach § 170 Abs 2 oder 3. -/
   | aufhebung
+  /-- Neue Entscheidung, nachdem das Erkenntnis einer unzuständigen Behörde oder eines falsch zusammengesetzten Spruchsenates deshalb aufgehoben wurde. -/
+  | nachUnzustaendigkeit
   deriving DecidableEq, Repr
 
-/-- § 145 Abs 2 mit VwGH 2002/14/0073, § 161 Abs 3 und 4, § 166 Abs 6, § 170 Abs 4: Darf die neue Entscheidung für den Beschuldigten ungünstiger sein als die frühere? Von Amts wegen `ja`: Das Verbot des § 166 Abs 6 gilt nur bei Wiederaufnahme „über Antrag“, und nach einer Einstellung (§ 165 Abs 2) hätte die Wiederaufnahme sonst keinen Sinn. -/
+/-- § 145 Abs 2 mit VwGH 2002/14/0073, § 161 Abs 3 und 4 mit VwGH 83/15/0161, § 166 Abs 6, § 170 Abs 4: Darf die neue Entscheidung für den Beschuldigten ungünstiger sein als die frühere? Von Amts wegen `ja`: Das Verbot des § 166 Abs 6 gilt nur bei Wiederaufnahme „über Antrag“, und nach einer Einstellung (§ 165 Abs 2) hätte die Wiederaufnahme sonst keinen Sinn. -/
 def strengerErlaubt : Weg → Wertung
-  | .einspruch | .wiederaufnahmeVonAmtsWegen => .ja
+  | .einspruch | .wiederaufnahmeVonAmtsWegen | .nachUnzustaendigkeit => .ja
   | .beschwerde amt => Wertung.ofBool amt
   | .wiederaufnahmeAufAntrag amt => if amt then .offen else .nein
   | .aufhebung => .nein
 
-/-- **Befund** (alle Wege): Von den Schritten, die der Beschuldigte selbst setzt, kann ihm nur der Einspruch schaden. -/
-theorem nur_einspruch_kann_schaden :
-    strengerErlaubt .einspruch = .ja ∧ strengerErlaubt (.beschwerde false) = .nein ∧ strengerErlaubt (.wiederaufnahmeAufAntrag false) = .nein ∧ strengerErlaubt (.beschwerde true) = .ja ∧ strengerErlaubt (.wiederaufnahmeAufAntrag true) = .offen ∧ strengerErlaubt .wiederaufnahmeVonAmtsWegen = .ja ∧ strengerErlaubt .aufhebung = .nein := by
+/-- **Befund** (alle Wege): Von den Schritten, die der Beschuldigte selbst setzt, kann ihm nach dem Gesetz nur der Einspruch schaden; nach der Rechtsprechung kommt der Fall der Unzuständigkeit dazu. -/
+theorem verschlechterung_je_weg :
+    strengerErlaubt .einspruch = .ja ∧ strengerErlaubt (.beschwerde false) = .nein ∧ strengerErlaubt (.wiederaufnahmeAufAntrag false) = .nein ∧ strengerErlaubt (.beschwerde true) = .ja ∧ strengerErlaubt (.wiederaufnahmeAufAntrag true) = .offen ∧ strengerErlaubt .wiederaufnahmeVonAmtsWegen = .ja ∧ strengerErlaubt .aufhebung = .nein ∧ strengerErlaubt .nachUnzustaendigkeit = .ja := by
   decide
 
 /-! ## Wiedereinsetzung (§§ 167, 168) -/
 
 /-- Was versäumt wurde. -/
 inductive Versaeumt where
-  /-- `ende`: letzter Tag der Frist; `nachgeholt`: Die versäumte Handlung wurde gleichzeitig mit dem Antrag nachgeholt. -/
-  | frist (ende : Datum) (nachgeholt : Bool)
+  /-- `ende`: letzter Tag der Frist; `nachgeholt`: Die versäumte Handlung wurde gleichzeitig mit dem Antrag nachgeholt; `verfahrensrechtlich`: Sie gilt einer Handlung im Verfahren, wie die Beschwerdefrist, und ist keine materiell-rechtliche Frist wie die zur Zahlung nach einer Selbstanzeige (VwGH 2013/16/0215). -/
+  | frist (ende : Datum) (nachgeholt : Bool) (verfahrensrechtlich : Wertung)
   | verhandlung (tag : Datum)
   deriving DecidableEq, Repr
 
@@ -295,33 +319,46 @@ inductive Bewilligung where
   | abzulehnen
   /-- Der Monat oder das Jahr ist abgelaufen. -/
   | verspaetet
+  /-- Gegen die Versäumung einer materiell-rechtlichen Frist gibt es keine Wiedereinsetzung. -/
+  | nichtBeiDieserFrist
+  /-- Die Frist läuft am Tag des Antrags noch, oder die Verhandlung steht erst bevor. -/
+  | nochNichtVersaeumt
   /-- § 167 gibt den Antrag nur Beschuldigten und Nebenbeteiligten. -/
   | nichtGeregelt
   | offen
   deriving DecidableEq, Repr
 
-/-- § 167 Abs 1 bis 3 und 5, § 168 Abs 4. -/
+/-- § 167 Abs 1 bis 3 und 5, § 168 Abs 4. Vor 1. Jänner 2014 `offen`; ebenso, wenn das Hindernis schon vor der versäumten Frist oder Verhandlung endete und nicht ohnehin eine Voraussetzung fehlt. -/
 def wiedereinsetzung (k : AVG.Fristen.Kalender) (a : Antrag) : Bewilligung :=
-  let (seitTag, nachgeholt) := match a.versaeumt with
-    | .frist ende n => (ende, n)
-    | .verhandlung tag => (tag, true)
+  let (seitTag, nachgeholt, verfahrensrechtlich, laeuftNoch) := match a.versaeumt with
+    | .frist ende n v => (ende, n, v, !Datum.lt ende a.gestellt)
+    | .verhandlung tag => (tag, true, .ja, Datum.lt a.gestellt tag)
+  let imJahr := rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre seitTag 1) a.gestellt
+  let gehindert : Wertung := if Datum.lt a.hindernisEnde seitTag then .offen else .ja
   if !a.berechtigt then .nichtGeregelt
-  else if decide (BAO.Fristen.fristEnde k (.monate 1) a.hindernisEnde < a.gestellt.toTag) || decide (BAO.Fristen.fristEnde k (.jahre 1) seitTag < a.gestellt.toTag) then .verspaetet
+  else if !seit .bundesfinanzgericht2014 a.gestellt then .offen
+  else if verfahrensrechtlich = .nein then .nichtBeiDieserFrist
+  else if laeuftNoch then .nochNichtVersaeumt
+  else if decide (BAO.Fristen.fristEnde k (.monate 1) a.hindernisEnde < a.gestellt.toTag) || imJahr = .nein then .verspaetet
   else match Wertung.und (Wertung.ofBool (nachgeholt && !a.schonUnzureichend)) (Wertung.und a.nachteil (Wertung.und a.ereignis (Wertung.nicht a.verschulden.hindert))) with
-    | .ja => .zuBewilligen
     | .nein => .abzulehnen
-    | .offen => .offen
+    | w => if Wertung.und w (Wertung.und verfahrensrechtlich (Wertung.und imJahr gehindert)) = .ja then .zuBewilligen else .offen
 
 /-- Musterfall: Die Beschwerdefrist endete am 9. November 2026, der Beschuldigte lag bis 16. November bewusstlos im Spital. -/
-def musterAntrag : Antrag := ⟨true, .frist ⟨2026, 11, 9⟩ true, .ja, .ja, .keines, false, ⟨2026, 11, 16⟩, ⟨2026, 12, 16⟩⟩
+def musterAntrag : Antrag := ⟨true, .frist ⟨2026, 11, 9⟩ true .ja, .ja, .ja, .keines, false, ⟨2026, 11, 16⟩, ⟨2026, 12, 16⟩⟩
 
-/-- Beispiele zu jeder Voraussetzung und beiden Fristen. -/
+/-- Beispiele zu jeder Voraussetzung und beiden Fristen; das Jahr ab 5. Dezember 2025 endet an einem Samstag, der Monat ab 26. November 2026 am Samstag, 26. Dezember. -/
 theorem finstrg_wiedereinsetzung_beispiele :
     let a := musterAntrag
     let w := wiedereinsetzung AVG.Fristen.kalender2026
-    w a = .zuBewilligen ∧ w { a with gestellt := ⟨2026, 12, 17⟩ } = .verspaetet ∧ w { a with versaeumt := .frist ⟨2026, 11, 9⟩ false } = .abzulehnen ∧ w { a with versaeumt := .verhandlung ⟨2026, 11, 9⟩ } = .zuBewilligen ∧ w { a with nachteil := .nein } = .abzulehnen ∧ w { a with ereignis := .nein } = .abzulehnen ∧ w { a with ereignis := .offen } = .offen ∧
+    let j := fun ende gestellt => w { a with versaeumt := .frist ende true .ja, gestellt := gestellt }
+    w a = .zuBewilligen ∧ w { a with gestellt := ⟨2026, 12, 17⟩ } = .verspaetet ∧ w { a with versaeumt := .frist ⟨2026, 11, 9⟩ false .ja } = .abzulehnen ∧ w { a with versaeumt := .verhandlung ⟨2026, 11, 9⟩ } = .zuBewilligen ∧ w { a with nachteil := .nein } = .abzulehnen ∧ w { a with ereignis := .nein } = .abzulehnen ∧ w { a with ereignis := .offen } = .offen ∧
     w { a with verschulden := .minder } = .zuBewilligen ∧ w { a with verschulden := .schwerer } = .abzulehnen ∧ w { a with verschulden := .unklar } = .offen ∧ w { a with schonUnzureichend := true } = .abzulehnen ∧ w { a with berechtigt := false } = .nichtGeregelt ∧
-    w { a with versaeumt := .frist ⟨2025, 12, 16⟩ true } = .zuBewilligen ∧ w { a with versaeumt := .frist ⟨2025, 12, 15⟩ true } = .verspaetet ∧ w { a with versaeumt := .verhandlung ⟨2025, 12, 15⟩ } = .verspaetet := by
+    w { a with versaeumt := .frist ⟨2026, 11, 9⟩ true .nein } = .nichtBeiDieserFrist ∧ w { a with versaeumt := .frist ⟨2026, 11, 9⟩ true .offen } = .offen ∧
+    j ⟨2025, 12, 16⟩ ⟨2026, 12, 16⟩ = .zuBewilligen ∧ j ⟨2025, 12, 15⟩ ⟨2026, 12, 16⟩ = .verspaetet ∧ j ⟨2025, 12, 5⟩ ⟨2026, 12, 5⟩ = .zuBewilligen ∧ j ⟨2025, 12, 5⟩ ⟨2026, 12, 7⟩ = .offen ∧ j ⟨2025, 12, 5⟩ ⟨2026, 12, 8⟩ = .verspaetet ∧ w { a with versaeumt := .verhandlung ⟨2025, 12, 15⟩ } = .verspaetet ∧
+    j ⟨2026, 12, 16⟩ ⟨2026, 12, 16⟩ = .nochNichtVersaeumt ∧ w { a with versaeumt := .verhandlung ⟨2026, 12, 17⟩ } = .nochNichtVersaeumt ∧ w { a with versaeumt := .verhandlung ⟨2026, 11, 16⟩, gestellt := ⟨2026, 11, 16⟩ } = .zuBewilligen ∧ j ⟨2026, 11, 16⟩ ⟨2026, 12, 16⟩ = .zuBewilligen ∧ j ⟨2026, 11, 17⟩ ⟨2026, 12, 16⟩ = .offen ∧
+    w { a with hindernisEnde := ⟨2026, 11, 26⟩, gestellt := ⟨2026, 12, 28⟩ } = .zuBewilligen ∧ w { a with hindernisEnde := ⟨2026, 11, 26⟩, gestellt := ⟨2026, 12, 29⟩ } = .verspaetet ∧
+    w { a with versaeumt := .frist ⟨2013, 11, 29⟩ true .ja, hindernisEnde := ⟨2013, 12, 6⟩, gestellt := ⟨2013, 12, 31⟩ } = .offen ∧ w { a with versaeumt := .frist ⟨2013, 11, 29⟩ true .ja, hindernisEnde := ⟨2013, 12, 6⟩, gestellt := ⟨2014, 1, 1⟩ } = .zuBewilligen := by
   decide +kernel
 
 /-- Bei wem die Frist zu wahren war oder die Verhandlung stattfinden sollte. -/
