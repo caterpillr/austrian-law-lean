@@ -1,0 +1,439 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Kündigungs- und Entlassungsschutz bei Karenz und Elternteilzeit (§§ 15, 15a, 15d, 15n MSchG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Mutterschutzgesetz 1979 (MSchG, Gesetzesnummer 10008464) § 15
+(`NOR40255811`), § 15a (`NOR40255812`), § 15d (`NOR40154093`), § 15n (`NOR40255819`) und § 40. Zum Vergleich frühere Fassungen:
+§ 15 (`NOR40178136`, `NOR40111596`, `NOR40057690`), § 15n (`NOR40052565`, bis 31. Oktober 2023). Rest von Issue #983.
+
+Zitate:
+* **§ 15 Abs 4 MSchG:** „Wird Karenz nach Abs. 1 und 3 in Anspruch genommen, so erstreckt sich der Kündigungs- und
+  Entlassungsschutz nach den §§ 10 und 12 bis zum Ablauf von vier Wochen nach Beendigung der Karenz. Hat der andere Elternteil
+  keinen Anspruch auf Karenz und nimmt die Dienstnehmerin Karenz zu einem späteren Zeitpunkt in Anspruch, so beginnt der
+  Kündigungs- und Entlassungsschutz mit der Bekanntgabe, frühestens jedoch vier Monate vor Antritt der Karenz.“
+* **§ 15a Abs 4 und 5 MSchG:** „Der Kündigungs- und Entlassungsschutz gemäß den §§ 10 und 12 beginnt im Falle des Abs. 3 mit
+  der Bekanntgabe, frühestens jedoch vier Monate vor Antritt des Karenzteiles.“ und „Der Kündigungs- und Entlassungsschutz gemäß
+  den §§ 10 und 12 endet vier Wochen nach dem Ende ihres jeweiligen Karenzteiles.“
+* **§ 15d Abs 5 MSchG:** „Besteht Kündigungs- und Entlassungsschutz gemäß den §§ 10 und 12 nicht bereits auf Grund anderer
+  Bestimmungen dieses Bundesgesetzes, so beginnt der Kündigungs- und Entlassungsschutz bei Inanspruchnahme einer Karenz oder
+  einer Teilzeitbeschäftigung wegen Verhinderung des anderen Elternteils, Adoptiv- oder Pflegeelternteils mit der Meldung und
+  endet vier Wochen nach Beendigung der Karenz oder der Teilzeitbeschäftigung.“
+* **§ 15n Abs 1 MSchG:** „Der Kündigungs- und Entlassungsschutz gemäß den §§ 10 und 12 beginnt grundsätzlich mit der
+  Bekanntgabe, frühestens jedoch vier Monate vor dem beabsichtigten Antritt der Teilzeitbeschäftigung. Er dauert bis vier Wochen
+  nach dem Ende der Teilzeitbeschäftigung, längstens jedoch bis vier Wochen nach dem Ablauf des vierten Lebensjahres des Kindes.
+  Die Bestimmungen über den Kündigungs- und Entlassungsschutz gelten auch während eines Verfahrens nach den §§ 15k und 15l.“
+* **§ 15n Abs 2 MSchG:** „Dauert die Teilzeitbeschäftigung länger als bis zum Ablauf des vierten Lebensjahres des Kindes oder
+  beginnt sie nach dem Ablauf des vierten Lebensjahres des Kindes, kann eine Kündigung wegen einer beabsichtigten oder
+  tatsächlich in Anspruch genommenen Teilzeitbeschäftigung bei Gericht angefochten werden.“ und „Die Dienstnehmerin muss die
+  schriftliche Begründung bei sonstigem Ausschluss des Rechts auf Ausstellung binnen fünf Kalendertagen ab dem Zugang der
+  Kündigung verlangen.“
+* **§ 15n Abs 3 MSchG:** „Wird während der Teilzeitbeschäftigung ohne Zustimmung des Dienstgebers eine weitere Erwerbstätigkeit
+  aufgenommen, kann der Dienstgeber binnen acht Wochen ab Kenntnis entgegen Abs. 1 und 2 eine Kündigung wegen dieser
+  Erwerbstätigkeit aussprechen.“
+
+## Geltungsbeginn
+
+Jede Funktion bekommt das Datum, an dem die Übergangsbestimmungen hängen, und antwortet davor nicht (`none`). Ebenso
+antwortet sie nicht bei unmöglicher Reihenfolge (Antritt, Verfahrensbeginn oder Kenntnis vor der Geburt, Zugang der Kündigung
+vor der Bekanntgabe):
+
+* § 40 Abs 16: §§ 15d Abs 5 und 15h bis 15r in der Fassung BGBl. I Nr. 64/2004 gelten für Geburten nach dem 30. Juni 2004. Die
+  Funktionen zur Teilzeit und zu § 15d rechnen erst ab einer Geburt am 1. Juli 2004, die zur Karenz (§ 15 Abs 4, § 15a) ebenso
+  (Vorsicht des Modells: frühere Fassungen sind nicht gelesen).
+* § 40 Abs 25: § 15 Abs 3 und 4 in der Fassung BGBl. I Nr. 149/2015 (spätere Karenz, § 15 Abs 4 Satz 2) seit 1. Jänner 2016;
+  maßgeblich ist im Modell der Tag der Bekanntgabe (Lesart).
+* § 40 Abs 33: § 15n Abs 2 in der Fassung BGBl. I Nr. 115/2023 (Begründung auf Verlangen) für Teilzeit, deren Absicht ab dem
+  1. November 2023 bekannt gegeben wird. Die Anfechtung nach Abs 2 Satz 1 stand schon in der Fassung davor (`NOR40052565`).
+
+## Rechtsprechung
+
+Abgefragt am 24. Dezember 2026 (Justiz, nur Rechtssätze): Norm `MSchG §15n` (2 Treffer), `MSchG §15` und `MSchG §15a` (0),
+`MSchG §10` (109, die ersten 100 nach „Karenz“ und „Teilzeit“ durchsucht), `VKG §8f` (1); Suchworte ‚Karenz Kündigungsschutz‘
+(2), ‚Teilzeit Kündigungsschutz‘ (1), ‚Teilzeitbeschäftigung Entlassungsschutz‘ (2), ‚Karenz Entlassungsschutz‘ (0).
+
+* **OGH RS0124516** (`ECLI:AT:OGH0002:2009:RS0124516`, 8 ObA 2/09s, 23. 2. 2009): »Der gesetzliche Kündigungsschutz endet im Fall
+  einer Karenz zum in § 15 Abs 4 MuttSchG genannten Zeitpunkt und gilt nicht während einer - wenn auch im Anschluss an die
+  gesetzliche Karenz - vereinbarten Karenzierung außerhalb der gesetzlichen Karenz.«
+* **OGH RS0130879** (`ECLI:AT:OGH0002:2016:RS0130879`, 8 ObA 1/16d, 26. 2. 2016): »Der Kündigungs‑ und Entlassungsschutz läuft
+  vier Wochen (Nachfrist) nach dem Ende des Verfahrens ab.«
+* **OGH RS0131787** (`ECLI:AT:OGH0002:2017:RS0131787`, 8 ObS 7/17p, 28. 9. 2017): »Tritt ein Kündigungs- und Entlassungsschutz
+  nicht aufgrund anderer Bestimmungen ein, so läuft der Kündigungs- und Entlassunngsschutz vier Wochen nach dem Ende des
+  Verfahrens ab.«
+* **OGH RS0123841** (zuletzt 9 ObA 158/16z): Ein mündliches Teilzeitbegehren kann trotz der Schriftform des § 15j zum
+  Kündigungsschutz führen, wenn sich der Arbeitgeber darauf einlässt, es zur Vereinbarung kommt und am objektiven Erklärungswillen
+  kein ernster Zweifel besteht. Das Modell prüft die
+  Form nicht; „Bekanntgabe“ ist eine Eingabe.
+
+## Lesarten
+
+1. „Ablauf von vier Wochen nach Beendigung“: Der letzte geschützte Tag ist der 28. Tag nach dem letzten Tag der Karenz oder
+   Teilzeit (§ 902 Abs 2 ABGB). Der Zeitraum ist ein bloßer Zeitablauf und wird nicht auf einen Werktag verschoben.
+2. „frühestens jedoch vier Monate vor Antritt“: derselbe Tag vier Monate davor zählt schon. Ist der Antritt ein Monatsletzter, ist bis
+   zum Monatsletzten des Zielmonats offen.
+3. „Ablauf des vierten Lebensjahres“: der Vortag des vierten Geburtstags oder der Geburtstag selbst; dazwischen offen.
+4. Beginnt die Teilzeit erst nach dem Ablauf des vierten Lebensjahres, ist offen, ob Abs 1 vor dem Ende seiner Höchstdauer
+   schon mit der Bekanntgabe schützt: Abs 1 schließt es nicht aus, Abs 2 regelt diesen Fall gesondert.
+5. § 15n Abs 3 sagt ‚eine Kündigung … aussprechen‘: Das Modell verlangt den Zugang binnen der acht Wochen und verschiebt das
+   Ende wie bei einer Erklärungsfrist.
+
+## Spannungen
+
+### Schutz während des Verfahrens „ab Meldung“, nach dem Text frühestens vier Monate vor dem Antritt
+**Art:** Ergänzung
+
+**Wortlaut:** § 15n Abs 1 MSchG: „frühestens jedoch vier Monate vor dem beabsichtigten Antritt der Teilzeitbeschäftigung“ und
+„Die Bestimmungen über den Kündigungs- und Entlassungsschutz gelten auch während eines Verfahrens nach den §§ 15k und 15l.“
+(`NOR40255819`)
+
+**Rechtsprechung:** OGH 8 ObA 1/16d, RS0130879: »Der Kündigungs‑ und Entlassungsschutz ist für den gesamten Zeitraum ab Meldung
+der Teilzeitbeschäftigung gegeben und während des außergerichtlichen und des gerichtlichen Verfahrens aufrecht.«
+
+**Modell:** Läuft ein Verfahren seit der Bekanntgabe und liegt der Tag außerhalb des Fensters der Sätze 1 und 2, ist
+`teilzeitSchutz` offen; ohne Verfahren gilt das Fenster.
+
+## Befunde
+
+* **Teilzeit bis acht, Sonderschutz nur bis vier (`teilzeit_nach_viertem_jahr_kein_schutz`):** Vom 29. Tag nach dem vierten
+  Geburtstag an geben Abs 1 Sätze 1 und 2 ohne laufendes Verfahren keinen Schutz, wie lange die Teilzeit auch dauert. Abs 2 gibt
+  dann eine Anfechtung, die ein Motiv verlangt. Andere Schutzgründe bleiben unberührt.
+* **Vereinbarte Karenz verlängert nicht (`karenzSchutz`, RS0124516).**
+* **Kündigung wegen Zuverdiensts (`nebentaetigkeit_binnen_acht_wochen`):** Wer während der Teilzeit ohne Zustimmung eine weitere
+  Erwerbstätigkeit aufnimmt, kann wegen dieser Tätigkeit binnen acht Wochen ab Kenntnis entgegen Abs 1 und 2 gekündigt werden.
+  Im Übrigen bleibt der Schutz; die Entlassung nennt Abs 3 nicht.
+
+## Nicht modelliert
+
+* Der Schutz während Schwangerschaft und nach der Entbindung (§§ 10, 12; siehe `MSchG/Mutterschutz`, `MSchG/Entlassungsschutz`),
+  die Folgen einer Kündigung oder Entlassung trotz Schutzes, das Verfahren nach § 105 ArbVG (§ 15n Abs 2 Satz 2) und die
+  Ausstellung der Begründung durch den Dienstgeber (Abs 2 Sätze 5 und 6: ohne Belang für die Wirksamkeit).
+* § 15c Abs 4 (Adoption und Pflege: Mitteilung statt Bekanntgabe der Schwangerschaft), § 15e (geringfügige Beschäftigung),
+  § 15q (spätere Geltendmachung), Anspruch, Dauer und Meldefristen der Karenz und Teilzeit selbst (§§ 15 bis 15m), die
+  Kündigungsschutzregeln des VKG (siehe `VKG/Karenz`) und der Länder, befristete Dienstverhältnisse (§ 10a), Teilzeit bei einem
+  anderen Dienstgeber (OGH RS0111912, zum früheren § 15c).
+* § 15b Abs 7: Die aufgeschobene Karenz hat eine eigene Anfechtung mit derselben Begründungsfrist von fünf Kalendertagen;
+  `verlangenRechtzeitig` ist nur für die Teilzeit nach § 15n Abs 2 gemeint.
+-/
+-- Modultabelle: §§ 15 Abs 4, 15a Abs 4 und 5, 15d Abs 5, 15n MSchG, OGH RS0124516, RS0130879, RS0131787 | `teilzeit_nach_viertem_jahr_kein_schutz`, `karenzSchutz_gdw`, `nebentaetigkeit_binnen_acht_wochen`
+
+namespace AustrianLawLean.MSchG.KarenzSchutz
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
+
+/-- § 40 Abs 16: Geburten ab dem 1. Juli 2004. -/
+def geburtAb : Datum := ⟨2004, 7, 1⟩
+
+/-- Liegt die Geburt `geburt` und der Tag `tag` im modellierten Zeitraum? -/
+def anwendbar (geburt tag : Datum) : Bool := Datum.le geburtAb geburt && Datum.le geburt tag
+
+/-- „bis zum Ablauf von vier Wochen nach Beendigung“ (Lesart 1): Wird der Tag `tag` noch von der Nachfrist nach dem letzten
+    Tag `letzter` erfasst? -/
+def innerhalbNachfrist (letzter tag : Datum) : Bool := decide (tag.toTag ≤ letzter.toTag + 28)
+
+/-- „mit der Bekanntgabe, frühestens jedoch vier Monate vor Antritt“ (§ 15 Abs 4 Satz 2, § 15a Abs 4, § 15n Abs 1; Lesart 2):
+    Hat der Schutz am Tag `tag` begonnen? -/
+def abBeginn (bekanntgabe antritt tag : Datum) : Wertung :=
+  let z := monateZurueck antritt 4
+  let spaet : Datum :=
+    if antritt.tag = Datum.tageImMonat antritt.jahr antritt.monat then ⟨z.jahr, z.monat, Datum.tageImMonat z.jahr z.monat⟩
+    else z
+  if tag.toTag < bekanntgabe.toTag then .nein
+  else if tag.toTag < z.toTag then .nein
+  else if tag.toTag < spaet.toTag then .offen
+  else .ja
+
+/-- **Vor der Bekanntgabe kein Schutz aus diesen Sätzen**, gleich wie nahe der Antritt ist. -/
+theorem vor_bekanntgabe_nein (b a t : Datum) (h : t.toTag < b.toTag) : abBeginn b a t = .nein := by
+  unfold abBeginn
+  simp [h]
+
+example : abBeginn ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 1, 31⟩ = .nein :=
+  vor_bekanntgabe_nein _ _ _ (by decide)
+
+/-- **Höchstens vier Monate voraus:** Vor dem Tag vier Monate vor dem Antritt gibt es keinen Schutz, wie früh auch gemeldet wird. -/
+theorem frueher_als_vier_monate_nein (b a t : Datum) (h : t.toTag < (monateZurueck a 4).toTag) : abBeginn b a t = .nein := by
+  unfold abBeginn
+  simp [h]
+
+example : abBeginn ⟨2027, 1, 1⟩ ⟨2027, 9, 15⟩ ⟨2027, 5, 14⟩ = .nein :=
+  frueher_als_vier_monate_nein _ _ _ (by decide)
+
+/-- Grenzfälle: Meldung am 1. 2., Antritt am 15. 9. 2027: ab dem 15. 5.; Meldung nach diesem Tag: ab der Meldung; Antritt an
+    einem Monatsletzten (30. 9.): 30. 5. offen, 31. 5. sicher. -/
+theorem abBeginn_grenzen :
+    abBeginn ⟨2027, 2, 1⟩ ⟨2027, 9, 15⟩ ⟨2027, 5, 14⟩ = .nein ∧ abBeginn ⟨2027, 2, 1⟩ ⟨2027, 9, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
+    abBeginn ⟨2027, 6, 1⟩ ⟨2027, 9, 15⟩ ⟨2027, 5, 31⟩ = .nein ∧ abBeginn ⟨2027, 6, 1⟩ ⟨2027, 9, 15⟩ ⟨2027, 6, 1⟩ = .ja ∧
+    abBeginn ⟨2027, 2, 1⟩ ⟨2027, 9, 30⟩ ⟨2027, 5, 29⟩ = .nein ∧ abBeginn ⟨2027, 2, 1⟩ ⟨2027, 9, 30⟩ ⟨2027, 5, 30⟩ = .offen ∧
+    abBeginn ⟨2027, 2, 1⟩ ⟨2027, 9, 30⟩ ⟨2027, 5, 31⟩ = .ja := by
+  decide
+
+/-! ## Karenz (§ 15 Abs 4, § 15a Abs 4 und 5) -/
+
+/-- Wodurch die Dienstnehmerin abwesend ist. -/
+inductive Karenzart where
+  /-- Karenz nach § 15 Abs 1 und 3 oder ein Karenzteil nach § 15a. -/
+  | gesetzlich
+  /-- Vereinbarte Karenzierung außerhalb der gesetzlichen Karenz (RS0124516). -/
+  | vereinbartAusserhalb
+  deriving DecidableEq, Repr
+
+/-- **§ 15 Abs 4 Satz 1, § 15a Abs 5:** Ist der Tag `tag` während oder nach der Karenz vom `antritt` bis zum letzten Tag
+    `letzter` noch von der Erstreckung des Schutzes erfasst? Gemeint ist die Karenz nach § 15 Abs 1 und 3 oder ein Karenzteil
+    nach § 15a. `none`: Geburt vor dem 1. Juli 2004, Tag vor dem Antritt (dazu sagt diese Funktion nichts), eine vereinbarte
+    Karenzierung (RS0124516: sie erstreckt nichts), ein letzter Tag vor dem Antritt oder nach dem zweiten Geburtstag (so lange
+    dauert diese Karenz nicht, §§ 15 Abs 1, 1a, 3a, 15a Abs 1; aufgeschobene Karenz nach § 15b ist nicht modelliert). -/
+def karenzSchutz (geburt antritt letzter tag : Datum) (art : Karenzart) : Option Wertung :=
+  if !anwendbar geburt tag || art == .vereinbartAusserhalb || Datum.lt antritt geburt || Datum.lt tag antritt
+      || Datum.lt letzter antritt
+      || Datum.lt (geburt.plusJahre 2) letzter then none
+  else some (Wertung.ofBool (innerhalbNachfrist letzter tag))
+
+/-- **Vier Wochen, auf den Tag genau**, für jede Geburt ab Juli 2004 und jede solche Karenz. -/
+theorem karenzSchutz_gdw (g a l t : Datum) (hg : anwendbar g t = true) (ha : Datum.lt t a = false)
+    (hag : Datum.lt a g = false) (hal : Datum.lt l a = false) (hl : Datum.lt (g.plusJahre 2) l = false) :
+    karenzSchutz g a l t .gesetzlich = some .ja ↔ t.toTag ≤ l.toTag + 28 := by
+  simp only [karenzSchutz, hg, ha, hag, hal, hl, innerhalbNachfrist]
+  by_cases h : t.toTag ≤ l.toTag + 28 <;> simp [h, Wertung.ofBool]
+
+example : karenzSchutz ⟨2025, 3, 1⟩ ⟨2025, 5, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ .gesetzlich = some .ja :=
+  (karenzSchutz_gdw _ _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide)).2 (by decide)
+
+/-- **RS0124516: Die vereinbarte Karenzierung trägt kein Schutzende** (ausgewiesen, entfaltet die Definition). -/
+theorem vereinbarte_karenz_kein_ende (g a l t : Datum) : karenzSchutz g a l t .vereinbartAusserhalb = none := by
+  simp [karenzSchutz]
+
+/-- Grenzfälle: letzter Karenztag 31. 3. 2027, der 28. April ist geschützt, der 29. nicht; Geburt am 30. 6. 2004 ohne
+    Antwort; ein Tag vor dem Antritt und ein letzter Karenztag nach dem zweiten Geburtstag ohne Antwort. -/
+theorem karenzSchutz_grenzen :
+    karenzSchutz ⟨2025, 6, 1⟩ ⟨2025, 8, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 28⟩ .gesetzlich = some .ja ∧
+    karenzSchutz ⟨2025, 6, 1⟩ ⟨2025, 8, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 29⟩ .gesetzlich = some .nein ∧
+    karenzSchutz ⟨2004, 6, 30⟩ ⟨2004, 9, 1⟩ ⟨2006, 6, 1⟩ ⟨2006, 6, 2⟩ .gesetzlich = none ∧
+    karenzSchutz ⟨2004, 7, 1⟩ ⟨2004, 9, 1⟩ ⟨2006, 6, 1⟩ ⟨2006, 6, 2⟩ .gesetzlich = some .ja ∧
+    karenzSchutz ⟨2025, 6, 1⟩ ⟨2025, 8, 1⟩ ⟨2027, 3, 31⟩ ⟨2025, 7, 31⟩ .gesetzlich = none ∧
+    karenzSchutz ⟨2025, 3, 1⟩ ⟨2025, 5, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 3⟩ .gesetzlich = none := by
+  decide
+
+/-- **§ 15 Abs 4 Satz 2** (spätere Karenz) und **§ 15a Abs 4** (Karenzteil im Anschluss an den Vater): Hat der Schutz vor dem
+    Antritt am Tag `tag` begonnen? `voraussetzung`: ob einer der beiden Fälle vorliegt (der andere Elternteil hat keinen Anspruch
+    auf Karenz und die Karenz wird später genommen, oder der Karenzteil schließt nach § 15a Abs 3 an den des Vaters an). `nein`
+    heißt ‚nicht aus diesen Sätzen‘. `none`: Geburt vor dem 1. Juli 2004, Tag vor der Geburt oder ab dem Antritt (dann
+    `karenzSchutz`), Antritt vor der Geburt oder nach dem zweiten Geburtstag, Bekanntgabe vor dem 1. Jänner 2016. -/
+def karenzVorAntritt (voraussetzung : Wertung) (geburt bekanntgabe antritt tag : Datum) : Option Wertung :=
+  if !anwendbar geburt tag || Datum.lt bekanntgabe ⟨2016, 1, 1⟩ || Datum.lt antritt geburt
+      || Datum.lt (geburt.plusJahre 2) antritt || Datum.le antritt tag then none
+  else some (Wertung.und voraussetzung (abBeginn bekanntgabe antritt tag))
+
+example :
+    karenzVorAntritt .ja ⟨2025, 10, 10⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 1⟩ ⟨2027, 5, 1⟩ = some .ja ∧
+    karenzVorAntritt .ja ⟨2025, 10, 10⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 1⟩ ⟨2027, 4, 30⟩ = some .nein ∧
+    karenzVorAntritt .offen ⟨2025, 10, 10⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 1⟩ ⟨2027, 5, 1⟩ = some .offen ∧
+    karenzVorAntritt .ja ⟨2025, 10, 10⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ = none ∧
+    karenzVorAntritt .ja ⟨2025, 1, 10⟩ ⟨2027, 1, 4⟩ ⟨2027, 9, 1⟩ ⟨2027, 5, 1⟩ = none ∧
+    karenzVorAntritt .ja ⟨2014, 1, 10⟩ ⟨2015, 12, 31⟩ ⟨2016, 1, 5⟩ ⟨2016, 1, 1⟩ = none := by
+  decide
+
+/-- **§ 15d Abs 5:** Karenz oder Teilzeit wegen Verhinderung des anderen Elternteils: Schutz aus diesem Absatz von der Meldung
+    bis vier Wochen nach dem Ende. `nein` heißt nur ‚nicht aus § 15d Abs 5‘. `none` auch für ein Ende vor der Meldung oder nach dem
+    zweiten Geburtstag (Höchstdauer der Karenz, § 15d Abs 1 Satz 1; die Ausnahme in Satz 2 und eine längere Teilzeit sind nicht
+    modelliert). -/
+def verhinderungSchutz (geburt meldung letzter tag : Datum) : Option Wertung :=
+  if !anwendbar geburt tag || meldung.jahr < 2000 || Datum.lt letzter meldung || Datum.lt (geburt.plusJahre 2) letzter then none
+  else some (Wertung.ofBool (decide (meldung.toTag ≤ tag.toTag) && innerhalbNachfrist letzter tag))
+
+example :
+    verhinderungSchutz ⟨2026, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 2, 28⟩ = some .nein ∧
+    verhinderungSchutz ⟨2026, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    verhinderungSchutz ⟨2026, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 28⟩ = some .ja ∧
+    verhinderungSchutz ⟨2026, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 29⟩ = some .nein := by
+  decide
+
+/-! ## Teilzeit (§ 15n) -/
+
+/-- Eine Teilzeitbeschäftigung: Geburt des Kindes, Bekanntgabe, (beabsichtigter) Antritt und letzter Tag. -/
+structure Teilzeit where
+  geburt : Datum
+  bekanntgabe : Datum
+  antritt : Datum
+  letzter : Datum
+  deriving DecidableEq, Repr
+
+/-- Der vierte Geburtstag. -/
+def Teilzeit.vierter (z : Teilzeit) : Datum := z.geburt.plusJahre 4
+
+/-- **§ 15n Abs 1 Satz 2, Ende des Schutzes:** vier Wochen nach dem Ende der Teilzeit, längstens vier Wochen nach dem Ablauf
+    des vierten Lebensjahres. `frueh` und `spaet` sind die beiden Lesarten 3 (Ablauf am Vortag des Geburtstags oder am
+    Geburtstag), als Tageszahlen. -/
+def Teilzeit.endeFrueh (z : Teilzeit) : Nat := min (z.letzter.toTag + 28) (z.vierter.toTag + 27)
+def Teilzeit.endeSpaet (z : Teilzeit) : Nat := min (z.letzter.toTag + 28) (z.vierter.toTag + 28)
+
+/-- **Die beiden Lesarten liegen höchstens einen Tag auseinander.** -/
+theorem ende_abstand (z : Teilzeit) : z.endeFrueh ≤ z.endeSpaet ∧ z.endeSpaet ≤ z.endeFrueh + 1 := by
+  unfold Teilzeit.endeFrueh Teilzeit.endeSpaet
+  omega
+
+/-- **§ 15n Abs 1 Sätze 1 und 2** ohne die Frage des Verfahrens (Lesarten 2 bis 4). -/
+def Teilzeit.fensterSchutz (z : Teilzeit) (tag : Datum) : Wertung :=
+  let dauer : Wertung :=
+    if tag.toTag ≤ z.endeFrueh then .ja else if z.endeSpaet < tag.toTag then .nein else .offen
+  let beginn := Wertung.und (abBeginn z.bekanntgabe z.antritt tag)
+    (if Datum.le z.vierter z.antritt then .offen else .ja)
+  Wertung.und beginn dauer
+
+/-- **§ 15n Abs 1:** Schützt die Teilzeit am Tag `tag`? `verfahren`: ob an diesem Tag ein Verfahren nach §§ 15k und 15l läuft
+    (Abs 1 Satz 3). Läuft es seit der Bekanntgabe auch außerhalb des Fensters der Sätze 1 und 2, ist das Ergebnis offen
+    (siehe „Spannungen“). `none`: Geburt vor dem 1. Juli 2004, Tag vor der Geburt, Antritt vor der Geburt, Bekanntgabe vor dem
+    Jahr 2000 oder ein letzter Tag vor dem Antritt. `nein` heißt ‚nicht aus § 15n Abs 1‘ (andere Schutzgründe bleiben
+    unberührt). -/
+def teilzeitSchutz (z : Teilzeit) (tag : Datum) (verfahren : Bool) : Option Wertung :=
+  if !anwendbar z.geburt tag || z.bekanntgabe.jahr < 2000 || Datum.lt z.antritt z.geburt || Datum.lt z.letzter z.antritt then none
+  else some (
+    if verfahren && Datum.le z.bekanntgabe tag then
+      (if z.fensterSchutz tag = .ja then .ja else .offen)
+    else z.fensterSchutz tag)
+
+/-- **Nach der Höchstdauer und ohne laufendes Verfahren kein Schutz aus Abs 1**, wie lange die Teilzeit auch dauert. -/
+theorem teilzeit_nach_viertem_jahr_kein_schutz (z : Teilzeit) (t : Datum) (hg : anwendbar z.geburt t = true)
+    (hb : ¬ z.bekanntgabe.jahr < 2000) (ha : Datum.lt z.antritt z.geburt = false)
+    (hz : Datum.lt z.letzter z.antritt = false) (h : z.vierter.toTag + 28 < t.toTag) :
+    teilzeitSchutz z t false = some .nein := by
+  have h2 : z.endeSpaet < t.toTag := by unfold Teilzeit.endeSpaet; omega
+  have h1 : ¬ t.toTag ≤ z.endeFrueh := by unfold Teilzeit.endeFrueh; omega
+  unfold teilzeitSchutz Teilzeit.fensterSchutz
+  simp only [hg, hb, ha, hz, h1, h2, decide_false]
+  cases abBeginn z.bekanntgabe z.antritt t <;> cases Datum.le z.vierter z.antritt <;> rfl
+
+/-- Teilzeit bis zum siebten Geburtstag eines am 15. 3. 2024 geborenen Kindes. -/
+def beispielLang : Teilzeit := ⟨⟨2024, 3, 15⟩, ⟨2025, 1, 10⟩, ⟨2025, 9, 1⟩, ⟨2031, 3, 14⟩⟩
+
+example : teilzeitSchutz beispielLang ⟨2029, 6, 1⟩ false = some .nein :=
+  teilzeit_nach_viertem_jahr_kein_schutz _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- **Vor dem Schutzbeginn und ohne laufendes Verfahren kein Schutz aus Abs 1:** früher als vier Monate vor dem Antritt. -/
+theorem teilzeit_vor_vier_monaten_nein (z : Teilzeit) (t : Datum) (hg : anwendbar z.geburt t = true)
+    (hb : ¬ z.bekanntgabe.jahr < 2000) (ha : Datum.lt z.antritt z.geburt = false)
+    (hz : Datum.lt z.letzter z.antritt = false) (h : t.toTag < (monateZurueck z.antritt 4).toTag) :
+    teilzeitSchutz z t false = some .nein := by
+  unfold teilzeitSchutz Teilzeit.fensterSchutz
+  simp only [hg, hb, ha, hz, decide_false, frueher_als_vier_monate_nein z.bekanntgabe z.antritt t h]
+  cases Datum.le z.vierter z.antritt <;> rfl
+
+example : teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ false = some .nein :=
+  teilzeit_vor_vier_monaten_nein _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- Grenzfälle. Lange Teilzeit (vierter Geburtstag 15. 3. 2028): Beginn am 1. 5. 2025 (vier Monate vor dem 1. 9.); Ende
+    11. 4. 2028 sicher, 12. 4. offen (Lesart 3), 13. 4. nicht. Kurze Teilzeit bis 31. 8. 2026: geschützt bis 28. 9. 2026. -/
+theorem teilzeitSchutz_grenzen :
+    teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ false = some .nein ∧ teilzeitSchutz beispielLang ⟨2025, 5, 1⟩ false = some .ja ∧
+    teilzeitSchutz beispielLang ⟨2028, 4, 11⟩ false = some .ja ∧ teilzeitSchutz beispielLang ⟨2028, 4, 12⟩ false = some .offen ∧
+    teilzeitSchutz beispielLang ⟨2028, 4, 13⟩ false = some .nein ∧
+    teilzeitSchutz { beispielLang with letzter := ⟨2026, 8, 31⟩ } ⟨2026, 9, 28⟩ false = some .ja ∧
+    teilzeitSchutz { beispielLang with letzter := ⟨2026, 8, 31⟩ } ⟨2026, 9, 29⟩ false = some .nein ∧
+    teilzeitSchutz { beispielLang with antritt := ⟨2028, 6, 1⟩, bekanntgabe := ⟨2028, 1, 10⟩ } ⟨2028, 2, 1⟩ false = some .offen ∧
+    teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ true = some .offen ∧ teilzeitSchutz beispielLang ⟨2025, 5, 1⟩ true = some .ja ∧
+    teilzeitSchutz beispielLang ⟨2025, 1, 9⟩ true = some .nein ∧
+    teilzeitSchutz { beispielLang with letzter := ⟨2025, 8, 31⟩ } ⟨2025, 6, 1⟩ false = none := by
+  decide
+
+/-- **§ 15n Abs 1 Satz 3 mit RS0130879 und RS0131787:** Endet ein Verfahren nach §§ 15k und 15l am Tag `verfahrensende`, ohne
+    dass anderer Schutz eintritt, läuft der Schutz vier Wochen danach ab. Liegt ein solcher Tag nach der Höchstdauer des Satzes 2
+    (vierter Geburtstag und vier Wochen), ist das offen: Keiner der Rechtssätze hatte diesen Fall vor Augen. `none` auch für Tage
+    vor dem `verfahrensbeginn` und für ein Ende vor dem Beginn. -/
+def nachVerfahrenSchutz (geburt verfahrensbeginn verfahrensende tag : Datum) : Option Wertung :=
+  if !anwendbar geburt tag || Datum.lt verfahrensbeginn geburt || Datum.lt verfahrensende verfahrensbeginn
+      || Datum.lt tag verfahrensbeginn then none
+  else some (
+    if !innerhalbNachfrist verfahrensende tag then .nein
+    else if tag.toTag ≤ (geburt.plusJahre 4).toTag + 28 then .ja
+    else .offen)
+
+example :
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 1, 31⟩ = none ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 7⟩ = some .ja ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 8⟩ = some .nein ∧
+    nachVerfahrenSchutz ⟨2020, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 1⟩ = some .offen ∧
+    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 1⟩ = none := by
+  decide
+
+/-- **§ 15n Abs 2 Satz 1:** Ist eine Kündigung nach Abs 2 anfechtbar? `wegenTeilzeit`: ob sie wegen der beabsichtigten oder in
+    Anspruch genommenen Teilzeit ausgesprochen wurde. `none`: Abs 2 erfasst den Fall nicht (die Teilzeit dauert nicht länger als
+    bis zum Ablauf des vierten Lebensjahres), ein letzter Tag vor dem Antritt oder Geburt vor dem 1. Juli 2004. Ein letzter Tag am vierten Geburtstag selbst ist
+    nach Lesart 3 offen. -/
+def anfechtbarAbs2 (z : Teilzeit) (wegenTeilzeit : Wertung) : Option Wertung :=
+  if Datum.lt z.geburt geburtAb || Datum.lt z.antritt z.geburt || Datum.lt z.letzter z.antritt then none
+  else if z.vierter.toTag < z.letzter.toTag then some wegenTeilzeit
+  else if z.letzter.toTag = z.vierter.toTag then some (Wertung.und .offen wegenTeilzeit)
+  else none
+
+example :
+    anfechtbarAbs2 beispielLang .ja = some .ja ∧ anfechtbarAbs2 beispielLang .nein = some .nein ∧
+    anfechtbarAbs2 beispielLang .offen = some .offen ∧
+    anfechtbarAbs2 { beispielLang with letzter := ⟨2028, 3, 15⟩ } .ja = some .offen ∧
+    anfechtbarAbs2 { beispielLang with letzter := ⟨2028, 3, 15⟩ } .nein = some .nein ∧
+    anfechtbarAbs2 { beispielLang with letzter := ⟨2028, 3, 14⟩ } .ja = none := by
+  decide
+
+/-- **§ 15n Abs 2 Sätze 3 und 4:** Kommt das Verlangen nach der schriftlichen Begründung rechtzeitig und in der Form?
+    `schriftlich`: ob schriftlich verlangt wird. Fünf Kalendertage ab Zugang der Kündigung; das Ende rückt wie bei einer
+    Erklärungsfrist (`Fristfunktion.zivilrecht`: Art 5 EuFrÜb). `none`: die Teilzeit fällt nicht unter Abs 2
+    (`anfechtbarAbs2`), sie wurde vor dem 1. November 2023 bekannt gegeben (§ 40 Abs 33), Zugang vor der Bekanntgabe oder
+    Verlangen vor dem Zugang. -/
+def verlangenRechtzeitig (z : Teilzeit) (schriftlich : Bool) (zugang verlangen : Datum) : Option Wertung :=
+  if (anfechtbarAbs2 z .ja).isNone || Datum.lt z.bekanntgabe ⟨2023, 11, 1⟩ || Datum.lt zugang z.bekanntgabe
+      || Datum.lt verlangen zugang then none
+  else if !schriftlich then some .nein
+  else some ((Fristfunktion.zivilrecht.ende (argKalender .offen) (zugang.toTag + 5)).rechtzeitig verlangen.toTag)
+
+/-- Grenzfälle: Zugang am Dienstag, 1. 6. 2027: fünfter Tag ist der Sonntag, 6. 6., also bis Montag, 7. 6. Zugang am Montag,
+    7. 6.: bis Samstag, 12. 6., verschoben auf Montag, 14. 6. Mündlich nicht; eine Teilzeit, die nur Abs 1 erfasst, hat keine
+    Antwort. -/
+theorem verlangen_grenzen :
+    verlangenRechtzeitig beispielLang true ⟨2027, 6, 1⟩ ⟨2027, 6, 7⟩ = some .ja ∧
+    verlangenRechtzeitig beispielLang true ⟨2027, 6, 1⟩ ⟨2027, 6, 8⟩ = some .nein ∧
+    verlangenRechtzeitig beispielLang true ⟨2027, 6, 7⟩ ⟨2027, 6, 14⟩ = some .ja ∧
+    verlangenRechtzeitig beispielLang true ⟨2027, 6, 7⟩ ⟨2027, 6, 15⟩ = some .nein ∧
+    verlangenRechtzeitig beispielLang false ⟨2027, 6, 1⟩ ⟨2027, 6, 2⟩ = some .nein ∧
+    verlangenRechtzeitig { beispielLang with bekanntgabe := ⟨2023, 10, 31⟩ } true ⟨2027, 6, 1⟩ ⟨2027, 6, 2⟩ = none ∧
+    verlangenRechtzeitig { beispielLang with letzter := ⟨2026, 8, 31⟩ } true ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = none := by
+  decide
+
+/-- **§ 15n Abs 3:** Erlaubt Abs 3 eine Kündigung wegen der weiteren Erwerbstätigkeit, die der Dienstnehmerin am Tag `zugang`
+    zugeht? `aufgenommenWaehrendTeilzeit` und `zustimmung`: ob die Tätigkeit während der Teilzeit ohne Zustimmung aufgenommen
+    wurde. Acht Wochen ab Kenntnis, das Ende rückt wie bei einer Erklärungsfrist. `none`: Abs 3 greift nicht (keine solche
+    Tätigkeit, Zustimmung, Zugang vor der Kenntnis) oder Geburt vor dem 1. Juli 2004. -/
+def nebentaetigkeitKuendigung (geburt : Datum) (aufgenommenWaehrendTeilzeit zustimmung : Bool) (kenntnis zugang : Datum) :
+    Option Wertung :=
+  if Datum.lt geburt geburtAb || !aufgenommenWaehrendTeilzeit || zustimmung || Datum.lt kenntnis geburt
+      || Datum.lt zugang kenntnis then none
+  else some ((Fristfunktion.zivilrecht.ende (argKalender .offen) (kenntnis.toTag + 56)).rechtzeitig zugang.toTag)
+
+/-- **Binnen acht Wochen:** bis zum 56. Tag ab Kenntnis erlaubt Abs 3 die Kündigung, auch wo Abs 1 noch schützt. -/
+theorem nebentaetigkeit_binnen_acht_wochen (g k z : Datum) (hg : Datum.lt g geburtAb = false) (hkg : Datum.lt k g = false) (hk : Datum.lt z k = false)
+    (h : z.toTag ≤ k.toTag + 56) : nebentaetigkeitKuendigung g true false k z = some .ja := by
+  have hf : k.toTag + 56 ≤ (Fristfunktion.zivilrecht.ende (argKalender .offen) (k.toTag + 56)).frueh :=
+    handlung_nie_frueher _ _ _
+  unfold nebentaetigkeitKuendigung
+  simp only [hg, hkg, hk, Bool.not_true, Bool.or_self, Bool.false_eq_true, ↓reduceIte, Option.some.injEq]
+  revert hf
+  cases Fristfunktion.zivilrecht.ende (argKalender .offen) (k.toTag + 56) with
+  | am t => intro hf; simp [Ende.frueh] at hf; simp [Ende.rechtzeitig, Wertung.ofBool, show z.toTag ≤ t by omega]
+  | offen f s => intro hf; simp [Ende.frueh] at hf; simp [Ende.rechtzeitig, show z.toTag ≤ f by omega]
+
+example : nebentaetigkeitKuendigung ⟨2024, 3, 15⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some .ja :=
+  nebentaetigkeit_binnen_acht_wochen _ _ _ (by decide) (by decide) (by decide) (by decide)
+
+/-- Grenzfälle: Kenntnis am 1. 3. 2027, der 56. Tag ist Montag, 26. 4.; mit Zustimmung oder ohne neue Tätigkeit greift Abs 3 nicht. -/
+theorem nebentaetigkeit_grenzen :
+    nebentaetigkeitKuendigung ⟨2024, 3, 15⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some .ja ∧
+    nebentaetigkeitKuendigung ⟨2024, 3, 15⟩ true false ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = some .nein ∧
+    nebentaetigkeitKuendigung ⟨2024, 3, 15⟩ true true ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none ∧
+    nebentaetigkeitKuendigung ⟨2024, 3, 15⟩ false false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none := by
+  decide
+
+end AustrianLawLean.MSchG.KarenzSchutz
