@@ -4721,7 +4721,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/UGB/ReederReederei.lean"
+        "AustrianLawLean/UGB/ReederReederei.lean",
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
       ]
     },
     {
@@ -7204,6 +7205,502 @@
       "kurz": "UGB",
       "gesetzesnummer": "10001702",
       "art": "§",
+      "nummer": "679",
+      "dokumentnummer": "NOR12022216",
+      "ausser_kraft": "2006-12-31",
+      "notiz": "aufgehoben durch BGBl. I Nr. 120/2005 (§ 906 Abs 14 UGB); nur zitiert, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/UGB/GueterRangSeeversicherung.lean",
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean",
+        "AustrianLawLean/UGB/SeeversicherungWert.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "680",
+      "dokumentnummer": "NOR12022217",
+      "ausser_kraft": "2006-12-31",
+      "notiz": "aufgehoben durch BGBl. I Nr. 120/2005 (§ 906 Abs 14 UGB); nur zitiert, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "696",
+      "dokumentnummer": "NOR12022233",
+      "ausser_kraft": "2006-12-31",
+      "notiz": "aufgehoben durch BGBl. I Nr. 120/2005 (§ 906 Abs 14 UGB); nur zitiert, nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "751",
+      "dokumentnummer": "NOR12022288",
+      "hash": "sha256:def90da577facc83a89dff853955d21a5d7ed1afb626fa970b511de1922d3e2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "752",
+      "dokumentnummer": "NOR12022289",
+      "hash": "sha256:912c0c85533fc2a81eedec6ae2b3c3f0e4cb606fd66aebc16eb492928504c6f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "753",
+      "dokumentnummer": "NOR12022290",
+      "hash": "sha256:b5d83b2197e87c46462b5d3b1a8b14c68f60ea1fe5dd21ed64ad0faf80b5b201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnPfandrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "754",
+      "dokumentnummer": "NOR12022291",
+      "hash": "sha256:6d157f91a13af61b29104b7d79e0293972741b52a4b4e224a488d9134aeaaf21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "755",
+      "dokumentnummer": "NOR12022292",
+      "hash": "sha256:acfba191327e3bde9c2753cda22f0976fee8dd4c2735c46a0062ba1ce9e42023",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "756",
+      "dokumentnummer": "NOR12022293",
+      "hash": "sha256:b018c19830e92d8de408440cc2d02023626107b7d6cb20741660481d57d00590",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "757",
+      "dokumentnummer": "NOR12022294",
+      "hash": "sha256:aa6c3b9983412804f333efadffaa15dc574d4956149e1b25f249b632ed0c9432",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "758",
+      "dokumentnummer": "NOR12022295",
+      "hash": "sha256:b1709f4ae14246a54ac00a85e0e7188a8030ec666fd2c438d4aee25ece29dbfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "759",
+      "dokumentnummer": "NOR12022296",
+      "hash": "sha256:6b8d479abb10a8c19b517eab9942081f34caa0091764d6bbf956840790fee0ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "760",
+      "dokumentnummer": "NOR12022297",
+      "hash": "sha256:94d374dce8cfc2d605a5583184de4d1c639ed992a17fe970166cf08914d376d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "761",
+      "dokumentnummer": "NOR12022298",
+      "hash": "sha256:077ae2163583bc74969ae635c7129b4e814784a14664d38d45fa18722c883a49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "762",
+      "dokumentnummer": "NOR12022299",
+      "hash": "sha256:3a70d42f00663bd871a8ddd6686cee94b557bcac6ab36efc086d689c47c499f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "763",
+      "dokumentnummer": "NOR12022300",
+      "hash": "sha256:0f557093fd69ca5e8477e9e2f8d495058c7bb36f3caa04d81359e6d4a08af3ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerForderungen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "766",
+      "dokumentnummer": "NOR12022303",
+      "hash": "sha256:583dce221358168bc6eec52565b390b7625edca18621ea6817ab1fc75574e589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "767",
+      "dokumentnummer": "NOR12022304",
+      "hash": "sha256:eeae7b34b3dfcc9ab62b21dcf298d7b755cf509301771df04d7d25ba6f0b0d3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "768",
+      "dokumentnummer": "NOR12022305",
+      "hash": "sha256:c52c915f338943f0560f099050bd1be42ba0c86c961718b6d99b984e4d5afd4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "769",
+      "dokumentnummer": "NOR12022306",
+      "hash": "sha256:139a9d9a8c979f30e83d76de26c5a79e2e8fc67781ee9c7fe1723e18f1c6aab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "770",
+      "dokumentnummer": "NOR12022307",
+      "hash": "sha256:090c089a6329ce63336de9c7863e4d8bbf92647f55f885afe15c02397708a492",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "776",
+      "dokumentnummer": "NOR12022313",
+      "hash": "sha256:0db2b720ca0fd98eaef323188087cdc5460e50d9a33455b5db4acf4b96315daf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "764",
+      "dokumentnummer": "NOR12022301",
+      "hash": "sha256:e869ac758ca2787fa3207f3b8f7a52f07c80c4e895fffb10239c7ce679021624",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "765",
+      "dokumentnummer": "NOR12022302",
+      "hash": "sha256:3c2a7d90c11661d0ac6157a36a3d2a408e06f8286fdf5d8a5d7eb67341373295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "771",
+      "dokumentnummer": "NOR12022308",
+      "hash": "sha256:2663a474d5e466c38fed6374df56ebb468e22d62e9f3baf3fbe1c750f6151a54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "772",
+      "dokumentnummer": "NOR12022309",
+      "hash": "sha256:93696cf352e049dca2622ee6c7ee041da80776e2cc696add955aa5de62423dd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "773",
+      "dokumentnummer": "NOR12022310",
+      "hash": "sha256:fc2e9722c19b87d0931e549e983deaeda439c266927cd5d28c8ba582acd93f18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "774",
+      "dokumentnummer": "NOR12022311",
+      "hash": "sha256:09a6e04a93887b6f78a7c990e1f96cdff4beb777d9037748b2f842cedee023d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "775",
+      "dokumentnummer": "NOR12022312",
+      "hash": "sha256:73fee604a48cfd796bdc124b3cba7468923ad63024a2ac740e6fea27e3ebc2ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerErsatz.lean",
+        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "777",
+      "dokumentnummer": "NOR12022314",
+      "hash": "sha256:7c25461fdda2dfa1433839143ba96a1ada635b2d069337688f39d84d478cf30a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/GueterRangSeeversicherung.lean",
+        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "778",
+      "dokumentnummer": "NOR12022315",
+      "hash": "sha256:6e2eef07d938938b02a55057d829786bb2d666f52263054af396062d5a81f68e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/GueterRangSeeversicherung.lean",
+        "AustrianLawLean/UGB/SeeversicherungAbschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "744",
+      "dokumentnummer": "NOR12022281",
+      "hash": "sha256:a7a30a3bd86ab9b1c5a2b9530518531c15ec32e19410e7c865d10c62dad3db4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "745",
+      "dokumentnummer": "NOR12022282",
+      "hash": "sha256:5e64bb20453e5c86dfa0d52a96e62f268f07bc0b05e4bfea6ebb71002dffef51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "746",
+      "dokumentnummer": "NOR12022283",
+      "hash": "sha256:2ad1a3eff24d34f4af9a83297603afac2dabcb1d3adc30428159552c50137b91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "747",
+      "dokumentnummer": "NOR12022284",
+      "hash": "sha256:8c4abfe7b58c23043593e4baf61781b3b509e2cb7b5b74e7718685d9e9eb8a84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "748",
+      "dokumentnummer": "NOR12022285",
+      "hash": "sha256:e050aab0aef1af0ea4a794a02af0150e003840e0827edf74aad8232582e3b1cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "749",
+      "dokumentnummer": "NOR12022286",
+      "hash": "sha256:795c4ec10d0b61f204716ebb174546729c1662a8bed4c156254783c2e4203971",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "750",
+      "dokumentnummer": "NOR12022287",
+      "hash": "sha256:23a5a792441d4d7dc0ce4c9f8ac1389798517627c6e862fa0aaa87a9424bd58d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
       "nummer": "710",
       "dokumentnummer": "NOR12022247",
       "hash": "sha256:7b60a8389e803983668de197154bfbcb235816732965e45900969259626ed24b",
@@ -8011,45 +8508,6 @@
       "kurz": "UGB",
       "gesetzesnummer": "10001702",
       "art": "§",
-      "nummer": "775",
-      "dokumentnummer": "NOR12022312",
-      "hash": "sha256:73fee604a48cfd796bdc124b3cba7468923ad63024a2ac740e6fea27e3ebc2ee",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
-      "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
-      ]
-    },
-    {
-      "kurz": "UGB",
-      "gesetzesnummer": "10001702",
-      "art": "§",
-      "nummer": "777",
-      "dokumentnummer": "NOR12022314",
-      "hash": "sha256:7c25461fdda2dfa1433839143ba96a1ada635b2d069337688f39d84d478cf30a",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
-      "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
-      ]
-    },
-    {
-      "kurz": "UGB",
-      "gesetzesnummer": "10001702",
-      "art": "§",
-      "nummer": "778",
-      "dokumentnummer": "NOR12022315",
-      "hash": "sha256:6e2eef07d938938b02a55057d829786bb2d666f52263054af396062d5a81f68e",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
-      "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungAbschluss.lean"
-      ]
-    },
-    {
-      "kurz": "UGB",
-      "gesetzesnummer": "10001702",
-      "art": "§",
       "nummer": "812",
       "dokumentnummer": "NOR12022349",
       "hash": "sha256:9ab442941194e191e6742737c4670fdc563dde7d238ac471fca1831c0492d0f0",
@@ -8214,18 +8672,6 @@
       "dateien": [
         "AustrianLawLean/UGB/SeeversicherungWert.lean"
       ]
-    },
-    {
-      "kurz": "UGB",
-      "gesetzesnummer": "10001702",
-      "art": "§",
-      "nummer": "679",
-      "dokumentnummer": "NOR12022216",
-      "dateien": [
-        "AustrianLawLean/UGB/SeeversicherungWert.lean"
-      ],
-      "ausser_kraft": "2006-12-31",
-      "notiz": "aufgehoben durch BGBl. I Nr. 120/2005 (§ 906 Abs 14 UGB); nur zitiert, nicht modelliert"
     }
   ],
   "judikatur": [
