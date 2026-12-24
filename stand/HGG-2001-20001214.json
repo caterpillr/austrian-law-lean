@@ -28,8 +28,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HGG/Bezuege.lean",
-        "AustrianLawLean/Faelle/Einrueckung.lean"
+        "AustrianLawLean/Faelle/Einrueckung.lean",
+        "AustrianLawLean/HGG/Besoldung.lean",
+        "AustrianLawLean/HGG/Bezuege.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -155,8 +156,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HGG/Familienunterhalt.lean",
-        "AustrianLawLean/Faelle/Einrueckung.lean"
+        "AustrianLawLean/Faelle/Einrueckung.lean",
+        "AustrianLawLean/HGG/Einkommen.lean",
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
       ],
       "notiz": "Abs 1 Satz 2 und 3, Abs 5 zitiert"
     },
@@ -184,6 +186,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/HGG/Einkommen.lean",
         "AustrianLawLean/HGG/Familienunterhalt.lean"
       ],
       "notiz": "Abs 1 bis 4 zitiert"
@@ -251,6 +254,228 @@
         "AustrianLawLean/Faelle/Einrueckung.lean"
       ],
       "notiz": "Abs 1 Satz 1, Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40235225",
+      "hash": "sha256:d99e6586e0a597573358d192a1599bb54c575c5d62afcf5b66750ce91d4535e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Besoldung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40235226",
+      "hash": "sha256:6ba13880eb6f75543ab648b2b1ce2273c910c363b9600acaa9e514a5374150fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Besoldung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "NOR40262489",
+      "hash": "sha256:24cd79e297f86e63d6152434135a3ec80bfc35d9585efe6ca74d6cd218cb5f30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Besoldung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40262487",
+      "hash": "sha256:a8701702e23d7e9549a25411c978d7360430174c06567d4a4c965eba91d20c2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Besoldung.lean",
+        "AustrianLawLean/HGG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40218290",
+      "hash": "sha256:6ec1c657ab6c9a1332e3e8711383724eb3f8454298cca92ed4d1f13e364f10a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40262483",
+      "hash": "sha256:bd50798aa59afb60ebeca50f2a6fde9de6e9250ec60dd5f6e4e4185e244ca7ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40017207",
+      "hash": "sha256:999da6ea7100e6329e2b7c5cb8fab7edba785bda2905106439c6e58ac775abfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40079655",
+      "hash": "sha256:2348c5f7d16b4f303ea0b3925d4599e80e68aaad48225c099fbdc2f6d8bc213d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40155507",
+      "hash": "sha256:304f1e530317a7b72570a93de16694d7bd8a352a902d9466aff2e65baeabb623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40218293",
+      "hash": "sha256:8a8405cc18c63ec4566af78c48e3a4f55f5cbcc1f4d3f253e9ac2b0a95c679c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40155508",
+      "hash": "sha256:1af89dfd759d245e48d06079c2a7d455057f300682596b47245116dc84a4d2b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40017195",
+      "hash": "sha256:c69f84ce5ec5fc8dd463933ed3c116b556e1b12048076874297adfff7bfbe999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40113023",
+      "hash": "sha256:dbd60e59dccf965e54a7218df5c6509582a89bc67f143dce41344ea5aeae8ff2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40218292",
+      "hash": "sha256:cef947b0dbbc3b846c88b2a7f8f68d59bac4f1f7f08a15e8160821048c089196",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Einkommen.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40218296",
+      "hash": "sha256:2e8ca6c6c02ed9b0e49ca220031fed36c012121b98117c279affa3fad80db983",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40262485",
+      "hash": "sha256:98630cfe68598c447e408e4d88d49ce0371d35c1b193edfb9b0f3d323842d83f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "56a",
+      "dokumentnummer": "NOR40218299",
+      "hash": "sha256:c8d706ecd7b31c23b1cce45c5185ace9a1c518e837add2b43bb7eb2899e393b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HGG/Verjaehrung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -276,6 +501,46 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Besoldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Einkommen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §56a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Verjaehrung.lean"
       ]
     }
   ]
