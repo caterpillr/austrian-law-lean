@@ -30,6 +30,8 @@ Beträge in Cent; der Ausgangsbetrag ist Eingabe (Verordnung).
 
 §§ 15 und 18 gelten in dieser Fassung seit 1. Juli 2026; am 30. Juni 2026 galt § 15 in der Fassung `LTI40052079`.
 
+Zum Übergang für laufende Bezüge siehe `TMSG.Bemessung`, Geltungsbeginn.
+
 ## Rechtsprechung
 
 Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §15"` beim `Vwgh` (2 Rechtssätze, gelesen; beide zu früheren
@@ -50,7 +52,7 @@ Fassungen) und beim `Lvwg` (136 Treffer, nicht durchgesehen).
 ## Spannungen
 
 ### Einkommen Dritter: Vergleich mit der Bemessungsgrundlage oder mit dem individuellen Grundleistungsbedarf
-**Art:** Gerichte
+**Art:** Ergänzung
 
 **Wortlaut:** § 18 Abs 2: „das eine für diese Person nach § 5a Abs. 1 vorgesehene Bemessungsgrundlage übersteigt“
 (`LTI40054551`)
@@ -68,6 +70,7 @@ Wohnbedarf (699,30 Euro) ab, nicht die Bemessungsgrundlage (860,92 Euro).
 
 ## Nicht modelliert
 
+* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 * Die Verordnung nach § 15 Abs 2 (nicht zu berücksichtigende Leistungen) und die Aufteilung der Sonderzahlungen auf die
   Monate (§ 15 Abs 1 lit b).
 * Ob ein Gegenstand unter § 15 Abs 5 lit a bis d fällt oder ob die Verwertung eine Notlage auslöst (Eingabe `notwendig`), die
@@ -111,7 +114,8 @@ structure Aufnahmefreibetrag where
   erstmals : Option Datum
 
 /-- § 15 Abs 3 lit b: Steht der Freibetrag am Tag `tag` offen? Ja bei nicht ausgeschöpften Monaten (unter zwölf); sonst erst
-    nach dem Ablauf von drei Jahren nach dem erstmaligen Abzug, also nach dem dritten Jahrestag. -/
+    nach dem Ablauf von drei Jahren nach dem erstmaligen Abzug, also nach dem dritten Jahrestag. Lesart: Danach steht er
+    offen, gleich wie viele Monate seit dem ersten Abzug verbraucht sind (eine zweite Runde verfolgt das Modell nicht). -/
 def aufnahmeOffen (a : Aufnahmefreibetrag) (tag : Datum) : Bool :=
   match a.erstmals with
   | none => true
@@ -126,7 +130,8 @@ def freibetrag (stichtag : Datum) (e : Erwerb) (a : Aufnahmefreibetrag) (netto a
     let litB := e.aufgenommenImBezug && aufnahmeOffen a stichtag
     some (if litA || litB then freibetragBetrag netto ausgangsbetrag else 0)
 
-/-- § 15 Abs 5 lit e: Freibetrag für Ersparnisse: das Sechsfache des Ausgangsbetrages bei Grundleistungen, das Zweifache bei
+/-- § 15 Abs 5 lit e (Lesart: je Aufruf für eine Person mit ihren gesamten Ersparnissen, ohne Zusammenrechnung im Haushalt):
+    Freibetrag für Ersparnisse: das Sechsfache des Ausgangsbetrages bei Grundleistungen, das Zweifache bei
     Zusatzleistungen. -/
 def sparFreibetrag (ausgangsbetrag : Nat) (zusatzleistung : Bool) : Nat :=
   ausgangsbetrag * (if zusatzleistung then 2 else 6)
@@ -149,14 +154,22 @@ def Vorbezug.zaehlt (v : Vorbezug) (neuerBeginn : Datum) : Wertung :=
   else if Datum.lt v.ende grenze then nein
   else offen
 
-/-- § 15 Abs 6 bis 8: die Monate, die für die Sechsmonatsgrenze zählen. `none`, wenn eine frühere Zeit offen ist. -/
-def bezugsmonate (laufend : Nat) (neuerBeginn : Datum) : List Vorbezug → Option Nat
-  | [] => some laufend
+/-- § 15 Abs 6 bis 8: die Monate, die für die Sechsmonatsgrenze mindestens und höchstens zählen (offene frühere Zeiten nur
+    in der Obergrenze). -/
+def bezugsmonate (laufend : Nat) (neuerBeginn : Datum) : List Vorbezug → Nat × Nat
+  | [] => (laufend, laufend)
   | v :: rest =>
-    match v.zaehlt neuerBeginn, bezugsmonate laufend neuerBeginn rest with
-    | .ja, some n => some (n + v.monate)
-    | .nein, some n => some n
-    | _, _ => none
+    let r := bezugsmonate laufend neuerBeginn rest
+    match v.zaehlt neuerBeginn with
+    | .ja => (r.1 + v.monate, r.2 + v.monate)
+    | .nein => r
+    | .offen => (r.1, r.2 + v.monate)
+
+/-- § 15 Abs 6 bis 8: Ist länger als sechs Monate bezogen? Steht es unabhängig von den offenen Zeiten fest, so `ja` oder
+    `nein`, sonst `offen`. -/
+def ueberSechsMonate (laufend : Nat) (neuerBeginn : Datum) (frueher : List Vorbezug) : Wertung :=
+  let r := bezugsmonate laufend neuerBeginn frueher
+  if 6 < r.1 then ja else if r.2 ≤ 6 then nein else offen
 
 /-- § 15 Abs 5 und 6: Muss bewegliches Vermögen (Wert in Cent) eingesetzt werden? `nein` bei Gegenständen nach lit a bis d
     (`notwendig`) und bei Ersparnissen bis zum Freibetrag; der übersteigende Wert ist einzusetzen. Sonstiges bewegliches
@@ -239,11 +252,13 @@ theorem vorbezug_grenze :
     (Vorbezug.zaehlt ⟨⟨2026, 8, 1⟩, ⟨2026, 9, 30⟩, 2⟩ ⟨2028, 10, 2⟩) = nein := by
   decide +kernel
 
-/-- § 15 Abs 6 und 8: Drei laufende Monate und vier frühere ergeben sieben und überschreiten sechs. -/
+/-- § 15 Abs 6 und 8: Drei laufende Monate und vier frühere ergeben sieben; liegt die frühere Zeit zu weit zurück, drei; reicht
+    sie über die Grenze, ist offen, außer das Ergebnis steht schon fest. -/
 theorem bezugsmonate_beispiel :
-    bezugsmonate 3 ⟨2028, 1, 1⟩ [⟨⟨2026, 8, 1⟩, ⟨2026, 11, 30⟩, 4⟩] = some 7 ∧
-    bezugsmonate 3 ⟨2028, 1, 1⟩ [⟨⟨2024, 8, 1⟩, ⟨2024, 11, 30⟩, 4⟩] = some 3 ∧
-    bezugsmonate 3 ⟨2028, 1, 1⟩ [⟨⟨2025, 11, 1⟩, ⟨2026, 3, 30⟩, 4⟩] = none := by
+    ueberSechsMonate 3 ⟨2028, 1, 1⟩ [⟨⟨2026, 8, 1⟩, ⟨2026, 11, 30⟩, 4⟩] = ja ∧
+    ueberSechsMonate 3 ⟨2028, 1, 1⟩ [⟨⟨2024, 8, 1⟩, ⟨2024, 11, 30⟩, 4⟩] = nein ∧
+    ueberSechsMonate 3 ⟨2028, 1, 1⟩ [⟨⟨2025, 11, 1⟩, ⟨2026, 3, 30⟩, 4⟩] = offen ∧
+    ueberSechsMonate 10 ⟨2028, 1, 1⟩ [⟨⟨2025, 11, 1⟩, ⟨2026, 3, 30⟩, 4⟩] = ja := by
   decide +kernel
 
 /-- § 15 Abs 5 und 6: Ersparnisse genau bis zum Sechsfachen bleiben; sonstiges Vermögen darunter wird ab dem siebenten

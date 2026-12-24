@@ -27,13 +27,16 @@ Zitate (wörtlich, Auszüge):
 
 Der Ausgangsbetrag (§ 5a Abs 2) und die Höchstbeträge für den Wohnbedarf (§ 5c Abs 4) stehen in Verordnungen und sind
 Eingaben in Cent. Anteile werden ohne Rundung gerechnet: Prozentsätze in Promille (`‰`), Beträge in Cent mal 1000
-(„Millicent“), Aufteilungen auf mehrere Personen als Vielfaches der Personenzahl.
+(„Millicent“), Aufteilungen auf mehrere Personen als Vielfaches der Personenzahl. Wo eine Funktion durch 100 oder 1000 teilt,
+wird abgerundet (Rundung ist nicht geregelt).
 
 ## Geltungsbeginn
 
 §§ 5 bis 5e gelten in dieser Fassung seit 1. Juli 2026. Am 30. Juni 2026 gab es §§ 5a bis 5e nicht (RIS, Fassung vom
-30. 6. 2026). Ob Übergangsbestimmungen der Novelle für laufende Bezüge etwas anderes anordnen, ist unter „Nicht
-modelliert“ genannt.
+30. 6. 2026). Ansprüche sind für jeden Leistungszeitraum gesondert nach der dann geltenden Fassung zu beurteilen: LVwG
+Tirol, 27. 10. 2026, LVwG-2026/21/2215-10, wendet für Mai und Juni 2026 die bis 30. Juni geltende Fassung an und ab 1. Juli
+die durch LGBl. Nr. 38/2026 geänderte, auch bei einem laufenden Bezug. Der `stichtag` der Funktionen ist daher der
+Leistungstag, nicht der Tag des Antrags.
 
 ## Rechtsprechung
 
@@ -56,7 +59,7 @@ und 1 Treffer). Erkenntnisse des LVwG Tirol sind keine Rechtssätze und binden n
 ## Spannungen
 
 ### Wohnbedarf in der Haushaltsgemeinschaft: ‚gleichmäßig‘ im Gesetz, im Verhältnis der Höchstansprüche beim Landesverwaltungsgericht
-**Art:** Gerichte
+**Art:** Ergänzung
 
 **Wortlaut:** § 5c Abs 5 lit b: „Der dabei zugeteilte Anteil darf den individuellen Höchstanspruch eines Hilfesuchenden nach
 Abs. 2 und 3 nicht überschreiten und ist rechnerisch gleichmäßig auf die Hilfesuchenden aufzuteilen.“ (`LTI40054562`)
@@ -80,7 +83,7 @@ bei Übereinstimmung einen Wert (`wohnanteil_lesarten_verschieden`).
 
 * Die Höhe des Ausgangsbetrages und der Höchstbeträge (Verordnungen nach § 5a Abs 2 und § 5c Abs 4) und die Rundung der
   Ergebnisse.
-* Übergangsbestimmungen der Novelle LGBl. Nr. 38/2026 für laufende Bezüge: nicht gelesen (UEBERGANG).
+* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 * Die Anrechnung von Sachleistungen (§ 5 Abs 1 Satz 2), die Auszahlung an Dritte (§ 5c Abs 7) und die höheren Leistungen
   für Menschen mit Behinderungen nach anderen Landesgesetzen (§ 5d Abs 1 lit b, als Tatsache übergeben).
 * Die Fassungen vor dem 1. Juli 2026: Alle Funktionen mit `stichtag` sagen dort `none`.
@@ -106,18 +109,21 @@ def fassungGilt (stichtag : Datum) : Bool := Datum.le inKraft stichtag
 inductive Lebensform where
   /-- Alleinstehend oder alleinerziehend (lit a). -/
   | allein
-  /-- In Haushaltsgemeinschaft; `weitere` ist die Zahl der übrigen bezugsberechtigten volljährigen Personen (lit b). -/
-  | gemeinschaft (weitere : Nat)
+  /-- In Haushaltsgemeinschaft (lit b); `weitere` ist die Zahl der übrigen bezugsberechtigten, `ohneBezug` die Zahl der nicht
+      bezugsberechtigten volljährigen Personen. -/
+  | gemeinschaft (weitere ohneBezug : Nat)
   deriving DecidableEq, Repr
 
 /-- § 5a Abs 1 lit b: Summe der Bemessungsgrundlagen von `n` bezugsberechtigten Volljährigen in Haushaltsgemeinschaft, in Promille
     des Ausgangsbetrages: 700 je Person, ab der dritten 450. -/
 def summeVolljaehrige (n : Nat) : Nat := 700 * min n 2 + 450 * (n - 2)
 
-/-- § 5a Abs 1 lit a und b: die Summe in Promille und die Zahl der Personen, auf die sie gleichmäßig aufzuteilen ist. -/
+/-- § 5a Abs 1 lit a und b: die Summe in Promille und die Zahl der Personen, auf die sie gleichmäßig aufzuteilen ist. Gezählt
+    wird die Summe „je bezugsberechtigter Person“, geteilt wird nach dem Wortlaut auf alle in der Haushaltsgemeinschaft lebenden
+    volljährigen Personen (Lesart: auch auf die nicht bezugsberechtigten). -/
 def volljaehrig : Lebensform → Nat × Nat
   | .allein => (1000, 1)
-  | .gemeinschaft w => (summeVolljaehrige (w + 1), w + 1)
+  | .gemeinschaft w o => (summeVolljaehrige (w + 1), w + 1 + o)
 
 /-- § 5a Abs 1 lit c: Promille je minderjähriger Person bei `k` Minderjährigen in der Haushaltsgemeinschaft (auch solchen ohne
     Notlage). `none` für `k = 0`. -/
@@ -188,7 +194,8 @@ def wohnanteil (aufwand : Nat) (alle : List Nat) (eigen : Nat) : Option (Nat × 
 
 /-- § 5c Abs 6: die Leistung für Hausrat, Heizung, Strom, Betriebskosten und Abgaben in Millicent. Pauschal 150 Promille der
     Bemessungsgrundlage; ein höherer nachgewiesener Aufwand (Cent) gebührt, soweit er den Höchstanspruch (Millicent) nicht
-    übersteigt. Nichts, wenn kein Aufwand anfällt oder gesonderte bedarfsdeckende Leistungen erbracht werden. -/
+    übersteigt. Liegt der Höchstanspruch unter dem Pauschale, bleibt nach dem Wortlaut das Pauschale (Lesart; nur
+    theoretisch, weil 150 Promille unter den Höchstsätzen liegen, aber nicht unter jedem Verordnungsbetrag). Nichts, wenn kein Aufwand anfällt oder gesonderte bedarfsdeckende Leistungen erbracht werden. -/
 def pauschale (bemessung : Nat) (nachgewiesen : Option Nat) (hoechst : Nat) (faelltAn gesondert : Bool) : Nat :=
   if !faelltAn || gesondert then 0
   else match nachgewiesen with
@@ -249,9 +256,9 @@ def unterhaltJeVolljaehrige (n : Nat) : Nat :=
 
 /-- Ausgewiesen: § 5a Abs 1 lit a und b für eins bis vier bezugsberechtigte Volljährige. -/
 theorem summen_bis_vier :
-    volljaehrig .allein = (1000, 1) ∧ volljaehrig (.gemeinschaft 0) = (700, 1) ∧
-    volljaehrig (.gemeinschaft 1) = (1400, 2) ∧ volljaehrig (.gemeinschaft 2) = (1850, 3) ∧
-    volljaehrig (.gemeinschaft 3) = (2300, 4) := by
+    volljaehrig .allein = (1000, 1) ∧ volljaehrig (.gemeinschaft 0 0) = (700, 1) ∧
+    volljaehrig (.gemeinschaft 1 0) = (1400, 2) ∧ volljaehrig (.gemeinschaft 2 0) = (1850, 3) ∧
+    volljaehrig (.gemeinschaft 3 0) = (2300, 4) ∧ volljaehrig (.gemeinschaft 1 1) = (1400, 3) := by
   decide
 
 /-- § 5a Abs 1 lit c: mehr Minderjährige, nie ein höherer Satz je Person. -/
@@ -280,21 +287,23 @@ theorem minderjaehrig_grenzen :
     minderjaehrigImMonat ⟨2009, 3, 2⟩ 2027 3 = ja ∧ minderjaehrigImMonat ⟨2009, 2, 28⟩ 2027 3 = nein := by
   decide
 
-/-- § 5e: Mit zwei Volljährigen bleibt die Summe unter dem Deckel, mit drei übersteigt sie ihn. -/
-theorem deckelung_ab_drei :
-    summeVolljaehrige 2 ≤ deckel ∧ deckel < summeVolljaehrige 3 ∧
-    summeGedeckelt 3 = 1750 ∧ summeGedeckelt 2 = 1400 := by
-  decide
+/-- § 5e: Der Deckel wird genau ab drei bezugsberechtigten Volljährigen überschritten; drei bekommen zusammen 175 v.H. -/
+theorem deckelung_ab_drei (n : Nat) : (deckel < summeVolljaehrige n ↔ 3 ≤ n) ∧ summeGedeckelt 3 = 1750 ∧
+    summeGedeckelt 2 = 1400 := by
+  refine ⟨?_, by decide, by decide⟩
+  unfold deckel summeVolljaehrige; omega
 
 /-- § 5e: Die Summe nach Deckelung übersteigt 175 v.H. für keine Personenzahl. -/
 theorem summeGedeckelt_le (n : Nat) : summeGedeckelt n ≤ deckel := Nat.min_le_right _ _
 
-/-- § 5e Satz 3: Bei fünf Volljährigen liegt der Lebensunterhalt noch über 20 v.H. (21 v.H.), bei sechs greift die
-    Mindestbelassung (17,5 v.H. würden sonst bleiben). -/
-theorem mindestbelassung_ab_sechs :
-    unterhaltJeVolljaehrige 5 = 10500 ∧ 10 * 5 * mindestbelassung < unterhaltJeVolljaehrige 5 ∧
-    6 * summeGedeckelt 6 < 10 * 6 * mindestbelassung ∧ unterhaltJeVolljaehrige 6 = 12000 := by
-  decide
+/-- § 5e Satz 3: Bei anteiliger Kürzung (ab drei) liegt der gekürzte Lebensunterhalt genau ab sechs Volljährigen unter der
+    Mindestbelassung von 20 v.H. -/
+theorem mindestbelassung_ab_sechs (n : Nat) (h : 3 ≤ n) :
+    6 * summeGedeckelt n < 10 * n * mindestbelassung ↔ 6 ≤ n := by
+  unfold summeGedeckelt deckel summeVolljaehrige mindestbelassung; omega
+
+/-- § 5e Satz 3: Fünf Volljährige behalten 21 v.H., sechs bekommen die Mindestbelassung (je als `10 n`-Faches). -/
+theorem unterhalt_fuenf_sechs : unterhaltJeVolljaehrige 5 = 10500 ∧ unterhaltJeVolljaehrige 6 = 12000 := by decide
 
 /-- § 5e Satz 2 und 3: Ab neun Volljährigen übersteigt allein die Mindestbelassung die 175 v.H., auf die gekürzt werden soll. -/
 theorem mindestbelassung_ueber_deckel (n : Nat) (h : 9 ≤ n) : deckel < n * mindestbelassung := by
@@ -316,8 +325,8 @@ theorem wohnHoechst_beispiel :
 
 /-- § 5c Abs 5: Bei gleichen Höchstansprüchen stimmen die Lesarten überein (je die Hälfte). -/
 theorem wohnanteil_gleiche_hoechstansprueche :
-    wohnanteil 36549 [86092, 86092] 86092 = some (36549 * 86092, 172184) ∧
-    wohnanteilGleich 36549 [86092, 86092] 86092 = some 36549 ∧ wohnanteil 100 [80, 80] 50 = none := by
+    wohnanteil 36549 [60264, 60264] 60264 = some (36549 * 60264, 120528) ∧
+    wohnanteilGleich 36549 [60264, 60264] 60264 = some 36549 ∧ wohnanteil 100 [80, 80] 50 = none := by
   decide
 
 /-- § 5c Abs 5: Bei ungleichen Höchstansprüchen (777,41 und 233,23 Euro, Aufwand 372,95 Euro, Zahlen aus
@@ -329,12 +338,21 @@ theorem wohnanteil_lesarten_verschieden :
     wohnanteil 37295 [77741, 23323] 77741 = none := by
   decide
 
-/-- § 5c Abs 5 lit b, Lesart des LVwG: Die Anteile aller zusammen ergeben genau den Aufwand (als `Summe`-Faches). -/
-theorem verhaeltnis_summe (aufwand : Nat) (alle : List Nat) :
-    (alle.map (fun e => aufwand * e)).sum = aufwand * alle.sum := by
-  induction alle with
-  | nil => simp
-  | cons h t ih => simp [ih, Nat.mul_add]
+/-- § 5c Abs 5 lit b, Lesart des LVwG: Reicht der Aufwand nicht für die Summe der Höchstansprüche, ergeben die Anteile aller
+    zusammen genau den Aufwand (als `Summe`-Faches). -/
+theorem verhaeltnis_summe (aufwand : Nat) (alle : List Nat) (h : aufwand < alle.sum) :
+    (alle.map (fun e => (wohnanteilVerhaeltnis aufwand alle e).getD 0)).sum = aufwand * alle.sum := by
+  have hmap : alle.map (fun e => (wohnanteilVerhaeltnis aufwand alle e).getD 0) = alle.map (fun e => aufwand * e) := by
+    apply List.map_congr_left
+    intro e he
+    have hc : alle.contains e = true := List.contains_iff_mem.mpr he
+    simp [wohnanteilVerhaeltnis, he, Nat.not_le.mpr h]
+  have hsum : ∀ l : List Nat, (l.map (fun e => aufwand * e)).sum = aufwand * l.sum := by
+    intro l
+    induction l with
+    | nil => simp
+    | cons x t ih => simp [ih, Nat.mul_add]
+  rw [hmap, hsum]
 
 /-- § 5c Abs 6: Pauschale, höherer Nachweis bis zur Grenze, kein Aufwand, gesonderte Leistung. -/
 theorem pauschale_beispiel :
