@@ -66,6 +66,7 @@ def heimMindestabstand (art : Art) (hindernis hoch3 zustimmung : Bool) (belaesti
     | .strasse => 15
     | .sonst => 10
   if art = .sonst && zustimmung then none
+  else if !(hindernis || (art = .sonst && hoch3)) then some basis
   else match belaestigung with
     | .offen => none
     | .nein => some basis
@@ -84,11 +85,12 @@ theorem ktn_strasse_fuenfzehn :
     heimMindestabstand .strasse false false false .nein = some 15 := by
   decide
 
-/-- § 4 Abs 1 lit c: Zu sonstigen Nachbarn sind 10 m nötig, bei Wertung ‚offen‘ sagt das Modell `none`. -/
+/-- § 4 Abs 1: Ohne Hindernis und ohne Höhe gibt es nichts zu verringern; 20 m, 15 m und 10 m stehen fest, die Wertung bleibt außen vor. -/
 theorem ktn_heim_20_15_10 :
     heimMindestabstand .sonst false false false .nein = some 10 ∧
-    heimMindestabstand .sensibel false false false .offen = none ∧
-    heimMindestabstand .strasse false false false .offen = none := by
+    heimMindestabstand .sensibel false false false .offen = some 20 ∧
+    heimMindestabstand .strasse false false false .offen = some 15 ∧
+    heimMindestabstand .strasse true false false .offen = none := by
   decide
 
 /-- § 4 Abs 2: Die Verringerung darf nur erfolgen, wenn Belästigungen nicht zu befürchten sind (Wertung `ja`); bei `nein`
