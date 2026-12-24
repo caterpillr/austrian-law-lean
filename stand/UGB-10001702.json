@@ -8501,6 +8501,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean",
         "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
       ]
     },
@@ -8671,6 +8672,448 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/UGB/SeeversicherungWert.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "841",
+      "dokumentnummer": "NOR12022378",
+      "hash": "sha256:dd5d2cb8e71732a0dc1b3c990c9d43592d21de551fced54b4f20590344891e0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "842",
+      "dokumentnummer": "NOR12022379",
+      "hash": "sha256:759a46ca0e1c81868e8dd06c17602a1556af426193200f121ba92ab1eaf5bbcb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "843",
+      "dokumentnummer": "NOR12022380",
+      "hash": "sha256:ac384503c8e4f1b8150ea9ae634e744cdf6822849d09972086d99be7aece6fd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "844",
+      "dokumentnummer": "NOR12022381",
+      "hash": "sha256:e28e46155c47dc84c8fe2db47694c9ee2a1ae97cd3ccb430285b008ca6cf7fee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "845",
+      "dokumentnummer": "NOR12022382",
+      "hash": "sha256:5562706b20e80f88e7d38fe471abc34ef3007473bde96f9508877cf2bfad0f3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "846",
+      "dokumentnummer": "NOR12022383",
+      "hash": "sha256:f422fedbed9e51f51da8c075cba55de38ada4a53794072be471f3eb3c1b708a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "847",
+      "dokumentnummer": "NOR12022384",
+      "hash": "sha256:e1c0f5def86c910da0e10a2001541fd8ddb3b811be4f28f3799e746beffcef25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "823",
+      "dokumentnummer": "NOR12022360",
+      "hash": "sha256:145e003df08583a6a93672051361fbd132624b9bb6f9bb3d6e0ec520667db723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "824",
+      "dokumentnummer": "NOR12022361",
+      "hash": "sha256:f5b374a62c2266206c6ec1237a389f402d9128e8fd1def5cffcfedf87b192b8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "825",
+      "dokumentnummer": "NOR12022362",
+      "hash": "sha256:957da471871ad4315c3c96a0d85047d4254be7cf6d06e35a2cb4bca7aaebab25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "826",
+      "dokumentnummer": "NOR12022363",
+      "hash": "sha256:fbd63b8afb3cab6bf17d72404c3a85da6903a2888577ea3989baa0baa3964415",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "827",
+      "dokumentnummer": "NOR12022364",
+      "hash": "sha256:ffb5ac1f9cffc3ef6de8d02c35068a4bc8c4b3809877cd99c2039ca2341533b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "828",
+      "dokumentnummer": "NOR12022365",
+      "hash": "sha256:2b6843c0626d74ee6226175346bd7072effcfb90c1e56303e3cc095ee1875da3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "829",
+      "dokumentnummer": "NOR12022366",
+      "hash": "sha256:93c68e9cc4abf5c0a5158c5d2469d1fa71f5c3ed10975b8f0611fe2df5e39ab6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDauer.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "820",
+      "dokumentnummer": "NOR12022357",
+      "hash": "sha256:16081047d75d2a21e092768ddec337ede57f57faae4bae95534ae3df545d455e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungGefahren.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "821",
+      "dokumentnummer": "NOR12022358",
+      "hash": "sha256:772955510d7e1a11db7c83b5dc88f317596fcb55a1896099caa6f88063ef4593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungGefahren.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "834",
+      "dokumentnummer": "NOR12022371",
+      "hash": "sha256:58aa571e22f9efa6b0d32331374c5a128b43e748a68213758dce5d4d1da75362",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungHavereiLast.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "835",
+      "dokumentnummer": "NOR12022372",
+      "hash": "sha256:2f1ccb078f063423a5ef6d77d0ae02a18812323c193b5c37c9b4262243123967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungHavereiLast.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "836",
+      "dokumentnummer": "NOR12022373",
+      "hash": "sha256:5d146251944ad5e22973f2d246135760654e5d05f7bd7fd444042c9366aab574",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungHavereiLast.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "837",
+      "dokumentnummer": "NOR12022374",
+      "hash": "sha256:26c3bd77a1dcc69a2091661953ea2144555ad8eec3e53a73eb6dc36408cbe785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungHavereiLast.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "838",
+      "dokumentnummer": "NOR12022375",
+      "hash": "sha256:a863223b04a22804d93ad43d6ffbd7ea2c4afa48199e61898c5d3d88ec71d90e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungHavereiLast.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "839",
+      "dokumentnummer": "NOR12022376",
+      "hash": "sha256:05c646aa4cd57c1a1477a4d535ea5723d1d65f3848bcddd13a4040435916d72b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungHavereiLast.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "848",
+      "dokumentnummer": "NOR12022385",
+      "hash": "sha256:b7c684587830a5f638e555fb22a9d1133be50a69965207cf216c4b47c723db9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungKrieg.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "849",
+      "dokumentnummer": "NOR12022386",
+      "hash": "sha256:65d3ff57333cdd30509263bef2a64808647a72924b1a5826d532c43475b9151d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungKrieg.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "815",
+      "dokumentnummer": "NOR12022352",
+      "hash": "sha256:4d2c7a0f106e00c327f0504e862c5d4e0eb7c233ecf0c5a528444efaa0ee9c54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "816",
+      "dokumentnummer": "NOR12022353",
+      "hash": "sha256:52fe6940308a8e120716dd60b186c4d23297d45f587c41ad9be10e6c58aeda05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "817",
+      "dokumentnummer": "NOR12022354",
+      "hash": "sha256:7e8756d9f0a0ad3efb9d4165aa46a55114ea3c92ebb5c53bf829c2842b6d1a75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "818",
+      "dokumentnummer": "NOR12022355",
+      "hash": "sha256:60ecfa51813e996141dcae4572345ae351a1fa30e664465990eda1c5f6089d03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "819",
+      "dokumentnummer": "NOR12022356",
+      "hash": "sha256:337f7ca40644757f15e96d285c6d09c7e8e7eb7a70c0b360b47af7c7df28dd94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "822",
+      "dokumentnummer": "NOR12022359",
+      "hash": "sha256:ab1aea140c363a8178277182ea7402e053fb1b64c82dabaf06b7bd9468cc08e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungUnfall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "830",
+      "dokumentnummer": "NOR12022367",
+      "hash": "sha256:abc2347a59f570d11a2fada80d304e4893429b3cc77bbbd6437c57cfd75d6a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungZeit.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "831",
+      "dokumentnummer": "NOR12022368",
+      "hash": "sha256:4881f76010475df148e9011aa006d82358eb12136d7b3ac53c1c2c7ac84b0faa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungZeit.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "832",
+      "dokumentnummer": "NOR12022369",
+      "hash": "sha256:d2022e69b31c33bae15cdfb8827e3f836ab1f52e1056c158293d3d7718920528",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungZeit.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "833",
+      "dokumentnummer": "NOR12022370",
+      "hash": "sha256:d39ec3756ceefe2f31eea371c3f284326dbd2cdce4eff4ba9a6ee3e1f41f8650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungZeit.lean"
       ]
     }
   ],
