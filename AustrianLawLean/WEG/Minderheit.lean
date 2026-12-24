@@ -158,7 +158,8 @@ open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
     Tag des Monats, `Frist.Tag.fristende`); fällt er auf einen Samstag, Sonntag oder anerkannten Feiertag, rückt das Ende
     auf den nächsten Werktag (`Regel.zivilrecht`, § 903 ABGB, Art 5 EuFrÜb). Das ist eine **Anwendung** auf die Fristen
     des WEG: OGH 1 Ob 55/13i (zur Verjährung nach § 1489 ABGB) sagt es für alle materiellrechtlichen Fristen des
-    Privatrechts; eine Entscheidung zum Fristende der §§ 24, 29, 30 WEG an einem freien Tag wurde nicht gefunden
+    Privatrechts; die Frist des § 24 Abs 6 ist nach OGH 5 Ob 183/24h (18. Dezember 2024, Rz 19, mit RS0106946) eine
+    materiell-rechtliche Ausschlussfrist (für §§ 29 und 30 ist das nicht belegt). Eine Entscheidung zum Fristende der §§ 24, 29, 30 WEG an einem freien Tag wurde nicht gefunden
     (RIS-Rechtssätze zur Norm nach Überschriften gesichtet, 24. Dezember 2026). Am Karfreitag ist das Ende bei offener
     Notifikation `offen`. Der Antragstag ist der Tag des Einlangens bei Gericht. -/
 def antragsfristEnde (k : Fristkalender) (start : Tag) (n : Nat) : Ende :=
