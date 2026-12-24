@@ -80,4 +80,23 @@ open FamZeitbG.Hoehe in
 theorem frage_betrag_2027 :
     gesamtCent true (List.replicate 31 2027) = some 170097 ∧ 170000 < 170097 := by decide
 
+open FamZeitbG.Anspruch in
+/-- **Frage:** Unser Kind ist am 22. Juli 2024 geboren. Ich hatte vom 1. bis 31. August 2024 Familienzeit, war
+    danach beim selben Dienstgeber geringfügig beschäftigt, in Bildungs- und dann in Väterkarenz und habe erst am
+    21. September 2025 wieder kranken- und pensionsversicherungspflichtig gearbeitet. Schadet das? **Antwort:** Nein, nach OGH 10 ObS 88/26b
+    (20. 10. 2026), sofern die übrigen Voraussetzungen erfüllt sind. Geprüft ist hier nur die Familienzeit. -/
+theorem frage_spaete_rueckkehr :
+    Familienzeit.pruefen ⟨10, 40, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .ja :=
+  spaetere_wiederaufnahme_10ObS88_26b
+
+open FamZeitbG.Anspruch in
+/-- **Frage:** Ich nehme 31 Tage Familienzeitbonus, habe mit dem Dienstgeber aber drei Wochen länger Familienzeit
+    vereinbart. Verliere ich den Bonus? **Antwort:** Offen. Wenige Tage mehr schaden nicht, ob drei Wochen schaden, ist
+    noch nicht entschieden. Nach dem Obersten Gerichtshof kann in den Tagen ohne Bonus außerdem eine Lücke in der
+    Kranken- und Pensionsversicherung entstehen. Am sichersten passen Sie die Familienzeit mit dem Dienstgeber an den
+    Bezugszeitraum an oder klären die Versicherung vorher mit Ihrer Krankenkasse. -/
+theorem frage_drei_wochen_ueberhang :
+    Familienzeit.pruefen ⟨0, 51, false, .nein, .rueckkehr⟩ 0 31 = .offen ∧
+    Familienzeit.pruefen ⟨0, 51, false, .offen, .rueckkehr⟩ 0 31 = .offen := by decide
+
 end AustrianLawLean.Fragen.Familienzeitbonus

@@ -107,6 +107,35 @@ Rechtssätze gelesen). Verwendet:
   erwerbstätigen Vaters auf Familienzeitbonus geht nicht dadurch verloren, dass der mit dem Dienstgeber
   vereinbarte Zeitraum der Unterbrechung der Erwerbstätigkeit wenige Tage über den Bezugszeitraum des
   Familienzeitbonus hinausgeht.« → `Familienzeit.ueberhangGering`, `geringer_ueberhang_schadet_nicht`.
+
+**Zum Überhang und zur Zeit nach der Familienzeit** (Issue #826; im RIS gelesen am 24. 12. 2026: die
+Entscheidungstexte der Kette zu RS0132552 und die Volltextsuchen ‚Familienzeitbonus wenige Tage hinausgeht‘ und
+‚Familienzeit länger als Bezugszeitraum Familienzeitbonus‘ bei der Justiz mit 4 und 5 Treffern):
+
+* OGH 10 ObS 10/19x (19. 2. 2019, ECLI:AT:OGH0002:2019:0100OBS00010.19.0219.000; 32 Tage vereinbart, 28 Tage
+  bezogen) begründet den Rechtssatz weiter, als er reicht: § 2 Abs 4 nehme auf die Dauer der Freistellung keinen
+  Bezug (Punkt 5.3), und zum Zweck (Punkt 8): »Kommen Dienstgeber und Dienstnehmer überein, die Erwerbstätigkeit
+  eine gewisse Zeit länger als den Bezugszeitraum zu unterbrechen, wird der Wert der unterstützenden Tätigkeit des
+  Vaters nicht geschmälert.« Der Rechtssatz (Punkt 9) nennt nur ‚wenige Tage‘. Eine Entscheidung, die den Anspruch
+  wegen eines längeren vereinbarten Überhangs verneint oder bei mehr als wenigen Tagen bejaht, ist unter den
+  Treffern nicht gefunden.
+* OLG Linz 11 Rs 82/26x (28. 10. 2026, ECLI:AT:OLG0459:2026:0110RS00082.26X.1028.000, Berufungsgericht;
+  ordentliche Revision nicht zugelassen) ordnet elf Tage mit dem Wort ‚wohl‘ noch als wenige Tage ein.
+* **Nach dem vereinbarten Ende:** OGH 10 ObS 68/26m (20. 10. 2026,
+  ECLI:AT:OGH0002:2026:010OBS00068.26M.1020.000): Das Dienstverhältnis eines Saisonbetriebs endete nach der
+  Familienzeit, der Vater bezog Arbeitslosengeld und arbeitete nach zugesagter Wiedereinstellung rund einen Monat
+  später wieder dort; kein Verlust (Rz 16). Ob die Erwerbstätigkeit überhaupt fortgeführt werden muss, lässt der OGH
+  offen (Rz 17). OGH 10 ObS 88/26b (20. 10. 2026, ECLI:AT:OGH0002:2026:010OBS00088.26B.1020.000, Zurückweisung der
+  Revision): Die spätere Wiederaufnahme schadet auch nicht, wenn der Vater bis dahin beim selben Dienstgeber
+  geringfügig beschäftigt war und daneben nacheinander Bildungs- und Väterkarenz nahm (Rz 13; Wiederaufnahme mehr
+  als ein Jahr nach der Familienzeit). → `Anschluss`, `spaetere_wiederaufnahme_10ObS88_26b`,
+  `wiedereinstellung_10ObS68_26m`, `bisTag_ist_das_vereinbarte_ende`.
+* **Materialien:** ErläutRV 1110 BlgNR 25. GP, Zu Art. 1, S. 2: ‚Die Erwerbstätigkeit muss im Anschluss an die
+  Familienzeit weitergeführt werden.‘ Zu einem Überhang der vereinbarten Unterbrechung sagen die gelesenen
+  Erläuterungen zu Art. 1 nichts.
+
+**Weitere Rechtssätze:**
+
 * **RS0133930** (OGH 10 ObS 157/21t, ECLI:AT:OGH0002:2022:RS0133930): Der Anspruch geht nicht verloren, wenn der Vater »im unmittelbaren Anschluss an den Zeitraum des Bezugs des Familienzeitbonus […] eine Karenz nach dem
   VKG in Anspruch nimmt«; **RS0134454** (OGH 10 ObS 88/23y, ECLI:AT:OGH0002:2023:RS0134454): »Eine Fortsetzung
   der unselbständigen Erwerbstätigkeit mit einem neuen Dienstgeber im Anschluss an die beabsichtigte
@@ -232,8 +261,31 @@ der Bonus nur für die Tage nach dem Krankenhaus begehrt), und
 RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.haushalt`, Fall
 `mutterUndKindImKrankenhaus`; `frage_krankenhaus_nach_geburt` zeigt die drei Ausgänge `ja`, `nein`, `offen`).
 
+### Die Erwerbstätigkeit „im Anschluss“ weiterführen
+**Art:** Materialien
+
+**Materialien:** ErläutRV 1110 BlgNR 25. GP, Zu Art. 1, S. 2: ‚Die Erwerbstätigkeit muss im Anschluss an die
+Familienzeit weitergeführt werden.‘
+
+**Rechtsprechung:** OGH 10 ObS 10/19x (ECLI:AT:OGH0002:2019:0100OBS00010.19.0219.000, Punkt 5.4) liest den Satz
+im Zusammenhang damit, »dass eine Beendigung der zuvor ausgeübten Erwerbstätigkeit oder der Beginn einer anderen
+Erwerbstätigkeit als der zuvor ausgeübten zum Anspruchsverlust führen soll«; einen neuen Dienstgeber im Anschluss
+halten spätere Entscheidungen für unschädlich (RS0134454).
+
+Dass auch eine Wiederaufnahme, die erst mehr als ein Jahr später erfolgt, nicht schadet, liegt nach 10 ObS 88/26b
+(Zurückweisung der Revision) im Rahmen der Rechtsprechung. Ob die
+Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
+
+**Modell:** folgt der Rechtsprechung für die abgebildeten Verläufe: Dort ändert der Anschluss nichts (`anschluss_unerheblich`,
+`spaetere_wiederaufnahme_10ObS88_26b`). Eine Beendigung ohne Wiederaufnahme ist nicht abgebildet
+(`## Nicht modelliert`).
+
 ## Befunde
 
+* **Ein Überhang nach dem Bezug führt im Modell nie zum Nein** (`ueberhang_schliesst_nie_aus`): Deckt die vereinbarte Unterbrechung den Bezug und fließen keine schädlichen
+  Einkünfte, verneint `Familienzeit.pruefen` die Familienzeit bei keiner Länge des Überhangs; nur die Wertung
+  ‚wenige Tage‘ (`ja`) entscheidet, `nein` wirkt wie `offen`, weil weder RS0132552 noch eine gefundene
+  Entscheidung sagt, dass ein längerer Überhang schadet.
 * **Fehlen einzelne Haushaltstage, hängt alles daran, ob das geplant war**
   (`anteilig_nur_bei_ungeplantem_ereignis` für jeden Fall, `anteilig_ungeplant_beispiele`, `anteilig_hoechstens_dauer`): Fehlt bei sonst erfüllten
   Voraussetzungen an einem Tag der gemeinsame Haushalt, gebühren die übrigen Tage, wenn ein nachträgliches,
@@ -267,6 +319,8 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 
 ## Nicht modelliert
 
+* Einkünfte oder andere Erwerbstätigkeit, die erst im Überhang nach dem Bezug anfallen (`schaedlicheEinkuenfte` meint die Zeit des
+  Bezugs; die Folge ist offen).
 * Adoptiv- und Dauerpflegekinder (Dauerpflege nach § 2 Abs 6, frühester Beginn ab der Übernahme in Pflege nach
   § 3 Abs 3 Satz 1), § 2 Abs 5 (Frau als Elternteil nach
   § 144 ABGB gilt als Vater; Vorrecht bei Zweifeln) und § 2 Abs 7 (Karenz nach dem VKG als gleichgestellte Zeit):
@@ -328,7 +382,14 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 * Ob ein Überhang der Unterbrechung schadet, der nicht mehr „wenige Tage“ ist oder vor dem Bezug liegt: RS0132552
   entscheidet nur wenige Tage über das Ende des Bezugs hinaus; das Modell liefert sonst `offen` (ein Überhang vor
   dem Bezug fällt zudem in die 182 Tage des § 2 Abs 1 Z 5, die Verbindung zu `Vorbeschaeftigung` ist nicht
-  modelliert).
+  modelliert). Zu den Gründen in 10 ObS 10/19x, die über den Rechtssatz hinausgehen, siehe `## Rechtsprechung`.
+* Eine Beendigung der Erwerbstätigkeit ohne Wiederaufnahme nach der Familienzeit: `Anschluss` hat dafür keinen
+  Fall, und `pruefen` liest den Anschluss nicht. Ein Ja des Modells sagt darüber nichts. 10 ObS 10/19x (Punkt 5.4)
+  liest die Materialien dahin, dass die Beendigung zum Anspruchsverlust führen soll; 10 ObS 68/26m (Rz 17) lässt
+  offen, ob die Fortführung überhaupt erforderlich ist.
+* 10 ObS 157/21t (Rz 39) stützt das Ergebnis bei anschließender Karenz nach dem VKG auch darauf, dass das
+  Dienstverhältnis nicht beendet wurde und die Wiederaufnahme zu erwarten war; `Anschluss.karenzVKG` setzt das
+  stillschweigend voraus.
 * Leistungen aus der Arbeitslosenversicherung außer Arbeitslosengeld und Bildungsteilzeitgeld, etwa das
   Weiterbildungszeitgeld (`AlvLeistung.andere` liefert `offen`).
 * Die Änderung der Anspruchsdauer (§ 3 Abs 3 letzter Satz) nur als Frist (`aenderungRechtzeitig`); ihr Verhältnis
@@ -342,7 +403,7 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h | `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
+-- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h, 10 ObS 10/19x, 10 ObS 68/26m, 10 ObS 88/26b | `ueberhang_schliesst_nie_aus`, `ueberhang_10ObS10_19x`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
 
 namespace AustrianLawLean.FamZeitbG.Anspruch
 
@@ -506,6 +567,13 @@ inductive Anschluss where
   | karenzVKG
   /-- Er arbeitet bei einem neuen Dienstgeber weiter (RS0134454). -/
   | neuerDienstgeber
+  /-- Das Dienstverhältnis endet, er bezieht Arbeitslosengeld und wird nach zugesagter Wiedereinstellung rund
+      einen Monat später wieder beschäftigt (10 ObS 68/26m). Nicht erfasst ist eine Beendigung ohne
+      Wiederaufnahme. -/
+  | wiedereinstellungNachKurzem
+  /-- Er ist beim selben Dienstgeber geringfügig beschäftigt, nimmt nacheinander Bildungs- und Väterkarenz und
+      kehrt danach zurück (10 ObS 88/26b). -/
+  | geringfuegigUndKarenzen
   deriving DecidableEq, Repr
 
 /-- Die Unterbrechung der Erwerbstätigkeit und die übrigen Merkmale der Familienzeit (§ 2 Abs 4 FamZeitbG). Tage
@@ -513,10 +581,13 @@ inductive Anschluss where
 structure Familienzeit where
   /-- Erster Tag der Unterbrechung der Erwerbstätigkeit. -/
   vonTag : Nat
-  /-- Letzter Tag der Unterbrechung der Erwerbstätigkeit. -/
+  /-- Letzter Tag der mit dem Dienstgeber vereinbarten Unterbrechung (RS0132552). Nicht der Tag vor der
+      Wiederaufnahme der Arbeit: Was nach dem vereinbarten Ende geschieht, steht in `anschluss`
+      (`bisTag_ist_das_vereinbarte_ende`). -/
   bisTag : Nat
-  /-- In der Unterbrechung eine andere Erwerbstätigkeit, Leistungen aus der Arbeitslosenversicherung,
-      Entgeltfortzahlung aufgrund von oder Leistungen bei Krankheit (§ 2 Abs 4). -/
+  /-- Während des Bezugs eine andere Erwerbstätigkeit, Leistungen aus der Arbeitslosenversicherung, Entgeltfortzahlung aufgrund von oder
+      Leistungen bei Krankheit (§ 2 Abs 4). Ob solche Einkünfte, die erst im Überhang nach dem Bezug zufließen, schaden, ist in keiner
+      gelesenen Entscheidung gesagt; dafür hat das Modell keine eigene Eingabe. -/
   schaedlicheEinkuenfte : Bool
   /-- Wertung nach RS0132552: Geht die Unterbrechung nur „wenige Tage“ über den Bezug hinaus? Nur bei einem
       Überhang von Bedeutung. Voreinstellung `offen` (sichtbar, entscheidet nichts). -/
@@ -549,15 +620,77 @@ theorem geringer_ueberhang_schadet_nicht :
     Familienzeit.pruefen ⟨0, 30, false, .offen, .rueckkehr⟩ 0 31 = .ja ∧
     Familienzeit.pruefen ⟨0, 30, false, .ja, .rueckkehr⟩ 3 28 = .offen := by decide
 
-/-- § 2 Abs 4: Schädliche Einkünfte in der Unterbrechung (andere Erwerbstätigkeit, Leistungen aus der
+/-- § 2 Abs 4 mit RS0132552: Deckt die Unterbrechung den Bezug und fließen keine schädlichen Einkünfte, verneint
+    das Modell die Familienzeit bei keinem Überhang, wie lang er auch ist und wie die Wertung ausgeht. -/
+theorem ueberhang_schliesst_nie_aus (f : Familienzeit) (beginn dauer : Nat)
+    (hs : f.schaedlicheEinkuenfte = false) (hv : f.vonTag ≤ beginn) (hb : beginn + dauer ≤ f.bisTag + 1) :
+    f.pruefen beginn dauer ≠ .nein := by
+  unfold Familienzeit.pruefen
+  have h : (f.schaedlicheEinkuenfte || decide (beginn < f.vonTag) || decide (f.bisTag + 1 < beginn + dauer))
+      = false := by simp [hs]; omega
+  simp only [h, Bool.false_eq_true, ↓reduceIte]
+  repeat' split
+  all_goals decide
+
+/-- Beispiel: auch ein Überhang von rund einem Jahr, als ‚nicht wenige Tage‘ gewertet, ergibt kein Nein. -/
+example : Familienzeit.pruefen ⟨0, 400, false, .nein, .rueckkehr⟩ 0 31 ≠ .nein :=
+  ueberhang_schliesst_nie_aus _ 0 31 rfl (by decide) (by decide)
+
+/-- Ausgewiesen (entfaltet nur die Definition). Die Wertung `nein` (‚mehr als wenige Tage‘) wirkt wie `offen`: RS0132552 sagt nur, wann der Überhang nicht
+    schadet, nicht, wann er schadet. -/
+theorem ueberhang_nein_wie_offen (f : Familienzeit) (beginn dauer : Nat) :
+    ({ f with ueberhangGering := .nein } : Familienzeit).pruefen beginn dauer
+      = ({ f with ueberhangGering := .offen } : Familienzeit).pruefen beginn dauer := by
+  simp [Familienzeit.pruefen, Familienzeit.ueberhang]
+
+/-- Beispiel: 42 Tage Unterbrechung bei 31 Tagen Bezug. -/
+example : ({ vonTag := 0, bisTag := 41, schaedlicheEinkuenfte := false, ueberhangGering := .nein } :
+    Familienzeit).pruefen 0 31 = .offen :=
+  (ueberhang_nein_wie_offen ⟨0, 41, false, .offen, .rueckkehr⟩ 0 31).trans (by decide)
+
+/-- OGH 10 ObS 10/19x (ECLI:AT:OGH0002:2019:0100OBS00010.19.0219.000): 32 Tage vereinbart (12. 5. bis 12. 6.
+    2017), 28 Tage bezogen, ab welchem Tag nach der Geburt auch immer. Die vier Tage sind nach dem OGH wenige Tage
+    (Eingabe `ja`); ohne diese Wertung bliebe die Sache offen. -/
+theorem ueberhang_10ObS10_19x (beginn : Nat) :
+    Familienzeit.pruefen ⟨beginn, beginn + 31, false, .ja, .rueckkehr⟩ beginn 28 = .ja ∧
+    Familienzeit.pruefen ⟨beginn, beginn + 31, false, .offen, .rueckkehr⟩ beginn 28 = .offen := by
+  have h : Familienzeit.ueberhang ⟨beginn, beginn + 31, false, .ja, .rueckkehr⟩ beginn 28 = 4 := by
+    simp [Familienzeit.ueberhang]
+  have h' : Familienzeit.ueberhang ⟨beginn, beginn + 31, false, .offen, .rueckkehr⟩ beginn 28 = 4 := h
+  have hlt : ¬ beginn + 31 + 1 < beginn + 28 := by omega
+  constructor <;> simp [Familienzeit.pruefen, h, h', hlt]
+
+/-- Beispiel: dieselben Längen ab dem Tag 10 nach der Geburt gerechnet. -/
+example : Familienzeit.pruefen ⟨10, 41, false, .ja, .rueckkehr⟩ 10 28 = .ja := (ueberhang_10ObS10_19x 10).1
+
+/-- OGH 10 ObS 88/26b (ECLI:AT:OGH0002:2026:010OBS00088.26B.1020.000): Geburt am 22. 7. 2024, Familienzeit und
+    Bezug 1. bis 31. 8. 2024 (Tage 10 bis 40), Wiederaufnahme erst am 21. 9. 2025. Die Unterbrechung endet für das
+    Modell am vereinbarten Ende; die Wertung wird nicht gebraucht. Ausgewiesen: Fall ohne Überhang, das Ergebnis
+    hängt nach `anschluss_unerheblich` nicht vom Verlauf ab; dass dieser nicht schadet, sagt die Entscheidung. -/
+theorem spaetere_wiederaufnahme_10ObS88_26b :
+    Familienzeit.pruefen ⟨10, 40, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .ja := by decide
+
+/-- OGH 10 ObS 68/26m (ECLI:AT:OGH0002:2026:010OBS00068.26M.1020.000): Geburt am 15. 11. 2024, Familienzeit und
+    Bezug 19. 11. bis 18. 12. 2024 (Tage 4 bis 33). Ausgewiesen wie `spaetere_wiederaufnahme_10ObS88_26b`. -/
+theorem wiedereinstellung_10ObS68_26m :
+    Familienzeit.pruefen ⟨4, 33, false, .offen, .wiedereinstellungNachKurzem⟩ 4 30 = .ja := by decide
+
+/-- Zum Fall 10 ObS 88/26b: Wer als letzten Tag der Unterbrechung den Tag vor der Wiederaufnahme eingibt (Tag 425,
+    der 20. 9. 2025), bekommt bei offener Wertung `offen` (ein Beispiel, kein Allsatz), obwohl der Fall entschieden ist. `bisTag` ist das vereinbarte Ende der
+    Familienzeit. -/
+theorem bisTag_ist_das_vereinbarte_ende :
+    Familienzeit.pruefen ⟨10, 425, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .offen ∧
+    Familienzeit.pruefen ⟨10, 40, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .ja := by decide
+
+/-- § 2 Abs 4: Schädliche Einkünfte während des Bezugs (andere Erwerbstätigkeit, Leistungen aus der
     Arbeitslosenversicherung, Entgeltfortzahlung wegen Krankheit) schließen die Familienzeit aus, auch wenn die
     Unterbrechung den ganzen Bezug deckt. -/
 theorem schaedliche_einkuenfte_schliessen_aus :
     Familienzeit.pruefen ⟨0, 30, true, .ja, .rueckkehr⟩ 0 31 = .nein ∧
     Familienzeit.pruefen ⟨0, 30, false, .ja, .rueckkehr⟩ 0 31 = .ja := by decide
 
-/-- RS0133930, RS0134454 (ausgewiesen: das Ergebnis hängt nach der Definition nicht vom Anschluss ab): Karenz
-    nach dem VKG oder ein neuer Dienstgeber im Anschluss ändern nichts. -/
+/-- RS0133930, RS0134454, 10 ObS 68/26m, 10 ObS 88/26b (ausgewiesen: das Ergebnis hängt nach der Definition nicht vom Anschluss ab): Karenz
+    nach dem VKG, ein neuer Dienstgeber oder die beiden Verläufe von 2026 ändern nichts. -/
 theorem anschluss_unerheblich (f : Familienzeit) (a : Anschluss) (beginn dauer : Nat) :
     ({ f with anschluss := a } : Familienzeit).pruefen beginn dauer = f.pruefen beginn dauer := rfl
 
