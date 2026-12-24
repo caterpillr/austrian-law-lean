@@ -185,3 +185,7 @@ Alle 17 Befunde wurden am Normtext geprüft und tragen. Keine veröffentlichten 
 | Uebergang | 64 | 64 | 0 |
 
 Die 6 Überlebenden sind gleichwertig: fünfmal vertauschte Glieder von ‚und‘ bzw. ‚oder‘, einmal `lt` gegen `le` beim früheren der beiden Tage in `haftdauer` (bei Gleichheit derselbe Tag).
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `3e5536118`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
