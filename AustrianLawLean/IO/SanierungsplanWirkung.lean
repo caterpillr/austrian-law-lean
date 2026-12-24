@@ -1,4 +1,5 @@
 import AustrianLawLean.IO.AufhebungWirkungen
+import AustrianLawLean.IO.ForderungenMitverpflichtete
 import AustrianLawLean.IO.SanierungsplanInhalt
 import AustrianLawLean.ZPO.FristenFestsetzung
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
@@ -8,14 +9,14 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 156 (`NOR40117982`), § 156c (`NOR40118034`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: ausgeschlossene Ansprüche (§ 58, `NOR40236923`), Bindung und Exekution aus dem Anmeldungsverzeichnis (§§ 60, 61) in `IO.AufhebungWirkungen`, Verzug (§ 156a) in `IO.SanierungsplanVerzug`, Aufrechnung im Verfahren (§§ 19, 20) in `IO.Aufrechnung`, Kürzung nach dem Zahlungsplan (§ 197) in `IO.Schuldenregulierung`.
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: ausgeschlossene Ansprüche (§ 58, `NOR40236923`), Teilnahme von Gläubiger und Bürgen (§§ 17, 18) in `IO.ForderungenMitverpflichtete`, Bindung und Exekution aus dem Anmeldungsverzeichnis (§§ 60, 61) in `IO.AufhebungWirkungen`, Verzug (§ 156a) in `IO.SanierungsplanVerzug`, Aufrechnung im Verfahren (§§ 19, 20) in `IO.Aufrechnung`, Kürzung nach dem Zahlungsplan (§ 197) in `IO.Schuldenregulierung`.
 
 * **§ 156 Abs 1:** Der Schuldner wird „von der Verbindlichkeit befreit, seinen Gläubigern den Ausfall, den sie erleiden, nachträglich zu ersetzen“. Das gilt auch gegenüber Gläubigern, die nicht teilgenommen oder dagegen gestimmt haben.
 * **§ 156 Abs 2:** Ebenso „gegenüber den Bürgen und anderen Rückgriffsberechtigten“.
 * **§ 156 Abs 3:** Andere Bestimmungen im Plan gelten nur, soweit sie der gleichen Behandlung nicht widersprechen.
 * **§ 156 Abs 4:** Wer „nur aus Verschulden des Schuldners im Sanierungsplan unberücksichtigt geblieben“ ist, kann den vollen Betrag verlangen.
 * **§ 156 Abs 5:** Zinsen seit der Eröffnung und Kosten der Teilnahme entfallen; Geldstrafen und Schenkungen werden „nicht berührt“.
-* **§ 156c:** Gegen Mitschuldner und Bürgen des Plans ist Exekution aus dem Anmeldungsverzeichnis möglich, wenn sie sich schriftlich gegenüber dem Gericht verpflichtet haben, „bei Vermeidung unmittelbarer Zwangsvollstreckung zu erfüllen“.
+* **§ 156c:** Gegen Personen, die sich „als Mitschuldner oder als Bürgen und Zahler“ zum Plan verpflichtet haben, ist Exekution aus dem Anmeldungsverzeichnis möglich, wenn sie sich schriftlich gegenüber dem Gericht verpflichtet haben, „bei Vermeidung unmittelbarer Zwangsvollstreckung zu erfüllen“.
 
 ## Rechtsprechung
 
@@ -41,7 +42,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 156 12/63, § 156c 0/
 
 ## Auslegung
 
-* **Rückgriff des Bürgen** (§ 156 Abs 2): Der Schuldner zahlt für dieselbe Schuld insgesamt nie mehr als die Quote (`rueckgriffCent`).
+* **Rückgriff des Bürgen** (§ 156 Abs 2 mit §§ 17, 18): Solange der Gläubiger nicht voll befriedigt ist, steht ihm die Quote der ganzen Forderung zu, die bei der Eröffnung offen war. Der Bürge bekommt daneben nur die Quote für das, was er davor gezahlt hat, und einen Überschuss. Der Schuldner zahlt so für dieselbe Schuld nie mehr als die Quote (`io_plan_nie_mehr_als_die_quote`).
 * **„regelmäßig“** (6 Ob 179/14p): Der OGH ließ offen, was gilt, wenn jemand schon vor der Bestätigung außerhalb eines Prozesses bedingt aufgerechnet hat. Die Funktion setzt voraus, dass die Aufrechnung an sich zulässig war.
 * **Beweis des Verzugs** (§ 156c Abs 2): Er ist für die Bewilligung nicht nötig; der Verpflichtete kann sich später mit Klage wehren.
 
@@ -56,12 +57,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 156 12/63, § 156c 0/
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 156, 156c IO (Nachlass, Rückgriff, vergessene Forderung, Aufrechnung, Exekution gegen Bürgen), OGH 6 Ob 179/14p, 17 Ob 5/21s | `io_plan_nachlass`, `io_plan_rueckgriff`, `io_plan_klauseln`, `io_plan_vergessen`, `io_plan_aufrechnung`, `io_plan_rest`, `io_plan_exekution_buerge`, `io_plan_exekution_betrag`, `io_plan_exekution_verzug`
+-- Modultabelle: §§ 156, 156c IO (Nachlass, Rückgriff, vergessene Forderung, Aufrechnung, Exekution gegen Bürgen), OGH 6 Ob 179/14p, 17 Ob 5/21s | `io_plan_nachlass`, `io_plan_rueckgriff`, `io_plan_nie_mehr_als_die_quote`, `io_plan_klauseln`, `io_plan_vergessen`, `io_plan_aufrechnung`, `io_plan_rest`, `io_plan_exekution_buerge`, `io_plan_exekution_betrag`, `io_plan_exekution_verzug`
 
 namespace AustrianLawLean.IO.SanierungsplanWirkung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.AufhebungWirkungen (bindung zweiteExekution)
+open AustrianLawLean.IO.ForderungenMitverpflichtete (auszahlungCent ersatzCent teilnahmeCent ueberschussCent)
 open AustrianLawLean.IO.SanierungsplanInhalt (quoteCent)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -96,13 +98,39 @@ theorem io_plan_nachlass :
     s .insolvenzforderung = 200000 ∧ s .masseforderung = 1000000 ∧ s .zinsenOderKosten = 0 ∧ s .strafeOderSchenkung = 1000000 := by
   decide
 
-/-- § 156 Abs 2: Was der Bürge, der an den Gläubiger gezahlt hat, vom Schuldner zurückverlangen kann, in Cent. `vomSchuldner`: was der Schuldner dem Gläubiger auf die Quote schon gezahlt hat.
-    * @key p156/abs2 -/
-def rueckgriffCent (forderung promille vomBuergen vomSchuldner : Nat) : Nat := min vomBuergen (quoteCent forderung promille - vomSchuldner)
+/-- § 156 Abs 1 mit § 18 Abs 1: Was der Gläubiger auf Grund des Plans vom Schuldner bekommt, wenn auch ein Bürge zahlt, in Cent. `vorher`, `nachher`: was der Bürge vor und nach der Eröffnung an ihn gezahlt hat. -/
+def anGlaeubigerCent (forderung promille vorher nachher : Nat) : Nat := auszahlungCent forderung vorher nachher (promille * 10)
 
-/-- Die Mutter hat den ganzen Kredit von 50.000 Euro bezahlt: Sie bekommt vom Sohn 10.000 Euro zurück. Hat er die Quote schon der Bank gezahlt, bekommt sie nichts. -/
-theorem io_plan_rueckgriff : rueckgriffCent 5000000 200 5000000 0 = 1000000 ∧ rueckgriffCent 5000000 200 4000000 1000000 = 0 ∧ rueckgriffCent 5000000 200 300000 0 = 300000 ∧ rueckgriffCent 5000000 200 4600000 400000 = 600000 := by
+/-- § 156 Abs 2 mit §§ 17 und 18: Was der Bürge auf Grund des Plans vom Schuldner bekommt, in Cent. `forderung`: die ganze Forderung vor jeder Zahlung des Bürgen. Vorausgesetzt ist, dass ihm voller Rückgriff zusteht. Ist der Gläubiger noch nicht voll befriedigt, bekommt der Bürge die Quote nur für das vor der Eröffnung Gezahlte (RS0118698), dazu einen Überschuss nach § 18 Abs 2.
+    * @key p156/abs2 -/
+def rueckgriffCent (forderung promille vorher nachher : Nat) : Nat :=
+  quoteCent (ersatzCent vorher nachher forderung (teilnahmeCent forderung vorher nachher ≠ 0)) promille + ueberschussCent forderung vorher nachher (promille * 10)
+
+/-- Kredit 50.000 Euro, Quote 20 Prozent, also 10.000 Euro. Die Mutter zahlt nach der Eröffnung alles: Sie bekommt vom Sohn 10.000 Euro. Zahlt sie nur 3.000 oder 40.000, steht die ganze Quote noch der Bank zu. Zahlt sie 46.000, braucht die Bank nur noch 4.000, und 6.000 gehen an die Mutter. Hat sie 20.000 vor der Eröffnung gezahlt, bekommt sie dafür 4.000 und die Bank 6.000. -/
+theorem io_plan_rueckgriff :
+    let r := rueckgriffCent 5000000 200
+    let g := anGlaeubigerCent 5000000 200
+    r 0 5000000 = 1000000 ∧ g 0 5000000 = 0 ∧ r 0 300000 = 0 ∧ g 0 300000 = 1000000 ∧ r 0 4000000 = 0 ∧ g 0 4000000 = 1000000 ∧ r 0 4600000 = 600000 ∧ g 0 4600000 = 400000 ∧
+    r 2000000 0 = 400000 ∧ g 2000000 0 = 600000 ∧ r 2000000 2700000 = 700000 ∧ g 2000000 2700000 = 300000 ∧ r 2000000 3000000 = 1000000 := by
   decide
+
+/-- Gläubiger und Bürge bekommen vom Schuldner zusammen nie mehr als die Quote der Forderung. -/
+theorem io_plan_nie_mehr_als_die_quote (f p v n : Nat) (h : v + n ≤ f) : anGlaeubigerCent f p v n + rueckgriffCent f p v n ≤ quoteCent f p := by
+  have e : ∀ x : Nat, x * (p * 10) / 10000 = x * p / 1000 := fun x => by
+    rw [← Nat.mul_assoc]; exact Nat.mul_div_mul_right (x * p) 1000 (by decide : 0 < 10)
+  have hs : v * p + (f - v) * p = f * p := by rw [← Nat.add_mul]; congr 1; omega
+  unfold anGlaeubigerCent rueckgriffCent auszahlungCent ueberschussCent quoteCent ersatzCent
+  rw [e]
+  by_cases ht : teilnahmeCent f v n = 0
+  · have hm : min (v + n) f * p ≤ f * p := Nat.mul_le_mul_right _ (Nat.min_le_right _ _)
+    simp only [ht, ne_eq, not_true_eq_false, decide_false, Nat.zero_mul]
+    simp only [Bool.false_eq_true, ite_false]
+    omega
+  · have hv : teilnahmeCent f v n = f - v := by unfold teilnahmeCent at ht ⊢; simp only at ht ⊢; split <;> simp_all
+    have hm : min v f * p = v * p := by rw [Nat.min_eq_left (by omega)]
+    simp only [ne_eq, ht, not_false_eq_true, decide_true, ite_true]
+    rw [hv, hm]
+    omega
 
 /-- § 156 Abs 3: Gilt eine Klausel im Plan, die von Abs 1 oder 2 abweicht? `gleichbehandlungVerletzt`: Sie widerspricht § 150.
     * @key p156/abs3 -/
@@ -156,8 +184,8 @@ inductive Erklaerung where
   | formlos
   /-- Schriftlich gegenüber dem Gericht, aber ohne sich der Zwangsvollstreckung zu unterwerfen. -/
   | ohneUnterwerfung
-  /-- Schriftlich gegenüber dem Gericht und ausdrücklich „bei Vermeidung unmittelbarer Zwangsvollstreckung“. -/
-  | mitUnterwerfung
+  /-- Schriftlich gegenüber dem Gericht und ausdrücklich „bei Vermeidung unmittelbarer Zwangsvollstreckung“. `mitschuldnerOderZahler`: Er haftet als Mitschuldner oder als Bürge und Zahler, nicht bloß als gewöhnlicher Bürge. -/
+  | mitUnterwerfung (mitschuldnerOderZahler : Bool)
   deriving DecidableEq, Repr
 
 /-- § 156c Abs 1: Ist gegen ihn Exekution aus dem Anmeldungsverzeichnis möglich? `festgestellt`: Die Forderung ist festgestellt. `bestritten`: Der Schuldner hat sie ausdrücklich bestritten. `rechtskraeftig`: Die Bestätigung ist rechtskräftig. `andereLaeuft`: Für dieselbe Forderung läuft schon eine Exekution aus einem anderen Titel (§ 61 letzter Satz).
@@ -165,12 +193,12 @@ inductive Erklaerung where
     * @key p156c/abs1/satz2 -/
 def exekutionGegenBuergen (festgestellt bestritten rechtskraeftig andereLaeuft : Bool) (e : Erklaerung) : Ausgang :=
   if zweiteExekution andereLaeuft = .ausgeschlossen then .ausgeschlossen
-  else if festgestellt && !bestritten && rechtskraeftig && e = .mitUnterwerfung then .besteht else .nichtGeregelt
+  else if festgestellt && !bestritten && rechtskraeftig && e = .mitUnterwerfung true then .besteht else .nichtGeregelt
 
-/-- Ohne die Unterwerfung muss man den Bürgen klagen. -/
+/-- Ohne die Unterwerfung muss man den Bürgen klagen, ebenso den gewöhnlichen Bürgen, der nicht als Bürge und Zahler haftet. -/
 theorem io_plan_exekution_buerge :
     let x := exekutionGegenBuergen
-    x true false true false .mitUnterwerfung = .besteht ∧ x true false true false .ohneUnterwerfung = .nichtGeregelt ∧ x true false true false .formlos = .nichtGeregelt ∧ x false false true false .mitUnterwerfung = .nichtGeregelt ∧ x true true true false .mitUnterwerfung = .nichtGeregelt ∧ x true false false false .mitUnterwerfung = .nichtGeregelt ∧ x true false true true .mitUnterwerfung = .ausgeschlossen := by
+    x true false true false (.mitUnterwerfung true) = .besteht ∧ x true false true false (.mitUnterwerfung false) = .nichtGeregelt ∧ x true false true false .ohneUnterwerfung = .nichtGeregelt ∧ x true false true false .formlos = .nichtGeregelt ∧ x false false true false (.mitUnterwerfung true) = .nichtGeregelt ∧ x true true true false (.mitUnterwerfung true) = .nichtGeregelt ∧ x true false false false (.mitUnterwerfung true) = .nichtGeregelt ∧ x true false true true (.mitUnterwerfung true) = .ausgeschlossen := by
   decide
 
 /-- RS0065365 (zur KO): Für welchen Betrag, in Cent? Auch wenn die Forderung gegen den Schuldner wieder aufgelebt ist, nur für den Rest der Quote. -/

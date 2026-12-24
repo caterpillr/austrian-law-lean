@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.IO.Schlussverteilung
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
@@ -24,7 +25,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 149 6/8, § 150 2/25,
 * **OGH 3 Ob 214/25d, RS0142754, RS0142755** (2026, zum Zahlungsplan): Für abgetretene Mieten gibt es keine solche Grenze. Hat eine Bank Hypothek und Mietzinsabtretung, bekommt sie die Mieten und trotzdem den vollen Wert der Liegenschaft.
 * **OGH 8 Ob 21/88, RS0065236** (zur KO, 1988): Eine Quote nur für »festgestellte« Forderungen verletzt die Gleichbehandlung, auch wenn es nur ein Schreibfehler war.
 * **OGH 8 Ob 59/05t, RS0120104** (zur KO, 2005): Bestreitet nur der Schuldner, ist eine vollstreckbare Forderung zu bezahlen, eine andere sicherzustellen.
-* **OGH 8 Ob 53/08i, RS0123577** (zur KO, 2008): Ohne Anmeldung oder ohne rechtzeitige Klage gibt es keine Sicherstellung. Stellt sich die Forderung später als richtig heraus, »drohen dem Schuldner aber die Verzugsfolgen«.
+* **OGH 8 Ob 53/08i, RS0123577** (zur KO, 2008): Als Nebenbemerkung: Ohne Anmeldung oder ohne rechtzeitige Klage gibt es keine Sicherstellung. Stellt sich die Forderung später als richtig heraus, »drohen dem Schuldner aber die Verzugsfolgen«.
 * **OGH 8 Ob 83/16p, RS0131228** (2016, zum Zahlungsplan): Die Klage nach § 150 Abs 4 ist erst nach der rechtskräftigen Bestätigung möglich. **8 Ob 85/11z, RS0128039** (2012): Lehnt das Gericht ab, für die Sicherstellung nach Abs 3 zu sorgen, gibt es kein Rechtsmittel.
 * **OGH RS0051975, RS0043288, RS0051976** (zu KO und AO): Die Sonderabsprache ist unheilbar ungültig, das Gericht beachtet das von sich aus, und auch die Bestätigung ändert daran nichts. **RS0051928** (zur AO): Sie muss mit Blick auf den Plan getroffen sein.
 * **OGH 2 Ob 83/25g, RS0135519** (2025): § 150a gilt nicht, »wenn feststeht, dass es - etwa wegen Versagung der Bestätigung - zu keinem Sanierungsplan kommt«.
@@ -41,9 +42,11 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 149 6/8, § 150 2/25,
 
 ## Auslegung
 
-* **Beginn der drei Jahre** (§ 150a Satz 2): Das Gesetz nennt ihn nicht. Das Modell zählt ab der Leistung und verschiebt das Ende nicht, wenn es auf einen Samstag, Sonntag oder Feiertag fällt.
+* **Beginn der drei Jahre** (§ 150a Satz 2): Das Gesetz nennt ihn nicht. Das Modell zählt ab der Leistung. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, zählt noch der nächste Werktag (RS0017550, `Grundlagen.Fristende`).
+* **Entgelt für die Forderung** (§ 150a Satz 3): Der Satz nimmt nur das angemessene Entgelt aus. Als Vorteil kommt daher nur ein höheres in Betracht, und nur, wenn es im Hinblick auf den Plan versprochen wird. Ein zu niedriges ist keiner.
 * **Bestrittene Forderung und Klagefrist** (§ 150 Abs 3): Maßgeblich ist der Tag der Sanierungsplantagsatzung. Für eine Klage, die zu spät, aber noch vor der Tagsatzung eingebracht wurde, antwortet das Modell `offen` (siehe Spannungen).
-* **Mitschuldner mit eigener Zustimmung** (§ 151): Stimmt der Gläubiger ausdrücklich zu, gilt für den Bürgen, was der Plan sagt; das Modell setzt dafür die Quote ein.
+* **Bestrittene Forderung mit Titel** (§ 150 Abs 3, § 110 Abs 2): Klagt der Bestreitende nicht rechtzeitig, zählt sie bei der Verteilung wie eine unbestrittene (§ 131 Abs 4). Für den Sanierungsplan steht das nicht im Gesetz; das Modell antwortet `offen`.
+* **Mitschuldner mit eigener Zustimmung** (§ 151): Wie weit seine Haftung sinkt, hängt davon ab, wozu der Gläubiger zugestimmt hat. Der Betrag ist eine Eingabe.
 * **Gesellschafter und Erben** (§ 164 Abs 2): Der Plan kommt ihnen zugute, soweit er nichts anderes bestimmt. Diese Ausnahme ist nur berücksichtigt, damit die Antwort zu § 151 stimmt.
 
 ## Spannungen
@@ -71,7 +74,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 149 6/8, § 150 2/25,
 
 **Wortlaut:** § 150 Abs 3 (`NOR40117974`): „oder wenn die Klage bis zur Sanierungsplantagsatzung angebracht worden ist“.
 
-**Rechtsprechung:** OGH 8 Ob 53/08i, RS0123577 (zur KO, 2008): Keine Sicherstellung, wenn der Gläubiger »die Klage nicht (fristgerecht) einbringt«. Ob das auch für eine verspätete Klage noch vor der Tagsatzung gilt, war dort nicht zu entscheiden.
+**Rechtsprechung:** OGH 8 Ob 53/08i, RS0123577 (zur KO, 2008): Keine Sicherstellung, wenn der Gläubiger »die Klage nicht (fristgerecht) einbringt«. Das ist eine Nebenbemerkung; ob es auch für eine verspätete Klage noch vor der Tagsatzung gilt, war dort nicht zu entscheiden.
 
 **Modell:** `behandlung` antwortet für diesen Fall `offen` (`io_plan_bestritten`).
 
@@ -81,7 +84,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 149 6/8, § 150 2/25,
 
 ## Nicht modelliert
 
-* Ansprüche des Verwalters (§ 149 Abs 2, Verweis auf § 125), Forderungen mit Rang nach § 56, weitergehende Ersatzansprüche nach § 150a, Sicherheiten von dritter Seite.
+* Bürgen, die nur für einen Teil der Schuld haften, und wie Zahlungen dann aufgeteilt werden (RS0017354). Ansprüche des Verwalters (§ 149 Abs 2, Verweis auf § 125), Forderungen mit Rang nach § 56, weitergehende Ersatzansprüche nach § 150a, Sicherheiten von dritter Seite.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -91,6 +94,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.IO.SanierungsplanInhalt
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Schlussverteilung (ausfallCent)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -108,18 +112,18 @@ inductive Sicherheit where
   | mieten (eingegangen : Nat)
   deriving DecidableEq, Repr
 
-/-- § 149 Abs 1 Satz 1 und 2 mit 17 Ob 12/20v und 3 Ob 214/25d: Wie viel kann der Gläubiger aus dem Pfand höchstens holen, in Cent? `verzug`: Der Schuldner ist ihm gegenüber in qualifiziertem Verzug (§ 156a); dann fällt die Grenze weg.
+/-- § 149 Abs 1 Satz 1 und 2 mit 17 Ob 12/20v und 3 Ob 214/25d: Wie viel kann der Gläubiger aus dem Pfand höchstens holen, in Cent? `bestaetigt`: Der Plan ist bestätigt; vorher gibt es keine Grenze. `verzug`: Der Schuldner ist ihm gegenüber in qualifiziertem Verzug (§ 156a); dann fällt die Grenze weg.
     * @key p149/abs1/satz1
     * @key p149/abs1/satz2
     * @nicht-modelliert p149/abs2: Ansprüche des Verwalters, Verweis auf § 125. -/
-def ausPfandCent (forderung : Nat) (verzug : Bool) : Sicherheit → Nat
-  | .sache wert vorrang => if verzug then forderung else min forderung (wert - vorrang)
+def ausPfandCent (forderung : Nat) (bestaetigt verzug : Bool) : Sicherheit → Nat
+  | .sache wert vorrang => if bestaetigt && !verzug then min forderung (wert - vorrang) else forderung
   | .mieten eingegangen => min forderung eingegangen
 
-/-- Haus 300.000 Euro wert, 250.000 Euro haben besseren Rang, Forderung 100.000 Euro: Aus dem Haus gibt es höchstens 50.000 Euro. Reicht der Vorrang über den Wert, gibt es nichts. -/
+/-- Haus 300.000 Euro wert, 250.000 Euro haben besseren Rang, Forderung 100.000 Euro: Aus dem Haus gibt es höchstens 50.000 Euro. Reicht der Vorrang über den Wert, gibt es nichts. Ohne bestätigten Plan gilt die Grenze nicht. -/
 theorem io_plan_pfandwert :
     let p := ausPfandCent 10000000
-    p false (.sache 30000000 25000000) = 5000000 ∧ p false (.sache 30000000 31000000) = 0 ∧ p false (.sache 30000000 10000000) = 10000000 ∧ p true (.sache 30000000 25000000) = 10000000 ∧ p false (.mieten 700000) = 700000 ∧ p false (.mieten 12000000) = 10000000 ∧ p true (.mieten 700000) = 700000 := by
+    p true false (.sache 30000000 25000000) = 5000000 ∧ p true false (.sache 30000000 31000000) = 0 ∧ p true false (.sache 30000000 10000000) = 10000000 ∧ p true true (.sache 30000000 25000000) = 10000000 ∧ p true false (.mieten 700000) = 700000 ∧ p true false (.mieten 12000000) = 10000000 ∧ p true true (.mieten 700000) = 700000 ∧ p false false (.sache 30000000 25000000) = 10000000 := by
   decide
 
 /-- 17 Ob 12/20v, RS0133574: Kann der Schuldner jetzt die Löschung des Pfandrechts verlangen? `quoteBezahlt`: Der Gläubiger hat seine ganze Quote. `pfandteilBezahlt`: Er hat auch den Betrag nach `ausPfandCent`. -/
@@ -177,8 +181,10 @@ theorem io_plan_ungleich :
 inductive Stand where
   /-- Festgestellt und auch vom Schuldner nicht bestritten. -/
   | unbestritten
-  /-- Vom Verwalter oder einem Gläubiger bestritten. `fristEnde`: letzter Tag der Klagefrist. `klage`: Tag der Klage. -/
+  /-- Vom Verwalter oder einem Gläubiger bestritten, ohne Titel. `fristEnde`: letzter Tag der Klagefrist, ein freier Tag schon berücksichtigt. `klage`: Tag der Klage. -/
   | bestritten (fristEnde : Datum) (klage : Option Datum)
+  /-- Vom Verwalter oder einem Gläubiger bestritten, obwohl es dafür einen Titel gibt. Dann muss der Bestreitende klagen (§ 110 Abs 2). `fristEnde`: letzter Tag seiner Klagefrist. `klage`: Tag seiner Klage. -/
+  | bestrittenMitTitel (fristEnde : Datum) (klage : Option Datum)
   /-- Nur vom Schuldner bestritten. `vollstreckbar`: Der Gläubiger hat dafür schon einen Titel. -/
   | nurVomSchuldner (vollstreckbar : Bool)
   /-- Gar nicht angemeldet. -/
@@ -205,16 +211,17 @@ def behandlung (tagsatzung : Datum) : Stand → Behandlung
   | .bestritten fristEnde klage =>
     if Datum.le tagsatzung fristEnde || klage.any (Datum.le · fristEnde) then .sicherstellen
     else if klage.any (Datum.le · tagsatzung) then .offen else .aufEigenesRisiko
+  | .bestrittenMitTitel fristEnde klage => if Datum.le tagsatzung fristEnde || klage.any (Datum.le · fristEnde) then .sicherstellen else .offen
   | .nurVomSchuldner false => .sicherstellen
   | .nichtAngemeldet => .aufEigenesRisiko
 
-/-- Tagsatzung am 10. Juni 2027. Läuft die Klagefrist an diesem Tag noch oder wurde rechtzeitig geklagt, ist sicherzustellen. Bei einer verspäteten Klage vor der Tagsatzung ist es offen. -/
+/-- Tagsatzung am 10. Juni 2027. Läuft die Klagefrist an diesem Tag noch oder wurde rechtzeitig geklagt, ist sicherzustellen. Bei einer verspäteten Klage vor der Tagsatzung ist es offen, ebenso, wenn es einen Titel gibt und der Bestreitende nicht rechtzeitig geklagt hat. -/
 theorem io_plan_bestritten :
     let b := behandlung ⟨2027, 6, 10⟩
-    b .unbestritten = .zahlen ∧ b (.bestritten ⟨2027, 6, 10⟩ none) = .sicherstellen ∧ b (.bestritten ⟨2027, 6, 9⟩ none) = .aufEigenesRisiko ∧ b (.bestritten ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩)) = .sicherstellen ∧ b (.bestritten ⟨2027, 6, 1⟩ (some ⟨2027, 6, 2⟩)) = .offen ∧ b (.bestritten ⟨2027, 6, 1⟩ (some ⟨2027, 6, 10⟩)) = .offen ∧ b (.bestritten ⟨2027, 6, 9⟩ (some ⟨2027, 6, 11⟩)) = .aufEigenesRisiko ∧ b (.nurVomSchuldner true) = .zahlen ∧ b (.nurVomSchuldner false) = .sicherstellen ∧ b .nichtAngemeldet = .aufEigenesRisiko := by
+    b .unbestritten = .zahlen ∧ b (.bestritten ⟨2027, 6, 10⟩ none) = .sicherstellen ∧ b (.bestritten ⟨2027, 6, 9⟩ none) = .aufEigenesRisiko ∧ b (.bestritten ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩)) = .sicherstellen ∧ b (.bestritten ⟨2027, 6, 1⟩ (some ⟨2027, 6, 2⟩)) = .offen ∧ b (.bestritten ⟨2027, 6, 1⟩ (some ⟨2027, 6, 10⟩)) = .offen ∧ b (.bestritten ⟨2027, 6, 9⟩ (some ⟨2027, 6, 11⟩)) = .aufEigenesRisiko ∧ b (.bestrittenMitTitel ⟨2027, 6, 10⟩ none) = .sicherstellen ∧ b (.bestrittenMitTitel ⟨2027, 6, 1⟩ (some ⟨2027, 6, 1⟩)) = .sicherstellen ∧ b (.bestrittenMitTitel ⟨2027, 6, 1⟩ (some ⟨2027, 6, 2⟩)) = .offen ∧ b (.bestrittenMitTitel ⟨2027, 6, 9⟩ none) = .offen ∧ b (.nurVomSchuldner true) = .zahlen ∧ b (.nurVomSchuldner false) = .sicherstellen ∧ b .nichtAngemeldet = .aufEigenesRisiko := by
   decide
 
-/-- § 150 Abs 4 Satz 2: Wird der sichergestellte Betrag wieder frei? `fristEnde`: letzter Tag der Frist, die das Gericht dem Gläubiger gesetzt hat. `klage`: Tag der Klage oder der Wiederaufnahme des Prozesses. `heute`: Tag, an dem gefragt wird.
+/-- § 150 Abs 4 Satz 2: Wird der sichergestellte Betrag wieder frei? `fristEnde`: letzter Tag der Frist, die das Gericht dem Gläubiger gesetzt hat, ein freier Tag schon berücksichtigt. `klage`: Tag der Klage oder der Wiederaufnahme des Prozesses. `heute`: Tag, an dem gefragt wird.
     * @key p150/abs4/satz2 -/
 def wirdFrei (fristEnde : Datum) (klage : Option Datum) (heute : Datum) : Bool := Datum.lt fristEnde heute && !klage.any (Datum.le · fristEnde)
 
@@ -230,8 +237,8 @@ theorem io_plan_freiwerden :
 inductive Vorteil where
   /-- Er soll mehr bekommen als die anderen. `wegenDesPlans`: im Hinblick auf den Plan vereinbart. -/
   | mehr (wegenDesPlans : Wertung)
-  /-- Entgelt für die Abtretung seiner Forderung. `angemessen`: Es entspricht der wirtschaftlichen Lage des Schuldners unmittelbar vor der Eröffnung, bei früherer Abtretung der Lage bei der Abtretung. -/
-  | kaufpreis (angemessen : Wertung)
+  /-- Entgelt für die Abtretung seiner Forderung. `ueberhoeht`: Es ist höher, als es der wirtschaftlichen Lage des Schuldners unmittelbar vor der Eröffnung entspricht, bei früherer Abtretung der Lage bei der Abtretung. `wegenDesPlans`: wie oben. -/
+  | kaufpreis (ueberhoeht wegenDesPlans : Wertung)
   deriving DecidableEq, Repr
 
 /-- § 150a Satz 1 und 3 mit RS0051928 und RS0135519: Ist die Absprache ungültig? Gleich, ob der Schuldner oder jemand anderer sie trifft. `bestaetigt`: Tag, an dem die Bestätigung rechtskräftig wurde. `keinPlanMehr`: Es steht fest, dass kein Plan zustande kommt.
@@ -241,44 +248,46 @@ def ungueltig (vereinbart : Datum) (bestaetigt : Option Datum) (keinPlanMehr : B
   if keinPlanMehr || bestaetigt.any (Datum.le · vereinbart) then .nein
   else match v with
     | .mehr wegenDesPlans => wegenDesPlans
-    | .kaufpreis angemessen => angemessen.nicht
+    | .kaufpreis ueberhoeht wegenDesPlans => ueberhoeht.und wegenDesPlans
 
 /-- Das Versprechen, den Rest nach der Zustimmung heimlich nachzuzahlen, gilt nicht. Ein fairer Kauf der Forderung schon. -/
 theorem io_plan_absprache :
     let u := ungueltig ⟨2027, 5, 1⟩ (some ⟨2027, 7, 1⟩) false
-    u (.mehr .ja) = .ja ∧ u (.mehr .nein) = .nein ∧ u (.mehr .offen) = .offen ∧ u (.kaufpreis .ja) = .nein ∧ u (.kaufpreis .nein) = .ja ∧ ungueltig ⟨2027, 7, 1⟩ (some ⟨2027, 7, 1⟩) false (.mehr .ja) = .nein ∧ ungueltig ⟨2027, 5, 1⟩ none false (.mehr .ja) = .ja ∧ ungueltig ⟨2027, 5, 1⟩ none true (.mehr .ja) = .nein := by
+    u (.mehr .ja) = .ja ∧ u (.mehr .nein) = .nein ∧ u (.mehr .offen) = .offen ∧ u (.kaufpreis .nein .ja) = .nein ∧ u (.kaufpreis .ja .ja) = .ja ∧ u (.kaufpreis .ja .nein) = .nein ∧ u (.kaufpreis .offen .ja) = .offen ∧ ungueltig ⟨2027, 7, 1⟩ (some ⟨2027, 7, 1⟩) false (.mehr .ja) = .nein ∧ ungueltig ⟨2027, 5, 1⟩ none false (.mehr .ja) = .ja ∧ ungueltig ⟨2027, 5, 1⟩ none true (.mehr .ja) = .nein := by
   decide
 
 /-- § 150a Satz 2: Kann das Geleistete an diesem Tag noch zurückgefordert werden?
     * @key p150a/t1/satz2 -/
-def zurueckfordern (absprache : Wertung) (geleistet verlangt : Datum) : Ausgang := AustrianLawLean.ZPO.Revisionszulaessigkeit502.folgeWenn (absprache.und (Wertung.ofBool (Datum.le verlangt (geleistet.plusJahre 3))))
+def zurueckfordern (absprache : Wertung) (geleistet verlangt : Datum) : Ausgang := AustrianLawLean.ZPO.Revisionszulaessigkeit502.folgeWenn (absprache.und ((Fristfunktion.zivilrecht.ende (argKalender .offen) (geleistet.plusJahre 3).toTag).rechtzeitig verlangt.toTag))
 
-/-- Gezahlt am 15. September 2027: Rückforderung bis 15. September 2030. -/
-theorem io_plan_rueckforderung : zurueckfordern .ja ⟨2027, 9, 15⟩ ⟨2030, 9, 15⟩ = .besteht ∧ zurueckfordern .ja ⟨2027, 9, 15⟩ ⟨2030, 9, 16⟩ = .nichtGeregelt ∧ zurueckfordern .nein ⟨2027, 9, 15⟩ ⟨2027, 10, 1⟩ = .nichtGeregelt ∧ zurueckfordern .offen ⟨2027, 9, 15⟩ ⟨2027, 10, 1⟩ = .offen := by
-  decide
+/-- Gezahlt am 15. September 2027: Der 15. September 2030 ist ein Sonntag, also geht es noch am Montag, dem 16. Gezahlt am 15. September 2026: Rückforderung bis Samstag, 15. September 2029, und weiter bis Montag, 17. Endet die Frist an einem Werktag, bleibt es dabei. -/
+theorem io_plan_rueckforderung :
+    let z := zurueckfordern .ja
+    z ⟨2027, 9, 15⟩ ⟨2030, 9, 16⟩ = .besteht ∧ z ⟨2027, 9, 15⟩ ⟨2030, 9, 17⟩ = .nichtGeregelt ∧ z ⟨2026, 9, 15⟩ ⟨2029, 9, 17⟩ = .besteht ∧ z ⟨2026, 9, 15⟩ ⟨2029, 9, 18⟩ = .nichtGeregelt ∧ z ⟨2027, 9, 16⟩ ⟨2030, 9, 16⟩ = .besteht ∧ z ⟨2027, 9, 16⟩ ⟨2030, 9, 17⟩ = .nichtGeregelt ∧
+    z ⟨2027, 4, 19⟩ ⟨2030, 4, 19⟩ = .besteht ∧ z ⟨2027, 4, 19⟩ ⟨2030, 4, 23⟩ = .offen ∧ zurueckfordern .nein ⟨2027, 9, 15⟩ ⟨2027, 10, 1⟩ = .nichtGeregelt ∧ zurueckfordern .offen ⟨2027, 9, 15⟩ ⟨2027, 10, 1⟩ = .offen := by
+  decide +kernel
 
 /-! ## Bürgen und Mitschuldner (§ 151) -/
 
 /-- Wer neben dem Schuldner haftet. -/
 inductive Mithaftender where
-  /-- Bürge, Mitschuldner oder Rückgriffsverpflichteter. `zugestimmt`: Der Gläubiger hat der Beschränkung im Plan ausdrücklich zugestimmt. -/
-  | buerge (zugestimmt : Bool)
+  /-- Bürge, Mitschuldner oder Rückgriffsverpflichteter. `beschraenktAuf`: Betrag in Cent, auf den seine Haftung mit ausdrücklicher Zustimmung des Gläubigers beschränkt ist; `none` ohne Zustimmung. Er haftet sonst für die ganze Forderung. -/
+  | buerge (beschraenktAuf : Option Nat)
   /-- Unbeschränkt haftender Gesellschafter der insolventen Personengesellschaft oder Erbe bei einer Verlassenschaft (§ 164 Abs 2). `eigensVerpflichtet`: Er haftet auch aus einem eigenen Vertrag, etwa als Bürge. `planAnders`: Der Plan nimmt ihn von der Wirkung aus. -/
   | gesellschafter (eigensVerpflichtet planAnders : Bool)
   deriving DecidableEq, Repr
 
 /-- § 151 mit RS0032057 und RS0112372: Wie viel kann der Gläubiger von ihm noch verlangen, in Cent? `gezahlt`: was er vom Schuldner auf Grund des Plans schon hat.
     * @key p151/t1 -/
-def vomMithaftendenCent (forderung promille gezahlt : Nat) (m : Mithaftender) : Nat :=
-  let voll := match m with
-    | .buerge zugestimmt => !zugestimmt
-    | .gesellschafter eigensVerpflichtet planAnders => eigensVerpflichtet || planAnders
-  (if voll then forderung else quoteCent forderung promille) - gezahlt
+def vomMithaftendenCent (forderung promille gezahlt : Nat) : Mithaftender → Nat
+  | .buerge none => forderung - gezahlt
+  | .buerge (some betrag) => min betrag (forderung - gezahlt)
+  | .gesellschafter eigensVerpflichtet planAnders => (if eigensVerpflichtet || planAnders then forderung else quoteCent forderung promille) - gezahlt
 
-/-- Kredit 50.000 Euro, Quote 20 %, 10.000 Euro sind bezahlt: Der Bürge schuldet noch 40.000 Euro. -/
+/-- Kredit 50.000 Euro, Quote 20 %, 10.000 Euro sind bezahlt: Der Bürge schuldet noch 40.000 Euro. Hat die Bank zugestimmt, dass er nur für 15.000 haftet, sind es 15.000. -/
 theorem io_plan_buerge :
     let v := vomMithaftendenCent 5000000 200
-    v 1000000 (.buerge false) = 4000000 ∧ v 0 (.buerge false) = 5000000 ∧ v 1000000 (.buerge true) = 0 ∧ v 400000 (.gesellschafter false false) = 600000 ∧ v 400000 (.gesellschafter true false) = 4600000 ∧ v 400000 (.gesellschafter false true) = 4600000 := by
+    v 1000000 (.buerge none) = 4000000 ∧ v 0 (.buerge none) = 5000000 ∧ v 1000000 (.buerge (some 1500000)) = 1500000 ∧ v 4000000 (.buerge (some 1500000)) = 1000000 ∧ v 1000000 (.buerge (some 0)) = 0 ∧ v 400000 (.gesellschafter false false) = 600000 ∧ v 400000 (.gesellschafter true false) = 4600000 ∧ v 400000 (.gesellschafter false true) = 4600000 := by
   decide
 
 end AustrianLawLean.IO.SanierungsplanInhalt

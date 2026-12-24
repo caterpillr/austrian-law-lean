@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.IO.SanierungsplanInhalt
 import AustrianLawLean.ZPO.FristenFestsetzung
 
@@ -38,9 +39,10 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 156a 0/12, § 156b 0/
 
 ## Auslegung
 
-* **14 Tage Nachfrist:** Gerechnet ab dem Zugang. Sieht der Plan eine längere vor, gilt diese (17 Ob 10/22b).
+* **14 Tage Nachfrist:** Gerechnet ab dem Zugang. Sieht der Plan eine längere vor, gilt diese (17 Ob 10/22b). Endet sie an einem Samstag, Sonntag oder Feiertag, genügt die Zahlung am nächsten Werktag; dasselbe gilt für den Zahlungstermin des Plans (`Grundlagen.Fristende`).
+* **Sechs Wochen:** Nach dem Wortlaut sind sie eine Dauer („seit mindestens sechs Wochen fällige“), kein Zahlungstermin; dann verschiebt ein freier Tag ihr Ende nicht. OGH 3 Ob 41/10s nennt sie aber eine dem Schuldner »konkret offen stehende« Frist, die nach § 125 ZPO zu berechnen ist und mit dem Ablauf ihres letzten Tages endet. Kommt die Mahnung am letzten Tag an, oder an einem freien Tag am Ende oder am Werktag danach, antwortet das Modell daher `offen`.
 * **Mahnung mit Hinweis vor Ablauf der sechs Wochen:** Über sie ist nicht entschieden; das Modell antwortet `offen`.
-* **Tag der Fälligkeit:** Die Mahnung muss nach diesem Tag zugehen. Fällig wird frühestens mit der Rechtskraft der Bestätigung.
+* **Tag der Fälligkeit:** Die Mahnung muss nach dem letzten Tag zugehen, an dem noch rechtzeitig gezahlt werden kann. Fällig wird frühestens mit der Rechtskraft der Bestätigung.
 * **Geld beim Verwalter:** Die beiden Rechtssätze passen nicht ganz zusammen. Lag genug Geld bei ihm, antwortet das Modell `offen`.
 * **Rundung:** Der getilgte Teil wird auf ganze Cent abgerundet.
 
@@ -50,16 +52,17 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 156a 0/12, § 156b 0/
 
 ## Nicht modelliert
 
-* Zinsen, Verzug bei anderen Leistungen als Geld, Klage auf Feststellung für den Fall des Wiederauflebens.
+* Zinsen, Verzug bei anderen Leistungen als Geld, Verzug, solange ein Sachwalter oder Treuhänder für den Schuldner zahlt (RS0001113, zur AO und KO: »Während der Tätigkeit des Sachwalters« kein Verzug nach § 7 Abs 2 EO), Klage auf Feststellung für den Fall des Wiederauflebens.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 156a, 156b IO (Mahnung, Verzug, Wiederaufleben, vorläufige Feststellung), OGH 17 Ob 10/22b, 8 Ob 53/08i, 3 Ob 41/10s, 3 Ob 168/21h | `io_plan_mahnung`, `io_plan_verzug_frist`, `io_plan_verzug_privat`, `io_plan_geld_beim_verwalter`, `io_plan_wiederaufleben`, `io_plan_verzug_klausel`, `io_plan_vorlaeufig`, `io_plan_schutz`, `io_plan_nachzahlung`
+-- Modultabelle: §§ 156a, 156b IO (Mahnung, Verzug, Wiederaufleben, vorläufige Feststellung), OGH 17 Ob 10/22b, 8 Ob 53/08i, 3 Ob 41/10s, 3 Ob 168/21h | `io_plan_mahnung`, `io_plan_verzug_frist`, `io_plan_verzug_freier_tag`, `io_plan_faelligkeit_freier_tag`, `io_plan_verzug_privat`, `io_plan_geld_beim_verwalter`, `io_plan_wiederaufleben`, `io_plan_verzug_klausel`, `io_plan_vorlaeufig`, `io_plan_schutz`, `io_plan_nachzahlung`
 
 namespace AustrianLawLean.IO.SanierungsplanVerzug
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Ende Fristfunktion argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.SanierungsplanInhalt (quoteCent)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
@@ -111,17 +114,33 @@ structure Rate where
   bezahlt : Option Datum
   deriving DecidableEq, Repr
 
-/-- 8 Ob 53/08i: Fällig wird sie nicht vor der Rechtskraft. -/
-def Rate.faellig (r : Rate) : Datum := if Datum.lt r.faelligLautPlan r.rechtskraft then r.rechtskraft else r.faelligLautPlan
+/-- Letzter Tag, an dem der Schuldner sie rechtzeitig zahlen kann. Fällt der Termin des Plans auf einen Samstag, Sonntag oder Feiertag, ist es der nächste Werktag. -/
+def Rate.letzterTag (r : Rate) : Ende := Fristfunktion.zivilrecht.ende (argKalender .offen) r.faelligLautPlan.toTag
+
+/-- 8 Ob 53/08i: War sie vor diesem Tag schon fällig? Nie vor der Rechtskraft der Bestätigung. -/
+def Rate.faelligVor (r : Rate) (tag : Datum) : Wertung := (Wertung.ofBool (Datum.lt r.rechtskraft tag)).und (r.letzterTag.rechtzeitig tag.toTag).nicht
+
+/-- § 156a Abs 2 Satz 2: War sie an diesem Tag „seit mindestens sechs Wochen“ fällig? `offen` am letzten Tag der sechs Wochen und, wenn er auf einen freien Tag fällt, bis zum nächsten Werktag. -/
+def Rate.sechsWochen (r : Rate) (tag : Datum) : Wertung :=
+  let ende := fun t : Nat => max t r.rechtskraft.toTag + 42
+  if tag.toTag < ende r.letzterTag.frueh then .nein
+  else if (Fristfunktion.zivilrecht.ende (argKalender .offen) (ende r.letzterTag.spaet)).spaet < tag.toTag then .ja else .offen
+
+/-- Letzter Tag, an dem der Schuldner nach dieser Mahnung noch rechtzeitig zahlt. -/
+def Mahnung.letzterTag (m : Mahnung) : Ende := Fristfunktion.zivilrecht.ende (argKalender .offen) m.nachfristBis.toTag
 
 /-- § 156a Abs 1 und 2: Ist der Schuldner an diesem Tag so in Verzug, dass der Nachlass hinfällig wird? `privatMitLangenRaten`: Er ist eine natürliche Person ohne Unternehmen, und die Raten laufen länger als ein Jahr.
     * @key p156a/abs1
     * @key p156a/abs2/satz1
     * @key p156a/abs2/satz2 -/
 def verzug (r : Rate) (m : Mahnung) (nachfristTage : Nat) (privatMitLangenRaten : Bool) (heute : Datum) : Wertung :=
-  if !(m.inOrdnung nachfristTage) || !Datum.lt r.faellig m.zugang || !Datum.lt m.nachfristBis heute || r.bezahlt.any (Datum.le · m.nachfristBis) then .nein
-  else if !privatMitLangenRaten || Datum.le (r.faellig.plusTage 42) m.zugang then .ja
-  else if m.hinweisSechsWochen then .offen else .nein
+  let nichtGezahlt : Wertung := match r.bezahlt with
+    | none => .ja
+    | some tag => (m.letzterTag.rechtzeitig tag.toTag).nicht
+  let lange : Wertung := if !privatMitLangenRaten then .ja else match r.sechsWochen m.zugang with
+    | .nein => if m.hinweisSechsWochen then .offen else .nein
+    | w => w
+  (Wertung.ofBool (m.inOrdnung nachfristTage)).und ((r.faelligVor m.zugang).und ((m.letzterTag.rechtzeitig heute.toTag).nicht.und (nichtGezahlt.und lange)))
 
 /-- Fällig am 1. Juli 2027, gemahnt am 1. September, Nachfrist bis 15. September. Zahlt der Schuldner am 15., ist alles gut, am 16. ist es zu spät. Eine Mahnung vor der Rechtskraft wirkt nicht. -/
 theorem io_plan_verzug_frist :
@@ -130,10 +149,24 @@ theorem io_plan_verzug_frist :
     v r ⟨2027, 9, 15⟩ = .nein ∧ v r ⟨2027, 9, 16⟩ = .ja ∧ v { r with bezahlt := some ⟨2027, 9, 15⟩ } ⟨2027, 9, 20⟩ = .nein ∧ v { r with bezahlt := some ⟨2027, 9, 16⟩ } ⟨2027, 9, 20⟩ = .ja ∧ v { r with rechtskraft := ⟨2027, 9, 1⟩ } ⟨2027, 9, 20⟩ = .nein ∧ v { r with rechtskraft := ⟨2027, 8, 31⟩ } ⟨2027, 9, 20⟩ = .ja ∧ v { r with faelligLautPlan := ⟨2027, 9, 1⟩ } ⟨2027, 9, 20⟩ = .nein ∧ verzug r { musterMahnung with droht := false } 14 false ⟨2027, 9, 20⟩ = .nein := by
   decide +kernel
 
-/-- Privater Schuldner mit Raten über mehrere Jahre: Die Mahnung vom 1. September zählt nur für eine Rate, die spätestens am 21. Juli fällig war. -/
+/-- Die Nachfrist endet am Samstag, 18. September 2027: Zahlen kann der Schuldner noch am Montag, dem 20. Endet sie am Sonntag, dem 19., ebenso. Endet sie am Dienstag, 26. Oktober, dem Nationalfeiertag, zählt noch der Mittwoch. Am Karfreitag, 26. März 2027, ist offen, ob die Zahlung am Dienstag nach Ostern noch rechtzeitig ist. -/
+theorem io_plan_verzug_freier_tag :
+    let v := fun bis zahlung => verzug ⟨⟨2027, 1, 4⟩, ⟨2026, 6, 1⟩, some zahlung⟩ { musterMahnung with zugang := ⟨2027, 2, 1⟩, nachfristBis := bis } 14 false ⟨2027, 12, 1⟩
+    v ⟨2027, 9, 18⟩ ⟨2027, 9, 20⟩ = .nein ∧ v ⟨2027, 9, 18⟩ ⟨2027, 9, 21⟩ = .ja ∧ v ⟨2027, 9, 19⟩ ⟨2027, 9, 20⟩ = .nein ∧ v ⟨2027, 10, 26⟩ ⟨2027, 10, 27⟩ = .nein ∧ v ⟨2027, 10, 26⟩ ⟨2027, 10, 28⟩ = .ja ∧
+    v ⟨2027, 3, 26⟩ ⟨2027, 3, 26⟩ = .nein ∧ v ⟨2027, 3, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧ v ⟨2027, 3, 26⟩ ⟨2027, 3, 31⟩ = .ja := by
+  decide +kernel
+
+/-- Eine Rate, die am Samstag, 28. August 2027, zu zahlen wäre, kann noch am Montag, dem 30., gezahlt werden. Eine Mahnung, die an diesem Montag ankommt, ist zu früh. -/
+theorem io_plan_faelligkeit_freier_tag :
+    let r : Rate := ⟨⟨2027, 8, 28⟩, ⟨2027, 6, 1⟩, none⟩
+    r.faelligVor ⟨2027, 8, 30⟩ = .nein ∧ r.faelligVor ⟨2027, 8, 31⟩ = .ja := by
+  decide +kernel
+
+/-- Privater Schuldner mit Raten über mehrere Jahre: Bei einer Rate vom 21. Juli 2027 enden die sechs Wochen am 1. September. Eine Mahnung, die am 2. ankommt, zählt; am 1. ist es offen, davor zählt sie nicht. Bei einer Rate vom 24. Juli, einem Samstag, enden sie ab Montag, dem 26., gerechnet am 6. September. Bei einer Rate vom 14. September enden sie am Nationalfeiertag; am Tag danach ist es noch offen. -/
 theorem io_plan_verzug_privat :
-    let v := fun faellig m => verzug ⟨faellig, ⟨2026, 1, 1⟩, none⟩ m 14 true ⟨2027, 9, 20⟩
-    v ⟨2027, 7, 21⟩ musterMahnung = .ja ∧ v ⟨2027, 7, 22⟩ musterMahnung = .nein ∧ v ⟨2027, 7, 22⟩ { musterMahnung with hinweisSechsWochen := true } = .offen := by
+    let v := fun faellig zugang hinweis => verzug ⟨faellig, ⟨2026, 1, 1⟩, none⟩ { musterMahnung with zugang := zugang, nachfristBis := ⟨2027, 11, 30⟩, hinweisSechsWochen := hinweis } 14 true ⟨2027, 12, 20⟩
+    v ⟨2027, 7, 21⟩ ⟨2027, 9, 2⟩ false = .ja ∧ v ⟨2027, 7, 21⟩ ⟨2027, 9, 1⟩ false = .offen ∧ v ⟨2027, 7, 21⟩ ⟨2027, 8, 31⟩ false = .nein ∧ v ⟨2027, 7, 21⟩ ⟨2027, 8, 31⟩ true = .offen ∧ v ⟨2027, 7, 24⟩ ⟨2027, 9, 5⟩ false = .nein ∧ v ⟨2027, 7, 24⟩ ⟨2027, 9, 6⟩ false = .offen ∧ v ⟨2027, 7, 24⟩ ⟨2027, 9, 7⟩ false = .ja ∧
+    v ⟨2027, 9, 14⟩ ⟨2027, 10, 27⟩ false = .offen ∧ v ⟨2027, 9, 14⟩ ⟨2027, 10, 28⟩ false = .ja ∧ (⟨⟨2026, 1, 5⟩, ⟨2027, 7, 21⟩, none⟩ : Rate).sechsWochen ⟨2027, 8, 31⟩ = .nein := by
   decide +kernel
 
 /-- RS0065349 und RS0001237 (beide zur KO): Der Insolvenzverwalter soll die Quote auszahlen, tut es aber nicht. Trifft eine Mahnung an den Schuldner diesen? `genugGeldDort`: Beim Verwalter liegt genug Geld für alle Quoten. -/
@@ -145,7 +178,7 @@ theorem io_plan_geld_beim_verwalter : verwalterZahltNicht true = .offen ∧ verw
 
 /-! ## Wiederaufleben (§ 156a Abs 3 und 4) -/
 
-/-- § 156a Abs 3 Satz 1: Was der Gläubiger bei Verzug noch verlangen kann, in Cent. `forderung`: ursprüngliche Forderung. `gezahlt`: was er auf Grund des Plans bekommen hat.
+/-- § 156a Abs 3 Satz 1: Was der Gläubiger bei Verzug noch verlangen kann, in Cent. `forderung`: ursprüngliche Forderung. `gezahlt`: was er zur Zeit der eingetretenen Säumnis auf Grund des Plans bekommen hatte.
     * @key p156a/abs3/satz1
     * @nicht-modelliert p156a/abs3/satz2: Rechte aus dem Plan bleiben bestehen. -/
 def restNachVerzugCent (forderung promille gezahlt : Nat) : Nat :=

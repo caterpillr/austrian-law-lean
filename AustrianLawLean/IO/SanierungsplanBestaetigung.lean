@@ -18,13 +18,13 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Unzulässigke
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 152 1/2, § 152a 1/0, § 152b 0/0, § 153 2/5, § 154 2/5, § 155 0/5; VwGH zur IO: § 152 2, § 152b 6, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 97/24h, 8 Ob 120/24s, OLG Wien 6 R 161/24a, 6 R 176/24g, OLG Graz 2 R 180/25s, 8 Ob 4/91, 8 Ob 104/08i, 8 Ob 110/98d, 8 Ob 123/11p.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 152 1/2, § 152a 1/0, § 152b 0/0, § 153 2/5, § 154 2/5, § 155 0/5; VwGH zur IO: § 152 2, § 152b 6, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 97/24h, 8 Ob 120/24s, OLG Wien 6 R 161/24a, 6 R 176/24g, OLG Linz 2 R 180/25s, 8 Ob 4/91, 8 Ob 104/08i, 8 Ob 110/98d, 8 Ob 123/11p.
 
-* **OGH 8 Ob 97/24h, RS0135225** (2024): Dass der Verwalter die Zahlung stundet und auf die Sicherstellung verzichtet, zählt nicht. Ein »gänzlicher« Verzicht auf die ganze Entlohnung gilt nach dieser Entscheidung im Schrifttum als zulässig; darüber war nicht zu entscheiden. **8 Ob 120/24s** (2024): Sichergestellt ist nur, worauf der Verwalter selbst zugreifen kann.
+* **OGH 8 Ob 97/24h, RS0135225** (2024): Stundet der Verwalter die rechtskräftig bestimmte Entlohnung bloß und verzichtet er auf die Sicherstellung, »ist zu versagen« (§ 152a Abs 1 Z 1 mit § 153 Z 2). Dort war auch eine im Plan gesetzte Frist abgelaufen. Einen »im Schrifttum als zulässig angesehenen« und »möglichen, gänzlichen Verzicht« auf die ganze Entlohnung erwähnt die Entscheidung nur; darüber war nicht zu entscheiden. **8 Ob 120/24s** (2024): Sichergestellt ist nur, worauf der Verwalter selbst zugreifen kann.
 * **OGH 8 Ob 110/98d, RS0112368** (zur KO, 1999): Wird die vereinbarte Sicherheit nicht erbracht, geht der Konkurs weiter.
 * **OGH 8 Ob 104/08i, RS0124276** (zur KO, 2008): Ob jemand zu Recht vom Stimmrecht ausgeschlossen war, prüft das Gericht bei der Bestätigung voll.
 * **OGH RS0112863** (zur KO, 1999): Eine fehlende Vollmacht lässt sich nachbringen, eine fehlende Ladung nicht.
-* **OLG Graz 2 R 180/25s** (2026): Ein Mangel ist wesentlich, wenn er das Ergebnis beeinflussen konnte; das Gericht prüft von Amts wegen, muss aber nicht ohne Anhaltspunkt nachforschen. Die Entscheidung gibt dazu die Lehre wieder.
+* **OLG Linz 2 R 180/25s** (2026): Ein Mangel ist wesentlich, wenn er das Ergebnis beeinflussen konnte; das Gericht prüft von Amts wegen, muss aber nicht ohne Anhaltspunkt nachforschen. Die Entscheidung gibt dazu die Lehre wieder.
 * **OGH RS0065289, RS0065284, RS0065297** (zur KO): Kein Plan, der den Gläubigern nichts bringt und nur den Schuldner entlastet. Auch die Rechtsmittelgerichte üben das Ermessen.
 * **OGH 8 Ob 4/91, RS0065305** (zur KO, 1991): Die Liste des § 155 ist abschließend; der Verwalter steht nicht darauf.
 * **VwGH Ro 2022/04/0025** (2025, nur der Rechtssatz gelesen): Schon die Rechtskraft der Bestätigung hebt das Insolvenzverfahren auf.
@@ -33,15 +33,16 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 152 1/2, § 152a 1/0,
 
 ## Befunde
 
-* **Angenommen ist nicht bestätigt** (`io_plan_entscheidung`): Fehlt nur das Geld für den Verwalter, wird noch zugewartet; bei einer Sonderabsprache ist der Plan verloren.
+* **Angenommen ist nicht bestätigt** (`io_plan_entscheidung`): Fehlt noch Geld für den Verwalter, kann das Gericht zuwarten; stundet er nur, wird die Bestätigung versagt, ebenso bei einer Sonderabsprache.
 * **Stundung hilft nicht** (`io_plan_deckung`).
 * **Wer ausdrücklich zugestimmt hat, kann die Bestätigung nicht bekämpfen** (`io_plan_rekurs_bestaetigung`); wer dagegen war, nicht die Versagung (`io_plan_rekurs_versagung`).
 
 ## Auslegung
 
-* **Fehlende Voraussetzung nach § 152a:** „erst zu erteilen“ heißt, dass das Gericht zunächst zuwartet. Ist eine im Plan gesetzte Frist für die Bedingung verstrichen, wird die Bestätigung versagt (8 Ob 97/24h).
+* **Fehlende Voraussetzung nach § 152a:** „erst zu erteilen“ heißt, dass das Gericht zunächst zuwartet. Hat der Verwalter die bestimmte Entlohnung bloß gestundet oder ist eine im Plan gesetzte Frist für die Bedingung verstrichen, wird die Bestätigung versagt (8 Ob 97/24h).
+* **Grund nach § 154 und fehlende Voraussetzung:** Beides steht nebeneinander. Das Gericht kann nach § 154 gleich versagen oder zuwarten, bis § 152a erfüllt ist; bestätigen kann es noch nicht.
 * **Voller Verzicht des Verwalters:** Das Modell antwortet `offen`, weil er nicht entschieden ist.
-* **Reihenfolge:** Zuerst § 153, dann § 154, zuletzt § 152a. Ein erheblicher Mangel lässt sich durch Zahlung nicht heilen.
+* **Reihenfolge:** Zuerst § 153. Ein erheblicher Mangel, der nicht behoben werden kann, lässt sich durch Zahlung nicht heilen.
 * **Massegläubiger** (§ 155 Abs 1 Z 3): Sie können nur rügen, dass § 152a Abs 1 Z 1 oder 2 nicht erfüllt ist.
 
 ## Spannungen
@@ -53,7 +54,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 152 1/2, § 152a 1/0,
 
 **Materialien:** ErläutRV 612 BlgNR XXIV. GP, zu § 154: ‚Um zum Ausdruck zu bringen, dass die Bestätigung bereits dann zu versagen ist, wenn auch nur eine der beiden Alternativen erfüllt ist, war die Bestimmung in zwei Ziffern aufzuteilen.‘
 
-**Modell:** `versagungMoeglich` folgt dem Wortlaut: Das Gericht kann versagen, muss aber nicht (`io_plan_ermessen`).
+**Modell:** `versagungMoeglich` folgt dem Wortlaut: Das Gericht kann versagen, muss aber nicht (`io_plan_ermessen`). Dafür spricht auch OGH RS0065284 (zur KO): »nach pflichtgemäßen Ermessen auch der Rechtsmittelgerichte«.
 
 ## Zeitlicher Bereich
 
@@ -162,7 +163,7 @@ theorem io_plan_mangel :
     zuVersagen .nein [] .nein = .nein ∧ zuVersagen .ja [] .nein = .ja ∧ zuVersagen .nein [⟨.nein, .ja⟩] .nein = .ja ∧ zuVersagen .nein [⟨.ja, .ja⟩] .nein = .nein ∧ zuVersagen .nein [⟨.nein, .nein⟩] .nein = .nein ∧ zuVersagen .nein [⟨.ja, .ja⟩, ⟨.nein, .offen⟩] .nein = .offen ∧ zuVersagen .nein [] .ja = .ja := by
   decide
 
-/-- § 154: Kann das Gericht nach Ermessen versagen? `gegenVerhaeltnisse`: Die Begünstigungen stehen in Widerspruch zu den Verhältnissen des Schuldners. `gegenInteresse`: Der Plan widerspricht dem gemeinsamen Interesse der Gläubiger. `promille`: die Quote. `eigeneSchuld`: Dass es so wenig ist, liegt an Unredlichkeit, Leichtsinn, übermäßigem Aufwand oder einem verzögerten Insolvenzantrag.
+/-- § 154: Kann das Gericht nach Ermessen versagen? `gegenVerhaeltnisse`: Die Begünstigungen stehen in Widerspruch zu den Verhältnissen des Schuldners. `gegenInteresse`: Der Plan widerspricht dem gemeinsamen Interesse der Gläubiger; Forderungen aus Eigenkapital ersetzenden Leistungen zählen dabei nicht. `promille`: die Quote. `eigeneSchuld`: Dass es so wenig ist, liegt an Unredlichkeit, Leichtsinn, übermäßigem Aufwand oder einem verzögerten Insolvenzantrag.
     * @key p154/t1
     * @key p154/z1
     * @key p154/z2
@@ -183,6 +184,8 @@ inductive Entscheidung where
   | versagen
   /-- Es kann versagen oder bestätigen. -/
   | ermessen
+  /-- Es kann schon jetzt versagen oder zuwarten; bestätigen kann es noch nicht. -/
+  | versagenOderZuwarten
   /-- Es wartet, bis die Voraussetzungen des § 152a erfüllt sind. -/
   | zuwarten
   /-- Nicht geklärt. -/
@@ -196,17 +199,17 @@ inductive Entscheidung where
     * @nicht-modelliert p152/abs2: Inhalt des Beschlusses.
     * @nicht-modelliert p152/abs3/satz1: Bekanntmachung und Zustellung. -/
 def entscheidung (zwingend kann : Wertung) (s : Stand) : Entscheidung :=
-  if zwingend = .ja || s.bedingungen.any (· = .versaeumt) then .versagen
+  if zwingend = .ja || s.bedingungen.any (· = .versaeumt) || (s.bestimmt && s.deckung = .gestundet) then .versagen
   else if zwingend = .offen || kann = .offen then .offen
   else match s.erfuellt with
-    | .nein => .zuwarten
+    | .nein => if kann = .ja then .versagenOderZuwarten else .zuwarten
     | .offen => .offen
     | .ja => if kann = .ja then .ermessen else .bestaetigen
 
-/-- Der Reihe nach: Grund zur Versagung, Ermessen, offenes Honorar, versäumte Bedingung. -/
+/-- Ein Grund nach § 153, gestundetes Honorar und eine versäumte Bedingung führen zur Versagung. Fehlt sonst noch Geld, wird gewartet. -/
 theorem io_plan_entscheidung :
     let s : Stand := ⟨true, .gezahlt, true, true, []⟩
-    entscheidung .nein .nein s = .bestaetigen ∧ entscheidung .ja .nein s = .versagen ∧ entscheidung .nein .ja s = .ermessen ∧ entscheidung .nein .nein { s with deckung := .gestundet } = .zuwarten ∧ entscheidung .nein .nein { s with bedingungen := [.ausstaendig] } = .zuwarten ∧ entscheidung .nein .nein { s with bedingungen := [.versaeumt] } = .versagen ∧
+    entscheidung .nein .nein s = .bestaetigen ∧ entscheidung .ja .nein s = .versagen ∧ entscheidung .nein .ja s = .ermessen ∧ entscheidung .nein .nein { s with deckung := .gestundet } = .versagen ∧ entscheidung .nein .nein { s with deckung := .gestundet, bestimmt := false } = .zuwarten ∧ entscheidung .nein .nein { s with deckung := .nurVermoegen } = .zuwarten ∧ entscheidung .nein .ja { s with masseGezahlt := false } = .versagenOderZuwarten ∧ entscheidung .nein .nein { s with bedingungen := [.ausstaendig] } = .zuwarten ∧ entscheidung .nein .nein { s with bedingungen := [.versaeumt] } = .versagen ∧
     entscheidung .offen .nein s = .offen ∧ entscheidung .nein .offen s = .offen ∧ entscheidung .nein .nein { s with deckung := .verzicht } = .offen := by
   decide
 

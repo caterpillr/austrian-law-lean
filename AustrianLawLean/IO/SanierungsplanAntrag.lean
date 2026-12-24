@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.ZPO.FristenFestsetzung
@@ -20,9 +21,9 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Quote in Prom
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 140 0/6, § 141 3/5, § 142 2/1; VwGH und VfGH zur IO: je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet, der Plan hieß dort Zwangsausgleich. Im Volltext gelesen: 8 Ob 123/11p, 8 Ob 10/22m, 8 Ob 327/99t, 8 Ob 70/11v, 8 Ob 75/24y, OLG Wien 6 R 161/24a, 6 R 176/24g, 6 R 199/26t, 6 R 221/26b (alle vier zu § 141 Abs 2 Z 6).
 
-* **OGH 8 Ob 123/11p, RS0127558** (2011): § 142 Z 3 erster Fall meint, dass »ein früherer Sanierungsplan von den Gläubigern bereits abgelehnt wurde«. Maßstab sind die »gemeinsamen Interessen der Gläubiger«; das Gericht hat einen »(gebundener) Ermessensspielraum«. Die Gründe des § 154 gelten in der Vorprüfung nicht.
+* **OGH 8 Ob 123/11p, RS0127558** (2011): § 142 Z 3 erster Fall meint, dass »ein früherer Sanierungsplan von den Gläubigern bereits abgelehnt wurde«. Für den dritten Fall verlangt sie beiläufig »einen rechtskräftigen Versagungsbeschluss«. Maßstab sind die »gemeinsamen Interessen der Gläubiger«; das Gericht hat einen »(gebundener) Ermessensspielraum«. Die Gründe des § 154 gelten in der Vorprüfung nicht.
 * **OGH 8 Ob 10/22m, RS0134010** (2022): Zwischen der Krida und der jetzigen Insolvenz muss ein »(wirtschaftlicher) Zusammenhang« bestehen.
-* **OGH 8 Ob 327/99t, RS0113705, RS0113712** (zur KO, 2000): Für juristische Personen stellen die vertretungsbefugten Organe den Antrag; ob sie intern zugestimmt bekommen haben, ist »belanglos«. Das Gericht darf eine Verbesserung auftragen.
+* **OGH 8 Ob 327/99t, RS0113705, RS0113712** (zur KO, 2000): Für juristische Personen stellen die vertretungsbefugten Organe den Antrag; dürfen sie nach der Satzung nur gemeinsam vertreten, müssen sie ihn gemeinsam stellen. Ob sie intern zugestimmt bekommen haben, ist »belanglos«. Das Gericht darf eine Verbesserung auftragen.
 * **OLG Wien 6 R 161/24a, 6 R 176/24g, RW0001112** (2024), **6 R 199/26t** und **6 R 221/26b** (2026): Der Antrag muss auch sagen, woher das Geld kommen soll. Eine Bescheinigung ist nicht nötig. Dass die Erfüllung bloß überwiegend unwahrscheinlich ist, macht den Antrag nicht unzulässig; »muss von der offensichtlichen Unerfüllbarkeit« ausgegangen werden, wenn die Quote auch bei günstigster Betrachtung nicht darstellbar ist.
 * **OGH RS0127774** (8 Ob 70/11v, 8 Ob 75/24y): Hebt die zweite Instanz die Zurückweisung auf, können der Verwalter und einzelne Gläubiger nicht zum OGH.
 
@@ -37,7 +38,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 140 0/6, § 141 3/5, 
 ## Auslegung
 
 * **„in den letzten fünf Jahren“** (§ 142 Z 1): Das Gesetz sagt nicht, von welchem Tag zurückgerechnet wird. Das Modell rechnet vom Antrag und von der Entscheidung; gehen die Antworten auseinander, ist es offen (`inFuenfJahren`).
-* **Zahlungsfrist** (§ 141 Abs 1): Gerechnet ab dem Tag der Annahme; der gleiche Kalendertag zwei oder fünf Jahre später zählt noch.
+* **Zahlungsfrist** (§ 141 Abs 1): Gerechnet ab dem Tag der Annahme; der gleiche Kalendertag zwei oder fünf Jahre später zählt noch, und wenn er auf einen Samstag, Sonntag oder Feiertag fällt, der nächste Werktag (`Grundlagen.Fristende`).
+* **Verurteilung am selben Tag** (§ 141 Abs 2 Z 2): Das Gesetz verlangt sie „nach Eintritt der Zahlungsunfähigkeit“. Fällt beides auf einen Tag, ist es `offen`.
 * **Gemeinsames Interesse** bei § 142 Z 1 und 2: 8 Ob 123/11p betraf nur Z 3. Die Begründung stützt sich allgemein auf das Ermessen nach § 142; das Modell nimmt den Maßstab daher für alle drei Fälle.
 * **Als zurückgezogen geltender Antrag** (§ 145 Abs 3): Er ist im Modell ein zurückgezogener.
 
@@ -64,6 +66,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 140 0/6, § 141 3/5, 
 ## Zeitlicher Bereich
 
 * §§ 140 bis 142 gelten so, wenn der Antrag auf einen Sanierungsplan nach dem 30. Juni 2010 bei Gericht eingelangt ist (§ 273 Abs 5, `NOR40118062`; `neuesRecht`). Für ältere Anträge galt die KO mit dem Zwangsausgleich (§ 140 `NOR12039517`, § 141 `NOR40045385`, § 142 `NOR12023384`). Die übrigen Funktionen kennen diesen Stichtag nicht.
+* § 142 Z 2 in der alten Fassung (Ausgleichsverfahren in den letzten fünf Jahren) gilt daneben für alle Verfahren weiter, „die vor dem 1. Juli 2015 eröffnet werden“ (§ 273 Abs 5 Satz 2; `alteZiffer2`, `zurueckweisungsgrund`).
 
 ## Nicht modelliert
 
@@ -72,11 +75,12 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 140 0/6, § 141 3/5, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 140, 141, 142 IO (Antrag, Zahlungsfrist, Verurteilung, Unerfüllbarkeit, Vorprüfung), OGH 8 Ob 123/11p, 8 Ob 10/22m, OLG Wien 6 R 221/26b | `io_plan_stichtag`, `io_plan_antragsteller`, `io_plan_angaben`, `io_plan_innehalten`, `io_plan_zahlungsfrist`, `io_plan_krida`, `io_plan_unerfuellbar`, `io_plan_fuenf_jahre`, `io_plan_vorpruefung`, `io_plan_zurueckweisen`
+-- Modultabelle: §§ 140, 141, 142 IO (Antrag, Zahlungsfrist, Verurteilung, Unerfüllbarkeit, Vorprüfung), OGH 8 Ob 123/11p, 8 Ob 10/22m, OLG Wien 6 R 221/26b | `io_plan_stichtag`, `io_plan_antragsteller`, `io_plan_angaben`, `io_plan_innehalten`, `io_plan_zahlungsfrist`, `io_plan_zahlungsfrist_monate`, `io_plan_krida`, `io_plan_unerfuellbar`, `io_plan_fuenf_jahre`, `io_plan_vorpruefung`, `io_plan_alter_ausgleich`, `io_plan_zurueckweisen`
 
 namespace AustrianLawLean.IO.SanierungsplanAntrag
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Glaeubigerausschuss (ausschussOderGericht)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
@@ -96,7 +100,7 @@ theorem io_plan_stichtag : neuesRecht ⟨2010, 6, 30⟩ = false ∧ neuesRecht �
 inductive Antragsteller where
   /-- Der Schuldner selbst, eine natürliche Person. -/
   | schuldner
-  /-- Ein Organ einer juristischen Person. `vertretungsbefugt`: Es darf sie nach außen vertreten. `internGenehmigt`: Ein intern nötiger Beschluss liegt vor. -/
+  /-- Wer für eine juristische Person handelt. `vertretungsbefugt`: Es handeln so viele Organmitglieder gemeinsam, wie es die Satzung für die Vertretung verlangt. `internGenehmigt`: Ein intern nötiger Beschluss liegt vor. -/
   | organ (vertretungsbefugt internGenehmigt : Bool)
   /-- Ein Gläubiger oder der Insolvenzverwalter. -/
   | andere
@@ -151,25 +155,31 @@ theorem io_plan_innehalten : innehalten false true (some true) = .besteht ∧ in
     * @key p141/abs1/satz3
     * @nicht-modelliert p141/abs1/satz2: Mindestquote, siehe `IO.Sanierung.angebotZulaessig`.
     * @nicht-modelliert p141/abs3: Juristische Personen, siehe `IO.Sanierung.antragUnzulaessig`. -/
-def inDerZahlungsfrist (annahme letzteZahlung : Datum) (privat : Bool) : Bool := Datum.le letzteZahlung (annahme.plusJahre (if privat then 5 else 2))
+def inDerZahlungsfrist (annahme letzteZahlung : Datum) (privat : Bool) : Wertung := (Fristfunktion.zivilrecht.ende (argKalender .offen) (annahme.plusJahre (if privat then 5 else 2)).toTag).rechtzeitig letzteZahlung.toTag
 
-/-- Angenommen am 10. März 2027: Firmen zahlen bis 10. März 2029, Private bis 10. März 2032. -/
+/-- Angenommen am 10. März 2027: Private zahlen bis 10. März 2032. Bei Firmen ist der 10. März 2029 ein Samstag, es geht also noch bis Montag, 12. März. Angenommen am 11. März 2027: Der 11. März 2029 ist ein Sonntag, das Ende ist auch der 12. Angenommen am 30. März 2027, zwei Jahre später ist Karfreitag: Für den Dienstag nach Ostern ist es offen. -/
 theorem io_plan_zahlungsfrist :
     let z := inDerZahlungsfrist ⟨2027, 3, 10⟩
-    z ⟨2029, 3, 10⟩ false = true ∧ z ⟨2029, 3, 11⟩ false = false ∧ z ⟨2032, 3, 10⟩ true = true ∧ z ⟨2032, 3, 11⟩ true = false := by
-  decide
+    z ⟨2029, 3, 12⟩ false = .ja ∧ z ⟨2029, 3, 13⟩ false = .nein ∧ z ⟨2032, 3, 10⟩ true = .ja ∧ z ⟨2032, 3, 11⟩ true = .nein ∧ inDerZahlungsfrist ⟨2027, 3, 11⟩ ⟨2029, 3, 12⟩ false = .ja ∧ inDerZahlungsfrist ⟨2027, 3, 30⟩ ⟨2029, 3, 30⟩ false = .ja ∧ inDerZahlungsfrist ⟨2027, 3, 30⟩ ⟨2029, 4, 3⟩ false = .offen := by
+  decide +kernel
+
+/-- Dieselben Grenzen wie in `IO.Sanierung.angebotZulaessig`, das in Monaten rechnet: 24 Monate für alle, 60 für Private. -/
+theorem io_plan_zahlungsfrist_monate :
+    let gleich := fun (monate : Nat) (privat : Bool) => inDerZahlungsfrist ⟨2027, 3, 10⟩ ((⟨2027, 3, 10⟩ : Datum).plusMonate monate) privat = Wertung.ofBool (Sanierung.angebotZulaessig ⟨200, monate, privat⟩)
+    gleich 24 false ∧ gleich 25 false ∧ gleich 25 true ∧ gleich 60 true ∧ gleich 61 true := by
+  decide +kernel
 
 /-- § 141 Abs 2 Z 2 mit 8 Ob 10/22m: Hindert eine rechtskräftige Verurteilung wegen betrügerischer Krida den Plan? `zahlungsunfaehig`: Tag, an dem der Schuldner zahlungsunfähig wurde. `verurteilt`: Tag, an dem die Verurteilung rechtskräftig wurde. `zusammenhang`: Die Taten hängen wirtschaftlich mit dieser Insolvenz zusammen.
     * @key p141/abs2/z2 -/
-def kridaHindert (zahlungsunfaehig verurteilt : Datum) (zusammenhang : Wertung) : Ausgang := ausschlussWenn ((Wertung.ofBool (Datum.le zahlungsunfaehig verurteilt)).und zusammenhang)
+def kridaHindert (zahlungsunfaehig verurteilt : Datum) (zusammenhang : Wertung) : Ausgang := ausschlussWenn ((if zahlungsunfaehig = verurteilt then Wertung.offen else Wertung.ofBool (Datum.lt zahlungsunfaehig verurteilt)).und zusammenhang)
 
 /-- Eine Verurteilung wegen einer ganz anderen Firmenpleite schadet nicht. -/
 theorem io_plan_krida :
     let k := kridaHindert ⟨2027, 1, 10⟩
-    k ⟨2027, 5, 1⟩ .ja = .ausgeschlossen ∧ k ⟨2027, 5, 1⟩ .nein = .nichtGeregelt ∧ k ⟨2027, 5, 1⟩ .offen = .offen ∧ k ⟨2027, 1, 9⟩ .ja = .nichtGeregelt ∧ k ⟨2027, 1, 10⟩ .ja = .ausgeschlossen := by
+    k ⟨2027, 5, 1⟩ .ja = .ausgeschlossen ∧ k ⟨2027, 5, 1⟩ .nein = .nichtGeregelt ∧ k ⟨2027, 5, 1⟩ .offen = .offen ∧ k ⟨2027, 1, 9⟩ .ja = .nichtGeregelt ∧ k ⟨2027, 1, 11⟩ .ja = .ausgeschlossen ∧ k ⟨2027, 1, 10⟩ .ja = .offen ∧ k ⟨2027, 1, 10⟩ .nein = .nichtGeregelt := by
   decide
 
-/-- Wie die Aussichten stehen, dass der Plan erfüllt wird. -/
+/-- Wie die Aussichten stehen, dass der Plan erfüllt wird. Forderungen aus Eigenkapital ersetzenden Leistungen zählen dabei nicht (§ 141 Abs 2 Z 6). -/
 inductive Aussicht where
   /-- Auch bei günstigster Betrachtung ist die Quote nicht aufzubringen. -/
   | aussichtslos
@@ -225,18 +235,28 @@ def FruehererPlan.grund : FruehererPlan → Bool
   | .zurueckgezogen nachBekanntmachung => nachBekanntmachung
   | .nichtBestaetigt rechtskraeftig => rechtskraeftig
 
-/-- § 142: Liegt einer der drei Gründe vor? `fruehereVerfahren`: Tage, an denen ein Insolvenzverfahren eröffnet oder mangels Vermögens nicht eröffnet wurde. `ueberblick`: Die geschäftlichen Aufzeichnungen geben einen hinreichenden Überblick.
+/-- § 273 Abs 5 Satz 2: Zählt auch ein Ausgleichsverfahren nach der Ausgleichsordnung? `eroeffnet`: Tag, an dem dieses Insolvenzverfahren eröffnet wurde. Nur bei Verfahren, die vor dem 1. Juli 2015 eröffnet wurden, gilt § 142 Z 2 in der alten Fassung weiter. -/
+def alteZiffer2 (eroeffnet : Datum) : Bool := Datum.lt eroeffnet ⟨2015, 7, 1⟩
+
+/-- § 142 mit § 273 Abs 5 Satz 2: Liegt einer der Gründe vor? `fruehereVerfahren`: Tage, an denen ein Insolvenzverfahren eröffnet oder mangels Vermögens nicht eröffnet wurde. `ausgleichsverfahren`: Tage, an denen ein Ausgleichsverfahren eingestellt oder beendet wurde. `ueberblick`: Die geschäftlichen Aufzeichnungen geben einen hinreichenden Überblick.
     * @key p142/z1
     * @key p142/z2
     * @key p142/z3 -/
-def zurueckweisungsgrund (antrag entscheidung : Datum) (fruehereVerfahren : List Datum) (ueberblick : Wertung) (plaene : List FruehererPlan) : Wertung :=
-  ((fruehereVerfahren.map (inFuenfJahren · antrag entscheidung)).foldr Wertung.oder .nein).oder (ueberblick.nicht.oder (Wertung.ofBool (plaene.any (·.grund))))
+def zurueckweisungsgrund (eroeffnet antrag entscheidung : Datum) (fruehereVerfahren ausgleichsverfahren : List Datum) (ueberblick : Wertung) (plaene : List FruehererPlan) : Wertung :=
+  let fruehere := fruehereVerfahren ++ (if alteZiffer2 eroeffnet then ausgleichsverfahren else [])
+  ((fruehere.map (inFuenfJahren · antrag entscheidung)).foldr Wertung.oder .nein).oder (ueberblick.nicht.oder (Wertung.ofBool (plaene.any (·.grund))))
 
 /-- Jeder Grund für sich genügt. Ein Rückzug vor der Bekanntmachung schadet nicht. -/
 theorem io_plan_vorpruefung :
-    let g := zurueckweisungsgrund ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩
+    let g := fun fruehere => zurueckweisungsgrund ⟨2027, 1, 10⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ fruehere []
     g [] .ja [] = .nein ∧ g [⟨2024, 1, 1⟩] .ja [] = .ja ∧ g [⟨2015, 1, 1⟩] .ja [] = .nein ∧ g [⟨2015, 1, 1⟩, ⟨2022, 3, 15⟩] .ja [] = .offen ∧ g [] .nein [] = .ja ∧ g [] .offen [] = .offen ∧
     g [] .ja [.abgelehnt] = .ja ∧ g [] .ja [.zurueckgezogen true] = .ja ∧ g [] .ja [.zurueckgezogen false] = .nein ∧ g [] .ja [.nichtBestaetigt true] = .ja ∧ g [] .ja [.nichtBestaetigt false] = .nein := by
+  decide
+
+/-- Ausgleichsverfahren am 1. Dezember 2010 beendet. In einem Verfahren, das am 30. Juni 2015 eröffnet wurde, ist es ein Grund, in einem vom 1. Juli 2015 nicht mehr. -/
+theorem io_plan_alter_ausgleich :
+    let g := fun eroeffnet => zurueckweisungsgrund eroeffnet ⟨2015, 8, 1⟩ ⟨2015, 9, 1⟩ [] [⟨2010, 12, 1⟩] .ja []
+    g ⟨2015, 6, 30⟩ = .ja ∧ g ⟨2015, 7, 1⟩ = .nein := by
   decide
 
 /-- § 142 mit 8 Ob 123/11p und § 90: Kann das Gericht den Antrag zurückweisen? `gegenGemeinsamesInteresse`: Das Verfahren über den Plan widerspricht aus diesem Grund dem gemeinsamen Interesse der Gläubiger. Die beiden letzten Angaben wie bei `innehalten`.

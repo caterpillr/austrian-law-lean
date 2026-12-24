@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.IO.Aufrechnung
 import AustrianLawLean.IO.Glaeubigerversammlung
 import AustrianLawLean.IO.Sanierung
@@ -26,7 +27,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 143 0/3, § 144 0/2, 
 * **OGH 8 Ob 9/22i, RS0133944** (2022): Wurde die Tagsatzung rechtzeitig öffentlich bekannt gemacht, »ist eine Verletzung der Pflicht zur besonderen Ladung sanktionslos«. Kommt der Schuldner nicht, gilt der Antrag als zurückgezogen, auch ohne Anwalt und ohne Belehrung.
 * **OGH 8 Ob 104/08i, RS0124277** (zur KO, 2008), **8 Ob 102/21i** (2022): Wessen Forderung festgestellt ist, der hat ein gesetzliches Stimmrecht; eine Entscheidung darüber ist »weder erforderlich noch geboten«.
 * **OGH 8 Ob 133/17t** (2017): Die drei Gründe des § 148a stehen für sich. Nach dem zweiten und dritten kann mehrmals vertagt werden. Ob über denselben Plan ein drittes Mal abgestimmt werden darf, ließ der OGH offen.
-* **OGH 8 Ob 237/98f, RS0112862** (zur KO, 1999): Die neue Tagsatzung ist bekannt zu machen; eine Nachricht vom Vertreter des Schuldners genügt nicht. **RS0065262** (zur KO): Wer die Ladung wirklich bekommen hat, kann sich auf den Formfehler nicht berufen.
+* **OGH 8 Ob 237/98f, RS0112862** (zur KO, 1999): Die neue Tagsatzung ist bekannt zu machen; eine Nachricht vom Vertreter des Schuldners genügt jedenfalls nicht, »wenn nicht einmal behauptet wird, dass die Vorschrift des § 113 ZPO eingehalten wurde«; sie hat auch »nicht das Gewicht einer gerichtlichen Ladung oder Bekanntmachung«. **RS0065262** (zur KO): Wer die Ladung wirklich bekommen hat, kann sich auf den Formfehler nicht berufen.
 * **OGH RS0065248** (zur KO): Wird nur eine der Mehrheiten erreicht, hat der Schuldner Anspruch auf Vertagung; ohne Anwalt soll ihn das Gericht darauf hinweisen.
 * **OGH 8 Ob 162/09w, RS0126288** (zum Zahlungsplan nach der KO, 2010): Der Schuldner kann nach dem Ausbleiben noch einen neuen Vorschlag machen.
 
@@ -44,6 +45,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 143 0/3, § 144 0/2, 
 * **Sechs Monate** (§ 148): Tag des Erwerbs und Tag der Eröffnung werden wie in `IO.Aufrechnung.frueherAlsSechsMonate` verglichen; dort ist auch der Grenztag erklärt.
 * **Ausnahme für den Kauf von Fremden** (§ 148 Satz 2): Sie betrifft nahe Angehörige. Ein Rechtsnachfolger hat seine Forderung von einem Angehörigen, für ihn passt sie nicht.
 * **Entschuldigter Schuldner ohne Vertreter** (§ 145 Abs 3): Das Gesetz sagt nur, wann die Vertretung zulässig ist; das Modell antwortet `offen`.
+* **Rechnung 14 Tage vor der Tagsatzung** (§ 145b Abs 1 Z 1): Die Frist wird zurückgerechnet. Fällt ihr Ende auf einen Sonntag oder Feiertag, ist offen, ob der Werktag davor maßgeblich ist (`Grundlagen.Fristende`). Die vier Wochen und die 14 Tage nach Abs 2 enden dagegen erst am nächsten Werktag (§ 126 Abs 2 ZPO).
+* **Fehlender Bericht des Verwalters** (§ 146): Das Gesetz knüpft daran keine Folge; er kann ein Mangel nach § 153 Z 2 sein.
+* **Ausbleiben ohne Bekanntmachung und Ladung** (§ 145 Abs 3): `offen`; 8 Ob 9/22i sagt nur, dass die Bekanntmachung genügt.
 * **14 Tage für die Bemängelung** (§ 145b Abs 2): Der Beginn steht nicht im Gesetz. Das Modell verlangt den Tag als Eingabe.
 
 ## Zeitlicher Bereich
@@ -67,7 +71,7 @@ open AustrianLawLean.IO.Aufrechnung (frueherAlsSechsMonate)
 open AustrianLawLean.IO.Glaeubigerversammlung (Erwerb stimmrecht)
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
-open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Wer stimmt mit, und wie oft (§§ 143, 144) -/
@@ -107,18 +111,18 @@ theorem io_plan_gemeinschaft : gemeinschaftsstimmen true true 3 = 1 ∧ gemeinsc
 
 /-! ## Die Tagsatzung (§§ 145, 145a, 146) -/
 
-/-- §§ 145 Abs 1, 145a, 146: Darf abgestimmt werden? `bericht`: Der Verwalter hat berichtet. `zugelassen`: Ergebnis zu einem geänderten Vorschlag, siehe `geaendert`; bei unverändertem Plan `.besteht`.
+/-- §§ 145 Abs 1, 145a, 146: Darf abgestimmt werden? `bericht`: Der Verwalter hat berichtet; fehlt der Bericht, nennt das Gesetz keine Folge, und es kommt darauf an, ob der Mangel erheblich ist (`IO.SanierungsplanBestaetigung.zuVersagen`). `zugelassen`: Ergebnis zu einem geänderten Vorschlag, siehe `geaendert`; bei unverändertem Plan `.besteht`.
     * @key p145/abs1/satz1
     * @key p146/t1
     * @nicht-modelliert p145/abs1/satz2: Verbindung mit der Rechnungslegungstagsatzung.
     * @nicht-modelliert p145/abs2: Bekanntmachung, Ladungen und Abschriften im Einzelnen. -/
 def abstimmungZulaessig (pruefungstagsatzung tagsatzung : Datum) (bericht : Bool) (zugelassen : Ausgang) : Ausgang :=
-  if Datum.lt tagsatzung pruefungstagsatzung || !bericht then .ausgeschlossen else zugelassen
+  if Datum.lt tagsatzung pruefungstagsatzung then .ausgeschlossen else if !bericht && zugelassen = .besteht then .nichtGeregelt else zugelassen
 
-/-- Am Tag der Prüfungstagsatzung geht es schon, vorher nicht, und nie ohne Bericht. -/
+/-- Am Tag der Prüfungstagsatzung geht es schon, vorher nicht. -/
 theorem io_plan_ablauf :
     let a := abstimmungZulaessig ⟨2027, 5, 10⟩
-    a ⟨2027, 5, 10⟩ true .besteht = .besteht ∧ a ⟨2027, 5, 9⟩ true .besteht = .ausgeschlossen ∧ a ⟨2027, 5, 11⟩ false .besteht = .ausgeschlossen ∧ a ⟨2027, 5, 11⟩ true .ausgeschlossen = .ausgeschlossen := by
+    a ⟨2027, 5, 10⟩ true .besteht = .besteht ∧ a ⟨2027, 5, 9⟩ true .besteht = .ausgeschlossen ∧ a ⟨2027, 5, 11⟩ false .besteht = .nichtGeregelt ∧ a ⟨2027, 5, 11⟩ false .ausgeschlossen = .ausgeschlossen ∧ a ⟨2027, 5, 11⟩ true .ausgeschlossen = .ausgeschlossen := by
   decide
 
 /-- Wer für den Schuldner zur Tagsatzung kommt. -/
@@ -137,26 +141,24 @@ inductive Folge where
   | verhandeln
   /-- Der Antrag gilt als zurückgezogen. -/
   | zurueckgezogen
-  /-- Die Tagsatzung war nicht ordentlich angekündigt; die Folge tritt nicht ein. -/
-  | nichtAngekuendigt
   /-- Nicht geklärt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 145 Abs 3 mit 8 Ob 9/22i: `bekanntGemacht`: Die Tagsatzung war rechtzeitig öffentlich bekannt gemacht. `entschuldigt`: Der Schuldner war aus wichtigen Gründen verhindert, und das Gericht hat sein Ausbleiben für gerechtfertigt erklärt.
+/-- § 145 Abs 3 mit 8 Ob 9/22i: `angekuendigt`: Die Tagsatzung war rechtzeitig öffentlich bekannt gemacht, oder der Schuldner hat eine Ladung des Gerichts bekommen. `entschuldigt`: Der Schuldner war aus wichtigen Gründen verhindert, und das Gericht hat sein Ausbleiben für gerechtfertigt erklärt.
     * @key p145/abs3/satz1
     * @key p145/abs3/satz2
     * @key p145/abs3/satz3 -/
-def ausbleiben (e : Erscheinen) (bekanntGemacht entschuldigt : Bool) : Folge :=
+def ausbleiben (e : Erscheinen) (angekuendigt entschuldigt : Bool) : Folge :=
   match e with
   | .persoenlich => .verhandeln
-  | .vertreter => if entschuldigt then .verhandeln else if bekanntGemacht then .zurueckgezogen else .nichtAngekuendigt
-  | .niemand => if !bekanntGemacht then .nichtAngekuendigt else if entschuldigt then .offen else .zurueckgezogen
+  | .vertreter => if entschuldigt then .verhandeln else if angekuendigt then .zurueckgezogen else .offen
+  | .niemand => if angekuendigt && !entschuldigt then .zurueckgezogen else .offen
 
-/-- Den Anwalt allein zu schicken genügt nur mit Entschuldigung. -/
+/-- Den Anwalt allein zu schicken genügt nur mit Entschuldigung. Hat der Schuldner weder durch Bekanntmachung noch durch Ladung von der Tagsatzung erfahren können, ist die Folge offen. -/
 theorem io_plan_ausbleiben :
-    ausbleiben .persoenlich true false = .verhandeln ∧ ausbleiben .vertreter true false = .zurueckgezogen ∧ ausbleiben .vertreter true true = .verhandeln ∧ ausbleiben .vertreter false false = .nichtAngekuendigt ∧ ausbleiben .vertreter false true = .verhandeln ∧
-    ausbleiben .niemand true false = .zurueckgezogen ∧ ausbleiben .niemand true true = .offen ∧ ausbleiben .niemand false false = .nichtAngekuendigt ∧ ausbleiben .niemand false true = .nichtAngekuendigt := by
+    ausbleiben .persoenlich true false = .verhandeln ∧ ausbleiben .vertreter true false = .zurueckgezogen ∧ ausbleiben .vertreter true true = .verhandeln ∧ ausbleiben .vertreter false false = .offen ∧ ausbleiben .vertreter false true = .verhandeln ∧
+    ausbleiben .niemand true false = .zurueckgezogen ∧ ausbleiben .niemand true true = .offen ∧ ausbleiben .niemand false false = .offen ∧ ausbleiben .niemand false true = .offen := by
   decide
 
 /-- § 145a: Darf über einen in der Tagsatzung geänderten oder neuen Plan abgestimmt werden? `alleAnwesend`: Alle stimmberechtigten Insolvenzgläubiger sind da. `unguenstiger`: Er ist für die Gläubiger ungünstiger.
@@ -173,21 +175,23 @@ theorem io_plan_aendern : geaendert false .nein = .besteht ∧ geaendert false .
     * @key p145b/abs1/z1
     * @nicht-modelliert p145b/abs1/satz1: Einleitungssatz.
     * @nicht-modelliert p145b/abs1/z2: Ergänzung in der Tagsatzung. -/
-def rechnungRechtzeitig (rechnung tagsatzung : Datum) : Bool := Datum.le (rechnung.plusTage 14) tagsatzung
+def rechnungRechtzeitig (rechnung tagsatzung : Datum) : Wertung := (Fristfunktion.rueckwaerts.ende (argKalender .offen) (tagsatzung.toTag - 14)).rechtzeitig rechnung.toTag
 
-/-- Tagsatzung am 15. Juni 2027: Rechnung bis 1. Juni. -/
-theorem io_plan_rechnung : rechnungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = true ∧ rechnungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = false := by
+/-- Tagsatzung am 15. Juni 2027: Rechnung bis 1. Juni. Tagsatzung am 9. November: Der 26. Oktober ist ein Feiertag; ob es am Feiertag selbst noch reicht, ist offen, am 25. reicht es. -/
+theorem io_plan_rechnung :
+    rechnungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja ∧ rechnungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = .nein ∧ rechnungRechtzeitig ⟨2027, 10, 26⟩ ⟨2027, 11, 9⟩ = .offen ∧ rechnungRechtzeitig ⟨2027, 10, 25⟩ ⟨2027, 11, 9⟩ = .ja := by
   decide +kernel
 
 /-- § 145b Abs 2 Satz 1: Muss der Verwalter für die Zeit bis zur Rechtskraft noch eine Rechnung legen? `beantragt`: Der Schuldner hat es in der Tagsatzung beantragt. `verlangt`: Tag, an dem das Gericht es verlangt.
     * @key p145b/abs2/satz1 -/
 def weitereRechnung (beantragt : Bool) (rechtskraft : Datum) (verlangt : Option Datum) : Ausgang :=
-  if beantragt || verlangt.any (fun v => Datum.le v (rechtskraft.plusTage 28)) then .besteht else .ausgeschlossen
+  if beantragt || verlangt.any (fun v => v.toTag ≤ tagesfristEnde (argKalender .offen) rechtskraft.toTag 28) then .besteht else .ausgeschlossen
 
-/-- Rechtskraft am 1. Juli 2027: Das Gericht kann es bis 29. Juli verlangen. -/
+/-- Rechtskraft am 1. Juli 2027: Das Gericht kann es bis 29. Juli verlangen. Rechtskraft am Samstag, 10. Juli: Die vier Wochen enden am Samstag, 7. August, es geht also bis Montag, 9. August. Rechtskraft am 28. September: Der 26. Oktober ist ein Feiertag, es zählt noch der 27. -/
 theorem io_plan_nachrechnung :
     let r := ⟨2027, 7, 1⟩
-    weitereRechnung true r none = .besteht ∧ weitereRechnung false r none = .ausgeschlossen ∧ weitereRechnung false r (some ⟨2027, 7, 29⟩) = .besteht ∧ weitereRechnung false r (some ⟨2027, 7, 30⟩) = .ausgeschlossen := by
+    weitereRechnung true r none = .besteht ∧ weitereRechnung false r none = .ausgeschlossen ∧ weitereRechnung false r (some ⟨2027, 7, 29⟩) = .besteht ∧ weitereRechnung false r (some ⟨2027, 7, 30⟩) = .ausgeschlossen ∧
+    weitereRechnung false ⟨2027, 7, 10⟩ (some ⟨2027, 8, 9⟩) = .besteht ∧ weitereRechnung false ⟨2027, 7, 10⟩ (some ⟨2027, 8, 10⟩) = .ausgeschlossen ∧ weitereRechnung false ⟨2027, 9, 28⟩ (some ⟨2027, 10, 27⟩) = .besteht := by
   decide +kernel
 
 /-- § 145b Abs 2 Satz 2: Muss das Gericht über diese weitere Rechnung entscheiden? `beginn`: Tag, ab dem die 14 Tage laufen. `bemaengelt`: Tag, an dem der Schuldner Mängel rügt.
@@ -197,7 +201,7 @@ def ueberRechnungEntscheiden (beginn : Datum) (bemaengelt : Option Datum) : Ausg
   if bemaengelt.any (fun b => b.toTag ≤ tagesfristEnde (argKalender .offen) beginn.toTag 14) then .besteht else .ausgeschlossen
 
 /-- Nur auf rechtzeitige Rüge. -/
-theorem io_plan_bemaengeln : ueberRechnungEntscheiden ⟨2027, 6, 1⟩ (some ⟨2027, 6, 15⟩) = .besteht ∧ ueberRechnungEntscheiden ⟨2027, 6, 1⟩ (some ⟨2027, 6, 16⟩) = .ausgeschlossen ∧ ueberRechnungEntscheiden ⟨2027, 6, 1⟩ none = .ausgeschlossen := by
+theorem io_plan_bemaengeln : ueberRechnungEntscheiden ⟨2027, 6, 1⟩ (some ⟨2027, 6, 15⟩) = .besteht ∧ ueberRechnungEntscheiden ⟨2027, 6, 1⟩ (some ⟨2027, 6, 16⟩) = .ausgeschlossen ∧ ueberRechnungEntscheiden ⟨2027, 6, 1⟩ none = .ausgeschlossen ∧ ueberRechnungEntscheiden ⟨2027, 6, 5⟩ (some ⟨2027, 6, 21⟩) = .besteht := by
   decide +kernel
 
 /-! ## Nahe Angehörige (§ 148) -/
@@ -268,19 +272,24 @@ inductive Nachricht where
   | bekanntmachung
   /-- Durch eine Ladung des Gerichts, die er wirklich bekommen hat. -/
   | ladungErhalten
-  /-- Nur durch eine Mitteilung des Schuldners oder seines Vertreters. -/
-  | vomSchuldner
+  /-- Mündlich in der Tagsatzung, in der er anwesend war, ohne öffentliche Bekanntmachung. -/
+  | nurMuendlich
+  /-- Nur durch eine Mitteilung des Schuldners oder seines Vertreters. `nach113ZPO`: Der Vertreter hat dabei § 113 ZPO eingehalten. -/
+  | vomSchuldner (nach113ZPO : Bool)
   /-- Gar nicht. -/
   | keine
   deriving DecidableEq, Repr
 
-/-- § 148a Abs 2 mit RS0112862 und RS0065262: Muss er die neue Tagsatzung gegen sich gelten lassen?
+/-- § 148a Abs 2 mit RS0112862 und RS0065262: Muss er die neue Tagsatzung gegen sich gelten lassen? Das Gericht hat sie „mündlich bekanntzugeben und öffentlich bekanntzumachen“. Was gilt, wenn nur die mündliche Bekanntgabe geschehen ist, sagt das Gesetz nicht.
     * @key p148a/abs2/satz1
     * @nicht-modelliert p148a/abs2/satz2: Hinweis auf den geänderten Vorschlag. -/
-def neueTagsatzungWirkt (n : Nachricht) : Bool := n = .bekanntmachung || n = .ladungErhalten
+def neueTagsatzungWirkt : Nachricht → Wertung
+  | .bekanntmachung | .ladungErhalten => .ja
+  | .nurMuendlich | .vomSchuldner true => .offen
+  | .vomSchuldner false | .keine => .nein
 
 /-- Der Anruf des Schuldners ersetzt die Bekanntmachung nicht. -/
-theorem io_plan_neue_ladung : neueTagsatzungWirkt .bekanntmachung = true ∧ neueTagsatzungWirkt .ladungErhalten = true ∧ neueTagsatzungWirkt .vomSchuldner = false ∧ neueTagsatzungWirkt .keine = false := by
+theorem io_plan_neue_ladung : neueTagsatzungWirkt .bekanntmachung = .ja ∧ neueTagsatzungWirkt .ladungErhalten = .ja ∧ neueTagsatzungWirkt .nurMuendlich = .offen ∧ neueTagsatzungWirkt (.vomSchuldner true) = .offen ∧ neueTagsatzungWirkt (.vomSchuldner false) = .nein ∧ neueTagsatzungWirkt .keine = .nein := by
   decide
 
 end AustrianLawLean.IO.SanierungsplanTagsatzung

@@ -33,17 +33,17 @@ theorem frage_selbst_hingehen :
     **Antwort:** Ja, wenn die anderen den Plan angenommen haben und das Gericht ihn rechtskräftig bestätigt hat (§ 156 Insolvenzordnung). Wer dagegen gestimmt oder geschwiegen hat, kann die Bestätigung mit Rekurs bekämpfen, meist binnen 14 Tagen ab der Veröffentlichung in der Insolvenzdatei (§ 155). Dafür brauchen Sie einen Grund, etwa einen schweren Fehler im Verfahren oder heimliche Vorteile für einen anderen Gläubiger. Einen Bürgen können Sie weiter auf den ganzen Rest in Anspruch nehmen (§ 151). -/
 theorem frage_dagegen_gestimmt :
     SanierungsplanWirkung.schuldetCent 1000000 200 .insolvenzforderung = 200000 ∧ SanierungsplanBestaetigung.rekursGegenBestaetigung (.insolvenzglaeubiger .widersprochen) = .besteht ∧ SanierungsplanBestaetigung.rekursGegenBestaetigung (.insolvenzglaeubiger .geschwiegen) = .besteht ∧ SanierungsplanBestaetigung.angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 15⟩) = true ∧
-    SanierungsplanBestaetigung.zuVersagen .nein [⟨.nein, .ja⟩] .nein = .ja ∧ SanierungsplanBestaetigung.zuVersagen .nein [] .ja = .ja ∧ SanierungsplanInhalt.vomMithaftendenCent 1000000 200 200000 (.buerge false) = 800000 := by
+    SanierungsplanBestaetigung.zuVersagen .nein [⟨.nein, .ja⟩] .nein = .ja ∧ SanierungsplanBestaetigung.zuVersagen .nein [] .ja = .ja ∧ SanierungsplanInhalt.vomMithaftendenCent 1000000 200 200000 (.buerge none) = 800000 := by
   decide +kernel
 
 /-- **Frage:** Ich habe für den Firmenkredit meines Mannes gebürgt. Seine Firma hat jetzt einen Sanierungsplan mit 20 Prozent. Schulde ich der Bank auch nur 20 Prozent?
-    **Antwort:** Nein. Der Plan hilft der Firma, nicht Ihnen: Die Bank kann von Ihnen verlangen, was nach der Quote offen bleibt (§ 151 Insolvenzordnung). Von der Firma bekommen Sie höchstens den Teil der Quote zurück, den die Bank noch nicht erhalten hat (§ 156). Anders ist es nur, wenn die Bank ausdrücklich zugestimmt hat, dass auch Ihre Haftung sinkt. Lassen Sie die Bürgschaft prüfen, bevor Sie zahlen, etwa von der Schuldenberatung oder einem Anwalt; manche sind ungültig oder können gemäßigt werden. -/
+    **Antwort:** Nein. Der Plan hilft der Firma, nicht Ihnen: Die Bank kann von Ihnen verlangen, was nach der Quote offen bleibt (§ 151 Insolvenzordnung). Solange die Bank nicht ihr ganzes Geld hat, steht ihr auch die Quote der Firma zu; Sie selbst bekommen von der Firma nur, was davon übrig bleibt, und die Quote für Beträge, die Sie schon vor der Eröffnung gezahlt haben (§§ 17, 18, 156). Anders ist es nur, wenn die Bank ausdrücklich zugestimmt hat, dass auch Ihre Haftung sinkt. Lassen Sie die Bürgschaft prüfen, bevor Sie zahlen, etwa von der Schuldenberatung oder einem Anwalt; manche sind ungültig oder können gemäßigt werden. -/
 theorem frage_buergschaft :
-    SanierungsplanInhalt.vomMithaftendenCent 5000000 200 1000000 (.buerge false) = 4000000 ∧ SanierungsplanInhalt.vomMithaftendenCent 5000000 200 1000000 (.buerge true) = 0 ∧ SanierungsplanWirkung.rueckgriffCent 5000000 200 4000000 1000000 = 0 ∧ SanierungsplanWirkung.rueckgriffCent 5000000 200 5000000 0 = 1000000 := by
+    SanierungsplanInhalt.vomMithaftendenCent 5000000 200 1000000 (.buerge none) = 4000000 ∧ SanierungsplanInhalt.vomMithaftendenCent 5000000 200 1000000 (.buerge (some 1500000)) = 1500000 ∧ SanierungsplanWirkung.rueckgriffCent 5000000 200 0 300000 = 0 ∧ SanierungsplanWirkung.rueckgriffCent 5000000 200 0 4000000 = 0 ∧ SanierungsplanWirkung.rueckgriffCent 5000000 200 0 4600000 = 600000 ∧ SanierungsplanWirkung.rueckgriffCent 5000000 200 2000000 0 = 400000 := by
   decide
 
 /-- **Frage:** Eine Firma hat einen Sanierungsplan und zahlt mir die erste Rate nicht. Kann ich jetzt wieder alles verlangen?
-    **Antwort:** Nein, noch nicht. Zuerst müssen Sie die Firma schriftlich mahnen, mit Unterschrift und mindestens 14 Tagen Nachfrist (§ 156a Insolvenzordnung). Nennen Sie den Sanierungsplan und den Betrag, und schreiben Sie, dass sonst die ganze Forderung wieder auflebt. Zahlt sie dann nicht, können Sie den ganzen noch offenen Betrag verlangen; hat sie schon die halbe Quote bezahlt, ist auch die halbe Schuld getilgt. Sehen Sie im Plan nach, ob er eine längere Nachfrist vorsieht, und schicken Sie den Brief eingeschrieben. -/
+    **Antwort:** Nein, noch nicht. Zuerst müssen Sie die Firma schriftlich mahnen, mit Unterschrift und mindestens 14 Tagen Nachfrist (§ 156a Insolvenzordnung); endet sie an einem Wochenende oder Feiertag, darf die Firma noch am nächsten Werktag zahlen. Nennen Sie den Sanierungsplan und den Betrag, und schreiben Sie, dass sonst die ganze Forderung wieder auflebt. Zahlt sie dann nicht, können Sie den ganzen noch offenen Betrag verlangen; hat sie schon die halbe Quote bezahlt, ist auch die halbe Schuld getilgt. Sehen Sie im Plan nach, ob er eine längere Nachfrist vorsieht, und schicken Sie den Brief eingeschrieben. -/
 theorem frage_rate_nicht_bezahlt :
     let r : SanierungsplanVerzug.Rate := ⟨⟨2027, 7, 1⟩, ⟨2027, 6, 1⟩, none⟩
     let m := SanierungsplanVerzug.musterMahnung
@@ -60,13 +60,13 @@ theorem frage_nichts_gewusst :
     **Antwort:** Nein. So eine Absprache ist ungültig, auch wenn das Geld von jemand anderem kommt (§ 150a Insolvenzordnung). Was Sie bekommen, kann drei Jahre lang zurückgefordert werden, und das Gericht muss die Bestätigung versagen, wenn der Plan so zustande kam (§ 153). Es kann auch strafbar sein, sich die Stimme abkaufen zu lassen. Erlaubt ist, die Forderung zu einem Preis zu verkaufen, der der Lage des Schuldners entspricht. -/
 theorem frage_heimliches_angebot :
     let u := SanierungsplanInhalt.ungueltig ⟨2027, 5, 1⟩ none false
-    u (.mehr .ja) = .ja ∧ u (.kaufpreis .ja) = .nein ∧ SanierungsplanInhalt.zurueckfordern (u (.mehr .ja)) ⟨2027, 9, 15⟩ ⟨2030, 9, 15⟩ = .besteht ∧ SanierungsplanBestaetigung.zuVersagen .nein [] .ja = .ja := by
-  decide
+    u (.mehr .ja) = .ja ∧ u (.kaufpreis .nein .ja) = .nein ∧ SanierungsplanInhalt.zurueckfordern (u (.mehr .ja)) ⟨2027, 9, 15⟩ ⟨2030, 9, 16⟩ = .besteht ∧ SanierungsplanBestaetigung.zuVersagen .nein [] .ja = .ja := by
+  decide +kernel
 
 /-- **Frage:** Mein erster Sanierungsplan wurde abgelehnt. Kann ich einen neuen vorschlagen?
     **Antwort:** Ja, solange das Verfahren nicht aufgehoben ist (§ 140 Insolvenzordnung). Das Gericht darf den neuen Antrag aber zurückweisen, wenn er den Gläubigern insgesamt nichts bringt (§ 142). Bieten Sie deshalb mehr oder sicherere Zahlungen an, und sagen Sie, woher das Geld kommt. Hat in der Tagsatzung nur eine der beiden Mehrheiten gefehlt, können Sie noch vor ihrem Ende eine zweite Abstimmung verlangen (§ 147). -/
 theorem frage_zweiter_versuch :
-    SanierungsplanAntrag.beantragen none ⟨2027, 6, 1⟩ .schuldner = .besteht ∧ SanierungsplanAntrag.zurueckweisungsgrund ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ [] .ja [.abgelehnt] = .ja ∧ SanierungsplanAntrag.zurueckweisen .ja .ja true none = .besteht ∧ SanierungsplanAntrag.zurueckweisen .ja .nein true none = .ausgeschlossen ∧ SanierungsplanTagsatzung.vertagen (.eineMehrheit true false) = .besteht := by
+    SanierungsplanAntrag.beantragen none ⟨2027, 6, 1⟩ .schuldner = .besteht ∧ SanierungsplanAntrag.zurueckweisungsgrund ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ [] [] .ja [.abgelehnt] = .ja ∧ SanierungsplanAntrag.zurueckweisen .ja .ja true none = .besteht ∧ SanierungsplanAntrag.zurueckweisen .ja .nein true none = .ausgeschlossen ∧ SanierungsplanTagsatzung.vertagen (.eineMehrheit true false) = .besteht := by
   decide
 
 /-- **Frage:** Ein Gläubiger verlangt nach dem Sanierungsplan 50.000 Euro, ich schulde ihm höchstens 30.000. Muss ich die Quote von 50.000 zahlen, damit nichts passiert?

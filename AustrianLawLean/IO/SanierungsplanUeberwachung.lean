@@ -27,7 +27,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 157 0/18, § 157c 0/1
 * **OGH RS0116603** (zur KO, 2002): Auch der überwachte Schuldner kann den Richter ablehnen.
 * **OLG Innsbruck 1 R 164/26s** (2026): Beispiel für ein nach § 157f von Amts wegen eröffnetes Verfahren.
 
-**Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP: ‚Beendigung‘ steht für den Erfolg, ‚Einstellung‘ für das Scheitern.
+**Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP: ‚Beendigung‘ steht für den Erfolg, ‚Einstellung‘ für das Scheitern. Zur Verlängerung der Überwachung (S 28) setzen sie voraus, dass die zweite Instanz über Rekurse gegen beide Beschlüsse endgültig entscheidet; das stützt 8 Ob 137/25t.
 
 ## Befunde
 
@@ -37,6 +37,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 157 0/18, § 157c 0/1
 ## Auslegung
 
 * **14 Tage** (§ 157e Abs 1 Z 1): Endet die Frist an einem Samstag, Sonntag oder Feiertag, verschiebt sie sich wie andere Verfahrensfristen.
+* **Ende der Wirkungen** (§ 157f Abs 2 Satz 3 und 4): Beide Sätze stehen bei der Einstellung nach § 157e Abs 2. Für die Einstellung nach Abs 1 antwortet das Modell `none`, also offen.
 * **Enthebung** (§ 157b Abs 5): Neben jedem Insolvenzgläubiger können sie auch die Personen beantragen, die § 87 nennt.
 * **Verstoß gegen Beschränkungen** (§ 157e Abs 1 Z 2): Beides ist nötig, der Verstoß und die Gefahr für das Ziel; die Eingabe fasst es zusammen.
 
@@ -49,7 +50,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 157 0/18, § 157c 0/1
 
 **Rechtsprechung:** OGH 8 Ob 137/25t, RS0153201 (2025): Das Fehlen »beruht auf einem Redaktionsversehen des Gesetzgebers, sodass die für die Beendigung der Überwachung geltende Rechtsmittelbeschränkung des § 157d Abs 3 IO analog anzuwenden ist«.
 
-**Modell:** `rekursAnOgh` folgt der Entscheidung (`io_plan_dritte_instanz`).
+**Modell:** `rekursAnOgh` rechnet beide Lesarten; die Entscheidung gilt (`io_plan_dritte_instanz`).
 
 ## Zeitlicher Bereich
 
@@ -140,7 +141,7 @@ def enthebungBeantragen (a : Antragsteller) : Ausgang := if a = .einzelnerGlaeub
 theorem io_plan_treuhaender_enthebung : enthebungBeantragen .einzelnerGlaeubiger = .besteht ∧ enthebungsantrag .einzelnerGlaeubiger = .ausgeschlossen ∧ enthebungBeantragen .schuldner = .besteht ∧ enthebungBeantragen (.glaeubigerversammlung false false) = .ausgeschlossen := by
   decide
 
-/-- § 157c: Regelentlohnung des Treuhänders ohne und mit Umsatzsteuer, in Cent. `verwalter`: Entlohnung, die dem Insolvenzverwalter ohne Umsatzsteuer zugesprochen wurde. Barauslagen kommen dazu; nach §§ 82b und 82c kann es mehr oder weniger werden (`IO.Entlohnung.abweichung`).
+/-- § 157c: Regelentlohnung des Treuhänders ohne und mit Umsatzsteuer, in Cent. `verwalter`: Entlohnung, die dem Insolvenzverwalter ohne Umsatzsteuer zugesprochen wurde. Die Umsatzsteuer ist fest mit 20 Prozent gerechnet. Barauslagen kommen dazu; nach §§ 82b und 82c kann es mehr oder weniger werden (`IO.Entlohnung.abweichung`).
     * @key p157c/abs2
     * @nicht-modelliert p157c/abs1: Ersatz der Barauslagen. -/
 def entlohnungCent (verwalter : Nat) : Nat × Nat := (verwalter / 10, verwalter / 10 * 120 / 100)
@@ -196,19 +197,21 @@ def neuEroeffnungPruefen : Einstellungsgrund → Ausgang
   | .aussichtslos _ => .besteht
   | .keinErfolgreicherAntrag .. | .verstoss _ => .nichtGeregelt
 
-/-- In den anderen Fällen braucht es einen Antrag. -/
+/-- Nur nach § 157e Abs 2. -/
 theorem io_plan_neueroeffnung : neuEroeffnungPruefen (.aussichtslos .ja) = .besteht ∧ neuEroeffnungPruefen (.verstoss .ja) = .nichtGeregelt ∧ neuEroeffnungPruefen (.keinErfolgreicherAntrag ⟨2027, 6, 1⟩ none false) = .nichtGeregelt := by
   decide
 
-/-- § 157f Abs 2 Satz 3 und 4: Ab welchem Tag die Überwachung nicht mehr wirkt. `insolvenzedikt`: Tag, an dem die neue Eröffnung bekannt gemacht wurde, `none` ohne neue Eröffnung. `rechtskraftBekannt`: Tag, an dem die Rechtskraft der Einstellung bekannt gemacht wurde.
+/-- § 157f Abs 2 Satz 3 und 4: Ab welchem Tag wirkt die Überwachung nach der Einstellung nicht mehr? `insolvenzedikt`: Tag, an dem die Eröffnung von Amts wegen bekannt gemacht wurde, `none` ohne sie. `rechtskraftBekannt`: Tag, an dem die Rechtskraft der Einstellung bekannt gemacht wurde. Das Ergebnis `none` heißt offen: Für die Einstellung nach § 157e Abs 1 regelt das Gesetz den Tag nicht ausdrücklich.
     * @key p157f/abs2/satz3
     * @key p157f/abs2/satz4 -/
-def wirkungEndet (insolvenzedikt : Option Datum) (rechtskraftBekannt : Datum) : Datum := match insolvenzedikt with
-  | some d => d.plusTage 1
-  | none => rechtskraftBekannt
+def wirkungEndet (grund : Einstellungsgrund) (insolvenzedikt : Option Datum) (rechtskraftBekannt : Datum) : Option Datum := match grund, insolvenzedikt with
+  | .aussichtslos _, some d => some (d.plusTage 1)
+  | .aussichtslos _, none => some rechtskraftBekannt
+  | .keinErfolgreicherAntrag .., _ | .verstoss _, _ => none
 
 /-- Mit neuer Eröffnung am Tag danach, sonst sofort. -/
-theorem io_plan_ueberwachung_ende : wirkungEndet (some ⟨2027, 6, 30⟩) ⟨2027, 6, 30⟩ = ⟨2027, 7, 1⟩ ∧ wirkungEndet none ⟨2027, 6, 30⟩ = ⟨2027, 6, 30⟩ := by
+theorem io_plan_ueberwachung_ende :
+    wirkungEndet (.aussichtslos .ja) (some ⟨2027, 6, 30⟩) ⟨2027, 6, 30⟩ = some ⟨2027, 7, 1⟩ ∧ wirkungEndet (.aussichtslos .ja) none ⟨2027, 6, 30⟩ = some ⟨2027, 6, 30⟩ ∧ wirkungEndet (.verstoss .ja) none ⟨2027, 6, 30⟩ = none ∧ wirkungEndet (.keinErfolgreicherAntrag ⟨2027, 6, 1⟩ none false) none ⟨2027, 6, 30⟩ = none := by
   decide +kernel
 
 /-- Beschluss über das Ende der Überwachung. -/
@@ -219,17 +222,14 @@ inductive Beschluss where
   | einstellung
   deriving DecidableEq, Repr
 
-/-- § 157d Abs 3 nach seinem Wortlaut: Kann noch der OGH angerufen werden?
+/-- § 157d Abs 3: Kann noch der OGH angerufen werden? `analog`: Die Bestimmung gilt auch für die Einstellung, so 8 Ob 137/25t. Ohne die Analogie bleibt nur der Wortlaut, der die Einstellung nicht nennt.
     * @key p157d/abs3 -/
-def rekursAnOghWortlaut : Beschluss → Ausgang
+def rekursAnOgh (analog : Bool) : Beschluss → Ausgang
   | .beendigung => .ausgeschlossen
-  | .einstellung => .nichtGeregelt
-
-/-- Dasselbe nach 8 Ob 137/25t. -/
-def rekursAnOgh (_ : Beschluss) : Ausgang := .ausgeschlossen
+  | .einstellung => if analog then .ausgeschlossen else .nichtGeregelt
 
 /-- Der Wortlaut lässt die Einstellung offen, der OGH nicht. -/
-theorem io_plan_dritte_instanz : rekursAnOghWortlaut .beendigung = .ausgeschlossen ∧ rekursAnOghWortlaut .einstellung ≠ rekursAnOgh .einstellung ∧ rekursAnOgh .beendigung = .ausgeschlossen ∧ rekursAnOgh .einstellung = .ausgeschlossen := by
+theorem io_plan_dritte_instanz : rekursAnOgh true .beendigung = .ausgeschlossen ∧ rekursAnOgh false .beendigung = .ausgeschlossen ∧ rekursAnOgh true .einstellung = .ausgeschlossen ∧ rekursAnOgh false .einstellung = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.IO.SanierungsplanUeberwachung
