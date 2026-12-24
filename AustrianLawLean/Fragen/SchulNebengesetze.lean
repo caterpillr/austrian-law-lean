@@ -14,13 +14,13 @@ namespace AustrianLawLean.Fragen.SchulNebengesetze
 
 open AustrianLawLean.SchVG.Landesvertretung in
 /-- **Frage:** Darf die Verordnung der Bildungsdirektion 13 Mitglieder für die Landesschülervertretung vorsehen?
-    **Antwort:** Nein. Sie können 13 nicht gleich auf die drei Schulartbereiche verteilen, auch wenn die Zahl zwischen zwölf und dreißig liegt (Lesart). -/
+    **Antwort:** Nein. Die Zahl liegt zwar zwischen zwölf und dreißig, lässt sich aber nicht gleich auf die drei Schulartbereiche verteilen (Lesart). -/
 theorem frage_dreizehn_mitglieder : mitgliederZahlZulaessig 13 = false := by
   decide
 
 open AustrianLawLean.SchVG.Landesvertretung in
 /-- **Frage:** Darf die Verordnung der Bildungsdirektion 15 Mitglieder für die Landesschülervertretung vorsehen?
-    **Antwort:** Ja. Wenn Sie den Rahmen des § 6 Abs 1 prüfen, passen fünf je Schulartbereich hinein. -/
+    **Antwort:** Ja. Das sind fünf je Schulartbereich, und die Zahl liegt zwischen zwölf und dreißig (§ 6 Abs 1). -/
 theorem frage_fuenfzehn_mitglieder : mitgliederZahlZulaessig 15 = true := by
   decide
 
@@ -46,8 +46,8 @@ theorem frage_schulwechsel_ohne_bereich :
   decide
 
 open AustrianLawLean.SchVG.Landesvertretung in
-/-- **Frage:** Reicht die Auflage des Wahlverzeichnisses bis 2. Juni 2027, wenn die Wahl am 20. Mai 2027 ausgeschrieben wurde und Sie nur die Bildungsdirektion betrachten?
-    **Antwort:** Offen für Sie, weil das Gesetz nicht sagt, ob der Tag der Ausschreibung mitzählt. Zählt er mit, reicht der 2. Juni, sonst erst der 3. Juni. -/
+/-- **Frage:** Die Wahl wurde am 20. Mai 2027 ausgeschrieben. Reicht es, wenn die Bildungsdirektion das Wahlverzeichnis bis 2. Juni 2027 auflegt?
+    **Antwort:** Offen. Das Gesetz sagt nicht, ob der Tag der Ausschreibung mitzählt. Zählt er mit, reicht der 2. Juni, sonst erst der 3. Juni. -/
 theorem frage_auflage_offen :
     auflageAusreichend .ausschreibungstagMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ = .ja ∧
       auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ = .nein := by
