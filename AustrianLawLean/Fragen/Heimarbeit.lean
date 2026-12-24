@@ -7,7 +7,7 @@ import AustrianLawLean.HeimarbG.Aufloesung
 /-!
 # Fragen: Heimarbeit
 
-Beispielfragen an die Module `HeimarbG/Entgelt.lean`, `HeimarbG/Urlaub.lean` `HeimarbG/Pflichten.lean`,
+Beispielfragen an die Module `HeimarbG/Entgelt.lean`, `HeimarbG/Urlaub.lean`, `HeimarbG/Pflichten.lean`,
 `HeimarbG/UrlaubEnde.lean` und `HeimarbG/Aufloesung.lean`. Die Antworten gelten im Modell (siehe Dateikopf der Module,
 besonders die Rundung auf ganze Cent und die Lesarten der Fristen). Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,7 +61,8 @@ open HeimarbG.UrlaubEnde in
 /-- **Frage:** Ich war im Urlaub eine Woche krank. Zählen diese Tage trotzdem als Urlaub? **Antwort:** Nein, wenn die Erkrankung länger als drei
     Kalendertage gedauert hat: Die Werktage, an denen ich deshalb arbeitsunfähig war, werden nicht angerechnet (§ 21a Abs 1 HeimarbG). **Annahmen:**
     nicht vorsätzlich oder grob fahrlässig herbeigeführt, keine dem Erholungszweck widersprechende Erwerbstätigkeit, rechtzeitig mitgeteilt, Urlaub
-    im Inland, ärztliches Zeugnis rechtzeitig vorgelegt. Ohne Zeugnis zählen die Tage als Urlaub. -/
+    im Inland, ärztliches Zeugnis rechtzeitig vorgelegt. Ohne Nachweis (ärztliches Zeugnis oder Bestätigung des
+    Krankenversicherungsträgers) zählen die Tage als Urlaub. -/
 theorem frage_krank_im_urlaub :
     nichtAngerechneteWerktage musterKrankheit = some 4 ∧
     nichtAngerechneteWerktage { musterKrankheit with nachweis := .keiner } = some 0 := by decide
@@ -70,18 +71,20 @@ open HeimarbG.UrlaubEnde in
 /-- **Frage:** Mein Heimarbeitsverhältnis endet am 30. Juni 2027, und ich habe noch offenen Urlaub. Bekomme ich Geld dafür? **Antwort:** Ja. Es
     gebührt eine Urlaubsentschädigung in der Höhe des Urlaubsentgelts samt den aliquoten Teilen von Urlaubszuschuss und Weihnachtsremuneration,
     und für die noch nicht von einem Urlaubsanspruch erfasste Zeit eine Abfindung (§ 23 Abs 1 und 2 HeimarbG). Im Beispiel 1 150 € Entschädigung
-    und 600 € Abfindung. **Annahme:** Die Beträge für Urlaubsentgelt und Sonderzahlungen sind vorgegeben. -/
-theorem frage_urlaub_bei_ende : beiLoesung musterLoesung = some ⟨60000, 115000, false⟩ := by decide
+    und 600 € Abfindung. **Annahmen:** Die Beträge für Urlaubsentgelt und Sonderzahlungen sind vorgegeben, kein Verlust nach § 27a Abs 8, und
+    Abfindung und Entschädigung treffen zusammen (Lesart). -/
+theorem frage_urlaub_bei_ende : beiLoesung musterLoesung = some ⟨60000, some 115000, false⟩ := by decide
 
 open HeimarbG.Aufloesung in
 /-- **Frage:** Ich habe zehn Jahre Heimarbeit geleistet, der Auftraggeber löst das Verhältnis auf. Habe ich Anspruch auf Abfertigung? **Antwort:**
     Ja, das Vierfache des monatlichen Durchschnittsverdienstes samt 14 vH Zuschlag (§ 27b HeimarbG, § 23 AngG). Im Beispiel (12 000 € im
-    letzten Arbeitsjahr) 4 560 €. Löse ich selbst auf, besteht sie nur ausnahmsweise (§ 23a AngG). **Annahme:** Das Modell wendet § 27b auch auf
+    letzten Arbeitsjahr) 4 560 €. Löse ich selbst ohne wichtigen Grund auf, besteht sie nur ausnahmsweise (§ 23a AngG). **Annahmen:** Mich trifft
+    kein Verschulden an der Auflösung; das Modell wendet § 27b auch auf
     Verhältnisse an, die nach 2002 begonnen haben, weil das BMSVG Heimarbeiter nicht nennt (Lesart). -/
 theorem frage_abfertigung :
     monatsgrundlageCent ⟨1200000, 0, 0, 0, 0⟩ 12 = some 114000 ∧
-    abfertigung .erklaerungAuftraggeber ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
-    abfertigung .erklaerungHeimarbeiter ⟨2027, 6, 30⟩ 120 114000 false = some .vorbehalt23a := by decide
+    abfertigung (.erklaerungAuftraggeber .nein) ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
+    abfertigung (.erklaerungHeimarbeiter .nein) ⟨2027, 6, 30⟩ 120 114000 false = some .vorbehalt23a := by decide
 
 open HeimarbG.Aufloesung in
 /-- **Frage:** Ich habe grundlos abgelehnt, innerhalb der 30 Tage noch einen Auftrag anzunehmen. Ist damit auch meine Abfertigung weg?
