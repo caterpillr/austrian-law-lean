@@ -17,20 +17,20 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Zusammenrechn
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: § 189b 1; VwGH und VfGH je 0. Dazu Suche in den Entscheidungstexten. Im Volltext gelesen: 8 Ob 26/25v, 8 Ob 113/23k, 8 Ob 97/12s.
 
-* **OGH 8 Ob 26/25v, RS0135477** (2025): Hat der Schuldner die Erhöhung schon mit den »verfahrenseinleitenden Anträgen« verlangt, »gilt« sie »für das gesamte Insolvenzverfahren ab dessen Eröffnung«. Der Mehraufwand muss noch nicht angefallen sein; es genügt ein konkreter Bedarf, den er sich ohne die Erhöhung nicht leisten kann. Abzuwägen ist mit den Interessen der Gläubiger.
-* **OGH 8 Ob 113/23k** (2023): Die 14 Tage für den Rekurs beginnen am Tag nach der Bekanntmachung in der Insolvenzdatei, gleich wann der Brief kommt.
+* **OGH 8 Ob 26/25v, RS0135477** (2025): Der Mehraufwand muss noch nicht angefallen sein; es genügt ein konkreter Bedarf, den er sich ohne die Erhöhung nicht leisten kann. Abzuwägen ist mit den Interessen der Gläubiger. Nebenbei gesagt: Hat der Schuldner die Erhöhung schon mit den »verfahrenseinleitenden Anträgen« verlangt, »gilt« sie »für das gesamte Insolvenzverfahren ab dessen Eröffnung«. Im entschiedenen Fall kam der Antrag erst nach der Eröffnung, und einen Beginn legte der OGH nicht fest.
+* **OGH 8 Ob 113/23k** (2023, zu einem Revisionsrekurs): Die 14 Tage für das Rechtsmittel beginnen am Tag nach der Bekanntmachung in der Insolvenzdatei, gleich wann der Brief kommt.
 * **OGH 8 Ob 97/12s** (2013, vor § 189b): Im Schuldenregulierungsverfahren sind mehrere Bezüge auf Antrag zusammenzurechnen, »in analoger Anwendung« des § 292 EO.
 
 **Materialien** (Auslegungshilfe): ErläutRV 770 BlgNR XXVII. GP: Die amtswegige Entscheidung ist gewollt, weil der OGH eine Zusammenrechnung ‚nur auf Antrag‘ zuließ.
 
 ## Befunde
 
-* **Ein früher Antrag bringt Geld zurück** (`io_privat_lohn_rueckwirkung`): Wer die Erhöhung gleich mit dem Insolvenzantrag verlangt, bekommt den Mehrbetrag für alle Monate seit der Eröffnung.
+* **Ein früher Antrag bringt Geld zurück** (`io_privat_lohn_rueckwirkung`): Wer die Erhöhung gleich mit dem Insolvenzantrag verlangt, bekommt nach einer allgemeinen Aussage des OGH den Mehrbetrag für alle Monate seit der Eröffnung.
 * **Alte Entscheidungen gelten weiter** (`io_privat_lohn_abaendern`): Nur ein Gläubiger, der damals nicht beteiligt war, kann sie ohne geänderte Umstände angreifen.
 
 ## Auslegung
 
-* **Späterer Antrag auf Erhöhung:** Der OGH hat nur über Anträge entschieden, die mit dem Eröffnungsantrag gestellt wurden. Sonst gibt `erhoehungNachzahlung` eine Spanne von nichts bis zu allen Monaten seit der Eröffnung.
+* **Rückwirkung der Erhöhung:** Für Anträge zu Beginn des Verfahrens folgt das Modell der Aussage in 8 Ob 26/25v, die dort nicht entscheidend war. Zu späteren Anträgen sagt der OGH nichts Bestimmtes; `erhoehungNachzahlung` gibt dann eine Spanne von nichts bis zu allen Monaten seit der Eröffnung.
 * **Abänderung von Amts wegen** (Abs 3): Der Text nennt nur den Antrag, Abs 1 lässt aber Entscheidungen von Amts wegen allgemein zu: `offen`.
 * **Obergrenze:** Zurück kommt höchstens, was vom Lohn abgezogen wurde.
 
@@ -115,7 +115,7 @@ theorem io_privat_lohn_abaendern :
     a .nein .schuldner = some .ausgeschlossen ∧ a .ja .schuldner = some .besteht ∧ a .nein .damaligerGlaeubiger = some .ausgeschlossen ∧ a .offen .damaligerGlaeubiger = some .offen ∧ a .nein .andererGlaeubiger = some .besteht ∧ a .ja .niemand = some .offen ∧ abaendern ⟨2021, 6, 30⟩ .ja .schuldner = none ∧ abaendern ⟨2021, 7, 1⟩ .ja .schuldner = some .besteht := by
   decide
 
-/-- RS0135477: Was bekommt der Schuldner für die Monate seit der Eröffnung zurück, wenn der Freibetrag erhöht wird, in Cent, mindestens und höchstens? `mitEroeffnungsantrag`: Er hat die Erhöhung gleich mit den Anträgen zu Beginn verlangt. `monate`: volle Monate von der Eröffnung bis zum Beschluss. `erhoehung`, `abgezogen`: je Monat. -/
+/-- RS0135477 (nicht tragend): Was bekommt der Schuldner für die Monate seit der Eröffnung zurück, wenn der Freibetrag erhöht wird, in Cent, mindestens und höchstens? `mitEroeffnungsantrag`: Er hat die Erhöhung gleich mit den Anträgen zu Beginn verlangt. `monate`: volle Monate von der Eröffnung bis zum Beschluss. `erhoehung`, `abgezogen`: je Monat. -/
 def erhoehungNachzahlung (mitEroeffnungsantrag : Bool) (monate erhoehung abgezogen : Nat) : Nat × Nat :=
   let alles := monate * min erhoehung abgezogen
   (if mitEroeffnungsantrag then alles else 0, alles)
@@ -130,8 +130,8 @@ theorem io_privat_lohn_rueckwirkung_grenze (b : Bool) (m e a : Nat) : (erhoehung
   refine ⟨?_, Nat.mul_le_mul_left _ (Nat.min_le_right _ _)⟩
   cases b <;> simp [erhoehungNachzahlung]
 
-/-- 8 Ob 113/23k: Bekannt gemacht am 19. September 2023. Der Rekurs am 3. Oktober war rechtzeitig, der am 4. nicht mehr, auch wenn der Brief später kam.
-    * @key p189b/abs4 -/
+/-- 8 Ob 113/23k: Bekannt gemacht am 19. September 2023. Ein Revisionsrekurs am 3. Oktober ist rechtzeitig, einer am 4. nicht mehr, auch wenn der Brief später kam. Für den Rekurs gilt dieselbe Frist.
+    * @nicht-modelliert p189b/abs4: Bekanntmachung und Zustellung des Beschlusses; gerechnet wird nur, wann die Frist für das Rechtsmittel endet. -/
 theorem io_privat_lohn_rekurs :
     rekursRechtzeitig (some ⟨2023, 9, 19⟩) (some ⟨2023, 9, 22⟩) ⟨2023, 10, 3⟩ = true ∧ rekursRechtzeitig (some ⟨2023, 9, 19⟩) (some ⟨2023, 9, 22⟩) ⟨2023, 10, 4⟩ = false := by
   decide +kernel

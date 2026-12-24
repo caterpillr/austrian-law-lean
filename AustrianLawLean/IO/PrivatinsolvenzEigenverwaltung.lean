@@ -13,14 +13,14 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Bestellung ei
 
 * **§ 186:** Dem Schuldner steht „sofern das Gericht nicht anderes bestimmt, die Verwaltung der Insolvenzmasse zu“. Zu entziehen ist sie, wenn die Verhältnisse „nicht überschaubar“ sind, Umstände „erwarten lassen“, dass sie „zu Nachteilen für die Gläubiger führen wird“, oder „ein genaues Vermögensverzeichnis“ fehlt.
 * **§ 187:** Post und Entscheidungen über Verträge sind Sache des Schuldners. Verfügungen sind „nur wirksam, wenn das Insolvenzgericht zustimmt“, neue Schulden nur dann Masseforderungen. Den pfändbaren Lohn darf er nicht entgegennehmen.
-* **§ 188:** In der Prüfungstagsatzung gilt eine Forderung als anerkannt, „wenn er diese in der Tagsatzung nicht ausdrücklich bestreitet“. Fehlt er, wird erstreckt; fehlt er „neuerlich“, gilt sie als anerkannt.
+* **§ 188:** „Bei Eigenverwaltung“ gilt in der Prüfungstagsatzung eine Forderung als anerkannt, „wenn er diese in der Tagsatzung nicht ausdrücklich bestreitet“. Fehlt er, wird erstreckt; fehlt er „neuerlich“, gilt sie als anerkannt.
 * **§ 189:** Anfechten kann „jeder Insolvenzgläubiger“. Seine Kosten bekommt er aus dem Erlangten „vorweg“; hat ihn die Gläubigerversammlung beauftragt, den Rest „aus der Insolvenzmasse“.
 * **§ 190:** Bei Eigenverwaltung gibt es keinen Verwalter, für „einzelne, mit besonderen Schwierigkeiten verbundene Tätigkeiten“ kann das Gericht einen bestellen. Was weder Verwalter noch Schuldner tun können, macht das Gericht. „Die beweglichen Sachen sind vom Gerichtsvollzieher zu verwerten und Forderungen von ihm einzuziehen.“
 * **§ 192:** Auch „eine anerkannte Schuldenberatungsstelle“ kann den Schuldner vertreten. Zur „Erhebung eines Revisionsrekurses“ braucht sie die „Unterschrift eines Rechtsanwalts“.
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14, § 188 1/1, § 189 0/1, § 190 1/1, § 192 1/0; VwGH zur KO: § 186 2, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Die Konkursordnung (KO) hieß bis 30. Juni 2010 so; Rechtssätze dazu sind gekennzeichnet. Im Volltext gelesen: 8 Ob 114/16x, 8 Ob 127/23v, 8 Ob 36/15z, 8 Ob 150/25d, 8 Ob 101/26z, OLG Innsbruck 2 R 190/25w.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14, § 188 1/1, § 189 0/1, § 190 1/1, § 192 1/0; VwGH zur KO: § 186 2, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Die Konkursordnung (KO) hieß bis 30. Juni 2010 so; Rechtssätze dazu sind gekennzeichnet. Im Volltext gelesen: 8 Ob 114/16x, 8 Ob 127/23v, 8 Ob 36/15z, 8 Ob 5/22a, 8 Ob 150/25d, 8 Ob 101/26z, OLG Innsbruck 2 R 190/25w.
 
 * **OGH 8 Ob 114/16x** (2016, in einer Hilfsbegründung; der Rekurs war schon unzulässig): Die Eigenverwaltung ist nach dem Gesetz »den Regelfall und deren Entzug die Ausnahme«; »Im Zweifel soll somit dem Schuldner die Eigenverwaltung belassen werden«. Für drohende Nachteile braucht es »konkrete Hinweise« aus seinem bisherigen Verhalten. Ebenso nebenbei: »Die Veräußerung einer Liegenschaft der Insolvenzmasse kommt nur durch das Insolvenzgericht in Betracht«.
 * **OGH 8 Ob 127/23v** (2023): Der Beschluss, mit dem die Eigenverwaltung später entzogen und ein Verwalter bestellt wird, ist öffentlich bekannt zu machen.
@@ -30,8 +30,10 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14,
 * **OGH RS0107925** (9 ObA 39/97v, zur KO): Seinen Lohn kann er einklagen, den pfändbaren Teil aber nur zur »Zahlung an das Konkursgericht«.
 * **OGH RS0110961** (4 Ob 276/98m, zur KO): Eine neue Schuld ist aus der Masse zu zahlen, wenn das Gericht zugestimmt hat oder das Darlehen »ganz oder auch nur teilweise der Konkursmasse zugekommen wäre«.
 * **OGH RS0113331, RS0113332** (8 Ob 235/99p, zur KO): Auch eine Schuld, die durch bloßes Nichtstun entsteht, etwa das Entgelt für eine Wohnung ohne Vertrag, trifft die Masse nur mit Zustimmung.
-* **OGH RS0107601** (4 Ob 99/97f, zur KO): Ist ein Verwalter bestellt, ficht er an. **8 Ob 36/15z** (2015, zum Rekurs gegen die Ausscheidung einer Sache aus der Masse): § 189 ist eine Sonderregelung, »die nicht verallgemeinerungsfähig ist«.
+* **OGH RS0107601** (4 Ob 99/97f, zur KO): Ist ein Verwalter bestellt, ficht er an.
+* **OGH 8 Ob 36/15z** (2015, zum Rekurs gegen die Ausscheidung einer Sache aus der Masse): § 189 ist eine Sonderregelung, »die nicht verallgemeinerungsfähig ist«.
 * **OGH RS0142715** (8 Ob 150/25d, 2025): Ist der Schuldner ein ehemaliger Rechtsanwalt mit Kammerkommissär, »ist […] zwingend ein Insolvenzverwalter« für die Anderkonten und die beruflichen Konten zu bestellen.
+* **OGH 8 Ob 5/22a** (2022): Im Insolvenzverfahren gibt es »grundsätzlich keine Anwaltspflicht; dies gilt auch vor dem Obersten Gerichtshof«. Ausnahmen sind § 253 Abs 3 Satz 4 und § 192 Satz 3.
 * **OGH 8 Ob 101/26z** (2026, vorweg gesagt, nicht tragend): Eine Revisionsrekursbeantwortung der Schuldenberatung braucht keine Unterschrift eines Anwalts.
 * **OLG Innsbruck 2 R 190/25w** (2026): Auch bei Eigenverwaltung werden anhängige Prozesse nach § 7 unterbrochen.
 
@@ -39,18 +41,19 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14,
 
 ## Befunde
 
-* **Schweigen heißt anerkennen** (`io_privat_pruefung`, `io_privat_festgestellt`): Wer in der Tagsatzung nichts sagt, hat die Forderung anerkannt.
+* **Schweigen heißt anerkennen** (`io_privat_pruefung`, `io_privat_festgestellt`): Wer in Eigenverwaltung ist und in der Tagsatzung nichts sagt, hat die Forderung anerkannt.
 * **Auch ohne Zustimmung haftet die Masse, soweit sie das Geld bekommen hat** (`io_privat_neue_schuld`, `io_privat_neue_schuld_grenze`).
 * **Entzug heißt nicht immer Verwalter** (`io_privat_wer_verwaltet`): Beantragt ein Gläubiger das Verfahren nach der Bekanntmachung der offenkundigen Zahlungsunfähigkeit und zahlt er keinen Vorschuss, gibt es seit 1. Juli 2021 keinen.
 
 ## Auslegung
 
 * **Prozess ohne Verwalter und ohne Eigenverwaltung:** § 190 Abs 1 verweist nur auf § 187 Abs 1 Z 1 und 2. Ob der Schuldner dann Prozesse führen darf, sagt das Gesetz nicht: `offen`.
+* **Prüfungstagsatzung ohne Eigenverwaltung:** § 188 gilt dann nicht. Es zählt die Erklärung des Verwalters (siehe `IO.Forderungspruefung`); gibt es keinen, prüft das Gericht (§ 190 Abs 3).
 * **Hinweis in der zweiten Ladung fehlt:** Das Gesetz sagt nicht, ob die Forderung trotzdem als anerkannt gilt: `offen`.
 * **Vorbehalt des Schuldners:** Er ist unzulässig (§ 188 Abs 1) und kein ausdrückliches Bestreiten; die Forderung gilt als anerkannt.
 * **Inventar:** Es steht nicht unter den Befugnissen des § 187; zuständig ist das Gericht, das ein Vollstreckungsorgan beauftragen kann.
 * **Schuldenberatung nach der ersten Instanz:** Satz 2 des § 192 sagt nur für den Antrag und die erste Instanz, wer für sie handeln darf. Für Mitarbeiter im Rekurs antwortet das Modell `offen`, für die Beantwortung eines Revisionsrekurses nach 8 Ob 101/26z ja.
-* **Verkauf einer Liegenschaft durch den Schuldner:** RS0115408 (zur KO) verlangt für die Verwertung beweglicher und unbeweglicher Sachen die Zustimmung des Gerichts, setzt sie also als möglich voraus. 8 Ob 114/16x sagt nebenbei, dass nur das Gericht verkauft. Das Modell antwortet `offen`.
+* **Verkauf einer Liegenschaft durch den Schuldner:** RS0115408 (zur KO) verlangt für die Verwertung beweglicher und unbeweglicher Sachen die Zustimmung des Gerichts, setzt sie also als möglich voraus. 8 Ob 114/16x sagt nebenbei, dass nur das Gericht verkauft. `darf` und `kannVornehmen` antworten mit Zustimmung `offen`, ohne Zustimmung nein.
 
 ## Spannungen
 
@@ -66,7 +69,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14,
 * **Art:** Materialien
 * **Wortlaut:** „Die beweglichen Sachen sind vom Gerichtsvollzieher zu verwerten“ (§ 190 Abs 3). § 187 Abs 1 Z 3 lässt den Schuldner mit Zustimmung verfügen und Z 6 verbietet ihm nur, die „kridamäßige Verwertung“ zu beantragen.
 * **Rechtsprechung:** Zur Fassung seit 2021 keine Entscheidung gefunden. ErläutRV 770 BlgNR XXVII. GP: Diese Handlungen ‚können also nicht vom Schuldner vorgenommen werden‘. ErläutRV 950 BlgNR XXVII. GP, wenige Monate später: Dem Schuldner ‚soll zwar das Recht zustehen, bewegliche Sachen freihändig zu verwerten‘.
-* **Modell:** `kannVornehmen` gibt für den Schuldner in Eigenverwaltung `offen`.
+* **Modell:** `darf` und `kannVornehmen` geben für den Schuldner in Eigenverwaltung auch mit Zustimmung `offen`.
 
 ## Zeitlicher Bereich
 
@@ -160,7 +163,9 @@ inductive Handlung where
   | post
   /-- Entscheiden, ob ein Vertrag erfüllt oder beendet wird, etwa die eigene Miete kündigen. -/
   | vertrag
-  /-- Über etwas aus der Masse verfügen: verkaufen, verpfänden, verzichten. -/
+  /-- Etwas aus der Masse zu Geld machen: Sachen oder die Wohnung verkaufen, Forderungen einziehen. -/
+  | verwertung
+  /-- Sonst über etwas aus der Masse verfügen: verpfänden, verzichten, sich vergleichen. -/
   | verfuegung
   /-- Einen Prozess über einen Gegenstand der Masse beginnen. -/
   | prozessUeberMasse
@@ -187,16 +192,17 @@ def darf (eroeffnung : Datum) (v : Verwaltung) (z : Zustimmung) (h : Handlung) :
     | .verwalter, _ => .ausgeschlossen
     | _, .post | _, .vertrag => .besteht
     | _, .pfaendbarerLohn | _, .kridamaessigeVerwertung => .ausgeschlossen
+    | .eigenverwaltung, .verwertung => if z.deckt then .offen else .ausgeschlossen
     | .eigenverwaltung, .verfuegung | .eigenverwaltung, .prozessUeberMasse => befugnis (Wertung.ofBool z.deckt)
     | .eigenverwaltung, .pfandrechtBestreiten | .eigenverwaltung, .lohnFuerDieMasseEinklagen => .besteht
-    | .ohneVerwalter, .verfuegung => .ausgeschlossen
+    | .ohneVerwalter, .verwertung | .ohneVerwalter, .verfuegung => .ausgeschlossen
     | .ohneVerwalter, _ => .offen)
 
-/-- Für den Verkauf aus der Masse braucht es das Gericht, für die Kündigung der eigenen Mietwohnung nicht. Den pfändbaren Lohn darf er auch mit Zustimmung nicht einstecken. -/
+/-- Ohne Zustimmung kann er nichts aus der Masse verkaufen; ob er es mit Zustimmung selbst kann, ist offen. Die eigene Mietwohnung kündigt er ohne das Gericht. Den pfändbaren Lohn darf er auch mit Zustimmung nicht einstecken. -/
 theorem io_privat_befugnisse :
     let e := darf ⟨2027, 3, 1⟩ .eigenverwaltung
     let o := darf ⟨2027, 3, 1⟩ .ohneVerwalter .einzeln
-    e .keine .post = some .besteht ∧ e .keine .vertrag = some .besteht ∧ e .keine .verfuegung = some .ausgeschlossen ∧ e .einzeln .verfuegung = some .besteht ∧ e (.allgemein true) .verfuegung = some .besteht ∧ e (.allgemein false) .verfuegung = some .ausgeschlossen ∧ e .keine .prozessUeberMasse = some .ausgeschlossen ∧ e .einzeln .prozessUeberMasse = some .besteht ∧
+    e .keine .post = some .besteht ∧ e .keine .vertrag = some .besteht ∧ e .keine .verwertung = some .ausgeschlossen ∧ e .einzeln .verwertung = some .offen ∧ e (.allgemein false) .verwertung = some .ausgeschlossen ∧ o .verwertung = some .ausgeschlossen ∧ e .keine .verfuegung = some .ausgeschlossen ∧ e .einzeln .verfuegung = some .besteht ∧ e (.allgemein true) .verfuegung = some .besteht ∧ e (.allgemein false) .verfuegung = some .ausgeschlossen ∧ e .keine .prozessUeberMasse = some .ausgeschlossen ∧ e .einzeln .prozessUeberMasse = some .besteht ∧
     e .keine .pfandrechtBestreiten = some .besteht ∧ e .keine .lohnFuerDieMasseEinklagen = some .besteht ∧ e .einzeln .pfaendbarerLohn = some .ausgeschlossen ∧ e .einzeln .kridamaessigeVerwertung = some .ausgeschlossen ∧
     o .post = some .besteht ∧ o .vertrag = some .besteht ∧ o .verfuegung = some .ausgeschlossen ∧ o .prozessUeberMasse = some .offen ∧ o .pfandrechtBestreiten = some .offen ∧ o .lohnFuerDieMasseEinklagen = some .offen ∧ o .pfaendbarerLohn = some .ausgeschlossen ∧ o .kridamaessigeVerwertung = some .ausgeschlossen ∧
     darf ⟨2027, 3, 1⟩ .verwalter .einzeln .vertrag = some .ausgeschlossen ∧ darf ⟨2021, 7, 16⟩ .eigenverwaltung .keine .post = none ∧ darf ⟨2021, 7, 17⟩ .eigenverwaltung .keine .post = some .besteht := by
@@ -255,11 +261,13 @@ inductive Ergebnis where
   | erklaerung (e : Erklaerung)
   /-- Die Tagsatzung wird erstreckt, er wird neu geladen. -/
   | erstrecken
+  /-- § 188 gilt nicht, weil der Schuldner keine Eigenverwaltung hat; es zählt, was der Verwalter oder das Gericht erklärt, siehe `IO.Forderungspruefung`. -/
+  | nichtGeregelt
   /-- Nicht geklärt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 188 Abs 1 und 3: Was gilt für die angemeldete Forderung?
+/-- § 188 Abs 1 und 3: Was gilt nach dem Verhalten des Schuldners für die angemeldete Forderung?
     * @key p188/abs1/satz1
     * @key p188/abs1/satz3
     * @key p188/abs3/satz1
@@ -267,7 +275,8 @@ inductive Ergebnis where
     * @key p188/abs3/satz3
     * @key p188/abs3/satz4
     * @nicht-modelliert p188/abs1/satz2: Anmerkung im Anmeldungsverzeichnis. -/
-def ergebnis (eroeffnung : Datum) : Auftritt → Ergebnis
+def ergebnis (eroeffnung : Datum) (v : Verwaltung) (a : Auftritt) : Ergebnis :=
+  if v ≠ .eigenverwaltung then .nichtGeregelt else match a with
   | .anwesend .bestritten => .erklaerung .bestritten
   | .anwesend .anerkannt | .anwesend .schweigt => .erklaerung .anerkannt
   | a => if Datum.lt eroeffnung ⟨2021, 7, 1⟩ then .offen else match a with
@@ -275,24 +284,24 @@ def ergebnis (eroeffnung : Datum) : Auftritt → Ergebnis
     | .fehltWieder true .nein | .anwesend _ => .erklaerung .anerkannt
     | .fehltWieder _ _ => .offen
 
-/-- Nur ein klares Nein hilft. Beim ersten Fehlen gibt es eine zweite Tagsatzung. -/
+/-- Nur ein klares Nein hilft. Beim ersten Fehlen gibt es eine zweite Tagsatzung. Hat ein Verwalter die Masse, kommt es auf den Schuldner nicht an. -/
 theorem io_privat_pruefung :
-    let e := ergebnis ⟨2027, 3, 1⟩
+    let e := ergebnis ⟨2027, 3, 1⟩ .eigenverwaltung
     e (.anwesend .anerkannt) = .erklaerung .anerkannt ∧ e (.anwesend .bestritten) = .erklaerung .bestritten ∧ e (.anwesend .schweigt) = .erklaerung .anerkannt ∧ e (.anwesend .vorbehalt) = .erklaerung .anerkannt ∧ e .fehlt = .erstrecken ∧ e (.fehltWieder true .nein) = .erklaerung .anerkannt ∧ e (.fehltWieder true .ja) = .offen ∧ e (.fehltWieder true .offen) = .offen ∧ e (.fehltWieder false .nein) = .offen ∧
-    ergebnis ⟨2021, 6, 30⟩ .fehlt = .offen ∧ ergebnis ⟨2021, 7, 1⟩ .fehlt = .erstrecken ∧ ergebnis ⟨2021, 6, 30⟩ (.anwesend .vorbehalt) = .offen ∧ ergebnis ⟨2021, 6, 30⟩ (.anwesend .schweigt) = .erklaerung .anerkannt := by
+    ergebnis ⟨2027, 3, 1⟩ .verwalter (.anwesend .schweigt) = .nichtGeregelt ∧ ergebnis ⟨2027, 3, 1⟩ .ohneVerwalter (.anwesend .bestritten) = .nichtGeregelt ∧ ergebnis ⟨2021, 6, 30⟩ .eigenverwaltung .fehlt = .offen ∧ ergebnis ⟨2021, 7, 1⟩ .eigenverwaltung .fehlt = .erstrecken ∧ ergebnis ⟨2021, 6, 30⟩ .eigenverwaltung (.anwesend .vorbehalt) = .offen ∧ ergebnis ⟨2021, 6, 30⟩ .eigenverwaltung (.anwesend .schweigt) = .erklaerung .anerkannt := by
   decide
 
-/-- § 188 Abs 2 mit § 109: Ist die Forderung festgestellt? `bestreitende`: Gläubiger, die etwas bestritten haben. `none`: noch keine Erklärung, oder es ist nicht geklärt, was gilt.
+/-- § 188 Abs 2 mit § 109: Ist die Forderung festgestellt? `bestreitende`: Gläubiger, die etwas bestritten haben. `none`: noch keine Erklärung, es ist nicht geklärt, was gilt, oder der Schuldner hat keine Eigenverwaltung.
     * @key p188/abs2 -/
-def forderungFestgestellt (eroeffnung : Datum) (a : Auftritt) (bestreitende : List (Person × Punkt)) : Option Bool :=
-  match ergebnis eroeffnung a with
+def forderungFestgestellt (eroeffnung : Datum) (v : Verwaltung) (a : Auftritt) (bestreitende : List (Person × Punkt)) : Option Bool :=
+  match ergebnis eroeffnung v a with
   | .erklaerung e => Forderungspruefung.festgestellt e bestreitende
-  | .erstrecken | .offen => none
+  | .erstrecken | .nichtGeregelt | .offen => none
 
 /-- Schweigt der Schuldner, kann nur noch ein anderer Gläubiger die Feststellung verhindern. -/
 theorem io_privat_festgestellt :
-    let f := forderungFestgestellt ⟨2027, 3, 1⟩
-    f (.anwesend .schweigt) [] = some true ∧ f (.anwesend .schweigt) [(.glaeubiger true false false, .richtigkeit)] = some false ∧ f (.anwesend .schweigt) [(.glaeubiger false false false, .richtigkeit)] = some true ∧ f (.anwesend .bestritten) [] = some false ∧ f .fehlt [] = none ∧ f (.fehltWieder true .nein) [] = some true ∧ f (.fehltWieder true .ja) [] = none := by
+    let f := forderungFestgestellt ⟨2027, 3, 1⟩ .eigenverwaltung
+    f (.anwesend .schweigt) [] = some true ∧ f (.anwesend .schweigt) [(.glaeubiger true false false, .richtigkeit)] = some false ∧ f (.anwesend .schweigt) [(.glaeubiger false false false, .richtigkeit)] = some true ∧ f (.anwesend .bestritten) [] = some false ∧ f .fehlt [] = none ∧ f (.fehltWieder true .nein) [] = some true ∧ f (.fehltWieder true .ja) [] = none ∧ forderungFestgestellt ⟨2027, 3, 1⟩ .verwalter (.anwesend .schweigt) [] = none := by
   decide
 
 /-! ## Anfechtung durch einen Gläubiger (§ 189) -/
@@ -390,12 +399,13 @@ def kannVornehmen (eroeffnung : Datum) (eigenverwaltung : Bool) (a : Aufgabe) (s
     | .sonstige, .insolvenzgericht => .besteht
     | _, _ => .ausgeschlossen)
 
-/-- Das Auto verkauft der Gerichtsvollzieher; ob es auch der Schuldner mit Zustimmung darf, ist nicht geklärt. -/
+/-- Das Auto verkauft der Gerichtsvollzieher; ob es auch der Schuldner mit Zustimmung darf, ist nicht geklärt. Das passt zu `darf`. -/
 theorem io_privat_aufgaben :
     let k := fun e a => [Stelle.schuldner, .insolvenzgericht, .exekutionsgericht, .gerichtsvollzieher].map fun s => (kannVornehmen ⟨2027, 3, 1⟩ e a s).getD .nichtGeregelt
     k true .forderungenPruefen = [.besteht, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen] ∧ k false .forderungenPruefen = [.ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ k true .inventar = [.ausgeschlossen, .besteht, .ausgeschlossen, .besteht] ∧
     k true .liegenschaft = [.offen, .besteht, .besteht, .ausgeschlossen] ∧ k false .liegenschaft = [.ausgeschlossen, .besteht, .besteht, .ausgeschlossen] ∧ k true .beweglicheSachen = [.offen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k false .beweglicheSachen = [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧
-    k true .forderungenEinziehen = [.offen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k false .forderungenEinziehen = [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k true .sonstige = [.ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ kannVornehmen ⟨2021, 6, 30⟩ true .sonstige .insolvenzgericht = none ∧ kannVornehmen ⟨2021, 7, 1⟩ true .sonstige .insolvenzgericht = some .besteht := by
+    k true .forderungenEinziehen = [.offen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k false .forderungenEinziehen = [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k true .sonstige = [.ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ kannVornehmen ⟨2021, 6, 30⟩ true .sonstige .insolvenzgericht = none ∧ kannVornehmen ⟨2021, 7, 1⟩ true .sonstige .insolvenzgericht = some .besteht ∧
+    ([Aufgabe.liegenschaft, .beweglicheSachen, .forderungenEinziehen].all fun a => kannVornehmen ⟨2027, 3, 1⟩ true a .schuldner = darf ⟨2027, 3, 1⟩ .eigenverwaltung .einzeln .verwertung) = true := by
   decide
 
 /-! ## Vertretung durch die Schuldenberatung (§ 192) -/
@@ -435,7 +445,7 @@ def vertreten (schuldenregulierung : Bool) (v : Vertreter) (s : Schritt) : Ausga
     | .ersteInstanz, _ | _, .organ | _, .parteienvertreter | .revisionsrekursbeantwortung, .bedienstete => .besteht
     | _, _ => .offen
 
-/-- Einen Anwalt braucht es nur für den Revisionsrekurs. -/
+/-- Vertritt die Schuldenberatung, braucht sie einen Anwalt nur für den Revisionsrekurs. Der Schuldner selbst braucht auch dafür keinen (8 Ob 5/22a). -/
 theorem io_privat_schuldenberatung :
     let v := vertreten true
     v .bedienstete .ersteInstanz = .besteht ∧ v .organ .ersteInstanz = .besteht ∧ v .parteienvertreter .ersteInstanz = .besteht ∧ v .andere .ersteInstanz = .ausgeschlossen ∧ v .organ .rekurs = .besteht ∧ v .bedienstete .rekurs = .offen ∧ v .andere .rekurs = .offen ∧ v .parteienvertreter .rekurs = .besteht ∧

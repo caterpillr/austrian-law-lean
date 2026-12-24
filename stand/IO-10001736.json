@@ -1193,7 +1193,6 @@
         "AustrianLawLean/IO/Forderungsanmeldung.lean",
         "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Insolvenzkonzern.lean",
-        "AustrianLawLean/IO/Schuldenregulierung.lean",
         "AustrianLawLean/IO/Sicherung.lean"
       ]
     },
@@ -4104,6 +4103,19 @@
         "NOR12037279",
         "NOR40195866",
         "NOR40218030"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40214130",
+      "hash": "sha256:29b5735903a52182ffa9f4a30a1ebc4ee6ad67f49c5b0994e888306137b82cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     }
   ],

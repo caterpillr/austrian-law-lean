@@ -341,9 +341,9 @@ theorem verbraucher_heute_fuenf_jahre :
     Antrag am 4. Jänner 2027, also nach elf Jahren: Der Zahlungsplan ist wieder zulässig, ein neues
     Abschöpfungsverfahren noch nicht. Nach neun Jahren ist beides gesperrt. -/
 theorem abschoepfung_sperre_laenger_als_zahlungsplan_sperre :
-    Schuldenregulierung.inZehnJahren (some ⟨2015, 3, 1⟩) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein ∧
+    Schuldenregulierung.inZehnJahren (some (⟨2015, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein ∧
     innerhalbSperre { jahreSeitAbschoepfung := some 11 } = true ∧
-    Schuldenregulierung.inZehnJahren (some ⟨2017, 3, 1⟩) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    Schuldenregulierung.inZehnJahren (some (⟨2017, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
     innerhalbSperre { jahreSeitAbschoepfung := some 9 } = true ∧
     innerhalbSperre { jahreSeitAbschoepfung := some 20 } = false := by
   decide

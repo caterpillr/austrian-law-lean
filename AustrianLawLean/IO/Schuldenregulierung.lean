@@ -1,5 +1,7 @@
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.IO.SanierungsplanAntrag
 import AustrianLawLean.IO.SanierungsplanBestaetigung
+import AustrianLawLean.ZPO.Bevollmaechtigte34
 
 /-!
 # Der Zahlungsplan: Antrag, Inhalt, Bestätigung, Nichtigkeit (§§ 193 bis 196 IO)
@@ -17,12 +19,12 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Bezirksgerich
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12, § 195 0/5, § 196 0/5; VwGH IO/KO: § 193 4/3, § 196 2/2, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 25/11a, 8 Ob 23/16i, 8 Ob 72/19z, 8 Ob 78/21k, OLG Wien 6 R 103/25y.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12, § 195 0/5, § 196 0/5; VwGH IO/KO: § 193 4/3, § 196 2/2, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 47/02y, 8 Ob 25/11a, 8 Ob 23/16i, 8 Ob 72/19z, 8 Ob 78/21k, OLG Wien 6 R 103/25y.
 
 * **OGH 8 Ob 23/16i, RS0130880** (2016), **RS0116855** (zur KO, 2002): Ob der Plan zulässig ist, prüft das Gericht von sich aus nur am Anfang. Danach muss ein Gläubiger den Fehler in der Tagsatzung mit Gründen rügen. Sonst ist er »saniert« und kein Grund mehr, die Bestätigung zu versagen.
 * **OGH RS0114816** (zur KO, 2001): »Allfällige Mängel des Zahlungsplans werden durch die rechtskräftige Bestätigung geheilt.«
 * **OGH 8 Ob 25/11a, RS0126627** (zur KO, 2011): Die Gründe in den §§ 194 und 195 sind abschließend. Dass der Schuldner voraussichtlich nicht zahlen kann, ist keiner; weitere Gründe lassen sich auch nicht vereinbaren.
-* **OGH RS0115315, RS0115316** (zur KO, 2001): Eine Quote unter der Einkommenslage macht den Antrag unzulässig. **RS0108376** (zur KO, 1997): Ist die Mindestquote geboten, prüft das Gericht nicht weiter, ob das Angebot angemessen ist. Eine Einmalzahlung, die ein Dritter finanziert, bleibt außer Betracht.
+* **OGH RS0115315, RS0115316** (zur KO, 2001): Eine Quote unter der Einkommenslage macht den Antrag unzulässig. **RS0108376** (zur KO, 1997): Ist die Mindestquote geboten, prüft das Gericht nicht weiter, ob das Angebot angemessen ist. **8 Ob 47/02y** (zur KO, 2002): Eine Einmalzahlung, die ein Dritter finanziert, ist zulässig. Sie zählt nicht zum pfändbaren Einkommen, mit ihr »darf aber die so ermittelte Mindestquote« erfüllt werden.
 * **OGH RS0112390** (zur KO, 1999): Der Erlös aus der Verwertung und die pfändbaren Bezüge bis zur Annahme gehen zusätzlich an die Gläubiger. **RS0112391** (zur KO): Die Jahre der Einkommenslage zählen »ab Annahme des Zahlungsplanes«.
 * **OGH 8 Ob 72/19z, RS0120895** (2019): Lässt sich Vermögen »objektiv« nicht verwerten, etwa wegen eines Belastungs- und Veräußerungsverbots, darf trotzdem abgestimmt werden. Bei der Quote zählt es nur, soweit es die Leistungsfähigkeit des Schuldners erhöht.
 * **OLG Wien 6 R 103/25y** (2025): Der Schuldner hatte Konten verschwiegen und Ladungen nicht befolgt; deshalb war die Verwertung nicht abzuschließen. Der Antrag wurde zurückgewiesen, auch weil das Vermögensverzeichnis nicht bei Gericht unterschrieben und das Einkommen zu niedrig angesetzt war. Es zählt das Einkommen, das er erzielen kann.
@@ -36,7 +38,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12
 
 * **Zuerst verkaufen, dann abstimmen** (`io_zahlungsplan_verwertung`): beim Zahlungsplan bleibt nur, was sich nicht verwerten lässt oder noch nicht zu verwerten ist.
 * **Drei Jahre Einkommen, sieben Jahre Zeit** (`io_zahlungsplan_mindestens`, `io_zahlungsplan_frist`): Bemessen wird nach drei Jahren, gezahlt werden darf in sieben.
-* **Zehn Jahre Pause** (`io_zahlungsplan_sperre`): gerechnet nach Tagen, nicht nach Kalenderjahren.
+* **Zehn Jahre Pause** (`io_zahlungsplan_sperre`): gerechnet nach Tagen, nicht nach Kalenderjahren. Endete das alte Verfahren ohne Restschuldbefreiung, weil die frühere Quote von 10 % nicht erreicht war, gibt es keine Pause.
+* **Die zweite Abstimmung gibt es nur auf Verlangen** (`weg_abschoepfung_nur_bei_ablehnung`): Verlangt sie der Schuldner nicht bis zum Schluss der Tagsatzung, ist der Plan gescheitert.
 * **Schweigen heilt** (`io_zahlungsplan_ruege`, `weg_abschoepfung_nur_bei_ablehnung`): Rügt niemand rechtzeitig, wird auch ein unzulässiger Plan bestätigt.
 * **Nicht erfüllbar ist kein Hindernis** (`io_zahlungsplan_kein_grund`).
 * **Ohne Belehrung keine Nichtigkeit** (`io_zahlungsplan_nichtig`): Die Aufforderung muss die Folge nennen und vier Wochen Zeit lassen.
@@ -44,10 +47,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12
 ## Auslegung
 
 * **Einkommenslage in Euro:** Das Modell zählt die pfändbaren Beträge der 36 Monate zusammen, mit Sonderzahlungen. § 194 Abs 1 spricht nur von einer Quote, die der Einkommenslage „entspricht“; die Rechnung ist eine Anwendung.
-* **Beginn der Zahlungsfrist:** § 194 Abs 1 nennt ihn nicht. Das Modell zählt wie bei der Einkommenslage (RS0112391) und beim Sanierungsplan (§ 141 Abs 1) ab der Annahme. Fällt das Ende auf einen freien Tag, gilt § 903 ABGB.
+* **Beginn der Zahlungsfrist:** § 194 Abs 1 nennt ihn nicht. Das Modell zählt wie bei der Einkommenslage (RS0112391) und beim Sanierungsplan (§ 141 Abs 1) ab der Annahme. Fällt das Ende der sieben Jahre auf einen freien Tag, ist nicht entschieden, ob die letzte Rate noch am nächsten Werktag liegen darf: § 903 ABGB verschiebt Fristen für eine Zahlung, hier geht es um eine Höchstdauer. Bis zu diesem Werktag antwortet das Modell `offen`.
+* **Früheres Abschöpfungsverfahren:** Nach § 279 Abs 2 zählt es nur, wenn „eine Restschuldbefreiung erteilt oder ein Abschöpfungsverfahren vorzeitig eingestellt wurde“. Läuft es noch, ist die Antwort `offen`.
+* **Fristen des Gerichts** (§ 196 Abs 2): Für die Frist und die Nachfrist gilt § 126 ZPO (mit § 252): Endet sie an einem Samstag, Sonntag, Feiertag oder Karfreitag, kann noch am nächsten Werktag gezahlt werden. Die drei Jahre, die das Gericht nicht überschreiten darf, verschieben sich nicht.
 * **Zehn Jahre:** Gezählt wird bis zur Entscheidung oder bis zum Antrag; das Gesetz sagt es nicht. Liegt das Ende dazwischen, ist die Antwort `offen`. Genau zehn Jahre sind nicht mehr „weniger als zehn“.
 * **Rüge nach der Abstimmung:** Über eine begründete Rüge, die noch in der Tagsatzung, aber nach der Abstimmung kommt, war in 8 Ob 23/16i nicht zu entscheiden: Dort fehlte die Begründung. Das Modell antwortet `offen`.
 * **Bedingungen im Plan:** 8 Ob 25/11a ist zur KO ergangen und verbietet sie. § 152a Abs 1 Z 3 lässt sie beim Sanierungsplan jetzt zu; ob das über § 193 Abs 1 auch hier gilt, ist nicht entschieden, das Modell antwortet `offen`.
+* **Keine zweite Abstimmung verlangt:** Dann bleibt es dabei, dass eine Mehrheit fehlt; das Modell behandelt den Plan wie abgelehnt.
 * **Unzulässig und abgelehnt:** Nach § 200 Abs 1 muss der abgelehnte Plan „zulässig gewesen“ sein. Ob ein nicht gerügter Fehler dabei schadet, sagt das Modell nicht (`offen`).
 * **Aufforderung vor dem Ende der Frist:** Eine Nachfrist setzt voraus, dass die Frist vorbei ist. Ob eine frühere Aufforderung mit genug Zeit danach trotzdem genügt, ist nicht entschieden, also `offen`.
 
@@ -58,7 +64,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12
 
 **Wortlaut:** § 195 (`NOR40118016`): „Dem Zahlungsplan ist die Bestätigung zu versagen, wenn“ ein „Grund vorliegt, aus dem der Antrag auf Annahme des Zahlungsplans unzulässig ist“.
 
-**Rechtsprechung:** OGH RS0130880: »Nach Abschluss des Vorprüfungsverfahrens besteht keine amtswegige Überprüfungsmöglichkeit mehr«. Anders die Materialien von 1993 (ErläutRV 1218 BlgNR XVIII. GP), nach denen das Gericht die Gründe von Amts wegen wahrnimmt.
+**Rechtsprechung:** OGH RS0130880: »Nach Abschluss des Vorprüfungsverfahrens besteht keine amtswegige Überprüfungsmöglichkeit mehr«.
 
 **Modell:** `ruege` folgt dem OGH; `weg` versagt nur, wenn der Grund noch zählt (`io_zahlungsplan_ruege`).
 
@@ -82,8 +88,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12
 
 ## Zeitlicher Bereich
 
-* § 194: Kam der Antrag auf Annahme nach dem 16. Juli 2021 an, zählen drei Jahre Einkommen, sonst fünf (§ 283 Abs 4, `NOR40237003`; davor `NOR40194015`, `NOR40118517`). `einkommensMonate` kennt den Stichtag. Der Satz über das geringfügige Einkommen gilt erst seit 1. November 2017 (§ 278, `NOR40194075`); die Funktionen setzen ihn voraus.
-* § 193 gilt so seit 1. November 2017, §§ 195 und 196 seit 1. Juli 2010.
+* § 194: Kam der Antrag auf Annahme nach dem 16. Juli 2021 an, zählen drei Jahre Einkommen, sonst fünf (§ 283 Abs 4, `NOR40237003`; davor `NOR40194015`, `NOR40118517`). `einkommensMonate` kennt den Stichtag. Der Satz über das geringfügige Einkommen gilt erst für Anträge auf Annahme, die nach dem 31. Oktober 2017 ankamen (§ 279 Abs 2, `NOR40214130`); die Funktionen setzen ihn voraus.
+* § 193 gilt so für Anträge nach dem 31. Oktober 2017 (§ 279 Abs 2), §§ 195 und 196 seit 1. Juli 2010.
 
 ## Nicht modelliert
 
@@ -92,15 +98,17 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 193 2/20, § 194 2/12
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 193, 194, 195, 196 IO (Zahlungsplan: Antrag, Mindestquote, Unzulässigkeit, Bestätigung, Nichtigkeit), OGH 8 Ob 23/16i, 8 Ob 25/11a, 8 Ob 72/19z, 8 Ob 78/21k | `io_zahlungsplan_antrag`, `io_zahlungsplan_verwertung`, `io_zahlungsplan_mindestens`, `io_zahlungsplan_geld`, `io_zahlungsplan_frist`, `io_zahlungsplan_sperre`, `zahlungsplan_zulaessig`, `io_zahlungsplan_kein_grund`, `io_zahlungsplan_ruege`, `annahme_braucht_beide_mehrheiten`, `weg_abschoepfung_nur_bei_ablehnung`, `io_zahlungsplan_aufgehoben`, `io_zahlungsplan_nichtig`
+-- Modultabelle: §§ 193, 194, 195, 196 IO (Zahlungsplan: Antrag, Mindestquote, Unzulässigkeit, Bestätigung, Nichtigkeit), OGH 8 Ob 23/16i, 8 Ob 25/11a, 8 Ob 47/02y, 8 Ob 72/19z, 8 Ob 78/21k | `io_zahlungsplan_antrag`, `io_zahlungsplan_verwertung`, `io_zahlungsplan_mindestens`, `io_zahlungsplan_geld`, `io_zahlungsplan_frist`, `io_zahlungsplan_sperre`, `zahlungsplan_zulaessig`, `io_zahlungsplan_kein_grund`, `io_zahlungsplan_ruege`, `annahme_braucht_beide_mehrheiten`, `weg_abschoepfung_nur_bei_ablehnung`, `io_zahlungsplan_aufgehoben`, `io_zahlungsplan_nichtig`
 
 namespace AustrianLawLean.IO.Schuldenregulierung
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Fristende (Ende Fristfunktion argKalender)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Sanierung (Glaeubiger Abstimmung abstimmung)
 open AustrianLawLean.IO.SanierungsplanBestaetigung (Mangel zuVersagen)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Antrag und Tagsatzung (§ 193) -/
@@ -179,7 +187,7 @@ inductive Geldquelle where
   | unverwertbar (erhoehtLeistung : Wertung)
   deriving DecidableEq, Repr
 
-/-- RS0112390, RS0108376 und 8 Ob 72/19z: Muss das Angebot deshalb höher sein? -/
+/-- RS0112390, 8 Ob 47/02y und 8 Ob 72/19z: Muss das Angebot deshalb höher sein? -/
 def erhoehtMindestquote : Geldquelle → Wertung
   | .erloes | .bezuegeBisAnnahme | .vonDritten => .nein
   | .unverwertbar erhoehtLeistung => erhoehtLeistung
@@ -188,30 +196,50 @@ def erhoehtMindestquote : Geldquelle → Wertung
 theorem io_zahlungsplan_geld : erhoehtMindestquote .erloes = .nein ∧ erhoehtMindestquote .bezuegeBisAnnahme = .nein ∧ erhoehtMindestquote .vonDritten = .nein ∧ erhoehtMindestquote (.unverwertbar .ja) = .ja ∧ erhoehtMindestquote (.unverwertbar .nein) = .nein := by
   decide
 
-/-- § 194 Abs 1 Satz 2: Liegt die letzte Zahlung in den sieben Jahren ab der Annahme?
+/-- § 194 Abs 1 Satz 2: Liegt die letzte Zahlung in den sieben Jahren ab der Annahme? Ob ein freier Tag am Ende die Höchstdauer verlängert, ist nicht geklärt.
     * @key p194/abs1/satz2 -/
-def inSiebenJahren (annahme letzteZahlung : Datum) : Wertung := (Fristfunktion.zivilrecht.ende (argKalender .offen) (annahme.plusJahre 7).toTag).rechtzeitig letzteZahlung.toTag
+def inSiebenJahren (annahme letzteZahlung : Datum) : Wertung := inFristVerschiebungOffen (argKalender .offen) (annahme.plusJahre 7) letzteZahlung
 
-/-- Angenommen am 10. März 2027: Der 10. März 2034 ist ein Freitag. Angenommen am 11. März 2027: Der 11. März 2034 ist ein Samstag, gezahlt werden kann noch am Montag. -/
+/-- Angenommen am 10. März 2027: Der 10. März 2034 ist ein Freitag. Angenommen am 11. März 2027: Der 11. März 2034 ist ein Samstag; ob die letzte Rate noch am Montag liegen darf, ist offen. -/
 theorem io_zahlungsplan_frist :
-    inSiebenJahren ⟨2027, 3, 10⟩ ⟨2034, 3, 10⟩ = .ja ∧ inSiebenJahren ⟨2027, 3, 10⟩ ⟨2034, 3, 11⟩ = .nein ∧ inSiebenJahren ⟨2027, 3, 11⟩ ⟨2034, 3, 13⟩ = .ja ∧ inSiebenJahren ⟨2027, 3, 11⟩ ⟨2034, 3, 14⟩ = .nein := by
+    inSiebenJahren ⟨2027, 3, 10⟩ ⟨2034, 3, 10⟩ = .ja ∧ inSiebenJahren ⟨2027, 3, 10⟩ ⟨2034, 3, 11⟩ = .nein ∧ inSiebenJahren ⟨2027, 3, 11⟩ ⟨2034, 3, 11⟩ = .ja ∧ inSiebenJahren ⟨2027, 3, 11⟩ ⟨2034, 3, 13⟩ = .offen ∧ inSiebenJahren ⟨2027, 3, 11⟩ ⟨2034, 3, 14⟩ = .nein := by
   decide +kernel
 
 /-! ## Unzulässige Anträge (§ 194 Abs 2) -/
 
-/-- § 194 Abs 2 Z 4: Wurde „vor weniger als zehn Jahren“ ein Abschöpfungsverfahren eingeleitet? Gerechnet bis zum Antrag und bis zur Entscheidung; gehen die Antworten auseinander, ist es offen.
-    * @key p194/abs2/z4 -/
-def inZehnJahren (eingeleitet : Option Datum) (antrag entscheidung : Datum) : Wertung :=
-  match eingeleitet with
-  | none => .nein
-  | some e =>
-    let bis := e.plusJahre 10
-    if Datum.lt entscheidung bis then .ja else if Datum.lt antrag bis then .offen else .nein
+/-- Wie ein früheres Abschöpfungsverfahren ausging. -/
+inductive FrueheresEnde where
+  /-- Mit einer Restschuldbefreiung. -/
+  | restschuldbefreiung
+  /-- Es wurde vorzeitig eingestellt. -/
+  | eingestellt
+  /-- Es lief bis zum Ende, brachte aber keine Restschuldbefreiung, etwa weil die frühere Quote von 10 % nicht erreicht war. -/
+  | ohneBefreiung
+  /-- Es läuft noch. -/
+  | laeuft
+  deriving DecidableEq, Repr
 
-/-- Eingeleitet am 1. März 2017: Bei einer Entscheidung am 28. Februar 2027 ist es zu früh, bei einem Antrag ab 1. März 2027 steht nichts im Weg. -/
+/-- § 279 Abs 2 Satz 2: Zählt das frühere Verfahren für die zehn Jahre? -/
+def FrueheresEnde.zaehlt : FrueheresEnde → Wertung
+  | .restschuldbefreiung | .eingestellt => .ja
+  | .ohneBefreiung => .nein
+  | .laeuft => .offen
+
+/-- § 194 Abs 2 Z 4 mit § 279 Abs 2: Wurde „vor weniger als zehn Jahren“ ein Abschöpfungsverfahren eingeleitet, das zählt? `frueher`: Tag der Einleitung und Ausgang. Gerechnet bis zum Antrag und bis zur Entscheidung; gehen die Antworten auseinander, ist es offen, ebenso bei einer Entscheidung vor dem Antrag.
+    * @key p194/abs2/z4 -/
+def inZehnJahren (frueher : Option (Datum × FrueheresEnde)) (antrag entscheidung : Datum) : Wertung :=
+  match frueher with
+  | none => .nein
+  | some (e, ausgang) =>
+    let bis := e.plusJahre 10
+    ausgang.zaehlt.und (if Datum.lt entscheidung antrag then .offen else if Datum.lt entscheidung bis then .ja else if Datum.lt antrag bis then .offen else .nein)
+
+/-- Eingeleitet am 1. März 2017: Bei einer Entscheidung am 28. Februar 2027 ist es zu früh, bei einem Antrag ab 1. März 2027 steht nichts im Weg. Endete das alte Verfahren ohne Restschuldbefreiung und ohne Einstellung, gibt es keine Sperre. -/
 theorem io_zahlungsplan_sperre :
-    let s := inZehnJahren (some ⟨2017, 3, 1⟩)
-    s ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = .ja ∧ s ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .offen ∧ s ⟨2027, 2, 28⟩ ⟨2027, 4, 1⟩ = .offen ∧ s ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein ∧ inZehnJahren none ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein := by
+    let s := inZehnJahren (some (⟨2017, 3, 1⟩, .restschuldbefreiung))
+    let a := fun e => inZehnJahren (some (⟨2017, 3, 1⟩, e)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩
+    s ⟨2027, 1, 4⟩ ⟨2027, 2, 28⟩ = .ja ∧ s ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ = .offen ∧ s ⟨2027, 2, 28⟩ ⟨2027, 4, 1⟩ = .offen ∧ s ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein ∧ s ⟨2027, 2, 2⟩ ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    a .eingestellt = .ja ∧ a .ohneBefreiung = .nein ∧ a .laeuft = .offen ∧ inZehnJahren none ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein := by
   decide
 
 /-- Der Antrag auf Annahme eines Zahlungsplans. -/
@@ -298,7 +326,7 @@ inductive Weg where
   | zahlungsplanBestaetigen
   /-- Es versagt die Bestätigung oder weist den Antrag zurück; ins Abschöpfungsverfahren führt das nicht. -/
   | unzulaessig
-  /-- Nur eine Mehrheit ist erreicht: Der Schuldner kann eine neue Tagsatzung verlangen (§ 147 Abs 2). -/
+  /-- Nur eine Mehrheit ist erreicht, und der Schuldner hat rechtzeitig eine zweite Abstimmung verlangt: Es gibt eine neue Tagsatzung (§ 147 Abs 2). -/
   | neuerlicheTagsatzung
   /-- Der zulässige Plan ist gescheitert: Hat der Schuldner es beantragt, entscheidet das Gericht über das Abschöpfungsverfahren (§ 200 Abs 1). -/
   | abschoepfungPruefen
@@ -306,17 +334,20 @@ inductive Weg where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 195 mit § 147 und § 200 Abs 1: Was folgt aus der Tagsatzung? `zaehltNoch`: Der Unzulässigkeitsgrund kann noch wahrgenommen werden, siehe `ruege`. `sonderabsprache`: Die Annahme kam durch eine Begünstigung zustande, die gegen § 150a verstößt.
+/-- § 195 mit § 147 und § 200 Abs 1: Was folgt aus der Tagsatzung? `zaehltNoch`: Der Unzulässigkeitsgrund kann noch wahrgenommen werden, siehe `ruege`. `sonderabsprache`: Die Annahme kam durch eine Begünstigung zustande, die gegen § 150a verstößt. `begehrt`: Der Schuldner hat bis zum Schluss der Tagsatzung eine neuerliche Abstimmung verlangt; das zählt nur, wenn genau eine Mehrheit erreicht ist.
     * @key p195/t1
     * @key p195/z1
     * @key p195/z2
     * @key p195/z3 -/
-def weg (a : Antrag) (zaehltNoch : Wertung) (maengel : List Mangel) (sonderabsprache : Wertung) (abst : Abstimmung) : Weg :=
+def weg (a : Antrag) (zaehltNoch : Wertung) (maengel : List Mangel) (sonderabsprache begehrt : Wertung) (abst : Abstimmung) : Weg :=
   let gescheitert : Weg := if a.unzulaessig = .nein then .abschoepfungPruefen else .offen
   match zuVersagen (a.unzulaessig.und zaehltNoch) maengel .nein, abst with
   | .ja, _ => .unzulaessig
   | .offen, _ => .offen
-  | .nein, .neuerlicheTagsatzungBegehrbar => .neuerlicheTagsatzung
+  | .nein, .neuerlicheTagsatzungBegehrbar => match begehrt with
+    | .ja => .neuerlicheTagsatzung
+    | .nein => gescheitert
+    | .offen => .offen
   | .nein, .abgelehnt => gescheitert
   | .nein, .angenommen => match sonderabsprache with
     | .nein => .zahlungsplanBestaetigen
@@ -330,13 +361,13 @@ theorem annahme_braucht_beide_mehrheiten :
     abstimmung [ja 200, ja 200, ja 200, nein 200, nein 200] = .angenommen ∧ abstimmung [ja 100, ja 100, ja 200, nein 300, nein 300] = .neuerlicheTagsatzungBegehrbar ∧ abstimmung [ja 300, ja 300, nein 100, nein 100, nein 200] = .neuerlicheTagsatzungBegehrbar ∧ abstimmung [ja 500, nein 500] = .abgelehnt ∧ abstimmung [⟨50000, true, true, true⟩, ja 100, nein 100] = .abgelehnt := by
   decide
 
-/-- Nur wenn ein zulässiger Plan scheitert, geht es zum Abschöpfungsverfahren. Ein unzulässiger Plan, den niemand rügt, wird bestätigt. -/
+/-- Nur wenn ein zulässiger Plan scheitert, geht es zum Abschöpfungsverfahren. Das ist auch so, wenn nur eine Mehrheit fehlt und der Schuldner keine zweite Abstimmung verlangt. Ein unzulässiger Plan, den niemand rügt, wird bestätigt. -/
 theorem weg_abschoepfung_nur_bei_ablehnung :
     let gut := unbedenklich
     let schlecht := { unbedenklich with quoteGenuegt := .nein }
     let fehler : Mangel := ⟨.nein, .ja⟩
-    weg gut .nein [] .nein .angenommen = .zahlungsplanBestaetigen ∧ weg gut .nein [] .nein .abgelehnt = .abschoepfungPruefen ∧ weg gut .nein [] .nein .neuerlicheTagsatzungBegehrbar = .neuerlicheTagsatzung ∧ weg gut .nein [] .ja .angenommen = .abschoepfungPruefen ∧ weg gut .nein [] .offen .angenommen = .offen ∧
-    weg schlecht .ja [] .nein .angenommen = .unzulaessig ∧ weg schlecht .ja [] .nein .abgelehnt = .unzulaessig ∧ weg schlecht .nein [] .nein .angenommen = .zahlungsplanBestaetigen ∧ weg schlecht .nein [] .nein .abgelehnt = .offen ∧ weg schlecht .nein [] .ja .angenommen = .offen ∧ weg schlecht .offen [] .nein .angenommen = .offen ∧ weg gut .nein [fehler] .nein .angenommen = .unzulaessig ∧ weg gut .nein [⟨.ja, .ja⟩] .nein .angenommen = .zahlungsplanBestaetigen := by
+    weg gut .nein [] .nein .nein .angenommen = .zahlungsplanBestaetigen ∧ weg gut .nein [] .nein .nein .abgelehnt = .abschoepfungPruefen ∧ weg gut .nein [] .nein .ja .neuerlicheTagsatzungBegehrbar = .neuerlicheTagsatzung ∧ weg gut .nein [] .nein .nein .neuerlicheTagsatzungBegehrbar = .abschoepfungPruefen ∧ weg gut .nein [] .nein .offen .neuerlicheTagsatzungBegehrbar = .offen ∧ weg schlecht .nein [] .nein .nein .neuerlicheTagsatzungBegehrbar = .offen ∧ weg gut .nein [] .nein .ja .abgelehnt = .abschoepfungPruefen ∧ weg gut .nein [] .ja .nein .angenommen = .abschoepfungPruefen ∧ weg gut .nein [] .offen .nein .angenommen = .offen ∧
+    weg schlecht .ja [] .nein .nein .angenommen = .unzulaessig ∧ weg schlecht .ja [] .nein .nein .abgelehnt = .unzulaessig ∧ weg schlecht .nein [] .nein .nein .angenommen = .zahlungsplanBestaetigen ∧ weg schlecht .nein [] .nein .nein .abgelehnt = .offen ∧ weg schlecht .nein [] .ja .nein .angenommen = .offen ∧ weg schlecht .offen [] .nein .nein .angenommen = .offen ∧ weg gut .nein [fehler] .nein .nein .angenommen = .unzulaessig ∧ weg gut .nein [⟨.ja, .ja⟩] .nein .nein .angenommen = .zahlungsplanBestaetigen := by
   decide
 
 /-! ## Aufhebung und Nichtigkeit (§ 196) -/
@@ -364,21 +395,23 @@ structure Masseschuld where
   gezahlt : Option Datum
   deriving DecidableEq, Repr
 
-/-- § 196 Abs 2 mit 8 Ob 78/21k: Ist der Plan an diesem Tag nichtig?
+/-- § 196 Abs 2 mit 8 Ob 78/21k: Ist der Plan an diesem Tag nichtig? Frist und Nachfrist setzt das Gericht, darum gilt § 126 ZPO.
     * @key p196/abs2/satz1
     * @key p196/abs2/satz2
     * @key p196/abs2/satz3 -/
 def nichtig (m : Masseschuld) (heute : Datum) : Wertung :=
-  let nach := fun (ende tag : Datum) => ((Fristfunktion.zivilrecht.ende (argKalender .offen) ende.toTag).rechtzeitig tag.toTag).nicht
+  let nach := fun (ende tag : Datum) => Wertung.ofBool (tagesfristEnde (argKalender .offen) ende.toTag 0 < tag.toTag)
   let nichtGezahlt : Wertung := match m.gezahlt with
     | none => .ja
     | some tag => nach m.nachfristBis tag
   (Wertung.ofBool (m.hinweis && Datum.le (m.aufforderung.plusTage 28) m.nachfristBis)).und (((nach m.fristBis m.aufforderung).oder .offen).und ((nach m.nachfristBis heute).und nichtGezahlt))
 
-/-- Frist bis 1. Juni 2029, Aufforderung am 4. Juni, Nachfrist bis 2. Juli 2029. Wer erst am 3. Juli zahlt, zahlt zu spät. -/
+/-- Frist bis 1. Juni 2029, Aufforderung am 4. Juni, Nachfrist bis 2. Juli 2029. Wer erst am 3. Juli zahlt, zahlt zu spät. Endet die Nachfrist am Karfreitag, 30. März 2029, reicht der Dienstag nach Ostern. -/
 theorem io_zahlungsplan_nichtig :
     let m : Masseschuld := ⟨⟨2029, 6, 1⟩, ⟨2029, 6, 4⟩, ⟨2029, 7, 2⟩, true, none⟩
     nichtig m ⟨2029, 7, 2⟩ = .nein ∧ nichtig m ⟨2029, 7, 3⟩ = .ja ∧ nichtig { m with hinweis := false } ⟨2029, 7, 3⟩ = .nein ∧ nichtig { m with nachfristBis := ⟨2029, 7, 1⟩ } ⟨2029, 7, 9⟩ = .nein ∧ nichtig { m with gezahlt := some ⟨2029, 7, 2⟩ } ⟨2029, 7, 9⟩ = .nein ∧ nichtig { m with gezahlt := some ⟨2029, 7, 3⟩ } ⟨2029, 7, 9⟩ = .ja ∧ nichtig { m with aufforderung := ⟨2029, 6, 1⟩ } ⟨2029, 7, 9⟩ = .offen ∧
+    (let o : Masseschuld := ⟨⟨2029, 2, 1⟩, ⟨2029, 2, 5⟩, ⟨2029, 3, 30⟩, true, none⟩
+     nichtig o ⟨2029, 4, 3⟩ = .nein ∧ nichtig o ⟨2029, 4, 4⟩ = .ja) ∧
     fristErlaubt ⟨2027, 7, 15⟩ ⟨2030, 7, 15⟩ = true ∧ fristErlaubt ⟨2027, 7, 15⟩ ⟨2030, 7, 16⟩ = false := by
   decide +kernel
 

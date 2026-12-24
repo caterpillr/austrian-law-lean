@@ -26,7 +26,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 197 5/19, § 198 1/5;
 * **OGH 17 Ob 5/21s, RS0133624** (2021): Im Prozess muss der Schuldner einwenden und beweisen, dass er die Quote nicht zahlen kann.
 * **OGH 3 Ob 104/24a** (2024), **OLG Wien 11 R 103/25k** (2025): Den vollen Betrag bekommt nur, wer behauptet und beweist, dass allein der Schuldner schuld ist. Dass dieser ihn nicht selbst verständigt hat, genügt nicht; das ist Aufgabe des Gerichts.
 * **OGH 8 Ob 117/06y, RS0121654, RS0121657** (zur KO, 2006): Klagt der Gläubiger erst nach der Aufhebung, wird die Lage des Schuldners im Prozess geprüft; ein Beschluss nach Abs 2 ist dann nicht nötig. Bei Bescheiden der Behörden schon. **3 Ob 215/11f, RS0127555** (zur KO, 2011): Das gilt auch für einen Rückstandsausweis, der erst nach der Aufhebung entstanden ist.
-* **OGH RS0123468** (zur KO, 2008), **8 Ob 146/09t, RS0126236** (zur KO, 2010): Den Antrag nach Abs 2 können Gläubiger und Schuldner stellen, auch nach der Aufhebung. **8 Ob 53/21h, RS0133695** (2021): Unanfechtbar ist nur ein Beschluss, der über die Einkommenslage entscheidet.
+* **OGH RS0123468** (zur KO, 2008): Den Antrag nach Abs 2 können Gläubiger und Schuldner stellen, auch nach der Aufhebung. **8 Ob 146/09t, RS0126236** (zur KO, 2010): Ist die Zahlungsfrist schon vorbei, wird kein neuer, längerer Plan unterstellt; es zählt, was der Schuldner im »Zeitpunkt der Entscheidung« aufbringen kann. **8 Ob 53/21h, RS0133695** (2021): Unanfechtbar ist nur ein Beschluss, der über die Einkommenslage entscheidet.
 * **OGH 3 Ob 189/14m, RS0130058, RS0130060** (2015): Auch wer behauptet, die ganze Forderung sei wieder aufgelebt, braucht den Beschluss. Ohne ihn geht es nur mit einem schlüssigen Vorbringen zu § 156 Abs 4.
 * **OGH RS0118047** (zur KO, 2003): Verglichen wird mit der Lage bei der Annahme des Plans. »Bedacht genommen« ist, wenn der Plan für diesen Fall eine niedrigere Quote vorsieht.
 * **OGH 8 Ob 92/03t, RS0117905** (zur KO, 2003): Der Antrag muss binnen 14 Tagen nach der Mahnung kommen; erst wenn beides scheitert, leben die Forderungen auf. **8 Ob 50/19i, RS0132741** (2019, zur Übergangsregel des § 281): Ist eine Forderung schon aufgelebt, ist es zu spät. Nebenbei gesagt: Der Schuldner darf den Antrag auch vor einer Mahnung stellen, wenn er absieht, dass er nicht zahlen kann, und nach dem Scheitern ein neues Insolvenzverfahren beantragen; so auch LG Klagenfurt RKL0000042 (zur KO, 2008).
@@ -51,7 +51,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 197 5/19, § 198 1/5;
 * **Andere Kenntnis:** Erfährt der Gläubiger vom Verfahren nicht durch das Gericht, sondern sonst, ist die Antwort `offen`.
 * **Was der Schuldner übrig hat:** das pfändbare Einkommen der restlichen Zeit, vermindert um die Raten an die anderen Gläubiger.
 * **Mehrere Mahnungen:** Die erste zählt (8 Ob 50/19i). Fällt der 14. Tag auf einen freien Tag, endet die Frist am nächsten Werktag, weil es eine Frist für einen Antrag bei Gericht ist (§ 126 ZPO mit § 252 IO).
-* **Nur ein neuer Plan, kein Abschöpfungsverfahren beantragt:** § 198 Abs 2 verlangt beides. Was gilt, wenn der Schuldner das zweite gar nicht beantragt hat, ist nicht entschieden, also `offen`.
+* **Nur eines beantragt:** § 198 Abs 1 sieht den neuen Plan und das Abschöpfungsverfahren zusammen vor, Abs 2 verlangt, dass beides scheitert. Hat der Schuldner nur eines beantragt und scheitert es, ist nicht entschieden, ob die Forderungen aufleben, also `offen`.
 * **Monate mit Zahlungen:** Bei Jahres- oder Quartalsraten zählt die ganze Zeit, für die gezahlt wurde; das muss der Aufrufer umrechnen.
 
 ## Spannungen
@@ -276,13 +276,13 @@ theorem io_neuer_plan_frist :
     n [⟨2028, 9, 4⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [⟨2028, 9, 4⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [⟨2028, 9, 2⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [⟨2028, 9, 2⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [⟨2028, 9, 4⟩, ⟨2028, 9, 15⟩] ⟨2028, 9, 25⟩ = .ausgeschlossen ∧ n [] ⟨2028, 9, 1⟩ = .besteht := by
   decide +kernel
 
-/-- § 198 Abs 1 Z 1 und 2 mit § 283 Abs 5: Um wie viele halbe Monate verkürzt sich die Zeit? `abgelaufen`: Monate, die vom alten Plan vergangen sind. `mitZahlung`: davon die Monate, für die der Schuldner an Insolvenzgläubiger gezahlt hat; Zahlungen an Absonderungsgläubiger zählen nicht. -/
-def anrechnung (antrag : Datum) (abgelaufen mitZahlung : Nat) : Nat := if Datum.lt ⟨2021, 7, 16⟩ antrag then mitZahlung else abgelaufen
+/-- § 198 Abs 1 Z 1 und 2 mit § 283 Abs 5: Um wie viele halbe Monate verkürzt sich die Zeit? `mitZahlung`: Monate des alten Plans, für die der Schuldner an Insolvenzgläubiger gezahlt hat; Zahlungen an Absonderungsgläubiger zählen nicht. `ohneZahlung`: die übrigen vergangenen Monate. -/
+def anrechnung (antrag : Datum) (mitZahlung ohneZahlung : Nat) : Nat := if Datum.lt ⟨2021, 7, 16⟩ antrag then mitZahlung else mitZahlung + ohneZahlung
 
 /-- § 198 Abs 1 Z 1: Einkommen welcher Zeit muss der neue Plan mindestens bieten, in halben Monaten?
     * @key p198/abs1/satz2
     * @key p198/abs1/z1 -/
-def bemessung (antrag : Datum) (abgelaufen mitZahlung : Nat) : Nat := 2 * einkommensMonate antrag - anrechnung antrag abgelaufen mitZahlung
+def bemessung (antrag : Datum) (mitZahlung ohneZahlung : Nat) : Nat := 2 * einkommensMonate antrag - anrechnung antrag mitZahlung ohneZahlung
 
 /-- § 198 Abs 1 Z 2: Wie lange muss der Schuldner im Abschöpfungsverfahren noch abtreten, in halben Monaten? Er „kann“ anrechnen, muss aber nicht. `none` bei Anträgen bis 16. Juli 2021.
     * @key p198/abs1/z2 -/
@@ -291,13 +291,11 @@ def abtretung (antrag : Datum) (p : Abschoepfung.Plan) (mitZahlung : Nat) (rechn
 
 /-- Der alte Plan lief 24 Monate, 20 davon wurde gezahlt: 10 Monate werden angerechnet. Statt 36 zählen 26 Monate Einkommen, die Abtretung dauert 50 statt 60 Monate. Nach altem Recht zählten alle 24 Monate, aber von 60. -/
 theorem io_neuer_plan_anrechnung :
-    bemessung ⟨2028, 9, 11⟩ 24 20 = 2 * 26 ∧ bemessung ⟨2021, 7, 17⟩ 24 20 = 2 * 26 ∧ bemessung ⟨2021, 7, 16⟩ 24 20 = 2 * 48 ∧ abtretung ⟨2028, 9, 11⟩ .abschoepfungsplan 20 true = some (2 * 50) ∧ abtretung ⟨2028, 9, 11⟩ .abschoepfungsplan 20 false = some (2 * 60) ∧ abtretung ⟨2028, 9, 11⟩ .tilgungsplan 20 true = some (2 * 26) ∧ abtretung ⟨2021, 7, 17⟩ .abschoepfungsplan 20 true = some (2 * 50) ∧ abtretung ⟨2021, 7, 16⟩ .abschoepfungsplan 20 true = none := by
+    bemessung ⟨2028, 9, 11⟩ 20 4 = 2 * 26 ∧ bemessung ⟨2021, 7, 17⟩ 20 4 = 2 * 26 ∧ bemessung ⟨2021, 7, 16⟩ 20 4 = 2 * 48 ∧ abtretung ⟨2028, 9, 11⟩ .abschoepfungsplan 20 true = some (2 * 50) ∧ abtretung ⟨2028, 9, 11⟩ .abschoepfungsplan 20 false = some (2 * 60) ∧ abtretung ⟨2028, 9, 11⟩ .tilgungsplan 20 true = some (2 * 26) ∧ abtretung ⟨2021, 7, 17⟩ .abschoepfungsplan 20 true = some (2 * 50) ∧ abtretung ⟨2021, 7, 16⟩ .abschoepfungsplan 20 true = none := by
   decide
 
 /-- Was aus einem Antrag geworden ist. -/
 inductive Ergebnis where
-  /-- Der Schuldner hat ihn nicht gestellt. -/
-  | nichtBeantragt
   /-- Noch nicht entschieden. -/
   | laeuft
   /-- Bestätigt oder eingeleitet. -/
@@ -306,19 +304,32 @@ inductive Ergebnis where
   | gescheitert
   deriving DecidableEq, Repr
 
-/-- § 198 Abs 2 mit 8 Ob 92/03t: Leben die alten Forderungen auf? `verzug`: Nach § 156a wären sie es, siehe `SanierungsplanVerzug.verzug`. `rechtzeitig`: Der Antrag ist zulässig und rechtzeitig, siehe `neuerAntrag`.
-    * @key p198/abs2 -/
-def auflebt (verzug : Wertung) (rechtzeitig : Bool) (neuerPlan abschoepfung : Ergebnis) : Wertung :=
-  verzug.und (if !rechtzeitig then .ja else match neuerPlan, abschoepfung with
-    | .gescheitert, .gescheitert => .ja
-    | .gescheitert, .nichtBeantragt => .offen
-    | _, _ => .nein)
+/-- Was der Schuldner zulässig und rechtzeitig beantragt hat, siehe `neuerAntrag`. -/
+inductive Beantragt where
+  /-- Nichts, oder zu spät. -/
+  | nichts
+  /-- Nur eine neue Abstimmung über einen Zahlungsplan. -/
+  | nurPlan (e : Ergebnis)
+  /-- Nur das Abschöpfungsverfahren. -/
+  | nurAbschoepfung (e : Ergebnis)
+  /-- Beides, wie es § 198 Abs 1 vorsieht. -/
+  | beides (plan abschoepfung : Ergebnis)
+  deriving DecidableEq, Repr
 
-/-- Mahnung vom 4. September 2028 mit Nachfrist bis 18. September, nichts bezahlt. Ohne rechtzeitigen Antrag leben die Forderungen am 19. auf. Mit Antrag erst, wenn beides gescheitert ist. -/
+/-- § 198 Abs 2 mit 8 Ob 92/03t: Leben die alten Forderungen auf? `verzug`: Nach § 156a wären sie es, siehe `SanierungsplanVerzug.verzug`.
+    * @key p198/abs2 -/
+def auflebt (verzug : Wertung) (b : Beantragt) : Wertung :=
+  verzug.und (match b with
+    | .nichts | .beides .gescheitert .gescheitert => .ja
+    | .nurPlan .gescheitert | .nurAbschoepfung .gescheitert => .offen
+    | _ => .nein)
+
+/-- Mahnung vom 4. September 2028 mit Nachfrist bis 18. September, nichts bezahlt. Ohne rechtzeitigen Antrag leben die Forderungen am 19. auf. Mit Antrag erst, wenn beides gescheitert ist. Hat der Schuldner nur eines beantragt und scheitert es, ist es offen. -/
 theorem io_neuer_plan_aufleben :
     let m : SanierungsplanVerzug.Mahnung := ⟨⟨2028, 9, 4⟩, ⟨2028, 9, 18⟩, true, true, true, true, true, false⟩
     let v := SanierungsplanVerzug.verzug ⟨⟨2028, 7, 3⟩, ⟨2027, 7, 15⟩, none⟩ m 14 true
-    auflebt (v ⟨2028, 9, 19⟩) false .nichtBeantragt .nichtBeantragt = .ja ∧ auflebt (v ⟨2028, 9, 18⟩) false .nichtBeantragt .nichtBeantragt = .nein ∧ auflebt (v ⟨2028, 9, 19⟩) true .laeuft .laeuft = .nein ∧ auflebt .ja true .gescheitert .laeuft = .nein ∧ auflebt .ja true .gescheitert .erfolgreich = .nein ∧ auflebt .ja true .erfolgreich .nichtBeantragt = .nein ∧ auflebt .ja true .gescheitert .gescheitert = .ja ∧ auflebt .ja true .gescheitert .nichtBeantragt = .offen := by
+    auflebt (v ⟨2028, 9, 19⟩) .nichts = .ja ∧ auflebt (v ⟨2028, 9, 18⟩) .nichts = .nein ∧ auflebt (v ⟨2028, 9, 19⟩) (.beides .laeuft .laeuft) = .nein ∧ auflebt .ja (.beides .gescheitert .laeuft) = .nein ∧ auflebt .ja (.beides .gescheitert .erfolgreich) = .nein ∧ auflebt .ja (.beides .laeuft .gescheitert) = .nein ∧ auflebt .ja (.beides .gescheitert .gescheitert) = .ja ∧
+    auflebt .ja (.nurPlan .gescheitert) = .offen ∧ auflebt .ja (.nurPlan .laeuft) = .nein ∧ auflebt .ja (.nurPlan .erfolgreich) = .nein ∧ auflebt .ja (.nurAbschoepfung .gescheitert) = .offen ∧ auflebt .ja (.nurAbschoepfung .laeuft) = .nein ∧ auflebt .ja (.nurAbschoepfung .erfolgreich) = .nein := by
   decide +kernel
 
 end AustrianLawLean.IO.ZahlungsplanAenderung

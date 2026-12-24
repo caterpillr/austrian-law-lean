@@ -19,13 +19,13 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Kostendeckung
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 183 3/20, § 183a 0/0, § 183b 1/0, § 184 2/0, § 185 0/1; VwGH und VfGH je 0. Dazu Suche in den Entscheidungstexten. Die Konkursordnung (KO) hieß bis 30. Juni 2010 so; Rechtssätze dazu sind gekennzeichnet. Im Volltext gelesen: 8 Ob 63/19a, 8 Ob 84/23w, 8 Ob 25/11a, LG für ZRS Graz 4 R 237/23m, OLG Wien 6 R 79/25v, OLG Linz 2 R 22/25f.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 183 3/20, § 183a 0/0, § 183b 1/0, § 184 2/0, § 185 0/1; VwGH und VfGH je 0. Dazu Suche in den Entscheidungstexten. Die Konkursordnung (KO) hieß bis 30. Juni 2010 so; Rechtssätze dazu sind gekennzeichnet. Im Volltext gelesen: 8 Ob 147/03f, 8 Ob 63/19a, 8 Ob 84/23w, 8 Ob 25/11a, LG für ZRS Graz 4 R 237/23m, OLG Wien 6 R 79/25v, OLG Linz 2 R 22/25f.
 
 * **OGH 8 Ob 63/19a, RS0132930** (2019): Die Kosten müssen durch die Einkünfte »voraussichtlich« gedeckt sein, gesichert sein muss das nicht. §§ 183 und 184 sind mit §§ 213 und 216 »ein in sich geschlossenes Regelungssystem«: Wer die Kosten später nicht zurückzahlt, verliert deshalb nicht die Restschuldbefreiung.
 * **OGH RS0117424** (8 Ob 246/02p, zur KO): Reicht das Vermögen oder erlegt jemand einen Vorschuss, wird eröffnet »ohne Rücksicht darauf«, ob § 183 erfüllt ist.
 * **OGH RS0119707** (8 Ob 5/05a, zur KO): Fehlt etwas, muss das Gericht erst eine Verbesserung auftragen, außer der Antrag ist »offenbar missbräuchlich«. Danach geht es nur noch mit einem Vorschuss.
-* **OGH RS0117184** (8 Ob 70/02f, zur KO): Auch wenn ein Gläubiger den Antrag stellt, muss der Schuldner vor der Abweisung Gelegenheit zu einem Antrag nach § 183 bekommen. Es genügt auch eine Pension, die erst später frei wird, wenn die Erwartung »aus konkreten Sachverhaltselementen« folgt.
-* **LG für ZRS Graz 4 R 237/23m** (2024, RGZ0000099): § 183b gilt auch ohne Bekanntmachung der offenkundigen Zahlungsunfähigkeit. Seit 1. Juli 2021 ist kostendeckendes Vermögen bei Verbrauchern »nicht mehr Voraussetzung«, außer es gibt Gründe, die Eigenverwaltung zu entziehen.
+* **OGH RS0117184** (8 Ob 70/02f, zur KO): Auch wenn ein Gläubiger den Antrag stellt, muss der Schuldner vor der Abweisung Gelegenheit zu einem Antrag nach § 183 bekommen. Es genügen auch künftige Einkünfte. **8 Ob 147/03f** (zur KO, 2004) verlangt »eine aus konkreten Sachverhaltselementen ableitbare Erwartung«.
+* **LG für ZRS Graz 4 R 237/23m** (2024, RGZ0000099): § 183b gilt auch ohne Bekanntmachung der offenkundigen Zahlungsunfähigkeit. Seit 1. Juli 2021 ist kostendeckendes Vermögen bei Verbrauchern »nicht mehr Voraussetzung«, außer die Eigenverwaltung ist zu entziehen und ein Verwalter zu bestellen.
 * **OLG Wien 6 R 79/25v** (2025): § 184 erfasst nur »zwei ganz bestimmte« Fälle. Wird die Eröffnung im Rechtsmittelweg aufgehoben, zahlt der Bund die Verwalterin nicht.
 * **OLG Linz 2 R 22/25f** (2025): § 183 gilt auch beim Antrag eines Gläubigers und auch vor dem Landesgericht, aber der Schuldner muss selbst tätig werden. § 183a gilt nur im Schuldenregulierungsverfahren.
 
@@ -259,16 +259,20 @@ inductive Grundlage where
     * @key p184/abs1/satz2 -/
 def amtsgelderCent (g : Grundlage) (faellig : Bool) (kosten ausMasse : Nat) : Nat := if faellig && g ≠ .andere then kosten - ausMasse else 0
 
-/-- Kosten 1.500 Euro, in der Masse sind 400 Euro: Den Rest zahlt der Bund. Was er gezahlt hat, wird wie die übrigen Kosten des Verfahrens vor anderen Masseforderungen ersetzt.
+/-- § 184 Abs 2: Was bekommt der Bund später aus der Masse zurück, in Cent? Seine Forderung hat den Rang der Forderung, die er bezahlt hat. `bezahlt`: ihr Rang und was der Bund dafür gezahlt hat. `andere`: die übrigen Masseforderungen.
     * @key p184/abs2/satz1
     * @key p184/abs2/z1
     * @key p184/abs2/s1
     * @key p184/abs2/s1/satz1
     * @key p184/abs2/s1/satz2
     * @nicht-modelliert p184/abs2/z2: Ersatz im Abschöpfungsverfahren, siehe `IO.Abschoepfung`. -/
+def ersatzAnBund (masse : Nat) (andere : List (Masseforderungen.Posten × Nat)) (bezahlt : Masseforderungen.Posten × Nat) : Nat :=
+  ((Masseforderungen.rangordnung masse (bezahlt :: andere)).head?).getD 0
+
+/-- Kosten 1.500 Euro, in der Masse sind 400 Euro: Den Rest zahlt der Bund. Kommen später 2.000 Euro herein, bekommt er für Verfahrenskosten alles zurück, vor den übrigen Masseforderungen. Hatte er eine Forderung im letzten Rang bezahlt, teilt er mit den anderen dort. -/
 theorem io_privat_amtsgelder :
     amtsgelderCent .nach183 true 150000 40000 = 110000 ∧ amtsgelderCent .festgestellt true 150000 40000 = 110000 ∧ amtsgelderCent .andere true 150000 40000 = 0 ∧ amtsgelderCent .nach183 false 150000 40000 = 0 ∧ amtsgelderCent .nach183 true 150000 200000 = 0 ∧
-    Masseforderungen.rangordnung 200000 [(.uebrige, 300000), (.verfahrenskosten, 110000)] = [90000, 110000] := by
+    ersatzAnBund 200000 [(.uebrige, 300000)] (.verfahrenskosten, 110000) = 110000 ∧ ersatzAnBund 50000 [(.uebrige, 300000)] (.verfahrenskosten, 110000) = 50000 ∧ ersatzAnBund 200000 [(.uebrige, 300000)] (.uebrige, 100000) = 50000 := by
   decide
 
 /-- § 184 Abs 3: Kann das Gericht den Schuldner an diesem Tag zur Nachzahlung verpflichten? `ende`: Tag, an dem das Abschöpfungsverfahren beendet oder eingestellt wurde. `imstande`: Er kann es, ohne den notwendigen Unterhalt zu gefährden.

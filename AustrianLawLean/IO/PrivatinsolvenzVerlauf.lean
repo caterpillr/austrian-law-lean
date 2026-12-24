@@ -7,7 +7,7 @@ import AustrianLawLean.IO.Vertragserfuellung
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 184a (`NOR40233194`), § 189a (`NOR40233195`), § 192a (`NOR40233197`), § 192b (`NOR40233198`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 183 Abs 4 (`NOR40194007`), wichtiger Grund und Ausnahmen (§ 25a) in `IO.Vertragserfuellung`, unentbehrliche Wohnung (§ 5 Abs 4) in `IO.WirkungEroeffnung`, Masseforderungen (§ 46) in `IO.Masseforderungen`, Verteilung (§ 128) in `IO.Verteilung`, Aufhebung (§§ 123a, 139) in `IO.Verfahrensaufhebung`.
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 183 Abs 4 (`NOR40194007`), wichtiger Grund und Ausnahmen (§ 25a) in `IO.Vertragserfuellung`, unentbehrliche Wohnung (§ 5 Abs 4) in `IO.WirkungEroeffnung`, Insolvenzforderungen und Geldstrafen (§§ 51, 58) in `IO.Insolvenzforderungen`, Masseforderungen (§ 46) in `IO.Masseforderungen`, Verteilung (§ 128) in `IO.Verteilung`, Aufhebung (§§ 123a, 139) in `IO.Verfahrensaufhebung`.
 
 * **§ 184a Abs 1:** Beantragt ein Gläubiger das Schuldenregulierungsverfahren, heißt es auch „Gesamtvollstreckung“. Sie ist zu beenden, „sobald der Schuldner die Annahme eines Sanierungsplans oder Zahlungsplans oder die Einleitung eines Abschöpfungsverfahrens beantragt“; das wirkt „mit Ablauf des Tages der öffentlichen Bekanntmachung“.
 * **§ 184a Abs 2:** Bis dahin können Verträge über die unentbehrliche Wohnung und etwa Strom „nur aus wichtigem Grund“ aufgelöst werden, „solange der Schuldner die während des Verfahrens anfallenden Entgelte leistet“.
@@ -27,8 +27,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: §§ 184a, 189a, 192a und 1
 
 ## Befunde
 
-* **Wer selbst nichts beantragt, bleibt lange im Verfahren** (`io_privat_aufhebung`): Ohne pfändbares Einkommen dauert es mehr als fünf Jahre bis zur Aufhebung, und die Schulden sind dann nicht weg.
-* **Neue Vertragsschulden kommen mit in die Entschuldung** (`io_privat_neue_forderungen`), wenn sie bis zum Ende der Gesamtvollstreckung entstanden sind; Strafen und Schadenersatz nicht.
+* **Wer selbst nichts beantragt, bleibt lange im Verfahren** (`io_privat_aufhebung`): Aufgehoben wird erst, wenn der letzte pfändbare Bezug mehr als fünf Jahre zurückliegt; die Zeit vor der Eröffnung zählt mit. Wer nie einen hatte, muss nicht so lange warten. Eine Entschuldung ist die Aufhebung nicht: § 192b sagt darüber nichts, dafür braucht es einen Antrag auf Zahlungsplan oder Abschöpfungsverfahren (§§ 193, 199).
+* **Neue Vertragsschulden kommen mit in die Entschuldung** (`io_privat_neue_forderungen`), wenn sie bis zum Ende der Gesamtvollstreckung entstanden sind; Strafen und gesetzlicher Schadenersatz nicht.
 * **Miete und Strom sind geschützt, solange laufend gezahlt wird** (`io_privat_vertragsschutz`).
 
 ## Auslegung
@@ -37,7 +37,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: §§ 184a, 189a, 192a und 1
 * **Fünf Jahre ohne Bezug** (§ 192b): Nach dem Wortlaut zählt auch die Zeit vor der Eröffnung.
 * **Fristen des Gerichts** (§ 189a): Sie laufen ab der letzten Prüfung, beim ersten Mal ab der Eröffnung. Sie sagen, wann eine Prüfung fällig ist; ein freier Tag verschiebt sie nicht.
 * **Tag der Beendigung** (§ 184a): Am Tag der Bekanntmachung läuft die Gesamtvollstreckung noch. Forderungen, die an diesem Tag entstehen, zählen mit.
-* **Forderung aus Vertrag, aber nicht aus der Zeit der Gesamtvollstreckung:** Was vor der Eröffnung begründet wurde, ist ohnehin Insolvenzforderung (§ 51).
+* **Forderung aus der Zeit vor der Eröffnung:** Sie ist ohnehin Insolvenzforderung (§ 51), auch wenn sie den Lebensbedarf betrifft; Geldstrafen nie (§ 58 Z 2). Der Tag der Eröffnung gehört noch dazu, weil sie erst mit dem Tag nach der Bekanntmachung wirkt (§ 2 Abs 1); `eroeffnung` meint den Tag der Bekanntmachung.
 
 ## Spannungen
 
@@ -86,7 +86,7 @@ inductive Phase where
 
 /-- Ein Schuldenregulierungsverfahren. -/
 structure Verfahren where
-  /-- Tag der Eröffnung. -/
+  /-- Tag, an dem die Eröffnung bekannt gemacht wurde. -/
   eroeffnung : Datum
   /-- Ein Gläubiger hat es beantragt. -/
   glaeubigerantrag : Bool
@@ -147,10 +147,12 @@ inductive Herkunft where
   | masse
   /-- Aus einem Vertrag, in Geld bewertbar. `lebensbedarf`: Er deckt den dringenden Lebensbedarf, etwa das Wohnen. -/
   | vertrag (lebensbedarf : Wertung)
-  /-- Zinsen aus einem solchen Vertrag seit der Eröffnung. -/
+  /-- Zinsen aus einem Vertrag; die seit der Eröffnung sind keine Insolvenzforderung. -/
   | zinsen
-  /-- Nicht aus einem Vertrag, etwa Schadenersatz oder eine Strafe. -/
+  /-- Nicht aus einem Vertrag, etwa gesetzlicher Schadenersatz. -/
   | gesetz
+  /-- Geldstrafe. -/
+  | strafe
   deriving DecidableEq, Repr
 
 /-- Was sie im Verfahren ist. -/
@@ -159,27 +161,30 @@ inductive Einordnung where
   | insolvenzforderung
   /-- Masseforderung. -/
   | masseforderung
-  /-- Keines von beiden: Der Schuldner muss sie neben dem Verfahren selbst zahlen. -/
+  /-- Keines von beiden: Der Schuldner muss sie neben dem Verfahren selbst zahlen, etwa neue Miete oder eine Geldstrafe. -/
   | neueSchuld
   /-- Nicht geklärt. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- § 184a Abs 3: Was ist eine Forderung, die am Tag `entstanden` nach der Eröffnung entstanden ist, aus Sicht des Tages `heute`?
+/-- § 184a Abs 3 mit §§ 51 und 58: Was ist eine Forderung, die am Tag `entstanden` entstanden ist, aus Sicht des Tages `heute`?
     * @key p184a/abs3/satz1
     * @nicht-modelliert p184a/abs3/satz2: Aufforderung zur Anmeldung. -/
 def einordnung (v : Verfahren) (entstanden heute : Datum) : Herkunft → Einordnung
   | .masse => .masseforderung
+  | .strafe => .neueSchuld
   | .vertrag lebensbedarf =>
-    if phase v heute = .beendet && v.bekanntgemacht.any (Datum.le entstanden ·) then
+    if Datum.le entstanden v.eroeffnung then .insolvenzforderung
+    else if phase v heute = .beendet && v.bekanntgemacht.any (Datum.le entstanden ·) then
       match lebensbedarf with | .ja => .neueSchuld | .nein => .insolvenzforderung | .offen => .offen
     else .neueSchuld
-  | .zinsen | .gesetz => .neueSchuld
+  | .zinsen | .gesetz => if Datum.le entstanden v.eroeffnung then .insolvenzforderung else .neueSchuld
 
-/-- Ein Handyvertrag aus der Zeit der Gesamtvollstreckung kommt in den Zahlungsplan, die Miete nicht. -/
+/-- Ein Handyvertrag aus der Zeit der Gesamtvollstreckung kommt in den Zahlungsplan, die laufende Miete nicht. Mietschulden von früher sind Insolvenzforderungen. -/
 theorem io_privat_neue_forderungen :
     let e := fun t h => einordnung beispiel t ⟨2027, 6, 1⟩ h
-    e ⟨2027, 4, 1⟩ (.vertrag .nein) = .insolvenzforderung ∧ e ⟨2027, 5, 14⟩ (.vertrag .nein) = .insolvenzforderung ∧ e ⟨2027, 5, 15⟩ (.vertrag .nein) = .neueSchuld ∧ e ⟨2027, 4, 1⟩ (.vertrag .ja) = .neueSchuld ∧ e ⟨2027, 4, 1⟩ (.vertrag .offen) = .offen ∧ e ⟨2027, 4, 1⟩ .zinsen = .neueSchuld ∧ e ⟨2027, 4, 1⟩ .gesetz = .neueSchuld ∧ e ⟨2027, 4, 1⟩ .masse = .masseforderung ∧
+    e ⟨2027, 4, 1⟩ (.vertrag .nein) = .insolvenzforderung ∧ e ⟨2027, 5, 14⟩ (.vertrag .nein) = .insolvenzforderung ∧ e ⟨2027, 5, 15⟩ (.vertrag .nein) = .neueSchuld ∧ e ⟨2027, 4, 1⟩ (.vertrag .ja) = .neueSchuld ∧ e ⟨2027, 4, 1⟩ (.vertrag .offen) = .offen ∧ e ⟨2027, 4, 1⟩ .zinsen = .neueSchuld ∧ e ⟨2027, 4, 1⟩ .gesetz = .neueSchuld ∧ e ⟨2027, 4, 1⟩ .masse = .masseforderung ∧ e ⟨2027, 4, 1⟩ .strafe = .neueSchuld ∧
+    e ⟨2027, 3, 1⟩ (.vertrag .ja) = .insolvenzforderung ∧ e ⟨2027, 3, 2⟩ (.vertrag .ja) = .neueSchuld ∧ e ⟨2027, 3, 1⟩ .gesetz = .insolvenzforderung ∧ e ⟨2027, 3, 2⟩ .gesetz = .neueSchuld ∧ e ⟨2027, 3, 1⟩ .zinsen = .insolvenzforderung ∧ e ⟨2027, 2, 1⟩ .strafe = .neueSchuld ∧
     einordnung beispiel ⟨2027, 4, 1⟩ ⟨2027, 5, 14⟩ (.vertrag .nein) = .neueSchuld ∧ einordnung { beispiel with glaeubigerantrag := false } ⟨2027, 4, 1⟩ ⟨2027, 6, 1⟩ (.vertrag .nein) = .neueSchuld := by
   decide
 
