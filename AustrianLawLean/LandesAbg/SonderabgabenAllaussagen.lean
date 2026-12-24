@@ -51,7 +51,7 @@ Alle Aussagen gelten für **jede** Anzahl, jeden Betrag (Cent), jede Fläche und
 * **Steiermark, Bauabgabe (`bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge`, `bauabgabe_erdgeschoss_teurer`):** Die Abrundung kostet weniger als einen Cent. Mehr Fläche wird nie billiger; Fläche im Erdgeschoss
   ist nie billiger als dieselbe Fläche in einem übrigen Geschoss.
 * **Steiermark, Vorschreibung (`wiedererrichtung_ohne_beitrag_wie_neubau`, `wiedererrichtung_gleiches_ausmass`, `anrechnung_ausgeglichen`,
-  `betriebsflaeche_viertel`, `umbau_ohne_neue_flaeche`):** Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau abgerechnet; die
+  `betriebsflaeche_viertel`, `umbau_ohne_neue_flaeche`; der erste Satz ist ausgewiesen):** Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau abgerechnet; die
   Anrechnung erstattet nichts und lässt nichts verfallen (Lesart für den Rest).
 
 **Annahmen:** Wie in `LandesAbg.Sonderabgaben` (Beträge in Cent; Rundungen als Lesart; die Stufe `geltend` für die Motorbootabgabe 2027 und die Seuchenvorsorgeabgabe 2027 nach der dortigen Lesart).
@@ -66,7 +66,7 @@ Zusätzlich (Review): die weiteren Ausnahmen der Kurabgabe (§ 2 Abs 2 lit a zwe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Vorschreibung der Bauabgabe mit Zu- und Umbau, Wiedererrichtung und Anrechnung) | `wiedererrichtung_ohne_beitrag_wie_neubau`, `anrechnung_ausgeglichen`, `betriebsflaeche_viertel`, `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
+-- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Vorschreibung der Bauabgabe mit Zu- und Umbau, Wiedererrichtung und Anrechnung) | `anrechnung_ausgeglichen`, `betriebsflaeche_viertel`, `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
 
 namespace AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 
@@ -462,7 +462,7 @@ theorem anrechnung_ausgeglichen (es g : Nat) (f : BauFlaechen) (c r : Nat) (h : 
   omega
 
 /-- Abs 8 Z 1 in der Auslegung des VwGH (2005/17/0005): Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau behandelt, auch bei
-gleichem Ausmaß. -/
+gleichem Ausmaß. Ausgewiesen: Der Satz entfaltet nur den Zweig der Definition. -/
 theorem wiedererrichtung_ohne_beitrag_wie_neubau (d : Grundlagen.Datum) (alt neu : BauFlaechen) (g : Nat) :
     bauabgabeVorschreibung d (.wiedererrichtung alt neu .keinBeitrag) g = bauabgabeVorschreibung d (.neubau neu) g := by
   unfold bauabgabeVorschreibung
@@ -506,7 +506,8 @@ theorem vorschreibung_beispiele :
     bauabgabeVorschreibung d (.umbau alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
     bauabgabeVorschreibung d (.zubau alt ⟨⟨300, 100⟩, ⟨0, 0⟩⟩) 0 = .betrag 260800 0 ∧
     bauabgabeVorschreibung d (.zubau alt ⟨⟨301, 100⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
-    bauabgabeVorschreibung d (.umbau alt ⟨⟨301, 100⟩, ⟨0, 0⟩⟩) 0 = .betrag 262104 0 ∧
+    bauabgabeVorschreibung d (.umbau alt ⟨⟨100, 301⟩, ⟨0, 0⟩⟩) 0 = .betrag 131052 0 ∧
+    bauabgabeVorschreibung d (.zubau neu alt) 0 = .offen ∧
     bauabgabeVorschreibung d (.neubau ⟨⟨0, 0⟩, ⟨100, 100⟩⟩) 0 = .betrag 48900 0 ∧
     bauabgabeVorschreibung d .nebengebaeude 5000 = .entfaellt := by decide
 

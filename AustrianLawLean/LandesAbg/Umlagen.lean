@@ -161,7 +161,8 @@ open Grundlagen.Wertung
 (die Bedachtnahme nach Satz 2 ist nicht geprüft). Darüber nur durch Verordnung der Landesregierung (§ 3 Abs 4), und diese nur, wenn der unbedingt
 notwendige Bedarf durch die Umlage nach Abs 2 nicht mehr gedeckt werden kann (`bedarfNichtGedeckt`) und der Hebesatz diesem Bedarf entspricht
 (`entsprichtBedarf`). Beides sind Wertungen. `verordnungssatz`: der von der Verordnung festgesetzte Hebesatz (Hundertstel Prozent), `none` ohne
-Verordnung. Ohne Verordnung und über ihrem Satz steht das Nein fest. -/
+Verordnung. Ohne Verordnung und über ihrem Satz steht das Nein fest. Lesart: Ein Hebesatz über 25 v. H., aber unter dem verordneten, ist mitgedeckt
+(§ 3 Abs 4 sagt „festzusetzen“; das Modell liest den verordneten Satz als Obergrenze). -/
 def hebesatzImRahmen (hebesatz : Nat) (verordnungssatz : Option Nat) (bedarfNichtGedeckt entsprichtBedarf : Wertung) : Wertung :=
   if hebesatz ≤ 2500 then .ja
   else match verordnungssatz with

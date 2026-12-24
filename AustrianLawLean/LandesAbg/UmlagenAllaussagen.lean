@@ -16,7 +16,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 
-* **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
+* **Kein gelesener Satz liegt in irgendeinem Jahr über dem Höchstsatz des § 7 FAG 2024** (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
   2026 und 2027. § 7 FAG 2024 gilt nur vom 1. 1. 2024 bis zum 31. 12. 2028 (`NOR40258535`): außerhalb davon ist die Antwort `none`
   (`rahmen_ausserhalb_fag`); „jedes Jahr“ heißt: in keinem Jahr „über dem Höchstsatz“; „im Rahmen“ ist ein gelesener Satz in den Jahren 2024 bis 2028 (`satz_im_rahmen_2024_2028`). Die Sätze prüfen
   die Tabelle des Modells (Konstanten, auch die Kärntner Staffel) gegen 7,66 %; für die Gesetzeslage sagen sie nur so viel, wie die Tabelle stimmt. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:

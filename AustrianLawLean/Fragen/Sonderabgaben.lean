@@ -55,7 +55,7 @@ theorem frage_bau_erdgeschoss :
 /-- **Frage:** Ich reiße mein altes Haus in der Steiermark ab und baue 2026 ein gleich großes. Für das alte Haus wurde nie eine Bauabgabe oder ein
     Aufschließungsbeitrag vorgeschrieben. Muss ich die Bauabgabe zahlen?
     **Antwort:** Ja, nach der Rechtsprechung des VwGH: Der Wortlaut des § 15 Abs 8 Z 1 Stmk. BauG („Wiedererrichtung von Gebäuden für dasselbe
-    Ausmaß“) ließe die Abgabe entfallen, der VwGH wendet ihn aber nur an, wenn für das alte Gebäude schon eine Abgabe entrichtet wurde
+    Ausmaß“) ließe die Abgabe entfallen, der VwGH wendet ihn aber nur an, wenn für das alte Gebäude schon eine Abgabe entrichtet wurde (bei nur vorgeschriebener, nicht gezahlter Abgabe lässt das Modell den Fall offen)
     (2005/17/0005). Beispiel: je 100 m² Erdgeschoss und Obergeschoss, Zustellung der Bewilligung am 2. 3. 2026: 1.956 Euro. -/
 theorem frage_bau_wiedererrichtung :
     let f : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
