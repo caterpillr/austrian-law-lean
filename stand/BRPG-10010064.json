@@ -32,7 +32,10 @@
         "AustrianLawLean/BRPG/AnerkennungAllaussagen.lean",
         "AustrianLawLean/BRPG/Pruefung.lean"
       ],
-      "notiz": "Abs 1 und 2 modelliert (Entfall nach VfGH V 11/2018), Abs 3 nicht"
+      "notiz": "Abs 1 und 2 modelliert (Entfall nach VfGH V 11/2018), Abs 3 nicht",
+      "historisch": [
+        "NOR40173182"
+      ]
     },
     {
       "kurz": "BRPG",
@@ -78,7 +81,11 @@
         "AustrianLawLean/BRPG/WiederholungAllaussagen.lean",
         "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
       ],
-      "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert"
+      "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert",
+      "historisch": [
+        "NOR40100905",
+        "NOR40173183"
+      ]
     },
     {
       "kurz": "BRPG",
@@ -110,6 +117,20 @@
         "AustrianLawLean/BRPG/Pruefung.lean"
       ],
       "notiz": "Gesamtbeurteilung"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40275532",
+      "hash": "sha256:43699dc5d8678f15fb67321c86d334bcc9ee9923294211d17bbd4c1792ec38dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "Abs 11 und 13 zitiert (Inkrafttreten, Übergangsrecht zu § 7 Abs 4)"
     }
   ],
   "judikatur": [

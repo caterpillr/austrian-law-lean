@@ -1368,6 +1368,8 @@ import AustrianLawLean.FinStrG.Befangenheit
 import AustrianLawLean.FinStrG.Behoerden
 import AustrianLawLean.FinStrG.Bemessung
 import AustrianLawLean.FinStrG.Beschlagnahme
+import AustrianLawLean.FinStrG.Beschwerde
+import AustrianLawLean.FinStrG.Beschwerdeverfahren
 import AustrianLawLean.FinStrG.Beteiligte
 import AustrianLawLean.FinStrG.Beweise
 import AustrianLawLean.FinStrG.Datenschutz
@@ -1391,6 +1393,7 @@ import AustrianLawLean.FinStrG.Selbstanzeige
 import AustrianLawLean.FinStrG.Spruchsenate
 import AustrianLawLean.FinStrG.Strafarten
 import AustrianLawLean.FinStrG.Strafrahmen
+import AustrianLawLean.FinStrG.Strafverfuegung
 import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Untersuchungshaft
 import AustrianLawLean.FinStrG.Untersuchungsverfahren
@@ -1404,6 +1407,7 @@ import AustrianLawLean.FinStrG.Verkuerzungszuschlag
 import AustrianLawLean.FinStrG.Versuch
 import AustrianLawLean.FinStrG.Verteidigung
 import AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
+import AustrianLawLean.FinStrG.Wiederaufnahme
 import AustrianLawLean.FinStrG.Zeugen
 import AustrianLawLean.FinStrG.Zusammentreffen
 import AustrianLawLean.FinStrG.Zustaendigkeit
@@ -1550,6 +1554,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtErkenntnis
 import AustrianLawLean.Fragen.FinanzstrafrechtErmittlung
 import AustrianLawLean.Fragen.FinanzstrafrechtFolgen
 import AustrianLawLean.Fragen.FinanzstrafrechtRechte
+import AustrianLawLean.Fragen.FinanzstrafrechtRechtsmittel
 import AustrianLawLean.Fragen.FinanzstrafrechtVerfahren
 import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Fischerei
@@ -2190,13 +2195,20 @@ import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
+import AustrianLawLean.JGG.Behandlungskosten
 import AustrianLawLean.JGG.Diversion
 import AustrianLawLean.JGG.Geltung
 import AustrianLawLean.JGG.GesetzlicherVertreter
 import AustrianLawLean.JGG.Haft
+import AustrianLawLean.JGG.Hauptverhandlung
+import AustrianLawLean.JGG.Jugendgerichtshilfe
+import AustrianLawLean.JGG.Jugendstrafvollzug
+import AustrianLawLean.JGG.JungeErwachsene
+import AustrianLawLean.JGG.PrivatanklageKosten
 import AustrianLawLean.JGG.Schuldspruch
 import AustrianLawLean.JGG.Strafdrohung
 import AustrianLawLean.JGG.Strafmuendigkeit
+import AustrianLawLean.JGG.Uebergang
 import AustrianLawLean.JGG.Verfahren
 import AustrianLawLean.JGG.Verteidigung
 import AustrianLawLean.JGG.Vollzug
@@ -2766,6 +2778,7 @@ import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
 import AustrianLawLean.SchBG.Hoehe
+import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
