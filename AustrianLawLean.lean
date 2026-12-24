@@ -1663,6 +1663,7 @@ import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.Fragen.Immobiliengesellschaft
 import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
+import AustrianLawLean.Fragen.InsolvenzEigenverwaltung
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
 import AustrianLawLean.Fragen.InsolvenzForderungenAntrag
 import AustrianLawLean.Fragen.InsolvenzSanierungsplan
@@ -2302,6 +2303,7 @@ import AustrianLawLean.IO.AusschussBeschluesse
 import AustrianLawLean.IO.AussonderungSondermasse
 import AustrianLawLean.IO.Bekanntmachung
 import AustrianLawLean.IO.BestandArbeitsvertrag
+import AustrianLawLean.IO.Eigenverwaltung
 import AustrianLawLean.IO.Entlohnung
 import AustrianLawLean.IO.Entlohnungsverfahren
 import AustrianLawLean.IO.Eroeffnungsantrag
@@ -2314,6 +2316,7 @@ import AustrianLawLean.IO.Insolvenzforderungen
 import AustrianLawLean.IO.Insolvenzgericht
 import AustrianLawLean.IO.InsolvenzGmbH
 import AustrianLawLean.IO.Insolvenzgruende
+import AustrianLawLean.IO.Insolvenzkonzern
 import AustrianLawLean.IO.Inventar
 import AustrianLawLean.IO.Kostendeckung
 import AustrianLawLean.IO.KostenvorschussOrgane
@@ -2326,11 +2329,16 @@ import AustrianLawLean.IO.RechtsstreitVerjaehrung
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.SanierungsplanAntrag
 import AustrianLawLean.IO.SanierungsplanBestaetigung
+import AustrianLawLean.IO.SanierungsplanGesellschafter
 import AustrianLawLean.IO.SanierungsplanInhalt
+import AustrianLawLean.IO.SanierungsplanNichtigkeit
 import AustrianLawLean.IO.SanierungsplanTagsatzung
 import AustrianLawLean.IO.SanierungsplanUeberwachung
+import AustrianLawLean.IO.SanierungsplanVermoegen
 import AustrianLawLean.IO.SanierungsplanVerzug
 import AustrianLawLean.IO.SanierungsplanWirkung
+import AustrianLawLean.IO.Sanierungsverfahren
+import AustrianLawLean.IO.Sanierungsverwalter
 import AustrianLawLean.IO.Schlussverteilung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IO.Sicherung
