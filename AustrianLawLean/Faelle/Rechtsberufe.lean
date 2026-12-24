@@ -114,7 +114,7 @@ theorem notar_cornelius :
 open NO.Disziplinar in
 /-- Teil 6: Geldbuße von 12 000 Euro im Rahmen, Suspension von 13 Monaten nicht; Verjährung bei einem Disziplinarvergehen, das am 15. Mai 2027 geendet hat: Einleitung am 15. Mai 2032 wahrt die Frist, am 16. Mai 2032 nicht. -/
 theorem strafe_cornelius :
-    imRahmen .notar false (.geldbusse 1200000) = true ∧ imRahmen .notar false (.suspension 13) = false ∧
+    imRahmen ⟨2027, 5, 15⟩ .notar .keiner (.geldbusse 1200000) = some true ∧ imRahmen ⟨2027, 5, 15⟩ .notar .keiner (.suspension 13) = some false ∧
     verfolgbarkeit ⟨.disziplinarvergehen, ⟨2027, 6, 1⟩, ⟨2027, 5, 15⟩, some ⟨2032, 5, 15⟩, false, none, 0, false⟩ ⟨2032, 6, 1⟩ = .nochVerfolgbar ∧
     verfolgbarkeit ⟨.disziplinarvergehen, ⟨2027, 6, 1⟩, ⟨2027, 5, 15⟩, some ⟨2032, 5, 16⟩, false, none, 0, false⟩ ⟨2032, 6, 1⟩ = .ausgeschlossen .z2 := by
   decide

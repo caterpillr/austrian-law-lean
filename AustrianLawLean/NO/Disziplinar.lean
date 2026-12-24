@@ -4,7 +4,10 @@ import AustrianLawLean.Grundlagen.Datum
 # Notare: Standespflichtverletzung, Disziplinarvergehen, Strafen und Verjährung (§§ 155, 156, 158, 160 NO)
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Notariatsordnung (NO) § 155 (`NOR40015834`), § 156 (`NOR40021904`), § 158 (`NOR40263761`), § 160 (`NOR40154379`).
-Keiner der vier Paragraphen hat eine kundgemachte spätere Fassung (abgefragt mit `--datum 2029-06-01`: dieselben Dokumentnummern). Das Disziplinarrecht der Rechtsanwälte steht im
+Keiner der vier Paragraphen hat eine kundgemachte spätere Fassung (abgefragt mit `--datum 2029-06-01`: dieselben Dokumentnummern).
+Frühere Fassungen für die Übergangsregeln: § 158 `NOR40021905` (2002 bis 2009), `NOR40114737` (2010 bis 25. Juni 2017), `NOR40190361` (26. Juni 2017
+bis 2024); § 160 `NOR40094866` (bis 31. August 2013), `NOR40072233`, `NOR40015839`. Art. 11 §§ 6 und 9 (`NOR40114753`, `NOR40154386`, `NOR40114756`)
+sagen, ab welchem Verhalten die neuen §§ 158 und 160 gelten. Das Disziplinarrecht der Rechtsanwälte steht im
 Disziplinarstatut (DSt), nicht in der RAO, und gehört nicht zu diesem Paket; das der Wirtschaftstreuhänder steht in `WTBG.Disziplinar`.
 
 Zitate:
@@ -20,6 +23,12 @@ Zitate:
 * **§ 160 Abs 2 NO:** „Disziplinarvergehen, die zugleich auch als gerichtlich strafbare Handlungen, die nur vorsätzlich begangen werden können und mit mehr als einjähriger Freiheitsstrafe bedroht sind, zu verfolgen sind, verjähren nicht.“
 * **§ 160 Abs 4 NO:** „Ist der der Standespflichtverletzung zugrunde liegende Sachverhalt Gegenstand eines Strafverfahrens nach der StPO, so wird der Lauf der im Abs. 1 angeführten Fristen gemäß § 58 Abs. 3 Z 2 StGB gehemmt. Ist er Gegenstand eines Verwaltungsstrafverfahrens oder eines Disziplinarstrafverfahrens bei der Notariatskammer oder beim Disziplinargericht, so wird der Lauf der im Abs. 1 angeführten Fristen mit Beginn der Vorerhebungen für die Dauer des jeweiligen Verfahrens gehemmt.“
 
+* **§ 158 Abs 1 NO in der Fassung 2002 bis 2009:** „Geldbuße bis 36 000 Euro,“
+* **§ 158 Abs 5 NO in der Fassung 2002 bis 2009:** „schriftliche Rüge in Verbindung mit einer Geldbuße bis 7 200 Euro.“
+* **§ 160 Abs 1 Z 1 NO in der Fassung bis 31. August 2013:** „innerhalb von sechs Monaten ab Kenntnis von dem einer Ordnungswidrigkeit zugrunde liegenden Sachverhalt durch die Notariatskammer diese ein Verfahren eingeleitet“
+* **Art. 11 § 9 NO:** „§ 158 NO (Art. 2) ist auf Disziplinarvergehen und Ordnungswidrigkeiten anzuwenden, die nach dem 31. Dezember 2009 begangen werden.“
+* **Art. 11 § 6 NO:** „§ 127 Abs. 2, § 160 Abs. 1 Z 1 und 3 und § 160 Abs. 5 NO (Art. 2) sind auf pflichtwidrige Verhaltensweisen anzuwenden, die nach dem 31. August 2013 gesetzt werden.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -33,6 +42,8 @@ Das Modell nimmt den Schaden deshalb als Betrag in Cent (Vermögensschaden) und 
 
 ## Befunde
 
+* Alte Taten werden nach altem Recht gerechnet: bis 2009 höchstens 36 000 Euro Geldbuße statt 50 000 (`no158_alte_hoechstbetraege`); bei Verhalten
+  bis August 2013 gilt für eine Ordnungswidrigkeit die kürzere Frist von sechs Monaten und keine Zehnjahresfrist (`no160_alte_und_neue_fristen`).
 * **Drei Wege ins Disziplinarvergehen, aber nur ein Betragswert:** Vorsatz mit Schaden, fahrlässige Verletzung mit Schadensgeeignetheit über 3 600 Euro und Wiederholung (Z 4). Ohne eine dieser Voraussetzungen bleibt es bei der Ordnungswidrigkeit (`ordnungswidrigkeit_sonst`). Genau 3 600 Euro genügen nicht („übersteigenden“, `grenze_3600`).
 * Die **Geldbußen** sind bei Disziplinarvergehen bis 50 000 Euro, bei schweren Geldwäscheverstößen bis 1 000 000 Euro, bei Ordnungswidrigkeiten nur bis 10 000 Euro und dort nur in Verbindung mit einer Rüge (`ordnungsgeldbusse_kleiner`).
 * **Notariatskandidaten** können weder suspendiert noch entsetzt, Notare weder in der Substitutionsberechtigung beschränkt noch aus dem Verzeichnis gestrichen werden (`kandidat_keine_suspension`, `notar_keine_streichung`).
@@ -41,6 +52,9 @@ Das Modell nimmt den Schaden deshalb als Betrag in Cent (Vermögensschaden) und 
 
 ## Annahmen und Lesarten
 
+* Für die 1 000 000 Euro (26. Juni 2017, bei Proliferationsfinanzierung 2025) sagt kein Übergangsartikel, ob der Tag der Tat zählt; gelesen wird der Tag der Tat
+  (keine Rückwirkung). § 189 Abs 4 und Abs 18 Z 3 regeln nur das Inkrafttreten.
+* Maßgeblich für Art. 11 § 6 ist die Beendigung des Verhaltens; bei fortgesetztem Verhalten über den 31. August 2013 hinaus gilt das neue Recht.
 * Beträge in Cent. Der Schaden in § 156 Abs 1 Z 3 ist der Vermögensschaden, zu dem die Verletzung geeignet ist (Summe bei mehreren Verletzungen); wann ein Schaden „unbedeutend“ ist, ist Parameter.
 * **Verjährung, kumulative Lesart** (Issue #160 gelöst, Materialien): § 160 Abs 1 sagt „wenn gegen ihn nicht 1. … oder 2. … oder 3. …“. Das Modell liest die Ziffern als Erfordernisse, die alle zu erfüllen sind (Z 1 nur bei Ordnungswidrigkeiten): Wird eine Frist versäumt, ist die Verfolgung ausgeschlossen. Die Materialien zur Einführung der Z 3 (Berufsrechts-Änderungsgesetz 2013, BGBl. I Nr. 159/2013; Erläuterungen zum Ministerialentwurf 527/ME XXIV. GP und zur Regierungsvorlage 2378 BlgNR XXIV. GP, „Zu Z 15 (§ 160 Abs. 1 Z 3 NO)“) sagen es so: „Nach dem vorgeschlagenen § 160 Abs. 1 Z 3 NO soll eine Verfolgungsverjährung künftig auch dann eintreten, wenn in einem einmal eingeleiteten Verfahren innerhalb einer Frist von zehn Jahren nach der Beendigung des pflichtwidrigen Verhaltens nicht zumindest eine erstinstanzliche Entscheidung ergangen ist (unterbleibt selbst die Einleitung des Verfahrens, kommt bereits die Verjährungsbestimmung des § 160 Abs. 1 Z 2 NO zum Tragen).“ Die Z 3 ist also eine weitere Schranke neben der Z 2, nicht eine Alternative zu ihr. Im Wortlaut ebenso das Disziplinarstatut für Rechtsanwälte (§ 2 Abs 1 DSt 1990, `NOR40094890`: „… wenn 1. … kein … oder 2. … kein … oder 3. … kein Disziplinarerkenntnis gefällt worden ist“). Eine Entscheidung des OGH oder des Disziplinargerichts zur Frage wurde im RIS nicht gefunden (abgefragt: `NO §160`, `NO §160 Abs1`, `NO §161`, Volltextsuchen); die Materialien sind keine bindende Quelle, treffen die Frage aber genau. Die gleiche Streitfrage stellt sich bei § 94 Abs 1 BDG (siehe `BDG.Disziplinar`).
 * **Fristenrechnung:** Jahre werden mit der Klemmregel (`Datum.plusJahre`) gerechnet, das Fristende ist der Tag mit gleicher Tageszahl; ob ein Ereignis „innerhalb von“ am letzten Tag noch rechtzeitig ist, rechnet das Modell wie die Frist selbst (am letzten Tag ja). Die Hemmung nach Abs 4 verlängert alle drei Fristen um die Hemmungstage (Parameter, Summe der Zeiten); das ist eine Lesart (Abs 4 nennt die Hemmung für „der im Abs. 1 angeführten Fristen“).
@@ -193,23 +207,44 @@ inductive Disziplinarstrafe where
   | streichung
   deriving DecidableEq, Repr
 
-/-- § 158 Abs 1 und 3 NO: Ob die Disziplinarstrafe für den Adressaten im Rahmen liegt. Geldbuße bis 50 000 Euro, bei schwerwiegendem, wiederholtem oder systematischem Verstoß gegen die Bestimmungen zur Verhinderung der Geldwäsche bis 1 000 000 Euro;
-    Suspension und Entziehung der Substitutionsberechtigung höchstens ein Jahr. -/
-def imRahmen (a : Adressat) (schwererGeldwaescheverstoss : Bool) : Disziplinarstrafe → Bool
-  | .schriftlicherVerweis => true
-  | .geldbusse c => c ≤ (if schwererGeldwaescheverstoss then 100000000 else 5000000)
-  | .suspension m => a == .notar && m ≤ 12
-  | .entsetzung => a == .notar
-  | .entziehungSubstitution m => a == .notariatskandidat && m ≤ 12
-  | .streichung => a == .notariatskandidat
+/-- Welcher besonders schwere Verstoß nach § 158 Abs 1 Z 2 vorliegt (schwerwiegend, wiederholt oder systematisch). -/
+inductive SchwererVerstoss where
+  /-- Kein solcher Verstoß. -/
+  | keiner
+  /-- Gegen die Bestimmungen gegen Geldwäscherei oder Terrorismusfinanzierung. -/
+  | geldwaescheOderTerrorismus
+  /-- Gegen die Bestimmungen gegen die Nichtumsetzung und Umgehung gezielter finanzieller Sanktionen (Proliferationsfinanzierung). -/
+  | proliferation
+  deriving DecidableEq, Repr
+
+/-- Höchste Geldbuße bei einem Disziplinarvergehen in Cent nach dem Tag der Tat; `none` vor 2002 (Fassungen in Schilling nicht gelesen).
+    2002 bis 2009 36 000 Euro, ab 2010 50 000 Euro (Art. 11 § 9); 1 000 000 Euro bei Geldwäsche oder Terrorismusfinanzierung ab dem
+    26. Juni 2017, bei Proliferationsfinanzierung ab 2025. Davor gilt für diese Verstöße die allgemeine Höchstbuße (Lesart: maßgeblich ist der
+    Tag der Tat). -/
+def geldbusseHoechstCent158 (tat : Datum) (v : SchwererVerstoss) : Option Nat :=
+  if Datum.lt tat ⟨2002, 1, 1⟩ then none
+  else if Datum.lt tat ⟨2010, 1, 1⟩ then some 3600000
+  else if (v == .geldwaescheOderTerrorismus && Datum.le ⟨2017, 6, 26⟩ tat) || (v == .proliferation && Datum.le ⟨2025, 1, 1⟩ tat) then some 100000000
+  else some 5000000
+
+/-- § 158 Abs 1 und 3 NO: Ob die Disziplinarstrafe für den Adressaten im Rahmen liegt, nach dem Tag der Tat (`geldbusseHoechstCent158`);
+    Suspension und Entziehung der Substitutionsberechtigung höchstens ein Jahr. `none` vor 2002. -/
+def imRahmen (tat : Datum) (a : Adressat) (v : SchwererVerstoss) : Disziplinarstrafe → Option Bool
+  | .schriftlicherVerweis => (geldbusseHoechstCent158 tat v).map fun _ => true
+  | .geldbusse c => (geldbusseHoechstCent158 tat v).map fun h => decide (c ≤ h)
+  | .suspension m => (geldbusseHoechstCent158 tat v).map fun _ => a == .notar && m ≤ 12
+  | .entsetzung => (geldbusseHoechstCent158 tat v).map fun _ => a == .notar
+  | .entziehungSubstitution m => (geldbusseHoechstCent158 tat v).map fun _ => a == .notariatskandidat && m ≤ 12
+  | .streichung => (geldbusseHoechstCent158 tat v).map fun _ => a == .notariatskandidat
 
 /-- (ausgewiesen: entfaltet `imRahmen`) Notariatskandidaten können nicht suspendiert werden (Abs 3). -/
-theorem kandidat_keine_suspension (g : Bool) (m : Nat) : imRahmen .notariatskandidat g (.suspension m) = false := by
-  simp [imRahmen]
+theorem kandidat_keine_suspension (v : SchwererVerstoss) (m : Nat) :
+    imRahmen ⟨2027, 1, 1⟩ .notariatskandidat v (.suspension m) = some false := by
+  cases v <;> rfl
 
 /-- (ausgewiesen: entfaltet `imRahmen`) Notare können nicht aus dem Verzeichnis der Notariatskandidaten gestrichen werden. -/
-theorem notar_keine_streichung (g : Bool) : imRahmen .notar g .streichung = false := by
-  simp [imRahmen]
+theorem notar_keine_streichung (v : SchwererVerstoss) : imRahmen ⟨2027, 1, 1⟩ .notar v .streichung = some false := by
+  cases v <;> rfl
 
 /-- Die Ordnungsstrafen des § 158 Abs 5 NO. Beträge in Cent. -/
 inductive Ordnungsstrafe where
@@ -221,17 +256,47 @@ inductive Ordnungsstrafe where
   | ruegeMitGeldbusse (cent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 158 Abs 5 NO: Ob die Ordnungsstrafe im Rahmen liegt (Geldbuße bis 10 000 Euro). -/
-def ordnungsstrafeImRahmen : Ordnungsstrafe → Bool
-  | .mahnung => true
-  | .ruege => true
-  | .ruegeMitGeldbusse c => c ≤ 1000000
+/-- Höchste Geldbuße mit Rüge bei einer Ordnungswidrigkeit in Cent nach dem Tag der Tat: `none` vor 2002, 2002 bis 2009 7 200 Euro,
+    ab 2010 10 000 Euro (Art. 11 § 9). -/
+def ordnungsGeldbusseHoechstCent158 (tat : Datum) : Option Nat :=
+  if Datum.lt tat ⟨2002, 1, 1⟩ then none else if Datum.lt tat ⟨2010, 1, 1⟩ then some 720000 else some 1000000
 
-/-- Befund: Die höchste Geldbuße bei einer Ordnungswidrigkeit ist kleiner als die höchste bei einem Disziplinarvergehen. -/
+/-- § 158 Abs 5 NO: Ob die Ordnungsstrafe im Rahmen liegt, nach dem Tag der Tat. `none` vor 2002. -/
+def ordnungsstrafeImRahmen (tat : Datum) : Ordnungsstrafe → Option Bool
+  | .mahnung => (ordnungsGeldbusseHoechstCent158 tat).map fun _ => true
+  | .ruege => (ordnungsGeldbusseHoechstCent158 tat).map fun _ => true
+  | .ruegeMitGeldbusse c => (ordnungsGeldbusseHoechstCent158 tat).map fun h => decide (c ≤ h)
+
+/-- Befund: Die höchste Geldbuße bei einer Ordnungswidrigkeit ist kleiner als die höchste bei einem Disziplinarvergehen (seit 2010). -/
 theorem ordnungsgeldbusse_kleiner (a : Adressat) :
-    ordnungsstrafeImRahmen (.ruegeMitGeldbusse 1000000) = true ∧ ordnungsstrafeImRahmen (.ruegeMitGeldbusse 1000001) = false ∧
-    imRahmen a false (.geldbusse 5000000) = true ∧ 1000000 < 5000000 := by
-  simp [ordnungsstrafeImRahmen, imRahmen]
+    ordnungsstrafeImRahmen ⟨2027, 1, 1⟩ (.ruegeMitGeldbusse 1000000) = some true ∧
+    ordnungsstrafeImRahmen ⟨2027, 1, 1⟩ (.ruegeMitGeldbusse 1000001) = some false ∧
+    imRahmen ⟨2027, 1, 1⟩ a .keiner (.geldbusse 5000000) = some true ∧ 1000000 < 5000000 := by
+  cases a <;> decide
+
+/-- Befund: Für Taten von 2002 bis 2009 gelten die niedrigeren Höchstbeträge (36 000 und 7 200 Euro). -/
+theorem no158_alte_hoechstbetraege :
+    imRahmen ⟨2009, 12, 31⟩ .notar .keiner (.geldbusse 4000000) = some false ∧
+    imRahmen ⟨2010, 1, 1⟩ .notar .keiner (.geldbusse 4000000) = some true ∧
+    ordnungsstrafeImRahmen ⟨2009, 12, 31⟩ (.ruegeMitGeldbusse 800000) = some false ∧
+    ordnungsstrafeImRahmen ⟨2010, 1, 1⟩ (.ruegeMitGeldbusse 800000) = some true := by
+  decide
+
+example :
+    geldbusseHoechstCent158 ⟨2001, 12, 31⟩ .keiner = none ∧ geldbusseHoechstCent158 ⟨2002, 1, 1⟩ .keiner = some 3600000 ∧
+    geldbusseHoechstCent158 ⟨2017, 6, 25⟩ .geldwaescheOderTerrorismus = some 5000000 ∧
+    geldbusseHoechstCent158 ⟨2017, 6, 26⟩ .geldwaescheOderTerrorismus = some 100000000 ∧
+    geldbusseHoechstCent158 ⟨2024, 12, 31⟩ .proliferation = some 5000000 ∧
+    geldbusseHoechstCent158 ⟨2025, 1, 1⟩ .proliferation = some 100000000 ∧
+    geldbusseHoechstCent158 ⟨2009, 12, 31⟩ .geldwaescheOderTerrorismus = some 3600000 ∧
+    ordnungsGeldbusseHoechstCent158 ⟨2001, 12, 31⟩ = none ∧ ordnungsGeldbusseHoechstCent158 ⟨2002, 1, 1⟩ = some 720000 ∧
+    ordnungsGeldbusseHoechstCent158 ⟨2009, 12, 31⟩ = some 720000 ∧ ordnungsGeldbusseHoechstCent158 ⟨2010, 1, 1⟩ = some 1000000 := by
+  decide
+
+example : ordnungsstrafeImRahmen ⟨2027, 1, 1⟩ .mahnung = some true ∧ ordnungsstrafeImRahmen ⟨2027, 1, 1⟩ .ruege = some true ∧
+    ordnungsstrafeImRahmen ⟨2001, 1, 1⟩ .ruege = none ∧ imRahmen ⟨2001, 1, 1⟩ .notar .keiner .schriftlicherVerweis = none ∧
+    imRahmen ⟨2027, 1, 1⟩ .notar .keiner .schriftlicherVerweis = some true ∧ imRahmen ⟨2027, 1, 1⟩ .notariatskandidat .keiner .streichung = some true := by
+  decide
 
 /-! ## Verjährung (§ 160 NO) -/
 
@@ -284,13 +349,22 @@ inductive Verfolgbarkeit where
   | nichtVerjaehrbar
   deriving DecidableEq, Repr
 
-/-- § 160 Abs 1, 2 und 4 NO (kumulative Lesart): Prüfung der drei Fristen am Tag `heute`. -/
+/-- Art. 11 § 6: Die neuen Z 1 und 3 des § 160 Abs 1 gelten für pflichtwidrige Verhaltensweisen, die nach dem 31. August 2013 gesetzt werden
+    (maßgeblich ist hier die Beendigung). -/
+def neuesVerhalten160 (ende : Datum) : Bool := Datum.lt ⟨2013, 8, 31⟩ ende
+
+/-- § 160 Abs 1 Z 1: letzter Tag der Frist ab Kenntnis; ein Jahr, bei Verhalten bis 31. August 2013 sechs Monate (Vorfassungen
+    `NOR40094866`, `NOR40072233`, `NOR40015839`), verlängert um die Hemmungstage. -/
+def fristEndeZ1 (s : Sache) : Datum :=
+  (s.kenntnisKammer.plusMonate (if neuesVerhalten160 s.ende then 12 else 6)).plusTage s.hemmungstage
+
+/-- § 160 Abs 1, 2 und 4 NO (kumulative Lesart): Prüfung der Fristen am Tag `heute`. Bei Verhalten bis 31. August 2013 gilt die Z 3 nicht. -/
 def verfolgbarkeit (s : Sache) (heute : Datum) : Verfolgbarkeit :=
   if s.unverjaehrbar then .nichtVerjaehrbar
   else if s.art == .ordnungswidrigkeit && !s.disziplinargerichtBefasst &&
-      versaeumt s.einleitung (fristEnde s.kenntnisKammer 1 s.hemmungstage) heute then .ausgeschlossen .z1
+      versaeumt s.einleitung (fristEndeZ1 s) heute then .ausgeschlossen .z1
   else if versaeumt s.einleitung (fristEnde s.ende 5 s.hemmungstage) heute then .ausgeschlossen .z2
-  else if versaeumt s.verurteilung (fristEnde s.ende 10 s.hemmungstage) heute then .ausgeschlossen .z3
+  else if neuesVerhalten160 s.ende && versaeumt s.verurteilung (fristEnde s.ende 10 s.hemmungstage) heute then .ausgeschlossen .z3
   else .nochVerfolgbar
 
 /-- (ausgewiesen: entfaltet `verfolgbarkeit`) Bei Abs 2 ist die Verfolgung nie durch Verjährung ausgeschlossen. -/
@@ -329,10 +403,14 @@ example :
   decide
 
 example :
-    imRahmen .notar false (.geldbusse 5000000) = true ∧ imRahmen .notar false (.geldbusse 5000001) = false ∧
-    imRahmen .notar true (.geldbusse 100000000) = true ∧ imRahmen .notar false (.suspension 12) = true ∧
-    imRahmen .notar false (.suspension 13) = false ∧ imRahmen .notariatskandidat false (.entziehungSubstitution 12) = true ∧
-    imRahmen .notar false .entsetzung = true ∧ imRahmen .notariatskandidat false .entsetzung = false := by
+    imRahmen ⟨2027, 1, 1⟩ .notar .keiner (.geldbusse 5000000) = some true ∧ imRahmen ⟨2027, 1, 1⟩ .notar .keiner (.geldbusse 5000001) = some false ∧
+    imRahmen ⟨2027, 1, 1⟩ .notar .geldwaescheOderTerrorismus (.geldbusse 100000000) = some true ∧
+    imRahmen ⟨2027, 1, 1⟩ .notar .geldwaescheOderTerrorismus (.geldbusse 100000001) = some false ∧
+    imRahmen ⟨2027, 1, 1⟩ .notar .keiner (.suspension 12) = some true ∧ imRahmen ⟨2027, 1, 1⟩ .notar .keiner (.suspension 13) = some false ∧
+    imRahmen ⟨2027, 1, 1⟩ .notariatskandidat .keiner (.entziehungSubstitution 12) = some true ∧
+    imRahmen ⟨2027, 1, 1⟩ .notariatskandidat .keiner (.entziehungSubstitution 13) = some false ∧
+    imRahmen ⟨2027, 1, 1⟩ .notar .keiner (.entziehungSubstitution 1) = some false ∧
+    imRahmen ⟨2027, 1, 1⟩ .notar .keiner .entsetzung = some true ∧ imRahmen ⟨2027, 1, 1⟩ .notariatskandidat .keiner .entsetzung = some false := by
   decide
 
 /-- Ordnungswidrigkeit, Kenntnis der Kammer am 1. März 2027, Verhalten endete am 15. Jänner 2027: Einleitung bis 1. März 2028 wahrt die Z 1, am 2. März 2028 nicht (Lesart);
@@ -359,6 +437,20 @@ example :
 example :
     verfolgbarkeit ⟨.disziplinarvergehen, ⟨2027, 7, 1⟩, ⟨2027, 6, 1⟩, some ⟨2031, 6, 1⟩, false, some ⟨2038, 6, 2⟩, 0, false⟩ ⟨2038, 7, 1⟩ = .ausgeschlossen .z3 ∧
     verfolgbarkeit ⟨.disziplinarvergehen, ⟨2027, 7, 1⟩, ⟨2027, 6, 1⟩, some ⟨2031, 6, 1⟩, false, some ⟨2037, 6, 1⟩, 0, false⟩ ⟨2038, 7, 1⟩ = .nochVerfolgbar := by
+  decide
+
+/-- Verhalten bis 31. August 2013: sechs Monate für die Z 1 und keine Z 3; ab 1. September 2013 ein Jahr und die Z 3. -/
+theorem no160_alte_und_neue_fristen :
+    verfolgbarkeit ⟨.ordnungswidrigkeit, ⟨2013, 9, 1⟩, ⟨2013, 8, 31⟩, some ⟨2014, 3, 2⟩, false, none, 0, false⟩ ⟨2014, 6, 1⟩ = .ausgeschlossen .z1 ∧
+    verfolgbarkeit ⟨.ordnungswidrigkeit, ⟨2013, 9, 1⟩, ⟨2013, 9, 1⟩, some ⟨2014, 3, 2⟩, false, none, 0, false⟩ ⟨2014, 6, 1⟩ = .nochVerfolgbar ∧
+    verfolgbarkeit ⟨.disziplinarvergehen, ⟨2013, 9, 1⟩, ⟨2013, 8, 31⟩, some ⟨2014, 1, 1⟩, false, none, 0, false⟩ ⟨2025, 1, 1⟩ = .nochVerfolgbar ∧
+    verfolgbarkeit ⟨.disziplinarvergehen, ⟨2013, 9, 1⟩, ⟨2013, 9, 1⟩, some ⟨2014, 1, 1⟩, false, none, 0, false⟩ ⟨2025, 1, 1⟩ = .ausgeschlossen .z3 := by
+  decide
+
+example :
+    verfolgbarkeit ⟨.ordnungswidrigkeit, ⟨2013, 1, 10⟩, ⟨2012, 12, 1⟩, some ⟨2013, 7, 10⟩, false, none, 0, false⟩ ⟨2013, 8, 1⟩ = .nochVerfolgbar ∧
+    verfolgbarkeit ⟨.ordnungswidrigkeit, ⟨2013, 1, 10⟩, ⟨2012, 12, 1⟩, some ⟨2013, 7, 11⟩, false, none, 0, false⟩ ⟨2013, 8, 1⟩ = .ausgeschlossen .z1 ∧
+    verfolgbarkeit ⟨.ordnungswidrigkeit, ⟨2013, 1, 10⟩, ⟨2012, 12, 1⟩, some ⟨2013, 7, 11⟩, false, none, 1, false⟩ ⟨2013, 8, 1⟩ = .nochVerfolgbar := by
   decide
 
 end AustrianLawLean.NO.Disziplinar
