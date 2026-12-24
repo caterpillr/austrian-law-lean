@@ -267,8 +267,9 @@ Familienzeit weitergeführt werden.‘
 **Rechtsprechung:** OGH 10 ObS 10/19x (ECLI:AT:OGH0002:2019:0100OBS00010.19.0219.000, Punkt 5.4) liest den Satz
 im Zusammenhang damit, »dass eine Beendigung der zuvor ausgeübten Erwerbstätigkeit oder der Beginn einer anderen
 Erwerbstätigkeit als der zuvor ausgeübten zum Anspruchsverlust führen soll«; einen neuen Dienstgeber im Anschluss
-hält RS0134454 später für unschädlich. Nach 10 ObS 88/26b schadet eine Wiederaufnahme erst nach mehr als einem
-Jahr nicht.
+hält RS0134454 später für unschädlich. 10 ObS 88/26b (Zurückweisung der Revision) hält es für im Rahmen der
+Rechtsprechung, dass eine Wiederaufnahme, die erst mehr als ein Jahr später erfolgt, nicht schadet. Ob die
+Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
 
 **Modell:** folgt der Rechtsprechung: Der Anschluss ändert nichts (`anschluss_unerheblich`,
 `spaetere_wiederaufnahme_10ObS88_26b`). Eine Beendigung ohne Wiederaufnahme ist nicht abgebildet
@@ -380,6 +381,9 @@ Jahr nicht.
   Fall, und `pruefen` liest den Anschluss nicht. Ein Ja des Modells sagt darüber nichts. 10 ObS 10/19x (Punkt 5.4)
   liest die Materialien dahin, dass die Beendigung zum Anspruchsverlust führen soll; 10 ObS 68/26m (Rz 17) lässt
   offen, ob die Fortführung überhaupt erforderlich ist.
+* 10 ObS 157/21t (Rz 39) stützt das Ergebnis bei anschließender Karenz nach dem VKG auch darauf, dass das
+  Dienstverhältnis nicht beendet wurde und die Wiederaufnahme zu erwarten war; `Anschluss.karenzVKG` setzt das
+  stillschweigend voraus.
 * Leistungen aus der Arbeitslosenversicherung außer Arbeitslosengeld und Bildungsteilzeitgeld, etwa das
   Weiterbildungszeitgeld (`AlvLeistung.andere` liefert `offen`).
 * Die Änderung der Anspruchsdauer (§ 3 Abs 3 letzter Satz) nur als Frist (`aenderungRechtzeitig`); ihr Verhältnis
@@ -393,7 +397,7 @@ Jahr nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h, 10 ObS 10/19x, 10 ObS 68/26m, 10 ObS 88/26b | `ueberhang_schliesst_nie_aus`, `ueberhang_nein_wie_offen`, `spaetere_wiederaufnahme_10ObS88_26b`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
+-- Modultabelle: §§ 1, 2, 3, 12 FamZeitbG, § 902 ABGB, OGH RS0132835, RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133015, RS0133955, RS0133088, 10 ObS 60/25h, 10 ObS 118/25p, 10 ObS 44/26g, 10 ObS 125/19h, 10 ObS 10/19x, 10 ObS 68/26m, 10 ObS 88/26b | `ueberhang_schliesst_nie_aus`, `ueberhang_nein_wie_offen`, `ueberhang_10ObS10_19x`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`, `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121`, `postlauf_zaehlt_nicht`, `durchschnitt_gleicht_aus`, `meldeg_rechtzeitig_unschaedlich`, `wortlaut_und_rs0133955_verschieden`, `pruefen_nein_schlaegt_offen`, `pruefen_ungeplant_verfeinert`, `pruefen_nicht_monoton`, `anspruchW` (Sicht ohne Grund), `anspruchW_wie_pruefen`, `anspruchK_exakt`
 
 namespace AustrianLawLean.FamZeitbG.Anspruch
 
@@ -654,12 +658,13 @@ example : Familienzeit.pruefen ⟨10, 41, false, .ja, .rueckkehr⟩ 10 28 = .ja 
 
 /-- OGH 10 ObS 88/26b (ECLI:AT:OGH0002:2026:010OBS00088.26B.1020.000): Geburt am 22. 7. 2024, Familienzeit und
     Bezug 1. bis 31. 8. 2024 (Tage 10 bis 40), Wiederaufnahme erst am 21. 9. 2025. Die Unterbrechung endet für das
-    Modell am vereinbarten Ende; die Wertung wird nicht gebraucht. -/
+    Modell am vereinbarten Ende; die Wertung wird nicht gebraucht. Ausgewiesen: Fall ohne Überhang, das Ergebnis
+    hängt nach `anschluss_unerheblich` nicht vom Verlauf ab; dass dieser nicht schadet, sagt die Entscheidung. -/
 theorem spaetere_wiederaufnahme_10ObS88_26b :
     Familienzeit.pruefen ⟨10, 40, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .ja := by decide
 
 /-- OGH 10 ObS 68/26m (ECLI:AT:OGH0002:2026:010OBS00068.26M.1020.000): Geburt am 15. 11. 2024, Familienzeit und
-    Bezug 19. 11. bis 18. 12. 2024 (Tage 4 bis 33). -/
+    Bezug 19. 11. bis 18. 12. 2024 (Tage 4 bis 33). Ausgewiesen wie `spaetere_wiederaufnahme_10ObS88_26b`. -/
 theorem wiedereinstellung_10ObS68_26m :
     Familienzeit.pruefen ⟨4, 33, false, .offen, .wiedereinstellungNachKurzem⟩ 4 30 = .ja := by decide
 

@@ -83,7 +83,7 @@ theorem frage_betrag_2027 :
 open FamZeitbG.Anspruch in
 /-- **Frage:** Unser Kind ist am 22. Juli 2024 geboren. Ich hatte vom 1. bis 31. August 2024 Familienzeit, war
     danach beim selben Dienstgeber geringfügig beschäftigt, in Bildungs- und dann in Väterkarenz und habe erst am
-    21. September 2025 wieder voll gearbeitet. Schadet das? **Antwort:** Nein, nach OGH 10 ObS 88/26b
+    21. September 2025 wieder kranken- und pensionsversicherungspflichtig gearbeitet. Schadet das? **Antwort:** Nein, nach OGH 10 ObS 88/26b
     (20. 10. 2026), sofern die übrigen Voraussetzungen erfüllt sind. Das Modell prüft hier nur die Familienzeit. -/
 theorem frage_spaete_rueckkehr :
     Familienzeit.pruefen ⟨10, 40, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .ja :=
@@ -92,8 +92,8 @@ theorem frage_spaete_rueckkehr :
 open FamZeitbG.Anspruch in
 /-- **Frage:** Ich nehme 31 Tage Familienzeitbonus, habe mit dem Dienstgeber aber drei Wochen länger Familienzeit
     vereinbart. Verliere ich den Bonus? **Antwort:** Offen. Nach RS0132552 schaden wenige Tage mehr nicht; ob drei
-    Wochen schaden, ist in den gefundenen Entscheidungen nicht entschieden. Auch wenn man drei Wochen nicht mehr als
-    wenige Tage ansieht, folgt im Modell kein Nein. -/
+    Wochen schaden, ist in den gefundenen Entscheidungen nicht entschieden. Auch wenn man drei Wochen nicht mehr zu
+    den wenigen Tagen zählt, folgt im Modell kein Nein. -/
 theorem frage_drei_wochen_ueberhang :
     Familienzeit.pruefen ⟨0, 51, false, .nein, .rueckkehr⟩ 0 31 = .offen ∧
     Familienzeit.pruefen ⟨0, 51, false, .offen, .rueckkehr⟩ 0 31 = .offen := by decide
