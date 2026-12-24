@@ -1,11 +1,11 @@
 import AustrianLawLean.Grundlagen.Mindestabstand
 
 /-!
-# Burgenländisches Bienenzuchtgesetz (BgldBZG): Abstände der Hausbienenstände und Wanderbienenstände (§ 3, § 9, § 13)
+# Burgenländisches Bienenzuchtgesetz (BgldBZG): Abstände der Hausbienenstände und Wanderbienenstände (§ 3, § 9, § 10, § 13)
 
 Fassung: RIS, Landesrecht Burgenland, Fassung vom 24. Dezember 2026, CC BY 4.0. Bienenzuchtgesetz (Gesetzesnummer
 `10000056`, LGBl.Nr. 14/1965, Kundmachung vom 18. März 1965). Dokumentnummern der zitierten Bestimmungen (Fassung vom
-24. Dezember 2026): § 3 `LBG12000894`, § 9 `LBG40009482`, § 13 `LBG12000904`.
+24. Dezember 2026): § 3 `LBG12000894`, § 9 `LBG40009482`, § 10 `LBG12000901`, § 13 `LBG12000904`.
 
 Zitate (wörtlich, Fassung vom 24. Dezember 2026):
 * **§ 3 Abs 1:** „Bei der Neuaufstellung von Hausbienenständen, deren Flugöffnungen gegen ein fremdes Grundstück gerichtet sind, ist ein Mindestabstand von 10 m von der Grenze bis zum Hausbienenstand einzuhalten.“
@@ -16,44 +16,51 @@ Zitate (wörtlich, Fassung vom 24. Dezember 2026):
 * **§ 9 Abs 4:** „Der Bürgermeister kann im Einzelfall nach Anhörung der Ortsimker geringere Abstände zulassen, wenn mit Rücksicht auf die im Ortsbereich vorhandene Anzahl der Bienenvölker und die örtlichen Verhältnisse eine Schädigung der örtlichen Bienenzüchter nicht zu befürchten ist.“
 * **§ 13 Abs 1 Satz 2:** „Geringere Entfernungen können im Einverständnis mit den unmittelbar benachbarten Wanderimkern vereinbart werden.“
 * **§ 13 Abs 2:** „Die Flugfront der Wanderbienenstände muß von öffentlichen Verkehrswegen mindestens 10 m und von Autobahnen mindestens 40 m entfernt sein.“
+* **§ 9 Abs 1 Satz 2:** „Wandervölker sind jedoch in einem genügend weiten Abstand von besiedelten Hausbienenständen aufzustellen.“
 * **§ 9 Abs 2:** „Bei der Aufstellung von Wanderbienenständen ist ein Abstand von mindestens 600 m Luftlinie vom nächsten besiedelten Hausbienenstand einzuhalten.“
+* **§ 10 Abs 2:** „Die Zustimmung der Verfügungsberechtigten über die Nachbargrundstücke ist dann erforderlich, wenn die Aufstellung in einer geringeren Entfernung der Flugfront des Bienenstandes als 15 m von der Grundgrenze erfolgen soll.“
 * **§ 13 Abs 1:** „Die Aufstellung der Wandervölker hat ohne Rücksicht auf deren Zahl so zu erfolgen, daß sie wenigstens 300 m nach beiden Seitenrichtungen von anderen Wanderbienenständen und mindestens 500 m von der Flugfront bereits stehender Wanderbienenstände entfernt sind.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh): zu den §§ 3, 9 und 13 nichts gefunden. Ein VwGH-Rechtssatz zum Gesetz betrifft § 16 (Belegstellen, 2002/07/0109). Das Modell stützt sich auf keine Entscheidung.
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh): zu den §§ 3, 9 und 13 nichts gefunden. Mehrere VwGH-Rechtssätze zum Gesetz (2002/07/0109) betreffen die Belegstellen und nennen auch §§ 1, 2, 16 und 17. Das Modell stützt sich auf keine Entscheidung. Zum Abstand und § 364 ABGB siehe den gemeinsamen Hinweis in `Fragen/Bienen.lean`.
 
 ## Befunde
 
 * **Die Zustimmung des Nachbarn hilft nicht gegenüber der Straße (`bgld_verkehrsweg_trotz_zustimmung`):** Trennwand, Höhe und Einverständnis heben die 10 m zur Grundgrenze auf, nicht aber die 10 m (Autobahn 40 m) der Flugfront zum Verkehrsweg. Die Wegeregel gilt ohne Rücksicht auf Neuaufstellung.
 * **Ohne Blick zum fremden Grundstück nennt § 3 keine Zahl (`bgld_abgewendet`).**
 * **Wanderstände: 600 m zum Hausbienenstand, außer bei Vereinbarung oder im Altplatzrecht; eine Zulassung des Bürgermeisters macht kleinere Abstände offen (`bgld_wander_600`).**
-* **Untereinander 300 m seitlich, 500 m zur Flugfront, außer bei Einverständnis (`bgld_wander_wander`).**
+* **Untereinander 300 m seitlich, 500 m zur Flugfront, außer bei Einverständnis (`bgld_wander_wander`); für einen Stand dahinter nennt § 13 Abs 1 keine Zahl.**
+* **600 m allein genügen nicht sicher (`bgld_wander_genuegend_weit`):** § 9 Abs 1 Satz 2 verlangt außerdem einen ‚genügend weiten‘ Abstand, eine offene Wertung.
+* **Ohne Zustimmung der Nachbarn muss die Flugfront 15 m von der Grundgrenze bleiben (`bgld_wander_nachbar_15`).**
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Trennwand, Höhe, Einverständnis, Vereinbarung und Bürgermeisterentscheidung sind festgestellte Tatsachen. (3) Ob das Recht des § 9 Abs 2 Satz 2, den Platz weitere 5 Jahre zu behalten, gerade besteht, stellt der Aufrufer fest. (4) Die Zulassung nach § 9 Abs 4 macht Abstände unter 600 m offen; welchen Abstand sie zulässt, steht in der Entscheidung des Bürgermeisters und wird nicht gerechnet. `vereinbart` und `einverstaendnis` meinen: für den geprüften Abstand. (5) `front := false` meint seitlich; für einen Stand dahinter nennt § 13 Abs 1 nichts.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) Trennwand, Höhe, Einverständnis, Vereinbarung und Bürgermeisterentscheidung sind festgestellte Tatsachen. (3) Ob das Recht des § 9 Abs 2 Satz 2, den Platz weitere 5 Jahre zu behalten, gerade besteht, stellt der Aufrufer fest. (4) Die Zulassung nach § 9 Abs 4 macht Abstände unter 600 m offen; welchen Abstand sie zulässt, steht in der Entscheidung des Bürgermeisters und wird nicht gerechnet. `vereinbart`, `einverstaendnis` und `zustimmung` meinen: für den geprüften Abstand (bei § 10 Abs 2 aller betroffenen Nachbarn). (5) § 9 Abs 1 Satz 2 gilt neben der Zahl des Abs 2, auch wenn geringere Abstände vereinbart sind (‚Geringere Abstände‘ schließt an die Zahl an); die Gegenlesart, dass die Vereinbarung auch Abs 1 erledigt, ist nicht ausgeschlossen. (6) § 10 Abs 2 sagt, wann die Zustimmung nötig ist; ab 15 m braucht es sie nicht.
 
 ## Geltungsbeginn
 
-§ 3 (`LBG12000894`) und § 13 (`LBG12000904`) rechnen seit 18. März 1965, § 9 (`LBG40009482`) seit 31. Jänner 1970. Für frühere Tage ist das Ergebnis `nichtModelliert`; die Vorfassung von § 9 ist nicht gelesen.
+§ 3 (`LBG12000894`), § 10 (`LBG12000901`) und § 13 (`LBG12000904`) rechnen seit 18. März 1965, § 9 (`LBG40009482`) seit 31. Jänner 1970. Für frühere Tage ist das Ergebnis `nichtModelliert`; die Vorfassung von § 9 ist nicht gelesen.
 
 ## Nicht modelliert
 
-§ 1, § 2 (Begriffe; die Ausnahme vom Begriff der Neuaufstellung in Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen), § 4 bis § 8, § 10 (Zustimmung des Grundstücksbesitzers, 15 m zu den Nachbarn), § 11, § 12, § 14 bis § 17a, § 19, § 20; die übrigen Vorschriften, etwa des Baurechts. Nicht modelliert ist auch § 9 Abs 1 Satz 2 (‚genügend weiter Abstand‘ der
-Wandervölker von besiedelten Hausbienenständen): Ob 600 m ihn immer erfüllen, ist nicht entschieden; `wanderHausRegel` prüft nur die Zahl.
+§ 1, § 2 (Begriffe; die Ausnahme vom Begriff der Neuaufstellung in Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen), § 4 bis § 8, § 10 Abs 1 (Zustimmung des Verfügungsberechtigten über das Grundstück), § 11, § 12, § 14 bis § 17a, § 19, § 20; die übrigen Vorschriften, etwa des Baurechts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 9, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung`
+-- Modultabelle: §§ 3, 9, 10, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung`
 
 namespace AustrianLawLean.BgldBZG.Bienenstand
 
 open AustrianLawLean.Grundlagen.Mindestabstand
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Hausbienenstand (§ 3) -/
 
-/-- Festgestellte Tatsachen zu § 3 Abs 1 bis 3. -/
+/-- Festgestellte Tatsachen zu § 3 Abs 1 bis 3. `trennwand`: eine wenigstens 2 m hohe, zweckentsprechende Trennwand (Mauer,
+Planke, dichte Pflanzung), mindestens 4 m vor den Flugöffnungen und beiderseits mindestens 2 m länger als die Flugseite (Abs 2
+lit a); `hoeher`: die Flugöffnungen liegen gegenüber unbebauten Flächen mindestens 3 m höher (lit b); `zustimmung`: der
+Verfügungsberechtigte des Nachbargrundstücks ist einverstanden (lit c). -/
 structure Lage where
   neuaufstellung : Bool
   flugGegenFremd : Bool
@@ -78,6 +85,13 @@ def musterLage : Lage := ⟨true, true, false, false, false⟩
 /-- § 3 Abs 1: 9 m sind zu wenig, 10 m genügen. -/
 theorem bgld_heim_zehn :
     genuegt (heimRegel musterLage) 9 = some false ∧ genuegt (heimRegel musterLage) 10 = some true := by
+  decide
+
+/-- § 3 Abs 2: Trennwand, Höhe und Einverständnis heben die Zahl jeweils allein auf. -/
+theorem bgld_heim_ausnahmen :
+    heimRegel { musterLage with trennwand := true } = .ohneMindestzahl ∧
+    heimRegel { musterLage with hoeher := true } = .ohneMindestzahl ∧
+    heimRegel { musterLage with zustimmung := true } = .ohneMindestzahl := by
   decide
 
 /-- § 3 Abs 3: Abgewendete Flugöffnungen: keine Mindestzahl. -/
@@ -118,9 +132,20 @@ def wanderHausRegel (l : Wanderlage) : Abstandsregel :=
   else if l.zugelassen then .offenZwischen 0 600
   else .mindestens 600
 
-/-- § 13 Abs 1: Abstand zu anderen Wanderbienenständen; `front`: zur Flugfront bereits stehender Stände, sonst seitlich. -/
-def wanderWanderRegel (front einverstaendnis : Bool) : Abstandsregel :=
-  if einverstaendnis then .ohneMindestzahl else .mindestens (if front then 500 else 300)
+/-- § 13 Abs 1: Abstand zu anderen, bereits stehenden Wanderbienenständen nach der `Richtung`. -/
+def wanderWanderRegel (richtung : Richtung) (einverstaendnis : Bool) : Abstandsregel :=
+  if richtung = .dahinter then .giltNicht
+  else if einverstaendnis then .ohneMindestzahl
+  else .mindestens (if richtung = .vorne then 500 else 300)
+
+/-- § 9 Abs 1 Satz 2 und Abs 2: Zahl und ‚genügend weiter Abstand‘. `genuegendWeit`: ob der Abstand genügend weit ist. `none` wie
+bei `genuegt`. -/
+def wanderHausZulaessig (l : Wanderlage) (abstand : Nat) (genuegendWeit : Wertung) : Option Wertung :=
+  mitBeeintraechtigung (wanderHausRegel l) abstand genuegendWeit.nicht
+
+/-- § 10 Abs 2: Abstand der Flugfront von der Grundgrenze, ohne oder mit Zustimmung der Nachbarn. -/
+def wanderNachbarRegel (zustimmung : Bool) : Abstandsregel :=
+  if zustimmung then .ohneMindestzahl else .mindestens 15
 
 /-- § 9 Abs 2 bis 4: 599 m sind zu wenig; die Vereinbarung hebt die Zahl auf, bei einer Zulassung entscheidet deren Inhalt; im Altplatzrecht gilt die Regel nicht. -/
 theorem bgld_wander_600 :
@@ -130,15 +155,32 @@ theorem bgld_wander_600 :
     wanderHausRegel ⟨true, false, false⟩ = .giltNicht := by
   decide
 
-/-- § 13 Abs 1: 300 m seitlich, 500 m zur Flugfront, weniger bei Einverständnis. -/
+/-- § 13 Abs 1: 300 m seitlich, 500 m zur Flugfront, weniger bei Einverständnis, dahinter keine Zahl. -/
 theorem bgld_wander_wander :
-    wanderWanderRegel false false = .mindestens 300 ∧ wanderWanderRegel true false = .mindestens 500 ∧
-    wanderWanderRegel true true = .ohneMindestzahl := by
+    wanderWanderRegel .seitlich false = .mindestens 300 ∧ wanderWanderRegel .vorne false = .mindestens 500 ∧
+    wanderWanderRegel .vorne true = .ohneMindestzahl ∧ wanderWanderRegel .dahinter false = .giltNicht ∧
+    wanderWanderRegel .dahinter true = .giltNicht := by
+  decide
+
+/-- § 9 Abs 1 und 2: 599 m reichen nie; 600 m oder ein vereinbarter Abstand reichen nur, wenn der Abstand genügend weit ist. -/
+theorem bgld_wander_genuegend_weit :
+    wanderHausZulaessig ⟨false, false, false⟩ 599 .offen = some .nein ∧
+    wanderHausZulaessig ⟨false, false, false⟩ 600 .offen = some .offen ∧
+    wanderHausZulaessig ⟨false, false, false⟩ 600 .ja = some .ja ∧
+    wanderHausZulaessig ⟨false, false, false⟩ 600 .nein = some .nein ∧
+    wanderHausZulaessig ⟨false, true, false⟩ 550 .offen = some .offen ∧
+    wanderHausZulaessig ⟨true, false, false⟩ 100 .ja = none := by
+  decide
+
+/-- § 10 Abs 2: Ohne Zustimmung reichen 14 m nicht, 15 m schon. -/
+theorem bgld_wander_nachbar_15 :
+    genuegt (wanderNachbarRegel false) 14 = some false ∧ genuegt (wanderNachbarRegel false) 15 = some true ∧
+    genuegt (wanderNachbarRegel true) 0 = some true := by
   decide
 
 /-! ## Stichtag -/
 
-/-- Beginn der gelesenen Fassung von § 3 und § 13. -/
+/-- Beginn der gelesenen Fassung von § 3, § 10 und § 13. -/
 def fassungSection3 : Grundlagen.Datum := ⟨1965, 3, 18⟩
 
 /-- Beginn der gelesenen Fassung von § 9. -/
@@ -157,15 +199,20 @@ def wanderHausRegelAm (stichtag : Grundlagen.Datum) (l : Wanderlage) : Abstandsr
   if Grundlagen.Datum.lt stichtag fassungSection9 then .nichtModelliert else wanderHausRegel l
 
 /-- § 13 Abs 1 am Stichtag. -/
-def wanderWanderRegelAm (stichtag : Grundlagen.Datum) (front einverstaendnis : Bool) : Abstandsregel :=
-  if Grundlagen.Datum.lt stichtag fassungSection3 then .nichtModelliert else wanderWanderRegel front einverstaendnis
+def wanderWanderRegelAm (stichtag : Grundlagen.Datum) (richtung : Richtung) (einverstaendnis : Bool) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungSection3 then .nichtModelliert else wanderWanderRegel richtung einverstaendnis
+
+/-- § 10 Abs 2 am Stichtag. -/
+def wanderNachbarRegelAm (stichtag : Grundlagen.Datum) (zustimmung : Bool) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungSection3 then .nichtModelliert else wanderNachbarRegel zustimmung
 
 /-- Grenztage von § 3 und § 13. -/
 theorem bgld_stichtag_section3 :
     heimRegelAm ⟨1965, 3, 17⟩ musterLage = .nichtModelliert ∧ heimRegelAm ⟨1965, 3, 18⟩ musterLage = .mindestens 10 ∧
     verkehrswegRegelAm ⟨1965, 3, 17⟩ true = .nichtModelliert ∧ verkehrswegRegelAm ⟨1965, 3, 18⟩ true = .mindestens 40 ∧
-    wanderWanderRegelAm ⟨1965, 3, 17⟩ true false = .nichtModelliert ∧
-    wanderWanderRegelAm ⟨1965, 3, 18⟩ true false = .mindestens 500 := by
+    wanderWanderRegelAm ⟨1965, 3, 17⟩ .vorne false = .nichtModelliert ∧
+    wanderWanderRegelAm ⟨1965, 3, 18⟩ .vorne false = .mindestens 500 ∧
+    wanderNachbarRegelAm ⟨1965, 3, 17⟩ false = .nichtModelliert ∧ wanderNachbarRegelAm ⟨1965, 3, 18⟩ false = .mindestens 15 := by
   decide
 
 /-- Grenztage von § 9. -/

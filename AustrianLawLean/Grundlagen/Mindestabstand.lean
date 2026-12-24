@@ -8,7 +8,7 @@ Ergebnistyp für Vorschriften, die einen Mindestabstand in Metern anordnen und A
 `Option Nat` in einem Wert mischt: eine feste Zahl, eine Abweichung ohne Zahl, eine nicht anwendbare Regel, eine offene Frage und
 eine nicht gelesene frühere Fassung. Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Mindestabstand als Rechtsfolge (feste Zahl, ohne Zahl, gilt nicht, offen) | `genuegt_mono`, `mitBeeintraechtigung_zu_nah`
+-- Modultabelle: Mindestabstand als Rechtsfolge (feste Zahl, ohne Zahl, gilt nicht, offen) | `mindestabstand_genuegt_mono`, `mitBeeintraechtigung_zu_nah`
 
 namespace AustrianLawLean.Grundlagen.Mindestabstand
 
@@ -31,7 +31,14 @@ inductive Abstandsregel where
   | nichtModelliert
   deriving DecidableEq
 
-/-- Genügt ein Abstand von `abstand` Metern dieser Vorschrift? Die Grenze zählt mit (‚mindestens‘). `none`: die Vorschrift
+/-- Wo ein Wanderbienenstand zu einem bereits stehenden liegt: vor dessen Flugfront, seitlich oder dahinter. -/
+inductive Richtung where
+  | vorne
+  | seitlich
+  | dahinter
+  deriving DecidableEq
+
+/-- Genügt ein Abstand von `abstand` Metern Metern dieser Vorschrift? Die Grenze zählt mit (‚mindestens‘). `none`: die Vorschrift
 beantwortet das nicht (gilt nicht, offen, nicht gelesen). Bei `offenZwischen` steht die Antwort unter `unten` und ab `oben` fest. `some true` heißt nur, dass diese Vorschrift nicht entgegensteht. -/
 def genuegt : Abstandsregel → Nat → Option Bool
   | .mindestens m, abstand => some (decide (m ≤ abstand))
@@ -41,7 +48,7 @@ def genuegt : Abstandsregel → Nat → Option Bool
   | _, _ => none
 
 /-- Was bei einem Abstand genügt, genügt auch bei jedem größeren. -/
-theorem genuegt_mono (r : Abstandsregel) (a b : Nat) (h : genuegt r a = some true) (hab : a ≤ b) :
+theorem mindestabstand_genuegt_mono (r : Abstandsregel) (a b : Nat) (h : genuegt r a = some true) (hab : a ≤ b) :
     genuegt r b = some true := by
   cases r with
   | mindestens m =>
@@ -59,9 +66,9 @@ theorem genuegt_mono (r : Abstandsregel) (a b : Nat) (h : genuegt r a = some tru
     simp [genuegt, hb]
   | nichtModelliert => simp [genuegt] at h
 
-/-- Anwendung von `genuegt_mono`: Genügen 10 m, so genügen 12 m. -/
+/-- Anwendung von `mindestabstand_genuegt_mono`: Genügen 10 m, so genügen 12 m. -/
 example : genuegt (.mindestens 10) 12 = some true :=
-  genuegt_mono _ 10 12 (by decide) (by decide)
+  mindestabstand_genuegt_mono _ 10 12 (by decide) (by decide)
 
 /-- Zahlenabstand und Verbot der Beeinträchtigung zusammen (Wanderbienenstände in Vorarlberg und Oberösterreich): Zulässig nach
 beiden ist nur, wer die Zahl einhält und nicht beeinträchtigt. Fehlt die Zahl, steht ‚nein‘ fest, auch bei offener Wertung.

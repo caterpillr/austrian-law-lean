@@ -25,12 +25,12 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 ‚BienenzuchtG Vlbg 1990 §2‘ (Vwgh). Zu den heutigen Zahlen wurde nichts gefunden. Ergangen ist zur früheren Gliederung:
 
 * VwGH 22. 9. 1992, 92/07/0132 (ECLI:AT:VWGH:1992:1992070132.X01): Aus § 1 Abs 1 kann »nicht … ein Anspruch auf größere als die im Gesetz vorgesehenen Abstände abgeleitet werden«. Der Rechtssatz kennt in § 2 Abs 3 eine Ausnahmebewilligung; die heutige Fassung hat dort die 7 m für sensible Nachbarn.
-* VwGH 9. 7. 1992, 92/06/0062 (ECLI:AT:VWGH:1992:1992060062.X05): Neben dem Bienenzuchtgesetz sind die baurechtlichen Abstände einzuhalten.
+* VwGH 9. 7. 1992, 92/06/0062 (ECLI:AT:VWGH:1992:1992060062.X05): Für die Haltung von Bienen in Bauwerken gelten neben dem Bienenzuchtgesetz auch die baurechtlichen Abstände. Der Rechtssatz ist zum Vorarlberger Baugesetz 1972 ergangen.
 * VfGH 25. 11. 1991, G205/91 (ECLI:AT:VFGH:1991:G205.1991): Individualantrag eines Nachbarn gegen §§ 2 und 8 zurückgewiesen; keine Aussage zu den Abständen.
 
 ## Befunde
 
-* **Ein Abstand nach diesem Gesetz macht einen Stand nicht schon zulässig:** Nach VwGH 92/06/0062 bleiben die baurechtlichen Abstände daneben. Die Funktionen sagen nur, ob diese Vorschrift entgegensteht.
+* **Ein Abstand nach diesem Gesetz macht einen Stand nicht schon zulässig:** Für Bienen in Bauwerken bleiben nach VwGH 92/06/0062 (zum Baugesetz 1972) die baurechtlichen Abstände daneben. Die Funktionen sagen nur, ob diese Vorschrift entgegensteht.
 * **Auf der Flugseite zählen 7 m, mit Flughindernis 5 m, auf den übrigen Seiten 2 m (`vbg_heim_hoechstens_sieben`):** Mehr als 7 m verlangt § 2 in keinem Fall.
 * **Sensible Nachbarn bleiben bei 7 m (`vbg_sensibel_sieben`):** Auch mit Flughindernis und mit Zustimmung nach Abs 4, weil Abs 4 nur die Abstände aus Abs 1 und 2 nennt.
 * **Der Bestandsschutz des § 10 Abs 2 gilt nur Heimbienenständen (`vbg_bestand_nur_heim`):** Ein Wanderbienenstand fällt unter § 2, auch wenn er schon stand.
@@ -119,7 +119,7 @@ theorem vbg_bestand_nur_heim :
     heimRegel { musterLage with heimbienenstand := false, bestandVorInkrafttreten := true } = .mindestens 7 := by
   decide
 
-/-- § 2 Abs 4: Mit schriftlicher Zustimmung nennt das Gesetz keine Zahl. -/
+/-- § 2 Abs 4 (gibt nur die Definition wieder): Mit schriftlicher Zustimmung nennt das Gesetz keine Zahl. -/
 theorem vbg_zustimmung_ohne_zahl : heimRegel { musterLage with zustimmung := true } = .ohneMindestzahl := by
   decide
 
@@ -151,7 +151,7 @@ theorem vbg_wander_vierhundert_und_beeintraechtigung :
     wanderHeimZulaessig false 400 .offen = some .offen ∧ wanderHeimZulaessig false 399 .offen = some .nein := by
   decide
 
-/-- § 3 Abs 2: Beim Altplatz beantwortet Abs 1 den Fall nicht. -/
+/-- § 3 Abs 2 (gibt nur die Definition wieder): Beim Altplatz beantwortet Abs 1 den Fall nicht. -/
 theorem vbg_altplatz (abstand : Nat) (w : Grundlagen.Wertung.Wertung) : wanderHeimZulaessig true abstand w = none := rfl
 
 /-- Anwendung: 100 m beim Altplatz. -/

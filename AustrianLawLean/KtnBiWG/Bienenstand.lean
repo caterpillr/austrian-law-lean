@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Mindestabstand
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Kärntner Bienenwirtschaftsgesetz (K-BiWG): Mindestabstände der Bienenstände und Wanderbienenstände (§ 4 Abs 1 bis 3)
@@ -25,12 +26,14 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Befunde
 
+* **Nur die den Flugöffnungen gegenüberliegende Grenze (`ktn_rueckseite_gilt_nicht`):** Für eine seitliche oder rückwärtige Grenze nennt § 4 Abs 1 keine Zahl.
+* **Daneben gilt der Grundsatz des § 3 lit b** (‚keine unzumutbaren Belästigungen‘); er ist nicht modelliert.
 * **20, 15 und 10 m, verringerbar nur ohne zu befürchtende Belästigung (`ktn_heim_stufen`, `ktn_reduktion_mit_hindernis`).** Ohne Hindernis (und bei sonstigen Nachbarn ohne die 3 m Höhe) kommt es auf die Wertung nicht an.
 * **Die 3-m-Höhe allein lässt zwei Lesarten zu (`ktn_hoehe_ohne_hindernis`):** Ob der zweite Satz des Abs 2 auch die Belästigungsfreiheit verlangt, sagt ‚auch dann‘ nicht eindeutig. Fehlt sie oder ist sie offen, ist das Ergebnis offen.
 * **Unter 20 Stöcken ist der Abstand zu anderen Wanderständen offen (`ktn_wander_unter_zwanzig`):** Ob die 200 m und 100 m an die Stockzahl anknüpfen, lässt der Satzbau offen.
 * **Die Zustimmung der benachbarten Halter nimmt die Wanderzahlen weg (`ktn_wander_zustimmung`, `ktn_wander_heim_zustimmung`).**
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) § 4 Abs 1 misst von den Flugöffnungen zur gegenüberliegenden Grenze; für die anderen Seiten nennt die Vorschrift nichts. (3) Hindernis, Höhe, Zustimmung und Bestand sind festgestellte Tatsachen. (4) Ob Belästigungen nicht zu befürchten sind, ist eine Wertung (`Grundlagen.Wertung`). (5) Die Frist des § 19 Abs 2 läuft vom 1. Jänner 2008 bis einschließlich 1. Juli 2008.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) § 4 Abs 1 misst von den Flugöffnungen zur gegenüberliegenden Grenze (`gegenueberFlugoeffnung`); für die anderen Grenzen nennt die Vorschrift nichts. (3) Hindernis, Höhe, Zustimmung und Bestand sind festgestellte Tatsachen. (4) Ob Belästigungen nicht zu befürchten sind, ist eine Wertung (`Grundlagen.Wertung`). (5) Die Frist des § 19 Abs 2 läuft vom 1. Jänner 2008 bis einschließlich 1. Juli 2008 (materielle Frist, `Grundlagen.MaterielleFrist`). (6) Ein Hindernis, die 3-m-Höhe und die Zustimmung wirken nur, soweit sie nach dem Wortlaut vorliegen (Docstring von `Lage`).
 
 ## Geltungsbeginn
 
@@ -48,6 +51,8 @@ namespace AustrianLawLean.KtnBiWG.Bienenstand
 
 open AustrianLawLean.Grundlagen.Mindestabstand
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 
 /-! ## Bienenstand zum Nachbargrundstück (§ 4 Abs 1 und 2) -/
 
@@ -58,15 +63,18 @@ inductive Art where
   | sonst
   deriving DecidableEq
 
-/-- Festgestellte Tatsachen und die Wertung zu § 4 Abs 1 und 2. `hindernis`: 2,5 m hohes Hindernis nach Abs 2; `hoch3`:
-Flugöffnungen mindestens 3 m über dem Erdboden gegenüber unbebauten Grundstücken; `zustimmung`: Zustimmung nach Abs 1 lit c;
-`ungestoert`: ‚Belästigungen nicht zu befürchten‘. -/
+/-- Festgestellte Tatsachen und die Wertung zu § 4 Abs 1 und 2. `hindernis`: ein Hindernis, das innerhalb der Abstände des Abs 1
+liegt, die Flugöffnungen überragt, mindestens 2,5 m hoch ist und beiderseits wenigstens 2 m länger als die Flugfront ist (Abs 2);
+`hoch3`: Flugöffnungen mindestens 3 m über dem Erdboden gegenüber unbebauten Grundstücken; `zustimmung`: Zustimmung der
+Eigentümer und sonstigen Nutzungsberechtigten nach Abs 1 lit c; `ungestoert`: ‚Belästigungen nicht zu befürchten‘;
+`gegenueberFlugoeffnung`: Die Grenze liegt den Flugöffnungen gegenüber (nur dorthin misst Abs 1). -/
 structure Lage where
   art : Art
   hindernis : Bool
   hoch3 : Bool
   zustimmung : Bool
   ungestoert : Grundlagen.Wertung.Wertung
+  gegenueberFlugoeffnung : Bool
 
 /-- Grundabstand nach Abs 1. -/
 def grund : Art → Nat
@@ -76,7 +84,8 @@ def grund : Art → Nat
 
 /-- § 4 Abs 1 und 2. Die 3-m-Höhe (nur lit c) ohne Belästigungsfreiheit ist eine offene Lesart. -/
 def heimRegel (l : Lage) : Abstandsregel :=
-  if l.art = .sonst ∧ l.zustimmung = true then .ohneMindestzahl
+  if !l.gegenueberFlugoeffnung then .giltNicht
+  else if l.art = .sonst ∧ l.zustimmung = true then .ohneMindestzahl
   else if l.art = .sonst ∧ l.hoch3 = true then
     (if l.ungestoert = .ja then .mindestens 4 else .offenZwischen 4 (grund l.art))
   else if l.hindernis then
@@ -87,25 +96,26 @@ def heimRegel (l : Lage) : Abstandsregel :=
   else .mindestens (grund l.art)
 
 /-- Musterfall: sonstiger Nachbar ohne Hindernis, Höhe und Zustimmung. -/
-def musterLage : Lage := ⟨.sonst, false, false, false, .offen⟩
+def musterLage : Lage := ⟨.sonst, false, false, false, .offen, true⟩
 
 /-- § 4 Abs 1: 20, 15 und 10 m; ohne Hindernis und Höhe bleibt die Wertung außen vor. -/
 theorem ktn_heim_stufen (w : Grundlagen.Wertung.Wertung) :
-    heimRegel ⟨.sensibel, false, false, false, w⟩ = .mindestens 20 ∧
-    heimRegel ⟨.strasse, false, false, false, w⟩ = .mindestens 15 ∧
-    heimRegel ⟨.sonst, false, false, false, w⟩ = .mindestens 10 := by
+    heimRegel ⟨.sensibel, false, false, false, w, true⟩ = .mindestens 20 ∧
+    heimRegel ⟨.strasse, false, false, false, w, true⟩ = .mindestens 15 ∧
+    heimRegel ⟨.sonst, false, false, false, w, true⟩ = .mindestens 10 := by
   cases w <;> decide
 
 /-- Anwendung mit offener Wertung. -/
-example : heimRegel ⟨.sensibel, false, false, false, .offen⟩ = .mindestens 20 := (ktn_heim_stufen .offen).1
+example : heimRegel ⟨.sensibel, false, false, false, .offen, true⟩ = .mindestens 20 := (ktn_heim_stufen .offen).1
 
 /-- § 4 Abs 2 Satz 1: Mit Hindernis sinkt der Abstand auf 15, 10 und 4 m, nur wenn Belästigungen nicht zu befürchten sind. -/
 theorem ktn_reduktion_mit_hindernis :
-    heimRegel ⟨.sensibel, true, false, false, .ja⟩ = .mindestens 15 ∧
-    heimRegel ⟨.strasse, true, false, false, .ja⟩ = .mindestens 10 ∧
-    heimRegel ⟨.sonst, true, false, false, .ja⟩ = .mindestens 4 ∧
-    heimRegel ⟨.strasse, true, false, false, .nein⟩ = .mindestens 15 ∧
-    heimRegel ⟨.strasse, true, false, false, .offen⟩ = .offenZwischen 10 15 := by
+    heimRegel ⟨.sensibel, true, false, false, .ja, true⟩ = .mindestens 15 ∧
+    heimRegel ⟨.strasse, true, false, false, .ja, true⟩ = .mindestens 10 ∧
+    heimRegel ⟨.sonst, true, false, false, .ja, true⟩ = .mindestens 4 ∧
+    heimRegel ⟨.strasse, true, false, false, .nein, true⟩ = .mindestens 15 ∧
+    heimRegel ⟨.strasse, true, false, false, .offen, true⟩ = .offenZwischen 10 15 ∧
+    heimRegel ⟨.sonst, true, false, false, .offen, true⟩ = .offenZwischen 4 10 := by
   decide
 
 /-- § 4 Abs 2 Satz 2: 4 m bei 3 m Höhe stehen nur fest, wenn auch Belästigungsfreiheit vorliegt. -/
@@ -120,6 +130,14 @@ theorem ktn_zustimmung_nur_sonst :
     heimRegel { musterLage with art := .sensibel, zustimmung := true } = .mindestens 20 ∧
     heimRegel { musterLage with art := .strasse, zustimmung := true } = .mindestens 15 := by
   decide
+
+/-- § 4 Abs 1: Zur seitlichen oder rückwärtigen Grenze nennt die Vorschrift keine Zahl. -/
+theorem ktn_rueckseite_gilt_nicht (l : Lage) (h : l.gegenueberFlugoeffnung = false) : heimRegel l = .giltNicht := by
+  simp [heimRegel, h]
+
+/-- Anwendung: 1 m hinter dem Stand zu einer Schule. -/
+example : heimRegel { musterLage with art := .sensibel, gegenueberFlugoeffnung := false } = .giltNicht :=
+  ktn_rueckseite_gilt_nicht _ rfl
 
 /-! ## Wanderbienenstände (§ 4 Abs 3) -/
 
@@ -151,18 +169,19 @@ theorem ktn_wander_300_500 :
 theorem ktn_wander_unter_zwanzig :
     wanderWanderRegel true 20 true false = .mindestens 200 ∧ wanderWanderRegel true 20 false false = .mindestens 100 ∧
     wanderWanderRegel true 19 true false = .offenZwischen 0 200 ∧
+    wanderWanderRegel true 19 false false = .offenZwischen 0 100 ∧
     genuegt (wanderWanderRegel true 19 true false) 200 = some true ∧
     genuegt (wanderWanderRegel true 19 true false) 199 = none := by
   decide
 
-/-- § 4 Abs 3: Mit Zustimmung der benachbarten Halter nennt das Gesetz keine Zahl, was immer die Stockzahl ist. -/
+/-- § 4 Abs 3 (gibt nur die Definition wieder): Mit Zustimmung der benachbarten Halter nennt das Gesetz keine Zahl, was immer die Stockzahl ist. -/
 theorem ktn_wander_zustimmung (stoecke : Nat) (front : Bool) :
     wanderWanderRegel true stoecke front true = .ohneMindestzahl := rfl
 
 /-- Anwendung. -/
 example : wanderWanderRegel true 60 true true = .ohneMindestzahl := ktn_wander_zustimmung 60 true
 
-/-- § 4 Abs 3: Auch zum Heimbienenstand nennt das Gesetz bei Zustimmung keine Zahl (Musterfall 60 Stöcke). -/
+/-- § 4 Abs 3 (gibt nur die Definition wieder): Auch zum Heimbienenstand nennt das Gesetz bei Zustimmung keine Zahl (Musterfall 60 Stöcke). -/
 theorem ktn_wander_heim_zustimmung : wanderHeimRegel true 60 true true = .ohneMindestzahl := by
   decide
 
@@ -182,7 +201,7 @@ def fristEndeBestand : Grundlagen.Datum := fassungSection4.plusMonate 6
 /-- § 4 Abs 1 und 2 am Stichtag; `bestand`: der Stand bestand beim Inkrafttreten. -/
 def heimRegelAm (stichtag : Grundlagen.Datum) (bestand : Bool) (l : Lage) : Abstandsregel :=
   if Grundlagen.Datum.lt stichtag fassungSection4 then .nichtModelliert
-  else if bestand && Grundlagen.Datum.le stichtag fristEndeBestand then .giltNicht
+  else if bestand && inFrist (argKalender .offen) fristEndeBestand stichtag == .ja then .giltNicht
   else heimRegel l
 
 /-- § 4 Abs 3 erster Abstand am Stichtag. -/

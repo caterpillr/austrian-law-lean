@@ -22,7 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh) sowie ‚Bienenwirtschaftsgesetz‘ und ‚TBWG‘ (Entscheidungstexte): zum TBWG 2019 nichts zu §§ 3, 4 oder 14 gefunden (eine LVwG-Entscheidung von 2019 betrifft das Gesetz von 1980). Das Modell stützt sich auf keine Entscheidung.
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh) sowie ‚Bienenwirtschaftsgesetz‘ und ‚TBWG‘ (Entscheidungstexte): zum TBWG 2019 nichts zu §§ 3, 4 oder 14 gefunden (die Entscheidung LVwG Tirol 9. 12. 2019, 2019/41/2276-4, betrifft das Gesetz von 1980). Das Modell stützt sich auf keine Entscheidung.
 
 ## Befunde
 
@@ -31,7 +31,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 * **In der heutigen Fassung des § 4, ohne Vereinbarung und Übergangsrecht, verlangen mehr Bienenstöcke nie weniger Abstand (`tirol_stand_mono`).**
 * **Alte große Stände sind von der 500-m-Stufe ausgenommen (`tirol_altbestand_sechzig`):** Ein 2025 rechtmäßig stehender, eingetragener Stand mit 61 Stöcken braucht nach § 14 Abs 6 nur 200 m, bis er verlegt oder erweitert wird.
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) `stoecke` ohne Begattungskästchen (§ 4 Satz 2) und die Stockzahl des Standes, der aufgestellt ist. (3) Ob ein Stand unter § 14 Abs 2 bis 4 oder Abs 6 fällt und ob er verlegt oder (über 20 bzw. 40 Stöcke) erweitert wurde, stellt der Aufrufer fest; die Wendung ‚20 bzw. 40‘ wird nicht ausgelegt. (4) Treffen Abs 2 bis 4 und Abs 6 zusammen, geht die Ausnahme von § 4 vor.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) `stoecke` ohne Begattungskästchen (§ 4 Satz 2) und die Stockzahl des Standes, der aufgestellt ist. (3) Ob ein Stand unter § 14 Abs 2 bis 4 oder Abs 6 fällt und ob er seither verlegt oder erweitert wurde, stellt der Aufrufer fest. Bei Abs 2 bis 4 zählt eine Erweiterung ‚über 20 bzw. 40‘ Stöcke (die Wendung wird nicht ausgelegt), Abs 6 nennt keine solche Schwelle. (4) Treffen Abs 2 bis 4 und Abs 6 zusammen, geht die Ausnahme von § 4 vor.
 
 ## Geltungsbeginn
 
@@ -121,7 +121,8 @@ inductive Stellung where
   | keine
   /-- § 14 Abs 2 bis 4: eingetragener Bestandsstand von 2020, nicht verlegt und nicht erweitert. -/
   | bestand2020
-  /-- § 14 Abs 6: 60 oder mehr Stöcke, beim Inkrafttreten von LGBl. Nr. 79/2025 rechtmäßig aufgestellt und eingetragen. -/
+  /-- § 14 Abs 6: 60 oder mehr Stöcke, beim Inkrafttreten von LGBl. Nr. 79/2025 rechtmäßig aufgestellt und eingetragen, seither
+  nicht verlegt oder erweitert. -/
   | bestand2025
   deriving DecidableEq
 

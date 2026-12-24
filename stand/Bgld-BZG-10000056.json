@@ -38,6 +38,20 @@
       "gesetzesnummer": "10000056",
       "land": "Burgenland",
       "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG12000901",
+      "hash": "sha256:4ed10e456370d61f51a07b27d31736158941ab1eb4c493ebc05cb8e4ab2d2797",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "gesetzesnummer": "10000056",
+      "land": "Burgenland",
+      "art": "§",
       "nummer": "13",
       "dokumentnummer": "LBG12000904",
       "hash": "sha256:166fba75fd5b243a88279a03f442605dfeb7ed94a11a9787fe1291cbd4e85b55",
