@@ -54,8 +54,9 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 
 ## Befunde
 
-* Eine Ablehnung nimmt den Platz nicht: Bei der nächsten freien Stelle ist der Ablehnende wieder der Erste in der
-  Reihe (`ablehnung_bleibt`); erst die verlangte Streichung entfernt ihn (`streichung_entfernt`).
+* Eine Ablehnung nimmt den Platz nicht: Wer abgelehnt hat, behält seinen Platz in der Reihe (im Beispiel
+  `ablehnung_bleibt` ist er bei der nächsten freien Stelle wieder der Erste). Wer die Streichung verlangt hat, wird
+  nicht mehr berufen (`berufen_nicht_im_mandat`, Beispiel `streichung_entfernt`).
 
 ## Nicht modelliert
 

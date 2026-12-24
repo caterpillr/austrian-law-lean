@@ -49,14 +49,16 @@ Bezirkswahlbehörde weiterzuleiten.“
 
 ## Geltungsbeginn
 
-§§ 26 bis 28 und 46 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 91 Abs 17, 1. Jänner 2024). Alle
-Funktionen mit einem Wahltag liefern für Wahltage davor `none`; die früheren Fassungen sind nicht modelliert.
+§§ 26 bis 28 und 46 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 91 Abs 17, 1. Jänner 2024). `anspruch`,
+`antragswegUndFrist`, `z5`, `nichtig`, `weiterleitung` und `auskunftsPflicht` liefern für Wahltage davor `none`; die früheren Fassungen sind nicht modelliert.
 `besucherRechtzeitig`, `einschreiben` und `duplikat` sind Rechenschritte der heutigen Fassung ohne Datumsgrenze.
 
 ## Lesarten
 
 * „bis spätestens am vierten Tag vor dem Wahltag“ zählt den vierten Tag mit; „bis spätestens am zweiten Tag vor
   dem Wahltag, 12.00 Uhr“ lässt 12.00 Uhr noch zu.
+* § 84 Abs 2 (`NOR40137016`): „Die Tage des Postlaufes werden in die Frist eingerechnet.“ Maßgeblich ist bei einem schriftlichen
+  Antrag der Tag, an dem er bei der Gemeinde einlangt (`tag`), nicht der Tag der Absendung (Lesart).
 * Die Weiterleitung aus dem Ausland ist wie in `BPraesWG.Briefwahl.weiterleitung` gerechnet, das denselben Wortlaut
   für die Bundespräsidentenwahl modelliert. „Außerhalb des Europäischen Wirtschaftsraums oder außerhalb der Schweiz“
   wird als außerhalb beider gelesen (wörtlich träfe die Neun-Tage-Regel jeden Ort,
@@ -67,8 +69,16 @@ Funktionen mit einem Wahltag liefern für Wahltage davor `none`; die früheren F
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 Entscheidungen) und beim VwGH (Norm
-„EuWO“ und „EuropawahlO“: keine Treffer). Zu den §§ 26 bis 28 und 46 gibt es darunter
-keinen Rechtssatz mit eigener Aussage (WI2/2014 nennt die §§ 26, 27, 41 und 46 nur in der Normenzeile).
+„EuWO“ und „EuropawahlO“: keine Treffer). Zur Briefwahl, noch zur
+Fassung vor 2024:
+
+* VfGH WI2/2014, 22. August 2014 (`ECLI:AT:VFGH:2014:WI2.2014`): »Die für eine Stimmabgabe mittels Briefwahl
+  verwendeten Wahlkarten sind nach Einlangen bei der Bezirkswahlbehörde bis zur Auszählung amtlich unter Verschluss
+  zu verwahren.«
+* Ebendort: Die Stimmabgabe vor dem Wahltag (»early voting«) ist dem System der Briefwahl »immanent«; gegen die
+  Briefwahlregelungen der EuWO bestanden keine unionsrechtlichen Bedenken.
+
+Ein Rechtssatz zu den Antragsfristen oder zu den Nichtigkeitsgründen ist darunter nicht.
 
 ## Befunde
 
@@ -268,7 +278,9 @@ def duplikat (abhanden zugeklebt erklaerungUnterschrieben : Bool) : Duplikat :=
 example : duplikat true false false = .nein ∧ duplikat false false false = .befugnis ∧
     duplikat false true false = .nichtGeregelt ∧ duplikat false false true = .nichtGeregelt := by decide
 
-/-- § 28 Abs 1: Die Auskunft, ob eine Wahlkarte ausgestellt wurde, ist bis zum 29. Tag nach dem Wahltag zu geben.
+/-- § 28 Abs 1: die zeitliche Grenze der Auskunft, ob eine Wahlkarte ausgestellt wurde (bis zum 29. Tag nach dem
+    Wahltag). Nicht geprüft: Eintragung im Wählerverzeichnis, Anfrage und Glaubhaftmachung der Identität; `some true`
+    heißt nur, dass die Zeit nicht entgegensteht.
     @key 10001436/p28/abs1/satz2 -/
 def auskunftsPflicht (wahltag tag : Nat) : Option Bool :=
   if wahltag < inkrafttreten then none else some (decide (tag ≤ wahltag + 29))

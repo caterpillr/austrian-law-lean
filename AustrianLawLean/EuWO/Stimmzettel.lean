@@ -58,6 +58,8 @@ die §§ 62 und 64 seit 1996. `stimmzettel` und `kuvertStimme` liefern für Wahl
 * Z 6 („nur ein Bewerber … nicht Bewerber der in der gleichen Zeile angeführten Partei“) wird auf den Fall ohne
   angezeichnete Partei mit genau einem bezeichneten Bewerber in fremder Zeile angewandt.
 * Ein Bewerber, der in mehreren Einträgen derselbe ist, zählt einmal (§ 63 Abs 3: „mehrere Bewerber“).
+* Ist eine Partei angezeichnet, zählt für die Vorzugsstimme die Partei des bezeichneten Bewerbers, nicht die Zeile,
+  in der er steht (§ 63 Abs 3 nennt nur den Bewerber einer nicht gewählten Partei).
 * § 63 Abs 2 nennt hinreichende Fälle („insbesondere“): Fehlen sie, ist die Eindeutigkeit offen, nicht verneint.
 
 ## Rechtsprechung
@@ -171,9 +173,9 @@ def vorzugsstimme (z : Zettel) : Option (Nat × Nat) :=
   | .gueltig p, [(q, b)] => if p == q then some (q, b) else none
   | _, _ => none
 
-/-- § 63 Abs 2 Satz 2 und 3: Ist die Eintragung eindeutig? Hinreichend sind Familienname (ohne Namensgleichheit) oder
-    Reihungsnummer; bei Bewerbern gleichen Namens muss die Reihungsnummer enthalten sein. Fehlt beides, ist die
-    Eindeutigkeit offen (`none`).
+/-- § 63 Abs 2 Satz 2 und 3: Ist die Eintragung eindeutig? Hinreichend sind die Reihungsnummer oder der Familienname
+    ohne Namensgleichheit. Sonst, auch beim bloßen Familiennamen bei gleichen Namen, gibt die Funktion `none`: Der
+    Text nennt nur hinreichende Fälle.
     @key 10001436/p63/abs2/satz2-3 -/
 def eintragungEindeutig (familienname reihungsnummer namensgleich : Bool) : Option Bool :=
   if reihungsnummer then some true
@@ -245,15 +247,17 @@ def parteien (l : List Blatt) : List Nat :=
     | .gueltig p => some p
     | _ => none
 
-/-- §§ 64 und 65 Abs 2: die eine Stimme des Kuverts. Ein leeres Kuvert ist eine ungültige Stimme; gültige Zettel
+/-- §§ 64 und 65 Abs 2: die eine Stimme des Kuverts. `beschriftet`: das Wahlkuvert ist abgesehen vom Aufdruck gemäß
+    § 50 Abs 1 beschriftet; dann ist die Stimme ungültig. Ein leeres Kuvert ist eine ungültige Stimme; gültige Zettel
     für verschiedene Parteien zählen als eine ungültige (§ 65 Abs 2 Satz 2); gültige Zettel derselben Partei zählen
     für sie, wenn kein anderer Zettel Zweifel weckt (§ 64 Abs 1 Z 2 und 3); weckt einer Zweifel, sagt § 64 dazu
     nichts; ohne einen gültigen Zettel ist die Stimme ungültig. Nichtamtliche Zettel neben einem gültigen schaden
     nicht (§ 64 Abs 2) und sind daher nicht Eingabe.
     @key 10001436/p64/abs1
     @key 10001436/p65/abs2 -/
-def kuvert (l : List Blatt) : Stimme :=
-  match parteien l with
+def kuvert (beschriftet : Bool) (l : List Blatt) : Stimme :=
+  if beschriftet then .ungueltig
+  else match parteien l with
   | [] => .ungueltig
   | p :: ps =>
       if !ps.all (· == p) then .ungueltig
@@ -261,22 +265,27 @@ def kuvert (l : List Blatt) : Stimme :=
       else .fuer p
 
 /-- Das Kuvert bei der Wahl am Tag `wahltag`; `none` für Wahltage vor 2024. -/
-def kuvertStimme (wahltag : Nat) (l : List Blatt) : Option Stimme :=
-  if wahltag < inkrafttreten then none else some (kuvert l)
+def kuvertStimme (wahltag : Nat) (beschriftet : Bool) (l : List Blatt) : Option Stimme :=
+  if wahltag < inkrafttreten then none else some (kuvert beschriftet l)
 
-example : kuvertStimme (AVG.Fristen.tagNr 2024 6 9) [.gueltig 1] = some (.fuer 1) ∧
-    kuvertStimme (AVG.Fristen.tagNr 2023 12 31) [.gueltig 1] = none := by decide
+example : kuvertStimme (AVG.Fristen.tagNr 2024 6 9) false [.gueltig 1] = some (.fuer 1) ∧
+    kuvertStimme (AVG.Fristen.tagNr 2023 12 31) false [.gueltig 1] = none := by decide
+
+/-- Für jeden Inhalt: Ein beschriftetes Wahlkuvert ist eine ungültige Stimme (§ 65 Abs 2 Satz 1). -/
+theorem kuvert_beschriftet (l : List Blatt) : kuvert true l = .ungueltig := rfl
+
+example : kuvert true [.gueltig 1] = .ungueltig ∧ kuvert false [.gueltig 1] = .fuer 1 := by decide
 
 /-- Jeder Ausgang: ein gültiger Zettel; zwei gleiche; verschiedene Parteien; leeres Kuvert; nur ein leerer Zettel;
     gültiger mit unausgefülltem; gültiger mit einem zweifelhaften. -/
 theorem kuvert_faelle :
-    kuvert [.gueltig 1] = .fuer 1 ∧ kuvert [.gueltig 1, .gueltig 1] = .fuer 1 ∧
-    kuvert [.gueltig 1, .gueltig 2] = .ungueltig ∧ kuvert [] = .ungueltig ∧ kuvert [.leer] = .ungueltig ∧
-    kuvert [.gueltig 1, .leer] = .fuer 1 ∧ kuvert [.gueltig 1, .sonst false] = .fuer 1 ∧
-    kuvert [.gueltig 1, .sonst true] = .nichtGeregelt := by decide
+    kuvert false [.gueltig 1] = .fuer 1 ∧ kuvert false [.gueltig 1, .gueltig 1] = .fuer 1 ∧
+    kuvert false [.gueltig 1, .gueltig 2] = .ungueltig ∧ kuvert false [] = .ungueltig ∧ kuvert false [.leer] = .ungueltig ∧
+    kuvert false [.gueltig 1, .leer] = .fuer 1 ∧ kuvert false [.gueltig 1, .sonst false] = .fuer 1 ∧
+    kuvert false [.gueltig 1, .sonst true] = .nichtGeregelt := by decide
 
 /-- Für jede Zahl gleicher gültiger Zettel: eine Stimme für die Partei. -/
-theorem kuvert_gleiche_partei (p n : Nat) : kuvert (List.replicate (n + 1) (.gueltig p)) = .fuer p := by
+theorem kuvert_gleiche_partei (p n : Nat) : kuvert false (List.replicate (n + 1) (.gueltig p)) = .fuer p := by
   have hp : parteien (List.replicate (n + 1) (.gueltig p)) = p :: List.replicate n p := by
     induction n with
     | zero => rfl
