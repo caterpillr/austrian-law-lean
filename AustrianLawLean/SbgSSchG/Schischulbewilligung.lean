@@ -68,7 +68,7 @@ structure Bewerber where
   verurteilt : Bool
   /-- § 7 Abs 2 Satz 1: Bewilligung entzogen (§ 15 Abs 3) oder Tätigkeit als Lehrkraft vorübergehend untersagt. -/
   entzogenOderUntersagt : Bool
-  /-- § 7 Abs 4 mit Abs 6: staatliche Schilehrerprüfung; von ihr kann nicht abgesehen werden. -/
+  /-- § 7 Abs 4 mit Abs 6: staatliche Schilehrerprüfung (oder nach § 21a als gleichwertig anerkannt); von ihr kann nicht abgesehen werden. -/
   schilehrerpruefung : Bool
   /-- § 7 Abs 4: die übrigen Nachweise (Fortbildung, Schiführerprüfung, Unternehmerprüfung). -/
   uebrigeBefaehigung : Bool
