@@ -78,7 +78,7 @@ VwGH 2006/06/0230 betrifft die Straßengrenze und nennt § 24 nicht. Zum Gegenst
   über die Ausnahmebewilligung kann dann auch ohne Zustimmung der Straßenverwaltung entschieden werden.
 * **Straßengattungen (§ 7):** Eisenbahn-Zufahrtstraßen, Konkurrenzstraßen, Interessentenwege u. Ä. kennt das Modell nicht; es unterscheidet nur Landes- und Gemeindestraßen.
 * **§ 24 Abs 3 (Beseitigung auf Kosten des Verursachers)** und **§ 24 Abs 1 Z 5** (straßenpolizeiliche Vorschriften bleiben unberührt).
-* **§§ 25 und 26 (Äcker, Hecken und lebende Zäune neben der Straße):** eigene Abstände, nicht modelliert.
+* **§§ 25 und 26 (Äcker, Hecken und lebende Zäune neben der Straße):** Pflügen, Hecken, Waldräumung und Anschlüsse (§ 25a) stehen in `StmkStrG.Anrainer`.
 * **Die Bauordnung der Steiermark:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
 
