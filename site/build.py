@@ -1824,6 +1824,7 @@ FRAGEN_GRUPPE = {
     # Wiener Garagengesetz (Stellplätze, Ladepunkte, Aufstiegshilfe): wie Parken
     "Garagen": 6,
     "Flurverfassung": 2,  # AustrianLawLean/Fragen/Flurverfassung.lean (Landesrecht: Flurverfassung, Zusammenlegung und Agrargemeinschaften)
+    "SchulNebengesetze": 2,  # AustrianLawLean/Fragen/SchulNebengesetze.lean (Schülervertretung, Schulen für Berufstätige; wie Kindergarten)
 }
 
 
