@@ -173,3 +173,7 @@ Fehlerseite § 40f: Halbsatz zur Gegenlesart. Veröffentlichte Ergebnisse älter
 `vernichtenPflicht` 4, 0; `pflichten39a` und `einrichtungPflichten` 9, 1; `tagsatzung` 9, 0. Die Überlebenden sind gleichwertig (Operanden von `Wertung.und`/`oder` vertauscht; Z 2 statt Z 3 gibt dieselben Pflichten).
 
 **Offen:** `zitate_gate.py` meldet ein Zitat in `AustrianLawLean/RATG/Tarif.lean` (nicht Teil dieses Pakets, hier unverändert gegenüber main). Kein Gate, kein Vollbau, kein Linkcheck.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `d1da4866c`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
