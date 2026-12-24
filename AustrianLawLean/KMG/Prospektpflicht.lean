@@ -34,6 +34,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Zusam
 (§ 1 Abs 1 Z 4); „Veranlagungen“ sind Vermögensrechte, über die keine Wertpapiere ausgegeben werden (§ 1 Abs 1 Z 3). Anschluss: `InvFG.Ausschuettungsgleich` (Investmentfonds), `AktG` und `UGB`
 (Wertpapiere und Emittenten), `EStG.Wertpapiere` (Besteuerung der Erträge).
 
+## Verordnung (EU) 2017/1129, Art 1 Abs 4 lit. a bis d
+
+Gelesen über CELLAR (Abruf 24. 12. 2026): konsolidierte Fassung `02017R1129-20260605` und Stammfassung `32017R1129`; lit. a bis d lauten in beiden gleich: nur qualifizierte Anleger (a), weniger als 150 nicht qualifizierte natürliche oder
+juristische Personen pro Mitgliedstaat (b), Mindeststückelung von 100 000 EUR (c), Mindestbetrag von 100 000 EUR pro Anleger bei jedem gesonderten Angebot (d). Der Wortlaut steht im Kopf von `KMG.ProspektVO`, dort auch die übrigen Buchstaben.
+Die Verordnung gilt nach ihrem Art 49 Abs 2 (mit Ausnahmen, die Art 1 Abs 4 nicht betreffen) ab dem 21. Juli 2019.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KMG 2019 §3"` (0 Treffer), `"KMG §3"` und `"KMG §2"` beim OGH (`Justiz`, je ein Rechtssatz, gelesen). Die Rechtssätze stehen zum KMG in der damaligen Fassung (KMG 1991) und
@@ -52,16 +58,14 @@ gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der
 * **Bei Wertpapieren regelt das KMG nur die untere Hälfte (`wertpapier_unter_zwei_millionen`):** Unter zwei Millionen Euro gilt keine Prospektpflicht, unter zwölf Millionen ist nach dem Wortlaut des § 12 Abs 3 ein vereinfachter Prospekt zu erstellen (`prospektAnlageD`; **ohne** Prüfung der Befreiungen der Verordnung, siehe Nicht modelliert und
   den nächsten Punkt), darüber gilt die Verordnung (EU) 2017/1129, die das Modell nicht abbildet (`prospektVO`, ehrlicher Ergebnistyp). Ausgewiesen: `wertpapier_zwoelf_millionen_pruefung_der_verordnung` entfaltet die Definition.
 * **Tatfrage und Rechtsfrage sind getrennt (`prospektpflichtWertpapierMitVO`, Issues #144 und #780):** Die Tatfrage „liegt eine Befreiung nach Art 1 Abs 4 der Verordnung vor“ wird aus den Feldern von `Angebot`
-  abgeleitet (`befreiungNachVOTatfrage`): `ja`, wenn das Angebot nur an qualifizierte Anleger geht oder an weniger als 150 nicht qualifizierte Personen je Staat; `offen`, wenn nur ein Mindestbetrag oder eine Mindeststückelung von
-  100 000 Euro vorliegt (ob die Verordnung diesen Tatbestand kennt, ist **nicht geprüft**); `nein`, wenn keines davon zutrifft (zum Beispiel ein Angebot an 1000 Kleinanleger, `tatfrage_kleinanleger_nein`). Die Rechtsfrage, ob eine solche Befreiung
-  die Pflicht des § 12 Abs 3 beseitigt, ist der zweite Parameter (`beseitigtPflicht`, Voreinstellung `offen`). Ergebnis nach Kleene-„und“ beider: `ja` gibt `befreitNachVO` (Lesart, keine Pflicht), `nein` gibt wie bisher
-  `prospektAnlageD` (`mitVO_nein_wie_bisher`), `offen` gibt `anlageDVorbehaltlichVO`, nie „ist zu erstellen“ (`mitVO_offen_nie_pflicht`, solange eine Befreiung in Betracht kommt). **Ein feststehender Mangel schlägt Offen:** Steht keine Befreiung fest
+  abgeleitet (`befreiungNachVOTatfrage`): `ja`, wenn das Angebot nur an qualifizierte Anleger geht (lit. a), an weniger als 150 nicht qualifizierte Personen je Staat (lit. b) oder eine Mindeststückelung (lit. c) oder einen
+  Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat; sonst das, was der Aufrufer über die übrigen Tatbestände des Art 1 Abs 4 sagt (`weitere`, Voreinstellung `offen`; `KMG.ProspektVO` rechnet sie aus den Tatsachen). `nein` gibt es also nur,
+  wenn die übrigen Tatbestände ausdrücklich verneint sind (`tatfrage_nein_gdw`). Die Rechtsfrage, ob eine solche Befreiung die Pflicht des § 12 Abs 3 beseitigt, ist `beseitigtPflicht` (Voreinstellung `offen`). Ergebnis nach Kleene-„und“ beider: `ja` gibt `befreitNachVO` (Lesart, keine Pflicht), `nein` gibt
+  `prospektAnlageD`, `offen` gibt `anlageDVorbehaltlichVO`, nie „ist zu erstellen“ (`mitVO_offen_nie_pflicht`, solange eine Befreiung in Betracht kommt). **Ein feststehender Mangel schlägt Offen:** Steht keine Befreiung fest
   oder verneint der Aufrufer die Rechtsfrage, ist das Ergebnis `prospektAnlageD`, auch wenn der andere Teil offen ist (`vo_nein_schlaegt_offen`, `mitVO_kein_tatbestand_schlaegt_offen`). Verfeinern von `offen` zu `ja` oder `nein` ändert ein
   bestimmtes Ergebnis nie (`vo_bestimmt_bleibt`, `mitVO_bestimmt_bleibt`). Alle anderen Ausgänge bleiben gleich (`mitVO_sonst_wie_bisher`); `prospektpflicht` und `prospektpflichtWertpapier` sind unverändert.
-  **Verhaltensänderung gegenüber dem Stand vom 11. 12. 2026 (AP 206):** Ohne Befreiungstatbestand im Angebot (Tatfrage `nein`) ist das Ergebnis jetzt `prospektAnlageD`, bisher bei `offen` (Voreinstellung) `anlageDVorbehaltlichVO` und bei `ja`
-  `befreitNachVO`; bei offener Tatfrage (nur Mindestbetrag oder Stückelung) und `ja` jetzt `anlageDVorbehaltlichVO` statt `befreitNachVO`. Bei vorliegender Befreiung (Tatfrage `ja`) bleibt jedes Ergebnis wie bisher. **Wortlaut der Verordnung nicht geprüft:**
-  Art 1 Abs 4 der Verordnung (EU) 2017/1129 war am 11. 12. 2026 auf EUR-Lex nicht abrufbar (Abruf liefert eine leere Antwort); die Tatfrage stützt sich nur auf die Fundstelle in diesem Kopf („nur an qualifizierte Anleger“, „weniger als 150 Personen je Mitgliedstaat“), nicht auf den
-  Text der Verordnung. Die Tatbestände des Art 1 Abs 4, die `Angebot` nicht als Feld kennt (etwa Übernahme-, Verschmelzungs-, Dividenden- oder Mitarbeiterangebote), sind nicht abgebildet; wer einen solchen Tatbestand annimmt, ruft `prospektpflichtWertpapierVO` mit der Tatfrage `ja` auf.
+  **Verhaltensänderung (Issues #794 und #795):** Ein Angebot nur mit Mindestbetrag oder Mindeststückelung hat jetzt die Tatfrage `ja` (bisher `offen`). Ohne Tatbestand der lit. a bis d ist die Tatfrage jetzt `offen` (bisher `nein`), und bei
+  offener oder bejahter Rechtsfrage ist das Ergebnis `anlageDVorbehaltlichVO` (bisher `prospektAnlageD`); `prospektAnlageD` wie bisher braucht `weitere := .nein` (oder `beseitigtPflicht := .nein`).
 * **Ausgewiesen:** `befreit_gdw_befreiung` entfaltet `prospektpflicht` für Veranlagungen; die `example`-Sätze sind Rechenbeispiele.
 
 **Annahmen:** Alle Geldbeträge in Cent (1 Euro gleich 100). „Gesamtgegenwert im EWR“ ist eine Angabe des Aufrufers; das Modell rechnet nicht in Euro um. Wann eine geplante Emission dazu führen kann, dass fünf Millionen Euro
@@ -73,7 +77,7 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
 
 * Der Begriff des öffentlichen Angebots (§ 1 Abs 1 Z 1), die Begriffe Veranlagung und Wertpapier (Z 3, 4) und ihre Abgrenzung; ob ein Angebot gesondert zählt (§ 3 Abs 2: jede Weiterveräußerung ist ein gesondertes Angebot).
 * Die Ausnahmen für Fondsanteile (§ 3 Abs 1 Z 1 bis 1c) sind nur als Schalter `fondsanteil` abgebildet; die Voraussetzungen der Z 1a bis 1c (ImmoInvFG, Delegierte Verordnung (EU) Nr. 694/2014, ELTIF) prüft das Modell nicht.
-* Die Prospektbefreiungen der Verordnung (EU) 2017/1129 selbst (Art. 1 Abs 4, Art. 3); sie stehen nicht im RIS-Bundesrecht, `prospektVO` heißt: maßgebend ist die Verordnung.
+* Von der Verordnung (EU) 2017/1129 nur Art. 1 Abs 4 (lit. a bis d hier, die übrigen in `KMG.ProspektVO`); nicht modelliert sind insbesondere Art. 1 Abs 5 und Art. 3 (darunter die Ausnahme des Art. 3 Abs 2 in der Fassung ab 5. 6. 2026). `prospektVO` heißt: maßgebend ist die Verordnung.
   Offen ist (Issue #144, teilweise): ob solche Befreiungen (zum Beispiel Angebote nur an qualifizierte Anleger oder an weniger als 150 Personen je Mitgliedstaat) auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 beseitigen.
   Die Fundstellen entscheiden das nicht. (1) Wortlaut der Verordnung: Art. 1 Abs. 4 der Verordnung (EU) 2017/1129 sagt: „Die Pflicht zur Veröffentlichung eines Prospekts gemäß Artikel 3 Absatz 1 findet keine Anwendung“ auf die genannten Angebote; die Pflicht des § 12 Abs 3 steht
   im nationalen Gesetz (geprüft über EUR-Lex/CELLAR, CELEX `32017R1129` und `32024R2809`: Art. 1 Z 1 lit. b der Verordnung (EU) 2024/2809 fügt in Art. 1 Abs. 4 die Buchstaben da und db ein, lässt den Einleitungssatz von Abs. 4 jedoch unverändert). (2) Vorgängerrecht: Im KMG (alt, Fassung vom 1. 7. 2019, `NOR40204657`, `NOR40204658`)
@@ -82,13 +86,13 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
   Das spricht dafür, dass Abs 3 wie die Altregelung nur ein Angebot erfasst, das überhaupt prospektpflichtig ist, ist aber nur Materialien- und Entstehungsbefund (Auslegungshinweis), keine bindende Entscheidung. (3) Die Materialien der Novelle zur Anhebung auf zwölf Millionen Euro (404 der Beilagen XXVIII. GP) behandeln
   die Frage nicht; sie nennen Art. 1 Abs. 4 nur zu § 13 Abs. 4. Rechtsprechung dazu gibt es im RIS nicht (OGH, Abfragen „KMG 2019 §12“ und „KMG §7“: 0 Treffer). `prospektAnlageD` rechnet sie bei Wertpapieren zwischen zwei und zwölf Millionen Euro nicht ein
   (nur die Ausnahme des § 12 Abs 2 unter zwei Millionen Euro); das Ergebnis heißt daher nur „nach dem Wortlaut des § 12 Abs 3“, nicht „endgültig zu erstellen“. Die offene Rechtsfrage steht in
-  `prospektpflichtWertpapierMitVO` als Wertung `beseitigtPflicht` (Voreinstellung `offen`, eigener Ausgang `anlageDVorbehaltlichVO`); die Tatfrage leitet `befreiungNachVOTatfrage` aus `Angebot` ab. Ebenso ist der freiwillige Prospekt nach der Verordnung statt des vereinfachten (§ 12 Abs 2 und 3 jeweils zweiter Satz) nicht abgebildet.
+  `prospektpflichtWertpapierMitVO` als Wertung `beseitigtPflicht` (Voreinstellung `offen`, eigener Ausgang `anlageDVorbehaltlichVO`); die Tatfrage leitet `befreiungNachVOTatfrage` aus `Angebot` und `weitere` ab. Ebenso ist der freiwillige Prospekt nach der Verordnung statt des vereinfachten (§ 12 Abs 2 und 3 jeweils zweiter Satz) nicht abgebildet.
 * Inhalt und Sprache des Prospekts (§ 5 Abs 1, 2, 4, 5), Werbung (§ 4), Verbraucherrücktritt und Haftung (siehe `KMG.Prospektverfahren`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_kleinanleger_nein`
+-- Modultabelle: §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `anlageD_nur_bei_verneinung`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_kleinanleger_nein`
 
 namespace AustrianLawLean.KMG.Prospektpflicht
 
@@ -163,7 +167,7 @@ inductive Prospektpflicht where
       `prospektpflichtWertpapierMitVO`. Nicht als endgültige Pflicht lesen. -/
   | prospektAnlageD
   /-- Wie `prospektAnlageD`, aber ausdrücklich vorbehaltlich einer Befreiung nach der Verordnung: Ob die Pflicht des § 12 Abs 3 besteht, ist offen (nur von `prospektpflichtWertpapierMitVO` erzeugt, wenn
-      eine Befreiung nach der Verordnung in Betracht kommt und `beseitigtPflicht` offen ist, oder wenn die Tatfrage offen und die Rechtsfrage nicht verneint ist). Weder „Pflicht“ noch „keine Pflicht“. Wortlaut der Verordnung nicht geprüft. -/
+      eine Befreiung nach der Verordnung in Betracht kommt und `beseitigtPflicht` offen ist, oder wenn die Tatfrage offen und die Rechtsfrage nicht verneint ist). Weder „Pflicht“ noch „keine Pflicht“. -/
   | anlageDVorbehaltlichVO
   /-- Lesart des Aufrufers (Tatfrage und `beseitigtPflicht` beide `.ja`): Das Angebot ist nach der Verordnung befreit, und diese Befreiung beseitigt auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3. Eine Entscheidung
       dazu gibt es nicht (Issue #144). Das ist nicht `befreit`, denn § 12 Abs 2 und § 3 Abs 1 sind es nicht. -/
@@ -205,20 +209,18 @@ def prospektpflichtWertpapier (a : Angebot) : Prospektpflicht :=
   else if a.gesamt12MonateCent < zwoelfMillionenCent then .prospektAnlageD
   else .prospektVO
 
-/-- **Tatfrage (Issue #780):** Liegt für das Angebot ein Befreiungstatbestand nach Art 1 Abs 4 der Verordnung (EU) 2017/1129 vor? Abgeleitet aus den Tatfragen von `Angebot`: `ja`, wenn es sich ausschließlich an qualifizierte
-    Anleger richtet (`nurQualifizierte`) oder an weniger als 150 nicht qualifizierte Personen je Staat (`z5`), die beiden Tatbestände, die dieses Modul als Befreiungen der Verordnung nennt (siehe Kopf, Nicht modelliert); `offen`, wenn nur ein Mindestbetrag
-    oder eine Mindeststückelung von 100 000 Euro vorliegt (`z2`), denn ob die Verordnung diesen Tatbestand kennt, ist **nicht geprüft**; sonst `nein`. `nein` heißt: keiner der in `Angebot` abgebildeten Tatbestände trifft zu (zum Beispiel
-    ein Angebot an 1000 Kleinanleger). Weitere Tatbestände des Art 1 Abs 4 hat `Angebot` nicht als Feld (nicht modelliert; wer einen annimmt, ruft `prospektpflichtWertpapierVO` mit der Tatfrage `ja` auf). Wortlaut der Verordnung nicht geprüft. -/
-def befreiungNachVOTatfrage (a : Angebot) : Grundlagen.Wertung.Wertung :=
-  if a.nurQualifizierte = true || z5 a then .ja
-  else if z2 a then .offen
-  else .nein
+/-- **Tatfrage (Issues #780, #794, #795):** Liegt für das Angebot ein Befreiungstatbestand nach Art 1 Abs 4 der Verordnung (EU) 2017/1129 vor? `ja`, wenn es sich ausschließlich an qualifizierte Anleger richtet (lit. a, `nurQualifizierte`),
+    an weniger als 150 nicht qualifizierte Personen je Staat (lit. b, `z5`) oder eine Mindeststückelung (lit. c) oder einen Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat (`z2`). Sonst gilt `weitere`: die Antwort für die übrigen
+    Tatbestände des Abs 4, für die `Angebot` keine Felder hat (`KMG.ProspektVO.Weitere.tatfrage`). Voreinstellung `offen`: `nein` gibt es nur, wenn sie ausdrücklich verneint sind. -/
+def befreiungNachVOTatfrage (a : Angebot) (weitere : Grundlagen.Wertung.Wertung := .offen) : Grundlagen.Wertung.Wertung :=
+  if a.nurQualifizierte = true || z5 a || z2 a then .ja
+  else weitere
 
 /-- Prospektpflicht bei Wertpapieren mit beiden Fragen als Wertungen: der **Tatfrage** `tatfrage` (liegt eine Befreiung nach der Verordnung vor, siehe `befreiungNachVOTatfrage`) und der **Rechtsfrage** `rechtsfrage`
     (beseitigt eine solche Befreiung die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3? Der Wortlaut des Abs 3 kennt die Ausnahme nicht; im Vorgängerrecht stand der vereinfachte Prospekt innerhalb der Prospektpflicht, § 7 Abs 8a KMG alt
     „Abweichend von Abs. 8“, was eher für „ja“ spricht, aber nur als Entstehungsbefund ist, keine Entscheidung; Issue #144). Die Pflicht entfällt nur, wenn beides `ja` ist (Kleene-„und“): `ja` gibt `befreitNachVO`, `nein` gibt `prospektAnlageD`,
     `offen` gibt `anlageDVorbehaltlichVO`. Nur der Ausgang `prospektAnlageD` von `prospektpflichtWertpapier` wird so aufgespalten, alle anderen (befreit unter zwei Millionen Euro, Verordnung ab zwölf Millionen Euro) bleiben gleich.
-    Ein `nein` auf einer Seite schlägt ein `offen` auf der anderen (`vo_nein_schlaegt_offen`). **Wortlaut der Verordnung nicht geprüft** (EUR-Lex bei der Prüfung am 11. 12. 2026 nicht abrufbar). -/
+    Ein `nein` auf einer Seite schlägt ein `offen` auf der anderen (`vo_nein_schlaegt_offen`). -/
 def prospektpflichtWertpapierVO (a : Angebot) (tatfrage rechtsfrage : Grundlagen.Wertung.Wertung) : Prospektpflicht :=
   match prospektpflichtWertpapier a, Grundlagen.Wertung.Wertung.und tatfrage rechtsfrage with
   | .prospektAnlageD, .ja => .befreitNachVO
@@ -228,11 +230,11 @@ def prospektpflichtWertpapierVO (a : Angebot) (tatfrage rechtsfrage : Grundlagen
 /-- Prospektpflicht bei Wertpapieren wie `prospektpflichtWertpapier`, aber mit der Frage, ob eine Befreiung nach der Verordnung (EU) 2017/1129 (Art 1 Abs 4: zum Beispiel Angebote nur an qualifizierte
     Anleger oder an weniger als 150 Personen je Mitgliedstaat) die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 beseitigt (Issue #144). Die **Tatfrage**, ob eine Befreiung vorliegt, leitet `befreiungNachVOTatfrage` aus `Angebot` ab;
     die **Rechtsfrage**, ob sie die Pflicht beseitigt, ist die Wertung `beseitigtPflicht` (Voreinstellung `offen`): `ja` heißt, sie beseitigt die Pflicht (Lesart des Aufrufers, Ergebnis `befreitNachVO`), `nein` heißt, die Pflicht des Abs 3 besteht
-    nach dem Wortlaut (`prospektAnlageD`), `offen` heißt, das Modell entscheidet nicht (`anlageDVorbehaltlichVO`, solange eine Befreiung in Betracht kommt). Steht keine Befreiung fest (Tatfrage `nein`), ist das Ergebnis `prospektAnlageD`,
-    gleichgültig, was `beseitigtPflicht` sagt. Ein Aufruf ohne das zweite Argument gibt bei vorliegender Befreiung also `anlageDVorbehaltlichVO`, nie „ist zu erstellen“. **Wortlaut der Verordnung nicht geprüft** (EUR-Lex bei der Prüfung
-    am 11. 12. 2026 nicht abrufbar). -/
-def prospektpflichtWertpapierMitVO (a : Angebot) (beseitigtPflicht : Grundlagen.Wertung.Wertung := .offen) : Prospektpflicht :=
-  prospektpflichtWertpapierVO a (befreiungNachVOTatfrage a) beseitigtPflicht
+    nach dem Wortlaut (`prospektAnlageD`), `offen` heißt, das Modell entscheidet nicht (`anlageDVorbehaltlichVO`, solange eine Befreiung in Betracht kommt). `weitere` ist die Antwort für die Tatbestände des Art 1 Abs 4 außerhalb der lit. a bis d
+    (Voreinstellung `offen`). Steht keine Befreiung fest (Tatfrage `nein`), ist das Ergebnis `prospektAnlageD`, gleichgültig, was `beseitigtPflicht` sagt. -/
+def prospektpflichtWertpapierMitVO (a : Angebot) (beseitigtPflicht : Grundlagen.Wertung.Wertung := .offen)
+    (weitere : Grundlagen.Wertung.Wertung := .offen) : Prospektpflicht :=
+  prospektpflichtWertpapierVO a (befreiungNachVOTatfrage a weitere) beseitigtPflicht
 
 /-- Prospektpflicht nach dem KMG 2019 für ein Angebot (je nach Gegenstand). -/
 def prospektpflicht (a : Angebot) : Prospektpflicht :=
@@ -325,10 +327,10 @@ theorem veranlagung_ab_zwoelf_millionen_voller_prospekt (a : Angebot) (hg : a.ge
   simp [hg, hb, h']
 
 /-- **Bei `nein` wie bisher:** Mit verneinter Rechtsfrage ist das Ergebnis dasselbe wie in `prospektpflichtWertpapier` (Wortlaut des § 12 Abs 3), gleichgültig, was die Tatfrage ist. -/
-theorem mitVO_nein_wie_bisher (a : Angebot) :
-    prospektpflichtWertpapierMitVO a .nein = prospektpflichtWertpapier a := by
+theorem mitVO_nein_wie_bisher (a : Angebot) (x : Grundlagen.Wertung.Wertung := .offen) :
+    prospektpflichtWertpapierMitVO a .nein x = prospektpflichtWertpapier a := by
   unfold prospektpflichtWertpapierMitVO prospektpflichtWertpapierVO
-  cases hp : prospektpflichtWertpapier a <;> cases befreiungNachVOTatfrage a <;> simp [Grundlagen.Wertung.Wertung.und]
+  cases hp : prospektpflichtWertpapier a <;> cases befreiungNachVOTatfrage a x <;> simp [Grundlagen.Wertung.Wertung.und]
 
 /-- **Alle anderen Ausgänge bleiben gleich:** Ist das Ergebnis von `prospektpflichtWertpapier` nicht `prospektAnlageD` (befreit unter zwei Millionen Euro, Verordnung ab zwölf Millionen Euro), ändern Tatfrage und Rechtsfrage
     nichts; nur der Ausgang „vereinfachter Prospekt“ hängt an ihnen. -/
@@ -355,17 +357,17 @@ theorem vo_nein_schlaegt_offen (a : Angebot) (t w : Grundlagen.Wertung.Wertung) 
 
 /-- **Kein Befreiungstatbestand im Angebot, kein Vorbehalt (Issue #780):** Steht nach den Feldern von `Angebot` keine Befreiung nach der Verordnung fest (Tatfrage `nein`), ist das Ergebnis bei jeder Rechtsfrage das des Wortlauts
     (`prospektpflichtWertpapier`), nie `anlageDVorbehaltlichVO`. -/
-theorem mitVO_kein_tatbestand_schlaegt_offen (a : Angebot) (w : Grundlagen.Wertung.Wertung) (h : befreiungNachVOTatfrage a = .nein) :
-    prospektpflichtWertpapierMitVO a w = prospektpflichtWertpapier a :=
+theorem mitVO_kein_tatbestand_schlaegt_offen (a : Angebot) (w x : Grundlagen.Wertung.Wertung) (h : befreiungNachVOTatfrage a x = .nein) :
+    prospektpflichtWertpapierMitVO a w x = prospektpflichtWertpapier a :=
   vo_nein_schlaegt_offen a _ _ (Or.inl h)
 
 /-- **Offen ist nie „Pflicht“:** Kommt eine Befreiung nach der Verordnung in Betracht (Tatfrage nicht `nein`) und ist die Rechtsfrage offen, ist das Ergebnis weder `prospektAnlageD` („ist zu erstellen“) noch `befreitNachVO`; es ist
     `anlageDVorbehaltlichVO`, wenn das KMG nach dem Wortlaut einen vereinfachten Prospekt verlangt. -/
-theorem mitVO_offen_nie_pflicht (a : Angebot) (h : befreiungNachVOTatfrage a ≠ .nein) :
-    prospektpflichtWertpapierMitVO a .offen ≠ .prospektAnlageD ∧ prospektpflichtWertpapierMitVO a .offen ≠ .befreitNachVO := by
+theorem mitVO_offen_nie_pflicht (a : Angebot) (x : Grundlagen.Wertung.Wertung) (h : befreiungNachVOTatfrage a x ≠ .nein) :
+    prospektpflichtWertpapierMitVO a .offen x ≠ .prospektAnlageD ∧ prospektpflichtWertpapierMitVO a .offen x ≠ .befreitNachVO := by
   obtain ⟨h1, h2⟩ := wertpapier_nie_vorbehalt a
   unfold prospektpflichtWertpapierMitVO prospektpflichtWertpapierVO
-  cases hp : prospektpflichtWertpapier a <;> cases ht : befreiungNachVOTatfrage a <;> simp_all [Grundlagen.Wertung.Wertung.und]
+  cases hp : prospektpflichtWertpapier a <;> cases ht : befreiungNachVOTatfrage a x <;> simp_all [Grundlagen.Wertung.Wertung.und]
 
 /-- **Der Vorbehalt betrifft genau den Bereich ab zwei und unter zwölf Millionen Euro:** `anlageDVorbehaltlichVO` und `befreitNachVO` kommen nur dort vor, wo `prospektpflichtWertpapier` `prospektAnlageD` liefert. -/
 theorem mitVO_vorbehalt_nur_bei_anlageD (a : Angebot) (t w : Grundlagen.Wertung.Wertung)
@@ -386,29 +388,47 @@ theorem vo_bestimmt_bleibt (a : Angebot) {t t' w w' : Grundlagen.Wertung.Wertung
   cases hp : prospektpflichtWertpapier a <;> cases t <;> cases t' <;> cases w <;> cases w' <;>
     simp_all [Grundlagen.Wertung.Wertung.und]
 
-/-- **Monotonie in der Rechtsfrage:** Entscheidet man bei `prospektpflichtWertpapierMitVO` die offene Rechtsfrage, bleibt ein schon bestimmtes Ergebnis gleich. -/
-theorem mitVO_bestimmt_bleibt (a : Angebot) {w w' : Grundlagen.Wertung.Wertung} (hw : Grundlagen.Wertung.Wertung.Verfeinert w w')
-    (hb : prospektpflichtWertpapierMitVO a w ≠ .anlageDVorbehaltlichVO) :
-    prospektpflichtWertpapierMitVO a w' = prospektpflichtWertpapierMitVO a w :=
-  vo_bestimmt_bleibt a (Grundlagen.Wertung.Wertung.verfeinert_refl _) hw hb
+/-- **Monotonie in den beiden Wertungen:** Entscheidet man bei `prospektpflichtWertpapierMitVO` die offene Rechtsfrage oder die übrigen Tatbestände, bleibt ein schon bestimmtes Ergebnis gleich. -/
+theorem mitVO_bestimmt_bleibt (a : Angebot) {w w' x x' : Grundlagen.Wertung.Wertung} (hw : Grundlagen.Wertung.Wertung.Verfeinert w w')
+    (hx : Grundlagen.Wertung.Wertung.Verfeinert x x')
+    (hb : prospektpflichtWertpapierMitVO a w x ≠ .anlageDVorbehaltlichVO) :
+    prospektpflichtWertpapierMitVO a w' x' = prospektpflichtWertpapierMitVO a w x := by
+  have ht : Grundlagen.Wertung.Wertung.Verfeinert (befreiungNachVOTatfrage a x) (befreiungNachVOTatfrage a x') := by
+    unfold befreiungNachVOTatfrage
+    split
+    · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    · exact hx
+  exact vo_bestimmt_bleibt a ht hw hb
 
-/-- **Die Tatfrage `ja` aus den Feldern:** Sie ist `ja` genau dann, wenn das Angebot nur an qualifizierte Anleger geht oder weniger als 150 nicht qualifizierte Personen je Staat anspricht. -/
-theorem tatfrage_ja_gdw (a : Angebot) :
-    befreiungNachVOTatfrage a = .ja ↔ (a.nurQualifizierte = true ∨ z5 a = true) := by
+/-- **Die Tatfrage `ja`:** genau dann, wenn eine der lit. a bis d aus den Feldern folgt (nur qualifizierte Anleger, weniger als 150 nicht qualifizierte Personen je Staat, Mindeststückelung oder Mindestbetrag von 100 000 Euro) oder
+    einer der übrigen Tatbestände bejaht ist. -/
+theorem tatfrage_ja_gdw (a : Angebot) (x : Grundlagen.Wertung.Wertung) :
+    befreiungNachVOTatfrage a x = .ja ↔ (a.nurQualifizierte = true ∨ z5 a = true ∨ z2 a = true ∨ x = .ja) := by
   unfold befreiungNachVOTatfrage
   by_cases h1 : a.nurQualifizierte = true <;> by_cases h2 : z5 a = true <;> by_cases h3 : z2 a = true <;> simp [h1, h2, h3]
 
-/-- **Die Tatfrage `nein` aus den Feldern:** Sie ist `nein` genau dann, wenn weder nur qualifizierte Anleger noch weniger als 150 nicht qualifizierte Personen je Staat noch ein Mindestbetrag oder eine Mindeststückelung von
-    100 000 Euro vorliegt. -/
-theorem tatfrage_nein_gdw (a : Angebot) :
-    befreiungNachVOTatfrage a = .nein ↔ (a.nurQualifizierte = false ∧ z5 a = false ∧ z2 a = false) := by
+/-- **Die Tatfrage `nein`:** genau dann, wenn lit. a bis d nach den Feldern ausscheiden **und** die übrigen Tatbestände ausdrücklich verneint sind (Issue #795). -/
+theorem tatfrage_nein_gdw (a : Angebot) (x : Grundlagen.Wertung.Wertung) :
+    befreiungNachVOTatfrage a x = .nein ↔ (a.nurQualifizierte = false ∧ z5 a = false ∧ z2 a = false ∧ x = .nein) := by
   unfold befreiungNachVOTatfrage
   by_cases h1 : a.nurQualifizierte = true <;> by_cases h2 : z5 a = true <;> by_cases h3 : z2 a = true <;> simp_all
 
+/-- **Keine Pflicht ohne Verneinung:** Ist die Rechtsfrage nicht verneint und lautet das Ergebnis dennoch „vereinfachter Prospekt ist zu erstellen“, dann scheiden lit. a bis d aus und die übrigen Tatbestände sind ausdrücklich verneint. -/
+theorem anlageD_nur_bei_verneinung (a : Angebot) (w x : Grundlagen.Wertung.Wertung) (hw : w ≠ .nein)
+    (h : prospektpflichtWertpapierMitVO a w x = .prospektAnlageD) :
+    a.nurQualifizierte = false ∧ z5 a = false ∧ z2 a = false ∧ x = .nein := by
+  apply (tatfrage_nein_gdw a x).1
+  obtain ⟨h1, h2⟩ := wertpapier_nie_vorbehalt a
+  unfold prospektpflichtWertpapierMitVO prospektpflichtWertpapierVO at h
+  cases ht : befreiungNachVOTatfrage a x <;> cases w <;> cases hp : prospektpflichtWertpapier a <;>
+    simp_all [Grundlagen.Wertung.Wertung.und]
+
 /-- **Bei weniger als 150 nicht qualifizierten Angesprochenen je Mitgliedstaat ist die Tatfrage `ja`** (`z5`), gleichgültig, was die übrigen Felder von `Angebot` sagen. -/
-theorem tatfrage_unter_150_ja (a : Angebot) (h : a.nichtQualifizierteJeStaat < 150) : befreiungNachVOTatfrage a = .ja := by
+theorem tatfrage_unter_150_ja (a : Angebot) (x : Grundlagen.Wertung.Wertung) (h : a.nichtQualifizierteJeStaat < 150) :
+    befreiungNachVOTatfrage a x = .ja := by
   rw [tatfrage_ja_gdw]
   right
+  left
   unfold z5
   simpa using h
 
@@ -467,43 +487,48 @@ example : prospektpflicht { wertpapierEins with gesamtgegenwertCent := 120000000
 /-- Ein Angebot von Wertpapieren mit 149 angesprochenen nicht qualifizierten Personen je Staat: Eine Befreiung nach der Verordnung liegt vor (Tatfrage `ja`), die Rechtsfrage bleibt offen. -/
 def wertpapierMitBefreiung : Angebot := { wertpapierEins with nichtQualifizierteJeStaat := 149 }
 
-/-- **Tatfrage (Issue #780), Grenze der 150 Personen beidseitig:** Bei 149 nicht qualifizierten Personen je Staat liegt eine Befreiung vor (`ja`), bei 150 nicht (`nein`); ein Angebot an 1000 Kleinanleger (nicht nur qualifizierte Anleger,
-    kein Mindestbetrag, keine Stückelung) hat keine (`nein`, nicht `offen`); nur qualifizierte Anleger ist `ja`; ein Mindestbetrag von 100 000 Euro allein ist `offen` (Verordnung nicht geprüft), 99 999 Euro nicht. -/
+/-- **Tatfrage, Grenzen beidseitig:** Bei 149 nicht qualifizierten Personen je Staat liegt eine Befreiung vor (`ja`), bei 150 und bei 1000 nur dann nicht (`nein`), wenn die übrigen Tatbestände verneint sind, sonst `offen`; nur qualifizierte
+    Anleger ist `ja`; Mindestbetrag oder Mindeststückelung von 100 000 Euro ist `ja` (Issue #794), 99 999 Euro nicht. -/
 theorem tatfrage_kleinanleger_nein :
-    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 1000 } = .nein ∧
-    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 150 } = .nein ∧
-    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 149 } = .ja ∧
-    befreiungNachVOTatfrage { wertpapierEins with nurQualifizierte := true } = .ja ∧
-    befreiungNachVOTatfrage { wertpapierEins with mindestbetragCent := 10000000 } = .offen ∧
-    befreiungNachVOTatfrage { wertpapierEins with mindeststueckelungCent := 10000000 } = .offen ∧
-    befreiungNachVOTatfrage { wertpapierEins with mindestbetragCent := 9999900 } = .nein := by
+    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 1000 } .nein = .nein ∧
+    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 1000 } = .offen ∧
+    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 150 } .nein = .nein ∧
+    befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 149 } .nein = .ja ∧
+    befreiungNachVOTatfrage { wertpapierEins with nurQualifizierte := true } .nein = .ja ∧
+    befreiungNachVOTatfrage { wertpapierEins with mindestbetragCent := 10000000 } .nein = .ja ∧
+    befreiungNachVOTatfrage { wertpapierEins with mindeststueckelungCent := 10000000 } .nein = .ja ∧
+    befreiungNachVOTatfrage { wertpapierEins with mindestbetragCent := 9999900 } .nein = .nein ∧
+    befreiungNachVOTatfrage { wertpapierEins with mindeststueckelungCent := 9999900 } .nein = .nein := by
   decide
 
 /-- Die Rechtsfrage und die Tatfrage an beiden Grenzen des Wertpapier-Bereichs (Issues #144 und #780): Mit Befreiung (`wertpapierMitBefreiung`, 149 Personen) bei 800 000 000 Cent (acht Millionen Euro) hängt der Ausgang an der Rechtsfrage
-    (`ja`: `befreitNachVO`, `nein`: `prospektAnlageD`, `offen` und Voreinstellung: `anlageDVorbehaltlichVO`); ohne Befreiung (`wertpapierEins`, 300 Personen) ist es bei jeder Rechtsfrage `prospektAnlageD`; unter zwei Millionen Euro
+    (`ja`: `befreitNachVO`, `nein`: `prospektAnlageD`, `offen` und Voreinstellung: `anlageDVorbehaltlichVO`); ohne Befreiung (`wertpapierEins`, 300 Personen, übrige Tatbestände verneint) ist es bei jeder Rechtsfrage `prospektAnlageD`, ohne diese Verneinung `anlageDVorbehaltlichVO`; unter zwei Millionen Euro
     und ab zwölf Millionen Euro ändert die Rechtsfrage nichts. -/
 example :
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .ja = .befreitNachVO ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .nein = .prospektAnlageD ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen = .anlageDVorbehaltlichVO ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .anlageDVorbehaltlichVO ∧
-    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .ja = .prospektAnlageD ∧
-    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen = .prospektAnlageD ∧
-    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .ja .nein = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen .nein = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen .nein = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .anlageDVorbehaltlichVO ∧
     prospektpflichtWertpapierMitVO wertpapierMitBefreiung .offen = .befreit .unterZweiMillionen ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 200000000, gesamt12MonateCent := 200000000 } .ja = .befreitNachVO ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 199999999, gesamt12MonateCent := 199999999 } .ja = .befreit .unterZweiMillionen ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 1200000000, gesamt12MonateCent := 1200000000 } .ja = .prospektVO := by
   decide
 
-/-- Die offene Tatfrage (nur ein Mindestbetrag von 100 000 Euro, Verordnung nicht geprüft) bleibt bei offener Rechtsfrage und bei `ja` offen (`anlageDVorbehaltlichVO`), bei `nein` ist sie entschieden; mit dem Kern
-    `prospektpflichtWertpapierVO` kann der Aufrufer die Tatfrage selbst entscheiden (`ja`: `befreitNachVO`, `nein`: `prospektAnlageD`). -/
+/-- Ein Mindestbetrag von 100 000 Euro ist eine Befreiung (lit. d): Mit offener Rechtsfrage bleibt das Ergebnis `anlageDVorbehaltlichVO`, mit `ja` ist es `befreitNachVO`, mit `nein` `prospektAnlageD`. -/
 example :
     let a := { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000, mindestbetragCent := 10000000 }
-    prospektpflichtWertpapierMitVO a = .anlageDVorbehaltlichVO ∧ prospektpflichtWertpapierMitVO a .ja = .anlageDVorbehaltlichVO ∧
-    prospektpflichtWertpapierMitVO a .nein = .prospektAnlageD ∧
-    prospektpflichtWertpapierVO a .ja .ja = .befreitNachVO ∧ prospektpflichtWertpapierVO a .nein .offen = .prospektAnlageD := by
+    prospektpflichtWertpapierMitVO a = .anlageDVorbehaltlichVO ∧ prospektpflichtWertpapierMitVO a .ja = .befreitNachVO ∧
+    prospektpflichtWertpapierMitVO a .nein = .prospektAnlageD := by
   decide
+
+/-- Beispiel zu `anlageD_nur_bei_verneinung`: Bei acht Millionen Euro, 300 Personen und verneinten übrigen Tatbeständen ist auch bei offener Rechtsfrage zu erstellen. -/
+example : wertpapierEins.nurQualifizierte = false ∧ z5 wertpapierEins = false ∧ z2 wertpapierEins = false ∧ Grundlagen.Wertung.Wertung.nein = .nein :=
+  anlageD_nur_bei_verneinung { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen .nein (by decide) (by decide)
 
 /-- Geldmarktinstrumente: elf Monate Laufzeit frei, zwölf Monate nicht. -/
 example : geldmarktinstrumentFrei 11 = true ∧ geldmarktinstrumentFrei 12 = false := by decide
