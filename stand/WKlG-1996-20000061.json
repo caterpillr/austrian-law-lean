@@ -133,6 +133,10 @@
       "dateien": [
         "AustrianLawLean/WKlG/Bebauung.lean",
         "AustrianLawLean/Faelle/Kleingarten.lean"
+      ],
+      "historisch": [
+        "LWI40001409",
+        "LWI40013151"
       ]
     },
     {

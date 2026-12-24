@@ -21,9 +21,10 @@ theorem frage_viertel :
     flaecheEingehalten ⟨.kleingartengebiet, quadratmeter 120, 1000, none⟩ (quadratmeter 30) = true ∧
     zulaessigeFlaeche ⟨.kleingartengebiet, quadratmeter 140, 1000, none⟩ = quadratmeter 35 := by decide
 
+-- Der Rechenweg steht in `WKlG/Bebauung.lean` (Kopf, „Spannungen“: LVwG Wien VGW-112/067/2255/2025; Issue #1058).
 open WKlG.Bebauung in
 /-- **Frage:** Der Balkon meines Kleingartenhauses soll 1,30 m auskragen und 4 m lang sein. Zählt er zur bebauten Fläche?
-    **Antwort:** Ja, aber nur der Teil über 1,20 m: 10 cm mal 4 m, also 0,4 m² (§ 12 Abs 5: „im Ausmaß der Überschreitung“). Bei 1,20 m Ausladung zählt er gar nicht. Annahme (Lesart): Das Ausmaß ist die überschießende Ausladung mal der Länge. -/
+    **Antwort:** Ja, aber nur der Teil über 1,20 m: 10 cm mal 4 m, also 0,4 m². Bei 1,20 m Ausladung zählt er gar nicht (§ 12 Abs 5 Wiener Kleingartengesetz 1996). Ein Gericht hat einmal bei einem Dachvorsprung ohne Begründung alles mitgezählt; das Ergebnis hing dort nicht daran. -/
 theorem frage_balkon :
     Bauteil.zugerechnet ⟨.balkon, 130, 400⟩ = 4000 ∧ Bauteil.zugerechnet ⟨.balkon, 120, 400⟩ = 0 := by decide
 
