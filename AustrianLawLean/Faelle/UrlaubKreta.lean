@@ -67,7 +67,8 @@ Der Fall führt durch das Pauschalreisegesetz (PRG) und das Versicherungsvertrag
   VersVG); die Leistungsfreiheit nach Abs 2 tritt nicht ein; mit 14 Tagen wäre sie eingetreten
   (`folgepraemie_zehn_tage`).
 * **Kündigung nach dem Versicherungsfall:** Die Kündigung am 5. April 2027 liegt innerhalb eines Monats
-  seit dem Abschluss der Verhandlungen (§ 96 Abs 2 VersVG, `kuendigung_nach_versicherungsfall`).
+  seit dem Abschluss der Verhandlungen (§ 96 Abs 2 VersVG); weil der Monat an einem Samstag endet, wäre auch
+  der Zugang am Montag, 12. April, noch rechtzeitig (`kuendigung_nach_versicherungsfall`).
 
 ## Verwendete Normen
 
@@ -189,10 +190,12 @@ theorem folgepraemie_zehn_tage :
   decide
 
 /-- Teil 7 (nur falls der Vertrag noch besteht): Die Kündigung am 5. April 2027 liegt innerhalb eines Monats seit dem Abschluss der
-    Verhandlungen am 10. März 2027, am 11. April wäre sie verspätet. -/
+    Verhandlungen am 10. März 2027. Der Monat endet am Samstag, 10. April; es genügt darum noch der Zugang am Montag, 12. April
+    (§ 903 ABGB, Art 5 EuFrÜb), am 13. April wäre die Kündigung verspätet. -/
 theorem kuendigung_nach_versicherungsfall :
-    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 5⟩ = true ∧
-    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 11⟩ = false := by
-  decide
+    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 5⟩ = .ja ∧
+    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = .ja ∧
+    VersVG.Beendigung.kuendigungNachFallZulaessig ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Faelle.UrlaubKreta
