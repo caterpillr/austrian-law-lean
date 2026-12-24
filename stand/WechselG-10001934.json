@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10001934",
+  "indizes": [
+    "21/06 Wertpapierrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WechselG",
+      "gesetzesnummer": "10001934",
+      "art": "Art",
+      "nummer": "72",
+      "dokumentnummer": "NOR12025884",
+      "hash": "sha256:a31ab0638ebc1d7521292195e52a586ba63532dfad105815c183157aaddd7ac3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ]
+    }
+  ]
+}

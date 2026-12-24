@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000025",
+  "indizes": [
+    "51 Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnSchG",
+      "gesetzesnummer": "20000025",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LKT40016992",
+      "hash": "sha256:d536ae2dad7953a427fee2cfe194123c8d8be3d64e25d52e332014aee3df1d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ]
+}

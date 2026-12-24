@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000230",
+  "indizes": [
+    "30 Schulwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgPflSchZG",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40042855",
+      "hash": "sha256:a8d5783ca24203c1e58a47779486508c23331b54138966756b8a26f4809f9272",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ]
+}
