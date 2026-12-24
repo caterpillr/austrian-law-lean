@@ -299,27 +299,37 @@ def letzterTag2013 : Datum := ⟨2013, 12, 31⟩
 def giltAlsZugestellt (zustaendigAm31 zustaendigAm1 : Bool) (veranlasst : Datum) (gueltigZugestelltBis31 : Bool) : Folge :=
   Folge.angeordnet (Wertung.ofBool (zustaendigAm31 && !zustaendigAm1 && Datum.le veranlasst letzterTag2013 && !gueltigZugestelltBis31))
 
-/-- § 181a Abs 6 Satz 1 und 2: Die Frist beginnt mit der fiktiven Zustellung nach dem Zustellgesetz, bis dahin ist der Vollzug gehemmt. `fiktiveZustellung`: der Tag, falls er eingetreten ist. `none`: Frist läuft noch nicht (Vollzug gehemmt).
+/-- Letzter Tag, an dem der in Abs 6 Satz 1 genannte Fall eintreten kann. -/
+def letzterTagZustellung : Datum := ⟨2014, 6, 30⟩
+
+/-- § 181a Abs 6 Satz 1 und 2 (im Fall des Abs 5): Wird durch die Zustellung der Lauf einer Frist bestimmt, beginnt sie mit dem Tag, an dem der Bescheid nach dem Zustellgesetz als zugestellt gelten würde; bis dahin ist der Vollzug gehemmt.
+    `giltNachAbs5`: Der Bescheid gilt nach Abs 5 als zugestellt; `fristDurchZustellung`: die Zustellung bestimmt den Lauf einer Frist; `zustellungNachZustG`: der Tag der Zustellung nach dem Zustellgesetz, falls er eingetreten ist. Ergebnis: Fristbeginn und Hemmung des Vollzugs; `none`: Abs 6 ist nicht anwendbar.
+    Eine Zustellung nach dem 30. Juni 2014 setzt keine Frist mehr in Gang, weil der Bescheid dann außer Kraft ist (Satz 3).
 @key p181a/abs6/satz1
 @key p181a/abs6/satz2 -/
-def fristbeginnUndHemmung (tag : Datum) (fiktiveZustellung : Option Datum) : Option Datum × Bool :=
-  match fiktiveZustellung with
-  | some z => if Datum.le z tag then (some z, false) else (none, true)
-  | none => (none, true)
+def fristbeginnUndHemmung (tag : Datum) (giltNachAbs5 : Folge) (fristDurchZustellung : Bool) (zustellungNachZustG : Option Datum) : Option (Option Datum × Bool) :=
+  if giltNachAbs5 != .besteht || !fristDurchZustellung then none
+  else some (match zustellungNachZustG with
+    | some z => if Datum.le z tag && Datum.le z letzterTagZustellung then (some z, false) else (none, true)
+    | none => (none, true))
 
-/-- § 181a Abs 6 Satz 3: Tritt der Fall nicht bis zum Ablauf des 30. Juni 2014 ein, tritt der Bescheid außer Kraft.
+/-- § 181a Abs 6 Satz 3: Tritt der im ersten Satz genannte Fall nicht bis zum Ablauf des 30. Juni 2014 ein, tritt der Bescheid von Gesetzes wegen außer Kraft. Ist Satz 1 nicht anwendbar, regelt Satz 3 nichts.
 @key p181a/abs6/satz3 -/
-def bescheidAusserKraft (tag : Datum) (fiktiveZustellung : Option Datum) : Folge :=
-  let ende : Datum := ⟨2014, 6, 30⟩
-  match fiktiveZustellung with
-  | some z => if Datum.le z ende then .ausgeschlossen else if Datum.lt ende tag then .besteht else .nichtGeregelt
-  | none => if Datum.lt ende tag then .besteht else .nichtGeregelt
+def bescheidAusserKraft (tag : Datum) (giltNachAbs5 : Folge) (fristDurchZustellung : Bool) (zustellungNachZustG : Option Datum) : Folge :=
+  if giltNachAbs5 != .besteht || !fristDurchZustellung then .nichtGeregelt
+  else match zustellungNachZustG with
+    | some z => if Datum.le z letzterTagZustellung then .ausgeschlossen else if Datum.lt letzterTagZustellung tag then .besteht else .nichtGeregelt
+    | none => if Datum.lt letzterTagZustellung tag then .besteht else .nichtGeregelt
+
+/-- Das Fenster einer Übergangsbeschwerde ab 1. Jänner 2014 bis `ende`. Ist die Regel nicht anwendbar (`anwendbar = false`) oder das Fenster noch nicht offen, regelt der Satz nichts; nach dem Fenster ist sie ausgeschlossen. -/
+def beschwerdefenster (anwendbar : Bool) (ende tag : Datum) : Folge :=
+  if !anwendbar || Datum.lt tag ⟨2014, 1, 1⟩ then .nichtGeregelt
+  else if Datum.le tag ende then .besteht else .ausgeschlossen
 
 /-- § 181a Abs 7 Satz 1: Beschwerde vom 1. bis 15. Jänner 2014 an das Vollzugsgericht. `zulaessig`: Beschwerde an die Vollzugskammer oder Berufung; `fristLaeuftNoch` und `schonErhoben` mit Ende 2013.
 @key p181a/abs7/satz1 -/
 def beschwerdeNachAbs7 (erlassen : Datum) (zulaessig fristLaeuftNoch schonErhoben : Bool) (tag : Datum) : Folge :=
-  Folge.wenn (Wertung.ofBool (Datum.le erlassen letzterTag2013 && zulaessig && fristLaeuftNoch && !schonErhoben
-    && Datum.le ⟨2014, 1, 1⟩ tag && Datum.le tag ⟨2014, 1, 15⟩))
+  beschwerdefenster (Datum.le erlassen letzterTag2013 && zulaessig && fristLaeuftNoch && !schonErhoben) ⟨2014, 1, 15⟩ tag
 
 /-- § 181a Abs 7 Satz 2: Eine bis Ende 2013 erhobene Berufung gilt als rechtzeitige Beschwerde.
 @key p181a/abs7/satz2 -/
@@ -329,8 +339,7 @@ def berufungGiltAlsBeschwerde (erhoben : Datum) : Folge :=
 /-- § 181a Abs 8: Statt der Beschwerde an den Verwaltungsgerichtshof bis 12. Februar 2014 Beschwerde an das OLG Wien.
 @key p181a/abs8 -/
 def beschwerdeNachAbs8 (erlassen : Datum) (vwghZulaessig fristLaeuftNoch schonErhoben : Bool) (tag : Datum) : Folge :=
-  Folge.wenn (Wertung.ofBool (Datum.le erlassen letzterTag2013 && vwghZulaessig && fristLaeuftNoch && !schonErhoben
-    && Datum.le ⟨2014, 1, 1⟩ tag && Datum.le tag ⟨2014, 2, 12⟩))
+  beschwerdefenster (Datum.le erlassen letzterTag2013 && vwghZulaessig && fristLaeuftNoch && !schonErhoben) ⟨2014, 2, 12⟩ tag
 
 /-- § 181a Abs 9: Bescheide, die nach dem 31. Oktober 2013 genehmigt werden, weisen auf die Rechtsfolgen der Abs 7 und 8 hin.
 @key p181a/abs9 -/
@@ -377,26 +386,34 @@ theorem stvgZustellung2014 :
     giltAlsZugestellt true false ⟨2013, 12, 31⟩ false = .besteht ∧ giltAlsZugestellt true true ⟨2013, 12, 31⟩ false = .nichtGeregelt
       ∧ giltAlsZugestellt false false ⟨2013, 12, 31⟩ false = .nichtGeregelt ∧ giltAlsZugestellt true false ⟨2014, 1, 1⟩ false = .nichtGeregelt
       ∧ giltAlsZugestellt true false ⟨2013, 12, 31⟩ true = .nichtGeregelt
-      ∧ fristbeginnUndHemmung ⟨2014, 2, 1⟩ (some ⟨2014, 2, 1⟩) = (some ⟨2014, 2, 1⟩, false)
-      ∧ fristbeginnUndHemmung ⟨2014, 1, 31⟩ (some ⟨2014, 2, 1⟩) = (none, true)
-      ∧ fristbeginnUndHemmung ⟨2014, 2, 1⟩ none = (none, true)
-      ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ (some ⟨2014, 6, 30⟩) = .ausgeschlossen ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ (some ⟨2014, 7, 1⟩) = .besteht
-      ∧ bescheidAusserKraft ⟨2014, 6, 30⟩ (some ⟨2014, 7, 1⟩) = .nichtGeregelt ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ none = .besteht
-      ∧ bescheidAusserKraft ⟨2014, 6, 30⟩ none = .nichtGeregelt := by decide
+      ∧ fristbeginnUndHemmung ⟨2014, 2, 1⟩ .besteht true (some ⟨2014, 2, 1⟩) = some (some ⟨2014, 2, 1⟩, false)
+      ∧ fristbeginnUndHemmung ⟨2014, 1, 31⟩ .besteht true (some ⟨2014, 2, 1⟩) = some (none, true)
+      ∧ fristbeginnUndHemmung ⟨2014, 2, 1⟩ .besteht true none = some (none, true)
+      ∧ fristbeginnUndHemmung ⟨2014, 7, 2⟩ .besteht true (some ⟨2014, 6, 30⟩) = some (some ⟨2014, 6, 30⟩, false)
+      ∧ fristbeginnUndHemmung ⟨2014, 7, 2⟩ .besteht true (some ⟨2014, 7, 1⟩) = some (none, true)
+      ∧ fristbeginnUndHemmung ⟨2014, 2, 1⟩ .nichtGeregelt true (some ⟨2014, 2, 1⟩) = none
+      ∧ fristbeginnUndHemmung ⟨2014, 2, 1⟩ .besteht false (some ⟨2014, 2, 1⟩) = none
+      ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ .besteht true (some ⟨2014, 6, 30⟩) = .ausgeschlossen
+      ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ .besteht true (some ⟨2014, 7, 1⟩) = .besteht
+      ∧ bescheidAusserKraft ⟨2014, 6, 30⟩ .besteht true (some ⟨2014, 7, 1⟩) = .nichtGeregelt
+      ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ .besteht true none = .besteht
+      ∧ bescheidAusserKraft ⟨2014, 6, 30⟩ .besteht true none = .nichtGeregelt
+      ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ .nichtGeregelt true none = .nichtGeregelt
+      ∧ bescheidAusserKraft ⟨2014, 7, 1⟩ .besteht false none = .nichtGeregelt := by decide
 
 /-- § 181a Abs 7 bis 9: Grenztage. -/
 theorem stvgBeschwerdefenster2014 :
     beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true false ⟨2014, 1, 1⟩ = .besteht ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true false ⟨2014, 1, 15⟩ = .besteht
       ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true false ⟨2014, 1, 16⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true false ⟨2013, 12, 31⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs7 ⟨2014, 1, 1⟩ true true false ⟨2014, 1, 2⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ false true false ⟨2014, 1, 2⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true false false ⟨2014, 1, 2⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true true ⟨2014, 1, 2⟩ = .ausgeschlossen
+      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true false ⟨2013, 12, 31⟩ = .nichtGeregelt
+      ∧ beschwerdeNachAbs7 ⟨2014, 1, 1⟩ true true false ⟨2014, 1, 2⟩ = .nichtGeregelt
+      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ false true false ⟨2014, 1, 2⟩ = .nichtGeregelt
+      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true false false ⟨2014, 1, 2⟩ = .nichtGeregelt
+      ∧ beschwerdeNachAbs7 ⟨2013, 12, 31⟩ true true true ⟨2014, 1, 2⟩ = .nichtGeregelt
       ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true false ⟨2014, 2, 12⟩ = .besteht ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true false ⟨2014, 2, 13⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true false ⟨2014, 1, 1⟩ = .besteht ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true false ⟨2013, 12, 31⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs8 ⟨2014, 1, 1⟩ true true false ⟨2014, 1, 2⟩ = .ausgeschlossen ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ false true false ⟨2014, 1, 2⟩ = .ausgeschlossen
-      ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true false false ⟨2014, 1, 2⟩ = .ausgeschlossen ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true true ⟨2014, 1, 2⟩ = .ausgeschlossen
+      ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true false ⟨2014, 1, 1⟩ = .besteht ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true false ⟨2013, 12, 31⟩ = .nichtGeregelt
+      ∧ beschwerdeNachAbs8 ⟨2014, 1, 1⟩ true true false ⟨2014, 1, 2⟩ = .nichtGeregelt ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ false true false ⟨2014, 1, 2⟩ = .nichtGeregelt
+      ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true false false ⟨2014, 1, 2⟩ = .nichtGeregelt ∧ beschwerdeNachAbs8 ⟨2013, 12, 31⟩ true true true ⟨2014, 1, 2⟩ = .nichtGeregelt
       ∧ berufungGiltAlsBeschwerde ⟨2013, 12, 31⟩ = .besteht ∧ berufungGiltAlsBeschwerde ⟨2014, 1, 1⟩ = .nichtGeregelt
       ∧ hinweisPflicht ⟨2013, 11, 1⟩ = .besteht ∧ hinweisPflicht ⟨2013, 10, 31⟩ = .nichtGeregelt := by decide
 

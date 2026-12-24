@@ -46,13 +46,17 @@ Keine.
 ## Befunde
 
 * **Zwei Vollzugsgerichte (`stvgMassnahmenGericht`):** Für die Entscheidungen nach § 162 Abs 2 ist das Gericht am Ort der Maßnahme zuständig; in den Fällen des § 24 Abs 2 StGB das Vollzugsgericht nach § 16.
-* **Senat oder Einzelrichter (`stvgMassnahmenBesetzung`):** Über Notwendigkeit, bedingte Entlassung mit ihren Anordnungen und Widerruf entscheiden drei Richter, außer es geht ausschließlich um Weisungen oder die Bestellung eines Bewährungshelfers. Bei der unbedingten Entlassung aus der Entwöhnungsanstalt ist die Besetzung nach dem Wortlaut offen.
+* **Senat oder Einzelrichter (`stvgMassnahmenBesetzung`):** Über Notwendigkeit, bedingte Entlassung mit ihren Anordnungen und Widerruf entscheiden drei Richter, außer es geht ausschließlich um Weisungen oder die Bestellung eines Bewährungshelfers. Bei der unbedingten Entlassung aus der Entwöhnungsanstalt ist offen, ob sie eine Entscheidung über die ‚Notwendigkeit der … weiteren Unterbringung‘ ist (dann Senat), sonst entscheidet der Einzelrichter.
+
+**Verweise:** § 8 Abs 4 gilt für die Entwöhnungsanstalt und die Anstalt für gefährliche Rückfallstäter ‚dem Sinn nach‘ (§§ 159 Abs 1 Satz 2, 160 Abs 1 Satz 2); gerechnet über `StVG.Anstalten` (Trennung der Geschlechter und Einzelmaßnahmen in anderen Räumen).
+
+**Buchstaben-Paragraphen (§ 163):** Ein Paragraph mit Buchstaben zwischen den genannten Zahlen (§§ 13a, 14a, 14b, 18a bis 18d) liegt im Bereich und gilt. Einer an der oberen Grenze (§§ 15a bis 15d nach ‚bis 15‘) ist offen: Der Wortlaut sagt nicht, ob die Grenzzahl ihre Buchstaben mitnimmt, und die §§ 15a bis 15d sind jünger als § 163. So auch in den §§ 167, 170, 178 (`StVG.MassnahmenVerweisung`) und bei den §§ 33 bis 38 UbG (`StVG.PsychiatrieAufnahme`).
 
 **Annahmen:** Tatfragen (etwa ob ein Fall des § 24 Abs 2 StGB vorliegt) sind Eingaben. Vor dem 18. Juni 2009 gibt das Modul zu § 162 keine Antwort, vor dem 25. Mai 2018 keine zu § 161, vor dem 1. November 2026 keine zu § 163 (die Liste der Paragraphen dort hat sich 2026 geändert).
 
 ## Nicht modelliert
 
-* Die Verweisung auf § 8 Abs 4 in den §§ 159 und 160 ist als Verweis gerechnet (Geschlechtertrennung in `StVG.Anstalten`); eine eigene Voraussetzung setzt sie nicht.
+* Die übrigen Regeln, die für Anstalten im Maßnahmenvollzug aus `StVG.Anstalten` gelten könnten (§ 8 Abs 1 bis 3, §§ 9, 10).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,9 +77,7 @@ open AustrianLawLean.StVG.Vollzugsgericht (Gericht)
 /-- Darf die Unterbringung an diesem Ort vollzogen werden? §§ 159 Abs 1 und 160 Abs 1 verlangen eine besonders bestimmte Anstalt oder eine besondere Abteilung einer Strafanstalt, ‚soweit in diesem Bundesgesetz nichts anderes bestimmt wird‘.
     `none` für das forensisch-therapeutische Zentrum (dort gelten andere Bestimmungen).
 @key p159/abs1/satz1
-@key p159/abs1/satz2
-@key p160/abs1/satz1
-@key p160/abs1/satz2 -/
+@key p160/abs1/satz1 -/
 def ortZulaessig (m : Massnahme) (besondereAnstaltOderAbteilung anderesBestimmt : Wertung) : Option Folge :=
   match m with
   | .forensisch => none
@@ -87,6 +89,22 @@ def ortZulaessig (m : Massnahme) (besondereAnstaltOderAbteilung anderesBestimmt 
         | .ja => .nichtGeregelt
         | .nein => .ausgeschlossen
         | .offen => .offen)
+
+/-- §§ 159 Abs 1 Satz 2 und 160 Abs 1 Satz 2 mit § 8 Abs 4 Satz 1: Ist die Trennung der Geschlechter gewahrt (eine Anstalt nur für ein Geschlecht oder getrennt innerhalb)? `none` für das forensisch-therapeutische Zentrum.
+@key p159/abs1/satz2
+@key p160/abs1/satz2 -/
+def trennungGewahrt (m : Massnahme) (anstaltNurEinGeschlecht getrenntInnerhalb : Bool) : Option Bool :=
+  match m with
+  | .forensisch => none
+  | .entwoehnung | .rueckfall => some (AustrianLawLean.StVG.Anstalten.geschlechtertrennungGewahrt anstaltNurEinGeschlecht getrenntInnerhalb)
+
+/-- §§ 159 Abs 1 Satz 2 und 160 Abs 1 Satz 2 mit § 8 Abs 4 Satz 2: Darf die Maßnahme in Räumen vollzogen werden, die sonst auch für andere bestimmt sind? `none` für das forensisch-therapeutische Zentrum.
+@key p159/abs1/satz2
+@key p160/abs1/satz2 -/
+def inAnderenRaeumen (m : Massnahme) (e : AustrianLawLean.StVG.Anstalten.Einzelmassnahme) : Option Bool :=
+  match m with
+  | .forensisch => none
+  | .entwoehnung | .rueckfall => some (AustrianLawLean.StVG.Anstalten.inAnderenRaeumenZulaessig e)
 
 /-- Die vier Einrichtungen der §§ 159 und 160. -/
 inductive Einrichtung where
@@ -194,7 +212,7 @@ inductive Besetzung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 162 Abs 2 Z 1 bis 3 und Abs 3: Senat von drei Richtern oder Einzelrichter. Bei Z 2 (unbedingte Entlassung) nennt Abs 3 nur die bedingte Entlassung und die Notwendigkeit; das Modell lässt die Frage offen (Lesart). Laienrichter sieht § 162 nicht vor.
+/-- § 162 Abs 2 Z 1 bis 3 und Abs 3: Senat von drei Richtern oder Einzelrichter. Bei Z 2 (unbedingte Entlassung) nennt Abs 3 nur die bedingte Entlassung, den Widerruf und die Notwendigkeit der Unterbringung. Offen ist allein, ob die unbedingte Entlassung eine Entscheidung über die ‚Notwendigkeit der … weiteren Unterbringung‘ ist; ist sie es nicht, entscheidet der Einzelrichter (‚sonst als Einzelrichter‘). Laienrichter sieht § 162 nicht vor.
 @key p162/abs2/z1
 @key p162/abs2/z2
 @key p162/abs2/z3
@@ -218,16 +236,20 @@ def beschraenkungImGericht (tag : Datum) (inAnstaltFuerPsychiatrie inAbteilungFu
 
 /-- Die nach § 163 sinngemäß geltenden Paragraphen, soweit sie am 1. November 2026 bestehen. -/
 def paragraphenNach163 : List String :=
-  ["11", "13", "14", "14a", "14b", "15", "15a", "15b", "15c", "15d", "17", "18", "18a", "18b", "18c", "18d", "19"]
+  ["11", "13", "13a", "14", "14a", "14b", "15", "17", "18", "18a", "18b", "18c", "18d", "19"]
+
+/-- Buchstaben an der oberen Grenze ‚bis 15‘: offen, ob erfasst. -/
+def grenzeNach163 : List String := ["15a", "15b", "15c", "15d"]
 
 /-- Die aufgehobenen Paragraphen im Bereich (§§ 11a bis 11h mit Ende 2013, § 12 mit Ende Juni 2015). -/
 def aufgehobenIn163 : List String := ["11a", "11b", "11c", "11d", "11e", "11f", "11g", "11h", "12"]
 
-/-- § 163: Gilt der Paragraph sinngemäß? Für aufgehobene ‚ausgeschlossen‘ (es gibt nichts mehr anzuwenden), sonst ‚nicht geregelt‘.
+/-- § 163: Gilt der Paragraph sinngemäß? Buchstaben an der oberen Grenze (§§ 15a bis 15d) sind offen, aufgehobene ‚ausgeschlossen‘ (es gibt nichts mehr anzuwenden), sonst ‚nicht geregelt‘.
 @key p163/t1 -/
 def gilt163 (tag : Datum) (paragraph : String) : Option Folge :=
   if !seit AustrianLawLean.StVG.Geltung.novelle2026 tag then none
   else some (if paragraphenNach163.contains paragraph then .besteht
+    else if grenzeNach163.contains paragraph then .offen
     else if aufgehobenIn163.contains paragraph then .ausgeschlossen else .nichtGeregelt)
 
 /-! ## Grenzfälle -/
@@ -239,6 +261,13 @@ theorem stvgMassnahmenOrt :
       ∧ ortZulaessig .rueckfall .nein .offen = some .offen ∧ ortZulaessig .forensisch .ja .ja = none
       ∧ strafvollzugDort .entwoehnungsabteilung .ja = .besteht ∧ strafvollzugDort .entwoehnungsanstalt .nein = .nichtGeregelt
       ∧ strafvollzugDort .rueckfallabteilung .nein = .besteht ∧ strafvollzugDort .rueckfallanstalt .ja = .nichtGeregelt := by decide
+
+/-- § 8 Abs 4 dem Sinn nach: Geschlechtertrennung und Einzelmaßnahmen. -/
+theorem stvgMassnahmenTrennung :
+    trennungGewahrt .entwoehnung true false = some true ∧ trennungGewahrt .entwoehnung false true = some true
+      ∧ trennungGewahrt .rueckfall false false = some false ∧ trennungGewahrt .forensisch true true = none
+      ∧ inAnderenRaeumen .entwoehnung .gesicherteZelle = some true ∧ inAnderenRaeumen .rueckfall .andere = some false
+      ∧ inAnderenRaeumen .forensisch .absonderung = none := by decide
 
 /-- § 161: Wechsel am 1. März 2023. -/
 theorem stvgAnstaltBestimmen :
@@ -272,7 +301,9 @@ theorem stvgBeschraenkungsGericht :
 
 /-- § 163: Verweis auf die bestehenden Paragraphen. -/
 theorem stvgVerweis163 :
-    gilt163 ⟨2026, 11, 1⟩ "11" = some .besteht ∧ gilt163 ⟨2026, 11, 1⟩ "15d" = some .besteht ∧ gilt163 ⟨2026, 11, 1⟩ "19" = some .besteht
+    gilt163 ⟨2026, 11, 1⟩ "11" = some .besteht ∧ gilt163 ⟨2026, 11, 1⟩ "13a" = some .besteht ∧ gilt163 ⟨2026, 11, 1⟩ "14b" = some .besteht
+      ∧ gilt163 ⟨2026, 11, 1⟩ "15" = some .besteht ∧ gilt163 ⟨2026, 11, 1⟩ "15a" = some .offen ∧ gilt163 ⟨2026, 11, 1⟩ "15d" = some .offen
+      ∧ gilt163 ⟨2026, 11, 1⟩ "18d" = some .besteht ∧ gilt163 ⟨2026, 11, 1⟩ "19" = some .besteht
       ∧ gilt163 ⟨2026, 11, 1⟩ "12" = some .ausgeschlossen ∧ gilt163 ⟨2026, 11, 1⟩ "11h" = some .ausgeschlossen
       ∧ gilt163 ⟨2026, 11, 1⟩ "16" = some .nichtGeregelt ∧ gilt163 ⟨2026, 11, 1⟩ "20" = some .nichtGeregelt ∧ gilt163 ⟨2026, 10, 31⟩ "11" = none := by decide
 

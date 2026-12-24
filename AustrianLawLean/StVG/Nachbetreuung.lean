@@ -27,7 +27,7 @@ Abgefragt am 23. Dezember 2026 (RIS): Justiz 11 Treffer, VwGH 7, VfGH 3.
 * **§ 179a Abs 2, OGH RS0132826:** Beim erschwerten Fortkommen zählt auch das Vermögen; das Verbot des Pflegeregresses (§ 330a ASVG) gilt hier nicht. Ebenso OLG Graz RG0000168.
 * **§ 179a Abs 2, OGH RS0128233 (11Os96/12w):** Der Ausspruch über die Kosten gilt unter dem Vorbehalt wesentlicher Änderungen; die Kosten eines Aufenthalts in einer sozialtherapeutischen Wohneinrichtung übernimmt der Bund unabhängig davon, ob die Versicherungsanstalt sie tragen müsste. Die Grenze nach Satz 2 ist dafür offen.
 * **§ 179a Abs 2, OGH RS0087064:** Zur Begrenzung zählen die Tarife der Versicherungsanstalt öffentlich Bediensteter (erging zum Suchtgiftgesetz).
-* **§ 179a Abs 1, OLG Linz RL0000126 (2012):** Nach dem Ende der Vereinbarungen mit den Einrichtungen (30. Juni 2012) ist Abs 1 für spätere Leistungen nicht mehr anwendbar, außer eine frühere Weisung ordnete ausdrücklich unentgeltliche Behandlung an; die Kosten sind dann grundsätzlich nach Abs 2 zu prüfen (nicht gerechnet).
+* **§ 179a Abs 1, OLG Linz RL0000126 (2012):** Nach dem Ende der Vereinbarungen mit den Einrichtungen (30. Juni 2012) ist Abs 1 für spätere Leistungen nicht mehr anwendbar. Ausgenommen ist eine frühere Weisung, die ausdrücklich unentgeltliche Behandlung angeordnet hat; sonst sind die Kosten grundsätzlich nach Abs 2 zu prüfen (nicht gerechnet).
 * **Beschwerde der Einrichtung:** OLG Graz RG0000094 (keine Beschwerde Dritter), RI0100012 (Beschwerderecht bei nicht oder nur teilweise stattgegebenem Ersatz), RG0000202 (‚gegenteilig‘ zu RG0000094, bei ausgesprochener Übernahme), RG0000209 (keine Beschwerde bei Ablehnung dem Grunde nach). Nicht gerechnet.
 * **§ 179a, OLG Graz RG0000092:** Das Vollzugsgericht setzt den Ersatzanspruch nach § 324 Abs 4 ASVG nicht durch (nicht gerechnet).
 * **VwGH** 2012/10/0188 (nur der angeordnete Umfang, keine Lebenshaltungskosten), 2008/10/0157 (keine Pflicht bei bloßem Wohnen ohne Behandlungsweisung, zur Fassung 2002); nur auszugsweise gelesen.
@@ -38,7 +38,7 @@ Keine.
 
 ## Befunde
 
-* **Pflicht des Bundes (`stvgKostenBundPflicht`):** nur bei Weisung außerhalb von Abs 1, ohne Anspruch aus der Krankenversicherung und wenn das Zahlen das Fortkommen erschwert.
+* **Pflicht des Bundes (`stvgKostenBundPflicht`):** nach Abs 2 nur bei Weisung außerhalb von Abs 1, ohne Anspruch aus der Krankenversicherung und wenn das Zahlen das Fortkommen erschwert.
 * **Grenze (`stvgKostenGrenze`):** Der Bund übernimmt grundsätzlich nur bis zum Satz der Versicherungsanstalt; ein Behandlungsbeitrag wird nicht abgezogen.
 
 **Annahmen:** Anspruch aus der Krankenversicherung und erschwertes Fortkommen sind Wertungen. § 51 Abs 5 StGB erklärt § 179a für die bedingte Nachsicht der Entwöhnungsanstalt für sinngemäß anwendbar; das Modell rechnet dort gleich (Eingabe ‚bedingt entlassen oder nachgesehen‘).
@@ -89,11 +89,12 @@ def unterstuetzung (tag : Datum) (erforderlich : Wertung) (verpflichtet : Bool) 
   else some (Folge.angeordnet (Wertung.und erforderlich (Wertung.ofBool verpflichtet)))
 
 /-- § 179a Abs 2 Satz 1: Hat der Bund die Kosten ganz oder teilweise zu übernehmen? `sonstWeisung`: die Weisung wurde außerhalb von Abs 1 erteilt; `anspruchAusKrankenversicherung`; `fortkommenErschwert` durch die Zahlungspflicht.
+    Ist Abs 2 nicht anwendbar (nicht bedingt entlassen oder nachgesehen, oder Weisung nach Abs 1), regelt der Satz nichts; der Bund kann dann nach anderen Bestimmungen zahlen (Abs 1, § 46 JGG, § 41 SMG).
 @key p179a/abs2/satz1 -/
 def bundUebernimmt (tag : Datum) (bedingtEntlassenOderNachgesehen sonstWeisung : Bool) (anspruchAusKrankenversicherung fortkommenErschwert : Wertung) : Option Folge :=
   if !seit standP179a tag then none
-  else some (Folge.wenn (Wertung.und (Wertung.ofBool (bedingtEntlassenOderNachgesehen && sonstWeisung))
-    (Wertung.und (Wertung.nicht anspruchAusKrankenversicherung) fortkommenErschwert)))
+  else if !(bedingtEntlassenOderNachgesehen && sonstWeisung) then some .nichtGeregelt
+  else some (Folge.wenn (Wertung.und (Wertung.nicht anspruchAusKrankenversicherung) fortkommenErschwert))
 
 /-- Die Höhe der Übernahme. -/
 inductive Uebernahme where
@@ -127,8 +128,8 @@ theorem stvgUnentgeltlicheWeisung :
 /-- § 179a Abs 2 Satz 1. -/
 theorem stvgKostenBundPflicht :
     bundUebernimmt ⟨2026, 12, 1⟩ true true .nein .ja = some .besteht ∧ bundUebernimmt ⟨2026, 12, 1⟩ true true .ja .ja = some .ausgeschlossen
-      ∧ bundUebernimmt ⟨2026, 12, 1⟩ true true .nein .nein = some .ausgeschlossen ∧ bundUebernimmt ⟨2026, 12, 1⟩ true false .nein .ja = some .ausgeschlossen
-      ∧ bundUebernimmt ⟨2026, 12, 1⟩ false true .nein .ja = some .ausgeschlossen ∧ bundUebernimmt ⟨2026, 12, 1⟩ true true .offen .ja = some .offen
+      ∧ bundUebernimmt ⟨2026, 12, 1⟩ true true .nein .nein = some .ausgeschlossen ∧ bundUebernimmt ⟨2026, 12, 1⟩ true false .nein .ja = some .nichtGeregelt
+      ∧ bundUebernimmt ⟨2026, 12, 1⟩ false true .nein .ja = some .nichtGeregelt ∧ bundUebernimmt ⟨2026, 12, 1⟩ true false .ja .nein = some .nichtGeregelt ∧ bundUebernimmt ⟨2026, 12, 1⟩ true true .offen .ja = some .offen
       ∧ bundUebernimmt ⟨2009, 5, 31⟩ true true .nein .ja = none := by decide
 
 /-- § 179a Abs 2 Satz 2: Kosten 100 Euro bei einem Satz von 80 Euro. -/

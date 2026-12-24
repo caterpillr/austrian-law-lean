@@ -98,11 +98,12 @@ def identitaetFeststellen (tag : Datum) (aufFrischerTatBetreten : Bool) : Option
   if !seit standP180a tag then none
   else some (Folge.angeordnet (Wertung.ofBool aufFrischerTatBetreten))
 
-/-- § 180a Abs 4: Festnahme zur Vorführung: nur auf frischer Tat, wenn die Identität nicht feststellbar ist und die Maßnahme nicht außer Verhältnis steht.
+/-- § 180a Abs 4: Festnahme zur Vorführung: bei Betretung auf frischer Tat, wenn die Identität nicht feststellbar ist und die Maßnahme nicht außer Verhältnis steht. Wurde die Person nicht auf frischer Tat betreten, regelt der Absatz nichts.
 @key p180a/abs4 -/
 def festnahme (tag : Datum) (aufFrischerTatBetreten identitaetFeststellbar : Bool) (ausserVerhaeltnis : Wertung) : Option Folge :=
   if !seit standP180a tag then none
-  else some (Folge.wenn (Wertung.und (Wertung.ofBool (aufFrischerTatBetreten && !identitaetFeststellbar)) (Wertung.nicht ausserVerhaeltnis)))
+  else if !aufFrischerTatBetreten then some .nichtGeregelt
+  else some (Folge.wenn (Wertung.und (Wertung.ofBool (!identitaetFeststellbar)) (Wertung.nicht ausserVerhaeltnis)))
 
 /-- Wer untersucht und bestraft. -/
 inductive Behoerde where
@@ -152,7 +153,7 @@ theorem stvgIdentitaetUndBehoerde :
     identitaetFeststellen ⟨2026, 12, 1⟩ true = some .besteht ∧ identitaetFeststellen ⟨2026, 12, 1⟩ false = some .nichtGeregelt
       ∧ identitaetFeststellen ⟨2006, 12, 31⟩ true = none
       ∧ festnahme ⟨2026, 12, 1⟩ true false .nein = some .besteht ∧ festnahme ⟨2026, 12, 1⟩ true true .nein = some .ausgeschlossen
-      ∧ festnahme ⟨2026, 12, 1⟩ true false .ja = some .ausgeschlossen ∧ festnahme ⟨2026, 12, 1⟩ false false .nein = some .ausgeschlossen
+      ∧ festnahme ⟨2026, 12, 1⟩ true false .ja = some .ausgeschlossen ∧ festnahme ⟨2026, 12, 1⟩ false false .nein = some .nichtGeregelt
       ∧ festnahme ⟨2026, 12, 1⟩ true false .offen = some .offen ∧ festnahme ⟨2006, 12, 31⟩ true false .nein = none
       ∧ behoerde ⟨2012, 8, 31⟩ true = some .bundespolizeibehoerde ∧ behoerde ⟨2012, 9, 1⟩ true = some .landespolizeidirektion
       ∧ behoerde ⟨2026, 12, 1⟩ false = some .bezirksverwaltungsbehoerde ∧ behoerde ⟨2006, 12, 31⟩ false = none := by decide

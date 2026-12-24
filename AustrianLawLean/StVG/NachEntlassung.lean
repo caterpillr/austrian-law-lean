@@ -33,6 +33,7 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): § 179 6 Treffer, § 180 3 Treffer
 * **§ 179, OGH RS0088485:** Nach einer Begnadigung mit den Wirkungen der bedingten Strafnachsicht ist das Urteilsgericht zuständig (nicht gerechnet).
 * **§ 180 Abs 2 Satz 1, OGH RS0142710 (12Os127/25f, im Volltext gelesen):** Das Gesetz schreibt nicht vor, wie der Entlassene anzuhören ist; insbesondere nicht zwingend persönlich vor dem Senat.
 * **§ 180 Abs 2, OGH RS0088489 (1978, zur damaligen Fassung):** Der Bewährungshelfer ist aus Anlass jeder mit dem Widerruf zusammenhängenden Entscheidung zu hören, etwa auch vor der Probezeitverlängerung. Das Modell gibt dort ‚offen‘.
+* **§ 180 Abs 3 Satz 2, OLG Linz 7Bs151/26v (30. Juli 2026, im Volltext gelesen; Entscheidungstext, kein Rechtssatz):** ‚Da bereits eine (nicht rechtskräftige) Entscheidung des Erstgerichts über den Widerruf der bedingten Entlassung ergangen ist, entfällt die in § 180 Abs 3 zweiter Satz StVG normierte Befristung.‘
 * **§§ 180, 17, OGH RS0131974:** Für die örtliche Unzuständigkeit gilt § 38 StPO (nicht gerechnet).
 
 ## Spannungen
@@ -42,7 +43,7 @@ Keine.
 ## Befunde
 
 * **Übergang der Zuständigkeit (`stvgZustaendigkeitsUebergang`):** nur mit Weisung oder Bewährungshelfer, anderem Bundesland und Rechtskraft.
-* **Ein Monat Haft (`stvgHaftEinMonat`):** Die Haft bis zur Entscheidung über den Widerruf darf einen Monat nicht übersteigen.
+* **Ein Monat Haft (`stvgHaftEinMonat`):** Die Haft bis zur Entscheidung über den Widerruf darf einen Monat nicht übersteigen. Ab der Entscheidung des Gerichts, auch wenn sie noch nicht rechtskräftig ist, gilt diese Grenze nicht mehr (OLG Linz 7Bs151/26v).
 
 **Annahmen:** ‚Anderes Bundesland als das Vollzugsgericht‘ ist eine Wertung (Tatfrage); maßgeblich ist der Stand bei Rechtskraft. Bei der zweiten Festnahmevariante (unmittelbar bevorstehende Handlungen) ist offen, ob auch der Widerruf zu erwarten sein muss. Der Monatsjahrestag der Haft ist offen.
 
@@ -150,13 +151,17 @@ def kriminalpolizeiVonSichAus (festnahme : Folge) (gefahrImVerzug : Wertung) : F
   | .offen => if gefahrImVerzug = .nein then .ausgeschlossen else .offen
   | _ => Folge.nurWenn gefahrImVerzug
 
-/-- § 180 Abs 3 Satz 2: Die Haft bis zur Entscheidung über den Widerruf darf einen Monat nicht übersteigen. Der Monatsjahrestag ist offen.
+/-- § 180 Abs 3 Satz 2: Die Haft bis zur Entscheidung über den Widerruf darf einen Monat nicht übersteigen. `entscheidung`: Tag, an dem die Entscheidung über den Widerruf ergangen ist, auch wenn sie nicht rechtskräftig ist (`none`: noch keine); danach folgt aus diesem Satz keine Monatsgrenze (OLG Linz 7Bs151/26v).
+    Geprüft wird also die Zeit bis zum früheren der beiden Tage `ende` und `entscheidung`. Der Monatsjahrestag ist offen.
 @key p180/abs3/satz2 -/
-def haftdauer (tag festnahme ende : Datum) : Option Folge :=
+def haftdauer (tag festnahme ende : Datum) (entscheidung : Option Datum) : Option Folge :=
   if !seit standP180 tag then none
   else
     let monat := Datum.plusMonate festnahme 1
-    some (if Datum.lt ende monat then .nichtAusgeschlossen else if Datum.lt monat ende then .ausgeschlossen else .offen)
+    let bis := match entscheidung with
+      | some e => if Datum.lt e ende then e else ende
+      | none => ende
+    some (if Datum.lt bis monat then .nichtAusgeschlossen else if Datum.lt monat bis then .ausgeschlossen else .offen)
 
 /-- § 180 Abs 4: Die Sicherheitsbehörde des Aufenthaltsortes ist von der Endgültigkeit zu benachrichtigen.
 @key p180/abs4 -/
@@ -207,10 +212,16 @@ theorem stvgFestnahme :
       ∧ kriminalpolizeiVonSichAus .ausgeschlossen .ja = .ausgeschlossen ∧ kriminalpolizeiVonSichAus .offen .ja = .offen
       ∧ kriminalpolizeiVonSichAus .offen .nein = .ausgeschlossen := by decide
 
-/-- § 180 Abs 3 Satz 2: ein Monat. -/
+/-- § 180 Abs 3 Satz 2: ein Monat bis zur Entscheidung; danach keine Grenze aus diesem Satz. -/
 theorem stvgHaftEinMonat :
-    haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ = some .nichtAusgeschlossen ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = some .offen
-      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = some .ausgeschlossen ∧ haftdauer ⟨2009, 12, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ = none := by decide
+    haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ none = some .nichtAusgeschlossen
+      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ none = some .offen
+      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ none = some .ausgeschlossen
+      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 2, 27⟩) = some .nichtAusgeschlossen
+      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 2, 28⟩) = some .offen
+      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 6, 1⟩ (some ⟨2027, 3, 1⟩) = some .ausgeschlossen
+      ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 3, 1⟩) = some .nichtAusgeschlossen
+      ∧ haftdauer ⟨2009, 12, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ none = none := by decide
 
 /-- Am ersten Tag des ältesten gelesenen Stands gibt es eine Antwort. -/
 theorem stvgNachEntlassungStand :

@@ -40,7 +40,7 @@ Art 1 Z 79 der Strafvollzugsnovelle 2026 wollte in den §§ 167 Abs 1 und 170 di
 * **§ 99 bei Rückfallstätern (`stvgVerweisungRueckfall`):** Die §§ 20 bis 98 und 100 bis 126 lassen § 99 aus.
 * **Anhörung alle zwei Jahre (`stvgAnhoerungZweiJahre`):** Sie ist spätestens zwei Jahre nach der letzten Anhörung (oder dem Beginn der Unterbringung) nötig; der Jahrestag selbst und eine Verschiebung wegen eines freien Tages bleiben offen.
 
-**Annahmen:** Ein Paragraph mit Buchstaben (etwa § 96a) liegt zwischen seiner Zahl und der nächsten; liegt er an der oberen Grenze einer Aufzählung (§ 150a), ist offen, ob die Aufzählung ihn erfasst. Die Aufzählung ‚131 bis 133, 134‘ lässt die §§ 133a und 133b bewusst aus (Lesart). Die §§ 130, 136 bis 143, 155 und 172 bis 176 gibt es nicht (aufgehoben oder nie da). Der Tag, ab dem die zwei Jahre laufen (letzte Anhörung, sonst Beginn), ist eine Lesart. Vor 2015 (alte Fassung) und vor 2000 (Tageszählung) gibt das Modul keine Antwort.
+**Annahmen:** Ein Paragraph mit Buchstaben (etwa § 96a) liegt zwischen seiner Zahl und der nächsten; liegt er an der oberen Grenze einer Aufzählung (§ 150a), ist offen, ob die Aufzählung ihn erfasst (dieselbe Lesart wie in § 163 und bei den §§ 33 bis 38 UbG: Der Wortlaut sagt nicht, ob die Grenzzahl ihre Buchstaben mitnimmt). Eine Ausnahme ist die neue Wendung ‚131 bis 133, 134‘ (früher ‚131 bis 135‘): Sie ist eigens so geteilt, dass die §§ 133a und 133b außen bleiben (Lesart). Die §§ 23, 28, 29, 88, 130, 136 bis 143, 155 und 172 bis 176 gibt es nicht (aufgehoben oder nie da); seit dem Stand 2015 fehlen sie in der Gesamtfassung. Der Tag, ab dem die zwei Jahre laufen (letzte Anhörung, sonst Beginn), ist eine Lesart. Vor 2015 (alte Fassung) und vor 2000 (Tageszählung) gibt das Modul keine Antwort.
 
 ## Nicht modelliert
 
@@ -81,7 +81,7 @@ inductive Ziel where
 
 /-- Gibt es den Paragraphen nicht (mehr)? -/
 def fehlt (nr : Nat) : Bool :=
-  decide (nr = 130 ∨ (136 ≤ nr ∧ nr ≤ 143) ∨ nr = 155 ∨ (172 ≤ nr ∧ nr ≤ 176))
+  decide (nr = 23 ∨ nr = 28 ∨ nr = 29 ∨ nr = 88 ∨ nr = 130 ∨ (136 ≤ nr ∧ nr ≤ 143) ∨ nr = 155 ∨ (172 ≤ nr ∧ nr ≤ 176))
 
 /-- Ein Bereich „a bis b“ der Aufzählung. -/
 structure Bereich where
@@ -218,20 +218,21 @@ theorem stvgVerweisungListen :
       (List.range 180).filter fun n => decide (gilt d a (.paragraph ⟨n, b⟩) .nein = some f)
     let alt : Datum := ⟨2026, 10, 31⟩
     let neu : Datum := ⟨2026, 11, 1⟩
-    let weg := [130] ++ List.range' 136 8 ++ [155] ++ List.range' 172 5
-    zahlen alt .forensisch "" .besteht = List.range' 20 110 ++ List.range' 131 5 ++ List.range' 146 5 ++ [152]
-    ∧ zahlen neu .forensisch "" .besteht = List.range' 20 110 ++ List.range' 131 5 ++ List.range' 146 5 ++ [152]
-    ∧ zahlen alt .forensisch "a" .besteht = List.range' 20 109 ++ List.range' 131 4 ++ List.range' 146 4
-    ∧ zahlen neu .forensisch "a" .besteht = List.range' 20 106 ++ [128, 131, 132, 134] ++ List.range' 146 4
+    let weg := [23, 28, 29, 88, 130] ++ List.range' 136 8 ++ [155] ++ List.range' 172 5
+    let ohne := fun (l : List Nat) => l.filter fun n => !fehlt n
+    zahlen alt .forensisch "" .besteht = ohne (List.range' 20 110 ++ List.range' 131 5 ++ List.range' 146 5 ++ [152])
+    ∧ zahlen neu .forensisch "" .besteht = ohne (List.range' 20 110 ++ List.range' 131 5 ++ List.range' 146 5 ++ [152])
+    ∧ zahlen alt .forensisch "a" .besteht = ohne (List.range' 20 109 ++ List.range' 131 4 ++ List.range' 146 4)
+    ∧ zahlen neu .forensisch "a" .besteht = ohne (List.range' 20 106 ++ [128, 131, 132, 134] ++ List.range' 146 4)
     ∧ zahlen alt .forensisch "a" .offen = [129, 135, 150, 152]
     ∧ zahlen neu .forensisch "a" .offen = [126, 150, 152]
-    ∧ zahlen neu .entwoehnung "" .besteht = List.range' 20 110 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152]
-    ∧ zahlen neu .entwoehnung "a" .besteht = List.range' 20 109 ++ List.range' 131 4 ++ List.range' 144 6
+    ∧ zahlen neu .entwoehnung "" .besteht = ohne (List.range' 20 110 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152])
+    ∧ zahlen neu .entwoehnung "a" .besteht = ohne (List.range' 20 109 ++ List.range' 131 4 ++ List.range' 144 6)
     ∧ zahlen neu .entwoehnung "a" .offen = [129, 135, 150, 152]
-    ∧ zahlen alt .rueckfall "" .besteht = List.range' 20 79 ++ List.range' 100 30 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152]
-    ∧ zahlen neu .rueckfall "" .besteht = List.range' 20 79 ++ List.range' 100 30 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152]
-    ∧ zahlen alt .rueckfall "a" .besteht = List.range' 20 78 ++ List.range' 100 29 ++ List.range' 131 4 ++ List.range' 144 6
-    ∧ zahlen neu .rueckfall "a" .besteht = List.range' 20 78 ++ List.range' 100 26 ++ [128, 131, 132, 134] ++ List.range' 144 6
+    ∧ zahlen alt .rueckfall "" .besteht = ohne (List.range' 20 79 ++ List.range' 100 30 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152])
+    ∧ zahlen neu .rueckfall "" .besteht = ohne (List.range' 20 79 ++ List.range' 100 30 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152])
+    ∧ zahlen alt .rueckfall "a" .besteht = ohne (List.range' 20 78 ++ List.range' 100 29 ++ List.range' 131 4 ++ List.range' 144 6)
+    ∧ zahlen neu .rueckfall "a" .besteht = ohne (List.range' 20 78 ++ List.range' 100 26 ++ [128, 131, 132, 134] ++ List.range' 144 6)
     ∧ zahlen alt .rueckfall "a" .offen = [98, 129, 135, 150, 152]
     ∧ zahlen neu .rueckfall "a" .offen = [98, 126, 150, 152]
     ∧ zahlen neu .forensisch "" .ausgeschlossen = weg

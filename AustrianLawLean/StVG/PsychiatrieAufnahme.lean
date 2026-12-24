@@ -35,7 +35,7 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): § 167a 2 Treffer (beide unten); e
 
 Keine.
 
-**Wortlautfrage zum Unterbringungsgesetz:** § 167a Abs 2 verweist auf die §§ 33 bis 38 des Unterbringungsgesetzes ‚in der jeweils geltenden Fassung‘. Verglichen wurden die heutige Fassung und jene vom 30. Juni 2023: dieselben Gegenstände (Bewegung, Kontakte, sonstige Rechte, Behandlung, Verfahren), mit Unterschieden im Wortlaut (etwa ‚Patient‘, die Zuständigkeit der Abteilungsleitung und ein neuer § 36a). Kein Verweisfehler; § 38a (nachträgliche Überprüfung) liegt außerhalb des Bereichs.
+**Wortlautfrage zum Unterbringungsgesetz:** § 167a Abs 2 verweist auf die §§ 33 bis 38 des Unterbringungsgesetzes ‚in der jeweils geltenden Fassung‘. Verglichen wurden die heutige Fassung und jene vom 30. Juni 2023: dieselben Gegenstände (Bewegung, Kontakte, sonstige Rechte, Behandlung, Verfahren), mit Unterschieden im Wortlaut (etwa ‚Patient‘, die Zuständigkeit der Abteilungsleitung und ein neuer § 36a). Kein Verweisfehler; Neu sind seit 1. Juli 2023 auch § 36a und § 37a (Behandlung außerhalb der psychiatrischen Abteilung); beide liegen im Bereich. § 38a (nachträgliche Überprüfung) steht an der oberen Grenze: offen, ob ‚bis 38‘ ihn mitnimmt (dieselbe Lesart wie bei den §§ 15a bis 15d in § 163).
 
 ## Befunde
 
@@ -84,7 +84,7 @@ inductive Vorgang where
   | entlassung
   deriving DecidableEq, Repr
 
-/-- § 167a Abs 2 Satz 1: Unterbrechungen, Ausgänge und Entlassungen sind nur nach Maßgabe der §§ 162 und 166 Z 2 StVG und des § 47 StGB zulässig. Die Entlassung richtet sich nach § 47 StGB, die Unterbrechung nach § 166 Z 2, für alle ist nach § 162 das Gericht zuständig.
+/-- § 167a Abs 2 Satz 1: Unterbrechungen, Ausgänge und Entlassungen sind nur nach Maßgabe der §§ 162 und 166 Z 2 StVG und des § 47 StGB zulässig. Die Entlassung richtet sich nach § 47 StGB, die Unterbrechung nach § 166 Z 2.
 @key p167a/abs2/satz1 -/
 def vorgangZulaessig (tag : Datum) (v : Vorgang) (nachParagraph162 nachParagraph166Z2 nachParagraph47StGB : Wertung) : Option Folge :=
   if !seit standP167a tag then none
@@ -92,11 +92,16 @@ def vorgangZulaessig (tag : Datum) (v : Vorgang) (nachParagraph162 nachParagraph
     | .unterbrechung | .ausgang => nachParagraph166Z2
     | .entlassung => nachParagraph47StGB)))
 
-/-- § 167a Abs 2 Satz 2 und Z 1: Die §§ 33 bis 38 UbG gelten sinngemäß. `paragraph`: die Nummer mit Buchstaben (`34a`).
+/-- Seit diesem Tag gibt es die §§ 36a und 37a UbG. -/
+def ubg2023 : Datum := ⟨2023, 7, 1⟩
+
+/-- § 167a Abs 2 Satz 2 und Z 1: Die §§ 33 bis 38 UbG gelten sinngemäß. `paragraph`: die Nummer mit Buchstaben (`34a`). Die §§ 36a und 37a gibt es erst seit 1. Juli 2023; § 38a an der oberen Grenze ist offen.
 @key p167a/abs2/satz2 -/
 def ubgGilt (tag : Datum) (paragraph : String) : Option Folge :=
   if !seit standP167a tag then none
-  else some (if ["33", "34", "34a", "35", "36", "36a", "37", "38"].contains paragraph then .besteht else .nichtGeregelt)
+  else some (if ["33", "34", "34a", "35", "36", "37", "38"].contains paragraph then .besteht
+    else if ["36a", "37a"].contains paragraph then (if seit ubg2023 tag then .besteht else .nichtGeregelt)
+    else if paragraph == "38a" then .offen else .nichtGeregelt)
 
 /-- § 167a Abs 2 Z 1: An die Stelle des Unterbringungsgerichts tritt das Vollzugsgericht (§ 162 Abs 2 Z 3, Einzelrichter nach Abs 3). `true`: eine Entscheidung, die nach dem UbG das Unterbringungsgericht trifft.
 @key p167a/abs2/z1 -/
@@ -158,7 +163,8 @@ theorem stvgVorgangNurNachMassgabe :
 /-- §§ 33 bis 38 UbG. -/
 theorem stvgUbGVerweis :
     ubgGilt ⟨2026, 12, 1⟩ "33" = some .besteht ∧ ubgGilt ⟨2026, 12, 1⟩ "34a" = some .besteht ∧ ubgGilt ⟨2026, 12, 1⟩ "38" = some .besteht
-      ∧ ubgGilt ⟨2026, 12, 1⟩ "38a" = some .nichtGeregelt ∧ ubgGilt ⟨2026, 12, 1⟩ "32" = some .nichtGeregelt ∧ ubgGilt ⟨2010, 6, 30⟩ "33" = none
+      ∧ ubgGilt ⟨2026, 12, 1⟩ "38a" = some .offen ∧ ubgGilt ⟨2026, 12, 1⟩ "37a" = some .besteht ∧ ubgGilt ⟨2023, 7, 1⟩ "36a" = some .besteht
+      ∧ ubgGilt ⟨2023, 6, 30⟩ "37a" = some .nichtGeregelt ∧ ubgGilt ⟨2026, 12, 1⟩ "32" = some .nichtGeregelt ∧ ubgGilt ⟨2010, 6, 30⟩ "33" = none
       ∧ vollzugsgerichtAnstelleUnterbringungsgericht ⟨2026, 12, 1⟩ true = some .besteht
       ∧ vollzugsgerichtAnstelleUnterbringungsgericht ⟨2026, 12, 1⟩ false = some .nichtGeregelt
       ∧ vollzugsgerichtAnstelleUnterbringungsgericht ⟨2010, 6, 30⟩ true = none := by decide

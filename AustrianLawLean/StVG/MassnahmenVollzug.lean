@@ -55,7 +55,8 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): § 164 1 Treffer, § 165 1 Treffer
 * **§ 166, OGH RS0131336:** Während der Unterbrechung ist der Untergebrachte nicht im Maßnahmenvollzug, dieser wirkt aber fort (nicht gerechnet).
 * **§§ 166, 99, OGH RS0108630:** Zeiten einer nicht widerrufenen Unterbrechung sind keine Zeiten der Anhaltung (zum Krankenversicherungsrecht; nicht gerechnet).
 * **§ 164, OGH RS0084138:** zum Hilflosenzuschuss bei Unterbringung nach § 21 Abs 1 StGB (alte Fassung; nicht gerechnet).
-* **§ 166, VwGH 2005/06/0029 und 2009/06/0245:** Die Betreuung kann ein subjektives Recht sein; sie muss nicht in jeder Justizanstalt gleich sein (nur auszugsweise gelesen).
+* **§ 166 Z 1, VwGH 2009/06/0245 (Rechtssatz, mit Hinweis auf 2005/06/0029):** Der Untergebrachte »hat ein subjektivöffentliches Recht auf eine entsprechende Behandlung«; die Behandlung muss aber nicht in jeder Justizanstalt gleich möglich sein.
+* **§ 166 Z 2, VwGH 2010/06/0080 (23. September 2010, Entscheidungstext, kein Rechtssatz, im Volltext gelesen):** Der Antrag, eine Einrichtung außerhalb der Anstalt ohne Bewachung zu besuchen, ist ein Antrag auf Unterbrechung im Sinne des § 99 StVG; die Prognose nach Satz 1 (keine strafbare Handlung) trug hier auch die Ablehnung nach lit b (nicht gerechnet).
 
 ## Spannungen
 
@@ -68,7 +69,7 @@ Keine.
 * **Vierzehn Tage (`stvgUnterbrechungGericht`):** Bis vierzehn Tage entscheidet der Anstaltsleiter, darüber das Vollzugsgericht.
 * **Entlassungsvollzug (`stvgEntlassungsvollzugBeginn`):** drei Monate (Entwöhnung) oder sechs Monate (Rückfall) vor dem Ablauf der Anhaltezeit, für das forensisch-therapeutische Zentrum regeln die Bestimmungen nichts.
 
-**Annahmen:** Lit a verweist auf § 99 Abs 1 Z 1 und 2; das Modell rechnet die Unterbrechung dafür wie in `StVG.Ausgang` (mit dessen Grenzen für besondere Gefährlichkeit, Dauer und Unterkunft, ‚dem Sinne nach‘ ist eine Lesart). Die Anhaltezeit zählt ab dem Beginn der Unterbringung in Monaten. ‚Soll‘-Sätze (§§ 164 Abs 2, 168 Abs 2) gibt das Modell als angeordnet aus; sie sind Sollvorschriften, keine durchsetzbaren Ansprüche. Vor dem 1. Jänner 2010 (Unterbrechung und Rechte) gibt das Modul keine Antwort.
+**Annahmen:** ‚Im übrigen gilt hiefür § 99 dem Sinne nach‘ (§ 166 Z 2 Satz 2) gilt für alle Unterbrechungen. Lit a ersetzt die Grenzen der Restzeit für Z 1 und Z 2; lit b ist ein weiterer Grund mit eigener Höchstdauer (ein Monat). Die Anforderungen des § 99, die beide nicht anders regeln (keine besondere Gefährlichkeit, gesicherte Unterkunft und Unterhalt), rechnet das Modell auch bei lit b (Lesart). Die Überführung nach § 99 Abs 1 Z 3 hat keine Grenze der Restzeit und ist auch ohne Strafe (§ 21 Abs 1 StGB) gerechnet, weil lit a nur Z 1 und Z 2 betrifft (Lesart, ‚dem Sinne nach‘). Das Modell rechnet Z 1 bis 3 wie in `StVG.Ausgang`. Die Anhaltezeit zählt ab dem Beginn der Unterbringung in Monaten. ‚Soll‘-Sätze (§§ 164 Abs 2, 168 Abs 2) gibt das Modell als angeordnet aus; sie sind Sollvorschriften, keine durchsetzbaren Ansprüche. Vor dem 1. Jänner 2010 (Unterbrechung und Rechte) gibt das Modul keine Antwort.
 
 ## Nicht modelliert
 
@@ -91,7 +92,6 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StVG.MassnahmenVollzug
 
 open AustrianLawLean.Grundlagen
-open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StGB.VorbeugendeMassnahmen (Massnahme)
 open AustrianLawLean.StVG.PflichtenGefangener (Folge seit)
@@ -174,36 +174,37 @@ inductive Unterbringung where
   | entwoehnung
   deriving DecidableEq, Repr
 
-/-- § 166 Z 2 Satz 1 und 2 mit lit a: Unterbrechung wie nach § 99 Abs 1. Voraussetzung ist die Annahme, dass keine gerichtlich strafbare Handlung begangen wird. Ohne Strafe (§ 21 Abs 1 StGB) gibt es lit a nicht (RS0133672).
+/-- § 166 Z 2 Satz 1 und 2 mit lit a und § 99 Abs 1: Unterbrechung wie nach § 99 Abs 1, am Tag `tag`. Voraussetzung ist die Annahme, dass keine gerichtlich strafbare Handlung begangen wird. Ohne Strafe (§ 21 Abs 1 StGB) gibt es lit a, also Z 1 und Z 2, nicht (RS0133672); die Überführung (Z 3) ist davon nicht betroffen. `none` vor dem 1. Jänner 2010 und, wo die Restzeit zu rechnen ist, bei Strafantritt vor 2000.
 @key p165/abs2
 @key p166/z2/satz1
 @key p166/z2/satz2
 @key p166/z2/lita
 @key p169/z2 -/
-def unterbrechungWieParagraph99 (tag : Datum) (u : Unterbringung) (keineStrafbareHandlung : Wertung) (v : Vollzug) (t : Tag) (anlass : Anlass) (gefaehrlich : Bool) (tage : Nat)
+def unterbrechungWieParagraph99 (tag : Datum) (u : Unterbringung) (keineStrafbareHandlung : Wertung) (v : Vollzug) (anlass : Anlass) (gefaehrlich : Bool) (tage : Nat)
     (unterkunftGesichert : Bool) : Option Folge :=
   if !seit standP166 tag then none
-  else some (
-    if u = .forensischOhneStrafe then .ausgeschlossen
-    else
-      let pruefung := AustrianLawLean.StVG.Ausgang.unterbrechung v t anlass gefaehrlich tage unterkunftGesichert
-      match keineStrafbareHandlung, pruefung with
+  else if u = .forensischOhneStrafe && anlass != .ueberfuehrung then some .ausgeschlossen
+  else if (AustrianLawLean.StVG.Ausgang.restzeitGrenzeJahre anlass).isSome && !AustrianLawLean.StVG.Geltung.tageRechenbar [v.antritt] then none
+  else
+    let pruefung := AustrianLawLean.StVG.Ausgang.unterbrechung v (Datum.toTag tag) anlass gefaehrlich tage unterkunftGesichert
+    some (match keineStrafbareHandlung, pruefung with
       | .nein, _ => .ausgeschlossen
       | _, .zuGewaehren => Folge.nurWenn keineStrafbareHandlung
       | _, _ => .ausgeschlossen)
 
-/-- § 166 Z 2 lit b Satz 1 und 2: Unterbrechung zur Behandlung oder zur Vorbereitung auf das Leben in Freiheit, bis zu einem Monat. `beginn`, `ende`: Tage der Unterbrechung; der Tag des Monatsjahrestags ist offen (Lesart).
+/-- § 166 Z 2 Satz 1, 2 und lit b Satz 1 und 2: Unterbrechung zur Behandlung oder zur Vorbereitung auf das Leben in Freiheit, bis zu einem Monat. Nach § 99 (‚dem Sinne nach‘) zusätzlich keine besondere Gefährlichkeit und gesicherte Unterkunft und gesicherter Unterhalt. `beginn`, `ende`: Tage der Unterbrechung; der Tag des Monatsjahrestags ist offen (Lesart).
 @key p166/z2/litb/satz1
 @key p166/z2/litb/satz2
 @key p169/z2 -/
-def unterbrechungZurBehandlung (tag : Datum) (keineStrafbareHandlung zurBehandlungNotwendigOderZweckmaessig zurVorbereitungNotwendigOderZweckmaessig : Wertung)
-    (beginn ende : Datum) : Option Folge :=
+def unterbrechungZurBehandlung (tag : Datum) (keineStrafbareHandlung zurBehandlungNotwendigOderZweckmaessig zurVorbereitungNotwendigOderZweckmaessig besondersGefaehrlich : Wertung)
+    (unterkunftUndUnterhaltGesichert : Bool) (beginn ende : Datum) : Option Folge :=
   if !seit standP166 tag then none
   else
     let monatsende := Datum.plusMonate beginn 1
     let dauer : Wertung := if Datum.lt ende monatsende then .ja else if Datum.lt monatsende ende then .nein else .offen
     let anlass := Wertung.oder zurBehandlungNotwendigOderZweckmaessig zurVorbereitungNotwendigOderZweckmaessig
-    some (match keineStrafbareHandlung, dauer, anlass with
+    let paragraph99 := Wertung.und (Wertung.nicht besondersGefaehrlich) (Wertung.ofBool unterkunftUndUnterhaltGesichert)
+    some (match Wertung.und keineStrafbareHandlung paragraph99, dauer, anlass with
       | .nein, _, _ => .ausgeschlossen
       | _, .nein, _ => .ausgeschlossen
       | _, _, .nein => .nichtGeregelt
@@ -275,32 +276,43 @@ theorem stvgBeschwerdeUndAbweichung :
       ∧ abweichungAnordnen ⟨2026, 12, 1⟩ .nein .nichtAusgeschlossen = some .nichtGeregelt ∧ abweichungAnordnen ⟨2026, 12, 1⟩ .offen .nichtAusgeschlossen = some .offen
       ∧ abweichungAnordnen ⟨2026, 12, 1⟩ .ja .offen = some .offen ∧ abweichungAnordnen ⟨2009, 12, 31⟩ .ja .nichtAusgeschlossen = none := by decide
 
-/-- Muster: drei Jahre Strafzeit ab 1. Jänner 2027. -/
+/-- Muster: vier Jahre Strafzeit ab 1. Jänner 2027. -/
 def beispielVollzug : Vollzug := { antritt := ⟨2027, 1, 1⟩, strafzeit := ⟨48, 0⟩ }
 
-/-- § 166 Z 2 lit a: ohne Strafe nie; sonst mit den Grenzen des § 99. -/
-theorem stvgUnterbrechungOhneStrafe :
-    unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischNebenStrafe .ja beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 3 true = some .nichtAusgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .nein beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .offen beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 3 true = some .offen
-      ∧ unterbrechungWieParagraph99 ⟨2027, 1, 1⟩ .entwoehnung .ja beispielVollzug (Datum.toTag ⟨2027, 1, 1⟩) .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen true 3 true = some .ausgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 9 true = some .ausgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 3 false = some .ausgeschlossen
-      ∧ unterbrechungWieParagraph99 ⟨2009, 12, 31⟩ .entwoehnung .ja beispielVollzug (Datum.toTag ⟨2028, 1, 1⟩) .angehoerigeAufsuchen false 3 true = none := by decide +kernel
+/-- Muster: Strafantritt vor 2000 (im Maßnahmenvollzug möglich). -/
+def beispielVollzugAlt : Vollzug := { antritt := ⟨1999, 12, 31⟩, strafzeit := ⟨480, 0⟩ }
 
-/-- Lit b: ein Monat, Grenztage. -/
+/-- § 166 Z 2 lit a: ohne Strafe nie (Z 1 und 2), die Überführung schon; sonst mit den Grenzen des § 99; vor 2000 keine Tageszählung. -/
+theorem stvgUnterbrechungOhneStrafe :
+    unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug .wirtschaftsbetrieb false 3 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug .ueberfuehrung false 14 true = some .nichtAusgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzug .ueberfuehrung false 15 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischOhneStrafe .ja beispielVollzugAlt .ueberfuehrung false 14 true = some .nichtAusgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .forensischNebenStrafe .ja beispielVollzug .angehoerigeAufsuchen false 3 true = some .nichtAusgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .nein beispielVollzug .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .offen beispielVollzug .angehoerigeAufsuchen false 3 true = some .offen
+      ∧ unterbrechungWieParagraph99 ⟨2027, 1, 1⟩ .entwoehnung .ja beispielVollzug .angehoerigeAufsuchen false 3 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzug .angehoerigeAufsuchen true 3 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzug .angehoerigeAufsuchen false 9 true = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzug .angehoerigeAufsuchen false 3 false = some .ausgeschlossen
+      ∧ unterbrechungWieParagraph99 ⟨2028, 1, 1⟩ .entwoehnung .ja beispielVollzugAlt .angehoerigeAufsuchen false 3 true = none
+      ∧ unterbrechungWieParagraph99 ⟨2009, 12, 31⟩ .entwoehnung .ja beispielVollzug .angehoerigeAufsuchen false 3 true = none := by decide +kernel
+
+/-- Lit b: ein Monat, Grenztage, Unterkunft und Gefährlichkeit. -/
 theorem stvgUnterbrechungBehandlung :
-    unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .nein ⟨2027, 1, 10⟩ ⟨2027, 2, 9⟩ = some .nichtAusgeschlossen
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .nein ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = some .offen
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .nein ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = some .ausgeschlossen
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .nein .ja ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .nichtAusgeschlossen
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .nein .nein ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .nichtGeregelt
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .nein .ja .ja ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .ausgeschlossen
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .offen .ja .nein ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .offen
-      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .offen .nein ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .offen
-      ∧ unterbrechungZurBehandlung ⟨2009, 12, 31⟩ .ja .ja .nein ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = none := by decide
+    unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 2, 9⟩ = some .nichtAusgeschlossen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = some .offen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = some .ausgeschlossen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .nein .ja .nein true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .nichtAusgeschlossen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .nein .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .nichtGeregelt
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .nein .ja .ja .nein true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .ausgeschlossen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .offen .ja .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .offen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .offen .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .offen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .ja .nein false ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .ausgeschlossen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .ja .ja true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .ausgeschlossen
+      ∧ unterbrechungZurBehandlung ⟨2026, 12, 1⟩ .ja .ja .ja .offen true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = some .offen
+      ∧ unterbrechungZurBehandlung ⟨2009, 12, 31⟩ .ja .ja .nein .nein true ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = none := by decide
 
 /-- Vierzehn Tage. -/
 theorem stvgUnterbrechungGericht :
