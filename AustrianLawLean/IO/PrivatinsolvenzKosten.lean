@@ -266,7 +266,7 @@ def amtsgelderCent (g : Grundlage) (faellig : Bool) (kosten ausMasse : Nat) : Na
     * @key p184/abs2/s1
     * @key p184/abs2/s1/satz1
     * @key p184/abs2/s1/satz2
-    * @nicht-modelliert p184/abs2/z2: Ersatz im Abschöpfungsverfahren, siehe `IO.Abschoepfung`. -/
+    * @nicht-modelliert p184/abs2/z2: Ersatz im Abschöpfungsverfahren, siehe `IO.AbschoepfungTreuhaender`. -/
 def ersatzAnBund (masse : Nat) (andere : List (Masseforderungen.Posten × Nat)) (bezahlt : Masseforderungen.Posten × Nat) : Nat :=
   ((Masseforderungen.rangordnung masse (bezahlt :: andere)).head?).getD 0
 
