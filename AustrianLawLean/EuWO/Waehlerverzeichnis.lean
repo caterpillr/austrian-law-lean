@@ -103,7 +103,7 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 * Für jeden Stichtag ab 2024 muss die Entscheidung über Berichtigungsanträge spätestens am 36. Tag nach dem Stichtag
   ergehen (`entscheidung_spaetestens`).
 * Wer nicht im abgeschlossenen Verzeichnis steht, nimmt nicht teil, auch wenn er wahlberechtigt wäre; die Eintragung
-  wird im Wahlanfechtungsverfahren nicht mehr auf ihre Richtigkeit geprüft (`verzeichnisErfuellt`).
+  wird im Wahlanfechtungsverfahren nicht mehr auf ihre Richtigkeit geprüft (VfGH WI2/2014; die Teilnahme: `verzeichnisErfuellt`).
 
 ## Nicht modelliert
 

@@ -37,10 +37,12 @@ Rechenschritte der heutigen Fassung.
 ## Lesarten
 
 * „die Reihenfolge ihrer Berufung nach § 77“: die Reihenfolge `Mandatsverteilung.reihenfolge` (zuerst die Bewerber
-  mit mindestens 5 % Vorzugsstimmen nach deren Zahl, dann die Liste), ohne die Gestrichenen und ohne die, die
-  ein Mandat innehaben. Die gleiche Vorzugsstimmenzahl löst die Reihung wie dort.
+  mit mindestens 5 % Vorzugsstimmen nach deren Zahl, dann die Liste), ohne die Gestrichenen, ohne die, die
+  ein Mandat innehaben, und ohne den, dessen Mandat gerade erledigt ist (`ausscheidend`; er ist gewählt worden, § 81 Abs 2 beruft „Nicht
+  gewählte Bewerber“). Die gleiche Vorzugsstimmenzahl löst die Reihung wie dort.
 * Wer das Mandat angenommen und zurückgelegt hat, steht weiter auf der Liste (§ 81 Abs 1) und kommt in der
-  Reihenfolge wieder in Betracht; der Text schließt das nicht aus. Ebenso wer eine Berufung abgelehnt hat
+  Reihenfolge bei einer späteren Erledigung wieder in Betracht (**Lesart**; Gegenlesart: „Nicht gewählte“ schließt ihn aus, dann gehört er
+  in `ausscheidend`). Ebenso wer eine Berufung abgelehnt hat
   (§ 81 Abs 3). Das Modell behandelt die Ablehnung bei dieser Besetzung als Übergehen zum Nächsten (**Lesart**: die
   Berufung geht an den nächsten in der Reihe, der sie annimmt).
 
@@ -89,58 +91,62 @@ def aufDerListe (gestrichen : List Nat) (i : Nat) : Bool := !gestrichen.contains
 
 /-- § 81 Abs 2: die nicht gewählten Bewerber, die für ein freies Mandat in Betracht kommen, in der Reihenfolge des
     § 77 Abs 7 und 8. `P`: Stimmen der Partei, `vorzug`: Vorzugsstimmen je Listenplatz, `mandat`: wer ein Mandat
-    innehat, `gestrichen`: wer die Streichung verlangt hat.
+    innehat, `gestrichen`: wer die Streichung verlangt hat, `ausscheidend`: wessen Mandat gerade erledigt ist (nie dafür berufen).
     @key 10001436/p77/abs9
     @key 10001436/p81/abs2/satz1-2 -/
-def nachrueckerReihe (P : Nat) (vorzug mandat gestrichen : List Nat) : List Nat :=
-  (reihenfolge P vorzug).filter fun i => !mandat.contains i && aufDerListe gestrichen i
+def nachrueckerReihe (P : Nat) (vorzug mandat gestrichen ausscheidend : List Nat) : List Nat :=
+  (reihenfolge P vorzug).filter fun i => !mandat.contains i && !ausscheidend.contains i && aufDerListe gestrichen i
 
 /-- § 81 Abs 3: berufen wird der erste der Reihe, der nicht (bei dieser Besetzung) ablehnt.
     @key 10001436/p81/abs3 -/
-def berufen (P : Nat) (vorzug mandat gestrichen ablehnend : List Nat) : Option Nat :=
-  (nachrueckerReihe P vorzug mandat gestrichen).find? fun i => !ablehnend.contains i
+def berufen (P : Nat) (vorzug mandat gestrichen ablehnend ausscheidend : List Nat) : Option Nat :=
+  (nachrueckerReihe P vorzug mandat gestrichen ausscheidend).find? fun i => !ablehnend.contains i
 
 /-- Inkrafttreten der heutigen Fassung des § 77: 18. Februar 2014, als Tageszahl. -/
 def inkrafttreten : Nat := AVG.Fristen.tagNr 2014 2 18
 
 /-- `berufen` für die Wahl am Tag `wahltag`; `none` für Wahltage vor dem 18. Februar 2014. -/
-def berufenBei (wahltag P : Nat) (vorzug mandat gestrichen ablehnend : List Nat) : Option (Option Nat) :=
-  if wahltag < inkrafttreten then none else some (berufen P vorzug mandat gestrichen ablehnend)
+def berufenBei (wahltag P : Nat) (vorzug mandat gestrichen ablehnend ausscheidend : List Nat) : Option (Option Nat) :=
+  if wahltag < inkrafttreten then none else some (berufen P vorzug mandat gestrichen ablehnend ausscheidend)
 
-example : berufenBei (AVG.Fristen.tagNr 2024 6 9) 1000 [10, 0, 60, 20] [] [] [] = some (some 2) ∧
-    berufenBei (AVG.Fristen.tagNr 2009 6 7) 1000 [10, 0, 60, 20] [] [] [] = none := by decide
+example : berufenBei (AVG.Fristen.tagNr 2024 6 9) 1000 [10, 0, 60, 20] [] [] [] [] = some (some 2) ∧
+    berufenBei (AVG.Fristen.tagNr 2009 6 7) 1000 [10, 0, 60, 20] [] [] [] [] = none := by decide
 
-/-- Für jede Liste: Wer ein Mandat hat oder gestrichen ist, wird nie berufen. -/
-theorem berufen_nicht_im_mandat (P : Nat) (vorzug mandat gestrichen ablehnend : List Nat) (i : Nat)
-    (h : berufen P vorzug mandat gestrichen ablehnend = some i) :
-    i ∉ mandat ∧ i ∉ gestrichen ∧ i ∉ ablehnend := by
+/-- Für jede Liste: Wer ein Mandat hat, gestrichen ist, ablehnt oder gerade ausscheidet, wird nie berufen. -/
+theorem berufen_nicht_im_mandat (P : Nat) (vorzug mandat gestrichen ablehnend ausscheidend : List Nat) (i : Nat)
+    (h : berufen P vorzug mandat gestrichen ablehnend ausscheidend = some i) :
+    i ∉ mandat ∧ i ∉ gestrichen ∧ i ∉ ablehnend ∧ i ∉ ausscheidend := by
   unfold berufen nachrueckerReihe aufDerListe at h
   have h1 := List.find?_some h
   have h2 := List.mem_of_find?_eq_some h
   simp [List.mem_filter] at h1 h2
-  exact ⟨h2.2.1, h2.2.2, h1⟩
+  exact ⟨h2.2.1.1, h2.2.2, h1, h2.2.1.2⟩
 
 /-- Für jede Liste: Ohne Ablehnung wird der Erste der Reihe berufen. -/
-theorem ohne_ablehnung (P : Nat) (vorzug mandat gestrichen : List Nat) :
-    berufen P vorzug mandat gestrichen [] = (nachrueckerReihe P vorzug mandat gestrichen).head? := by
+theorem ohne_ablehnung (P : Nat) (vorzug mandat gestrichen ausscheidend : List Nat) :
+    berufen P vorzug mandat gestrichen [] ausscheidend = (nachrueckerReihe P vorzug mandat gestrichen ausscheidend).head? := by
   unfold berufen
-  cases nachrueckerReihe P vorzug mandat gestrichen <;> simp
+  cases nachrueckerReihe P vorzug mandat gestrichen ausscheidend <;> simp
 
 /-- Beispiel: 1 000 Parteistimmen, Listenplatz 3 (Index 2) hat 60 Vorzugsstimmen (≥ 5 %). Er steht vorne; hat er
     ein Mandat, folgt die Liste. -/
 theorem reihe_beispiel :
-    nachrueckerReihe 1000 [10, 0, 60, 20] [] [] = [2, 0, 1, 3] ∧
-    berufen 1000 [10, 0, 60, 20] [2] [] [] = some 0 ∧
-    berufen 1000 [10, 0, 60, 20] [2, 0, 1, 3] [] [] = none := by decide
+    nachrueckerReihe 1000 [10, 0, 60, 20] [] [] [] = [2, 0, 1, 3] ∧
+    berufen 1000 [10, 0, 60, 20] [2] [] [] [] = some 0 ∧
+    berufen 1000 [10, 0, 60, 20] [2, 0, 1, 3] [] [] [] = none := by decide
+
+/-- Beispiel: Wer sein Mandat gerade zurücklegt (Listenplatz 3, Index 2), wird nicht dafür berufen; der Nächste folgt. -/
+theorem ausscheidender_nicht :
+    berufen 1000 [10, 0, 60, 20] [] [] [] [2] = some 0 := by decide
 
 /-- § 81 Abs 3: Lehnt der Erste ab, wird der Nächste berufen; bei der nächsten Besetzung ist er wieder Erster. -/
 theorem ablehnung_bleibt :
-    berufen 1000 [10, 0, 60, 20] [] [] [2] = some 0 ∧
-    berufen 1000 [10, 0, 60, 20] [0] [] [] = some 2 := by decide
+    berufen 1000 [10, 0, 60, 20] [] [] [2] [] = some 0 ∧
+    berufen 1000 [10, 0, 60, 20] [0] [] [] [] = some 2 := by decide
 
 /-- § 81 Abs 4: Wer die Streichung verlangt hat, wird nicht mehr berufen. -/
 theorem streichung_entfernt :
-    berufen 1000 [10, 0, 60, 20] [] [2] [] = some 0 ∧ nachrueckerReihe 1000 [10, 0, 60, 20] [] [2] = [0, 1, 3] := by
+    berufen 1000 [10, 0, 60, 20] [] [2] [] [] = some 0 ∧ nachrueckerReihe 1000 [10, 0, 60, 20] [] [2] [] = [0, 1, 3] := by
   decide
 
 /-! ## Einspruch gegen die ziffernmäßige Ermittlung (§ 79 Abs 2 bis 4) -/

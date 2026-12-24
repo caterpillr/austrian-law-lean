@@ -91,9 +91,9 @@ open EuWO.Nachruecken in
     **Antwort:** Nein, Sie bleiben in der Reihe (§ 81 Abs 3); erst wenn Sie ausdrücklich die Streichung verlangen
     (§ 81 Abs 4), werden Sie nicht mehr berufen. -/
 theorem frage_ablehnung :
-    nachrueckerReihe 1000 [10, 0, 60, 20] [] [] = [2, 0, 1, 3] ∧
-    berufen 1000 [10, 0, 60, 20] [] [] [2] = some 0 ∧
-    berufen 1000 [10, 0, 60, 20] [] [] [] = some 2 ∧
-    berufen 1000 [10, 0, 60, 20] [] [2] [] = some 0 := by decide
+    nachrueckerReihe 1000 [10, 0, 60, 20] [] [] [] = [2, 0, 1, 3] ∧
+    berufen 1000 [10, 0, 60, 20] [] [] [2] [] = some 0 ∧
+    berufen 1000 [10, 0, 60, 20] [] [] [] [] = some 2 ∧
+    berufen 1000 [10, 0, 60, 20] [] [2] [] [] = some 0 := by decide
 
 end AustrianLawLean.Fragen.EuropawahlAblauf

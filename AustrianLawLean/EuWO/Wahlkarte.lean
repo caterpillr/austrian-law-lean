@@ -111,6 +111,9 @@ Ein Rechtssatz zu den Antragsfristen oder zu den Nichtigkeitsgründen ist darunt
 * @nicht-modelliert 10001436/p28/abs6: Feststellung und Verwahrung bei der Gemeindewahlbehörde; wirkt nur über `hinterlegtGemeinde`.
 * @nicht-modelliert 10001436/p28/abs7: Statusabfrage der Wahlkarte.
 * @nicht-modelliert 10001436/p46/abs1: Wege der Ausübung (Wahllokal oder Übermittlung); die Folgen stehen in Abs 2 und 3.
+* @nicht-modelliert 10001436/p46/abs2/satz1-5: Weg der Übermittlung (Post, Überbringer, Kosten); ohne Frist, die nicht schon in Abs 3 steht.
+* @nicht-modelliert 10001436/p27/abs1/satz12: Inhalt des Ersuchens um den Besuch einer besonderen Wahlbehörde.
+* @nicht-modelliert 10001436/p27/abs1/satz13: Behördliche Bestätigung bei öffentlichem Gewahrsam.
 * @nicht-modelliert 10001436/p46/abs4: Erfassung und Verwahrung bei der Bezirkswahlbehörde.
 * @nicht-modelliert 10001436/p46/abs5: Übermittlung an die Sprengelwahlbehörden.
 * @nicht-modelliert 10001436/p46/abs6: Entgegennahme von 8 bis 17 Uhr bei der Bezirkswahlbehörde; die Grenze 17 Uhr steht in Z 5.
@@ -328,7 +331,8 @@ inductive Eingang where
 /-- § 46 Abs 3 Z 5: `.ja` heißt, der Nichtigkeitsgrund ist erfüllt. Offen bleiben die Abgabe bis 17.00 Uhr in
     einem Wahllokal, das nicht geöffnet war (Abs 2 verlangt die Öffnungszeiten, Z 5 nennt sie nicht), eine Abgabe
     in einem Wahllokal vor dem Wahltag und eine Hinterlegung nach dem zweiten Tag vor dem Wahltag (dann erfasst
-    die Feststellung des § 28 Abs 6 die Karte nicht mehr). `none` für Wahltage vor 2024.
+    die Feststellung des § 28 Abs 6 die Karte nicht mehr). **Annahme:** Die Eingabe hat keine Uhrzeit; eine Hinterlegung am zweiten Tag vor dem
+    Wahltag gilt als vor der Feststellung (nach 17.00 Uhr) erfolgt. `none` für Wahltage vor 2024.
     @key 10001436/p46/abs3/z5 -/
 def z5 (wahltag : Nat) (e : Eingang) : Option Wertung :=
   if wahltag < inkrafttreten then none
@@ -423,6 +427,7 @@ theorem nichtig_faelle (w : Nat) (h : inkrafttreten ≤ w) :
   refine ⟨?_, ?_, ?_⟩ <;> simp [nichtig, z5, h', bisSiebzehn, siebzehnUhr, e, e', g, g'] <;> rfl
 
 /-- § 46 Abs 2: die Weiterleitung aus dem Ausland, derselbe Wortlaut wie bei der Bundespräsidentenwahl.
+    **Annahme** (wie bei der Vorlage): Die Karte langt vor dem Wahltag bei der Stelle ein; spätere Eingänge prüft die Funktion nicht.
     @key 10001436/p46/abs2/satz6-7 -/
 def weiterleitung (wahltag einlangTag : Nat) (stelle : Auslandsstelle) (gewaehrleistet : Wertung)
     (inKenntnisGesetzt : Bool) : Option Weiterleitung :=
