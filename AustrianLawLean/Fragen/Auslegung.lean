@@ -74,12 +74,14 @@ open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
 /-- **Frage:** Gelten die Auslegungsregeln der §§ 6, 7 ABGB auch für das Bundesstraßen-Mautgesetz, also für öffentliches Recht?
     **Antwort:** Im Grundsatz ja, aber nicht für beide gleich gut belegt. Zu § 6: Der VwGH geht im öffentlichen Recht nach „den im ABGB normierten
     grundlegenden Regeln“ vor und nennt § 6 ABGB die „grundlegende Auslegungsregel“ (ständige Rechtsprechung seit 98/06/0240 vom 23. 2. 2001, dieser Stammrechtssatz mit
-    6 Entscheidungen; ECLI:AT:VWGH:2017:RA2014080056.L02 mit 2). Zu § 7: Nur der VfGH nennt ihn die „auch für den Bereich des öffentlichen
-    Rechtes geltende allgemeine Auslegungsregel“ (B54/72, 1972, und WI-3/49, 1950, je 1 Entscheidung), der VwGH erkennt die Analogie an (Ro 2026/12/0001).
-    Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Die Zahlen sind Untergrenzen. -/
+    6 Entscheidungen; ECLI:AT:VWGH:2017:RA2014080056.L02 mit 2). Zu § 7: Der VfGH nennt ihn die „auch für den Bereich des öffentlichen
+    Rechtes geltende allgemeine Auslegungsregel“ (B54/72, 1972, 1 Entscheidung; WI-3/49, 1950, füllt Lücken nach § 7), der VwGH erkennt die Analogie an (2012/04/0145, 4 Entscheidungen)
+    und zieht § 7 heran, um eine ausdrückliche Verjährungsregel des öffentlichen Rechts aus dem ABGB zu ergänzen (2011/08/0214, Ra 2021/03/0309). Die
+    natürlichen Rechtsgrundsätze (§ 7 Satz 2) nennt er als Mittel der Lückenfüllung (2000/16/0599, 1 Entscheidung), gegen eine klare Frist
+    helfen sie nicht (1647/63). Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Die Zahlen sind Untergrenzen. -/
 theorem frage_abgb_im_oeffentlichen_recht :
     belegt 6 geltungParagraph6Oeffentlich = true ∧ belegt 7 geltungParagraph6Oeffentlich = false ∧
-    belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by
+    belegt 4 geltungParagraph7Oeffentlich = true ∧ belegt 5 geltungParagraph7Oeffentlich = false := by
   decide
 
 open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
