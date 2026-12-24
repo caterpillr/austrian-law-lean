@@ -134,7 +134,7 @@ theorem rechnerisch_monateZuerst (a : Datum) (u : Option Datum) :
     rechnerisch .monateZuerst a u = fristendeAbDatum a u := by
   cases u <;> rfl
 
-/-- **Das Ende liegt nie vor dem rechnerischen Ende** (jeder Kalender, jede Lesart). -/
+/-- **Das Ende liegt nie vor dem rechnerischen Ende** (jeder Kalender, jede Lesart; ausgewiesen: aus `Fristende.ende_frueh_nie_frueher`). -/
 theorem fristende_nie_frueher (k : Fristkalender) (l : LesartReihenfolge) (a : Datum) (u : Option Datum) (r : Regel) :
     rechnerisch l a u ≤ (fristende k l a u r).frueh :=
   Fristende.ende_frueh_nie_frueher _ _ _
@@ -166,7 +166,8 @@ example : gewahrt argKalender ⟨2027, 7, 10⟩ (some ⟨2027, 7, 10⟩) ⟨2027
 theorem geltungsbeginn :
     rechtzeitig ⟨2019, 1, 1⟩ .keineWare (some ⟨2019, 1, 1⟩) ⟨2019, 1, 15⟩ = some .ja ∧
     rechtzeitig ⟨2018, 12, 31⟩ .keineWare (some ⟨2018, 12, 31⟩) ⟨2019, 1, 14⟩ = none ∧
-    rechtzeitig ⟨2019, 1, 1⟩ .keineWare (some ⟨1999, 12, 31⟩) ⟨2019, 1, 15⟩ = none := by decide +kernel
+    rechtzeitig ⟨2019, 1, 1⟩ .keineWare (some ⟨1999, 12, 31⟩) ⟨2019, 1, 15⟩ = none ∧
+    rechtzeitig ⟨2019, 1, 1⟩ .keineWare (some ⟨2000, 1, 1⟩) ⟨2019, 1, 15⟩ = some .ja := by decide +kernel
 
 /-- **Samstag, beidseitig:** Der 14. Tag nach Samstag, 10. Juli 2027 ist Samstag, der 24. Juli. Montag, 26. Juli ist rechtzeitig,
     Dienstag, 27. Juli nicht. Ohne Kalender (`Ruecktritt.fristendeAbDatum`) läge der Montag nach dem Ende. -/
