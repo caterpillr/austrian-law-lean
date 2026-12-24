@@ -1,0 +1,360 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
+/-!
+# NÖ Landes-Vertragsbedienstetengesetz (NÖ LVBG): Kündigung, Kündigungsfrist, Entlassung, Austritt
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer 20000667 (LGBl. 2300-52),
+Abruf vom 24. Dezember 2026 (Fassung vom 2026-12-24). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Dokumentnummern je Bestimmung in Klammern.
+
+Zitate:
+* **§ 61 Abs 1** (`LNO40078206`): „Der Dienstgeber kann ein Dienstverhältnis, das ununterbrochen ein Jahr gedauert hat, nur schriftlich
+  und mit Angabe des Grundes kündigen. Der einjährige Zeitraum verlängert sich auf zwei Jahre, wenn das Ausmaß der Wochenarbeitszeit
+  weniger als die Hälfte der für einen vollbeschäftigten Vertragsbediensteten vorgeschriebenen Arbeitszeit beträgt. Zeiten eines
+  Karenzurlaubes, Präsenz- und Zivildienstes sind bei Berechnung dieser Fristen nicht zu berücksichtigen.“
+* **§ 61 Abs 2** (Auszug, `LNO40078206`): „Ein Grund, der den Dienstgeber nach Ablauf der im Abs. 1 genannten Frist zur Kündigung
+  berechtigt, liegt insbesondere vor, […]“ (Aufzählung a bis i; die Aufzählung ist nicht erschöpfend).
+* **§ 62 Abs 1** (`LNO40006166`): „Die Kündigungsfrist beträgt für beide Teile nach einer Dauer des Dienstverhältnisses von weniger als
+  6 Monaten 1 Woche, 6 Monaten 2 Wochen, 1 Jahr 1 Monat, 2 Jahren 2 Monate, 5 Jahren 3 Monate, 10 Jahren 4 Monate, 15 Jahren 5 Monate.
+  Sie hat, wenn sie nach Wochen bemessen ist, mit dem Ablauf einer Woche, wenn sie nach Monaten bemessen ist, mit dem Ablauf eines
+  Kalendermonates zu enden. Bei der Berechnung der Kündigungsfrist ist § 40 Abs. 10 sinngemäß anzuwenden.“
+* **§ 40 Abs 10** (`LNO40071281`): „Dienstzeiten in Dienstverhältnissen zu einer Gebietskörperschaft sind, wenn zwischen Beendigung eines
+  solchen Dienstverhältnisses und der Aufnahme jeweils nicht mehr als sechs Wochen verstrichen sind und das jeweilige Dienstverhältnis
+  durch Kündigung seitens des Dienstgebers oder durch Zeitablauf aufgelöst wurde, der Dauer des Dienstverhältnisses im Sinne der Abs. 1
+  und 7 anzurechnen.“
+* **§ 60 Abs 4** (`LNO40084240`): „Eine entgegen den Vorschriften des § 61 ausgesprochene Kündigung ist rechtsunwirksam.“
+* **§ 63 Abs 1** (`LNO40058432`): „Das Dienstverhältnis kann, wenn es für bestimmte Zeit eingegangen wurde, vor Ablauf dieser Zeit, sonst
+  aber ohne Einhaltung einer Kündigungsfrist von jedem Teil aus wichtigen Gründen aufgelöst werden.“
+* **§ 63 Abs 2** (`LNO40058432`), Eingang: „Ein wichtiger Grund, der den Dienstgeber zur vorzeitigen Auflösung des Dienstverhältnisses
+  (Entlassung) berechtigt, liegt insbesondere vor, […]“ (Buchstaben a bis f).
+* **§ 63 Abs 2** (`LNO40058432`), Satz 2: „Der Ausspruch einer Entlassung gilt jedenfalls als unverzüglich, wenn er binnen 5 Werktagen
+  ab Kenntnis der jeweiligen Dienststellenleitung vom Entlassungsgrund erfolgt.“
+* **§ 63 Abs 5** (`LNO40058432`): „Ein wichtiger Grund, der den Dienstnehmer zur vorzeitigen Auflösung des Dienstverhältnisses (Austritt)
+  berechtigt, liegt insbesondere vor, wenn der Vertragsbedienstete zur Dienstleistung unfähig wird oder die Dienstleistung ohne Schaden
+  für seine Gesundheit nicht mehr fortsetzen kann.“
+
+* **§ 57 Abs 1** (`LNO40006160`, Auszug): „Der Vertragsbedienstete ist in ein unkündbares Dienstverhältnis zu übernehmen, wenn a) die
+  Dienstzeit zehn Jahre gedauert hat, […]“ (Voraussetzungen b bis d: Dienstprüfung, Dienstbeschreibung, Gesundheit; nicht modelliert).
+
+Nicht im Wortlaut dieses Moduls, aber in der Fassung gelesen: § 61 Abs 3 (Anfechtung binnen eines Monats nach Zugang bei Gericht),
+§ 63 Abs 6 (dasselbe für die Entlassung), § 63 Abs 3 (strafgerichtliches Urteil), § 60 Abs 1 lit a bis g (weitere Beendigungsgründe).
+
+## Geltungsbeginn
+
+Die Fassungen der geprüften Bestimmungen (RIS-Angaben „ab“ in der Liste der Bestimmungen, Abruf 24. 12. 2026):
+§ 61 seit 17. 6. 2025, § 62 seit 1. 1. 2015, § 63 seit 17. 8. 2021, § 60 seit 6. 1. 2026, § 40 seit 30. 1. 2024.
+Verglichen wurde der Wortlaut mit den Fassungen davor: § 61 Abs 1 und § 62 Abs 1 sind gleich geblieben (§ 61: nur Abs 2 lit i neu,
+seit 17. 6. 2025); § 63 Abs 2 Satz 2 und Abs 5 gleich seit 16. 8. 2021 (Vergleich mit 16. 8. 2021); § 40 Abs 10 gleich seit 29. 1. 2024.
+Eine Fassung vor 2015 gibt es unter dieser Gesetzesnummer nicht (Abfrage zum 31. 12. 2014: nichts gefunden). Für ältere Kündigungen
+sagt das Modell nichts (`none`), siehe `kuendigungsErgebnisAm`.
+
+## Lesarten
+
+* **Zählweise.** Die Dauer des Dienstverhältnisses ist eine Zahl **voller Monate** (Eingabe). Das Modell rechnet nicht mit Tagen
+  und Jahren; die Grenzen „6 Monate“, „1 Jahr“ und „2 Jahre“ liegen bei 6, 12 und 24 vollen Monaten (Lesart: „1 Jahr“ = 12 Monate).
+* **Anrechnung (§ 62 Abs 1 mit § 40 Abs 10).** Die Verweisung „sinngemäß“ übernimmt die Anrechnung vorheriger Dienstzeiten zur Kündigungsfrist.
+  Das Modell nimmt **eine** frühere Dienstzeit an (Eingabe), addiert ihre vollen Monate zur eigenen Dauer und liest „nicht mehr als sechs
+  Wochen“ als höchstens 42 Kalendertage. Ob eine Lücke von mehr als 42 Tagen oder eine Auflösung durch Austritt außerhalb der genannten
+  Fälle zählt, sagt der Text nicht; das Modell gibt dann `none` (nicht geregelt), nie die Dauer ohne die frühere Zeit.
+* **Schutzfrist des § 61 Abs 1.** Nur die **ununterbrochene** Dauer zählt. Die Eingabe ist ohne Karenz-, Präsenz- und Zivildienst.
+  Schweigt § 61 über eine kürzere Dauer, ist das Ergebnis `nichtGeregelt`, nicht „erlaubt“.
+* **Unwirksamkeit (§ 60 Abs 4).** Fehlt die Schriftform oder die Grundangabe, ist die Kündigung nach § 60 Abs 4 rechtsunwirksam. Liegt der
+  Grund (§ 61 Abs 2, nicht erschöpfend) nicht vor, sieht das Modell das ebenfalls als Verstoß gegen „die Vorschriften des § 61“ an (Lesart).
+* **Unkündbare Dienstverhältnisse (§ 57, § 60 Abs 2, § 61 Abs 2 lit f und g).** Lit f und g nennen „(unkündbar)“ ausdrücklich, die
+  übrigen Gründe nicht. Das Modell nimmt keine Lesart dazu vor: ist das Dienstverhältnis unkündbar, ist das Ergebnis `offen`.
+* **Unverzüglichkeit (§ 63 Abs 2 Satz 2).** Der Satz sagt, wann eine Entlassung „jedenfalls“ unverzüglich ist. Dass eine spätere Entlassung
+  unwirksam ist, sagt der Text nicht; das Modell behandelt die Unverzüglichkeit als Voraussetzung nur als Lesart und gibt bei späterem
+  Ausspruch `offen`, nie „nein“.
+* **Wichtiger Grund.** „insbesondere“ leitet Beispiele ein; die Aufzählung in § 63 Abs 2 lit a bis f und § 63 Abs 5 ist nicht erschöpfend.
+  Ob ein sonst nicht genannter Umstand ein wichtiger Grund ist, ist eine Wertung.
+
+## Rechtsprechung
+
+Abgefragt am 24. 12. 2026 mit `Vertragsbedienstetengesetz` in den Entscheidungstexten: OGH (Justiz) zehn Treffer, Vwgh und Vfgh je
+null. Die Treffer betreffen das Vertragsbedienstetengesetz 1948 des Bundes (etwa SZ 35/2 zur Vordienstzeitenverordnung des Bundes),
+nicht das NÖ LVBG. Sie werden höchstens als **Analogie** für die Anrechnung herangezogen. Zu § 61 und § 62 des NÖ LVBG gibt es in den
+Rechtssätzen keinen Treffer (`Landes-Vertragsbedienstetengesetz § 61` und `§ 62`, Justiz und Vwgh, je null Treffer). Die Suche in
+den Justiz-Entscheidungstexten ist für neuere Entscheidungen lückenhaft (RIS-Warnung zur Norm im Suchwort); eine Suche mit
+`--suchworte` nach dem Landesgesetz ist nicht durchgeführt. Offen bleibt damit, wie Gerichte die Anrechnung nach § 40 Abs 10 für die
+Kündigungsfrist auslegen.
+
+## Befunde
+
+* **Die Staffel ist monoton** (`frist_monoton`): Eine längere Dauer verkürzt die Kündigungsfrist nie.
+* **Anrechnung nur bei den drei Voraussetzungen** (`luecke_grenze`, `austritt_vordienst_nicht_geregelt`): Lücke bis 42 Kalendertage,
+  Gebietskörperschaft, Auflösung durch Kündigung oder Zeitablauf. Sonst bleibt die Anrechnung `none`.
+* **Schweigen ist nicht erlaubt.** Liegt der Fall außerhalb des § 61 Abs 1, sagt das Modell `nichtGeregelt`, nie `wirksam`
+  (`nichtGeregelt_ist_nicht_wirksam`).
+* **Schriftform und Grund sind getrennte Voraussetzungen.** Eine Kündigung ohne Schriftform ist unwirksam, auch wenn der Grund feststeht
+  (`ohneSchriftform_unwirksam`).
+* **Entlassung: der Grund ist eine Wertung, die Unverzüglichkeit eine Lesart.** Bei fünf Werktagen oder weniger ist die Unverzüglichkeit
+  `ja`, danach `offen`; sie wird nie `nein`, nur weil die Frist überschritten ist (`spaet_ist_offen`).
+* **Austritt.** Dienstunfähigkeit ist ein Beispiel für einen wichtigen Grund; ohne sie bleibt der Austritt `offen`, nicht `nein`
+  (`austritt_ohne_beispiel_offen`).
+
+## Nicht modelliert
+
+* § 61 Abs 2 lit a bis i: die einzelnen Kündigungsgründe, außer dem allgemeinen Grund (Wertung).
+* § 61 Abs 3 und § 63 Abs 6 (Anfechtung binnen eines Monats nach Zugang): Fristberechnung mit dem Kalender (`Grundlagen/Fristende`),
+  nicht in diesem Modul.
+* § 62 Abs 2 (Sonderurlaub während der Kündigungsfrist, mindestens ein Fünftel der Wochenarbeitszeit): ein Anspruch in Stunden, nicht hier.
+* § 63 Abs 3 (strafgerichtliches Urteil, Rechtskraft) und § 63 Abs 4 (Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
+* § 60 Abs 1 lit a bis g (einverständliche Lösung, Pensionsalter, Tod): nur die Kündigung ist hier modelliert.
+* § 57 (Übernahme in das unkündbare Dienstverhältnis: zehn Jahre, Dienstprüfung, Dienstbeschreibung „Durchschnitt“, Gesundheit): die
+  Übernahme ist nicht modelliert; das Modell nimmt die Lage als Eingabe (`unkuendbar`).
+* § 60a (Ersatz der Aus- und Weiterbildungskosten bei Beendigung): eigenes Vorhaben, Freigrenze 2 500 Euro und Sechzigstel-Staffel.
+* § 40 Abs 1 bis 9 (Entgelt bei Dienstverhinderung), § 25 Abs 3 (Entschädigung nach unwirksamer Kündigung): nicht Gegenstand dieses Moduls.
+-/
+
+-- Modultabelle: §§ 61, 62, 40 Abs 10, 60 Abs 4, 63 NÖ LVBG (Kündigung, Frist, Entlassung, Austritt) | `frist_grenzen`, `frist_monoton`, `beispiel_anrechnung`, `ohneSchriftform_unwirksam`
+
+namespace AustrianLawLean.NOeLVBG.Kuendigung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Kündigungsfrist nach § 62 Abs 1: in Wochen (endet mit dem Ablauf einer Woche) oder in Monaten (endet mit dem Ablauf eines
+Kalendermonates). -/
+inductive Frist where
+  /-- Frist in Wochen. -/
+  | wochen (n : Nat)
+  /-- Frist in Monaten. -/
+  | monate (n : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 62 Abs 1 Satz 1: Kündigungsfrist nach der Dauer des Dienstverhältnisses in vollen Monaten (Lesart, siehe Kopf). -/
+def kuendigungsfrist (monate : Nat) : Frist :=
+  if monate < 6 then .wochen 1
+  else if monate < 12 then .wochen 2
+  else if monate < 24 then .monate 1
+  else if monate < 60 then .monate 2
+  else if monate < 120 then .monate 3
+  else if monate < 180 then .monate 4
+  else .monate 5
+
+/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart, siehe Kopf): ein Monat ist voll, wenn `beginn` um so viele Monate
+(Monatsende nach `Datum.plusMonate`) verschoben nicht nach `ende` liegt. Die Suche reicht bis 400 Monate. -/
+def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
+  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)) ende)).length
+
+/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1 bzw. Parallele). -/
+def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
+  kuendigungsfrist (vollendeteMonate beginn ende)
+
+/-- Grenzen der Monatszählung mit Datum: am 14. Juli ist die Frist vom 15. Jänner noch fünf Monate alt, am 15. Juli sechs. -/
+theorem monate_grenze_datum :
+    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
+  decide
+
+/-- Monatsende: vom 31. Jänner ist am 29. Februar 2020 ein voller Monat (Klemmregel von `Datum.plusMonate`, Lesart). -/
+theorem monatsende_datum :
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 := by
+  decide
+
+/-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
+def Frist.rang : Frist → Nat
+  | .wochen n => n
+  | .monate m => 100 + m
+
+/-- § 40 Abs 10 („Dienstzeiten … anzurechnen“): eine frühere Dienstzeit bei einer Gebietskörperschaft. Alle Angaben sind Eingaben. -/
+structure Vordienst where
+  /-- Volle Monate des früheren Dienstverhältnisses. -/
+  monate : Nat
+  /-- Kalendertage zwischen Beendigung des früheren und Aufnahme des jetzigen Dienstverhältnisses. -/
+  luecke : Nat
+  /-- Das frühere Dienstverhältnis stand bei einer Gebietskörperschaft. -/
+  gebietskoerperschaft : Bool
+  /-- Das frühere Dienstverhältnis wurde durch Kündigung des Dienstgebers oder durch Zeitablauf aufgelöst. -/
+  kuendigungOderZeitablauf : Bool
+
+/-- „nicht mehr als sechs Wochen“: höchstens 42 Kalendertage (Lesart). -/
+def Vordienst.anrechenbar (v : Vordienst) : Bool :=
+  v.gebietskoerperschaft && v.kuendigungOderZeitablauf && decide (v.luecke ≤ 42)
+
+/-- Kündigungsfrist mit Anrechnung nach § 62 Abs 1 mit § 40 Abs 10. Ohne frühere Dienstzeit gilt die eigene Dauer. Ist die frühere
+Dienstzeit nicht anrechenbar, schweigt der Text über sie: das Ergebnis ist `none` (nicht geregelt), nie die eigene Dauer allein. -/
+def fristMitAnrechnung (eigene : Nat) : Option Vordienst → Option Frist
+  | none => some (kuendigungsfrist eigene)
+  | some v => if v.anrechenbar then some (kuendigungsfrist (eigene + v.monate)) else none
+
+/-- Dauer, ab der § 61 Abs 1 eine Kündigung an Schriftform und Grund bindet: ein Jahr, bei weniger als halber Arbeitszeit zwei Jahre. -/
+def schutzfristMonate (teilzeitUnterHaelfte : Bool) : Nat :=
+  if teilzeitUnterHaelfte then 24 else 12
+
+/-- Eine Kündigung des Dienstgebers (§ 61 Abs 1 mit § 60 Abs 4). Ohne Voreinstellung: jede Angabe ist Pflicht. -/
+structure Kuendigung where
+  /-- Ununterbrochene Dauer des Dienstverhältnisses in vollen Monaten, ohne Karenz-, Präsenz- und Zivildienst. -/
+  dauerMonate : Nat
+  /-- Wochenarbeitszeit weniger als die Hälfte der Vollbeschäftigung. -/
+  teilzeitUnterHaelfte : Bool
+  /-- Schriftlich ausgesprochen. -/
+  schriftlich : Bool
+  /-- Mit Angabe des Grundes. -/
+  grundAngegeben : Bool
+  /-- In ein unkündbares Dienstverhältnis übernommen (§ 57; die Übernahme selbst ist nicht modelliert). -/
+  unkuendbar : Bool
+  /-- Ob der Kündigungsgrund vorliegt (§ 61 Abs 2, nicht erschöpfend): eine Wertung. -/
+  grundVorliegend : Wertung
+
+/-- Ergebnis für eine Kündigung des Dienstgebers. `nichtGeregelt` heißt: § 61 Abs 1 erfasst die Kündigung noch nicht
+(weniger als die Schutzfrist); es heißt nicht „erlaubt“. -/
+inductive Ergebnis where
+  /-- § 61 Abs 1 erfasst den Fall nicht (Dauer unter der Schutzfrist). -/
+  | nichtGeregelt
+  /-- Rechtsunwirksam nach § 60 Abs 4 (fehlende Schriftform, fehlende Grundangabe, oder der Grund liegt nicht vor). -/
+  | unwirksam
+  /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen. -/
+  | wirksam
+  /-- Der Grund ist eine offene Wertung. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Schnittstelle: `offen` ist der einzige nicht entschiedene Ausgang. -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
+
+/-- § 61 Abs 1 mit § 60 Abs 4. Reihenfolge: erst die Schutzfrist (sonst `nichtGeregelt`), dann Form und Angabe (feststehend, daher
+vor der Wertung), dann die Lage des unkündbaren Dienstverhältnisses (Lesart: `offen`, § 61 Abs 2 lit f und g nennen nur dort den
+Fall), dann der Grund. -/
+def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
+  if k.dauerMonate < schutzfristMonate k.teilzeitUnterHaelfte then .nichtGeregelt
+  else if !k.schriftlich || !k.grundAngegeben then .unwirksam
+  else if k.unkuendbar then .offen
+  else match k.grundVorliegend with
+    | .ja => .wirksam
+    | .nein => .unwirksam
+    | .offen => .offen
+
+/-- Entlassung (§ 63 Abs 2 Satz 2): binnen fünf Werktagen ab Kenntnis gilt der Ausspruch `jedenfalls als unverzüglich`. Eingabe ist
+die Zahl der Werktage, die der Aufrufer aus dem Kalender bestimmt. Danach bleibt die Frage `offen` (Lesart, nicht „nein“). -/
+def unverzueglich (werktage : Nat) : Wertung :=
+  if werktage ≤ 5 then .ja else .offen
+
+/-- Entlassung: der wichtige Grund (Wertung) und die Unverzüglichkeit (Lesart) zusammen. -/
+def entlassungsErgebnis (grund : Wertung) (werktage : Nat) : Wertung :=
+  Wertung.und grund (unverzueglich werktage)
+
+/-- Austritt (§ 63 Abs 5): Dienstunfähigkeit ist ein ausdrücklich genannter Fall (`insbesondere`); ohne ihn schweigt der Text
+über andere Gründe, und das Ergebnis ist `offen`. -/
+def austrittBegruendet (dienstunfaehig : Bool) : Wertung :=
+  if dienstunfaehig then .ja else .offen
+
+/-- Der Stichtag `JJJJMMTT`, bis zu dem die Fassungen verglichen sind (Geltungsbeginn im Kopf): vor dem 16. 6. 2025 sagt das Modell nichts. -/
+def geprueftAb : Nat := 20250616
+
+/-- Ergebnis zu einem Stichtag: vor dem geprüften Zeitraum `none` (nicht geprüft), sonst das Ergebnis des Wortlauts. -/
+def kuendigungsErgebnisAm (stichtag : Nat) (k : Kuendigung) : Option Ergebnis :=
+  if stichtag < geprueftAb then none else some (kuendigungsErgebnis k)
+
+/-! ## Sätze -/
+
+/-- Die Grenzen der Staffel beidseitig: der letzte Wert noch in der kürzeren Frist, der erste in der nächsten (§ 62 Abs 1). -/
+theorem frist_grenzen :
+    kuendigungsfrist 5 = .wochen 1 ∧ kuendigungsfrist 6 = .wochen 2 ∧
+    kuendigungsfrist 11 = .wochen 2 ∧ kuendigungsfrist 12 = .monate 1 ∧
+    kuendigungsfrist 23 = .monate 1 ∧ kuendigungsfrist 24 = .monate 2 ∧
+    kuendigungsfrist 59 = .monate 2 ∧ kuendigungsfrist 60 = .monate 3 ∧
+    kuendigungsfrist 119 = .monate 3 ∧ kuendigungsfrist 120 = .monate 4 ∧
+    kuendigungsfrist 179 = .monate 4 ∧ kuendigungsfrist 180 = .monate 5 := by
+  decide
+
+/-- Monotonie: eine längere Dauer verkürzt die Kündigungsfrist nie (Rangordnung `Frist.rang`). -/
+theorem frist_monoton (a b : Nat) (h : a ≤ b) :
+    (kuendigungsfrist a).rang ≤ (kuendigungsfrist b).rang := by
+  unfold kuendigungsfrist
+  repeat' split
+  all_goals simp only [Frist.rang]
+  all_goals omega
+
+/-- Ausgewiesen: Ohne die frühere Dienstzeit gilt die eigene Dauer, und das Ergebnis ist die Staffel (Definition). -/
+theorem frist_ohne_vordienst (n : Nat) : fristMitAnrechnung n none = some (kuendigungsfrist n) := rfl
+
+/-- Die Anrechnung hebt die Frist nie unter die eigene Dauer: eine anrechenbare frühere Dienstzeit verlängert die Dauer (§ 40 Abs 10). -/
+theorem anrechnung_nie_kuerzer (n : Nat) (v : Vordienst) (h : v.anrechenbar = true) :
+    fristMitAnrechnung n (some v) = some (kuendigungsfrist (n + v.monate)) := by
+  unfold fristMitAnrechnung
+  simp [h]
+
+/-- Grenze der Lücke: 42 Kalendertage sind noch anrechenbar, 43 nicht mehr. -/
+theorem luecke_grenze :
+    (Vordienst.anrechenbar { monate := 12, luecke := 42, gebietskoerperschaft := true, kuendigungOderZeitablauf := true } = true) ∧
+    (Vordienst.anrechenbar { monate := 12, luecke := 43, gebietskoerperschaft := true, kuendigungOderZeitablauf := true } = false) := by
+  decide
+
+/-- Nicht anrechenbar, weil die Auflösung durch Austritt erfolgte: das Ergebnis ist `none`, nie die eigene Dauer. -/
+theorem austritt_vordienst_nicht_geregelt :
+    fristMitAnrechnung 30 (some { monate := 12, luecke := 0, gebietskoerperschaft := true, kuendigungOderZeitablauf := false }) = none := by
+  decide
+
+/-- Beispiel mit Anrechnung, das alle Annahmen erfüllt: 10 Monate eigene Dauer, 14 Monate früher bei einem Land, Lücke 30 Tage,
+durch Kündigung beendet, ergeben 24 Monate und damit zwei Monate Frist (nicht 1 Monat). -/
+theorem beispiel_anrechnung :
+    fristMitAnrechnung 10 (some { monate := 14, luecke := 30, gebietskoerperschaft := true, kuendigungOderZeitablauf := true })
+      = some (.monate 2) := by
+  decide
+
+/-- Schutzfrist: ein Jahr (12 Monate) bei voller, zwei Jahre (24 Monate) bei halber Arbeitszeit. -/
+theorem schutzfrist_grenzen :
+    schutzfristMonate false = 12 ∧ schutzfristMonate true = 24 := by
+  decide
+
+/-- Vor der Schutzfrist schweigt § 61 Abs 1: `nichtGeregelt`, nie `wirksam` oder `unwirksam`. -/
+theorem nichtGeregelt_ist_nicht_wirksam (k : Kuendigung) (h : k.dauerMonate < schutzfristMonate k.teilzeitUnterHaelfte) :
+    kuendigungsErgebnis k = .nichtGeregelt := by
+  unfold kuendigungsErgebnis
+  simp [h]
+
+/-- Ohne Schriftform ist die Kündigung unwirksam, auch wenn der Grund feststeht (§ 60 Abs 4). -/
+theorem ohneSchriftform_unwirksam (k : Kuendigung) (h : k.schriftlich = false)
+    (hd : schutzfristMonate k.teilzeitUnterHaelfte ≤ k.dauerMonate) :
+    kuendigungsErgebnis { k with grundVorliegend := .ja } = .unwirksam := by
+  unfold kuendigungsErgebnis
+  have : ¬ (k.dauerMonate < schutzfristMonate k.teilzeitUnterHaelfte) := by omega
+  simp [this, h]
+
+/-- Beispiel, das alle Annahmen erfüllt: 14 Monate, Vollzeit, schriftlich mit Grund, Grund liegt vor: wirksam. -/
+theorem beispiel_wirksam :
+    kuendigungsErgebnis { dauerMonate := 14, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := true, unkuendbar := false, grundVorliegend := .ja } = .wirksam := by
+  decide
+
+/-- Beispiel für `unwirksam` durch fehlenden Grund: 14 Monate, schriftlich, Grund nicht vorliegend (§ 60 Abs 4 mit § 61 Abs 2). -/
+theorem beispiel_unwirksam_grund :
+    kuendigungsErgebnis { dauerMonate := 14, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := true, unkuendbar := false, grundVorliegend := .nein } = .unwirksam := by
+  decide
+
+/-- Beispiel für `offen`: 14 Monate, schriftlich mit Grund, Grund ist eine offene Wertung. -/
+theorem beispiel_offen :
+    kuendigungsErgebnis { dauerMonate := 14, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := true, unkuendbar := false, grundVorliegend := .offen } = .offen := by
+  decide
+
+/-- Halbe Arbeitszeit verlängert die Schutzfrist: 14 Monate reichen dann noch nicht (`nichtGeregelt`). -/
+theorem teilzeit_verlaengert :
+    kuendigungsErgebnis { dauerMonate := 14, teilzeitUnterHaelfte := true, schriftlich := false, grundAngegeben := false, unkuendbar := false, grundVorliegend := .nein } = .nichtGeregelt := by
+  decide
+
+/-- Entlassung: am fünften Werktag ist die Unverzüglichkeit `ja`, am sechsten bleibt sie `offen` (nicht `nein`). -/
+theorem unverzueglich_grenze : unverzueglich 5 = .ja ∧ unverzueglich 6 = .offen := by
+  decide
+
+/-- Späte Entlassung wird nie `nein` allein durch die Zeit (Lesart). -/
+theorem spaet_ist_offen (grund : Wertung) (h : grund = .ja) :
+    entlassungsErgebnis grund 6 = .offen := by
+  subst h
+  decide
+
+/-- Austritt ohne den genannten Fall bleibt `offen`, nicht `nein`. -/
+theorem austritt_ohne_beispiel_offen : austrittBegruendet false = .offen := by
+  decide
+
+/-- Vor dem geprüften Zeitraum sagt das Modell nichts: `none`, nie ein Ergebnis aus der heutigen Fassung. -/
+theorem vor_pruefzeitraum_none (k : Kuendigung) : kuendigungsErgebnisAm 20240101 k = none := by
+  simp [kuendigungsErgebnisAm, geprueftAb]
+
+/-- Ab dem geprüften Zeitraum gilt der Wortlaut: das Ergebnis ist das aus `kuendigungsErgebnis`. -/
+theorem ab_pruefzeitraum_wortlaut (k : Kuendigung) : kuendigungsErgebnisAm 20260101 k = some (kuendigungsErgebnis k) := by
+  simp [kuendigungsErgebnisAm, geprueftAb]
+
+end AustrianLawLean.NOeLVBG.Kuendigung
