@@ -561,6 +561,7 @@ theorem quartale81_lesarten :
     quartalsberichte81 heute 2 [1, 2, 7, 10] = some .offen ∧
     quartalsberichte81 heute 2 [] = some .nein ∧
     quartalsberichte81 heute 0 [] = none ∧
+    quartalsberichte81 heute 12 [1, 4, 7, 10] = some .ja ∧
     quartalsberichte81 heute 13 [] = none := by decide
 
 /-- Geschäftsjahr 2015 oder früher: keine Antwort; das erste nach dem 31. Dezember 2015 schon. -/

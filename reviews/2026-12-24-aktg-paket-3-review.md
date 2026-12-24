@@ -219,3 +219,38 @@ Nicht gemacht.
 19. K4: ‚Nicht modelliert‘ zu § 262.
 20. K4: Fassungsangabe zu § 93 Abs 1.
 21. K4: Vorstand als ‚geschaeftsfuehrer‘ undokumentiert.
+
+## Erledigung
+
+Stand 24. Dezember 2026, Commit a3ce1a5bb. Alle 21 Befunde wurden am Normtext bzw. an der Entscheidung geprüft und halten.
+
+1. `aufzufordern78h` filtert mit `aufforderungsgrund78h` auf Mängel nach § 78f Abs 2 und 3 samt Vorgaben nach Abs 4; die Gegenfälle stehen in `aufforderung78h_nur_format_und_metadaten`.
+2. Alle Funktionen der §§ 78a bis 78e fragen nach der Börsennotierung; sonst `nichtGeregelt` bzw. keine Antwort (`nicht_boersennotiert_78a_bis_e`).
+3. `zahlungZulaessig78b` rechnet die zulässige Abweichung über `abweichungZulaessig78a` (`abweichung78b_erlaubt`).
+4. `wirkungGegenDritte74` mit drei Stufen und dem Ergebnis `Aussenwirkung74` (`wirkung74_stufen`, `wirkung74_monoton`). 6Ob35/19v (Privatstiftung) nennt im Volltext § 74 Abs 2 AktG und § 20 Abs 2 GmbHG; RS0019708 steht als Spannung (Gerichte). `AktG.AufsichtsratAufgaben` und die Frage sind angepasst.
+5. Eigener AG-Fall für Z 9: nur leitende Angestellte, für den Vorstand `nichtGeregelt` (`z9_nur_leitende`).
+6. Die Funktionen zu § 79 verlangen den Beginn des Geschäftsjahrs, davor keine Antwort (`wettbewerb79_geschaeftsjahr`).
+7. Der Überblick nach § 78c Abs 1 Satz 2 wird immer verlangt (`bericht78c_ohne_ehemalige`).
+8. § 78 Abs 1 Satz 2: `offen`, wenn die zwei Lesarten auseinandergehen (`angemessen78_versorgung_lesarten`).
+9. § 95 Abs 6 als Rückwärtsfrist nach den Fristregeln des Projekts, an einem freien Tag `offen` (`optionen95_beispiele`).
+10. `quartalsberichte81` rechnet Kalender- und Geschäftsjahresquartale; bei Abweichung `offen` (`quartale81_lesarten`).
+11. `amtNotvorstand76` rechnet das Ende des Amtes mit Behebung des Mangels.
+12. Die Werktagsrechnung nutzt `AktG.FormKonzern.werktag13`; die eigenen Helfer sind gestrichen.
+13. `kreditZulaessig80` liest die Art der Zustimmung; eine Vorauszustimmung trägt höchstens drei Monate (`kredit80_vorauszustimmung`).
+14. `reihungBeachtet87` und `nochVorzuschiessen68` sind gestrichen und als nicht modelliert markiert; `beschraenkungGegenDritte74` bleibt als Wortlautlesart.
+15. Die fünf Gegenfälle stehen als Sätze bei den Befunden 1, 2, 3, 6 und 7.
+16. Eine Spannung mit Art (Gerichte); die übrigen Einträge stehen unter Wortlautfragen oder Annahmen.
+17. § 13 Abs 6 sagt nur etwas zum Samstag; Sonntag und Feiertag sind als Annahme bezeichnet.
+18. Die drei Fragen beginnen mit klarem Ja, Nein oder ‚Meist nein‘ und sind in der Sie-Form; neu ist `frage_vorstand_konkurrenz` (§ 79). `Grundzuege` § 75 rechnet die Abberufung nicht, daher keine Abberufungsfrage.
+19. Die Sammelzeilen zu § 262 sind aufgeteilt; der Verweis auf § 262 Abs 33 und `AktG.Inhaberaktien` ist ergänzt.
+20. § 93 Abs 1 Satz 1 und 2 verglichen (Fassung ab 1. August 2009 und geltende, `NOR40109230`): wortgleich; der Modulkopf sagt das.
+21. Der Doc-Text zu `ergaenzung89` nennt, dass der Vorstand als `geschaeftsfuehrer` einzusetzen ist.
+
+**Offen:** `GmbHG.Vertretung18` antwortet bei erkanntem Missbrauch ohne Zusammenwirken weiter `offen` (RS0016733 gegen RS0026587). Weil 6Ob35/19v auch § 20 Abs 2 GmbHG nennt,
+könnte das zu vorsichtig sein; das wäre gesondert zu prüfen. Kein Gate und kein Vollbau.
+
+**Mutation:** Geänderte und neue Definitionen (ohne die nur umgebauten Werktagshelfer außer `werktagBis87`, `werktagVor87`): 272 gültige Mutanten, nach zwei
+ergänzten Fällen 263 getötet, 9 überlebt. Die Überlebenden ändern kein Ergebnis: vertauschte Argumente von `Wertung.und` (`angemessen78` dreimal,
+`verstoss79`), Höchstschritte der Werktagssuche (`veroeffentlichungsfrist78b`, `werktagVor87`, je zwei) und gleich lange Fristen in `datenNochOeffentlich78c`.
+Ergänzt wurden der Geschäftsjahresbeginn im Dezember (`quartale81_lesarten`) und `ohne_zustimmung_stufen`. Für `aufzufordern78h`, `amtNotvorstand76` und
+`verjaehrung79` gab es keinen gültigen Mutanten; dort prüfen nur die Sätze.

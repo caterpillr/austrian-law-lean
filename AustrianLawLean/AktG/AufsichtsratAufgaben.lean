@@ -303,6 +303,11 @@ theorem ohne_zustimmung_bleibt_gueltig (tag : Datum) (h : Datum.lt tag beginn95 
     ohneZustimmungGegenDritte95 tag .nein .nein = some .bindet := by
   simp [ohneZustimmungGegenDritte95, h, wirkungGegenDritte74, giltAb, h74]
 
+/-- Gewusst oder aufgedrängt und bloß durch Nachfragen erfahrbar sind verschiedene Stufen. -/
+theorem ohne_zustimmung_stufen :
+    ohneZustimmungGegenDritte95 heute .ja .nein = some .schwebendUnwirksam ∧
+    ohneZustimmungGegenDritte95 heute .nein .ja = some .offen := by decide
+
 /-- Berichte: Vorsitzender, einzelnes Mitglied, Ablehnung. -/
 theorem bericht95_beispiele :
     berichtsverlangen95 heute .aufsichtsrat .angelegenheitDerGesellschaft true false 6 0 = some .besteht ∧
