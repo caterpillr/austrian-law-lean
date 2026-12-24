@@ -24,15 +24,14 @@ theorem frage_strafe_zahlen :
   decide +kernel
 
 /-- **Frage:** Ich kann meine Finanzstrafe von 5 000 Euro nicht zahlen. Am 1. Dezember 2026 kam die Aufforderung, 20 Tage Ersatzfreiheitsstrafe anzutreten. Muss ich ins Gefängnis?
-    **Antwort:** Nicht unbedingt. Sie können stattdessen gemeinnützig arbeiten, vier Stunden je Tag, hier 80 Stunden (§ 179 Finanzstrafgesetz, § 3a Strafvollzugsgesetz). Teilen Sie das der Finanzstrafbehörde innerhalb der Frist für den Antritt mit. Diese beträgt einen Monat ab Zustellung; warten Sie nicht auf die Verlängerung wegen der Feiertage, sondern schreiben Sie bis 31. Dezember 2026.
+    **Antwort:** Nicht unbedingt. Sie können stattdessen gemeinnützig arbeiten, vier Stunden je Tag, hier 80 Stunden (§ 179 Finanzstrafgesetz, § 3a Strafvollzugsgesetz). Teilen Sie das der Finanzstrafbehörde innerhalb der Frist für den Antritt mit. Diese beträgt einen Monat ab Zustellung; ob sie sich wegen der Feiertage verlängert, ist unklar. Schreiben Sie daher bis 31. Dezember 2026.
     Ab Ihrer Mitteilung haben Sie einen Monat Zeit, sich mit einer geeigneten Einrichtung zu einigen und das der Behörde zu melden; bei der Suche hilft auf Ihr Ersuchen eine Vermittlungsstelle. Gelingt das nicht, läuft die Frist für den Antritt weiter. Jede Zahlung verkürzt die Haft: Zahlen Sie 1 250 Euro, bleiben 15 Tage. Sind Sie so krank, dass Haft nicht möglich ist, oder schwanger,
     muss die Behörde aufschieben; gefährdet die Haft Ihren Arbeitsplatz oder den Unterhalt der Familie, kann sie es auf Antrag. Lehnt sie ab, können Sie binnen eines Monats Beschwerde an das Bundesfinanzgericht erheben. Der Antrag allein stoppt den Vollzug nicht. -/
 theorem frage_ersatzhaft_abwenden :
-    let k := AVG.Fristen.kalender2026
     let e := Strafvollzug.musterErsatz
     let g : Strafvollzug.Gruende := ⟨.ja, .nein, .nein, .nein⟩
     StVG.Strafzeit.gemeinnuetzigeStunden 20 = 80 ∧ Strafvollzug.nochZuVollziehen { e with leistungsstunden := 80 } = 0 ∧ Strafvollzug.nochZuVollziehen { e with bezahltCent := 125000 } = 15 * 24 ∧
-    Strafvollzug.leistungsstand k true ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ none ⟨2026, 12, 30⟩ = .einvernehmenBis ⟨2027, 2, 1⟩ ∧ Strafvollzug.antrittBis k ⟨2026, 12, 1⟩ = ⟨2027, 1, 4⟩ ∧ Strafvollzug.aufschubAufAntrag true g = .ermessen ∧ Strafvollzug.aufschubAufAntrag false g = .keinAntrag ∧ Strafvollzug.aufschiebendeWirkung false .ja .nein = .nein := by
+    Strafvollzug.leistungsstand true ⟨2026, 12, 1⟩ ⟨2026, 12, 30⟩ none ⟨2026, 12, 30⟩ = .einvernehmenBis ⟨2027, 1, 30⟩ ∧ Strafvollzug.antrittBis ⟨2026, 12, 1⟩ = ⟨2027, 1, 1⟩ ∧ Strafvollzug.aufschubAufAntrag true g = .ermessen ∧ Strafvollzug.aufschubAufAntrag false g = .keinAntrag ∧ Strafvollzug.aufschiebendeWirkung false .ja .nein = .nein := by
   decide +kernel
 
 /-- **Frage:** Ich habe gegen die Entscheidung des Bundesfinanzgerichts Revision an den Verwaltungsgerichtshof erhoben. Kann ich trotzdem zum Antritt der Ersatzfreiheitsstrafe geholt werden?
@@ -40,7 +39,7 @@ theorem frage_ersatzhaft_abwenden :
     Gerichtshof gibt Ihrer Revision auf Antrag aufschiebende Wirkung. Weisen Sie die Finanzstrafbehörde auf die Revision hin. -/
 theorem frage_haft_trotz_revision :
     let l := { Strafvollzug.musterLage with hoechstgericht := true, heute := ⟨2026, 12, 29⟩ }
-    let s := Strafvollzug.schritt AVG.Fristen.kalender2026
+    let s := Strafvollzug.schritt
     s l = .zuwarten ∧ s { l with hoechstgericht := false } = .vorfuehren ∧ s { l with gruende := { l.gruende with flucht := .ja } } = .vorfuehren ∧ s { l with gruende := { l.gruende with flucht := .ja, geordnetMitWohnsitz := true } } = .zuwarten := by
   decide +kernel
 
@@ -59,7 +58,7 @@ theorem frage_strafe_geerbt :
 theorem frage_finanzstrafe_getilgt :
     let a : Tilgung.Bestrafung := ⟨false, ⟨2021, 6, 1⟩, some ⟨2021, 12, 10⟩⟩
     let neu : Tilgung.Bestrafung := ⟨true, ⟨2025, 3, 3⟩, some ⟨2025, 4, 1⟩⟩
-    Tilgung.tilgungsenden [a] = [some ⟨2026, 12, 10⟩] ∧ Tilgung.getilgt (some ⟨2026, 12, 10⟩) ⟨2026, 12, 24⟩ = true ∧ Tilgung.tilgungsenden [a, neu] = [some ⟨2028, 4, 1⟩, some ⟨2028, 4, 1⟩] ∧ Tilgung.tilgungsenden [{ a with erledigt := none }] = [none] ∧
+    Tilgung.tilgungsenden [a] = some [some ⟨2026, 12, 10⟩] ∧ Tilgung.getilgt (some ⟨2026, 12, 10⟩) ⟨2026, 12, 24⟩ = .ja ∧ Tilgung.tilgungsenden [a, neu] = some [some ⟨2028, 4, 1⟩, some ⟨2028, 4, 1⟩] ∧ Tilgung.tilgungsenden [{ a with erledigt := none }] = some [none] ∧
     Tilgung.loeschung false none (some ⟨2026, 12, 10⟩) none = .spaetestens ⟨2028, 12, 10⟩ := by
   decide +kernel
 
@@ -73,7 +72,7 @@ theorem frage_gnadenansuchen :
 /-- **Frage:** Ich war 2022 zehn Tage in Untersuchungshaft der Finanzstrafbehörde, am 10. März 2023 wurde das Verfahren eingestellt. Bekomme ich etwas dafür?
     **Antwort:** Grundsätzlich ja: Der Bund muss Ihnen den Schaden und eine angemessene Entschädigung für die Haft zahlen (§ 188 Finanzstrafgesetz). Einen festen Betrag je Tag nennt das Gesetz nicht. Nichts bekommen Sie, wenn Sie den Verdacht absichtlich herbeigeführt haben oder nur wegen Zurechnungsunfähigkeit nicht bestraft wurden, und für Hafttage, die auf eine andere Strafe angerechnet wurden; weniger oder nichts kann es werden, wenn Sie an der Haft mitschuldig sind oder voller Ersatz nach den Gründen der Haft
     und der Einstellung unangemessen wäre. Es eilt: Der Anspruch verjährt mit Ablauf des 31. Dezember 2026. Vor der Klage müssen Sie den Bund schriftlich auffordern, zu Handen der Finanzprokuratur, und dieser hat sechs Monate Zeit für die Antwort. Ob die Aufforderung die Verjährung aufhält, sagt das Finanzstrafgesetz nicht. Gehen Sie deshalb noch vor Jahresende zu einem Rechtsanwalt;
-    wenn Sie ihn nicht zahlen können, ist Ihnen für das Aufforderungsverfahren nach den Regeln der Verfahrenshilfe einer beizugeben. -/
+    wenn Sie ihn nicht zahlen können, ist Ihnen für das Aufforderungsverfahren nach den Regeln der Verfahrenshilfe einer beizugeben. Zuständig dafür und für die Klage ist das Landesgericht, in dessen Sprengel Sie in Haft genommen wurden. -/
 theorem frage_haft_entschaedigung :
     let t : Datum := ⟨2026, 12, 24⟩
     let f : Entschaedigung.Fall := .haftUndEinstellung false
@@ -89,7 +88,7 @@ theorem frage_haft_entschaedigung :
 theorem frage_jugendliche_vernehmung :
     let t : Datum := ⟨2026, 12, 24⟩
     let l := Jugendverfahren.musterLage
-    Jugendverfahren.darfFuerJugendlichenHandeln .gesetzlicherVertreter = true ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with erforderlich := .ja } = some .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with vertreterAusserstande := .ja } = some .offen ∧ Jugendverfahren.dokumentation t false false .nein .nein .nein = some .aufnahme ∧
+    Jugendverfahren.darfFuerJugendlichenHandeln .gesetzlicherVertreter = .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with erforderlich := .ja } = some .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with vertreterAusserstande := .ja } = some .offen ∧ Jugendverfahren.dokumentation t false false .nein .nein .nein = some .aufnahme ∧
     Untersuchungshaft.freiheitsentzugMoeglich t { Untersuchungshaft.musterVerdacht with jugendlich := true } = false ∧ Jugendverfahren.verzichtMitunterfertigt ⟨false, false, true⟩ = false ∧ Jugendverfahren.verzichtMitunterfertigt ⟨true, false, false⟩ = true := by
   decide
 

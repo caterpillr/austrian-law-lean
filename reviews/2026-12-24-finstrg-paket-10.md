@@ -37,17 +37,17 @@ Wiederverwendet: `BAO.Fristen`, `StVG.Aufschub` (§ 176 Abs 2 entspricht § 5 Ab
 | `abschriftAn`, `jugendstrafvollzug` | §§ 183, 184 | „zum Zeitpunkt des Antrittes einer Ersatzfreiheitsstrafe das 18. Lebensjahr noch nicht vollendet“ |
 | `pauschale`, `anteil`, `eigeneAuslagen`, `zuErsetzendeAuslagen`, `Auslage.vomNebenbeteiligten` | § 185 Abs 1, 2 | „mit 10 v. H. der verhängten Geldstrafe“; „nur insoweit zu ersetzen, als sie den Pauschalkostenbeitrag übersteigen“ (Schlussteil, für lit b und c) |
 | `pflichtBekaempfbar`, `faellig`, `vollzugsbeitrag` | § 185 Abs 3, 4, 6 | „kann nur die ziffernmäßige Höhe“; „weder ein vorsätzliches noch ein grob fahrlässiges Verschulden trifft“ |
-| `fristJahre`, `einzelEnde`, `gruppen`, `getilgt` | § 186 | „sobald die Strafen vollzogen oder nachgesehen worden sind oder die Vollstreckbarkeit verjährt ist“; „nur gemeinsam“ |
+| `fristJahre`, `einzelEnde`, `laeuftNoch`, `gruppen`, `getilgt` | § 186 | „sobald die Strafen vollzogen oder nachgesehen worden sind oder die Vollstreckbarkeit verjährt ist“; „nur gemeinsam“ |
 | `gnadentraeger`, `mittelMoeglich`, `gnadenantwort` | § 187 | „durch die Finanzstrafbehörden verhängte Strafen“; „steht nur dem Bundespräsidenten“ zu |
 | `ausgeschlossen`, `minderbar`, `pruefe`, `zuEntschaedigendeTage` | § 188 | „soweit eine Anrechnung der Vorhaft“; „weder ausgeschlossen noch gemindert“ |
-| `klageMoeglich`, `verjaehrungsende`, `rueckforderung` | §§ 190, 191, 194 | „nicht binnen sechs Monaten“; „nach Ablauf des Jahres“; „gutgläubig verbraucht“ |
+| `klageMoeglich`, `verjaehrungsende`, `verjaehrt`, `rueckforderung` | §§ 190, 191, 194 | „nicht binnen sechs Monaten“; „nach Ablauf des Jahres“; „gutgläubig verbraucht“ |
 | `loeschung`, `auskunft` | §§ 194c, 194d | „spätestens zwei Jahre“; „Nur den Finanzstrafbehörden, dem Bundesfinanzgericht und dem Bundesministerium für Finanzen“ |
 
 Aus der Rechtsprechung und nicht aus dem Gesetz: Ohne Einigung mit einer Einrichtung kommt es nie zu einem Aufschub, der zu widerrufen oder zu verlängern wäre (VwGH Ra 2025/16/0042); Geldnot allein ist kein Gnadengrund (99/13/0046).
 
 ## Umkehrschlüsse
 
-Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirklich verneint. Geändert: Ob ein vor dem 20. Juli 2022 beigegebener Verteidiger weiter beigegeben bleibt, ist `offen` statt `nein`; das Gesetz schwieg dazu. `offen` oder `keineGrundlage` liefern auch die Auskunft an nicht genannte Stellen, die Umwandlung und Freigabe durch den Bundespräsidenten, die Anwesenheit nicht genannter Personen, Zwangs- und Ordnungsstrafen nach dem Tod und die Klage nach einer Anerkennung.
+Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirklich verneint. Geändert: Ob ein vor dem 20. Juli 2022 beigegebener Verteidiger weiter beigegeben bleibt, ist `offen` statt `nein`; das Gesetz schwieg dazu. Ob Erziehungsberechtigte, die nicht gesetzliche Vertreter sind, Rechtsmittel erheben dürfen, ist `offen` statt `nein`. Umgekehrt ist die Auskunft über getilgte Bestrafungen für andere als finanzstrafrechtliche Zwecke jetzt für alle Stellen `verboten` (§ 186 Abs 2). `offen` oder `keineGrundlage` liefern auch die Auskunft an nicht genannte Stellen, die Umwandlung und Freigabe durch den Bundespräsidenten, die Anwesenheit nicht genannter Personen, Zwangs- und Ordnungsstrafen nach dem Tod und die Klage nach einer Anerkennung.
 
 ## Befunde
 
@@ -66,7 +66,7 @@ Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirkli
 Alle stehen mit beiden Lesarten im Kopf der Module; das Ergebnis ist jeweils `offen`, soweit nicht anders gesagt.
 
 * **Fälligkeit des Wertersatzes, wenn keine der verfallenen Sachen zustande kommt:** beide Tage (`spaetestens`).
-* **Ende der Monatsfristen für Antritt und Einvernehmen an einem freien Tag:** nächster Werktag, anders als `StVG.Strafzeit`; die Antwort an Laien nennt den früheren Tag.
+* **Fristende an einem freien Tag** bei den Monatsfristen für Antritt und Einvernehmen, der Tilgungsfrist und der Verjährung der Entschädigung: Genannt ist der Tag ohne Verschiebung, bis zum nächsten Werktag ist es `offen`; die Antwort an Laien nennt den früheren Tag.
 * **Fluchtgefahr, die erst nach der Aufforderung entsteht.**
 * **Teilzahlung:** nach Stunden, zugunsten des Bestraften abgerundet.
 * **Verteidiger des Jugendlichen in den „insbesondere“-Fällen.**

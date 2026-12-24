@@ -1,4 +1,5 @@
 import AustrianLawLean.FinStrG.Geltung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tilgung, Gnade und Finanzstrafregister (§§ 186, 187, 194a bis 194e FinStrG)
@@ -39,19 +40,19 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 186 (0/2/0), § 1
 * **Strafe der Behörde, die das Bundesfinanzgericht bestätigt hat:** Lesart 1 (Wortlaut): Verhängt hat sie die Finanzstrafbehörde, zuständig bleibt das Ministerium. Lesart 2 (Materialien): Es zählt, wer zuletzt entschieden hat, also der Bundespräsident. `offen`; das Ansuchen geht in beiden Fällen an das Ministerium.
 * **Umwandlung und Freigabe bei Strafen des Gerichts:** Abs 2 nennt nur die Nachsicht; ob der Bundespräsident auch umwandeln oder Verfallenes freigeben kann, richtet sich nach Art 65 Abs 2 lit c B-VG: `offen`.
 * **Gerichtliche Vorstrafen wegen Finanzvergehen:** Abs 4 spricht von „Bestrafungen wegen Finanzvergehen“. Lesart 1: Nur die in Abs 1 genannten zählen, für Urteile gilt das Tilgungsgesetz. Lesart 2: Auch ein Urteil hält die Tilgung auf. Die Funktionen nehmen nur Bestrafungen nach Abs 1; ob ein Urteil dazugehört, entscheidet der Aufrufer.
-* **Ende an einem freien Tag:** Die Tilgungsfrist verlängert sich nicht bis zum nächsten Werktag; sie ist keine Frist für eine Handlung. Gegenlesart: § 108 Abs 3 BAO über § 56 Abs 2.
-* **Auskunft an Stellen, die § 194d nicht nennt:** `keineGrundlage` sagt nur, dass § 194d sie nicht anordnet; ob ein anderes Gesetz sie verlangt, bleibt offen.
+* **Ende an einem freien Tag:** Lesart 1: Die Tilgungsfrist verlängert sich nicht bis zum nächsten Werktag; sie ist keine Frist für eine Handlung. Lesart 2: § 108 Abs 3 BAO gilt über § 56 Abs 2 auch hier. Die Funktionen nennen den Tag ohne Verschiebung; dazwischen ist `getilgt` `offen`, und `tilgungsenden` ist `none`, wenn gerade dann eine neue Strafe rechtskräftig wird.
+* **Auskunft an Stellen, die § 194d nicht nennt:** `keineGrundlage` sagt nur, dass § 194d sie nicht anordnet; ob ein anderes Gesetz sie verlangt, bleibt offen. Das gilt auch, wenn eine der in Abs 1 genannten Stellen die Auskunft für andere Zwecke will; ob sie dann eine „andere“ Stelle nach Abs 2 ist, sagt das Gesetz nicht. Getilgte Bestrafungen sind für solche Zwecke verboten (§ 186 Abs 2).
 
 ## Zeitlicher Bereich
 
-* Tilgung: § 186 Abs 2 bis 4 seit 1. Jänner 1976; Strafen des Bundesfinanzgerichts und des Verwaltungsgerichtshofs sind seit 1. März 2014 ausdrücklich genannt (davor `NOR12043216`).
+* Tilgung: § 186 Abs 2 bis 4 seit 1. Jänner 1976; Strafen des Bundesfinanzgerichts und des Verwaltungsgerichtshofs sind seit 1. März 2014 ausdrücklich genannt (davor `NOR12043216`). Für ein Fristende vor dem Jahr 2000 kennt das Modell die freien Tage nicht; dort ist der Monat danach `offen`.
 * Gnade: seit 1. Jänner 2014, davor `none` (`NOR12043217`).
 * Auskünfte: seit 1. März 2014 (`NOR40161311`), davor `none`; die Fassung seit 25. Mai 2018 änderte nur Abs 3.
 * Das Register führt seit 2021 das Amt für Betrugsbekämpfung (§ 194a), davor ein bestimmtes Finanzamt.
 
 ## Nicht modelliert
 
-* Welche Rechtsfolgen mit der Tilgung erlöschen und wo Gesetze anderes bestimmen (§ 186 Abs 1 Satz 2); die Folge für den Rückfall steht in `Qualifikation`.
+* Welche Rechtsfolgen mit der Tilgung erlöschen und wo Gesetze anderes bestimmen (§ 186 Abs 1 Satz 2), denn beides steht in anderen Gesetzen; die Folge für den Rückfall steht in `Qualifikation`.
 * Welche Daten das Register enthält und wer sie übermittelt (§ 194b), die Berichtigung (§ 194c Abs 1; `Datenschutz.berichtigung`), der technische Betrieb (§ 194e).
 * Das Auskunftsrecht des Betroffenen (§ 194d Abs 3): auf begründeten Antrag; eine Ablehnung ist schriftlich zu begründen, ergeht nicht als Bescheid und muss auf die Beschwerde an die Datenschutzbehörde hinweisen.
 * Weiterleitung und Verständigung im Gnadenverfahren (§ 187 Abs 2 Satz 3 bis 5), der Vorschlag der Bundesregierung.
@@ -66,6 +67,7 @@ namespace AustrianLawLean.FinStrG.Tilgung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open Geltung (seit)
 
 /-! ## Tilgungsfrist (§ 186) -/
@@ -90,42 +92,60 @@ def spaetestes : Option Datum → Option Datum → Option Datum
   | some a, some b => some (if Datum.le a b then b else a)
   | _, _ => none
 
-/-- § 186 Abs 4: Bestrafungen in der Reihenfolge ihrer Rechtskraft; jede kommt zur laufenden Gruppe, wenn deren Tilgung an diesem Tag noch nicht eingetreten ist. -/
-def gruppen (gruppe : List Bestrafung) (ende : Option Datum) : List Bestrafung → List (List Bestrafung × Option Datum)
-  | [] => [(gruppe, ende)]
-  | b :: bs =>
-    if ende.all (Datum.le b.rechtskraft ·) then gruppen (gruppe ++ [b]) (spaetestes ende (einzelEnde b)) bs
-    else (gruppe, ende) :: gruppen [b] (einzelEnde b) bs
+/-- Läuft die Tilgungsfrist am Tag `tag` noch? Ohne begonnene Frist (`none`) immer. `offen`: nur, wenn sich das Ende an einem freien Tag verschiebt. -/
+def laeuftNoch (ende : Option Datum) (tag : Datum) : Wertung :=
+  match ende with
+  | none => .ja
+  | some e =>
+    if Datum.le tag e then .ja
+    else if e.jahr < 2000 then (if Datum.lt (Datum.plusMonate e 1) tag then .nein else .offen)
+    else rechtzeitigMitOderOhneVerschiebung e tag
 
-/-- § 186 Abs 3 und 4: letzter Tag vor der Tilgung für jede Bestrafung. Die Liste ist nach der Rechtskraft geordnet. -/
-def tilgungsenden : List Bestrafung → List (Option Datum)
-  | [] => []
-  | b :: bs => (gruppen [b] (einzelEnde b) bs).flatMap fun (g, e) => g.map fun _ => e
+/-- § 186 Abs 4: Bestrafungen in der Reihenfolge ihrer Rechtskraft; jede kommt zur laufenden Gruppe, wenn deren Tilgung an diesem Tag noch nicht eingetreten ist. `none`: Das ist offen. -/
+def gruppen (gruppe : List Bestrafung) (ende : Option Datum) : List Bestrafung → Option (List (List Bestrafung × Option Datum))
+  | [] => some [(gruppe, ende)]
+  | b :: bs => match laeuftNoch ende b.rechtskraft with
+    | .ja => gruppen (gruppe ++ [b]) (spaetestes ende (einzelEnde b)) bs
+    | .nein => (gruppen [b] (einzelEnde b) bs).map ((gruppe, ende) :: ·)
+    | .offen => none
+
+/-- § 186 Abs 3 und 4: letzter Tag vor der Tilgung für jede Bestrafung. Die Liste ist nach der Rechtskraft geordnet. `none` für das Ganze: Eine neue Strafe wurde rechtskräftig, als offen war, ob die alte schon getilgt ist. -/
+def tilgungsenden : List Bestrafung → Option (List (Option Datum))
+  | [] => some []
+  | b :: bs => (gruppen [b] (einzelEnde b) bs).map (·.flatMap fun (g, e) => g.map fun _ => e)
 
 /-- § 186 Abs 1: Ist die Bestrafung am Tag `heute` getilgt? Erst „mit Ablauf“ des letzten Tages. -/
-def getilgt (ende : Option Datum) (heute : Datum) : Bool := ende.any (Datum.lt · heute)
+def getilgt (ende : Option Datum) (heute : Datum) : Wertung := Wertung.nicht (laeuftNoch ende heute)
 
 /-- Beispiel: Finanzvergehen, bezahlt am 10. Dezember 2021; die Frist läuft bis 10. Dezember 2026. Eine Ordnungswidrigkeit, rechtskräftig an diesem Tag und eine Woche später bezahlt, verschiebt beide bis 17. Dezember 2029, einen Tag später rechtskräftig nicht. -/
 theorem tilgung_beispiele :
     let a : Bestrafung := ⟨false, ⟨2021, 6, 1⟩, some ⟨2021, 12, 10⟩⟩
     let b : Bestrafung := ⟨true, ⟨2026, 12, 10⟩, some ⟨2026, 12, 17⟩⟩
     let lang : Bestrafung := ⟨false, ⟨2022, 3, 1⟩, some ⟨2023, 1, 9⟩⟩
-    tilgungsenden [a] = [some ⟨2026, 12, 10⟩] ∧ getilgt (some ⟨2026, 12, 10⟩) ⟨2026, 12, 10⟩ = false ∧ getilgt (some ⟨2026, 12, 10⟩) ⟨2026, 12, 11⟩ = true ∧ getilgt none ⟨2026, 12, 11⟩ = false ∧
-    tilgungsenden [a, b] = [some ⟨2029, 12, 17⟩, some ⟨2029, 12, 17⟩] ∧ tilgungsenden [a, { b with rechtskraft := ⟨2026, 12, 11⟩ }] = [some ⟨2026, 12, 10⟩, some ⟨2029, 12, 17⟩] ∧
-    tilgungsenden [a, { b with rechtskraft := ⟨2022, 1, 5⟩, erledigt := some ⟨2022, 1, 20⟩ }] = [some ⟨2026, 12, 10⟩, some ⟨2026, 12, 10⟩] ∧ tilgungsenden [a, { b with erledigt := none }] = [none, none] ∧
-    tilgungsenden [a, lang, { b with rechtskraft := ⟨2027, 6, 1⟩ }] = [some ⟨2029, 12, 17⟩, some ⟨2029, 12, 17⟩, some ⟨2029, 12, 17⟩] ∧ tilgungsenden [] = [] := by
+    tilgungsenden [a] = some [some ⟨2026, 12, 10⟩] ∧ getilgt (some ⟨2026, 12, 10⟩) ⟨2026, 12, 10⟩ = .nein ∧ getilgt (some ⟨2026, 12, 10⟩) ⟨2026, 12, 11⟩ = .ja ∧ getilgt none ⟨2026, 12, 11⟩ = .nein ∧
+    tilgungsenden [a, b] = some [some ⟨2029, 12, 17⟩, some ⟨2029, 12, 17⟩] ∧ tilgungsenden [a, { b with rechtskraft := ⟨2026, 12, 11⟩ }] = some [some ⟨2026, 12, 10⟩, some ⟨2029, 12, 17⟩] ∧
+    tilgungsenden [a, { b with rechtskraft := ⟨2022, 1, 5⟩, erledigt := some ⟨2022, 1, 20⟩ }] = some [some ⟨2026, 12, 10⟩, some ⟨2026, 12, 10⟩] ∧ tilgungsenden [a, { b with erledigt := none }] = some [none, none] ∧
+    tilgungsenden [a, lang, { b with rechtskraft := ⟨2027, 6, 1⟩, erledigt := some ⟨2027, 6, 8⟩ }] = some [some ⟨2030, 6, 8⟩, some ⟨2030, 6, 8⟩, some ⟨2030, 6, 8⟩] ∧ tilgungsenden [] = some [] := by
+  decide +kernel
+
+/-- Beispiele: Das Ende fällt auf Samstag, 26. Dezember 2026; am Montag danach ist es offen. Vor dem Jahr 2000 ist der ganze Monat danach offen. -/
+theorem tilgung_freier_tag_beispiele :
+    let a : Bestrafung := ⟨false, ⟨2021, 6, 1⟩, some ⟨2021, 12, 26⟩⟩
+    let b : Bestrafung := ⟨true, ⟨2026, 12, 28⟩, some ⟨2027, 1, 7⟩⟩
+    getilgt (some ⟨2026, 12, 26⟩) ⟨2026, 12, 26⟩ = .nein ∧ getilgt (some ⟨2026, 12, 26⟩) ⟨2026, 12, 28⟩ = .offen ∧ getilgt (some ⟨2026, 12, 26⟩) ⟨2026, 12, 29⟩ = .ja ∧ tilgungsenden [a, b] = none ∧ tilgungsenden [a, { b with rechtskraft := ⟨2026, 12, 29⟩ }] = some [some ⟨2026, 12, 26⟩, some ⟨2030, 1, 7⟩] ∧
+    getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 6, 1⟩ = .nein ∧ getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 7, 1⟩ = .offen ∧ getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 7, 2⟩ = .ja ∧ getilgt (some ⟨2000, 6, 1⟩) ⟨2000, 6, 5⟩ = .ja := by
   decide +kernel
 
 /-- **Befund (Abs 4):** Wird die zweite Strafe spätestens am letzten Tag der ersten Frist rechtskräftig, haben beide dasselbe Ende, und es liegt nicht vor dem der ersten allein. -/
 theorem neue_strafe_verbindet (a b : Bestrafung) (ea eb : Datum) (ha : einzelEnde a = some ea) (hb : einzelEnde b = some eb) (hr : Datum.le b.rechtskraft ea = true) :
-    tilgungsenden [a, b] = [spaetestes (some ea) (some eb), spaetestes (some ea) (some eb)] ∧ (spaetestes (some ea) (some eb) = some ea ∨ Datum.le ea eb = true) := by
+    tilgungsenden [a, b] = some [spaetestes (some ea) (some eb), spaetestes (some ea) (some eb)] ∧ (spaetestes (some ea) (some eb) = some ea ∨ Datum.le ea eb = true) := by
   constructor
-  · simp [tilgungsenden, gruppen, ha, hb, hr]
+  · simp [tilgungsenden, gruppen, laeuftNoch, ha, hb, hr]
   · cases h : Datum.le ea eb <;> simp [spaetestes, h]
 
 /-- **Satz:** Solange die Strafe weder vollzogen noch nachgesehen noch verjährt ist, wird sie nie getilgt. -/
-theorem ohne_vollzug_keine_tilgung (b : Bestrafung) (h : b.erledigt = none) (heute : Datum) : (tilgungsenden [b]).map (getilgt · heute) = [false] := by
-  simp [tilgungsenden, gruppen, einzelEnde, getilgt, h]
+theorem ohne_vollzug_keine_tilgung (b : Bestrafung) (h : b.erledigt = none) (heute : Datum) : (tilgungsenden [b]).map (·.map (getilgt · heute)) = some [.nein] := by
+  simp [tilgungsenden, gruppen, einzelEnde, getilgt, laeuftNoch, Wertung.nicht, h]
 
 /-! ## Auskünfte aus dem Finanzstrafregister (§ 194d Abs 1 und 2) -/
 
@@ -164,7 +184,7 @@ inductive Auskunft where
 def auskunft (tag : Datum) (s : Stelle) (finanzstrafrechtlich : Bool) (e : Eintrag) : Option Auskunft :=
   if !seit .bfgVerhandlung2014 tag then none
   else some (match s with
-    | .finanzstrafbehoerde | .bundesfinanzgericht | .finanzministerium => if finanzstrafrechtlich then .zuErteilen else .keineGrundlage
+    | .finanzstrafbehoerde | .bundesfinanzgericht | .finanzministerium => if finanzstrafrechtlich then .zuErteilen else if e = .getilgteBestrafung then .verboten else .keineGrundlage
     | .strafgericht | .staatsanwaltschaft => if e = .getilgteBestrafung then .verboten else if finanzstrafrechtlich then .zuErteilen else .keineGrundlage
     | .andereInlaendische anspruch => match e with
       | .getilgteBestrafung => .verboten
@@ -175,7 +195,7 @@ def auskunft (tag : Datum) (s : Stelle) (finanzstrafrechtlich : Bool) (e : Eintr
 /-- Beispiele zu jeder Stelle und dem Grenztag. -/
 theorem registerauskunft_beispiele :
     let a := auskunft ⟨2026, 12, 24⟩
-    a .finanzstrafbehoerde true .getilgteBestrafung = some .zuErteilen ∧ a .bundesfinanzgericht true .getilgteBestrafung = some .zuErteilen ∧ a .finanzministerium true .laufendesVerfahren = some .zuErteilen ∧ a .finanzstrafbehoerde false .bestrafung = some .keineGrundlage ∧
+    a .finanzstrafbehoerde true .getilgteBestrafung = some .zuErteilen ∧ a .bundesfinanzgericht true .getilgteBestrafung = some .zuErteilen ∧ a .finanzministerium true .laufendesVerfahren = some .zuErteilen ∧ a .finanzstrafbehoerde false .bestrafung = some .keineGrundlage ∧ a .finanzministerium false .getilgteBestrafung = some .verboten ∧
     a .strafgericht true .getilgteBestrafung = some .verboten ∧ a .staatsanwaltschaft true .getilgteBestrafung = some .verboten ∧ a .strafgericht true .bestrafung = some .zuErteilen ∧ a .staatsanwaltschaft true .laufendesVerfahren = some .zuErteilen ∧ a .strafgericht false .bestrafung = some .keineGrundlage ∧
     a (.andereInlaendische true) false .bestrafung = some .zuErteilen ∧ a (.andereInlaendische false) false .bestrafung = some .keineGrundlage ∧ a (.andereInlaendische true) false .laufendesVerfahren = some .keineGrundlage ∧ a (.andereInlaendische true) false .getilgteBestrafung = some .verboten ∧
     a (.auslaendische true) true .bestrafung = some .erlaubt ∧ a (.auslaendische true) true .getilgteBestrafung = some .verboten ∧ a (.auslaendische false) true .bestrafung = some .verboten ∧
@@ -192,7 +212,7 @@ inductive Loeschung where
   | nochNicht
   deriving DecidableEq, Repr
 
-/-- § 194c Abs 2: Es zählt das früheste Ereignis. `einstellung`: rechtskräftige Einstellung; `tilgung`: Eintritt der Tilgung; `tod`: Tag, an dem die Behörde vom Tod erfuhr. -/
+/-- § 194c Abs 2: Es zählt das früheste Ereignis. `einstellung`: rechtskräftige Einstellung; `tilgung`: letzter Tag der Tilgungsfrist (die Tilgung tritt mit seinem Ablauf ein); `tod`: Tag, an dem die Behörde vom Tod erfuhr. -/
 def loeschung (unzulaessigAufgenommen : Bool) (einstellung tilgung tod : Option Datum) : Loeschung :=
   if unzulaessigAufgenommen then .unverzueglich
   else match [einstellung, tilgung, tod].filterMap id with
@@ -201,8 +221,8 @@ def loeschung (unzulaessigAufgenommen : Bool) (einstellung tilgung tod : Option 
 
 /-- Beispiele zu jedem Ereignis. -/
 theorem registerloeschung_beispiele :
-    loeschung false none none none = .nochNicht ∧ loeschung true none none none = .unverzueglich ∧ loeschung false (some ⟨2026, 3, 1⟩) none none = .spaetestens ⟨2028, 3, 1⟩ ∧ loeschung false none (some ⟨2026, 12, 11⟩) none = .spaetestens ⟨2028, 12, 11⟩ ∧
-    loeschung false none (some ⟨2026, 12, 11⟩) (some ⟨2025, 5, 5⟩) = .spaetestens ⟨2027, 5, 5⟩ ∧ loeschung false none (some ⟨2024, 1, 2⟩) (some ⟨2025, 5, 5⟩) = .spaetestens ⟨2026, 1, 2⟩ := by
+    loeschung false none none none = .nochNicht ∧ loeschung true none none none = .unverzueglich ∧ loeschung false (some ⟨2026, 3, 1⟩) none none = .spaetestens ⟨2028, 3, 1⟩ ∧ loeschung false none (some ⟨2026, 12, 10⟩) none = .spaetestens ⟨2028, 12, 10⟩ ∧
+    loeschung false none (some ⟨2026, 12, 10⟩) (some ⟨2025, 5, 5⟩) = .spaetestens ⟨2027, 5, 5⟩ ∧ loeschung false none (some ⟨2024, 1, 2⟩) (some ⟨2025, 5, 5⟩) = .spaetestens ⟨2026, 1, 2⟩ := by
   decide +kernel
 
 /-! ## Gnade (§ 187) -/

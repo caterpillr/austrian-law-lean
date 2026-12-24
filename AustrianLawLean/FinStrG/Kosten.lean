@@ -63,7 +63,7 @@ open Geltung (seit)
 
 /-! ## Pauschalkostenbeitrag (Abs 1 lit a) -/
 
-/-- § 185 Abs 1 lit a: Pauschalkostenbeitrag in Cent. `freiheitsstrafeTage` ohne die Ersatzfreiheitsstrafe. `none`: vor 2002. -/
+/-- § 185 Abs 1 lit a: Pauschalkostenbeitrag in Cent. `tag`: Tag der Strafentscheidung; `freiheitsstrafeTage` ohne die Ersatzfreiheitsstrafe. `none`: vor 2002. -/
 def pauschale (tag : Datum) (geldstrafeCent freiheitsstrafeTage : Nat) : Option Nat :=
   if seit .novelle2011 tag then some (min 50000 (geldstrafeCent / 10 + 500 * freiheitsstrafeTage))
   else if seit .euro2002 tag then some (min 36300 (geldstrafeCent / 10 + 363 * freiheitsstrafeTage))

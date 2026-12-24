@@ -35,7 +35,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): §§ 188 bis 194 je 
 * **Anrechnung der Vorhaft und Abs 6:** Lesart 1 (Materialien): Bei einer Grundrechtsverletzung gilt auch Abs 3 lit b nicht; alle Tage sind zu entschädigen. Lesart 2: Die angerechneten Tage sind schon ausgeglichen; eine Haftung „ausgeschlossen“ wird dadurch nicht. Das Modell nennt beide Zahlen (`zuEntschaedigendeTage`).
 * **Hemmung der Verjährung:** Lesart 1: Die drei Jahre laufen auch während des Aufforderungsverfahrens und eines wiederaufgenommenen Strafverfahrens, weil § 191 nichts anderes sagt. Lesart 2: Solange die Klage nach § 190 oder § 194 nicht möglich ist, läuft die Frist nicht ab (wie § 8 Abs 2 StEG und § 6 Abs 1 AHG). `offen`.
 * **Anerkannt, aber nicht bezahlt:** § 190 Abs 2 regelt die Klage nur bei Schweigen und Verweigerung: `offen`.
-* **Ende der sechs Monate an einem freien Tag:** Ob sich die Frist des Bundes bis zum nächsten Werktag verlängert, ist nicht geregelt; dazwischen ist das Ergebnis `offen`.
+* **Fristende an einem freien Tag:** Ob sich die sechs Monate des Bundes und die Verjährungsfrist bis zum nächsten Werktag verlängern, regelt das FinStrG nicht (vergleiche § 903 ABGB); dazwischen ist das Ergebnis `offen`.
 * **Verdachtslage nach Aufhebung einer Strafe (lit c):** Abs 5 Satz 2 gilt auch hier, wenn die Einstellung im Erkenntnis ausgesprochen wurde.
 
 ## Zeitlicher Bereich
@@ -47,7 +47,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): §§ 188 bis 194 je 
 
 * Wer Exekution gegen den Anspruch führen darf (§ 189): Der Text entspricht § 6 StEG, es gilt `StEG.Hoehe.exekutionZulaessig`.
 * Der Rechtsanwalt für das Aufforderungsverfahren nach den Regeln der Verfahrenshilfe (§ 190 Abs 1 Satz 3), das zuständige Landesgericht und die Besetzung mit einem Senat (§ 192), Abgaben- und Gebührenfreiheit und das Verhältnis zur Amtshaftung (§ 193), die Unterbrechung eines anhängigen Rechtsstreits (§ 194 Abs 1 Satz 4).
-* Höhe des Schadens und der angemessenen Entschädigung; ob ein Mitverschulden oder eine Rechtsverletzung vorliegt (Eingaben).
+* Höhe des Schadens und der angemessenen Entschädigung (§ 188 Abs 1 Satz 3 nennt nur die Dauer der Anhaltung und die persönlichen Verhältnisse als Maßstab); ob ein Mitverschulden oder eine Rechtsverletzung vorliegt (Eingaben).
 * Entschädigung nach einem gerichtlichen Finanzstrafverfahren: Dafür gilt das StEG.
 
 Keine Rechtsauskunft. Siehe README.
@@ -213,13 +213,18 @@ theorem finstrg_klage_beispiele :
 def verjaehrungsende (vollstaendig : Datum) : Datum := ⟨vollstaendig.jahr + 3, 12, 31⟩
 
 /-- Ist der Anspruch bei einer Klage am Tag `klage` verjährt? `gehindert`: Vor dem Ende der Frist lief ein Aufforderungsverfahren oder ein wiederaufgenommenes Strafverfahren; ob das die Verjährung hemmt, ist nicht geregelt. -/
-def verjaehrt (vollstaendig klage : Datum) (gehindert : Bool) : Wertung := if Datum.le klage (verjaehrungsende vollstaendig) then .nein else if gehindert then .offen else .ja
+def verjaehrt (vollstaendig klage : Datum) (gehindert : Bool) : Wertung :=
+  match rechtzeitigMitOderOhneVerschiebung (verjaehrungsende vollstaendig) klage with
+  | .ja => .nein
+  | .offen => .offen
+  | .nein => if gehindert then .offen else .ja
 
-/-- **Befund:** Eingestellt am 10. März 2023, aufgefordert am 1. August 2026: Die Frist endet am 31. Dezember 2026, klagen darf man ohne Antwort erst danach. Ob der Anspruch dann verjährt ist, ist `offen`. -/
+/-- **Befund:** Eingestellt am 10. März 2023, aufgefordert am 1. August 2026: Die Frist endet am 31. Dezember 2026, klagen darf man ohne Antwort erst danach. Ob der Anspruch dann verjährt ist, ist `offen`. Letzte Zeile: Der 31. Dezember 2022 war ein Samstag. -/
 theorem aufforderung_im_letzten_halbjahr :
     let v : Datum := ⟨2023, 3, 10⟩
     let a : Aufforderung := ⟨some ⟨2026, 8, 1⟩, none, false⟩
-    verjaehrungsende v = ⟨2026, 12, 31⟩ ∧ verjaehrungsende ⟨2023, 1, 1⟩ = ⟨2026, 12, 31⟩ ∧ klageMoeglich a ⟨2026, 12, 31⟩ = .nein ∧ klageMoeglich a ⟨2027, 2, 2⟩ = .ja ∧ verjaehrt v ⟨2026, 12, 31⟩ true = .nein ∧ verjaehrt v ⟨2027, 1, 1⟩ true = .offen ∧ verjaehrt v ⟨2027, 1, 1⟩ false = .ja := by
+    verjaehrungsende v = ⟨2026, 12, 31⟩ ∧ verjaehrungsende ⟨2023, 1, 1⟩ = ⟨2026, 12, 31⟩ ∧ klageMoeglich a ⟨2026, 12, 31⟩ = .nein ∧ klageMoeglich a ⟨2027, 2, 2⟩ = .ja ∧ verjaehrt v ⟨2026, 12, 31⟩ true = .nein ∧ verjaehrt v ⟨2027, 1, 1⟩ true = .offen ∧ verjaehrt v ⟨2027, 1, 1⟩ false = .ja ∧
+    verjaehrt ⟨2019, 5, 2⟩ ⟨2022, 12, 31⟩ false = .nein ∧ verjaehrt ⟨2019, 5, 2⟩ ⟨2023, 1, 2⟩ false = .offen ∧ verjaehrt ⟨2019, 5, 2⟩ ⟨2023, 1, 3⟩ false = .ja := by
   decide +kernel
 
 /-- § 194 Abs 2: Ist nach der Rechtskraft im wiederaufgenommenen Verfahren ein schon gezahlter Betrag zurückzufordern? `anspruchWeggefallen`: Nach der neuen Entscheidung besteht der Anspruch nicht mehr. -/

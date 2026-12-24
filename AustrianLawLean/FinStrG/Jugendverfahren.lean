@@ -35,11 +35,13 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): §§ 180 bis 184 je 
 * **Verteidiger, wenn der Vertreter fehlt, beteiligt oder mittellos ist:** Lesart 1: „Dies gilt insbesondere“ macht diese Fälle zu solchen, in denen er immer erforderlich ist. Lesart 2: Auch dann nur, soweit es zur Wahrung der Verteidigungsrechte „erforderlich ist“. Ist er nach der Schwere des Vergehens nicht erforderlich, ist das Ergebnis `offen`.
 * **Aufnahme der Vernehmung:** Lesart 1 (Wortlaut): Pflicht nur, wenn weder ein Verteidiger noch ein Vertreter dabei ist. Lesart 2 (Materialien): Pflicht, sobald einer von beiden fehlt. `offen`, wenn genau einer dabei ist.
 * **Wer jugendlich ist:** § 180 Abs 1 stellt für die Eile auf die Tat ab, die übrigen Absätze sagen jugendlicher Beschuldigter. Die Funktionen setzen voraus, dass er als Jugendlicher zu behandeln ist; nach den Materialien zählt die Tatzeit. Gegenlesart: das Alter bei der Verfahrenshandlung, wofür spricht, dass Abs 2 letzter Satz das Achtzehnwerden eigens regelt.
+* **Erziehungsberechtigte, die nicht gesetzliche Vertreter sind:** Abs 3 lässt sie bei der Verhandlung zu; Beweisanträge und Rechtsmittel hat nur, wem die Pflege und Erziehung im Sinn des Abs 5 zukommt. Ob das dieselben Personen sind, sagt das Gesetz nicht: `offen`.
 * **Vertrauensperson, die der Jugendliche nennt, die aber nicht geeignet ist:** Die Behörde bestellt eine andere, als wäre keine benannt.
 
 ## Zeitlicher Bereich
 
 * Der Verteidiger nach Abs 2 und die Vertrauensperson seit 23. Juli 2019; davor konnte nach § 180 Abs 2 auch ein Beamter zum Verteidiger bestellt werden (`NOR40144953`). Dass die Beigabe für das ganze Verfahren gilt und aufrecht bleibt, steht erst seit 20. Juli 2022 im Gesetz; für die Zeit davor ist es `offen`. Die Liste der Informationen und die Mitteilung an die Kinder- und Jugendhilfe ebenfalls seit 20. Juli 2022. Zwischen 2019 und 2022 war die Vernehmung immer aufzunehmen.
+* Nur `verteidigerVonAmtsWegen`, `dokumentation`, `abschriftAn` und `jugendstrafvollzug` haben einen Tag als Eingabe; die übrigen Funktionen gelten für Verfahrensschritte seit 23. Juli 2019.
 * § 184 gilt seit 26. Juni 2002 für unter 18-Jährige (davor `NOR12049673`).
 
 ## Nicht modelliert
@@ -184,10 +186,11 @@ inductive Person where
   deriving DecidableEq, Repr
 
 /-- § 182 Abs 1, 4 und 5: Darf die Person ohne Vollmacht zugunsten des Jugendlichen, auch gegen seinen Willen, Beweise beantragen, Einspruch und Rechtsmittel erheben, Wiedereinsetzung und Wiederaufnahme beantragen? Die Vertrauensperson, solange sie an die Stelle des gesetzlichen Vertreters tritt. -/
-def darfFuerJugendlichenHandeln : Person → Bool
-  | .gesetzlicherVertreter | .vertrauensperson => true
-  | .pflegeperson bekannt => bekannt
-  | _ => false
+def darfFuerJugendlichenHandeln : Person → Wertung
+  | .gesetzlicherVertreter | .vertrauensperson => .ja
+  | .pflegeperson bekannt => Wertung.ofBool bekannt
+  | .erziehungsberechtigter => .offen
+  | _ => .nein
 
 /-- § 182 Abs 3 und 5: Darf die Person bei einer nicht öffentlichen Verhandlung dabei sein? `offen` für andere: Sie nennt Abs 3 nicht; für sie gilt § 127 (`Verhandlung`). -/
 def darfBeiwohnen : Person → Wertung
@@ -196,17 +199,18 @@ def darfBeiwohnen : Person → Wertung
   | _ => .ja
 
 /-- § 182 Abs 4: Kommt das Rechtsmittel des Vertreters rechtzeitig? Es zählt die Frist des Jugendlichen. -/
-def vertreterRechtzeitig (p : Person) (fristDesJugendlichen eingebracht : Datum) : Bool := darfFuerJugendlichenHandeln p && Datum.le eingebracht fristDesJugendlichen
+def vertreterRechtzeitig (p : Person) (fristDesJugendlichen eingebracht : Datum) : Wertung := Wertung.und (darfFuerJugendlichenHandeln p) (Wertung.ofBool (Datum.le eingebracht fristDesJugendlichen))
 
 /-- Beispiele zu jeder Person. -/
 theorem jugendvertretung_beispiele :
-    darfFuerJugendlichenHandeln .gesetzlicherVertreter = true ∧ darfFuerJugendlichenHandeln .vertrauensperson = true ∧ darfFuerJugendlichenHandeln (.pflegeperson true) = true ∧ darfFuerJugendlichenHandeln (.pflegeperson false) = false ∧ darfFuerJugendlichenHandeln .bewaehrungshelfer = false ∧
+    darfFuerJugendlichenHandeln .gesetzlicherVertreter = .ja ∧ darfFuerJugendlichenHandeln .vertrauensperson = .ja ∧ darfFuerJugendlichenHandeln (.pflegeperson true) = .ja ∧ darfFuerJugendlichenHandeln (.pflegeperson false) = .nein ∧ darfFuerJugendlichenHandeln .bewaehrungshelfer = .nein ∧ darfFuerJugendlichenHandeln .erziehungsberechtigter = .offen ∧
     ([.gesetzlicherVertreter, .vertrauensperson, .pflegeperson true, .erziehungsberechtigter, .kinderUndJugendhilfe, .jugendgerichtshilfe, .bewaehrungshelfer] : List Person).map darfBeiwohnen = List.replicate 7 .ja ∧ darfBeiwohnen .andere = .offen ∧ darfBeiwohnen (.pflegeperson false) = .offen ∧
-    vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = true ∧ vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 31⟩ = false ∧ vertreterRechtzeitig .bewaehrungshelfer ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = false := by
+    vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = .ja ∧ vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 31⟩ = .nein ∧ vertreterRechtzeitig .bewaehrungshelfer ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = .nein := by
   decide
 
 /-- Unterschriften unter einem Verzicht des Jugendlichen auf Rechtsmittel oder Einspruch. -/
 structure Verzichtsunterschriften where
+  /-- Gesetzlicher Vertreter, Vertrauensperson oder eine Person nach Abs 5. -/
   vertreterOderVertrauensperson : Bool
   /-- Der nach § 180 Abs 2 beigegebene Verteidiger. -/
   bestellterVerteidiger : Bool

@@ -1,4 +1,5 @@
 import AustrianLawLean.FinStrG.Untersuchungshaft
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.StVG.Aufschub
 
 /-!
@@ -43,7 +44,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 175 (31/0/15), §
 
 ## Auslegung
 
-* **Ende der Fristen an einem freien Tag:** Die Monatsfristen für den Antritt und für das Einvernehmen laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2 FinStrG). Gegenlesart: Es sind Fristen des Vollzugsrechts, für die das StVG keine Verschiebung kennt (so `StVG.Strafzeit.antrittsfristEnde`). Wer sicher gehen will, richtet sich nach dem früheren Tag.
+* **Ende der Fristen an einem freien Tag:** Lesart 1: Die Monatsfristen für den Antritt und für das Einvernehmen laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2 FinStrG). Lesart 2: Es sind Fristen des Vollzugsrechts, für die das StVG keine Verschiebung kennt (so `StVG.Strafzeit.antrittsfristEnde`). Die Funktionen nennen den Tag ohne Verschiebung; dazwischen sind `schritt` und `leistungsstand` `offen`.
 * **Fluchtgefahr entsteht erst nach der Aufforderung:** Lesart 1: Die Vorführung ist sofort möglich, weil der Zweck derselbe ist. Lesart 2: Sie tritt nur „An Stelle der Aufforderung“; ist die Monatsfrist gewährt, gilt sie. `offen`, solange die Frist läuft.
 * **Fortlauf der Frist nach gescheitertem Einvernehmen:** Gehemmt ist sie von der Erklärung bis zum Ende des Monats für das Einvernehmen; danach laufen die übrigen Tage. Gegenlesart: Sie läuft schon weiter, sobald feststeht, dass kein Einvernehmen zustande kommt.
 * **Teilzahlung:** Der Umfang ist in Stunden gerechnet und zugunsten des Bestraften abgerundet, weil nach OGH RS0087340 (zu § 1 Z 5 StVG) die kürzeste zu messende Strafzeit eine Stunde ist. Gegenlesart: Nur ganze Tage zählen.
@@ -53,7 +54,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 175 (31/0/15), §
 
 ## Zeitlicher Bereich
 
-* Seit 1. März 2014. Davor inhaltlich gleich seit 1. Jänner 2014 (`NOR40154161`, `NOR40144952`), zuvor mit einer Behörde zweiter Instanz statt des Bundesfinanzgerichts. Fahndung und § 179 Abs 3 gibt es seit 1. August 2013.
+* Seit 1. März 2014. Davor inhaltlich gleich seit 1. Jänner 2014 (`NOR40154161`, `NOR40144952`), zuvor mit einer Behörde zweiter Instanz statt des Bundesfinanzgerichts. Fahndung und § 179 Abs 3 gibt es seit 1. August 2013. Außer `fahndung` haben die Funktionen keine Eingabe für die Fassung und gelten nur für den Vollzug seit 1. März 2014.
 * § 265 Abs 1v enthält eine Übergangsregel für Erklärungen vor dem 1. August 2013; sie ist nicht modelliert.
 
 ## Nicht modelliert
@@ -74,6 +75,7 @@ namespace AustrianLawLean.FinStrG.Strafvollzug
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open Geltung (seit)
 open Untersuchungshaft (Haftgruende Sicherheitslage)
 
@@ -82,8 +84,8 @@ open Untersuchungshaft (Haftgruende Sicherheitslage)
 /-- § 175 Abs 1 Satz 2: Darf in einer Strafvollzugsanstalt vollzogen werden? Sonst nur im gerichtlichen Gefangenenhaus. -/
 def anstaltErlaubt (unmittelbarNachGerichtlicher zustimmung : Bool) : Bool := unmittelbarNachGerichtlicher && zustimmung
 
-/-- § 175 Abs 2 Satz 1: letzter Tag für den Antritt. -/
-def antrittBis (k : AVG.Fristen.Kalender) (zustellung : Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.monate 1) zustellung)
+/-- § 175 Abs 2 Satz 1: letzter Tag für den Antritt, ohne Verschiebung an freien Tagen (siehe Auslegung im Kopf). Dieselbe Rechnung gilt für das Einvernehmen nach § 3a Abs 2 StVG. -/
+def antrittBis (zustellung : Datum) : Datum := Datum.plusMonate zustellung 1
 
 /-- Lage vor dem Vollzug. -/
 structure Lage where
@@ -124,7 +126,7 @@ inductive Schritt where
   deriving DecidableEq, Repr
 
 /-- § 175 Abs 2, 3 und 6. -/
-def schritt (k : AVG.Fristen.Kalender) (l : Lage) : Schritt :=
+def schritt (l : Lage) : Schritt :=
   let flucht := Untersuchungshaft.fluchtgefahr l.gruende
   if !l.rechtskraeftig || l.uneinbringlich = some .nein then .nichtVollziehen
   else if l.uneinbringlich = some .offen then .offen
@@ -136,18 +138,21 @@ def schritt (k : AVG.Fristen.Kalender) (l : Lage) : Schritt :=
     | none, .ja => .vorfuehren
     | none, .nein => .auffordern
     | none, .offen => .offen
-    | some z, f => if Datum.lt (l.gehemmtBis.getD (antrittBis k z)) l.heute then .vorfuehren else if f = .nein then .fristLaeuft else .offen
+    | some z, f => match rechtzeitigMitOderOhneVerschiebung (l.gehemmtBis.getD (antrittBis z)) l.heute with
+      | .nein => .vorfuehren
+      | .offen => .offen
+      | .ja => if f = .nein then .fristLaeuft else .offen
 
 /-- Musterfall: Ersatzfreiheitsstrafe, Geldstrafe uneinbringlich, keine Fluchtgefahr, aufgefordert am 24. November 2026. -/
-def musterLage : Lage := ⟨true, some .ja, false, false, true, Untersuchungshaft.ohneGrund, some ⟨2026, 11, 24⟩, none, ⟨2026, 12, 28⟩⟩
+def musterLage : Lage := ⟨true, some .ja, false, false, true, Untersuchungshaft.ohneGrund, some ⟨2026, 11, 24⟩, none, ⟨2026, 12, 24⟩⟩
 
-/-- Beispiele zu jeder Eigenschaft. Der letzte Tag der Frist ist wegen der Feiertage der 28. Dezember. -/
+/-- Beispiele zu jeder Eigenschaft. Die Frist endet am 24. Dezember; wegen der freien Tage ist es bis 28. Dezember `offen`. -/
 theorem finstrg_strafantritt_beispiele :
     let l := musterLage
-    let s := schritt AVG.Fristen.kalender2026
+    let s := schritt
     let flucht := { Untersuchungshaft.ohneGrund with flucht := .ja }
     let zweifel := { Untersuchungshaft.ohneGrund with flucht := .offen }
-    s l = .fristLaeuft ∧ s { l with heute := ⟨2026, 12, 29⟩ } = .vorfuehren ∧ s { l with gehemmtBis := some ⟨2027, 1, 15⟩, heute := ⟨2027, 1, 15⟩ } = .fristLaeuft ∧ s { l with gehemmtBis := some ⟨2027, 1, 15⟩, heute := ⟨2027, 1, 16⟩ } = .vorfuehren ∧ s { l with aufforderung := none } = .auffordern ∧ s { l with aufforderung := none, gruende := flucht } = .vorfuehren ∧ s { l with aufforderung := none, gruende := zweifel } = .offen ∧
+    s l = .fristLaeuft ∧ s { l with heute := ⟨2026, 12, 28⟩ } = .offen ∧ s { l with heute := ⟨2026, 12, 29⟩ } = .vorfuehren ∧ s { l with gehemmtBis := some ⟨2027, 1, 15⟩, heute := ⟨2027, 1, 15⟩ } = .fristLaeuft ∧ s { l with gehemmtBis := some ⟨2027, 1, 15⟩, heute := ⟨2027, 1, 16⟩ } = .vorfuehren ∧ s { l with aufforderung := none } = .auffordern ∧ s { l with aufforderung := none, gruende := flucht } = .vorfuehren ∧ s { l with aufforderung := none, gruende := zweifel } = .offen ∧
     s { l with gruende := flucht } = .offen ∧ s { l with gruende := flucht, heute := ⟨2026, 12, 29⟩ } = .vorfuehren ∧ s { l with aufforderung := none, gruende := { flucht with geordnetMitWohnsitz := true } } = .auffordern ∧
     s { l with rechtskraeftig := false } = .nichtVollziehen ∧ s { l with uneinbringlich := some .nein } = .nichtVollziehen ∧ s { l with uneinbringlich := some .offen } = .offen ∧ s { l with uneinbringlich := none } = .fristLaeuft ∧ s { l with aufgeschoben := true } = .aufgeschoben ∧
     s { l with hoechstgericht := true, heute := ⟨2026, 12, 29⟩ } = .zuwarten ∧ s { l with hoechstgericht := true, aufforderung := none, gruende := flucht } = .vorfuehren ∧ s { l with hoechstgericht := true, gruende := zweifel, heute := ⟨2026, 12, 29⟩ } = .offen ∧ s { l with aufFreiemFuss := false } = .anstaltErsuchen ∧
@@ -155,7 +160,7 @@ theorem finstrg_strafantritt_beispiele :
   decide +kernel
 
 /-- **Befund (§ 175 Abs 6):** Ohne Fluchtgefahr wird während des Verfahrens beim Gerichtshof nie vorgeführt oder zum Antritt aufgefordert. -/
-theorem hoechstgericht_wartet (k : AVG.Fristen.Kalender) (l : Lage) (h : l.hoechstgericht = true) (hf : Untersuchungshaft.fluchtgefahr l.gruende = .nein) : schritt k l ≠ .vorfuehren ∧ schritt k l ≠ .auffordern := by
+theorem hoechstgericht_wartet (l : Lage) (h : l.hoechstgericht = true) (hf : Untersuchungshaft.fluchtgefahr l.gruende = .nein) : schritt l ≠ .vorfuehren ∧ schritt l ≠ .auffordern := by
   unfold schritt
   simp only [h, hf, decide_true, Bool.and_self, ite_true]
   constructor <;> (repeat' split) <;> simp
@@ -241,23 +246,30 @@ inductive Leistungsstand where
   | aufgeschoben
   /-- Kein Einvernehmen: Die Frist zum Antritt läuft weiter und endet an diesem Tag. -/
   | antrittBis (tag : Datum)
+  /-- Ob Erklärung oder Mitteilung rechtzeitig sind, hängt davon ab, ob sich die Frist an freien Tagen verlängert. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 3a Abs 2 StVG: Stand am Tag `heute`. `erklaerung`: Tag, an dem der Bestrafte seine Bereitschaft mitteilt; `einigung`: Tag, an dem die Mitteilung über das Einvernehmen einlangt. -/
-def leistungsstand (k : AVG.Fristen.Kalender) (ersatzfreiheitsstrafe : Bool) (aufforderung erklaerung : Datum) (einigung : Option Datum) (heute : Datum) : Leistungsstand :=
-  let bis := antrittBis k erklaerung
+def leistungsstand (ersatzfreiheitsstrafe : Bool) (aufforderung erklaerung : Datum) (einigung : Option Datum) (heute : Datum) : Leistungsstand :=
+  let bis := antrittBis erklaerung
+  let danach := Leistungsstand.antrittBis (Datum.ofTag (bis.toTag + ((antrittBis aufforderung).toTag - erklaerung.toTag)))
   if !ersatzfreiheitsstrafe then .nichtVorgesehen
-  else if Datum.lt (antrittBis k aufforderung) erklaerung then .verspaetet
-  else if einigung.any (Datum.le · bis) then .aufgeschoben
-  else if Datum.le heute bis then .einvernehmenBis bis
-  else .antrittBis (Datum.ofTag (BAO.Fristen.fristEnde k (.tage ((Datum.plusMonate aufforderung 1).toTag - erklaerung.toTag)) bis))
+  else match rechtzeitigMitOderOhneVerschiebung (antrittBis aufforderung) erklaerung with
+    | .nein => .verspaetet
+    | .offen => .offen
+    | .ja => match einigung, rechtzeitigMitOderOhneVerschiebung bis (einigung.getD heute) with
+      | some _, .ja => .aufgeschoben
+      | none, .ja => .einvernehmenBis bis
+      | _, .offen => .offen
+      | _, .nein => danach
 
-/-- Beispiel: Aufforderung am 1. Dezember 2026, Erklärung am 15. Dezember. Bis 15. Jänner 2027 muss die Einigung gemeldet sein; sonst laufen die restlichen 17 Tage bis 1. Februar. -/
+/-- Beispiel: Aufforderung am 1. Dezember 2026, Erklärung am 15. Dezember. Bis 15. Jänner 2027 muss die Einigung gemeldet sein; sonst laufen die restlichen 17 Tage bis 1. Februar. Die Frist für die Erklärung endet am 1. Jänner; am Montag, 4. Jänner, ist es `offen`. -/
 theorem finstrg_leistungsstand_beispiele :
-    let s := leistungsstand AVG.Fristen.kalender2026 true ⟨2026, 12, 1⟩
+    let s := leistungsstand true ⟨2026, 12, 1⟩
     let e : Datum := ⟨2026, 12, 15⟩
     s e none ⟨2027, 1, 15⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 18⟩ = .aufgeschoben ∧ s e (some ⟨2027, 1, 18⟩) ⟨2027, 1, 18⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ s e none ⟨2027, 1, 16⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧
-    s ⟨2027, 1, 4⟩ none ⟨2027, 1, 4⟩ = .einvernehmenBis ⟨2027, 2, 4⟩ ∧ s ⟨2027, 1, 5⟩ none ⟨2027, 1, 5⟩ = .verspaetet ∧ leistungsstand AVG.Fristen.kalender2026 false ⟨2026, 12, 1⟩ e none e = .nichtVorgesehen := by
+    s ⟨2027, 1, 1⟩ none ⟨2027, 1, 1⟩ = .einvernehmenBis ⟨2027, 2, 1⟩ ∧ s ⟨2027, 1, 4⟩ none ⟨2027, 1, 4⟩ = .offen ∧ s ⟨2027, 1, 5⟩ none ⟨2027, 1, 5⟩ = .verspaetet ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 2⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ leistungsstand false ⟨2026, 12, 1⟩ e none e = .nichtVorgesehen := by
   decide +kernel
 
 /-- Was geschieht, wenn die Leistungen nicht oder nicht vollständig erbracht wurden (§ 3a Abs 4 StVG). -/
@@ -274,7 +286,8 @@ inductive Leistungsfolge where
 
 /-- § 3a Abs 4 StVG. `vollstaendig`: Er hat alle Leistungen in der vereinbarten Zeit erbracht; `gehindert`: Er weist nach, dass ihn unvorhersehbare oder unabwendbare Ereignisse gehindert haben. -/
 def leistungsfolge (s : Leistungsstand) (vollstaendig gehindert : Wertung) : Leistungsfolge :=
-  if s ≠ .aufgeschoben then .keinAufschub
+  if s = .offen then .offen
+  else if s ≠ .aufgeschoben then .keinAufschub
   else match vollstaendig, gehindert with
     | .ja, _ => .keinWiderruf
     | .nein, .ja => .verlaengern
@@ -283,16 +296,16 @@ def leistungsfolge (s : Leistungsstand) (vollstaendig gehindert : Wertung) : Lei
 
 /-- Beispiele zu jeder Folge. -/
 theorem leistungsfolge_beispiele :
-    leistungsfolge .aufgeschoben .ja .nein = .keinWiderruf ∧ leistungsfolge .aufgeschoben .nein .ja = .verlaengern ∧ leistungsfolge .aufgeschoben .nein .nein = .widerrufen ∧ leistungsfolge .aufgeschoben .nein .offen = .offen ∧ leistungsfolge .aufgeschoben .offen .nein = .offen ∧ leistungsfolge .verspaetet .nein .ja = .keinAufschub := by
+    leistungsfolge .aufgeschoben .ja .nein = .keinWiderruf ∧ leistungsfolge .aufgeschoben .nein .ja = .verlaengern ∧ leistungsfolge .aufgeschoben .nein .nein = .widerrufen ∧ leistungsfolge .aufgeschoben .nein .offen = .offen ∧ leistungsfolge .aufgeschoben .offen .nein = .offen ∧ leistungsfolge .verspaetet .nein .ja = .keinAufschub ∧ leistungsfolge .offen .nein .ja = .offen := by
   decide
 
 /-- **Befund (VwGH Ra 2025/16/0042):** Ist bis heute keine Einigung eingelangt, gibt es keinen Aufschub, der widerrufen oder verlängert werden könnte, auch wenn ein unvorhersehbares Ereignis dazwischenkam. -/
-theorem ohne_einigung_kein_aufschub (k : AVG.Fristen.Kalender) (e : Bool) (auf erkl heute : Datum) (v g : Wertung) : leistungsfolge (leistungsstand k e auf erkl none heute) v g = .keinAufschub := by
-  have h : leistungsstand k e auf erkl none heute ≠ .aufgeschoben := by
-    unfold leistungsstand
-    simp only [Option.any_none, Bool.false_eq_true, ite_false]
-    (repeat' split) <;> simp
-  simp [leistungsfolge, h]
+theorem ohne_einigung_kein_aufschub (e : Bool) (auf erkl heute : Datum) (v g : Wertung) :
+    leistungsstand e auf erkl none heute ≠ .aufgeschoben ∧ leistungsfolge (leistungsstand e auf erkl none heute) v g ≠ .widerrufen ∧ leistungsfolge (leistungsstand e auf erkl none heute) v g ≠ .verlaengern := by
+  have h : leistungsstand e auf erkl none heute ≠ .aufgeschoben := by
+    simp only [leistungsstand, Option.getD_none]
+    cases e <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis auf) erkl <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis erkl) heute <;> simp
+  refine ⟨h, ?_, ?_⟩ <;> (unfold leistungsfolge; (repeat' split) <;> simp_all)
 
 /-! ## Aufschub von Amts wegen (§ 176) -/
 
