@@ -54,7 +54,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 27 10/74, § 28 16/75
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 28, 29, 30, 32, 34 IO (Anfechtung wegen Benachteiligung, Schenkung, Begünstigung; nahe Angehörige), OGH RS0064354, RS0064277, RS0125792, 17 Ob 2/24d | `io_anfechtung_zeitraum`, `io_anfechtung_voraussetzungen`, `io_angehoerige_gesellschaft`, `io_benachteiligung_faelle`, `io_verschleuderung_faelle`, `io_schenkung_faelle`, `io_krise_sechzig_tage`, `io_beguenstigung_faelle`, `io_einzelverkauf_faelle`
+-- Modultabelle: §§ 27, 28, 29, 30, 32, 34 IO (Anfechtung wegen Benachteiligung, Schenkung, Begünstigung; nahe Angehörige), OGH RS0064354, RS0064277, RS0125792, 17 Ob 2/24d | `io_anfechtung_zeitraum`, `io_anfechtung_voraussetzungen`, `io_angehoerige_gesellschaft`, `io_stellung_grenztage`, `io_benachteiligung_faelle`, `io_verschleuderung_faelle`, `io_schenkung_faelle`, `io_anfechtung_grenztage`, `io_krise_sechzig_tage`, `io_beguenstigung_faelle`, `io_einzelverkauf_faelle`
 
 namespace AustrianLawLean.IO.Anfechtungsgruende
 
@@ -145,6 +145,12 @@ theorem io_angehoerige_gesellschaft :
     angehoerigerGesellschaft ⟨2026, 11, 12⟩ ⟨2024, 6, 1⟩ .leitung ⟨2020, 1, 1⟩ (some ⟨2025, 3, 1⟩) none = some .ja := by
   decide
 
+/-- Ende der Stellung am Tag der Handlung, Beginn am selben Tag, Ende genau ein Jahr vor der Eröffnung. -/
+theorem io_stellung_grenztage :
+    let z := zeitlichErfasst ⟨2026, 11, 12⟩
+    z ⟨2024, 6, 1⟩ ⟨2020, 1, 1⟩ (some ⟨2024, 6, 1⟩) = .ja ∧ z ⟨2024, 6, 1⟩ ⟨2024, 6, 1⟩ (some ⟨2025, 1, 1⟩) = .ja ∧ z ⟨2024, 6, 1⟩ ⟨2024, 7, 1⟩ (some ⟨2025, 1, 1⟩) = .nein ∧ z ⟨2026, 6, 1⟩ ⟨2020, 1, 1⟩ (some ⟨2025, 11, 13⟩) = .ja ∧ z ⟨2026, 6, 1⟩ ⟨2020, 1, 1⟩ (some ⟨2025, 11, 11⟩) = .nein := by
+  decide
+
 /-! ## Benachteiligung (§ 28) -/
 
 /-- Was zu einer Handlung nach § 28 Z 1 bis 3 feststeht. Keine Voreinstellung. -/
@@ -219,6 +225,17 @@ theorem io_schenkung_faelle :
     m ⟨2025, 6, 1⟩ .ja .nein .ausSchuldnerMitteln = .ja ∧ m ⟨2025, 6, 1⟩ .ja .ja .nichtBewiesen = .ja ∧ m ⟨2025, 6, 1⟩ .ja .nein .nichtBewiesen = .offen ∧ m ⟨2025, 6, 1⟩ .ja .ja .nichtAusSchuldnerMitteln = .nein ∧ m ⟨2024, 6, 1⟩ .ja .ja .nichtBewiesen = .nein ∧ m ⟨2025, 6, 1⟩ .nein .ja .nichtBewiesen = .nein := by
   decide
 
+/-- Erster Tag, der sicher noch zählt, und letzter, der es sicher nicht mehr tut, bei Bekanntmachung am 12. November 2026: zehn Jahre, zwei Jahre, ein Jahr. -/
+theorem io_anfechtung_grenztage :
+    let e : Datum := ⟨2026, 11, 12⟩
+    absichtBekannt e ⟨2016, 11, 13⟩ ⟨.ja, .bekannt, .nein, .nein⟩ = .ja ∧ absichtBekannt e ⟨2016, 11, 11⟩ ⟨.ja, .bekannt, .nein, .nein⟩ = .nein ∧
+    absichtErkennbar e ⟨2024, 11, 13⟩ ⟨.ja, .mussteBekanntSein, .ja, .nein⟩ = .ja ∧ absichtErkennbar e ⟨2024, 11, 11⟩ ⟨.ja, .mussteBekanntSein, .ja, .nein⟩ = .nein ∧
+    gegenAngehoerige e ⟨2024, 11, 13⟩ ⟨.offen, .offen, .ja, .ja⟩ = .ja ∧ gegenAngehoerige e ⟨2024, 11, 11⟩ ⟨.offen, .offen, .ja, .ja⟩ = .nein ∧
+    verschleuderung e ⟨2025, 11, 13⟩ .kauf .ja .bekannt = .ja ∧ verschleuderung e ⟨2025, 11, 11⟩ .kauf .ja .bekannt = .nein ∧
+    schenkung e ⟨2024, 11, 13⟩ .keines .ja 1 .keine = .ja ∧ schenkung e ⟨2024, 11, 11⟩ .keines .ja 1 .keine = .nein ∧
+    behoerdlicherErwerb e ⟨2024, 11, 13⟩ .ja .ja .nichtBewiesen = .ja ∧ behoerdlicherErwerb e ⟨2024, 11, 11⟩ .ja .ja .nichtBewiesen = .nein := by
+  decide
+
 /-! ## Begünstigung (§ 30) -/
 
 /-- Wann der Schuldner zahlungsunfähig wurde. -/
@@ -245,7 +262,7 @@ def inSechzigTagenOderDanach (bekanntmachung handlung : Datum) (zahlungsunfaehig
 theorem io_krise_sechzig_tage :
     let k := inSechzigTagenOderDanach ⟨2026, 11, 12⟩
     k ⟨2026, 7, 3⟩ (.am ⟨2026, 9, 1⟩) (some ⟨2026, 10, 20⟩) = .ja ∧ k ⟨2026, 7, 2⟩ (.am ⟨2026, 9, 1⟩) (some ⟨2026, 10, 20⟩) = .nein ∧ k ⟨2026, 7, 2⟩ (.am ⟨2026, 9, 1⟩) (some ⟨2026, 7, 1⟩) = .ja ∧ k ⟨2026, 10, 1⟩ (.am ⟨2026, 9, 1⟩) none = .ja ∧
-    k ⟨2026, 7, 2⟩ .nicht (some ⟨2026, 10, 20⟩) = .nein ∧ k ⟨2026, 7, 2⟩ .offen (some ⟨2026, 10, 20⟩) = .offen ∧ k ⟨2026, 9, 1⟩ .offen (some ⟨2026, 10, 20⟩) = .ja ∧ k ⟨2025, 10, 1⟩ (.am ⟨2025, 9, 1⟩) none = .nein := by
+    k ⟨2026, 7, 2⟩ .nicht (some ⟨2026, 10, 20⟩) = .nein ∧ k ⟨2026, 7, 2⟩ .offen (some ⟨2026, 10, 20⟩) = .offen ∧ k ⟨2026, 9, 1⟩ .offen (some ⟨2026, 10, 20⟩) = .ja ∧ k ⟨2026, 9, 1⟩ .nicht none = .nein ∧ k ⟨2025, 11, 13⟩ (.am ⟨2025, 9, 1⟩) none = .ja ∧ k ⟨2025, 11, 11⟩ (.am ⟨2025, 9, 1⟩) none = .nein := by
   decide +kernel
 
 /-- Was zu einer Sicherstellung oder Zahlung nach § 30 feststeht. Keine Voreinstellung. -/

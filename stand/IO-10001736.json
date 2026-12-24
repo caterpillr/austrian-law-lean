@@ -802,6 +802,9 @@
       "art": "§",
       "nummer": "21",
       "dokumentnummer": "NOR40236892",
+      "hash": "sha256:cf8bba5b4e8ea3db3428be49ce216fb8ba96cd9488558349d53a0e8759649bad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Vertragserfuellung.lean"
       ]
@@ -812,6 +815,9 @@
       "art": "§",
       "nummer": "22",
       "dokumentnummer": "NOR40236893",
+      "hash": "sha256:210388ae0504f719373eae2bccc1791987db489453fc1dc93e7d8dc3c9ad70cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Vertragserfuellung.lean"
       ]
@@ -822,6 +828,9 @@
       "art": "§",
       "nummer": "25a",
       "dokumentnummer": "NOR40117918",
+      "hash": "sha256:fb6d58518bcc297b3248adc3d4a31477f7dd78989158bd72d29fe930dad33254",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Vertragserfuellung.lean"
       ]
@@ -832,6 +841,9 @@
       "art": "§",
       "nummer": "25b",
       "dokumentnummer": "NOR40118026",
+      "hash": "sha256:1f454dbccce04fecc1a8c87f9680d9a675419e212db4a2e74299e0811220002e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Vertragserfuellung.lean"
       ]
@@ -842,6 +854,9 @@
       "art": "§",
       "nummer": "26",
       "dokumentnummer": "NOR40236898",
+      "hash": "sha256:bc391edcc73d6336bb840835237419a70daf1f60d2f1de6b24b402b30d795ba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Vertragserfuellung.lean"
       ]
@@ -852,6 +867,9 @@
       "art": "§",
       "nummer": "26a",
       "dokumentnummer": "NOR40118419",
+      "hash": "sha256:c874f21840723ee04fcbd2ef9a87c8911cbd70e97efd1fba59c090b105cb058b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Vertragserfuellung.lean"
       ]
@@ -862,6 +880,9 @@
       "art": "§",
       "nummer": "23",
       "dokumentnummer": "NOR40236894",
+      "hash": "sha256:dcc2407cf5a2df1d5ad326c3ea1dd49dfcee09206b28a3a28285719e78495433",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
       ]
@@ -872,6 +893,9 @@
       "art": "§",
       "nummer": "24",
       "dokumentnummer": "NOR40236895",
+      "hash": "sha256:3539406544098855bb1d49b3421f2821227ed3db8423abee6ae82716434fcf6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
       ]
@@ -882,6 +906,9 @@
       "art": "§",
       "nummer": "27",
       "dokumentnummer": "NOR40236899",
+      "hash": "sha256:acc20764746add5893267bc54088ccef66ad11410c36adff547750990c2f582a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsgruende.lean"
       ]
@@ -892,6 +919,9 @@
       "art": "§",
       "nummer": "28",
       "dokumentnummer": "NOR40236900",
+      "hash": "sha256:617e5b093039c91d699ed6d0c8d76e863917ceb2353e3aaf8671aa5083a64890",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsgruende.lean"
       ]
@@ -902,6 +932,9 @@
       "art": "§",
       "nummer": "29",
       "dokumentnummer": "NOR40236901",
+      "hash": "sha256:3dfc791887063722b820b4d95743ff606be3c9d450177c8d658d88976206bca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsgruende.lean"
       ]
@@ -912,6 +945,9 @@
       "art": "§",
       "nummer": "30",
       "dokumentnummer": "NOR40236902",
+      "hash": "sha256:9059d021e008537f19568724258201f03ad11d388c8ab6f343982b0a536be6eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsgruende.lean"
       ]
@@ -922,6 +958,9 @@
       "art": "§",
       "nummer": "34",
       "dokumentnummer": "NOR40236906",
+      "hash": "sha256:cfadfc54bad4908acdfc23ff4ae2bd975b32e7bf5608673532d9475c5e0a202a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsgruende.lean"
       ]
@@ -932,6 +971,9 @@
       "art": "§",
       "nummer": "31",
       "dokumentnummer": "NOR40236903",
+      "hash": "sha256:4f71563feea434c3e7c785e25ac21f256bf4eefef4e553af794c14a0edfabce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean"
       ]
@@ -942,6 +984,9 @@
       "art": "§",
       "nummer": "33",
       "dokumentnummer": "NOR40236905",
+      "hash": "sha256:964d3950bacf975ecc8661f0d57be092444bd0c6d8394e08ca61898dde66c574",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean"
       ]
@@ -952,6 +997,9 @@
       "art": "§",
       "nummer": "35",
       "dokumentnummer": "NOR40236907",
+      "hash": "sha256:870ae5e719aff96f7f602d84774c69c9e3fc5ec57dc0c15c9bd55ab1c5b6c7d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean"
       ]
@@ -962,6 +1010,9 @@
       "art": "§",
       "nummer": "36a",
       "dokumentnummer": "NOR40237001",
+      "hash": "sha256:57536416ca834f4ed4a722be03eed288b3463c33343337e3a5ba845ef08ce620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean"
       ]
@@ -972,6 +1023,9 @@
       "art": "§",
       "nummer": "36b",
       "dokumentnummer": "NOR40237002",
+      "hash": "sha256:f81d00712bd16c21eaf4feb607fd970e5ee06b7912560141265b1ce57097fbda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean"
       ]
@@ -982,6 +1036,9 @@
       "art": "§",
       "nummer": "39",
       "dokumentnummer": "NOR40236911",
+      "hash": "sha256:55ad938d0714faa9c193fee153bfe2a061c39271ca9b26943e77fb304b9e7f9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
@@ -992,6 +1049,9 @@
       "art": "§",
       "nummer": "40",
       "dokumentnummer": "NOR40236912",
+      "hash": "sha256:37cd9913e25fd18d093c34cc5f88cdb8e3935f2912d1f9213b764a8508b50f3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
@@ -1002,6 +1062,9 @@
       "art": "§",
       "nummer": "41",
       "dokumentnummer": "NOR40236913",
+      "hash": "sha256:d80bb3e0ecfaf30ab94e9aa2d626047d27694e3a47e4adb2aa6aaf58cb8393f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
@@ -1012,6 +1075,9 @@
       "art": "§",
       "nummer": "43",
       "dokumentnummer": "NOR40236915",
+      "hash": "sha256:edae73380b8c0ac920764a45f7add3f0879865eb48804f1d066d3cfde29d419c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]

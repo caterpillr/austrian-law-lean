@@ -122,11 +122,12 @@ def ohneSamstag (n t : Nat) : Nat := tagNach (Regel.art5.frei argKalender true) 
     * @key p21/abs2/satz4 -/
 def endeFuenfArbeitstage (einlangen : Datum) : Ende := Ende.aus (mitSamstag 5 einlangen.toTag) (ohneSamstag 5 einlangen.toTag)
 
-/-- Ersuchen am Montag, 11. Jänner 2027: Ende am Samstag oder am Montag darauf. Ersuchen am Mittwoch, 23. Dezember 2026: Weihnachten zählt nicht, Ende am 31. Dezember. -/
+/-- Ersuchen am Montag, 11. Jänner 2027: Ende am Samstag oder am Montag darauf. Ersuchen am Mittwoch, 23. Dezember 2026: Weihnachten zählt nicht, Ende am 31. Dezember. Karfreitag (26. März 2027): nach der ersten Zählung ein Arbeitstag, nach der zweiten nicht. -/
 theorem io_fuenf_arbeitstage :
     endeFuenfArbeitstage ⟨2027, 1, 11⟩ = .offen (Datum.toTag ⟨2027, 1, 16⟩) (Datum.toTag ⟨2027, 1, 18⟩) ∧
     endeFuenfArbeitstage ⟨2026, 12, 23⟩ = .am (Datum.toTag ⟨2026, 12, 31⟩) ∧
-    endeFuenfArbeitstage ⟨2027, 1, 10⟩ = .am (Datum.toTag ⟨2027, 1, 15⟩) := by
+    endeFuenfArbeitstage ⟨2027, 1, 10⟩ = .am (Datum.toTag ⟨2027, 1, 15⟩) ∧
+    mitSamstag 2 (Datum.toTag ⟨2027, 3, 24⟩) = Datum.toTag ⟨2027, 3, 26⟩ ∧ ohneSamstag 2 (Datum.toTag ⟨2027, 3, 24⟩) = Datum.toTag ⟨2027, 3, 30⟩ := by
   decide +kernel
 
 /-- Welche Frist für die Erklärung läuft. -/
@@ -229,7 +230,7 @@ def schadenFixgeschaeftCent (kaeufer : Bool) (kaufpreis marktpreis : Nat) : Nat 
 /-- Weizen zum 1. Februar 2027 bestellt, Bekanntmachung am 12. Jänner 2027 (Dienstag). -/
 theorem io_fixgeschaeft_faelle :
     erfuellungFixgeschaeft ⟨2027, 1, 12⟩ ⟨2027, 2, 1⟩ true .ja = .ausgeschlossen ∧ erfuellungFixgeschaeft ⟨2027, 1, 12⟩ ⟨2027, 1, 12⟩ true .ja = .nichtGeregelt ∧ erfuellungFixgeschaeft ⟨2027, 1, 12⟩ ⟨2027, 1, 13⟩ true .ja = .ausgeschlossen ∧ erfuellungFixgeschaeft ⟨2027, 1, 12⟩ ⟨2027, 2, 1⟩ false .ja = .nichtGeregelt ∧ erfuellungFixgeschaeft ⟨2027, 1, 12⟩ ⟨2027, 2, 1⟩ true .nein = .nichtGeregelt ∧ erfuellungFixgeschaeft ⟨2027, 1, 12⟩ ⟨2027, 2, 1⟩ true .offen = .offen ∧
-    stichtagMarktpreis ⟨2027, 1, 12⟩ = .offen (Datum.toTag ⟨2027, 1, 14⟩) (Datum.toTag ⟨2027, 1, 15⟩) ∧
+    stichtagMarktpreis ⟨2027, 1, 12⟩ = .offen (Datum.toTag ⟨2027, 1, 14⟩) (Datum.toTag ⟨2027, 1, 15⟩) ∧ stichtagMarktpreis ⟨2027, 1, 14⟩ = .offen (Datum.toTag ⟨2027, 1, 16⟩) (Datum.toTag ⟨2027, 1, 19⟩) ∧
     schadenFixgeschaeftCent true 500000 620000 = 120000 ∧ schadenFixgeschaeftCent true 500000 450000 = 0 ∧ schadenFixgeschaeftCent false 500000 450000 = 50000 := by
   decide +kernel
 
