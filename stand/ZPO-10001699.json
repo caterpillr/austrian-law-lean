@@ -364,6 +364,7 @@
         "AustrianLawLean/EO/Verwertung317.lean",
         "AustrianLawLean/EO/Verwertungsversuch280.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/UbG/Fristen.lean",
         "AustrianLawLean/VfGG/FristberechnungVfGH.lean",

@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001174",
+  "indizes": [
+    "13 Schul- und Erziehungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "SbgSchZAG",
+      "gesetzesnummer": "20001174",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40025996",
+      "hash": "sha256:a943c8fa9c884337b9fb15c281d090ed3f07d090fbc2286390e90fe9b1692014",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ]
+}

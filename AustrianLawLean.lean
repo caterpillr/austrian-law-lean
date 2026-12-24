@@ -1373,6 +1373,8 @@ import AustrianLawLean.FAGG.OnlineRuecktritt
 import AustrianLawLean.FAGG.Verbraucherkauf
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
+import AustrianLawLean.FeiertagsruheG.Feiertage
+import AustrianLawLean.FeiertagsruheG.Vergleich
 import AustrianLawLean.FHG.Anerkennung
 import AustrianLawLean.FHG.Beitrag
 import AustrianLawLean.FHG.Pruefungen
@@ -1584,6 +1586,7 @@ import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
+import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht

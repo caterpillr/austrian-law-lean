@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10000240",
+  "indizes": [
+    "14/02 Gerichtsorganisation",
+    "27/04 Sonstiges Rechtspflege"
+  ],
+  "normen": [
+    {
+      "kurz": "Geo",
+      "gesetzesnummer": "10000240",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40159490",
+      "hash": "sha256:f84ad5501f6f56bfcc516a28d2077a460b4f63f6d5171fe7999424571c4ba3b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ]
+    }
+  ]
+}
