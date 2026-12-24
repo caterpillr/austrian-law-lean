@@ -198,4 +198,18 @@ example : entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2�
     entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ false = some .offen := by
   decide +kernel
 
+/-- § 7 Abs 1 lit a: elektronisch oder per Telefax zehn Tage (11. oder 12. März). -/
+example : ende ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .elektronischOderTelefax none ⟨2026, 3, 9⟩ =
+    some (.bis (.offen (⟨2026, 3, 11⟩ : Datum).toTag (⟨2026, 3, 12⟩ : Datum).toTag)) := by
+  decide +kernel
+
+/-- Fristbeginn, Veröffentlichung und Bekanntmachung im Jahr 2018 nach dem Inkrafttreten haben ein Ergebnis; bei genau sieben Tagen
+zwischen Bekanntmachung und Ende der Angebotsfrist gibt es eines. -/
+example :
+    (ende ⟨2018, 8, 21⟩ ⟨2018, 9, 3⟩ .veroeffentlichung none ⟨2018, 9, 4⟩).isSome = true ∧
+    (ohneBekanntmachungEnde ⟨2018, 8, 21⟩ (some ⟨2018, 9, 3⟩) none ⟨2018, 9, 4⟩).isSome = true ∧
+    (ausschreibungEnde ⟨2018, 8, 21⟩ ⟨2018, 9, 3⟩ ⟨2018, 9, 28⟩ .veroeffentlichung false none ⟨2018, 9, 4⟩).isSome = true ∧
+    (ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ .veroeffentlichung false none ⟨2026, 3, 3⟩).isSome = true := by
+  decide +kernel
+
 end AustrianLawLean.VbgVergNG.Nachpruefung

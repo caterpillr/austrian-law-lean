@@ -308,4 +308,10 @@ example : ausschreibungsFristFuer true true .elektronischOderBekanntmachung 30 =
     ausschreibungsFristFuer false true .elektronischOderBekanntmachung 30 = (22, 23) := by
   decide +kernel
 
+/-- Die Ausnahme hängt auch ohne Direktvergabe am Weg der Unterlagen: 20 Tage Angebotsfrist verlängern nur bei elektronischen
+Unterlagen (Schwelle 17, nicht 22). -/
+example : ausschreibungsFristFuer false true .elektronischOderBekanntmachung 20 = (12, 13) ∧
+    ausschreibungsFristFuer false false .elektronischOderBekanntmachung 20 = (10, 10) := by
+  decide +kernel
+
 end AustrianLawLean.LandesVergabe.Nachpruefung

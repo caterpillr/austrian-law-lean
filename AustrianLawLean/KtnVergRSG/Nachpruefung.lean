@@ -227,4 +227,34 @@ example : entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 1, 31⟩ ⟨2026, 3, 3
     entscheidungInnerhalb ⟨2026, 1, 5⟩ ⟨2026, 1, 31⟩ ⟨2026, 4, 1⟩ = some .nein := by
   decide +kernel
 
+/-- Ränder der Ausschreibungsanfechtung: Endet die Angebotsfrist nicht nach der Bekanntmachung, gibt es kein Ergebnis; bei 21 Tagen
+verlängern nur elektronische Unterlagen; eine Bekanntmachung im Jahr 2018 nach dem Inkrafttreten hat ein Ergebnis. -/
+example :
+    ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false true .elektronischOderBekanntmachung false none ⟨2026, 3, 3⟩ = none ∧
+    ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false true .elektronischOderBekanntmachung false none ⟨2026, 3, 3⟩ =
+      some (.bis (.offen (⟨2026, 3, 13⟩ : Datum).toTag (⟨2026, 3, 16⟩ : Datum).toTag)) ∧
+    ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 23⟩ false false .elektronischOderBekanntmachung false none ⟨2026, 3, 3⟩ =
+      some (.bis (.am (⟨2026, 3, 12⟩ : Datum).toTag)) ∧
+    (ausschreibungEnde ⟨2018, 12, 18⟩ ⟨2018, 12, 19⟩ ⟨2019, 1, 31⟩ false true .elektronischOderBekanntmachung false none
+      ⟨2018, 12, 20⟩).isSome = true := by
+  decide +kernel
+
+/-- Bei der Direktvergabe zehn Tage auch auf dem Postweg; Fristbeginn und Vorverfahren im Jahr 2018 nach dem Inkrafttreten haben ein
+Ergebnis. -/
+example :
+    fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ true .postOderAnders none none ⟨2026, 3, 3⟩ =
+      some (.bis (.am (⟨2026, 3, 12⟩ : Datum).toTag)) ∧
+    (fristEnde ⟨2018, 12, 18⟩ ⟨2018, 12, 19⟩ false .elektronischOderBekanntmachung (some ⟨⟨2018, 12, 20⟩, ⟨2018, 12, 28⟩, true, true⟩)
+      none ⟨2018, 12, 29⟩).isSome = true := by
+  decide +kernel
+
+/-- Ränder des Vorverfahrens: Ende am Tag des Einlangens; Einlangen am verschobenen letzten Tag (16. März, rechnerisch war es Sonntag,
+15. März), Ende am 23. März: ein Tag Rest, also 24. März. -/
+example :
+    (fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ false .elektronischOderBekanntmachung (some ⟨⟨2026, 3, 9⟩, ⟨2026, 3, 9⟩, true, true⟩) none
+      ⟨2026, 3, 10⟩).isSome = true ∧
+    fristEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 5⟩ false .elektronischOderBekanntmachung (some ⟨⟨2026, 3, 16⟩, ⟨2026, 3, 23⟩, true, true⟩) none
+      ⟨2026, 3, 24⟩ = some (.bis (.am (⟨2026, 3, 24⟩ : Datum).toTag)) := by
+  decide +kernel
+
 end AustrianLawLean.KtnVergRSG.Nachpruefung

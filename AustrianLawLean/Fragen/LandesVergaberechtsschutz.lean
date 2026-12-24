@@ -25,7 +25,7 @@ ich den Antrag am Freitag, 13. März, stelle?
 sicher nur Mittwoch, 11. März; im Zweifel den früheren Tag nehmen. Zuständig ist das Landesverwaltungsgericht (in Kärnten kann man
 vorher die Ombudsstelle anrufen, auch das innerhalb der Frist). Beim Antrag fällt eine Pauschalgebühr an, deren Höhe die
 Landesregierung festsetzt (in Vorarlberg höchstens 3.800 Euro je Antrag). Per E-Mail nicht erst nach den Amtsstunden des letzten Tages
-schicken. Der Antrag allein verhindert den Zuschlag nicht: Dafür zugleich eine einstweilige Verfügung beantragen. Ist der Zuschlag
+schicken; mit der Post genügt die Aufgabe am letzten Tag. Der Antrag allein verhindert den Zuschlag nicht: Dafür zugleich eine einstweilige Verfügung beantragen. Ist der Zuschlag
 erteilt, ist die Nachprüfung nicht mehr zulässig. Gilt für Aufträge von Land, Gemeinden und deren Einrichtungen, nicht für Aufträge
 des Bundes. -/
 theorem frage_zuschlag_nicht_bekommen_nein :
