@@ -55,3 +55,19 @@ zu den geprüften Sätzen (keine leeren Voraussetzungen; die entfaltende Aussage
 | 5, 6 | Gegenlesarten in den Lesarten 1 und 2 genannt. |
 | 7 | Daten in die Frage aufgenommen. |
 | 9 | Liste der `none`-Fälle ergänzt. |
+
+## Nachtrag: Volltexte der Leitentscheidungen
+
+Vor dem Einreichen wurden 8 ObA 1/16d und 8 ObS 7/17p im Volltext gelesen (die Reviews oben kannten nur die Rechtssätze), dazu die
+Stellen zu § 15n in zehn weiteren Entscheidungen. Drei Funde, alle behoben:
+
+1. **Klasse 1, gescheiterte Teilzeit.** `teilzeitSchutz` ohne laufendes Verfahren gab ab der Bekanntgabe `ja`, auch wenn die Teilzeit
+   abgelehnt und nicht eingeklagt war. Nach dem OGH setzt der Schutz bis nach dem Ende der Teilzeit voraus, dass sie angetreten
+   wurde; sonst endet er vier Wochen nach dem Scheitern der Verhandlungen. Jetzt hat die Funktion den Eingang `Stand` (`steht`,
+   `verfahren`, `gescheitert`) und antwortet bei `gescheitert` nicht; `nachVerfahrenSchutz` rechnet die Nachfrist, und
+   `gescheitert_anders_als_fenster` rechnet 8 ObS 7/17p nach (Ende am 9. 10. 2014, wie das Berufungsgericht).
+2. **Klasse 2, frühester Beginn im Verfahren.** Das Modell ließ offen, ob die vier Monate vor dem Antritt auch während eines Verfahrens
+   gelten. 8 ObS 7/17p sagt es: ‚unter Berücksichtigung des frühestmöglichen Beginns‘. Jetzt `nein` vor diesem Tag, auch in der
+   Nachfrist. Die frühere Spannung (‚ab Meldung‘ gegen ‚frühestens vier Monate‘) entfällt; an ihre Stelle tritt die zum Ende des
+   Schutzes bei gescheiterter Teilzeit.
+3. **Klasse 3.** Die Zuordnung der Rechtssätze ist genauer (RS0130879 zu § 8d VKG, RS0131787 zu § 15l MSchG).

@@ -52,9 +52,10 @@ vor der Bekanntgabe):
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 (Justiz, nur Rechtssätze): Norm `MSchG §15n` (2 Treffer), `MSchG §15` und `MSchG §15a` (0),
+Abgefragt am 24. Dezember 2026 (Justiz, Rechtssätze): Norm `MSchG §15n` (2 Treffer), `MSchG §15` und `MSchG §15a` (0),
 `MSchG §10` (109, die ersten 100 nach „Karenz“ und „Teilzeit“ durchsucht), `VKG §8f` (1); Suchworte ‚Karenz Kündigungsschutz‘
-(2), ‚Teilzeit Kündigungsschutz‘ (1), ‚Teilzeitbeschäftigung Entlassungsschutz‘ (2), ‚Karenz Entlassungsschutz‘ (0).
+(2), ‚Teilzeit Kündigungsschutz‘ (1), ‚Teilzeitbeschäftigung Entlassungsschutz‘ (2), ‚Karenz Entlassungsschutz‘ (0). In den
+Entscheidungstexten: ‚15n UND MSchG UND Kündigungsschutz‘ (12, die Stellen zu § 15n gelesen).
 
 * **OGH RS0124516** (`ECLI:AT:OGH0002:2009:RS0124516`, 8 ObA 2/09s, 23. 2. 2009): »Der gesetzliche Kündigungsschutz endet im Fall
   einer Karenz zum in § 15 Abs 4 MuttSchG genannten Zeitpunkt und gilt nicht während einer - wenn auch im Anschluss an die
@@ -64,6 +65,14 @@ Abgefragt am 24. Dezember 2026 (Justiz, nur Rechtssätze): Norm `MSchG §15n` (2
 * **OGH RS0131787** (`ECLI:AT:OGH0002:2017:RS0131787`, 8 ObS 7/17p, 28. 9. 2017): »Tritt ein Kündigungs- und Entlassungsschutz
   nicht aufgrund anderer Bestimmungen ein, so läuft der Kündigungs- und Entlassunngsschutz vier Wochen nach dem Ende des
   Verfahrens ab.«
+* **OGH 8 ObA 1/16d** (26. 2. 2016, `ECLI:AT:OGH0002:2018:E114060`, Volltext, zu § 8d und § 8f VKG, nach dem OGH im Wesentlichen
+  ident mit § 15n MSchG): Zum Schutz bis vier Wochen nach dem Ende der Teilzeit: »Diese Regelung setzt somit unmissverständlich
+  voraus, dass eine Teilzeitbeschäftigung besteht, also angetreten wurde.« Das Verfahren umfasst schon die innerbetrieblichen
+  Verhandlungen; scheitern sie und wird nicht geklagt, endet der Schutz vier Wochen danach.
+* **OGH 8 ObS 7/17p** (28. 9. 2017, `ECLI:AT:OGH0002:2019:E119778`, Volltext, zu § 15l und § 15n MSchG): ebenso; der Schutz
+  während des Verfahrens ist »(unter Berücksichtigung des frühestmöglichen Beginns) für den gesamten Zeitraum ab Meldung der
+  Teilzeitbeschäftigung gegeben«. Spricht der Arbeitgeber eine Kündigung aus, die vor dem gewünschten Antritt wirken soll, sind
+  die Verhandlungen damit gescheitert.
 * **OGH RS0123841** (zuletzt 9 ObA 158/16z): Ein mündliches Teilzeitbegehren kann trotz der Schriftform des § 15j zum
   Kündigungsschutz führen, wenn sich der Arbeitgeber darauf einlässt, es zur Vereinbarung kommt und am objektiven Erklärungswillen
   kein ernster Zweifel besteht. Das Modell prüft die
@@ -83,21 +92,24 @@ Abgefragt am 24. Dezember 2026 (Justiz, nur Rechtssätze): Norm `MSchG §15n` (2
    schon mit der Bekanntgabe schützt: Abs 1 schließt es nicht aus, Abs 2 regelt diesen Fall gesondert.
 5. § 15n Abs 3 sagt ‚eine Kündigung … aussprechen‘: Das Modell verlangt den Zugang binnen der acht Wochen und verschiebt das
    Ende wie bei einer Erklärungsfrist.
+6. Steht die Teilzeit fest (vereinbart, durch Urteil oder nach § 15k), ist sie aber noch nicht angetreten, schützt Abs 1 Satz 1 im
+   Modell schon ab der Bekanntgabe, frühestens vier Monate vor dem beabsichtigten Antritt. Kommt sie nie zustande, gilt nur die
+   Nachfrist nach dem Verfahren (`nachVerfahrenSchutz`).
 
 ## Spannungen
 
-### Schutz während des Verfahrens „ab Meldung“, nach dem Text frühestens vier Monate vor dem Antritt
-**Art:** Ergänzung
+### Scheitert die Teilzeit, endet der Schutz vier Wochen nach den Verhandlungen, nicht nach der gewünschten Teilzeit
+**Art:** Einschränkung
 
-**Wortlaut:** § 15n Abs 1 MSchG: „frühestens jedoch vier Monate vor dem beabsichtigten Antritt der Teilzeitbeschäftigung“ und
-„Die Bestimmungen über den Kündigungs- und Entlassungsschutz gelten auch während eines Verfahrens nach den §§ 15k und 15l.“
-(`NOR40255819`)
+**Wortlaut:** § 15n Abs 1 MSchG: „Er dauert bis vier Wochen nach dem Ende der Teilzeitbeschäftigung, längstens jedoch bis vier
+Wochen nach dem Ablauf des vierten Lebensjahres des Kindes.“ (`NOR40255819`) Was gilt, wenn die Teilzeit nie angetreten wird, sagt
+der Text nicht.
 
-**Rechtsprechung:** OGH 8 ObA 1/16d, RS0130879: »Der Kündigungs‑ und Entlassungsschutz ist für den gesamten Zeitraum ab Meldung
-der Teilzeitbeschäftigung gegeben und während des außergerichtlichen und des gerichtlichen Verfahrens aufrecht.«
+**Rechtsprechung:** OGH 8 ObA 1/16d, RS0130879: »Der Kündigungs‑ und Entlassungsschutz läuft vier Wochen (Nachfrist) nach dem
+Ende des Verfahrens ab.« Ebenso RS0131787 (8 ObS 7/17p) zu § 15n MSchG.
 
-**Modell:** Läuft ein Verfahren seit der Bekanntgabe und liegt der Tag außerhalb des Fensters der Sätze 1 und 2, ist
-`teilzeitSchutz` offen; ohne Verfahren gilt das Fenster.
+**Modell:** folgt dem OGH: `teilzeitSchutz` antwortet nach dem Scheitern nicht, `nachVerfahrenSchutz` rechnet die Nachfrist.
+`gescheitert_anders_als_fenster` zeigt den Unterschied an den Daten von 8 ObS 7/17p.
 
 ## Befunde
 
@@ -122,7 +134,7 @@ der Teilzeitbeschäftigung gegeben und während des außergerichtlichen und des 
 * § 15b Abs 7: Die aufgeschobene Karenz hat eine eigene Anfechtung mit derselben Begründungsfrist von fünf Kalendertagen;
   `verlangenRechtzeitig` ist nur für die Teilzeit nach § 15n Abs 2 gemeint.
 -/
--- Modultabelle: §§ 15 Abs 4, 15a Abs 4 und 5, 15d Abs 5, 15n MSchG, OGH RS0124516, RS0130879, RS0131787 | `teilzeit_nach_viertem_jahr_kein_schutz`, `karenzSchutz_gdw`, `nebentaetigkeit_binnen_acht_wochen`
+-- Modultabelle: §§ 15 Abs 4, 15a Abs 4 und 5, 15d Abs 5, 15n MSchG, OGH RS0124516, RS0130879, RS0131787 | `teilzeit_nach_viertem_jahr_kein_schutz`, `gescheitert_anders_als_fenster`, `karenzSchutz_gdw`, `nebentaetigkeit_binnen_acht_wochen`
 
 namespace AustrianLawLean.MSchG.KarenzSchutz
 
@@ -292,23 +304,34 @@ def Teilzeit.fensterSchutz (z : Teilzeit) (tag : Datum) : Wertung :=
     (if Datum.le z.vierter z.antritt then .offen else .ja)
   Wertung.und beginn dauer
 
-/-- **§ 15n Abs 1:** Schützt die Teilzeit am Tag `tag`? `verfahren`: ob an diesem Tag ein Verfahren nach §§ 15k und 15l läuft
-    (Abs 1 Satz 3). Läuft es seit der Bekanntgabe auch außerhalb des Fensters der Sätze 1 und 2, ist das Ergebnis offen
-    (siehe „Spannungen“). `none`: Geburt vor dem 1. Juli 2004, Tag vor der Geburt, Antritt vor der Geburt, Bekanntgabe vor dem
-    Jahr 2000 oder ein letzter Tag vor dem Antritt. `nein` heißt ‚nicht aus § 15n Abs 1‘ (andere Schutzgründe bleiben
-    unberührt). -/
-def teilzeitSchutz (z : Teilzeit) (tag : Datum) (verfahren : Bool) : Option Wertung :=
-  if !anwendbar z.geburt tag || z.bekanntgabe.jahr < 2000 || Datum.lt z.antritt z.geburt || Datum.lt z.letzter z.antritt then none
-  else some (
-    if verfahren && Datum.le z.bekanntgabe tag then
-      (if z.fensterSchutz tag = .ja then .ja else .offen)
-    else z.fensterSchutz tag)
+/-- Wie es am betrachteten Tag um die Teilzeit steht (OGH 8 ObA 1/16d, 8 ObS 7/17p). -/
+inductive Stand where
+  /-- Die Teilzeit steht fest: vereinbart, durch Urteil oder nach § 15k, angetreten oder noch nicht (Lesart 6). -/
+  | steht
+  /-- Ein Verfahren nach §§ 15k und 15l läuft; dazu gehören schon die innerbetrieblichen Verhandlungen. -/
+  | verfahren
+  /-- Das Verfahren ist zu Ende, ohne dass eine Teilzeit zustande kam. -/
+  | gescheitert
+  deriving DecidableEq, Repr
 
-/-- **Nach der Höchstdauer und ohne laufendes Verfahren kein Schutz aus Abs 1**, wie lange die Teilzeit auch dauert. -/
+/-- **§ 15n Abs 1:** Schützt die Teilzeit am Tag `tag`? `stand`: wie es an diesem Tag um sie steht. Während eines
+    Verfahrens (Abs 1 Satz 3) gilt derselbe früheste Beginn (8 ObS 7/17p); nach der Höchstdauer des Satzes 2 oder nach dem Ende
+    der begehrten Teilzeit ist das Ergebnis dann offen. `none`: Geburt vor dem 1. Juli 2004, Tag vor der Geburt, Antritt vor der Geburt, Bekanntgabe vor dem
+    Jahr 2000 oder ein letzter Tag vor dem Antritt, oder die Teilzeit ist gescheitert (dann `nachVerfahrenSchutz`). `nein`
+    heißt ‚nicht aus § 15n Abs 1‘ (andere Schutzgründe bleiben unberührt). -/
+def teilzeitSchutz (z : Teilzeit) (tag : Datum) (stand : Stand) : Option Wertung :=
+  if !anwendbar z.geburt tag || z.bekanntgabe.jahr < 2000 || Datum.lt z.antritt z.geburt || Datum.lt z.letzter z.antritt then none
+  else match stand with
+    | .steht => some (z.fensterSchutz tag)
+    | .verfahren =>
+      some (Wertung.und (abBeginn z.bekanntgabe z.antritt tag) (if z.fensterSchutz tag = .ja then .ja else .offen))
+    | .gescheitert => none
+
+/-- **Nach der Höchstdauer gibt eine feststehende Teilzeit keinen Schutz aus Abs 1**, wie lange die Teilzeit auch dauert. -/
 theorem teilzeit_nach_viertem_jahr_kein_schutz (z : Teilzeit) (t : Datum) (hg : anwendbar z.geburt t = true)
     (hb : ¬ z.bekanntgabe.jahr < 2000) (ha : Datum.lt z.antritt z.geburt = false)
     (hz : Datum.lt z.letzter z.antritt = false) (h : z.vierter.toTag + 28 < t.toTag) :
-    teilzeitSchutz z t false = some .nein := by
+    teilzeitSchutz z t .steht = some .nein := by
   have h2 : z.endeSpaet < t.toTag := by unfold Teilzeit.endeSpaet; omega
   have h1 : ¬ t.toTag ≤ z.endeFrueh := by unfold Teilzeit.endeFrueh; omega
   unfold teilzeitSchutz Teilzeit.fensterSchutz
@@ -318,58 +341,82 @@ theorem teilzeit_nach_viertem_jahr_kein_schutz (z : Teilzeit) (t : Datum) (hg : 
 /-- Teilzeit bis zum siebten Geburtstag eines am 15. 3. 2024 geborenen Kindes. -/
 def beispielLang : Teilzeit := ⟨⟨2024, 3, 15⟩, ⟨2025, 1, 10⟩, ⟨2025, 9, 1⟩, ⟨2031, 3, 14⟩⟩
 
-example : teilzeitSchutz beispielLang ⟨2029, 6, 1⟩ false = some .nein :=
+example : teilzeitSchutz beispielLang ⟨2029, 6, 1⟩ .steht = some .nein :=
   teilzeit_nach_viertem_jahr_kein_schutz _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
 
-/-- **Vor dem Schutzbeginn und ohne laufendes Verfahren kein Schutz aus Abs 1:** früher als vier Monate vor dem Antritt. -/
-theorem teilzeit_vor_vier_monaten_nein (z : Teilzeit) (t : Datum) (hg : anwendbar z.geburt t = true)
+/-- **Vor dem Schutzbeginn kein Schutz aus Abs 1, auch nicht während eines Verfahrens** (8 ObS 7/17p): früher als vier Monate
+    vor dem Antritt. -/
+theorem teilzeit_vor_vier_monaten_nein (z : Teilzeit) (t : Datum) (s : Stand) (hs : s ≠ .gescheitert) (hg : anwendbar z.geburt t = true)
     (hb : ¬ z.bekanntgabe.jahr < 2000) (ha : Datum.lt z.antritt z.geburt = false)
     (hz : Datum.lt z.letzter z.antritt = false) (h : t.toTag < (monateZurueck z.antritt 4).toTag) :
-    teilzeitSchutz z t false = some .nein := by
+    teilzeitSchutz z t s = some .nein := by
   unfold teilzeitSchutz Teilzeit.fensterSchutz
   simp only [hg, hb, ha, hz, decide_false, frueher_als_vier_monate_nein z.bekanntgabe z.antritt t h]
-  cases Datum.le z.vierter z.antritt <;> rfl
+  cases s with
+  | gescheitert => exact absurd rfl hs
+  | _ => cases Datum.le z.vierter z.antritt <;> rfl
 
-example : teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ false = some .nein :=
-  teilzeit_vor_vier_monaten_nein _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
+example : teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ .verfahren = some .nein :=
+  teilzeit_vor_vier_monaten_nein _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
 /-- Grenzfälle. Lange Teilzeit (vierter Geburtstag 15. 3. 2028): Beginn am 1. 5. 2025 (vier Monate vor dem 1. 9.); Ende
     11. 4. 2028 sicher, 12. 4. offen (Lesart 3), 13. 4. nicht. Kurze Teilzeit bis 31. 8. 2026: geschützt bis 28. 9. 2026. -/
 theorem teilzeitSchutz_grenzen :
-    teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ false = some .nein ∧ teilzeitSchutz beispielLang ⟨2025, 5, 1⟩ false = some .ja ∧
-    teilzeitSchutz beispielLang ⟨2028, 4, 11⟩ false = some .ja ∧ teilzeitSchutz beispielLang ⟨2028, 4, 12⟩ false = some .offen ∧
-    teilzeitSchutz beispielLang ⟨2028, 4, 13⟩ false = some .nein ∧
-    teilzeitSchutz { beispielLang with letzter := ⟨2026, 8, 31⟩ } ⟨2026, 9, 28⟩ false = some .ja ∧
-    teilzeitSchutz { beispielLang with letzter := ⟨2026, 8, 31⟩ } ⟨2026, 9, 29⟩ false = some .nein ∧
-    teilzeitSchutz { beispielLang with antritt := ⟨2028, 6, 1⟩, bekanntgabe := ⟨2028, 1, 10⟩ } ⟨2028, 2, 1⟩ false = some .offen ∧
-    teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ true = some .offen ∧ teilzeitSchutz beispielLang ⟨2025, 5, 1⟩ true = some .ja ∧
-    teilzeitSchutz beispielLang ⟨2025, 1, 9⟩ true = some .nein ∧
-    teilzeitSchutz { beispielLang with letzter := ⟨2025, 8, 31⟩ } ⟨2025, 6, 1⟩ false = none := by
+    teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ .steht = some .nein ∧ teilzeitSchutz beispielLang ⟨2025, 5, 1⟩ .steht = some .ja ∧
+    teilzeitSchutz beispielLang ⟨2028, 4, 11⟩ .steht = some .ja ∧ teilzeitSchutz beispielLang ⟨2028, 4, 12⟩ .steht = some .offen ∧
+    teilzeitSchutz beispielLang ⟨2028, 4, 13⟩ .steht = some .nein ∧
+    teilzeitSchutz { beispielLang with letzter := ⟨2026, 8, 31⟩ } ⟨2026, 9, 28⟩ .steht = some .ja ∧
+    teilzeitSchutz { beispielLang with letzter := ⟨2026, 8, 31⟩ } ⟨2026, 9, 29⟩ .steht = some .nein ∧
+    teilzeitSchutz { beispielLang with antritt := ⟨2028, 6, 1⟩, bekanntgabe := ⟨2028, 1, 10⟩ } ⟨2028, 2, 1⟩ .steht = some .offen ∧
+    teilzeitSchutz beispielLang ⟨2025, 4, 30⟩ .verfahren = some .nein ∧
+    teilzeitSchutz beispielLang ⟨2028, 4, 13⟩ .verfahren = some .offen ∧
+    teilzeitSchutz beispielLang ⟨2025, 6, 1⟩ .gescheitert = none ∧ teilzeitSchutz beispielLang ⟨2025, 5, 1⟩ .verfahren = some .ja ∧
+    teilzeitSchutz beispielLang ⟨2025, 1, 9⟩ .verfahren = some .nein ∧
+    teilzeitSchutz { beispielLang with letzter := ⟨2025, 8, 31⟩ } ⟨2025, 6, 1⟩ .steht = none := by
   decide
 
-/-- **§ 15n Abs 1 Satz 3 mit RS0130879 und RS0131787:** Endet ein Verfahren nach §§ 15k und 15l am Tag `verfahrensende`, ohne
-    dass anderer Schutz eintritt, läuft der Schutz vier Wochen danach ab. Liegt ein solcher Tag nach der Höchstdauer des Satzes 2
-    (vierter Geburtstag und vier Wochen), ist das offen: Keiner der Rechtssätze hatte diesen Fall vor Augen; der Grenztag, an
-    dem die Lesart 3 auseinandergeht, ist ebenfalls offen. Die Rechtssätze ergingen zum Verfahren nach § 15l; die Anwendung auf
-    § 15k, den Abs 1 Satz 3 daneben nennt, ist eine Analogie. `nein` heißt nur ‚nicht aus dieser Nachfrist‘. `none`: Tag vor dem
-    `verfahrensende` (während des Verfahrens siehe `teilzeitSchutz`) oder ein Ende vor dem `verfahrensbeginn`. -/
-def nachVerfahrenSchutz (geburt verfahrensbeginn verfahrensende tag : Datum) : Option Wertung :=
-  if !anwendbar geburt tag || Datum.lt verfahrensbeginn geburt || Datum.lt verfahrensende verfahrensbeginn
-      || Datum.lt tag verfahrensende then none
-  else some (
+/-- **§ 15n Abs 1 Satz 3 mit RS0130879 und RS0131787:** Endet das Verfahren über die begehrte Teilzeit `z` am Tag
+    `verfahrensende`, ohne dass sie zustande kommt oder anderer Schutz eintritt, läuft der Schutz vier Wochen danach ab. Auch hier
+    zählt der früheste Beginn (8 ObS 7/17p). Liegt ein solcher Tag nach der Höchstdauer des Satzes 2 (vierter Geburtstag und vier
+    Wochen), ist das offen: Beide Entscheidungen betrafen jüngere Kinder; der Grenztag, an dem die Lesart 3 auseinandergeht, ist
+    ebenfalls offen. Entschieden wurde zu § 15l MSchG und § 8d VKG; die Anwendung auf § 15k, den Abs 1 Satz 3 daneben nennt, ist eine
+    Analogie. Wann Verhandlungen gescheitert sind, ist eine Eingabe. `nein` heißt nur ‚nicht aus dieser Nachfrist‘. `none`: Tag vor
+    dem `verfahrensende` (siehe `teilzeitSchutz`), ein Ende vor der Bekanntgabe oder unmögliche Daten der Teilzeit. -/
+def nachVerfahrenSchutz (z : Teilzeit) (verfahrensende tag : Datum) : Option Wertung :=
+  if !anwendbar z.geburt tag || z.bekanntgabe.jahr < 2000 || Datum.lt z.antritt z.geburt || Datum.lt z.letzter z.antritt
+      || Datum.lt verfahrensende z.bekanntgabe || Datum.lt tag verfahrensende then none
+  else some (Wertung.und (abBeginn z.bekanntgabe z.antritt tag) (
     if !innerhalbNachfrist verfahrensende tag then .nein
-    else if tag.toTag ≤ (geburt.plusJahre 4).toTag + 27 then .ja
-    else .offen)
+    else if tag.toTag ≤ z.vierter.toTag + 27 then .ja
+    else .offen))
 
-example :
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 5, 9⟩ = none ∧
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = some .ja ∧
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2030, 1, 2⟩ ⟨2030, 1, 10⟩ ⟨2030, 1, 28⟩ = some .ja ∧
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2030, 1, 2⟩ ⟨2030, 1, 10⟩ ⟨2030, 1, 29⟩ = some .offen ∧
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 7⟩ = some .ja ∧
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 8⟩ = some .nein ∧
-    nachVerfahrenSchutz ⟨2020, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 6, 1⟩ = some .offen ∧
-    nachVerfahrenSchutz ⟨2026, 1, 1⟩ ⟨2027, 5, 10⟩ ⟨2027, 2, 1⟩ ⟨2027, 6, 1⟩ = none := by
+/-- Begehrte Teilzeit: Kind geboren am 1. 1. 2026, Meldung 1. 2. 2027, Antritt 1. 6. 2027 (frühester Schutz ab 1. 2.). -/
+def beispielBegehrt : Teilzeit := ⟨⟨2026, 1, 1⟩, ⟨2027, 2, 1⟩, ⟨2027, 6, 1⟩, ⟨2029, 5, 31⟩⟩
+
+/-- Grenzfälle der Nachfrist: Ende der Verhandlungen am 10. 5. 2027, geschützt bis 7. 6.; Antritt erst am 1. 12. 2027: am 10. 5.
+    noch kein Schutz; Ende am 10. 1. 2030 kurz nach dem vierten Geburtstag: 28. 1. sicher, ab 29. 1. offen. -/
+theorem nachVerfahren_grenzen :
+    nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 5, 9⟩ = none ∧
+    nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = some .ja ∧
+    nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 6, 7⟩ = some .ja ∧
+    nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 6, 8⟩ = some .nein ∧
+    nachVerfahrenSchutz { beispielBegehrt with antritt := ⟨2027, 12, 1⟩ } ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = some .nein ∧
+    nachVerfahrenSchutz beispielBegehrt ⟨2030, 1, 10⟩ ⟨2030, 1, 28⟩ = some .ja ∧
+    nachVerfahrenSchutz beispielBegehrt ⟨2030, 1, 10⟩ ⟨2030, 1, 29⟩ = some .offen ∧
+    nachVerfahrenSchutz beispielBegehrt ⟨2027, 1, 31⟩ ⟨2027, 6, 1⟩ = none := by
+  decide
+
+/-- Die Daten von OGH 8 ObS 7/17p: Kind geboren am 11. 12. 2012, Teilzeit am 20. 8. 2014 gemeldet, gewünscht vom 11. 12. 2014
+    bis 10. 12. 2016. -/
+def fall8ObS7_17p : Teilzeit := ⟨⟨2012, 12, 11⟩, ⟨2014, 8, 20⟩, ⟨2014, 12, 11⟩, ⟨2016, 12, 10⟩⟩
+
+/-- **Nachgerechnet, OGH 8 ObS 7/17p:** Mit der Kündigung vom 11. 9. 2014 waren die Verhandlungen gescheitert, geklagt wurde nicht.
+    Der Schutz endete am 9. 10. 2014. Das Fenster der Sätze 1 und 2, das eine zustande gekommene Teilzeit voraussetzt, gäbe am
+    10. 10. noch Schutz. -/
+theorem gescheitert_anders_als_fenster :
+    nachVerfahrenSchutz fall8ObS7_17p ⟨2014, 9, 11⟩ ⟨2014, 10, 9⟩ = some .ja ∧
+    nachVerfahrenSchutz fall8ObS7_17p ⟨2014, 9, 11⟩ ⟨2014, 10, 10⟩ = some .nein ∧
+    fall8ObS7_17p.fensterSchutz ⟨2014, 10, 10⟩ = .ja := by
   decide
 
 /-- **§ 15n Abs 2 Satz 1:** Ist eine Kündigung nach Abs 2 anfechtbar? `wegenTeilzeit`: ob sie wegen der beabsichtigten oder in
