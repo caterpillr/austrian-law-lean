@@ -63,7 +63,7 @@ theorem frage_wohngemeinschaft :
 
 open HGG.Besoldung in
 /-- **Frage:** Ich bin wehrpflichtig, seit 1. März 2027 im Ausbildungsdienst und höre am 15. November 2027 auf, ohne eine Ausnahme nach § 6 Abs 5. Muss ich Geld zurückzahlen?
-    **Antwort:** Ja, 3.442,88 Euro beim Bezugsansatz 2026: Das Ende liegt nach dem Ablauf des achten und bis zum Ablauf des neunten Monats, also 57 vH von sechs Monatsprämien zu je 28,58 vH (§ 6 Abs 4 Z 2 HGG 2001). Der Bezugsansatz für 2027 steht noch nicht fest; ich rechne mit dem von Juli 2026. -/
+    **Antwort:** Ja, 3.442,88 Euro beim Bezugsansatz 2026: Das Ende liegt nach dem Ablauf des achten und bis zum Ablauf des neunten Monats, also 57 Prozent von sechs Monatsprämien zu je 28,58 Prozent des Bezugsansatzes (§ 6 Abs 4 Z 2 HGG 2001). Der Bezugsansatz für 2027 steht noch nicht fest; gerechnet ist mit dem von Juli 2026. Der Betrag ist wie ein Übergenuss hereinzubringen (§ 6 Abs 4 Z 3): Raten und Stundung sind möglich (§ 55 Abs 2 und 3), und bei besonderer Härte kann ganz oder teilweise davon Abstand genommen werden (Ermessen). Auf guten Glauben beim Empfang kommt es nicht an (VwGH 2006/11/0124). -/
 theorem frage_wehrdienst_erstattung :
     erstattung ⟨2027, 3, 1⟩ ⟨2027, 11, 15⟩ .sonstig 6 0 30 352235 = .betrag 344288 := by decide
 
@@ -76,22 +76,25 @@ theorem frage_milizpraemie :
 
 open HGG.Besoldung in
 /-- **Frage:** Ich habe 2021 zwölf Tage Milizübung geleistet und seit September 2024 nur vier Tage. Bekomme ich eine Milizausbildungsvergütung?
-    **Antwort:** Nein. Nötig sind Milizübungen von mindestens fünf Tagen nach dem Inkrafttreten der Novelle, hier gelesen als ab 1. September 2024 (§ 61 Abs 20 HGG 2001); mit fünf Tagen zählten alle 17 Tage. -/
+    **Antwort:** Nach unserer Lesart nein; anders gelesen ja. Nötig sind Milizübungen von mindestens fünf Tagen nach dem Inkrafttreten, hier gelesen als ab 1. September 2024, also der Novelle von 2024 (§ 61 Abs 20 HGG 2001); mit fünf Tagen zählten alle 17 Tage. Meint das Gesetz sein eigenes Inkrafttreten 2001, zählen 16 Tage. -/
 theorem frage_milizausbildung :
     anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 0 ∧
-    anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] = 17 := by decide
+    anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] = 17 ∧
+    anrechenbareTageGegenlesart [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 16 := by decide
 
 open HGG.Entschaedigung in
 /-- **Frage:** Ich verliere durch eine Milizübung im August 2026 in einem Monat 2.000 Euro. Bekomme ich auf Antrag nur 1.690,73 Euro?
-    **Antwort:** Nein, 2.000 Euro: die Pauschalentschädigung von 1.690,73 Euro (§ 36 Abs 1) und den Rest als Entschädigung (Abs 2), sofern diese für den ganzen Wehrdienst nach Lohnsteuer ein Viertel des Kleinbetrages übersteigt (hier mit 1 Euro angenommen). Annahme: Die 2.000 Euro sind der Entgang, wie er nach § 37 oder § 38 bemessen wird, nicht bloß der tatsächliche Verlust im Monat. -/
+    **Antwort:** Nein, 2.000 Euro: die Pauschalentschädigung von 1.690,73 Euro (§ 36 Abs 1) und den Rest als Entschädigung (Abs 2), sofern diese für den ganzen Wehrdienst nach Lohnsteuer ein Viertel des Kleinbetrages übersteigt (hier mit 1 Euro angenommen). Annahme: Die 2.000 Euro sind der Entgang, wie er nach § 37 oder § 38 bemessen wird, nicht bloß der tatsächliche Verlust im Monat. Der Rest über der Pauschale braucht einen Antrag binnen sechs Monaten nach der Entlassung (§ 43 Abs 1); wer seine Bezüge fortgezahlt bekommt, für den gilt anderes (§§ 40, 41). -/
 theorem frage_milizentschaedigung :
     entschaedigung ⟨2026, 8, 1⟩ true true 200000 30000 100 352235 = .betrag 200000 := by decide
 
 open HGG.Entschaedigung in
-/-- **Frage:** Ich wurde am 30. April 2027 entlassen. Ist mein Antrag auf Entschädigung am 3. November 2027 rechtzeitig?
-    **Antwort:** Nein. Die sechs Monate enden am Samstag, 30. Oktober, verschoben auf Dienstag, 2. November 2027 (§ 43 Abs 1 HGG 2001; der 1. November ist Feiertag). Gemeint ist der Tag des Einlangens; der Postenlauf zählt nicht (§ 33 Abs 3 AVG). Eine Wiedereinsetzung ist zulässig (§ 43 Abs 3), aber nur unter den Voraussetzungen des § 71 AVG. -/
+/-- **Frage:** Ich wurde am 30. April 2027 entlassen, und mein Antrag auf Entschädigung langt erst am 3. November 2027 ein. Ist er rechtzeitig?
+    **Antwort:** Offen, wenn Sie ihn spätestens am 2. November zur Post gegeben haben, sonst nein. Die sechs Monate enden am Samstag, 30. Oktober, verschoben auf Dienstag, 2. November 2027 (§ 43 Abs 1 HGG 2001; der 1. November ist Feiertag). Nach § 33 Abs 3 AVG wird der Postlauf nicht eingerechnet, die Aufgabe am letzten Tag genügt dann; ob das für diese Frist gilt, ist nicht entschieden. Sicher ist, den Antrag rechtzeitig einlangen zu lassen. Eine Wiedereinsetzung ist zulässig (§ 43 Abs 3), aber nur unter den Voraussetzungen des § 71 AVG. -/
 theorem frage_heeresantragsfrist :
-    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ = .versaeumtWiedereinsetzungZulaessig := by decide
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ (.aufDemWeg ⟨2027, 11, 2⟩) = .unklar ∧
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ (.aufDemWeg ⟨2027, 11, 3⟩) = .versaeumtWiedereinsetzungZulaessig ∧
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ .ohnePostlauf = .versaeumtWiedereinsetzungZulaessig := by decide
 
 open HGG.Einkommen in
 /-- **Frage:** Ich bin selbständig, erstmals im Jahr vor der Einberufung veranlagt, und habe weder Bescheid noch Steuererklärung. Bekomme ich Entschädigung sofort?

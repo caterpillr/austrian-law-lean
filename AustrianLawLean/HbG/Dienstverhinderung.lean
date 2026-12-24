@@ -56,8 +56,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026 (RIS-Webseite, Justiz): Norm „HbG §14“ (keine Treffer), „HbG §17“ (sechs Rechtssätze).
 
 * **OGH RS0134746** (8 ObA 41/23x; ECLI:AT:OGH0002:2024:RS0134746): »§ 17 Abs 2 HBG über den Anspruch auf Ersatz von
-  Vertretungskosten gegen den Hauseigentümer umfasst nicht den Fall einer Absonderung nach dem EpidemieG.« **Rechtsprechungssatz**
-  `absonderung_kein_ersatz`.
+  Vertretungskosten gegen den Hauseigentümer umfasst nicht den Fall einer Absonderung nach dem EpidemieG.« Das entspricht dem
+  Wortlaut (`absonderung_kein_ersatz`).
 * Die übrigen Rechtssätze zu § 17 betreffen die Überwälzung der Ersätze als Betriebskosten (MRG) und die Sozialversicherung; hier
   nicht modelliert.
 
@@ -405,8 +405,8 @@ def vertretungskostenErsatz (a : Abwesenheit) (kostenCent entgeltImZeitraumCent 
   | .krankheitOderUnfall | .urlaub | .bildungsfreistellung118 => some (min kostenCent entgeltImZeitraumCent)
   | _ => none
 
-/-- **Rechtsprechungssatz (OGH RS0134746, 2024):** Bei einer Absonderung nach dem Epidemiegesetz gibt es keinen Ersatz der
-    Vertretungskosten nach Abs 2, gleich wie hoch Kosten und Entgelt sind. (ausgewiesen: Entfaltung eines Zweigs.) -/
+/-- Bei einer Absonderung nach dem Epidemiegesetz gibt es keinen Ersatz der Vertretungskosten nach Abs 2, gleich wie hoch
+    Kosten und Entgelt sind (Wortlaut; so auch OGH RS0134746). (ausgewiesen: Entfaltung eines Zweigs.) -/
 theorem absonderung_kein_ersatz (k e : Nat) : vertretungskostenErsatz .absonderungEpidemieG k e = none := rfl
 
 example : vertretungskostenErsatz .absonderungEpidemieG 80000 120000 = none := absonderung_kein_ersatz 80000 120000

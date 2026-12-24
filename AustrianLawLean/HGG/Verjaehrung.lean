@@ -29,6 +29,8 @@ Lesarten:
    dem spätesten verschobenen Tag ist die Antwort `offen` (`hgg_verjaehrung_wochenende`).
 2. Tage der Hemmung (§ 56a Abs 4 mit ABGB) verlängern die Frist um dieselbe Zahl von Tagen vor der Verschiebung.
 3. Ansprüche aus Zeiten vor dem 1. 12. 2019: Das Gesetz enthält dafür keine Übergangsregel; das Modell antwortet `offen`.
+4. § 56 Abs 4 und 5 (seit 1. 9. 2024): Der Text nennt keinen Stichtag; das Modell nimmt den Tag des Antrags und antwortet davor
+   `nein` (Annahme).
 
 ## Rechtsprechung
 
@@ -51,6 +53,7 @@ sechs davon gelesen), § 56a (0 Treffer).
 ## Nicht modelliert
 
 * Wann jemand in gutem Glauben ist (§ 55 Abs 1) und was eine besondere Härte ist (§ 55 Abs 3, § 56 Abs 2): Wertungen.
+* Die Stundung der Rückzahlung aus berücksichtigungswürdigen Gründen (§ 55 Abs 3 Satz 1, Ermessen).
 * Ratenfestsetzung, Abzug und Vollstreckung nach dem VVG (§ 55 Abs 2 Satz 2 bis 8), der Vorrang vor anderen Forderungen.
 * Die gesetzlichen Unterbrechungen von Fristen während der Pandemie 2020; sie wären Teil der gehemmten Tage.
 * Die Hemmungs- und Unterbrechungsgründe des ABGB selbst (§ 56a Abs 4); das Modell nimmt die gehemmten Tage als Eingabe.
@@ -74,13 +77,10 @@ def ersatzpflichtig (zuUnrecht : Bool) (guterGlaube : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool zuUnrecht) guterGlaube.nicht
 
 /-- § 55 Abs 3 Satz 2: Ein Verzicht setzt eine besondere Härte oder unverhältnismäßige Kosten voraus und steht im Ermessen.
+    Die Stundung nach Satz 1 (berücksichtigungswürdige Gründe, Ermessen) wird nicht gerechnet.
     @key 20001214/p55/abs3
     @nicht-modelliert 20001214/p55/abs2: Hereinbringung durch Abzug, Raten, Vollstreckung nach dem VVG sind Vollzug ohne eigene Rechnung. -/
 def verzichtMoeglich (haerte unverhaeltnismaessigeKosten : Wertung) : Wertung := Wertung.oder haerte unverhaeltnismaessigeKosten
-
-/-- § 55 Abs 3 Satz 1: Eine Stundung kommt aus berücksichtigungswürdigen Gründen in Betracht.
-    @key 20001214/p55/abs3 -/
-def stundungMoeglich (gruende : Wertung) : Wertung := gruende
 
 /-- Wer in gutem Glauben empfangen hat, ersetzt nie; wer nicht zu Unrecht empfangen hat, auch nicht. -/
 theorem guter_glaube_schuetzt (z : Bool) (g : Wertung) :
@@ -106,6 +106,7 @@ def ausgleichMoeglich (uebergenuss : Bool) (besondereHaerte : Wertung) : Wertung
     Ausbildungsdienstes nicht zählt; `nurWegenWehrdienst` (der Nachteil entsteht nur dadurch) ist glaubhaft zu machen; seit
     1. 9. 2024. Abs 5 nennt diesen Fall mit „insbesondere“: Trifft er nicht zu, kann eine andere Härte nach Abs 4 vorliegen, also
     `offen`, nie `nein`. `ja` heißt: Ein Ausgleich kommt in Betracht (Ermessen, kein Rechtsanspruch).
+    Annahme (Lesart 4): Maßgeblich für den 1. 9. 2024 ist der Tag des Antrags; davor `nein`.
     @key 20001214/p56/abs4
     @key 20001214/p56/abs5 -/
 def ausgleichFamilie (antragstag : Datum) (nurWegenWehrdienst : Wertung) : Wertung :=

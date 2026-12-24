@@ -13,7 +13,11 @@ Gesetzesnummer `20001214`: § 3 (`NOR40249191`), § 6 (`NOR40235225`), § 9a (`N
 
 Nach § 60: § 3 Abs 2 in der Gestalt der Tabelle seit 1. 8. 2021 (Abs 2v, BGBl. I Nr. 126/2021; Abs 2w änderte 2023 nur
 die Zitierung), § 6 Abs 1, 1a, 1b und 4 seit 1. 1. 2011 (Abs 2l), § 9a seit 1. 8. 2021 (Abs 2v), § 9b seit 1. 9. 2024
-(Abs 2x, BGBl. I Nr. 77/2024). Für frühere Tage geben die Funktionen `.fruehereFassung` zurück.
+(Abs 2x, BGBl. I Nr. 77/2024). Für frühere Tage geben die Funktionen zu §§ 3, 6 und 9a
+(`einsatzmonatsgeld`, `monatspraemie`, `ausbildungspraemie`, `journaldienstverguetung`, `erstattung`, `milizpraemie`)
+`.fruehereFassung` zurück. § 9b gab es vorher nicht: `anspruch` antwortet für Anträge vor dem 1. 9. 2024 `.nein`
+(`anspruch_inkrafttreten_grenze`); `verguetung` ergibt dann 0, weil noch keine Übungstage ab diesem Tag geleistet sind.
+`anspruchOffen` prüft nur das Ende des Anspruchs und führt keinen Stichtag.
 
 Zitate:
 * **§ 3 Abs 2 (erster Satz und letzter Satz):** „Für die Kalendermonate, in denen Anspruchsberechtigte, die nicht den
@@ -426,6 +430,20 @@ theorem geleistet_grenze :
     anspruch ⟨2025, 3, 6⟩ ⟨2025, 3, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .nein ∧
     anspruch ⟨2025, 3, 7⟩ ⟨2025, 3, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .ja ∧
     verguetung ⟨2025, 3, 6⟩ [⟨⟨2025, 3, 3⟩, 5⟩] 500000 352235 = 0 := by decide
+
+/-- § 9b und § 61 Abs 20 am Beginn des § 9b: Am 31. 8. 2024 gab es § 9b nicht, am 1. 9. 2024 sind noch keine fünf Tage seit
+    dem Inkrafttreten geleistet; bei einer Übung ab 1. 9. 2024 entsteht der Anspruch erst mit dem fünften Tag (5. 9.). -/
+theorem anspruch_inkrafttreten_grenze :
+    anspruch ⟨2024, 8, 31⟩ ⟨2024, 8, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = .nein ∧
+    anspruch ⟨2024, 9, 1⟩ ⟨2024, 8, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = .nein ∧
+    anspruch ⟨2024, 9, 4⟩ ⟨2024, 8, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = .nein ∧
+    anspruch ⟨2024, 9, 5⟩ ⟨2024, 8, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = .ja := by decide
+
+/-- § 9b Satz 1, 4 und 5: Ohne zivile Maßnahme, nach Ablauf der sechs Monate oder nach Ende des Anspruchs `.nein`. -/
+theorem milizanspruch_voraussetzungen :
+    anspruch ⟨2025, 3, 7⟩ ⟨2025, 3, 1⟩ ⟨2027, 6, 30⟩ .nein [⟨⟨2025, 3, 3⟩, 5⟩] = .nein ∧
+    anspruch ⟨2025, 10, 1⟩ ⟨2025, 3, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .nein ∧
+    anspruch ⟨2032, 1, 1⟩ ⟨2031, 10, 1⟩ ⟨2027, 6, 30⟩ .ja [⟨⟨2025, 3, 3⟩, 5⟩] = .nein := by decide
 
 /-! ## § 61 Abs 20: die Gegenlesart zum „Inkrafttreten“ -/
 

@@ -22,6 +22,8 @@ Zitate:
   mit der Pauschalentschädigung bis zu einem Betrag von 360 vH des Bezugsansatzes pro Kalendermonat.“
 * **§ 39 (letzter Satz):** „Die Höchstgrenze für eine Entschädigung von 360 vH des Bezugsansatzes pro Kalendermonat gilt
   auch in diesen Fällen.“
+* **§ 42 Abs 4 (Satz 1, Schluss):** „so gilt die diesen Betrag übersteigende Summe als Übergenuss aus dem Dienstverhältnis
+  nach § 40 Abs. 1 Z 1.“
 * **§ 41 Abs 1 (Satz 2):** „Dieser Anspruch fällt jedoch nur dann weg, wenn die Bezüge mindestens in einer Höhe
   fortgezahlt werden, die dem Ausmaß einer Entschädigung nach § 36 Abs. 2 entspricht.“
 * **§ 43 Abs 1:** „Der Antrag des Anspruchsberechtigten auf Entschädigung nach § 36 Abs. 2 und § 42 Abs. 3 ist bis
@@ -36,6 +38,9 @@ Lesarten:
    Text nicht; beide Lesarten werden gerechnet (`entschaedigungGemischt`).
 4. § 37 Abs 1 Satz 3: Bei einem Rechtsverhältnis unter drei Monaten ist der Grundbetrag der auf drei Monate umgerechnete
    Bezug, geteilt durch drei.
+5. § 43: Nach § 33 Abs 3 AVG wird der Postlauf (Z 1) und die Übermittlungszeit beim elektronischen Verkehr (Z 2) in die Frist
+   nicht eingerechnet; ob das für die Fristen des § 43 gilt, ist nicht entschieden. `lage` antwortet daher bei verspätetem
+   Einlangen und rechtzeitiger Aufgabe `unklar`.
 
 ## Rechtsprechung
 
@@ -44,8 +49,8 @@ dieselbe wie § 36), § 43 (0 Treffer).
 
 * **VwGH 28. 4. 2005, 2003/11/0303** (ECLI:AT:VWGH:2005:2003110303.X02): »Ein Anspruch auf Entschädigung nach § 36 Abs. 2
   HGG 2001 setzt somit voraus, dass während der Dauer der Waffenübung ein „entgangener Arbeitslohn“ aus nichtselbständiger
-  Tätigkeit des Betreffenden vorliegt.« Im entschiedenen Fall (unbezahlter Urlaub) kein Anspruch. **Rechtsprechungssatz**
-  im Modell: `ohne_entgang_kein_zusatz`. Der Rechtssatz erging zur Fassung mit „Verdienstentgang“.
+  Tätigkeit des Betreffenden vorliegt.« Im entschiedenen Fall (unbezahlter Urlaub) kein Anspruch. Das entspricht dem Wortlaut
+  (`ohne_entgang_kein_zusatz`). Der Rechtssatz erging zur Fassung mit „Verdienstentgang“.
 * **VwGH 4. 8. 2021, Ro 2020/11/0023** steht in der Trefferliste zu § 36; sein Rechtssatz betrifft § 34b ZDG (nicht übernommen).
 
 ## Befunde
@@ -160,7 +165,7 @@ theorem kleinbetrag_ganzer_wehrdienst :
     entschaedigung ⟨2026, 7, 1⟩ true true 189073 40000 100000 352235 = .betrag 189073 ∧
     entschaedigung ⟨2026, 7, 1⟩ true true 189073 20000 100000 352235 = .betrag 169073 := by decide
 
-/-- Ohne Einkommensentgang kein Zusatz, nur die Pauschale (VwGH 2003/11/0303). -/
+/-- Ohne Einkommensentgang kein Zusatz, nur die Pauschale (Wortlaut; so auch VwGH 2003/11/0303). -/
 theorem ohne_entgang_kein_zusatz (r : Nat) : zusatz 0 r = 0 := by
   unfold zusatz; omega
 
@@ -312,10 +317,14 @@ structure Aufwand where
 
 def Aufwand.summe (a : Aufwand) : Nat := a.pauschale + a.entschaedigung + a.fortzahlung + a.kostenersatz
 
-/-- § 42 Abs 4: Was über 360 vH hinausgeht, ist Übergenuss aus dem Dienstverhältnis.
+/-- § 42 Abs 4 Satz 1: Was über 360 vH hinausgeht, gilt als Übergenuss aus dem Dienstverhältnis nach § 40 Abs 1 Z 1 (zum Bund).
+    `dienstverhaeltnisBund`: Der Anspruchsberechtigte bekommt die Fortzahlung aus einem solchen Dienstverhältnis. Ohne ein solches
+    `none`: Satz 1 ordnet dafür nichts an (nicht geregelt); Satz 2 betrifft nur nicht ersetzte Aufwendungen eines Arbeitgebers
+    nach § 40 Abs 1 Z 2 (`uebergenussNichtErsetzt`).
     @key 20001214/p42/abs1
     @key 20001214/p42/abs4 -/
-def uebergenussSumme (a : Aufwand) (r : Nat) : Nat := a.summe - hoechstbetrag r
+def uebergenussSumme (a : Aufwand) (dienstverhaeltnisBund : Bool) (r : Nat) : Option Nat :=
+  if dienstverhaeltnisBund then some (a.summe - hoechstbetrag r) else none
 
 /-- § 42 Abs 4 Satz 2: Nicht ersetzte Aufwendungen eines Arbeitgebers nach § 40 Abs 1 Z 2 aus der Fortzahlung sind Übergenuss des
     Anspruchsberechtigten aus dem Dienstverhältnis.
@@ -342,7 +351,9 @@ example : (⟨1000, 2000, 0, 0⟩ : Aufwand).summe + zusatzNebenFortzahlung ⟨1
   zusatz_neben_fortzahlung_gedeckelt ⟨1000, 2000, 0, 0⟩ 500000 360000 (by decide)
 
 theorem hgg_zusammenrechnung_beispiele :
-    uebergenussSumme ⟨169073, 600000, 500000, 0⟩ 352235 = 1027 ∧ uebergenussSumme ⟨169073, 0, 500000, 0⟩ 352235 = 0 ∧
+    uebergenussSumme ⟨169073, 600000, 500000, 0⟩ true 352235 = some 1027 ∧
+    uebergenussSumme ⟨169073, 0, 500000, 0⟩ true 352235 = some 0 ∧
+    uebergenussSumme ⟨169073, 600000, 500000, 0⟩ false 352235 = none ∧
     zusatzNebenFortzahlung ⟨169073, 0, 500000, 0⟩ 900000 352235 = 598973 ∧
     mehrereArbeitgeber true 1 ⟨169073, 0, 0, 0⟩ 352235 = 0 ∧ mehrereArbeitgeber true 3 ⟨169073, 0, 0, 0⟩ 352235 = 338146 := by decide
 
@@ -357,6 +368,14 @@ def antragsEnde (entlassung : Datum) : Ende := endeAvgOderArt5 (plusMonate entla
     @key 20001214/p43/abs2 -/
 def arbeitgeberEnde (entlassung : Datum) : Ende := endeAvgOderArt5 ⟨entlassung.jahr + 1, 6, 30⟩
 
+/-- Wie der Antrag zur Behörde kam (§ 33 Abs 3 AVG). -/
+inductive Versand where
+  /-- Persönlich abgegeben oder sonst ohne Zustelldienst und ohne elektronische Versendung. -/
+  | ohnePostlauf
+  /-- Am Tag `tag` an einen Zustelldienst übergeben oder elektronisch versendet. -/
+  | aufDemWeg (tag : Datum)
+  deriving DecidableEq, Repr
+
 /-- § 43 Abs 3: Gegen die Versäumung beider Fristen ist die Wiedereinsetzung nach § 71 AVG zulässig; ein verspäteter Antrag
     ist damit nicht endgültig verloren, wenn die Voraussetzungen des § 71 AVG vorliegen (nicht modelliert).
     @key 20001214/p43/abs3 -/
@@ -366,19 +385,35 @@ inductive AntragLage where
   | versaeumtWiedereinsetzungZulaessig
   deriving DecidableEq, Repr
 
-def lage (e : Ende) (antrag : Datum) : AntragLage :=
-  if lt antrag ⟨2000, 1, 1⟩ then .unklar else
-  match e.rechtzeitig antrag.toTag with
+def lage (e : Ende) (einlangen : Datum) (versand : Versand) : AntragLage :=
+  if lt einlangen ⟨2000, 1, 1⟩ then .unklar else
+  match e.rechtzeitig einlangen.toTag with
   | .ja => .rechtzeitig
-  | .nein => .versaeumtWiedereinsetzungZulaessig
   | .offen => .unklar
+  | .nein =>
+    match versand with
+    | .ohnePostlauf => .versaeumtWiedereinsetzungZulaessig
+    | .aufDemWeg tag =>
+      match e.rechtzeitig tag.toTag with
+      | .nein => .versaeumtWiedereinsetzungZulaessig
+      | _ => .unklar
 
 /-- Entlassung 30. 4. 2027: sechs Monate enden am Samstag 30. 10. 2027, verschoben auf Dienstag 2. 11. 2027 (1. 11. Feiertag).
-    Arbeitgeberantrag nach Entlassung in 2027: 30. 6. 2028. -/
+    Einlangen am 3. 11.: unklar, wenn bis 2. 11. aufgegeben (Postlauf, Lesart 5), sonst versäumt. Arbeitgeberantrag nach
+    Entlassung in 2027: 30. 6. 2028. -/
 theorem entschaedigung_antragsfristen :
-    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 2⟩ = .rechtzeitig ∧
-    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ = .versaeumtWiedereinsetzungZulaessig ∧
-    lage (arbeitgeberEnde ⟨2027, 4, 30⟩) ⟨2028, 6, 30⟩ = .rechtzeitig ∧
-    lage (arbeitgeberEnde ⟨2027, 4, 30⟩) ⟨2028, 7, 1⟩ = .versaeumtWiedereinsetzungZulaessig := by decide
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 2⟩ .ohnePostlauf = .rechtzeitig ∧
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ .ohnePostlauf = .versaeumtWiedereinsetzungZulaessig ∧
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ (.aufDemWeg ⟨2027, 11, 2⟩) = .unklar ∧
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 4⟩ (.aufDemWeg ⟨2027, 11, 3⟩) = .versaeumtWiedereinsetzungZulaessig ∧
+    lage (arbeitgeberEnde ⟨2027, 4, 30⟩) ⟨2028, 6, 30⟩ .ohnePostlauf = .rechtzeitig ∧
+    lage (arbeitgeberEnde ⟨2027, 4, 30⟩) ⟨2028, 7, 1⟩ .ohnePostlauf = .versaeumtWiedereinsetzungZulaessig := by decide
+
+/-- Grenzen von `lage`: vor dem 1. 1. 2000 `unklar`, ab dann gerechnet; Entlassung 24. 6. 2027: das Ende fällt auf den
+    24. Dezember, zwischen den beiden Verschiebungsregeln ist der 27. 12. `unklar`. -/
+theorem antragslage_grenzen :
+    lage (antragsEnde ⟨1999, 8, 1⟩) ⟨1999, 12, 31⟩ .ohnePostlauf = .unklar ∧
+    lage (antragsEnde ⟨1999, 8, 1⟩) ⟨2000, 1, 1⟩ .ohnePostlauf = .rechtzeitig ∧
+    lage (antragsEnde ⟨2027, 6, 24⟩) ⟨2027, 12, 27⟩ .ohnePostlauf = .unklar := by decide
 
 end AustrianLawLean.HGG.Entschaedigung

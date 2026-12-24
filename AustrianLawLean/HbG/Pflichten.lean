@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Hausbesorgergesetz: Pflichten, Dienstwohnung, Verbote und Übergang (§§ 4, 6, 13, 16, 25 bis 28, 30 HbG)
@@ -9,6 +9,9 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Hausbesorgergese
 § 26 (`NOR12096164`), § 27 (`NOR12096165`), § 28 (`NOR12096166`), § 30 (`NOR12096168`).
 
 Zitate:
+* **§ 4 Abs 1 Z 1 HbG (Einleitung):** „die Sorge für die regelmäßige Reinigung der im folgenden angeführten, zum Haus
+  gehörigen, der Benutzung durch alle oder wenigstens durch mehrere Hausbewohner zugänglichen Räume, soweit sich deren
+  Verschmutzung aus der regelmäßigen und üblichen Benützung ergibt.“
 * **§ 4 Abs 1 Z 1 lit a HbG:** „das Reinigen der Stiegen, Gänge und Wasserleitungsmuscheln und der auf Stiegen, Gängen und
   Wasserleitungsmuscheln befindlichen, aus Metall und aus sonstigem Material gefertigten Bestandteile sowie das Kehren der Höfe,
   soweit Stiegen, Gänge, Wasserleitungsmuscheln und Höfe allen Hausbewohnern zugänglich sind, wobei Stiegen und Gänge einmal
@@ -70,6 +73,9 @@ Abgefragt am 24. Dezember 2026 (RIS-Webseite, Justiz): Norm „HbG §4“ (22 Re
 
 * **OGH RS0062970** (9 ObA 178/93; ECLI:AT:OGH0002:1993:RS0062970): »Für das Entstehen der Lohnzahlungspflicht für erbrachte
   Dienstleistungen eines Hausbesorgers gemäß § 4 Abs 3 HbG genügt auch eine konkludente Vereinbarung.« Siehe Spannungen.
+* **OGH RS0062947** (8 ObA 260/94; ECLI:AT:OGH0002:1994:RS0062947): »Unter die anderen Dienstleistungen im Sinne des § 4 Abs 3 HbG
+  fallen alle außerordentlichen Reinigungsarbeiten, die im Zusammenhang mit der Beseitigung übermäßiger Verschmutzung entstehen«.
+  Sie sind gesondert zu vereinbaren und zu entlohnen; `reinigungstakt` antwortet dafür `Reinigung.nichtGeregelt`.
 * **OGH RS0062904** (ECLI:AT:OGH0002:1994:RS0062904): »Laubengänge sind als Gänge im Sinne des § 4 Abs 1 Z 1 lit a HbG zu
   qualifizieren.« Die Eingabe `Flaeche.gang` umfasst sie.
 * **OGH RS0062905** (ECLI:AT:OGH0002:1974:RS0062905): »Der Hausbesorger ist nur in dem sich nach § 93 Abs 1 StVO ergebenden
@@ -118,8 +124,10 @@ in Kraft (§ 31 Abs 1). Die hier zitierten Paragraphen haben im RIS nur eine Fas
   Abs 5 (Arbeitsausmaß).
 * § 13 Abs 2 (Instandhaltung), Abs 5 (Verzicht, nur als Eingabe) und Abs 6 (Entgelt statt Dienstwohnung).
 
-* Welche Räume „zugänglich“ sind, ob eine Verschmutzung aus der regelmäßigen und üblichen Benützung stammt und was die Pflichten
-  des Hauseigentümers zur Gehsteigreinigung verlangen: Eingaben.
+* Welche Räume „zugänglich“ sind und was die Pflichten des Hauseigentümers zur Gehsteigreinigung verlangen: Eingaben. Ob die
+  Verschmutzung aus der regelmäßigen und üblichen Benützung stammt, ist eine Wertung (`reinigungstakt`).
+* Die Beseitigung außergewöhnlicher Verschmutzung (§ 4 Abs 3, RS0062947) nach Vereinbarung und Entgelt; `fensterputzenJaehrlich`
+  betrifft nur das regelmäßige Putzen.
 * § 5 (Schlüssel), § 10 (Sperrgeld), § 7 Abs 3 bis 7, §§ 8, 9, 11, 12 (Entgelt),
   § 29 (günstigere Ansprüche).
 * Die Verweisung von § 14a auf das EFZG; das Verhältnis zu anderen Gesetzen.
@@ -163,10 +171,22 @@ inductive Zugang where
   | einzelne
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 Z 1 lit a bis c: Wie oft ist die Fläche zu kehren, zu reinigen (lit a und b) bzw. zu kehren (lit c)? `none`: keine
-    Pflicht nach § 4 Abs 1 Z 1. lit a verlangt Zugänglichkeit für **alle**, lit b und c mindestens mehrere Bewohner (**Lesart**
-    nach dem Wortlaut der lit a; Gegenlesart `reinigungstaktGegenlesart`, Unterschied `reinigung_lesarten`). -/
-def reinigungstakt : Flaeche → Zugang → Option Takt
+/-- Ergebnis zur regelmäßigen Reinigung nach § 4 Abs 1 Z 1 lit a bis c. -/
+inductive Reinigung where
+  /-- Pflicht in diesem Takt. -/
+  | pflicht (takt : Takt)
+  /-- lit a bis c treffen die Fläche nicht. -/
+  | keine
+  /-- Die Verschmutzung stammt nicht aus der regelmäßigen und üblichen Benützung: § 4 Abs 1 Z 1 erfasst sie nicht
+      (besonders zu vereinbaren und zu entlohnen nach § 4 Abs 3, RS0062947). -/
+  | nichtGeregelt
+  /-- Offen, ob die Verschmutzung aus der regelmäßigen und üblichen Benützung stammt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Nur die Fläche und ihre Zugänglichkeit: Takt nach lit a bis c. lit a verlangt Zugänglichkeit für **alle**, lit b und c
+    mindestens mehrere Bewohner (**Lesart** nach dem Wortlaut der lit a). -/
+def taktNachFlaeche : Flaeche → Zugang → Option Takt
   | .stiege, .alle | .gang, .alle | .hof, .alle | .wasserleitungsmuschel, .alle => some .woechentlich
   | .waschkueche, .alle | .waschkueche, .mehrere | .trockenraum, .alle | .trockenraum, .mehrere | .keller, .alle
   | .keller, .mehrere => some .monatlich
@@ -174,16 +194,54 @@ def reinigungstakt : Flaeche → Zugang → Option Takt
 
 /-- Gegenlesart zu lit a: Nach dem Einleitungssatz der Z 1 genügt Zugänglichkeit für mehrere Bewohner; ‚allen‘ in lit a meint
     dann alle, die auf die Fläche angewiesen sind (etwa bei zwei getrennten Stiegen). -/
-def reinigungstaktGegenlesart (f : Flaeche) (z : Zugang) : Option Takt :=
+def taktNachFlaecheGegenlesart (f : Flaeche) (z : Zugang) : Option Takt :=
   match f, z with
   | .stiege, .mehrere | .gang, .mehrere | .hof, .mehrere | .wasserleitungsmuschel, .mehrere => some .woechentlich
-  | _, _ => reinigungstakt f z
+  | _, _ => taktNachFlaeche f z
+
+/-- § 4 Abs 1 Z 1: „soweit sich deren Verschmutzung aus der regelmäßigen und üblichen Benützung ergibt“. -/
+def mitBenuetzung (takt : Option Takt) (ausUeblicherBenuetzung : Wertung) : Reinigung :=
+  match takt, ausUeblicherBenuetzung with
+  | none, _ => .keine
+  | some t, .ja => .pflicht t
+  | some _, .nein => .nichtGeregelt
+  | some _, .offen => .offen
+
+/-- § 4 Abs 1 Z 1 lit a bis c: Wie oft ist die Fläche zu kehren, zu reinigen (lit a und b) bzw. zu kehren (lit c)?
+    `ausUeblicherBenuetzung`: Die Verschmutzung ergibt sich aus der regelmäßigen und üblichen Benützung (Wertung). Zur Lesart der
+    Zugänglichkeit: `taktNachFlaeche`, Gegenlesart `reinigungstaktGegenlesart`, Unterschied `reinigung_lesarten`. -/
+def reinigungstakt (f : Flaeche) (z : Zugang) (ausUeblicherBenuetzung : Wertung) : Reinigung :=
+  mitBenuetzung (taktNachFlaeche f z) ausUeblicherBenuetzung
+
+/-- `reinigungstakt` nach der Gegenlesart zu lit a. -/
+def reinigungstaktGegenlesart (f : Flaeche) (z : Zugang) (ausUeblicherBenuetzung : Wertung) : Reinigung :=
+  mitBenuetzung (taktNachFlaecheGegenlesart f z) ausUeblicherBenuetzung
+
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Reinigung :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Reinigung.offen
+
+/-- **Satz (Monotonie):** Entscheidet man die Wertung, bleibt jedes entschiedene Ergebnis. -/
+theorem reinigungstakt_monoton (f : Flaeche) (z : Zugang) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => reinigungstakt f z w) := by
+  intro a a' h
+  have h' : a = .offen ∨ a = a' := h
+  show reinigungstakt f z a = Reinigung.offen ∨ reinigungstakt f z a = reinigungstakt f z a'
+  rcases h' with rfl | rfl
+  · cases f <;> cases z <;> cases a' <;> decide
+  · exact Or.inr rfl
+
+/-- **Satz (außergewöhnliche Verschmutzung):** Wo lit a bis c die Fläche treffen, erfassen sie eine Verschmutzung außerhalb der
+    üblichen Benützung nicht; wo sie die Fläche nicht treffen, ändert die Wertung nichts. -/
+theorem reinigung_benuetzung :
+    reinigungstakt .stiege .alle .ja = .pflicht .woechentlich ∧ reinigungstakt .stiege .alle .nein = .nichtGeregelt ∧
+    reinigungstakt .stiege .alle .offen = .offen ∧ reinigungstakt .keller .mehrere .nein = .nichtGeregelt ∧
+    reinigungstakt .kellerabteil .alle .nein = .keine ∧ reinigungstakt .kellerabteil .alle .offen = .keine := by decide
 
 /-- **Satz (die Lesarten trennen sich):** bei einer nur mehreren Bewohnern zugänglichen Stiege. -/
 theorem reinigung_lesarten :
-    reinigungstakt .stiege .mehrere = none ∧ reinigungstaktGegenlesart .stiege .mehrere = some .woechentlich ∧
-    reinigungstaktGegenlesart .stiege .alle = reinigungstakt .stiege .alle ∧
-    reinigungstaktGegenlesart .keller .mehrere = reinigungstakt .keller .mehrere := by decide
+    reinigungstakt .stiege .mehrere .ja = .keine ∧ reinigungstaktGegenlesart .stiege .mehrere .ja = .pflicht .woechentlich ∧
+    reinigungstaktGegenlesart .stiege .alle .ja = reinigungstakt .stiege .alle .ja ∧
+    reinigungstaktGegenlesart .keller .mehrere .nein = reinigungstakt .keller .mehrere .nein := by decide
 
 /-- § 4 Abs 1 Z 1 lit a: Stiegen und Gänge sind wöchentlich auch zu waschen (nach dem Kehren). -/
 def auchZuWaschen (f : Flaeche) : Bool := f == .stiege || f == .gang
@@ -191,14 +249,15 @@ def auchZuWaschen (f : Flaeche) : Bool := f == .stiege || f == .gang
 /-- **Satz (lit a verlangt alle):** Stiegen, Gänge, Höfe und Wasserleitungsmuscheln, die nur mehreren Bewohnern zugänglich sind,
     trifft keine Pflicht nach lit a. -/
 theorem reinigung_lit_a_alle :
-    reinigungstakt .stiege .mehrere = none ∧ reinigungstakt .gang .mehrere = none ∧ reinigungstakt .hof .mehrere = none ∧
-    reinigungstakt .wasserleitungsmuschel .mehrere = none ∧ reinigungstakt .stiege .alle = some .woechentlich ∧
-    reinigungstakt .waschkueche .mehrere = some .monatlich := by decide
+    reinigungstakt .stiege .mehrere .ja = .keine ∧ reinigungstakt .gang .mehrere .ja = .keine ∧
+    reinigungstakt .hof .mehrere .ja = .keine ∧ reinigungstakt .wasserleitungsmuschel .mehrere .ja = .keine ∧
+    reinigungstakt .stiege .alle .ja = .pflicht .woechentlich ∧
+    reinigungstakt .waschkueche .mehrere .ja = .pflicht .monatlich := by decide
 
 /-- **Beispiele:** Kellerabteile nie; der Keller monatlich; gewaschen werden nur Stiegen und Gänge. -/
 theorem reinigung_beispiele :
-    reinigungstakt .kellerabteil .alle = none ∧ reinigungstakt .keller .alle = some .monatlich ∧
-    reinigungstakt .keller .einzelne = none ∧ auchZuWaschen .stiege = true ∧ auchZuWaschen .hof = false := by decide
+    reinigungstakt .kellerabteil .alle .ja = .keine ∧ reinigungstakt .keller .alle .ja = .pflicht .monatlich ∧
+    reinigungstakt .keller .einzelne .ja = .keine ∧ auchZuWaschen .stiege = true ∧ auchZuWaschen .hof = false := by decide
 
 /-- Die sechs Voraussetzungen des Fensterputzens (§ 4 Abs 1 Z 1 lit d). -/
 structure Fensterlage where
