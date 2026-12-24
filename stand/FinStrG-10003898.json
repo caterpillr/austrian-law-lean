@@ -172,7 +172,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Selbstanzeige.lean",
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
-        "AustrianLawLean/FinStrG/Verfall.lean"
+        "AustrianLawLean/FinStrG/Verfall.lean",
+        "AustrianLawLean/FinStrG/Landesabgaben.lean"
       ],
       "notiz": "Abs 1 bis 3, 5, 6"
     },
@@ -337,7 +338,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Zustaendigkeit.lean",
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
-        "AustrianLawLean/FinStrG/Behoerden.lean"
+        "AustrianLawLean/FinStrG/Behoerden.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
       ],
       "notiz": "nur Abs 2 zitiert",
       "historisch": [
@@ -599,7 +601,8 @@
         "AustrianLawLean/FinStrG/Geltung.lean",
         "AustrianLawLean/FinStrG/Datentraeger.lean",
         "AustrianLawLean/FinStrG/Durchsuchung.lean",
-        "AustrianLawLean/FinStrG/GerichtKostenVollzug.lean"
+        "AustrianLawLean/FinStrG/GerichtKostenVollzug.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
       ],
       "notiz": "Abs 1h, 1p, 1w; Tage des Inkrafttretens"
     },
@@ -1201,7 +1204,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Verfahrensgrundsaetze.lean"
+        "AustrianLawLean/FinStrG/Verfahrensgrundsaetze.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
       ],
       "historisch": [
         "NOR40205299"
@@ -2584,7 +2588,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Erkenntnis.lean"
+        "AustrianLawLean/FinStrG/Erkenntnis.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ],
+      "historisch": [
+        "NOR12043164"
       ]
     },
     {
@@ -2696,7 +2704,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Erkenntnis.lean",
-        "AustrianLawLean/FinStrG/Beschwerde.lean"
+        "AustrianLawLean/FinStrG/Beschwerde.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
       ],
       "historisch": [
         "NOR40123254",
@@ -2728,7 +2737,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Verhandlung.lean",
-        "AustrianLawLean/FinStrG/Wiederaufnahme.lean"
+        "AustrianLawLean/FinStrG/Wiederaufnahme.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
       ],
       "historisch": [
         "NOR12043197"
@@ -2771,7 +2781,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafverfuegung.lean",
-        "AustrianLawLean/FinStrG/Wiederaufnahme.lean"
+        "AustrianLawLean/FinStrG/Wiederaufnahme.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
       ]
     },
     {
@@ -2911,9 +2922,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+        "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
       ],
       "historisch": [
+        "NOR12043187",
         "NOR40144934"
       ]
     },
@@ -3032,7 +3045,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Wiederaufnahme.lean"
+        "AustrianLawLean/FinStrG/Wiederaufnahme.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
       ],
       "historisch": [
         "NOR12043195",
@@ -4267,6 +4281,321 @@
         "AustrianLawLean/FinStrG/Artikel2.lean"
       ],
       "ausser_kraft": "1976-01-01"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40166776",
+      "hash": "sha256:11a5e188c2675272d42e7cb9eaa14e4c116d18a91d99dc4eb6de87f4b05112e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Landesabgaben.lean"
+      ],
+      "historisch": [
+        "NOR12043287",
+        "NOR40104726",
+        "NOR40123267",
+        "NOR40143701",
+        "NOR40148266",
+        "NOR40161313"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR12050408",
+      "hash": "sha256:8a846b1cf19423f2b5c07ff024a65bd2d23cd33236cf45c3c1f1c68b84d65e66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40273581",
+      "hash": "sha256:ee6b4c69635ad2a0531e6c1ff2db376dc93a3f46777a0f5af4c2b1f15894afd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR12043295",
+      "hash": "sha256:7a874fec53669151a63b868fc25b62e4a9a58307d0e69cdb2789a1c62df820f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "263",
+      "dokumentnummer": "NOR12043296",
+      "hash": "sha256:5937ea6328f6a6a015f75d46cea8349b9edc5b9f2dc233c045fe1e964e263fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "264",
+      "dokumentnummer": "NOR12043297",
+      "hash": "sha256:6a7073dc5bfe849cb92c2114dfe340e7d241519fa03e0eab0a4fff0d600c9be0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "265a",
+      "dokumentnummer": "NOR40246355",
+      "hash": "sha256:d3a61fb38ac228fb75ae5877d4b51c5b19e445cf02bee490910519438d8f6891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
+      ],
+      "historisch": [
+        "NOR40221604",
+        "NOR40222314",
+        "NOR40225607",
+        "NOR40230784",
+        "NOR40231559",
+        "NOR40240463"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR40246356",
+      "hash": "sha256:edf52eb4c9bb65ba7d5c33e961c94a60d1a07b2074f3e5342a33da18b65417df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 2 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160465",
+      "hash": "sha256:36bf43edb05d5ab2ccc138392cc0f22fb2b181f94fb8e7abc37b4eb34b516a7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 2 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160466",
+      "hash": "sha256:572ced9a36f56c4a52af0be6210ebd64987488ae3312b6bc42f2e9dadffc752d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 7 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160467",
+      "hash": "sha256:7a32869e2189d6458369bedd08eaef324e68f2bf4cc353b933b8f7d8fa371469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 7 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160468",
+      "hash": "sha256:873ae34891c79d621789418aa82c859269409f759af73282c9516549e6f87bff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 7 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160469",
+      "hash": "sha256:cc9d1d93b84d399f1efcbc6f9f48f9f96984b859387194dd240ccdfea8a19265",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR12160589",
+      "hash": "sha256:c04a9f3ada896e02e1366b71e2f1def177b263a080a0f052ca449fee2e52154f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 8 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160590",
+      "hash": "sha256:2a9e097fd66ef2de825539505a0ea5ac9ab02055ced9dd5aab57f01573885b1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 8 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160591",
+      "hash": "sha256:2b85be1bd5a0ccb05099f199ec6307a2d78ac5ec63625a0cddca1c9819171da6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art. 11 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160669",
+      "hash": "sha256:f68a4025b05d1305d3fc5bfe9d2b6b6dd4e46f889845b84c46604e9553ee0ac6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR12160708",
+      "hash": "sha256:ef1cc57739cb287289ed28fe58272c86178fd1e669a2bd42af6c363e2babc307",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160676",
+      "hash": "sha256:d7aa1ddff730bdcf11dd7155cfc30e8e6b2c06576d0afefc1a9249b0bcdab614",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "33",
+      "dokumentnummer": "NOR40007724",
+      "hash": "sha256:32db0638eef942cebb1b17c2ea62153982ca90707d07fdf752b8f69c619b44b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40196810",
+      "hash": "sha256:439ccf462fa7c075d4a0c382bbd6c24be96f69060d702854d005ae7dab66808b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40154150",
+      "hash": "sha256:f8dead2d27da3ba26a59801bd28d05d12eaee134292a9cae15c7eef94f0c1077",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160636",
+      "hash": "sha256:5193470451a1dbb5fee53915d4c1ef394f8f45eda211b0294b0760cc3cde5b43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -5953,6 +6282,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FinStrG/Artikel2.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §254",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Landesabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §256",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §265",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §265",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Uebergang.lean"
       ]
     }
   ]
