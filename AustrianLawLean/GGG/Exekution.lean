@@ -25,11 +25,13 @@ Keine Entscheidung gelesen; zu § 19 wurde nicht abgefragt.
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 19 Abs 2 Satz 1 verweist auf §§ 14 bis 17, die bei Geld wiederum den Betrag nehmen; Satz 2 lässt den Wert des Vorprozesses vorgehen.
 
 ## Befunde
 
-* Die Einschränkung der Exekution ändert die Bemessungsgrundlage nicht (`ggg19_rechtsmittel_und_einschraenkung`).
+* **Wer die Exekution auf einen Teil einschränkt, zahlt dadurch nicht weniger** (`ggg19_rechtsmittel_und_einschraenkung`).
 
 **Annahmen:** Höhe des Anspruchs, der Nebengebühren, der Wert im Vorprozess und der Teilwert sind Eingaben.
 

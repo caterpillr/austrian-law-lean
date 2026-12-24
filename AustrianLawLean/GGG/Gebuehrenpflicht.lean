@@ -84,15 +84,17 @@ Abgefragt am 24. Dezember 2026 im RIS (VwGH, Rechtssätze mit „GGG §“ und P
 
 ## Spannungen
 
-* § 30 Abs 1 lässt die Gebührenpflicht durch eine berührende Entscheidung erlöschen, § 3 Abs 4 nimmt Aufhebung und Abänderung für die genannten Verfahren aus. Die Reihenfolge ist „wenn nichts anderes bestimmt ist“ und damit widerspruchsfrei (`ggg30_abs1_folgt_abs4`).
-* § 2 Z 4 knüpft an die Eintragung an; § 25 Abs 3 lässt die Gebühr bei Löschung auf Rekurs erlöschen, die Rechtsprechung zu § 2 sieht beim späteren Wegfall der Grundlage keine Rückzahlung vor. § 25 ist die engere Sonderregel (Modul `Grundbuch`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 30 Abs 1 lässt die Gebührenpflicht durch eine berührende Entscheidung erlöschen, § 3 Abs 4 nimmt Aufhebung und Abänderung für die genannten Verfahren aus. § 30 Abs 1 gilt nur, „Ist in diesem Bundesgesetz nichts anderes bestimmt“, beide passen zusammen (`ggg30_abs1_folgt_abs4`).
+* § 2 Z 4 knüpft an die Eintragung an; die Löschung auf Rekurs regelt § 25 Abs 3 (Modul `Grundbuch`, dort auch die Rechtsprechung).
 
 ## Befunde
 
-* Entstehung heißt je Ziffer ein anderes Ereignis (`ggg2_das_richtige_ereignis`); dieses Datum entscheidet, welche Fassung und welcher Betrag gilt.
-* Seit dem 1. Oktober 2026 entsteht ein Viertel der Berufungsgebühr schon mit der Anmeldung, fällig erst, wenn die Berufung nicht erhoben wird (`ggg2_grenztage`).
+* **Ein gemeinsames Rechtsmittel im Zivil- oder Exekutionsverfahren kostet eine Gebühr, getrennte Schriftsätze kosten je eine** (`ggg3_abs5_gemeinsam_und_gesondert`).
+* **Die Gebühr entsteht je nach Verfahren mit einem anderen Ereignis**, dieses Datum entscheidet über Fassung und Betrag (`ggg2_das_richtige_ereignis`).
 
-**Annahmen:** Ob eine Frist abgelaufen ist, ob eine Entscheidung berührt, ob ein Zuschlag angemessen ist und ob eine Berufung erhoben wurde, sind Eingaben. Die Entstehungsdaten der Ereignisse sind Eingaben.
+**Annahmen:** Ob eine Frist abgelaufen ist, ob eine Entscheidung berührt, ob ein Zuschlag angemessen ist und ob eine Berufung erhoben wurde, sind Eingaben. Die Entstehungsdaten der Ereignisse sind Eingaben, ebenso die Verfahrensart nach § 3 Abs 4 und ob ein Rechtsmittel gemeinsam oder mit gesonderten Schriftsätzen erhoben wird.
 
 ## Nicht modelliert
 
@@ -170,7 +172,8 @@ inductive Tatbestand where
   | erweiterungOhneSchriftsatz
   /-- Z 1 lit c: Rechtsmittel zweiter oder dritter Instanz (und Anmerkung 1a zur TP 2 und 3). -/
   | rechtsmittelZivil
-  /-- Z 1 lit c: sozialgerichtliches Verfahren (TP 1 Z II). -/
+  /-- Z 1 lit c: sozialgerichtliches Verfahren (TP 1 Z II). Vorausgesetzt ist, dass in der Instanz ein Dolmetscher nach § 75 Abs 4 ASGG
+      beigezogen wurde; der Tag ist die Zustellung der Entscheidung dieser Instanz an den Versicherungsträger (`zustellung`). -/
   | sozialgerichtlich
   /-- Z 1 lit d: einstweilige Verfügung nach §§ 382b, 382c, 382d EO. -/
   | einstweiligeVerfuegungGewaltschutz
@@ -213,7 +216,8 @@ inductive Tatbestand where
   | unterhaltVergleich
   /-- Z 3 lit b: Pflegschaftssachen nach TP 7 Z I lit c. -/
   | pflegschaft
-  /-- Z 4: Eintragung; `selbstberechnungPerVerordnung`: eine Verordnung nach § 26a Abs 3 knüpft an die Fälligkeit der GrESt an. -/
+  /-- Z 4: Eintragung; `selbstberechnungPerVerordnung`: eine Verordnung nach § 26a Abs 3 knüpft an die Fälligkeit der GrESt an. Die
+      Verordnung kann das nur für die Eintragungsgebühr nach TP 9 lit b Z 1 festsetzen. -/
   | eintragung (selbstberechnungPerVerordnung : Bool)
   /-- Z 5: Urkundenhinterlegung, pfandweise Beschreibung, Einreihung. -/
   | bewilligungZ5
@@ -447,14 +451,40 @@ def weitereGebuehrZulaessig (istTarifpost15 : Bool) (tag : Datum) : Option Bool 
   if Datum.lt tag lesestand3 then none
   else if istTarifpost15 then none else some false
 
-/-- § 3 Abs 4: Aufhebung oder Abänderung berührt die Pflicht nicht; nach Aufhebung fortgesetzt: nur einmal je Instanz. Die
-    Pflicht gilt nicht für das Rechtsmittelverfahren dritter Instanz (VwGH Ra 2023/16/0066), dort `nichtGeregelt`.
-    @key 10002667/art1p3/abs4/satz1
-    @key 10002667/art1p3/abs4/satz2 -/
-def bestandNachAufhebung (instanz : Nat) (tag : Datum) : Gebuehrenbestand :=
+/-- Die Verfahren des § 3 Abs 4 Satz 1; `andere` steht für jedes nicht aufgezählte. -/
+inductive Verfahrensart4 where
+  | zivilgerichtlich
+  | exekution
+  | insolvenz
+  /-- Erstinstanzliche Verfahren in Pflegschaftssachen nach TP 7 Z I lit c Z 1. -/
+  | pflegschaftErsteInstanzTP7Ic1
+  /-- Einwendungen gegen Exekutionstitel in Unterhalts- und Unterhaltsvorschusssachen. -/
+  | einwendungenUnterhalt
+  | rechtsmittelPflegschaftUnterhalt
+  | sonstigesAusserstreit
+  | privatanklage
+  | rechtsmittelVerwaltungsbehoerde
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 4 Satz 1: Steht die Pflicht zu dieser Verfahrensart und Instanz in der Aufzählung, berührt eine Aufhebung oder
+    Abänderung sie nicht (`bleibt`), sonst `nichtGeregelt`: nicht aufgezählte Verfahren, die Pflegschaftssachen nach TP 7 Z I lit c
+    außerhalb der ersten Instanz, Rechtsmittelverfahren in erster Instanz und die dritte Instanz (VwGH Ra 2023/16/0066).
+    Vor dem gelesenen Stand `nichtGeregelt`.
+    @key 10002667/art1p3/abs4/satz1 -/
+def bestandNachAufhebung (art : Verfahrensart4) (instanz : Nat) (tag : Datum) : Gebuehrenbestand :=
   if Datum.lt tag lesestand3 then .nichtGeregelt
-  else if instanz = 1 ∨ instanz = 2 then .bleibt
-  else .nichtGeregelt
+  else match art with
+    | .andere => .nichtGeregelt
+    | .pflegschaftErsteInstanzTP7Ic1 => if instanz = 1 then .bleibt else .nichtGeregelt
+    | .rechtsmittelPflegschaftUnterhalt | .rechtsmittelVerwaltungsbehoerde => if instanz = 2 then .bleibt else .nichtGeregelt
+    | _ => if instanz = 1 ∨ instanz = 2 then .bleibt else .nichtGeregelt
+
+/-- § 3 Abs 4 Satz 2: Wird das Verfahren nach Aufhebung der Entscheidung fortgesetzt, ist die Pauschalgebühr für die Instanz nur
+    einmal zu entrichten. `none`: kein Fall des Satzes 1 oder nicht nach Aufhebung fortgesetzt.
+    @key 10002667/art1p3/abs4/satz2 -/
+def anzahlNachFortsetzung (art : Verfahrensart4) (instanz : Nat) (nachAufhebungFortgesetzt : Bool) (tag : Datum) : Option Nat :=
+  if bestandNachAufhebung art instanz tag = .bleibt ∧ nachAufhebungFortgesetzt = true then some 1 else none
 
 /-- Die Gruppen des § 3 Abs 5 (zweite und dritte Instanz). -/
 inductive GruppeAbs5 where
@@ -465,8 +495,17 @@ inductive GruppeAbs5 where
   | verwaltungsrechtsmittelKammern
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 5: Zahl der Gebühren in zweiter und dritter Instanz: von jedem Rechtsmittelwerber einmal, auch wenn er die Instanz
-    mehrmals anruft (§ 7 Abs 1 Z 1, VwGH Ra 2016/16/0095). `none`: Instanz außerhalb zwei und drei.
+/-- Wie mehrere Personen ihr Rechtsmittel einbringen. -/
+inductive Rechtsmittelform where
+  | gemeinsam
+  | gesondert
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 5: Zahl der Gebühren in zweiter und dritter Instanz: „von jedem Rechtsmittelwerber nur einmal“, auch wenn er die
+    Instanz mehrmals anruft. Bei gesonderten Schriftsätzen zahlt jeder (VwGH Ra 2016/16/0095). Erheben mehrere gemeinsam ein
+    Rechtsmittel in Zivil- und Exekutionsverfahren (TP 2, 3, 4), ist es eine Gebühr: § 19a Abs 1 erhöht sie dafür um den
+    Streitgenossenzuschlag, § 7 Abs 4 lässt für denselben Betrag zur ungeteilten Hand haften. Für die anderen Gruppen sagt der
+    Wortlaut nichts Eindeutiges (`none`). `none` auch: Instanz außerhalb zwei und drei.
     @key 10002667/art1p3/abs5/satz1
     @key 10002667/art1p3/abs5/z1
     @key 10002667/art1p3/abs5/z2
@@ -474,9 +513,15 @@ inductive GruppeAbs5 where
     @key 10002667/art1p3/abs5/z4
     @key 10002667/art1p3/abs5/z5
     @key 10002667/art1p3/abs5/s1/satz1 -/
-def anzahlAbs5 (_gruppe : GruppeAbs5) (instanz rechtsmittelwerber _anrufungen : Nat) (tag : Datum) : Option Nat :=
+def anzahlAbs5 (gruppe : GruppeAbs5) (instanz rechtsmittelwerber _anrufungen : Nat) (form : Rechtsmittelform) (tag : Datum) :
+    Option Nat :=
   if Datum.lt tag lesestand3 then none
-  else if instanz = 2 ∨ instanz = 3 then some rechtsmittelwerber
+  else if instanz = 2 ∨ instanz = 3 then
+    match form with
+    | .gesondert => some rechtsmittelwerber
+    | .gemeinsam =>
+      if rechtsmittelwerber ≤ 1 then some rechtsmittelwerber
+      else if gruppe = .zivilUndExekution then some 1 else none
   else none
 
 /-- § 3 Abs 5 Schlussteil Satz 2: Für die Anrufung des OGH ist die Gebühr zu entrichten, gleich ob das Rechtsmittel ordentlich
@@ -488,14 +533,15 @@ def ogGebuehrZuEntrichten (_ausserordentlich : Bool) (tag : Datum) : Option Bool
 /-! ## § 30: Erlöschen -/
 
 /-- § 30 Abs 1: Ist nichts anderes bestimmt, erlischt die Gebührenpflicht, „wenn sie durch eine nachfolgende Entscheidung berührt
-    wird“. `aufhebungImAbs4` sind die Fälle, in denen § 3 Abs 4 die Pflicht ausdrücklich bestehen lässt. Ohne berührende
-    Entscheidung sagt der Absatz nichts (`nichtGeregelt`).
+    wird“. Die Fälle, in denen § 3 Abs 4 die Pflicht bestehen lässt (`bestandNachAufhebung`), bleiben. Ohne berührende
+    Entscheidung sagt der Absatz nichts (`nichtGeregelt`), ebenso vor dem gelesenen Stand.
     @key 10002667/art1p30/abs1 -/
 def erloeschenDurchEntscheidung (beruehrt : AustrianLawLean.Grundlagen.Wertung.Wertung) (andersBestimmt : Bool)
-    (instanz : Nat) (tag : Datum) : Gebuehrenbestand :=
-  if andersBestimmt then .nichtGeregelt
+    (art : Verfahrensart4) (instanz : Nat) (tag : Datum) : Gebuehrenbestand :=
+  if Datum.lt tag lesestand3 then .nichtGeregelt
+  else if andersBestimmt then .nichtGeregelt
   else match beruehrt with
-    | .ja => if bestandNachAufhebung instanz tag = .bleibt then .bleibt else .erlischt
+    | .ja => if bestandNachAufhebung art instanz tag = .bleibt then .bleibt else .erlischt
     | .nein => .nichtGeregelt
     | .offen => .nichtGeregelt
 
@@ -589,21 +635,31 @@ theorem ggg3_abs2_bis_5 :
       bestandBeiUnvollstaendigemVerfahren .zivil123 false false false ⟨2026, 1, 2⟩ = .bleibt ∧
       bestandBeiUnvollstaendigemVerfahren .privatanklage13 false true true ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
       weitereGebuehrZulaessig false ⟨2026, 1, 2⟩ = some false ∧ weitereGebuehrZulaessig true ⟨2026, 1, 2⟩ = none ∧
-      bestandNachAufhebung 2 ⟨2026, 1, 2⟩ = .bleibt ∧ bestandNachAufhebung 3 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
-      anzahlAbs5 .zivilUndExekution 2 2 5 ⟨2026, 1, 2⟩ = some 2 ∧ anzahlAbs5 .insolvenz 1 2 1 ⟨2026, 1, 2⟩ = none ∧
+      bestandNachAufhebung .zivilgerichtlich 2 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .zivilgerichtlich 3 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      anzahlAbs5 .zivilUndExekution 2 2 5 .gesondert ⟨2026, 1, 2⟩ = some 2 ∧
+      anzahlAbs5 .insolvenz 1 2 1 .gesondert ⟨2026, 1, 2⟩ = none ∧
       ogGebuehrZuEntrichten true ⟨2026, 1, 2⟩ = some true ∧ ogGebuehrZuEntrichten false ⟨2026, 1, 2⟩ = some true := by decide
 
 /-- § 30 Abs 1 und § 3 Abs 4 widersprechen einander nicht: Wo § 3 Abs 4 die Pflicht bestehen lässt, erlischt sie durch die
     aufhebende Entscheidung nicht. -/
-theorem ggg30_abs1_folgt_abs4 (i : Nat) (t : Datum) (h : bestandNachAufhebung i t = .bleibt) :
-    erloeschenDurchEntscheidung .ja false i t = .bleibt := by
+theorem ggg30_abs1_folgt_abs4 (a : Verfahrensart4) (i : Nat) (t : Datum) (h : bestandNachAufhebung a i t = .bleibt) :
+    erloeschenDurchEntscheidung .ja false a i t = .bleibt := by
+  have hd : Datum.lt t lesestand3 = false := by
+    cases hl : Datum.lt t lesestand3 with
+    | false => rfl
+    | true => simp [bestandNachAufhebung, hl] at h
   unfold erloeschenDurchEntscheidung
-  simp [h]
+  simp [h, hd]
 
 theorem ggg30_beispiele :
-    erloeschenDurchEntscheidung .ja false 3 ⟨2026, 1, 2⟩ = .erlischt ∧
-      erloeschenDurchEntscheidung .nein false 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
-      erloeschenDurchEntscheidung .ja true 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+    erloeschenDurchEntscheidung .ja false .zivilgerichtlich 3 ⟨2026, 1, 2⟩ = .erlischt ∧
+      erloeschenDurchEntscheidung .ja false .andere 1 ⟨2026, 1, 2⟩ = .erlischt ∧
+      erloeschenDurchEntscheidung .nein false .andere 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      erloeschenDurchEntscheidung .offen false .andere 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      erloeschenDurchEntscheidung .ja true .zivilgerichtlich 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      erloeschenDurchEntscheidung .ja false .andere 1 ⟨2017, 8, 1⟩ = .erlischt ∧
+      erloeschenDurchEntscheidung .ja false .andere 1 ⟨2017, 7, 31⟩ = .nichtGeregelt ∧
       erloeschenUnterbliebeneAmtshandlung true true = .erlischt ∧ erloeschenUnterbliebeneAmtshandlung false true = .nichtGeregelt ∧
       erloeschenOhneEintragung true false = .erlischt ∧ erloeschenOhneEintragung true true = .nichtGeregelt ∧
       erloeschenOhneEintragung false false = .nichtGeregelt ∧
@@ -618,11 +674,52 @@ theorem ggg3_stichtag :
       bestandBeiUnvollstaendigemVerfahren .zivil123 false false false ⟨2017, 8, 1⟩ = .bleibt ∧
       bestandBeiUnvollstaendigemVerfahren .zivil123 false false false ⟨2017, 7, 31⟩ = .nichtGeregelt ∧
       weitereGebuehrZulaessig false ⟨2017, 8, 1⟩ = some false ∧ weitereGebuehrZulaessig false ⟨2017, 7, 31⟩ = none ∧
-      bestandNachAufhebung 1 ⟨2017, 8, 1⟩ = .bleibt ∧ bestandNachAufhebung 1 ⟨2017, 7, 31⟩ = .nichtGeregelt ∧
-      bestandNachAufhebung 0 ⟨2017, 8, 1⟩ = .nichtGeregelt ∧
-      anzahlAbs5 .zivilUndExekution 2 3 1 ⟨2017, 8, 1⟩ = some 3 ∧ anzahlAbs5 .zivilUndExekution 3 3 1 ⟨2017, 8, 1⟩ = some 3 ∧
-      anzahlAbs5 .zivilUndExekution 4 3 1 ⟨2017, 8, 1⟩ = none ∧ anzahlAbs5 .zivilUndExekution 2 3 1 ⟨2017, 7, 31⟩ = none ∧
+      bestandNachAufhebung .exekution 1 ⟨2017, 8, 1⟩ = .bleibt ∧
+      bestandNachAufhebung .exekution 1 ⟨2017, 7, 31⟩ = .nichtGeregelt ∧
+      bestandNachAufhebung .zivilgerichtlich 0 ⟨2017, 8, 1⟩ = .nichtGeregelt ∧
+      anzahlAbs5 .zivilUndExekution 2 3 1 .gesondert ⟨2017, 8, 1⟩ = some 3 ∧
+      anzahlAbs5 .zivilUndExekution 3 3 1 .gesondert ⟨2017, 8, 1⟩ = some 3 ∧
+      anzahlAbs5 .zivilUndExekution 4 3 1 .gesondert ⟨2017, 8, 1⟩ = none ∧
+      anzahlAbs5 .zivilUndExekution 2 3 1 .gesondert ⟨2017, 7, 31⟩ = none ∧
       ogGebuehrZuEntrichten false ⟨2017, 8, 1⟩ = some true ∧ ogGebuehrZuEntrichten false ⟨2017, 7, 31⟩ = none := by decide
+
+/-- § 3 Abs 3: Ob das Verfahren zu Ende geführt und ob über den Schriftsatz entschieden wird, ändert nichts. -/
+theorem ggg3_abs3_gleich_ob_zu_ende (g : GruppeAbs3) (b e b' e' x : Bool) (t : Datum) :
+    bestandBeiUnvollstaendigemVerfahren g b e x t = bestandBeiUnvollstaendigemVerfahren g b' e' x t := by rfl
+
+/-- § 3 Abs 5: Wie oft die Instanz angerufen wird und ob das Rechtsmittel an den OGH außerordentlich ist, ändert nichts. -/
+theorem ggg3_abs5_gleich_wie_oft (g : GruppeAbs5) (i w n n' : Nat) (f : Rechtsmittelform) (t : Datum) (o o' : Bool) :
+    anzahlAbs5 g i w n f t = anzahlAbs5 g i w n' f t ∧ ogGebuehrZuEntrichten o t = ogGebuehrZuEntrichten o' t :=
+  ⟨rfl, rfl⟩
+
+/-- § 3 Abs 5: Zwei gemeinsame Rechtsmittelwerber zahlen im Zivilverfahren eine Gebühr, getrennt zwei; in Insolvenzsachen ist
+    die gemeinsame Eingabe offen. -/
+theorem ggg3_abs5_gemeinsam_und_gesondert :
+    anzahlAbs5 .zivilUndExekution 2 2 1 .gemeinsam ⟨2026, 1, 2⟩ = some 1 ∧
+      anzahlAbs5 .zivilUndExekution 2 2 1 .gesondert ⟨2026, 1, 2⟩ = some 2 ∧
+      anzahlAbs5 .insolvenz 2 2 1 .gemeinsam ⟨2026, 1, 2⟩ = none ∧
+      anzahlAbs5 .pflegschaftUnterhalt 3 2 1 .gemeinsam ⟨2026, 1, 2⟩ = none ∧
+      anzahlAbs5 .insolvenz 2 1 1 .gemeinsam ⟨2026, 1, 2⟩ = some 1 ∧
+      anzahlAbs5 .insolvenz 2 0 1 .gemeinsam ⟨2026, 1, 2⟩ = some 0 ∧
+      anzahlAbs5 .zivilUndExekution 1 2 1 .gemeinsam ⟨2026, 1, 2⟩ = none := by decide
+
+/-- § 3 Abs 4: nur die aufgezählten Verfahren, je Instanz; nach Aufhebung fortgesetzt nur eine Gebühr. -/
+theorem ggg3_abs4_aufzaehlung :
+    bestandNachAufhebung .insolvenz 2 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .pflegschaftErsteInstanzTP7Ic1 1 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .pflegschaftErsteInstanzTP7Ic1 2 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      bestandNachAufhebung .einwendungenUnterhalt 1 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .rechtsmittelPflegschaftUnterhalt 2 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .rechtsmittelPflegschaftUnterhalt 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      bestandNachAufhebung .sonstigesAusserstreit 1 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .privatanklage 1 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .rechtsmittelVerwaltungsbehoerde 2 ⟨2026, 1, 2⟩ = .bleibt ∧
+      bestandNachAufhebung .rechtsmittelVerwaltungsbehoerde 3 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      bestandNachAufhebung .andere 1 ⟨2026, 1, 2⟩ = .nichtGeregelt ∧
+      anzahlNachFortsetzung .zivilgerichtlich 1 true ⟨2026, 1, 2⟩ = some 1 ∧
+      anzahlNachFortsetzung .zivilgerichtlich 1 false ⟨2026, 1, 2⟩ = none ∧
+      anzahlNachFortsetzung .andere 1 true ⟨2026, 1, 2⟩ = none ∧
+      anzahlNachFortsetzung .zivilgerichtlich 1 true ⟨2017, 7, 31⟩ = none := by decide
 
 set_option maxRecDepth 100000 in
 /-- Die weiteren Zeiträume der lit i, und die Beendigung allein. -/

@@ -47,15 +47,17 @@ Abgefragt am 24. Dezember 2026 im RIS (VwGH, Rechtssätze mit „GGG §“ und P
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 10 Abs 2 verlangt, die Befreiung nach Abs 1 in Anspruch zu nehmen, Abs 3 nennt Befreite ohne diese Bedingung; das Modell trennt beide (`ggg10_befreiungen`).
 * Ob eine versäumte Inanspruchnahme nachgeholt werden kann, sagt das Gesetz nicht (es verlangt Eingabe, Protokoll oder Amtshandlung); Rechtsprechung dazu wurde nicht gefunden.
 
 ## Befunde
 
-* Die Verfahrenshilfe wirkt vom Antragstag an; davor entstandene Gebühren bleiben, außer der Antrag ist anlässlich der ersten Verfahrenshandlung gestellt (`ggg9_ab_antragstag`).
-* Der Antrag für Kinderbeistand oder Besuchsmittler kann noch bis zur rechtskräftigen Vorschreibung kommen; am Tag der Rechtskraft selbst ist es offen.
+* **Verfahrenshilfe befreit erst ab dem Antragstag**, außer man beantragt sie mit dem ersten Schritt im Verfahren (`ggg9_ab_antragstag`).
+* **Für die Gebühr für Kinderbeistand oder Besuchsmittler kann man sie noch beantragen, bis die Vorschreibung rechtskräftig ist** (`ggg9_beistand_frei`).
 
-**Annahmen:** Ob die Verfahrenshilfe bewilligt ist, ob eine Änderung eingetreten ist und ob eine Befreiung mit Grundlage beansprucht wurde, sind Eingaben.
+**Annahmen:** Ob die Verfahrenshilfe bewilligt ist, ob eine Änderung eingetreten ist und ob eine Befreiung mit Grundlage beansprucht wurde, sind Eingaben. Die Bewilligung kann auch nur einen Teil erfassen (§ 64 ZPO); `freiheitAusVerfahrenshilfe` und `freiNachVerfahrenshilfe` nehmen an, dass sie die Befreiung von den Gerichtsgebühren (§ 64 Abs 1 Z 1 lit a ZPO) umfasst.
 
 ## Nicht modelliert
 
@@ -70,8 +72,9 @@ namespace AustrianLawLean.GGG.Gebuehrenfreiheit
 
 open AustrianLawLean.Grundlagen (Datum)
 
-/-- §§ 8, 9, 10 und 12 idF BGBl. I Nr. 61/2022 (§ 10 Abs 3 seit 29. Mai 2021); anzuwenden auf Gebührenpflichten nach dem
-    30. April 2022 (Art VI Z 74). -/
+/-- §§ 8, 9, 10 und 12 werden ab diesem Stand gelesen. Art VI Z 74 nennt nur § 8 Abs 2, § 9 Abs 1, § 10 Abs 2 und § 12 Abs 2 in
+    der Fassung BGBl. I Nr. 61/2022 (anzuwenden auf Gebührenpflichten nach dem 30. April 2022); für die übrigen Absätze ist der Stand
+    hier nur der vorsichtige (§ 10 Abs 3 seit 29. Mai 2021). -/
 def lesestand : Datum := ⟨2022, 5, 1⟩
 def lesestand10Abs3 : Datum := ⟨2021, 5, 29⟩
 def lesestand13 : Datum := ⟨2002, 1, 1⟩
@@ -124,19 +127,6 @@ inductive Antragsstand where
   | abgewiesen
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 1: Mit der Bewilligung tritt die Freiheit mit dem Antragstag ein, nur für Gebühren, die da oder später entstehen
-    (Satz 1); auf Antrag anlässlich der ersten Verfahrenshandlung auch für das vorangegangene Verfahren (Satz 3). Ohne
-    Bewilligung gibt es keine Freiheit; der offene Antrag hindert die Vorschreibung nicht (VwGH 2011/16/0146).
-    @key 10002667/art1p9/abs1/satz1
-    @key 10002667/art1p9/abs1/satz3 -/
-def freiNachVerfahrenshilfe (stand : Antragsstand) (antragAm entstehtAm : Datum) (beiErsterVerfahrenshandlung : Bool) : Freiheit :=
-  if Datum.lt entstehtAm lesestand then .nichtGeregelt
-  else match stand with
-    | .bewilligt => if Datum.le antragAm entstehtAm || beiErsterVerfahrenshandlung then .frei else .nichtFrei
-    | .keinAntrag => .nichtFrei
-    | .offen => .nichtFrei
-    | .abgewiesen => .nichtFrei
-
 /-- § 9 Abs 1 Satz 2: Für Kinderbeistand (TP 12 lit h) und Besuchsmittler (TP 12 lit i) kann die Verfahrenshilfe noch bis zur
     rechtskräftigen Vorschreibung wirksam beantragt werden; am Tag der Rechtskraft selbst ist es offen, ohne
     rechtskräftige Vorschreibung ist der Antrag rechtzeitig.
@@ -147,6 +137,37 @@ def beistandAntragRechtzeitig (antragAm : Datum) (vorschreibungRechtskraftAm : O
   else match vorschreibungRechtskraftAm with
     | none => .ja
     | some r => if Datum.lt antragAm r then .ja else if antragAm = r then .offen else .nein
+
+/-- Für welche Gebühr die Freiheit geprüft wird: nur bei Kinderbeistand (TP 12 lit h) und Besuchsmittler (TP 12 lit i) wirkt ein
+    Antrag bis zur rechtskräftigen Vorschreibung (§ 9 Abs 1 Satz 2). -/
+inductive Gebuehrenart9 where
+  | kinderbeistandOderBesuchsmittler (vorschreibungRechtskraftAm : Option Datum)
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 1: Mit der Bewilligung tritt die Freiheit mit dem Antragstag ein, nur für Gebühren, die da oder später entstehen
+    (Satz 1); auf Antrag anlässlich der ersten Verfahrenshandlung auch für das vorangegangene Verfahren (Satz 3); bei
+    Kinderbeistand und Besuchsmittler auch bei einem Antrag bis zur rechtskräftigen Vorschreibung (Satz 2, `nichtGeregelt`, wenn er
+    am Tag der Rechtskraft gestellt ist). Ohne Bewilligung gibt es keine Freiheit; der offene Antrag hindert die Vorschreibung nicht
+    (VwGH 2011/16/0146).
+    @key 10002667/art1p9/abs1/satz1
+    @key 10002667/art1p9/abs1/satz3 -/
+def freiNachVerfahrenshilfe (stand : Antragsstand) (antragAm entstehtAm : Datum) (beiErsterVerfahrenshandlung : Bool)
+    (gebuehr : Gebuehrenart9) : Freiheit :=
+  if Datum.lt entstehtAm lesestand then .nichtGeregelt
+  else match stand with
+    | .bewilligt =>
+      if Datum.le antragAm entstehtAm || beiErsterVerfahrenshandlung then .frei
+      else match gebuehr with
+        | .andere => .nichtFrei
+        | .kinderbeistandOderBesuchsmittler r =>
+          match beistandAntragRechtzeitig antragAm r entstehtAm with
+          | .ja => .frei
+          | .nein => .nichtFrei
+          | .offen => .nichtGeregelt
+    | .keinAntrag => .nichtFrei
+    | .offen => .nichtFrei
+    | .abgewiesen => .nichtFrei
 
 /-- Verhältnis der Gebühr zum Verfahren, für das bewilligt wurde. -/
 inductive Zugehoerigkeit where
@@ -241,15 +262,24 @@ def kommtZu : Person12 → Bool
 def betragBeiGemischterEingabe (pflichtige befreite betrag : Nat) : Option Nat :=
   if 1 ≤ pflichtige ∧ 1 ≤ befreite then some betrag else none
 
+/-- Der Vorgang nach § 12 Abs 2 Satz 2. -/
+inductive Vorgang12 where
+  /-- Kopien, Ausdrucke, Auszüge, Amtsbestätigungen, Registerauskünfte, Beglaubigungen. -/
+  | schriftstueck (aufGemeinsamesAnsuchen : Bool)
+  /-- Sonstige Amtshandlung, an der beide Gruppen teilnehmen. -/
+  | sonstigeAmtshandlung (durchGemeinsamesAnsuchenVeranlasst zurUngeteiltenHandZahlungspflichtig : Bool)
+  deriving DecidableEq, Repr
+
 /-- § 12 Abs 2 Satz 2: Dasselbe für Kopien, Auszüge, Amtsbestätigungen, Registerauskünfte und Beglaubigungen auf gemeinsames
     Ansuchen und für sonstige Amtshandlungen mit beiden Gruppen, wenn auf gemeinsames Ansuchen veranlasst oder die Parteien zur
-    ungeteilten Hand zahlungspflichtig sind.
+    ungeteilten Hand zahlungspflichtig sind. `none`: keine gemischte Lage oder die Bedingung fehlt.
     @key 10002667/art1p12/abs2/satz2 -/
-def betragBeiGemischterAmtshandlung (pflichtige befreite betrag : Nat) (schriftstueckAufGemeinsamesAnsuchen
-    amtshandlungGemeinsamVeranlasst zurUngeteiltenHand : Bool) : Option Nat :=
-  if 1 ≤ pflichtige ∧ 1 ≤ befreite ∧
-      (schriftstueckAufGemeinsamesAnsuchen || amtshandlungGemeinsamVeranlasst || zurUngeteiltenHand) = true
-  then some betrag else none
+def betragBeiGemischterAmtshandlung (pflichtige befreite betrag : Nat) (v : Vorgang12) : Option Nat :=
+  if 1 ≤ pflichtige ∧ 1 ≤ befreite then
+    match v with
+    | .schriftstueck ansuchen => if ansuchen then some betrag else none
+    | .sonstigeAmtshandlung veranlasst ungeteilt => if veranlasst || ungeteilt then some betrag else none
+  else none
 
 /-! ## § 13: Sachliche Befreiungen -/
 
@@ -299,13 +329,26 @@ theorem ggg8_beispiele :
 
 /-- § 9 Abs 1: am Antragstag ja, am Tag davor nein, außer der Antrag wurde anlässlich der ersten Verfahrenshandlung gestellt. -/
 theorem ggg9_ab_antragstag :
-    freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ false = .frei ∧
-      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ false = .nichtFrei ∧
-      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ true = .frei ∧
-      freiNachVerfahrenshilfe .offen ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ true = .nichtFrei ∧
-      freiNachVerfahrenshilfe .abgewiesen ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ true = .nichtFrei ∧
-      freiNachVerfahrenshilfe .keinAntrag ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ false = .nichtFrei ∧
-      freiNachVerfahrenshilfe .bewilligt ⟨2022, 1, 1⟩ ⟨2022, 4, 30⟩ false = .nichtGeregelt := by decide
+    freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ false .andere = .frei ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ false .andere = .nichtFrei ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ true .andere = .frei ∧
+      freiNachVerfahrenshilfe .offen ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ true .andere = .nichtFrei ∧
+      freiNachVerfahrenshilfe .abgewiesen ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ true .andere = .nichtFrei ∧
+      freiNachVerfahrenshilfe .keinAntrag ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ false .andere = .nichtFrei ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2022, 1, 1⟩ ⟨2022, 4, 30⟩ false .andere = .nichtGeregelt := by decide
+
+/-- § 9 Abs 1 Satz 2: Die Gebühr für den Kinderbeistand entsteht vor dem Antrag; frei, solange der Antrag vor der Rechtskraft
+    der Vorschreibung kommt. -/
+theorem ggg9_beistand_frei :
+    freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ false (.kinderbeistandOderBesuchsmittler none) = .frei ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ false
+        (.kinderbeistandOderBesuchsmittler (some ⟨2026, 4, 1⟩)) = .frei ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ false
+        (.kinderbeistandOderBesuchsmittler (some ⟨2026, 3, 10⟩)) = .nichtGeregelt ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ false
+        (.kinderbeistandOderBesuchsmittler (some ⟨2026, 3, 9⟩)) = .nichtFrei ∧
+      freiNachVerfahrenshilfe .abgewiesen ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ false (.kinderbeistandOderBesuchsmittler none) = .nichtFrei := by
+  decide
 
 theorem ggg9_beistand :
     beistandAntragRechtzeitig ⟨2026, 3, 9⟩ (some ⟨2026, 3, 10⟩) ⟨2026, 3, 9⟩ = .ja ∧
@@ -336,11 +379,13 @@ theorem ggg12_wirkung :
       kommtZu .rechtsnachfolger = false ∧ kommtZu .andererBeteiligter = false ∧
       betragBeiGemischterEingabe 1 2 43600 = some 43600 ∧ betragBeiGemischterEingabe 1 0 43600 = none ∧
       betragBeiGemischterEingabe 0 1 43600 = none ∧
-      betragBeiGemischterAmtshandlung 1 1 100 true false false = some 100 ∧
-      betragBeiGemischterAmtshandlung 1 1 100 false true false = some 100 ∧
-      betragBeiGemischterAmtshandlung 1 1 100 false false true = some 100 ∧
-      betragBeiGemischterAmtshandlung 1 1 100 false false false = none ∧
-      betragBeiGemischterAmtshandlung 0 1 100 true true true = none := by decide
+      betragBeiGemischterAmtshandlung 1 1 100 (.schriftstueck true) = some 100 ∧
+      betragBeiGemischterAmtshandlung 1 1 100 (.schriftstueck false) = none ∧
+      betragBeiGemischterAmtshandlung 1 1 100 (.sonstigeAmtshandlung true false) = some 100 ∧
+      betragBeiGemischterAmtshandlung 1 1 100 (.sonstigeAmtshandlung false true) = some 100 ∧
+      betragBeiGemischterAmtshandlung 1 1 100 (.sonstigeAmtshandlung false false) = none ∧
+      betragBeiGemischterAmtshandlung 0 1 100 (.sonstigeAmtshandlung true true) = none ∧
+      betragBeiGemischterAmtshandlung 1 0 100 (.schriftstueck true) = none := by decide
 
 theorem ggg13_befreiungen :
     sachlicheBefreiungWirksam .sonstigesGesetz = false ∧ sachlicheBefreiungWirksam .arbeitsUndSozialgerichtsgesetz = true ∧
@@ -352,13 +397,13 @@ theorem ggg13_befreiungen :
 /-- Stichtage: §§ 8, 9, 10 Abs 2 ab dem 1. Mai 2022, § 10 Abs 3 ab dem 29. Mai 2021, § 13 ab dem 1. Jänner 2002. -/
 theorem ggg8_stichtage :
     freiheitAusVerfahrenshilfe .ausserStreit true ⟨2022, 5, 1⟩ = .frei ∧
-      freiNachVerfahrenshilfe .bewilligt ⟨2022, 4, 1⟩ ⟨2022, 5, 1⟩ false = .frei ∧
+      freiNachVerfahrenshilfe .bewilligt ⟨2022, 4, 1⟩ ⟨2022, 5, 1⟩ false .andere = .frei ∧
       beistandAntragRechtzeitig ⟨2022, 5, 1⟩ none ⟨2022, 5, 1⟩ = .ja ∧
       freiImVerfahren .anderesVerfahren false ⟨2022, 5, 1⟩ = .nichtFrei ∧
       freiImVerfahren .dasselbeVerfahren false ⟨2022, 4, 30⟩ = .nichtGeregelt ∧
       persoenlichFrei .staatsvertrag true ⟨2022, 5, 1⟩ = .frei ∧ persoenlichFrei .staatsvertrag true ⟨2022, 4, 30⟩ = .nichtGeregelt ∧
       befreitNachAbs3 .justizbetreuungsagentur ⟨2021, 5, 29⟩ = .frei ∧
       sachlichFrei .staatsvertrag .partei true ⟨2002, 1, 1⟩ = .frei ∧
-      betragBeiGemischterEingabe 1 1 100 = some 100 ∧ betragBeiGemischterAmtshandlung 1 0 100 true true true = none := by decide
+      betragBeiGemischterEingabe 1 1 100 = some 100 ∧ betragBeiGemischterAmtshandlung 1 0 100 (.sonstigeAmtshandlung true true) = none := by decide
 
 end AustrianLawLean.GGG.Gebuehrenfreiheit

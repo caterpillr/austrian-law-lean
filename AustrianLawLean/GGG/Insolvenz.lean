@@ -29,7 +29,7 @@ Zur § 22 keine Entscheidung gefunden (Justiz 0 Treffer); VwGH nicht abgefragt.
 
 ## Befunde
 
-* Ohne Bezahlung keine Aufhebung; beim Sanierungs- oder Zahlungsplan genügt die Sicherstellung (`ggg22_zahler`).
+* **Ohne Bezahlung der Gebühr wird das Insolvenzverfahren nicht aufgehoben**; bei Sanierungs- oder Zahlungsplan genügt die Sicherstellung (`ggg22_zahler`).
 
 **Annahmen:** Ob die sonstigen Voraussetzungen erfüllt sind, ob ein Masseverwalter bestellt ist, wie viel die Masse zahlen kann und ob ein Verschulden vorliegt, sind Eingaben. Beträge in Cent.
 
@@ -60,10 +60,10 @@ inductive Anlass where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 1: Sind alle sonstigen Voraussetzungen erfüllt, bestimmt das Insolvenzgericht die Pauschalgebühr nach TP 6 Z I mit
-    Beschluss.
+    Beschluss. `none`: vor dem gelesenen Stand.
     @key 10002667/art1p22/abs1 -/
-def beschlussZuFassen (a : Anlass) (sonstigeVoraussetzungenErfuellt : Bool) (tag : Datum) : Bool :=
-  decide (¬ Datum.lt tag lesestand = true) && sonstigeVoraussetzungenErfuellt && decide (a ≠ .andere)
+def beschlussZuFassen (a : Anlass) (sonstigeVoraussetzungenErfuellt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag lesestand then none else some (sonstigeVoraussetzungenErfuellt && decide (a ≠ .andere))
 
 inductive Zahler where
   | masseverwalterAusDerMasse
@@ -118,14 +118,14 @@ def verwalterHaftetAuch (verschulden : Wertung) : Wertung :=
 /-! ## Sätze -/
 
 theorem ggg22_beschluss :
-    beschlussZuFassen .aufhebungNachSchlussverteilung true ⟨2026, 1, 2⟩ = true ∧
-      beschlussZuFassen .aufhebungMitEinverstaendnisDerGlaeubiger true ⟨2026, 1, 2⟩ = true ∧
-      beschlussZuFassen .bestaetigungSanierungsOderZahlungsplan true ⟨2026, 1, 2⟩ = true ∧
-      beschlussZuFassen .einleitungAbschoepfung true ⟨2026, 1, 2⟩ = true ∧
-      beschlussZuFassen .andere true ⟨2026, 1, 2⟩ = false ∧
-      beschlussZuFassen .einleitungAbschoepfung false ⟨2026, 1, 2⟩ = false ∧
-      beschlussZuFassen .einleitungAbschoepfung true ⟨2021, 7, 16⟩ = false ∧
-      beschlussZuFassen .einleitungAbschoepfung true ⟨2021, 7, 17⟩ = true := by decide
+    beschlussZuFassen .aufhebungNachSchlussverteilung true ⟨2026, 1, 2⟩ = some true ∧
+      beschlussZuFassen .aufhebungMitEinverstaendnisDerGlaeubiger true ⟨2026, 1, 2⟩ = some true ∧
+      beschlussZuFassen .bestaetigungSanierungsOderZahlungsplan true ⟨2026, 1, 2⟩ = some true ∧
+      beschlussZuFassen .einleitungAbschoepfung true ⟨2026, 1, 2⟩ = some true ∧
+      beschlussZuFassen .andere true ⟨2026, 1, 2⟩ = some false ∧
+      beschlussZuFassen .einleitungAbschoepfung false ⟨2026, 1, 2⟩ = some false ∧
+      beschlussZuFassen .einleitungAbschoepfung true ⟨2021, 7, 16⟩ = none ∧
+      beschlussZuFassen .einleitungAbschoepfung true ⟨2021, 7, 17⟩ = some true := by decide
 
 theorem ggg22_zahler :
     zahler true 1000 1000 = [(.masseverwalterAusDerMasse, 1000)] ∧

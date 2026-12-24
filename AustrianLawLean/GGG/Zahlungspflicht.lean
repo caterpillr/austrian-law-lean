@@ -47,18 +47,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026 im RIS (VwGH, Rechtssätze mit „GGG §“ und Paragraphennummer, höchstens 50 Treffer angezeigt; Justiz ebenso; VfGH nur gezählt, BVwG nicht abgefragt). Treffer: § 7 47, § 20 19 (VwGH).
-* **VwGH Ro 2014/16/0040** (ECLI:AT:VWGH:2015:RO2014160040.J02): bei Vergleich ist nur das übernommene Verhältnis maßgebend; die Zweifelsregel gilt, wenn sich das Verhältnis nicht feststellen lässt.
+* **VwGH Ro 2014/16/0040** (ECLI:AT:VWGH:2015:RO2014160040.J02): bei Vergleich ist nur das übernommene Verhältnis maßgebend; die Zweifelsregel gilt, wenn sich das Verhältnis nicht feststellen lässt. Ergangen ist sie zum Vergleich; dass dasselbe für auferlegte Kosten gilt, ist hier eine **Analogie**.
 * **VwGH 2012/16/0136**: Ohne Abspruch über die Kosten und ohne Übernahme ist § 20 nicht anzuwenden.
 * **OGH RS0134620** (ECLI:AT:OGH0002:2022:RS0134620): »Da nach der neueren Rechtsprechung des Verwaltungsgerichtshofs (Ra 2016/16/0095) auch der Nebenintervenient für sein Rechtsmittel eine Pauschalgebühr zu entrichten hat, gebührt dem Nebenintervenient bei Obsiegen der Hauptpartei im Rechtsmittelverfahren Barauslagenersatz für die von ihm zu entrichtende Pauschalgebühr.«
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 7 Abs 1 gilt nur, „soweit … nicht besondere Bestimmungen bestehen“; § 25 (Eintragung), § 26b (Abfragen), §§ 23, 27, 28 sind solche besonderen Bestimmungen.
 
 ## Befunde
 
-* Ein Vertreter ohne rechtzeitig nachgewiesene Vollmacht schuldet selbst (§ 7 Abs 3), sonst haften Vertreter nicht (`ggg7_haftung`).
-* Bei befreiter Partei zahlt der Gegner nur, soweit ihm die Kosten auferlegt sind, im Zweifel die Hälfte (`ggg20_gegner`).
+* **Wer als Anwalt ohne rechtzeitig nachgewiesene Vollmacht auftritt, zahlt selbst**, sonst haften Vertreter nicht (`ggg7_haftung`).
+* **Ist die andere Seite befreit, zahlt der Gegner, soweit ihm die Kosten auferlegt sind**, im Zweifel die Hälfte (`ggg20_gegner`).
 
 **Annahmen:** Ob eine Befreiung besteht, das Verhältnis der Kosten und der Stand des Vollmachtsnachweises sind Eingaben. Beträge in Cent; nicht teilbare Anteile bleiben offen.
 
@@ -117,8 +119,9 @@ inductive Fall7 where
   | vergleichBeiderSeiten
   /-- Z 1: sonstiger Vergleich über außerstreitige Ansprüche in einem anderen Verfahren. -/
   | sonstigerVergleich
-  /-- Z 1: sozialgerichtliches Verfahren (TP 1 Z II). -/
-  | sozialgerichtlich
+  /-- Z 1: sozialgerichtliches Verfahren (TP 1 Z II); der Versicherungsträger zahlt nicht, wenn er ein Träger der
+      Sozialversicherung ist. -/
+  | sozialgerichtlich (traegerDerSozialversicherung : Bool)
   /-- Z 1a: einstweilige Verfügung nach TP 1 Anmerkung 9 dritter Satz. -/
   | verfuegungAnm9 (erlassen : Bool)
   /-- Z 1a: Rechtsmittel nach TP 2 und 3 Anmerkung 6 dritter Satz. -/
@@ -141,7 +144,8 @@ inductive Fall7 where
 
 /-- § 7 Abs 1: Wer die Gebühr schuldet, „soweit für die einzelnen Verfahrensarten nicht besondere Bestimmungen bestehen“. Die
     Liste nennt die Rollen; bei mehreren haftet jeder (Abs 4). `some []`: keine Gebührenpflicht (Z 1a). `none`: vor der
-    gelesenen Fassung (Z 1a: vor dem 1. Oktober 2026).
+    gelesenen Fassung (Z 1a: vor dem 1. Oktober 2026) und im sozialgerichtlichen Verfahren bei einem Träger der
+    Sozialversicherung, den Z 1 ausnimmt, ohne für ihn jemand anderen zu nennen.
     @key 10002667/art1p7/abs1/satz1
     @key 10002667/art1p7/abs1/z1
     @key 10002667/art1p7/abs1/z1a
@@ -158,7 +162,7 @@ def schuldner7 (f : Fall7) (tag : Datum) : Option (List Rolle) :=
     | .zivilOderExekution => some [.antragsteller]
     | .vergleichBeiderSeiten => some [.beideVertragsparteien]
     | .sonstigerVergleich => some [.derSonstDieGebuehrTraege]
-    | .sozialgerichtlich => some [.versicherungstraeger]
+    | .sozialgerichtlich sv => if sv then none else some [.versicherungstraeger]
     | .verfuegungAnm9 erlassen =>
       if Datum.lt tag z1aAb then none else some (if erlassen then [.gegnerDerGefaehrdetenPartei] else [])
     | .rechtsmittelAnm6 erfolg =>
@@ -171,10 +175,6 @@ def schuldner7 (f : Fall7) (tag : Datum) : Option (List Rolle) :=
     | .amtshandlung => some [.veranlasser, .interessent]
     | .feilbietung => some [.notar]
     | .veroeffentlichung => some [.rechtstraeger, .vertretungsbefugteOrgane]
-
-/-- § 7 Abs 1 Z 1 Schlussteil: Im sozialgerichtlichen Verfahren trägt die Gebühr der Versicherungsträger nur, soweit er kein
-    Träger der Sozialversicherung ist (§ 77 Abs 1 ASGG). -/
-def sozialgerichtlichZahlt (traegerDerSozialversicherung : Bool) : Bool := !traegerDerSozialversicherung
 
 /-- § 7 Abs 2: Vertreter und sonstige Beteiligte haften nicht, „sofern nichts anderes gesetzlich festgelegt ist“; ist etwas anderes
     festgelegt, entscheidet jenes Gesetz (`none`).
@@ -333,7 +333,8 @@ theorem ggg7_faelle :
       schuldner7 (.rechtsmittelAnm6 .teilweise) ⟨2026, 9, 30⟩ = none ∧
       schuldner7 (.abfrage false) ⟨2026, 1, 2⟩ = some [.uebermittlungsstelle] ∧
       schuldner7 (.abfrage true) ⟨2026, 1, 2⟩ = some [.abfragendePerson] ∧
-      sozialgerichtlichZahlt true = false ∧ sozialgerichtlichZahlt false = true := by decide
+      schuldner7 (.sozialgerichtlich true) ⟨2026, 1, 2⟩ = none ∧
+      schuldner7 (.sozialgerichtlich false) ⟨2026, 1, 2⟩ = some [.versicherungstraeger] := by decide
 
 theorem ggg7_haftung :
     vertreterHaftet false = some false ∧ vertreterHaftet true = none ∧
@@ -374,7 +375,7 @@ theorem ggg7_rollen :
     schuldner7 .zivilOderExekution ⟨2022, 12, 1⟩ = some [.antragsteller] ∧
       schuldner7 .vergleichBeiderSeiten ⟨2022, 12, 1⟩ = some [.beideVertragsparteien] ∧
       schuldner7 .sonstigerVergleich ⟨2022, 12, 1⟩ = some [.derSonstDieGebuehrTraege] ∧
-      schuldner7 .sozialgerichtlich ⟨2022, 12, 1⟩ = some [.versicherungstraeger] ∧
+      schuldner7 (.sozialgerichtlich false) ⟨2022, 12, 1⟩ = some [.versicherungstraeger] ∧
       schuldner7 .sonstigesRechtsmittel ⟨2022, 12, 1⟩ = some [.rechtsmittelwerber] ∧
       schuldner7 .eingabe ⟨2022, 12, 1⟩ = some [.einschreitendePartei] ∧
       schuldner7 .kopie ⟨2022, 12, 1⟩ = some [.besteller, .veranlasser, .hersteller, .interessent] ∧

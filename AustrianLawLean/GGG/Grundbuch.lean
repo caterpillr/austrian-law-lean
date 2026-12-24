@@ -41,12 +41,23 @@ Abgefragt am 24. Dezember 2026 im RIS (VwGH, Rechtssätze mit „GGG §“ und P
 
 ## Spannungen
 
-* § 25 Abs 3 lässt die Gebühr bei Löschung auf Rekurs erlöschen; die Rechtsprechung zu § 2 Z 4 sieht beim späteren Wegfall der Grundlage keine Rückerstattung vor. Das Modell beschränkt die Rückzahlung auf die Fälle des Gesetzes.
+### Löschung der Eintragung auf Rekurs: die Gebühr erlischt, obwohl sonst der spätere Wegfall der Grundlage nichts ändert
+**Art:** Einschränkung
+
+**Wortlaut:** § 25 Abs 3 GGG „Die Zahlungspflicht für die Eintragungsgebühr erlischt, wenn die Grundbuchseintragung auf Grund eines Rekurses gegen den Bewilligungsbeschluß gelöscht wird.“ (NOR40279823)
+
+**Rechtsprechung:** VwGH Ra 2025/16/0073, 20. 4. 2026: »Hätte die Grundbuchseintragung nicht bewilligt werden dürfen oder fällt die Grundlage für die Eintragung auch mit Wirkung ex tunc weg, dann ändert dies nichts an dem bereits entstandenen Gebührenanspruch.«
+
+**Modell:** § 25 Abs 3 ist die engere Sonderregel und führt zur Rückzahlung (`loeschungAufRekurs`), für andere Fälle des Wegfalls sagt das Modell nichts (`ggg25_loeschung`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 25 Abs 4 nennt „Körperschaften öffentlichen Rechtes“ erst seit dem 30. Juli 2026; ob sie vorher als „Körperschaften“ befreit waren, ist offen (`ggg25_befreiung`).
 
 ## Befunde
 
-* Schreitet ein Treuhänder ein, schuldet nur der Vertretene (`ggg25_schuldner`).
+* **Schreitet ein Treuhänder ein, schuldet die Eintragungsgebühr nur die vertretene Person** (`ggg25_schuldner`).
+* **Die Abfragegebühr über eine beauftragte Stelle gibt es im Grundbuch nur für TP 9 lit e Z 1 bis 16** (`ggg26b_abfragen`).
 
 **Annahmen:** Ob eine Löschung aus den genannten Gründen erfolgt, die Anerkennung der Gemeinnützigkeit, die Unentgeltlichkeit und der Weg der Abfrage sind Eingaben. Beträge in Cent.
 
@@ -171,7 +182,8 @@ def befreitVonEintragungsgebuehr (g : Gemeinnuetzig) (tag : Datum) : Befreiung25
 /-! ## § 26b: Abfragegebühren -/
 
 inductive Datenbank where
-  | grundbuchTP9e
+  /-- Grundbuch, `ziffer` ist die Ziffer der TP 9 lit e. -/
+  | grundbuchTP9e (ziffer : Nat)
   | firmenbuchTP10IV
   deriving DecidableEq, Repr
 
@@ -190,8 +202,9 @@ inductive Schuldner26b where
   | abfragendePerson
   deriving DecidableEq, Repr
 
-/-- § 26b Abs 1 und 2: Wer die Abfragegebühr schuldet. `none`: die BRZ-Regel gibt es beim Firmenbuch nicht, oder vor der
-    gelesenen Fassung.
+/-- § 26b Abs 1 und 2: Wer die Abfragegebühr schuldet. Die Übermittlungs- und Verrechnungsstellen zahlen beim Grundbuch nur für
+    Abfragen „nach Tarifpost 9 lit. e Z 1 bis 16“. `none`: eine andere Ziffer (Z 17), die BRZ-Regel gibt es beim Firmenbuch nicht,
+    oder vor der gelesenen Fassung.
     @key 10002667/art1p26b/abs1/satz1
     @key 10002667/art1p26b/abs1/z1
     @key 10002667/art1p26b/abs1/z2
@@ -202,8 +215,9 @@ inductive Schuldner26b where
 def schuldner26b (d : Datenbank) (w : Abfrageweg) (tag : Datum) : Option Schuldner26b :=
   if Datum.lt tag lesestand26b then none
   else match d, w with
-    | _, .uebermittlungsstelle => some .uebermittlungsstelle
-    | .grundbuchTP9e, .brzFuerKoerperschaft => some .bundesrechenzentrum
+    | .grundbuchTP9e z, .uebermittlungsstelle => if 1 ≤ z ∧ z ≤ 16 then some .uebermittlungsstelle else none
+    | .firmenbuchTP10IV, .uebermittlungsstelle => some .uebermittlungsstelle
+    | .grundbuchTP9e _, .brzFuerKoerperschaft => some .bundesrechenzentrum
     | .firmenbuchTP10IV, .brzFuerKoerperschaft => none
     | _, .unmittelbar => some .abfragendePerson
 
@@ -252,11 +266,15 @@ theorem ggg25_befreiung :
       befreitVonEintragungsgebuehr (g .koerperschaft true true true false) ⟨2026, 8, 1⟩ = .nichtBefreit := by decide
 
 theorem ggg26b_abfragen :
-    schuldner26b .grundbuchTP9e .uebermittlungsstelle ⟨2026, 1, 2⟩ = some .uebermittlungsstelle ∧
-      schuldner26b .grundbuchTP9e .brzFuerKoerperschaft ⟨2026, 1, 2⟩ = some .bundesrechenzentrum ∧
+    schuldner26b (.grundbuchTP9e 1) .uebermittlungsstelle ⟨2026, 1, 2⟩ = some .uebermittlungsstelle ∧
+      schuldner26b (.grundbuchTP9e 16) .uebermittlungsstelle ⟨2026, 1, 2⟩ = some .uebermittlungsstelle ∧
+      schuldner26b (.grundbuchTP9e 17) .uebermittlungsstelle ⟨2026, 1, 2⟩ = none ∧
+      schuldner26b (.grundbuchTP9e 0) .uebermittlungsstelle ⟨2026, 1, 2⟩ = none ∧
+      schuldner26b .firmenbuchTP10IV .uebermittlungsstelle ⟨2026, 1, 2⟩ = some .uebermittlungsstelle ∧
+      schuldner26b (.grundbuchTP9e 17) .brzFuerKoerperschaft ⟨2026, 1, 2⟩ = some .bundesrechenzentrum ∧
       schuldner26b .firmenbuchTP10IV .brzFuerKoerperschaft ⟨2026, 1, 2⟩ = none ∧
       schuldner26b .firmenbuchTP10IV .unmittelbar ⟨2026, 1, 2⟩ = some .abfragendePerson ∧
-      schuldner26b .grundbuchTP9e .unmittelbar ⟨2022, 11, 30⟩ = none ∧
+      schuldner26b (.grundbuchTP9e 17) .unmittelbar ⟨2022, 11, 30⟩ = none ∧
       informationErteilbar .unmittelbar false = some false ∧ informationErteilbar .unmittelbar true = some true ∧
       informationErteilbar .uebermittlungsstelle false = none ∧
       anspruchMitAbfrage (some ⟨2026, 12, 1⟩) = some ⟨2026, 12, 1⟩ ∧ anspruchMitAbfrage none = none := by decide
@@ -267,7 +285,7 @@ theorem ggg25_stichtage :
       loeschungVormerkung true true true false ⟨2022, 5, 1⟩ = some ⟨true, .ganz⟩ ∧
       loeschungAufRekurs true false ⟨2022, 5, 1⟩ = some ⟨true, .ganz⟩ ∧
       befreitVonEintragungsgebuehr (g .koerperschaft true true true true) ⟨2022, 5, 1⟩ = .befreit ∧
-      schuldner26b .grundbuchTP9e .unmittelbar ⟨2022, 12, 1⟩ = some .abfragendePerson ∧
+      schuldner26b (.grundbuchTP9e 17) .unmittelbar ⟨2022, 12, 1⟩ = some .abfragendePerson ∧
       anteilZurueck 1200 1 1 = some 1200 ∧ anteilZurueck 10 2 4 = some 5 := by decide
 
 end AustrianLawLean.GGG.Grundbuch

@@ -22,11 +22,13 @@ Zur Zählung, wenn auf beiden Seiten mehrere stehen, wurde nichts gefunden.
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * „zumindest auf einer Seite zwei Streitgenossen“ und „5 vH für jeden weiteren Streitgenossen“ lassen bei mehreren auf beiden Seiten drei Zählweisen zu; bei 2 gegen 2 sind es 10 oder 15 Prozent (`ggg19a_beidseitig_offen`).
 
 ## Befunde
 
-* Drei Kläger gegen einen Beklagten: 15 Prozent, bei 436 Euro sind das 65,40 Euro (`ggg19a_drei_klaeger`).
+* **Klagen drei gemeinsam gegen eine Person, kommen 15 Prozent dazu**: bei 436 Euro sind das 65,40 Euro (`ggg19a_drei_klaeger`).
 
 **Annahmen:** Ob die Personen gemeinsam auftreten und welche Tarifpost gilt, sind Eingaben. Beträge in Cent.
 

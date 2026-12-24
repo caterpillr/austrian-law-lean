@@ -33,13 +33,15 @@ Keine Entscheidung gelesen; zu §§ 4 und 6 wurde nicht abgefragt.
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 4 Abs 6 verweist noch auf die „Abs. 3 bis 5“, obwohl Abs 5 aufgehoben ist: siehe die Fehlerseite zu dieser Stelle.
 
 ## Befunde
 
-* Aufrunden des Streitwerts nach § 6 Abs 2 vor dem Tarif ändert die Grundgebühr nicht (`ggg6_passt_zur_pauschalgebuehr`): das Modul `Pauschalgebuehr` rundet schon.
+* **Ein krummer Streitwert wird auf volle Euro aufgerundet, die Gebühr ändert sich dadurch nicht noch einmal** (`ggg6_passt_zur_pauschalgebuehr`).
 
-**Annahmen:** Welcher Weg gewählt wird, ob eine Ermächtigung und eine Kontoangabe vorliegen und welcher Umrechnungswert verlautbart ist, sind Eingaben. Beträge in Cent.
+**Annahmen:** Ob eine Verordnung die Selbstberechnung beim Finanzamt angeordnet hat, welcher Weg gewählt wird, ob eine Ermächtigung und eine Kontoangabe vorliegen und welcher Umrechnungswert verlautbart ist, sind Eingaben. Beträge in Cent.
 
 ## Nicht modelliert
 
@@ -117,16 +119,19 @@ def imElektronischenRechtsverkehr (erv entstehtMitUeberreichung : Bool) (tag : D
   if Datum.lt tag lesestand4 then none
   else if erv && entstehtMitUeberreichung then some ⟨true, false⟩ else none
 
-/-- § 4 Abs 7 Satz 2: Wurde die Eintragungsgebühr beim Finanzamt nicht oder zu niedrig entrichtet, verständigt das Finanzamt, und
-    der Fehlbetrag wird nach dem GEG eingebracht. Ergibt den Fehlbetrag (in Cent); `none`: es fehlt nichts.
+/-- § 4 Abs 7 Satz 2: „Wurde in einem solchen Fall“ (die Verordnung ordnet die Selbstberechnung an) die Eintragungsgebühr beim
+    Finanzamt nicht oder zu niedrig entrichtet, verständigt das Finanzamt, und der Fehlbetrag wird nach dem GEG eingebracht.
+    Ergibt den Fehlbetrag (in Cent, `some 0`: nichts fehlt); `none`: keine Selbstberechnung (dann sagt der Satz nichts) oder vor
+    dem gelesenen Stand.
     @nicht-modelliert 10002667/art1p4/abs7/satz1: Verordnungsermächtigung; ob eine Verordnung die Selbstberechnung anordnet, ist offen
     @key 10002667/art1p4/abs7/satz2
     @nicht-modelliert 10002667/art1p4/abs7/satz3: Weiterleitung binnen drei Monaten ist Amtspflicht; der Beginn der Frist ist nicht genannt
     @nicht-modelliert 10002667/art1p4/abs7/satz4: Akteneinsicht zwischen Behörden
     @nicht-modelliert 10002667/art1p4/abs7/satz5: Verordnungsermächtigung -/
-def fehlbetragBeimFinanzamt (geschuldet beimFinanzamtEntrichtet : Nat) (tag : Datum) : Option Nat :=
+def fehlbetragBeimFinanzamt (selbstberechnungPerVerordnung : Bool) (geschuldet beimFinanzamtEntrichtet : Nat) (tag : Datum) :
+    Option Nat :=
   if Datum.lt tag lesestand4 then none
-  else if beimFinanzamtEntrichtet < geschuldet then some (geschuldet - beimFinanzamtEntrichtet) else none
+  else if selbstberechnungPerVerordnung then some (geschuldet - beimFinanzamtEntrichtet) else none
 
 /-! ## § 6: Bemessungsgrundlage und Aufrundung -/
 
@@ -164,8 +169,9 @@ theorem ggg4_beleg_und_einzug :
       imElektronischenRechtsverkehr true true ⟨2026, 1, 2⟩ = some ⟨true, false⟩ ∧
       imElektronischenRechtsverkehr true false ⟨2026, 1, 2⟩ = none ∧
       imElektronischenRechtsverkehr false true ⟨2026, 1, 2⟩ = none ∧
-      fehlbetragBeimFinanzamt 1000 1000 ⟨2026, 1, 2⟩ = none ∧ fehlbetragBeimFinanzamt 1000 999 ⟨2026, 1, 2⟩ = some 1 ∧
-      fehlbetragBeimFinanzamt 1000 0 ⟨2026, 1, 2⟩ = some 1000 := by decide
+      fehlbetragBeimFinanzamt true 1000 1000 ⟨2026, 1, 2⟩ = some 0 ∧ fehlbetragBeimFinanzamt true 1000 999 ⟨2026, 1, 2⟩ = some 1 ∧
+      fehlbetragBeimFinanzamt true 1000 1001 ⟨2026, 1, 2⟩ = some 0 ∧ fehlbetragBeimFinanzamt true 1000 0 ⟨2026, 1, 2⟩ = some 1000 ∧
+      fehlbetragBeimFinanzamt false 1000 0 ⟨2026, 1, 2⟩ = none := by decide
 
 /-- Aufrunden ist nie kleiner als der Betrag, höchstens 99 Cent höher und lässt volle Euro unverändert. -/
 theorem ggg6_aufrunden_grenzen (c : Nat) :
@@ -199,7 +205,7 @@ theorem ggg4_stichtage :
       zustimmungZumEinzug true false ⟨2024, 4, 19⟩ = some true ∧ zustimmungZumEinzug true false ⟨2024, 4, 18⟩ = none ∧
       imElektronischenRechtsverkehr true true ⟨2024, 4, 19⟩ = some ⟨true, false⟩ ∧
       imElektronischenRechtsverkehr true true ⟨2024, 4, 18⟩ = none ∧
-      fehlbetragBeimFinanzamt 10 0 ⟨2024, 4, 19⟩ = some 10 ∧ fehlbetragBeimFinanzamt 10 0 ⟨2024, 4, 18⟩ = none ∧
+      fehlbetragBeimFinanzamt true 10 0 ⟨2024, 4, 19⟩ = some 10 ∧ fehlbetragBeimFinanzamt true 10 0 ⟨2024, 4, 18⟩ = none ∧
       euroAusFremdwaehrung 3 (some 105) ⟨2016, 1, 1⟩ = some 400 ∧ euroAusFremdwaehrung 3 (some 105) ⟨2015, 12, 31⟩ = none := by
   decide
 

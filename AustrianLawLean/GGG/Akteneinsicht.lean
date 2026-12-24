@@ -22,7 +22,7 @@ Keine Entscheidung gelesen; zu § 29a wurde nicht abgefragt.
 
 ## Befunde
 
-* TP 15 gilt auch für die bei der Kriminalpolizei bei Akteneinsicht hergestellten Kopien (`ggg29a_akteneinsicht`).
+* **Auch Kopien, die die Kriminalpolizei bei der Akteneinsicht macht, kosten nach Tarifpost 15** (`ggg29a_akteneinsicht`).
 
 **Annahmen:** Verfahren, Stelle und Anlass sind Eingaben.
 
