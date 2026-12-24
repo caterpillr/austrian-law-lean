@@ -157,7 +157,7 @@ def entschaedigung (summeCent wertCent schadenCent : Nat) : Spanne :=
   let s := wirksameSumme summeCent wertCent
   ⟨d * s / wertCent, (d * s + wertCent - 1) / wertCent⟩
 
-/-- Die Entschädigung aus einer Police, mit dem für den Schaden maßgebenden Wert (bei Fracht ohne Abrede dem wahren Wert, Lesart im Kopf); ‚none‘: dieser Wert steht nicht fest. -/
+/-- Die Entschädigung aus einer Police, mit dem für den Schaden maßgebenden Wert (bei Fracht ohne Abrede dem wahren Wert, Lesart im Kopf). `schadenCent` ist an diesem Wert zu messen: Beim Totalschaden einer taxierten Police ist die ganze Taxe einzugeben (§ 793 Abs 1), nicht der wahre Wert. ‚none‘: dieser Wert steht nicht fest. -/
 def ausPolice (p : Police) (schadenCent : Nat) (fracht besondersBedungen : Bool) : Option Spanne :=
   (schadenswert p fracht besondersBedungen).map fun w => entschaedigung p.summeCent w schadenCent
 
