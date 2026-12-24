@@ -249,6 +249,8 @@ inductive Ergebnis where
   /-- Leistungsfreiheit nur teilweise (anteilig, soweit ursächlich nach § 6 VersVG oder aliquot nach
       § 5 Abs 2), höchstens bis zu dem Betrag (Cent); den Umfang bestimmt der Aufrufer. -/
   | teilweiseBis (hoechstens : Nat)
+  /-- Ob der Versicherer rechtzeitig gekündigt hat, ist offen (`VersVG.Obliegenheit.Folge.offen`). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Die Überladungs-Obliegenheiten, bei denen die Leistungsfreiheit nach § 5 Abs 2 aliquot begrenzt ist
@@ -295,6 +297,7 @@ def pruefe (art : Art) (alkoholFestgestellt : Bool) (v : VersVG.Obliegenheit.Ver
       else .leistungsfreiBis (grenzeJeVerletzung art entschaedigung ueberladung)
     | .anteilig => .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
     | .soweitKausal => .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
+    | .offen => .offen
 
 /-- Befund (§ 5 Abs 5): Eine Obliegenheit außerhalb des Katalogs führt nie zur Leistungsfreiheit. -/
 theorem sonstige_obliegenheit_nie_leistungsfrei (b : Bool) (v : VersVG.Obliegenheit.Verletzung)
@@ -312,7 +315,8 @@ theorem alkohol_ohne_feststellung_nie_leistungsfrei (v : VersVG.Obliegenheit.Ver
 theorem unverschuldet_kein_regress (a : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung)
     (hz : v.zeitpunkt = .vorVersicherungsfall) (hv : v.verschulden = .unverschuldet) (e : Nat) :
     pruefe a b v e = .keineLeistungsfreiheit := by
-  have h := VersVG.Obliegenheit.unverschuldet_nie_leistungsfrei v hz hv
+  have h : VersVG.Obliegenheit.folge v = .keineLeistungsfreiheit :=
+    VersVG.Obliegenheit.unverschuldet_nie_leistungsfrei v hz hv
   unfold pruefe
   split
   · rfl
@@ -452,6 +456,14 @@ example :
     pruefe .zulaessigePersonenzahl false verletzungGekuendigt 3000000 = .teilweiseBis 1100000 ∧
     pruefe .hoechstanzahl false verletzungOhneKuendigung 3000000 (some (1, 6)) = .keineLeistungsfreiheit := by
   decide
+
+/-- Karfreitag 2027: Kenntnis am 26. Februar, der Monat der Kündigung endet am 26. März; geht die Kündigung am Ostermontag
+    zu, ist auch der Regress offen (`VersVG.Obliegenheit.Folge.offen`). -/
+example :
+    pruefe .hoechstanzahl false
+      { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnis := ⟨2027, 2, 26⟩,
+        kuendigung := some ⟨2027, 3, 29⟩ } 3000000 = .offen := by
+  decide +kernel
 
 /-- Anzeige: Kenntnis am Tag 100, Anzeige am Tag 107 rechtzeitig, am Tag 108 nicht. -/
 example : anzeigeRechtzeitig 100 107 = true ∧ anzeigeRechtzeitig 100 108 = false := by decide

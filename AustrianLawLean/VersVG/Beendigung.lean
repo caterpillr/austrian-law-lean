@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AVG.Fristen
 
 /-!
@@ -59,6 +60,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Zustimmung zu dem darin gelegenen Anbot auf Fortführung des bisherigen Versicherungsverhältnisses
   anzusehen.« Das betrifft den Widerruf einer Kündigung und ist nicht modelliert.
 
+* **Fristende am freien Tag** (Abfrage `ris.py judikatur "ABGB §903" --gericht Justiz`, 24. Dezember 2026, 19 Rechtssätze):
+  OGH RS0017537 (`ECLI:AT:OGH0002:1992:RS0017537`): »§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).«
+  OGH RS0122645 (`ECLI:AT:OGH0002:2007:RS0122645`): »Zwar müssen Erklärungen innerhalb materiell-rechtlicher Fristen zugehen, sodass die Absendung im Gegensatz zu prozessualen Fristen nicht genügt.«
+
 ## Befunde
 
 * **Fehlende Belehrung hält das Rücktrittsrecht offen** (`ohne_belehrung_nie_verfristet`): Solange die
@@ -70,10 +75,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Verbraucher können nach drei Jahren, aber nicht davor kündigen**: gezeigt an vier Terminen eines
   Vertrags auf 5 Jahre ab dem 1. März 2026 (`verbraucher_nicht_vor_drei_jahren`), kein allgemeiner Satz.
 * **Kündigung nach dem Versicherungsfall ist früher möglich als später** (`kuendigung_fall_monoton`).
+* **Fristende am Wochenende** (§ 5c Abs 1 und § 96 Abs 2 Satz 1): Endet die Frist am Samstag, Sonntag oder Feiertag,
+  ist die Erklärung am nächsten Werktag noch rechtzeitig (`Faelle.UrlaubKreta.kuendigung_nach_versicherungsfall`:
+  10. April 2027 ist ein Samstag, der 12. genügt).
 
 **Annahmen:** (1) Tage und Datum nach `AVG.Fristen` (Jahr ab 2000); „innerhalb von 14 Tagen“ endet am
 14. Tag nach dem Beginntag (Tag des Ereignisses nicht mitgezählt, wie § 902 ABGB; hier nur als Rechenregel,
-nicht geprüft); eine Verschiebung auf den nächsten Werktag (§ 903 ABGB) ist nicht modelliert.
+nicht geprüft). Endet eine vorwärts laufende Frist, bis zu der der Versicherungsnehmer erklären muss
+(Abs 1, Abs 5, § 96 Abs 2 Satz 1), an einem Samstag, Sonntag oder Feiertag, genügt der nächste Werktag
+(§ 903 Satz 3 ABGB; der Samstag nach Art 5 EuFrÜb; `Grundlagen.Fristende`, `Regel.zivilrecht`); dass das für
+diese Fristen des VersVG gilt, ist eine Anwendung der allgemeinen Regel, keine Entscheidung zum VersVG (Abfragen
+‚VersVG §5c‘ 0 Treffer, ‚VersVG §96‘ 2 Treffer, keiner zum Fristende). Am Karfreitag bleibt das Ende offen (Issue #832).
+Nicht verschoben werden die Zurückrechnung vom Kündigungstermin (§ 8 Abs 3; das Modell rechnet dort wie bisher ohne
+freie Tage; Gegenlesart: Fällt der letzte Tag für die Erklärung auf einen freien Tag, müsste sie schon am vorangehenden
+Werktag zugehen, `Fristfunktion.rueckwaerts`; RS0024393 betrifft nur den Termin selbst, nicht diesen Tag) und
+das Ende der Kündigungsfrist des Versicherers (§ 96 Abs 2 Satz 2, bloßer Zeitablauf). Bei § 96 ist der Tag der
+Erklärung der Tag des Zugangs; bei § 5c genügt die Absendung (Abs 4).
 (2) § 5c Abs 2: Die Frist beginnt mit dem späteren der Tage Vertragsabschluss und Erhalt aller Informationen
 nach Z 1 bis 4 (`beginn`). (3) Bei § 8 Abs 3 ist der Kündigungstermin der Jahrestag des
 Versicherungsbeginns (das „Ende“ des Versicherungsjahres wird vereinfacht als Jahrestag gerechnet; das
@@ -99,6 +116,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VersVG.Beendigung
 
 open AVG.Fristen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 
 /-! ## Rücktritt (§ 5c) -/
 
@@ -133,6 +152,8 @@ inductive Status where
   | rechtzeitig
   /-- Frist abgelaufen oder Recht nach Abs 5 erloschen. -/
   | verfristet
+  /-- Das Fristende liegt am Karfreitag und ist nicht geklärt, und es kommt darauf an. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 5c Abs 1: Länge der Rücktrittsfrist in Tagen: 14, bei Lebensversicherung 30. -/
@@ -145,24 +166,45 @@ def beginn (r : Ruecktritt) : Option Tag :=
   | none => none
   | some d => some (max r.zustandegekommen.toTag d.toTag)
 
+/-- **Ende einer vorwärts berechneten Frist** dieses Moduls, bis zu der eine Erklärung abzugeben ist: fällt der rechnerische
+    letzte Tag auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (`Grundlagen.Fristende`,
+    `Regel.zivilrecht`; Annahme 1). -/
+def fristEnde (k : Fristkalender) (rechnerisch : Tag) : Ende := Regel.zivilrecht.ende k rechnerisch
+
 /-- § 5c Abs 5: Das Recht ist spätestens einen Monat nach Zugang des Versicherungsscheins samt
-    Belehrung erloschen, wenn die Erklärung erst später abgesendet wurde. -/
-def erloschen (r : Ruecktritt) : Bool :=
+    Belehrung erloschen, wenn die Erklärung erst später abgesendet wurde. `offen` nur, wenn das Ende am
+    Karfreitag liegt und es darauf ankommt. -/
+def erloschen (r : Ruecktritt) (k : Fristkalender := argKalender) : Wertung :=
   match r.scheinMitBelehrung with
-  | none => false
-  | some z => decide ((plusMonate z 1).toTag < r.abgesendet.toTag)
+  | none => .nein
+  | some z => ((fristEnde k (plusMonate z 1).toTag).rechtzeitig r.abgesendet.toTag).nicht
 
-/-- § 5c Abs 1, 2, 4, 5 und 7 VersVG: Status des Rücktritts. -/
-def status (r : Ruecktritt) : Status :=
+/-- § 5c Abs 1, 2 und 4 ohne das Erlöschen nach Abs 5: die Frist von 14 bzw. 30 Tagen. -/
+def statusNachFrist (r : Ruecktritt) (k : Fristkalender) : Status :=
+  match beginn r with
+  | none => .fristLaeuftNicht
+  | some b =>
+    match (fristEnde k (b + fristTage r.lebensversicherung)).rechtzeitig r.abgesendet.toTag with
+    | .ja => .rechtzeitig
+    | .nein => .verfristet
+    | .offen => .offen
+
+/-- § 5c Abs 1, 2, 4, 5 und 7 VersVG: Status des Rücktritts. Steht die Verfristung schon nach Abs 1 und 2 fest,
+    bleibt es dabei, auch wenn das Erlöschen nach Abs 5 offen ist. -/
+def status (r : Ruecktritt) (k : Fristkalender := argKalender) : Status :=
   if r.ausgenommen then .ausgeschlossen
-  else if erloschen r then .verfristet
-  else match beginn r with
-    | none => .fristLaeuftNicht
-    | some b =>
-      if r.abgesendet.toTag ≤ b + fristTage r.lebensversicherung then .rechtzeitig else .verfristet
+  else match erloschen r k with
+    | .ja => .verfristet
+    | .nein => statusNachFrist r k
+    | .offen => if statusNachFrist r k = .verfristet then .verfristet else .offen
 
-/-- Der Rücktritt ist wirksam (Rücktritt möglich). -/
-def moeglich (s : Status) : Bool := decide (s = .rechtzeitig) || decide (s = .fristLaeuftNicht)
+/-- Ist der Rücktritt möglich? `offen`, wenn der Status offen ist. -/
+def moeglich : Status → Wertung
+  | .rechtzeitig => .ja
+  | .fristLaeuftNicht => .ja
+  | .offen => .offen
+  | .ausgeschlossen => .nein
+  | .verfristet => .nein
 
 /-! ## Kündigung (§ 8) -/
 
@@ -192,9 +234,12 @@ def verbraucherKuendigungZulaessig (verbraucher : Bool) (laufzeitMonate : Nat) (
 /-! ## Kündigung nach dem Versicherungsfall (§ 96) -/
 
 /-- § 96 Abs 2 Satz 1: Die Kündigung ist nur bis zum Ablauf eines Monats seit dem Abschluss der
-    Verhandlungen über die Entschädigung zulässig. -/
-def kuendigungNachFallZulaessig (abschlussVerhandlungen erklaerung : Datum) : Bool :=
-  decide (erklaerung.toTag ≤ (plusMonate abschlussVerhandlungen 1).toTag)
+    Verhandlungen über die Entschädigung zulässig. `erklaerung` ist der Tag, an dem die Kündigung zugeht
+    (RS0122645: Erklärungen innerhalb materiellrechtlicher Fristen müssen zugehen). Endet der Monat an einem
+    freien Tag, genügt der nächste Werktag; `offen` nur beim Karfreitag. -/
+def kuendigungNachFallZulaessig (abschlussVerhandlungen erklaerung : Datum)
+    (k : Fristkalender := argKalender) : Wertung :=
+  (fristEnde k (plusMonate abschlussVerhandlungen 1).toTag).rechtzeitig erklaerung.toTag
 
 /-- § 96 Abs 2 Satz 2: Der Versicherer hat eine Kündigungsfrist von einem Monat einzuhalten: Die
     Kündigung wirkt frühestens einen Monat nach der Erklärung. -/
@@ -207,19 +252,41 @@ def terminVNZulaessig (termin periodenende : Tag) : Bool := decide (termin ≤ p
 /-! ## Beispiele (Nicht-Leerheit: jeder Status kommt vor) -/
 
 /-- Beispiele zu § 5c: Alle Informationen am 10. Jänner, Vertrag am 5. Jänner; Absendung am
-    24. Jänner (14. Tag) rechtzeitig, am 25. Jänner verfristet; fehlende Informationen: Frist läuft
+    24. Jänner (14. Tag, ein Samstag) und bis Montag, 26. Jänner, rechtzeitig, am 27. Jänner verfristet; fehlende Informationen: Frist läuft
     nicht; Lebensversicherung 30 Tage; Fernabsatz: ausgeschlossen. -/
 example :
     let r : Ruecktritt :=
       { zustandegekommen := ⟨2026, 1, 5⟩, informationenVollstaendig := some ⟨2026, 1, 10⟩,
         abgesendet := ⟨2026, 1, 24⟩ }
-    status r = .rechtzeitig ∧ status { r with abgesendet := ⟨2026, 1, 25⟩ } = .verfristet ∧
+    status r = .rechtzeitig ∧ status { r with abgesendet := ⟨2026, 1, 26⟩ } = .rechtzeitig ∧
+    status { r with abgesendet := ⟨2026, 1, 27⟩ } = .verfristet ∧
     status { r with informationenVollstaendig := none, abgesendet := ⟨2027, 6, 1⟩ } = .fristLaeuftNicht ∧
     status { r with lebensversicherung := true, abgesendet := ⟨2026, 2, 9⟩ } = .rechtzeitig ∧
     status { r with ausgenommen := true } = .ausgeschlossen ∧
     status { r with scheinMitBelehrung := some ⟨2026, 1, 10⟩, abgesendet := ⟨2026, 2, 11⟩ } = .verfristet ∧
-    status { r with scheinMitBelehrung := some ⟨2026, 1, 20⟩, abgesendet := ⟨2026, 1, 25⟩ } = .verfristet := by
-  decide
+    status { r with scheinMitBelehrung := some ⟨2026, 1, 20⟩, abgesendet := ⟨2026, 1, 27⟩ } = .verfristet := by
+  decide +kernel
+
+/-- **Fristende am Wochenende** (§ 5c Abs 1): Alle Informationen am 10. Oktober 2026, der 14. Tag ist Samstag, der
+    24. Oktober, und Montag, der 26., ist Nationalfeiertag; die Absendung am Dienstag, 27. Oktober, ist noch rechtzeitig, am 28.
+    nicht mehr. Fällt der 14. Tag auf den
+    Karfreitag (Informationen am 12. März 2027, Ende am 26. März), sind Ostermontag und Dienstag (29. und 30. März) offen. -/
+example :
+    let r : Ruecktritt :=
+      { zustandegekommen := ⟨2026, 10, 5⟩, informationenVollstaendig := some ⟨2026, 10, 10⟩,
+        abgesendet := ⟨2026, 10, 27⟩ }
+    let kf : Ruecktritt :=
+      { zustandegekommen := ⟨2027, 3, 1⟩, informationenVollstaendig := some ⟨2027, 3, 12⟩,
+        abgesendet := ⟨2027, 3, 29⟩ }
+    status r = .rechtzeitig ∧ status { r with abgesendet := ⟨2026, 10, 28⟩ } = .verfristet ∧
+    status kf = .offen ∧ moeglich (status kf) = .offen ∧ status { kf with abgesendet := ⟨2027, 3, 26⟩ } = .rechtzeitig ∧
+    status { kf with abgesendet := ⟨2027, 3, 30⟩ } = .offen ∧
+    status { kf with abgesendet := ⟨2027, 3, 31⟩ } = .verfristet ∧
+    erloschen { kf with scheinMitBelehrung := some ⟨2027, 2, 26⟩ } = .offen ∧
+    status { kf with informationenVollstaendig := none, scheinMitBelehrung := some ⟨2027, 2, 26⟩ } = .offen ∧
+    status { kf with informationenVollstaendig := some ⟨2027, 3, 1⟩, scheinMitBelehrung := some ⟨2027, 2, 26⟩ } = .verfristet ∧
+    kuendigungNachFallZulaessig ⟨2027, 2, 26⟩ ⟨2027, 3, 29⟩ = .offen := by
+  decide +kernel
 
 /-- Beispiele zu § 8: Verlängerung um ein Jahr ja, um zwei Jahre nein; Kündigungsfrist 2 und 2
     Monate ja, 1 und 3 Monate nein; Verzicht 24 Monate ja, 25 nein. -/
@@ -244,19 +311,26 @@ example :
 /-- Beispiele zu § 96: Verhandlungen am 10. März abgeschlossen: Kündigung bis 10. April zulässig, am
     11. April nicht; der Versicherer kündigt am 20. März, Wirkung frühestens am 20. April. -/
 example :
-    kuendigungNachFallZulaessig ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = true ∧
-    kuendigungNachFallZulaessig ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = false ∧
+    kuendigungNachFallZulaessig ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ = .ja ∧
+    kuendigungNachFallZulaessig ⟨2026, 3, 10⟩ ⟨2026, 4, 11⟩ = .nein ∧
     fruehesteWirkungVersicherer ⟨2026, 3, 20⟩ = tagNr 2026 4 20 ∧
     terminVNZulaessig 100 120 = true ∧ terminVNZulaessig 121 120 = false := by
-  decide
+  decide +kernel
+
+/-- Der Monat endet am Samstag, 10. Oktober 2026 (Verhandlungen am 10. September): Die Kündigung, die am Montag,
+    12. Oktober, zugeht, ist noch zulässig, am 13. nicht mehr. -/
+example :
+    kuendigungNachFallZulaessig ⟨2026, 9, 10⟩ ⟨2026, 10, 12⟩ = .ja ∧
+    kuendigungNachFallZulaessig ⟨2026, 9, 10⟩ ⟨2026, 10, 13⟩ = .nein := by
+  decide +kernel
 
 /-- Befund (§ 5c Abs 2 und 3): Fehlen die Informationen (oder ist die Belehrung fehlerhaft) und ist
     auch das Recht nicht nach Abs 5 erloschen, so ist das Rücktrittsrecht nie verfristet, sofern es
     nicht nach Abs 7 ausgeschlossen ist. -/
 theorem ohne_belehrung_nie_verfristet (r : Ruecktritt) (h7 : r.ausgenommen = false)
-    (hi : r.informationenVollstaendig = none) (he : erloschen r = false) :
-    moeglich (status r) = true := by
-  simp [status, h7, he, beginn, hi, moeglich]
+    (hi : r.informationenVollstaendig = none) {k : Fristkalender} (he : erloschen r k = .nein) :
+    moeglich (status r k) = .ja := by
+  simp [status, statusNachFrist, h7, he, beginn, hi, moeglich]
 
 /-- Befund (§ 5c Abs 1): Die Rücktrittsfrist beträgt 14 Tage, bei Lebensversicherung 30 Tage. -/
 theorem rucktritt_14_oder_30_tage :
@@ -280,10 +354,10 @@ theorem verbraucher_nicht_vor_drei_jahren :
   decide
 
 /-- Befund (§ 96 Abs 2 Satz 1): Eine zulässige Kündigung bleibt zulässig, wenn sie früher erklärt wird. -/
-theorem kuendigung_fall_monoton (verh e1 e2 : Datum) (h : e1.toTag ≤ e2.toTag)
-    (hz : kuendigungNachFallZulaessig verh e2 = true) :
-    kuendigungNachFallZulaessig verh e1 = true := by
-  have h2 := of_decide_eq_true hz
-  exact decide_eq_true (Nat.le_trans h h2)
+theorem kuendigung_fall_monoton {k : Fristkalender} (verh e1 e2 : Datum) (h : e1.toTag ≤ e2.toTag)
+    (hz : kuendigungNachFallZulaessig verh e2 k = .ja) :
+    kuendigungNachFallZulaessig verh e1 k = .ja :=
+  Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (Nat.le_trans h (Grundlagen.Fristende.le_frueh_of_rechtzeitig_ja _ _ hz))
 
 end AustrianLawLean.VersVG.Beendigung
