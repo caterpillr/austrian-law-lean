@@ -69,7 +69,7 @@ Sonntage oder gesetzliche Feiertage nicht behindert.“
 Die §§ 12 bis 15, 18 und 21 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 91 Abs 17, 1. Jänner 2024).
 `einsichtszeitraum` liefert für einen Stichtag vor dem 1. Jänner 2024 `none`: Die früheren Fassungen sind nicht
 modelliert. Die Fristen der §§ 16, 17, 18 und 20 rechnen nur von Ereignistagen aus und haben keine eigene
-Datumsgrenze; die §§ 16 und 20 gelten in der heutigen Fassung seit 1. Jänner 2014, § 17 Abs 1 ist seither
+Datumsgrenze (ebenso `kundmachungPflicht`, `berichtTage`, die Ausdrucke nach § 15 Abs 2); die §§ 16 und 20 gelten in der heutigen Fassung seit 1. Jänner 2014, § 17 Abs 1 ist seither
 unverändert (geändert wurde 2025 Abs 2).
 
 ## Lesarten
@@ -194,15 +194,21 @@ example : antragAusdruckRechtzeitig 100 98 = true ∧ antragAusdruckRechtzeitig 
 /-- § 15 Abs 5: Die Daten werden frühestens am 22., spätestens am 13. Tag vor dem Wahltag ausgefolgt, und nur auf
     Antrag des Vertreters eines veröffentlichten Wahlvorschlags oder seiner Bevollmächtigten.
     @key 10001436/p15/abs5/satz1 -/
-def datenAusfolgung (wahltag tag : Nat) (vertreterOderBevollmaechtigt : Bool) : Bool :=
-  vertreterOderBevollmaechtigt && tag + 13 ≤ wahltag && wahltag ≤ tag + 22
+def datenAusfolgung (wahltag tag : Nat) (vertreterOderBevollmaechtigt : Bool) : Option Bool :=
+  if wahltag < inkrafttreten then none
+  else some (vertreterOderBevollmaechtigt && tag + 13 ≤ wahltag && wahltag ≤ tag + 22)
 
-/-- Beide Grenzen des § 15 Abs 5, für jeden Wahltag. -/
-theorem datenAusfolgung_grenzen (w : Nat) (h : 23 ≤ w) :
-    datenAusfolgung w (w - 22) true = true ∧ datenAusfolgung w (w - 23) true = false ∧
-    datenAusfolgung w (w - 13) true = true ∧ datenAusfolgung w (w - 12) true = false ∧
-    datenAusfolgung w (w - 22) false = false := by
-  refine ⟨?_, ?_, ?_, ?_, rfl⟩ <;> simp [datenAusfolgung] <;> omega
+/-- Beide Grenzen des § 15 Abs 5, für jeden Wahltag ab 2024. -/
+theorem datenAusfolgung_grenzen (w : Nat) (h : inkrafttreten ≤ w) (h23 : 23 ≤ w) :
+    datenAusfolgung w (w - 22) true = some true ∧ datenAusfolgung w (w - 23) true = some false ∧
+    datenAusfolgung w (w - 13) true = some true ∧ datenAusfolgung w (w - 12) true = some false ∧
+    datenAusfolgung w (w - 22) false = some false := by
+  have h' : ¬ w < inkrafttreten := by omega
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp [datenAusfolgung, h'] <;> omega
+
+example : datenAusfolgung (AVG.Fristen.tagNr 2024 6 9) (AVG.Fristen.tagNr 2024 5 18) true = some true ∧
+    datenAusfolgung (AVG.Fristen.tagNr 2024 6 9) (AVG.Fristen.tagNr 2024 5 28) true = some false ∧
+    datenAusfolgung (AVG.Fristen.tagNr 2019 5 26) 0 true = none := by decide
 
 /-- § 23 Abs 1 und 2: Tage, an denen die Bundeswahlbehörde die Zahl der Wahlberechtigten veröffentlicht: der 20.
     Tag nach dem Stichtag und der zweite Tag vor dem Wahltag (dazu nach Abschluss der Verzeichnisse, Tag offen).
