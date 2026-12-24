@@ -1382,6 +1382,7 @@ import AustrianLawLean.FinStrG.Beschwerde
 import AustrianLawLean.FinStrG.Beschwerdeverfahren
 import AustrianLawLean.FinStrG.Beteiligte
 import AustrianLawLean.FinStrG.Beweise
+import AustrianLawLean.FinStrG.CovidFristen
 import AustrianLawLean.FinStrG.Datenschutz
 import AustrianLawLean.FinStrG.Datentraeger
 import AustrianLawLean.FinStrG.Durchsuchung
@@ -1404,6 +1405,7 @@ import AustrianLawLean.FinStrG.Haftung
 import AustrianLawLean.FinStrG.Hinterziehung
 import AustrianLawLean.FinStrG.Jugendverfahren
 import AustrianLawLean.FinStrG.Kosten
+import AustrianLawLean.FinStrG.Landesabgaben
 import AustrianLawLean.FinStrG.Monopol
 import AustrianLawLean.FinStrG.Ordnungswidrigkeiten
 import AustrianLawLean.FinStrG.Qualifikation
@@ -1419,6 +1421,7 @@ import AustrianLawLean.FinStrG.Strafverfuegung
 import AustrianLawLean.FinStrG.Strafvollzug
 import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Tilgung
+import AustrianLawLean.FinStrG.Uebergang
 import AustrianLawLean.FinStrG.Untersuchungshaft
 import AustrianLawLean.FinStrG.Untersuchungsverfahren
 import AustrianLawLean.FinStrG.Verband
@@ -1581,6 +1584,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtGericht
 import AustrianLawLean.Fragen.FinanzstrafrechtGerichtFolgen
 import AustrianLawLean.Fragen.FinanzstrafrechtRechte
 import AustrianLawLean.Fragen.FinanzstrafrechtRechtsmittel
+import AustrianLawLean.Fragen.FinanzstrafrechtUebergang
 import AustrianLawLean.Fragen.FinanzstrafrechtVerfahren
 import AustrianLawLean.Fragen.FinanzstrafrechtVollzug
 import AustrianLawLean.Fragen.FirmenbuchGericht

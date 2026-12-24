@@ -36,7 +36,7 @@ Abfragen am 23. Dezember 2026 nach Norm bei VwGH, Justiz und VfGH: §§ 129, 131
 
 ## Zeitlicher Bereich
 
-* Die Zählregeln gelten im Modell für die heutige Besetzung des Senates mit drei Mitgliedern. `umlaufbeschluss` ist vor 20. Juli 2022 `none` (die befristete Regel des § 265a Abs 3a ist nicht modelliert).
+* Die Zählregeln gelten im Modell für die heutige Besetzung des Senates mit drei Mitgliedern. `umlaufbeschluss` ist vor 20. Juli 2022 `none` (die befristete Regel des § 265a Abs 3a steht in `CovidFristen.umlaufInPandemie`).
 
 ## Nicht modelliert
 

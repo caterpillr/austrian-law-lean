@@ -99,6 +99,19 @@
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean"
       ]
+    },
+    {
+      "kurz": "KommStG 1993",
+      "gesetzesnummer": "10004841",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40104707",
+      "hash": "sha256:e8a31acbc4316ef14ffdf72de93960778af57964e8c88304cbe14b78ed0dd289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Landesabgaben.lean"
+      ]
     }
   ],
   "judikatur": [
