@@ -70,17 +70,21 @@ namespace AustrianLawLean.VbgStrG.Enteignung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Fristfunktion)
 open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt beispielKalender)
 
 /-- Inkrafttreten der modellierten Fassung des § 52. -/
 def giltAb : Datum := ⟨2014, 1, 1⟩
 
-/-- **§ 52 Abs 3**: Darf die Frist für die Durchführung so lang sein? Grundfrist höchstens sechs Jahre (72 Monate), Verlängerung aus
-    wichtigen Gründen auf Antrag der Person, auf deren Antrag enteignet wurde, um höchstens drei Jahre (36 Monate). -/
-def durchfuehrungsfristZulaessig (grundMonate verlaengerungMonate : Nat) (antrag : Bool) (wichtigeGruende : Wertung) : Wertung :=
-  if 72 < grundMonate ∨ 36 < verlaengerungMonate then .nein
-  else if verlaengerungMonate = 0 then .ja else if antrag then wichtigeGruende else .nein
+/-- **§ 52 Abs 3**: Darf die Frist für die Durchführung so lang sein? `grundEnde` ist der letzte Tag der Grundfrist (höchstens sechs Jahre
+    ab Rechtskraft), `verlaengertBis` der letzte Tag nach einer Verlängerung (um höchstens drei Jahre, aus wichtigen Gründen auf Antrag der
+    Person, auf deren Antrag enteignet wurde). -/
+def durchfuehrungsfristZulaessig (rechtskraft grundEnde : Datum) (verlaengertBis : Option Datum) (antrag : Bool)
+    (wichtigeGruende : Wertung) : Wertung :=
+  if !(grundEnde.le (rechtskraft.plusJahre 6)) then .nein
+  else match verlaengertBis with
+    | none => .ja
+    | some v => if v.le (grundEnde.plusJahre 3) && antrag then wichtigeGruende else .nein
 
 /-- **§ 37 Abs 1 EisbEG**: Bis zu diesem Tag kann nicht beantragt werden: Ende der Durchführungsfrist, ohne Frist drei Jahre nach Rechtskraft. -/
 def anspruchAb (rechtskraft : Datum) (fristEnde : Option Datum) : Datum :=
@@ -147,9 +151,11 @@ def ab47 : Datum := ⟨2022, 7, 1⟩
 def ab48 : Datum := ⟨2021, 2, 18⟩
 
 /-- **§ 47 Abs 2**: Verständigung mindestens eine Woche vor den Vorarbeiten; `verstaendigung` ist der Tag der persönlichen Verständigung
-    oder der Beginn der Veröffentlichung (Satz 2, **Lesart**: sie bleibt dann bis zum Beginn stehen). `none` vor dem 1. 7. 2022 (Arbeitsbeginn). -/
-def verstaendigungRechtzeitig (verstaendigung beginn : Datum) : Option Bool :=
-  if beginn.lt ab47 then none else some ((verstaendigung.plusTage 7).le beginn)
+    oder der Beginn der Veröffentlichung (Satz 2, **Lesart**: sie bleibt dann bis zum Beginn stehen). `none` vor dem 1. 7. 2022 (Arbeitsbeginn) und für eine Verständigung vor 2000 (Tageszählung).
+    Zurückberechnete Frist (`Fristfunktion.rueckwaerts`): Ist der letzte Tag ein freier Tag, ist offen, ob schon der Werktag davor nötig ist. -/
+def verstaendigungRechtzeitig (k : Fristkalender) (verstaendigung beginn : Datum) : Option Wertung :=
+  if beginn.lt ab47 || verstaendigung.jahr < 2000 then none
+  else some ((Fristfunktion.rueckwaerts.ende k (beginn.toTag - 7)).rechtzeitig verstaendigung.toTag)
 
 /-- **§ 49 Abs 2**: Gilt die Bausperre am `tag` noch? Drei Jahre ab Erlassung; `verlaengerungMonate` bei einmaliger Verlängerung, `0`
     ohne. `aufgehoben`: bereits aufgehoben. `none` vor dem 1. 7. 2022 (Erlassung), bei einer Verlängerung über 24 Monate und für
@@ -191,9 +197,12 @@ theorem pauschal_gedeckelt (e : Nat) (h : 50000000 ≤ e) :
   have h' : min (max (50000 * 1000) (e * 15)) (750000 * 1000) = 750000 * 1000 := by omega
   simp [kostenersatz, hd, hv, h']
 
-example : durchfuehrungsfristZulaessig 72 0 false .nein = .ja ∧ durchfuehrungsfristZulaessig 73 0 true .ja = .nein ∧
-    durchfuehrungsfristZulaessig 72 36 true .ja = .ja ∧ durchfuehrungsfristZulaessig 72 37 true .ja = .nein ∧
-    durchfuehrungsfristZulaessig 72 36 false .ja = .nein ∧ durchfuehrungsfristZulaessig 72 1 true .offen = .offen := by decide
+example : durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ none false .nein = .ja ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 2⟩ none true .ja = .nein ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 1⟩) true .ja = .ja ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 2⟩) true .ja = .nein ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2025, 3, 1⟩) false .ja = .nein ∧
+    durchfuehrungsfristZulaessig ⟨2016, 3, 1⟩ ⟨2022, 3, 1⟩ (some ⟨2023, 3, 1⟩) true .offen = .offen := by decide
 example : zehnEnde ⟨2016, 3, 1⟩ (some ⟨2025, 3, 1⟩) = some ⟨2026, 3, 1⟩ ∧ zehnEnde ⟨2016, 3, 1⟩ (some ⟨2027, 3, 1⟩) = none := by decide
 example : zehnEnde ⟨2016, 3, 1⟩ (some ((⟨2016, 3, 1⟩ : Datum).plusJahre 9)) = some ((⟨2016, 3, 1⟩ : Datum).plusJahre 10) :=
   frist_stets_vor_zehn_jahren _ _ (by decide)
@@ -222,8 +231,14 @@ example : anspruchRechtzeitig beispielKalender ab46 ⟨2024, 5, 6⟩ ⟨2026, 5,
     anspruchRechtzeitig beispielKalender ab47 ⟨2022, 6, 30⟩ ⟨2022, 8, 1⟩ = none ∧
     festsetzungRechtzeitig beispielKalender ab48 ⟨2025, 5, 6⟩ ⟨2026, 5, 6⟩ = some .ja ∧
     festsetzungRechtzeitig beispielKalender ab48 ⟨2025, 5, 6⟩ ⟨2026, 5, 7⟩ = some .nein := by decide
-example : verstaendigungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 11⟩ = some true ∧ verstaendigungRechtzeitig ⟨2026, 5, 5⟩ ⟨2026, 5, 11⟩ = some false ∧
-    verstaendigungRechtzeitig ⟨2022, 5, 1⟩ ⟨2022, 6, 1⟩ = none := by decide
+-- Arbeitsbeginn Montag, 11. 5. 2026: letzter Tag Montag, 4. 5. 2026. Beginn Sonntag, 17. 5. 2026: der rechnerisch letzte Tag ist Sonntag,
+-- 10. 5. 2026; am Samstag davor sicher rechtzeitig, am Sonntag selbst offen, am Montag danach zu spät.
+example : verstaendigungRechtzeitig beispielKalender ⟨2026, 5, 4⟩ ⟨2026, 5, 11⟩ = some .ja ∧
+    verstaendigungRechtzeitig beispielKalender ⟨2026, 5, 5⟩ ⟨2026, 5, 11⟩ = some .nein ∧
+    verstaendigungRechtzeitig beispielKalender ⟨2026, 5, 9⟩ ⟨2026, 5, 17⟩ = some .ja ∧
+    verstaendigungRechtzeitig beispielKalender ⟨2026, 5, 10⟩ ⟨2026, 5, 17⟩ = some .offen ∧
+    verstaendigungRechtzeitig beispielKalender ⟨2026, 5, 11⟩ ⟨2026, 5, 17⟩ = some .nein ∧
+    verstaendigungRechtzeitig beispielKalender ⟨2022, 5, 1⟩ ⟨2022, 6, 1⟩ = none := by decide +kernel
 example : bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 2, 28⟩ = some .ja ∧ bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 3, 1⟩ = some .offen ∧
     bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 3, 2⟩ = some .nein ∧ bausperreGilt ⟨2023, 3, 1⟩ 24 false ⟨2028, 2, 29⟩ = some .ja ∧
     bausperreGilt ⟨2023, 3, 1⟩ 25 false ⟨2027, 1, 1⟩ = none ∧ bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2000, 1, 1⟩ = none ∧
