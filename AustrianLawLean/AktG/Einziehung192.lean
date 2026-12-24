@@ -41,6 +41,7 @@ Abgefragt am 24. Dezember 2026, Justiz: Rechtssätze ‚AktG §192‘ bis ‚§1
 **Wortlautfragen (§§ 192 und 193):**
 
 * **Ermächtigung nach § 65:** § 65 Abs 1 Z 8 erlaubt der Hauptversammlung, den Vorstand zur Einziehung eigener Aktien ‚ohne weiteren Hauptversammlungsbeschluss‘ zu ermächtigen; § 192 Abs 4 Satz 1 sagt, nur die Hauptversammlung kann die Herabsetzung durch Einziehung beschließen. Gelesen wird die Ermächtigung als dieser Beschluss (`beschliessendesOrgan192`).
+* **Vereinfachte Einziehung und Zahlungssperre:** § 192 Abs 3 erlaubt, die Vorschriften über die ordentliche Herabsetzung nicht zu befolgen; die sinngemäße Geltung des § 178 Abs 2 steht in Abs 2 Satz 3. Ob sie auch im vereinfachten Weg gilt, sagt der Text nicht (`entgeltWirksam192` gibt vor Ablauf der Sperre `offen`).
 * **Einfache Mehrheit:** Abs 4 Satz 2 steht im Absatz über die vereinfachten Fälle; für die Einziehung nach den Regeln der ordentlichen Herabsetzung (Abs 2) gilt dagegen die Dreiviertelmehrheit des § 175.
 
 ## Befunde
@@ -50,15 +51,17 @@ Bei der Einziehung werden bestimmte Aktien vernichtet, das Grundkapital sinkt um
 * **Zwangseinziehung nur mit Satzung von Anfang an (`zwangseinziehung_braucht_satzung192`):** Aktionären können Aktien nur zwangsweise entzogen werden, wenn die Satzung das schon vor der Übernahme oder Zeichnung angeordnet oder erlaubt hat.
 * **Drei Wege (`vereinfachte_einziehung_nur_voll_eingezahlt192`):** Ordentlich nach den Regeln der Kapitalherabsetzung; vereinfacht nur für voll eingezahlte Aktien, wenn sie der Gesellschaft geschenkt werden oder aus Bilanzgewinn oder freier Rücklage bezahlt werden.
 * **Einfache Mehrheit (`beschluss_vereinfacht_einfache_mehrheit192`):** Im vereinfachten Weg genügt die einfache Stimmenmehrheit; die Satzung darf mehr verlangen.
+* **Zahlungssperre (`entgelt_sperre192`):** Wird für eingezogene Aktien Geld gezahlt, gilt bei der ordentlichen Einziehung die Sperre von sechs Monaten; bei der vereinfachten ist das offen.
 * **Rücklage (`ruecklage_bei_unentgeltlich192`):** In den vereinfachten Fällen wird ein Betrag in der Höhe des auf die eingezogenen Aktien entfallenden Betrags in die gebundene Rücklage eingestellt.
 * **Wann das Kapital sinkt (`wirkung_mit_einziehung193`):** Mit der Eintragung des Beschlusses oder, wenn die Einziehung nachfolgt, erst mit der Einziehung; ohne Beschluss bei der von der Satzung angeordneten Zwangseinziehung mit der Einziehung.
 
-**Annahmen:** (1) Beträge in Cent. (2) Die Einziehungshandlung ist eine auf Vernichtung der Rechte aus bestimmten Aktien gerichtete Handlung der Gesellschaft (§ 193 Satz 3). (3) Für die ordentliche Einziehung gelten die Regeln der §§ 175 bis 181 (`AktG/Kapitalherabsetzung175`). (4) Gelesen sind die Fassungen: § 192 ab 20. Juli 2015, §§ 193 und 194 ab 1. August 2009.
+**Annahmen:** (1) Beträge in Cent. (2) Die Einziehungshandlung ist eine auf Vernichtung der Rechte aus bestimmten Aktien gerichtete Handlung der Gesellschaft (§ 193 Satz 3). (3) Für die ordentliche Einziehung gelten die Regeln der §§ 175 bis 181 (`AktG/Kapitalherabsetzung175`). (4) Gelesen sind die Fassungen: § 192 ab 20. Juli 2015 (Abs 3 für Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen), §§ 193 und 194 ab 1. August 2009.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p192/abs4/satz4: Anmeldung des Beschlusses; dieselbe Regel wie § 176 (`anmeldungVollstaendig176`).
-* @nicht-modelliert p194/abs1/satz1: Anmeldung der Durchführung; dieselbe Regel wie § 176 (`anmeldungVollstaendig176`).
+* @nicht-modelliert p192/abs2/satz2: Voraussetzungen und Einzelheiten der Zwangseinziehung sind festzulegen; eine Folge eines Fehlens nennt der Satz nicht.
+* @nicht-modelliert p192/abs4/satz4: Anmeldung des Beschlusses; ohne Folge wie bei § 176.
+* @nicht-modelliert p194/abs1/satz1: Anmeldung der Durchführung; ohne Folge wie bei § 176.
 * @nicht-modelliert p194/abs1/satz2: Die Anmeldepflicht gilt auch bei der Zwangseinziehung; keine zusätzliche Voraussetzung.
 * @nicht-modelliert p194/abs2: Erlaubnis, Anmeldung und Eintragung mit denen des Beschlusses zu verbinden; ohne Voraussetzung.
 
@@ -108,31 +111,35 @@ inductive Weg192 where
   deriving DecidableEq
 
 /-- **§ 192 Abs 2 Satz 1 und Abs 3:** Welche Wege stehen offen? Immer der ordentliche; die vereinfachten nur für voll eingezahlte
-    Aktien, die unentgeltlich überlassen oder aus Gewinn oder freier Rücklage bezahlt werden.
+    Aktien, die unentgeltlich überlassen oder aus Gewinn oder freier Rücklage bezahlt werden. Die Fassung des Abs 3 gilt erst für
+    Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen (§ 262 Abs 34); für frühere (`geschaeftsjahrsbeginn`) ist die alte
+    Fassung nicht gelesen: `none`.
     @key 10002070/p192/abs2/satz1
     @key 10002070/p192/abs3/satz1
     @key 10002070/p192/abs3/z1
     @key 10002070/p192/abs3/z2 -/
-def wege192 (tag : Datum) (ausgabebetragVollGeleistet unentgeltlichUeberlassen zuLastenGewinnOderRuecklage : Bool) :
+def wege192 (tag geschaeftsjahrsbeginn : Datum) (ausgabebetragVollGeleistet unentgeltlichUeberlassen zuLastenGewinnOderRuecklage : Bool) :
     Option (List Weg192) :=
+  if Datum.lt geschaeftsjahrsbeginn ⟨2016, 1, 1⟩ then none else
   ab ab192 tag
     ([.ordentlich] ++ (if ausgabebetragVollGeleistet && unentgeltlichUeberlassen then [.unentgeltlich] else [])
       ++ (if ausgabebetragVollGeleistet && zuLastenGewinnOderRuecklage then [.zuLastenGewinnOderRuecklage] else []))
 
-/-- **§ 192 Abs 2 Satz 2:** Voraussetzungen und Einzelheiten einer Zwangseinziehung müssen in der Satzung oder im Beschluss der
-    Hauptversammlung stehen.
-    @key 10002070/p192/abs2/satz2 -/
-def einzelheitenFestgelegt192 (tag : Datum) (inSatzung imBeschluss : Bool) : Option Bool :=
-  ab ab192 tag (inSatzung || imBeschluss)
-
 /-- **§ 192 Abs 2 Satz 3:** Wird ein Entgelt für eine Zwangseinziehung oder für einen Erwerb zur Einziehung gezahlt oder die
-    Einlagepflicht erlassen, gilt § 178 Abs 2 sinngemäß: sechs Monate nach Eintragung und Befriedigung oder Sicherstellung. Ohne
-    diesen Anlass rechnet der Satz nichts (`none`); ebenso vor dem 1. Dezember 2022 eingetragene Herabsetzungen (Fassung des § 178).
+    Einlagepflicht erlassen, gilt § 178 Abs 2 sinngemäß: sechs Monate nach Eintragung und Befriedigung oder Sicherstellung.
+    Ergebnis `besteht`: die Zahlung oder Befreiung ist wirksam; `ausgeschlossen`: noch nicht; `nichtGeregelt`: ohne diesen Anlass
+    sagt der Satz nichts. Im Weg `w` des Abs 3 ist es `offen`, solange die Sperre nicht ohnehin abgelaufen ist: Abs 3 erlaubt, die
+    Vorschriften über die ordentliche Herabsetzung nicht zu befolgen, Satz 3 steht in Abs 2. `none` bei Eintragungen vor dem
+    1. Dezember 2022 (Fassung des § 178).
     @key 10002070/p192/abs2/satz3 -/
-def entgeltWirksam192 (entgeltOderBefreiungAlsAnlass : Bool) (eintragung tag : Datum) (gemeldeteBefriedigtOderGesichert : Bool) :
-    Option Wertung :=
-  if !entgeltOderBefreiungAlsAnlass then none
-  else Kapitalherabsetzung175.zahlungWirksam178 eintragung tag gemeldeteBefriedigtOderGesichert
+def entgeltWirksam192 (w : Weg192) (entgeltOderBefreiungAlsAnlass : Bool) (eintragung tag : Datum)
+    (gemeldeteBefriedigtOderGesichert : Bool) : Option Ausgang :=
+  if !entgeltOderBefreiungAlsAnlass then some .nichtGeregelt
+  else (Kapitalherabsetzung175.zahlungWirksam178 eintragung tag gemeldeteBefriedigtOderGesichert).map fun x =>
+    match x, w with
+    | .ja, _ => .besteht
+    | _, .ordentlich => .ausgeschlossen
+    | _, _ => .offen
 
 /-! ## Beschluss (§ 192 Abs 4 bis 6) -/
 
@@ -213,7 +220,7 @@ theorem zwangseinziehung_braucht_satzung192 :
 
 /-- Ohne volle Leistung des Ausgabebetrags bleibt nur der ordentliche Weg. -/
 theorem vereinfachte_einziehung_nur_voll_eingezahlt192 (u z : Bool) :
-    wege192 ⟨2026, 1, 2⟩ false u z = some [.ordentlich] := by
+    wege192 ⟨2026, 1, 2⟩ ⟨2026, 1, 1⟩ false u z = some [.ordentlich] := by
   cases u <;> cases z <;> decide
 
 /-- Sechs zu vier Stimmen genügen vereinfacht, im ordentlichen Weg entscheidet das Kapital: sechzig Prozent reichen nicht. -/
@@ -238,8 +245,8 @@ theorem wirkung_mit_einziehung193 :
 /-- Beide Grenztage der gelesenen Fassungen (§ 192: 20. Juli 2015; §§ 193, 194: 1. August 2009). -/
 theorem fassung_grenztage192 :
     (einziehungZulaessig192 ⟨2015, 7, 20⟩ .nachErwerb true).isSome ∧ (einziehungZulaessig192 ⟨2015, 7, 19⟩ .nachErwerb true).isNone ∧
-    (wege192 ⟨2015, 7, 20⟩ true true true).isSome ∧ (wege192 ⟨2015, 7, 19⟩ true true true).isNone ∧
-    (einzelheitenFestgelegt192 ⟨2015, 7, 20⟩ true true).isSome ∧ (einzelheitenFestgelegt192 ⟨2015, 7, 19⟩ true true).isNone ∧
+    (wege192 ⟨2015, 7, 20⟩ ⟨2016, 1, 1⟩ true true true).isSome ∧ (wege192 ⟨2015, 7, 19⟩ ⟨2016, 1, 1⟩ true true true).isNone ∧
+    (wege192 ⟨2016, 6, 1⟩ ⟨2016, 1, 1⟩ true true true).isSome ∧ (wege192 ⟨2016, 6, 1⟩ ⟨2015, 12, 31⟩ true true true).isNone ∧
     (beschliessendesOrgan192 ⟨2015, 7, 20⟩ true true).isSome ∧ (beschliessendesOrgan192 ⟨2015, 7, 19⟩ true true).isNone ∧
     (beschlussEinziehung192 ⟨2015, 7, 20⟩ .unentgeltlich none 1 1 [] none 2 1 .ja).isSome ∧
     (beschlussEinziehung192 ⟨2015, 7, 19⟩ .unentgeltlich none 1 1 [] none 2 1 .ja).isNone ∧
@@ -247,18 +254,23 @@ theorem fassung_grenztage192 :
     (ruecklagenEinstellung192 ⟨2015, 7, 20⟩ .ordentlich 1).isSome ∧ (ruecklagenEinstellung192 ⟨2015, 7, 19⟩ .ordentlich 1).isNone ∧
     (herabgesetzt193 false false none none ⟨2009, 8, 1⟩).isSome ∧ (herabgesetzt193 false false none none ⟨2009, 7, 31⟩).isNone := by decide
 
-/-- Wege, Einzelheiten, Zweck und Entgelt. -/
-theorem wege_und_entgelt192 :
-    wege192 ⟨2026, 1, 2⟩ true true false = some [.ordentlich, .unentgeltlich] ∧
-    wege192 ⟨2026, 1, 2⟩ true false true = some [.ordentlich, .zuLastenGewinnOderRuecklage] ∧
-    wege192 ⟨2026, 1, 2⟩ true false false = some [.ordentlich] ∧
-    einzelheitenFestgelegt192 ⟨2026, 1, 2⟩ true false = some true ∧ einzelheitenFestgelegt192 ⟨2026, 1, 2⟩ false true = some true ∧
-    einzelheitenFestgelegt192 ⟨2026, 1, 2⟩ false false = some false ∧
-    zweckImBeschluss192 ⟨2026, 1, 2⟩ true = some .nichtGeregelt ∧ zweckImBeschluss192 ⟨2026, 1, 2⟩ false = some .ausgeschlossen ∧
-    entgeltWirksam192 false ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ true = none ∧
-    entgeltWirksam192 true ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ true = some .ja ∧
-    entgeltWirksam192 true ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .nein ∧
-    entgeltWirksam192 true ⟨2022, 11, 30⟩ ⟨2026, 9, 6⟩ true = none := by decide
+/-- Wege und Zweck. -/
+theorem wege_und_zweck192 :
+    wege192 ⟨2026, 1, 2⟩ ⟨2026, 1, 1⟩ true true false = some [.ordentlich, .unentgeltlich] ∧
+    wege192 ⟨2026, 1, 2⟩ ⟨2026, 1, 1⟩ true false true = some [.ordentlich, .zuLastenGewinnOderRuecklage] ∧
+    wege192 ⟨2026, 1, 2⟩ ⟨2026, 1, 1⟩ true false false = some [.ordentlich] ∧
+    zweckImBeschluss192 ⟨2026, 1, 2⟩ true = some .nichtGeregelt ∧ zweckImBeschluss192 ⟨2026, 1, 2⟩ false = some .ausgeschlossen := by
+  decide
+
+/-- Die Sperre nach § 178 Abs 2 gilt im ordentlichen Weg, im vereinfachten bleibt sie vor ihrem Ablauf offen. -/
+theorem entgelt_sperre192 :
+    entgeltWirksam192 .ordentlich false ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ true = some .nichtGeregelt ∧
+    entgeltWirksam192 .ordentlich true ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ true = some .besteht ∧
+    entgeltWirksam192 .ordentlich true ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .ausgeschlossen ∧
+    entgeltWirksam192 .zuLastenGewinnOderRuecklage true ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ true = some .besteht ∧
+    entgeltWirksam192 .zuLastenGewinnOderRuecklage true ⟨2026, 3, 5⟩ ⟨2026, 9, 5⟩ true = some .offen ∧
+    entgeltWirksam192 .zuLastenGewinnOderRuecklage true ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .offen ∧
+    entgeltWirksam192 .ordentlich true ⟨2022, 11, 30⟩ ⟨2026, 9, 6⟩ true = none := by decide
 
 /-- Organ, Stimmenquote und Wirkung. -/
 theorem organ_und_wirkung192 :

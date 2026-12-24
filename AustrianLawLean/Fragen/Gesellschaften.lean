@@ -4,6 +4,7 @@ import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
 import AustrianLawLean.AktG.Anfechtung195
 import AustrianLawLean.AktG.Kapitalherabsetzung175
+import AustrianLawLean.AktG.VereinfachteHerabsetzung182
 import AustrianLawLean.AktG.Einzahlung57
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.AufsichtsratAufgaben
@@ -232,6 +233,7 @@ open AktG.Anfechtung195 in
     Fällen klagen, etwa wenn Sie zu Unrecht nicht zugelassen wurden oder die Versammlung fehlerhaft einberufen war. Die Klage gegen
     die Gesellschaft muss binnen eines Monats ab dem Beschluss bei Gericht einlangen (§§ 196, 197 AktG). -/
 theorem frage_nicht_teilgenommen_anfechten_ag196 :
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.inhalt .nein) = some .nein ∧
     befugt196 ⟨2026, 1, 2⟩ (.aktionaer false false false true false false false) false = some .nein ∧
     befugt196 ⟨2026, 1, 2⟩ (.aktionaer false false false true true false false) false = some .ja ∧
     klageRechtzeitig197 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 3⟩ = some .ja ∧
@@ -241,13 +243,15 @@ theorem frage_nicht_teilgenommen_anfechten_ag196 :
 open AktG.Kapitalherabsetzung175 in
 /-- **Frage:** Eine österreichische AG setzt ihr Grundkapital herab, und sie schuldet Ihnen Geld, das noch nicht fällig ist. Bekommen
     Sie Sicherheit?
-    **Antwort:** Ja, wenn Ihre Forderung vor der Eintragung der Herabsetzung entstanden ist und Sie sich binnen sechs Monaten danach
-    melden. Sie müssen nicht zeigen, dass Ihr Geld gefährdet ist. Zahlungen an die Aktionäre darf es erst danach und nach Ihrer
-    Sicherstellung geben (§ 178 AktG). -/
+    **Antwort:** Ja, meistens: Bei der ordentlichen Herabsetzung, wenn Ihre Forderung vor deren Eintragung entstanden ist und Sie sich
+    binnen sechs Monaten danach melden. Sie müssen nicht zeigen, dass Ihr Geld gefährdet ist. Zahlungen an die Aktionäre darf es erst
+    danach und nach Ihrer Sicherstellung geben. Bei der vereinfachten Herabsetzung, die Verluste ausgleicht, gibt es keine
+    Sicherheit (§§ 178, 182 AktG). -/
 theorem frage_sicherheit_bei_kapitalherabsetzung_ag178 :
-    (sicherheit178 Grundlagen.Fristende.kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 500000 0 false).map (·.anspruch)
+    (sicherheit178 Grundlagen.Fristende.kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 500000 0 false).map (·.anspruch)
       = some .ja ∧
-    zahlungWirksam178 ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .nein := by
+    zahlungWirksam178 ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .nein ∧
+    AktG.VereinfachteHerabsetzung182.giltSinngemaess182 ⟨2026, 1, 2⟩ .p178 = some false := by
   decide
 
 /-! ## Genossenschaft -/

@@ -69,14 +69,14 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: ‚AktG §182‘ und ‚§
 
 Die vereinfachte Kapitalherabsetzung dient nur dazu, einen Bilanzverlust zu beseitigen und allenfalls die gebundene Rücklage aufzufüllen. Geld an die Aktionäre fließt dabei nicht, dafür gibt es keinen Aufschub für die Gläubiger wie bei der ordentlichen Herabsetzung.
 
-* **Erst die Rücklagen (`aufloesen_vor_herabsetzen`):** Vorher sind die freien Rücklagen aufzulösen und von der gebundenen Rücklage alles, was zehn Prozent des verbleibenden Grundkapitals übersteigt. Beispiel: Bei 500 000 Euro verbleibendem Grundkapital und 80 000 Euro gebundener Rücklage sind 30 000 Euro davon aufzulösen.
+* **Erst die Rücklagen (`vereinfacht_erst_nach_aufloesen183`, `aufloesen_vor_herabsetzen`):** Nur zulässig, wenn vorher die freien Rücklagen aufzulösen und von der gebundenen Rücklage alles, was zehn Prozent des verbleibenden Grundkapitals übersteigt, aufgelöst sind. Beispiel: Bei 500 000 Euro verbleibendem Grundkapital und 80 000 Euro gebundener Rücklage sind 30 000 Euro davon aufzulösen.
 * **Kein Geld an die Aktionäre:** Die gewonnenen Beträge dürfen weder ausgezahlt noch zum Erlass von Einlagen verwendet werden (`verwendung184`).
 * **Gewinnsperre (`gewinnsperre_bis_zehn_prozent187`):** Gewinn gibt es erst wieder, wenn die gebundene Rücklage zehn Prozent des Grundkapitals (mindestens 7 000 Euro) erreicht; mehr als vier Prozent Gewinnanteil erst für ein Geschäftsjahr, das später als zwei Jahre nach dem Beschluss beginnt, außer die Gläubiger sind befriedigt oder sichergestellt.
-* **Drei Monate Frist (`rueckwirkung_dreimonatig188`):** Wird die Herabsetzung rückwirkend im letzten Jahresabschluss gezeigt, sind die Beschlüsse nichtig, wenn nicht binnen drei Monaten eingetragen wird.
+* **Drei Monate Frist (`rueckwirkung_dreimonatig188`):** Wird die Herabsetzung rückwirkend im letzten Jahresabschluss gezeigt (sonst regeln §§ 188 Abs 3 und 189 Abs 2 nichts), sind die Beschlüsse nichtig, wenn nicht binnen drei Monaten eingetragen wird.
 * **Gleichzeitige Erhöhung:** Sie kann mit ausgewiesen werden, wenn die Aktien gezeichnet, keine Sacheinlagen vereinbart und die Einzahlungen geleistet sind.
 * **Ohne Anfechtung wirksam (`AktG/Nichtigkeit199`):** Wurde § 183 verletzt, ist der Beschluss nur anfechtbar, nicht nichtig.
 
-**Annahmen:** (1) Beträge in Cent. (2) Die Beträge sind die nach der vorweg erfolgten Auflösung. (3) Die Vorschriften, auf die § 182 Abs 2 verweist, gelten in den Modulen der ordentlichen Herabsetzung. (4) Die Berechnungen nach §§ 184 bis 191 stimmen mit denen des GmbH-Rechts überein; das Modul ruft sie auf und setzt das AG-Mindestgrundkapital ein. (5) Gelesen sind die Fassungen: §§ 182 bis 184, 188, 189, 191 ab 1. August 2009, §§ 185 und 190 ab 1. Oktober 1997, § 186 ab 1. Jänner 2007, § 187 ab 1. August 2010.
+**Annahmen:** (1) Beträge in Cent. (2) Die Beträge sind die nach der vorweg erfolgten Auflösung. (3) Die Vorschriften, auf die § 182 Abs 2 verweist, gelten in den Modulen der ordentlichen Herabsetzung. (4) Die Berechnungen nach §§ 184 bis 191 stimmen mit denen des GmbH-Rechts überein; das Modul ruft sie auf und setzt das AG-Mindestgrundkapital ein. (4a) Die Änderungen des Aktienrechts-Änderungsgesetzes 2009 an § 183 und § 188 Abs 2 gelten nicht für Hauptversammlungen, die vor dem 1. August 2009 einberufen wurden (§ 262 Abs 16); den Tag der Einberufung kennt das Modul nicht. (5) Gelesen sind die Fassungen: §§ 182 bis 184, 188, 189, 191 ab 1. August 2009, §§ 185 und 190 ab 1. Oktober 1997, § 186 ab 1. Jänner 2007, § 187 ab 1. August 2010.
 
 ## Nicht modelliert
 
@@ -148,6 +148,14 @@ def giltSinngemaess182 (tag : Datum) (v : Vorschrift182) : Option Bool :=
 def aufzuloesen183 (tag : Datum) (grundkapitalNachHerabsetzung gebunden nichtGebundeneKapitalruecklagen gewinnruecklagen : Nat) :
     Option Nat :=
   ab ab182 tag ((gebunden - grundkapitalNachHerabsetzung / 10) + nichtGebundeneKapitalruecklagen + gewinnruecklagen)
+
+/-- **§ 183:** ‚nur zulässig, nachdem‘ die Rücklagen vorweg aufgelöst sind: Die Beträge sind die nach der Auflösung verbleibenden.
+    Die Rechnung ist die des GmbH-Rechts (`voraussetzung183`): Ist die Voraussetzung nicht erfüllt, ist die vereinfachte
+    Herabsetzung ausgeschlossen, sonst sagt § 183 nichts weiter.
+    @key 10002070/p183/t1 -/
+def zulaessig183 (tag : Datum) (grundkapitalNachHerabsetzung gebunden nichtGebundeneKapitalruecklagen gewinnruecklagen : Nat) :
+    Option Ausgang :=
+  ab ab182 tag (voraussetzung183 grundkapitalNachHerabsetzung gebunden nichtGebundeneKapitalruecklagen gewinnruecklagen)
 
 /-- **§ 184:** Ist die Verwendung der gewonnenen Beträge zulässig? Die Rechnung ist die des GmbH-Rechts (`verwendung59`): keine
     Zahlungen an die Aktionäre, keine Befreiung von Einlagen, Verlustdeckung, Einstellung in die gebundene Kapitalrücklage nur als
@@ -265,12 +273,13 @@ def zeitpunktZulaessig189 (k : Fristkalender) (zeichnung festgesetzt : Datum) : 
   if Datum.lt zeichnung ab182 then none else zeitpunktZulaessig60 k zeichnung festgesetzt
 
 /-- **§ 189 Abs 2 Satz 1:** Alle Beschlüsse sind nichtig, wenn Herabsetzung, Erhöhung und Durchführung nicht binnen drei Monaten
-    eingetragen sind (maßgebend ist der späteste Eintragungstag).
+    eingetragen sind (maßgebend ist der späteste Eintragungstag). § 189 setzt nach Abs 1 die Rückwirkung voraus (‚Wird im Fall des
+    § 188 …‘): Ohne Rückwirkung oder ohne zugleich beschlossene Erhöhung regelt der Satz nichts.
     @key 10002070/p189/abs2/satz1 -/
-def nichtig189 (k : Fristkalender) (erhoehungZugleich : Bool) (beschluss eintragungHerabsetzung eintragungErhoehung eintragungDurchfuehrung : Datum)
+def nichtig189 (k : Fristkalender) (rueckwirkung erhoehungZugleich : Bool) (beschluss eintragungHerabsetzung eintragungErhoehung eintragungDurchfuehrung : Datum)
     (hemmungstage : Nat) : Option Ausgang :=
   if Datum.lt beschluss ab182 then none else
-    unwirksam60 k erhoehungZugleich beschluss eintragungHerabsetzung
+    unwirksam60 k (rueckwirkung && erhoehungZugleich) beschluss eintragungHerabsetzung
       (if Datum.lt eintragungErhoehung eintragungDurchfuehrung then eintragungDurchfuehrung else eintragungErhoehung) hemmungstage
 
 /-- **§ 189 Abs 2 Satz 2:** Beschlüsse und Durchführung sind gemeinsam einzutragen.
@@ -286,16 +295,18 @@ def gemeinsamEingetragen189 (eintragungHerabsetzung eintragungErhoehung eintragu
 def gesonderterAusweis190AG (tag : Datum) (rueckwirkung : Bool) : Option Ausgang :=
   ab ab185 tag (gesonderterAusweis190 rueckwirkung)
 
-/-- **§ 191:** Darf der Jahresabschluss am Tag `veroeffentlichung` veröffentlicht werden? Bei Rückwirkung erst nach Eintragung der
-    Herabsetzung, mit Erhöhung erst nach Eintragung auch der Erhöhung und ihrer Durchführung.
+/-- **§ 191:** Darf der Jahresabschluss am Tag `veroeffentlichung` veröffentlicht werden? Im Fall des § 188 (Rückwirkung) erst nach
+    Eintragung der Herabsetzung, im Fall des § 189 (mit Erhöhung) erst nach Eintragung auch der Erhöhung und ihrer Durchführung.
+    Ohne Rückwirkung regelt § 191 nichts.
     @key 10002070/p191/t1 -/
-def veroeffentlichungZulaessig191AG (mitErhoehung : Bool) (eintragungHerabsetzung eintragungErhoehung eintragungDurchfuehrung : Option Datum)
+def veroeffentlichungZulaessig191AG (rueckwirkung mitErhoehung : Bool) (eintragungHerabsetzung eintragungErhoehung eintragungDurchfuehrung : Option Datum)
     (veroeffentlichung : Datum) : Option Ausgang :=
   let erhoehung := match eintragungErhoehung, eintragungDurchfuehrung with
     | some e, some d => some (if Datum.lt e d then d else e)
     | _, _ => none
   ab ab182 veroeffentlichung
-    (veroeffentlichungZulaessig191 (if mitErhoehung then .mitErhoehung60 else .rueckwirkung188) eintragungHerabsetzung erhoehung
+    (if !rueckwirkung then .nichtGeregelt
+     else veroeffentlichungZulaessig191 (if mitErhoehung then .mitErhoehung60 else .rueckwirkung188) eintragungHerabsetzung erhoehung
       veroeffentlichung)
 
 /-! ## Befunde als Sätze -/
@@ -359,13 +370,13 @@ theorem fassung_grenztage188 :
     (verfuegung189 kalender2026 .pfaendung true ⟨2009, 7, 31⟩ ⟨2009, 8, 2⟩ 0).isNone ∧
     (zeitpunktZulaessig189 kalender2026 ⟨2009, 8, 1⟩ ⟨2009, 8, 2⟩).isSome ∧
     (zeitpunktZulaessig189 kalender2026 ⟨2009, 7, 31⟩ ⟨2009, 8, 2⟩).isNone ∧
-    (nichtig189 kalender2026 true ⟨2009, 8, 1⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ 0).isSome ∧
-    (nichtig189 kalender2026 true ⟨2009, 7, 31⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ 0).isNone ∧
+    (nichtig189 kalender2026 true true ⟨2009, 8, 1⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ 0).isSome ∧
+    (nichtig189 kalender2026 true true ⟨2009, 7, 31⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ ⟨2009, 8, 2⟩ 0).isNone ∧
     (gemeinsamEingetragen189 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩).isSome ∧
     (gemeinsamEingetragen189 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩).isNone ∧
     (gesonderterAusweis190AG ⟨1997, 10, 1⟩ true).isSome ∧ (gesonderterAusweis190AG ⟨1997, 9, 30⟩ true).isNone ∧
-    (veroeffentlichungZulaessig191AG false none none none ⟨2009, 8, 1⟩).isSome ∧
-    (veroeffentlichungZulaessig191AG false none none none ⟨2009, 7, 31⟩).isNone := by decide
+    (veroeffentlichungZulaessig191AG true false none none none ⟨2009, 8, 1⟩).isSome ∧
+    (veroeffentlichungZulaessig191AG true false none none none ⟨2009, 7, 31⟩).isNone := by decide
 
 /-- Zulässigkeit, verwiesene Vorschriften, Rücklagen und Verwendung. -/
 theorem zulaessigkeit_und_ruecklagen182 :
@@ -417,9 +428,9 @@ theorem erhoehungsbeschluss189 :
 
 /-- Maßgebend ist der spätere der beiden Eintragungstage der Erhöhung; gemeinsam heißt alle am selben Tag. -/
 theorem eintragungstage189 :
-    nichtig189 kalender2026 true ⟨2026, 3, 5⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 9⟩ 0 = some .besteht ∧
-    nichtig189 kalender2026 true ⟨2026, 3, 5⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 9⟩ ⟨2026, 4, 1⟩ 0 = some .besteht ∧
-    nichtig189 kalender2026 true ⟨2026, 3, 5⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ 0 = some .nichtGeregelt ∧
+    nichtig189 kalender2026 true true ⟨2026, 3, 5⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 9⟩ 0 = some .besteht ∧
+    nichtig189 kalender2026 true true ⟨2026, 3, 5⟩ ⟨2026, 4, 1⟩ ⟨2026, 9, 9⟩ ⟨2026, 4, 1⟩ 0 = some .besteht ∧
+    nichtig189 kalender2026 true true ⟨2026, 3, 5⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ 0 = some .nichtGeregelt ∧
     gemeinsamEingetragen189 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some true ∧
     gemeinsamEingetragen189 ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ ⟨2026, 4, 1⟩ = some false ∧
     gemeinsamEingetragen189 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ = some false := by decide
@@ -427,14 +438,28 @@ theorem eintragungstage189 :
 /-- Ausweis und Veröffentlichung: mit Erhöhung zählt auch deren spätere Eintragung. -/
 theorem ausweis_und_veroeffentlichung190 :
     gesonderterAusweis190AG ⟨2026, 1, 2⟩ false = some .nichtGeregelt ∧ gesonderterAusweis190AG ⟨2026, 1, 2⟩ true = some .besteht ∧
-    veroeffentlichungZulaessig191AG false (some ⟨2026, 3, 2⟩) none none ⟨2026, 6, 1⟩ = some .nichtGeregelt ∧
-    veroeffentlichungZulaessig191AG true (some ⟨2026, 3, 2⟩) none none ⟨2026, 6, 1⟩ = some .ausgeschlossen ∧
-    veroeffentlichungZulaessig191AG true (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) (some ⟨2026, 5, 4⟩) ⟨2026, 6, 1⟩
+    veroeffentlichungZulaessig191AG true false (some ⟨2026, 3, 2⟩) none none ⟨2026, 6, 1⟩ = some .nichtGeregelt ∧
+    veroeffentlichungZulaessig191AG true true (some ⟨2026, 3, 2⟩) none none ⟨2026, 6, 1⟩ = some .ausgeschlossen ∧
+    veroeffentlichungZulaessig191AG true true (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) (some ⟨2026, 5, 4⟩) ⟨2026, 6, 1⟩
       = some .nichtGeregelt ∧
-    veroeffentlichungZulaessig191AG true (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) (some ⟨2026, 5, 4⟩) ⟨2026, 4, 15⟩
+    veroeffentlichungZulaessig191AG true true (some ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) (some ⟨2026, 5, 4⟩) ⟨2026, 4, 15⟩
       = some .ausgeschlossen ∧
-    veroeffentlichungZulaessig191AG true (some ⟨2026, 3, 2⟩) (some ⟨2026, 5, 4⟩) (some ⟨2026, 4, 1⟩) ⟨2026, 4, 15⟩
-      = some .ausgeschlossen := by decide
+    veroeffentlichungZulaessig191AG true true (some ⟨2026, 3, 2⟩) (some ⟨2026, 5, 4⟩) (some ⟨2026, 4, 1⟩) ⟨2026, 4, 15⟩
+      = some .ausgeschlossen ∧
+    veroeffentlichungZulaessig191AG false false none none none ⟨2026, 4, 15⟩ = some .nichtGeregelt ∧
+    veroeffentlichungZulaessig191AG false true (some ⟨2026, 3, 2⟩) none none ⟨2026, 4, 15⟩ = some .nichtGeregelt := by decide
+
+/-- Ohne Rückwirkung oder ohne zugleich beschlossene Erhöhung macht die späte Eintragung nichts nichtig. -/
+theorem nichtig189_nur_bei_rueckwirkung :
+    nichtig189 kalender2026 false true ⟨2026, 3, 5⟩ ⟨2026, 9, 9⟩ ⟨2026, 9, 9⟩ ⟨2026, 9, 9⟩ 0 = some .nichtGeregelt ∧
+    nichtig189 kalender2026 true false ⟨2026, 3, 5⟩ ⟨2026, 9, 9⟩ ⟨2026, 9, 9⟩ ⟨2026, 9, 9⟩ 0 = some .nichtGeregelt := by decide
+
+/-- Vereinfacht herabsetzen darf nur, wer die Rücklagen vorher aufgelöst hat. -/
+theorem vereinfacht_erst_nach_aufloesen183 :
+    zulaessig183 ⟨2026, 1, 2⟩ 50000000 5000000 0 0 = some .nichtGeregelt ∧
+      zulaessig183 ⟨2026, 1, 2⟩ 50000000 5000001 0 0 = some .ausgeschlossen ∧
+      zulaessig183 ⟨2026, 1, 2⟩ 50000000 5000000 0 1 = some .ausgeschlossen ∧
+      zulaessig183 ⟨2009, 7, 31⟩ 50000000 0 0 0 = none := by decide
 
 /-- Die Verfügungssperre hängt am Guthaben, das die Bank unwiderruflich zugesagt hat. -/
 theorem verfuegung_nur_bei_guthaben189 :

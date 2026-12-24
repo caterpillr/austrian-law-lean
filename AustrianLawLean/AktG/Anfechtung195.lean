@@ -1,4 +1,5 @@
 import AustrianLawLean.GmbHG.Beschlussanfechtung41
+import AustrianLawLean.AktG.Grundzuege
 
 /-!
 # Anfechtung von Hauptversammlungsbeschlüssen (§§ 195, 196, 197, 198 AktG)
@@ -11,6 +12,8 @@ Zitate:
   * § 195 Abs 1a: „Bei einer Verletzung der Bestimmungen des § 87 Abs. 1 zweiter Satz, Abs. 3, 4 und 6 können alle in derselben Hauptversammlung gefassten Beschlüsse über die Wahl von Aufsichtsratsmitgliedern angefochten werden.“
   * § 195 Abs 2 Satz 1: „Die Anfechtung kann auch darauf gestützt werden, daß ein Aktionär mit der Stimmrechtsausübung vorsätzlich für sich oder einen Dritten gesellschaftsfremde Sondervorteile zum Schaden der Gesellschaft oder ihrer Aktionäre zu erlangen suchte und der Beschluß geeignet ist, diesem Zweck zu dienen.“
   * § 195 Abs 2 Satz 2: „§ 100 Abs. 3 gilt sinngemäß.“
+* **§ 100 AktG** (Dokumentnummer `NOR12027345`, hierher verwiesen):
+  * § 100 Abs 3: „Die Ersatzpflicht tritt nicht ein, wenn der Einfluß benutzt wird, um einen Vorteil zu erlangen, der schutzwürdigen Interessen dient.“
   * § 195 Abs 3: „Stellt die Hauptversammlung den Jahresabschluß fest, so kann eine Anfechtung auf eine Verletzung der Vorschriften über die Gliederung des Jahresabschlusses nicht gestützt werden, wenn Klarheit und Übersichtlichkeit des Jahresabschlusses nur unwesentlich beeinträchtigt sind.“
   * § 195 Abs 4 Satz 1: „Wegen unrichtiger, unvollständiger oder verweigerter Erteilung von Informationen kann nur angefochten werden, wenn ein objektiv urteilender Aktionär die Erteilung der Information als wesentliche Voraussetzung für die sachgerechte Wahrnehmung seiner Teilnahme- und Mitgliedschaftsrechte angesehen hätte.“
   * § 195 Abs 4 Satz 2: „Auf unrichtige, unvollständige oder unzureichende Informationen in der Hauptversammlung über die Ermittlung, Höhe oder Angemessenheit des Umtauschverhältnisses (einschließlich barer Zuzahlungen), der Barabfindung oder einer sonstigen Kompensation kann eine Anfechtungsklage nicht gestützt werden, wenn für deren Überprüfung ein besonderes gerichtliches Verfahren vorgesehen ist.“
@@ -79,21 +82,21 @@ Die Anfechtungsklage beseitigt einen Beschluss der Hauptversammlung, der gegen G
 * **Wer darf (`nichtteilnehmer_nur_drei_faelle196`):** Wer teilgenommen hat, braucht einen Widerspruch zur Niederschrift. Wer nicht teilgenommen hat, darf nur in bestimmten Fällen, etwa wenn er zu Unrecht nicht zugelassen wurde oder die Einberufung oder Ankündigung fehlerhaft war. Wird ein Sondervorteil gerügt, darf jeder Aktionär.
 * **Fünf Prozent (`ueberreservierung_quorum196`):** Rügt ein Aktionär zu hohe Abschreibungen oder Rücklagen, müssen die Kläger zusammen fünf Prozent des Grundkapitals halten.
 * **Informationsmängel (`information_nur_wesentlich195`):** Fehlende Auskünfte zählen nur, wenn ein objektiv urteilender Aktionär sie für wesentlich gehalten hätte.
-* **Urteil für alle (`urteil_wirkt_gegen_alle198`):** Die Nichtigerklärung wirkt für und gegen alle Aktionäre und die Organmitglieder, auch wenn sie nicht am Prozess teilgenommen haben.
+* **Urteil für alle (`urteil_wirkt_gegen_alle198`):** Soweit ein Urteil den Beschluss für nichtig erklärt, wirkt für und gegen alle Aktionäre und die Organmitglieder, auch wenn sie nicht am Prozess teilgenommen haben.
 * **Unbegründete Klage kann teuer werden:** Wer vorsätzlich oder grob fahrlässig unbegründet anficht, haftet für den Schaden der Gesellschaft, mehrere Kläger gemeinsam.
 
-**Annahmen:** (1) Der Beschlusstag ist der Tag der Hauptversammlung. (2) Die Frist wird wie in `GmbHG/Beschlussanfechtung41` gerechnet. (3) Maßgebend ist das Einlangen bei Gericht (5 Ob 2124/96f, zu einem anderen Gesetz). (4) Gelesen ist nur die Fassung ab 1. August 2009.
+* **Sondervorteil (`sondervorteil_schutzwuerdig195`):** Dient der erlangte Vorteil schutzwürdigen Interessen, lässt sich die Anfechtung nicht auf ihn stützen.
+
+**Annahmen:** (0) Die Änderungen des Aktienrechts-Änderungsgesetzes 2009 an § 195 Abs 1a und 4 und § 196 Abs 1 und 2 gelten nicht für Hauptversammlungen, die vor dem 1. August 2009 einberufen wurden (§ 262 Abs 16); den Tag der Einberufung kennt das Modul nicht, es stellt auf den Beschlusstag ab. (1) Der Beschlusstag ist der Tag der Hauptversammlung. (2) Die Frist wird wie in `GmbHG/Beschlussanfechtung41` gerechnet. (3) Maßgebend ist das Einlangen bei Gericht (5 Ob 2124/96f, zu einem anderen Gesetz). (4) Gelesen ist nur die Fassung ab 1. August 2009.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p195/abs2/satz2: Sinngemäße Anwendung von § 100 Abs 3 auf die Sondervorteile.
 * @nicht-modelliert p197/abs1: Ausschließliche Zuständigkeit des Gerichtshofs erster Instanz in Handelssachen am Sitz; Gerichtsorganisation.
 * @nicht-modelliert p197/abs3/satz1: Gerichtliche Anordnung zum Zeitpunkt der Klagebeantwortung.
 * @nicht-modelliert p197/abs3/satz2: Verbindung mehrerer Anfechtungsprozesse durch das Gericht.
 * @nicht-modelliert p197/abs4/satz2: Verweisung auf die ZPO für die Frist zur Sicherheitsleistung.
 * @nicht-modelliert p197/abs5: Veröffentlichungspflicht des Vorstands bei Klageerhebung, keine Rechenregel.
 * @nicht-modelliert p197/abs6/satz1: Festsetzung des Streitwerts durch das Gericht nach seinem Ermessen.
-* @nicht-modelliert p197/abs6/satz2: Verfahren über den Streitwertantrag.
 * @nicht-modelliert p198/abs1/satz2: Pflicht des Vorstands, das Urteil beim Firmenbuch einzureichen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -124,13 +127,16 @@ inductive Mangel195 where
   | verfahren (verstoss einflussAusgeschlossen : Wertung)
   /-- Unrichtige, unvollständige oder verweigerte Information; `wesentlich`: aus der Sicht eines objektiv urteilenden Aktionärs. -/
   | information (wesentlich : Wertung)
-  /-- Sondervorteil nach Abs 2: gesucht und der Beschluss geeignet, dem Zweck zu dienen. -/
-  | sondervorteil (vorsaetzlichGesucht beschlussGeeignet : Wertung)
+  /-- Sondervorteil nach Abs 2: gesucht und der Beschluss geeignet, dem Zweck zu dienen; `schutzwuerdigesInteresse`: Der Einfluss
+      wird benutzt, um einen Vorteil zu erlangen, der schutzwürdigen Interessen dient (§ 100 Abs 3, sinngemäß). -/
+  | sondervorteil (vorsaetzlichGesucht beschlussGeeignet schutzwuerdigesInteresse : Wertung)
   deriving DecidableEq
 
-/-- **§ 195 Abs 1, Abs 2 Satz 1 und Abs 4 Satz 1:** Liegt ein Anfechtungsgrund vor?
+/-- **§ 195 Abs 1, Abs 2 und Abs 4 Satz 1:** Liegt ein Anfechtungsgrund vor? Beim Sondervorteil gilt § 100 Abs 3 sinngemäß: Dient
+    der Vorteil schutzwürdigen Interessen, ist darauf die Anfechtung nicht zu stützen.
     @key 10002070/p195/abs1
     @key 10002070/p195/abs2/satz1
+    @key 10002070/p195/abs2/satz2
     @key 10002070/p195/abs4/satz1 -/
 def anfechtungsgrund195 (tag : Datum) (m : Mangel195) : Option Wertung :=
   gelesen tag
@@ -138,7 +144,7 @@ def anfechtungsgrund195 (tag : Datum) (m : Mangel195) : Option Wertung :=
       | .inhalt v => v
       | .verfahren v e => v.und e.nicht
       | .information w => w
-      | .sondervorteil s g => s.und g)
+      | .sondervorteil s g i => (s.und g).und i.nicht)
 
 /-- **§ 195 Abs 1a:** Verletzt die Wahl § 87 Abs 1 Satz 2 oder Abs 3, 4 oder 6, können alle in derselben Hauptversammlung gefassten
     Wahlen in den Aufsichtsrat angefochten werden.
@@ -190,10 +196,12 @@ def befugt196 (tag : Datum) (k : Klaeger196) (sondervorteilsruege : Bool) : Opti
       | .anderer => .nein)
 
 /-- **§ 196 Abs 2:** Rügt ein Aktionär zu hohe Abschreibungen, Wertberichtigungen, Rücklagen oder Rückstellungen, müssen die Anteile
-    der Kläger zusammen fünf Prozent des Grundkapitals erreichen (Nennbeträge oder anteilige Beträge in Cent).
+    der Kläger zusammen fünf Prozent des Grundkapitals erreichen (Nennbeträge oder anteilige Beträge in Cent). Ein Grundkapital von
+    null gibt es nicht: `none`.
     @key 10002070/p196/abs2 -/
 def quorum196 (tag : Datum) (ueberreservierungsruege : Bool) (anteileDerKlaeger grundkapital : Nat) : Option Bool :=
-  gelesen tag (!ueberreservierungsruege || decide (grundkapital ≤ 20 * anteileDerKlaeger))
+  if grundkapital = 0 then none
+  else gelesen tag (!ueberreservierungsruege || Grundzuege.fuenfVomHundert anteileDerKlaeger grundkapital)
 
 /-! ## Klage (§ 197) -/
 
@@ -225,6 +233,23 @@ def klageGegenGesellschaft197 (tag : Datum) (gegenDieGesellschaft vorstandKlagt 
 def sicherheitAnzuordnen197 (tag : Datum) (ersatzanspruchGlaubhaft : Wertung) (antragDerGesellschaft : Bool) : Option Ausgang :=
   gelesen tag (folgeWenn (ersatzanspruchGlaubhaft.und (Wertung.ofBool antragDerGesellschaft)))
 
+/-- Was zum Antrag auf Festsetzung des Streitwerts und zum Beschluss darüber gilt. -/
+structure Streitwert197 where
+  /-- Ist der Antrag noch zulässig? -/
+  antrag : Ausgang
+  /-- Steht der Rekurs gegen den Beschluss offen, der den Wert festsetzt? -/
+  rekurs : Ausgang
+  deriving DecidableEq
+
+/-- **§ 197 Abs 6 Satz 2:** Der Antrag auf Festsetzung des Streitwerts kann bis zum Schluss der Verhandlung gestellt werden
+    (`vorSchlussDerVerhandlung`), danach nicht mehr; gegen den Beschluss, der den Wert festsetzt (`beschlussErgangen`), ist der
+    Rekurs in jedem Fall zulässig. Die Festsetzung selbst (Satz 1) ist Ermessen des Gerichts.
+    @key 10002070/p197/abs6/satz2 -/
+def streitwert197 (tag : Datum) (vorSchlussDerVerhandlung beschlussErgangen : Bool) : Option Streitwert197 :=
+  gelesen tag
+    { antrag := if vorSchlussDerVerhandlung then .besteht else .ausgeschlossen,
+      rekurs := if beschlussErgangen then .besteht else .nichtGeregelt }
+
 /-! ## Urteil (§ 198) -/
 
 /-- Gegen wen das Urteil wirken soll. -/
@@ -234,12 +259,13 @@ inductive Person198 where
   | aufsichtsratsmitglied
   | dritter
 
-/-- **§ 198 Abs 1 Satz 1:** Die Nichtigerklärung wirkt für und gegen alle Aktionäre und die Mitglieder des Vorstands und des
-    Aufsichtsrats, auch wenn sie nicht Partei sind. Für andere sagt der Satz nichts.
+/-- **§ 198 Abs 1 Satz 1:** Soweit der Beschluss durch Urteil für nichtig erklärt ist (`fuerNichtigErklaert`), wirkt das Urteil für
+    und gegen alle Aktionäre und die Mitglieder des Vorstands und des Aufsichtsrats, auch wenn sie nicht Partei sind. Für andere sagt
+    der Satz nichts, ebenso wenig für ein Urteil, das die Klage abweist.
     @key 10002070/p198/abs1/satz1 -/
-def urteilWirkt198 (tag : Datum) (p : Person198) : Option Ausgang :=
+def urteilWirkt198 (tag : Datum) (fuerNichtigErklaert : Bool) (p : Person198) : Option Ausgang :=
   gelesen tag
-    (match p with
+    (if !fuerNichtigErklaert then .nichtGeregelt else match p with
       | .aktionaer | .vorstandsmitglied | .aufsichtsratsmitglied => .besteht
       | .dritter => .nichtGeregelt)
 
@@ -312,7 +338,8 @@ theorem urteil_eintragen198 :
 
 /-- Aktionäre und Organmitglieder sind gebunden, auch ohne Partei zu sein. -/
 theorem urteil_wirkt_gegen_alle198 :
-    urteilWirkt198 ⟨2026, 1, 2⟩ .aktionaer = some .besteht ∧ urteilWirkt198 ⟨2026, 1, 2⟩ .dritter = some .nichtGeregelt := by decide
+    urteilWirkt198 ⟨2026, 1, 2⟩ true .aktionaer = some .besteht ∧ urteilWirkt198 ⟨2026, 1, 2⟩ true .dritter = some .nichtGeregelt ∧
+      urteilWirkt198 ⟨2026, 1, 2⟩ false .aktionaer = some .nichtGeregelt := by decide
 
 /-- Beide Grenztage der gelesenen Fassung. -/
 theorem fassung_grenztage195 :
@@ -327,7 +354,8 @@ theorem fassung_grenztage195 :
     (klageRechtzeitig197 kalender2026 ⟨2009, 7, 31⟩ ⟨2009, 8, 3⟩).isNone ∧
     (klageGegenGesellschaft197 ⟨2009, 8, 1⟩ true true).isSome ∧ (klageGegenGesellschaft197 ⟨2009, 7, 31⟩ true true).isNone ∧
     (sicherheitAnzuordnen197 ⟨2009, 8, 1⟩ .ja true).isSome ∧ (sicherheitAnzuordnen197 ⟨2009, 7, 31⟩ .ja true).isNone ∧
-    (urteilWirkt198 ⟨2009, 8, 1⟩ .dritter).isSome ∧ (urteilWirkt198 ⟨2009, 7, 31⟩ .dritter).isNone ∧
+    (urteilWirkt198 ⟨2009, 8, 1⟩ true .dritter).isSome ∧ (urteilWirkt198 ⟨2009, 7, 31⟩ true .dritter).isNone ∧
+    (streitwert197 ⟨2009, 8, 1⟩ true true).isSome ∧ (streitwert197 ⟨2009, 7, 31⟩ true true).isNone ∧
     (urteilsfolgen198 ⟨2009, 8, 1⟩ true true).isSome ∧ (urteilsfolgen198 ⟨2009, 7, 31⟩ true true).isNone ∧
     (schadenersatz198 ⟨2009, 8, 1⟩ true .ja 2).isSome ∧ (schadenersatz198 ⟨2009, 7, 31⟩ true .ja 2).isNone := by decide
 
@@ -337,9 +365,11 @@ theorem maengel195 :
     anfechtungsgrund195 ⟨2026, 1, 2⟩ (.verfahren .ja .nein) = some .ja ∧
     anfechtungsgrund195 ⟨2026, 1, 2⟩ (.verfahren .ja .ja) = some .nein ∧
     anfechtungsgrund195 ⟨2026, 1, 2⟩ (.verfahren .nein .nein) = some .nein ∧
-    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .ja) = some .ja ∧
-    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .nein) = some .nein ∧
-    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .nein .ja) = some .nein ∧
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .ja .nein) = some .ja ∧
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .nein .nein) = some .nein ∧
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .nein .ja .nein) = some .nein ∧
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .ja .ja) = some .nein ∧
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .ja .offen) = some .offen ∧
     alleWahlenAnfechtbar195 ⟨2026, 1, 2⟩ true = some .besteht ∧ alleWahlenAnfechtbar195 ⟨2026, 1, 2⟩ false = some .nichtGeregelt ∧
     gliederungsruegeAusgeschlossen195 ⟨2026, 1, 2⟩ true .ja = some .ausgeschlossen ∧
     gliederungsruegeAusgeschlossen195 ⟨2026, 1, 2⟩ true .nein = some .nichtGeregelt ∧
@@ -372,7 +402,21 @@ theorem vertretung_sicherheit_ersatz197 :
 
 /-- Das Urteil wirkt auch für die Organmitglieder. -/
 theorem urteil_wirkt_fuer_organmitglieder198 :
-    urteilWirkt198 ⟨2026, 1, 2⟩ .vorstandsmitglied = some .besteht ∧
-    urteilWirkt198 ⟨2026, 1, 2⟩ .aufsichtsratsmitglied = some .besteht := by decide
+    urteilWirkt198 ⟨2026, 1, 2⟩ true .vorstandsmitglied = some .besteht ∧
+    urteilWirkt198 ⟨2026, 1, 2⟩ true .aufsichtsratsmitglied = some .besteht := by decide
+
+/-- Der Antrag auf Festsetzung des Streitwerts geht nur bis zum Schluss der Verhandlung; der Rekurs steht gegen jeden Beschluss
+    offen. -/
+theorem streitwert_frist_und_rekurs197 :
+    streitwert197 ⟨2026, 1, 2⟩ true false = some { antrag := .besteht, rekurs := .nichtGeregelt } ∧
+      streitwert197 ⟨2026, 1, 2⟩ false true = some { antrag := .ausgeschlossen, rekurs := .besteht } := by decide
+
+/-- Dient der Vorteil schutzwürdigen Interessen, ist der Sondervorteil kein Anfechtungsgrund; steht das nicht fest, bleibt es offen. -/
+theorem sondervorteil_schutzwuerdig195 :
+    anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .ja .ja) = some .nein ∧
+      anfechtungsgrund195 ⟨2026, 1, 2⟩ (.sondervorteil .ja .ja .offen) = some .offen := by decide
+
+/-- Ohne Grundkapital rechnet das Quorum nichts. -/
+theorem quorum_ohne_grundkapital196 : quorum196 ⟨2026, 1, 2⟩ true 1 0 = none ∧ quorum196 ⟨2026, 1, 2⟩ false 0 0 = none := by decide
 
 end AustrianLawLean.AktG.Anfechtung195

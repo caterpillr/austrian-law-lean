@@ -60,6 +60,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: ‚AktG §169‘ (2 Tr
 
 * **‚Zur Zeit der Ermächtigung‘:** Ob der Tag des Beschlusses oder der Eintragung zählt, sagt der Wortlaut nicht; nach RS0109375 zählt die Eintragung. `nennbetragZulaessig169` rechnet mit dem Grundkapital bei der Eintragung.
 * **‚Höchstens fünf Jahre‘:** Ob eine länger bestimmte Ermächtigung ganz unwirksam ist oder auf fünf Jahre gekürzt wird, sagt der Text nicht; `ermaechtigungAusuebbar169` gibt für die ersten fünf Jahre `offen` und danach `nein`.
+* **Verpflichtung zur Einzahlung vor der Eintragung (§ 172 Abs 4):** ‚Der Aktionär bleibt verpflichtet‘ steht ohne Bedingung der Eintragung. Vor der Eintragung der Erhöhung gibt es die neuen Aktien und damit den Aktionär daraus noch nicht; gerechnet wird die Pflicht erst danach, vorher `nichtGeregelt` (`sacheinlageUnwirksam172`).
 
 ## Befunde
 

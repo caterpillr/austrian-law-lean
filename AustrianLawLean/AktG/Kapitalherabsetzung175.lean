@@ -63,7 +63,7 @@ Die übrigen drei Treffer betreffen Verschmelzungen und sind nicht zitiert.
 
 * **Kein Vielfaches eines Euros:** Sinkt der Nennbetrag einer Aktie auf keinen vollen Euro, aber nicht unter einen Euro, sagt § 175 Abs 4 nicht, wie vorzugehen ist (`art175` gibt `offen`).
 * **Meldung vor der Eintragung:** § 178 Abs 1 verlangt die Meldung binnen sechs Monaten nach der Eintragung; ob eine frühere Meldung genügt, sagt der Text nicht.
-* **Alte Fassung:** Bis 30. November 2022 liefen die Fristen ab der Bekanntmachung der Eintragung. Für Eintragungen davor gibt `sicherheit178` und `zahlungWirksam178` `none` aus, weil das Übergangsrecht nicht gelesen ist.
+* **Alte Fassung:** § 262 Abs 44 ordnet für § 178 Abs 1 und 2 nur das Inkrafttreten mit 1. Dezember 2022 an. Die alte Fassung (Fristen ab der Bekanntmachung der Eintragung) ist nicht modelliert; für Eintragungen davor geben `sicherheit178` und `zahlungWirksam178` `none` aus.
 * **Freies Ende der Eintragungsfrist (§ 181):** Ob es verschoben wird, sagt der Text nicht.
 
 ## Befunde
@@ -71,19 +71,20 @@ Die übrigen drei Treffer betreffen Verschmelzungen und sind nicht zitiert.
 Bei der ordentlichen Kapitalherabsetzung verringert die Aktiengesellschaft ihr Grundkapital, etwa um Geld an die Aktionäre zurückzuzahlen. Weil damit das Haftungskapital sinkt, werden die Gläubiger geschützt.
 
 * **Wirkung mit der Eintragung des Beschlusses (`herabgesetzt_mit_eintragung177`):** Anders als bei der Kapitalerhöhung wirkt schon die Eintragung des Beschlusses selbst, nicht erst die der Durchführung.
-* **Sicherheit für Gläubiger (`sicherheit_nur_soweit_nicht_faellig178`):** Wer seine Forderung vor der Eintragung begründet hat und sich binnen sechs Monaten meldet, bekommt Sicherheit, aber nur soweit er nicht schon Zahlung verlangen kann. Er muss nicht zeigen, dass seine Forderung gefährdet ist.
+* **Sicherheit für Gläubiger (`sicherheit_nur_soweit_nicht_faellig178`):** Wer seine Forderung vor der Eintragung begründet hat und sich binnen sechs Monaten meldet, bekommt Sicherheit, aber nur soweit er nicht schon Zahlung verlangen kann (kann er alles verlangen, gar keine). Er muss nicht zeigen, dass seine Forderung gefährdet ist.
 * **Zahlungen erst danach (`zahlung_erst_nach_sechs_monaten178`):** Zahlungen an die Aktionäre und die Befreiung von Einlagepflichten sind erst nach sechs Monaten und nach Befriedigung oder Sicherstellung der gemeldeten Gläubiger zulässig.
 * **Zusammenlegung (`zusammenlegung_unter_einem_euro175`):** Würde der Anteil einer Aktie unter einen Euro sinken, werden Aktien zusammengelegt.
 * **Unter das Mindestkapital (`unter_mindestkapital_nur_mit_erhoehung181`):** Unter 70 000 Euro darf nur herabgesetzt werden, wenn zugleich eine Erhöhung ohne Sacheinlagen diesen Betrag wieder erreicht; dafür bleiben sechs Monate.
 * **Anders als bei der GmbH:** Die GmbH muss vor der Eintragung die Gläubiger aufrufen, die Aktiengesellschaft lässt sie nachher melden.
 
-**Annahmen:** (1) Beträge in Cent. (2) Alle Aktien haben denselben Nennbetrag oder anteiligen Betrag. (3) Die Meldefrist nach § 178 rückt über ein freies Ende nach Art 5 EuFrÜb; die Sechsmonatssperre für Zahlungen läuft mit dem Ablauf der sechs Monate selbst ab. (4) Die Fassungen gelten ab 1. August 2009 (§ 178: ab 1. Dezember 2022). (5) Die Gläubiger werden in der Veröffentlichung hingewiesen; das ist Sache des Gerichts.
+**Annahmen:** (1) Beträge in Cent. (2) Alle Aktien haben denselben Nennbetrag oder anteiligen Betrag. (3) Die Meldung nach § 178 ist eine Erklärung im Zivilrecht; ihr freies Ende rückt nach `Regel.zivilrecht` (Art 5 EuFrÜb), der Rahmen ist Eingabe. Anders liegt es bei der Eintragungsfrist des § 181: Dort handelt das Gericht, und ein freies Ende bleibt offen. Die Sechsmonatssperre für Zahlungen läuft mit dem Ablauf der sechs Monate selbst ab. (4) Die Fassungen gelten ab 1. August 2009 (§ 178: ab 1. Dezember 2022). (5) Die Gläubiger werden in der Veröffentlichung hingewiesen; das ist Sache des Gerichts.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p176/t1: Vorstand und Vorsitzender des Aufsichtsrats haben anzumelden; an die Verletzung knüpft § 176 keine Folge.
+* @nicht-modelliert p180/abs1: Anmeldung der Durchführung durch dieselben Personen; ebenso ohne Folge.
 * @nicht-modelliert p178/abs1/satz2: Hinweispflicht in der Veröffentlichung der Eintragung; sie trifft das Gericht und ändert die Ansprüche nicht.
 * @nicht-modelliert p180/abs2: Erlaubnis, die Anmeldung und Eintragung der Durchführung mit der des Beschlusses zu verbinden; ohne Voraussetzung.
-* @nicht-modelliert p181/abs2/satz2: Gemeinsame Eintragung; dieselbe Regel wie beim GmbH-Recht (`gemeinsamEingetragen54`), für die Frist zählt der spätere Tag.
 
 § 179 Abs 3 Satz 2 bis 6 (Versteigerung) sind in `AktG/Einzahlung57.versteigerung59` gerechnet.
 
@@ -101,7 +102,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit alleGattungen Sonderabstimmung)
 open AustrianLawLean.AktG.Grundzuege (mindestGrundkapital Aktienart)
 open AustrianLawLean.AktG.Einzahlung57 (Nachfrist58 veroeffentlichungenGenuegen58 Verwertung59)
-open AustrianLawLean.GmbHG.Kapitalherabsetzung54 (nachEintragung57 nichtig54)
+open AustrianLawLean.GmbHG.Kapitalherabsetzung54 (nachEintragung57 nichtig54 gemeinsamEingetragen54)
 
 /-- Erster Tag der gelesenen Fassungen der §§ 175 bis 181 (außer § 178). -/
 def ab175 : Datum := ⟨2009, 8, 1⟩
@@ -161,13 +162,7 @@ def art175 (tag : Datum) (art : Aktienart) (aktienZahl grundkapitalNeu : Nat) : 
       | .stueck => .anteiligerBetragSinkt
       | .nennbetrag => if grundkapitalNeu % (100 * aktienZahl) = 0 then .nennbetragHerabsetzen else .offen)
 
-/-! ## Anmeldung und Wirkung (§§ 176, 177, 180) -/
-
-/-- **§ 176 und § 180 Abs 1:** Anmelden müssen der Vorstand und der Vorsitzende des Aufsichtsrats oder dessen Stellvertreter.
-    @key 10002070/p176/t1
-    @key 10002070/p180/abs1 -/
-def anmeldungVollstaendig176 (tag : Datum) (vorstandMeldetAn vorsitzOderStellvertreterMeldetAn : Bool) : Option Bool :=
-  gelesen tag (vorstandMeldetAn && vorsitzOderStellvertreterMeldetAn)
+/-! ## Wirkung (§ 177) -/
 
 /-- **§ 177:** Ist das Grundkapital am Tag `tag` herabgesetzt? Mit der Eintragung des Beschlusses (`none`: nicht eingetragen).
     @key 10002070/p177/t1 -/
@@ -188,18 +183,20 @@ structure Sicherheit178 where
   deriving DecidableEq
 
 /-- **§ 178 Abs 1 Satz 1 und 3, Abs 3:** Forderung vor der Eintragung begründet, Meldung binnen sechs Monaten, Sicherheit nur soweit
-    nicht Befriedigung verlangt werden kann; nicht bei vorzugsweiser Befriedigung aus einer staatlich überwachten Deckungsmasse.
-    Auf Zahlungen an die Aktionäre kommt es nicht an.
+    nicht Befriedigung verlangt werden kann (kann der Gläubiger alles verlangen, besteht kein Anspruch); nicht bei vorzugsweiser
+    Befriedigung aus einer staatlich überwachten Deckungsmasse. Auf Zahlungen an die Aktionäre kommt es nicht an. `rahmen` verschiebt
+    ein freies Ende der Meldefrist; für die Meldung als Erklärung im Zivilrecht ist das `Regel.zivilrecht`.
     @key 10002070/p178/abs1/satz1
     @key 10002070/p178/abs1/satz3
     @key 10002070/p178/abs3 -/
-def sicherheit178 (k : Fristkalender) (begruendet eintragung meldung : Datum) (forderung befriedigungVerlangbar : Nat)
+def sicherheit178 (k : Fristkalender) (rahmen : Regel) (begruendet eintragung meldung : Datum) (forderung befriedigungVerlangbar : Nat)
     (deckungsmasse : Bool) : Option Sicherheit178 :=
   gelesen178 eintragung
     (let vorher := (nachEintragung57 (some eintragung) begruendet).nicht
      let rechtzeitig := if Datum.lt meldung eintragung then Wertung.offen
-       else (Regel.zivilrecht.ende k (Datum.plusMonate eintragung 6).toTag).rechtzeitig meldung.toTag
-     let a := Wertung.und vorher (Wertung.und rechtzeitig (Wertung.ofBool (!deckungsmasse)))
+       else (rahmen.ende k (Datum.plusMonate eintragung 6).toTag).rechtzeitig meldung.toTag
+     let a := Wertung.und vorher (Wertung.und rechtzeitig
+       (Wertung.ofBool (!deckungsmasse && decide (befriedigungVerlangbar < forderung))))
      { anspruch := a, betrag := if a = .nein then 0 else forderung - befriedigungVerlangbar })
 
 /-- **§ 178 Abs 2:** Darf am Tag `tag` an die Aktionäre gezahlt oder eine Befreiung von der Einlagepflicht wirksam werden? Erst wenn
@@ -260,6 +257,13 @@ def nichtig181 (k : Fristkalender) (neuNachHerabsetzung : Nat) (beschluss eintra
   if Datum.lt beschluss ab175 then none
   else nichtig54 k (decide (neuNachHerabsetzung < mindestGrundkapital)) beschluss eintragungHerabsetzung eintragungErhoehung hemmungstage
 
+/-- **§ 181 Abs 2 Satz 2:** Sind die Beschlüsse über Herabsetzung und Erhöhung und die Durchführung der Erhöhung gemeinsam
+    eingetragen? Tatfrage: am selben Tag (wie `GmbHG.VereinfachteHerabsetzung59.gemeinsamEingetragen60`).
+    @key 10002070/p181/abs2/satz2 -/
+def gemeinsamEingetragen181 (eintragungHerabsetzung eintragungErhoehung eintragungDurchfuehrung : Datum) : Option Bool :=
+  gelesen eintragungHerabsetzung
+    (gemeinsamEingetragen54 eintragungHerabsetzung eintragungErhoehung && gemeinsamEingetragen54 eintragungHerabsetzung eintragungDurchfuehrung)
+
 /-! ## Befunde als Sätze -/
 
 /-- Am Tag der Eintragung des Beschlusses ist das Grundkapital herabgesetzt, am Vortag noch nicht. -/
@@ -270,15 +274,18 @@ theorem herabgesetzt_mit_eintragung177 :
 /-- Kann der Gläubiger schon alles verlangen, ist nichts sicherzustellen; sonst nur der Rest. Grenztag der Meldung: der letzte Tag der
     sechs Monate genügt, ein Tag später nicht. -/
 theorem sicherheit_nur_soweit_nicht_faellig178 :
-    sicherheit178 kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 100000 false
-        = some { anspruch := .ja, betrag := 0 } ∧
-      sicherheit178 kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 40000 false
+    sicherheit178 kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 100000 false
+        = some { anspruch := .nein, betrag := 0 } ∧
+      sicherheit178 kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 99999 false
+        = some { anspruch := .ja, betrag := 1 } ∧
+      sicherheit178 kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 40000 false
         = some { anspruch := .ja, betrag := 60000 } ∧
-      (sicherheit178 kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 7⟩ 100000 0 false).map (·.anspruch) = some .ja ∧
-      (sicherheit178 kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 8⟩ 100000 0 false).map (·.anspruch) = some .nein ∧
-      (sicherheit178 kalender2026 ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 0 false).map (·.anspruch) = some .nein ∧
-      (sicherheit178 kalender2026 ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 0 false).map (·.anspruch) = some .offen ∧
-      sicherheit178 kalender2026 ⟨2022, 1, 9⟩ ⟨2022, 3, 5⟩ ⟨2022, 3, 9⟩ 1 0 false = none := by decide
+      (sicherheit178 kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 7⟩ 100000 0 false).map (·.anspruch) = some .ja ∧
+      (sicherheit178 kalender2026 .keine ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 7⟩ 100000 0 false).map (·.anspruch) = some .nein ∧
+      (sicherheit178 kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 8⟩ 100000 0 false).map (·.anspruch) = some .nein ∧
+      (sicherheit178 kalender2026 .art5 ⟨2026, 3, 6⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 0 false).map (·.anspruch) = some .nein ∧
+      (sicherheit178 kalender2026 .art5 ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 100000 0 false).map (·.anspruch) = some .offen ∧
+      sicherheit178 kalender2026 .art5 ⟨2022, 1, 9⟩ ⟨2022, 3, 5⟩ ⟨2022, 3, 9⟩ 1 0 false = none := by decide
 
 /-- Sechs Monate genau reichen für die Zahlung nicht, der Tag danach nur, wenn die Gemeldeten befriedigt oder gesichert sind. -/
 theorem zahlung_erst_nach_sechs_monaten178 :
@@ -306,7 +313,8 @@ theorem unter_mindestkapital_nur_mit_erhoehung181 :
 theorem fassung_grenztage175 :
     (beschlussHerabsetzung175 ⟨2009, 8, 1⟩ none 3 4 [] .ja).isSome ∧ (beschlussHerabsetzung175 ⟨2009, 7, 31⟩ none 3 4 [] .ja).isNone ∧
     (beschlussMaengel175 ⟨2009, 8, 1⟩ true true).isSome ∧ (beschlussMaengel175 ⟨2009, 7, 31⟩ true true).isNone ∧
-    (anmeldungVollstaendig176 ⟨2009, 8, 1⟩ true true).isSome ∧ (anmeldungVollstaendig176 ⟨2009, 7, 31⟩ true true).isNone ∧
+    (gemeinsamEingetragen181 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩).isSome ∧
+    (gemeinsamEingetragen181 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩).isNone ∧
     (kraftlosMoeglich179 ⟨2009, 8, 1⟩ true true true true).isSome ∧ (kraftlosMoeglich179 ⟨2009, 7, 31⟩ true true true true).isNone ∧
     (verwertungNeuerAktien179 ⟨2009, 8, 1⟩ true).isSome ∧ (verwertungNeuerAktien179 ⟨2009, 7, 31⟩ true).isNone ∧
     (nichtig181 Grundlagen.Fristende.kalender2026 5000000 ⟨2009, 8, 1⟩ ⟨2009, 9, 1⟩ ⟨2009, 9, 1⟩ 0).isSome ∧
@@ -314,8 +322,8 @@ theorem fassung_grenztage175 :
     (zahlungWirksam178 ⟨2022, 12, 1⟩ ⟨2023, 12, 1⟩ true).isSome ∧ (zahlungWirksam178 ⟨2022, 11, 30⟩ ⟨2023, 12, 1⟩ true).isNone := by
   decide
 
-/-- Beschluss, Inhalt, Anmeldung. -/
-theorem beschluss_und_anmeldung175 :
+/-- Beschluss und Inhalt. -/
+theorem beschluss_und_inhalt175 :
     beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .ja = some .ja ∧
     beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 2 4 [] .ja = some .nein ∧
     beschlussHerabsetzung175 ⟨2026, 1, 2⟩ none 3 4 [] .nein = some .nein ∧
@@ -324,17 +332,22 @@ theorem beschluss_und_anmeldung175 :
     beschlussMaengel175 ⟨2026, 1, 2⟩ false true = some [.zweckNichtFestgesetzt] ∧
     beschlussMaengel175 ⟨2026, 1, 2⟩ true false = some [.artNichtAngegeben] ∧
     beschlussMaengel175 ⟨2026, 1, 2⟩ false false = some [.zweckNichtFestgesetzt, .artNichtAngegeben] ∧
-    art175 ⟨2026, 1, 2⟩ .nennbetrag 1 7000000 = some .nennbetragHerabsetzen ∧ art175 ⟨2026, 1, 2⟩ .nennbetrag 0 7000000 = none ∧
-    anmeldungVollstaendig176 ⟨2026, 1, 2⟩ true true = some true ∧ anmeldungVollstaendig176 ⟨2026, 1, 2⟩ true false = some false ∧
-    anmeldungVollstaendig176 ⟨2026, 1, 2⟩ false true = some false := by decide
+    art175 ⟨2026, 1, 2⟩ .nennbetrag 1 7000000 = some .nennbetragHerabsetzen ∧ art175 ⟨2026, 1, 2⟩ .nennbetrag 0 7000000 = none := by
+  decide
+
+/-- Gemeinsam heißt alle am selben Tag. -/
+theorem gemeinsame_eintragung181 :
+    gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ = some true ∧
+      gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ ⟨2026, 4, 1⟩ = some false ∧
+      gemeinsamEingetragen181 ⟨2026, 4, 1⟩ ⟨2026, 4, 1⟩ ⟨2026, 4, 2⟩ = some false := by decide
 
 /-- Meldung vor oder am Tag der Eintragung und der Betrag bei Verneinung und Offenheit. -/
 theorem sicherheit178_raender :
-    (sicherheit178 Grundlagen.Fristende.kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 4⟩ 100 0 false)
+    (sicherheit178 Grundlagen.Fristende.kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 4⟩ 100 0 false)
       = some { anspruch := .offen, betrag := 100 } ∧
-    (sicherheit178 Grundlagen.Fristende.kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ 100 0 false)
+    (sicherheit178 Grundlagen.Fristende.kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ 100 0 false)
       = some { anspruch := .ja, betrag := 100 } ∧
-    (sicherheit178 Grundlagen.Fristende.kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 8⟩ 100 0 false)
+    (sicherheit178 Grundlagen.Fristende.kalender2026 .art5 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 9, 8⟩ 100 0 false)
       = some { anspruch := .nein, betrag := 0 } := by decide
 
 /-- Kraftloserklärung und Verwertung. -/

@@ -187,3 +187,29 @@ Nicht gemacht.
 | 4 | 3 |
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+1. Schutzwürdiges Interesse (§ 100 Abs 3) ist eine dritte Wertung in `Mangel195.sondervorteil`; bleibt sie offen, bleibt das Ergebnis offen.
+2. Die Antwort zu § 178 sagt ‚Ja, meistens‘ und nimmt die vereinfachte Herabsetzung aus; der Satz trägt das mit `giltSinngemaess182`.
+3. Die Rückwirkung ist Eingabe bei `nichtig189` und `veroeffentlichungZulaessig191AG`.
+4. `erklaerung174` führt je Lesart, was zu veröffentlichen ist; die zweite Lesart steht als Wortlautfrage.
+5. § 172 Abs 4 Satz 4 steht als Wortlautfrage im Kopf.
+6. Kann die ganze Forderung verlangt werden, gibt es keinen Anspruch auf Sicherheit.
+7. `wege192` bekommt den Beginn des Geschäftsjahres und gibt davor `none`.
+8. Neu `zulaessig183` mit der Voraussetzung der GmbH-Funktion.
+9. Die anhängige Klage ist Eingabe bei `heilung200` und `heilungJahresabschluss202`; das Ergebnis ist dann `offen`. RS0080305 trägt nach seinem Text kein Nein.
+10. `entgeltWirksam192` bekommt den Weg und gibt einen Ausgang: ordentlich `ausgeschlossen`, andere Wege `offen`, ohne Anlass `nichtGeregelt`.
+11. `urteilWirkt198` fragt, ob für nichtig erklärt wurde.
+12. 8Ob9/22i ist als Analogie aus dem GmbH-Recht genannt, mit beiden Sichten.
+13. `streitwert197` und `gemeinsamEingetragen181` sind modelliert.
+14. Der Satz zu § 196 trägt den ersten Satz der Antwort mit `anfechtungsgrund195`.
+15. Der Kopf sagt ‚Durch Zeitablauf heilt ohne Eintragung nichts‘.
+16. Zu § 262 Abs 44 steht, dass er nur das Inkrafttreten anordnet.
+17. § 262 Abs 16 steht in den Annahmen; die Module kennen den Tag der Einberufung nicht.
+
+Zur Zusatzfrage 9: Entfallen oder zusammengefasst sind `giltBeiNichtigkeit201`, `klageBefugtNichtigkeit201`, `einzelheitenFestgelegt192`, `anmeldungVollstaendig176` und `hinterlegung174`. `giltSinngemaess182` und `loeschungVonAmtsWegen200` bleiben. Die Fünf-Prozent-Rechnung steht einmal (`Grundzuege.fuenfVomHundert`). Die Frist bei § 178 rückt nach `Regel.zivilrecht`, weil die Meldung eine Erklärung ist. Die Doppelungen mit Paket 5 stehen im Paketbericht unter ‚Folgearbeit‘.
+
+Offen: Die anhängige Klage (§§ 200, 202) und die Sperre auf den anderen Wegen der Einziehung bleiben `offen`. 8Ob9/22i ist nur Analogie. Nicht gelaufen sind Gate, Vollbau, Verweis-Check und Negativkontrollen.
+
+Mutation der geänderten und neuen Definitionen: 151 Mutanten, 128 gültig, 122 getötet, 6 überlebt (ohne Wirkung auf das Verhalten), 23 ungültig.

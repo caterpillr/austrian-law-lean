@@ -1,4 +1,5 @@
 import AustrianLawLean.AktG.GenehmigtesKapital169
+import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.GmbHG.Aufloesung84
 
 /-!
@@ -43,8 +44,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze für die Paragrafen: ‚AktG §203‘ (4 Treffer), ‚§205‘ (5), ‚§204‘ und ‚§206‘ bis ‚§208‘ (0). Zur Frage, ob das Sanierungsverfahren auflöst: ‚Sanierungsverfahren‘ und ‚§ 203 AktG‘ (0), Rechtssätze mit Suchworten (0), ‚Sanierungsverfahren Aktiengesellschaft aufgelöst‘ in Entscheidungstexten (6, davon gelesen 6Ob36/23x, das Schadenersatz betrifft). Eine Entscheidung dazu wurde nicht gefunden; nicht alle Treffer sind gelesen. VwGH und VfGH: nicht abgefragt.
+Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze für die Paragrafen: ‚AktG §203‘ (4 Treffer), ‚§205‘ (5), ‚§204‘ und ‚§206‘ bis ‚§208‘ (0). Zur Frage, ob das Sanierungsverfahren auflöst: ‚Sanierungsverfahren‘ und ‚§ 203 AktG‘ (0), Rechtssätze mit Suchworten (0), ‚Sanierungsverfahren Aktiengesellschaft aufgelöst‘ in Entscheidungstexten (6, davon gelesen 6Ob36/23x, das Schadenersatz betrifft). Zur Aktiengesellschaft wurde keine Entscheidung gefunden; nicht alle Treffer sind gelesen. VwGH und VfGH: nicht abgefragt.
 
+* § 203 Abs 1 Z 3, OGH **RS0133941** (`ECLI:AT:OGH0002:2022:RS0133941`, 8Ob9/22i; zu § 84 Abs 1 Z 4 GmbHG, hier **Analogie**): »Als „Eröffnung des Konkursverfahrens" iSd § 84 Abs 1 Z 4 GmbHG ist auch die Änderung der Bezeichnung von „Sanierungsverfahren“ auf „Konkursverfahren“ anzusehen.« Eingerechnet als eigene Sicht in `aufloesungInsolvenz203`.
 * §§ 203 und 205, OGH **RS0049388** (`ECLI:AT:OGH0002:1990:RS0049388`, zuletzt 2025): »Es ist ein allgemeiner Grundsatz des Gesellschaftsrechtes und sonstigen Körperschaftsrechtes, dass rechtlich selbständige Organisationen, die nach Auflösung ins Liquidationsstadium treten, damit noch nicht ihre rechtliche Selbständigkeit verlieren, sondern bis zu ihrer Vollbeendigung beibehalten.« Nicht gerechnet (Fortbestand).
 * §§ 203 und 210, OGH **RS0121129** (`ECLI:AT:OGH0002:2006:RS0121129`, 6Ob15/05g): Der Zusatz ‚in Abwicklung‘ ändert die Firma nicht und braucht keine Satzungsänderung. Gehört zu § 210.
 * §§ 203 und 205, OGH **RS0121130** (`ECLI:AT:OGH0002:2006:RS0121130`, 6Ob15/05g): Die aufgelöste Gesellschaft führt die Firma unverändert fort. Nicht gerechnet.
@@ -54,7 +56,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze für die Paragrafen: �
 
 **Wortlautfragen (§§ 203 und 206):**
 
-* **Sanierungsverfahren:** § 203 Abs 1 Z 3 nennt nur die Eröffnung des Konkursverfahrens. Die Eröffnung eines Sanierungsverfahrens ist danach kein Auflösungsgrund dieser Ziffer (`aufloesungInsolvenz203` gibt `nichtGeregelt`); für die Abänderung eines Sanierungsverfahrens in ein Konkursverfahren sagt der Text nichts (`offen`, wie beim GmbH-Recht).
+* **Sanierungsverfahren:** § 203 Abs 1 Z 3 nennt nur die Eröffnung des Konkursverfahrens. Die Eröffnung eines Sanierungsverfahrens ist danach kein Auflösungsgrund dieser Ziffer (`aufloesungInsolvenz203` gibt `nichtGeregelt`); für die Abänderung eines Sanierungsverfahrens in ein Konkursverfahren sagt der Text nichts (Wortlaut-Sicht `offen`). Zur gleich lautenden Ziffer des GmbHG hat der OGH die Änderung der Bezeichnung als Eröffnung angesehen (8Ob9/22i), dort die Sicht ‚Rechtsprechung‘.
 * **Abwicklung bei Insolvenz (§ 205 Abs 1):** Auch beim Sanierungsverfahren ist das Insolvenzverfahren eröffnet; danach findet keine Abwicklung statt.
 * **Andere Antragsteller (§ 206 Abs 2):** Der Satz nennt Aufsichtsrat und Minderheit; dass andere nichts beantragen können, sagt er nicht ausdrücklich (`nichtGeregelt`).
 
@@ -62,7 +64,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze für die Paragrafen: �
 
 Aufgelöst ist die Aktiengesellschaft noch nicht weg: Es folgt die Abwicklung, in der das Vermögen verwertet, die Gläubiger befriedigt und der Rest verteilt wird.
 
-* **Auflösungsgründe (`konkurs_loest_auf203`):** Zeitablauf, Beschluss mit Dreiviertelmehrheit, Eröffnung des Konkursverfahrens und rechtskräftige Nichteröffnung oder Aufhebung mangels Vermögens. Die Eröffnung eines Sanierungsverfahrens steht nicht in der Liste.
+* **Auflösungsgründe (`konkurs_loest_auf203`):** Zeitablauf, Beschluss mit Dreiviertelmehrheit, Eröffnung des Konkursverfahrens und rechtskräftige Nichteröffnung oder Aufhebung mangels Vermögens. Die Eröffnung eines Sanierungsverfahrens steht nicht in der Liste; wird es in ein Konkursverfahren abgeändert, ist nach dem Wortlaut offen, ob das auflöst, nach der zur GmbH ergangenen Entscheidung tut es das (`abaenderung_sanierung_zwei_sichten203`).
 * **Wer anmeldet:** Der Vorstand; bei Insolvenz trägt das Gericht von Amts wegen ein (`anmeldung204`).
 * **Abwickler (`minderheit_fuenf_prozent206`):** Grundsätzlich die Vorstandsmitglieder. Aus wichtigem Grund bestellt und beruft das Gericht auf Antrag des Aufsichtsrats oder einer Minderheit mit zusammen fünf Prozent des Grundkapitals, die seit mindestens drei Monaten Aktien hält.
 * **Mangelhafte Bestellung (`bestellmangel_nur_bei_kenntnis207`):** Ein eingetragener oder bekannt gemachter Abwickler gilt gegenüber Dritten, außer diese kannten den Mangel.
@@ -91,6 +93,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.AktG.GenehmigtesKapital169 (kapitalMehrheit)
+open AustrianLawLean.GmbHG.Aufloesung84 (Sicht84)
 open AustrianLawLean.UGB.OGAufloesung (Insolvenzereignis)
 
 /-- Erster Tag der gelesenen Fassungen der §§ 203 bis 205. -/
@@ -122,13 +125,15 @@ def aufloesungsBeschluss203 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKap
   ab ab203 tag
     (Wertung.und (Wertung.ofBool (kapitalMehrheit .nurGroessere satzung jaKapital vertreten)) weitereErfordernisse)
 
-/-- **§ 203 Abs 1 Z 3 und 4:** Löst das Insolvenzereignis auf? Die Rechnung ist die des GmbH-Rechts nach dem Wortlaut
-    (`GmbHG.Aufloesung84.insolvenz84`): die Konkurseröffnung ja, die Nichteröffnung oder Aufhebung mangels Vermögens mit
-    Rechtskraft, die Abänderung eines Sanierungsverfahrens in ein Konkursverfahren `offen`, andere Ereignisse ‚nicht geregelt‘.
+/-- **§ 203 Abs 1 Z 3 und 4:** Löst das Insolvenzereignis auf? Die Rechnung ist die des GmbH-Rechts
+    (`GmbHG.Aufloesung84.insolvenz84`) mit zwei Sichten: die Konkurseröffnung ja, die Nichteröffnung oder Aufhebung mangels
+    Vermögens mit Rechtskraft, andere Ereignisse ‚nicht geregelt‘; die Abänderung eines Sanierungsverfahrens in ein
+    Konkursverfahren ist nach dem Wortlaut `offen`, nach der zur GmbH ergangenen Entscheidung OGH 8Ob9/22i (RS0133941; hier
+    **Analogie**) eine Konkurseröffnung.
     @key 10002070/p203/abs1/z3
     @key 10002070/p203/abs1/z4 -/
-def aufloesungInsolvenz203 (tag : Datum) (e : Insolvenzereignis) : Option Ausgang :=
-  ab ab203 tag (GmbHG.Aufloesung84.insolvenz84 .wortlaut e)
+def aufloesungInsolvenz203 (tag : Datum) (s : Sicht84) (e : Insolvenzereignis) : Option Ausgang :=
+  ab ab203 tag (GmbHG.Aufloesung84.insolvenz84 s e)
 
 /-! ## Anmeldung (§ 204) -/
 
@@ -189,11 +194,12 @@ inductive Antrag206 where
     @key 10002070/p206/abs2/satz1
     @key 10002070/p206/abs2/satz2 -/
 def gerichtlicheBestellung206 (antrag : Datum) (a : Antrag206) (wichtigerGrund : Wertung) : Option Ausgang :=
+  if (match a with | .minderheit _ 0 _ _ => true | _ => false) then none else
   ab ab206 antrag
     (match a with
       | .aufsichtsrat => folgeWenn wichtigerGrund
       | .minderheit anteile gk seit glaubhaft =>
-        if gk ≤ 20 * anteile && glaubhaft && Datum.le (Datum.plusMonate seit 3) antrag then folgeWenn wichtigerGrund
+        if Grundzuege.fuenfVomHundert anteile gk && glaubhaft && Datum.le (Datum.plusMonate seit 3) antrag then folgeWenn wichtigerGrund
         else .nichtGeregelt
       | .anderer => .nichtGeregelt)
 
@@ -247,10 +253,20 @@ def glaeubigerAufgerufen208 (tag : Datum) (mitHinweisAufAufloesung : Bool) (vero
 /-- Die Konkurseröffnung löst auf, die Eröffnung eines anderen Verfahrens fällt nicht unter die Liste; die Nichteröffnung mangels
     Vermögens erst mit Rechtskraft. -/
 theorem konkurs_loest_auf203 :
-    aufloesungInsolvenz203 ⟨2026, 1, 2⟩ (.konkurseroeffnung false) = some .besteht ∧
-      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .andere = some .nichtGeregelt ∧
-      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ (.nichteroeffnungMangelsVermoegen false) = some .nichtGeregelt ∧
-      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ (.nichteroeffnungMangelsVermoegen true) = some .besteht := by decide
+    aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .wortlaut (.konkurseroeffnung false) = some .besteht ∧
+      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .wortlaut .andere = some .nichtGeregelt ∧
+      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .wortlaut (.nichteroeffnungMangelsVermoegen false) = some .nichtGeregelt ∧
+      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .wortlaut (.nichteroeffnungMangelsVermoegen true) = some .besteht := by decide
+
+/-- Die Abänderung eines Sanierungsverfahrens in ein Konkursverfahren ist nach dem Wortlaut offen, nach der zur GmbH ergangenen
+    Entscheidung löst sie auf. -/
+theorem abaenderung_sanierung_zwei_sichten203 :
+    aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .wortlaut .abaenderungSanierungInKonkurs = some .offen ∧
+      aufloesungInsolvenz203 ⟨2026, 1, 2⟩ .rechtsprechung .abaenderungSanierungInKonkurs = some .besteht := by decide
+
+/-- Ohne Grundkapital rechnet die Minderheit nichts. -/
+theorem minderheit_ohne_grundkapital206 :
+    gerichtlicheBestellung206 ⟨2026, 6, 5⟩ (.minderheit 1 0 ⟨2026, 3, 5⟩ true) .ja = none := by decide
 
 /-- Fünf Prozent genau und drei Monate genau genügen, ein Tag oder ein Cent weniger nicht. -/
 theorem minderheit_fuenf_prozent206 :
@@ -275,7 +291,7 @@ theorem aufruf_dreimal208 :
 theorem fassung_grenztage203 :
     (aufgeloestDurchZeitablauf203 none ⟨2010, 8, 1⟩).isSome ∧ (aufgeloestDurchZeitablauf203 none ⟨2010, 7, 31⟩).isNone ∧
     (aufloesungsBeschluss203 ⟨2010, 8, 1⟩ none 3 4 .ja).isSome ∧ (aufloesungsBeschluss203 ⟨2010, 7, 31⟩ none 3 4 .ja).isNone ∧
-    (aufloesungInsolvenz203 ⟨2010, 8, 1⟩ .andere).isSome ∧ (aufloesungInsolvenz203 ⟨2010, 7, 31⟩ .andere).isNone ∧
+    (aufloesungInsolvenz203 ⟨2010, 8, 1⟩ .wortlaut .andere).isSome ∧ (aufloesungInsolvenz203 ⟨2010, 7, 31⟩ .wortlaut .andere).isNone ∧
     (anmeldung204 ⟨2010, 8, 1⟩ .beschluss).isSome ∧ (anmeldung204 ⟨2010, 7, 31⟩ .beschluss).isNone ∧
     (abwicklungFindetStatt205 ⟨2010, 8, 1⟩ true false).isSome ∧ (abwicklungFindetStatt205 ⟨2010, 7, 31⟩ true false).isNone ∧
     (abwickler206 ⟨2009, 8, 1⟩ true).isSome ∧ (abwickler206 ⟨2009, 7, 31⟩ true).isNone ∧

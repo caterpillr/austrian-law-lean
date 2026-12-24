@@ -33,6 +33,7 @@ Die übrigen zwei Treffer sind nicht zitiert.
 
 **Wortlautfragen (§ 174):**
 
+* **Was zu veröffentlichen ist (§ 174 Abs 2 Satz 3):** ‚Ein Hinweis auf den Beschluß und die Erklärung sind zu veröffentlichen.‘ Wegen ‚sind‘ liest das Modell zwei Gegenstände, den Hinweis auf den Beschluss und die Erklärung selbst. Die zweite Lesart (nur ein Hinweis auf Beschluss und Erklärung) passt nicht zur Mehrzahl, wird aber nicht ausgeschlossen.
 * **Beginn der fünf Jahre:** Abs 2 sagt nur, dass eine Ermächtigung höchstens für fünf Jahre erteilt werden kann, nicht ab wann (anders § 169: ab Eintragung). `ermaechtigungsdauer174` prüft nur die Dauer und rechnet kein Ende.
 * **Fünf Jahre nur für Wandelschuldverschreibungen:** Für Gewinnschuldverschreibungen und Genussrechte nennt das Gesetz keine Höchstdauer.
 
@@ -43,10 +44,10 @@ Eine Wandelschuldverschreibung ist ein Wertpapier über ein Darlehen an die Gese
 * **Nur die Hauptversammlung (`ohne_beschluss_unzulaessig174`):** Die Ausgabe braucht einen Beschluss der Hauptversammlung, auch bei Genussrechten.
 * **Mehrheit änderbar (`mehrheit174_andere`):** Anders als beim genehmigten Kapital darf die Satzung hier auch eine kleinere Kapitalmehrheit vorsehen.
 * **Fünf Jahre (`dauer174_nur_wandel`):** Die Ermächtigung des Vorstands für Wandelschuldverschreibungen ist auf fünf Jahre begrenzt.
-* **Erklärung binnen eines Monats:** Nach jedem Geschäftsjahr muss der Vorstand bei Gericht hinterlegen, in welchem Umfang er Wandelschuldverschreibungen ausgegeben hat (`erklaerungsfrist174`).
+* **Erklärung binnen eines Monats:** Nach jedem Geschäftsjahr muss der Vorstand bei Gericht hinterlegen, in welchem Umfang er Wandelschuldverschreibungen ausgegeben hat; veröffentlicht werden ein Hinweis auf den Beschluss und die Erklärung (`erklaerung_und_veroeffentlichung174`).
 * **Bezugsrecht:** Die Aktionäre haben ein Vorrecht auf den Bezug; ausgeschlossen werden kann es nur wie bei neuen Aktien (§ 153).
 
-**Annahmen:** (1) Die Ermächtigung des Vorstands durch die Hauptversammlung genügt als Beschluss für die Ausgabe. (2) Die Monatsfrist rückt über ein freies Ende nach Art 5 EuFrÜb. (3) Gelesen ist nur die Fassung ab 1. August 2009.
+**Annahmen:** (1) Die Ermächtigung des Vorstands durch die Hauptversammlung genügt als Beschluss für die Ausgabe. (2) Die Monatsfrist rückt für eine Erklärung im Zivilrecht nach `Regel.zivilrecht` über ein freies Ende; der Rahmen ist Eingabe. (3) Gelesen ist nur die Fassung ab 1. August 2009.
 
 ## Nicht modelliert
 
@@ -102,30 +103,33 @@ def ermaechtigungsdauer174 (tag : Datum) (t : Titel174) (monate : Nat) : Option 
   gelesen tag
     (if t = .wandelschuldverschreibung ∧ 60 < monate then .ausgeschlossen else .nichtGeregelt)
 
-/-- Was nach der Ausgabe von Wandelschuldverschreibungen bei Gericht zu hinterlegen und zu veröffentlichen ist. -/
-structure Hinterlegung174 where
-  /-- Den Beschluss hinterlegen Vorstand und Vorsitzender des Aufsichtsrats oder dessen Stellvertreter. -/
-  beschlussDurchVorstandUndVorsitz : Bool
-  /-- Die Erklärung über den Umfang hinterlegt der Vorstand. -/
-  erklaerungDurchVorstand : Bool
-  /-- Ein Hinweis auf Beschluss und Erklärung ist zu veröffentlichen. -/
-  hinweisVeroeffentlichen : Bool
+/-- Was nach § 174 Abs 2 Satz 3 zu veröffentlichen ist. -/
+inductive Veroeffentlichung174 where
+  | hinweisAufBeschluss
+  | erklaerung
   deriving DecidableEq
 
-/-- **§ 174 Abs 2 Satz 2 und 3:** Nur bei Wandelschuldverschreibungen (`none` bei anderen Titeln).
+/-- Die Erklärung über den Umfang der Ausgabe und was dazu zu veröffentlichen ist. -/
+structure Erklaerung174 where
+  /-- Letzter Tag, die Erklärung zu hinterlegen. -/
+  frist : Ende
+  /-- Nach dem Wortlaut (‚sind zu veröffentlichen‘) beides. -/
+  veroeffentlichen : List Veroeffentlichung174
+  deriving DecidableEq
+
+/-- **§ 174 Abs 2 Satz 2 und 3:** Nur bei Wandelschuldverschreibungen (`some none` bei anderen Titeln): Der Vorstand hat spätestens
+    innerhalb eines Monats nach Ablauf des Geschäftsjahres (`geschaeftsjahrEnde` ist sein letzter Tag) eine Erklärung über den
+    Umfang zu hinterlegen; den Beschluss hinterlegen Vorstand und Vorsitzender des Aufsichtsrats oder dessen Stellvertreter. Ein
+    Hinweis auf den Beschluss und die Erklärung sind zu veröffentlichen. `rahmen` verschiebt ein freies Ende der Frist; für eine
+    Erklärung im Zivilrecht ist das `Regel.zivilrecht`.
     @key 10002070/p174/abs2/satz2
     @key 10002070/p174/abs2/satz3 -/
-def hinterlegung174 (tag : Datum) (t : Titel174) : Option (Option Hinterlegung174) :=
-  gelesen tag
+def erklaerung174 (k : Fristkalender) (rahmen : Regel) (t : Titel174) (geschaeftsjahrEnde : Datum) : Option (Option Erklaerung174) :=
+  gelesen geschaeftsjahrEnde
     (if t = .wandelschuldverschreibung then
-      some { beschlussDurchVorstandUndVorsitz := true, erklaerungDurchVorstand := true, hinweisVeroeffentlichen := true }
+      some { frist := rahmen.ende k (Datum.plusMonate geschaeftsjahrEnde 1).toTag,
+             veroeffentlichen := [.hinweisAufBeschluss, .erklaerung] }
      else none)
-
-/-- **§ 174 Abs 2 Satz 2 (Frist):** Spätestens innerhalb eines Monats nach Ablauf des Geschäftsjahres (`geschaeftsjahrEnde` ist
-    sein letzter Tag).
-    @key 10002070/p174/abs2/satz2 -/
-def erklaerungsfrist174 (k : Fristkalender) (geschaeftsjahrEnde : Datum) : Option Ende :=
-  gelesen geschaeftsjahrEnde (Regel.zivilrecht.ende k (Datum.plusMonate geschaeftsjahrEnde 1).toTag)
 
 /-- **§ 174 Abs 4:** Haben die Aktionäre ein Bezugsrecht? Ja, soweit es nicht nach § 153 wirksam ausgeschlossen ist.
     @key 10002070/p174/abs4 -/
@@ -155,18 +159,21 @@ theorem fassung_grenztage174 :
     (ausgabeZulaessig174 ⟨2009, 8, 1⟩ true).isSome ∧ (ausgabeZulaessig174 ⟨2009, 7, 31⟩ true).isNone ∧
     (beschlussAusgabe174 ⟨2009, 8, 1⟩ none 3 4 [] .ja).isSome ∧ (beschlussAusgabe174 ⟨2009, 7, 31⟩ none 3 4 [] .ja).isNone ∧
     (ermaechtigungsdauer174 ⟨2009, 8, 1⟩ .genussrecht 1).isSome ∧ (ermaechtigungsdauer174 ⟨2009, 7, 31⟩ .genussrecht 1).isNone ∧
-    (hinterlegung174 ⟨2009, 8, 1⟩ .genussrecht).isSome ∧ (hinterlegung174 ⟨2009, 7, 31⟩ .genussrecht).isNone ∧
-    (erklaerungsfrist174 Grundlagen.Fristende.kalender2026 ⟨2009, 8, 1⟩).isSome ∧
-    (erklaerungsfrist174 Grundlagen.Fristende.kalender2026 ⟨2009, 7, 31⟩).isNone ∧
+    (erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .genussrecht ⟨2009, 8, 1⟩).isSome ∧
+    (erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .genussrecht ⟨2009, 7, 31⟩).isNone ∧
     (bezugsrecht174 ⟨2009, 8, 1⟩ .nein).isSome ∧ (bezugsrecht174 ⟨2009, 7, 31⟩ .nein).isNone := by decide
 
-/-- Hinterlegt wird nur bei Wandelschuldverschreibungen; die Erklärung läuft einen Monat ab Jahresende (30. Juni 2026). -/
-theorem hinterlegung_und_frist174 :
-    hinterlegung174 ⟨2026, 1, 2⟩ .wandelschuldverschreibung
-      = some (some { beschlussDurchVorstandUndVorsitz := true, erklaerungDurchVorstand := true, hinweisVeroeffentlichen := true }) ∧
-    hinterlegung174 ⟨2026, 1, 2⟩ .gewinnschuldverschreibung = some none ∧ hinterlegung174 ⟨2026, 1, 2⟩ .genussrecht = some none ∧
-    (erklaerungsfrist174 Grundlagen.Fristende.kalender2026 ⟨2026, 6, 30⟩).map (fun e => (e.rechtzeitig (Datum.toTag ⟨2026, 7, 30⟩),
-      e.rechtzeitig (Datum.toTag ⟨2026, 7, 31⟩))) = some (.ja, .nein) := by decide
+/-- Eine Erklärung gibt es nur bei Wandelschuldverschreibungen; sie läuft einen Monat ab Jahresende (30. Juni 2026), und
+    veröffentlicht werden der Hinweis auf den Beschluss und die Erklärung. -/
+theorem erklaerung_und_veroeffentlichung174 :
+    erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .gewinnschuldverschreibung ⟨2026, 6, 30⟩ = some none ∧
+    erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .genussrecht ⟨2026, 6, 30⟩ = some none ∧
+    (erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .wandelschuldverschreibung ⟨2026, 6, 30⟩).map
+        (fun o => o.map (fun e => (e.frist.rechtzeitig (Datum.toTag ⟨2026, 7, 30⟩),
+          e.frist.rechtzeitig (Datum.toTag ⟨2026, 7, 31⟩), e.veroeffentlichen)))
+      = some (some (.ja, .nein, [.hinweisAufBeschluss, .erklaerung])) ∧
+    (erklaerung174 Grundlagen.Fristende.kalender2026 .art5 .wandelschuldverschreibung ⟨2026, 8, 31⟩).map
+        (fun o => o.map (fun e => e.frist.rechtzeitig (Datum.toTag ⟨2026, 10, 1⟩))) = some (some .nein) := by decide
 
 /-- Kein Bezugsrecht nur, wenn es wirksam ausgeschlossen ist. -/
 theorem bezugsrecht_bis_zum_ausschluss174 :

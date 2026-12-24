@@ -46,13 +46,14 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze für die Paragrafen: �
 * §§ 182 und 183, OGH **RS0130088** (`ECLI:AT:OGH0002:2015:RS0130088`): »Die Rechtsfolge der Gesetzwidrigkeit einer nicht entsprechend § 183 AktG durchgeführten vereinfachten Kapitalherabsetzung ist nicht die Nichtigkeit, sondern die bloße Anfechtbarkeit.« Eingerechnet: `andere_gesetzesverletzung_nicht_nichtig199`.
 * § 200 Abs 1, OGH **RS0049489** (`ECLI:AT:OGH0002:1984:RS0049489`): Die Eintragung ersetzt die fehlende oder mangelhafte Beurkundung voll, sofort und gegenüber jedem. Eingerechnet: `heilung200`.
 * § 200 Abs 2, OGH **RS0080305** (`ECLI:AT:OGH0002:1995:RS0080305`): »Nach Ablauf der im § 200 Abs 2 erster Satz AktG normierten Ausschlußfrist kann sich auf die frühere Nichtigkeit grundsätzlich niemand mehr, also auch nicht die Gesellschaft neu stützen«.
-* § 201, OGH **RS0114611** (`ECLI:AT:OGH0002:2000:RS0114611`): Ein nichtiger Beschluss ist auch ohne gerichtliche Feststellung nichtig; jeder Beteiligte kann das einredeweise geltend machen. Der anfechtbare Beschluss ist dagegen zunächst wirksam. Eingerechnet: `klageBefugtNichtigkeit201`.
+* § 201, OGH **RS0114611** (`ECLI:AT:OGH0002:2000:RS0114611`): Ein nichtiger Beschluss ist auch ohne gerichtliche Feststellung nichtig; jeder Beteiligte kann das einredeweise geltend machen. Der anfechtbare Beschluss ist dagegen zunächst wirksam. Nicht gerechnet: Die Einrede steht ohne Voraussetzung offen.
 
 ## Spannungen
 
 **Wortlautfragen (§§ 199 und 200):**
 
 * **Teilnichtigkeit:** Ob die Nichtigkeit nur einen Teil eines Beschlusses erfasst, regelt der Text nicht; nicht gerechnet.
+* **Anhängige Klage (§ 200 Abs 2, § 202 Abs 2):** Ob eine vor Fristablauf erhobene Klage nach Fristablauf noch durchdringt, sagt der Text nicht. OGH RS0080305 sagt, nach Ablauf könne sich niemand mehr auf die frühere Nichtigkeit »neu stützen«; über die anhängige Klage sagt er nichts, darum `offen`.
 * **Sonderfälle und Heilung:** § 200 nennt für die Nichtigkeit nach §§ 159 Abs 6, 181, 188 Abs 3, 189 Abs 2 und 268 UGB keine Heilung; `heilung200` gibt dafür `nein`.
 
 ## Befunde
@@ -61,15 +62,16 @@ Ein nichtiger Beschluss wirkt von Anfang an nicht, niemand muss ihn erst anfecht
 
 * **Nur in den genannten Fällen (`andere_gesetzesverletzung_nicht_nichtig199`):** Verletzt ein Beschluss das Gesetz in anderer Weise oder die Satzung, ist er nur anfechtbar.
 * **Falsche Einberufung (`universalversammlung_heilt_einberufung199`):** Fehler der Einberufung machen nichtig, außer alle Aktionäre sind bei einer nicht börsenotierten Gesellschaft anwesend und niemand widerspricht.
-* **Heilung durch Eintragung (`beurkundung_heilt_sofort200`, `heilung_erst_nach_drei_jahren200`):** Ein Beurkundungsfehler heilt mit der Eintragung sofort; Einberufungs-, Inhalts- und Sittenverstöße erst drei Jahre nach der Eintragung. Ohne Eintragung heilt nichts.
+* **Heilung durch Eintragung (`beurkundung_heilt_sofort200`, `heilung_erst_nach_drei_jahren200`):** Ein Beurkundungsfehler heilt mit der Eintragung sofort; Einberufungs-, Inhalts- und Sittenverstöße erst drei Jahre nach der Eintragung. Durch Zeitablauf heilt ohne Eintragung nichts. Ist bei Fristablauf eine rechtzeitig erhobene Klage anhängig, ist offen, ob sie noch durchdringt (`anhaengige_klage_offen200`).
 * **Löschung bleibt möglich:** Auch nach Heilung kann das Gericht einen Beschluss im öffentlichen Interesse von Amts wegen löschen.
-* **Keine Frist für die Klage (`keine_frist_fuer_nichtigkeitsklage201`):** Anders als die Anfechtung ist die Nichtigkeitsklage an keine Monatsfrist gebunden.
+* **Klage gegen die Gesellschaft (`nichtigkeitsklage_vertretung201`):** Die Monatsfrist der Anfechtung ist für die Nichtigkeitsklage nicht mitverwiesen, Grenzen setzt nur die Heilung. Vertreten wird die Gesellschaft wie bei der Anfechtung.
 * **Jahresabschluss (`jahresabschluss_heilung_nur_z1_202`):** Den von Vorstand und Aufsichtsrat festgestellten Jahresabschluss macht nur ein kurzer Katalog nichtig; der Mitwirkungsfehler heilt sechs Monate nach der Einreichung zum Firmenbuch.
 
-**Annahmen:** (1) Die Fristen von drei Jahren und sechs Monaten laufen bloß ab; ein freies Ende verschiebt sie nicht. (2) Die Eingaben, ob ein Inhalt das Wesen der Aktiengesellschaft, Gläubigerschutzvorschriften oder die guten Sitten verletzt, sind Bewertungen ohne Voreinstellung. (3) Gelesen ist nur die Fassung ab 1. August 2009.
+**Annahmen:** (0) Die Änderungen des Aktienrechts-Änderungsgesetzes 2009 an § 199 Abs 1 und § 200 Abs 1 und 3 gelten nicht für Hauptversammlungen, die vor dem 1. August 2009 einberufen wurden (§ 262 Abs 16); den Tag der Einberufung kennt das Modul nicht. (1) Die Fristen von drei Jahren und sechs Monaten laufen bloß ab; ein freies Ende verschiebt sie nicht. (2) Die Eingaben, ob ein Inhalt das Wesen der Aktiengesellschaft, Gläubigerschutzvorschriften oder die guten Sitten verletzt, sind Bewertungen ohne Voreinstellung. (3) Gelesen ist nur die Fassung ab 1. August 2009.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p201/abs1/satz2: Die Nichtigkeit kann auch durch Einrede geltend gemacht werden; eine Erlaubnis ohne Voraussetzung, die kein Ergebnis ändert.
 * @nicht-modelliert p201/abs2/satz1: Verbindung mehrerer Nichtigkeitsprozesse durch das Gericht.
 * @nicht-modelliert p201/abs2/satz2: Erlaubnis zur Verbindung von Nichtigkeits- und Anfechtungsprozessen.
 * @nicht-modelliert p202/abs3: Verweisung auf § 201; dieselbe Regel wie dort.
@@ -77,14 +79,14 @@ Ein nichtiger Beschluss wirkt von Anfang an nicht, niemand muss ihn erst anfecht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 199–202 AktG, OGH RS0049464, RS0130088, RS0049489, RS0114611 | `andere_gesetzesverletzung_nicht_nichtig199`, `universalversammlung_heilt_einberufung199`, `beurkundung_heilt_sofort200`, `heilung_erst_nach_drei_jahren200`, `keine_frist_fuer_nichtigkeitsklage201`, `jahresabschluss_heilung_nur_z1_202`
+-- Modultabelle: §§ 199–202 AktG, OGH RS0049464, RS0130088, RS0049489, RS0080305 | `andere_gesetzesverletzung_nicht_nichtig199`, `universalversammlung_heilt_einberufung199`, `beurkundung_heilt_sofort200`, `heilung_erst_nach_drei_jahren200`, `anhaengige_klage_offen200`, `jahresabschluss_heilung_nur_z1_202`
 
 namespace AustrianLawLean.AktG.Nichtigkeit199
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.AktG.Anfechtung195 (Klaeger196)
+open AustrianLawLean.AktG.Anfechtung195 (Klaeger196 Vertretung197 klageGegenGesellschaft197)
 
 /-- Erster Tag der gelesenen Fassungen der §§ 199 bis 202. -/
 def ab199 : Datum := ⟨2009, 8, 1⟩
@@ -143,22 +145,26 @@ inductive Grund200 where
 
 /-- **§ 200 Abs 1 bis 3:** Kann die Nichtigkeit am Tag `tag` nicht mehr geltend gemacht werden? Beurkundungsfehler: mit der
     Eintragung. Einberufung, Inhalt, Sitten: drei Jahre nach der Eintragung. Zustellfehler der Ladung außerdem, wenn der nicht
-    geladene Aktionär genehmigt. `eintragung = none`: nicht eingetragen.
+    geladene Aktionär genehmigt. `eintragung = none`: nicht eingetragen. `klageAnhaengig`: Eine Nichtigkeitsklage wurde vor Ablauf
+    der Frist erhoben und ist am Tag `tag` noch anhängig; dann sagt der Text nicht, ob die Frist sie trifft (`offen`; OGH RS0080305
+    sagt nur, dass sich nach Fristablauf niemand mehr neu darauf stützen kann).
     @key 10002070/p200/abs1
     @key 10002070/p200/abs2/satz1
     @key 10002070/p200/abs3 -/
-def heilung200 (g : Grund200) (eintragung : Option Datum) (tag : Datum) (genehmigtDurchNichtGeladenen : Bool) : Option Wertung :=
+def heilung200 (g : Grund200) (eintragung : Option Datum) (tag : Datum) (genehmigtDurchNichtGeladenen klageAnhaengig : Bool) :
+    Option Wertung :=
   gelesen tag
     (let dreiJahre := match eintragung with
       | some e => Datum.lt (Datum.plusJahre e 3) tag
       | none => false
-     Wertung.ofBool (match g with
-      | .beurkundung => match eintragung with
+     let zeitablauf : Wertung := if dreiJahre then (if klageAnhaengig then .offen else .ja) else .nein
+     match g with
+      | .beurkundung => Wertung.ofBool (match eintragung with
         | some e => Datum.le e tag
-        | none => false
-      | .einberufung zustell => dreiJahre || (zustell && genehmigtDurchNichtGeladenen)
-      | .inhalt => dreiJahre
-      | .sonderfall => false))
+        | none => false)
+      | .einberufung zustell => (Wertung.ofBool (zustell && genehmigtDurchNichtGeladenen)).oder zeitablauf
+      | .inhalt => zeitablauf
+      | .sonderfall => .nein)
 
 /-- **§ 200 Abs 2 Satz 2:** Ist eine Löschung von Amts wegen noch möglich? Bei Verletzung zwingender Vorschriften im öffentlichen
     Interesse; die Zeit schließt sie nicht aus.
@@ -168,43 +174,26 @@ def loeschungVonAmtsWegen200 (tag : Datum) (zwingendVerletzt imOeffentlichenInte
 
 /-! ## Klage und Einrede (§ 201) -/
 
-/-- Wer die Nichtigkeit geltend machen kann. -/
-structure Geltendmachung201 where
-  /-- Durch die in § 201 geregelte Klage gegen die Gesellschaft. -/
+/-- Die Nichtigkeitsklage gegen die Gesellschaft. -/
+structure Nichtigkeitsklage201 where
+  /-- Steht die in § 201 geregelte Klage offen? -/
   klage : Ausgang
-  /-- Durch Einrede. -/
-  einrede : Ausgang
+  /-- Wer die Gesellschaft vertritt (nur bei offener Klage). -/
+  vertretung : Option Vertretung197
   deriving DecidableEq
 
-/-- **§ 201 Abs 1:** Die Klage nach den sinngemäß geltenden Regeln steht einem Aktionär, dem Vorstand und jedem Mitglied des
+/-- **§ 201 Abs 1 Satz 1:** Die Klage auf Feststellung der Nichtigkeit steht einem Aktionär, dem Vorstand und jedem Mitglied des
     Vorstands oder Aufsichtsrats offen; ob andere auf Feststellung klagen können, sagt der Satz nicht (`nichtGeregelt`, kein
-    Umkehrschluss). Die Einrede steht offen.
-    @key 10002070/p201/abs1/satz1
-    @key 10002070/p201/abs1/satz2 -/
-def klageBefugtNichtigkeit201 (tag : Datum) (k : Klaeger196) : Option Geltendmachung201 :=
-  gelesen tag
-    { klage := match k with
-        | .aktionaer .. | .vorstand | .organmitglied _ => .besteht
-        | .anderer => .nichtGeregelt
-      einrede := .besteht }
-
-/-- Vorschriften über die Anfechtungsklage, die § 201 nennen könnte. -/
-inductive Vorschrift201 where
-  | p197abs1
-  | p197abs2satz1
-  | p197abs2satz2und3
-  | p197abs3
-  | p197abs4bis6
-  | p198
-
-/-- **§ 201 Abs 1 Satz 1:** Gilt die Vorschrift für die Nichtigkeitsklage sinngemäß? Die Monatsfrist (§ 197 Abs 2 Satz 1) und die
-    Regeln zur Verbindung (§ 197 Abs 3) sind nicht genannt.
+    Umkehrschluss). Sinngemäß gilt § 197 Abs 2 Sätze 2 und 3: Die Klage richtet sich gegen die Gesellschaft, klagt der Vorstand,
+    vertritt sie der Aufsichtsrat (`klageGegenGesellschaft197`). Sinngemäß gelten auch § 197 Abs 1, 4 bis 6 und § 198
+    (`Anfechtung195`); die Monatsfrist (§ 197 Abs 2 Satz 1) ist nicht genannt.
     @key 10002070/p201/abs1/satz1 -/
-def giltBeiNichtigkeit201 (tag : Datum) (v : Vorschrift201) : Option Bool :=
+def nichtigkeitsklage201 (tag : Datum) (k : Klaeger196) : Option Nichtigkeitsklage201 :=
   gelesen tag
-    (match v with
-      | .p197abs1 | .p197abs2satz2und3 | .p197abs4bis6 | .p198 => true
-      | .p197abs2satz1 | .p197abs3 => false)
+    (match k with
+      | .vorstand => { klage := .besteht, vertretung := (klageGegenGesellschaft197 tag true true).map (·.2) }
+      | .aktionaer .. | .organmitglied _ => { klage := .besteht, vertretung := (klageGegenGesellschaft197 tag true false).map (·.2) }
+      | .anderer => { klage := .nichtGeregelt, vertretung := none })
 
 /-! ## Jahresabschluss (§ 202) -/
 
@@ -220,13 +209,15 @@ def jahresabschlussNichtig202 (tag : Datum) (mitwirkungFehlt wesenOderSchutzvors
   gelesen tag (mitwirkungFehlt.oder (wesenOderSchutzvorschrift.oder (sittenwidrig.oder keinePruefung)))
 
 /-- **§ 202 Abs 2:** Nur die Nichtigkeit wegen fehlender Mitwirkung heilt: sechs Monate nach der Einreichung der Veröffentlichung
-    zum Firmenbuch.
+    zum Firmenbuch. Ist eine vor Fristablauf erhobene Klage noch anhängig (`klageAnhaengig`), ist es `offen` (wie bei § 200).
     @key 10002070/p202/abs2 -/
-def heilungJahresabschluss202 (mitwirkungsfehler : Bool) (eingereicht : Option Datum) (tag : Datum) : Option Wertung :=
+def heilungJahresabschluss202 (mitwirkungsfehler : Bool) (eingereicht : Option Datum) (tag : Datum) (klageAnhaengig : Bool) :
+    Option Wertung :=
   gelesen tag
-    (Wertung.ofBool (mitwirkungsfehler && match eingereicht with
+    (let abgelaufen := mitwirkungsfehler && match eingereicht with
       | some e => Datum.lt (Datum.plusMonate e 6) tag
-      | none => false))
+      | none => false
+     if abgelaufen then (if klageAnhaengig then .offen else .ja) else .nein)
 
 /-! ## Befunde als Sätze -/
 
@@ -241,44 +232,51 @@ theorem universalversammlung_heilt_einberufung199 :
 
 /-- Am Tag der Eintragung ist der Beurkundungsfehler geheilt, ohne Eintragung nie. -/
 theorem beurkundung_heilt_sofort200 :
-    heilung200 .beurkundung (some ⟨2026, 3, 5⟩) ⟨2026, 3, 5⟩ false = some .ja ∧
-      heilung200 .beurkundung (some ⟨2026, 3, 5⟩) ⟨2026, 3, 4⟩ false = some .nein ∧
-      heilung200 .beurkundung none ⟨2040, 1, 1⟩ true = some .nein := by decide
+    heilung200 .beurkundung (some ⟨2026, 3, 5⟩) ⟨2026, 3, 5⟩ false false = some .ja ∧
+      heilung200 .beurkundung (some ⟨2026, 3, 5⟩) ⟨2026, 3, 4⟩ false false = some .nein ∧
+      heilung200 .beurkundung none ⟨2040, 1, 1⟩ true false = some .nein := by decide
 
 /-- Drei Jahre genau genügen noch nicht, der Tag danach schon; ohne Eintragung heilt nichts, die Genehmigung nur den Zustellfehler. -/
 theorem heilung_erst_nach_drei_jahren200 :
-    heilung200 .inhalt (some ⟨2026, 3, 5⟩) ⟨2029, 3, 5⟩ false = some .nein ∧
-      heilung200 .inhalt (some ⟨2026, 3, 5⟩) ⟨2029, 3, 6⟩ false = some .ja ∧
-      heilung200 .inhalt none ⟨2040, 1, 1⟩ false = some .nein ∧
-      heilung200 (.einberufung true) none ⟨2026, 3, 5⟩ true = some .ja ∧
-      heilung200 (.einberufung false) none ⟨2026, 3, 5⟩ true = some .nein ∧
-      heilung200 .sonderfall (some ⟨2026, 3, 5⟩) ⟨2040, 1, 1⟩ true = some .nein := by decide
+    heilung200 .inhalt (some ⟨2026, 3, 5⟩) ⟨2029, 3, 5⟩ false false = some .nein ∧
+      heilung200 .inhalt (some ⟨2026, 3, 5⟩) ⟨2029, 3, 6⟩ false false = some .ja ∧
+      heilung200 .inhalt none ⟨2040, 1, 1⟩ false false = some .nein ∧
+      heilung200 (.einberufung true) none ⟨2026, 3, 5⟩ true false = some .ja ∧
+      heilung200 (.einberufung false) none ⟨2026, 3, 5⟩ true false = some .nein ∧
+      heilung200 .sonderfall (some ⟨2026, 3, 5⟩) ⟨2040, 1, 1⟩ true false = some .nein := by decide
 
-/-- Aktionäre, Vorstand und Organmitglieder können klagen; über andere sagt § 201 nichts, die Einrede steht auch ihnen offen. -/
-theorem klage_und_einrede201 :
-    klageBefugtNichtigkeit201 ⟨2026, 1, 2⟩ .vorstand = some { klage := .besteht, einrede := .besteht } ∧
-      klageBefugtNichtigkeit201 ⟨2026, 1, 2⟩ (.organmitglied .nein) = some { klage := .besteht, einrede := .besteht } ∧
-      klageBefugtNichtigkeit201 ⟨2026, 1, 2⟩ .anderer = some { klage := .nichtGeregelt, einrede := .besteht } := by decide
+/-- Klagt der Vorstand, vertritt der Aufsichtsrat die Gesellschaft, sonst Vorstand und Aufsichtsrat; über andere sagt § 201 nichts. -/
+theorem nichtigkeitsklage_vertretung201 :
+    nichtigkeitsklage201 ⟨2026, 1, 2⟩ .vorstand = some { klage := .besteht, vertretung := some .aufsichtsrat } ∧
+      nichtigkeitsklage201 ⟨2026, 1, 2⟩ (.organmitglied .nein)
+        = some { klage := .besteht, vertretung := some .vorstandUndAufsichtsrat } ∧
+      nichtigkeitsklage201 ⟨2026, 1, 2⟩ .anderer = some { klage := .nichtGeregelt, vertretung := none } := by decide
 
-/-- Die Monatsfrist gilt für die Nichtigkeitsklage nicht. -/
-theorem keine_frist_fuer_nichtigkeitsklage201 : giltBeiNichtigkeit201 ⟨2026, 1, 2⟩ .p197abs2satz1 = some false := by decide
+/-- Eine vor Fristablauf erhobene, noch anhängige Klage macht die Heilung nach Fristablauf offen, sonst nichts. -/
+theorem anhaengige_klage_offen200 :
+    heilung200 .inhalt (some ⟨2026, 3, 5⟩) ⟨2029, 3, 6⟩ false true = some .offen ∧
+      heilung200 .inhalt (some ⟨2026, 3, 5⟩) ⟨2029, 3, 5⟩ false true = some .nein ∧
+      heilung200 (.einberufung true) (some ⟨2026, 3, 5⟩) ⟨2029, 3, 6⟩ true true = some .ja ∧
+      heilung200 (.einberufung false) (some ⟨2026, 3, 5⟩) ⟨2029, 3, 6⟩ true true = some .offen ∧
+      heilung200 .beurkundung (some ⟨2026, 3, 5⟩) ⟨2026, 3, 6⟩ false true = some .ja ∧
+      heilungJahresabschluss202 true (some ⟨2026, 3, 5⟩) ⟨2026, 9, 6⟩ true = some .offen ∧
+      heilungJahresabschluss202 true (some ⟨2026, 3, 5⟩) ⟨2026, 9, 5⟩ true = some .nein := by decide
 
 /-- Beim Jahresabschluss heilt nur der Mitwirkungsfehler, sechs Monate nach der Einreichung. -/
 theorem jahresabschluss_heilung_nur_z1_202 :
-    heilungJahresabschluss202 true (some ⟨2026, 3, 5⟩) ⟨2026, 9, 5⟩ = some .nein ∧
-      heilungJahresabschluss202 true (some ⟨2026, 3, 5⟩) ⟨2026, 9, 6⟩ = some .ja ∧
-      heilungJahresabschluss202 false (some ⟨2026, 3, 5⟩) ⟨2040, 1, 1⟩ = some .nein := by decide
+    heilungJahresabschluss202 true (some ⟨2026, 3, 5⟩) ⟨2026, 9, 5⟩ false = some .nein ∧
+      heilungJahresabschluss202 true (some ⟨2026, 3, 5⟩) ⟨2026, 9, 6⟩ false = some .ja ∧
+      heilungJahresabschluss202 false (some ⟨2026, 3, 5⟩) ⟨2040, 1, 1⟩ false = some .nein := by decide
 
 /-- Beide Grenztage der gelesenen Fassungen. -/
 theorem fassung_grenztage199 :
     (nichtig199 ⟨2009, 8, 1⟩ keineGruende199).isSome ∧ (nichtig199 ⟨2009, 7, 31⟩ keineGruende199).isNone ∧
-    (heilung200 .inhalt none ⟨2009, 8, 1⟩ false).isSome ∧ (heilung200 .inhalt none ⟨2009, 7, 31⟩ false).isNone ∧
+    (heilung200 .inhalt none ⟨2009, 8, 1⟩ false false).isSome ∧ (heilung200 .inhalt none ⟨2009, 7, 31⟩ false false).isNone ∧
     (loeschungVonAmtsWegen200 ⟨2009, 8, 1⟩ .ja .ja).isSome ∧ (loeschungVonAmtsWegen200 ⟨2009, 7, 31⟩ .ja .ja).isNone ∧
-    (klageBefugtNichtigkeit201 ⟨2009, 8, 1⟩ .vorstand).isSome ∧ (klageBefugtNichtigkeit201 ⟨2009, 7, 31⟩ .vorstand).isNone ∧
-    (giltBeiNichtigkeit201 ⟨2009, 8, 1⟩ .p198).isSome ∧ (giltBeiNichtigkeit201 ⟨2009, 7, 31⟩ .p198).isNone ∧
+    (nichtigkeitsklage201 ⟨2009, 8, 1⟩ .vorstand).isSome ∧ (nichtigkeitsklage201 ⟨2009, 7, 31⟩ .vorstand).isNone ∧
     (jahresabschlussNichtig202 ⟨2009, 8, 1⟩ .ja .ja .ja .ja).isSome ∧
     (jahresabschlussNichtig202 ⟨2009, 7, 31⟩ .ja .ja .ja .ja).isNone ∧
-    (heilungJahresabschluss202 true none ⟨2009, 8, 1⟩).isSome ∧ (heilungJahresabschluss202 true none ⟨2009, 7, 31⟩).isNone := by decide
+    (heilungJahresabschluss202 true none ⟨2009, 8, 1⟩ false).isSome ∧ (heilungJahresabschluss202 true none ⟨2009, 7, 31⟩ false).isNone := by decide
 
 /-- Jeder Grund allein genügt. -/
 theorem jeder_grund_allein199 :
@@ -293,17 +291,15 @@ theorem jeder_grund_allein199 :
     jahresabschlussNichtig202 ⟨2026, 1, 2⟩ .nein .nein .nein .ja = some .ja ∧
     jahresabschlussNichtig202 ⟨2026, 1, 2⟩ .nein .nein .nein .nein = some .nein := by decide
 
-/-- Löschung braucht beides; die Regeln, die sinngemäß gelten; ohne Einreichung keine Heilung. -/
-theorem loeschung_verweisung_und_einreichung :
+/-- Löschung braucht beides; ohne Einreichung keine Heilung. -/
+theorem loeschung_und_einreichung :
     loeschungVonAmtsWegen200 ⟨2026, 1, 2⟩ .ja .nein = some .nein ∧ loeschungVonAmtsWegen200 ⟨2026, 1, 2⟩ .ja .ja = some .ja ∧
-    giltBeiNichtigkeit201 ⟨2026, 1, 2⟩ .p197abs1 = some true ∧ giltBeiNichtigkeit201 ⟨2026, 1, 2⟩ .p197abs2satz2und3 = some true ∧
-    giltBeiNichtigkeit201 ⟨2026, 1, 2⟩ .p197abs4bis6 = some true ∧ giltBeiNichtigkeit201 ⟨2026, 1, 2⟩ .p198 = some true ∧
-    giltBeiNichtigkeit201 ⟨2026, 1, 2⟩ .p197abs3 = some false ∧
-    heilungJahresabschluss202 true none ⟨2040, 1, 1⟩ = some .nein := by decide
+    heilungJahresabschluss202 true none ⟨2040, 1, 1⟩ false = some .nein := by decide
 
 /-- Auch ein Aktionär kann auf Feststellung der Nichtigkeit klagen. -/
 theorem aktionaer_klagebefugt201 (a b c d e f g : Bool) :
-    klageBefugtNichtigkeit201 ⟨2026, 1, 2⟩ (.aktionaer a b c d e f g) = some { klage := .besteht, einrede := .besteht } := by
+    nichtigkeitsklage201 ⟨2026, 1, 2⟩ (.aktionaer a b c d e f g)
+      = some { klage := .besteht, vertretung := some .vorstandUndAufsichtsrat } := by
   cases a <;> rfl
 
 end AustrianLawLean.AktG.Nichtigkeit199

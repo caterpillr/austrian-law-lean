@@ -2205,6 +2205,19 @@
       "dateien": [
         "AustrianLawLean/AktG/VereinfachteHerabsetzung182.lean"
       ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR12027345",
+      "hash": "sha256:2540bdf00d7cba40826feb741358bb082ddd9c64f91c708301c57aeb2425c7c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/AktG/Anfechtung195.lean"
+      ]
     }
   ],
   "judikatur": [
