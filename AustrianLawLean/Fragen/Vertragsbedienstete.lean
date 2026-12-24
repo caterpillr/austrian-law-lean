@@ -5,7 +5,7 @@ import AustrianLawLean.SbgLVBG.Kuendigung
 /-!
 # Fragen: Landes-Vertragsbedienstete (Kündigung, Frist, Probe, Entlassung)
 
-Beispielfragen an die Module `NOeLVBG.Kuendigung` und `OoeLVBG.Kuendigung`. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an die Module `NOeLVBG.Kuendigung`, `OoeLVBG.Kuendigung` und `SbgLVBG.Kuendigung`. Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -16,9 +16,9 @@ namespace AustrianLawLean.Fragen.Vertragsbedienstete
 open AustrianLawLean.NOeLVBG.Kuendigung in
 /-- **Frage:** Bin ich in Niederösterreich seit 14 Monaten in Vollzeit beim Land angestellt. Darf mich das Land schriftlich
 kündigen, ohne den Grund anzugeben?
-**Antwort:** Nein, die Kündigung ist nach § 60 Abs 4 mit § 61 Abs 1 rechtsunwirksam, weil die Angabe des Grundes fehlt. -/
+**Antwort:** Nein, die Kündigung ist nach § 60 Abs 4 mit § 61 Abs 1 rechtsunwirksam, weil die Angabe des Grundes fehlt; sie wirkt aber, wenn sie nicht binnen eines Monats bei Gericht angefochten wird (§ 61 Abs 3). -/
 theorem frage_noe_grundangabe :
-    kuendigungsErgebnis { dauerMonate := 14, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := false, unkuendbar := false, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, teilzeitUnterHaelfte := false, schriftlich := true, grundAngegeben := false, unkuendbar := false, grundVorliegend := .ja } = .anfechtbar := by
   decide
 
 open AustrianLawLean.NOeLVBG.Kuendigung in
@@ -58,19 +58,19 @@ theorem frage_ooe_muendlich :
 open AustrianLawLean.OoeLVBG.Kuendigung in
 /-- **Frage:** Endet mein Dienstverhältnis beim Land Oberösterreich mit Vollendung des 780. Lebensmonats (65 Jahre), wenn ich am 31. März 1960 geboren bin
 und keine Fortsetzung rechtzeitig vereinbart wurde?
-**Antwort:** Ja, es endet mit diesem Lebensmonat (§ 51 Abs 5). -/
+**Antwort:** Ja, es endet mit diesem Lebensmonat (§ 51 Abs 5 Satz 1), sofern keine Fortsetzung vereinbart ist. -/
 theorem frage_ooe_lebensmonat :
-    endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ false = true := by
+    endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ = true := by
   decide
 
-/-! ## Salzburg: Schutzfrist, Form, Frist für Ärzte -/
+/-! ## Salzburg: Schutzfrist, Form, Frist für Ärzte (Geltung bis 30. 6. 2027) -/
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
 /-- **Frage:** Bin ich in Salzburg seit sechs Jahren in einem Betrieb beim Land beschäftigt. Greift der Kündigungsschutz nach § 66 Abs 1
 schon, sodass das Land nur schriftlich und mit Grund kündigen darf?
-**Antwort:** Nein, die Schutzfrist für in Betrieben Beschäftigte sind sieben Jahre (§ 66 Abs 1 Z 1). -/
+**Antwort:** Nein, die Schutzfrist für in Betrieben Beschäftigte sind sieben Jahre (§ 66 Abs 1 Z 1), sofern keine Ausbildung nach Abs 2 Z 4a läuft (dann zwei Jahre). -/
 theorem frage_sbg_schutzfrist :
-    kuendigungsErgebnis { dauerMonate := 72, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
+    kuendigungsErgebnis { dauerMonate := 72, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
   decide
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
@@ -79,7 +79,7 @@ gerichtlichen Entscheidung wirksam?
 **Antwort:** Nein, die Kündigung ist rechtsunwirksam (§ 64 Abs 3 mit § 66 Abs 1); anders als in Oberösterreich enthält das Gesetz keinen Satz,
 der sie bis zur Feststellung wirksam hält. -/
 theorem frage_sbg_muendlich :
-    kuendigungsErgebnis { dauerMonate := 90, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
   decide
 
 open AustrianLawLean.SbgLVBG.Kuendigung in
