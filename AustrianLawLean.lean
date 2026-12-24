@@ -1706,6 +1706,7 @@ import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
+import AustrianLawLean.Fragen.KleingartenNachtrag
 import AustrianLawLean.Fragen.KleingartenRueckforderung
 import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
@@ -1842,6 +1843,7 @@ import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
+import AustrianLawLean.Fragen.StrassenNachtrag
 import AustrianLawLean.Fragen.StrassenRest
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
@@ -2485,11 +2487,16 @@ import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKJHG.JungeErwachsene
+import AustrianLawLean.KlGG.Aufwendungen
 import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.Einzelpacht
 import AustrianLawLean.KlGG.FristenAllaussagen
+import AustrianLawLean.KlGG.Hemmung
 import AustrianLawLean.KlGG.Kuendigung
 import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KlGG.PachtzinsAllaussagen
+import AustrianLawLean.KlGG.Uebergang
+import AustrianLawLean.KlGG.Uebertragung
 import AustrianLawLean.KliBG.Anspruch
 import AustrianLawLean.KliBG.Hoehe
 import AustrianLawLean.KMG.Prospektpflicht
@@ -2568,7 +2575,10 @@ import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 import AustrianLawLean.KtnSSchG.Schischulbewilligung
+import AustrianLawLean.KtnStrG.Anrainer
 import AustrianLawLean.KtnStrG.Bauabstand
+import AustrianLawLean.KtnStrG.Enteignung
+import AustrianLawLean.KtnStrG.Strafen
 import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
@@ -2868,7 +2878,10 @@ import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeProstG.Querschnitt
 import AustrianLawLean.OoeSHG.Anspruch
+import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
+import AustrianLawLean.OoeStrG.Enteignung
+import AustrianLawLean.OoeStrG.Strafen
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
@@ -3267,7 +3280,10 @@ import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkRDG.Rettungsdienst
 import AustrianLawLean.StmkSG.Sammlung
+import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Bauabstand
+import AustrianLawLean.StmkStrG.Enteignung
+import AustrianLawLean.StmkStrG.Strafen
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkVergRSG.Nachpruefung
@@ -3573,7 +3589,10 @@ import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirSG.Sammlung
+import AustrianLawLean.TirStrG.Anrainer
 import AustrianLawLean.TirStrG.Bauabstand
+import AustrianLawLean.TirStrG.Enteignung
+import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt

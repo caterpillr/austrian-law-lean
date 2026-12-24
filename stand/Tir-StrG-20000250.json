@@ -34,6 +34,81 @@
         "AustrianLawLean/TirStrG/Bauabstand.lean"
       ],
       "notiz": "Abs 1 bis 4, 5 und 6 zitiert"
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LTI40019103",
+      "hash": "sha256:b6601ba7a4bf47aa06b381f6623680cb01544d43daf97daad2148a391531b853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LTI40019104",
+      "hash": "sha256:8dd9d8f6ff9f375d92a23493c2867ac0ae12a60ceb10538b4862e1da22f70bb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LTI40036982",
+      "hash": "sha256:222d72a7746029688d068a8eadfc190f20b3434a25cc07b5e4e47daa75454c07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignung.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LTI40036983",
+      "hash": "sha256:00b4193ea77a517040c7c6c7d624e751afcbf3a56b93fea51a8e7d47b0157e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Enteignung.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "gesetzesnummer": "20000250",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LTI40050635",
+      "hash": "sha256:08662593a7527358fde41cef4f1a982e41d8cab84955a4cbfe7406d79ce5da9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Strafen.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
     }
   ]
 }
