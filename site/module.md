@@ -1603,9 +1603,19 @@
 | [`GemVBG/Vergleich.lean`](AustrianLawLean/GemVBG/Vergleich.lean) | Vergleich der Kündigungsfristen, Probezeit und Begründungsschwelle der Gemeinde-Vertragsbedienstetengesetze Salzburg, Tirol und Steiermark | `probezeit_unterschied_beispiel`, `befristung_unterschied_beispiel`, `begruendung_schwelle_beispiel` |
 | [`GenG/Genossenschaft.lean`](AustrianLawLean/GenG/Genossenschaft.lean) | §§ 1 bis 4, 24, 27, 33, 76 GenG, § 1 GenRevG, OGH RS0134481 | `nie_mehr_als_hoechstbetrag`, `ausschluss_nur_einlage`, `zweidrittel_strenger_als_einfach`, `ab_vierzig_arbeitnehmern_jaehrliche_revision` |
 | [`GewO/Gewerbe.lean`](AustrianLawLean/GewO/Gewerbe.lean) | §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate` |
+| [`GGG/Akteneinsicht.lean`](AustrianLawLean/GGG/Akteneinsicht.lean) | § 29a GGG | `ggg29a_akteneinsicht` |
+| [`GGG/Bemessung.lean`](AustrianLawLean/GGG/Bemessung.lean) | §§ 14–17 und 29 GGG, VwGH Ra 2024/16/0023 | `ggg15_teil_gegen_jn`, `ggg14_reihenfolge` |
 | [`GGG/Eintragungsgebuehr.lean`](AustrianLawLean/GGG/Eintragungsgebuehr.lean) | TP 9 lit b, §§ 26, 26a GGG | `pfandrecht_teurer_als_eigentum`, `beguenstigt_nie_teurer`, `eigentumsgebuehr_monoton` |
+| [`GGG/Entrichtung.lean`](AustrianLawLean/GGG/Entrichtung.lean) | §§ 4 und 6 GGG | `ggg4_wege`, `ggg6_passt_zur_pauschalgebuehr` |
 | [`GGG/ErwerbVonTodesWegen.lean`](AustrianLawLean/GGG/ErwerbVonTodesWegen.lean) | GGG § 26a Abs 1 und 2, § 2 Z 4, Art VI Z 74 (Eintragungsgebühr beim Erbe, Zeitpunkt der Inanspruchnahme), VwGH Ra 2024/16/0006, Ra 2025/16/0085, Ra 2026/16/0026 | `vorstellung_erst_ab_mai_2022`, `kette_ueber_verlassenschaft`, `eingangs_immer`, `ermaessigung_nie_teurer` |
+| [`GGG/Exekution.lean`](AustrianLawLean/GGG/Exekution.lean) | § 19 GGG | `ggg19_anspruch`, `ggg19_ohne_vorprozess` |
+| [`GGG/Gebuehrenfreiheit.lean`](AustrianLawLean/GGG/Gebuehrenfreiheit.lean) | §§ 8–10, 12, 13 GGG, VwGH 2011/16/0112 | `ggg9_ab_antragstag`, `ggg12_wirkung` |
+| [`GGG/Gebuehrenpflicht.lean`](AustrianLawLean/GGG/Gebuehrenpflicht.lean) | §§ 1–3 und 30 GGG, VwGH Ra 2023/16/0066, Ra 2025/16/0073 | `ggg2_das_richtige_ereignis`, `ggg3_einmal_gleich_wie_viele`, `ggg30_abs1_folgt_abs4` |
+| [`GGG/Grundbuch.lean`](AustrianLawLean/GGG/Grundbuch.lean) | §§ 25, 26b GGG | `ggg25_loeschung`, `ggg26b_abfragen` |
+| [`GGG/Insolvenz.lean`](AustrianLawLean/GGG/Insolvenz.lean) | § 22 GGG | `ggg22_beschluss`, `ggg22_summe` |
 | [`GGG/Pauschalgebuehr.lean`](AustrianLawLean/GGG/Pauschalgebuehr.lean) | Tarifpost 1, §§ 2, 6, 18 GGG | `gebuehr_monoton`, `ermaessigt_nie_teurer`, `erweiterung_zahlt_nur_differenz`, `arbeitsrecht_bis_2500_gratis` |
+| [`GGG/Streitgenossen.lean`](AustrianLawLean/GGG/Streitgenossen.lean) | § 19a GGG, VwGH 2010/16/0304 | `ggg19a_einseitig`, `ggg19a_beidseitig_offen` |
+| [`GGG/Zahlungspflicht.lean`](AustrianLawLean/GGG/Zahlungspflicht.lean) | §§ 7, 11, 20, 23, 27, 28 GGG | `ggg7_faelle`, `ggg20_zweifel_erst_ohne_verhaeltnis` |
 | [`GKTG/Amtshandlungen.lean`](AustrianLawLean/GKTG/Amtshandlungen.lean) | §§ 3 bis 6, 12, 14 bis 22 GKTG, § 167 AußStrG, § 24 GGG, VfGH G 27/2014, OGH RS0110031, RS0135467 | `unternehmen_grenze`, `teilakt_nie_teurer_als_verfahren`, `differenzmethode_beide_richtungen`, `kleine_verlassenschaft`, `erhoehungUmHaelfte_monoton_exakt` |
 | [`GKTG/Tarif.lean`](AustrianLawLean/GKTG/Tarif.lean) | §§ 7, 11, 12a, 13, 14, 23 GKTG, Zuschlagsverordnungen 2010 und 2023, RV 760 BlgNR XXI. GP | `gebuehr13_monoton`, `regel12a_beispiel`, `sprung_5090`, `landwirtschaft_nicht_monoton`, `zweimal_gerundet` |
 | [`GlBG/Beendigung.lean`](AustrianLawLean/GlBG/Beendigung.lean) | §§ 3, 12, 15, 17, 26, 29 GlBG | `anfechtungsfrist_14_tage`, `fristen_unabhaengig_vom_grund`, `kurze_frist_bleibt_kurz`, `mindestRestfrist_nie_laenger` |
