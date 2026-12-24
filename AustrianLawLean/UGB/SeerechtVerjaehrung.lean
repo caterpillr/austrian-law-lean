@@ -82,6 +82,8 @@ open AustrianLawLean.Grundlagen.Fristende (Ende)
 inductive Klage where
   | erstMitBeendigung
   | frueher (am : Datum)
+  /-- Vorher war nur das Recht auf Vorschuss- oder Abschlagszahlungen klagbar. -/
+  | nurVorschussOderAbschlag
   | unbekannt
   deriving DecidableEq, Repr
 
@@ -148,9 +150,11 @@ def jahresende (d : Datum) : Datum := ⟨d.jahr, 12, 31⟩
 @key 10001702/p904/abs2
 @key 10001702/p904/abs3/satz2
 @key 10001702/p905/abs2/satz1
+Ein bloßes Recht auf Vorschuss- und Abschlagszahlungen zählt für den Beginn nicht (§ 903 Z 1 Schluss).
+
 @key 10001702/p905/abs2/satz2 -/
 def beginnMitAblaufVon : Forderung → Option Datum
-  | .heuer e .erstMitBeendigung _ => some (jahresende e)
+  | .heuer e .erstMitBeendigung _ | .heuer e .nurVorschussOderAbschlag _ => some (jahresende e)
   | .heuer e (.frueher a) _ => some (jahresende (if Datum.lt a e then a else e))
   | .heuer _ .unbekannt _ => none
   | .ladungsschaden a | .havereibeitragSchiff a => some a
@@ -195,12 +199,15 @@ def erfasstPersoenlich : Schuldner → Wertung
   | .anderer => .offen
 
 open AustrianLawLean.UGB.BesichtigungAnzeigeFrachtzahlung (haftungsfrei612) in
-/-- § 902 Satz 2: § 612 bleibt unberührt: Bei Verlust oder Beschädigung von Gütern kann der Verfrachter trotz noch offener Verjährung nach § 612 frei sein. Wertung: Ist der Verfrachter frei oder die Forderung verjährt?
+/-- § 902 Satz 2: § 612 bleibt unberührt: Bei Verlust oder Beschädigung von Gütern kann der Verfrachter trotz noch offener Verjährung nach § 612 frei sein. Wertung: Ist der Verfrachter frei oder die Forderung verjährt? `gueterVerlustOderSchaden`: Geht es um Verlust oder Beschädigung von Gütern (nicht um Verspätung oder Reisegut)? § 612 wirkt nur dort, bei anderen Forderungen zählt allein die Verjährung.
 
 @key 10001702/p902/t1/satz2 -/
-def durchsetzbarkeitGehindert (f : Forderung) (tag beginn612 : Datum) (geltendGemachtAm : Option Datum) : Wertung :=
-  Wertung.oder (verjaehrt f tag)
-    (haftungsfrei612 .verlustOderBeschaedigung beginn612 tag geltendGemachtAm)
+def durchsetzbarkeitGehindert (f : Forderung) (tag beginn612 : Datum) (geltendGemachtAm : Option Datum) (gueterVerlustOderSchaden : Wertung) : Wertung :=
+  match f with
+  | .ladungsschaden _ | .nichtablieferung _ =>
+    Wertung.oder (verjaehrt f tag)
+      (Wertung.und gueterVerlustOderSchaden (haftungsfrei612 .verlustOderBeschaedigung beginn612 tag geltendGemachtAm))
+  | _ => verjaehrt f tag
 
 /-! ## Sätze -/
 
@@ -220,6 +227,7 @@ theorem beginn_903 :
       beginnMitAblaufVon (.heuer ⟨2027, 3, 5⟩ (.frueher ⟨2026, 11, 1⟩) .nein) = some ⟨2026, 12, 31⟩ ∧
       beginnMitAblaufVon (.heuer ⟨2027, 3, 5⟩ (.frueher ⟨2028, 1, 1⟩) .nein) = some ⟨2027, 12, 31⟩ ∧
       beginnMitAblaufVon (.heuer ⟨2027, 3, 5⟩ .unbekannt .nein) = none ∧
+      beginnMitAblaufVon (.heuer ⟨2027, 3, 5⟩ .nurVorschussOderAbschlag .nein) = some ⟨2027, 12, 31⟩ ∧
       beginnMitAblaufVon (.ladungsschaden ⟨2027, 3, 5⟩) = some ⟨2027, 3, 5⟩ ∧
       beginnMitAblaufVon (.nichtablieferung ⟨2027, 3, 5⟩) = some ⟨2027, 3, 5⟩ ∧
       beginnMitAblaufVon (.havereibeitragSchiff ⟨2027, 3, 5⟩) = some ⟨2027, 3, 5⟩ ∧
@@ -237,7 +245,7 @@ theorem beginn_904_905 :
       beginnMitAblaufVon (.versicherungZeit ⟨2027, 3, 5⟩) = some ⟨2027, 3, 5⟩ ∧
       beginnMitAblaufVon (.versicherungVerschollen ⟨2027, 3, 5⟩) = some ⟨2027, 3, 5⟩ := by decide
 
-/-- **Befund (§§ 903, 904 Grenztage):** Je Frist letzter Tag und Folgetag; ein Ende am Samstag (Ladung 5. 3. 2027 plus ein Jahr ist Sonntag, 5. 3. 2028) rückt auf den Montag. -/
+/-- **Befund (§§ 903, 904 Grenztage):** Je Frist letzter Tag und Folgetag; ein Ende am Sonntag (Ladung 5. 3. 2027 plus ein Jahr ist Sonntag, 5. 3. 2028) rückt auf den Montag. -/
 theorem grenztage_verjaehrung :
     verjaehrt (.ladungsschaden ⟨2027, 3, 5⟩) ⟨2028, 3, 6⟩ = .nein ∧
       verjaehrt (.ladungsschaden ⟨2027, 3, 5⟩) ⟨2028, 3, 7⟩ = .ja ∧
@@ -256,7 +264,10 @@ theorem paragraph902 :
     erfasstPersoenlich .reeder = .ja ∧ erfasstPersoenlich .besatzungsmitglied = .ja ∧
       erfasstPersoenlich .anderer = .offen ∧
       verjaehrt (.ladungsschaden ⟨2027, 3, 5⟩) ⟨2028, 3, 6⟩ = .nein ∧
-      durchsetzbarkeitGehindert (.andere ⟨2027, 3, 5⟩) ⟨2028, 6, 1⟩ ⟨2027, 3, 5⟩ none = .ja ∧
-      durchsetzbarkeitGehindert (.andere ⟨2027, 3, 5⟩) ⟨2028, 6, 1⟩ ⟨2027, 3, 5⟩ (some ⟨2027, 6, 1⟩) = .nein := by decide +kernel
+      durchsetzbarkeitGehindert (.ladungsschaden ⟨2027, 3, 5⟩) ⟨2028, 3, 6⟩ ⟨2027, 1, 5⟩ none .ja = .ja ∧
+      durchsetzbarkeitGehindert (.ladungsschaden ⟨2027, 3, 5⟩) ⟨2028, 3, 6⟩ ⟨2027, 1, 5⟩ none .nein = .nein ∧
+      durchsetzbarkeitGehindert (.ladungsschaden ⟨2027, 3, 5⟩) ⟨2028, 3, 6⟩ ⟨2027, 1, 5⟩ none .offen = .offen ∧
+      durchsetzbarkeitGehindert (.nichtablieferung ⟨2027, 3, 5⟩) ⟨2028, 3, 6⟩ ⟨2027, 1, 5⟩ (some ⟨2027, 6, 1⟩) .ja = .nein ∧
+      durchsetzbarkeitGehindert (.andere ⟨2027, 3, 5⟩) ⟨2028, 6, 1⟩ ⟨2027, 3, 5⟩ none .ja = .nein := by decide +kernel
 
 end AustrianLawLean.UGB.SeerechtVerjaehrung

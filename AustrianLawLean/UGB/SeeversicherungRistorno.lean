@@ -34,13 +34,13 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur): je ‚UGB §N‘ und ‚HGB §N�
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 895 verlangt guten Glauben, sagt aber nicht, wann er vorliegen muss; § 897 schließt den Ristorno auch bei den Fällen der §§ 894, 895 aus, sobald die Gefahr läuft.
+* § 895 verlangt guten Glauben, sagt aber nicht, wann er vorliegen muss; § 897 schließt den Ristorno auch bei den Fällen der §§ 894, 895 aus, sobald die Gefahr begonnen hat.
 
 ## Befunde
 
 * **Befund:** Wird die Fahrt aufgegeben oder die Sache ohne eigenes Zutun nicht der Gefahr ausgesetzt, gibt es die Prämie zurück, abzüglich einer Gebühr (ohne Abrede ein halbes Prozent der Summe, bei niedriger Prämie die halbe Prämie) (`gebuehr_894`, `ristorno_894_897`).
-* **Befund:** Ist der Vertrag wegen fehlenden Interesses oder Überversicherung unwirksam, gilt das nur für Gutgläubige (`guter_glaube_895`); eine Anfechtbarkeit aus anderen Gründen ändert daran nichts (`unverbindlich_896`).
-* **Befund:** Läuft die Gefahr für den Versicherer bereits, bleibt ihm die Prämie (`gefahr_897`).
+* **Befund:** Ist der Vertrag wegen fehlenden Interesses oder Überversicherung unwirksam, gilt das nur für Gutgläubige (`guter_glaube_895`); ist der Vertrag für den Versicherer aus anderen Gründen unverbindlich, ändert das daran nichts (`unverbindlich_896`).
+* **Befund:** Hat die Gefahr für den Versicherer schon begonnen, gibt es kein Ristorno (`gefahr_897`); liegt keiner der Gründe der §§ 894, 895 vor, sagt das Modell nur, dass diese Stellen nichts gewähren, nicht dass die Prämie jedenfalls bleibt.
 
 **Annahmen:** Der betroffene Anteil wird als Bruch `zaehler/nenner` angegeben. Beträge in Cent.
 
@@ -114,19 +114,21 @@ inductive Ergebnis where
   /-- Zurückzufordern oder einzubehalten: Spanne in Cent (Rundung). -/
   | zurueck (mindestensCent hoechstensCent : Nat)
   | keinRistorno
+  /-- Nach §§ 894, 895 gibt es nichts zurück; über andere Anspruchsgründe sagen die Stellen nichts. -/
+  | nichtNachDieserStelle
   | offen
   deriving DecidableEq, Repr
 
-/-- § 894 Abs 1, § 895, § 896, § 897: Rückzahlung der Prämie des betroffenen Teils abzüglich der Ristornogebühr (nie unter null). Kein Ristorno, wenn die Gefahr für den Versicherer schon läuft (§ 897). `unverbindlich` (Verletzung der Anzeigepflicht oder andere Gründe) ändert nichts (§ 896). Ein Anteil über 1 oder ein Nenner 0 ist keine zulässige Angabe (`offen`).
+/-- § 894 Abs 1, § 895, § 896, § 897: Rückzahlung der Prämie des betroffenen Teils abzüglich der Ristornogebühr (nie unter null). Kein Ristorno, wenn die Gefahr für den Versicherer schon begonnen hat (§ 897, `gefahrHatBegonnen`); liegt kein Grund nach §§ 894, 895 vor, `nichtNachDieserStelle`. `unverbindlich` (Verletzung der Anzeigepflicht oder andere Gründe) ändert nichts (§ 896). Ein Anteil über 1 oder ein Nenner 0 ist keine zulässige Angabe (`offen`).
 
 @key 10001702/p894/abs1
 @key 10001702/p896/t1
 @key 10001702/p897/t1 -/
-def ristorno (g : Grund) (v : Vertrag) (_unverbindlich : Bool) (gefahrLaeuft : Wertung) : Ergebnis :=
+def ristorno (g : Grund) (v : Vertrag) (_unverbindlich : Bool) (gefahrHatBegonnen : Wertung) : Ergebnis :=
   if v.nenner = 0 ∨ v.nenner < v.zaehler then .offen
-  else match gefahrLaeuft, grundVorhanden g with
+  else match gefahrHatBegonnen, grundVorhanden g with
     | .ja, _ => .keinRistorno
-    | _, .nein => .keinRistorno
+    | _, .nein => .nichtNachDieserStelle
     | .offen, _ => .offen
     | _, .offen => .offen
     | .nein, .ja =>
@@ -164,14 +166,14 @@ theorem gebuehr_894 :
       gebuehr { beispiel with vereinbartCent := some 300, ueblichCent := some 300 } = some (300, 300) ∧
       gebuehr { beispiel with vereinbartCent := some 300, ueblichCent := some 400 } = none := by decide
 
-/-- **Befund (§§ 894, 897):** Zurück gibt es die Prämie bis auf die Gebühr, nicht aber, wenn die Gefahr schon läuft; ein zu hoher Betrag der Gebühr führt nie unter null. -/
+/-- **Befund (§§ 894, 897):** Zurück gibt es die Prämie bis auf die Gebühr, nicht aber, wenn die Gefahr schon begonnen hat; ein zu hoher Betrag der Gebühr führt nie unter null. -/
 theorem ristorno_894_897 :
     ristorno (.unternehmungAufgegeben .ja) beispiel false .nein = .zurueck 15000 15000 ∧
       ristorno (.unternehmungAufgegeben .ja) { beispiel with zaehler := 3, nenner := 4 } false .nein = .zurueck 11250 11250 ∧
       ristorno (.gefahrNichtAusgesetzt .ja) { beispiel with zaehler := 1, nenner := 4 } false .nein = .zurueck 3750 3750 ∧
       ristorno (.unternehmungAufgegeben .ja) beispiel false .ja = .keinRistorno ∧
       ristorno (.unternehmungAufgegeben .ja) beispiel false .offen = .offen ∧
-      ristorno (.unternehmungAufgegeben .nein) beispiel false .nein = .keinRistorno ∧
+      ristorno (.unternehmungAufgegeben .nein) beispiel false .nein = .nichtNachDieserStelle ∧
       ristorno (.unternehmungAufgegeben .offen) beispiel false .nein = .offen ∧
       ristorno .anderer beispiel false .nein = .offen ∧
       ristorno (.unternehmungAufgegeben .ja) { beispiel with vereinbartCent := some 99999 } false .nein = .zurueck 0 0 ∧
@@ -181,15 +183,15 @@ theorem ristorno_894_897 :
 theorem guter_glaube_895 :
     ristorno (.unwirksam .ja .ja false .nein) beispiel false .nein = .zurueck 15000 15000 ∧
       ristorno (.unwirksam .ja .ja true .ja) beispiel false .nein = .zurueck 15000 15000 ∧
-      ristorno (.unwirksam .ja .ja true .nein) beispiel false .nein = .keinRistorno ∧
-      ristorno (.unwirksam .ja .nein false .ja) beispiel false .nein = .keinRistorno ∧
-      ristorno (.unwirksam .nein .ja false .ja) beispiel false .nein = .keinRistorno ∧
+      ristorno (.unwirksam .ja .ja true .nein) beispiel false .nein = .nichtNachDieserStelle ∧
+      ristorno (.unwirksam .ja .nein false .ja) beispiel false .nein = .nichtNachDieserStelle ∧
+      ristorno (.unwirksam .nein .ja false .ja) beispiel false .nein = .nichtNachDieserStelle ∧
       ristorno (.unwirksam .ja .ja false .nein) beispiel false .ja = .keinRistorno := by decide
 
 /-- **Befund (§ 896):** Die Unverbindlichkeit des Vertrags ändert am Ristorno nichts. -/
 theorem unverbindlich_896 (g : Grund) (v : Vertrag) (w : Wertung) : ristorno g v true w = ristorno g v false w := rfl
 
-/-- **Befund (§ 897):** Sobald die Gefahr läuft, gibt es bei keinem Grund ein Ristorno (soweit die Angaben zum Anteil zulässig sind). -/
+/-- **Befund (§ 897):** Sobald die Gefahr begonnen hat, gibt es bei keinem Grund ein Ristorno (soweit die Angaben zum Anteil zulässig sind). -/
 theorem gefahr_897 (g : Grund) (v : Vertrag) (u : Bool) (h : ¬(v.nenner = 0 ∨ v.nenner < v.zaehler)) :
     ristorno g v u .ja = .keinRistorno := by
   unfold ristorno

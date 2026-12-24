@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Seeversicherung: Abtretung, vorläufige Zahlung, Vorschüsse (§§ 891 bis 893 UGB)
@@ -10,7 +11,7 @@ Weiter zitiert (nicht Gegenstand dieses Moduls): § 363 (`NOR40069970`) Abs 2 (T
 
 Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen; so angewendet in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w zu §§ 474 bis 480).
 
-**Lesarten.** ‚Indossament‘ ist der Übertragungsvermerk auf der Urkunde; er setzt voraus, dass die Police an Order lautet (§ 363 Abs 2). Die Schadensberechnung ist die des § 882. ‚Zwei Monate seit der Anzeige‘ sind mit dem Ablauf des Tages zwei Monate später vorbei, die Pflicht beginnt am Folgetag; diese Zeitgrenze wird nicht wegen eines freien Tags verschoben (reiner Zeitablauf). Die Dritteilung nennt keine Rundung; das Ergebnis ist eine Spanne in Cent. ‚Havereifälle‘ sind Fälle, in denen Schaden und Kosten gemeinsam getragen werden.
+**Lesarten.** ‚Indossament‘ ist der Übertragungsvermerk auf der Urkunde; er setzt voraus, dass die Police an Order lautet (§ 363 Abs 2). Die Schadensberechnung ist die des § 882. ‚Zwei Monate seit der Anzeige‘ sind mit dem Ablauf des Tages zwei Monate später vorbei, die Pflicht beginnt am Folgetag; diese Zeitgrenze wird nicht wegen eines freien Tags verschoben (reiner Zeitablauf; die Gegenlesart, dass auch hier § 903 ABGB gilt, verschöbe den Beginn um höchstens wenige Tage). Die bedungene Zahlungsfrist dagegen ist eine Frist für eine Leistung: Ihr Ende an einem freien Tag rückt auf den nächsten Werktag (§ 903 ABGB, Art 5 EuFrÜb). Die Dritteilung nennt keine Rundung; das Ergebnis ist eine Spanne in Cent. ‚Havereifälle‘ sind Fälle, in denen Schaden und Kosten gemeinsam getragen werden.
 
 Zitate:
 * **§ 891 UGB:**
@@ -57,6 +58,7 @@ namespace AustrianLawLean.UGB.SeeversicherungAbtretungZahlung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Fristfunktion argKalender)
 
 /-! ## Abtretung (§ 891) -/
 
@@ -107,19 +109,20 @@ structure Vorlaeufig where
 /-- § 892 Satz 2: Der letzte Tag der bedungenen Zahlungsfrist im Fall des § 892; knüpft sie an die Mitteilung der Schadensberechnung an, läuft sie ab der Mitteilung der vorläufigen Ermittlung. Äußeres `none`: sie läuft noch nicht (keine Mitteilung); inneres `none`: keine Frist bedungen.
 
 @key 10001702/p892/t1/satz2 -/
-def zahlungsfristEnde (f : Vorlaeufig) : Option (Option Datum) :=
+def zahlungsfristEnde (f : Vorlaeufig) : Option (Option Ende) :=
+  let ende (d : Datum) := Fristfunktion.zivilrecht.ende (argKalender .offen) d.toTag
   match f.frist with
   | .keine => some none
-  | .bisTag t => some (some t)
-  | .abMitteilungDerBerechnung n => f.vorlaeufigMitgeteiltAm.map fun m => some (Datum.plusTage m n)
+  | .bisTag t => some (some (ende t))
+  | .abMitteilungDerBerechnung n => f.vorlaeufigMitgeteiltAm.map fun m => some (ende (Datum.plusTage m n))
 
 /-- Ist der Zeitpunkt nach § 892 erreicht? Zwei Monate seit der Anzeige sind abgelaufen (nach dem Tag zwei Monate später) und die bedungene Frist ist abgelaufen. -/
-def zeitErreicht (f : Vorlaeufig) (tag : Datum) : Bool :=
-  Datum.lt (Datum.plusMonate f.anzeigeDesUnfalls 2) tag &&
-    match zahlungsfristEnde f with
-    | some none => true
-    | some (some e) => Datum.lt e tag
-    | none => false
+def zeitErreicht (f : Vorlaeufig) (tag : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool (Datum.lt (Datum.plusMonate f.anzeigeDesUnfalls 2) tag))
+    (match zahlungsfristEnde f with
+     | some none => .ja
+     | some (some e) => (e.rechtzeitig tag.toTag).nicht
+     | none => .nein)
 
 inductive Vorlaeufigergebnis where
   /-- Vorläufig zu zahlen, in Anrechnung auf die Schuld. -/
@@ -137,11 +140,10 @@ def vorlaeufigeZahlung (f : Vorlaeufig) (tag : Datum) : Vorlaeufigergebnis :=
   else match f.mindestbetragCent with
     | none => .nochNicht
     | some c =>
-      if !zeitErreicht f tag then .nochNicht
-      else match f.verschuldenDesVersicherten with
-        | .nein => .zahlen c
-        | .ja => .nochNicht
-        | .offen => .offen
+      match Wertung.und (zeitErreicht f tag) f.verschuldenDesVersicherten.nicht with
+      | .ja => .zahlen c
+      | .nein => .nochNicht
+      | .offen => .offen
 
 /-! ## Vorschüsse (§ 893) -/
 
@@ -196,11 +198,13 @@ theorem vorlaeufig_892 :
       vorlaeufigeZahlung { beispiel with verschuldenDesVersicherten := .offen } ⟨2027, 5, 11⟩ = .offen ∧
       vorlaeufigeZahlung { beispiel with mindestbetragCent := none } ⟨2027, 5, 11⟩ = .nochNicht ∧
       vorlaeufigeZahlung { beispiel with frist := .bisTag ⟨2027, 6, 30⟩ } ⟨2027, 6, 30⟩ = .nochNicht ∧
-      vorlaeufigeZahlung { beispiel with frist := .bisTag ⟨2027, 6, 30⟩ } ⟨2027, 7, 1⟩ = .zahlen 1000 := by decide +kernel
+      vorlaeufigeZahlung { beispiel with frist := .bisTag ⟨2027, 6, 30⟩ } ⟨2027, 7, 1⟩ = .zahlen 1000 ∧
+      vorlaeufigeZahlung { beispiel with frist := .bisTag ⟨2027, 7, 3⟩ } ⟨2027, 7, 5⟩ = .nochNicht ∧
+      vorlaeufigeZahlung { beispiel with frist := .bisTag ⟨2027, 7, 3⟩ } ⟨2027, 7, 6⟩ = .zahlen 1000 := by decide +kernel
 
 /-- **Befund (§ 892 Satz 2):** Knüpft die Frist an die Schadensberechnung an, läuft sie ab der Mitteilung der vorläufigen Ermittlung; ohne Mitteilung läuft sie nicht. -/
 theorem vorlaeufig_frist_892 :
-    zahlungsfristEnde { beispiel with frist := .abMitteilungDerBerechnung 30, vorlaeufigMitgeteiltAm := some ⟨2027, 6, 1⟩ } = some (some ⟨2027, 7, 1⟩) ∧
+    zahlungsfristEnde { beispiel with frist := .abMitteilungDerBerechnung 30, vorlaeufigMitgeteiltAm := some ⟨2027, 6, 1⟩ } = some (some (.am (⟨2027, 7, 1⟩ : Datum).toTag)) ∧
       vorlaeufigeZahlung { beispiel with frist := .abMitteilungDerBerechnung 30, vorlaeufigMitgeteiltAm := some ⟨2027, 6, 1⟩ } ⟨2027, 7, 1⟩ = .nochNicht ∧
       vorlaeufigeZahlung { beispiel with frist := .abMitteilungDerBerechnung 30, vorlaeufigMitgeteiltAm := some ⟨2027, 6, 1⟩ } ⟨2027, 7, 2⟩ = .zahlen 1000 ∧
       vorlaeufigeZahlung { beispiel with frist := .abMitteilungDerBerechnung 30 } ⟨2028, 1, 1⟩ = .nochNicht := by decide +kernel

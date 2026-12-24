@@ -163,3 +163,41 @@ Keine (Auftrag).
 ## Nicht geprüft
 
 Bau, Beweise, Mutation und Webseite; die Mutationszahlen des Paketberichts; `decide`-Sätze nur stichprobenweise von Hand. VwGH-Entscheidungstexte zu §§ 906, 907. Die §§ 406 bis 408 BGB zu § 899 Abs 2.
+
+## Erledigung
+
+Stand 24. Dezember 2026. Alle 28 Befunde sind umgesetzt, die Lage nach dem Merge von `main` hat keine Brüche ergeben. Modulpfade relativ zu `AustrianLawLean/`.
+
+1. Die Antwort nennt großes Unternehmen von öffentlichem Interesse, beide Schwellen, Konzern, Tochter und die eigenen Gesetze für Banken und Versicherungen; gerechnet mit `einzelberichtPflichtNeu` (§§ 243b, 221, 189a selbst gelesen).
+2. `zweitesBuch` antwortet bei den Paragraphen der Abs 10 bis 13 und 15 ‚eigene Regel‘ und rechnet § 176 wie `rechtVorgang` (`zweitesBuch_nie_widerspruch`).
+3. § 612 wirkt nur bei Ladungsschaden und Nichtablieferung und nur, wenn Verlust oder Beschädigung von Gütern eingegeben ist.
+4. `rechtsformzusatzPflicht` kennt die Ausnahme der ‚OHG‘ (`ohg_behalten_einstimmig`).
+5. Die Zeile Abs 12 Satz 1 ist aus der allgemeinen Tabelle; `iasArt4Anwendbar` verlangt die Voraussetzung.
+6. Fehlende Zeilen ergänzt, Abfragen `bisherigesRechtAnwendbar` und `aufgehobenNochInGeltung`, Abs 6 Satz 4 in `hoechstbetragAndererPruefungCent`, Abs 23 Satz 5 in `paragraf283AltAnwendbar`.
+7. Ausschlussgrund ist Eingabe: ohne gilt das alte Recht, mit oder unbekannt ist die Antwort offen; die Rechtsprechung ist genau zitiert.
+8. Die Rechtshandlung der GesbR verlangt die unternehmerische Tätigkeit als Eingabe.
+9. Neue Klage-Variante `nurVorschussOderAbschlag`: zählt nicht für den Beginn.
+10. `ersterBeobachtungszeitraum` bestimmt den Beginn nach Abs 17 Satz 2.
+11. Die bedungene Frist läuft über den Zivilrechtskalender; die Zweimonatsfrist ist als reiner Zeitablauf mit Gegenlesart ausgewiesen.
+12. Anmeldung bis 1. 1. 2010 ‚ja‘, bis 4. 1. ‚offen‘, danach ‚nein‘.
+13. Eigener Ergebnistyp `Versicherungsende`.
+14. Ristorno ‚nicht nach dieser Stelle‘; bei neuer Versicherung keine Angabe zur Prämie.
+15. Parameter `gefahrHatBegonnen`.
+16. `elektronischesFormatAnwendbar` rechnet am Geschäftsjahr.
+17. `darstellungspflichtAbs5`; Z 1 bis 3 als nicht modelliert ausgewiesen.
+18. `neufassungAnwendbar` antwortet für Außerkrafttreten und altes Recht ‚andere Abfrage‘.
+19. Geschäftsjahr und Stichtag passen (Kalenderjahr 2026).
+20. Befundtext sagt ‚unverbindlich‘.
+21. `@key` an den rechnenden Funktionen (`paragraf277Abs2NochAnzuwenden`, `rechtsformzusatzPflicht`).
+22. Spannung zu § 142 in der Form von AGENTS.md; dazu eine zweite Spannung zu § 906 Abs 23 (RS0127226).
+23. Köpfe von §§ 906, 907, 908 sagen, was heute wirkt, samt § 136 außer Kraft.
+24. Docstring ‚Sonntag‘ berichtigt.
+25. Zeitraum mit Beginn und Ende; Überlappung offen.
+26. RS0127226 und 6Ob78/17i richtig eingeordnet.
+27. Hinweis auf § 19 Abs 2 in der OHG-Antwort.
+28. `rechtUebergang` gestrichen; `bezeichnungAbs3` verlangt, dass ein Bericht erstellt wird.
+
+**Offen.** Ob die Größenmerkmale für den Nachhaltigkeitsbericht über zwei Jahre wirken, setzt das Modell voraus. Die Konzernpflicht nach § 267a wird nicht eigens gerechnet. Kein Gate, kein Vollbau, kein Webseiten-Build.
+
+**Mutation** (`tools/mutiere.py`, sieben geänderte Module, `-j 1`): 1312 Mutanten in § 906, 189 in § 908, 262 in § 907, 57, 54, 43 und 56 in den Seerechtsmodulen. Überlebende, gleichwertig oder unerreichbar: Vertauschungen bei `Wertung.und` (`durchsetzbarkeitGehindert`, `vorlaeufigeZahlung`, `grundVorhanden`, `giltAlsBerichtDerMutter`, `disagioAktivierungUnterbleibt`), die Kalenderwertung ohne Wirkung im Zivilrecht (`zahlungsfristEnde`, `anmeldungRechtzeitig`), `beginnMitAblaufVon` und `gesetzlicheGebuehr` an gleichen Grenzen, `kuendigungMoeglich` und `zweitesBuch` in unerreichbaren Zweigen, `einzelberichtPflichtNeu` mit freiwilliger Anwendung (ergibt ebenfalls ‚nein‘). Die Überlebenden in `verpflichtet`, `antwort` und `neufassungAnwendbar` sind durch neue Sätze gebunden und nachgeprüft. `unverbindlich_896` hat keinen brechenden Mutanten.
+

@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UGB.LageberichtPflichten
+import AustrianLawLean.UGB.RechnungslegungBegriffe
 
 /-!
 # Übergang zum Nachhaltigkeitsberichtsgesetz (§ 908 UGB), Vollziehung und Umsetzungshinweise (§ 909, Artikel)
@@ -8,7 +10,9 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnu
 
 § 908 (Nachhaltigkeitsberichtsgesetz, BGBl. I Nr. 6/2026, kundgemacht am 18. Februar 2026, in Kraft ab 19. Februar 2026) regelt, ab wann wer nach neuem Recht berichten muss. § 909 und die Artikel aus den Novellen sind Vollziehungsklausel und Umsetzungshinweise ohne eigene Rechnung.
 
-**Lesarten.** Die neue Fassung setzt ein Geschäftsjahr ab 2024, einen Abschlussstichtag ab dem Inkrafttreten und das Überschreiten beider Größenschwellen voraus (Abs 2a: ‚oder‘ befreit). ‚Nachhaltigkeitsbericht‘ meint den nach der neuen Fassung aufgestellten Bericht; ob §§ 243b oder 267a selbst verpflichten, ist eine Eingabe. Außerkrafttreten ‚mit Ablauf‘ heißt: am genannten Tag gilt die Bestimmung noch. Der gebührenfreie Abruf nach Abs 12 wird für Einreichungen nach dem 31. März 2026 beantwortet.
+**Was heute wirkt:** die neue Fassung mit ihren Befreiungen und Übergängen; außer Kraft sind seit dem 1. April 2026 § 277 Abs 2, 2a und 8 und seit dem 1. Juli 2026 (wo die neuen Offenlegungspflichten gelten) § 282 Abs 2a.
+
+**Lesarten.** Die neue Fassung setzt ein Geschäftsjahr ab 2024, einen Abschlussstichtag ab dem Inkrafttreten und das Überschreiten beider Größenschwellen voraus (Abs 2a: ‚oder‘ befreit). ‚Nachhaltigkeitsbericht‘ meint den nach der neuen Fassung aufgestellten Bericht; ob §§ 243b oder 267a selbst verpflichten, rechnet für den Einzelbericht `einzelberichtPflichtNeu` mit den Größen des § 221 und dem öffentlichen Interesse des § 189a Z 1 (dass die Größenmerkmale dort über zwei Jahre wirken, ist vorausgesetzt), sonst ist es eine Eingabe. Die Tochterbefreiung des § 243b Abs 7 bis 9 ist eine Eingabe. Außerkrafttreten ‚mit Ablauf‘ heißt: am genannten Tag gilt die Bestimmung noch. Der gebührenfreie Abruf nach Abs 12 wird für Einreichungen nach dem 31. März 2026 beantwortet.
 
 Zitate:
 * **§ 908 UGB:**
@@ -92,7 +96,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Befund:** Den Nachhaltigkeitsbericht nach neuem Recht müssen erst Unternehmen mit mehr als 450 Millionen Euro Umsatz und mehr als 1000 Arbeitnehmern erstellen; wer eine Schwelle nicht übersteigt, ist befreit, kann aber freiwillig (`schwellen_908`, `regime_908`).
+* **Befund:** Den Nachhaltigkeitsbericht nach neuem Recht müssen nur große Unternehmen von öffentlichem Interesse (im Kern börsenotierte Unternehmen, Banken, Versicherungen) erstellen, und auch diese erst über 450 Millionen Euro Umsatz und über 1000 Arbeitnehmern; wer eine Schwelle nicht übersteigt, ist befreit, kann aber freiwillig (`schwellen_908`, `regime_908`, `einzelbericht_908`).
 * **Befund:** Befreite, die weiter nach altem Recht berichten, müssen das im Bericht sagen (`bezeichnung_908`).
 * **Befund:** Übergangserleichterungen (halber Haftungshöchstbetrag, fehlende Angaben zur Wertschöpfungskette in den ersten drei Jahren, Drittlandtöchter bis 2030) und die Stichtage für einzelne Regeln (`abs1_bis_4_908`, `abs5_6_908`, `abs7_10_908`, `abs11_13_908`).
 
@@ -101,6 +105,9 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Nicht modelliert
 
 * @nicht-modelliert 10001702/p908/abs2b/satz2: Verweis auf § 269 Abs 3 Satz 2 in der alten Fassung (Prüfungsregel, hier nicht gerechnet).
+* @nicht-modelliert 10001702/p908/abs5/z1: Inhalt der Darstellung (Anstrengungen), nicht gerechnet.
+* @nicht-modelliert 10001702/p908/abs5/z2: Inhalt der Darstellung (Gründe), nicht gerechnet.
+* @nicht-modelliert 10001702/p908/abs5/z3: Inhalt der Darstellung (Pläne), nicht gerechnet.
 * @nicht-modelliert 10001702/p909/t1: Vollziehungsklausel (Bundesminister für Justiz).
 * @nicht-modelliert 10001702/art2@NOR40114069/t1: Umsetzungshinweis auf Unionsrecht.
 * @nicht-modelliert 10001702/art2p1/t1: Umsetzungshinweis auf Unionsrecht.
@@ -119,7 +126,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 908, 909 und Art 1 bis 11 UGB (Übergang Nachhaltigkeitsbericht, Vollziehung, Umsetzungshinweise) | `schwellen_908`, `regime_908`, `bezeichnung_908`, `abs1_bis_4_908`, `abs5_6_908`, `abs7_10_908`, `abs11_13_908`
+-- Modultabelle: §§ 908, 909 und Art 1 bis 11 UGB (Übergang Nachhaltigkeitsbericht, Vollziehung, Umsetzungshinweise) | `schwellen_908`, `regime_908`, `einzelbericht_908`, `bezeichnung_908`, `abs1_bis_4_908`, `abs5_6_908`, `abs7_10_908`, `abs11_13_908`
 
 namespace AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
 
@@ -186,10 +193,19 @@ def neueBerichtspflicht (paragraphPflicht : Wertung) (r : Regime) : Wertung :=
   | .neu => paragraphPflicht
   | _ => .nein
 
-/-- § 908 Abs 1 Satz 3: § 243b Abs 10, § 267a Abs 11 und § 268 Abs 1 Z 2 lit c erst für Geschäftsjahre, für die die nötigen Änderungen der Delegierten Verordnung (EU) 2019/815 erstmals gelten.
+/-- Muss ein Unternehmen den eigenen Nachhaltigkeitsbericht nach neuer Fassung erstellen (§ 243b Abs 1: große Gesellschaft von öffentlichem Interesse mit mehr als 500 Arbeitnehmern, § 908 Abs 2a: über 450 Millionen Euro Umsatz und über 1000 Arbeitnehmer)? `befreitNachAbs7bis9`: die Befreiung der Tochter. -/
+def einzelberichtPflichtNeu (u : RechnungslegungBegriffe.OeffentlichesInteresse) (m : Rechnungslegung.Merkmale) (gjBeginn abschlussstichtag : Datum) (befreitNachAbs7bis9 : Wertung) : Wertung :=
+  neueBerichtspflicht
+    (Wertung.und (Wertung.ofBool (LageberichtPflichten.nachhaltigkeitsberichtPflicht m (RechnungslegungBegriffe.oeffentlichesInteresse u))) befreitNachAbs7bis9.nicht)
+    (regime ⟨gjBeginn, abschlussstichtag, ⟨m.umsatz, m.arbeitnehmer⟩, false⟩)
+
+/-- § 908 Abs 1 Satz 3: § 243b Abs 10, § 267a Abs 11 und § 268 Abs 1 Z 2 lit c erst für Geschäftsjahre, für die die nötigen Änderungen der Delegierten Verordnung (EU) 2019/815 erstmals gelten. `erstesGeschaeftsjahrBeginn`: Beginn des ersten solchen Geschäftsjahrs; `none` (noch nicht bestimmt oder unbekannt): `offen`.
 
 @key 10001702/p908/abs1/satz3 -/
-def elektronischesFormatAnwendbar (aenderungenDerVerordnungGelten : Wertung) : Wertung := aenderungenDerVerordnungGelten
+def elektronischesFormatAnwendbar (erstesGeschaeftsjahrBeginn : Option Datum) (gjBeginn : Datum) : Wertung :=
+  match erstesGeschaeftsjahrBeginn with
+  | some d => Wertung.ofBool (Datum.le d gjBeginn)
+  | none => .offen
 
 /-- § 908 Abs 2b Satz 3: Eine Prüfung für Geschäftsjahre ab 2024 gilt für Art 4 Abs 2 Unterabsatz 2 der Verordnung (EU) Nr. 537/2014 als erforderlich, auch wenn die Pflicht bei Erbringung noch nicht in Kraft war; für andere sagt der Satz nichts.
 
@@ -205,11 +221,11 @@ inductive Bezeichnung where
   | nachNeuemRecht
   deriving DecidableEq, Repr
 
-/-- § 908 Abs 3: Im Bericht ist anzugeben, nach welchem Recht er aufgestellt wurde. Gilt für die Unternehmen nach Abs 2 und 2a (nicht für Verpflichtete): `none`, wenn nicht befreit.
+/-- § 908 Abs 3: Im Bericht ist anzugeben, nach welchem Recht er aufgestellt wurde. Gilt für die Unternehmen nach Abs 2 und 2a (nicht für Verpflichtete) und nur, wenn sie einen Bericht erstellen: sonst `none`.
 
 @key 10001702/p908/abs3 -/
-def bezeichnungAbs3 (u : Unternehmen) : Option Bezeichnung :=
-  if Datum.le ⟨2024, 1, 1⟩ u.gjBeginn ∧ verpflichtet u = false then
+def bezeichnungAbs3 (u : Unternehmen) (berichtWirdErstellt : Bool) : Option Bezeichnung :=
+  if berichtWirdErstellt ∧ Datum.le ⟨2024, 1, 1⟩ u.gjBeginn ∧ verpflichtet u = false then
     some (if u.freiwillig then .nachNeuemRecht else .nichtfinanziell)
   else none
 
@@ -230,23 +246,12 @@ def hinreichendeSicherheitGilt (pruefungAufDemStandard : Wertung) (verlangtAb : 
   | _, some d => if Datum.le d tag then .ja else pruefungAufDemStandard
   | w, none => w
 
-/-- Was zur Wertschöpfungskette darzustellen ist. -/
-structure WertschoepfungsAngaben where
-  anstrengungen : Bool
-  gruende : Bool
-  plaene : Bool
-  deriving DecidableEq, Repr
+/-- § 908 Abs 5 Satz 1: In den ersten drei Geschäftsjahren der Anwendbarkeit ist bei fehlender Information etwas darzustellen (`ja`); sonst sagt Abs 5 nichts (`offen`). Der Inhalt der Darstellung (Z 1 bis 3) wird nicht gerechnet.
 
-/-- § 908 Abs 5: In den ersten drei Geschäftsjahren der Anwendbarkeit sind bei fehlender Information die Anstrengungen, die Gründe und die Pläne darzustellen; sonst sagt Abs 5 nichts.
-
-@key 10001702/p908/abs5/satz1
-@key 10001702/p908/abs5/z1
-@key 10001702/p908/abs5/z2
-@key 10001702/p908/abs5/z3 -/
-def angabenAbs5 (geschaeftsjahrDerAnwendung : Nat) (alleInformationenVerfuegbar : Bool) : Option WertschoepfungsAngaben :=
-  if 1 ≤ geschaeftsjahrDerAnwendung ∧ geschaeftsjahrDerAnwendung ≤ 3 ∧ alleInformationenVerfuegbar = false then
-    some ⟨true, true, true⟩
-  else none
+@key 10001702/p908/abs5/satz1 -/
+def darstellungspflichtAbs5 (geschaeftsjahrDerAnwendung : Nat) (alleInformationenVerfuegbar : Bool) : Wertung :=
+  if 1 ≤ geschaeftsjahrDerAnwendung ∧ geschaeftsjahrDerAnwendung ≤ 3 ∧ alleInformationenVerfuegbar = false then .ja
+  else .offen
 
 structure Drittlandfall where
   unterliegtArt19aOder29a : Wertung
@@ -326,9 +331,13 @@ def paragraf211Neu (gjBeginn : Datum) : Bool := Datum.lt ⟨2026, 12, 31⟩ gjBe
 def fortfuehrungErlaubt (ausFrueheremJahresabschluss : Wertung) : Wertung :=
   if ausFrueheremJahresabschluss = .ja then .ja else .offen
 
-/-- § 908 Abs 12: § 277 Abs 2, 2a und 8 außer Kraft mit Ablauf des 31. März 2026; § 277 Abs 6 Satz 1 und die gebührenfreie Abfrage von Konzernabschlüssen großer Aktiengesellschaften für Einreichungen nach diesem Tag.
+/-- § 908 Abs 12 Satz 1: § 277 Abs 2, 2a und 8 treten mit Ablauf des 31. März 2026 außer Kraft; an diesem Tag gelten sie noch.
 
-@key 10001702/p908/abs12/satz1
+@key 10001702/p908/abs12/satz1 -/
+def paragraf277Abs2NochAnzuwenden (tag : Datum) : Bool := Datum.le tag ⟨2026, 3, 31⟩
+
+/-- § 908 Abs 12 Satz 2: § 277 Abs 6 Satz 1 und die gebührenfreie Abfrage von Konzernabschlüssen großer Aktiengesellschaften für Einreichungen nach diesem Tag.
+
 @key 10001702/p908/abs12/satz2 -/
 def abs12NeuFuerEinreichung (eingereicht : Datum) : Bool := Datum.lt ⟨2026, 3, 31⟩ eingereicht
 
@@ -352,9 +361,9 @@ def zwangsstrafeInhaltZulaessig (geschaeftsjahrDerAnwendung : Nat) (rechtskraeft
 
 /-! ## Sätze -/
 
-/-- Beispiel: Geschäftsjahr 2025, Stichtag 31. 12. 2026, groß. -/
+/-- Beispiel: Geschäftsjahr 2026, Stichtag 31. 12. 2026, groß. -/
 def beispiel : Unternehmen :=
-  { gjBeginn := ⟨2025, 1, 1⟩, abschlussstichtag := ⟨2026, 12, 31⟩, groesse := ⟨450000001, 1001⟩, freiwillig := false }
+  { gjBeginn := ⟨2026, 1, 1⟩, abschlussstichtag := ⟨2026, 12, 31⟩, groesse := ⟨450000001, 1001⟩, freiwillig := false }
 
 /-- **Befund (§ 908 Abs 2a):** Verpflichtet ist nur, wer beide Schwellen übersteigt. -/
 theorem schwellen_908 :
@@ -366,29 +375,39 @@ theorem schwellen_908 :
 theorem regime_908 :
     inkrafttreten = ⟨2026, 2, 19⟩ ∧
       regime beispiel = .neu ∧
-      regime { beispiel with abschlussstichtag := ⟨2026, 2, 19⟩ } = .neu ∧
-      regime { beispiel with abschlussstichtag := ⟨2026, 2, 18⟩ } = .bisher ∧
-      regime { beispiel with abschlussstichtag := ⟨2025, 12, 31⟩, freiwillig := true } = .neuFreiwillig ∧
+      regime { beispiel with gjBeginn := ⟨2025, 2, 20⟩, abschlussstichtag := ⟨2026, 2, 19⟩ } = .neu ∧
+      regime { beispiel with gjBeginn := ⟨2025, 2, 19⟩, abschlussstichtag := ⟨2026, 2, 18⟩ } = .bisher ∧
+      regime { beispiel with gjBeginn := ⟨2025, 1, 1⟩, abschlussstichtag := ⟨2025, 12, 31⟩, freiwillig := true } = .neuFreiwillig ∧
       regime { beispiel with groesse := ⟨450000000, 5000⟩ } = .bisher ∧
       regime { beispiel with groesse := ⟨450000000, 5000⟩, freiwillig := true } = .neuFreiwillig ∧
-      regime { beispiel with gjBeginn := ⟨2023, 12, 31⟩, freiwillig := true } = .bisher ∧
-      regime { beispiel with gjBeginn := ⟨2024, 1, 1⟩ } = .neu ∧
+      regime { beispiel with gjBeginn := ⟨2023, 12, 31⟩, abschlussstichtag := ⟨2024, 12, 30⟩, freiwillig := true } = .bisher ∧
+      regime { beispiel with gjBeginn := ⟨2024, 1, 1⟩, abschlussstichtag := ⟨2024, 12, 31⟩, freiwillig := true } = .neuFreiwillig ∧
       neueBerichtspflicht .ja .neu = .ja ∧ neueBerichtspflicht .ja .bisher = .nein ∧
       neueBerichtspflicht .ja .neuFreiwillig = .nein ∧ neueBerichtspflicht .offen .neu = .offen := by decide +kernel
 
-/-- **Befund (§ 908 Abs 3):** Befreite nennen ihren Bericht nichtfinanziell, freiwillige geben die neue Fassung an, Verpflichtete sind nicht erfasst. -/
-theorem bezeichnung_908 :
-    bezeichnungAbs3 beispiel = none ∧
-      bezeichnungAbs3 { beispiel with groesse := ⟨1, 1⟩ } = some .nichtfinanziell ∧
-      bezeichnungAbs3 { beispiel with groesse := ⟨1, 1⟩, freiwillig := true } = some .nachNeuemRecht ∧
-      bezeichnungAbs3 { beispiel with gjBeginn := ⟨2023, 1, 1⟩, groesse := ⟨1, 1⟩ } = none ∧
-      bezeichnungAbs3 { beispiel with gjBeginn := ⟨2023, 12, 31⟩, groesse := ⟨1, 1⟩ } = none ∧
-      bezeichnungAbs3 { beispiel with gjBeginn := ⟨2024, 1, 1⟩, groesse := ⟨1, 1⟩ } = some .nichtfinanziell ∧
-      verpflichtet { beispiel with gjBeginn := ⟨2023, 12, 31⟩ } = false := by decide +kernel
+/-- **Befund (§ 243b Abs 1, § 908 Abs 2a):** Den eigenen Bericht müssen nur große Unternehmen von öffentlichem Interesse über beiden Schwellen erstellen: Bei 800 Arbeitnehmern nicht, ohne öffentliches Interesse auch bei 1001 nicht, und eine befreite Tochter nicht. -/
+theorem einzelbericht_908 :
+    einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .nein = .ja ∧
+      einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 800 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .nein = .nein ∧
+      einzelberichtPflichtNeu ⟨false, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .nein = .nein ∧
+      einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .ja = .nein ∧
+      einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .offen = .offen := by decide +kernel
 
-/-- **Befund (§ 908 Abs 1 Satz 3, Abs 2b Satz 3, Abs 4):** Das elektronische Format hängt an der Verordnung; halber Höchstbetrag bis zur hinreichenden Sicherheit. -/
+/-- **Befund (§ 908 Abs 3):** Befreite nennen ihren Bericht nichtfinanziell, freiwillige geben die neue Fassung an; Verpflichtete und wer keinen Bericht erstellt, sind nicht erfasst. -/
+theorem bezeichnung_908 :
+    bezeichnungAbs3 beispiel true = none ∧
+      bezeichnungAbs3 { beispiel with groesse := ⟨1, 1⟩ } true = some .nichtfinanziell ∧
+      bezeichnungAbs3 { beispiel with groesse := ⟨1, 1⟩ } false = none ∧
+      bezeichnungAbs3 { beispiel with groesse := ⟨1, 1⟩, freiwillig := true } true = some .nachNeuemRecht ∧
+      bezeichnungAbs3 { beispiel with gjBeginn := ⟨2023, 1, 1⟩, abschlussstichtag := ⟨2023, 12, 31⟩, groesse := ⟨1, 1⟩ } true = none ∧
+      bezeichnungAbs3 { beispiel with gjBeginn := ⟨2023, 12, 31⟩, abschlussstichtag := ⟨2024, 12, 30⟩, groesse := ⟨1, 1⟩ } true = none ∧
+      bezeichnungAbs3 { beispiel with gjBeginn := ⟨2024, 1, 1⟩, abschlussstichtag := ⟨2024, 12, 31⟩, groesse := ⟨1, 1⟩ } true = some .nichtfinanziell ∧
+      verpflichtet { beispiel with gjBeginn := ⟨2023, 12, 31⟩ } = false ∧ verpflichtet { beispiel with gjBeginn := ⟨2024, 1, 1⟩ } = true := by decide +kernel
+
+/-- **Befund (§ 908 Abs 1 Satz 3, Abs 2b Satz 3, Abs 4):** Das elektronische Format erst ab dem ersten Geschäftsjahr, für das die Verordnung geändert gilt; halber Höchstbetrag bis zur hinreichenden Sicherheit. -/
 theorem abs1_bis_4_908 :
-    elektronischesFormatAnwendbar .offen = .offen ∧ elektronischesFormatAnwendbar .ja = .ja ∧
+    elektronischesFormatAnwendbar none ⟨2027, 1, 1⟩ = .offen ∧ elektronischesFormatAnwendbar (some ⟨2027, 1, 1⟩) ⟨2027, 1, 1⟩ = .ja ∧
+      elektronischesFormatAnwendbar (some ⟨2027, 1, 1⟩) ⟨2026, 12, 31⟩ = .nein ∧
       pruefungGiltAlsErforderlich ⟨2024, 1, 1⟩ = .ja ∧ pruefungGiltAlsErforderlich ⟨2023, 12, 31⟩ = .offen ∧
       haftungshoechstbetragCent 1000 true = 500 ∧ haftungshoechstbetragCent 1000 false = 1000 ∧
       hinreichendeSicherheitGilt .ja none ⟨2027, 1, 1⟩ = .ja ∧
@@ -399,8 +418,8 @@ theorem abs1_bis_4_908 :
 
 /-- **Befund (§ 908 Abs 5, 6):** Die Darstellungen nur in den ersten drei Jahren; die Drittlandregel bis 6. 1. 2030. -/
 theorem abs5_6_908 :
-    angabenAbs5 1 false = some ⟨true, true, true⟩ ∧ angabenAbs5 3 false = some ⟨true, true, true⟩ ∧
-      angabenAbs5 4 false = none ∧ angabenAbs5 0 false = none ∧ angabenAbs5 1 true = none ∧
+    darstellungspflichtAbs5 1 false = .ja ∧ darstellungspflichtAbs5 3 false = .ja ∧
+      darstellungspflichtAbs5 4 false = .offen ∧ darstellungspflichtAbs5 0 false = .offen ∧ darstellungspflichtAbs5 1 true = .offen ∧
       giltAlsBerichtDerMutter ⟨.ja, .ja, .ja, .ja, .ja⟩ ⟨2030, 1, 6⟩ = .ja ∧
       giltAlsBerichtDerMutter ⟨.ja, .ja, .ja, .ja, .ja⟩ ⟨2030, 1, 7⟩ = .offen ∧
       giltAlsBerichtDerMutter ⟨.nein, .ja, .ja, .ja, .ja⟩ ⟨2027, 1, 1⟩ = .nein ∧
@@ -429,6 +448,7 @@ theorem abs11_13_908 :
     paragraf198Abs7Anzuwenden ⟨2026, 12, 31⟩ = true ∧ paragraf198Abs7Anzuwenden ⟨2027, 1, 1⟩ = false ∧
       paragraf211Neu ⟨2027, 1, 1⟩ = true ∧ paragraf211Neu ⟨2026, 12, 31⟩ = false ∧
       fortfuehrungErlaubt .ja = .ja ∧ fortfuehrungErlaubt .nein = .offen ∧
+      paragraf277Abs2NochAnzuwenden ⟨2026, 3, 31⟩ = true ∧ paragraf277Abs2NochAnzuwenden ⟨2026, 4, 1⟩ = false ∧
       abs12NeuFuerEinreichung ⟨2026, 4, 1⟩ = true ∧ abs12NeuFuerEinreichung ⟨2026, 3, 31⟩ = false ∧
       gebuehrenfreiAbfragbar .ja ⟨2026, 4, 1⟩ = .ja ∧ gebuehrenfreiAbfragbar .ja ⟨2026, 3, 31⟩ = .offen ∧
       gebuehrenfreiAbfragbar .nein ⟨2026, 4, 1⟩ = .offen ∧

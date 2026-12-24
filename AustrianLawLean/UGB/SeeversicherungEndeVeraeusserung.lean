@@ -92,16 +92,16 @@ inductive Wahl where
   deriving DecidableEq, Repr
 
 structure Wahlfolge where
-  /-- Rückforderung oder Einbehalt der ganzen Prämie (Cent). -/
-  praemieZurueckCent : Nat
+  /-- Rückforderung oder Einbehalt der ganzen Prämie (Cent); `none`: § 898 sagt dazu bei der neuen Versicherung nichts. -/
+  praemieZurueckCent : Option Nat
   /-- Die neue Versicherung geht auf Kosten des Versicherers. -/
   neueAufKostenDesVersicherers : Bool
   deriving DecidableEq, Repr
 
 /-- § 898 Satz 1: Folge der Wahl: beim Rücktritt die ganze Prämie (ohne Ristornogebühr), sonst neue Versicherung auf Kosten des Versicherers. -/
 def wahlfolge898 (praemieCent : Nat) : Wahl → Wahlfolge
-  | .ruecktritt => ⟨praemieCent, false⟩
-  | .neueVersicherung => ⟨0, true⟩
+  | .ruecktritt => ⟨some praemieCent, false⟩
+  | .neueVersicherung => ⟨none, true⟩
 
 /-! ## Veräußerung der versicherten Sache (§ 899) -/
 
@@ -204,11 +204,25 @@ def gilt899 (g : Gegenstand) (waehrendEinerReise : Wertung) : Wertung :=
   | .sache | .schiffspart => .ja
   | .schiff => waehrendEinerReise
 
-/-- § 900 Abs 2 Satz 3: Ist das Schiff auf Zeit oder für mehrere Reisen (§ 757) versichert und während einer Reise veräußert, dauert die Versicherung nur bis zur Entlöschung im nächsten Bestimmungshafen (§ 823; Anfang und Ende der Reise nach § 823, Satz 2). Ergebnis `some tag`: Ende mit dieser Entlöschung; `none`: Satz 3 begrenzt nicht oder die Entlöschung steht noch nicht fest.
+/-- Was § 900 Abs 2 Satz 3 über das Ende der Versicherung sagt. -/
+inductive Versicherungsende where
+  /-- Die Versicherung dauert nur bis zur Entlöschung an diesem Tag. -/
+  | mitEntloeschung (am : Datum)
+  /-- Satz 3 begrenzt nicht; das Ende richtet sich sonst. -/
+  | nichtNachSatz3
+  /-- Satz 3 gilt, der Tag der Entlöschung steht noch nicht fest. -/
+  | entloeschungUnbekannt
+  deriving DecidableEq, Repr
+
+/-- § 900 Abs 2 Satz 3: Ist das Schiff auf Zeit oder für mehrere Reisen (§ 757) versichert und während einer Reise veräußert, dauert die Versicherung nur bis zur Entlöschung im nächsten Bestimmungshafen (§ 823; Anfang und Ende der Reise nach § 823, Satz 2).
 
 @key 10001702/p900/abs2/satz3 -/
-def versicherungEndetMit (g : Gegenstand) (zeitOderMehrereReisen waehrendEinerReise : Bool) (entloeschungImNaechstenHafen : Option Datum) : Option Datum :=
-  if g = .schiff ∧ zeitOderMehrereReisen ∧ waehrendEinerReise then entloeschungImNaechstenHafen else none
+def versicherungEndetMit (g : Gegenstand) (zeitOderMehrereReisen waehrendEinerReise : Bool) (entloeschungImNaechstenHafen : Option Datum) : Versicherungsende :=
+  if g = .schiff ∧ zeitOderMehrereReisen ∧ waehrendEinerReise then
+    match entloeschungImNaechstenHafen with
+    | some d => .mitEntloeschung d
+    | none => .entloeschungUnbekannt
+  else .nichtNachSatz3
 
 /-! ## Sätze -/
 
@@ -217,7 +231,7 @@ theorem wahlrecht_898 :
     wahlrecht898 .ja none = .ja ∧ wahlrecht898 .nein none = .nein ∧ wahlrecht898 .offen none = .offen ∧
       wahlrecht898 .ja (some ⟨.ja, true⟩) = .nein ∧ wahlrecht898 .ja (some ⟨.ja, false⟩) = .ja ∧
       wahlrecht898 .ja (some ⟨.nein, true⟩) = .ja ∧ wahlrecht898 .ja (some ⟨.offen, true⟩) = .offen ∧
-      wahlfolge898 1000 .ruecktritt = ⟨1000, false⟩ ∧ wahlfolge898 1000 .neueVersicherung = ⟨0, true⟩ := by decide
+      wahlfolge898 1000 .ruecktritt = ⟨some 1000, false⟩ ∧ wahlfolge898 1000 .neueVersicherung = ⟨none, true⟩ := by decide
 
 /-- **Befund (§ 899 Abs 1, 4, 5):** Der Erwerber tritt ein; bei Kündigung haftet er nicht für die Prämie, der Veräußerer schon; die Zwangsversteigerung wirkt wie die Veräußerung. -/
 theorem eintritt_899 :
@@ -246,10 +260,10 @@ theorem kuendigung_899 :
 theorem schiff_900 :
     gilt899 .schiffspart .nein = .ja ∧ gilt899 .schiff .nein = .nein ∧ gilt899 .schiff .ja = .ja ∧
       gilt899 .schiff .offen = .offen ∧ gilt899 .sache .nein = .ja ∧
-      versicherungEndetMit .schiff true true (some ⟨2027, 5, 1⟩) = some ⟨2027, 5, 1⟩ ∧
-      versicherungEndetMit .schiff false true (some ⟨2027, 5, 1⟩) = none ∧
-      versicherungEndetMit .schiff true false (some ⟨2027, 5, 1⟩) = none ∧
-      versicherungEndetMit .schiffspart true true (some ⟨2027, 5, 1⟩) = none ∧
-      versicherungEndetMit .schiff true true none = none := by decide
+      versicherungEndetMit .schiff true true (some ⟨2027, 5, 1⟩) = .mitEntloeschung ⟨2027, 5, 1⟩ ∧
+      versicherungEndetMit .schiff false true (some ⟨2027, 5, 1⟩) = .nichtNachSatz3 ∧
+      versicherungEndetMit .schiff true false (some ⟨2027, 5, 1⟩) = .nichtNachSatz3 ∧
+      versicherungEndetMit .schiffspart true true (some ⟨2027, 5, 1⟩) = .nichtNachSatz3 ∧
+      versicherungEndetMit .schiff true true none = .entloeschungUnbekannt := by decide
 
 end AustrianLawLean.UGB.SeeversicherungEndeVeraeusserung

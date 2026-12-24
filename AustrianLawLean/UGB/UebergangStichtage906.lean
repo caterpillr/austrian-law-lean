@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 906 (`NOR40279624`).
 
-§ 906 sammelt in 57 Absätzen, wann welche Fassung in Kraft trat, außer Kraft trat und ab welchem Geschäftsjahr oder Ereignis sie anzuwenden ist. Er gilt selbst seit 30. Juli 2026 in der zitierten Fassung. ‚Bestimmungen‘ sind in der Datentabelle `tabelle` mit Absatz, Satz, Art (in Kraft, außer Kraft, anzuwenden), Anknüpfung, Tag und Gegenstand erfasst; `neufassungAnwendbar` beantwortet die Frage für einen Fall. Die nur noch für längst vergangene Geschäftsjahre bedeutsamen Sätze werden nicht gerechnet.
+§ 906 sammelt in 57 Absätzen, wann welche Fassung in Kraft trat, außer Kraft trat und ab welchem Geschäftsjahr oder Ereignis sie anzuwenden ist. **Was heute noch wirkt:** die Gewinn- und Kontenregeln für vor 2015 errichtete Gesellschaften (Abs 27), das weiter geltende Recht für alte Verträge, Herstellungsvorgänge und Firmenwerte (Abs 25, 30, 35) und die Aufbewahrungs- und Übermittlungsregeln ab 2026 und 2028 (Abs 57). Die Zeilen zu Geschäftsjahren ab 1999 dienen vor allem dem Nachschlagen für alte Jahre. Er gilt selbst seit 30. Juli 2026 in der zitierten Fassung. ‚Bestimmungen‘ sind in der Datentabelle `tabelle` mit Absatz, Satz, Art (in Kraft, außer Kraft, anzuwenden), Anknüpfung, Tag und Gegenstand erfasst; `neufassungAnwendbar` beantwortet die Frage für einen Fall, `bisherigesRechtAnwendbar` die nach dem weiter geltenden alten Recht, `aufgehobenNochInGeltung` die nach einer aufgehobenen Bestimmung. Die nur noch für längst vergangene Geschäftsjahre bedeutsamen Sätze werden nicht gerechnet.
 
 **Lesarten.** ‚In Kraft‘ heißt nicht ‚anzuwenden‘: Gibt es eine Zeile zur erstmaligen Anwendung, geht sie vor. ‚Geschäftsjahre, die nach dem 31. Dezember … beginnen‘ erfasst den Beginn am Folgetag, nicht am 31. Dezember selbst. Fehlt der maßgebende Tag, gibt es keine Antwort.
 
@@ -154,20 +154,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026: ‚UGB §906‘ (Justiz) 7 Rechtssätze, ‚HGB §906‘ 0; Wortsuchen ‚UGB §906‘ Justiz 0 Entscheidungstexte, VwGH und VfGH je 1 (nicht ausgewertet). Die tragenden Rechtssätze:
 * OGH 6Ob37/16h (RS0130895): die niedrigeren Zwangsstrafen für Kleinstkapitalgesellschaften »sind erst für Abschlüsse über Geschäftsjahre anzuwenden, die ab dem 1. 1. 2016 beginnen.« (Abs 28; so auch die Tabelle).
-* OGH 6Ob176/11t (RS0127226) und OLG Wien 4R43/11i (RW0000500): § 283 idF Budgetbegleitgesetz 2011 gilt für Verstöße, die nach dem 1. Jänner 2011 fortdauern (Abs 23).
+* OLG Wien 4R43/11i (RW0000500): § 283 idF Budgetbegleitgesetz 2011 gilt für Verstöße, die nach dem 1. Jänner 2011 fortdauern (Abs 23 Satz 2).
+* OGH 6Ob176/11t (RS0127226): zu Abs 23 Satz 3 (einmaliger Übergang 2011, nicht gerechnet) und zum Anwendungsbereich des letzten Satzes (siehe ‚Spannungen‘).
 * OLG Wien 30R104/21s (RW0001003): Nachlass einer Zwangsstrafe auch bei Verstößen allein vor dem 19. 7. 2015 (Abs 37).
 * OGH 2Ob188/11b (RS0128744): gutgläubiger Erwerb nach HaRÄG (Abs 14).
 * OLG Wien 4R316/11m (RW0000517) und 4R221/11s (RW0000504): Auslegung des Abs 23 bei Zwangsstrafen.
 
 ## Spannungen
 
-Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
+### § 906 Abs 23: Altes Recht für Säumnisse vor 2011 meint nach dem OGH nur anhängige Verfahren
+**Art:** Einschränkung
+
+**Wortlaut:** § 906 Abs 23 Satz 5 „In Ansehung von Säumnissen der jeweiligen Organe vor dem 1. Jänner 2011 ist § 283 in der bis dahin geltenden Fassung anzuwenden.“ (`NOR40279624`)
+
+**Rechtsprechung:** OGH 6Ob176/11t, RS0127226: »§ 906 Abs 23 letzter Satz UGB bezieht sich offensichtlich auf jene Altfälle, in denen bereits vor dem 1. 1. 2011 ein Zwangsstrafenverfahren anhängig war.«
+
+**Modell:** `paragraf283AltAnwendbar` gibt ‚ja‘ nur bei einem damals anhängigen Verfahren, sonst offen; nach dem Wortlaut allein genügte die Säumnis vor 2011 (`paragraf283_alt_906`).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 906 Abs 14 zählt in Satz 1 und 2 Paragraphen auf; das RIS merkt an, dass § 183 und § 350 in den Aufzählungen fehlen.
 
 ## Befunde
 
+* **Befund:** Für alte Verträge, Herstellungsvorgänge, Firmenwerte und Geschäftsjahre gilt das frühere Recht weiter (`altes_recht_906`).
 * **Befund:** Ob eine neue Regel schon gilt, hängt meist am Beginn des Geschäftsjahres, nicht am Tag ihres Inkrafttretens (`inKraft_ist_nicht_anwendbar`, `ohne_angaben`).
 * **Befund:** Bei Altgesellschaften (vor 2015 errichtet) gilt die neue Gewinn- und Kontenverteilung ab 1. Juli 2016, wenn niemand widersprochen hat, und spätestens seit 2022 (`gesbr_abs27`).
 * **Befund:** Die neuen Aufbewahrungs- und Übermittlungsregeln knüpfen an den Ablauf von Fristen 2026 und 2028 an (`sonderregeln_906`).
@@ -220,7 +229,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 906 UGB (Übergang: Inkrafttreten und erstmalige Anwendung) | `ohne_angaben`, `inKraft_ist_nicht_anwendbar`, `gesbr_abs27`, `sonderregeln_906`, `grenztage_906_1`, `grenztage_906_2`, `grenztage_906_3`, `grenztage_906_4`, `grenztage_906_5`, `grenztage_906_6`, `grenztage_906_7`, `grenztage_906_8`, `grenztage_906_9`, `grenztage_906_10`, `grenztage_906_11`, `grenztage_906_12`, `grenztage_906_13`, `grenztage_906_14`, `grenztage_906_15`, `grenztage_906_16`, `grenztage_906_17`
+-- Modultabelle: § 906 UGB (Übergang: Inkrafttreten und erstmalige Anwendung) | `ohne_angaben`, `inKraft_ist_nicht_anwendbar`, `altes_recht_906`, `ias_und_hoechstbetrag_906`, `paragraf283_alt_906`, `gesbr_abs27`, `sonderregeln_906`, `grenztage_906_1`, `grenztage_906_2`, `grenztage_906_3`, `grenztage_906_4`, `grenztage_906_5`, `grenztage_906_6`, `grenztage_906_7`, `grenztage_906_8`, `grenztage_906_9`, `grenztage_906_10`, `grenztage_906_11`, `grenztage_906_12`, `grenztage_906_13`, `grenztage_906_14`, `grenztage_906_15`, `grenztage_906_16`, `grenztage_906_17`
 
 namespace AustrianLawLean.UGB.UebergangStichtage906
 
@@ -234,6 +243,8 @@ inductive Art where
   | inKraft
   | ausserKraft
   | anwendung
+  /-- Das bisherige Recht gilt für Sachverhalte vor dem Tag weiter. -/
+  | bisherigesRecht
   deriving DecidableEq, Repr
 
 /-- Woran die Zeile anknüpft. -/
@@ -251,6 +262,10 @@ inductive Anknuepfung where
   /-- Vertrag, Verstoß, Bericht oder sonstiger Sachverhalt nach dem Tag. -/
   | handlungNach
   | handlungAb
+  /-- Geschäftsjahre, die vor dem Tag beginnen. -/
+  | gjBeginnVor
+  /-- Sachverhalt vor dem Tag. -/
+  | handlungVor
   deriving DecidableEq, Repr
 
 structure Zeile where
@@ -263,7 +278,7 @@ structure Zeile where
   norm : String
   deriving Repr
 
-/-- Die Zeilen der Absätze 1 bis 57, soweit sie heute noch eine Frage beantworten können (Reihenfolge des Textes). -/
+/-- Die Zeilen der Absätze 1 bis 57 in der Reihenfolge des Textes (die nur für längst vergangene Übergänge bedeutsamen Sätze fehlen, siehe ‚Nicht modelliert‘). -/
 def tabelle : List Zeile := [
   ⟨1, 1, 0, .inKraft, .stichtag, ⟨1999, 1, 1⟩, "§ 17 Abs 2"⟩,
   ⟨2, 1, 0, .anwendung, .gjBeginnNach, ⟨1999, 12, 31⟩, "Schwellenwerte §§ 221, 246"⟩,
@@ -282,14 +297,13 @@ def tabelle : List Zeile := [
   ⟨11, 1, 0, .inKraft, .stichtag, ⟨2005, 1, 1⟩, "BGBl I 161/2004"⟩,
   ⟨11, 2, 0, .anwendung, .gjBeginnNach, ⟨2004, 12, 31⟩, "BGBl I 161/2004"⟩,
   ⟨11, 4, 0, .ausserKraft, .ausserKraftMitAblauf, ⟨2004, 12, 31⟩, "§§ 248, 260 Abs 3"⟩,
-  ⟨12, 1, 0, .anwendung, .gjBeginnNach, ⟨2006, 12, 31⟩, "IAS-Verordnung Art 4"⟩,
   ⟨13, 1, 0, .inKraft, .stichtag, ⟨2006, 1, 1⟩, "§§ 268, 270, 271, 271a, 275"⟩,
   ⟨13, 1, 0, .anwendung, .gjBeginnNach, ⟨2005, 12, 31⟩, "§§ 268, 270, 271, 271a, 275"⟩,
   ⟨13, 2, 0, .anwendung, .handlungNach, ⟨2005, 12, 31⟩, "§ 275 in anderen Prüfungen"⟩,
   ⟨13, 3, 0, .anwendung, .gjBeginnNach, ⟨2007, 12, 31⟩, "§ 271 Abs 2 Z 3 unter 20 %"⟩,
   ⟨14, 1, 0, .inKraft, .stichtag, ⟨2007, 1, 1⟩, "HaRÄG"⟩,
   ⟨14, 2, 0, .ausserKraft, .ausserKraftMitAblauf, ⟨2006, 12, 31⟩, "HaRÄG Aufhebungen"⟩,
-  ⟨14, 3, 0, .anwendung, .handlungAb, ⟨2007, 1, 1⟩, "bisheriges Recht für frühere Sachverhalte"⟩,
+  ⟨14, 3, 0, .bisherigesRecht, .handlungVor, ⟨2007, 1, 1⟩, "bisheriges Recht für frühere Sachverhalte"⟩,
   ⟨14, 4, 0, .inKraft, .stichtag, ⟨2006, 1, 1⟩, "§§ 270, 271a, 275"⟩,
   ⟨15, 1, 0, .inKraft, .stichtag, ⟨2006, 5, 20⟩, "§§ 243a, 267 Abs 3a"⟩,
   ⟨15, 1, 0, .anwendung, .gjBeginnNach, ⟨2005, 12, 31⟩, "§§ 243a, 267 Abs 3a"⟩,
@@ -299,11 +313,13 @@ def tabelle : List Zeile := [
   ⟨17, 1, 0, .inKraft, .stichtag, ⟨2007, 12, 15⟩, "BGBl I 72/2007"⟩,
   ⟨18, 1, 0, .inKraft, .stichtag, ⟨2008, 6, 1⟩, "URÄG 2008"⟩,
   ⟨18, 2, 0, .anwendung, .handlungNach, ⟨2008, 5, 31⟩, "§ 38 Abs 5a"⟩,
+  ⟨18, 3, 0, .bisherigesRecht, .handlungVor, ⟨2008, 6, 1⟩, "Unternehmensübergänge durch Pacht, Leihe, Fruchtnießung"⟩,
   ⟨18, 4, 0, .anwendung, .gjBeginnNach, ⟨2007, 12, 31⟩, "§§ 221, 246"⟩,
   ⟨18, 6, 0, .anwendung, .gjBeginnNach, ⟨2008, 12, 31⟩, "§§ 222, 237, 242 u. a."⟩,
   ⟨18, 7, 1, .anwendung, .gjBeginnNach, ⟨2008, 12, 31⟩, "§§ 268 bis 275"⟩,
   ⟨18, 7, 2, .anwendung, .gjBeginnNach, ⟨2011, 12, 31⟩, "§ 271 Abs 2 Z 3, Abs 4, Prüfer mit Sechsjahresabstand"⟩,
   ⟨18, 8, 0, .anwendung, .handlungNach, ⟨2008, 5, 31⟩, "§§ 271c, 451 (Verträge)"⟩,
+  ⟨18, 9, 0, .bisherigesRecht, .handlungVor, ⟨2008, 6, 1⟩, "Verträge zu §§ 271c, 451"⟩,
   ⟨19, 1, 0, .inKraft, .stichtag, ⟨2009, 8, 1⟩, "AktRÄG 2009"⟩,
   ⟨19, 2, 0, .anwendung, .gjBeginnNach, ⟨2009, 12, 31⟩, "§ 243b Abs 2"⟩,
   ⟨20, 1, 0, .inKraft, .stichtag, ⟨2010, 1, 1⟩, "§ 189"⟩,
@@ -319,15 +335,19 @@ def tabelle : List Zeile := [
   ⟨24, 1, 0, .anwendung, .gjBeginnNach, ⟨2011, 12, 31⟩, "§§ 241, 243b"⟩,
   ⟨25, 1, 0, .inKraft, .stichtag, ⟨2013, 3, 16⟩, "ZaVerzG"⟩,
   ⟨25, 2, 0, .anwendung, .handlungAb, ⟨2013, 3, 16⟩, "ZaVerzG (Verträge)"⟩,
+  ⟨25, 3, 0, .bisherigesRecht, .handlungVor, ⟨2013, 3, 16⟩, "Verträge vor dem ZaVerzG"⟩,
   ⟨26, 1, 0, .inKraft, .stichtag, ⟨2015, 1, 1⟩, "GesbR-RG"⟩,
   ⟨26, 2, 0, .ausserKraft, .ausserKraftMitAblauf, ⟨2014, 12, 31⟩, "§§ 129 Abs 3, 136"⟩,
-  ⟨26, 3, 0, .anwendung, .handlungAb, ⟨2015, 1, 1⟩, "bisheriges Recht für frühere Sachverhalte"⟩,
+  ⟨26, 3, 0, .bisherigesRecht, .handlungVor, ⟨2015, 1, 1⟩, "bisheriges Recht für frühere Sachverhalte"⟩,
   ⟨28, 1, 0, .inKraft, .stichtag, ⟨2015, 7, 20⟩, "RÄG 2014"⟩,
   ⟨28, 2, 0, .anwendung, .gjBeginnNach, ⟨2015, 12, 31⟩, "RÄG 2014"⟩,
   ⟨28, 3, 0, .ausserKraft, .ausserKraftMitAblauf, ⟨2015, 7, 19⟩, "§§ 205, 208 u. a."⟩,
+  ⟨28, 4, 0, .bisherigesRecht, .gjBeginnVor, ⟨2016, 1, 1⟩, "Fassung vor dem RÄG 2014"⟩,
   ⟨28, 5, 0, .anwendung, .gjBeginnNach, ⟨2014, 12, 31⟩, "§§ 243c, 267b freiwillig"⟩,
   ⟨30, 2, 0, .anwendung, .gjBeginnNach, ⟨2015, 12, 31⟩, "§ 203 Abs 3 (Herstellungsbeginn)"⟩,
+  ⟨30, 3, 0, .bisherigesRecht, .handlungVor, ⟨2016, 1, 1⟩, "§ 203 Abs 3 alt (Herstellungsvorgang begonnen)"⟩,
   ⟨30, 4, 0, .anwendung, .handlungNach, ⟨2015, 12, 31⟩, "§§ 203 Abs 5, 261 (Bildung des Firmenwerts)"⟩,
+  ⟨30, 5, 0, .bisherigesRecht, .handlungVor, ⟨2016, 1, 1⟩, "§§ 203 Abs 5, 261 alt (Firmenwert gebildet)"⟩,
   ⟨37, 1, 0, .anwendung, .handlungNach, ⟨2015, 7, 19⟩, "§§ 283 bis 285 (Verstöße)"⟩,
   ⟨37, 2, 0, .anwendung, .handlungAb, ⟨2015, 7, 20⟩, "Stundung und Nachlass"⟩,
   ⟨38, 1, 0, .anwendung, .gjBeginnNach, ⟨2015, 12, 31⟩, "§§ 269, 270, 274"⟩,
@@ -384,6 +404,8 @@ inductive Anwendung where
   /-- Der für die Anknüpfung maßgebende Tag ist nicht angegeben. -/
   | angabeFehlt
   | nichtInTabelle
+  /-- Die Zeile ordnet nicht an, was diese Abfrage fragt (außer Kraft oder altes Recht). -/
+  | andereAbfrage
   deriving DecidableEq, Repr
 
 def bewerte (w : Bool) : Anwendung := if w then .ja else .nein
@@ -403,6 +425,8 @@ def pruefe (z : Zeile) (f : Fall) : Anwendung :=
   | .gjEndeAb => mit f.gjEnde fun d => Datum.le z.datum d
   | .handlungNach => mit f.handlung fun d => Datum.lt z.datum d
   | .handlungAb => mit f.handlung fun d => Datum.le z.datum d
+  | .gjBeginnVor => mit f.gjBeginn fun d => Datum.lt d z.datum
+  | .handlungVor => mit f.handlung fun d => Datum.lt d z.datum
 
 /-- Die Antwort einer bestimmten Zeile.
 
@@ -420,7 +444,6 @@ def pruefe (z : Zeile) (f : Fall) : Anwendung :=
 @key 10001702/p906/abs11/satz1
 @key 10001702/p906/abs11/satz2
 @key 10001702/p906/abs11/satz4
-@key 10001702/p906/abs12/satz1
 @key 10001702/p906/abs13/satz1
 @key 10001702/p906/abs13/satz2
 @key 10001702/p906/abs13/satz3
@@ -449,7 +472,6 @@ def pruefe (z : Zeile) (f : Fall) : Anwendung :=
 @key 10001702/p906/abs22/satz2
 @key 10001702/p906/abs23/satz1
 @key 10001702/p906/abs23/satz2
-@key 10001702/p906/abs23/satz5
 @key 10001702/p906/abs24
 @key 10001702/p906/abs25/satz1
 @key 10001702/p906/abs25/satz2
@@ -503,13 +525,37 @@ def antwort (abs satz teil : Nat) (art : Art) (f : Fall) : Anwendung :=
   | some z => pruefe z f
   | none => .nichtInTabelle
 
-/-- Ist die Neufassung anzuwenden? Gibt es eine Zeile zur erstmaligen Anwendung, entscheidet sie, sonst das Inkrafttreten bzw. Außerkrafttreten. ‚In Kraft‘ heißt nicht, dass die erstmalige Anwendung schon eingetreten ist. -/
+/-- Ist die Neufassung anzuwenden? Gibt es eine Zeile zur erstmaligen Anwendung, entscheidet sie, sonst das Inkrafttreten. ‚In Kraft‘ heißt nicht, dass die erstmalige Anwendung schon eingetreten ist. Ordnet die Stelle nur ein Außerkrafttreten oder altes Recht an, ist das eine andere Frage. -/
 def neufassungAnwendbar (abs satz teil : Nat) (f : Fall) : Anwendung :=
-  if (tabelle.any fun z => z.abs == abs && z.satz == satz && z.teil == teil && z.art == .anwendung) then
-    antwort abs satz teil .anwendung f
-  else if (tabelle.any fun z => z.abs == abs && z.satz == satz && z.teil == teil && z.art == .inKraft) then
-    antwort abs satz teil .inKraft f
-  else antwort abs satz teil .ausserKraft f
+  let gibt (a : Art) : Bool := tabelle.any fun z => z.abs == abs && z.satz == satz && z.teil == teil && z.art == a
+  if gibt .anwendung then antwort abs satz teil .anwendung f
+  else if gibt .inKraft then antwort abs satz teil .inKraft f
+  else if tabelle.any (fun z => z.abs == abs && z.satz == satz && z.teil == teil) then .andereAbfrage
+  else .nichtInTabelle
+
+/-- Gilt das bisherige Recht weiter (‚ja‘)? Fragt die Zeilen, die für Sachverhalte vor einem Tag das alte Recht anordnen. -/
+def bisherigesRechtAnwendbar (abs satz : Nat) (f : Fall) : Anwendung := antwort abs satz 0 .bisherigesRecht f
+
+/-- Ist die aufgehobene Bestimmung noch in Geltung (‚ja‘)? Fragt die Zeilen zum Außerkrafttreten. -/
+def aufgehobenNochInGeltung (abs satz : Nat) (f : Fall) : Anwendung := antwort abs satz 0 .ausserKraft f
+
+/-- § 906 Abs 12 Satz 1: Art 4 der IAS-Verordnung müssen Unternehmen, von denen lediglich Schuldtitel an einem geregelten Markt zugelassen sind, erst für nach dem 31. Dezember 2006 beginnende Geschäftsjahre anwenden; für andere sagt der Satz nichts.
+
+@key 10001702/p906/abs12/satz1 -/
+def iasArt4Anwendbar (lediglichSchuldtitelZugelassen : Wertung) (gjBeginn : Datum) : Wertung :=
+  if lediglichSchuldtitelZugelassen = .ja then Wertung.ofBool (Datum.lt ⟨2006, 12, 31⟩ gjBeginn) else .offen
+
+/-- § 906 Abs 6 Satz 4 zweiter Halbsatz: Bei Verweisen auf § 275 in anderen Prüfungen tritt für Berichte, die nach dem 31. Dezember 2002 und bis zum 31. Dezember 2006 erstattet werden, an die Stelle von zwei Millionen Euro eine Million Euro (in Cent). `none`: der Halbsatz ersetzt nichts.
+
+@key 10001702/p906/abs6/satz4 -/
+def hoechstbetragAndererPruefungCent (bericht : Datum) : Option Nat :=
+  if Datum.lt ⟨2002, 12, 31⟩ bericht && Datum.le bericht ⟨2006, 12, 31⟩ then some 100000000 else none
+
+/-- § 906 Abs 23 Satz 5: § 283 alt bei Säumnissen vor 2011. Nach RS0127226 sind nur Altfälle mit damals anhängigem Zwangsstrafenverfahren gemeint; ohne ein solches sagt das Modell nichts (nach dem Wortlaut allein genügte die Säumnis vor 2011).
+
+@key 10001702/p906/abs23/satz5 -/
+def paragraf283AltAnwendbar (saeumnis : Datum) (verfahrenDamalsAnhaengig : Wertung) : Wertung :=
+  if Datum.lt saeumnis ⟨2011, 1, 1⟩ && verfahrenDamalsAnhaengig = .ja then .ja else .offen
 
 /-! ## Sonderregeln, die heute noch wirken können -/
 
@@ -579,9 +625,12 @@ def uebermittlung281aPflicht (einreichfristEnde : Datum) : Bool := Datum.lt ⟨2
 /-- **Befund (§ 906):** Ein fehlender Tag führt zu keiner Antwort, eine unbekannte Zeile ebenfalls nicht. -/
 theorem ohne_angaben :
     neufassungAnwendbar 2 1 0 leer = .angabeFehlt ∧ neufassungAnwendbar 99 1 0 leer = .nichtInTabelle ∧
+      neufassungAnwendbar 2 99 0 leer = .nichtInTabelle ∧ bisherigesRechtAnwendbar 99 1 leer = .nichtInTabelle ∧
       neufassungAnwendbar 1 1 0 { leer with tag := some ⟨1999, 1, 1⟩ } = .ja ∧
-      neufassungAnwendbar 26 2 0 { leer with tag := some ⟨2014, 12, 31⟩ } = .ja ∧
-      neufassungAnwendbar 26 2 0 { leer with tag := some ⟨2015, 1, 1⟩ } = .nein ∧
+      neufassungAnwendbar 26 2 0 { leer with tag := some ⟨2014, 12, 31⟩ } = .andereAbfrage ∧
+      neufassungAnwendbar 26 3 0 { leer with handlung := some ⟨2014, 12, 31⟩ } = .andereAbfrage ∧
+      aufgehobenNochInGeltung 26 2 { leer with tag := some ⟨2014, 12, 31⟩ } = .ja ∧
+      aufgehobenNochInGeltung 26 2 { leer with tag := some ⟨2015, 1, 1⟩ } = .nein ∧
       neufassungAnwendbar 11 2 0 { leer with gjBeginn := some ⟨2005, 1, 1⟩ } = .ja ∧
       neufassungAnwendbar 11 2 0 { leer with gjBeginn := some ⟨2004, 12, 31⟩ } = .nein := by decide +kernel
 
@@ -653,9 +702,7 @@ theorem grenztage_906_3 :
     antwort 11 2 0 .anwendung { leer with gjBeginn := some ⟨2004, 12, 31⟩ } = .nein ∧
     antwort 11 2 0 .anwendung { leer with gjBeginn := some ⟨2005, 1, 1⟩ } = .ja ∧
     antwort 11 4 0 .ausserKraft { leer with tag := some ⟨2004, 12, 31⟩ } = .ja ∧
-    antwort 11 4 0 .ausserKraft { leer with tag := some ⟨2005, 1, 1⟩ } = .nein ∧
-    antwort 12 1 0 .anwendung { leer with gjBeginn := some ⟨2006, 12, 31⟩ } = .nein ∧
-    antwort 12 1 0 .anwendung { leer with gjBeginn := some ⟨2007, 1, 1⟩ } = .ja := by decide +kernel
+    antwort 11 4 0 .ausserKraft { leer with tag := some ⟨2005, 1, 1⟩ } = .nein := by decide +kernel
 
 /-- Grenztage beider Seiten (Teil 4). -/
 theorem grenztage_906_4 :
@@ -674,8 +721,8 @@ theorem grenztage_906_4 :
 
 /-- Grenztage beider Seiten (Teil 5). -/
 theorem grenztage_906_5 :
-    antwort 14 3 0 .anwendung { leer with handlung := some ⟨2006, 12, 31⟩ } = .nein ∧
-    antwort 14 3 0 .anwendung { leer with handlung := some ⟨2007, 1, 1⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 14 3 { leer with handlung := some ⟨2006, 12, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 14 3 { leer with handlung := some ⟨2007, 1, 1⟩ } = .nein ∧
     antwort 14 4 0 .inKraft { leer with tag := some ⟨2005, 12, 31⟩ } = .nein ∧
     antwort 14 4 0 .inKraft { leer with tag := some ⟨2006, 1, 1⟩ } = .ja ∧
     antwort 15 1 0 .inKraft { leer with tag := some ⟨2006, 5, 19⟩ } = .nein ∧
@@ -753,8 +800,8 @@ theorem grenztage_906_10 :
     antwort 26 1 0 .inKraft { leer with tag := some ⟨2015, 1, 1⟩ } = .ja ∧
     antwort 26 2 0 .ausserKraft { leer with tag := some ⟨2014, 12, 31⟩ } = .ja ∧
     antwort 26 2 0 .ausserKraft { leer with tag := some ⟨2015, 1, 1⟩ } = .nein ∧
-    antwort 26 3 0 .anwendung { leer with handlung := some ⟨2014, 12, 31⟩ } = .nein ∧
-    antwort 26 3 0 .anwendung { leer with handlung := some ⟨2015, 1, 1⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 26 3 { leer with handlung := some ⟨2014, 12, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 26 3 { leer with handlung := some ⟨2015, 1, 1⟩ } = .nein ∧
     antwort 28 1 0 .inKraft { leer with tag := some ⟨2015, 7, 19⟩ } = .nein ∧
     antwort 28 1 0 .inKraft { leer with tag := some ⟨2015, 7, 20⟩ } = .ja ∧
     antwort 28 2 0 .anwendung { leer with gjBeginn := some ⟨2015, 12, 31⟩ } = .nein ∧
@@ -858,5 +905,35 @@ theorem grenztage_906_17 :
     antwort 56 2 0 .anwendung { leer with gjBeginn := some ⟨2026, 6, 30⟩ } = .ja ∧
     antwort 57 1 0 .inKraft { leer with tag := some ⟨2026, 7, 29⟩ } = .nein ∧
     antwort 57 1 0 .inKraft { leer with tag := some ⟨2026, 7, 30⟩ } = .ja := by decide +kernel
+
+/-- **Befund (§ 906 Abs 18, 25, 28, 30):** Für Sachverhalte vor dem Stichtag gilt das alte Recht weiter, am Stichtag selbst nicht mehr. -/
+theorem altes_recht_906 :
+    bisherigesRechtAnwendbar 18 3 { leer with handlung := some ⟨2008, 5, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 18 3 { leer with handlung := some ⟨2008, 6, 1⟩ } = .nein ∧
+    bisherigesRechtAnwendbar 18 9 { leer with handlung := some ⟨2008, 5, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 18 9 { leer with handlung := some ⟨2008, 6, 1⟩ } = .nein ∧
+    bisherigesRechtAnwendbar 25 3 { leer with handlung := some ⟨2013, 3, 15⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 25 3 { leer with handlung := some ⟨2013, 3, 16⟩ } = .nein ∧
+    bisherigesRechtAnwendbar 28 4 { leer with gjBeginn := some ⟨2015, 12, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 28 4 { leer with gjBeginn := some ⟨2016, 1, 1⟩ } = .nein ∧
+    bisherigesRechtAnwendbar 30 3 { leer with handlung := some ⟨2015, 12, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 30 3 { leer with handlung := some ⟨2016, 1, 1⟩ } = .nein ∧
+    bisherigesRechtAnwendbar 30 5 { leer with handlung := some ⟨2015, 12, 31⟩ } = .ja ∧
+    bisherigesRechtAnwendbar 30 5 { leer with handlung := some ⟨2016, 1, 1⟩ } = .nein ∧
+    bisherigesRechtAnwendbar 28 4 leer = .angabeFehlt := by decide +kernel
+
+/-- **Befund (§ 906 Abs 12, 6):** Die spätere Anwendung der IAS-Verordnung gilt nur für Unternehmen mit bloßen Schuldtiteln; die niedrigere Höchstsumme nur für Berichte von 2003 bis 2006. -/
+theorem ias_und_hoechstbetrag_906 :
+    iasArt4Anwendbar .ja ⟨2006, 12, 31⟩ = .nein ∧ iasArt4Anwendbar .ja ⟨2007, 1, 1⟩ = .ja ∧
+    iasArt4Anwendbar .nein ⟨2005, 1, 1⟩ = .offen ∧ iasArt4Anwendbar .offen ⟨2007, 1, 1⟩ = .offen ∧
+    hoechstbetragAndererPruefungCent ⟨2002, 12, 31⟩ = none ∧
+    hoechstbetragAndererPruefungCent ⟨2003, 1, 1⟩ = some 100000000 ∧
+    hoechstbetragAndererPruefungCent ⟨2006, 12, 31⟩ = some 100000000 ∧
+    hoechstbetragAndererPruefungCent ⟨2007, 1, 1⟩ = none := by decide +kernel
+
+/-- **Befund (§ 906 Abs 23, Rechtsprechungssatz, RS0127226, ECLI:AT:OGH0002:2011:RS0127226):** Altes Recht nur bei Säumnis vor 2011 und damals anhängigem Verfahren. -/
+theorem paragraf283_alt_906 :
+    paragraf283AltAnwendbar ⟨2010, 12, 31⟩ .ja = .ja ∧ paragraf283AltAnwendbar ⟨2010, 12, 31⟩ .nein = .offen ∧
+    paragraf283AltAnwendbar ⟨2010, 12, 31⟩ .offen = .offen ∧ paragraf283AltAnwendbar ⟨2011, 1, 1⟩ .ja = .offen := by decide +kernel
 
 end AustrianLawLean.UGB.UebergangStichtage906
