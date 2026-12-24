@@ -192,6 +192,19 @@
       "kurz": "AktG",
       "gesetzesnummer": "10002070",
       "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40109300",
+      "hash": "sha256:b53e5dfd81be043fdc9b9f5e8b7b9d3fb7659ce50727ba7ed20ff0e0fcd6fbf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Einzahlung57.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
       "nummer": "220",
       "dokumentnummer": "NOR40070163",
       "hash": "sha256:12b49fd26c18238b30f6a06adfa36d3e6e6ad89bce08b7c1658fa71bad911b47",
@@ -343,7 +356,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/AktG/ErwerbEigenerAktien65.lean",
         "AustrianLawLean/GmbHG/Teilung79.lean"
+      ],
+      "historisch": [
+        "NOR40109196"
       ]
     },
     {
@@ -461,6 +478,473 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/GmbHG/Verschmelzung96.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40109168",
+      "hash": "sha256:ced7100b8206d76c4c0fa46dcc9e31a4bc164c74c44bf26de210fa6ea56f1b9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR12027285"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40109169",
+      "hash": "sha256:3145b7d36f4671e02890d74d6482726570a3d1fa68c84a695df76689556a18c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR12027286"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40109170",
+      "hash": "sha256:3b7a19e18b56648145e03071cd1b9e12a2403637a1ba845e93a129b2a6b03fde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR12027287"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40109171",
+      "hash": "sha256:8746181e99932eeb3d32818c882011ec9141643143b093197a3d6c0df16d4711",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR40070137"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40119920",
+      "hash": "sha256:7b59a40dadebf18bc6f4f786c4d653b0396eea2f6a5eb368a80fdb9bd784cf7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR40109172"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40109173",
+      "hash": "sha256:6d2fc0821c569d8200986a95e543b9d50a8111291f12db5bf610e97b6d779900",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR12027290"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40109176",
+      "hash": "sha256:0ef4d9407097a966228dddef2ed357b1b11a598c446bc5a322c4d7444d10c37b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Gruendungshaftung39.lean"
+      ],
+      "historisch": [
+        "NOR12027293"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40109178",
+      "hash": "sha256:3899d7a71951062ffa4c71805fb3be25bd7b7c87347b48e7e149d4ad5540829a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40109182",
+      "hash": "sha256:62f7c75d6fefd17646e2f912a6f55188054ec0916955cbd2d4a29be9fa8ca335",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40109183",
+      "hash": "sha256:4aea286679460ca612e172658ae7ee13abea420e9b64d16325465d654dbfd7d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40109184",
+      "hash": "sha256:2314e359df00e6a37326a462998a87e9b751bdd5348943e22fd704655565f213",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40109186",
+      "hash": "sha256:3e84bd215fa2eac497f626969ae4dbac850fb6159d8d174e125064880d280938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40109188",
+      "hash": "sha256:1cb3613bf0c94ebbf3a573d85abe9935fbe0951111202c453c73589a19d7563c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Einzahlung57.lean"
+      ],
+      "historisch": [
+        "NOR40034185"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40109189",
+      "hash": "sha256:cef0c2990e3743ebfd7a2e850a6a38d11ed6f08e9ae5452a94d82a3d61ce772a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Einzahlung57.lean"
+      ],
+      "historisch": [
+        "NOR12027304"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40109190",
+      "hash": "sha256:840a417c9cd50c035f7fbb3894e2aa6a8e5d9530c1a783751fee7053a7a8f959",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Einzahlung57.lean"
+      ],
+      "historisch": [
+        "NOR12027305"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40109191",
+      "hash": "sha256:2c3f0da5368f63bfb01c765176f98e695284797fd7c0cafbd50bc325252c3921",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Einzahlung57.lean"
+      ],
+      "historisch": [
+        "NOR12027306"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40109194",
+      "hash": "sha256:e37e9b3407fda595be6374792806baf5369e9ba2aedee38da4fdce804458f6cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/EigeneAktien65a.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40130131",
+      "hash": "sha256:4f790fe89043e1192ff179be18ef2cede066d5ad865c3fcc3fe02b7f9b967088",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Eintragungsfolgen33.lean"
+      ],
+      "historisch": [
+        "NOR40109165"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40109167",
+      "hash": "sha256:8bd8edd16295737dedec7d7da0befc5c7c3feccd7ace4e58b7070811e15aaca6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Eintragungsfolgen33.lean"
+      ],
+      "historisch": [
+        "NOR40052990"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40233219",
+      "hash": "sha256:d5e4bf540c9745bd0930915f86ba73b76d74f0499a5bf2689611cb4b5b40ca64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Nachgruendung45.lean"
+      ],
+      "historisch": [
+        "NOR40167745"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40109175",
+      "hash": "sha256:ddd85d694023bbe35f5bda37de615b4309eb605acc6acd90dd403a99a104e4e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Nachgruendung45.lean"
+      ],
+      "historisch": [
+        "NOR12038680"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "47a",
+      "dokumentnummer": "NOR12038681",
+      "hash": "sha256:791c2455bd02529a44b9bbd156fed8ef96380e3769c8d5396c1b29f02d655c54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40130133",
+      "hash": "sha256:9f1a34e4840a6d75d7399013e62ee1eba4d6cb5fc2089461cfd7b972c3113c9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR12038687",
+      "hash": "sha256:d32e632ba802905d5277e0f9ee815fbe498050fa39bf7ced1b90303d174ed4f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40119921",
+      "hash": "sha256:bdd9c3371af46defaa831f89e07fb06b40973dfb3056efd002806395bb311b78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Kapitalbindung52.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40162300",
+      "hash": "sha256:7ddd8e14d6422ddd15cf8e7225bdbebaf677a3a9925d766b352c875e1b0056ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Aktienbuch61.lean"
+      ],
+      "historisch": [
+        "NOR40130134"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40233220",
+      "hash": "sha256:082370e02d7575cedd38822594be6d5eac106ff5852783926e10e307beea0584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Aktienbuch61.lean"
+      ],
+      "historisch": [
+        "NOR40130135"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40167746",
+      "hash": "sha256:d541e9e9420bfa6f5464df881e21fffad45427a69372a0f3327e4777d50265df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/EigeneAktien65a.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40109195",
+      "hash": "sha256:f44bf84f36dab80becaa5363b6b3775b7055da36397ac1be28c4526643e1eca3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/EigeneAktien65a.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "65a",
+      "dokumentnummer": "NOR40017663",
+      "hash": "sha256:3d13448b2fff40982f4ab22419b93473b6ae36f9a1f2f524691afae0ca958295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/EigeneAktien65a.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "65b",
+      "dokumentnummer": "NOR12040523",
+      "hash": "sha256:4966adbc0080dbd2fc234710a71793ec39236691bac222ae98e47a49d1ba82c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/EigeneAktien65a.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40167748",
+      "hash": "sha256:fc5df1f55bc2051775505acb5f22e754306fdf4269ece8f634d44107fcda4b5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/EigeneAktien65a.lean"
       ]
     },
     {
