@@ -1,0 +1,94 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000082",
+  "indizes": [
+    "6650 Flurverfassung"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40009636",
+      "hash": "sha256:9b7db4237b0ee21b202b7a1cdb197816e934715edefeae91326e4834db1d9fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LBG40007686",
+      "hash": "sha256:ba624ccc9c39a4a1c59b0ed4b39b3e5caee77d3327b3a99350f4875d147a0a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/UVP.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40015841",
+      "hash": "sha256:e79d5d94dd07095b518292de048221ea65760bad9a910901311e95c5bfbb9c93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Verfahren.lean",
+        "AustrianLawLean/Flurverfassung/Zustimmung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LBG40024525",
+      "hash": "sha256:464343e2d72c1a176cfb0598176f24e6d36e15d3f52d84aab6530f260406d8f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LBG12001456",
+      "hash": "sha256:33854ddfd9091389129c3980c8417a04c35e0dfd4b5e5378ccb647af377f38a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FLG",
+      "gesetzesnummer": "10000082",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "LBG12001474",
+      "hash": "sha256:4e2ca560661f42a3c93339cb6d92dbf6078b4f09b9b8da09208e43da10fb659e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldFLG/Verfahren.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000163",
+  "indizes": [
+    "75 Bodenreform"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. FLG 1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO12001976",
+      "hash": "sha256:09d29c297d523c5cb9f88e172c063f77632f3c1510f7e00973a5a6bd5be80672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. FLG 1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LOO12001983",
+      "hash": "sha256:941b7a96026c1a2ac2e2ee0344ca35e2a7727aa757f952894fb42334495df25a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/Umlage.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. FLG 1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40014277",
+      "hash": "sha256:e99a434bd30a684f9955d23646873849574e7d5ab95ab62e41412309c4d45150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Verfahren.lean",
+        "AustrianLawLean/Flurverfassung/Zustimmung.lean"
+      ]
+    }
+  ]
+}
