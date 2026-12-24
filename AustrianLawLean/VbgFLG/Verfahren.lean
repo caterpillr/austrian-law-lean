@@ -26,11 +26,14 @@ das Quorum der Einzelteilung (§ 40 Abs 3) und die Frist des Naturschutzanwalts 
 
 ## Geltungsbeginn
 
-Nach RIS „ab“: § 15, § 40 seit der Stammfassung vom 6. Februar 1979; § 22 seit 1. Jänner 2014 (Gewichtung nach Fläche, davor
+Nach RIS „ab“: § 15, § 40 seit der Stammfassung vom 6. Februar 1979; § 22 in der geltenden Fassung seit 1. Jänner 2014 (davor
 `offen`, Funktion `zustimmungFlaecheAm`); § 16a und § 16b seit 16. Juli 2025 (Anmerkung bei § 16a: zuletzt geändert durch LGBl. Nr. 37/2025;
 davor `offen`, Funktion `antragInFristAm`). Gelesen: § 111 (Inkrafttreten, Übergang vom Gesetz von 1921), § 113 Abs 1 (Novelle
-LGBl. Nr. 4/2022, in Kraft 1. Juli 2022), § 109 Abs 1 (Übertretungen) und § 92 (Übergangsverfügungen). Die Vorfassungen von § 16a
-und § 16b (vor 2025) sind nicht gelesen.
+LGBl. Nr. 4/2022, in Kraft 1. Juli 2022), § 109 Abs 1 (Übertretungen) und § 92 (Übergangsverfügungen). Verglichen am 24. Dezember 2026: Die bis 25. Juni 2002
+(`LVB40024833`) und bis 31. Dezember 2013 (`LVB40024834`) geltenden Fassungen des § 22 enthalten die Gewichtung nach der Fläche im
+selben Wortlaut; `zustimmungFlaecheAm` gibt vor 2014 dennoch `offen`, weil diese Fassungen nicht im Ganzen modelliert sind. Die
+Fassungen des § 16b von 2002 bis 15. Juli 2025 nennen den Antrag des Naturschutzanwalts auf Feststellung nicht. Die Vorfassungen
+von § 16a sind nicht gelesen; zu § 40 zeigt das RIS keine frühere Fassung.
 
 ## Lesarten
 
@@ -48,7 +51,8 @@ und § 16b (vor 2025) sind nicht gelesen.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer) und `judikatur "Flurverfassungs-Landesgesetz" --gericht Vwgh` (0 Treffer). Zu § 16b Abs 2, § 22 Abs 1 lit d und § 40 Abs 3 gibt es also keine Entscheidung unter diesen Abfragen; das Modell folgt dem Wortlaut.
+Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer) und `judikatur "Flurverfassungs-Landesgesetz" --gericht Vwgh` (0 Treffer). Zu § 16b Abs 2, § 22 Abs 1 lit d und § 40 Abs 3 gibt es also keine Entscheidung unter diesen Abfragen. Die Wortsuche ‚Flurverfassung‘ beim Verwaltungsgerichtshof
+(RIS-Webseite, 24. Dezember 2026) ist nicht durchgesehen. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
@@ -88,8 +92,8 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel Fristfunktion argKalender)
 def zweiDrittelFlaeche (flaecheZustimmend flaecheGesamt : Nat) : Bool :=
   decide (0 < flaecheGesamt ∧ flaecheZustimmend ≤ flaecheGesamt ∧ 2 * flaecheGesamt ≤ 3 * flaecheZustimmend)
 
-/-- Zustimmung nach Fläche für einen Stichtag (§ 22 Abs 1 lit d): die Fassung mit der Gewichtung nach Fläche gilt ab dem
-1. Jänner 2014 (RIS „ab“ von § 22); davor `offen`. -/
+/-- Zustimmung nach Fläche für einen Stichtag (§ 22 Abs 1 lit d): die geltende Fassung gilt ab dem
+1. Jänner 2014 (RIS „ab“ von § 22); davor `offen`, auch wenn frühere Fassungen dieselbe Gewichtung enthalten. -/
 def zustimmungFlaecheAm (stichtag flaecheZustimmend flaecheGesamt : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
     (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelFlaeche flaecheZustimmend flaecheGesamt))

@@ -27,8 +27,10 @@ Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Fl
 
 Nach RIS „ab“: § 9 seit der Stammfassung vom 13. September 1979; § 22 seit 1. Jänner 2014 (Anmerkung LGBl. Nr. 3/1995 und
 90/2013 an Z 6). Die Zustimmungsfunktion `zustimmungAm` ist für Stichtage vor 2014 `offen`. Gelesen: § 107 Abs 1 (Inkrafttreten
-am Tag nach der Kundmachung; Aufhebung älterer Gesetze in Abs 2, Übergangsbestimmungen in Abs 3 bis 7 nur überflogen). Frühere
-Wortlaute von § 9 Abs 3 und 5 sind nicht hinterlegt.
+am Tag nach der Kundmachung; Aufhebung älterer Gesetze in Abs 2, Übergangsbestimmungen in Abs 3 bis 7 nur überflogen). Zu § 9
+zeigt das RIS keine frühere Fassung. Die bis 31. Dezember 2013 geltende Fassung des § 22 (`LOO12001990`) enthält Abs 1 Z 6 im
+selben Wortlaut (mit der Anmerkung LGBl. Nr. 3/1995); die Funktion gibt vor 2014 dennoch `offen`, weil nicht geprüft ist, seit
+wann er so lautete.
 
 ## Lesarten
 
@@ -43,7 +45,10 @@ Wortlaute von § 9 Abs 3 und 5 sind nicht hinterlegt.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen; eine eigene Abfrage zum Oö. FLG ist nicht gemacht. Die Rechtssätze
+Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen. Am 24. Dezember 2026 auf der
+RIS-Webseite gesucht: Die Norm-Suche beim Landesverwaltungsgericht (§§ 9, 22) ergab keinen Treffer; von den Wortsuchen wurden
+nur die drei oberösterreichischen Treffer des Landesverwaltungsgerichts gelesen (zu §§ 15, 30, 102). Die Rechtsprechung des
+Verwaltungsgerichtshofs zu diesen Paragraphen ist noch nicht durchsucht. Die im Modell bekannten Rechtssätze
 zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen andere Stellen. Das Modell folgt dem Wortlaut.
 
 ## Befunde

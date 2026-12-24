@@ -78,3 +78,14 @@ Ein weiterer Agent prüfte nur die Sätze und die Prosa. Gefunden und behoben: z
 falsche Funktionsnamen in den Köpfen der Bausteine, Befunde über ein beliebiges Datum mit Beweis nur für 2014
 (`ausFassung_vor`, `ausFassung_am` jetzt allgemein), Befunde aus Einzelbeispielen ohne „zum Beispiel“, ein Befund ohne Satz
 (Stimmenthaltung), unvollständige Fragen und doppelte Satznamen.
+
+## Nachtrag: frühere Fassungen und Rechtsprechung (24. Dezember 2026)
+
+Geändert sind nur Prosa in den vier Dateiköpfen und zwei Doc-Kommentare (Vergleich mit den auf der RIS-Webseite gespeicherten
+früheren Fassungen, weitere Suche nach Entscheidungen). Ein frischer KI-Agent hat die neuen Sätze gegen die gespeicherten Seiten
+geprüft. Funde: falscher Zeitraum und falsche Entscheidungsart bei den LVwG-Burgenland-Texten; ein veralteter Satz unter „Nicht
+modelliert“ (Kärnten); zwei Doc-Kommentare mit überholter Begründung; ein zu allgemeiner Satz (Oberösterreich).
+
+### Erledigung
+
+Alle behoben. Kein Ergebnis einer Funktion ist geändert.

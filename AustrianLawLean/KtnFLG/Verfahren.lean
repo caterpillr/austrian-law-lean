@@ -31,8 +31,10 @@ die Entscheidung bei Stimmengleichheit (§ 11 Abs 4), die Schwellen der UVP-Pfli
 
 Die UVP-Schwellen (§ 20a Abs 2) und die Auflagefrist (§ 20b Abs 4) gelten nach RIS „ab“ seit 1. Jänner 2014; davor `offen`
 (Funktionen `uvpPflichtKtnAm`, `auflageFristKtnAm`). § 11 und § 115 gelten nach RIS „ab“ seit der Stammfassung vom 8. August 1979.
-Gelesen: §§ 117 bis 119 (Strafen, Verweisungen, Umsetzung von Unionsrecht). Frühere Wortlaute der modellierten Stellen sind nicht
-hinterlegt; ob § 20b vor 2014 anders lautete, ist nicht geprüft.
+Gelesen: §§ 117 bis 119 (Strafen, Verweisungen, Umsetzung von Unionsrecht). Verglichen am 24. Dezember 2026 mit den bis
+31. Dezember 2013 geltenden Fassungen: § 20a `LKT40003700` unterscheidet sich nur in Abs 2 lit c (Biosphärenpark), § 20b
+`LKT40003701` nur bei den Rechtsmitteln (Abs 9 und 10). Die Funktionen mit Stichtag geben vor 2014 dennoch `offen`: Seit wann die
+frühere Fassung so lautete, ist nicht geprüft. Zu § 11 und § 115 zeigt das RIS keine frühere Fassung.
 
 ## Lesarten
 
@@ -88,7 +90,7 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
 * § 115 Abs 3 (Befreiung von der Kostentragung zur Vermeidung unbilliger Härten) und § 22 Abs 2 (Beitrag nicht einbezogener
   Grundstücke): nicht modelliert; beide sind Wertungen, die das Modell nicht trifft.
 * § 20 Abs 2 (Grundaufbringung für gemeinsame Anlagen, Befreiung bei geringem Vorteil): nicht modelliert.
-* Übergangsbestimmungen und die Fassungen vor dem 1. Jänner 2014: nicht untersucht;
+* Übergangsbestimmungen: nicht untersucht; frühere Fassungen nur wie unter Geltungsbeginn verglichen;
   das Modell gilt für die Fassung vom 24. Dezember 2026.
 * Weitere Kostenschlüssel neben § 115 Abs 2: § 22 Abs 1 (gemeinsame Anlagen: Wert und andere Vorteile), § 42 (Waldzusammenlegung),
   § 61 (Teilung), § 87 lit a (Regelung), § 115 Abs 1 (Sonderteilung): nicht modelliert.
@@ -120,7 +122,7 @@ def vorstandBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :
   if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- UVP-Pflicht nach § 20a Abs 2 K-FLG für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“ von
-§ 20a und § 20b); davor `offen`, weil die frühere Fassung nicht hinterlegt ist. -/
+§ 20a und § 20b); davor `offen`, weil nicht geprüft ist, seit wann die frühere Fassung lautete. -/
 def uvpPflichtKtnAm (stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
   uvpPflichtAb 20140101 stichtag a b c d
 

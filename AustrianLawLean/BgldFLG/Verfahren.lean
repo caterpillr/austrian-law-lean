@@ -39,7 +39,11 @@ Nach RIS „ab“: § 9 seit 8. September 1979; § 26 seit 1. Jänner 2014 (§ 1
 tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 Abs 2 seit 1. Jänner 2021 (§ 109 Abs 5, Fassung LGBl. Nr. 83/2020); § 62 und § 81 seit der Stammfassung
 (22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2021 `none`) prüfen
 den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1 bis 6.
-Frühere Wortlaute sind nicht hinterlegt.
+Verglichen am 24. Dezember 2026 mit den früheren Fassungen im RIS: § 26 Abs 1 lit e steht seit der Fassung ab 8. September 1979
+(`LBG40009651`) im selben Wortlaut; die Stufen des § 50 Abs 2 stehen schon in der Fassung ab 22. Oktober 1970 (`LBG12001447`).
+Beide Funktionen mit Stichtag bleiben vor dem genannten Datum bei `offen` bzw. `none`, weil die früheren Fassungen nicht im Ganzen
+modelliert sind. § 9 lautete vor dem 8. September 1979 nur in Abs 1 anders (keine geheime Wahl); zu § 62 und § 81 zeigt das RIS keine
+frühere Fassung.
 
 ## Lesarten
 
@@ -56,7 +60,10 @@ Frühere Wortlaute sind nicht hinterlegt.
 Abgefragt: `ris.py judikatur "Flurverfassungs-Landesgesetz" --gericht Lvwg` (32 Treffer, die ersten zehn gezeigt, alle aus
 Burgenland): LVwG Burgenland E 215/03/2019.002/003 (Rechtssatz zu § 51, § 56 und § 57), E 215/03/2017.002/010 (§ 21),
 E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (§ 9 Abs 4/5, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2,
-§ 26 Abs 1 lit e) sind darin keine Rechtssätze gezeigt; die übrigen 22 Treffer sind nicht gesichtet. Das Modell folgt dem Wortlaut.
+§ 26 Abs 1 lit e) sind darin keine Rechtssätze gezeigt; die übrigen 22 Treffer sind nicht gesichtet. Am 24. Dezember 2026
+zusätzlich auf der RIS-Webseite: In den Texten von acht nicht zitierten Entscheidungen des LVwG Burgenland (2016 und 2017) wurde nach
+§§ 9, 50, 62 und 81 gesucht (kein Treffer); eines (E 215/03/2015.004/020) betrifft § 26 Abs 5 und 6 (Wertausgleich), nicht Abs 1. Die
+Wortsuche beim Verwaltungsgerichtshof ist nicht durchgesehen. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
@@ -79,7 +86,7 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
 * § 50 Abs 4 (unter 15 Mitgliedern kein Ausschuss; der Obmann nimmt dessen Aufgabe wahr): nicht modelliert; `verwaltungsausschussAm` gibt dort trotzdem eine Größe aus.
 * § 50 Abs 2 (Wahl, Neuwahl) im Übrigen, § 50 Abs 3 (Beschlussfassung, Umlaufweg) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
 * § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
-* § 26 Abs 1 lit a bis d und § 26 Abs 3 (Geldabfindungen): nicht modelliert.
+* § 26 Abs 1 lit a bis d, § 26 Abs 3 (Geldabfindungen) und § 26 Abs 5 und 6 (Wertausgleich bei Umwidmung): nicht modelliert.
 * Frühere Fassungen: außer den unter Geltungsbeginn genannten nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
 * § 10 Abs 3 und 4 (Genehmigung von Ausschussbeschlüssen durch die Agrarbehörde): nicht modelliert; `ausschussBeschlossen` sagt
   nichts über die Wirksamkeit.
@@ -110,7 +117,7 @@ def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
   if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
 
 /-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): diese Fassung gilt ab dem 1. Jänner 2021 (§ 109 Abs 5 Bgld. FLG, Fassung LGBl. Nr. 83/2020);
-davor `none` (die frühere Fassung ist nicht hinterlegt, also nicht „nein“, sondern unbekannt). -/
+davor `none` (die früheren Fassungen sind nicht im Ganzen modelliert, also unbekannt). -/
 def verwaltungsausschussAm (stichtag mitglieder : Nat) : Option Nat :=
   if AustrianLawLean.Flurverfassung.Fassung.fassungGilt 20210101 stichtag then
     some (verwaltungsausschussGroesse mitglieder)
