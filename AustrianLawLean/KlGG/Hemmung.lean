@@ -1,0 +1,126 @@
+import AustrianLawLean.KlGG.Pachtzins
+
+/-!
+# Kleingartengesetz: Hemmung der Verjährung bei anhängigem Pachtzinsverfahren (§ 5 Abs 4, § 11 Abs 6)
+
+Quelle: RIS, Kleingartengesetz (KlGG), BGBl. Nr. 6/1959, Gesetzesnummer 10011324, CC BY 4.0.
+Keine Rechtsauskunft. Siehe README.
+
+**§ 5 Abs 4 Satz 2 KlGG** (NOR12146550): „Die Verjährung ist gehemmt, solange ein Verfahren zur Festsetzung der Höhe des
+Pachtzinses anhängig ist.“ **§ 11 Abs 6 Satz 2 KlGG** (NOR12146556): „Die Verjährung ist gehemmt, solange ein Verfahren zur
+Festsetzung der Höhe des Unterpachtzinses anhängig ist.“
+
+## Geltungsbeginn
+
+§§ 5 und 11 in der Fassung seit 22. März 1990. Die Regel über Verjährung und Hemmung stand schon seit 1959 wortgleich dort
+(damals § 5 Abs 5 und § 11 Abs 7); die Funktionen brauchen darum keinen Stichtag.
+
+## Rechtsprechung
+
+Abfrage im RIS (Justiz, Norm ‚KlGG §5‘ 5 Treffer, ‚KlGG §11‘ 3, 24. 12. 2026): Die gelesenen Rechtssätze (darunter
+**RS0117773**, 4 Ob 73/03v) entscheiden weder über Beginn noch über Ende der Hemmung.
+
+## Lesarten
+
+* Die Hemmung ist eine Fortlaufshemmung: Die noch offene Zeit läuft nach dem Verfahren weiter, das Ende rückt um die Tage, an
+  denen das Verfahren innerhalb der Frist anhängig war.
+* Ob der erste und der letzte Tag der Anhängigkeit mitzählen, sagt der Text nicht: Das Modell rechnet beide Enden und gibt
+  dazwischen `offen`.
+* Beginnt das Verfahren erst nach dem rechnerischen Ende, aber noch vor dem nach § 903 ABGB oder Art 5 EuFrÜb verschobenen
+  Ende, ist die Wirkung `offen`.
+
+## Befunde
+
+1. Läuft bei Ablauf der drei Jahre ein Festsetzungsverfahren, das innerhalb der Frist begonnen hat, verjährt der Anspruch an
+   keinem Tag (`anhaengig_nie_verjaehrt`). Ein nach Ablauf begonnenes Verfahren ändert nichts (`spaetes_verfahren_wirkungslos`).
+2. § 11 Abs 5 (Rückforderung überhöhter Ablöse, ein Jahr) nennt keine Hemmung; sie wird dort nicht angewendet (Lesart:
+   Schweigen des Abs 5; `KlGG.Pachtzins.abloeseRueckforderbar`).
+
+## Nicht modelliert
+
+* Wann ein Verfahren anhängig wird und endet (Eingaben), und die allgemeinen Regeln der Hemmung und Unterbrechung des ABGB.
+-/
+
+-- Modultabelle: §§ 5 Abs 4 und 11 Abs 6 KlGG: Hemmung der Verjährung während eines Pachtzinsverfahrens | `anhaengig_nie_verjaehrt`, `spaetes_verfahren_wirkungslos`
+
+namespace AustrianLawLean.KlGG.Hemmung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Ein Verfahren zur Festsetzung der Höhe des (Unter-)Pachtzinses: Beginn der Anhängigkeit und Ende (`none`: noch anhängig). -/
+structure Verfahren where
+  beginn : Datum
+  ende : Option Datum
+  deriving DecidableEq, Repr
+
+/-- Das rechnerische Ende der drei Jahre als Tag. -/
+def rechnerischesEnde (leistung : Datum) : Nat := (Datum.plusJahre leistung 3).toTag
+
+/-- Tage, an denen das Verfahren innerhalb der Frist anhängig war, ohne (`mitErstemUndLetztem = false`) oder mit dem ersten
+    und letzten Tag. Ein vor der Leistung begonnenes Verfahren zählt erst ab der Leistung. -/
+def hemmungsTage (leistung beginn ende : Datum) (mitErstemUndLetztem : Bool) : Nat :=
+  ende.toTag - (max beginn.toTag leistung.toTag) + (if mitErstemUndLetztem then 1 else 0)
+
+/-- § 5 Abs 4 Satz 1 und 2, § 11 Abs 6 Satz 1 und 2: Kann am `stichtag` noch zurückgefordert werden? `verfahren = none`: es
+    gab kein Verfahren, dann wie `KlGG.Pachtzins.pachtzinsRueckforderbar`.
+    @key 10011324/p5/abs4/satz2, 10011324/p11/abs6/satz2 -/
+def rueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
+    (verfahren : Option Verfahren) : Wertung :=
+  let ohne := Pachtzins.pachtzinsRueckforderbar r k leistung stichtag
+  let e0 := rechnerischesEnde leistung
+  match verfahren with
+  | none => ohne
+  | some v =>
+    if (r.ende k e0).spaet < v.beginn.toTag then ohne
+    else if e0 < v.beginn.toTag then (if ohne = .ja then .ja else .offen)
+    else match v.ende with
+      | none => .ja
+      | some e =>
+        if e.toTag < leistung.toTag then ohne
+        else
+          let frueh := (r.ende k (e0 + hemmungsTage leistung v.beginn e false)).frueh
+          let spaet := (r.ende k (e0 + hemmungsTage leistung v.beginn e true)).spaet
+          if stichtag.toTag ≤ frueh then .ja else if spaet < stichtag.toTag then .nein else .offen
+
+/-- Ohne Verfahren gilt die Frist ohne Hemmung. -/
+theorem ohne_verfahren (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) :
+    rueckforderbar r k l s none = Pachtzins.pachtzinsRueckforderbar r k l s := rfl
+
+/-- **§ 5 Abs 4 Satz 2:** Ist ein innerhalb der Frist begonnenes Verfahren noch anhängig, ist die Verjährung an keinem Tag
+    eingetreten. -/
+theorem anhaengig_nie_verjaehrt (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Verfahren)
+    (h1 : v.beginn.toTag ≤ rechnerischesEnde l) (h2 : rechnerischesEnde l ≤ (r.ende k (rechnerischesEnde l)).spaet)
+    (h3 : v.ende = none) : rueckforderbar r k l s (some v) = .ja := by
+  have n1 : ¬ (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag := Nat.not_lt.mpr (Nat.le_trans h1 h2)
+  have n2 : ¬ rechnerischesEnde l < v.beginn.toTag := Nat.not_lt.mpr h1
+  simp [rueckforderbar, n1, n2, h3]
+
+/-- Ein erst nach dem verschobenen Ende begonnenes Verfahren ändert nichts. -/
+theorem spaetes_verfahren_wirkungslos (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Verfahren)
+    (h : (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag) :
+    rueckforderbar r k l s (some v) = Pachtzins.pachtzinsRueckforderbar r k l s := by
+  simp [rueckforderbar, h]
+
+/-- Leistung am 10. Mai 2027, rechnerisches Ende 10. Mai 2030 (Freitag). Verfahren vom 1. März bis 30. März 2028 (29 oder 30
+    Tage): Ende zwischen Samstag, 8. Juni 2030, das auf Dienstag, 11. Juni rückt (Pfingstmontag 10. Juni), und Sonntag,
+    9. Juni, das ebenfalls auf den 11. Juni rückt. Ohne Verfahren wäre am 11. Juni verjährt; mit Verfahren noch nicht,
+    am 12. Juni schon. Ein anhängiges Verfahren hält den Anspruch offen; ein nach Ablauf begonnenes nicht. -/
+theorem hemmung_beispiel :
+    let v : Verfahren := { beginn := ⟨2028, 3, 1⟩, ende := some ⟨2028, 3, 30⟩ }
+    Pachtzins.pachtzinsRueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 6, 11⟩ = .nein ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 6, 11⟩ (some v) = .ja ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 6, 12⟩ (some v) = .nein ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2035, 1, 1⟩
+      (some { beginn := ⟨2029, 1, 1⟩, ende := none }) = .ja ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2035, 1, 1⟩
+      (some { beginn := ⟨2030, 6, 1⟩, ende := none }) = .nein := by
+  decide +kernel
+
+/-- Verfahren, das schon vor der Leistung endete: keine Wirkung. -/
+theorem verfahren_vor_leistung :
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩
+      (some { beginn := ⟨2026, 1, 1⟩, ende := some ⟨2027, 1, 1⟩ }) = .nein := by
+  decide +kernel
+
+end AustrianLawLean.KlGG.Hemmung
