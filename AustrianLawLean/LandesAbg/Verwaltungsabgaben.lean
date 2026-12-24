@@ -385,6 +385,7 @@ theorem geburt_zusammenhang_nachweis :
     geburtBefreit .burgenland .land .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
     geburtBefreit .steiermark .land .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
     geburtBefreit .kaernten .gemeinde .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
+    geburtBefreit .oberoesterreich .land .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
     geburtBefreit .oberoesterreich .land .veranlassteAmtshandlungZumNachweis 25 = .nichtBefreit ∧
     geburtBefreit .burgenland .land .nachweisZurVerleihung 25 = .nichtBefreit ∧
     geburtBefreit .burgenland .land .nachweisZurVerleihung 6 = .nichtGeregelt := by decide

@@ -83,7 +83,10 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
   ABGB auch für Verjährungsfristen gilt, sagt RS0017550 (die ältere Linie RS0017546 ist nach den RIS-Angaben überholt, siehe die
   Spannung in `GlBG/Fristen.lean` und `Grundlagen.Fristende`); dass das auch für die Ausschlussfrist und das Erlöschen nach sechs Wochen gilt, ist eine Folgerung, eine Entscheidung dazu fand sich nicht. Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist.
   Zweite Gegenlesart: „erlischt spätestens sechs Wochen“ ist eine Höchstfrist, die nicht verschoben wird; dann wäre schon nach dem
-  rechnerischen Tag 42 nichts mehr rechtzeitig (`hoechstfrist_gegenlesart`). Das Modell verschiebt auch dieses Ende.
+  rechnerischen Tag 42 nichts mehr rechtzeitig (`hoechstfrist_gegenlesart`). Das Modell verschiebt auch dieses Ende und stützt das auf
+  den Wortlaut des Art 5: Der Rücktritt ist vor Ablauf der sechs Wochen zu erklären, es ist also eine Frist, vor deren Ablauf eine
+  Handlung vorzunehmen ist; OGH 1 Ob 55/13i wendet Art 5 auf materiellrechtliche Fristen des Privatrechts an (siehe
+  `Grundlagen.Fristende`; die Anwendung auf § 5 BTVG ist eine Folgerung).
 * **„eine Woche vor Abgabe“ (Abs 1):** Eine Information, die genau sieben Tage vor der Vertragserklärung einlangt, gilt als
   rechtzeitig (`vorlauf_grenze`).
 * **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß: Der Tag `tag` ist der Tag der Absendung (`erklaerung`).
