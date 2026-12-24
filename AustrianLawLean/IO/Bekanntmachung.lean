@@ -45,6 +45,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 74 0/2, § 75 0/3, §
 * **Drei Wochen** (§ 76): Der Text sagt nicht, ab wann sie laufen; naheliegend ist die Zustellung des Edikts nach § 75. Der Beginn ist Eingabe. Das Gericht kann auch eine spätere Äußerung verwerten; `rechtzeitig` sagt nur, ob die Frist eingehalten ist.
 * **Fristen für den Rekurs und die Äußerung:** mit der Verschiebung nach § 126 Abs 2 ZPO (§ 252 IO, `ZPO.Bevollmaechtigte34.tagesfristEnde`); der Tag der Bekanntmachung zählt nicht mit.
 * **Fünf Jahre** (§ 77a Abs 2): bloßer Zeitablauf; am Tag, der dem Tag der Aufhebung entspricht, sind sie noch nicht um. Der Antrag kann am nächsten Tag gestellt werden, auch wenn der letzte Tag ein Sonntag war. Gegenlesart: § 126 Abs 2 ZPO.
+* **Löschung nach Erfolg im Rekurs** (§ 77a Abs 2 Satz 1 mit § 79): „dieser Eintragungen“ ist auf alle Eintragungen bezogen, weil § 79 alle Folgen der Eröffnung beseitigen will. Gegenlesart: nur jene nach Z 3 bis 5, die der Satz zuvor nennt.
 * **Zurückweisung wegen Unzuständigkeit nach § 63** (Z 7): Abs 2 erfasst sie nicht, Rechtsprechung dazu ist nicht gefunden: `nichtGeregelt`.
 
 ## Zeitlicher Bereich

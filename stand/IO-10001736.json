@@ -2229,6 +2229,22 @@
       "dateien": [
         "AustrianLawLean/IO/Glaeubigerausschuss.lean"
       ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40236941",
+      "hash": "sha256:103b9eeac4ad30c5d815251c6449c3f015236a8fa6c6b26a643764bbde340f92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean",
+        "AustrianLawLean/IO/Sicherung.lean",
+        "AustrianLawLean/IO/Verwalterbestellung.lean",
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -3776,6 +3792,30 @@
     {
       "gesichtet": [],
       "norm": "IO §88",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §90",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §90",
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/Glaeubigerausschuss.lean"

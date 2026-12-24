@@ -1,3 +1,4 @@
+import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.IO.Insolvenzgericht
 
 /-!
@@ -5,7 +6,7 @@ import AustrianLawLean.IO.Insolvenzgericht
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 73 (`NOR40193974`), § 78 (`NOR40222709`), § 78a (`NOR40118459`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 176 (`NOR40118010`), § 187 (`NOR40236979`), § 190 (`NOR40236980`), § 278 (`NOR40194075`).
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 90 (`NOR40236941`, gerechnet in `IO.Glaeubigerausschuss`), § 176 (`NOR40118010`), § 187 (`NOR40236979`), § 190 (`NOR40236980`), § 278 (`NOR40194075`).
 
 * **§ 73 Abs 1:** Kann das Verfahren „nicht sofort eröffnet werden“ und ist der Antrag „nicht offenbar unbegründet“, hat das Gericht „dienliche einstweilige Vorkehrungen nach Erhebungen anzuordnen“.
 * **§ 73 Abs 2:** Verboten werden können dem Schuldner „insbesondere Rechtshandlungen, die nicht zum gewöhnlichen Unternehmensbetrieb gehören, das Veräußern oder Belasten von Liegenschaften, das Bestellen von Absonderungsrechten, das Eingehen von Bürgschaften und unentgeltliche Verfügungen“, ganz oder ohne Zustimmung des Richters oder eines einstweiligen Verwalters. Dessen Bestellung ist „öffentlich bekanntzumachen“.
@@ -59,12 +60,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 73 0/18, § 78 2/15, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 73, 78, 78a IO (einstweilige Vorkehrungen, Sicherung, Postsperre, Verständigung der Arbeitnehmer), OGH 8 Ob 129/04k, 8 Ob 85/16g | `io_vorkehrung_anordnen`, `io_vorkehrung_verkauf`, `io_vorkehrung_ende`, `io_einstweiliger_verwalter_bekannt`, `io_vorkehrung_rechtszug`, `io_sicherung_gegen_dritte`, `io_schliessung_vernehmen`, `io_postsperre`, `io_post_nach_oeffnung`, `io_arbeitnehmer_verstaendigen`
+-- Modultabelle: §§ 73, 78, 78a IO (einstweilige Vorkehrungen, Sicherung, Postsperre, Verständigung der Arbeitnehmer), OGH 8 Ob 129/04k, 8 Ob 85/16g | `io_vorkehrung_anordnen`, `io_vorkehrung_verkauf`, `io_vorkehrung_ende`, `io_einstweiliger_verwalter_bekannt`, `io_vorkehrung_rechtszug`, `io_sicherung_massnahme`, `io_schliessung_vernehmen`, `io_postsperre`, `io_post_nach_oeffnung`, `io_arbeitnehmer_verstaendigen`
 
 namespace AustrianLawLean.IO.Sicherung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.IO.Glaeubigerausschuss (ausschussOderGericht)
 open AustrianLawLean.IO.Insolvenzgericht (Gericht)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
@@ -200,39 +202,39 @@ theorem io_vorkehrung_rechtszug :
 
 /-! ## Nach der Eröffnung: Sicherungsmaßnahmen (§ 78 Abs 1) -/
 
-/-- Gegen wen sich ein Gebot oder Verbot nach § 78 richtet. -/
-inductive Adressat where
-  /-- Gegen einen Dritten. `bezeichnet`: Er ist einzeln genannt. `gehoertZurMasse`: Es steht fest, dass die Sache zur Masse gehört. -/
-  | dritter (bezeichnet : Bool) (gehoertZurMasse : Wertung)
-  /-- Gegen Rechtshandlungen des Schuldners. `par3Reicht`: Die Unwirksamkeit nach § 3 Abs 1 schützt schon genug. -/
-  | schuldner (par3Reicht : Wertung)
+/-- Was das Gericht nach § 78 anordnen will. -/
+inductive Massnahme where
+  /-- Ein Gebot oder Verbot an einen Dritten. `bezeichnet`: Er ist einzeln genannt. `gehoertZurMasse`: Es steht fest, dass die Sache zur Masse gehört. `erforderlich`: Der Schutz der Masse vor Zugriffen erfordert es, sorgfältig geprüft (RS0120014). -/
+  | gegenDritten (bezeichnet : Bool) (gehoertZurMasse erforderlich : Wertung)
+  /-- Ein Verbot gegen Rechtshandlungen des Schuldners. `par3Reicht`: Die Unwirksamkeit nach § 3 Abs 1 schützt schon genug (RS0131230). -/
+  | gegenSchuldner (par3Reicht : Wertung)
+  /-- Etwas anderes, etwa ein Lager versiegeln oder den Betrieb mit Strom versorgen lassen. -/
+  | andere
   deriving DecidableEq, Repr
 
-/-- § 78 Abs 1 Satz 1: Darf das Gericht diese Maßnahme treffen? `noetig`: Sie ist zur Sicherung der Masse nötig, sorgfältig geprüft (RS0120014, RS0131230).
+/-- § 78 Abs 1 Satz 1: Hat das Gericht diese Maßnahme zu treffen? `dienlich`: Sie dient der Sicherung der Masse oder der Fortführung eines Unternehmens. Die zusätzlichen Grenzen gelten nur, wo die Rechtsprechung sie zieht.
     * @key p78/abs1/satz1 -/
-def sicherungZulaessig (noetig : Wertung) : Adressat → Ausgang
-  | .dritter bezeichnet gehoertZurMasse =>
-    match ((Wertung.ofBool bezeichnet).und gehoertZurMasse).und noetig with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
-  | .schuldner par3Reicht =>
-    match par3Reicht.nicht.und noetig with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+def sicherung (dienlich : Wertung) (m : Massnahme) : Ausgang :=
+  let grenze : Wertung := match m with
+    | .gegenDritten bezeichnet gehoertZurMasse erforderlich => ((Wertung.ofBool bezeichnet).und gehoertZurMasse).und erforderlich
+    | .gegenSchuldner par3Reicht => par3Reicht.nicht
+    | .andere => .ja
+  match grenze with
+  | .nein => .ausgeschlossen
+  | g => folgeWenn (dienlich.und g)
 
-/-- Ein Verbot an den Lagerhalter ist möglich, eines an alle nicht. Hat der Schuldner die Sache schon vorher verkauft, braucht es eine Klage. Gegen den Schuldner nur, wenn § 3 nicht reicht, etwa im Ausland. -/
-theorem io_sicherung_gegen_dritte :
-    sicherungZulaessig .ja (.dritter true .ja) = .besteht ∧ sicherungZulaessig .ja (.dritter false .ja) = .ausgeschlossen ∧ sicherungZulaessig .ja (.dritter true .nein) = .ausgeschlossen ∧ sicherungZulaessig .ja (.dritter true .offen) = .offen ∧ sicherungZulaessig .nein (.dritter true .ja) = .ausgeschlossen ∧
-    sicherungZulaessig .ja (.schuldner .nein) = .besteht ∧ sicherungZulaessig .ja (.schuldner .ja) = .ausgeschlossen ∧ sicherungZulaessig .offen (.schuldner .nein) = .offen := by
+/-- Ein Verbot an den Lagerhalter ist möglich, eines an alle nicht. Hat der Schuldner die Sache schon vorher verkauft, braucht es eine Klage. Gegen den Schuldner nur, wenn § 3 nicht reicht, etwa im Ausland. Sonst genügt, dass die Maßnahme dienlich ist, auch nur für die Fortführung. -/
+theorem io_sicherung_massnahme :
+    sicherung .ja (.gegenDritten true .ja .ja) = .besteht ∧ sicherung .ja (.gegenDritten false .ja .ja) = .ausgeschlossen ∧ sicherung .ja (.gegenDritten true .nein .ja) = .ausgeschlossen ∧ sicherung .ja (.gegenDritten true .offen .ja) = .offen ∧ sicherung .ja (.gegenDritten true .ja .nein) = .ausgeschlossen ∧
+    sicherung .ja (.gegenSchuldner .nein) = .besteht ∧ sicherung .ja (.gegenSchuldner .ja) = .ausgeschlossen ∧ sicherung .offen (.gegenSchuldner .nein) = .offen ∧
+    sicherung .ja .andere = .besteht ∧ sicherung .nein .andere = .nichtGeregelt ∧ sicherung .offen .andere = .offen := by
   decide
 
 /-- Wer vor der Schließung des Unternehmens vernommen wurde. -/
 structure Vernehmung where
   /-- Der Insolvenzverwalter. -/
   verwalter : Bool
-  /-- Der Gläubigerausschuss; `none`, wenn keiner bestellt ist. -/
+  /-- Der Gläubigerausschuss; `none`, wenn keiner bestellt ist; dann hat das Gericht seine Aufgaben (§ 90) und niemanden zu vernehmen. -/
   ausschuss : Option Bool
   /-- Schuldner und sonstige Auskunftspersonen. -/
   schuldner : Bool
@@ -242,7 +244,7 @@ structure Vernehmung where
 
 /-- § 78 Abs 1 Satz 2: Sind alle vernommen, die vor der Schließung zu vernehmen sind?
     * @key p78/abs1/satz2 -/
-def vernehmungGenuegt (v : Vernehmung) : Bool := v.verwalter && v.ausschuss.getD true && (v.schuldner || !v.rechtzeitigMoeglich)
+def vernehmungGenuegt (v : Vernehmung) : Bool := v.verwalter && ausschussOderGericht v.ausschuss true && (v.schuldner || !v.rechtzeitigMoeglich)
 
 /-- Der Schuldner darf nur fehlen, wenn es mit ihm zu lange dauern würde. -/
 theorem io_schliessung_vernehmen :

@@ -20,9 +20,10 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 72 (`NOR40
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 72a 2/0, § 72b 0/0, § 72c 0/0, § 72d 1/0. Die folgenden Entscheidungen sind im Volltext gelesen, der Rechtssatz RS0006938 nur, wie ihn das OLG Wien wiedergibt.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 72a 2/0, § 72b 0/0, § 72c 0/0, § 72d 1/0. Dazu eine Suche in den Entscheidungstexten: § 72a 6, § 72d 16. Die folgenden Entscheidungen sind im Volltext gelesen.
 
-* **OLG Wien 6 R 234/24m, RW0001113** (2024): Es zählt, wer tatsächlich Organ war, nicht der Stand des Firmenbuchs; eine Abberufung wirkt ohne Eintragung (RS0006938). Dass die Stellung zu früh geendet hat, kann im Rekurs nach § 72b Abs 4 eingewendet werden; bescheinigen muss es, wer abberufen wurde.
+* **OLG Wien 6 R 234/24m, RW0001113** (2024): Es zählt, wer tatsächlich Organ war, nicht der Stand des Firmenbuchs; eine Abberufung wirkt ohne Eintragung (RS0006938 [T5]). Dass die Stellung zu früh geendet hat, kann im Rekurs nach § 72b Abs 4 eingewendet werden; bescheinigen muss es, wer abberufen wurde.
+* **OLG Wien 6 R 191/26s** (2026): Zahlungspflichtig ist auch, wer erst nach dem Antrag Geschäftsführerin wurde und bei der Eröffnung noch im Amt war, auch wenn sie bald danach zurücktritt; § 72a soll verhindern, dass sich jemand der Haftung entzieht, und »Gleiches muss für ein Organ gelten, das trotz absehbarer Insolvenz die Organstellung übernimmt«. Dass sie nie tätig war und nichts von den Schulden wusste, hilft nicht.
 * **OLG Wien 28 R 93/12w, RW0000731** (2012): §§ 72a und 72d betreffen nur juristische Personen, nicht die unbeschränkt haftenden Gesellschafter einer Personengesellschaft.
 
 **Materialien** (Auslegungshilfe): ErläutRV 734 BlgNR XX. GP: Eine Weisung der Gesellschafter, keinen Antrag zu stellen, ‚kann nicht entlasten‘. Der Auftrag kann schon ergehen, bevor geklärt ist, ob die Gesellschaft genug Vermögen hat. Angefochten werden kann er ‚nur dem Grunde nach, nicht etwa der Höhe nach‘. Kosten einer Exekution gegen den Vertreter sind keine Masseforderung. ErläutRV 612 BlgNR XXIV. GP: § 72d soll die Abweisungen ‚mangels Masse weiter … reduzieren‘.
@@ -30,6 +31,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 72a 2/0, § 72b 0/0, 
 ## Befunde
 
 * **Ein Rücktritt kurz vor dem Insolvenzantrag hilft nicht** (`io_vorschusspflicht_ausgeschieden`): Wer in den letzten drei Monaten davor Geschäftsführer war, muss zahlen.
+* **Wer eine GmbH übernimmt, gegen die schon ein Insolvenzantrag läuft, muss ebenfalls zahlen** (`io_vorschusspflicht_ausgeschieden`), auch nach wenigen Wochen im Amt.
 * **Das Firmenbuch entscheidet nicht** (`io_vorschusspflicht_ausgeschieden`): Wer noch eingetragen, aber schon länger abberufen ist, zahlt nichts, muss das aber selbst bescheinigen.
 * **Alle zusammen schulden höchstens 4.000 Euro** (`io_vorschuss_solidarisch`), nicht jeder für sich; das Gericht kann alles von einer Person verlangen.
 * **„Ich habe kein Geld“ ist kein Rekursgrund** (`io_vorschuss_rekurs`); auch über die Höhe kann man nicht streiten.
@@ -38,7 +40,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 72a 2/0, § 72b 0/0, 
 ## Auslegung
 
 * **„innerhalb der letzten drei Monate“:** zurückgerechnet mit `Grundlagen.DatumZurueck` vom Tag des Antrags. Endete die Stellung genau am Anfangstag, zählt sie noch mit (Lesart). Es zählt nur der Zeitablauf; ein Sonntag oder Feiertag verschiebt nichts.
-* **Organ nach dem Antrag:** Wer erst nach dem Antrag bestellt wurde und noch im Amt ist, fällt unter Abs 1. War die Person beim Auftrag schon wieder ausgeschieden, erfasst sie weder Abs 1 noch Abs 2 (`nichtGeregelt`).
+* **Organ nach dem Antrag:** Wer erst nach dem Antrag bestellt wurde und noch im Amt ist, fällt unter Abs 1. Es genügt, dass sie es bei der Entscheidung über den Antrag noch war (6 R 191/26s). War sie davor schon wieder ausgeschieden, passt weder Abs 1 noch Abs 2 nach dem Wortlaut; die Begründung des OLG Wien spricht für die Pflicht: `offen`.
+* **Vermögen mehrerer Verpflichteter** (§ 72b Abs 3): Das Modell verlangt, dass eine Person allein genug hat, weil jede den ganzen Betrag schuldet. Gegenlesart: Es genügt, was alle zusammen haben („verfügen die organschaftlichen Vertreter über Vermögen“).
+* **„nur als Masseforderung“** (§ 72c): betrifft das Insolvenzverfahren. Den Ausgleich unter mehreren Verpflichteten (§ 896 ABGB) schließt es nicht aus.
 * **Früherer Mehrheitsgesellschafter:** § 72d nennt nur den Gesellschafter, dessen Anteil mehr als 50 % „beträgt“, und verweist auf § 72a „entsprechend“. Ob damit auch gilt, wer den Anteil in den letzten drei Monaten verkauft hat, ist `offen`.
 * **Genau 50 %** genügen nicht („mehr als“).
 * **GmbH & Co KG:** Schuldnerin ist die KG, keine juristische Person. §§ 72a bis 72d gelten nach ihrem Wortlaut auch für die Geschäftsführer der Komplementär-GmbH nicht; Rechtsprechung dazu ist nicht gefunden.
@@ -73,7 +77,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Von wem das Gericht den Vorschuss verlangt. Es zählt die tatsächliche Stellung, nicht das Firmenbuch. -/
 inductive Person where
-  /-- Organschaftlicher Vertreter: Beginn der Stellung und ihr letzter Tag; `none`, wenn sie beim Auftrag des Gerichts noch besteht. -/
+  /-- Organschaftlicher Vertreter: Beginn der Stellung und ihr letzter Tag; `none`, wenn sie beim Auftrag des Gerichts oder bei der Entscheidung über den Antrag noch besteht. -/
   | organ (von : Datum) (bis : Option Datum)
   /-- Notgeschäftsführer. -/
   | notgeschaeftsfuehrer
@@ -89,7 +93,7 @@ def verpflichtet (antrag : Datum) (schuldner : Rechtsform) (p : Person) : Ausgan
   let imZeitraum := fun bis => Datum.le (monateZurueck antrag 3) bis
   match schuldner, p with
   | .juristischePerson, .organ _ none => .besteht
-  | .juristischePerson, .organ von (some bis) => if imZeitraum bis && Datum.le von antrag then .besteht else .nichtGeregelt
+  | .juristischePerson, .organ von (some bis) => if !imZeitraum bis then .nichtGeregelt else if Datum.le von antrag then .besteht else .offen
   | .juristischePerson, .notgeschaeftsfuehrer => .ausgeschlossen
   | .juristischePerson, .gesellschafter promille verkauft =>
     if Datum.le antrag ⟨2010, 6, 30⟩ || promille ≤ 500 then .nichtGeregelt
@@ -98,12 +102,12 @@ def verpflichtet (antrag : Datum) (schuldner : Rechtsform) (p : Person) : Ausgan
       | some bis => if imZeitraum bis then .offen else .nichtGeregelt
   | _, _ => .nichtGeregelt
 
-/-- Antrag gegen eine GmbH am 30. Jänner 2027: Wer am 30. Oktober 2026 noch Geschäftsführer war, zahlt; wer am 29. Oktober ausschied, nicht. Wer erst nach dem Antrag kam und schon wieder weg ist, auch nicht. Bei einer KG gibt es die Pflicht nicht. -/
+/-- Antrag gegen eine GmbH am 30. Jänner 2027: Wer am 30. Oktober 2026 noch Geschäftsführer war, zahlt; wer am 29. Oktober ausschied, nicht. Wer erst nach dem Antrag kam, zahlt, wenn die Person bei der Entscheidung noch im Amt war; war sie davor schon wieder weg, ist es offen. Bei einer KG gibt es die Pflicht nicht. -/
 theorem io_vorschusspflicht_ausgeschieden :
     let v := verpflichtet ⟨2027, 1, 30⟩ .juristischePerson
     let o := fun b => Person.organ ⟨2020, 1, 1⟩ (some b)
     v (.organ ⟨2020, 1, 1⟩ none) = .besteht ∧ v (o ⟨2027, 1, 15⟩) = .besteht ∧ v (o ⟨2026, 10, 30⟩) = .besteht ∧ v (o ⟨2026, 10, 29⟩) = .nichtGeregelt ∧ v .notgeschaeftsfuehrer = .ausgeschlossen ∧
-    v (.organ ⟨2027, 1, 30⟩ (some ⟨2027, 2, 5⟩)) = .besteht ∧ v (.organ ⟨2027, 1, 31⟩ (some ⟨2027, 2, 5⟩)) = .nichtGeregelt ∧ v (.organ ⟨2027, 1, 31⟩ none) = .besteht ∧
+    v (.organ ⟨2027, 1, 30⟩ (some ⟨2027, 2, 5⟩)) = .besteht ∧ v (.organ ⟨2027, 1, 31⟩ (some ⟨2027, 2, 5⟩)) = .offen ∧ v (.organ ⟨2027, 1, 31⟩ none) = .besteht ∧
     verpflichtet ⟨2027, 1, 30⟩ (.personengesellschaft false) (.organ ⟨2020, 1, 1⟩ none) = .nichtGeregelt := by
   decide
 
@@ -158,12 +162,12 @@ theorem io_vorschuss_auftrag :
 
 /-! ## Was daraus für die Eröffnung folgt (§ 72 mit § 72b Abs 3) -/
 
-/-- § 72 Abs 1 und 2, § 72d: die Eingaben für `Kostendeckung.naechsterSchritt`. `vermoegen`: ob feststeht, dass die Verpflichteten genug Vermögen haben, je Person.
+/-- § 72 Abs 1 und 2, § 72d: die Eingaben für `Kostendeckung.naechsterSchritt`. `vermoegen`: ob feststeht, dass die Verpflichteten genug Vermögen haben, je Person für den ganzen Betrag (Lesart, siehe Kopf).
     * @key p72d/t1/satz2 -/
 def fuerEroeffnung (offenerBetrag : Nat) (vermoegen : List Wertung) : Kostenschuldner :=
   .juristischePerson (Wertung.ofBool (offenerBetrag = 0)) (vermoegen.foldr Wertung.oder .nein)
 
-/-- § 72b Abs 3 Satz 1: Muss der Insolvenzverwalter den Vorschuss von den Verpflichteten hereinbringen? Ja, wenn er noch offen ist und eine dieser Personen genug Vermögen hat.
+/-- § 72b Abs 3 Satz 1: Muss der Insolvenzverwalter den Vorschuss von den Verpflichteten hereinbringen? Ja, wenn er noch offen ist und eine dieser Personen allein genug Vermögen hat (Lesart, siehe Kopf).
     * @key p72b/abs3/satz1
     * @nicht-modelliert p72b/abs3/satz2: Einstweilige Vorkehrungen gegen diese Personen. -/
 def hereinbringen (offenerBetrag : Nat) (vermoegen : List Wertung) : Ausgang :=
@@ -215,21 +219,24 @@ theorem io_vorschuss_rekurs :
 inductive Rueckforderung where
   /-- Den Vorschuss als Masseforderung. -/
   | vorschussAlsMasseforderung
-  /-- Den Vorschuss auf einem anderen Weg, etwa als Insolvenzforderung oder nach dem Verfahren vom Schuldner. -/
-  | vorschussAnders
+  /-- Den Vorschuss im Insolvenzverfahren als Insolvenzforderung. -/
+  | vorschussAlsInsolvenzforderung
+  /-- Einen Anteil von anderen, die mitverpflichtet waren (§ 896 ABGB). -/
+  | ausgleichUnterVerpflichteten
   /-- Die Kosten der Exekution, mit der der Vorschuss bei ihm eingetrieben wurde (ErläutRV 734 BlgNR XX. GP). -/
   | exekutionskosten
   deriving DecidableEq, Repr
 
-/-- § 72c mit § 72d: Kann er das verlangen? „nur als Masseforderung“.
+/-- § 72c mit § 72d: Kann er das verlangen? „nur als Masseforderung“; der Ausgleich unter den Verpflichteten steht nicht in § 72c.
     * @key p72c/t1 -/
 def rueckforderung : Rueckforderung → Ausgang
   | .vorschussAlsMasseforderung => .besteht
-  | .vorschussAnders | .exekutionskosten => .ausgeschlossen
+  | .ausgleichUnterVerpflichteten => .nichtGeregelt
+  | .vorschussAlsInsolvenzforderung | .exekutionskosten => .ausgeschlossen
 
 /-- Nur aus der Masse, und ohne die Exekutionskosten. -/
 theorem io_vorschuss_zurueck :
-    rueckforderung .vorschussAlsMasseforderung = .besteht ∧ rueckforderung .vorschussAnders = .ausgeschlossen ∧ rueckforderung .exekutionskosten = .ausgeschlossen := by
+    rueckforderung .vorschussAlsMasseforderung = .besteht ∧ rueckforderung .vorschussAlsInsolvenzforderung = .ausgeschlossen ∧ rueckforderung .ausgleichUnterVerpflichteten = .nichtGeregelt ∧ rueckforderung .exekutionskosten = .ausgeschlossen := by
   decide
 
 end AustrianLawLean.IO.KostenvorschussOrgane
