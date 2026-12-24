@@ -26,9 +26,9 @@ theorem frage_obstbaeume :
     zuErsetzen { musterAufwand with wertCent := 80000, aufwandCent := 50000 } = .betrag 50000 := by
   decide
 
-/-- **Frage:** Meine Hütte steht entgegen den Bauvorschriften. Wird sie beim Ende der Pacht ersetzt?
+/-- **Frage:** Meine Hütte wurde zur Gänze entgegen den Bauvorschriften errichtet. Wird sie beim Ende der Pacht ersetzt?
     **Antwort:** Nein. Für Baulichkeiten gibt es Ersatz nur, wenn sie den Bauvorschriften entsprechend errichtet wurden
-    (§ 16 Abs 1 KlGG). -/
+    (§ 16 Abs 1 KlGG). Entspricht nur ein Teil nicht, bleiben die vorschriftsgemäßen Bauteile ersatzfähig (RS0063743). -/
 theorem frage_bauwidrige_huette (a : Aufwand) (h1 : a.baulichkeit = true) (h2 : a.bauvorschriftsgemaess = false) :
     zuErsetzen a = .keiner :=
   bauwidrig_nie_ersetzt a h1 h2
@@ -36,7 +36,8 @@ theorem frage_bauwidrige_huette (a : Aufwand) (h1 : a.baulichkeit = true) (h2 : 
 /-- **Frage:** Ich habe den Garten am 15. Mai 2027 zurückgegeben. Kann ich den Ersatz für meine Obstbäume noch am
     16. November 2027 einklagen?
     **Antwort:** Nein. Die Ersatzansprüche sind binnen sechs Monaten nach der Zurückstellung gerichtlich geltend zu machen
-    (RS0063741 mit § 1097 ABGB); der 15. November 2027 ist der letzte Tag. -/
+    (RS0063741 mit § 1097 ABGB); der 15. November 2027 ist der letzte Tag. Angenommen ist, dass die Klage an diesem Tag bei
+    Gericht einlangt und die Frist weder gehemmt noch verzichtet ist. -/
 theorem frage_klagefrist :
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 15⟩ ⟨2027, 11, 16⟩ = .nein :=
   frist_grenzen.2.1
@@ -59,20 +60,23 @@ theorem frage_abloese_differenz :
 /-- **Frage:** Darf ich meinen Kleingarten an meine Wahltochter übergeben, wenn der Generalpächter ohne wichtigen Grund
     ablehnt?
     **Antwort:** Ja, über das Gericht: Es kann die Zustimmung ersetzen (§ 14 Abs 2 KlGG), außer bei Eisenbahngrundstücken. Ob
-    ein wichtiger Grund fehlt, ist vorausgesetzt. -/
+    ein wichtiger Grund fehlt, ist vorausgesetzt, ebenso der Antrag des Unterpächters und dass keine Beschränkung des § 3
+    entgegensteht; das Gericht „kann“ ersetzen. -/
 theorem frage_uebergabe_wahlkind : ersetzungMoeglich ⟨2027, 1, 4⟩ false .wahlkind .nein = .moeglich := by decide
 
 /-- **Frage:** Ich habe mit meiner Lebensgefährtin gemeinsam gepachtet. Muss sie nach meinem Tod den Eintritt erklären?
-    **Antwort:** Nein. Der überlebende Teil setzt den Vertrag allein fort (§ 15 Abs 1a KlGG). -/
-theorem frage_gemeinsam : nachTod ⟨2027, 1, 4⟩ 2 = some .ueberlebenderSetztFort := by decide
+    **Antwort:** Nein, wenn sie beim Todesfall noch Ihre Lebensgefährtin ist: Sie setzt den Vertrag allein fort (§ 15 Abs 1a KlGG). -/
+theorem frage_gemeinsam : nachTod ⟨2027, 1, 4⟩ 2 .ja = some .ueberlebenderSetztFort := by decide
 
 /-- **Frage:** Ich pachte direkt vom Grundeigentümer und bin seit zwei Monaten nach einer Mahnung im Rückstand. Kann er mir
     deshalb kündigen?
     **Antwort:** Ja, nach der Lesart des Modells: § 18 verweist auf § 12 (Rückstand länger als ein Monat), nicht auf § 6 Abs 2
-    lit d (drei Monate). Vorausgesetzt ist eine Mahnung mit eingeschriebenem Brief nach Fälligkeit; Mahnung 10. März 2027,
-    Stichtag 20. Mai. -/
+    lit d (drei Monate). Vorausgesetzt ist, dass das Gesetz auf Ihren Garten anzuwenden ist (nicht etwa in Gemeinden bis
+    5 000 Einwohner, § 1 Abs 4 lit b) und eine Mahnung mit eingeschriebenem Brief nach Fälligkeit; fällig 1. März, Mahnung
+    10. März 2027, Stichtag 20. Mai. Gekündigt wird gerichtlich zu den Terminen des § 12 Abs 1, und eine Nachzahlung kann die
+    Kündigung nach § 12 Abs 6 aufheben. -/
 theorem frage_einzelpacht_rueckstand :
-    Einzelpacht.einzelpachtRueckstand .zivilrecht Kuendigung.beispielKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 20⟩ = .ja :=
+    Einzelpacht.einzelpachtRueckstand .zivilrecht Kuendigung.beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 5, 20⟩ = .ja :=
   Einzelpacht.einzelpacht_rueckstand_frueher.1
 
 /-- **Frage:** Ich streite mit dem Generalpächter vor Gericht über die Höhe des Pachtzinses. Läuft inzwischen die Verjährung

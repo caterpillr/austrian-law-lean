@@ -30,11 +30,12 @@ Unterpachtvertrag mit Ende des Jahres, in dem der Versorgungsgenuß endet.“
 
 ## Geltungsbeginn
 
-§§ 4 und 20 gelten seit 10. Jänner 1959 (§ 20 in der heutigen Gliederung seit 22. März 1990; vorher standen die Regeln als
-Abs 2 bis 4). §§ 14 und 15 wurden mit 1. September 1999 geändert (BGBl. I Nr. 147/1999, Art. VI Z 4 und 5, Art. IX Z 3):
-Bis 22. März 1990 stand die Regel des § 20 Abs 3 als Abs 4 dort, mit einem
-Eintrittsrecht der Kleingärtnervereine auf Antrag (nicht modelliert). Vorher nannte § 14 Abs 2 die Lebensgefährten nicht und § 15 hatte keinen Abs 1a. Nach Art. IX Z 11 gelten die Änderungen
-ab ihrem Inkrafttreten auch für früher geschlossene Verträge. `ersetzungMoeglich` und `nachTod` haben deshalb einen Stichtag.
+§§ 4 und 20 gelten seit 10. Jänner 1959. § 20 ist seit 22. März 1990 neu gegliedert: Die Regel des heutigen Abs 3 stand vorher
+als Abs 4, verbunden mit einem Eintrittsrecht der Kleingärtnervereine auf Antrag (nicht modelliert).
+
+§§ 14 und 15 wurden mit 1. September 1999 geändert (BGBl. I Nr. 147/1999, Art. VI Z 4 und 5, Art. IX Z 3): Vorher nannte § 14
+Abs 2 die Lebensgefährten nicht, und § 15 hatte keinen Abs 1a. Nach Art. IX Z 11 gelten die Änderungen ab ihrem
+Inkrafttreten auch für früher geschlossene Verträge. `ersetzungMoeglich` und `nachTod` haben deshalb einen Stichtag.
 
 ## Rechtsprechung
 
@@ -51,7 +52,8 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §14‘, 4 Treffer, 24. 12. 2026), Wortlaut
 
 ## Befunde
 
-1. Eine Übertragung ohne schriftliche Zustimmung wird nur durch gerichtliche Ersetzung wirksam, und die gibt es nur für den
+1. Statt der schriftlichen Zustimmung genügt die gerichtliche Ersetzung oder die Anordnung im Aufteilungsverfahren. Die
+   Ersetzung gibt es nur für den
    begünstigten Personenkreis, ohne wichtigen Grund der Weigerung und nicht bei Eisenbahngrundstücken
    (`ersetzung_gdw`).
 2. Auf Eisenbahngrundstücken erlischt der Vertrag einer eingetretenen Versorgungsgenussbezieherin mit dem Ende des Jahres,
@@ -93,25 +95,28 @@ def partnerZulaessig : Vertragspartner → Bool
   | .unternehmer g => g
   | .andere => false
 
-/-- § 4 mit § 20 Abs 3: Ist der Generalpachtvertrag wegen des Vertragspartners nichtig? Ein bei Inkrafttreten des Gesetzes
-    bestehender Vertrag bleibt aufrecht (§ 20 Abs 3 nennt kleingärtnerisch genutzte Grundstücke).
+/-- § 4 mit § 20 Abs 3: Ist der Generalpachtvertrag wegen des Vertragspartners nichtig? Ein bei Inkrafttreten bestehender
+    Vertrag über kleingärtnerisch genutzte Grundstücke bleibt aufrecht. Für einen bestehenden Vertrag über nicht so genutzte
+    Grundstücke sagt § 20 Abs 3 nichts (`offen`).
     @key 10011324/p20/abs3 -/
-def nichtigWegenPartner (p : Vertragspartner) (bestandBeiInkrafttreten kleingaertnerischGenutzt : Bool) : Bool :=
-  !partnerZulaessig p && !(bestandBeiInkrafttreten && kleingaertnerischGenutzt)
+def nichtigWegenPartner (p : Vertragspartner) (bestandBeiInkrafttreten kleingaertnerischGenutzt : Bool) : Wertung :=
+  if partnerZulaessig p then .nein
+  else if bestandBeiInkrafttreten then (if kleingaertnerischGenutzt then .nein else .offen)
+  else .ja
 
 /-- Unternehmer nur mit Weitergabe an Betriebsangehörige; ein Altvertrag bleibt aufrecht, wenn das Grundstück
     kleingärtnerisch genutzt wird. -/
 theorem partner_beispiele :
-    nichtigWegenPartner (.unternehmer true) false false = false ∧
-    nichtigWegenPartner (.unternehmer false) false false = true ∧
-    nichtigWegenPartner .andere false true = true ∧
-    nichtigWegenPartner .andere true true = false ∧
-    nichtigWegenPartner .andere true false = true := by
+    nichtigWegenPartner (.unternehmer true) false false = .nein ∧
+    nichtigWegenPartner (.unternehmer false) false false = .ja ∧
+    nichtigWegenPartner .andere false true = .ja ∧
+    nichtigWegenPartner .andere true true = .nein ∧
+    nichtigWegenPartner .andere true false = .offen := by
   decide
 
 /-- Ein nach § 4 zulässiger Partner führt nie zur Nichtigkeit, gleich ob Altvertrag. -/
 theorem zulaessig_nie_nichtig (p : Vertragspartner) (h : partnerZulaessig p = true) (b k : Bool) :
-    nichtigWegenPartner p b k = false := by
+    nichtigWegenPartner p b k = .nein := by
   simp [nichtigWegenPartner, h]
 
 /-! ## § 14: Übertragung der Rechte aus dem Unterpachtvertrag -/
@@ -149,7 +154,9 @@ def novelle1999 : Datum := ⟨1999, 9, 1⟩
 def beguenstigtAm (stichtag : Datum) (e : Erwerber) : Bool :=
   beguenstigt e && !(e == .lebensgefaehrte && Datum.lt stichtag novelle1999)
 
-/-- § 14 Abs 2 und 3: Kann das Gericht die Zustimmung ersetzen? `stichtag` ist der Tag der Weigerung. Eisenbahngrundstücke schließen die Ersetzung aus (Abs 3);
+/-- § 14 Abs 2 und 3: Kann das Gericht die Zustimmung ersetzen? `stichtag` ist der Tag der Weigerung (**Lesart**: Art. IX Z 11
+    BGBl. I Nr. 147/1999 wendet die Neufassung ab Inkrafttreten auch auf alte Verträge an; auf welchen Tag es bei einer
+    Weigerung ankommt, sagt er nicht). Eisenbahngrundstücke schließen die Ersetzung aus (Abs 3);
     Abs 2 nennt nur Ehegatten, Lebensgefährten, Verwandte in gerader Linie und Wahlkinder; bei wichtigem Grund der Weigerung
     nicht; offene Frage nach dem wichtigen Grund bleibt offen. Der Antrag des Kleingärtners ist vorausgesetzt.
     @key 10011324/p14/abs2/satz1, 10011324/p14/abs3 -/
@@ -175,16 +182,16 @@ theorem ersetzung_monoton (d : Datum) (eb : Bool) (e : Erwerber) : Monoton (erse
     cases eb <;> cases beguenstigtAm d e <;> cases w' <;> first | exact Or.inl rfl | exact Or.inr rfl
   · exact Or.inr rfl
 
-/-- § 14 Abs 1: Die Übertragung wird wirksam mit der schriftlichen Zustimmung oder mit ihrer gerichtlichen Ersetzung
+/-- § 14 Abs 1: Notwendige Bedingung der Wirksamkeit (§ 3 Abs 1 und 2 können ihr außerdem entgegenstehen), erfüllt mit der schriftlichen Zustimmung oder mit ihrer gerichtlichen Ersetzung
     (Abs 2). Nach RS0112783 braucht es die Zustimmung auch dann nicht, wenn das Gericht im nachehelichen Aufteilungsverfahren den
     Eintritt des anderen Ehegatten anordnet (§ 87 Abs 2 EheG; Kleingartenparzelle mit Ehewohnung).
     @key 10011324/p14/abs1 -/
-def uebertragungWirksam (schriftlicheZustimmung gerichtHatErsetzt aufteilungsanordnungEhewohnung : Bool) : Bool :=
+def zustimmungserfordernisErfuellt (schriftlicheZustimmung gerichtHatErsetzt aufteilungsanordnungEhewohnung : Bool) : Bool :=
   schriftlicheZustimmung || gerichtHatErsetzt || aufteilungsanordnungEhewohnung
 
 theorem uebertragung_beispiele :
-    uebertragungWirksam false false false = false ∧ uebertragungWirksam true false false = true ∧
-    uebertragungWirksam false true false = true ∧ uebertragungWirksam false false true = true ∧
+    zustimmungserfordernisErfuellt false false false = false ∧ zustimmungserfordernisErfuellt true false false = true ∧
+    zustimmungserfordernisErfuellt false true false = true ∧ zustimmungserfordernisErfuellt false false true = true ∧
     ersetzungMoeglich ⟨2027, 1, 4⟩ false .wahlkind .nein = .moeglich ∧
     ersetzungMoeglich ⟨2027, 1, 4⟩ true .ehegatte .nein = .ausgeschlossen ∧
     ersetzungMoeglich ⟨2027, 1, 4⟩ false .andere .nein = .nichtGeregelt ∧
@@ -205,20 +212,22 @@ inductive NachTod where
   | abs1
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1a: `todestag` und Zahl der Unterpächter vor dem Todesfall (1 oder 2: Ehegatten oder Lebensgefährten gemeinsam,
-    § 3 Abs 2). Für 0 oder mehr als 2 gibt es keinen Fall (`none`); vor dem 1. September 1999 gab es Abs 1a nicht, für zwei
-    Unterpächter sagt die damalige Fassung nichts (`none`).
+/-- § 15 Abs 1a: `todestag`, Zahl der Unterpächter vor dem Todesfall und, bei zweien, ob sie zum Todeszeitpunkt Ehegatten oder
+    Lebensgefährten sind (etwa nach einer Scheidung nicht). `none`: Die Bestimmung sagt nichts (vor dem 1. September 1999 gab
+    es sie nicht; 0 oder mehr als 2 Unterpächter; kein oder ein offenes Paar).
     @key 10011324/p15/abs1a -/
-def nachTod (todestag : Datum) : Nat → Option NachTod
+def nachTod (todestag : Datum) (anzahl : Nat) (paar : Wertung) : Option NachTod :=
+  match anzahl with
   | 1 => some .abs1
-  | 2 => if Datum.lt todestag novelle1999 then none else some .ueberlebenderSetztFort
+  | 2 => if Datum.lt todestag novelle1999 || paar != .ja then none else some .ueberlebenderSetztFort
   | _ => none
 
-/-- Stirbt der erste von zwei gemeinsamen Unterpächtern, setzt der andere fort; stirbt auch er, gilt Abs 1. -/
+/-- Stirbt der erste von zwei gemeinsamen Unterpächtern, die ein Paar sind, setzt der andere fort; stirbt auch er, gilt Abs 1. -/
 theorem gemeinsam_dann_abs1 :
-    nachTod ⟨2027, 1, 4⟩ 2 = some .ueberlebenderSetztFort ∧ nachTod ⟨2027, 1, 4⟩ 1 = some .abs1 ∧
-    nachTod ⟨2027, 1, 4⟩ 0 = none ∧ nachTod ⟨2027, 1, 4⟩ 3 = none ∧ nachTod ⟨1999, 8, 31⟩ 2 = none ∧
-    nachTod ⟨1999, 9, 1⟩ 2 = some .ueberlebenderSetztFort ∧ nachTod ⟨1999, 8, 31⟩ 1 = some .abs1 := by
+    nachTod ⟨2027, 1, 4⟩ 2 .ja = some .ueberlebenderSetztFort ∧ nachTod ⟨2027, 1, 4⟩ 1 .nein = some .abs1 ∧
+    nachTod ⟨2027, 1, 4⟩ 2 .nein = none ∧ nachTod ⟨2027, 1, 4⟩ 2 .offen = none ∧
+    nachTod ⟨2027, 1, 4⟩ 0 .ja = none ∧ nachTod ⟨2027, 1, 4⟩ 3 .ja = none ∧ nachTod ⟨1999, 8, 31⟩ 2 .ja = none ∧
+    nachTod ⟨1999, 9, 1⟩ 2 .ja = some .ueberlebenderSetztFort ∧ nachTod ⟨1999, 8, 31⟩ 1 .ja = some .abs1 := by
   decide
 
 /-! ## § 15 Abs 4: Eisenbahngrundstücke -/
@@ -236,21 +245,22 @@ inductive Bahnbezug where
 def eintrittNichtGesperrt (eisenbahn : Bool) (b : Bahnbezug) : Bool :=
   !eisenbahn || b != .keiner
 
-/-- § 15 Abs 4 zweiter Halbsatz: Endet der Versorgungsgenuss, erlischt der Vertrag mit Ende des Jahres. Für Bedienstete
-    nennt der Text kein Erlöschen (`none`). -/
-def erloeschenAm (b : Bahnbezug) (endeGenuss : Datum) : Option Datum :=
-  match b with
-  | .versorgungsgenuss => some ⟨endeGenuss.jahr, 12, 31⟩
-  | _ => none
+/-- § 15 Abs 4 zweiter Halbsatz: Ist eine Versorgungsgenussbezieherin auf einem Eisenbahngrundstück nach Abs 1 eingetreten und
+    endet der Genuss, erlischt der Vertrag mit Ende des Jahres. Sonst nennt der Text kein Erlöschen (`none`). -/
+def erloeschenAm (eisenbahn eingetretenNachAbs1 : Bool) (b : Bahnbezug) (endeGenuss : Datum) : Option Datum :=
+  if eisenbahn && eingetretenNachAbs1 && b == .versorgungsgenuss then some ⟨endeGenuss.jahr, 12, 31⟩ else none
 
 /-- Für Bedienstete ordnet der Text kein Erlöschen an. -/
-theorem erloeschen_bedienstete (d : Datum) : erloeschenAm .bediensteter d = none := rfl
+theorem erloeschen_bedienstete (e a : Bool) (d : Datum) : erloeschenAm e a .bediensteter d = none := by
+  cases e <;> cases a <;> rfl
 
 theorem eisenbahn_beispiele :
     eintrittNichtGesperrt true .keiner = false ∧ eintrittNichtGesperrt true .bediensteter = true ∧
     eintrittNichtGesperrt true .versorgungsgenuss = true ∧ eintrittNichtGesperrt false .keiner = true ∧
-    erloeschenAm .versorgungsgenuss ⟨2027, 1, 1⟩ = some ⟨2027, 12, 31⟩ ∧
-    erloeschenAm .versorgungsgenuss ⟨2027, 12, 31⟩ = some ⟨2027, 12, 31⟩ := by
+    erloeschenAm true true .versorgungsgenuss ⟨2027, 1, 1⟩ = some ⟨2027, 12, 31⟩ ∧
+    erloeschenAm true true .versorgungsgenuss ⟨2027, 12, 31⟩ = some ⟨2027, 12, 31⟩ ∧
+    erloeschenAm false true .versorgungsgenuss ⟨2027, 1, 1⟩ = none ∧
+    erloeschenAm true false .versorgungsgenuss ⟨2027, 1, 1⟩ = none := by
   decide
 
 end AustrianLawLean.KlGG.Uebertragung
