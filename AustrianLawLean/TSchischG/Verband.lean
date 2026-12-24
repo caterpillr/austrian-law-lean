@@ -1,13 +1,59 @@
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Tiroler Schischulgesetz 1995: Der Tiroler Schilehrerverband (§§ 41, 44 bis 48)
+# Tiroler Schischulgesetz 1995: Der Tiroler Schilehrerverband (§§ 41, 44, 45, 47, 48)
 
-KOPF-PLATZHALTER
+Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 24. Dezember 2026, Gesetz LGBl. Nr. 15/1995, zuletzt geändert durch LGBl. Nr. 22/2026
+(Gesetzesnummer 10000183).
+Dokumentnummern: § 41 `LTI40029419`, § 44 `LTI40046710`, § 45 `LTI40049895`, § 47 `LTI40029425`, § 48 `LTI40029426`.
+
+* **§ 41 Abs 3 TSchischG:** die Mitgliedschaft endet „bei den übrigen ordentlichen Mitgliedern mit dem Ablauf des Jahres, in dem die Tätigkeit als
+  Lehrkraft oder als Kinderbetreuungsperson an einer Schischule in Tirol letztmalig ausgeübt wurde.“
+* **§ 41 Abs 6 TSchischG:** „Die freiwilligen Mitglieder und die Ehrenmitglieder haben in der Landesversammlung kein Stimmrecht.“
+* **§ 41 Abs 7 TSchischG:** „Übersteigt der festgesetzte Mitgliedsbeitrag im Einzelfall den Betrag von 5 v. H. des aus der Tätigkeit als
+  Schischulinhaber, als Lehrkraft oder als Kinderbetreuungsperson erzielten Jahresnettoeinkommens, so ist nur ein Mitgliedsbeitrag in der Höhe
+  dieses Betrages zu leisten.“
+* **§ 44 Abs 5 und 6 TSchischG:** beschlussfähig mit Einladung aller und Anwesenheit mindestens der Hälfte; „Eine halbe Stunde nach dem in der
+  Ladung festgesetzten Beginn ist die Landesversammlung unabhängig von der Anzahl der anwesenden Mitglieder beschlußfähig.“ „Bei Stimmengleichheit
+  gilt ein Antrag als abgelehnt. Stimmenthaltungen und die Abgabe eines leeren Stimmzettels gelten als nicht abgegebene Stimmen.“
+* **§ 45 Abs 2 TSchischG:** Einberufung „binnen zwei Wochen dann einzuberufen, wenn mindestens drei Mitglieder dies schriftlich verlangen.“
+* **§ 45 Abs 5 und 6 TSchischG:** beschlussfähig, wenn alle eingeladen wurden „und der Präsident oder der Vizepräsident und mindestens sechs
+  weitere Mitglieder oder Ersatzmitglieder anwesend sind.“ Im Umlaufweg: „Erfolgt keine Stimmabgabe binnen offener Frist, so gilt dies als
+  Ablehnung.“
+* **§ 47 Abs 4 TSchischG:** „Die Rechnungsprüfer dürfen nicht Mitglieder des Landesausschusses sein.“
+* **§ 48 Abs 1 und 3 TSchischG:** Wahl „auf die Dauer von fünf Jahren“; der Verzicht „wird eine Woche nach dem Einlangen der Verzichtserklärung
+  bei der Geschäftsstelle des Tiroler Schilehrerverbandes rechtswirksam. Innerhalb dieser Frist kann der Verzicht schriftlich widerrufen werden.“
+
+## Geltungsbeginn
+
+§ 41 gilt seit dem 1. Oktober 2010, § 44 seit dem 23. November 2021, § 45 seit dem 1. Jänner 2024, §§ 47 und 48 seit dem 3. Februar 1995.
+`fassungAb` ist der 1. Jänner 2024; `angenommenImUmlaufAm` gibt für frühere Tage `none`. Die übrigen Funktionen beschreiben nur die geltende
+Fassung; Übergangsbestimmungen zu diesen Paragraphen stehen in § 58 nicht.
+
+## Rechtsprechung
+
+VwGH und LVwG Tirol nach „SchischulG Tir 1995 §41“: jeweils 0 Treffer (24. 12. 2026). Für §§ 44 bis 48 wurde nicht gesondert abgefragt.
+
+## Befunde
+
+* **Dieselben Stimmen, anderes Ergebnis im Umlaufweg** (`umlauf_nur_strenger` und die Beispiele): Wer nicht abstimmt, zählt im Umlauf als Ablehnung
+  (§ 45 Abs 6), in der Sitzung zählt nur die abgegebene Stimme (§ 45 Abs 5). Drei Ja und ein Nein genügen in der Sitzung, im Umlauf unter zehn
+  Stimmberechtigten nicht.
+* **Der Beitrag ist bei kleinem Einkommen gedeckelt** (`beitrag_gedeckelt`).
+
+## Nicht modelliert
+
+* Aufgaben (§§ 42, 44 Abs 3, 45 Abs 4), Ehrenmitgliedschaft als Verfahren, Videositzung (§ 45 Abs 3, zugeschaltete Mitglieder gelten als anwesend
+  und gehen in `ausschussBeschlussfaehig` als anwesend ein), Enthebung bei Rechtsverletzung (§ 45 Abs 7, § 46 Abs 5 und 6), der Präsident (§ 46), die
+  Satzung (§ 49).
+* Wer „ordnungsgemäß“ eingeladen ist, was „nach Bedarf“ heißt und die Neuwahl für die restliche Amtsdauer (§ 48 Abs 4) als Vorgang.
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 41, 44, 45, 47, 48 Tiroler Schischulgesetz 1995, Tiroler Schilehrerverband | `umlauf_nur_strenger`, `beitrag_gedeckelt`, `nach_halber_stunde`
 namespace AustrianLawLean.TSchischG.Verband
 
 open AustrianLawLean.Grundlagen
@@ -221,5 +267,18 @@ example : beendetAmt true .verzicht = true := by decide
 def rechnungsprueferZulaessig (imLandesausschuss : Bool) : Bool := !imLandesausschuss
 
 example : rechnungsprueferZulaessig true = false := by decide
+
+/-! ## Stand der Fassung -/
+
+/-- Die modellierten Fassungen gelten seit dem 1. Jänner 2024: § 41 seit 1. Oktober 2010, § 44 seit 23. November 2021, § 45 seit 1. Jänner 2024,
+    §§ 47 und 48 seit 3. Februar 1995. -/
+def fassungAb : Datum := ⟨2024, 1, 1⟩
+
+/-- Eine Abstimmung im Umlaufweg am Tag `stichtag`: vor `fassungAb` `none` (ältere Fassung des § 45, nicht modelliert). -/
+def angenommenImUmlaufAm (stichtag : Datum) (stimmberechtigt : Nat) (s : Stimmen) : Option Bool :=
+  if Datum.lt stichtag fassungAb then none else angenommenImUmlauf stimmberechtigt s
+
+example : angenommenImUmlaufAm ⟨2024, 1, 1⟩ 10 ⟨3, 1, 6⟩ = some true := by decide
+example : angenommenImUmlaufAm ⟨2023, 12, 31⟩ 10 ⟨3, 1, 6⟩ = none := by decide
 
 end AustrianLawLean.TSchischG.Verband

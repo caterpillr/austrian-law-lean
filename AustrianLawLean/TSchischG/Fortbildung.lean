@@ -4,11 +4,66 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Tiroler Schischulgesetz 1995: Fortbildungspflicht (§ 40)
 
-KOPF-PLATZHALTER
+Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 24. Dezember 2026, Gesetz LGBl. Nr. 15/1995, zuletzt geändert durch LGBl. Nr. 22/2026
+(Gesetzesnummer 10000183).
+Dokumentnummer: § 40 `LTI40032341`.
+
+* **§ 40 Abs 2 TSchischG:** „Die Schischulinhaber sind verpflichtet, alle drei Jahre an einer Fortbildungsveranstaltung für Schischulinhaber
+  teilzunehmen.“ Die geprüften Lehrkräfte, „die eine Tätigkeit als Lehrkraft ausüben, sind verpflichtet, alle fünf Jahre an einer
+  Fortbildungsveranstaltung teilzunehmen.“
+* **§ 40 Abs 3 TSchischG:** wer „aus gesundheitlichen, beruflichen oder sonstigen triftigen Gründen an der Teilnahme an der betreffenden
+  Fortbildungsveranstaltung verhindert“ ist, hat „an der nächsten Fortbildungsveranstaltung teilzunehmen.“
+* **§ 40 Abs 4 TSchischG:** auf Antrag sind auswärtige Veranstaltungen „nach Maßgabe ihrer Gleichwertigkeit mit Fortbildungsveranstaltungen nach
+  Abs. 1 mit schriftlichem Bescheid ganz oder teilweise anzuerkennen.“
+* **§ 40 Abs 6 TSchischG:** die Anwärter, „die eine Tätigkeit als Lehrkraft ausüben, sind verpflichtet, alle fünf Jahre an einer schischulinternen
+  Fortbildung teilzunehmen.“
+
+## Geltungsbeginn
+
+§ 40 gilt in der geltenden Fassung seit dem 2. Dezember 2011 (LGBl. Nr. 110/2011). `eingehaltenAm` gibt für frühere Beurteilungstage `offen`.
+Übergangsbestimmungen zu § 40 stehen in § 58 nicht.
+
+## Rechtsprechung
+
+VwGH nach „SchischulG Tir 1995 §40“: 0 Treffer; LVwG Tirol: 1 Treffer (24. 12. 2026).
+
+* **LVwG Tirol LVwG-2024/24/2763-1, 7. 7. 2025 (`ECLI:AT:LVWGTI:2025:LVwG.2024.24.2763.1`):** Ein Antrag, Fortbildungen eines
+  Universitäts-Sportinstituts und einer Bundessportakademie anzuerkennen, blieb erfolglos: »Eine sachliche Gleichwertigkeit der Fortbildungen von
+  genannten Institutionen (USI und BSA), die nicht einer gesetzlichen Regelung oder einem staatlichen Aufsichts- bzw. Weisungsrecht unterliegen,
+  liegt nicht vor.« Die ordentliche Revision wurde zugelassen. Das ist keine Entscheidung eines Höchstgerichts.
+
+## Befunde
+
+* **Wortlaut und Landesverwaltungsgericht** (`wortlaut_und_lvwg_verschieden`): Der Text nennt nur die Gleichwertigkeit; das Gericht verneint sie für
+  Veranstalter ohne gesetzliche Regelung oder Aufsicht.
+* **„Alle drei Jahre“ hat zwei Zählweisen** (`eingehalten`): Nach dem dritten Jahrestag, aber im dritten Kalenderjahr, ist das Ergebnis `offen`.
+
+## Spannungen
+
+### Gleichwertigkeit einer Fortbildung: Inhalt oder Stellung des Veranstalters
+**Art:** Einschränkung
+
+**Wortlaut:** § 40 Abs 4 „nach Maßgabe ihrer Gleichwertigkeit mit Fortbildungsveranstaltungen nach Abs. 1“ (`LTI40032341`)
+
+**Rechtsprechung:** LVwG Tirol LVwG-2024/24/2763-1, 7. 7. 2025, ECLI:AT:LVWGTI:2025:LVwG.2024.24.2763.1: »Eine sachliche Gleichwertigkeit der
+Fortbildungen von genannten Institutionen (USI und BSA), die nicht einer gesetzlichen Regelung oder einem staatlichen Aufsichts- bzw.
+Weisungsrecht unterliegen, liegt nicht vor.«
+
+**Modell:** `Auswaertige.anzuerkennen` folgt dem Wortlaut, `Auswaertige.anzuerkennenNachLvwG` der Lesart des Gerichts;
+`wortlaut_und_lvwg_verschieden` zeigt den Unterschied.
+
+## Nicht modelliert
+
+* Die Durchführung der Veranstaltungen nach Bedarf (Abs 1), die Teilnahmebestätigung im Ausweis als Vorgang (nur wer sie ausstellt:
+  `bestaetigtVon`) und die Folgen einer versäumten Fortbildung (§ 40 ordnet keine an; § 57 Abs 1 nennt § 40 nicht).
+* Die Inhalte der Fortbildung und die Gleichwertigkeit selbst (Wertung).
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 40 Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2024/24/2763-1 | `ohne_taetigkeit_keine_pflicht`, `wortlaut_und_lvwg_verschieden`
 namespace AustrianLawLean.TSchischG.Fortbildung
 
 open AustrianLawLean.Grundlagen
@@ -166,5 +221,40 @@ def bestaetigtVon : Veranstaltung → Bestaetiger
 
 example : bestaetigtVon .schischulintern = .schischulinhaber := by decide
 example : bestaetigtVon .verband = .verband := by decide
+
+/-! ## Stand der Fassung -/
+
+/-- § 40 gilt in der modellierten Fassung seit dem 2. Dezember 2011. -/
+def fassungAb : Datum := ⟨2011, 12, 2⟩
+
+/-- `eingehalten`, beurteilt am Tag `stichtag`: für Tage vor `fassungAb` offen (ältere Fassung, nicht modelliert). -/
+def eingehaltenAm (n : Nat) (letzte stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungAb then .offen else eingehalten n letzte stichtag
+
+example : eingehaltenAm 3 ⟨2023, 11, 20⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+example : eingehaltenAm 3 ⟨2005, 1, 1⟩ ⟨2011, 12, 1⟩ = .offen := by decide +kernel
+example : eingehaltenAm 3 ⟨2005, 1, 1⟩ ⟨2011, 12, 2⟩ = .nein := by decide +kernel
+
+/-! ## Die Lesart des Landesverwaltungsgerichts zu § 40 Abs 4 -/
+
+/-- LVwG Tirol LVwG-2024/24/2763-1 (7. 7. 2025): Veranstaltungen von Einrichtungen, die weder einer gesetzlichen Regelung noch einem
+    staatlichen Aufsichts- oder Weisungsrecht unterliegen, sind nicht gleichwertig. Die ordentliche Revision wurde zugelassen; eine Entscheidung
+    des Verwaltungsgerichtshofes dazu ist nicht bekannt. Der Wortlaut nennt nur die Gleichwertigkeit (`Auswaertige.anzuerkennen`); weicht die
+    Antwort ab, gibt diese Funktion die Lesart des Gerichts an. -/
+def Auswaertige.anzuerkennenNachLvwG (a : Auswaertige) (geregeltOderBeaufsichtigt : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool geregeltOderBeaufsichtigt) a.anzuerkennen
+
+/-- Ohne gesetzliche Regelung und Aufsicht über den Veranstalter wird nach dem Gericht nicht anerkannt, gleich wie die Inhalte beurteilt werden. -/
+theorem lvwg_ohne_regelung (a : Auswaertige) : a.anzuerkennenNachLvwG false = .nein := by
+  unfold Auswaertige.anzuerkennenNachLvwG
+  cases a.anzuerkennen <;> rfl
+
+/-- Die beiden Antworten können auseinandergehen: inhaltlich gleichwertig, der Veranstalter aber ungeregelt. -/
+theorem wortlaut_und_lvwg_verschieden :
+    ∃ a : Auswaertige, a.anzuerkennen = .ja ∧ a.anzuerkennenNachLvwG false = .nein :=
+  ⟨{ teilgenommen := true, antrag := true, imKreisDesAbs3 := true, gleichwertig := .ja }, by decide, lvwg_ohne_regelung _⟩
+
+example : ({ teilgenommen := true, antrag := true, imKreisDesAbs3 := true, gleichwertig := .ja } : Auswaertige).anzuerkennenNachLvwG true = .ja := by
+  decide
 
 end AustrianLawLean.TSchischG.Fortbildung

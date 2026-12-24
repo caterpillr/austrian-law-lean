@@ -1,14 +1,52 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.TSchischG.Ausflugsverkehr
 
 /-!
 # Tiroler Schischulgesetz 1995: Aufsichtsorgane und Aufsicht über den Verband (§§ 52, 54, 55)
 
-KOPF-PLATZHALTER
+Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 24. Dezember 2026, Gesetz LGBl. Nr. 15/1995, zuletzt geändert durch LGBl. Nr. 22/2026
+(Gesetzesnummer 10000183).
+Dokumentnummern: § 52 `LTI40049897`, § 54 `LTI40034882`, § 55 `LTI40029433`.
+
+* **§ 52 Abs 1 TSchischG:** bestellt werden dürfen nur Personen, die unter anderem „weder die Schischulbewilligung besitzen noch in dem der
+  Bestellung unmittelbar vorangegangenen Jahr eine solche Bewilligung besessen haben.“
+* **§ 54 Abs 3 TSchischG:** „Im Verfahren zum Widerruf der Bestellung nach Abs. 2 kommt dem Tiroler Schilehrerverband, in den Fällen des Abs. 2
+  lit. a bis d auch dem Aufsichtsorgan, Parteistellung zu.“
+* **§ 54 Abs 4 TSchischG:** der Verzicht „wird mit dem Einlangen der Verzichtserklärung bei der Landesregierung unwiderruflich und, sofern in der
+  Verzichtserklärung nicht ein späterer Zeitpunkt angegeben ist, wirksam.“
+* **§ 55 Abs 5 TSchischG:** „Die Landesregierung hat Beschlüsse, die diesem Gesetz widersprechen, innerhalb von sechs Wochen nach dem Einlangen der
+  Mitteilung aufzuheben. Erfolgt keine Aufhebung, so wird der Beschluß mit dem Ablauf dieser Frist rechtswirksam.“
+* **§ 55 Abs 7 TSchischG:** „Ein solcher Antrag muß binnen zwei Wochen nach der Durchführung der Wahl bei der Landesregierung eingebracht werden.
+  Eine Aufhebung der Wahl von Amts wegen ist nach dem Ablauf von zwei Monaten nach ihrer Durchführung nicht mehr zulässig.“
+
+## Geltungsbeginn
+
+§ 52 gilt seit dem 1. Jänner 2024, § 54 seit dem 1. Jänner 2014, § 55 seit dem 3. Februar 1995. `fassungAb` ist der 1. Jänner 2024;
+`Bewerber.bestellbarAm` gibt für frühere Bestellungen `offen`. Übergangsbestimmungen zu diesen Paragraphen stehen in § 58 nicht.
+
+## Rechtsprechung
+
+Für §§ 52, 54 und 55 wurde die Rechtsprechung nicht abgefragt.
+
+## Befunde
+
+* **Ein Jahr Abstand zur eigenen Schischule** (`ohneFruehereBewilligung`): Liegt das Ende der Bewilligung auf den Tag genau ein Jahr zurück, ist offen, ob
+  dieser Tag noch in „dem der Bestellung unmittelbar vorangegangenen Jahr“ liegt.
+* **Bei Widerruf auf Antrag des Verbandes ist das Organ nicht Partei** (`antrag_ohne_parteistellung`).
+
+## Nicht modelliert
+
+* Die Aufgaben und Befugnisse der Kontrollorgane (§ 51), Angelobung und Dienstausweis (§ 53), die Befangenheit (§ 52 Abs 3), das Erlöschen durch
+  Tod (§ 54 Abs 1) und die Widerrufsgründe als Wertungen.
+* § 55 Abs 2, 4, 6 und 8 (Teilnahme, Auskunft, Ersatzvornahme).
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 52, 54, 55 Tiroler Schischulgesetz 1995, Aufsichtsorgane und Verbandsaufsicht | `bewilligungsinhaber_nicht_bestellbar`, `antrag_ohne_parteistellung`, `aufgehoben_nie_wirksam`
 namespace AustrianLawLean.TSchischG.Aufsicht
 
 open AustrianLawLean.Grundlagen
@@ -154,11 +192,22 @@ example : wahlUngueltig .ja .nein true = .nein := by decide
 example : wahlUngueltig .ja .offen true = .offen := by decide
 example : wahlUngueltig .ja .ja false = .nein := by decide
 
-/-- § 55 Abs 3: die Landesregierung ist mindestens eine Woche vor einer Sitzung schriftlich zu verständigen (7 Tage). -/
-def verstaendigungRechtzeitig (sitzung verstaendigung : Datum) : Bool :=
-  decide (verstaendigung.toTag + 7 ≤ sitzung.toTag)
+/-- § 55 Abs 3: die Landesregierung ist mindestens eine Woche vor einer Sitzung schriftlich zu verständigen (7 Tage zurück). -/
+def verstaendigungRechtzeitig (sitzung verstaendigung : Datum) : Wertung := Ausflugsverkehr.vorherRechtzeitig sitzung 7 verstaendigung
 
-example : verstaendigungRechtzeitig ⟨2027, 2, 8⟩ ⟨2027, 2, 1⟩ = true := by decide +kernel
-example : verstaendigungRechtzeitig ⟨2027, 2, 8⟩ ⟨2027, 2, 2⟩ = false := by decide +kernel
+example : verstaendigungRechtzeitig ⟨2027, 2, 8⟩ ⟨2027, 2, 1⟩ = .ja := by decide +kernel
+example : verstaendigungRechtzeitig ⟨2027, 2, 8⟩ ⟨2027, 2, 2⟩ = .nein := by decide +kernel
+
+/-! ## Stand der Fassung -/
+
+/-- Die modellierten Fassungen gelten seit dem 1. Jänner 2024: § 52 seit 1. Jänner 2024, § 54 seit 1. Jänner 2014, § 55 seit 3. Februar 1995. -/
+def fassungAb : Datum := ⟨2024, 1, 1⟩
+
+/-- § 52 Abs 1 für eine Bestellung am Tag `stichtag`: vor `fassungAb` offen (ältere Fassung, nicht modelliert). -/
+def Bewerber.bestellbarAm (b : Bewerber) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungAb then .offen else b.bestellbar stichtag
+
+example : musterBewerber.bestellbarAm ⟨2023, 12, 31⟩ = .offen := by decide +kernel
+example : musterBewerber.bestellbarAm ⟨2024, 1, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.TSchischG.Aufsicht
