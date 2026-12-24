@@ -63,7 +63,7 @@ hinaus) betreffen das Ende, ändern aber kein Ergebnis der neuen Funktionen; § 
 |---|---|
 | 1 | behoben: `Ende` trägt Verschulden bzw. wichtigen Grund als Wertung (`angBeendigung`, `abfertigung`); Frage mit Annahme |
 | 2 | behoben: `Nachweis.zeugnisAnstalt` (Zeugnis mit Anstaltsbestätigung); die bloße Bestätigung gibt es nicht mehr |
-| 3 | behoben: `klageImFenster` ist eine Wertung, nach freiem letzten Tag bis zum nächsten Werktag `offen` |
+| 3 | behoben: `klageImFenster` ist eine Wertung; fällt der letzte Tag auf einen freien Tag, ist es zwischen vorangehendem und nächstem Werktag `offen` |
 | 4 | behoben: `Loesung.verlustNachAbs8`, Entschädigung offen (`none`), Lesart zum Zusammentreffen in der Frage |
 | 5 | behoben: unter 36 Monaten Betrag 0 bei jeder Art des Endes |
 | 6 | Lesart 4 an den Code angeglichen |
