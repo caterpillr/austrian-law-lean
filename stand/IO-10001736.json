@@ -4893,6 +4893,23 @@
       "dateien": [
         "AustrianLawLean/IO/InsolvenzBanken.lean"
       ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 6 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40041896",
+      "hash": "sha256:db003b5e102824daa023a50fbdd16c8113e15d1cb5918a3db83e0a5befcf03df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Auslandsvermoegen.lean",
+        "AustrianLawLean/IO/InsolvenzAnerkennung.lean",
+        "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean",
+        "AustrianLawLean/IO/InsolvenzBanken.lean"
+      ],
+      "notiz": "Art VI § 1 BGBl I 36/2003 (Übergangsrecht zu den §§ 221 bis 251)"
     }
   ],
   "judikatur": [
