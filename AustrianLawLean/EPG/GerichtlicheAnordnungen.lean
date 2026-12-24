@@ -49,31 +49,39 @@ Einordnung: Für § 33 Abs 1 EPG rechnet das Modell das mit (gleicher Wortlaut);
 
 Keine zwischen Wortlaut und Rechtsprechung zum EPG (keine Entscheidung).
 
-**Wortlautfrage Mietwohnung:** § 87 Abs 2 EheG erlaubt den Eintritt in das Mietverhältnis ohne Rücksicht auf Vertrag oder Satzung.
-§ 30 EPG nennt nur die Wohnung kraft Eigentums oder dinglichen Rechts, und § 43 EPG verweist nicht auf § 87 Abs 2 EheG (er nennt
-nur § 12, § 14 und § 46 MRG). § 12 MRG gibt eine Abtretung durch den ausziehenden Hauptmieter selbst, keine
-Anordnung des Gerichts. Nach den Erläuterungen kann ein Mietrecht nach § 29 übertragen werden, dann aber nach § 29 Abs 2 nur
-mit Zustimmung des Eigentümers. Das Bundesgesetzblatt (BGBl. I Nr. 135/2009) enthält diesen Absatz von Anfang an nicht.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Mietwohnung.** § 87 Abs 2 EheG erlaubt den Eintritt in das Mietverhältnis ohne Rücksicht auf Vertrag oder Satzung. § 30 EPG nennt
+  nur die Wohnung kraft Eigentums oder dinglichen Rechts, und § 43 EPG verweist nicht auf § 87 Abs 2 EheG. Für eine planwidrige Lücke
+  spricht: § 31 folgt § 88 EheG, der an § 87 anschließt, und der nach § 43 Abs 1 Z 10 sinngemäß geltende § 12 Abs 1 Satz 3 MRG setzt
+  für Eheleute gerade den Eintritt nach §§ 87 und 88 EheG voraus. Dagegen: Die Erläuterungen (485 BlgNR XXIV. GP) nennen zu § 30 nur
+  Abs 1, und der Text ist klar aufgebaut. Rechtsprechung zu Absicht, Lücke oder Analogie wurde nicht gefunden. Das Modell gibt `none`.
+  Der Absatz fehlt schon im BGBl. I Nr. 135/2009.
+* **Anteil am gemeinsamen Wohnungseigentum.** § 33 Abs 2 sagt, welche Anordnung möglich ist, nicht, ob auch die Schranke des Abs 1
+  (nur als letzter Weg) gilt. Das Modell wendet sie an, weil der Anteil Eigentum an einer unbeweglichen Sache ist (Lesart;
+  `epgWohnungGemeinsamesWE`).
 
 ## Befunde
 
-* **Mietwohnung (`epgWohnungNurDinglich`):** Für die nicht dinglich benützte Wohnung regelt § 30 nichts.
-* **Eigentum an Haus oder Wohnung nur als letzter Weg (`epgEigentumNurAlsLetzterWeg`):** § 33 Abs 1 wie § 90 Abs 1 EheG.
-* **Dienstwohnung (`epgDienstwohnung`):** Zustimmung in drei Fällen, Entgelt, Ende des Wohnrechts mit neuer Bindung.
-* **Schulden (`epgSchuldenBestimmbar`):** Das Gericht kann nur bei den Schulden der § 24 Abs 1 und § 26 Abs 1 bestimmen.
+* **Befund:** Bei der Mietwohnung sieht das Gesetz anders als bei Eheleuten nicht vor, dass das Gericht den anderen Partner in den
+  Mietvertrag einsetzt (`epgWohnungNurDinglich`).
+* **Befund:** Das Eigentum an Haus oder Wohnung überträgt das Gericht nur, wenn es anders nicht gerecht geht; bei gemeinsamem
+  Wohnungseigentum kommt nur die Übertragung des Anteils in Frage (`epgEigentumNurAlsLetzterWeg`, `epgWohnungGemeinsamesWE`).
 
 **Annahmen:** (1) Alle Paragraphen gelten seit 2010 unverändert. (2) Ob eine billige Regelung
 anders möglich ist, ist Wertung.
 
 ## Nicht modelliert
 
-* § 36: Durchführungsanordnungen und Kostenentscheidung sind Ermessen ohne prüfbare Voraussetzung.
+* § 36: Welche Durchführungsanordnungen nötig sind, hängt vom Einzelfall ab (Satz 1). Sind Aufwendungen verbunden, muss das
+  Gericht entscheiden, wer sie trägt, aber nach billigem Ermessen (Satz 2). Beides rechnet das Modell nicht, wie § 93 EheG in
+  `EheG.AufteilungDurchfuehrung`.
 * Bei welchen Sachen Anwartschaftsrechte bestehen und welches Benützungsentgelt angemessen ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29 bis 33, 35, 36 EPG (zulässige Anordnungen, Wohnung, Dienstwohnung, Schulden) | `epgEigentumNurAlsLetzterWeg`, `epgWohnungNurDinglich`, `epgDienstwohnung`, `epgErsparnisse`, `epgSchuldenBestimmbar`
+-- Modultabelle: §§ 29 bis 33, 35, 36 EPG (zulässige Anordnungen, Wohnung, Dienstwohnung, Schulden) | `epgEigentumNurAlsLetzterWeg`, `epgWohnungNurDinglich`, `epgWohnungGemeinsamesWE`, `epgDienstwohnung`, `epgWohnrechtNichtWeitergebbar`, `epgErsparnisse`, `epgSchuldenBestimmbar`
 
 namespace AustrianLawLean.EPG.GerichtlicheAnordnungen
 
@@ -100,19 +108,28 @@ def beiDrittemEigentum (dritter zustimmung : Bool) : Bool :=
     * @key 20006586/p33/abs2 -/
 def beiGemeinsamemWE (a : AnordnungWE) : Bool := AustrianLawLean.EheG.AufteilungAnordnungen.beiGemeinsamemWE a
 
-/-- § 30 EPG: Ist die Anordnung zur partnerschaftlichen Wohnung zulässig? `none`: § 30 regelt sie nicht (Wohnung nicht kraft
-    Eigentums oder dinglichen Rechts benützt, oder ein Eintritt in ein Rechtsverhältnis: anders als § 87 Abs 2 EheG gibt es das
-    nicht). `antrag`: Tag des Antrags; `ausschlussVereinbart`, `wohnung25Abs2`: Ausschluss nach Satz 2. Eigentum nur als letzter Weg
-    (§ 33 Abs 1).
+/-- §§ 30 und 33 EPG: Ist die Anordnung zur partnerschaftlichen Wohnung zulässig? `none`: § 30 regelt sie nicht (Wohnung nicht kraft
+    Eigentums oder dinglichen Rechts benützt, oder ein Eintritt in ein Rechtsverhältnis: anders als § 87 Abs 2 EheG sieht das EPG
+    das nicht vor). `antrag`: Tag des Antrags. `gemeinsamesWE`: gemeinsames Wohnungseigentum der Partner; dann nach § 33 Abs 2 nur die
+    Übertragung des Anteils (`eigentumUebertragen` steht dafür), mit der Schranke des § 33 Abs 1 (Lesart).
+    `ausschlussWirksam`: Die Partner haben die Übertragung wirksam durch Vereinbarung ausgeschlossen (im Voraus: Notariatsakt,
+    § 40 Abs 1; bei Vereinbarungen im Zusammenhang mit dem Verfahren gilt § 40 nicht, § 40 Abs 5). `wohnung25Abs2`: Wohnung nach
+    § 25 Abs 2. Eigentum nur als letzter Weg (§ 33 Abs 1).
     * @key 20006586/p30/t1/satz1
-    * @key 20006586/p30/t1/satz2 -/
-def zulaessigWohnung (antrag : Datum) (dinglich ausschlussVereinbart wohnung25Abs2 : Bool) (a : Anordnung87)
+    * @key 20006586/p30/t1/satz2
+    * @key 20006586/p33/abs2 -/
+def zulaessigWohnung (antrag : Datum) (dinglich gemeinsamesWE ausschlussWirksam wohnung25Abs2 : Bool) (a : Anordnung87)
     (andereBilligeRegelung : Wertung) : Option Wertung :=
   if !dinglich || Datum.lt antrag ⟨2010, 1, 1⟩ then none
   else match a with
     | .eintritt => none
     | .beitritt => none
-    | _ => some (AustrianLawLean.EheG.AufteilungAnordnungen.zulaessig87 antrag true ausschlussVereinbart wohnung25Abs2 a
+    | _ =>
+      let anteil : AnordnungWE := match a with
+        | .eigentumUebertragen => .anteilUebertragen
+        | _ => .anderes
+      if gemeinsamesWE && !beiGemeinsamemWE anteil then some .nein
+      else some (AustrianLawLean.EheG.AufteilungAnordnungen.zulaessig87 antrag true ausschlussWirksam wohnung25Abs2 a
         andereBilligeRegelung)
 
 /-- § 31 Abs 1 EPG: Braucht eine Anordnung über eine Dienstwohnung die Zustimmung des Dienstgebers oder Vergabeträgers?
@@ -132,10 +149,17 @@ def entgeltFestsetzen (dienstwohnung zugesprochenDemDienstnehmer : Bool) : Bool 
   AustrianLawLean.EheG.AufteilungAnordnungen.entgeltFestsetzen dienstwohnung zugesprochenDemDienstnehmer
 
 /-- § 31 Abs 2 Satz 2 EPG: Besteht das Wohnrecht des Nichtdienstnehmers am Tag `tag`? `neueBindung`: Tag einer Ehe oder neuen
-    eingetragenen Partnerschaft. Übertragbar ist es nie.
+    eingetragenen Partnerschaft. Zur Weitergabe siehe `wohnrechtWeitergebbar`.
     * @key 20006586/p31/abs2/satz2 -/
 def wohnrechtBesteht (neueBindung : Option Datum) (tag : Datum) : Bool :=
   AustrianLawLean.EheG.AufteilungAnordnungen.wohnrechtBesteht88 neueBindung tag
+
+/-- § 31 Abs 2 Satz 2 EPG: Kann das Wohnrecht an einer Dienstwohnung auf andere Personen übergehen (auch von Todes wegen) oder
+    übertragen werden? `some false`: nein, wenn die Dienstwohnung dem Partner zugesprochen wurde, der nicht Dienstnehmer ist;
+    `none`: Satz 2 sagt dazu nichts.
+    * @key 20006586/p31/abs2/satz2 -/
+def wohnrechtWeitergebbar (dienstwohnung zugesprochenDemDienstnehmer : Bool) : Option Bool :=
+  if dienstwohnung && !zugesprochenDemDienstnehmer then some false else none
 
 /-- § 32 EPG: Erlaubt diese Bestimmung die Anordnung bei Ersparnissen? Wie § 89 EheG; `false` heißt: § 32 nennt sie nicht.
     * @key 20006586/p32/t1 -/
@@ -159,19 +183,29 @@ theorem epgEigentumNurAlsLetzterWeg :
 
 /-- § 30: nur für die dinglich benützte Wohnung, ohne Eintritt; ein Ausschluss greift nur bei einer Wohnung nach § 25 Abs 2. -/
 theorem epgWohnungNurDinglich :
-    zulaessigWohnung ⟨2027, 1, 1⟩ false false false .eintritt .ja = none ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ false false false .schuldrechtlich .ja = none ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .eintritt .ja = none ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .beitritt .ja = none ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .schuldrechtlich .ja = some .ja ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .eigentumUebertragen .ja = some .nein ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .eigentumUebertragen .nein = some .ja ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .dinglichesRechtUebertragen .ja = some .ja ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true true true .dinglichesRechtUebertragen .nein = some .nein ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true true false .dinglichesRechtUebertragen .nein = some .ja ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true true true .schuldrechtlich .nein = some .ja ∧
-    zulaessigWohnung ⟨2010, 1, 1⟩ true false false .schuldrechtlich .ja = some .ja ∧
-    zulaessigWohnung ⟨2009, 12, 31⟩ true false false .schuldrechtlich .ja = none := by decide
+    zulaessigWohnung ⟨2027, 1, 1⟩ false false false false .eintritt .ja = none ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ false false false false .schuldrechtlich .ja = none ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .eintritt .ja = none ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .beitritt .ja = none ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .schuldrechtlich .ja = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .eigentumUebertragen .ja = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .eigentumUebertragen .nein = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .dinglichesRechtUebertragen .ja = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false true true .dinglichesRechtUebertragen .nein = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false true false .dinglichesRechtUebertragen .nein = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false true true .schuldrechtlich .nein = some .ja ∧
+    zulaessigWohnung ⟨2010, 1, 1⟩ true false false false .schuldrechtlich .ja = some .ja ∧
+    zulaessigWohnung ⟨2009, 12, 31⟩ true false false false .schuldrechtlich .ja = none := by decide
+
+/-- § 33 Abs 2: Bei gemeinsamem Wohnungseigentum nur die Übertragung des Anteils, als letzter Weg; ein Ausschluss greift auch hier. -/
+theorem epgWohnungGemeinsamesWE :
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .schuldrechtlich .nein = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .dinglichesRechtUebertragen .nein = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .eigentumUebertragen .nein = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .eigentumUebertragen .ja = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true true true .eigentumUebertragen .nein = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .eintritt .nein = none ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ false true false false .eigentumUebertragen .nein = none := by decide
 
 /-- Dienstwohnung: jeder der drei Fälle reicht; Entgelt nur beim Nichtdienstnehmer; Wohnrecht bis zum Tag der neuen Bindung. -/
 theorem epgDienstwohnung :
@@ -181,6 +215,11 @@ theorem epgDienstwohnung :
     entgeltFestsetzen true false = true ∧ entgeltFestsetzen true true = false ∧ entgeltFestsetzen false false = false ∧
     wohnrechtBesteht (some ⟨2028, 5, 1⟩) ⟨2028, 4, 30⟩ = true ∧ wohnrechtBesteht (some ⟨2028, 5, 1⟩) ⟨2028, 5, 1⟩ = false ∧
     wohnrechtBesteht none ⟨2030, 1, 1⟩ = true := by decide
+
+/-- § 31 Abs 2 Satz 2: Das Wohnrecht des Nichtdienstnehmers geht auf niemanden über; sonst sagt der Satz nichts. -/
+theorem epgWohnrechtNichtWeitergebbar :
+    wohnrechtWeitergebbar true false = some false ∧ wohnrechtWeitergebbar true true = none ∧
+    wohnrechtWeitergebbar false false = none ∧ wohnrechtWeitergebbar false true = none := by decide
 
 /-- § 32: Vermögenswerte und schuldrechtliches Wohnen, kein neues dingliches Wohnrecht. -/
 theorem epgErsparnisse :

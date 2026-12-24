@@ -33,15 +33,16 @@ fehlt.
 
 ## Spannungen
 
-**Wortlautfrage:** § 10 verlangt „keine Einkünfte“, die Rechtsprechung zum gleichlautenden § 96 ABGB lässt nicht nennenswerte zu.
-Das Modell führt beide Lesarten (`epgVertretungLesarten`); ob die Rechtsprechung auf § 10 übertragen wird, ist nicht entschieden.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Geringe Einkünfte.** § 10 verlangt „keine Einkünfte“, die Rechtsprechung zum gleichlautenden § 96 ABGB (RS0009520) lässt nicht
+  nennenswerte zu. Das Modell führt beide Lesarten (`epgVertretungLesarten`); ob das auf § 10 übertragen wird, ist nicht entschieden.
 
 ## Befunde
 
-* **Vier Voraussetzungen (`epgVertretungVoraussetzungen`):** Haushaltsführung, keine Einkünfte, Geschäft des täglichen Lebens für
-  den Haushalt und übliches Maß; dazu keine Ablehnung gegenüber dem Dritten.
-* **Haftung beider ist eine eigene Regel (`epgHaftungBeider`):** Nur wenn der Dritte das vertretende Auftreten nicht erkennen
-  konnte, haften beide zur ungeteilten Hand; bei erkennbarer Vertretung greift Satz 3 nicht.
+* **Befund:** Wer den Haushalt führt und nichts verdient, kann den Partner bei Alltagsgeschäften für den Haushalt vertreten
+  (`epgVertretungVoraussetzungen`).
+* **Befund:** Beide haften nur, wenn der Dritte nicht erkennen konnte, dass für den anderen gehandelt wird (`epgHaftungBeider`).
 
 **Annahmen:** (1) Geld in Cent. (2) Die Merkmale sind wie bei § 96 ABGB Eingaben ohne Vorgabe.
 

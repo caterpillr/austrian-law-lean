@@ -34,16 +34,17 @@ Abgefragt am 24. Dezember 2026: „EPG §26“, „EPG §27“, „EPG §28“ (
 
 ## Spannungen
 
-**Wortlautfrage Kinderbetreuung:** § 26 Abs 2 nennt die Pflege und Erziehung von Kindern nicht; sie kann unter den sonstigen
-Beistand fallen, und die Erläuterungen wollen das Wohl der Kinder berücksichtigt wissen. Das Modell lässt es offen
-(`epgBeitragKinderpflegeOffen`). Ob § 43 Abs 1 Z 27 EPG die Lücke schließt, ist ebenfalls offen (siehe `EPG.Aufteilung`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Kinderbetreuung.** § 26 Abs 2 nennt die Pflege und Erziehung von Kindern nicht; sie kann unter den sonstigen
+  Beistand fallen, und die Erläuterungen wollen das Wohl der Kinder berücksichtigt wissen. Das Modell lässt es offen
+  (`epgBeitragKinderpflegeOffen`). Ob § 43 Abs 1 Z 27 EPG die Lücke schließt, ist ebenfalls offen (siehe `EPG.Aufteilung`).
 
 ## Befunde
 
-* **Mitwirkung nur, soweit nicht abgegolten (`epgBeitragSoweit`):** Der schon abgegoltene Teil zählt nicht noch einmal.
-* **Schulden nur, soweit nicht schon nach § 24 (`epgSchuldenSoweit`):** Schulden aus dem gemeinsamen Lebensaufwand werden neben
-  der Masse berücksichtigt.
-* **§ 28 (`epgGerichtNurAufAntrag`):** Das Gericht entscheidet nur auf Antrag und nur, soweit die Partner nicht einig sind.
+* **Befund:** Mitarbeit im Erwerb zählt nur, soweit sie nicht schon anders abgegolten ist, Schulden des Lebensaufwands nur, soweit
+  nicht schon angerechnet (`epgBeitragSoweit`, `epgSchuldenSoweit`).
+* **Befund:** Das Gericht teilt nur auf Antrag auf und nur, soweit sich die Partner nicht einigen (`epgGerichtNurAufAntrag`).
 
 **Annahmen:** (1) Geld in Cent. (2) Die Aufteilungsquote ist in `EPG.Aufteilung` ein Parameter.
 

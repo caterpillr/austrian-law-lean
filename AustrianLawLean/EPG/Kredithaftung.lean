@@ -38,16 +38,18 @@ Einordnung: Das Modell übernimmt die Folge als offen (`verfahrenRechtzeitig`), 
 
 ## Spannungen
 
-**Wortlautfrage Frist:** Abs 1 Satz 2 verlangt den Antrag in der Frist des § 38; die Rechtsprechung zum gleichlautenden § 98 EheG
-lässt ihn im rechtzeitig eingeleiteten Verfahren auch später zu. Ob das für § 41 EPG gilt, ist nicht entschieden.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Frist.** Abs 1 Satz 2 verlangt den Antrag in der Frist des § 38; die Rechtsprechung zum gleichlautenden § 98 EheG (RS0119988)
+  lässt ihn im rechtzeitig eingeleiteten Verfahren auch später zu. Ob das für § 41 EPG gilt, ist nicht entschieden.
+* **Nichtigerklärung.** § 38 nennt anders als § 95 EheG nur die Auflösung, obwohl § 24 auch bei Nichtigerklärung aufteilt.
 
 ## Befunde
 
-* **Nur bei beiderseitiger Haftung, Antrag und interner Regelung (`epgAusspruchBraucht`).**
-* **Der Bürge nur für den Ausfall (`epgBuergeFuerAusfall`):** nach allen drei Schritten (oder wo sie im Ausland entbehrlich sind)
-  oder im Fall des § 1356 ABGB.
-* **Frist wie § 38 (`epgFristWieAnspruch`):** Ein rechtzeitig gestellter Antrag hält auch den Aufteilungsanspruch.
-* **Belehrung der Bank (`epgBelehrung`):** § 25a KSchG gilt nach § 43 Abs 1 Z 9 auch für eingetragene Partner.
+* **Befund:** Nach dem Ausspruch kann die Bank vom Ausfallsbürgen grundsätzlich nur verlangen, was sie beim Hauptschuldner nicht
+  bekommt, außer etwa bei dessen Insolvenz (`epgBuergeFuerAusfall`).
+* **Befund:** Der Antrag braucht die Frist des Aufteilungsanspruchs; er ersetzt aber nicht erkennbar dessen Geltendmachung
+  (`epgFristWieAnspruch`).
 
 **Annahmen:** (1) Geld in Cent. (2) `Innenregelung.gericht92` steht hier für die Entscheidung nach § 35, `vereinbarung` für § 40
 Abs 5 oder § 15 Abs 5. (3) Vor dem 1. Jänner 2010 keine Partnerschaft.
@@ -75,16 +77,18 @@ def ausspruch (beideHaften antrag : Bool) (regelung : Innenregelung) : Bool :=
   AustrianLawLean.EheG.Kredithaftung.ausspruch98 beideHaften antrag regelung
 
 /-- § 41 Abs 1 Satz 2 EPG: Ist der Antrag rechtzeitig (Frist des § 38)? `rechtskraft`: Rechtskraft der Auflösung (`none`: vor 2010);
-    `verfahrenRechtzeitig`: das Aufteilungsverfahren wurde fristgerecht eingeleitet (dann nach Fristablauf offen, Lesart der
-    Rechtsprechung zum EheG).
+    `verfahrenRechtzeitig`: das Aufteilungsverfahren wurde fristgerecht eingeleitet und die Verbindlichkeit ist Gegenstand der
+    Aufteilungsentscheidung (RS0119988; dann nach Fristablauf offen, Lesart der Rechtsprechung zum EheG). Wortlautfrage: § 38 knüpft
+    die Frist nur an die Auflösung, obwohl § 24 auch bei Nichtigerklärung aufteilt; das Ergebnis gilt für die Auflösung.
     * @key 20006586/p41/abs1/satz2 -/
 def antragRechtzeitig (k : Fristkalender) (rechtskraft tag : Datum) (verfahrenRechtzeitig hemmung : Bool) : Option Wertung :=
   if Datum.lt rechtskraft ⟨2010, 1, 1⟩ then none
   else some (AustrianLawLean.EheG.Kredithaftung.antragRechtzeitig k rechtskraft tag verfahrenRechtzeitig hemmung)
 
 /-- § 41 Abs 2 EPG: Wegen welchen Betrags kann der Ausfallsbürge belangt werden? `z1`, `z2`, `z3`: Fahrnis- oder
-    Gehaltsexekution, Liegenschaftsexekution und Verwertung der Sicherheiten; `entbehrlich` nach dem Schlussteil (Ausland);
-    `fall1356`: Insolvenz oder unbekannter Aufenthalt (§ 1356 ABGB).
+    Gehaltsexekution, Liegenschaftsexekution und Verwertung der Sicherheiten; `entbehrlich` nach dem Schlussteil (Ausland), oder weil
+    es keine solche Liegenschaft oder Sicherheit gibt (Z 2, Z 3); `fall1356`: Insolvenzverfahren oder unbekannter Aufenthalt zur
+    Zahlungszeit, ohne dass den Gläubiger eine Nachlässigkeit trifft (§ 1356 ABGB).
     * @key 20006586/p41/abs2/satz1
     * @key 20006586/p41/abs2/z1
     * @key 20006586/p41/abs2/z2
@@ -107,7 +111,8 @@ theorem epgAusspruchBraucht :
     ausspruch true true .gericht92 = true ∧ ausspruch true true .vereinbarung = true ∧ ausspruch true true .keine = false ∧
     ausspruch false true .gericht92 = false ∧ ausspruch true false .gericht92 = false := by decide
 
-/-- Der letzte Tag der Frist: Antrag und Aufteilungsanspruch am selben Tag gewahrt, am Tag danach nicht. -/
+/-- Antrag nach § 41 und Aufteilungsanspruch haben denselben letzten Tag. Die Beispiele setzen beim Aufteilungsanspruch voraus, dass er
+    geltend gemacht ist; der Antrag nach § 41 ersetzt das nicht erkennbar. -/
 theorem epgFristWieAnspruch :
     antragRechtzeitig argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ false false = some .ja ∧
     AustrianLawLean.EPG.Aufteilung.anspruchBleibt argKalender ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ true false = .ja ∧

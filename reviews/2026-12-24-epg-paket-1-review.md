@@ -150,3 +150,42 @@ Bau, Gate, Mutation, Webseite; die Trefferzahlen zu den Parallelbestimmungen; Vw
 17. (4) § 1: VfGH-Aufhebung nicht genannt.
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+Jeder Befund wurde am Normtext nachgeprüft (RIS: EPG §§ 14, 15, 24, 33, 38, 43, EheG §§ 55a, 95, 97, ABGB § 1356, MRG §§ 1, 12,
+Kundmachung BGBl. I Nr. 161/2017, Rechtssätze zu § 90 EheG). Alle 17 tragen; bei Befund 14 ist der vorgeschlagene Ersatztext
+selbst schief.
+
+1. `zulaessigWohnung` hat die Eingabe `gemeinsamesWE` und rechnet § 33 Abs 2 über `beiGemeinsamemWE`; § 33 Abs 1 gilt auch für den
+   Anteil (Lesart, als Wortlautfrage geführt, `epgWohnungGemeinsamesWE`). Die Frage nennt den Fall.
+2. Frage schränkt § 12 MRG auf die volle Geltung ein, nennt die Fälle und die Anzeige durch beide; der Satz rechnet mit
+   `MRG.Anwendungsbereich`. Genossenschaftswohnungen (§ 1 Abs 3 MRG) sind nicht eigens angesprochen.
+3. Satz gestrichen; Befund und Satzkommentar sagen, dass nur die Fristenden übereinstimmen.
+4. ‚Anders als bei Abs 2 und 3‘.
+5. Eingabe `ausschlussWirksam`; der Doc-Text nennt die Form nach § 40. Die Frage erwähnt den Ausschluss nicht.
+6. `formGewahrt` heißt `abs1StehtNichtEntgegen`; Doc-Text und Kopf nennen § 15 Abs 5. `EheG.AufteilungVertraege.formWirksam` nur im
+   Doc-Text (§ 55a Abs 2 EheG), Ergebnisse unverändert.
+7. Neu `wohnrechtWeitergebbar` mit `epgWohnrechtNichtWeitergebbar`.
+8. Begründung zu § 36 berichtigt.
+9. `epgSchuldWieEheg` beweist die Gleichheit mit den drei EheG-Funktionen allgemein (entfaltet die Definitionen); die Beispiele
+   heißen `epgSchuldAusspruchBeispiele`.
+10. `epgKindZaehltNicht` vergleicht bei gleichen Partner-Eingaben für alle Wertungen und zeigt den Unterschied beim Kindesbedarf.
+11. Keine Fehlerseite, keine Spannung mit Art; Wortlautfrage mit beiden Seiten, Frage gekürzt, Umbrüche gerichtet.
+12. ‚Solange offen ist, ob der Antrag missbräuchlich ist‘.
+13. ‚weder anerkannter noch gerichtlich geltend gemachter Teil‘.
+14. Die neue Z 1 nennt die Partnerschaftsfähigkeit sehr wohl (davor Geschäftsfähigkeit); weggefallen ist nur die fehlende
+    Einwilligung. So steht es jetzt im Kopf, nicht wie im Vorschlag.
+15. Bedingung aus RS0119988, § 1356 ABGB und der Wegfall von Z 2 und Z 3 ergänzt.
+16. Frage nennt die Regelung im Zusammenhang mit der Auflösung.
+17. Kopf nennt VfGH 4. 12. 2017, G 258-259/2017, Ablauf 31. Dezember 2018, BGBl. I Nr. 161/2017 (Kundmachung gelesen).
+
+Zusatzfrage 16: § 38 nennt die Nichtigerklärung nicht (am Text bestätigt, § 95 EheG nennt sie). Wortlautfrage in `EPG.Aufteilung`
+und bei `antragRechtzeitig`; kein Ergebnis geändert, die Nichtigerklärung wird nirgends im Ergebnis behauptet. Die Köpfe der acht
+neuen Module haben ein bis zwei Befund-Zeilen, Wortlautfragen als Aufzählung.
+
+Offen: ob § 87 Abs 2 EheG entsprechend gilt; ob § 33 Abs 1 beim Anteil gilt; Frist bei Nichtigerklärung; § 12 MRG bei
+gemeinnützigen Bauvereinigungen.
+
+Mutation (`-j 1`, geänderte Definitionen): `GerichtlicheAnordnungen` 31 gültige Mutanten, alle getötet; `Vereinbarungen` 20, alle
+getötet. `epgErsparnisse` und `epgSchuldenBestimmbar` haben keinen Mutanten, weil ihre Definitionen nur an das EheG weiterreichen.

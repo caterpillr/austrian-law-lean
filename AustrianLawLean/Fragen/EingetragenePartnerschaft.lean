@@ -4,6 +4,7 @@ import AustrianLawLean.EPG.Unterhalt
 import AustrianLawLean.EPG.Aufteilung
 import AustrianLawLean.EPG.GerichtlicheAnordnungen
 import AustrianLawLean.EPG.Kredithaftung
+import AustrianLawLean.MRG.Anwendungsbereich
 
 /-!
 # Fragen: Eingetragene Partnerschaft
@@ -96,22 +97,27 @@ theorem frage_aufteilung_frist :
 
 /-! ## Wohnung und Kredit -/
 
-open EPG.GerichtlicheAnordnungen in
+open EPG.GerichtlicheAnordnungen MRG.Anwendungsbereich in
 /-- **Frage:** Wir trennen uns als eingetragene Partner. Wer bekommt die Wohnung?
-    **Antwort:** Das können Sie zuerst selbst vereinbaren. Einigen Sie sich nicht, entscheidet auf Antrag das Gericht, wenn die
-    Wohnung in die Aufteilung fällt; den Antrag stellen Sie binnen eines Jahres nach Rechtskraft der Auflösung. Ist es eine
-    Eigentumswohnung oder ein Haus eines Partners oder beider, kann das Gericht zum Beispiel eine Miete für den anderen anordnen;
-    das Eigentum selbst überträgt es nur, wenn es anders nicht gerecht geht. Für eine gemietete Wohnung gibt es anders als bei
-    Eheleuten keine Befugnis des Gerichts, ohne Rücksicht auf den Mietvertrag den anderen Partner einzusetzen. Ein Mietrecht kann es nach den Erläuterungen nur mit Zustimmung des Vermieters übertragen. Im
-    Geltungsbereich
-    des Mietrechtsgesetzes kann aber der Hauptmieter, der auszieht, die Miete an den Partner abtreten, der in der Regel seit zwei
-    Jahren mit ihm dort wohnt, und muss das dem Vermieter anzeigen (§ 12 MRG). Praktischer Weg: Mietvertrag ansehen, die Lösung
-    schriftlich festhalten und sich beraten lassen. Annahmen: Stand 24. Dezember 2026, keine Dienstwohnung. -/
+    **Antwort:** Das können Sie zuerst selbst vereinbaren. Einigen Sie sich nicht, entscheidet auf Antrag das Gericht, wenn die Wohnung
+    in die Aufteilung fällt; den Antrag stellen Sie binnen eines Jahres nach Rechtskraft der Auflösung. Gehört die Wohnung oder das
+    Haus einem von Ihnen oder beiden, kann das Gericht zum Beispiel eine Miete für den anderen anordnen; das Eigentum überträgt es nur,
+    wenn es anders nicht gerecht geht. Bei gemeinsamem Wohnungseigentum kann es nur den Anteil übertragen, keine Miete anordnen.
+    Bei einer Mietwohnung sieht das EPG anders als bei Eheleuten nicht vor, dass das Gericht den anderen ohne Rücksicht auf den
+    Mietvertrag einsetzt; ob ein Gericht § 87 Abs 2 EheG entsprechend anwendet, ist nicht entschieden. Wo das Mietrechtsgesetz voll
+    gilt, kann der ausziehende Hauptmieter die Miete an den Partner abtreten, wenn dieser seit zwei Jahren mit dort wohnt, die
+    Wohnung mit ihm bezogen hat oder seit Begründung der Partnerschaft dort wohnt; beide müssen das dem Vermieter anzeigen (§ 12 MRG).
+    Bei vielen neueren Wohnungen und in Häusern mit höchstens zwei Wohnungen gibt es das nicht. Stand 24. Dezember 2026, keine
+    Dienstwohnung. -/
 theorem frage_epg_wohnung :
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .schuldrechtlich .ja = some .ja ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ true false false .eigentumUebertragen .ja = some .nein ∧
-    zulaessigWohnung ⟨2027, 1, 1⟩ false false false .eintritt .nein = none ∧
-    beiDrittemEigentum true false = false := by
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .schuldrechtlich .ja = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true false false false .eigentumUebertragen .ja = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .schuldrechtlich .nein = some .nein ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ true true false false .eigentumUebertragen .nein = some .ja ∧
+    zulaessigWohnung ⟨2027, 1, 1⟩ false false false false .eintritt .nein = none ∧
+    gilt (bereich {}) .abtretung12 = some true ∧
+    gilt (bereich { baubewilligungGebaeude := ⟨2008, 3, 1⟩ }) .abtretung12 = some false ∧
+    gilt (bereich { selbstaendigeObjekte := 2 }) .abtretung12 = some false := by
   decide
 
 open EPG.Kredithaftung in
@@ -119,7 +125,8 @@ open EPG.Kredithaftung in
     **Antwort:** Gegenüber der Bank zunächst ja, auch wenn Sie untereinander regeln, dass der andere zahlt. Stellen Sie beim Gericht
     innerhalb eines Jahres nach Rechtskraft der Auflösung den Antrag, Sie nur als Ausfallsbürgen zu belassen: Dann kann die Bank von Ihnen
     nur verlangen, was sie beim anderen trotz Exekution und Verwertung der Sicherheiten nicht bekommt, außer etwa bei dessen
-    Insolvenz. Voraussetzung ist, dass das Gericht oder Sie beide geregelt haben, wer intern zahlt. Praktischer Weg: Antrag zugleich
+    Insolvenz. Voraussetzung ist, dass das Gericht oder Sie beide im Zusammenhang mit der Auflösung (nicht schon im Voraus) geregelt haben,
+    wer intern zahlt. Praktischer Weg: Antrag zugleich
     mit dem Aufteilungsantrag stellen und die Frist notieren. Annahmen: Stand 24. Dezember 2026, Auflösung am 15. März 2027
     rechtskräftig, Frist nicht gehemmt. -/
 theorem frage_epg_kredit :

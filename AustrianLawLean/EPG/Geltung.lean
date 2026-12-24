@@ -40,12 +40,16 @@ Keine zwischen Wortlaut und Rechtsprechung (keine Rechtssätze).
 
 ## Befunde
 
-* **Kein Schadenersatz wie beim Verlöbnis (`epgVersprechenOhneKlage`):** Beim Eheverlöbnis bleibt nach § 46 ABGB der Ersatz des
-  wirklichen Schadens. § 3 EPG sagt nur, dass aus dem Versprechen nicht geklagt werden kann, ohne Vorbehalt; die Erläuterungen
-  lesen das auch für andere Ansprüche aus dem Versprechen so. Die §§ 45 und 46 ABGB nennt § 43 EPG nicht. Ansprüche aus anderen
-  Gründen (etwa Rückforderung eines Geschenks) regelt § 3 nicht.
-* **Vor 2019 nur gleichgeschlechtlich (`epgPaareImGeltungsbereich`):** Die Worte „gleichgeschlechtlicher Paare“ sind seit
-  1. Jänner 2019 weg. Eine eigene Übergangsregel für bestehende Partnerschaften enthält § 45 dazu nicht.
+* **Befund:** Aus dem Versprechen, eine Partnerschaft zu begründen, kann nicht geklagt werden; anders als beim Verlöbnis bleibt kein
+  Ersatzanspruch vorbehalten (`epgVersprechenOhneKlage`).
+* **Befund:** Bis Ende 2018 galt das Gesetz nur für gleichgeschlechtliche Paare, seit 2019 für alle (`epgPaareImGeltungsbereich`).
+
+Zum Versprechen: Die §§ 45 und 46 ABGB nennt § 43 EPG nicht. Ansprüche aus anderen Gründen (etwa Rückforderung eines Geschenks)
+regelt § 3 nicht.
+
+Zur Öffnung: Der Verfassungsgerichtshof hat die Worte „gleichgeschlechtlicher Paare“ in § 1 mit Erkenntnis vom 4. Dezember 2017,
+G 258-259/2017, mit Ablauf des 31. Dezember 2018 aufgehoben (Kundmachung BGBl. I Nr. 161/2017). Eine eigene Übergangsregel für
+bestehende Partnerschaften enthält § 45 dazu nicht.
 
 **Annahmen:** (1) `tag` ist der Tag, an dem die Frage gestellt wird. (2) Vor dem 1. Jänner 2010 gibt es keine eingetragene
 Partnerschaft; die Funktion antwortet dann nicht.

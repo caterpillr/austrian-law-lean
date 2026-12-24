@@ -35,7 +35,7 @@ Zur Parallelbestimmung § 61 EheG (61 Treffer, 30 gelesen, siehe `EheG.Verschuld
 * **OGH RS0057233** (`ECLI:AT:OGH0002:1971:RS0057233`, zu § 61 Abs 2 EheG): »Ein Antrag nach § 61 Abs 2 EheG kann als Rechtsmißbrauch sittlich nicht gerechtfertigt sein«.
 
 Einordnung: Ob der Antrag nach § 18 Abs 2 EPG ebenso rechtsmissbräuchlich sein kann, ist nicht entschieden; `rechtsmissbrauch`
-ist eine Wertung (Lesart der Übertragung), ohne festgestellten Missbrauch bleibt das Ergebnis offen.
+ist eine Wertung (Lesart der Übertragung): Solange offen ist, ob der Antrag missbräuchlich ist, bleibt das Ergebnis offen.
 
 ## Spannungen
 
@@ -43,13 +43,15 @@ Keine; zum EPG gibt es keine Rechtssätze zu § 18.
 
 ## Befunde
 
-* **Gleich wie § 61 EheG (`epgSchuldWieEheg`):** Abs 1, 2 und 3 entsprechen § 61 Abs 1 bis 3 EheG; anders sind nur die
-  Verweise (§ 15 Abs 2 und 3 statt §§ 50, 52 und 55).
-* **Abs 4 (`epgSchuldNachWillensmangel`):** Die Zählung des § 14 Abs 1 ist seit 2010 gleich, die Verweise auf die Z 1 bis 6
-  passen also. Die Fassung seit 1. Juli 2018 (BGBl. I Nr. 59/2017) spricht in Z 1 von der Partnerschaftsfähigkeit ohne die
-  Einwilligung des gesetzlichen Vertreters; Abs 2 Z 2 und Abs 3 sind aufgehoben. Anders als bei Abs 1 bis 3 braucht es keinen
-  Antrag.
-* **Von Amts wegen oder auf Antrag:** Abs 1 und 4 ohne Antrag, Abs 2 und 3 auf Antrag der beklagten Partei.
+* **Befund:** Bei Auflösung wegen eines Willensmangels wird schuldig erklärt, wer den Grund kannte oder die Täuschung oder Drohung
+  verübt hat oder davon wusste, auch ohne Antrag (`epgSchuldNachWillensmangel`).
+* **Befund:** Die übrigen Aussprüche entsprechen dem Eherecht; bei Abs 2 und 3 braucht es einen Antrag der beklagten Partei
+  (`epgSchuldWieEheg`).
+
+Zu Abs 4: Die Zählung des § 14 Abs 1 ist seit 2010 gleich, die Verweise auf die Z 1 bis 6 passen also. Die Fassung seit 1. Juli
+2018 (BGBl. I Nr. 59/2017) stellt in Z 1 auf die beschränkte Partnerschaftsfähigkeit ab (davor beschränkte Geschäftsfähigkeit) und
+nennt die fehlende Einwilligung des gesetzlichen Vertreters nicht mehr; Abs 2 Z 2 und Abs 3 sind aufgehoben. Anders als bei Abs 2
+und 3 braucht es keinen Antrag.
 
 **Annahmen:** (1) `lediglichAbs2`: die Partnerschaft wird allein nach § 15 Abs 2 aufgelöst. (2) Abs 4 wird je Partner geprüft;
 haben beide den Grund gekannt, erfüllen beide das Merkmal. (3) Vor dem 1. Jänner 2010 gibt es keine Partnerschaft.
@@ -62,7 +64,7 @@ haben beide den Grund gekannt, erfüllen beide das Merkmal. (3) Vor dem 1. Jänn
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 EPG (Ausspruch bei Auflösung ohne Verschuldensklage) | `epgSchuldWieEheg`, `epgSchuldNachWillensmangel`, `epgSchuldBeruecksichtigen`
+-- Modultabelle: § 18 EPG (Ausspruch bei Auflösung ohne Verschuldensklage) | `epgSchuldWieEheg`, `epgSchuldAusspruchBeispiele`, `epgSchuldNachWillensmangel`, `epgSchuldBeruecksichtigen`
 
 namespace AustrianLawLean.EPG.SchuldausspruchAndereGruende
 
@@ -109,8 +111,16 @@ def schuldigNachAbs4 (aufgeloestNach14 : Bool) (g : Willensmangel) (kannteGrund 
 def schuldBeruecksichtigen (begehrtNach14 begehrtNach15 rechtfertigtBegehren rechtfertigtSchuldantrag : Bool) : Option Bool :=
   if begehrtNach14 && begehrtNach15 && (rechtfertigtBegehren || rechtfertigtSchuldantrag) then some true else none
 
-/-- Abs 1 bis 3 antworten wie § 61 EheG, ab 2010; vor 2010 keine Antwort. -/
+/-- Abs 1 bis 3 rechnen mit den Funktionen zu § 61 EheG, Abs 2 ab 2010 (vorher keine Antwort). -/
 theorem epgSchuldWieEheg :
+    (∀ kw n k b, ausspruchAbs1 kw n k b = ausspruch61Abs1 (kw && n) k b) ∧
+    (∀ s l a r billig m, ausspruchAbs2 s l a r billig m =
+      if Datum.lt s ⟨2010, 1, 1⟩ then none else some (ausspruch61Abs2 s l a r billig m)) ∧
+    (∀ n a w, ausspruchAbs3 n a w = ausspruch61Abs3 false n a w) :=
+  ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ _ => rfl⟩
+
+/-- Die Aussprüche an Beispielen, mit den Grenztagen 2009 und 2010. -/
+theorem epgSchuldAusspruchBeispiele :
     ausspruchAbs1 true true true false = some .klaeger ∧ ausspruchAbs1 true true false true = some .beklagter ∧
     ausspruchAbs1 true true true true = none ∧ ausspruchAbs1 false true true false = none ∧
     ausspruchAbs1 true false true false = none ∧

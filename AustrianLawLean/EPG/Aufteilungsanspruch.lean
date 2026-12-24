@@ -26,7 +26,8 @@ Keine.
 
 ## Befunde
 
-* **Nur, soweit (`epgAnspruchNurSoweit`):** Ein noch nicht geltend gemachter Teil geht nicht über.
+* **Befund:** Vererbt, übertragen oder verpfändet werden kann nur der anerkannte oder gerichtlich geltend gemachte Teil; ein weder
+  anerkannter noch gerichtlich geltend gemachter Teil geht nicht über (`epgAnspruchNurSoweit`).
 
 **Annahmen:** (1) Geld in Cent; der anerkannte oder gerichtlich geltend gemachte Teil ist Eingabe. (2) Die Jahresfrist des § 38
 rechnet `EPG.Aufteilung`.

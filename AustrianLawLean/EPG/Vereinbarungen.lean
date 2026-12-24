@@ -38,16 +38,21 @@ Einordnung: Dass bei einer Errungenschaftswohnung eine Ausgleichszahlung möglic
 
 Keine zwischen Wortlaut und Rechtsprechung zum EPG (keine Entscheidung).
 
-**Wortlautfrage Errungenschaftswohnung:** siehe Einordnung oben (`epgAbweichungWohnung`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Errungenschaftswohnung.** § 40 Abs 2 nimmt die Wohnung aus; zum EheG lässt der OGH dennoch eine Ausgleichszahlung zu (1 Ob
+  95/24p). Für das EPG gibt das Modell `offen` (`epgAbweichungWohnung`).
 
 ## Befunde
 
-* **Kind zählt bei der Wohnung nicht (`epgKindZaehltNicht`):** Abs 3 nennt nur den anderen Partner, § 97 Abs 3 EheG auch ein
-  gemeinsames Kind.
-* **Drei Maßstäbe (`epgAbweichungWohnung`):** Nutzung der Wohnung nach dem Bedarf, übriges Gebrauchsvermögen und Ersparnisse nach
-  unbilliger Benachteiligung mit Unzumutbarkeit, die Zuordnung der Wohnung nie.
-* **Im Verfahren (`epgImVerfahren`):** Vereinbarungen im Zusammenhang mit Auflösung oder Nichtigerklärung sind form- und
-  abweichungsfrei nach Abs 1 bis 4.
+* **Befund:** Auch ein Kind, das die Wohnung braucht, ist anders als bei Eheleuten kein Grund, von der Vereinbarung über die Nutzung
+  abzuweichen (`epgKindZaehltNicht`).
+* **Befund:** Im Voraus braucht es für Erspartes und Wohnung einen Notariatsakt, sonst die Schriftform, und das Gericht weicht nur
+  unter engen Voraussetzungen ab (`epgFormDerVereinbarung`, `epgAbweichungWohnung`).
+
+Daneben zum Verfahren: Nach § 40 Abs 5 gelten die Abs 1 bis 4 nicht für Vereinbarungen im Zusammenhang mit Auflösung oder
+Nichtigerklärung. Für die gemeinsame Auflösung verlangt aber § 15 Abs 5 EPG (`NOR40192579`) eine „schriftliche Vereinbarung“ oder
+den Abschluss vor Gericht; das prüft `abs1StehtNichtEntgegen` nicht.
 
 **Annahmen:** (1) `geschlossen` ist der Tag der Vereinbarung; vor dem 1. Jänner 2010 gilt das EPG nicht. (2) Ein Notariatsakt
 erfüllt auch die Schriftform.
@@ -67,12 +72,15 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.EheG.AufteilungVertraege (Gegenstand Form Abweichung formWirksam abweichung97)
 
-/-- § 40 Abs 1 und 5 EPG: Ist die Vereinbarung der Form nach wirksam? `geschlossen`: Tag der Vereinbarung (`none`: vor 2010);
-    `imVerfahren`: im Zusammenhang mit Auflösung oder Nichtigerklärung geschlossen. Rechnet wie § 97 EheG.
+/-- § 40 Abs 1 und 5 EPG: Steht § 40 Abs 1 der Wirksamkeit der Vereinbarung nicht entgegen? Nur diese Frage: `some .ja` heißt,
+    die Form des Abs 1 ist gewahrt oder gilt nicht, nicht, dass die Vereinbarung wirksam ist. Für die gemeinsame Auflösung verlangt
+    § 15 Abs 5 EPG eine schriftliche Vereinbarung (dem Gericht vorgelegt) oder den Abschluss vor Gericht. `geschlossen`: Tag der
+    Vereinbarung (`none`: vor 2010); `imVerfahren`: im Zusammenhang mit Auflösung oder Nichtigerklärung geschlossen. Rechnet wie
+    § 97 EheG.
     * @key 20006586/p40/abs1/satz1
     * @key 20006586/p40/abs1/satz2
     * @key 20006586/p40/abs5 -/
-def formGewahrt (geschlossen : Datum) (imVerfahren : Bool) (g : Gegenstand) (f : Form) : Option Wertung :=
+def abs1StehtNichtEntgegen (geschlossen : Datum) (imVerfahren : Bool) (g : Gegenstand) (f : Form) : Option Wertung :=
   if Datum.lt geschlossen ⟨2010, 1, 1⟩ then none else some (formWirksam geschlossen imVerfahren g f)
 
 /-- § 40 Abs 2, 3 und 5 EPG: Darf das Gericht von der Vereinbarung abweichen? `nurNutzung`: es geht um die Nutzung der Wohnung;
@@ -92,18 +100,24 @@ def abweichen (geschlossen : Datum) (imVerfahren : Bool) (g : Gegenstand) (nurNu
 
 /-- Notariatsakt bei Ersparnissen und Wohnung, sonst Schriftform; vor 2010 keine Antwort. -/
 theorem epgFormDerVereinbarung :
-    formGewahrt ⟨2020, 1, 1⟩ false .ersparnisse .notariatsakt = some .ja ∧
-    formGewahrt ⟨2020, 1, 1⟩ false .ersparnisse .schriftlich = some .nein ∧
-    formGewahrt ⟨2020, 1, 1⟩ false .ehewohnung .schriftlich = some .nein ∧
-    formGewahrt ⟨2020, 1, 1⟩ false .uebrigesGebrauchsvermoegen .schriftlich = some .ja ∧
-    formGewahrt ⟨2020, 1, 1⟩ false .uebrigesGebrauchsvermoegen .muendlich = some .nein ∧
-    formGewahrt ⟨2010, 1, 1⟩ false .ehewohnung .notariatsakt = some .ja ∧
-    formGewahrt ⟨2009, 12, 31⟩ false .ehewohnung .notariatsakt = none := by decide
+    abs1StehtNichtEntgegen ⟨2020, 1, 1⟩ false .ersparnisse .notariatsakt = some .ja ∧
+    abs1StehtNichtEntgegen ⟨2020, 1, 1⟩ false .ersparnisse .schriftlich = some .nein ∧
+    abs1StehtNichtEntgegen ⟨2020, 1, 1⟩ false .ehewohnung .schriftlich = some .nein ∧
+    abs1StehtNichtEntgegen ⟨2020, 1, 1⟩ false .uebrigesGebrauchsvermoegen .schriftlich = some .ja ∧
+    abs1StehtNichtEntgegen ⟨2020, 1, 1⟩ false .uebrigesGebrauchsvermoegen .muendlich = some .nein ∧
+    abs1StehtNichtEntgegen ⟨2010, 1, 1⟩ false .ehewohnung .notariatsakt = some .ja ∧
+    abs1StehtNichtEntgegen ⟨2009, 12, 31⟩ false .ehewohnung .notariatsakt = none := by decide
 
-/-- Der Bedarf eines Kindes allein führt nach § 40 Abs 3 nicht zum Abweichen, nach § 97 Abs 3 EheG (Partner oder Kind) schon. -/
+/-- `abweichen` hat keine Eingabe für ein Kind: Bei gleichen Partner-Eingaben antwortet es bei der Nutzung der Wohnung wie § 97
+    Abs 3 EheG ohne Kindesbedarf. Braucht nur das Kind die Wohnung, weicht danach allein das Gericht nach dem EheG ab. -/
 theorem epgKindZaehltNicht :
+    (∀ partner verschlechterung : Wertung,
+      abweichen ⟨2020, 1, 1⟩ false .ehewohnung true false .nein .nein partner verschlechterung =
+        some (abweichung97 ⟨2020, 1, 1⟩ false .ehewohnung true false .nein .nein (Wertung.oder partner .nein) verschlechterung)) ∧
     abweichen ⟨2020, 1, 1⟩ false .ehewohnung true false .nein .nein .nein .nein = some .keinAbweichen ∧
-    abweichung97 ⟨2020, 1, 1⟩ false .ehewohnung true false .nein .nein (Wertung.oder .nein .ja) .nein = .abweichen := by decide
+    abweichung97 ⟨2020, 1, 1⟩ false .ehewohnung true false .nein .nein (Wertung.oder .nein .ja) .nein = .abweichen := by
+  refine ⟨fun p v => ?_, by decide, by decide⟩
+  cases p <;> cases v <;> decide
 
 /-- Nutzung nach Bedarf oder Verschlechterung, sonst unbillig und unzumutbar; Zuordnung der Wohnung nie; die Errungenschaftsfrage
     ist offen. -/
@@ -118,9 +132,9 @@ theorem epgAbweichungWohnung :
     abweichen ⟨2010, 1, 1⟩ false .ersparnisse false false .ja .ja .nein .nein = some .abweichen ∧
     abweichen ⟨2009, 12, 31⟩ false .ersparnisse false false .ja .ja .ja .ja = none := by decide
 
-/-- Abs 5: Im Verfahren geschlossene Vereinbarungen kennen weder Form noch Abweichen nach Abs 1 bis 4. -/
+/-- Abs 5: Bei Vereinbarungen im Zusammenhang mit dem Verfahren stehen Abs 1 und das Abweichen nach Abs 2 bis 4 nicht entgegen. -/
 theorem epgImVerfahren :
-    formGewahrt ⟨2020, 1, 1⟩ true .ersparnisse .muendlich = some .ja ∧
+    abs1StehtNichtEntgegen ⟨2020, 1, 1⟩ true .ersparnisse .muendlich = some .ja ∧
     abweichen ⟨2020, 1, 1⟩ true .ersparnisse false false .ja .ja .ja .ja = some .keinAbweichen := by decide
 
 end AustrianLawLean.EPG.Vereinbarungen

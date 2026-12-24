@@ -57,6 +57,14 @@ Aufteilungsantrag, je 0 Treffer. Kommentare sind nicht eingesehen. Das Modell re
 Folgerung aus dem gleichen Wortlaut**, keine Entscheidung zum EPG. Dasselbe gilt für die Hemmung oder Unterbrechung nach § 1497
 ABGB (zu § 95 EheG OGH RS0034613): Ist sie behauptet, ist das Ergebnis nach dem Jahr offen.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Frist bei Nichtigerklärung.** § 24 Abs 1 teilt auch bei Nichtigerklärung auf; § 38 nennt anders als § 95 EheG (`NOR12024836`: „Scheidung,
+  Aufhebung oder Nichtigerklärung“) nur die Rechtskraft der Auflösung. Ob die Jahresfrist auch dann läuft, sagt der Wortlaut nicht.
+  `anspruchBleibt` rechnet für die Auflösung.
+
 ## Befunde
 
 * **Keine Ausnahme für das Kind bei der Wohnung (`ohne_kindesbedarf`, `epg_nicht_weiter_als_eheg`,
