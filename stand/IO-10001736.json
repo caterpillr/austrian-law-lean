@@ -222,7 +222,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Lohnpfaendung.lean",
         "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/IO/Insolvenzforderungen.lean"
+        "AustrianLawLean/IO/Insolvenzforderungen.lean",
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
       ],
       "notiz": "nur Abs 9 zitiert (Tilgungsplan für Verbraucher)"
     },
@@ -1116,8 +1117,10 @@
         "AustrianLawLean/IO/AnfechtungKrise.lean",
         "AustrianLawLean/IO/AufhebungWirkungen.lean",
         "AustrianLawLean/IO/AussonderungSondermasse.lean",
+        "AustrianLawLean/IO/Bekanntmachung.lean",
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean",
         "AustrianLawLean/IO/Masseforderungen.lean"
       ]
     },
@@ -1132,8 +1135,11 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Anfechtungsanspruch.lean",
+        "AustrianLawLean/IO/Bekanntmachung.lean",
+        "AustrianLawLean/IO/Entlohnung.lean",
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
-        "AustrianLawLean/IO/Insolvenzgericht.lean"
+        "AustrianLawLean/IO/Insolvenzgericht.lean",
+        "AustrianLawLean/IO/Sicherung.lean"
       ]
     },
     {
@@ -1557,7 +1563,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Kostendeckung.lean"
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
       ]
     },
     {
@@ -1570,7 +1577,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Kostendeckung.lean"
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ],
+      "historisch": [
+        "NOR40021805"
       ]
     },
     {
@@ -1583,7 +1594,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Kostendeckung.lean"
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
       ]
     },
     {
@@ -1636,6 +1648,586 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72c",
+      "dokumentnummer": "NOR12039491",
+      "hash": "sha256:da396493ea027f4095b805c056b722b13b6026661560a983b6cbeff7f33a99ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72b",
+      "dokumentnummer": "NOR40118454",
+      "hash": "sha256:fa12a0ddec1d1e33ec215795c34137cdf9478e0fbea5e88e6f242a0fa9811043",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40194583",
+      "hash": "sha256:2c2a338bf959e473c1967fa69110149ea9ae5274665684c7f135d3622261b358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean",
+        "AustrianLawLean/IO/Entlohnung.lean",
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40118010",
+      "hash": "sha256:4949f4bf6aebf2330733d89510b6bfe3cb7089820f603317f7cee832ab8909a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "NOR40118459",
+      "hash": "sha256:4a4862ea201f589e5fae92e97420ce55b4887387e774c1525a44036694de2241",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40193974",
+      "hash": "sha256:f8c45f7ebd7df961e6cdcc53c8a8d7d12075abd9013b8e7ddac55aeeffaeffbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ],
+      "historisch": [
+        "NOR40118455"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40222709",
+      "hash": "sha256:853b24f1bc3f5670644e8c352d120736ea66bb1f26e4d5c0eb39cdca82a9e0ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ],
+      "historisch": [
+        "NOR40117936"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40236979",
+      "hash": "sha256:d39bad530debec02cb85b012c72f4ac7dda2de2ae15d397ac0c2fc04dc082b7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR40236980",
+      "hash": "sha256:48df57c3a26e58862d53c3181a7e8dbd1c2014451469e4cf5c77292eeaa94daf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean",
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "NOR40117935",
+      "hash": "sha256:1d788d0253e872e48244ce480f0a025b2fcae544fa82619061d6f4ac929dac07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40118456",
+      "hash": "sha256:ecb6bd6455611b6ac546993d2883a665b12be767fc449756a34f9633a07cf626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40118457",
+      "hash": "sha256:9ffffccf8d0e9ab0cef0237486e422e109df3e4a5981e88e457c9fce4e3f7efd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40118460",
+      "hash": "sha256:ca39193ad00d16ee42439b92bdd35bacaf653e64595c5a3a8deff8fb6b5d7754",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "256",
+      "dokumentnummer": "NOR40194063",
+      "hash": "sha256:69349becd6ba7e699e574c2cb02fe1706419c593fa2e5b98152fd2faeb645f9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "257",
+      "dokumentnummer": "NOR40194065",
+      "hash": "sha256:bf6a159ce4f6c681dfdbec40bdc01ed8bef564949759eb71aeeca5c482c2684e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "260",
+      "dokumentnummer": "NOR40194070",
+      "hash": "sha256:823e66f926b6088ee31323cc9c3ca83a255a7876bf56b4e961ff7375bca14dc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40236933",
+      "hash": "sha256:bc7277720107f75065e49980a7d26f901164cd3b2aec2793dc10277086c209f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ],
+      "historisch": [
+        "NOR40117934"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40236934",
+      "hash": "sha256:61600585a9a7fa6bc0ae09914083c77d4c671a43680e50a0277324ff49aba827",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "80a",
+      "dokumentnummer": "NOR40118461",
+      "hash": "sha256:3337e258734319a95c574d04fea2e36c7fcb2c6ebe67a8077ef0060e3a2f9fd4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40118472",
+      "hash": "sha256:a35eb537bdbacf59d1a4c12845f233a14bbdeb66a6d33aece15668bdb58c960c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "80b",
+      "dokumentnummer": "NOR40236935",
+      "hash": "sha256:b54f7a8c53120b54bcdb92048e31e10881d25158f09db1418770128c02ae9b1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ],
+      "historisch": [
+        "NOR40118462"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40236938",
+      "hash": "sha256:5c31a9dace3f53e8e1386ddbc1c83bf786697eb008732e8c86d7118248e0034f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40236939",
+      "hash": "sha256:cf302e9a0cb1f57ca994250ddcc86f841cdef57dafa27e727399db799963bd71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40236942",
+      "hash": "sha256:2c9ad46c5cbb59916ca42b5290c5ed0f3ac8bf13a821aa1cf9add8eff09dc195",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean",
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40237144",
+      "hash": "sha256:93c3439b2e1702100fba093cdf9f9cfe574ec3a12df109e10009b5abd3a1894f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ],
+      "historisch": [
+        "NOR40117937",
+        "NOR40214126"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "81a",
+      "dokumentnummer": "NOR40117938",
+      "hash": "sha256:6b767c3b53d5d840660caa293e91722fb2ae8dfeff6845a10eeccc511f39d843",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40118011",
+      "hash": "sha256:e5c2a1935134d52e3e9a8f54c465da5d6547b694b4a3998b378fad6ba4bc989e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean",
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40118469",
+      "hash": "sha256:42aef3190c84d29da667495c7fcf442d715b08d2858c49448b7001010de1cfdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40181497",
+      "hash": "sha256:51659062ace627da0f66815cc7fcb74d951a4a8d9e7992feaba1034e3287d8fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean",
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40236936",
+      "hash": "sha256:b24d1c1da5ce11c6095a36b49bd38a0d5fdd940f1d755de60e61e27f4f71815e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40236937",
+      "hash": "sha256:1c22c3f1912d515525dea3a767b6fbb8c88e887d1ea9712317dbc1e2e013108e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "123b",
+      "dokumentnummer": "NOR40118030",
+      "hash": "sha256:a922af8393d7709cebae6dcdd5f89a19e8665402c1344a4b495242fd4ecded12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "82b",
+      "dokumentnummer": "NOR40118465",
+      "hash": "sha256:8481ec9884aba7af6e0b852772cfe20789024dd15c777770a8299c0336a46f21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "82d",
+      "dokumentnummer": "NOR40118467",
+      "hash": "sha256:00628ffc280e985117892bb51e488b2b9605e191354ac2f7be797316a0038be1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "125a",
+      "dokumentnummer": "NOR40118499",
+      "hash": "sha256:5583a640e2d0864165e719353b8759736a04aa05bdf301cf0a94496d0cdabde5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40193976",
+      "hash": "sha256:42902bc53b15a886d0bc90cc61a74f13764bd86ce82d3dca638ce354a6d400e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ],
+      "historisch": [
+        "NOR40117939"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "82a",
+      "dokumentnummer": "NOR40193977",
+      "hash": "sha256:a8772e44e758af25c222eddc80104868987233d3f1a633901c561d96201e2a57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ],
+      "historisch": [
+        "NOR40118464"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "87a",
+      "dokumentnummer": "NOR40193979",
+      "hash": "sha256:563295ff3c438aad71da5885c1778f3a5a69109594c11e42633ab79e932f502e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ],
+      "historisch": [
+        "NOR40118473"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "82c",
+      "dokumentnummer": "NOR40193981",
+      "hash": "sha256:dc83d868e9f5cd492db13022e51ecbc226ba0e3a62177784a07aca5ef5ea19e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ],
+      "historisch": [
+        "NOR40118466"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR40194013",
+      "hash": "sha256:68cfe811e81410b035d6d22c2c973dfd1664e215d3b9ef7eb7a69fb64ba09321",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40236966",
+      "hash": "sha256:874230791c416ea495dc2e81c67f1dc67ddf8f67ac9c6498a0a83cb024cec64e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40118474",
+      "hash": "sha256:ba11317404c7483bda23cb219e5940e614fb4de74ad431b34afe94d748b655ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
       ]
     }
   ],
@@ -2835,6 +3427,358 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §72a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §72b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §72c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §72d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/KostenvorschussOrgane.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §73",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §78",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §78a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Sicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §74",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §75",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §77",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §77a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §79",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §74",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Bekanntmachung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §80",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §80a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §80b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §85",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §86",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §87",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §80",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §80",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §81",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §81a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §83",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §84",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §81",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §81a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §83",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §81",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §87a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §82",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Entlohnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §88",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §88",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §88",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerausschuss.lean"
       ]
     }
   ]

@@ -18,9 +18,10 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 91 (`NOR40
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 88 1/8; VwGH: § 88 0/3 (nicht ausgewertet); VfGH: § 88 2/0. Alle Rechtssätze der Justiz sind gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. 8 Ob 60/18h, 8 Ob 97/10p und 8 Ob 281/01h sind im Volltext gelesen.
 
-* **OGH 8 Ob 281/01h, RS0116022** (zur KO, 2001): Zahl und Mitglieder bestimmt das Gericht »nach freiem Ermessen«. Einzelne Gläubiger haben nur ein Vorschlagsrecht, kein Recht auf einen Sitz und kein Rekursrecht. Eine Erweiterung ist bis sieben Mitglieder zulässig, wenn sie tunlich ist.
-* **OGH 8 Ob 97/10p, RS0126390** (zur KO, zuletzt 2024): Die Enthebung eines Mitglieds kann nur die Gläubigerversammlung beantragen; alle anderen, auch der Schuldner, »können eine solche Maßnahme nur anregen«.
+* **OGH 8 Ob 281/01h, RS0116022** (zur KO, 2002, zuletzt 2024): Zahl und Mitglieder bestimmt das Gericht »nach freiem Ermessen«. Einzelne Gläubiger haben nur ein Vorschlagsrecht; das Gericht ist daran »in keiner Weise gebunden«, und ein Rekursrecht gibt es nicht. Eine Erweiterung ist bis sieben Mitglieder zulässig, wenn sie tunlich ist.
+* **OGH 8 Ob 97/10p, RS0126390** (zur KO, 2010, zuletzt 2024): Die Enthebung eines Mitglieds kann nur die Gläubigerversammlung beantragen; alle anderen, auch der Schuldner, »können eine solche Maßnahme nur anregen«.
 * **OGH 8 Ob 60/18h, RS0132102** (2018): Auch die Enthebung eines Mitglieds muss »zwingend« öffentlich bekannt gemacht werden.
+* **VfGH G 46/2022 ua:** Der Antrag eines Beteiligten, unter anderem § 88 IO aufzuheben, ist im Insolvenzverfahren unzulässig.
 
 **Materialien** (Auslegungshilfe): ErläutRV 988 BlgNR XXI. GP: Der Ausschuss ist beim Verkauf des Unternehmens seit 2002 immer nötig, weil es Fälle gab, in denen Unternehmen planmäßig schuldenfrei an die eigene Familie übertragen wurden.
 
