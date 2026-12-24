@@ -15,7 +15,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean",
+        "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
       ],
       "land": "Tirol"
     },
