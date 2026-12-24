@@ -669,6 +669,7 @@ import AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
 import AustrianLawLean.BPGG.UebergangBis1999BPGG
 import AustrianLawLean.BPGG.UebergangLaenderBPGG
 import AustrianLawLean.BPGG.UebergangNovellenBPGG
+import AustrianLawLean.BPraesWG.Briefwahl
 import AustrianLawLean.BPraesWG.Ergebnis
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
