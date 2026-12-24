@@ -113,12 +113,13 @@ Parameter `stimmberechtigt`, ebenso die Anwesenheit bei der Tagsatzung.
 
 ## Nicht modelliert
 
-* Vorprüfung (§ 142: Ermessen des Gerichts), Inhalt des Plans im Einzelnen (§§ 149 bis 151), Bestätigung
-  (§§ 152 ff), Wirkung des Sanierungsplans (§ 156), Wiederaufleben, Minderheitsrechte und Stimmrechte im
-  Einzelnen (§ 93), Berechnung der Quote (Barquote, Gläubigerliste), Sanierungsverwalter und Rechte im
-  Vierten Teil (§§ 171 ff), Sanierungsverfahren ohne Eigenverwaltung nach dem Dritten Teil im Detail,
-  Unzulässigkeit Z 4 bis 6 nur als Parameter, Insolvenzverfahren über das Vermögen natürlicher Personen
-  (siehe `Schuldenregulierung`, Zahlungsplan).
+* In eigenen Modulen: Antrag, Unzulässigkeit Z 2 und 6 im Einzelnen und Vorprüfung (§§ 140 bis 142,
+  `IO.SanierungsplanAntrag`), Ablauf der Tagsatzung und nahe Angehörige (§§ 143 bis 148a,
+  `IO.SanierungsplanTagsatzung`), Inhalt (§§ 149 bis 151, `IO.SanierungsplanInhalt`), Bestätigung (§§ 152 bis
+  155, `IO.SanierungsplanBestaetigung`), Wirkung (§§ 156, 156c, `IO.SanierungsplanWirkung`), Verzug
+  (§§ 156a, 156b, `IO.SanierungsplanVerzug`), Überwachung (§§ 157 ff, `IO.SanierungsplanUeberwachung`),
+  Stimmrecht (§ 93, `IO.Glaeubigerversammlung`), Zahlungsplan (`IO.Schuldenregulierung`).
+* Unzulässigkeit Z 4 und 5 nur als Parameter, Rechte des Sanierungsverwalters (§§ 171 ff).
 
 Keine Rechtsauskunft. Siehe README.
 -/

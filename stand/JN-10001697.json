@@ -1651,7 +1651,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JN/Verlassenschaftszustaendigkeit.lean"
+        "AustrianLawLean/JN/Verlassenschaftszustaendigkeit.lean",
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
       ]
     },
     {
