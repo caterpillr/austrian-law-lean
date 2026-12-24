@@ -52,8 +52,8 @@ fehlende Information; eine frühere verlängert ohnehin nicht. Der Satz gilt fü
 
 ### 3. (Klasse 4) Kopf, `## Befunde`, falscher Satzverweis
 
-Zeile 94: „Ein Ende am Samstag verlängert auf den Montag (`grenze_samstag`)“ steht im Punkt zu den sechs Wochen.
-`grenze_samstag` zeigt nur das Ende der 14 Tage. Den Samstag an Tag 42 zeigt `ohne_info_sechs_wochen`.
+Zeile 94: „Ein Ende am Samstag verlängert auf den Montag (`samstag_als_fristende`)“ steht im Punkt zu den sechs Wochen.
+`samstag_als_fristende` zeigt nur das Ende der 14 Tage. Den Samstag an Tag 42 zeigt `ohne_info_sechs_wochen`.
 
 ### 4. (Klasse 4) Docstring von `Ergebnis.offen`
 
@@ -93,3 +93,5 @@ Tage gelten.
 | 3 (Verweis im Befund) | Verweist auf `ohne_info_sechs_wochen` für Tag 42. |
 | 4 (Docstring `Ergebnis.offen`) | Neu formuliert. |
 | 5 (`CORRECTIONS.md`) | Tag 35 und 36 waren vorher beide `offen`. |
+
+Der Satz zum Samstag heißt inzwischen `samstag_als_fristende` (der frühere Name war in einem anderen Modul schon vergeben).
