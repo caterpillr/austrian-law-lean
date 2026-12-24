@@ -192,7 +192,7 @@ Parameter. Stütze im inländischen Recht: OGH 4 Ob 68/18f (ohne weitere Beurtei
 
 ## Nicht modelliert
 
-* Der Inhalt der einzelnen Ziffern des Anhangs (nur ihre Nummer und ihre Zuordnung zu irreführend oder aggressiv).
+* Der Inhalt der einzelnen Ziffern des Anhangs: siehe `UWG.SchwarzeListe` (hier nur ihre Nummer und ihre Zuordnung zu irreführend oder aggressiv).
   § 2 Abs 3 bis 5 und 6a bis 6c rechnet `UWG.Irrefuehrung`, § 2 Abs 7 `UWG.VergleichUndMedien`.
 * @nicht-modelliert p1/t1: Redaktionelle Anmerkung des RIS, kein Normtext.
 * @nicht-modelliert p1/abs4/satz1: Einleitung der Begriffsbestimmungen, siehe `UWG.Irrefuehrung`.

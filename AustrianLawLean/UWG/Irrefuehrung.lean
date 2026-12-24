@@ -48,7 +48,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 2 736 (Justiz), davon § 2 Abs 3 13, 
 
 * @nicht-modelliert p1/abs4/z1-11, p1/abs4/z13, p1/abs4/z15-17: Begriffe ohne eigene Rechtsfolge; sie sind Eingaben oder im Text der Eingaben erklärt.
 * @nicht-modelliert p1/abs6: Vorrang besonderer Regeln des Unionsrechts; welche das sind, sagt der Absatz nicht.
-* Der Anhang (schwarze Liste) mit den Verboten zu Siegeln und allgemeinen Umweltaussagen.
+* Der Anhang (schwarze Liste) mit den Verboten zu Siegeln und allgemeinen Umweltaussagen: siehe `UWG.SchwarzeListe`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

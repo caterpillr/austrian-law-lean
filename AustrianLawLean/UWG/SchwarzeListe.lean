@@ -22,13 +22,13 @@ Abfrage am 25. Dezember 2026 nach Norm: Anhang 17 (Justiz), VwGH 0, VfGH 1. Alle
 * **OGH RS0125907:** Ein »reines Testergebnis« verstehen Kunden regelmäßig nicht als behördliche Genehmigung.
 * **OGH RS0126196** (Z 10): Es muss »als Besonderheit des Angebots präsentiert werden«, also als etwas, was andere nicht bieten.
 * **OGH RS0143751** (Z 11): Bezahlte Werbung im redaktionellen Teil ist »jedenfalls unlauter«, wenn das nicht eindeutig hervorgeht.
-* **OGH 4 Ob 102/21k** (Z 20), Rn 24 und 25: Als Kosten gelten auch »vergütungspflichtige Folgeverpflichtungen (zB kostenpflichtige Abonnements, Mitgliedschaften)« und entgeltliche Vertragsbindungen.
+* **OGH 4 Ob 102/21k** (Z 20), Rn 24: Als Kosten gelten auch »vergütungspflichtige Folgeverpflichtungen (zB kostenpflichtige Abonnements, Mitgliedschaften)« und entgeltliche Vertragsbindungen.
 * **OGH 4 Ob 76/24s** (Z 20), Rn 27: Ergibt der Gesamteindruck, dass die Leistung »gerade nicht „gratis, umsonst oder kostenfrei“ für den Umworbenen ist, liegt kein Verstoß vor«. **RS0135297:** Eine »nachträgliche Aufklärung« beseitigt den Verstoß nicht, wenn schon der Blickfang gratis verspricht.
 * **OGH RS0127113** (Z 26): Auch Drucksachen fallen darunter, nicht nur Telefon und E-Mail. **RS0127114:** Nötig ist »eine zumindest wiederholte Anwerbung«, und dass der Werbende wusste oder wissen musste, dass sie unerwünscht ist.
 * **OGH RS0128245** (Z 28): Kinder sind »jedenfalls minderjährige unter vierzehn Jahren«. **RS0128246:** Ein Imperativ ist eine direkte Aufforderung. **RS0130876:** Sie muss »auf den Abschluss eines entgeltlichen Geschäfts gerichtet sein.« **RS0123823, RS0128919:** Werbung an Kinder ist sonst »nicht absolut unzulässig«.
 * **OGH RS0132105** (Z 29): Wie eine Zahlungsaufforderung zählt, wenn der Verbraucher widersprechen muss, »um die vom Unternehmer behauptete Zahlungspflicht abzuwenden.« **RS0132106:** Das kann »auch im Rahmen einer Geschäftsbeziehung« vorkommen.
 
-**Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu Z 2a: Ein Siegel braucht ein Zertifizierungssystem oder muss von staatlichen Stellen festgesetzt sein. ErläutRV 2338 BlgNR XXIV. GP zu Z 31: Verboten sind Gewinnspiele auch dann, wenn Verbraucher Kosten ‚auch etwa nur für Post- oder Telefongebühren zum Standardtarif‘ haben.
+**Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu Z 2a: Ein Siegel braucht ein Zertifizierungssystem oder muss von staatlichen Stellen festgesetzt sein. ErläutRV 2338 BlgNR XXIV. GP zu Z 31: Verboten sind Gewinnspiele auch dann, wenn Verbraucher Kosten ‚auch etwa nur für Post- oder Telefongebühren zum Standardtarif‘ haben. ErläutRV 528 zu Z 23g: „falsch“ hat ‚auch eine subjektive Komponente‘.
 
 ## Befunde
 
@@ -41,7 +41,7 @@ Abfrage am 25. Dezember 2026 nach Norm: Anhang 17 (Justiz), VwGH 0, VfGH 1. Alle
 
 * **Z 2a „oder nicht“:** Der Text verbietet wörtlich jedes Siegel, dem eines von beiden fehlt. Nach den Materialien genügt eines. Das Modell folgt den Materialien.
 * **Z 4b und 4c „gegenüber Verbrauchern“:** Diese Ziffern gelten nur für Werbung an Verbraucher. Wo eine Ziffer vom „Umworbenen“ spricht, verlangt das Modell das nicht.
-* **Z 23g „Falsche Behauptung“:** Ob der Unternehmer wissen muss, dass die Angabe falsch ist, sagt der Text nicht. Wusste er es nicht, antwortet das Modell `offen`.
+* **Z 23g „Falsche Behauptung“:** Der Text sagt nicht, ob der Unternehmer wissen muss, dass die Angabe falsch ist. Nach den Materialien muss er es wissen. Nach Erwägungsgrund 20 der Richtlinie (EU) 2024/825 ist beim Hersteller davon auszugehen; ein Verkäufer soll sich auf zuverlässige Angaben des Herstellers verlassen. Das Modell folgt dem. Eine falsche Angabe kann trotzdem nach § 2 irreführend sein.
 * **Z 28 „Kinder“:** Unter 14 Jahren steht das fest; von 14 bis 17 antwortet das Modell `offen`, ab 18 `nein`.
 * **Z 32** schützt Hotels, nicht Verbraucher. Sie gilt auch für Verträge aus der Zeit davor (§ 44 Abs 10).
 
@@ -68,7 +68,7 @@ namespace AustrianLawLean.UWG.SchwarzeListe
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
-open AustrianLawLean.UWG.Geschaeftspraktik (Ziffer Praktik anhang einordnung)
+open AustrianLawLean.UWG.Geschaeftspraktik (Ziffer Praktik Einordnung anhang einordnung)
 open AustrianLawLean.UWG.Irrefuehrung (novelle2022 novelle2026 allgemeineUmweltaussage zertifizierungssystem)
 
 /-- Eine Praktik, geprüft an einer Ziffer des Anhangs. Die Angaben sind die Voraussetzungen dieser Ziffer. -/
@@ -127,7 +127,7 @@ inductive Fall where
   | gratis (alsGratis kosten unvermeidbar : Wertung)
   /-- Z 21: Werbung mit Rechnung oder Zahlungsaufforderung, als hätte man schon bestellt. -/
   | rechnungBeigelegt (rechnung unrichtigerEindruck : Wertung)
-  /-- Z 22: Der Händler gibt sich als Verbraucher aus oder verschweigt, dass er Händler ist. -/
+  /-- Z 22: Der Händler gibt sich als Verbraucher aus oder erweckt den Eindruck, privat zu handeln. -/
   | alsPrivater (istHaendler eindruckPrivat : Wertung)
   /-- Z 23: Kundendienst gebe es auch in einem anderen Mitgliedstaat als dem des Verkaufs. -/
   | kundendienst (eindruck unrichtig : Wertung)
@@ -143,7 +143,7 @@ inductive Fall where
   | unnoetigesUpdate (alsNotwendig nurFunktionen : Wertung)
   /-- Z 23f: Werbung an Verbraucher für eine Ware, in die etwas eingebaut ist, das ihre Haltbarkeit begrenzt. `infos`: Er hat Informationen über das Merkmal und seine Wirkung. -/
   | begrenzteHaltbarkeit (werbung begrenzendesMerkmal infos : Wertung)
-  /-- Z 23g: Er behauptet gegenüber Verbrauchern eine bestimmte Haltbarkeit. `wusste`: Er wusste, dass sie nicht stimmt. -/
+  /-- Z 23g: Er behauptet gegenüber Verbrauchern eine bestimmte Haltbarkeit. `wusste`: Er wusste, dass sie nicht stimmt. Beim Hersteller ist davon auszugehen (Erwägungsgrund 20 der Richtlinie (EU) 2024/825). -/
   | falscheHaltbarkeit (behauptet unrichtig wusste : Wertung)
   /-- Z 23h: Er stellt Verbrauchern eine Ware als reparierbar dar. -/
   | reparierbar (dargestellt istReparierbar : Wertung)
@@ -221,7 +221,7 @@ def Fall.erfuellt : Fall → Wertung
   | .schaedlichesUpdate n v => und n v
   | .unnoetigesUpdate n f => und n f
   | .begrenzteHaltbarkeit w m i => und w (und m i)
-  | .falscheHaltbarkeit b u w => und b (und u (oder w .offen))
+  | .falscheHaltbarkeit b u w => und b (und u w)
   | .reparierbar d r => und d (nicht r)
   | .betriebsstoffe v n => und v (nicht n)
   | .fremdeErsatzteile b v h => oder (und b v) (und h (nicht b))
@@ -301,7 +301,7 @@ def gegenbeispiele : List Fall :=
    .ungepruefteBewertungen .nein .nein, .ungepruefteBewertungen .ja .ja, .gefaelschteBewertungen .nein .nein .nein .ja, .gefaelschteBewertungen .nein .nein .ja .nein,
    .schaedlichesUpdate .nein .ja, .schaedlichesUpdate .ja .nein, .unnoetigesUpdate .nein .ja, .unnoetigesUpdate .ja .nein,
    .begrenzteHaltbarkeit .nein .ja .ja, .begrenzteHaltbarkeit .ja .nein .ja, .begrenzteHaltbarkeit .ja .ja .nein,
-   .falscheHaltbarkeit .nein .ja .ja, .falscheHaltbarkeit .ja .nein .ja, .reparierbar .nein .nein, .reparierbar .ja .ja,
+   .falscheHaltbarkeit .nein .ja .ja, .falscheHaltbarkeit .ja .nein .ja, .falscheHaltbarkeit .ja .ja .nein, .reparierbar .nein .nein, .reparierbar .ja .ja,
    .betriebsstoffe .nein .nein, .betriebsstoffe .ja .ja, .fremdeErsatzteile .ja .nein .ja, .fremdeErsatzteile .nein .ja .nein,
    .festgehalten .nein, .hausbesuch .nein .ja .nein, .hausbesuch .ja .nein .nein, .hausbesuch .ja .ja .ja,
    .hartnaeckig .nein .ja .ja .nein, .hartnaeckig .ja .nein .ja .nein, .hartnaeckig .ja .ja .nein .nein, .hartnaeckig .ja .ja .ja .ja,
@@ -324,15 +324,22 @@ theorem uwg_liste_ab_wann :
 
 /-! ## Folge und einzelne Beispiele -/
 
-/-- Die Praktik für `Geschaeftspraktik.einordnung`: Steht der Punkt der Liste fest, trägt sie seine Ziffer. `sonst` ist die Prüfung nach den allgemeinen Regeln. -/
-def Fall.praktik (f : Fall) (tag : Datum) (sonst : Praktik) : Praktik :=
-  { sonst with anhangZiffer := if f.verboten tag = some .ja then some f.ziffer else none }
+/-- § 2 Abs 2 und § 1a Abs 3 und 4 mit den allgemeinen Regeln: Wie ist die Praktik an diesem Tag einzuordnen? `sonst` sind die Angaben für die Prüfung nach den allgemeinen Regeln. Steht nicht fest, ob die Ziffer greift, und kommt es darauf an, ist die Einordnung `offen`. -/
+def Fall.folge (f : Fall) (tag : Datum) (sonst : Praktik) : Einordnung :=
+  let mit := einordnung { sonst with anhangZiffer := some f.ziffer }
+  let ohne := einordnung { sonst with anhangZiffer := none }
+  match f.verboten tag with
+  | some .ja => mit
+  | some .offen => if mit = ohne then mit else .offen
+  | _ => ohne
 
-/-- Gefälschte Bewertungen sind jedenfalls irreführend, „Kauf mich!“ an Kinder ist jedenfalls aggressiv. Greift die Liste nicht, zählen die allgemeinen Regeln: Eine unrichtige Angabe, die zum Kauf bringt, ist irreführend. -/
+/-- Gefälschte Bewertungen sind jedenfalls irreführend, „Kauf mich!“ an Kinder ist jedenfalls aggressiv. Greift die Liste nicht, zählen die allgemeinen Regeln: Eine unrichtige Angabe, die zum Kauf bringt, ist irreführend. Ist strittig, ob die Ziffer greift, bleibt die Einordnung offen. -/
 theorem uwg_liste_folge :
     let t : Datum := ⟨2026, 12, 25⟩
-    einordnung ((Fall.gefaelschteBewertungen .ja .nein .nein .nein).praktik t {}) = .schwarzeListeIrrefuehrend ∧ einordnung ((Fall.kinder 9 .ja .ja).praktik t {}) = .schwarzeListeAggressiv ∧ einordnung ((Fall.bestpreis .ja .ja).praktik t {}) = .schwarzeListeBuchungsplattform ∧
-    einordnung ((Fall.gratis .nein .ja .nein).praktik t { unrichtigeAngabe := true, veranlasstEntscheidung := true }) = .irrefuehrend ∧ einordnung ((Fall.gratis .offen .ja .nein).praktik t { sonstWesentlichesFehlt := .nein }) = .keinTatbestandErfuellt := by
+    let harmlos : Praktik := { sonstWesentlichesFehlt := .nein }
+    (Fall.gefaelschteBewertungen .ja .nein .nein .nein).folge t harmlos = .schwarzeListeIrrefuehrend ∧ (Fall.kinder 9 .ja .ja).folge t harmlos = .schwarzeListeAggressiv ∧ (Fall.bestpreis .ja .ja).folge t harmlos = .schwarzeListeBuchungsplattform ∧
+    (Fall.gratis .nein .ja .nein).folge t { harmlos with unrichtigeAngabe := true, veranlasstEntscheidung := true } = .irrefuehrend ∧ (Fall.gratis .nein .ja .nein).folge t harmlos = .keinTatbestandErfuellt ∧ (Fall.gratis .offen .ja .nein).folge t harmlos = .offen ∧
+    (Fall.klimaneutral .ja .ja .ja).folge ⟨2026, 9, 26⟩ harmlos = .keinTatbestandErfuellt := by
   decide
 
 /-- „Klimaneutrales Produkt“ durch gekaufte Zertifikate ist seit 27. September 2026 verboten. Ein Betrieb, der über sich selbst sagt, was er ausgleicht, fällt nicht darunter. „Umweltfreundlich“ ohne Nachweis ist verboten. Ein Siegel, das sich eine Firma selbst ausstellt, auch. -/
@@ -349,10 +356,9 @@ theorem uwg_gratis :
     (Fall.gratis .ja .ja .nein).verboten t = some .ja ∧ (Fall.gratis .ja .ja .ja).verboten t = some .nein ∧ (Fall.gratis .nein .ja .nein).verboten t = some .nein ∧ (Fall.gratis .offen .ja .nein).verboten t = some .offen := by
   decide
 
-/-- „Hol dir das Spiel!“ an Kinder unter 14 ist verboten. Von 14 bis 17 ist es offen, an Erwachsene greift Z 28 nicht. Weiß der Hersteller nicht, dass seine Angabe zur Haltbarkeit falsch ist, ist Z 23g offen. -/
+/-- „Hol dir das Spiel!“ an Kinder unter 14 ist verboten. Von 14 bis 17 ist es offen, an Erwachsene greift Z 28 nicht. -/
 theorem uwg_kinderwerbung :
-    (Fall.kinder 13 .ja .ja).erfuellt = .ja ∧ (Fall.kinder 14 .ja .ja).erfuellt = .offen ∧ (Fall.kinder 17 .ja .ja).erfuellt = .offen ∧ (Fall.kinder 18 .ja .ja).erfuellt = .nein ∧ (Fall.kinder 14 .nein .ja).erfuellt = .nein ∧
-    (Fall.falscheHaltbarkeit .ja .ja .nein).erfuellt = .offen := by
+    (Fall.kinder 13 .ja .ja).erfuellt = .ja ∧ (Fall.kinder 14 .ja .ja).erfuellt = .offen ∧ (Fall.kinder 17 .ja .ja).erfuellt = .offen ∧ (Fall.kinder 18 .ja .ja).erfuellt = .nein ∧ (Fall.kinder 14 .nein .ja).erfuellt = .nein := by
   decide
 
 end AustrianLawLean.UWG.SchwarzeListe
