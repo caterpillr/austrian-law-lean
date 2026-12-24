@@ -152,10 +152,10 @@ def verjaehrtBis (jahr : Nat) : Datum := ⟨jahr + 3, 12, 31⟩
 /-- § 25 Abs 1 und 2: Ist der Ersatzanspruch am Tag `tag` verjährt? Bis zum 31. Dezember des dritten Folgejahres nein. Fällt
     dieser Tag auf einen freien Tag, ist bis zum nächsten Werktag `offen` (§ 903 ABGB ist nicht angeordnet, Lesart offen).
     Für grundbücherlich sichergestellte Ansprüche sagt § 25 nichts (`offen`), bei Hemmung oder Unterbrechung nach Abs 2 ist
-    das Ergebnis `offen`. Für Leistungen vor 2011 (§ 25 gilt seit 1. Jänner 2011) `none`. -/
+    das Ergebnis `offen`. Für Leistungen vor 2011 (§ 25 gilt seit 1. Jänner 2011) und für einen Tag vor dem Leistungsjahr `none`. -/
 def verjaehrt (grundbuecherlich hemmungOderUnterbrechung : Bool) (leistungsjahr : Nat) (tag : Datum) :
     Option Wertung :=
-  if leistungsjahr < 2011 then none
+  if leistungsjahr < 2011 || tag.jahr < leistungsjahr then none
   else if grundbuecherlich then some offen
   else
     let letzter := (verjaehrtBis leistungsjahr).toTag
@@ -221,7 +221,8 @@ theorem verjaehrung_grenze :
     verjaehrt false false 2028 ⟨2031, 12, 31⟩ = some nein ∧
     verjaehrt true false 2027 ⟨2040, 1, 1⟩ = some offen ∧
     verjaehrt false true 2027 ⟨2040, 1, 1⟩ = some offen ∧
-    verjaehrt false false 2010 ⟨2014, 1, 1⟩ = none := by
+    verjaehrt false false 2010 ⟨2014, 1, 1⟩ = none ∧
+    verjaehrt false false 2027 ⟨1999, 1, 1⟩ = none := by
   decide +kernel
 
 /-- § 25 Abs 1: Endet die Frist an einem Sonntag (31. Dezember 2028), so ist der nächste Werktag `offen`. -/
