@@ -206,7 +206,12 @@
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
         "AustrianLawLean/StPO/Diversion.lean",
-        "AustrianLawLean/StPO/Hinterbliebene.lean"
+        "AustrianLawLean/StPO/Hinterbliebene.lean",
+        "AustrianLawLean/FinStrG/GerichtErmittlung.lean"
+      ],
+      "historisch": [
+        "NOR40092943",
+        "NOR40153722"
       ]
     },
     {
@@ -4221,6 +4226,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/FinStrG/GerichtZustaendigkeit.lean",
         "AustrianLawLean/StPO/Nichtigkeitsgruende.lean"
       ]
     },
