@@ -1,10 +1,13 @@
 import AustrianLawLean.RATG.Tarif
+import AustrianLawLean.RATG.Bemessungsgrundlage
+import AustrianLawLean.RATG.Geltung
+import AustrianLawLean.RATG.Zuschlaege
 
 /-!
 # Fragen: Rechtsanwaltstarif
 
-Beispielfragen an das Modul zum Rechtsanwaltstarifgesetz (`RATG/Tarif.lean`, § 10 Z 1 und Z 1a RATG).
-Die Antworten gelten im Modell (siehe Dateikopf des Moduls). Keine Rechtsauskunft. Siehe README.
+Beispielfragen zum Rechtsanwaltstarifgesetz (§§ 2, 9, 10 und 15 RATG), Stand 24. Dezember 2026.
+Die Antworten gelten im Modell (siehe Dateiköpfe der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -37,5 +40,32 @@ open RATG.Tarif in
     nach § 26a Abs 8 Z 2 bis Ende 2033 in Kraft), sagt das Modell nicht (siehe Dateikopf). -/
 theorem frage_nach_2030 :
     fassung112Anwendbar ⟨2031, 2, 1⟩ = false := by decide
+
+/-! ## Was kostet der Anwalt? -/
+
+open RATG.Bemessungsgrundlage in
+/-- **Frage:** Ich klage für mein Kind 400 Euro Unterhalt im Monat ein, ohne Ende. Von welchem Betrag werden die Anwaltskosten
+    berechnet?
+    **Antwort:** Von einer Jahresleistung, also 4 800 Euro (§ 9 Abs 3 RATG). Bei Versorgungsrenten wäre es das Dreifache. Das ist
+    nur die Grundlage der Berechnung, nicht das Honorar. Fragen Sie vorher nach einem Kostenvoranschlag. -/
+theorem frage_kindesunterhalt_grundlage :
+    bewertung9 .kindesunterhalt (.neu (12 * 40000)) .unbefristet = .wert 480000 := by decide
+
+open RATG.Geltung in
+/-- **Frage:** Ich habe mit meinem Anwalt 5 000 Euro vereinbart, der Tarif ergäbe 3 000 Euro. Ich gewinne. Zahlt der Gegner die
+    5 000 Euro?
+    **Antwort:** Nein. Wenn die Vereinbarung wirksam ist, schulden Sie Ihrem Anwalt 5 000 Euro (§ 2 Abs 1 RATG), der Gegner ersetzt
+    aber nur den Tarif. Die 2 000 Euro Unterschied tragen Sie selbst. Ob und in welcher Höhe der Gegner überhaupt ersetzt, hängt
+    vom Ausgang ab. -/
+theorem frage_vereinbarung_und_gegner :
+    entgelt .parteiUndAnwalt (some ⟨500000, .ja⟩) 300000 = .vereinbart 500000 ∧
+      entgelt .kostenGegenGegner (some ⟨500000, .ja⟩) 300000 = .tarif 300000 := by decide
+
+open RATG.Zuschlaege in
+/-- **Frage:** Ich und zwei weitere Personen werden gemeinsam geklagt, ein Anwalt vertritt uns alle drei. Wird es teurer?
+    **Antwort:** Ja. Der Anwalt bekommt um 15 Prozent mehr (§ 15 RATG), auf Verdienst samt Einheitssatz. Sind das zum Beispiel
+    1 600 Euro, kommen 240 Euro dazu. Die Umsatzsteuer und Barauslagen sind hier nicht gerechnet. -/
+theorem frage_drei_beklagte :
+    zuschlagProzent 3 1 = some 15 ∧ streitgenossenzuschlag 3 1 100000 60000 false = .betrag 24000 := by decide +kernel
 
 end AustrianLawLean.Fragen.Rechtsanwaltstarif
