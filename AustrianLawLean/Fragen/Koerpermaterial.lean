@@ -24,8 +24,8 @@ theorem frage_vollblut_zahlung :
 open BSG.Spende in
 /-- **Frage:** Darf ich für eine Plasmaspende Geld bekommen, zum Beispiel 15 Euro?
 **Antwort:** Das ist offen. Einen Gewinn darf man Ihnen nicht geben, und ob Ihr Kostenersatz ein Gewinn ist, sagt das Gesetz
-nicht (§ 8 Abs 4 BSG 1999). Der Oberste Gerichtshof ließ es in einem Wettbewerbsstreit hingehen, 25 Euro pauschal je
-Plasmaspende für vertretbar zu halten (4 Ob 183/20w, Rn 11 bis 19). Der Betrag muss dabei zum wirklichen Aufwand passen (Rn 14
+nicht (§ 8 Abs 4 BSG 1999). In einem Wettbewerbsstreit hielt ein Gericht 25 Euro pauschal je Plasmaspende für
+vertretbar, und der Oberste Gerichtshof hat das nicht beanstandet (4 Ob 183/20w, Rn 11 bis 19). Der Betrag muss dabei zum wirklichen Aufwand passen (Rn 14
 und 18). Zusätzliche ‚Prämien‘ als Gewinn hatten die Gerichte davor verboten (Rn 4 bis 6). -/
 theorem frage_plasma_aufwand :
     ergebnis (beispiel .andere .offen 1500 false) = .offen := by decide
