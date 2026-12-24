@@ -12,7 +12,7 @@ LGBl Nr 69/2022), § 21 `LKT40019673`; für Gleichstellung, Anerkennung und Übe
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung von §§ 3 und 4 ab 9. August 2022 (LGBl Nr 69/2022, Art IV: „Dieses Gesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.“, Kundmachung 8. 8. 2022). Die Novelle LGBl Nr 51/2024 fügt nur § 21 an (Art XXI); ihr Inkrafttretenssatz steht
+Modelliert ist die Fassung von §§ 3 und 4 ab 9. August 2022 (LGBl Nr 69/2022, Art IV: in Kraft am Tag nach der Kundmachung vom 8. 8. 2022; gelesen in der Kundmachung, nicht in der Gesamtfassung). Die Novelle LGBl Nr 51/2024 fügt nur § 21 an (Art XXI); ihr Inkrafttretenssatz steht
 im PDF der Kundmachung nicht, das RIS-Feld „Inkrafttretensdatum“ des § 21 nennt 5. 7. 2024 (ein RIS-Feld, kein Gesetzestext).
 Frühere Fassungen (§ 3 bis 8. 8. 2022 `LKT40009554`, § 4 bis 8. 8. 2022 `LKT12004183`) sind nicht modelliert; `erteilungGeltend` gibt
 für einen Stichtag davor `offen` aus. Der Stichtag ist der Tag der Entscheidung (Erteilung), nicht der Antragstag.
