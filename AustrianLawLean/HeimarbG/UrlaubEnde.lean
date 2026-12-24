@@ -174,13 +174,14 @@ def klageImFenster (antritt klage : Datum) : Wertung :=
 /-- § 21 Abs 4 HeimarbG: Ist die Bekanntgabe „mindestens drei Monate“ vor dem Antritt erfolgt? Zwei Zählweisen: vorwärts (Bekanntgabe plus drei
     Monate nicht später als der Antritt) und zurückgerechnet (Antritt minus drei Monate, mit Klemmung am Monatsende). `ja`, wenn beide
     erfüllt sind und die Bekanntgabe nicht nach dem vorangehenden Werktag des zurückgerechneten Tages liegt; `nein`, wenn beide verfehlt sind;
-    sonst `offen` (Monatsende, oder der zurückgerechnete Tag ist ein Sonn- oder Feiertag). -/
+    sonst `offen` (Monatsende, oder der zurückgerechnete Tag ist ein Sonn- oder Feiertag). Für Tage vor 2000 rechnet das Modell nicht (`offen`). -/
 def bekanntgabeRechtzeitig (bekanntgabe antritt : Datum) : Wertung :=
   let j := if antritt.monat ≤ 3 then antritt.jahr - 1 else antritt.jahr
   let m := (antritt.monat + 8) % 12 + 1
   let zurueck : Datum := ⟨j, m, min antritt.tag (Datum.tageImMonat j m)⟩
   let vorwaerts := Datum.le (bekanntgabe.plusMonate 3) antritt
-  if vorwaerts && decide (bekanntgabe.toTag ≤ Fristende.vorangehenderWerktag (Fristende.argKalender .offen) zurueck.toTag) then .ja
+  if j < 2000 || bekanntgabe.jahr < 2000 then .offen
+  else if vorwaerts && decide (bekanntgabe.toTag ≤ Fristende.vorangehenderWerktag (Fristende.argKalender .offen) zurueck.toTag) then .ja
   else if vorwaerts || Datum.le bekanntgabe zurueck then .offen
   else .nein
 
