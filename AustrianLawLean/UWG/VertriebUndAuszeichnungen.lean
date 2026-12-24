@@ -85,7 +85,7 @@ structure Kundenvertrag where
 def Kundenvertrag.schneeball (v : Kundenvertrag) (geschaeftsbetrieb : Wertung) : Wertung :=
   und geschaeftsbetrieb (und v.unbedingtesEntgelt (und v.nurBeiNeuenAbnehmern v.gleicherVertrag))
 
-/-- „Zahle 500 Euro. Dein Gerät bekommst du, sobald du drei Freunde bringst, die dasselbe tun.“ -/
+/-- ‚Zahle 500 Euro. Dein Gerät bekommst du, sobald du drei Freunde bringst, die dasselbe tun.‘ -/
 def dreiFreunde : Kundenvertrag := ⟨.ja, .ja, .ja⟩
 
 /-- Der Vertrag mit den drei Freunden ist verboten. Bekommt man das Gerät auch ohne neue Kunden, ist er es nach § 27 nicht. -/
@@ -123,7 +123,7 @@ theorem uwg_schneeball_rueckforderung :
     * @key p28 -/
 def zufallsvertrieb (entgeltlich zufallUeberwiegt : Wertung) : Wertung := und entgeltlich zufallUeberwiegt
 
-/-- „Zahl 50 Euro, und das Los entscheidet, wer das Fahrrad bekommt“ ist verboten. Eine Verlosung, für die niemand zahlt, nicht. -/
+/-- ‚Zahl 50 Euro, und das Los entscheidet, wer das Fahrrad bekommt‘ ist verboten. Eine Verlosung, für die niemand zahlt, nicht. -/
 theorem uwg_verlosung : zufallsvertrieb .ja .ja = .ja ∧ zufallsvertrieb .nein .ja = .nein ∧ zufallsvertrieb .ja .nein = .nein := by
   decide
 

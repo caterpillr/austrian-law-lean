@@ -166,7 +166,7 @@ theorem uwg_ausverkauf_fristen :
     * @key p33a/abs5 -/
 def ankuendigungRichtig (gruende zeitraum waren : Bool) (wieImBescheid : Wertung) : Wertung := und (ofBool (gruende && zeitraum && waren)) wieImBescheid
 
-/-- „Totalabverkauf wegen Schließung, 7. bis 31. Jänner, alle Möbel“ genügt, wenn es dem Bescheid entspricht. Fehlt eine Angabe oder steht etwas anderes im Bescheid, ist es falsch. -/
+/-- ‚Totalabverkauf wegen Schließung, 7. bis 31. Jänner, alle Möbel‘ genügt, wenn es dem Bescheid entspricht. Fehlt eine Angabe oder steht etwas anderes im Bescheid, ist es falsch. -/
 theorem uwg_ausverkauf_ankuendigung :
     ankuendigungRichtig true true true .ja = .ja ∧ ankuendigungRichtig true true true .nein = .nein ∧ ankuendigungRichtig false true true .ja = .nein ∧ ankuendigungRichtig true false true .ja = .nein ∧ ankuendigungRichtig true true false .ja = .nein := by
   decide
