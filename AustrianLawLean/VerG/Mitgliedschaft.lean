@@ -103,7 +103,9 @@ Fristende bei Gericht einlangt (strenge Lesart; Postlauf nicht berücksichtigt).
 Samstag, Sonntag oder Feiertag, genügt die Klage am nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb,
 `Grundlagen.Fristende`, `Regel.zivilrecht`). Das ist eine Anwendung: Nach OGH 7 Ob 157/07z und 1 Ob 55/13i gilt § 903 Satz 3 mit
 Art 5 für alle materiellrechtlichen Fristen des Privatrechts (ebenso RS0017550 für Verjährungsfristen; das ältere
-RS0017546 verneinte es für Klagsausschlussfristen und ist überholt); eine Entscheidung zur Klage nach § 7 VerG wurde nicht gefunden. Am Karfreitag bleibt das Ende offen
+RS0017546: »§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.«
+ist nach unserer Lesart durch die neuere Rechtsprechung überholt, eine ausdrückliche Abkehr wurde nicht gefunden); vorausgesetzt ist, dass nichts Abweichendes vereinbart ist
+(ob die Statuten abweichen könnten, ist nicht geprüft); eine Entscheidung zur Klage nach § 7 VerG wurde nicht gefunden. Am Karfreitag bleibt das Ende offen
 (Issue #832). (3) „wichtiger Grund“, „weit
 zurückliegend“, „erst nachher eingetreten“, die Zuständigkeit des Organs und die gebotene Nichtigkeit sind
 Wertungen (Eingabe); Monopolcharakter des Vereins und Vereinszweck (RS0080399, RS0080402) gehen in die Wertung des

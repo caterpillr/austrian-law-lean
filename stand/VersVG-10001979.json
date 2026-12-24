@@ -99,6 +99,21 @@
       "kurz": "VersVG",
       "gesetzesnummer": "10001979",
       "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40204674",
+      "hash": "sha256:515a2b00b83248810f3b468303a793ded6a86bed6d7b9bc0126dcdefc6d64c9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VersVG/Beendigung.lean",
+        "AustrianLawLean/VersVG/Obliegenheit.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
       "nummer": "96",
       "dokumentnummer": "NOR12037690",
       "hash": "sha256:4b970391078185f2dcb3805bbb9d02359de81ee05a5dbaa976293d1d154260af",
@@ -106,6 +121,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VersVG/Beendigung.lean",
+        "AustrianLawLean/VersVG/Obliegenheit.lean",
         "AustrianLawLean/Faelle/UrlaubKreta.lean",
         "AustrianLawLean/VersVG/BeendigungAllaussagen.lean",
         "AustrianLawLean/Fragen/VersicherungBeendigung.lean"
