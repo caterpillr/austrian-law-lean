@@ -130,3 +130,40 @@ Build und `decide`-Beweise; Mutationszahlen; VfGH, VwGH, LVwG (keine eigenen Abf
 Klasse 1: 1. Klasse 2: 9. Klasse 3: 3. Klasse 4: 4. Eigene Mutanten: keine (Auftrag).
 
 **Urteil: nach kleinem Fix.** Vor dem Merge mindestens 1, 2, 3, 7, 14 und 15.
+
+## Erledigung
+
+Alle 17 Befunde am Normtext (§§ 8, 9, 11, 17, 17a, 22 HeimAufG auch in Vorfassungen, §§ 48, 68 AußStrG, § 9 AHG) und an den Entscheidungen (2 Ob 77/08z im Volltext, RS0127366, RS0131392, RS0037896 wie im Modul Genugtuung zitiert) geprüft; keiner trägt nicht.
+
+1. `Ausuebender.bevollmaechtigt` über beide Fassungen: bis 30. Juni 2018 Recht jedenfalls, danach nach der Wertung zum Wirkungsbereich.
+2. Neuer Ausgang `Wiederholung.kommtInBetracht`. Der Wortlaut sagt ‚nur dann‘; dass das Fragerecht dann stets besteht, wird nicht behauptet.
+3. `folgenUnzulaessig` nimmt die Instanz; § 17a zweiter Fall ab Beschluss nach dem 30. Juni 2010, davor `none`.
+4. `bundVerjaehrt` (§ 6 Abs 1 AHG) und `rueckersatzVerjaehrt24` (§ 6 Abs 2 AHG); wessen Anerkennung den Lauf auslöst, ist Eingabe und im Kopf benannt. Zuständigkeit begründet.
+5. Art 7 PersFrBVG und Art 5 Abs 5 EMRK als offene Frage in Kopf und Frage, ohne Anschluss: Die Texte sprechen von Festnahme, Haft und Anhaltung. Volltextsuche HeimAufG und Art 5 Abs 5: 0 Treffer.
+6. `istBewohnervertreter` hängt an Namhaftmachung und Widerruf; die Schulung steht in `namhaftmachungZulaessig` (Wortlautfrage im Kopf).
+7. `Recht.nichtGeregelt` für andere Stellen.
+8. `beantwortung19a` (§§ 48, 68 AußStrG, RS0131392): Rekurs- und Revisionsrekursbeantwortung, vierzehn Tage; Parteistellung der Vertrauensperson offen (`none`).
+9. `verfahrensergaenzung` (§ 17 Abs 2 S 1).
+10. `folgenUnzulaessig` vor dem 1. Juli 2005 und `zuLaden19a` vor dem 1. Juli 2010 `none`, Grenztage beidseitig.
+11. `heimaufg_nachpruefung_nur_vor_antrag` zeigt: andauernd oder erst nach dem Antrag aufgehoben ergibt nie nachträgliche Entscheidung.
+12. Die Haftungsfrage beweist `bundeshaftung`, die Türfrage die Kostenaussage (`zaehltZuVerfahrenskosten`).
+13. `einsichtUmfang` und `leitungErfuelltAbs2` gestrichen (§ 9 Abs 2 `@nicht-modelliert`); `auskunftspflicht`, `gebuehr` rechnen Voraussetzungen. Wertungen statt `Bool`/`Option Bool` für Wirkungsbereich, Pflege und Erziehung, wichtige Angelegenheiten, Auskunftspflicht, Fragerecht gewahrt, Organisationsverschulden, Eignung.
+14./15. Fragen kurz und bedingt; selbst bestellte Vertretung kann selbst zu bezahlen sein (RS0127366).
+16. Spannung mit ‚Art: Gerichte‘ im Modul Vertretung.
+17. Die drei Prosastellen berichtigt.
+
+Zusatz: `heimaufg_aufhebungsfolgen_vertraeglich` zeigt, dass §§ 13, 17 Abs 3 und 18 Abs 2 bei fehlenden Voraussetzungen nie die Fortsetzung anordnen; einziger Aufschub ist § 13 Abs 2.
+
+Mutation der geänderten und neuen Definitionen (`-j 1`):
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| Vertretung | 40 | 28 | 26 | 2 |
+| Rechtsmittel | 24 | 15 | 15 | 0 |
+| Nachpruefung | 29 | 21 | 20 | 1 |
+| Haftung | 17 | 7 | 7 | 0 |
+| Geltung | 19 | 15 | 15 | 0 |
+
+Die drei Überlebenden sind gleichwertig (Vertauschen der Glieder von `Wertung.oder` und `Wertung.und`; `fristendeTage z 14` gegen `fristendeTage 14 z` mit gleicher Summe).
+
+Offen: ob eine Beschränkung nach dem HeimAufG unter Art 7 PersFrBVG oder Art 5 Abs 5 EMRK fällt; wessen Anerkennung die Sechsmonatsfrist beim Rückersatz des Trägers auslöst. Gate und Vollbau nicht gelaufen.

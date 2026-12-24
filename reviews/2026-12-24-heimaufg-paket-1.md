@@ -22,6 +22,7 @@ Vierzehn bisher fehlende Bestimmungen: §§ 8, 9, 10, 14, 17, 17a, 18, 19a, 20, 
 
 * § 22 Abs 4 nennt für die Videoverhandlung keine Übergangsregel: maßgebend ist der Tag der Verhandlung.
 * „weiterhin andauern“ (§ 23 Abs 1): am Tag des Inkrafttretens noch andauernd.
+* § 8 Abs 3 Satz 1: Die Befugnis hängt an der Namhaftmachung; die Schulung ist eine Pflicht des Vereins (wie § 13 UbG).
 * § 8 Abs 3: Ein Widerruf der Namhaftmachung beendet die Befugnis; der Text ordnet nur die Berichtigung der Kundmachung an.
 * § 10 Abs 2 Satz 1: „diesen“ meint den Bewohner.
 * § 14 Abs 1: „erforderlichenfalls“ steht beim Arzt und bei den anderen Auskunftspersonen.
@@ -68,9 +69,7 @@ Vierzehn bisher fehlende Bestimmungen: §§ 8, 9, 10, 14, 17, 17a, 18, 19a, 20, 
 | `zuVerstaendigen8` | § 8 Abs 4 | „den Leiter der Einrichtung und – sofern ein gerichtliches Verfahren anhängig ist – auch das Gericht“ |
 | `antragsbefugnisNachTod` | RS0130202 | »erlischt nicht mit dem Tod des Bewohners« |
 | `befugnis` | § 9 Abs 1 S 1, 2 | „insbesondere berechtigt“, „sofern diese Angelegenheit in seinen Wirkungsbereich fällt“, „im Bereich der Pflege und Erziehung“ |
-| `einsichtUmfang` | § 9 Abs 1 S 1 | „in dem zur Wahrnehmung ihrer Aufgaben erforderlichen Umfang“ |
-| `leitungErfuelltAbs2` | § 9 Abs 2 | „in geeigneter Weise Auskunft … erhält und sich … ungestört besprechen kann“ |
-| `mitteilungsbefugnis`, `auskunftUmfang` | § 9 Abs 3 | „Aufsicht über die Einrichtung oder zur Bearbeitung von Beschwerden zuständigen Behörden“, „insoweit Auskünfte … erforderlich ist“ |
+| `mitteilungsbefugnis`, `auskunftspflicht` | § 9 Abs 3 | „Aufsicht über die Einrichtung oder zur Bearbeitung von Beschwerden zuständigen Behörden“, „insoweit Auskünfte … erforderlich ist“ |
 | `aufklaerungGeschuldet` | § 10 Abs 1 S 1 | „beabsichtigten Vertretungshandlungen und sonstige wichtige Angelegenheiten“ |
 | `wunschZuEntsprechen` | § 10 Abs 1 S 2 | „nicht offenbar abträglich und dem Bewohnervertreter zumutbar“ |
 | `verschwiegenheit` | § 10 Abs 2 S 1, 2 | „im Interesse des Bewohners erforderlich ist und nicht diesen selbst eine Auskunftspflicht trifft“, „gilt nicht gegenüber dem Gericht, dem Verein, dem Vertreter und der Vertrauensperson … sowie … Behörden“ |
@@ -101,19 +100,19 @@ Vierzehn bisher fehlende Bestimmungen: §§ 8, 9, 10, 14, 17, 17a, 18, 19a, 20, 
 
 Abfrage `HeimAufG` (Justiz, Rechtssätze): 61 Treffer. Je Paragraph: § 8: 4, § 9: 2, § 10: 0, § 14: 2, § 17: 4, § 17a: 1, § 18: 0, § 19a: 2, §§ 20 bis 25: 0. Volltextsuche (Justiz): § 24 HeimAufG 0, HeimAufG und Amtshaftung 0, Amtshaftung und Freiheitsbeschränkung und Heim 0, Heimaufenthaltsgesetz und Haftung und Sturz 0, § 19a HeimAufG 26, § 18 HeimAufG 0, § 23 HeimAufG 0, § 9 HeimAufG 1 (7 Ob 235/11a), § 10 HeimAufG 0. VwGH, VfGH und LVwG: je 0 Rechtssätze zum HeimAufG. LVwG-Volltext nach „HeimAufG“ 5 Treffer, VwGH-Volltext 4 Treffer (nicht gelesen).
 
-Im Volltext gelesen: 7 Ob 20/15i, 9 Ob 148/06i, 7 Ob 131/26d; ausschnittsweise 7 Ob 6/17h, 7 Ob 101/13y, 7 Ob 199/16i. RS0133780 und RS0127366 sind nicht eingeordnet.
+Im Volltext gelesen: 7 Ob 20/15i, 9 Ob 148/06i, 7 Ob 131/26d; ausschnittsweise 7 Ob 6/17h, 7 Ob 101/13y, 7 Ob 199/16i. RS0133780 ist nicht eingeordnet; RS0127366 ist im Modul Vertretung eingeordnet (Kosten eines selbst bestellten Vertreters).
 
 ## Nicht modelliert
 
-* § 9 Abs 1 S 3: Rücksicht auf die Betriebserfordernisse ohne Rechtsfolge.
+* § 9 Abs 1 S 3, § 9 Abs 2: Sorge- und Verhaltenspflichten ohne genannte Rechtsfolge. Der Umfang der Einsicht (§ 9 Abs 1 S 1) ist eine Wertung ohne eigene Funktion.
 * § 10 Abs 2 S 3: Strafdrohung nach § 121 StGB.
 * § 14 Abs 2 S 1 und 2, Abs 3 S 2: Sorge- und Verhaltenspflichten, Fragerecht ohne Voraussetzung.
-* § 17 Abs 2 S 1 und 2: Ermessen zur Verfahrensergänzung und zum persönlichen Eindruck.
+* § 17 Abs 2 S 2: Befugnis zum persönlichen Eindruck durch ein Mitglied (Ermessen).
 * § 19a Abs 2 S 1: Pflicht zur mündlichen Verhandlung.
 * § 20, § 21: Verweisungs- und Sprachregel.
 * § 23 Abs 2 S 2 und 3, Abs 3 S 2: Gleichstellung, Kundmachung, Zuständigkeit.
-* § 14 in der Fassung vor dem 1. Juli 2010 und dessen alte Ladungsliste: `none`.
-* § 24: Verjährung und Gerichtszuständigkeit.
+* § 14 in der Fassung vor dem 1. Juli 2010 und dessen alte Ladungsliste.
+* § 24: Zuständigkeit des Gerichts (folgt allein dem AHG). Ob daneben Art 7 PersFrBVG oder Art 5 Abs 5 EMRK greift, ist offen.
 
 ## Mutation
 
@@ -129,7 +128,7 @@ Im Volltext gelesen: 7 Ob 20/15i, 9 Ob 148/06i, 7 Ob 131/26d; ausschnittsweise 7
 | Nachpruefung | 32 | 25 | 24 | 1 |
 | Haftung | 17 | 10 | 10 | 0 |
 
-Die fünf Überlebenden sind gleichwertig:
+Die fünf Überlebenden des ersten Laufs sind gleichwertig (Läufe nach dem Fix: Abschnitt Erledigung im Review-Bericht):
 
 * `nach23`, `fassung2018`: Der spätere Vergleichstag wirkt nur, wenn die Beschränkung vor ihrer Vornahme geendet hätte.
 * `wunschZuEntsprechen`, `videoVerhandlung`: Vertauschen der Glieder einer Konjunktion.
@@ -139,7 +138,7 @@ Sätze ohne brechenden Mutanten: `heimaufg_edikt_ohne_wirkung` (zeigt, dass das 
 
 ## Geänderte Ergebnisse
 
-Keine. Keine bestehende Signatur geändert.
+Keine Ergebnisse veröffentlichter Module geändert; die Signaturänderungen nach dem Review betreffen nur die neuen Module (siehe Review-Bericht, Erledigung).
 
 ## Mängel bestehender Module (nicht geändert)
 
@@ -153,5 +152,4 @@ Keine. Keine bestehende Signatur geändert.
 
 * Gate und Vollbau, damit auch der Link-Check gegen den API-Index: nach Auftrag nicht gelaufen.
 * Die Volltexte der VwGH- und LVwG-Treffer.
-* Ein Satz, der zeigt, dass die Aufhebungsfolgen aus § 13, § 17 Abs 3 und § 18 Abs 2 einander nicht widersprechen.
 * Die Erläuterungen zu den Regierungsvorlagen.
