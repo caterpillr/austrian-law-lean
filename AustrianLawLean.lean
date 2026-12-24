@@ -334,7 +334,14 @@ import AustrianLawLean.AGesVG.Versammlung
 import AustrianLawLean.AGesVG.Vollziehung
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AKG.Umlage
+import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.EigeneAktien65a
+import AustrianLawLean.AktG.Eintragungsfolgen33
+import AustrianLawLean.AktG.Einzahlung57
+import AustrianLawLean.AktG.Gruendungshaftung39
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.Kapitalbindung52
+import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.ALSAG.Befreiungen

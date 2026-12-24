@@ -1,7 +1,9 @@
 import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
+import AustrianLawLean.AktG.Aktienbuch61
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.GenG.Genossenschaft
 
 /-!
@@ -69,6 +71,40 @@ open AktG.Grundzuege in
 theorem frage_ag_kapital :
     grundkapitalOk 7000000 = true ∧ grundkapitalOk 6999900 = false ∧
     einforderungOk 7000000 1750000 = true ∧ einforderungOk 7000000 1749900 = false := by
+  decide
+
+open AktG.Nachgruendung45 in
+/-- **Frage:** Ihre junge AG will ein Grundstück von einem Gründer kaufen. Reicht der Beschluss des Vorstands?
+    **Antwort:** Nicht, wenn der Kaufpreis mindestens ein Zehntel des Grundkapitals erreicht und der Vertrag in den ersten
+    zwei Jahren seit der Eintragung geschlossen wird. Dann braucht er die Hauptversammlung und die Eintragung ins
+    Firmenbuch, sonst ist auch die Erfüllung unwirksam. Ausgenommen ist der Erwerb, wenn er der Gegenstand des
+    Unternehmens ist oder in der Zwangsvollstreckung geschieht (§§ 45, 46 AktG). -/
+theorem frage_grundstueck_vom_gruender_ag45 :
+    pflicht45 beispiel45 = some .besteht ∧ unwirksam45 .besteht false false = .besteht ∧
+    pflicht45 { beispiel45 with verguetung := 699999 } = some .nichtGeregelt ∧
+    pflicht45 { beispiel45 with gegenstandDesUnternehmens := .ja } = some .ausgeschlossen := by
+  decide
+
+open AktG.Aktienbuch61 in
+/-- **Frage:** Sie haben Namensaktien, stehen aber nicht im Aktienbuch. Bekommen Sie trotzdem eine Dividende?
+    **Antwort:** Die Gesellschaft behandelt Sie nicht als Aktionärin oder Aktionär. Ist auch sonst niemand eingetragen,
+    verfällt der Anspruch mit Ende des Geschäftsjahres, in dem die Gewinnverteilung beschlossen wurde. Melden Sie die
+    Übertragung daher an und weisen Sie sie nach (§ 61 AktG). -/
+theorem frage_dividende_ohne_aktienbuch_ag61 :
+    giltAlsAktionaer61 ⟨2026, 1, 1⟩ false = some .ausgeschlossen ∧
+    dividendeVerfallen61 false ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = some true ∧
+    umschreibung61 ⟨2026, 1, 1⟩ true true = some .besteht := by
+  decide
+
+open AktG.Aktienbuch61 in
+/-- **Frage:** Die AG verweigert die Zustimmung zum Verkauf Ihrer Aktien. Was können Sie tun?
+    **Antwort:** Verweigern darf sie nur aus wichtigem Grund. Sie können beim Gericht die Gestattung beantragen; dafür muss
+    der eingeforderte Betrag eingezahlt sein und niemand darf geschädigt werden. Die Gesellschaft kann die Gestattung noch
+    abwenden, wenn sie binnen eines Monats nach Rechtskraft eingeschrieben einen anderen Erwerber nennt (§ 62 AktG). -/
+theorem frage_zustimmung_verweigert_ag62 :
+    verweigerungErlaubt62 ⟨2026, 1, 1⟩ true .nein = some .ausgeschlossen ∧
+    entscheidung62 ⟨2026, 1, 1⟩ beispiel62 = some .gestatten ∧
+    entscheidung62 ⟨2026, 1, 1⟩ { beispiel62 with eingeforderterBetragEingezahlt := false } = some .abweisen := by
   decide
 
 /-! ## Genossenschaft -/
