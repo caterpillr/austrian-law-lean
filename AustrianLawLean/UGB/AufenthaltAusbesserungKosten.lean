@@ -56,9 +56,9 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Aufenthaltskosten (`aufenthaltskosten_635_beispiele`):** Bei Liegenbleiben wegen eines Ereignisses des § 629 nach dem Grundsatz der großen Haverei auf Schiff, Fracht und Ladung; die Kosten des Ein- und Auslaufens nur beim Nothafen.
 * **Löschungskosten (`loeschkosten_639_gdw`, `loeschkosten_639_beispiele`):** Nach Auflösung Ausladung aus dem Schiff Verfrachter, übrige Löschung Befrachter; trifft der Zufall nur die Ladung oder wird bei § 636 ein Teil gelöscht, alles Befrachter.
-* **Aufenthalt und Zwischenlöschung (`aufenthalt_637_beispiele`):** Ohne Vereitelung des Zwecks ohne Einfluss; Zwischenlöschung auf eigene Gefahr und Kosten gegen Sicherheit, bei Teil-, Raum- und Stückgutvertrag nur mit Genehmigung der übrigen Befrachter.
+* **Aufenthalt und Zwischenlöschung (`aufenthalt_637_beispiele`):** Ein Aufenthalt durch Naturereignisse oder andere Zufälle hat ohne Vereitelung des Zwecks keinen Einfluss (bei eigenem Verschulden sagt § 637 nichts); Zwischenlöschung auf eigene Gefahr und Kosten gegen Sicherheit, bei Teil-, Raum- und Stückgutvertrag nur mit Genehmigung der übrigen Befrachter.
 * **Ausbesserung (`ausbesserung_638_beispiele`):** Rücknahme gegen volle Fracht und Forderungen oder Abwarten; ohne ganzes Schiff Rücknahme nur, wenn ohnehin gelöscht wurde.
-* **Abweichung (`abweichung_636a_gdw`):** Eine gerechtfertigte Abweichung hat keinen Einfluss; der Verfrachter haftet dafür nicht.
+* **Abweichung (`abweichung_636a_gdw`):** Weicht das Schiff zur Rettung oder sonst gerechtfertigt ab, hat das auf Rechte und Pflichten keinen Einfluss, und der Verfrachter haftet für den Schaden daraus nicht.
 
 **Annahmen:**
 * ‚Erkennbarer Zweck vereitelt‘, ‚voraussichtlich längerer Aufenthalt‘ und ‚gerechtfertigterweise‘ sind Wertungen des Aufrufers.
@@ -131,17 +131,22 @@ def loeschkostenTraeger639 (posten : Loeschposten) (vertragAufgeloestNach628bis6
 
 /-! ## § 636a: Abweichung vom Reiseweg -/
 
-/-- § 636a: Weicht der Schiffer zur Rettung von Leben oder Eigentum zur See oder sonst gerechtfertigterweise vom Reiseweg ab, hat das auf die Rechte und Pflichten der Parteien keinen Einfluss, insbesondere haftet der Verfrachter nicht für den daraus entstehenden Schaden (`nein`); sonst sagt § 636a nichts (`offen`).
+/-- § 636a: Weicht der Schiffer zur Rettung von Leben oder Eigentum zur See oder sonst gerechtfertigterweise vom Reiseweg ab, hat das auf die Rechte und Pflichten der Parteien keinen Einfluss (`ja`); sonst sagt § 636a nichts (`offen`).
+    @key p636a/t1 -/
+def abweichungOhneEinfluss636a (zurRettung sonstGerechtfertigt : Wertung) : Wertung :=
+  nurJa (Wertung.oder zurRettung sonstGerechtfertigt)
+
+/-- § 636a („insbesondere“): Bei einer solchen Abweichung haftet der Verfrachter nicht für den daraus entstehenden Schaden (`nein`); sonst `offen`.
     @key p636a/t1 -/
 def verfrachterHaftetFuerAbweichung (zurRettung sonstGerechtfertigt : Wertung) : Wertung :=
-  if Wertung.oder zurRettung sonstGerechtfertigt = .ja then .nein else .offen
+  if abweichungOhneEinfluss636a zurRettung sonstGerechtfertigt = .ja then .nein else .offen
 
 /-! ## § 637: Aufenthalt durch Zufall -/
 
-/-- § 637 Abs 1 Satz 1: Außerhalb der Fälle der §§ 629 bis 636 hat ein Aufenthalt durch Naturereignisse oder andere Zufälle keinen Einfluss auf die Rechte und Pflichten (`ja`), es sei denn, er vereitelt den erkennbaren Zweck des Vertrags.
+/-- § 637 Abs 1 Satz 1: Außerhalb der Fälle der §§ 629 bis 636 hat ein Aufenthalt durch Naturereignisse oder andere Zufälle keinen Einfluss auf die Rechte und Pflichten (`ja`), es sei denn, er vereitelt den erkennbaren Zweck des Vertrags. Ist der Aufenthalt nicht durch solche Ereignisse verursacht (etwa durch Verschulden), sagt Satz 1 nichts (`offen`).
     @key p637/abs1/satz1 -/
-def aufenthaltOhneEinfluss637 (fallDer629bis636 zweckVereitelt : Wertung) : Wertung :=
-  nurJa (Wertung.und (Wertung.nicht fallDer629bis636) (Wertung.nicht zweckVereitelt))
+def aufenthaltOhneEinfluss637 (durchNaturereignisOderZufall fallDer629bis636 zweckVereitelt : Wertung) : Wertung :=
+  nurJa (Wertung.und durchNaturereignisOderZufall (Wertung.und (Wertung.nicht fallDer629bis636) (Wertung.nicht zweckVereitelt)))
 
 /-- § 637 Abs 1 Satz 2 und § 641 Abs 1 Z 3: Während eines durch Zufall entstandenen voraussichtlich längeren Aufenthalts darf der Befrachter die geladenen Güter auf seine Gefahr und Kosten gegen Sicherheit für die rechtzeitige Wiedereinladung ausladen; bei einem Vertrag nicht über das ganze Schiff nur, wenn die übrigen Befrachter zustimmen (sonst `nein`).
     @key p637/abs1/satz2, p641/abs1/z3 -/
@@ -189,12 +194,15 @@ theorem loeschkosten_639_gdw (a n t h : Wertung) :
     loeschkostenTraeger639 .ausladungAusDemSchiff a n t h = .verfrachter ↔ a = .ja ∧ n = .nein ∧ t = .nein := by
   cases a <;> cases n <;> cases t <;> cases h <;> decide
 
+/-- **Befund (§ 636a):** Eine Abweichung zur Rettung oder sonst gerechtfertigt ändert Rechte und Pflichten nicht und begründet keine Haftung des Verfrachters; sonst sagt § 636a nichts. -/
 theorem abweichung_636a_gdw (a b : Wertung) :
-    (verfrachterHaftetFuerAbweichung a b = .nein ↔ a = .ja ∨ b = .ja) ∧ verfrachterHaftetFuerAbweichung a b ≠ .ja := by
+    (verfrachterHaftetFuerAbweichung a b = .nein ↔ a = .ja ∨ b = .ja) ∧ verfrachterHaftetFuerAbweichung a b ≠ .ja ∧
+    (abweichungOhneEinfluss636a a b = .ja ↔ a = .ja ∨ b = .ja) ∧ abweichungOhneEinfluss636a a b ≠ .nein := by
   cases a <;> cases b <;> decide
 
 theorem aufenthalt_637_beispiele :
-    aufenthaltOhneEinfluss637 .nein .nein = .ja ∧ aufenthaltOhneEinfluss637 .nein .ja = .offen ∧ aufenthaltOhneEinfluss637 .ja .nein = .offen ∧
+    aufenthaltOhneEinfluss637 .ja .nein .nein = .ja ∧ aufenthaltOhneEinfluss637 .ja .nein .ja = .offen ∧ aufenthaltOhneEinfluss637 .ja .ja .nein = .offen ∧
+    aufenthaltOhneEinfluss637 .nein .nein .nein = .offen ∧ aufenthaltOhneEinfluss637 .offen .nein .nein = .offen ∧
     zwischenloeschungBefugt637 .schiffImGanzen .ja .ja .nein = .ja ∧ zwischenloeschungBefugt637 .schiffImGanzen .ja .nein .ja = .offen ∧
     zwischenloeschungBefugt637 .stueckgueter .ja .ja .nein = .nein ∧ zwischenloeschungBefugt637 .verhaeltnismaessigerTeil .ja .ja .ja = .ja ∧
     zwischenloeschungBefugt637 .bestimmtBezeichneterRaum .ja .ja .offen = .offen ∧ zwischenloeschungBefugt637 .stueckgueter .nein .ja .ja = .offen ∧

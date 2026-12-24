@@ -60,10 +60,10 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Befunde
 
 * **Orderklausel (`order_647_gdw`):** Auf Verlangen des Abladers ist das Konnossement an die Order des Empfängers oder lediglich an Order zu stellen; lediglich an Order heißt an die Order des Abladers.
-* **Wer empfängt (`auslieferung_648_649_beispiele`, `legitimation_648`):** Ein legitimierter Inhaber auch nur einer Ausfertigung bekommt die Güter; melden sich mehrere, werden alle zurückgewiesen und die Güter hinterlegt. Die Legitimation folgt derselben Entscheidung wie beim Ladeschein.
-* **Übergabe (`uebergabe_650`):** Die Übergabe wirkt wie die Übergabe der Güter, sobald Schiffer oder Vertreter des Verfrachters sie übernommen haben.
+* **Wer empfängt (`auslieferung_648_649_beispiele`, `legitimation_648`):** Ein legitimierter Inhaber auch nur einer Ausfertigung bekommt die Güter; melden sich mehrere, werden alle zurückgewiesen und die Güter hinterlegt. Zur Empfangnahme ist der im Konnossement Bestimmte oder der durch Indossament Berechtigte legitimiert.
+* **Übergabe (`uebergabe_650`):** Die Übergabe an den Legitimierten wirkt wie die Übergabe der Güter, sobald der Schiffer oder ein anderer Vertreter des Verfrachters die Güter übernommen hat.
 * **Vorrang (`vorrang_652_beispiele`, `vorrang_651_gdw`):** Die bereits erlangte Auslieferung geht vor; sonst die frühere Übergabe oder Absendung durch den gemeinschaftlichen Vormann.
-* **Anweisungen (`anweisung_654_beispiele`):** Bei Order-Konnossement nur gegen alle Ausfertigungen; sonst bei Einverständnis von Ablader und benanntem Empfänger auch ohne sie, gegen Sicherheit.
+* **Anweisungen (`anweisung_654_beispiele`, `bestimmungshafen_648_654`):** Bei Order-Konnossement folgt der Schiffer dem Ablader oder einem Inhaber vor dem Bestimmungshafen nur gegen alle Ausfertigungen; am Bestimmungshafen genügt eine (§ 648 Abs 2); sonst bei Einverständnis von Ablader und benanntem Empfänger auch ohne sie, gegen Sicherheit.
 
 **Annahmen:**
 * Dass die Güter noch nicht ausgeliefert sind und wer sich meldet, gibt der Aufrufer an.
@@ -75,7 +75,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 647 bis 654 UGB (Seehandel: Orderklausel, Legitimation, mehrere Inhaber und Hinterlegung, Traditionswirkung, Vorrang bei mehreren Ausfertigungen, Rückgabe, Anweisungen des Abladers) | `order_647_gdw`, `auslieferung_648_649_beispiele`, `legitimation_648`, `uebergabe_650`, `vorrang_651_gdw`, `vorrang_652_beispiele`, `anweisung_654_beispiele`
+-- Modultabelle: §§ 647 bis 654 UGB (Seehandel: Orderklausel, Legitimation, mehrere Inhaber und Hinterlegung, Traditionswirkung, Vorrang bei mehreren Ausfertigungen, Rückgabe, Anweisungen des Abladers) | `order_647_gdw`, `auslieferung_648_649_beispiele`, `legitimation_648`, `uebergabe_650`, `vorrang_651_gdw`, `vorrang_652_beispiele`, `anweisung_654_beispiele`, `bestimmungshafen_648_654`
 
 namespace AustrianLawLean.UGB.KonnossementAuslieferung
 
@@ -124,6 +124,30 @@ def alsEmpfaengerMoeglich (p : AlsEmpfaenger) : Wertung :=
   | _ => .ja
 
 /-! ## §§ 648, 649 und 653: Auslieferung -/
+
+/-- § 648 Abs 1: Zur Empfangnahme der Güter legitimiert ist, an wen nach dem Konnossement abzuliefern ist oder auf wen ein an Order lautendes Konnossement durch Indossament übertragen ist (`ja`); für andere `offen`. Dieselbe Entscheidung wie beim Ladeschein (§ 447 Abs 1).
+    @key p648/abs1 -/
+def legitimiertZumEmpfang648 (nachKonnossementAbzuliefern lautetAnOrder durchIndossamentUebertragen : Bool) : Wertung :=
+  AustrianLawLean.UGB.Ladeschein.legitimiert nachKonnossementAbzuliefern lautetAnOrder durchIndossamentUebertragen
+
+/-! ## § 650: Übergabe -/
+
+/-- Wer die Güter zur Beförderung übernommen hat. -/
+inductive Uebernahme650 where
+  | durchSchiffer
+  | durchAnderenVertreterDesVerfrachters
+  /-- Durch jemand, der den Verfrachter nicht vertritt. -/
+  | durchSonstige
+  | nochNicht
+  deriving DecidableEq, Repr
+
+/-- § 650: Die Übergabe des Konnossements an den Legitimierten wirkt für den Erwerb von Rechten an den Gütern wie die Übergabe der Güter (`ja`), sobald Schiffer oder ein anderer Vertreter des Verfrachters sie zur Beförderung übernommen haben; sonst sagt § 650 nichts (`offen`). Dieselbe Entscheidung wie beim Ladeschein (§ 450).
+    @key p650/t1 -/
+def uebergabeWirktWieGueteruebergabe650 (empfaengerLegitimiert : Wertung) (uebernahme : Uebernahme650) : Wertung :=
+  AustrianLawLean.UGB.WirkungenUebergabeLadescheins.scheinuebergabeGleichgestellt empfaengerLegitimiert
+    (match uebernahme with
+     | .durchSchiffer | .durchAnderenVertreterDesVerfrachters => true
+     | .durchSonstige | .nochNicht => false)
 
 /-- Was der Schiffer tut, wenn sich legitimierte Inhaber melden. -/
 inductive Verhalten649 where
@@ -185,10 +209,22 @@ def vorrangNach652 (nochNichtAusgeliefert gemeinschaftlicherVormann rechteStehen
 
 /-! ## § 654: Anweisungen und Rückgabe -/
 
-/-- § 654 Abs 1 und 2: Bei einem Orderkonnossement darf der Schiffer einer Anweisung des Abladers, und ebenso (Abs 2) dem Verlangen eines Inhabers vor dem Bestimmungshafen, nur folgen, wenn alle Ausfertigungen zurückgegeben werden: verboten (`ja`), wenn nicht alle zurückgegeben werden.
+/-- Wer vom Schiffer die Rückgabe oder Auslieferung verlangt (§ 654 Abs 1 und 2). -/
+inductive Anlass654 where
+  /-- Eine Anweisung des Abladers (Abs 1). -/
+  | anweisungDesAbladers
+  /-- Das Verlangen eines Konnossementsinhabers (Abs 2): ob das Schiff den Bestimmungshafen noch nicht erreicht hat. -/
+  | verlangenEinesInhabers (schiffHatBestimmungshafenNochNichtErreicht : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 654 Abs 1 und 2: Bei einem Orderkonnossement darf der Schiffer einer Anweisung des Abladers, und ebenso (Abs 2) dem Verlangen eines Inhabers vor dem Bestimmungshafen, nur folgen, wenn alle Ausfertigungen zurückgegeben werden: verboten (`ja`), wenn nicht alle zurückgegeben werden. Am Bestimmungshafen sagt § 654 nichts (`offen`); dort gilt § 648 Abs 2.
     @key p654/abs1, p654/abs2 -/
-def befolgenVerboten654 (orderKonnossement alleAusfertigungenZurueckgegeben : Wertung) : Wertung :=
-  nurJa (Wertung.und orderKonnossement (Wertung.nicht alleAusfertigungenZurueckgegeben))
+def befolgenVerboten654 (anlass : Anlass654) (orderKonnossement alleAusfertigungenZurueckgegeben : Wertung) : Wertung :=
+  let erfasst : Wertung :=
+    match anlass with
+    | .anweisungDesAbladers => .ja
+    | .verlangenEinesInhabers vorHafen => vorHafen
+  nurJa (Wertung.und erfasst (Wertung.und orderKonnossement (Wertung.nicht alleAusfertigungenZurueckgegeben)))
 
 /-- § 654 Abs 3: Handelt der Schiffer dem zuwider, bleibt der Verfrachter dem rechtmäßigen Inhaber verpflichtet.
     @key p654/abs3 -/
@@ -214,18 +250,20 @@ theorem auslieferung_648_649_beispiele :
     urkundeUndKostenhaftung649 1 = (.offen, .offen) ∧ urkundeUndKostenhaftung649 2 = (.ja, .ja) ∧
     auslieferungVerweigerbar653 .nein = .ja ∧ auslieferungVerweigerbar653 .ja = .offen ∧ auslieferungVerweigerbar653 .offen = .offen := by decide
 
-/-- **Befund (§ 648 Abs 1):** Zur Empfangnahme legitimiert ist, wem nach dem Konnossement abzuliefern ist oder auf wen ein Orderkonnossement indossiert ist: dieselbe Entscheidung wie beim Ladeschein (§ 447 Abs 1).
+/-- **Befund (§ 648 Abs 1):** Legitimiert ist, an wen nach dem Konnossement abzuliefern ist; bei Order auch der durch Indossament Berechtigte; Order oder Indossament allein genügen nicht.
     @key p648/abs1 -/
 theorem legitimation_648 :
-    AustrianLawLean.UGB.Ladeschein.legitimiert true false false = .ja ∧ AustrianLawLean.UGB.Ladeschein.legitimiert false true true = .ja ∧
-    AustrianLawLean.UGB.Ladeschein.legitimiert false true false = .offen ∧ AustrianLawLean.UGB.Ladeschein.legitimiert false false true = .offen := by decide
+    legitimiertZumEmpfang648 true false false = .ja ∧ legitimiertZumEmpfang648 false true true = .ja ∧
+    legitimiertZumEmpfang648 false true false = .offen ∧ legitimiertZumEmpfang648 false false true = .offen := by decide
 
-/-- **Befund (§ 650):** Die Übergabe des Konnossements an den Legitimierten wirkt, sobald die Güter vom Schiffer oder einem anderen Vertreter des Verfrachters übernommen sind, wie die Übergabe der Güter: dieselbe Entscheidung wie beim Ladeschein (§ 450), mit der Übernahme durch Schiffer oder Vertreter.
+/-- **Befund (§ 650):** Die Übergabe wirkt wie die Güterübergabe nur an den Legitimierten und nur, wenn der Schiffer oder ein anderer Vertreter des Verfrachters die Güter übernommen hat.
     @key p650/t1 -/
 theorem uebergabe_650 :
-    AustrianLawLean.UGB.WirkungenUebergabeLadescheins.scheinuebergabeGleichgestellt .ja true = .ja ∧
-    AustrianLawLean.UGB.WirkungenUebergabeLadescheins.scheinuebergabeGleichgestellt .ja false = .offen ∧
-    AustrianLawLean.UGB.WirkungenUebergabeLadescheins.scheinuebergabeGleichgestellt .offen true = .offen := by decide
+    uebergabeWirktWieGueteruebergabe650 (legitimiertZumEmpfang648 true false false) .durchSchiffer = .ja ∧
+    uebergabeWirktWieGueteruebergabe650 .ja .durchAnderenVertreterDesVerfrachters = .ja ∧
+    uebergabeWirktWieGueteruebergabe650 .ja .durchSonstige = .offen ∧ uebergabeWirktWieGueteruebergabe650 .ja .nochNicht = .offen ∧
+    uebergabeWirktWieGueteruebergabe650 (legitimiertZumEmpfang648 false true false) .durchSchiffer = .offen ∧
+    uebergabeWirktWieGueteruebergabe650 .offen .durchSchiffer = .offen := by decide
 
 theorem vorrang_651_gdw (o m a b : Wertung) :
     (sperreNachAuslieferung651 o m a b = .ja ↔ o = .ja ∧ m = .ja ∧ a = .ja ∧ b = .ja) ∧ sperreNachAuslieferung651 o m a b ≠ .nein := by
@@ -244,10 +282,18 @@ theorem vorrang_652_beispiele :
     massgeblicherTag652 false (some ⟨2026, 3, 5⟩) (some ⟨2026, 3, 1⟩) = some ⟨2026, 3, 5⟩ := by decide +kernel
 
 theorem anweisung_654_beispiele :
-    befolgenVerboten654 .ja .nein = .ja ∧ befolgenVerboten654 .ja .ja = .offen ∧ befolgenVerboten654 .nein .nein = .offen ∧
+    befolgenVerboten654 .anweisungDesAbladers .ja .nein = .ja ∧ befolgenVerboten654 .anweisungDesAbladers .ja .ja = .offen ∧
+    befolgenVerboten654 .anweisungDesAbladers .nein .nein = .offen ∧
+    befolgenVerboten654 (.verlangenEinesInhabers .ja) .ja .nein = .ja ∧ befolgenVerboten654 (.verlangenEinesInhabers .nein) .ja .nein = .offen ∧
+    befolgenVerboten654 (.verlangenEinesInhabers .offen) .ja .nein = .offen ∧
     verfrachterBleibtVerpflichtet654 .ja = .ja ∧ verfrachterBleibtVerpflichtet654 .nein = .offen ∧
     herausgabeOhneAusfertigung654 .nein .ja .nein = (.ja, .ja) ∧ herausgabeOhneAusfertigung654 .nein .ja .ja = (.ja, .offen) ∧
     herausgabeOhneAusfertigung654 .nein .nein .nein = (.offen, .offen) ∧ herausgabeOhneAusfertigung654 .ja .ja .nein = (.offen, .offen) ∧
     herausgabeOhneAusfertigung654 .offen .ja .nein = (.offen, .offen) := by decide
+
+/-- **Befund (§§ 648 Abs 2, 654 Abs 2):** Hat das Schiff den Bestimmungshafen erreicht, sperrt § 654 den Inhaber mit nur einer Ausfertigung nicht, und § 648 Abs 2 verlangt die Auslieferung an den einzigen Legitimierten. -/
+theorem bestimmungshafen_648_654 (o a : Wertung) :
+    befolgenVerboten654 (.verlangenEinesInhabers .nein) o a ≠ .ja ∧ verhaltenBeiMeldung 1 = .auslieferungAnDenInhaber := by
+  cases o <;> cases a <;> decide
 
 end AustrianLawLean.UGB.KonnossementAuslieferung

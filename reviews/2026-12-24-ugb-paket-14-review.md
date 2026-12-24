@@ -145,3 +145,27 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Kein Bau, keine Mutation, kein Gate; die Mutationszahlen des Paketberichts sind nicht nachgeprüft. Die Trefferzahlen der Justiz-Suchworte nur für ‚Konnossement‘ abgefragt. Die deutschen BGB-Stellen des § 623 Abs 4 und Materialien nicht gelesen.
+
+## Erledigung
+
+Alle 13 Befunde am Normtext geprüft; alle tragen.
+
+1. Fehlerseite gelöscht. Art. XXX Abs 2 HaRÄG (BGBl. I Nr. 120/2005) und § 907 Abs 18 UGB gelesen; Art. XXX hat im RIS kein eigenes Dokument (nur im Bundesgesetzblatt), er wird sinngemäß wiedergegeben. Ergebnis in beiden Zeiträumen `ja`. Dass das UGB selbst zu den ‚anderen Bundesgesetzen‘ zählt, steht als Lesart im Kopf und als Spannung (Art ‚Novelle‘, mangels passenderer Art; ein Rechtssatz liegt nicht vor).
+2. `befolgenVerboten654` hat den Anlass als Eingabe (`Anlass654`). `bestimmungshafen_648_654` zeigt, dass am Bestimmungshafen § 654 nicht sperrt und § 648 Abs 2 gilt.
+3. `frachtNach636` kennt den Vertragsgegenstand: kein Betrag für den Rücktritt, wo er ausgeschlossen ist (`kein_ruecktritt_keine_halbe_fracht`).
+4. `ruecktrittNachWartefrist` fragt, ob das Hindernis noch besteht; nach Fristablauf ohne bestehendes Hindernis `offen` (der Text sagt nichts Ausdrückliches).
+5. `aufenthaltOhneEinfluss637` hat die Ursache als Eingabe.
+6. Nach dem Antritt bei unerheblichem oder unsicherem Hindernis `offenLesartErheblichkeit`.
+7. `wegGeboten632` rechnet die Hauptfolge (berechtigt und verpflichtet, bei Dringlichkeit ohne Anfrage).
+8. `abweichungOhneEinfluss636a` rechnet die Hauptfolge; die Haftung folgt daraus.
+9. Eigene Definitionen `legitimiertZumEmpfang648`, `uebergabeWirktWieGueteruebergabe650` (Übernahme durch Schiffer, anderen Vertreter, Sonstige) und `adressatDerAndrohung623`.
+10. Der Ausgang heißt `endetOhneFrachtSoweitNicht618`; die Bedingung der Distanzfracht steht in Doc und Befund.
+11. Der Parameter heißt `vertragsabschluss` (§ 907 Abs 18); 31. 12. 2006 und 1. 1. 2007 getestet; der zweite Wert nennt die Bestimmung.
+12. Der Parameter heißt `fristbeginn`.
+13. Gründe der beiden `@nicht-modelliert` berichtigt; Voraussetzung der Rückkehr bei `zurueckgelegteEntfernung634` genannt.
+
+Zusätzlich: Abfrage bei VwGH und VfGH im Paketbericht nachgetragen; main ist eingemischt, die sieben Module bauen damit.
+
+Mutation der fünf geänderten Module: 324 Mutanten, 273 gültig, 252 getötet, 21 überlebt, 51 ungültig. Die Überlebenden vertauschen nur Argumente symmetrischer Verknüpfungen.
+
+Offen: Kein Gate und kein Vollbau. Die Art der neuen Spannung passt nicht genau (keine Rechtsprechung).

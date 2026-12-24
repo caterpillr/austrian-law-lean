@@ -55,7 +55,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Distanzfracht (`distanzfracht_630_beispiele`, `distanzfracht_hoechstens`):** Anteil an der Fracht der geretteten Güter, nie mehr als deren Wert.
 * **Entfernung nach Rückkehr (`entfernung_634_beispiele`):** Maßgeblich ist der dem Bestimmungshafen nächste erreichte Punkt.
-* **Sorge des Schiffers (`sorge_632_gdw`):** Mittel zur Weiterbeförderung oder Auflagerung durch Teilverkauf, bei Weiterbeförderung auch durch Verbodmung; er muss nicht ausliefern, bevor Distanzfracht und Forderungen samt Haverei, Bergung und Bodmerei bezahlt oder sichergestellt sind.
+* **Sorge des Schiffers (`weg_632_gdw`, `sorge_632_gdw`):** Er ist berechtigt und verpflichtet, den Weg zu wählen, der den Umständen entspricht (Weiterbeförderung, Auflagerung oder Verkauf), bei Dringlichkeit auch ohne vorher zu fragen. Mittel zur Weiterbeförderung oder Auflagerung durch Teilverkauf, bei Weiterbeförderung auch durch Verbodmung; er muss nicht ausliefern, bevor Distanzfracht und Forderungen samt Haverei, Bergung und Bodmerei bezahlt oder sichergestellt sind.
 * **Zureise (`zureise_640_beispiele`):** Bei Zureise in Ballast ist die Reise erst mit dem Antritt aus dem Abladungshafen angetreten; bei Auflösung nach Erreichen des Abladungshafens steht eine Entschädigung für die Zureise zu.
 
 **Annahmen:**
@@ -64,14 +64,14 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 ## Nicht modelliert
 
 * @nicht-modelliert p631/t1: Berechnungsmaßstab ohne Formel; der Anteil ist eine Eingabe von `distanzfrachtCent`.
-* @nicht-modelliert p632/abs1/satz1: Die Auflösung ändert nichts an den Pflichten des Schiffers; die Pflichten selbst (§§ 535 bis 537) sind im Modul zur Sorge für die Ladung modelliert.
-* @nicht-modelliert p634/abs7: Verweis auf die §§ 535 bis 537 und 632; keine eigene Rechtsfolge.
+* @nicht-modelliert p632/abs1/satz1: Die Auflösung ändert nichts an den Pflichten des Schiffers; die Pflichten selbst sind in `SchifferLadungVerbodmung` (§§ 535 bis 537) und in diesem Modul (§ 632) modelliert.
+* @nicht-modelliert p634/abs7: Die Pflicht, für das Beste der Ladung zu sorgen, ist in `SchifferLadungVerbodmung` (§§ 535 bis 537) und in diesem Modul (§ 632) modelliert; Abs 7 erstreckt sie auf die Zeit vor und nach der Auflösung.
 * Haftung des Reeders im Einzelnen und Höhe der Beiträge zur großen Haverei, Bergungs- und Hilfskosten und Bodmereigelder.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 630 bis 632, 634 Abs 5 bis 7, 640 UGB (Seehandel: Distanzfracht mit Wertgrenze, zurückgelegte Entfernung, Mittel des Schiffers, Zurückhalten der Ladung, Haftung mit Schiff und Fracht, Zureise in Ballast) | `distanzfracht_630_beispiele`, `distanzfracht_hoechstens`, `entfernung_634_beispiele`, `sorge_632_gdw`, `zureise_640_beispiele`
+-- Modultabelle: §§ 630 bis 632, 634 Abs 5 bis 7, 640 UGB (Seehandel: Distanzfracht mit Wertgrenze, zurückgelegte Entfernung, Mittel des Schiffers, Zurückhalten der Ladung, Haftung mit Schiff und Fracht, Zureise in Ballast) | `distanzfracht_630_beispiele`, `distanzfracht_hoechstens`, `entfernung_634_beispiele`, `weg_632_gdw`, `sorge_632_gdw`, `zureise_640_beispiele`
 
 namespace AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 
@@ -102,7 +102,7 @@ def distanzfrachtCent (frachtDerGeretteteGueterCent : Nat) (anteil : Option (Nat
       | .geretteterWert w => some (min unten w, min oben w)
       | .unbekannt => none
 
-/-- § 634 Abs 6: Ist das Schiff in den Abgangshafen oder einen anderen Hafen zurückgekehrt, ist die zurückgelegte Entfernung bis zu dem dem Bestimmungshafen nächsten erreichten Punkt zu nehmen: die ganze Entfernung weniger die kleinste erreichte Restentfernung. Kein Wert ohne erreichte Punkte oder bei Restentfernungen über der ganzen.
+/-- § 634 Abs 6: Ist das Schiff in den Abgangshafen oder einen anderen Hafen zurückgekehrt, ist die zurückgelegte Entfernung bis zu dem dem Bestimmungshafen nächsten erreichten Punkt zu nehmen: die ganze Entfernung weniger die kleinste erreichte Restentfernung. Kein Wert ohne erreichte Punkte oder bei Restentfernungen über der ganzen. Voraussetzung, die der Aufrufer prüft: Das Schiff ist infolge des Hindernisses in den Abgangshafen oder einen anderen Hafen zurückgekehrt.
     @key p634/abs6 -/
 def zurueckgelegteEntfernung634 (ganzeEntfernung : Nat) (restentfernungenDerErreichtenPunkte : List Nat) : Option Nat :=
   match restentfernungenDerErreichtenPunkte.min? with
@@ -131,6 +131,11 @@ def mittelbeschaffung632 (w : Weg632) (m : Mittel632) : Wertung :=
   | .weiterbefoerderung, _ => .ja
   | .auflagerung, .teilverkauf => .ja
   | _, _ => .offen
+
+/-- § 632 Abs 1 Satz 2: Ob der Schiffer berechtigt und verpflichtet ist, den gewählten Weg (Weiterbeförderung, Auflagerung oder Verkauf) jetzt zu bewirken: ja, wenn er den Umständen entspricht und die Sache dringlich ist oder die Beteiligten vorher gefragt wurden. Sonst sagt der Satz nichts (`offen`).
+    @key p632/abs1/satz2 -/
+def wegGeboten632 (entsprichtDenUmstaenden dringlich vorherAngefragt : Wertung) : Wertung :=
+  nurJa (Wertung.und entsprichtDenUmstaenden (Wertung.oder dringlich vorherAngefragt))
 
 /-- § 632 Abs 2: Der Schiffer ist nicht verpflichtet, die Ladung auszuantworten oder zur Weiterbeförderung einem anderen Schiffer zu übergeben, bevor die Distanzfracht und die sonstigen Forderungen (§ 614) und die auf der Ladung haftenden Beiträge zur großen Haverei, Bergungs- und Hilfskosten und Bodmereigelder bezahlt oder sichergestellt sind: nicht verpflichtet (`ja`), wenn einer feststehend weder bezahlt noch sichergestellt ist; sonst `offen`. Die drei letzten Posten sind wie bei § 615 entschieden.
     @key p632/abs2 -/
@@ -204,6 +209,11 @@ theorem distanzfracht_hoechstens (f w : Nat) (a : Option (Nat × Nat)) (r : Nat 
 theorem entfernung_634_beispiele :
     zurueckgelegteEntfernung634 1000 [800, 300, 600] = some 700 ∧ zurueckgelegteEntfernung634 1000 [1000] = some 0 ∧
     zurueckgelegteEntfernung634 1000 [1001] = none ∧ zurueckgelegteEntfernung634 1000 [] = none := by decide
+
+/-- **Befund (§ 632 Abs 1 Satz 2):** Geboten ist der Weg, der den Umständen entspricht, bei Dringlichkeit auch ohne Anfrage. -/
+theorem weg_632_gdw (e d a : Wertung) :
+    (wegGeboten632 e d a = .ja ↔ e = .ja ∧ (d = .ja ∨ a = .ja)) ∧ wegGeboten632 e d a ≠ .nein := by
+  cases e <;> cases d <;> cases a <;> decide
 
 /-- **Befund (§ 632):** Verbodmung nur bei Weiterbeförderung; das Zurückhalten besteht, wenn ein Posten weder bezahlt noch sichergestellt ist; die Haftung mit dem Schiff folgt dem Geretteten. -/
 theorem sorge_632_gdw (a b c d g : Wertung) :

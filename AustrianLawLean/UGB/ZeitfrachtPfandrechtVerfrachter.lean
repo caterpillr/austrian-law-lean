@@ -3,13 +3,14 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.UGB.Schiffer
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
-import AustrianLawLean.UGB.PfandrechtFrachtfuehrer
 import AustrianLawLean.UGB.WertpapierePfandrecht
 
 /-!
 # Seehandel: Nebenforderungen und Kosten, Zeitfracht und Pfandrecht des Verfrachters (§§ 621 bis 624 UGB)
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 621 (`NOR12022155`), § 622 (`NOR12022156`), § 623 (`NOR12022157`), § 624 (`NOR12022158`); zum Verweis des § 623 Abs 3 außerdem § 367 (`NOR40069973`) und § 368 (`NOR40069974`).
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 621 (`NOR12022155`), § 622 (`NOR12022156`), § 623 (`NOR12022157`), § 624 (`NOR12022158`); zum Verweis des § 623 Abs 3 außerdem § 367 (`NOR40069973`) und § 368 (`NOR40069974`); dazu Art. XXX Abs 2 des Handelsrechts-Änderungsgesetzes, BGBl. I Nr. 120/2005 (im RIS kein eigenes Dokument, nur im Bundesgesetzblatt `BGBLA_2005_I_120`; unten sinngemäß).
+
+Aus den Übergangsbestimmungen ist nur § 907 Abs 18 herangezogen (Dokumentnummer `NOR40098026`, geltende Fassung).
 
 Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an Zahlung und Zurückbehaltung (§§ 614, 615). §§ 621 bis 624 stehen laut RIS seit 1. 3. 1939 in Kraft (dRGBl. S 219/1897); eine frühere Fassung ist nicht gespeichert. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht, kaum ein praktischer Anwendungsfall (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das Modell rechnet nach dem RIS-Text; Daten vor dem 1. 1. 2000 werden nicht gerechnet. Wo der Text schweigt, ist das Ergebnis `offen` (oder kein Wert), nie ‚nein‘.
 
@@ -29,6 +30,9 @@ Zitate:
   * § 623 Abs 3: „Die nach § 366, Abs. 3, § 368 für das Pfandrecht des Frachtführers geltenden Vorschriften finden auch auf das Pfandrecht des Verfrachters Anwendung.“
   * § 623 Abs 4 Satz 1: „Die im § 1234, Abs. 1, des Bürgerlichen Gesetzbuchs bezeichnete Androhung des Pfandverkaufs sowie die in den §§ 1237, 1241 des Bürgerlichen Gesetzbuchs vorgesehenen Benachrichtigungen sind an den Empfänger zu richten.“
   * § 623 Abs 4 Satz 2: „Ist dieser nicht zu ermitteln oder verweigert er die Annahme des Gutes, so hat die Androhung und Benachrichtigung gegenüber dem Absender zu erfolgen.“
+* **§ 907 UGB:**
+  * § 907 Abs 18: „Die mit dem Handelsrechts-Änderungsgesetz, BGBl. I Nr. 120/2005, geänderten Bestimmungen des Vierten Buches (§§ 343 bis 450) sind auf nach dem 31. Dezember 2006 abgeschlossene Rechtsgeschäfte anzuwenden.“
+* **Art. XXX Abs 2 Handelsrechts-Änderungsgesetz** (sinngemäß): ‚Verweisen andere Bundesgesetze oder Verordnungen auf Bestimmungen, die dieses Gesetz ändert oder aufhebt, so erhält der Verweis seinen Inhalt aus den entsprechenden neuen Bestimmungen samt Übergangsvorschriften.‘
 * **§ 624 UGB:**
   * § 624 Abs 1: „Im Falle des Streites über die Forderungen des Verfrachters ist dieser zur Auslieferung der Güter verpflichtet, sobald die streitige Summe öffentlich hinterlegt ist.“
   * § 624 Abs 2: „Nach der Ablieferung der Güter ist der Verfrachter zur Erhebung der hinterlegten Summe gegen angemessene Sicherheitsleistung berechtigt.“
@@ -41,13 +45,19 @@ Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §621‘ bis ‚UGB §6
 
 ## Spannungen
 
-Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
+### § 623 Abs 3 nennt § 366, der seit 2007 nicht mehr gilt
+**Art:** Novelle
+
+**Wortlaut:** § 623 Abs 3 UGB: „Die nach § 366, Abs. 3, § 368 für das Pfandrecht des Frachtführers geltenden Vorschriften finden auch auf das Pfandrecht des Verfrachters Anwendung.“ (`NOR12022157`)
+
+**Änderungsgesetz:** Art. XXX Abs 2 des Handelsrechts-Änderungsgesetzes, BGBl. I Nr. 120/2005, sinngemäß: ‚Verweise anderer Bundesgesetze auf geänderte oder aufgehobene Bestimmungen erhalten ihren Inhalt aus den entsprechenden neuen Bestimmungen samt Übergangsvorschriften.‘
+
+**Modell:** Lesart: Das UGB, selbst das geänderte Gesetz, zählt zu den ‚anderen Bundesgesetzen‘; das Gegenargument ist, dass Art. XXX nur fremde Gesetze meint. Nach der Lesart erhält der Verweis seinen Inhalt aus § 367, für vor 2007 abgeschlossene Rechtsgeschäfte (§ 907 Abs 18 UGB) aus § 366 Abs 3 alter Fassung (`gutglaubensGleichstellung`, `verweis_366_623`). Eine Entscheidung dazu ist nicht bekannt.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 622 Abs 2 sagt ‚in allen Fällen‘. Ob das auch gegen eine andere Abrede im Sinne des Abs 1 gilt, sagt der Text nicht; bei anderer Abrede gibt das Modell keinen Beginn an.
 * § 622 Abs 4 verlangt, dass die Verzögerung ‚ohne Verschulden des Verfrachters‘ eintritt; was bei Verschulden gilt, sagt Abs 4 nicht (`offen`). ‚Unbeschadet der Vorschriften der §§ 637, 638‘: Bei Verfügung von hoher Hand (§ 637 Abs 2) und bei abgewarteter Ausbesserung (§ 638 Satz 2) ist für die Dauer keine Zeitfracht zu zahlen.
 * § 623 Abs 2 verlangt, dass ‚das Gut noch im Besitze des Empfängers ist‘, ohne den Zeitpunkt zu nennen; das Modell nimmt die Angabe des Aufrufers. Der freie letzte Tag der dreißig Tage rückt nach der Voreinstellung des Zivilrechts, weil die gerichtliche Geltendmachung eine Handlung ist (wie beim Pfandrecht des Frachtführers, § 440 Abs 3).
-* § 623 Abs 3 nennt ‚§ 366, Abs. 3‘. Diese Bestimmung gibt es seit dem 1. 1. 2007 nicht mehr; ihr Inhalt steht seither in § 367, der nun auf § 456 ABGB verweist. Ob der Verweis des § 623 Abs 3 auf § 367 zu beziehen ist, sagt kein Text; das Modell gibt für die Zeit ab 2007 `offen`, solange der Aufrufer das nicht annimmt.
 * § 623 Abs 4 Satz 1 verweist weiter auf die §§ 1234, 1237 und 1241 des (deutschen) Bürgerlichen Gesetzbuchs, während § 440 Abs 4 und § 368 auf § 466b ABGB umgestellt sind. Das Modell deutet den Verweis nicht um; es gibt nur den Adressaten an.
 
 ## Befunde
@@ -55,6 +65,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 * **Nebenforderungen und Kosten (`nebenforderung_621_gdw`, `kosten_621_gdw`):** Kaplaken und Prämien sind ausgeschlossen, wenn sie nicht ausbedungen sind; die Schiffahrtskosten trägt ohne entgegenstehende Abrede der Verfrachter; für große Haverei, Erhaltung, Bergung und Rettung sagt Abs 2 nichts.
 * **Zeitfracht (`zeitfrachtbeginn_622`, `zeitfrachtbeginn_622_beispiele`, `zeitfrachttage_beispiele`):** Der Beginn folgt den drei Fällen (Tag nach der Anzeige; Ballast ohne Anzeige am Vortag: Tag des Antritts; Liegegeld oder Überliegezeit bedungen: Tag des Antritts). Die Zeitfracht zählt den Tag der vollendeten Löschung mit; Tage der hoheitlichen Verfügung und der abgewarteten Ausbesserung werden abgezogen.
 * **Pfandrecht (`pfandrecht_623_gdw`, `dreissigtage_623_beispiele`):** Es sichert die Forderungen des § 614, besteht bei Zurückbehaltung oder Hinterlegung und nach der Ablieferung nur bei gerichtlicher Geltendmachung binnen dreißig Tagen und Besitz des Empfängers.
+* **Verweis auf den früheren § 366 (`verweis_366_623`):** Beim Schutz des guten Glaubens steht das Pfandrecht des Verfrachters einem vertraglichen gleich: bei Vertragsabschluss bis 2006 nach § 366 Abs 3 alter Fassung, ab 2007 nach § 367 (Lesart zu Art. XXX Abs 2 des Änderungsgesetzes).
+* **Adressat (`adressat_623`):** Androhung des Pfandverkaufs und Benachrichtigungen gehen an den Empfänger; ist er nicht zu finden oder nimmt er nicht an, an den Absender.
 * **Streit (`hinterlegung_624_gdw`):** Bei Streit über die Forderungen ist nach öffentlicher Hinterlegung auszuliefern.
 
 **Annahmen:**
@@ -225,27 +237,47 @@ def pfandrechtNachAblieferung (beendigung stichtag : Datum) (geltendGemachtAm : 
       | none => if (dreissigTageEnde beendigung).rechtzeitig stichtag.toTag = .nein then .nein else .offen
     Wertung.und gericht gutImBesitzDesEmpfaengers
 
-/-- § 623 Abs 3 (Verweis auf § 366 Abs 3): Ob das gesetzliche Pfandrecht des Verfrachters beim Schutz des guten Glaubens einem durch Vertrag erworbenen gleichsteht. Bis 31. Dezember 2006 stand das für den Frachtführer in § 366 Abs 3, auf den § 623 Abs 3 verweist (`ja`). Seither gibt es § 366 nicht mehr; sein Inhalt steht in § 367. Ob der Verweis § 367 meint, sagt kein Text: ab 2007 `ja` nur, wenn der Aufrufer das annimmt, sonst `offen`.
-    @key p623/abs3 -/
-def gutglaubensGleichstellung (tag : Datum) (verweisMeintHeutigen367 : Wertung := .offen) : Wertung :=
-  if Datum.lt tag ⟨2007, 1, 1⟩ then .ja else nurJa verweisMeintHeutigen367
+/-- Die Bestimmung, aus der der Verweis des § 623 Abs 3 auf § 366 Abs 3 seinen Inhalt erhält. -/
+inductive Gleichstellungsnorm where
+  /-- § 366 Abs 3 in der Fassung bis 31. Dezember 2006. -/
+  | paragraph366Abs3AlteFassung
+  /-- § 367 in der Fassung des Handelsrechts-Änderungsgesetzes. -/
+  | paragraph367
+  deriving DecidableEq, Repr
 
-/-- **Befund (§ 623 Abs 3):** Die Wochenfrist des § 368 gilt nach dem Verweis wie für den Frachtführer, und der Schutz des guten Glaubens, den heute § 367 dem Frachtführer gibt, reicht über den Verweis nur bei der genannten Annahme.
+/-- § 623 Abs 3 (Verweis auf § 366 Abs 3): Ob das gesetzliche Pfandrecht des Verfrachters beim Schutz des guten Glaubens einem durch Vertrag erworbenen gleichsteht (erster Wert) und nach welcher Bestimmung (zweiter Wert). Maßgeblich ist der Tag des Vertragsabschlusses (§ 907 Abs 18): bis 31. Dezember 2006 § 366 Abs 3 alter Fassung, danach § 367. Das beruht auf der Lesart, dass Art. XXX Abs 2 des Handelsrechts-Änderungsgesetzes auch Verweise innerhalb des UGB erfasst.
+    @key p623/abs3 -/
+def gutglaubensGleichstellung (vertragsabschluss : Datum) : Wertung × Gleichstellungsnorm :=
+  if Datum.lt vertragsabschluss ⟨2007, 1, 1⟩ then (.ja, .paragraph366Abs3AlteFassung) else (.ja, .paragraph367)
+
+/-- **Befund (§ 623 Abs 3):** Die Wochenfrist des § 368 gilt nach dem Verweis wie für den Frachtführer; beim guten Glauben steht das Pfandrecht einem vertraglichen gleich, bei Vertragsabschluss bis 2006 nach § 366 Abs 3 alter Fassung, ab 2007 nach § 367.
     @key p623/abs3 -/
 theorem verweis_366_623 (b : Bool) :
     AustrianLawLean.UGB.WertpapierePfandrecht.wartefristGesetzlichesPfandrecht .frachtfuehrer true b = some .eineWoche ∧
     AustrianLawLean.UGB.WertpapierePfandrecht.gleichgestelltBeimGutenGlauben .frachtfuehrer = some true ∧
-    gutglaubensGleichstellung ⟨2006, 12, 31⟩ = .ja ∧ gutglaubensGleichstellung ⟨2007, 1, 1⟩ = .offen ∧
-    gutglaubensGleichstellung ⟨2007, 1, 1⟩ .ja = .ja ∧ gutglaubensGleichstellung ⟨2007, 1, 1⟩ .nein = .offen := by
+    gutglaubensGleichstellung ⟨2006, 12, 31⟩ = (.ja, .paragraph366Abs3AlteFassung) ∧
+    gutglaubensGleichstellung ⟨2007, 1, 1⟩ = (.ja, .paragraph367) := by
   cases b <;> decide
 
-/-- **Befund (§ 623 Abs 4):** Adressat der Androhung und der Benachrichtigungen ist der Empfänger; ist er nicht zu ermitteln oder verweigert er die Annahme, der Absender: dieselbe Entscheidung wie beim Frachtführer (§ 440 Abs 4).
+/-- Wem die Androhung des Pfandverkaufs und die Benachrichtigungen zugehen. -/
+inductive Adressat623 where
+  | empfaenger
+  | absender
+  deriving DecidableEq, Repr
+
+/-- § 623 Abs 4: Adressat der Androhung des Pfandverkaufs und der Benachrichtigungen ist der Empfänger; ist er nicht zu ermitteln oder verweigert er die Annahme des Gutes, der Absender. Ist offen, ob einer der beiden Fälle vorliegt, ist kein Adressat bestimmt (`none`).
     @key p623/abs4/satz1, p623/abs4/satz2 -/
-theorem adressat_623 :
-    AustrianLawLean.UGB.PfandrechtFrachtfuehrer.adressatDerAndrohung .nein .nein = some .empfaenger ∧
-    AustrianLawLean.UGB.PfandrechtFrachtfuehrer.adressatDerAndrohung .ja .nein = some .absender ∧
-    AustrianLawLean.UGB.PfandrechtFrachtfuehrer.adressatDerAndrohung .nein .ja = some .absender ∧
-    AustrianLawLean.UGB.PfandrechtFrachtfuehrer.adressatDerAndrohung .offen .nein = none := by decide
+def adressatDerAndrohung623 (empfaengerNichtZuErmitteln annahmeVerweigert : Wertung) : Option Adressat623 :=
+  match Wertung.oder empfaengerNichtZuErmitteln annahmeVerweigert with
+  | .ja => some .absender
+  | .nein => some .empfaenger
+  | .offen => none
+
+/-- **Befund (§ 623 Abs 4):** An den Absender geht die Androhung genau dann, wenn der Empfänger nicht zu ermitteln ist oder die Annahme verweigert; an den Empfänger genau dann, wenn beides feststehend nicht zutrifft. -/
+theorem adressat_623 (a b : Wertung) :
+    (adressatDerAndrohung623 a b = some .absender ↔ a = .ja ∨ b = .ja) ∧
+    (adressatDerAndrohung623 a b = some .empfaenger ↔ a = .nein ∧ b = .nein) := by
+  cases a <;> cases b <;> decide
 
 /-- **Befund (§ 623 Abs 1 und 2):** Gesichert sind die Forderungen des § 614; vor der Ablieferung genügt Zurückbehaltung oder Hinterlegung; nach der Ablieferung fehlt das Pfandrecht, wenn das Gut nicht mehr beim Empfänger ist. -/
 theorem pfandrecht_623_gdw (f : Forderung623) (z h : Wertung) (b s : Datum) (g : Option Datum) (hb : ¬ b.jahr < 2000) (hs : ¬ s.jahr < 2000)

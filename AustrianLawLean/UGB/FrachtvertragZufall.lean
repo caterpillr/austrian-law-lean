@@ -67,17 +67,17 @@ Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §N‘ und ‚HGB §N�
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 629 Abs 1 Z 1 Satz 2 knüpft den Rücktritt an ein nicht nur unerhebliches Hindernis. § 634 Abs 1 verweist auf ‚die im § 629 erwähnten Zufälle‘, ohne Satz 2 zu nennen; das Modell wendet die Schwelle auch nach dem Antritt an (Lesart).
+* § 629 Abs 1 Z 1 Satz 2 knüpft den Rücktritt an ein nicht nur unerhebliches Hindernis. § 634 Abs 1 verweist auf ‚die im § 629 erwähnten Zufälle‘, ohne Satz 2 zu nennen; das Modell entscheidet deshalb nach dem Antritt nicht: Ist das Hindernis unerheblich oder die Erheblichkeit offen, lautet das Ergebnis `offenLesartErheblichkeit`, weil es davon abhängt, ob Satz 2 auch hier gilt.
 * § 628 Abs 1 Z 3 verlangt, dass die nicht speziell bezeichneten Güter an Bord gebracht oder an der Ladungsstelle übernommen waren. Gehen sie vorher unter, sagt § 628 nichts (‚nicht geregelt‘).
 * § 628 Abs 1 Z 1 führt ‚insbesondere‘ Beispiele des Schiffsverlustes an (Unglück, Kondemnierung mit unverzüglichem Verkauf, Raub, Aufbringung als gute Prise); die Aufzählung ist nicht abschließend, das Modell nimmt den Verlust als Eingabe.
 * § 636 Abs 1 Satz 2 fordert die Erklärung ‚ohne Verzug‘; eine Frist nennt der Text nicht.
 
 ## Befunde
 
-* **Schicksal des Vertrags (`schicksal_628_gdw`, `schicksal_beispiele`):** Vor dem Antritt tritt er bei Verlust des Schiffes oder der speziell bezeichneten Güter außer Kraft, bei anderen Gütern nur nach Einladung oder Übernahme und ohne Ersatzlieferung; nach dem Antritt endet er bei Schiffsverlust mit Distanzfracht, bei Güterverlust ohne Fracht.
-* **Verfügung von hoher Hand und Krieg (`hoheHand_beispiele`):** Bei Vertrag über das ganze Schiff Rücktritt nur bei nicht nur unerheblichem Hindernis, nach dem Antritt erst nach der Wartefrist; bei Vertrag über Teil, Raum oder Stückgüter sogleich ohne Rücksicht auf die Dauer. Bei Krieg (Güter oder Schiff nicht mehr frei) ohne Wartefrist.
-* **Nur ein Teil der Ladung (`teil_beispiele`):** Vor dem Antritt hat der Befrachter die Wahl zwischen Ersatzgütern und Rücktritt gegen halbe Fracht, beim Stückgut- und Raumvertrag nur Ersatzgüter; nach dem Antritt volle Fracht (§§ 617, 618 bleiben unberührt).
-* **Wartefrist (`wartefrist_634_beispiele`):** Drei Monate in europäischen, fünf in außereuropäischen Häfen; Rücktritt erst nach Ablauf.
+* **Schicksal des Vertrags (`schicksal_628_gdw`, `schicksal_beispiele`):** Vor dem Antritt tritt er bei Verlust des Schiffes oder der speziell bezeichneten Güter außer Kraft, bei anderen Gütern nur nach Einladung oder Übernahme und ohne Ersatzlieferung; nach dem Antritt endet er bei Schiffsverlust mit Distanzfracht, soweit Güter geborgen oder gerettet werden, bei Güterverlust ohne Fracht, sofern § 618 nichts anderes bestimmt.
+* **Verfügung von hoher Hand und Krieg (`hoheHand_beispiele`):** Bei Vertrag über das ganze Schiff vor dem Antritt Rücktritt nur bei nicht nur unerheblichem Hindernis; nach dem Antritt erst nach der Wartefrist, und bei unerheblichem oder unsicherem Hindernis bleibt es offen; bei Vertrag über Teil, Raum oder Stückgüter sogleich ohne Rücksicht auf die Dauer. Bei Krieg (Güter oder Schiff nicht mehr frei) ohne Wartefrist.
+* **Nur ein Teil der Ladung (`teil_beispiele`, `kein_ruecktritt_keine_halbe_fracht`):** Vor dem Antritt hat der Befrachter die Wahl zwischen Ersatzgütern und Rücktritt gegen halbe Fracht, beim Stückgut-, Raum- und Teilvertrag nur Ersatzgüter und auch keine halbe Fracht aus Rücktritt; nach dem Antritt volle Fracht (§§ 617, 618 bleiben unberührt).
+* **Wartefrist (`wartefrist_634_beispiele`):** Drei Monate in europäischen, fünf in außereuropäischen Häfen; Rücktritt erst nach Ablauf und nur, solange das Hindernis noch besteht (ist es weg, bleibt es offen).
 
 **Annahmen:**
 * Tatsachen und unbestimmte Begriffe (Zufall, Dauer, Freiheit, Übernahme) sind Eingaben. Ob ein Ereignis eine Verfügung von hoher Hand oder ein Krieg ist, legt der Aufrufer mit der Wahl des Ereignisses fest.
@@ -120,8 +120,10 @@ inductive Ereignis where
 /-- Was aus dem Frachtvertrag wird. -/
 inductive Folge where
   | ausserKraft
+  /-- Endet; Distanzfracht nur, soweit Güter geborgen oder gerettet werden (§ 630 Abs 1 Satz 2). -/
   | endetMitDistanzfracht
-  | endetOhneFracht
+  /-- Endet ohne Fracht, sofern nicht § 618 das Gegenteil bestimmt (§ 633). -/
+  | endetOhneFrachtSoweitNicht618
   | ruecktrittBeider
   | ruecktrittBeiderNachWartefrist
   | befrachterWahlErsatzOderHalbeFracht
@@ -130,6 +132,8 @@ inductive Folge where
   /-- Die §§ 617 und 618 über den Verlust von Gütern (§ 636 Abs 4). -/
   | nach617
   | keinRuecktritt
+  /-- Nach dem Antritt, unerhebliches oder unsicheres Hindernis: offen, ob die Schwelle des § 629 Abs 1 Z 1 Satz 2 auch hier gilt. -/
+  | offenLesartErheblichkeit
   | unveraendert
   | nichtGeregelt
   | offen
@@ -144,7 +148,7 @@ def schicksalGanz (e : Ereignis) (nachAntritt : Bool) (g : Vertragsgegenstand) (
     | .offen => .offen
   match e with
   | .schiffVerloren => verlust .ausserKraft .endetMitDistanzfracht
-  | .gueterVerlorenSpeziell => verlust .ausserKraft .endetOhneFracht
+  | .gueterVerlorenSpeziell => verlust .ausserKraft .endetOhneFrachtSoweitNicht618
   | .gueterVerlorenNichtSpeziell anBord ersatz =>
     let vor : Folge :=
       match anBord, ersatz with
@@ -153,14 +157,16 @@ def schicksalGanz (e : Ereignis) (nachAntritt : Bool) (g : Vertragsgegenstand) (
       | .ja, .offen => .offen
       | .nein, _ => .nichtGeregelt
       | .offen, _ => .offen
-    verlust vor .endetOhneFracht
+    verlust vor .endetOhneFrachtSoweitNicht618
   | .verfuegungVonHoherHand dauer =>
     if g ≠ .schiffImGanzen then .ruecktrittBeider
     else
-      match dauer with
-      | .ja => if nachAntritt then .ruecktrittBeiderNachWartefrist else .ruecktrittBeider
-      | .nein => .keinRuecktritt
-      | .offen => .offen
+      match nachAntritt, dauer with
+      | false, .ja => .ruecktrittBeider
+      | false, .nein => .keinRuecktritt
+      | false, .offen => .offen
+      | true, .ja => .ruecktrittBeiderNachWartefrist
+      | true, _ => .offenLesartErheblichkeit
   | .krieg unfrei =>
     match unfrei with
     | .ja => .ruecktrittBeider
@@ -220,12 +226,13 @@ inductive Wahl636 where
   | ersatzgueter
   deriving DecidableEq, Repr
 
-/-- § 636 Abs 1 Satz 1 und Abs 2 Satz 1: Die zu zahlende Fracht (untere und obere Grenze bei ungerader Zahl, in Cent): bei Rücktritt die Hälfte der bedungenen Fracht (wie § 580 Abs 1), macht er von keinem Recht Gebrauch, die volle Fracht; bei Ersatzgütern sagt § 636 zur Höhe nichts (kein Wert). Die sonstigen Forderungen (§§ 580, 581) kommen hinzu und sind nicht gerechnet.
-    @key p636/abs1/satz1, p636/abs2/satz1 -/
-def frachtNach636 (wahl : Wahl636) (bedungeneFrachtCent : Nat) : Option (Nat × Nat) :=
+/-- § 636 Abs 1 Satz 1 und Abs 2 Satz 1: Die zu zahlende Fracht (untere und obere Grenze bei ungerader Zahl, in Cent): bei Rücktritt die Hälfte der bedungenen Fracht (wie § 580 Abs 1), macht er von keinem Recht Gebrauch, die volle Fracht; bei Ersatzgütern sagt § 636 zur Höhe nichts (kein Wert). Beim Vertrag, der nicht das ganze Schiff betrifft, kann der Befrachter nicht zurücktreten (§ 641 Abs 1 Z 2), also gibt es für den Rücktritt keinen Betrag. Die sonstigen Forderungen (§§ 580, 581) kommen hinzu und sind nicht gerechnet.
+    @key p636/abs1/satz1, p636/abs2/satz1, p641/abs1/z2 -/
+def frachtNach636 (wahl : Wahl636) (g : Vertragsgegenstand) (bedungeneFrachtCent : Nat) : Option (Nat × Nat) :=
   match wahl with
   | .keines => some (bedungeneFrachtCent, bedungeneFrachtCent)
-  | .ruecktritt => some (AustrianLawLean.UGB.WartezeitRuecktrittFautfracht.fautfrachtHaelfte bedungeneFrachtCent .einfach)
+  | .ruecktritt =>
+    if g = .schiffImGanzen then some (AustrianLawLean.UGB.WartezeitRuecktrittFautfracht.fautfrachtHaelfte bedungeneFrachtCent .einfach) else none
   | .ersatzgueter => none
 
 /-- § 636 Abs 2 Satz 2: Den durch Krieg, Ein- oder Ausfuhrverbot oder eine andere Verfügung von hoher Hand unfrei gewordenen Teil der Ladung muss der Befrachter jedenfalls aus dem Schiff herausnehmen (`ja`); sonst sagt der Satz nichts (`offen`).
@@ -248,14 +255,15 @@ def wartefristMonate (europaeischerHafen : Bool) : Nat := if europaeischerHafen 
 def fristbeginn634 (kundeImHafen : Bool) (tagDerKunde : Datum) (ersterHafenDanach : Option Datum) : Option Datum :=
   if kundeImHafen then some tagDerKunde else ersterHafenDanach
 
-/-- § 634 Abs 2 und 3: Ob am Tag `tag` nach der Wartefrist zurückgetreten werden kann: ja erst nach ihrem Ablauf (der letzte Tag der Frist gehört noch zum Warten; ein bloßer Zeitablauf rückt an freien Tagen nicht). Ohne Kunde oder vor 2000 `offen`.
+/-- § 634 Abs 2 und 3: Ob am Tag `tag` nach der Wartefrist wegen des Hindernisses zurückgetreten werden kann. Die Frist läuft ab `fristbeginn` (bei Kunde auf See der erste Hafen danach, `fristbeginn634`); der letzte Tag der Frist gehört noch zum Warten (`nein`; ein bloßer Zeitablauf rückt an freien Tagen nicht). Danach ja, wenn das Hindernis am Tag des Rücktritts noch besteht; ist es beseitigt oder offen, `offen` (der Text sagt nichts Ausdrückliches). Ohne Fristbeginn oder vor 2000 `offen`.
     @key p634/abs2, p634/abs3 -/
-def ruecktrittNachWartefrist (kunde : Option Datum) (tag : Datum) (europaeischerHafen : Bool) : Wertung :=
-  match kunde with
+def ruecktrittNachWartefrist (fristbeginn : Option Datum) (tag : Datum) (europaeischerHafen : Bool) (hindernisBestehtNoch : Wertung) : Wertung :=
+  match fristbeginn with
   | none => .offen
   | some k =>
     if k.jahr < 2000 ∨ tag.jahr < 2000 then .offen
-    else Wertung.ofBool (Datum.lt (Datum.plusMonate k (wartefristMonate europaeischerHafen)) tag)
+    else if Datum.lt (Datum.plusMonate k (wartefristMonate europaeischerHafen)) tag then nurJa hindernisBestehtNoch
+    else .nein
 
 /-- Wo das Schiff nach dem Rücktritt entladen wird (§ 634 Abs 4). -/
 inductive Ausladehafen where
@@ -273,10 +281,10 @@ def ausladehafen634 (anderweitigVereinbart : Wertung) : Option Ausladehafen :=
 
 /-! ## Sätze -/
 
-/-- **Befund (§§ 628, 630, 633):** Bei feststehendem Zufall tritt der Vertrag vor dem Antritt außer Kraft bei Schiffsverlust und Verlust der speziell bezeichneten Güter; nach dem Antritt endet er mit Distanzfracht (Schiff) oder ohne Fracht (Güter), gleich welcher Vertragsgegenstand. -/
+/-- **Befund (§§ 628, 630, 633):** Bei feststehendem Zufall tritt der Vertrag vor dem Antritt außer Kraft bei Schiffsverlust und Verlust der speziell bezeichneten Güter; nach dem Antritt endet er mit Distanzfracht (Schiff) oder ohne Fracht, sofern § 618 nichts anderes bestimmt (Güter), gleich welcher Vertragsgegenstand. -/
 theorem schicksal_628_gdw (g : Vertragsgegenstand) :
     schicksal .schiffVerloren false false g .ja = .ausserKraft ∧ schicksal .schiffVerloren true false g .ja = .endetMitDistanzfracht ∧
-    schicksal .gueterVerlorenSpeziell false false g .ja = .ausserKraft ∧ schicksal .gueterVerlorenSpeziell true false g .ja = .endetOhneFracht ∧
+    schicksal .gueterVerlorenSpeziell false false g .ja = .ausserKraft ∧ schicksal .gueterVerlorenSpeziell true false g .ja = .endetOhneFrachtSoweitNicht618 ∧
     schicksal .schiffVerloren false false g .nein = .nichtGeregelt ∧ schicksal .schiffVerloren true false g .offen = .offen := by
   cases g <;> decide
 
@@ -286,7 +294,7 @@ theorem schicksal_beispiele :
     schicksal (.gueterVerlorenNichtSpeziell .ja .offen) false false .stueckgueter .ja = .offen ∧
     schicksal (.gueterVerlorenNichtSpeziell .nein .nein) false false .stueckgueter .ja = .nichtGeregelt ∧
     schicksal (.gueterVerlorenNichtSpeziell .offen .nein) false false .stueckgueter .ja = .offen ∧
-    schicksal (.gueterVerlorenNichtSpeziell .nein .nein) true false .stueckgueter .ja = .endetOhneFracht ∧
+    schicksal (.gueterVerlorenNichtSpeziell .nein .nein) true false .stueckgueter .ja = .endetOhneFrachtSoweitNicht618 ∧
     bleibtTrotzVerlust628 .ja .ja .ja = .ja ∧ bleibtTrotzVerlust628 .nein .ja .ja = .nein ∧ bleibtTrotzVerlust628 .ja .nein .ja = .nein ∧
     bleibtTrotzVerlust628 .ja .ja .nein = .nein ∧ bleibtTrotzVerlust628 .ja .offen .ja = .offen ∧
     lastDerErsatzabladungCent 100 40 .ja = some 140 ∧ lastDerErsatzabladungCent 100 40 .nein = some 100 ∧
@@ -296,7 +304,8 @@ theorem hoheHand_beispiele :
     schicksal (.verfuegungVonHoherHand .ja) false false .schiffImGanzen .offen = .ruecktrittBeider ∧
     schicksal (.verfuegungVonHoherHand .ja) true false .schiffImGanzen .offen = .ruecktrittBeiderNachWartefrist ∧
     schicksal (.verfuegungVonHoherHand .nein) false false .schiffImGanzen .ja = .keinRuecktritt ∧
-    schicksal (.verfuegungVonHoherHand .nein) true false .schiffImGanzen .ja = .keinRuecktritt ∧
+    schicksal (.verfuegungVonHoherHand .nein) true false .schiffImGanzen .ja = .offenLesartErheblichkeit ∧
+    schicksal (.verfuegungVonHoherHand .offen) true false .schiffImGanzen .ja = .offenLesartErheblichkeit ∧
     schicksal (.verfuegungVonHoherHand .offen) false false .schiffImGanzen .ja = .offen ∧
     schicksal (.verfuegungVonHoherHand .nein) false false .stueckgueter .ja = .ruecktrittBeider ∧
     schicksal (.verfuegungVonHoherHand .nein) true false .verhaeltnismaessigerTeil .ja = .ruecktrittBeider ∧
@@ -321,8 +330,25 @@ theorem teil_beispiele :
     schicksal .schiffVerloren false true .schiffImGanzen .ja = .nichtGeregelt ∧
     ersatzgueterZulaessig636 .nachArtOderGattung .nein = .ja ∧ ersatzgueterZulaessig636 .nachArtOderGattung .ja = .nein ∧
     ersatzgueterZulaessig636 .speziell .nein = .offen ∧
-    frachtNach636 .ruecktritt 1001 = some (500, 501) ∧ frachtNach636 .keines 1001 = some (1001, 1001) ∧ frachtNach636 .ersatzgueter 1001 = none ∧
+    frachtNach636 .ruecktritt .schiffImGanzen 1001 = some (500, 501) ∧ frachtNach636 .ruecktritt .stueckgueter 1001 = none ∧
+    frachtNach636 .ruecktritt .verhaeltnismaessigerTeil 1001 = none ∧ frachtNach636 .ruecktritt .bestimmtBezeichneterRaum 1001 = none ∧
+    frachtNach636 .keines .stueckgueter 1001 = some (1001, 1001) ∧ frachtNach636 .ersatzgueter .schiffImGanzen 1001 = none ∧
     herausnahmeGeboten636 .ja = .ja ∧ herausnahmeGeboten636 .nein = .offen := by decide
+
+/-- **Befund (§§ 636, 641 Abs 1 Z 2):** Wo der Befrachter vor dem Antritt nur Ersatzgüter liefern darf, gibt es auch keine halbe Fracht aus Rücktritt. -/
+theorem kein_ruecktritt_keine_halbe_fracht (e : Ereignis) (g : Vertragsgegenstand) (z : Wertung) (f : Nat)
+    (h : schicksal e false true g z = .befrachterNurErsatzgueter) : frachtNach636 .ruecktritt g f = none := by
+  have hs : ∀ (e : Ereignis) (z : Wertung), schicksal e false true .schiffImGanzen z ≠ .befrachterNurErsatzgueter := by
+    intro e z
+    rcases e with _ | _ | ⟨a, b⟩ | d | u
+    · cases z <;> decide
+    · cases z <;> decide
+    · cases a <;> cases b <;> cases z <;> decide
+    · cases d <;> cases z <;> decide
+    · cases u <;> cases z <;> decide
+  cases g
+  · exact absurd h (hs e z)
+  all_goals rfl
 
 theorem fracht_633_beispiele :
     frachtBeiVerlustNachAntritt633 .natuerlicheBeschaffenheit = .ja ∧ frachtBeiVerlustNachAntritt633 .tierUnterwegsGestorben = .ja ∧
@@ -330,15 +356,18 @@ theorem fracht_633_beispiele :
 
 theorem wartefrist_634_beispiele :
     wartefristMonate true = 3 ∧ wartefristMonate false = 5 ∧
-    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 10⟩ true = .nein ∧
-    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 11⟩ true = .ja ∧
-    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 11⟩ false = .nein ∧
-    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 6, 11⟩ false = .ja ∧
-    ruecktrittNachWartefrist (some ⟨2026, 11, 30⟩) ⟨2027, 2, 28⟩ true = .nein ∧
-    ruecktrittNachWartefrist (some ⟨2026, 11, 30⟩) ⟨2027, 3, 1⟩ true = .ja ∧
-    ruecktrittNachWartefrist none ⟨2026, 4, 11⟩ true = .offen ∧ ruecktrittNachWartefrist (some ⟨1999, 1, 10⟩) ⟨2026, 4, 11⟩ true = .offen ∧
-    ruecktrittNachWartefrist (some ⟨2000, 1, 10⟩) ⟨2000, 6, 11⟩ true = .ja ∧
-    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨1999, 6, 11⟩ true = .offen ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 10⟩ true .ja = .nein ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 11⟩ true .ja = .ja ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 11⟩ true .nein = .offen ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 11⟩ true .offen = .offen ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 10⟩ true .nein = .nein ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 4, 11⟩ false .ja = .nein ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨2026, 6, 11⟩ false .ja = .ja ∧
+    ruecktrittNachWartefrist (some ⟨2026, 11, 30⟩) ⟨2027, 2, 28⟩ true .ja = .nein ∧
+    ruecktrittNachWartefrist (some ⟨2026, 11, 30⟩) ⟨2027, 3, 1⟩ true .ja = .ja ∧
+    ruecktrittNachWartefrist none ⟨2026, 4, 11⟩ true .ja = .offen ∧ ruecktrittNachWartefrist (some ⟨1999, 1, 10⟩) ⟨2026, 4, 11⟩ true .ja = .offen ∧
+    ruecktrittNachWartefrist (some ⟨2000, 1, 10⟩) ⟨2000, 6, 11⟩ true .ja = .ja ∧
+    ruecktrittNachWartefrist (some ⟨2026, 1, 10⟩) ⟨1999, 6, 11⟩ true .ja = .offen ∧
     fristbeginn634 true ⟨2026, 1, 10⟩ (some ⟨2026, 2, 1⟩) = some ⟨2026, 1, 10⟩ ∧
     fristbeginn634 false ⟨2026, 1, 10⟩ (some ⟨2026, 2, 1⟩) = some ⟨2026, 2, 1⟩ ∧ fristbeginn634 false ⟨2026, 1, 10⟩ none = none ∧
     ausladehafen634 .ja = some .vereinbarter ∧ ausladehafen634 .nein = some .hafenBeiErklaerungDesRuecktritts ∧ ausladehafen634 .offen = none := by decide +kernel

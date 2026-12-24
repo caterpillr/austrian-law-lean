@@ -6728,6 +6728,19 @@
       "dateien": [
         "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "907",
+      "dokumentnummer": "NOR40098026",
+      "hash": "sha256:aa8b73a68e38a953e5b9c69e0e86edf7645f8e812410655442ccf44fbdb25f8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
+      ]
     }
   ],
   "judikatur": [
