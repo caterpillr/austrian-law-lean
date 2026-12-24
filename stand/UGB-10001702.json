@@ -6268,6 +6268,463 @@
       "dateien": [
         "AustrianLawLean/UGB/AnnahmeZahlungsStattFrachtVerlust.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "655",
+      "dokumentnummer": "NOR12022190",
+      "hash": "sha256:f308ee9c80990fd2bcb3905a0da75d72b692d19dd7bbd5b253fc1feade2cbba4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementBeweisFrachtmenge.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "656",
+      "dokumentnummer": "NOR12022191",
+      "hash": "sha256:77052697c4049258481b0d3c8ef18ed4c613fd93881456339f7cf0a97c76d41f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementBeweisFrachtmenge.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "657",
+      "dokumentnummer": "NOR12022192",
+      "hash": "sha256:d24cf0f359c09cbd34039ba23155dda628ce14db48f9d12edbc3ad7bb61ad9ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementBeweisFrachtmenge.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "658",
+      "dokumentnummer": "NOR12022193",
+      "hash": "sha256:d0fc9ace89388466c6504b27c14b6b6fbc623a7e1090a1c7766f10c2e87e96d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ErsatzHoeheHoechstbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "659",
+      "dokumentnummer": "NOR12022194",
+      "hash": "sha256:8a36e6bdc29e72b9cf24a6413098e9ed1b3e037191b7d2542e5383c8e2fb3b29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ErsatzHoeheHoechstbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "660",
+      "dokumentnummer": "NOR12022195",
+      "hash": "sha256:83009504312ccff8d2d84a0375aa0832e9c3c593a02f45367206af7a1a4bdb3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ErsatzHoeheHoechstbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "661",
+      "dokumentnummer": "NOR12022196",
+      "hash": "sha256:5693b2900ef2f7480596605d0a6107440a5ee133dc3679d10d013d55c8e96358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ErsatzHoeheHoechstbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "662",
+      "dokumentnummer": "NOR12022197",
+      "hash": "sha256:9e03bd1d490ba4c6319d5945556f2e6ef15cb6820de2995ac78fa4f7e97d5940",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FreizeichnungsverbotVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "663",
+      "dokumentnummer": "NOR12022198",
+      "hash": "sha256:d228faeef844400e0f3d4509dfbd3211556903e921805667aca9d9809d650b31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FreizeichnungsverbotVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "663a",
+      "dokumentnummer": "NOR12022199",
+      "hash": "sha256:2bdd4a4f0ac67ebd601e5b424bfa8d341d1020bfa001d6573fb6c5619b922e2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FreizeichnungsverbotVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "663b",
+      "dokumentnummer": "NOR12022200",
+      "hash": "sha256:c262410e42680e258770644f342a77591ca2c794288f6fa297fe5d9956047873",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FreizeichnungsverbotVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "664",
+      "dokumentnummer": "NOR12022201",
+      "hash": "sha256:67279f671cdb7be14362c394b2dfb76f748d1aeffb6daa0256577217a9adf6fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "665",
+      "dokumentnummer": "NOR12022202",
+      "hash": "sha256:00588bf0a7b45efc6ef9d2acee915851744ab2e6aa60ac60326772dc19df1158",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "666",
+      "dokumentnummer": "NOR12022203",
+      "hash": "sha256:7e7936b9302b00dcbf74405d4ab3eee95854cfd71ceaa64bef73ffb2eb8ac079",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "667",
+      "dokumentnummer": "NOR12022204",
+      "hash": "sha256:fc28b332b8508eb2cbe8f092e627b81c79aff342e124a35a1f1ca83d55af465f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "668",
+      "dokumentnummer": "NOR12022205",
+      "hash": "sha256:7c3430277438751464201f975f0916409d169df8999b2e0e11355897bbc548e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "669",
+      "dokumentnummer": "NOR12022206",
+      "hash": "sha256:3c9d8de874d5fcf5edf2abb122eb4281d24af97766b2a3fdd516d99fa2f6ee81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "670",
+      "dokumentnummer": "NOR12022207",
+      "hash": "sha256:261db456034062877ddc8b13592f4073b4e9ba2e52fe0f57e0a1d15791a9314c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "671",
+      "dokumentnummer": "NOR12022208",
+      "hash": "sha256:6e8be3ee90909c7ad4c02755c96a704d30ee5c261a1d6bc9b1954ed2c1ae2910",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtUnterkunftReisegut.lean",
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "676",
+      "dokumentnummer": "NOR12022213",
+      "hash": "sha256:acfcb7ca62341a7141d04968c948822d87293cbffa660d00b9fedda0c6b96cc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "677",
+      "dokumentnummer": "NOR12022214",
+      "hash": "sha256:ea264f9fb634b40df02d7e097c44fe2f9d702cde9a61773d9496a3834a2f8b06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "678",
+      "dokumentnummer": "NOR12022215",
+      "hash": "sha256:9e9e47440971e467ade78a67daa7fbc0cee6384c07ff76de7e79a6ce9bbf6e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtsgeldRuecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "672",
+      "dokumentnummer": "NOR12022209",
+      "hash": "sha256:a7c375512c3658e66da3dd4dd07181bee5474d258a387d21915c201ccaefea40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtUnterkunftReisegut.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "673",
+      "dokumentnummer": "NOR12022210",
+      "hash": "sha256:ccfa3ca4d5fc647b38a712e7cfa135397d389989febe3f3e35ef177c1f39fbe1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtUnterkunftReisegut.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "674",
+      "dokumentnummer": "NOR12022211",
+      "hash": "sha256:bc8d20427b042ca893c25ad908e273086353c03a2623a4b5b977d861f712d95b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UeberfahrtUnterkunftReisegut.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "700",
+      "dokumentnummer": "NOR12022237",
+      "hash": "sha256:49dff4d3b892e02347d133096cb04c974254395c4e55f69024f9f715af5091e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiEinordnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "701",
+      "dokumentnummer": "NOR12022238",
+      "hash": "sha256:837555260e9567de68fce001990b2e8c2beba613cc63b5fe7a3c9f9176fedcd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiEinordnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "702",
+      "dokumentnummer": "NOR12022239",
+      "hash": "sha256:3b4c0ee51e0cc4262643050a6d91f926d85fbbba0591aec1ce0acabe20cd2eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiEinordnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "703",
+      "dokumentnummer": "NOR12022240",
+      "hash": "sha256:8f5f04c0466b79fd45999895bf44705048ccfacd3f804c13cfc46486011b9d7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiEinordnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "706",
+      "dokumentnummer": "NOR12022243",
+      "hash": "sha256:686dcc4fcc66e815029c9bb6477eaeda7089967e0d3164fda4d263377929214e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiEinordnung.lean",
+        "AustrianLawLean/UGB/HavereiSchadensberechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "707",
+      "dokumentnummer": "NOR12022244",
+      "hash": "sha256:bac3b522bb2561ac12292c8231fde6ea4412dd698dc94907f563dee9da03e81f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiEinordnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "704",
+      "dokumentnummer": "NOR12022241",
+      "hash": "sha256:aa4fe3d6b4dc277c2b4456bcd6313185316a2501c855a2491e3da8aecd519cd2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSchadensberechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "705",
+      "dokumentnummer": "NOR12022242",
+      "hash": "sha256:07bbfbf9a92d19fad502b0877de11acbdc79b3452f613d97565271dddeb7e895",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSchadensberechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "708",
+      "dokumentnummer": "NOR12022245",
+      "hash": "sha256:eda08cdd11fec00a51ba0c049dedd292475649a2b8005ff6a38c863aac779ba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSchadensberechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "709",
+      "dokumentnummer": "NOR12022246",
+      "hash": "sha256:ba10f1d94d33eeed7a2a47049c9f5b21f10ba412c3524ad5fba4747650a4b92f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSchadensberechnung.lean"
+      ]
     }
   ],
   "judikatur": [
