@@ -15,8 +15,8 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
   Informationen fehlen und das Recht nicht nach Abs 5 erloschen ist; rechtzeitig heißt Absendung nicht nach dem Ende der Frist von
   14 bzw. 30 Tagen ab dem späteren der beiden Tage (Vertrag, Informationen), das über freie Tage auf den nächsten Werktag rückt; verfristet nach
   diesem Ende; liegt das Ende am Karfreitag und kommt es darauf an, ist der Status `offen`.
-* **Der letzte Tag der Frist im Modell, scharf für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`; der zweite Satz nur, wenn das Ende nicht auf einen freien Tag rückt): für jeden Beginntag
-  `b` und jede Fristlänge (14 oder 30 Tage) ist die Absendung am Tag `b + 14` (bzw. `b + 30`) rechtzeitig und am Tag danach verfristet,
+* **Der rechnerisch letzte Tag der Frist im Modell, für jeden Beginn** (`rechtzeitig_am_letzten_tag`, `verfristet_am_tag_danach`; der zweite Satz nur, wenn das Ende nicht auf einen freien Tag rückt): für jeden Beginntag
+  `b` und jede Fristlänge (14 oder 30 Tage) ist die Absendung bis zum Tag `b + 14` (bzw. `b + 30`) rechtzeitig, und, wenn das Ende nicht auf einen freien Tag rückt, am Tag danach verfristet,
   wenn die Informationen vollständig sind, kein Erlöschen nach Abs 5 für diese Erklärung vorliegt (`erloschen … = .nein`) und kein Ausschluss nach Abs 7.
   Das gilt **nur in der Zählweise des Modells** (siehe ‚Zählweise der Rücktrittsfrist‘ unten: Beginntag nicht mitgezählt); zählt der Beginntag mit, ist der letzte Tag `b + 13` (`b + 29`).
 * **Spätere Information, spätere Absendung, längere Frist** (`spaetere_information_bleibt_rechtzeitig`, `frueher_absenden_bleibt_moeglich`,
@@ -24,14 +24,14 @@ des § 96); hier stehen Aussagen **für alle Eingaben**.
   wer früher absendet, behält die Möglichkeit zum Rücktritt; bei der Lebensversicherung (30 Tage) bleibt rechtzeitig, was mit 14 Tagen rechtzeitig war.
 * **Abs 5 begrenzt alles, auch das offene Recht** (`moeglich_bis_erloschen`; ausgewiesen: `erloschen_gdw` und `erloschen_schlaegt_fehlende_information`, sie entfalten `erloschen` und
   die Prüfreihenfolge in `status`):
-  Ist der Versicherungsschein samt Belehrung zugegangen, ist der Rücktritt höchstens bis zum Ende der Monatsfrist danach (bei einem freien Tag: dem nächsten Werktag) sicher möglich, auch wenn weitere
+  Ist der Versicherungsschein samt Belehrung zugegangen, ist der Rücktritt höchstens bis zum Ende der Monatsfrist danach (bei Samstag, Sonntag oder Feiertag: dem nächsten Werktag; liegt es am Karfreitag, ist nur der Tag selbst sicher) sicher möglich, auch wenn weitere
   Informationen noch fehlen (Annahme des Modells: `informationenVollstaendig = none` und `scheinMitBelehrung = some …` können zugleich vorliegen).
 * **§ 8 im Allgemeinen** (`verlaengerung_gdw`, `kuendigungsfrist_gdw`, `verzicht_gdw`: ausgewiesen, sie entfalten nur die Definition;
   `verbraucherKuendigung_gdw`, `verbraucher_termin_nicht_vor_drei_jahren`, `verbraucher_frueher_erklaert_bleibt_zulaessig`):
   Die Prüfung nach § 8 Abs 3 Satz 1 lässt zu einem Termin vor dem dritten Jahrestag für jeden Beginn keine Kündigung zu (ersetzt die vier Beispiele
   in `verbraucher_nicht_vor_drei_jahren`; andere Kündigungsrechte sind nicht geprüft).
 * **§ 96** (`kuendigungNachFall_gdw`, `kuendigungNachFall_letzter_tag`, `wirkung_versicherer_28_bis_31`; ausgewiesen: `kuendigungNachFall_gdw`, `kuendigungNachFall_tag_danach` und `terminVNZulaessig_grenze` (§ 96 Abs 2 Satz 3), sie entfalten die Definitionen):
-  die Frist von einem Monat läuft für jeden Abschluss mindestens bis `plusMonate verh 1` (einschließlich); ist das kein freier Tag, ist die Kündigung einen Tag später unzulässig; das
+  die Frist von einem Monat läuft für jeden Abschluss mindestens bis `plusMonate verh 1` (einschließlich); rückt dieses Ende nicht (kein Samstag, Sonntag, Feiertag oder Karfreitag), ist die Kündigung einen Tag später unzulässig; das
   rechnerische Ende der Kündigungsfrist des Versicherers (der Tag, den `fruehesteWirkungVersicherer` liefert) liegt 28 bis 31 Tage nach der Erklärung
   (`Datum.monatsfrist_laenge`). Ob die Kündigung an diesem Tag oder erst mit seinem Ablauf, also am Folgetag, wirkt, sagt § 96 Abs 2 Satz 2 nicht.
 
@@ -145,7 +145,7 @@ theorem rechtzeitig_am_letzten_tag (r : Ruecktritt) (k : Fristkalender) (d a : D
   exact ⟨h7, he, d, hd, Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
     (Nat.le_trans ha (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))⟩
 
-/-- Ist der Tag `b + n` kein freier Tag (das Ende rückt nicht), ist die Absendung am Tag danach verfristet (gleiche Voraussetzungen, nur das
+/-- Rückt das Ende am Tag `b + n` nicht (kein Samstag, Sonntag, Feiertag oder Karfreitag), ist die Absendung am Tag danach verfristet (gleiche Voraussetzungen, nur das
     Erlöschen nach Abs 5 muss hier nicht ausgeschlossen sein). -/
 theorem verfristet_am_tag_danach (r : Ruecktritt) (k : Fristkalender) (d a : Datum)
     (hd : r.informationenVollstaendig = some d) (h7 : r.ausgenommen = false)

@@ -88,7 +88,8 @@ diese Fristen des VersVG gilt, ist eine Anwendung der allgemeinen Regel, keine E
 ‚VersVG §5c‘ 0 Treffer, ‚VersVG §96‘ 2 Treffer, keiner zum Fristende). Am Karfreitag bleibt das Ende offen (Issue #832).
 Nicht verschoben werden die Zurückrechnung vom Kündigungstermin (§ 8 Abs 3; das Modell rechnet dort wie bisher ohne
 freie Tage; Gegenlesart: Fällt der letzte Tag für die Erklärung auf einen freien Tag, müsste sie schon am vorangehenden
-Werktag zugehen, `Fristfunktion.rueckwaerts`; RS0024393 betrifft nur den Termin selbst, nicht diesen Tag) und
+Werktag zugehen, `Fristfunktion.rueckwaerts`; Beispiel nach `verbraucherKuendigungZulaessig`; RS0024393, OGH 2 Ob 39/55, ECLI:AT:OGH0002:1955:RS0024393, betrifft nur den
+Termin selbst, nicht diesen Tag: »Der Kündigungstermin wird nicht dadurch um einen Tag verschoben, daß der Fünfzehnte auf einen Sonntag oder Feiertag fällt.«) und
 das Ende der Kündigungsfrist des Versicherers (§ 96 Abs 2 Satz 2, bloßer Zeitablauf). Bei § 96 ist der Tag der
 Erklärung der Tag des Zugangs; bei § 5c genügt die Absendung (Abs 4).
 (2) § 5c Abs 2: Die Frist beginnt mit dem späteren der Tage Vertragsabschluss und Erhalt aller Informationen
@@ -230,6 +231,13 @@ def verbraucherKuendigungZulaessig (verbraucher : Bool) (laufzeitMonate : Nat) (
     (List.range 100).any (fun n =>
       decide (3 ≤ n + 3) && decide ((plusMonate beginn (12 * (n + 3))).toTag = termin.toTag)) &&
     decide ((plusMonate erklaerung 1).toTag ≤ termin.toTag)
+
+/-- Beispiel zur Zurückrechnung (§ 8 Abs 3, Annahme 1): Für den Termin 1. Dezember 2029 ist der rechnerisch letzte Tag der Erklärung der
+    1. November 2029 (Allerheiligen). Das Modell lässt die Kündigung an diesem Tag zu; nach der Gegenlesart (`Fristfunktion.rueckwaerts`)
+    ist die Rechtzeitigkeit an diesem Tag offen. -/
+example : verbraucherKuendigungZulaessig true 48 ⟨2026, 12, 1⟩ ⟨2029, 12, 1⟩ ⟨2029, 11, 1⟩ = true ∧
+    (Grundlagen.Fristende.Fristfunktion.ende .rueckwaerts argKalender (Datum.toTag ⟨2029, 11, 1⟩)).rechtzeitig (Datum.toTag ⟨2029, 11, 1⟩) = Wertung.offen := by
+  decide +kernel
 
 /-! ## Kündigung nach dem Versicherungsfall (§ 96) -/
 

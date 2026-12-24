@@ -184,7 +184,7 @@ structure Verletzung where
   urkundeZugegangen : Bool := true
   /-- Tag, an dem der Versicherer von der Verletzung Kenntnis erlangt hat (§ 6 Abs 1 Satz 2). -/
   kenntnis : Datum := ⟨2026, 1, 1⟩
-  /-- Tag der Kündigung durch den Versicherer, falls er gekündigt hat (§ 6 Abs 1 Satz 2). -/
+  /-- Tag, an dem die Kündigung des Versicherers zugeht (RS0122645), falls er gekündigt hat (§ 6 Abs 1 Satz 2). -/
   kuendigung : Option Datum := none
   /-- Der Versicherer hat von der Verletzung erst nach dem Versicherungsfall Kenntnis erlangt: Dann
       besteht der Kündigungszwang des § 6 Abs 1 Satz 3 nicht (OGH RS0080523, 7 Ob 33/09t). -/
