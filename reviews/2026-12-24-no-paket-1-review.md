@@ -142,3 +142,27 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Kein Bau, kein Gate, keine Mutation (die Testergebnisse sind gelesen und von Hand nachgerechnet, nicht ausgeführt). VfGH G94/78 und G99/00, OGH 3Ob44/26f und die Entscheidungstexte hinter den Rechtssätzen. Die Fassungsstichtage der einzelnen Funktionen außer §§ 3, 3b, 6a, 14, 19. `NTG/Tarif`, `Gruppen/Notarstellen`, `AussStrG/Beurkundungen`.
+
+## Erledigung
+
+Stand 24. Dezember 2026. Alle 15 Befunde trugen; jeder wurde am Normtext geprüft, 4 zusätzlich an den ErläutRV 19 BlgNR 27. GP, 10, 11 und 15 an den Rechtssätzen bzw. am Entscheidungstext.
+
+1. § 25 Z 2 zitiert; `partnerschaftMoeglich22` nimmt `dauersubstitutBestellt : Wertung`. § 25 steht in `stand/` ohne Moduldatei und gilt nicht als erledigt.
+2. Z 7 in Grundlagen, Wirtschaftswissenschaft und sonstige Gebiete geteilt (`nichtRechtlich` entfällt); jedes muss vorkommen, die Summen sind gleich. `fehlendeGebiete` liefert `Gebiet6a`. Z 1 bis 5 wie bisher, Z 6 verlangt nichts.
+3. `altersendeNach19` rechnet jede Lesart; `amtErloschen19` ist nur zwischen den zwei Enden offen; Tests am Tag vor, an und nach beiden.
+4. `ausgeschlossen`, Materialien zitiert, der Vermerk entfällt. Die Funktion antwortet erst ab 1. April 2020; davor verwies lit b auf den ganzen § 7 Abs 1.
+5. `bestaetigungSchuldet3b` und `vollmachtNachweisNoetig5` liefern `Option Ausgang` mit `nichtGeregelt`; offen bleibt nur die Wertung zur Exekutionsfähigkeit.
+6. `imZertifikatNachzuweisen13 : List Zertifikatsangabe13` mit `hinweisUrkundsperson`.
+7. `siegelvorlageRechtzeitig13` (am Tag der Angelobung offen), `neueAngelobungNoetig17`, Schritt `tageBekanntmachen`.
+8. Konstruktor `gerichtskommissaer`, Satz `no_gerichtskommissaer_amt`.
+9. Doc-Text, Annahme und Lesart 5 an die Rechnung angeglichen.
+10. RS0071096 und RS0029145 eingeordnet, der Satz zu den übrigen Treffern berichtigt.
+11. RS0000567 steht bei `umfang`.
+12. Antwort neu: Fälligkeit (§ 7 Abs 2 EO, mit `zeitpunkt7` belegt) und Weg.
+13. Antwort neu in Alltagssprache, mit Hinweis auf die Anwaltspflicht (§ 27 ZPO, `absoluteAnwaltspflicht`) und darauf, was nicht geprüft ist.
+14. Befund gestrichen: Aus der Feststellung folgt im Modell nichts Eigenes.
+15. Ein Satz zu VfGH G146/08 im Kopf von `NO/Besetzung`.
+
+**Offen:** Innerhalb einer Ziffer des § 6a Abs 2 werden die Fächer nicht einzeln gezählt. Wer den Notar unterhalb der Anwaltspflicht vertreten darf, ist nicht geprüft.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): 185 Mutanten, 155 gültig, 154 getötet, 1 überlebt, 30 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `studiumGenuegt6a` und ändert kein Ergebnis. Ohne gültigen Mutanten: `altersende19` (Werte durch `no_alter_grenzen` festgelegt).
