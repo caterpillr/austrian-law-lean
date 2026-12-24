@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 /-!
 # Notar-Partnerschaften (§§ 22 bis 24 NO)
 
-Bildung, Genehmigung, Widerruf, Firma und Kanzleisitz der Notar-Partnerschaft. Die §§ 25 ff. folgen in Paket 2 und sind hier nur verwiesen.
+Bildung, Genehmigung, Widerruf, Firma und Kanzleisitz der Notar-Partnerschaft. Die §§ 25 bis 29 (Erfordernisse der Gesellschafter) stehen in `NO/PartnerschaftErfordernisse.lean`.
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 22 (`NOR40072130`), § 23 (`NOR40263735`), § 24 (`NOR40263736`); aus § 25 ist nur Z 2 zitiert (siehe unten).
 
@@ -37,7 +37,7 @@ Zitate:
   * § 24 Abs 1 Satz 6: „Erlischt das Amt eines Notars, so ist die Firma spätestens mit Beendigung seiner Substitution zu ändern.“
   * § 24 Abs 2 Satz 1: „Die Notar-Partnerschaft darf nur einen Kanzleisitz haben.“
   * § 24 Abs 2 Satz 2: „Im Fall einer Notar-Partnerschaft zwischen nicht in Kanzleigemeinschaft stehenden Notaren gilt § 18 mit der Maßgabe, dass jeder der Notar-Partnerschaft angehörende Notar einen regulären Kanzleibetrieb an seinem Amtssitz zu gewährleisten hat.“
-* **§ 25 NO** (`NOR40263737`, nur Z 2; der Paragraph selbst folgt in Paket 2):
+* **§ 25 NO** (`NOR40263737`, nur Z 2; der ganze Paragraph in `NO/PartnerschaftErfordernisse.lean`):
   * § 25 Z 2: „Ist an der Partnerschaft nur ein Notar beteiligt, so muß zumindest ein der Partnerschaft angehörender Notariatskandidat zum Dauersubstituten des Notars bestellt sein.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -66,7 +66,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §22‘, ‚§23‘ und ‚§
 
 * @nicht-modelliert p22/abs2/satz2: Entscheidung mit Bescheid; Form.
 * @nicht-modelliert p23/abs2/satz2: Verweis auf die sinngemäße Geltung des § 22 Abs 2.
-* Die §§ 25 ff. (Erfordernisse der Gesellschafter, Haftung, Gesellschaftsvertrag): Paket 2.
+* Die §§ 25 bis 29 (Erfordernisse der Gesellschafter, Verantwortung, Gesellschaftsvertrag): `NO/PartnerschaftErfordernisse.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

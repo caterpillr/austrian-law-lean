@@ -2,6 +2,10 @@ import AustrianLawLean.RAO.Haftpflicht
 import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.Befangenheit
+import AustrianLawLean.NO.GeldwaescheSorgfalt
+import AustrianLawLean.NO.NotariatsaktAufnahme
+import AustrianLawLean.NO.PolitischExponiert
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.EO.Bewilligung7
@@ -11,11 +15,11 @@ import AustrianLawLean.WTBG.Disziplinar
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den zwei Notariatsfragen am Ende der 24. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den fünf Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Sieben Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`
+-- Modultabelle: Zehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -98,6 +102,45 @@ theorem frage_notar_vor_gericht :
     befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein { beispielSitz with rechtsanwaelte := 1 } = some .besteht ∧
     befugnisVertretung5 ⟨2026, 12, 24⟩ (.strafgericht true) .nein beispielSitz = some .besteht ∧
     absoluteAnwaltspflicht .bezirksgericht { streitwert := 500000 } = false := by
+  decide
+
+/-! ## Notare: Befangenheit, Ablehnung, Ausweis -/
+
+open NO.Befangenheit in
+/-- **Frage:** Darf ein Notar den Vertrag machen, wenn er mit der Gegenseite verwandt ist?
+    **Antwort:** Das hängt von der Nähe ab (§ 33 Notariatsordnung). Ist die Person in gerader Linie mit ihm verwandt oder verschwägert (Eltern, Kinder, Enkel, Schwiegereltern, Schwiegerkinder), ist sie sein Ehegatte, eingetragener Partner oder Lebensgefährte, oder ist er selbst betroffen, darf er den Akt nicht aufnehmen.
+    Ein trotzdem aufgenommener Akt hat nicht die Kraft einer öffentlichen Urkunde: Verlangt das Gesetz für Ihr Geschäft einen Notariatsakt, ist es dann unwirksam (so der OGH zu einem Pflichtteilsverzicht, 4 Ob 157/11h). Bei Schwägern und Schwägerinnen (zweiter Grad) muss er offenlegen und fragen. Bei Geschwistern und bis zum dritten Grad der Seitenlinie (etwa Onkel oder Neffe) muss er das offenlegen und Sie fragen, ob Sie trotzdem wollen. Sind Sie einverstanden
+    und wird beides im Akt vermerkt, darf er handeln. Ein Cousin (vierter Grad) ist nicht erfasst. Angenommen ist: Die Verwandtschaft besteht heute, und es ist nur diese Beziehung zu prüfen.
+    **Was Sie tun können:** Fragen Sie vorher nach der Verwandtschaft und verlangen Sie, dass der Hinweis im Akt steht. Sonst wählen Sie einen anderen Notar. -/
+theorem frage_notar_verwandt :
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.verwandt (1, 0), true⟩ ⟨.keine, true⟩ [] [] = some .verbot ∧ urkundeOhneKraft33 .verbot = .besteht ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.verschwaegert (1, 0), true⟩ ⟨.keine, true⟩ [] [] = some .verbot ∧ befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.verschwaegert (1, 1), true⟩ ⟨.keine, true⟩ [] [] = some .offenlegung ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.verwandt (1, 1), true⟩ ⟨.keine, true⟩ [] [] = some .offenlegung ∧ befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.verwandt (2, 2), true⟩ ⟨.keine, true⟩ [] [] = some .nichtErfasst ∧
+    handelnErlaubt33 musterOffenlegung33 = .nichtGeregelt ∧ handelnErlaubt33 { musterOffenlegung33 with zugestimmt := false } = .ausgeschlossen := by
+  decide
+
+open NO.Befangenheit in
+/-- **Frage:** Darf ein Notar einen Auftrag ablehnen?
+    **Antwort:** Nur mit gesetzlichem Grund. Ohne Hindernis darf er eine Amtshandlung nicht verweigern (§ 35 Notariatsordnung). Er muss ablehnen, wenn das Geschäft verboten ist, wenn ein begründeter Verdacht auf ein Scheingeschäft, eine Gesetzesumgehung
+    oder die Benachteiligung eines Dritten besteht oder wenn er weiß oder annehmen muss, dass eine Partei das Geschäft nicht abschließen kann (§ 34). Angenommen ist: Es gibt keinen Grund aus Verwandtschaft oder fehlendem Ausweis.
+    **Was Sie tun können:** Verlangen Sie die Gründe schriftlich. Sie können sich bei der Notariatskammer beschweren (§ 35 Abs 2). -/
+theorem frage_notar_ablehnen :
+    entscheidung35 musterAnfrage35 = .darfNichtVerweigern ∧ entscheidung35 { musterAnfrage35 with gegruendeterVerdacht := .ja } = .mussAblehnen ∧
+    entscheidung35 { musterAnfrage35 with verbotenesGeschaeft := .ja } = .mussAblehnen ∧ entscheidung35 { musterAnfrage35 with parteiUnfaehig := .ja } = .mussAblehnen ∧
+    beschwerde35 true true = ⟨.besteht, .besteht⟩ := by
+  decide
+
+open NO.GeldwaescheSorgfalt NO.PolitischExponiert in
+/-- **Frage:** Warum muss ich beim Notar einen Ausweis zeigen und die Herkunft des Geldes erklären?
+    **Antwort:** Wegen der Regeln gegen Geldwäscherei (§§ 36a bis 36f Notariatsordnung). Beim Kauf und beim Verkauf von Grundstücken oder Unternehmen, bei der Verwaltung von Vermögen und bei Gründung oder Führung von Gesellschaften muss der Notar Ihre Identität feststellen,
+    bevor er den Auftrag annimmt, wenn er laufend für Sie tätig wird, und vor einem einzelnen Geschäft ab 15 000 Euro; bei Verdacht auch darunter. Errichtet er einen Notariatsakt und kennt er Sie nicht persönlich, muss Ihre Identität unabhängig vom Betrag bestätigt werden (§ 55). Nach der Herkunft des Geldes fragt er bei Bedarf im Rahmen der laufenden Überwachung,
+    und immer, wenn Sie oder der wirtschaftliche Eigentümer eine politisch exponierte Person sind (etwa ein Regierungsmitglied, auch nahe Angehörige).
+    **Was Sie tun können:** Bringen Sie einen amtlichen Lichtbildausweis und Belege zur Herkunft des Geldes mit. Weigern Sie sich absichtlich, darf er nicht weitermachen und muss eine Meldung prüfen. Angenommen ist: ein Geschäft ab 15 000 Euro, kein Fall reiner Rechtsberatung. -/
+theorem frage_notar_ausweis :
+    anlaesse36b ⟨2026, 12, 24⟩ ⟨true, none, false, false, false⟩ = some [.vorAnnahmeDesAuftrags] ∧ anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1500000], false, false, false⟩ = some [.vorDurchfuehrung] ∧
+    NO.NotariatsaktAufnahme.identitaetBestaetigt55 ⟨2026, 12, 24⟩ .lichtbildausweis = some .ja ∧
+    pflichten36f ⟨2026, 12, 24⟩ .amtsinhaber ⟨2026, 12, 24⟩ = some ⟨.ja, .ja⟩ ∧ pflichten36f ⟨2026, 12, 24⟩ (.familieOderNahestehend .amtsinhaber) ⟨2026, 12, 24⟩ = some ⟨.ja, .ja⟩ ∧
+    abbruch36b false true false false = ⟨.besteht, .besteht, .nichtGeregelt, .besteht⟩ := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe
