@@ -171,3 +171,28 @@ Kein Build, keine Beweise nachvollzogen, keine Mutation, kein Gate, keine Websei
 ## Zahl je Klasse
 
 Klasse 1: 3. Klasse 2: 3. Klasse 3: 2. Klasse 4: 4. Zusammen 12.
+
+## Erledigung
+
+Alle 12 Befunde am Wortlaut nachgeprüft; alle tragen und sind umgesetzt.
+
+1. Befund in `SeeversicherungDauer` nennt Reiseänderung, Abweichung vom Weg und Umladung (§§ 814, 816).
+2. Neue Funktion `gilt816`: § 816 nur bei Gütern; bei imaginärem Gewinn und Provision offen (§ 821 Z 5 und § 824 nennen sie eigens). Tests mit Schiff, Fracht, Geldern und Gütern.
+3. `anspruch835Cent` benützt `anfechtung837`; `dispache_bleibt_837` zeigt: ist die Anfechtung nach Abs 1 ausgeschlossen, bleibt die Dispache maßgebend. Die Voraussetzungen des § 837 Abs 1 sind neue Eingaben. Eine nicht berufene Person ergibt wie bei `anfechtung837` offen.
+4. `eigenschaden835` gibt den kleineren und den größeren Betrag (Beispiel 10 000 / 5 000 / 3 000: 1 500 bis 3 000); `haftung835Cent` und `abrechnung` (neues Feld `eigenerSchadenNachDispacheCent`) benützen dieselbe Funktion. Bei voller Versicherung bis zur Summe fest.
+5. Lesart: ‚auf Güter oder Fracht sich beziehend‘ ist weiter als Z 5 und erfasst imaginären Gewinn und Provision (neue Versicherungsart `provision`); Gegenlesart im Kopf.
+6. `praemieBis831` hat den Ergebnistyp `Praemie831` (keine Verlängerung, bis, offen).
+7. Ort-Parameter und `ort_827` gestrichen; Eingabe heißt `endhafen`; Beispiel Hin- und Rückreise (`hin_und_rueck_827`). Die Schlüssel zu § 827 stehen an den Funktionen, die rechnen.
+8. `reihenfolgeEingehalten833` prüft zuerst die Folge der genannten Häfen; Grenztests mit fremdem Hafen.
+9. 1Ob517/52 im Volltext gelesen und in `SeeversicherungGefahren` nachgetragen: Schadenersatzstreit gegen einen Spediteur um die Versicherung eines Überseetransports; der Satz zu § 820 Abs 1 ist ein Begründungsschritt gegen ein Argument der Revision. Das Wort ‚ausdrücklich‘ steht nicht im Gesetz.
+10. Doc berichtigt: das Löschungsende ist Eingabe.
+11. Dokumentnummer zu § 757 nachgetragen; `reisenSchneiden` teilt die Havereien mit `neueReise` nach Reisen.
+12. Kopf von `SeeversicherungAbrechnung`: Frist vor 2000, Franchise und Haverei erklärt.
+
+Zum Hinweis zur Taxe: Der Kopf sagt, welcher Wert einzugeben ist; `abrechnungPolice` nimmt ihn aus `SeeversicherungEntschaedigung.schadenswert`.
+
+**Offen:** Die Anfechtung nach § 837 Abs 3 wird nicht in `anspruch835Cent` eingerechnet (steht daneben in `anfechtung837`). Ob § 816 bei imaginärem Gewinn und Provision gilt und ob §§ 840, 843 den Dispachebetrag kürzen, bleibt offen. 1Ob517/52 schreibt ‚abbedeutung‘; das Original ist nicht geprüft.
+
+**Mutation** (`-j 1`, geänderte und neue Definitionen): erster Lauf 59 gültige Mutanten, 54 getötet, 5 überlebt. Zwei der Überlebenden (`abrechnung`, `abrechnungPolice`) waren Testlücken, die Sätze sind ergänzt, der Wiederholungslauf dieser beiden Definitionen hat keinen Überlebenden. Die drei übrigen vertauschen Argumente von `Wertung.und` bzw. `Wertung.oder` und sind gleichwertig.
+
+Kein Gate, kein Vollbau.

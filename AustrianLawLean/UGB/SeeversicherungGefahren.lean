@@ -15,6 +15,7 @@ Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt, Vierter Titel ‚Umfang der Ge
 * § 821: Die Ziffern gelten nur für die genannten Versicherungsarten; für andere (etwa eine Forderungsversicherung) nimmt § 821 die Schäden der Z 1, 2, 3 und 5 nicht aus, § 820 Abs 1 bleibt.
 * Ob der Vertrag einen nach § 821 ausgenommenen Schaden einschließen kann, sagt § 821 nicht; § 820 Abs 1 nennt ‚Vorschriften oder durch Vertrag‘. Dann ist das Ergebnis offen.
 * § 821 Z 3 ‚in dem Maße‘: Nur der auf die Verzögerung entfallende Teilbetrag wird ersetzt.
+* § 821 Z 3 nennt jede ‚auf Güter oder Fracht sich beziehende Versicherung‘, weiter als Z 5 (‚Versicherung von Gütern oder imaginärem Gewinn‘). Die Versicherung des imaginären Gewinns und der Provision (beides an verschifften Gütern, § 824 Abs 1) bezieht sich auf Güter; Z 3 gilt für sie. Gegenlesart: Die Ziffer meine nur die Versicherung der Güter und der Fracht selbst.
 
 Zitate:
 * **§ 820 UGB:**
@@ -45,6 +46,9 @@ Zu § 821 Z 3 liegt die Entscheidung 7Ob16/91 vom 11. Juli 1991 vor (Seetranspor
 * OGH 7Ob16/91, ECLI:AT:OGH0002:1991:0070OB00016.91.0711.000: »Diese Rechtsansicht ergibt sich auch, wie das Berufungsgericht zutreffend erkannt hat, aus der Auslegung des § 821 Z 3 HGB, dem Prototyp der Seetransportversicherungen, wonach mit derartigen Klauseln nur Schäden ausgeschlossen werden sollen, für die andere Umstände, als die versicherte Gefahr ursächlich sind«
 * OGH RS0043524 (7Ob16/91) betrifft den Gegenbeweis des Versicherers bei unversehrt abgeladenen Gütern (Beweisfrage nach den Versicherungsbedingungen), OGH RS0049405 (7Ob16/91) die Klausel über Temperatureinflüsse der AÖS; beide sind unter ‚HGB §821 Abs6‘ verschlagwortet, § 821 hat keine Absätze. Der Wortlaut des Gesetzes ist davon nicht betroffen.
 
+Zu § 820 Abs 1: OGH 1Ob517/52 vom 2. Juli 1952 (Haftung eines Spediteurs, der bei der Versicherung eines Überseetransports unklar beraten hatte; für die Seestrecke galten §§ 778 ff HGB und die ADS). Der Satz steht in der Begründung, mit der der OGH ein Argument der Revision gegen die Versicherung aller Gefahren zurückwies; er stützt das Modell (`alle_gefahren_820`). ‚Ausdrücklich‘ sagt § 820 Abs 1 selbst nicht. Volltext gelesen:
+* OGH 1Ob517/52, ECLI:AT:OGH0002:1952:0010OB00517.52.0702.000: »Die anwaltlich vertretene Revisionswerberin übersieht, daß in der Seeversicherung alle Risken eingeschlossen sind, soweit sie nicht ausdrücklich abbedeutung sind (§ 820 Abs. 1 HGB.).«
+
 ## Spannungen
 
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
@@ -56,7 +60,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Befunde
 
 * **Befund:** Der Versicherer trägt jede Gefahr der See, auch Krieg, Arrest ohne eigene Schuld, Diebstahl, Seeraub und Zusammenstoß; Ausnahmen stehen in § 821 oder im Vertrag (`alle_gefahren_820`, `vertrag_820`).
-* **Befund:** Kein Ersatz etwa für ein seeuntüchtiges Schiff, gewöhnliche Abnutzung, natürlichen Verderb oder eigenes Verschulden; Führungsfehler am Ruder ersetzt der Versicherer doch, außer es war böswillig (‚böslich‘) (`schiff_821`, `gueter_821`, `verschulden_821`).
+* **Befund:** Kein Ersatz etwa für ein seeuntüchtiges Schiff, gewöhnliche Abnutzung, natürlichen Verderb (auch bei der Versicherung des erhofften Gewinns an Gütern) oder eigenes Verschulden; Führungsfehler am Ruder ersetzt der Versicherer doch, außer es war böswillig (‚böslich‘) (`schiff_821`, `gueter_821`, `verschulden_821`).
 * **Befund:** Bei ungewöhnlicher Verzögerung durch einen versicherten Unfall wird der auf sie entfallende Verderb ersetzt (`verzoegerung_821`).
 
 ## Nicht modelliert
@@ -79,6 +83,8 @@ inductive Versicherungsart where
   | gueter
   | fracht
   | imaginaererGewinn
+  /-- Provision, die von verschifften Gütern zu verdienen ist (§ 824 Abs 1). -/
+  | provision
   | sonstige
   deriving DecidableEq, Repr
 
@@ -179,12 +185,12 @@ def ausgeschlossen821 (art : Versicherungsart) (g : Gefahr) (u : Umstaende) : We
     | _ => .nein
   Wertung.oder z1 (Wertung.oder z2 (Wertung.oder z4 z5))
 
-/-- § 821 Z 3: Trifft der Ausschluss für natürliche Beschaffenheit, Verpackung, Ratten und Mäuse zu? Nur bei Gütern und Fracht.
+/-- § 821 Z 3: Trifft der Ausschluss für natürliche Beschaffenheit, Verpackung, Ratten und Mäuse zu? Bei jeder auf Güter oder Fracht sich beziehenden Versicherung, also auch beim imaginären Gewinn und bei der Provision (Lesart im Kopf).
 
 @key 10001702/p821/z3 -/
 def beschaffenheit821 (art : Versicherungsart) (u : Umstaende) : Wertung :=
   match art with
-  | .gueter | .fracht => Wertung.oder u.natuerlicheBeschaffenheit (Wertung.oder u.mangelhafteVerpackung u.rattenOderMaeuse)
+  | .gueter | .fracht | .imaginaererGewinn | .provision => Wertung.oder u.natuerlicheBeschaffenheit (Wertung.oder u.mangelhafteVerpackung u.rattenOderMaeuse)
   | _ => .nein
 
 /-- § 821 Z 3 Halbsatz 2: Der nach Z 3 verbleibende Teil des Schadens: ohne Beschaffenheitsursache alles, mit ihr nichts, außer bei ungewöhnlicher Verzögerung durch einen getragenen Unfall der auf sie entfallende Anteil. ‚none‘: offen. -/
@@ -260,7 +266,7 @@ theorem schiff_821 :
       deckung .schiff (.zusammenstoss true) { keinAusschluss with ausReederHaftungFuerBesatzung := .ja } .keine 100 = ⟨.ja, some 100⟩ ∧
       deckung .gueter .sonstige { keinAusschluss with ausReederHaftungFuerBesatzung := .ja } .keine 100 = ⟨.ja, some 100⟩ := by decide
 
-/-- **Befund (§ 821 Z 2, 3, 5):** Abnutzung nur beim Schiff, Verderb nur bei Gütern und Fracht, Ablader und andere nur bei Gütern und Gewinn. -/
+/-- **Befund (§ 821 Z 2, 3, 5):** Abnutzung nur beim Schiff, Verderb bei allem, was sich auf Güter oder Fracht bezieht, Ablader und andere nur bei Gütern und Gewinn. -/
 theorem gueter_821 :
     deckung .schiff .sonstige { keinAusschluss with nurAbnutzung := .ja } .keine 100 = ⟨.nein, some 0⟩ ∧
       deckung .schiff .sonstige { keinAusschluss with nurAlterFaeulnisWurm := .ja } .keine 100 = ⟨.nein, some 0⟩ ∧
@@ -271,7 +277,10 @@ theorem gueter_821 :
       deckung .schiff .sonstige { keinAusschluss with rattenOderMaeuse := .ja } .keine 100 = ⟨.ja, some 100⟩ ∧
       deckung .imaginaererGewinn .sonstige { keinAusschluss with vonAbladerEmpfaengerKargadeur := .ja } .keine 100 = ⟨.nein, some 0⟩ ∧
       deckung .gueter .sonstige { keinAusschluss with vonAbladerEmpfaengerKargadeur := .ja } .keine 100 = ⟨.nein, some 0⟩ ∧
-      deckung .fracht .sonstige { keinAusschluss with vonAbladerEmpfaengerKargadeur := .ja } .keine 100 = ⟨.ja, some 100⟩ := by decide
+      deckung .fracht .sonstige { keinAusschluss with vonAbladerEmpfaengerKargadeur := .ja } .keine 100 = ⟨.ja, some 100⟩ ∧
+      deckung .imaginaererGewinn .sonstige { keinAusschluss with natuerlicheBeschaffenheit := .ja } .keine 100 = ⟨.nein, some 0⟩ ∧
+      deckung .provision .sonstige { keinAusschluss with rattenOderMaeuse := .ja } .keine 100 = ⟨.nein, some 0⟩ ∧
+      deckung .provision .sonstige { keinAusschluss with vonAbladerEmpfaengerKargadeur := .ja } .keine 100 = ⟨.ja, some 100⟩ := by decide
 
 /-- **Befund (§ 821 Z 3):** Bei ungewöhnlicher Verzögerung wird nur der auf sie entfallende Teil ersetzt, nie mehr als der Schaden. -/
 theorem verzoegerung_821 :

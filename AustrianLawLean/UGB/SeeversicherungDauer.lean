@@ -16,6 +16,8 @@ Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt, Fünfter Titel. Laut RIS in Kr
 * Treffen Verzug beim Löschen (§ 823 Abs 2) und neue Ladung (Abs 3) zusammen, endet die Gefahr mit dem früheren Zeitpunkt: Sie kann nicht wieder aufleben.
 * § 825 Abs 1: Für Unfälle der Güter gelten bei der Fracht die Regeln der Güterversicherung.
 * § 828 Abs 2: Werden die Güter trotz aufgegebener Reise nach dem Bestimmungshafen weiterbefördert, bleibt dieser maßgebend.
+* § 827: Maßgebend ist der Endhafen der versicherten Reise (Eingabe `endhafen`), bei Versicherung für Hin- und Rückreise also der Hafen, in dem die Rückreise endet. Löschung und Landung in anderen Häfen, auch im Bestimmungshafen der Hinreise, beenden die Gefahr nicht; `neueEinnahmeBeginn` meint nur die Einnahme für eine nicht mitversicherte Reise.
+* § 816 (über § 829): Satz 1 spricht von der ‚Versicherung von Gütern‘. Bei Schiff, Fracht, Überfahrtsgeldern und Geldern greift er nicht. Ob er auch für die Versicherung von imaginärem Gewinn und Provision gilt, die § 824 Abs 1 neben den Gütern eigens nennt, ist offen (`gilt816`).
 
 Zitate:
 * **§ 823 UGB:**
@@ -63,7 +65,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Befunde
 
 * **Befund:** Beim Schiff beginnt die Gefahr mit dem Ladebeginn (ohne Ladung mit der Abfahrt) und endet, wenn die Ladung gelöscht ist; wer das Löschen ohne guten Grund verzögert oder schon neu lädt, verliert den Schutz früher (`schiff_823`).
-* **Befund:** Bei Gütern beginnt sie, wenn die Güter das Land verlassen, und endet, wenn sie im Zielhafen wieder an Land sind; Zwischenlager und Umwege ändern daran nichts (`gueter_824`, `ort_827`).
+* **Befund:** Bei Gütern beginnt sie, wenn die Güter das Land verlassen, und endet, wenn sie im Endhafen der versicherten Reise wieder an Land sind; Zwischenlager ändern daran nichts. Wer aber die Reise ändert, vom Weg abweicht oder die Güter auf ein anderes Schiff bringt, kann den Schutz verlieren, §§ 814, 816 (`gueter_824`, `hin_und_rueck_827`, `vorbehalt_829`).
 * **Befund:** Fracht und Überfahrtsgeld folgen Schiff oder Gütern, geliehene oder verauslagte Gelder dem Gegenstand, für den sie verwendet wurden (`fracht_825`, `gelder_826`).
 
 ## Nicht modelliert
@@ -73,7 +75,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 823 bis 829 UGB (Seeversicherung: Beginn und Ende der Gefahr) | `schiff_823`, `gueter_824`, `fracht_825`, `gelder_826`, `ort_827`, `aufgegeben_828`
+-- Modultabelle: §§ 823 bis 829 UGB (Seeversicherung: Beginn und Ende der Gefahr) | `schiff_823`, `gueter_824`, `fracht_825`, `gelder_826`, `hin_und_rueck_827`, `aufgegeben_828`
 
 namespace AustrianLawLean.UGB.SeeversicherungDauer
 
@@ -126,7 +128,8 @@ structure Verzug where
 
 /-- Die Ereignisse der Reise. Ein fehlender Zeitpunkt: noch nicht eingetreten. -/
 structure Reise where
-  zielhafen : Nat
+  /-- Endhafen der versicherten Reise; bei Hin- und Rückreise der Hafen, in dem die Rückreise endet, nicht der Bestimmungshafen der Hinreise (§ 827 Abs 1 Satz 2). -/
+  endhafen : Nat
   /-- § 828 Abs 1: aufgegebene Reise, mit dem Hafen, in dem sie beendigt wird, und dem Zeitpunkt. -/
   aufgegeben : Option (Nat × Zeit)
   /-- § 828 Abs 2: die Güter werden anders nach dem Bestimmungshafen weiterbefördert. -/
@@ -138,6 +141,7 @@ structure Reise where
   loeschungEnde : List (Nat × Zeit)
   /-- Güter wieder an Land, je Hafen (Zwischenhäfen zählen nicht). -/
   anLand : List (Nat × Zeit)
+  /-- Beginn der Einnahme für eine neue, nicht mitversicherte Reise (§ 823 Abs 3). -/
   neueEinnahmeBeginn : Option Zeit
   verzugSchiff : Option Verzug
   verzugGueter : Option Verzug
@@ -189,12 +193,13 @@ def mitNeuerLadung (ende : Ende) (tatsaechlich neu : Option Zeit) : Ende :=
 
 /-- § 828 Abs 1: Der Hafen, an dem die Löschung zählt: bei aufgegebener Reise der Hafen, in dem sie beendigt wird, außer die Güter werden weiter zum Bestimmungshafen gebracht (Abs 2). ‚none‘: die Reise wurde vor dem Gefahrbeginn aufgegeben, was § 828 nicht regelt.
 
-@key 10001702/p828/abs1 -/
+@key 10001702/p828/abs1
+@key 10001702/p828/abs2/satz1 -/
 def massgebenderHafen (r : Reise) (beginn : Option Zeit) (gueter : Bool) : Option Nat :=
   match r.aufgegeben with
-  | none => some r.zielhafen
+  | none => some r.endhafen
   | some (h, t) =>
-    if gueter && r.weiterbefoerdertZumZiel then some r.zielhafen
+    if gueter && r.weiterbefoerdertZumZiel then some r.endhafen
     else match beginn with
       | some b => if b < t then some h else none
       | none => none
@@ -208,7 +213,9 @@ def beginnGrund (r : Reise) : Grund → Option Zeit
   | .schiff l | .frachtSchiff l | .ueberfahrtsgelder l => if l then r.ladungEinnahmeBeginn else r.abfahrt
   | .gueterArt _ | .frachtGueter => r.gueterVomLand
 
-/-- Das Ende beim Schiff (§ 823). -/
+/-- Das Ende beim Schiff (§ 823). Nur die Löschung im maßgebenden Hafen zählt: Aufenthalte und Löschungen in Not- und Zwischenhäfen und im Bestimmungshafen der Hinreise beenden die Gefahr nicht (§ 827 Abs 1 Satz 2).
+
+@key 10001702/p827/abs1/satz2 -/
 def endeSchiff (r : Reise) (beginn : Option Zeit) : Ende :=
   match massgebenderHafen r beginn false with
   | none => .unbestimmt
@@ -216,7 +223,9 @@ def endeSchiff (r : Reise) (beginn : Option Zeit) : Ende :=
     let t := r.loeschungEnde.lookup h
     mitNeuerLadung (mitVerzug t r.verzugSchiff (· == .versicherter)) t r.neueEinnahmeBeginn
 
-/-- Das Ende bei Gütern (§ 824 Abs 1, 2): wieder an Land im maßgebenden Hafen; der Verzug der Personen des § 821 Z 5 zählt nur bei Gütern und imaginärem Gewinn. -/
+/-- Das Ende bei Gütern (§ 824 Abs 1, 2): wieder an Land im maßgebenden Hafen; der Verzug der Personen des § 821 Z 5 zählt nur bei Gütern und imaginärem Gewinn. Ein einstweiliges Löschen oder Liegen an Land außerhalb dieses Hafens beendet die Gefahr nicht (§ 827 Abs 2).
+
+@key 10001702/p827/abs2 -/
 def endeGueter (r : Reise) (beginn : Option Zeit) (a : Gueterart) : Ende :=
   match massgebenderHafen r beginn true with
   | none => .unbestimmt
@@ -266,26 +275,21 @@ def laeuft (b : Option Zeit) (e : Ende) (t : Zeit) : Wertung :=
           | none => .offen
       | .unbestimmt => .offen
 
-/-- Wo sich die versicherte Sache befindet (§ 827). -/
-inductive Ort where
-  | aufSee
-  | nothafen
-  | zwischenhafen
-  | bestimmungshafenDerHinreise
-  | einstweiligAnLandGeloescht
-  | zurAusbesserungAnLand
-  deriving DecidableEq, Repr
+/-- § 816 Satz 1: Gilt die Beschränkung auf das bestimmte Schiff für diese Versicherung? Der Satz nennt die Versicherung von Gütern; bei imaginärem Gewinn und Provision ist es offen (Lesart im Kopf).
 
-/-- § 827 mit § 829: Die begonnene Gefahr läuft ununterbrochen fort, auch in Not- und Zwischenhäfen, im Zielhafen der Hinreise und während die Güter oder das Schiff an Land sind, vorbehaltlich der §§ 814, 816. `befreit814`: Ergebnis von `SeeversicherungPraemieGefahr.befreitNach814`; `andersBefoerdert` und `ausnahme816`: § 816. Der Ort ändert nichts.
+@key 10001702/p816/t1/satz1 -/
+def gilt816 : Gegenstand → Wertung
+  | .grund (.gueterArt .gueter) => .ja
+  | .grund (.gueterArt .imaginaererGewinn) | .grund (.gueterArt .provision) => .offen
+  | _ => .nein
+
+/-- § 827 Abs 1 Satz 1 mit § 829: Die begonnene Gefahr läuft ununterbrochen fort, vom Beginn bis zum Ende, vorbehaltlich der §§ 814, 816. `befreit814`: Ergebnis von `SeeversicherungPraemieGefahr.befreitNach814`; `andersBefoerdert` und `ausnahme816`: § 816, nur soweit `gilt816`.
 
 @key 10001702/p827/abs1/satz1
-@key 10001702/p827/abs1/satz2
-@key 10001702/p827/abs2
-@key 10001702/p828/abs2/satz1
 @key 10001702/p829/t1 -/
-def traegtGefahr (r : Reise) (g : Gegenstand) (t : Zeit) (_ort : Ort) (befreit814 andersBefoerdert ausnahme816 : Wertung) : Wertung :=
+def traegtGefahr (r : Reise) (g : Gegenstand) (t : Zeit) (befreit814 andersBefoerdert ausnahme816 : Wertung) : Wertung :=
   Wertung.und (laeuft (beginn r g) (ende r g) t)
-    (Wertung.und befreit814.nicht (Wertung.und andersBefoerdert ausnahme816.nicht).nicht)
+    (Wertung.und befreit814.nicht (Wertung.und (gilt816 g) (Wertung.und andersBefoerdert ausnahme816.nicht)).nicht)
 
 /-- § 824 Abs 3: Bei Einladung und Ausladung trägt der Versicherer die Gefahr der ortsgebräuchlichen Benutzung von Leichterfahrzeugen.
 
@@ -369,20 +373,34 @@ theorem spanne_823 :
       ende { musterReise with aufgegeben := some (2, 5) } (.grund (.gueterArt .gueter)) = .unbestimmt ∧
       ende { musterReise with verzugGueter := some ⟨.ablader, .ja, some 40⟩ } (.grund .frachtGueter) = .am 40 := by decide
 
-/-- **Befund (§ 827):** Der Aufenthaltsort ändert nichts. -/
-theorem ort_827 (r : Reise) (g : Gegenstand) (t : Zeit) (a b : Ort) (x y z : Wertung) :
-    traegtGefahr r g t a x y z = traegtGefahr r g t b x y z := rfl
+/-- Muster: Hin- und Rückreise, Endhafen 0 (Heimathafen), Bestimmungshafen der Hinreise 1. -/
+def musterHinUndZurueck : Reise :=
+  { musterReise with endhafen := 0, loeschungEnde := [(1, 30), (0, 80)], anLand := [(1, 28), (0, 78)] }
 
-/-- **Befund (§ 829):** Die §§ 814, 816 gehen vor. -/
+/-- **Befund (§ 827):** Der Aufenthalt im Zielhafen der Hinreise und ein Zwischenlager beenden die Gefahr nicht; erst der Endhafen der versicherten Reise zählt. -/
+theorem hin_und_rueck_827 :
+    ende musterHinUndZurueck (.grund (.schiff true)) = .am 80 ∧ ende musterHinUndZurueck (.grund (.gueterArt .gueter)) = .am 78 ∧
+      traegtGefahr musterHinUndZurueck (.grund (.schiff true)) 40 .nein .nein .nein = .ja ∧
+      traegtGefahr musterHinUndZurueck (.grund (.gueterArt .gueter)) 90 .nein .nein .nein = .nein ∧
+      ende { musterReise with anLand := [(3, 30), (1, 48)] } (.grund (.gueterArt .gueter)) = .am 48 ∧
+      ende { musterReise with anLand := [(3, 30)] } (.grund (.gueterArt .gueter)) = .nochNicht := by decide
+
+/-- **Befund (§ 829):** Die §§ 814, 816 gehen vor; § 816 trifft nur die Güterversicherung, bei imaginärem Gewinn und Provision ist das offen. -/
 theorem vorbehalt_829 :
-    traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .einstweiligAnLandGeloescht .nein .nein .nein = .ja ∧
-      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .aufSee .ja .nein .nein = .nein ∧
-      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .aufSee .nein .ja .nein = .nein ∧
-      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .aufSee .nein .ja .ja = .ja ∧
-      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .aufSee
+    traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .nein .nein .nein = .ja ∧
+      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .ja .nein .nein = .nein ∧
+      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .nein .ja .nein = .nein ∧
+      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .nein .ja .ja = .ja ∧
+      traegtGefahr musterReise (.grund (.schiff true)) 30 .nein .ja .nein = .ja ∧
+      traegtGefahr musterReise (.grund .frachtGueter) 30 .nein .ja .nein = .ja ∧
+      traegtGefahr musterReise (.gelder false (.gueterArt .gueter)) 30 .nein .ja .nein = .ja ∧
+      traegtGefahr musterReise (.grund (.gueterArt .imaginaererGewinn)) 30 .nein .ja .nein = .offen ∧
+      traegtGefahr musterReise (.grund (.gueterArt .provision)) 30 .nein .ja .nein = .offen ∧
+      traegtGefahr musterReise (.grund (.gueterArt .imaginaererGewinn)) 30 .nein .ja .ja = .ja ∧
+      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30
         (SeeversicherungPraemieGefahr.befreitNach814 .abweichung .ja true SeeversicherungPraemieGefahr.musterAusnahmen)
         .nein .nein = .nein ∧
-      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .aufSee .nein .ja
+      traegtGefahr musterReise (.grund (.gueterArt .gueter)) 30 .nein .ja
         (SeeversicherungUnfall.ausnahme816 SeeversicherungUnfall.musterUmladung) = .ja := by decide
 
 /-- **Befund (§ 828):** Aufgegebene Reise: der Endhafen zählt, außer die Güter gehen weiter zum Ziel. -/

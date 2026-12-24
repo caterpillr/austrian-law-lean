@@ -1,4 +1,5 @@
 import AustrianLawLean.UGB.SeeversicherungEntschaedigung
+import AustrianLawLean.UGB.SchiffsglaeubigerForderungen
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -6,14 +7,21 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 840 (`NOR12022377`), § 841 (`NOR12022378`), § 842 (`NOR12022379`), § 843 (`NOR12022380`), § 844 (`NOR12022381`), § 845 (`NOR12022382`), § 846 (`NOR12022383`), § 847 (`NOR12022384`).
 
-Weiter zitiert (nicht Gegenstand dieses Moduls), in den geltenden Fassungen: § 757, § 834 (`NOR12022371`). Zum Fristende: ABGB § 902 (`NOR12018626`), § 903 (`NOR12018627`).
+Weiter zitiert (nicht Gegenstand dieses Moduls), in den geltenden Fassungen: § 757 (`NOR12022294`), § 834 (`NOR12022371`), § 835 (`NOR12022372`). Zum Fristende: ABGB § 902 (`NOR12018626`), § 903 (`NOR12018627`).
 
 Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt, Siebenter Titel. Laut RIS in Kraft seit 1. März 1939 (je eine Fassung). **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
+
+**Franchise und Haverei.** Die ‚Franchise‘ ist der kleine Schaden, den der Versicherte selbst trägt (hier: bis drei Prozent); die ‚besondere Haverei‘ ist ein Schaden, den nur der Betroffene trägt, die ‚große Haverei‘ ein zur Rettung aller herbeigeführter.
+
+**Frist vor 2000.** Die Frist des § 842 wird nur für Anzeigen ab dem 1. Jänner 2000 gerechnet; davor gibt es keine Antwort.
+
+**Wert.** `wertCent` ist der Versicherungswert: bei taxierter Police die maßgebende Taxe (§ 793 Abs 1, 2), bei Fracht ohne besondere Abrede für den Schaden der wahre Wert (§ 793 Abs 4); `abrechnungPolice` nimmt beides aus `SeeversicherungEntschaedigung.schadenswert`.
 
 **Reihenfolge der Abrechnung.** Zuerst gilt die Franchise des § 845 (bzw. § 847): Die besondere Haverei einer Reise (ohne die Feststellungskosten) zählt erst über der Schwelle, dann ganz. Dann gilt die Unterversicherung: beim Schaden § 792, bei Beiträgen, Aufopferungen und Kosten § 843, der die Kosten ausdrücklich mitnennt. Zuletzt die Versicherungssumme: § 840 Abs 1 begrenzt Schaden, Beiträge und Aufopferungen (§ 834 Z 1 und 2); die Kosten nach § 834 Z 3 und 4 sind nach § 840 Abs 2 darüber hinaus ‚vollständig‘ zu ersetzen, also ohne diesen Deckel, aber nach dem Verhältnis des § 843. Alle Verhältnisrechnungen laufen über `SeeversicherungEntschaedigung.entschaedigung`; wo nicht glatt geteilt wird, entsteht eine Spanne, weil die Rundung nicht geregelt ist.
 
 **Lesarten.**
-* Die besonderen Havereien einer Reise werden zusammengezählt (§ 845 Abs 1 spricht in der Mehrzahl), verschiedene Reisen nie (Abs 2; Reise nach § 757).
+* Die besonderen Havereien einer Reise werden zusammengezählt (§ 845 Abs 1 spricht in der Mehrzahl), verschiedene Reisen nie (Abs 2; Reise nach § 757, `reisenSchneiden`).
+* § 835 Abs 1 Satz 2 (Haftung für den ganzen in der Dispache berechneten Betrag, ohne Rücksicht auf den Versicherungswert) gegen § 840 Abs 1 und § 843: Der Vorrang ist offen. Der eigene Schaden nach der Dispache (`eigenerSchadenNachDispacheCent`) geht deshalb mit dem kleineren Betrag (Verhältnis und Deckel) und dem größeren (ganz) in die Abrechnung ein (`eigenschaden835`).
 * § 842: Der dritte Tag nach dem Tag der vollständigen Anzeige ist der letzte Tag der Frist; fällt er auf einen Samstag, Sonn- oder Feiertag, verschiebt er sich (Erklärung bis zu einem Tag, `Fristende.Regel.zivilrecht`).
 
 Zitate:
@@ -61,8 +69,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Befunde
 
 * **Befund:** Gezahlt wird bis zur Versicherungssumme; Rettungs- und Feststellungskosten kommen obendrauf (`grenze_840`, `kosten_ohne_deckel_840`).
-* **Befund:** Ist zu niedrig versichert, gibt es auch bei Beiträgen, Aufopferungen und Kosten nur den Anteil (`unterversicherung_843`).
-* **Befund:** Kleine Schäden am Schiff oder an den Gütern zahlt der Versicherer nicht: bis drei Prozent des Werts nichts, darüber alles; bei mehreren Reisen je Reise gerechnet. Havereibeiträge und Rettungskosten zählen dafür nicht (`franchise_845`, `immer_846`).
+* **Befund:** Ist zu niedrig versichert, gibt es auch bei Beiträgen, Aufopferungen und Kosten nur den Anteil; für den eigenen Schaden, den die Dispache berechnet, ist offen, ob er nur den Anteil oder alles bekommt (`unterversicherung_843`, `eigenschaden_835`).
+* **Befund:** Kleine Schäden am Schiff oder an den Gütern zahlt der Versicherer nicht: bis drei Prozent des Werts nichts, darüber alles; bei mehreren Reisen je Reise gerechnet. Havereibeiträge und Rettungskosten zählen dafür nicht (`franchise_845`, `reisen_845`, `immer_846`).
 * **Befund:** Nach einem Unfall kann der Versicherer die ganze Summe zahlen und sich damit von allem Weiteren befreien; er muss das binnen drei Tagen nach der vollständigen Meldung erklären (`befreiung_841`, `frist_842`).
 
 ## Nicht modelliert
@@ -72,14 +80,15 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 840 bis 847 UGB (Seeversicherung: Grenze der Zahlung, Unterversicherung, Franchise, Befreiung durch Zahlung) | `grenze_840`, `unterversicherung_843`, `franchise_845`, `befreiung_841`, `frist_842`
+-- Modultabelle: §§ 840 bis 847 UGB (Seeversicherung: Grenze der Zahlung, Unterversicherung, Franchise, Befreiung durch Zahlung) | `grenze_840`, `unterversicherung_843`, `eigenschaden_835`, `franchise_845`, `reisen_845`, `befreiung_841`, `frist_842`
 
 namespace AustrianLawLean.UGB.SeeversicherungAbrechnung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel Ende argKalender)
-open AustrianLawLean.UGB.SeeversicherungEntschaedigung (entschaedigung wirksameSumme Spanne)
+open AustrianLawLean.UGB.SeeversicherungEntschaedigung (entschaedigung wirksameSumme Spanne Police schadenswert)
+open AustrianLawLean.UGB.SchiffsglaeubigerForderungen (neueReise)
 
 /-! ## Franchise (§§ 845 bis 847) -/
 
@@ -98,10 +107,21 @@ def ueberschreitetFranchise (vereinbart : Option Nat) (wertCent havereiCent : Na
 def haverieNachFranchiseCent (vereinbart : Option Nat) (wertCent havereiCent : Nat) : Nat :=
   if ueberschreitetFranchise vereinbart wertCent havereiCent then havereiCent else 0
 
+/-- § 845 Abs 2 Satz 2 mit § 757: Teilt die Havereien (in zeitlicher Folge) nach Reisen und zählt je Reise zusammen. Jeder Eintrag: ob vor dieser Haverei eine neue Reise begonnen hat (`SchiffsglaeubigerForderungen.neueReise`; beim ersten ohne Bedeutung) und ihr Betrag. ‚none‘: ein Reisebeginn steht nicht fest.
+
+@key 10001702/p845/abs2/satz2 -/
+def reisenSchneiden : List (Wertung × Nat) → Option (List Nat)
+  | [] => some []
+  | [(_, c)] => some [c]
+  | (_, c) :: (w, d) :: rest =>
+    match reisenSchneiden ((w, d) :: rest), w with
+    | some (s :: ss), .ja => some (c :: s :: ss)
+    | some (s :: ss), .nein => some ((c + s) :: ss)
+    | _, _ => none
+
 /-- § 845 Abs 2: Bei Versicherung auf Zeit oder auf mehrere Reisen wird für jede Reise (§ 757) gesondert gerechnet.
 
-@key 10001702/p845/abs2/satz1
-@key 10001702/p845/abs2/satz2 -/
+@key 10001702/p845/abs2/satz1 -/
 def haverieReisenCent (vereinbart : Option Nat) (wertCent : Nat) (jeReiseCent : List Nat) : Nat :=
   (jeReiseCent.map (haverieNachFranchiseCent vereinbart wertCent)).sum
 
@@ -112,6 +132,14 @@ def haverieReisenCent (vereinbart : Option Nat) (wertCent : Nat) (jeReiseCent : 
 @key 10001702/p843/t1 -/
 def anteil843 (summeCent wertCent betragCent : Nat) : Spanne :=
   entschaedigung (summeCent * (betragCent / wertCent + 1)) (wertCent * (betragCent / wertCent + 1)) betragCent
+
+/-! ## Eigener Havereischaden nach der Dispache (§ 835 Abs 1 Satz 2) -/
+
+/-- § 835 Abs 1 Satz 2 gegen §§ 840 Abs 1, 843: Was der Versicherer für den in der Dispache berechneten eigenen Schaden zahlt. Untere Grenze: Verhältnis (§ 843) und Deckel (§ 840 Abs 1); obere: der ganze Betrag (§ 835). Bei voller Versicherung und einem Betrag bis zur Summe fallen beide zusammen.
+
+@key 10001702/p835/abs1/satz2 -/
+def eigenschaden835 (summeCent wertCent dispacheCent : Nat) : Spanne :=
+  ⟨min (anteil843 summeCent wertCent dispacheCent).untereCent (wirksameSumme summeCent wertCent), dispacheCent⟩
 
 /-! ## Die Abrechnung (§§ 840, 843, 845, 846) -/
 
@@ -125,6 +153,8 @@ structure Posten where
   rettungskostenCent : Nat
   /-- § 834 Z 4: Kosten der Ermittlung und Feststellung. -/
   ermittlungskostenCent : Nat
+  /-- § 835 Abs 1 Satz 2: in der Dispache berechneter eigener, zur großen Haverei gehörender Schaden des Versicherten (nicht in `beitraegeUndAufopferungenCent`). -/
+  eigenerSchadenNachDispacheCent : Nat
   deriving DecidableEq, Repr
 
 /-- Der Teil, den der Deckel trifft: Havarieschaden nach der Franchise mit § 792 und die Beiträge nach § 843; untere und obere Grenze. -/
@@ -139,7 +169,7 @@ def kostenTeil (summeCent wertCent : Nat) (traegtSchaden : Bool) (p : Posten) : 
   let e := anteil843 summeCent wertCent p.ermittlungskostenCent
   ⟨r.untereCent + (if traegtSchaden then e.untereCent else 0), r.obereCent + e.obereCent⟩
 
-/-- **Die Abrechnung:** Schaden und Beiträge bis zur wirksamen Versicherungssumme (§ 840 Abs 1), Kosten nach § 834 Z 3 und 4 zusätzlich (Abs 2); die Franchise trifft nur die besondere Haverei (§ 846: Beiträge, Aufopferungen und Kosten nach Z 1 bis 3 auch unterhalb; sie zählen nicht mit).
+/-- **Die Abrechnung:** Schaden und Beiträge bis zur wirksamen Versicherungssumme (§ 840 Abs 1), Kosten nach § 834 Z 3 und 4 zusätzlich (Abs 2); die Franchise trifft nur die besondere Haverei (§ 846: Beiträge, Aufopferungen und Kosten nach Z 1 bis 3 auch unterhalb; sie zählen nicht mit). Der eigene Schaden nach der Dispache geht mit `eigenschaden835` ein: unten innerhalb des Deckels, oben außerhalb (Vorrang offen).
 
 @key 10001702/p840/abs1
 @key 10001702/p840/abs2
@@ -147,9 +177,17 @@ def kostenTeil (summeCent wertCent : Nat) (traegtSchaden : Bool) (p : Posten) : 
 @key 10001702/p846/t1/satz2 -/
 def abrechnung (summeCent wertCent : Nat) (vereinbart : Option Nat) (p : Posten) : Spanne :=
   let d := schadenTeil summeCent wertCent vereinbart p
-  let k := kostenTeil summeCent wertCent (decide (0 < d.obereCent) || decide (0 < p.rettungskostenCent)) p
+  let e := eigenschaden835 summeCent wertCent p.eigenerSchadenNachDispacheCent
+  let k := kostenTeil summeCent wertCent
+    (decide (0 < d.obereCent) || decide (0 < e.obereCent) || decide (0 < p.rettungskostenCent)) p
   let s := wirksameSumme summeCent wertCent
-  ⟨min d.untereCent s + k.untereCent, min d.obereCent s + k.obereCent⟩
+  ⟨min (d.untereCent + e.untereCent) s + k.untereCent, min d.obereCent s + e.obereCent + k.obereCent⟩
+
+/-- Die Abrechnung aus einer Police (`SeeversicherungEntschaedigung`): Wert ist der für den Schaden maßgebende (Taxe; bei Fracht ohne besondere Abrede der wahre Wert). ‚none‘: dieser Wert steht nicht fest.
+
+@key 10001702/p840/abs1 -/
+def abrechnungPolice (police : Police) (fracht besondersBedungen : Bool) (vereinbart : Option Nat) (p : Posten) : Option Spanne :=
+  (schadenswert police fracht besondersBedungen).map fun w => abrechnung police.summeCent w vereinbart p
 
 /-- § 840 Abs 3: Bis wohin haftet der Versicherer für den Schaden eines späteren Unfalls, wenn zu dem früheren bereits Aufwendungen geschehen oder Beiträge entrichtet oder geschuldet sind? Bis zur ganzen Versicherungssumme, ohne Rücksicht darauf; ein früher bezahlter Schadenersatz ist dort nicht genannt: offen.
 
@@ -247,18 +285,19 @@ theorem voll_versichert_843 (w k : Nat) (hw : 0 < w) : anteil843 w w k = ⟨k, k
   rfl
 
 /-- Muster: Schaden 4 000, Beiträge 2 000, Rettung 500, Feststellung 300, Wert 10 000. -/
-def musterPosten : Posten := ⟨4000, 2000, 500, 300⟩
+def musterPosten : Posten := ⟨4000, 2000, 500, 300, 0⟩
 
 /-- **Befund (§ 840 Abs 1, 2):** Voll versichert, Summe 5 000: Schaden und Beiträge (6 000) nur bis 5 000, die Kosten 800 dazu. -/
 theorem grenze_840 :
     abrechnung 10000 10000 none musterPosten = ⟨6800, 6800⟩ ∧ abrechnung 5000 5000 none musterPosten = ⟨5800, 5800⟩ ∧
       abrechnung 5000 10000 none musterPosten = ⟨3400, 3400⟩ ∧ abrechnung 0 10000 none musterPosten = ⟨0, 0⟩ := by decide
 
-/-- **Befund (§ 840 Abs 1, 2):** Allgemein: nie mehr als die Summe plus die anteiligen Kosten. -/
+/-- **Befund (§ 840 Abs 1, 2):** Allgemein: nie mehr als die Summe plus die anteiligen Kosten und der eigene Schaden nach der Dispache. -/
 theorem hoechstens_summe_plus_kosten_840 (s w : Nat) (v : Option Nat) (p : Posten) :
-    (abrechnung s w v p).obereCent ≤ s + (kostenTeil s w true p).obereCent := by
+    (abrechnung s w v p).obereCent ≤ s + p.eigenerSchadenNachDispacheCent + (kostenTeil s w true p).obereCent := by
   have h : wirksameSumme s w ≤ s := Nat.min_le_left _ _
-  have : (abrechnung s w v p).obereCent = min (schadenTeil s w v p).obereCent (wirksameSumme s w) + (kostenTeil s w true p).obereCent := rfl
+  have : (abrechnung s w v p).obereCent =
+      min (schadenTeil s w v p).obereCent (wirksameSumme s w) + p.eigenerSchadenNachDispacheCent + (kostenTeil s w true p).obereCent := rfl
   omega
 
 /-- **Befund (§ 840 Abs 2):** Voll versichert kommen die Kosten ungekürzt über den Deckel hinaus. -/
@@ -268,18 +307,62 @@ theorem kosten_ohne_deckel_840 (w : Nat) (hw : 0 < w) (p : Posten) :
 
 /-- **Befund (§ 843, § 792):** Zur Hälfte versichert, wird jeder Posten halbiert. -/
 theorem unterversicherung_843 :
-    abrechnung 5000 10000 none ⟨4000, 0, 0, 0⟩ = ⟨2000, 2000⟩ ∧ abrechnung 5000 10000 none ⟨0, 2000, 0, 0⟩ = ⟨1000, 1000⟩ ∧
-      abrechnung 5000 10000 none ⟨0, 0, 500, 0⟩ = ⟨250, 250⟩ ∧ abrechnung 5000 10000 none ⟨0, 0, 0, 300⟩ = ⟨0, 150⟩ ∧ abrechnung 5000 10000 none ⟨4000, 0, 0, 300⟩ = ⟨2150, 2150⟩ ∧
-      abrechnung 5000 10000 none ⟨0, 0, 100, 300⟩ = ⟨200, 200⟩ := by decide
+    abrechnung 5000 10000 none ⟨4000, 0, 0, 0, 0⟩ = ⟨2000, 2000⟩ ∧ abrechnung 5000 10000 none ⟨0, 2000, 0, 0, 0⟩ = ⟨1000, 1000⟩ ∧
+      abrechnung 5000 10000 none ⟨0, 0, 500, 0, 0⟩ = ⟨250, 250⟩ ∧ abrechnung 5000 10000 none ⟨0, 0, 0, 300, 0⟩ = ⟨0, 150⟩ ∧ abrechnung 5000 10000 none ⟨4000, 0, 0, 300, 0⟩ = ⟨2150, 2150⟩ ∧
+      abrechnung 5000 10000 none ⟨0, 0, 100, 300, 0⟩ = ⟨200, 200⟩ := by decide
+
+/-- **Befund (§ 835 Abs 1 Satz 2, § 843):** Wert 10 000, Summe 5 000, Dispachebetrag 3 000: zwischen 1 500 und 3 000, wie bei `SeeversicherungHavereiLast.haftung835Cent`; bei voller Versicherung fest 3 000. -/
+theorem eigenschaden_835 :
+    abrechnung 5000 10000 none ⟨0, 0, 0, 0, 3000⟩ = ⟨1500, 3000⟩ ∧ eigenschaden835 5000 10000 3000 = ⟨1500, 3000⟩ ∧
+      abrechnung 10000 10000 none ⟨0, 0, 0, 0, 3000⟩ = ⟨3000, 3000⟩ ∧ eigenschaden835 1000 1000 1500 = ⟨1000, 1500⟩ ∧
+      abrechnung 1000 1000 none ⟨0, 0, 0, 0, 1500⟩ = ⟨1000, 1500⟩ ∧ abrechnung 5000 10000 none ⟨0, 0, 0, 0, 30000⟩ = ⟨5000, 30000⟩ ∧
+      abrechnung 5000 10000 none ⟨0, 0, 0, 300, 3000⟩ = ⟨1650, 3150⟩ ∧ abrechnung 10000 10000 none ⟨4000, 0, 0, 0, 3000⟩ = ⟨7000, 7000⟩ ∧
+      abrechnung 5000 10000 none ⟨8000, 0, 0, 0, 3000⟩ = ⟨5000, 7000⟩ ∧
+      abrechnung 10000 10000 none ⟨0, 0, 0, 300, 1⟩ = ⟨301, 301⟩ := by decide
+
+/-- **Befund (§ 835 Abs 1 Satz 2):** Ohne weitere Posten gibt die Abrechnung dieselbe Spanne wie `eigenschaden835`. -/
+theorem abrechnung_nur_eigenschaden_835 (s w d : Nat) (v : Option Nat) :
+    abrechnung s w v ⟨0, 0, 0, 0, d⟩ = eigenschaden835 s w d := by
+  have h0 : ∀ x, haverieNachFranchiseCent v x 0 = 0 := fun x => by simp [haverieNachFranchiseCent]
+  have e0 : entschaedigung s w 0 = ⟨0, 0⟩ := by
+    cases w with
+    | zero => simp [entschaedigung]
+    | succ n => simp [entschaedigung, Nat.div_eq_of_lt]
+  have a0 : anteil843 s w 0 = ⟨0, 0⟩ := by
+    cases w with
+    | zero => simp [anteil843, entschaedigung]
+    | succ n => simp [anteil843, entschaedigung, Nat.div_eq_of_lt]
+  have l : (eigenschaden835 s w d).untereCent ≤ wirksameSumme s w := Nat.min_le_right _ _
+  have hs : abrechnung s w v ⟨0, 0, 0, 0, d⟩ =
+      ⟨min (eigenschaden835 s w d).untereCent (wirksameSumme s w), (eigenschaden835 s w d).obereCent⟩ := by
+    simp [abrechnung, schadenTeil, kostenTeil, h0, e0, a0]
+  rw [hs, Nat.min_eq_left l]
+
+/-- **Befund (§ 793 Abs 4):** Aus der Police: die Taxe gilt, bei Fracht ohne Abrede der wahre Wert. -/
+theorem police_abrechnung_793 :
+    abrechnungPolice ⟨10000, some 20000, false, 5000, ⟨false, .offen, none⟩⟩ false false none ⟨4000, 0, 0, 0, 0⟩ = some ⟨1000, 1000⟩ ∧
+      abrechnungPolice ⟨10000, some 20000, false, 5000, ⟨false, .offen, none⟩⟩ true false none ⟨4000, 0, 0, 0, 0⟩ = some ⟨2000, 2000⟩ ∧
+      abrechnungPolice ⟨10000, some 20000, false, 5000, ⟨true, .ja, none⟩⟩ false false none ⟨4000, 0, 0, 0, 0⟩ = none ∧
+      abrechnungPolice ⟨10000, some 20000, false, 5000, ⟨false, .offen, none⟩⟩ false false none ⟨4000, 0, 500, 0, 0⟩ = some ⟨1125, 1125⟩ := by decide
+
+/-- **Befund (§§ 757, 845 Abs 2):** Reisen werden nach § 757 getrennt; ein offener Reisebeginn lässt offen. -/
+theorem reisen_845 :
+    reisenSchneiden [] = some [] ∧ reisenSchneiden [(.offen, 2000)] = some [2000] ∧
+      reisenSchneiden [(.ja, 2000), (.nein, 2000), (.ja, 4000)] = some [4000, 4000] ∧
+      reisenSchneiden [(.nein, 1), (.ja, 2), (.nein, 3)] = some [1, 5] ∧
+      reisenSchneiden [(.ja, 1), (.offen, 2)] = none ∧ reisenSchneiden [(.ja, 1), (.nein, 2), (.offen, 3)] = none ∧
+      reisenSchneiden [(.ja, 1000), (neueReise .nein .ja .nein, 2000)] = some [1000, 2000] ∧
+      (reisenSchneiden [(.ja, 2000), (.nein, 2000)]).map (haverieReisenCent none 100000) = some 4000 ∧
+      (reisenSchneiden [(.ja, 2000), (.ja, 2000)]).map (haverieReisenCent none 100000) = some 0 := by decide
 
 /-- **Befund (§ 846):** Beiträge und Kosten unter der Franchise werden ersetzt und heben eine zu kleine Haverei nicht über die Schwelle. -/
 theorem immer_846 :
-    abrechnung 100000 100000 none ⟨2000, 100, 0, 0⟩ = ⟨100, 100⟩ ∧ abrechnung 100000 100000 none ⟨2000, 5000, 1000, 1000⟩ = ⟨7000, 7000⟩ ∧
-      abrechnung 10000 10000 none ⟨0, 1, 0, 300⟩ = ⟨301, 301⟩ ∧ abrechnung 10000 10000 none ⟨0, 0, 1, 300⟩ = ⟨301, 301⟩ := by decide
+    abrechnung 100000 100000 none ⟨2000, 100, 0, 0, 0⟩ = ⟨100, 100⟩ ∧ abrechnung 100000 100000 none ⟨2000, 5000, 1000, 1000, 0⟩ = ⟨7000, 7000⟩ ∧
+      abrechnung 10000 10000 none ⟨0, 1, 0, 300, 0⟩ = ⟨301, 301⟩ ∧ abrechnung 10000 10000 none ⟨0, 0, 1, 300, 0⟩ = ⟨301, 301⟩ := by decide
 
 /-- **Befund (§ 846 Satz 2):** Beiträge und Kosten ändern die Franchiserechnung nicht. -/
-theorem beitraege_zaehlen_nicht_846 (s w : Nat) (v : Option Nat) (h : Nat) (a b c : Nat) :
-    (schadenTeil s w v ⟨h, a, b, c⟩).untereCent =
+theorem beitraege_zaehlen_nicht_846 (s w : Nat) (v : Option Nat) (h : Nat) (a b c d : Nat) :
+    (schadenTeil s w v ⟨h, a, b, c, d⟩).untereCent =
       (entschaedigung s w (haverieNachFranchiseCent v w h)).untereCent + (anteil843 s w a).untereCent := rfl
 
 /-- **Befund (§ 840 Abs 3):** Die früheren Aufwendungen kürzen die Summe nicht. -/

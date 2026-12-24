@@ -56,7 +56,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 * **Befund:** Eine Versicherung auf Zeit beginnt am Mittag des Vertragstags und endet am Mittag des letzten Tags, auch an einem Sonntag; maßgebend ist die Uhrzeit am Ort des Schiffes (`beispiele_830`, `ort_830`).
 * **Befund:** Ist das Schiff beim Ablauf unterwegs, verlängert sich die Versicherung bis zur Ankunft bzw. zum Ende der Löschung, außer etwas anderes ist vereinbart oder der Versicherte hat vor der Fahrt widersprochen; die Prämie läuft weiter (`verlaengerung_831`, `praemie_831`).
-* **Befund:** Bei mehreren Häfen ist die vereinbarte Reihenfolge einzuhalten: Häfen auslassen ist erlaubt, die Reihenfolge umdrehen nicht (`haefen_833`, `auslassen_833`).
+* **Befund:** Bei mehreren Häfen ist die vereinbarte Reihenfolge einzuhalten: Häfen auslassen ist erlaubt, die Reihenfolge umdrehen nicht, auch wenn daneben ein fremder Hafen angelaufen wird (`haefen_833`, `auslassen_833`).
 
 ## Nicht modelliert
 
@@ -140,7 +140,7 @@ inductive Verlaengerung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 831 Abs 1: Verlängerung bis zur Ankunft im nächsten Bestimmungshafen und, wird dort gelöscht, bis zum Ende der Löschung (`SeeversicherungDauer.ende` mit dem Verzug des § 823 Abs 2), sofern nicht anders vereinbart oder durch eine vor der Fahrt kundgegebene Erklärung des Versicherten ausgeschlossen.
+/-- § 831 Abs 1: Verlängerung bis zur Ankunft im nächsten Bestimmungshafen und, wird dort gelöscht, bis zum Ende der Löschung (§ 823). Das Löschungsende `loeschungEnde` ist Eingabe und wird hier nicht berechnet; ein ungebührlicher Verzug (§ 823 Abs 2) ist darin schon zu berücksichtigen. Die Verlängerung tritt ein, sofern nicht anders vereinbart oder durch eine vor der Fahrt kundgegebene Erklärung des Versicherten ausgeschlossen.
 
 @key 10001702/p831/abs1/satz1
 @key 10001702/p831/abs1/satz2 -/
@@ -154,13 +154,24 @@ def verlaengerung831 (schiffAufZeit unterwegsBeiAblauf abweichendeVereinbarung :
     | none => bis
     | some z => if z < abfahrt then .ausgeschlossen else if z = abfahrt then .offen else bis
 
-/-- § 831 Abs 2: Bis wann die vereinbarte Zeitprämie weiter läuft. ‚none‘: keine Verlängerung; ‚some none‘: Ende noch nicht eingetreten oder nicht bekannt; bei Verschollenheit bis zum Ablauf der Verschollenheitsfrist (Eingabe, §§ 862 ff).
+/-- Ergebnis des § 831 Abs 2. -/
+inductive Praemie831 where
+  /-- Keine Verlängerung (§ 831 greift nicht oder ist ausgeschlossen): der Absatz verlangt keine weitere Prämie. -/
+  | keineVerlaengerung
+  /-- Die Zeitprämie läuft bis zu diesem Zeitpunkt weiter (‚none‘: noch nicht eingetreten oder nicht bekannt). -/
+  | bis (t : Option Zeit)
+  /-- Ob und wie lange verlängert ist, steht nicht fest (Erklärung bei der Abfahrt, abweichende Vereinbarung). -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 831 Abs 2: Bis wann die vereinbarte Zeitprämie weiter läuft; bei Verschollenheit bis zum Ablauf der Verschollenheitsfrist (Eingabe, §§ 862 ff).
 
 @key 10001702/p831/abs2 -/
-def praemieBis831 (v : Verlaengerung) (verschollen : Bool) (verschollenheitsfristEnde : Option Zeit) : Option (Option Zeit) :=
+def praemieBis831 (v : Verlaengerung) (verschollen : Bool) (verschollenheitsfristEnde : Option Zeit) : Praemie831 :=
   match v with
-  | .bis t => some (if verschollen then verschollenheitsfristEnde else t)
-  | _ => none
+  | .bis t => .bis (if verschollen then verschollenheitsfristEnde else t)
+  | .nichtBetroffen | .ausgeschlossen => .keineVerlaengerung
+  | .abweichendVereinbart | .offen => .offen
 
 /-- § 831 Abs 3: Bei ausgeschlossener Verlängerung kann der Versicherer wegen der Verschollenheit nicht in Anspruch genommen werden, wenn deren Frist über die Versicherungszeit hinausläuft; sonst sagt der Absatz nichts.
 
@@ -209,11 +220,12 @@ def folgt : List Nat → List Nat → Bool
   | _ :: _, [] => false
   | v :: vs, o :: os => if v = o then folgt vs os else folgt (v :: vs) os
 
-/-- § 833 Abs 1: Nur in der maßgebenden Reihenfolge; Häfen außerhalb dieser Ordnung regelt der Absatz nicht (dort § 813).
+/-- § 833 Abs 1: Nur in der maßgebenden Reihenfolge. Sind die genannten Häfen schon in falscher Folge besucht, steht das fest (‚nein‘), auch wenn daneben fremde Häfen angelaufen wurden; sonst regelt der Absatz die Häfen außerhalb der Ordnung nicht (‚offen‘, dort § 813).
 
 @key 10001702/p833/abs1 -/
 def reihenfolgeEingehalten833 (ordnung besuche : List Nat) : Wertung :=
-  if besuche.all ordnung.contains then Wertung.ofBool (folgt besuche ordnung) else .offen
+  if folgt (besuche.filter ordnung.contains) ordnung then (if besuche.all ordnung.contains then .ja else .offen)
+  else .nein
 
 /-! ## Sätze -/
 
@@ -251,10 +263,12 @@ theorem verlaengerung_831 :
       verlaengerung831 true false false none 10 (some 40) true (some 50) = .nichtBetroffen ∧
       verlaengerung831 false true false none 10 (some 40) true (some 50) = .nichtBetroffen := by decide
 
-/-- **Befund (§ 831 Abs 2, 3):** Zeitprämie für die Verlängerung, bei Verschollenheit bis zum Fristablauf; bei Ausschluss und späterer Frist kein Anspruch. -/
+/-- **Befund (§ 831 Abs 2, 3):** Zeitprämie für die Verlängerung, bei Verschollenheit bis zum Fristablauf; eine offene Verlängerung ist nicht ‚keine‘; bei Ausschluss und späterer Frist kein Anspruch. -/
 theorem praemie_831 :
-    praemieBis831 (.bis (some 40)) false (some 90) = some (some 40) ∧ praemieBis831 (.bis (some 40)) true (some 90) = some (some 90) ∧
-      praemieBis831 (.bis none) true (some 90) = some (some 90) ∧ praemieBis831 (.bis none) false (some 90) = some none ∧ praemieBis831 .ausgeschlossen true (some 90) = none ∧
+    praemieBis831 (.bis (some 40)) false (some 90) = .bis (some 40) ∧ praemieBis831 (.bis (some 40)) true (some 90) = .bis (some 90) ∧
+      praemieBis831 (.bis none) true (some 90) = .bis (some 90) ∧ praemieBis831 (.bis none) false (some 90) = .bis none ∧
+      praemieBis831 .ausgeschlossen true (some 90) = .keineVerlaengerung ∧ praemieBis831 .nichtBetroffen false (some 90) = .keineVerlaengerung ∧
+      praemieBis831 .offen false (some 90) = .offen ∧ praemieBis831 .abweichendVereinbart false (some 90) = .offen ∧
       verschollenheit831 .ausgeschlossen 90 30 = .nein ∧ verschollenheit831 .ausgeschlossen 30 30 = .offen ∧
       verschollenheit831 (.bis none) 90 30 = .offen := by decide
 
@@ -267,6 +281,8 @@ theorem haefen_832 :
 theorem haefen_833 :
     reihenfolgeEingehalten833 [1, 2, 3] [1, 3] = .ja ∧ reihenfolgeEingehalten833 [1, 2, 3] [3, 1] = .nein ∧
       reihenfolgeEingehalten833 [1, 2, 3] [1, 2, 3] = .ja ∧ reihenfolgeEingehalten833 [1, 2, 3] [4] = .offen ∧
+      reihenfolgeEingehalten833 [1, 2, 3] [3, 1, 4] = .nein ∧ reihenfolgeEingehalten833 [1, 2, 3] [1, 4, 3] = .offen ∧
+      reihenfolgeEingehalten833 [1, 2, 3] [3, 4] = .offen ∧
       reihenfolge833 (some [3, 2]) (some [2, 3]) none .nein = some [3, 2] ∧
       reihenfolge833 none (some [2, 3]) (some [3, 2]) .nein = some [2, 3] ∧
       reihenfolge833 none (some [2, 3]) (some [3, 2]) .ja = some [3, 2] ∧

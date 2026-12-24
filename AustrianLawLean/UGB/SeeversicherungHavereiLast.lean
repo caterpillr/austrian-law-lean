@@ -1,4 +1,5 @@
 import AustrianLawLean.UGB.HavereiSicherheitDispache
+import AustrianLawLean.UGB.SeeversicherungAbrechnung
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -13,7 +14,8 @@ Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt, Sechster Titel. Laut RIS in Kr
 **Haverei in Kürze.** ‚Große Haverei‘ ist ein absichtlich zur Rettung von Schiff und Ladung herbeigeführter Schaden, den alle Beteiligten anteilig tragen; ‚besondere Haverei‘ ist jeder andere Schaden, den der Betroffene selbst trägt. Die ‚Dispache‘ ist die Abrechnung, wer wie viel zahlt. Die Grundsätze stehen in HavereiEinordnung, HavereiVerteilung und HavereiSicherheitDispache.
 
 **Lesarten.**
-* § 835 Abs 1 Satz 2 sagt, der Versicherer hafte für den ganzen Betrag ohne Rücksicht auf den Versicherungswert. Ob die Versicherungssumme des § 840 Abs 1 ihn trotzdem begrenzt, sagt der Satz nicht; das Modell gibt beide Grenzen (`ueberSumme835`).
+* § 835 Abs 1 Satz 2 sagt, der Versicherer hafte für den ganzen Betrag ohne Rücksicht auf den Versicherungswert. Ob die Versicherungssumme des § 840 Abs 1 und bei Unterversicherung das Verhältnis des § 843 ihn trotzdem kürzen, sagt der Satz nicht; das Modell gibt den kleineren und den größeren Betrag (`SeeversicherungAbrechnung.eigenschaden835`). Bei voller Versicherung und einem Betrag bis zur Summe ist er fest.
+* § 835 Abs 1 Satz 1 mit § 837 Abs 1: Weicht die Dispache vom Recht am Ort der Aufmachung zum Nachteil des Versicherten ab und kann der Versicherer sie deshalb nach § 837 Abs 1 nicht anfechten, bleibt sie maßgebend (`anspruch835Cent`). Die Anfechtung nach § 837 Abs 3 bleibt daneben (`anfechtung837`).
 * § 838: Ist der Rechtsweg gangbar und nicht beschritten, ist die Vergütung nicht ‚auch im Rechtswege‘ ausgefallen; der Versicherer haftet dann noch nicht.
 
 Zitate:
@@ -57,7 +59,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 ## Befunde
 
 * **Befund:** Der Versicherer trägt die Beiträge zur großen Haverei, gleichgestellte Verluste, Aufopferungen, notwendige oder zweckmäßige Rettungskosten auch ohne Erfolg und die Kosten der Feststellung (`traegt_834`).
-* **Befund:** Die Abrechnung (‚Dispache‘) legt den Betrag fest, auch wenn er über dem Versicherungswert liegt, und der Versicherte kann nicht mehr verlangen als darin steht (`dispache_835`).
+* **Befund:** Die Abrechnung (‚Dispache‘) legt fest, was der Versicherte höchstens verlangen kann, auch wenn das über dem Versicherungswert liegt; bei zu niedriger Versicherung ist offen, ob er nur den Anteil bekommt. Kann der Versicherer eine fehlerhafte Abrechnung nicht anfechten, gilt sie (`dispache_835`, `dispache_bleibt_837`).
 * **Befund:** Der Versicherer kann eine Abrechnung nur in engen Fällen angreifen, etwa wenn ein eigener Schaden des Versicherten zu Unrecht als große Haverei behandelt wurde (`anfechtung_837`).
 * **Befund:** Bei einem eigenen Havereischaden zahlt der Versicherer nach dem ordnungsgemäßen Verfahren nur den Ausfall; unterblieb das Verfahren ohne Schuld des Versicherten, direkt den ganzen Schaden (`ausfall_838`, `unmittelbar_839`).
 
@@ -68,7 +70,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 834 bis 839 UGB (Seeversicherung: Haverei, Dispache, Anfechtung, Ausfall) | `traegt_834`, `dispache_835`, `anfechtung_837`, `ausfall_838`, `unmittelbar_839`
+-- Modultabelle: §§ 834 bis 839 UGB (Seeversicherung: Haverei, Dispache, Anfechtung, Ausfall) | `traegt_834`, `dispache_835`, `dispache_bleibt_837`, `anfechtung_837`, `ausfall_838`, `unmittelbar_839`
 
 namespace AustrianLawLean.UGB.SeeversicherungHavereiLast
 
@@ -105,41 +107,6 @@ def traegt834 : Posten834 → Wertung
   | .rettungskosten n z _ => if Wertung.oder n z = .ja then .ja else .offen
   | .ermittlungskosten e => if e = .ja then .ja else .offen
 
-/-! ## Die Dispache (§§ 835, 836) -/
-
-/-- Ergebnis des § 835 Abs 1. -/
-inductive Anspruch835 where
-  /-- Höchstens dieser Betrag. -/
-  | bis (cent : Nat)
-  /-- Keine am gehörigen Ort und nach dem dortigen Recht aufgemachte Dispache: der Absatz bindet nicht. -/
-  | keineBindung
-  | offen
-  deriving DecidableEq, Repr
-
-/-- § 835 Abs 1: Nach der am gehörigen Ort und nach dem dort geltenden Recht aufgemachten Dispache bestimmt sich die Verpflichtung. Der Versicherte kann für seinen eigenen Havereischaden nicht mehr verlangen als den dort berechneten Betrag; für diesen ganzen Betrag haftet der Versicherer, ohne Rücksicht auf den Versicherungswert.
-
-@key 10001702/p835/abs1/satz1
-@key 10001702/p835/abs1/satz2 -/
-def anspruch835Cent (amGehoerigenOrt nachRechtDerAufmachung : Wertung) (forderungCent dispacheCent : Nat) : Anspruch835 :=
-  match Wertung.und amGehoerigenOrt nachRechtDerAufmachung with
-  | .ja => .bis (min forderungCent dispacheCent)
-  | .nein => .keineBindung
-  | .offen => .offen
-
-/-- Übersteigt der Dispachebetrag die Versicherungssumme, ist der Vorrang zwischen § 835 Abs 1 Satz 2 und § 840 Abs 1 offen: untere und obere Grenze. -/
-def ueberSumme835 (dispacheCent summeCent : Nat) : Nat × Nat := (min dispacheCent summeCent, dispacheCent)
-
-/-- § 835 Abs 2: Kann der Ersatz auf die große Haverei nach einem anderen Recht (etwa dem des Versicherungsorts) gestützt werden? Ist es nach dem Recht am Ort der Aufmachung keine große Haverei, nein, was immer das andere Recht sagt; sonst sagt der Absatz nichts.
-
-@key 10001702/p835/abs2 -/
-def anderesRechtHilft835 (grosseNachRechtDerAufmachung _grosseNachAnderemRecht : Wertung) : Wertung :=
-  if grosseNachRechtDerAufmachung = .nein then .nein else .offen
-
-/-- § 836: Für die Beiträge des § 835 haftet der Versicherer nicht, soweit sie sich auf einen Unfall gründen, für den er nach dem Vertrag nicht haftet.
-
-@key 10001702/p836/t1 -/
-def beitragNach836Cent (beitragCent ausNichtGetragenemUnfallCent : Nat) : Nat := beitragCent - ausNichtGetragenemUnfallCent
-
 /-! ## Anfechtung der Dispache (§ 837) -/
 
 /-- Worauf der Versicherer die Anfechtung stützt. -/
@@ -172,6 +139,51 @@ def anfechtung837 (vonBerufenerPerson : Wertung) : Grund837 → Anfechtung837
       | .nein => ⟨.nein, some 0, .ja⟩
       | .offen => ⟨.offen, none, .offen⟩
     else ⟨.offen, none, .offen⟩
+
+/-! ## Die Dispache (§§ 835, 836) -/
+
+/-- Ergebnis des § 835 Abs 1. -/
+inductive Anspruch835 where
+  /-- Höchstens dieser Betrag. -/
+  | bis (cent : Nat)
+  /-- Die Dispache ist nicht am gehörigen Ort oder nicht nach dem dortigen Recht aufgemacht und angreifbar: der Absatz bindet nicht. -/
+  | keineBindung
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 835 Abs 1 mit § 837 Abs 1: Nach der am gehörigen Ort und nach dem dort geltenden Recht aufgemachten Dispache bestimmt sich die Verpflichtung. Weicht sie zum Nachteil des Versicherten ab, kann der Versicherer sie aber nach § 837 Abs 1 nicht anfechten, bleibt sie maßgebend. Der Versicherte kann für seinen eigenen Havereischaden nicht mehr verlangen als den dort berechneten Betrag; für diesen ganzen Betrag haftet der Versicherer, ohne Rücksicht auf den Versicherungswert. Zu den Grenzen der §§ 840, 843 siehe `SeeversicherungAbrechnung.eigenschaden835`.
+
+`benachteiligtVersicherten`, `vonBerufenerPerson`, `verschuldetVomVersicherten`: die Voraussetzungen des § 837 Abs 1; ohne Abweichung vom Recht ohne Bedeutung.
+
+@key 10001702/p835/abs1/satz1
+@key 10001702/p835/abs1/satz2 -/
+def anspruch835Cent (amGehoerigenOrt nachRechtDerAufmachung benachteiligtVersicherten vonBerufenerPerson verschuldetVomVersicherten : Wertung)
+    (forderungCent dispacheCent : Nat) : Anspruch835 :=
+  let unanfechtbar := Wertung.und benachteiligtVersicherten
+    (anfechtung837 vonBerufenerPerson (.abweichungZumNachteil verschuldetVomVersicherten)).kann.nicht
+  match Wertung.und amGehoerigenOrt (Wertung.oder nachRechtDerAufmachung unanfechtbar) with
+  | .ja => .bis (min forderungCent dispacheCent)
+  | .nein => .keineBindung
+  | .offen => .offen
+
+/-- Was der Versicherer für den eigenen Havereischaden nach der Dispache zahlt, mit den Grenzen der §§ 840, 843 (kleinerer und größerer Betrag). ‚none‘: keine bindende Dispache oder offen.
+
+@key 10001702/p835/abs1/satz2 -/
+def haftung835Cent (a : Anspruch835) (summeCent wertCent : Nat) : Option SeeversicherungEntschaedigung.Spanne :=
+  match a with
+  | .bis x => some (SeeversicherungAbrechnung.eigenschaden835 summeCent wertCent x)
+  | .keineBindung | .offen => none
+
+/-- § 835 Abs 2: Kann der Ersatz auf die große Haverei nach einem anderen Recht (etwa dem des Versicherungsorts) gestützt werden? Ist es nach dem Recht am Ort der Aufmachung keine große Haverei, nein, was immer das andere Recht sagt; sonst sagt der Absatz nichts.
+
+@key 10001702/p835/abs2 -/
+def anderesRechtHilft835 (grosseNachRechtDerAufmachung _grosseNachAnderemRecht : Wertung) : Wertung :=
+  if grosseNachRechtDerAufmachung = .nein then .nein else .offen
+
+/-- § 836: Für die Beiträge des § 835 haftet der Versicherer nicht, soweit sie sich auf einen Unfall gründen, für den er nach dem Vertrag nicht haftet.
+
+@key 10001702/p836/t1 -/
+def beitragNach836Cent (beitragCent ausNichtGetragenemUnfallCent : Nat) : Nat := beitragCent - ausNichtGetragenemUnfallCent
 
 /-! ## Eigener Havereischaden (§§ 838, 839) -/
 
@@ -230,15 +242,28 @@ theorem erfolg_unerheblich_834 (n z : Wertung) :
     traegt834 (.rettungskosten n z true) = traegt834 (.rettungskosten n z false) ∧ traegt834 (.rettungskosten .ja .nein false) = .ja :=
   ⟨rfl, rfl⟩
 
-/-- **Befund (§ 835 Abs 1):** Der Dispachebetrag, auch über dem Versicherungswert; mehr nicht. -/
+/-- **Befund (§ 835 Abs 1):** Der Dispachebetrag, auch über dem Versicherungswert; mehr nicht. Bei Unterversicherung oder über der Summe gibt es einen kleineren und einen größeren Betrag, sonst einen festen. -/
 theorem dispache_835 :
-    anspruch835Cent .ja .ja 2000 1500 = .bis 1500 ∧ anspruch835Cent .ja .ja 1000 1500 = .bis 1000 ∧
-      anspruch835Cent .nein .ja 2000 1500 = .keineBindung ∧ anspruch835Cent .ja .offen 2000 1500 = .offen ∧
-      ueberSumme835 1500 1000 = (1000, 1500) ∧ ueberSumme835 800 1000 = (800, 800) := by decide
+    anspruch835Cent .ja .ja .nein .ja .nein 2000 1500 = .bis 1500 ∧ anspruch835Cent .ja .ja .ja .nein .ja 1000 1500 = .bis 1000 ∧
+      anspruch835Cent .nein .ja .nein .ja .nein 2000 1500 = .keineBindung ∧ anspruch835Cent .ja .offen .nein .ja .nein 2000 1500 = .offen ∧
+      anspruch835Cent .ja .nein .nein .ja .nein 2000 1500 = .keineBindung ∧ anspruch835Cent .ja .nein .ja .ja .nein 2000 1500 = .bis 1500 ∧
+      anspruch835Cent .ja .nein .ja .ja .ja 2000 1500 = .keineBindung ∧ anspruch835Cent .ja .nein .offen .ja .ja 2000 1500 = .keineBindung ∧
+      anspruch835Cent .ja .nein .offen .ja .nein 2000 1500 = .offen ∧ anspruch835Cent .ja .nein .ja .nein .nein 2000 1500 = .offen ∧
+      anspruch835Cent .ja .offen .ja .ja .nein 2000 1500 = .bis 1500 ∧ anspruch835Cent .offen .ja .nein .ja .nein 2000 1500 = .offen ∧
+      haftung835Cent (.bis 3000) 5000 10000 = some ⟨1500, 3000⟩ ∧ haftung835Cent (.bis 3000) 10000 10000 = some ⟨3000, 3000⟩ ∧
+      haftung835Cent (.bis 1500) 1000 1000 = some ⟨1000, 1500⟩ ∧ haftung835Cent (.bis 800) 1000 1000 = some ⟨800, 800⟩ ∧
+      haftung835Cent .keineBindung 1000 1000 = none ∧ haftung835Cent .offen 1000 1000 = none := by decide
+
+/-- **Befund (§§ 835, 837 Abs 1):** Ist die Anfechtung wegen der benachteiligenden Abweichung ausgeschlossen, bleibt die Dispache maßgebend. -/
+theorem dispache_bleibt_837 (berufen verschuldet : Wertung) (f d : Nat)
+    (h : (anfechtung837 berufen (.abweichungZumNachteil verschuldet)).kann = .nein) :
+    anspruch835Cent .ja .nein .ja berufen verschuldet f d = .bis (min f d) := by
+  simp [anspruch835Cent, h, Wertung.nicht, Wertung.und, Wertung.oder]
 
 /-- **Befund (§ 835 Abs 1 Satz 2):** Nie mehr als der in der Dispache berechnete Betrag. -/
-theorem nie_mehr_als_dispache_835 (a b : Wertung) (f d x : Nat) (h : anspruch835Cent a b f d = .bis x) : x ≤ d ∧ x ≤ f := by
+theorem nie_mehr_als_dispache_835 (a b c e g : Wertung) (f d x : Nat) (h : anspruch835Cent a b c e g f d = .bis x) : x ≤ d ∧ x ≤ f := by
   unfold anspruch835Cent at h
+  simp only at h
   split at h
   · simp at h; omega
   · simp at h

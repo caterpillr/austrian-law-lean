@@ -99,7 +99,7 @@ def ausnahme816 (u : Umladung) : Wertung :=
   let mit' := Wertung.und u.nachGefahrbeginn ohne
   Wertung.oder eins (if mit' = ohne then mit' else .offen)
 
-/-- § 816 Satz 1: Der Schaden, für den der Versicherer nicht schon nach diesem Paragraphen ausscheidet, in Cent. Nur ‚soweit‘ die Güter anders befördert werden, fällt ihr Teil weg (Satz 1), außer eine Ausnahme des Satz 2 greift (dann nach Maßgabe des Vertrags). ‚none‘: offen.
+/-- § 816 Satz 1: Der Schaden, für den der Versicherer nicht schon nach diesem Paragraphen ausscheidet, in Cent. Nur ‚soweit‘ die Güter anders befördert werden, fällt ihr Teil weg (Satz 1), außer eine Ausnahme des Satz 2 greift (dann nach Maßgabe des Vertrags). Anzuwenden nur bei der Güterversicherung; bei imaginärem Gewinn und Provision ist das offen (`SeeversicherungDauer.gilt816`). ‚none‘: offen.
 
 @key 10001702/p816/t1/satz1 -/
 def nachSchiffCent (mitBestimmtemSchiffCent andersBefoerdertCent : Nat) (ausnahme : Wertung) : Option Nat :=
