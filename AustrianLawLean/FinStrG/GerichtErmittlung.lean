@@ -17,7 +17,7 @@ Früher: § 201 `NOR40088733` (2008 bis 2024), § 202 `NOR40088734` (2008 bis 20
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 201 (0/0/0), § 202 (2/6/0), § 202a (0/0/0), § 203 (0/0/2), § 205 (0/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 201 (0/0/0), § 202 (2/6/0), § 202a (0/0/0), § 203 (0/0/2), § 205 (0/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **VfGH G 241/2017:** Der Ausschluss der Diversion in Finanzstrafsachen (§ 203) wurde nicht aufgehoben; der Antrag des Landesgerichts Klagenfurt ist abgewiesen.
 * **VwGH Ra 2023/13/0118:** Die Einstellung durch die Staatsanwaltschaft bindet das Bundesfinanzgericht nicht, wenn es im Abgabenverfahren die verlängerte Verjährung wegen Hinterziehung prüft.
@@ -32,24 +32,26 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 201 (0/0/0), § 2
 
 ## Befunde
 
-* **Ohne Bericht an die Staatsanwaltschaft gibt es keinen Antrag nach Z 2** (`ohne_bericht_kein_antrag`): Die sechs Monate beginnen erst mit dem ersten Bericht der Finanzstrafbehörde, gleich wie lange sie schon ermittelt. Der Antrag nach § 108 Abs 2 Z 1 StPO (keine gerichtlich strafbare Tat) ist nicht gesperrt.
+* **Die Sperre von sechs Monaten beginnt mit dem ersten Bericht, nicht mit den Ermittlungen** (`einstellungsantrag_sperre_beispiele`). Der Antrag nach § 108 Abs 2 Z 1 StPO (keine gerichtlich strafbare Tat) ist nicht gesperrt.
 * **Die Unzuständigkeit geht jedem anderen Einstellungsgrund vor, und das ist für den Beschuldigten nicht immer besser** (`einstellung_wegen_unzustaendigkeit_fuehrt_weiter`): Nach ihr hat die Finanzstrafbehörde ihr Verfahren fortzusetzen (§ 54 Abs 5).
 * **Zum Tatausgleich ist die Behörde nicht zu hören, weil es ihn hier nicht gibt** (`anhoerung_deckt_zulaessige_diversion`): § 24 Abs 1 nimmt § 204 StPO aus, § 202a nennt die drei übrigen Formen.
 
 ## Auslegung
 
 * **Der Tag, an dem die sechs Monate ablaufen (§ 201):** „frühestens sechs Monate ab“ dem Bericht. An dem Tag, der dem Tag des Berichts entspricht, `offen`; ab dem nächsten Tag `ja`.
-* **Antrag auf Verfolgung, wenn die Staatsanwaltschaft keinen Anfangsverdacht sah:** `offen`. Lesart 1: § 205 Satz 1 berechtigt nach jedem Absehen. Lesart 2: § 197c StPO, auf den er verweist, kennt den Antrag nur beim Absehen aus rechtlichen Gründen (§ 197a Abs 1 erster Fall StPO); so auch der Ausschussbericht, der für den anderen Fall nur von der Verständigung spricht.
+* **Noch kein Bericht an die Staatsanwaltschaft (§ 201):** `offen`. Lesart 1: „frühestens sechs Monate ab dem ersten […] Bericht“ setzt einen Bericht voraus; vorher ist der Antrag gesperrt. Lesart 2: Der Text regelt nur, wie lange nach einem Bericht zu warten ist; ermittelt die Staatsanwaltschaft ohne Bericht, etwa selbst, gilt nur § 108 StPO. Wessen Bericht es ist, sagt § 201 nicht; er verweist auf § 100 Abs 2 StPO, also auf Berichte der Kriminalpolizei, deren Aufgaben hier die Finanzstrafbehörde wahrnimmt.
+* **Antrag auf Verfolgung, wenn die Staatsanwaltschaft keinen Anfangsverdacht sah:** `offen`. Lesart 1: § 205 Satz 1 berechtigt nach jedem Absehen. Lesart 2: § 197c StPO, auf den er verweist, kennt den Antrag nur beim Absehen aus rechtlichen Gründen (§ 197a Abs 1 erster Fall StPO). Der Ausschussbericht entscheidet das nicht: Er nennt im zweiten Fall die Verständigung, danach aber allgemein das Recht der Behörden, einen Antrag auf Verfolgung ‚zu stellen‘, und will ‚auch in diesen Fällen‘ keinen Pauschalkostenbeitrag.
 * **Frist für den Antrag der Behörde:** § 205 nennt keine. Das Modell rechnet wie beim Opfer (§ 195 Abs 2 StPO, 14 Tage ab der Verständigung), weil beide Anträge „nach § 195 StPO“ und „nach § 197c StPO“ zu stellen sind.
-* **Jugendstrafsachen:** Der Vorbehalt gilt für Jugendstraftaten nach § 24. Gegenlesart für junge Erwachsene: § 46a JGG verweist auf Regeln für Jugendliche; § 24 nennt ihn nicht.
+* **Jugendstrafsachen:** Der Vorbehalt gilt nur für Jugendstraftaten nach § 24. Für junge Erwachsene gilt er nicht: § 24 nennt sie nicht, und § 46a JGG zählt die §§ 7 und 8 JGG, die Regeln über die Diversion, nicht auf.
 * **Unzuständigkeit und ein anderer Grund vor dem 23. Oktober 2019:** Das Gesetz sagte nicht, welcher vorgeht (`nichtGereiht`).
 
 ## Zeitlicher Bereich
 
 * § 201 seit 2008; bis 2024 hieß der Verweis § 108 Abs 1 Z 2 StPO, der Inhalt ist derselbe.
 * § 202: Von 2008 bis 2010 entschied das Gericht über die Zuständigkeit (`gerichtEntscheidet`), seit 2011 die Staatsanwaltschaft; der Vorrang gilt seit 23. Oktober 2019.
-* § 203 in dieser Fassung seit 1. Jänner 2016. Von 2008 bis 2015 galten die Grenzen der StPO; dafür `offen`.
+* § 203 in dieser Fassung seit 1. Jänner 2016. Von 2008 bis 2015 schloss § 198 Abs 2 Z 1 StPO (`NOR40092943`, `NOR40153722`) die Diversion aus, wenn die Tat „in die Zuständigkeit des Landesgerichts als Schöffen- oder Geschworenengericht fällt“, und das tun nach § 196a alle gerichtlichen Finanzvergehen. Für Jugendstrafsachen vor 2016 `offen`.
 * § 205: Fortführung seit 2008, Verfolgung seit 1. Jänner 2025, kein Pauschalkostenbeitrag seit 15. Dezember 2012. Den Beitrag selbst gibt es seit 2011.
+* Vor dem 1. Jänner 2008 gibt das Modell keine Antwort (`none`).
 
 ## Nicht modelliert
 
@@ -60,14 +62,14 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 201 (0/0/0), § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 201 bis 205 FinStrG (Sperrfrist für den Einstellungsantrag, Einstellung wegen Unzuständigkeit, Diversion, Fortführung und Verfolgung auf Antrag der Finanzstrafbehörde), VfGH G 241/2017, VwGH Ra 2023/13/0118 | `ohne_bericht_kein_antrag`, `einstellung_wegen_unzustaendigkeit_fuehrt_weiter`, `anhoerung_deckt_zulaessige_diversion`
+-- Modultabelle: §§ 201 bis 205 FinStrG (Sperrfrist für den Einstellungsantrag, Einstellung wegen Unzuständigkeit, Diversion, Fortführung und Verfolgung auf Antrag der Finanzstrafbehörde), VfGH G 241/2017, VwGH Ra 2023/13/0118 | `einstellungsantrag_sperre_beispiele`, `einstellung_wegen_unzustaendigkeit_fuehrt_weiter`, `anhoerung_deckt_zulaessige_diversion`
 
 namespace AustrianLawLean.FinStrG.GerichtErmittlung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
-open Geltung (seit)
+open Geltung (nurSeit2008 seit)
 
 /-! ## Antrag des Beschuldigten auf Einstellung (§ 201) -/
 
@@ -79,23 +81,22 @@ inductive Antragsgrund where
   | z2
   deriving DecidableEq, Repr
 
-/-- § 201: Ist der Antrag am Tag `heute` nicht mehr gesperrt? `ersterBericht`: Tag des ersten Berichts nach § 100 Abs 2 StPO an die Staatsanwaltschaft; `none`: noch keiner. -/
-def antragNichtGesperrt (g : Antragsgrund) (ersterBericht : Option Datum) (heute : Datum) : Wertung :=
-  match g, ersterBericht with
+/-- § 201: Ist der Antrag am Tag `heute` nicht mehr gesperrt? `ersterBericht`: Tag des ersten Berichts nach § 100 Abs 2 StPO an die Staatsanwaltschaft; `none`: noch keiner. Ergebnis `none`: vor 2008. -/
+def antragNichtGesperrt (g : Antragsgrund) (ersterBericht : Option Datum) (heute : Datum) : Option Wertung :=
+  nurSeit2008 heute <| match g, ersterBericht with
   | .z1, _ => .ja
-  | .z2, none => .nein
+  | .z2, none => .offen
   | .z2, some b =>
     let ende := b.plusMonate 6
     if Datum.lt heute ende then .nein else if Datum.lt ende heute then .ja else .offen
 
-/-- Beispiele: Bericht am 24. Juni und am 31. August 2026. -/
+/-- **Befund:** Bericht am 24. Juni und am 31. August 2026; ohne Bericht; Z 1 ohne Sperre; Grenztag 1. Jänner 2008. -/
 theorem einstellungsantrag_sperre_beispiele :
     let b : Option Datum := some ⟨2026, 6, 24⟩
-    antragNichtGesperrt .z2 b ⟨2026, 12, 23⟩ = .nein ∧ antragNichtGesperrt .z2 b ⟨2026, 12, 24⟩ = .offen ∧ antragNichtGesperrt .z2 b ⟨2026, 12, 25⟩ = .ja ∧ antragNichtGesperrt .z1 b ⟨2026, 7, 1⟩ = .ja ∧ antragNichtGesperrt .z2 (some ⟨2026, 8, 31⟩) ⟨2027, 2, 28⟩ = .offen ∧ antragNichtGesperrt .z2 (some ⟨2026, 8, 31⟩) ⟨2027, 3, 1⟩ = .ja := by
+    let f := antragNichtGesperrt
+    f .z2 b ⟨2026, 12, 23⟩ = some .nein ∧ f .z2 b ⟨2026, 12, 24⟩ = some .offen ∧ f .z2 b ⟨2026, 12, 25⟩ = some .ja ∧ f .z1 b ⟨2026, 7, 1⟩ = some .ja ∧ f .z2 (some ⟨2026, 8, 31⟩) ⟨2027, 2, 28⟩ = some .offen ∧ f .z2 (some ⟨2026, 8, 31⟩) ⟨2027, 3, 1⟩ = some .ja ∧
+    f .z2 none ⟨2026, 12, 23⟩ = some .offen ∧ f .z1 none ⟨2026, 12, 23⟩ = some .ja ∧ f .z1 none ⟨2008, 1, 1⟩ = some .ja ∧ f .z1 none ⟨2007, 12, 31⟩ = none := by
   decide
-
-/-- **Befund:** Solange die Behörde nicht berichtet hat, ist der Antrag nach Z 2 an jedem Tag gesperrt. -/
-theorem ohne_bericht_kein_antrag (heute : Datum) : antragNichtGesperrt .z2 none heute = .nein ∧ antragNichtGesperrt .z1 none heute = .ja := ⟨rfl, rfl⟩
 
 /-! ## Einstellung wegen Unzuständigkeit (§ 202) -/
 
@@ -107,29 +108,30 @@ inductive Einstellung where
   | ausAnderemGrund
   /-- Beide Gründe liegen vor und das Gesetz reiht sie nicht (2011 bis 22. Oktober 2019). -/
   | nichtGereiht
-  /-- Sie holt die Entscheidung des Gerichts über die Zuständigkeit ein (2008 bis 2010). -/
+  /-- Sie holt die Entscheidung des Gerichts über die Zuständigkeit ein (bis 2010). -/
   | gerichtEntscheidet
   deriving DecidableEq, Repr
 
-/-- § 202 Abs 1 (seit 2008): `o` ist das nach § 53 zuständige Organ (`Zustaendigkeit.organ`), `andererGrund` ein anderer Einstellungsgrund nach § 190 StPO. -/
-def einstellung (tag : Datum) (o : Zustaendigkeit.Organ) (andererGrund : Bool) : Einstellung :=
-  if o = .gericht then (if andererGrund then .ausAnderemGrund else .keine)
+/-- § 202 Abs 1 (`none`: vor 2008): `o` ist das nach § 53 zuständige Organ (`Zustaendigkeit.organ`), `andererGrund` ein anderer Einstellungsgrund nach § 190 StPO. -/
+def einstellung (tag : Datum) (o : Zustaendigkeit.Organ) (andererGrund : Bool) : Option Einstellung :=
+  nurSeit2008 tag <| if o = .gericht then (if andererGrund then .ausAnderemGrund else .keine)
   else if !seit .novelle2011 tag then .gerichtEntscheidet
   else if andererGrund && !seit .datenschutzbeschwerde2019 tag then .nichtGereiht
   else .wegenUnzustaendigkeit
 
-/-- Beispiele und Grenztage 1. Jänner 2011 und 23. Oktober 2019. -/
+/-- Beispiele und Grenztage 1. Jänner 2008, 1. Jänner 2011 und 23. Oktober 2019. -/
 theorem finstrg_einstellung202_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
-    einstellung t .gericht false = .keine ∧ einstellung t .gericht true = .ausAnderemGrund ∧ einstellung t .spruchsenatWertbetrag false = .wegenUnzustaendigkeit ∧ einstellung t .spruchsenatWertbetrag true = .wegenUnzustaendigkeit ∧
-    einstellung ⟨2019, 10, 23⟩ .spruchsenatWertbetrag true = .wegenUnzustaendigkeit ∧ einstellung ⟨2019, 10, 22⟩ .spruchsenatWertbetrag true = .nichtGereiht ∧ einstellung ⟨2019, 10, 22⟩ .spruchsenatWertbetrag false = .wegenUnzustaendigkeit ∧ einstellung ⟨2011, 1, 1⟩ .spruchsenatWertbetrag false = .wegenUnzustaendigkeit ∧ einstellung ⟨2010, 12, 31⟩ .spruchsenatWertbetrag true = .gerichtEntscheidet := by
+    einstellung t .gericht false = some .keine ∧ einstellung t .gericht true = some .ausAnderemGrund ∧ einstellung t .spruchsenatWertbetrag false = some .wegenUnzustaendigkeit ∧ einstellung t .spruchsenatWertbetrag true = some .wegenUnzustaendigkeit ∧
+    einstellung ⟨2019, 10, 23⟩ .spruchsenatWertbetrag true = some .wegenUnzustaendigkeit ∧ einstellung ⟨2019, 10, 22⟩ .spruchsenatWertbetrag true = some .nichtGereiht ∧ einstellung ⟨2019, 10, 22⟩ .spruchsenatWertbetrag false = some .wegenUnzustaendigkeit ∧ einstellung ⟨2011, 1, 1⟩ .spruchsenatWertbetrag false = some .wegenUnzustaendigkeit ∧ einstellung ⟨2010, 12, 31⟩ .spruchsenatWertbetrag true = some .gerichtEntscheidet ∧
+    einstellung ⟨2008, 1, 1⟩ .spruchsenatWertbetrag false = some .gerichtEntscheidet ∧ einstellung ⟨2007, 12, 31⟩ .spruchsenatWertbetrag false = none := by
   decide
 
 /-- **Befund:** 140 000 Euro hinterzogene Umsatzsteuer: Das Gericht ist nicht zuständig. Auch wenn der Verdacht nicht reicht, wird wegen Unzuständigkeit eingestellt, und die Finanzstrafbehörde setzt fort. Bei 160 000 Euro und demselben Verdacht wird aus dem anderen Grund eingestellt; was dann für die Behörde gilt, nennt § 54 nicht. -/
 theorem einstellung_wegen_unzustaendigkeit_fuehrt_weiter :
     let v : Zustaendigkeit.Vergehen := ⟨14000000, true, .sonstige, false, true, false⟩
-    einstellung ⟨2026, 12, 24⟩ (Zustaendigkeit.organ v [v] true false) true = .wegenUnzustaendigkeit ∧ Verfahrensgrundsaetze.folgeFuerBehoerde .einstellung202 = .fortzusetzen ∧
-    einstellung ⟨2026, 12, 24⟩ (Zustaendigkeit.organ { v with wertCent := 16000000 } [{ v with wertCent := 16000000 }] true false) true = .ausAnderemGrund ∧ Verfahrensgrundsaetze.folgeFuerBehoerde .andereEinstellungStaatsanwaltschaft = .offen := by
+    einstellung ⟨2026, 12, 24⟩ (Zustaendigkeit.organ v [v] true false) true = some .wegenUnzustaendigkeit ∧ Verfahrensgrundsaetze.folgeFuerBehoerde .einstellung202 = .fortzusetzen ∧
+    einstellung ⟨2026, 12, 24⟩ (Zustaendigkeit.organ { v with wertCent := 16000000 } [{ v with wertCent := 16000000 }] true false) true = some .ausAnderemGrund ∧ Verfahrensgrundsaetze.folgeFuerBehoerde .andereEinstellungStaatsanwaltschaft = .offen := by
   decide
 
 /-! ## Diversion (§§ 202a, 203) -/
@@ -146,23 +148,24 @@ inductive Diversionsart where
   | tatausgleich
   deriving DecidableEq, Repr
 
-/-- §§ 203 und 24 Abs 1: Lässt das FinStrG diese Diversion zu? `ja` heißt nur, dass das FinStrG sie nicht ausschließt; die Voraussetzungen stehen im JGG und in der StPO. Vor 2016 `offen`. -/
-def diversionOffen (tag : Datum) (jugendstrafsache : Bool) (a : Diversionsart) : Wertung :=
-  if !seit .grobeFahrlaessigkeit2016 tag then .offen else Wertung.ofBool (jugendstrafsache && decide (a ≠ .tatausgleich))
+/-- §§ 203 und 24 Abs 1, vor 2016 § 198 Abs 2 Z 1 StPO mit § 196a: Kommt diese Diversion in Betracht? `ja` heißt nur, dass sie nicht von vornherein ausgeschlossen ist; die Voraussetzungen stehen im JGG und in der StPO. Jugendstrafsachen vor 2016 `offen`. `none`: vor 2008. -/
+def diversionOffen (tag : Datum) (jugendstrafsache : Bool) (a : Diversionsart) : Option Wertung :=
+  nurSeit2008 tag <| if !jugendstrafsache then .nein else if seit .grobeFahrlaessigkeit2016 tag then Wertung.ofBool (decide (a ≠ .tatausgleich)) else .offen
 
 /-- § 202a: Ist die Finanzstrafbehörde vor der Mitteilung an den Beschuldigten zu hören? -/
 def anzuhoeren : Diversionsart → Bool
   | .geldbetrag | .gemeinnuetzigeLeistungen | .probezeit => true
   | .tatausgleich => false
 
-/-- Beispiele und Grenztag 1. Jänner 2016. -/
+/-- Beispiele und Grenztage 1. Jänner 2008 und 2016. -/
 theorem finstrg_diversion_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
-    diversionOffen t false .geldbetrag = .nein ∧ diversionOffen t true .geldbetrag = .ja ∧ diversionOffen t true .tatausgleich = .nein ∧ diversionOffen t true .probezeit = .ja ∧ diversionOffen ⟨2016, 1, 1⟩ false .probezeit = .nein ∧ diversionOffen ⟨2015, 12, 31⟩ false .probezeit = .offen := by
+    diversionOffen t false .geldbetrag = some .nein ∧ diversionOffen t true .geldbetrag = some .ja ∧ diversionOffen t true .tatausgleich = some .nein ∧ diversionOffen t true .probezeit = some .ja ∧ diversionOffen ⟨2015, 12, 31⟩ false .probezeit = some .nein ∧
+    diversionOffen ⟨2016, 1, 1⟩ true .probezeit = some .ja ∧ diversionOffen ⟨2015, 12, 31⟩ true .probezeit = some .offen ∧ diversionOffen ⟨2008, 1, 1⟩ false .probezeit = some .nein ∧ diversionOffen ⟨2007, 12, 31⟩ false .probezeit = none := by
   decide
 
 /-- **Befund:** Die Behörde ist genau zu den Formen zu hören, die in Jugendstrafsachen möglich sind. -/
-theorem anhoerung_deckt_zulaessige_diversion (a : Diversionsart) : (diversionOffen ⟨2026, 12, 24⟩ true a = .ja) ↔ anzuhoeren a = true := by
+theorem anhoerung_deckt_zulaessige_diversion (a : Diversionsart) : (diversionOffen ⟨2026, 12, 24⟩ true a = some .ja) ↔ anzuhoeren a = true := by
   cases a <;> decide
 
 /-! ## Antrag der Finanzstrafbehörde (§ 205) -/
@@ -185,19 +188,21 @@ inductive Antrag where
   | fortfuehrung
   deriving DecidableEq, Repr
 
-/-- § 205 Satz 1 und 2: Kann die Finanzstrafbehörde diesen Antrag stellen? Den Antrag auf Verfolgung gibt es seit 1. Jänner 2025. -/
-def antragsberechtigt (tag : Datum) : Erledigung → Antrag → Wertung
+/-- § 205 Satz 1 und 2: Kann die Finanzstrafbehörde diesen Antrag stellen? Den Antrag auf Verfolgung gibt es seit 1. Jänner 2025. `none`: vor 2008. -/
+def antragsberechtigt (tag : Datum) (e : Erledigung) (a : Antrag) : Option Wertung :=
+  nurSeit2008 tag <| match e, a with
   | .eingestellt, .fortfuehrung => .ja
   | .absehenRechtlich, .verfolgung => Wertung.ofBool (seit .sprachbehindert2025 tag)
   | .absehenOhneAnfangsverdacht, .verfolgung => if seit .sprachbehindert2025 tag then .offen else .nein
   | _, _ => .nein
 
-/-- Letzter Tag für den Antrag nach der Verständigung: 14 Tage, wie beim Opfer (§ 195 Abs 2 und § 84 Abs 1 Z 5 StPO). -/
-def antragBis (k : Fristkalender) (verstaendigt : Datum) : Datum := Datum.ofTag (StPO.Fristberechnung84.fristende k verstaendigt.toTag 14)
+/-- Letzter Tag für den Antrag nach der Verständigung: 14 Tage, wie beim Opfer (§ 195 Abs 2 und § 84 Abs 1 Z 5 StPO). `none`: vor 2008. -/
+def antragBis (k : Fristkalender) (verstaendigt : Datum) : Option Datum := nurSeit2008 verstaendigt <| Datum.ofTag (StPO.Fristberechnung84.fristende k verstaendigt.toTag 14)
 
-/-- Der letzte Tag ist derselbe, den die StPO für das verständigte Opfer ergibt. -/
-theorem antragBis_wie_opfer (k : Fristkalender) (v e : { d : Datum // d.gueltig = true }) :
-    (StPO.AntragFortfuehrung.opferFristEnde k (.verstaendigung v) e).map (fun x => Datum.ofTag x.frueh) = some (antragBis k v.val) := rfl
+/-- Seit 2008 ist der letzte Tag derselbe, den die StPO für das verständigte Opfer ergibt. -/
+theorem antragBis_wie_opfer (k : Fristkalender) (v e : { d : Datum // d.gueltig = true }) (h : seit .auslieferung2008 v.val = true) :
+    (StPO.AntragFortfuehrung.opferFristEnde k (.verstaendigung v) e).map (fun x => Datum.ofTag x.frueh) = antragBis k v.val := by
+  simp only [antragBis, nurSeit2008, h]; rfl
 
 /-- § 205 Satz 3: Pauschalkostenbeitrag in Cent, wenn der Antrag zurück- oder abgewiesen wird. `none`: vor 2011. -/
 def pauschalkostenbeitrag (tag : Datum) (finanzstrafbehoerde : Bool) : Option Nat :=
@@ -207,9 +212,9 @@ def pauschalkostenbeitrag (tag : Datum) (finanzstrafbehoerde : Bool) : Option Na
 /-- Beispiele zu jeder Erledigung und jedem Antrag, Grenztage, Frist über Weihnachten. -/
 theorem finanzstrafbehoerde_antrag_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
-    antragsberechtigt t .eingestellt .fortfuehrung = .ja ∧ antragsberechtigt t .eingestellt .verfolgung = .nein ∧ antragsberechtigt t .absehenRechtlich .verfolgung = .ja ∧ antragsberechtigt t .absehenRechtlich .fortfuehrung = .nein ∧ antragsberechtigt t .absehenOhneAnfangsverdacht .verfolgung = .offen ∧
-    antragsberechtigt t .absehenOhneAnfangsverdacht .fortfuehrung = .nein ∧ antragsberechtigt ⟨2025, 1, 1⟩ .absehenRechtlich .verfolgung = .ja ∧ antragsberechtigt ⟨2024, 12, 31⟩ .absehenRechtlich .verfolgung = .nein ∧ antragsberechtigt ⟨2024, 12, 31⟩ .absehenOhneAnfangsverdacht .verfolgung = .nein ∧
-    antragBis kalender2026 ⟨2026, 12, 9⟩ = ⟨2026, 12, 23⟩ ∧ antragBis kalender2026 ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ ∧
+    antragsberechtigt t .eingestellt .fortfuehrung = some .ja ∧ antragsberechtigt t .eingestellt .verfolgung = some .nein ∧ antragsberechtigt t .absehenRechtlich .verfolgung = some .ja ∧ antragsberechtigt t .absehenRechtlich .fortfuehrung = some .nein ∧ antragsberechtigt t .absehenOhneAnfangsverdacht .verfolgung = some .offen ∧
+    antragsberechtigt t .absehenOhneAnfangsverdacht .fortfuehrung = some .nein ∧ antragsberechtigt ⟨2025, 1, 1⟩ .absehenRechtlich .verfolgung = some .ja ∧ antragsberechtigt ⟨2024, 12, 31⟩ .absehenRechtlich .verfolgung = some .nein ∧ antragsberechtigt ⟨2024, 12, 31⟩ .absehenOhneAnfangsverdacht .verfolgung = some .nein ∧
+    antragsberechtigt ⟨2007, 12, 31⟩ .eingestellt .fortfuehrung = none ∧ antragBis kalender2026 ⟨2026, 12, 9⟩ = some ⟨2026, 12, 23⟩ ∧ antragBis kalender2026 ⟨2026, 12, 11⟩ = some ⟨2026, 12, 28⟩ ∧ antragBis kalender2026 ⟨2007, 12, 31⟩ = none ∧
     pauschalkostenbeitrag t true = some 0 ∧ pauschalkostenbeitrag t false = some 9000 ∧ pauschalkostenbeitrag ⟨2012, 12, 15⟩ true = some 0 ∧ pauschalkostenbeitrag ⟨2012, 12, 14⟩ true = some 9000 ∧ pauschalkostenbeitrag ⟨2011, 1, 1⟩ true = some 9000 ∧ pauschalkostenbeitrag ⟨2010, 12, 31⟩ true = none := by
   decide +kernel
 
