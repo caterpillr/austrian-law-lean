@@ -236,7 +236,7 @@ theorem io_alte_abschoepfung :
     a.beenden true ⟨2022, 11, 1⟩ = .ausgeschlossen ∧ a.beenden true ⟨2022, 11, 2⟩ = .besteht ∧ a.beenden false ⟨2022, 11, 2⟩ = .ausgeschlossen ∧ a.beenden false ⟨2023, 6, 2⟩ = .offen ∧ a.beenden true ⟨2023, 6, 2⟩ = .besteht ∧ a.beenden false ⟨2023, 6, 1⟩ = .ausgeschlossen ∧
     ({ a with verlaengert := true }).beenden true ⟨2022, 11, 2⟩ = .ausgeschlossen ∧ ({ a with verlaengert := true }).beenden true ⟨2023, 6, 2⟩ = .besteht ∧ ({ a with ausgesetzt := true }).beenden true ⟨2023, 6, 2⟩ = .ausgeschlossen ∧
     ({ a with ende := ⟨2017, 10, 31⟩ }).beenden true ⟨2017, 12, 1⟩ = .ausgeschlossen ∧ ({ a with ende := ⟨2017, 11, 1⟩ }).beenden true ⟨2017, 12, 1⟩ = .besteht ∧
-    (⟨⟨2018, 1, 10⟩, ⟨2025, 1, 10⟩, false, false⟩ : AlteAbschoepfung).beenden true ⟨2023, 1, 10⟩ = .ausgeschlossen ∧ (⟨⟨2018, 1, 10⟩, ⟨2025, 1, 10⟩, false, false⟩ : AlteAbschoepfung).beenden true ⟨2023, 1, 11⟩ = .besteht := by
+    ({ a with beginn := ⟨2017, 10, 31⟩ }).beenden true ⟨2022, 11, 1⟩ = .ausgeschlossen ∧ (⟨⟨2018, 1, 10⟩, ⟨2025, 1, 10⟩, false, false⟩ : AlteAbschoepfung).beenden true ⟨2023, 1, 10⟩ = .ausgeschlossen ∧ (⟨⟨2018, 1, 10⟩, ⟨2025, 1, 10⟩, false, false⟩ : AlteAbschoepfung).beenden true ⟨2023, 1, 11⟩ = .besteht := by
   decide
 
 /-! ## Alte Zahlungspläne (§ 281) -/
@@ -253,7 +253,7 @@ structure AlterPlan where
     * @key p281/t1/satz1
     * @nicht-modelliert p281/t1/satz2: Es gelten die Regeln von 2017. -/
 def AlterPlan.umstieg (p : AlterPlan) (aufgelebt : Wertung) (mahnungen : List Datum) (antrag : Datum) : Ausgang :=
-  if Datum.lt ⟨2017, 11, 1⟩ p.beginn || Datum.lt p.ende ⟨2017, 11, 1⟩ || Datum.lt antrag ⟨2017, 11, 1⟩ || Datum.lt p.ende antrag then .ausgeschlossen
+  if Datum.lt ⟨2017, 11, 1⟩ p.beginn || Datum.lt antrag ⟨2017, 11, 1⟩ || Datum.lt p.ende antrag then .ausgeschlossen
   else befugnis (aufgelebt.nicht.und (.ofBool (mahnungen.all fun m => antrag.toTag ≤ letzterTag m)))
 
 /-- Ein Plan von 2016 bis 31. Mai 2023: Umstieg bis zum letzten Tag. Nach einer Mahnung vom Montag, 4. März 2019, bis 18. März. -/

@@ -208,11 +208,11 @@ def Gegenstand.antworten (g : Gegenstand) (bekannt zugestellt : Option Datum) (a
   | .anderes .nein => .ausgeschlossen
   | .anderes _ => .offen
 
-/-- Der Rekurs gegen die Eröffnung steht am 1. März 2027 in der Insolvenzdatei: Antwort bis 15. März. Zur Schließung des Unternehmens darf die Gegenseite in der Regel gar nicht antworten. -/
+/-- Der Rekurs gegen die Eröffnung steht am 1. März 2027 in der Insolvenzdatei: Antwort bis 15. März. Steht er am Freitag, 12. März, dort, endet die Frist am Karfreitag, also erst am Dienstag nach Ostern. Zur Schließung des Unternehmens darf die Gegenseite in der Regel gar nicht antworten. -/
 theorem io_rekurs_antwort :
     let b := some (⟨2027, 3, 1⟩ : Datum)
     let z := some (⟨2027, 3, 4⟩ : Datum)
-    Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 15⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.sanierungsplan.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.eroeffnung.antworten none z ⟨2027, 5, 3⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 18⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 19⟩ = .ausgeschlossen ∧
+    Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 15⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.sanierungsplan.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.eroeffnung.antworten none z ⟨2027, 5, 3⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten (some ⟨2027, 3, 2⟩) z ⟨2027, 3, 16⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten (some ⟨2027, 3, 12⟩) z ⟨2027, 3, 30⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 18⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 19⟩ = .ausgeschlossen ∧
     (Gegenstand.anderes .nein).antworten b z ⟨2027, 3, 2⟩ = .ausgeschlossen ∧ (Gegenstand.anderes .ja).antworten b z ⟨2027, 3, 2⟩ = .offen ∧ (Gegenstand.anderes .offen).antworten b z ⟨2027, 3, 2⟩ = .offen := by
   decide +kernel
 
