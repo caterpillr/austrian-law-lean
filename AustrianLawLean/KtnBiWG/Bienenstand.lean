@@ -176,8 +176,8 @@ theorem ktn_wander_nur_neu :
 /-- Beginn der gelesenen Fassung von § 4. -/
 def fassungSection4 : Grundlagen.Datum := ⟨2008, 1, 1⟩
 
-/-- Letzter Tag der sechs Monate nach dem Inkrafttreten (§ 19 Abs 2). -/
-def fristEndeBestand : Grundlagen.Datum := ⟨2008, 7, 1⟩
+/-- Letzter Tag der sechs Monate nach dem Inkrafttreten (§ 19 Abs 2): Dienstag, 1. Juli 2008, kein Feiertag. -/
+def fristEndeBestand : Grundlagen.Datum := fassungSection4.plusMonate 6
 
 /-- § 4 Abs 1 und 2 am Stichtag; `bestand`: der Stand bestand beim Inkrafttreten. -/
 def heimRegelAm (stichtag : Grundlagen.Datum) (bestand : Bool) (l : Lage) : Abstandsregel :=

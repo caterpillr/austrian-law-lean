@@ -29,7 +29,8 @@ theorem frage_vbg_sechs_meter_flugseite : genuegt (heimRegel musterLage) 6 = som
   decide
 
 open AustrianLawLean.VbgBZG.Bienenstand in
-/-- **Frage:** Mein Wanderbienenstand steht 450 m vom Heimbienenstand entfernt, stört dort aber die Bienenhaltung. Darf er bleiben?
+/-- **Frage:** Mein Wanderbienenstand in Vorarlberg steht 450 m vom Heimbienenstand entfernt, stört dort aber die Bienenhaltung.
+Darf er bleiben?
 **Antwort:** Nein. 400 m sind nur die Untergrenze; der Abstand muss so groß sein, dass die Haltung nicht beeinträchtigt wird
 (§ 3 Abs 1). Annahme: Der Platz ist kein Altplatz nach Abs 2. -/
 theorem frage_vbg_vierhundert_reicht_nicht : wanderHeimZulaessig false 450 .ja = some .nein := by
@@ -48,7 +49,7 @@ theorem frage_bgld_strasse :
   decide
 
 open AustrianLawLean.BgldBZG.Bienenstand in
-/-- **Frage:** Ich will meinen Wanderbienenstand 550 m vom nächsten besiedelten Hausbienenstand aufstellen. Die Ortsimker haben
+/-- **Frage:** Ich will im Burgenland meinen Wanderbienenstand 550 m vom nächsten besiedelten Hausbienenstand aufstellen. Die Ortsimker haben
 einem geringeren Abstand zugestimmt. Ist das nach § 9 zulässig?
 **Antwort:** Ja, geringere Abstände als 600 m können mit den benachbarten Ortsimkern vereinbart werden (§ 9 Abs 3). Annahme: Die
 550 m sind das Vereinbarte. Nicht geprüft ist § 9 Abs 1 Satz 2 (‚genügend weiter Abstand‘). -/
@@ -116,7 +117,7 @@ theorem frage_ooe_vereinbarung : genuegt (heimRegel { musterLage with vereinbart
   decide
 
 open AustrianLawLean.OoeBZG.Bienenstand in
-/-- **Frage:** Ein Wanderbienenstand mit 31 Völkern soll 800 m von einem Heimbienenstand stehen. Reicht das?
+/-- **Frage:** In Oberösterreich soll ein Wanderbienenstand mit 31 Völkern 800 m von einem Heimbienenstand stehen. Reicht das?
 **Antwort:** Nein, bei mehr als 30 Völkern sind 1000 m nötig (§ 8 Abs 2). Annahme: keine Vereinbarung nach Abs 3. -/
 theorem frage_ooe_wander_31 (w : AustrianLawLean.Grundlagen.Wertung.Wertung) :
     wanderStandZulaessig 31 false 800 w = some .nein :=
