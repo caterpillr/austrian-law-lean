@@ -132,8 +132,8 @@ open HbG.Raeumung in
 /-- **Frage:** Ich wurde entlassen. Die Räumungsfrist läuft am 30. April 2026 ab. Kann das Gericht sie bis Ende Juni verlängern?
     **Antwort:** Nein: bei einer Entlassung höchstens um vier Wochen, also bis zum 28. Mai (§ 23 Abs 3 HbG). -/
 theorem frage_verlaengerung_entlassung :
-    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 6, 30⟩ = false ∧
-    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 28⟩ = true := by decide
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 6, 30⟩ = some false ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 28⟩ = some true := by decide
 
 open HbG.Pflichten in
 /-- **Frage:** Muss ich als Hausbesorger die Stiegenhausfenster putzen, auch wenn mir kein Sicherheitsgürtel zur Verfügung
