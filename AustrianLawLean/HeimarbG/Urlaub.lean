@@ -70,9 +70,9 @@ untersucht; ohne Hinweis ist es nach dem Ende der Frist `offen`.
 
 ## Nicht modelliert
 
-* Anrechnung von Vordienstzeiten, Schul- und Studienzeiten und anderen Zeiten (§ 20a Abs 2 bis 4; im Modell nur die Zusammenrechnung nach Abs 1, siehe `UrlG.Anspruch` für den
-  gleichlautenden Katalog beim Arbeitnehmer); Erkrankung während des Urlaubs (§ 21a); Vereinbarung des Urlaubsantritts, Verfahren mit Betriebsrat (§ 21 Abs 1, 2 und 4); Urlaubsabfindung und
-  Urlaubsentschädigung bei Beendigung (§ 23); Verbot der Ausgabe von Heimarbeit während des Urlaubs (§ 21 Abs 6) als Pflicht (siehe `HeimarbG.Pflichten` für die Ausgabeverbote an Sonn- und Feiertagen).
+* Anrechnung von Vordienstzeiten (§ 20a Abs 2 bis 4), Urlaubsantritt (§ 21 Abs 2 und 4), Erkrankung während des Urlaubs (§ 21a), Abfindung und
+  Urlaubsentschädigung (§ 23) stehen in `HeimarbG.UrlaubEnde`. Die Vereinbarung nach § 21 Abs 1 und das Verbot der Ausgabe von Heimarbeit während
+  des Urlaubs (§ 21 Abs 6) als Pflicht sind nicht modelliert (siehe `HeimarbG.Pflichten` für die Ausgabeverbote an Sonn- und Feiertagen).
 * Mehrere Auftraggeber (§ 20 Abs 4): Jedes Verhältnis wird gesondert betrachtet; das Modell rechnet je Auftraggeber, ohne Zusammenfassung.
 
 Keine Rechtsauskunft. Siehe README.

@@ -72,8 +72,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/IO/Schuldenregulierung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ],
+      "historisch": [
+        "NOR40118517",
+        "NOR40194015"
       ]
     },
     {
@@ -224,7 +228,10 @@
         "AustrianLawLean/Faelle/Lohnpfaendung.lean",
         "AustrianLawLean/IO/Abschoepfung.lean",
         "AustrianLawLean/IO/Insolvenzforderungen.lean",
-        "AustrianLawLean/IO/Verwalterbestellung.lean"
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean",
+        "AustrianLawLean/IO/Schuldenregulierung.lean",
+        "AustrianLawLean/IO/Verwalterbestellung.lean",
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
       ],
       "notiz": "nur Abs 9 zitiert (Tilgungsplan für Verbraucher)"
     },
@@ -1658,7 +1665,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Kostendeckung.lean"
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
       ]
     },
     {
@@ -1671,7 +1680,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Kostendeckung.lean"
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
       ]
     },
     {
@@ -1697,7 +1707,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Kostendeckung.lean"
+        "AustrianLawLean/IO/Kostendeckung.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzEinkommen.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
       ]
     },
     {
@@ -1811,7 +1825,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean",
         "AustrianLawLean/IO/Sicherung.lean"
+      ],
+      "historisch": [
+        "NOR40118511"
       ]
     },
     {
@@ -1825,8 +1843,12 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Inventar.lean",
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean",
         "AustrianLawLean/IO/Sicherung.lean",
         "AustrianLawLean/IO/Verwalterbestellung.lean"
+      ],
+      "historisch": [
+        "NOR40233189"
       ]
     },
     {
@@ -2585,7 +2607,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+        "AustrianLawLean/IO/Forderungsanmeldung.lean",
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ],
+      "historisch": [
+        "NOR40118017"
       ]
     },
     {
@@ -3894,6 +3920,202 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40194009",
+      "hash": "sha256:10e82d14ac14f1675b51ac8833bcc51718f12a56d0aeb6268b2258b07aafbe38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40233187",
+      "hash": "sha256:b584469c8f4501ee5c59fc8553513fdd13f9d2e63f452c85143ea2bd6999951f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ],
+      "historisch": [
+        "NOR40118510"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40233188",
+      "hash": "sha256:fb9573b6d243431b2687f2a2f4efafccbd6d82225f05819a3cda11d2b2777db5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ],
+      "historisch": [
+        "NOR40118512"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40237020",
+      "hash": "sha256:6ebe02ef3d8f60996fa9fd84326b0906815049163ab13b78e876eab9a687d73c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ],
+      "historisch": [
+        "NOR40118516"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40030211",
+      "hash": "sha256:1d96cf2402c1b11e9d46f6f6a7f137b60812738fc5beff07db80f00e996daa81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40194008",
+      "hash": "sha256:df3a6752d5cf806d283f3518c06cca5f5af3fad8b6ef464984d0a2e686bbf9ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "183b",
+      "dokumentnummer": "NOR40233193",
+      "hash": "sha256:47db40c39d3f7955d99036be546c3ae13a4623b08c18365fe17442ed626b8883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "189b",
+      "dokumentnummer": "NOR40233196",
+      "hash": "sha256:ab4251fb33ce948ee9c4f627e2b4ebf0d85b60b4c271b6a400c16c60334c843a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "184a",
+      "dokumentnummer": "NOR40233194",
+      "hash": "sha256:91016874325965b1bbc329ee2371302d6a74a05b83fa3be6cddfff0cfb0286b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "189a",
+      "dokumentnummer": "NOR40233195",
+      "hash": "sha256:6098e5d90711f842cc0aad1ea713ed83d9b233d584174dae6e52009e75e5e752",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "192a",
+      "dokumentnummer": "NOR40233197",
+      "hash": "sha256:d86c4749664b5c514385c16ee7d1a1ef08366f1560f0def6ef16758c5b756155",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "192b",
+      "dokumentnummer": "NOR40233198",
+      "hash": "sha256:bd7712bdb03b566ac6b41d182f7320dc7d82e4ccc7fcc3a996139e73e2859965",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "198",
+      "dokumentnummer": "NOR40236983",
+      "hash": "sha256:c3c4cf74f6ada2999785da8e1aab6ebd6233f8552de9c5633879ec026685ca81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ],
+      "historisch": [
+        "NOR12037279",
+        "NOR40195866",
+        "NOR40218030"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR40214130",
+      "hash": "sha256:29b5735903a52182ffa9f4a30a1ebc4ee6ad67f49c5b0994e888306137b82cfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     }
   ],
@@ -8558,6 +8780,526 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/Insolvenzkonzern.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §186",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §186",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §186",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §187",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §187",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §187",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §188",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §188",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §188",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §190",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §190",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §190",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §183b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §184",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §184",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §184",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §185",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §185",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §185",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzKosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEinkommen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEinkommen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzEinkommen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §184a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §184a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §184a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §189a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §192b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/PrivatinsolvenzVerlauf.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §193",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §193",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §193",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §194",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §194",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §195",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §195",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §195",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §196",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §196",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §196",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §197",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §197",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §197",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §198",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §198",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §198",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
       ]
     }
   ]
