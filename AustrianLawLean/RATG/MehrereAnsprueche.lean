@@ -72,6 +72,8 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 * Beim Drittschuldner (§ 13 Abs 1 lit c) zählen ‚zu Beginn‘ und ‚später‘ jeweils für die gepfändete Forderung und den Anspruch
   zugleich; der Wert nach lit a ist stets der zu Beginn.
 * Die Beträge sind Cent; bei ungerader Zahl wird die Hälfte abgerundet (im Gesetz nicht geregelt).
+* Die §§ 7, 8, 12 und 16 gelten in der gelesenen Fassung für nach dem 31. Dezember 2004 anhängig gewordene Sachen (Art 10 § 2 Abs 4
+  BGBl. I Nr. 113/2003); die Funktionen ohne Datum setzen das voraus.
 
 ## Nicht modelliert
 
@@ -147,10 +149,10 @@ def wertNachAenderung (art : Aenderung) (lage : Leistungslage) (alt neu : Nat) :
     | .teilweiseErledigung false => some alt
     | .klagsaenderung | .einschraenkungDurchParteierklaerung | .teilweiseErledigung true => some neu
 
-/-- Die Mindestwerte des § 12 Abs 4 in Cent: seit dem 1. April 2020 2 000, 1 000 und 200 Euro, davor 1 450, 730 und 150 Euro (seit 2005);
-    vor 2005 `none`. -/
-def mindestwert12 (leistung : Datum) (g : Gericht) : Option Nat :=
-  if Datum.lt leistung ⟨2005, 1, 1⟩ then none
+/-- Die Mindestwerte des § 12 Abs 4 in Cent: seit dem 1. April 2020 (Tag der Leistung) 2 000, 1 000 und 200 Euro, davor 1 450, 730 und 150
+    Euro. Ist die Sache vor dem 1. Jänner 2005 anhängig geworden, gilt die frühere Fassung (Art 10 § 2 Abs 4 BGBl. I Nr. 113/2003): `none`. -/
+def mindestwert12 (anhaengig leistung : Datum) (g : Gericht) : Option Nat :=
+  if Datum.lt anhaengig ⟨2005, 1, 1⟩ then none
   else if Datum.le leistung ⟨2020, 3, 31⟩ then
     some (match g with | .gerichtshofSenat => 145000 | .gerichtshofEinzelrichter => 73000 | .bezirksgericht => 15000)
   else
@@ -166,8 +168,8 @@ inductive Rest where
     mehr als die Hälfte des ursprünglichen Wertes (bei ungerader Centzahl abgerundet). Sonst gilt der neue Betrag (Abs 3).
 @key 10002143/p12@NOR40221901/abs4/satz1
 @key 10002143/p12@NOR40221901/abs4/satz2 -/
-def einschraenkung (leistung : Datum) (g : Gericht) (urspruenglich : Nat) (rest : Rest) : Option Nat :=
-  match mindestwert12 leistung g with
+def einschraenkung (anhaengig leistung : Datum) (g : Gericht) (urspruenglich : Nat) (rest : Rest) : Option Nat :=
+  match mindestwert12 anhaengig leistung g with
   | none => none
   | some m =>
     match rest with
@@ -258,23 +260,23 @@ theorem ratg12_aenderung :
 /-- § 12 Abs 4 an beiden Grenzen: Mindestwert, halber ursprünglicher Wert, genau auf den Mindestwert eingeschränkt, alte Werte bis
     31. März 2020. -/
 theorem ratg12_nebengebuehren :
-    einschraenkung ⟨2026, 1, 1⟩ .bezirksgericht 1000000 .nurNebengebuehren = some 20000 ∧
-      einschraenkung ⟨2026, 1, 1⟩ .bezirksgericht 30000 .nurNebengebuehren = some 15000 ∧
-      einschraenkung ⟨2026, 1, 1⟩ .gerichtshofSenat 10000000 (.betrag 199999) = some 200000 ∧
-      einschraenkung ⟨2026, 1, 1⟩ .gerichtshofSenat 10000000 (.betrag 200000) = some 200000 ∧
-      einschraenkung ⟨2026, 1, 1⟩ .gerichtshofSenat 10000000 (.betrag 200001) = some 200001 ∧
-      einschraenkung ⟨2026, 1, 1⟩ .gerichtshofEinzelrichter 150000 (.betrag 90000) = some 75000 ∧
-      einschraenkung ⟨2020, 3, 31⟩ .gerichtshofSenat 10000000 .nurNebengebuehren = some 145000 ∧
-      einschraenkung ⟨2020, 4, 1⟩ .gerichtshofSenat 10000000 .nurNebengebuehren = some 200000 ∧
-      einschraenkung ⟨2004, 12, 31⟩ .gerichtshofSenat 10000000 .nurNebengebuehren = none := by decide
+    einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .bezirksgericht 1000000 .nurNebengebuehren = some 20000 ∧
+      einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .bezirksgericht 30000 .nurNebengebuehren = some 15000 ∧
+      einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .gerichtshofSenat 10000000 (.betrag 199999) = some 200000 ∧
+      einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .gerichtshofSenat 10000000 (.betrag 200000) = some 200000 ∧
+      einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .gerichtshofSenat 10000000 (.betrag 200001) = some 200001 ∧
+      einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .gerichtshofEinzelrichter 150000 (.betrag 90000) = some 75000 ∧
+      einschraenkung ⟨2020, 3, 31⟩ ⟨2020, 3, 31⟩ .gerichtshofSenat 10000000 .nurNebengebuehren = some 145000 ∧
+      einschraenkung ⟨2020, 4, 1⟩ ⟨2020, 4, 1⟩ .gerichtshofSenat 10000000 .nurNebengebuehren = some 200000 ∧
+      einschraenkung ⟨2004, 12, 31⟩ ⟨2004, 12, 31⟩ .gerichtshofSenat 10000000 .nurNebengebuehren = none := by decide
 
 theorem ratg12_genau_mindestwert :
-    einschraenkung ⟨2026, 1, 1⟩ .gerichtshofEinzelrichter 150000 (.betrag 100000) = some 100000 ∧
+    einschraenkung ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .gerichtshofEinzelrichter 150000 (.betrag 100000) = some 100000 ∧
       wert13 .drittschuldner ⟨1000000, 100000, 0, 1100000, 0⟩ ⟨1000000, 100000, 0, 1100000, 0⟩ = some 1000000 := by decide
 
 theorem ratg12_mindestwerte :
-    mindestwert12 ⟨2005, 1, 1⟩ .gerichtshofEinzelrichter = some 73000 ∧ mindestwert12 ⟨2005, 1, 1⟩ .bezirksgericht = some 15000 ∧
-      mindestwert12 ⟨2026, 1, 1⟩ .gerichtshofEinzelrichter = some 100000 ∧ mindestwert12 ⟨2026, 1, 1⟩ .bezirksgericht = some 20000 := by
+    mindestwert12 ⟨2005, 1, 1⟩ ⟨2005, 1, 1⟩ .gerichtshofEinzelrichter = some 73000 ∧ mindestwert12 ⟨2005, 1, 1⟩ ⟨2005, 1, 1⟩ .bezirksgericht = some 15000 ∧
+      mindestwert12 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .gerichtshofEinzelrichter = some 100000 ∧ mindestwert12 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .bezirksgericht = some 20000 := by
   decide
 
 /-- § 13 Abs 1 an einem Beispiel: Kapital 10 000 Euro, Nebengebühren 1 000, gepfändete Forderung 6 000. -/
