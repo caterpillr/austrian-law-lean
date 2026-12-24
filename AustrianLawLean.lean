@@ -1669,6 +1669,7 @@ import AustrianLawLean.Fragen.Immobiliengesellschaft
 import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.InsolvenzAbschoepfung
+import AustrianLawLean.Fragen.InsolvenzAusland
 import AustrianLawLean.Fragen.InsolvenzEigenverwaltung
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
 import AustrianLawLean.Fragen.InsolvenzForderungenAntrag
@@ -2311,6 +2312,7 @@ import AustrianLawLean.IO.Anfechtungsgruende
 import AustrianLawLean.IO.AufhebungWirkungen
 import AustrianLawLean.IO.Aufrechnung
 import AustrianLawLean.IO.AuskunftSchuldner
+import AustrianLawLean.IO.Auslandsvermoegen
 import AustrianLawLean.IO.AusschussBeschluesse
 import AustrianLawLean.IO.AussonderungSondermasse
 import AustrianLawLean.IO.Bekanntmachung
@@ -2324,6 +2326,9 @@ import AustrianLawLean.IO.Forderungsanmeldung
 import AustrianLawLean.IO.Forderungspruefung
 import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.IO.Glaeubigerversammlung
+import AustrianLawLean.IO.InsolvenzAnerkennung
+import AustrianLawLean.IO.InsolvenzAnwendbaresRecht
+import AustrianLawLean.IO.InsolvenzBanken
 import AustrianLawLean.IO.Insolvenzforderungen
 import AustrianLawLean.IO.Insolvenzgericht
 import AustrianLawLean.IO.InsolvenzGmbH
