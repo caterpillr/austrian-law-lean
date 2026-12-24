@@ -2586,6 +2586,7 @@ import AustrianLawLean.KSVFG.Zuschuss
 import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnBiWG.Bienenstand
+import AustrianLawLean.KtnBSFG.Befugnis
 import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
@@ -3054,6 +3055,7 @@ import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
 import AustrianLawLean.SbgBauPolG.Querschnitt
+import AustrianLawLean.SbgBSFG.Befugnis
 import AustrianLawLean.SbgBSFG.Bergfuehrer
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
@@ -3962,6 +3964,7 @@ import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.VbgBergfG.Befugnis
 import AustrianLawLean.VbgBergfG.Bergfuehrer
 import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgBZG.Bienenstand
