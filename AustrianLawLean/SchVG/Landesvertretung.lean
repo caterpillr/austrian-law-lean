@@ -31,35 +31,54 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 beim Verwaltungsgerichtshof, Verfassungsgerichtshof und den Landesverwaltungsgerichten mit dem
-Suchwort „Schülervertretung“ (Rechtssätze und Entscheidungstexte; Justiz nicht abgefragt). Der einzige Vwgh-Treffer (Ro 2017/15/0012,
-18. 12. 2017) betrifft die Umsatzsteuer und erwähnt die Schülervertretung nur im Sachverhalt; die Vfgh-Treffer (V 155/2021,
-G 136/2020, G 190/2019) betreffen Schulunterricht und das SchUG, nicht dieses Gesetz; die Landesverwaltungsgerichte: kein Treffer.
-Eine zweite Abfrage mit „Landesschülervertretung“ ergab einen VwGH-Treffer (2004/12/0026, Bestellung einer Leitung im Landesschulrat,
-ohne Bezug zu diesem Gesetz) und keine bei VfGH und Landesverwaltungsgerichten. Bei dieser Suche gibt es also keine Entscheidung zu diesem Gesetz; das Modul gibt den Wortlaut und die gewählten Lesarten wieder.
+Abgefragt am 24. Dezember 2026 beim Verwaltungsgerichtshof, Verfassungsgerichtshof und den Landesverwaltungsgerichten mit den
+Suchwörtern „Schülervertretung“ (Rechtssätze und Entscheidungstexte) und „Landesschülervertretung“, beim Bundesverwaltungsgericht
+mit „Landesschülervertretung“ (Entscheidungstexte, vier Treffer). Die Justiz wurde nicht abgefragt. Der einzige VwGH-Treffer zu
+‚Schülervertretung‘ (Ro 2017/15/0012, 18. 12. 2017) betrifft die Umsatzsteuer, der zu ‚Landesschülervertretung‘ (2004/12/0026)
+die Bestellung einer Leitung im Landesschulrat; die VfGH-Treffer (V 155/2021, G 136/2020, G 190/2019) betreffen Schulunterricht
+und das SchUG; bei den Landesverwaltungsgerichten kein Treffer.
+
+* BVwG 2. 2. 2021, W224 2234587-1, ECLI:AT:BVWG:2021:W224.2234587.1.00: Die Beschwerde gegen die Abweisung einer Anfechtung der Wahl
+  zur Landesschülervertretung 2020 (§ 18) wurde abgewiesen; Bestimmungen über das Wahlverfahren waren nicht verletzt.
+* BVwG 28. 1. 2015, W128 2012404-1, ECLI:AT:BVWG:2015:W128.2012404.1.00, und W128 2012478-1, ECLI:AT:BVWG:2015:W128.2012478.1.00: Beschwerden
+  einzelner gewählter Mitglieder gegen die Aufhebung einer Wahl wurden zurückgewiesen; im Anfechtungsverfahren nach § 18 haben sie keine
+  Parteistellung.
+* BVwG 4. 7. 2014, W129 2009011-1, ECLI:AT:BVWG:2014:W129.2009011.1.00: Verfahren über eine Berichtigung des Wahlverzeichnisses nach
+  Zurückziehung der Beschwerde eingestellt.
+
+In den gelesenen Entscheidungen wird keine der hier gerechneten Regeln (§§ 6, 7, 9) ausgelegt; das Modul gibt den Wortlaut und die
+gewählten Lesarten wieder.
 
 ## Befunde
 
 * **Die Landesschülervertretung hat nur Zahlen, die sich gleich auf drei Schulartbereiche verteilen lassen (`mitgliederZahlZulaessig`,
   `zulaessige_zahlen`):** Zwölf bis dreißig Mitglieder, und zwar nur durch drei teilbare Zahlen: 12, 15, 18, 21, 24, 27, 30.
   Eine Landesschülervertretung mit 13 Mitgliedern ist nicht zulässig, obwohl sie zwischen zwölf und dreißig liegt; 31 scheitert an der Obergrenze.
-* **Zurückgerechnete Wahltermine können an einem Feiertag offen sein (`verstaendigung_grenze`):** Für den Wahltag 17. Juni 2027 fällt
+* **Zurückgerechnete Wahltermine können an einem Feiertag offen sein (`schvg_verstaendigung_grenze`):** Für den Wahltag 17. Juni 2027 fällt
   der 21. Tag davor auf Fronleichnam (27. Mai 2027). Zustellbar am 26. Mai ist rechtzeitig, am 28. Mai zu spät; der 27. Mai
-  ist offen. Für die Ausschreibung ist der 28. Tag davor (20. Mai) ein Werktag (`ausschreibung_grenze`).
+  ist offen. Für die Ausschreibung ist der 28. Tag davor (20. Mai) ein Werktag (`ausschreibung_grenze`). Fällt der rechnerische Tag
+  auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist zwischen dem letzten freien Werktag davor und diesem Tag offen
+  (`ausschreibung_wochenende`).
 * **Maßgeblich ist die mögliche Zustellung, nicht das Abschicken (`verstaendigungRechtzeitig`):** § 9 Abs 1 verlangt, dass die
   Verständigung drei Wochen vor der Wahl zugestellt werden kann.
 * **Die Auflagefrist hängt an der Zählweise (`auflage_lesarten_verschieden`):** Nach dem Text beginnt die Zwei-Wochen-Frist „gerechnet
   vom Tag der Wahlausschreibung an“. Ob der Tag der Ausschreibung mitzählt, sagt der Wortlaut nicht. Bei Ausschreibung am 20. Mai 2027
   reicht nach Lesart A (Tag mitgezählt) ein Ende am 2. Juni, nach Lesart B erst eines am 3. Juni. Das Modell führt beide Lesarten und
   entscheidet nicht.
+* **Die Auflage muss auch an den Schulen lang genug sein (`auflage_schule_zu_kurz`):** Nach § 9 Abs 2 Satz 3 legen auch alle Schulen der
+  drei Bereiche das Wahlverzeichnis durch denselben Zeitraum auf.
 
 **Annahmen (Lesarten):** (1) „Gleiche Zahl von Mitgliedern“ aus den drei Bereichen (§ 6 Abs 1) heißt, dass die Gesamtzahl durch drei
-teilbar ist. (2) „Vier Wochen“ und „drei Wochen“ (§ 9 Abs 1) sind 28 und 21 Kalendertage vor dem Wahltag. Fällt dieser Tag auf einen
-Sonntag oder Feiertag, ist zwischen dem Werktag davor und diesem Tag offen, ob noch rechtzeitig gehandelt wird; der Samstag zählt als
-Werktag. (3) Wann eine Verständigung zugestellt werden kann, ist eine Eingabe; Zustellwege sind nicht geprüft. (4) Die Auflagefrist
+teilbar ist. (2) „Vier Wochen“ und „drei Wochen“ (§ 9 Abs 1) sind 28 und 21 Kalendertage vor dem Wahltag. Kein gefundener Text sagt,
+ob ein zurückgerechneter Termin an einem freien Tag vorrückt; Ausschreiben, Verständigen und Auflegen sind Handlungen der
+Wahlkommission bzw. Behörde ohne eigene Verschiebungsregel. Das Modell nimmt deshalb für alle drei Fristen den weitesten Rahmen der
+freien Tage (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember, wie § 33 Abs 2 AVG) und lässt den Zwischenraum offen: rückwärts
+zwischen dem letzten nicht freien Tag davor und dem rechnerischen Tag (`Fristende.Fristfunktion.rueckwaertsBehoerde`), bei der Auflage
+zwischen dem rechnerischen letzten Tag und dem nächsten nicht freien Tag. Ob § 903 ABGB, der den Samstag nicht nennt, gilt, ist
+nicht entschieden. (3) Wann eine Verständigung zugestellt werden kann, ist eine Eingabe; Zustellwege sind nicht geprüft. (4) Die Auflagefrist
 (§ 9 Abs 2) beginnt am Tag der Ausschreibung; ein anderer Beginn ist nicht geprüft. Ob der Ausschreibungstag mitzählt, ist offen
-zwischen den beiden Zählweisen (`Auflagezaehlweise`); ein letzter Tag an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember macht das Ende an diesem Tag offen (ob
-§ 903 ABGB oder § 33 Abs 2 AVG gilt, ist nicht entschieden).
+zwischen den beiden Zählweisen (`Auflagezaehlweise`). Die Auflage an den Schulen (Satz 3) wird nach derselben Regel geprüft; Tage, an
+denen eine Schule geschlossen ist, werden nicht geprüft.
 (5) Ob ein Ereignis ein „Schulwechsel“ ist, gibt der Aufrufer ein (`Funktionsende`); das Modell leitet es nicht aus dem Schulbesuch ab.
 (6) Der Wahltag 17. Juni 2027 ist ein Rechenbeispiel, kein Wahltag, den § 7 Abs 1 als zulässig nachweist.
 
@@ -71,14 +90,26 @@ zwischen den beiden Zählweisen (`Auflagezaehlweise`); ein letzter Tag an einem 
   Vertretung im Verhinderungsfall, Tagessprecher an ganzjährigen Berufsschulen), § 9 Abs 3 (Einwendungen gegen das Wahlverzeichnis,
   drei Tage), § 10 (Wahlkommission, Ersatzmitglieder), § 11 bis § 19 (Wählerversammlung, Stimmzettel, Auszählung, Wahlpunkte,
   Anfechtung, Rücktritt).
-* § 7 Abs 1 (Wahltag im Zeitraum „von Donnerstag der vorletzten Woche bis Donnerstag der letzten Woche des Unterrichtsjahres“):
-  „Woche“ ist im Gesetz nicht bestimmt (Kalenderwoche oder Schulwoche); deshalb keine Berechnung. Das Ende des Unterrichtsjahres ist
-  eine Eingabe, die das Modell nicht kennt.
-* § 7 Abs 3 letzter Satz (Antritt zur Reifeprüfung beendet die Funktion nicht); § 7 Abs 4 (Nachrücken und Vertretung).
+* § 7 Abs 1 (Wahltag an einem Schultag „von Donnerstag der vorletzten Woche bis Donnerstag der letzten Woche des Unterrichtsjahres“):
+  „Woche“ ist im Gesetz nicht bestimmt (Kalenderwoche oder Schulwoche); deshalb keine Berechnung. Ob ein Tag ein Schultag ist, ist
+  nicht geprüft.
+* § 7 Abs 2 (Funktionsdauer grundsätzlich ein Schuljahr, Beginn mit dem ersten Tag des der Wahl folgenden Schuljahres);
+  § 7 Abs 3 letzter Satz (Antritt zur Reifeprüfung beendet die Funktion nicht); § 7 Abs 4 (Nachrücken und Vertretung).
+* § 9 Abs 1: die Bekanntgabe von Wahltag, Wahlzeit und Wahlort als Pflichtangaben der Ausschreibung. § 9 Abs 2 Satz 1 (Anfertigung
+  des Wahlverzeichnisses) und in Satz 3 die gleichzeitige Übermittlung an die Schulen.
 * Die Bundesschülervertretung (§§ 21 bis 24), die Zentrallehranstaltenschülervertretung (§§ 25 bis 28), das Verfahren der
   Schülervertretungen (§§ 29 bis 33, darunter Sitzungen und Beschlussfassung), das Schülerparlament (§ 30a), Sachverständige,
   Ehrenamt und Sachaufwand (§§ 34 bis 36).
 * Übergangsbestimmungen und Fassungen vor den genannten Tagen (§ 38 Abs 5 und 6).
+
+@nicht-modelliert p6/abs2: die Zahl bestimmt die Bildungsdirektion durch Verordnung
+@nicht-modelliert p7/abs1: „Woche“ und Schultag nicht bestimmt
+@nicht-modelliert p7/abs2: Funktionsdauer und Beginn
+@nicht-modelliert p7/abs3/satz3: Antreten zur Reifeprüfung beendet die Funktion nicht (kein Grund im Typ)
+@nicht-modelliert p7/abs4: Nachrücken und Vertretung
+@nicht-modelliert p9/abs2/satz1: Anfertigung des Wahlverzeichnisses
+@nicht-modelliert p9/abs3: Einwendungen gegen das Wahlverzeichnis
+@nicht-modelliert p38: Übergangsbestimmungen; nur als Fassungsgrenze verwendet
 
 ## Geltungsbeginn
 
@@ -88,7 +119,7 @@ Die Prüfungen gelten für die Fassung vom 24. Dezember 2026. Nach den Angaben d
 § 7 unverändert seit 1. September 1990. Vor dem 1. Jänner 2019 geben `mitgliederZahlZumDatum` `none` und `ausschreibungRechtzeitig`,
 `verstaendigungRechtzeitig` und `auflageAusreichend` `offen`; die früheren Fassungen sind nicht geprüft.
 -/
--- Modultabelle: §§ 6, 7, 9 SchVG (Landesschülervertretung, Wahlfristen, Funktionsende) | `zulaessige_zahlen`, `verstaendigung_grenze`, `auflage_lesarten_verschieden`
+-- Modultabelle: §§ 6, 7, 9 SchVG (Landesschülervertretung, Wahlfristen, Funktionsende) | `zulaessige_zahlen`, `schvg_verstaendigung_grenze`, `auflage_lesarten_verschieden`
 
 namespace AustrianLawLean.SchVG.Landesvertretung
 
@@ -97,7 +128,8 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Zusammensetzung (§ 6 Abs 1 SchVG) -/
 
-/-- § 6 Abs 1 Satz 1: mindestens zwölf und höchstens dreißig Mitglieder, „jeweils die gleiche Zahl“ aus den drei
+/-- @key p6/abs1
+    § 6 Abs 1 Satz 1: mindestens zwölf und höchstens dreißig Mitglieder, „jeweils die gleiche Zahl“ aus den drei
     Schulartbereichen (Z 1 bis 3). Lesart: gleiche Zahl je Bereich, also ist die Gesamtzahl durch drei teilbar. -/
 def mitgliederZahlZulaessig (n : Nat) : Bool :=
   decide (12 ≤ n) && decide (n ≤ 30) && n % 3 == 0
@@ -133,20 +165,21 @@ theorem mitglieder_drittel :
 
 /-! ## Wahlausschreibung und Bekanntgabe (§ 9 Abs 1 SchVG) -/
 
-/-- Zurückgerechneter Termin („spätestens … vor“): `ja` bis zum letzten Werktag an oder vor dem rechnerischen Tag, `nein` nach dem
-    rechnerischen Tag, dazwischen `offen`, weil weder § 9 noch ein gefundener Rechtssatz sagt, ob ein Termin an einem Sonntag oder
-    Feiertag vorrückt (**Lesart**, Werktag wie in § 903 Satz 3 ABGB, der Samstag zählt mit). -/
+/-- Zurückgerechneter Termin („spätestens … vor“): `ja` bis zum letzten nicht freien Tag an oder vor dem rechnerischen Tag, `nein` nach
+    dem rechnerischen Tag, dazwischen `offen`, weil weder § 9 noch ein gefundener Rechtssatz sagt, ob ein Termin an einem freien Tag
+    vorrückt (**Lesart**, freie Tage wie in § 33 Abs 2 AVG: auch Samstag, Karfreitag und 24. Dezember). -/
 def spaetestens (stichtag tag : Datum) : Wertung :=
-  if tag.toTag ≤ Fristende.vorangehenderWerktag (Fristende.argKalender .offen) stichtag.toTag then .ja
-  else if stichtag.toTag < tag.toTag then .nein else .offen
+  (Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) stichtag.toTag).rechtzeitig tag.toTag
 
-/-- § 9 Abs 1 erster Teil: die Ausschreibung „spätestens vier Wochen vor dem Wahltag“, gerechnet als 28 Kalendertage. Vor der
+/-- @key p9/abs1
+    § 9 Abs 1 erster Teil: die Ausschreibung „spätestens vier Wochen vor dem Wahltag“, gerechnet als 28 Kalendertage. Vor der
     Fassung ab 1. Jänner 2019 `offen` (nicht geprüft). -/
 def ausschreibungRechtzeitig (wahltag ausschreibung : Datum) : Wertung :=
   if Datum.lt ausschreibung ⟨2019, 1, 1⟩ then .offen
   else spaetestens (Datum.ofTag (wahltag.toTag - 28)) ausschreibung
 
-/-- § 9 Abs 1 zweiter Teil: bekanntzugeben ist so rechtzeitig, „daß ihnen die Verständigung spätestens drei Wochen vor der Wahl
+/-- @key p9/abs1
+    § 9 Abs 1 zweiter Teil: bekanntzugeben ist so rechtzeitig, „daß ihnen die Verständigung spätestens drei Wochen vor der Wahl
     zugestellt werden kann“. Maßgeblich ist deshalb der Tag, an dem die Verständigung zugestellt werden kann (`zustellbar`), nicht
     der Tag, an dem sie abgeschickt wird; welcher Tag das ist, ist eine Eingabe. -/
 def verstaendigungRechtzeitig (wahltag zustellbar : Datum) : Wertung :=
@@ -156,11 +189,15 @@ def verstaendigungRechtzeitig (wahltag zustellbar : Datum) : Wertung :=
 /-- Der Wahltag 17. Juni 2027 (ein Donnerstag) als Rechenbeispiel, kein nachgewiesener Wahltag. -/
 def beispielWahltag : Datum := ⟨2027, 6, 17⟩
 
-/-- Ein Samstag zählt als Werktag (`ja`), an einem Sonntag als rechnerischem Tag ist es offen: Wahl am 19. Juni 2027 ergibt als
-    28. Tag davor den 22. Mai (Samstag), Wahl am 20. Juni 2027 den 23. Mai (Sonntag). -/
+/-- Rechnerischer Tag am Samstag oder Karfreitag: Der 19. Juni 2027 ist ein Rechenbeispiel (kein nachgewiesener Schultag), der 28. Tag
+    davor der 22. Mai, ein Samstag: am 21. Mai rechtzeitig, am 22. Mai offen, am 23. Mai zu spät. Für den 23. April 2027 ist der 28. Tag
+    davor Karfreitag (26. März). -/
 theorem ausschreibung_wochenende :
-    ausschreibungRechtzeitig ⟨2027, 6, 19⟩ ⟨2027, 5, 22⟩ = .ja ∧
-      ausschreibungRechtzeitig ⟨2027, 6, 20⟩ ⟨2027, 5, 23⟩ = .offen := by
+    ausschreibungRechtzeitig ⟨2027, 6, 19⟩ ⟨2027, 5, 21⟩ = .ja ∧
+      ausschreibungRechtzeitig ⟨2027, 6, 19⟩ ⟨2027, 5, 22⟩ = .offen ∧
+      ausschreibungRechtzeitig ⟨2027, 6, 19⟩ ⟨2027, 5, 23⟩ = .nein ∧
+      ausschreibungRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 25⟩ = .ja ∧
+      ausschreibungRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 26⟩ = .offen := by
   decide +kernel
 
 /-- Grenze der Ausschreibung: am 20. Mai 2027 (28 Tage vorher, ein Werktag) rechtzeitig, am 21. Mai nicht mehr. -/
@@ -171,7 +208,7 @@ theorem ausschreibung_grenze :
 
 /-- Der 21. Tag vor dem 17. Juni 2027 ist der 27. Mai 2027, Fronleichnam: Zustellbar am 26. Mai ist rechtzeitig, am 27. Mai ist es offen,
     am 28. Mai zu spät. -/
-theorem verstaendigung_grenze :
+theorem schvg_verstaendigung_grenze :
     verstaendigungRechtzeitig beispielWahltag ⟨2027, 5, 26⟩ = .ja ∧
       verstaendigungRechtzeitig beispielWahltag ⟨2027, 5, 27⟩ = .offen ∧
       verstaendigungRechtzeitig beispielWahltag ⟨2027, 5, 28⟩ = .nein := by
@@ -194,7 +231,8 @@ def auflageLetzterTag (z : Auflagezaehlweise) (ausschreibung : Datum) : Datum :=
   | .ausschreibungstagMitgezaehlt => Datum.plusTage ausschreibung 13
   | .ausschreibungstagNichtMitgezaehlt => Datum.plusTage ausschreibung 14
 
-/-- § 9 Abs 2 Satz 2: Die Auflage beginnt am Tag der Ausschreibung (Annahme 4) und dauert mindestens zwei Wochen. `ja`, wenn
+/-- @key p9/abs2/satz2
+    § 9 Abs 2 Satz 2: Die Auflage beginnt am Tag der Ausschreibung (Annahme 4) und dauert mindestens zwei Wochen. `ja`, wenn
     `auflageEnde` auch bei einer Verschiebung des letzten Tages (weitester Rahmen: § 33 Abs 2 AVG, also auch Samstag, Karfreitag
     und 24. Dezember) reicht, `nein` vor dem rechnerischen
     letzten Tag, dazwischen `offen` (**Lesart**: ob § 903 ABGB oder § 33 Abs 2 AVG hier verschiebt, sagt das Gesetz nicht). Vor der Fassung ab
@@ -224,6 +262,46 @@ theorem auflage_feiertag :
       auflageAusreichend .ausschreibungstagMitgezaehlt ⟨2027, 5, 14⟩ ⟨2027, 5, 28⟩ = .ja := by
   decide +kernel
 
+/-- Lesart B mit dem rechnerischen letzten Tag am Samstag, 29. Mai 2027 (Ausschreibung am 15. Mai): am Freitag zu kurz, am Samstag offen,
+    am Montag, 31. Mai, ausreichend. -/
+theorem auflage_wochenende :
+    auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 5, 15⟩ ⟨2027, 5, 28⟩ = .nein ∧
+      auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 5, 15⟩ ⟨2027, 5, 29⟩ = .offen ∧
+      auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 5, 15⟩ ⟨2027, 5, 31⟩ = .ja := by
+  decide +kernel
+
+/-- Rechnerischer letzter Tag am 24. Dezember 2027 (Ausschreibung am 10. Dezember, Lesart B): dort offen, am 27. Dezember ausreichend. -/
+theorem auflage_heiligabend :
+    auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 12, 10⟩ ⟨2027, 12, 23⟩ = .nein ∧
+      auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 12, 10⟩ ⟨2027, 12, 24⟩ = .offen ∧
+      auflageAusreichend .ausschreibungstagNichtMitgezaehlt ⟨2027, 12, 10⟩ ⟨2027, 12, 27⟩ = .ja := by
+  decide +kernel
+
+/-! ## Auflage an den Schulen (§ 9 Abs 2 Satz 3 SchVG) -/
+
+/-- @key p9/abs2/satz3
+    § 9 Abs 2 Satz 3: Alle Schulen der drei Schulartbereiche legen das Verzeichnis „gleichfalls durch den vorbezeichneten Zeitraum“
+    auf. `enden` sind die letzten Auflagetage aller dieser Schulen; fehlen die Angaben (leere Liste), ist das Ergebnis `offen`.
+    Die Übermittlung an die Schulen und deren Vollständigkeit werden nicht geprüft. -/
+def auflageInSchulen (z : Auflagezaehlweise) (ausschreibung : Datum) : List Datum → Wertung
+  | [] => .offen
+  | [ende] => auflageAusreichend z ausschreibung ende
+  | ende :: rest => (auflageAusreichend z ausschreibung ende).und (auflageInSchulen z ausschreibung rest)
+
+/-- @key p9/abs2/satz2, p9/abs2/satz3
+    Auflage nach Satz 2 (Bildungsdirektion, letzter Tag `behoerde`) und Satz 3 (Schulen, `schulen`) zusammen. -/
+def auflageGesamt (z : Auflagezaehlweise) (ausschreibung behoerde : Datum) (schulen : List Datum) : Wertung :=
+  (auflageAusreichend z ausschreibung behoerde).und (auflageInSchulen z ausschreibung schulen)
+
+/-- Eine zu kurze Auflage an einer einzigen Schule macht das Ergebnis `nein`, auch wenn die Auflage bei der Bildungsdirektion reicht;
+    ohne Angaben zu den Schulen steht `ja` nicht fest. -/
+theorem auflage_schule_zu_kurz :
+    auflageGesamt .ausschreibungstagMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ [⟨2027, 6, 2⟩, ⟨2027, 6, 1⟩] = .nein ∧
+      auflageGesamt .ausschreibungstagMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ [⟨2027, 6, 2⟩, ⟨2027, 6, 2⟩] = .ja ∧
+      auflageGesamt .ausschreibungstagMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 2⟩ [] = .offen ∧
+      auflageGesamt .ausschreibungstagMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 1⟩ [⟨2027, 6, 2⟩] = .nein := by
+  decide +kernel
+
 /-- Vor dem 1. Jänner 2019 geben die Fristfunktionen `offen`, die Zusammensetzung `none`. -/
 theorem stichtag_vor_2019 :
     mitgliederZahlZumDatum ⟨2018, 12, 31⟩ 12 = none ∧ mitgliederZahlZumDatum ⟨2019, 1, 1⟩ 12 = some true ∧
@@ -245,7 +323,8 @@ inductive Funktionsende where
   | schulwechselMitBereichswechsel
   deriving DecidableEq, Repr
 
-/-- Ob die Funktion mit diesem Grund endet. Nur ein Schulwechsel ohne Wechsel des Schulartbereichs oder des
+/-- @key p7/abs3/satz1-2
+    Ob die Funktion mit diesem Grund endet. Nur ein Schulwechsel ohne Wechsel des Schulartbereichs oder des
     Zuständigkeitsbereichs beendet sie nicht (§ 7 Abs 3: „Im letztgenannten Fall bei einem Schulwechsel nur, sofern …“). -/
 def endetFunktion : Funktionsende → Bool
   | .zeitablauf => true

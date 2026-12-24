@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht konsolidiert, Gesamtfassung vom 24. Dezember 2026 (Abruf über die Webseite des RIS), CC BY 4.0.
-Schulunterrichtsgesetz für Berufstätige, Kollegs und Vorbereitungslehrgänge – SchUG-BKV, BGBl. I Nr. 33/1997, Gesetzesnummer
-`10010057`; letzte Änderung BGBl. I Nr. 105/2026. Dokumentnummern (NOR) der zitierten Bestimmungen in der Fassung vom
+Schulunterrichtsgesetz für Berufstätige, Kollegs und Vorbereitungslehrgänge – SchUG-BKV, BGBl. I Nr. 33/1997, Gesetzesnummer `10010057`;
+ letzte Änderung BGBl. I Nr. 105/2026. Dokumentnummern (NOR) der zitierten Bestimmungen in der Fassung vom
 24. Dezember 2026 (RIS „gültig ab“): § 5 `NOR40136189` (ab 15. Februar 2012), § 28 `NOR40173235` (ab 4. August 2015),
 § 31 `NOR12126957` (ab 1. März 1997), § 32 `NOR40247618` (ab 1. November 2022), § 69 `NOR40282022` (ab 3. Dezember 2026).
 
@@ -38,30 +38,38 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026 im RIS (Rechtssätze und Entscheidungstexte): „Schulunterrichtsgesetz für Berufstätige“ beim
 Verwaltungsgerichtshof (19 Treffer) und Verfassungsgerichtshof (8 Treffer), dort auch mit „Wiederholung“ (6 Treffer) und „Modul“
 (4 Treffer); „Höchstdauer des Schulbesuches“ beim Verwaltungsgerichtshof (6), Verfassungsgerichtshof (4), bei den
-Landesverwaltungsgerichten (6) und der Justiz (1).
+Landesverwaltungsgerichten (6) und der Justiz (1); beim Bundesverwaltungsgericht „SchUG-BKV Höchstdauer“ (Entscheidungstexte, 3).
 
 * VwGH 23. 5. 2018, Ra 2017/22/0098, ECLI:AT:VWGH:2018:RA2017220098.L00 (Aufenthaltsrecht, Schulerfolg): Das SchUG-BKV enthält bei den Kolloquien (§ 23) und beim
-  Wiederholen nicht erfolgreich abgeschlossener Module (§ 28) keine Beschränkung auf eine bestimmte Anzahl (sinngemäß). Das
-  betrifft die Zahl der Module, nicht die Zahl der Wiederholungen je Modul nach § 28 Abs 1.
+  Wiederholen nicht erfolgreich abgeschlossener Module (§ 28) keine Beschränkung auf eine bestimmte Anzahl (sinngemäß). Unsere
+  Einordnung: Das betrifft die Zahl der Module, nicht die Zahl der Wiederholungen je Modul nach § 28 Abs 1.
 * Verwaltungsgericht Wien 29. 2. 2024, VGW-151/086/2689/2024, ECLI:AT:LVWGWI:2024:VGW.151.086.2689.2024: gibt § 31 in einem
   Aufenthaltsverfahren wieder, legt ihn aber nicht aus.
+* BVwG 1. 2. 2016, W224 2111171-1, ECLI:AT:BVWG:2016:W224.2111171.1.00: bestätigt das Ende der Eigenschaft als Studierende nach
+  § 32 Abs 1 Z 4 (Mindestausmaß an Modulen nicht erreicht).
+* BVwG 14. 1. 2022, W254 2246838-1, ECLI:AT:BVWG:2022:W254.2246838.1.00: bestätigt das Ende nach § 32 Abs 1 Z 5 (letztes Kolloquium nicht
+  genügend) und hält eine Wiederholung über die nach § 28 Abs 2 bewilligte hinaus für nicht vorgesehen.
+* BVwG 27. 4. 2016, W203 2124013-1, ECLI:AT:BVWG:2016:W203.2124013.1.00: Widerspruch gegen ein Semesterzeugnis (§§ 61, 62); § 31 ist dort
+  nicht Gegenstand.
 
-Eine Auslegung der Höchstdauer (§ 31) oder der erneuten Aufnahme (§ 5 Abs 1 Z 3) ist in den gelesenen Treffern nicht enthalten.
+Gelesen wurden die hier genannten Entscheidungen; die übrigen Treffer nicht im Volltext. In den gelesenen Entscheidungen wird weder die
+Höchstdauer (§ 31) noch die erneute Aufnahme (§ 5 Abs 1 Z 3) ausgelegt.
 
 ## Befunde
 
 * **Die Höchstdauer ist das Zweifache der vorgesehenen Ausbildungsdauer (`hoechstdauer_grenze`):** Bei acht vorgesehenen Semestern
   kann das sechzehnte Semester noch besucht werden, ein siebzehntes nicht mehr. Die Zählung in Semestern ist eine Lesart.
-* **Je Modul eine Wiederholung auf Antrag (`wiederholung_nur_ohne_bisherige`):** Das gibt § 28 Abs 1 wieder. Nach Abs 2 kann der
+* **Je Modul eine Wiederholung auf Antrag (`wiederholenStichtag_beispiel`):** Das gibt § 28 Abs 1 wieder. Nach Abs 2 kann der
   Schulleiter in besonders berücksichtigungswürdigen Fällen eine weitere bewilligen; das bildet das Modell nicht ab.
-* **Erneute Aufnahme (`beispiel_abschluss_und_abmeldung`):** Wer eine Ausbildung abgeschlossen hat, wird in die gleiche Ausbildung
-  nicht mehr als ordentlicher Studierender aufgenommen, nach einer Abmeldung schon (bei erfüllten Voraussetzungen des § 5 Abs 1
-  Z 1 und 2). Von den sieben Gründen des § 32 Abs 1 sperrt nur die Abmeldung nicht (ausgewiesen, `nur_abmeldung_wiederaufnahme`).
+* **Erneute Aufnahme (`erneuteAufnahme_stichtage`):** Wer eine Ausbildung abgeschlossen hat, wird in die gleiche Ausbildung
+  nicht mehr als ordentlicher Studierender aufgenommen. Nach einer Abmeldung sperrt § 5 Abs 1 Z 3 die Aufnahme nicht (bei erfüllten
+  Voraussetzungen des § 5 Abs 1 Z 1 und 2); ob die früheren Semester auf die Höchstdauer zählen, ist nicht geprüft. Von den sieben Gründen des § 32 Abs 1 sperrt nur die Abmeldung nicht (ausgewiesen, `nur_abmeldung_wiederaufnahme`).
   Zusätzliche Gründe, die Privatschulen nach § 32 Abs 4 vereinbaren, nennt § 5 Abs 1 Z 3 nicht. Die Aufnahme als
   außerordentlicher Studierender (§ 6) ist nicht modelliert.
 
 **Annahmen (Lesarten):** (1) „Höchstdauer … das Zweifache der vorgesehenen Ausbildungsdauer“ (§ 31) zählt in Semestern, wie „Halbjahr“ in
-§ 28 und das Semester in § 4 Z 1 und 2. Die vorgesehene Dauer ist eine Eingabe in Semestern (vier Jahre sind acht Semester). (2) Der
+§ 28 und das Semester in § 4 Z 1 und 2. Die vorgesehene Dauer ist eine Eingabe in Semestern (vier Jahre sind acht Semester); 0 Semester sind keine Ausbildung, dann gibt
+es kein Ergebnis. (2) Der
 Weiterbesuch ist ein weiteres Semester nach den bisher besuchten; `bisher` zählt die Semester bis zum Zeitpunkt der Entscheidung. (3)
 „Höchstens ein Mal“ (§ 28 Abs 1) zählt die Wiederholungen eines Moduls; die Bewilligung nach Absatz 2 ist nicht modelliert. (4) „Gleiche
 Ausbildung“ (§ 5 Abs 1 Z 3) ist die Ausbildung derselben Schulart, Schulform und Fachrichtung; das Modell kennt nur „dieselbe Ausbildung“
@@ -83,9 +91,17 @@ nur, ob nach den bisher besuchten Semestern noch eines Platz hat.
 * § 32 Abs 1 Z 4 bis 7 (Halbjahresregel, Kolloquium, Fernbleiben, Ausschluss): nur als Liste der Beendigungsgründe, nicht mit ihren Fristen
   (zweiwöchige Frist des § 45, Mindeststundenzahl von 10 Wochenstunden). § 32 Abs 2 (Zeugnis, Schulbesuchsbestätigung) und Abs 4 (Privatschulen).
 * § 45 (Fernbleiben) und § 46 (Ausschluss), § 69 Abs 6 mit allen Bestimmungen, die die Verordnung nach 2010 umstellt, außer den hier genannten.
-* Die Novelle BGBl. I Nr. 105/2026: Sie ändert § 33 Abs 5, § 37 Abs 1, § 65a Abs 1 und 3, § 71, § 34 Abs 2 Z 1, § 38 Abs 2, § 42 Abs 6 Z 3, § 20 Abs 2 und 5, § 23 Abs 7, § 37 Abs 1, § 40 Abs 1
-  und § 62 Abs 3; die Bestimmungen dieses Moduls sind nicht darunter. Das Übergangsrecht dieser Novelle steht in § 69 Abs 25 und ist nicht
-  geprüft.
+* Die Novelle BGBl. I Nr. 105/2026: die hier verwendeten Bestimmungen sind nicht darunter. Ihr Übergangsrecht steht in § 69 Abs 25
+  und ist nicht geprüft.
+
+@nicht-modelliert p5/abs1/z1: gesetzliche Aufnahmevoraussetzungen
+@nicht-modelliert p5/abs1/z2: Eignung für die Schulart
+@nicht-modelliert p5/abs2: Verweis auf § 28 Abs 3 bis 5 SchUG
+@nicht-modelliert p5/abs3: Einstufungsprüfung für weiterführende Semester
+@nicht-modelliert p28/abs2: Bewilligung einer weiteren Wiederholung durch den Schulleiter
+@nicht-modelliert p32/abs2: Entscheidung über die Beendigung und Zeugnis
+@nicht-modelliert p32/abs4: zusätzliche Gründe bei Privatschulen
+@nicht-modelliert p69: Inkrafttretens- und Übergangsbestimmungen; nur als Fassungsgrenze verwendet
 
 ## Geltungsbeginn
 
@@ -98,50 +114,58 @@ Die Stichtag-Funktionen `wiederholenStichtag`, `erneuteAufnahmeStichtag` und `ho
 kein Ergebnis aus (`none`); die früheren Fassungen sind nicht geprüft.
 -/
 
--- Modultabelle: §§ 5 Abs 1 Z 3, 28 Abs 1, 31, 32 Abs 1 SchUG-BKV (Höchstdauer, Wiederholung, erneute Aufnahme) | `hoechstdauer_grenze`, `wiederholung_nur_ohne_bisherige`, `beispiel_abschluss_und_abmeldung`
+-- Modultabelle: §§ 5 Abs 1 Z 3, 28 Abs 1, 31, 32 Abs 1 SchUG-BKV (Höchstdauer, Wiederholung, erneute Aufnahme) | `hoechstdauer_grenze`, `schugbkv_hoechstdauer_monoton`, `erneuteAufnahme_stichtage`
 
-namespace AustrianLawLean.SchUGBer.Dauer
+namespace AustrianLawLean.SchUGBKV.Dauer
 
 open AustrianLawLean.Grundlagen
 
 /-! ## Höchstdauer (§ 31 und § 32 Abs 1 Z 3) -/
 
-/-- § 31: Die Höchstdauer des Schulbesuches beträgt das Zweifache der vorgesehenen Ausbildungsdauer (in Semestern, **Lesart**). -/
+/-- @key p31
+    § 31: Die Höchstdauer des Schulbesuches beträgt das Zweifache der vorgesehenen Ausbildungsdauer (in Semestern, **Lesart**). -/
 def hoechstdauerSemester (vorgesehen : Nat) : Nat := 2 * vorgesehen
 
-/-- § 32 Abs 1 Z 3: Die Eigenschaft endet mit dem Zeitpunkt, in dem feststeht, dass der Weiterbesuch die Höchstdauer überschreitet.
-    `bisher` ist die Zahl der bereits besuchten Semester; der Weiterbesuch wäre das Semester `bisher + 1`. -/
-def weiterbesuchUeberschreitetHoechstdauer (vorgesehen bisher : Nat) : Bool :=
-  decide (hoechstdauerSemester vorgesehen < bisher + 1)
+/-- @key p32/abs1/z3
+    § 32 Abs 1 Z 3: Die Eigenschaft endet mit dem Zeitpunkt, in dem feststeht, dass der Weiterbesuch die Höchstdauer überschreitet.
+    `bisher` ist die Zahl der bereits besuchten Semester; der Weiterbesuch wäre das Semester `bisher + 1`. Bei 0 vorgesehenen
+    Semestern (keine Ausbildung) kein Ergebnis (`none`). -/
+def weiterbesuchUeberschreitetHoechstdauer (vorgesehen bisher : Nat) : Option Bool :=
+  if vorgesehen = 0 then none else some (decide (hoechstdauerSemester vorgesehen < bisher + 1))
 
 /-- Stichtag (nur § 31; die Folge nach § 32 Abs 1 Z 3 ist erst in der Fassung ab 1. November 2022 gelesen): § 31 gilt in dieser Fassung seit dem Inkrafttreten am 1. März 1997 (RIS „gültig ab 01.03.1997“). Vor diesem Tag
     gibt es kein Ergebnis (`none`); `beginn` ist der Tag des Schulbesuchs, für den die Höchstdauer geprüft wird. -/
 def hoechstdauerStichtag (beginn : Datum) (vorgesehen bisher : Nat) : Option Bool :=
-  if Datum.le ⟨1997, 3, 1⟩ beginn then some (weiterbesuchUeberschreitetHoechstdauer vorgesehen bisher) else none
+  if Datum.le ⟨1997, 3, 1⟩ beginn then weiterbesuchUeberschreitetHoechstdauer vorgesehen bisher else none
 
 /-- Vor dem 1. März 1997 gibt es kein Ergebnis, danach das Ergebnis der Höchstdauer. -/
 theorem hoechstdauer_zum_datum :
-    hoechstdauerStichtag ⟨1996, 12, 31⟩ 8 15 = none ∧ hoechstdauerStichtag ⟨1997, 3, 1⟩ 8 16 = some true := by
+    hoechstdauerStichtag ⟨1996, 12, 31⟩ 8 15 = none ∧ hoechstdauerStichtag ⟨1997, 3, 1⟩ 8 16 = some true ∧
+      hoechstdauerStichtag ⟨1997, 3, 1⟩ 0 16 = none := by
   decide +kernel
 
 /-- Achtsemestrige Ausbildung (vier Jahre): das sechzehnte Semester ist noch im Rahmen, das siebzehnte nicht mehr. -/
 theorem hoechstdauer_grenze :
-    weiterbesuchUeberschreitetHoechstdauer 8 15 = false ∧
-      weiterbesuchUeberschreitetHoechstdauer 8 16 = true := by
+    weiterbesuchUeberschreitetHoechstdauer 8 15 = some false ∧
+      weiterbesuchUeberschreitetHoechstdauer 8 16 = some true ∧
+      weiterbesuchUeberschreitetHoechstdauer 0 0 = none := by
   decide
 
 /-- Eine einmal überschrittene Höchstdauer bleibt überschritten, für jede Ausbildungsdauer und jede Zahl besuchter Semester. -/
-theorem hoechstdauer_monoton (vorgesehen bisher : Nat)
-    (h : weiterbesuchUeberschreitetHoechstdauer vorgesehen bisher = true) :
-    weiterbesuchUeberschreitetHoechstdauer vorgesehen (bisher + 1) = true := by
+theorem schugbkv_hoechstdauer_monoton (vorgesehen bisher : Nat)
+    (h : weiterbesuchUeberschreitetHoechstdauer vorgesehen bisher = some true) :
+    weiterbesuchUeberschreitetHoechstdauer vorgesehen (bisher + 1) = some true := by
   unfold weiterbesuchUeberschreitetHoechstdauer hoechstdauerSemester at *
-  simp only [decide_eq_true_eq] at *
-  omega
+  split at h
+  · cases h
+  · rename_i hv
+    simp only [hv, ↓reduceIte, Option.some.injEq, decide_eq_true_eq] at *
+    omega
 
 /-- Beispiel: Die Höchstdauer ist bei einer Ausbildung von zwei Semestern vier Semester. -/
 theorem hoechstdauer_beispiel_zwei_semester :
-    hoechstdauerSemester 2 = 4 ∧ weiterbesuchUeberschreitetHoechstdauer 2 3 = false ∧
-      weiterbesuchUeberschreitetHoechstdauer 2 4 = true := by
+    hoechstdauerSemester 2 = 4 ∧ weiterbesuchUeberschreitetHoechstdauer 2 3 = some false ∧
+      weiterbesuchUeberschreitetHoechstdauer 2 4 = some true := by
   decide
 
 /-! ## Beendigungsgründe (§ 32 Abs 1) und erneute Aufnahme (§ 5 Abs 1 Z 3) -/
@@ -157,7 +181,8 @@ inductive Beendigung where
   | ausschluss
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 Z 3 für ordentliche Studierende: Nicht aufgenommen wird, wer den Besuch einer gleichen Ausbildung gemäß § 32 Abs 1
+/-- @key p5/abs1/satz1, p5/abs1/z3, p32/abs1
+    § 5 Abs 1 Z 3 für ordentliche Studierende: Nicht aufgenommen wird, wer den Besuch einer gleichen Ausbildung gemäß § 32 Abs 1
     Z 1 und 3 bis 7 beendet hat. Die Abmeldung (Z 2) sperrt die erneute Aufnahme nicht. -/
 def sperrtErneuteAufnahme : Beendigung → Bool
   | .abmeldung => false
@@ -168,7 +193,7 @@ theorem nur_abmeldung_wiederaufnahme (g : Beendigung) :
     sperrtErneuteAufnahme g = false ↔ g = .abmeldung := by
   cases g <;> simp [sperrtErneuteAufnahme]
 
-/-- Beispiele: nach einem Abschluss ist die Aufnahme gesperrt, nach einer Abmeldung nicht. -/
+/-- Ausgewiesen (entfaltet die Definition). Beispiele: nach einem Abschluss ist die Aufnahme gesperrt, nach einer Abmeldung nicht. -/
 theorem beispiel_abschluss_und_abmeldung :
     sperrtErneuteAufnahme .abschluss = true ∧ sperrtErneuteAufnahme .abmeldung = false := by
   decide
@@ -184,22 +209,24 @@ theorem erneuteAufnahme_stichtage :
     erneuteAufnahmeStichtag ⟨2012, 2, 14⟩ ⟨2023, 1, 1⟩ .abschluss = none ∧
       erneuteAufnahmeStichtag ⟨2013, 1, 1⟩ ⟨2022, 10, 31⟩ .abschluss = none ∧
       erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2022, 11, 1⟩ .abschluss = some true ∧
-      erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2023, 1, 2⟩ .abschluss = none := by
+      erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2023, 1, 2⟩ .abschluss = none ∧
+      erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ .abschluss = some true := by
   decide +kernel
 
 /-! ## Wiederholen (§ 28 Abs 1) -/
 
-/-- § 28 Abs 1 Satz 1: Ein nicht erfolgreich abgeschlossenes Modul darf auf Antrag höchstens ein Mal wiederholt werden.
+/-- @key p28/abs1
+    § 28 Abs 1 Satz 1: Ein nicht erfolgreich abgeschlossenes Modul darf auf Antrag höchstens ein Mal wiederholt werden.
     `bisherigeWiederholungen` zählt die bereits erfolgten Wiederholungen desselben Moduls. Vorausgesetzt ist, dass das Modul nicht
     erfolgreich abgeschlossen ist und ein Antrag vorliegt; die Bewilligung nach § 28 Abs 2 ist nicht erfasst. -/
 def darfWiederholen (bisherigeWiederholungen : Nat) : Bool :=
   decide (bisherigeWiederholungen < 1)
 
-/-- Nach Absatz 1 ist die Wiederholung genau dann offen, wenn noch keine erfolgt ist. -/
+/-- Ausgewiesen (entfaltet die Definition). Nach Absatz 1 ist die Wiederholung genau dann offen, wenn noch keine erfolgt ist. -/
 theorem wiederholung_nur_ohne_bisherige (n : Nat) : darfWiederholen n = true ↔ n = 0 := by
   simp [darfWiederholen]
 
-/-- Eine Wiederholung ist nach Absatz 1 einmal möglich, eine zweite nicht. -/
+/-- Ausgewiesen (entfaltet die Definition). Eine Wiederholung ist nach Absatz 1 einmal möglich, eine zweite nicht. -/
 theorem wiederholung_einmal :
     darfWiederholen 0 = true ∧ darfWiederholen 1 = false := by
   decide
@@ -215,9 +242,9 @@ theorem wiederholenStichtag_beispiel :
 
 /-! ## Die Sperre gilt nach dem Wortlaut auch für Abschluss und Höchstdauer -/
 
-/-- Beispiel: Wer die Höchstdauer überschritten hat, ist nach § 5 Abs 1 Z 3 für dieselbe Ausbildung gesperrt. -/
+/-- Ausgewiesen (entfaltet die Definition). Beispiel: Wer die Höchstdauer überschritten hat, ist nach § 5 Abs 1 Z 3 für dieselbe Ausbildung gesperrt. -/
 theorem beispiel_hoechstdauer_gesperrt :
     sperrtErneuteAufnahme .hoechstdauer = true := by
   decide
 
-end AustrianLawLean.SchUGBer.Dauer
+end AustrianLawLean.SchUGBKV.Dauer

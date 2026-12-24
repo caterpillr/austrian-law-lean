@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "10010057",
+  "indizes": [
+    "70/06 Schulunterricht"
+  ],
   "normen": [
     {
       "kurz": "SchUG-BKV",
@@ -11,7 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchUGBer/Dauer.lean"
+        "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
     {
@@ -24,7 +27,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchUGBer/Dauer.lean"
+        "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
     {
@@ -37,7 +40,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchUGBer/Dauer.lean"
+        "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
     {
@@ -50,7 +53,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchUGBer/Dauer.lean"
+        "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     },
     {
@@ -63,7 +66,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/SchUGBer/Dauer.lean"
+        "AustrianLawLean/SchUGBKV/Dauer.lean"
       ]
     }
   ]

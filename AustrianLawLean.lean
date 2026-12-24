@@ -3074,7 +3074,7 @@ import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
-import AustrianLawLean.SchUGBer.Dauer
+import AustrianLawLean.SchUGBKV.Dauer
 import AustrianLawLean.SchVG.Landesvertretung
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.SeilbG.Konzession
