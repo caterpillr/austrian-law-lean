@@ -223,7 +223,8 @@ def pruefeZulaessigkeit (b : Beschwerde) : Zulaessigkeit :=
       else if b.verteidigerUnterschrift then .zulaessig else .verbesserungsauftrag
 
 /-- § 3 Abs 2: Die Verbesserung (Unterschrift) ist binnen einer Woche dem Gericht erster Instanz vorzulegen: Tag der Zurückstellung plus 7, an einem
-    freien Tag der nächste Werktag (§ 84 Abs 1 Z 5 StPO mit § 10 GRBG, dieselbe Anwendung wie bei `fristEnde`). -/
+    freien Tag der nächste Werktag (§ 84 Abs 1 Z 5 StPO mit § 10 GRBG, dieselbe Anwendung wie bei `fristEnde`). Dass die Woche mit der
+    Zurückstellung beginnt, ist eine Lesart; beginnt sie erst mit der Zustellung, ist dieser Tag einzusetzen. -/
 def verbesserungsFrist (zurueckgestellt : Tag) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagStPO (zurueckgestellt + 7)
 
 /-- Die Verbesserungsfrist ist nie kürzer als eine Woche. -/

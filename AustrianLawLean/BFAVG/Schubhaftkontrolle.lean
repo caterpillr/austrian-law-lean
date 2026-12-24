@@ -50,7 +50,7 @@ open AustrianLawLean.AVG.Fristen
 /-- § 22a Abs 2 Satz 1 ohne Verschiebung: Eine nach einer Woche bestimmte Frist endet am selben Wochentag, `einbringung + 7`, hier mit den gehemmten Tagen des Satzes 2 (`gehemmteTage`). -/
 def entscheidungRohEnde (einbringung gehemmteTage : Tag) : Tag := einbringung + 7 + gehemmteTage
 
-/-- § 22a Abs 2: Spätestens bis zu diesem Tag hat das Bundesverwaltungsgericht über die Fortsetzung der Schubhaft zu entscheiden (Fristende nach §§ 32, 33 AVG: Verschiebung auf den nächsten freien Tag). -/
+/-- § 22a Abs 2: Spätestens bis zu diesem Tag hat das Bundesverwaltungsgericht über die Fortsetzung der Schubhaft zu entscheiden (Fristende nach §§ 32, 33 AVG: Verschiebung auf den nächsten Werktag). -/
 def entscheidungSpaetestens (einbringung gehemmteTage : Tag) : Tag :=
   AustrianLawLean.Grundlagen.Fristende.werktagAvg (entscheidungRohEnde einbringung gehemmteTage)
 

@@ -19,7 +19,8 @@ StPO und wird hier dafür verwendet.
 ## Nicht modelliert
 
 * Hemmungen und Unterbrechungen von Fristen durch Sondergesetze (etwa die COVID-19-Gesetze des Frühjahres 2020).
-* Änderungen des § 7 Abs 2 ARG über die Zeit: Der heutige Feiertagskatalog gilt für jedes Jahr.
+* Änderungen des § 7 Abs 2 ARG über die Zeit: Der heutige Feiertagskatalog gilt für jedes Jahr ab 2000 (ein `Tag` zählt ab dem 1. Jänner 2000).
+* Frühere Fassungen von § 33 AVG und § 84 StPO: Die Regel wird zeitlich nicht unterschieden.
 * Dass das Ergebnis in jedem Jahr wirklich ein Werktag ist (dass es also nie 14 freie Tage in Folge gibt), ist nicht allgemein bewiesen.
 
 Keine Rechtsauskunft. Siehe README.
