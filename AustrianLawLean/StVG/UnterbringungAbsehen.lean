@@ -87,7 +87,7 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): §§ 157 bis 157c, 157e, 157f je 0
 * **Operation nie (`stvgBedingungenBehandlung`):** Ein operativer Eingriff kann auch mit Zustimmung nicht aufgetragen werden.
 * **Widerruf weicht der Krisenintervention (`stvgWiderrufOderKrisenintervention`).**
 
-**Annahmen:** Gefährlichkeit, Behandelbarkeit und Zumutbarkeit sind Wertungen. Das Modell beurteilt keine Person; es bildet die Bedingungen des Gesetzes ab. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
+**Annahmen:** Gefährlichkeit, Behandelbarkeit, Zumutbarkeit, Entscheidungsfähigkeit und die Schwere einer Behandlung sind Wertungen. Das Modell beurteilt keine Person; es bildet die Bedingungen des Gesetzes ab. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
 
 ## Nicht modelliert
 
@@ -252,25 +252,36 @@ def imKatalog (tag : Datum) (a : Auftrag) : Folge :=
     | .behandlung | .operativerEingriff => .nichtGeregelt
     | _ => .besteht)
 
-/-- § 157c Abs 3 und 4: Behandlung als Bedingung. Operative Eingriffe nie. Entscheidungsfähige nur mit Einwilligung; bei nicht Entscheidungsfähigen mit Zustimmung des
-    gesetzlichen Vertreters, bei schwerer oder nachhaltiger Beeinträchtigung schriftlich. Ob die Schriftform auch für Entscheidungsfähige gilt, ist offen.
+/-- Eine Wertung je Fall durchrechnen: Bei ‚offen‘ gilt das gemeinsame Ergebnis beider Fälle, wenn es eines gibt, sonst ‚offen‘. -/
+def jeWertung (w : Wertung) (f : Bool → Folge) : Folge :=
+  match w with
+  | .ja => f true
+  | .nein => f false
+  | .offen => if f true == f false then f true else .offen
+
+/-- § 157c Abs 3 und 4: Behandlung als Bedingung. Operative Eingriffe nie. Behandlungen nur ‚unter den Voraussetzungen des Abs. 1‘: ungeeignet ist ausgeschlossen.
+    Entscheidungsfähige nur mit Einwilligung; bei nicht Entscheidungsfähigen mit Zustimmung des gesetzlichen Vertreters, bei schwerer oder nachhaltiger Beeinträchtigung
+    schriftlich. Ob die Schriftform auch für Entscheidungsfähige gilt, ist offen. Entscheidungsfähigkeit und Schwere sind Wertungen.
 @key p157c/abs3/satz1
 @key p157c/abs3/satz2
 @key p157c/abs4/satz1
 @key p157c/abs4/satz2 -/
-def behandlungAuftragen (tag : Datum) (a : Auftrag) (entscheidungsfaehig einwilligung vertreterZustimmung vertreterSchriftlich schwereBeeintraechtigung : Bool)
-    (geeignet unzumutbar : Wertung) : Folge :=
-  let grund := bedingungZulaessig tag geeignet unzumutbar
+def behandlungAuftragen (tag : Datum) (a : Auftrag) (entscheidungsfaehig : Wertung) (einwilligung vertreterZustimmung vertreterSchriftlich : Bool)
+    (schwereBeeintraechtigung geeignet unzumutbar : Wertung) : Folge :=
+  let grund := match geeignet with
+    | .nein => Folge.ausgeschlossen
+    | _ => bedingungZulaessig tag geeignet unzumutbar
   if Datum.lt tag massnahmenNovelle then .nichtGeregelt
   else if a == .operativerEingriff then .ausgeschlossen
   else if a != .behandlung then .nichtGeregelt
-  else if entscheidungsfaehig then
-    if !einwilligung then .ausgeschlossen
-    else if schwereBeeintraechtigung && !vertreterSchriftlich && grund == .besteht then .offen
+  else jeWertung entscheidungsfaehig fun faehig => jeWertung schwereBeeintraechtigung fun schwer =>
+    if faehig then
+      if !einwilligung then .ausgeschlossen
+      else if schwer && !vertreterSchriftlich && grund == .besteht then .offen
+      else grund
+    else if !vertreterZustimmung then .ausgeschlossen
+    else if schwer && !vertreterSchriftlich then .ausgeschlossen
     else grund
-  else if !vertreterZustimmung then .ausgeschlossen
-  else if schwereBeeintraechtigung && !vertreterSchriftlich then .ausgeschlossen
-  else grund
 
 /-- § 157c Abs 5: Behandelnde Personen und Einrichtungen verständigen das Gericht, soweit Grund zur Annahme besteht, dass sich der Gesundheitszustand relevant verschlechtert,
     die Bedingung nicht eingehalten wird oder nicht ausreicht, und dadurch die konkrete Gefahr einer Tat mit schweren Folgen besteht.
@@ -304,14 +315,15 @@ def kostenNachP179a (tag : Datum) (a : Auftrag) (wohnenInEinrichtungOderHeim : B
 def bewaehrungshelferBestellen (tag : Datum) (angeordnet : Bool) : Folge := seit2023 tag (Folge.angeordnet (Wertung.ofBool angeordnet))
 
 /-- § 157e Abs 2: Wann hat der Bewährungshelfer zu berichten? Wenn das Gericht es verlangt, soweit es erforderlich oder zweckmäßig ist, wenn Anlass zur Aufhebung besteht,
-    jedenfalls sechs Monate nach Anordnung und bei Beendigung.
+    bei Beendigung und jedenfalls sechs Monate nach Anordnung; dieser Sechsmonatsbericht besteht ab dem Tag sechs Monate nach der Anordnung, solange er noch aussteht.
 @key p157e/abs2/satz1
 @key p157e/abs2/z1
 @key p157e/abs2/z2
 @key p157e/abs2/z3
 @key p157e/abs2/z4 -/
-def berichtPflicht (tag : Datum) (gerichtVerlangt aufhebungsanlass beendigung : Bool) (zweckmaessig : Wertung) (angeordnet : Datum) : Folge :=
-  seit2023 tag (Folge.angeordnet (Wertung.oder (Wertung.ofBool (gerichtVerlangt || aufhebungsanlass || beendigung || Datum.le (angeordnet.plusMonate 6) tag)) zweckmaessig))
+def berichtPflicht (tag : Datum) (gerichtVerlangt aufhebungsanlass beendigung : Bool) (zweckmaessig : Wertung) (angeordnet : Datum) (sechsMonatsberichtAussteht : Bool) : Folge :=
+  seit2023 tag (Folge.angeordnet (Wertung.oder (Wertung.ofBool (gerichtVerlangt || aufhebungsanlass || beendigung
+    || (sechsMonatsberichtAussteht && Datum.le (angeordnet.plusMonate 6) tag))) zweckmaessig))
 
 /-- § 157e Abs 3: Sind Umstände nach § 157c Abs 5 erkennbar, hat auch der Bewährungshelfer das Gericht zu verständigen.
 @key p157e/abs3 -/
@@ -321,11 +333,15 @@ def bewaehrungshelferVerstaendigt (tag : Datum) (verschlechterung nichtEingehalt
 /-! ## § 157f: Widerruf -/
 
 /-- § 157f mit § 157g Abs 1: Widerruf, wenn die Bedingungen erheblich nicht eingehalten werden oder unzureichend sind und auch eine Änderung nicht genügt; kann die
-    Krisenintervention den Zustand so weit bessern, tritt sie an die Stelle des Widerrufs.
+    Krisenintervention den Zustand so weit bessern, tritt sie an die Stelle des Widerrufs. Lesart: ‚Anstelle eines Widerrufs‘ schließt den Widerruf dann aus. Ist offen, ob
+    die Widerrufsgründe vorliegen, bleibt es offen.
 @key p157f/t1 -/
 def widerrufPflicht (tag : Datum) (erheblichNichtEingehalten unzureichend durchAenderungErreichbar kriseninterventionMoeglich : Wertung) : Folge :=
-  seit2023 tag (Folge.angeordnet (Wertung.und (Wertung.und (Wertung.oder erheblichNichtEingehalten unzureichend) (Wertung.nicht durchAenderungErreichbar))
-    (Wertung.nicht kriseninterventionMoeglich)))
+  let grund := Wertung.und (Wertung.oder erheblichNichtEingehalten unzureichend) (Wertung.nicht durchAenderungErreichbar)
+  seit2023 tag (match grund, kriseninterventionMoeglich with
+    | .ja, .ja => .ausgeschlossen
+    | .offen, .ja => .offen
+    | g, k => Folge.angeordnet (Wertung.und g (Wertung.nicht k)))
 
 /-! ## Grenzfälle -/
 
@@ -383,36 +399,49 @@ theorem stvgBedingungenKatalog :
 
 /-- § 157c Abs 3 und 4: Einwilligung, Vertreter, Schriftform, Operationsverbot. -/
 theorem stvgBedingungenBehandlung :
-    behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung true true false false false .ja .nein = .besteht
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung true false true true false .ja .nein = .ausgeschlossen
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung true true false false true .ja .nein = .offen
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung true true false true true .ja .nein = .besteht
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung false false true false false .ja .nein = .besteht
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung false true false true false .ja .nein = .ausgeschlossen
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung false false true false true .ja .nein = .ausgeschlossen
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung false false true true true .ja .nein = .besteht
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung true true false false false .nein .nein = .nichtGeregelt
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung true true false false false .ja .ja = .ausgeschlossen
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .operativerEingriff true true true true false .ja .nein = .ausgeschlossen
-      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .wohnen true true true true false .ja .nein = .nichtGeregelt
-      ∧ behandlungAuftragen ⟨2023, 2, 28⟩ .behandlung true true true true false .ja .nein = .nichtGeregelt := by decide
+    behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .nein .ja .nein = .besteht
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja false true true .nein .ja .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .ja .ja .nein = .offen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false true .ja .ja .nein = .besteht
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .nein false true false .nein .ja .nein = .besteht
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .nein true false true .nein .ja .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .nein false true false .ja .ja .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .nein false true true .ja .ja .nein = .besteht
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .nein .nein .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .nein .ja .ja = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .operativerEingriff .ja true true true .nein .ja .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .wohnen .ja true true true .nein .ja .nein = .nichtGeregelt
+      ∧ behandlungAuftragen ⟨2023, 2, 28⟩ .behandlung .ja true true true .nein .ja .nein = .nichtGeregelt := by decide
 
 /-- § 157e und § 157f. -/
 theorem stvgWiderrufOderKrisenintervention :
     bewaehrungshelferBestellen ⟨2026, 12, 23⟩ true = .besteht ∧ bewaehrungshelferBestellen ⟨2026, 12, 23⟩ false = .nichtGeregelt
-      ∧ berichtPflicht ⟨2026, 3, 1⟩ false false false .nein ⟨2025, 9, 1⟩ = .besteht ∧ berichtPflicht ⟨2026, 2, 28⟩ false false false .nein ⟨2025, 9, 1⟩ = .nichtGeregelt
-      ∧ berichtPflicht ⟨2025, 10, 1⟩ true false false .nein ⟨2025, 9, 1⟩ = .besteht ∧ berichtPflicht ⟨2025, 10, 1⟩ false true false .nein ⟨2025, 9, 1⟩ = .besteht
-      ∧ berichtPflicht ⟨2025, 10, 1⟩ false false true .nein ⟨2025, 9, 1⟩ = .besteht ∧ berichtPflicht ⟨2025, 10, 1⟩ false false false .ja ⟨2025, 9, 1⟩ = .besteht
+      ∧ berichtPflicht ⟨2026, 3, 1⟩ false false false .nein ⟨2025, 9, 1⟩ true = .besteht ∧ berichtPflicht ⟨2026, 2, 28⟩ false false false .nein ⟨2025, 9, 1⟩ true = .nichtGeregelt
+      ∧ berichtPflicht ⟨2027, 3, 1⟩ false false false .nein ⟨2025, 9, 1⟩ false = .nichtGeregelt
+      ∧ berichtPflicht ⟨2025, 10, 1⟩ true false false .nein ⟨2025, 9, 1⟩ false = .besteht ∧ berichtPflicht ⟨2025, 10, 1⟩ false true false .nein ⟨2025, 9, 1⟩ false = .besteht
+      ∧ berichtPflicht ⟨2025, 10, 1⟩ false false true .nein ⟨2025, 9, 1⟩ false = .besteht ∧ berichtPflicht ⟨2025, 10, 1⟩ false false false .ja ⟨2025, 9, 1⟩ false = .besteht
       ∧ bewaehrungshelferVerstaendigt ⟨2026, 12, 23⟩ .ja .nein .nein .ja = .besteht
       ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .nein .nein .nein = .besteht ∧ widerrufPflicht ⟨2026, 12, 23⟩ .nein .ja .nein .nein = .besteht
       ∧ widerrufPflicht ⟨2026, 12, 23⟩ .nein .nein .nein .nein = .nichtGeregelt ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .ja .ja .nein = .nichtGeregelt
-      ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .nein .nein .ja = .nichtGeregelt ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .nein .offen .nein = .offen
-      ∧ widerrufPflicht ⟨2023, 2, 28⟩ .ja .nein .nein .nein = .nichtGeregelt := by decide
+      ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .nein .nein .ja = .ausgeschlossen ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .nein .offen .nein = .offen
+      ∧ widerrufPflicht ⟨2026, 12, 23⟩ .nein .nein .nein .ja = .nichtGeregelt ∧ widerrufPflicht ⟨2026, 12, 23⟩ .offen .nein .nein .ja = .offen
+      ∧ widerrufPflicht ⟨2026, 12, 23⟩ .ja .nein .nein .offen = .offen ∧ widerrufPflicht ⟨2023, 2, 28⟩ .ja .nein .nein .nein = .nichtGeregelt := by decide
+
+/-- § 157c Abs 3 und 4: Ungeeignet ist ausgeschlossen; offene Entscheidungsfähigkeit und Schwere reichen ein eindeutiges Nein durch. -/
+theorem stvgBehandlungWertungen :
+    behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .nein .nein .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .offen false false false .nein .ja .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .offen true true false .nein .ja .nein = .besteht
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .offen true false false .nein .ja .nein = .offen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .offen .ja .nein = .offen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false true .offen .ja .nein = .besteht
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja false false true .offen .ja .nein = .ausgeschlossen
+      ∧ behandlungAuftragen ⟨2026, 12, 23⟩ .behandlung .ja true false false .nein .offen .nein = .offen := by decide
 
 /-- Letzter Tag der Bedingung und erster Tag der Geltung. -/
 theorem stvgBedingungGrenztage :
     bedingungGilt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ false = .besteht
       ∧ bedingungGilt ⟨2028, 1, 1⟩ ⟨2029, 1, 1⟩ ⟨2028, 1, 1⟩ false = .besteht
-      ∧ behandlungAuftragen ⟨2023, 3, 1⟩ .behandlung true true false false false .ja .nein = .besteht := by decide
+      ∧ behandlungAuftragen ⟨2023, 3, 1⟩ .behandlung .ja true false false .nein .ja .nein = .besteht := by decide
 
 end AustrianLawLean.StVG.UnterbringungAbsehen

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 134 (`NOR40281236`), seit 1. November 2026, davor `NOR40203109`, § 135 (`NOR40281237`), seit 1. November 2026, davor `NOR40203110`.
 
-Nach §§ 134 und 135 geändert zum 1. November 2026 (§ 181 Abs 34): die Bezeichnung des Ministeriums und der neue § 135 Abs 4 (Vollzugsplan an das Vollzugsgericht; der frühere Abs 4 ist Abs 5). Der ältere Wortlaut des § 135 ist ab 1. Jänner 2011 gelesen; davor gibt das Modul zu Abs 4 keine Antwort. Für die übrigen Regeln rechnet das Modul den heutigen Text; wer das Ministerium früher war (Vollzugsdirektion bis 2015), ist nicht gerechnet. § 135 Abs 1 bis 3 gilt sinngemäß auch bei Strafzeit über drei Monaten (§ 153 Abs 2).
+Nach §§ 134 und 135 geändert zum 1. November 2026 (§ 181 Abs 34): die Bezeichnung des Ministeriums und der neue § 135 Abs 4 (Vollzugsplan an das Vollzugsgericht; der frühere Abs 4 ist Abs 5). Der ältere Wortlaut des § 135 ist ab 1. Jänner 2011 gelesen; davor gibt das Modul zu Abs 4 keine Antwort. Für die übrigen Regeln rechnet das Modul den heutigen Text; wer das Ministerium früher war (Vollzugsdirektion bis 2015), ist nicht gerechnet. Für Strafzeiten bis 18 Monate nennt § 153 Abs 1 den § 134 nicht; das Modul rechnet ihn für längere. § 135 Abs 1 bis 3 gilt sinngemäß auch bei Strafzeit über drei Monaten (§ 153 Abs 2). Die Funktionen nehmen die Strafzeit nicht entgegen; sie setzen voraus, dass diese Schwellen überschritten sind.
 
 Zitate:
 * **§ 134 StVG:**
@@ -35,7 +35,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (RIS). Justiz: § 134 3 Treffer, § 135 0. VwGH § 134 14 Rechtssätze (alle gesehen, die einschlägigen unten), VfGH § 134 2 Rechtssätze. Entscheidungstexte nicht durchsucht.
+Abgefragt am 23. Dezember 2026 (RIS). Justiz: § 134 3 Treffer, § 135 0. VwGH § 134 14 Rechtssätze (alle gesehen, die einschlägigen unten), VfGH § 134 2 Rechtssätze. Am 24. Dezember 2026 Entscheidungstexte zu ‚§ 134 StVG‘: Justiz 29 Treffer (nicht einzeln gelesen; die Anzeige nennt Entscheidungen des OLG Wien zu Verfahren nach §§ 121a, 121b); VwGH und VfGH nicht durchsucht.
 * **§ 134, VfGH B681/91:** Aus dem StVG ergibt sich kein Recht, in einer bestimmten Anstalt angehalten zu werden.
 * **§ 134 Abs 6, VwGH 2008/06/0013 und 2005/06/0218:** Bei einer amtswegigen Änderung des Vollzugsortes besteht kein subjektives Recht des Gefangenen.
 * **§ 134 mit § 10 Abs 1 Z 2, VwGH 2001/20/0666, 2003/20/0275, 2003/20/0222, 95/20/0750:** Begehrt der Gefangene aus dem Grund des § 10 Abs 1 Z 2 eine Änderung, macht er ein subjektives Recht geltend; darüber ist mit Bescheid zu entscheiden (zum älteren Behördenaufbau).
@@ -46,9 +46,9 @@ Abgefragt am 23. Dezember 2026 (RIS). Justiz: § 134 3 Treffer, § 135 0. VwGH �
 
 ## Spannungen
 
-### Änderung des Vollzugsortes ohne Bescheid (`rspr-vereinzelt`)
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-§ 134 Abs 6 Satz 1 lässt Änderungen ohne förmliches Verfahren und ohne Bescheid anordnen; der VwGH (VwGH 2001/20/0666 und frühere) verlangt für ein Ansuchen des Gefangenen nach § 10 Abs 1 Z 2 einen Bescheid. Beides widerspricht sich nicht, weil Abs 6 die Anordnung der Behörde meint: Das Modell rechnet beide Fälle getrennt (`bescheidUeberOrtsaenderung`).
+* **Änderung des Vollzugsortes ohne Bescheid:** § 134 Abs 6 Satz 1 lässt Änderungen ohne förmliches Verfahren und ohne Bescheid anordnen; der VwGH verlangt für ein Ansuchen des Gefangenen nach § 10 Abs 1 Z 2 einen Bescheid (siehe ‚Rechtsprechung‘). Beides widerspricht sich nicht, weil Abs 6 die Anordnung der Behörde meint; das Modell rechnet beide Fälle getrennt (`bescheidUeberOrtsaenderung`).
 
 ## Befunde
 
@@ -77,13 +77,15 @@ open AustrianLawLean.StVG.PflichtenGefangener (Folge)
 open AustrianLawLean.StVG.Geltung
 
 /-- § 134 Abs 1: Wurde innerhalb von sechs Wochen (42 Tagen) nach der Aufnahme bestimmt? Am rechnerischen Ende rechtzeitig, nach dem verschobenen Ende verspätet,
-    dazwischen offen.
+    dazwischen offen. Keine Antwort bei Daten vor dem 1. Jänner 2000.
 @key p134/abs1 -/
-def klassifizierungRechtzeitig (k : Fristkalender) (aufnahme bestimmung : Datum) : Wertung :=
-  let ende := Datum.toTag aufnahme + 42
-  if Datum.toTag bestimmung ≤ ende then .ja
-  else if Datum.toTag bestimmung ≤ Regel.avg33.verschiebe k true ende then .offen
-  else .nein
+def klassifizierungRechtzeitig (k : Fristkalender) (aufnahme bestimmung : Datum) : Option Wertung :=
+  if !tageRechenbar [aufnahme, bestimmung] then none
+  else
+    let ende := Datum.toTag aufnahme + 42
+    some (if Datum.toTag bestimmung ≤ ende then .ja
+    else if Datum.toTag bestimmung ≤ Regel.avg33.verschiebe k true ende then .offen
+    else .nein)
 
 /-- § 134 Abs 3 Satz 1: Zur Vorbereitung der Entscheidung sind die notwendigen Erhebungen zu pflegen.
 @key p134/abs3/satz1 -/
@@ -109,6 +111,11 @@ def anstaltsleiterVerstaendigen (klassifiziert : Bool) : Folge := Folge.angeordn
 @key p134/abs5/satz2 -/
 def gefangenenInformieren (betrifftUnmittelbarAnschliessendenVollzug : Bool) : Folge :=
   if betrifftUnmittelbarAnschliessendenVollzug then .besteht else .nichtGeregelt
+
+/-- § 134 Abs 5 Satz 2: Der Gefangene ist in die zur Durchführung des weiteren Vollzuges zuständige Anstalt zu überstellen (nach der Klassifizierung, wenn er dort noch nicht ist).
+@key p134/abs5/satz2 -/
+def inZustaendigeAnstaltUeberstellen (klassifiziert bereitsInZustaendigerAnstalt : Bool) : Folge :=
+  Folge.angeordnet (Wertung.ofBool (klassifiziert && !bereitsInZustaendigerAnstalt))
 
 /-- § 134 Abs 6 Satz 1: Erscheint später eine andere Anstalt, Form oder andere Grundsätze erforderlich, hat das Ministerium die Änderung anzuordnen.
 @key p134/abs6/satz1 -/
@@ -182,9 +189,14 @@ def planAnVollzugsgericht (tag : Datum) (vollzugsplanOderAnpassung : Bool) : Opt
 
 /-- Aufnahme am 1. Oktober 2026 (Donnerstag): 42 Tage enden am 12. November. -/
 theorem stvgKlassifizierungFrist :
-    klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 1⟩ ⟨2026, 11, 12⟩ = .ja ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 1⟩ ⟨2026, 11, 13⟩ = .nein
-      ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 3⟩ ⟨2026, 11, 14⟩ = .ja ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 3⟩ ⟨2026, 11, 16⟩ = .offen
-      ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 3⟩ ⟨2026, 11, 17⟩ = .nein := by decide
+    klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 1⟩ ⟨2026, 11, 12⟩ = some .ja ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 1⟩ ⟨2026, 11, 13⟩ = some .nein
+      ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 3⟩ ⟨2026, 11, 14⟩ = some .ja ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 3⟩ ⟨2026, 11, 16⟩ = some .offen
+      ∧ klassifizierungRechtzeitig kalender2026 ⟨2026, 10, 3⟩ ⟨2026, 11, 17⟩ = some .nein := by decide
+
+/-- Vor dem 1. Jänner 2000 keine Antwort. -/
+theorem stvgKlassifizierungVorZweitausend :
+    klassifizierungRechtzeitig kalender2026 ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = none ∧ klassifizierungRechtzeitig kalender2026 ⟨2000, 1, 1⟩ ⟨2000, 1, 5⟩ = some .ja
+      ∧ klassifizierungRechtzeitig kalender2026 ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ = none := by decide
 
 /-- § 134 Abs 3 bis 6. -/
 theorem stvgKlassifizierungAenderung :
@@ -194,6 +206,8 @@ theorem stvgKlassifizierungAenderung :
       ∧ gutachtenMitVorschlaegen true = .besteht ∧ gutachtenMitVorschlaegen false = .nichtGeregelt
       ∧ anstaltsleiterVerstaendigen true = .besteht ∧ anstaltsleiterVerstaendigen false = .nichtGeregelt
       ∧ gefangenenInformieren true = .besteht ∧ gefangenenInformieren false = .nichtGeregelt
+      ∧ inZustaendigeAnstaltUeberstellen true false = .besteht ∧ inZustaendigeAnstaltUeberstellen true true = .nichtGeregelt
+      ∧ inZustaendigeAnstaltUeberstellen false false = .nichtGeregelt
       ∧ aenderungAnordnen .ja = .besteht ∧ aenderungAnordnen .nein = .nichtGeregelt ∧ aenderungAnordnen .offen = .offen
       ∧ erhebungenBeiAenderung true = .besteht
       ∧ bescheidUeberOrtsaenderung true false = .ausgeschlossen ∧ bescheidUeberOrtsaenderung true true = .besteht
@@ -216,7 +230,7 @@ theorem stvgVollzugsplanGenehmigung :
 
 /-- Sechs Wochen enden am Karfreitag; der erste gelesene Tag des § 135. -/
 theorem stvgKlassifizierungKarfreitag :
-    klassifizierungRechtzeitig kalender2026 ⟨2026, 2, 20⟩ ⟨2026, 4, 7⟩ = .offen
+    klassifizierungRechtzeitig kalender2026 ⟨2026, 2, 20⟩ ⟨2026, 4, 7⟩ = some .offen
       ∧ planAnVollzugsgericht ⟨2011, 1, 1⟩ true = some .nichtGeregelt := by decide
 
 end AustrianLawLean.StVG.Klassifizierung

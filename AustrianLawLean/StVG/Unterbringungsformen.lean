@@ -48,7 +48,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (RIS). Justiz: §§ 123 bis 128 je 0 Treffer, § 129 1 Treffer. VwGH und VfGH nur Rechtssätze zu §§ 124 und 125 (VwGH je 5, VfGH 1 zu § 124, 0 zu § 125); Entscheidungstexte nicht durchsucht.
+Abgefragt am 23. und 24. Dezember 2026 (RIS). Rechtssätze: Justiz §§ 123 bis 128 je 0 Treffer, § 129 1 Treffer; VwGH zu §§ 124 und 125 je 5, VfGH 1 zu § 124, 0 zu § 125. Entscheidungstexte zu ‚§ 125 StVG‘: Justiz 3, VwGH 3, VfGH 0 Treffer; zu den anderen Bestimmungen nicht durchsucht. Gelesen:
+* **§ 125, VwGH 92/01/0554 (16. September 1992):** Die Beschwerde gegen die mündliche Anordnung, die Einzelhaft fortzusetzen, wurde zurückgewiesen (kein Bescheid); für die Regeln hier folgt daraus nichts.
+* **§ 125 mit § 103 Abs 2 Z 1a, OLG Wien 32Bs249/23m (26. Februar 2024):** Ein Beschluss über eine Einzelhaft wurde aufgehoben und zurückverwiesen; über Einzelhaft gegen den Willen für mehr als vier Wochen entscheidet danach das Vollzugsgericht (§ 16 Abs 1 und 2 Z 7).
 * **§ 124 Abs 1 und 4, VwGH 2009/06/0083 (ECLI:AT:VWGH:2010:2009060083.X02):** Ein Recht auf Einzelunterbringung bei Nacht besteht »nur im Rahmen der bestehenden Einrichtungen der Justizanstalt und ihrer organisatorischen Möglichkeiten«.
 * **§ 124 Abs 3, VwGH 2009/06/0083 (ECLI:AT:VWGH:2010:2009060083.X01):** Ruhe für Studium und Dissertation ist kein Grund für die Einzelunterbringung bei Tag.
 * **§ 124 Abs 1, VwGH 2007/06/0069:** Gemeinschaft heißt jedenfalls zwei weitere Gefangene; auch solche unter einer Sicherheitsmaßnahme zählen als andere (nicht gerechnet).
@@ -68,7 +70,7 @@ Abgefragt am 23. Dezember 2026 (RIS). Justiz: §§ 123 bis 128 je 0 Treffer, § 
 * **Einzelhaft hat zwei Grenzen (`stvgEinzelhaftGrenzen`):** Gegen den Willen braucht es über vier Wochen eine Anordnung des Vollzugsgerichts; über sechs Monate nur mit Verlangen und Zustimmung des Anstaltsarztes.
 * **Erstvollzug (`stvgErstvollzugTrennung`):** Bei einer Strafzeit über drei Jahre kann mit Zustimmung von der Trennung abgesehen werden; andere Gründe regeln Abs 2 und 4.
 
-**Annahmen:** Tatfragen sind Eingaben. Die Zuständigkeit des Vollzugsgerichts für die Einzelhaft rechnet `StVG.Vollzugsgericht.gerichtBeiEinzelhaft` (mehr als 28 Tage). ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
+**Annahmen:** Tatfragen sind Eingaben. Die Zuständigkeit des Vollzugsgerichts für die Einzelhaft rechnet `StVG.Vollzugsgericht.gerichtBeiEinzelhaft` (mehr als 28 Tage). Die Tageszählung beginnt am 1. Jänner 2000; für frühere Daten gibt es keine Antwort. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
 
 ## Nicht modelliert
 
@@ -137,9 +139,11 @@ def taeglichAufsuchen (beiTagEinzeln beiNachtEinzeln erhaeltBesuch : Bool) : Fol
   Folge.angeordnet (Wertung.ofBool (beiTagEinzeln && beiNachtEinzeln && !erhaeltBesuch))
 
 /-- Die Einzelhaft dauert am Tag `tag` über vier Wochen hinaus? Beide Zählungen (mit und ohne den Beginntag) über `gerichtBeiEinzelhaft`; stimmen sie nicht überein, offen. -/
-def ueberVierWochen (beginn tag : Datum) : Wertung :=
-  let d := Datum.toTag tag - Datum.toTag beginn
-  if gerichtBeiEinzelhaft d true then .ja else if gerichtBeiEinzelhaft (d + 1) true then .offen else .nein
+def ueberVierWochen (beginn tag : Datum) : Option Wertung :=
+  if !tageRechenbar [beginn, tag] then none
+  else
+    let d := Datum.toTag tag - Datum.toTag beginn
+    some (if gerichtBeiEinzelhaft d true then .ja else if gerichtBeiEinzelhaft (d + 1) true then .offen else .nein)
 
 /-- Die Einzelhaft dauert über sechs Monate hinaus? Am selben Tag des sechsten Folgemonats offen (Zählung). -/
 def ueberSechsMonate (beginn tag : Datum) : Wertung :=
@@ -149,12 +153,13 @@ def ueberSechsMonate (beginn tag : Datum) : Wertung :=
     gegen den Willen über vier Wochen nur auf Anordnung des Vollzugsgerichts, soweit deren Dauer reicht. ‚nichtAusgeschlossen‘ heißt: diese Grenzen stehen nicht entgegen.
 @key p125/abs2/satz1
 @key p125/abs2/satz3 -/
-def fortsetzungZulaessig (beginn tag : Datum) (gegenWillen verlangtSelbst anstaltsarztStimmtZu : Bool) (anordnungBis : Option Datum) : Folge :=
+def fortsetzungZulaessig (beginn tag : Datum) (gegenWillen verlangtSelbst anstaltsarztStimmtZu : Bool) (anordnungBis : Option Datum) : Option Folge :=
+  (ueberVierWochen beginn tag).map fun ueber =>
   let sechs := Wertung.und (ueberSechsMonate beginn tag) (Wertung.ofBool (!(verlangtSelbst && anstaltsarztStimmtZu && !gegenWillen)))
   let gedeckt := match anordnungBis with
     | some bis => Datum.le tag bis
     | none => false
-  let vier := Wertung.und (ueberVierWochen beginn tag) (Wertung.ofBool (gegenWillen && !gedeckt))
+  let vier := Wertung.und ueber (Wertung.ofBool (gegenWillen && !gedeckt))
   match Wertung.oder sechs vier with
   | .ja => .ausgeschlossen
   | .nein => .nichtAusgeschlossen
@@ -234,7 +239,7 @@ def aufnahmeVorbestrafterInErstvollzug (hatBereitsVerbuesst : Bool) (vertretbar 
   match schaedlicherEinflussZuBefuerchten with
   | .ja => .ausgeschlossen
   | s =>
-    if !hatBereitsVerbuesst then .nichtGeregelt
+    if !hatBereitsVerbuesst then (match s with | .offen => .offen | _ => .nichtGeregelt)
     else Folge.wenn (Wertung.und (Wertung.nicht s) (Wertung.und vertretbar foerdertZweck))
 
 /-! ## § 128: Fahrlässigkeit -/
@@ -265,6 +270,11 @@ def unfallverhuetungsUnterricht (fahrlaessigGegenLeibOderLeben : Bool) (verwaltu
   Folge.angeordnet (Wertung.und (Wertung.ofBool fahrlaessigGegenLeibOderLeben)
     (Wertung.und (Wertung.nicht verwaltungsgrundsaetzeWiderspruch) (Wertung.nicht (fahrlaessigRegelnAusgeschlossen frueherVorsatzSchuldsprueche schaedlicherEinfluss))))
 
+/-- § 128 Abs 1 Satz 2: ‚§ 127 Abs 2 gilt dem Sinne nach‘, also auch sein Satz 2 über den gelockerten Vollzug.
+@key p128/abs1/satz2 -/
+def fahrlaessigAbsehenImGelockertenVollzug (tag : Datum) (gelockert : Bool) (trennungNachEinrichtungenMoeglich : Wertung) : Option Folge :=
+  absehenImGelockertenVollzug tag gelockert trennungNachEinrichtungenMoeglich
+
 /-! ## § 129: psychische Besonderheiten -/
 
 /-- § 129 Satz 1: Wer sich wegen psychischer Besonderheiten nicht für den allgemeinen Vollzug eignet, ist getrennt zu verwahren und entsprechend zu betreuen (unbeschadet § 133).
@@ -275,6 +285,11 @@ def besondereVerwahrung (nichtFuerAllgemeinenVollzugGeeignet : Wertung) : Folge 
 @key p129/t1/satz2 -/
 def besondereVerwahrungAbsehen (tag : Datum) (a : Anlass) (trennungNachEinrichtungenMoeglich : Wertung) : Option Folge :=
   absehenBeiAnlass tag a trennungNachEinrichtungenMoeglich
+
+/-- § 129 Satz 2: ‚§ 127 Abs 2 gilt dem Sinne nach‘, also auch sein Satz 2 über den gelockerten Vollzug.
+@key p129/t1/satz2 -/
+def besondereVerwahrungAbsehenImGelockertenVollzug (tag : Datum) (gelockert : Bool) (trennungNachEinrichtungenMoeglich : Wertung) : Option Folge :=
+  absehenImGelockertenVollzug tag gelockert trennungNachEinrichtungenMoeglich
 
 /-- § 129 Satz 3 und 4: Würde der regelmäßige Vollzug schaden, ordnet der Anstaltsleiter angepasste Abweichungen an; eingeräumte Rechte dürfen nicht beeinträchtigt werden.
 @key p129/t1/satz3
@@ -298,24 +313,24 @@ theorem stvgNachtunterbringung :
 theorem stvgEinzelhaftVierWochen :
     taeglichAufsuchen true true false = .besteht ∧ taeglichAufsuchen true true true = .nichtGeregelt
       ∧ taeglichAufsuchen false true false = .nichtGeregelt ∧ taeglichAufsuchen true false false = .nichtGeregelt
-      ∧ ueberVierWochen ⟨2026, 9, 1⟩ ⟨2026, 9, 28⟩ = .nein ∧ ueberVierWochen ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = .offen
-      ∧ ueberVierWochen ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ = .ja
-      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 28⟩ true false false none = .nichtAusgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ true false false none = .offen
-      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false none = .ausgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false (some ⟨2026, 10, 5⟩) = .nichtAusgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 6⟩ true false false (some ⟨2026, 10, 5⟩) = .ausgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ false false false none = .nichtAusgeschlossen := by decide
+      ∧ ueberVierWochen ⟨2026, 9, 1⟩ ⟨2026, 9, 28⟩ = some .nein ∧ ueberVierWochen ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ = some .offen
+      ∧ ueberVierWochen ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ = some .ja
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 28⟩ true false false none = some .nichtAusgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ true false false none = some .offen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false none = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false (some ⟨2026, 10, 5⟩) = some .nichtAusgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 6⟩ true false false (some ⟨2026, 10, 5⟩) = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ false false false none = some .nichtAusgeschlossen := by decide
 
 /-- Einzelhaft über sechs Monate: nur auf Verlangen und mit Zustimmung des Anstaltsarztes, und nicht gegen den Willen. -/
 theorem stvgEinzelhaftGrenzen :
     ueberSechsMonate ⟨2026, 1, 15⟩ ⟨2026, 7, 14⟩ = .nein ∧ ueberSechsMonate ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ = .offen
       ∧ ueberSechsMonate ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = .ja
-      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false true true none = .nichtAusgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false false true none = .ausgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false true false none = .ausgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ true true true (some ⟨2026, 8, 1⟩) = .ausgeschlossen
-      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ false false false none = .offen
+      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false true true none = some .nichtAusgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false false true none = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ false true false none = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ true true true (some ⟨2026, 8, 1⟩) = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ false false false none = some .offen
       ∧ anordnungDurchVollzugsgericht true = .besteht ∧ anordnungDurchVollzugsgericht false = .nichtGeregelt
       ∧ dauerBestimmen true = .besteht ∧ dauerBestimmen false = .nichtGeregelt := by decide
 
@@ -327,6 +342,7 @@ theorem stvgErstvollzugTrennung :
       ∧ aufnahmeVorbestrafterInErstvollzug true .ja .ja .nein = .besteht ∧ aufnahmeVorbestrafterInErstvollzug true .nein .ja .nein = .ausgeschlossen
       ∧ aufnahmeVorbestrafterInErstvollzug true .ja .nein .nein = .ausgeschlossen ∧ aufnahmeVorbestrafterInErstvollzug true .ja .ja .ja = .ausgeschlossen
       ∧ aufnahmeVorbestrafterInErstvollzug true .ja .ja .offen = .offen ∧ aufnahmeVorbestrafterInErstvollzug false .ja .ja .nein = .nichtGeregelt
+      ∧ aufnahmeVorbestrafterInErstvollzug false .ja .ja .offen = .offen ∧ aufnahmeVorbestrafterInErstvollzug false .ja .ja .ja = .ausgeschlossen
       ∧ vermehrtErzieherischBetreuen true .ja = .besteht ∧ vermehrtErzieherischBetreuen false .ja = .nichtGeregelt := by decide
 
 /-- § 127 Abs 2 und 2a: Wortlaut vor und ab dem 1. November 2026. -/
@@ -358,5 +374,21 @@ theorem stvgPsychischeBesonderheiten :
 /-- Der erste gelesene Tag des § 127. -/
 theorem stvgTrennungErsterTag :
     absehenBeiAnlass ⟨2011, 1, 1⟩ .arbeit .nein = some .besteht := by decide
+
+/-- § 128 Abs 1 Satz 2 und § 129 Satz 2: Auch der gelockerte Vollzug (§ 127 Abs 2 Satz 2) gilt sinngemäß. -/
+theorem stvgGelockerterVollzugSinngemaess :
+    fahrlaessigAbsehenImGelockertenVollzug ⟨2026, 12, 23⟩ true .nein = some .besteht
+      ∧ fahrlaessigAbsehenImGelockertenVollzug ⟨2026, 12, 23⟩ true .ja = some .offen
+      ∧ fahrlaessigAbsehenImGelockertenVollzug ⟨2026, 12, 23⟩ false .nein = some .nichtGeregelt
+      ∧ fahrlaessigAbsehenImGelockertenVollzug ⟨2010, 12, 31⟩ true .nein = none
+      ∧ besondereVerwahrungAbsehenImGelockertenVollzug ⟨2026, 12, 23⟩ true .nein = some .besteht
+      ∧ besondereVerwahrungAbsehenImGelockertenVollzug ⟨2026, 12, 23⟩ false .nein = some .nichtGeregelt
+      ∧ besondereVerwahrungAbsehenImGelockertenVollzug ⟨2010, 12, 31⟩ true .nein = none := by decide
+
+/-- Einzelhaft vor dem 1. Jänner 2000: keine Antwort; ab diesem Tag wieder. -/
+theorem stvgEinzelhaftVorZweitausend :
+    ueberVierWochen ⟨1999, 12, 1⟩ ⟨2000, 1, 5⟩ = none ∧ fortsetzungZulaessig ⟨1999, 12, 1⟩ ⟨2000, 1, 5⟩ true false false none = none
+      ∧ fortsetzungZulaessig ⟨2000, 1, 1⟩ ⟨2000, 2, 5⟩ true false false none = some .ausgeschlossen
+      ∧ ueberVierWochen ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ = none := by decide
 
 end AustrianLawLean.StVG.Unterbringungsformen
