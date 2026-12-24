@@ -7,6 +7,7 @@ import AustrianLawLean.ABGB.AdoptionEnde
 import AustrianLawLean.ABGB.AdoptionWirkung
 import AustrianLawLean.ABGB.Afterpfand
 import AustrianLawLean.ABGB.AnerkenntnisUnwirksam
+import AustrianLawLean.ABGB.Angehoerigenbuergschaft
 import AustrianLawLean.ABGB.AngeldReugeld
 import AustrianLawLean.ABGB.Anweisung
 import AustrianLawLean.ABGB.Aufrechnung
@@ -1494,6 +1495,7 @@ import AustrianLawLean.Fragen.Alleinerziehende
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
 import AustrianLawLean.Fragen.Amtshaftung
+import AustrianLawLean.Fragen.Angehoerigenbuergschaft
 import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.ArbeitgebererklaerungAllaussagen
 import AustrianLawLean.Fragen.Arbeitnehmerschutz
