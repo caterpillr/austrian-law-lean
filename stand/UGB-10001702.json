@@ -7214,6 +7214,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/UGB/UebergangHandelsrechtsaenderung.lean",
         "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
       ]
     },
@@ -8179,6 +8180,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/UGB/UebergangStichtage906.lean",
         "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
       ],
       "notiz": "Abs 14: § 739a ab 1. 1. 2007; nur zitiert"
@@ -9206,6 +9208,435 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/UGB/SeeversicherungNachweis.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "885",
+      "dokumentnummer": "NOR12022422",
+      "hash": "sha256:f4c15fe54be70aa2dae3e950691b2f69ab1794557ea94e6fa342c3d94f77786c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungFremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "886",
+      "dokumentnummer": "NOR12022423",
+      "hash": "sha256:ce5e3b226c6e574f2e8e408f8e63b1dbeac31108f6926436af507a836fcc90b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungFremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "887",
+      "dokumentnummer": "NOR12022424",
+      "hash": "sha256:1dbe26af0553b93be9b12d9e6da50fd502e5d5f6fa8510305f4c1944c82c2d9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungFremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "888",
+      "dokumentnummer": "NOR40120187",
+      "hash": "sha256:bfae7a0f40eee8214cf265b9fb11aa29b2e833ae1a166e826e3187656ca873a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungFremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "889",
+      "dokumentnummer": "NOR40120188",
+      "hash": "sha256:c81252d21249f696bfbe6b8ca7d8568e47a36b0d0d796f5f640de5b00439d1d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungFremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "890",
+      "dokumentnummer": "NOR12022427",
+      "hash": "sha256:1e7036b00b777798cc2ddeb9579a116173d39cba96743153040d219b1dc1469c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungFremdeRechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "891",
+      "dokumentnummer": "NOR12022428",
+      "hash": "sha256:da53c85ddcfa78ac0d9a89b828138fada743a8323bb7bf39d5d044ef68cd2fa0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbtretungZahlung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "892",
+      "dokumentnummer": "NOR12022429",
+      "hash": "sha256:aba7c3f7f4a6f35a8f2dbaed78fda7fb27c3493472125c4e5007746e38546c3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbtretungZahlung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "893",
+      "dokumentnummer": "NOR12022430",
+      "hash": "sha256:bea393907e70e274ff47290aa2a627096939df4d873fc006edd0944b1f144311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbtretungZahlung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "894",
+      "dokumentnummer": "NOR12022431",
+      "hash": "sha256:4d10516980d5b26e2094e30ee4a4f376b40141f37e19005ca9837be7ba09c1cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungRistorno.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "895",
+      "dokumentnummer": "NOR12022432",
+      "hash": "sha256:65425408aa55d72fe3b8f060a523b42d39f27a879f04a2aab02c60b76e34b649",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungRistorno.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "896",
+      "dokumentnummer": "NOR12022433",
+      "hash": "sha256:3969d7c78bc2c582b42051ba7f24439e0118e8c20846e299a743e5399c727a76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungRistorno.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "897",
+      "dokumentnummer": "NOR12022434",
+      "hash": "sha256:d69ad92dd44cc03679c9c4c2b4ca3a15334b92c957ae13d878028156bb7dd433",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungRistorno.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "898",
+      "dokumentnummer": "NOR12022435",
+      "hash": "sha256:d0138aa87d95f7cc02f5d664285cf51532af5b208d03b12510883a9dd283424d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "899",
+      "dokumentnummer": "NOR12022436",
+      "hash": "sha256:8afcaf0804174315e813f2e961e5f784dfe509df16c04746fe5e2267d4c05d96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "900",
+      "dokumentnummer": "NOR12022437",
+      "hash": "sha256:2fe3c2500f2430c48d6bae0ffe133ac7c18ba1264508baae9f87793fb22c30d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungEndeVeraeusserung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "901",
+      "dokumentnummer": "NOR12022438",
+      "hash": "sha256:b3503e4a81e3289906fb4fc93f1766b2501278e134c3e7c720f2fc780cda7261",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeerechtVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "902",
+      "dokumentnummer": "NOR12022439",
+      "hash": "sha256:0b79f8cb7a6a86a9d9bb7068b6762d5c6a73d6721fd4c9ba11a3b104ff48b683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeerechtVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "903",
+      "dokumentnummer": "NOR12022440",
+      "hash": "sha256:fa462913e7f04c4fef2466dd5b78411d5a352e9b4e71a2f5a7d43feb74d77070",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeerechtVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "904",
+      "dokumentnummer": "NOR12022441",
+      "hash": "sha256:2cb4408fcf58a290fc88ea44d8035568c1a1f380b4cad7c7fc8628799027c4fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeerechtVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "905",
+      "dokumentnummer": "NOR12022442",
+      "hash": "sha256:388cdf7102c5a6132788299bc50fccd913c0a112a6e668bec19ee8315eab21e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeerechtVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "908",
+      "dokumentnummer": "NOR40275592",
+      "hash": "sha256:21705f30229d1294b1fd6dc247539c36ef6fe85d1d4cc46098e9ee4b0be92ad5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "909",
+      "dokumentnummer": "NOR40167732",
+      "hash": "sha256:f832d054c6a486719607bf7c9b46c938414b304ca7bbd404206ab4939336180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40034183",
+      "hash": "sha256:7ea909960808560c480237d0aac7b51922c0f4c2e026a30a51c135e005f8e219",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 2 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40046953",
+      "hash": "sha256:46e2b48f83e2e993a3e3e0725b9546452eb1b6bb6824cf6b14528bb31aadf2b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 8 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40061614",
+      "hash": "sha256:54bc8d262b1d2502599befe7d75d8bd05610a6fb84e6228c03b006c2c1d2d24f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 11 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40098027",
+      "hash": "sha256:81cc2012efa42ab83a3b4d93a31d1088dc2be03066537eddcbd92b12ff3ce7c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40114069",
+      "hash": "sha256:08ff52bf772dcc18efb0e8477621ec6a62b900dbbad4beca6310ba3137f35493",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 11 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40109011",
+      "hash": "sha256:8d54458442502ffb73f4d349d662270dfaf11d5869285c1e9585800bbb3ffc46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40148649",
+      "hash": "sha256:4d76902bc5ef6df875b7a9482fdde783a8c7ccf735a0c7862c5a17f65f210fc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40195736",
+      "hash": "sha256:0e21ad11d3319cd4b2516657c9da5b16a082d75be741dcb83d9e988c769b6b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40200914",
+      "hash": "sha256:5ea8c58c697877f1386b5f605aafbc7d71d10351ad97c8c3e1ee9f7d2e83832a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40276910",
+      "hash": "sha256:f958254671252f965a0590aa9156516e40a1171167fd0c2018b23836dfa60dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
       ]
     },
     {

@@ -3,6 +3,7 @@ import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.UGB.UebergangHandelsrechtsaenderung
 
 /-!
 # Fragen: Gesellschaften, Verein, AG, Genossenschaft
@@ -96,5 +97,15 @@ open GenG.Genossenschaft in
 theorem frage_revision :
     revisionsabstand 45 false = 1 ∧ revisionsabstand 12 false = 2 := by
   decide
+
+/-! ## Dürfen wir „OHG“ im Namen behalten? -/
+
+open UGB.UebergangHandelsrechtsaenderung in
+/-- **Frage:** Unsere offene Handelsgesellschaft mit Sitz in Österreich führte am 1. Jänner 2007 „OHG“ in der Firma. Dürfen wir „OHG“ im Namen behalten?
+    **Antwort:** Ja, Sie dürfen „OHG“ weiterführen. Die Gesellschaft gilt seit 2007 als offene Gesellschaft. Haftet in ihr keine natürliche Person unbeschränkt, muss die Firma darauf zusätzlich hinweisen (§ 19 Abs 2 UGB; OGH 6Ob132/07s). Für Gesellschaften, die den Zusatz damals nicht führten, sagt diese Regel nichts. -/
+theorem frage_ohg_behalten :
+    darfOhgBeibehalten .ja .ja = .ja ∧ alsNeueRechtsform .ohg ⟨2005, 1, 1⟩ = some .og ∧
+    rechtsformzusatzPflicht ⟨2005, 1, 1⟩ .ja .ja .ja ⟨2026, 1, 1⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Gesellschaften

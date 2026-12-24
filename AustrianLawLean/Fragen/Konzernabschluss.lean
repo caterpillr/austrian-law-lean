@@ -1,4 +1,5 @@
 import AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen
+import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
 
 /-!
 # Fragen: Konzernabschluss (Minderheitsschwellen, Größenschwellen, Stufe der Befreiung)
@@ -37,5 +38,17 @@ open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.Konzernabsc
 theorem frage_ausreisserjahr :
     wirksamBefreit true true false = true ∧ wirksamBefreit (wirksamBefreit true true false) false true = true := by
   decide
+
+/-! ## Müssen wir einen Nachhaltigkeitsbericht erstellen? -/
+
+open UGB.UebergangNachhaltigkeitsbericht in
+/-- **Frage:** Unser österreichisches Unternehmen (Kapitalgesellschaft) hat 600 Millionen Euro Umsatz und 800 Arbeitnehmer. Müssen wir für das Geschäftsjahr 2026 (Abschlussstichtag 31. Dezember 2026) einen Nachhaltigkeitsbericht nach neuem Recht erstellen?
+    **Antwort:** Nein, nach neuem Recht nicht: Sie beschäftigen nicht mehr als 1000 Arbeitnehmer, Sie können die neuen Regeln aber freiwillig anwenden. Die neue Pflicht zum eigenen Bericht trifft nur große Unternehmen von öffentlichem Interesse (im Kern börsenotierte Unternehmen, Banken und Versicherungen), und auch sie erst, wenn der Umsatz über 450 Millionen Euro liegt und mehr als 1000 Arbeitnehmer beschäftigt sind. Für einen Konzern gelten dieselben Schwellen für die Gruppe, eine Tochter kann durch den Bericht der Mutter befreit sein, und für Banken und Versicherungen gelten zusätzlich eigene Gesetze. Ob Sie nach dem bisherigen Recht berichten müssen, ist gesondert zu prüfen. -/
+theorem frage_nachhaltigkeitsbericht :
+    einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 800 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .nein = .nein ∧
+    einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .nein = .ja ∧
+    einzelberichtPflichtNeu ⟨false, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .nein = .nein ∧
+    einzelberichtPflichtNeu ⟨true, false, false, false, false⟩ { bilanzsumme := 400000000, umsatz := 600000000, arbeitnehmer := 1001 } ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ .ja = .nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Konzernabschluss
