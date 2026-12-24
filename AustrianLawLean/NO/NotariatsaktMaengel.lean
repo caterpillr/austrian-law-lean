@@ -381,6 +381,8 @@ theorem no_akt_beispiele :
     urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugen57 := [({ musterZeuge68 with alter := 17 }, false)] } = some .verloren ∧
     urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugen57 := [({ musterZeuge68 with verstehtSprache := false }, false)] } = some .verloren ∧
     urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugen57 := [({ musterZeuge68 with verstehtSprache := false }, true)] } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with notwendigeMitwirkende := [.zeugen] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with notwendigeMitwirkende := [.zeugen], unterschriebeneMitwirkende := [.zeugen] } = some .dadurchNichtBeruehrt ∧
     urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with lagen := [.gehoerlos true] } = some .verloren ∧
     urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with lagen := [.gehoerlos true], erfuellt59 := [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .selbstLesenUndBestaetigenVorUnterschrift] } = some .dadurchNichtBeruehrt ∧
     urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with fremdsprache62 := some (false, gerichtsdolmetsch, true) } = some .verloren := by decide

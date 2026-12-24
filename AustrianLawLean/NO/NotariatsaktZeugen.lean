@@ -254,6 +254,12 @@ theorem no_blind_liest_nicht :
     erfordernisse ⟨2024, 7, 18⟩ false [.gehoerlos false, .sprachbehindert false] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .vertrauensperson 2, .gebaerdenspracheGeprueftUndAngefuehrt] ∧
     erfordernisse ⟨2026, 12, 24⟩ false [.gehoerlos false, .sprachbehindert false] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .vertrauensperson 1, .gebaerdenspracheGeprueftUndAngefuehrt] := by decide
 
+theorem no_blind_zweite_lage :
+    erfordernisse ⟨2024, 7, 18⟩ false [.blind, .gehoerlos true] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .vertrauensperson 1, .gebaerdenspracheGeprueftUndAngefuehrt] ∧
+    erfordernisse ⟨2026, 12, 24⟩ false [.blind, .hochgradigHoerbehindert true] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .vertrauensperson 1, .gebaerdenspracheGeprueftUndAngefuehrt] ∧ erfordernisse ⟨2024, 7, 18⟩ false [.blind, .hochgradigHoerbehindert true] = none ∧
+    erfordernisse ⟨2026, 12, 24⟩ false [.blind, .sprachbehindert true] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .vertrauensperson 1, .gebaerdenspracheGeprueftUndAngefuehrt] ∧
+    erfordernisse ⟨2024, 7, 18⟩ false [.blind, .sprachbehindert true] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .vertrauensperson 2, .gebaerdenspracheGeprueftUndAngefuehrt] := by decide
+
 /-- Die gewählte Lesart zu § 60 Abs 4: bei der lesekundigen gehörlosen Person wird die Gebärdensprache nicht geprüft. -/
 theorem no_gebaerdensprache_lesart :
     (erfordernisse ⟨2026, 12, 24⟩ false [.gehoerlos true]).map (·.contains .gebaerdenspracheGeprueftUndAngefuehrt) = some false ∧

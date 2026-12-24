@@ -174,3 +174,58 @@ Nicht gemacht.
 * Kundmachungstexte BGBl I 62/2026 und 93/2024 nicht gesondert gelesen (nur § 189 und RIS-Daten).
 * Verhältnis der §§ 87a ff zu §§ 352 ff EO und zur gerichtlichen freiwilligen Versteigerung.
 * §§ 884, 886 ABGB zur Umdeutung; Volltexte zu VwGH 2004/06/0158, 99/10/0123 und OGH 6 Ob 162/23a.
+
+## Erledigung
+
+Alle 34 Befunde wurden am Normtext geprüft; alle tragen und sind umgesetzt.
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | Die Frage zum Video nennt keinen Beginn mehr. |
+| 2 | Die Frage zum Zugang und `antwortAufnehmen83` nennen die Ausnahme des § 83 Abs 5 Satz 3. |
+| 3 | Die Frage sagt ‚alle Parteien‘; `fremdspracheZulaessig62` verlangt auch die Anführung im Akt. |
+| 4 | Die Ausschlussgründe sind getrennte Eingaben; unschädlich ist nur die Nähe zur vertretenen Partei. |
+| 5 | `zeugenRechtzeitig58` rechnet § 58 Abs 1 und 2 in einem. |
+| 6 | `fristEnde69a` gibt das sichere und das späteste Ende; offen nur, wo die Lesarten verschieden ausgehen. Die Fälle stehen in `no_schwebe_tabelle`. |
+| 7 | `stand69a` behandelt eine Vorlage nach dem Stichtag wie keine. |
+| 8 | Unterschreibt niemand mit der Hand, gilt Abs 4 Satz 1; die Zeichnungsart ist `Zeichnung`. |
+| 9 | `zeichnungGehoerig68` kennt den Fall des § 69b Abs 4a. |
+| 10 | `unterfertigung82` beschreibt den Ablauf statt Zeugen zu zählen. |
+| 11 | Das Beiheften gehört zur Ausstellung (`amtsbestaetigungGehoerig87d`), nicht zur Fälligkeit. |
+| 12 | Vor dem 1. August 2026 kommt die Anmerkung auf der Schrift zu der auf dem Protokoll hinzu. |
+| 13 | `folge71` sagt ‚nicht geregelt‘ statt ‚nein‘; RS0026322 ist für die allgemeine Belehrungspflicht genannt. |
+| 14 | Vor dem 19. Juli 2024 werden hochgradige Hörbehinderung, eingetragene Partnerschaft und Pflegeelternschaft nicht mitgerechnet (`none`). |
+| 15 | `urkundenkraftAkt66` leitet die Verstöße aus den Angaben zum Akt ab. |
+| 16 | `videoNotariatsakt69b` verlangt die zulässige Zeichnung aller Unterfertigenden. |
+| 17 | § 189 steht in `stand/` und ist zitiert; das Merkmal ‚nach diesen Bestimmungen errichtet‘ ist ergänzt. |
+| 18 | `antwortRechtzeitig83` rechnet § 903 Satz 3 ABGB vorbehaltlich gegenteiliger Vereinbarung. |
+| 19 | Die Frage und der Kopf sagen, dass der Nachweis nicht in jedem Fall Zugang beweist. |
+| 20 | Das gesonderte Vermerkblatt ist ein eigener Unterschriftenort. |
+| 21 | `schriftlichesVerlangen86` gibt die drei Folgen aus. |
+| 22 | Das Merkmal ‚als verbindlich anerkannter Text‘ ist ergänzt; `anschluss69` gibt beide Wege aus. |
+| 23 | Vertrauenspersonen werden zusammengeführt, ‚blind und lesend‘ gibt es nicht, die Lesarten sind im Kopf genannt. |
+| 24 | `dritterZeugeEntfaellt67` rechnet ab 1. Jänner 2017. |
+| 25 | Umbenannt in `no_vollmachtform_beispiele`. |
+| 26 | Die Tests sind mit den Befunden berichtigt. |
+| 27 | `dolmetscherFuerZeugen65` hat die Werte nötig, entbehrlich und nicht geregelt. |
+| 28 | `folge835` rechnet die offenen Aufgaben, `folgeFehlendeUnterschrift87` wurde zu `gruendeAnzufuehren87`, `notarAbschluss69b` liefert einen Wert; `sprachregelnAnwendbar72` und `regelung76` sind gestrichen. |
+| 29 | Jede Stelle ist einzeln gerechnet oder als nicht modelliert geführt. |
+| 30 | §§ 85 und 86 EO richtig beschrieben. |
+| 31 | VwGH Ra 2020/11/0196 steht im Kopf. |
+| 32 | Doc und Angabe zum Beginn berichtigt. |
+| 33 | Veraltete Vermerke in `NO/Beurkundung` und `ABGB/TestamentForm` berichtigt. |
+| 34 | Die NEIV ist gelesen; der Kopf sagt, was `identitaetSicher` mitmeint, und vergleicht den Abbruch mit § 69b. |
+
+BGBl I 62/2026, Art. 20: Die NO-Änderungen stimmen mit dem gerechneten Stichtag 1. August 2026 überein.
+
+**Offen (Lesarten, im Kopf genannt):** § 61 Abs 2 bei Blindheit; § 60 Abs 4 nur bei beigezogener Vertrauensperson; §§ 54 bis 65 als Förmlichkeiten im Sinn des § 66; Unterschriftenort beim gesonderten Vermerkblatt. Keine Zeile in `CORRECTIONS.md`: Die Module mit geänderten Ergebnissen sind neu; an `NO/Beurkundung` und `ABGB/TestamentForm` wurde nur Text geändert.
+
+**Mutation** (`-j 1`, geänderte und neue Definitionen): 416 gültige Mutanten, nach Ergänzung der Tests 14 Überlebende, keiner ändert ein Ergebnis:
+
+* Vertauschte Argumente einer symmetrischen Verknüpfung: 4 (`zeugenRechtzeitig58`, `verletzt54bis65`, `videoNotariatsakt69b`, `folge71`).
+* `≤` statt `<` in `fristEnde69a`: 2.
+* `lageBlind` auf eine Lage mit denselben Erfordernissen: 2; `zusammenfuehren` mit Startwert 1 statt 0: 1.
+* Ersatzwert für `none` in `verletzt54bis65`, das in `urkundenkraftAkt66` erst ab 1. August 2024 gelesen wird: 2.
+* Verstoß gegen § 68 Abs 2 in `urkundenkraftAkt66`: 3; er nimmt die Kraft in keinem Fall.
+
+Nicht gelaufen: Gate und Vollbau.
