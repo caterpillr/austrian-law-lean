@@ -242,13 +242,14 @@ def nieErhalten : Lage833 :=
 
 /-- Beispiel zu `ohneDokument_laeuft_bis_14`, `ohneDokument_nie_abgelaufen` und `ohneDokument_laeuft_gdw`: am 24. Juli
     2027 läuft die Frist; auch im Juli 2028 noch (Lesart `abschluss` bis 24. Juli 2028); am 25. Juli 2028 ist sie offen,
-    ebenso 2030; ein Vertrag vom 22. Februar 2011 fällt nicht unter das TNG 2011. -/
+    ebenso 2030; ein Vertrag vom 22. Februar 2011 fällt nicht unter das TNG 2011, einer vom 23. Februar 2011 schon. -/
 theorem ohneDokument_beispiel :
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2027 7 24) = some .laeuft ∧
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2028 7 24) = some .laeuft ∧
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2028 7 25) = some .offen ∧
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2030 1 15) = some .offen ∧
     standOhneDokument .teilzeitnutzung { nieErhalten with abschluss := ⟨2011, 2, 22⟩ } (tag 2011 3 1) = none ∧
+    standOhneDokument .teilzeitnutzung { nieErhalten with abschluss := ⟨2011, 2, 23⟩ } (tag 2011 3 1) = some .laeuft ∧
     standOhneDokument .tauschsystem { nieErhalten with gleichzeitigAngeboten := true } (tag 2027 7 20) = none := by
   decide +kernel
 
