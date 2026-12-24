@@ -12,7 +12,8 @@ verwendeten Fassung: § 5 `LKT40016769` (9. 8. 2022), § 6 `LKT40005330` (9. 3. 
 ## Geltungsbeginn
 
 Jede Funktion nimmt den maßgeblichen Tag und antwortet vor dem Beginn der jeweils verwendeten Fassung mit `none`.
-Frühere Fassungen sind anders: § 10 Abs 2 (`LKT12004811`) hatte bis 8. 8. 2022 nur lit a bis d; § 11 Abs 3 (`LKT40016773`) sperrte bis
+Ohne Tag sind `darfAufgehoben`, `Uebertretung.erhoehbar` und `ersatzfreiheitsstrafeTage`; sie gelten nur zusammen mit den datierten
+Funktionen. Frühere Fassungen sind anders: § 10 Abs 2 (`LKT12004811`) hatte bis 8. 8. 2022 nur lit a bis d; § 11 Abs 3 (`LKT40016773`) sperrte bis
 22. 12. 2025 nur bei einer Aussetzung nach Abs 1, nicht auch nach Abs 1a. § 41 Abs 3 (`LKT40009195`) nannte vorher dieselben Beträge;
 das Modell antwortet trotzdem erst ab der geltenden Fassung.
 
@@ -42,6 +43,10 @@ das Modell antwortet trotzdem erst ab der geltenden Fassung.
   Abs. 1 und 34 Abs. 2 mit einer Geldstrafe bis zu 2200 Euro bestraft werden.“
 * **§ 41 Abs 4:** „Eine Ersatzfreiheitsstrafe für den Fall der Uneinbringlichkeit der verhängten Geldstrafe ist nicht festzusetzen.“
 
+* **§ 1 Abs 2 Tilgungsgesetz 1972 (`NOR40270719`):** „Mit der Tilgung einer Verurteilung erlöschen alle nachteiligen Folgen, die kraft
+  Gesetzes mit der Verurteilung verbunden sind, soweit sie nicht in dem Verlust besonderer auf Wahl, Verleihung oder Ernennung beruhender
+  Rechte bestehen.“
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -54,8 +59,10 @@ Suche im RIS am 24. 12. 2026 (Suchwort ‚Schiführergesetz‘, Justiz, Vwgh, Lv
 * **§ 10 Abs 2 lit b ändert im Modell nichts am Ergebnis (`grob_ohne_wirkung`):** lit f verlangt die Entziehung schon bei wiederholten
   Verstößen, ohne dass sie grob sein müssen. Gelesen ist dabei „wiederholt grob gegen Bestimmungen dieses Gesetzes verstößt“ (lit b)
   als Unterfall von „wiederholte Verstöße“ (lit f).
-* **Tilgung (`KtnBSFG.Befugnis.entzug`):** § 10 Abs 2 lit e nennt keine Ausnahme für getilgte Verurteilungen. Das Modell liest den
-  Wortlaut so und hat für die Tilgung keine Eingabe (**Lesart**; ob das Tilgungsgesetz 1972 hier durchschlägt, ist nicht geprüft).
+* **Tilgung (`getilgt_kein_grund`):** § 10 Abs 2 lit e nennt keine Ausnahme, aber nach § 1 Abs 2 des Tilgungsgesetzes 1972 erlöschen mit
+  der Tilgung die nachteiligen Folgen, die kraft Gesetzes mit der Verurteilung verbunden sind. Die getilgte Verurteilung ist darum im
+  Modell kein Grund nach lit e (**Lesart**, dass die Entziehung eine solche Folge ist). Die beschränkte Auskunft ändert nichts: lit e nennt
+  sie nicht.
 * **Die Versicherungspflicht steht nicht unter Strafe:** § 41 Abs 1 und 2 nennen § 16 nicht (auch nicht § 17). Ein Verstoß gegen § 16
   führt zur Entziehung (§ 10 Abs 2 lit d). Die Aufzählung der Übertretungen in `Uebertretung` folgt Abs 1 und 2.
 * **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 10 Abs 2 lit h verlangt die Entziehung, wenn „den
@@ -148,6 +155,8 @@ structure Entzugslage where
   /-- lit e: verurteilt wegen einer mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung in unmittelbarem Zusammenhang mit der
       Tätigkeit. -/
   verurteiltImZusammenhang : Bool
+  /-- Die Verurteilung nach lit e ist getilgt (§ 1 Abs 2 Tilgungsgesetz 1972). -/
+  getilgt : Bool
   /-- lit g: Beginn einer noch laufenden Aussetzung nach § 11, sonst `none`. -/
   ausgesetztSeit : Option Datum
   /-- lit h: der erforderliche Fortbildungslehrgang wurde nicht besucht oder nicht nachgewiesen (Wertung im Verhältnis zu § 11). -/
@@ -161,7 +170,7 @@ def fuenfJahreUeberschritten (l : Entzugslage) : Bool :=
 
 /-- Die Tatsachen, die die Entziehung für sich allein verlangen (lit d, e, f, g). -/
 def entzugFeststehend (l : Entzugslage) : Bool :=
-  l.unversichert || l.verurteiltImZusammenhang || l.wiederholt || fuenfJahreUeberschritten l
+  l.unversichert || (l.verurteiltImZusammenhang && !l.getilgt) || l.wiederholt || fuenfJahreUeberschritten l
 
 /-- § 10 Abs 2: Hat die Behörde die Genehmigung zu entziehen? `ja`: sie muss; `nein`: kein Grund der lit a bis h; `offen`: es hängt an
     einer Wertung. Ein feststehender Grund schlägt jede offene Wertung. -/
@@ -179,6 +188,7 @@ def beispielLage : Entzugslage :=
     sicherheitsmangel := .nein
     unversichert := false
     verurteiltImZusammenhang := false
+    getilgt := false
     ausgesetztSeit := none
     fortbildungLitH := .nein }
 
@@ -206,6 +216,10 @@ theorem grob_ohne_wirkung (l : Entzugslage) (g g' : Wertung) :
 example : entzug { beispielLage with wiederholt := true, grob := .nein } =
     entzug { beispielLage with wiederholt := true, grob := .ja } := grob_ohne_wirkung { beispielLage with wiederholt := true } .nein .ja
 
+/-- Eine getilgte Verurteilung ist kein Grund nach lit e. -/
+theorem getilgt_kein_grund :
+    entzug { beispielLage with verurteiltImZusammenhang := true, getilgt := true } = some .nein := by decide
+
 /-- Allsatz: eine fehlende Versicherung verlangt ab der Fassung 2022 die Entziehung. -/
 theorem unversichert_entzug (l : Entzugslage) (hg : Datum.le geltungsbeginn2022 l.tag = true) (h : l.unversichert = true) :
     entzug l = some .ja := by
@@ -229,7 +243,7 @@ inductive Aussetzung where
 def auszusetzen (tag : Datum) (zweiJahreVersaeumt triftigeGruendeNachgewiesen : Bool) : Option Bool :=
   ab geltungsbeginn11 tag (zweiJahreVersaeumt && !triftigeGruendeNachgewiesen)
 
-/-- § 11 Abs 2 und Abs 1a: Ist der Berg- und Schiführer (wieder) berechtigt? Eine amtliche Aussetzung darf erst nach dem Fortbildungskurs
+/-- § 11 Abs 2 und Abs 1a: Darf die Aussetzung aufgehoben werden bzw. die Tätigkeit wieder aufgenommen werden? Die Funktion kennt keinen Tag. Eine amtliche Aussetzung darf erst nach dem Fortbildungskurs
     aufgehoben werden (`kursNachgeholt`); für das angezeigte Aussetzen genügt die angezeigte Wiederaufnahme. `false` heißt: noch nicht. -/
 def darfAufgehoben (a : Aussetzung) (kursNachgeholt wiederaufnahmeAngezeigt : Bool) : Bool :=
   match a with
@@ -326,7 +340,8 @@ inductive Ruecknahme where
 structure Schullage where
   /-- Tag der Entscheidung. -/
   tag : Datum
-  /-- lit a: die Eignung ist verloren gegangen. -/
+  /-- § 40 Abs 2: die körperliche und gesundheitliche Eignung als Berg- und Schiführer oder Schluchtenführer ist verloren gegangen (sie ist
+      keine eigene Voraussetzung des § 35, sondern steckt in der Genehmigung). -/
   eignungVerloren : Bool
   /-- lit a: eine andere Voraussetzung des § 35 fehlt. -/
   sonstigeVoraussetzungFehlt : Bool
@@ -381,7 +396,7 @@ def strafrahmen (tattag : Datum) (u : Uebertretung) (wiederholung andereStrenger
   if andereStrenger then none
   else ab geltungsbeginn41 tattag (if wiederholung && u.erhoehbar then 220000 else 72000)
 
-/-- § 41 Abs 4: Eine Ersatzfreiheitsstrafe ist nicht festzusetzen. -/
+/-- § 41 Abs 4: Eine Ersatzfreiheitsstrafe ist nicht festzusetzen (ausgewiesen: eine Konstante). -/
 def ersatzfreiheitsstrafeTage : Nat := 0
 
 /-- Die Beträge und beide Bedingungen der Erhöhung. -/

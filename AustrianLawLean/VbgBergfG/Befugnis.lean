@@ -1,6 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
-import AustrianLawLean.KtnBSFG.Befugnis
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -16,6 +15,8 @@ Jede Funktion nimmt den maßgeblichen Tag und antwortet vor dem Beginn der jewei
 
 ## Wortlaut
 
+* **§ 1 Abs 2:** nimmt unter anderem das unentgeltliche Führen im Familien- und Freundeskreis, dienstliche Tätigkeiten, Schulen, Vereine
+  und leicht begehbare Wanderwege aus (nicht wörtlich zitiert).
 * **§ 17 Abs 1:** „Jeder Bergführer, Canyoning-Führer bzw. Sportkletterlehrer ist verpflichtet, alle drei Jahre an einem Fortbildungskurs
   teilzunehmen. Ist die Teilnahme am Fortbildungskurs aus gesundheitlichen, beruflichen oder sonstigen wichtigen Gründen nicht möglich,
   kann der Bergführerverband die Verpflichtung um ein Jahr aufschieben.“
@@ -41,16 +42,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 LVwG Vorarlberg 27. 1. 2025, LVwG-1-1062/2024-R22, Entscheidung zweiter Instanz (zwei Rechtssätze):
 
 * ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22 zu § 46 Abs 1 lit a: »Allein das Anwerben von Personen stellt nach dem Vorarlberger Bergführergesetz keine Verwaltungsübertretung dar.« Modelliert in `tatbestandFuehren`.
-* ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22 zu § 46 Abs 1 lit c und § 3 Abs 3: »Personen, die außerhalb des Landes als Bergführer anerkannt sind, ist es nicht verwehrt, auch in Vorarlberg auf die ihnen erteilte Berechtigung hinzuweisen.« Modelliert in `tatbestandAusgeben`. Die Entscheidung stützt sich dafür auf die Materialien (18. Beilage 1982); diese sind nicht selbst gelesen.
+* ECLI:AT:LVWGVO:2025:LVwG.1.1062.2024.R22 zu § 46 Abs 1 lit c und § 3 Abs 3: »Personen, die außerhalb des Landes als Bergführer anerkannt sind, ist es nicht verwehrt, auch in Vorarlberg auf die ihnen erteilte Berechtigung hinzuweisen.« Modelliert in `tatbestandAusgeben` (**Lesart**: der Hinweis auf die auswärtige Berechtigung ist der ganze Vorwurf; wer sich darüber hinaus als
+  in Vorarlberg konzessioniert ausgibt, fällt nicht darunter; § 3 Abs 2 letzter Satz erlaubt auswärts Befugten die dort zulässige Bezeichnung). Die Entscheidung stützt sich dafür auf die Materialien (18. Beilage 1982); diese sind nicht selbst gelesen.
 
 Suche im RIS am 24. 12. 2026 (Suchwort ‚Bergführergesetz‘, Justiz, Vwgh, Lvwg, Vfgh, Rechtssätze): zu diesem Gesetz nur die beiden
 Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
 
 ## Befunde
 
-* **Kärnten und Vorarlberg bei getilgter Verurteilung (`KtnBSFG.Befugnis`, Vergleich in `tilgung_vergleich`):** § 18 Abs 2 lit b
-  nimmt die getilgte und die beschränkt auskunftsfähige Verurteilung aus, § 10 Abs 2 lit e des Kärntner Gesetzes nennt keine solche
-  Ausnahme. Der Unterschied gilt für den Wortlaut und die Lesart des Kärntner Moduls.
 * **Ruhen und Erlöschen:** Die Konzession ruht schon beim versäumten Kurs (§ 19); sie erlischt erst, wenn seit Eintritt des Ruhens mehr
   als zehn Jahre verstrichen sind (`erlischt_grenze`). Am zehnten Jahrestag besteht sie noch.
 * **Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt):** „alle drei Jahre“ kann taggenau oder nach Kalenderjahren
@@ -70,7 +69,7 @@ Rechtssätze oben; zu §§ 17 bis 20, 44 und 47, 48 nichts.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `erlischt_grenze`, `tilgung_vergleich`, `winterbergfuehrer_monate`, `strafe_hoechstens`
+-- Modultabelle: §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `erlischt_grenze`, `winterbergfuehrer_monate`, `strafe_hoechstens`
 
 namespace AustrianLawLean.VbgBergfG.Befugnis
 
@@ -121,7 +120,8 @@ theorem ruht_beispiele :
 
 /-! ## Ende der Konzession (§ 18) -/
 
-/-- § 18 Abs 3: Ist die Konzession durch das Ruhen erloschen? Ja, wenn seit Eintritt des Ruhens mehr als zehn Jahre verstrichen sind. -/
+/-- § 18 Abs 3: Ist die Konzession durch das Ruhen erloschen? Ja, wenn seit Eintritt des Ruhens mehr als zehn Jahre verstrichen sind.
+`ruhtSeit` ist der Beginn eines noch andauernden Ruhens. -/
 def erloschen (ruhtSeit tag : Datum) : Option Bool :=
   ab geltungsbeginn2020 tag (Datum.lt (ruhtSeit.plusJahre 10) tag)
 
@@ -164,12 +164,6 @@ theorem widerruf_beispiele :
     widerruf { beispielLage with wiederholtGrob := .offen } = some .offen ∧
     widerruf { beispielLage with voraussetzungWeggefallen := .ja } = some .ja ∧
     widerruf { beispielLage with tag := ⟨2020, 2, 29⟩ } = none := by decide
-
-/-- Dieselbe getilgte Verurteilung im Zusammenhang mit der Tätigkeit: Nach dem Kärntner Wortlaut (§ 10 Abs 2 lit e) ist zu entziehen,
-    nach § 18 Abs 2 lit b nicht zu widerrufen. -/
-theorem tilgung_vergleich :
-    KtnBSFG.Befugnis.entzug { KtnBSFG.Befugnis.beispielLage with verurteiltImZusammenhang := true } = some .ja ∧
-    widerruf { beispielLage with verurteiltImZusammenhang := true, getilgtOderBeschraenkt := true } = some .nein := by decide
 
 /-! ## Anwärter (§ 20) -/
 
@@ -226,7 +220,8 @@ theorem anerkennung_grenzen :
 /-! ## Entscheidungsfrist (§ 44 Abs 2) -/
 
 /-- § 44 Abs 2: Ist der Bescheid oder die Bescheinigung in der Frist ergangen? Vier Monate „nach Antragstellung und Vorlage der
-    erforderlichen Unterlagen“: die Frist läuft ab dem späteren der beiden Tage. Ob das Ende an einem freien Tag rückt, ist offen. -/
+    erforderlichen Unterlagen“: die Frist läuft ab dem späteren der beiden Tage. Ob das Ende an einem freien Tag rückt, ist offen. `ja` heißt nur, dass die Höchstfrist eingehalten ist, nicht dass „ohne unnötigen
+Aufschub“ entschieden wurde. -/
 def behoerdeRechtzeitig (antrag unterlagen erledigt : Datum) : Option Wertung :=
   let beginn := if Datum.le antrag unterlagen then unterlagen else antrag
   ab geltungsbeginn2022 erledigt (rechtzeitigMitOderOhneVerschiebung (beginn.plusMonate 4) erledigt)
@@ -265,21 +260,28 @@ inductive Handlung where
 
 /-- § 46 Abs 1 lit a mit Abs 3 und LVwG-1-1062/2024: `ja` heißt Übertretung (oder strafbarer Versuch). Bloßes Anwerben erfüllt lit a
     nicht (LVwG, zweite Instanz); ob es einen Versuch bildet, sagt die Entscheidung nicht ausdrücklich, das Modell folgt ihr mit `nein`
-    (**Lesart**). -/
-def tatbestandFuehren (tattag : Datum) (h : Handlung) (berechtigt : Bool) : Option Wertung :=
+    (**Lesart**). `ausgenommen`: ob die Tätigkeit nach § 1 Abs 2 nicht unter das Gesetz fällt. `berechtigt` umfasst jede Berechtigung nach
+    diesem Gesetz, auch die im Ausflugsverkehr (§ 21) und die der Anwärter (§ 20). -/
+def tatbestandFuehren (tattag : Datum) (h : Handlung) (berechtigt : Bool) (ausgenommen : Wertung) : Option Wertung :=
   ab geltungsbeginn2020 tattag <|
     if berechtigt then .nein
     else match h with
-      | .gefuehrt | .versucht => .ja
       | .angeworben => .nein
+      | .gefuehrt | .versucht =>
+        match ausgenommen with
+        | .ja => .nein
+        | .nein => .ja
+        | .offen => .offen
 
 /-- Die Fälle zu lit a. -/
 theorem fuehren_beispiele :
-    tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt false = some .ja ∧
-    tatbestandFuehren ⟨2024, 2, 5⟩ .versucht false = some .ja ∧
-    tatbestandFuehren ⟨2024, 2, 5⟩ .angeworben false = some .nein ∧
-    tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt true = some .nein ∧
-    tatbestandFuehren ⟨2020, 2, 29⟩ .gefuehrt false = none := by decide
+    tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt false .nein = some .ja ∧
+    tatbestandFuehren ⟨2024, 2, 5⟩ .versucht false .nein = some .ja ∧
+    tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt false .ja = some .nein ∧
+    tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt false .offen = some .offen ∧
+    tatbestandFuehren ⟨2024, 2, 5⟩ .angeworben false .offen = some .nein ∧
+    tatbestandFuehren ⟨2024, 2, 5⟩ .gefuehrt true .nein = some .nein ∧
+    tatbestandFuehren ⟨2020, 2, 29⟩ .gefuehrt false .nein = none := by decide
 
 /-- § 46 Abs 1 lit c mit § 3: Sich als Bergführer ausgeben. Wer außerhalb des Landes als Bergführer anerkannt ist und auf diese
     Berechtigung hinweist, begeht die Übertretung nicht (LVwG-1-1062/2024). -/

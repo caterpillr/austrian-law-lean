@@ -12,6 +12,7 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000715 (Abruf 24. Dezember 
 
 Jede Funktion nimmt den maßgeblichen Tag und antwortet vor dem 1. April 2011 mit `none` (§ 32 Abs 1: davor galt das
 Salzburger Bergführergesetz).
+Ohne Tag ist `altfortbildungErfuellt`: Sie rechnet nur die Nachfrist des § 32 Abs 2 aus dem Jahr 2011/2012.
 
 ## Wortlaut
 
@@ -243,6 +244,9 @@ structure Strafrahmen where
 def strafrahmen (tattag : Datum) (_t : Tatbestand) (gerichtlich : Bool) : Option Strafrahmen :=
   if gerichtlich then none else ab tattag ⟨500000, 7⟩
 
+/-- Der Tatbestand der Z 1 bis 4 ändert den Rahmen nie. -/
+theorem strafrahmen_tatbestand_gleich (tag : Datum) (t t' : Tatbestand) (g : Bool) : strafrahmen tag t g = strafrahmen tag t' g := rfl
+
 /-- Kein Rahmen übersteigt 5 000 Euro und eine Woche. -/
 theorem strafe_hoechstens (tag : Datum) (t : Tatbestand) (g : Bool) (r : Strafrahmen) (h : strafrahmen tag t g = some r) :
     r.geldCent ≤ 500000 ∧ r.ersatzTage ≤ 7 := by
@@ -265,7 +269,7 @@ theorem straf_beispiele :
     strafrahmen ⟨2011, 3, 31⟩ .abzeichen false = none := by decide
 
 /-- § 30 Abs 3: Ist neben der Geldstrafe ein Tätigkeitsverbot auszusprechen? Nach der Prognose, ob die Tätigkeit Bergsportwesen oder
-    Tourismus schädigt. Höchstens 24 Monate. -/
+    Tourismus schädigt. Höchstens 24 Monate. Die Funktion reicht die Wertung durch (ausgewiesen). -/
 def taetigkeitsverbot (tattag : Datum) (schaedlichZuErwarten : Wertung) : Option (Wertung × Nat) :=
   ab tattag (schaedlichZuErwarten, 24)
 
@@ -276,7 +280,7 @@ theorem verbot_beispiele :
 
 /-! ## Altrechte (§ 32 Abs 2, 3) -/
 
-/-- § 32 Abs 2 Satz 1: Eine am 1. April 2011 aufrechte Bergführerbewilligung gilt als Berg- und Schiführerbewilligung. -/
+/-- § 32 Abs 2 Satz 1: Eine am 1. April 2011 aufrechte Bergführerbewilligung gilt als Berg- und Schiführerbewilligung. Die Funktion reicht die Tatsache durch (ausgewiesen). -/
 def altbewilligungGilt (tag : Datum) (aufrechtAm1April2011 : Bool) : Option Bool :=
   ab tag aufrechtAm1April2011
 
