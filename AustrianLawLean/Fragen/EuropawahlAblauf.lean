@@ -26,10 +26,11 @@ theorem frage_einsicht :
       some ⟨AVG.Fristen.tagNr 2024 4 16, AVG.Fristen.tagNr 2024 4 25⟩ := by decide
 
 open EuWO.Waehlerverzeichnis in
-/-- **Frage:** Ich habe am Montag die Entscheidung über meinen Berichtigungsantrag zugestellt bekommen. Kann ich am
-    Freitag derselben Woche noch Beschwerde einbringen?
+/-- **Frage:** Ich habe am Montag die Entscheidung über meinen Berichtigungsantrag zugestellt bekommen. Genügt es, wenn
+    meine Beschwerde am Freitag derselben Woche bei der Gemeinde einlangt?
     **Antwort:** Ja, die Beschwerde ist binnen vier Tagen nach Zustellung bei der Gemeinde einzubringen (§ 20 Abs 1);
-    Freitag ist der vierte Tag, am Samstag wäre es zu spät (§ 84 Abs 1 verschiebt nichts). -/
+    Freitag ist der vierte Tag, am Samstag wäre es zu spät (§ 84 Abs 1 verschiebt nichts). Die Tage des Postlaufs
+    zählen mit (§ 84 Abs 2): Absenden am Freitag genügt nicht. -/
 theorem frage_beschwerde :
     beschwerdeZulaessig true (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 3) = true ∧
     beschwerdeZulaessig true (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 4) = false := by decide

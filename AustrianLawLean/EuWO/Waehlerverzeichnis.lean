@@ -66,17 +66,21 @@ Sonntage oder gesetzliche Feiertage nicht behindert.“
 
 ## Geltungsbeginn
 
-Die §§ 12 bis 15, 18 und 21 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 91 Abs 17, 1. Jänner 2024).
-`einsichtszeitraum` liefert für einen Stichtag vor dem 1. Jänner 2024 `none`: Die früheren Fassungen sind nicht
-modelliert. Die Fristen der §§ 16, 17, 18 und 20 rechnen nur von Ereignistagen aus und haben keine eigene
-Datumsgrenze (ebenso `kundmachungPflicht`, `berichtTage`, die Ausdrucke nach § 15 Abs 2); die §§ 16 und 20 gelten in der heutigen Fassung seit 1. Jänner 2014, § 17 Abs 1 ist seither
-unverändert (geändert wurde 2025 Abs 2).
+Die §§ 12, 13 (Abs 2, 3 und 5), 14, 15 (Abs 1 und 5), 18, 21 und 23 wurden mit dem Wahlrechtsänderungsgesetz 2023
+oder kurz davor geändert (§ 91 Abs 16 und 17); das Modell führt nur die heutigen Fassungen. `einsichtszeitraum`
+und `datenAusfolgung` liefern vor dem 1. Jänner 2024 `none`. Alle anderen Funktionen sind Rechenschritte ohne eigene
+Datumsgrenze, auch `entscheidungRechtzeitig` (§ 18) und `nach16bis20` (§ 21). Die §§ 16 und 20 gelten in der
+heutigen Fassung seit 1. Jänner 2014, § 17 Abs 1 ist seither unverändert (geändert wurde 2025 Abs 2).
 
 ## Lesarten
 
 * „durch einen Zeitraum von zehn Tagen“ zählt den ersten Tag mit: Einsichtszeitraum vom 21. bis zum 30. Tag nach
   dem Stichtag; „eine Woche“ vom 24. bis zum 30. Tag. Beide enden damit am selben Tag (`ende_gleich`).
 * Fristen „binnen n Tagen nach …“ enden mit dem n-ten Tag nach dem Ereignistag; § 84 Abs 1 verschiebt kein Ende.
+* § 84 Abs 2: „Die Tage des Postlaufes werden in die Frist eingerechnet.“ Bei schriftlichen Eingaben (Einwendungen,
+  Beschwerde) ist `tag` der Tag des Einlangens, nicht der Absendung (Lesart).
+* § 21: „zu Beginn des Einsichtszeitraumes … noch nicht entschieden“: Eine Entscheidung am ersten Tag des
+  Zeitraums gilt als zu Beginn noch offen.
 * „innerhalb von 24 Stunden“ rechnet in Stunden ab dem Einlangen, die 24. Stunde eingeschlossen.
 * „Ausdrucke … gegen Ersatz der Kosten“, „50% der beiläufigen Herstellungskosten“: Halbierung in Cent, ein halber
   Cent wird abgerundet (der Text sagt dazu nichts).
@@ -90,16 +94,16 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 
 * VfGH WI2/2014, 22. August 2014 (`ECLI:AT:VFGH:2014:WI2.2014`): »Im Verfahren über die Wahl zum Europäischen
   Parlament bestimmt sich die Wahlberechtigung hingegen nur mehr nach der Eintragung in das Wählerverzeichnis.«
-  (`teilnahme_nur_verzeichnis`).
+  (`verzeichnisErfuellt`).
 
 ## Befunde
 
 * Kurzer und langer Einsichtszeitraum enden am selben Tag, dem 30. nach dem Stichtag; verkürzt wird vorne
   (`ende_gleich`). Die Frist für Berichtigungsanträge endet damit für alle Gemeinden gleich.
-* Für jeden Stichtag liegt die Entscheidung über Berichtigungsanträge spätestens am 36. Tag nach dem Stichtag
-  (`entscheidung_spaetestens`).
+* Für jeden Stichtag ab 2024 muss die Entscheidung über Berichtigungsanträge spätestens am 36. Tag nach dem Stichtag
+  ergehen (`entscheidung_spaetestens`).
 * Wer nicht im abgeschlossenen Verzeichnis steht, nimmt nicht teil, auch wenn er wahlberechtigt wäre; die Eintragung
-  wird im Wahlanfechtungsverfahren nicht mehr auf ihre Richtigkeit geprüft (`teilnahme_nur_verzeichnis`).
+  wird im Wahlanfechtungsverfahren nicht mehr auf ihre Richtigkeit geprüft (`verzeichnisErfuellt`).
 
 ## Nicht modelliert
 
@@ -125,7 +129,7 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 12 bis 18, 20, 21, 23, 24 EuWO | `ende_gleich`, `entscheidung_spaetestens`, `frist_grenze`, `teilnahme_nur_verzeichnis`
+-- Modultabelle: §§ 12 bis 18, 20, 21, 23, 24 EuWO | `ende_gleich`, `entscheidung_spaetestens`, `frist_grenze`
 
 namespace AustrianLawLean.EuWO.Waehlerverzeichnis
 
@@ -206,7 +210,8 @@ example : anzahlung 10001 = 5000 ∧ restkosten 10001 (anzahlung 10001) = 5001 :
 example : antragAusdruckRechtzeitig 100 98 = true ∧ antragAusdruckRechtzeitig 100 99 = false := by decide
 
 /-- § 15 Abs 5: Die Daten werden frühestens am 22., spätestens am 13. Tag vor dem Wahltag ausgefolgt, und nur auf
-    Antrag des Vertreters eines veröffentlichten Wahlvorschlags oder seiner Bevollmächtigten.
+    Antrag des Vertreters eines veröffentlichten Wahlvorschlags oder seiner Bevollmächtigten. Kostenersatz und
+    Verwendungszweck sind nicht geprüft.
     @key 10001436/p15/abs5/satz1 -/
 def datenAusfolgung (wahltag tag : Nat) (vertreterOderBevollmaechtigt : Bool) : Option Bool :=
   if wahltag < inkrafttreten then none
@@ -244,16 +249,16 @@ theorem bericht_vor_einsicht (s : Nat) (a v : Bool) (z : Zeitraum) (h : einsicht
 
 /-! ## Teilnahme (§ 24 Abs 1) -/
 
-/-- § 24 Abs 1 mit VfGH WI2/2014: An der Wahl nimmt teil, wer im abgeschlossenen Wählerverzeichnis steht; die
-    Eintragung entscheidet, die Wahlberechtigung wird in der Wahl nicht mehr geprüft.
+/-- § 24 Abs 1: die Voraussetzung des abgeschlossenen Wählerverzeichnisses („nur“). Notwendig, nicht hinreichend:
+    `false` heißt, keine Teilnahme; `true` sagt nur, dass diese Voraussetzung erfüllt ist. Nach VfGH WI2/2014 wird
+    die Wahlberechtigung in der Wahl nicht mehr gesondert geprüft; daher liest die Funktion `_wahlberechtigt` nicht.
     @key 10001436/p24/abs1 -/
-def teilnahme (imVerzeichnis _wahlberechtigt : Bool) : Bool := imVerzeichnis
+def verzeichnisErfuellt (imVerzeichnis _wahlberechtigt : Bool) : Bool := imVerzeichnis
 
-/-- **Rechtsprechungssatz** (VfGH WI2/2014, `ECLI:AT:VFGH:2014:WI2.2014`): Die Wahlberechtigung ändert am Ergebnis
-    nichts, weder bei Eintragung noch ohne sie. -/
-theorem teilnahme_nur_verzeichnis (v a b : Bool) : teilnahme v a = teilnahme v b := rfl
+/-- Ausgewiesen (entfaltet `verzeichnisErfuellt`): Die Wahlberechtigung ändert an dieser Voraussetzung nichts. -/
+theorem verzeichnis_ohne_wahlberechtigung (v a b : Bool) : verzeichnisErfuellt v a = verzeichnisErfuellt v b := rfl
 
-example : teilnahme true false = true ∧ teilnahme false true = false := by decide
+example : verzeichnisErfuellt true false = true ∧ verzeichnisErfuellt false true = false := by decide
 
 /-! ## Berichtigungsantrag, Einwendungen, Entscheidung, Beschwerde (§§ 16 bis 18, 20, 21) -/
 
@@ -294,7 +299,7 @@ def innerhalb (beginn tage tag : Nat) : Bool := beginn ≤ tag && tag ≤ beginn
 def verstaendigungRechtzeitig (einlangenStunde verstaendigungStunde : Nat) : Bool :=
   einlangenStunde ≤ verstaendigungStunde && verstaendigungStunde ≤ einlangenStunde + 24
 
-/-- § 17 Abs 1 Satz 2: Einwendungen binnen vier Tagen nach Zustellung der Verständigung.
+/-- § 17 Abs 1 Satz 2: Einwendungen binnen vier Tagen nach Zustellung der Verständigung. `tag`: Einlangen (§ 84 Abs 2).
     @key 10001436/p17/abs1/satz2 -/
 def einwendungRechtzeitig (zustellung tag : Nat) : Bool := innerhalb zustellung 4 tag
 
@@ -303,7 +308,8 @@ def einwendungRechtzeitig (zustellung tag : Nat) : Bool := innerhalb zustellung 
     @key 10001436/p18/abs1/satz1 -/
 def entscheidungRechtzeitig (z : Zeitraum) (tag : Nat) : Bool := tag ≤ z.ende + 6
 
-/-- § 20 Abs 1: Beschwerde von Antragsteller oder Betroffenem binnen vier Tagen nach Zustellung der Entscheidung.
+/-- § 20 Abs 1: Beschwerde von Antragsteller oder Betroffenem binnen vier Tagen nach Zustellung der Entscheidung. `tag`:
+    Einlangen bei der Gemeinde (§ 84 Abs 2).
     @key 10001436/p20/abs1/satz1 -/
 def beschwerdeZulaessig (antragstellerOderBetroffener : Bool) (zustellung tag : Nat) : Bool :=
   antragstellerOderBetroffener && innerhalb zustellung 4 tag
