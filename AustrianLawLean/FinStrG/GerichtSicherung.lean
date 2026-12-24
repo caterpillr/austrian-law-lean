@@ -86,7 +86,7 @@ inductive Grundlage where
   | sicherung (antrag : Bool)
   deriving DecidableEq, Repr
 
-/-- § 207 Abs 1 und 3 und § 115e Abs 1 bis 3 StPO (heutiges Recht): Darf das Gericht den Gegenstand schon vor dem Urteil verwerten lassen? Die Gründe und Hindernisse sind dieselben; nach § 115e zählt als Wertminderung auch eine erhebliche Wertschwankung. -/
+/-- § 207 Abs 1 und 3 und § 115e Abs 1 bis 3 StPO (heutiges Recht): Darf das Gericht den Gegenstand schon vor dem Urteil verwerten lassen? Die Gründe und Hindernisse sind dieselben; nach § 115e zählt als Wertminderung auch eine erhebliche Wertschwankung. § 115e StPO für sich allein steht in `StPO.VerwertungVermoegenswerte`. -/
 def verwertbar (g : Grundlage) (l : Beschlagnahme.Verwertungslage) : Wertung :=
   match g with
   | .verfallsbedroht => Beschlagnahme.verwertungErlaubt l

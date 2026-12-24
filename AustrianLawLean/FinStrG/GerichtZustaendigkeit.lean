@@ -440,7 +440,7 @@ structure Nichtigkeitsbeschwerde where
   einfluss : Wertung
   deriving DecidableEq, Repr
 
-/-- § 200 Abs 2 lit a und Abs 4 (OGH 12 Os 6/01, 15 Os 116/00): Ist die Behörde zu dieser Nichtigkeitsbeschwerde legitimiert? Für Z 2 bis 4 gilt § 281 Abs 3 StPO: Zum Vorteil des Angeklagten scheidet der Grund nur aus, wenn „unzweifelhaft erkennbar ist“, dass die Verletzung ihm nicht schaden konnte; zum Nachteil braucht es den Vorbehalt, und es muss „erkennbar“ sein, dass sie die Anklage beeinträchtigen konnte. -/
+/-- § 200 Abs 2 lit a und Abs 4 (OGH 12 Os 6/01, 15 Os 116/00): Ist die Behörde zu dieser Nichtigkeitsbeschwerde legitimiert? Für Z 2 bis 4 gilt § 281 Abs 3 StPO (`NOR40267191`): Zum Vorteil des Angeklagten scheidet der Grund nur aus, wenn „unzweifelhaft erkennbar ist“, dass die Verletzung ihm nicht schaden konnte; zum Nachteil braucht es den Vorbehalt, und es muss „erkennbar“ sein, dass sie die Anklage beeinträchtigen konnte. -/
 def legitimiert (n : Nichtigkeitsbeschwerde) : Wertung :=
   if !vonSonderregelnErfasst n.tat then .nein
   else if !n.grundZ2bis4 then .ja

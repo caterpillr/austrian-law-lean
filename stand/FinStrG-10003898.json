@@ -3482,6 +3482,7 @@
       ],
       "historisch": [
         "NOR40072327",
+        "NOR40088727",
         "NOR40202644"
       ]
     },
@@ -3498,7 +3499,9 @@
         "AustrianLawLean/FinStrG/GerichtZustaendigkeit.lean"
       ],
       "historisch": [
+        "NOR40088728",
         "NOR40123263",
+        "NOR40144957",
         "NOR40166774",
         "NOR40205295"
       ]

@@ -18,7 +18,7 @@ Wiederverwendet: `StPO.SachlicheZustaendigkeit`, `StPO.ZustaendigkeitStaatsanwal
 | Funktion | Stelle | Tragende Worte |
 |---|---|---|
 | `quellen`, `vonSonderregelnErfasst` | § 195 Abs 1 bis 3 | „Soweit im Folgenden nicht etwas Besonderes vorgeschrieben ist“; „die zugleich den Tatbestand eines Finanzvergehens und den einer gerichtlich strafbaren Handlung anderer Art erfüllt“ |
-| `polizeiSchreitetEin`, `befugt` | § 196 Abs 1, 2, 4 | „nicht rechtzeitig einschreiten können“; „in den §§ 99 Abs. 1 bis 4 und 120 Abs. 3 eingeräumten Befugnisse“ |
+| `polizeiSchreitetEin`, `befugt` | § 196 Abs 1, 2, 4 | „nicht rechtzeitig einschreiten können“; „in den §§ 99 Abs. 1 bis 4 und 120 Abs. 3 eingeräumten Befugnisse“, bis 29. Dezember 2014 „§§ 99 Abs. 2 bis 4 und 120 Abs. 3“ |
 | `zweiRichter` | § 196a | „Schöffengericht“ |
 | `sprengel`, `staatsanwaltschaft` | § 197 | „seinen Wohnsitz gemäß § 1 Abs. 7 Meldegesetz 1991 hat oder zuletzt hatte“ |
 | `gericht` | § 198 | „zum Zeitpunkt des Beginns des Strafverfahrens (§ 1 Abs. 2 StPO)“ |
@@ -31,28 +31,29 @@ Wiederverwendet: `StPO.SachlicheZustaendigkeit`, `StPO.ZustaendigkeitStaatsanwal
 | `diversionOffen`, `anzuhoeren` | §§ 202a, 203 | „vorbehaltlich der Sonderbestimmungen für Jugendstrafsachen (§ 24) nicht zulässig“; „zu hören“ |
 | `antragsberechtigt`, `antragBis`, `pauschalkostenbeitrag` | § 205 | „berechtigt, einen Antrag auf Verfolgung nach § 197c StPO zu stellen“; „in keinem Fall aufzuerlegen“ |
 | `freizugeben`, `verfallErfasst` | § 206, § 207 Abs 2 | „abzusehen“, „aufzuheben, wenn ein Geldbetrag erlegt wird, der dem Wert dieser Gegenstände entspricht“; „hat insbesondere zu unterbleiben“ |
-| `verwertbar` | § 207 Abs 1, 3 | „kann das Gericht durch die Finanzstrafbehörde verwerten lassen“ |
+| `verwertbar` | § 207 Abs 1, 3, § 115e StPO | „kann das Gericht durch die Finanzstrafbehörde verwerten lassen“; „so kann das Gericht diese auf Antrag der Staatsanwaltschaft“ |
 | `sicherungZulaessig` | § 207a Abs 1 | „auch zur Sicherung der Geldstrafe und des Ausspruches der Haftung gemäß § 28 zulässig“ |
 | `betragDeckt`, `nachErlag`, `rangtag` | § 207a Abs 2, 3 | „Deckung findet“; „auf Antrag des Betroffenen aufzuheben“; „Rangordnung“ |
 | `mussAussagen` | § 208 | „auch über Verhältnisse und Umstände auszusagen“ |
 | `wiederaufnahmeNoetig`, `gebunden` | § 210 Abs 6, 7, § 212 Abs 4, 5, § 214 Abs 4 | „bindet das Gericht im weiteren Verfahren nicht“; „wenn die Wiederaufnahme nach § 220 bewilligt worden ist“ |
 | `einspruchZuBegruenden`, `einspruchZuzustellen` | § 210 Abs 4, 5 | „ausdrücklich angefochten“; „wenn sie nicht als Ankläger statt der Staatsanwaltschaft einschreitet“ |
 | `vorgehen`, `gruendeMitzuteilen`, `beschwerdeBis` | §§ 211, 212 Abs 1, 3, 6 | „statt die Anklage wegen Unzuständigkeit des Gerichtes zur Ahndung eines Finanzvergehens zurückzuziehen“; „eine Frist von vierzehn Tagen seit der Zustellung“ |
-| `ausschliessen`, `gruendeNichtOeffentlich` | § 213 | „erörtert werden müssen“; „soweit dabei Verhältnisse oder Umstände im Sinne des Abs. 1 zur Sprache kommen“ |
+| `oeffentlichkeit`, `gruendeNichtOeffentlich` | § 213, § 229 StPO | „erörtert werden müssen“; „soweit dabei Verhältnisse oder Umstände im Sinne des Abs. 1 zur Sprache kommen“; § 229 StPO: „darf“ |
 | `urteil`, `nebenVerurteilung`, `danachBehoerde` | § 214 Abs 1, 2, § 54 Abs 5, 6 | „wenngleich ein Schuldspruch auch aus anderen Gründen nicht gefällt werden kann“ |
 | `aussprueche`, `einzufordern`, `restNachAnrechnung` | § 215 | „verhängt und vollstreckt“; „nur mit dem Betrag einzufordern“ |
 | `anmeldungBis`, `ausfuehrungBis`, `gegenausfuehrungBis` | § 219 | „bei der Urteilsverkündung nicht vertreten“; „binnen vier Wochen ihre Gegenausführungen“ |
 
-Aus der Rechtsprechung und nicht aus dem Gesetz: § 259 StPO statt § 214, wenn die Tat verjährt ist oder die Behörde sie nicht ahnden könnte (OGH 15 Os 112/91, 12 Os 38/76).
+Aus der Rechtsprechung und nicht aus dem Gesetz: § 259 StPO statt § 214, wenn schon feststeht, dass auch die Behörde nichts ahnden kann (OGH 11 Os 60/91, RS0086770; 12 Os 38/76, verstärkter Senat; beide im Volltext gelesen). Der Wortlaut des § 214 Abs 2 spricht eher dagegen; beides steht unter „Auslegung“.
 
 ## Umkehrschlüsse
 
-Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirklich verneint. `offen` sind deshalb unter anderem: der Steuerberater ohne Verteidiger und seine Akteneinsicht, Befugnisse der Behörde, die § 196 Abs 4 nicht nennt, der Antrag auf Verfolgung nach verneintem Anfangsverdacht, die Diversion vor 2016, die Sicherstellung für Geldstrafen vor 30. Dezember 2014 und andere Verschwiegenheitspflichten neben dem Abgabengeheimnis.
+Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirklich verneint. `offen` sind deshalb unter anderem: der Steuerberater ohne Verteidiger und seine Akteneinsicht, Befugnisse der Behörde, die § 196 Abs 4 nicht nennt, der Antrag auf Verfolgung nach verneintem Anfangsverdacht, die Diversion von Jugendlichen vor 2016, der Antrag auf Einstellung ohne jeden Bericht, das Einschreiten der Polizei bei anderen Taten, die Beiziehung anderer Berufe, die Befugnisse nach § 99 Abs 1 vor dem 30. Dezember 2014, Begründung und Zustellung, wo § 210 nichts anordnet, die Sicherstellung für Geldstrafen vor 30. Dezember 2014 und andere Verschwiegenheitspflichten neben dem Abgabengeheimnis.
 
 ## Befunde
 
 * **In Finanzstrafsachen entscheidet zuerst der Wohnsitz, sonst zuerst der Tatort;** nach einem Umzug können Staatsanwaltschaft und Gericht an verschiedenen Orten zuständig sein.
-* **Vor dem ersten Bericht der Finanzstrafbehörde ist der Antrag auf Einstellung wegen schwachen Verdachts immer gesperrt.**
+* **Die sechs Monate bis zum Antrag auf Einstellung wegen schwachen Verdachts beginnen mit dem ersten Bericht an die Staatsanwaltschaft, nicht mit den Ermittlungen.**
+* **Auch Sachen, die nur die Geldstrafe sichern, können vor dem Urteil verwertet werden,** aber nur auf Antrag der Staatsanwaltschaft (§ 115e StPO).
 * **Wer wegen Unzuständigkeit eine Einstellung oder einen Freispruch bekommt, hat das Verfahren der Finanzstrafbehörde weiter vor sich.**
 * **Vor Gericht muss gegen Geld freigegeben werden, wo die Finanzstrafbehörde es nur darf.**
 * **Der Erlag des Geldbetrags hebt eine Beschlagnahme nach § 207a nicht von selbst auf;** es braucht einen Antrag.
@@ -64,15 +65,19 @@ Alle stehen mit beiden Lesarten im Kopf der Module.
 
 * **Stichtag für den Wohnsitz bei der Staatsanwaltschaft:** erste Befassung (nach den Materialien).
 * **Letzter Tag der sechs Monate nach § 201:** `offen`.
+* **§ 201, wenn es noch keinen Bericht gibt:** `offen`, beide Lesarten sind genannt.
 * **Frist für die Anträge der Finanzstrafbehörde nach § 205:** 14 Tage wie beim Opfer.
 * **Höhe des Geldbetrags nach § 207a, wenn mehreres zu sichern ist:** zwischen dem höchsten Einzelbetrag und der Summe `offen`.
 * **Sicherung des Wertersatzes:** zulässig, dem Ausschussbericht folgend.
-* **Unzuständigkeit, wenn auch die Behörde nichts mehr ahnden kann:** Freispruch nach § 259 StPO, der Rechtsprechung folgend.
+* **Unzuständigkeit, wenn auch die Behörde nichts mehr ahnden kann:** Freispruch nach § 259 StPO, der Rechtsprechung folgend; der Wortlaut steht daneben.
+* **Eigentum anderer (§ 215 Abs 1 lit a):** nach dem Wortlaut jede vom Angeklagten verschiedene Person; die ältere Rechtsprechung nimmt Beteiligte aus.
 * **Fristen der bei der Verkündung vertretenen Finanzstrafbehörde:** nach der StPO.
 
 ## Gesucht
 
-OGH, VwGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Mengen stehen in den Modulköpfen. Keine Treffer zu §§ 196, 198, 200a, 200b, 201, 202a, 205, 207, 211 und 219. Materialien: ErläutRV 874, 1960 und 2007 BlgNR XXIV. GP, AB 432 und ErläutRV 896 BlgNR XXV. GP, ErläutRV 110 und 2598 BlgNR XXVII. GP, AB 16 und ErläutRV 129 BlgNR XXVIII. GP. **Nicht durchsucht:** Entscheidungen des Bundesfinanzgerichts in der Findok.
+OGH, VwGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Mengen stehen in den Modulköpfen. Keine Treffer zu §§ 196, 198, 200a, 200b, 201, 202a, 205, 207, 211 und 219. Materialien: ErläutRV 874, 1960 und 2007 BlgNR XXIV. GP, AB 432 und ErläutRV 896 BlgNR XXV. GP, ErläutRV 110 und 2598 BlgNR XXVII. GP, AB 16 und ErläutRV 129 BlgNR XXVIII. GP. **Nicht durchsucht:** Entscheidungen des Bundesfinanzgerichts in der Findok. 15 Os 112/91 ist nur als Rechtssatz gelesen; das RIS liefert den Volltext nicht.
+
+**Tage vor dem 1. Jänner 2008:** Funktionen mit einem Tag als Eingabe geben keine Antwort (`none`).
 
 ## Nicht enthalten
 
@@ -85,9 +90,11 @@ OGH, VwGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
-* **Build:** `lake build --wfail` aller Module, die `FinStrG.Geltung` importieren, nach dem Einmischen von main mit Paket 10 (336 Schritte): ohne Fehler und Warnung. Danach ein Beispiel in `GerichtUrteil` und der Name einer Frage geändert; beide Module neu gebaut.
-* **Mutation,** getötete von gültigen Mutanten: GerichtZustaendigkeit 83 von 87, GerichtErmittlung 43 von 43, GerichtSicherung 32 von 34, GerichtUrteil 56 von 61. Ein Überlebender zeigte ein fehlendes Beispiel in `gegenausfuehrungBis`; es ist ergänzt, und der Mutant ist beim zweiten Lauf getötet. Die übrigen zehn sind gleichwertig: vertauschte Seiten von `Wertung.und` oder einer Summe, der Strafrahmen im Muster von `zweiRichter`, auf den es bei Finanzvergehen nicht ankommt, und zwei Wohnsitze mit demselben ersten Tag in `zuletzt`.
-* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+Stand nach dem Einarbeiten des Reviews und dem Einmischen von main.
+
+* **Build:** `lake build --wfail` aller Module, die `FinStrG.Geltung` importieren (498 Schritte): ohne Fehler und Warnung. Danach zwei Docstrings geändert, die betroffenen Module und die Fragen neu gebaut, ebenfalls mit `--wfail`.
+* **Mutation:** nach dem Review für die geänderten Funktionen neu gelaufen, getötete von gültigen Mutanten: Geltung 3 von 3, GerichtZustaendigkeit 55 von 57, GerichtErmittlung 33 von 33, GerichtSicherung 8 von 10, GerichtUrteil 49 von 52. Die sieben Überlebenden sind gleichwertig: vertauschte Seiten von `Wertung.und` oder einer Summe, und in `rangtag` „vor“ statt „vor oder am selben Tag“, was denselben Tag ergibt. Die unveränderten Funktionen sind vor dem Review geprüft; dort waren alle Überlebenden gleichwertig.
+* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`, `zitate.py` nur ein Zitat in `FinStrG/Schenkungsmeldung.lean`; beide Dateien ändert der Zweig nicht.
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, Zitate mit Auslassung von Hand.
 * **Doppelte Satznamen:** keine neuen.
 * **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
