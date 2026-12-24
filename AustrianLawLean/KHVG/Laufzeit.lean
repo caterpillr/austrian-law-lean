@@ -62,6 +62,14 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
   nur, auf Antrag binnen zwei Wochen den Schadenverlauf der letzten fünf Jahre zu bescheinigen (§ 16
   Abs 1); wie er Bonus oder Malus daraus berechnet, ist Vertragsbedingung und nicht modelliert.
 
+## Geltungsbeginn
+
+* **§ 16 Abs 1 Satz 1** (Bescheinigung binnen zwei Wochen): die Frist steht im Text seit dem 1. Juli 2007 (BGBl. I Nr. 37/2007,
+  `NOR40088463`, § 37a Abs 8). Die Fassung davor (`NOR40026731`, ab 1. Juli 2002) sah eine Bescheinigung bei Beendigung des
+  Vertrags ohne Frist vor. `bescheinigungRechtzeitig` ist für frühere Anträge `offen` (`bescheinigung_vor_2007_offen`).
+* **§ 14a Abs 1** (Kündigung bei Prämienerhöhung): Der Wortlaut der Fassung bis 30. September 2004 (`NOR12156059`, ab 12. April
+  1995) ist in diesen Sätzen gleich dem geltenden; die Funktionen haben darum keine zeitliche Schranke.
+
 **Annahmen:** (1) Zeitpunkte als Datum, Fristen kalendermonatsweise wie `AVG.Fristen.plusMonate`.
 (2) **Lesart zu „spätestens einen Monat vor Ablauf“ (Issue 77, Entscheidung des Maintainers am 10. 12. 2026):**
 Das Modell folgt der **strengeren Lesart** (`kuendigungRechtzeitig`): Das Ablaufende ist Monatserster 0 Uhr, der
@@ -322,14 +330,27 @@ theorem anpassung_frueher_als_ein_jahr_unwirksam (b : Datum) (l : Option Datum) 
 
 /-- § 16 Abs 1 Satz 1: Der Versicherer stellt die Bescheinigung des Schadenverlaufs innerhalb von zwei Wochen nach dem Antrag
     aus. Endet die Frist an einem freien Tag, genügt der nächste Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, `Regel.zivilrecht`;
-    Anwendung der allgemeinen Regel, keine Entscheidung zum KHVG); `offen` nur beim Karfreitag. -/
+    Anwendung der allgemeinen Regel, keine Entscheidung zum KHVG); `offen` beim Karfreitag und bei Anträgen vor dem
+    1. Juli 2007: Die Zweiwochenfrist gilt seit diesem Tag (siehe Geltungsbeginn), für frühere Anträge sagt das Modell nichts. -/
 def bescheinigungRechtzeitig (antrag ausstellung : Tag) (k : Fristkalender := argKalender) : Wertung :=
-  (Regel.zivilrecht.ende k (antrag + 14)).rechtzeitig ausstellung
+  if antrag < tagNr 2007 7 1 then .offen else (Regel.zivilrecht.ende k (antrag + 14)).rechtzeitig ausstellung
+
+/-- Vor dem 1. Juli 2007 gestellter Antrag: keine Antwort, gleich wann ausgestellt wird. -/
+theorem bescheinigung_vor_2007_offen (antrag ausstellung : Tag) (k : Fristkalender) (h : antrag < tagNr 2007 7 1) :
+    bescheinigungRechtzeitig antrag ausstellung k = .offen :=
+  ite_eq_left h
 
 /-- **Monotonie:** Entscheidet man die Notifikation des Karfreitags, verfeinert sich die Antwort zur Bescheinigung. -/
 theorem bescheinigungRechtzeitig_monoton (antrag ausstellung : Tag) (k : Fristkalender) :
     Monoton (fun w : Wertung => bescheinigungRechtzeitig antrag ausstellung { k with karfreitagNotifiziert := w }) :=
-  Grundlagen.Fristende.rechtzeitig_monoton _ k _ _
+  by
+  intro a a' h
+  unfold bescheinigungRechtzeitig
+  by_cases hv : antrag < tagNr 2007 7 1
+  · simp only [ite_eq_left hv]
+    exact Or.inl rfl
+  · simp only [ite_eq_right hv]
+    exact Grundlagen.Fristende.rechtzeitig_monoton _ k _ _ a a' h
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -397,6 +418,9 @@ example : anpassungZulaessig ⟨2026, 7, 1⟩ none ⟨2027, 7, 1⟩ = true ∧
 
 /-- Bescheinigung des Schadenverlaufs: Antrag am 30. Jänner 2027, zwei Wochen enden am Samstag, dem 13. Februar; der Montag,
     15. Februar, genügt, der Dienstag nicht. -/
+example : bescheinigungRechtzeitig (tagNr 2007 6 30) (tagNr 2007 7 2) = .offen :=
+  bescheinigung_vor_2007_offen _ _ argKalender (by decide)
+
 example : bescheinigungRechtzeitig (tagNr 2027 1 30) (tagNr 2027 2 15) = .ja ∧
     bescheinigungRechtzeitig (tagNr 2027 1 30) (tagNr 2027 2 16) = .nein := by decide +kernel
 
