@@ -20,12 +20,14 @@ theorem frage_salzburg_praxis : erteilung beispielBewerber = AustrianLawLean.Gru
   decide
 
 open AustrianLawLean.SbgSSchG.Schischulbewilligung in
-/-- **Frage:** In einer Salzburger Gemeinde gibt es schon Schischulen. Kann dort eine unbeschränkte Schischulbewilligung
-    erteilt werden, wenn offen ist, ob die grobe Beeinträchtigung des Schischulwesens zu erwarten ist?
-    **Antwort:** Offen, denn § 8 Abs 5 verbietet die unbeschränkte Bewilligung nur bei zu erwartender grober Beeinträchtigung,
-    und diese Frage ist im Modell eine Wertung. -/
+/-- **Frage:** In einer Salzburger Gemeinde gibt es schon eine unbeschränkte Schischule. Jemand, der alle übrigen
+    Voraussetzungen erfüllt, beantragt eine weitere unbeschränkte Bewilligung. Ist sie zu erteilen, wenn offen ist, ob
+    dadurch das Schischulwesen grob beeinträchtigt würde?
+    **Antwort:** Offen. § 8 Abs 5 verbietet die Erteilung, wenn die grobe Beeinträchtigung zu erwarten ist, und ordnet sie an,
+    wenn nicht; diese Prognose ist im Modell eine Wertung. -/
 theorem frage_salzburg_unbeschraenkt :
-    unbeschraenktZulaessig true AustrianLawLean.Grundlagen.Wertung.Wertung.offen =
+    erteilung { beispielBewerber with unbeschraenkt := true, vorhandeneSchulen := true,
+                                      beeintraechtigt := AustrianLawLean.Grundlagen.Wertung.Wertung.offen } =
       AustrianLawLean.Grundlagen.Wertung.Wertung.offen := by
   decide
 

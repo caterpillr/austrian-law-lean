@@ -21,7 +21,7 @@ für einen Stichtag davor `offen` aus. Der Stichtag ist der Tag der Entscheidung
 * **§ 3 Abs 1 Z 1 bis 9 K-SSchG:** Die persönlichen Voraussetzungen sind: die österreichische Staatsbürgerschaft oder die eines Mitgliedstaates der Europäischen Union; die Volljährigkeit und Entscheidungsfähigkeit; die Verläßlichkeit; ein Alter von mindestens 24 Jahren; die körperliche und gesundheitliche Eignung; die Diplomschilehrerprüfung; die Schiführerprüfung; die Verwendung als Diplomschilehrer an einer inländischen Schischule durch mindestens zwei Saisonen nach der Diplomschilehrerprüfung; der Nachweis von unternehmerischem Wissen und Können nach Maßgabe einer Verordnung (Z 8a); die zur Erteilung des Unterrichts unumgänglich notwendigen Kenntnisse der deutschen Sprache.
 * **§ 3 Abs 2 K-SSchG:** „Die zur Führung einer Schischule erforderliche Verläßlichkeit ist dann gegeben, wenn die Persönlichkeit des Antragstellers erwarten läßt, daß er bei der Ausübung seiner Tätigkeit mit dem erforderlichen Verantwortungsbewußtsein und der entsprechenden Sorgfalt tätig sein wird und die ihm durch dieses Gesetz auferlegten Pflichten erfüllen wird.“
 * **§ 3 Abs 3 K-SSchG:** „Die erforderliche Verlässlichkeit ist jedenfalls dann nicht gegeben, wenn der Antragsteller a) wegen einer vorsätzlichen, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung oder b) wegen einer aus Gewinnsucht begangenen oder gegen die öffentliche Sittlichkeit verstoßenden sonstigen strafbaren Handlung von einem ordentlichen Gericht rechtskräftig verurteilt wurde und die Verurteilung in Strafregisterbescheinigungen aufzunehmen ist.“
-* **§ 4 Abs 1 lit a bis d K-SSchG:** Nachzuweisen sind das Verfügungsrecht über für ein Schischulbüro geeignete Räumlichkeiten mit sanitären Anlagen, das Verfügungsrecht über einen geeigneten Schischulsammelplatz, das Verfügungsrecht über ein geeignetes Anfängerübungsgelände (ein Mitbenützungsrecht genügt) und eine ausreichende Haftpflichtversicherung. Nach § 4 Abs 4 kann die Anforderung lit a bis c auch durch eine bindende Zusage nachgewiesen werden.
+* **§ 4 Abs 1 lit a bis d K-SSchG:** Nachzuweisen sind das Verfügungsrecht über für ein Schischulbüro geeignete Räumlichkeiten mit sanitären Anlagen, das Verfügungsrecht über einen geeigneten Schischulsammelplatz, das Verfügungsrecht über ein geeignetes Anfängerübungsgelände (ein Mitbenützungsrecht genügt) und eine ausreichende Haftpflichtversicherung. Nach § 4 Abs 4 kann die Anforderung lit a bis c zur Antragstellung auch durch eine bindende Zusage nachgewiesen werden, und „Die im Abs. 1 lit. a bis c genannten Grundflächen müssen in einem Schigebiet liegen.“
 
 ## Rechtsprechung
 
@@ -31,7 +31,7 @@ Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schisch
 
 * **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`verlaesslich_feststehend`, `erteilung`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 Abs 1 erfüllt sind. Fehlt eine Tatsache, ist das Ergebnis `nein`.
 * **Die Verläßlichkeit hat einen Vorrang der Tatbestände (`verlaesslich_feststehend`):** Liegt eine Verurteilung nach Abs 3 vor, die in die Strafregisterbescheinigung aufzunehmen ist, ist die Verläßlichkeit `nein` für jede Persönlichkeitsprüfung. Sonst entscheidet Abs 2 (Wertung).
-* **Das Alter von 24 Jahren ist eine Grenze auf den Tag (`alter_grenze`):** Am 23. Geburtstag fehlt noch ein Jahr; am 24. Geburtstag ist die Grenze erreicht. Gerechnet werden vollendete Lebensjahre (Lesart, siehe `Grundlagen/Lebensalter.lean`).
+* **Das Alter von 24 Jahren ist eine Grenze auf den Tag (`alter_grenze`):** Am Tag vor dem 24. Geburtstag ist die Person 23, am 24. Geburtstag ist die Grenze erreicht. Gerechnet werden vollendete Lebensjahre (Lesart, siehe `Grundlagen/Lebensalter.lean`).
 
 ## Nicht modelliert
 
@@ -41,11 +41,13 @@ Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schisch
 * **Lücke (nur LGBl 51/2024):** Der Inkrafttretenssatz dieser Novelle steht im PDF der Kundmachung nicht (Reader); das RIS-Feld nennt 5. 7. 2024. Das Modell beruht auf LGBl 69/2022, Art IV, nicht auf 51/2024.
 * Der Nachweis der Verläßlichkeit durch Strafregister (Tilgung, Auskunftsbeschränkung) und die Wertung der Persönlichkeit (Abs 2) sind Eingaben.
 * § 1a Abs 1 (Gleichstellung von Personen aus anderen Staaten der EU, Dienstleistungsfreiheit): Staatsbürgerschaft ist Eingabe.
-* § 4 Abs 4: die Grundflächen müssen in einem Schigebiet liegen (§ 1 Abs 4); die Lage ist nicht geprüft, die Eingabe ist die Tatsache, dass die Flächen zum Schigebiet gehören.
+* § 4 Abs 4: ob die Flächen in einem Schigebiet (§ 1 Abs 4) liegen, ist die Eingabe `imSchigebiet`; die Verordnung zu den sachlichen Anforderungen ist nicht modelliert.
 * § 3 Abs 1 Z 1 bis 9 ohne Prüfung der Zeiträume (Saisonen, Ausbildung) und die Verordnung zu Z 8a: die Nachweise sind Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1, 3, 4 Kärntner Schischulgesetz (Schischulbewilligung) | `alter_grenze`, `geltung_grenze`
 
 namespace AustrianLawLean.KtnSSchG.Schischulbewilligung
 
@@ -55,7 +57,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Eingaben für § 3 und § 4. Tatsachen sind Pflichtfelder ohne Voreinstellung; die Persönlichkeit ist eine Wertung (Abs 2). -/
 structure Bewerber where
-  /-- § 3 Abs 1 Z 1: Staatsbürgerschaft Österreichs oder eines Mitgliedstaates der EU (die Gleichstellung nach § 1a Abs 1 ist Eingabe, nicht geprüft). -/
+  /-- § 3 Abs 1 Z 1: Staatsbürgerschaft Österreichs oder eines Mitgliedstaates der EU oder nach § 1a Abs 1 gleichgestellt (die Gleichstellung selbst wird nicht geprüft). -/
   staatsbuergerschaftEU : Bool
   /-- § 3 Abs 1 Z 2: Volljährigkeit und Entscheidungsfähigkeit. -/
   volljaehrig : Bool
@@ -91,6 +93,8 @@ structure Bewerber where
   anfaengerGelaende : Bool
   /-- § 4 Abs 1 lit d: ausreichende Haftpflichtversicherung. -/
   haftpflicht : Bool
+  /-- § 4 Abs 4: die Grundflächen nach Abs 1 lit a bis c liegen in einem Schigebiet. -/
+  imSchigebiet : Bool
 
 /-- § 3 Abs 1 Z 4: vollendete Lebensjahre mindestens 24 (Lesart: vollendete Jahre am Stichtag). -/
 def alterGenug (b : Bewerber) : Bool :=
@@ -113,9 +117,10 @@ def persoenlich (b : Bewerber) : Wertung :=
                 (und (ofBool b.zweiSaisonen)
                   (und (ofBool b.unternehmerWissen) (ofBool b.deutsch)))))))))
 
-/-- § 4 Abs 1 lit a bis d. -/
+/-- § 4 Abs 1 lit a bis d und Abs 4 (Lage im Schigebiet). -/
 def sachlich (b : Bewerber) : Wertung :=
-  und (ofBool b.raeume) (und (ofBool b.sammelplatz) (und (ofBool b.anfaengerGelaende) (ofBool b.haftpflicht)))
+  und (ofBool b.raeume) (und (ofBool b.sammelplatz) (und (ofBool b.anfaengerGelaende)
+    (und (ofBool b.haftpflicht) (ofBool b.imSchigebiet))))
 
 /-- § 1 Abs 2: die Bewilligung ist zu erteilen, wenn die persönlichen und die sachlichen Anforderungen erfüllt sind. -/
 def erteilung (b : Bewerber) : Wertung :=
@@ -135,7 +140,7 @@ def beispielBewerber : Bewerber :=
     verurteiltVorsatz := false, verurteiltGewinnsucht := false, strafregisterAufnahme := false,
     persoenlichkeit := ja, gesund := true, diplomschilehrer := true, schifuehrer := true,
     zweiSaisonen := true, unternehmerWissen := true, deutsch := true,
-    raeume := true, sammelplatz := true, anfaengerGelaende := true, haftpflicht := true }
+    raeume := true, sammelplatz := true, anfaengerGelaende := true, haftpflicht := true, imSchigebiet := true }
 
 /-- Beispiel: die Persönlichkeit ist offen, sonst alles erfüllt. -/
 def beispielOffen : Bewerber := { beispielBewerber with persoenlichkeit := offen }
@@ -144,15 +149,18 @@ def beispielOffen : Bewerber := { beispielBewerber with persoenlichkeit := offen
 def beispielVerurteilt : Bewerber :=
   { beispielBewerber with verurteiltVorsatz := true, strafregisterAufnahme := true }
 
-/-- Grenze des Alters (§ 3 Abs 1 Z 4): am 23. Geburtstag fehlt noch ein Jahr, am 24. Geburtstag ist er erreicht. -/
+/-- Grenze des Alters (§ 3 Abs 1 Z 4): am Tag vor dem 24. Geburtstag fehlt es noch, am 24. Geburtstag ist es erreicht. -/
 theorem alter_grenze :
     AustrianLawLean.Grundlagen.Datum.lebensalter ⟨2000, 12, 24⟩ ⟨2024, 12, 23⟩ = 23 ∧
     AustrianLawLean.Grundlagen.Datum.lebensalter ⟨2000, 12, 24⟩ ⟨2024, 12, 24⟩ = 24 := by
   decide
 
-/-- Ein feststehender Mangel schlägt eine offene Wertung: eine rechtskräftige Verurteilung macht die Verläßlichkeit `nein`, auch wenn die Persönlichkeit offen ist. -/
+/-- Ausgewiesen (entfaltet die Definition). Ein feststehender Mangel schlägt eine offene Wertung: eine rechtskräftige Verurteilung macht die Verläßlichkeit `nein`, auch wenn die Persönlichkeit offen ist. -/
 theorem verlaesslich_feststehend (w : Wertung) : verlaesslich true w = nein := by
   rfl
+
+/-- § 4 Abs 4: außerhalb eines Schigebiets ist die Bewilligung nicht zu erteilen. -/
+example : erteilung { beispielBewerber with imSchigebiet := false } = nein := by decide
 
 /-- Beispiel für ein Ergebnis `ja`. -/
 example : erteilung beispielBewerber = ja := by decide
