@@ -5,6 +5,9 @@ import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.GGG.Pauschalgebuehr
+import AustrianLawLean.GGG.Gebuehrenfreiheit
+import AustrianLawLean.GGG.Streitgenossen
+import AustrianLawLean.GGG.Zahlungspflicht
 import AustrianLawLean.JN.Delegation
 import AustrianLawLean.JN.Zustaendigkeitsdauer
 import AustrianLawLean.JN.Zustaendigkeitspruefung
@@ -167,6 +170,35 @@ open JN.Besetzung in
 theorem einzelrichter_oder_senat :
     besetzungGerichtshof { beispielSache with antrag := none } nichtsSpaeter false = some .einzelrichter ∧
     besetzungGerichtshof beispielSache nichtsSpaeter false = some (.senat 3 0) := by
+  decide
+
+open GGG.Pauschalgebuehr ZPO.Kosten in
+/-- **Frage:** Ich klage 5 000 Euro ein. Was kostet das bei Gericht, und bekomme ich es zurück, wenn ich gewinne?
+    **Antwort:** Die Pauschalgebühr beträgt 436 Euro (Stand Dezember 2026). Du zahlst sie, wenn du die Klage einbringst. Gewinnst
+    du zur Gänze, muss die Gegenseite dir deine Kosten samt dieser Gebühr ersetzen. Ob du das Geld dann auch bekommst, hängt davon
+    ab, ob bei ihr etwas zu holen ist. Anwaltskosten kommen dazu. -/
+theorem ggg_frage_5000_zurueck (vk vb gb : Nat) :
+    pauschalgebuehr .streitig 500000 .normal = 43600 ∧ netto vk vb 43600 gb 500000 500000 = vk + 43600 :=
+  ⟨by decide, netto_voller_erfolg _ _ _ _ _ (by decide)⟩
+
+open GGG.Gebuehrenfreiheit in
+/-- **Frage:** Ich kann mir die Gerichtsgebühr nicht leisten. Bis wann muss ich Verfahrenshilfe beantragen?
+    **Antwort:** Am besten gleich mit der Klage oder bei deinem ersten Schritt im Verfahren. Dann gilt die Befreiung auch für alles davor.
+    Stellst du den Antrag später, bist du erst ab diesem Tag befreit; was vorher schon angefallen ist, musst du zahlen. Die
+    Befreiung gibt es nur, wenn das Gericht sie bewilligt. -/
+theorem ggg_frage_verfahrenshilfe_bis_wann :
+    freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ true = .frei ∧
+    freiNachVerfahrenshilfe .bewilligt ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ false = .nichtFrei ∧
+    freiNachVerfahrenshilfe .abgewiesen ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ true = .nichtFrei := by
+  decide
+
+open GGG.Streitgenossen in
+/-- **Frage:** Drei Nachbarn klagen gemeinsam eine Firma auf zusammen 5 000 Euro. Ist die Gebühr höher?
+    **Antwort:** Ja. Die Beträge werden zusammengezählt, und weil ihr zu dritt klagt, kommen 15 Prozent dazu: aus 436 werden 501,40
+    Euro (Stand Dezember 2026). Jeder haftet für den ganzen Betrag. -/
+theorem ggg_frage_drei_klaeger :
+    zuschlag 1 43600 ⟨3, 1, true⟩ false ⟨2026, 12, 24⟩ = .betrag 6540 ∧ 43600 + 6540 = 50140 ∧
+    GGG.Zahlungspflicht.ungeteilteHandBetrag 3 50140 = some 50140 := by
   decide
 
 end AustrianLawLean.Fragen.Zivilprozess
