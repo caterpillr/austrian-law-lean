@@ -597,7 +597,7 @@ def verlangenRechtzeitig (z : Teilzeit) (schriftlich : Bool) (zugang verlangen :
 /-- Grenzfälle: Zugang am Dienstag, 1. 6. 2027: fünfter Tag ist der Sonntag, 6. 6., also bis Montag, 7. 6. Zugang am Montag,
     7. 6.: bis Samstag, 12. 6., verschoben auf Montag, 14. 6. Mündlich nicht; eine Teilzeit, die nur Abs 1 erfasst, hat keine
     Antwort. -/
-theorem verlangen_grenzen :
+theorem begruendung_verlangen_grenzen :
     verlangenRechtzeitig beispielLang true ⟨2027, 6, 1⟩ ⟨2027, 6, 7⟩ = some .ja ∧
     verlangenRechtzeitig beispielLang true ⟨2027, 6, 1⟩ ⟨2027, 6, 8⟩ = some .nein ∧
     verlangenRechtzeitig beispielLang true ⟨2027, 6, 7⟩ ⟨2027, 6, 14⟩ = some .ja ∧
