@@ -2389,19 +2389,31 @@
 | [`SHGG/Hoechstsaetze.lean`](AustrianLawLean/SHGG/Hoechstsaetze.lean) | § 5 SH-GG (Höchstsätze, Deckel 175 %) | `drei_erwachsene_ueber_deckel`, `gedeckelt_le_grenze`, `erwachsene_mono` |
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
+| [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
+| [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |
+| [`SMG/Befugnisse.lean`](AustrianLawLean/SMG/Befugnisse.lean) | § 43 SMG | `smg43Grenzdurchsuchung`, `smg43Recht`, `smg43Zoll` |
 | [`SMG/Begriffe.lean`](AustrianLawLean/SMG/Begriffe.lean) | §§ 1 bis 4 SMG, OGH RS0129963 (Begriffe Suchtgift, psychotroper Stoff, Drogenausgangsstoff) | `smgOhneVerordnungKeinSuchtgift`, `smgPflanzeBeschraenktAberKeinSuchtgift`, `smgAusgangsstoffKeinSuchtmittel` |
 | [`SMG/Behandlung.lean`](AustrianLawLean/SMG/Behandlung.lean) | § 8 SMG, OGH RS0117221 (ärztliche Behandlung mit Suchtmitteln) | `smgAnwendungNurInBehandlung`, `smgBehandlungStandOffen` |
 | [`SMG/Behoerden.lean`](AustrianLawLean/SMG/Behoerden.lean) | § 23 SMG (zuständige Behörden für Drogenausgangsstoffe) | `smgZustaendig273`, `smgZustaendig111`, `smgMeldestichtage` |
 | [`SMG/Drogenausgangsstoffe.lean`](AustrianLawLean/SMG/Drogenausgangsstoffe.lean) | §§ 17 bis 22 SMG (Vorkehrungen, Überwachung, Sicherstellung bei Drogenausgangsstoffen) | `smgSicherstellungStraftat`, `smgSicherstellungVerstoss`, `smgZollAblehnung`, `smgWeg` |
+| [`SMG/Drogenausgangsstraftat.lean`](AustrianLawLean/SMG/Drogenausgangsstraftat.lean) | §§ 32, 33 SMG, OGH RS0135482, RS0135483 | `smg32Tabelle`, `smg32Verdraengung`, `smg33Nur27bis31a` |
 | [`SMG/Einrichtungen.lean`](AustrianLawLean/SMG/Einrichtungen.lean) | §§ 15, 16 SMG (Einrichtungen, Verschwiegenheit, Förderung) | `smgEinrichtungAlleDrei`, `smgVerschwiegenheitNichtBeiSubstitution`, `smgFoerderungTraeger` |
+| [`SMG/Einziehung.lean`](AustrianLawLean/SMG/Einziehung.lean) | § 34 SMG, § 26 StGB, § 445a StPO | `smg34NurGenannte`, `smg34Verlangen` |
 | [`SMG/ErlaubterVerkehr.lean`](AustrianLawLean/SMG/ErlaubterVerkehr.lean) | §§ 5, 6, 6a, 7 SMG (wer Suchtmittel erwerben, besitzen, erzeugen, abgeben darf; Anbauverbot) | `smgOhneErlaubnisVerboten`, `smgPatientNichtWeitergeben`, `smgPflegeLesartStreit`, `smgErlaubtNichtStrafbar` |
 | [`SMG/Geltung.lean`](AustrianLawLean/SMG/Geltung.lean) | §§ 1 bis 24c SMG, Übergang (§ 47 SMG: seit wann der heutige Wortlaut gilt) | `smgGeltungGrenze`, `smgBefristungGrenze` |
 | [`SMG/Gesundheit.lean`](AustrianLawLean/SMG/Gesundheit.lean) | §§ 11, 12, 13 SMG | `eigengebrauch_keine_strafanzeige`, `schule_meldet_nur_bei_luecke`, `pflicht_braucht_alle_bedingungen`, `vorgehen_wie_bisher`, `vorgehen_exakt` (Missbrauchsverdacht als Wertung, Ausgang `verdachtOffen`) |
+| [`SMG/Nachsicht.lean`](AustrianLawLean/SMG/Nachsicht.lean) | § 40 SMG, OGH RS0119761, RS0122912 | `smg40Nachsicht`, `smg40Verbuesst`, `smg40Beschwerdefrist` |
+| [`SMG/PsychotropeStoffe.lean`](AustrianLawLean/SMG/PsychotropeStoffe.lean) | §§ 30, 31, 31a, 31b SMG, OGH RS0130720 | `smgPsychotropBisGrenzmengeNur30`, `smgArzneimittelGewinnBleibtStrafbar` |
 | [`SMG/Register.lean`](AustrianLawLean/SMG/Register.lean) | §§ 24 bis 24c SMG (Register, Meldungen, Behandlungsbeginn und -ende) | `smgStraferkenntnisse`, `smgBegutachtung`, `smgUnterbrechungGrenze`, `smgTodesfallAufAnforderung` |
+| [`SMG/Registerdaten.lean`](AustrianLawLean/SMG/Registerdaten.lean) | §§ 24d, 25, 26, 26a SMG | `smg25LoeschfristGrenze`, `smg25AusnahmeNurPseudonym`, `smg26NurBvb`, `smg26Weitergabe` |
 | [`SMG/Ruecktritt.lean`](AustrianLawLean/SMG/Ruecktritt.lean) | §§ 35, 37, 38 SMG, OGH RS0117053, RS0132559, RS0131952, RS0121807 | `abs1_zwingend_ohne_schuld_und_praevention`, `abs2_schwere_schuld_sperrt`, `eigengebrauch_unter_fuenf_jahren` |
 | [`SMG/Sicherung.lean`](AustrianLawLean/SMG/Sicherung.lean) | §§ 9, 10 SMG (Sicherung des Suchtmittelvorrats) | `smgSicherungsPflichtige`, `smgAnordnungNurBeiAnlass` |
 | [`SMG/Substitution.lean`](AustrianLawLean/SMG/Substitution.lean) | § 8a SMG, VfGH E1435/2023 (Meldungen, Dauerverschreibung, Vidierung, Schweigepflicht, Apotheke) | `smgMitteilungBrauchtGrund`, `smgFiktionAuslaufend`, `smgApothekeBehoerdeNurBekannt`, `smgEndeNurBekannt` |
 | [`SMG/Suchtgift.lean`](AustrianLawLean/SMG/Suchtgift.lean) | §§ 27, 28, 28a, 28b SMG, § 1 SGV, OGH RS0124624, RS0126214, RS0131857 | `unter_grenzmenge_nur_27`, `besitz_ueber_grenzmenge_ohne_vorsatz_bleibt_27`, `gewoehnung_mildert_27` |
+| [`SMG/Therapiekosten.lean`](AustrianLawLean/SMG/Therapiekosten.lean) | § 41 SMG | `smg41DreiVoraussetzungen`, `smg41Deckelung`, `smg41Beschwerdefrist` |
+| [`SMG/Uebergang.lean`](AustrianLawLean/SMG/Uebergang.lean) | §§ 45 bis 50 SMG, Art. 10 BGBl. I Nr. 134/2002, §§ 1, 61 StGB | `smg48UrteilVorInkrafttreten` |
+| [`SMG/Ueberwachung.lean`](AustrianLawLean/SMG/Ueberwachung.lean) | § 36 SMG | `smg36Anzeige`, `smg36Bestaetigungen` |
+| [`SMG/Verwaltungsstrafen.lean`](AustrianLawLean/SMG/Verwaltungsstrafen.lean) | §§ 44, 44a SMG | `smg44Subsidiaritaet`, `smg44aAusnahme` |
 | [`SOHAG/Anrechnung.lean`](AustrianLawLean/SOHAG/Anrechnung.lean) | §§ 15, 16 Oö. SOHAG (Freibetrag, Schonvermögen) | `freibetrag_nie_ueber_grundsatz`, `freibetrag_gedeckelt`, `wiederholung_nach_36_monaten` |
 | [`SOHAG/Richtsaetze.lean`](AustrianLawLean/SOHAG/Richtsaetze.lean) | §§ 5, 7, 8 Oö. SOHAG (Richtsätze Oberösterreich) | `erwachsene_wie_grundsatz`, `kinder_summe_mono`, `je_kind_degressiv` |
 | [`Sozialhilfe.lean`](AustrianLawLean/Sozialhilfe.lean) | Wien und Oberösterreich im Vergleich (sieben Länder `none`) | `schonvermoegen_wien_ooe_gleich`, `oberoesterreich_kinder_nie_mehr_als_wien`, `beide_schliessen_subsidiaer_schutz_aus` |
