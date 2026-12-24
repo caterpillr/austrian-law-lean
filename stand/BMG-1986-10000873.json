@@ -28,6 +28,17 @@
         "NOR40095782"
       ],
       "ausser_kraft": "2012-06-30"
+    },
+    {
+      "kurz": "BMG 1986",
+      "gesetzesnummer": "10000873",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40268786",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnVerteilung.lean"
+      ],
+      "notiz": "Anlage zu § 2: Zuständigkeit für die Schifffahrt; nur zitiert, nicht modelliert"
     }
   ]
 }
