@@ -206,3 +206,7 @@ Die 11 Überlebenden ändern kein Ergebnis:
 
 * Vertauschte Argumente bei symmetrischen Verknüpfungen in `beteiligungFolge33`, `befangenheit33` (3), `pruefungErstWaehrendBegruendung36b`, `folge53`, `identitaetBestaetigt55` und `erfordernisseErfuellt25`.
 * `folgenderWerktag36c` (3): § 903 ABGB kennt den Karfreitag nicht, und die Wertung im Kalender wirkt beim Verschieben nicht.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `9f6e87ade`: alle Spalten 0, die Negativkontrollen eingeschlossen.
