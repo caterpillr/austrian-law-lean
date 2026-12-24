@@ -303,3 +303,63 @@ Kompilieren und die `decide`-Beispiele; der andere Teil des Pakets; BVwG; die un
 ### Zahl je Klasse
 
 Klasse 1: 5. Klasse 2: 9. Klasse 3: 1. Klasse 4: 6. **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+Stand 24. Dezember 2026. Alle Befunde am Text geprüft. A = Teil A, B = Teil B. Module ohne Pfad liegen in `AustrianLawLean/GGG/`.
+
+### Teil A
+
+1. A1 umgesetzt: Die erfolglose Einziehung hängt nicht mehr an der Überreichung (`Ausfall.einziehungErfolglos`, `spaeterAlsDreiMonate`, `ggg31_einziehung_ohne_ueberreichung`), Tests an und nach den drei Monaten.
+2. A2 umgesetzt: `mehrbetragZurueck .kfzStoerung .vorZustellung = true`.
+3. A3 umgesetzt: die Verordnungsermächtigung ist gestrichen, die Bestimmung ist mit Grund `@nicht-modelliert`.
+4. A4 umgesetzt: `rueckzahlungNurAufAntrag` verlangt das Übermaß aus dem rückwirkenden Tarif, sonst `none`.
+5. A5 umgesetzt: `Tp5.anmeldung` nimmt je Schriftsatz die Zahl der Gläubiger.
+6. A6 umgesetzt: Ob lit b „Exekutionsantrag“ ist, ist eine `Wertung`; offen ergibt `Hoehe.offen` mit beiden Beträgen.
+7. A7 nur eingeschränkt: Die Schlüssel des § 32 sind im Werkzeug mehrdeutig (Werkzeug nicht geändert, wird gesondert gelöst). Der Paketbericht nennt die Einschränkung und enthält den Abgleich je Tarifpost von Hand.
+8. A8 umgesetzt: TP 4 Anm 2, 3, 5, 8 (`mehrbetragZurueck`, `mitEintragung`, `vollzugsgebuehrBefreit`), TP 5 Anm 2 (`nebenTp5`), TP 1 Anm 2a (`vergleichImAusserstreit`) gerechnet; TP 6 Anm 1 Satz 2, die Sätze nach Anm 6 und die Fälligkeit nach TP 1 Anm 5 als nicht modelliert genannt.
+9. A9 umgesetzt: `par49` ist ein eigenes Merkmal neben Verfahren und Rechtsmittel (`ggg32_par49_einstweilige_haelfte`).
+10. A10 umgesetzt: Für Gewaltschutzverfügungen rechnet das Modell den Vorbehalt des § 7 Abs 1 Z 1a über `Zahlungspflicht.schuldner7`; ohne Angabe keine Antwort.
+11. A11 umgesetzt: beide Fristenden (Fristenübereinkommen und § 33 Abs 2 AVG), dazwischen `offen`; Tests zum 24., 28. und 29. Dezember 2026. § 6b Abs 1 GEG gelesen.
+12. A12 umgesetzt: Anm 4 nicht auf `halbierterTatbestand`; bei Anm 3 offen zwischen Viertel und Achtel.
+13. A13 umgesetzt: eigene Regeln `novelle106Rest`, `novelle153Z3bZ6`, `paragraph21Abs4`.
+14. A14 umgesetzt: `alteTarifpost14Z1` rechnet aus dem Tag der Einleitung; zwischen 1. März und 1. Juli 2001 offen (`ggg_art18p8_zwischenraum_offen`).
+15. A15 umgesetzt: außerhalb von Firmenbuchsachen und für spätere Anträge keine Antwort.
+16. A16 umgesetzt: Begründung mit Art. VI Z 85 lit a und f.
+17. A17 umgesetzt: Spannung um die alte Fassung mit 50 % (höchstens 290 Euro, `NOR40041457`) ergänzt. Den Höchstbetrag von 400 Euro habe ich in keiner gelesenen Fassung geprüft und nicht aufgenommen.
+18. A18 umgesetzt: VwGH Ra 2023/16/0066 und Ra 2023/16/0103 (gelesen) im Modul; Ra 2023/16/0111 (gelesen) nicht aufgenommen: sie betrifft den Wert im Rechtsmittelverfahren, den das Modell als Eingabe nimmt.
+19. A19 umgesetzt: je Modulkopf ein **Befund**.
+
+### Teil B
+
+1. B1 umgesetzt: `aenderungen` zählt Z 2 bis 8 nur einmal (`ggg32_tp10_verschmelzung_einmal`).
+2. B2 umgesetzt: Zwischenbeglaubigung je Urkunde (`ggg32_tp14_zwischenbeglaubigung_je_urkunde`).
+3. B3 umgesetzt: jeder Befreiungsgrund gilt nur für seinen Posten und seine Menge (`deckt15`, `ggg32_tp15_befreiung_gebunden`).
+4. B4 umgesetzt: Antwort nennt 4,89 Euro, 19 Euro für den Auszug bei Gericht und den möglichen Zuschlag.
+5. B5 umgesetzt: vor dem 30. Juli 2026 ist jede unmittelbare elektronische Adresssuche frei (`Zugang`).
+6. B6 umgesetzt: Z 3, Z 6 und Anm 9 in `eintragungsgebuehr`; Modulkopf berichtigt.
+7. B7 wie A7; die falsch angehängten Schlüssel `lita/z4` bis `z8` stehen jetzt bei den Eingabengebühren in `TarifFirmenbuch`.
+8. B8 umgesetzt: `berufung` und `nichtigkeitsbeschwerde` verlangen die Angabe Privatanklage, sonst `none`.
+9. B9 umgesetzt: §§ 25a bis 25c unter ‚Nicht modelliert‘ samt Ende (Anträge vor dem 1. Juli 2026, Art. VI Z 82).
+10. B10 umgesetzt: Parameter heißt `zahlungspflichtigerMinderjaehrig`.
+11. B11 umgesetzt: `bemessungNachlass`, `nebenTp8`, `imRangSimultan`, `simultanGebuehr`, `gebuehrMitSonstigerVereinbarung`, `nebenTp12`, Vormerkung der Schiffshypothek; TP 9 Anm 1 Satz 2 im Doc-Text.
+12. B12 umgesetzt: Antwort nennt 812 Euro für beide zusammen, die Befreiung bei geringem Einkommen und die Grundbuchsgebühr.
+13. B13 umgesetzt: `nachAbbuchung` nur lit b Z 1 und 3, `abfrage` verlangt den Weg über das Rechenzentrum, Lesart zu NeuFöG, `gebuehrNeugruendung` wirkt auf die Gebühren.
+14. B14 umgesetzt: `GGG/Eintragungsgebuehr` rundet nach § 6 Abs 2 auf; Zeile in `CORRECTIONS.md`.
+15. B15 umgesetzt: Durchreicher gerechnet (`einwendungenGebuehr`, `eintragungsgebuehr`, `rechtsmittelGebuehrParteien`) oder gestrichen (`solidarhaftung`).
+16. B16 umgesetzt: `einkommensschwachFrei`.
+17. B17 umgesetzt: eigene Konstruktoren für die Rechtsmittel zur Pflegschaftsrechnung.
+18. B18 umgesetzt: 161 Euro aus BGBl. II Nr. 51/2025.
+19. B19 umgesetzt: Fassungsdaten und Dokumentnummern auf der Fehlerseite berichtigt.
+20. B20 umgesetzt: VwGH 2009/16/0259 als überholt gekennzeichnet.
+21. B21 umgesetzt: Hinweis zu Ehegattenunterhalt mit VwGH 86/16/0186.
+
+### Offen
+
+* Art. VI Z 84: Das Modell wendet die Kfz-Sonderregel bis Ende 2033 an, obwohl Anm 5 nur Klagen vor dem 1. Jänner 2031 erfasst; nicht Teil der Befunde.
+* Die Mehrdeutigkeit der Schlüssel in § 32 (A7, B7) bleibt, bis das Werkzeug sie löst.
+
+### Mutation
+
+13 Module: 2 505 Mutanten, 2 375 gültig, 2 361 getötet, 14 überlebt, alle gleichwertig zum Original (Einzelheiten im Paketbericht).
+Im ersten Lauf waren es 33; dafür sind Grenzfallbeispiele ergänzt.

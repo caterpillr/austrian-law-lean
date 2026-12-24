@@ -17,9 +17,15 @@ Zitate:
 
 ## Lesarten
 
-* TP 14 Z 12: BGBl. II Nr. 227/2026 nennt 161 Euro ab 1. Jänner 2026 und 170 Euro ab 1. Jänner 2027; davor (seit dem
-  Grundbetrag) 131 Euro.
+* TP 14 Z 12: BGBl. II Nr. 51/2025 (Art. II Abs 2) nennt 161 Euro ab 1. Jänner 2026, BGBl. II Nr. 227/2026 170 Euro ab
+  1. Jänner 2027; davor (seit dem Grundbetrag) 131 Euro.
 * „Über 120 GB für je weitere 500 GB“: 45 Euro für bis zu 120 GB plus weitere 45 Euro je angefangene 500 GB darüber.
+
+## Befunde
+
+**Befund:** Bei Beglaubigungen über eine vorgesetzte Behörde kostet jede Urkunde eine Gebühr, die weitere Stufe nichts
+(`ggg32_tp14_zwischenbeglaubigung_je_urkunde`); eine Befreiung der Kopien gilt nur für die genannten Seiten und Personen
+(`ggg32_tp15_befreiung_gebunden`).
 
 ## Rechtsprechung
 
@@ -36,7 +42,7 @@ Abfrage beim RIS am 24. Dezember 2026: `GGG TP14` beim VwGH 0 Treffer, `GGG TP15
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ Art. 1 32 GGG, Tarifposten 14 und 15 | `ggg32_tp15_erste_seite_kopie`
+-- Modultabelle: §§ Art. 1 32 GGG, Tarifposten 14 und 15 | `ggg32_tp15_erste_seite_kopie`, `ggg32_tp14_zwischenbeglaubigung_je_urkunde`, `ggg32_tp15_befreiung_gebunden`
 
 namespace AustrianLawLean.GGG.TarifVerwaltung
 
@@ -77,15 +83,14 @@ def betrag14 : Tp14 → Betrag
   | .lobbyingCD => ⟨11700, 14400, 15200⟩
   | .exekutionsabfrage => ⟨1070, 1320, 1400⟩
 
-/-- TP 14 Z 1 bis 17 (ohne Z 12) mit Anm 2 (Zwischenbeglaubigung nur einmal), 2a (Feilbietung je Feilbietung einmal) und 7
+/-- TP 14 Z 1 bis 17 (ohne Z 12) mit Anm 2 (je Urkunde eine Gebühr, auch wenn eine vorgesetzte Behörde weiter beglaubigen muss;
+    `anzahl` ist dann die Zahl der Urkunden), 2a (Feilbietung je Feilbietung einmal) und 7
     (Abfragen des Schuldners durch den Vertreter frei); `anzahl`: Zahl der Amtshandlungen.
     @key 10002667/art1p32/z1/satz1, art1p32/z2, art1p32/z6/satz1, art1p32/lita/z1, art1p32/lita/z2 -/
 def gebuehr14 (v : Tp14) (schuldnervertreter : Bool) (anzahl : Nat) (tag : Datum) : Option Nat :=
   if Datum.lt tag beginn then none
   else if v = .exekutionsabfrage ∧ schuldnervertreter then some 0
-  else match v with
-    | .zwischenbeglaubigung => ((betrag14 v).am tag).map (fun b => if anzahl = 0 then 0 else b)
-    | _ => ((betrag14 v).am tag).map (· * anzahl)
+  else ((betrag14 v).am tag).map (· * anzahl)
 
 /-- Anm 3 zur Registerauskunft: jede weitere Ausfertigung 2,47 Euro (3,04, 3,21). -/
 def weitereAusfertigungen (anzahl : Nat) (tag : Datum) : Option Nat :=
@@ -120,30 +125,67 @@ def betrag15 : Tp15 → Betrag
 
 /-- Gebührenfreie Fälle nach TP 15 Anm 1 (lit a bis g). -/
 inductive Frei15 where
-  | amtswegigeZustellung
+  /-- lit a: eine Ausfertigung bei Zustellung von Amts wegen oder ihre neuerliche Zusendung mit Rechtskraftbestätigung;
+      `dieseAusfertigung`: es ist diese Ausfertigung. -/
+  | amtswegigeZustellung (dieseAusfertigung : Bool)
+  /-- lit b. -/
   | amtshilfeOderUntersuchungsausschuss
+  /-- lit c: Rechtsanwalt als juristische Prozessbegleitung. -/
   | juristischeProzessbegleitung
-  | kinderbeistandErsteKopie
+  /-- lit d: Kinderbeistand; `ersteOderErgaenzung`: die erste vollständige Aktenkopie oder eine monatliche (aus besonderen Gründen
+      frühere) Ergänzung. -/
+  | kinderbeistand (ersteOderErgaenzung : Bool)
+  /-- lit e: Ausbildungsausweise und Beurteilungen. -/
   | rechtspraktikant
+  /-- lit f. -/
   | insolvenzverwalterBestaetigung
+  /-- lit g. -/
   | pflegschaftOderVerlassenschaftOhneAbhandlung
   deriving DecidableEq, Repr
 
-/-- TP 15 lit a bis c und e bis g mit Anm 1; `anzahl` Seiten, Ausdrucke oder Anträge.
+/-- Welche Posten eine Befreiung der Anm 1 deckt; die elektronische Kopie (lit d) steht in `datentraeger`. -/
+def deckt15 : Frei15 → Tp15 → Bool
+  | .amtswegigeZustellung dieser, .kopieGerichtSeite => dieser
+  | .amtshilfeOderUntersuchungsausschuss, .kopieGerichtSeite => true
+  | .amtshilfeOderUntersuchungsausschuss, .kopieSelbstSeite => true
+  | .juristischeProzessbegleitung, .kopieGerichtSeite => true
+  | .juristischeProzessbegleitung, .kopieSelbstSeite => true
+  | .kinderbeistand erste, .kopieGerichtSeite => erste
+  | .kinderbeistand erste, .kopieSelbstSeite => erste
+  | .rechtspraktikant, .kopieGerichtSeite => true
+  | .rechtspraktikant, .kopieSelbstSeite => true
+  | .insolvenzverwalterBestaetigung, .amtsbestaetigungSeite => true
+  | .pflegschaftOderVerlassenschaftOhneAbhandlung, .amtsbestaetigungSeite => true
+  | _, _ => false
+
+/-- TP 15 lit a bis c und e bis g mit Anm 1; `anzahl` Seiten, Ausdrucke oder Anträge. Eine Befreiung wirkt nur für die Posten, die
+    sie deckt (`deckt15`).
     @key 10002667/art1p32/z10, art1p32/z11/satz1, art1p32/z12
     @key 10002667/art1p32/z1/lita, art1p32/z1/litb, art1p32/z1/litc, art1p32/z1/litd, art1p32/z1/lite, art1p32/z1/litf, art1p32/z1/litg -/
 def gebuehr15 (p : Tp15) (frei : Option Frei15) (anzahl : Nat) (tag : Datum) : Option Nat :=
   if Datum.lt tag beginn then none
-  else if frei.isSome then some 0
+  else if frei.any (deckt15 · p) then some 0
   else ((betrag15 p).am tag).map (· * anzahl)
 
-/-- TP 15 lit d: elektronische Kopien nach Datenmenge in GB.
+/-- TP 15 lit d: elektronische Kopien nach Datenmenge in GB; frei sind sie bei Amtshilfe, juristischer Prozessbegleitung und für die
+    erste Aktenkopie (samt Ergänzungen) des Kinderbeistands.
     @key 10002667/art1p32/litd -/
-def datentraeger (gb : Nat) (tag : Datum) : Option Nat :=
-  match (⟨1500, 1800, 1900⟩ : Betrag).am tag, (⟨2500, 3100, 3300⟩ : Betrag).am tag, (⟨4500, 5500, 5800⟩ : Betrag).am tag with
+def datentraeger (frei : Option Frei15) (gb : Nat) (tag : Datum) : Option Nat :=
+  if Datum.lt tag beginn then none
+  else if frei = some .amtshilfeOderUntersuchungsausschuss ∨ frei = some .juristischeProzessbegleitung ∨
+      frei = some (.kinderbeistand true) then some 0
+  else match (⟨1500, 1800, 1900⟩ : Betrag).am tag, (⟨2500, 3100, 3300⟩ : Betrag).am tag, (⟨4500, 5500, 5800⟩ : Betrag).am tag with
   | some a, some b, some c =>
     some (if gb ≤ 7 then a else if gb ≤ 30 then b else if gb ≤ 120 then c else c + (gb - 120 + 499) / 500 * c)
   | _, _, _ => none
+
+theorem ggg32_tp14_zwischenbeglaubigung_je_urkunde :
+    gebuehr14 .zwischenbeglaubigung false 3 ⟨2026, 12, 24⟩ = some 5700 := by decide
+
+theorem ggg32_tp15_befreiung_gebunden :
+    gebuehr15 .apostille (some .rechtspraktikant) 1 ⟨2026, 12, 24⟩ = some 1900 ∧
+      gebuehr15 .amtsbestaetigungSeite (some .insolvenzverwalterBestaetigung) 1 ⟨2026, 12, 24⟩ = some 0 ∧
+      gebuehr15 .kopieGerichtSeite (some .insolvenzverwalterBestaetigung) 1 ⟨2026, 12, 24⟩ = some 91 := by decide
 
 theorem ggg32_tp15_erste_seite_kopie : gebuehr15 .kopieGerichtSeite none 1 ⟨2026, 12, 24⟩ = some 91 := by decide
 
@@ -204,7 +246,7 @@ example : (betrag15 .apostille).am ⟨2026, 12, 24⟩ = some 1900 := by decide
 example : (betrag15 .zustellungsantrag).am ⟨2023, 8, 1⟩ = some 5000 := by decide
 example : (betrag15 .zustellungsantrag).am ⟨2025, 4, 1⟩ = some 6200 := by decide
 example : (betrag15 .zustellungsantrag).am ⟨2026, 12, 24⟩ = some 6600 := by decide
-example : gebuehr14 .zwischenbeglaubigung false 3 ⟨2026, 12, 24⟩ = some 1900 := by decide
+example : gebuehr14 .zwischenbeglaubigung false 3 ⟨2026, 12, 24⟩ = some 5700 := by decide
 example : gebuehr14 .zwischenbeglaubigung false 0 ⟨2026, 12, 24⟩ = some 0 := by decide
 example : gebuehr14 .zeugnisListeRegister false 2 ⟨2026, 12, 24⟩ = some 16400 := by decide
 example : gebuehr14 .exekutionsabfrage true 5 ⟨2026, 12, 24⟩ = some 0 := by decide
@@ -222,33 +264,50 @@ example : veroeffentlichung true ⟨2027, 1, 1⟩ = some 17000 := by decide
 example : veroeffentlichung false ⟨2026, 12, 24⟩ = some 0 := by decide
 example : veroeffentlichung true ⟨2023, 7, 31⟩ = none := by decide
 example : gebuehr15 .urkundensammlungSeite none 4 ⟨2026, 12, 24⟩ = some 676 := by decide
-example : gebuehr15 .apostille (some .rechtspraktikant) 4 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieGerichtSeite (some .rechtspraktikant) 4 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieGerichtSeite (some (.amtswegigeZustellung true)) 4 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieGerichtSeite (some (.amtswegigeZustellung false)) 1 ⟨2026, 12, 24⟩ = some 91 := by decide
+example : gebuehr15 .kopieSelbstSeite (some (.amtswegigeZustellung true)) 1 ⟨2026, 12, 24⟩ = some 47 := by decide
+example : gebuehr15 .kopieSelbstSeite (some .amtshilfeOderUntersuchungsausschuss) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieGerichtSeite (some .juristischeProzessbegleitung) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieSelbstSeite (some .juristischeProzessbegleitung) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieGerichtSeite (some (.kinderbeistand true)) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .kopieSelbstSeite (some (.kinderbeistand false)) 1 ⟨2026, 12, 24⟩ = some 47 := by decide
+example : gebuehr15 .kopieSelbstSeite (some .rechtspraktikant) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .amtsbestaetigungSeite (some .pflegschaftOderVerlassenschaftOhneAbhandlung) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehr15 .apostille (some .rechtspraktikant) 4 ⟨2026, 12, 24⟩ = some 7600 := by decide
+example : datentraeger (some .amtshilfeOderUntersuchungsausschuss) 8 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : datentraeger (some .rechtspraktikant) 8 ⟨2026, 12, 24⟩ = some 3300 := by decide
 example : gebuehr15 .kopieSelbstSeite none 1 ⟨2023, 7, 31⟩ = none := by decide
-example : datentraeger 1 ⟨2026, 12, 24⟩ = some 1900 := by decide
-example : datentraeger 7 ⟨2026, 12, 24⟩ = some 1900 := by decide
-example : datentraeger 8 ⟨2026, 12, 24⟩ = some 3300 := by decide
-example : datentraeger 30 ⟨2026, 12, 24⟩ = some 3300 := by decide
-example : datentraeger 31 ⟨2026, 12, 24⟩ = some 5800 := by decide
-example : datentraeger 120 ⟨2026, 12, 24⟩ = some 5800 := by decide
-example : datentraeger 121 ⟨2026, 12, 24⟩ = some 11600 := by decide
-example : datentraeger 620 ⟨2026, 12, 24⟩ = some 11600 := by decide
-example : datentraeger 621 ⟨2026, 12, 24⟩ = some 17400 := by decide
-example : datentraeger 8 ⟨2024, 1, 1⟩ = some 2500 := by decide
-example : datentraeger 31 ⟨2025, 4, 1⟩ = some 5500 := by decide
-example : datentraeger 1 ⟨2023, 7, 31⟩ = none := by decide
+example : datentraeger none 1 ⟨2026, 12, 24⟩ = some 1900 := by decide
+example : datentraeger none 7 ⟨2026, 12, 24⟩ = some 1900 := by decide
+example : datentraeger none 8 ⟨2026, 12, 24⟩ = some 3300 := by decide
+example : datentraeger none 30 ⟨2026, 12, 24⟩ = some 3300 := by decide
+example : datentraeger none 31 ⟨2026, 12, 24⟩ = some 5800 := by decide
+example : datentraeger none 120 ⟨2026, 12, 24⟩ = some 5800 := by decide
+example : datentraeger none 121 ⟨2026, 12, 24⟩ = some 11600 := by decide
+example : datentraeger none 620 ⟨2026, 12, 24⟩ = some 11600 := by decide
+example : datentraeger none 621 ⟨2026, 12, 24⟩ = some 17400 := by decide
+example : datentraeger none 8 ⟨2024, 1, 1⟩ = some 2500 := by decide
+example : datentraeger none 31 ⟨2025, 4, 1⟩ = some 5500 := by decide
+example : datentraeger none 1 ⟨2023, 7, 31⟩ = none := by decide
 
 /-! ### Grenzfälle -/
 
-example : datentraeger 1 ⟨2023, 8, 1⟩ = some 1500 := by decide
-example : datentraeger 1 ⟨2025, 4, 1⟩ = some 1800 := by decide
-example : datentraeger 1 ⟨2026, 8, 1⟩ = some 1900 := by decide
-example : datentraeger 8 ⟨2023, 8, 1⟩ = some 2500 := by decide
-example : datentraeger 8 ⟨2025, 4, 1⟩ = some 3100 := by decide
-example : datentraeger 8 ⟨2026, 8, 1⟩ = some 3300 := by decide
-example : datentraeger 31 ⟨2023, 8, 1⟩ = some 4500 := by decide
-example : datentraeger 31 ⟨2025, 4, 1⟩ = some 5500 := by decide
-example : datentraeger 31 ⟨2026, 8, 1⟩ = some 5800 := by decide
+example : datentraeger none 1 ⟨2023, 8, 1⟩ = some 1500 := by decide
+example : datentraeger none 1 ⟨2025, 4, 1⟩ = some 1800 := by decide
+example : datentraeger none 1 ⟨2026, 8, 1⟩ = some 1900 := by decide
+example : datentraeger none 8 ⟨2023, 8, 1⟩ = some 2500 := by decide
+example : datentraeger none 8 ⟨2025, 4, 1⟩ = some 3100 := by decide
+example : datentraeger none 8 ⟨2026, 8, 1⟩ = some 3300 := by decide
+example : datentraeger none 31 ⟨2023, 8, 1⟩ = some 4500 := by decide
+example : datentraeger none 31 ⟨2025, 4, 1⟩ = some 5500 := by decide
+example : datentraeger none 31 ⟨2026, 8, 1⟩ = some 5800 := by decide
 example : gebuehr14 .zwischenbeglaubigung false 0 ⟨2023, 8, 1⟩ = some 0 := by decide
 example : gebuehr15 .kopieGerichtSeite none 0 ⟨2023, 8, 1⟩ = some 0 := by decide
+
+example : deckt15 .amtshilfeOderUntersuchungsausschuss .kopieGerichtSeite = true := by decide
+example : datentraeger (some (.kinderbeistand true)) 1 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : datentraeger (some (.kinderbeistand false)) 1 ⟨2026, 12, 24⟩ = some 1900 := by decide
 
 end AustrianLawLean.GGG.TarifVerwaltung

@@ -1,4 +1,5 @@
 import AustrianLawLean.GGG.TarifBetraege
+import AustrianLawLean.GGG.TarifGrundbuch
 
 /-!
 # Tarifpost 10: Firmenbuch und Schiffsregister (GGG § 32)
@@ -14,8 +15,15 @@ Zitate:
   anfallen, samt der damit im Zusammenhang stehenden Eingabengebühren, sind auch dann nicht zu erheben, wenn der amtliche Vordruck
   nach § 4 Abs. 1 und 3 NeuFöG bis spätestens 14 Tage nach dem Antrag auf Eintragung beim zuständigen Gericht einlangt“.
 
+## Befunde
+
+**Befund:** Werden zwei Verschmelzungen eingetragen, kostet das nur einmal 479 Euro, zwei Satzungsänderungen dagegen zweimal
+(`ggg32_tp10_verschmelzung_einmal`).
+
 ## Lesarten
 
+* Anm 8 verlangt die ausdrückliche Inanspruchnahme der Befreiung „in diesem Antrag“ für den Fall, dass der Vordruck noch fehlt;
+  ob sie auch verlangt ist, wenn er schon vorliegt, sagt der Text nicht. Das Modell verlangt sie immer.
 * Die Befreiung nach Anm 8 setzt den amtlichen Vordruck (§ 4 NeuFöG) voraus: liegt er vor oder langt er binnen 14 Tagen ein und
   ist die Befreiung im Antrag ausdrücklich in Anspruch genommen und die Nachreichung erklärt, fällt nichts an (`befreitNeuFoeg`).
 
@@ -23,9 +31,9 @@ Zitate:
 
 Abfrage beim RIS am 24. Dezember 2026: `GGG TP10` beim VwGH 35 Treffer, die ersten 10 im Volltext gelesen.
 
-* VwGH 21. März 2012, 2009/16/0259, zu einer alten Fassung: Die Gebühr nach TP 10 I lit c fällt für jede Änderung oder Löschung
-  einer Eintragung zu einer Person oder Funktion an, auch für die Änderung der Stammeinlage; die Namensänderung ist nur nach
-  Anm 11 frei.
+* VwGH 21. März 2012, 2009/16/0259, überholt (alte Fassung): Die Gebühr nach der damaligen TP 10 I lit c fiel für jede Änderung
+  oder Löschung einer Eintragung zu einer Person oder Funktion an, auch für die Änderung der Stammeinlage; die Namensänderung war
+  nur nach der damaligen Anm 11 frei. Solche Personen- und Funktionseintragungen kennt die heutige lit c nicht.
 * VwGH 22. Februar 2012, 2009/16/0138: Der Eingabengebühr unterliegen nur Eingaben mit Anträgen nach Anm 1.
 
 ## Nicht modelliert
@@ -37,7 +45,7 @@ Abfrage beim RIS am 24. Dezember 2026: `GGG TP10` beim VwGH 35 Treffer, die erst
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ Art. 1 32 GGG, Tarifpost 10 | `ggg32_tp10_eingabe_und_eintragung_gmbh`
+-- Modultabelle: §§ Art. 1 32 GGG, Tarifpost 10 | `ggg32_tp10_eingabe_und_eintragung_gmbh`, `ggg32_tp10_verschmelzung_einmal`
 
 namespace AustrianLawLean.GGG.TarifFirmenbuch
 
@@ -64,7 +72,7 @@ inductive Rechtsform where
 
 /-- Eingabengebühr nach lit a.
     @key 10002667/art1p32/z1/satz1, art1p32/z2, art1p32/z3, art1p32/z4, art1p32/z5, art1p32/z6, art1p32/z7, art1p32/z10, art1p32/z11/satz1, art1p32/z12, art1p32/z13
-    @key 10002667/art1p32/lita/z9, art1p32/lita/z10, art1p32/lita/z11, art1p32/lita/z12, art1p32/lita/z13 -/
+    @key 10002667/art1p32/lita/z4, art1p32/lita/z5, art1p32/lita/z6, art1p32/lita/z7, art1p32/lita/z8, art1p32/lita/z9, art1p32/lita/z10, art1p32/lita/z11, art1p32/lita/z12, art1p32/lita/z13 -/
 def eingabeBetrag : Rechtsform → Betrag
   | .einzelunternehmen => ⟨1900, 2300, 2400⟩
   | .og => ⟨3600, 4400, 4700⟩
@@ -143,10 +151,20 @@ def eingabengebuehr (r : Rechtsform) (vollstaendigImErv revisionsverband : Bool)
 /-- lit b: Eintragung eines neuen Rechtsträgers. -/
 def eintragung (r : Rechtsform) (tag : Datum) : Option Nat := (eintragungBetrag r).am tag
 
+/-- Anm 9: Die Tatbestände der Z 2 bis 8 kosten auch bei mehrfacher Eintragung nur einmal. -/
+def nurEinmal : Aenderung → Bool
+  | .vermoegensuebertragung | .betriebsuebernahme | .umwandlungUmwG | .umwandlungAktGSEG | .spaltung | .verschmelzung
+  | .realteilung => true
+  | _ => false
+
+/-- Die Eintragungen, für die je eine Gebühr anfällt. -/
+def gebuehrenpflichtige (l : List Aenderung) : List Aenderung :=
+  l.foldr (fun a acc => if nurEinmal a && acc.contains a then acc else a :: acc) []
+
 /-- lit c mit Anm 7 (mehrere Tatbestände: jeder einzeln) und Anm 9 (Z 2 bis 8 auch bei mehrfacher Eintragung nur einmal): Summe
     der Gebühren. -/
 def aenderungen (l : List Aenderung) (tag : Datum) : Option Nat :=
-  l.foldr (fun a s => match (aenderungBetrag a).am tag, s with
+  (gebuehrenpflichtige l).foldr (fun a s => match (aenderungBetrag a).am tag, s with
     | some x, some y => some (x + y)
     | _, _ => none) (if Datum.lt tag beginn then none else some 0)
 
@@ -154,15 +172,25 @@ def aenderungen (l : List Aenderung) (tag : Datum) : Option Nat :=
     im Antrag ausdrücklich begehrt (mit Erklärung der Nachreichung, wenn der Vordruck noch fehlt). -/
 def befreitNeuFoeg (neugruendung vordruck inAnspruchGenommen : Bool) : Bool := neugruendung && vordruck && inAnspruchGenommen
 
-/-- Anm 9: Bei mehreren übernehmenden Rechtsträgern haften sie zur ungeteilten Hand (`anzahl` > 1). -/
-def solidarhaftung (anzahlUebernehmende : Nat) : Bool := 1 < anzahlUebernehmende
+/-- Anm 8: die Eingaben- und Eintragungsgebühr eines Antrags, die bei der befreiten Neugründung nicht zu erheben sind. -/
+def gebuehrNeugruendung (neugruendung vordruck inAnspruchGenommen : Bool) (eingabe eintragung : Nat) : Nat :=
+  if befreitNeuFoeg neugruendung vordruck inAnspruchGenommen then 0 else eingabe + eintragung
 
-/-- Z II: Schiffshypothek 1,2 vH vom Wert (lit a), sonstige Eintragungen 68 Euro (lit b), Anm 10 gilt sinngemäß.
+/-- Z II lit a (auch die Vormerkung einer Schiffshypothek, Anm 10) und lit b. -/
+inductive Schiffseintragung where
+  | hypothek
+  | vormerkungHypothek
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- Z II: Schiffshypothek 1,2 vH vom Wert (lit a), sonstige Eintragungen 68 Euro (lit b). Mehrere Schiffe für dieselbe Forderung:
+    `TarifGrundbuch.simultanGebuehr` (Anm 10).
     @key 10002667/art1p32/lita/satz1, art1p32/litb/satz1 -/
-def schiffsregister (hypothek : Bool) (wert : Nat) (tag : Datum) : Option Nat :=
+def schiffsregister (e : Schiffseintragung) (wert : Nat) (tag : Datum) : Option Nat :=
   if Datum.lt tag beginn then none
-  else if hypothek then some (anteil wert 12 1000)
-  else (⟨6800, 8400, 8900⟩ : Betrag).am tag
+  else match e with
+    | .hypothek | .vormerkungHypothek => some (anteil wert 12 1000)
+    | .sonstige => (⟨6800, 8400, 8900⟩ : Betrag).am tag
 
 /-- Z III: Auszüge auf Verlangen. -/
 inductive Auszug where
@@ -185,16 +213,21 @@ inductive Abfrage where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- Z IV mit Anm 21 (Körperschaften öffentlichen Rechts zum Amtsgebrauch ohne Weitergabe frei) und Anm 23.
+/-- Z IV mit Anm 21 (Körperschaften öffentlichen Rechts zum Amtsgebrauch ohne Weitergabe an Dritte frei, wenn über die
+    Bundesrechenzentrum GmbH abgefragt wird) und Anm 23.
     @key 10002667/art1p32/z6/satz1, art1p32/z6/satz2
     @key 10002667/art1p32/lita/z15, art1p32/lita/z16, art1p32/lita/z17 -/
-def abfrage (a : Abfrage) (amtsgebrauchOhneWeitergabe : Bool) (tag : Datum) : Option Nat :=
+def abfrage (a : Abfrage) (amtsgebrauchOhneWeitergabe ueberBrz : Bool) (tag : Datum) : Option Nat :=
   if Datum.lt tag beginn then none
-  else if amtsgebrauchOhneWeitergabe then some 0
+  else if amtsgebrauchOhneWeitergabe && ueberBrz then some 0
   else (match a with
     | .aktuellerAuszug => (⟨376, 463, 489⟩ : Betrag)
     | .auszugMitHistorie => ⟨630, 780, 820⟩
     | .sonstige => ⟨117, 144, 152⟩).am tag
+
+theorem ggg32_tp10_verschmelzung_einmal :
+    aenderungen [.verschmelzung, .verschmelzung] ⟨2026, 12, 24⟩ = some 47900 ∧
+      aenderungen [.satzungsaenderung, .satzungsaenderung] ⟨2026, 12, 24⟩ = some 14000 := by decide
 
 theorem ggg32_tp10_eingabe_und_eintragung_gmbh :
     eingabengebuehr .gmbh true false ⟨2026, 12, 24⟩ = some 4700 ∧ eintragung .gmbh ⟨2026, 12, 24⟩ = some 47500 := by decide
@@ -326,13 +359,17 @@ example : befreitNeuFoeg true true true = true := by decide
 example : befreitNeuFoeg false true true = false := by decide
 example : befreitNeuFoeg true false true = false := by decide
 example : befreitNeuFoeg true true false = false := by decide
-example : solidarhaftung 1 = false := by decide
-example : solidarhaftung 2 = true := by decide
-example : schiffsregister true 1000000 ⟨2026, 12, 24⟩ = some 12000 := by decide
-example : schiffsregister false 0 ⟨2026, 12, 24⟩ = some 8900 := by decide
-example : schiffsregister false 0 ⟨2024, 1, 1⟩ = some 6800 := by decide
-example : schiffsregister false 0 ⟨2025, 4, 1⟩ = some 8400 := by decide
-example : schiffsregister true 0 ⟨2023, 7, 31⟩ = none := by decide
+example : gebuehrNeugruendung true true true 4700 47500 = 0 := by decide
+example : gebuehrNeugruendung true true false 4700 47500 = 52200 := by decide
+example : aenderungen [.kapital, .kapital] ⟨2026, 12, 24⟩ = some 44400 := by decide
+example : aenderungen [.spaltung, .verschmelzung, .spaltung] ⟨2026, 12, 24⟩ = some 95800 := by decide
+example : schiffsregister .vormerkungHypothek 1000000 ⟨2026, 12, 24⟩ = some 12000 := by decide
+example : TarifGrundbuch.simultanGebuehr 12000 3 true false = 12000 := by decide
+example : schiffsregister .hypothek 1000000 ⟨2026, 12, 24⟩ = some 12000 := by decide
+example : schiffsregister .sonstige 0 ⟨2026, 12, 24⟩ = some 8900 := by decide
+example : schiffsregister .sonstige 0 ⟨2024, 1, 1⟩ = some 6800 := by decide
+example : schiffsregister .sonstige 0 ⟨2025, 4, 1⟩ = some 8400 := by decide
+example : schiffsregister .hypothek 0 ⟨2023, 7, 31⟩ = none := by decide
 example : auszug .hauptbuchOderRechnungslegung ⟨2023, 8, 1⟩ = some 1500 := by decide
 example : auszug .hauptbuchOderRechnungslegung ⟨2025, 4, 1⟩ = some 1800 := by decide
 example : auszug .hauptbuchOderRechnungslegung ⟨2026, 12, 24⟩ = some 1900 := by decide
@@ -340,23 +377,25 @@ example : auszug (.schiffsregister 1) ⟨2023, 8, 1⟩ = some 353 := by decide
 example : auszug (.schiffsregister 1) ⟨2025, 4, 1⟩ = some 434 := by decide
 example : auszug (.schiffsregister 1) ⟨2026, 12, 24⟩ = some 459 := by decide
 example : auszug (.schiffsregister 3) ⟨2026, 12, 24⟩ = some 1377 := by decide
-example : abfrage .aktuellerAuszug false ⟨2023, 8, 1⟩ = some 376 := by decide
-example : abfrage .aktuellerAuszug false ⟨2025, 4, 1⟩ = some 463 := by decide
-example : abfrage .aktuellerAuszug false ⟨2026, 12, 24⟩ = some 489 := by decide
-example : abfrage .auszugMitHistorie false ⟨2023, 8, 1⟩ = some 630 := by decide
-example : abfrage .auszugMitHistorie false ⟨2025, 4, 1⟩ = some 780 := by decide
-example : abfrage .auszugMitHistorie false ⟨2026, 12, 24⟩ = some 820 := by decide
-example : abfrage .sonstige false ⟨2023, 8, 1⟩ = some 117 := by decide
-example : abfrage .sonstige false ⟨2025, 4, 1⟩ = some 144 := by decide
-example : abfrage .sonstige false ⟨2026, 12, 24⟩ = some 152 := by decide
-example : abfrage .aktuellerAuszug true ⟨2026, 12, 24⟩ = some 0 := by decide
-example : abfrage .aktuellerAuszug false ⟨2023, 7, 31⟩ = none := by decide
+example : abfrage .aktuellerAuszug false false ⟨2023, 8, 1⟩ = some 376 := by decide
+example : abfrage .aktuellerAuszug false false ⟨2025, 4, 1⟩ = some 463 := by decide
+example : abfrage .aktuellerAuszug false false ⟨2026, 12, 24⟩ = some 489 := by decide
+example : abfrage .auszugMitHistorie false false ⟨2023, 8, 1⟩ = some 630 := by decide
+example : abfrage .auszugMitHistorie false false ⟨2025, 4, 1⟩ = some 780 := by decide
+example : abfrage .auszugMitHistorie false false ⟨2026, 12, 24⟩ = some 820 := by decide
+example : abfrage .sonstige false false ⟨2023, 8, 1⟩ = some 117 := by decide
+example : abfrage .sonstige false false ⟨2025, 4, 1⟩ = some 144 := by decide
+example : abfrage .sonstige false false ⟨2026, 12, 24⟩ = some 152 := by decide
+example : abfrage .aktuellerAuszug true true ⟨2026, 12, 24⟩ = some 0 := by decide
+example : abfrage .aktuellerAuszug true false ⟨2026, 12, 24⟩ = some 489 := by decide
+example : abfrage .aktuellerAuszug false true ⟨2026, 12, 24⟩ = some 489 := by decide
+example : abfrage .aktuellerAuszug false false ⟨2023, 7, 31⟩ = none := by decide
 
 /-! ### Grenzfälle -/
 
 example : aenderungen [] ⟨2023, 8, 1⟩ = some 0 := by decide
-example : schiffsregister false 0 ⟨2023, 8, 1⟩ = some 6800 := by decide
-example : schiffsregister true 100000000 ⟨2026, 12, 24⟩ = some 1200000 := by decide
+example : schiffsregister .sonstige 0 ⟨2023, 8, 1⟩ = some 6800 := by decide
+example : schiffsregister .hypothek 100000000 ⟨2026, 12, 24⟩ = some 1200000 := by decide
 example (r : Rechtsform) : eingabengebuehr r false true ⟨2023, 8, 1⟩ = some 0 := by cases r <;> decide
 
 end AustrianLawLean.GGG.TarifFirmenbuch

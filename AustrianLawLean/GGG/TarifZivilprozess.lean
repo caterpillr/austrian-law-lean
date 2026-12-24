@@ -1,5 +1,6 @@
 import AustrianLawLean.GGG.TarifBetraege
 import AustrianLawLean.GGG.Pauschalgebuehr
+import AustrianLawLean.GGG.Zahlungspflicht
 
 /-!
 # Tarifposten 1 bis 3: Zivilprozess in erster, zweiter und dritter Instanz (GGG § 32)
@@ -22,12 +23,16 @@ Zitate:
 
 BGBl. II Nr. 227/2026 hob den Betrag von 410 auf 433 Euro (TP 2: 449 auf 475, TP 3: 671 auf 709) für Ansprüche, die nach dem
 31. Juli 2026 entstehen. BGBl. I Nr. 62/2026 (kundgemacht am 29. Juli 2026, also einen Tag vor der Verordnung) hat die Anmerkungen
-mit 410, 449 und 671 Euro neu gefasst, für Fälle, in denen die Gebührenpflicht nach dem 30. September 2026 entsteht. Das Modell
-nimmt für diese Fälle den Gesetzestext (spätere Regel höheren Rangs); für den 1. August bis 30. September 2026 die Verordnungsbeträge.
+mit 410, 449 und 671 Euro neu gefasst, für Fälle, in denen die Gebührenpflicht nach dem 30. September 2026 entsteht (Art. VI Z 85
+lit a, `NOR40279825`), und für die neu geregelten Tatbestände den März 2026 als Ausgangsindex bestimmt (lit f). Das Modell nimmt für
+diese Fälle den Gesetzestext; für den 1. August bis 30. September 2026 die Verordnungsbeträge.
 Vor dem 1. Oktober 2026 galt Anmerkung 9 nur für die Z 2a und 2b, und für die Gewaltschutzverfügungen (§§ 382b bis 382d EO) fiel
 keine Gebühr an.
 
 ## Befunde
+
+**Befund:** Wird eine einstweilige Verfügung in einer Scheidungssache nach § 49 Abs 2 Z 2a bis 2d JN beantragt, kostet sie die
+Hälfte der Scheidungsgebühr, nicht die volle (`ggg32_par49_einstweilige_haelfte`).
 
 * Der Anhebung der Gebühr für die Streitigkeiten nach § 49 Abs 2 Z 2a bis 2d JN durch BGBl. II Nr. 227/2026 (433 Euro) folgte die
   Neufassung mit 410 Euro: ab 1. Oktober 2026 ist die Gebühr um 23 Euro niedriger als im August (`ggg32_ehesache_ab_oktober_niedriger`).
@@ -38,6 +43,15 @@ keine Gebühr an.
   (`NOR40280380` enthält sie nicht mehr).
 
 ## Rechtsprechung
+
+* VwGH 23. Mai 2025, Ra 2023/16/0066: Werden Rechtsmittel im Haupt- und im Provisorialverfahren in einem Schriftsatz erhoben,
+  fallen zwei Pauschalgebühren an; das Gesetz enthält nach dem Erkenntnis keine Regelung, »wonach bei Erhebung von Rechtsmitteln
+  sowohl im Haupt- als auch im Provisorialverfahren, wenn sie in einem einzigen Schriftsatz eingebracht (somit verbunden) werden,
+  die Pauschalgebühr nur einmal (in einfacher Höhe) anfallen soll«. Entspricht zwei Aufrufen von `rechtsmittel`.
+* VwGH 28. Dezember 2023, Ra 2023/16/0103: »Eine Entscheidung über die Pauschalgebühr nach TP 1 GGG für das erstinstanzliche
+  Verfahren entfaltet deshalb keine Bindungswirkung für die Vorschreibung der Pauschalgebühren nach TP 2 GGG oder nach TP 3 GGG für
+  die anschließenden Rechtsmittelverfahren«. Die Bemessungsgrundlage im Rechtsmittelverfahren ist der Wert des angefochtenen Teils
+  (§ 18 Abs 2 Z 3). `wert` in `rechtsmittel` ist dieses Interesse.
 
 Abfrage beim RIS am 24. Dezember 2026: `GGG TP1` beim VwGH 159 Treffer, die ersten 10 im Volltext gelesen; die übrigen nicht.
 Alle zitierten Entscheidungen ergingen zu früheren Fassungen der Anmerkungen (vor BGBl. I Nr. 62/2026).
@@ -56,8 +70,19 @@ Alle zitierten Entscheidungen ergingen zu früheren Fassungen der Anmerkungen (v
   W208 2343264-1 (29. Oktober 2026), W116 2328942-1 (22. Juni 2026). Das letzte Erkenntnis nennt für 1 544 000 Euro Streitwert
   22 851 Euro; aus dem Tariftext folgen 22 731 Euro (vermutlich ein Rechenfehler, sofern dort kein anderer Streitwert gilt).
 
+## Lesarten
+
+* Anmerkung 4 (Hälfte bei Rückzug bis zur ersten Tagsatzung oder Vergleich darin) spricht von der Klage und der Rechtssache; auf
+  Anträge und Vergleiche der Anmerkung 2 wird sie nicht angewendet.
+* Anmerkung 3 bei diesen Anträgen: Ob das Viertel von der halbierten oder von der vollen Gebühr zu nehmen ist, sagt der Text nicht;
+  `viertelVomTarif` wählt, offen bleiben beide Beträge (`Hoehe.offen`).
+* Die Gebühr für die Gewaltschutzverfügung entfällt nach § 7 Abs 1 Z 1a, wenn sie nicht erlassen wird oder der Rechtsmittelwerber
+  ganz durchdringt (seit 1. Oktober 2026, `Zahlungspflicht.schuldner7`).
+
 ## Nicht modelliert
 
+* Anmerkung 5 letzter Satz: nur der Erhöhungsbetrag wird gerechnet (`kfzErhoehungsbetrag`), nicht die Fälligkeit mit Ende der
+  ersten Tagsatzung (§ 2 gehört zum Modul `Gebuehrenpflicht`).
 * Welche Verfahren unter TP 1, 2 und 3 fallen (Anmerkung 1 jeweils) und § 16 (Werte): Der Aufrufer gibt Verfahren und Wert an.
 * Die Anmerkung 2 zur TP 1 deckt prätorische, Mediations- und ASt-Vergleiche sowie einstweilige Verfügungen außerhalb eines
   Zivilprozesses zusammen ab (`halbierterTatbestand`).
@@ -65,11 +90,11 @@ Alle zitierten Entscheidungen ergingen zu früheren Fassungen der Anmerkungen (v
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ Art. 1 32 GGG, Tarifposten 1 bis 3 | `ggg32_tp1_passt_zur_pauschalgebuehr`, `ggg32_ehesache_ab_oktober_niedriger`
+-- Modultabelle: §§ Art. 1 32 GGG, Tarifposten 1 bis 3 | `ggg32_tp1_passt_zur_pauschalgebuehr`, `ggg32_ehesache_ab_oktober_niedriger`, `ggg32_par49_einstweilige_haelfte`
 
 namespace AustrianLawLean.GGG.TarifZivilprozess
 
-open AustrianLawLean.Grundlagen AustrianLawLean.GGG.TarifBetraege
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.GGG AustrianLawLean.GGG.TarifBetraege
 
 /-- § 49 Abs 2 Z 2a bis 2d JN: die Ziffer. -/
 inductive Ziffer49 where
@@ -133,10 +158,8 @@ inductive Verfahren where
   | halbierterTatbestand
   /-- Anm 8: arbeitsrechtliche Streitigkeit. -/
   | arbeitsrecht
-  /-- Anm 9 erster Satz: Streitigkeiten nach § 49 Abs 2 Z 2a bis 2d JN. -/
-  | par49 (z : Ziffer49)
-  /-- Anm 9 dritter Satz: Verfügung nach §§ 382b bis 382d EO außerhalb eines Zivilprozesses. -/
-  | gewaltschutz
+  /-- Anm 9 dritter Satz: Verfügung nach §§ 382b bis 382d EO außerhalb eines Zivilprozesses; `erlassen`: sie wurde erlassen. -/
+  | gewaltschutz (erlassen : Option Bool)
   /-- Anm 5: Klage gegen eine Störung mittels Kraftfahrzeugs. -/
   | kfzStoerung
   deriving DecidableEq, Repr
@@ -168,41 +191,58 @@ def ermaessigt (g : Nat) : Ende → Nat
 def haelfte (g : Option Nat) : Option Nat := g.map (· / 2)
 
 /-- Die Gebühr erster Instanz nach TP 1 mit den Anmerkungen 2, 3, 4, 5, 8 und 9. `wert` ist der Wert des Streitgegenstands.
-    Vor dem 1. Oktober 2026 fällt bei `gewaltschutz` nichts an; Anm 5 gibt es seit 1. Jänner 2026 (davor gewöhnlicher Tarif).
+    `par49`: die Ziffer des § 49 Abs 2 JN, wenn die Sache darunter fällt; sie verbindet sich nur mit `klage` und
+    `halbierterTatbestand` (Anm 9 zweiter Satz), sonst keine Antwort. `viertelVomTarif` siehe Lesarten.
+    Vor dem 1. Oktober 2026 fällt bei `gewaltschutz` nichts an; danach entscheidet `erlassen`, ob die Verfügung erlassen wurde
+    (`none`: unbekannt, keine Antwort). Anm 5 gibt es seit 1. Jänner 2026 (davor gewöhnlicher Tarif).
     @key 10002667/art1p32/t1/satz3, art1p32/t1/satz4, art1p32/t1/satz7, art1p32/t1/satz9, art1p32/t1/satz10 -/
-def tp1 (v : Verfahren) (e : Ende) (wert : Nat) (tag : Datum) : Option Nat :=
+def tp1 (v : Verfahren) (par49 : Option Ziffer49) (e : Ende) (wert : Nat) (tag : Datum)
+    (viertelVomTarif : Wertung := .offen) : Option Hoehe :=
   if Datum.lt tag beginn then none
-  else match v with
-    | .klage => (grundgebuehr 1 wert tag).map (ermaessigt · e)
-    | .halbierterTatbestand => (haelfte (grundgebuehr 1 wert tag)).map (ermaessigt · e)
-    | .arbeitsrecht => if wert ≤ 250000 then some 0 else (grundgebuehr 1 wert tag).map (ermaessigt · e)
-    | .par49 z =>
-      if anm9Erfasst z tag then (sonderpauschale 1 tag).map (ermaessigt · e)
-      else (grundgebuehr 1 wert tag).map (ermaessigt · e)
-    | .gewaltschutz => if Datum.lt tag ⟨2026, 10, 1⟩ then some 0 else some 20500
-    | .kfzStoerung =>
-      if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.lt ⟨2033, 12, 31⟩ tag then (grundgebuehr 1 wert tag).map (ermaessigt · e)
+  else
+    let basis : Option Nat := match par49 with
+      | some z => if anm9Erfasst z tag then sonderpauschale 1 tag else grundgebuehr 1 wert tag
+      | none => grundgebuehr 1 wert tag
+    match v, par49 with
+    | .klage, _ => basis.map (fun g => .fest (ermaessigt g e))
+    | .halbierterTatbestand, _ => basis.map (fun g =>
+        match e with
+        | .vorZustellung => Hoehe.ausLesart viertelVomTarif (g / 4) (g / 8)
+        | _ => .fest (g / 2))
+    | _, some _ => none
+    | .arbeitsrecht, none => if wert ≤ 250000 then some (.fest 0) else basis.map (fun g => .fest (ermaessigt g e))
+    | .gewaltschutz erlassen, none =>
+      if Datum.lt tag Zahlungspflicht.z1aAb then some (.fest 0)
+      else erlassen.map (fun b =>
+        if Zahlungspflicht.schuldner7 (.verfuegungAnm9 b) tag = some [] then .fest 0 else .fest 20500)
+    | .kfzStoerung, none =>
+      if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.lt ⟨2033, 12, 31⟩ tag then basis.map (fun g => .fest (ermaessigt g e))
       else
         let pauschale : Nat := if Datum.lt tag ⟨2026, 8, 1⟩ then 7000 else 7400
         match e with
-        | .vorZustellung => some (pauschale / 2)
-        | .rueckzugBisErsteTagsatzung | .vergleichErsteTagsatzung | .versaeumnisOderAnerkenntnis => some pauschale
-        | .ausgetragen => grundgebuehr 1 wert tag
+        | .vorZustellung => some (.fest (pauschale / 2))
+        | .rueckzugBisErsteTagsatzung | .vergleichErsteTagsatzung | .versaeumnisOderAnerkenntnis => some (.fest pauschale)
+        | .ausgetragen => basis.map .fest
+
+/-- Anm 2a: Der Vergleich über eine im streitigen Verfahren zu begehrende Leistung im Außerstreitverfahren kostet die halbe
+    Pauschalgebühr; die dort entrichtete Gebühr wird „nicht einzurechnen“, beide fallen an. -/
+def vergleichImAusserstreit (wert ausserstreitGebuehr : Nat) (tag : Datum) : Option Nat :=
+  (haelfte (grundgebuehr 1 wert tag)).map (· + ausserstreitGebuehr)
 
 /-- Anm 5 letzter Satz: Der Erhöhungsbetrag (Differenz zur Tarifgebühr) wird mit Beendigung der ersten Tagsatzung fällig.
     @key 10002667/art1p32/t1/satz1 -/
 def kfzErhoehungsbetrag (wert : Nat) (tag : Datum) : Option Nat :=
   if Datum.lt tag ⟨2026, 1, 1⟩ ∨ Datum.lt ⟨2033, 12, 31⟩ tag then none
-  else match tp1 .kfzStoerung .ausgetragen wert tag, tp1 .kfzStoerung .versaeumnisOderAnerkenntnis wert tag with
-    | some voll, some pauschal => some (voll - pauschal)
+  else match tp1 .kfzStoerung none .ausgetragen wert tag, tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis wert tag with
+    | some (.fest voll), some (.fest pauschal) => some (voll - pauschal)
     | _, _ => none
 
 /-- Anm 3 und 4 letzte Sätze: Bei Rückzug, Zurückweisung oder Vergleich sind bereits entrichtete Mehrbeträge zurückzuzahlen.
     @key 10002667/art1p32/s1/satz1 -/
 def mehrbetragZurueck (v : Verfahren) (e : Ende) : Bool :=
   match v, e with
-  | .kfzStoerung, _ => false
   | _, .vorZustellung => true
+  | .kfzStoerung, _ => false
   | _, .rueckzugBisErsteTagsatzung => true
   | _, .vergleichErsteTagsatzung => true
   | _, _ => false
@@ -217,25 +257,30 @@ inductive Rechtsmittel where
   | berufungOderRevision
   /-- Anm 1a: einstweilige Verfügung oder Kontenpfändung (in oder außerhalb eines Zivilprozesses): Hälfte. -/
   | einstweiligeVerfuegung
-  /-- Anm 6: Streitigkeiten nach § 49 Abs 2 Z 2a bis 2d JN. -/
-  | par49 (z : Ziffer49)
-  /-- Anm 6 dritter Satz: §§ 382b bis 382d EO. -/
-  | gewaltschutz
+  /-- Anm 6 dritter Satz: §§ 382b bis 382d EO; `ganzDurchgedrungen`: der Rechtsmittelwerber dringt zur Gänze durch. -/
+  | gewaltschutz (ganzDurchgedrungen : Option Bool)
   /-- Anm 5: arbeitsrechtliches Verfahren. -/
   | arbeitsrecht
   deriving DecidableEq, Repr
 
 /-- TP 2 (`instanz` 2) und TP 3 lit a (3): Gebühr mit den Anmerkungen 1a, 5 und 6; `wert` ist das Berufungs- oder Revisionsinteresse.
     @key 10002667/art1p32/t1/satz12, art1p32/t1/satz13, art1p32/t1/satz14, art1p32/t1/satz15, art1p32/t1/satz16, art1p32/t1/satz17, art1p32/t1/satz18, art1p32/t1/satz19, art1p32/t1/satz20, art1p32/t1/satz21, art1p32/t1/satz22, art1p32/t1/satz23, art1p32/t1/satz24 -/
-def rechtsmittel (instanz : Nat) (r : Rechtsmittel) (wert : Nat) (tag : Datum) : Option Nat :=
+def rechtsmittel (instanz : Nat) (r : Rechtsmittel) (par49 : Option Ziffer49) (wert : Nat) (tag : Datum) : Option Nat :=
   if Datum.lt tag beginn ∨ (instanz ≠ 2 ∧ instanz ≠ 3) then none
-  else match r with
-    | .berufungOderRevision => grundgebuehr instanz wert tag
-    | .einstweiligeVerfuegung => haelfte (grundgebuehr instanz wert tag)
-    | .arbeitsrecht => if wert ≤ 250000 then some 0 else grundgebuehr instanz wert tag
-    | .par49 z => if anm9Erfasst z tag then sonderpauschale instanz tag else grundgebuehr instanz wert tag
-    | .gewaltschutz =>
-      if Datum.lt tag ⟨2026, 10, 1⟩ then some 0 else some (if instanz = 2 then 22400 else 33500)
+  else
+    let basis : Option Nat := match par49 with
+      | some z => if anm9Erfasst z tag then sonderpauschale instanz tag else grundgebuehr instanz wert tag
+      | none => grundgebuehr instanz wert tag
+    match r, par49 with
+    | .berufungOderRevision, _ => basis
+    | .einstweiligeVerfuegung, _ => haelfte basis
+    | _, some _ => none
+    | .arbeitsrecht, none => if wert ≤ 250000 then some 0 else basis
+    | .gewaltschutz durch, none =>
+      if Datum.lt tag Zahlungspflicht.z1aAb then some 0
+      else durch.map (fun b =>
+        if Zahlungspflicht.schuldner7 (.rechtsmittelAnm6 (if b then .zurGaenzeDurchgedrungen else .ganzErfolglos)) tag = some []
+        then 0 else if instanz = 2 then 22400 else 33500)
 
 /-- TP 3 lit b: Klage nach § 615 ZPO beim Obersten Gerichtshof, 5 % vom Streitwert, mindestens 5 884 Euro (Fußnoten 7 239 und
     7 652 Euro), mit den Anmerkungen 3 und 4 zur TP 1 (Anm 7). -/
@@ -556,6 +601,10 @@ theorem ggg32_tp1_passt_zur_pauschalgebuehr (w : Nat) (tag : Datum) (h1 : Datum.
   · simp [h, am]
     exact ggg32_tp1_stufen w (by omega)
 
+theorem ggg32_par49_einstweilige_haelfte :
+    tp1 .halbierterTatbestand (some .z2a) .ausgetragen 0 ⟨2026, 12, 24⟩ = some (.fest 20500) ∧
+      tp1 .klage (some .z2a) .ausgetragen 0 ⟨2026, 12, 24⟩ = some (.fest 41000) := by decide
+
 theorem ggg32_ehesache_ab_oktober_niedriger :
     sonderpauschale 1 ⟨2026, 9, 30⟩ = some 43300 ∧ sonderpauschale 1 ⟨2026, 10, 1⟩ = some 41000 := by decide
 
@@ -706,55 +755,72 @@ example : grundgebuehr 4 100 ⟨2026, 8, 1⟩ = none := by decide
 
 /-! ## Beispiele: Verfahren und Anmerkungen -/
 
-example : tp1 .klage .ausgetragen 480000 ⟨2026, 12, 24⟩ = some 43600 := by decide
-example : tp1 .klage .vorZustellung 480000 ⟨2026, 12, 24⟩ = some 10900 := by decide
-example : tp1 .klage .rueckzugBisErsteTagsatzung 480000 ⟨2026, 12, 24⟩ = some 21800 := by decide
-example : tp1 .klage .vergleichErsteTagsatzung 480000 ⟨2026, 12, 24⟩ = some 21800 := by decide
-example : tp1 .klage .versaeumnisOderAnerkenntnis 480000 ⟨2026, 12, 24⟩ = some 43600 := by decide
-example : tp1 .klage .ausgetragen 480000 ⟨2023, 7, 31⟩ = none := by decide
-example : tp1 .halbierterTatbestand .ausgetragen 480000 ⟨2026, 12, 24⟩ = some 21800 := by decide
-example : tp1 .halbierterTatbestand .vorZustellung 480000 ⟨2026, 12, 24⟩ = some 5450 := by decide
-example : tp1 .arbeitsrecht .ausgetragen 250000 ⟨2026, 12, 24⟩ = some 0 := by decide
-example : tp1 .arbeitsrecht .ausgetragen 250001 ⟨2026, 12, 24⟩ = some 23700 := by decide
-example : tp1 (.par49 .z2a) .ausgetragen 480000 ⟨2026, 12, 24⟩ = some 41000 := by decide
-example : tp1 (.par49 .z2d) .ausgetragen 480000 ⟨2026, 12, 24⟩ = some 41000 := by decide
-example : tp1 (.par49 .z2b) .ausgetragen 480000 ⟨2026, 9, 30⟩ = some 43300 := by decide
-example : tp1 (.par49 .z2c) .ausgetragen 480000 ⟨2026, 9, 30⟩ = some 43600 := by decide
-example : tp1 (.par49 .z2a) .ausgetragen 480000 ⟨2025, 4, 1⟩ = some 41000 := by decide
-example : tp1 (.par49 .z2a) .ausgetragen 480000 ⟨2025, 3, 31⟩ = some 33300 := by decide
-example : tp1 (.par49 .z2a) .vorZustellung 480000 ⟨2026, 12, 24⟩ = some 10250 := by decide
-example : tp1 .gewaltschutz .ausgetragen 0 ⟨2026, 12, 24⟩ = some 20500 := by decide
-example : tp1 .gewaltschutz .ausgetragen 0 ⟨2026, 9, 30⟩ = some 0 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2026, 12, 24⟩ = some 7400 := by decide
-example : tp1 .kfzStoerung .vergleichErsteTagsatzung 100000 ⟨2026, 12, 24⟩ = some 7400 := by decide
-example : tp1 .kfzStoerung .rueckzugBisErsteTagsatzung 100000 ⟨2026, 12, 24⟩ = some 7400 := by decide
-example : tp1 .kfzStoerung .vorZustellung 100000 ⟨2026, 12, 24⟩ = some 3700 := by decide
-example : tp1 .kfzStoerung .ausgetragen 100000 ⟨2026, 12, 24⟩ = some 14800 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2026, 7, 31⟩ = some 7000 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2025, 12, 31⟩ = some 14000 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2026, 1, 1⟩ = some 7000 := by decide
-example : tp1 .kfzStoerung .vorZustellung 100000 ⟨2034, 1, 1⟩ = some 3700 := by decide
+example : tp1 .klage none .ausgetragen 480000 ⟨2026, 12, 24⟩ = some (.fest 43600) := by decide
+example : tp1 .klage none .vorZustellung 480000 ⟨2026, 12, 24⟩ = some (.fest 10900) := by decide
+example : tp1 .klage none .rueckzugBisErsteTagsatzung 480000 ⟨2026, 12, 24⟩ = some (.fest 21800) := by decide
+example : tp1 .klage none .vergleichErsteTagsatzung 480000 ⟨2026, 12, 24⟩ = some (.fest 21800) := by decide
+example : tp1 .klage none .versaeumnisOderAnerkenntnis 480000 ⟨2026, 12, 24⟩ = some (.fest 43600) := by decide
+example : tp1 .klage none .ausgetragen 480000 ⟨2023, 7, 31⟩ = none := by decide
+example : tp1 .halbierterTatbestand none .ausgetragen 480000 ⟨2026, 12, 24⟩ = some (.fest 21800) := by decide
+example : tp1 .halbierterTatbestand none .vorZustellung 480000 ⟨2026, 12, 24⟩ = some (.offen 10900 5450) := by decide
+example : tp1 .halbierterTatbestand none .vorZustellung 480000 ⟨2026, 12, 24⟩ .ja = some (.fest 10900) := by decide
+example : tp1 .halbierterTatbestand none .vorZustellung 480000 ⟨2026, 12, 24⟩ .nein = some (.fest 5450) := by decide
+example : tp1 .halbierterTatbestand none .rueckzugBisErsteTagsatzung 480000 ⟨2026, 12, 24⟩ = some (.fest 21800) := by decide
+example : tp1 .halbierterTatbestand (some .z2b) .ausgetragen 480000 ⟨2026, 9, 30⟩ = some (.fest 21650) := by decide
+example : tp1 .halbierterTatbestand (some .z2d) .ausgetragen 480000 ⟨2026, 12, 24⟩ = some (.fest 20500) := by decide
+example : tp1 .arbeitsrecht (some .z2a) .ausgetragen 480000 ⟨2026, 12, 24⟩ = none := by decide
+example : tp1 .kfzStoerung (some .z2a) .ausgetragen 480000 ⟨2026, 12, 24⟩ = none := by decide
+example : tp1 (.gewaltschutz (some false)) none .ausgetragen 0 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : tp1 (.gewaltschutz none) none .ausgetragen 0 ⟨2026, 12, 24⟩ = none := by decide
+example : vergleichImAusserstreit 480000 41000 ⟨2026, 12, 24⟩ = some 62800 := by decide
+example : tp1 .arbeitsrecht none .ausgetragen 250000 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : tp1 .arbeitsrecht none .ausgetragen 250001 ⟨2026, 12, 24⟩ = some (.fest 23700) := by decide
+example : tp1 .klage (some .z2a) .ausgetragen 480000 ⟨2026, 12, 24⟩ = some (.fest 41000) := by decide
+example : tp1 .klage (some .z2d) .ausgetragen 480000 ⟨2026, 12, 24⟩ = some (.fest 41000) := by decide
+example : tp1 .klage (some .z2b) .ausgetragen 480000 ⟨2026, 9, 30⟩ = some (.fest 43300) := by decide
+example : tp1 .klage (some .z2c) .ausgetragen 480000 ⟨2026, 9, 30⟩ = some (.fest 43600) := by decide
+example : tp1 .klage (some .z2a) .ausgetragen 480000 ⟨2025, 4, 1⟩ = some (.fest 41000) := by decide
+example : tp1 .klage (some .z2a) .ausgetragen 480000 ⟨2025, 3, 31⟩ = some (.fest 33300) := by decide
+example : tp1 .klage (some .z2a) .vorZustellung 480000 ⟨2026, 12, 24⟩ = some (.fest 10250) := by decide
+example : tp1 (.gewaltschutz (some true)) none .ausgetragen 0 ⟨2026, 12, 24⟩ = some (.fest 20500) := by decide
+example : tp1 (.gewaltschutz (some true)) none .ausgetragen 0 ⟨2026, 9, 30⟩ = some (.fest 0) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 12, 24⟩ = some (.fest 7400) := by decide
+example : tp1 .kfzStoerung none .vergleichErsteTagsatzung 100000 ⟨2026, 12, 24⟩ = some (.fest 7400) := by decide
+example : tp1 .kfzStoerung none .rueckzugBisErsteTagsatzung 100000 ⟨2026, 12, 24⟩ = some (.fest 7400) := by decide
+example : tp1 .kfzStoerung none .vorZustellung 100000 ⟨2026, 12, 24⟩ = some (.fest 3700) := by decide
+example : tp1 .kfzStoerung none .ausgetragen 100000 ⟨2026, 12, 24⟩ = some (.fest 14800) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 7, 31⟩ = some (.fest 7000) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2025, 12, 31⟩ = some (.fest 14000) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 1, 1⟩ = some (.fest 7000) := by decide
+example : tp1 .kfzStoerung none .vorZustellung 100000 ⟨2034, 1, 1⟩ = some (.fest 3700) := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2026, 12, 24⟩ = some 7400 := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2025, 12, 31⟩ = none := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2034, 1, 1⟩ = none := by decide
 example : sozialgerichtlicherDolmetscher 2 ⟨2026, 12, 24⟩ = some 51000 := by decide
 example : sozialgerichtlicherDolmetscher 1 ⟨2025, 4, 1⟩ = some 24100 := by decide
 example : sozialgerichtlicherDolmetscher 1 ⟨2024, 1, 1⟩ = some 19600 := by decide
-example : rechtsmittel 2 .berufungOderRevision 480000 ⟨2026, 12, 24⟩ = some 79200 := by decide
-example : rechtsmittel 2 .einstweiligeVerfuegung 480000 ⟨2026, 12, 24⟩ = some 39600 := by decide
-example : rechtsmittel 2 .arbeitsrecht 250000 ⟨2026, 12, 24⟩ = some 0 := by decide
-example : rechtsmittel 3 .arbeitsrecht 250001 ⟨2026, 12, 24⟩ = some 49600 := by decide
-example : rechtsmittel 1 .arbeitsrecht 1000 ⟨2026, 12, 24⟩ = none := by decide
-example : rechtsmittel 2 (.par49 .z2a) 480000 ⟨2026, 12, 24⟩ = some 44900 := by decide
-example : rechtsmittel 3 (.par49 .z2a) 480000 ⟨2026, 12, 24⟩ = some 67100 := by decide
-example : rechtsmittel 3 (.par49 .z2a) 480000 ⟨2026, 9, 30⟩ = some 70900 := by decide
-example : rechtsmittel 2 (.par49 .z2d) 480000 ⟨2026, 9, 30⟩ = some 79200 := by decide
-example : rechtsmittel 2 (.par49 .z2b) 480000 ⟨2024, 1, 1⟩ = some 36500 := by decide
-example : rechtsmittel 3 (.par49 .z2b) 480000 ⟨2025, 4, 1⟩ = some 67100 := by decide
-example : rechtsmittel 2 (.par49 .z2a) 480000 ⟨2026, 8, 1⟩ = some 47500 := by decide
-example : rechtsmittel 2 .gewaltschutz 0 ⟨2026, 12, 24⟩ = some 22400 := by decide
-example : rechtsmittel 3 .gewaltschutz 0 ⟨2026, 12, 24⟩ = some 33500 := by decide
-example : rechtsmittel 3 .gewaltschutz 0 ⟨2026, 9, 30⟩ = some 0 := by decide
+example : rechtsmittel 2 .berufungOderRevision none 480000 ⟨2026, 12, 24⟩ = some 79200 := by decide
+example : rechtsmittel 2 .einstweiligeVerfuegung none 480000 ⟨2026, 12, 24⟩ = some 39600 := by decide
+example : rechtsmittel 2 .arbeitsrecht none 250000 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : rechtsmittel 3 .arbeitsrecht none 250001 ⟨2026, 12, 24⟩ = some 49600 := by decide
+example : rechtsmittel 1 .arbeitsrecht none 1000 ⟨2026, 12, 24⟩ = none := by decide
+example : rechtsmittel 2 .berufungOderRevision (some .z2a) 480000 ⟨2026, 12, 24⟩ = some 44900 := by decide
+example : rechtsmittel 3 .berufungOderRevision (some .z2a) 480000 ⟨2026, 12, 24⟩ = some 67100 := by decide
+example : rechtsmittel 3 .berufungOderRevision (some .z2a) 480000 ⟨2026, 9, 30⟩ = some 70900 := by decide
+example : rechtsmittel 2 .berufungOderRevision (some .z2d) 480000 ⟨2026, 9, 30⟩ = some 79200 := by decide
+example : rechtsmittel 2 .berufungOderRevision (some .z2b) 480000 ⟨2024, 1, 1⟩ = some 36500 := by decide
+example : rechtsmittel 3 .berufungOderRevision (some .z2b) 480000 ⟨2025, 4, 1⟩ = some 67100 := by decide
+example : rechtsmittel 2 .berufungOderRevision (some .z2a) 480000 ⟨2026, 8, 1⟩ = some 47500 := by decide
+example : rechtsmittel 2 (.gewaltschutz (some false)) none 0 ⟨2026, 12, 24⟩ = some 22400 := by decide
+example : rechtsmittel 3 (.gewaltschutz (some false)) none 0 ⟨2026, 12, 24⟩ = some 33500 := by decide
+example : rechtsmittel 3 (.gewaltschutz (some false)) none 0 ⟨2026, 9, 30⟩ = some 0 := by decide
+example : rechtsmittel 3 (.gewaltschutz (some true)) none 0 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : rechtsmittel 3 (.gewaltschutz none) none 0 ⟨2026, 12, 24⟩ = none := by decide
+example : rechtsmittel 2 .einstweiligeVerfuegung (some .z2a) 480000 ⟨2026, 12, 24⟩ = some 22450 := by decide
+example : rechtsmittel 2 .arbeitsrecht (some .z2a) 480000 ⟨2026, 12, 24⟩ = none := by decide
+/-- VwGH Ra 2023/16/0066: Revision im Haupt- und Revisionsrekurs im Provisorialverfahren, zwei Gebühren (Hälfte für die zweite). -/
+example : (rechtsmittel 3 .berufungOderRevision none 480000 ⟨2026, 12, 24⟩).bind (fun a =>
+    (rechtsmittel 3 .einstweiligeVerfuegung none 480000 ⟨2026, 12, 24⟩).map (a + ·)) = some 148800 := by decide
 example : schiedsklageOgh .ausgetragen 1000000 ⟨2026, 12, 24⟩ = some 765200 := by decide
 example : schiedsklageOgh .ausgetragen 20000000 ⟨2026, 12, 24⟩ = some 1000000 := by decide
 example : schiedsklageOgh .vorZustellung 1000000 ⟨2026, 12, 24⟩ = some 191300 := by decide
@@ -764,23 +830,25 @@ example : mehrbetragZurueck .klage .vorZustellung = true := by decide
 example : mehrbetragZurueck .klage .rueckzugBisErsteTagsatzung = true := by decide
 example : mehrbetragZurueck .klage .vergleichErsteTagsatzung = true := by decide
 example : mehrbetragZurueck .klage .ausgetragen = false := by decide
-example : mehrbetragZurueck .kfzStoerung .vorZustellung = false := by decide
+example : mehrbetragZurueck .kfzStoerung .vorZustellung = true := by decide
+example : mehrbetragZurueck .kfzStoerung .rueckzugBisErsteTagsatzung = false := by decide
+example : mehrbetragZurueck .kfzStoerung .vergleichErsteTagsatzung = false := by decide
 example : mehrbetragZurueck .klage .versaeumnisOderAnerkenntnis = false := by decide
 example : wiederaufnahmeGebuehr true 100 = 0 := by decide
 example : wiederaufnahmeGebuehr false 100 = 100 := by decide
 /-! ### Gegenproben mit dem Bundesverwaltungsgericht -/
 
 /-- W208 2331146-1 (13. März 2026): Klage vom 7. April 2025 über 11 400 Euro, 974 Euro; nach Zurückweisung ein Viertel. -/
-example : tp1 .klage .ausgetragen 1140000 ⟨2025, 4, 7⟩ = some 97400 := by decide
-example : tp1 .klage .vorZustellung 1140000 ⟨2025, 4, 7⟩ = some 24350 := by decide
+example : tp1 .klage none .ausgetragen 1140000 ⟨2025, 4, 7⟩ = some (.fest 97400) := by decide
+example : tp1 .klage none .vorZustellung 1140000 ⟨2025, 4, 7⟩ = some (.fest 24350) := by decide
 /-- W108 2332131-1 (30. März 2026): Mahnklage vom 27. Mai 2025 über 47 000 Euro, 1 914 Euro (ohne Streitgenossenzuschlag). -/
-example : tp1 .klage .ausgetragen 4700000 ⟨2025, 5, 27⟩ = some 191400 := by decide
+example : tp1 .klage none .ausgetragen 4700000 ⟨2025, 5, 27⟩ = some (.fest 191400) := by decide
 /-- W208 2343264-1 (29. Oktober 2026): Mahnklage vom 26. Oktober 2025 über 3 000 Euro, 224 Euro. -/
-example : tp1 .klage .ausgetragen 300000 ⟨2025, 10, 26⟩ = some 22400 := by decide
+example : tp1 .klage none .ausgetragen 300000 ⟨2025, 10, 26⟩ = some (.fest 22400) := by decide
 /-- W116 2328942-1 (22. Juni 2026): Widerklage vom 12. April 2024 über 1 544 000 Euro. Das Modell rechnet 22 731 Euro, das
     Erkenntnis 22 851 Euro (1,2 % von 1 544 000 sind 18 528, nicht 18 648 Euro); Viertel 5 682,75 statt 5 712,75 Euro. -/
-example : tp1 .klage .ausgetragen 154400000 ⟨2024, 4, 12⟩ = some 2273100 := by decide
-example : tp1 .klage .vorZustellung 154400000 ⟨2024, 4, 12⟩ = some 568275 := by decide
+example : tp1 .klage none .ausgetragen 154400000 ⟨2024, 4, 12⟩ = some (.fest 2273100) := by decide
+example : tp1 .klage none .vorZustellung 154400000 ⟨2024, 4, 12⟩ = some (.fest 568275) := by decide
 
 /-! ### Grenzfälle -/
 
@@ -797,17 +865,17 @@ example : sonderpauschale 3 ⟨2023, 8, 1⟩ = some 54500 := by decide
 example : sonderpauschale 3 ⟨2025, 4, 1⟩ = some 67100 := by decide
 example : sonderpauschale 3 ⟨2026, 9, 30⟩ = some 70900 := by decide
 example : sonderpauschale 3 ⟨2026, 10, 1⟩ = some 67100 := by decide
-example : tp1 .klage .ausgetragen 0 ⟨2023, 8, 1⟩ = some 2500 := by decide
-example : tp1 .gewaltschutz .ausgetragen 0 ⟨2026, 10, 1⟩ = some 20500 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2026, 8, 1⟩ = some 7400 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2033, 12, 31⟩ = some 7400 := by decide
-example : tp1 .kfzStoerung .versaeumnisOderAnerkenntnis 100000 ⟨2034, 1, 1⟩ = some 14800 := by decide
+example : tp1 .klage none .ausgetragen 0 ⟨2023, 8, 1⟩ = some (.fest 2500) := by decide
+example : tp1 (.gewaltschutz (some true)) none .ausgetragen 0 ⟨2026, 10, 1⟩ = some (.fest 20500) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2026, 8, 1⟩ = some (.fest 7400) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2033, 12, 31⟩ = some (.fest 7400) := by decide
+example : tp1 .kfzStoerung none .versaeumnisOderAnerkenntnis 100000 ⟨2034, 1, 1⟩ = some (.fest 14800) := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2025, 12, 31⟩ = none := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2026, 1, 1⟩ = some 7000 := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2033, 12, 31⟩ = some 7400 := by decide
 example : kfzErhoehungsbetrag 100000 ⟨2034, 1, 1⟩ = none := by decide
-example : rechtsmittel 2 .berufungOderRevision 0 ⟨2023, 8, 1⟩ = some 2000 := by decide
-example : rechtsmittel 2 .gewaltschutz 0 ⟨2026, 9, 30⟩ = some 0 := by decide
-example : rechtsmittel 2 .gewaltschutz 0 ⟨2026, 10, 1⟩ = some 22400 := by decide
+example : rechtsmittel 2 .berufungOderRevision none 0 ⟨2023, 8, 1⟩ = some 2000 := by decide
+example : rechtsmittel 2 (.gewaltschutz (some false)) none 0 ⟨2026, 9, 30⟩ = some 0 := by decide
+example : rechtsmittel 2 (.gewaltschutz (some false)) none 0 ⟨2026, 10, 1⟩ = some 22400 := by decide
 
 end AustrianLawLean.GGG.TarifZivilprozess

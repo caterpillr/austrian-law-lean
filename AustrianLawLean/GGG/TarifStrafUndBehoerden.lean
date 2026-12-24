@@ -15,6 +15,11 @@ Zitate:
   die Kosten des Rechtsmittelverfahrens auferlegt sind oder soweit er die Kosten durch Vergleich übernommen hat. Im Zweifel ist die
   Hälfte der Gebühr einzuheben.“
 
+## Befunde
+
+**Befund:** Wer eine Berufung schon mit Gebühr angemeldet hat, zahlt für die Ausführung nichts mehr
+(`ggg32_tp13_anmeldung_statt_ausfuehrung`).
+
 ## Rechtsprechung
 
 Abfrage beim RIS am 24. Dezember 2026: `GGG TP13` beim VwGH 21 Treffer, die ersten 10 im Volltext gelesen.
@@ -44,10 +49,10 @@ open AustrianLawLean.Grundlagen AustrianLawLean.GGG.TarifBetraege
 inductive Tp13 where
   /-- a: Privatanklage, vermögensrechtliche Anordnung nach § 445 StPO. -/
   | privatanklage
-  /-- b Z 1: Berufung (ohne Nichtigkeitsbeschwerde). -/
-  | berufung
+  /-- b Z 1: Berufung (ohne Nichtigkeitsbeschwerde); `privatanklage`: im Strafverfahren auf Grund einer Privatanklage. -/
+  | berufung (privatanklage : Bool)
   /-- b Z 2. -/
-  | nichtigkeitsbeschwerde
+  | nichtigkeitsbeschwerde (privatanklage : Bool)
   /-- c: sonstige Anträge nach dem Mediengesetz. -/
   | mediengesetz
   /-- d: Rechtsmittel gegen Entscheidungen nach c. -/
@@ -56,15 +61,18 @@ inductive Tp13 where
 
 def betrag13 : Tp13 → Betrag
   | .privatanklage => ⟨28700, 35300, 37300⟩
-  | .berufung => ⟨57600, 70900, 74900⟩
-  | .nichtigkeitsbeschwerde => ⟨86200, 106100, 112200⟩
+  | .berufung _ => ⟨57600, 70900, 74900⟩
+  | .nichtigkeitsbeschwerde _ => ⟨86200, 106100, 112200⟩
   | .mediengesetz => ⟨8700, 10700, 11300⟩
   | .mediengesetzRechtsmittel => ⟨17500, 21500, 22700⟩
 
 /-- TP 13 mit Anm 4: Für die Berufungsanmeldung fällt die Gebühr der Berufung an; dann kostet die Ausführung nichts.
+    TP 13 steht unter den Strafverfahren auf Grund von Privatanklagen: für andere Berufungen und Nichtigkeitsbeschwerden
+    keine Antwort.
     @key 10002667/art1p32/t1/satz1, art1p32/t1/satz2, art1p32/lita/satz1 -/
 def gebuehr13 (v : Tp13) (ausfuehrungNachAngemeldeterBerufung : Bool) (tag : Datum) : Option Nat :=
-  if v = .berufung ∧ ausfuehrungNachAngemeldeterBerufung then (if Datum.lt tag beginn then none else some 0)
+  if v = .berufung false ∨ v = .nichtigkeitsbeschwerde false then none
+  else if v = .berufung true ∧ ausfuehrungNachAngemeldeterBerufung then (if Datum.lt tag beginn then none else some 0)
   else (betrag13 v).am tag
 
 /-- TP 13a. -/
@@ -106,29 +114,33 @@ def gebuehr13a (v : Tp13a) (zwischenentscheidung : Bool) (tag : Datum) : Option 
     (if Datum.lt tag beginn then none else some 0)
   else (betrag13a v).am tag
 
-/-- Anm 2: mehrere Parteien mit gemeinsamem Rechtsmittel haften zur ungeteilten Hand. -/
-def ungeteilteHand (parteien : Nat) : Bool := 1 < parteien
+/-- TP 13a Anm 2: Wird ein gemeinsames Rechtsmittel erhoben, ist die Gebühr nur einmal zu entrichten (die Parteien haften zur
+    ungeteilten Hand), sonst je Rechtsmittel. -/
+def rechtsmittelGebuehrParteien (gemeinsam : Bool) (parteien gebuehr : Nat) : Nat :=
+  if parteien = 0 then 0 else if gemeinsam then gebuehr else parteien * gebuehr
 
-/-- TP 13a Anm 4: Der Gegner eines befreiten Rechtsmittelwerbers zahlt, soweit ihm die Kosten auferlegt sind oder er sie durch
-    Vergleich übernommen hat (`anteil` in Prozent; `none`: im Zweifel, dann die Hälfte). -/
+/-- TP 13a Anm 4: Der Gegner eines befreiten Rechtsmittelwerbers zahlt im zwei- oder mehrseitigen Verfahren, soweit ihm die Kosten
+    auferlegt sind oder er sie durch Vergleich übernommen hat (`anteil` in Prozent; `none`: im Zweifel, dann die Hälfte). Sonst sagt
+    die Anmerkung nichts (keine Antwort). -/
 def gegnerZahlt (rechtsmittelwerberBefreit mehrseitig : Bool) (anteil : Option Nat) (gebuehr : Nat) : Option Nat :=
-  if !rechtsmittelwerberBefreit || !mehrseitig then some 0
+  if !rechtsmittelwerberBefreit || !mehrseitig then none
   else match anteil with
     | some p => some (gebuehr * p / 100)
     | none => some (gebuehr / 2)
 
 theorem ggg32_tp13_anmeldung_statt_ausfuehrung :
-    gebuehr13 .berufung false ⟨2026, 12, 24⟩ = some 74900 ∧ gebuehr13 .berufung true ⟨2026, 12, 24⟩ = some 0 := by decide
+    gebuehr13 (.berufung true) false ⟨2026, 12, 24⟩ = some 74900 ∧ gebuehr13 (.berufung true) true ⟨2026, 12, 24⟩ = some 0 := by
+  decide
 
 example : (betrag13 .privatanklage).am ⟨2023, 8, 1⟩ = some 28700 := by decide
 example : (betrag13 .privatanklage).am ⟨2025, 4, 1⟩ = some 35300 := by decide
 example : (betrag13 .privatanklage).am ⟨2026, 12, 24⟩ = some 37300 := by decide
-example : (betrag13 .berufung).am ⟨2023, 8, 1⟩ = some 57600 := by decide
-example : (betrag13 .berufung).am ⟨2025, 4, 1⟩ = some 70900 := by decide
-example : (betrag13 .berufung).am ⟨2026, 12, 24⟩ = some 74900 := by decide
-example : (betrag13 .nichtigkeitsbeschwerde).am ⟨2023, 8, 1⟩ = some 86200 := by decide
-example : (betrag13 .nichtigkeitsbeschwerde).am ⟨2025, 4, 1⟩ = some 106100 := by decide
-example : (betrag13 .nichtigkeitsbeschwerde).am ⟨2026, 12, 24⟩ = some 112200 := by decide
+example : (betrag13 (.berufung true)).am ⟨2023, 8, 1⟩ = some 57600 := by decide
+example : (betrag13 (.berufung true)).am ⟨2025, 4, 1⟩ = some 70900 := by decide
+example : (betrag13 (.berufung true)).am ⟨2026, 12, 24⟩ = some 74900 := by decide
+example : (betrag13 (.nichtigkeitsbeschwerde true)).am ⟨2023, 8, 1⟩ = some 86200 := by decide
+example : (betrag13 (.nichtigkeitsbeschwerde true)).am ⟨2025, 4, 1⟩ = some 106100 := by decide
+example : (betrag13 (.nichtigkeitsbeschwerde true)).am ⟨2026, 12, 24⟩ = some 112200 := by decide
 example : (betrag13 .mediengesetz).am ⟨2023, 8, 1⟩ = some 8700 := by decide
 example : (betrag13 .mediengesetz).am ⟨2025, 4, 1⟩ = some 10700 := by decide
 example : (betrag13 .mediengesetz).am ⟨2026, 12, 24⟩ = some 11300 := by decide
@@ -169,23 +181,26 @@ example : (betrag13a .uebernahmeRevisionsrekurs).am ⟨2023, 8, 1⟩ = some 1800
 example : (betrag13a .uebernahmeRevisionsrekurs).am ⟨2025, 4, 1⟩ = some 2214600 := by decide
 example : (betrag13a .uebernahmeRevisionsrekurs).am ⟨2026, 12, 24⟩ = some 2341000 := by decide
 example : gebuehr13 .privatanklage true ⟨2026, 12, 24⟩ = some 37300 := by decide
-example : gebuehr13 .nichtigkeitsbeschwerde false ⟨2026, 12, 24⟩ = some 112200 := by decide
-example : gebuehr13 .berufung true ⟨2023, 7, 31⟩ = none := by decide
+example : gebuehr13 (.nichtigkeitsbeschwerde true) false ⟨2026, 12, 24⟩ = some 112200 := by decide
+example : gebuehr13 (.berufung true) true ⟨2023, 7, 31⟩ = none := by decide
 example : gebuehr13a .uebernahmeRekurs true ⟨2026, 12, 24⟩ = some 0 := by decide
 example : gebuehr13a .uebernahmeRevisionsrekurs true ⟨2026, 12, 24⟩ = some 0 := by decide
 example : gebuehr13a .patentamtEinseitig true ⟨2026, 12, 24⟩ = some 54300 := by decide
 example : gebuehr13a .uebernahmeRekurs false ⟨2026, 12, 24⟩ = some 1859800 := by decide
 example : gebuehr13a .uebernahmeRekurs true ⟨2023, 7, 31⟩ = none := by decide
-example : ungeteilteHand 1 = false := by decide
-example : ungeteilteHand 2 = true := by decide
-example : gegnerZahlt false true none 100 = some 0 := by decide
-example : gegnerZahlt true false none 100 = some 0 := by decide
+example : rechtsmittelGebuehrParteien true 3 100 = 100 := by decide
+example : rechtsmittelGebuehrParteien false 3 100 = 300 := by decide
+example : rechtsmittelGebuehrParteien true 0 100 = 0 := by decide
+example : gebuehr13 (.berufung false) false ⟨2026, 12, 24⟩ = none := by decide
+example : gebuehr13 (.nichtigkeitsbeschwerde false) true ⟨2026, 12, 24⟩ = none := by decide
+example : gegnerZahlt false true none 100 = none := by decide
+example : gegnerZahlt true false none 100 = none := by decide
 example : gegnerZahlt true true (some 75) 1000 = some 750 := by decide
 example : gegnerZahlt true true none 1000 = some 500 := by decide
 
 /-! ### Grenzfälle -/
 
-example : gebuehr13 .berufung true ⟨2023, 8, 1⟩ = some 0 := by decide
+example : gebuehr13 (.berufung true) true ⟨2023, 8, 1⟩ = some 0 := by decide
 example : gebuehr13a .uebernahmeRekurs true ⟨2023, 8, 1⟩ = some 0 := by decide
 
 end AustrianLawLean.GGG.TarifStrafUndBehoerden

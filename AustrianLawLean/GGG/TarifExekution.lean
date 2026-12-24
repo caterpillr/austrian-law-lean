@@ -1,4 +1,5 @@
 import AustrianLawLean.GGG.TarifBetraege
+import AustrianLawLean.GGG.TarifGrundbuch
 
 /-!
 # Tarifpost 4: Exekution (GGG § 32)
@@ -14,6 +15,17 @@ Zitate:
 * **TP 4 Anm 8 GGG:** „In Unterhaltsexekutionsverfahren, die sich auch auf die Hereinbringung von Unterhaltsforderungen
   minderjähriger Kinder beziehen, ist die betreibende Partei von der Verpflichtung zur Entrichtung der Gerichtsgebühren nach der
   Tarifpost 4 und der Vollzugsgebühren nach § 455 EO befreit“.
+
+## Befunde
+
+**Befund:** Wer den Exekutionsantrag vor der Bewilligung zurückzieht, zahlt in erster Instanz die halbe Gebühr
+(`ggg32_tp4_rueckzug_haelfte`); verlangt die Exekution eine Eintragung im Grundbuch, kommt deren Eintragungsgebühr dazu
+(`ggg32_tp4_eintragung_zusaetzlich`).
+
+## Lesarten
+
+* Anm 2 und 7 sprechen vom „Exekutionsantrag“ und Z I; ob die Bestätigung als Europäischer Vollstreckungstitel (Z I lit b) einer
+  ist, sagt der Text nicht. `litBIstExekutionsantrag` wählt, offen bleiben beide Beträge (`Hoehe.offen`).
 
 ## Rechtsprechung
 
@@ -33,11 +45,11 @@ Abfrage beim RIS am 24. Dezember 2026: `GGG TP4` beim VwGH 11 Treffer, 10 im Vol
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ Art. 1 32 GGG, Tarifpost 4 | `ggg32_tp4_rueckzug_haelfte`
+-- Modultabelle: §§ Art. 1 32 GGG, Tarifpost 4 | `ggg32_tp4_rueckzug_haelfte`, `ggg32_tp4_eintragung_zusaetzlich`
 
 namespace AustrianLawLean.GGG.TarifExekution
 
-open AustrianLawLean.Grundlagen AustrianLawLean.GGG.TarifBetraege
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.GGG.TarifBetraege
 
 /-- TP 4 Z I lit a: die Stufen bis 70 000 Euro. -/
 def tp4Stufen : List (Nat × Betrag) :=
@@ -79,15 +91,22 @@ structure Befreiung where
 def befreit (b : Befreiung) (wert : Nat) : Bool :=
   (b.arbeitsrechtstitel && wert ≤ 250000) || b.minderjaehrigenUnterhalt || b.gewaltschutzGefaehrdete
 
+/-- Anm 8: Auch die Vollzugsgebühren nach § 455 EO zahlt die betreibende Partei in Unterhaltsexekutionen für minderjährige Kinder
+    nicht (Anm 7 und 9 nennen sie nicht). -/
+def vollzugsgebuehrBefreit (b : Befreiung) : Bool := b.minderjaehrigenUnterhalt
+
 /-- Die Gebühr der betreibenden Partei nach TP 4: Z I, II (150 %) und III (200 %), bei Rückzug vor Bewilligung oder
     Zurückweisung die Hälfte (nur Z I, Anm 2). Rechtsmittel gegen Zwischenentscheidungen unterliegen Z II und III nicht (Anm 4).
+    Bei der Bestätigung nach lit b in erster Instanz hängen Anm 2 und die Arbeitsrechts-Befreiung (Anm 7) an
+    `litBIstExekutionsantrag`.
     @key 10002667/art1p32/litb/satz1 -/
 def tp4 (i : Instanz) (g : Gegenstand) (b : Befreiung) (rueckzugVorBewilligung zwischenentscheidung : Bool) (wert : Nat)
-    (tag : Datum) : Option Nat :=
+    (tag : Datum) (litBIstExekutionsantrag : Wertung := .offen) : Option Hoehe :=
   if Datum.lt tag beginn then none
-  else if befreit b wert then some 0
-  else if i ≠ .erste ∧ zwischenentscheidung then some 0
+  else if b.minderjaehrigenUnterhalt || b.gewaltschutzGefaehrdete then some (.fest 0)
+  else if i ≠ .erste ∧ zwischenentscheidung then some (.fest 0)
   else
+    let arbeitsrecht : Bool := b.arbeitsrechtstitel && wert ≤ 250000
     let basis : Option Nat := match g with
       | .exekution => grundgebuehr wert tag
       | .vollstreckungstitel => match i with
@@ -95,15 +114,32 @@ def tp4 (i : Instanz) (g : Gegenstand) (b : Befreiung) (rueckzugVorBewilligung z
         | .zweite => (⟨3100, 3800, 4000⟩ : Betrag).am tag
         | .dritte => (⟨4600, 5700, 6000⟩ : Betrag).am tag
     match i, g with
-    | .erste, _ => basis.map (fun x => if rueckzugVorBewilligung then x / 2 else x)
-    | .zweite, .exekution => basis.map (fun x => anteil x 150 100)
-    | .dritte, .exekution => basis.map (fun x => anteil x 200 100)
-    | _, _ => basis
+    | .erste, .exekution =>
+      if arbeitsrecht then some (.fest 0) else basis.map (fun x => .fest (if rueckzugVorBewilligung then x / 2 else x))
+    | .erste, .vollstreckungstitel => basis.map (fun x =>
+        let ja := if arbeitsrecht then 0 else if rueckzugVorBewilligung then x / 2 else x
+        Hoehe.ausLesart litBIstExekutionsantrag ja x)
+    | .zweite, .exekution => if arbeitsrecht then some (.fest 0) else basis.map (fun x => .fest (anteil x 150 100))
+    | .dritte, .exekution => if arbeitsrecht then some (.fest 0) else basis.map (fun x => .fest (anteil x 200 100))
+    | _, _ => if arbeitsrecht then some (.fest 0) else basis.map .fest
+
+/-- Anm 2 letzter Satz: Beim Rückzug in erster Instanz sind bereits entrichtete Mehrbeträge zurückzuzahlen. -/
+def mehrbetragZurueck (i : Instanz) (rueckzugVorBewilligung : Bool) : Bool := (i == .erste) && rueckzugVorBewilligung
+
+/-- Anm 3 und 5: Wird im Exekutionsverfahren eine bücherliche Eintragung beantragt (auch Pfandrecht im Rang der Anmerkung der
+    Versteigerung), kommt die Eintragungsgebühr nach TP 9 lit b zur Gebühr `tp4Gebuehr` dazu. -/
+def mitEintragung (tp4Gebuehr : Nat) (e : TarifGrundbuch.Eintragung) (eintragungsWert : Nat)
+    (befreit : Option TarifGrundbuch.Anm12) (tag : Datum) : Option Nat :=
+  (TarifGrundbuch.eintragungsgebuehr e eintragungsWert befreit tag).map (tp4Gebuehr + ·)
 
 theorem ggg32_tp4_rueckzug_haelfte (w : Nat) (tag : Datum) (h : Datum.lt tag beginn = false) :
     tp4 .erste .exekution ⟨false, false, false⟩ true false w tag
-      = (tp4 .erste .exekution ⟨false, false, false⟩ false false w tag).map (· / 2) := by
-  simp [tp4, h, befreit]
+      = (grundgebuehr w tag).map (fun x => .fest (x / 2)) := by
+  simp [tp4, h]
+
+theorem ggg32_tp4_eintragung_zusaetzlich (g : Nat) (tag : Datum) (h : Datum.lt tag beginn = false) :
+    mitEintragung g .pfandrecht 10000000 none tag = some (g + 120000) := by
+  simp [mitEintragung, TarifGrundbuch.eintragungsgebuehr, h, Eintragungsgebuehr.pfandrecht, anteil]
 
 example : grundgebuehr 15000 ⟨2023, 8, 1⟩ = some 2800 := by decide
 example : grundgebuehr 15000 ⟨2025, 4, 1⟩ = some 3400 := by decide
@@ -139,39 +175,64 @@ example : grundgebuehr 7000000 ⟨2026, 8, 1⟩ = some 39000 := by decide
 example : grundgebuehr 10000000 ⟨2026, 12, 24⟩ = some 47100 := by decide
 example : grundgebuehr 7000001 ⟨2026, 12, 24⟩ = some 39100 := by decide
 example : grundgebuehr 7000000 ⟨2026, 12, 24⟩ = some 39000 := by decide
-example : tp4 .erste .exekution ⟨false, false, false⟩ false false 100000 ⟨2026, 12, 24⟩ = some 10400 := by decide
-example : tp4 .zweite .exekution ⟨false, false, false⟩ false false 100000 ⟨2026, 12, 24⟩ = some 15600 := by decide
-example : tp4 .dritte .exekution ⟨false, false, false⟩ false false 100000 ⟨2026, 12, 24⟩ = some 20800 := by decide
-example : tp4 .zweite .exekution ⟨false, false, false⟩ false false 100 ⟨2026, 12, 24⟩ = some 5400 := by decide
-example : tp4 .erste .exekution ⟨false, false, false⟩ true false 100000 ⟨2026, 12, 24⟩ = some 5200 := by decide
-example : tp4 .zweite .exekution ⟨false, false, false⟩ true false 100000 ⟨2026, 12, 24⟩ = some 15600 := by decide
-example : tp4 .zweite .exekution ⟨false, false, false⟩ false true 100000 ⟨2026, 12, 24⟩ = some 0 := by decide
-example : tp4 .erste .exekution ⟨false, false, false⟩ false true 100000 ⟨2026, 12, 24⟩ = some 10400 := by decide
-example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 12, 24⟩ = some 1900 := by decide
-example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 12, 24⟩ = some 4000 := by decide
-example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 12, 24⟩ = some 6000 := by decide
-example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2024, 1, 1⟩ = some 1500 := by decide
-example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some 3800 := by decide
-example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2024, 1, 1⟩ = some 4600 := by decide
+example : tp4 .erste .exekution ⟨false, false, false⟩ false false 100000 ⟨2026, 12, 24⟩ = some (.fest 10400) := by decide
+example : tp4 .zweite .exekution ⟨false, false, false⟩ false false 100000 ⟨2026, 12, 24⟩ = some (.fest 15600) := by decide
+example : tp4 .dritte .exekution ⟨false, false, false⟩ false false 100000 ⟨2026, 12, 24⟩ = some (.fest 20800) := by decide
+example : tp4 .zweite .exekution ⟨false, false, false⟩ false false 100 ⟨2026, 12, 24⟩ = some (.fest 5400) := by decide
+example : tp4 .erste .exekution ⟨false, false, false⟩ true false 100000 ⟨2026, 12, 24⟩ = some (.fest 5200) := by decide
+example : tp4 .zweite .exekution ⟨false, false, false⟩ true false 100000 ⟨2026, 12, 24⟩ = some (.fest 15600) := by decide
+example : tp4 .zweite .exekution ⟨false, false, false⟩ false true 100000 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : tp4 .erste .exekution ⟨false, false, false⟩ false true 100000 ⟨2026, 12, 24⟩ = some (.fest 10400) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 12, 24⟩ = some (.fest 1900) := by decide
+example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 12, 24⟩ = some (.fest 4000) := by decide
+example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 12, 24⟩ = some (.fest 6000) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2024, 1, 1⟩ = some (.fest 1500) := by decide
+example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some (.fest 3800) := by decide
+example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2024, 1, 1⟩ = some (.fest 4600) := by decide
 example : tp4 .erste .exekution ⟨false, false, false⟩ false false 0 ⟨2023, 7, 31⟩ = none := by decide
-example : tp4 .erste .exekution ⟨true, false, false⟩ false false 250000 ⟨2026, 12, 24⟩ = some 0 := by decide
-example : tp4 .erste .exekution ⟨true, false, false⟩ false false 250001 ⟨2026, 12, 24⟩ = some 13000 := by decide
-example : tp4 .zweite .exekution ⟨false, true, false⟩ false false 250001 ⟨2026, 12, 24⟩ = some 0 := by decide
-example : tp4 .dritte .exekution ⟨false, false, true⟩ false false 250001 ⟨2026, 12, 24⟩ = some 0 := by decide
+example : tp4 .erste .exekution ⟨true, false, false⟩ false false 250000 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : tp4 .erste .exekution ⟨true, false, false⟩ false false 250001 ⟨2026, 12, 24⟩ = some (.fest 13000) := by decide
+example : tp4 .zweite .exekution ⟨false, true, false⟩ false false 250001 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : tp4 .dritte .exekution ⟨false, false, true⟩ false false 250001 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ true false 0 ⟨2026, 12, 24⟩ = some (.offen 950 1900) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ true false 0 ⟨2026, 12, 24⟩ .ja = some (.fest 950) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ true false 0 ⟨2026, 12, 24⟩ .nein = some (.fest 1900) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨true, false, false⟩ false false 100 ⟨2026, 12, 24⟩ = some (.offen 0 1900) := by decide
+example : tp4 .zweite .vollstreckungstitel ⟨true, false, false⟩ false false 100 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : mehrbetragZurueck .erste true = true := by decide
+example : mehrbetragZurueck .zweite true = false := by decide
+example : mehrbetragZurueck .erste false = false := by decide
+example : vollzugsgebuehrBefreit ⟨false, true, false⟩ = true := by decide
+example : vollzugsgebuehrBefreit ⟨true, false, true⟩ = false := by decide
+example : mitEintragung 10400 .pfandrecht 10000000 none ⟨2026, 12, 24⟩ = some 130400 := by decide
+example : mitEintragung 10400 .pfandrecht 10000000 none ⟨2023, 7, 31⟩ = none := by decide
 
 /-! ### Grenzfälle -/
 
-example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2023, 8, 1⟩ = some 1500 := by decide
-example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some 1800 := by decide
-example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 8, 1⟩ = some 1900 := by decide
-example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2023, 8, 1⟩ = some 3100 := by decide
-example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some 3800 := by decide
-example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 8, 1⟩ = some 4000 := by decide
-example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2023, 8, 1⟩ = some 4600 := by decide
-example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some 5700 := by decide
-example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 8, 1⟩ = some 6000 := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2023, 8, 1⟩ = some (.fest 1500) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some (.fest 1800) := by decide
+example : tp4 .erste .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 8, 1⟩ = some (.fest 1900) := by decide
+example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2023, 8, 1⟩ = some (.fest 3100) := by decide
+example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some (.fest 3800) := by decide
+example : tp4 .zweite .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 8, 1⟩ = some (.fest 4000) := by decide
+example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2023, 8, 1⟩ = some (.fest 4600) := by decide
+example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2025, 4, 1⟩ = some (.fest 5700) := by decide
+example : tp4 .dritte .vollstreckungstitel ⟨false, false, false⟩ false false 0 ⟨2026, 8, 1⟩ = some (.fest 6000) := by decide
 example : grundgebuehr 7000001 ⟨2023, 8, 1⟩ = some 30100 := by decide
 example : grundgebuehr 7000001 ⟨2025, 4, 1⟩ = some 37000 := by decide
 example : grundgebuehr 7000001 ⟨2026, 8, 1⟩ = some 39100 := by decide
+
+/-! ### Befreiungen und Arbeitsrecht -/
+
+example : befreit ⟨true, false, false⟩ 250000 = true := by decide
+example : befreit ⟨true, false, false⟩ 250001 = false := by decide
+example : befreit ⟨false, false, false⟩ 1 = false := by decide
+example : befreit ⟨false, true, false⟩ 250001 = true := by decide
+example : befreit ⟨false, false, true⟩ 250001 = true := by decide
+example : tp4 .zweite .exekution ⟨true, false, false⟩ false false 250000 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+example : tp4 .dritte .exekution ⟨true, false, false⟩ false false 250000 ⟨2026, 12, 24⟩ = some (.fest 0) := by decide
+/-- 3 704 Euro über 70 000 Euro ergeben 10,0008 Euro Zuschlag, aufgerundet 11 Euro. -/
+example : grundgebuehr 7370400 ⟨2026, 12, 24⟩ = some 40100 := by decide
 
 end AustrianLawLean.GGG.TarifExekution

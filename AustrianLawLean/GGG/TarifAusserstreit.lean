@@ -23,16 +23,16 @@ Zitate:
   dritter Instanz (Revisionsrekursverfahren und Rekursverfahren) das Dreifache der für das Verfahren erster Instanz vorgesehenen
   Pauschalgebühren“.
 
+## Befund
+
+**Befund:** Die einvernehmliche Scheidung mit Vereinbarung kostet ohne Liegenschaft zusammen für beide 812 Euro
+(`ggg32_tp12_scheidung_mit_vereinbarung`); wer wenig Vermögen und Einkommen hat, zahlt auf Antrag nichts.
+
 ## Lesarten
 
 * lit h und i ('für jede weiteren begonnenen zwölf bzw. drei Monate'): Die Z 1 (erste Gebühr) ist aufgehoben; gezählt werden die
   begonnenen Perioden nach Ablauf von sechs bzw. fünf Monaten.
 * TP 12 lit d: Der Hundertsatz wird auf den vollen Euro aufgerundet (§ 6), Mindest- und Höchstbetrag gelten danach.
-
-## Befunde
-
-* Die einvernehmliche Scheidung mit Vereinbarung kostet ohne Liegenschaft zweimal 406 Euro (`ggg32_tp12_scheidung_mit_vereinbarung`);
-  mit Liegenschaft 406 und 609 Euro.
 
 ## Rechtsprechung
 
@@ -117,10 +117,10 @@ def vereinbarung (liegenschaftOderBuecherlich : Bool) (tag : Datum) : Option Nat
   if liegenschaftOderBuecherlich then (⟨46800, 57600, 60900⟩ : Betrag).am tag
   else (⟨31200, 38400, 40600⟩ : Betrag).am tag
 
-/-- Anm 3a: gebührenfrei auf Antrag für die Partei mit Vermögen bis 4 944 Euro (6 083, 6 430) und jährlichen Einkünften bis
+/-- Anm 3a (eine eigene Befreiung, nicht die Verfahrenshilfe): gebührenfrei auf Antrag für die Partei mit Vermögen bis 4 944 Euro (6 083, 6 430) und jährlichen Einkünften bis
     14 834 Euro (18 251, 19 293).
     @key 10002667/art1p32/t1/satz10 -/
-def verfahrenshilfeFrei (beantragt : Bool) (vermoegen einkuenfte : Nat) (tag : Datum) : Option Bool :=
+def einkommensschwachFrei (beantragt : Bool) (vermoegen einkuenfte : Nat) (tag : Datum) : Option Bool :=
   match (⟨494400, 608300, 643000⟩ : Betrag).am tag, (⟨1483400, 1825100, 1929300⟩ : Betrag).am tag with
   | some v, some e => some (beantragt && decide (vermoegen ≤ v) && decide (einkuenfte ≤ e))
   | _, _ => none
@@ -191,9 +191,21 @@ inductive Frei where
   | ehemuendigkeit
   deriving DecidableEq, Repr
 
-/-- @key 10002667/art1p32/lita/z4, art1p32/lita/z5, art1p32/lita/z6, art1p32/lita/z7, art1p32/lita/z8
+/-- Anm 11: Die dort genannten Verfahren sind frei, soweit nicht ausdrücklich anders angeordnet; sonst gilt der Betrag der
+    sonstigen Anträge (lit j).
     @key 10002667/art1p32/z11/lita, art1p32/z11/litb, art1p32/z11/litc, art1p32/z11/litd, art1p32/z11/lite, art1p32/z11/litf, art1p32/z11/litg, art1p32/z11/lith/satz1 -/
-def gebuehrenfreiNachAnm11 (f : Option Frei) (ausdruecklichAndersAngeordnet : Bool) : Bool := f.isSome && !ausdruecklichAndersAngeordnet
+def gebuehrNachAnm11 (f : Option Frei) (ausdruecklichAndersAngeordnet : Bool) (tag : Datum) : Option Nat :=
+  if Datum.lt tag beginn then none
+  else if f.isSome && !ausdruecklichAndersAngeordnet then some 0
+  else (betrag .sonstigerAntrag).am tag
+
+/-- Anm 1: Neben der Pauschalgebühr nach TP 12 fallen keine weiteren Gerichtsgebühren an, ausgenommen (`ausgenommen`) die Gebühr
+    für die Vereinbarung nach § 55a Abs 2 EheG, die Vergleichsgebühr nach Anm 3b und nach TP 1 Anm 2a. -/
+def nebenTp12 (ausgenommen : Bool) (gebuehr : Nat) : Nat := if ausgenommen then gebuehr else 0
+
+/-- Anm 3b: Für sonstige Vereinbarungen, die bei selbständiger Geltendmachung in ein anderes außerstreitiges Verfahren gehörten,
+    kommt dessen Pauschal- oder Vergleichsgebühr dazu; die schon entrichtete wird nicht eingerechnet. -/
+def gebuehrMitSonstigerVereinbarung (eigene andere : Nat) : Nat := eigene + andere
 
 /-- TP 12a: Rekurs das Doppelte, Revisionsrekurs das Dreifache der erstinstanzlichen Gebühr (Anm 2: nach den bei Rechtsmittel-
     erhebung geltenden Bestimmungen); Zwischenentscheidungen nicht (Anm 1); nicht für TP 12 lit d.
@@ -250,17 +262,17 @@ example : scheidung ⟨false, false⟩ false false ⟨2026, 12, 24⟩ = some 406
 example : scheidung ⟨false, false⟩ false false ⟨2024, 1, 1⟩ = some 31200 := by decide
 example : scheidung ⟨false, false⟩ false false ⟨2023, 7, 31⟩ = none := by decide
 example : scheidung ⟨false, true⟩ true false ⟨2026, 12, 24⟩ = some 40600 := by decide
-example : verfahrenshilfeFrei true 494400 1483400 ⟨2023, 8, 1⟩ = some true := by decide
-example : verfahrenshilfeFrei true 494401 1483400 ⟨2023, 8, 1⟩ = some false := by decide
-example : verfahrenshilfeFrei true 494400 1483401 ⟨2023, 8, 1⟩ = some false := by decide
-example : verfahrenshilfeFrei true 608300 1825100 ⟨2025, 4, 1⟩ = some true := by decide
-example : verfahrenshilfeFrei true 608301 1825100 ⟨2025, 4, 1⟩ = some false := by decide
-example : verfahrenshilfeFrei true 608300 1825101 ⟨2025, 4, 1⟩ = some false := by decide
-example : verfahrenshilfeFrei true 643000 1929300 ⟨2026, 12, 24⟩ = some true := by decide
-example : verfahrenshilfeFrei true 643001 1929300 ⟨2026, 12, 24⟩ = some false := by decide
-example : verfahrenshilfeFrei true 643000 1929301 ⟨2026, 12, 24⟩ = some false := by decide
-example : verfahrenshilfeFrei false 0 0 ⟨2026, 12, 24⟩ = some false := by decide
-example : verfahrenshilfeFrei true 0 0 ⟨2023, 7, 31⟩ = none := by decide
+example : einkommensschwachFrei true 494400 1483400 ⟨2023, 8, 1⟩ = some true := by decide
+example : einkommensschwachFrei true 494401 1483400 ⟨2023, 8, 1⟩ = some false := by decide
+example : einkommensschwachFrei true 494400 1483401 ⟨2023, 8, 1⟩ = some false := by decide
+example : einkommensschwachFrei true 608300 1825100 ⟨2025, 4, 1⟩ = some true := by decide
+example : einkommensschwachFrei true 608301 1825100 ⟨2025, 4, 1⟩ = some false := by decide
+example : einkommensschwachFrei true 608300 1825101 ⟨2025, 4, 1⟩ = some false := by decide
+example : einkommensschwachFrei true 643000 1929300 ⟨2026, 12, 24⟩ = some true := by decide
+example : einkommensschwachFrei true 643001 1929300 ⟨2026, 12, 24⟩ = some false := by decide
+example : einkommensschwachFrei true 643000 1929301 ⟨2026, 12, 24⟩ = some false := by decide
+example : einkommensschwachFrei false 0 0 ⟨2026, 12, 24⟩ = some false := by decide
+example : einkommensschwachFrei true 0 0 ⟨2023, 7, 31⟩ = none := by decide
 example : litD ⟨true, false, none, 1⟩ ⟨2023, 8, 1⟩ = some 1000000 := by decide
 example : litD ⟨true, true, none, 1⟩ ⟨2023, 8, 1⟩ = some 2000000 := by decide
 example : litD ⟨false, false, none, 1⟩ ⟨2023, 8, 1⟩ = some 14300 := by decide
@@ -347,9 +359,13 @@ example : beistandGebuehr false 7 ⟨2025, 4, 1⟩ = some 38000 := by decide
 example : beistandGebuehr true 6 ⟨2025, 4, 1⟩ = some 29000 := by decide
 example : beistandGebuehr false 7 ⟨2026, 12, 24⟩ = some 40200 := by decide
 example : beistandGebuehr true 6 ⟨2026, 12, 24⟩ = some 30700 := by decide
-example : gebuehrenfreiNachAnm11 (some .abstammung) false = true := by decide
-example : gebuehrenfreiNachAnm11 (some .abstammung) true = false := by decide
-example : gebuehrenfreiNachAnm11 none false = false := by decide
+example : gebuehrNachAnm11 (some .abstammung) false ⟨2026, 12, 24⟩ = some 0 := by decide
+example : gebuehrNachAnm11 (some .abstammung) true ⟨2026, 12, 24⟩ = some 35500 := by decide
+example : gebuehrNachAnm11 none false ⟨2026, 12, 24⟩ = some 35500 := by decide
+example : gebuehrNachAnm11 none false ⟨2023, 7, 31⟩ = none := by decide
+example : nebenTp12 true 100 = 100 := by decide
+example : nebenTp12 false 100 = 0 := by decide
+example : gebuehrMitSonstigerVereinbarung 40600 11300 = 51900 := by decide
 example : rechtsmittel false .einvernehmlicheScheidung ⟨false, false⟩ false ⟨2026, 12, 24⟩ = some 81200 := by decide
 example : rechtsmittel true .einvernehmlicheScheidung ⟨false, false⟩ false ⟨2026, 12, 24⟩ = some 121800 := by decide
 example : rechtsmittel true .aufteilung ⟨false, false⟩ true ⟨2026, 12, 24⟩ = some 0 := by decide
@@ -363,5 +379,7 @@ example : beistandGebuehr true 5 ⟨2026, 12, 24⟩ = some 0 := by decide
 example : beistandGebuehr true 8 ⟨2026, 12, 24⟩ = some 30700 := by decide
 example : beistandGebuehr false 6 ⟨2026, 12, 24⟩ = some 0 := by decide
 example : beistandGebuehr false 18 ⟨2026, 12, 24⟩ = some 40200 := by decide
+
+example : gebuehrNachAnm11 (some .abstammung) false ⟨2023, 8, 1⟩ = some 0 := by decide
 
 end AustrianLawLean.GGG.TarifAusserstreit

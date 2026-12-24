@@ -213,21 +213,24 @@ theorem ggg_frage_drei_klaeger :
 
 open GGG.TarifAusserstreit in
 /-- **Frage:** Was kostet bei Gericht eine einvernehmliche Scheidung?
-    **Antwort:** 406 Euro für den Antrag und 406 Euro für die Vereinbarung, die Sie dabei schließen, zusammen 812 Euro.
-    Geht es in der Vereinbarung auch um eine Liegenschaft, sind es 1 015 Euro (Stand Dezember 2026). Mit Verfahrenshilfe
-    kann die Gebühr wegfallen. -/
+    **Antwort:** Für beide zusammen 812 Euro: 406 Euro für den Antrag und 406 Euro für die Vereinbarung. Geht es darin auch um eine
+    Liegenschaft, sind es 1 015 Euro, und die Gebühr für die Eintragung im Grundbuch kommt dazu (Stand Dezember 2026). Wer
+    höchstens 6 430 Euro Vermögen und 19 293 Euro Einkünfte im Jahr hat, zahlt auf Antrag nichts. -/
 theorem ggg_frage_einvernehmliche_scheidung :
     scheidung ⟨false, false⟩ true false ⟨2026, 12, 24⟩ = some 81200 ∧
-    scheidung ⟨false, false⟩ true true ⟨2026, 12, 24⟩ = some 101500 := by
+    scheidung ⟨false, false⟩ true true ⟨2026, 12, 24⟩ = some 101500 ∧
+    einkommensschwachFrei true 643000 1929300 ⟨2026, 12, 24⟩ = some true := by
   decide
 
 open GGG.TarifGrundbuch in
 /-- **Frage:** Was kostet ein Grundbuchsauszug?
-    **Antwort:** Die vollständige Abfrage einer Einlage kostet 4,89 Euro (Stand Dezember 2026). Seit 1. Oktober 2026 ist sie
-    kostenlos, wenn Sie über JustizOnline Ihre eigene Einlage abfragen. -/
+    **Antwort:** Die Abfrage einer Einlage kostet 4,89 Euro, ein Anbieter kann einen Zuschlag verlangen; den Auszug bei Gericht
+    bekommen Sie für 19 Euro (Stand Dezember 2026). Seit 1. Oktober 2026 ist die Abfrage kostenlos, wenn Sie über JustizOnline
+    Ihre eigene Einlage abfragen. -/
 theorem ggg_frage_grundbuchsauszug :
-    abfrage .vollabfrage ⟨false, false⟩ 1 ⟨2026, 12, 24⟩ = some 489 ∧
-    abfrage .vollabfrage ⟨true, true⟩ 1 ⟨2026, 12, 24⟩ = some 0 := by
+    abfrage .vollabfrage ⟨.uebermittlungsstelle, false⟩ 1 ⟨2026, 12, 24⟩ = some 489 ∧
+    abfrage .auszugHauptbuch ⟨.uebermittlungsstelle, false⟩ 1 ⟨2026, 12, 24⟩ = some 1900 ∧
+    abfrage .vollabfrage ⟨.justizOnline, true⟩ 1 ⟨2026, 12, 24⟩ = some 0 := by
   decide
 
 open GGG.TarifBeglaubigung in

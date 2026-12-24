@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GGG.Entrichtung
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Die Beträge des Tarifs (GGG § 31 und § 32) mit ihrem Wirksamwerden
@@ -13,6 +15,11 @@ Für Gebühren, deren Anspruch nach dem 31. März 2025 entsteht, gilt die erste,
 Fußnoten; die Beträge sind bis zur Fassung vom 31. März 2025 gleich). Vor dem 1. August 2023 antwortet keine Funktion.
 Der Tag ist jeweils der Tag, an dem der Anspruch des Bundes entsteht (§ 2, Modul `Gebuehrenpflicht`).
 
+## Befunde
+
+**Befund:** Die Beträge ändern sich zum 1. April 2025 und zum 1. August 2026 durch Verordnung; für Tage vor August 2023 gibt es
+keine Antwort (`ggg32_am_stufen`, `ggg32_am_vor_beginn`).
+
 ## Annahmen
 
 * Vor dem 1. April 2025 gilt der im Text der Fassung `NOR40254325` stehende Betrag.
@@ -24,7 +31,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.GGG.TarifBetraege
 
-open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Ein Betrag des Tarifs in Cent: Grundbetrag, ab 1. April 2025, ab 1. August 2026. -/
 structure Betrag where
@@ -51,6 +58,32 @@ def staffel (stufen : List (Nat × Betrag)) (darueber : Betrag) (wert : Nat) : B
 
 /-- Ein Bruchteil `zaehler/nenner` eines Wertes (Cent): § 6 Abs 1 und 2, Bemessungsgrundlage und Gebühr auf volle Euro aufgerundet. -/
 def anteil (wert zaehler nenner : Nat) : Nat := ((wert + 99) / 100 * zaehler + (nenner - 1)) / nenner * 100
+
+/-- Höhe einer Gebühr in Cent, wenn der Text zwei Beträge trägt: `fest`, oder `offen` mit beiden. -/
+inductive Hoehe where
+  | fest (cent : Nat)
+  | offen (ja nein : Nat)
+  deriving DecidableEq, Repr
+
+/-- Die Höhe nach einer Lesart: `ja` wählt den ersten Betrag, `nein` den zweiten; stimmen beide überein, ist die Lesart ohne
+    Bedeutung. -/
+def Hoehe.ausLesart (w : Wertung) (ja nein : Nat) : Hoehe :=
+  if ja = nein then .fest ja
+  else match w with
+    | .ja => .fest ja
+    | .nein => .fest nein
+    | .offen => .offen ja nein
+
+instance : Verfeinerbar Hoehe :=
+  ⟨fun a b => a = b ∨ ∃ x y, a = .offen x y ∧ (b = .fest x ∨ b = .fest y), fun h => ∃ c, h = .fest c⟩
+
+theorem hoehe_ausLesart_monoton (ja nein : Nat) : Monoton (fun w => Hoehe.ausLesart w ja nein) := by
+  intro w w' h
+  by_cases e : ja = nein
+  · simp only [Hoehe.ausLesart, ite_eq_left e]; exact Or.inl rfl
+  · cases w <;> cases w' <;> simp [Verfeinerbar.Verfeinert, Wertung.Verfeinert, Hoehe.ausLesart, e] at h ⊢
+    · exact ⟨ja, nein, ⟨rfl, rfl⟩, Or.inl rfl⟩
+    · exact ⟨ja, nein, ⟨rfl, rfl⟩, Or.inr rfl⟩
 
 theorem ggg32_am_vor_beginn (b : Betrag) (tag : Datum) (h : Datum.lt tag beginn = true) : b.am tag = none := by
   simp [Betrag.am, h]

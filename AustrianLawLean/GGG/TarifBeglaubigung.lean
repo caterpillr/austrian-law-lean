@@ -11,6 +11,11 @@ Zitate:
   wertunabhängige weitere Gebühr von 19 Euro … zu entrichten. Die Zusatzgebühr fällt auch dann bloß einmal an, wenn gleichzeitig die
   Unterschriften mehrerer Personen auf einer Urkunde beglaubigt werden.“
 
+## Befunde
+
+**Befund:** Lassen drei Personen auf einer Urkunde beglaubigen, zahlt jede die Gebühr nach dem Gesamtwert, die Zusatzgebühr
+aber fällt nur einmal an (`ggg32_tp11_mehrere_unterschriften_zusatz_einmal`).
+
 ## Rechtsprechung
 
 Abfrage beim RIS am 24. Dezember 2026: `GGG TP11` beim VwGH 1 Treffer (88/16/0117, 23. Februar 1989, zur formalen Anknüpfung der Gebührenpflicht);

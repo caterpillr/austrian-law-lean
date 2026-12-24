@@ -27,8 +27,15 @@ Abfrage beim RIS am 24. Dezember 2026: `GGG TP7` beim VwGH 8 Treffer (alle im Vo
   Familienbeihilfe zählt, Unterhaltskosten gehen nicht ab. Der Aufrufer muss die Einkünfte so ermitteln; das Modell tut es nicht.
 * VwGH 24. Mai 2012, 2012/16/0067: Die beiden Entscheidungen nach TP 7 lit c sind zwei Verfahren mit je eigener Gebühr, auch
   unter derselben Aktenzahl.
+* VwGH 11. Februar 1988, 86/16/0186: »TP 7 GGG gilt nicht für Unterhaltsansprüche von Ehegatten.« `unterhaltsgebuehr` ist nur
+  für die Unterhaltsansprüche zu verwenden, die TP 7 erfasst (vor allem Kinder).
 * VwGH 29. April 2013, 2011/16/0004: TP 8 gilt nur für die Verlassenschaftsabhandlung; die Übergabe eines erblosen Nachlasses
   an den Staat ist ein sonstiger Antrag nach TP 12.
+
+## Befunde
+
+**Befund:** Minderjährige zahlen in diesen Verfahren keine Gebühr (`ggg32_tp7_minderjaehrige_frei`); wer als zahlungspflichtiger
+Elternteil minderjährig ist, zahlt ebenfalls nicht.
 
 ## Nicht modelliert
 
@@ -64,14 +71,18 @@ inductive Tp7 where
   | genehmigung
   /-- I d: Einwendungen nach §§ 35 Abs 2, 36 Abs 2 EO. -/
   | einwendungen
-  /-- II a, b, d. -/
+  /-- II a, b. -/
   | rekursUnterhalt
+  /-- II d: Entscheidung über die Pflegschaftsrechnung. -/
+  | rekursPflegschaftsrechnung
   /-- II c. -/
   | rekursGenehmigung
   /-- II e. -/
   | rekursEinwendungen
-  /-- III a, b, d. -/
+  /-- III a, b. -/
   | revisionsrekursUnterhalt
+  /-- III d: Entscheidung über die Pflegschaftsrechnung. -/
+  | revisionsrekursPflegschaftsrechnung
   /-- III c. -/
   | revisionsrekursGenehmigung
   /-- III e. -/
@@ -85,10 +96,10 @@ def fest (v : Tp7) (tag : Datum) : Option Nat :=
     | .herabsetzung => (⟨1500, 1800, 1900⟩ : Betrag)
     | .genehmigung => ⟨14300, 17600, 18600⟩
     | .einwendungen => ⟨11400, 14000, 14800⟩
-    | .rekursUnterhalt => ⟨3100, 3800, 4000⟩
+    | .rekursUnterhalt | .rekursPflegschaftsrechnung => ⟨3100, 3800, 4000⟩
     | .rekursGenehmigung => ⟨28700, 35300, 37300⟩
     | .rekursEinwendungen => ⟨15400, 18900, 20000⟩
-    | .revisionsrekursUnterhalt => ⟨4600, 5700, 6000⟩
+    | .revisionsrekursUnterhalt | .revisionsrekursPflegschaftsrechnung => ⟨4600, 5700, 6000⟩
     | .revisionsrekursGenehmigung => ⟨43000, 52900, 55900⟩
     | .revisionsrekursEinwendungen => ⟨22800, 28100, 29700⟩).am tag
 
@@ -127,10 +138,11 @@ inductive Zahlfall where
   | rechtsmittelUnterhalt (erfolglos : Bool)
   deriving DecidableEq, Repr
 
-/-- TP 7 Anm 3: Zahlungspflicht; Minderjährige zahlen nie.
+/-- TP 7 Anm 3: Zahlungspflicht. `zahlungspflichtigerMinderjaehrig`: Die Person, die nach lit a bis e sonst zahlen müsste, ist
+    minderjährig (nicht das Kind, für das Unterhalt begehrt wird); Minderjährige zahlen nie.
     @key 10002667/art1p32/s2 -/
-def zahlungspflichtig (z : Zahlfall) (minderjaehrig : Bool) : Schuldner :=
-  if minderjaehrig then .niemand
+def zahlungspflichtig (z : Zahlfall) (zahlungspflichtigerMinderjaehrig : Bool) : Schuldner :=
+  if zahlungspflichtigerMinderjaehrig then .niemand
   else match z with
     | .entscheidung => .unterhaltspflichtiger
     | .herabsetzung true => .antragsteller
@@ -141,8 +153,18 @@ def zahlungspflichtig (z : Zahlfall) (minderjaehrig : Bool) : Schuldner :=
     | .rechtsmittelUnterhalt false => .niemand
 
 /-- TP 7 Anm 4: Ein Antrag nach I d, II e oder III e für mehrere Unterhaltsberechtigte kostet nur einmal; Anm 6: keine
-    Rückzahlung bei späterer Herabsetzung. -/
-def mehrereBerechtigte (betrag berechtigte : Nat) : Nat := if berechtigte = 0 then 0 else betrag
+    Rückzahlung bei späterer Herabsetzung. Für andere Verfahren und ohne Berechtigte keine Antwort. -/
+def einwendungenGebuehr (v : Tp7) (berechtigte : Nat) (tag : Datum) : Option Nat :=
+  match v with
+  | .einwendungen | .rekursEinwendungen | .revisionsrekursEinwendungen => if berechtigte = 0 then none else fest v tag
+  | _ => none
+
+/-- TP 8 Anm 2: Nachträglich hervorgekommenes Vermögen wird zum früher maßgeblichen Vermögen hinzugerechnet. -/
+def bemessungNachlass (frueher nachtraeglich : Nat) : Nat := frueher + nachtraeglich
+
+/-- TP 8 Anm 3 und 4: Neben der Pauschalgebühr nach TP 8 fallen, auch bei Rechtsmitteln, keine weiteren Gerichtsgebühren an, außer
+    jenen nach TP 9 (`nachTp9`). Anm 5: Die Pauschalgebühr gilt auch für das Ausfolgungsverfahren nach § 150 AußStrG. -/
+def nebenTp8 (nachTp9 : Bool) (gebuehr : Nat) : Nat := if nachTp9 then gebuehr else 0
 
 /-- TP 8: 5 vT, mindestens 77 Euro; bei Entscheidung über widersprechende Erbantrittserklärungen (Anm 2a) 6 vT, mindestens
     116 Euro. Unterbleibt die Abhandlung oder wird an Zahlungs statt überlassen (Anm 6), nichts.
@@ -211,8 +233,16 @@ example : zahlungspflichtig (.rechtsmittelUnterhalt false) false = .niemand := b
 example : bemessungUnterhalt 100 600 none = 700 := by decide
 example : bemessungUnterhalt 100 600 (some 300) = 400 := by decide
 example : bemessungErhoehung 500 300 = 200 := by decide
-example : mehrereBerechtigte 100 3 = 100 := by decide
-example : mehrereBerechtigte 100 0 = 0 := by decide
+example : einwendungenGebuehr .einwendungen 3 ⟨2026, 12, 24⟩ = some 14800 := by decide
+example : einwendungenGebuehr .rekursEinwendungen 2 ⟨2026, 12, 24⟩ = some 20000 := by decide
+example : einwendungenGebuehr .einwendungen 0 ⟨2026, 12, 24⟩ = none := by decide
+example : einwendungenGebuehr .herabsetzung 2 ⟨2026, 12, 24⟩ = none := by decide
+example : fest .rekursPflegschaftsrechnung ⟨2026, 12, 24⟩ = some 4000 := by decide
+example : fest .revisionsrekursPflegschaftsrechnung ⟨2026, 12, 24⟩ = some 6000 := by decide
+example : bemessungNachlass 10000000 5000000 = 15000000 := by decide
+example : tp8 (bemessungNachlass 10000000 5000000) false false ⟨2026, 12, 24⟩ = some 75000 := by decide
+example : nebenTp8 true 6100 = 6100 := by decide
+example : nebenTp8 false 6100 = 0 := by decide
 example : tp8 10000000 false false ⟨2026, 12, 24⟩ = some 50000 := by decide
 example : tp8 100000 false false ⟨2026, 12, 24⟩ = some 10000 := by decide
 example : tp8 10000000 true false ⟨2026, 12, 24⟩ = some 60000 := by decide

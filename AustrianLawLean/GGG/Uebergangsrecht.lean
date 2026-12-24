@@ -1,5 +1,6 @@
 import AustrianLawLean.ZPO.Uebergang1994Bis2001
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Übergangsbestimmungen zum GGG
@@ -26,8 +27,16 @@ Zitate:
 * **Art. 3 (BGBl. Nr. 694/1991):** „Es ist auf alle Schriften und Amtshandlungen anzuwenden, bezüglich deren der Anspruch auf die
   Gebühr nach dem Inkrafttreten dieses Bundesgesetzes begründet wird.“
 
+## Befunde
+
+**Befund:** Die alte TP 14 Z 1 gilt für Verfahren zur Anerkennung ausländischer Ehescheidungen, die vor März 2001 eingeleitet
+wurden; zwischen März und Juni 2001 ist es offen (`ggg_art18p8_zwischenraum_offen`).
+
 ## Lesarten
 
+* Art. 18 § 8 (BGBl. I Nr. 135/2000) spricht vom Verfahren, das vor dem Inkrafttreten „dieses Bundesgesetzes“ eingeleitet wurde.
+  Das Gesetz tritt am 1. Juli 2001 in Kraft, die Änderung des GGG aber schon am 1. März 2001 (Art. XVIII § 1 Abs 2). Für
+  Verfahren dazwischen ist `alteTarifpost14Z1` offen.
 * „Nach dem“ eines Stichtags: der Stichtag selbst zählt nicht. „Nach dem Inkrafttreten“ (BGBl. Nr. 694/1991): ab dem 1. Jänner 1992
   einschließlich.
 
@@ -64,6 +73,8 @@ Dokumentnummer zu unterscheiden.
 * @nicht-modelliert art12@NOR12160363/t1/satz1: Anmerkung zu anderen Vorschriften
 * @nicht-modelliert art12@NOR12160363/abs13: Ausgangsgrundlage der Indexierung, ohne Betrag
 * @nicht-modelliert art13/z1/satz2: Anmerkung zu anderen Vorschriften
+* @nicht-modelliert art3@NOR40047086/t1: Ermächtigung zu organisatorischen und personellen Maßnahmen vor dem Inkrafttreten, ohne
+  Gebührenfolge
 * @nicht-modelliert art13/s1/satz1: Vorschreibung in Euro (Währung, keine Gebührenfolge)
 * @nicht-modelliert art13/t1: Anmerkung zu anderen Vorschriften
 * @nicht-modelliert art23/t1/satz1: Anmerkung zu anderen Vorschriften
@@ -87,11 +98,11 @@ Dokumentnummer zu unterscheiden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ Art. 5, Art. 41 GGG, Übergangsbestimmungen | `ggg_art41_anm2a_spaeter`, `ggg_art33_wie_zpo`
+-- Modultabelle: §§ Art. 5, Art. 41 GGG, Übergangsbestimmungen | `ggg_art41_anm2a_spaeter`, `ggg_art33_wie_zpo`, `ggg_art18p8_zwischenraum_offen`
 
 namespace AustrianLawLean.GGG.Uebergangsrecht
 
-open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-- Die Übergangsregeln des GGG mit ihrem Ereignis. -/
 inductive Regel where
@@ -121,6 +132,12 @@ inductive Regel where
   | firmenbuch140
   /-- BGBl. I Nr. 106/1999 (§ 10): Klage, Antrag, Rechtsmittel, Exekutionsantrag oder Grundbuchsgesuch angebracht. -/
   | paragraph10von1999
+  /-- BGBl. I Nr. 106/1999 (Art. 17 Z 1): die Änderungen außer Z 4, 5 und 11 (diese ab 1. Oktober 1999). -/
+  | novelle106Rest
+  /-- BGBl. Nr. 153/1994 (Art. 8 Abs 2): Art. I Z 3 lit b und Z 6, ab 1. Jänner 1995. -/
+  | novelle153Z3bZ6
+  /-- BGBl. I Nr. 26/2000 (Art. 33 Abs 1 Z 1): § 21 Abs 4. -/
+  | paragraph21Abs4
   /-- BGBl. I Nr. 26/2000 (Art. 33 Abs 3): Anspruch begründet. -/
   | novelle26von2000
   /-- BGBl. I Nr. 131/2001 (Art. 13 Z 1): in Kraft 1. Jänner 2002 (Euro). -/
@@ -146,6 +163,9 @@ def ab : Regel → Datum
   | .verfahrenshilfe140 => ⟨1998, 1, 1⟩
   | .firmenbuch140 => ⟨1998, 1, 1⟩
   | .paragraph10von1999 => ⟨1999, 10, 1⟩
+  | .novelle106Rest => ⟨2000, 1, 1⟩
+  | .novelle153Z3bZ6 => ⟨1995, 1, 1⟩
+  | .paragraph21Abs4 => ⟨2001, 1, 1⟩
   | .novelle26von2000 => ⟨2000, 6, 1⟩
   | .euro2002 => ⟨2002, 1, 1⟩
 
@@ -166,25 +186,35 @@ def firmenbuchGebuehr1997 (eintragung eingabe : Datum) (neu alt : Nat) : Nat :=
   if neueFassung .novelle114Firmenbuch eintragung then (if Datum.lt eingabe ⟨1997, 10, 1⟩ then min neu alt else neu) else alt
 
 /-- Art. 12 Abs 12 Satz 3: Kein Eingabengebühr-Anfall für ein Rechtsmittel in Firmenbuchsachen, wenn die Entscheidung auf einem
-    vor dem 1. Oktober 1997 eingebrachten Antrag beruht.
+    vor dem 1. Oktober 1997 eingebrachten Antrag beruht. Für spätere Anträge und andere Rechtsmittel sagt die Regel nichts
+    (keine Antwort).
     @key 10002667/art12@NOR12160363/abs12/satz3 -/
-def rechtsmittelEingabenfrei (antrag : Datum) : Bool := Datum.lt antrag ⟨1997, 10, 1⟩
+def rechtsmittelEingabenfrei (rechtsmittelInFirmenbuchsache : Bool) (antrag : Datum) : Option Bool :=
+  if rechtsmittelInFirmenbuchsache && Datum.lt antrag ⟨1997, 10, 1⟩ then some true else none
 
-/-- Art. 32 Z 20 (BGBl. I Nr. 140/1997): Zu viel entrichtete Gebühren für Ansprüche vor dem 1. Oktober 1997 nur auf Antrag (auch
-    nach Zahlungsauftrag).
+/-- Art. 32 Z 20 (BGBl. I Nr. 140/1997): Zu viel entrichtete Gebühren aus der rückwirkenden Anwendung der TP 10
+    (`uebermassAusRueckwirkendemTarif`) für Ansprüche vor dem 1. Oktober 1997 gibt es nur auf Antrag zurück (auch nach
+    Zahlungsauftrag). Sonst keine Antwort.
     @key 10002667/art32/z20 -/
-def rueckzahlungNurAufAntrag (anspruch : Datum) : Bool := Datum.lt anspruch ⟨1997, 10, 1⟩
+def rueckzahlungNurAufAntrag (uebermassAusRueckwirkendemTarif : Bool) (anspruch : Datum) : Option Bool :=
+  if uebermassAusRueckwirkendemTarif && Datum.lt anspruch ⟨1997, 10, 1⟩ then some true else none
 
 /-- Art. 7 Z 3 (BGBl. Nr. 25/1995): § 65 EheG und TP 12 lit c Z 3 GGG gelten weiter für vor dem 7. November 1994 anhängig
     gemachte Verfahren.
     @key 10002667/art7@NOR12160313/z3 -/
 def altesEheRechtWeiter (anhaengig : Datum) : Bool := Datum.lt anhaengig ⟨1994, 11, 7⟩
 
-/-- Art. 18 § 8 (BGBl. I Nr. 135/2000): TP 14 Z 1 alt für Anerkennungsverfahren, die vor dem Inkrafttreten eingeleitet wurden
-    (`vorInkrafttretenEingeleitet`; der Tag steht in der Bestimmung nicht).
+/-- Art. 18 § 8 (BGBl. I Nr. 135/2000): TP 14 Z 1 alt für Verfahren zur Anerkennung einer ausländischen Entscheidung über den
+    Bestand einer Ehe (`anerkennungsverfahren`), die vor dem Inkrafttreten eingeleitet wurden. Vor dem 1. März 2001: ja; ab dem
+    1. Juli 2001: nein; dazwischen offen (siehe Lesarten). Für andere Verfahren keine Antwort.
     @key 10002667/art18p8/t1 -/
-def alteTarifpost14Z1 (anerkennungsverfahren vorInkrafttretenEingeleitet : Bool) : Bool :=
-  anerkennungsverfahren && vorInkrafttretenEingeleitet
+def alteTarifpost14Z1 (anerkennungsverfahren : Bool) (eingeleitet : Datum) : Option Wertung :=
+  if !anerkennungsverfahren then none
+  else if Datum.lt eingeleitet ⟨2001, 3, 1⟩ then some .ja
+  else if Datum.le ⟨2001, 7, 1⟩ eingeleitet then some .nein
+  else some .offen
+
+theorem ggg_art18p8_zwischenraum_offen : alteTarifpost14Z1 true ⟨2001, 3, 1⟩ = some .offen := by decide
 
 /-- Art. 5 Abs 2 (BGBl. Nr. 521/1995): § 31a Abs 2 für die Stufe über 5 Millionen Schilling nicht für Ansprüche vor dem
     Inkrafttreten der ersten Durchführungsverordnung (`verordnung`: dieser Tag, `none`: unbekannt).
@@ -200,28 +230,24 @@ inductive Ermaechtigung where
   | bgbl521von1995
   /-- Art. 7 Z 2 (BGBl. Nr. 25/1995): ab der Kundmachung, Wirkung frühestens mit dem Gesetz. -/
   | bgbl25von1995
-  /-- Art. 3 (BGBl. I Nr. 115/2003): Maßnahmen vor Inkrafttreten. -/
-  | bgbl115von2003
   /-- Art. 31 (BGBl. I Nr. 112/2003): ab dem Folgetag der Kundmachung, Wirkung frühestens 1. Jänner 2005. -/
   | bgbl112von2003
   deriving DecidableEq, Repr
 
 /-- Darf die Verordnung erlassen am `erlassen` und wirksam am `wirksam` sein? `kundmachung`: Kundmachung des Gesetzes,
     `inKraft`: dessen Inkrafttreten.
-    @key 10002667/art5p1/t1/satz1, art5p1/t1/satz2, art5p1/t1/satz3, art31/t1/satz1, art31/t1/satz2, art3@NOR40047086/t1
+    @key 10002667/art5p1/t1/satz1, art5p1/t1/satz2, art5p1/t1/satz3, art31/t1/satz1, art31/t1/satz2
     @key 10002667/art7@NOR12160313/z2/satz1, art7@NOR12160313/z2/satz2, art5@NOR12160315/abs2/satz2 -/
 def verordnungZulaessig (e : Ermaechtigung) (kundmachung inKraft erlassen wirksam : Datum) : Bool :=
   match e with
   | .bgbl2013 => Datum.lt kundmachung erlassen && Datum.le inKraft wirksam
   | .bgbl521von1995 => Datum.le ⟨1995, 10, 1⟩ wirksam
   | .bgbl25von1995 => Datum.le kundmachung erlassen && Datum.le inKraft wirksam
-  | .bgbl115von2003 => Datum.le erlassen inKraft
   | .bgbl112von2003 => Datum.lt kundmachung erlassen && Datum.le ⟨2005, 1, 1⟩ wirksam
 
 theorem ggg_art41_anm2a_spaeter : ab .paragraph31UndAnmerkungen1989 = ⟨1989, 8, 1⟩ ∧ ab .anmerkung2a = ⟨1991, 7, 1⟩ :=
   ⟨rfl, rfl⟩
 
-open AustrianLawLean.Grundlagen.Wertung (Wertung) in
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang) in
 open AustrianLawLean.ZPO.UebergangRegel AustrianLawLean.ZPO.Uebergang1994Bis2001 in
 /-- Die Regel zu Art. 33 Abs 3 ist dieselbe, die für die ZPO (`ZPO.Uebergang1994Bis2001`) gerechnet ist. -/
@@ -280,15 +306,24 @@ example : firmenbuchGebuehr1997 ⟨1995, 1, 1⟩ ⟨1997, 10, 1⟩ 500 300 = 500
 example : firmenbuchGebuehr1997 ⟨1995, 1, 1⟩ ⟨1997, 9, 30⟩ 300 500 = 300 := by decide
 example : firmenbuchGebuehr1997 ⟨1994, 12, 31⟩ ⟨1997, 9, 30⟩ 500 300 = 300 := by decide
 example : firmenbuchGebuehr1997 ⟨1994, 12, 31⟩ ⟨1998, 1, 1⟩ 500 700 = 700 := by decide
-example : rechtsmittelEingabenfrei ⟨1997, 9, 30⟩ = true := by decide
-example : rechtsmittelEingabenfrei ⟨1997, 10, 1⟩ = false := by decide
-example : rueckzahlungNurAufAntrag ⟨1997, 9, 30⟩ = true := by decide
-example : rueckzahlungNurAufAntrag ⟨1997, 10, 1⟩ = false := by decide
+example : rechtsmittelEingabenfrei true ⟨1997, 9, 30⟩ = some true := by decide
+example : rechtsmittelEingabenfrei true ⟨1997, 10, 1⟩ = none := by decide
+example : rechtsmittelEingabenfrei false ⟨1997, 9, 30⟩ = none := by decide
+example : rueckzahlungNurAufAntrag true ⟨1997, 9, 30⟩ = some true := by decide
+example : rueckzahlungNurAufAntrag true ⟨1997, 10, 1⟩ = none := by decide
+example : rueckzahlungNurAufAntrag false ⟨1997, 9, 30⟩ = none := by decide
 example : altesEheRechtWeiter ⟨1994, 11, 6⟩ = true := by decide
 example : altesEheRechtWeiter ⟨1994, 11, 7⟩ = false := by decide
-example : alteTarifpost14Z1 true true = true := by decide
-example : alteTarifpost14Z1 false true = false := by decide
-example : alteTarifpost14Z1 true false = false := by decide
+example : alteTarifpost14Z1 true ⟨2001, 2, 28⟩ = some .ja := by decide
+example : alteTarifpost14Z1 true ⟨2001, 6, 30⟩ = some .offen := by decide
+example : alteTarifpost14Z1 true ⟨2001, 7, 1⟩ = some .nein := by decide
+example : alteTarifpost14Z1 false ⟨2000, 1, 1⟩ = none := by decide
+example : neueFassung .novelle106Rest ⟨2000, 1, 1⟩ = true := by decide
+example : neueFassung .novelle106Rest ⟨1999, 12, 31⟩ = false := by decide
+example : neueFassung .novelle153Z3bZ6 ⟨1995, 1, 1⟩ = true := by decide
+example : neueFassung .novelle153Z3bZ6 ⟨1994, 12, 31⟩ = false := by decide
+example : neueFassung .paragraph21Abs4 ⟨2001, 1, 1⟩ = true := by decide
+example : neueFassung .paragraph21Abs4 ⟨2000, 12, 31⟩ = false := by decide
 example : indexierungStufeUeber5Mio ⟨1995, 10, 1⟩ (some ⟨1995, 10, 1⟩) = some true := by decide
 example : indexierungStufeUeber5Mio ⟨1995, 9, 30⟩ (some ⟨1995, 10, 1⟩) = some false := by decide
 example : indexierungStufeUeber5Mio ⟨1995, 10, 1⟩ none = none := by decide
@@ -300,8 +335,6 @@ example : verordnungZulaessig .bgbl521von1995 ⟨1995, 1, 1⟩ ⟨1995, 1, 1⟩ 
 example : verordnungZulaessig .bgbl25von1995 ⟨1995, 2, 1⟩ ⟨1995, 5, 1⟩ ⟨1995, 2, 1⟩ ⟨1995, 5, 1⟩ = true := by decide
 example : verordnungZulaessig .bgbl25von1995 ⟨1995, 2, 1⟩ ⟨1995, 5, 1⟩ ⟨1995, 1, 31⟩ ⟨1995, 5, 1⟩ = false := by decide
 example : verordnungZulaessig .bgbl25von1995 ⟨1995, 2, 1⟩ ⟨1995, 5, 1⟩ ⟨1995, 2, 1⟩ ⟨1995, 4, 30⟩ = false := by decide
-example : verordnungZulaessig .bgbl115von2003 ⟨2003, 1, 1⟩ ⟨2004, 1, 1⟩ ⟨2004, 1, 1⟩ ⟨2004, 1, 1⟩ = true := by decide
-example : verordnungZulaessig .bgbl115von2003 ⟨2003, 1, 1⟩ ⟨2004, 1, 1⟩ ⟨2004, 1, 2⟩ ⟨2004, 1, 1⟩ = false := by decide
 example : verordnungZulaessig .bgbl112von2003 ⟨2003, 12, 1⟩ ⟨2003, 12, 1⟩ ⟨2003, 12, 2⟩ ⟨2005, 1, 1⟩ = true := by decide
 example : verordnungZulaessig .bgbl112von2003 ⟨2003, 12, 1⟩ ⟨2003, 12, 1⟩ ⟨2003, 12, 1⟩ ⟨2005, 1, 1⟩ = false := by decide
 example : verordnungZulaessig .bgbl112von2003 ⟨2003, 12, 1⟩ ⟨2003, 12, 1⟩ ⟨2003, 12, 2⟩ ⟨2004, 12, 31⟩ = false := by decide

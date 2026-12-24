@@ -15,6 +15,11 @@ Zitate:
   Entziehung der Eigenverwaltung kein Insolvenzverwalter bestellt, so ist in keiner Instanz eine Pauschalgebühr zu entrichten. In
   Schuldenregulierungsverfahren mit Insolvenzverwalter beträgt die Gebühr die Hälfte“.
 
+## Befunde
+
+**Befund:** Wer im Schuldenregulierungsverfahren die Eigenverwaltung hat, zahlt keine Pauschalgebühr
+(`ggg32_tp6_eigenverwaltung_frei`).
+
 ## Rechtsprechung
 
 Abfrage beim RIS am 24. Dezember 2026: `GGG TP5` beim VwGH 2 Treffer, `GGG TP6` 4 Treffer (alle im Volltext).
@@ -26,6 +31,8 @@ Abfrage beim RIS am 24. Dezember 2026: `GGG TP5` beim VwGH 2 Treffer, `GGG TP6` 
 
 ## Nicht modelliert
 
+* TP 6 Anm 1 zweiter Satz (das Gericht trägt dem Verwalter die Zahlung eines Restbetrags aus der Nachverteilungsmasse auf) und
+  die Sätze nach Anm 6 zur Entrichtung bei Beendigung durch Schlussverteilung: Ablauf.
 * TP 6 Anm 2 (Rang als Masseforderung) und die Zahlungspflicht; der Beginn der Gebührenpflicht (`Gebuehrenpflicht`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -40,14 +47,18 @@ open AustrianLawLean.Grundlagen AustrianLawLean.GGG.TarifBetraege
 /-- Die Eingaben und Rechtsmittel nach TP 5. -/
 inductive Tp5 where
   | eroeffnungsantrag
-  /-- Forderungsanmeldung und Antrag nach § 197 Abs 2 IO; `schriftsaetze`: Zahl der Schriftsätze mit einer Anmeldung (auch
-      Erhöhungen); bei gemeinsamer Forderung mehrerer Gläubiger keine Mehrfachzählung. -/
-  | anmeldung (schriftsaetze : Nat)
+  /-- Forderungsanmeldung und Antrag nach § 197 Abs 2 IO; `schriftsaetze`: je Schriftsatz mit einer Anmeldung (auch Erhöhungen)
+      die Zahl der Gläubiger, die eine eigene Forderung anmelden; eine gemeinschaftliche Forderung zählt einfach (Anm 1a). -/
+  | anmeldung (schriftsaetze : List Nat)
   /-- § 220d Abs 4 IO im Zuge der Abstimmung über eine Zusicherung nach Art 36 Abs 5 EuInsVO: keine Gebühr. -/
   | zusicherungsAnmeldung
   | rekurs
   | revisionsrekurs
   deriving DecidableEq, Repr
+
+/-- TP 5 Anm 2 erster Satz: Neben den Eingabengebühren nach TP 5 fallen keine weiteren Gerichtsgebühren an, außer jenen nach
+    TP 6 (`nachTp6`); `gebuehr` ist die sonst geschuldete. -/
+def nebenTp5 (nachTp6 : Bool) (gebuehr : Nat) : Nat := if nachTp6 then gebuehr else 0
 
 /-- TP 5 (mit Anm 1, 1a und 2): Gläubiger von Unterhaltsforderungen minderjähriger Kinder zahlen nichts; ein Protokoll, das die
     Eingabe vertritt, wird wie die Eingabe behandelt.
@@ -57,7 +68,7 @@ def tp5 (e : Tp5) (minderjaehrigenUnterhalt : Bool) (tag : Datum) : Option Nat :
   else if minderjaehrigenUnterhalt then some 0
   else match e with
     | .eroeffnungsantrag => (⟨4700, 5800, 6100⟩ : Betrag).am tag
-    | .anmeldung n => ((⟨2500, 3100, 3300⟩ : Betrag).am tag).map (· * n)
+    | .anmeldung n => ((⟨2500, 3100, 3300⟩ : Betrag).am tag).map (· * n.foldl (· + ·) 0)
     | .zusicherungsAnmeldung => some 0
     | .rekurs => (⟨9400, 11600, 12300⟩ : Betrag).am tag
     | .revisionsrekurs => (⟨14100, 17300, 18300⟩ : Betrag).am tag
@@ -123,10 +134,13 @@ example : tp5 .rekurs false ⟨2026, 8, 1⟩ = some 12300 := by decide
 example : tp5 .revisionsrekurs false ⟨2023, 8, 1⟩ = some 14100 := by decide
 example : tp5 .revisionsrekurs false ⟨2025, 4, 1⟩ = some 17300 := by decide
 example : tp5 .revisionsrekurs false ⟨2026, 8, 1⟩ = some 18300 := by decide
-example : tp5 (.anmeldung 1) false ⟨2023, 8, 1⟩ = some 2500 := by decide
-example : tp5 (.anmeldung 1) false ⟨2025, 4, 1⟩ = some 3100 := by decide
-example : tp5 (.anmeldung 1) false ⟨2026, 8, 1⟩ = some 3300 := by decide
-example : tp5 (.anmeldung 3) false ⟨2026, 12, 24⟩ = some 9900 := by decide
+example : tp5 (.anmeldung [1]) false ⟨2023, 8, 1⟩ = some 2500 := by decide
+example : tp5 (.anmeldung [1]) false ⟨2025, 4, 1⟩ = some 3100 := by decide
+example : tp5 (.anmeldung [1]) false ⟨2026, 8, 1⟩ = some 3300 := by decide
+example : tp5 (.anmeldung [1, 1, 1]) false ⟨2026, 12, 24⟩ = some 9900 := by decide
+/-- Ein Schriftsatz mit getrennten Forderungen dreier Gläubiger. -/
+example : tp5 (.anmeldung [3]) false ⟨2026, 12, 24⟩ = some 9900 := by decide
+example : tp5 (.anmeldung [1]) false ⟨2026, 12, 24⟩ = some 3300 := by decide
 example : tp5 .zusicherungsAnmeldung false ⟨2026, 12, 24⟩ = some 0 := by decide
 example : tp5 .eroeffnungsantrag true ⟨2026, 12, 24⟩ = some 0 := by decide
 example : tp5 .eroeffnungsantrag false ⟨2023, 7, 31⟩ = none := by decide
@@ -158,6 +172,9 @@ example : gedeckelt 100 60 = 60 := by decide
 example : gedeckelt 100 100 = 100 := by decide
 example : gedeckelt 100 101 = 100 := by decide
 example : gedeckelt 100 0 = 100 := by decide
+
+example : nebenTp5 true 61500 = 61500 := by decide
+example : nebenTp5 false 61500 = 0 := by decide
 
 /-! ### Grenzfälle -/
 
