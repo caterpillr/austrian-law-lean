@@ -386,7 +386,8 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/EO/Anfechtungsgruende439.lean",
-        "AustrianLawLean/EO/Rechtshandlung438.lean"
+        "AustrianLawLean/EO/Rechtshandlung438.lean",
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
       ]
     },
     {
@@ -399,7 +400,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Rechtshandlung438.lean"
+        "AustrianLawLean/EO/Rechtshandlung438.lean",
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
       ]
     },
     {
@@ -412,7 +414,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean",
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
     },
     {
@@ -425,7 +428,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Rechtshandlung438.lean"
+        "AustrianLawLean/EO/Rechtshandlung438.lean",
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
     },
     {
@@ -438,7 +442,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Rechtshandlung438.lean"
+        "AustrianLawLean/EO/Rechtshandlung438.lean",
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
     },
     {
@@ -451,6 +456,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean",
         "AustrianLawLean/JournG/Kuendigung.lean"
       ]
     },
@@ -788,6 +794,226 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40236892",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40236893",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40117918",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "25b",
+      "dokumentnummer": "NOR40118026",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40236898",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40118419",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40236894",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40236895",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40236899",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40236900",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40236901",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40236902",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40236906",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40236903",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40236905",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40236907",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "36a",
+      "dokumentnummer": "NOR40237001",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "36b",
+      "dokumentnummer": "NOR40237002",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40236911",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40236912",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40236913",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40236915",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
     }
   ],
@@ -1159,6 +1385,390 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §22",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §25a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §25b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §26a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §28",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §34",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §36a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §36b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §42",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §21",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §30",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §39",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §21",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §22",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Vertragserfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §23",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §25",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §27",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §28",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §30",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §39",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §43",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
       ]
     }
   ]
