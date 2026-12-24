@@ -93,7 +93,8 @@ Entscheidungstexten: ‚15n UND MSchG UND Kündigungsschutz‘ (12, die Stellen 
 5. § 15n Abs 3 sagt ‚eine Kündigung … aussprechen‘: Das Modell verlangt den Zugang binnen der acht Wochen und verschiebt das
    Ende wie bei einer Erklärungsfrist.
 6. Steht die Teilzeit fest (vereinbart, durch Urteil oder nach § 15k), ist sie aber noch nicht angetreten, schützt Abs 1 Satz 1 im
-   Modell schon ab der Bekanntgabe, frühestens vier Monate vor dem beabsichtigten Antritt. Kommt sie nie zustande, gilt nur die
+   Modell schon ab der Bekanntgabe, frühestens vier Monate vor dem beabsichtigten Antritt („beabsichtigten“ setzt keinen Antritt voraus). 8 ObA 1/16d verlangt
+   den Antritt für den Schutz bis nach dem Ende der Teilzeit; dort war keine Einigung zustande gekommen. Kommt sie nie zustande, gilt nur die
    Nachfrist nach dem Verfahren (`nachVerfahrenSchutz`).
 
 ## Spannungen
@@ -102,8 +103,8 @@ Entscheidungstexten: ‚15n UND MSchG UND Kündigungsschutz‘ (12, die Stellen 
 **Art:** Einschränkung
 
 **Wortlaut:** § 15n Abs 1 MSchG: „Er dauert bis vier Wochen nach dem Ende der Teilzeitbeschäftigung, längstens jedoch bis vier
-Wochen nach dem Ablauf des vierten Lebensjahres des Kindes.“ (`NOR40255819`) Was gilt, wenn die Teilzeit nie angetreten wird, sagt
-der Text nicht.
+Wochen nach dem Ablauf des vierten Lebensjahres des Kindes.“ (`NOR40255819`) Für das Verfahren selbst
+sagt Satz 3 nur, dass der Schutz währenddessen gilt; ein Ende nach dem Scheitern nennt er nicht.
 
 **Rechtsprechung:** OGH 8 ObA 1/16d, RS0130879: »Der Kündigungs‑ und Entlassungsschutz läuft vier Wochen (Nachfrist) nach dem
 Ende des Verfahrens ab.« Ebenso RS0131787 (8 ObS 7/17p) zu § 15n MSchG.
@@ -125,7 +126,7 @@ Ende des Verfahrens ab.« Ebenso RS0131787 (8 ObS 7/17p) zu § 15n MSchG.
 
 * Der Schutz während Schwangerschaft und nach der Entbindung (§§ 10, 12; siehe `MSchG/Mutterschutz`, `MSchG/Entlassungsschutz`),
   die Folgen einer Kündigung oder Entlassung trotz Schutzes, das Verfahren nach § 105 ArbVG (§ 15n Abs 2 Satz 2) und die
-  Ausstellung der Begründung durch den Dienstgeber (Abs 2 Sätze 5 und 6: ohne Belang für die Wirksamkeit).
+  Ausstellung der Begründung durch den Dienstgeber (Abs 2 Satz 5; ihr Fehlen ist nach Satz 6 ohne Belang für die Wirksamkeit).
 * § 15c Abs 4 (Adoption und Pflege: Mitteilung statt Bekanntgabe der Schwangerschaft), § 15e (geringfügige Beschäftigung),
   § 15q (spätere Geltendmachung), Anspruch, Dauer und Meldefristen der Karenz und Teilzeit selbst (§§ 15 bis 15m), die
   Karenz an Stelle der Teilzeit (§ 15m), die längere Karenz bei Adoption und Pflege (§ 15c Abs 2 Z 3, Abs 3), die
@@ -379,7 +380,8 @@ theorem teilzeitSchutz_grenzen :
     `verfahrensende`, ohne dass sie zustande kommt oder anderer Schutz eintritt, läuft der Schutz vier Wochen danach ab. Auch hier
     zählt der früheste Beginn (8 ObS 7/17p). Liegt ein solcher Tag nach der Höchstdauer des Satzes 2 (vierter Geburtstag und vier
     Wochen), ist das offen: Beide Entscheidungen betrafen jüngere Kinder; der Grenztag, an dem die Lesart 3 auseinandergeht, ist
-    ebenfalls offen. Entschieden wurde zu § 15l MSchG und § 8d VKG; die Anwendung auf § 15k, den Abs 1 Satz 3 daneben nennt, ist eine
+    ebenfalls offen. Offen ist auch, ob ein Schutz, der beim Scheitern wegen der vier Monate noch nicht begonnen hatte, in der
+    Nachfrist noch beginnen kann, und der Fall einer Teilzeit erst nach dem vierten Geburtstag (Lesart 4). Entschieden wurde zu § 15l MSchG und § 8d VKG; die Anwendung auf § 15k, den Abs 1 Satz 3 daneben nennt, ist eine
     Analogie. Wann Verhandlungen gescheitert sind, ist eine Eingabe. `nein` heißt nur ‚nicht aus dieser Nachfrist‘. `none`: Tag vor
     dem `verfahrensende` (siehe `teilzeitSchutz`), ein Ende vor der Bekanntgabe oder unmögliche Daten der Teilzeit. -/
 def nachVerfahrenSchutz (z : Teilzeit) (verfahrensende tag : Datum) : Option Wertung :=
@@ -387,20 +389,24 @@ def nachVerfahrenSchutz (z : Teilzeit) (verfahrensende tag : Datum) : Option Wer
       || Datum.lt verfahrensende z.bekanntgabe || Datum.lt tag verfahrensende then none
   else some (Wertung.und (abBeginn z.bekanntgabe z.antritt tag) (
     if !innerhalbNachfrist verfahrensende tag then .nein
-    else if tag.toTag ≤ z.vierter.toTag + 27 then .ja
+    else if tag.toTag ≤ z.vierter.toTag + 27 && !Datum.le z.vierter z.antritt
+        && abBeginn z.bekanntgabe z.antritt verfahrensende == .ja then .ja
     else .offen))
 
 /-- Begehrte Teilzeit: Kind geboren am 1. 1. 2026, Meldung 1. 2. 2027, Antritt 1. 6. 2027 (frühester Schutz ab 1. 2.). -/
 def beispielBegehrt : Teilzeit := ⟨⟨2026, 1, 1⟩, ⟨2027, 2, 1⟩, ⟨2027, 6, 1⟩, ⟨2029, 5, 31⟩⟩
 
 /-- Grenzfälle der Nachfrist: Ende der Verhandlungen am 10. 5. 2027, geschützt bis 7. 6.; Antritt erst am 1. 12. 2027: am 10. 5.
-    noch kein Schutz; Ende am 10. 1. 2030 kurz nach dem vierten Geburtstag: 28. 1. sicher, ab 29. 1. offen. -/
+    noch kein Schutz; Antritt am 20. 9. 2027: ab dem 20. 5. offen; Antritt nach dem vierten Geburtstag: offen; Ende am 10. 1. 2030 kurz nach dem vierten Geburtstag: 28. 1. sicher, ab 29. 1. offen. -/
 theorem nachVerfahren_grenzen :
     nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 5, 9⟩ = none ∧
     nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = some .ja ∧
     nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 6, 7⟩ = some .ja ∧
     nachVerfahrenSchutz beispielBegehrt ⟨2027, 5, 10⟩ ⟨2027, 6, 8⟩ = some .nein ∧
     nachVerfahrenSchutz { beispielBegehrt with antritt := ⟨2027, 12, 1⟩ } ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = some .nein ∧
+    nachVerfahrenSchutz { beispielBegehrt with antritt := ⟨2027, 9, 20⟩ } ⟨2027, 5, 10⟩ ⟨2027, 5, 19⟩ = some .nein ∧
+    nachVerfahrenSchutz { beispielBegehrt with antritt := ⟨2027, 9, 20⟩ } ⟨2027, 5, 10⟩ ⟨2027, 5, 20⟩ = some .offen ∧
+    nachVerfahrenSchutz ⟨⟨2024, 3, 15⟩, ⟨2028, 1, 10⟩, ⟨2028, 6, 1⟩, ⟨2029, 5, 31⟩⟩ ⟨2028, 2, 10⟩ ⟨2028, 3, 9⟩ = some .offen ∧
     nachVerfahrenSchutz beispielBegehrt ⟨2030, 1, 10⟩ ⟨2030, 1, 28⟩ = some .ja ∧
     nachVerfahrenSchutz beispielBegehrt ⟨2030, 1, 10⟩ ⟨2030, 1, 29⟩ = some .offen ∧
     nachVerfahrenSchutz beispielBegehrt ⟨2027, 1, 31⟩ ⟨2027, 6, 1⟩ = none := by
@@ -471,7 +477,7 @@ def nebentaetigkeitKuendigung (geburt : Datum) (aufgenommenWaehrendTeilzeit zust
       || Datum.lt zugang kenntnis then none
   else some ((Fristfunktion.zivilrecht.ende (argKalender .offen) (kenntnis.toTag + 56)).rechtzeitig zugang.toTag)
 
-/-- **Binnen acht Wochen:** bis zum 56. Tag ab Kenntnis erlaubt Abs 3 die Kündigung, auch wo Abs 1 noch schützt. -/
+/-- **Binnen acht Wochen:** bis zum 56. Tag ab Kenntnis erlaubt Abs 3 die Kündigung („entgegen Abs. 1 und 2“). -/
 theorem nebentaetigkeit_binnen_acht_wochen (g k z : Datum) (hg : Datum.lt g geburtAb = false) (hkg : Datum.lt k g = false) (hk : Datum.lt z k = false)
     (h : z.toTag ≤ k.toTag + 56) : nebentaetigkeitKuendigung g true false k z = some .ja := by
   have hf : k.toTag + 56 ≤ (Fristfunktion.zivilrecht.ende (argKalender .offen) (k.toTag + 56)).frueh :=

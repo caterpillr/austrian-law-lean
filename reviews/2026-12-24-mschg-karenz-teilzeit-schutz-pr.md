@@ -71,3 +71,11 @@ Stellen zu § 15n in zehn weiteren Entscheidungen. Drei Funde, alle behoben:
    Nachfrist. Die frühere Spannung (‚ab Meldung‘ gegen ‚frühestens vier Monate‘) entfällt; an ihre Stelle tritt die zum Ende des
    Schutzes bei gescheiterter Teilzeit.
 3. **Klasse 3.** Die Zuordnung der Rechtssätze ist genauer (RS0130879 zu § 8d VKG, RS0131787 zu § 15l MSchG).
+
+**Dritte Durchsicht** (neuer KI-Agent, nur mit Gesetzestext, Volltexten und Modul) nach dieser Änderung; die Nachfrist und die Daten
+beider Entscheidungen stimmten mit seiner Handrechnung überein. Funde, alle behoben:
+
+4. **Klasse 1, Randfall.** `nachVerfahrenSchutz` sagte `ja` bei einer Teilzeit, die erst nach dem vierten Geburtstag beginnen soll,
+   obwohl das Modell denselben Fall sonst offen lässt (Lesart 4). Jetzt `offen`.
+5. **Klasse 2.** Schutz, der beim Scheitern noch nicht begonnen hatte, begann in der Nachfrist mit `ja`. Jetzt `offen`.
+6. **Klasse 3.** Wortlaut der Spannung, Lesart 6 mit dem Gegensatz aus 8 ObA 1/16d, Docstring zu Abs 3, Abs 2 Sätze 5 und 6.
