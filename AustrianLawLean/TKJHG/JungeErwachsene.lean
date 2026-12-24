@@ -1,7 +1,8 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Tiroler Kinder- und Jugendhilfegesetz (TKJHG): junge Erwachsene (§ 2 Abs 2, § 5 Abs 3 und 4) und Kostenersatz (§ 15 Abs 2 und 3)
+# Tiroler Kinder- und Jugendhilfegesetz (TKJHG): junge Erwachsene (§ 2 Abs 2, § 5 Abs 3) und Kostenersatz (§ 15 Abs 2 und 3)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -34,9 +35,8 @@ Lesarten unten gibt es also keine Entscheidung. Sie stützen sich auf den Wortla
 ## Lesarten
 
 * **Einverständnis bei der Neugewährung.** § 5 Abs 3 setzt „mit deren Einverständnis“ vor „fortgesetzt“. Der Satzbau sagt nicht
-  eindeutig, ob es auch für die Neugewährung im unmittelbaren Anschluss gilt. Das Modell verlangt es für beide Wege (Eingabe
-  `einverstaendnis`); eine Neugewährung ohne Einverständnis ist deshalb hier nicht als ‚nein‘ ausgegeben, sondern hängt an dieser
-  Eingabe. **Lesart.**
+  eindeutig, ob es auch für die Neugewährung im unmittelbaren Anschluss gilt. Das Modell verlangt es bei der Fortsetzung (dort ‚nein‘
+  ohne Einverständnis) und gibt bei der Neugewährung ohne Einverständnis ‚offen‘ (Beispiel `tkjhg_neugewaehrung_ohne_einverstaendnis`). **Lesart.**
 * **‚wenn‘ bei der Notwendigkeit.** § 5 Abs 3 sagt „können … gewährt werden, wenn dies notwendig ist“, nicht ‚nur wenn‘. Fehlt die
   Notwendigkeit, folgt daraus allein kein ‚nein‘ (`wennOhneNein`); „nur so lange … als“ (Satz 2) ist dagegen eine notwendige
   Bedingung und ergibt bei ‚nein‘ ein ‚nein‘. **Lesart** (wie bei WKJHG 2013 § 33).
@@ -52,19 +52,22 @@ Lesarten unten gibt es also keine Entscheidung. Sie stützen sich auf den Wortla
 ## Geltungsbeginn
 
 Modelliert ist § 5 Abs 3 in der Fassung ab 1. 2. 2021 (`LTI40045528`) und § 15 in der Fassung ab 1. 1. 2026 (`LTI40053853`).
-Für Fälle, die vor dem jeweiligen Datum liegen, gibt es hier keine Aussage: die Funktionen sagen nichts über frühere Fassungen.
+Die Funktionen `leistungMoeglichAm` und `kostenersatzTirolAm` geben für einen Stichtag vor diesem Datum `offen` statt der heutigen
+Regel. Die Übergangsbestimmungen des Gesetzes (§ 50 und Inkrafttreten) sind im Volltext nicht gelesen und nicht geprüft.
 
 ## Nicht modelliert
 
 * § 2 Abs 3 und § 20 (soziale Dienste und deren Arten): nur der Begriff „sozialer Dienst“ als Eingabe (`sozialerDienst`).
-* § 5 Abs 4 (Beratungsleistungen bis zum 24. Lebensjahr): als eigene Rechtsfolge nicht modelliert; `beratungBis24` unten nur als Satz über das Alter.
-* § 15 Abs 4 und 5 (Forderungsübergang, Pflegegeld): nicht modelliert.
+* § 5 Abs 4 (Beratungsleistungen bis zum 24. Lebensjahr): nicht modelliert; das Modell sagt zu Abs 3 nichts über Beratung.
+* § 5 Abs 1 (Hauptwohnsitz oder gewöhnlicher Aufenthalt in Tirol): Annahme, die Person ist in Tirol zuständig. Sie wird nicht geprüft.
+* § 15 Abs 1 (das Land trägt die Kosten) und Abs 8 und 9: nicht modelliert bzw. im Volltext nicht geprüft. § 15 Abs 4 und 5 (Forderungsübergang, Pflegegeld): nicht modelliert.
+* Die Höhe des Kostenersatzes (§ 15 Abs 3 „nur soweit“): nicht modelliert; `ja` heißt Ersatzpflicht dem Grunde nach.
 * § 15 Abs 6 (drei Jahre rückwirkend): nicht modelliert (siehe Lesarten).
 * § 15 Abs 7 (Gemeindebeitrag): nicht modelliert.
 * § 22 bis § 34 (sozialpädagogische Einrichtungen, Pflegeverhältnisse): nicht modelliert.
 -/
 
--- Modultabelle: §§ 2 Abs 2, 5 Abs 3 und 4, 15 Abs 2 und 3 TKJHG | `leistungMoeglich`, `kostenersatzTirol`
+-- Modultabelle: §§ 2 Abs 2, 5 Abs 3, 15 Abs 2 und 3 TKJHG | `leistungMoeglich`, `kostenersatzTirol`
 
 namespace AustrianLawLean.TKJHG.JungeErwachsene
 
@@ -82,7 +85,7 @@ structure Lage where
   einverstaendnis : Bool
   /-- § 5 Abs 3: „notwendig ist, um bereits erreichte Entwicklungsschritte abzusichern und die im Hilfeplan (§ 38) definierten Ziele zu erreichen“ (Wertung). -/
   notwendig : Wertung.Wertung
-  /-- § 5 Abs 3 Satz 2: „solange … aufgrund der besonderen Lebenssituation im Einzelfall notwendig“ (Wertung). -/
+  /-- § 5 Abs 3 Satz 2: „so lange … gewährt werden, als dies aufgrund der besonderen Lebenssituation im Einzelfall notwendig ist“ (Wertung). -/
   lebenssituation : Wertung.Wertung
 
 /-- Kleene-Verknüpfung: ein ‚nein‘ rechts entscheidet (Hilfssatz für die Sätze unten). -/
@@ -116,16 +119,18 @@ structure KostenLage where
   sozialerDienstOderUnterstuetzung : Bool
   /-- Der Unterhaltspflichtige ist ein Großelternteil (Tatsache). -/
   grosseltern : Bool
-  /-- § 15 Abs 3: „imstande … dazu“ (Wertung). -/
+  /-- § 15 Abs 3: „dazu imstande sind“ (Wertung). -/
   leistungsfaehig : Wertung.Wertung
   /-- § 15 Abs 3: „keine besondere Härte“; `ja` heißt: Härte liegt vor (Wertung). -/
   haerte : Wertung.Wertung
+  /-- § 15 Abs 2 Satz 1: „die Kosten der vollen Erziehung“ (Tatsache; sonst etwa Beratung nach § 5 Abs 4). -/
+  volleErziehung : Bool
 
-/-- § 15 Abs 2 und 3 TKJHG (Fassung ab 1. 1. 2026): Kostenersatz durch Unterhaltspflichtige.
+/-- § 15 Abs 2 und 3 TKJHG (Fassung ab 1. 1. 2026): Kostenersatz durch Unterhaltspflichtige. `ja` heißt: Ersatzpflicht dem Grunde nach; die Höhe ist nicht modelliert.
 Feststehende Ausschlüsse zuerst: keine Unterhaltspflicht, ein sozialer Dienst oder die Unterstützung der Erziehung, Großeltern: ‚nein‘.
 Sonst gilt „nur soweit“ (Abs 3): Leistungsfähigkeit und keine Härte. -/
 def kostenersatzTirol (k : KostenLage) : Wertung.Wertung :=
-  if !k.unterhaltspflichtig || k.sozialerDienstOderUnterstuetzung || k.grosseltern then .nein
+  if !k.unterhaltspflichtig || !k.volleErziehung || k.sozialerDienstOderUnterstuetzung || k.grosseltern then .nein
   else Wertung.Wertung.und k.leistungsfaehig (Wertung.Wertung.nicht k.haerte)
 
 /-! ## Beispiele und Sätze -/
@@ -139,10 +144,10 @@ theorem tkjhg_grenze_21 (l : Lage) (h : 21 ≤ l.alter) : leistungMoeglich l = s
   have h1 : ¬ l.alter < 18 := by omega
   simp [h1, h]
 
-/-- **Satz (Grenze 21, letzter Tag im Alter 20):** Mit 20 Jahren ist die Vorschrift noch anwendbar; mit allen ‚ja‘-Eingaben folgt ‚ja‘. -/
+/-- **Beispiel (Alter 20):** Mit 20 Jahren ist die Vorschrift noch anwendbar; mit allen ‚ja‘-Eingaben folgt ‚ja‘. -/
 example : leistungMoeglich { alter := 20, fortsetzung := true, anschluss := false, einverstaendnis := true, notwendig := .ja, lebenssituation := .ja } = some .ja := by decide
 
-/-- **Satz (Unterhalb 18):** Eine Person unter 18 fällt nicht unter § 5 Abs 3 (`none`, nicht ‚nein‘). -/
+/-- **Beispiel (unter 18):** Eine Person unter 18 fällt nicht unter § 5 Abs 3 (`none`, nicht ‚nein‘). -/
 theorem tkjhg_unter_18 (l : Lage) (h : l.alter < 18) : leistungMoeglich l = none := by
   unfold leistungMoeglich
   simp [h]
@@ -173,20 +178,40 @@ theorem tirol_grosseltern_frei (k : KostenLage) (h : k.grosseltern = true) : kos
   unfold kostenersatzTirol
   simp [h]
 
-/-- **Satz (Kostenersatz, Härte):** Liegt eine besondere Härte vor, ist die Ersatzpflicht feststehend nicht durchsetzbar, wenn die Härte
-‚ja‘ ist (`nicht haerte` ist dann ‚nein‘). -/
-theorem tirol_haerte_nein (k : KostenLage) (hu : k.unterhaltspflichtig = true)
+/-- **Satz (Kostenersatz, Härte):** Liegt eine besondere Härte vor, besteht die Ersatzpflicht nicht (`nicht haerte` ist dann ‚nein‘). -/
+theorem tirol_haerte_nein (k : KostenLage) (hu : k.unterhaltspflichtig = true) (hv : k.volleErziehung = true)
     (hs : k.sozialerDienstOderUnterstuetzung = false) (hg : k.grosseltern = false) (hh : k.haerte = .ja) :
     kostenersatzTirol k = .nein := by
   unfold kostenersatzTirol
-  simp [hu, hs, hg, hh, und_nein, Wertung.Wertung.nicht]
+  simp [hu, hv, hs, hg, hh, und_nein, Wertung.Wertung.nicht]
 
 /-- Beispiel: Ein Großelternteil zahlt in Tirol nicht, auch wenn alles andere ‚ja‘ ist. -/
-example : kostenersatzTirol { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := true, leistungsfaehig := .ja, haerte := .nein } = .nein := by decide
+example : kostenersatzTirol { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := true, leistungsfaehig := .ja, haerte := .nein, volleErziehung := true } = .nein := by decide
 
 /-- Beispiel: Ohne Härte und mit Leistungsfähigkeit: ‚ja‘. Die Eingabe ‚offen‘ bei der Leistungsfähigkeit bleibt offen. -/
-example : kostenersatzTirol { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := false, leistungsfaehig := .ja, haerte := .nein } = .ja := by decide
+example : kostenersatzTirol { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := false, leistungsfaehig := .ja, haerte := .nein, volleErziehung := true } = .ja := by decide
 
-example : kostenersatzTirol { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := false, leistungsfaehig := .offen, haerte := .nein } = .offen := by decide
+example : kostenersatzTirol { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := false, leistungsfaehig := .offen, haerte := .nein, volleErziehung := true } = .offen := by decide
+
+/-- Beispiel: Neugewährung im unmittelbaren Anschluss ohne Einverständnis ist „offen“ (Lesart im Dateikopf), nicht „nein“. -/
+example : leistungMoeglich { alter := 19, fortsetzung := false, anschluss := true, einverstaendnis := false, notwendig := .ja, lebenssituation := .ja } = some .offen := by decide
+
+/-- Stichtag-Fassung (Geltungsbeginn § 5 Abs 3: 1. 2. 2021, RIS `LTI40045528`). Vor diesem Tag gibt das Modell keine Aussage: `offen`. -/
+def leistungMoeglichAm (stichtag : Datum) (l : Lage) : Option Wertung.Wertung :=
+  if Datum.lt stichtag { jahr := 2021, monat := 2, tag := 1 } then some .offen else leistungMoeglich l
+
+/-- Stichtag-Fassung (Geltungsbeginn § 15: 1. 1. 2026, RIS `LTI40053853`). Vor diesem Tag gibt das Modell keine Aussage: `offen`. -/
+def kostenersatzTirolAm (stichtag : Datum) (k : KostenLage) : Wertung.Wertung :=
+  if Datum.lt stichtag { jahr := 2026, monat := 1, tag := 1 } then .offen else kostenersatzTirol k
+
+/-- Grenztag: am 31. 12. 2025 gilt die Vorschrift des § 15 noch nicht (`offen`). -/
+example : kostenersatzTirolAm { jahr := 2025, monat := 12, tag := 31 }
+    { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := false,
+      leistungsfaehig := .ja, haerte := .nein, volleErziehung := true } = .offen := by decide
+
+/-- Grenztag: am 1. 1. 2026 gilt die Fassung ab 1. 1. 2026 (`kostenersatzTirol`). -/
+example : kostenersatzTirolAm { jahr := 2026, monat := 1, tag := 1 }
+    { unterhaltspflichtig := true, sozialerDienstOderUnterstuetzung := false, grosseltern := false,
+      leistungsfaehig := .ja, haerte := .nein, volleErziehung := true } = .ja := by decide
 
 end AustrianLawLean.TKJHG.JungeErwachsene
