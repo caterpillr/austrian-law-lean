@@ -496,6 +496,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean",
+        "AustrianLawLean/IO/Inventar.lean",
         "AustrianLawLean/IO/WirkungEroeffnung.lean"
       ]
     },
@@ -1116,12 +1118,16 @@
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean",
         "AustrianLawLean/IO/AufhebungWirkungen.lean",
+        "AustrianLawLean/IO/AuskunftSchuldner.lean",
         "AustrianLawLean/IO/AussonderungSondermasse.lean",
         "AustrianLawLean/IO/Bekanntmachung.lean",
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
+        "AustrianLawLean/IO/Forderungsanmeldung.lean",
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean",
         "AustrianLawLean/IO/Kostendeckung.lean",
         "AustrianLawLean/IO/KostenvorschussOrgane.lean",
-        "AustrianLawLean/IO/Masseforderungen.lean"
+        "AustrianLawLean/IO/Masseforderungen.lean",
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
       ]
     },
     {
@@ -1138,6 +1144,7 @@
         "AustrianLawLean/IO/Bekanntmachung.lean",
         "AustrianLawLean/IO/Entlohnung.lean",
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
+        "AustrianLawLean/IO/Forderungsanmeldung.lean",
         "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Sicherung.lean"
       ]
@@ -1344,7 +1351,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+        "AustrianLawLean/IO/AufhebungWirkungen.lean",
+        "AustrianLawLean/IO/Forderungspruefung.lean"
       ],
       "historisch": [
         "NOR40073771"
@@ -1360,7 +1368,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+        "AustrianLawLean/IO/AufhebungWirkungen.lean",
+        "AustrianLawLean/IO/Forderungspruefung.lean"
       ]
     },
     {
@@ -1772,6 +1781,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Inventar.lean",
         "AustrianLawLean/IO/Sicherung.lean",
         "AustrianLawLean/IO/Verwalterbestellung.lean"
       ]
@@ -1975,6 +1985,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Glaeubigerausschuss.lean",
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean",
         "AustrianLawLean/IO/Verwalterbestellung.lean"
       ]
     },
@@ -2045,6 +2056,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean",
         "AustrianLawLean/IO/Glaeubigerausschuss.lean",
         "AustrianLawLean/IO/Verwalterpflichten.lean"
       ]
@@ -2240,10 +2252,415 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean",
         "AustrianLawLean/IO/Glaeubigerausschuss.lean",
         "AustrianLawLean/IO/Sicherung.lean",
         "AustrianLawLean/IO/Verwalterbestellung.lean",
         "AustrianLawLean/IO/Verwalterpflichten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "91a",
+      "dokumentnummer": "NOR40118478",
+      "hash": "sha256:75dc5a48ad55cba54cf1e8a980e4a59a99cf6b33d9684f0a81fa7fc2778ffcac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40117940",
+      "hash": "sha256:e3000b1a87edaa9d8b176a7f43c088bdb8112748ab9f5fd003a85e18242f5643",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40117941",
+      "hash": "sha256:4e7911358fa0860a8fa3f51dfe318e89e83ad41211d5a9b64fe987de195f631e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40117942",
+      "hash": "sha256:ce66fe121c514db35456019a32dd8f711ac787075a8013d9897c641bd630518f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40236940",
+      "hash": "sha256:68ee89770cf2cc7b7741dce1e370161f6ca66ec7f0a241ad82726d8edd94429f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40236943",
+      "hash": "sha256:50a19e2d711754ac45417b0fdb9426bf4a658da9041f0c09003455254129da47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40236944",
+      "hash": "sha256:cddd2036b1a4da30b15980eb488fcefe6345454232374a96967b80a990e4cace",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40236945",
+      "hash": "sha256:2afb34eaf91b71beabdc532b6059f275e967454a648c67645278a8482a56b3c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40236946",
+      "hash": "sha256:a7e8ae25ce61f9353a974703b5a3837e2d08c7c6a10a080f0d15abf0b51376f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40236947",
+      "hash": "sha256:3496374d868b8b13804004f51c4ac03d877ce7144c6296cf9fa3b6a034a5490f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40236948",
+      "hash": "sha256:ad8ee9386d01a7231496c205eff865362940c483cd5fb736a1b8ce0b15b3a999",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "100a",
+      "dokumentnummer": "NOR40118028",
+      "hash": "sha256:8eab468117b7ae74924b1c73055517a17e211c68f3e1490a3a7b24a2d166c797",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40236949",
+      "hash": "sha256:54bff05ec977f4787781fb28db9866d07fee70b83957c4160cbc0c06f93c31b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "95a",
+      "dokumentnummer": "NOR40239157",
+      "hash": "sha256:4d1ece38167307371b1cd79de4342491eea14fda6c854c91cf2d55f529a973a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40236950",
+      "hash": "sha256:a3105f7f04652afe2507c9db1f9120f3e83ec8f8b3b458b724e8502230af68cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40236951",
+      "hash": "sha256:4adbe9060e012ec4f3f1fd40ba192274805d4d529129db588afa96efd2b63902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40236952",
+      "hash": "sha256:c8de20eb0e4edbf878f21e47ba0d25bf1f522696d1c72717403c3d4dc3e1aac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR40236954",
+      "hash": "sha256:1c393cbba62ec0339bf24da52b1de3a1d4ae501e97dd788e493a981410c334bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40236955",
+      "hash": "sha256:2960009ea5d060f7b6e09204e5255e9aa5711b0a07a2380502a7ef543ebc1408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean",
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "113a",
+      "dokumentnummer": "NOR40131987",
+      "hash": "sha256:3a99933e2713063bb6962407d398b04f0fa18704d7393b65ceb8751202c8388b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40236982",
+      "hash": "sha256:84189c3e27d24d4bbd1463b202cab83981f4ad553a266070a18b831143102705",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "284",
+      "dokumentnummer": "NOR40239158",
+      "hash": "sha256:d5874c66e608f7bdb99cd54d1aa21b133abf827c22293f5bee09780424c2e4cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40236953",
+      "hash": "sha256:52b6a6e755fdeefa31739401b6e689a7dcbf3d63d9d4b762346dc2e21a158a9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40236956",
+      "hash": "sha256:3d7e19f77bcc00dbe776048118e6f975eba3354a8a89f220d9f4fb7c9bfc01e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40236957",
+      "hash": "sha256:38969a4e5af630298396ef51554515dc60699f421ced00c469fc1bbae478f6dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40236958",
+      "hash": "sha256:fa3914fcfcac2efb1aaa17bf025b062cda7a78439471f40095f9af7d1b286742",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40236959",
+      "hash": "sha256:a37e270f6a91578a14742e7d3d77dd4c8fcd152bda4b231feccf1b5100aed0b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40236960",
+      "hash": "sha256:f0e8504b47b563e23c2312e6c7d2332708835add90695e5e8c1fb9a1de137644",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR40236961",
+      "hash": "sha256:6af109c858ed5c78f67bf9696c994a4a7058e1cbc293d265a03aa7bac1f03292",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40236970",
+      "hash": "sha256:f6f701364a8558f523a9ed4bb9b8657b47fabe52a1b0f3aea1854b53d0225beb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40236973",
+      "hash": "sha256:304262b7d239967b2ca261e4b92a0ed5f32964bb104c6cec48f635551a5ff143",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
       ]
     }
   ],
@@ -3819,6 +4236,678 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/Glaeubigerausschuss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §91",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §91",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §91",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §91a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §91a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §91a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §92",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §92",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §93",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §94",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §94",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §94",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Glaeubigerversammlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §89",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §89",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §89",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §95",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §95",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §95",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §96",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §96",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §96",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §97",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §97",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §97",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §98",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §98",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Inventar.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §99",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §99",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §100",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §100",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §100",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §100a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §100a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §100a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §101",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §101",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §101",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AuskunftSchuldner.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §95a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §95a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §95a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §102",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §102",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §102",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §103",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §103",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §103",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §104",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §104",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §104",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §106",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §106",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §106",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §107",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §107",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §107",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §113a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §113a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §113a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungsanmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §105",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §105",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §105",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §108",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §108",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §108",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §109",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §109",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §109",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Forderungspruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §110",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §110",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §110",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §111",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §111",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §111",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §112",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §112",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §112",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §113",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §113",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §113",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Pruefungsprozess.lean"
       ]
     }
   ]
