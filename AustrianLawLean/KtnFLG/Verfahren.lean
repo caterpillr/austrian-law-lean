@@ -49,8 +49,11 @@ frühere Fassung so lautete, ist nicht geprüft. Zu § 11 und § 115 zeigt das R
 * **Summe null (Lesart):** Haben alle Parteien den Wert null, ergibt die Umlage null (keine Abfindung, keine Umlage).
 * **Schwelle „sofern“ (Lesart):** In § 20a Abs 2 lit b wird die Flächensumme der Geländeänderung von mehr als einem Meter
   gezählt; das Modell übernimmt diese Fläche als Eingabe.
-* **Grundeigentümer und Mehrheit (Lesart):** § 11 Abs 1 wird nach Personen gezählt; wie Miteigentümer oder Wahlkörper zählen, ist
-  nicht modelliert. Einfache Stimmenmehrheit heißt mehr Ja als Nein; Enthaltungen bleiben außer Betracht.
+* **Grundeigentümer (Lesart):** § 11 Abs 1 wird nach Personen gezählt. Bei der Stimmabgabe haben Miteigentümer nach § 11 Abs 2
+  lit c gemeinsam nur eine Stimme; ob sie auch bei der Anwesenheit nach Abs 1 als eine Person zählen, sagt der Text nicht. Der
+  Aufrufer gibt die Zahlen an; Wahlkörper sind nicht modelliert.
+* **Einfache Stimmenmehrheit (Lesart):** mehr Ja als Nein; Enthaltungen bleiben außer Betracht. Zählt man sie als Ablehnung
+  (so ausdrücklich nur Bgld. FLG § 9 Abs 5), kann das Ergebnis anders sein (`enthaltung_unterschied_ktn`).
 
 ## Rechtsprechung
 
@@ -79,14 +82,14 @@ einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 
 ## Nicht modelliert
 
-* § 11 Abs 1 und 2 (Wahlkörper, Stichwahl, Los, Neuwahl): nicht modelliert; das Quorum der Wahl ist der einzige Teil.
+* § 11 Abs 1 und 2 (Stimmrecht der Miteigentümer, Wahlkörper, Stichwahl, Los, Neuwahl): nicht modelliert; das Quorum der Wahl ist der einzige Teil.
 * § 11 Abs 4 Satz 3 und 4 (Mitteilung an die Agrarbehörde, Genehmigung als erteilt, wenn nicht binnen einem Monat versagt):
   nicht modelliert. Der Monat ist ein Kalendermonat und braucht das Fristende aus `Grundlagen/Fristende.lean`, das hier nicht
   verdrahtet ist; die Versagungsgründe (lit a bis c) sind nicht modelliert.
 * § 17 Abs 5 und § 19 Abs 3 (Antragsfristen von zwei Monaten nach der Übernahme): nicht modelliert, gleicher Grund.
 * § 20a Abs 2 lit c und lit d (Schutzgebiete und naturnahe Strukturelemente): nur als Wertungsparameter, keine Auswertung der
   Schutzgebiete.
-* § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung, drei Monate): nicht modelliert.
+* § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung binnen sechs Wochen ab Zustellung, Entscheidung binnen drei Monaten): nicht modelliert.
 * § 20b Abs 3 und Abs 4 Satz 3 (Stellungnahmefristen): nicht modelliert.
 * § 22 Abs 1 (Kosten je nach Wert der Grundabfindungen und anderen Vorteilen, neben § 115 Abs 2) und § 115 Abs 2 soweit „nicht anderes vereinbart“ ist: nicht modelliert; die Vereinbarung hat hier keine Eingabe.
 * § 31 Abs 1 Z 5 (vorläufige Übernahme: zwei Drittel der übernehmenden Parteien, Schweigen gilt als Zustimmung): nicht modelliert;
@@ -153,6 +156,12 @@ theorem vorstand_gleichstand :
 /-- Einfache Mehrheit (§ 11 Abs 4 Satz 1): vier zu drei beschließt, drei zu vier nicht, auch mit Stimme des Obmannes. -/
 theorem vorstand_mehrheit :
     vorstandBeschlossen 4 3 (some false) = some true ∧ vorstandBeschlossen 3 4 (some true) = some false := by
+  decide
+
+/-- Enthaltungen (§ 11 Abs 4 Satz 1, Lesart): drei Ja, zwei Nein und zwei Enthaltungen ergeben einen Beschluss, weil Enthaltungen
+außer Betracht bleiben; zählte man sie als Nein (drei zu vier), käme keiner zustande. -/
+theorem enthaltung_unterschied_ktn :
+    vorstandBeschlossen 3 2 none = some true ∧ vorstandBeschlossen 3 (2 + 2) none = some false := by
   decide
 
 /-- Grenze 30 ha (§ 20a Abs 2 lit a): 3 000 Ar lösen die Pflicht nicht aus, 3 001 Ar schon. -/

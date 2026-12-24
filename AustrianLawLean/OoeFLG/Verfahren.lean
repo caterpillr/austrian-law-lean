@@ -26,8 +26,9 @@ Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Fl
 ## Geltungsbeginn
 
 Nach RIS „ab“: § 9 seit der Stammfassung vom 13. September 1979; § 22 seit 1. Jänner 2014 (Anmerkung LGBl. Nr. 3/1995 und
-90/2013 an Z 6). Die Zustimmungsfunktion `zustimmungAm` ist für Stichtage vor 2014 `offen`. Gelesen: § 107 Abs 1 (Inkrafttreten
-am Tag nach der Kundmachung; Aufhebung älterer Gesetze in Abs 2, Übergangsbestimmungen in Abs 3 bis 7 nur überflogen). Zu § 9
+90/2013 an Z 6). Die Zustimmungsfunktion `zustimmungAm` ist für Stichtage vor 2014 `offen`. Gelesen: § 107 (Inkrafttreten
+mit Ablauf des Tages der Kundmachung). Nach § 107 Abs 3 und 4 gelten für 1979 anhängige Zusammenlegungsverfahren mit bereits
+angeordneter vorläufiger Übernahme und für damalige Berufungsverfahren die früheren Vorschriften weiter; solche Altfälle sind nicht modelliert. Zu § 9
 zeigt das RIS keine frühere Fassung. Die bis 31. Dezember 2013 geltende Fassung des § 22 enthält Abs 1 Z 6 im
 selben Wortlaut (mit der Anmerkung LGBl. Nr. 3/1995); die Funktion gibt vor 2014 dennoch `offen`, weil nicht geprüft ist, seit
 wann er so lautete.
@@ -40,7 +41,8 @@ wann er so lautete.
   gibt bei Gleichstand den Ausschlag. Der Wortlaut sagt nicht ausdrücklich, ob sie doppelt zählt.
 * **Parteien der vorläufigen Übernahme (Lesart):** Die Zahl `n` der Parteien, die Grundabfindungen übernehmen sollen, ist
   die Summe aus Zustimmenden, Ablehnenden und Schweigenden. Schweigen ist nach dem Wortlaut Zustimmung.
-* **Enthaltungen (Lesart):** Einfache Stimmenmehrheit heißt mehr Ja als Nein; Enthaltungen bleiben außer Betracht.
+* **Enthaltungen (Lesart):** Einfache Stimmenmehrheit heißt mehr Ja als Nein; Enthaltungen bleiben außer Betracht. Zählt man sie
+  als Ablehnung (so ausdrücklich nur Bgld. FLG § 9 Abs 5), kann das Ergebnis anders sein (`enthaltung_unterschied_ooe`).
 * **Miteigentümer (Lesart):** Ob Miteigentümer als eine oder mehrere Parteien zählen, entscheidet der Aufrufer.
 
 ## Rechtsprechung
@@ -129,6 +131,12 @@ theorem ausschuss_obmann_pflicht :
 /-- Stichstimme (§ 9 Abs 5, Lesart): bei drei zu drei entscheidet allein die Stimme des Obmannes. -/
 theorem ausschuss_gleichstand :
     ausschussBeschlossen 3 3 (some true) = some true ∧ ausschussBeschlossen 3 3 (some false) = some false := by
+  decide
+
+/-- Enthaltungen (§ 9 Abs 5 Satz 1, Lesart): drei Ja, zwei Nein und zwei Enthaltungen ergeben einen Beschluss, weil Enthaltungen
+außer Betracht bleiben; zählte man sie als Nein (drei zu vier), käme keiner zustande. -/
+theorem enthaltung_unterschied_ooe :
+    ausschussBeschlossen 3 2 none = some true ∧ ausschussBeschlossen 3 (2 + 2) none = some false := by
   decide
 
 /-- Zustimmung durch Schweigen (§ 22 Abs 1 Z 6): der Baustein `Flurverfassung.Zustimmung` ergibt für drei Parteien, eine

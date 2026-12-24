@@ -83,8 +83,11 @@ Wortsuche beim Verwaltungsgerichtshof ist nicht durchgesehen. Das Modell folgt d
 * § 9 Abs 1 (Wahl des Obmannes; bei Stimmengleichheit entscheidet das Los) und § 9 Abs 3 (Einberufung, Frist von acht Tagen,
   drei Tage Vorlauf): nicht modelliert; das Los ist keine Wertung im Modell.
 * § 8 Abs 3 (Einberufung der Vollversammlung auf Verlangen eines Zehntels): nicht modelliert.
-* § 41 Abs 1 (Waldzusammenlegung: Aufbringung nach dem Verhältnis der Vorteile) und § 104 Abs 1 (Kosten): nicht modelliert.
-* § 50 Abs 4 (unter 15 Mitgliedern kein Ausschuss; der Obmann nimmt dessen Aufgabe wahr): nicht modelliert; `verwaltungsausschussAm` gibt dort trotzdem eine Größe aus.
+* § 17 Abs 2 (Grund für gemeinsame Anlagen nach dem Wert der Grundabfindungen, Befreiung bei geringem Vorteil), § 41 Abs 1
+  (Waldzusammenlegung: Aufbringung nach dem Verhältnis der Vorteile) und § 104 Abs 1 (Kosten nach dem Wert der Grundabfindungen, bei
+  Regelungsverfahren nach der Größe der Rechte): nicht modelliert.
+* § 50 Abs 4 (unter 15 Mitgliedern kann von der Wahl des Ausschusses abgesehen werden; dann nimmt der Obmann dessen Aufgabe wahr):
+  nicht modelliert; `verwaltungsausschussAm` nennt dort die Größe für den Fall, dass ein Ausschuss gewählt wird.
 * § 50 Abs 2 (Wahl, Neuwahl) im Übrigen, § 50 Abs 3 (Beschlussfassung, Umlaufweg) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
 * § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
 * § 26 Abs 1 lit a bis d, § 26 Abs 3 (Geldabfindungen) und § 26 Abs 5 und 6 (Wertausgleich bei Umwidmung): nicht modelliert.
@@ -113,7 +116,7 @@ def ausschussBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool 
   if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- § 50 Abs 2 Bgld. FLG: Zahl der Mitglieder des Verwaltungsausschusses einer Agrargemeinschaft nach der Zahl der
-Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. Bei weniger als 15 Mitgliedern kann nach § 50 Abs 4 vom Ausschuss abgesehen werden; das ist nicht modelliert. -/
+Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. Bei weniger als 15 Mitgliedern kann nach § 50 Abs 4 von der Wahl abgesehen werden; das ist nicht modelliert. -/
 def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
   if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
 

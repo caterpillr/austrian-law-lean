@@ -105,3 +105,17 @@ Verwaltungsgerichtshof gegen die Gesetzestexte und die RIS-Seiten geprüft. Kein
 | `ausschussBeschlossen`: „der Text schweigt“ (4) | berichtigt |
 | `OoeFLG/Verfahren.lean`: „die drei ältesten“ (4) | berichtigt |
 | Frage zum Burgenland mit Stichtag 1. Jänner 2027 (4) | belassen: die Fassung vom 24. Dezember 2026 gilt an diesem Tag nach dem Modell fort |
+
+## Schlussprüfung (24. Dezember 2026)
+
+Ein weiterer KI-Agent hat die Definitionen, Sätze und Köpfe noch einmal gegen die Gesetzestexte gelesen. Kein Quorum, keine
+Schwelle und keine Frist war falsch; die Funktionen sind unverändert.
+
+| Fund (Klasse) | Erledigung |
+|---|---|
+| Kärnten: § 11 Abs 2 lit c (Miteigentümer haben gemeinsam eine Stimme) nicht genannt (2) | als Lesart und unter „Nicht modelliert“ ergänzt |
+| Kärnten, Oberösterreich: Enthaltungen als Lesart ohne Satz, der den Unterschied zeigt (2) | `enthaltung_unterschied_ktn`, `enthaltung_unterschied_ooe` |
+| Oberösterreich: § 107 Abs 3 bis 7 nur überflogen (2) | gelesen; die Altfälle nach Abs 3 und 4 sind als nicht modelliert genannt |
+| Burgenland: § 50 Abs 4 zu streng wiedergegeben („kein Ausschuss“ statt „kann abgesehen werden“) (3) | berichtigt |
+| Burgenland: § 17 Abs 2 nicht genannt; Umlage-Baustein und Befund ungenau dazu, wo Wert und wo Vorteil zählt (3) | berichtigt |
+| Vorarlberg: Doc-Kommentar nennt einen Parameter, den es nicht gibt (4) | berichtigt |

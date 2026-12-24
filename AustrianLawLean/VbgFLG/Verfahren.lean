@@ -100,7 +100,7 @@ def zustimmungFlaecheAm (stichtag flaecheZustimmend flaecheGesamt : Nat) : Austr
     (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelFlaeche flaecheZustimmend flaecheGesamt))
 
 /-- § 40 Abs 3 Vbg., nur das Quorum (die übrigen Voraussetzungen der §§ 40 und 41 sind nicht geprüft): mindestens ein Drittel der bekannten Teilgenossen erklärt die Auflösung
-(`3 · erklaert ≥ bekannt`). Bei Waldgrundstücken zwei Drittel (`waldZweiDrittel`). -/
+(`3 · erklaert ≥ bekannt`). Bei Waldgrundstücken zwei Drittel (`wald`). -/
 def einzelteilungZustimmung (erklaert bekannt : Nat) (wald : Bool) : Bool :=
   decide (0 < bekannt ∧ erklaert ≤ bekannt) &&
     (if wald then decide (2 * bekannt ≤ 3 * erklaert) else decide (bekannt ≤ 3 * erklaert))
