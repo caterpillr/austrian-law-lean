@@ -57,14 +57,9 @@ Rechtssätzen zu ‚Wettbewerbsverbot, Vorstandsmitglied‘ null Treffer.
 
 ## Spannungen
 
-### `verstoss79`: „nicht konzernmäßig verbunden sind oder an denen die Gesellschaft nicht unternehmerisch beteiligt (§ 189a Z 2 UGB) ist“
-
-Wörtlich träfe das ‚oder‘ das Mandat schon, wenn eine der beiden Verbindungen fehlt; dann dürfte man ohne Einwilligung nur Mandate annehmen, bei denen beides
-zutrifft. Gemeint ist wohl, dass eine der beiden Verbindungen genügt. Liegt genau eine vor, gibt das Modul `offen`.
-
-### `leitenderAngestellter80`: worauf sich „die … berechtigt sind oder denen … erteilt ist“ bezieht
-
-Das Modul liest beide Halbsätze auf Geschäftsführer und Betriebsleiter: Prokura allein macht noch keinen leitenden Angestellten im Sinn des § 80.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 79 Abs 1: Wörtlich träfe ‚nicht konzernmäßig verbunden sind oder an denen die Gesellschaft nicht unternehmerisch beteiligt (§ 189a Z 2 UGB) ist‘ das Mandat schon, wenn eine der beiden Verbindungen fehlt; gemeint ist wohl, dass eine genügt. Liegt genau eine vor, gibt `verstoss79` `offen`.
+* § 80 Abs 1 Satz 2: ‚die … berechtigt sind oder denen … erteilt ist‘ liest `leitenderAngestellter80` auf Geschäftsführer und Betriebsleiter: Prokura allein macht noch keinen leitenden Angestellten im Sinn des § 80.
 
 ## Befunde
 
@@ -72,12 +67,13 @@ Das Modul liest beide Halbsätze auf Geschäftsführer und Betriebsleiter: Proku
 * **Strenger als bei der GmbH:** Als persönlich haftender Gesellschafter darf er sich an keiner anderen unternehmerisch tätigen Gesellschaft beteiligen, egal in welcher Branche (bei der GmbH nur im gleichen Geschäftszweig, § 24 GmbHG).
 * **Schadenersatz oder Herausgabe (`anspruch79_beispiele`):** Die AG wählt: Schadenersatz oder, statt dessen, das Geschäft an sich ziehen bzw. die Vergütung verlangen; beides nebeneinander geht nicht.
 * **Verjährung (`verjaehrung79_beispiele`):** Drei Monate ab Kenntnis aller übrigen Vorstands- und Aufsichtsratsmitglieder, jedenfalls fünf Jahre ab der Handlung.
-* **Kredite (`kredit80_beispiele`):** Vorstand, leitende Angestellte und ihre Angehörigen bekommen Kredit nur mit ausdrücklicher Zustimmung des Aufsichtsrats, außer höchstens ein Monatsgehalt. Ohne Zustimmung ist sofort zurückzuzahlen, außer der Aufsichtsrat stimmt nachträglich zu.
-* **Berichte (`berichte81_beispiele`):** Einmal im Jahr (mit Vorschau), jedes Quartal und sofort bei wichtigen Ereignissen.
+* **Kredite (`kredit80_beispiele`):** Vorstand, leitende Angestellte und ihre Angehörigen bekommen Kredit nur mit ausdrücklicher Zustimmung des Aufsichtsrats, außer höchstens ein Monatsgehalt. Eine im Voraus erteilte Zustimmung trägt höchstens drei Monate (`kredit80_vorauszustimmung`). Ohne Zustimmung ist sofort zurückzuzahlen, außer der Aufsichtsrat stimmt nachträglich zu.
+* **Berichte (`berichte81_beispiele`):** Einmal im Jahr (mit Vorschau), jedes Quartal und sofort bei wichtigen Ereignissen. Ob ‚vierteljährlich‘ das Kalender- oder das Geschäftsjahr meint, sagt § 81 nicht: Gehen die Rechnungen auseinander, ist es offen (`quartale81_lesarten`).
+* **Erst ab Geschäftsjahr 2016 (`wettbewerb79_geschaeftsjahr`):** Das heutige Wettbewerbsverbot gilt für Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen.
 * **Halbes Kapital verloren (`verlust83_beispiele`):** Schon genau die Hälfte zählt, und schon die begründete Annahme reicht; dann ist sofort die Hauptversammlung einzuberufen. Ob daneben eine Sanierung nach dem Unternehmensreorganisationsgesetz (URG) oder ein Insolvenzantrag nötig ist, regelt § 83 nicht.
 
 **Annahmen:** (1) Beträge in Cent. (2) Eintritt in Geschäfte nur für Geschäfte für eigene Rechnung, Herausgabe und Abtretung der Vergütung nur für Geschäfte für fremde Rechnung. (3) Beim Kredit an Angehörige zählt das Monatsgehalt der Person, deretwegen die Zustimmung nötig ist.
-(4) Quartalsberichte: je Kalenderquartal mindestens einer.
+(4) Quartalsberichte: je Quartal eines Jahres mindestens einer; die Berichtsmonate werden sowohl dem Kalenderjahr als auch dem Geschäftsjahr (Beginn im angegebenen Monat) zugeordnet.
 
 ## Nicht modelliert
 
@@ -101,6 +97,11 @@ open AustrianLawLean.GmbHG.Pflichten21 (kenntnisSaemtlicher24 erloeschensfrist24
 
 /-- Beginn der Fassung 2015 des § 79. -/
 def beginn79 : Datum := ⟨2015, 7, 20⟩
+
+/-- **§ 262 Abs 34:** § 79 in der Fassung 2015 ist nur auf Geschäftsjahre anzuwenden, die nach dem 31. Dezember 2015 beginnen; davor gilt die alte
+    Fassung, die das Modul nicht kennt (`none`). -/
+def gilt79 {α : Type} (tag gjBeginn : Datum) (x : α) : Option α :=
+  if Datum.lt ⟨2015, 12, 31⟩ gjBeginn then giltAb beginn79 tag x else none
 
 /-- Beginn der Fassungen der §§ 80 und 83 (AktRÄG 2009). -/
 def beginn80 : Datum := ⟨2009, 8, 1⟩
@@ -135,8 +136,8 @@ inductive Taetigkeit79 where
     Verbindungen vor, `offen`. `besteht`: Verstoß.
     * @key p79/abs1/satz1
     * @key p79/abs1/satz2 -/
-def verstoss79 (tag : Datum) (t : Taetigkeit79) (imGeschaeftszweig einwilligung : Wertung) : Option Ausgang :=
-  giltAb beginn79 tag
+def verstoss79 (tag gjBeginn : Datum) (t : Taetigkeit79) (imGeschaeftszweig einwilligung : Wertung) : Option Ausgang :=
+  gilt79 tag gjBeginn
     (match t with
      | .andere => .nichtGeregelt
      | .aufsichtsratsmandat v b =>
@@ -164,8 +165,8 @@ inductive Anspruch79 where
 /-- **§ 79 Abs 2:** Hat die Gesellschaft bei dieser Tätigkeit den Anspruch (Verstoß vorausgesetzt)? Schadenersatz immer; Eintritt nur bei Geschäften für
     eigene Rechnung, Herausgabe und Abtretung nur bei Geschäften für fremde Rechnung.
     * @key p79/abs2 -/
-def anspruch79 (tag : Datum) (verstoss : Ausgang) (t : Taetigkeit79) (a : Anspruch79) : Option Ausgang :=
-  giltAb beginn79 tag
+def anspruch79 (tag gjBeginn : Datum) (verstoss : Ausgang) (t : Taetigkeit79) (a : Anspruch79) : Option Ausgang :=
+  gilt79 tag gjBeginn
     (let passt : Bool := match a with
        | .schadenersatz => true
        | .eintritt => t == .geschaefteEigeneRechnung
@@ -179,14 +180,14 @@ def anspruch79 (tag : Datum) (verstoss : Ausgang) (t : Taetigkeit79) (a : Anspru
 /-- **§ 79 Abs 2 (Wahl):** Schadenersatz und die anderen Ansprüche schließen einander aus (‚statt dessen‘); die anderen nebeneinander regelt der
     Absatz nicht.
     * @key p79/abs2 -/
-def nebeneinander79 (tag : Datum) (a b : Anspruch79) : Option Ausgang :=
-  giltAb beginn79 tag (if a != b && (a == .schadenersatz || b == .schadenersatz) then .ausgeschlossen else .nichtGeregelt)
+def nebeneinander79 (tag gjBeginn : Datum) (a b : Anspruch79) : Option Ausgang :=
+  gilt79 tag gjBeginn (if a != b && (a == .schadenersatz || b == .schadenersatz) then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 79 Abs 3:** Ende der Verjährungsfrist: drei Monate ab der Kenntnis aller übrigen Mitglieder von Vorstand und Aufsichtsrat (`none` in der Liste:
     noch keine Kenntnis), jedenfalls fünf Jahre ab dem Entstehen. Berechnung mit dem Rahmen an freien Tagen wie `GmbHG.Pflichten21.erloeschensfrist24`.
     * @key p79/abs3 -/
-def verjaehrung79 (k : Fristkalender) (entstehen : Datum) (uebrigeVorstaende aufsichtsraete : List (Option Datum)) : Option Ende :=
-  if Datum.lt entstehen beginn79 then none
+def verjaehrung79 (k : Fristkalender) (entstehen gjBeginn : Datum) (uebrigeVorstaende aufsichtsraete : List (Option Datum)) : Option Ende :=
+  if (gilt79 entstehen gjBeginn ()).isNone then none
   else erloeschensfrist24 k entstehen (kenntnisSaemtlicher24 (uebrigeVorstaende ++ aufsichtsraete))
 
 /-! ## Kredite (§ 80) -/
@@ -234,6 +235,26 @@ def zustimmungsorgan80 (tag : Datum) (e : Empfaenger80) : Option Organ80 :=
      | .verbundenesUnternehmen => .herrschend
      | .andere => .keiner)
 
+/-- Wie der Aufsichtsrat zugestimmt hat. -/
+inductive Zustimmung80 where
+  /-- Nicht ausdrücklich. -/
+  | keine
+  /-- Ausdrücklich für diesen Kredit. -/
+  | beimKredit
+  /-- Ausdrücklich im Voraus für gewisse Kreditgeschäfte oder Arten; `erteiltAm` Tag der Zustimmung, `gewaehrtAm` Tag des Kredits. -/
+  | imVoraus (erteiltAm gewaehrtAm : Datum)
+  deriving DecidableEq, Repr
+
+/-- **§ 80 Abs 1 Satz 4:** Innerhalb von drei Monaten ab Erteilung (reiner Zeitablauf, ohne Verschiebung), nicht vor der Erteilung. -/
+def vorausTraegt80 (erteiltAm gewaehrtAm : Datum) : Bool :=
+  !Datum.lt gewaehrtAm erteiltAm && !Datum.lt (erteiltAm.plusMonate 3) gewaehrtAm
+
+/-- Trägt die Zustimmung den Kredit? Eine im Voraus erteilte höchstens drei Monate. -/
+def zustimmungTraegt80 : Zustimmung80 → Bool
+  | .keine => false
+  | .beimKredit => true
+  | .imVoraus e g => vorausTraegt80 e g
+
 /-- Ein Kredit (oder eine gleichgestellte Entnahme). -/
 structure Kredit80 where
   empfaenger : Empfaenger80
@@ -243,8 +264,8 @@ structure Kredit80 where
   betrag : Nat
   /-- Monatsgehalt in Cent (`none`: unbekannt). -/
   monatsgehalt : Option Nat
-  /-- Der Aufsichtsrat hat ausdrücklich zugestimmt. -/
-  ausdruecklichZugestimmt : Bool
+  /-- Die ausdrückliche Zustimmung des Aufsichtsrats. -/
+  zustimmung : Zustimmung80
   deriving DecidableEq, Repr
 
 /-- **§ 80 Abs 2:** Fällt der Kredit unter Abs 1? Nicht, wenn er ein Monatsgehalt nicht übersteigt; ohne Angabe des Gehalts `offen`.
@@ -260,11 +281,12 @@ def uebersteigtMonatsgehalt80 (betrag : Nat) (monatsgehalt : Option Nat) : Wertu
 def zustimmungNoetig80 (k : Kredit80) : Wertung :=
   Wertung.und (Wertung.ofBool (k.kreditOderUebermaessigeEntnahme && k.empfaenger != .andere)) (uebersteigtMonatsgehalt80 k.betrag k.monatsgehalt)
 
-/-- **§ 80 Abs 1:** Zulässigkeit: ohne nötige ausdrückliche Zustimmung `ausgeschlossen`; sonst folgt aus § 80 nichts.
+/-- **§ 80 Abs 1:** Zulässigkeit: ohne nötige ausdrückliche Zustimmung (auch eine im Voraus erteilte nach mehr als drei Monaten) `ausgeschlossen`;
+    sonst folgt aus § 80 nichts.
     * @key p80/abs1/satz1 -/
 def kreditZulaessig80 (tag : Datum) (k : Kredit80) : Option Ausgang :=
   giltAb beginn80 tag
-    (if k.ausdruecklichZugestimmt then .nichtGeregelt
+    (if zustimmungTraegt80 k.zustimmung then .nichtGeregelt
      else match zustimmungNoetig80 k with
       | .ja => .ausgeschlossen
       | .nein => .nichtGeregelt
@@ -284,7 +306,7 @@ def sofortZurueckzuzahlen80 (tag : Datum) (k : Kredit80) (nachtraeglicheZustimmu
     Verschiebung).
     * @key p80/abs1/satz4 -/
 def vorausZustimmungTraegt80 (tag erteiltAm gewaehrtAm : Datum) : Option Bool :=
-  giltAb beginn80 tag (!Datum.lt gewaehrtAm erteiltAm && !Datum.lt (erteiltAm.plusMonate 3) gewaehrtAm)
+  giltAb beginn80 tag (vorausTraegt80 erteiltAm gewaehrtAm)
 
 /-- Was dem Zustimmungsbeschluss fehlt. -/
 inductive Mangel80 where
@@ -354,10 +376,19 @@ def maengelBericht81 (tag : Datum) (a : Anlass81) (schriftlich erlaeuterungVerla
        ++ (if erlaeuterungVerlangt && !erlaeutert then [.nichtErlaeutert] else [])
        ++ (if anAlleAusgehaendigt then [] else [.nichtAnAlle]))
 
-/-- **§ 81 Abs 1 Satz 2:** Welche Quartale (1 bis 4) haben keinen Bericht? Eingabe sind die Berichtsmonate (1 bis 12) eines Jahres.
+/-- Welche Quartale (1 bis 4) eines Jahres, das im Monat `startMonat` beginnt, haben keinen Bericht? `berichtsMonate`: Monate 1 bis 12. -/
+def fehlendeQuartale81 (startMonat : Nat) (berichtsMonate : List Nat) : List Nat :=
+  [1, 2, 3, 4].filter (fun q => !berichtsMonate.any (fun m => decide (1 ≤ m ∧ m ≤ 12) && (m + 12 - startMonat) % 12 / 3 + 1 == q))
+
+/-- **§ 81 Abs 1 Satz 2:** Ist mindestens vierteljährlich berichtet? Ob die Quartale des Kalender- oder des Geschäftsjahres gemeint sind, sagt der Satz
+    nicht: Sind beide Rechnungen gleich, steht das Ergebnis fest, sonst `offen`. `gjBeginnMonat` außerhalb 1 bis 12: `none`.
     * @key p81/abs1/satz2 -/
-def quartaleOhneBericht81 (tag : Datum) (berichtsMonate : List Nat) : Option (List Nat) :=
-  giltAb beginn81 tag ([1, 2, 3, 4].filter (fun q => !berichtsMonate.any (fun m => decide (1 ≤ m ∧ m ≤ 12) && (m - 1) / 3 + 1 == q)))
+def quartalsberichte81 (tag : Datum) (gjBeginnMonat : Nat) (berichtsMonate : List Nat) : Option Wertung :=
+  if gjBeginnMonat < 1 || 12 < gjBeginnMonat then none
+  else giltAb beginn81 tag
+    (let kalender := (fehlendeQuartale81 1 berichtsMonate).isEmpty
+     let geschaeftsjahr := (fehlendeQuartale81 gjBeginnMonat berichtsMonate).isEmpty
+     if kalender == geschaeftsjahr then Wertung.ofBool kalender else .offen)
 
 /-- **§ 82:** Rechnungswesen und internes Kontrollsystem, die den Anforderungen entsprechen, sind zu führen. Wertung je Teil.
     * @key p82/t1 -/
@@ -380,47 +411,48 @@ def einberufungspflicht83 (tag : Datum) (verlustLautBilanz : Option Nat) (grundk
 /-! ## Sätze und Beispiele -/
 
 private def heute : Datum := ⟨2026, 12, 24⟩
+private def gj : Datum := ⟨2026, 1, 1⟩
 
 /-- Verbote und Ausnahme: nur das Mandat hat die Ausnahme. -/
 theorem wettbewerb79_beispiele :
-    verstoss79 heute .unternehmenBetreiben .nein .nein = some .besteht ∧
-    verstoss79 heute .unternehmenBetreiben .ja .ja = some .ausgeschlossen ∧
-    verstoss79 heute .geschaefteEigeneRechnung .ja .nein = some .besteht ∧
-    verstoss79 heute .geschaefteFremdeRechnung .ja .nein = some .besteht ∧
-    verstoss79 heute .geschaefteEigeneRechnung .nein .nein = some .nichtGeregelt ∧
-    verstoss79 heute .geschaefteEigeneRechnung .offen .nein = some .offen ∧
-    verstoss79 heute .persoenlichHaftend .nein .nein = some .besteht ∧
-    verstoss79 heute (.aufsichtsratsmandat false false) .nein .nein = some .besteht ∧
-    verstoss79 heute (.aufsichtsratsmandat true true) .nein .nein = some .nichtGeregelt ∧
-    verstoss79 heute (.aufsichtsratsmandat true false) .nein .nein = some .offen ∧
-    verstoss79 heute (.aufsichtsratsmandat false true) .nein .nein = some .offen ∧
-    verstoss79 heute (.aufsichtsratsmandat false false) .nein .ja = some .ausgeschlossen ∧
-    verstoss79 heute .andere .ja .nein = some .nichtGeregelt ∧
-    verstoss79 heute .unternehmenBetreiben .nein .offen = some .offen ∧
-    verstoss79 ⟨2015, 7, 19⟩ .unternehmenBetreiben .nein .nein = none := by decide
+    verstoss79 heute gj .unternehmenBetreiben .nein .nein = some .besteht ∧
+    verstoss79 heute gj .unternehmenBetreiben .ja .ja = some .ausgeschlossen ∧
+    verstoss79 heute gj .geschaefteEigeneRechnung .ja .nein = some .besteht ∧
+    verstoss79 heute gj .geschaefteFremdeRechnung .ja .nein = some .besteht ∧
+    verstoss79 heute gj .geschaefteEigeneRechnung .nein .nein = some .nichtGeregelt ∧
+    verstoss79 heute gj .geschaefteEigeneRechnung .offen .nein = some .offen ∧
+    verstoss79 heute gj .persoenlichHaftend .nein .nein = some .besteht ∧
+    verstoss79 heute gj (.aufsichtsratsmandat false false) .nein .nein = some .besteht ∧
+    verstoss79 heute gj (.aufsichtsratsmandat true true) .nein .nein = some .nichtGeregelt ∧
+    verstoss79 heute gj (.aufsichtsratsmandat true false) .nein .nein = some .offen ∧
+    verstoss79 heute gj (.aufsichtsratsmandat false true) .nein .nein = some .offen ∧
+    verstoss79 heute gj (.aufsichtsratsmandat false false) .nein .ja = some .ausgeschlossen ∧
+    verstoss79 heute gj .andere .ja .nein = some .nichtGeregelt ∧
+    verstoss79 heute gj .unternehmenBetreiben .nein .offen = some .offen ∧
+    verstoss79 ⟨2015, 7, 19⟩ gj .unternehmenBetreiben .nein .nein = none := by decide
 
 /-- Ansprüche: Schadenersatz immer, der Rest nach der Rechnung; nebeneinander mit Schadenersatz ausgeschlossen. -/
 theorem anspruch79_beispiele :
-    anspruch79 heute .besteht .unternehmenBetreiben .schadenersatz = some .besteht ∧
-    anspruch79 heute .besteht .geschaefteEigeneRechnung .eintritt = some .besteht ∧
-    anspruch79 heute .besteht .geschaefteFremdeRechnung .eintritt = some .nichtGeregelt ∧
-    anspruch79 heute .besteht .geschaefteFremdeRechnung .herausgabe = some .besteht ∧
-    anspruch79 heute .besteht .geschaefteFremdeRechnung .abtretung = some .besteht ∧
-    anspruch79 heute .besteht .geschaefteEigeneRechnung .herausgabe = some .nichtGeregelt ∧
-    anspruch79 heute .offen .persoenlichHaftend .schadenersatz = some .offen ∧
-    anspruch79 heute .ausgeschlossen .persoenlichHaftend .schadenersatz = some .nichtGeregelt ∧
-    nebeneinander79 heute .schadenersatz .eintritt = some .ausgeschlossen ∧
-    nebeneinander79 heute .herausgabe .schadenersatz = some .ausgeschlossen ∧
-    nebeneinander79 heute .eintritt .herausgabe = some .nichtGeregelt ∧
-    nebeneinander79 heute .schadenersatz .schadenersatz = some .nichtGeregelt := by decide
+    anspruch79 heute gj .besteht .unternehmenBetreiben .schadenersatz = some .besteht ∧
+    anspruch79 heute gj .besteht .geschaefteEigeneRechnung .eintritt = some .besteht ∧
+    anspruch79 heute gj .besteht .geschaefteFremdeRechnung .eintritt = some .nichtGeregelt ∧
+    anspruch79 heute gj .besteht .geschaefteFremdeRechnung .herausgabe = some .besteht ∧
+    anspruch79 heute gj .besteht .geschaefteFremdeRechnung .abtretung = some .besteht ∧
+    anspruch79 heute gj .besteht .geschaefteEigeneRechnung .herausgabe = some .nichtGeregelt ∧
+    anspruch79 heute gj .offen .persoenlichHaftend .schadenersatz = some .offen ∧
+    anspruch79 heute gj .ausgeschlossen .persoenlichHaftend .schadenersatz = some .nichtGeregelt ∧
+    nebeneinander79 heute gj .schadenersatz .eintritt = some .ausgeschlossen ∧
+    nebeneinander79 heute gj .herausgabe .schadenersatz = some .ausgeschlossen ∧
+    nebeneinander79 heute gj .eintritt .herausgabe = some .nichtGeregelt ∧
+    nebeneinander79 heute gj .schadenersatz .schadenersatz = some .nichtGeregelt := by decide
 
 /-- Verjährung: Fristende an Werktag, an Samstag (offen), an Feiertag (Mariä Himmelfahrt), ohne vollständige Kenntnis fünf Jahre. -/
 theorem verjaehrung79_beispiele :
-    verjaehrung79 argKalender ⟨2026, 1, 15⟩ [some ⟨2026, 5, 7⟩] [some ⟨2026, 4, 1⟩] = some (.am ((⟨2026, 8, 7⟩ : Datum).toTag)) ∧
-    verjaehrung79 argKalender ⟨2026, 1, 15⟩ [some ⟨2026, 5, 8⟩] [some ⟨2026, 4, 1⟩] = some (.offen (⟨2026, 8, 8⟩ : Datum).toTag (⟨2026, 8, 10⟩ : Datum).toTag) ∧
-    verjaehrung79 argKalender ⟨2026, 1, 15⟩ [some ⟨2026, 5, 15⟩] [] = some (.am ((⟨2026, 8, 17⟩ : Datum).toTag)) ∧
-    verjaehrung79 argKalender ⟨2026, 1, 15⟩ [some ⟨2026, 5, 9⟩] [] = some (.am ((⟨2026, 8, 10⟩ : Datum).toTag)) ∧
-    verjaehrung79 argKalender ⟨2026, 1, 15⟩ [some ⟨2026, 5, 7⟩] [none] = some (.am ((⟨2031, 1, 15⟩ : Datum).toTag)) := by decide
+    verjaehrung79 argKalender ⟨2026, 1, 15⟩ gj [some ⟨2026, 5, 7⟩] [some ⟨2026, 4, 1⟩] = some (.am ((⟨2026, 8, 7⟩ : Datum).toTag)) ∧
+    verjaehrung79 argKalender ⟨2026, 1, 15⟩ gj [some ⟨2026, 5, 8⟩] [some ⟨2026, 4, 1⟩] = some (.offen (⟨2026, 8, 8⟩ : Datum).toTag (⟨2026, 8, 10⟩ : Datum).toTag) ∧
+    verjaehrung79 argKalender ⟨2026, 1, 15⟩ gj [some ⟨2026, 5, 15⟩] [] = some (.am ((⟨2026, 8, 17⟩ : Datum).toTag)) ∧
+    verjaehrung79 argKalender ⟨2026, 1, 15⟩ gj [some ⟨2026, 5, 9⟩] [] = some (.am ((⟨2026, 8, 10⟩ : Datum).toTag)) ∧
+    verjaehrung79 argKalender ⟨2026, 1, 15⟩ gj [some ⟨2026, 5, 7⟩] [none] = some (.am ((⟨2031, 1, 15⟩ : Datum).toTag)) := by decide
 
 /-- Kredite: Personen, Monatsgehalt genau, Zustimmung, Rückzahlung, Vorauszustimmung. -/
 theorem kredit80_beispiele :
@@ -434,15 +466,15 @@ theorem kredit80_beispiele :
     leitenderAngestellter80 true false true = true ∧
     leitenderAngestellter80 false false true = false ∧
     leitenderAngestellter80 true false false = false ∧
-    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500000, some 500000, false⟩ = some .nichtGeregelt ∧
-    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, false⟩ = some .ausgeschlossen ∧
-    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, true⟩ = some .nichtGeregelt ∧
-    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, none, false⟩ = some .offen ∧
-    kreditZulaessig80 heute ⟨.andere, true, 500001, some 500000, false⟩ = some .nichtGeregelt ∧
-    kreditZulaessig80 heute ⟨.ehegatteOderKind, false, 500001, some 500000, false⟩ = some .nichtGeregelt ∧
-    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, false⟩ false = some .besteht ∧
-    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, false⟩ true = some .ausgeschlossen ∧
-    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 100, some 500000, false⟩ false = some .nichtGeregelt ∧
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500000, some 500000, .keine⟩ = some .nichtGeregelt ∧
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .keine⟩ = some .ausgeschlossen ∧
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .beimKredit⟩ = some .nichtGeregelt ∧
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, none, .keine⟩ = some .offen ∧
+    kreditZulaessig80 heute ⟨.andere, true, 500001, some 500000, .keine⟩ = some .nichtGeregelt ∧
+    kreditZulaessig80 heute ⟨.ehegatteOderKind, false, 500001, some 500000, .keine⟩ = some .nichtGeregelt ∧
+    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .keine⟩ false = some .besteht ∧
+    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .keine⟩ true = some .ausgeschlossen ∧
+    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 100, some 500000, .keine⟩ false = some .nichtGeregelt ∧
     vorausZustimmungTraegt80 heute ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = some true ∧
     vorausZustimmungTraegt80 heute ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = some false ∧
     vorausZustimmungTraegt80 heute ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩ = some false ∧
@@ -460,8 +492,8 @@ theorem berichte81_beispiele :
     maengelBericht81 heute .jahresbericht false true false false = some [.nichtSchriftlich, .nichtErlaeutert, .nichtAnAlle] ∧
     maengelBericht81 heute .quartalsbericht true false false true = some [] ∧
     maengelBericht81 heute .wichtigerAnlass false true false false = some [] ∧
-    quartaleOhneBericht81 heute [2, 5, 8, 11] = some [] ∧
-    quartaleOhneBericht81 heute [1, 2, 3, 12] = some [2, 3] ∧
+    fehlendeQuartale81 1 [2, 5, 8, 11] = [] ∧
+    fehlendeQuartale81 1 [1, 2, 3, 12] = [2, 3] ∧
     pflichtErfuellt82 heute .ja .nein = some .nein ∧
     pflichtErfuellt82 heute .ja .offen = some .offen := by decide
 
@@ -479,14 +511,14 @@ theorem verlust83_beispiele :
 set_option maxRecDepth 40000 in
 /-- Beginn der gelesenen Fassungen der §§ 79 bis 83. -/
 theorem grenztage79_bis_83 :
-    (anspruch79 ⟨2015, 7, 19⟩ .ausgeschlossen .unternehmenBetreiben .schadenersatz).isNone ∧
-    (anspruch79 ⟨2015, 7, 20⟩ .ausgeschlossen .unternehmenBetreiben .schadenersatz).isSome ∧
-    (nebeneinander79 ⟨2015, 7, 19⟩ .schadenersatz .eintritt).isNone ∧
-    (nebeneinander79 ⟨2015, 7, 20⟩ .schadenersatz .eintritt).isSome ∧
+    (anspruch79 ⟨2015, 7, 19⟩ gj .ausgeschlossen .unternehmenBetreiben .schadenersatz).isNone ∧
+    (anspruch79 ⟨2015, 7, 20⟩ gj .ausgeschlossen .unternehmenBetreiben .schadenersatz).isSome ∧
+    (nebeneinander79 ⟨2015, 7, 19⟩ gj .schadenersatz .eintritt).isNone ∧
+    (nebeneinander79 ⟨2015, 7, 20⟩ gj .schadenersatz .eintritt).isSome ∧
     (zustimmungsorgan80 ⟨2009, 7, 31⟩ .vorstandsmitglied).isNone ∧
     (zustimmungsorgan80 ⟨2009, 8, 1⟩ .vorstandsmitglied).isSome ∧
-    (kreditZulaessig80 ⟨2009, 7, 31⟩ ⟨.vorstandsmitglied, true, 100, some 10, false⟩).isNone ∧
-    (kreditZulaessig80 ⟨2009, 8, 1⟩ ⟨.vorstandsmitglied, true, 100, some 10, false⟩).isSome ∧
+    (kreditZulaessig80 ⟨2009, 7, 31⟩ ⟨.vorstandsmitglied, true, 100, some 10, .keine⟩).isNone ∧
+    (kreditZulaessig80 ⟨2009, 8, 1⟩ ⟨.vorstandsmitglied, true, 100, some 10, .keine⟩).isSome ∧
     (vorausZustimmungTraegt80 ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ ⟨2009, 9, 1⟩).isNone ∧
     (vorausZustimmungTraegt80 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ ⟨2009, 9, 1⟩).isSome ∧
     (maengelZustimmung80 ⟨2009, 7, 31⟩ true true).isNone ∧
@@ -499,26 +531,51 @@ theorem grenztage79_bis_83 :
     (unverzueglich81 ⟨1997, 10, 1⟩ .wichtigerAnlass).isSome ∧
     (maengelBericht81 ⟨1997, 9, 30⟩ .jahresbericht true true true true).isNone ∧
     (maengelBericht81 ⟨1997, 10, 1⟩ .jahresbericht true true true true).isSome ∧
-    (quartaleOhneBericht81 ⟨1997, 9, 30⟩ []).isNone ∧
-    (quartaleOhneBericht81 ⟨1997, 10, 1⟩ []).isSome ∧
+    (quartalsberichte81 ⟨1997, 9, 30⟩ 1 []).isNone ∧
+    (quartalsberichte81 ⟨1997, 10, 1⟩ 1 []).isSome ∧
     (pflichtErfuellt82 ⟨1998, 6, 30⟩ .ja .ja).isNone ∧
     (pflichtErfuellt82 ⟨1998, 7, 1⟩ .ja .ja).isSome ∧
-    (verjaehrung79 argKalender ⟨2015, 7, 19⟩ [] []).isNone ∧
-    (verjaehrung79 argKalender ⟨2015, 7, 20⟩ [] []).isSome := by decide
+    (verjaehrung79 argKalender ⟨2015, 7, 19⟩ gj [] []).isNone ∧
+    (verjaehrung79 argKalender ⟨2015, 7, 20⟩ gj [] []).isSome := by decide
 
 /-- Fehlende Quartale, Monat 1 und 12 zählen; offene Zustimmung und fehlende Bilanz. -/
 theorem quartale81_und_offene_faelle :
-    quartaleOhneBericht81 heute [] = some [1, 2, 3, 4] ∧
-    quartaleOhneBericht81 heute [1] = some [2, 3, 4] ∧
-    quartaleOhneBericht81 heute [12] = some [1, 2, 3] ∧
-    quartaleOhneBericht81 heute [13, 0] = some [1, 2, 3, 4] ∧
-    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 100, none, false⟩ true = some .ausgeschlossen ∧
-    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 100, none, false⟩ false = some .offen ∧
+    fehlendeQuartale81 1 [] = [1, 2, 3, 4] ∧
+    fehlendeQuartale81 1 [1] = [2, 3, 4] ∧
+    fehlendeQuartale81 1 [12] = [1, 2, 3] ∧
+    fehlendeQuartale81 1 [13, 0] = [1, 2, 3, 4] ∧
+    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 100, none, .keine⟩ true = some .ausgeschlossen ∧
+    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 100, none, .keine⟩ false = some .offen ∧
     einberufungspflicht83 heute none 100 .nein = some .nichtGeregelt := by decide
 
 /-- Zustimmung und Kredit am selben Tag tragen; ein Bericht im April deckt das zweite Quartal. -/
 theorem vorauszustimmung80_selber_tag :
     vorausZustimmungTraegt80 heute ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧
-    quartaleOhneBericht81 heute [4] = some [1, 3, 4] := by decide
+    fehlendeQuartale81 1 [4] = [1, 3, 4] := by decide
+
+/-- Kalender- oder Geschäftsjahr (Beginn im Februar): gleiche Rechnung steht fest, verschiedene ist offen. -/
+theorem quartale81_lesarten :
+    quartalsberichte81 heute 1 [3, 4, 7, 10] = some .ja ∧
+    quartalsberichte81 heute 2 [1, 4, 7, 10] = some .ja ∧
+    quartalsberichte81 heute 2 [3, 4, 7, 10] = some .offen ∧
+    quartalsberichte81 heute 2 [1, 2, 7, 10] = some .offen ∧
+    quartalsberichte81 heute 2 [] = some .nein ∧
+    quartalsberichte81 heute 0 [] = none ∧
+    quartalsberichte81 heute 13 [] = none := by decide
+
+/-- Geschäftsjahr 2015 oder früher: keine Antwort; das erste nach dem 31. Dezember 2015 schon. -/
+theorem wettbewerb79_geschaeftsjahr :
+    verstoss79 heute ⟨2015, 12, 31⟩ .unternehmenBetreiben .nein .nein = none ∧
+    verstoss79 heute ⟨2016, 1, 1⟩ .unternehmenBetreiben .nein .nein = some .besteht ∧
+    anspruch79 heute ⟨2015, 1, 1⟩ .besteht .unternehmenBetreiben .schadenersatz = none ∧
+    nebeneinander79 heute ⟨2015, 1, 1⟩ .schadenersatz .eintritt = none ∧
+    verjaehrung79 argKalender ⟨2026, 1, 15⟩ ⟨2015, 1, 1⟩ [] [] = none := by decide
+
+/-- Eine im Voraus erteilte Zustimmung trägt höchstens drei Monate. -/
+theorem kredit80_vorauszustimmung :
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .imVoraus ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩⟩ = some .nichtGeregelt ∧
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .imVoraus ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩⟩ = some .ausgeschlossen ∧
+    kreditZulaessig80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .imVoraus ⟨2026, 1, 15⟩ ⟨2026, 1, 14⟩⟩ = some .ausgeschlossen ∧
+    sofortZurueckzuzahlen80 heute ⟨.vorstandsmitglied, true, 500001, some 500000, .imVoraus ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩⟩ false = some .besteht := by decide
 
 end AustrianLawLean.AktG.VorstandPflichten

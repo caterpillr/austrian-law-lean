@@ -11,7 +11,7 @@ und `GmbHG.Aufsichtsrat30h` aufgerufen; die Unterschiede stehen unten. Jede Funk
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 92 (`NOR40275537`), § 93 (`NOR40275538`), § 94 (`NOR40109231`), § 262 (`NOR40279674`).
 
-Abs 1 bis 5 des § 92 und Abs 2 bis 4 des § 93 lauten unverändert wie in den früheren Fassungen `NOR40181334` und `NOR40109230`.
+Abs 1 bis 5 des § 92, Abs 1 Satz 1 und 2 und Abs 2 bis 4 des § 93 lauten unverändert wie in den früheren Fassungen `NOR40181334` und `NOR40109230` (verglichen: Fassungen vom 1. August 2009 und 18. Februar 2026); die Nachhaltigkeitsberichterstattung kam mit dem heutigen Abs 1 Satz 3 dazu.
 
 Zitate:
 * **§ 92 AktG:**
@@ -80,15 +80,9 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze je ‚AktG §N‘
 
 ## Spannungen
 
-### `zuziehung93`: anders als bei der GmbH
-
-§ 93 Abs 1 Satz 3 nennt die Sitzungen zur Feststellung des Jahresabschlusses, deren Vorbereitung und zur Prüfung; bei der GmbH sind Jahresabschluss,
-Gewinnverteilung und Lagebericht genannt (`GmbHG.Aufsichtsrat30h.zuziehung30h`).
-
-### `betriebsratImAusschuss92`: die Ausnahme von der Ausnahme
-
-Bei Beziehungen zwischen der Gesellschaft und Vorstandsmitgliedern haben die Betriebsratsvertreter keinen Anspruch, außer bei Beschlüssen über Bestellung,
-Widerruf und Optionen. Bei der GmbH gibt es diese Rückausnahme nicht (`GmbHG.Ausschuesse30g.anspruchArbeitnehmervertreter30g`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 93 Abs 1 Satz 3 nennt die Sitzungen zur Feststellung des Jahresabschlusses, deren Vorbereitung und zur Prüfung; bei der GmbH sind Jahresabschluss, Gewinnverteilung und Lagebericht genannt (`GmbHG.Aufsichtsrat30h.zuziehung30h`).
+* § 92 Abs 4: Bei Beziehungen zwischen der Gesellschaft und Vorstandsmitgliedern haben die Betriebsratsvertreter keinen Anspruch, außer bei Beschlüssen über Bestellung, Widerruf und Optionen; bei der GmbH gibt es diese Rückausnahme nicht (`GmbHG.Ausschuesse30g.anspruchArbeitnehmervertreter30g`).
 
 ## Befunde
 

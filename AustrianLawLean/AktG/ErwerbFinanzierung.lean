@@ -48,11 +48,8 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze je ‚AktG §N‘
 
 ## Spannungen
 
-### `finanzierungsverbot66a`: „Diese Rechtsgeschäfte“
-
-§ 66a Satz 3 knüpft mit „Diese Rechtsgeschäfte“ an Satz 2 an. Das Modul liest beide Ausnahmen des Satzes 2 (Kreditinstitute im gewöhnlichen Betrieb, Arbeitnehmer) darunter:
-Bei beiden fällt die Ausnahme weg, wenn die Gesellschaft bei eigenem Erwerb den Abzug vom Nennkapital und die Rücklage nicht ohne Unterschreitung bilden könnte.
-Eine Lesart, die nur die Arbeitnehmerfälle erfasste, stützt der Wortlaut nicht.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 66a Satz 3 knüpft mit „Diese Rechtsgeschäfte“ an Satz 2 an. `finanzierungsverbot66a` liest beide Ausnahmen des Satzes 2 (Kreditinstitute im gewöhnlichen Betrieb, Arbeitnehmer) darunter: Bei beiden fällt die Ausnahme weg, wenn die Gesellschaft bei eigenem Erwerb den Abzug vom Nennkapital und die Rücklage nicht ohne Unterschreitung bilden könnte. Eine Lesart, die nur die Arbeitnehmerfälle erfasste, stützt der Wortlaut nicht.
 
 ## Befunde
 
@@ -60,7 +57,7 @@ Eine Lesart, die nur die Arbeitnehmerfälle erfasste, stützt der Wortlaut nicht
 * **Die Ausnahmen haben eine Grenze (`finanzierung66a_beispiele`):** Banken im gewöhnlichen Geschäft und Darlehen an Arbeitnehmer sind erlaubt, aber nur, wenn die Gesellschaft die Aktien auch selbst erwerben könnte, ohne dass ihr Nettovermögen unter Grundkapital und gebundene Rücklagen fällt. Genau bei Gleichstand ist es noch erlaubt.
 * **Kraftloserklärung (`kraftlos67_beispiele`):** „Für kraftlos erklären“ heißt, dass die Gesellschaft die alte Urkunde entwertet, weil ihr Inhalt nicht mehr stimmt. Das geht nur mit Aufforderung (samt Drohung und Hinweis auf die Gerichtsgenehmigung), Nachfrist mit dreimaliger Veröffentlichung und Genehmigung des Gerichts, und erst die Veröffentlichung macht sie wirksam.
 * **Nie wegen des Namens (`kraftlos67_name_nie`):** Dass auf einer Namensaktie ein falscher Name steht, genügt nie. Ein geänderter Nennbetrag genügt nur, wenn er zur Kapitalherabsetzung herabgesetzt wurde.
-* **Beschädigte Aktie (`urkunde68_beispiele`):** Wer eine unbrauchbare, aber noch erkennbare Urkunde hat, bekommt gegen Rückgabe eine neue und zahlt die Kosten im Voraus.
+* **Beschädigte Aktie (`urkunde68_beispiele`):** Wer eine unbrauchbare, aber noch erkennbare Urkunde hat, bekommt gegen Rückgabe eine neue und trägt die Kosten (§ 68 Satz 2 ist nicht gerechnet).
 * **Erneuerungsschein (`scheine69_beispiele`):** Der Erneuerungsschein ist der Abschnitt, gegen den man neue Gewinnanteilscheine (Dividendenscheine) holt. Widerspricht der Besitzer der Aktie, geht die Ausgabe an ihn, sobald er die Aktie selbst vorlegt.
 
 **Annahmen:** (1) Beträge in Cent. (2) Beim Nettoaktivvermögen gibt der Fall an, was nach dem gedachten Erwerb (Abzug vom Nennkapital, Rücklage nach § 229 Abs 1a UGB) bliebe.
@@ -68,7 +65,8 @@ Eine Lesart, die nur die Arbeitnehmerfälle erfasste, stützt der Wortlaut nicht
 
 ## Nicht modelliert
 
-* Die Kraftloserklärung unzulässig gewordener Inhaberaktien nach dem Übergangsrecht des Jahres 2011 (§ 262 Abs 29).
+* Die Kraftloserklärung unzulässig gewordener Inhaberaktien nach dem Übergangsrecht des Jahres 2011 (§ 262 Abs 29); die kraft Gesetzes eingetretene Kraftlosigkeit der Urkunden (§ 262 Abs 33) rechnet `AktG.Inhaberaktien`.
+* @nicht-modelliert p68/t1/satz2: Kostentragung und Vorschuss durch den Berechtigten; die Höhe ist eine Tatsache ohne Rechenfrage.
 * Frühere Fassungen: § 66a vor 1. Jänner 2018, §§ 67 bis 69 vor 1. August 2011 (Ergebnis `none`).
 * @nicht-modelliert p67/abs4: Verweis auf § 179 (Zusammenlegung bei Kapitalherabsetzung); gerechnet wird er dort, nicht hier.
 
@@ -260,11 +258,6 @@ def anzeigeAnDasGericht67 (tag : Datum) (verbriefungAusgeschlossen hinterlegungs
 def neueUrkunde68 (tag : Datum) (umlaufunfaehigDurchSchaden inhaltSicherErkennbar alteAusgehaendigt : Bool) : Option Ausgang :=
   giltAb beginn67 tag (folgeWenn (Wertung.ofBool (umlaufunfaehigDurchSchaden && inhaltSicherErkennbar && alteAusgehaendigt)))
 
-/-- **§ 68 Satz 2:** Der Berechtigte trägt die Kosten und schießt sie vor: Ergebnis ist der Betrag (Cent), den er noch vorzuschießen hat.
-    * @key p68/t1/satz2 -/
-def nochVorzuschiessen68 (tag : Datum) (kosten vorgeschossen : Nat) : Option Nat :=
-  giltAb beginn67 tag (kosten - vorgeschossen)
-
 /-- Wem neue Gewinnanteilscheine auszugeben sind. -/
 inductive Scheine69 where
   /-- Der Besitzer der Aktie widerspricht nicht: § 69 verbietet die Ausgabe an den Inhaber des Erneuerungsscheins nicht. -/
@@ -353,8 +346,6 @@ theorem urkunde68_beispiele :
     neueUrkunde68 ⟨2026, 12, 24⟩ false true true = some .nichtGeregelt ∧
     neueUrkunde68 ⟨2026, 12, 24⟩ true false true = some .nichtGeregelt ∧
     neueUrkunde68 ⟨2026, 12, 24⟩ true true false = some .nichtGeregelt ∧
-    nochVorzuschiessen68 ⟨2026, 12, 24⟩ 5000 2000 = some 3000 ∧
-    nochVorzuschiessen68 ⟨2026, 12, 24⟩ 5000 5000 = some 0 ∧
     neueUrkunde68 ⟨2011, 7, 31⟩ true true true = none := by decide
 
 /-- Widerspruch und Vorlage entscheiden, wem die neuen Scheine gehören. -/
@@ -378,8 +369,6 @@ theorem grenztage67_bis_69 :
     (anzeigeAnDasGericht67 ⟨2011, 8, 1⟩ false false).isSome ∧
     (neueUrkunde68 ⟨2011, 7, 31⟩ true true true).isNone ∧
     (neueUrkunde68 ⟨2011, 8, 1⟩ true true true).isSome ∧
-    (nochVorzuschiessen68 ⟨2011, 7, 31⟩ 100 20).isNone ∧
-    (nochVorzuschiessen68 ⟨2011, 8, 1⟩ 100 20).isSome ∧
     (scheine69 ⟨2011, 7, 31⟩ true true).isNone ∧
     (scheine69 ⟨2011, 8, 1⟩ true true).isSome := by decide
 

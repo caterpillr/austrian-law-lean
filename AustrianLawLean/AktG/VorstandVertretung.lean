@@ -49,34 +49,38 @@ Entscheidungstexten zu ‚§ 74 Abs 2 AktG‘ elf Treffer, zu Missbrauch der Ver
 * **OGH RS0049503** (4Ob145/83, `ECLI:AT:OGH0002:1983:RS0049503`), zu § 71 Abs 3 AktG: »Die Befugnisse, die dem Prokuristen im Rahmen der Ausübung der gemischten Gesamtvertretung zukommen, richten sich vielmehr nach dem Umfang der Vertretungsmacht der gesetzlichen Vertreter (Geschäftsführer, Vorstand, Gesellschafter) der betreffenden juristischen Person (Personengesamtheit).«
   Im Modell: die gemischte Vertretung wird ohne Einschränkung auf den Umfang der Prokura gerechnet.
 * **OGH RS0019708** (7Ob46/75, `ECLI:AT:OGH0002:1975:RS0019708`), zu § 74 Abs 2 AktG: »Weder eine Überschreitung der Vertretungsbefugnis noch ein Vertretungsmißbrauch durch den Vorstand kann grundsätzlich seitens der Aktiengesellschaft einem Dritten gegenüber geltend gemacht werden, es sei denn, daß der Dritte darum wußte oder hätte wissen müssen.«
-  Im Modell: `wirkungGegenDritte74`. Der Satz ist von 1975 und zur damaligen Fassung.
-* **OGH 6Ob35/19v** (25. April 2019, `ECLI:AT:OGH0002:2019:0060OB00035.19V.0425.000`; Entscheidungstext): Der Senat folgt der Ansicht, dass Dritte, die wissen, dass das Organ innere Pflichten verletzt, nicht geschützt werden, ohne dass es auf Schädigungsabsicht ankommt, und lässt auch objektive Evidenz genügen. Im Modell: die zweite Eingabe von `wirkungGegenDritte74`.
+  Im Modell: `wirkungGegenDritte74`, die Stufe ‚bei Nachfrage erfahrbar‘. Der Satz ist von 1975 und zur damaligen Fassung.
+* **OGH 6Ob35/19v** (25. April 2019; Entscheidungstext) betraf eine Privatstiftung, behandelt aber ausdrücklich die Vertretungsmacht der Organe von AG und GmbH (§ 74 Abs 2 AktG, § 20 Abs 2 GmbHG) und nennt auch 7Ob46/75.
+  `ECLI:AT:OGH0002:2019:0060OB00035.19V.0425.000`: »Zusammenfassend ist ein Vertrag daher schwebend unwirksam, wenn der Vertreter bei dessen Abschluss seine im Innenverhältnis bestehenden Pflichten– wenn auch ohne Schädigungsvorsatz – überschritten hat und dem anderen Teil dieser Umstand bekannt war oder sich geradezu aufdrängen musste.«
+  Eine Pflicht zur Nachfrage sieht die Entscheidung nicht vor. Im Modell: `wirkungGegenDritte74`, die Stufe ‚gewusst oder geradezu aufgedrängt‘; ‚schwebend‘ heißt, dass die Gesellschaft den Vertrag noch genehmigen kann.
 * **OGH RS0049353** (6Ob31/85, `ECLI:AT:OGH0002:1985:RS0049353`), zu §§ 74 Abs 2 AktG, 15a, 20 GmbHG: »Allerdings erlangt diese Beschränkung mit Rücksicht auf die Bestimmung des § 20 Abs 2 GmbHG (ähnlich § 74 Abs 2 AktG und § 82 Abs 1 dAktG) nur im Innenverhältnis, nicht aber Dritten gegenüber Wirksamkeit.«
   Im Modell: auch eine Beschränkung des gerichtlich bestellten Vorstands wirkt nach außen nur nach `wirkungGegenDritte74`.
 
 ## Spannungen
 
-### `wirkungGegenDritte74`: Wortlaut gegen Rechtsprechung
+### Vertretungsbeschränkung: Muss der Dritte den Missbrauch bei Nachfrage erkennen können?
 
-§ 74 Abs 2 sagt ohne Ausnahme: Dritten gegenüber ist die Beschränkung unwirksam. Die Rechtsprechung lässt die Gesellschaft sich dennoch berufen, wenn der Dritte
-Bescheid wusste oder wissen musste. `beschraenkungGegenDritte74` gibt den Wortlaut, `wirkungGegenDritte74` die Rechtsprechung; die Ergebnisse gehen auseinander.
+**Art:** Gerichte
 
-### `wirkungGegenDritte74`: anders als beim GmbHG-Modul
+**Wortlaut:** § 74 Abs 2 AktG: „Dritten gegenüber ist eine Beschränkung der Vertretungsbefugnis des Vorstands unwirksam.“ (`NOR40109208`)
 
-`GmbHG.Vertretung18.wirkungGegenDritte20` lässt bei erkanntem Missbrauch ohne Zusammenwirken offen, weil die dort gelesenen Rechtssätze auseinandergehen. Für die AG
-folgt das Modul den hier gelesenen Sätzen (Wissen genügt), ohne die GmbH-Sätze neu zu bewerten.
+**Rechtsprechung:** OGH RS0019708 (7Ob46/75, 1975): »Weder eine Überschreitung der Vertretungsbefugnis noch ein Vertretungsmißbrauch durch den Vorstand kann grundsätzlich seitens der Aktiengesellschaft einem Dritten gegenüber geltend gemacht werden, es sei denn, daß der Dritte darum wußte oder hätte wissen müssen.«
+Dagegen die jüngere Formel in OGH 6Ob35/19v (2019): schwebend unwirksam nur, wenn dem anderen Teil der Umstand bekannt war oder sich geradezu aufdrängen musste.
+
+**Modell:** `beschraenkungGegenDritte74` gibt den Wortlaut. `wirkungGegenDritte74` gibt bei Kenntnis oder Aufdrängen `schwebendUnwirksam`, bei Gutgläubigkeit `bindet` und dort, wo der Dritte es nur durch Nachfragen erfahren hätte, `offen`; der Unterschied steht in `wirkung74_stufen`.
 
 ## Befunde
 
 * **Ein Vorstand allein bindet nicht automatisch (`vertretung71_beispiele`):** Ohne eine andere Regel in der Satzung müssen alle Vorstandsmitglieder zusammenwirken. Die Satzung oder, wenn sie ihn dazu ermächtigt, der Aufsichtsrat kann Einzelvertretung oder Vertretung zu zweit oder mit Prokurist vorsehen.
 * **Ohne Prokuristen geht es immer (`ohne_prokurist_immer`):** Alle Vorstandsmitglieder zusammen können die AG auch dann binden, wenn die Satzung die Vertretung mit Prokurist vorsieht. Bei der GmbH sagt § 18 das so nicht (`unterschied_prokurist_gmbh`).
 * **Empfang genügt bei einem (`passiv71_beispiele`):** Wer der AG etwas erklären will, braucht nur ein Vorstandsmitglied zu erreichen.
-* **Innen gebunden, außen wirksam (`beschraenkung74_beispiele`):** Darf der Vorstand etwas laut Satzung oder Aufsichtsrat nicht, muss er sich daran halten; der Vertrag mit einem Dritten gilt trotzdem, außer der Dritte wusste Bescheid oder musste es erkennen.
+* **Innen gebunden, außen wirksam (`wirkung74_stufen`):** Darf der Vorstand etwas laut Satzung oder Aufsichtsrat nicht, muss er sich daran halten; der Vertrag mit einem Dritten gilt trotzdem. Wusste der Dritte davon oder drängte es sich geradezu auf, ist er schwebend unwirksam (die AG kann noch genehmigen).
 * **Mangelhafte Bestellung (`mangel73_beispiele`):** Steht jemand als Vorstand im Firmenbuch, kann die AG einen Fehler bei der Bestellung dem Dritten nur entgegenhalten, wenn er den Fehler kannte; bloßes Kennenmüssen reicht nicht.
 * **Notvorstand (`notvorstand76_beispiele`):** Fehlen Vorstandsmitglieder, die zur Vertretung nötig sind, bestellt das Gericht in dringenden Fällen auf Antrag eine Person; wirksam wird die Bestellung erst mit Zustimmung und Zustellung.
 
 **Annahmen:** (1) Als mitwirkend zählt, wessen Erklärung sich nach RS0052927 als Gesamtakt darstellt. (2) Die Stellvertreter zählen wie Vorstandsmitglieder (§ 85), auch in der Zahl der Vorstandsmitglieder.
 (3) Bei Einzelvertretung durch die Satzung gibt der Fall an, ob unter den Handelnden ein berechtigtes Mitglied ist.
+(4) Anders als beim GmbHG (`GmbHG.Vertretung18.wirkungGegenDritte20`, erkannter Missbrauch ohne Zusammenwirken `offen`, weil dort RS0026587 entgegensteht) genügt für die AG das Wissen: Die ältere und die jüngere Entscheidung im Abschnitt Rechtsprechung sind sich darin einig.
 
 ## Nicht modelliert
 
@@ -98,6 +102,7 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.AktG.ErwerbFinanzierung (giltAb)
 open AustrianLawLean.GmbHG.Vertretung18 (Vertretungsregel18 Vertretungsakt18 wirksamVertreten18)
 open AustrianLawLean.GmbHG.Geschaeftsfuehrer15 (bestellungsbeschlussWirksam15a)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Beginn der gelesenen Fassungen der §§ 71 bis 74, 76 und 85. -/
 def beginn71 : Datum := ⟨2009, 8, 1⟩
@@ -292,14 +297,29 @@ def innenGebunden74 (tag : Datum) (q : Quelle74) : Option Ausgang :=
     * @key p74/abs2 -/
 def beschraenkungGegenDritte74 (tag : Datum) : Option Ausgang := giltAb beginn71 tag .ausgeschlossen
 
-/-- **§ 74 Abs 2 mit der Rechtsprechung (RS0019708):** Wirkt die Beschränkung gegen den Dritten? `besteht`, wenn er um die Überschreitung
-    wusste oder wissen musste. Dass objektive Evidenz genügt, folgt aus der jüngeren Entscheidung im Modulkopf; sonst `ausgeschlossen`; steht eines offen und keines fest, `offen`. -/
-def wirkungGegenDritte74 (tag : Datum) (drittWeiss offenkundigOderWissenMuessen : Wertung) : Option Ausgang :=
+/-- Wirkung einer überschrittenen inneren Beschränkung gegenüber dem Dritten. -/
+inductive Aussenwirkung74 where
+  /-- Die Beschränkung wirkt nicht: Der Vertrag bindet die Gesellschaft. -/
+  | bindet
+  /-- Der Vertrag ist schwebend unwirksam: Die Gesellschaft kann ihn noch genehmigen. -/
+  | schwebendUnwirksam
+  /-- Die Rechtsprechung lässt es offen oder eine Wertung ist nicht entschieden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- `Aussenwirkung74` als flacher Ergebnistyp mit dem Offen-Ausgang `Aussenwirkung74.offen`. -/
+instance : Verfeinerbar Aussenwirkung74 := Verfeinerbar.flach Aussenwirkung74.offen
+
+/-- **§ 74 Abs 2 mit der Rechtsprechung (Modulkopf):** Drei Stufen. Wusste der Dritte um die Überschreitung oder musste sie sich ihm
+    geradezu aufdrängen (`bekanntOderAufgedraengt`), ist der Vertrag schwebend unwirksam. Hätte er es nur durch Nachfragen erfahren können
+    (`beiNachfrageErfahrbar`), ist es `offen` (die ältere und die jüngere Formel gehen auseinander). Ist er gutgläubig, bindet der Vertrag. Unbekanntes bleibt `offen`.
+    * @key p74/abs2 -/
+def wirkungGegenDritte74 (tag : Datum) (bekanntOderAufgedraengt beiNachfrageErfahrbar : Wertung) : Option Aussenwirkung74 :=
   giltAb beginn71 tag
-    (match Wertung.oder drittWeiss offenkundigOderWissenMuessen with
-     | .ja => .besteht
-     | .nein => .ausgeschlossen
-     | .offen => .offen)
+    (match bekanntOderAufgedraengt with
+     | .ja => .schwebendUnwirksam
+     | .offen => .offen
+     | .nein => if beiNachfrageErfahrbar = .nein then .bindet else .offen)
 
 /-! ## Notvorstand (§ 76) -/
 
@@ -308,6 +328,15 @@ def wirkungGegenDritte74 (tag : Datum) (drittWeiss offenkundigOderWissenMuessen 
     * @key p76/abs1 -/
 def notbestellung76 (tag : Datum) (erforderlicheFehlen antragEinesBeteiligten : Bool) (dringend : Wertung) : Option Ausgang :=
   giltAb beginn71 tag (folgeWenn (Wertung.und (Wertung.ofBool (erforderlicheFehlen && antragEinesBeteiligten)) dringend))
+
+/-- **§ 76 Abs 1:** Das Gericht bestellt nur für die Zeit bis zur Behebung des Mangels: Solange er nicht behoben ist, besteht das Amt des
+    Notvorstands (`besteht`); mit der Behebung endet es (`ausgeschlossen`).
+    * @key p76/abs1 -/
+def amtNotvorstand76 (tag : Datum) (mangelBehoben : Wertung) : Option Ausgang :=
+  giltAb beginn71 tag (match mangelBehoben with
+    | .ja => .ausgeschlossen
+    | .nein => .besteht
+    | .offen => .offen)
 
 /-- **§ 76 Abs 2:** Wirksam mit Zustimmung und, wenn der Beschluss nichts anderes anordnet, mit Zustellung. Wortgleich mit § 15a Abs 3 GmbHG
     (`bestellungsbeschlussWirksam15a`).
@@ -374,18 +403,43 @@ theorem mangel73_beispiele :
     mangelEinwendbar73 heute false .ja = some .nichtGeregelt ∧
     maengelAnmeldung73 ⟨2009, 7, 31⟩ ⟨true, false, false, false, false⟩ = none := by decide
 
-/-- Innen gebunden, außen nur bei Wissen oder Wissenmüssen. -/
+/-- Innen gebunden, außen nach dem Wortlaut nie. -/
 theorem beschraenkung74_beispiele :
     innenGebunden74 heute .satzung = some .besteht ∧
     innenGebunden74 heute .aufsichtsrat = some .besteht ∧
     innenGebunden74 heute .hauptversammlung103 = some .besteht ∧
     innenGebunden74 heute .andere = some .nichtGeregelt ∧
     beschraenkungGegenDritte74 heute = some .ausgeschlossen ∧
-    wirkungGegenDritte74 heute .nein .nein = some .ausgeschlossen ∧
-    wirkungGegenDritte74 heute .ja .nein = some .besteht ∧
-    wirkungGegenDritte74 heute .nein .ja = some .besteht ∧
-    wirkungGegenDritte74 heute .offen .nein = some .offen ∧
     beschraenkungGegenDritte74 ⟨2009, 7, 31⟩ = none := by decide
+
+/-- Die drei Stufen: gewusst oder aufgedrängt schwebend unwirksam; nur durch Nachfrage erfahrbar offen; gutgläubig bindet der Vertrag. -/
+theorem wirkung74_stufen :
+    wirkungGegenDritte74 heute .ja .nein = some .schwebendUnwirksam ∧
+    wirkungGegenDritte74 heute .ja .ja = some .schwebendUnwirksam ∧
+    wirkungGegenDritte74 heute .nein .ja = some .offen ∧
+    wirkungGegenDritte74 heute .nein .offen = some .offen ∧
+    wirkungGegenDritte74 heute .offen .nein = some .offen ∧
+    wirkungGegenDritte74 heute .nein .nein = some .bindet := by decide
+
+/-- Eine offene Kenntnisfrage wird durch eine Antwort nur entschieden, nie umgestoßen. -/
+theorem wirkung74_monoton (tag : Datum) : Monoton (fun p : Wertung × Wertung => wirkungGegenDritte74 tag p.1 p.2 |>.getD .offen) := by
+  intro a a' h
+  obtain ⟨a1, a2⟩ := a
+  obtain ⟨b1, b2⟩ := a'
+  obtain ⟨h1, h2⟩ := h
+  simp only [Verfeinerbar.Verfeinert, Wertung.Verfeinert] at h1 h2
+  simp only [wirkungGegenDritte74, giltAb]
+  split
+  · exact Or.inl rfl
+  · cases a1 <;> cases a2 <;> cases b1 <;> cases b2 <;> simp_all [Verfeinerbar.Verfeinert]
+
+/-- Der Notvorstand bleibt nur bis zur Behebung des Mangels. -/
+theorem amtNotvorstand76_beispiele :
+    amtNotvorstand76 heute .nein = some .besteht ∧
+    amtNotvorstand76 heute .ja = some .ausgeschlossen ∧
+    amtNotvorstand76 heute .offen = some .offen ∧
+    (amtNotvorstand76 ⟨2009, 7, 31⟩ .nein).isNone ∧
+    (amtNotvorstand76 ⟨2009, 8, 1⟩ .nein).isSome := by decide
 
 /-- Notvorstand nur bei Fehlen, Antrag und Dringlichkeit; wirksam erst mit Zustimmung und Zustellung. -/
 theorem notvorstand76_beispiele :

@@ -62,25 +62,20 @@ Aufsichtsrat‘ null; Entscheidungstexte zu ‚Aufsichtsrat, Zustimmung, § 95 A
 
 ## Spannungen
 
-### `zustimmungspflichtig95`: Betragsgrenzen, die fehlen
-
-Bei den Investitionen, Anleihen und Darlehen und bei der Gewährung von Krediten „haben“ Satzung oder Aufsichtsrat eine Betragsgrenze festzusetzen. Was ohne
-festgesetzte Grenze gilt, sagt das Gesetz nicht; das Modul rechnet wie bei der GmbH (`GmbHG.Aufsichtsrat30h.zustimmungspflichtig30j`): bei den zwei Grenzen
-`offen`, bei der Kreditgewährung als zustimmungspflichtig. `maengelGrenzen95` zeigt, welche Pflichtgrenzen fehlen.
-
-### `zustimmungspflichtig95`: „sollen“ ohne Außenwirkung
-
-Die Zustimmung ist eine innere Pflicht (‚sollen‘). Gegen Dritte wirkt sie nur nach den Regeln zu § 74 Abs 2 (`ohneZustimmungGegenDritte95`).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* Bei den Investitionen, Anleihen und Darlehen und bei der Gewährung von Krediten „haben“ Satzung oder Aufsichtsrat eine Betragsgrenze festzusetzen. Was ohne festgesetzte Grenze gilt, sagt das Gesetz nicht; das Modul rechnet wie bei der GmbH (`GmbHG.Aufsichtsrat30h.zustimmungspflichtig30j`): bei den zwei Grenzen `offen`, bei der Kreditgewährung zustimmungspflichtig. `maengelGrenzen95` zeigt, welche Pflichtgrenzen fehlen.
+* Die Zustimmung ist eine innere Pflicht (‚sollen‘); gegen Dritte wirkt sie nur nach den Regeln zu § 74 Abs 2 (`ohneZustimmungGegenDritte95`).
 
 ## Befunde
 
 * **Berichte auch für Einzelne (`bericht95_beispiele`):** Jedes Mitglied kann einen Bericht an den ganzen Aufsichtsrat verlangen; lehnt der Vorstand ab, braucht es ein zweites Mitglied. Der Vorsitzende braucht keine Unterstützung.
-* **Zustimmung, aber der Vertrag gilt (`ohne_zustimmung_bleibt_gueltig`):** Fehlt die Zustimmung, hat der Vorstand die AG trotzdem gebunden, außer der Dritte wusste Bescheid oder musste es erkennen.
+* **Zustimmung, aber der Vertrag gilt (`ohne_zustimmung_bleibt_gueltig`):** Fehlt die Zustimmung, hat der Vorstand die AG trotzdem gebunden. Wusste der Dritte davon oder drängte es sich geradezu auf, ist der Vertrag schwebend unwirksam; hätte er es nur durch Nachfragen erfahren, ist es offen.
 * **Welche Geschäfte (`zustimmung95_beispiele`):** Unternehmenskäufe, Liegenschaften außerhalb des Geschäftsbetriebs, Zweigniederlassungen, Prokura, Börsenzulassung, Verträge mit Aufsichtsratsmitgliedern (über geringfügig), Wechsel des Abschlussprüfers in eine leitende Stellung innerhalb von zwei Jahren.
+* **Grundsätze für leitende Angestellte (`z9_nur_leitende`):** Nur Grundsätze über Beteiligungen und Pensionen für leitende Angestellte fallen darunter, nicht solche für den Vorstand.
 * **Optionen: zwei Wochen vorher berichten (`optionen95_beispiele`):** Werden Optionen aus eigenen oder fremden Aktien eingeräumt, muss spätestens zwei Wochen vor dem Beschluss des Aufsichtsrats ein Bericht veröffentlicht sein; bei Arbeitnehmern vom Vorstand, bei Vorstandsmitgliedern vom Aufsichtsrat.
 * **Nicht vertretbar, aber für eine Sitzung (`vertretung95_beispiele`):** Ein Mitglied kann seine Aufgaben nicht delegieren; für eine einzelne Sitzung darf es ein anderes schriftlich betrauen, wenn die Satzung das zulässt. Beim Quorum zählt es dann nicht.
 
-**Annahmen:** (1) Beträge in Cent. (2) Die Zwei-Wochen-Frist vor dem Beschluss wird als 14 Kalendertage ohne Verschiebung an freien Tagen gerechnet. (3) Die Zustimmung nach Abs 5 ist eine Beschränkung der Vertretungsbefugnis im Sinn des § 74.
+**Annahmen:** (1) Beträge in Cent. (2) Die Zwei-Wochen-Frist vor dem Beschluss ist zurückberechnet (`Fristfunktion.rueckwaerts`): Fällt der rechnerische letzte Tag auf einen Sonn- oder Feiertag, ist zwischen dem vorangehenden Werktag und diesem Tag `offen`. (3) Die Zustimmung nach Abs 5 ist eine Beschränkung der Vertretungsbefugnis im Sinn des § 74.
 
 ## Nicht modelliert
 
@@ -97,11 +92,11 @@ namespace AustrianLawLean.AktG.AufsichtsratAufgaben
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.AktG.ErwerbFinanzierung (giltAb)
-open AustrianLawLean.AktG.VorstandVertretung (wirkungGegenDritte74)
+open AustrianLawLean.AktG.VorstandVertretung (wirkungGegenDritte74 Aussenwirkung74)
 open AustrianLawLean.GmbHG.Aufsichtsrat30h (Verlangender30j Gegenstand30j berichtsverlangen30j Grenzen30j Geschaeft30j zustimmungspflichtig30j
   Pruefer30j leitendeStellung30j Folge30j11 Aufgabe30j Ausuebender30j ausuebungDurchAndere30j beschlussfaehigMitVertretung30j)
 
@@ -163,16 +158,27 @@ inductive AktienGeschaeft95 where
   | boersenzulassung
   deriving DecidableEq, Repr
 
+/-- Für wen Grundsätze über Gewinn- oder Umsatzbeteiligungen und Pensionszusagen festgelegt werden. -/
+inductive Grundsatzempfaenger95 where
+  /-- Leitende Angestellte im Sinn des § 80 Abs 1; ob sie das sind, ist Wertung. -/
+  | leitendeAngestellte (istLeitend : Wertung)
+  /-- Der Vorstand. -/
+  | vorstand
+  deriving DecidableEq, Repr
+
 /-- Ein Geschäft nach § 95 Abs 5: die mit § 30j GmbHG gemeinsamen Arten oder eine eigene der AG. -/
 inductive Geschaeft95 where
   /-- Z 1 bis 9, Z 12 und angeordnete Arten (wie `Geschaeft30j`). -/
   | wieGmbH (g : Geschaeft30j)
   /-- Z 10, 11, 14 und 15. -/
   | aktien (g : AktienGeschaeft95)
+  /-- Z 9 in der AG: Grundsätze nur für leitende Angestellte; die Z 9 der GmbH (`wieGmbH`) nennt auch Geschäftsführer und passt hier nicht. -/
+  | grundsaetzeDerVerguetung (fuer : Grundsatzempfaenger95)
   deriving DecidableEq, Repr
 
 /-- **§ 95 Abs 5 Satz 2 und Z 1 bis 12, 14, 15 und Schlussteil Satz 2:** Soll das Geschäft nur mit Zustimmung des Aufsichtsrats vorgenommen werden?
-    Die gemeinsamen Arten rechnet `zustimmungspflichtig30j`; die Z 10, 11, 14 und 15 gehören immer dazu.
+    Die gemeinsamen Arten rechnet `zustimmungspflichtig30j`; die Z 10, 11, 14 und 15 gehören immer dazu. Z 9 erfasst nur Grundsätze für leitende
+    Angestellte, nicht für den Vorstand; der GmbH-Fall `.wieGmbH (.grundsaetzeDerVerguetung …)` gibt `none` (für die AG den eigenen Fall nehmen).
     * @key p95/abs5/satz2
     * @key p95/abs5/z1
     * @key p95/abs5/z2
@@ -193,7 +199,10 @@ inductive Geschaeft95 where
 def zustimmungspflichtig95 (tag : Datum) (gr : Grenzen30j) (g : Geschaeft95) : Option Ausgang :=
   if Datum.lt tag beginn95 then none
   else match g with
+    | .wieGmbH (.grundsaetzeDerVerguetung _) => none
     | .wieGmbH w => zustimmungspflichtig30j false gr w
+    | .grundsaetzeDerVerguetung (.leitendeAngestellte w) => some (folgeWenn w)
+    | .grundsaetzeDerVerguetung .vorstand => some .nichtGeregelt
     | .aktien _ => some .besteht
 
 /-- **§ 95 Abs 5 Z 13:** Leitende Stellung innerhalb von zwei Jahren nach dem Bestätigungsvermerk; Untersagung nach § 271c UGB geht vor
@@ -229,10 +238,9 @@ def maengelGrenzen95 (tag : Datum) (gr : Grenzen30j) : Option (List Grenze95) :=
      ++ (if gr.z5insgesamt.isSome then [] else [.kreditaufnahmeInsgesamt])
      ++ (if gr.z6.isSome then [] else [.kreditgewaehrung]))
 
-/-- Die Zustimmung wirkt nach außen wie eine Beschränkung nach § 74: Kann die Gesellschaft dem Dritten das Fehlen entgegenhalten?
-    (`wirkungGegenDritte74`.) -/
-def ohneZustimmungGegenDritte95 (tag : Datum) (drittWeiss offenkundigOderWissenMuessen : Wertung) : Option Ausgang :=
-  if Datum.lt tag beginn95 then none else wirkungGegenDritte74 tag drittWeiss offenkundigOderWissenMuessen
+/-- Die Zustimmung wirkt nach außen wie eine Beschränkung nach § 74: Wirkt das Fehlen gegen den Dritten? (`wirkungGegenDritte74`, drei Stufen.) -/
+def ohneZustimmungGegenDritte95 (tag : Datum) (bekanntOderAufgedraengt beiNachfrageErfahrbar : Wertung) : Option Aussenwirkung74 :=
+  if Datum.lt tag beginn95 then none else wirkungGegenDritte74 tag bekanntOderAufgedraengt beiNachfrageErfahrbar
 
 /-! ## Optionenbericht (Abs 6) -/
 
@@ -263,10 +271,11 @@ def berichtspflichtiger95 (tag : Datum) (bedientMitEigenenOderFremdenAktien : Bo
       | .vorstandsmitglied => .aufsichtsrat
       | .andere => .niemand)
 
-/-- **§ 95 Abs 6:** Ist der Bericht spätestens zwei Wochen vor dem Beschluss des Aufsichtsrats veröffentlicht?
+/-- **§ 95 Abs 6:** Ist der Bericht spätestens zwei Wochen vor dem Beschluss des Aufsichtsrats veröffentlicht? Rückwärtsfrist
+    (`Fristfunktion.rueckwaerts`): an einem freien Tag zwischen vorangehendem Werktag und rechnerischem Tag `offen`.
     * @key p95/abs6 -/
-def optionenberichtRechtzeitig95 (veroeffentlicht beschluss : Datum) : Option Bool :=
-  giltAb beginn95 beschluss (decide (veroeffentlicht.toTag + 14 ≤ beschluss.toTag))
+def optionenberichtRechtzeitig95 (veroeffentlicht beschluss : Datum) : Option Wertung :=
+  giltAb beginn95 beschluss ((Fristfunktion.rueckwaerts.ende argKalender (beschluss.toTag - 14)).rechtzeitig veroeffentlicht.toTag)
 
 /-! ## Keine Vertretung (Abs 7) -/
 
@@ -291,8 +300,8 @@ private def ohneGrenzen : Grenzen30j := ⟨none, none, none, none, none, none, n
 
 /-- Gegen den Dritten, der nichts weiß, wirkt die fehlende Zustimmung nicht. -/
 theorem ohne_zustimmung_bleibt_gueltig (tag : Datum) (h : Datum.lt tag beginn95 = false) (h74 : Datum.lt tag AustrianLawLean.AktG.VorstandVertretung.beginn71 = false) :
-    ohneZustimmungGegenDritte95 tag .nein .nein = some .ausgeschlossen := by
-  simp [ohneZustimmungGegenDritte95, h, wirkungGegenDritte74, giltAb, h74, Wertung.oder]
+    ohneZustimmungGegenDritte95 tag .nein .nein = some .bindet := by
+  simp [ohneZustimmungGegenDritte95, h, wirkungGegenDritte74, giltAb, h74]
 
 /-- Berichte: Vorsitzender, einzelnes Mitglied, Ablehnung. -/
 theorem bericht95_beispiele :
@@ -333,8 +342,11 @@ theorem optionen95_beispiele :
     berichtspflichtiger95 heute true .arbeitnehmer = some .vorstand ∧
     berichtspflichtiger95 heute true .vorstandsmitglied = some .aufsichtsrat ∧
     berichtspflichtiger95 heute false .vorstandsmitglied = some .niemand ∧
-    optionenberichtRechtzeitig95 ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = some true ∧
-    optionenberichtRechtzeitig95 ⟨2026, 3, 2⟩ ⟨2026, 3, 15⟩ = some false := by decide
+    optionenberichtRechtzeitig95 ⟨2026, 3, 3⟩ ⟨2026, 3, 17⟩ = some .ja ∧
+    optionenberichtRechtzeitig95 ⟨2026, 3, 4⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    optionenberichtRechtzeitig95 ⟨2026, 2, 27⟩ ⟨2026, 3, 15⟩ = some .ja ∧
+    optionenberichtRechtzeitig95 ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = some .offen ∧
+    optionenberichtRechtzeitig95 ⟨2026, 3, 2⟩ ⟨2026, 3, 15⟩ = some .nein := by decide
 
 /-- Vertretung: nur eine Sitzung, nur ein Mitglied, schriftlich; Quorum ohne Vertretene. -/
 theorem vertretung95_beispiele :
@@ -343,6 +355,14 @@ theorem vertretung95_beispiele :
     ausuebungDurchAndere95 heute .vorsitz .anderesAufsichtsratsmitglied true true = some .ausgeschlossen ∧
     beschlussfaehigMitVertretung95 heute 6 2 3 none = some .ausgeschlossen ∧
     beschlussfaehigMitVertretung95 heute 6 3 2 none = some .nichtGeregelt := by decide
+
+/-- Z 9 der AG: nur leitende Angestellte; Grundsätze für den Vorstand fallen nicht darunter, der GmbH-Fall gibt keine Antwort. -/
+theorem z9_nur_leitende :
+    zustimmungspflichtig95 heute grenzen (.grundsaetzeDerVerguetung (.leitendeAngestellte .ja)) = some .besteht ∧
+    zustimmungspflichtig95 heute grenzen (.grundsaetzeDerVerguetung (.leitendeAngestellte .offen)) = some .offen ∧
+    zustimmungspflichtig95 heute grenzen (.grundsaetzeDerVerguetung (.leitendeAngestellte .nein)) = some .nichtGeregelt ∧
+    zustimmungspflichtig95 heute grenzen (.grundsaetzeDerVerguetung .vorstand) = some .nichtGeregelt ∧
+    zustimmungspflichtig95 heute grenzen (.wieGmbH (.grundsaetzeDerVerguetung .ja)) = none := by decide
 
 /-! ## Grenztage und Grenzfälle -/
 

@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.VorstandBezuege
 import AustrianLawLean.GmbHG.Aufsichtsrat30a
+import AustrianLawLean.AktG.FormKonzern
 
 /-!
 # Aktiengesellschaft: Wahl, Entsendung, Abberufung und gerichtliche Ergänzung des Aufsichtsrats (§§ 87 bis 89, 91 AktG)
@@ -66,15 +67,8 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze je ‚AktG §N‘
 
 ## Spannungen
 
-### `minderheitsvertreter87`: „ein Drittel aller abgegebenen Stimmen bei allen vorangegangenen Wahlen“
-
-Offen ist, ob das Drittel in jeder früheren Wahl erreicht sein muss oder in der Summe aller. Wie beim GmbHG (`GmbHG.Aufsichtsrat30a`) gibt das Modul `offen`,
-wenn die beiden Rechnungen auseinandergehen.
-
-### `minderheitsvertreter87`: anders als bei der GmbH
-
-Bei der AG braucht es keinen Antrag der Minderheit, aber die Person muss auch für die letzte Stelle kandidieren. Die Sperre wegen eines schon gewählten
-Minderheitsvertreters gilt wie bei der GmbH.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 87 Abs 4: Offen ist, ob das Drittel in jeder früheren Wahl erreicht sein muss oder in der Summe aller. Wie beim GmbHG (`GmbHG.Aufsichtsrat30a`) gibt `minderheitsvertreter87` `offen`, wenn die beiden Rechnungen auseinandergehen.
 
 ## Befunde
 
@@ -86,13 +80,15 @@ Minderheitsvertreters gilt wie bei der GmbH.
 * **Gerichtliche Ergänzung (`ergaenzung89_beispiele`):** Fehlen länger als drei Monate Mitglieder zur Beschlussfähigkeit, ergänzt das Gericht; der Vorstand muss den Antrag stellen.
 * **Frist für Vorschläge (`vorschlagsfrist87_beispiele`):** Bei börsennotierten Gesellschaften spätestens am fünften Werktag vor der Hauptversammlung auf der Website, sonst darf die Person nicht zur Wahl.
 
-**Annahmen:** (1) Stimmen werden als Zahlen angegeben; ‚zugunsten derselben Person abgegeben‘ sind die Stimmen, die für sie gezählt wurden. (2) Werktag nach § 13 Abs 6: nicht Samstag, Sonntag, Feiertag.
+**Annahmen:** (1) Stimmen werden als Zahlen angegeben; ‚zugunsten derselben Person abgegeben‘ sind die Stimmen, die für sie gezählt wurden. (2) Werktag (`AktG.FormKonzern.werktag13`): § 13 Abs 6 sagt nur, dass der Samstag kein Werktag ist; dass auch Sonn- und Feiertage keine sind, ist eine Annahme.
+(3) Bei der AG braucht es für den Minderheitsvertreter anders als bei der GmbH keinen Antrag der Minderheit, aber die Person muss auch für die letzte Stelle kandidieren.
 
 ## Nicht modelliert
 
 * Die Verhältniswahl selbst (§ 87 Abs 5), der Antrag auf Erhöhung oder Verringerung der Mitgliederzahl als Abstimmungsablauf.
 * Frühere Fassungen (§ 87 vor 1. Juli 2012, sonst vor 1. August 2009): `none`. § 87 Abs 2a gilt für Wahlen nach dem 31. August 2012 (§ 262 Abs 31).
 * @nicht-modelliert p87/abs1/satz1: Zuständigkeit der Hauptversammlung zur Wahl; ohne eigene Rechenfrage.
+* @nicht-modelliert p87/abs3/satz2: Reihung oder Zuordnung des Vorschlagenden ist zu beachten; ob sie befolgt wurde, ist eine Tatsache ohne Rechenfrage.
 * @nicht-modelliert p88/abs3: Rechtliche Einordnung der Aktien mit Entsendungsrecht (keine besondere Gattung); ohne eigene Rechtsfolge im Modell.
 
 Keine Rechtsauskunft. Siehe README.
@@ -107,7 +103,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.AktG.ErwerbFinanzierung (giltAb)
-open AustrianLawLean.AktG.VorstandBezuege (werktag78b)
+open AustrianLawLean.AktG.FormKonzern (werktag13)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.GmbHG.Aufsichtsrat30a (Wahlgang30b drittelJeWahlgang30b drittelInSumme30b fehlendeDarlegungen30b Darlegung30b
   haeltHoechstdauer30b Mehrheit30b mehrheitErreicht30b widerruf30b ersterAufsichtsratEndet30b gerichtlicheAbberufung30b
@@ -166,10 +163,6 @@ def verbundeneAbstimmung87 (tag : Datum) (stellen : Nat) (boersennotiert widersp
   giltAb beginn87 tag
     (if stellen < 2 then .nichtGeregelt else if boersennotiert || widerspruch then .ausgeschlossen else .besteht)
 
-/-- **§ 87 Abs 3 Satz 2:** Eine Reihung oder Zuordnung des Vorschlagenden ist zu beachten: die Abstimmung folgt ihr.
-    * @key p87/abs3/satz2 -/
-def reihungBeachtet87 (vorgeschlagen abgestimmt : List Nat) : Bool := vorgeschlagen == abgestimmt
-
 /-! ## Minderheitsvertreter (§ 87 Abs 4 und 5) -/
 
 /-- **§ 87 Abs 4 und 5:** Muss die Person ohne weitere Abstimmung für die letzte Stelle als gewählt erklärt werden? Mindestens drei Stellen in dieser
@@ -194,7 +187,7 @@ def minderheitsvertreter87 (tag : Datum) (verhaeltniswahl : Bool) (zuWaehlen : N
 /-- Der letzte Werktag bis `t` (höchstens `n` Schritte zurück). -/
 def werktagBis87 : Nat → Tag → Tag
   | 0, t => t
-  | n + 1, t => if werktag78b t then t else werktagBis87 n (t - 1)
+  | n + 1, t => if werktag13 argKalender (Datum.ofTag t) == some true then t else werktagBis87 n (t - 1)
 
 /-- Der `k`-te Werktag vor `t`. -/
 def werktagVor87 : Nat → Tag → Tag
@@ -278,7 +271,7 @@ def gerichtlicheAbberufungEntsandter88 (tag : Datum) (anteile grundkapital : Nat
 /-! ## Ergänzung durch das Gericht (§ 89) und Anmeldung (§ 91) -/
 
 /-- **§ 89 Abs 1 Satz 1:** Ergänzung auf Antrag, wenn länger als drei Monate weniger Mitglieder als zur Beschlussfähigkeit nötig (drei oder die höhere
-    Zahl der Satzung). Wie bei der GmbH (`ergaenzung30d`).
+    Zahl der Satzung). Wie bei der GmbH (`ergaenzung30d`). Der Vorstand als Antragsteller steht an der Stelle des GmbH-Falls `geschaeftsfuehrer`.
     * @key p89/abs1/satz1 -/
 def ergaenzung89 (mitglieder : Nat) (satzungszahl : Option Nat) (seit stichtag : Datum) (antrag : Option Antragsteller30d) : Option Ausgang :=
   if Datum.lt stichtag beginn88 then none else ergaenzung30d mitglieder satzungszahl seit stichtag antrag false
@@ -314,8 +307,6 @@ theorem abstimmung87_beispiele :
     verbundeneAbstimmung87 heute 1 true false = some .nichtGeregelt ∧
     vorWahlAbzustimmen87 heute true true = some .besteht ∧
     vorWahlAbzustimmen87 heute true false = some .nichtGeregelt ∧
-    reihungBeachtet87 [1, 2, 3] [1, 2, 3] = true ∧
-    reihungBeachtet87 [1, 2, 3] [2, 1, 3] = false ∧
     fehlendeDarlegungen87 heute false true true = some [.fachlicheQualifikation] ∧
     nichtBeachtet87 heute false true true true false true = some [] ∧
     nichtBeachtet87 heute true true true true false true = some [.internationalitaet] ∧

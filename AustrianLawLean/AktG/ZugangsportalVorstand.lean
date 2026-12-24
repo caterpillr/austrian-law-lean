@@ -48,17 +48,15 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, ‚AktG § 78f‘ null Treffer
 
 ## Spannungen
 
-### `uebermittlungspflicht78f`: in Kraft, aber noch nicht anzuwenden
-
-Die Bestimmungen sind seit dem 30. Juli 2026 in Kraft, anzuwenden sind sie aber erst auf Angaben, die nach dem 9. Jänner 2030 zu veröffentlichen sind (§ 262 Abs 49).
-Für heutige Veröffentlichungen gibt jede Funktion deshalb `none`.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* In Kraft seit dem 30. Juli 2026, anzuwenden erst auf Angaben, die nach dem 9. Jänner 2030 zu veröffentlichen sind (§ 262 Abs 49); für heutige Veröffentlichungen gibt jede Funktion deshalb `none`.
 
 ## Befunde
 
 * **Erst ab 2030 (`anwendung78f_beispiele`):** Die neue Pflicht steht schon im Gesetz, greift aber erst für Veröffentlichungen nach dem 9. Jänner 2030.
 * **Welche Unterlagen (`unterlagen78f_beispiele`):** Vergütungspolitik, Vergütungsbericht, Bekanntmachung von Geschäften mit Nahestehenden und die Beschlüsse der Hauptversammlung samt Abstimmungsergebnis.
 * **Wie (`maengel78f_beispiele`):** Gleichzeitig mit der Veröffentlichung, beim Firmenbuchgericht, in einem datenextrahierbaren Format, mit den Angaben zur Gesellschaft (Namen, Rechtsträgerkennung, Größenklasse, Wirtschaftszweig, Art der Information, personenbezogene Daten ja oder nein).
-* **Durchsetzung (`aufforderung78h_beispiele`):** Passt das Format nicht, fordert das Gericht auf; nach vier Wochen ab Zustellung folgen Zwangsstrafen nach § 24 FBG.
+* **Durchsetzung (`aufforderung78h_nur_format_und_metadaten`):** Nur wenn Format, Metadaten oder die näheren Vorgaben nicht passen, fordert das Gericht auf; verspätet oder am falschen Ort allein genügt dafür nicht. Nach vier Wochen ab Zustellung folgt das Vorgehen nach § 24 FBG.
 
 **Annahmen:** (1) Die Fristberechnung der vier Wochen folgt `UGB.UeberwachungUebermittlungspflicht` (gleicher Aufbau: ‚binnen vier Wochen nach Zustellung der Aufforderung‘); die Zwangsstrafe selbst richtet sich nach § 24 FBG.
 
@@ -133,6 +131,8 @@ inductive Mangel78f where
   | artDerInformation
   /-- Angabe zu personenbezogenen Daten fehlt. -/
   | angabePersonenbezug
+  /-- Vorgaben delegierter Rechtsakte oder einer Verordnung nach § 78f Abs 4 sind nicht eingehalten. -/
+  | vorgaben
   deriving DecidableEq, Repr
 
 /-- Eine Übermittlung. -/
@@ -149,6 +149,8 @@ structure Uebermittlung78f where
   wirtschaftszweig : Bool
   artDerInformation : Bool
   angabePersonenbezug : Bool
+  /-- Den delegierten Rechtsakten und Verordnungen nach § 78f Abs 4 entsprochen (§ 78h Abs 2 Satz 1). -/
+  entsprichtVorgaben : Bool
   deriving DecidableEq, Repr
 
 /-- Erfüllt das Format § 78f Abs 2? Datenextrahierbar, oder, wenn vorgeschrieben, maschinenlesbar. -/
@@ -176,17 +178,25 @@ def maengel78f (veroeffentlichung : Datum) (u : Uebermittlung78f) : Option (List
      ++ (if u.groessenklasse then [] else [.groessenklasse])
      ++ (if u.wirtschaftszweig then [] else [.wirtschaftszweig])
      ++ (if u.artDerInformation then [] else [.artDerInformation])
-     ++ (if u.angabePersonenbezug then [] else [.angabePersonenbezug]))
+     ++ (if u.angabePersonenbezug then [] else [.angabePersonenbezug])
+     ++ (if u.entsprichtVorgaben then [] else [.vorgaben]))
+
+/-- Gehört der Mangel zu den in § 78h Abs 2 Satz 1 genannten Vorschriften (§ 78f Abs 2 und 3, delegierte Rechtsakte und Verordnungen nach Abs 4)?
+    Gleichzeitigkeit und Einreichungsstelle stehen in § 78f Abs 1 und gehören nicht dazu. -/
+def aufforderungsgrund78h : Mangel78f → Bool
+  | .nichtGleichzeitig | .falscheStelle => false
+  | _ => true
 
 /-- **§ 78f Abs 1 Schlussteil Satz 2:** Die Informationen kommen nicht in die Urkundensammlung.
     * @key p78f/abs1/s1/satz2 -/
 def inUrkundensammlung78f (veroeffentlichung : Datum) : Option Bool := giltAn veroeffentlichung false
 
-/-- **§ 78h Abs 1 und Abs 2 Satz 1:** Entsprechen die Unterlagen Format und Metadaten nicht, ist der Vorstand aufzufordern (Bauart wie § 281c UGB).
+/-- **§ 78h Abs 1 und Abs 2 Satz 1:** Entsprechen die Unterlagen nicht § 78f Abs 2 und 3 samt delegierten Rechtsakten und Verordnungen nach Abs 4, ist
+    der Vorstand aufzufordern (Bauart wie § 281c UGB). Mängel nach Abs 1 lösen die Aufforderung nicht aus.
     * @key p78h/abs1
     * @key p78h/abs2/satz1 -/
 def aufzufordern78h (veroeffentlichung : Datum) (u : Uebermittlung78f) : Option Bool :=
-  (maengel78f veroeffentlichung u).map (fun l => aufzufordern l.isEmpty)
+  (maengel78f veroeffentlichung u).map (fun l => aufzufordern (l.filter aufforderungsgrund78h).isEmpty)
 
 /-- **§ 78h Abs 2 Satz 1:** Ende der Frist von vier Wochen nach Zustellung der Aufforderung.
     * @key p78h/abs2/satz1 -/
@@ -215,7 +225,7 @@ theorem unterlagen78f_beispiele :
     uebermittlungspflicht78f ⟨2030, 3, 1⟩ false .verguetungsbericht = some .nichtGeregelt ∧
     inUrkundensammlung78f ⟨2030, 3, 1⟩ = some false := by decide
 
-private def vollstaendig : Uebermittlung78f := ⟨true, true, true, false, false, true, true, true, true, true, true⟩
+private def vollstaendig : Uebermittlung78f := ⟨true, true, true, false, false, true, true, true, true, true, true, true⟩
 
 /-- Jede Angabe fehlt einmal; das Format richtet sich nach der Vorschrift. -/
 theorem maengel78f_beispiele :
@@ -238,5 +248,13 @@ theorem aufforderung78h_beispiele :
     zwangsverfahren78h ⟨2030, 3, 1⟩ ⟨2030, 4, 1⟩ ⟨2030, 4, 29⟩ false = some .nein ∧
     zwangsverfahren78h ⟨2030, 3, 1⟩ ⟨2030, 4, 1⟩ ⟨2030, 5, 30⟩ false = some .ja ∧
     zwangsverfahren78h ⟨2030, 3, 1⟩ ⟨2030, 4, 1⟩ ⟨2030, 5, 30⟩ true = some .nein := by decide
+
+/-- Aufforderung nur für Format, Metadaten und Vorgaben: Ein Verstoß allein gegen § 78f Abs 1 (nicht gleichzeitig, falsche Stelle) löst sie nicht aus. -/
+theorem aufforderung78h_nur_format_und_metadaten :
+    aufzufordern78h ⟨2030, 3, 1⟩ { vollstaendig with gleichzeitig := false } = some false ∧
+    aufzufordern78h ⟨2030, 3, 1⟩ { vollstaendig with beimFirmenbuchgericht := false } = some false ∧
+    aufzufordern78h ⟨2030, 3, 1⟩ { vollstaendig with namen := false } = some true ∧
+    aufzufordern78h ⟨2030, 3, 1⟩ { vollstaendig with entsprichtVorgaben := false } = some true ∧
+    maengel78f ⟨2030, 3, 1⟩ { vollstaendig with entsprichtVorgaben := false } = some [.vorgaben] := by decide
 
 end AustrianLawLean.AktG.ZugangsportalVorstand

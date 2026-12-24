@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.AktG.FormKonzern
 
 /-!
 # Aktiengesellschaft: Bezüge des Vorstands, Vergütungspolitik und Vergütungsbericht (§§ 78, 78a bis 78e AktG)
@@ -81,19 +82,17 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, Rechtssätze je ‚AktG §N‘
 
 ## Spannungen
 
-### `kmu78d`: kleine und mittlere Unternehmen
-
-§ 221 Abs 3 UGB lässt Unternehmen von öffentlichem Interesse, zu denen börsennotierte zählen, als große gelten. § 78d Abs 2 verweist aber nur auf § 221 Abs 1 und 2 UGB,
-und bei Berücksichtigung des Abs 3 hätte er für die AG mit Vergütungsbericht (börsennotiert) keinen Anwendungsbereich. `kmu78d` rechnet deshalb nur nach den Abs 1 und 2.
-
-### `zahlungZulaessig78b`: abgelehnt, aber vorgelegt
-
-Bezahlt werden darf nach einer Vergütungspolitik, die zur Abstimmung ‚vorgelegt wurde‘, nicht nur nach einer angenommenen. Auch eine abgelehnte Politik trägt deshalb, bis die überprüfte vorgelegt ist (§ 78b Abs 2 Satz 2).
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 221 Abs 3 UGB lässt Unternehmen von öffentlichem Interesse, zu denen börsennotierte zählen, als große gelten. § 78d Abs 2 verweist aber nur auf § 221 Abs 1 und 2 UGB, und bei Berücksichtigung des Abs 3 hätte er für die AG mit Vergütungsbericht keinen Anwendungsbereich. `kmu78d` rechnet deshalb nur nach den Abs 1 und 2.
+* Bezahlt werden darf nach einer Vergütungspolitik, die zur Abstimmung ‚vorgelegt wurde‘, nicht nur nach einer angenommenen. Auch eine abgelehnte Politik trägt deshalb, bis die überprüfte vorgelegt ist (`zahlungZulaessig78b`, § 78b Abs 2 Satz 2).
+* § 78 Abs 1 Satz 2 lässt die Grundsätze für Ruhegehälter ‚sinngemäß‘ gelten: ob dann auch langfristige Verhaltensanreize zu setzen sind, bleibt offen (`angemessen78`, `angemessen78_versorgung_lesarten`).
 
 ## Befunde
 
 * **Angemessenheit (`angemessen78_beispiele`):** Der Aufsichtsrat muss auf ein angemessenes Verhältnis zu Aufgaben, Lage der Gesellschaft und üblicher Vergütung achten und langfristige Anreize setzen. Ob das erfüllt ist, ist eine Wertung.
 * **Deckel bei Insolvenz (`insolvenz78_beispiele`):** Löst die insolvente Gesellschaft den Vertrag, gibt es Schadenersatz höchstens für zwei Jahre. Wer 10 000 Euro im Monat verdient und noch drei Jahre Vertrag hat, kommt auf 240 000 Euro, nicht auf 360 000.
+* **Erlaubte Abweichung (`abweichung78b_erlaubt`):** Entspricht die Zahlung der Politik nicht, ist sie trotzdem nicht verboten, wenn die Politik eine vorübergehende Abweichung unter außergewöhnlichen Umständen vorsieht und sie vorliegt.
+* **Nur börsennotierte (`nicht_boersennotiert_78a_bis_e`):** Die Regeln zu Vergütungspolitik und Vergütungsbericht gelten nur für börsennotierte Gesellschaften; für andere sagen sie nichts.
 * **Spätestens jedes vierte Jahr (`politik78b_beispiele`):** Die Vergütungspolitik muss die Hauptversammlung mindestens jedes vierte Geschäftsjahr und bei wesentlichen Änderungen abstimmen. Nach einer Abstimmung 2021 ist 2025 das letzte Jahr.
 * **Nur eine Empfehlung (`abstimmung78b_empfehlend`):** Die Abstimmung bindet nicht und kann nicht angefochten werden. Lehnt die Versammlung ab, muss die Gesellschaft beim nächsten Mal eine überarbeitete Politik vorlegen.
 * **Veröffentlichung (`frist78b_beispiele`):** Bis zum zweiten Werktag nach der Hauptversammlung; Samstag, Sonntag und Feiertage zählen nicht.
@@ -101,7 +100,8 @@ Bezahlt werden darf nach einer Vergütungspolitik, die zur Abstimmung ‚vorgele
 * **Kleine und mittlere (`vorlage78d_beispiele`):** Sie dürfen den Bericht statt zur Abstimmung als eigenen Tagesordnungspunkt zur Diskussion stellen.
 
 **Annahmen:** (1) Beträge in Cent. (2) ‚Mindestens in jedem vierten Geschäftsjahr‘: nach einer Abstimmung im Geschäftsjahr j ist spätestens im Jahr j+4 abzustimmen. (3) Die Erstanwendung (§ 262 Abs 41 AktRÄG 2019) wird an den Beginn des Geschäftsjahrs der Hauptversammlung geknüpft: Politik ab Geschäftsjahren, die nach dem 10. Juni 2019 beginnen, Bericht ein Jahr später (Geschäftsjahre zu zwölf Monaten).
-(4) Werktag nach § 13 Abs 6 AktG: nicht Samstag, Sonntag, gesetzlicher Feiertag.
+(4) Werktag (`AktG.FormKonzern.werktag13`): § 13 Abs 6 sagt nur, dass der Samstag kein Werktag ist; dass auch Sonn- und Feiertage keine sind, ist eine Annahme.
+(5) Die §§ 78a bis 78e gelten für börsennotierte Gesellschaften (§ 78a Abs 1, § 78c Abs 1); bei anderen ist das Ergebnis `nichtGeregelt` bzw. `none` (‚nicht geregelt‘).
 
 ## Nicht modelliert
 
@@ -109,12 +109,18 @@ Bezahlt werden darf nach einer Vergütungspolitik, die zur Abstimmung ‚vorgele
 * Ab 10. Jänner 2030 entfällt § 78e Abs 3 (§ 262 Abs 49).
 * @nicht-modelliert p262/abs1-2: Übrige Inkrafttretens- und Übergangsregeln des § 262, die nicht zu diesem Paket (§§ 66a–95) gehören oder dort nicht gerechnet werden.
 * @nicht-modelliert p262/abs5-13: Übrige Inkrafttretens- und Übergangsregeln des § 262, die nicht zu diesem Paket (§§ 66a–95) gehören oder dort nicht gerechnet werden.
-* @nicht-modelliert p262/abs14: Aus diesen Regeln gehen nur die Anwendungstage als Stichtage in die Funktionen dieses Pakets ein; die Sätze selbst sind nicht als eigene Funktionen gerechnet.
-* @nicht-modelliert p262/abs15-29: Übrige Inkrafttretens- und Übergangsregeln des § 262, die nicht zu diesem Paket (§§ 66a–95) gehören oder dort nicht gerechnet werden.
+* @nicht-modelliert p262/abs14: Stichtage zu § 92 Abs 4a und § 95 Abs 5 Z 13 (Verträge nach dem 31. Mai 2008); nur als Stichtage verwendet.
+* @nicht-modelliert p262/abs15: Inkrafttreten des Aktienrechts-Änderungsgesetzes 2009, unter anderem für §§ 67, 87, 95 Abs 5; nur als Fassungsbeginn verwendet.
+* @nicht-modelliert p262/abs16-22: Übrige Inkrafttretens- und Übergangsregeln, die dieses Paket nicht rechnet.
+* @nicht-modelliert p262/abs23: Inkrafttreten des Gesellschaftsrechts-Änderungsgesetzes 2011 (1. August 2011), unter anderem §§ 67, 68, 69, 87 Abs 6; nur als Fassungsbeginn verwendet.
+* @nicht-modelliert p262/abs24-29: Übergang zu den Inhaberaktien (Abs 29 siehe `AktG.ErwerbFinanzierung`; Abs 28 und 33 rechnet `AktG.Inhaberaktien`).
 * @nicht-modelliert p262/abs31: Aus diesen Regeln gehen nur die Anwendungstage als Stichtage in die Funktionen dieses Pakets ein; die Sätze selbst sind nicht als eigene Funktionen gerechnet.
 * @nicht-modelliert p262/abs32-33: Übrige Inkrafttretens- und Übergangsregeln des § 262, die nicht zu diesem Paket (§§ 66a–95) gehören oder dort nicht gerechnet werden.
-* @nicht-modelliert p262/abs34: Aus diesen Regeln gehen nur die Anwendungstage als Stichtage in die Funktionen dieses Pakets ein; die Sätze selbst sind nicht als eigene Funktionen gerechnet.
-* @nicht-modelliert p262/abs35-40: Übrige Inkrafttretens- und Übergangsregeln des § 262, die nicht zu diesem Paket (§§ 66a–95) gehören oder dort nicht gerechnet werden.
+* @nicht-modelliert p262/abs34: Stichtag des § 79: erstmals für Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen; `AktG.VorstandPflichten` rechnet das als Eingabe.
+* @nicht-modelliert p262/abs35-37: Übrige Inkrafttretens- und Übergangsregeln, die dieses Paket nicht rechnet.
+* @nicht-modelliert p262/abs38: Stichtage zu § 86 Abs 7 bis 9 (§ 86 steht in `AktG.Grundzuege`).
+* @nicht-modelliert p262/abs39: Inkrafttreten unter anderem des § 95 Abs 5 am 3. Jänner 2018; nur als Fassungsbeginn verwendet.
+* @nicht-modelliert p262/abs40: Übrige Inkrafttretens- und Übergangsregeln, die dieses Paket nicht rechnet.
 * @nicht-modelliert p262/abs41: Aus diesen Regeln gehen nur die Anwendungstage als Stichtage in die Funktionen dieses Pakets ein; die Sätze selbst sind nicht als eigene Funktionen gerechnet.
 * @nicht-modelliert p262/abs42-48: Übrige Inkrafttretens- und Übergangsregeln des § 262, die nicht zu diesem Paket (§§ 66a–95) gehören oder dort nicht gerechnet werden.
 * @nicht-modelliert p262/abs49: Aus diesen Regeln gehen nur die Anwendungstage als Stichtage in die Funktionen dieses Pakets ein; die Sätze selbst sind nicht als eigene Funktionen gerechnet.
@@ -133,14 +139,18 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.AktG.ErwerbFinanzierung (giltAb)
-open AustrianLawLean.Grundlagen.Fristende (argKalender anerkannterFeiertag verschiebeP)
-open AustrianLawLean.AVG.Fristen (Tag wtNr)
+open AustrianLawLean.Grundlagen.Fristende (argKalender verschiebeP)
+open AustrianLawLean.AktG.FormKonzern (werktag13)
+open AustrianLawLean.AVG.Fristen (Tag)
 
 /-- Beginn der gelesenen Fassung des § 78 (2. Stabilitätsgesetz 2012). -/
 def beginn78 : Datum := ⟨2012, 7, 1⟩
 
 /-- Beginn der §§ 78a bis 78e (AktRÄG 2019). -/
 def beginn78a : Datum := ⟨2019, 6, 10⟩
+
+/-- Die §§ 78a bis 78e regeln nur die börsennotierte Gesellschaft; für andere gibt es keine Antwort (nicht geregelt). -/
+def nurBoersennotiert {α : Type} (boersennotiert : Bool) (x : Option α) : Option α := if boersennotiert then x else none
 
 /-! ## Grundsätze für die Bezüge (§ 78) -/
 
@@ -164,8 +174,8 @@ structure Massstab78 where
   langfristigeAnreize : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 78 Abs 1:** Der Aufsichtsrat hat für ein angemessenes Verhältnis zu sorgen; für Versorgungsleistungen gilt dies sinngemäß (die langfristigen
-    Anreize, die bei Ruhegehältern nicht passen, sind dort nicht verlangt). Gilt für Vereinbarungen nach dem 31. August 2012 (§ 262 Abs 31); ältere
+/-- **§ 78 Abs 1:** Der Aufsichtsrat hat für ein angemessenes Verhältnis zu sorgen; für Versorgungsleistungen gilt dies sinngemäß. Ob dabei auch die
+    langfristigen Anreize zu setzen sind, sagt das Wort ‚sinngemäß‘ nicht: Gehen die zwei Lesarten auseinander, `offen`. Gilt für Vereinbarungen nach dem 31. August 2012 (§ 262 Abs 31); ältere
     Vereinbarungen: `none`.
     * @key p78/abs1/satz1
     * @key p78/abs1/satz2 -/
@@ -175,7 +185,9 @@ def angemessen78 (tag vereinbartAm : Datum) (art : Leistung78) (m : Massstab78) 
     (let grund := Wertung.und m.zuAufgabenUndLeistungen (Wertung.und m.zurLage m.zurUeblichenVerguetung)
      match art with
      | .gesamtbezuege => Wertung.und grund m.langfristigeAnreize
-     | .versorgung => grund)
+     | .versorgung =>
+       let mitAnreizen := Wertung.und grund m.langfristigeAnreize
+       if mitAnreizen = grund then grund else .offen)
 
 /-- Die Grenze des Schadenersatzes. -/
 inductive Grenze78 where
@@ -265,12 +277,13 @@ def fehlendeAngaben78a (tag : Datum) (l : Lage78a) (vorhanden : List Angabe78a) 
 
 /-- **§ 78a Abs 8:** Vorübergehend abweichen darf die Gesellschaft, wenn die Politik Vorgehen und abweichbare Teile festlegt, der abweichende Teil
     darunter ist und außergewöhnliche Umstände vorliegen, nämlich die Abweichung für die langfristige Entwicklung oder die Rentabilität notwendig ist
-    (Wertung).
+    (Wertung). Nur börsennotiert, sonst `nichtGeregelt`.
     * @key p78a/abs8/satz1
     * @key p78a/abs8/satz2 -/
-def abweichungZulaessig78a (tag : Datum) (vorgehenBeschrieben teilFestgelegt voruebergehend : Bool) (notwendigFuerEntwicklungOderRentabilitaet : Wertung) : Option Ausgang :=
+def abweichungZulaessig78a (tag : Datum) (boersennotiert : Bool) (vorgehenBeschrieben teilFestgelegt voruebergehend : Bool) (notwendigFuerEntwicklungOderRentabilitaet : Wertung) : Option Ausgang :=
   giltAb beginn78a tag
-    (if !(vorgehenBeschrieben && teilFestgelegt && voruebergehend) then .ausgeschlossen
+    (if !boersennotiert then .nichtGeregelt
+     else if !(vorgehenBeschrieben && teilFestgelegt && voruebergehend) then .ausgeschlossen
      else match notwendigFuerEntwicklungOderRentabilitaet with
       | .ja => .besteht
       | .nein => .ausgeschlossen
@@ -280,10 +293,10 @@ def abweichungZulaessig78a (tag : Datum) (vorgehenBeschrieben teilFestgelegt vor
 
 /-- **§ 78b Abs 1 Satz 1:** Ist im Geschäftsjahr `jahr` (begonnen am `gjBeginn`) abzustimmen? Bei wesentlicher Änderung sofort, sonst spätestens im
     vierten Geschäftsjahr nach der letzten Abstimmung; ohne frühere Abstimmung mit der ersten Anwendung. Vor dem ersten Geschäftsjahr, das nach dem
-    10. Juni 2019 beginnt, `none`.
+    10. Juni 2019 beginnt, und bei nicht börsennotierten Gesellschaften `none`.
     * @key p78b/abs1/satz1 -/
-def abstimmungFaellig78b (gjBeginn : Datum) (letzteAbstimmungJahr : Option Nat) (wesentlicheAenderung : Wertung) : Option Wertung :=
-  if !Datum.lt beginn78a gjBeginn then none
+def abstimmungFaellig78b (boersennotiert : Bool) (gjBeginn : Datum) (letzteAbstimmungJahr : Option Nat) (wesentlicheAenderung : Wertung) : Option Wertung :=
+  if !boersennotiert || !Datum.lt beginn78a gjBeginn then none
   else some
     (match letzteAbstimmungJahr with
      | none => .ja
@@ -304,25 +317,33 @@ structure Wirkung78b where
     * @key p78b/abs1/satz2
     * @key p78b/abs1/satz3
     * @key p78b/abs2/satz2 -/
-def wirkung78b (tag : Datum) (angenommen : Bool) : Option Wirkung78b :=
-  giltAb beginn78a tag ⟨false, false, !angenommen⟩
+def wirkung78b (tag : Datum) (boersennotiert angenommen : Bool) : Option Wirkung78b :=
+  nurBoersennotiert boersennotiert (giltAb beginn78a tag ⟨false, false, !angenommen⟩)
 
-/-- **§ 78b Abs 2 Satz 1:** Entlohnt werden darf nur nach einer Politik, die der Hauptversammlung zur Abstimmung vorgelegt wurde, und entsprechend ihr
-    (auch nach einer abgelehnten, siehe Spannungen).
+/-- **§ 78b Abs 2 Satz 1 mit § 78a Abs 8:** Entlohnt werden darf nur nach einer Politik, die der Hauptversammlung zur Abstimmung vorgelegt wurde, und
+    entsprechend ihr (auch nach einer abgelehnten, siehe Wortlautfragen). Abweichen darf die Gesellschaft nur nach `abweichungZulaessig78a`: Ist die
+    Abweichung zulässig, steht § 78b Abs 2 nicht entgegen (`nichtGeregelt`). Nicht börsennotiert: `nichtGeregelt`.
     * @key p78b/abs2/satz1 -/
-def zahlungZulaessig78b (tag : Datum) (vorgelegt entsprichtPolitik : Bool) : Option Ausgang :=
-  giltAb beginn78a tag (if vorgelegt && entsprichtPolitik then .nichtGeregelt else .ausgeschlossen)
+def zahlungZulaessig78b (tag : Datum) (boersennotiert vorgelegt entsprichtPolitik vorgehenBeschrieben teilFestgelegt voruebergehend : Bool)
+    (notwendigFuerEntwicklungOderRentabilitaet : Wertung) : Option Ausgang :=
+  (abweichungZulaessig78a tag boersennotiert vorgehenBeschrieben teilFestgelegt voruebergehend notwendigFuerEntwicklungOderRentabilitaet).map
+    (fun abweichung =>
+      if !boersennotiert then .nichtGeregelt
+      else if !vorgelegt then .ausgeschlossen
+      else if entsprichtPolitik then .nichtGeregelt
+      else match abweichung with
+        | .besteht => .nichtGeregelt
+        | .offen => .offen
+        | _ => .ausgeschlossen)
 
-/-- Ist `t` ein Werktag (§ 13 Abs 6): nicht Samstag, Sonntag oder gesetzlicher Feiertag. -/
-def werktag78b (t : Tag) : Bool := decide (wtNr t < 5) && !anerkannterFeiertag argKalender t
-
-/-- Der erste Werktag nach `t`. -/
-def naechsterWerktag78b (t : Tag) : Tag := verschiebeP (fun u => !werktag78b u) 10 (t + 1)
-
-/-- **§ 78b Abs 3:** Spätester Tag der Veröffentlichung: der zweite Werktag nach der Hauptversammlung (Tage vor 2000 sind nicht zählbar: `none`).
+/-- **§ 78b Abs 3:** Spätester Tag der Veröffentlichung: der zweite Werktag nach der Hauptversammlung (`AktG.FormKonzern.werktag13`; Tage vor
+    2000 sind nicht zählbar: `none`). Nur börsennotiert.
     * @key p78b/abs3 -/
-def veroeffentlichungsfrist78b (hauptversammlung : Datum) : Option Datum :=
-  giltAb beginn78a hauptversammlung (Datum.ofTag (naechsterWerktag78b (naechsterWerktag78b hauptversammlung.toTag)))
+def veroeffentlichungsfrist78b (boersennotiert : Bool) (hauptversammlung : Datum) : Option Datum :=
+  let keinWerktag : Tag → Bool := fun t => werktag13 argKalender (Datum.ofTag t) != some true
+  let naechster : Tag → Tag := fun t => verschiebeP keinWerktag 10 (t + 1)
+  nurBoersennotiert boersennotiert
+    (giltAb beginn78a hauptversammlung (Datum.ofTag (naechster (naechster hauptversammlung.toTag))))
 
 /-- Was bei der Veröffentlichung fehlen kann. -/
 inductive Mangel78b where
@@ -340,6 +361,7 @@ inductive Mangel78b where
 
 /-- Eine Veröffentlichung der Politik. -/
 structure Veroeffentlichung78b where
+  boersennotiert : Bool
   hauptversammlung : Datum
   veroeffentlichtAm : Datum
   mitDatumUndErgebnis : Bool
@@ -351,7 +373,7 @@ structure Veroeffentlichung78b where
 /-- **§ 78b Abs 3:** Mängel der Veröffentlichung.
     * @key p78b/abs3 -/
 def maengelVeroeffentlichung78b (v : Veroeffentlichung78b) : Option (List Mangel78b) :=
-  (veroeffentlichungsfrist78b v.hauptversammlung).map (fun frist =>
+  (veroeffentlichungsfrist78b v.boersennotiert v.hauptversammlung).map (fun frist =>
     (if Datum.lt frist v.veroeffentlichtAm then [.verspaetet] else [])
     ++ (if v.mitDatumUndErgebnis then [] else [.ohneDatumOderErgebnis])
     ++ (if v.eingetrageneSeite then [] else [.falscheStelle])
@@ -364,8 +386,8 @@ def maengelVeroeffentlichung78b (v : Veroeffentlichung78b) : Option (List Mangel
 inductive Angabe78c where
   /-- Bericht selbst, klar und verständlich (Abs 1 Satz 1). -/
   | bericht
-  /-- Überblick auch über ehemalige Mitglieder und alle Vorteile (Abs 1 Satz 2). -/
-  | ehemaligeUndVorteile
+  /-- Überblick über die Vergütung der aktuellen und ehemaligen Mitglieder samt aller Vorteile (Abs 1 Satz 2). -/
+  | ueberblick
   /-- Gesamtvergütung nach Bestandteilen und Anteilen, Erläuterung (Abs 2 Z 1). -/
   | gesamtverguetung
   /-- Jährliche Veränderung der Vergütung, des Erfolgs und der Löhne über fünf Jahre (Abs 2 Z 2). -/
@@ -380,10 +402,9 @@ inductive Angabe78c where
   | abweichungen
   deriving DecidableEq, Repr
 
-/-- Verlangt werden die Angaben Z 1 und Z 2 immer; Z 3 bis Z 6 gegebenenfalls, ehemalige Mitglieder, wenn es sie gibt. -/
-def verlangt78c (ehemaligeOderVorteile ausVerbundenen aktien rueckforderungMoeglich abweichungGab : Bool) : List Angabe78c :=
-  [.bericht, .gesamtverguetung, .fuenfjahresvergleich]
-  ++ (if ehemaligeOderVorteile then [.ehemaligeUndVorteile] else [])
+/-- Verlangt werden der Bericht, der Überblick (Abs 1 Satz 2) und die Angaben Z 1 und Z 2 immer; Z 3 bis Z 6 gegebenenfalls. -/
+def verlangt78c (ausVerbundenen aktien rueckforderungMoeglich abweichungGab : Bool) : List Angabe78c :=
+  [.bericht, .ueberblick, .gesamtverguetung, .fuenfjahresvergleich]
   ++ (if ausVerbundenen then [.verbundeneUnternehmen] else [])
   ++ (if aktien then [.aktienOptionen] else [])
   ++ (if rueckforderungMoeglich then [.rueckforderung] else [])
@@ -399,11 +420,11 @@ def verlangt78c (ehemaligeOderVorteile ausVerbundenen aktien rueckforderungMoegl
     * @key p78c/abs2/z4
     * @key p78c/abs2/z5
     * @key p78c/abs2/z6 -/
-def fehlendeAngaben78c (tag : Datum) (boersennotiert : Bool) (ehemaligeOderVorteile ausVerbundenen aktien rueckforderungMoeglich abweichungGab : Bool)
+def fehlendeAngaben78c (tag : Datum) (boersennotiert : Bool) (ausVerbundenen aktien rueckforderungMoeglich abweichungGab : Bool)
     (vorhanden : List Angabe78c) : Option (List Angabe78c) :=
   giltAb beginn78a tag
     (if !boersennotiert then []
-     else (verlangt78c ehemaligeOderVorteile ausVerbundenen aktien rueckforderungMoeglich abweichungGab).filter (fun a => !vorhanden.contains a))
+     else (verlangt78c ausVerbundenen aktien rueckforderungMoeglich abweichungGab).filter (fun a => !vorhanden.contains a))
 
 /-- Art der Daten über ein Vorstandsmitglied. -/
 inductive Datenart78c where
@@ -417,27 +438,28 @@ inductive Datenart78c where
 
 /-- **§ 78c Abs 3:** Besondere Kategorien und Daten zur Familiensituation dürfen nicht in den Bericht.
     * @key p78c/abs3 -/
-def datenErlaubt78c (tag : Datum) (art : Datenart78c) : Option Bool :=
-  giltAb beginn78a tag (art == .sonstige)
+def datenErlaubt78c (tag : Datum) (boersennotiert : Bool) (art : Datenart78c) : Option Bool :=
+  nurBoersennotiert boersennotiert (giltAb beginn78a tag (art == .sonstige))
 
 /-- **§ 78c Abs 4 Satz 2:** Nach zehn Jahren ab Veröffentlichung dürfen die personenbezogenen Daten nicht mehr öffentlich zugänglich sein, außer ein
     sektorspezifischer Rechtsakt der EU verlangt länger (`laengereFristBis`).
     * @key p78c/abs4/satz2 -/
-def datenNochOeffentlich78c (tag veroeffentlichtAm : Datum) (laengereFristBis : Option Datum) : Option Bool :=
+def datenNochOeffentlich78c (tag veroeffentlichtAm : Datum) (boersennotiert : Bool) (laengereFristBis : Option Datum) : Option Bool :=
   let ende := veroeffentlichtAm.plusJahre 10
-  giltAb beginn78a tag
+  nurBoersennotiert boersennotiert (giltAb beginn78a tag
     (match laengereFristBis with
      | some b => !Datum.lt (if Datum.lt ende b then b else ende) tag
-     | none => !Datum.lt ende tag)
+     | none => !Datum.lt ende tag))
 
 /-- **§ 78d Abs 1 Satz 1 und Abs 2 Satz 1:** Ist die Art der Vorlage zulässig? Abstimmung immer; nur Erörterung als eigener Tagesordnungspunkt nur
-    bei kleinen und mittleren Unternehmen. Erstanwendung in Geschäftsjahren nach dem 10. Juni 2020.
+    bei kleinen und mittleren Unternehmen. Erstanwendung in Geschäftsjahren nach dem 10. Juni 2020. Nicht börsennotiert: `nichtGeregelt`.
     * @key p78d/abs1/satz1
     * @key p78d/abs2/satz1 -/
-def vorlage78d (gjBeginn : Datum) (kmu : Bool) (nurEroerterung eigenerTagesordnungspunkt : Bool) : Option Ausgang :=
+def vorlage78d (gjBeginn : Datum) (boersennotiert kmu : Bool) (nurEroerterung eigenerTagesordnungspunkt : Bool) : Option Ausgang :=
   if !Datum.lt ⟨2020, 6, 10⟩ gjBeginn then none
   else some
-    (if !nurEroerterung then .besteht
+    (if !boersennotiert then .nichtGeregelt
+     else if !nurEroerterung then .besteht
      else if kmu && eigenerTagesordnungspunkt then .besteht else .ausgeschlossen)
 
 /-- Ist die Gesellschaft klein oder mittel nach § 221 Abs 1 und 2 UGB? Ohne Abs 3 (öffentliches Interesse), siehe Spannungen. -/
@@ -460,8 +482,8 @@ structure Wirkung78d where
     * @key p78d/abs1/satz3
     * @key p78d/abs1/satz4
     * @key p78d/abs2/satz2 -/
-def wirkung78d (tag : Datum) : Option Wirkung78d :=
-  giltAb beginn78a tag ⟨false, false, true⟩
+def wirkung78d (tag : Datum) (boersennotiert : Bool) : Option Wirkung78d :=
+  nurBoersennotiert boersennotiert (giltAb beginn78a tag ⟨false, false, true⟩)
 
 /-! ## Veröffentlichung des Berichts (§ 78e) -/
 
@@ -479,35 +501,37 @@ inductive Zugang78e where
     Vorstand und Aufsichtsrat mehr enthalten sind.
     * @key p78e/abs1/satz1
     * @key p78e/abs1/satz2 -/
-def zugang78e (tag veroeffentlichtAm : Datum) (vorstandVerlaengert ohnePersonenbezogeneDaten : Bool) : Option Zugang78e :=
-  giltAb beginn78a tag
+def zugang78e (tag veroeffentlichtAm : Datum) (boersennotiert vorstandVerlaengert ohnePersonenbezogeneDaten : Bool) : Option Zugang78e :=
+  nurBoersennotiert boersennotiert (giltAb beginn78a tag
     (if !Datum.lt (veroeffentlichtAm.plusJahre 10) tag then .pflicht
      else if vorstandVerlaengert && ohnePersonenbezogeneDaten then .erlaubt
-     else .nicht)
+     else .nicht))
 
 /-- **§ 78e Abs 3:** Der Bericht ist nicht zum Firmenbuch einzureichen (bis zum 9. Jänner 2030; danach `none`, § 262 Abs 49).
     * @key p78e/abs3 -/
-def zumFirmenbuchEinzureichen78e (tag : Datum) : Option Bool :=
-  if Datum.lt ⟨2030, 1, 9⟩ tag then none else giltAb beginn78a tag false
+def zumFirmenbuchEinzureichen78e (tag : Datum) (boersennotiert : Bool) : Option Bool :=
+  if Datum.lt ⟨2030, 1, 9⟩ tag then none else nurBoersennotiert boersennotiert (giltAb beginn78a tag false)
 
 /-! ## Sätze und Beispiele -/
 
 private def heute : Datum := ⟨2026, 12, 24⟩
 
 /-- Die Abstimmung bindet nie und ist nicht anfechtbar; nur die Ablehnung verlangt eine überprüfte Politik. -/
-theorem abstimmung78b_empfehlend (tag : Datum) (ang : Bool) (w : Wirkung78b) (h : wirkung78b tag ang = some w) :
+theorem abstimmung78b_empfehlend (tag : Datum) (bn ang : Bool) (w : Wirkung78b) (h : wirkung78b tag bn ang = some w) :
     w.bindend = false ∧ w.anfechtbar = false ∧ w.ueberprueftVorzulegen = !ang := by
-  unfold wirkung78b giltAb at h
+  unfold wirkung78b nurBoersennotiert giltAb at h
   split at h
+  · split at h
+    · cases h
+    · cases h; exact ⟨rfl, rfl, rfl⟩
   · cases h
-  · cases h; exact ⟨rfl, rfl, rfl⟩
 
-/-- Angemessenheit: ein Nein genügt, offen bleibt offen, bei Versorgung zählen die Anreize nicht, ältere Vereinbarungen ohne Antwort. -/
+/-- Angemessenheit: ein Nein genügt, offen bleibt offen, ältere Vereinbarungen ohne Antwort. -/
 theorem angemessen78_beispiele :
     angemessen78 heute ⟨2020, 1, 1⟩ .gesamtbezuege ⟨.ja, .ja, .ja, .ja⟩ = some .ja ∧
     angemessen78 heute ⟨2020, 1, 1⟩ .gesamtbezuege ⟨.ja, .nein, .ja, .ja⟩ = some .nein ∧
     angemessen78 heute ⟨2020, 1, 1⟩ .gesamtbezuege ⟨.ja, .ja, .ja, .nein⟩ = some .nein ∧
-    angemessen78 heute ⟨2020, 1, 1⟩ .versorgung ⟨.ja, .ja, .ja, .nein⟩ = some .ja ∧
+    angemessen78 heute ⟨2020, 1, 1⟩ .versorgung ⟨.ja, .ja, .ja, .nein⟩ = some .offen ∧
     angemessen78 heute ⟨2020, 1, 1⟩ .gesamtbezuege ⟨.ja, .ja, .offen, .ja⟩ = some .offen ∧
     angemessen78 heute ⟨2012, 8, 31⟩ .gesamtbezuege ⟨.ja, .ja, .ja, .ja⟩ = none ∧
     angemessen78 heute ⟨2012, 9, 1⟩ .gesamtbezuege ⟨.ja, .ja, .ja, .ja⟩ = some .ja ∧
@@ -530,66 +554,66 @@ theorem inhalt78a_beispiele :
       some [.kriterien, .kriterienMethode, .wartefristenRueckforderung] ∧
     fehlendeAngaben78a heute ⟨true, false, true, true, true⟩ [.politik, .strategie, .bestandteile, .arbeitnehmerbedingungen, .vertragsbedingungen, .verfahren] =
       some [.aktienFristen, .ausschuss, .aenderungen] ∧
-    abweichungZulaessig78a heute true true true .ja = some .besteht ∧
-    abweichungZulaessig78a heute false true true .ja = some .ausgeschlossen ∧
-    abweichungZulaessig78a heute true false true .ja = some .ausgeschlossen ∧
-    abweichungZulaessig78a heute true true false .ja = some .ausgeschlossen ∧
-    abweichungZulaessig78a heute true true true .nein = some .ausgeschlossen ∧
-    abweichungZulaessig78a heute true true true .offen = some .offen := by decide
+    abweichungZulaessig78a heute true true true true .ja = some .besteht ∧
+    abweichungZulaessig78a heute true false true true .ja = some .ausgeschlossen ∧
+    abweichungZulaessig78a heute true true false true .ja = some .ausgeschlossen ∧
+    abweichungZulaessig78a heute true true true false .ja = some .ausgeschlossen ∧
+    abweichungZulaessig78a heute true true true true .nein = some .ausgeschlossen ∧
+    abweichungZulaessig78a heute true true true true .offen = some .offen := by decide
 
 /-- Alle vier Jahre: 2021 zuletzt, 2024 noch nicht, 2025 fällig; wesentliche Änderung sofort. -/
 theorem politik78b_beispiele :
-    abstimmungFaellig78b ⟨2024, 1, 1⟩ (some 2021) .nein = some .nein ∧
-    abstimmungFaellig78b ⟨2025, 1, 1⟩ (some 2021) .nein = some .ja ∧
-    abstimmungFaellig78b ⟨2026, 1, 1⟩ (some 2021) .nein = some .ja ∧
-    abstimmungFaellig78b ⟨2023, 1, 1⟩ (some 2021) .ja = some .ja ∧
-    abstimmungFaellig78b ⟨2023, 1, 1⟩ (some 2021) .offen = some .offen ∧
-    abstimmungFaellig78b ⟨2020, 1, 1⟩ none .nein = some .ja ∧
-    abstimmungFaellig78b ⟨2019, 1, 1⟩ none .nein = none ∧
-    zahlungZulaessig78b heute true true = some .nichtGeregelt ∧
-    zahlungZulaessig78b heute false true = some .ausgeschlossen ∧
-    zahlungZulaessig78b heute true false = some .ausgeschlossen := by decide
+    abstimmungFaellig78b true ⟨2024, 1, 1⟩ (some 2021) .nein = some .nein ∧
+    abstimmungFaellig78b true ⟨2025, 1, 1⟩ (some 2021) .nein = some .ja ∧
+    abstimmungFaellig78b true ⟨2026, 1, 1⟩ (some 2021) .nein = some .ja ∧
+    abstimmungFaellig78b true ⟨2023, 1, 1⟩ (some 2021) .ja = some .ja ∧
+    abstimmungFaellig78b true ⟨2023, 1, 1⟩ (some 2021) .offen = some .offen ∧
+    abstimmungFaellig78b true ⟨2020, 1, 1⟩ none .nein = some .ja ∧
+    abstimmungFaellig78b true ⟨2019, 1, 1⟩ none .nein = none ∧
+    zahlungZulaessig78b heute true true true false false false .nein = some .nichtGeregelt ∧
+    zahlungZulaessig78b heute true false true true true true .ja = some .ausgeschlossen ∧
+    zahlungZulaessig78b heute true true false false false false .nein = some .ausgeschlossen := by decide
 
 set_option maxRecDepth 40000 in
 /-- Zweiter Werktag: Hauptversammlung an einem Freitag (Samstag, Sonntag zählen nicht), vor Weihnachten, an einem Mittwoch. -/
 theorem frist78b_beispiele :
-    veroeffentlichungsfrist78b ⟨2026, 5, 22⟩ = some ⟨2026, 5, 27⟩ ∧
-    veroeffentlichungsfrist78b ⟨2026, 12, 23⟩ = some ⟨2026, 12, 28⟩ ∧
-    veroeffentlichungsfrist78b ⟨2026, 6, 10⟩ = some ⟨2026, 6, 12⟩ ∧
-    maengelVeroeffentlichung78b ⟨⟨2026, 6, 10⟩, ⟨2026, 6, 12⟩, true, true, true, true⟩ = some [] ∧
-    maengelVeroeffentlichung78b ⟨⟨2026, 6, 10⟩, ⟨2026, 6, 15⟩, false, false, false, false⟩ =
+    veroeffentlichungsfrist78b true ⟨2026, 5, 22⟩ = some ⟨2026, 5, 27⟩ ∧
+    veroeffentlichungsfrist78b true ⟨2026, 12, 23⟩ = some ⟨2026, 12, 28⟩ ∧
+    veroeffentlichungsfrist78b true ⟨2026, 6, 10⟩ = some ⟨2026, 6, 12⟩ ∧
+    maengelVeroeffentlichung78b ⟨true, ⟨2026, 6, 10⟩, ⟨2026, 6, 12⟩, true, true, true, true⟩ = some [] ∧
+    maengelVeroeffentlichung78b ⟨true, ⟨2026, 6, 10⟩, ⟨2026, 6, 15⟩, false, false, false, false⟩ =
       some [.verspaetet, .ohneDatumOderErgebnis, .falscheStelle, .nichtKostenfrei, .vorEndeEntfernt] := by decide
 
 /-- Vergütungsbericht: fehlende Angaben, Datenverbot und Zehnjahresgrenze. -/
 theorem bericht78c_beispiele :
-    fehlendeAngaben78c heute true false false false false false [] = some [.bericht, .gesamtverguetung, .fuenfjahresvergleich] ∧
-    fehlendeAngaben78c heute true true true true true true [.bericht, .gesamtverguetung, .fuenfjahresvergleich] =
-      some [.ehemaligeUndVorteile, .verbundeneUnternehmen, .aktienOptionen, .rueckforderung, .abweichungen] ∧
-    fehlendeAngaben78c heute false true true true true true [] = some [] ∧
-    datenErlaubt78c heute .besondereKategorie = some false ∧
-    datenErlaubt78c heute .familiensituation = some false ∧
-    datenErlaubt78c heute .sonstige = some true ∧
-    datenNochOeffentlich78c ⟨2030, 6, 15⟩ ⟨2020, 6, 15⟩ none = some true ∧
-    datenNochOeffentlich78c ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ none = some false ∧
-    datenNochOeffentlich78c ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ (some ⟨2035, 1, 1⟩) = some true := by decide
+    fehlendeAngaben78c heute true false false false false [] = some [.bericht, .ueberblick, .gesamtverguetung, .fuenfjahresvergleich] ∧
+    fehlendeAngaben78c heute true true true true true [.bericht, .ueberblick, .gesamtverguetung, .fuenfjahresvergleich] =
+      some [.verbundeneUnternehmen, .aktienOptionen, .rueckforderung, .abweichungen] ∧
+    fehlendeAngaben78c heute false true true true true [] = some [] ∧
+    datenErlaubt78c heute true .besondereKategorie = some false ∧
+    datenErlaubt78c heute true .familiensituation = some false ∧
+    datenErlaubt78c heute true .sonstige = some true ∧
+    datenNochOeffentlich78c ⟨2030, 6, 15⟩ ⟨2020, 6, 15⟩ true none = some true ∧
+    datenNochOeffentlich78c ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true none = some false ∧
+    datenNochOeffentlich78c ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true (some ⟨2035, 1, 1⟩) = some true := by decide
 
 /-- Zehn Jahre Pflicht, danach nur ohne personenbezogene Daten; Firmenbuch nie bis 9. Jänner 2030. -/
 theorem bericht78e_beispiele :
-    zugang78e ⟨2030, 6, 15⟩ ⟨2020, 6, 15⟩ false false = some .pflicht ∧
-    zugang78e ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ false false = some .nicht ∧
-    zugang78e ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true true = some .erlaubt ∧
-    zugang78e ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true false = some .nicht ∧
-    zumFirmenbuchEinzureichen78e heute = some false ∧
-    zumFirmenbuchEinzureichen78e ⟨2030, 1, 10⟩ = none := by decide
+    zugang78e ⟨2030, 6, 15⟩ ⟨2020, 6, 15⟩ true false false = some .pflicht ∧
+    zugang78e ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true false false = some .nicht ∧
+    zugang78e ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true true true = some .erlaubt ∧
+    zugang78e ⟨2030, 6, 16⟩ ⟨2020, 6, 15⟩ true true false = some .nicht ∧
+    zumFirmenbuchEinzureichen78e heute true = some false ∧
+    zumFirmenbuchEinzureichen78e ⟨2030, 1, 10⟩ true = none := by decide
 
 /-- Kleine und mittlere dürfen erörtern, große nicht; die Wirkung bleibt unverbindlich. -/
 theorem vorlage78d_beispiele :
-    vorlage78d ⟨2026, 1, 1⟩ true true true = some .besteht ∧
-    vorlage78d ⟨2026, 1, 1⟩ false true true = some .ausgeschlossen ∧
-    vorlage78d ⟨2026, 1, 1⟩ true true false = some .ausgeschlossen ∧
-    vorlage78d ⟨2026, 1, 1⟩ false false false = some .besteht ∧
-    vorlage78d ⟨2020, 1, 1⟩ true true true = none ∧
-    wirkung78d heute = some ⟨false, false, true⟩ ∧
+    vorlage78d ⟨2026, 1, 1⟩ true true true true = some .besteht ∧
+    vorlage78d ⟨2026, 1, 1⟩ true false true true = some .ausgeschlossen ∧
+    vorlage78d ⟨2026, 1, 1⟩ true true true false = some .ausgeschlossen ∧
+    vorlage78d ⟨2026, 1, 1⟩ true false false false = some .besteht ∧
+    vorlage78d ⟨2020, 1, 1⟩ true true true true = none ∧
+    wirkung78d heute true = some ⟨false, false, true⟩ ∧
     kmu78d { bilanzsumme := 0, umsatz := 0, arbeitnehmer := 10, oeffentlichesInteresse := true } = true ∧
     kmu78d { bilanzsumme := 100000000000, umsatz := 100000000000, arbeitnehmer := 1000 } = false := by decide
 
@@ -601,20 +625,55 @@ theorem grenztage78 :
     (angemessen78 ⟨2012, 7, 1⟩ ⟨2013, 1, 1⟩ .gesamtbezuege ⟨.ja, .ja, .ja, .ja⟩).isSome ∧
     (ersatzGrenze78 ⟨2012, 6, 30⟩ true true 1000 36).isNone ∧
     (ersatzGrenze78 ⟨2012, 7, 1⟩ true true 1000 36).isSome ∧
-    (wirkung78b ⟨2019, 6, 9⟩ true).isNone ∧
-    (wirkung78b ⟨2019, 6, 10⟩ true).isSome ∧
-    (abstimmungFaellig78b ⟨2019, 6, 10⟩ none .nein).isNone ∧
-    (abstimmungFaellig78b ⟨2019, 6, 11⟩ none .nein).isSome ∧
-    (vorlage78d ⟨2020, 6, 10⟩ true true true).isNone ∧
-    (vorlage78d ⟨2020, 6, 11⟩ true true true).isSome ∧
-    (zumFirmenbuchEinzureichen78e ⟨2030, 1, 9⟩).isSome ∧
-    (zumFirmenbuchEinzureichen78e ⟨2030, 1, 10⟩).isNone := by decide
+    (wirkung78b ⟨2019, 6, 9⟩ true true).isNone ∧
+    (wirkung78b ⟨2019, 6, 10⟩ true true).isSome ∧
+    (abstimmungFaellig78b true ⟨2019, 6, 10⟩ none .nein).isNone ∧
+    (abstimmungFaellig78b true ⟨2019, 6, 11⟩ none .nein).isSome ∧
+    (vorlage78d ⟨2020, 6, 10⟩ true true true true).isNone ∧
+    (vorlage78d ⟨2020, 6, 11⟩ true true true true).isSome ∧
+    (zumFirmenbuchEinzureichen78e ⟨2030, 1, 9⟩ true).isSome ∧
+    (zumFirmenbuchEinzureichen78e ⟨2030, 1, 10⟩ true).isNone := by decide
 
 /-- Zehn Jahre ab Veröffentlichung: am letzten Tag noch zugänglich, auch bei einer gleich langen Frist des Unionsrechts. -/
 theorem daten78c_letzter_tag :
-    datenNochOeffentlich78c ⟨2030, 3, 1⟩ ⟨2020, 3, 1⟩ none = some true ∧
-    datenNochOeffentlich78c ⟨2030, 3, 2⟩ ⟨2020, 3, 1⟩ none = some false ∧
-    datenNochOeffentlich78c ⟨2030, 3, 1⟩ ⟨2020, 3, 1⟩ (some ⟨2030, 3, 1⟩) = some true ∧
-    datenNochOeffentlich78c ⟨2035, 1, 1⟩ ⟨2020, 3, 1⟩ (some ⟨2035, 1, 1⟩) = some true := by decide
+    datenNochOeffentlich78c ⟨2030, 3, 1⟩ ⟨2020, 3, 1⟩ true none = some true ∧
+    datenNochOeffentlich78c ⟨2030, 3, 2⟩ ⟨2020, 3, 1⟩ true none = some false ∧
+    datenNochOeffentlich78c ⟨2030, 3, 1⟩ ⟨2020, 3, 1⟩ true (some ⟨2030, 3, 1⟩) = some true ∧
+    datenNochOeffentlich78c ⟨2035, 1, 1⟩ ⟨2020, 3, 1⟩ true (some ⟨2035, 1, 1⟩) = some true := by decide
+
+/-- Nicht börsennotierte Gesellschaft: keine Vergütungspolitik, keine Aussage (weder Verbot noch Pflicht). -/
+theorem nicht_boersennotiert_78a_bis_e :
+    zahlungZulaessig78b heute false false false false false false .nein = some .nichtGeregelt ∧
+    abweichungZulaessig78a heute false true true true .ja = some .nichtGeregelt ∧
+    vorlage78d ⟨2026, 1, 1⟩ false false true false = some .nichtGeregelt ∧
+    abstimmungFaellig78b false ⟨2026, 1, 1⟩ none .nein = none ∧
+    wirkung78b heute false false = none ∧
+    veroeffentlichungsfrist78b false ⟨2026, 6, 10⟩ = none ∧
+    datenErlaubt78c heute false .familiensituation = none ∧
+    datenNochOeffentlich78c ⟨2030, 3, 1⟩ ⟨2020, 3, 1⟩ false none = none ∧
+    wirkung78d heute false = none ∧
+    zugang78e heute heute false false false = none ∧
+    zumFirmenbuchEinzureichen78e heute false = none := by decide
+
+/-- Erlaubte Abweichung (§ 78a Abs 8): Die abweichende Zahlung ist dann nicht ausgeschlossen; ohne die Voraussetzungen schon. -/
+theorem abweichung78b_erlaubt :
+    zahlungZulaessig78b heute true true false true true true .ja = some .nichtGeregelt ∧
+    zahlungZulaessig78b heute true true false true true true .offen = some .offen ∧
+    zahlungZulaessig78b heute true true false true true true .nein = some .ausgeschlossen ∧
+    zahlungZulaessig78b heute true true false false true true .ja = some .ausgeschlossen ∧
+    zahlungZulaessig78b heute true true false true false true .ja = some .ausgeschlossen ∧
+    zahlungZulaessig78b heute true true false true true false .ja = some .ausgeschlossen ∧
+    zahlungZulaessig78b heute true false false true true true .ja = some .ausgeschlossen := by decide
+
+/-- Der Vergütungsbericht verlangt den Überblick auch ohne ehemalige Mitglieder. -/
+theorem bericht78c_ohne_ehemalige :
+    fehlendeAngaben78c heute true false false false false [.bericht, .gesamtverguetung, .fuenfjahresvergleich] = some [.ueberblick] := by decide
+
+/-- Versorgungsleistungen: Die zwei Lesarten von ‚sinngemäß‘ gehen nur auseinander, wenn die langfristigen Anreize nicht feststehen. -/
+theorem angemessen78_versorgung_lesarten :
+    angemessen78 heute ⟨2020, 1, 1⟩ .versorgung ⟨.ja, .ja, .ja, .ja⟩ = some .ja ∧
+    angemessen78 heute ⟨2020, 1, 1⟩ .versorgung ⟨.ja, .nein, .ja, .nein⟩ = some .nein ∧
+    angemessen78 heute ⟨2020, 1, 1⟩ .versorgung ⟨.ja, .ja, .ja, .offen⟩ = some .offen ∧
+    angemessen78 heute ⟨2020, 1, 1⟩ .versorgung ⟨.ja, .ja, .ja, .nein⟩ = some .offen := by decide
 
 end AustrianLawLean.AktG.VorstandBezuege
