@@ -34,7 +34,7 @@ theorem frage_steuerberater_vor_gericht :
 /-- **Frage:** Die Finanzstrafbehörde ermittelt gegen mich im Auftrag der Staatsanwaltschaft. Ihr erster Bericht an die Staatsanwaltschaft ist vom 24. Juni 2026. Kann ich verlangen, dass das Verfahren eingestellt wird?
     **Antwort:** Ja, mit einem Antrag, den Sie bei der Staatsanwaltschaft einbringen (§ 108 Strafprozessordnung). Stellt sie nicht selbst ein, entscheidet das Gericht. Meinen Sie, dass der Verdacht für eine weitere Verfolgung zu schwach ist, geht das in Finanzstrafsachen frühestens sechs Monate nach dem ersten Bericht der Behörde (§ 201 Finanzstrafgesetz), hier sicher ab 25. Dezember 2026; ob schon der 24. Dezember reicht, ist unklar.
     Meinen Sie, dass die Tat gar nicht gerichtlich strafbar ist, müssen Sie nicht warten. Das Datum des Berichts finden Sie im Akt, in den Sie Einsicht nehmen können. -/
-theorem frage_einstellung_beantragen :
+theorem frage_einstellung_bei_staatsanwaltschaft :
     let b : Option Datum := some ⟨2026, 6, 24⟩
     let f := GerichtErmittlung.antragNichtGesperrt
     f .z2 b ⟨2026, 12, 23⟩ = .nein ∧ f .z2 b ⟨2026, 12, 24⟩ = .offen ∧ f .z2 b ⟨2026, 12, 25⟩ = .ja ∧ f .z1 b ⟨2026, 7, 1⟩ = .ja := by
