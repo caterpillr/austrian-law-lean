@@ -153,3 +153,29 @@ nicht gemacht.
 ## Nicht geprüft
 
 Kein Build, keine Mutation, kein Gate; die Module und Beispielsätze sind nur gelesen. Französische Fassung der Übereinkommen; ob Art 5 Zusammenstoß in Kraft ist; BgblAuth-Suche zum Übereinkommen 1989; die früheren Fassungen der §§ 734 ff.; die Rechtsprechungsabsätze der Module zu §§ 710 bis 724 (Nulltreffer) nicht nachgefragt.
+
+## Erledigung
+
+Alle 13 Befunde wurden am Normtext geprüft und tragen. Je Befund:
+
+1. `regime` (beide Übereinkommen) hat die Eingabe ‚ein Seeschiff ist beteiligt‘; ohne Seeschiff oder unbekannt ist das Ergebnis `offen`. `titelAnwendbar` ebenso: § 739 Abs 1 sagt nur, dass die Vorschriften auch bei Beteiligung eines Binnenschiffs gelten, und § 740 Satz 2 nennt nur ein dem Handelsgesetzbuch unterliegendes Schiff als Retter eines Binnenschiffs; zwei Binnenschiffe bleiben offen. Damit die Antwort nicht an `haftung` und `anspruch` vorbeigeht, geben beide bei Regime `offen` auch `offen`.
+2. Kriegs- oder Staatsschiff: UGB nur bei lauter österreichischen Beteiligten, sonst `offen`.
+3. `pfandrechtGeltendZuMachen` rechnet nach der Ablieferung `ZeitfrachtPfandrechtVerfrachter.pfandrechtNachAblieferung` (§ 731 Abs 3 Satz 2, § 623 Abs 2) und den Ausschluss des § 725 Satz 3; die Marke zu § 731 Abs 3 Satz 2 ist jetzt `@key`. Das Verhältnis beider Regeln steht als Wortlautfrage im Kopf.
+4. Neuer Ausgang `gesamtschuldInnenOffen`: Außenhaftung voll, Innenausgleich offen.
+5. `auslaufenGehindert730` hat die Voraussetzung ‚das Schiff schuldet Beiträge‘; ohne sie `offen`.
+6. `verteile` gibt je Gegenstand (Zahlung, Ausfall, Teil über dem Wert) aus; Wortlautfrage im Kopf.
+7. § 743: Feld und Satz gestrichen, `@nicht-modelliert` mit Grund. `giltHavereiRecht` steuerte keinen anderen Rechenweg und ist samt Typ gestrichen; § 733 ist `@nicht-modelliert`.
+8. Abweichungen im Kopf; `anspruch` liest das Regime, rechnet im Übereinkommensfall Art 3 (ausdrückliches und begründetes Verbot des Schiffes) und gibt für die eigene Besatzung `offen`. Art 9 und Art 14 sind nur genannt. Die Aussage im Paketbericht ist berichtigt.
+9. § 104a JN und § 87 Binnenschiffahrtsgesetz am RIS gelesen und im Kopf genannt.
+10. § 906 Abs 14 UGB am RIS gelesen und im Kopf genannt.
+11. Doc zu § 719 Z 4 sagt ‚nach Abzug‘; `beitragswert708` hat keinen zweiten Wert mehr und schließt an § 708 (`ausserAnsatz`) an.
+12. Rechtsprechungsabsatz berichtigt.
+13. Jahrestag bleibt `offen`; § 902 Abs 2 ABGB als Wortlautfrage (nicht erneut am RIS gelesen), Grenzbeispiel zum 29. Februar; `seiteNach737` und `haftung` tragen § 737; Sätze umbenannt (`verteilung_716_summe`, `ladung_718_beispiele`, `befreit_723`, `pfandrecht_725_731_ausschluss`).
+
+**Anschlüsse an Paket 15.** Nur § 708 ist verwendet; zu §§ 670, 709 stehen Hinweise im Kopf von `HavereiVerteilung`.
+
+**Offen.** Recht für zwei Binnenschiffe; örtliche Zuständigkeit für die See-Dispache; wer den Teil über dem Wert trägt; Anteil der Lebensretter (Art 9 Bergung).
+
+**RIS.** Mehr als die vorgesehenen 15 Abrufe: 18.
+
+**Mutation** (`-j 1`, alle fünf Module): 339 Mutanten, 299 gültig, 283 getötet, 16 überlebt (alle vertauschte Argumente von `Wertung.und`/`Wertung.oder`, gleichwertig), 40 ungültig.

@@ -94,6 +94,19 @@
       "dateien": [
         "AustrianLawLean/UGB/BergungHilfeleistung.lean"
       ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "14",
+      "dokumentnummer": "NOR40057637",
+      "hash": "sha256:8a97ecf186c8b6809706d18bf265a7f31b5455798e86101fc6270d9f768aaf0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
     }
   ]
 }

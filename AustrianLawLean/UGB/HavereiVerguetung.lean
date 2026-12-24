@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 710 (`NOR12022247`), § 711 (`NOR12022248`), § 712 (`NOR12022249`), § 713 (`NOR12022250`), § 714 (`NOR12022251`), § 715 (`NOR12022252`).
 
-Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘: die Höhe dessen, was als große Haverei in Rechnung kommt. Laut RIS in Kraft seit 1. 3. 1939 (dRGBl. S 219/1897); frühere Fassungen sind nicht gespeichert. **Geltung:** formell geltendes Recht, kaum ein praktischer Anwendungsfall (Paket 10, §§ 474 bis 480). Die Vergütung selbst wird an den Grundtatbestand (§§ 700 ff.) und an die Schätzung des Schiffsschadens (§ 709) angeschlossen, die hier nur Eingaben sind. Beträge in Cent.
+Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘: die Höhe dessen, was als große Haverei in Rechnung kommt. Laut RIS in Kraft seit 1. 3. 1939 (dRGBl. S 219/1897); frühere Fassungen sind nicht gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10; RIS-Anmerkung zu § 662: keine österreichischen Häfen). Die Vergütung selbst wird an den Grundtatbestand (§§ 700 ff.) und an die Schätzung des Schiffsschadens (§ 709) angeschlossen, die hier nur Eingaben sind. Beträge in Cent.
 
 Zitate:
 * **§ 710 UGB:**
@@ -40,7 +40,7 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* § 710 Abs 1 und 2 sagt ‚noch nicht ein volles Jahr‘, ohne die Zählung des Jahrestags zu regeln. Am Jahrestag selbst gibt das Modell beide Beträge aus.
+* § 710 Abs 1 und 2 sagt ‚noch nicht ein volles Jahr‘, ohne die Zählung des Jahrestags zu regeln. Am Jahrestag selbst gibt das Modell beide Beträge aus. Zu erwägen wäre § 902 Abs 2 ABGB: Endet eine nach Jahren bestimmte Frist an dem Tag, der durch seine Zahl dem Anfangstag entspricht, läge auch der Jahrestag noch im Jahr. Ob diese Fristregel für das Alter nach § 710 gilt, sagt der Text nicht.
 * Die §§ 710 und 712 sagen nicht, wie die Abzugsbrüche in Cent gerundet werden; das Modell gibt die Spanne zwischen Ab- und Aufrunden aus.
 * § 710 Abs 4 ordnet den Abzug des Erlöses an, sagt aber nichts dazu, was gilt, wenn der Erlös den verbleibenden Betrag übersteigt; das Modell zieht nicht unter null.
 
@@ -136,6 +136,11 @@ theorem abzug_710_beispiele :
     verguetung710 .schiff 1000 0 ⟨2025, 6, 1⟩ ⟨2020, 1, 1⟩ ⟨2026, 3, 1⟩ = (1000, 1000) ∧
     verguetung710 .schiff 1000 400 ⟨2025, 6, 1⟩ ⟨2020, 1, 1⟩ ⟨2026, 3, 1⟩ = (600, 600) ∧
     verguetung710 .teil 900 2000 ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2026, 3, 1⟩ = (0, 0) := by decide
+
+/-- Grenzfall 29. Februar: Der Jahrestag ist der 28. Februar des Folgejahres; davor `ja`, an ihm `offen`, danach `nein`. -/
+theorem jahrestag_710_schalttag :
+    nochKeinVollesJahr ⟨2024, 2, 29⟩ ⟨2025, 2, 27⟩ = .ja ∧ nochKeinVollesJahr ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = .offen ∧
+    nochKeinVollesJahr ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = .nein := by decide
 
 /-- **Befund (§ 710 Abs 5):** Zuerst alt gegen neu, dann der Erlös: bei 900 Kosten und 300 Erlös bleiben 300, nicht 400. -/
 theorem reihenfolge_710_abs5 :

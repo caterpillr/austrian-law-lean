@@ -1,11 +1,12 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UGB.HavereiSchadensberechnung
 
 /-!
 # Große Haverei: Beiträge und Verteilung des Schadens (§§ 716 bis 724 UGB)
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 716 (`NOR12022253`), § 717 (`NOR12022254`), § 718 (`NOR12022255`), § 719 (`NOR12022256`), § 720 (`NOR12022257`), § 721 (`NOR12022258`), § 722 (`NOR12022259`), § 723 (`NOR12022260`), § 724 (`NOR12022261`).
 
-Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘: wer mit welchem Wert zur großen Haverei beiträgt und wie der Schaden verteilt wird. Laut RIS in Kraft seit 1. 3. 1939, § 723 seit 1. 1. 1940 (zuletzt geändert durch dRGBl. I S 2501/1939); frühere Fassungen sind nicht gespeichert. **Geltung:** formell geltendes Recht, kaum ein praktischer Anwendungsfall (Paket 10). Beträge in Cent. Die Vergütungen selbst (§§ 710 bis 715) sind Eingaben.
+Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘: wer mit welchem Wert zur großen Haverei beiträgt und wie der Schaden verteilt wird. Laut RIS in Kraft seit 1. 3. 1939, § 723 seit 1. 1. 1940 (zuletzt geändert durch dRGBl. I S 2501/1939); frühere Fassungen sind nicht gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10; RIS-Anmerkung zu § 662: keine österreichischen Häfen). Beträge in Cent. Die Vergütungen selbst (§§ 710 bis 715) sind Eingaben.
 
 Zitate:
 * **§ 716 UGB:**
@@ -58,6 +59,7 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* §§ 716, 724 Abs 1 erhöhen die Beiträge der übrigen verhältnismäßig, nennen aber keine Obergrenze beim Wert, und § 726 Abs 1 begründet keine persönliche Schuld. Liegt der Schaden über der Summe der Werte, übersteigt der Beitrag den Wert des Gegenstands; wer diesen Teil trägt, sagt § 724 nicht. Das Modell verlangt ihn nicht und streicht ihn nicht, sondern weist ihn als dritten Betrag (`verteile`) aus.
 * § 716 sagt ‚nach dem Verhältnisse‘, aber nichts zur Rundung. Das Modell rundet jeden Beitrag ab und weist den Rest offen aus; wer ihn trägt, entscheidet es nicht.
 * § 721 sagt ‚mit zwei Dritteilen‘; die Rundung bei Cent regelt er nicht, das Modell gibt die Spanne aus.
 * § 723 Abs 2 sagt nicht, ob die ‚Sachen dieser Art‘ auch Wertsachen umfassen, die nicht Kriegsvorrat, Habe oder Reisegut sind; das Modell wendet die Bezeichnung nur bei Sachen der drei Arten des Abs 1 an.
@@ -65,10 +67,11 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Verteilung (`verteilung_summe`, `rest_kleiner_als_anzahl`, `beitrag_hoechstens_wert`):** Die Beiträge, die Ausfälle und der Rundungsrest ergeben den Schaden; der Rest ist kleiner als die Zahl der Beteiligten; liegt der Schaden nicht über dem gesamten Beitragswert, trägt niemand mehr als seinen Wert.
+* **Verteilung (`verteilung_716_summe`, `rest_kleiner_als_anzahl`, `beitrag_hoechstens_wert`):** Beiträge, Ausfälle, die den Wert übersteigenden Teile und der Rundungsrest ergeben den Schaden; der Rest ist kleiner als die Zahl der Beteiligten; niemand soll mehr als seinen Wert beitragen.
+* **Schaden über allen Werten (`beitrag_ueber_wert_724`):** Ist der Schaden größer als alles, was beiträgt, wird der übersteigende Teil eigens ausgewiesen; wer ihn trägt, lässt das Gesetz offen.
 * **Auch der Aufgeopferte trägt mit (`beispiel_verteilung`):** Die aufgeopferten Güter zählen zum Beitragswert.
 * **Zeitpunkt des Verlusts (`verlust_vor_oder_nach_loeschungsbeginn`):** Geht ein Gegenstand vor Beginn der Löschung teilweise verloren, zahlen die anderen mehr; erst danach, so fällt der Ausfall den Vergütungsberechtigten zur Last.
-* **Befreiungen (`befreit_723_gdw`):** Vorräte, Heuer, Habe und Reisegut tragen nicht bei, außer soweit sie aufgeopfert oder beschädigt und vergütet werden; Bodmereigelder nie.
+* **Befreiungen (`befreit_723`):** Vorräte, Heuer, Habe und Reisegut tragen nicht bei, außer soweit sie aufgeopfert oder beschädigt und vergütet werden; Bodmereigelder nie.
 
 **Annahmen:**
 * Die Werte sind für den Zeitpunkt des Löschungsbeginns (bzw. der Bergung) ermittelt. ‚Sachverständige‘ und ihre Ermittlung sind Eingaben.
@@ -76,16 +79,18 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Nicht modelliert
 
+* Anschlüsse ohne Rechnung: Der Schaden an Schiff und Zubehör nach § 717 Abs 1 Z 2 stammt aus § 709 (`HavereiSchadensberechnung.summeJePosten`) und § 710 (`HavereiVerguetung.verguetung710`); was beim Verlust des Schiffes vom Überfahrtsgeld noch geschuldet wird, regelt § 670 Abs 2 (`UeberfahrtsgeldRuecktritt`), der hier nicht nachgerechnet wird.
 * Ermittlung der Werte und Preise, die Reise, die Löschung; die Frage, ob eine große Haverei vorliegt (§§ 700 ff.).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 716 bis 724 UGB (große Haverei: Beitragswerte von Schiff, Ladung, Fracht und Überfahrtsgeld, Befreiungen, Verteilung mit Ausfall) | `verteilung_summe`, `beitrag_hoechstens_wert`, `verlust_vor_oder_nach_loeschungsbeginn`, `befreit_723_gdw`, `beispiel_verteilung`
+-- Modultabelle: §§ 716 bis 724 UGB (große Haverei: Beitragswerte von Schiff, Ladung, Fracht und Überfahrtsgeld, Befreiungen, Verteilung mit Ausfall) | `verteilung_716_summe`, `beitrag_hoechstens_wert`, `verlust_vor_oder_nach_loeschungsbeginn`, `befreit_723`, `beispiel_verteilung`
 
 namespace AustrianLawLean.UGB.HavereiVerteilung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.UGB.HavereiSchadensberechnung (Gut708 ausserAnsatz beispielGut)
 
 /-! ## §§ 717 bis 721: Beitragswerte -/
 
@@ -102,7 +107,7 @@ inductive Ladungsgut where
   | verdorbenOderBesonders (anBord : Bool) (verkaufswertCent frachtCent zoelleCent kostenCent : Nat)
   /-- Aufgeopfert: der nach § 711 in Rechnung kommende Betrag. -/
   | aufgeopfert (verguetungCent : Nat)
-  /-- Durch große Haverei beschädigt: Wert im beschädigten Zustand (wie Z 2 ermittelt) und der Wertunterschied des § 712. -/
+  /-- Durch große Haverei beschädigt (§ 719 Z 4): Wert im beschädigten Zustand, wie nach Z 2 ermittelt, also nach Abzug der Fracht, Zölle und sonstigen Kosten, und der Wertunterschied des § 712. -/
   | havereibeschaedigt (anBord : Bool) (beschaedigtWertCent unterschied712Cent : Nat)
   /-- Nach § 732 verkauft: der Wert, durch welchen die Vergütung bestimmt wird. -/
   | verkauft732 (wertCent : Nat)
@@ -153,9 +158,12 @@ def beitragswert723 (aufgeopfertOderBeschaedigt : Wertung) (wertsache : Bool) (g
   | .nein => some 0
   | .offen => if inRechnungCent = 0 then some 0 else none
 
-/-- § 723 Abs 3: Die in § 708 erwähnten Gegenstände sind beitragspflichtig, soweit sie gerettet sind: der Beitragswert ist der gerettete Wert.
+/-- § 723 Abs 3: Die in § 708 erwähnten Gegenstände sind beitragspflichtig, soweit sie gerettet sind: der Beitragswert ist der gerettete Wert. Ob ein Gut zu § 708 gehört, sagt `HavereiSchadensberechnung.ausserAnsatz`; sonst (auch bei offener Einordnung) gibt Abs 3 keinen Ansatz (`none`).
     @key p723/abs3 -/
-def beitragswert708 (geretteterWertCent wertCent : Nat) : Nat := min geretteterWertCent wertCent
+def beitragswert708 (grosseHaverei : Wertung) (g : Gut708) (geretteterWertCent : Nat) : Option Nat :=
+  match ausserAnsatz grosseHaverei g with
+  | .ausserAnsatz => some geretteterWertCent
+  | .bleibtImAnsatz | .nichtGeregelt | .offen => none
 
 /-- Gegenstände, die nie beitragen (§ 723 Abs 4). -/
 inductive Geld723 where
@@ -195,11 +203,16 @@ def zahlungUndAusfall (a : Anteil) (beitragCent : Nat) : Nat × Nat :=
   if a.verlustNachBeginnDerLoeschung then (min beitragCent a.restwertCent, beitragCent - min beitragCent a.restwertCent)
   else (beitragCent, 0)
 
-/-- §§ 716 und 724: Der Schaden der großen Haverei wird über alle beitragspflichtigen Gegenstände (Schiff, Ladung, Fracht) nach dem Verhältnis ihrer Werte verteilt; je Gegenstand (Beitrag, Ausfall).
+/-- Der rechnerische Beitrag eines Gegenstands, geteilt in Zahlung, Ausfall und den Teil über seinem Wert. -/
+def beitragMitUeberschuss (a : Anteil) (beitragCent : Nat) : Nat × Nat × Nat :=
+  let z := zahlungUndAusfall a (min beitragCent (verteilungswert a))
+  (z.1, z.2, beitragCent - verteilungswert a)
+
+/-- §§ 716 und 724: Der Schaden der großen Haverei wird über alle beitragspflichtigen Gegenstände (Schiff, Ladung, Fracht) nach dem Verhältnis ihrer Werte verteilt; je Gegenstand (Beitrag bis zum Wert, Ausfall, Teil des Beitrags über dem Wert). Den dritten Betrag nennt § 724 nicht; wer ihn trägt, ist offen.
     @key p716/t1, p724/abs1 -/
-def verteile (schadenCent : Nat) (anteile : List Anteil) : List (Nat × Nat) :=
+def verteile (schadenCent : Nat) (anteile : List Anteil) : List (Nat × Nat × Nat) :=
   let werte := anteile.map verteilungswert
-  anteile.map fun a => zahlungUndAusfall a (schadenCent * verteilungswert a / summe werte)
+  anteile.map fun a => beitragMitUeberschuss a (schadenCent * verteilungswert a / summe werte)
 
 /-- Der bei der Rundung offene Rest in Cent. -/
 def rundungsrest (schadenCent : Nat) (anteile : List Anteil) : Nat :=
@@ -225,21 +238,24 @@ theorem summe_quoten_le (d : Nat) (ws : List Nat) : summe (quoten d (summe ws) w
     rw [h, this]; omega
   · exact Nat.le_of_mul_le_mul_right (summe_quoten_mal_le d (summe ws) ws) (Nat.pos_of_ne_zero h)
 
+theorem beitragMitUeberschuss_summe (a : Anteil) (b : Nat) :
+    (beitragMitUeberschuss a b).1 + (beitragMitUeberschuss a b).2.1 + (beitragMitUeberschuss a b).2.2 = b := by
+  unfold beitragMitUeberschuss zahlungUndAusfall
+  split <;> simp <;> omega
+
 theorem summe_zahlung (d g : Nat) (l : List Anteil) :
-    summe ((l.map fun a => zahlungUndAusfall a (d * verteilungswert a / g)).map fun p => p.1 + p.2) =
+    summe ((l.map fun a => beitragMitUeberschuss a (d * verteilungswert a / g)).map fun p => p.1 + p.2.1 + p.2.2) =
       summe (quoten d g (l.map verteilungswert)) := by
   induction l with
   | nil => rfl
   | cons a l ih =>
-    have h : (zahlungUndAusfall a (d * verteilungswert a / g)).1 + (zahlungUndAusfall a (d * verteilungswert a / g)).2 = d * verteilungswert a / g := by
-      unfold zahlungUndAusfall
-      split <;> simp <;> omega
+    have h := beitragMitUeberschuss_summe a (d * verteilungswert a / g)
     simp only [quoten, summe, List.map_cons, List.foldr_cons] at ih ⊢
     omega
 
-/-- **Befund (§§ 716, 724):** Beiträge, Ausfälle und Rundungsrest ergeben zusammen den Schaden. -/
-theorem verteilung_summe (schadenCent : Nat) (anteile : List Anteil) :
-    summe ((verteile schadenCent anteile).map fun p => p.1 + p.2) + rundungsrest schadenCent anteile = schadenCent := by
+/-- **Befund (§§ 716, 724):** Beiträge, Ausfälle, Teile über dem Wert und Rundungsrest ergeben zusammen den Schaden. -/
+theorem verteilung_716_summe (schadenCent : Nat) (anteile : List Anteil) :
+    summe ((verteile schadenCent anteile).map fun p => p.1 + p.2.1 + p.2.2) + rundungsrest schadenCent anteile = schadenCent := by
   unfold verteile rundungsrest
   have h := summe_zahlung schadenCent (summe (anteile.map verteilungswert)) anteile
   have h2 := summe_quoten_le schadenCent (anteile.map verteilungswert)
@@ -275,21 +291,23 @@ theorem rest_kleiner_als_anzahl (schadenCent : Nat) (anteile : List Anteil)
     Nat.mul_lt_mul_of_pos_left (by omega) hl
   omega
 
-/-- **Befund (§ 716):** Liegt der Schaden nicht über der Summe der Werte, so entfallen auf keinen Gegenstand (Beitrag und Ausfall zusammen) mehr als der Wert, mit dem er zählt. -/
-theorem beitrag_hoechstens_wert (schadenCent : Nat) (anteile : List Anteil) (a : Anteil)
-    (h : schadenCent ≤ summe (anteile.map verteilungswert)) :
-    let z := zahlungUndAusfall a (schadenCent * verteilungswert a / summe (anteile.map verteilungswert))
-    z.1 + z.2 ≤ verteilungswert a := by
-  have hq : schadenCent * verteilungswert a / summe (anteile.map verteilungswert) ≤ verteilungswert a := by
-    by_cases hg : summe (anteile.map verteilungswert) = 0
-    · rw [hg]; simp
-    · apply Nat.div_le_of_le_mul
-      exact Nat.mul_le_mul_right _ h
+/-- **Befund (§ 716):** Zahlung und Ausfall übersteigen nie den Wert, mit dem der Gegenstand zählt; liegt der Schaden nicht über der Summe der Werte, gibt es auch keinen Teil über dem Wert. -/
+theorem beitrag_hoechstens_wert (schadenCent : Nat) (anteile : List Anteil) (a : Anteil) :
+    let z := beitragMitUeberschuss a (schadenCent * verteilungswert a / summe (anteile.map verteilungswert))
+    z.1 + z.2.1 ≤ verteilungswert a ∧ (schadenCent ≤ summe (anteile.map verteilungswert) → z.2.2 = 0) := by
   intro z
-  have hz : z.1 + z.2 = schadenCent * verteilungswert a / summe (anteile.map verteilungswert) := by
-    simp only [z, zahlungUndAusfall]
-    split <;> simp <;> omega
-  omega
+  refine ⟨?_, fun h => ?_⟩
+  · have hz : z.1 + z.2.1 = min (schadenCent * verteilungswert a / summe (anteile.map verteilungswert)) (verteilungswert a) := by
+      simp only [z, beitragMitUeberschuss, zahlungUndAusfall]
+      split <;> simp <;> omega
+    omega
+  · have hq : schadenCent * verteilungswert a / summe (anteile.map verteilungswert) ≤ verteilungswert a := by
+      by_cases hg : summe (anteile.map verteilungswert) = 0
+      · rw [hg]; simp
+      · apply Nat.div_le_of_le_mul
+        exact Nat.mul_le_mul_right _ h
+    simp only [z, beitragMitUeberschuss]
+    omega
 
 /-- Zahlenbeispiel: Schiff 420 000, Güter eines Beteiligten 200 000 (unversehrt), aufgeopferte Güter eines zweiten 90 000, Fracht 30 000 (zwei Drittel von 45 000); Schaden 148 000. -/
 def beispielAnteile (schiffRest : Nat) (nachBeginn : Bool) : List Anteil :=
@@ -300,25 +318,31 @@ def beispielAnteile (schiffRest : Nat) (nachBeginn : Bool) : List Anteil :=
 
 /-- Die Werte sind 420 000, 200 000, 90 000 und 30 000 (zusammen 740 000); jeder trägt ein Fünftel: 84 000, 40 000, 18 000 (auch der Aufgeopferte), 6 000. -/
 theorem beispiel_verteilung :
-    verteile 148000 (beispielAnteile 420000 false) = [(84000, 0), (40000, 0), (18000, 0), (6000, 0)] ∧
+    verteile 148000 (beispielAnteile 420000 false) = [(84000, 0, 0), (40000, 0, 0), (18000, 0, 0), (6000, 0, 0)] ∧
     rundungsrest 148000 (beispielAnteile 420000 false) = 0 ∧
-    verteile 148001 (beispielAnteile 420000 false) = [(84000, 0), (40000, 0), (18000, 0), (6000, 0)] ∧
+    verteile 148001 (beispielAnteile 420000 false) = [(84000, 0, 0), (40000, 0, 0), (18000, 0, 0), (6000, 0, 0)] ∧
     rundungsrest 148001 (beispielAnteile 420000 false) = 1 := by decide
 
 /-- **Befund (§ 724):** Verliert das Schiff vor Beginn der Löschung Wert (50 000 statt 420 000), zahlen die übrigen mehr; verliert es ihn erst danach, zahlen sie nicht mehr, und 34 000 fallen den Vergütungsberechtigten zur Last. -/
 theorem verlust_vor_oder_nach_loeschungsbeginn :
-    verteile 148000 (beispielAnteile 50000 false) = [(20000, 0), (80000, 0), (36000, 0), (12000, 0)] ∧
-    verteile 148000 (beispielAnteile 50000 true) = [(50000, 34000), (40000, 0), (18000, 0), (6000, 0)] := by decide
+    verteile 148000 (beispielAnteile 50000 false) = [(20000, 0, 0), (80000, 0, 0), (36000, 0, 0), (12000, 0, 0)] ∧
+    verteile 148000 (beispielAnteile 50000 true) = [(50000, 34000, 0), (40000, 0, 0), (18000, 0, 0), (6000, 0, 0)] := by decide
+
+/-- **Befund (§ 724):** Sinkt durch Verluste die Summe der Werte (90 000 und 30 000) unter den Schaden (148 000), steht der Teil über dem Wert gesondert: 111 000 sind 90 000 und 21 000 darüber. -/
+theorem beitrag_ueber_wert_724 :
+    verteile 148000 [⟨420000, 0, false⟩, ⟨200000, 0, false⟩, ⟨90000, 90000, false⟩, ⟨30000, 30000, false⟩] =
+      [(0, 0, 0), (0, 0, 0), (90000, 0, 21000), (30000, 0, 7000)] ∧
+    verteile 148000 [⟨90000, 40000, true⟩, ⟨30000, 30000, false⟩] = [(40000, 50000, 21000), (30000, 0, 7000)] := by decide
 
 /-- **Befund (§ 723):** Vergütung für Wertsachen nur bei Bezeichnung; ohne Vergütung kein Beitrag; Bodmereigelder nie. -/
-theorem befreit_723_gdw (a g : Wertung) (w : Nat) :
+theorem befreit_723 (a g : Wertung) (w : Nat) :
     (verguetetNach723 a true g = .ja ↔ a = .ja ∧ g = .ja) ∧ (verguetetNach723 a false g = a) ∧
     (beitragswert723 .nein false g w = some 0) ∧ (beitragswert723 .ja false g w = some w) ∧
     (beitragswert723 .ja true .nein w = some 0) ∧ beitragspflichtig723 .bodmereigelder = .nein ∧
     beitragspflichtig723 .andere = .offen := by
   refine ⟨?_, ?_, ?_, ?_, ?_, rfl, rfl⟩ <;> cases a <;> cases g <;> simp [verguetetNach723, beitragswert723, Wertung.und]
 
-theorem ladung_beispiele :
+theorem ladung_718_beispiele :
     ladungsgutBeitragswert (.unversehrt false 210000 6000 4000 0) = 0 ∧
     ladungsgutBeitragswert (.unversehrt true 1000 100 50 25) = 825 ∧ frachtBeitragswert 2 0 = (1, 2) ∧
     beitragswert723 .offen false .ja 100 = none ∧ beitragswert723 .offen false .ja 0 = some 0 ∧
@@ -328,7 +352,9 @@ theorem ladung_beispiele :
     ladungsgutBeitragswert (.verkauft732 500) = 500 ∧ frachtBeitragswert 100 0 = (66, 67) ∧ frachtBeitragswert 100 50 = (100, 100) ∧
     ueberfahrtsgeldBeitragswert 500 200 = 300 ∧ ueberfahrtsgeldBeitragswert 100 200 = 0 ∧
     schiffBeitragswert 100 200 50 = 50 ∧ wertNachSpaetererForderung 100 30 = 70 ∧ wertNachSpaetererForderung 100 130 = 0 ∧
-    beitragswert708 40 100 = 40 ∧ beitragswert708 140 100 = 100 := by decide
+    beitragswert708 .ja { beispielGut with unterDeck := .nein } 40 = some 40 ∧ beitragswert708 .ja beispielGut 40 = none ∧
+    beitragswert708 .ja { beispielGut with unterDeck := .offen } 40 = none ∧ beitragswert708 .nein { beispielGut with unterDeck := .nein } 40 = none ∧
+    beitragswert708 .offen { beispielGut with unterDeck := .nein } 40 = none := by decide
 
 theorem geworfen_720 (g v : Wertung) :
     geworfeneGueterBeitragen .ja v = v ∧ geworfeneGueterBeitragen .nein v = .offen ∧ geworfeneGueterBeitragen .offen v = .offen := by

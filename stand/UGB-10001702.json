@@ -7653,6 +7653,20 @@
       "dateien": [
         "AustrianLawLean/UGB/BergungHilfeleistung.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "906",
+      "dokumentnummer": "NOR40279624",
+      "hash": "sha256:fb75192b7107774427b304c7a9164debba9af4e6721bfc49349f690486a5e4d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ],
+      "notiz": "Abs 14: § 739a ab 1. 1. 2007; nur zitiert"
     }
   ],
   "judikatur": [

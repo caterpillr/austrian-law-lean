@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.Schiffer
 import AustrianLawLean.UGB.BesichtigungAnzeigeFrachtzahlung
 import AustrianLawLean.UGB.SchifferLadungVerbodmung
+import AustrianLawLean.UGB.ZeitfrachtPfandrechtVerfrachter
 
 /-!
 # Große Haverei: Pfandrecht, persönliche Haftung, Sicherheit, Dispache und gleichgestellte Verluste (§§ 725 bis 733 UGB)
@@ -10,9 +11,9 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnu
 
 Zur Gerichtszuständigkeit früher § 149 des Gesetzes über die Angelegenheiten der freiwilligen Gerichtsbarkeit, FGG (Gesetzesnummer `10001708`): § 149 (`NOR12022591`), außer Kraft seit Ablauf des 31. Dezember 1999.
 
-Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘: wie die Beiträge gesichert werden und wer die Rechnung aufmacht. Laut RIS in Kraft seit 1. 3. 1939, § 732 seit 1. 1. 1940; frühere Fassungen sind nicht gespeichert. **Geltung:** formell geltendes Recht, kaum ein praktischer Anwendungsfall (Paket 10). Beträge in Cent.
+Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘: wie die Beiträge gesichert werden und wer die Rechnung aufmacht. Laut RIS in Kraft seit 1. 3. 1939, § 732 seit 1. 1. 1940; frühere Fassungen sind nicht gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10; RIS-Anmerkung zu § 662: keine österreichischen Häfen). Beträge in Cent.
 
-**Heutige Zuständigkeit zum § 729:** § 149 des Gesetzes über die freiwillige Gerichtsbarkeit (dRGBl. S 189/1898) wies die Verrichtungen zur Dispache dem Gericht am Verteilungsort zu; er steht laut RIS seit Ablauf des 31. Dezember 1999 nicht mehr in Geltung (aufgehoben durch BGBl. I Nr. 191/1999). Die RIS-Volltextsuche nach ‚Dispache‘ und ‚Dispacheur‘ in BrKons fand keine geltende Zuständigkeitsregel; ob und bei welchem Gericht ein Dispacheur heute bestellt werden kann, ist damit offen und hier nicht modelliert.
+**Heutige Zuständigkeit zum § 729:** § 149 des Gesetzes über die freiwillige Gerichtsbarkeit (dRGBl. S 189/1898) wies die Verrichtungen zur Dispache dem Gericht am Verteilungsort zu; er steht laut RIS seit Ablauf des 31. Dezember 1999 nicht mehr in Geltung (aufgehoben durch BGBl. I Nr. 191/1999). Die RIS-Volltextsuche nach ‚Dispache‘ und ‚Dispacheur‘ in BrKons fand keine geltende Zuständigkeitsregel; Zwei geltende Bestimmungen helfen weiter: Nach § 104a der Jurisdiktionsnorm (`NOR12020894`) sind in Geschäften außer Streitsachen, soweit nicht anderes bestimmt ist, die Bezirksgerichte sachlich zuständig. Und § 87 des Gesetzes betreffend die privatrechtlichen Verhältnisse der Binnenschiffahrt (dRGBl. S 868/1898, Gesetzesnummer `10011191`, `NOR12144159`) regelt für die Binnen-Dispache, dass bei Fehlen eines ‚für Havereifälle bei der Binnen- oder Seeschiffahrt‘ ein für allemal bestellten Dispacheurs das Amtsgericht auf Antrag eine Person besonders bestellt. Für die See ist damit nur die örtliche Zuständigkeit offen; sie ist hier nicht modelliert.
 
 Zitate:
 * **§ 725 UGB:**
@@ -56,6 +57,7 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 725 Satz 3 schützt nur den gutgläubigen Dritterwerber; § 623 Abs 2, auf den § 731 Abs 3 Satz 2 verweist, verlangt nach der Ablieferung überhaupt, dass das Gut noch beim Empfänger ist. Wie sich beides zueinander verhält, sagt der Text nicht; das Modell verlangt beide.
 * § 726 Abs 2 begrenzt die persönliche Haftung des Empfängers doppelt, durch den Wert bei Auslieferung und durch das, was aus den Gütern hätte geleistet werden können. Wer den zweiten Wert ermittelt, sagt der Text nicht (Eingabe).
 * § 730 sagt nur, dass Sicherheit vor dem Verlassen des Hafens zu bestellen ist; ob sie bestellt werden muss, wenn der Vergütungsberechtigte verzichtet, sagt er nicht.
 * § 731 Abs 2 verweist auf § 512 Abs 2 und 3. Die dort genannten ‚übrigen Personen‘ sind andere als die Vergütungsberechtigten; das Modell wendet den Verweis auf die Vergütungsberechtigten an.
@@ -63,7 +65,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Pfandrecht (`pfandrecht_725_gdw`):** Gegen den dritten Erwerber in gutem Glauben nur nach der Auslieferung ausgeschlossen.
+* **Pfandrecht nach der Auslieferung (`pfandrecht_725_731_ausschluss`, `pfandrecht_dreissigtage_731`):** Gegen den gutgläubigen dritten Erwerber nicht; sonst nur, wenn binnen dreißig Tagen geklagt wird und das Gut noch beim Empfänger ist.
+* **Sicherheit vor dem Auslaufen (`sicherheit_730_731`):** Nur wenn das Schiff Beiträge schuldet, hindert fehlende Sicherheit das Auslaufen.
 * **Persönliche Haftung (`haftung_726_hoechstens`, `haftung_726_werte`):** Nur bei Kenntnis des Beitrags, höchstens der Beitrag, der Wert bei Auslieferung und das aus den Gütern Leistbare.
 * **Auslieferungsverbot (`verbot_731_und_615`):** Wo der Schiffer nicht ausliefern darf, ist auch der Verfrachter nach § 615 nicht zur früheren Auslieferung verpflichtet.
 * **Verlust aus Verbodmung oder Verkauf (`verlust_732_gegen_reinerloes`):** Maßgebend ist die Vergütung des § 711, auch wenn nach § 541 Abs 2 ein höherer Reinerlös an ihre Stelle träte.
@@ -73,17 +76,18 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10001702/p731/abs3/satz2: Verweis auf die Vorschriften für das Pfandrecht wegen Fracht und Auslagen; sie sind in `ZeitfrachtPfandrechtVerfrachter` gerechnet (§ 623 Abs 2).
+* @nicht-modelliert 10001702/p733/t1: Gleichstellung der Beiträge und Vergütungen in den Fällen der §§ 635 und 732 ohne eigene Rechtsfolge in diesem Titel; sie werden als Beträge mit denselben Funktionen zu §§ 716 bis 731 gerechnet, wie die der großen Haverei.
 * Aufmachung und Bestätigung der Dispache, Gerichtsverfahren (früher §§ 149 bis 158 des Gesetzes über die freiwillige Gerichtsbarkeit, außer Kraft) und die Haftungsfolge des § 728 Abs 1 Satz 2 der Höhe nach.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 725 bis 733 UGB (große Haverei: Pfandrecht und persönliche Haftung, Dispache, Sicherheit vor dem Auslaufen, Auslieferungsverbot, Verlust aus Verbodmung oder Verkauf) | `pfandrecht_725_gdw`, `haftung_726_hoechstens`, `verbot_731_und_615`, `verlust_732_gegen_reinerloes`
+-- Modultabelle: §§ 725 bis 733 UGB (große Haverei: Pfandrecht und persönliche Haftung, Dispache, Sicherheit vor dem Auslaufen, Auslieferungsverbot, Verlust aus Verbodmung oder Verkauf) | `pfandrecht_725_731_ausschluss`, `haftung_726_hoechstens`, `verbot_731_und_615`, `verlust_732_gegen_reinerloes`
 
 namespace AustrianLawLean.UGB.HavereiSicherheitDispache
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.UGB.Schiffer (nurJa)
 
 /-! ## § 725: Rechte der Vergütungsberechtigten -/
@@ -108,17 +112,33 @@ def sicherung725 (s : Schuldner725) : Sicherung :=
   | .schiff | .fracht => .rechteEinesSchiffsglaeubigers
   | .gueter => .pfandrechtAnDenGuetern
 
-/-- § 725 Satz 3: Nach der Auslieferung kann das Pfandrecht nicht zum Nachteil eines dritten Erwerbers geltend gemacht werden, der den Besitz in gutem Glauben erlangt hat (`nein`); fehlt eine dieser Voraussetzungen, schließt Satz 3 nichts aus (`ja`: geltend zu machen).
-    @key 10001702/p725/t1/satz3 -/
-def pfandrechtGeltendZuMachen (ausgeliefert dritterErwerber besitzInGutemGlauben : Wertung) : Wertung :=
-  Wertung.nicht (Wertung.und ausgeliefert (Wertung.und dritterErwerber besitzInGutemGlauben))
+/-- § 725 Satz 3 und § 731 Abs 3 Satz 2 mit § 623 Abs 2: Ob das Pfandrecht an den Gütern (noch) geltend gemacht werden kann. Satz 3 schließt es nach der Auslieferung gegenüber dem dritten Erwerber aus, der den Besitz in gutem Glauben erlangt hat. Nach der Ablieferung besteht es außerdem nur fort, wenn es binnen dreißig Tagen nach deren Beendigung gerichtlich geltend gemacht wird und das Gut noch im Besitz des Empfängers ist (`ZeitfrachtPfandrechtVerfrachter.pfandrechtNachAblieferung`). Vor der Auslieferung sind die Daten ohne Bedeutung. Daten vor dem 1. 1. 2000 werden nach der Ablieferung nicht gerechnet (`offen`).
+    @key 10001702/p725/t1/satz3, 10001702/p731/abs3/satz2 -/
+def pfandrechtGeltendZuMachen (ausgeliefert dritterErwerber besitzInGutemGlauben : Wertung) (beendigungDerAblieferung stichtag : Datum)
+    (gerichtlichGeltendGemachtAm : Option Datum) (gutImBesitzDesEmpfaengers : Wertung) : Wertung :=
+  Wertung.und (Wertung.nicht (Wertung.und ausgeliefert (Wertung.und dritterErwerber besitzInGutemGlauben)))
+    (Wertung.oder (Wertung.nicht ausgeliefert) (ZeitfrachtPfandrechtVerfrachter.pfandrechtNachAblieferung
+      beendigungDerAblieferung stichtag gerichtlichGeltendGemachtAm gutImBesitzDesEmpfaengers))
 
-theorem pfandrecht_725_gdw (a d g : Wertung) :
-    (pfandrechtGeltendZuMachen a d g = .nein ↔ a = .ja ∧ d = .ja ∧ g = .ja) ∧
-    (pfandrechtGeltendZuMachen a d g = .ja ↔ a = .nein ∨ d = .nein ∨ g = .nein) ∧
+/-- **Befund (§ 725 Satz 3):** Nach der Auslieferung ist das Pfandrecht gegenüber dem gutgläubigen dritten Erwerber ausgeschlossen, gleich wann geklagt wurde; vor der Auslieferung besteht es. -/
+theorem pfandrecht_725_731_ausschluss (b s : Datum) (g : Option Datum) (w d x : Wertung) :
+    pfandrechtGeltendZuMachen .ja .ja .ja b s g w = .nein ∧ pfandrechtGeltendZuMachen .nein d x b s g w = .ja ∧
     sicherung725 .schiff = .rechteEinesSchiffsglaeubigers ∧ sicherung725 .fracht = .rechteEinesSchiffsglaeubigers ∧
     sicherung725 .gueter = .pfandrechtAnDenGuetern := by
-  cases a <;> cases d <;> cases g <;> decide
+  refine ⟨?_, ?_, rfl, rfl, rfl⟩
+  · simp [pfandrechtGeltendZuMachen, Wertung.und, Wertung.nicht]
+  · cases d <;> cases x <;> simp [pfandrechtGeltendZuMachen, Wertung.und, Wertung.nicht, Wertung.oder]
+
+/-- **Befund (§ 731 Abs 3 Satz 2, § 623 Abs 2):** Ausgeliefert, kein dritter Erwerber, nie geklagt: nach Ablauf der dreißig Tage ist das Pfandrecht erloschen; rechtzeitige Klage erhält es, solange das Gut beim Empfänger ist. -/
+theorem pfandrecht_dreissigtage_731 :
+    pfandrechtGeltendZuMachen .ja .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ none .ja = .nein ∧
+    pfandrechtGeltendZuMachen .ja .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ none .ja = .offen ∧
+    pfandrechtGeltendZuMachen .ja .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ (some ⟨2026, 4, 1⟩) .ja = .ja ∧
+    pfandrechtGeltendZuMachen .ja .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ (some ⟨2026, 4, 2⟩) .ja = .nein ∧
+    pfandrechtGeltendZuMachen .ja .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ (some ⟨2026, 4, 1⟩) .nein = .nein ∧
+    pfandrechtGeltendZuMachen .ja .ja .offen ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ (some ⟨2026, 4, 1⟩) .ja = .offen ∧
+    pfandrechtGeltendZuMachen .offen .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ (some ⟨2026, 4, 1⟩) .ja = .ja ∧
+    pfandrechtGeltendZuMachen .offen .nein .nein ⟨2026, 3, 2⟩ ⟨2026, 5, 1⟩ none .ja = .offen := by decide +kernel
 
 /-! ## § 726: Persönliche Haftung -/
 
@@ -201,10 +221,13 @@ theorem dispache_727_729 :
 
 /-! ## §§ 730 und 731: Sicherheit und Auslieferung -/
 
-/-- § 730: Für die Beiträge des Schiffes ist den Ladungsbeteiligten Sicherheit zu bestellen, bevor das Schiff den Hafen des § 727 verlassen darf: ohne Sicherheit hindert § 730 das Auslaufen (`ja`); mit Sicherheit hindert er nicht (`nein`); in anderen Häfen sagt er nichts (`offen`).
+/-- § 730: Für die von dem Schiff zu leistenden Beiträge ist den Ladungsbeteiligten Sicherheit zu bestellen, bevor das Schiff den Hafen des § 727 verlassen darf: Schuldet das Schiff Beiträge und ist keine Sicherheit bestellt, hindert § 730 das Auslaufen (`ja`); mit Sicherheit hindert er nicht (`nein`); ohne Schiffsbeitrag und in anderen Häfen sagt er nichts (`offen`).
     @key 10001702/p730/t1 -/
-def auslaufenGehindert730 (imHafenDer727Verteilung sicherheitBestellt : Wertung) : Wertung :=
-  if imHafenDer727Verteilung = .ja then Wertung.nicht sicherheitBestellt else .offen
+def auslaufenGehindert730 (imHafenDer727Verteilung schiffSchuldetBeitraege sicherheitBestellt : Wertung) : Wertung :=
+  if imHafenDer727Verteilung ≠ .ja then .offen
+  else if sicherheitBestellt = .ja then .nein
+  else if schiffSchuldetBeitraege = .ja then Wertung.nicht sicherheitBestellt
+  else .offen
 
 /-- § 731 Abs 1: Der Schiffer darf Güter mit Havereibeiträgen vor deren Berichtigung oder Sicherstellung nicht ausliefern (`ja`: verboten).
     @key 10001702/p731/abs1 -/
@@ -241,8 +264,10 @@ theorem verbot_731_und_615 (g b : Wertung) (h : auslieferungVerboten731 g b = .j
     BesichtigungAnzeigeFrachtzahlung.auslieferungNichtGeschuldetVorSicherung, Wertung.oder]
 
 theorem sicherheit_730_731 :
-    auslaufenGehindert730 .ja .nein = .ja ∧ auslaufenGehindert730 .ja .ja = .nein ∧ auslaufenGehindert730 .nein .nein = .offen ∧
-    auslaufenGehindert730 .offen .nein = .offen ∧ auslaufenGehindert730 .ja .offen = .offen ∧
+    auslaufenGehindert730 .ja .ja .nein = .ja ∧ auslaufenGehindert730 .ja .ja .ja = .nein ∧ auslaufenGehindert730 .nein .ja .nein = .offen ∧
+    auslaufenGehindert730 .offen .ja .nein = .offen ∧ auslaufenGehindert730 .ja .ja .offen = .offen ∧
+    auslaufenGehindert730 .ja .nein .nein = .offen ∧ auslaufenGehindert730 .ja .offen .nein = .offen ∧
+    auslaufenGehindert730 .ja .nein .ja = .nein ∧
     auslieferungVerboten731 .ja .nein = .ja ∧ auslieferungVerboten731 .ja .ja = .offen ∧ auslieferungVerboten731 .nein .nein = .offen ∧
     schifferPersoenlichVerantwortlich731 .ja .ja .nein = .ja ∧ schifferPersoenlichVerantwortlich731 .nein .ja .nein = .offen ∧
     schifferPersoenlichVerantwortlich731 .ja .ja .ja = .offen ∧
@@ -251,7 +276,7 @@ theorem sicherheit_730_731 :
     pfandrechtAusgeuebt731 .gueter = .verfrachter ∧ pfandrechtAusgeuebt731 .schiff = .nichtGeregelt ∧
     pfandrechtAusgeuebt731 .fracht = .nichtGeregelt := by decide
 
-/-! ## §§ 732 und 733: Gleichgestellte Verluste -/
+/-! ## § 732: Gleichgestellte Verluste -/
 
 /-- § 732 Abs 1: Hat der Schiffer zur Fortsetzung der Reise, aber für eine Aufwendung, die nicht zur großen Haverei gehört, die Ladung verbodmet oder Ladungsteile verkauft oder verwendet, tragen alle Ladungsbeteiligten den Verlust nach den Grundsätzen der großen Haverei (`ja`); sonst sagt § 732 nichts.
     @key 10001702/p732/abs1 -/
@@ -268,25 +293,8 @@ theorem verlust_732_gegen_reinerloes :
     SchifferLadungVerbodmung.ersatzwert true (some 1000) true 1500 = some 1500 ∧ verlust732Cent 1000 0 = 1000 ∧
     verlust732Cent 1000 400 = 600 ∧ verlust732Cent 1000 1200 = 0 := by decide
 
-/-- § 733: Die Beiträge und Vergütungen in den Fällen der §§ 635 und 732 stehen denen der großen Haverei in allen rechtlichen Beziehungen gleich. -/
-inductive Anlass733 where
-  | grosseHaverei
-  | aufenthalt635
-  | verlust732
-  | anderer
-  deriving DecidableEq, Repr
-
-/-- § 733: Gleichstellung: für große Haverei und die Fälle der §§ 635, 732 gelten die Rechtsfolgen der großen Haverei (`ja`); für andere sagt § 733 nichts.
-    @key 10001702/p733/t1 -/
-def giltHavereiRecht (a : Anlass733) : Wertung :=
-  match a with
-  | .anderer => .offen
-  | _ => .ja
-
-theorem gleichstellung_733 :
-    giltHavereiRecht .aufenthalt635 = .ja ∧ giltHavereiRecht .verlust732 = .ja ∧ giltHavereiRecht .grosseHaverei = .ja ∧
-    giltHavereiRecht .anderer = .offen ∧ nachHavereiGrundsaetzenZuTragen .ja .ja .ja = .ja ∧
-    nachHavereiGrundsaetzenZuTragen .ja .nein .ja = .offen ∧ nachHavereiGrundsaetzenZuTragen .nein .ja .ja = .offen ∧
-    nachHavereiGrundsaetzenZuTragen .ja .ja .nein = .offen := by decide
+theorem gleichgestellte_verluste_732 :
+    nachHavereiGrundsaetzenZuTragen .ja .ja .ja = .ja ∧ nachHavereiGrundsaetzenZuTragen .ja .nein .ja = .offen ∧
+    nachHavereiGrundsaetzenZuTragen .nein .ja .ja = .offen ∧ nachHavereiGrundsaetzenZuTragen .ja .ja .nein = .offen := by decide
 
 end AustrianLawLean.UGB.HavereiSicherheitDispache
