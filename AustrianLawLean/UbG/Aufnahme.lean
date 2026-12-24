@@ -51,11 +51,11 @@ ist der für die Patientenanwälte zuständige Verein (§ 13), die Patientenanw�
 
 ## Nicht modelliert
 
-* Die Untersuchung und Bescheinigung im Einzelnen (§ 8 Abs 2 bis 4: Verordnung, Abklärung milderer Mittel, Inhalt der Bescheinigung), die Ausnahmen für die Organe des öffentlichen Sicherheitsdienstes
-  (§ 9 Abs 2 und 3 UbG: Vorführung ohne Bescheinigung etwa bei Gefahr im Verzug, bei einem Facharzt oder Notarzt, bei Fernbleiben bis zu sieben Tagen), die Verständigung der Vertrauensperson und
-  der Angehörigen (§ 10 Abs 2, § 17 UbG: Verständigung des Gerichts), die Nichtaufnahme (§ 10 Abs 5 und 6), die Überstellung (RS0127805).
-* Die Rechte des Patientenanwalts im Einzelnen (§§ 14 Abs 5, 15, 16), die Vertretung durch einen gewählten Vertreter und die Vertrauensperson (§ 16, § 16a), Handlungsfähigkeit des Patienten (§ 14 Abs 4:
-  nur festgehalten, nicht gerechnet).
+* Die Untersuchung und Bescheinigung im Einzelnen (§ 8 Abs 2 bis 4: Verordnung, Abklärung milderer Mittel, Inhalt der Bescheinigung), die
+  Nichtaufnahme (§ 10 Abs 5 und 6), die Überstellung (RS0127805). Die Vorführung ohne Bescheinigung (§ 9 Abs 2 und 3) rechnet `UbG.Polizei`, die
+  Verständigung des Gerichts (§ 17) `UbG.Verfahren`.
+* Die Rechte des Patientenanwalts im Einzelnen (§ 14 Abs 5; §§ 15, 16 rechnet `UbG.Vertretung`, ebenso § 16a), Handlungsfähigkeit des Patienten
+  (§ 14 Abs 4: nur festgehalten, nicht gerechnet).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -93,7 +93,7 @@ structure Bringung where
   bescheinigt : Bool
   /-- Welcher Art der Arzt ist, der bescheinigt hat. -/
   arzt : Bescheiniger
-  /-- Ein Fall des § 9 Abs 3 UbG liegt vor (Parameter, nicht modelliert). -/
+  /-- Ein Fall des § 9 Abs 3 UbG liegt vor (Parameter; die Fälle rechnet `UbG.Polizei.abs3`). -/
   ausnahmeNachParagraph9 : Bool
   deriving DecidableEq, Repr
 
