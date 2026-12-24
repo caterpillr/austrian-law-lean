@@ -64,6 +64,8 @@ Integration gibt es diese Teilgrenze nicht; dort ist nur die Grundregel geprüft
 
 ## Nicht modelliert
 
+* Waldkindergartengruppen haben eigene Höchstzahlen (§ 21a Abs 4: 16, mit dritter Betreuungsperson 20); die Grenzen dieses
+  Moduls gelten für sie nicht.
 * Abs 2 und Abs 4 bis 7 (Teilung von Plätzen, Überschreitung mit Anzeige und Fiktion, Kleingruppen): in
   `TKBG.GruppenAusnahmen`.
 * Abs 3: gleich große Gruppen (keine Zahlenregel).

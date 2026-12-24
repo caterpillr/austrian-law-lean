@@ -38,14 +38,17 @@ verstößt, ist „mit einer Geldstrafe bis zu 440,- Euro“ zu bestrafen.
 
 ## Geltungsbeginn
 
-Fassung LTI40051531. Die Funktionen mit `stichtag` rechnen ab dem 24. Dezember 2026 (Tag des Modells); für frühere Tage geben
-sie `offen`, weil die früheren Fassungen nicht modelliert sind.
+Fassung LTI40051531. Die frühere Fassung LTI40047735 (Stichtag 1. Jänner 2023) unterscheidet sich nur darin, dass sie die
+‚Wohnsitzgemeinde‘ statt der ‚Hauptwohnsitzgemeinde‘ nennt. §§ 28 und 48 stehen in LTI40047737 und LTI40053195; die Höchststrafe
+für Eltern (440 Euro) nannte auch die Fassung LTI40047753 (dort lit q). Die Entscheidungen LVwG-2020/32/1462-1 und LVwG-2022/17/1410-2 zitieren § 26
+Abs 7 mit ‚höchstens drei Wochen‘ Urlaub: Die fünf Wochen gelten im Modell ab dem 1. Jänner 2023, frühere Tage sind nicht
+modelliert.
 
 ## Lesart
 
 * **Ende Februar** ist der letzte Tag des Februar (28. oder 29.). Fällt er auf einen freien Tag, ist offen, ob die Frist nach
   § 33 Abs 2 AVG auf den nächsten Werktag rückt; das Modell führt beide Enden.
-* **Verspätete Anzeige.** Der Wortlaut nennt keine Folge; das Modell gibt `offen`.
+* **Verspätete Anzeige.** Der Wortlaut nennt keine Folge, das Landesverwaltungsgericht entscheidet verschieden (Spannungen).
 * **Genehmigungsfiktion** (Abs 6). Die Frist läuft sechs Wochen (42 Tage) ab dem Einlangen der vollständigen Anzeige; ob ihr
   Ende an einem freien Tag verschoben wird, ist offen. Ein innerhalb der Frist erlassener Versagungsbescheid verhindert die
   Ausnahme; nach Ablauf gilt sie als genehmigt, auch wenn die Voraussetzungen fehlen.
@@ -54,7 +57,21 @@ sie `offen`, weil die früheren Fassungen nicht modelliert sind.
 
 ## Rechtsprechung
 
-Siehe `TKBG.Besuchspflicht`.
+Zur Anzeigefrist des Abs 5 gibt es Entscheidungen des LVwG Tirol (Abfrage: LVwG, Suchworte ‚Kindergarten UND Besuchspflicht‘,
+20 Treffer; VwGH und VfGH: keine Entscheidung zur Frist gefunden), siehe Spannungen.
+
+## Spannungen
+
+### Ob eine nach Ende Februar eingebrachte Anzeige ihre Wirkung verliert
+**Art:** Gerichte
+
+**Wortlaut:** § 26 Abs 5 „Eine Anzeige nach Abs. 4 ist bis spätestens Ende Februar vor dem Beginn des Kindergartenjahres bei der Gemeinde, in der das Kind seinen Hauptwohnsitz hat, schriftlich einzubringen.“ (LTI40051531); eine Folge der Verspätung nennt er nicht.
+
+**Rechtsprechung:** LVwG Tirol LVwG-2021/32/2114-1, 14.09.2021 (ECLI:AT:LVWGTI:2021:LVwG.2021.32.2114.1): »Da die materiell-rechtliche Frist zur Einbringung der Anzeige versäumt wurde, war der behördliche Spruch insofern zu korrigieren, wonach die Anzeige als verspätet zurückzuweisen ist.« Ebenso LVwG-2020/32/1462-1, 22.07.2020.
+
+**Rechtsprechung:** LVwG Tirol LVwG-2021/27/1335-1, 09.06.2021 (ECLI:AT:LVWGTI:2021:LVwG.2021.27.1335.1): »Die Beachtung der Frist zählt nicht zu den Voraussetzungen für die Ausnahme von der Besuchspflicht.« Dort auch: Ohne fristgerechte Verständigung der Gemeinde nach Abs 3 sei die Frist nicht beachtlich.
+
+**Modell:** Die Folge der Verspätung ist `offen` (`folgeVerspaetung` rechnet die drei Lesarten, `verspaetung_offen` zeigt, dass sie auseinandergehen).
 
 ## Nicht modelliert
 
@@ -74,8 +91,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
 
-/-- Ab diesem Tag rechnet das Modell; die früheren Fassungen sind nicht modelliert. -/
-def modellBeginn : Datum := ⟨2026, 12, 24⟩
+/-- Ab diesem Tag ist der Wortlaut gelesen; die früheren Fassungen sind nicht modelliert. -/
+def modellBeginn : Datum := ⟨2023, 1, 1⟩
 
 /-! ## Abs 4: die Ausnahmegründe -/
 
@@ -114,6 +131,23 @@ def endeFebruar (jahr : Nat) : Datum := ⟨jahr, 2, Datum.tageImMonat jahr 2⟩
 `ja`; fällt er auf einen freien Tag, bis zum nächsten Werktag `offen`; danach `nein`. -/
 def anzeigeRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (endeFebruar jahr) eingebracht
+
+/-- Die drei Lesarten des LVwG Tirol zur verspäteten Anzeige. -/
+inductive Lesart where
+  /-- Materiell-rechtliche Frist: Die Anzeige ist zurückzuweisen. -/
+  | materiell
+  /-- Ordnungsfrist: Die Verspätung schadet nicht. -/
+  | ordnungsfrist
+  /-- Die Frist zählt nur, wenn die Gemeinde nach Abs 3 rechtzeitig verständigt hat. -/
+  | verstaendigung
+  deriving DecidableEq, Repr
+
+/-- § 26 Abs 3 und 5: Führt die Verspätung nach der Lesart zum Verlust der Anzeige? -/
+def folgeVerspaetung (l : Lesart) (gemeindeRechtzeitigVerstaendigt : Bool) : Bool :=
+  match l with
+  | .materiell => true
+  | .ordnungsfrist => false
+  | .verstaendigung => gemeindeRechtzeitigVerstaendigt
 
 /-! ## Abs 6: Sechswochenfrist -/
 
@@ -223,6 +257,12 @@ theorem anzeige_grenzen :
     anzeigeRechtzeitig 2027 ⟨2027, 3, 2⟩ = .nein ∧ anzeigeRechtzeitig 2028 ⟨2028, 2, 29⟩ = .ja ∧
     anzeigeRechtzeitig 2028 ⟨2028, 3, 1⟩ = .nein := by
   decide +kernel
+
+/-- Die Lesarten gehen für jede verspätete Anzeige auseinander, auch wenn die Gemeinde rechtzeitig verständigt hat. -/
+theorem verspaetung_offen (v : Bool) : folgeVerspaetung .materiell v ≠ folgeVerspaetung .ordnungsfrist v := by
+  cases v <;> decide
+
+example : folgeVerspaetung .verstaendigung false = false ∧ folgeVerspaetung .verstaendigung true = true := by decide
 
 /-- § 26 Abs 6: Anzeige vollständig am 1. März 2027: Die sechs Wochen enden am 12. April 2027 (Montag). Bis dahin schwebt die
 Ausnahme, am 13. April gilt sie als genehmigt. Ein Versagungsbescheid am 12. April wirkt, am 13. April nicht mehr. -/
