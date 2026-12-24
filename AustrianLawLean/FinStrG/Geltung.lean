@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 195 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2g und die Fassungstage der §§ 220 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -56,7 +56,7 @@ open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGue
 
 /-! ## Fassungstage der §§ 1 bis 194e -/
 
-/-- Novellen, die §§ 1 bis 194e geändert haben und deren Tag die Module brauchen. -/
+/-- Novellen, die §§ 1 bis 219 geändert haben und deren Tag die Module brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -150,9 +150,11 @@ inductive Novelle where
   | gehoerlos1999
   /-- BGBl. I Nr. 13/2014: neue Fassung der mündlichen Verhandlung vor dem Bundesfinanzgericht (§ 160). -/
   | bfgVerhandlung2014
+  /-- BGBl. I Nr. 94/2021: Europäische Staatsanwaltschaft (§ 195 Abs 1). -/
+  | eusta2021
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 194e. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 219. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩
@@ -200,6 +202,7 @@ def Novelle.inkraft : Novelle → Datum
   | .sprachbehindert2025 => ⟨2025, 1, 1⟩
   | .gehoerlos1999 => ⟨1999, 8, 18⟩
   | .bfgVerhandlung2014 => ⟨2014, 3, 1⟩
+  | .eusta2021 => ⟨2021, 5, 29⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -267,6 +270,10 @@ theorem novellen_grenztage_erkenntnis :
 
 /-- Grenztag für das Beschwerdeverfahren (§ 160). -/
 theorem novellen_grenztag_bfg : seit .bfgVerhandlung2014 ⟨2014, 3, 1⟩ = true ∧ seit .bfgVerhandlung2014 ⟨2014, 2, 28⟩ = false := by
+  decide +kernel
+
+/-- Grenztag für das gerichtliche Verfahren (§ 195). -/
+theorem novellen_grenztag_eusta : seit .eusta2021 ⟨2021, 5, 29⟩ = true ∧ seit .eusta2021 ⟨2021, 5, 28⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/
