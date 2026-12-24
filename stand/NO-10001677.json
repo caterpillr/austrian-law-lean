@@ -157,6 +157,11 @@
       "dateien": [
         "AustrianLawLean/NO/Disziplinar.lean"
       ],
+      "historisch": [
+        "NOR40021905",
+        "NOR40114737",
+        "NOR40190361"
+      ],
       "notiz": "Disziplinarstrafen (Geldbuße bis 50 000 und 1 000 000 Euro, Suspension bis ein Jahr), Ordnungsstrafen bis 10 000 Euro"
     },
     {
@@ -170,6 +175,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "historisch": [
+        "NOR40015839",
+        "NOR40072233",
+        "NOR40094866"
       ],
       "notiz": "Verjährung der Verfolgung (ein, fünf, zehn Jahre; kumulative Lesart), Hemmung"
     },
@@ -1624,7 +1634,8 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/NO/Herausgabe.lean",
-        "AustrianLawLean/NO/NotariellesTestament.lean"
+        "AustrianLawLean/NO/NotariellesTestament.lean",
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
       ]
     },
     {
@@ -2585,6 +2596,908 @@
       ],
       "historisch": [
         "NOR40114719"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40192900",
+      "hash": "sha256:3b0384429c91a38c571cf0e678d7df1cab2fb13e7d41ca6c0f86929017404eb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Suspension.lean"
+      ],
+      "historisch": [
+        "NOR40015859",
+        "NOR40072235",
+        "NOR40094869",
+        "NOR40114747"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40114748",
+      "hash": "sha256:3ae0fbe3d31a74b3053642fc8520f93c5324a9ebf1aacf58a61acace76017cd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Suspension.lean"
+      ],
+      "historisch": [
+        "NOR40015860"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40094870",
+      "hash": "sha256:7cf0f6301afcfadf1656b3d7329756eb9594abc97ca29a395ab6541529d7727b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Suspension.lean"
+      ],
+      "historisch": [
+        "NOR40015861"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40114749",
+      "hash": "sha256:e748dfa1d3e518528e8bbe2565989f669e763f45bc0bf866dbc2e141756819ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsunfaehigkeit.lean"
+      ],
+      "historisch": [
+        "NOR40015862",
+        "NOR40072236"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR40114758",
+      "hash": "sha256:4d7fd11bdcc4fc5d6cc600e24271ace246318f4f5d5de7ba9afff66638acda02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Amtsunfaehigkeit.lean",
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40094871",
+      "hash": "sha256:5f2ecea9b97dcce19f583c645545ea04a2b0db6cedee9ee018c012660fa8b24b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/DisziplinarKosten.lean"
+      ],
+      "historisch": [
+        "NOR40015863",
+        "NOR40021906"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40015864",
+      "hash": "sha256:39d0c37c7eb7110f0629a80138a2baa998bced0f5e50cb99a66095a33227c4cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/DisziplinarKosten.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40094872",
+      "hash": "sha256:792ff5f59dca654cf1afe41a2cdda35faee7748ce8e144d1b66866cf6f61695c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Strafbestimmungen.lean"
+      ],
+      "historisch": [
+        "NOR40015865",
+        "NOR40021907"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40015866",
+      "hash": "sha256:3c2d3a04bfea1c52432e51bc145308acbe401f83a4f35c1e15d3162e8905216c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Strafbestimmungen.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40154382",
+      "hash": "sha256:e17dfbadf17e049253d74c42da231a4a54ca4a4985ff34d941008c7b0b190afd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinarsenat.lean"
+      ],
+      "historisch": [
+        "NOR40015852"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40015853",
+      "hash": "sha256:295c7db1d6f947fe0f004bbb14e5db1d44f3aacafa4d1425adf771a590a199f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinarsenat.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40015854",
+      "hash": "sha256:5e1929f5f86ba8b7a2f64be39aa752b655c8b389348f963c90553da19c23e8a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Disziplinarsenat.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40015855",
+      "hash": "sha256:42db5aed0fa2f7fa63eb8bc823a528d0bb1227b71f031e2ddd168ab2c2a6c856",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/EinleitungUndKundmachung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40015856",
+      "hash": "sha256:03dd0bb6e4b260fba10fae085813ea5074b0711f3221bc568f86cd2e0444d487",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/EinleitungUndKundmachung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40072234",
+      "hash": "sha256:525ee3853fbf38ba586fe9c6275c03c24e36773f3b983ce285149e88adf2369d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/EinleitungUndKundmachung.lean"
+      ],
+      "historisch": [
+        "NOR40015857"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40015858",
+      "hash": "sha256:6e64b128ccd5fe8ac2fdb011607c9730b0689d36ca2d2f15dda9fdfcfe52be6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Loeschung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40030072",
+      "hash": "sha256:6d5b4912da37700f7bca95473ffd0f1f3d652976611a78f1240a5b74bd63a87d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Schiedsgerichte.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40045876",
+      "hash": "sha256:424cbdf313a3458da359284232a533ab06bf66bafc3b6a40a7c07581936f8199",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40094880",
+      "hash": "sha256:91b17587292b8058a9d6b5bb5a3e9474b5fb8312a6dc18f1b2ddd16dda918f6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40196785",
+      "hash": "sha256:439ccf462fa7c075d4a0c382bbd6c24be96f69060d702854d005ae7dab66808b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40216580",
+      "hash": "sha256:2c05aa03d06cf18eccfd6782cad1119d40ed38b909daa5f94494e652febeeaff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40221803",
+      "hash": "sha256:00669cbfa5ee2eac5cdc81249a48da78ba52350599ca1918686e6152724ed46c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40190368",
+      "hash": "sha256:2446a02ba86aa754367f2c201a2b20382ccc3cea1de42af0521a83281a54ce97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "25",
+      "dokumentnummer": "NOR40182062",
+      "hash": "sha256:aafd2657f8538e8f1ba576b2fc1cf88b6736135c98528daa3cd979008b6a6852",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "115",
+      "dokumentnummer": "NOR40203021",
+      "hash": "sha256:e3049555554625edae10699b5d77f05d79e18bf4b208203a99892dd44b268997",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40154388",
+      "hash": "sha256:dcbbc2ad714eaef2714bf019e984a70ca0dd6c07563b8ff23adf12c39b62c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40156022",
+      "hash": "sha256:dcbbc2ad714eaef2714bf019e984a70ca0dd6c07563b8ff23adf12c39b62c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40015981",
+      "hash": "sha256:803fc8d1521d42dc7b71603e4c2b95f60e6c2f8aab04b514e922fcfc0aeed49c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 7 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40066099",
+      "hash": "sha256:ace059b5e71ff9bf6d4c9c1309e9db3c1308fe60c22fdd615f44b7813de740cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40030074",
+      "hash": "sha256:0a456d9b4a54dfe037aee97ff7c34e9c2aabf8af6d1aedbe0fde447c91ceac06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40079140",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 10 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40079141",
+      "hash": "sha256:3c15a634c00749d3643e7fcdaa24a5fb7020dbf6758ce2933a0819b03f9bf751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40114752",
+      "hash": "sha256:583a24682a3aed24c6180a42f1831cff86944cbc4511595c62c5c5271fd124c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40154385",
+      "hash": "sha256:567448c05e9a7cd8b66e72f82a5f3973fecfc7140ccc1e07577b053140199ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40114753",
+      "hash": "sha256:67667577c9d820a65e0426e76c9e9acc2b3c6ab26d09b0021b43d6a35f45d319",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40154386",
+      "hash": "sha256:a22f5d469efa5a2248e95d630c0efe4ca3a6683d1b52fe08782d8f964312ed2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40114754",
+      "hash": "sha256:d3b8b767c9da0fccd0d2f01027d6f276c78f3d1f97ad8e67e372f637852c0c30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40154387",
+      "hash": "sha256:c73b9b028b56ccacd6328e5c9e35ebb3997d72bdccc11d84c567c4aad70ed9dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40114755",
+      "hash": "sha256:890ba04fe733d3026f5757057e6521f2a9820b86700f1d822f91205c7fbe2ca6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40114756",
+      "hash": "sha256:005528ee26f84c7f5e9cc9d4e3da915a2ccdd7639bafe0da94ab462748a44462",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR40114757",
+      "hash": "sha256:2a7c9f8e0c31835ca45b784edd498128483eb16facc971f2ec6fb283f9f84c16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 11 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40115414",
+      "hash": "sha256:dcbbc2ad714eaef2714bf019e984a70ca0dd6c07563b8ff23adf12c39b62c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 12 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097931",
+      "hash": "sha256:28a61f77452dbde97ff9eb1019ceff2472b114624fc2eff72f98005402fe0ce0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40072237",
+      "hash": "sha256:f00073d17a4e5d00fba7b58768f3db42e5a134cf6bbf057d98bfa3562a909bc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40072238",
+      "hash": "sha256:acf3e226a42ecbc72e6cfb443382c333722b64ca23cff8f765fc79d7a9dd2f8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40072239",
+      "hash": "sha256:f798d805b84a6dbfb5e894f4be3a0181e47e9c402fe9a714849b0bcbe504c447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40072240",
+      "hash": "sha256:f94c8b1e9ec3772883dbccbb7736b2b8d6d351423bbf079f003a34b7dc27a577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40072241",
+      "hash": "sha256:b5d57d4915c9ad2da10061b9ad831cb1d69eaca6e6daa4ddaf4f70690958b002",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40072242",
+      "hash": "sha256:fb1659a0b5274fe4d27151f5d26fd21d02e70af67d98c48f8db477ba0bfc0bc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR40072243",
+      "hash": "sha256:f83c3eb0be7fc1989987db83f041a241869b040d7e0aaa6331d0ef3736c7aab1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR40072244",
+      "hash": "sha256:5689351c8b23b700fedd558f822874c81178544e7276d86159d023a308b95d75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40073979",
+      "hash": "sha256:80dabc55592f2036a0eb61e68421b7df12b6e5b20c06d4a4ea2c6a558f5692aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "18",
+      "dokumentnummer": "NOR40079138",
+      "hash": "sha256:ae1f30400dac6c136f6f03d05967f09352d8e357174dbb75e8bcde4dac6ed020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 13 §",
+      "nummer": "19",
+      "dokumentnummer": "NOR40079139",
+      "hash": "sha256:97299576cf5340f5d04d59435aae2d3f82020d4311394ae358487e47488e769a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40156020",
+      "hash": "sha256:3fb4d915700b03a566a3d6a8082d8ae684441d5e5635731e869640db7eab5e27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40156021",
+      "hash": "sha256:e71e34e0c77b84f2347037024f972a50c3d204a0d6f2e605b506867533c1eb04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40114709",
+      "hash": "sha256:bd36809f5340d307c1466be3c1ae0aaf67592b2280bf7558fc97ec4141b8f15e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40094882",
+      "hash": "sha256:eeda5bddbaf69bddeee808a52249e23de8a6ed31ae7750af43de94e1bfe57c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40094883",
+      "hash": "sha256:2b0e73d9ed4d06f31231f52d39b916cd68c483149ee6f10b04bcca67e0942f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40094884",
+      "hash": "sha256:2a5dff87994f32d3d1565f2ee666f06cfdc8919d9e9e6f068a7e9e9c3a919952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR40094885",
+      "hash": "sha256:585cb4ecba9b9f4a188cb08c505fbfc6c42cdf8e3e3679836849369e104fbbcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 17 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40094887",
+      "hash": "sha256:308f30d6c790707d777ec0d67aa80a2882770854cf9ea95a5ee4e9e144a2fb8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 18 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109639",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 18 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109640",
+      "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40046867",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art. 32 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047005",
+      "hash": "sha256:2f9e838c97c7fef20836d5f8579683cdbd051c42812a0379749144e4ac79d5ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40021908",
+      "hash": "sha256:2b67fd4b59190b4df325b4a72e0f80714a0e9edda3760227e9ed1179f5680432",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Uebergangsrecht.lean"
       ]
     },
     {

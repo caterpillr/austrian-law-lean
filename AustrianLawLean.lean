@@ -1767,6 +1767,7 @@ import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
+import AustrianLawLean.Fragen.NotarAmt
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
@@ -2724,6 +2725,7 @@ import AustrianLawLean.NO.Aktenuebernahme
 import AustrianLawLean.NO.Aktenverwahrung
 import AustrianLawLean.NO.Amtsantritt
 import AustrianLawLean.NO.AmtsendeUndAbwesenheit
+import AustrianLawLean.NO.Amtsunfaehigkeit
 import AustrianLawLean.NO.Ausfertigung
 import AustrianLawLean.NO.Befangenheit
 import AustrianLawLean.NO.Beglaubigungen
@@ -2734,7 +2736,10 @@ import AustrianLawLean.NO.Besetzung
 import AustrianLawLean.NO.Beurkundung
 import AustrianLawLean.NO.Delegiertentag
 import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.DisziplinarKosten
+import AustrianLawLean.NO.Disziplinarsenat
 import AustrianLawLean.NO.Einfuehrung1871
+import AustrianLawLean.NO.EinleitungUndKundmachung
 import AustrianLawLean.NO.Ernennung
 import AustrianLawLean.NO.FreiwilligeFeilbietung
 import AustrianLawLean.NO.GeldwaescheSorgfalt
@@ -2747,6 +2752,7 @@ import AustrianLawLean.NO.KandidatenEintragung
 import AustrianLawLean.NO.KandidatenStreichung
 import AustrianLawLean.NO.Kanzlei
 import AustrianLawLean.NO.Kollegium
+import AustrianLawLean.NO.Loeschung
 import AustrianLawLean.NO.Notarenrichter
 import AustrianLawLean.NO.NotariatsaktAufnahme
 import AustrianLawLean.NO.NotariatsaktMaengel
@@ -2765,12 +2771,16 @@ import AustrianLawLean.NO.Rechtsmittel
 import AustrianLawLean.NO.Register
 import AustrianLawLean.NO.RegisterBestaetigung
 import AustrianLawLean.NO.Revision
+import AustrianLawLean.NO.Schiedsgerichte
 import AustrianLawLean.NO.SiegelUndSignatur
 import AustrianLawLean.NO.Standesverfahren
+import AustrianLawLean.NO.Strafbestimmungen
 import AustrianLawLean.NO.Studium
 import AustrianLawLean.NO.Substitutenbestellung
 import AustrianLawLean.NO.SubstitutWirkung
+import AustrianLawLean.NO.Suspension
 import AustrianLawLean.NO.TatsaechlicheVorgaenge
+import AustrianLawLean.NO.Uebergangsrecht
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll
@@ -3635,6 +3645,7 @@ import AustrianLawLean.UGB.AnnahmeZahlungsStattFrachtVerlust
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierteAllaussagen
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
+import AustrianLawLean.UGB.AufenthaltAusbesserungKosten
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.BesatzungSegelfertigkeitHaefen
 import AustrianLawLean.UGB.BesichtigungAnzeigeFrachtzahlung
@@ -3642,6 +3653,7 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
@@ -3655,6 +3667,7 @@ import AustrianLawLean.UGB.FirmenbuchJuristischePersonenEhepakte
 import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
+import AustrianLawLean.UGB.FrachtvertragZufall
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UGB.Gesetzeskopf
@@ -3672,6 +3685,8 @@ import AustrianLawLean.UGB.KommissionHaftungForderungen
 import AustrianLawLean.UGB.KommissionProvisionPfandrecht
 import AustrianLawLean.UGB.KommissionSelbsteintritt
 import AustrianLawLean.UGB.Kommissionsgeschaeft
+import AustrianLawLean.UGB.KonnossementAuslieferung
+import AustrianLawLean.UGB.KonnossementAusstellung
 import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
@@ -3711,6 +3726,7 @@ import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.ReederReederei
+import AustrianLawLean.UGB.RueckgriffBefrachter
 import AustrianLawLean.UGB.RuecknahmeGutes
 import AustrianLawLean.UGB.RuegeAliudAufbewahrung
 import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
@@ -3743,6 +3759,7 @@ import AustrianLawLean.UGB.WartezeitRuecktrittFautfracht
 import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
 import AustrianLawLean.UGB.Zahlungsverzug
+import AustrianLawLean.UGB.ZeitfrachtPfandrechtVerfrachter
 import AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
 import AustrianLawLean.UGB.Zurueckbehaltungsrecht
 import AustrianLawLean.UIG.Begriff

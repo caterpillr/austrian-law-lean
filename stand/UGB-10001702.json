@@ -3355,7 +3355,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/WertpapierePfandrecht.lean"
+        "AustrianLawLean/UGB/WertpapierePfandrecht.lean",
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
       ]
     },
     {
@@ -3368,7 +3369,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/WertpapierePfandrecht.lean"
+        "AustrianLawLean/UGB/WertpapierePfandrecht.lean",
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
       ]
     },
     {
@@ -6267,6 +6269,477 @@
       "hash_stand": "2026-12-18",
       "dateien": [
         "AustrianLawLean/UGB/AnnahmeZahlungsStattFrachtVerlust.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "635",
+      "dokumentnummer": "NOR12022169",
+      "hash": "sha256:5ab69cbc800277199da811c96c18b04865646356162098ce0229e8ec6e020d5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/AufenthaltAusbesserungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "636a",
+      "dokumentnummer": "NOR12022171",
+      "hash": "sha256:12d28c3c6ad422c12ad99abd7884878dc562aa299e468886beef6d8f372d3e38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/AufenthaltAusbesserungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "637",
+      "dokumentnummer": "NOR12022172",
+      "hash": "sha256:01a75f0a40d4050b21a4b15b9a97328a2a31b40b8b5ab4c48ec5dfe8e9c92dfe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/AufenthaltAusbesserungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "638",
+      "dokumentnummer": "NOR12022173",
+      "hash": "sha256:5a31b1bef2e1d1b3e1a5083807a33eff400bb9812d51c0568876d51243101945",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/AufenthaltAusbesserungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "639",
+      "dokumentnummer": "NOR12022174",
+      "hash": "sha256:13599f2393f0c59413f9ebb1ebf93278fe528ac9e789edaa4a9d2397688fefd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/AufenthaltAusbesserungKosten.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "641",
+      "dokumentnummer": "NOR12022176",
+      "hash": "sha256:7dcc8f61caa8b56caf2aa652bf188d4d3baaefe7fe3d29ce5c8ee051067b806f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/AufenthaltAusbesserungKosten.lean",
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "630",
+      "dokumentnummer": "NOR12022164",
+      "hash": "sha256:6e99af41990c039c6c48397e4830a6958e30b0befb0c6fcdb97a66d236edf8b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/DistanzfrachtZusammengesetzteReise.lean",
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "631",
+      "dokumentnummer": "NOR12022165",
+      "hash": "sha256:c8c39840af946fc4abb9202862d7bc8e74c78aa97f92b8cf560babbc953d57b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/DistanzfrachtZusammengesetzteReise.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "632",
+      "dokumentnummer": "NOR12022166",
+      "hash": "sha256:5cdef141a0061d1ea60353fb4daa9bf3c3c77a8cb480eb1949eda92482a0a373",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/DistanzfrachtZusammengesetzteReise.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "634",
+      "dokumentnummer": "NOR12022168",
+      "hash": "sha256:de29ed5d9d8786a10272316d55bbc29dd0a82e312d731f75a19dcbdd6c088bdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/DistanzfrachtZusammengesetzteReise.lean",
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "640",
+      "dokumentnummer": "NOR12022175",
+      "hash": "sha256:9ededd99f2abaa9029de8e22dceb5638ed022b7ce8378446a1774df2b0712668",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/DistanzfrachtZusammengesetzteReise.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "628",
+      "dokumentnummer": "NOR12022162",
+      "hash": "sha256:d2000259bd2933eba7bbb715d60b305d330eb90a2e17999f9ccdfa8ab60f2935",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "629",
+      "dokumentnummer": "NOR12022163",
+      "hash": "sha256:3764620b0cfbbc753f76cc35d4049e67ba0fdfcb6283695d6b3663e81c43346e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "633",
+      "dokumentnummer": "NOR12022167",
+      "hash": "sha256:34290533702025ca9f1b4cddc89191dd7589a0725211ea2a5e2098733dfe2c1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "636",
+      "dokumentnummer": "NOR12022170",
+      "hash": "sha256:380d9c13b82fdade67787c8dbad6c056165fbe39c91d92cc42af0493b0b4db58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/FrachtvertragZufall.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "647",
+      "dokumentnummer": "NOR12022182",
+      "hash": "sha256:1905cb8d6e7ca4cef4466ee9e6eeba5f4331c1baefdb120107ecbcae68f3734f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "648",
+      "dokumentnummer": "NOR12022183",
+      "hash": "sha256:36710bd18bab495af4fad72ed88f0467157ab6763647de6e8f08b5c7268c7286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "649",
+      "dokumentnummer": "NOR12022184",
+      "hash": "sha256:b6d9c3e17d19c22667bb0c6fc13542d7668b684c3255490a82a01cdff200fb7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "650",
+      "dokumentnummer": "NOR12022185",
+      "hash": "sha256:71c3dc66bfa312d2134e46a1945dd8c6922737c0be1a01ddf8bbd7ba55b16c17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "651",
+      "dokumentnummer": "NOR12022186",
+      "hash": "sha256:406d3396ba3500472acc39b06d2da528f8451c39276137ebe4e639207926f055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "652",
+      "dokumentnummer": "NOR12022187",
+      "hash": "sha256:635497804c5914c84db65b3ecd2dc9e671dca610d5b35243a7791fd8416c9168",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "653",
+      "dokumentnummer": "NOR12022188",
+      "hash": "sha256:c1588062e8d62c1594b29fd45f67296d1b989e5099b8d7f4cf85411dfa961afd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "654",
+      "dokumentnummer": "NOR12022189",
+      "hash": "sha256:1f6e8e11a2820286421d67ac5050a35291a10e9c62a7e97b79b775886571ea64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAuslieferung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "642",
+      "dokumentnummer": "NOR12022177",
+      "hash": "sha256:193a20878553a454a95c977695deeb833583dad27a18a6976e881d6315f734ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAusstellung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "643",
+      "dokumentnummer": "NOR12022178",
+      "hash": "sha256:ad5a8f968abb8d3f6d4193ee25b78496e8661840e31223d747f6db5ce0b6a55c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAusstellung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "644",
+      "dokumentnummer": "NOR12022179",
+      "hash": "sha256:353f3af681f87bd6a419613af56ba330d6580d143cdcca4ecb4ab5afa0a282cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAusstellung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "645",
+      "dokumentnummer": "NOR12022180",
+      "hash": "sha256:cb024ad5aa49f5501b5baa0eeec6c6ffd69333eddcc51052044d3956978f0a49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAusstellung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "646",
+      "dokumentnummer": "NOR12022181",
+      "hash": "sha256:7df0534e8bdffe23e435285abc87a13cb51c536e99c8da2d160cf49883937d5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/KonnossementAusstellung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "625",
+      "dokumentnummer": "NOR12022159",
+      "hash": "sha256:c850b10f6fd3e32da42514783351e40326cef3e06717420813e555a9a1ba4fc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/RueckgriffBefrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "626",
+      "dokumentnummer": "NOR12022160",
+      "hash": "sha256:8071d6f754b31986304ccfff91bbced6de0c9d0c0b03324565c6d713cd013e81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/RueckgriffBefrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "627",
+      "dokumentnummer": "NOR12022161",
+      "hash": "sha256:2b84ec4952cb099de777c71b88e3ee4788246cb950cf3ab63286e1cc0b1aea4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/RueckgriffBefrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "621",
+      "dokumentnummer": "NOR12022155",
+      "hash": "sha256:a7f7d8bcdbdff96d5ff5d65032eba74b08e0f40cd65e9e30e1e1b82ed6ef7864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "622",
+      "dokumentnummer": "NOR12022156",
+      "hash": "sha256:0f694dc84069542af39349532342e86957edc595b1ab6d2ca83d5d679ae2a75d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "623",
+      "dokumentnummer": "NOR12022157",
+      "hash": "sha256:f5b9d5f3f27bcc61d3f723a4ab14464834e9953b9af0922fb455047fcb8c6ccd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "624",
+      "dokumentnummer": "NOR12022158",
+      "hash": "sha256:2393e9e9d11c9896f54035cb8dcca776ff3e2c4bcf4a87aca8444f13e48b9c67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "907",
+      "dokumentnummer": "NOR40098026",
+      "hash": "sha256:aa8b73a68e38a953e5b9c69e0e86edf7645f8e812410655442ccf44fbdb25f8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
       ]
     }
   ],
