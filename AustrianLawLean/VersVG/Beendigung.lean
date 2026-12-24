@@ -234,6 +234,12 @@ def moeglich : Status → Wertung
   | .ausgeschlossen => .nein
   | .verfristet => .nein
 
+/-- Die Zuordnung von Status zu ‚Rücktritt möglich?‘, je Ausgang. -/
+theorem moeglich_je_status :
+    moeglich .rechtzeitig = .ja ∧ moeglich .fristLaeuftNicht = .ja ∧ moeglich .offen = .offen ∧
+    moeglich .nachFagg = .offen ∧ moeglich .ausgeschlossen = .nein ∧ moeglich .verfristet = .nein := by
+  decide
+
 /-! ## Kündigung (§ 8) -/
 
 /-- § 8 Abs 1: Eine stillschweigende Verlängerung ist nur wirksam, soweit sie sich je Verlängerung auf
@@ -268,6 +274,12 @@ def verbraucherKuendigungZulaessig (verbraucher : Bool) (laufzeitMonate : Nat) (
       (List.range 100).any (fun n =>
         decide (3 ≤ n + 3) && decide ((plusMonate beginn (12 * (n + 3))).toTag = termin.toTag))))
     ((Fristfunktion.rueckwaerts.ende k (letzterKuendigungstag termin).toTag).rechtzeitig erklaerung.toTag)
+
+/-- § 8 Abs 3 Satz 1: ‚für mehr als drei Jahre‘. Genau 36 Monate genügen nicht, 37 genügen. -/
+theorem verbraucher_laufzeit_grenze :
+    verbraucherKuendigungZulaessig true 36 ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ ⟨2029, 2, 1⟩ = .nein ∧
+    verbraucherKuendigungZulaessig true 37 ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ ⟨2029, 2, 1⟩ = .ja := by
+  decide +kernel
 
 /-- **Zurückrechnung an einem Feiertag** (§ 8 Abs 3, Annahme 1): Für den Termin 1. Dezember 2029 ist der rechnerisch letzte Tag der 1. November 2029
     (Allerheiligen). Am Mittwoch, 31. Oktober, ist die Kündigung rechtzeitig, am 1. November offen, am 2. November verspätet. Zum Monatsende
