@@ -1833,8 +1833,12 @@
 | [`HG/Erloeschen.lean`](AustrianLawLean/HG/Erloeschen.lean) | §§ 44, 55, 59, 63a HG | `erloeschenMindest_wie_ug`, `erloeschenMindest_nein_ohne_pflicht`, `erloeschenMindest_monoton_ects`, `rechtzeitig_gdw_beide`, `aufhebungsfrist_nicht_frueher` |
 | [`HG/Fristen.lean`](AustrianLawLean/HG/Fristen.lean) | §§ 51, 55, 63a HG | `nachfrist_winter_acht_wochen`, `nachfrist_sommer_tage`, `erloeschen_folgetag_nachfrist`, `zulassungMoeglich_ohne_ausnahme_offen` |
 | [`HG/Zulassung.lean`](AustrianLawLean/HG/Zulassung.lean) | § 52 HG | `fehlende_reife_nein`, `eignung_nur_bei_lehramt`, `ausschluss_offen_gdw`, `dasselbeStudium_symm` |
+| [`HGG/Besoldung.lean`](AustrianLawLean/HGG/Besoldung.lean) | §§ 3 Abs 2, 6, 9a, 9b, 61 Abs 20 HGG 2001 | `verordnung_2026_nachgerechnet`, `zwoelfter_monat_grenze`, `fuenf_tage_grenze` |
 | [`HGG/Bezuege.lean`](AustrianLawLean/HGG/Bezuege.lean) | §§ 2, 3, 4, 5, 7, 8, 54 HGG 2001, Verordnungen BGBl. II Nr. 84/2025 und 220/2026, § 25a und § 26 ZDG | `verordnungen_nachgerechnet`, `zivildiener_hoechstens_zehn_cent_mehr`, `praemie_spaeter_nie_mehr`, `anteil_voller_monat` |
+| [`HGG/Einkommen.lean`](AustrianLawLean/HGG/Einkommen.lean) | §§ 26 bis 28, 30 Abs 4 und 5, 38, 61 Abs 10 HGG 2001 | `ohne_erklaerung_unterschied`, `kuerzen_nie_ueber_grenze`, `zweiter_hoechstens_eigener` |
+| [`HGG/Entschaedigung.lean`](AustrianLawLean/HGG/Entschaedigung.lean) | §§ 36, 37, 39 bis 43 HGG 2001 | `zusatz_hoechstens`, `gemischt_lesarten_beispiel`, `entschaedigung_antragsfristen` |
 | [`HGG/Familienunterhalt.lean`](AustrianLawLean/HGG/Familienunterhalt.lean) | §§ 23 bis 26, 29 bis 32, 35, 54 HGG 2001, VwGH Ra 2020/11/0191, 2012/11/0150 | `verspaetet_nach_antrag`, `viertes_kind_bringt_nichts`, `mehr_im_haushalt_nie_weniger`, `mehrkosten_lesarten`, `wkb_und_familienunterhalt`, `anspruch_offen_gdw` |
+| [`HGG/Verjaehrung.lean`](AustrianLawLean/HGG/Verjaehrung.lean) | §§ 55, 56, 56a HGG 2001 | `rueckforderung_vor_2019`, `verjaehrung_grenzen`, `haerte_hoechstens_ausmass` |
 | [`HOG/Anspruch.lean`](AustrianLawLean/HOG/Anspruch.lean) | § 1 HOG, OGH RS0143764, RS0133504, RS0133915 | `anspruchDemGrunde`, `nachweis_genuegt_ohne_entschaedigung`, `zeitraum_grenzen` |
 | [`HOG/Rente.lean`](AustrianLawLean/HOG/Rente.lean) | § 2 und § 5 Abs 6 HOG | `rund_grenze`, `rente_mono_faktor`, `ruht_nicht_bei_hausarrest` |
 | [`HOG/Verfahren.lean`](AustrianLawLean/HOG/Verfahren.lean) | §§ 5, 7 Abs 3, 8, 9, 19a bis 19f HOG | `antrag_im_ersten_jahr`, `gemeindeamt_wahrt_frist`, `ohne_hinweis_keine_ablehnung` |

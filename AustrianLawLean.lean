@@ -2271,8 +2271,12 @@ import AustrianLawLean.HG.Anerkennung
 import AustrianLawLean.HG.Erloeschen
 import AustrianLawLean.HG.Fristen
 import AustrianLawLean.HG.Zulassung
+import AustrianLawLean.HGG.Besoldung
 import AustrianLawLean.HGG.Bezuege
+import AustrianLawLean.HGG.Einkommen
+import AustrianLawLean.HGG.Entschaedigung
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.HGG.Verjaehrung
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
 import AustrianLawLean.HOG.Verfahren
