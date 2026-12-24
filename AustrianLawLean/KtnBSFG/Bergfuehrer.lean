@@ -6,11 +6,15 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Kärnten, K-BSFG, Gesetzesnummer 10000263, Fassung vom 22. Dezember 2026 (Abruf). Dokumentnummern:
 § 4 `LKT40016768`, § 5 `LKT40016769`, § 8 `LKT12004809`, § 10 `LKT40016772`, § 41 `LKT40019653`. § 10 (Ende und Entziehung der
-Genehmigung) und § 41 (Strafen bis 720 Euro, im Wiederholungsfall teils bis 2 200 Euro) sind gelesen, aber nicht modelliert.
+Genehmigung) und § 41 (Strafen bis 720 Euro, im Wiederholungsfall teils bis 2 200 Euro) stehen in `KtnBSFG.Befugnis`.
 
-**Geltung:** Die Antworten gelten für Entscheidungstage ab dem 9. August 2022; davor nicht erfasst. §§ 4 und 5 in der verwendeten
+## Geltungsbeginn
+
+Die Antworten gelten für Entscheidungstage ab dem 9. August 2022; davor nicht erfasst. §§ 4 und 5 in der verwendeten
 Fassung (LGBl Nr 69/2022, kundgemacht am 8. August 2022) gelten ab diesem Tag. § 5 Abs 3 enthielt bis zum 8. August 2022 nur die
 Vorlage einer Strafregisterbescheinigung; die Regel mit der beschränkten Auskunft ist jünger.
+
+## Wortlaut
 
 * **§ 4 Abs 2:** „Eine Genehmigung im Sinne des Abs. 1 darf nur erteilt werden, wenn die betreffende Person a) über die aus Gründen der
   Sicherheit erforderlichen Kenntnisse der deutschen Sprache verfügt; b) volljährig und entscheidungsfähig, c) verläßlich, d) körperlich und
@@ -63,8 +67,9 @@ keine Entdeckung.
   Nachweise von Unionsbürgern (§ 5 Abs 3 Satz 4 und 5). Das Modell nimmt die Tatsachen aus der Eingabe.
 * Die Entscheidung, welche Handlungen unter „Gewinnsucht“ oder „gegen die öffentliche Sittlichkeit“ fallen: die Eingabe setzt sie als
   Tatsache voraus.
-* § 4 Abs 1 (Genehmigungspflicht), § 6 (körperliche und gesundheitliche Eignung), § 8 Abs 1 (Antrag und Belege).
-* § 10 (Ende und Entziehung der Genehmigung) und § 41 (Verwaltungsübertretungen und Strafrahmen).
+* § 4 Abs 1 (Genehmigungspflicht), § 8 Abs 1 (Antrag und Belege).
+* Alter der Nachweise (§§ 5, 6), Ende und Entziehung (§ 10), Aussetzen (§ 11), Fortbildung, Bergsteigerschulen und Strafen stehen in
+  `KtnBSFG.Befugnis`.
 * Die Schluchtenführer (§ 21 Abs 3 verweist für Verlässlichkeit und Eignung auf die §§ 5 und 6) sind nicht modelliert.
 * Die Übergangs- und Schlussbestimmungen (Anlage): Berechtigungen aus früherem Recht gelten weiter, etwa nach der Bergführerordnung
   Autorisierte als Berg- und Schiführer (LGBl Nr 55/1982, Anlage Art V) und Schluchtenführer mit Berufspraxis (LGBl Nr 60/2001). Das Modell
