@@ -30,7 +30,7 @@ Zitate (wörtlich, Auszüge in „…“):
 Welches Recht gilt, hängt am Vorhaben (`Vorhaben`): Im III. Abschnitt (mehrgeschoßiger Wohnbau) entscheidet das Wohnbauprogramm (§ 50 Abs 7: ab dem
 Programm 2018 dieses Gesetz, unabhängig vom Antragstag), sonst der Antragstag (§ 50 Abs 6). Sonst antwortet das Modell `none`. Der 1. Jänner 2018 selbst
 ist Lesart (der Text sagt „nach“ dem Zeitpunkt, zu dem das Gesetz in Kraft tritt). Vorhaben nach dem IV. Abschnitt des K-WBFG 1997 mit Zusage der
-Förderungsbereitschaft vor 2018 bleiben nach § 50 Abs 5 im alten Recht; als Antrag vor 2018 erfasst.
+Förderungsbereitschaft vor 2018 bleiben nach § 50 Abs 5 im alten Recht; als Antrag vor 2018 erfasst. `fristZulaessig` und `absehenZulaessig` nehmen kein Vorhaben und geben nur dieses Gesetz wieder.
 
 ## Rechtsprechung
 

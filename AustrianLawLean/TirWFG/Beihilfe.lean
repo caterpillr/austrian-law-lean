@@ -27,7 +27,8 @@ Zitate (wörtlich, Auszüge in „…“):
 
 `anspruchsvoraussetzungen` antwortet erst ab dem 1. September 2024 (Fassung des § 17). `einstellungsGrund` und `meldeEnde` gelten ab dem
 1. Juli 2012 (Fassung des § 11; das Modell beantwortet frühere Tage mit `none`). Nach § 45 Abs 1 gelten die §§ 11 und 27 Abs 1 lit d anstelle der
-Bestimmungen über die Wohnbeihilfe auch für frühere Zusicherungen; § 45 Abs 5 lässt Beihilfen auch für bestimmte Bundesförderungen gewähren.
+Bestimmungen über die Wohnbeihilfe auch für frühere Zusicherungen. `auszahlbar`, `rueckwirkendZulaessig` und `rueckzahlungCent` nehmen keinen
+Tag und geben nur die geltende Fassung wieder; § 45 Abs 5 lässt Beihilfen auch für bestimmte Bundesförderungen gewähren.
 
 ## Rechtsprechung
 

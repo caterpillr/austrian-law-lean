@@ -39,7 +39,8 @@ Die Löschung nach § 25 Abs 5 und die Zustimmung nach § 25 Abs 2 und 3 antwort
 dasselbe Datum wie die Fassung des § 25). Vor 2021 nannte Abs 5 für die frühere Löschung „Eigenheime“ (auch in verdichteter Bauweise) und
 Wohnungen mit einem Kredit „in gleicher Höhe wie für ein Eigenheim“. § 45 Abs 9 wendet § 25 Abs 2 bis 4 auch auf frühere Förderungen an, nicht
 Abs 5. Die Frist der Endabrechnung gilt seit 1. Jänner 2024 mit „übermitteln“ statt „vorlegen“, sonst unverändert. Die Fassung des § 33 gilt seit
-1. Juli 2012.
+1. Juli 2012. `kreditbedingungenZulaessig`, `unterlage`, `endabrechnungsEnde` und `nachlassZuBeruecksichtigen` nehmen keinen Stichtag und geben
+nur die geltende Fassung wieder.
 
 ## Rechtsprechung
 
@@ -215,11 +216,13 @@ def unterlage (natuerlichePerson : Bool) : Vorhaben → Option Unterlage
   | .wohnhausErwerbOderVergroesserung => none
   | .sonstiges => some .abschlussbericht
 
-/-- § 26 Abs 1: Ende der Höchstfrist von 18 Monaten ab der Vollendung. Ob sich ein Ende am Wochenende verschiebt, ist offen.
+/-- § 26 Abs 1: Ende der Höchstfrist von 18 Monaten ab der Vollendung. Ob sich ein Ende am Wochenende verschiebt, ist offen. `none` bei Vollendung vor 2000.
     @key 20000205/p26/abs1 -/
-def endabrechnungsEnde (k : Fristkalender) (vollendetAm : Datum) : Ende :=
-  let tag := Datum.toTag (Datum.plusMonate vollendetAm 18)
-  Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
+def endabrechnungsEnde (k : Fristkalender) (vollendetAm : Datum) : Option Ende :=
+  if Datum.lt vollendetAm ⟨2000, 1, 1⟩ then none
+  else
+    let tag := Datum.toTag (Datum.plusMonate vollendetAm 18)
+    some (Ende.aus tag (Regel.zivilrecht.ende k tag).spaet)
 
 /-- § 33 Abs 1: Obergrenze des Nachlasses in Cent. `none` unter zehn Jahren (dort nennt der Text keinen Höchstsatz) und vor dem 1. Juli 2012.
     @key 20000205/p33/abs1 -/
@@ -313,8 +316,8 @@ theorem unterlagen :
 
 /-- Vollendung am 15. Jänner 2025: 18 Monate enden am 15. Juli 2026; am 15. Juli noch rechtzeitig, am 16. nicht. -/
 theorem endabrechnung_18_monate :
-    (endabrechnungsEnde kalender2026 ⟨2025, 1, 15⟩).rechtzeitig (Datum.toTag ⟨2026, 7, 15⟩) = .ja ∧
-    (endabrechnungsEnde kalender2026 ⟨2025, 1, 15⟩).rechtzeitig (Datum.toTag ⟨2026, 7, 16⟩) = .nein := by decide
+    (endabrechnungsEnde kalender2026 ⟨2025, 1, 15⟩).map (fun e => (e.rechtzeitig (Datum.toTag ⟨2026, 7, 15⟩),
+      e.rechtzeitig (Datum.toTag ⟨2026, 7, 16⟩))) = some (.ja, .nein) ∧ endabrechnungsEnde kalender2026 ⟨1999, 12, 31⟩ = none := by decide
 
 theorem nachlass_beispiele :
     nachlassHoechstens ⟨2016, 5, 2⟩ ⟨2026, 5, 2⟩ 10000000 0 = some 3500000 ∧

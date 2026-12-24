@@ -34,7 +34,8 @@ Zitate (wörtlich, Auszüge in „…“):
 Die Paragraphen sagen, was Kreditvertrag und Zusage enthalten müssen; maßgeblich ist daher der Tag des Vertrags oder der Zusage
 (`abschlussAm`). Vor dem 11. April 2015 antwortet das Modell mit `none`: § 6 sprach damals von Darlehen und gliederte die Gründe in zwei
 Absätze mit vier und drei Gründen (Abs 1 lit a bis d, Abs 2 lit a bis c; fristlos in Abs 3) statt sieben in einem. Nach § 25 Abs 4 gelten für
-Förderungen vor dem 1. Jänner 1989 die bisherigen Bestimmungen.
+Förderungen vor dem 1. Jänner 1989 die bisherigen Bestimmungen. `kuendigungsfristZulaessig` und `zuschussJedenfallsEinzustellen` nehmen keinen
+Tag und geben nur die geltende Fassung wieder.
 
 ## Rechtsprechung
 
@@ -133,8 +134,10 @@ def bezugsEnde (k : Fristkalender) (meldung : Datum) : Ende :=
   let tag := Datum.toTag (Datum.plusMonate meldung 6)
   Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
 
-/-- Ist zum Tag `heute` die Bezugsfrist versäumt, ohne dass bis dahin bezogen wurde? Eine Erstreckung verlängert, sie verkürzt nie. -/
+/-- Ist zum Tag `heute` die Bezugsfrist versäumt, ohne dass bis dahin bezogen wurde? Eine Erstreckung verlängert, sie verkürzt nie.
+    Bei einer Meldung vor 2000 `offen` (die Tageszählung beginnt 2000). -/
 def bezugVersaeumt (k : Fristkalender) (heute meldung : Datum) (bezogen erstreckt : Option Datum) : Wertung :=
+  if Datum.lt meldung ⟨2000, 1, 1⟩ then .offen else
   let ende := bezugsEnde k meldung
   let gesetzlich := Wertung.und (Wertung.nicht (ende.rechtzeitig (Datum.toTag heute)))
     (match bezogen with
@@ -143,8 +146,7 @@ def bezugVersaeumt (k : Fristkalender) (heute meldung : Datum) (bezogen erstreck
   match erstreckt with
   | none => gesetzlich
   | some bis =>
-      Wertung.und gesetzlich (Wertung.ofBool (decide (Datum.toTag bis < Datum.toTag heute) &&
-        (bezogen.map (fun b => decide (Datum.toTag bis < Datum.toTag b))).getD true))
+      Wertung.und gesetzlich (Wertung.ofBool (Datum.lt bis heute && (bezogen.map (fun b => Datum.lt bis b)).getD true))
 
 /-- § 6 (und nach § 12 sinngemäß für die Erneuerung): Welche Klausel verlangt das Gesetz für die Lage? -/
 def kreditregel (k : Fristkalender) (heute : Datum) : Kreditlage → Klausel
