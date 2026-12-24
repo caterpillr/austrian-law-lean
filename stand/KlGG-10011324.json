@@ -53,6 +53,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KlGG/Hemmung.lean",
         "AustrianLawLean/KlGG/Pachtzins.lean",
         "AustrianLawLean/KlGG/PachtzinsAllaussagen.lean"
       ]
@@ -93,6 +94,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
+        "AustrianLawLean/KlGG/Hemmung.lean",
         "AustrianLawLean/KlGG/Pachtzins.lean",
         "AustrianLawLean/KlGG/PachtzinsAllaussagen.lean"
       ]
@@ -133,7 +135,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KlGG/Kuendigung.lean"
+        "AustrianLawLean/KlGG/Aufwendungen.lean",
+        "AustrianLawLean/KlGG/Kuendigung.lean",
+        "AustrianLawLean/KlGG/Uebertragung.lean"
       ]
     },
     {
@@ -148,6 +152,140 @@
       "dateien": [
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12146549",
+      "hash": "sha256:a4e5f1d4b7f2c58265168e7ffaebba037b7cc1216068ef267c99acfaf2d0818f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Uebertragung.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12146553",
+      "hash": "sha256:6901a2c8672592e88bdf726af8e98f4c0af6b97bdd42ffc1c557fecc2e6574c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Einzelpacht.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12146554",
+      "hash": "sha256:9cd9fb188f5e2db50884a421f12438b0fda26796dda324057b3cb6d27208e066",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Aufwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12159414",
+      "hash": "sha256:81fdfc9335491b89f7521a04dd183e242efa687f1691be5335b226854034e164",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Einzelpacht.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12146558",
+      "hash": "sha256:0c27bc2e1e59636ecc6122912dd51b40c386ec4da0fb7459ce58dcb6f5ddd0f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Einzelpacht.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12159416",
+      "hash": "sha256:2c0813e6ab448e1ff56f4553a96e142260230ceaf077c2dc9f96cd02775af0ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Uebertragung.lean"
+      ],
+      "historisch": [
+        "NOR12146559"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12146561",
+      "hash": "sha256:61a88757998171aab1a44c0c6ed29b29a7b987bbe713b60988309c177f52ca87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Aufwendungen.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12146563",
+      "hash": "sha256:b99843d9951c977bab65dc3f64d6a15428ab68814c346adf987de56f32c3e0e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Einzelpacht.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12146564",
+      "hash": "sha256:07b979a65a64a044c4345240be3e269961299a2f707723300abfe650c871feb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Einzelpacht.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12146565",
+      "hash": "sha256:64bbbcbd903d4c14f94c945b8a9aaff04ab1fe18327fb01cbdc8604872eacf1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KlGG/Uebertragung.lean",
+        "AustrianLawLean/KlGG/Uebergang.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -156,9 +294,14 @@
       "norm": "KlGG",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/KlGG/Aufwendungen.lean",
         "AustrianLawLean/KlGG/Begriff.lean",
+        "AustrianLawLean/KlGG/Einzelpacht.lean",
+        "AustrianLawLean/KlGG/Hemmung.lean",
         "AustrianLawLean/KlGG/Kuendigung.lean",
-        "AustrianLawLean/KlGG/Pachtzins.lean"
+        "AustrianLawLean/KlGG/Pachtzins.lean",
+        "AustrianLawLean/KlGG/Uebergang.lean",
+        "AustrianLawLean/KlGG/Uebertragung.lean"
       ]
     },
     {

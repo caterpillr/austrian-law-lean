@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10001929",
+  "indizes": [
+    "20/13 Sonstiges Privatrecht Allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "EisbEG",
+      "gesetzesnummer": "10001929",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40046995",
+      "hash": "sha256:43381abcd1eeae56b867a74d5faacbbfd9fe93cac8b6a554fcaae775e745a5af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignung.lean"
+      ]
+    }
+  ]
+}

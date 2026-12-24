@@ -26,8 +26,9 @@ Lesarten (Issue #77) und Rechtsprechung stehen im Kopf von `KHVG/Laufzeit.lean`;
   die Lesart (Issue #77) geht also um einen einzigen Kalendertag je Vertragsjahr.
 * **Frühere Erklärung ist nie schlechter (`rechtzeitig_monoton`, strengere Lesart):** Ist eine Kündigung an einem Tag rechtzeitig, dann auch an jedem früheren.
 * **Kündigung bei Prämienerhöhung (§ 14a Abs 1):** Wer binnen der ersten 28 Tage nach Mitteilung kündigt, ist immer rechtzeitig
-  (`erhoehung_fenster_mind`), wer am 32. Tag oder später kündigt, nie (`erhoehung_fenster_hoechstens`); die Kündigung wirkt frühestens 28
-  Tage nach Mitteilung, nie vor der Erhöhung und spätestens 31 Tage nach der Mitteilung, wenn die Erhöhung nicht später wirkt
+  (`erhoehung_fenster_mind`); wer am 32. Tag oder später kündigt, ist es nicht, wenn das Ende der Monatsfrist kein freier Tag ist
+  (`erhoehung_fenster_hoechstens`); der frühere mögliche Wirkungstag liegt mindestens 28 Tage nach Mitteilung, nie vor der Erhöhung und
+  höchstens 31 Tage nach der Mitteilung, wenn die Erhöhung nicht später wirkt
   (`wirksam_grenzen`; Lesart des Moduls `Laufzeit`, Annahme 3). Mitteilung heißt hier: die Mitteilung der erhöhten Prämie und des Grundes (Abs 1 Satz 2) ist dem Versicherungsnehmer zugegangen; ob die Frist auch läuft, wenn der Versicherer den Hinweis
   auf das Kündigungsrecht nach Abs 2 Satz 2 unterlässt, sagt der Wortlaut nicht (nicht modelliert).
 * **Anpassungsklausel (§ 14b Abs 2):** Was an einem Tag zulässig ist, ist es auch an jedem späteren (`anpassung_monoton`); zwischen
@@ -45,7 +46,8 @@ Die Sätze sind Folgerungen aus den Definitionen von `Laufzeit` und der Kalender
 
 ## Nicht bewiesen
 
-* Die Werktagsverschiebung (die Modelle rechnen die Monatsfrist ohne Verschiebung; Annahme 2 in `KHVG/Laufzeit.lean`).
+* Allsätze über die Höchstdauer der Kündigungsfrist des § 14a, wenn das Ende verschoben wird (nur die Beispiele in
+  `KHVG/Laufzeit.lean`). Die Rückrechnung der Kündigung zum Ablauf (§ 14 Abs 2) rechnet ohne Verschiebung (Annahme 2 dort).
 * Ob die zu späte Kündigung in eine rechtzeitige zum nächsten Termin umzudeuten ist (`KHVG/Laufzeit.lean`: Analogie, nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
@@ -56,6 +58,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KHVG.LaufzeitAllaussagen
 
 open AVG.Fristen KHVG.Laufzeit
+open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 open AustrianLawLean.Grundlagen.Datum (gueltig le lt plusMonate_klemmt lt_of_toTag_lt toTag_lt lt_of_monatsindex toTag_inj)
 
 /-! ## Kündigung zum Ablauf: der letzte rechtzeitige Tag (§ 14 Abs 2 Satz 1) -/
@@ -362,36 +365,64 @@ example : kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 1, 15⟩ true = true :
 /-! ## Kündigung bei Prämienerhöhung (§ 14a) und Anpassungsklausel (§ 14b) -/
 
 /-- **Kündigung bei Prämienerhöhung (§ 14a Abs 1 Satz 1 und 2 KHVG):** Am Mitteilungstag und an jedem der folgenden 28 Tage ist die Kündigung
-    zulässig, für jedes gültige Mitteilungsdatum ab 2000 (die Monatsfrist ist mindestens 28 Tage lang, `Datum.monatsfrist_laenge`). -/
-theorem erhoehung_fenster_mind (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (k : Nat) (hk : k ≤ 28) :
-    kuendigungBeiErhoehung m (Grundlagen.Datum.plusTage m k) = true := by
+    zulässig, für jedes gültige Mitteilungsdatum ab 2000 und jeden Kalender (die Monatsfrist ist mindestens 28 Tage lang,
+    `Datum.monatsfrist_laenge`; die Verschiebung freier Tage verlängert sie nur). -/
+theorem erhoehung_fenster_mind (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (k : Nat) (hk : k ≤ 28)
+    (kal : Fristkalender) : kuendigungBeiErhoehung m (Grundlagen.Datum.plusTage m k) kal = .ja := by
   have h := Grundlagen.Datum.monatsfrist_laenge m hm h2000
   have ht := Grundlagen.Datum.toTag_plusTage m k
-  unfold kuendigungBeiErhoehung
-  simp only [Bool.and_eq_true, decide_eq_true_eq]
-  exact ⟨(show Grundlagen.Datum.toTag m ≤ Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) by omega),
+  exact erhoehung_bis_rechnerisch_ja m _ kal
+    (show Grundlagen.Datum.toTag m ≤ Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) by omega)
     (show Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) ≤
-      Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1) by omega)⟩
+      Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1) by omega)
 
-/-- Am 32. Tag nach der Mitteilung und danach ist die Kündigung nach § 14a nie mehr zulässig (die Monatsfrist ist höchstens 31 Tage lang). -/
+/-- Am 32. Tag nach der Mitteilung und danach ist die Kündigung nach § 14a nicht mehr zulässig, **wenn das rechnerische Ende der
+    Monatsfrist nicht verschoben wird** (`hfrei`: kein freier Tag; die Monatsfrist ist höchstens 31 Tage lang). Fällt das Ende
+    auf einen freien Tag, kann die Kündigung später noch rechtzeitig sein (`erhoehung_karfreitag_offen` in `KHVG/Laufzeit.lean`:
+    Tag 32 ist dort `offen`). -/
 theorem erhoehung_fenster_hoechstens (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (k : Nat)
-    (hk : 32 ≤ k) : kuendigungBeiErhoehung m (Grundlagen.Datum.plusTage m k) = false := by
+    (hk : 32 ≤ k) (kal : Fristkalender)
+    (hfrei : (Regel.zivilrecht.ende kal (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1))).spaet
+      = Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1)) :
+    kuendigungBeiErhoehung m (Grundlagen.Datum.plusTage m k) kal = .nein := by
   have h := Grundlagen.Datum.monatsfrist_laenge m hm h2000
   have ht := Grundlagen.Datum.toTag_plusTage m k
+  have h1 := Grundlagen.Fristende.ende_frueh_nie_frueher Regel.zivilrecht kal
+    (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1))
+  have h2 := Grundlagen.Fristende.ende_frueh_le_spaet Regel.zivilrecht kal
+    (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1))
   unfold kuendigungBeiErhoehung
-  have : ¬ (Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) ≤
-      Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1)) := by omega
-  simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not]
-  right
-  exact this
+  rw [ite_eq_right (show ¬ (Grundlagen.Datum.plusTage m k).toTag < m.toTag from
+    show ¬ Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) < Grundlagen.Datum.toTag m by omega)]
+  have hgt : Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1)
+      < Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k) := by omega
+  change (Regel.zivilrecht.ende kal (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1))).rechtzeitig
+    (Grundlagen.Datum.toTag (Grundlagen.Datum.plusTage m k)) = .nein
+  revert h1 h2 hfrei
+  generalize Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1) = r at hgt ⊢
+  cases Regel.zivilrecht.ende kal r with
+  | am a =>
+    simp only [Ende.spaet, Ende.frueh, Grundlagen.Fristende.Ende.rechtzeitig]
+    intro ha _ _
+    rw [ha, decide_eq_false (Nat.not_le.2 hgt)]
+    rfl
+  | offen f sp =>
+    simp only [Ende.spaet, Ende.frueh, Grundlagen.Fristende.Ende.rechtzeitig]
+    intro hs hf hfs
+    have hfr : f ≤ r := hs ▸ hfs
+    rw [ite_eq_right (Nat.not_le.2 (Nat.lt_of_le_of_lt hfr hgt)), ite_eq_left (hs.symm ▸ hgt)]
 
-/-- **Wirksamwerden der Kündigung (§ 14a Abs 1 Satz 3, Lesart des Moduls `Laufzeit`):** Sie wirkt frühestens 28 Tage nach der Mitteilung,
-    nie vor der Erhöhung (`w`) und nie später als der spätere von „31 Tage nach Mitteilung“ und dem Wirksamwerden der Erhöhung. -/
-theorem wirksam_grenzen (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (w : Tag) :
-    Grundlagen.Datum.toTag m + 28 ≤ kuendigungWirksamAb m w ∧ w ≤ kuendigungWirksamAb m w ∧
-    kuendigungWirksamAb m w ≤ max (Grundlagen.Datum.toTag m + 31) w := by
+/-- **Wirksamwerden der Kündigung (§ 14a Abs 1 Satz 3, Lesart des Moduls `Laufzeit`):** Der frühere der beiden möglichen Tage liegt
+    mindestens 28 Tage nach der Mitteilung, nie vor der Erhöhung (`w`) und nie später als der spätere von ‚31 Tage nach
+    Mitteilung‘ und dem Wirksamwerden der Erhöhung. -/
+theorem wirksam_grenzen (m : Datum) (hm : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) (w : Tag) (kal : Fristkalender) :
+    Grundlagen.Datum.toTag m + 28 ≤ (kuendigungWirksamAb m w kal).frueh ∧ w ≤ (kuendigungWirksamAb m w kal).frueh ∧
+    (kuendigungWirksamAb m w kal).frueh ≤ max (Grundlagen.Datum.toTag m + 31) w := by
   have h := Grundlagen.Datum.monatsfrist_laenge m hm h2000
-  refine ⟨Nat.le_trans h.1 (Nat.le_max_left _ _), Nat.le_max_right _ _,
+  have e : (kuendigungWirksamAb m w kal).frueh = max (Grundlagen.Datum.toTag (Grundlagen.Datum.plusMonate m 1)) w := by
+    simp only [kuendigungWirksamAb, Grundlagen.Fristende.aus_frueh]
+  rw [e]
+  exact ⟨Nat.le_trans h.1 (Nat.le_max_left _ _), Nat.le_max_right _ _,
     Nat.max_le.2 ⟨Nat.le_trans h.2 (Nat.le_max_left _ _), Nat.le_max_right _ _⟩⟩
 
 /-- **Anpassungsklausel (§ 14b Abs 2 KHVG): später ist nie schlechter.** Ist eine Erhöhung an einem Tag zulässig, dann an jedem späteren Tag,
@@ -432,27 +463,27 @@ theorem anpassung_abstand_beginn (b : Datum) (l : Option Datum) (e : Datum) (hb 
 
 /-! ## Beispiele (Nicht-Leerheit der Sätze) -/
 
-/-- Beide Grenzen der Monatsfrist des § 14a an Beispielen (Prüfung mit `decide`): Mitteilung am 31. Jänner 2027, die Monatsfrist endet am
-    28. Februar 2027 (28 Tage später), Kündigung am 28. Tag noch zulässig, am 29. nicht; Mitteilung am 16. Jänner 2027, die Monatsfrist endet am
-    16. Februar 2027 (31 Tage später), Kündigung am 31. Tag noch zulässig, am 32. nicht. -/
-example : kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 28) = true ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 29) = false ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 31) = true ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 32) = false := by decide
+/-- Beide Grenzen der Monatsfrist des § 14a an Beispielen (Prüfung mit `decide`): Mitteilung am 31. Jänner 2027, die Monatsfrist endet
+    rechnerisch am Sonntag, 28. Februar 2027 (28 Tage später): der 29. Tag (Montag) ist noch zulässig, der 30. nicht; Mitteilung am
+    16. Jänner 2027, die Monatsfrist endet am Dienstag, 16. Februar (31 Tage später): der 31. Tag noch zulässig, der 32. nicht. -/
+example : kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 29) = .ja ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 30) = .nein ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 31) = .ja ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 32) = .nein := by decide +kernel
 
 /-- Anwendung von `erhoehung_fenster_mind` und `erhoehung_fenster_hoechstens` auf die Mitteilung am 10. Jänner 2027 (Monatsfrist 31 Tage):
     Kündigung 10 Tage nach der Mitteilung zulässig, 40 Tage danach nicht. -/
-example : kuendigungBeiErhoehung ⟨2027, 1, 10⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 10⟩ 10) = true ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 10⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 10⟩ 40) = false :=
-  ⟨erhoehung_fenster_mind ⟨2027, 1, 10⟩ (by decide) (by decide) 10 (by decide),
-   erhoehung_fenster_hoechstens ⟨2027, 1, 10⟩ (by decide) (by decide) 40 (by decide)⟩
+example : kuendigungBeiErhoehung ⟨2027, 1, 10⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 10⟩ 10) argKalender = .ja ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 10⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 10⟩ 40) argKalender = .nein :=
+  ⟨erhoehung_fenster_mind ⟨2027, 1, 10⟩ (by decide) (by decide) 10 (by decide) argKalender,
+   erhoehung_fenster_hoechstens ⟨2027, 1, 10⟩ (by decide) (by decide) 40 (by decide) argKalender (by decide +kernel)⟩
 
 /-- Anwendung von `wirksam_grenzen` auf die drei Fälle: Mitteilung am 10. Jänner 2027, die Erhöhung wirkt schon am 1. Februar 2027: die
     Kündigung wirkt am 10. Februar (Ablauf der Monatsfrist, nicht schon am 1. Februar); Mitteilung am 31. Jänner 2027: sie wirkt am
-    28. Februar, 28 Tage später (Untergrenze); wirkt die Erhöhung erst am 1. April 2027, wirkt auch die Kündigung erst dann. -/
-example : kuendigungWirksamAb ⟨2027, 1, 10⟩ (tagNr 2027 2 1) = tagNr 2027 2 10 ∧
-    kuendigungWirksamAb ⟨2027, 1, 31⟩ (tagNr 2027 2 1) = tagNr 2027 2 28 ∧
-    kuendigungWirksamAb ⟨2027, 1, 10⟩ (tagNr 2027 4 1) = tagNr 2027 4 1 := by decide
+    28. Februar (28 Tage später, Untergrenze) oder, mit der Frist auf den Montag gerückt, am 1. März (offen); wirkt die Erhöhung erst am 1. April 2027, wirkt auch die Kündigung erst dann. -/
+example : kuendigungWirksamAb ⟨2027, 1, 10⟩ (tagNr 2027 2 1) = .am (tagNr 2027 2 10) ∧
+    kuendigungWirksamAb ⟨2027, 1, 31⟩ (tagNr 2027 2 1) = .offen (tagNr 2027 2 28) (tagNr 2027 3 1) ∧
+    kuendigungWirksamAb ⟨2027, 1, 10⟩ (tagNr 2027 4 1) = .am (tagNr 2027 4 1) := by decide +kernel
 
 example : (tagNr 2027 2 28 : Nat) = Grundlagen.Datum.toTag ⟨2027, 1, 31⟩ + 28 :=
   by decide
