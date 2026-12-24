@@ -319,7 +319,8 @@
       "norm": "MuttSchG §15",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
       ]
     },
     {
@@ -1713,6 +1714,23 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BgldVergRSG/Nachpruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MSchG §15n",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauG Stmk 1995 §15",
+      "gericht": "Vwgh",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
       ]
     }
   ]

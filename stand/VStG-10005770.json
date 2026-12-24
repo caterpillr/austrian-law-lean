@@ -45,7 +45,13 @@
         "AustrianLawLean/Fragen/Lebensmittel.lean",
         "AustrianLawLean/LMSVG/Verfolgung.lean",
         "AustrianLawLean/VStG/Verjaehrung.lean",
-        "AustrianLawLean/WTBG/Disziplinar.lean"
+        "AustrianLawLean/WTBG/Disziplinar.lean",
+        "AustrianLawLean/FinStrG/Landesabgaben.lean"
+      ],
+      "historisch": [
+        "NOR12066838",
+        "NOR40104721",
+        "NOR40147716"
       ]
     },
     {

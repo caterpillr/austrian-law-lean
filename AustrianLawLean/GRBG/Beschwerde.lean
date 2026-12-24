@@ -1,5 +1,6 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Grundrechtsbeschwerde an den Obersten Gerichtshof (GRBG)
@@ -38,14 +39,16 @@ Abgefragt: `ris.py judikatur "GRBG §1"`, „GRBG §2“, „GRBG §3“, „GRB
 * **OGH RS0121605** (ECLI:AT:OGH0002:2006:RS0121605): »§ 2 Abs 1 GRBG bezeichnet nur unrichtige Gesetzesanwendung als Grundrechtsverletzung«; der Oberste Gerichtshof sei »nicht dazu aufgerufen, als weitere Haftbeschwerdeinstanz eigenes Ermessen an die Stelle desjenigen der angefochtenen Entscheidung zu setzen«.
   Darum sind die Gründe der Verletzung (§ 2 Abs 1) im Modell Wertungen über Rechtsfehler, nicht über Ermessen.
 * **OGH RS0061460** (ECLI:AT:OGH0002:1993:RS0061460): Eine Beschwerde, die weder die angefochtene Entscheidung präzisiert noch den für den Beginn der Beschwerdefrist maßgeblichen Tag anführt, ist »wegen dieser nicht verbesserungsfähigen Formmängel als unzulässig zurückzuweisen«, weil von allen formellen
-  Beschwerdevoraussetzungen nur die Unterschrift eines Verteidigers nachgeholt werden kann (`Beschwerde.formmangelNichtVerbesserbar`). **OGH RS0114092** (ECLI:AT:OGH0002:2000:RS0114092): Das Fehlen allein des Tages führt nicht zur Zurückweisung, wenn sich die Rechtzeitigkeit aus den Akten ergibt.
+  Beschwerdevoraussetzungen nur die Unterschrift eines Verteidigers nachgeholt werden kann (`Beschwerde.formmangelNichtVerbesserbar`).
+* **OGH RS0075169** (ECLI:AT:OGH0002:1996:RS0075169): »Wird einem Verbesserungsauftrag nicht binnen der Wochenfrist des § 3 Abs 2 GRBG nachgekommen, so ist die Grundrechtsbeschwerde zurückzuweisen. Eine Verlängerung dieser gesetzlichen Frist ist gemäß § 6 Abs 1 erster Satz StPO (in Verbindung mit § 10 GRBG) unzulässig« (§ 6 StPO in der damaligen Fassung). Danach ist es eine gesetzliche Frist, und die
+  Fristregeln der StPO gelten über § 10 GRBG; zur Verschiebung an einem freien Tag sagt der Rechtssatz nichts. Die Zurückweisung nach Fristablauf rechnet das Modell nicht. Den Beginn der Woche nennt das Gesetz nicht; das Modell nimmt den Tag der Zurückstellung (Lesart). **OGH RS0114092** (ECLI:AT:OGH0002:2000:RS0114092): Das Fehlen allein des Tages führt nicht zur Zurückweisung, wenn sich die Rechtzeitigkeit aus den Akten ergibt.
 
 ## Rechenregel: Frist des § 4 Abs 1
 
 „binnen 14 Tagen ab dem Tag, an dem der Betroffene von der Entscheidung oder Verfügung Kenntnis erlangt hat“: Das Fristende ist der Tag der Kenntnis plus 14 Tage (der Tag der Kenntnis zählt nicht mit; die Lesart folgt § 84 Abs 1 Z 3 StPO und der Übung bei Tagesfristen; der Wortlaut „ab dem Tag“ sagt es nicht). Mit schriftlicher
 Zustellung endet die Frist „nicht vor Ablauf von 14 Tagen ab dem Tag der Zustellung“: das Ende ist der spätere der beiden Tage. Fällt das Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag oder den Karfreitag, ist der nächste Werktag der letzte Tag der Frist (§ 84 Abs 1 Z 5 StPO, `NOR40124598`:
 „Samstage, Sonntage, gesetzliche Feiertage und der Karfreitag sind ohne Einfluss auf Beginn und Lauf einer Frist; endet eine Frist an einem solchen Tag, so gilt der nächste Werktag als letzter Tag der Frist.“). Die StPO gilt nach § 10 GRBG „sinngemäß“ (Analogie nach dem Wortlaut des § 10, siehe Spannungen).
-**Der 24. Dezember ist anders als nach § 33 Abs 2 AVG kein freier Tag** (`kalenderStPO`): Er ist in § 84 StPO nicht genannt. **Grenzen beidseitig:** Das Fristende selbst ist noch rechtzeitig, der Tag danach nicht (`frist_grenzen`).
+**Der 24. Dezember ist anders als nach § 33 Abs 2 AVG kein freier Tag** (`Grundlagen.Fristende.werktagStPO`): Er ist in § 84 StPO nicht genannt. **Grenzen beidseitig:** Das Fristende selbst ist noch rechtzeitig, der Tag danach nicht (`frist_grenzen`).
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
@@ -57,13 +60,13 @@ Zustellung endet die Frist „nicht vor Ablauf von 14 Tagen ab dem Tag der Zuste
 
 * **Ohne Verteidigerunterschrift nie zulässig, aber verbesserbar (`ohne_unterschrift_nie_zulaessig`, `nur_unterschrift_fehlt`):** Fehlt nur die Unterschrift, ist das Ergebnis der Verbesserungsauftrag („zurückzustellen“), keine Zurückweisung; die Verbesserung ist binnen einer Woche vorzulegen (`verbesserungsFrist`).
 * **Die Frist läuft durch Zustellung länger (`frist_nach_zustellung`) und nie kürzer als 14 Tage (`frist_mindestens_14_tage`).**
-* **Der 24. Dezember zählt nach der StPO als Werktag (`heiligabend_unterschied`):** Eine am 10. Dezember 2026 bekannt gewordene Entscheidung muss bis 24. Dezember 2026 angefochten werden; nach dem AVG-Kalender (`AVG.Fristen.kalender2026`) wäre es der 28. Dezember. Wer nach der falschen Lesart rechnet, versäumt die Frist.
+* **Der 24. Dezember zählt nach der StPO als Werktag (`heiligabend_unterschied`):** Eine am 10. Dezember 2026 bekannt gewordene Entscheidung muss bis 24. Dezember 2026 angefochten werden; nach § 33 Abs 2 AVG (`Grundlagen.Fristende.werktagAvg`) wäre es der 28. Dezember. Wer nach der falschen Lesart rechnet, versäumt die Frist.
 * **Die Beschwerde hat keine aufschiebende Wirkung (`keine_aufschiebende_wirkung`), und das Erkenntnis wirkt auf die Haft nur durch Aufhebung und Herstellung des Rechtszustandes (`§ 7`).**
 * **Kosten und StEG (`kosten_nur_bei_stattgabe`, `steg_antrag_entbehrlich_nur_bei_verletzung`):** Der Bund trägt die Kosten nur bei stattgebendem Erkenntnis; § 11 GRBG erspart nur den Antrag nach § 6 Abs 1 StEG, begründet aber keinen Anspruch (StEG nicht modelliert).
 
 ## Nicht modelliert
 
-* Der Kalender `kalenderStPO` kennt nur die Jahre 2026 und 2027 (abgeleitet aus `AVG.Fristen.kalender2026`); für andere Jahre ist er nicht verwendbar.
+* Hemmungen der Frist durch Sondergesetze (etwa die COVID-19-Gesetze des Frühjahres 2020); der Feiertagskatalog des § 7 Abs 2 ARG gilt für jedes Jahr.
 * Die Zuständigkeit im Instanzenzug, die Verfahrenshilfe (§ 3 Abs 3, § 41 Abs 2, §§ 42, 43a StPO, Unterbrechung des Fristenlaufes), die Vorlagepflicht der Akten (§ 4 Abs 2), die Höhe der Kosten (§ 9, Verordnung), das Inkrafttreten (§ 12, Vollziehung § 13) und die analoge Anwendung bei Auslieferung.
 * Der Inhalt der Prüfung des Obersten Gerichtshofs (Haftgründe, Tatverdacht: `StPO.Haft`), Beschwerdepunkte im Einzelnen, die Zuständigkeit zur Entscheidung im Senat (nur die Zusammensetzung in `senatOrdnungsgemaess`).
 * Der Beschwerdegegenstand im Einzelnen: Was eine „strafgerichtliche Entscheidung oder Verfügung“ ist und was eine „Freiheitsentziehung“ gegenüber einer Freiheitsbeschränkung (nur als Wertung, siehe RS0122464).
@@ -79,23 +82,18 @@ Zustellung endet die Frist „nicht vor Ablauf von 14 Tagen ab dem Tag der Zuste
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 0 bis 13 GRBG (Grundrechtsbeschwerde: Beschwerdegegenstand, 14-Tage-Frist mit Kalender der StPO, Unterschrift des Verteidigers, Verletzungsgründe, Senat, Kosten, StEG), OGH RS0122464, RS0110492, RS0121605, RS0061460, RS0114092 | `frist_grenzen`, `heiligabend_unterschied`, `ohne_unterschrift_nie_zulaessig`, `nur_unterschrift_fehlt`, `mangel_vor_offen`, `freiheitsentziehung_offen`, `verletzung_iff_nein`, `senat_iff`
+-- Modultabelle: §§ 0 bis 13 GRBG (Grundrechtsbeschwerde: Beschwerdegegenstand, 14-Tage-Frist mit den freien Tagen der StPO, Unterschrift des Verteidigers, Verletzungsgründe, Senat, Kosten, StEG), OGH RS0122464, RS0110492, RS0121605, RS0061460, RS0114092 | `frist_grenzen`, `heiligabend_unterschied`, `ohne_unterschrift_nie_zulaessig`, `nur_unterschrift_fehlt`, `mangel_vor_offen`, `freiheitsentziehung_offen`, `verletzung_iff_nein`, `senat_iff`
 
 namespace AustrianLawLean.GRBG.Beschwerde
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.AVG.Fristen (Tag Kalender kalender2026 tagNr verschiebe maxVerschiebung verschiebe_nie_frueher)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 
 /-! ## Die Frist des § 4 Abs 1 (mit der Verschiebung nach § 84 StPO) -/
 
-/-- Der Kalender der StPO (§ 84 Abs 1 Z 5): Samstag, Sonntag, gesetzliche Feiertage und Karfreitag. Anders als der Kalender des AVG (§ 33 Abs 2: auch 24. Dezember) ist der 24. Dezember kein freier Tag. -/
-def kalenderStPO : Kalender where
-  freieTage := kalender2026.freieTage.filter (fun t => t != tagNr 2026 12 24 && t != tagNr 2027 12 24)
-  keineFeiertage := []
-
 /-- § 4 Abs 1: Das Ende der Frist: der spätere der Tage `kenntnis + 14` und (bei Zustellung) `zustellung + 14`, verschoben nach § 84 Abs 1 Z 5 StPO. -/
 def fristEnde (kenntnis : Tag) (zustellung : Option Tag) : Tag :=
-  verschiebe kalenderStPO maxVerschiebung (match zustellung with
+  AustrianLawLean.Grundlagen.Fristende.werktagStPO (match zustellung with
     | some z => max (kenntnis + 14) (z + 14)
     | none => kenntnis + 14)
 
@@ -103,13 +101,13 @@ def fristEnde (kenntnis : Tag) (zustellung : Option Tag) : Tag :=
 theorem frist_mindestens_14_tage (kenntnis : Tag) (zustellung : Option Tag) : kenntnis + 14 ≤ fristEnde kenntnis zustellung := by
   unfold fristEnde
   cases zustellung with
-  | none => exact verschiebe_nie_frueher kalenderStPO _ _
-  | some z => exact Nat.le_trans (Nat.le_max_left _ _) (verschiebe_nie_frueher kalenderStPO _ _)
+  | none => exact AustrianLawLean.Grundlagen.Fristende.werktagStPO_nie_frueher _
+  | some z => exact Nat.le_trans (Nat.le_max_left _ _) (AustrianLawLean.Grundlagen.Fristende.werktagStPO_nie_frueher _)
 
 /-- **Satz (Zustellung verlängert):** Mit Zustellung am Tag `z` endet die Frist nicht vor `z + 14`. -/
 theorem frist_nach_zustellung (kenntnis z : Tag) : z + 14 ≤ fristEnde kenntnis (some z) := by
   unfold fristEnde
-  exact Nat.le_trans (Nat.le_max_right _ _) (verschiebe_nie_frueher kalenderStPO _ _)
+  exact Nat.le_trans (Nat.le_max_right _ _) (AustrianLawLean.Grundlagen.Fristende.werktagStPO_nie_frueher _)
 
 /-- Ist die Beschwerde, am Tag `einbringung` eingebracht, rechtzeitig? -/
 def fristGewahrt (kenntnis : Tag) (zustellung : Option Tag) (einbringung : Tag) : Bool :=
@@ -123,10 +121,10 @@ theorem frist_grenzen :
     fristGewahrt (tagNr 2026 12 12) none (tagNr 2026 12 28) = true ∧ fristGewahrt (tagNr 2026 12 12) none (tagNr 2026 12 29) = false := by
   decide
 
-/-- **Satz (Heiligabend):** Kenntnis am 10. Dezember 2026: nach der StPO endet die Frist am Donnerstag, 24. Dezember 2026; nach dem Kalender des AVG (Heiligabend frei, 25. und 26. Feiertag, 27. Sonntag) wäre es Montag, 28. Dezember. -/
+/-- **Satz (Heiligabend):** Kenntnis am 10. Dezember 2026: nach der StPO endet die Frist am Donnerstag, 24. Dezember 2026; nach § 33 Abs 2 AVG (Heiligabend frei, 25. und 26. Feiertag, 27. Sonntag) wäre es Montag, 28. Dezember. -/
 theorem heiligabend_unterschied :
     fristEnde (tagNr 2026 12 10) none = tagNr 2026 12 24 ∧
-    verschiebe kalender2026 maxVerschiebung (tagNr 2026 12 10 + 14) = tagNr 2026 12 28 := by
+    AustrianLawLean.Grundlagen.Fristende.werktagAvg (tagNr 2026 12 10 + 14) = tagNr 2026 12 28 := by
   decide
 
 /-- **Satz (Zustellung, Beispiel):** Kenntnis am 1. Dezember 2026, Zustellung am 9. Dezember 2026: Das Ende ist der 23. Dezember (Mittwoch), nicht der 15. -/
@@ -226,8 +224,18 @@ def pruefeZulaessigkeit (b : Beschwerde) : Zulaessigkeit :=
       if !b.entscheidungBezeichnet then .offen
       else if b.verteidigerUnterschrift then .zulaessig else .verbesserungsauftrag
 
-/-- § 3 Abs 2: Die Verbesserung (Unterschrift) ist binnen einer Woche dem Gericht erster Instanz vorzulegen: Tag der Zurückstellung plus 7. -/
-def verbesserungsFrist (zurueckgestellt : Tag) : Tag := zurueckgestellt + 7
+/-- § 3 Abs 2: Die Verbesserung (Unterschrift) ist binnen einer Woche dem Gericht erster Instanz vorzulegen: Tag der Zurückstellung plus 7, an einem
+    freien Tag der nächste Werktag (§ 84 Abs 1 Z 5 StPO mit § 10 GRBG, dieselbe Anwendung wie bei `fristEnde`). -/
+def verbesserungsFrist (zurueckgestellt : Tag) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagStPO (zurueckgestellt + 7)
+
+/-- Die Verbesserungsfrist ist nie kürzer als eine Woche. -/
+theorem verbesserungsFrist_mindestens (t : Tag) : t + 7 ≤ verbesserungsFrist t :=
+  AustrianLawLean.Grundlagen.Fristende.werktagStPO_nie_frueher _
+
+/-- Zurückgestellt am Freitag, 18. Dezember 2026: Der 25. ist Feiertag, der 26. und 27. sind frei: Ende am 28. Dezember. Zurückgestellt am
+    17. Dezember: Der 24. Dezember ist nach der StPO ein Werktag. -/
+example : verbesserungsFrist (tagNr 2026 12 18) = tagNr 2026 12 28 ∧ verbesserungsFrist (tagNr 2026 12 17) = tagNr 2026 12 24 ∧
+    17 + 7 ≤ verbesserungsFrist 17 := ⟨by decide, by decide, verbesserungsFrist_mindestens 17⟩
 
 /-- **Satz (ohne Unterschrift nie zulässig):** Ohne Verteidigerunterschrift ist das Ergebnis nie `zulaessig`. -/
 theorem ohne_unterschrift_nie_zulaessig (b : Beschwerde) (h : b.verteidigerUnterschrift = false) : pruefeZulaessigkeit b ≠ .zulaessig := by
@@ -323,5 +331,8 @@ theorem kosten_nur_bei_stattgabe (e : Erkenntnis) : e.kostenAmBund = true ↔ e.
 
 /-- **Satz (§ 11):** Der Antrag nach § 6 Abs 1 StEG entfällt nur, wenn eine Verletzung festgestellt ist. -/
 theorem steg_antrag_entbehrlich_nur_bei_verletzung (e : Erkenntnis) : e.stegAntragEntbehrlich = true ↔ e.verletzung = true := Iff.rfl
+
+/-- Auch nach 2027 zählen die Feiertage: Kenntnis am 17. April 2028, der 14. Tag ist der 1. Mai (Feiertag); Ende am 2. Mai. -/
+example : fristEnde (tagNr 2028 4 17) none = tagNr 2028 5 2 := by decide
 
 end AustrianLawLean.GRBG.Beschwerde

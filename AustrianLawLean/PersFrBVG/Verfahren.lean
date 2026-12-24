@@ -39,7 +39,7 @@ Zitate:
 
 * **Art 6 Abs 1 (Obergrenze):** Die Frist beginnt mit dem Einlangen der Beschwerde bei der zuständigen Behörde und endet nach sieben Tagen, `einlangen + 7`, **ohne** Verschiebung auf den nächsten Werktag. Die Rechtsprechung nennt die Woche eine
   „Obergrenze“ „unabhängig von behördeninternen Vorgängen“; die Verschiebung nach §§ 32, 33 AVG verlängert die Haft und verträgt sich damit nicht mit dem Wortlaut „binnen einer Woche“ (Spannung unten). Im Anschluss
-  `BFAVG.Schubhaftkontrolle.entscheidungSpaetestens` steht die Wochenfrist des § 22a BFA-VG mit Verschiebung; `art6_hoechstens_bfavg` zeigt, dass die Grenze des Art 6 nie später als dort liegt, `art6_bfavg_beispiel`, dass sie früher liegen kann.
+  `BFAVG.Schubhaftkontrolle.entscheidungSpaetestens` hat die Wochenfrist des § 22a BFA-VG beide Enden, ohne und mit Verschiebung; `art6_hoechstens_bfavg` zeigt, dass die Grenze des Art 6 dort das frühere Ende ist, `art6_bfavg_beispiel`, dass das spätere Ende danach liegen kann.
 * **Zugang, nicht Erlassung allein:** Nach dem VfGH hat das Verwaltungsgericht Vorkehrungen zu treffen, dass seine Entscheidung „dem Beschwerdeführer (gegebenenfalls seinem Rechtsvertreter) und der vor dem Verwaltungsgericht belangten Behörde zugeht“, spätestens innerhalb einer Woche (E4272/2019, Begründung III. 3.). `Ueberpruefung.entscheidung` ist daher der Tag des Zugehens (im Anlassfall fielen Erlassung und Zustellung am 23. 10. 2019 zusammen).
 * **Zählung in Tagen:** Das Einlangen ist ein Kalendertag (`AVG.Fristen.Tag`). Die Stunde des Einlangens ändert die Frist nicht: Eine um 18:04 Uhr eingelangte Beschwerde hat dieselbe Frist wie eine um 8:00 Uhr eingelangte (so im
   Anlassfall VfGH E4272/2019: Einlangen 15. 10., Ende 22. 10.). Ob die Entscheidung am Tag des Fristendes noch rechtzeitig ist, folgt daraus: ja, bis zum Ende dieses Tages (Lesart, `art6_grenze_beidseitig`).
@@ -69,8 +69,8 @@ Zitate:
 
 ## Spannungen
 
-* **Art: Höchstgericht.** Die Wochenfrist ohne Verschiebung (VfGH E4272/2019: „Obergrenze“) und die Verschiebung nach § 22a Abs 2 BFA-VG iVm §§ 32, 33 AVG (`BFAVG.Schubhaftkontrolle`) führen zu verschiedenen Endtagen (18. 12. 2026: 25. 12. gegen 28. 12.). Das Modell
-  folgt dem VfGH; ob die Verschiebung mit der Verfassung vereinbar ist, ist offen.
+* **Art: Höchstgericht.** Die Wochenfrist ohne Verschiebung (VfGH E4272/2019: »Obergrenze«) und die Verschiebung nach §§ 32, 33 AVG führen zu verschiedenen Endtagen (18. 12. 2026: 25. 12. gegen 28. 12.). Dieses Modell zu Art 6
+  folgt dem VfGH; das Modell zu § 22a BFA-VG (`BFAVG.Schubhaftkontrolle`) lässt die Tage dazwischen offen. Ob die Verschiebung mit der Verfassung vereinbar ist, ist offen.
 * **Art: Ergänzung.** Art 5 Abs 2 Satz 2 spricht vom Entziehen „dem Verfahren“, Z 2 lit b auch von Beweismitteln; das Modell hat dafür einen Grund (`verfahrensentziehung`) und wendet den Satz 2 auf ihn an. Wer lit b zweite Alternative anders behandelt (die Sicherheit
   hilft gegen Beweisvernichtung nicht), kommt zu einem anderen Ergebnis.
 
@@ -316,17 +316,21 @@ def abs2Abstaende (unbestimmteDauer : Bool) (abstaendeAngemessen : Wertung) : We
 theorem abs2_nur_bei_unbestimmter_dauer (w : Wertung) : abs2Abstaende false w = .ja := by
   simp [abs2Abstaende]
 
-/-- **Satz (Anschluss an das BFA-VG):** Das Ende der Wochenfrist des Art 6 liegt nie nach dem Ende der Frist nach § 22a BFA-VG mit Verschiebung (gleich, ob Tage gehemmt sind: ohne Hemmung ist `art6Ende` der Rohwert). -/
+/-- **Satz (Anschluss an das BFA-VG):** Ohne Hemmung ist das Ende der Wochenfrist des Art 6 das frühere Ende der Frist nach § 22a BFA-VG; das spätere liegt nie davor. -/
 theorem art6_hoechstens_bfavg (einlangen : Tag) :
-    art6Ende einlangen ≤ BFAVG.Schubhaftkontrolle.entscheidungSpaetestens einlangen 0 := by
-  have := BFAVG.Schubhaftkontrolle.entscheidung_nie_frueher einlangen 0
-  simpa [art6Ende, BFAVG.Schubhaftkontrolle.entscheidungRohEnde] using this
+    art6Ende einlangen = (BFAVG.Schubhaftkontrolle.entscheidungSpaetestens einlangen 0).frueh ∧
+    art6Ende einlangen ≤ (BFAVG.Schubhaftkontrolle.entscheidungSpaetestens einlangen 0).spaet := by
+  have h := BFAVG.Schubhaftkontrolle.entscheidung_nie_frueher einlangen 0
+  have e : BFAVG.Schubhaftkontrolle.entscheidungRohEnde einlangen 0 = art6Ende einlangen := by
+    simp [BFAVG.Schubhaftkontrolle.entscheidungRohEnde, art6Ende]
+  rw [e] at h
+  exact ⟨h.1.symm, h.2⟩
 
-/-- Beispiel: Beschwerde am Freitag, 18. Dezember 2026: Art 6 endet am 25. Dezember (Feiertag); die Frist des § 22a BFA-VG mit Verschiebung am 28. Dezember. Die beiden sind nicht gleich. -/
+/-- Beispiel: Beschwerde am Freitag, 18. Dezember 2026: Art 6 endet am 25. Dezember (Feiertag); die Frist des § 22a BFA-VG liegt zwischen dem 25. und dem 28. Dezember. -/
 theorem art6_bfavg_beispiel :
     art6Ende (tagNr 2026 12 18) = tagNr 2026 12 25 ∧
-    BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 18) 0 = tagNr 2026 12 28 ∧
-    art6Ende (tagNr 2026 12 18) ≠ BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 18) 0 := by
+    BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 18) 0 = .offen (tagNr 2026 12 25) (tagNr 2026 12 28) ∧
+    art6Ende (tagNr 2026 12 18) ≠ (BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 18) 0).spaet := by
   decide
 
 end AustrianLawLean.PersFrBVG.Verfahren

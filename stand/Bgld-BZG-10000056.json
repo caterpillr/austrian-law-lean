@@ -1,0 +1,65 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000056",
+  "indizes": [
+    "6320 Bienenzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld BZG",
+      "gesetzesnummer": "10000056",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG12000894",
+      "hash": "sha256:142cea26b035459add64a72bbaef159b36bac97548d672c3eb68e14826344ec9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "gesetzesnummer": "10000056",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG40009482",
+      "hash": "sha256:2b9194091b9d35de23ba20098b07f7d13a6c972641f7a0305cb5342f6f344fe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "gesetzesnummer": "10000056",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG12000901",
+      "hash": "sha256:4ed10e456370d61f51a07b27d31736158941ab1eb4c493ebc05cb8e4ab2d2797",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "gesetzesnummer": "10000056",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG12000904",
+      "hash": "sha256:166fba75fd5b243a88279a03f442605dfeb7ed94a11a9787fe1291cbd4e85b55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Bienenstand.lean"
+      ]
+    }
+  ]
+}

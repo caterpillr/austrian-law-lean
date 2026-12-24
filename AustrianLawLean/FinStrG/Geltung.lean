@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2g und die Fassungstage der §§ 220 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), der Behördenwechsel 2003, 2014 und 2021 und § 265 Abs 2g stehen in `Uebergang`, § 265a in `CovidFristen`.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 

@@ -1,3 +1,4 @@
+import AustrianLawLean.GGG.Gebuehrenpflicht
 /-!
 # Pauschalgebühr im Zivilprozess erster Instanz (GGG Tarifpost 1, §§ 2, 18)
 
@@ -73,7 +74,7 @@ betrifft die Vorschreibung einer unvorhersehbaren Gebühr und wird nicht verwend
   vor oder in der ersten Tagsatzung die Hälfte, ein Vergleich in der ersten Tagsatzung die Hälfte
   (Anm. 3 und 4). Auch beim Rückzug vor Zustellung bleibt bei einem gewöhnlichen Zivilprozess eine Gebühr
   (`gebuehr_bei_rueckzug_positiv`); dass der Anspruch schon mit Überreichung der Klage entsteht
-  (§ 2 Z 1 lit a), steht nur in `anspruchEntstanden`, ohne Satz.
+  (§ 2 Z 1 lit a), rechnet `GGG.Gebuehrenpflicht.anspruchEntsteht`.
 * **Klageausweitung: nur der Unterschied (`erweiterung_zahlt_nur_differenz`):** Wird das Begehren
   erweitert, ist nur die Differenz zwischen der Gebühr für den höheren Streitwert und der bereits
   entrichteten Gebühr nachzuzahlen (§ 18 Abs 2 Z 2). Das Modell nimmt als entrichtet die volle
@@ -182,9 +183,6 @@ def pauschalgebuehr (art : Art) (streitwert : Nat) (ende : Ende) : Nat :=
     bei Anm 8 (gebührenfrei) ist nichts entrichtet, bei Anm 9 die Pauschale. -/
 def ergaenzungsgebuehr (art : Art) (alterStreitwert neuerStreitwert : Nat) : Nat :=
   vollgebuehr art neuerStreitwert - vollgebuehr art alterStreitwert
-
-/-- § 2 Z 1 lit a: Der Anspruch des Bundes entsteht mit der Überreichung der Klage. -/
-def anspruchEntstanden (klageUeberreicht : Bool) : Bool := klageUeberreicht
 
 /-! ## Sätze -/
 
@@ -308,7 +306,10 @@ example : ergaenzungsgebuehr .streitig 480000 1000000 = 59400 := by decide
 example : ergaenzungsgebuehr .arbeitsrecht 200000 300000 = 23700 := by decide
 /-- Ehesache: bereits die Pauschale entrichtet, nichts nachzuzahlen. -/
 example : ergaenzungsgebuehr .ehesache 200000 300000 = 0 := by decide
-example : anspruchEntstanden true = true := by decide
-example : anspruchEntstanden false = false := by decide
+/-- § 2 Z 1 lit a: Der Anspruch des Bundes entsteht mit der Überreichung der Klage. -/
+example : AustrianLawLean.GGG.Gebuehrenpflicht.anspruchEntsteht .klage
+    { AustrianLawLean.GGG.Gebuehrenpflicht.keine with ueberreichung := some ⟨2026, 12, 4⟩ } = some ⟨2026, 12, 4⟩ := by decide
+example : AustrianLawLean.GGG.Gebuehrenpflicht.anspruchEntsteht .klage
+    AustrianLawLean.GGG.Gebuehrenpflicht.keine = none := by decide
 
 end AustrianLawLean.GGG.Pauschalgebuehr

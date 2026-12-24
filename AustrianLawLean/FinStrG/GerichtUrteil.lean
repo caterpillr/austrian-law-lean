@@ -72,7 +72,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 209 (2/0/0), § 2
 
 * § 217 (Namen der Nebenbeteiligten und ihrer Vertreter in der Urteilsausfertigung): reiner Inhalt der Ausfertigung.
 * § 218 (Rechtsmittel gegen gesonderte Strafen nach § 22 sind gesondert zu beurteilen): Beim Schöffengericht steht die Berufung gegen jede der beiden Strafen offen (`StPO.RechtsmittelBerechtigte`).
-* Ob die Voraussetzungen einer gekürzten Ausfertigung vorliegen (§ 270 Abs 4 StPO), die Verlängerung der Ausführungsfrist (§ 285 Abs 2 StPO), die Wiederaufnahme selbst (§§ 220 ff).
+* Ob die Voraussetzungen einer gekürzten Ausfertigung vorliegen (§ 270 Abs 4 StPO), die Verlängerung der Ausführungsfrist (§ 285 Abs 2 StPO), die Wiederaufnahme selbst (§§ 220 ff, `GerichtWiederaufnahme`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

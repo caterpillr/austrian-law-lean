@@ -17,12 +17,16 @@ Der Verweis ist seit mindestens 1. Jänner 1995 unverändert (Fassung vom 1. 1. 
 
 ## Was ungereimt ist
 
-§ 45 Abs 1 ASVG ist in drei Sätze gegliedert, hat aber keine Litera. Eine „lit. a“ gibt es dort nicht. Das Ziel ist trotzdem gut erkennbar: die Höchstbeitragsgrundlage nach § 45 Abs 1 ASVG, die über § 108 Abs 1 und 3 ASVG festgestellt wird. Vermutlich hatte der Absatz früher eine Gliederung, die später weggefallen ist; im RIS lässt sich das nur bis 2005 zurückverfolgen (die Fassung von 1995 des ASVG wird dort nicht gefunden), diese Vermutung ist also nicht belegt. Belegt ist nur: Der Verweis nennt eine Litera, die im geltenden Text und in der Fassung von 2005 nicht vorkommt.
+§ 45 Abs 1 ASVG ist in drei Sätze gegliedert, hat aber keine Litera. Eine „lit. a“ gibt es dort nicht. Das Ziel ist trotzdem gut erkennbar: die Höchstbeitragsgrundlage nach § 45 Abs 1 ASVG, die über § 108 Abs 1 und 3 ASVG festgestellt wird.
+
+## Woher die „lit. a“ stammt
+
+Der Absatz war früher gegliedert. Die Pensionsversicherung hatte ihren Höchstbetrag in einer lit. b (VwGH 2009/08/0106, `ECLI:AT:VWGH:2012:2009080106.X00`), und der OGH schrieb im November 1989 zu einem solchen Verweis bereits »§ 45 Abs 1 lit b ASVG (nunmehr § 45 Abs 1 ASVG)« (9 ObS 26/89, `ECLI:AT:OGH0002:1989:009OBS00026.89.1122.000`). Nach derselben Entscheidung gilt das seit der 45. ASVG-Novelle, BGBl. Nr. 283/1988. Die Gliederung war also weg, bevor das AKG 1992 erlassen wurde. Daraus schließen wir: Der Verweis ging von Anfang an ins Leere. Die Formel stammt anscheinend aus dem Arbeiterkammergesetz 1954. So gibt jedenfalls der OGH (2 Ob 543/90) die Begründung des Berufungsgerichts wieder. Gemeint war nach dem Zusammenhang der Höchstbetrag der Krankenversicherung. Die Novelle selbst und das Gesetz von 1954 haben wir nicht gelesen. Fundstellen: VwGH 2009/08/0106, OGH 9 ObS 26/89 und OGH 2 Ob 543/90, alle im Rechtsinformationssystem des Bundes.
 
 ## Aussage der Materialien
 
-Nicht durchgesehen (das AKG 1992 geht auf die Stammfassung BGBl. Nr. 626/1991 zurück); in den Lean-Modulen steht dazu nichts. Rechtsprechung: keine gefunden.
+Nicht durchgesehen (das AKG 1992 geht auf die Stammfassung BGBl. Nr. 626/1991 zurück). Rechtsprechung dazu, wie der Verweis heute zu lesen ist: keine gefunden.
 
 ## Was das Modell tut
 
-`AKG.Umlage` rechnet die Umlage mit der Höchstbeitragsgrundlage nach § 45 Abs 1 in Verbindung mit § 108 ASVG und liest den Verweis so (Annahme (2) im Kopf des Moduls; die Höchstbeitragsgrundlage je Tag ist ein Parameter, `AKG.Umlage.umlage`). Ein Issue gibt es noch nicht.
+`AKG.Umlage` rechnet die Umlage mit der Höchstbeitragsgrundlage nach § 45 Abs 1 in Verbindung mit § 108 ASVG und liest den Verweis so (Annahme (2) im Kopf des Moduls; die Höchstbeitragsgrundlage je Tag ist ein Parameter, `AKG.Umlage.umlage`).
