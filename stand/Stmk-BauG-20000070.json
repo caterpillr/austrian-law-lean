@@ -66,7 +66,10 @@
         "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/LandesAbg/SonderabgabenAllaussagen.lean"
       ],
-      "land": "Steiermark"
+      "land": "Steiermark",
+      "historisch": [
+        "LST40025377"
+      ]
     },
     {
       "kurz": "Stmk. BauG",
@@ -93,6 +96,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean",
         "AustrianLawLean/StmkBauG/Querschnitt.lean"
       ],
       "notiz": "Z 47 Nebengebäude"
@@ -141,6 +145,20 @@
         "AustrianLawLean/StmkBauG/Querschnitt.lean"
       ],
       "notiz": "Abs 2 Z 1, Abs 5 (Zustimmungen, Annahme)"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "LST40011034",
+      "hash": "sha256:cee5eff0fdb527894a6aee0502332cdf17df0cc3c5591d231f1066a99e9f212d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ],
+      "land": "Steiermark"
     }
   ]
 }

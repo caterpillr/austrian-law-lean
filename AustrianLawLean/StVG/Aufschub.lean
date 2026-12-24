@@ -111,7 +111,7 @@ gibt an solchen Tagen „offen“ zwischen dem gerechneten und dem verschobenen 
 * **Die Schranke der zwei Jahre gilt erst seit 1. November 2026 (`stvgAufschubGrenzeZweiJahreNeu`):** davor ein Jahr.
 * **Eine Haft statt Strafe nach § 5 Abs 3 Z 1 lit b oder Z 2 setzt Behandelbarkeit und keine Lebensgefahr voraus, nach lit a oder Z 3 nicht (`stvgHaftStattStrafeBeiStaatsgefaehrlichkeit`).**
 
-**Annahme:** Der Tag, an dem die Strafe ohne Aufschub anzutreten wäre, ist eine Eingabe. Der Feiertagskalender reicht nur bis Ende 2027.
+**Annahme:** Der Tag, an dem die Strafe ohne Aufschub anzutreten wäre, ist eine Eingabe. Die Feiertage jedes Jahres kommen aus § 7 Abs 2 ARG.
 
 ## Nicht modelliert
 
@@ -127,7 +127,7 @@ namespace AustrianLawLean.StVG.Aufschub
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Ende Regel Fristkalender kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel Fristkalender argKalender)
 open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.StVG.Strafzeit (Strafzeit)
 open AustrianLawLean.StVG.Geltung
@@ -179,7 +179,7 @@ def nachRueckkehr (auslandVollzogenTage restTage : Nat) (unguenstigerGestellt : 
 /-- Ende eines Zeitraums von `monate` Monaten: offen zwischen dem gerechneten Tag und dem nächsten Werktag (Lesart, siehe Spannungen). -/
 def monatsEnde (beginn : Datum) (monate : Nat) : Ende :=
   let t := Datum.toTag (beginn.plusMonate monate)
-  Ende.aus t (Regel.zivilrecht.verschiebe kalender2026 true t)
+  Ende.aus t (Regel.zivilrecht.verschiebe (argKalender .offen) true t)
 
 /-- Zwischen Beschluss und Absehen liegen höchstens sechs Monate. Vor dem 1. November 2026 gab es die Regel nicht (`none`); ein Beschluss vor und ein Absehen nach diesem Tag ist offen.
 @key p4/abs2 -/

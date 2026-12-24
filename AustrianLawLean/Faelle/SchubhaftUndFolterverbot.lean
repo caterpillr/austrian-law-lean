@@ -151,7 +151,7 @@ theorem hoechstdauer :
 
 /-- **Satz (Entscheidungsfrist, § 22a BFA-VG):** Beschwerde am Montag, 7. Dezember 2026: Entscheidung spätestens am Montag, 14. Dezember 2026. -/
 theorem entscheidungsfrist :
-    BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 7) 0 = tagNr 2026 12 14 := by decide
+    BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 7) 0 = .am (tagNr 2026 12 14) := by decide
 
 /-- **Satz (Überprüfung in 21 Tagen, § 81 Abs 1 Z 3 FPG):** Am 28. Dezember 2026 (21 Tage nach dem 7. Dezember) gibt es den Aufhebungsgrund noch nicht, am 29. Dezember ist er da (ohne abgeschlossene Überprüfung, sonst Realisierbarkeit angenommen). -/
 theorem ueberpruefung_21_tage :

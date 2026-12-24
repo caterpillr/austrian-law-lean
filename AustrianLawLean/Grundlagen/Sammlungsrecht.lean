@@ -16,8 +16,9 @@ Dieses Modul enthält keine Gesetzeszitate; die Fundstellen stehen im Kopf der s
   antworten außerdem erst, wenn die Sammlung ab dem Jahr 2001 beginnt und die Handlung ab dem Jahr 2000 liegt: `Datum.toTag`
   zählt Tage erst ab dem 1. 1. 2000 (`abGeltungFrist`).
 * **Monatsfrist vor Beginn:** ‚spätestens n Monate vor‘, zurückberechnet. Lesart: derselbe Tag des Monats, fehlt er, der letzte Tag
-  des Monats (§ 32 Abs 2 AVG, rückwärts gelesen). Fällt der Tag auf einen Sonntag oder Feiertag, ist bis zum vorangehenden Werktag
-  offen (`Fristfunktion.rueckwaerts`). Ist der Beginn ein Monatsletzter, ist auch offen, ob bis zum Monatsletzten des Zielmonats
+  des Monats (§ 32 Abs 2 AVG, rückwärts gelesen). Das Ansuchen geht an eine Behörde: Fällt der Tag auf einen Samstag, Sonntag,
+  Feiertag, Karfreitag oder 24. Dezember, ist zwischen ihm und dem letzten nicht freien Tag davor offen
+  (`Fristfunktion.rueckwaertsBehoerde`, § 33 Abs 2 AVG spiegelbildlich als Lesart, Issue #1312). Ist der Beginn ein Monatsletzter, ist auch offen, ob bis zum Monatsletzten des Zielmonats
   gezählt werden darf (Gegenlesart ‚Monatsletzter zu Monatsletzter‘).
 * **Aufruf im Netz:** Kärnten und Wien sagen es im Text, die anderen nicht.
 
@@ -74,16 +75,16 @@ def monatsfristRueckwaerts (beginn : Datum) (n : Nat) : Ende :=
   let z := monateZurueck beginn n
   let spaet : Datum :=
     if beginn.tag = Datum.tageImMonat beginn.jahr beginn.monat then ⟨z.jahr, z.monat, Datum.tageImMonat z.jahr z.monat⟩ else z
-  Ende.aus (Fristfunktion.rueckwaerts.ende (argKalender .offen) z.toTag).frueh spaet.toTag
+  Ende.aus (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) z.toTag).frueh spaet.toTag
 
-/-- Grenzfälle: ein Werktag; ein Sonntag (bis zum Samstag sicher); ein Beginn am Monatsletzten (bis zum Monatsletzten des
-    Zielmonats offen); Karfreitag und 24. Dezember verschieben rückwärts nicht. -/
+/-- Grenzfälle: ein Werktag; ein rechnerischer Sonntag (bis zum Freitag sicher); ein Beginn am Monatsletzten (bis zum
+    Monatsletzten des Zielmonats offen); am 24. Dezember und am Karfreitag als rechnerischem Tag offen. -/
 theorem monatsfristRueckwaerts_beispiele :
     monatsfristRueckwaerts ⟨2027, 6, 15⟩ 2 = .am (Datum.toTag ⟨2027, 4, 15⟩) ∧
-    monatsfristRueckwaerts ⟨2027, 4, 29⟩ 2 = .offen (Datum.toTag ⟨2027, 2, 27⟩) (Datum.toTag ⟨2027, 2, 28⟩) ∧
+    monatsfristRueckwaerts ⟨2027, 4, 29⟩ 2 = .offen (Datum.toTag ⟨2027, 2, 26⟩) (Datum.toTag ⟨2027, 2, 28⟩) ∧
     monatsfristRueckwaerts ⟨2027, 2, 28⟩ 2 = .offen (Datum.toTag ⟨2026, 12, 28⟩) (Datum.toTag ⟨2026, 12, 31⟩) ∧
-    monatsfristRueckwaerts ⟨2027, 2, 24⟩ 2 = .am (Datum.toTag ⟨2026, 12, 24⟩) ∧
-    monatsfristRueckwaerts ⟨2027, 5, 26⟩ 2 = .am (Datum.toTag ⟨2027, 3, 26⟩) := by
+    monatsfristRueckwaerts ⟨2027, 2, 24⟩ 2 = .offen (Datum.toTag ⟨2026, 12, 23⟩) (Datum.toTag ⟨2026, 12, 24⟩) ∧
+    monatsfristRueckwaerts ⟨2027, 5, 26⟩ 2 = .offen (Datum.toTag ⟨2027, 3, 25⟩) (Datum.toTag ⟨2027, 3, 26⟩) := by
   decide
 
 /-- Ist ein Spendenaufruf im Internet (mit Kontonummer) von der Bewilligung ausgenommen? Kärnten und Wien: ja nach dem Text.
