@@ -58,7 +58,8 @@ zurückgezogen« je kein Treffer.
 * **OGH RS0018428** (`ECLI:AT:OGH0002:1961:RS0018428`): keine Nachfristsetzung, wenn der Schuldner zur Erfüllung auf die bedungene Weise nicht
   bereit ist (im Modell Teil von `erfuellungVerweigert`).
 * **OGH RS0018400** (`ECLI:AT:OGH0002:1973:RS0018400`): »Einer Setzung einer Nachfrist bedarf es auch dann nicht, wenn der Beklagte offensichtlich
-  nicht in der Lage war, die Erfüllung der bedungenen Eigenschaften nachzuholen.« Beisatz T2 nennt auch Unzuverlässigkeit, generelles Unvermögen
+  nicht in der Lage war, die Erfüllung der bedungenen Eigenschaften nachzuholen.« Ein mangelhafter, aber verbesserungsfähiger Plan berechtigt
+  nach RS0018428 Beisatz T8 (4 Ob 9/22k, Architektenvertrag) nicht zur sofortigen Auflösung. RS0018400 Beisatz T2 nennt auch Unzuverlässigkeit, generelles Unvermögen
   und Vertrauensverlust (`Lage.nachholungAussichtslos`).
 * **OGH 2 Ob 166/25p** vom 26. März 2026 (`ECLI:AT:OGH0002:2026:0020OB00166.25P.0326.000`) wendet RS0018371, RS0018400 und RS0018428 auf einen
   Werkvertrag an.
@@ -75,7 +76,7 @@ Der Ablauf ist die Pflichten-Schablone (`Grundlagen/Pflichtschablone.lean`), zwe
    Setzung, Ende das Ende der Nachfrist).
 3. **Voraussetzungen des Rücktritts** (`Lage.ruecktrittsvoraussetzungen`, eine `Wertung`): entgeltlicher Vertrag (`entgeltlich`), vertragstreuer
    Gläubiger (`glaeubigerVertragstreu`, RS0016326) und einer von zwei Wegen. **Ohne Nachfrist** (`Lage.ohneNachfrist`): ernsthafte und endgültige
-   Verweigerung oder aussichtslose Nachholung, auch vor Fälligkeit; wurde doch etwas erbracht, höchstens `offen` (Anwendung: die gelesenen
+   Verweigerung oder aussichtslose Nachholung, auch vor Fälligkeit; läuft eine gesetzte Nachfrist, höchstens `offen` (RS0018371 T1); wurde doch etwas erbracht, ebenfalls höchstens `offen` (Anwendung: die gelesenen
    Rechtssätze entscheiden den Fall nicht). **Mit Nachfrist** (`Lage.mitNachfrist`, Wortlaut): die Leistung nicht
    zur gehörigen Zeit erfüllt (Zustand `nein`), die Rücktrittsandrohung (`androhung`), und eine **angemessene** Nachfrist (`nachfristAngemessen`),
    die **fruchtlos** abgelaufen ist (Zustand der Nachholung `nein`) und **nach der Leistungszeit gesetzt** wurde (Lesart, `Lage.nachfristNachLeistungszeit`). Die Verknüpfung ist das Kleene-Und: Eine offene Wertung macht das Ergebnis
@@ -96,10 +97,10 @@ Wer die Wertungen auf `ja` und `nein` setzt, nennt die Annahme dort, wo der Lese
 * **Wer in der Nachfrist leistet, beendet den Rücktritt (`nachholung_in_nachfrist_vermeidet_ruecktritt`):** Liegt die Leistung zwischen der Setzung und dem
   Ende der einzigen Nachfrist, sind die Voraussetzungen nie erfüllt. Eine Leistung nach dem Ende der Nachfrist heilt nichts (`beispiel_ablauf`).
 * **Genau die Merkmale entscheiden (`ruecktritt_ja_iff`):** `ja` genau dann, wenn Entgeltlichkeit und Vertragstreue `ja` sind und entweder nichts
-  erbracht ist und Verweigerung oder Aussichtslosigkeit feststehen, oder Androhung und Angemessenheit `ja` sind, die Leistung verletzt ist und eine
+  erbracht ist, keine Nachfrist läuft und Verweigerung oder Aussichtslosigkeit feststehen, oder Androhung und Angemessenheit `ja` sind, die Leistung verletzt ist und eine
   nach der Leistungszeit gesetzte Nachfrist fruchtlos abgelaufen ist.
 * **Bei Verweigerung braucht es keine Nachfrist (`ruecktritt_bei_verweigerung`):** an jedem Stichtag, auch vor dem Ende der Leistungszeit, ohne Nachfrist und
-  Androhung, solange nichts erbracht ist (bei entgeltlichem Vertrag und vertragstreuem Gläubiger).
+  Androhung, solange nichts erbracht ist und keine gesetzte Nachfrist läuft (bei entgeltlichem Vertrag und vertragstreuem Gläubiger).
 * **Grenzen der Nachfrist (`ruecktritt_nach_fruchtloser_nachfrist`, `ruecktritt_am_letzten_tag_nicht`):** Am letzten Tag der Nachfrist sind die Voraussetzungen
   ohne Verweigerung und Aussichtslosigkeit nie `ja` (je nach Wertungen `nein` oder `offen`); am Tag danach ohne Leistung (und mit allen Wertungen entschieden) sind sie erfüllt.
 * **Eine Nachfrist vor dem Ende der Leistungszeit gibt nie `ja` (`vorzeitige_nachfrist_nie_ja`, `ruecktritt_nach_fruchtloser_nachfrist`):** Wurde die Nachfrist
@@ -116,9 +117,13 @@ Wer die Wertungen auf `ja` und `nein` setzt, nennt die Annahme dort, wo der Lese
 * Der **Rücktritt ohne Nachfristsetzung außerhalb der Ausnahmen** (OGH RS0018395: »Rücktritt ohne Nachfrist erlangt erst nach Ablauf einer
   angemessenen Frist Wirksamkeit.«): Wer ohne Nachfrist und ohne Ausnahme zurücktritt, ist im Modell nicht erfasst. Ein `nein` ohne Nachfrist
   sagt nur, dass die Voraussetzungen der beiden modellierten Wege fehlen, nicht, dass eine solche Erklärung nie wirkt.
+* Eine **zu kurze Nachfrist** (`nachfristAngemessen` auf `nein`) ergibt im Weg des Wortlauts `nein`; ob stattdessen eine angemessene Frist zu
+  laufen beginnt, rechnet das Modell nicht.
+* Die **Gewährleistung** nach angenommener mangelhafter Leistung (§§ 922 ff. ABGB).
 * **§ 920 ABGB** (Vereitelung der Erfüllung: Rücktritt oder Schadenersatz), die **Unsicherheitseinrede** (§ 1052 Satz 2 ABGB) und
   **mangelhafte oder gescheiterte Erfüllungsversuche** als Ereignisse (sie gehören in die Wertung `nachholungAussichtslos`).
-* Der **Tag der Verweigerung**, ihre Zurücknahme, und ob nach einer Weigerung trotzdem gesetzte Nachfristen (RS0018371 T1) die Ausnahme beenden;
+* Der **Tag der Verweigerung**, ihre Zurücknahme, und was eine trotz Weigerung gesetzte Nachfrist
+  (RS0018371 T1) bewirkt (während sie läuft, `offen`; nach ihrem Ablauf wertet das Modell die Weigerung wieder, eine Anwendung);
   das Fehlschlagen von Verbesserungsversuchen als Tatsache.
 * Dass die Rücktrittserklärung die Nachfristsetzung begleitet, ist die Wertung `androhung`; wann genau (am selben Tag, im selben Schreiben) erklärt wird, rechnet
   das Modell nicht. Mehrere Nachfristen: Das Modell nimmt jede als Möglichkeit und wertet sie mit Kleene-Oder (`nachfristFruchtlos`).
@@ -202,7 +207,8 @@ structure Lage where
   hinderungNachfrist : Wertung := .offen
   /-- OGH RS0018371 und RS0018416 (Ergänzung zum Wortlaut): Hat der Schuldner bis zum Stichtag die Erfüllung ernsthaft und endgültig
       verweigert oder durch sein besonderes Verhalten vereitelt? Gemeint ist eine unberechtigte Weigerung: Wer seine Leistung zu Recht zurückhält
-      (etwa nach § 1052 ABGB), verweigert nicht. Wertung, Voreinstellung offen. -/
+      (etwa nach § 1052 ABGB), verweigert nicht. Gefragt ist der Stand am Stichtag: Ist die Weigerung bis dahin zurückgenommen, gehört hier `offen`
+      hinein (die Folge der Zurücknahme ist nicht modelliert). Wertung, Voreinstellung offen. -/
   erfuellungVerweigert : Wertung := .offen
   /-- OGH RS0018400 (mit Beisatz T2) und RS0024465: Ist die Nachholung zum Stichtag aussichtslos oder unzumutbar, weil der Schuldner
       offensichtlich nicht in der Lage ist zu erfüllen, oder (Beisatz T2) weil das Scheitern offensichtliche Unfähigkeit, nicht zu
@@ -251,13 +257,19 @@ def erbracht (evs : List (Ereignis Handlung)) (s : Datum) : Bool :=
     | .handlung _ => Datum.le e.tag s
     | _ => false
 
+/-- Läuft am Stichtag eine bis dahin gesetzte Nachfrist (letzter Tag eingeschlossen)? Tatsache aus der Ereignisliste. -/
+def laeuftNachfrist (evs : List (Ereignis Handlung)) (s : Datum) : Bool :=
+  (nachfristen evs s).any fun n => Datum.le s n.2
+
 /-- **Der Weg ohne Nachfrist (Rechtsprechung, nicht der Wortlaut):** OGH RS0018371, RS0018400, RS0018416, RS0024465. Ist zur gehörigen Zeit
     erfüllt, `nein`. Sonst Kleene-Oder aus Verweigerung und offensichtlicher Unfähigkeit. **Anwendung:** Wurde bis zum Stichtag doch etwas
     erfüllt (verspätet oder vorzeitig), wird aus `ja` ein `offen`, weil die gelesenen Rechtssätze nicht entscheiden, was eine nachgeholte
-    ordnungsgemäße Leistung an der Verweigerung ändert. -/
+    ordnungsgemäße Leistung an der Verweigerung ändert.
+    Ebenso `offen` statt `ja`, solange eine gesetzte Nachfrist läuft: Der Gläubiger darf auch nach einer Weigerung eine Nachfrist setzen
+    (RS0018371 T1); ob er vor ihrem Ablauf trotzdem sofort zurücktreten kann, entscheiden die gelesenen Rechtssätze nicht. -/
 def Lage.ohneNachfrist (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) : Wertung :=
   if l.leistung.zustand evs s = .ja then .nein
-  else if erbracht evs s then Wertung.und .offen (Wertung.oder l.erfuellungVerweigert l.nachholungAussichtslos)
+  else if erbracht evs s || laeuftNachfrist evs s then Wertung.und .offen (Wertung.oder l.erfuellungVerweigert l.nachholungAussichtslos)
   else Wertung.oder l.erfuellungVerweigert l.nachholungAussichtslos
 
 /-- **Der Weg des Wortlauts:** Leistung nicht zur gehörigen Zeit (Zustand `nein`), Androhung und fruchtlos abgelaufene angemessene Nachfrist, die
@@ -269,8 +281,8 @@ def Lage.mitNachfrist (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) : 
 /-- **Die Voraussetzungen des Rücktritts nach § 918 Abs 1 ABGB (im Modell):** Entgeltlichkeit, Vertragstreue des Gläubigers (RS0016326) und (Weg ohne Nachfrist nach der Rechtsprechung,
     `Lage.ohneNachfrist`, oder Weg des Wortlauts mit Nachfrist, `Lage.mitNachfrist`), dreiwertig. `ja` heißt: alle Merkmale eines Wegs sind erfüllt;
     `nein`: die Entgeltlichkeit, die Vertragstreue oder beide Wege scheiden fest aus; `offen`: das Modell entscheidet nicht (nie als „Rücktritt möglich“ zu lesen).
-    Verweigerung und Aussichtslosigkeit beschreiben den Stand **zum Stichtag**; einen Tag der Verweigerung kennt das Modell nicht. Der Stichtag
-    ist der Tag, an dem der Rücktritt erklärt werden soll: Was danach geschieht (etwa eine Lieferung nach erklärtem Rücktritt), gehört nicht in
+    Verweigerung und Aussichtslosigkeit beschreiben den Stand **zum Stichtag**; einen Tag der Verweigerung kennt das Modell nicht. Im Weg ohne Nachfrist ist der Stichtag
+    der Tag, an dem der Rücktritt erklärt werden soll: Was danach geschieht (etwa eine Lieferung nach erklärtem Rücktritt), gehört nicht in
     die Prüfung. -/
 def Lage.ruecktrittsvoraussetzungen (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) : Wertung :=
   Wertung.und l.entgeltlich
@@ -312,18 +324,24 @@ theorem erbracht_of_zustand_ja (l : Lage) (evs : List (Ereignis Handlung)) (s : 
   rw [List.any_eq_true]
   exact ⟨e, he, by rw [ha]; exact hs⟩
 
-/-- **Satz (Merkmale des Wegs ohne Nachfrist):** `ja` genau dann, wenn bis zum Stichtag nichts erbracht ist und die Erfüllung verweigert wird oder
-    der Schuldner offensichtlich nicht leisten kann. -/
+/-- **Satz (Merkmale des Wegs ohne Nachfrist):** `ja` genau dann, wenn bis zum Stichtag nichts erbracht ist, keine Nachfrist läuft und die
+    Erfüllung verweigert wird oder der Schuldner offensichtlich nicht leisten kann. -/
 theorem ohneNachfrist_ja_iff (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) :
     l.ohneNachfrist evs s = .ja ↔
-      erbracht evs s = false ∧ (l.erfuellungVerweigert = .ja ∨ l.nachholungAussichtslos = .ja) := by
+      erbracht evs s = false ∧ laeuftNachfrist evs s = false ∧
+        (l.erfuellungVerweigert = .ja ∨ l.nachholungAussichtslos = .ja) := by
   unfold Lage.ohneNachfrist
   by_cases hz : l.leistung.zustand evs s = .ja
   · simp [hz, erbracht_of_zustand_ja l evs s hz]
-  · by_cases he : erbracht evs s = true
-    · simp only [hz, he, ite_false, ite_true]
+  · by_cases he : (erbracht evs s || laeuftNachfrist evs s) = true
+    · have hn : ¬ (erbracht evs s = false ∧ laeuftNachfrist evs s = false) := by
+        rintro ⟨h1, h2⟩
+        simp [h1, h2] at he
+      rw [ite_eq_right hz, ite_eq_left he, ← and_assoc, iff_false_intro hn, false_and, iff_false]
       cases l.erfuellungVerweigert <;> cases l.nachholungAussichtslos <;> simp [Wertung.und, Wertung.oder]
-    · simp only [hz, he, ite_false, Bool.false_eq_true]
+    · have hn : erbracht evs s = false ∧ laeuftNachfrist evs s = false := by
+        simpa using he
+      rw [ite_eq_right hz, ite_eq_right he, ← and_assoc, iff_true_intro hn, true_and]
       cases l.erfuellungVerweigert <;> cases l.nachholungAussichtslos <;> simp [Wertung.oder]
 
 /-- **Satz (Merkmale):** Die Voraussetzungen sind `ja` genau dann, wenn der Vertrag entgeltlich, der Gläubiger vertragstreu ist und entweder der Weg ohne Nachfrist
@@ -333,7 +351,7 @@ theorem ohneNachfrist_ja_iff (l : Lage) (evs : List (Ereignis Handlung)) (s : Da
 theorem ruecktritt_ja_iff (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) :
     l.ruecktrittsvoraussetzungen evs s = .ja ↔
       l.entgeltlich = .ja ∧ l.glaeubigerVertragstreu = .ja ∧
-      ((erbracht evs s = false ∧ (l.erfuellungVerweigert = .ja ∨ l.nachholungAussichtslos = .ja)) ∨
+      ((erbracht evs s = false ∧ laeuftNachfrist evs s = false ∧ (l.erfuellungVerweigert = .ja ∨ l.nachholungAussichtslos = .ja)) ∨
        (l.leistung.zustand evs s = .nein ∧ l.androhung = .ja ∧
         ∃ n ∈ nachfristen evs s, Datum.lt l.leistung.ende n.1 = true ∧ l.nachfristAngemessen = .ja ∧
           (l.nachholung n.1 n.2).zustand evs s = .nein)) := by
@@ -362,7 +380,7 @@ theorem nachholung_in_nachfrist_vermeidet_ruecktritt (l : Lage) (evs : List (Ere
     rw [List.any_eq_true]
     exact ⟨_, he, h3⟩
   obtain ⟨_, _, hw⟩ := (ruecktritt_ja_iff l evs s).1 h
-  rcases hw with ⟨hf, _⟩ | ⟨_, _, n, hn', _, _, h5⟩
+  rcases hw with ⟨hf, _, _⟩ | ⟨_, _, n, hn', _, _, h5⟩
   · rw [herb] at hf
     exact absurd hf (by decide)
   rw [hn] at hn'
@@ -406,7 +424,8 @@ theorem ohneNachfrist_mono {l l' : Lage} (h : Lage.Verfeinert l l') (evs : List 
     exact Wertung.verfeinert_refl _
   · rw [ite_eq_right h1]
     by_cases h2 : l'.leistung.zustand evs s = .ja
-    · rw [ite_eq_left h2, ite_eq_left (erbracht_of_zustand_ja l' evs s h2)]
+    · rw [ite_eq_left h2, ite_eq_left (show (erbracht evs s || laeuftNachfrist evs s) = true by
+        rw [erbracht_of_zustand_ja l' evs s h2]; rfl)]
       revert ho
       cases l.erfuellungVerweigert <;> cases l.nachholungAussichtslos <;> cases l'.erfuellungVerweigert <;>
         cases l'.nachholungAussichtslos <;> decide
@@ -480,7 +499,7 @@ theorem ruecktritt_am_letzten_tag_nicht (l : Lage) (g bis : Datum) (hg : Datum.l
     l.ruecktrittsvoraussetzungen [⟨g, .nachfristGesetzt bis⟩] bis ≠ .ja := by
   intro h
   obtain ⟨_, _, hw⟩ := (ruecktritt_ja_iff l _ _).1 h
-  rcases hw with ⟨_, h1 | h1⟩ | ⟨_, _, n, hn, _, _, h5⟩
+  rcases hw with ⟨_, _, h1 | h1⟩ | ⟨_, _, n, hn, _, _, h5⟩
   · exact hv h1
   · exact hu h1
   rw [nachfristen_einzeln g bis bis hg] at hn
@@ -498,7 +517,7 @@ theorem vorzeitige_nachfrist_nie_ja (l : Lage) (evs : List (Ereignis Handlung)) 
     (hw : l.erfuellungVerweigert ≠ .ja) (hu : l.nachholungAussichtslos ≠ .ja) :
     l.ruecktrittsvoraussetzungen evs s ≠ .ja := by
   intro h
-  obtain ⟨_, _, ⟨_, h1 | h1⟩ | ⟨_, _, n, hn, hlt, _⟩⟩ := (ruecktritt_ja_iff l evs s).1 h
+  obtain ⟨_, _, ⟨_, _, h1 | h1⟩ | ⟨_, _, n, hn, hlt, _⟩⟩ := (ruecktritt_ja_iff l evs s).1 h
   · exact hw h1
   · exact hu h1
   rw [hv n hn] at hlt
@@ -507,18 +526,20 @@ theorem vorzeitige_nachfrist_nie_ja (l : Lage) (evs : List (Ereignis Handlung)) 
 /-! ### Der Weg ohne Nachfrist -/
 
 /-- **Satz (Verweigerung, auch vor Fälligkeit; OGH RS0018416, RS0024465):** Ist der Vertrag entgeltlich und der Gläubiger vertragstreu, wird die Erfüllung ernsthaft und endgültig
-    verweigert und ist bis zum Stichtag nichts erbracht, sind die Voraussetzungen erfüllt: an **jedem** Stichtag, auch vor dem Ende der Leistungszeit,
+    verweigert, ist bis zum Stichtag nichts erbracht und läuft keine Nachfrist, sind die Voraussetzungen erfüllt: an jedem solchen Stichtag, auch vor dem Ende der Leistungszeit,
     ohne Nachfrist und ohne Androhung. -/
 theorem ruecktritt_bei_verweigerung (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum)
-    (he : l.entgeltlich = .ja) (ht : l.glaeubigerVertragstreu = .ja) (hv : l.erfuellungVerweigert = .ja) (hn : erbracht evs s = false) :
+    (he : l.entgeltlich = .ja) (ht : l.glaeubigerVertragstreu = .ja) (hv : l.erfuellungVerweigert = .ja) (hn : erbracht evs s = false)
+    (hf : laeuftNachfrist evs s = false) :
     l.ruecktrittsvoraussetzungen evs s = .ja :=
-  (ruecktritt_ja_iff l evs s).2 ⟨he, ht, Or.inl ⟨hn, Or.inl hv⟩⟩
+  (ruecktritt_ja_iff l evs s).2 ⟨he, ht, Or.inl ⟨hn, hf, Or.inl hv⟩⟩
 
 /-- **Satz (aussichtslose Nachholung; OGH RS0018400, RS0024465):** Dasselbe, wenn die Nachholung aussichtslos ist. -/
 theorem ruecktritt_bei_aussichtsloser_nachholung (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum)
-    (he : l.entgeltlich = .ja) (ht : l.glaeubigerVertragstreu = .ja) (hu : l.nachholungAussichtslos = .ja) (hn : erbracht evs s = false) :
+    (he : l.entgeltlich = .ja) (ht : l.glaeubigerVertragstreu = .ja) (hu : l.nachholungAussichtslos = .ja) (hn : erbracht evs s = false)
+    (hf : laeuftNachfrist evs s = false) :
     l.ruecktrittsvoraussetzungen evs s = .ja :=
-  (ruecktritt_ja_iff l evs s).2 ⟨he, ht, Or.inl ⟨hn, Or.inr hu⟩⟩
+  (ruecktritt_ja_iff l evs s).2 ⟨he, ht, Or.inl ⟨hn, hf, Or.inr hu⟩⟩
 
 /-- **Satz (ohne Verweigerung und Unfähigkeit zählt nur die Nachfrist):** Stehen beide fest nicht, ist das Ergebnis das des Wortlaut-Wegs. -/
 theorem ohne_verweigerung_nur_nachfrist (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum)
@@ -622,10 +643,10 @@ theorem beispiel_verweigerung_vor_faelligkeit :
   decide +kernel
 
 example : ({ beispiel with erfuellungVerweigert := .ja } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .ja :=
-  ruecktritt_bei_verweigerung _ _ _ rfl rfl rfl rfl
+  ruecktritt_bei_verweigerung _ _ _ rfl rfl rfl rfl rfl
 
 example : ({ beispiel with nachholungAussichtslos := .ja } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 4, 1⟩ = .ja :=
-  ruecktritt_bei_aussichtsloser_nachholung _ _ _ rfl rfl rfl rfl
+  ruecktritt_bei_aussichtsloser_nachholung _ _ _ rfl rfl rfl rfl rfl
 
 example : beispiel.ruecktrittsvoraussetzungen [nachfristEreignis] ⟨2027, 4, 21⟩ =
     Wertung.und beispiel.entgeltlich (Wertung.und beispiel.glaeubigerVertragstreu
@@ -653,6 +674,13 @@ theorem beispiel_verfeinerung :
     ({ beispiel with entgeltlich := .offen } : Lage).ruecktrittsvoraussetzungen [nachfristEreignis] ⟨2027, 4, 21⟩ = .offen ∧
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis] ⟨2027, 4, 21⟩ = .ja ∧
     ({ beispiel with entgeltlich := .nein } : Lage).ruecktrittsvoraussetzungen [nachfristEreignis] ⟨2027, 4, 21⟩ = .nein := by
+  decide +kernel
+
+/-- **Nachfrist trotz Verweigerung (RS0018371 T1):** Wird nach der Weigerung eine Nachfrist bis zum 20. April gesetzt, entscheidet das Modell
+    am 20. April nicht (`offen`); am Tag danach ohne Leistung sind die Voraussetzungen `ja`. -/
+theorem beispiel_nachfrist_trotz_verweigerung :
+    ({ beispiel with erfuellungVerweigert := .ja } : Lage).ruecktrittsvoraussetzungen [nachfristEreignis] ⟨2027, 4, 20⟩ = .offen ∧
+    ({ beispiel with erfuellungVerweigert := .ja } : Lage).ruecktrittsvoraussetzungen [nachfristEreignis] ⟨2027, 4, 21⟩ = .ja := by
   decide +kernel
 
 /-- **Vertragstreue des Gläubigers (RS0016326):** Steht fest, dass der Gläubiger selbst nicht zum Vertrag steht, sind die Voraussetzungen auch
