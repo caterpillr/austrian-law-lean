@@ -173,3 +173,7 @@ Alle Befunde sind am Normtext oder am Rechtssatz im RIS nachgeprüft. Alle trage
 | K4-6 | (a) Zusammenrechnung nach § 53 steht in der Antwort. (b) Beide Sätze gestrichen. |
 
 Nicht geändert: `.hoechstgericht` bleibt `ja`. OGH 11 Os 84/81 nennt den Erfolg vor VfGH oder VwGH ausdrücklich als Grundlage für die Wiederaufnahme nach §§ 222 und 223.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `fdac78c57`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
