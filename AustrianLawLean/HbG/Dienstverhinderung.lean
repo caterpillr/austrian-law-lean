@@ -89,7 +89,7 @@ andere Stellen (`gleichgehalten`). § 14b Abs 1 und § 17 Abs 3 in dieser Fassun
   auf das EFZG (Melde- und Nachweispflichten).
 * Das Entgelt während der Freistellungen nach §§ 117 bis 119 ArbVG (§ 14b Abs 2 Satz 2 verweist darauf; `nachArbVG`).
 * Wie das ‚durchschnittliche Monatsbruttoentgelt‘ des Zeitraums berechnet wird (Eingabe).
-* Die frühere Fassung des § 14 Abs 3 und 4: gleichlautend; § 14a (Verweis auf das EFZG) in der Fassung bis 30. Juni 2000.
+* § 14a (Verweis auf Bestimmungen des EFZG), auch in seiner Fassung bis 30. Juni 2000.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,7 +126,7 @@ inductive Entgeltfolge where
   | prozent (p : Nat)
   /-- Die Verschuldenswertung ist offen und entscheidet über den Anspruch. -/
   | offen
-  /-- § 14 Abs 1 regelt den Fall nicht (Arbeitsjahr vor dem 1. September 1974, oder in der geltenden Fassung eine Verhinderung
+  /-- Das Modell kennt keine Regel (Arbeitsjahr vor dem 1. September 1974, oder in der geltenden Fassung eine Krankheit
       vor Dienstantritt). -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -149,10 +149,11 @@ def prozentStand (neu : Bool) (u : Ursache) (dienstjahre woche : Nat) : Nat :=
 
 /-- § 14 Abs 1 und 4: Entgelt in der Woche, in der Fassung, die für das Arbeitsjahr gilt. Steht fest, dass ohnehin keines
     gebührt (Staffel ausgeschöpft), bleibt die Verschuldenswertung ohne Belang. Bei Arbeitsunfall und vorsätzlicher oder grob
-    fahrlässiger Herbeiführung: `offen` (**Lesart**, Befunde). ‚Nach Antritt des Dienstes‘ steht erst in der Fassung seit 2001. -/
+    fahrlässiger Herbeiführung: `offen` (**Lesart**, Befunde). ‚Nach Antritt des Dienstes‘ steht erst in der Fassung seit 2001
+    und nur in Abs 1 (Krankheit), nicht in Abs 4. -/
 def entgelt (v : Verhinderung) : Entgeltfolge :=
   if Datum.lt v.arbeitsjahrBeginn ⟨1974, 9, 1⟩ then .nichtGeregelt
-  else if fassung2001 v.arbeitsjahrBeginn && !v.nachDienstantritt then .nichtGeregelt
+  else if fassung2001 v.arbeitsjahrBeginn && !v.nachDienstantritt && decide (v.ursache = .krankheit) then .nichtGeregelt
   else
     let p := prozentStand (fassung2001 v.arbeitsjahrBeginn) v.ursache v.dienstjahre v.woche
     if p = 0 then .prozent 0
@@ -215,6 +216,7 @@ theorem entgelt_beispiele :
     entgelt ⟨.krankheit, true, .offen, ⟨2026, 1, 1⟩, 4, 11⟩ = .prozent 0 ∧
     entgelt ⟨.krankheit, true, .ja, ⟨2026, 1, 1⟩, 4, 1⟩ = .prozent 0 ∧
     entgelt ⟨.krankheit, true, .offen, ⟨2026, 1, 1⟩, 4, 1⟩ = .offen ∧
+    entgelt ⟨.arbeitsunfallOderBerufskrankheit, false, .nein, ⟨2026, 1, 1⟩, 4, 1⟩ = .prozent 100 ∧
     entgelt ⟨.arbeitsunfallOderBerufskrankheit, true, .nein, ⟨2026, 1, 1⟩, 15, 10⟩ = .prozent 100 ∧
     entgelt ⟨.arbeitsunfallOderBerufskrankheit, true, .ja, ⟨2026, 1, 1⟩, 15, 1⟩ = .offen := by
   decide
@@ -330,8 +332,10 @@ inductive Abwesenheit where
   | krankheitOderUnfall
   /-- Urlaub (§ 15). -/
   | urlaub
-  /-- Beschäftigungsverbot nach dem MSchG. -/
+  /-- Beschäftigungsverbot nach § 3 Abs 1 oder 3 oder § 5 Abs 1 MSchG (in § 14b Abs 1 und § 17 Abs 3 genannt). -/
   | beschaeftigungsverbotMSchG
+  /-- Anderes Beschäftigungsverbot aus den §§ 3 bis 5 Abs 1 MSchG, etwa nach § 4: nur § 17 Abs 3 nennt es, § 14b Abs 1 nicht. -/
+  | uebrigesBeschaeftigungsverbotMSchG
   /-- Karenz nach dem MSchG oder VKG. -/
   | karenz
   /-- Freistellung nach § 117 ArbVG. -/
@@ -348,7 +352,8 @@ inductive Abwesenheit where
 
 /-- Ob § 17 Abs 3 die Abwesenheit nennt (Beschäftigungsverbot, Karenz, §§ 117 und 119 ArbVG). -/
 def inAbs3 : Abwesenheit → Bool
-  | .beschaeftigungsverbotMSchG | .karenz | .freistellung117 | .bildungsfreistellung119 => true
+  | .beschaeftigungsverbotMSchG | .uebrigesBeschaeftigungsverbotMSchG | .karenz | .freistellung117
+  | .bildungsfreistellung119 => true
   | _ => false
 
 /-- Wer für die Vertretung sorgen muss. -/
@@ -442,7 +447,8 @@ inductive Folge14b where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 14b Abs 1 und 2 (ab 1. Jänner 1993, § 31 Abs 1a; davor `none`). -/
+/-- § 14b Abs 1 und 2 (ab 1. Jänner 1993, § 31 Abs 1a; davor `none`). Abs 1 nennt nur die Verbote nach § 3 Abs 1 und 3 und
+    § 5 Abs 1 MSchG; für die übrigen sagt § 14b nichts. -/
 def entfaellt14b (stichtag : Datum) (a : Abwesenheit) (x : Anspruch) : Option Folge14b :=
   if Datum.lt stichtag ⟨1993, 1, 1⟩ then none
   else some (match a, x with
@@ -456,6 +462,8 @@ def entfaellt14b (stichtag : Datum) (a : Abwesenheit) (x : Anspruch) : Option Fo
 theorem entfaellt_beispiele :
     entfaellt14b ⟨2026, 3, 1⟩ .karenz .entgelt = some .entfaellt ∧
     entfaellt14b ⟨2026, 3, 1⟩ .beschaeftigungsverbotMSchG .materialkosten = some .entfaellt ∧
+    entfaellt14b ⟨2026, 3, 1⟩ .uebrigesBeschaeftigungsverbotMSchG .entgelt = some .nichtGeregelt ∧
+    inAbs3 .uebrigesBeschaeftigungsverbotMSchG = true ∧
     entfaellt14b ⟨2026, 3, 1⟩ .freistellung117 .materialkosten = some .entfaellt ∧
     entfaellt14b ⟨2026, 3, 1⟩ .bildungsfreistellung119 .entgelt = some .nachArbVG ∧
     entfaellt14b ⟨2026, 3, 1⟩ .urlaub .entgelt = some .nichtGeregelt ∧
@@ -463,19 +471,36 @@ theorem entfaellt_beispiele :
 
 /-! ## Weitere Verhinderung im selben Dienstjahr (§ 14 Abs 3) -/
 
-/-- § 14 Abs 3: Nach ausgeschöpftem Anspruch aus Abs 1 und 2 gebührt bei einer **weiteren** Verhinderung infolge Krankheit
-    (Unglücksfall) im selben Dienstjahr das Entgelt mit 49 v.H. für bis zu so vielen Tagen; `some (prozent, tage)`, sonst `none`
-    (Abs 3 gilt nicht; der Anspruch richtet sich nach Abs 1 oder 4). -/
-def weitereVerhinderung (ausgeschoepft selbesDienstjahr : Bool) (u : Ursache) (dienstjahre : Nat) : Option (Nat × Nat) :=
-  if ausgeschoepft && selbesDienstjahr && decide (u = .krankheit) then
-    some (HbG.Entgelt.weitereProzent, HbG.Entgelt.weitereTage dienstjahre)
-  else none
+/-- Was § 14 Abs 3 für eine weitere Verhinderung sagt. -/
+inductive Weitere where
+  /-- So viel Prozent des Entgelts für bis zu so vielen Tagen. -/
+  | anspruch (prozent tage : Nat)
+  /-- Die Verschuldenswertung ist nicht verneint; ob sie den Anspruch nach Abs 3 ausschließt, lässt das Modell offen. -/
+  | offen
+  /-- Abs 3 gilt nicht; der Anspruch richtet sich nach Abs 1 oder 4. -/
+  | nichtAnwendbar
+  deriving DecidableEq, Repr
 
-/-- **Beispiele (§ 14 Abs 3):** Ausgeschöpft, selbes Dienstjahr, Krankheit, sechs Dienstjahre: 49 v.H. bis 28 Tage; ohne
-    Ausschöpfung, in einem neuen Dienstjahr oder bei Arbeitsunfall nicht. -/
+/-- § 14 Abs 3: Nach ausgeschöpftem Anspruch aus Abs 1 und 2 gebührt bei einer **weiteren** Verhinderung infolge Krankheit
+    (Unglücksfall) im selben Dienstjahr das Entgelt mit 49 v.H. für bis zu so vielen Tagen. Den Ausschluss bei Vorsatz oder
+    grober Fahrlässigkeit wiederholt Abs 3 nicht: Ist er nicht verneint, `offen` (**Lesart**, wie bei Abs 4). -/
+def weitereVerhinderung (ausgeschoepft selbesDienstjahr : Bool) (u : Ursache) (dienstjahre : Nat)
+    (vorsaetzlichOderGrobFahrlaessig : Wertung) : Weitere :=
+  if ausgeschoepft && selbesDienstjahr && decide (u = .krankheit) then
+    match vorsaetzlichOderGrobFahrlaessig with
+    | .nein => .anspruch HbG.Entgelt.weitereProzent (HbG.Entgelt.weitereTage dienstjahre)
+    | _ => .offen
+  else .nichtAnwendbar
+
+/-- **Beispiele (§ 14 Abs 3):** Ausgeschöpft, selbes Dienstjahr, Krankheit ohne Verschulden, sechs Dienstjahre: 49 v.H. bis
+    28 Tage; mit Verschulden oder offener Wertung offen; ohne Ausschöpfung, in einem neuen Dienstjahr oder bei Arbeitsunfall
+    gilt Abs 3 nicht. -/
 theorem weitere_beispiele :
-    weitereVerhinderung true true .krankheit 6 = some (49, 28) ∧ weitereVerhinderung true true .krankheit 1 = some (49, 14) ∧
-    weitereVerhinderung false true .krankheit 6 = none ∧ weitereVerhinderung true false .krankheit 6 = none ∧
-    weitereVerhinderung true true .arbeitsunfallOderBerufskrankheit 6 = none := by decide
+    weitereVerhinderung true true .krankheit 6 .nein = .anspruch 49 28 ∧
+    weitereVerhinderung true true .krankheit 1 .nein = .anspruch 49 14 ∧
+    weitereVerhinderung true true .krankheit 6 .ja = .offen ∧ weitereVerhinderung true true .krankheit 6 .offen = .offen ∧
+    weitereVerhinderung false true .krankheit 6 .nein = .nichtAnwendbar ∧
+    weitereVerhinderung true false .krankheit 6 .nein = .nichtAnwendbar ∧
+    weitereVerhinderung true true .arbeitsunfallOderBerufskrankheit 6 .nein = .nichtAnwendbar := by decide
 
 end AustrianLawLean.HbG.Dienstverhinderung

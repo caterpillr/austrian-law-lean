@@ -128,7 +128,7 @@ Daher ist die Sicht `zulaessigW` bei `Kuendigung.keinBenannterGrund` nicht `nein
 * Die Bedingungen des wirksamen Verzichts auf die Dienstwohnung (§ 13 Abs 5: entsprechende Wohnung bei Begründung; im Modell ein
   Pflichtfeld „wirksam verzichtet“), die Räumungsfrist nach Kündigung (im Gesetz nicht genannt).
 * Entlassung und Austritt: `HbG.Entlassung`; Einwendungsfrist, Verlängerung, Widerruf, Teilräumung und Räumung nach dem Tod:
-  `HbG.Raeumung`; Zeugnis (§ 25) ist eine Formvorschrift ohne berechenbaren Inhalt; Sicherstellung (§ 26): `HbG.Pflichten`.
+  `HbG.Raeumung`; Zeugnis (§ 25) und Sicherstellung (§ 26): `HbG.Pflichten`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

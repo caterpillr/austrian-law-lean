@@ -72,7 +72,8 @@ Abgefragt am 24. Dezember 2026 (RIS-Webseite, Justiz): Norm „HbG §20“ (zehn
 ## Geltungsbeginn
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). Die §§ 18 bis 21 gelten in der
-ursprünglichen Fassung (§ 20 seit 1. Jänner 1975); für frühere Tage ist `verzug` mit `none` gesichert.
+ursprünglichen Fassung (§ 20 seit 1. Jänner 1975). Die Funktionen dieses Moduls führen keinen Stichtag und prüfen nicht, ob
+ein Vorfall in die Zeit dieser Fassung fällt.
 
 ## Nicht modelliert
 
@@ -144,8 +145,8 @@ inductive Taeter where
 /-- Ein Vorfall nach § 20 Z 1 bis 5. -/
 inductive Vorfall where
   | straftat (s : Straftat)
-  | angriff (t : Taeter) (g : Rechtsgut) (o : Opfer) (geringfuegig : Wertung)
-  | ehre (o : Opfer) (geringfuegig : Wertung)
+  | angriff (t : Taeter) (g : Rechtsgut) (o : Opfer) (strafbar geringfuegig : Wertung)
+  | ehre (o : Opfer) (strafbar geringfuegig : Wertung)
   | pflicht (wesentlich : Bool) (groeblich : Wertung) (schriftlichVerwarnt : Bool) (beharrlich : Wertung)
   | wohnungsfuersorge (vereitelt : Bool) (ausGewinnsucht : Wertung)
 
@@ -157,20 +158,20 @@ def z1 (s : Straftat) : Wertung :=
     (Wertung.und (Wertung.ofBool s.vonAmtsWegenZuVerfolgen)
       (Wertung.oder s.ausGewinnsucht s.gegenOeffentlicheSittlichkeit))
 
-/-- Z 2: Handlung gegen Eigentum, Sittlichkeit oder körperliche Sicherheit gegen Hauseigentümer, Stellvertreter oder Hausbewohner,
+/-- Z 2: strafbare Handlung gegen Eigentum, Sittlichkeit oder körperliche Sicherheit gegen Hauseigentümer, Stellvertreter oder Hausbewohner,
     nicht geringfügig; das Verhalten der Mitbewohner zählt nur nach unterlassener Abhilfe auf Aufforderung. -/
-def z2 (t : Taeter) (g : Rechtsgut) (o : Opfer) (geringfuegig : Wertung) : Wertung :=
+def z2 (t : Taeter) (g : Rechtsgut) (o : Opfer) (strafbar geringfuegig : Wertung) : Wertung :=
   Wertung.ofBool
       ((match t with
         | .hausbesorger => true
         | .mitbewohner a u => a && u) &&
         decide (g ≠ .sonstiges) && decide (o = .hauseigentuemer ∨ o = .stellvertreter ∨ o = .hausbewohner))
-    |>.und geringfuegig.nicht
+    |>.und (Wertung.und strafbar geringfuegig.nicht)
 
-/-- Z 3: Ehrenbeleidigung gegen Hauseigentümer, Stellvertreter oder deren Angehörige, nicht geringfügig. -/
-def z3 (o : Opfer) (geringfuegig : Wertung) : Wertung :=
+/-- Z 3: strafbare Handlung gegen die Sicherheit der Ehre von Hauseigentümer, Stellvertreter oder deren Angehörige, nicht geringfügig. -/
+def z3 (o : Opfer) (strafbar geringfuegig : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (o = .hauseigentuemer ∨ o = .stellvertreter ∨ o = .angehoerigerDerHausseite)))
-    geringfuegig.nicht
+    (Wertung.und strafbar geringfuegig.nicht)
 
 /-- Z 4: wesentliche Vertragspflichten gröblich und trotz schriftlicher Verwarnung beharrlich vernachlässigt. -/
 def z4 (wesentlich : Bool) (groeblich : Wertung) (schriftlichVerwarnt : Bool) (beharrlich : Wertung) : Wertung :=
@@ -183,8 +184,8 @@ def z5 (vereitelt : Bool) (ausGewinnsucht : Wertung) : Wertung :=
 /-- Erfüllt der Vorfall seinen benannten Tatbestand? -/
 def benannt : Vorfall → Wertung
   | .straftat s => z1 s
-  | .angriff t g o k => z2 t g o k
-  | .ehre o k => z3 o k
+  | .angriff t g o s k => z2 t g o s k
+  | .ehre o s k => z3 o s k
   | .pflicht w g v b => z4 w g v b
   | .wohnungsfuersorge v g => z5 v g
 
@@ -221,17 +222,17 @@ theorem grund_monoton_liste (vs : List Vorfall) (v : Vorfall) (h : entlassungsgr
 
 /-- **Satz (Mitbewohner):** Das Verhalten einer Person in der Wohnung des Hausbesorgers zählt nach Z 2 nicht, wenn er nicht
     aufgefordert wurde oder keine ihm mögliche Abhilfe unterließ. -/
-theorem mitbewohner_nur_nach_aufforderung (a u : Bool) (h : (a && u) = false) (g : Rechtsgut) (o : Opfer) (k : Wertung) :
-    z2 (.mitbewohner a u) g o k = .nein := by
+theorem mitbewohner_nur_nach_aufforderung (a u : Bool) (h : (a && u) = false) (g : Rechtsgut) (o : Opfer) (s k : Wertung) :
+    z2 (.mitbewohner a u) g o s k = .nein := by
   cases a <;> cases u <;> simp at h <;> simp [z2, Wertung.ofBool, Wertung.und]
 
 /-- **Satz (Ehre gegen Bewohner):** Z 3 nennt Hausbewohner nicht; die Ehrverletzung gegen sie ist kein benannter Grund, die
     Verletzung der körperlichen Sicherheit desselben Bewohners dagegen schon (Z 2). -/
 theorem ehre_gegen_bewohner_nicht_benannt :
-    benannt (.ehre .hausbewohner .nein) = .nein ∧
-    benannt (.angriff .hausbesorger .koerperlicheSicherheit .hausbewohner .nein) = .ja ∧
-    benannt (.ehre .angehoerigerDerHausseite .nein) = .ja ∧
-    benannt (.angriff .hausbesorger .koerperlicheSicherheit .angehoerigerDerHausseite .nein) = .nein := by decide
+    benannt (.ehre .hausbewohner .ja .nein) = .nein ∧
+    benannt (.angriff .hausbesorger .koerperlicheSicherheit .hausbewohner .ja .nein) = .ja ∧
+    benannt (.ehre .angehoerigerDerHausseite .ja .nein) = .ja ∧
+    benannt (.angriff .hausbesorger .koerperlicheSicherheit .angehoerigerDerHausseite .ja .nein) = .nein := by decide
 
 /-- **Beispiele (Z 1, Grenze der Strafdrohung):** Höchstens ein Jahr genügt im ersten Fall nicht, 13 Monate schon; die
     Fallgruppe ‚von Amts wegen, aus Gewinnsucht‘ braucht keine Mindeststrafe; ohne Entscheidung über die Gewinnsucht offen. -/
@@ -240,15 +241,20 @@ theorem strafdrohung_grenze :
     z1 ⟨true, false, 60, false, .nein, .nein⟩ = .nein ∧ z1 ⟨true, false, 1, true, .ja, .nein⟩ = .ja ∧
     z1 ⟨true, false, 1, true, .offen, .nein⟩ = .offen ∧ z1 ⟨true, false, 1, true, .offen, .ja⟩ = .ja := by decide
 
-/-- **Beispiele (Z 2, Z 4, Z 5):** Geringfügige Sachbeschädigung nicht, erhebliche schon; Pflichtvernachlässigung nur mit
+/-- **Beispiele (Z 2, Z 4, Z 5):** Geringfügige oder nicht strafbare Sachbeschädigung nicht, erhebliche
+    strafbare schon; Pflichtvernachlässigung nur mit
     schriftlicher Verwarnung; offene Beharrlichkeit bleibt offen; ohne Vorfall ist die Entlassung offen, nicht verneint. -/
 theorem entlassung_beispiele :
-    z2 .hausbesorger .eigentum .hauseigentuemer .ja = .nein ∧ z2 .hausbesorger .eigentum .hauseigentuemer .nein = .ja ∧
-    z2 (.mitbewohner true true) .eigentum .hausbewohner .nein = .ja ∧
+    z2 .hausbesorger .eigentum .hauseigentuemer .ja .ja = .nein ∧
+    z2 .hausbesorger .eigentum .hauseigentuemer .ja .nein = .ja ∧
+    z2 .hausbesorger .eigentum .hauseigentuemer .nein .nein = .nein ∧
+    z2 .hausbesorger .eigentum .hauseigentuemer .offen .nein = .offen ∧
+    z3 .hauseigentuemer .nein .nein = .nein ∧
+    z2 (.mitbewohner true true) .eigentum .hausbewohner .ja .nein = .ja ∧
     z4 true .ja false .ja = .nein ∧ z4 true .ja true .ja = .ja ∧ z4 true .ja true .offen = .offen ∧
     z5 true .ja = .ja ∧ z5 false .ja = .nein ∧ entlassungsgrund [] = .offen ∧
-    entlassungsgrund [.ehre .hausbewohner .nein, .pflicht true .ja true .ja] = .ja ∧
-    benannterOffen [.pflicht true .ja true .offen] = true ∧ benannterOffen [.ehre .hausbewohner .nein] = false := by decide
+    entlassungsgrund [.ehre .hausbewohner .ja .nein, .pflicht true .ja true .ja] = .ja ∧
+    benannterOffen [.pflicht true .ja true .offen] = true ∧ benannterOffen [.ehre .hausbewohner .ja .nein] = false := by decide
 
 /-! ## Austrittsgründe (§ 21) -/
 
@@ -277,9 +283,12 @@ inductive Handelnder where
   deriving DecidableEq, Repr
 
 /-- § 21 Z 1: strafbare Handlung des Hauseigentümers, oder Handlung des Stellvertreters, eines Angehörigen oder Hausbewohners,
-    gegen die der Hauseigentümer den Schutz verweigert. `schutzVerweigert` ist nur bei Handlungen Dritter von Belang. -/
+    gegen die der Hauseigentümer den Schutz verweigert. `schutzVerweigert` ist nur bei Handlungen Dritter von Belang. Bei Ehre
+    und körperlicher Sicherheit muss die Handlung `strafbar` sein; ob ‚strafbarer Handlungen‘ auch die Verletzungen der
+    Sittlichkeit erfasst, lässt der Satzbau offen: nicht strafbare Verletzung der Sittlichkeit ergibt `offen` (**Lesart**,
+    `sittlichkeit_ohne_strafbarkeit_offen`). -/
 def austrittZ1 (wer : Handelnder) (gut : AustrittsGut) (opfer : AustrittsOpfer) (schutzVerweigert : Bool)
-    (geringfuegig : Wertung) : Wertung :=
+    (strafbar geringfuegig : Wertung) : Wertung :=
   Wertung.und
     (Wertung.ofBool
       (decide (gut ≠ .sonstiges) && decide (opfer ≠ .sonst) &&
@@ -287,7 +296,14 @@ def austrittZ1 (wer : Handelnder) (gut : AustrittsGut) (opfer : AustrittsOpfer) 
           | .hauseigentuemer => true
           | .stellvertreter | .angehoerigerDesEigentuemers | .hausbewohner => schutzVerweigert
           | .sonst => false)))
-    geringfuegig.nicht
+    (Wertung.und (if gut = .sittlichkeit then Wertung.oder .offen strafbar else strafbar) geringfuegig.nicht)
+
+/-- **Satz (Sittlichkeit und Strafbarkeit):** Ohne Strafbarkeit ist die Verletzung der körperlichen Sicherheit kein benannter
+    Grund, bei der Sittlichkeit bleibt es offen. -/
+theorem sittlichkeit_ohne_strafbarkeit_offen :
+    austrittZ1 .hauseigentuemer .koerperlicheSicherheit .hausbesorger false .nein .nein = .nein ∧
+    austrittZ1 .hauseigentuemer .sittlichkeit .hausbesorger false .nein .nein = .offen ∧
+    austrittZ1 .hauseigentuemer .sittlichkeit .hausbesorger false .ja .nein = .ja := by decide
 
 /-- § 21 Z 2, Beispiel: Ende der Frist von acht Tagen nach der Aufforderung (Art 5 EuFrÜb, **Lesart**). -/
 def zahlungsfrist (aufforderung : Datum) : Ende :=
@@ -306,7 +322,8 @@ def verzug (faellig : Bool) (aufforderung : Datum) (zahlung : Option Datum) (heu
 
 /-- Ein Vorfall nach § 21. -/
 inductive AustrittsVorfall where
-  | angriff (wer : Handelnder) (gut : AustrittsGut) (opfer : AustrittsOpfer) (schutzVerweigert : Bool) (geringfuegig : Wertung)
+  | angriff (wer : Handelnder) (gut : AustrittsGut) (opfer : AustrittsOpfer) (schutzVerweigert : Bool)
+      (strafbar geringfuegig : Wertung)
   /-- Entgelt ungebührlich verkürzt oder vorenthalten (Wertung). -/
   | entgeltVorenthalten (ungebuehrlich : Wertung)
   /-- Fällige Forderung trotz Aufforderung nicht binnen acht Tagen bezahlt. -/
@@ -316,7 +333,7 @@ inductive AustrittsVorfall where
 
 /-- Erfüllt der Vorfall einen benannten Austrittsgrund? -/
 def austrittBenannt : AustrittsVorfall → Wertung
-  | .angriff w g o s k => austrittZ1 w g o s k
+  | .angriff w g o s b k => austrittZ1 w g o s b k
   | .entgeltVorenthalten u => u
   | .zahlungsverzug f a z h => verzug f a z h
   | .wohnungGeschmaelert g => Wertung.ofBool g
@@ -334,7 +351,7 @@ theorem austritt_nie_nein (vs : List AustrittsVorfall) : austrittsgrund vs ≠ .
 /-- **Satz (Handlungen Dritter nur bei verweigertem Schutz):** Ohne verweigerten Schutz begründet die Handlung eines
     Stellvertreters, Angehörigen oder Hausbewohners keinen benannten Austrittsgrund nach Z 1. -/
 theorem dritte_nur_mit_verweigertem_schutz (w : Handelnder) (hw : w ≠ .hauseigentuemer) (g : AustrittsGut)
-    (o : AustrittsOpfer) (k : Wertung) : austrittZ1 w g o false k = .nein := by
+    (o : AustrittsOpfer) (s k : Wertung) : austrittZ1 w g o false s k = .nein := by
   cases w <;> first
     | exact absurd rfl hw
     | (simp [austrittZ1, Wertung.ofBool, Wertung.und])
@@ -354,11 +371,11 @@ theorem verzug_beispiele :
 /-- **Beispiele (§ 21):** Ehrverletzung des Eigentümers gegen einen Angehörigen des Hausbesorgers; Handlung eines Bewohners nur
     bei verweigertem Schutz; geringfügige zählt nicht; Schmälerung der Wohnung genügt; ohne Vorfall offen. -/
 theorem austritt_beispiele :
-    austrittZ1 .hauseigentuemer .ehre .angehoerigerDesHausbesorgers false .nein = .ja ∧
-    austrittZ1 .hausbewohner .koerperlicheSicherheit .hausbesorger true .nein = .ja ∧
-    austrittZ1 .hausbewohner .koerperlicheSicherheit .hausbesorger false .nein = .nein ∧
-    austrittZ1 .hauseigentuemer .koerperlicheSicherheit .hausbesorger false .ja = .nein ∧
-    austrittZ1 .hauseigentuemer .sonstiges .hausbesorger false .nein = .nein ∧
+    austrittZ1 .hauseigentuemer .ehre .angehoerigerDesHausbesorgers false .ja .nein = .ja ∧
+    austrittZ1 .hausbewohner .koerperlicheSicherheit .hausbesorger true .ja .nein = .ja ∧
+    austrittZ1 .hausbewohner .koerperlicheSicherheit .hausbesorger false .ja .nein = .nein ∧
+    austrittZ1 .hauseigentuemer .koerperlicheSicherheit .hausbesorger false .ja .ja = .nein ∧
+    austrittZ1 .hauseigentuemer .sonstiges .hausbesorger false .ja .nein = .nein ∧
     austrittsgrund [.wohnungGeschmaelert true] = .ja ∧ austrittsgrund [.wohnungGeschmaelert false] = .offen ∧
     austrittsgrund [.vertragsverletzung .offen] = .offen ∧ austrittsgrund [] = .offen := by decide
 
