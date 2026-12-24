@@ -103,6 +103,20 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001436/p12/abs2: Streichung bei Eintragung an mehreren Orten und Verständigung: Vollzug ohne Frist oder Zahl ("unverzüglich").
+* @nicht-modelliert 10001436/p13/abs3: Einsicht für jedermann und Online-Prüfung: Zugang ohne eigene Rechtsfolge.
+* @nicht-modelliert 10001436/p13/abs4: Änderungen nur noch im Berichtigungsverfahren, mit Ausnahmen (offenkundige Unrichtigkeiten, Formgebrechen): Verbot, dessen Ausnahmen Wertungen sind.
+* @nicht-modelliert 10001436/p13/abs5: Einsicht der Wahlbeobachter: Organisation.
+* @nicht-modelliert 10001436/p15/abs1: Antragsberechtigte Parteien, Ausfolgung spätestens am ersten Auflegungstag gegen Kostenersatz, Informationspflicht: die Frist des Antrags steht in Abs 2.
+* @nicht-modelliert 10001436/p15/abs3: Nachträge „unter denselben Voraussetzungen“.
+* @nicht-modelliert 10001436/p15/abs4: Herstellung mit Hilfe des ZeWaeR: Technik.
+* @nicht-modelliert 10001436/p16/abs3: Form und Belege des Antrags; mangelhaft belegte Anträge sind entgegenzunehmen (in `berichtigungZulaessig` kein Hindernis); Zustellungsbevollmächtigung.
+* @nicht-modelliert 10001436/p17/abs2: Geheimhaltung der Antragsteller.
+* @nicht-modelliert 10001436/p18/abs2: Mitteilung der Entscheidung „unverzüglich“.
+* @nicht-modelliert 10001436/p20/abs3: Verweis: die §§ 16 Abs 2 bis 4, 18 Abs 2 und 19 gelten auch für die Beschwerde; keine eigene Funktion.
+* @nicht-modelliert 10001436/p24/abs2: „nur eine Stimme“: Zählregel, nicht modelliert.
+* @nicht-modelliert 10001436/p24/abs3: Wahlinformation: Zustellung ohne Frist in Tagen.
+* @nicht-modelliert 10001436/p24/abs4: Datenimport: Technik.
 * Die Anlegung der Verzeichnisse und ihre technische Form (§ 11), Streichung bei doppelter Eintragung (§ 12 Abs 2),
   Kundmachungsinhalte (§ 13 Abs 2, § 14), Einsicht und Änderungsverbot (§ 13 Abs 3 bis 5), die Richtigstellung
   (§ 19), der Abschluss (§ 22) und die Geheimhaltung der Antragsteller (§ 17 Abs 2).
@@ -212,7 +226,8 @@ example : datenAusfolgung (AVG.Fristen.tagNr 2024 6 9) (AVG.Fristen.tagNr 2024 5
 
 /-- § 23 Abs 1 und 2: Tage, an denen die Bundeswahlbehörde die Zahl der Wahlberechtigten veröffentlicht: der 20.
     Tag nach dem Stichtag und der zweite Tag vor dem Wahltag (dazu nach Abschluss der Verzeichnisse, Tag offen).
-    @key 10001436/p23/abs1/satz1 -/
+    @key 10001436/p23/abs1/satz1
+    @key 10001436/p23/abs2 -/
 def berichtTage (stichtag wahltag : Nat) : List Nat := [stichtag + 20, wahltag - 2]
 
 /-- Der erste Bericht liegt vor jedem Einsichtszeitraum. -/
@@ -245,7 +260,8 @@ example : teilnahme true false = true ∧ teilnahme false true = false := by dec
 /-- § 16 Abs 1 und 2: Ein Berichtigungsantrag ist rechtzeitig und befugt, wenn ein Unionsbürger ihn mit Namen und
     Wohnadresse stellt und er innerhalb des Einsichtszeitraums bei der Amtsstelle einlangt. Der Antrag muss
     nicht die eigene Person betreffen, und mangelhafte Belege hindern die Entgegennahme nicht (§ 16 Abs 3).
-    @key 10001436/p16/abs1/satz1 -/
+    @key 10001436/p16/abs1/satz1
+    @key 10001436/p16/abs2 -/
 def berichtigungZulaessig (z : Zeitraum) (einlangen : Nat) (unionsbuerger nameUndAdresse : Bool) : Bool :=
   unionsbuerger && nameUndAdresse && z.beginn ≤ einlangen && einlangen ≤ z.ende
 

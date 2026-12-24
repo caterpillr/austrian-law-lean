@@ -59,6 +59,15 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001436/p77/abs1: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs2: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs3: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs4: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs5: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs6: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs7: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p77/abs8: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p79/abs1: Frist des Einspruchs: modelliert in `EuWO/Wahlvorschlag.lean`.
 * Die Verlautbarungen (§ 81 Abs 2 letzter Satz, Abs 4), die Annahme der Wahl im Einzelnen, die Erschöpfung der
   Parteiliste und die Frist des § 79 Abs 1 (siehe `EuWO/Wahlvorschlag.lean`).
 

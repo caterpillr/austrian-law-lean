@@ -75,6 +75,8 @@ keinen Rechtssatz.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001436/p64/abs2: Nichtamtliche Stimmzettel neben einem gültigen schaden nicht; sie sind daher nicht Eingabe von `kuvert`.
+* @nicht-modelliert 10001436/p65/abs3: Zusätzliche Worte und Beilagen schaden nur, wenn sich ein Ungültigkeitsgrund ergibt: in den Eingaben von `pruefe` enthalten (`zeichenUnklar`), keine eigene Funktion.
 * Die Gestaltung des Stimmzettels, § 36 Abs 5 (Listen ohne Parteibezeichnung nur als Eingabe `nurListennummer`), das
   Verfahren der Stimmzettelprüfung (§§ 66, 67).
 * Die Form der Eintragung im Einzelnen (Schreibweise, Unleserlichkeit).

@@ -87,6 +87,23 @@ keinen Rechtssatz mit eigener Aussage (WI2/2014 nennt die §§ 26, 27, 41 und 46
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001436/p26/abs3: Verzicht auf den Besuch der besonderen Wahlbehörde, „rechtzeitig“ ohne Maß.
+* @nicht-modelliert 10001436/p27/abs2: Verständigung der Auslandsösterreicher und amtswegige Übermittlung: ohne Frist in Tagen.
+* @nicht-modelliert 10001436/p27/abs3: Form der Wahlkarte.
+* @nicht-modelliert 10001436/p27/abs4: Inhalt der Sendung: Stimmzettel, Wahlkuvert, Beiblatt, Schablone.
+* @nicht-modelliert 10001436/p27/abs6: Empfangsbestätigungen und Akten.
+* @nicht-modelliert 10001436/p27/abs8: Abholung hinterlegter Sendungen bei der Post.
+* @nicht-modelliert 10001436/p27/abs9: Mitteilung der Ablehnung „ehest möglich“.
+* @nicht-modelliert 10001436/p28/abs2: Verständigung der Aufenthaltsgemeinde.
+* @nicht-modelliert 10001436/p28/abs3: Veröffentlichung der Zahl der Wahlkarten und Löschung der Vermerke.
+* @nicht-modelliert 10001436/p28/abs4: Verweis auf die §§ 46, 54 und 56.
+* @nicht-modelliert 10001436/p28/abs5: Stimmabgabe bei der ausstellenden Behörde; wirkt nur über die Eingabe `hinterlegtGemeinde` auf § 46 Abs 3 Z 5.
+* @nicht-modelliert 10001436/p28/abs6: Feststellung und Verwahrung bei der Gemeindewahlbehörde; wirkt nur über `hinterlegtGemeinde`.
+* @nicht-modelliert 10001436/p28/abs7: Statusabfrage der Wahlkarte.
+* @nicht-modelliert 10001436/p46/abs1: Wege der Ausübung (Wahllokal oder Übermittlung); die Folgen stehen in Abs 2 und 3.
+* @nicht-modelliert 10001436/p46/abs4: Erfassung und Verwahrung bei der Bezirkswahlbehörde.
+* @nicht-modelliert 10001436/p46/abs5: Übermittlung an die Sprengelwahlbehörden.
+* @nicht-modelliert 10001436/p46/abs6: Entgegennahme von 8 bis 17 Uhr bei der Bezirkswahlbehörde; die Grenze 17 Uhr steht in Z 5.
 * Identitätsnachweis, Form der Wahlkarte, Ausfolgung und Versendung im Einzelnen (§ 27 Abs 1 Sätze 7 bis 11, Abs 2
   bis 6, 8, 9) außer der Einschreibpflicht (Abs 5 Z 2 und 4).
 * Die Verwahrung, Erfassung und Vorsortierung bei den Wahlbehörden (§ 28 Abs 1 bis 6 außer der Auskunftsfrist).
