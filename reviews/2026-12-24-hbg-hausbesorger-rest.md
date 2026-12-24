@@ -105,3 +105,8 @@ Listen; keiner wird über seinen Wortlaut hinaus angewandt.
 | 10 | Behoben: Liste in `HbG.Pflichten` ergänzt; § 25 modelliert (`zeugnisAngabeErlaubt`); Verweis in `HbG.Beendigung` berichtigt. |
 | 11 | Behoben: Kopf nennt nur `einwendungsfrist` und `raeumungsfristNachTod`. |
 | 12 | Behoben: Satz neu gefasst. |
+
+Nach dem Review geändert, nicht erneut unabhängig geprüft (Meldungen der Prüfläufe): Fristfunktionen in `HbG/Raeumung.lean` und
+`verzug` in `HbG/Entlassung.lean` rechnen erst ab 1. 1. 2000 (davor `none` bzw. `offen`); `antragsfristGewahrt` führt die
+Verschiebung der rückwärts gerechneten Antragsfrist als offen; `entlassungsgrundAm` gibt vor 1975 `none`; zwei Satznamen
+sind jetzt eindeutig.
