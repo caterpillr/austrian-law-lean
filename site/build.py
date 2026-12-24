@@ -120,6 +120,7 @@ SEITEN = [
     ("site/faelle.md", "faelle.html"),
     ("site/praxisfaelle.md", "praxisfaelle.html"),
     ("site/steuern.md", "steuern.html"),
+    ("site/pflichtexemplare.md", "pflichtexemplare.html"),
     ("site/richtlinien.md", "richtlinien.html"),
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
@@ -160,6 +161,7 @@ MENUE = [
         ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
         ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
+        ("pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
     ]),
     ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),

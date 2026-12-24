@@ -60,7 +60,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 71 3/34, § 71a 0/4, 
 
 ## Nicht modelliert
 
-* Pflicht der Organe und des Mehrheitsgesellschafters zum Vorschuss und das Verfahren dazu (§§ 72a bis 72d), Einzelheiten der §§ 183 und 183a (hier Eingaben), Kosten des Verwalters, Vernehmung und Verzeichnis (§ 71 Abs 4), Rekursfrist (§ 260), Verjährung durch Klage unterbrochen.
+* Pflicht der Organe und des Mehrheitsgesellschafters zum Vorschuss und das Verfahren dazu (§§ 72a bis 72d: `IO.KostenvorschussOrgane`), Einzelheiten der §§ 183 und 183a (hier Eingaben), Kosten des Verwalters, Vernehmung und Verzeichnis (§ 71 Abs 4), Rekursfrist (§ 260), Verjährung durch Klage unterbrochen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

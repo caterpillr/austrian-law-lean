@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10002031",
+  "indizes": [
+    "27/04 Sonstiges Rechtspflege"
+  ],
+  "normen": [
+    {
+      "kurz": "GEG",
+      "gesetzesnummer": "10002031",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "NOR40243627",
+      "hash": "sha256:d6d30302c451b8c6c3637d54aac9529cd44377b1dbe5b84560d1af19060c5b7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Mehrbetrag.lean"
+      ],
+      "notiz": "§ 6b Abs 1 zitiert"
+    }
+  ]
+}

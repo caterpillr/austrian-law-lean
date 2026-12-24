@@ -29,6 +29,10 @@ fi
 OUT="${1:-site/dot}"
 tools/begrenzt.sh lake env lean --run tools/DotExport.lean "$OUT"
 for f in "$OUT"/*.dot; do
-  dot -Grankdir=TB -Tsvg "$f" -o "${f%.dot}.svg"
+  # Alle Bilder laufen von oben nach unten, nur die Länderkästen untereinander (von links nach rechts).
+  case "$f" in
+    */pflichtexemplare-stellen.dot) dot -Tsvg "$f" -o "${f%.dot}.svg" ;;
+    *) dot -Grankdir=TB -Tsvg "$f" -o "${f%.dot}.svg" ;;
+  esac
   echo "${f%.dot}.svg"
 done
