@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Vollendung
 
 /-!
 # Tiroler Mindestsicherung: Höhe der Grundleistungen (§§ 5 bis 5e MSG Tir)
@@ -137,13 +138,12 @@ def minderjaehrigSatz : Nat → Option Nat
   | _ => some 120
 
 /-- § 5a Abs 1 lit c letzter Satz: Gilt die Person im Monat (`jahr`, `monat`) als minderjährig? `ja`, wenn sie das 18. Lebensjahr
-    erst in diesem Monat (ab dem Zweiten) oder später vollendet. Liegt der 18. Geburtstag auf dem Monatsersten, ist offen, ob das
-    Lebensjahr schon am Vortag, also im Vormonat, vollendet wurde (siehe `Grundlagen.Lebensalter`, Spannung zur Vollendung). -/
+    erst in diesem Monat oder später vollendet. Gerechnet werden beide Lesarten aus `Grundlagen.Vollendung` (Ablauf des Vortags
+    oder Geburtstag); liegt der 18. Geburtstag auf dem Monatsersten, gehen sie auseinander (`offen`). -/
 def minderjaehrigImMonat (geburt : Datum) (jahr monat : Nat) : Wertung :=
-  let g := Datum.geburtstag geburt 18
-  if g.jahr < jahr || (g.jahr == jahr && g.monat < monat) then nein
-  else if g.jahr == jahr && g.monat == monat && g.tag == 1 then offen
-  else ja
+  AustrianLawLean.Grundlagen.Vollendung.einig fun l =>
+    let vollendungstag := AustrianLawLean.Grundlagen.Vollendung.tag l geburt 18
+    decide (jahr < vollendungstag.jahr) || (vollendungstag.jahr == jahr && decide (monat ≤ vollendungstag.monat))
 
 /-- § 5a Abs 1 und 2: Bemessungsgrundlage in Millicent aus dem Ausgangsbetrag (Cent) und dem Satz in Promille. -/
 def millicent (ausgangsbetrag promille : Nat) : Nat := ausgangsbetrag * promille
