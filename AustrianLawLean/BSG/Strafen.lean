@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Strafenfenster
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Blutsicherheit: Strafrahmen, Eskalation und Entziehung der Bewilligung (§§ 20, 22, 29 BSG 1999)
@@ -32,10 +34,18 @@ Zitate (RIS, geltende Fassung):
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026: `Justiz` (Suchworte ‚Blutsicherheitsgesetz‘): ein Treffer, OGH 4 Ob 183/20w, zu § 8 Abs 4
-(Dateikopf von `BSG/Spende.lean`), nicht zu Strafen oder Entziehung. `Vwgh` und `Vfgh`: keine Treffer. `Justiz` nach der Norm
-‚BSG 1999 § 8‘: keine Treffer. Zu §§ 20 bis 22 gibt
-es damit keine Rechtsprechung im Abruf. Die Anwendungen unten sind Anwendung des Wortlauts.
+Suchweg am 24. Dezember 2026: Suchwort ‚Blutsicherheitsgesetz‘ bei `Justiz`, `Vwgh`, `Vfgh`, `Lvwg` und `Bvwg`, je in den
+Rechtssätzen und in den Entscheidungstexten. Zu § 20 (Entziehung) ergab sich dabei keine Entscheidung. Zu § 22 liegt vor:
+
+* VwGH 14. November 2019, Ra 2018/11/0065 (ECLI:AT:VWGH:2019:RA2018110065.L00): Die Bestrafung nach § 22 Abs 2 Z 2 wegen einer
+  Blutabnahme, die der Patient selbst zurückerhalten sollte, wurde aufgehoben, weil der Bestrafte nicht unmittelbarer Täter war
+  (Rn 16 bis 20). Die Frage, »ob und inwieweit auch Eigenblutspenden vom Anwendungsbereich des BSG 1999 erfasst sind«, ließ der VwGH offen (Rn 21, ECLI:AT:VWGH:2019:RA2018110065.L00).
+* LVwG Wien 2. Jänner 2018, VGW-001/062/8778/2017 (ECLI:AT:LVWGWI:2018:VGW.001.062.8778.2017): wandte das BSG 1999 auf
+  diese Eigenblutentnahme an (vom VwGH aufgehoben). LVwG Wien 5. Dezember 2019, VGW-001/009/15465/2019/E
+  (ECLI:AT:LVWGWI:2019:VGW.001.009.15465.2019.E): im zweiten Rechtsgang eingestellt, auch wegen Strafbarkeitsverjährung.
+
+
+Die Anwendungen unten zu § 20 sind Anwendung des Wortlauts.
 
 Zu getilgten Verwaltungsstrafen bei einer Entziehung sind drei Entscheidungen des VwGH zur Zuverlässigkeit gelesen (Abfrage und
 Fundstellen im Dateikopf von `GSG/Strafen.lean`). Nach denen von 1999 und 2013 dürfen getilgte Strafen bei einer Prüfung der
@@ -45,29 +55,37 @@ Wo es wegen älterer Strafen darauf ankommen kann, bleibt das Modell bei `offen`
 
 Lesart zu § 22 Abs 2 (Schluss): Der Satz steht am Ende des Abs 2, nennt aber ausdrücklich Taten „gemäß Abs. 1“. Das Modell
 liest ihn so, dass eine Tat nach Abs 1 bei schwerwiegender Gefahr oder bei zweiter Vorstrafe nach Abs 1 den höheren Rahmen
-des Abs 2 bekommt. Die Materialien sind nicht gelesen.
+des Abs 2 bekommt. Die Materialien sind nicht gelesen. Die Gefahr ist eine Wertung; § 22 verlangt sie für Leben oder Gesundheit
+(§ 35 Abs 2 GSG dagegen für Leben und Gesundheit).
+
+Lesart zu § 20 Z 4: ‚schwerwiegend‘ ist ein eigenes Merkmal jeder Strafe nach Abs 2 (Eingabe `StrafeAbs2.schwerwiegend`,
+Voreinstellung `.offen`); der Wortlaut sagt nicht, dass jede Übertretung nach Abs 2 schon schwerwiegend ist.
 
 ## Befunde
 
 * Eine Tat nach § 22 Abs 1 bekommt den höheren Rahmen bei schwerwiegender Gefahr oder wenn der Täter schon zweimal nach Abs 1
-  bestraft ist; eine erste Vorstrafe reicht nicht (`erste_vorstrafe_nicht_erhoeht`, `zweite_vorstrafe_erhoeht`,
-  `gefahr_erhoeht`).
+  bestraft ist; eine erste Vorstrafe reicht nicht (`bsg_erste_vorstrafe_nicht_erhoeht`, `bsg_zweite_vorstrafe_erhoeht`,
+  `bsg_gefahr_erhoeht`). Ist die Gefahr offen und gibt es höchstens eine Vorstrafe, bleibt der Rahmen offen
+  (`bsg_gefahr_offen`).
 * Die Entziehung nach § 20 Z 3 verlangt zwei Strafen nach § 22 Abs 1 im Fünfjahresfenster und eine Summe über 7 260 Euro.
   Die Grenze ist genau: 726 000 Cent sind nicht genug, 726 001 Cent reichen (`entzug_z3_grenze`). § 20 Z 4 verlangt zwei
-  schwere Strafen nach § 22 Abs 2 im Fenster, ohne Summe (`entziehungZ4`); `entziehungZurZeit` verbindet beide mit ‚oder‘.
+  schwerwiegende Strafen nach § 22 Abs 2 im Fenster, ohne Summe (`entziehungZ4`); solange das Merkmal offen ist, ist auch die
+  Entziehung offen (`bsg_entzug_z4_schwere_offen`). `entziehungZurZeit` verbindet beide mit ‚oder‘.
 * „innerhalb von fünf Jahren“ lässt sich als Rückschau vom Entziehungsdatum oder als Abstand zwischen den Strafen lesen.
   Wo nur die zweite Lesart zur Entziehung führt, bleibt das Ergebnis `offen` (`entzug_lesarten_offen`).
 * § 22 Abs 1 nennt 7 270 Euro, § 20 Z 3 nennt 7 260 Euro. Der Wortlaut hat zwei Beträge. Das Modell führt beide wörtlich, ohne
   sie anzugleichen; ob das ein Fehler im Gesetz ist, ist nicht entschieden.
-* § 29 Abs 1: Vor dem 11. März 1999 verwirklichte Sachverhalte fallen nicht unter dieses Gesetz (`anwendbar_grenze`).
+* § 29 Abs 1: Vor dem 11. März 1999 verwirklichte Sachverhalte fallen nicht unter dieses Gesetz (`bsg_anwendbar_grenze`). Eine
+  Strafe, die bis zum 10. März 1999 datiert ist, kann deshalb nicht nach diesem Gesetz verhängt worden sein;
+  `entziehungZurZeit` gibt dann `none` (`bsg_entzug_unmoegliche_strafe`).
 
 ## Geltungsbeginn
 
 Gelesen: § 29 Abs 1 bis 8 (Inkrafttreten 1. Jänner 1999, Anwendung nur auf Sachverhalte nach dem 10. März 1999; Euro ab
 1. Jänner 2002; Änderungen 2005, 2006, 2009, 2018, 2019; Abs 5 zu anhängigen Verfahren). Die Funktionen nehmen ein Datum als
 `stichtag` (Tat- oder Entziehungsdatum). Vor den Titel-Daten 1. Jänner 2006 (§ 20) und 22. Jänner 2010 (§ 22) ist die
-Fassung nicht gelesen: `entziehungZurZeit` und `rahmenZurZeit` geben `none`. Strafrahmen vor 2002 sind in Schilling
-angegeben, nicht umgerechnet. Die Tatzeit im Verwaltungsstrafrecht ist eine allgemeine Regel, nicht gelesen.
+Fassung nicht gelesen: `entziehungZurZeit` und `rahmenZurZeit` geben `none`. Ein Strafrahmen in Schilling (Tat vor 2002)
+wird nicht gerechnet. Die Tatzeit im Verwaltungsstrafrecht ist eine allgemeine Regel, nicht gelesen.
 
 ## Nicht modelliert
 
@@ -92,23 +110,14 @@ angegeben, nicht umgerechnet. Die Tatzeit im Verwaltungsstrafrecht ist eine allg
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 22, 29 BSG 1999: Strafrahmen, Entziehung der Betriebsbewilligung, Anwendungsbeginn | `weitere_strafe_hebt_z4_nicht_auf`, `entzug_lesarten_offen`
+-- Modultabelle: §§ 20, 22, 29 BSG 1999: Strafrahmen, Entziehung der Betriebsbewilligung, Anwendungsbeginn | `bsg_weitere_strafe_hebt_z4_nicht_auf`, `entzug_lesarten_offen`
 
 namespace AustrianLawLean.BSG.Strafen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Ein Strafrahmen in der Währung, die für die Tat galt (§ 29 Abs 2: ab 1. Jänner 2002 Euro). -/
-inductive Rahmen where
-  /-- Höchstbetrag in Cent. -/
-  | bisEuro (cent : Nat)
-  /-- Höchstbetrag in Schilling (Tat vor dem 1. Jänner 2002). -/
-  | bisSchilling (s : Nat)
-  deriving DecidableEq, Repr
-
-/-- Der 1. Jänner 2002 (§ 29 Abs 2). -/
-def euroAb : Datum := { jahr := 2002, monat := 1, tag := 1 }
+open AustrianLawLean.Grundlagen.Strafenfenster (Strafe imFenster abErster)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton Exakt)
 
 /-- Die Grenze des § 29 Abs 1: Anwendung nur auf Sachverhalte nach dem 10. März 1999. -/
 def anwendbarNach : Datum := { jahr := 1999, monat := 3, tag := 10 }
@@ -116,42 +125,42 @@ def anwendbarNach : Datum := { jahr := 1999, monat := 3, tag := 10 }
 /-- § 29 Abs 1 zweiter Satz: ein Sachverhalt, der sich nach dem 10. März 1999 verwirklicht, fällt unter das Gesetz. -/
 def anwendbar (stichtag : Datum) : Bool := Datum.lt anwendbarNach stichtag
 
-/-- Höchststrafe nach § 22 Abs 1 (7 270 Euro, § 29 Abs 2). Vor dem 1. Jänner 2002: 100 000 Schilling. -/
-def rahmenAbs1 (stichtag : Datum) : Rahmen :=
-  if Datum.le euroAb stichtag then .bisEuro 727000 else .bisSchilling 100000
+/-- Höchststrafe nach § 22 Abs 1 in Cent (7 270 Euro, § 29 Abs 2). -/
+def rahmenAbs1 : Nat := 727000
 
-/-- Höchststrafe nach § 22 Abs 2 (36 340 Euro, § 29 Abs 2). Vor dem 1. Jänner 2002: 500 000 Schilling. -/
-def rahmenAbs2 (stichtag : Datum) : Rahmen :=
-  if Datum.le euroAb stichtag then .bisEuro 3634000 else .bisSchilling 500000
+/-- Höchststrafe nach § 22 Abs 2 in Cent (36 340 Euro, § 29 Abs 2). -/
+def rahmenAbs2 : Nat := 3634000
 
-/-- Der Strafrahmen für eine Tat nach § 22 Abs 1 (Lesart siehe Dateikopf): der Rahmen des Abs 2 bei schwerwiegender Gefahr
-oder bei zweiter Vorstrafe nach Abs 1, sonst der des Abs 1. -/
-def rahmenEskaliert (stichtag : Datum) (gefahr : Bool) (vorstrafenAbs1 : Nat) : Rahmen :=
-  if gefahr || 2 ≤ vorstrafenAbs1 then rahmenAbs2 stichtag else rahmenAbs1 stichtag
-
-/-- Der Strafrahmen ab dem 22. Jänner 2010 (Titelliste für § 22); vorher `none`. `vorstrafenAbs1` zählt nur rechtskräftige, nicht getilgte Strafen
-(§ 55 VStG). -/
-def rahmenZurZeit (stichtag : Datum) (gefahr : Bool) (vorstrafenAbs1 : Nat) : Option Rahmen :=
-  if Datum.le { jahr := 2010, monat := 1, tag := 22 } stichtag then some (rahmenEskaliert stichtag gefahr vorstrafenAbs1)
-  else none
-
-/-- Eine Verwaltungsstrafe mit Datum und Betrag in Cent. -/
-structure Strafe where
-  /-- Tag, an dem die Strafe verhängt wurde (die Rechtskraft liegt nicht davor). -/
-  datum : Datum
-  /-- Verhängte Geldstrafe in Cent. -/
-  cent : Nat
+/-- Der Strafrahmen einer Tat. `offen` heißt: Er hängt an der Wertung der Gefahr. -/
+inductive Rahmen where
+  /-- Höchstbetrag in Cent. -/
+  | bis (cent : Nat)
+  /-- Höchstbetrag noch offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- Lesart A (Rückschau): eine Strafe zählt, wenn sie in den fünf Jahren vor dem Entziehungsdatum verhängt wurde.
-Annahme (Zählweise): der Jahrestag zählt mit. -/
-def imFenster (entziehung : Datum) (s : Strafe) : Bool :=
-  Datum.le s.datum entziehung && Datum.le entziehung (s.datum.plusJahre 5)
+instance : Verfeinerbar Rahmen := Verfeinerbar.flach Rahmen.offen
 
-/-- Lesart B (Abstand): die Strafen, die ab `erste` innerhalb von fünf Jahren verhängt wurden, höchstens bis zum Entziehungsdatum, das beliebig spät liegen kann. -/
-def abErster (entziehung : Datum) (erste : Strafe) (strafen : List Strafe) : List Strafe :=
-  strafen.filter fun s =>
-    Datum.le s.datum entziehung && Datum.le erste.datum s.datum && Datum.le s.datum (erste.datum.plusJahre 5)
+/-- Der Strafrahmen für eine Tat nach § 22 Abs 1 (Lesart siehe Dateikopf): der Rahmen des Abs 2 bei schwerwiegender Gefahr
+für Leben oder Gesundheit oder bei zweiter Vorstrafe nach Abs 1, sonst der des Abs 1. -/
+def rahmenEskaliert (gefahr : Wertung) (vorstrafenAbs1 : Nat) : Rahmen :=
+  if 2 ≤ vorstrafenAbs1 then .bis rahmenAbs2
+  else match gefahr with
+    | .ja => .bis rahmenAbs2
+    | .nein => .bis rahmenAbs1
+    | .offen => .offen
+
+/-- Der Strafrahmen ab dem 22. Jänner 2010 (Titelliste für § 22); vorher `none`. `vorstrafenAbs1` zählt nur rechtskräftige,
+nicht getilgte Strafen (§ 55 VStG). -/
+def rahmenZurZeit (stichtag : Datum) (gefahr : Wertung) (vorstrafenAbs1 : Nat) : Option Rahmen :=
+  if Datum.le { jahr := 2010, monat := 1, tag := 22 } stichtag then some (rahmenEskaliert gefahr vorstrafenAbs1)
+  else none
+
+/-- Eine Strafe nach § 22 Abs 2 mit dem Merkmal des § 20 Z 4. -/
+structure StrafeAbs2 extends Strafe where
+  /-- Die Verletzung, für die bestraft wurde, ist ‚schwerwiegend‘ (§ 20 Z 4). -/
+  schwerwiegend : Wertung := .offen
+  deriving DecidableEq, Repr
 
 /-- Verbindet die beiden Lesarten von „innerhalb von fünf Jahren“: Gibt schon die Rückschau (A) „ja“, gilt das in beiden
 Lesarten. Gibt nur der Abstand zwischen den Strafen (B) „ja“, bleibt es `offen`. Sonst „nein“. -/
@@ -169,58 +178,74 @@ def entziehungZ3 (entziehung : Datum) (strafen : List Strafe) : Wertung :=
   lesarten (genugZ3 (strafen.filter (imFenster entziehung)))
     (strafen.any fun erste => genugZ3 (abErster entziehung erste strafen))
 
-/-- § 20 Z 4: mindestens zweimal nach § 22 Abs 2 innerhalb von fünf Jahren (ohne Summe). Annahme wie bei `entziehungZ3`. -/
-def entziehungZ4 (entziehung : Datum) (schwere : List Strafe) : Wertung :=
-  lesarten (2 ≤ (schwere.filter (imFenster entziehung)).length)
-    (schwere.any fun erste => 2 ≤ (abErster entziehung erste schwere).length)
+/-- Mindestens zweimal bestraft innerhalb von fünf Jahren, in beiden Lesarten (siehe `lesarten`). -/
+def zweimal (entziehung : Datum) (strafen : List Strafe) : Wertung :=
+  lesarten (2 ≤ (strafen.filter (imFenster entziehung)).length)
+    (strafen.any fun erste => 2 ≤ (abErster entziehung erste strafen).length)
 
-/-- Die Entziehung nach § 20 (Z 3 oder Z 4) ab dem 1. Jänner 2006 (§ 29 Abs 4); vorher `none`. Annahme: Das Verfahren
-war am 31. Dezember 2005 nicht schon anhängig, sonst gilt die frühere Rechtslage weiter (§ 29 Abs 5). -/
-def entziehungZurZeit (entziehung : Datum) (abs1 : List Strafe) (abs2 : List Strafe) : Option Wertung :=
-  if Datum.le { jahr := 2006, monat := 1, tag := 1 } entziehung then
+/-- § 20 Z 4: wegen schwerwiegender Verletzungen mindestens zweimal nach § 22 Abs 2 innerhalb von fünf Jahren, ohne Summe.
+`ja`, wenn es schon die sicher schwerwiegenden Strafen ergeben; `nein`, wenn es selbst alle nicht sicher leichten nicht
+ergeben; sonst `offen`. Annahme wie bei `entziehungZ3`. -/
+def entziehungZ4 (entziehung : Datum) (abs2 : List StrafeAbs2) : Wertung :=
+  if zweimal entziehung ((abs2.filter fun s => s.schwerwiegend = .ja).map (·.toStrafe)) = .ja then .ja
+  else if zweimal entziehung ((abs2.filter fun s => s.schwerwiegend ≠ .nein).map (·.toStrafe)) = .nein then .nein
+  else .offen
+
+/-- Die Entziehung nach § 20 (Z 3 oder Z 4) ab dem 1. Jänner 2006 (§ 29 Abs 4). Ergebnis `nein` heißt nur: weder nach Z 3
+noch nach Z 4; die Gründe der Z 1 und 2 sind nicht geprüft. `none`, wenn die Fassung nicht gelesen ist (vor 2006) oder eine
+Strafe bis zum 10. März 1999 datiert ist, was unmöglich ist (§ 29 Abs 1). Annahme: Das Verfahren war am 31. Dezember 2005
+nicht schon anhängig, sonst gilt die frühere Rechtslage weiter (§ 29 Abs 5). -/
+def entziehungZurZeit (entziehung : Datum) (abs1 : List Strafe) (abs2 : List StrafeAbs2) : Option Wertung :=
+  if Datum.le { jahr := 2006, monat := 1, tag := 1 } entziehung &&
+      (abs1 ++ abs2.map (·.toStrafe)).all (fun s => anwendbar s.datum) then
     some (Wertung.oder (entziehungZ3 entziehung abs1) (entziehungZ4 entziehung abs2))
   else none
 
 /-! ## Sätze -/
 
 /-- Ausgewiesen: Ohne schwerwiegende Gefahr und mit höchstens einer Vorstrafe nach Abs 1 bleibt es beim Rahmen des Abs 1. -/
-theorem erste_vorstrafe_nicht_erhoeht (stichtag : Datum) (n : Nat) (h : n < 2) :
-    rahmenEskaliert stichtag false n = rahmenAbs1 stichtag := by
+theorem bsg_erste_vorstrafe_nicht_erhoeht (n : Nat) (h : n < 2) : rahmenEskaliert .nein n = .bis rahmenAbs1 := by
   have : ¬ 2 ≤ n := by omega
   simp [rahmenEskaliert, this]
 
 /-- Ausgewiesen: Ab zwei Vorstrafen nach Abs 1 gilt der höhere Rahmen. -/
-theorem zweite_vorstrafe_erhoeht (stichtag : Datum) (gefahr : Bool) (n : Nat) (h : 2 ≤ n) :
-    rahmenEskaliert stichtag gefahr n = rahmenAbs2 stichtag := by
+theorem bsg_zweite_vorstrafe_erhoeht (gefahr : Wertung) (n : Nat) (h : 2 ≤ n) :
+    rahmenEskaliert gefahr n = .bis rahmenAbs2 := by
   simp [rahmenEskaliert, h]
 
 /-- Ausgewiesen: Eine schwerwiegende Gefahr genügt bei jeder Zahl von Vorstrafen. -/
-theorem gefahr_erhoeht (stichtag : Datum) (n : Nat) :
-    rahmenEskaliert stichtag true n = rahmenAbs2 stichtag := by
+theorem bsg_gefahr_erhoeht (n : Nat) : rahmenEskaliert .ja n = .bis rahmenAbs2 := by
   simp [rahmenEskaliert]
 
-example : rahmenEskaliert { jahr := 2020, monat := 1, tag := 1 } false 1 = .bisEuro 727000 ∧
-    rahmenEskaliert { jahr := 2020, monat := 1, tag := 1 } false 2 = .bisEuro 3634000 := by
+/-- Ist die Gefahr nicht beurteilt und gibt es höchstens eine Vorstrafe, ist der Rahmen offen. -/
+theorem bsg_gefahr_offen (n : Nat) (h : n < 2) : rahmenEskaliert .offen n = .offen := by
+  have : ¬ 2 ≤ n := by omega
+  simp [rahmenEskaliert, this]
+
+/-- Der Rahmen ist in der Wertung der Gefahr monoton: Was schon entschieden ist, ändert keine Beurteilung. -/
+theorem bsg_rahmen_monoton (n : Nat) : Monoton (fun g : Wertung => rahmenEskaliert g n) := by
+  intro a a' h
+  cases h with
+  | inl h =>
+    subst h
+    by_cases h2 : 2 ≤ n
+    · exact Or.inr (by simp [rahmenEskaliert, h2])
+    · exact Or.inl (by simp [rahmenEskaliert, h2])
+  | inr h => subst h; exact Or.inr rfl
+
+example : rahmenEskaliert .nein 1 = .bis 727000 ∧ rahmenEskaliert .nein 2 = .bis 3634000 := by
   decide
 
 /-- Ausgewiesen. Grenze der Anwendung: am 10. März 1999 verwirklicht gilt das Gesetz nicht, am 11. März 1999 schon. -/
-theorem anwendbar_grenze :
+theorem bsg_anwendbar_grenze :
     anwendbar { jahr := 1999, monat := 3, tag := 10 } = false ∧
     anwendbar { jahr := 1999, monat := 3, tag := 11 } = true := by
   decide
 
-/-- Grenze der Währung: am 31. Dezember 2001 gilt noch Schilling, am 1. Jänner 2002 Euro (beide Rahmen). -/
-theorem euro_grenze :
-    rahmenAbs1 { jahr := 2001, monat := 12, tag := 31 } = .bisSchilling 100000 ∧
-    rahmenAbs1 { jahr := 2002, monat := 1, tag := 1 } = .bisEuro 727000 ∧
-    rahmenAbs2 { jahr := 2001, monat := 12, tag := 31 } = .bisSchilling 500000 ∧
-    rahmenAbs2 { jahr := 2002, monat := 1, tag := 1 } = .bisEuro 3634000 := by
-  decide
-
 /-- Zeitgrenze des Strafrahmens: am 21. Jänner 2010 nicht festgestellt, am 22. Jänner 2010 der Rahmen des Abs 1. -/
 theorem rahmen_zeitgrenze :
-    rahmenZurZeit { jahr := 2010, monat := 1, tag := 21 } false 0 = none ∧
-    rahmenZurZeit { jahr := 2010, monat := 1, tag := 22 } false 0 = some (.bisEuro 727000) := by
+    rahmenZurZeit { jahr := 2010, monat := 1, tag := 21 } .nein 0 = none ∧
+    rahmenZurZeit { jahr := 2010, monat := 1, tag := 22 } .nein 0 = some (.bis 727000) := by
   decide
 
 /-- Entziehung § 20 Z 3, Grenze der Summe: genau 7 260 Euro reichen nicht, 7 260,01 Euro reichen. -/
@@ -257,10 +282,19 @@ theorem entzug_lesarten_offen :
     := by
   decide
 
-/-- Entziehung § 20 Z 4: zwei schwere Strafen im Fenster genügen (Beispiel), ohne Summe. -/
+/-- Entziehung § 20 Z 4: zwei schwerwiegende Strafen im Fenster genügen, ohne Summe. -/
 example :
     entziehungZ4 { jahr := 2010, monat := 6, tag := 1 }
-        [ ⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, ⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩ ] = .ja := by
+        [ ⟨⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, .ja⟩, ⟨⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩, .ja⟩ ] = .ja := by
+  decide
+
+/-- Zwei Strafen nach Abs 2, deren Schwere nicht beurteilt ist: offen. Ist eine davon sicher nicht schwerwiegend, ergibt Z 4
+nichts. -/
+theorem bsg_entzug_z4_schwere_offen :
+    entziehungZ4 { jahr := 2010, monat := 6, tag := 1 }
+        [ { datum := { jahr := 2008, monat := 1, tag := 1 }, cent := 0 }, { datum := { jahr := 2009, monat := 1, tag := 1 }, cent := 0 } ] = .offen ∧
+    entziehungZ4 { jahr := 2010, monat := 6, tag := 1 }
+        [ ⟨⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, .nein⟩, ⟨⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩, .ja⟩ ] = .nein := by
   decide
 
 /-- Die Entziehung vor dem 1. Jänner 2006 ist nicht festgestellt (Fassung nicht gelesen). -/
@@ -268,57 +302,80 @@ theorem entzug_vor_2006_nicht_festgestellt :
     entziehungZurZeit { jahr := 2005, monat := 12, tag := 31 } [] [] = none := by
   decide
 
+/-- Eine Strafe vom 10. März 1999 kann nicht nach diesem Gesetz verhängt worden sein: keine Antwort. Eine vom 11. März 1999
+zählt. -/
+theorem bsg_entzug_unmoegliche_strafe :
+    entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 } [ ⟨{ jahr := 1999, monat := 3, tag := 10 }, 0⟩ ] [] = none ∧
+    entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 } [ ⟨{ jahr := 1999, monat := 3, tag := 11 }, 0⟩ ] [] = some .nein ∧
+    entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 } []
+        [ ⟨⟨{ jahr := 1999, monat := 3, tag := 10 }, 0⟩, .ja⟩ ] = none := by
+  decide
+
 /-- Entziehung ab 2006: Z 4 allein genügt, auch ohne Z 3 (Oder-Verbindung). -/
-theorem entzug_z4_allein :
+theorem bsg_entzug_z4_allein :
     entziehungZurZeit { jahr := 2010, monat := 6, tag := 1 } []
-        [ ⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, ⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩ ] = some .ja := by
+        [ ⟨⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, .ja⟩, ⟨⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩, .ja⟩ ] = some .ja := by
   decide
 
 /-- Der Abstand zwischen den Strafen endet am fünften Jahrestag: 1. Jänner 2009 nach 1. Jänner 2004 bleibt `offen`,
 2. Jänner 2009 führt in keiner Lesart zur Entziehung. -/
-theorem abstand_grenze :
+theorem bsg_abstand_grenze :
     entziehungZ3 { jahr := 2015, monat := 6, tag := 1 } [ ⟨{ jahr := 2004, monat := 1, tag := 1 }, 500000⟩, ⟨{ jahr := 2009, monat := 1, tag := 1 }, 500000⟩ ] = .offen ∧
     entziehungZ3 { jahr := 2015, monat := 6, tag := 1 } [ ⟨{ jahr := 2004, monat := 1, tag := 1 }, 500000⟩, ⟨{ jahr := 2009, monat := 1, tag := 2 }, 500000⟩ ] = .nein := by
   decide
 
-/-- Alle drei Ausgänge des § 20 ab 2006: Z 3 allein führt zu `ja`, zwei weit zurückliegende schwere Strafen zu `offen`,
-eine einzelne schwere Strafe zu `nein`. -/
-theorem entzug_ausgaenge :
+/-- Alle drei Ausgänge des § 20 ab 2006: Z 3 allein führt zu `ja`, zwei weit zurückliegende schwerwiegende Strafen zu `offen`,
+eine einzelne schwerwiegende Strafe zu `nein`. -/
+theorem bsg_entzug_ausgaenge :
     entziehungZurZeit { jahr := 2010, monat := 6, tag := 1 } [ ⟨{ jahr := 2008, monat := 1, tag := 1 }, 500000⟩, ⟨{ jahr := 2009, monat := 1, tag := 1 }, 500000⟩ ] [] = some .ja ∧
-    entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [] [ ⟨{ jahr := 2002, monat := 1, tag := 1 }, 0⟩, ⟨{ jahr := 2004, monat := 1, tag := 1 }, 0⟩ ] = some .offen ∧
-    entziehungZurZeit { jahr := 2010, monat := 6, tag := 1 } [] [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩ ] = some .nein := by
+    entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } []
+        [ ⟨⟨{ jahr := 2002, monat := 1, tag := 1 }, 0⟩, .ja⟩, ⟨⟨{ jahr := 2004, monat := 1, tag := 1 }, 0⟩, .ja⟩ ] = some .offen ∧
+    entziehungZurZeit { jahr := 2010, monat := 6, tag := 1 } [] [ ⟨⟨{ jahr := 2009, monat := 1, tag := 1 }, 0⟩, .ja⟩ ] = some .nein := by
   decide
 
 /-- Zeitgrenze des § 20: Am 1. Jänner 2006 ist die Entziehung festgestellt. Strafen nach Abs 1 zählen nur für Z 3: Zwei solche
-Strafen ohne die nötige Summe führen zu `nein`, obwohl zwei Strafen nach Abs 2 genügen würden. -/
+Strafen ohne die nötige Summe führen zu `nein`, obwohl zwei schwerwiegende Strafen nach Abs 2 genügen würden. -/
 theorem entzug_zeitgrenze_2006 :
     entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 }
         [ ⟨{ jahr := 2004, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2005, monat := 1, tag := 1 }, 100⟩ ] [] = some .nein ∧
     entziehungZurZeit { jahr := 2006, monat := 1, tag := 1 } []
-        [ ⟨{ jahr := 2004, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2005, monat := 1, tag := 1 }, 100⟩ ] = some .ja := by
+        [ ⟨⟨{ jahr := 2004, monat := 1, tag := 1 }, 100⟩, .ja⟩, ⟨⟨{ jahr := 2005, monat := 1, tag := 1 }, 100⟩, .ja⟩ ] = some .ja := by
   decide
 
 /-- Innenrand: Eine Strafe vom Tag der Entziehung selbst zählt mit, in der Rückschau und beim Abstand zwischen den Strafen. -/
-theorem strafe_am_entziehungstag :
+theorem bsg_strafe_am_entziehungstag :
     entziehungZ4 { jahr := 2010, monat := 6, tag := 1 }
-        [ ⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, ⟨{ jahr := 2010, monat := 6, tag := 1 }, 0⟩ ] = .ja ∧
+        [ ⟨⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩, .ja⟩, ⟨⟨{ jahr := 2010, monat := 6, tag := 1 }, 0⟩, .ja⟩ ] = .ja ∧
     (abErster { jahr := 2010, monat := 6, tag := 1 } ⟨{ jahr := 2008, monat := 1, tag := 1 }, 0⟩
         [ ⟨{ jahr := 2010, monat := 6, tag := 1 }, 0⟩ ]).length = 1 := by
   decide
 
-/-- Eine weitere schwere Strafe in der Liste hebt ein `ja` nach § 20 Z 4 nie auf. -/
-theorem weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : Strafe) (l : List Strafe) (h : entziehungZ4 e l = .ja) :
+/-- Ausgewiesen: `zweimal` ist genau dann `ja`, wenn zwei Strafen im Fünfjahresfenster vor der Entziehung liegen. -/
+theorem zweimal_ja_gdw (e : Datum) (l : List Strafe) :
+    zweimal e l = .ja ↔ 2 ≤ (l.filter (imFenster e)).length := by
+  unfold zweimal lesarten
+  by_cases h : 2 ≤ (l.filter (imFenster e)).length
+  · simp [h]
+  · simp only [h, decide_false, Bool.false_eq_true, ite_false, iff_false]
+    split <;> decide
+
+/-- Eine weitere Strafe nach Abs 2 in der Liste hebt ein `ja` nach § 20 Z 4 nie auf. -/
+theorem bsg_weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : StrafeAbs2) (l : List StrafeAbs2) (h : entziehungZ4 e l = .ja) :
     entziehungZ4 e (s :: l) = .ja := by
-  have h2 : 2 ≤ (l.filter (imFenster e)).length := by
-    unfold entziehungZ4 lesarten at h
-    by_cases hb : 2 ≤ (l.filter (imFenster e)).length
-    · exact hb
-    · simp only [hb, decide_false, Bool.false_eq_true, ite_false] at h
-      split at h <;> cases h
-  have h3 : 2 ≤ ((s :: l).filter (imFenster e)).length := by
-    rw [List.filter_cons]; split
-    · simp only [List.length_cons]; omega
-    · exact h2
-  simp [entziehungZ4, lesarten, h3]
+  have h1 : zweimal e ((l.filter fun s => s.schwerwiegend = .ja).map (·.toStrafe)) = .ja := by
+    unfold entziehungZ4 at h
+    split at h
+    · assumption
+    · split at h <;> cases h
+  have h2 : zweimal e (((s :: l).filter fun s => s.schwerwiegend = .ja).map (·.toStrafe)) = .ja := by
+    rw [zweimal_ja_gdw] at h1 ⊢
+    by_cases hs : s.schwerwiegend = .ja
+    · simp only [List.filter_cons, hs, decide_true, ite_true, List.map_cons]
+      split
+      · simp only [List.length_cons]; omega
+      · exact h1
+    · simpa [List.filter_cons, hs] using h1
+  unfold entziehungZ4
+  rw [ite_eq_left h2]
 
 end AustrianLawLean.BSG.Strafen

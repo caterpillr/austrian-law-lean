@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Strafenfenster
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Gewebesicherheit: Strafrahmen, Eskalation und Entziehung (§§ 28 Abs 1 Z 3 und 4, 35 Abs 1 bis 3 GSG)
@@ -27,10 +29,17 @@ Zitate (RIS, geltende Fassung):
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 (`Justiz`, Suchworte ‚Gewebesicherheitsgesetz‘): ein Treffer, OGH 6 Ob 230/23a, dort zum
-Geltungsbereich (siehe `GSG/Spende.lean`), nicht zu §§ 28 und 35. `Justiz` nach der Norm ‚GSG‘: keine Treffer. `Vwgh`: keine Treffer. `Vfgh`: zwei Treffer (G 8/2017,
-G 49/2016), die das Gesetz nur im Wortlaut des § 57b Arzneimittelgesetz nennen. Zu den Strafen gibt es
-damit keine Rechtsprechung im Abruf; die Anwendungen unten sind Anwendung des Wortlauts.
+Suchweg am 24. Dezember 2026: Suchwort ‚Gewebesicherheitsgesetz‘ bei `Justiz`, `Vwgh`, `Vfgh`, `Lvwg` und `Bvwg`, je in den
+Rechtssätzen und in den Entscheidungstexten. Zu § 28 ergab sich keine Entscheidung zur Entziehung nach Z 3 oder 4. Zu § 35
+liegt vor:
+
+* VwGH 3. November 2017, Ro 2016/11/0002 (ECLI:AT:VWGH:2017:RO2016110002.J00): Eine Gewebebank an einem zweiten Standort ohne
+  örtlichen Zusammenhang braucht eine eigene Bewilligung nach § 22 Abs 1 GSG; die Strafe war zu Recht auf § 35 Abs 2 Z 8 GSG
+  gestützt, nicht auf die Änderung nach § 22 Abs 2 (Rn 15 bis 18; Fassung BGBl. I Nr. 108/2012). Zu den Rahmen und zur
+  Entziehung sagt das Erkenntnis nichts.
+
+Die Treffer beim BVwG (Sperre, Bewilligung, Gebühr) und beim VfGH (G 8/2017, G 49/2016) enthalten nach Stichwortsuche nichts zu
+§§ 28 oder 35; sie sind nicht vollständig gelesen. Die Anwendungen unten sind Anwendung des Wortlauts.
 
 Zu getilgten Verwaltungsstrafen bei einer Entziehung (für diese Frage abgefragt am 24. Dezember 2026, `Vwgh`: Norm ‚VStG § 55‘
 mit Suchwort ‚Entziehung‘, 4 Treffer; Suchworte ‚getilgte Verwaltungsstrafen Entziehung Gewerbeberechtigung‘, 9 Treffer; nicht
@@ -48,7 +57,8 @@ getilgte Strafe dort mitzählt, ist in den gelesenen Texten nicht entschieden. D
 
 Lesart des Schlusssatzes von § 35 Abs 2: Der Satz steht am Ende des Abs 2, nennt aber eine Tat „gemäß Abs. 1“. Das Modell liest
 ihn wie in `BSG/Strafen.lean`: Eine Tat nach Abs 1 bekommt den höheren Rahmen bei schwerwiegender Gefahr oder bei zweiter
-Vorstrafe nach Abs 1.
+Vorstrafe nach Abs 1. Die Gefahr ist eine Wertung; § 35 Abs 2 verlangt sie für Leben und Gesundheit (§ 22 Abs 2 BSG 1999
+dagegen für Leben oder Gesundheit).
 
 ## Befunde
 
@@ -58,7 +68,11 @@ Vorstrafe nach Abs 1.
 * „innerhalb von fünf Jahren“ lässt sich als Rückschau vom Entziehungsdatum oder als Abstand zwischen den Strafen lesen.
   Wo nur die zweite Lesart zur Entziehung führt, bleibt das Ergebnis `offen` (`z3_lesarten_offen`).
 * Eine Tat nach Abs 1 bekommt den höheren Rahmen bei schwerwiegender Gefahr oder bei zweiter Vorstrafe nach Abs 1
-  (`gefahr_erhoeht`, `zweite_vorstrafe_erhoeht`); eine erste Vorstrafe reicht nicht (`erste_vorstrafe_nicht_erhoeht`).
+  (`gsg_gefahr_erhoeht`, `gsg_zweite_vorstrafe_erhoeht`); eine erste Vorstrafe reicht nicht
+  (`gsg_erste_vorstrafe_nicht_erhoeht`). Ist die Gefahr offen und gibt es höchstens eine Vorstrafe, bleibt der Rahmen offen
+  (`gsg_gefahr_offen`).
+* Eine Strafe, die vor dem 20. März 2008 datiert ist, kann nicht nach diesem Gesetz verhängt worden sein;
+  `entziehungZurZeit` gibt dann `none` (`gsg_entzug_unmoegliche_strafe`).
 
 ## Geltungsbeginn
 
@@ -91,20 +105,14 @@ durch BGBl. I Nr. 105/2016 treten am 29. April 2017 in Kraft). Die Titelliste ne
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 28, 35 GSG: Strafrahmen und Entziehung von Zertifikat und Bewilligung | `weitere_strafe_hebt_z4_nicht_auf`, `z3_lesarten_offen`
+-- Modultabelle: §§ 28, 35 GSG: Strafrahmen und Entziehung von Zertifikat und Bewilligung | `gsg_weitere_strafe_hebt_z4_nicht_auf`, `z3_lesarten_offen`
 
 namespace AustrianLawLean.GSG.Strafen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Eine Verwaltungsstrafe mit Datum und Betrag in Cent. -/
-structure Strafe where
-  /-- Tag, an dem die Strafe verhängt wurde (die Rechtskraft liegt nicht davor). -/
-  datum : Datum
-  /-- Verhängte Geldstrafe in Cent. -/
-  cent : Nat
-  deriving DecidableEq, Repr
+open AustrianLawLean.Grundlagen.Strafenfenster (Strafe imFenster abErster)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 
 /-- Höchststrafe nach § 35 Abs 1 und 3 in Cent (7 270 Euro). -/
 def rahmenAbs1 : Nat := 727000
@@ -112,30 +120,34 @@ def rahmenAbs1 : Nat := 727000
 /-- Höchststrafe nach § 35 Abs 2 in Cent (36 340 Euro). -/
 def rahmenAbs2 : Nat := 3634000
 
-/-- Der Strafrahmen für eine Tat nach § 35 Abs 1 (Lesart siehe Dateikopf): der Rahmen des Abs 2 bei schwerwiegender Gefahr oder
-bei zweiter Vorstrafe nach Abs 1, sonst der des Abs 1. -/
-def abs1Eskaliert (gefahr : Bool) (vorstrafenAbs1 : Nat) : Nat :=
-  if gefahr || 2 ≤ vorstrafenAbs1 then rahmenAbs2 else rahmenAbs1
+/-- Der Strafrahmen einer Tat. `offen` heißt: Er hängt an der Wertung der Gefahr. -/
+inductive Rahmen where
+  /-- Höchstbetrag in Cent. -/
+  | bis (cent : Nat)
+  /-- Höchstbetrag noch offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+instance : Verfeinerbar Rahmen := Verfeinerbar.flach Rahmen.offen
+
+/-- Der Strafrahmen für eine Tat nach § 35 Abs 1 (Lesart siehe Dateikopf): der Rahmen des Abs 2 bei schwerwiegender Gefahr für
+Leben und Gesundheit oder bei zweiter Vorstrafe nach Abs 1, sonst der des Abs 1. -/
+def abs1Eskaliert (gefahr : Wertung) (vorstrafenAbs1 : Nat) : Rahmen :=
+  if 2 ≤ vorstrafenAbs1 then .bis rahmenAbs2
+  else match gefahr with
+    | .ja => .bis rahmenAbs2
+    | .nein => .bis rahmenAbs1
+    | .offen => .offen
 
 /-- Der Rahmen für eine Tat nach § 35 Abs 1 samt der Erhöhung im Schlusssatz von Abs 2 (`abs1Eskaliert`) ab dem 29. April 2017
 (Titelliste); vorher `none`. `vorstrafenAbs1` zählt nur rechtskräftige, nicht getilgte Strafen (§ 55 VStG). Abs 3 (verantwortliche
 Person) ist nicht erfasst. -/
-def abs1ZurZeit (stichtag : Datum) (gefahr : Bool) (vorstrafenAbs1 : Nat) : Option Nat :=
+def abs1ZurZeit (stichtag : Datum) (gefahr : Wertung) (vorstrafenAbs1 : Nat) : Option Rahmen :=
   if Datum.le { jahr := 2017, monat := 4, tag := 29 } stichtag then some (abs1Eskaliert gefahr vorstrafenAbs1) else none
 
 /-- Der Rahmen nach § 35 Abs 2 ab dem 29. April 2017 (Titelliste); vorher `none`. -/
 def abs2ZurZeit (stichtag : Datum) : Option Nat :=
   if Datum.le { jahr := 2017, monat := 4, tag := 29 } stichtag then some rahmenAbs2 else none
-
-/-- Lesart A (Rückschau): eine Strafe zählt, wenn sie in den fünf Jahren vor dem Entziehungsdatum verhängt wurde.
-Annahme (Zählweise): der Jahrestag zählt mit. -/
-def imFenster (entziehung : Datum) (s : Strafe) : Bool :=
-  Datum.le s.datum entziehung && Datum.le entziehung (s.datum.plusJahre 5)
-
-/-- Lesart B (Abstand): die Strafen, die ab `erste` innerhalb von fünf Jahren verhängt wurden, höchstens bis zum Entziehungsdatum, das beliebig spät liegen kann. -/
-def abErster (entziehung : Datum) (erste : Strafe) (strafen : List Strafe) : List Strafe :=
-  strafen.filter fun s =>
-    Datum.le s.datum entziehung && Datum.le erste.datum s.datum && Datum.le s.datum (erste.datum.plusJahre 5)
 
 /-- § 28 Abs 1 Z 3: mindestens dreimal nach § 35 Abs 1 innerhalb von fünf Jahren. `ja`, wenn schon die Rückschau (A) es
 ergibt; `offen`, wenn nur der Abstand zwischen den Strafen (B) es ergibt; sonst `nein`. Annahme: die Liste enthält nur
@@ -154,28 +166,49 @@ def entziehungZ4 (entziehung : Datum) (abs2 : List Strafe) : Wertung :=
   else if 2 ≤ (abs2.filter fun s => Datum.le s.datum entziehung).length then .offen
   else .nein
 
-/-- Die Entziehung nach § 28 Abs 1 (Z 3 oder Z 4) ab dem 20. März 2008 (Titelliste); vorher `none`. -/
+/-- Inkrafttreten des GSG nach dem RIS (20. März 2008). -/
+def inKraft : Datum := { jahr := 2008, monat := 3, tag := 20 }
+
+/-- Die Entziehung nach § 28 Abs 1 (Z 3 oder Z 4) ab dem 20. März 2008. Ergebnis `nein` heißt nur: weder nach Z 3 noch nach
+Z 4; die Gründe der Z 1 und 2 sind nicht geprüft. `none` vor dem Inkrafttreten, oder wenn eine Strafe vor dem Inkrafttreten
+datiert ist, was unmöglich ist. -/
 def entziehungZurZeit (entziehung : Datum) (abs1 abs2 : List Strafe) : Option Wertung :=
-  if Datum.le { jahr := 2008, monat := 3, tag := 20 } entziehung then
+  if Datum.le inKraft entziehung && (abs1 ++ abs2).all (fun s => Datum.le inKraft s.datum) then
     some (Wertung.oder (entziehungZ4 entziehung abs2) (entziehungZ3 entziehung abs1))
   else none
 
 /-! ## Sätze -/
 
 /-- Ausgewiesen: Ohne schwerwiegende Gefahr und mit höchstens einer Vorstrafe nach Abs 1 bleibt es beim Rahmen des Abs 1. -/
-theorem erste_vorstrafe_nicht_erhoeht (n : Nat) (h : n < 2) : abs1Eskaliert false n = rahmenAbs1 := by
+theorem gsg_erste_vorstrafe_nicht_erhoeht (n : Nat) (h : n < 2) : abs1Eskaliert .nein n = .bis rahmenAbs1 := by
   have : ¬ 2 ≤ n := by omega
   simp [abs1Eskaliert, this]
 
 /-- Ausgewiesen: Ab zwei Vorstrafen nach Abs 1 gilt der höhere Rahmen. -/
-theorem zweite_vorstrafe_erhoeht (gefahr : Bool) (n : Nat) (h : 2 ≤ n) : abs1Eskaliert gefahr n = rahmenAbs2 := by
+theorem gsg_zweite_vorstrafe_erhoeht (gefahr : Wertung) (n : Nat) (h : 2 ≤ n) : abs1Eskaliert gefahr n = .bis rahmenAbs2 := by
   simp [abs1Eskaliert, h]
 
 /-- Ausgewiesen: Eine schwerwiegende Gefahr genügt bei jeder Zahl von Vorstrafen. -/
-theorem gefahr_erhoeht (n : Nat) : abs1Eskaliert true n = rahmenAbs2 := by
+theorem gsg_gefahr_erhoeht (n : Nat) : abs1Eskaliert .ja n = .bis rahmenAbs2 := by
   simp [abs1Eskaliert]
 
-example : abs1Eskaliert false 1 = 727000 ∧ abs1Eskaliert false 2 = 3634000 := by
+/-- Ist die Gefahr nicht beurteilt und gibt es höchstens eine Vorstrafe, ist der Rahmen offen. -/
+theorem gsg_gefahr_offen (n : Nat) (h : n < 2) : abs1Eskaliert .offen n = .offen := by
+  have : ¬ 2 ≤ n := by omega
+  simp [abs1Eskaliert, this]
+
+/-- Der Rahmen ist in der Wertung der Gefahr monoton. -/
+theorem gsg_rahmen_monoton (n : Nat) : Monoton (fun g : Wertung => abs1Eskaliert g n) := by
+  intro a a' h
+  cases h with
+  | inl h =>
+    subst h
+    by_cases h2 : 2 ≤ n
+    · exact Or.inr (by simp [abs1Eskaliert, h2])
+    · exact Or.inl (by simp [abs1Eskaliert, h2])
+  | inr h => subst h; exact Or.inr rfl
+
+example : abs1Eskaliert .nein 1 = .bis 727000 ∧ abs1Eskaliert .nein 2 = .bis 3634000 := by
   decide
 
 /-- Drei Strafen nach Abs 1 im Fenster genügen für Z 3; zwei genügen nicht (Grenze). -/
@@ -199,7 +232,7 @@ theorem z3_lesarten_offen :
   decide
 
 /-- Der Abstand zwischen den Strafen endet am fünften Jahrestag. -/
-theorem abstand_grenze :
+theorem gsg_abstand_grenze :
     entziehungZ3 { jahr := 2018, monat := 6, tag := 1 } [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2014, monat := 1, tag := 1 }, 100⟩ ] = .offen ∧
     entziehungZ3 { jahr := 2018, monat := 6, tag := 1 } [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2014, monat := 1, tag := 2 }, 100⟩ ] = .nein := by
   decide
@@ -232,7 +265,7 @@ theorem z4_eine_strafe :
 
 /-- Innenrand: Eine Strafe vom Tag der Entziehung selbst zählt mit, auch neben einer älteren Strafe (`offen`) und beim Abstand
 zwischen den Strafen. -/
-theorem strafe_am_entziehungstag :
+theorem gsg_strafe_am_entziehungstag :
     entziehungZ4 { jahr := 2020, monat := 1, tag := 1 }
         [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2020, monat := 1, tag := 1 }, 100⟩ ] = .offen ∧
     (abErster { jahr := 2020, monat := 1, tag := 1 } ⟨{ jahr := 2018, monat := 1, tag := 1 }, 100⟩
@@ -240,7 +273,7 @@ theorem strafe_am_entziehungstag :
   decide
 
 /-- Eine weitere Strafe in der Liste hebt ein `ja` nach Z 4 nie auf. -/
-theorem weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : Strafe) (l : List Strafe) (h : entziehungZ4 e l = .ja) :
+theorem gsg_weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : Strafe) (l : List Strafe) (h : entziehungZ4 e l = .ja) :
     entziehungZ4 e (s :: l) = .ja := by
   have h2 : 2 ≤ (l.filter (imFenster e)).length := by
     unfold entziehungZ4 at h
@@ -256,7 +289,7 @@ theorem weitere_strafe_hebt_z4_nicht_auf (e : Datum) (s : Strafe) (l : List Stra
 
 /-- Ab 2008: Z 3 allein führt zu `ja`, ohne Strafen ist das Ergebnis `nein`. Zwei Strafen nach Abs 1 genügen nicht: Sie zählen nur
 für Z 3, nicht für Z 4. -/
-theorem entzug_ausgaenge :
+theorem gsg_entzug_ausgaenge :
     entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2010, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩ ] [] = some .ja ∧
     entziehungZurZeit { jahr := 2018, monat := 6, tag := 1 } [ ⟨{ jahr := 2009, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2010, monat := 1, tag := 1 }, 100⟩, ⟨{ jahr := 2011, monat := 1, tag := 1 }, 100⟩ ] [] = some .offen ∧
     entziehungZurZeit { jahr := 2012, monat := 6, tag := 1 } [] [] = some .nein ∧
@@ -267,9 +300,9 @@ theorem entzug_ausgaenge :
 /-- Zeitgrenze des Strafrahmens: am 28. April 2017 nicht festgestellt, am 29. April 2017 der Rahmen von 7 270 Euro, bei zwei
 Vorstrafen der von 36 340 Euro. -/
 theorem abs1_zeitgrenze :
-    abs1ZurZeit { jahr := 2017, monat := 4, tag := 28 } false 0 = none ∧
-    abs1ZurZeit { jahr := 2017, monat := 4, tag := 29 } false 0 = some 727000 ∧
-    abs1ZurZeit { jahr := 2017, monat := 4, tag := 29 } false 2 = some 3634000 := by
+    abs1ZurZeit { jahr := 2017, monat := 4, tag := 28 } .nein 0 = none ∧
+    abs1ZurZeit { jahr := 2017, monat := 4, tag := 29 } .nein 0 = some (.bis 727000) ∧
+    abs1ZurZeit { jahr := 2017, monat := 4, tag := 29 } .nein 2 = some (.bis 3634000) := by
   decide
 
 /-- Zeitgrenze des Rahmens nach Abs 2: am 28. April 2017 nicht festgestellt, am 29. April 2017 der Rahmen von 36 340 Euro. -/
@@ -285,8 +318,16 @@ theorem entzug_zeitgrenze :
         [ ⟨{ jahr := 2008, monat := 3, tag := 20 }, 100⟩, ⟨{ jahr := 2008, monat := 3, tag := 20 }, 100⟩ ] = some .ja := by
   decide
 
-/-- Nicht-Leerheit: beide Rahmen werden ausgegeben, je nach Eingabe. -/
-example : abs1Eskaliert true 0 = rahmenAbs2 ∧ abs1Eskaliert false 0 = rahmenAbs1 := by
+/-- Eine Strafe vom 19. März 2008 kann nicht nach diesem Gesetz verhängt worden sein: keine Antwort. Eine vom 20. März 2008
+zählt. -/
+theorem gsg_entzug_unmoegliche_strafe :
+    entziehungZurZeit { jahr := 2009, monat := 1, tag := 1 } [] [ ⟨{ jahr := 2008, monat := 3, tag := 19 }, 100⟩ ] = none ∧
+    entziehungZurZeit { jahr := 2009, monat := 1, tag := 1 } [ ⟨{ jahr := 2008, monat := 3, tag := 19 }, 100⟩ ] [] = none ∧
+    entziehungZurZeit { jahr := 2009, monat := 1, tag := 1 } [] [ ⟨{ jahr := 2008, monat := 3, tag := 20 }, 100⟩ ] = some .nein := by
+  decide
+
+/-- Nicht-Leerheit: beide Rahmen und der offene Fall werden ausgegeben, je nach Eingabe. -/
+example : abs1Eskaliert .ja 0 = .bis rahmenAbs2 ∧ abs1Eskaliert .nein 0 = .bis rahmenAbs1 ∧ abs1Eskaliert .offen 0 = .offen := by
   decide
 
 end AustrianLawLean.GSG.Strafen

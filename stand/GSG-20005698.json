@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20005698",
+  "indizes": [
+    "82/02 Gesundheitsrecht allgemein"
+  ],
   "normen": [
     {
       "kurz": "GSG",
@@ -12,7 +15,11 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/GSG/Spende.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40096668"
+      ],
+      "notiz": "Vorfassung NOR40096668 (Fassung vom 1. 6. 2008) im Volltext gelesen: § 1 Abs 3 Z 1 gleichlautend (GSG/Spende.lean)."
     },
     {
       "kurz": "GSG",
@@ -38,7 +45,12 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/GSG/Spende.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40096671",
+        "NOR40143496"
+      ],
+      "notiz": "Vorfassungen NOR40096671 (1. 6. 2008) und NOR40143496 (1. 6. 2014) im Volltext gelesen: § 4 Abs 6 und 7 gleichlautend (GSG/Spende.lean)."
     },
     {
       "kurz": "GSG",

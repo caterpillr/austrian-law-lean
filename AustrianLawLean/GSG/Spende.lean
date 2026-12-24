@@ -9,11 +9,11 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0, Gewebesicherheitsgesetz (GSG), Gesetzesnummer `20005698`:
 § 1 (`NOR40107316`), § 2 (`NOR40203829`), § 4 (`NOR40203830`), § 37a (`NOR40203837`), StF BGBl. I Nr. 49/2008.
 
-Die Titelliste nennt den 20. März 2008 für § 0 und den 25. Mai 2018 für § 4;
-§ 37a Abs 1 setzt die Änderung von § 1 Abs 3 Z 1 (BGBl. I Nr. 105/2016) mit 29. April 2017 in Kraft. Frühere Fassungen dieser Paragraphen sind nicht gelesen; die Regeln gelten deshalb ab dem
-jeweiligen Datum, davor gibt `…ZurZeit` `none`.
-Für § 1 nennt die Titelliste den 16. Juli 2009, obwohl § 37a Abs 1 die Änderung seiner Z 1 mit 29. April 2017 in Kraft setzt;
-das Modell nimmt das spätere Datum und sagt über die Zeit davor nichts.
+Frühere Fassungen, im Volltext gelesen am 24. Dezember 2026: § 1 (`NOR40096668`, Fassung vom 1. Juni 2008) und § 4
+(`NOR40096671`, Fassung vom 1. Juni 2008; `NOR40143496`, Fassung vom 1. Juni 2014). § 1 Abs 3 Z 1 lautet dort und heute
+gleich, § 4 Abs 6 und 7 ebenso. Die Regeln gelten deshalb ab dem Inkrafttreten des GSG, das RIS nennt dafür den 20. März 2008;
+davor gibt `…ZurZeit` `none`. § 37a Abs 1 nennt ‚§ 1 Abs. 3 Z 1‘ unter den am 29. April 2017 in Kraft tretenden
+Änderungen (BGBl. I Nr. 105/2016); eine Änderung des Wortlauts dieser Ziffer zeigen die gelesenen Fassungen nicht.
 
 Zitate (RIS, geltende Fassung):
 * **§ 1 Abs 3 Z 1 GSG:** Dieses Bundesgesetz gilt nicht für (Z 1) „Zellen und Gewebe, die innerhalb ein und desselben
@@ -39,29 +39,36 @@ Eigentum verloren hat; deutsches Recht gilt für den Herausgabeanspruch (Rn 28, 
 kein Rechtssatz.
 Der OGH stellt in Rn 33 außerdem fest, dass das Eigentum an den Stammzellen beim Kläger verblieben ist (Vertragsauslegung im
 Einzelfall, kein Rechtssatz zum GSG). Die Entscheidung stellt zudem fest, dass das GSG 2004 noch nicht in Kraft war (Rn 31).
-Abfrage am 24. Dezember 2026 (`Justiz`, Suchworte ‚Gewebesicherheitsgesetz‘): ein Treffer, dieser. `Justiz` nach der Norm ‚GSG‘: keine
-Treffer. `Vwgh`: keine Treffer. `Vfgh`: zwei Treffer (G 8/2017, G 49/2016), die das Gesetz nur im Wortlaut des § 57b
-Arzneimittelgesetz nennen.
+Zu § 1 Abs 3 Z 1 außerdem VwGH 24. April 2019, Ra 2015/11/0113 (ECLI:AT:VWGH:2019:RA2015110113.L00), in einem Verfahren nach
+dem Ärztegesetz 1998, Rn 44: Für Zellen und Gewebe, die innerhalb desselben Eingriffs autolog verwendet werden, gilt das GSG
+nicht, »weswegen auch keine Genehmigung danach hätte erteilt werden können« (ECLI:AT:VWGH:2019:RA2015110113.L00, Fassung BGBl. I Nr. 63/2009).
+
+Suchweg am 24. Dezember 2026: Suchwort ‚Gewebesicherheitsgesetz‘ bei `Justiz`, `Vwgh`, `Vfgh`, `Lvwg` und `Bvwg`, je in den
+Rechtssätzen und in den Entscheidungstexten; `Justiz` außerdem nach der Norm ‚GSG‘ (keine Treffer). Zu § 4 Abs 6 und 7 ergab
+sich keine Entscheidung. Die VfGH-Treffer (G 8/2017, G 49/2016) nennen das GSG nur im Wortlaut des § 57b
+Arzneimittelgesetz; die BVwG-Treffer (Sperre, Bewilligung, Gebühr) enthalten nach Stichwortsuche nichts zu §§ 1 Abs 3 und 4
+und sind nicht vollständig gelesen.
 
 ## Geltungsbeginn
 
 Gelesen: § 37 (Übergang: Meldung oder Antrag binnen sechs Monaten nach Inkrafttreten für Betriebe, die zum Inkrafttreten
-schon Zellen gewinnen oder Gewebebanken betreiben), § 37a Abs 1 (die Änderung von § 1 Abs 3 Z 1 zusammen mit anderen
-Bestimmungen durch BGBl. I Nr. 105/2016 tritt am 29. April 2017 in Kraft). Das Datum des Inkrafttretens des GSG selbst steht
-nicht im Abruf; die Titelliste nennt den 20. März 2008 für § 0. Die Funktion `erfasstZurZeit` nimmt den Stichtag und
-gibt vor dem 29. April 2017 `none`; `zahlungZurZeit` vor dem 25. Mai 2018.
+schon Zellen gewinnen oder Gewebebanken betreiben) und § 37a. Eine eigene Inkrafttretensbestimmung für die Stammfassung enthält
+das GSG nicht; das Modell nimmt den 20. März 2008 (RIS). `erfasstZurZeit` und `zahlungZurZeit` geben davor `none`.
 
 ## Befunde
 
 * Eine autologe Verwendung innerhalb desselben Eingriffs fällt nicht unter das Gesetz, eine autologe Verwendung außerhalb
   desselben Eingriffs (etwa eingelagerte Stammzellen für später) fällt darunter (`eingriff_ausnahme_eng`). Der Wortlaut ist
   hier eindeutig; der OGH liest ihn ebenso (ohne Rechtssatz).
-* Ein finanzieller Gewinn für eine Spende ist nichtig, unabhängig von der Entschädigung (`gewinn_nichtig`).
+* Ein finanzieller Gewinn oder vergleichbarer Vorteil für eine Spende ist verboten; Rechtsgeschäfte, die gegen das Verbot
+  verstoßen, sind nichtig (§ 4 Abs 6). Die Angemessenheit ändert daran nichts (`gewinn_nichtig`).
 * Der Verdienstentgang und die Auslagen eines lebenden Spenders sind nicht verboten, wenn sie angemessen sind (§ 4 Abs 7).
   Schadenersatz für einen Schaden aus der Entnahme ist nach § 4 Abs 7, zweiter Teil, nicht an die Angemessenheit gebunden.
   Angemessen ist eine Wertung, die das Modell nicht festlegt: Ist sie nicht festgestellt, bleibt das Ergebnis offen
   (`angemessen_offen`). Auch bei `nein` bleibt es `offen` (Lesart): § 4 Abs 7 sagt nur, was Abs 6 nicht hindert, nicht dass
   eine unangemessene Zahlung ein Gewinn ist (`angemessen_nein_offen`).
+* `erlaubt` gibt es nur für lebende Spender und nie für einen Gewinn; ohne festgestellte Angemessenheit nur für
+  Schadenersatz (`zahlung_erlaubt_nur_lebend`).
 
 ## Nicht modelliert
 
@@ -75,13 +82,13 @@ gibt vor dem 29. April 2017 `none`; `zahlungZurZeit` vor dem 25. Mai 2018.
 * § 1 Abs 1 Satz 2 (Ausnahme für Arzneimittel, Prüfpräparate und Medizinprodukte), § 1 Abs 3 Z 2 (Blut nach § 3 BSG,
   siehe `BSG/Spende.lean`) und Z 3 (Organe): nicht modelliert; für Organe gilt das OTPG.
 * Die Zahlung an Dritte nach § 4 Abs 6: nicht modelliert; `zahlung` setzt eine Zahlung an den Spender voraus.
-* Die Fassungen der Paragraphen vor 2017 und 2018 (nicht gelesen): `…ZurZeit` gibt `none`.
+* Die Zeit vor dem 20. März 2008: `…ZurZeit` gibt `none`.
 * Der Begriff des ‚vergleichbaren Vorteils‘: eine Wertung, die der Wortlaut nicht festlegt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 Abs 3 Z 1, 4 Abs 6 und 7 GSG: autologe Verwendung, Gewinnverbot und Entschädigung | `nichtig_gdw_gewinn`
+-- Modultabelle: §§ 1 Abs 3 Z 1, 4 Abs 6 und 7 GSG: autologe Verwendung, Gewinnverbot und Entschädigung | `zahlung_erlaubt_nur_lebend`
 
 namespace AustrianLawLean.GSG.Spende
 
@@ -111,7 +118,7 @@ inductive Zweck where
 
 /-- Ergebnis für eine Zahlung nach § 4 Abs 6 und 7. `offen` ist keine Antwort ‚zulässig‘ oder ‚verboten‘. -/
 inductive Ergebnis where
-  /-- Finanzieller Gewinn oder vergleichbarer Vorteil: verboten und nichtig (§ 4 Abs 6 Satz 2). -/
+  /-- Finanzieller Gewinn oder vergleichbarer Vorteil: verboten (§ 4 Abs 6 Satz 1), Rechtsgeschäfte dagegen nichtig (Satz 2). -/
   | nichtig
   /-- Von Abs 6 nicht verboten: angemessene Entschädigung oder Schadenersatz eines lebenden Spenders (§ 4 Abs 7). -/
   | erlaubt
@@ -126,9 +133,12 @@ def erfasst : Verwendung → Bool
   | .autologAusserhalb => true
   | .allogen => true
 
-/-- Die Ausnahme des § 1 Abs 3 Z 1 in der Fassung ab dem 29. April 2017 (§ 37a Abs 1). Davor ist sie nicht gelesen: `none`. -/
+/-- Inkrafttreten des GSG nach dem RIS (20. März 2008). -/
+def inKraft : Datum := { jahr := 2008, monat := 3, tag := 20 }
+
+/-- Die Ausnahme des § 1 Abs 3 Z 1 ab dem Inkrafttreten des GSG (die Fassungen lauten gleich, Dateikopf); davor `none`. -/
 def erfasstZurZeit (stichtag : Datum) (v : Verwendung) : Option Bool :=
-  if Datum.le { jahr := 2017, monat := 4, tag := 29 } stichtag then some (erfasst v) else none
+  if Datum.le inKraft stichtag then some (erfasst v) else none
 
 /-- Das Ergebnis nach § 4 Abs 6 und 7 für eine Zahlung. `lebend` ist Pflicht: Abs 7 spricht nur von ‚lebender Spender‘.
 `angemessen` ist die Wertung der Angemessenheit (`ja`, `nein`, `offen`). Ein Gewinn ist immer nichtig, auch wenn der Zweck
@@ -148,9 +158,9 @@ def zahlung (lebend : Bool) (zweck : Zweck) (angemessen : Wertung.Wertung) : Erg
         | .offen => .offen)
     else .offen
 
-/-- Die Zahlung nach § 4 Abs 6 und 7 ab dem 25. Mai 2018 (Titelliste). Vorher: `none`. -/
+/-- Die Zahlung nach § 4 Abs 6 und 7 ab dem Inkrafttreten des GSG (die Fassungen lauten gleich, Dateikopf); davor `none`. -/
 def zahlungZurZeit (stichtag : Datum) (lebend : Bool) (zweck : Zweck) (angemessen : Wertung.Wertung) : Option Ergebnis :=
-  if Datum.le { jahr := 2018, monat := 5, tag := 25 } stichtag then some (zahlung lebend zweck angemessen) else none
+  if Datum.le inKraft stichtag then some (zahlung lebend zweck angemessen) else none
 
 /-! ## Sätze -/
 
@@ -189,10 +199,10 @@ theorem verstorben_nicht_erlaubt :
 example : zahlung true .auslagen .ja = .erlaubt ∧ zahlung true .gewinn .ja = .nichtig := by
   decide
 
-/-- Die Zeitgrenze des § 1 Abs 3 Z 1: am 28. April 2017 ist die Fassung nicht gelesen, am 29. April 2017 gilt sie. -/
+/-- Die Zeitgrenze: am 19. März 2008 ist das GSG nicht in Kraft, am 20. März 2008 gilt die Ausnahme. -/
 theorem erfasst_zeitgrenze :
-    erfasstZurZeit { jahr := 2017, monat := 4, tag := 28 } .autologInEingriff = none ∧
-    erfasstZurZeit { jahr := 2017, monat := 4, tag := 29 } .autologInEingriff = some false := by
+    erfasstZurZeit { jahr := 2008, monat := 3, tag := 19 } .autologInEingriff = none ∧
+    erfasstZurZeit { jahr := 2008, monat := 3, tag := 20 } .autologInEingriff = some false := by
   decide
 
 /-- Schadenersatz eines lebenden Spenders ist nicht an die Angemessenheit gebunden (§ 4 Abs 7, zweiter Teil). -/
@@ -205,12 +215,19 @@ theorem angemessen_nein_offen :
     zahlung true .auslagen .nein = .offen ∧ zahlung true .sonst .ja = .offen ∧ zahlung false .schaden .ja = .offen := by
   decide
 
-/-- Zeitgrenze des § 4: am 24. Mai 2018 nicht festgestellt, am 25. Mai 2018 gilt die gelesene Fassung (Gewinn `nichtig`,
-angemessene Auslagen eines lebenden Spenders `erlaubt`). -/
+/-- Zeitgrenze des § 4: am 19. März 2008 nicht festgestellt, am 20. März 2008 gilt das Verbot (Gewinn `nichtig`, angemessene
+Auslagen eines lebenden Spenders `erlaubt`). -/
 theorem zahlung_zeitgrenze :
-    zahlungZurZeit { jahr := 2018, monat := 5, tag := 24 } true .gewinn .ja = none ∧
-    zahlungZurZeit { jahr := 2018, monat := 5, tag := 25 } true .gewinn .ja = some .nichtig ∧
-    zahlungZurZeit { jahr := 2018, monat := 5, tag := 25 } true .auslagen .ja = some .erlaubt := by
+    zahlungZurZeit { jahr := 2008, monat := 3, tag := 19 } true .gewinn .ja = none ∧
+    zahlungZurZeit { jahr := 2008, monat := 3, tag := 20 } true .gewinn .ja = some .nichtig ∧
+    zahlungZurZeit { jahr := 2008, monat := 3, tag := 20 } true .auslagen .ja = some .erlaubt := by
   decide
+
+/-- `erlaubt` gibt es nur für einen lebenden Spender, nie für einen Gewinn, und ohne festgestellte Angemessenheit nur für
+Schadenersatz (§ 4 Abs 6 und 7). -/
+theorem zahlung_erlaubt_nur_lebend (lebend : Bool) (zweck : Zweck) (angemessen : Wertung.Wertung)
+    (h : zahlung lebend zweck angemessen = .erlaubt) :
+    lebend = true ∧ zweck ≠ .gewinn ∧ (angemessen ≠ .ja → zweck = .schaden) := by
+  cases lebend <;> cases zweck <;> cases angemessen <;> simp [zahlung] at h ⊢
 
 end AustrianLawLean.GSG.Spende
