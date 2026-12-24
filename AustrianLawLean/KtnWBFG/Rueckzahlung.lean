@@ -25,7 +25,7 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Geltungsbeginn
 
-`zustimmung`, `loeschung` und `nachlass` antworten für Anträge auf Förderung ab dem 1. Jänner 2018 (`Kuendigung.beginn`, § 50 Abs 6). Für die
+`zustimmung`, `loeschung` und `nachlass` antworten, wenn das Gesetz für das Vorhaben gilt (`Kuendigung.anwendbar`, § 50 Abs 6 und 7). Für die
 vorzeitige Rückzahlung von Krediten nach früherem Recht gelten die früheren Bestimmungen (§ 50 Abs 13 und 14). Die Fassung des § 46 bis
 31. Dezember 2024 nannte nur „Wohnbeihilfen“ ohne das Kärntner Wohnbeihilfegesetz; die Zahlen (25 %, sieben, zehn, fünf Jahre) sind gleich.
 
@@ -62,7 +62,7 @@ namespace AustrianLawLean.KtnWBFG.Rueckzahlung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.KtnWBFG.Kuendigung (beginn)
+open AustrianLawLean.KtnWBFG.Kuendigung (Vorhaben anwendbar)
 
 /-- Ergebnis zur Zustimmung zur Übertragung. -/
 inductive Zustimmung where
@@ -87,8 +87,8 @@ structure Uebertragung where
 /-- § 31 Abs 2 und 3.
     @key 20000312/p31/abs2
     @key 20000312/p31/abs3 -/
-def zustimmung (beantragtAm : Datum) (u : Uebertragung) : Option Zustimmung :=
-  if Datum.lt beantragtAm beginn then none
+def zustimmung (v : Vorhaben) (u : Uebertragung) : Option Zustimmung :=
+  if !anwendbar v then none
   else some <|
     if !(u.verbotEinverleibt && u.unterLebenden) || u.anteilAmMindestanteilAnPartner || u.aufteilungNachTrennung then .nichtNoetig
     else
@@ -99,8 +99,8 @@ def zustimmung (beantragtAm : Datum) (u : Uebertragung) : Option Zustimmung :=
 
 /-- § 32 Satz 1: Muss das Land der Löschung zustimmen?
     @key 20000312/p32/satz1 -/
-def loeschung (beantragtAm heute einverleibtAm : Datum) (zurueckgezahlt weitereFoerderungen : Bool) : Option Bool :=
-  if Datum.lt beantragtAm beginn then none
+def loeschung (v : Vorhaben) (heute einverleibtAm : Datum) (zurueckgezahlt weitereFoerderungen : Bool) : Option Bool :=
+  if !anwendbar v then none
   else some (Datum.lt (Datum.plusJahre einverleibtAm 8) heute && zurueckgezahlt && !weitereFoerderungen)
 
 /-- Die Tatsachen für § 46. -/
@@ -128,11 +128,16 @@ def voraussetzungen (a : Ansuchen) : Bool :=
   a.natuerlichePerson && !a.kuendigungsgrund && a.einkommenBisGrenze && !a.vermietetNachAbs4 && a.vollZugezaehlt &&
     decide (60 ≤ a.restlaufzeitMonate) && Datum.le (Datum.plusJahre a.zugesichertAm 10) a.ansuchenAm
 
-/-- § 46 Abs 1: Nachlass in Cent; `none` für Förderungen, die vor 2018 beantragt wurden, oder wenn die Voraussetzungen fehlen (der Text gibt
-    dann keinen Nachlass an).
+/-- § 46 Abs 1: Kann die Zusicherung zum Vorhaben gehören? Sie liegt nicht vor dem Antrag (Abs 6) bzw. nicht vor dem Programmjahr (Abs 7). -/
+def zusicherungMoeglich : Vorhaben → Datum → Bool
+  | .andere beantragtAm, zugesichert => Datum.le beantragtAm zugesichert
+  | .abschnitt3 _, _ => true
+
+/-- § 46 Abs 1: Nachlass in Cent; `some 0`, wenn die Voraussetzungen fehlen (der Text gibt dann keinen Nachlass an). `none`, wenn das Gesetz für das
+    Vorhaben nicht gilt oder die Eingabe unmöglich ist (Zusicherung vor dem Antrag).
     @key 20000312/p46/abs1/satz2 -/
-def nachlass (beantragtAm : Datum) (a : Ansuchen) : Option Nat :=
-  if Datum.lt beantragtAm beginn then none
+def nachlass (v : Vorhaben) (a : Ansuchen) : Option Nat :=
+  if !(anwendbar v && zusicherungMoeglich v a.zugesichertAm) then none
   else if voraussetzungen a then some (a.restschuldCent * 25 / 100 - a.beihilfenSiebenJahreCent) else some 0
 
 /-- § 46 Abs 4 und 5: Wirksam wird die Begünstigung erst mit der vollständigen Zahlung in der Frist, sonst verfällt der Nachlass.
@@ -141,7 +146,7 @@ def nachlassNachZahlung (nachlassCent : Nat) (fristEingehalten : Bool) : Nat := 
 
 /-! ## Beispiele und Sätze -/
 
-def antrag2018 : Datum := ⟨2018, 3, 5⟩
+def antrag2018 : Vorhaben := .andere ⟨2018, 3, 5⟩
 
 /-- Zusicherung am 2. Mai 2018, Ansuchen am 2. Mai 2028, Restschuld 40 000 Euro, Restlaufzeit 10 Jahre. -/
 def musterAnsuchen : Ansuchen :=
@@ -160,17 +165,20 @@ theorem vermietung_sperrt (a : Ansuchen) (h : a.vermietetNachAbs4 = true) : vora
 
 example : voraussetzungen { musterAnsuchen with vermietetNachAbs4 := true } = false := vermietung_sperrt _ rfl
 
-theorem beihilfe_frisst_nachlass (b : Datum) (a : Ansuchen) (hb : Datum.lt b beginn = false)
-    (h : a.restschuldCent * 25 / 100 ≤ a.beihilfenSiebenJahreCent) : nachlass b a = some 0 := by
+theorem beihilfe_frisst_nachlass (v : Vorhaben) (a : Ansuchen) (hv : (anwendbar v && zusicherungMoeglich v a.zugesichertAm) = true)
+    (h : a.restschuldCent * 25 / 100 ≤ a.beihilfenSiebenJahreCent) : nachlass v a = some 0 := by
   unfold nachlass
-  rw [hb]
-  simp only [Bool.false_eq_true, ite_false]
+  rw [hv]
+  simp only [Bool.not_true, Bool.false_eq_true, ite_false]
   split
   · exact congrArg some (Nat.sub_eq_zero_of_le h)
   · rfl
 
 example : nachlass antrag2018 { musterAnsuchen with beihilfenSiebenJahreCent := 1000000 } = some 0 :=
   beihilfe_frisst_nachlass _ _ (by decide) (by decide)
+
+/-- Eine Zusicherung vor dem Antrag ist unmöglich. -/
+theorem zusicherung_vor_antrag : nachlass antrag2018 { musterAnsuchen with zugesichertAm := ⟨2005, 1, 1⟩ } = none := by decide
 
 theorem fristverlust :
     nachlassNachZahlung 1000000 false = 0 ∧ nachlassNachZahlung 1000000 true = 1000000 := by decide
@@ -180,7 +188,7 @@ theorem acht_jahre :
     loeschung antrag2018 ⟨2026, 5, 3⟩ ⟨2018, 5, 2⟩ true false = some true ∧
     loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true true = some false ∧
     loeschung antrag2018 ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ false false = some false ∧
-    loeschung ⟨2017, 6, 1⟩ ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true false = none := by decide
+    loeschung (.andere ⟨2017, 6, 1⟩) ⟨2027, 1, 1⟩ ⟨2018, 5, 2⟩ true false = none := by decide
 
 def musterUebertragung : Uebertragung :=
   { verbotEinverleibt := true, unterLebenden := true, anteilAmMindestanteilAnPartner := false, aufteilungNachTrennung := false,

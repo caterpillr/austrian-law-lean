@@ -10,6 +10,7 @@ Fassung: RIS, Landesrecht Tirol, Wohnbauförderungsgesetz 1991 (Gesetzesnummer 2
 
 Zitate (wörtlich, Auszüge in „…“):
 * **§ 9 Abs 4 (Auszug):** „wobei die Laufzeit mindestens 20 Jahre zu betragen hat. Die Verzinsung darf einen jährlichen Zinssatz von 6 v. H. nicht übersteigen.“
+  Eine Aussetzung der Tilgung oder der Tilgung und Verzinsung ist nur „auf die Dauer von höchstens fünfzehn Jahren ab der Zuzählung“ möglich.
 * **§ 25 Abs 2:** „Ist das Veräußerungsverbot einverleibt, so kann das Eigentum an der Liegenschaft oder das Baurecht durch Rechtsgeschäft unter
   Lebenden nur mit schriftlicher Zustimmung des Landes Tirol übertragen werden. Die Zustimmung ist zu erteilen, wenn der Erwerber eine
   begünstigte Person und österreichischer Staatsbürger oder nach § 17a österreichischen Staatsbürgern gleichgestellt ist und wenn vom Erwerber
@@ -53,12 +54,15 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
 * **§ 25 Abs 2 nennt die Zustimmungspflicht nur, wenn die Voraussetzungen erfüllt sind.** Fehlt eine, sagt der Text nicht, dass sie zu verweigern
   ist; das Modell antwortet `Zustimmung.nichtGeregelt`.
 * **§ 25 Abs 5 Satz 2** nennt die Zuschüsse nicht. Laufen noch Zuschüsse, ist offen, ob auch die frühere Löschung sie voraussetzt.
-* **§ 25 Abs 3 lit a** ist im Wortlaut unvollständig („der Anteil am Mindestanteil an den Ehegatten“, ohne Zeitwort); das Modell liest sie als
-  Übertragung von höchstens der Hälfte der Einheit an den österreichischen oder gleichgestellten Ehegatten oder eingetragenen Partner.
+* **§ 25 Abs 3 lit a** nennt zwei Fälle: den Anteil am Mindestanteil an Ehegatten oder Partner „oder sonst insgesamt nicht mehr als die Hälfte der
+  jeweiligen Einheit“; „insgesamt“ rechnet frühere Übertragungen mit. Das Modell verlangt für beide den österreichischen oder gleichgestellten Partner.
+* **§ 26 Abs 2 „Bei sonstigen Vorhaben“** kann alle anderen Vorhaben oder die des 3. Abschnitts (§ 15, ‚Förderung sonstiger Vorhaben‘) meinen; für
+  Vergrößerungen und Erwerbe von Wohnhäusern und Wohnheimen gibt das Modell daher `none`.
 
 ## Befunde
 
-* **Ein Eigenheim in nicht verdichteter Bauweise wird ohne Wartezeit lastenfrei** (`loeschung_ohne_wartezeit`), andere Objekte erst nach acht Jahren.
+* **Beim Eigenheim in nicht verdichteter Bauweise und bei Wohnungen mit einem Kredit höchstens in dessen Höhe fällt das Veräußerungsverbot ohne
+  Wartezeit** (`loeschung_ohne_wartezeit`), sonst erst nach acht Jahren.
 * **Die vorzeitige begünstigte Rückzahlung sperrt die Löschung fünf Jahre lang**, auch beim Eigenheim, das sonst nach Rückzahlung sofort frei wäre
   (`beguenstigt_sperrt_fuenf_jahre`); § 25 Abs 5 Satz 2 und § 33 Abs 2 Satz 2 stehen nebeneinander, das Modell lässt die Sperre vorgehen
   (Lesart: „darf erst“ ist die engere Regel).
@@ -83,10 +87,10 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende kalender2026)
 open AustrianLawLean.TirWFG.Kuendigung (Recht fassung23)
 
-/-- § 9 Abs 4: Halten die Kreditbedingungen die Grenzen ein? Laufzeit in Monaten, Zinssatz in Zehntelprozent (60 = 6 v. H.).
+/-- § 9 Abs 4: Halten Laufzeit (Monate), Zinssatz (Zehntelprozent, 60 = 6 v. H.) und Aussetzung (Monate ab Zuzählung) die Grenzen ein?
     @key 20000205/p9/abs4 -/
-def kreditbedingungenZulaessig (laufzeitMonate zinsZehntelProzent : Nat) : Bool :=
-  decide (240 ≤ laufzeitMonate) && decide (zinsZehntelProzent ≤ 60)
+def kreditbedingungenZulaessig (laufzeitMonate zinsZehntelProzent aussetzungMonate : Nat) : Bool :=
+  decide (240 ≤ laufzeitMonate) && decide (zinsZehntelProzent ≤ 60) && decide (aussetzungMonate ≤ 180)
 
 /-- Die Übertragung einer Liegenschaft oder eines Baurechts durch den Eigentümer. -/
 structure Uebertragung where
@@ -96,10 +100,15 @@ structure Uebertragung where
   unterLebenden : Bool
   /-- Abs 3 lit a: an den Ehegatten oder eingetragenen Partner, der österreichischer oder gleichgestellter Staatsbürger ist. -/
   anGleichgestelltenPartner : Bool
-  /-- Anteil der übertragenen Einheit in Prozent (höchstens 100). -/
-  anteilProzent : Nat
+  /-- Abs 3 lit a: nur der Anteil am Mindestanteil. -/
+  anteilAmMindestanteil : Bool
+  /-- Abs 3 lit a: insgesamt an den Partner übertragener Teil der Einheit, als Bruch `zaehler / nenner`. -/
+  insgesamtZaehler : Nat
+  insgesamtNenner : Nat
   /-- Abs 3 lit b: Aufteilung bei Scheidung, Aufhebung oder Nichtigerklärung an den früheren Ehegatten oder Partner. -/
   aufteilungNachTrennung : Bool
+  /-- Abs 3 lit b erfasst nur „eine Eigentumswohnung oder ein Eigenheim“. -/
+  eigentumswohnungOderEigenheim : Bool
   /-- Abs 2: Erwerber ist begünstigte Person (§ 18). -/
   erwerberBeguenstigt : Wertung
   /-- Abs 2: Erwerber ist österreichischer Staatsbürger oder gleichgestellt (§ 17a). -/
@@ -122,7 +131,8 @@ inductive Zustimmung where
 /-- § 25 Abs 3: Ausnahmen von der Zustimmung.
     @key 20000205/p25/abs3 -/
 def ausgenommen (u : Uebertragung) : Bool :=
-  (u.anGleichgestelltenPartner && decide (u.anteilProzent ≤ 50)) || u.aufteilungNachTrennung
+  (u.anGleichgestelltenPartner && (u.anteilAmMindestanteil || decide (2 * u.insgesamtZaehler ≤ u.insgesamtNenner))) ||
+    (u.aufteilungNachTrennung && u.eigentumswohnungOderEigenheim)
 
 /-- § 25 Abs 2 und 3: Zustimmung zur Übertragung. Die Regeln gelten nach § 45 Abs 9 auch für frühere Förderungen. `none` für Tage vor dem
     1. Jänner 2021.
@@ -164,11 +174,13 @@ def abs5 (heute : Datum) (l : Loeschung) : Wertung :=
   else if l.wieEigenheim then (if l.zuschuesseLaufen then .offen else .ja)
   else .nein
 
-/-- § 25 Abs 5 mit § 33 Abs 2: Hat der Eigentümer zum Tag `heute` Anspruch auf die Einwilligung zur Löschung? `none` vor dem 1. Jänner 2021 und bei
-    früherer Förderung (§ 45 Abs 9 nennt Abs 5 nicht).
+/-- § 25 Abs 5 mit § 33 Abs 2: Hat der Eigentümer zum Tag `heute` Anspruch auf die Einwilligung zur Löschung? Bei früherer Förderung gilt Abs 5 nicht
+    (§ 45 Abs 9), die Sperre des § 33 Abs 2 aber schon (§ 33 Abs 1 nennt die früheren Kredite): dann steht nur das `nein` fest, sonst `none`. Für
+    Förderungen nach dem TWFG 1991 `none` vor dem 1. Jänner 2021.
     @key 20000205/p25/abs5 -/
 def loeschungsAnspruch (recht : Recht) (heute : Datum) (l : Loeschung) : Option Wertung :=
-  if recht = .frueher then none
+  if recht = .frueher then
+    if !Datum.lt heute Kuendigung.fassung24 && !sperreAbgelaufen heute l then some .nein else none
   else if Datum.lt heute fassung23 then none
   else some (if sperreAbgelaufen heute l then abs5 heute l else .nein)
 
@@ -186,24 +198,28 @@ inductive Unterlage where
 inductive Vorhaben where
   /-- Errichtung, Erwerb oder Vergrößerung von Eigenheimen und Wohnungen. -/
   | eigenheimOderWohnung
-  /-- Errichtung oder Vergrößerung von Wohnhäusern und Wohnheimen und Ähnliches, mit Baukosten. -/
-  | wohnhaus
-  /-- Sonstige Vorhaben. -/
+  /-- Errichtung von Wohnhäusern und Wohnheimen. -/
+  | wohnhausErrichtung
+  /-- Erwerb oder Vergrößerung von Wohnhäusern und Wohnheimen (auch 3. Abschnitt, § 15). -/
+  | wohnhausErwerbOderVergroesserung
+  /-- Vorhaben ohne Bau und ohne Erwerb (etwa Forschung). -/
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 1 und 2: die Unterlage. Bei natürlichen Personen tritt bei Eigenheim und Wohnung der Bezugsnachweis an die Stelle der Endabrechnung.
-    Lesart: Juristische Personen liefern auch dafür die Endabrechnung.
+/-- § 26 Abs 1 und 2: die Unterlage; `none`, wo offen ist, was „sonstige Vorhaben“ sind. Bei natürlichen Personen tritt bei Eigenheim und Wohnung
+    der Bezugsnachweis an die Stelle der Endabrechnung. Lesart: Juristische Personen liefern auch dafür die Endabrechnung.
     @key 20000205/p26/abs2 -/
-def unterlage (natuerlichePerson : Bool) : Vorhaben → Unterlage
-  | .eigenheimOderWohnung => if natuerlichePerson then .bezugsnachweis else .endabrechnung
-  | .wohnhaus => .endabrechnung
-  | .sonstiges => .abschlussbericht
+def unterlage (natuerlichePerson : Bool) : Vorhaben → Option Unterlage
+  | .eigenheimOderWohnung => some (if natuerlichePerson then .bezugsnachweis else .endabrechnung)
+  | .wohnhausErrichtung => some .endabrechnung
+  | .wohnhausErwerbOderVergroesserung => none
+  | .sonstiges => some .abschlussbericht
 
-/-- § 26 Abs 1: Ende der Höchstfrist von 18 Monaten ab der Vollendung. Lesart: Das Ende verschiebt sich nach der Zivilrechtsregel.
+/-- § 26 Abs 1: Ende der Höchstfrist von 18 Monaten ab der Vollendung. Ob sich ein Ende am Wochenende verschiebt, ist offen.
     @key 20000205/p26/abs1 -/
 def endabrechnungsEnde (k : Fristkalender) (vollendetAm : Datum) : Ende :=
-  Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate vollendetAm 18))
+  let tag := Datum.toTag (Datum.plusMonate vollendetAm 18)
+  Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
 
 /-- § 33 Abs 1: Obergrenze des Nachlasses in Cent. `none` unter zehn Jahren (dort nennt der Text keinen Höchstsatz) und vor dem 1. Juli 2012.
     @key 20000205/p33/abs1 -/
@@ -221,12 +237,13 @@ def nachlassZuBeruecksichtigen (nachlassGewaehrtAm ansuchenAm : Datum) (gemeinde
 /-! ## Beispiele und Sätze -/
 
 theorem kredit_grenzen :
-    kreditbedingungenZulaessig 240 60 = true ∧ kreditbedingungenZulaessig 239 60 = false ∧ kreditbedingungenZulaessig 240 61 = false := by
-  decide
+    kreditbedingungenZulaessig 240 60 180 = true ∧ kreditbedingungenZulaessig 239 60 0 = false ∧ kreditbedingungenZulaessig 240 61 0 = false ∧
+    kreditbedingungenZulaessig 240 60 181 = false := by decide
 
 /-- Muster: Verkauf an fremde Person, begünstigt, Staatsbürger, Tilgung erwartet. -/
 def musterVerkauf : Uebertragung :=
-  { verbotEinverleibt := true, unterLebenden := true, anGleichgestelltenPartner := false, anteilProzent := 100, aufteilungNachTrennung := false,
+  { verbotEinverleibt := true, unterLebenden := true, anGleichgestelltenPartner := false, anteilAmMindestanteil := false, insgesamtZaehler := 1, insgesamtNenner := 1,
+    aufteilungNachTrennung := false, eigentumswohnungOderEigenheim := true,
     erwerberBeguenstigt := .ja, erwerberStaatsbuerger := .ja, tilgungErwartet := .ja }
 
 def heute2026 : Datum := ⟨2026, 11, 2⟩
@@ -240,10 +257,13 @@ theorem zustimmung_beispiele :
     zustimmung heute2026 { musterVerkauf with aufteilungNachTrennung := true } = some .nichtNoetig ∧
     zustimmung ⟨2020, 12, 31⟩ musterVerkauf = none := by decide
 
-/-- An den gleichgestellten Partner: bis zur Hälfte ohne Zustimmung, darüber nicht. -/
+/-- An den gleichgestellten Partner: insgesamt bis zur Hälfte oder der Anteil am Mindestanteil ohne Zustimmung, darüber nicht. -/
 theorem partner_haelfte :
-    zustimmung heute2026 { musterVerkauf with anGleichgestelltenPartner := true, anteilProzent := 50 } = some .nichtNoetig ∧
-    zustimmung heute2026 { musterVerkauf with anGleichgestelltenPartner := true, anteilProzent := 51 } = some .zuErteilen := by decide
+    zustimmung heute2026 { musterVerkauf with anGleichgestelltenPartner := true, insgesamtNenner := 2 } = some .nichtNoetig ∧
+    zustimmung heute2026 { musterVerkauf with anGleichgestelltenPartner := true, insgesamtZaehler := 504, insgesamtNenner := 1000 } =
+      some .zuErteilen ∧
+    zustimmung heute2026 { musterVerkauf with anGleichgestelltenPartner := true, anteilAmMindestanteil := true } = some .nichtNoetig ∧
+    zustimmung heute2026 { musterVerkauf with aufteilungNachTrennung := true, eigentumswohnungOderEigenheim := false } = some .zuErteilen := by decide
 
 /-- Ausgenommene Übertragungen brauchen für jede Wertung keine Zustimmung. -/
 theorem ausgenommen_braucht_keine (u : Uebertragung) (heute : Datum) (h : Datum.lt heute fassung23 = false) (ha : ausgenommen u = true) :
@@ -261,6 +281,7 @@ theorem acht_jahre :
     loeschungsAnspruch .twfg1991 ⟨2026, 3, 2⟩ musterLoeschung = some .nein ∧
     loeschungsAnspruch .twfg1991 ⟨2026, 3, 3⟩ musterLoeschung = some .ja ∧
     loeschungsAnspruch .frueher heute2026 musterLoeschung = none ∧
+    loeschungsAnspruch .frueher heute2026 { musterLoeschung with beguenstigtZurueckgezahltAm := some ⟨2025, 1, 1⟩ } = some .nein ∧
     loeschungsAnspruch .twfg1991 heute2026 { musterLoeschung with zurueckgezahlt := false } = some .nein ∧
     loeschungsAnspruch .twfg1991 heute2026 { musterLoeschung with zuschuesseLaufen := true } = some .nein := by decide
 
@@ -286,8 +307,9 @@ example : loeschungsAnspruch .twfg1991 heute2026 { musterLoeschung with beguenst
   sperre_geht_vor _ _ (by decide) (by decide)
 
 theorem unterlagen :
-    unterlage true .eigenheimOderWohnung = .bezugsnachweis ∧ unterlage false .eigenheimOderWohnung = .endabrechnung ∧
-    unterlage true .wohnhaus = .endabrechnung ∧ unterlage true .sonstiges = .abschlussbericht := by decide
+    unterlage true .eigenheimOderWohnung = some .bezugsnachweis ∧ unterlage false .eigenheimOderWohnung = some .endabrechnung ∧
+    unterlage true .wohnhausErrichtung = some .endabrechnung ∧ unterlage true .wohnhausErwerbOderVergroesserung = none ∧
+    unterlage true .sonstiges = some .abschlussbericht := by decide
 
 /-- Vollendung am 15. Jänner 2025: 18 Monate enden am 15. Juli 2026; am 15. Juli noch rechtzeitig, am 16. nicht. -/
 theorem endabrechnung_18_monate :

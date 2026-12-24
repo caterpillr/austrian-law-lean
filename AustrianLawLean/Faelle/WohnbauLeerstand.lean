@@ -30,10 +30,10 @@ def heute : Datum := ⟨2026, 11, 2⟩
 
 /-- Unter den Annahmen (vorübergehend, zwingend beruflich, 48 Monate) gibt nur Kärnten den Kündigungsgrund. -/
 theorem drei_laender :
-    AustrianLawLean.TirWFG.Kuendigung.kuendigungsPflicht kalender2026 .twfg1991 heute .nein (.leerstand true false false true .nein)
+    AustrianLawLean.TirWFG.Kuendigung.kuendigungsPflicht kalender2026 .twfg1991 heute .nein (.leerstand .ja false false .ja .nein)
       = some .keinGrund ∧
-    AustrianLawLean.VbgWBFG.Rueckforderung.kreditklausel kalender2026 vertrag heute (.leerstand true false) = some .keine ∧
-    AustrianLawLean.KtnWBFG.Kuendigung.kuendigungsKlausel vertrag (.nichtbenuetzung false false (.berufOderUnterricht 48))
+    AustrianLawLean.VbgWBFG.Rueckforderung.kreditklausel kalender2026 vertrag heute (.leerstand .ja false) = some .keine ∧
+    AustrianLawLean.KtnWBFG.Kuendigung.kuendigungsKlausel (.andere vertrag) (.nichtbenuetzung false false (.berufOderUnterricht 48))
       = some .kuendigung := by decide
 
 end AustrianLawLean.Faelle.WohnbauLeerstand

@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 # Tiroler Wohnbauförderungsgesetz 1991: Kündigung, Fälligstellung, Einstellung der Zuschüsse (§§ 23, 24, 45 TWFG 1991)
 
 Fassung: RIS, Landesrecht Tirol, Wohnbauförderungsgesetz 1991 (Gesetzesnummer 20000205), Fassung vom 24. Dezember 2026:
-§ 23 (`LTI40045115`, in Kraft seit 1. Jänner 2021), § 24 (`LTI40033771`, seit 1. Juli 2012), § 45 (`LTI40040209`).
+§ 18 (`LTI40033766`), § 23 (`LTI40045115`, in Kraft seit 1. Jänner 2021), § 24 (`LTI40033771`, seit 1. Juli 2012), § 45 (`LTI40040209`).
 Frühere Fassung des § 23 (`LTI40043300`, gelesen mit Stichtag 31. Dezember 2020). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zitate (wörtlich, Auszüge in „…“):
@@ -27,10 +27,10 @@ Zitate (wörtlich, Auszüge in „…“):
 
 ## Geltungsbeginn
 
-Die Funktionen zur Kündigung (§ 23 Abs 1, 2, 5) nehmen den Tag, an dem der Grund eintritt, als `stichtag` und antworten vor dem
-1. Jänner 2021 mit `none`: § 23 Abs 2 lit h lautete damals nur „der Förderungswerber Wohnungen an nicht begünstigte Personen überläßt“, ohne
-Androhung und Sechsmonatsfrist. § 24 gilt in dieser Fassung seit 1. Juli 2012. Für Förderungen nach den früheren Gesetzen (`Recht.frueher`)
-sagt das Modell zu § 23 Abs 1 und 2 nichts (§ 45 Abs 9 nennt sie nicht), zu Abs 4 bis 6 gelten die neuen Regeln.
+Die Funktionen zur Kündigung (§ 23 Abs 1, 2, 5) nehmen den Tag der Beurteilung (`heute`) und antworten vor dem 1. Jänner 2021 mit `none`:
+§ 23 Abs 2 lit h lautete damals nur „der Förderungswerber Wohnungen an nicht begünstigte Personen überläßt“, ohne Androhung und
+Sechsmonatsfrist. § 24 gilt in dieser Fassung seit 1. Juli 2012. Für Förderungen nach den früheren Gesetzen (`Recht.frueher`) sagt das Modell zu
+§ 23 Abs 1 und 2 und zu § 24 nichts (§ 45 Abs 9 nennt sie nicht), zu § 23 Abs 4 bis 6 gelten die neuen Regeln.
 
 ## Rechtsprechung
 
@@ -43,9 +43,11 @@ Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungs
 
 * **Die Gründe des Abs 1 und 2 sind eine Pflicht** („ist … zu kündigen“), Abs 5 eine Befugnis („kann“), Abs 6 eine Befugnis, davon abzusehen.
 * **„innerhalb von sechs Monaten ab der Androhung“** (Abs 2 lit c und h): Die Frist endet nach Monaten (§ 902 Abs 2 ABGB, analog), ein Ende auf
-  Samstag, Sonntag oder Feiertag verschiebt sich nach der Zivilrechtsregel (`Regel.zivilrecht`); ist die Notifikation des Karfreitags offen, kann
-  das Ergebnis `offen` sein. Ob die Zivilrechtsregel für diese Frist gilt, sagt der Text nicht.
+  Samstag, Sonntag oder Feiertag verschiebt sich nach der Zivilrechtsregel (`Regel.zivilrecht`) oder nicht; der Text sagt dazu nichts, daher ist
+  das Ergebnis zwischen dem rechnerischen und dem verschobenen Tag `offen`.
 * **Die Aufzählung in Abs 2 lit a** („sonstigen wichtigen Gründen“) ist offen: Ob ein Grund wichtig ist, gibt der Aufrufer als Wertung an.
+* **Abs 2 lit c mit § 18 Abs 3:** Die bisherige Wohnung ist „binnen sechs Monaten nach dem Bezug der geförderten Wohnung aufzugeben“; vorher
+  besteht kein Grund. Die Ausnahmen („insbesondere“ beruflicher Bedarf, volljährige Verwandte) sind eine Wertung.
 * **Abs 2 lit c:** Die Androhung und die Sechsmonatsfrist stehen nur beim Satzteil „bei Mietwohnungen“; bei Eigentum gilt die Kündigung
   ohne sie.
 * **Abs 6:** Ist die Gefährdung nicht entschieden, ist offen, ob das Land absehen darf.
@@ -53,10 +55,12 @@ Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungs
 ## Befunde
 
 * **Ein Mieter kann die Kündigung bei der Vorwohnung abwenden, ein Eigentümer nicht** (`vorwohnung_eigentum`, `vorwohnung_miete_gekuendigt`):
-  Nur bei Mietwohnungen verlangt § 23 Abs 2 lit c eine schriftliche Androhung und sechs Monate.
+  Nur bei Mietwohnungen verlangt § 23 Abs 2 lit c eine schriftliche Androhung und sechs Monate; für beide gilt zuerst die Frist des § 18 Abs 3
+  samt Ausnahmen.
 * **Die Überlassung an nicht Begünstigte führt erst nach Androhung und sechs Monaten zur Kündigung** (`nichtBeguenstigt_ohne_androhung`), seit
   2021; vorher gibt das Modell keine Antwort (`nichtBeguenstigt_alt`).
-* **Die Insolvenz führt nicht zur Kündigung, sondern zur Fälligstellung, die das Land unterlassen darf** (`insolvenz_keine_pflicht`).
+* **Die Insolvenz führt nicht zur Kündigung, sondern zur Befugnis der Fälligstellung** (`insolvenz_keine_pflicht`), von der das Land bei Gefährdung
+  schutzwürdiger Interessen absehen darf (`absehen_von_faelligstellung`).
 
 ## Nicht modelliert
 
@@ -64,6 +68,7 @@ Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungs
   lit c Z 3): Berechnungsschlüssel und Zinssatz stehen in anderen Bestimmungen.
 * § 24 Abs 2 (Einstellung spätestens mit der Tilgung des bezuschussten Kredits) ist als `spaetestensEinzustellen` abgebildet, die Rückforderung der
   Höhe nach nicht.
+* Ob ein vor 2021 eingetretener Grund nach der damaligen Fassung zu beurteilen ist (Übergang nicht geregelt gefunden).
 * Wer „nahestehende Person“ ist (§ 2) und ob eine Person begünstigt ist (§ 18): Tatsachen des Aufrufers. Die Wohnung in Abs 2 lit a ist als
   nicht benützt vorausgesetzt.
 * Die Fassung des § 23 vor 2021 und die Regeln der früheren Förderungsgesetze (§ 45 Abs 1 bis 4).
@@ -110,15 +115,16 @@ inductive Grund where
   /-- Abs 1 lit g: Recht am geförderten Objekt verloren. -/
   | rechtVerloren
   /-- Abs 2 lit a: die zur Eigennutzung bestimmte Wohnung wird nicht von Eigentümer oder Nahestehenden bewohnt. `krankheitOderKur`,
-      `unterricht` und `beruf` sind die genannten Gründe vorübergehender Abwesenheit, `sonstWichtig` die offene Klausel. -/
-  | leerstand (voruebergehend krankheitOderKur unterricht zwingenderBeruf : Bool) (sonstWichtig : Wertung)
+      `unterricht` und `zwingenderBeruf` sind die genannten Gründe vorübergehender Abwesenheit, `sonstWichtig` die offene Klausel. -/
+  | leerstand (voruebergehend : Wertung) (krankheitOderKur unterricht : Bool) (zwingenderBeruf sonstWichtig : Wertung)
   /-- Abs 2 lit b: Geschäftsräume werden nicht regelmäßig geschäftlich verwendet. -/
   | geschaeftsraeumeUngenutzt
-  /-- Abs 2 lit c: Recht an der bisherigen Wohnung nicht aufgegeben (entgegen § 18 Abs 3). `androhung`: Tag der schriftlichen Androhung;
-      `aufgegeben`: Tag, an dem der Mieter das Recht aufgab; `vermieterKuendigt`: Tag, an dem der Förderungswerber das Mietverhältnis kündigte. -/
-  | vorwohnung (mietwohnung : Bool) (androhung aufgegeben vermieterKuendigt : Option Datum)
-  /-- Abs 2 lit d: Anträge zur Einverleibung des Eigentums nicht binnen sechs Monaten gestellt. -/
-  | eigentumsantrag (voraussetzungenAm : Datum) (antragAm : Option Datum)
+  /-- Abs 2 lit c: Recht an der bisherigen Wohnung nicht aufgegeben (entgegen § 18 Abs 3). `bezugAm`: Bezug der geförderten Wohnung;
+      `ausnahme`: eine Ausnahme des § 18 Abs 3 Satz 2 liegt vor; `androhung`: Tag der schriftlichen Androhung; `aufgegeben`: Tag, an dem das Recht
+      aufgegeben wurde; `vermieterKuendigt`: Tag, an dem der Förderungswerber das Mietverhältnis kündigte. -/
+  | vorwohnung (mietwohnung : Bool) (bezugAm : Datum) (ausnahme : Wertung) (androhung aufgegeben vermieterKuendigt : Option Datum)
+  /-- Abs 2 lit d: Anträge nicht binnen sechs Monaten gestellt und Urkunden nicht errichtet. `erledigtAm`: Tag, an dem beides geschehen war. -/
+  | eigentumsantrag (voraussetzungenAm : Datum) (erledigtAm : Option Datum)
   /-- Abs 2 lit e: der künftige Eigentümer unterfertigt die Urkunden ohne wichtigen Grund nicht. -/
   | urkundeNichtUnterfertigt (wichtigerGrund : Wertung)
   /-- Abs 2 lit f: Räume nicht binnen sechs Monaten nach Benützungsbewilligung oder Räumung in Benützung genommen. `erstreckt`: die Frist
@@ -141,8 +147,10 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ende der sechsmonatigen Frist ab `t`, nach der Zivilrechtsregel (Lesart, siehe Kopf). -/
-def sechsMonate (k : Fristkalender) (t : Datum) : Ende := Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate t 6))
+/-- Ende der sechsmonatigen Frist ab `t`, zwischen rechnerischem und nach der Zivilrechtsregel verschobenem Tag (siehe Kopf). -/
+def sechsMonate (k : Fristkalender) (t : Datum) : Ende :=
+  let tag := Datum.toTag (Datum.plusMonate t 6)
+  Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
 
 /-- Ist zum Tag `heute` die Sechsmonatsfrist ab `beginn` abgelaufen? `ja` erst nach dem spätesten möglichen letzten Tag. -/
 def abgelaufen (k : Fristkalender) (beginn heute : Datum) : Wertung :=
@@ -176,23 +184,27 @@ def tatbestand (k : Fristkalender) (heute : Datum) : Grund → Folge
   | .brandschutzversicherung => .kuendigen
   | .rechtVerloren => .kuendigen
   | .leerstand vor krank unter beruf sonst =>
-      ausWertung (Wertung.nicht (Wertung.und (Wertung.ofBool vor) (Wertung.oder (Wertung.ofBool (krank || unter || beruf)) sonst)))
+      ausWertung (Wertung.nicht (Wertung.und vor (Wertung.oder (Wertung.ofBool (krank || unter)) (Wertung.oder beruf sonst))))
   | .geschaeftsraeumeUngenutzt => .kuendigen
-  | .vorwohnung miete androhung aufgegeben gekuendigt =>
+  | .vorwohnung miete bezug ausnahme androhung aufgegeben gekuendigt =>
+      -- § 18 Abs 3: erst nach sechs Monaten ab Bezug und ohne Ausnahme liegt ein Behalten „entgegen den Bestimmungen“ vor.
+      let entgegen := Wertung.und (Wertung.nicht ausnahme) (abgelaufen k bezug heute)
       if miete then
         match androhung with
         | none => .keinGrund
-        | some a => nachAndrohung k androhung (Wertung.oder (innerhalb k a aufgegeben) (innerhalb k a gekuendigt)) heute
-      else ausWertung (Wertung.ofBool aufgegeben.isNone)
+        | some a => ausWertung (Wertung.und entgegen
+            (Wertung.und (Wertung.nicht (Wertung.oder (innerhalb k a aufgegeben) (innerhalb k a gekuendigt))) (abgelaufen k a heute)))
+      else ausWertung (Wertung.und entgegen (Wertung.ofBool ((aufgegeben.map (fun d => Datum.lt heute d)).getD true)))
   | .eigentumsantrag vAm antrag =>
       ausWertung (Wertung.und (Wertung.nicht (innerhalb k vAm antrag)) (abgelaufen k vAm heute))
   | .urkundeNichtUnterfertigt wichtig => ausWertung (Wertung.nicht wichtig)
   | .nichtBezogen ab bezogen erstreckt =>
+      let gesetzlich := Wertung.und (Wertung.nicht (innerhalb k ab bezogen)) (abgelaufen k ab heute)
       match erstreckt with
-      | none => ausWertung (Wertung.und (Wertung.nicht (innerhalb k ab bezogen)) (abgelaufen k ab heute))
+      | none => ausWertung gesetzlich
       | some bis =>
-          ausWertung (Wertung.ofBool (decide (Datum.toTag bis < Datum.toTag heute) &&
-            (bezogen.map (fun b => decide (Datum.toTag bis < Datum.toTag b))).getD true))
+          ausWertung (Wertung.und gesetzlich (Wertung.ofBool (decide (Datum.toTag bis < Datum.toTag heute) &&
+            (bezogen.map (fun b => decide (Datum.toTag bis < Datum.toTag b))).getD true)))
   | .mietzins => .kuendigen
   | .nichtBeguenstigt androhung gekuendigt =>
       match androhung with
@@ -249,10 +261,17 @@ inductive Zuschussgrund where
   /-- lit e: Wohnungen ohne Zustimmung umgewandelt oder widmungswidrig verwendet. -/
   | umwandlung (zustimmung : Bool)
 
-/-- § 24 Abs 1: Sind die Zuschüsse einzustellen (und ab Eintritt des Grundes zurückzufordern)? `none` vor dem 1. Juli 2012.
+/-- § 23 Abs 6: Darf von der Fälligstellung abgesehen werden? Nur bei Abs 5 lit b.
+    @key 20000205/p23/abs6 -/
+def faelligstellungAbsehen (g : Sofortgrund) (schutzGefaehrdet : Wertung) : Wertung :=
+  if g = .insolvenz then schutzGefaehrdet else .nein
+
+/-- § 24 Abs 1: Sind die Zuschüsse einzustellen (und ab Eintritt des Grundes zurückzufordern)? `none` vor dem 1. Juli 2012 und bei früherer
+    Förderung (§ 45 Abs 9 nennt § 24 nicht).
     @key 20000205/p24/abs1 -/
-def zuschussEinzustellen (heute : Datum) (g : Zuschussgrund) : Option Bool :=
-  if Datum.lt heute fassung24 then none
+def zuschussEinzustellen (recht : Recht) (heute : Datum) (g : Zuschussgrund) : Option Bool :=
+  if recht = .frueher then none
+  else if Datum.lt heute fassung24 then none
   else some <| match g with
     | .zweckwidrigOderGekuendigt => true
     | .auflagen => true
@@ -260,9 +279,11 @@ def zuschussEinzustellen (heute : Datum) (g : Zuschussgrund) : Option Bool :=
     | .erhaltung => true
     | .umwandlung zustimmung => !zustimmung
 
-/-- § 24 Abs 2: Die Zuschüsse sind spätestens mit der Tilgung des bezuschussten Kredits einzustellen.
+/-- § 24 Abs 2: Müssen die Zuschüsse jedenfalls eingestellt sein? Nach Tilgung des bezuschussten Kredits ja; davor sagt Abs 2 nichts (`none`).
     @key 20000205/p24/abs2 -/
-def spaetestensEinzustellen (kreditGetilgt : Bool) : Bool := kreditGetilgt
+def spaetestensEinzustellen : Bool → Option Bool
+  | true => some true
+  | false => none
 
 /-! ## Beispiele und Sätze -/
 
@@ -306,36 +327,41 @@ theorem androhung_sechs_monate :
     kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.nichtBeguenstigt (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 3⟩)) = some .kuendigen := by
   decide
 
-/-- Fällt der letzte Tag auf einen Samstag (5. September 2026, Androhung 5. März), läuft die Frist bis Montag, 7. September. -/
+/-- Fällt der letzte Tag auf einen Samstag (5. September 2026, Androhung 5. März), ist bis Montag, 7. September, offen, ob die Frist noch läuft. -/
 theorem androhung_wochenende :
-    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 7⟩ .nein (.nichtBeguenstigt (some ⟨2026, 3, 5⟩) none) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 5⟩ .nein (.nichtBeguenstigt (some ⟨2026, 3, 5⟩) none) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 7⟩ .nein (.nichtBeguenstigt (some ⟨2026, 3, 5⟩) none) = some .offen ∧
     kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 8⟩ .nein (.nichtBeguenstigt (some ⟨2026, 3, 5⟩) none) = some .kuendigen := by decide
 
 /-- Bei Mietwohnungen verlangt lit c Androhung und sechs Monate; die Aufgabe durch den Mieter oder die Kündigung durch den Förderungswerber in der
     Frist wendet die Kündigung ab. -/
 theorem vorwohnung_miete_gekuendigt :
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true none none none) = some .keinGrund ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true (some ⟨2026, 3, 2⟩) none none) = some .kuendigen ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 2⟩) none) = some .keinGrund ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true (some ⟨2026, 3, 2⟩) none (some ⟨2026, 9, 2⟩)) = some .keinGrund := by decide
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true ⟨2025, 1, 2⟩ .nein none none none) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true ⟨2025, 1, 2⟩ .nein (some ⟨2026, 3, 2⟩) none none) = some .kuendigen ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true ⟨2025, 1, 2⟩ .nein (some ⟨2026, 3, 2⟩) (some ⟨2026, 9, 2⟩) none) =
+      some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung true ⟨2025, 1, 2⟩ .nein (some ⟨2026, 3, 2⟩) none (some ⟨2026, 9, 2⟩)) =
+      some .keinGrund := by decide
 
-/-- Bei Eigentum genügt das Nichtaufgeben, ohne Androhung; die Aufgabe (egal wann) beseitigt den Grund. -/
-theorem vorwohnung_eigentum (heute : Datum) (a g : Option Datum) (h : Datum.lt heute fassung23 = false) (w : Wertung) :
-    kuendigungsPflicht k26 .twfg1991 heute w (.vorwohnung false a none g) = some .kuendigen ∧
-    kuendigungsPflicht k26 .twfg1991 heute w (.vorwohnung false a (some ⟨2026, 1, 1⟩) g) = some .keinGrund := by
-  simp [kuendigungsPflicht, h, tatbestand, ausWertung, mitAbs6, Wertung.ofBool]
-
-example : kuendigungsPflicht k26 .twfg1991 heute2026 .offen (.vorwohnung false none none none) = some .kuendigen :=
-  (vorwohnung_eigentum heute2026 none none (by decide) .offen).1
+/-- Bei Eigentum genügt nach Ablauf der sechs Monate ab Bezug das Nichtaufgeben, ohne Androhung. Vor Ablauf der Frist und bei einer Ausnahme
+    besteht kein Grund. -/
+theorem vorwohnung_eigentum :
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 2⟩ .nein (.vorwohnung false ⟨2026, 3, 2⟩ .nein none none none) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 3⟩ .nein (.vorwohnung false ⟨2026, 3, 2⟩ .nein none none none) = some .kuendigen ∧
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 3⟩ .nein (.vorwohnung false ⟨2026, 3, 2⟩ .ja none none none) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 3⟩ .nein (.vorwohnung false ⟨2026, 3, 2⟩ .offen none none none) = some .offen ∧
+    kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 3⟩ .nein (.vorwohnung false ⟨2026, 3, 2⟩ .nein none (some ⟨2026, 9, 3⟩) none) = some .keinGrund := by
+  decide
 
 /-- Leerstand: vorübergehende Abwesenheit aus genannten Gründen schadet nicht, ein sonstiger Grund ist eine Wertung, ohne „vorübergehend“
     hilft kein Grund. -/
 theorem leerstand_ausnahmen :
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand true true false false .nein) = some .keinGrund ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand true false false true .nein) = some .keinGrund ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand true false false false .offen) = some .offen ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand true false false false .nein) = some .kuendigen ∧
-    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand false true true true .ja) = some .kuendigen := by decide
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja true false .nein .nein) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja false false .ja .nein) = some .keinGrund ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja false false .nein .offen) = some .offen ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .ja false false .nein .nein) = some .kuendigen ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .nein true true .ja .ja) = some .kuendigen ∧
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.leerstand .offen true false .nein .nein) = some .offen := by decide
 
 /-- Anträge auf Eigentumseinverleibung: binnen sechs Monaten nach Vorliegen der Voraussetzungen. Vor Fristablauf besteht noch kein Grund. -/
 theorem eigentumsantrag_frist :
@@ -356,12 +382,17 @@ theorem insolvenz_keine_pflicht :
     faelligstellungMoeglich heute2026 none = some false ∧
     faelligstellungMoeglich ⟨2020, 1, 1⟩ (some .insolvenz) = none := by decide
 
+theorem absehen_von_faelligstellung :
+    faelligstellungAbsehen .insolvenz .ja = .ja ∧ faelligstellungAbsehen .insolvenz .offen = .offen ∧
+    faelligstellungAbsehen .zwangsverwertung .ja = .nein := by decide
+
 theorem zuschuss_uebertragung :
-    zuschussEinzustellen heute2026 (.uebertragung false true) = some true ∧
-    zuschussEinzustellen heute2026 (.uebertragung true true) = some false ∧
-    zuschussEinzustellen heute2026 (.uebertragung false false) = some false ∧
-    zuschussEinzustellen ⟨2012, 6, 30⟩ .auflagen = none ∧
-    zuschussEinzustellen ⟨2012, 7, 1⟩ .auflagen = some true ∧
-    spaetestensEinzustellen true = true ∧ spaetestensEinzustellen false = false := by decide
+    zuschussEinzustellen .twfg1991 heute2026 (.uebertragung false true) = some true ∧
+    zuschussEinzustellen .twfg1991 heute2026 (.uebertragung true true) = some false ∧
+    zuschussEinzustellen .twfg1991 heute2026 (.uebertragung false false) = some false ∧
+    zuschussEinzustellen .twfg1991 ⟨2012, 6, 30⟩ .auflagen = none ∧
+    zuschussEinzustellen .twfg1991 ⟨2012, 7, 1⟩ .auflagen = some true ∧
+    zuschussEinzustellen .frueher heute2026 .auflagen = none ∧
+    spaetestensEinzustellen true = some true ∧ spaetestensEinzustellen false = none := by decide
 
 end AustrianLawLean.TirWFG.Kuendigung

@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Vorarlberger Wohnbauförderungsgesetz: Kündigung, Einstellung und Rückforderung (§§ 6, 7, 7a, 12, 13, 13a, 17)
 
-Fassung: RIS, Landesrecht Vorarlberg, Wohnbauförderungsgesetz (Gesetzesnummer 20000363), Fassung vom 24. Dezember 2026; alle
-modellierten Paragraphen gelten in dieser Fassung seit 11. April 2015: § 6 (`LVB40004995`), § 7 (`LVB40004996`), § 7a (`LVB40004997`),
+Fassung: RIS, Landesrecht Vorarlberg, Wohnbauförderungsgesetz (Gesetzesnummer 20000363), Fassung vom 24. Dezember 2026; die
+Paragraphen gelten in dieser Fassung seit 11. April 2015, § 18 seit 1. Jänner 2018 (§ 18 Abs 3 lit c stand schon in der Vorfassung): § 6 (`LVB40004995`), § 7 (`LVB40004996`), § 7a (`LVB40004997`),
 § 12 (`LVB40005002`), § 13 (`LVB40005003`), § 13a (`LVB40005004`), § 17 (`LVB40005008`), § 18 (`LVB40033016`). Frühere Fassung des § 6 (`LVB40024359`,
 Stichtag 1. Jänner 2015). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -33,7 +33,7 @@ Zitate (wörtlich, Auszüge in „…“):
 
 Die Paragraphen sagen, was Kreditvertrag und Zusage enthalten müssen; maßgeblich ist daher der Tag des Vertrags oder der Zusage
 (`abschlussAm`). Vor dem 11. April 2015 antwortet das Modell mit `none`: § 6 sprach damals von Darlehen und gliederte die Gründe in zwei
-Absätze mit drei statt vier und sieben Gründen (Abs 1 lit a bis d, Abs 2 lit a bis c; fristlos in Abs 3). Nach § 25 Abs 4 gelten für
+Absätze mit vier und drei Gründen (Abs 1 lit a bis d, Abs 2 lit a bis c; fristlos in Abs 3) statt sieben in einem. Nach § 25 Abs 4 gelten für
 Förderungen vor dem 1. Jänner 1989 die bisherigen Bestimmungen.
 
 ## Rechtsprechung
@@ -47,7 +47,7 @@ Entscheidung zu diesen Paragraphen gefunden.
 * **Die Paragraphen verlangen den Inhalt des Vertrags, sie kündigen nicht selbst.** Ein „ja“ heißt: Der Vertrag muss diese Lage als Grund vorsehen.
 * **„längstens sechs Monaten“** ist eine Höchstgrenze der im Vertrag vereinbarten Kündigungsfrist (Tirol und Kärnten verlangen „mindestens“).
 * **Die Sechsmonatsfrist zum Beziehen** (§ 6 Abs 1 lit g) endet nach Monaten (§ 902 Abs 2 ABGB analog) und verschiebt ein Ende auf Samstag,
-  Sonntag oder Feiertag nach der Zivilrechtsregel; der Text sagt dazu nichts.
+  Sonntag oder Feiertag nach der Zivilrechtsregel oder auch nicht; der Text sagt dazu nichts, daher ist das Ergebnis dazwischen `offen`.
 * **Ausnahmen der Richtlinien und im Einzelfall** (§ 18 Abs 3 und 4) kann die Landesregierung zulassen. § 18 Abs 3 lit c: „bei der Förderung von
   Neubauten von einer Kündigung nach § 6 Abs. 1 lit e, wenn die Wohnung vermietet wird und im Sinne der Richtlinien als Mietwohnung förderbar wäre“;
   das Modell führt sie als Tatsache. Einzelfallausnahmen nach Abs 4 bildet es nicht ab.
@@ -57,13 +57,14 @@ Entscheidung zu diesen Paragraphen gefunden.
 
 * **In Vorarlberg ist eine Kündigungsfrist von mehr als sechs Monaten unzulässig** (`kuendigungsfrist_laengstens_sechs`); in Tirol und Kärnten
   (andere Module) sind sechs Monate die Untergrenze.
-* **Die Pflicht, die bisherige Wohnung aufzugeben, wird bei Mietwohnungen nicht zum Kündigungsgrund** (`lit_f_nicht_bei_mietwohnungen`).
+* **Die Pflicht, die bisherige Wohnung aufzugeben, ist bei der Förderung zur Errichtung von Mietwohnungen kein Kündigungsgrund** (`lit_f_nicht_bei_mietwohnungen`); den Ersterwerb nimmt der Text nicht aus.
 
 ## Nicht modelliert
 
 * § 3, § 4 (Voraussetzungen; siehe `VbgWBFG.Foerderungswerber`), § 5 (Kreditbedingungen), § 8, § 14 (Endabrechnung und Auszahlung).
 * § 18 Abs 4 (Einzelfallausnahmen zur Vermeidung sozialer Härten) und § 18 Abs 3 lit a, b, d, e (Ausnahmen von anderen Voraussetzungen).
 * Die Rückzahlungsmodalitäten, Zinsen und Stundungen (§ 5, Richtlinien).
+* § 20 Abs 2: Zustimmung der Landesregierung zur Eigentumsübertragung, solange Neubaukredite nicht zurückgezahlt sind.
 * Frühere Fassungen vor dem 11. April 2015.
 
 Keine Rechtsauskunft. Siehe README.
@@ -116,9 +117,10 @@ inductive Kreditlage where
   /-- lit e: zur Eigennutzung bestimmte Wohnung nicht vom Eigentümer, Ehegatten oder Partner oder Verwandten in gerader Linie benützt;
       `abwesendAusGrund`: vorübergehend aus Krankheit, Kur, Unterricht oder zwingenden beruflichen Gründen; `ausnahmeRichtlinie`: die Richtlinien
       nehmen nach § 18 Abs 3 lit c von der Kündigung aus (Wohnung vermietet und als Mietwohnung förderbar; nur bei Neubauförderung). -/
-  | leerstand (abwesendAusGrund ausnahmeRichtlinie : Bool)
-  /-- lit f: Rechte an der bisher ständig benützten Wohnung nicht aufgegeben. -/
-  | vorwohnung (mietwohnungsfoerderung : Bool)
+  | leerstand (abwesendAusGrund : Wertung) (ausnahmeRichtlinie : Bool)
+  /-- lit f: Rechte an der bisher ständig benützten Wohnung nicht aufgegeben; `mietwohnungErrichtung`: Förderung zur Errichtung von Mietwohnungen
+      (der Ersterwerb ist nicht ausgenommen). -/
+  | vorwohnung (mietwohnungErrichtung : Bool)
   /-- lit g: nicht binnen sechs Monaten nach der Vollendungsmeldung bezogen; `erstreckt`: aus wichtigen Gründen bis zu diesem Tag. -/
   | bezug (meldungEingelangt : Datum) (bezogenAm erstreckt : Option Datum)
   /-- Abs 2: Förderung erschlichen oder durch unrichtige Angaben erwirkt. -/
@@ -126,21 +128,23 @@ inductive Kreditlage where
   /-- Sonstige Verpflichtung aus dem Kreditvertrag (lit a Teil 2). -/
   | sonstigeVerpflichtung (schriftlichGemahnt angemesseneFrist : Bool) (wichtigeGruende : Wertung)
 
-/-- § 6 Abs 1 lit g: Ende der sechsmonatigen Bezugsfrist (Lesart: Zivilrechtsregel). -/
-def bezugsEnde (k : Fristkalender) (meldung : Datum) : Ende := Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate meldung 6))
+/-- § 6 Abs 1 lit g: Ende der sechsmonatigen Bezugsfrist, zwischen dem rechnerischen Tag und dem nach der Zivilrechtsregel verschobenen. -/
+def bezugsEnde (k : Fristkalender) (meldung : Datum) : Ende :=
+  let tag := Datum.toTag (Datum.plusMonate meldung 6)
+  Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
 
-/-- Ist zum Tag `heute` die Bezugsfrist versäumt, ohne dass bis dahin bezogen wurde? -/
+/-- Ist zum Tag `heute` die Bezugsfrist versäumt, ohne dass bis dahin bezogen wurde? Eine Erstreckung verlängert, sie verkürzt nie. -/
 def bezugVersaeumt (k : Fristkalender) (heute meldung : Datum) (bezogen erstreckt : Option Datum) : Wertung :=
+  let ende := bezugsEnde k meldung
+  let gesetzlich := Wertung.und (Wertung.nicht (ende.rechtzeitig (Datum.toTag heute)))
+    (match bezogen with
+      | none => .ja
+      | some b => Wertung.nicht (ende.rechtzeitig (Datum.toTag b)))
   match erstreckt with
+  | none => gesetzlich
   | some bis =>
-      Wertung.ofBool (decide (Datum.toTag bis < Datum.toTag heute) &&
-        (bezogen.map (fun b => decide (Datum.toTag bis < Datum.toTag b))).getD true)
-  | none =>
-      let ende := bezugsEnde k meldung
-      Wertung.und (Wertung.nicht (ende.rechtzeitig (Datum.toTag heute)))
-        (match bezogen with
-          | none => .ja
-          | some b => Wertung.nicht (ende.rechtzeitig (Datum.toTag b)))
+      Wertung.und gesetzlich (Wertung.ofBool (decide (Datum.toTag bis < Datum.toTag heute) &&
+        (bezogen.map (fun b => decide (Datum.toTag bis < Datum.toTag b))).getD true))
 
 /-- § 6 (und nach § 12 sinngemäß für die Erneuerung): Welche Klausel verlangt das Gesetz für die Lage? -/
 def kreditregel (k : Fristkalender) (heute : Datum) : Kreditlage → Klausel
@@ -149,7 +153,7 @@ def kreditregel (k : Fristkalender) (heute : Datum) : Kreditlage → Klausel
   | .zweckwidrig => .kuendigungMitFrist
   | .erhaltung => .kuendigungMitFrist
   | .umbau zustimmung => wenn (Wertung.ofBool (!zustimmung)) .kuendigungMitFrist
-  | .leerstand abwesend ausnahme => wenn (Wertung.ofBool (!abwesend && !ausnahme)) .kuendigungMitFrist
+  | .leerstand abwesend ausnahme => wenn (Wertung.und (Wertung.nicht abwesend) (Wertung.ofBool (!ausnahme))) .kuendigungMitFrist
   | .vorwohnung miete => wenn (Wertung.ofBool (!miete)) .kuendigungMitFrist
   | .bezug meldung bezogen erstreckt => wenn (bezugVersaeumt k heute meldung bezogen erstreckt) .kuendigungMitFrist
   | .unrichtigeAngaben => .fristlos
@@ -219,9 +223,11 @@ def zuschussklausel (abschlussAm : Datum) : Zuschussart → Zuschusslage → Opt
       | .schuldendienstErneuerung, .unrichtigeAngaben => .einstellungUndRueckforderung
       | _, _ => .keine
 
-/-- § 7 Abs 2: Zuschüsse sind jedenfalls einzustellen, wenn der geförderte Kredit zurückgezahlt ist.
+/-- § 7 Abs 2: Müssen die Zuschüsse jedenfalls eingestellt werden? Der Satz steht nur beim Zuschuss zum Schuldendienst bei Errichtung; sonst `none`.
     @key 20000363/p7/abs2 -/
-def zuschussJedenfallsEinzustellen (kreditZurueckgezahlt : Bool) : Bool := kreditZurueckgezahlt
+def zuschussJedenfallsEinzustellen : Zuschussart → Bool → Option Bool
+  | .schuldendienstErrichtung, true => some true
+  | _, _ => none
 
 /-- Die Lagen der Wohnbeihilfe (§ 17 lit a bis g). -/
 inductive Beihilfelage where
@@ -277,11 +283,22 @@ theorem bezugsfrist :
     kreditklausel kalender2026 vertrag2020 ⟨2026, 9, 3⟩ (.bezug ⟨2026, 3, 2⟩ none (some ⟨2026, 12, 31⟩)) = some .keine ∧
     kreditklausel kalender2026 vertrag2020 ⟨2027, 1, 4⟩ (.bezug ⟨2026, 3, 2⟩ none (some ⟨2026, 12, 31⟩)) = some .kuendigungMitFrist := by decide
 
+/-- Eine Erstreckung vor das gesetzliche Ende verkürzt nicht. -/
+theorem erstreckung_verkuerzt_nicht :
+    kreditklausel kalender2026 vertrag2020 ⟨2026, 6, 1⟩ (.bezug ⟨2026, 3, 2⟩ none (some ⟨2026, 5, 1⟩)) = some .keine := by decide
+
+/-- Vollendungsmeldung am 5. März 2026: Der rechnerische Tag 5. September ist ein Samstag; bis Montag, 7. September, ist das Ergebnis offen. -/
+theorem bezugsfrist_wochenende :
+    kreditklausel kalender2026 vertrag2020 ⟨2026, 9, 5⟩ (.bezug ⟨2026, 3, 5⟩ none none) = some .keine ∧
+    kreditklausel kalender2026 vertrag2020 ⟨2026, 9, 7⟩ (.bezug ⟨2026, 3, 5⟩ none none) = some .offen ∧
+    kreditklausel kalender2026 vertrag2020 ⟨2026, 9, 8⟩ (.bezug ⟨2026, 3, 5⟩ none none) = some .kuendigungMitFrist := by decide
+
 /-- Eigennutzungswohnung steht leer: Die Richtlinienausnahme (§ 18 Abs 3 lit c) oder ein genannter Abwesenheitsgrund nimmt den Grund weg. -/
 theorem leerstand_ausnahmen :
-    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand false false) = some .kuendigungMitFrist ∧
-    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand true false) = some .keine ∧
-    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand false true) = some .keine := by decide
+    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .nein false) = some .kuendigungMitFrist ∧
+    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .ja false) = some .keine ∧
+    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .nein true) = some .keine ∧
+    kreditklausel kalender2026 vertrag2020 heute2026 (.leerstand .offen false) = some .offen := by decide
 
 theorem fassungsgrenze :
     kreditklausel kalender2026 ⟨2015, 4, 10⟩ heute2026 .zweckwidrig = none ∧
@@ -292,18 +309,24 @@ theorem fassungsgrenze :
 theorem unrichtige_angaben_fristlos :
     kreditklausel kalender2026 vertrag2020 heute2026 .unrichtigeAngaben = some .fristlos := by decide
 
-/-- Einmalzuschüsse kennen nur zwei Gründe, Zuschüsse zum Schuldendienst vier (Errichtung) bzw. fünf (Erneuerung). -/
+/-- Einmalzuschüsse kennen genau zwei Gründe. -/
+theorem einmalzuschuss_zwei_gruende (lage : Zuschusslage) :
+    (zuschussklausel vertrag2020 .einmalErrichtung lage = some .rueckforderung ↔ lage = .verpflichtungen ∨ lage = .unrichtigeAngaben) ∧
+    (zuschussklausel vertrag2020 .einmalErneuerung lage = some .rueckforderung ↔ lage = .verpflichtungen ∨ lage = .unrichtigeAngaben) := by
+  cases lage <;> decide
+
 theorem zuschussgruende :
-    zuschussklausel vertrag2020 .einmalErrichtung .uebertragungOhneZustimmung = some .keine ∧
     zuschussklausel vertrag2020 .schuldendienstErrichtung .uebertragungOhneZustimmung = some .einstellungUndRueckforderung ∧
     zuschussklausel vertrag2020 .schuldendienstErneuerung .uebertragungOhneZustimmung = some .keine ∧
     zuschussklausel vertrag2020 .schuldendienstErneuerung .erhaltung = some .einstellungUndRueckforderung ∧
     zuschussklausel vertrag2020 .schuldendienstErrichtung .erhaltung = some .keine ∧
-    zuschussklausel vertrag2020 .einmalErneuerung .unrichtigeAngaben = some .rueckforderung ∧
-    zuschussJedenfallsEinzustellen true = true := by decide
+    zuschussJedenfallsEinzustellen .schuldendienstErrichtung true = some true ∧
+    zuschussJedenfallsEinzustellen .schuldendienstErneuerung true = none ∧
+    zuschussJedenfallsEinzustellen .schuldendienstErrichtung false = none := by decide
 
-theorem wohnbeihilfe_alle_gruende :
-    wohnbeihilfeklausel vertrag2020 .weitereWohnung = some .einstellungUndRueckforderung ∧
-    wohnbeihilfeklausel vertrag2020 .unveraendert = some .keine := by decide
+/-- Jede in § 17 genannte Lage verlangt die Klausel. -/
+theorem wohnbeihilfe_alle_gruende (lage : Beihilfelage) :
+    wohnbeihilfeklausel vertrag2020 lage = some .einstellungUndRueckforderung ↔ lage ≠ .unveraendert := by
+  cases lage <;> decide
 
 end AustrianLawLean.VbgWBFG.Rueckforderung
