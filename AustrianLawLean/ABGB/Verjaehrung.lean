@@ -68,10 +68,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 1497 II (Anerkenntnis).
-Abgefragt am 24. Dezember 2026 (Suche im RIS nach Norm § 1497 mit ‚Anerkenntnis‘, 55 Rechtssätze, und nach § 903 mit
-‚Verjährung‘, ein Rechtssatz und ein nicht gelesener Entscheidungstext; Suchen mit mehreren Wörtern ergaben keine Treffer und
-sind nicht verlässlich): Keiner der gefundenen Rechtssätze sagt, ob ein Anerkenntnis nach dem rechnerischen, aber vor dem
-verschobenen Ende die Verjährung unterbricht.
+Abgefragt am 24. Dezember 2026 (Suche im RIS nach Norm § 1497 mit ‚Anerkenntnis‘, 55 Treffer, und nach § 903 mit
+‚Verjährung‘, zwei Treffer; gelesen sind nur die Trefferlisten, die lange Rechtssätze kürzen, nicht die Entscheidungstexte; Suchen
+mit mehreren Wörtern ergaben keine Treffer und sind nicht verlässlich): In den Trefferlisten sagt kein Eintrag, ob ein Anerkenntnis
+nach dem rechnerischen, aber vor dem verschobenen Ende die Verjährung unterbricht.
 
 * **OGH RS0034206** (Norm § 1486 Z 1): »Die Verjährung einer Forderung für den Werklohn in einem
   geschäftlichen Betrieb - wenn keine anderen Vereinbarungen vorliegen - beginnt grundsätzlich in dem
@@ -210,7 +210,7 @@ von `letzterTag` (Karfreitag), tragen beide bei verneinter Klagewirkung den Ausg
 * Die Verschiebung des Endtags bei den übrigen Funktionen, die mit `endeNach` rechnen (`ABGB.VerjaehrungHemmung`:
   Hemmung, Judikatschuld, Gewährleistung), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
 * Fortlaufshemmung durch die COVID-19-Gesetze (§ 2 1. COVID-19-JuBG, 22. März bis 30. April 2020) für die Fristen dieses
-  Moduls (für § 6 AHG: `AHG.Haftung`).
+  Moduls (für § 6 AHG: `AHG.Haftung`; für eine Klage nach einem gegebenen rechnerischen Ende: `ABGB.VerjaehrungKlage`).
 * Karfreitag bis 2011: Bis zur Aufhebung des Hemmungsgesetzes BGBl Nr 37/1961 (31. Dezember 2011) verschob auch der
   Karfreitag das Ende (Kopf von `ABGB.VerjaehrungHemmung`). Das Modell antwortet für solche Enden `offen`.
 * Fortdauerndes Hindernis (`Hindernis.dauertAn`): Ein Anerkenntnis nach der Grundfrist wird nicht berücksichtigt; die
