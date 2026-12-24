@@ -377,7 +377,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean",
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
       "notiz": "Abs 1 und 2 im Auszug"
     },

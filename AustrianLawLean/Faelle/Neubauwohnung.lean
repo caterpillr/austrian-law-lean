@@ -6,7 +6,7 @@ import AustrianLawLean.BTVG.Ruecktritt
 
 ## Sachverhalt
 
-Eine Käuferin (Verbraucherin) kauft 2026 (nach dem 30. Juni 2008, `BTVG.Uebergang.regime`) von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
+Eine Käuferin (Verbraucherin) kauft 2027 (nach dem 30. Juni 2008, `BTVG.Uebergang.regime`) von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
 Nutzfläche um 420 000 Euro. Vereinbart sind die Zahlung nach Ratenplan B und die grundbücherliche Sicherstellung durch
 Anmerkung der Einräumung von Wohnungseigentum; die Gewährleistung ist nicht durch Garantie oder Versicherung gesichert. Der
 Fall nimmt an, dass die Sicherung vollständig vorliegt (auch die Lastenfreiheit nach § 9 Abs 3 BTVG und die übrigen
@@ -31,9 +31,9 @@ Drei Fragen stellen sich nacheinander:
   Bezugsfertigstellung 89 vom Hundert vereinbart, 373 800 Euro; das liegt weit über 150 Euro je m² (bei 85,40 m² 12 810 Euro).
   Das BTVG gilt (§ 1 Abs 1, `kaeuferin_btvg`).
 * **Rücktritt:** Vier Tage Vorlauf sind weniger als eine Woche, das Rücktrittsrecht nach § 5 Abs 1 entsteht. Die Frist
-  beginnt erst mit der Belehrung an Tag 20 und läuft bis Tag 34 (Zählung nach § 902 ABGB, Lesart); an Tag 30 ist der Rücktritt
-  rechtzeitig. An Tag 35 bis 38 hängt es davon ab, ob Tag 34 ein freier Tag ist und sich das Ende verschiebt (das Modell
-  entscheidet es nicht); an Tag 39 wäre er jedenfalls verspätet (`kaeuferin_ruecktritt`).
+  beginnt erst mit der Belehrung an Tag 20 und läuft rechnerisch bis Tag 34 (Zählung nach § 902 ABGB, Lesart). Beim angenommenen
+  Vertragsschluss am Montag, 5. Juli 2027, ist Tag 34 ein Sonntag, das Ende rückt nach Art 5 des Fristenübereinkommens auf Montag,
+  9. August (Lesart, siehe `BTVG.Ruecktritt`): Tag 30 und Tag 35 sind rechtzeitig, Tag 36 ist verspätet (`kaeuferin_ruecktritt`).
 * **Verfrühte Zahlung:** Nach Rohbau und Dach sind nach Plan B höchstens 40 vom Hundert fällig, also 168 000 Euro; 180 000 Euro
   sind verfrüht (`kaeuferin_verfrueht`, OGH RS0132450). Dass nur der Teil über dem Höchstbetrag, 12 000 Euro, verfrüht ist, ist die
   Rechnung des Modells (Anwendung, nicht Aussage des Rechtssatzes; die Höhe des zurückzufordernden Betrags ist nicht modelliert).
@@ -55,8 +55,7 @@ RS0132450, RS0132311. Wortlaut und Quellen in
 
 Die Höhe der Zinsen in Euro (der Basiszinssatz ist Eingabe); ob die Mängel ins Gewicht fallen und ob die Zurückbehaltung zur
 Schikane ausartet, ist die Wertung, die der Fall mit `ja` annimmt; wie viel zurückbehalten werden darf,
-ob sich ein Fristende von einem Samstag, Sonntag oder Feiertag verschiebt (§ 903 Satz 3 ABGB, Art 5 des Fristenübereinkommens; `pruefen` lässt die vier
-Tage danach ohne Kalender offen, `pruefenKalender` entscheidet nach Art 5), die Folgen eines Rücktritts.
+die Folgen eines Rücktritts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,13 +74,13 @@ def preis : Nat := 42000000
 theorem kaeuferin_btvg :
     anwendbar 37380000 8540 = true ∧ anwendbar 1281000 8540 = false ∧ anwendbar 1281001 8540 = true := by decide
 
-/-- § 5 Abs 1 und 2: vier Tage Vorlauf, Belehrung an Tag 20, Rücktritt an Tag 30 rechtzeitig, rechnerische Frist bis Tag 34;
-    Tag 35 offen (ohne Kalender weiß das Modell nicht, ob Tag 34 ein freier Tag ist; mit Kalender `BTVG.Ruecktritt.pruefenKalender`), Tag 39 verspätet. -/
+/-- § 5 Abs 1 und 2: Der Vertrag kommt am Montag, 5. Juli 2027 zustande (angenommenes Datum), vier Tage Vorlauf, Belehrung an
+    Tag 20, rechnerische Frist bis Tag 34. Tag 34 ist Sonntag, 8. August, das Ende rückt nach Art 5 auf Montag, 9. August (Tag 35):
+    Tag 30 und Tag 35 rechtzeitig, Tag 36 verspätet. -/
 theorem kaeuferin_ruecktritt :
-    BTVG.Ruecktritt.pruefen (some 4) (some 20) 30 = .rechtzeitig ∧
-    BTVG.Ruecktritt.pruefen (some 4) (some 20) 34 = .rechtzeitig ∧
-    BTVG.Ruecktritt.pruefen (some 4) (some 20) 35 = .offen ∧
-    BTVG.Ruecktritt.pruefen (some 4) (some 20) 39 = .verspaetet := by decide
+    BTVG.Ruecktritt.pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 5⟩) (some 4) (some 20) 30 = .rechtzeitig ∧
+    BTVG.Ruecktritt.pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 5⟩) (some 4) (some 20) 35 = .rechtzeitig ∧
+    BTVG.Ruecktritt.pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 5⟩) (some 4) (some 20) 36 = .verspaetet := by decide
 
 /-- § 10 Abs 2 Z 2 lit a und b: 180 000 Euro nach Rohbau und Dach sind verfrüht, 168 000 Euro wären die Grenze; nach den
     Rohinstallationen liegen die 180 000 Euro im Rahmen. -/

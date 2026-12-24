@@ -1,5 +1,6 @@
 import AustrianLawLean.BUAG.Urlaubsentgelt
-import AustrianLawLean.ABGB.VerjaehrungHemmung
+import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Bauarbeiter-Urlaubs- und Abfertigungsgesetz: Abfertigung (§§ 13a, 13b, 13c, 13d, 13e, 13g BUAG)
@@ -43,7 +44,11 @@ Abgefragt: `ris.py judikatur "BUAG §13b" --gericht Justiz --text` (sechs Rechts
 * **RS0052540** (OGH 9 ObA 116/90, 23.5.1990, zu § 13b): »Werden aber die Beschäftigungszeiten aus einem den Abfertigungsbestimmungen des BUAG unterliegenden Arbeitsverhältnis bei der Übernahme ins Angestelltenverhältnis als Vordienstzeiten gemäß § 23 Abs 1 AngG angerechnet und in die Berechnung der Angestelltenabfertigung einbezogen,
   so können sie nicht mehr für die Berechnung einer Abfertigung nach dem BUAG herangezogen werden.« (in `zaehltFuerBuag` modelliert)
 * **RS0029058** (OGH 9 ObA 182/94 u. a., zu § 13b): »Die Zeiten der Aussetzung der Arbeitspflicht und Entgeltpflicht während der Winterszeit sind für den Erwerb eines Abfertigungsanspruches nicht anzurechnen« (nicht modelliert: betrifft Zeiten vor dem 1.10.1987, Art V Abs 4).
-Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
+* **RS0052529** (OGH 9 ObA 103/94, 13.7.1994, zu § 13g): »§ 13 g BUAG enthält eine abschließende Regelung über den Verfall und stellt - anders als § 11 Abs 2 BUAG - auf gerichtliche Geltendmachung ab.« Der Rechtssatz erging zu einer älteren
+  Fassung; dass er für die Fassung seit 2001 weiter gilt, ist eine Fortschreibung. `abfertigungVerfallen` nimmt die Geltendmachung als Eingabe
+  (`Geltendmachung`); ist sie unbekannt, bleibt es `offen`, wo es darauf ankommt.
+* **RS0106134** (OGH 8 ObA 2313/96x, 14.11.1996, zu § 13c Abs 7 und 4): betrifft Mitteilungspflichten des Arbeitgebers, keine Frist (nicht modelliert).
+Zu §§ 13a und 13d keine Rechtssätze gefunden; kein Praxisfall (kein gefestigter Rechtssatz mit Zahlen).
 
 ## Annahmen (Lesart)
 
@@ -53,7 +58,16 @@ Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein
 * **Lehrzeit (§ 13c Abs 6):** „364 Beschäftigungswochen beträgt“ wird als „erreicht mindestens 364“ gelesen.
 * **Monatsentgelt (§ 13d):** Stundenlohn mal 1,2 mal Stunden je Monat plus anteilige Sonderzahlungen, kaufmännisch gerundet auf Cent. Die Stunden je Monat (Abs 3) und die Sonderzahlungen (Abs 4) sind Parameter, weil das Gesetz sie nicht beziffert.
 * **Hälfte der Abfertigung (§ 13a Abs 2):** Die Hälfte wird kaufmännisch auf den Cent gerundet.
-* **Fristen (§ 13c Abs 8, § 13g):** Drei oder vier Jahre nach § 902 Abs 2 ABGB (`plusJahre`); die Verschiebung des Fristendes auf einen Werktag nach § 903 Satz 3 ABGB ist wie bei `DHG.Fristen` Lesart (`fristendeMitFeiertag`, Kalender als Parameter); sie rechnet nach dem bloßen Wortlaut (Sonntag und Feiertag, nicht Samstag), nicht nach Art 5 des Fristenübereinkommens (Voreinstellung des Zivilrechts, `Grundlagen/Fristende.lean`). Fristbeginn ist der Tag der Beendigung beziehungsweise der Fälligkeit selbst.
+* **Fristen (§ 13c Abs 8, § 13g):** Drei oder vier Jahre nach § 902 Abs 2 ABGB (`plusJahre`). Fällt das Ende auf einen Samstag, Sonntag oder
+  anerkannten Feiertag, rückt es auf den nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb; `Grundlagen.Fristende`, `Regel.zivilrecht`); am
+  Karfreitag ist es bei offener Notifikation `offen`. Das ist eine **Anwendung**: OGH 1 Ob 55/13i (zur Verjährung nach § 1489 ABGB) wendet das auf alle
+  materiellrechtlichen Fristen des Privatrechts an; eine Entscheidung zu § 13c Abs 8 oder § 13g BUAG wurde nicht gefunden (RIS-Judikatur zur Norm,
+  24. Dezember 2026: ein Rechtssatz zu § 13g, RS0052529, zwei zu § 13c, keiner zum Fristende). Das BUAG verweist nicht auf das AVG. Beide Paragraphen
+  wurden in der heute geltenden Fassung gelesen; § 13g gilt seit 1. Jänner 2001, § 13c Abs 8 nennt seit 1. April 2021 dieselben Fristen (ältere
+  Fassungen nicht gelesen). Die Fristenhemmung im Frühjahr 2020 ist nicht modelliert.
+  Liegt die Beendigung oder Fälligkeit vor dem Jahr 2000, geben `bestreitungRechtzeitig` und `abfertigungVerfallen` `offen`.
+  Ob der Arbeitsantritt (§ 13g) eine Handlung ist, für die die Verschiebung über freie Tage gilt, ist offen: Ein Antritt nach dem rechnerischen
+  Ende, aber bis zum verschobenen, gibt `offen`.
 
 ## Befunde
 
@@ -76,12 +90,13 @@ Zu §§ 13a, 13c, 13d und 13g keine Rechtssätze gefunden; kein Praxisfall (kein
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13a bis 13e, 13g BUAG (Anlässe, Wartezeit, Beendigungsart, Staffel, Eltern, Überhang, Fristen, Verfall), OGH RS0052540, RS0029058 | `kein_anlass_ohne_gruende`, `wartezeit_z1`, `lange_unterbrechung_schadet`, `andere_immer_beruecksichtigt`, `monatsentgelte_monoton`, `monatsentgelte_hoechstens_zwoelf`, `unter_156_keine_monatsentgelte`, `restanspruch_hoechstens_zwoelf`, `eltern_hoechstens_drei_monatsentgelte`, `vater_nach_haushaltsaufloesung_nichts`, `neue_wochen_ohne_260`, `neue_wochen_mit_260`, `feiertag_nie_frueher`, `neue_beschaeftigung_verhindert_verfall`, `anspruch_voraussetzungen`
+-- Modultabelle: §§ 13a bis 13e, 13g BUAG (Anlässe, Wartezeit, Beendigungsart, Staffel, Eltern, Überhang, Fristen, Verfall), OGH RS0052540, RS0029058 | `kein_anlass_ohne_gruende`, `wartezeit_z1`, `lange_unterbrechung_schadet`, `andere_immer_beruecksichtigt`, `monatsentgelte_monoton`, `monatsentgelte_hoechstens_zwoelf`, `unter_156_keine_monatsentgelte`, `restanspruch_hoechstens_zwoelf`, `eltern_hoechstens_drei_monatsentgelte`, `vater_nach_haushaltsaufloesung_nichts`, `neue_wochen_ohne_260`, `neue_wochen_mit_260`, `bestreitung_bis_rechnerisch`, `bis_rechnerisch_nicht_verfallen`, `neue_beschaeftigung_verhindert_verfall`, `vierjahresfrist_grenze`, `fristen_vor_2000`, `anspruch_voraussetzungen`
 
 namespace AustrianLawLean.BUAG.Abfertigung
 
-open AustrianLawLean.AVG.Fristen (Tag Datum Kalender plusJahre)
-open AustrianLawLean.ABGB.VerjaehrungHemmung (endeMitFeiertag)
+open AustrianLawLean.AVG.Fristen (Tag Datum plusJahre)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 open AustrianLawLean.BUAG.Urlaubsentgelt (runde)
 
 /-! ## § 13a: Anlässe -/
@@ -464,45 +479,126 @@ theorem beispiel_ueberhang : ueberhang 800 = 20 ∧ neueWochen 800 259 = 259 ∧
 /-- § 13c Abs 8, § 13g, § 902 Abs 2 ABGB: Das Ende einer Frist von `jahre` Jahren ab dem Tag `beginn` nach dem bloßen Wortlaut (derselbe Tag, sonst der letzte Tag des Monats). -/
 def fristendeWortlaut (beginn : Datum) (jahre : Nat) : Tag := (plusJahre beginn jahre).toTag
 
-/-- § 13c Abs 8, § 13g mit § 903 Satz 3 ABGB (Lesart wie bei `DHG.Fristen`): Das Fristende, das bei einem Sonntag oder Feiertag auf den nächsten Werktag verschoben wird (Kalender `k`). -/
-def fristendeMitFeiertag (k : Kalender) (beginn : Datum) (jahre : Nat) : Tag := endeMitFeiertag k (fristendeWortlaut beginn jahre)
+/-- § 13c Abs 8, § 13g mit § 903 Satz 3 ABGB und Art 5 EuFrÜb (`Regel.zivilrecht`, Anwendung): das Ende einer Frist von `jahre` Jahren. -/
+def fristEnde (k : Fristkalender) (beginn : Datum) (jahre : Nat) : Ende := Regel.zivilrecht.ende k (fristendeWortlaut beginn jahre)
 
-/-- § 13c Abs 8: Ob die Bestreitung der Beendigungsart am Tag `tag` gegenüber der Kasse (drei Jahre, `gericht := false`) oder gerichtlich (vier Jahre, `gericht := true`) rechtzeitig ist. -/
-def bestreitungRechtzeitig (k : Kalender) (beendigung : Datum) (gericht : Bool) (tag : Tag) : Bool :=
-  decide (tag ≤ fristendeMitFeiertag k beendigung (if gericht then 4 else 3))
+/-- § 13c Abs 8: Ist die Bestreitung der Beendigungsart am Tag `tag` gegenüber der Kasse (drei Jahre, `gericht := false`) oder gerichtlich (vier Jahre,
+    `gericht := true`) rechtzeitig? `offen`, wenn das Ende am Karfreitag liegt und es darauf ankommt, und bei einer Beendigung vor dem
+    Jahr 2000 (Beginn der Tageszählung). -/
+def bestreitungRechtzeitig (beendigung : Datum) (gericht : Bool) (tag : Tag) (k : Fristkalender := argKalender) : Wertung :=
+  if beendigung.jahr < 2000 then .offen else (fristEnde k beendigung (if gericht then 4 else 3)).rechtzeitig tag
 
-/-- § 13g: Ob der Abfertigungsanspruch am Tag `heute` verfallen ist: nach Ablauf von drei Jahren ab der Fälligkeit, außer der Arbeitnehmer hat innerhalb der Frist wieder eine BUAG-Beschäftigung aufgenommen (neueBeschaeftigung: Tag der Aufnahme). -/
-def abfertigungVerfallen (k : Kalender) (faelligkeit : Datum) (neueBeschaeftigung : Option Tag) (heute : Tag) : Bool :=
-  let ende := fristendeMitFeiertag k faelligkeit 3
-  decide (ende < heute) && !(match neueBeschaeftigung with
-    | some t => decide (t ≤ ende)
-    | none => false)
+/-- Ob der Anspruch gerichtlich geltend gemacht wurde (§ 13g mit OGH RS0052529). -/
+inductive Geltendmachung where
+  /-- Nicht bekannt. -/
+  | unbekannt
+  /-- Es wurde nicht geklagt. -/
+  | keine
+  /-- Die Klage langte am Tag `tag` bei Gericht ein. -/
+  | geklagt (tag : Tag)
+  deriving DecidableEq, Repr
 
-/-- Befund: Das Fristende mit Verschiebung liegt nie vor dem Wortlaut-Ende. -/
-theorem feiertag_nie_frueher (k : Kalender) (b : Datum) (j : Nat) : fristendeWortlaut b j ≤ fristendeMitFeiertag k b j := by
-  unfold fristendeMitFeiertag
-  exact AustrianLawLean.ABGB.VerjaehrungHemmung.endeMitFeiertag_nie_frueher k _
+/-- § 13g: Ist der Abfertigungsanspruch am Tag `heute` verfallen? Ja nach Ablauf von drei Jahren ab der Fälligkeit, außer der Arbeitnehmer hat
+    in der Frist wieder eine BUAG-Beschäftigung aufgenommen (`neueBeschaeftigung`: Tag der Aufnahme) oder den Anspruch rechtzeitig
+    gerichtlich geltend gemacht (`klage`; OGH RS0052529, zu einer älteren Fassung). Eine Aufnahme nach dem rechnerischen Ende, aber bis zum
+    verschobenen Ende ist `offen`: Ob der Arbeitsantritt eine Handlung im Sinn des § 903 Satz 3 ABGB und des Art 5 EuFrÜb ist, sagt keine
+    gelesene Quelle. Die Klage ist eine solche Handlung (OGH 1 Ob 55/13i betrifft eine Klage). Fälligkeit vor dem Jahr 2000: `offen`. -/
+def abfertigungVerfallen (faelligkeit : Datum) (neueBeschaeftigung : Option Tag) (heute : Tag)
+    (klage : Geltendmachung := .unbekannt) (k : Fristkalender := argKalender) : Wertung :=
+  if faelligkeit.jahr < 2000 then .offen else
+  let ende := fristEnde k faelligkeit 3
+  Wertung.und (Wertung.nicht (ende.rechtzeitig heute))
+    (Wertung.und
+      (match neueBeschaeftigung with
+        | none => .ja
+        | some t =>
+          if t ≤ fristendeWortlaut faelligkeit 3 then .nein
+          else if ende.rechtzeitig t = .nein then .ja else .offen)
+      (match klage with
+        | .unbekannt => .offen
+        | .keine => .ja
+        | .geklagt t => Wertung.nicht (ende.rechtzeitig t)))
 
-/-- Befund (§ 13g): Wer innerhalb der Frist wieder in einem BUAG-Arbeitsverhältnis steht, verliert den Anspruch nicht. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem neue_beschaeftigung_verhindert_verfall (k : Kalender) (f : Datum) (t heute : Tag) (h : t ≤ fristendeMitFeiertag k f 3) :
-    abfertigungVerfallen k f (some t) heute = false := by
-  simp [abfertigungVerfallen, h]
+/-- Befund (§ 13c Abs 8): Bis zum rechnerischen Tag ist die Bestreitung in jedem Kalender rechtzeitig (Beendigung ab 2000); die Verschiebung
+    über freie Tage verlängert die Frist nur. -/
+theorem bestreitung_bis_rechnerisch (k : Fristkalender) (b : Datum) (g : Bool) (tag : Tag) (h2000 : 2000 ≤ b.jahr)
+    (h : tag ≤ fristendeWortlaut b (if g then 4 else 3)) : bestreitungRechtzeitig b g tag k = .ja := by
+  have hj : ¬ b.jahr < 2000 := Nat.not_lt.mpr h2000
+  simp only [bestreitungRechtzeitig, hj, ite_false]
+  exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+    (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
 
-/-- Befund (§ 13g): Innerhalb der Frist ist der Anspruch nie verfallen. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem innerhalb_frist_nicht_verfallen (k : Kalender) (f : Datum) (n : Option Tag) (heute : Tag) (h : heute ≤ fristendeMitFeiertag k f 3) :
-    abfertigungVerfallen k f n heute = false := by
-  have : ¬ fristendeMitFeiertag k f 3 < heute := Nat.not_lt.mpr h
-  simp [abfertigungVerfallen, this]
+/-- Anwendung: Beendigung am 14. März 2024, Bestreitung gegenüber der Kasse am 1. März 2027. -/
+example : bestreitungRechtzeitig ⟨2024, 3, 14⟩ false (⟨2027, 3, 1⟩ : Datum).toTag = .ja :=
+  bestreitung_bis_rechnerisch _ _ _ _ (by decide) (by decide +kernel)
 
-/-- Beispiele (§ 13c Abs 8, § 13g mit dem Kalender 2026 und 2027): Beendigung am 14.3.2024: drei Jahre enden am Sonntag 14.3.2027, die Frist läuft bis Montag 15.3.2027; gerichtlich vier Jahre bis 14.3.2028 (Kalender kennt nur 2026 und 2027, daher hier nur der Wortlaut). Fälligkeit am 14.3.2024: am 16.3.2027 verfallen, am 15.3.2027 noch nicht; mit neuer Beschäftigung am 1.3.2027 nie. -/
+/-- Befund (§ 13g): Bis zum rechnerischen Ende der drei Jahre ist der Anspruch nie verfallen (Fälligkeit ab 2000). -/
+theorem bis_rechnerisch_nicht_verfallen (k : Fristkalender) (f : Datum) (n : Option Tag) (heute : Tag) (kl : Geltendmachung)
+    (h2000 : 2000 ≤ f.jahr) (h : heute ≤ fristendeWortlaut f 3) : abfertigungVerfallen f n heute kl k = .nein := by
+  have hj : ¬ f.jahr < 2000 := Nat.not_lt.mpr h2000
+  have he : (fristEnde k f 3).rechtzeitig heute = .ja :=
+    Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+      (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
+  simp [abfertigungVerfallen, hj, he, Wertung.nicht, Wertung.und]
+
+/-- Anwendung: Fälligkeit am 14. März 2024, Stand 1. März 2027, Klage unbekannt. -/
+example : abfertigungVerfallen ⟨2024, 3, 14⟩ none (⟨2027, 3, 1⟩ : Datum).toTag = .nein :=
+  bis_rechnerisch_nicht_verfallen _ _ _ _ _ (by decide) (by decide +kernel)
+
+/-- Befund (§ 13g): Wer spätestens am rechnerischen Ende wieder in einem BUAG-Arbeitsverhältnis steht, verliert den Anspruch zu keinem
+    späteren Tag (Fälligkeit ab 2000). -/
+theorem neue_beschaeftigung_verhindert_verfall (k : Fristkalender) (f : Datum) (t heute : Tag) (kl : Geltendmachung)
+    (h2000 : 2000 ≤ f.jahr) (h : t ≤ fristendeWortlaut f 3) : abfertigungVerfallen f (some t) heute kl k = .nein := by
+  have hj : ¬ f.jahr < 2000 := Nat.not_lt.mpr h2000
+  simp only [abfertigungVerfallen, hj, ite_false, h, ite_true]
+  cases (fristEnde k f 3).rechtzeitig heute <;> rfl
+
+/-- Anwendung: neue Beschäftigung am 1. März 2027, Stand 1. Juni 2027. -/
+example : abfertigungVerfallen ⟨2024, 3, 14⟩ (some (⟨2027, 3, 1⟩ : Datum).toTag) (⟨2027, 6, 1⟩ : Datum).toTag = .nein :=
+  neue_beschaeftigung_verhindert_verfall _ _ _ _ _ (by decide) (by decide +kernel)
+
+/-- Beispiele zum Wochenende: Beendigung und Fälligkeit am 13. März 2024, drei Jahre später ist der 13. März 2027 ein Samstag: Die Frist endet
+    am Montag, 15. März. Am 16. März ist die Bestreitung zu spät und der nicht eingeklagte Anspruch verfallen. Eine neue Beschäftigung am
+    13. März verhindert den Verfall, am 15. März ist das offen, am 16. März nicht mehr. Eine Klage am 15. März hält den Anspruch, am 16. März
+    nicht; ist die Klage unbekannt, bleibt es offen. -/
 theorem beispiele_fristen :
-    bestreitungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ false (⟨2027, 3, 15⟩ : Datum).toTag = true ∧
-    bestreitungRechtzeitig AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ false (⟨2027, 3, 16⟩ : Datum).toTag = false ∧
-    fristendeWortlaut ⟨2024, 3, 14⟩ 3 = (⟨2027, 3, 14⟩ : Datum).toTag ∧
-    abfertigungVerfallen AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ none (⟨2027, 3, 16⟩ : Datum).toTag = true ∧
-    abfertigungVerfallen AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ none (⟨2027, 3, 15⟩ : Datum).toTag = false ∧
-    abfertigungVerfallen AustrianLawLean.AVG.Fristen.kalender2026 ⟨2024, 3, 14⟩ (some (⟨2027, 3, 1⟩ : Datum).toTag) (⟨2027, 6, 1⟩ : Datum).toTag = false := by
-  decide
+    bestreitungRechtzeitig ⟨2024, 3, 13⟩ false (⟨2027, 3, 15⟩ : Datum).toTag = .ja ∧
+    bestreitungRechtzeitig ⟨2024, 3, 13⟩ false (⟨2027, 3, 16⟩ : Datum).toTag = .nein ∧
+    bestreitungRechtzeitig ⟨2024, 3, 13⟩ true (⟨2027, 3, 16⟩ : Datum).toTag = .ja ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ none (⟨2027, 3, 15⟩ : Datum).toTag = .nein ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ none (⟨2027, 3, 16⟩ : Datum).toTag .keine = .ja ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ none (⟨2027, 3, 16⟩ : Datum).toTag = .offen ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ none (⟨2027, 6, 1⟩ : Datum).toTag (.geklagt (⟨2027, 3, 15⟩ : Datum).toTag) = .nein ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ none (⟨2027, 6, 1⟩ : Datum).toTag (.geklagt (⟨2027, 3, 16⟩ : Datum).toTag) = .ja ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ (some (⟨2027, 3, 13⟩ : Datum).toTag) (⟨2027, 6, 1⟩ : Datum).toTag .keine = .nein ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ (some (⟨2027, 3, 15⟩ : Datum).toTag) (⟨2027, 6, 1⟩ : Datum).toTag .keine = .offen ∧
+    abfertigungVerfallen ⟨2024, 3, 13⟩ (some (⟨2027, 3, 16⟩ : Datum).toTag) (⟨2027, 6, 1⟩ : Datum).toTag .keine = .ja := by
+  decide +kernel
+
+/-- **Vierjahresfrist:** Beendigung am 13. März 2024, die gerichtliche Geltendmachung ist bis Montag, 13. März 2028 rechtzeitig, am 14. März
+    nicht. -/
+theorem vierjahresfrist_grenze :
+    bestreitungRechtzeitig ⟨2024, 3, 13⟩ true (⟨2028, 3, 13⟩ : Datum).toTag = .ja ∧
+    bestreitungRechtzeitig ⟨2024, 3, 13⟩ true (⟨2028, 3, 14⟩ : Datum).toTag = .nein := by
+  decide +kernel
+
+/-- **Vor 2000:** Beendigung oder Fälligkeit am 31. Dezember 1999 ist `offen`; am 1. Jänner 2000 wird gerechnet (Ende 1. Jänner 2003 ist ein
+    Feiertag, die Frist läuft bis 2. Jänner). -/
+theorem fristen_vor_2000 :
+    bestreitungRechtzeitig ⟨1999, 12, 31⟩ false (⟨2003, 1, 2⟩ : Datum).toTag = .offen ∧
+    abfertigungVerfallen ⟨1999, 12, 31⟩ none (⟨2010, 1, 1⟩ : Datum).toTag .keine = .offen ∧
+    bestreitungRechtzeitig ⟨2000, 1, 1⟩ false (⟨2003, 1, 2⟩ : Datum).toTag = .ja ∧
+    abfertigungVerfallen ⟨2000, 1, 1⟩ none (⟨2003, 1, 3⟩ : Datum).toTag .keine = .ja := by
+  decide +kernel
+
+/-- **Karfreitag:** Fälligkeit am 26. März 2024, drei Jahre später ist der Karfreitag, 26. März 2027. Am Dienstag nach Ostern, 30. März, sind
+    Rechtzeitigkeit und Verfall `offen`; am 31. März ist die Bestreitung zu spät und der Anspruch verfallen. -/
+theorem fristen_karfreitag :
+    bestreitungRechtzeitig ⟨2024, 3, 26⟩ false (⟨2027, 3, 30⟩ : Datum).toTag = .offen ∧
+    bestreitungRechtzeitig ⟨2024, 3, 26⟩ false (⟨2027, 3, 31⟩ : Datum).toTag = .nein ∧
+    abfertigungVerfallen ⟨2024, 3, 26⟩ none (⟨2027, 3, 30⟩ : Datum).toTag .keine = .offen ∧
+    abfertigungVerfallen ⟨2024, 3, 26⟩ none (⟨2027, 3, 31⟩ : Datum).toTag .keine = .ja := by
+  decide +kernel
 
 /-! ## Gesamtprüfung -/
 
