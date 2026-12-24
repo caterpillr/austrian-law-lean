@@ -2,16 +2,18 @@ import AustrianLawLean.RAO.Haftpflicht
 import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.VollstreckbarerNotariatsakt
+import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.WTBG.Disziplinar
 
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den zwei Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fünf Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`
+-- Modultabelle: Sieben Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -64,6 +66,32 @@ theorem frage_notar_3600 :
     beurteile ⟨true, false, false, false, true, 360000, false, false⟩ [] ⟨2027, 1, 1⟩ = .ordnungswidrigkeit ∧
     beurteile ⟨true, false, false, false, true, 360001, false, false⟩ [] ⟨2027, 1, 1⟩ = .disziplinarvergehen ∧
     beurteile ⟨true, false, false, false, true, 360001, true, true⟩ [] ⟨2027, 1, 1⟩ = .absehen := by
+  decide
+
+/-! ## Notare: Exekution und Vertretung -/
+
+open NO.VollstreckbarerNotariatsakt in
+/-- **Frage:** In einem Notariatsakt steht, dass ich meiner Bekannten 10 000 Euro bis Ende Juni zahle. Kann sie ohne Klage auf meine Sachen greifen lassen (Exekution führen)?
+    **Antwort:** Nur, wenn im Akt auch steht, dass Sie sich der sofortigen Vollstreckung unterwerfen. Außerdem muss er sagen, wer zahlt und wer bekommt, warum (den Rechtsgrund), was, wie viel und bis wann, und über die Sache muss man sich vergleichen dürfen (§ 3 NO). Fehlt die Unterwerfung oder eine dieser Angaben, braucht sie ein Urteil oder einen anderen Titel.
+    Die Unterwerfung kann auch in einem eigenen Notariatsakt stehen. Sie gilt für Erklärungen ab 1. Jänner 2006; ob Ihre Bekannte zugestimmt hat, ist dafür egal. -/
+theorem frage_exekution_notariatsakt :
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ vollstaendigerAkt = some .ja ∧
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungErklaert := .nein } = some .nein ∧
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with zeit := .nein } = some .nein ∧
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungOrt := .gesondertemNotariatsakt } = some .ja := by
+  decide
+
+open NO.Wirkungskreis in
+/-- **Frage:** Kann mich ein Notar in Österreich vor Gericht vertreten?
+    **Antwort:** Teilweise. Vor Verwaltungsbehörden und Verwaltungsgerichten ja. In Verfahren außer Streitsachen (etwa beim Erbe oder im Grundbuch) und im Exekutionsverfahren ja, außer wenn das Gesetz dort nur einen Rechtsanwalt zulässt. In einem Zivilprozess (Sie klagen oder werden geklagt) gibt § 5 NO dem Notar diese Befugnis in der Regel nicht;
+    eine Ausnahme gilt, wenn es an seinem Amtssitz weniger als zwei Rechtsanwälte gibt und das Verfahren vor dem Bezirksgericht läuft, das ihn als Gerichtskommissär heranzieht. Im Strafverfahren darf er beim Bezirksgericht verteidigen. -/
+theorem frage_notar_vor_gericht :
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .verwaltungsgericht .nein beispielSitz = some .besteht ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .ausserstreitGericht .nein beispielSitz = some .besteht ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .exekutionGericht .ja beispielSitz = some .ausgeschlossen ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein beispielSitz = some .nichtGeregelt ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein { beispielSitz with rechtsanwaelte := 1 } = some .besteht ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ (.strafgericht true) .nein beispielSitz = some .besteht := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe
