@@ -64,7 +64,7 @@ gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der
   `prospektAnlageD`, `offen` gibt `anlageDVorbehaltlichVO`, nie „ist zu erstellen“ (`mitVO_offen_nie_pflicht`, solange eine Befreiung in Betracht kommt). **Ein feststehender Mangel schlägt Offen:** Steht keine Befreiung fest
   oder verneint der Aufrufer die Rechtsfrage, ist das Ergebnis `prospektAnlageD`, auch wenn der andere Teil offen ist (`vo_nein_schlaegt_offen`, `mitVO_kein_tatbestand_schlaegt_offen`). Verfeinern von `offen` zu `ja` oder `nein` ändert ein
   bestimmtes Ergebnis nie (`vo_bestimmt_bleibt`, `mitVO_bestimmt_bleibt`). Alle anderen Ausgänge bleiben gleich (`mitVO_sonst_wie_bisher`); `prospektpflicht` und `prospektpflichtWertpapier` sind unverändert.
-  **Verhaltensänderung (Issues #794 und #795):** Ein Angebot nur mit Mindestbetrag oder Mindeststückelung hat jetzt die Tatfrage `ja` (bisher `offen`). Ohne Tatbestand der lit. a bis d ist die Tatfrage jetzt `offen` (bisher `nein`), und bei
+  **Verhaltensänderung (Issues #794 und #795):** Ein Angebot nur mit Mindestbetrag oder Mindeststückelung hat jetzt die Tatfrage `ja` (bisher `offen`); mit bejahter Rechtsfrage ist das Ergebnis dort `befreitNachVO` (bisher `anlageDVorbehaltlichVO`). Ohne Tatbestand der lit. a bis d ist die Tatfrage jetzt `offen` (bisher `nein`), und bei
   offener oder bejahter Rechtsfrage ist das Ergebnis `anlageDVorbehaltlichVO` (bisher `prospektAnlageD`); `prospektAnlageD` wie bisher braucht `weitere := .nein` (oder `beseitigtPflicht := .nein`).
 * **Ausgewiesen:** `befreit_gdw_befreiung` entfaltet `prospektpflicht` für Veranlagungen; die `example`-Sätze sind Rechenbeispiele.
 
@@ -92,7 +92,7 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `anlageD_nur_bei_verneinung`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_kleinanleger_nein`
+-- Modultabelle: §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `anlageD_nur_bei_verneinung`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_grenzfaelle`
 
 namespace AustrianLawLean.KMG.Prospektpflicht
 
@@ -489,7 +489,7 @@ def wertpapierMitBefreiung : Angebot := { wertpapierEins with nichtQualifizierte
 
 /-- **Tatfrage, Grenzen beidseitig:** Bei 149 nicht qualifizierten Personen je Staat liegt eine Befreiung vor (`ja`), bei 150 und bei 1000 nur dann nicht (`nein`), wenn die übrigen Tatbestände verneint sind, sonst `offen`; nur qualifizierte
     Anleger ist `ja`; Mindestbetrag oder Mindeststückelung von 100 000 Euro ist `ja` (Issue #794), 99 999 Euro nicht. -/
-theorem tatfrage_kleinanleger_nein :
+theorem tatfrage_grenzfaelle :
     befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 1000 } .nein = .nein ∧
     befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 1000 } = .offen ∧
     befreiungNachVOTatfrage { wertpapierEins with nichtQualifizierteJeStaat := 150 } .nein = .nein ∧
@@ -510,7 +510,6 @@ example :
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen = .anlageDVorbehaltlichVO ∧
     prospektpflichtWertpapierMitVO { wertpapierMitBefreiung with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .anlageDVorbehaltlichVO ∧
     prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .ja .nein = .prospektAnlageD ∧
-    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen .nein = .prospektAnlageD ∧
     prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen .nein = .prospektAnlageD ∧
     prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .anlageDVorbehaltlichVO ∧
     prospektpflichtWertpapierMitVO wertpapierMitBefreiung .offen = .befreit .unterZweiMillionen ∧

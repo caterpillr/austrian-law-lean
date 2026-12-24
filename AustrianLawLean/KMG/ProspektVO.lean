@@ -21,10 +21,10 @@ Einleitung: „Die Pflicht zur Veröffentlichung eines Prospekts gemäß Artikel
 * **lit. a bis d** (gerechnet in `KMG.Prospektpflicht.befreiungNachVOTatfrage`): „ein Wertpapierangebot, das sich ausschließlich an qualifizierte Anleger richtet“; „ein Wertpapierangebot, das sich an weniger als 150 natürliche oder juristische Personen pro Mitgliedstaat richtet, bei denen es sich nicht um qualifizierte Anleger handelt“; „ein Wertpapierangebot mit einer Mindeststückelung von 100 000 EUR“; „ein Wertpapierangebot, das sich an Anleger richtet, die bei jedem gesonderten Angebot Wertpapiere ab einem Mindestbetrag von 100 000 EUR pro Anleger erwerben“.
 * **lit. da:** „ein Angebot von Wertpapieren, die zum Handel an einem geregelten Markt oder einem KMU-Wachstumsmarkt zugelassen werden sollen und die mit bereits zum Handel am selben Markt zugelassenen Wertpapieren fungibel sind“, sofern (i)
   „die Wertpapiere machen über einen Zeitraum von 12 Monaten weniger als 30 % der Anzahl von Wertpapieren aus, die bereits zum Handel am selben Markt zugelassen sind“, (ii) „der Emittent der Wertpapiere befindet sich nicht in einem
-  Restrukturierungs- oder Insolvenzverfahren“ und (iii) „ein Dokument mit den in Anhang IX genannten Informationen wird bei der zuständigen Behörde des Herkunftsmitgliedstaats in elektronischer Form hinterlegt“ und veröffentlicht.
+  Restrukturierungs- oder Insolvenzverfahren“ und (iii) „ein Dokument mit den in Anhang IX genannten Informationen wird bei der zuständigen Behörde des Herkunftsmitgliedstaats in elektronischer Form hinterlegt und gemäß den Bestimmungen des Artikels 21 Absatz 2 der Öffentlichkeit zur gleichen Zeit wie dieser zuständigen Behörde zur Verfügung gestellt“.
 * **lit. db:** „ein Angebot von Wertpapieren, die mit Wertpapieren fungibel sind, die mindestens während der 18 Monate vor dem Angebot der neuen Wertpapiere ununterbrochen zum Handel an einem geregelten Markt oder einem KMU-Wachstumsmarkt
   zugelassen waren“, sofern (i) „die öffentlich angebotenen Wertpapiere werden nicht im Zusammenhang mit einer Übernahme im Wege eines Tauschangebots, einer Verschmelzung oder einer Spaltung begeben“, (ii) wie oben und (iii) wie oben.
-* **Unterabsatz zum Dokument:** „Das unter Unterabsatz 1 Buchstabe da Ziffer iii und Buchstabe db Ziffer iii genannte Dokument darf in gedruckter Version nicht mehr als elf DIN-A4-Seiten umfassen“.
+* **Unterabsatz zum Dokument:** „Das unter Unterabsatz 1 Buchstabe da Ziffer iii und Buchstabe db Ziffer iii genannte Dokument darf in gedruckter Version nicht mehr als elf DIN-A4-Seiten umfassen“; es „muss in einer Weise präsentiert und aufgemacht sein, die leicht lesbar ist“ und in einer dort genannten Sprache abgefasst sein.
 * **lit. e:** „Aktien, die im Austausch für bereits ausgegebene Aktien derselben Gattung ausgegeben werden, sofern mit der Emission dieser neuen Aktien keine Kapitalerhöhung des Emittenten verbunden ist“.
 * **lit. f:** „Wertpapiere, die anlässlich einer Übernahme im Wege eines Tauschangebots angeboten werden, sofern ein Dokument gemäß den Bestimmungen des Artikels 21 Absatz 2 der Öffentlichkeit zur Verfügung gestellt wurde“.
 * **lit. g:** „Wertpapiere, die anlässlich einer Verschmelzung oder Spaltung angeboten oder zugeteilt werden bzw. zugeteilt werden sollen“, mit demselben Vorbehalt.
@@ -48,26 +48,26 @@ Keine abgefragt: Die Module rechnen den Wortlaut der Verordnung; Rechtsprechung 
 
 ## Befunde
 
-* **Ein einziger verneinter Buchstabe reicht nicht (`tatfrage_nein_gdw`):** Die übrigen Tatbestände sind erst verneint, wenn jeder der neun Werte `nein` ist; ein bejahter genügt für `ja` (`tatfrage_ja_gdw`).
-* **Die Zahlengrenzen sind „weniger als“ und „mindestens“:** Genau 30 % (lit. da) und genau 150 000 000 Euro (lit. j) befreien nicht (`litDa_genau_30_nein`, `litJ_genau_150_mio_nein`); genau 18 Monate Zulassung genügen für lit. db (`litDb_grenze`).
+* **Ein einziger verneinter Buchstabe reicht nicht (`weitere_nein_gdw`):** Die übrigen Tatbestände sind erst verneint, wenn jeder der neun Werte `nein` ist; ein bejahter genügt für `ja` (`weitere_ja_gdw`).
+* **Die Zahlengrenzen sind „weniger als“ und „mindestens“:** Genau 30 % (lit. da) und genau 150 000 000 Euro (lit. j) befreien nicht (`litDa_genau_30_nein`, `litJ_genau_150_mio_nein`); unter 18 Monaten Zulassung gilt lit. db nicht (`litDb_grenze`), ab 18 Monaten bei sonst erfüllten Voraussetzungen schon (`litDb_ab_18`).
 * **lit. f und g gelten nie für Nichtdividendenwerte (`litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`, Abs 6a und 6b).**
 
 ## Lesarten
 
-* **Überlanges Dokument (lit. da und db):** Die Verordnung begrenzt das Dokument auf elf Seiten, nennt aber keine Folge. Ist alles andere erfüllt und das Dokument länger, ist das Ergebnis `offen`, weder `ja` noch `nein`.
+* **Mängel der Form des Dokuments (lit. da und db):** Die Verordnung verlangt höchstens elf Seiten, leichte Lesbarkeit und bestimmte Sprachen, nennt aber keine Folge eines Verstoßes. Ist alles andere erfüllt und eines davon verletzt, ist das Ergebnis `offen`, weder `ja` noch `nein`.
 * **lit. da, Zählung:** Die 30 % rechnet das Modell mit der Anzahl der Wertpapiere „über einen Zeitraum von 12 Monaten“ (der Aufrufer zählt sie, dieses Angebot eingeschlossen) gegen die Anzahl der bereits zugelassenen.
 * **lit. g, Buchstaben a und b:** Das Modell verlangt nicht, dass a zur Verschmelzung und b zur Spaltung passt; der Aufrufer beantwortet die beiden Fragen.
 
 ## Nicht modelliert
 
-* Sprache und Gestaltung des Dokuments nach Anhang IX und sein Inhalt; der Inhalt der Dokumente nach lit. f bis i; die Berechnung der Gesamtgegenwerte nach dem Unterabsatz zu lit. j (der Aufrufer gibt die Summe an).
+* Welche Sprachen und welche Gestaltung im Einzelnen genügen (Eingabe `formUndSprache`), und der Inhalt des Dokuments nach Anhang IX; der Inhalt der Dokumente nach lit. f bis i; die Berechnung der Gesamtgegenwerte nach dem Unterabsatz zu lit. j (der Aufrufer gibt die Summe an).
 * Der Schwellenwert der Verordnung (EU) 2020/1503 (lit. k; Eingabe).
-* Art 1 Abs 5 (Zulassung zum Handel), Art 3; ob eine Befreiung nach Abs 4 die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 beseitigt, ist offen (`KMG.Prospektpflicht`, Issue #144).
+* Die Wertpapierarten, auf die die Verordnung nach Art 1 Abs 2 gar nicht anzuwenden ist (unter anderem Anteile offener Fonds, von Mitgliedstaaten garantierte Wertpapiere); Art 1 Abs 5 (Zulassung zum Handel), Art 3; ob eine Befreiung nach Abs 4 die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 beseitigt, ist offen (`KMG.Prospektpflicht`, Issue #144).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6a und 6b der Verordnung (EU) 2017/1129 | `tatfrage_nein_gdw`, `litDa_genau_30_nein`, `litDb_grenze`, `litJ_genau_150_mio_nein`, `litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`, `vor_fassung_offen`
+-- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6a und 6b der Verordnung (EU) 2017/1129 | `weitere_nein_gdw`, `litDa_genau_30_nein`, `litDb_grenze`, `litDb_ab_18`, `litJ_genau_150_mio_nein`, `litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`, `weitere_vor_fassung_offen`
 
 namespace AustrianLawLean.KMG.ProspektVO
 
@@ -84,18 +84,20 @@ structure AngabenDa where
   bereitsZugelassen : Nat
   /-- Der Emittent befindet sich in einem Restrukturierungs- oder Insolvenzverfahren. -/
   restrukturierungOderInsolvenz : Bool
-  /-- Das Dokument nach Anhang IX ist elektronisch hinterlegt und veröffentlicht. -/
+  /-- Das Dokument nach Anhang IX ist elektronisch bei der Behörde hinterlegt und der Öffentlichkeit zur gleichen Zeit nach Art 21 Abs 2 zur Verfügung gestellt. -/
   dokumentHinterlegtUndVeroeffentlicht : Bool
   /-- Seiten der gedruckten Fassung des Dokuments in DIN A4. -/
   seiten : Nat
+  /-- Das Dokument ist leicht lesbar aufgemacht und in einer zulässigen Sprache abgefasst. -/
+  formUndSprache : Bool
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. da. Ein Dokument mit mehr als elf Seiten ergibt bei sonst erfüllten Voraussetzungen `offen` (Lesart, siehe Kopf).
+/-- Art 1 Abs 4 lit. da. Ein Dokument mit mehr als elf Seiten oder mit mangelnder Form oder Sprache ergibt bei sonst erfüllten Voraussetzungen `offen` (Lesart, siehe Kopf).
 -/
 def litDa (a : AngabenDa) : Wertung :=
   if a.zulassungUndFungibel && decide (10 * a.anzahl12Monate < 3 * a.bereitsZugelassen) && !a.restrukturierungOderInsolvenz &&
       a.dokumentHinterlegtUndVeroeffentlicht then
-    if a.seiten ≤ 11 then .ja else .offen
+    if a.seiten ≤ 11 && a.formUndSprache then .ja else .offen
   else .nein
 
 /-- Tatsachen zu lit. db. -/
@@ -108,17 +110,19 @@ structure AngabenDb where
   uebernahmeVerschmelzungSpaltung : Bool
   /-- Der Emittent befindet sich in einem Restrukturierungs- oder Insolvenzverfahren. -/
   restrukturierungOderInsolvenz : Bool
-  /-- Das Dokument nach Anhang IX ist elektronisch hinterlegt und veröffentlicht. -/
+  /-- Das Dokument nach Anhang IX ist elektronisch bei der Behörde hinterlegt und der Öffentlichkeit zur gleichen Zeit nach Art 21 Abs 2 zur Verfügung gestellt. -/
   dokumentHinterlegtUndVeroeffentlicht : Bool
   /-- Seiten der gedruckten Fassung des Dokuments in DIN A4. -/
   seiten : Nat
+  /-- Das Dokument ist leicht lesbar aufgemacht und in einer zulässigen Sprache abgefasst. -/
+  formUndSprache : Bool
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. db (Seitenzahl wie bei `litDa`). -/
+/-- Art 1 Abs 4 lit. db (Seitenzahl, Form und Sprache wie bei `litDa`). -/
 def litDb (a : AngabenDb) : Wertung :=
   if a.fungibel && decide (18 ≤ a.monateZugelassen) && !a.uebernahmeVerschmelzungSpaltung && !a.restrukturierungOderInsolvenz &&
       a.dokumentHinterlegtUndVeroeffentlicht then
-    if a.seiten ≤ 11 then .ja else .offen
+    if a.seiten ≤ 11 && a.formUndSprache then .ja else .offen
   else .nein
 
 /-- Art 1 Abs 4 lit. e: Aktien im Austausch für Aktien derselben Gattung ohne Kapitalerhöhung. -/
@@ -229,11 +233,11 @@ def Weitere.keine : Weitere :=
 /-! ## Sätze -/
 
 /-- Vor dem 4. 12. 2024 sagt das Modell zu den übrigen Tatbeständen nichts. -/
-theorem vor_fassung_offen (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = true) : w.tatfrage t = .offen := by
+theorem weitere_vor_fassung_offen (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = true) : w.tatfrage t = .offen := by
   simp [Weitere.tatfrage, h]
 
 /-- **Verneint ist erst, wer jeden Tatbestand verneint:** ab dem 4. 12. 2024 ist die Tatfrage genau dann `nein`, wenn alle neun Werte `nein` sind. -/
-theorem tatfrage_nein_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
+theorem weitere_nein_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
     w.tatfrage t = .nein ↔ w = Weitere.keine := by
   obtain ⟨da, db, e, f, g, h', i, j, k⟩ := w
   unfold Weitere.tatfrage Weitere.werte Weitere.keine
@@ -243,7 +247,7 @@ theorem tatfrage_nein_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = 
   simp only [hz, true_and, and_assoc]
 
 /-- **Ein bejahter Tatbestand genügt** (ab dem 4. 12. 2024), auch wenn andere offen sind. -/
-theorem tatfrage_ja_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
+theorem weitere_ja_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
     w.tatfrage t = .ja ↔ Wertung.ja ∈ w.werte := by
   have hz : ∀ (l : List Wertung) (x : Wertung), l.foldl Wertung.oder x = .ja ↔ x = .ja ∨ Wertung.ja ∈ l := by
     intro l
@@ -277,6 +281,12 @@ theorem litDb_grenze (a : AngabenDb) (h : a.monateZugelassen < 18) : litDb a = .
   have : ¬ (18 ≤ a.monateZugelassen) := by omega
   simp [litDb, this]
 
+/-- lit. db: Ab 18 Monaten Zulassung befreit sie, wenn alle übrigen Voraussetzungen erfüllt sind. -/
+theorem litDb_ab_18 (a : AngabenDb) (h : 18 ≤ a.monateZugelassen) (h1 : a.fungibel = true) (h2 : a.uebernahmeVerschmelzungSpaltung = false)
+    (h3 : a.restrukturierungOderInsolvenz = false) (h4 : a.dokumentHinterlegtUndVeroeffentlicht = true) (h5 : a.seiten ≤ 11) (h6 : a.formUndSprache = true) :
+    litDb a = .ja := by
+  simp [litDb, h, h1, h2, h3, h4, h5, h6]
+
 /-- lit. f: Nie für Nichtdividendenwerte (Abs 6a). -/
 theorem litF_nur_dividendenwerte (a : AngabenF) (h : a.dividendenwert = false) : litF a = .nein := by
   simp [litF, h, Wertung.ofBool, Wertung.und]
@@ -293,9 +303,9 @@ theorem litJ_genau_150_mio_nein (a : AngabenJ) (h : 15000000000 ≤ a.gesamt12Mo
 /-! ## Beispiele (fiktive Zahlen) -/
 
 /-- Kapitalerhöhung um 29,9 % mit kurzem Dokument. -/
-def beispielDa : AngabenDa := ⟨true, 299, 1000, false, true, 11⟩
+def beispielDa : AngabenDa := ⟨true, 299, 1000, false, true, 11, true⟩
 
-example : litDa beispielDa = .ja ∧ litDa { beispielDa with anzahl12Monate := 300 } = .nein ∧ litDa { beispielDa with seiten := 12 } = .offen ∧
+example : litDa beispielDa = .ja ∧ litDa { beispielDa with anzahl12Monate := 300 } = .nein ∧ litDa { beispielDa with seiten := 12 } = .offen ∧ litDa { beispielDa with formUndSprache := false } = .offen ∧
     litDa { beispielDa with restrukturierungOderInsolvenz := true } = .nein ∧ litDa { beispielDa with zulassungUndFungibel := false } = .nein ∧
     litDa { beispielDa with dokumentHinterlegtUndVeroeffentlicht := false, seiten := 12 } = .nein := by decide
 
@@ -303,13 +313,15 @@ example : litDa { beispielDa with anzahl12Monate := 100 } = .ja := litDa_weniger
 
 example : litDa { beispielDa with anzahl12Monate := 300 } = .nein := litDa_genau_30_nein _ (by decide)
 
-def beispielDb : AngabenDb := ⟨true, 18, false, false, true, 11⟩
+def beispielDb : AngabenDb := ⟨true, 18, false, false, true, 11, true⟩
 
-example : litDb beispielDb = .ja ∧ litDb { beispielDb with monateZugelassen := 17 } = .nein ∧ litDb { beispielDb with seiten := 12 } = .offen ∧
+example : litDb beispielDb = .ja ∧ litDb { beispielDb with monateZugelassen := 17 } = .nein ∧ litDb { beispielDb with seiten := 12 } = .offen ∧ litDb { beispielDb with formUndSprache := false } = .offen ∧
     litDb { beispielDb with uebernahmeVerschmelzungSpaltung := true } = .nein ∧ litDb { beispielDb with restrukturierungOderInsolvenz := true } = .nein ∧
     litDb { beispielDb with fungibel := false } = .nein ∧ litDb { beispielDb with dokumentHinterlegtUndVeroeffentlicht := false } = .nein := by decide
 
 example : litDb { beispielDb with monateZugelassen := 17 } = .nein := litDb_grenze _ (by decide)
+
+example : litDb beispielDb = .ja := litDb_ab_18 _ (by decide) rfl rfl rfl rfl (by decide) rfl
 
 example : litE true false = .ja ∧ litE true true = .nein ∧ litE false false = .nein := by decide
 
@@ -347,11 +359,11 @@ example : Weitere.keine.tatfrage ⟨2024, 12, 4⟩ = .nein ∧ Weitere.keine.tat
     ({} : Weitere).tatfrage ⟨2026, 12, 24⟩ = .offen ∧ ({ i := .ja } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja ∧
     ({ Weitere.keine with k := .offen } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .offen := by decide
 
-example : Weitere.keine.tatfrage ⟨2024, 12, 3⟩ = .offen := vor_fassung_offen _ _ (by decide)
+example : Weitere.keine.tatfrage ⟨2024, 12, 3⟩ = .offen := weitere_vor_fassung_offen _ _ (by decide)
 
-example : Weitere.keine.tatfrage ⟨2026, 12, 24⟩ = .nein := (tatfrage_nein_gdw _ _ (by decide)).2 rfl
+example : Weitere.keine.tatfrage ⟨2026, 12, 24⟩ = .nein := (weitere_nein_gdw _ _ (by decide)).2 rfl
 
-example : ({ i := .ja } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja := (tatfrage_ja_gdw _ _ (by decide)).2 (by decide)
+example : ({ i := .ja } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja := (weitere_ja_gdw _ _ (by decide)).2 (by decide)
 
 /-- Anschluss an das KMG: Acht Millionen Euro, 300 Personen, alle übrigen Tatbestände verneint ergibt die Pflicht nach dem Wortlaut; mit einem Mitarbeiterangebot (lit. i) und offener Rechtsfrage den Vorbehalt. -/
 example :
