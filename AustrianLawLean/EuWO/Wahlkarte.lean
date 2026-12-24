@@ -51,6 +51,7 @@ Bezirkswahlbehörde weiterzuleiten.“
 
 §§ 26 bis 28 und 46 wurden mit dem Wahlrechtsänderungsgesetz 2023 geändert (§ 91 Abs 17, 1. Jänner 2024). Alle
 Funktionen mit einem Wahltag liefern für Wahltage davor `none`; die früheren Fassungen sind nicht modelliert.
+`besucherRechtzeitig`, `einschreiben` und `duplikat` sind Rechenschritte der heutigen Fassung ohne Datumsgrenze.
 
 ## Lesarten
 
@@ -107,17 +108,25 @@ open AustrianLawLean.BPraesWG.Briefwahl (inkrafttreten bisSiebzehn siebzehnUhr A
     § 26 Abs 2: Mobilität oder Haft und Wunsch nach der besonderen Wahlbehörde, soweit nicht §§ 58 oder 60 in
     Betracht kommen.
     @key 10001436/p26/abs2 -/
-def anspruch (verhindert unmoeglichMobilitaetOderHaft willBesondereBehoerde ausuebung58oder60 : Bool) : Bool :=
-  verhindert || (unmoeglichMobilitaetOderHaft && willBesondereBehoerde && !ausuebung58oder60)
+def anspruch (wahltag : Nat) (verhindert unmoeglichMobilitaetOderHaft willBesondereBehoerde ausuebung58oder60 : Bool) :
+    Option Bool :=
+  if wahltag < inkrafttreten then none
+  else some (verhindert || (unmoeglichMobilitaetOderHaft && willBesondereBehoerde && !ausuebung58oder60))
 
 /-- Abs 1 genügt allein; Abs 2 scheitert, wenn §§ 58 oder 60 in Betracht kommen oder keine besondere Wahlbehörde
     gewollt ist. -/
-theorem anspruch_faelle :
-    (∀ m w a : Bool, anspruch true m w a = true) ∧ (∀ m w : Bool, anspruch false m w true = false) ∧
-    (∀ m a : Bool, anspruch false m false a = false) ∧ anspruch false true true false = true := by
-  refine ⟨fun _ _ _ => rfl, ?_, ?_, rfl⟩
-  · intro m w; cases m <;> cases w <;> rfl
-  · intro m a; cases m <;> cases a <;> rfl
+theorem anspruch_faelle (w : Nat) (h : inkrafttreten ≤ w) :
+    (∀ m b a : Bool, anspruch w true m b a = some true) ∧ (∀ m b : Bool, anspruch w false m b true = some false) ∧
+    (∀ m a : Bool, anspruch w false m false a = some false) ∧ anspruch w false true true false = some true := by
+  have h' : ¬ w < inkrafttreten := by omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro m b a; simp [anspruch, h']
+  · intro m b; simp [anspruch, h']
+  · intro m a; simp [anspruch, h']
+  · simp [anspruch, h']
+
+example : anspruch (AVG.Fristen.tagNr 2024 6 9) true false false false = some true ∧
+    anspruch (AVG.Fristen.tagNr 2019 5 26) true false false false = none := by decide
 
 /-! ## Antrag (§ 27 Abs 1) -/
 
@@ -244,10 +253,17 @@ example : duplikat true false false = .nein ∧ duplikat false false false = .be
 
 /-- § 28 Abs 1: Die Auskunft, ob eine Wahlkarte ausgestellt wurde, ist bis zum 29. Tag nach dem Wahltag zu geben.
     @key 10001436/p28/abs1/satz2 -/
-def auskunftsPflicht (wahltag tag : Nat) : Bool := tag ≤ wahltag + 29
+def auskunftsPflicht (wahltag tag : Nat) : Option Bool :=
+  if wahltag < inkrafttreten then none else some (decide (tag ≤ wahltag + 29))
 
-theorem auskunft_grenze (w : Nat) : auskunftsPflicht w (w + 29) = true ∧ auskunftsPflicht w (w + 30) = false := by
-  simp [auskunftsPflicht]
+theorem auskunft_grenze (w : Nat) (h : inkrafttreten ≤ w) :
+    auskunftsPflicht w (w + 29) = some true ∧ auskunftsPflicht w (w + 30) = some false := by
+  have h' : ¬ w < inkrafttreten := by omega
+  simp [auskunftsPflicht, h']
+
+example : auskunftsPflicht (AVG.Fristen.tagNr 2024 6 9) (AVG.Fristen.tagNr 2024 7 8) = some true ∧
+    auskunftsPflicht (AVG.Fristen.tagNr 2024 6 9) (AVG.Fristen.tagNr 2024 7 9) = some false ∧
+    auskunftsPflicht (AVG.Fristen.tagNr 2019 5 26) 0 = none := by decide
 
 /-! ## Briefwahl: Nichtigkeit (§ 46 Abs 3) -/
 
