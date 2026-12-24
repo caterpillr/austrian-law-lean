@@ -123,11 +123,9 @@ davon einer zum aufgehobenen Wählerevidenzgesetz 1973).
 ## Nicht modelliert
 
 * Das Zentrale Wählerregister und die Datenverarbeitung (§ 1 Abs 3, § 4), die Einsichtnahme (§ 5).
-* Die Verlegung des Hauptwohnsitzes zwischen Gemeinden samt Streichung und Verständigung (§ 2 Abs 2) und
-  die Beibehaltung der Eintragung bei Festnahme oder Anhaltung (§ 2 Abs 1 Sätze 2 und 3, Abs 2 letzte Sätze).
-* Der Auslandsaufenthalt als Dauer, auch die Höchstdauer von zehn Jahren nach Anzeige der Verlegung des
-  Hauptwohnsitzes ins Ausland (§ 2 Abs 3 Satz 1): das Gesetz nennt keinen Beginn der zehn Jahre für diesen
-  Fall.
+* Verlegung zwischen Gemeinden (§ 2 Abs 2), Festnahme und Anhaltung (§ 2 Abs 1 Satz 2) und die Führung im Ausland
+  (§ 2 Abs 3 Satz 1): `WEviG/Verlegung.lean`. Offen bleiben dort der Beginn der Zehnjahresfrist und die Beibehaltung
+  der Eintragung bei Anhaltung (§ 2 Abs 1 Sätze 2 und 3, Abs 2 letzte Sätze).
 * Die Wiederholung: „spätestens alle zehn Jahre“ ist ein wiederkehrender Takt; modelliert ist nur die erste Frist
   ab der Eintragung, nicht, ob die nächste ab der Erklärung läuft.
 * Der Antrag, der nicht zu einer Eintragung führt, und die Verständigung des Antragstellers (§ 3 Abs 6 Satz 3).
