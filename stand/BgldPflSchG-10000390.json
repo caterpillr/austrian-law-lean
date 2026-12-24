@@ -1,0 +1,23 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000390",
+  "indizes": [
+    "5000 Hauptschule, Pflichtschule, Volksschule"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldPflSchG",
+      "gesetzesnummer": "10000390",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LBG40024839",
+      "hash": "sha256:fa7daaa9f90d6f9471a59dbf6c49ea617b33a5f6a6236d4267e0087569fafc52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

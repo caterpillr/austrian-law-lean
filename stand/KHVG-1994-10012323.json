@@ -116,6 +116,9 @@
       "dateien": [
         "AustrianLawLean/KHVG/Laufzeit.lean",
         "AustrianLawLean/KHVG/LaufzeitAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR12156059"
       ]
     },
     {
@@ -143,6 +146,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/KHVG/Laufzeit.lean"
+      ],
+      "historisch": [
+        "NOR40026731",
+        "NOR40088463"
       ]
     },
     {

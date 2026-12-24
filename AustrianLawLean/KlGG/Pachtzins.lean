@@ -94,13 +94,10 @@ und den vorangehenden Werktag (`Fristfunktion.rueckwaerts`) sowie die Zählweise
 * @nicht-modelliert 10011324/p5/abs1: Höchstbetrag des Pachtzinses: „angemessener Betrag“ nach den Umständen des Falles (Lage, Bodenbeschaffenheit): Wertung ohne Zahl (RS0119536 liest die „Angemessenheit“ als „Zulässigkeit“).
 * @nicht-modelliert 10011324/p5/abs2: Änderung des Pachtzinses bei wesentlicher Änderung der Umstände: Wertung (RS0143712: „wesentliche Änderung der Sachlage“).
 * @nicht-modelliert 10011324/p5/abs3: Entscheidung des Bezirksgerichts im Streit über Angemessenheit oder Änderung: Verfahrensregel.
-* @nicht-modelliert 10011324/p5/abs4/satz2: Hemmung der Verjährung, solange ein Verfahren zur Festsetzung des Pachtzinses anhängig ist; `rueckforderungInFrist` rechnet die Frist ohne Hemmung und gibt damit bei Hemmung zu früh das Ende der Frist an.
 * @nicht-modelliert 10011324/p5/abs4/satz3: Unverzichtbarkeit des Rückforderungsanspruchs im Voraus: Rechtsfolge für Vereinbarungen, die das Modell nicht führt.
 * @nicht-modelliert 10011324/p11/abs3: Änderung des Unterpachtzinses bei wesentlicher Änderung der Umstände: Wertung.
 * @nicht-modelliert 10011324/p11/abs4: Entscheidung des Bezirksgerichts im Streit über Angemessenheit oder Änderung des Unterpachtzinses: Verfahrensregel.
-* @nicht-modelliert 10011324/p11/abs5/satz1: Recht des Generalpächters, den Ersatz der dem bisherigen Unterpächter geleisteten Entschädigung (§ 16 Abs 1) zu verlangen: Höhe der Ablöse nach § 16 Abs 1 ist nicht modelliert.
 * @nicht-modelliert 10011324/p11/abs5/satz3: Unverzichtbarkeit des Rückforderungsanspruchs im Voraus.
-* @nicht-modelliert 10011324/p11/abs6/satz2: Hemmung der Verjährung bei anhängigem Verfahren zur Festsetzung des Unterpachtzinses (wie § 5 Abs 4 Satz 2).
 * @nicht-modelliert 10011324/p11/abs6/satz3: Unverzichtbarkeit des Rückforderungsanspruchs im Voraus.
 * @nicht-modelliert 10011324/p11a/abs1/satz2: Abschriften auf Verlangen eines Unterpächters, auf seine Kosten: Anspruch ohne Zahl oder Frist, die das Modell prüft.
 * @nicht-modelliert 10011324/p11a/abs2: Entscheidung des Bezirksgerichts über Richtigkeit der Abrechnung und Angemessenheit der Verwaltungskosten: Verfahrensregel.
@@ -201,7 +198,7 @@ def abloeseRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (l
   rueckforderungInFrist r k leistung stichtag 1
 
 /-- § 5 Abs 4 Satz 1 und § 11 Abs 6 Satz 1: Der Anspruch auf Rückforderung überhöhten Pachtzinses besteht innerhalb von drei
-    Jahren ab der Leistung (ohne Hemmung, siehe ‚Nicht modelliert‘). Mit Verschiebung nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`).
+    Jahren ab der Leistung (ohne Hemmung; mit Hemmung: `KlGG.Hemmung.rueckforderbar`). Mit Verschiebung nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`).
     @key 10011324/p5/abs4/satz1, 10011324/p11/abs6/satz1 -/
 def pachtzinsRueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum) : Wertung :=
   rueckforderungInFrist r k leistung stichtag 3

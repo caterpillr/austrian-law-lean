@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/SchZG/Schuljahr.lean"
       ]

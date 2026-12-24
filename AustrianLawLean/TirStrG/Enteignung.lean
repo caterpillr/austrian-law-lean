@@ -1,0 +1,174 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Straßengesetz: Rückübereignung und Kostenersatz (§§ 73, 74)
+
+Fassung: RIS, Landesrecht Tirol, Stichtag 24. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000250. Geltende Dokumente: § 73 `LTI40036982`
+(gültig ab 1. 6. 2015), § 74 `LTI40036983` (gültig ab 1. 1. 2015, beide LGBl. Nr. 187/2014).
+Zitate (RIS, Landesrecht Tirol, Gesetzesnummer 20000250):
+* **§ 73 Abs 1:** „Ein Antrag auf Rückübereignung kann innerhalb von zwei Jahren nach dem Ablauf der im Ausspruch über die Enteignung nach § 70 Abs. 2 lit. b festgesetzten Frist bzw. der im § 44 Abs. 6 festgelegten Frist für die Wirksamkeit der Straßenbaubewilligung bzw. nach der Fertigstellung des Vorhabens, längstens jedoch innerhalb von zehn Jahren nach dem rechtskräftigen Ausspruch über die Enteignung gestellt werden.“
+* **§ 73 Abs 5:** „Wird dem Antrag auf Rückübereignung stattgegeben, so hat der Enteigner die Verfahrenskosten zu tragen.“
+* **§ 74:** „Dem Enteigneten und dem Nebenberechtigten gebührt voller Kostenersatz, soweit der Enteignungsantrag ab- oder zurückgewiesen oder in einem nicht nur geringfügigen Umfang zurückgezogen wird. In allen anderen Fällen gebührt dem Enteigneten und dem Nebenberechtigten eine Pauschalvergütung in Höhe von 1,5 v. H. der festgesetzten Vergütung, mindestens aber von 500,– Euro und höchstens von 7.500,– Euro.“
+
+Keine Rechtsauskunft. Siehe README.
+
+## Rechtsprechung
+
+VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG Tir`): § 73 3 Treffer, § 74 13 Treffer (die sechs jüngsten gesehen). OGH, VfGH und Entscheidungstexte nicht abgefragt.
+* VwGH 90/06/0024, ECLI:AT:VWGH:1990:1990060024.X01: Das Vorhaben ist im Enteignungsbescheid genau zu beschreiben, weil sonst die Rückübereignung nach § 73 beeinträchtigt wäre. VwGH 92/04/0069: § 73 sieht die Rückübereignung auf Antrag des Enteigneten vor. Zu den Fristen sagen sie nichts.
+* VwGH Ro 2016/06/0005, ECLI:AT:VWGH:2017:RO2016060005.J03: Aufwendungen im Verfahren über den Kostenersatz selbst sind nicht ersatzfähig. Den Umfang des vollen Ersatzes rechnet das Modell nicht.
+
+## Fristende an freien Tagen
+
+Die Zwei- und die Zehnjahresfrist des § 73 Abs 1 sind Erklärungsfristen (Antrag auf Rückübereignung) und materiellrechtlich, weil mit ihnen der Anspruch endet. Nach VwGH 95/18/0786 gilt für materiellrechtliche Fristen nicht § 33 Abs 2 AVG, wohl aber Art 5
+EuFrÜb (`Grundlagen.Fristende`, `Regel.zivilrecht`); keine Entscheidung zu diesem Gesetz. `offen` bleiben der Karfreitag und der
+24. Dezember.
+
+## Geltungsbeginn
+
+§ 73 ist für Aussprüche ab dem 1. 6. 2015, § 74 ab dem 1. 1. 2015 modelliert; davor sagen die Funktionen `none` (frühere Fassungen § 73 ab
+1. 4. 1989 und 1. 1. 2014, § 74 vier ab 1. 4. 1989, nicht ausgewertet).
+
+## Befunde
+
+* **Die Zehnjahresgrenze schneidet die Zweijahresfrist ab (`zehn_jahre_kappen`):** Wird das Vorhaben erst spät fertig, kann die Frist kürzer als zwei Jahre oder schon abgelaufen sein.
+* **Die Pauschale liegt zwischen 500 und 7 500 Euro (`pauschale_grenzen`).**
+
+## Nicht modelliert
+
+* @nicht-modelliert 20000250/p73/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Rechte nach Rückübereignung
+* @nicht-modelliert 20000250/p73/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Rückerstattungsbetrag
+* @nicht-modelliert 20000250/p73/abs4: Verweis auf den Vollzug nach § 71, nicht modelliert
+* **COVID-19:** Lief die Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende `offen`
+  (`mitHemmung`); die Rechtsfrage ist nicht geprüft.
+* § 73 Abs 2 bis 4 (Folgen für erloschene Rechte, Rückerstattungsbetrag, Vollzug), § 70 Abs 2 lit b und § 44 Abs 6 (die Fristen selbst sind Eingabe).
+* § 61 bis § 72 (Zweck, Notwendigkeit, Umfang, Vergütung der Enteignung, Verfahren).
+-/
+
+-- Modultabelle: §§ 73, 74 Tiroler Straßengesetz (Rückübereignung binnen zwei und höchstens zehn Jahren, Pauschalvergütung 1,5 Prozent) | `zehn_jahre_kappen`, `pauschale_grenzen`
+
+namespace AustrianLawLean.TirStrG.Enteignung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
+
+/-- Ab diesem Tag gilt die modellierte Fassung (1. 6. 2015, siehe `## Geltungsbeginn`). -/
+def giltAb : Datum := ⟨2015, 6, 1⟩
+/-- Ab diesem Tag gilt die modellierte Fassung (1. 1. 2015, siehe `## Geltungsbeginn`). -/
+def giltAb74 : Datum := ⟨2015, 1, 1⟩
+
+/-- Ist `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? Materiellrechtliche Frist, vor deren Ablauf zu handeln ist
+    (siehe `## Fristende an freien Tagen`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb auf den nächsten
+    Werktag (VwGH 95/18/0786). `offen` bleiben der Karfreitag (Notifikation offen) und der 24. Dezember (§ 33 Abs 2 AVG nennt ihn, Art 5
+    nicht). -/
+def bisEnde (k : Fristkalender) (ende : Datum) (tag : Datum) : Wertung :=
+  if tag.jahr < 2000 then .ja -- liegt vor jedem Fristende; `Datum.toTag` zählt erst ab 2000
+  else (Ende.aus (Regel.zivilrecht.ende k ende.toTag).frueh (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
+
+/-- Die drei Gründe des § 73 Abs 1 mit dem Tag, ab dem die Zweijahresfrist läuft. -/
+inductive Grund where
+  /-- Das Vorhaben wurde nicht in der Frist des § 70 Abs 2 lit b ausgeführt; `ablauf` ist deren Ende. -/
+  | fristAbgelaufen (ablauf : Datum)
+  /-- Die Straßenbaubewilligung ist nach § 44 Abs 6 erloschen; `erloschen` ist der Tag des Erlöschens. -/
+  | bewilligungErloschen (erloschen : Datum)
+  /-- Nach der Fertigstellung wurde der Gegenstand nur in geringerem Umfang benötigt. -/
+  | geringererUmfang (fertigstellung : Datum)
+  deriving DecidableEq, Repr
+
+/-- Der Tag, ab dem die zwei Jahre laufen. -/
+def Grund.beginn : Grund → Datum
+  | .fristAbgelaufen d | .bewilligungErloschen d | .geringererUmfang d => d
+
+/-- **COVID-Unterbrechung als offene Frage:** Lief die Frist (`beginn` bis `ende`) über den Zeitraum 22. 3. bis 30. 4. 2020, dann wird
+    ein ‚verspätet‘ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`: Ob das Verwaltungsrechtliche
+    COVID-19-Begleitgesetz diese Frist erfasst (Text hier nicht gelesen), entscheidet das Modell nicht. -/
+def mitHemmung (beginn ende tag : Datum) (w : Wertung) : Wertung :=
+  if w == .nein && beginn.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && decide (2000 ≤ tag.jahr ∧ tag.toTag ≤ ende.toTag + 44) then .offen else w
+
+/-- **§ 73 Abs 1 Satz 2**: Ist der Antrag am `tag` rechtzeitig: binnen zwei Jahren nach dem Beginn und längstens binnen zehn Jahren
+    nach dem rechtskräftigen Ausspruch (`ausspruch`). `none`, wenn der Ausspruch vor dem Geltungsbeginn der Fassung liegt. Ein Tag vor
+    dem Beginn ist noch kein Antragstag („nach dem Ablauf“).
+    @key 20000250/p73/abs1 -/
+def antragRechtzeitig (k : Fristkalender) (grund : Grund) (ausspruch tag : Datum) : Option Wertung :=
+  if ausspruch.lt giltAb then none
+  else some <|
+    if tag.le grund.beginn then .nein
+    else Wertung.und (mitHemmung grund.beginn (grund.beginn.plusJahre 2) tag (bisEnde k (grund.beginn.plusJahre 2) tag))
+      (mitHemmung ausspruch (ausspruch.plusJahre 10) tag (bisEnde k (ausspruch.plusJahre 10) tag))
+
+/-- **§ 73 Abs 5**: Bei Stattgabe trägt der Enteigner die Verfahrenskosten. Für andere Ausgänge sagt der Absatz nichts: `none`.
+    @key 20000250/p73/abs5 -/
+def enteignerTraegtVerfahrenskosten (stattgegeben : Bool) : Option Bool := if stattgegeben then some true else none
+
+/-- Ergebnis des Kostenersatzes nach § 74. -/
+inductive Ersatz where
+  /-- Voller Kostenersatz. -/
+  | voll
+  /-- Pauschalvergütung in Tausendstel Cent. -/
+  | pauschal (milliCent : Nat)
+  deriving DecidableEq, Repr
+
+/-- **§ 74 Satz 2 und 3**: Voller Ersatz bei Ab- oder Zurückweisung oder einer nicht nur geringfügigen Zurückziehung des
+    Enteignungsantrags; sonst 1,5 vH der festgesetzten Vergütung, mindestens 500 und höchstens 7 500 Euro. `none`: ob die
+    Zurückziehung geringfügig ist, ist offen. Beträge in Cent, die Pauschale in Tausendstel Cent (damit 1,5 vH ohne Rundung bleibt).
+    **Lesart:** „soweit“ teilt bei teilweiser Abweisung den Ersatz; das Modell rechnet nur den Fall, dass der Antrag insgesamt
+    betroffen ist (`abgewiesenOderZurueckgewiesen`), Teilfälle nicht. **Lesart:** Satz 1 spricht von den Kosten der
+    ‚rechtsfreundlichen Vertretung und sachverständigen Beratung‘; das Modell gibt die Pauschale des Satzes 3, ohne zu prüfen, ob
+    solche Kosten entstanden sind (Gegenlesart: ohne Vertretung oder Beratung kein Ersatz).
+    @key 20000250/p74 -/
+def ersatz (abgewiesenOderZurueckgewiesen : Bool) (zurueckgezogenErheblich : Wertung) (verguetungCent : Nat) : Option Ersatz :=
+  if abgewiesenOderZurueckgewiesen then some .voll
+  else match zurueckgezogenErheblich with
+    | .ja => some .voll
+    | .nein => some (.pauschal (min (750000 * 1000) (max (50000 * 1000) (verguetungCent * 15))))
+    | .offen => none
+
+/-- **Die Zehnjahresgrenze kappt die Zweijahresfrist**: Liegt der Antragstag nach den zehn Jahren, ist er verspätet, auch wenn die
+    zwei Jahre noch laufen. -/
+theorem zehn_jahre_kappen (k : Fristkalender) (g : Grund) (a t : Datum) (h : a.lt giltAb = false)
+    (h10 : mitHemmung a (a.plusJahre 10) t (bisEnde k (a.plusJahre 10) t) = .nein) (hb : t.le g.beginn = false) : antragRechtzeitig k g a t = some .nein := by
+  unfold antragRechtzeitig
+  simp only [h, Bool.false_eq_true, ite_false, hb, h10]
+  cases mitHemmung g.beginn (g.beginn.plusJahre 2) t (bisEnde k (g.beginn.plusJahre 2) t) <;> rfl
+
+/-- **Die Pauschale liegt nie unter 500 und nie über 7 500 Euro.** -/
+theorem pauschale_grenzen (w : Wertung) (v n : Nat) (h : ersatz false w v = some (.pauschal n)) :
+    50000 * 1000 ≤ n ∧ n ≤ 750000 * 1000 := by
+  cases w <;> simp [ersatz] at h
+  subst h; omega
+
+/-- `ersatz` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb74`). -/
+def ersatzAm (tag : Datum) (abgewiesenOderZurueckgewiesen : Bool) (zurueckgezogenErheblich : Wertung) (verguetungCent : Nat) : Option (Option Ersatz) :=
+  if tag.lt giltAb74 then none else some (ersatz abgewiesenOderZurueckgewiesen zurueckgezogenErheblich verguetungCent)
+
+/-- Kalender ohne Feiertage für die Beispiele. -/
+def beispielKalender : Fristkalender := {}
+
+example : antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩) ⟨2016, 1, 1⟩ ⟨2022, 5, 4⟩ = some .ja ∧
+    antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩) ⟨2016, 1, 1⟩ ⟨2022, 5, 5⟩ = some .nein ∧
+    antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩) ⟨2016, 1, 1⟩ ⟨2020, 5, 4⟩ = some .nein ∧
+    antragRechtzeitig beispielKalender (.geringererUmfang ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ = some .nein ∧
+    antragRechtzeitig beispielKalender (.geringererUmfang ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 3, 3⟩ = some .offen ∧
+    antragRechtzeitig beispielKalender (.bewilligungErloschen ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩) ⟨2015, 5, 31⟩ ⟨2021, 1, 1⟩ = none := by decide +kernel
+example : antragRechtzeitig beispielKalender (.geringererUmfang ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ = some .nein :=
+  zehn_jahre_kappen beispielKalender _ _ _ (by decide) (by decide +kernel) (by decide)
+-- Karfreitag 3. 4. 2026 (zwei Jahre ab 3. 4. 2024): am Donnerstag ja, am Dienstag nach Ostern offen, am Mittwoch nein.
+open AustrianLawLean.Grundlagen.Fristende in
+example : antragRechtzeitig argKalender (.fristAbgelaufen ⟨2024, 4, 3⟩) ⟨2020, 1, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
+    antragRechtzeitig argKalender (.fristAbgelaufen ⟨2024, 4, 3⟩) ⟨2020, 1, 2⟩ ⟨2026, 4, 7⟩ = some .offen ∧
+    antragRechtzeitig argKalender (.fristAbgelaufen ⟨2024, 4, 3⟩) ⟨2020, 1, 2⟩ ⟨2026, 4, 8⟩ = some .nein := by decide +kernel
+example : ersatz true .nein 100 = some .voll ∧ ersatz false .ja 100 = some .voll ∧ ersatz false .offen 100 = none ∧
+    ersatz false .nein 100000 = some (.pauschal 50000000) ∧ ersatz false .nein 10000000 = some (.pauschal 150000000) ∧
+    ersatz false .nein 100000000 = some (.pauschal 750000000) ∧ ersatzAm ⟨2014, 12, 31⟩ true .nein 1 = none ∧
+    ersatzAm ⟨2015, 1, 1⟩ true .nein 1 = some (some .voll) := by decide
+example : enteignerTraegtVerfahrenskosten true = some true ∧ enteignerTraegtVerfahrenskosten false = none := by decide
+
+-- Ein Tag vor 2000 liegt vor jedem Fristende, das das Modul rechnet.
+example : bisEnde beispielKalender ⟨2025, 1, 1⟩ ⟨1999, 12, 31⟩ = .ja := by decide +kernel
+
+end AustrianLawLean.TirStrG.Enteignung

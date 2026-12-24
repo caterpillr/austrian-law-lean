@@ -1,0 +1,23 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001200",
+  "indizes": [
+    "50 Schulen, Schülerheime und Kindergärten"
+  ],
+  "normen": [
+    {
+      "kurz": "NOePflSchG",
+      "gesetzesnummer": "20001200",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "LNO40062503",
+      "hash": "sha256:fa348dbda8392d8506603df20f47c953779aa9bb3f3190ea0dc57c0a6b1684f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}
