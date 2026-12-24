@@ -112,11 +112,13 @@ def bisSiebzehn (bis tag minute : Nat) : Bool := tag < bis || (tag == bis && min
 
 /-- Wohin die verschlossene Wahlkarte gelangt ist (§ 10 Abs 3). Tage als Tageszahl, Uhrzeit in Minuten. -/
 inductive Eingang where
-  /-- Bei der Bezirkswahlbehörde eingelangt oder dort abgegeben. -/
+  /-- Bei der Bezirkswahlbehörde eingelangt oder dort abgegeben; auch wenn sie die Karte danach an die
+      Gemeindewahlbehörde übermittelt (§ 10 Abs 6, § 60 Abs 4 NRWO): Der Tag des Einlangens bleibt maßgeblich. -/
   | bezirk (tag minute : Nat)
   /-- Am Wahltag in einem Wahllokal abgegeben. -/
   | wahllokal (minute : Nat)
-  /-- Bei der Gemeinde nach Stimmabgabe hinterlegt (§ 5a Abs 16) oder nach § 60 Abs 4 NRWO weitergeleitet. -/
+  /-- Bei der Gemeinde nach Stimmabgabe hinterlegt (§ 5a Abs 16), ohne zuvor bei der Bezirkswahlbehörde
+      eingelangt zu sein. -/
   | gemeinde (tag minute : Nat)
   /-- Weder eingelangt noch abgegeben. -/
   | nie
@@ -167,6 +169,7 @@ theorem vor_2024 (w : Nat) (h : w < inkrafttreten) (g : Wahlgang) (e : Eingang) 
   simp [zeitlichNichtig, h]
 
 example : zeitlichNichtig (AVG.Fristen.tagNr 2022 10 9) .erster .nie .nein = none ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2023 12 31) .erster .nie .nein = none ∧
     zeitlichNichtig (AVG.Fristen.tagNr 2024 1 1) .erster .nie .nein = some .ja := by decide
 
 /-- Z 5: Nach dem Wahltag um 17.00 Uhr bei der Bezirkswahlbehörde eingelangt ist nichtig, in beiden Wahlgängen. -/
@@ -178,7 +181,7 @@ theorem bezirk_verspaetet (w tag minute : Nat) (g : Wahlgang) (o : Wertung) (hw 
   have hn : ¬ w < inkrafttreten := by omega
   simp [zeitlichNichtig, hn, z5, h5, ofBool, oder]
 
-/-- Grenzfälle zur Wahl am Sonntag, 24. April 2028: 17.00 Uhr ist rechtzeitig, 17.01 Uhr nicht, ebenso der
+/-- Grenzfälle zur Wahl am Sonntag, 23. April 2028: 17.00 Uhr ist rechtzeitig, 17.01 Uhr nicht, ebenso der
     Montag danach (auch für eine pflichtgemäß aus dem Ausland weitergeleitete Karte). -/
 example :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.bezirk (AVG.Fristen.tagNr 2028 4 23) 1020) .nein
@@ -236,7 +239,7 @@ example :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
       (.bezirk (AVG.Fristen.tagNr 2028 5 2) 0) .nein = some .nein := by decide
 
-/-- Nach dem neunten Tag hängt Z 6 nur noch an der offenkundig früheren Verwendung: Das Ergebnis für eine
+/-- Ab dem neunten Tag hängt Z 6 nur noch an der offenkundig früheren Verwendung: Das Ergebnis für eine
     rechtzeitig bei der Bezirkswahlbehörde eingelangte Karte ist genau diese Wertung. -/
 theorem bezirk_rechtzeitig_haengt_an_wertung (w erster tag minute : Nat) (o : Wertung)
     (hw : inkrafttreten ≤ w) (h : erster + 9 ≤ tag) (h5 : bisSiebzehn w tag minute = true) :
@@ -349,6 +352,9 @@ example :
       = some .pflicht ∧
     weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 15) (.vertretung false false) .offen false
       = some .offen ∧
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 15) (.vertretung false false) .ja false
+      = some .zulaessig ∧
+    weiterleitung (AVG.Fristen.tagNr 2023 12 31) (AVG.Fristen.tagNr 2023 12 1) .einheit .ja true = none ∧
     weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 17) .einheit .nein false
       = some .pflicht ∧
     weiterleitung (AVG.Fristen.tagNr 2022 10 9) (AVG.Fristen.tagNr 2022 9 1) .einheit .ja true = none := by decide

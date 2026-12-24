@@ -89,7 +89,7 @@ open BPraesWG.Briefwahl in
     Post bei der Bezirkswahlbehörde ankommt?
     **Antwort:** Nein, per Brief abgegeben muss sie spätestens am Wahltag um 17.00 Uhr dort eingelangt (oder bis
     dahin in einem Wahllokal abgegeben) sein, sonst ist die Stimme nichtig (§ 10 Abs 5 Z 5 BPräsWG). Das gilt
-    nicht für Karten, die bis zum zweiten Tag vor der Wahl bei der Gemeinde hinterlegt wurden (§ 5a
+    nicht für Karten, die bis zum zweiten Tag vor der Wahl um 17.00 Uhr bei der Gemeinde hinterlegt wurden (§ 5a
     Abs 17). -/
 theorem frage_wahlkarte_nach_wahltag :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.bezirk (AVG.Fristen.tagNr 2028 4 24) 480) .nein
@@ -99,15 +99,16 @@ theorem frage_wahlkarte_nach_wahltag :
 open BPraesWG.Briefwahl in
 /-- **Frage:** Ich habe meine Wahlkarte für den zweiten Wahlgang gleich bei der Gemeinde ausgefüllt und
     hinterlegt, schon am fünften Tag nach dem ersten Wahlgang. Ist die Stimme nichtig?
-    **Antwort:** Offen, § 10 Abs 5 Z 6 BPräsWG macht Wahlkarten nichtig, die vor dem neunten Tag einlangen oder
-    offenkundig vorher verwendet wurden; ob die Hinterlegung ein Einlangen ist, sagt der Text nicht. Steht die
-    frühe Verwendung offenkundig fest, ist die Stimme nichtig. Zulässig ist die Briefwahl ohnehin erst ab dem
-    neunten Tag (§ 10 Abs 4). Angenommen: Wahltag 23. April 2028, zweiter Wahlgang 21. Mai 2028. -/
+    **Antwort:** Ja, angenommen, die frühe Verwendung ist offenkundig, weil die Gemeinde die Karte bei der
+    Übernahme erfasst (§ 5a Abs 16; diese Wertung ist eine Lesart): § 10 Abs 5 Z 6 BPräsWG macht Wahlkarten
+    nichtig, die offenkundig vor dem neunten Tag zur Stimmabgabe verwendet worden sind. Ohne diese Wertung bliebe
+    es offen, weil der Text nicht sagt, ob die Hinterlegung ein Einlangen ist. Wahltag 23. April 2028, zweiter
+    Wahlgang 21. Mai 2028. -/
 theorem frage_frueh_hinterlegt :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
-      (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .nein = some .offen ∧
+      (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .ja = some .ja ∧
     zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
-      (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .ja = some .ja := by
+      (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .offen = some .offen := by
   decide
 
 open BPraesWG.Briefwahl in
