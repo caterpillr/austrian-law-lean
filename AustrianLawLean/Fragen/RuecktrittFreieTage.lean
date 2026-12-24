@@ -17,7 +17,7 @@ open AustrianLawLean.KSchG.RuecktrittFristende
 /-- **Frage:** Ein Vertreter war bei mir an der Haustür. Vertrag und Belehrung habe ich am Samstag, 10. Juli 2027 bekommen, der
     14. Tag ist wieder ein Samstag. Genügt es, den Rücktritt am Montag, 26. Juli abzusenden?
     **Antwort:** Ja. Das Ende rückt auf den Montag; der Dienstag wäre zu spät. Vorausgesetzt ist, dass ein Rücktrittsrecht nach § 3
-    KSchG besteht, die Urkunde vollständig ist und es um eine Dienstleistung geht; bei Waren läuft die Frist frühestens ab der
+    KSchG besteht (also kein Vertrag nach dem FAGG, § 3 Abs 3 Z 4), die Urkunde vollständig ist und es um eine Dienstleistung geht; bei Waren läuft die Frist frühestens ab der
     Lieferung. -/
 theorem frage_montag_nach_samstag :
     rechtzeitig ⟨2027, 7, 10⟩ .keineWare (some ⟨2027, 7, 10⟩) ⟨2027, 7, 26⟩ = some .ja ∧
