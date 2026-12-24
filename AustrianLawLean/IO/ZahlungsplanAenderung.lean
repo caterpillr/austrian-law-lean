@@ -41,7 +41,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 197 5/19, § 198 1/5;
 * **Drei Jahre mindestens** (`io_vergessen_zeit`): Auch wenn der Plan schon nach einem Monat erfüllt ist, kann sich noch jemand melden.
 * **Wer nichts einwendet, zahlt die volle Quote** (`io_vergessen_betrag`).
 * **Keine Exekution ohne Beschluss** (`io_vergessen_exekution`): mit Ausnahmen, vor allem für neue Urteile.
-* **14 Tage ab der ersten Mahnung** (`io_neuer_plan_frist`): Der Schuldner sollte nicht warten; er darf den Antrag schon vorher stellen.
+* **14 Tage ab der ersten Mahnung, solange die Rate offen ist** (`io_neuer_plan_frist`): Der Schuldner sollte nicht warten; er darf den Antrag schon vorher stellen.
 * **Bezahlte Zeit zählt halb** (`io_neuer_plan_anrechnung`).
 * **Erst wenn beides scheitert** (`io_neuer_plan_aufleben`), leben die alten Schulden wieder auf.
 
@@ -50,7 +50,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 197 5/19, § 198 1/5;
 * **Restlaufzeit:** Für welchen Tag sie zu bestimmen ist, sagt § 197 Abs 1 nicht. Das Modell nimmt den Tag, an dem der Gläubiger die Quote verlangt, und den der Entscheidung; liegt das Ende dazwischen, ist es `offen`. Ob schon vergangene Raten noch zu zahlen sind, ist nach dem Wortlaut („nur für die Restlaufzeit“) zu verneinen; das Modell rechnet nur mit der Quote, die auf die restliche Zeit entfällt.
 * **Andere Kenntnis:** Erfährt der Gläubiger vom Verfahren nicht durch das Gericht, sondern sonst, ist die Antwort `offen`.
 * **Was der Schuldner übrig hat:** das pfändbare Einkommen der restlichen Zeit, vermindert um die Raten an die anderen Gläubiger.
-* **Mehrere Mahnungen:** Die erste zählt (8 Ob 50/19i). Fällt der 14. Tag auf einen freien Tag, endet die Frist am nächsten Werktag, weil es eine Frist für einen Antrag bei Gericht ist (§ 126 ZPO mit § 252 IO).
+* **Mehrere Mahnungen:** Die erste, deren Rate noch offen ist, zählt (8 Ob 50/19i). Ist die Rate rechtzeitig nachgezahlt, steht die Mahnung einem späteren Antrag nicht im Weg: Die 14 Tage sollen verhindern, dass die Forderung auflebt, und dazu kann es dann nicht mehr kommen. Ist sie schon aufgelebt, ist es zu spät. Fällt der 14. Tag auf einen freien Tag, endet die Frist am nächsten Werktag, weil es eine Frist für einen Antrag bei Gericht ist (§ 126 ZPO mit § 252 IO).
 * **Nur eines beantragt:** § 198 Abs 1 sieht den neuen Plan und das Abschöpfungsverfahren zusammen vor, Abs 2 verlangt, dass beides scheitert. Hat der Schuldner nur eines beantragt und scheitert es, ist nicht entschieden, ob die Forderungen aufleben, also `offen`.
 * **Monate mit Zahlungen:** Bei Jahres- oder Quartalsraten zählt die ganze Zeit, für die gezahlt wurde; das muss der Aufrufer umrechnen.
 
@@ -256,24 +256,34 @@ structure Grund where
   imPlanGeregelt : Wertung
   deriving DecidableEq, Repr
 
-/-- § 198 Abs 1: Letzter Tag für den Antrag nach dieser Mahnung. -/
-def letzterTag (mahnung : Datum) : Nat := tagesfristEnde (argKalender .offen) mahnung.toTag 14
+/-- Eine Mahnung wegen einer fälligen Rate. -/
+structure Ratenmahnung where
+  /-- Tag, an dem sie dem Schuldner zugegangen ist. -/
+  zugang : Datum
+  /-- Die gemahnte Rate ist am Tag des Antrags noch nicht bezahlt. -/
+  nochOffen : Bool
+  deriving DecidableEq, Repr
 
-/-- § 198 Abs 1 mit 8 Ob 50/19i: Kann der Schuldner eine neue Abstimmung und das Abschöpfungsverfahren beantragen? `mahnungen`: Tage, an denen ihm Mahnungen zugegangen sind.
+/-- § 198 Abs 1: Kommt der Antrag binnen 14 Tagen nach dieser Mahnung, oder steht sie ihm nicht mehr im Weg, weil die Rate inzwischen bezahlt ist? -/
+def Ratenmahnung.hindertNicht (m : Ratenmahnung) (antrag : Datum) : Bool := !m.nochOffen || decide (antrag.toTag ≤ tagesfristEnde (argKalender .offen) m.zugang.toTag 14)
+
+/-- § 198 Abs 1 mit 8 Ob 50/19i: Kann der Schuldner eine neue Abstimmung und das Abschöpfungsverfahren beantragen? `aufgelebt`: Eine Forderung ist schon wieder aufgelebt, auch nur zum Teil. `mahnungen`: alle Mahnungen bis zum Antrag, auch erledigte.
     * @key p198/abs1/satz1 -/
-def neuerAntrag (g : Grund) (mahnungen : List Datum) (antrag : Datum) : Ausgang :=
-  befugnis ((g.verschlechtert.und (g.verschuldet.nicht.und g.imPlanGeregelt.nicht)).und (Wertung.ofBool (mahnungen.all fun m => antrag.toTag ≤ letzterTag m)))
+def neuerAntrag (g : Grund) (aufgelebt : Wertung) (mahnungen : List Ratenmahnung) (antrag : Datum) : Ausgang :=
+  befugnis ((g.verschlechtert.und (g.verschuldet.nicht.und g.imPlanGeregelt.nicht)).und (aufgelebt.nicht.und (Wertung.ofBool (mahnungen.all (·.hindertNicht antrag)))))
 
 /-- Arbeitslos ohne eigene Schuld: ja. Selbst verschuldet oder im Plan schon bedacht: nein. -/
 theorem io_neuer_plan_voraussetzungen :
-    let n := fun g => neuerAntrag g [⟨2028, 9, 4⟩] ⟨2028, 9, 11⟩
+    let n := fun g => neuerAntrag g .nein [⟨⟨2028, 9, 4⟩, true⟩] ⟨2028, 9, 11⟩
     n ⟨.ja, .nein, .nein⟩ = .besteht ∧ n ⟨.ja, .ja, .nein⟩ = .ausgeschlossen ∧ n ⟨.ja, .nein, .ja⟩ = .ausgeschlossen ∧ n ⟨.nein, .nein, .nein⟩ = .ausgeschlossen ∧ n ⟨.ja, .offen, .nein⟩ = .offen := by
   decide +kernel
 
-/-- Mahnung am Montag, 4. September 2028: Zeit bis 18. September. Mahnung am Samstag, dem 2.: Der 14. Tag ist wieder ein Samstag, also auch bis Montag, 18. Eine spätere zweite Mahnung hilft nicht. Vor jeder Mahnung geht es auch. -/
+/-- Mahnung am Montag, 4. September 2028: Zeit bis 18. September. Mahnung am Samstag, dem 2.: Der 14. Tag ist wieder ein Samstag, also auch bis Montag, 18. Eine spätere zweite Mahnung hilft nicht. Vor jeder Mahnung geht es auch, ebenso nach einer Mahnung, deren Rate rechtzeitig nachgezahlt ist. Ist eine Forderung schon aufgelebt, geht es nicht mehr. -/
 theorem io_neuer_plan_frist :
-    let n := neuerAntrag ⟨.ja, .nein, .nein⟩
-    n [⟨2028, 9, 4⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [⟨2028, 9, 4⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [⟨2028, 9, 2⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [⟨2028, 9, 2⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [⟨2028, 9, 4⟩, ⟨2028, 9, 15⟩] ⟨2028, 9, 25⟩ = .ausgeschlossen ∧ n [] ⟨2028, 9, 1⟩ = .besteht := by
+    let n := neuerAntrag ⟨.ja, .nein, .nein⟩ .nein
+    let m := fun (d : Datum) => (⟨d, true⟩ : Ratenmahnung)
+    n [m ⟨2028, 9, 4⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [m ⟨2028, 9, 4⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [m ⟨2028, 9, 2⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [m ⟨2028, 9, 2⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [m ⟨2028, 9, 4⟩, m ⟨2028, 9, 15⟩] ⟨2028, 9, 25⟩ = .ausgeschlossen ∧ n [] ⟨2028, 9, 1⟩ = .besteht ∧
+    n [⟨⟨2028, 9, 4⟩, false⟩] ⟨2029, 3, 1⟩ = .besteht ∧ n [⟨⟨2028, 9, 4⟩, false⟩, m ⟨2029, 2, 1⟩] ⟨2029, 3, 1⟩ = .ausgeschlossen ∧ neuerAntrag ⟨.ja, .nein, .nein⟩ .ja [] ⟨2028, 9, 11⟩ = .ausgeschlossen ∧ neuerAntrag ⟨.ja, .nein, .nein⟩ .offen [] ⟨2028, 9, 11⟩ = .offen := by
   decide +kernel
 
 /-- § 198 Abs 1 Z 1 und 2 mit § 283 Abs 5: Um wie viele halbe Monate verkürzt sich die Zeit? `mitZahlung`: Monate des alten Plans, für die der Schuldner an Insolvenzgläubiger gezahlt hat; Zahlungen an Absonderungsgläubiger zählen nicht. `ohneZahlung`: die übrigen vergangenen Monate. -/

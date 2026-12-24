@@ -19,7 +19,7 @@ open _root_.AustrianLawLean.IO
     **Antwort:** Nein. Das Gericht kann eine Videoverhandlung ansetzen, muss es aber nicht (§ 254 Insolvenzordnung). Wird über einen Sanierungsplan abgestimmt, muss der Schuldner selbst kommen; ob Sie zugeschaltet werden dürfen, ist nicht geklärt. Sie können jemanden mit einer Vollmacht schicken, zum Beispiel einen Anwalt oder einen anerkannten Gläubigerschutzverband. -/
 theorem frage_video_verlangen :
     let v := InsolvenzVerfahrensregeln.pruefungstagsatzung
-    ({ v with tunlich := .nein }).moeglich = some .ausgeschlossen ∧ v.moeglich = some .besteht ∧ InsolvenzVerfahrensregeln.Vertreter.bevorrechteterVerband.darf = .besteht := by
+    ({ v with tunlich := .nein }).moeglich .andere = some .ausgeschlossen ∧ v.moeglich .andere = some .besteht ∧ ({ v with abstimmung := true }).moeglich .andere = some .offen ∧ InsolvenzVerfahrensregeln.Vertreter.bevorrechteterVerband.darf = .besteht := by
   decide
 
 /-- **Frage:** Steht mein Privatkonkurs für immer im Internet?
@@ -42,15 +42,15 @@ theorem frage_auskunftei_insolvenz :
   decide
 
 /-- **Frage:** Ich war im Krankenhaus und habe die Frist für den Rekurs gegen die Konkurseröffnung versäumt. Kann ich das nachholen?
-    **Antwort:** Nein. In Insolvenzverfahren gibt es keine Wiedereinsetzung, auch wenn Sie nichts dafür können, und die Frist wird nicht verlängert (§ 259 Insolvenzordnung). Sie dauert 14 Tage ab der Bekanntmachung in der Insolvenzdatei, nicht ab dem Brief. Haben Sie alle Schulden bezahlt oder stimmen alle Gläubiger zu, kann der Konkurs auch später enden. Reden Sie darüber mit dem Verwalter oder der Schuldenberatung. -/
+    **Antwort:** Nein. In Insolvenzverfahren gibt es keine Wiedereinsetzung, auch wenn Sie nichts dafür können, und die Frist wird nicht verlängert (§ 259 Insolvenzordnung). Sie dauert 14 Tage ab der Bekanntmachung in der Insolvenzdatei, nicht ab dem Brief. Konnten Sie die Insolvenzdatei wirklich nicht einsehen, kann die Frist erst später begonnen haben. Das ist nicht geklärt; gehen Sie sofort zu einer Anwältin, einem Anwalt oder zur Schuldenberatung. Der Konkurs kann auch später noch enden, wenn die Anmeldefrist vorbei ist und alle Gläubiger mit angemeldeten Forderungen und alle Massegläubiger zustimmen oder bezahlt sind (§ 123b). -/
 theorem frage_rekursfrist_krankenhaus :
-    InsolvenzRekurs.Rettung.wiedereinsetzung.moeglich = .ausgeschlossen ∧ (InsolvenzRekurs.Rettung.verlaengerung true).moeglich = .ausgeschlossen ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 15⟩ = true ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 16⟩ = false := by
+    InsolvenzRekurs.Rettung.wiedereinsetzung.moeglich = .ausgeschlossen ∧ (InsolvenzRekurs.Rettung.verlaengerung true).moeglich = .ausgeschlossen ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 15⟩ = .ja ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 16⟩ = .nein := by
   decide +kernel
 
 /-- **Frage:** Das Konkursgericht hat im Juli entschieden. Habe ich wegen der Gerichtsferien länger Zeit für den Rekurs?
-    **Antwort:** Nein. Die Pause im Sommer gilt in Insolvenzverfahren nicht (§ 253 Insolvenzordnung). Steht der Beschluss am 8. Juli 2026 in der Insolvenzdatei, ist der 22. Juli der letzte Tag. Auch zu Weihnachten läuft die Frist weiter. -/
+    **Antwort:** Nein. Die Pause im Sommer gilt in Insolvenzverfahren nicht (§ 254 Insolvenzordnung). Steht der Beschluss am 8. Juli 2026 in der Insolvenzdatei, ist der 22. Juli der letzte Tag. Auch zu Weihnachten läuft die Frist weiter. -/
 theorem frage_rekurs_sommer :
-    InsolvenzVerfahrensregeln.Prozessregel.fristenhemmung.gilt = .ausgeschlossen ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 22⟩ = true ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 23⟩ = false := by
+    InsolvenzVerfahrensregeln.Prozessregel.fristenhemmung.gilt = .ausgeschlossen ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 22⟩ = .ja ∧ Bekanntmachung.rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 23⟩ = .nein := by
   decide +kernel
 
 /-- **Frage:** Die Gesundheitskasse hat Konkurs gegen mich beantragt. Ich bin nicht zum Termin gegangen, jetzt ist er eröffnet. Kann ich im Rekurs noch zeigen, dass ich gar nicht pleite bin?
@@ -67,7 +67,7 @@ theorem frage_anwaltskosten_anmeldung :
   decide
 
 /-- **Frage:** Unsere GmbH hat keinen Geschäftsführer mehr. Kann trotzdem jemand Konkurs gegen sie beantragen?
-    **Antwort:** Ja. Lässt sich der Gesellschaft nichts mehr zustellen, kommt der Beschluss in die Insolvenzdatei und gilt vier Wochen später als zugestellt (§ 258a Insolvenzordnung). Steht er dort am 1. März 2027, ist das am 29. März. Das Gericht muss auch die Gesellschafter verständigen, wenn deren Adressen bekannt sind. Bestellen Sie rasch einen neuen Geschäftsführer, sonst verteidigt niemand die Firma. -/
+    **Antwort:** Ja. Hat die GmbH keinen Geschäftsführer, kann das Gericht den Antrag in der Ediktsdatei veröffentlichen, und vier Wochen später gilt er als zugestellt (§ 258a Insolvenzordnung). Steht er dort am 1. März 2027, ist das am 29. März. Das Gericht muss die Gesellschafter davon benachrichtigen. Bestellen Sie rasch einen neuen Geschäftsführer, sonst verteidigt niemand die Firma. -/
 theorem frage_gmbh_ohne_geschaeftsfuehrer :
     Insolvenzdatei.Gesellschaft.gmbh.zustellungAm ⟨2027, 2, 15⟩ ⟨2027, 3, 1⟩ = some (some ⟨2027, 3, 29⟩) ∧ Insolvenzdatei.Gesellschaft.gmbh.benachrichtigen .gesellschafter = .besteht := by
   decide +kernel
@@ -81,7 +81,7 @@ theorem frage_verwalter_klagen_nach_ende :
 /-- **Frage:** Eine Firma im Internet will 800 Euro für eine Schuldenberatung. Ist das eine staatlich anerkannte Schuldenberatung?
     **Antwort:** Nein. Staatlich anerkannte Stellen beraten gratis und dürfen keinen Gewinn machen (§ 267 Insolvenzordnung). Sie erkennen sie am Zeichen „Staatlich anerkannte Schuldenberatung“ mit dem Bundeswappen. Führt die Firma es trotzdem, droht ihr eine Strafe bis 3.000 Euro. Unterschreiben Sie nichts und gehen Sie zur anerkannten Schuldenberatung in Ihrem Bundesland. -/
 theorem frage_schuldenberatung_kostet :
-    (⟨true, false, .ja, 5, .ja, ⟨2015, 1, 1⟩, .ja⟩ : InsolvenzVerbaende.Beratungsstelle).anerkennen ⟨2027, 3, 1⟩ = .ausgeschlossen ∧ InsolvenzVerbaende.Fuehrender.andere.darfFuehren = .ausgeschlossen ∧ InsolvenzVerbaende.Fuehrender.andere.hoechststrafe false = some 3000 := by
+    (⟨true, false, .ja, 5, .ja, ⟨2015, 1, 1⟩, .ja⟩ : InsolvenzVerbaende.Beratungsstelle).anerkennen ⟨2027, 3, 1⟩ = .ausgeschlossen ∧ InsolvenzVerbaende.Fuehrender.andere.darfFuehren = .ausgeschlossen ∧ InsolvenzVerbaende.Fuehrender.andere.hoechststrafe false = .bis 3000 := by
   decide
 
 /-- **Frage:** Ich bin im Konkurs und will das Vermögensverzeichnis nicht unterschreiben. Kann mir eine Strafanzeige drohen?

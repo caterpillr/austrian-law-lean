@@ -367,7 +367,7 @@ theorem io_obliegenheit_tod (ende : Datum) : einstellen ende .tod = .ja := rfl
     * @nicht-modelliert p211/abs4: Pflicht zur Bekanntmachung. -/
 theorem io_obliegenheit_rekurs :
     let r := Bekanntmachung.rekursRechtzeitig true (some ⟨2025, 8, 7⟩) (some ⟨2025, 8, 25⟩)
-    r ⟨2025, 8, 21⟩ = true ∧ r ⟨2025, 8, 22⟩ = false ∧ r ⟨2025, 9, 5⟩ = false := by
+    r ⟨2025, 8, 21⟩ = .ja ∧ r ⟨2025, 8, 22⟩ = .nein ∧ r ⟨2025, 9, 5⟩ = .nein := by
   decide +kernel
 
 /-- § 211 Abs 5: Gelten Abtretung, Amt des Treuhänders und Exekutionssperre an diesem Tag noch? `rechtskraft`: Tag, an dem die Einstellung rechtskräftig wurde.

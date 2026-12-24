@@ -37,7 +37,7 @@ theorem frage_post_im_konkurs :
     Das Verfahren läuft trotz des Rekurses weiter. Erst wenn der Antrag rechtskräftig abgewiesen ist, wird das bekannt gemacht, und die Einträge werden gelöscht (§ 79). -/
 theorem frage_rekurs_gegen_konkurs :
     let r := Bekanntmachung.rekursRechtzeitig true (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩)
-    r ⟨2027, 3, 15⟩ = true ∧ r ⟨2027, 3, 16⟩ = false ∧ Bekanntmachung.wirkungenBeenden (.abgewiesen false) = .nichtGeregelt ∧ Bekanntmachung.wirkungenBeenden (.abgewiesen true) = .besteht := by
+    r ⟨2027, 3, 15⟩ = .ja ∧ r ⟨2027, 3, 16⟩ = .nein ∧ Bekanntmachung.wirkungenBeenden (.abgewiesen false) = .nichtGeregelt ∧ Bekanntmachung.wirkungenBeenden (.abgewiesen true) = .besteht := by
   decide +kernel
 
 /-- **Frage:** Der Konkurs meiner Firma wurde am 10. März 2022 aufgehoben. Im Firmenbuch steht er immer noch. Geht das weg?

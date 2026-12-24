@@ -23,11 +23,12 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 259 1/4, § 260 4/78,
 
 * **OGH 8 Ob 3/11s, RS0126575** (2011): Bewilligt das Gericht trotzdem eine Wiedereinsetzung, ist das »für das Rechtsmittelgericht unbeachtlich«.
 * **OGH RS0110967, RS0115313** (zur KO), **OLG Linz 2 R 81/25g** (2025): Wer zur Tagsatzung über den Antrag auf Eröffnung nicht kommt, kann auch im Rekurs nicht mehr vorbringen, dass er zahlen kann.
-* **OLG Wien 6 R 380/26k** (2026): Gab es keine Tagsatzung, sondern nur eine schriftliche Aufforderung, bleiben neue Tatsachen im Rekurs erlaubt.
+* **OLG Wien 6 R 380/26k** (2026): Gab es keine Tagsatzung, sondern nur eine schriftliche Aufforderung, bleiben neue Tatsachen im Rekurs erlaubt. OLG Innsbruck 1 R 164/26s sieht es nebenbei anders (siehe Spannungen), das Modell sagt `offen`.
 * **OGH RS0065013** (zuletzt mit Beisatz): Ob jemand zahlungsunfähig ist, beurteilt sich nach der Lage am Tag des Beschlusses erster Instanz. Wer erst danach zahlt, kann damit im Rekurs nichts erreichen.
 * **OGH RS0065135** (zur KO): Rekurs erheben kann, wer in seinem Recht verletzt sein kann; »ein bloß wirtschaftliches Interesse genügt nicht«. **8 Ob 104/11v, RS0127328** (2011): Dazu gehören Gläubiger, deren Stellung »substanziell verändert« werden soll.
-* **OGH RS0116129** (zur KO, mit späteren Beisätzen), **OLG Innsbruck 1 R 161/26z** (2026): Mehrseitig ist der Rekurs bei der Eröffnung, beim Lohn des Verwalters und bei der Bestätigung eines Sanierungsplans, sonst einseitig.
+* **OGH RS0116129** (zur KO, mit späteren Beisätzen), **OLG Innsbruck 1 R 161/26z** (2026): Mehrseitig ist der Rekurs bei der Eröffnung, beim Lohn des Verwalters und bei der Bestätigung eines Sanierungsplans, sonst einseitig. Zum Zahlungsplan ist keine Entscheidung gefunden.
 * **OGH 8 Ob 48/26f** (2026): Eine Ausnahme aus Gründen der »Waffengleichheit« lehnte der OGH dort ab, schloss sie aber nicht für jeden Fall aus.
+* **OGH 8 Ob 150/25d** (2025): Das Gericht hatte vergessen, das Rechtsmittel bekannt zu machen. Die Antwort am 15. Tag, nachdem der Gegner es bekommen hatte, war trotzdem rechtzeitig, weil es nur auf die Bekanntmachung ankommt.
 * **OGH 8 Ob 101/24x** (2025), **8 Ob 150/25d** (2025): Weist die zweite Instanz den Rekurs zurück, ist das keine Bestätigung; auch das wird bekannt gemacht.
 * **OGH RS0044101** (zuletzt 2026), **RS0120776** (zur KO, zuletzt 2022): Gegen eine Bestätigung gibt es kein weiteres Rechtsmittel, gegen eine Aufhebung nur, wenn die zweite Instanz es zulässt.
 * **OGH 15 Os 75/04, RS0119506** (zur KO, 2004): Weiß das Insolvenzgericht von der Tat, kann der Täter den Schaden trotzdem noch rechtzeitig gutmachen, um straffrei zu werden (tätige Reue).
@@ -47,6 +48,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 259 1/4, § 260 4/78,
 * **Verspätete Äußerung:** Sie steht im Modell dem Schweigen gleich. Das Gericht kann annehmen, dass nichts eingewendet wird; es muss nicht.
 * **Tatsache vom selben Tag wie der Beschluss:** `offen`, weil es auf die Uhrzeit ankommt.
 * **Frist, die das Gericht setzt:** Sie ist keine „in diesem Bundesgesetz bestimmte“; ob sie verlängert wird, sagt die Zivilprozessordnung (`nichtGeregelt`).
+* **Bestätigung eines Zahlungsplans:** Für sie gelten die Bestimmungen über den Sanierungsplan, soweit nichts anderes angeordnet ist (§ 193 Abs 1). Ob der Rekurs dagegen deshalb auch mehrseitig ist, ist nicht geklärt. Eine Antwort binnen 14 Tagen ist daher `offen`, eine spätere nach beiden Lesarten zu spät.
 * **Straftat eines anderen** (§ 261 Z 3): Der Satz nennt nur den Schuldner. Für andere Verdächtige antwortet das Modell `nichtGeregelt`; die allgemeine Anzeigepflicht der Strafprozessordnung ist hier nicht gerechnet.
 
 ## Spannungen
@@ -56,7 +58,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 259 1/4, § 260 4/78,
 
 **Wortlaut:** § 260 Abs 2 IO: „In Rekursen können neue Tatsachen, soweit sie bereits zur Zeit der Beschlussfassung in erster Instanz entstanden waren, und neue Beweismittel angeführt werden.“ (`NOR40194070`)
 
-**Rechtsprechung:** OLG Wien 6 R 380/26k, 10. Oktober 2026: »Hier wurde keine Tagsatzung durchgeführt, sondern der Schuldnerin auf schriftlichem Weg Gehör gewährt.« Die Neuerungen waren »uneingeschränkt« erlaubt. OLG Innsbruck 1 R 164/26s, 9. September 2026, nebenbei: Auf den Rekurs wäre nicht einzugehen, »weil es die Schuldnerin in erster Instanz trotz ihr eingeräumter Äußerungsmöglichkeit zum Schließungsantrag unterlassen hat, sich zu äußern (§ 259 Abs 3 IO«.
+**Rechtsprechung:** OLG Wien 6 R 380/26k, 10. Oktober 2026: »Hier wurde keine Tagsatzung durchgeführt, sondern der Schuldnerin auf schriftlichem Weg Gehör gewährt.« Die Neuerungen waren »uneingeschränkt« erlaubt. OLG Innsbruck 1 R 164/26s, 9. September 2026, nebenbei: Es wäre »inhaltlich nicht auf die Rekursausführungen (auf Tatsachenebene) einzugehen gewesen, weil es die Schuldnerin in erster Instanz trotz ihr eingeräumter Äußerungsmöglichkeit zum Schließungsantrag unterlassen hat, sich zu äußern (§ 259 Abs 3 IO«.
 
 **Modell:** `neuesImRekurs` antwortet bei Schweigen auf eine schriftliche Aufforderung `offen` (`io_rekurs_neues`).
 
@@ -107,7 +109,7 @@ theorem io_rekurs_frist_versaeumt : Rettung.wiedereinsetzung.moeglich = .ausgesc
 
 /-- Wie in OLG Innsbruck 1 R 143/26b und 1 R 164/26s: Bekannt gemacht am 8. Juli 2026, letzter Tag 22. Juli. Bekannt gemacht am 17. August 2026, letzter Tag 31. August. Der Sommer verlängert nichts. -/
 theorem io_rekurs_sommer :
-    rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 22⟩ = true ∧ rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 23⟩ = false ∧ rekursRechtzeitig true (some ⟨2026, 8, 17⟩) none ⟨2026, 8, 31⟩ = true ∧ rekursRechtzeitig true (some ⟨2026, 8, 17⟩) none ⟨2026, 9, 1⟩ = false := by
+    rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 22⟩ = .ja ∧ rekursRechtzeitig true (some ⟨2026, 7, 8⟩) none ⟨2026, 7, 23⟩ = .nein ∧ rekursRechtzeitig true (some ⟨2026, 8, 17⟩) none ⟨2026, 8, 31⟩ = .ja ∧ rekursRechtzeitig true (some ⟨2026, 8, 17⟩) none ⟨2026, 9, 1⟩ = .nein := by
   decide +kernel
 
 /-- Das Gericht fordert einen Beteiligten schriftlich auf, sich zu einem Antrag zu äußern. -/
@@ -191,28 +193,33 @@ inductive Gegenstand where
   | eroeffnung
   /-- Die Bestätigung eines Sanierungsplans. -/
   | sanierungsplan
+  /-- Die Bestätigung eines Zahlungsplans. § 193 Abs 1 verweist auf den Sanierungsplan, soweit nichts anderes angeordnet ist. Ob auch hier der Gegner antworten darf, ist nicht entschieden. -/
+  | zahlungsplan
   /-- Der Lohn des Verwalters (§ 125). -/
   | verwalterlohn
   /-- Etwas anderes. `waffengleichheit`: Ohne Antwort wäre das Verfahren ausnahmsweise nicht fair (8 Ob 48/26f). -/
   | anderes (waffengleichheit : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 260 Abs 4 und 6 mit RS0116129: Darf der Gegner am Tag `antwort` noch auf den Rekurs antworten? `bekannt`: Tag, an dem in der Insolvenzdatei stand, dass ein Rekurs da ist. `zugestellt`: Tag, an dem er den Rekurs bekam; er zählt nur beim Lohn des Verwalters (§ 125 Abs 2).
+/-- § 260 Abs 4 und 6 mit 8 Ob 150/25d und RS0116129: Darf der Gegner am Tag `antwort` noch auf den Rekurs antworten? `bekannt`: Tag, an dem in der Insolvenzdatei stand, dass ein Rekurs da ist; `none`, wenn das Gericht das vergessen hat, dann läuft keine Frist. `zugestellt`: Tag, an dem er den Rekurs bekam; er zählt nur beim Lohn des Verwalters (§ 125 Abs 2).
     * @key p260/abs4
     * @nicht-modelliert p260/abs6/satz1: Zustellung des Rekurses an Schuldner und Verwalter.
     * @nicht-modelliert p260/abs6/satz2: Pflicht zur Bekanntmachung.
     * @key p260/abs6/satz3 -/
-def Gegenstand.antworten (g : Gegenstand) (bekannt zugestellt : Option Datum) (antwort : Datum) : Ausgang := match g with
-  | .eroeffnung | .sanierungsplan => if bekannt.all fun b => decide (antwort.toTag ≤ tagesfristEnde (argKalender .offen) b.toTag 14) then .besteht else .ausgeschlossen
+def Gegenstand.antworten (g : Gegenstand) (bekannt zugestellt : Option Datum) (antwort : Datum) : Ausgang :=
+  let binnen14 := bekannt.all fun b => decide (antwort.toTag ≤ tagesfristEnde (argKalender .offen) b.toTag 14)
+  match g with
+  | .eroeffnung | .sanierungsplan => if binnen14 then .besteht else .ausgeschlossen
+  | .zahlungsplan => if binnen14 then .offen else .ausgeschlossen
   | .verwalterlohn => if zugestellt.all fun z => Entlohnungsverfahren.antwortRechtzeitig z antwort then .besteht else .ausgeschlossen
   | .anderes .nein => .ausgeschlossen
   | .anderes _ => .offen
 
-/-- Der Rekurs gegen die Eröffnung steht am 1. März 2027 in der Insolvenzdatei: Antwort bis 15. März. Steht er am Freitag, 12. März, dort, endet die Frist am Karfreitag, also erst am Dienstag nach Ostern. Zur Schließung des Unternehmens darf die Gegenseite in der Regel gar nicht antworten. -/
+/-- Der Rekurs gegen die Eröffnung steht am 1. März 2027 in der Insolvenzdatei: Antwort bis 15. März. Steht er am Freitag, 12. März, dort, endet die Frist am Karfreitag, also erst am Dienstag nach Ostern. Beim Zahlungsplan ist nur sicher, dass es nach den 14 Tagen zu spät ist. Zur Schließung des Unternehmens darf die Gegenseite in der Regel gar nicht antworten. -/
 theorem io_rekurs_antwort :
     let b := some (⟨2027, 3, 1⟩ : Datum)
     let z := some (⟨2027, 3, 4⟩ : Datum)
-    Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 15⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.sanierungsplan.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.eroeffnung.antworten none z ⟨2027, 5, 3⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten (some ⟨2027, 3, 2⟩) z ⟨2027, 3, 16⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten (some ⟨2027, 3, 12⟩) z ⟨2027, 3, 30⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 18⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 19⟩ = .ausgeschlossen ∧
+    Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 15⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.sanierungsplan.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.eroeffnung.antworten none z ⟨2027, 5, 3⟩ = .besteht ∧ Gegenstand.zahlungsplan.antworten b z ⟨2027, 3, 15⟩ = .offen ∧ Gegenstand.zahlungsplan.antworten b z ⟨2027, 3, 16⟩ = .ausgeschlossen ∧ Gegenstand.eroeffnung.antworten (some ⟨2027, 3, 2⟩) z ⟨2027, 3, 16⟩ = .besteht ∧ Gegenstand.eroeffnung.antworten (some ⟨2027, 3, 12⟩) z ⟨2027, 3, 30⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 18⟩ = .besteht ∧ Gegenstand.verwalterlohn.antworten b z ⟨2027, 3, 19⟩ = .ausgeschlossen ∧
     (Gegenstand.anderes .nein).antworten b z ⟨2027, 3, 2⟩ = .ausgeschlossen ∧ (Gegenstand.anderes .ja).antworten b z ⟨2027, 3, 2⟩ = .offen ∧ (Gegenstand.anderes .offen).antworten b z ⟨2027, 3, 2⟩ = .offen := by
   decide +kernel
 

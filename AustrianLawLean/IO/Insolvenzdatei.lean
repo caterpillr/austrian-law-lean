@@ -13,7 +13,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Löschung im 
 * **§ 256 Abs 4:** Wurde das Verfahren gar nicht eröffnet, weil das Geld für die Kosten fehlte oder die Gesellschaft kein Vermögen mehr hatte, verschwindet der Eintrag nach drei Jahren.
 * **§ 257 Abs 3:** Gibt es ungewöhnlich viele Gläubiger, kann das Gericht auf die einzelnen Briefe verzichten.
 * **§ 258:** Findet das Gericht keine Adresse, kann es einer Firma, die im Firmenbuch steht, über die Ediktsdatei zustellen, ohne einen Kurator zu bestellen.
-* **§ 258a:** Dasselbe gilt für eine Kapitalgesellschaft „ohne gesetzlichen Vertreter“, etwa eine GmbH ohne Geschäftsführer. Hier wirkt die Zustellung „vier Wochen nach Aufnahme in die Ediktsdatei“. Die Gesellschafter werden benachrichtigt; alles Weitere geht an sie.
+* **§ 258a:** Dasselbe gilt, wenn eine Kapitalgesellschaft „keinen organschaftlichen Vertreter“ hat, etwa eine GmbH ohne Geschäftsführer. Hier wirkt die Zustellung „vier Wochen nach Aufnahme in die Ediktsdatei“. Die Gesellschafter werden benachrichtigt; alles Weitere geht an sie.
 
 ## Rechtsprechung
 
@@ -157,7 +157,8 @@ theorem io_datei_auskunftei :
 
 /-- § 257 Abs 3 mit § 279 Abs 1: Muss das Gericht dem einzelnen Gläubiger ein Schriftstück schicken, dessen Zustellung vorgeschrieben ist? `eroeffnung`: Tag der Eröffnung. `unternehmen`: Der Schuldner betreibt ein Unternehmen. `vieleGlaeubiger`: Es gibt ungewöhnlich viele. `inhaltBekannt`: Der wesentliche Inhalt ist öffentlich bekannt gemacht. `entscheidungVerlangt`: Es ist eine Entscheidung, und der Gläubiger verlangt eine Ausfertigung.
     * @nicht-modelliert p257/abs1: Verständigung durch Umlaufschreiben.
-    * @key p257/abs3 -/
+    * @key p257/abs3
+    * @key p279/abs1 -/
 def einzelnZustellen (eroeffnung : Datum) (unternehmen : Bool) (vieleGlaeubiger : Wertung) (inhaltBekannt entscheidungVerlangt : Bool) : Ausgang :=
   if (Datum.lt eroeffnung ⟨2017, 11, 1⟩ && !unternehmen) || !inhaltBekannt || entscheidungVerlangt then .besteht
   else match vieleGlaeubiger with
@@ -248,7 +249,7 @@ theorem io_datei_benachrichtigen :
 
 /-- Wie ein späterer Beschluss der GmbH ohne Vertreter zugestellt wurde. -/
 structure SpaetereZustellung where
-  /-- Tag der Bekanntmachung in der Insolvenzdatei, wenn sie für diesen Beschluss vorgeschrieben ist. -/
+  /-- Tag der Bekanntmachung in der Insolvenzdatei; `none`, wenn sie für diesen Beschluss nicht vorgeschrieben ist. Hat das Gericht eine vorgeschriebene vergessen, gilt die Funktion nicht, siehe `Bekanntmachung.rekursRechtzeitig`. -/
   insolvenzdatei : Option Datum
   /-- Für jeden Gesellschafter der Tag, an dem ihm zugestellt wurde; `none`, wenn er an der letzten bekannten Anschrift keine Abgabestelle oder selbst keinen Vertreter hat. -/
   gesellschafter : List (Option Datum)

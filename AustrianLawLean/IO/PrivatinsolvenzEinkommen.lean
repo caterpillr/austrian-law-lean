@@ -133,7 +133,7 @@ theorem io_privat_lohn_rueckwirkung_grenze (b : Bool) (m e a : Nat) : (erhoehung
 /-- 8 Ob 113/23k: Bekannt gemacht am 19. September 2023. Ein Revisionsrekurs am 3. Oktober ist rechtzeitig, einer am 4. nicht mehr, auch wenn der Brief später kam. Für den Rekurs gilt dieselbe Frist.
     * @nicht-modelliert p189b/abs4: Bekanntmachung und Zustellung des Beschlusses; gerechnet wird nur, wann die Frist für das Rechtsmittel endet. -/
 theorem io_privat_lohn_rekurs :
-    rekursRechtzeitig true (some ⟨2023, 9, 19⟩) (some ⟨2023, 9, 22⟩) ⟨2023, 10, 3⟩ = true ∧ rekursRechtzeitig true (some ⟨2023, 9, 19⟩) (some ⟨2023, 9, 22⟩) ⟨2023, 10, 4⟩ = false := by
+    rekursRechtzeitig true (some ⟨2023, 9, 19⟩) (some ⟨2023, 9, 22⟩) ⟨2023, 10, 3⟩ = .ja ∧ rekursRechtzeitig true (some ⟨2023, 9, 19⟩) (some ⟨2023, 9, 22⟩) ⟨2023, 10, 4⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.IO.PrivatinsolvenzEinkommen

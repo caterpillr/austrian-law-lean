@@ -1,5 +1,14 @@
+import AustrianLawLean.IO.AbschoepfungTreuhaender
 import AustrianLawLean.IO.AnfechtungKrise
+import AustrianLawLean.IO.Entlohnung
+import AustrianLawLean.IO.Glaeubigerversammlung
+import AustrianLawLean.IO.InsolvenzVerfahrensregeln
+import AustrianLawLean.IO.Insolvenzdatei
+import AustrianLawLean.IO.PrivatinsolvenzEinkommen
+import AustrianLawLean.IO.PrivatinsolvenzKosten
+import AustrianLawLean.IO.PrivatinsolvenzVerlauf
 import AustrianLawLean.IO.Restschuldbefreiung
+import AustrianLawLean.IO.Sanierungsverfahren
 import AustrianLawLean.IO.ZahlungsplanAenderung
 
 /-!
@@ -24,8 +33,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 273 1/0, § 280 5/0, 
 * **OGH 8 Ob 12/18z, RS0132117** (2018): Der Weg über § 280 steht nur offen, wenn die Abtretung am 1. November 2017 oder später endete.
 * **OGH 8 Ob 20/18a, RS0131932** (2018): Es zählt »die zuletzt geltende Abtretungserklärung«. Hat das Gericht die Abschöpfung nach altem Recht verlängert, ist ein früheres Ende nicht vorgesehen.
 * **OGH 8 Ob 31/18v, RS0132015** (2018): Hat das Gericht die Entscheidung ausgesetzt und weitere Zahlungen aufgetragen, gilt § 280 nicht.
-* **OGH 8 Ob 99/18v, RS0132296** (2018), **8 Ob 67/22v** (2022): Wer nach altem Recht genug gezahlt hat, wird weiterhin auch danach befreit.
-* **OGH 8 Ob 50/19i, RS0132740, RS0132741** (2019): Für den Umstieg nach § 281 muss sich nichts verschlechtert haben. Es geht aber nicht mehr, wenn Schulden schon wieder aufgelebt sind. Nach einer Mahnung bleiben 14 Tage.
+* **OGH 8 Ob 99/18v, RS0132296** (2018), **8 Ob 67/22v** (2022): Wer nach altem Recht genug gezahlt hat, wird weiterhin auch danach befreit. **8 Ob 67/22v** auch: Wie lange davor ein Zahlungsplan lief, wird auf die fünf Jahre des § 280 nicht angerechnet.
+* **OGH 8 Ob 50/19i, RS0132740, RS0132741** (2019): Für den Umstieg nach § 281 muss sich nichts verschlechtert haben. Es geht aber nicht mehr, wenn Schulden schon wieder aufgelebt sind. Ist der Schuldner im Verzug und gemahnt, bleiben ihm 14 Tage.
 * **OGH 3 Ob 63/19i, RS0132684** (2019): Beginnt nach dem Umstieg ein Abschöpfungsverfahren, fallen der alte Plan und die Befreiung daraus weg.
 
 **Materialien** (Auslegungshilfe): ErläutRV 1588 BlgNR XXV. GP zu § 281: Der Umstieg geht ‚über die Fälle des § 198 hinaus, der eine Änderung der Einkommens- und Vermögenslage erfordert.‘ ErläutRV 612 BlgNR XXIV. GP zu § 273: Die Reform von 2010 gilt grundsätzlich ‚nur auf neu eröffnete Insolvenzverfahren‘.
@@ -33,7 +42,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 273 1/0, § 280 5/0, 
 ## Befunde
 
 * **Ein Tag kann über die Regeln entscheiden** (`io_uebergang_stichtage`).
-* **Die anderen Module rechnen mit denselben Tagen** (`io_uebergang_module`): geprüft für Abschöpfung, Zahlungsplan und Anfechtung.
+* **Die anderen Module rechnen mit denselben Tagen** (`io_uebergang_module`, `io_uebergang_weitere_module`): geprüft für alle Neuerungen dieser Liste außer dem Zahlungsplan von 2017, für den kein Modul eine eigene Grenze hat.
 * **Alte Abschöpfungen konnten spätestens fünf Jahre nach der Reform enden** (`io_alte_abschoepfung`), außer das Gericht hatte sie verlängert oder ausgesetzt.
 * **Umsteigen ohne Unglück** (`io_alter_zahlungsplan`): Anders als sonst muss sich beim Einkommen nichts geändert haben.
 
@@ -59,9 +68,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 273 1/0, § 280 5/0, 
 
 **Wortlaut:** § 281 IO: „Während der am 1. November 2017 noch nicht abgelaufenen Laufzeit des Zahlungsplans kann der Schuldner neuerlich die Abstimmung über einen Zahlungsplan und die Einleitung eines Abschöpfungsverfahrens beantragen.“ (`NOR40194078`)
 
-**Rechtsprechung:** OGH 8 Ob 50/19i, RS0132741, 24. Mai 2019: Es »steht es entgegen, wenn Forderungen von Gläubigern bereits (teilweise) wieder aufgelebt sind«. Nach einer Mahnung ist »die Antragsfrist des § 198 Abs 1 IO analog« einzuhalten.
+**Rechtsprechung:** OGH 8 Ob 50/19i, RS0132741, 24. Mai 2019: Es »steht es entgegen, wenn Forderungen von Gläubigern bereits (teilweise) wieder aufgelebt sind«. Liegen »bei Antragstellung bereits Zahlungsverzug und Mahnung vor«, ist »die Antragsfrist des § 198 Abs 1 IO analog« einzuhalten.
 
-**Modell:** `AlterPlan.umstieg` verlangt beides (`io_alter_zahlungsplan`).
+**Modell:** `AlterPlan.umstieg` verlangt beides. Eine Mahnung, deren Rate am Tag des Antrags schon bezahlt ist, stört nicht (`io_alter_zahlungsplan`).
 
 ## Zeitlicher Bereich
 
@@ -75,13 +84,13 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 273 1/0, § 280 5/0, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 270 bis 285 IO (Übergangsrecht 2010, 2017, 2021, alte Abschöpfungsverfahren und Zahlungspläne), OGH RS0129169, RS0132117, RS0131932, RS0132015, RS0132740, RS0132741, RS0132684, OLG Graz RG0000153 | `io_uebergang_stichtage`, `io_uebergang_module`, `io_alte_abschoepfung`, `io_alter_zahlungsplan`, `io_alter_plan_nach_umstieg`
+-- Modultabelle: §§ 270 bis 285 IO (Übergangsrecht 2010, 2017, 2021, alte Abschöpfungsverfahren und Zahlungspläne), OGH RS0129169, RS0132117, RS0131932, RS0132015, RS0132740, RS0132741, RS0132684, OLG Graz RG0000153 | `io_uebergang_stichtage`, `io_uebergang_module`, `io_uebergang_weitere_module`, `io_alte_abschoepfung`, `io_alter_zahlungsplan`, `io_alter_plan_nach_umstieg`
 
 namespace AustrianLawLean.IO.InsolvenzUebergang
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.IO.ZahlungsplanAenderung (letzterTag)
+open AustrianLawLean.IO.ZahlungsplanAenderung (Ratenmahnung)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
@@ -156,14 +165,13 @@ inductive Neuerung where
     * @nicht-modelliert p278/abs7: Vergütung der Gläubigerschutzverbände.
     * @nicht-modelliert p278/abs8: Unternehmensgruppen.
     * @nicht-modelliert p278/abs9: Ausländische Verfahren.
-    * @nicht-modelliert p279/abs1: Eröffnung nach dem 31. Oktober 2017.
     * @key p279/abs2
     * @key p279/abs3
-    * @nicht-modelliert p279/abs4: Vermögensverzeichnis beim Antrag.
+    * @nicht-modelliert p279/abs4: Stichtag des § 183 (Eröffnung, obwohl das Geld für die Kosten fehlt); in keinem Modul gerechnet.
     * @nicht-modelliert p282/abs1: Inkrafttreten.
     * @key p282/abs2
     * @nicht-modelliert p283/abs1: Inkrafttreten.
-    * @nicht-modelliert p283/abs2: Eröffnung nach dem 16. Juli 2021.
+    * @nicht-modelliert p283/abs2: Stichtag für §§ 32, 57a, 187, 190 und 265; gerechnet in `IO.Anfechtungsgruende` und `IO.Insolvenzforderungen`.
     * @key p283/abs3
     * @key p283/abs4
     * @key p283/abs5
@@ -207,6 +215,27 @@ theorem io_uebergang_module :
       Neuerung.finanzierung2021.gilt d = AnfechtungKrise.nachStichtag283 d) = true := by
   decide
 
+/-- Dasselbe für die Stichtage von 2010, Juni und Juli 2017, 1. Juli und August 2021, 2022 und 2023: Eröffnung, Anfechtung, Sanierungsplan, Mehrheiten, Edikt, Zuständigkeit, Lohn, Privatkonkurs, Gesellschaft ohne Vertreter, Kurator und Video. -/
+theorem io_uebergang_weitere_module :
+    [(⟨2010, 6, 30⟩ : Datum), ⟨2010, 7, 1⟩, ⟨2017, 6, 25⟩, ⟨2017, 6, 26⟩, ⟨2017, 7, 15⟩, ⟨2017, 7, 16⟩, ⟨2021, 6, 30⟩, ⟨2021, 7, 1⟩, ⟨2021, 7, 31⟩, ⟨2021, 8, 1⟩, ⟨2021, 8, 2⟩, ⟨2022, 7, 7⟩, ⟨2022, 7, 8⟩, ⟨2023, 7, 13⟩, ⟨2023, 7, 14⟩].all (fun d =>
+      Neuerung.reform2010.gilt d = Sanierungsverfahren.geltendesRecht d ∧
+      Neuerung.eroeffnung2010.gilt d = (Eroeffnungsantrag.tagsatzungErstreckbar d true false).isSome ∧
+      Neuerung.anfechtung2010.gilt d = (AnfechtungKrise.nachKriseneintritt d d (.am ⟨d.jahr - 1, 12, 31⟩) none = .ja) ∧
+      Neuerung.sanierungsplan2010.gilt d = SanierungsplanAntrag.neuesRecht d ∧
+      Neuerung.mehrheiten2010.gilt d = (Glaeubigerversammlung.angenommen d 2 1 0).isSome ∧
+      Neuerung.reform2017.gilt d = (Bekanntmachung.fehlend d .natuerlichePerson none []).isSome ∧
+      Neuerung.zustaendigkeit2017.gilt d = (Insolvenzgericht.massgeblicherTag d).isSome ∧
+      Neuerung.zustaendigkeit2017.gilt d = (Insolvenzdatei.Gesellschaft.gmbh.zustellungAm d d).isSome ∧
+      Neuerung.entlohnung2017.gilt d = Entlohnung.neueBetraege d ∧
+      Neuerung.privatkonkurs2021.gilt d = (PrivatinsolvenzKosten.lage d true true .nein .nein PrivatinsolvenzKosten.vollstaendig .ausstaendig).offenkundigBekannt ∧
+      Neuerung.privatkonkurs2021.gilt d = (PrivatinsolvenzEinkommen.ohneAntrag d .erhoehen).isSome ∧
+      Neuerung.privatkonkurs2021.gilt d = (PrivatinsolvenzVerlauf.phase ⟨d, true, none, none⟩ d ≠ .keine) ∧
+      Neuerung.gesellschaft2021.gilt d = ((⟨none, [], none⟩ : Insolvenzdatei.SpaetereZustellung).bewirktAm d).isSome ∧
+      Neuerung.treuhaenderlohn2021.gilt d = (AbschoepfungTreuhaender.mindestImMonat d = 1500) ∧
+      Neuerung.kurator2022.gilt d = (Forderungsanmeldung.kuratorStimme d true).isSome ∧
+      Neuerung.video2023.gilt d = ({ InsolvenzVerfahrensregeln.pruefungstagsatzung with tag := d }.moeglich .schuldner).isSome) = true := by
+  decide +kernel
+
 /-! ## Alte Abschöpfungen (§ 280) -/
 
 /-- Ein Abschöpfungsverfahren, das vor dem 1. November 2017 beantragt wurde und über das noch nicht entschieden ist. -/
@@ -249,18 +278,18 @@ structure AlterPlan where
   ende : Datum
   deriving DecidableEq, Repr
 
-/-- § 281 mit 8 Ob 50/19i: Kann der Schuldner auf das neue Recht umsteigen? `aufgelebt`: Schulden sind schon wieder aufgelebt, auch nur zum Teil. `mahnungen`: Tage, an denen ihm Mahnungen wegen offener Raten zugegangen sind.
+/-- § 281 mit 8 Ob 50/19i: Kann der Schuldner auf das neue Recht umsteigen? `aufgelebt`: Schulden sind schon wieder aufgelebt, auch nur zum Teil. `mahnungen`: alle Mahnungen bis zum Antrag, auch erledigte; es stören nur jene, deren Rate noch offen ist.
     * @key p281/t1/satz1
     * @nicht-modelliert p281/t1/satz2: Es gelten die Regeln von 2017. -/
-def AlterPlan.umstieg (p : AlterPlan) (aufgelebt : Wertung) (mahnungen : List Datum) (antrag : Datum) : Ausgang :=
+def AlterPlan.umstieg (p : AlterPlan) (aufgelebt : Wertung) (mahnungen : List Ratenmahnung) (antrag : Datum) : Ausgang :=
   if Datum.lt ⟨2017, 11, 1⟩ p.beginn || Datum.lt antrag ⟨2017, 11, 1⟩ || Datum.lt p.ende antrag then .ausgeschlossen
-  else befugnis (aufgelebt.nicht.und (.ofBool (mahnungen.all fun m => antrag.toTag ≤ letzterTag m)))
+  else befugnis (aufgelebt.nicht.und (.ofBool (mahnungen.all (·.hindertNicht antrag))))
 
-/-- Ein Plan von 2016 bis 31. Mai 2023: Umstieg bis zum letzten Tag. Nach einer Mahnung vom Montag, 4. März 2019, bis 18. März. -/
+/-- Ein Plan von 2016 bis 31. Mai 2023: Umstieg bis zum letzten Tag. Nach einer Mahnung vom Montag, 4. März 2019, bis 18. März, solange die Rate offen ist. Ist sie rechtzeitig nachgezahlt, geht es auch ein Jahr später. -/
 theorem io_alter_zahlungsplan :
     let p : AlterPlan := ⟨⟨2016, 6, 1⟩, ⟨2023, 5, 31⟩⟩
-    let m : List Datum := [⟨2019, 3, 4⟩]
-    p.umstieg .nein [] ⟨2023, 5, 31⟩ = .besteht ∧ p.umstieg .nein [] ⟨2023, 6, 1⟩ = .ausgeschlossen ∧ p.umstieg .nein [] ⟨2017, 11, 1⟩ = .besteht ∧ p.umstieg .nein [] ⟨2017, 10, 31⟩ = .ausgeschlossen ∧ p.umstieg .nein m ⟨2019, 3, 18⟩ = .besteht ∧ p.umstieg .nein m ⟨2019, 3, 19⟩ = .ausgeschlossen ∧ p.umstieg .ja [] ⟨2019, 3, 18⟩ = .ausgeschlossen ∧ p.umstieg .offen [] ⟨2019, 3, 18⟩ = .offen ∧
+    let m : List Ratenmahnung := [⟨⟨2019, 3, 4⟩, true⟩]
+    p.umstieg .nein [] ⟨2023, 5, 31⟩ = .besteht ∧ p.umstieg .nein [] ⟨2023, 6, 1⟩ = .ausgeschlossen ∧ p.umstieg .nein [] ⟨2017, 11, 1⟩ = .besteht ∧ p.umstieg .nein [] ⟨2017, 10, 31⟩ = .ausgeschlossen ∧ p.umstieg .nein m ⟨2019, 3, 18⟩ = .besteht ∧ p.umstieg .nein m ⟨2019, 3, 19⟩ = .ausgeschlossen ∧ p.umstieg .nein [⟨⟨2019, 3, 4⟩, false⟩] ⟨2020, 3, 2⟩ = .besteht ∧ p.umstieg .ja [⟨⟨2019, 3, 4⟩, false⟩] ⟨2020, 3, 2⟩ = .ausgeschlossen ∧ p.umstieg .ja [] ⟨2019, 3, 18⟩ = .ausgeschlossen ∧ p.umstieg .offen [] ⟨2019, 3, 18⟩ = .offen ∧
     (⟨⟨2010, 11, 1⟩, ⟨2017, 11, 1⟩⟩ : AlterPlan).umstieg .nein [] ⟨2017, 11, 1⟩ = .besteht ∧ (⟨⟨2010, 10, 31⟩, ⟨2017, 10, 31⟩⟩ : AlterPlan).umstieg .nein [] ⟨2017, 11, 1⟩ = .ausgeschlossen ∧ (⟨⟨2017, 11, 2⟩, ⟨2024, 11, 1⟩⟩ : AlterPlan).umstieg .nein [] ⟨2018, 1, 8⟩ = .ausgeschlossen ∧ (⟨⟨2017, 11, 1⟩, ⟨2024, 11, 1⟩⟩ : AlterPlan).umstieg .nein [] ⟨2018, 1, 8⟩ = .besteht := by
   decide +kernel
 

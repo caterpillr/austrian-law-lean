@@ -45,7 +45,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 252 12/37, § 253 1/1
 
 * **Drei Tage vorher:** Das Modell zählt drei Kalendertage zurück. Für Montag, den 10., ist der letzte Tag Freitag, der 7. Fällt der letzte Tag auf einen Sonntag oder Feiertag, ist nicht geklärt, ob die Mitteilung schon am Werktag davor da sein muss; für die Tage dazwischen antwortet das Modell `offen`. Verlangt man drei volle Tage dazwischen, wäre die Frist einen Tag kürzer.
 * **Zu spät angekündigt:** Das Recht zu kommen entfällt; das Gericht kann es trotzdem erlauben (`nichtGeregelt`).
-* **Video bei der Abstimmung:** Muss der Schuldner persönlich da sein, kann das Gericht diese Tagsatzung nicht per Video mit ihm abhalten. Ob andere zugeschaltet werden dürfen, ist nicht gerechnet.
+* **Video bei der Abstimmung:** Muss der Schuldner persönlich da sein, kann das Gericht ihn nicht zuschalten. Ob es dann andere zuschalten darf, etwa Gläubiger, ist nicht geklärt: `offen`.
 * **Arbeiterkammer und Gewerkschaft:** Sie vertreten „im gleichen Umfang“ wie der Verband, also gelten auch die Berufung auf die Vollmacht und die Unterschrift des Rechtsanwalts beim Rekurs.
 * **Unterschrift bei der Antwort auf ein Rechtsmittel:** 8 Ob 101/26z betrifft § 192. Das Modell überträgt das auf § 253, weil der OGH beide Sätze gleich liest.
 
@@ -53,7 +53,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 252 12/37, § 253 1/1
 
 * §§ 252 bis 263 gelten auch für Verfahren, die am 30. Juni 2010 schon liefen (§ 273 Abs 8, `NOR40118062`).
 * § 254 Abs 1 Z 4 gilt so seit 1. Mai 2011 (`NOR40118046` davor: „die verhandlungsfreie Zeit“).
-* § 254 Abs 3a gilt seit 14. Juli 2023 (§ 285). Für Termine davor antwortet `Videotermin.moeglich` mit `none`.
+* § 254 Abs 3a gilt seit 14. Juli 2023 (§ 285). Für Termine davor antworten `Videotermin.moeglich` und `Videotermin.persoenlich` mit `none`.
 
 ## Nicht modelliert
 
@@ -266,35 +266,51 @@ structure Videotermin where
   technik : Wertung
   deriving DecidableEq, Repr
 
-/-- § 254 Abs 3a Satz 1 und 3 mit § 285: Kann das Gericht den Termin per Video abhalten? `none`: Der Termin liegt vor dem 14. Juli 2023.
+/-- Wer per Video dabei sein soll. -/
+inductive Zugeschaltet where
+  /-- Der Schuldner. -/
+  | schuldner
+  /-- Jemand anderer, etwa ein Gläubiger. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 254 Abs 3a Satz 1 und 3 mit § 285: Kann das Gericht diese Person per Video zuschalten? Muss der Schuldner im Saal sein, ist es für andere `offen`. `none`: Der Termin liegt vor dem 14. Juli 2023.
     * @key p254/abs3a/satz1
     * @nicht-modelliert p254/abs3a/satz2: Die Parteien können Video nur anregen, nicht verlangen.
     * @key p254/abs3a/satz3
     * @key p285/t1 -/
-def Videotermin.moeglich (v : Videotermin) : Option Ausgang :=
+def Videotermin.moeglich (v : Videotermin) (wer : Zugeschaltet) : Option Ausgang :=
+  let entbehrlich := (Wertung.ofBool v.abstimmung).nicht.und v.anwesenheitNoetig.nicht
   if Datum.lt v.tag ⟨2023, 7, 14⟩ then none
-  else some (if v.abstimmung then .ausgeschlossen else befugnis (v.anwesenheitNoetig.nicht.und (v.tunlich.und v.technik)))
+  else some (befugnis ((v.tunlich.und v.technik).und (match wer, entbehrlich with
+    | .andere, .nein => .offen
+    | _, e => e)))
 
 /-- Eine Prüfungstagsatzung am Montag, 10. Mai 2027, für die Video passt. -/
 def pruefungstagsatzung : Videotermin := ⟨⟨2027, 5, 10⟩, false, .nein, .ja, .ja⟩
 
-/-- Es geht, wenn alle drei Voraussetzungen da sind. Die Abstimmung über den Zahlungsplan braucht den Schuldner im Saal. -/
+/-- Es geht, wenn alle drei Voraussetzungen da sind. Bei der Abstimmung über den Zahlungsplan muss der Schuldner im Saal sein; ob ein Gläubiger zugeschaltet werden darf, ist offen. -/
 theorem io_verfahren_video :
-    pruefungstagsatzung.moeglich = some .besteht ∧ ({ pruefungstagsatzung with abstimmung := true }).moeglich = some .ausgeschlossen ∧ ({ pruefungstagsatzung with anwesenheitNoetig := .ja }).moeglich = some .ausgeschlossen ∧ ({ pruefungstagsatzung with tunlich := .nein }).moeglich = some .ausgeschlossen ∧ ({ pruefungstagsatzung with technik := .offen }).moeglich = some .offen ∧
-    ({ pruefungstagsatzung with tag := ⟨2023, 7, 14⟩ }).moeglich = some .besteht ∧ ({ pruefungstagsatzung with tag := ⟨2023, 7, 13⟩ }).moeglich = none := by
+    let v := pruefungstagsatzung
+    [Zugeschaltet.schuldner, .andere].map v.moeglich = [some .besteht, some .besteht] ∧ [Zugeschaltet.schuldner, .andere].map ({ v with abstimmung := true }).moeglich = [some .ausgeschlossen, some .offen] ∧ [Zugeschaltet.schuldner, .andere].map ({ v with anwesenheitNoetig := .ja }).moeglich = [some .ausgeschlossen, some .offen] ∧ [Zugeschaltet.schuldner, .andere].map ({ v with anwesenheitNoetig := .offen }).moeglich = [some .offen, some .offen] ∧
+    ({ v with tunlich := .nein }).moeglich .schuldner = some .ausgeschlossen ∧ ({ v with abstimmung := true, tunlich := .nein }).moeglich .andere = some .ausgeschlossen ∧ ({ v with technik := .offen }).moeglich .schuldner = some .offen ∧
+    ({ v with tag := ⟨2023, 7, 14⟩ }).moeglich .schuldner = some .besteht ∧ ({ v with tag := ⟨2023, 7, 13⟩ }).moeglich .schuldner = none := by
   decide
 
-/-- § 254 Abs 3a Satz 4: Darf ein Geladener statt per Video persönlich kommen? `angekuendigt`: Tag, an dem er das dem Gericht schriftlich mitgeteilt hat; `none`, wenn gar nicht oder nur mündlich.
+/-- § 254 Abs 3a Satz 4 mit § 285: Darf ein Geladener statt per Video persönlich kommen? Eingabe ist der Tag, an dem er das dem Gericht schriftlich mitgeteilt hat; `none`, wenn gar nicht oder nur mündlich. Ergebnis `none`: Der Termin liegt vor dem 14. Juli 2023.
     * @key p254/abs3a/satz4 -/
-def Videotermin.persoenlich (v : Videotermin) : Option Datum → Ausgang
-  | none => .nichtGeregelt
-  | some a => folgeWenn ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (v.tag.toTag - 3)).rechtzeitig a.toTag)
+def Videotermin.persoenlich (v : Videotermin) (angekuendigt : Option Datum) : Option Ausgang :=
+  if Datum.lt v.tag ⟨2023, 7, 14⟩ then none
+  else some (match angekuendigt with
+    | none => .nichtGeregelt
+    | some a => folgeWenn ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (v.tag.toTag - 3)).rechtzeitig a.toTag))
 
 /-- Termin am Montag, 10. Mai 2027: Letzter Tag ist Freitag, der 7. Termin am Mittwoch, dem 12.: Der dritte Tag davor ist ein Sonntag; sicher ist nur, wer bis Samstag schreibt. -/
 theorem io_verfahren_persoenlich :
     let mittwoch := { pruefungstagsatzung with tag := ⟨2027, 5, 12⟩ }
-    pruefungstagsatzung.persoenlich (some ⟨2027, 5, 7⟩) = .besteht ∧ pruefungstagsatzung.persoenlich (some ⟨2027, 5, 8⟩) = .nichtGeregelt ∧ pruefungstagsatzung.persoenlich none = .nichtGeregelt ∧
-    mittwoch.persoenlich (some ⟨2027, 5, 8⟩) = .besteht ∧ mittwoch.persoenlich (some ⟨2027, 5, 9⟩) = .offen ∧ mittwoch.persoenlich (some ⟨2027, 5, 10⟩) = .nichtGeregelt := by
+    pruefungstagsatzung.persoenlich (some ⟨2027, 5, 7⟩) = some .besteht ∧ pruefungstagsatzung.persoenlich (some ⟨2027, 5, 8⟩) = some .nichtGeregelt ∧ pruefungstagsatzung.persoenlich none = some .nichtGeregelt ∧
+    mittwoch.persoenlich (some ⟨2027, 5, 8⟩) = some .besteht ∧ mittwoch.persoenlich (some ⟨2027, 5, 9⟩) = some .offen ∧ mittwoch.persoenlich (some ⟨2027, 5, 10⟩) = some .nichtGeregelt ∧
+    ({ pruefungstagsatzung with tag := ⟨2023, 7, 14⟩ }).persoenlich (some ⟨2023, 7, 11⟩) = some .besteht ∧ ({ pruefungstagsatzung with tag := ⟨2023, 7, 13⟩ }).persoenlich (some ⟨2023, 7, 10⟩) = none := by
   decide +kernel
 
 end AustrianLawLean.IO.InsolvenzVerfahrensregeln

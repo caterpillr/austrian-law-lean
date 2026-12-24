@@ -31,7 +31,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: §§ 266 bis 269 je 0/0 
 * **Verlässlich, zahlreich, erfolgreich:** Das bewertet die Behörde; hier sind es Eingaben.
 * **Zwei Jahre:** Sie müssen im Modell am Tag der Entscheidung voll sein.
 * **Sechs Monate** (§ 266 Abs 3): Die Verordnung für einen neuen Verband gilt im Modell genau sechs Monate nach ihrer Kundmachung.
-* **Dachverband ohne Zusatz** (§ 268 Abs 2 und 3): Er führt das Zeichen falsch, ist aber zum Führen berechtigt. Bestraft wird nach dem Wortlaut nur, wer nicht berechtigt ist.
+* **Dachverband ohne Zusatz** (§ 268 Abs 2 und 3): Er darf das Zeichen führen, aber nicht so. Bestraft wird, wer es führt, „ohne dazu berechtigt zu sein (Abs. 2)“. Ob das nur Fremde meint oder auch den Dachverband, der den Zusatz weglässt, ist nicht geklärt: `offen`.
 * **Zahlung am letzten Tag:** Wer die Gebühr am letzten Tag der gesetzten Frist zahlt, bleibt in der Liste.
 
 ## Zeitlicher Bereich
@@ -77,18 +77,21 @@ structure Verein where
 def Verein.geeignet (v : Verein) : Wertung :=
   v.verlaesslich.und ((Wertung.ofBool (v.oesterreichweit && !v.gewinn)).und (v.vieleMitglieder.oder v.mitgliederVertretenViele))
 
-/-- § 266 Abs 1 und 3: Ab wann hat er auf seinen Antrag die Sonderstellung? `kundmachung`: Tag, an dem die Verordnung kundgemacht wird. `none`: Er bekommt sie nicht, oder das ist eine Frage der Bewertung.
+/-- § 266 Abs 1: Ist ihm die Sonderstellung mit Verordnung zuzuerkennen? `antrag`: Er hat sie beantragt. Fehlt nur der Bedarf, hat er keinen Anspruch darauf (`nichtGeregelt`).
     * @key p266/abs1
-    * @key p266/abs3
     * @nicht-modelliert p266/abs4: Erlöschen durch Auflösung.
     * @nicht-modelliert p266/abs5: Entziehung mit Verordnung. -/
-def Verein.bevorrechtetAb (v : Verein) (antrag : Bool) (kundmachung : Datum) : Option Datum :=
-  if antrag && v.bedarf.und v.geeignet = .ja then some (kundmachung.plusMonate 6) else none
+def Verein.bevorrechten (v : Verein) (antrag : Bool) : Ausgang :=
+  if !antrag || v.geeignet = .nein then .ausgeschlossen else folgeWenn (v.bedarf.und v.geeignet)
+
+/-- § 266 Abs 3: Ab wann hat ein neuer Verband die Sonderstellung? `kundmachung`: Tag, an dem die Verordnung kundgemacht wird.
+    * @key p266/abs3 -/
+def bevorrechtetAb (kundmachung : Datum) : Datum := kundmachung.plusMonate 6
 
 /-- Ein neuer Verband muss nach der Verordnung noch sechs Monate warten. Ein Inkassobüro, das Gewinn machen will, bekommt sie nie. -/
 theorem io_glaeubigerschutzverband :
     let v : Verein := ⟨.ja, .ja, true, false, .ja, .nein⟩
-    v.bevorrechtetAb true ⟨2027, 1, 15⟩ = some ⟨2027, 7, 15⟩ ∧ v.bevorrechtetAb false ⟨2027, 1, 15⟩ = none ∧ ({ v with bedarf := .nein }).bevorrechtetAb true ⟨2027, 1, 15⟩ = none ∧ ({ v with gewinn := true }).geeignet = .nein ∧ ({ v with oesterreichweit := false }).geeignet = .nein ∧ ({ v with verlaesslich := .nein }).geeignet = .nein ∧
+    bevorrechtetAb ⟨2027, 1, 15⟩ = ⟨2027, 7, 15⟩ ∧ v.bevorrechten true = .besteht ∧ v.bevorrechten false = .ausgeschlossen ∧ ({ v with bedarf := .nein }).bevorrechten true = .nichtGeregelt ∧ ({ v with bedarf := .offen }).bevorrechten true = .offen ∧ ({ v with verlaesslich := .offen }).bevorrechten true = .offen ∧ ({ v with gewinn := true }).bevorrechten true = .ausgeschlossen ∧ ({ v with gewinn := true }).geeignet = .nein ∧ ({ v with oesterreichweit := false }).geeignet = .nein ∧ ({ v with verlaesslich := .nein }).geeignet = .nein ∧
     ({ v with vieleMitglieder := .nein }).geeignet = .nein ∧ ({ v with vieleMitglieder := .nein, mitgliederVertretenViele := .ja }).geeignet = .ja ∧ ({ v with vieleMitglieder := .offen }).geeignet = .offen := by
   decide
 
@@ -165,16 +168,27 @@ def Fuehrender.darfFuehren : Fuehrender → Ausgang
   | .stelle true | .dachverband true => .besteht
   | .stelle false | .dachverband false | .andere => .ausgeschlossen
 
-/-- § 268 Abs 3: Höchste Geldstrafe in Euro. `strengerStrafbar`: Die Tat ist gerichtlich strafbar, etwa als Betrug, oder nach einer anderen Verwaltungsvorschrift strenger bedroht. `none`: keine Strafe nach § 268. Beim Dachverband ohne Zusatz ist er zum Führen berechtigt, deshalb keine Strafe.
+/-- Welche Strafe nach § 268 droht. -/
+inductive Strafe where
+  /-- Keine. -/
+  | keine
+  /-- Eine Geldstrafe bis zu so vielen Euro. -/
+  | bis (euro : Nat)
+  /-- Nicht geklärt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 268 Abs 3: Welche Strafe droht ihm höchstens? `strengerStrafbar`: Die Tat ist gerichtlich strafbar, etwa als Betrug, oder nach einer anderen Verwaltungsvorschrift strenger bedroht; dann keine nach § 268. Beim Dachverband ohne Zusatz ist es offen (siehe Kopf).
     * @key p268/abs3 -/
-def Fuehrender.hoechststrafe (f : Fuehrender) (strengerStrafbar : Bool) : Option Nat := match f with
-  | .stelle false | .andere => if strengerStrafbar then none else some 3000
-  | .stelle true | .dachverband _ => none
+def Fuehrender.hoechststrafe (f : Fuehrender) (strengerStrafbar : Bool) : Strafe := match f with
+  | .stelle false | .andere => if strengerStrafbar then .keine else .bis 3000
+  | .dachverband false => if strengerStrafbar then .keine else .offen
+  | .stelle true | .dachverband true => .keine
 
 /-- Eine Firma, die gegen Geld berät und mit dem Zeichen wirbt, riskiert bis zu 3000 Euro. Betrügt sie dabei, gilt nur das Strafgesetzbuch. -/
 theorem io_schuldenberatung_zeichen :
     let alle : List Fuehrender := [.stelle true, .stelle false, .dachverband true, .dachverband false, .andere]
-    alle.map (·.darfFuehren) = [.besteht, .ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ alle.map (·.hoechststrafe false) = [none, some 3000, none, none, some 3000] ∧ alle.map (·.hoechststrafe true) = [none, none, none, none, none] := by
+    alle.map (·.darfFuehren) = [.besteht, .ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ alle.map (·.hoechststrafe false) = [.keine, .bis 3000, .keine, .offen, .bis 3000] ∧ alle.map (·.hoechststrafe true) = [.keine, .keine, .keine, .keine, .keine] := by
   decide
 
 /-! ## Liste der Insolvenzverwalter (§ 269) -/
