@@ -26,7 +26,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 259 1/4, § 260 4/78,
 * **OLG Wien 6 R 380/26k** (2026): Gab es keine Tagsatzung, sondern nur eine schriftliche Aufforderung, bleiben neue Tatsachen im Rekurs erlaubt.
 * **OGH RS0065013** (zuletzt mit Beisatz): Ob jemand zahlungsunfähig ist, beurteilt sich nach der Lage am Tag des Beschlusses erster Instanz. Wer erst danach zahlt, kann damit im Rekurs nichts erreichen.
 * **OGH RS0065135** (zur KO): Rekurs erheben kann, wer in seinem Recht verletzt sein kann; »ein bloß wirtschaftliches Interesse genügt nicht«. **8 Ob 104/11v, RS0127328** (2011): Dazu gehören Gläubiger, deren Stellung »substanziell verändert« werden soll.
-* **OGH RS0116129** (zur KO, mit späteren Beisätzen), **OLG Innsbruck 1 R 161/26z** (2026): Mehrseitig ist der Rekurs bei der Eröffnung, beim Lohn des Verwalters und bei der Bestätigung eines Sanierungsplans, sonst einseitig. **8 Ob 48/26f** (2026): Eine Ausnahme aus Gründen der »Waffengleichheit« lehnte der OGH dort ab, schloss sie aber nicht für jeden Fall aus.
+* **OGH RS0116129** (zur KO, mit späteren Beisätzen), **OLG Innsbruck 1 R 161/26z** (2026): Mehrseitig ist der Rekurs bei der Eröffnung, beim Lohn des Verwalters und bei der Bestätigung eines Sanierungsplans, sonst einseitig.
+* **OGH 8 Ob 48/26f** (2026): Eine Ausnahme aus Gründen der »Waffengleichheit« lehnte der OGH dort ab, schloss sie aber nicht für jeden Fall aus.
 * **OGH 8 Ob 101/24x** (2025), **8 Ob 150/25d** (2025): Weist die zweite Instanz den Rekurs zurück, ist das keine Bestätigung; auch das wird bekannt gemacht.
 * **OGH RS0044101** (zuletzt 2026), **RS0120776** (zur KO, zuletzt 2022): Gegen eine Bestätigung gibt es kein weiteres Rechtsmittel, gegen eine Aufhebung nur, wenn die zweite Instanz es zulässt.
 * **OGH 15 Os 75/04, RS0119506** (zur KO, 2004): Weiß das Insolvenzgericht von der Tat, kann der Täter den Schaden trotzdem noch rechtzeitig gutmachen, um straffrei zu werden (tätige Reue).
@@ -192,11 +193,11 @@ inductive Gegenstand where
   | sanierungsplan
   /-- Der Lohn des Verwalters (§ 125). -/
   | verwalterlohn
-  /-- Etwas anderes. `waffengleichheit`: Ohne Antwort wäre das Verfahren ausnahmsweise nicht fair. -/
+  /-- Etwas anderes. `waffengleichheit`: Ohne Antwort wäre das Verfahren ausnahmsweise nicht fair (8 Ob 48/26f). -/
   | anderes (waffengleichheit : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 260 Abs 4 und 6 mit RS0116129 und 8 Ob 48/26f: Darf der Gegner am Tag `antwort` noch auf den Rekurs antworten? `bekannt`: Tag, an dem in der Insolvenzdatei stand, dass ein Rekurs da ist. `zugestellt`: Tag, an dem er den Rekurs bekam; er zählt nur beim Lohn des Verwalters (§ 125 Abs 2).
+/-- § 260 Abs 4 und 6 mit RS0116129: Darf der Gegner am Tag `antwort` noch auf den Rekurs antworten? `bekannt`: Tag, an dem in der Insolvenzdatei stand, dass ein Rekurs da ist. `zugestellt`: Tag, an dem er den Rekurs bekam; er zählt nur beim Lohn des Verwalters (§ 125 Abs 2).
     * @key p260/abs4
     * @nicht-modelliert p260/abs6/satz1: Zustellung des Rekurses an Schuldner und Verwalter.
     * @nicht-modelliert p260/abs6/satz2: Pflicht zur Bekanntmachung.

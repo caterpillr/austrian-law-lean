@@ -130,22 +130,23 @@ inductive Neuerung where
   deriving DecidableEq, Repr
 
 /-- Erster Tag, an dem die Neuerung gilt. § 273 Abs 7 mit RS0129169: Beim Verbot von Vertragsklauseln kommt es auf den Tag des Vertrags nicht an.
-    * @nicht-modelliert p270/abs1: Vollziehung.
-    * @nicht-modelliert p271/abs1: Verweise auf andere Bundesgesetze.
+    * @nicht-modelliert p270/t1: Vollziehung.
+    * @nicht-modelliert p271/t1: Verweise auf andere Bundesgesetze.
     * @nicht-modelliert p272: Novellen vor 2010 und einzelne spätere.
     * @key p273/abs1
     * @nicht-modelliert p273/abs2: Anschlusskonkurse nach einem Ausgleich.
     * @key p273/abs3
     * @key p273/abs4
     * @key p273/abs5/satz1
+    * @nicht-modelliert p273/abs5/satz2: Sperre bei Verfahren vor 2015, siehe `IO.SanierungsplanAntrag`.
     * @key p273/abs6/satz1
     * @nicht-modelliert p273/abs6/satz2: Anträge auf Nichtgewährung der Einsicht.
     * @key p273/abs7
     * @nicht-modelliert p273/abs8: Verfahrensregeln, die auch für Verfahren vor 2010 gelten.
     * @nicht-modelliert p274: Weitergelten alter Anerkennungen.
     * @nicht-modelliert p275: Ersatz alter Begriffe.
-    * @nicht-modelliert p276/abs1: Inkrafttreten des § 69 Abs 3a.
-    * @nicht-modelliert p277/abs1: Inkrafttreten des § 20 Abs 4.
+    * @nicht-modelliert p276/t1: Inkrafttreten des § 69 Abs 3a.
+    * @nicht-modelliert p277/t1: Inkrafttreten des § 20 Abs 4.
     * @key p278/abs1
     * @key p278/abs2
     * @nicht-modelliert p278/abs3: § 63a, siehe `IO.Insolvenzgericht`.
@@ -170,7 +171,7 @@ inductive Neuerung where
     * @key p283/abs7
     * @key p283/abs8
     * @nicht-modelliert p283/abs9: Tilgungsplan für Verbraucher, siehe `IO.Abschoepfung`.
-    * @key p284/abs1 -/
+    * @key p284/t1 -/
 def Neuerung.ersterTag : Neuerung → Datum
   | .reform2010 | .eroeffnung2010 | .anfechtung2010 | .sanierungsplan2010 | .mehrheiten2010 => ⟨2010, 7, 1⟩
   | .reform2017 => ⟨2017, 6, 26⟩
@@ -221,8 +222,8 @@ structure AlteAbschoepfung where
   deriving DecidableEq, Repr
 
 /-- § 280 mit RS0132117, RS0131932, RS0132015 und OLG Graz 3 R 20/18p: Ist das Verfahren nach § 280 am Tag `tag` zu beenden? `antrag`: Der Schuldner hat es beantragt.
-    * @key p280/satz1
-    * @nicht-modelliert p280/satz2: Ausspruch der Befreiung nach dem alten § 213. -/
+    * @key p280/t1/satz1
+    * @nicht-modelliert p280/t1/satz2: Ausspruch der Befreiung nach dem alten § 213. -/
 def AlteAbschoepfung.beenden (a : AlteAbschoepfung) (antrag : Bool) (tag : Datum) : Ausgang :=
   if a.ausgesetzt || Datum.lt a.ende ⟨2017, 11, 1⟩ then .ausgeschlossen
   else if Datum.lt a.ende tag then (if antrag then .besteht else .offen)
@@ -249,8 +250,8 @@ structure AlterPlan where
   deriving DecidableEq, Repr
 
 /-- § 281 mit 8 Ob 50/19i: Kann der Schuldner auf das neue Recht umsteigen? `aufgelebt`: Schulden sind schon wieder aufgelebt, auch nur zum Teil. `mahnungen`: Tage, an denen ihm Mahnungen wegen offener Raten zugegangen sind.
-    * @key p281/satz1
-    * @nicht-modelliert p281/satz2: Es gelten die Regeln von 2017. -/
+    * @key p281/t1/satz1
+    * @nicht-modelliert p281/t1/satz2: Es gelten die Regeln von 2017. -/
 def AlterPlan.umstieg (p : AlterPlan) (aufgelebt : Wertung) (mahnungen : List Datum) (antrag : Datum) : Ausgang :=
   if Datum.lt ⟨2017, 11, 1⟩ p.beginn || Datum.lt p.ende ⟨2017, 11, 1⟩ || Datum.lt antrag ⟨2017, 11, 1⟩ || Datum.lt p.ende antrag then .ausgeschlossen
   else befugnis (aufgelebt.nicht.und (.ofBool (mahnungen.all fun m => antrag.toTag ≤ letzterTag m)))

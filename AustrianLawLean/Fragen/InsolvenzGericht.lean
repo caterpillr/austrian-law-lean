@@ -16,10 +16,10 @@ namespace AustrianLawLean.Fragen.InsolvenzGericht
 open _root_.AustrianLawLean.IO
 
 /-- **Frage:** Ich bin Gläubiger in einem Konkurs und wohne weit weg. Kann ich verlangen, dass die Verhandlung per Video stattfindet?
-    **Antwort:** Nein. Das Gericht kann eine Videoverhandlung ansetzen, muss es aber nicht (§ 254 Insolvenzordnung). Wird bei dem Termin abgestimmt, etwa über einen Sanierungsplan, geht es gar nicht. Sie können jemanden mit einer Vollmacht schicken, zum Beispiel einen Anwalt oder einen anerkannten Gläubigerschutzverband. -/
+    **Antwort:** Nein. Das Gericht kann eine Videoverhandlung ansetzen, muss es aber nicht (§ 254 Insolvenzordnung). Wird über einen Sanierungsplan abgestimmt, muss der Schuldner selbst kommen; ob Sie zugeschaltet werden dürfen, ist nicht geklärt. Sie können jemanden mit einer Vollmacht schicken, zum Beispiel einen Anwalt oder einen anerkannten Gläubigerschutzverband. -/
 theorem frage_video_verlangen :
     let v := InsolvenzVerfahrensregeln.pruefungstagsatzung
-    ({ v with abstimmung := true }).moeglich = some .ausgeschlossen ∧ ({ v with tunlich := .nein }).moeglich = some .ausgeschlossen ∧ v.moeglich = some .besteht ∧ InsolvenzVerfahrensregeln.Vertreter.bevorrechteterVerband.darf = .besteht := by
+    ({ v with tunlich := .nein }).moeglich = some .ausgeschlossen ∧ v.moeglich = some .besteht ∧ InsolvenzVerfahrensregeln.Vertreter.bevorrechteterVerband.darf = .besteht := by
   decide
 
 /-- **Frage:** Steht mein Privatkonkurs für immer im Internet?

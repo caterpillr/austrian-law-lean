@@ -7,7 +7,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 266 (`NOR40118058`), § 267 (`NOR40118059`), § 268 (`NOR40118060`), § 269 (`NOR40237000`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Vertretung und Akteneinsicht durch einen Gläubigerschutzverband (§ 253) in `IO.InsolvenzVerfahrensregeln`, Vertretung durch die Schuldenberatung (§ 192) in `IO.PrivatinsolvenzEigenverwaltung`, Auswahl des Verwalters (§ 80a) in `IO.Insolvenzverwalter`.
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Vertretung und Akteneinsicht durch einen Gläubigerschutzverband (§ 253) in `IO.InsolvenzVerfahrensregeln`, Vertretung durch die Schuldenberatung (§ 192) in `IO.PrivatinsolvenzEigenverwaltung`, Auswahl des Verwalters (§ 80a) in `IO.Verwalterbestellung`.
 
 * **§ 266:** Vereine, die Gläubiger schützen, bekommen eine Sonderstellung durch Verordnung. Sie müssen verlässlich sein, in ganz Österreich arbeiten und dürfen keinen Gewinn wollen.
 * **§ 267:** Eine Schuldenberatungsstelle wird mit Bescheid anerkannt. Sie muss unter anderem gratis beraten, genug Arbeit für „mindestens drei Schuldenberater“ haben und das „seit mindestens zwei Jahren“ erfolgreich tun. Fällt etwas weg, wird die Anerkennung entzogen.

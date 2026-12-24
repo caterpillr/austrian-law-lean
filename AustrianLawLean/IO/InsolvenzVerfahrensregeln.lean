@@ -7,7 +7,7 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 252 (`NOR40194583`), § 253 (`NOR40118045`), § 254 (`NOR40254170`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Zuständigkeit (§ 63) in `IO.Insolvenzgericht`, Fristen und Rekurs (§§ 259, 260) in `IO.InsolvenzRekurs`, Vertretung des Schuldners durch die Schuldenberatung (§ 192) in `IO.PrivatinsolvenzVerlauf`, Inkrafttreten (§ 285, `NOR40254171`).
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Zuständigkeit (§ 63) in `IO.Insolvenzgericht`, Fristen und Rekurs (§§ 259, 260) in `IO.InsolvenzRekurs`, Vertretung des Schuldners durch die Schuldenberatung (§ 192) in `IO.PrivatinsolvenzEigenverwaltung`, Inkrafttreten (§ 285, `NOR40254171`).
 
 * **§ 252:** Wo die Insolvenzordnung nichts anderes sagt, gelten die Jurisdiktionsnorm (JN) und die Zivilprozessordnung (ZPO) „sinngemäß“.
 * **§ 253 Abs 1 und 2:** Es entscheidet ein Einzelrichter. Vereinbarungen über die Zuständigkeit „sind unwirksam“.

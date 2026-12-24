@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.FristenFestsetzung
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 262 (`NOR40118054`), § 263 (`NOR40118055`), § 264 (`NOR40194584`), § 265 (`NOR40236999`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Klagen, die unmittelbar aus dem Insolvenzverfahren kommen (§ 63a), und der Ort des Insolvenzgerichts (§ 63) in `IO.Insolvenzgericht`, Klage gegen eine bestrittene Forderung (§§ 110 bis 112) in `IO.Pruefungsklage`, Haftung des Verwalters (§ 81) in `IO.InsolvenzverwalterPflichten`, Regeln für das Insolvenzverfahren selbst (§§ 252 bis 261) in `IO.InsolvenzVerfahrensregeln`.
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Klagen, die unmittelbar aus dem Insolvenzverfahren kommen (§ 63a), und der Ort des Insolvenzgerichts (§ 63) in `IO.Insolvenzgericht`, Klage gegen eine bestrittene Forderung (§§ 110 bis 112) in `IO.Pruefungsprozess`, Haftung des Verwalters (§ 81) in `IO.Verwalterpflichten`, Regeln für das Insolvenzverfahren selbst (§§ 252 bis 261) in `IO.InsolvenzVerfahrensregeln`.
 
 * **§ 262:** Einige Klagen „können“ vor das Insolvenzgericht gebracht werden: um Sachen, die jemand anderem gehören oder verpfändet sind (Aussonderung, Absonderung), um Masseforderungen, wegen Fehlern des Verwalters und anderer Beteiligter, aus einer Haftungszusage für die Fortführung.
 * **§ 262 Z 3:** Klagen wegen „pflichtwidrigem Verhalten“ gehen auch nach dem Ende des Insolvenzverfahrens noch dorthin.
@@ -125,7 +125,7 @@ inductive Schluessel where
 /-- § 265 Abs 1 und 2: Darf ein Gericht mehrere Insolvenzabteilungen mit diesem Schlüssel haben? `ausgelastet`: Eine Abteilung allein ist mit diesen Sachen voll beschäftigt.
     * @key p265/abs1
     * @key p265/abs2
-    * @nicht-modelliert p264/abs1: Vorabentscheidungsersuchen ohne aufschiebende Wirkung.
+    * @nicht-modelliert p264/t1: Vorabentscheidungsersuchen ohne aufschiebende Wirkung.
     * @nicht-modelliert p265/abs3: Beibehalten der Verteilung.
     * @nicht-modelliert p265/abs4: Gerichte zweiter Instanz. -/
 def mehrereAbteilungen (ausgelastet : Wertung) (s : Schluessel) : Ausgang := if s = .nameOderGebiet then befugnis ausgelastet else .ausgeschlossen
