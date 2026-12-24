@@ -4,7 +4,7 @@ import AustrianLawLean.KtnStrG.Enteignung
 # NÖ Straßengesetz 1999: Entschädigung, gerichtliche Neufestsetzung und Rückübereignung (§§ 11, 11a)
 
 Fassung: RIS, Landesrecht Niederösterreich, Stichtag 24. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000791. § 11 `LNO40007537`, § 11a
-`LNO40007538`, beide gültig ab 1. 1. 2015.
+`LNO40007538`, beide laut RIS seit 1. 1. 2015 (Erfassungsstichtag).
 Zitate (RIS):
 * **§ 11 Abs 4:** „Ist dieser Grundstücksrest unter Berücksichtigung seiner bisherigen Verwendung nicht mehr zweckmäßig nutzbar, so ist auf Antrag des Eigentümers das ganze Grundstück einzulösen.“
 * **§ 11 Abs 5:** „Binnen 3 Monaten ab Rechtskraft des Bescheides nach Abs. 3 darf sowohl der Enteignete als auch der Straßenerhalter beim Landesgericht , das aufgrund der Lage des betroffenen Grundstücks zuständig ist, die Neufestsetzung der Entschädigung begehren .“
@@ -25,12 +25,14 @@ abgefragt.
 ## Lesarten
 
 * **Drei Jahre (Abs 1):** „nach Ablauf von drei Jahren ab Rechtskraft“: am dritten Jahrestag ist es noch zu früh, ab dem folgenden Tag
-  nicht mehr. Der reine Zeitablauf wird nicht verschoben.
+  nicht mehr. Der reine Zeitablauf wird nicht verschoben (**Lesart**; nach der Gegenlesart, § 33 Abs 2 AVG oder § 903 ABGB, endete er bei
+  einem freien Tag erst am nächsten Werktag).
 * **Ende eines Jahres und der zehn Jahre (Abs 2):** An Samstag, Sonntag und Feiertag rückt das Ende wie in `KtnStrG.Enteignung.bisEnde` auf den
   nächsten Werktag (Art 5 EuFrÜb); Karfreitag und 24. Dezember bleiben `offen`. Die Ausführungsfrist wird als Zahl von Tagen an die zehn Jahre angehängt.
 * **COVID-19:** Lief eine Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell 44 Tage lang `offen` statt `nein` (`fristWahrt`).
-* **Aufforderung so früh, dass das Jahr vor dem Ende der drei Jahre abläuft:** Nach dem Wortlaut wäre das Recht erloschen, bevor es
-  beantragt werden kann. Das Modell antwortet dann `offen`.
+* **Aufforderung, bevor beantragt werden kann:** Nach dem Wortlaut läuft das Jahr ab der Aufforderung, auch wenn das Recht noch nicht
+  ausgeübt werden kann (VwGH Ra 2020/03/0037 zum Bahnrecht spricht gegen einen Fristlauf vor diesem Zeitpunkt, **Analogie**). Das Modell
+  antwortet nach diesem Jahr `offen`, nie `erloschen`; läuft das Jahr ganz vor dem Antragsrecht ab, immer `offen`.
 
 ## Geltungsbeginn
 
@@ -49,7 +51,8 @@ Inkrafttreten des Gesetzes anhängige Verfahren nach der bisherigen Rechtslage z
 * Die Rücknahme des gerichtlichen Antrags (Abs 5: ohne Zustimmung des Antragsgegners, dann gilt der Betrag des Bescheides als vereinbart) und die
   Grundbuchsanmerkung (Abs 6 Satz 1, 2 und 4).
 * § 11 Abs 3: Zuständigkeit der Landesregierung, ohne Frist oder Zahl
-* § 11a Abs 4: Verständigung der dinglich Berechtigten; ihre Dreimonatsfrist rechnet `SbgStrG.Enteignung` nicht für Niederösterreich
+* § 11a Abs 4: Verständigung der dinglich Berechtigten; die Dreimonatsfrist für die Wiederherstellung ihrer Rechte ist nicht modelliert
+* § 11a Abs 6: Ratenzahlung bei unbilligen Härten
 * § 11a Abs 5: Veräußerungsverbot und Haftung
 * § 11a Abs 7: Wirkung der Rückübereignung und Grundbuch
 * Die Höhe der Entschädigung (Abs 4 Satz 1 bis 5) außer der Einlösung des Grundstücksrestes: Verkehrswert und Werterhöhungen sind Gutachtensfragen.
@@ -69,7 +72,8 @@ open AustrianLawLean.KtnStrG.Enteignung (bisEnde mitHemmung rueckerstattungCent)
 def giltAb : Datum := ⟨2015, 1, 1⟩
 
 /-- Frist von `beginn` bis `ende`, gefragt am `tag`: Ende an freien Tagen nach `KtnStrG.Enteignung.bisEnde`; lief sie über den Zeitraum
-    22. 3. bis 30. 4. 2020, wird ein ‚verspätet‘ für 44 Tage zu `offen` (`KtnStrG.Enteignung.mitHemmung`, COVID-Gesetze nicht gelesen). -/
+    22. 3. bis 30. 4. 2020, wird ein ‚verspätet‘ für 44 Tage zu `offen` (`KtnStrG.Enteignung.mitHemmung`; das passt zu § 2 Abs 1 COVID-19-VwBG, der Zeiträume nicht einrechnet; welche Vorschrift
+    die einzelne Frist trifft, entscheidet das Modell nicht). -/
 def fristWahrt (k : Fristkalender) (beginn ende tag : Datum) : Wertung :=
   mitHemmung beginn ende tag (bisEnde k ende tag)
 
@@ -87,7 +91,7 @@ inductive Stand where
 
 /-- **Gemeinsame Zeitrechnung.** `anspruchAb` ist der letzte Tag, an dem noch nicht beantragt werden darf; `zehnEnde` das Ende der
     Höchstfrist (`none`: keine); `aufforderung` der Tag der nachweislichen Aufforderung (zählt nur, wenn sie bis `tag` erfolgt ist).
-    Liegt das Ende des Jahres ab Aufforderung nicht nach `anspruchAb`, ist das Ergebnis offen (siehe `## Lesarten`). -/
+    Eine Aufforderung, die ergeht, bevor beantragt werden kann, führt nie allein zum Erlöschen (siehe `## Lesarten`). -/
 def stand (k : Fristkalender) (rechtskraft anspruchAb : Datum) (zehnEnde aufforderung : Option Datum) (tag : Datum) : Stand :=
   if tag.le anspruchAb then .zuFrueh
   else
@@ -99,6 +103,8 @@ def stand (k : Fristkalender) (rechtskraft anspruchAb : Datum) (zehnEnde aufford
       | some a =>
         if tag.lt a then .ja
         else if (a.plusJahre 1).le anspruchAb then .offen
+        else if a.le anspruchAb then
+          if fristWahrt k a (a.plusJahre 1) tag = .ja then .ja else .offen
         else fristWahrt k a (a.plusJahre 1) tag
     match zehn.und jahr with
     | .ja => .moeglich
@@ -140,7 +146,8 @@ def zehnEnde (rechtskraft : Datum) (ausfuehrungsTage : Nat) : Datum :=
   if ausfuehrungsTage = 0 then rechtskraft.plusJahre 10 else (rechtskraft.plusJahre 10).plusTage ausfuehrungsTage
 
 /-- **§ 11a Abs 1 bis 3**: Antrag auf Rückübereignung am `tag`. `rechtskraft` der Entscheidung über die Enteignung, `ausfuehrungsTage`
-    die Dauer einer bestimmten Ausführungsfrist. `none` vor dem 1. 1. 2015. -/
+    die Dauer einer bestimmten Ausführungsfrist; `ausfuehrung = none` heißt, dass keine bestimmt und nach Abs 3 keine zu bestimmen ist
+    (dann `ausfuehrungsTage = 0`). `none` vor dem 1. 1. 2015. -/
 def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraft : Datum) (aufforderung : Option Datum)
     (ausfuehrungsTage : Nat) (ausfuehrung : Option Wertung) (tag : Datum) : Option Ergebnis :=
   if tag.lt giltAb then none
@@ -166,8 +173,8 @@ def neufestsetzungRechtzeitig (k : Fristkalender) (rechtskraft tag : Datum) : Op
   if rechtskraft.lt giltAb then none else some (fristWahrt k rechtskraft (rechtskraft.plusMonate 3) tag)
 
 /-- **§ 11 Abs 6**: Einverleibung des Eigentums. Drei Monate „vergangen“ sind erst nach dem Tag, an dem sie enden (Lesart). -/
-def einverleibbar (rechtskraft tag : Datum) (bezahlt hinterlegt : Bool) : Bool :=
-  (rechtskraft.plusMonate 3).lt tag && (bezahlt || hinterlegt)
+def einverleibbar (rechtskraft tag : Datum) (bezahlt hinterlegt : Bool) : Option Bool :=
+  if rechtskraft.lt giltAb then none else some ((rechtskraft.plusMonate 3).lt tag && (bezahlt || hinterlegt))
 
 /-- **Kommt die Aufforderung so früh, dass ihr Jahr spätestens mit den drei Jahren endet, ist kein Antrag je sicher möglich.** -/
 theorem frueheAufforderung_nie_moeglich (k : Fristkalender) (rk ab a tag : Datum) (z : Option Datum)
@@ -226,6 +233,9 @@ example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027,
 -- Zehn Jahre enden am 6. 4. 2020, während der COVID-Unterbrechung: danach 44 Tage offen, dann erloschen.
 example : rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 5, 4⟩ = some .offen ∧
     rueckuebereignung beispielKalender .ja ⟨2010, 4, 6⟩ none 0 none ⟨2020, 6, 30⟩ = some .erloschen := by decide
+-- Aufforderung kurz vor dem Antragsrecht (3. 4. 2023, Recht ab 2. 3. 2024): bis 3. 4. 2024 möglich, danach offen.
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2023, 4, 3⟩) 0 none ⟨2024, 4, 3⟩ = some .stattzugeben ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2023, 4, 3⟩) 0 none ⟨2024, 4, 4⟩ = some .offen := by decide
 -- Aufforderung schon im ersten Jahr: offen. Vor dem 1. 1. 2015: keine Aussage.
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2022, 1, 10⟩) 0 none ⟨2024, 3, 4⟩ = some .offen := by decide
 example : rueckuebereignung beispielKalender .ja ⟨2010, 3, 1⟩ none 0 none ⟨2014, 12, 31⟩ = none := by decide
@@ -239,8 +249,8 @@ example : restEinzuloesen true .ja = .ja ∧ restEinzuloesen false .ja = .nein �
 example : neufestsetzungRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 7⟩ = some .ja ∧
     neufestsetzungRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ = some .nein ∧
     neufestsetzungRechtzeitig beispielKalender ⟨2014, 1, 7⟩ ⟨2014, 4, 7⟩ = none := by decide
-example : einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 7⟩ true false = false ∧ einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ false true = true ∧
-    einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ false false = false := by decide
+example : einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 7⟩ true false = some false ∧ einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ false true = some true ∧
+    einverleibbar ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ false false = some false ∧ einverleibbar ⟨2014, 1, 7⟩ ⟨2014, 5, 8⟩ true false = none := by decide
 example : stand beispielKalender ⟨2016, 3, 1⟩ ⟨2019, 3, 1⟩ none (some ⟨2017, 1, 10⟩) ⟨2019, 3, 4⟩ ≠ .moeglich :=
   frueheAufforderung_nie_moeglich _ _ _ _ _ _ (by decide) (by decide)
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none 0 none ⟨2023, 1, 1⟩ ≠ some .stattzugeben :=

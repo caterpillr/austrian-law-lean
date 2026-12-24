@@ -21,7 +21,7 @@ Die Zeitrechnung teilt das Modul mit `NOeStrG.Enteignung`. Keine Rechtsauskunft.
 
 * VwGH 6. 10. 2011, 2010/06/0236 (ECLI:AT:VWGH:2011:2010060236.X02): Die Enteignungsbestimmungen sind im Zweifel nach den
   verfassungsrechtlichen Grundsätzen auszulegen (Bedarf, Eignung, Erforderlichkeit).
-* VwGH 15. 4. 2010, 2009/06/0227 (ECLI:AT:VWGH:2010:2009060227.X02): Die Enteignung wirkt lastenfrei; nach § 15a Abs 3 erlöschen die
+* VwGH 15. 4. 2010, 2009/06/0227 (ECLI:AT:VWGH:2010:2009060227.X02): Der Enteigner erwirbt grundsätzlich lastenfrei, soweit Rechte nicht aufrechterhalten oder übernommen werden; nach § 15a Abs 3 erlöschen die
   Rechte dinglich und obligatorisch Berechtigter.
 * RIS-Normsuche vom 24. 12. 2026: VwGH `LStG Slbg 1972 §15a` 3 Treffer, `§13` 12 Treffer (keiner zu den gerechneten Fristen);
   `§16` 0 Treffer; OGH je 0.
@@ -47,6 +47,7 @@ Funktionen sagen vor diesen Tagen `none`.
 * § 13 Abs 2: wer Enteigneter ist
 * § 14: Antragsunterlagen
 * § 15 Abs 1: außer lit c und d (Verfahren nach dem EisbEG, Zuständigkeit, Zustimmung zur Rücknahme)
+* § 15a Abs 2: Ratenzahlung bei unbilligen Härten
 * § 15a Abs 4: Verfahren der Rückersatzfestsetzung beim Bezirksgericht
 * § 15a Abs 5: Veräußerungsverbot, Nichtigkeit und Haftung
 * § 16 Abs 1: Bewilligung der Vorarbeiten und Sicherstellung (Ermessen)
@@ -70,7 +71,8 @@ def giltAb : Datum := ⟨2001, 10, 1⟩
 def fristBeginn (rechtskraft durchgefuehrt : Datum) : Datum :=
   if durchgefuehrt.lt giltAb then giltAb else rechtskraft
 
-/-- **§ 15a Abs 1**: Antrag auf Rückübereignung am `tag`. `durchgefuehrt` der Tag, an dem die Enteignung durchgeführt wurde. `none`
+/-- **§ 15a Abs 1**: Antrag auf Rückübereignung am `tag`. `durchgefuehrt` der Tag, an dem die Enteignung durchgeführt wurde; `ausfuehrung = none` heißt, dass keine Ausführungsfrist bestimmt
+    und keine zu bestimmen ist. `none`
     vor dem 1. 10. 2001. -/
 def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraft durchgefuehrt : Datum) (aufforderung : Option Datum)
     (ausfuehrung : Option Wertung) (tag : Datum) : Option Ergebnis :=
@@ -94,9 +96,14 @@ def rueckersatzCent (entschaedigung minderung erhoehungAufwand : Nat) (zulaessig
     if rueckerstattungCent entschaedigung minderung erhoehungAufwand weitere = rueckerstattungCent entschaedigung minderung 0 weitere
     then rueckerstattungCent entschaedigung minderung 0 weitere else none
 
-/-- **§ 15a Abs 3**: Wiederherstellung der Rechte Nebenberechtigter binnen drei Monaten ab Verständigung (Lesart). -/
+/-- **§ 15a Abs 3**: Wiederherstellung der Rechte Nebenberechtigter binnen drei Monaten ab Verständigung (Lesart).
+    Die Frist läuft in einem anhängigen Verfahren; § 1 Abs 1 COVID-19-VwBG (`NOR40222502`) unterbricht solche Fristen bis 30. 4. 2020 und
+    lässt sie neu laufen (ob er diese Frist erfasst, entscheidet das Modell nicht: `offen` bis 3. 8. 2020). -/
 def wiederherstellungRechtzeitig (k : Fristkalender) (verstaendigung tag : Datum) : Option Wertung :=
-  if verstaendigung.lt giltAb then none else some (fristWahrt k verstaendigung (verstaendigung.plusMonate 3) tag)
+  if verstaendigung.lt giltAb then none else
+    let w := fristWahrt k verstaendigung (verstaendigung.plusMonate 3) tag
+    some (if w == .nein && verstaendigung.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (verstaendigung.plusMonate 3)
+        && tag.le ⟨2020, 8, 3⟩ then .offen else w)
 
 /-- **§ 15 Abs 1 lit c**: Gerichtliche Festsetzung binnen drei Monaten nach Zustellung. `none` vor dem 18. 10. 2002. -/
 def gerichtRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
@@ -143,7 +150,9 @@ example : rueckersatzCent 100000 0 30000 .ja 0 = some 100000 ∧ rueckersatzCent
 example : fristBeginn ⟨2001, 5, 2⟩ ⟨2001, 9, 30⟩ = ⟨2001, 10, 1⟩ ∧ fristBeginn ⟨2001, 5, 2⟩ ⟨2001, 10, 1⟩ = ⟨2001, 5, 2⟩ := by decide
 example : fristBeginn ⟨1990, 1, 1⟩ ⟨1991, 1, 1⟩ = fristBeginn ⟨1999, 1, 1⟩ ⟨1991, 1, 1⟩ := alt_beginn _ _ _ (by decide)
 example : wiederherstellungRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 7⟩ = some .ja ∧
-    wiederherstellungRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ = some .nein := by decide
+    wiederherstellungRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ = some .nein ∧
+    wiederherstellungRechtzeitig beispielKalender ⟨2020, 3, 2⟩ ⟨2020, 7, 31⟩ = some .offen ∧
+    wiederherstellungRechtzeitig beispielKalender ⟨2020, 3, 2⟩ ⟨2020, 8, 4⟩ = some .nein := by decide
 example : gerichtRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 4, 8⟩ = some .nein ∧
     gerichtRechtzeitig beispielKalender ⟨2002, 1, 7⟩ ⟨2002, 2, 8⟩ = none := by decide
 example : vorarbeitenAnspruchRechtzeitig beispielKalender ⟨2026, 1, 7⟩ ⟨2026, 7, 7⟩ = some .ja ∧

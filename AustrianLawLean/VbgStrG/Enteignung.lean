@@ -6,10 +6,11 @@ import AustrianLawLean.NOeStrG.Enteignung
 Fassung: RIS, Landesrecht Vorarlberg, Stichtag 24. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000752. § 46 `LVB40009724` (gültig ab
 10. 9. 2014), § 47 `LVB40042550` (ab 1. 7. 2022), § 48 `LVB40041437` (ab 18. 2. 2021), § 49 `LVB40042551` (ab 1. 7. 2022), § 52
 `LVB40009727` (ab 1. 1. 2014). Nach § 52 Abs 2 lit f gelten für die Rückübereignung die Bestimmungen des Eisenbahn-Enteignungsentschädigungsgesetzes
-sinngemäß, ausgenommen § 37 Abs 4 erster Satz; § 37 `NOR40046995` (Bundesrecht, Gesetzesnummer siehe RIS).
+sinngemäß, ausgenommen § 37 Abs 4 erster Satz; § 37 `NOR40046995` (Bundesrecht, BGBl. Nr. 71/1954).
 Zitate (RIS):
 * **§ 46 Abs 2:** „Ein solcher Anspruch ist bei sonstigem Verlust des Anspruchs innerhalb von zwei Jahren nach Kenntnis vom Eintritt des Schadens geltend zu machen. Kommt eine Einigung über die Entschädigung nicht zustande, so kann der Anspruchsberechtigte bei sonstigem Verlust des Anspruchs spätestens ein Jahr nach Geltendmachung des Anspruchs die Festsetzung der Entschädigung bei der Landesregierung beantragen.“ (gleichlautend § 47 Abs 3 und § 48 Abs 2)
-* **§ 47 Abs 2:** „Mindestens eine Woche vor der Durchführung von Vorarbeiten sind die betroffenen Grundeigentümer oder Nutzungsberechtigten, außerbücherlich Berechtigte aber nur, wenn sie dem Straßenerhalter bekannt sind, persönlich zu verständigen.“
+* **§ 47 Abs 2:** „Mindestens eine Woche vor der Durchführung von Vorarbeiten sind die betroffenen Grundeigentümer oder Nutzungsberechtigten, außerbücherlich Berechtigte aber nur, wenn sie dem Straßenerhalter bekannt sind, persönlich zu verständigen.“ „Alternativ kann die Verständigung durch den Bürgermeister durch Veröffentlichung der Durchführung der Vorarbeiten auf dem Veröffentlichungsportal im Internet erfolgen (§ 32e des Gemeindegesetzes); die Veröffentlichung ist während mindestens einer Woche vor der Durchführung der Vorarbeiten vorzunehmen.“
+* **§ 64 Abs 8:** „Verfahren, die bereits vor dem 1. Jänner 2013 nach den §§ 6 Abs. 2 bis 7, 10 Abs. 2 bis 6, 11 oder nach Bestimmungen des 10. Abschnitts in der Fassung vor LGBl.Nr. 72/2012 eingeleitet wurden, sind nach den bisher geltenden Vorschriften zu beenden.“
 * **§ 49 Abs 2:** „Eine Bausperre tritt, wenn sie nicht früher aufgehoben wird, drei Jahre nach ihrer Erlassung außer Kraft. Sie kann vor Ablauf dieser Frist einmal auf die Höchstdauer von zwei Jahren verlängert werden, wenn der Grund für ihre Erlassung weiterhin besteht.“
 * **§ 52 Abs 3:** „Diese Frist darf nicht mehr als sechs Jahre, gerechnet ab Rechtskraft der Entscheidung über die Enteignung, betragen. Sie kann jedoch bei Vorliegen wichtiger Gründe auf Antrag der Person, auf deren Antrag die Enteignung erfolgt (Abs. 1) um höchstens drei Jahre verlängert werden.“
 * **§ 52 Abs 5:** „ihm gebührt voller Kostenersatz, soweit der Enteignungsantrag ab- oder zurückgewiesen oder in einem nicht nur geringfügigen Umfang zurückgezogen wird, in allen anderen Fällen gebührt dem Enteignungsgegner eine Pauschalvergütung in Höhe von 1,5 % der festgesetzten Enteignungsentschädigung, mindestens aber 500 Euro und höchstens 7.500 Euro.“
@@ -21,10 +22,10 @@ Die Zeitrechnung teilt das Modul mit `NOeStrG.Enteignung`. Keine Rechtsauskunft.
 
 VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie** über den Verweis des § 52 Abs 2 lit f):
 
-* 2. 4. 2020, Ra 2020/03/0037 (ECLI:AT:VWGH:2020:RA2020030037.L05): Der Anspruch entsteht erst mit Ablauf der Frist für die Ausführung.
+* 2. 4. 2020, Ra 2020/03/0037 (ECLI:AT:VWGH:2020:RA2020030037.L04): Der Anspruch entsteht erst mit Ablauf der Frist für die Ausführung.
   Endet sie erst nach zehn Jahren, ist der Wortlaut „spätestens zehn Jahre“ einschränkend zu lesen; dann erlischt der Anspruch erst nach
-  erfolgloser Aufforderung (Rechtssatz L07).
-* 10. 10. 2018, Ra 2018/03/0108 (ECLI:AT:VWGH:2018:RA2018030108.L14): Wer rechtzeitig vor Ablauf der zehn Jahre geltend macht, verliert
+  erfolgloser Aufforderung (Rechtssätze L05 und L07).
+* 10. 10. 2018, Ra 2018/03/0108 (ECLI:AT:VWGH:2018:RA2018030108.L14.1): Wer rechtzeitig vor Ablauf der zehn Jahre geltend macht, verliert
   den Anspruch nicht, weil erst danach entschieden wird. Das Modell stellt auf den Tag der Geltendmachung ab.
 * RIS-Normsuche vom 24. 12. 2026 zu §§ 46, 47 und 52 des Vorarlberger Straßengesetzes: VwGH und OGH je 0 Treffer.
 
@@ -39,12 +40,12 @@ VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie*
 ## Geltungsbeginn
 
 § 52 ab 1. 1. 2014, § 46 ab 10. 9. 2014, § 48 ab 18. 2. 2021, §§ 47 und 49 ab 1. 7. 2022; davor `none`. § 37 EisbEG in der Fassung
-`NOR40046995` (auch zum 1. 1. 2014). § 65 Abs 2 betrifft am 31. 12. 2013 anhängige Gerichtsverfahren (nicht modelliert).
+`NOR40046995` (auch zum 1. 1. 2014). § 64 Abs 8: Ein vor dem 1. 1. 2013 eingeleitetes Enteignungsverfahren läuft nach altem Recht (`kostenersatz`: `none`). § 65 Abs 2 betrifft am 31. 12. 2013 anhängige Gerichtsverfahren (nicht modelliert).
 
 ## Befunde
 
 * **Mit den Grenzen des § 52 Abs 3 (höchstens neun Jahre) endet die Durchführungsfrist stets vor den zehn Jahren (`frist_stets_vor_zehn_jahren`); die Einschränkung des VwGH wird in Vorarlberg nur bei einer unzulässig langen Frist relevant.**
-* **Die Pauschalvergütung ist ab 500 000 Euro Entschädigung gedeckelt (`pauschal_hoechstens`); Kärnten kennt keine Obergrenze (`KtnStrG.Enteignung.pauschal_ohne_hoechstbetrag`).**
+* **Die Pauschalvergütung ist ab 500 000 Euro Entschädigung gedeckelt (`pauschal_gedeckelt`, Beispiel 1. 1. 2026; Grenzen in `pauschal_hoechstens`); Kärnten kennt keine Obergrenze (`KtnStrG.Enteignung.pauschal_ohne_hoechstbetrag`).**
 
 ## Nicht modelliert
 
@@ -55,6 +56,9 @@ VwGH zu § 37 EisbEG (Bahnrecht; die Übertragung auf Vorarlberg ist **Analogie*
 * § 48 Abs 1: Bewilligung vorübergehender Inanspruchnahme
 * § 50 Abs 1: Zwecke und Erforderlichkeit der Enteignung
 * § 52 Abs 4: Bewertungszeitpunkt der Entschädigung
+* § 46 Abs 5, § 48 Abs 3, § 49 Abs 1, § 52 Abs 1 und 6: Beseitigungsauftrag, Zuständigkeit, Wirkung der Bausperre, Antrag und Grundbuch
+* § 37 Abs 2 EisbEG (Anrechnung zwischenzeitlich begründeter Rechte, Ratenzahlung), Abs 3 (Nebenberechtigte) und Abs 5 (Veräußerungsverbot)
+* Bei teilweiser Abweisung des Enteignungsantrags: die Aufteilung des vollen Ersatzes und der Pauschale (`offen`)
 * Der Rückersatz bei der Rückübereignung: § 37 Abs 2 EisbEG sagt „angemessener Rückersatz“ ohne Formel, anders als die
   Landesgesetze Niederösterreichs, Burgenlands und Salzburgs.
 -/
@@ -72,20 +76,20 @@ open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung frist
 /-- Inkrafttreten der modellierten Fassung des § 52. -/
 def giltAb : Datum := ⟨2014, 1, 1⟩
 
-/-- **§ 52 Abs 3**: Darf die Frist für die Durchführung so lang sein? Grundfrist höchstens sechs Jahre, Verlängerung aus wichtigen Gründen
-    auf Antrag um höchstens drei Jahre. -/
-def durchfuehrungsfristZulaessig (grundJahre verlaengerungJahre : Nat) (wichtigeGruende : Wertung) : Wertung :=
-  if 6 < grundJahre ∨ 3 < verlaengerungJahre then .nein
-  else if verlaengerungJahre = 0 then .ja else wichtigeGruende
+/-- **§ 52 Abs 3**: Darf die Frist für die Durchführung so lang sein? Grundfrist höchstens sechs Jahre (72 Monate), Verlängerung aus
+    wichtigen Gründen auf Antrag der Person, auf deren Antrag enteignet wurde, um höchstens drei Jahre (36 Monate). -/
+def durchfuehrungsfristZulaessig (grundMonate verlaengerungMonate : Nat) (antrag : Bool) (wichtigeGruende : Wertung) : Wertung :=
+  if 72 < grundMonate ∨ 36 < verlaengerungMonate then .nein
+  else if verlaengerungMonate = 0 then .ja else if antrag then wichtigeGruende else .nein
 
 /-- **§ 37 Abs 1 EisbEG**: Bis zu diesem Tag kann nicht beantragt werden: Ende der Durchführungsfrist, ohne Frist drei Jahre nach Rechtskraft. -/
 def anspruchAb (rechtskraft : Datum) (fristEnde : Option Datum) : Datum :=
   fristEnde.getD (rechtskraft.plusJahre 3)
 
-/-- Zehnjahresgrenze; nach Ra 2020/03/0037 entfällt sie, wenn die Frist erst nach zehn Jahren endet. -/
+/-- Zehnjahresgrenze; nach Ra 2020/03/0037 entfällt sie, wenn die Frist nicht vor dem Ende der zehn Jahre endet. -/
 def zehnEnde (rechtskraft : Datum) (fristEnde : Option Datum) : Option Datum :=
   let z := rechtskraft.plusJahre 10
-  if z.lt (anspruchAb rechtskraft fristEnde) then none else some z
+  if z.le (anspruchAb rechtskraft fristEnde) then none else some z
 
 /-- **§ 52 Abs 2 lit f mit § 37 Abs 1 EisbEG**: Antrag auf Rückübereignung am `tag`. `none` vor dem 1. 1. 2014. Eine Ausführungsfrist kennt
     § 37 EisbEG nicht. -/
@@ -95,23 +99,35 @@ def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraf
   else some (entscheidung nichtVerwendet
     (stand k rechtskraft (anspruchAb rechtskraft fristEnde) (zehnEnde rechtskraft fristEnde) aufforderung tag) none)
 
+/-- Wie der Enteignungsantrag erledigt wurde. -/
+inductive Erledigung where
+  /-- Dem Antrag wurde stattgegeben. -/
+  | stattgegeben
+  /-- Zur Gänze ab- oder zurückgewiesen. -/
+  | abgewiesen
+  /-- Teils ab- oder zurückgewiesen. -/
+  | teilweise
+  deriving DecidableEq, Repr
+
 /-- Kostenersatz des Enteignungsgegners. -/
 inductive Kostenersatz where
   /-- Voller Ersatz der notwendigen Kosten. -/
   | voll
   /-- Pauschalvergütung in Tausendstel Cent. -/
   | pauschal (milliCent : Nat)
-  /-- Offen, weil offen ist, ob die Rücknahme mehr als geringfügig ist. -/
+  /-- Nicht entschieden: teilweise Abweisung oder offene Geringfügigkeit der Zurückziehung. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 52 Abs 5**: `abgewiesen` steht für ab- oder zurückgewiesen; `nichtNurGeringfuegig` betrifft eine Zurückziehung (ohne Zurückziehung
-    `.nein`). Sonst 1,5 vH der Entschädigung, mindestens 500, höchstens 7 500 Euro. `none` vor dem 1. 1. 2014. -/
-def kostenersatz (tag : Datum) (abgewiesen : Bool) (nichtNurGeringfuegig : Wertung) (entschaedigungCent : Nat) : Option Kostenersatz :=
-  if tag.lt giltAb then none
+/-- **§ 52 Abs 5**: `nichtNurGeringfuegig` betrifft eine Zurückziehung (ohne Zurückziehung `.nein`). Sonst 1,5 vH der Entschädigung,
+    mindestens 500, höchstens 7 500 Euro. `none` vor dem 1. 1. 2014 (`tag`) und für vor dem 1. 1. 2013 eingeleitete Verfahren
+    (`eingeleitet`, § 64 Abs 8). -/
+def kostenersatz (eingeleitet tag : Datum) (e : Erledigung) (nichtNurGeringfuegig : Wertung) (entschaedigungCent : Nat) :
+    Option Kostenersatz :=
+  if tag.lt giltAb || eingeleitet.lt ⟨2013, 1, 1⟩ then none
   else some (
-    if abgewiesen || nichtNurGeringfuegig == .ja then .voll
-    else if nichtNurGeringfuegig == .offen then .offen
+    if e = .abgewiesen ∨ nichtNurGeringfuegig = .ja then .voll
+    else if e = .teilweise ∨ nichtNurGeringfuegig = .offen then .offen
     else .pauschal (min (max (50000 * 1000) (entschaedigungCent * 15)) (750000 * 1000)))
 
 /-- **§ 46 Abs 2, § 47 Abs 3, § 48 Abs 2**: Anspruch binnen zwei Jahren nach Kenntnis vom Eintritt des Schadens. `ab` ist das Inkrafttreten
@@ -130,34 +146,36 @@ def ab47 : Datum := ⟨2022, 7, 1⟩
 /-- Inkrafttreten § 48 (sonstige Inanspruchnahme). -/
 def ab48 : Datum := ⟨2021, 2, 18⟩
 
-/-- **§ 47 Abs 2**: Verständigung mindestens eine Woche vor den Vorarbeiten. `none` vor dem 1. 7. 2022 (Arbeitsbeginn). -/
+/-- **§ 47 Abs 2**: Verständigung mindestens eine Woche vor den Vorarbeiten; `verstaendigung` ist der Tag der persönlichen Verständigung
+    oder der Beginn der Veröffentlichung (Satz 2, **Lesart**: sie bleibt dann bis zum Beginn stehen). `none` vor dem 1. 7. 2022 (Arbeitsbeginn). -/
 def verstaendigungRechtzeitig (verstaendigung beginn : Datum) : Option Bool :=
   if beginn.lt ab47 then none else some ((verstaendigung.plusTage 7).le beginn)
 
-/-- **§ 49 Abs 2**: Gilt die Bausperre am `tag` noch? Drei Jahre ab Erlassung; `verlaengerungJahre` bei einmaliger Verlängerung, `0`
-    ohne. `aufgehoben`: bereits aufgehoben. `none` vor dem 1. 7. 2022 (Erlassung) und bei einer Verlängerung über zwei Jahre. -/
-def bausperreGilt (erlassen : Datum) (verlaengerungJahre : Nat) (aufgehoben : Bool) (tag : Datum) : Option Wertung :=
-  if erlassen.lt ab47 ∨ 2 < verlaengerungJahre then none
+/-- **§ 49 Abs 2**: Gilt die Bausperre am `tag` noch? Drei Jahre ab Erlassung; `verlaengerungMonate` bei einmaliger Verlängerung, `0`
+    ohne. `aufgehoben`: bereits aufgehoben. `none` vor dem 1. 7. 2022 (Erlassung), bei einer Verlängerung über 24 Monate und für
+    einen `tag` vor der Erlassung. -/
+def bausperreGilt (erlassen : Datum) (verlaengerungMonate : Nat) (aufgehoben : Bool) (tag : Datum) : Option Wertung :=
+  if erlassen.lt ab47 ∨ 24 < verlaengerungMonate ∨ tag.lt erlassen then none
   else if aufgehoben then some .nein
   else
-    let ende := erlassen.plusJahre (3 + verlaengerungJahre)
+    let ende := erlassen.plusMonate (36 + verlaengerungMonate)
     some (if tag.lt ende then .ja else if ende.lt tag then .nein else .offen)
 
 /-- **Eine nach § 52 Abs 3 zulässige Frist (höchstens neun Jahre) hebt die Zehnjahresgrenze nicht auf.** -/
 theorem frist_stets_vor_zehn_jahren (rk : Datum) (n : Nat) (h : n ≤ 9) :
     zehnEnde rk (some (rk.plusJahre n)) = some (rk.plusJahre 10) := by
   unfold zehnEnde anspruchAb
-  have hn : (rk.plusJahre 10).lt (rk.plusJahre n) = false := by
+  have hn : (rk.plusJahre 10).le (rk.plusJahre n) = false := by
     have h1 : (rk.plusJahre n).jahr < (rk.plusJahre 10).jahr := by
       simp only [Datum.plusJahre, Datum.plusMonate]
       omega
     have h2 : ¬ (rk.plusJahre 10).jahr < (rk.plusJahre n).jahr := by omega
     have h3 : (rk.plusJahre 10).jahr ≠ (rk.plusJahre n).jahr := by omega
-    simp [Datum.lt, h2, h3]
+    simp [Datum.le, h2, h3]
   simp [hn]
 
 /-- **Die Pauschale liegt stets zwischen 500 und 7 500 Euro.** -/
-theorem pauschal_hoechstens (t : Datum) (e n : Nat) (h : kostenersatz t false .nein e = some (.pauschal n)) :
+theorem pauschal_hoechstens (v t : Datum) (e n : Nat) (h : kostenersatz v t .stattgegeben .nein e = some (.pauschal n)) :
     50000 * 1000 ≤ n ∧ n ≤ 750000 * 1000 := by
   unfold kostenersatz at h
   split at h
@@ -167,14 +185,15 @@ theorem pauschal_hoechstens (t : Datum) (e n : Nat) (h : kostenersatz t false .n
 
 /-- **Ab 500 000 Euro Entschädigung ist der Höchstbetrag erreicht.** -/
 theorem pauschal_gedeckelt (e : Nat) (h : 50000000 ≤ e) :
-    kostenersatz ⟨2026, 1, 1⟩ false .nein e = some (.pauschal (750000 * 1000)) := by
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein e = some (.pauschal (750000 * 1000)) := by
   have hd : (⟨2026, 1, 1⟩ : Datum).lt giltAb = false := by decide
+  have hv : (⟨2025, 1, 1⟩ : Datum).lt ⟨2013, 1, 1⟩ = false := by decide
   have h' : min (max (50000 * 1000) (e * 15)) (750000 * 1000) = 750000 * 1000 := by omega
-  simp [kostenersatz, hd, h']
+  simp [kostenersatz, hd, hv, h']
 
-example : durchfuehrungsfristZulaessig 6 0 .nein = .ja ∧ durchfuehrungsfristZulaessig 7 0 .ja = .nein ∧
-    durchfuehrungsfristZulaessig 6 3 .ja = .ja ∧ durchfuehrungsfristZulaessig 6 4 .ja = .nein ∧
-    durchfuehrungsfristZulaessig 6 1 .offen = .offen := by decide
+example : durchfuehrungsfristZulaessig 72 0 false .nein = .ja ∧ durchfuehrungsfristZulaessig 73 0 true .ja = .nein ∧
+    durchfuehrungsfristZulaessig 72 36 true .ja = .ja ∧ durchfuehrungsfristZulaessig 72 37 true .ja = .nein ∧
+    durchfuehrungsfristZulaessig 72 36 false .ja = .nein ∧ durchfuehrungsfristZulaessig 72 1 true .offen = .offen := by decide
 example : zehnEnde ⟨2016, 3, 1⟩ (some ⟨2025, 3, 1⟩) = some ⟨2026, 3, 1⟩ ∧ zehnEnde ⟨2016, 3, 1⟩ (some ⟨2027, 3, 1⟩) = none := by decide
 example : zehnEnde ⟨2016, 3, 1⟩ (some ((⟨2016, 3, 1⟩ : Datum).plusJahre 9)) = some ((⟨2016, 3, 1⟩ : Datum).plusJahre 10) :=
   frist_stets_vor_zehn_jahren _ _ (by decide)
@@ -188,11 +207,16 @@ example : rueckuebereignung beispielKalender .ja ⟨2014, 3, 3⟩ (some ⟨2025,
 example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) (some ⟨2027, 4, 4⟩) ⟨2028, 4, 4⟩ = some .stattzugeben ∧
     rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) (some ⟨2027, 4, 4⟩) ⟨2028, 4, 5⟩ = some .erloschen ∧
     rueckuebereignung beispielKalender .ja ⟨2010, 3, 1⟩ none none ⟨2013, 12, 31⟩ = none := by decide
-example : kostenersatz ⟨2026, 1, 1⟩ false .nein 1000000 = some (.pauschal (50000 * 1000)) ∧
-    kostenersatz ⟨2026, 1, 1⟩ false .nein 10000000 = some (.pauschal (10000000 * 15)) ∧
-    kostenersatz ⟨2026, 1, 1⟩ true .nein 10000000 = some .voll ∧ kostenersatz ⟨2026, 1, 1⟩ false .ja 10000000 = some .voll ∧
-    kostenersatz ⟨2026, 1, 1⟩ false .offen 10000000 = some .offen ∧ kostenersatz ⟨2013, 12, 31⟩ false .nein 1 = none := by decide
-example : kostenersatz ⟨2026, 1, 1⟩ false .nein 90000000 = some (.pauschal (750000 * 1000)) := pauschal_gedeckelt _ (by decide)
+example : kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein 1000000 = some (.pauschal (50000 * 1000)) ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein 10000000 = some (.pauschal (10000000 * 15)) ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .abgewiesen .nein 10000000 = some .voll ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .ja 10000000 = some .voll ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .teilweise .nein 10000000 = some .offen ∧
+    kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .offen 10000000 = some .offen ∧
+    kostenersatz ⟨2013, 6, 1⟩ ⟨2013, 12, 31⟩ .stattgegeben .nein 1 = none ∧
+    kostenersatz ⟨2012, 12, 31⟩ ⟨2014, 6, 1⟩ .stattgegeben .nein 1 = none := by decide
+example : kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein 90000000 = some (.pauschal (750000 * 1000)) :=
+  pauschal_gedeckelt _ (by decide)
 example : anspruchRechtzeitig beispielKalender ab46 ⟨2024, 5, 6⟩ ⟨2026, 5, 6⟩ = some .ja ∧
     anspruchRechtzeitig beispielKalender ab46 ⟨2024, 5, 6⟩ ⟨2026, 5, 7⟩ = some .nein ∧
     anspruchRechtzeitig beispielKalender ab47 ⟨2022, 6, 30⟩ ⟨2022, 8, 1⟩ = none ∧
@@ -201,7 +225,8 @@ example : anspruchRechtzeitig beispielKalender ab46 ⟨2024, 5, 6⟩ ⟨2026, 5,
 example : verstaendigungRechtzeitig ⟨2026, 5, 4⟩ ⟨2026, 5, 11⟩ = some true ∧ verstaendigungRechtzeitig ⟨2026, 5, 5⟩ ⟨2026, 5, 11⟩ = some false ∧
     verstaendigungRechtzeitig ⟨2022, 5, 1⟩ ⟨2022, 6, 1⟩ = none := by decide
 example : bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 2, 28⟩ = some .ja ∧ bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 3, 1⟩ = some .offen ∧
-    bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 3, 2⟩ = some .nein ∧ bausperreGilt ⟨2023, 3, 1⟩ 2 false ⟨2028, 2, 29⟩ = some .ja ∧
-    bausperreGilt ⟨2023, 3, 1⟩ 3 false ⟨2027, 1, 1⟩ = none ∧ bausperreGilt ⟨2023, 3, 1⟩ 0 true ⟨2024, 1, 1⟩ = some .nein := by decide
+    bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2026, 3, 2⟩ = some .nein ∧ bausperreGilt ⟨2023, 3, 1⟩ 24 false ⟨2028, 2, 29⟩ = some .ja ∧
+    bausperreGilt ⟨2023, 3, 1⟩ 25 false ⟨2027, 1, 1⟩ = none ∧ bausperreGilt ⟨2023, 3, 1⟩ 0 false ⟨2000, 1, 1⟩ = none ∧
+    bausperreGilt ⟨2023, 3, 1⟩ 6 false ⟨2026, 8, 31⟩ = some .ja ∧ bausperreGilt ⟨2023, 3, 1⟩ 6 false ⟨2026, 9, 2⟩ = some .nein ∧ bausperreGilt ⟨2023, 3, 1⟩ 0 true ⟨2024, 1, 1⟩ = some .nein := by decide
 
 end AustrianLawLean.VbgStrG.Enteignung

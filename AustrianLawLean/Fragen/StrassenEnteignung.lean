@@ -33,7 +33,7 @@ theorem frage_noe_ausfuehrungsfrist :
 theorem frage_bgld_frist :
     AustrianLawLean.BgldStrG.Enteignung.ausfuehrungsfristZulaessig ⟨2026, 1, 15⟩ ⟨2027, 2, 15⟩ = some false := by decide
 
-/-- Im Burgenland wird mein Hauptwohnsitz enteignet. Der Schaden wird mit 150 000 Euro bewertet, eine gleichwertige Wohnung kostet
+/-- Im Burgenland wird mein Hauptwohnsitz enteignet. Der Schaden wird mit 150 000 Euro bewertet, eine nach Größe und Ausstattung ausreichende Wohnung kostet
     220 000 Euro. Bekomme ich wenigstens 220 000 Euro? **Ja**. -/
 theorem frage_bgld_wohnung :
     AustrianLawLean.BgldStrG.Enteignung.entschaedigungMindestens true 15000000 22000000 = 22000000 := by decide
@@ -52,7 +52,7 @@ theorem frage_sbg_vorarbeiten :
 /-- In Vorarlberg werde ich enteignet, die Entschädigung wird mit 1 Million Euro festgesetzt. Bekomme ich als
     Enteigneter 1,5 Prozent (15 000 Euro) als Pauschale? **Nein**, höchstens 7 500 Euro. -/
 theorem frage_vbg_pauschale :
-    AustrianLawLean.VbgStrG.Enteignung.kostenersatz ⟨2026, 1, 1⟩ false .nein 100000000
+    AustrianLawLean.VbgStrG.Enteignung.kostenersatz ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ .stattgegeben .nein 100000000
       = some (.pauschal (750000 * 1000)) := by decide
 
 /-- Vorarlberg: Die Frist zur Durchführung läuft noch. Kann ich vier Jahre nach der rechtskräftigen Enteignung schon die
