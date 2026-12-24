@@ -111,3 +111,7 @@ Rechnung überein. Vor dem PR zu klären ist Befund 1; 2 bis 6 sind Textkorrektu
 | 6 (`erhoehung_karfreitag_offen`) | behoben |
 | Hinweis `kuendigungWirksamAb` | bestand schon; Annahme 3 unverändert |
 | Prüfblatt, COVID-Zeile | berichtigt |
+
+Nach dem Review ergänzt und nicht Gegenstand dieser Prüfung: Geltungsbeginn der Zweiwochenfrist des § 16 Abs 1
+(`bescheinigungRechtzeitig` für Anträge vor dem 1. Juli 2007 `offen`) und der Abschnitt `## Geltungsbeginn` in
+`KHVG/Laufzeit.lean`.
