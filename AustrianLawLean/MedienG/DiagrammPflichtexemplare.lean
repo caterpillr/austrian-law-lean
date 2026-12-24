@@ -212,7 +212,7 @@ def Kasten.zeichnen : Kasten → Knoten
       "NUR 2 Stück an die\nNationalbibliothek.\nFrist offen, keine Strafe\nnach § 45 MedienG." .erfuellt ``kleinwerkAnNationalbibliothek "NOR40109613"
   | .kleinNichts => knoten "kleinNichts" "NICHTS abzuliefern" .ende ``kleinwerkAnNationalbibliothek "NOR40109613"
   | .periodisch => knoten "periodisch" "Mindestens viermal im Jahr\nunter demselben Namen?\n§ 1 Abs 1 Z 5 MedienG" .zwischen
-      ``periodisch "NOR40104327"
+      ``AustrianLawLean.MedienG.Bibliotheksstuecke.periodisch "NOR40104327"
   | .buch => knoten "buch" "BUCH: abliefern und anbieten,\nwohin zeigt das zweite Bild\n(Zahlen für Buch)" .erfuellt ``stellenDruck "NOR40116928"
   | .zeitschrift => knoten "zeitschrift" "ZEITSCHRIFT: abliefern und anbieten,\nwohin zeigt das zweite Bild\n(Zahlen für Zeitschrift)" .erfuellt
       ``stellenDruck "NOR40116928"
