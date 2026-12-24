@@ -49,7 +49,8 @@ theorem frage_sbg_festspiele : AustrianLawLean.SbgSG.Sammlung.verbotFrei ⟨2027
 /-- **Frage:** Eine Partei oder eine Rettungsorganisation will in Salzburg ab 14. 6. 2027 sammeln und nicht nur bei einem
     begrenzten Personenkreis. Kommt die Anzeige am 1. 6. 2027 noch rechtzeitig?
     **Antwort:** Nein, der vierzehnte Tag vor Beginn war Montag, der 31. 5. (§ 3 Abs 2, das Modell zählt 14 Tage, Lesart). Ist der
-    vierzehnte Tag ein Sonntag, lässt das Modell an diesem Tag offen. -/
+    vierzehnte Tag ein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist zwischen ihm und dem letzten nicht freien Tag
+    davor offen. -/
 theorem frage_sbg_anzeige : AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 6, 1⟩ = some .nein ∧
     AustrianLawLean.SbgSG.Sammlung.anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 30⟩ = some .offen := by
   decide
