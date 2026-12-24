@@ -194,7 +194,8 @@ open KHVG.Direktanspruch AVG.Fristen in
 /-- **Frage:** Der Unfall war am 6. März 2028. Verjährt mein Anspruch gegen die Haftpflichtversicherung spätestens schon am
     Samstag, dem 6. März 2038? **Antwort:** Nein, im Modell erst mit Montag, dem 8. März: § 27 Abs 1 KHVG begrenzt auf zehn Jahre,
     und ein Ende an einem freien Tag rückt nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den Werktag (Anwendung von OGH RS0017550 auf
-    diese Höchstfrist). Vorausgesetzt ist, dass die Verjährung gegen den Versicherten später endet; endet sie früher, gilt das
+    diese Höchstfrist). Vorausgesetzt ist, dass der Anspruch dem Versicherer nicht gemeldet wurde (sonst ist die Verjährung nach
+    § 27 Abs 2 gehemmt, was diese Rechnung nicht berücksichtigt) und dass die Verjährung gegen den Versicherten später endet; endet sie früher, gilt das
     frühere Datum. -/
 theorem frage_zehn_jahre_samstag :
     verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ = .am (tagNr 2038 3 8) := by

@@ -76,6 +76,11 @@ Abgefragt: `ris.py judikatur "KHVG §26" --gericht Justiz` (OGH, 7 Treffer) und 
   Nichtzahlung der ersten Prämie.« (Zum allgemeinen Regime des VersVG; im KHVG selbst ist § 158c nach
   § 24 Abs 5 nicht anzuwenden, das Modell folgt dem Wortlaut des § 24.)
 
+Zu §§ 27 und 29 (RIS-Webabfrage Justiz, 24. Dezember 2026): Norm „KHVG 1994 §27“ 4 Rechtssätze (RS0080149, RS0065855,
+RS0102109, RS0119627), alle zur Hemmung nach Abs 2 bzw. § 12 VersVG, keiner zum Fristende oder zur Zehnjahresgrenze (mit den
+Suchworten ‚zehn Jahre‘ 0 Treffer). Norm „KHVG 1994 §29“ 0, „KHVG §29“ 1 Rechtssatz (RS0130909, Verhältnis zur Anzeige nach
+§ 18 EKHG), keiner zur Berechnung der vier Wochen.
+
 ## Befunde
 
 * **Leistungsfreiheit ändert für den Geschädigten nichts (`leistungsfreiheit_aendert_nichts`):** Wie
@@ -109,9 +114,14 @@ ein Parameter. (4) Die Verjährungsfrist gegen den Versicherten wird als Tagesnu
 `Regel.zivilrecht` (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, Belege im Kopf von `Grundlagen.Fristende`) und dem Kalender des § 7 Abs 2
 ARG; am Karfreitag bleiben zwei Ergebnisse. Die Nachfrist des § 24 Abs 2 ist ein Zeitablauf, an dem keine Handlung hängt: Sie
 bleibt beim rechnerischen Tag (Lesart; Gegenlesart: auch sie endet erst am nächsten Werktag, dann wäre der Dritte an diesem Tag
-noch gedeckt).
+noch gedeckt). Die Zehnjahresgrenze ist ohne die Hemmung nach § 27 Abs 2 gerechnet (`gehemmtAm` ist getrennt); ob eine
+Hemmung auch diese Grenze hinausschiebt, rechnet das Modell nicht. Alle Daten ab dem Jahr 2000; §§ 27 und 29 stehen seit
+1. September 1994 in der geltenden Fassung.
 
 ## Nicht modelliert
+
+* Die unverzügliche Anzeige der gerichtlichen Geltendmachung gegen den Versicherten (§ 29 Abs 1 Satz 2) und die
+  Verpflichtungen des Versicherers binnen drei Monaten (§ 29a).
 
 * Ersatz durch den Verkehrsopfer-Entschädigungsfonds (VOEG), wenn kein Versicherungsschutz besteht:
   Das Modell sagt dann ausdrücklich `keinVersicherungsschutz`, nicht „kein Anspruch“.
@@ -281,7 +291,7 @@ theorem regress_hoechstens_deckel (g : Nat) (einzeln : List Nat) (h : Bool) :
     das schon gerechnete Ende dort), spätestens zehn Jahre nach dem Schadenereignis. Fällt der zehnte Jahrestag auf einen
     Samstag, Sonntag oder Feiertag, endet auch diese Frist erst am nächsten Werktag (Art 5 EuFrÜb, § 903 Satz 3 ABGB,
     `Regel.zivilrecht`; OGH RS0017550 wendet § 903 Satz 3 auf Verjährungsfristen an; **Anwendung** auf die Höchstfrist des § 27,
-    keine Entscheidung zum KHVG). Am Karfreitag bleiben zwei Enden. -/
+    keine Entscheidung zum KHVG). Am Karfreitag bleiben zwei Enden. Die Hemmung nach § 27 Abs 2 ist nicht eingerechnet. -/
 def verjaehrungEnde (gegenVersicherten : Tag) (schadenereignis : Datum) (k : Fristkalender := argKalender) : Ende :=
   k.auswerten fun karfreitagFrei =>
     min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei (plusJahre schadenereignis 10).toTag)
