@@ -65,7 +65,7 @@ bis 3f; Materialien nicht gelesen.
 * Die früheren Fassungen des § 6 (vor 15. Juli 2026).
 
 -/
--- Modultabelle: §§ 2 Abs 22 und 27, 3 Abs 1 Z 4, 6 Abs 3a bis 3f, 8 Abs 1a Wiener Garagengesetz 2008 | `kostenschwelle_grenze`, `abs3c_wahl`, `oeffentlich_ohne_schwelle`
+-- Modultabelle: §§ 2 Abs 22 und 27, 3 Abs 1 Z 4, 6 Abs 3a bis 3f, 8 Abs 1a Wiener Garagengesetz 2008 | `abs3c_wahl`, `oeffentlich_ohne_schwelle`
 
 namespace AustrianLawLean.WrGarG.Ladeinfrastruktur
 
@@ -266,7 +266,7 @@ theorem haelfte_und_rest (n : Nat) : haelfte n + (n - haelfte n) = n ∧ n ≤ 2
   simp only [haelfte]
   omega
 
-/-- Die Kostenschwelle verlangt weniger als 10 vH. -/
+/-- Ausgewiesen (entfaltet die Definition): Die Kostenschwelle verlangt weniger als 10 vH. -/
 theorem kostenschwelle_grenze :
     renovierungAusloesend .innen 99 1000 true = true ∧ renovierungAusloesend .innen 100 1000 true = false ∧
       renovierungAusloesend .getrennt 1 1000 true = false ∧ renovierungAusloesend .angrenzend 1 1000 false = false := by

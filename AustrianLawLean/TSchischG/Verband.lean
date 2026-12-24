@@ -36,10 +36,11 @@ VwGH und LVwG Tirol nach „SchischulG Tir 1995 §41“: jeweils 0 Treffer (24. 
 
 ## Befunde
 
-* **Dieselben Stimmen, anderes Ergebnis im Umlaufweg** (`umlauf_nur_strenger` und die Beispiele): Wer nicht abstimmt, zählt im Umlauf als Ablehnung
+* **Dieselben Stimmen, anderes Ergebnis im Umlaufweg** (`umlauf_kann_abweichen`, `umlauf_nur_strenger`): Wer nicht abstimmt, zählt im Umlauf als Ablehnung
   (§ 45 Abs 6, nur in dringenden Fällen), in der Sitzung zählt nur die abgegebene Stimme (§ 45 Abs 5). Drei Ja und ein Nein genügen in der
   Sitzung, im Umlauf unter neun übrigen Mitgliedern nicht.
-* **Der Beitrag ist bei kleinem Einkommen gedeckelt** (`beitrag_gedeckelt`).
+* **Der Beitrag ist bei kleinem Einkommen gedeckelt** (`beitrag_gedeckelt`). Ob der Deckel auch für freiwillige Mitglieder ohne Einkommen aus der Tätigkeit
+  gilt (dann Beitrag 0), ist offen; `beitragCent` rechnet ihn für jedes übergebene Einkommen.
 
 ## Nicht modelliert
 
@@ -53,7 +54,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 41, 44, 45, 47, 48 Tiroler Schischulgesetz 1995, Tiroler Schilehrerverband | `umlauf_nur_strenger`, `beitrag_gedeckelt`, `nach_halber_stunde`
+-- Modultabelle: §§ 41, 44, 45, 47, 48 Tiroler Schischulgesetz 1995, Tiroler Schilehrerverband | `umlauf_kann_abweichen`, `umlauf_nur_strenger`, `beitrag_gedeckelt`
 namespace AustrianLawLean.TSchischG.Verband
 
 open AustrianLawLean.Grundlagen
@@ -152,7 +153,7 @@ theorem gleichstand_abgelehnt (s : Stimmen) (h : s.dafuer = s.dagegen) : angenom
     Stimmabgabe gilt als Ablehnung. `uebrige` sind die Mitglieder, denen der Antrag zugeleitet wurde („allen übrigen Mitgliedern“),
     `s` die rechtzeitig abgegebenen Stimmen und Enthaltungen. Ob eine Enthaltung im Umlauf wie in der Sitzung nicht zählt oder als Ablehnung,
     sagt Abs 6 nicht: beide Lesarten werden gerechnet, bei Abweichung `none`. `none` auch ohne dringenden Fall (dafür regelt Abs 6 den Umlauf
-    nicht) und bei mehr Stimmen als Mitgliedern. -/
+    nicht) und bei mehr Stimmen als Mitgliedern. Lesart: `uebrige` enthält den Antragsteller der Abstimmung nicht (‚allen übrigen Mitgliedern‘). -/
 def angenommenImUmlauf (dringend : Bool) (uebrige : Nat) (s : Stimmen) : Option Bool :=
   if dringend && decide (s.dafuer + s.dagegen + s.enthaltungen ≤ uebrige) then
     let ohne := angenommen { s with dagegen := s.dagegen + (uebrige - (s.dafuer + s.dagegen + s.enthaltungen)) }
@@ -169,6 +170,11 @@ theorem umlauf_nur_strenger (d : Bool) (n : Nat) (s : Stimmen) (h : angenommenIm
     · simp [angenommen] at h ⊢; omega
     · cases h
   · cases h
+
+/-- Dieselben abgegebenen Stimmen können verschieden ausgehen: in der Sitzung angenommen, im Umlauf abgelehnt. -/
+theorem umlauf_kann_abweichen :
+    ∃ (n : Nat) (s : Stimmen), angenommen s = true ∧ angenommenImUmlauf true n s = some false :=
+  ⟨9, ⟨3, 1, 0⟩, by decide, by decide⟩
 
 /- Drei Ja, ein Nein, fünf von neun antworten nicht: im Umlauf abgelehnt, mit fünf Enthaltungen in der Sitzung angenommen. -/
 example : angenommen ⟨3, 1, 5⟩ = true := by decide
@@ -190,7 +196,7 @@ example : angenommen ⟨1, 0, 99⟩ = angenommen ⟨1, 0, 0⟩ := enthaltungen_e
 def versammlungBeschlussfaehig (alleEingeladen : Bool) (mitglieder anwesend minutenNachBeginn : Nat) : Bool :=
   alleEingeladen && (decide (mitglieder ≤ 2 * anwesend) || decide (30 ≤ minutenNachBeginn))
 
-/-- Nach dreißig Minuten zählt die Zahl der Anwesenden nicht mehr. -/
+/-- Ausgewiesen (entfaltet die Definition): Nach dreißig Minuten zählt die Zahl der Anwesenden nicht mehr. -/
 theorem nach_halber_stunde (m a t : Nat) (h : 30 ≤ t) : versammlungBeschlussfaehig true m a t = true := by
   simp [versammlungBeschlussfaehig, h]
 
@@ -230,7 +236,8 @@ example : einberufungBis 4 ⟨2026, 12, 11⟩ = some ⟨2026, 12, 28⟩ := by de
 
 /-! ## Amtsdauer und Verzicht (§ 48) -/
 
-/-- § 48 Abs 1 Satz 1: die Wahl gilt für fünf Jahre; Satz 2: danach werden die Geschäfte bis zur Neuwahl weitergeführt. -/
+/-- § 48 Abs 1 Satz 1: die Wahl gilt für fünf Jahre; Satz 2: danach werden die Geschäfte bis zur Neuwahl weitergeführt. Lesart: Mit Neuwahl endet das
+    Amt am fünften Jahrestag; zählte dieser Tag noch zur Amtsdauer (§ 902 Abs 2 ABGB), endete es erst mit seinem Ablauf. -/
 def imAmt (gewaehlt stichtag : Datum) (neuGewaehlt : Bool) : Bool :=
   Datum.le gewaehlt stichtag && (Datum.lt stichtag (gewaehlt.plusJahre 5) || !neuGewaehlt)
 
@@ -246,7 +253,7 @@ example : imAmt ⟨2022, 5, 1⟩ ⟨2030, 1, 1⟩ false = true := ohne_neuwahl_i
 def verzichtWirksamAm (einlangen : Datum) : Datum := einlangen.plusTage 7
 
 /-- § 48 Abs 3 letzter Satz: innerhalb dieser Frist kann der Verzicht schriftlich widerrufen werden. Der Tag, an dem er wirksam würde, gehört
-    noch zur Frist (§ 902 Abs 1 ABGB; **Analogie**). -/
+    noch zur Frist (§ 902 Abs 1 ABGB; **Analogie**). Eine Verschiebung an einem freien Tag wird nicht gerechnet. -/
 def widerrufRechtzeitig (einlangen widerruf : Datum) : Bool :=
   Datum.le einlangen widerruf && Datum.le widerruf (verzichtWirksamAm einlangen)
 

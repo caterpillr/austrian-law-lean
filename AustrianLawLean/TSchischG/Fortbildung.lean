@@ -37,7 +37,7 @@ VwGH nach „SchischulG Tir 1995 §40“: 0 Treffer; LVwG Tirol: 1 Treffer (24. 
 
 * **Wortlaut und Landesverwaltungsgericht** (`wortlaut_und_lvwg_verschieden`): Der Text nennt nur die Gleichwertigkeit; das Gericht verneinte sie
   für zwei Veranstalter ohne gesetzliche Regelung oder Aufsicht, nennt aber zugleich allein den Inhalt als Maßstab.
-* **„Alle drei Jahre“ hat zwei Zählweisen** (`eingehalten`): Nach dem dritten Jahrestag, aber im dritten Kalenderjahr, ist das Ergebnis `offen`.
+* **‚Alle drei Jahre‘ hat zwei Zählweisen** (`eingehalten`): Nach dem dritten Jahrestag, aber im dritten Kalenderjahr, ist das Ergebnis `offen`.
 
 ## Spannungen
 
@@ -64,7 +64,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 40 Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2024/24/2763-1 | `ohne_taetigkeit_keine_pflicht`, `wortlaut_und_lvwg_verschieden`
+-- Modultabelle: § 40 Tiroler Schischulgesetz 1995, LVwG Tirol LVwG-2024/24/2763-1 | `wortlaut_und_lvwg_verschieden`
 namespace AustrianLawLean.TSchischG.Fortbildung
 
 open AustrianLawLean.Grundlagen
@@ -112,7 +112,7 @@ def pflicht (g : Gruppe) (lehrkraftTaetig : Bool) : Option Pflicht :=
 /-- Der Schischulinhaber ist verpflichtet, auch ohne selbst als Lehrkraft tätig zu sein. -/
 theorem inhaber_stets (t : Bool) : pflicht .inhaber t = some ⟨.verbandFuerInhaber, 3⟩ := rfl
 
-/-- Ohne Tätigkeit als Lehrkraft besteht außer beim Inhaber keine Pflicht. -/
+/-- Ausgewiesen (entfaltet die Definition): Ohne Tätigkeit als Lehrkraft besteht außer beim Inhaber keine Pflicht. -/
 theorem ohne_taetigkeit_keine_pflicht (g : Gruppe) (h : g ≠ .inhaber) : pflicht g false = none := by
   cases g <;> first | rfl | exact absurd rfl h
 
@@ -129,8 +129,8 @@ example : berechtigt .anwaerter = none := by decide
 
 /-! ## Der Abstand (§ 40 Abs 2 und 6) -/
 
-/-- „alle `n` Jahre“: ist die Pflicht am Tag `stichtag` erfüllt, wenn zuletzt am Tag `letzte` teilgenommen wurde? Bis zum `n`-ten Jahrestag ja.
-    Später im `n`-ten Kalenderjahr ist offen, ob „alle `n` Jahre“ rollierend ab der letzten Teilnahme oder nach Kalenderjahren zu zählen ist
+/-- ‚Alle `n` Jahre‘: ist die Pflicht am Tag `stichtag` erfüllt, wenn zuletzt am Tag `letzte` teilgenommen wurde? Bis zum `n`-ten Jahrestag ja.
+    Später im `n`-ten Kalenderjahr ist offen, ob ‚alle `n` Jahre‘ rollierend ab der letzten Teilnahme oder nach Kalenderjahren zu zählen ist
     (**Lesart**: beide werden gerechnet). Nach dem `n`-ten Kalenderjahr nein. Eine Verhinderung nach Abs 3 ist nicht berücksichtigt
     (`naechsteVeranstaltungGeschuldet`). -/
 def eingehalten (n : Nat) (letzte stichtag : Datum) : Wertung :=
@@ -164,19 +164,20 @@ example : eingehalten 5 ⟨2025, 3, 3⟩ ⟨2030, 3, 3⟩ = .ja := (eingehalten_
 
 /-- § 40 Abs 3: ist eine verpflichtete Person aus gesundheitlichen, beruflichen oder sonstigen triftigen Gründen an der betreffenden
     Fortbildungsveranstaltung verhindert, hat sie an der nächsten teilzunehmen. Ist ein solcher Grund nicht gegeben, ordnet Abs 3 nichts an
-    (`none`); ob die Pflicht dann verletzt ist, sagt Abs 2 (**kein Umkehrschluss**). -/
-def naechsteVeranstaltungGeschuldet (verpflichtet : Bool) (triftigVerhindert : Wertung) : Option Wertung :=
-  if verpflichtet then
+    (`none`); ob die Pflicht dann verletzt ist, sagt Abs 2 (**kein Umkehrschluss**). Abs 3 nennt die Anwärter (Abs 6) nicht: für sie `none`. -/
+def naechsteVeranstaltungGeschuldet (g : Gruppe) (verpflichtet : Bool) (triftigVerhindert : Wertung) : Option Wertung :=
+  if verpflichtet && g != .anwaerter then
     match triftigVerhindert with
     | .ja => some .ja
     | .offen => some .offen
     | .nein => none
   else none
 
-example : naechsteVeranstaltungGeschuldet true .ja = some .ja := by decide
-example : naechsteVeranstaltungGeschuldet true .offen = some .offen := by decide
-example : naechsteVeranstaltungGeschuldet true .nein = none := by decide
-example : naechsteVeranstaltungGeschuldet false .ja = none := by decide
+example : naechsteVeranstaltungGeschuldet .inhaber true .ja = some .ja := by decide
+example : naechsteVeranstaltungGeschuldet .gepruefteLehrkraft true .offen = some .offen := by decide
+example : naechsteVeranstaltungGeschuldet .inhaber true .nein = none := by decide
+example : naechsteVeranstaltungGeschuldet .gepruefteLehrkraft false .ja = none := by decide
+example : naechsteVeranstaltungGeschuldet .anwaerter true .ja = none := by decide
 
 /-! ## Anerkennung (§ 40 Abs 4) und Bestätigung (§ 40 Abs 5) -/
 

@@ -33,22 +33,22 @@ Für §§ 52, 54 und 55 wurde die Rechtsprechung nicht abgefragt.
 
 ## Befunde
 
-* **Ein Jahr Abstand zur eigenen Schischule** (`ohneFruehereBewilligung`): Liegt das Ende der Bewilligung auf den Tag genau ein Jahr zurück, ist offen, ob
-  dieser Tag noch in „dem der Bestellung unmittelbar vorangegangenen Jahr“ liegt.
+* **Ein Jahr Abstand zur eigenen Schischule** (`ohneFruehereBewilligung`): ‚Das vorangegangene Jahr‘ kann die zwölf Monate vor der Bestellung oder das
+  Kalenderjahr davor meinen. Wo beide verschieden ausgehen, ist das Ergebnis offen.
 * **Bei Widerruf auf Antrag des Verbandes ist das Organ nicht Partei** (`antrag_ohne_parteistellung`).
 
 ## Nicht modelliert
 
 * Die Aufgaben und Befugnisse der Kontrollorgane (§ 51; von Abs 1a nur die Parteistellung, `verbandIstPartei`), Angelobung und Dienstausweis (§ 53), die Befangenheit (§ 52 Abs 3), das Erlöschen durch
   Tod (§ 54 Abs 1) und die Widerrufsgründe als Wertungen.
-* § 55 Abs 2, 4, 6 und 8 (Teilnahme, Auskunft, Ersatzvornahme).
+* § 55 Abs 2, 4, 6 und 8 (Teilnahme, Auskunft, Ersatzvornahme) und die Pflicht zur Aufhebung nach Abs 5 Satz 2.
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 54, 55 Tiroler Schischulgesetz 1995, Aufsichtsorgane und Verbandsaufsicht | `bewilligungsinhaber_nicht_bestellbar`, `antrag_ohne_parteistellung`
+-- Modultabelle: §§ 52, 54, 55 Tiroler Schischulgesetz 1995, Aufsichtsorgane und Verbandsaufsicht | `bewilligungsinhaber_nicht_bestellbar`
 namespace AustrianLawLean.TSchischG.Aufsicht
 
 open AustrianLawLean.Grundlagen
@@ -76,12 +76,13 @@ structure Bewerber where
   deriving Repr
 
 /-- § 52 Abs 1 lit d: „in dem der Bestellung unmittelbar vorangegangenen Jahr“ keine Bewilligung: die zwölf Monate, die am Tag der Bestellung enden
-    (**Lesart**; die andere wäre das Kalenderjahr davor). Liegt das Ende der Bewilligung auf den Tag genau ein Jahr zurück, ist offen, ob dieser Tag
-    noch in das Jahr fällt. -/
+    oder das Kalenderjahr davor (**zwei Lesarten**, beide werden gerechnet; bei Abweichung offen). Liegt das Ende der Bewilligung auf den Tag
+    genau ein Jahr zurück, ist auch in der ersten Lesart offen, ob dieser Tag noch in das Jahr fällt. Annahme: Eine im laufenden Jahr beendete
+    Bewilligung bestand schon im Vorjahr. -/
 def ohneFruehereBewilligung (bestellung : Datum) : Option Datum → Wertung
   | none => .ja
   | some ende =>
-      if Datum.lt (ende.plusJahre 1) bestellung then .ja
+      if Datum.lt (ende.plusJahre 1) bestellung then (if ende.jahr + 1 < bestellung.jahr then .ja else .offen)
       else if Datum.le (ende.plusJahre 1) bestellung then .offen
       else .nein
 
@@ -107,10 +108,11 @@ example : musterBewerber.bestellbar ⟨2027, 1, 4⟩ = .ja := by decide +kernel
 /- Volljährig mit Beginn des 18. Geburtstags. -/
 example : ({ musterBewerber with geburtstag := ⟨2009, 1, 4⟩ }).bestellbar ⟨2027, 1, 4⟩ = .ja := by decide +kernel
 example : ({ musterBewerber with geburtstag := ⟨2009, 1, 5⟩ }).bestellbar ⟨2027, 1, 4⟩ = .nein := by decide +kernel
-/- Bewilligung bis 4. Jänner 2026: am 4. Jänner 2027 offen, am 5. Jänner 2027 frei, am 3. Jänner 2027 gesperrt. -/
+/- Bewilligung bis 4. Jänner 2026: am 3. Jänner 2027 gesperrt, am 4. und 5. Jänner 2027 offen (Kalenderjahr 2026), 2028 frei. -/
 example : ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 3⟩ = .nein := by decide +kernel
 example : ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 4⟩ = .offen := by decide +kernel
-example : ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 5⟩ = .ja := by decide +kernel
+example : ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 5⟩ = .offen := by decide +kernel
+example : ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2028, 1, 1⟩ = .ja := by decide +kernel
 example : ({ musterBewerber with hatBewilligung := true }).bestellbar ⟨2027, 1, 4⟩ = .nein := bewilligungsinhaber_nicht_bestellbar _ _ rfl
 
 /-! ## Erlöschen und Widerruf (§ 54) -/
@@ -134,7 +136,7 @@ def organIstPartei : Widerrufsgrund → Bool
   | .antragDesVerbandes => false
   | _ => true
 
-/-- Beim Widerruf auf Antrag des Verbandes aus sonstigen Gründen hat das betroffene Organ keine Parteistellung. -/
+/-- Ausgewiesen (entfaltet die Definition): Beim Widerruf auf Antrag des Verbandes aus sonstigen Gründen hat das betroffene Organ keine Parteistellung. -/
 theorem antrag_ohne_parteistellung (g : Widerrufsgrund) : organIstPartei g = false ↔ g = .antragDesVerbandes := by
   cases g <;> decide
 
@@ -181,9 +183,6 @@ def beschlussWirksam (einlangen stichtag : Datum) (aufhebung : Option Datum) : W
       | some a => (aufhebungsfrist einlangen).rechtzeitig a.toTag
     Wertung.und (Wertung.nicht ((aufhebungsfrist einlangen).rechtzeitig stichtag.toTag)) (Wertung.nicht aufgehobenInFrist)
 
-/-- § 55 Abs 5 Satz 2: die Landesregierung hat einen Beschluss, der dem Gesetz widerspricht, aufzuheben. Ob er widerspricht, ist eine Wertung. -/
-def aufhebungPflicht (widerspricht : Wertung) : Wertung := widerspricht
-
 example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ none = .nein := by decide +kernel
 example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ none = .ja := by decide +kernel
 example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 15⟩) = .nein := by decide +kernel
@@ -203,7 +202,8 @@ def wahlUngueltig (rechtswidrigErwiesen einflussAufErgebnis : Wertung) (antragRe
   Wertung.und (Wertung.ofBool (antragRechtzeitig || amtswegig)) (Wertung.und rechtswidrigErwiesen einflussAufErgebnis)
 
 /-- § 55 Abs 7 letzter Satz: von Amts wegen ist eine Aufhebung nach dem Ablauf von zwei Monaten nach der Durchführung nicht mehr zulässig. Das
-    Ende der zwei Monate ist eine Höchstfrist der Behörde; am rechnerischen Tag bleibt sie stehen (**Lesart**, keine Handlung der Partei). -/
+    Ende der zwei Monate ist eine Höchstfrist der Behörde; am rechnerischen Tag bleibt sie stehen (**Lesart**: die Frist bindet die Behörde; die
+    Gegenlesart verschöbe sie an einem freien Tag auf den nächsten Werktag, § 33 Abs 2 AVG). -/
 def amtswegigZulaessig (wahl stichtag : Datum) : Bool := Datum.le stichtag (wahl.plusMonate 2)
 
 example : wahlanfechtungBis ⟨2027, 1, 4⟩ = ⟨2027, 1, 18⟩ := by decide +kernel

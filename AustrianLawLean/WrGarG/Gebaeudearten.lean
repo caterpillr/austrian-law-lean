@@ -36,7 +36,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Zu § 50 siehe den Kopf von `WrGarG.Stellplatzverpflichtung`. **LVwG Wien 27. 1. 2025, VGW-111/077/13686/2024**
 (ECLI:AT:LVWGWI:2025:VGW.111.077.13686.2024) ordnet eine Wohneinheit mit fünf Zimmern zur Beherbergung ohne sozialen oder
-gemeinnützigen Zweck der Beherbergungsstätte zu, nicht dem Wohnheim. Zu den Zahlen der Z 2 bis 7 und zu Abs 2 ist sonst
+gemeinnützigen Zweck der Beherbergungsstätte zu, nicht dem Wohnheim (ergangen zu § 50 in der Fassung LGBl. Nr. 69/2018). Zu den Zahlen der Z 2 bis 7 und zu Abs 2 ist sonst
 keine Entscheidung verwendet.
 
 ## Befunde
@@ -105,7 +105,8 @@ def zahl : Nutzung → Spanne
 def busstellplaetze (einheiten : Nat) : Nat := einheiten / 30
 
 /-- § 50 Abs 1 Z 2 bis 7 am Stichtag: `none` vor dem 14. Dezember 2023 oder bei einem damals anhängigen Verfahren
-(Art. V Abs 1 LGBl. Nr. 37/2023). -/
+(Art. V Abs 1 LGBl. Nr. 37/2023). Bei Beherbergungsstätten (Z 2) ist das der Weg über Personenkraftwagenstellplätze; die
+Alternative Busstellplatz steht in `busstellplaetze`, ob gemischt werden darf, ist offen. -/
 def bedarf (stichtag : Datum) (anhaengig : Bool) (n : Nutzung) : Option Spanne :=
   if Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none else some (zahl n)
 
@@ -184,7 +185,7 @@ theorem ganzjaehrig_mehr (n : Nat) : kleingartenBedarf false n ≤ kleingartenBe
 theorem ohne_neufestsetzung_keine_stundung (b n f : Nat) (g : Bool) : gestundet false b n g f = 0 := by
   simp [gestundet]
 
-/-- Die Stundung greift nur über den bebauten Anteil: genau die Hälfte bebaut genügt nicht, eine mehr genügt. -/
+/-- Gestundet wird nur bei überwiegend bebauten Kleingärten: genau die Hälfte bebaut genügt nicht, eine mehr genügt. -/
 theorem kleingarten_gestundet :
     gestundet true 5 10 true 4 = 0 ∧ gestundet true 6 10 true 4 = 6 ∧ gestundet true 6 10 true 10 = 0 := by
   decide

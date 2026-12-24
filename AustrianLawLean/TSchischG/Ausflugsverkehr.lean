@@ -32,7 +32,7 @@ Dokumentnummern: § 4a `LTI40039191`, § 4b `LTI40041908`, § 51a `LTI40032346`,
 
 § 4a gilt seit dem 26. November 2016 (LGBl. Nr. 126/2016), § 4b seit dem 1. Jänner 2019, § 57 seit dem 1. Jänner 2020, § 51a seit dem
 2. Dezember 2011 (Paragraphenseiten im RIS, 24. Dezember 2026). `fassungAb` ist der 1. Jänner 2020; `Einsatz.zulaessigAm` und
-`Pflichten.tatbestandLitIAm` geben für frühere Tage `offen`. Vor dem 1. Jänner 2016 verlangte § 4a Abs 1 „zumindest zwei Jahre“ statt eines Jahres,
+`Pflichten.tatbestandLitIAm` geben für frühere Tage `offen`. Vor dem 1. Jänner 2016 verlangte § 4a Abs 1 ‚zumindest zwei Jahre‘ statt eines Jahres,
 und § 4a Abs 4 kannte den Europäischen Berufsausweis noch nicht. Übergangsbestimmungen zu §§ 4a und 4b stehen in § 58 nicht.
 
 ## Rechtsprechung
@@ -48,7 +48,7 @@ Tirol 5 Treffer. § 4b: 0 Treffer. Gelesen sind drei LVwG-Entscheidungen; sie er
 
 ## Befunde
 
-* **Die Meldung ist keine Voraussetzung der Zulässigkeit, aber strafbewehrt** (`Pflichten.tatbestandLitI`, `verspaetete_meldung_erfuellt`): § 4a Abs 1
+* **Die Meldung ist im Modell keine Voraussetzung der Zulässigkeit, aber strafbewehrt** (Lesart) (`Pflichten.tatbestandLitI`, `verspaetete_meldung_erfuellt`): § 4a Abs 1
   und 2 nennen sie nicht, § 57 Abs 1 lit i bestraft die Tätigkeit „ohne fristgerechte vollständige Meldung nach § 4a Abs. 4“.
 * **Drei Wochen rückwärts auf ein Wochenende** (`meldungRechtzeitig`): Fällt der 21. Tag vor der Aufnahme auf einen Samstag oder Feiertag, sagt der
   Text nicht, ob die Meldung schon am Werktag davor vorliegen muss; dazwischen gibt das Modell `offen`, nie einen späteren Tag als den 21.
@@ -66,7 +66,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4a, 4b, 51a, § 57 Abs 1 lit i Tiroler Schischulgesetz 1995, Ausflugsverkehr | `ohne_versicherung_unzulaessig`, `dauerNachweis_gdw`, `verspaetete_meldung_erfuellt`, `taetigkeit_vor_bericht`
+-- Modultabelle: §§ 4a, 4b, 51a, § 57 Abs 1 lit i Tiroler Schischulgesetz 1995, Ausflugsverkehr | `ohne_versicherung_unzulaessig`, `verspaetete_meldung_erfuellt`, `taetigkeit_vor_bericht`
 namespace AustrianLawLean.TSchischG.Ausflugsverkehr
 
 open AustrianLawLean.Grundlagen
@@ -181,11 +181,6 @@ example : ({ musterEinsatz with haftpflichtMitLehrkraeften := false }).versicher
 example : ({ musterEinsatz with haftpflichtMitLehrkraeften := false, alsSchischule := false }).versichert = true := by decide
 example : ({ musterEinsatz with fachlichBefaehigt := .offen }).zulaessig = .offen := by decide
 
-/-- § 3 Abs 1 und § 4a zusammen: die Zulässigkeit nach § 4a wird als Wertung ‚Ausflugsverkehr nach dem 2. Abschnitt‘ in die Prüfung des
-    Schischulvorbehalts eingesetzt. -/
-def inVorbehalt (e : Einsatz) (p : TSchischG.Vorbehalt.Eingabe) : TSchischG.Vorbehalt.Eingabe :=
-  { p with ausflugsverkehr := e.zulaessig }
-
 /-! ## Die Meldung (§ 4a Abs 4, § 4b Abs 1 bis 1b) -/
 
 /-- Eine Anzeige „spätestens“ bzw. „mindestens“ `tage` Tage vor einem Ereignis (zurückberechnete Frist an eine Körperschaft im übertragenen
@@ -246,7 +241,7 @@ def beilagen (eba herkunftOhneBefaehigung : Bool) : List Beilage :=
   if eba then [.europaeischerBerufsausweis]
   else .niederlassung :: (if herkunftOhneBefaehigung then [.dauerDerAusuebung] else []) ++ [.ausbildung]
 
-/-- Der Nachweis über die Dauer der Berufsausübung wird genau dann verlangt, wenn die Herkunft keine Befähigung fordert und kein Berufsausweis
+/-- Ausgewiesen (entfaltet die Definition): Der Nachweis über die Dauer der Berufsausübung wird genau dann verlangt, wenn die Herkunft keine Befähigung fordert und kein Berufsausweis
     vorliegt. -/
 theorem dauerNachweis_gdw (eba h : Bool) : Beilage.dauerDerAusuebung ∈ beilagen eba h ↔ eba = false ∧ h = true := by
   cases eba <;> cases h <;> decide
@@ -295,6 +290,11 @@ structure Lehrkraft where
 /-- § 4b Abs 4: ob die Lehrkraft (fachlich befähigt nach § 4a Abs 2) die Tätigkeit ausüben darf. Ohne Diplomniveau nur mit Aufsicht vor Ort. -/
 def Lehrkraft.darfAusueben (l : Lehrkraft) : Wertung :=
   Wertung.oder l.diplomniveau (Wertung.ofBool (l.qualifizierterVorOrt && l.aufsichtWahrgenommen))
+
+/-- § 3 Abs 1, § 4a und § 4b Abs 4 zusammen: Die Tätigkeit zählt in der Prüfung des Schischulvorbehalts nur dann als Ausflugsverkehr nach dem
+    2. Abschnitt, wenn der Einsatz zulässig ist und die Lehrkraft sie ausüben darf. -/
+def inVorbehalt (e : Einsatz) (l : Lehrkraft) (p : TSchischG.Vorbehalt.Eingabe) : TSchischG.Vorbehalt.Eingabe :=
+  { p with ausflugsverkehr := Wertung.und e.zulaessig l.darfAusueben }
 
 /-- Mit wahrgenommener Aufsicht vor Ort kommt es auf das Diplomniveau nicht an. -/
 theorem aufsicht_genuegt (l : Lehrkraft) (hv : l.qualifizierterVorOrt = true) (ha : l.aufsichtWahrgenommen = true) :

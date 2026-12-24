@@ -94,11 +94,12 @@ theorem frage_ausschluss_acht_jahre :
     Strafe.zulaessig (.ausschlussBefristet 96) = false ∧ Strafe.zulaessig .ausschlussDauernd = true := by decide
 
 open TSchischG.Aufsicht in
-/-- **Frage:** Ich habe bis 4. Jänner 2026 eine Schischule geführt. Kann ich am 3. Jänner 2027 zum Aufsichtsorgan bestellt werden? **Antwort:** Nein.
+/-- **Frage:** Ich habe bis 4. Jänner 2026 eine Schischule geführt. Kann ich am 3. Jänner 2027 zum Aufsichtsorgan bestellt werden? **Antwort:** Nein, im Modell.
     Wer in dem der Bestellung unmittelbar vorangegangenen Jahr eine Schischulbewilligung besessen hat, darf nicht bestellt werden
-    (§ 52 Abs 1 lit d); am 5. Jänner 2027 wäre es möglich. -/
+    (§ 52 Abs 1 lit d). Für den 5. Jänner 2027 ist es offen (zählt das Kalenderjahr 2026, noch nicht möglich), ab 2028 möglich. -/
 theorem frage_aufsichtsorgan_karenz :
     ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 3⟩ = .nein ∧
-    ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 5⟩ = .ja := by decide +kernel
+    ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 5⟩ = .offen ∧
+    ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2028, 1, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.SchischulVerband

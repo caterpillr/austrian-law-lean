@@ -16,10 +16,11 @@ namespace AustrianLawLean.Fragen.GaragenUmfang
 
 open AustrianLawLean.WrGarG
 
-/-- **Frage:** Verlangt der Neubau einer Beherbergungsstätte mit 40 Zimmereinheiten zwingend acht Stellplätze für
-Personenkraftwagen?
-**Antwort:** Nein, nicht zwingend. Der Wortlaut lässt statt je 5 Einheiten ein Stellplatz auch je 30 Einheiten einen
-Busstellplatz zu (hier einer); ob gemischt werden darf, ist offen. Vor Zone und Ausgleich. -/
+/-- **Frage:** Nennt das Gesetz beim Neubau einer Beherbergungsstätte mit 40 Zimmereinheiten neben acht Stellplätzen für
+Personenkraftwagen auch den Busstellplatz als Weg?
+**Antwort:** Ja. Der Wortlaut lautet „je 5 Zimmereinheiten oder Wohneinheiten ein Stellplatz oder für je 30 Zimmereinheiten
+oder Wohneinheiten ein Busstellplatz“. Das Modell rechnet beide Wege getrennt (acht bzw. einer); ob gemischt werden darf und
+wer wählt, ist offen. Vor Zone und Ausgleich. -/
 theorem frage_hotel :
     Gebaeudearten.bedarf ⟨2026, 12, 24⟩ false (.beherbergung 40) = some ⟨8, 8⟩ ∧
       Gebaeudearten.busstellplaetze 40 = 1 := by decide
@@ -53,7 +54,7 @@ theorem frage_sechshundert_meter : Erfuellung.ausserhalb true false 600 .offen =
 
 /-- **Frage:** Reicht ein Stellplatz in 950 m Entfernung mit Vertrag aus?
 **Antwort:** Nein. „zirka 500 m“ erlaubt nur ein geringfügiges Überschreiten; der VwGH hat das schon bei 940 m verneint
-(2006/05/0182, zur gleichlautenden Vorgängerbestimmung). -/
+(2006/05/0182, zur Vorgängerbestimmung, die den Umkreis mit derselben Wendung beschrieb). -/
 theorem frage_neunhundertfuenfzig_meter : Erfuellung.ausserhalb true false 950 .offen = .nein := by decide
 
 /-- **Frage:** Muss ein Stellplatz gebaut werden, der 16 320 Euro kostet, wenn das der Einheitssatz der Ausgleichsabgabe ist?

@@ -17,6 +17,11 @@ Zitate:
   Vorliegen der sonstigen Voraussetzungen für die Eintragung in die Wählerevidenz dieser Gemeinde einzutragen. In der
   Wählerevidenz der Gemeinde, in der sie ihren Hauptwohnsitz aufgegeben haben, werden sie durch einen
   automationsunterstützten Vorgang im ZeWaeR unter einem gestrichen.“
+* **§ 2 Abs 2 Satz 4 WEviG:** „Wird eine erfasste Person, die aufgrund der Entscheidung eines Gerichts oder einer
+  Verwaltungsbehörde festgenommen oder angehalten wird, vom bisherigen Hauptwohnsitz abgemeldet, so bleibt sie in der
+  Wählerevidenz jener Gemeinde, in der sie bisher ihren Hauptwohnsitz hatte, weiterhin in der Wählerevidenz dieser
+  Gemeinde eingetragen.“
+* **§ 2 Abs 5 Satz 1 WEviG:** „Jede Person darf nur einmal in den Wählerevidenzen eingetragen sein.“
 * **§ 2 Abs 3 Satz 1 WEviG:** „Erfasste Personen, die ihren Hauptwohnsitz in das Ausland verlegen und diesen Umstand
   der Gemeinde, in der sie ihren Hauptwohnsitz aufgeben, schriftlich anzeigen, sind für die Dauer ihres
   Auslandsaufenthalts, längstens jedoch über einen Zeitraum von zehn Jahren, in der Wählerevidenz dieser Gemeinde zu
@@ -26,8 +31,8 @@ Zitate:
 
 Die modellierte Fassung ist die des § 2 nach BGBl. I Nr. 7/2023 (Art 7 Z 2 hat Abs 4 aufgehoben; die Fassung
 vor dieser Änderung ist nicht modelliert). Das Wählerevidenzgesetz 2018 gilt seit 1. 1. 2018. Die Funktionen
-für die Führung nach Abs 3 nehmen den Stichtag als Eingabe (`imAuslandGefuehrt`); für Verlegungen vor dem
-Inkrafttreten der Fassung rechnet das Modell nicht.
+für die Führung nach Abs 3 nehmen den Stichtag als Eingabe (`imAuslandGefuehrt`). Verlegungen vor dem 1. Jänner
+2024 sind nicht geprüft; die Funktionen erkennen sie nicht.
 
 ## Rechtsprechung
 
@@ -46,7 +51,7 @@ durchgeführt.
   Gemeinde hängt an den übrigen Voraussetzungen des § 2 Abs 1 (`verlegung_neu_iff`). Ein Ausschluss vom Wahlrecht
   verhindert die Eintragung in der neuen Gemeinde, nicht die Streichung in der alten (`ausschluss_streicht_trotzdem`).
 * **Auslandsführung (Abs 3 Satz 1):** Ohne schriftliche Anzeige schweigt der Text: das Ergebnis ist `none`, nicht
-  „nein“ (`ohne_anzeige_nichts_geregelt`). Mit Anzeige gilt die Führung höchstens zehn Jahre und nur während des
+  ‚nein‘ (`ohne_anzeige_nichts_geregelt`). Mit Anzeige gilt die Führung höchstens zehn Jahre und nur während des
   Auslandsaufenthalts (`ausland_bis_zehn_jahre`).
 
 ## Lesarten und Annahmen
@@ -57,23 +62,33 @@ durchgeführt.
 * **Lesart (Abs 3, Grenztag):** „über einen Zeitraum von zehn Jahren“ wird so gelesen, dass am Tag, an dem zehn Jahre
   vollendet sind, die Führung noch gilt (`le`). Die Gegenlesart (der Tag selbst schon nicht mehr) gäbe am Tag der
   Vollendung `some false`; das Beispiel zeigt nur die gewählte Lesart.
-* **Annahme (Abs 2 und 3):** „Erfasste Personen“ sind Personen, die vor der Verlegung in der Wählerevidenz der alten
-  Gemeinde eingetragen waren; das ist eine Tatsache der Eingabe. Die Verlegung ist eine Tatsache der Eingabe (`verlegt`). Ob die Person „tatsächlich“ umzieht,
-  ist keine Rechtsfrage des Modells.
+* **Annahme (Abs 2 und 3):** Die Person ist eine der ‚erfassten Personen‘, also vor der Verlegung in der Wählerevidenz
+  der alten Gemeinde eingetragen. Das ist eine Voraussetzung der Funktionen `verlegung` und `imAuslandGefuehrt`, kein
+  Eingabefeld; für nie erfasste Personen sagen sie nichts. Die Verlegung ist eine Tatsache der Eingabe (`verlegt`).
+* **Anhaltung mit Abmeldung (Abs 2 Satz 4):** Die Person bleibt in der alten Gemeinde eingetragen. Dass sie dann in
+  der neuen nicht eingetragen wird, sagt Satz 4 nicht ausdrücklich; es folgt aus Abs 5 Satz 1 (nur eine Eintragung) und
+  Abs 1 Satz 2 (der frühere Hauptwohnsitz gilt während der Anhaltung).
+* **Streichung ohne neue Eintragung (Abs 2 Satz 2):** Die Streichung folgt der Verlegung, auch wenn die Person in der
+  neuen Gemeinde nicht eingetragen wird. Gegenlesart: ‚unter einem‘ (mit der Eintragung) setzt eine Eintragung voraus;
+  dann bliebe die alte Eintragung bestehen. Das Modell folgt dem ersten Halbsatz von Satz 2, der nur das Aufgeben des
+  Hauptwohnsitzes nennt.
 * **Annahme (Abs 1 Satz 2):** Der ‚zuletzt begründete Hauptwohnsitz außerhalb des Haftortes‘ ist Eingabe. Ist ein
   solcher nicht vorhanden, gibt das Modell `none` aus.
 
 ## Nicht modelliert
 
 * Die Anzeige selbst (Form, Frist, Empfänger) und die Mitteilung der Auslandsadresse und E-Mail-Adresse nach § 2 Abs 3
-  Satz 2 (Abs 4 ist aufgehoben); die Anschrift im Ausland ist nicht Voraussetzung der Führung im Modell.
+  Satz 2 (eine Pflicht der erfassten Person; Abs 4 ist aufgehoben); die Anschrift im Ausland ist nicht Voraussetzung
+  der Führung im Modell.
+* Ein späterer Ausschluss vom Wahlrecht oder der Verlust der Staatsbürgerschaft während der Führung im Ausland:
+  `imAuslandGefuehrt` prüft sie nicht. Die Verschiebung des Fristendes an einem freien Tag (§ 13 Abs 1 mit §§ 32, 33
+  AVG) wird nicht gerechnet: Am Ende der zehn Jahre hängt keine Handlung.
 * Die Wiederholung der Frist nach Ablauf der zehn Jahre (§ 3 Abs 3 zur Erklärung) und die Frage, ob sie neu beginnt
   (siehe `WEviG/Eintragung.lean`, `## Nicht modelliert`).
-* Die Gemeinde, die nach Abs 3 die Verständigung über Wahlen vornimmt (§ 2 Abs 3 Satz 2 ff.), und die Frage, wann eine
-  Person nach der Rückkehr wieder in der Wählerevidenz einer Gemeinde eingetragen wird (§ 3 Abs 4).
+* Die Wiedereintragung nach der Rückkehr. § 2 Abs 3 letzter Satz verweist dafür auf § 3 Abs 4; ob dieser Verweis das
+  richtige Ziel trifft, ist nicht geprüft.
 * Das Zentrale Wählerregister als Datenbestand (§ 1 Abs 3, § 4) und die automationsunterstützte Streichung im Ablauf.
-* Die Abmeldung vom bisherigen Hauptwohnsitz, die bei Festnahme nicht erfolgen muss; das Modell nimmt die Abmeldung als
-  Tatsache der Eingabe.
+* Die melderechtliche Abmeldung selbst; das Modell nimmt sie als Tatsache der Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -132,11 +147,12 @@ structure Verlegungswirkung where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 2 WEviG. `verlegt` ist die Tatsache, dass der Hauptwohnsitz in eine andere Gemeinde verlegt wurde
-    (Eingabe). Nach der Verlegung hat die Person in der neuen Gemeinde den Hauptwohnsitz; die übrigen
+    (Eingabe), `angehalten`, dass die Person festgenommen oder angehalten ist und dabei vom bisherigen Hauptwohnsitz
+    abgemeldet wird (Satz 4). `p` ist eine erfasste Person (Annahme, siehe Dateikopf). Nach der Verlegung hat die Person in der neuen Gemeinde den Hauptwohnsitz; die übrigen
     Voraussetzungen prüft `eintragbarImInland` (§ 2 Abs 1 Satz 1). Die Streichung in der alten Gemeinde folgt
-    der Verlegung und an keine weitere Voraussetzung gebunden. `eintragung` ist der Tag der Eintragung. -/
+    der Verlegung und ist an keine weitere Voraussetzung gebunden (Lesart, siehe Dateikopf). `eintragung` ist der Tag der Eintragung. -/
 def verlegung (p : Inlandsperson) (eintragung : Datum) (verlegt angehalten : Bool) : Verlegungswirkung where
-  neuEingetragen := verlegt && eintragbarImInland { p with hauptwohnsitzInGemeinde := true } eintragung
+  neuEingetragen := verlegt && !angehalten && eintragbarImInland { p with hauptwohnsitzInGemeinde := true } eintragung
   altGestrichen := verlegt && !angehalten
 
 /-- Ohne Verlegung ändert sich nichts: weder Eintragung noch Streichung. -/
@@ -152,15 +168,21 @@ theorem verlegung_neu_iff (p : Inlandsperson) (d : Datum) :
     (verlegung p d true false).neuEingetragen = true ↔
       p.oesterreichischeStaatsbuergerschaft = true ∧ vierzehnVorJahresbeginn p.geburt d = true ∧
         p.vomWahlrechtAusgeschlossen = false := by
-  show (true && eintragbarImInland { p with hauptwohnsitzInGemeinde := true } d) = true ↔ _
-  rw [Bool.true_and, eintragbar_iff]
+  show (true && !false && eintragbarImInland { p with hauptwohnsitzInGemeinde := true } d) = true ↔ _
+  rw [Bool.true_and, Bool.not_false, Bool.true_and, eintragbar_iff]
   constructor
   · rintro ⟨a, b, c, _⟩
     exact ⟨a, b, c⟩
   · rintro ⟨a, b, c⟩
     exact ⟨a, b, c, rfl⟩
 
-/-- § 2 Abs 2 Satz 2 WEviG: Die Streichung in der alten Gemeinde findet auch dann statt, wenn die Person in der
+/-- § 2 Abs 2 Satz 4 mit Abs 5 Satz 1 WEviG (Lesart, siehe Dateikopf): Bei Anhaltung mit Abmeldung wird die Person weder
+    in der neuen Gemeinde eingetragen noch in der alten gestrichen. -/
+theorem anhaltung_bleibt (p : Inlandsperson) (d : Datum) (verlegt : Bool) :
+    verlegung p d verlegt true = ⟨false, false⟩ := by
+  simp [verlegung]
+
+/-- § 2 Abs 2 Satz 2 WEviG (Lesart; ausgewiesen, der zweite Teil entfaltet die Definition): Die Streichung in der alten Gemeinde findet auch dann statt, wenn die Person in der
     neuen Gemeinde nicht eingetragen wird (etwa wegen eines Ausschlusses vom Wahlrecht). Es ist eine
     Folge der Verlegung, keine Folge der Eintragung. -/
 theorem ausschluss_streicht_trotzdem (p : Inlandsperson) (d : Datum) (h : p.vomWahlrechtAusgeschlossen = true) :
@@ -173,14 +195,14 @@ theorem ausschluss_streicht_trotzdem (p : Inlandsperson) (d : Datum) (h : p.vomW
     im Februar 2025 von der alten in die neue Gemeinde: dort eingetragen, hier gestrichen. Ist sie vom Wahlrecht
     ausgeschlossen, bleibt sie in der neuen Gemeinde ungetragen, die alte Streichung bleibt. Ohne Verlegung
     geschieht beides nicht. Wird die Person während einer Anhaltung abgemeldet, bleibt sie in der alten Gemeinde
-    eingetragen (`true true`: neu eingetragen, alt nicht gestrichen). -/
+    eingetragen und wird in der neuen nicht eingetragen. -/
 example :
     let p : Inlandsperson := ⟨⟨2010, 5, 20⟩, true, false, false, false⟩
     let q : Inlandsperson := ⟨⟨2010, 5, 20⟩, true, true, false, false⟩
     verlegung p ⟨2025, 2, 2⟩ true false = ⟨true, true⟩ ∧
     verlegung q ⟨2025, 2, 2⟩ true false = ⟨false, true⟩ ∧
     verlegung p ⟨2025, 2, 2⟩ false false = ⟨false, false⟩ ∧
-    verlegung p ⟨2025, 2, 2⟩ true true = ⟨true, false⟩ := by
+    verlegung p ⟨2025, 2, 2⟩ true true = ⟨false, false⟩ := by
   decide
 
 /-! ## Auslandsverlegung und Führung in der alten Gemeinde (§ 2 Abs 3 Satz 1) -/
@@ -190,7 +212,7 @@ example :
 def zehnJahreEnde (beginn : Datum) : Datum := plusJahre beginn 10
 
 /-- § 2 Abs 3 Satz 1 WEviG: Führung in der Wählerevidenz der alten Gemeinde am `stichtag`.
-    Ohne schriftliche Anzeige regelt der Text den Fall nicht: `none` (kein Umkehrschluss zu „nein“).
+    Ohne schriftliche Anzeige regelt der Text den Fall nicht: `none` (kein Umkehrschluss zu ‚nein‘).
     Mit Anzeige gilt die Führung nur, solange der Auslandsaufenthalt dauert (`imAusland`) und der Stichtag
     nicht nach der Zehnjahresgrenze liegt (Lesart: am Tag der Vollendung noch innerhalb). -/
 def imAuslandGefuehrt (anzeigeSchriftlich : Bool) (beginn stichtag : Datum) (imAusland : Bool) : Option Bool :=
@@ -218,6 +240,13 @@ example :
     imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2036, 3, 18⟩ true = some false ∧
     imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2030, 6, 1⟩ false = some false ∧
     imAuslandGefuehrt false ⟨2026, 3, 17⟩ ⟨2030, 6, 1⟩ true = none := by
+  decide
+
+/-- Gegenlesart am Grenztag: Gälte der Tag der Vollendung schon nicht mehr (`lt` statt `le`), fiele der 17. März 2036
+    anders aus als im Modell. -/
+example :
+    Datum.lt ⟨2036, 3, 17⟩ (zehnJahreEnde ⟨2026, 3, 17⟩) = false ∧
+    Datum.le ⟨2036, 3, 17⟩ (zehnJahreEnde ⟨2026, 3, 17⟩) = true := by
   decide
 
 end AustrianLawLean.WEviG.Verlegung

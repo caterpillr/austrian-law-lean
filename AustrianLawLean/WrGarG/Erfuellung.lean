@@ -35,16 +35,18 @@ Abgefragt am 24. Dezember 2026 (Rechtssätze und Trefferlisten im RIS): Norm ‚
 Treffer), ‚§51‘ (VwGH 3, LVwG 1), ‚§52‘ (VwGH 2, LVwG 3) und die Wörter ‚Stellplätze Umkreis 500 m vertraglich
 sichergestellt‘ (VwGH 5, LVwG 2). Die Entscheidungsgründe wurden nur zum Teil gelesen.
 
-* **VwGH 31. 7. 2007, 2006/05/0182** (Vorgängerbestimmung § 37 Abs 1 mit demselben Wortlaut; die Seite nennt keine
-  ECLI): »Damit wird ein verbindlicher Radius vorgegeben, der für die Bereitstellung von Stellplätzen einzuhalten ist.«
+* **VwGH 31. 7. 2007, 2006/05/0182** (Vorgängerbestimmung § 37 Abs 1 mit derselben Wendung zum Umkreis und zur vertraglichen
+  Sicherstellung; die Seite nennt keine ECLI): »Damit wird ein verbindlicher Radius vorgegeben, der für die Bereitstellung von Stellplätzen einzuhalten ist.«
   »Die unscharfe Bezeichnung durch die Einfügung des Wortes "zirka" schafft lediglich die Möglichkeit, diesen Bereich
   geringfügig zu überschreiten.« Zu 940 m sei das nicht mehr der Fall (`umkreis_radius`).
 * **LVwG Wien 9. 9. 2015, VGW-111/026/2854/2015** (ECLI:AT:LVWGWI:2015:VGW.111.026.2854.2015): Eine abgelaufene Miete ist
   keine vertragliche Sicherstellung; sie muss für die Dauer der Verpflichtung bestehen. **LVwG Wien 26. 2. 2015,
   VGW-111/077/32445/2014** (ECLI:AT:LVWGWI:2015:VGW.111.077.32445.2014): Eine für eine frühere Eigentümerin und ein früheres
-  Bauvorhaben ausgestellte Sicherstellung reicht ohne weiteres nicht (ordentliche Revision zugelassen). Das Modell
+  Bauvorhaben ausgestellte Sicherstellung reicht ohne weiteres nicht (ordentliche Revision zugelassen; nach VwGH
+  21. 11. 2017, Ro 2015/05/0009, ist der Eintritt einer Käuferin in die Sicherstellung eine zivilrechtliche Vorfrage; der Ausgang
+  des Verfahrens wurde nicht geprüft). Das Modell
   verlangt deshalb in der Eingabe `vertraglichGesichert` eine aufrechte Sicherstellung für dieses Vorhaben.
-* **VwGH 9. 10. 2019, Ro 2018/16/0029** (ECLI:AT:VWGH:2019:RO2018160029.J02) gibt § 52 Abs 3 wieder; sein zweiter
+* **VwGH 9. 10. 2019, Ro 2018/16/0029** (ECLI:AT:VWGH:2019:RO2018160029.J01) gibt § 52 Abs 3 wieder; sein zweiter
   Rechtssatz betrifft § 48 Abs 4 (Offenstehen der Stellplätze außerhalb des Bauplatzes bei der Fertigstellungsanzeige,
   nicht modelliert).
 
@@ -65,7 +67,7 @@ sichergestellt‘ (VwGH 5, LVwG 2). Die Entscheidungsgründe wurden nur zum Teil
 * Die weiteren Voraussetzungen des § 48 (Entstehen der Pflicht nach Abs 1, Feststellungsbescheid nach Abs 4).
 
 -/
--- Modultabelle: §§ 48 Abs 5, 49, 51, 52 Abs 2 und 3, 53 Abs 1, 62 Abs 10 Wiener Garagengesetz 2008 | `umkreis_radius`, `kosten_grenze`, `abgabe_je_fehlendem_stellplatz`
+-- Modultabelle: §§ 48 Abs 5, 49, 51, 52 Abs 2 und 3, 53 Abs 1, 62 Abs 10 Wiener Garagengesetz 2008 | `umkreis_radius`, `abgabe_je_fehlendem_stellplatz`
 
 namespace AustrianLawLean.WrGarG.Erfuellung
 
@@ -94,7 +96,8 @@ def anfahrbar : Zufahrt → Bool
 940 m nein (VwGH 2006/05/0182 zur gleichlautenden Vorgängerbestimmung, **Anwendung** auf weitere Entfernungen); dazwischen
 die Wertung `geringfuegig`, ob das Überschreiten noch geringfügig ist. § 62 Abs 10 erhält bei bestehenden
 Sicherstellungen Gültigkeit und behördliche Anerkennung: `altAnerkannt` ist eine schon vor dem Gesetz behördlich
-anerkannte Sicherstellung. Eine nicht anerkannte alte Sicherstellung wird nach der Entfernung geprüft. -/
+anerkannte Sicherstellung. Eine nicht anerkannte alte Sicherstellung wird nach der Entfernung geprüft. Annahme: Der Vertrag
+deckt die erforderliche Anzahl („in entsprechendem Ausmaß“), und die Stellplätze werden errichtet; beides ist keine Eingabe. -/
 def ausserhalb (vertraglichGesichert altAnerkannt : Bool) (entfernungM : Nat) (geringfuegig : Wertung) : Wertung :=
   if !vertraglichGesichert then .nein
   else if altAnerkannt || decide (entfernungM ≤ 500) then .ja
@@ -155,10 +158,10 @@ def haftende (eigentuemerGleich eigentuemerWechsel bauwerberWechsel : Bool) : Ha
 
 /-! ## Sätze -/
 
-/-- Das eigene Fahrzeug davor hindert nicht, ein fremdes, das ein Dritter entfernen muss, hindert. -/
+/-- Ausgewiesen (entfaltet die Definition): Das eigene Fahrzeug davor hindert nicht, ein fremdes, das ein Dritter entfernen muss, hindert. -/
 theorem eigenes_fahrzeug_davor : anfahrbar .eigenesDavor = true ∧ anfahrbar .fremdesDavor = false := by decide
 
-/-- Ohne Vertrag nie erfüllt, auch nicht bei Altbestand oder kurzer Entfernung. -/
+/-- Ausgewiesen (entfaltet die Definition): Ohne Vertrag nie erfüllt, auch nicht bei Altbestand oder kurzer Entfernung. -/
 theorem ohne_vertrag_nie (a : Bool) (m : Nat) (w : Wertung) : ausserhalb false a m w = .nein := rfl
 
 /-- Bis 500 m ja, darüber nur bei geringfügigem Überschreiten, ab 940 m nie (außer bei einer schon anerkannten alten Sicherstellung). -/
@@ -173,11 +176,11 @@ theorem ab_940_nie (m : Nat) (h : 940 ≤ m) (w : Wertung) : ausserhalb true fal
   have h1 : ¬ m ≤ 500 := by omega
   simp [ausserhalb, h1, h]
 
-/-- Gleiche Kosten sind nicht unwirtschaftlich, ein Cent mehr ist es. -/
+/-- Ausgewiesen (entfaltet die Definition): Gleiche Kosten sind nicht unwirtschaftlich, ein Cent mehr ist es. -/
 theorem kosten_grenze : unwirtschaftlich 1632000 1632000 = false ∧ unwirtschaftlich 1632001 1632000 = true := by
   decide
 
-/-- Was schon hergestellt oder außerhalb errichtet ist, ist erfüllt, gleich wie teuer. -/
+/-- Ausgewiesen (entfaltet die Definition): Was schon hergestellt oder außerhalb errichtet ist, ist erfüllt, gleich wie teuer. -/
 theorem hergestellt_erfuellt (b m : Bool) (h a : Nat) : jeStellplatz true b m h a = .erfuellt := rfl
 
 /-- Unmöglich oder unwirtschaftlich führt zur Abgabe, sonst ist herzustellen. -/

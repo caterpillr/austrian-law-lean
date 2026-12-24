@@ -47,7 +47,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 50, § 58 Abs 3 Tiroler Schischulgesetz 1995, Disziplinarrecht des Schilehrerverbandes | `verjaehrt_keine_strafe`, `uebersenden_gdw_ausschluss`, `altes_mitglied_bleibt`
+-- Modultabelle: § 50, § 58 Abs 3 Tiroler Schischulgesetz 1995, Disziplinarrecht des Schilehrerverbandes | `verjaehrt_keine_strafe`
 namespace AustrianLawLean.TSchischG.Disziplin
 
 open AustrianLawLean.Grundlagen
@@ -104,7 +104,7 @@ def Strafe.zuUebersenden : Strafe → Bool
   | .ausschlussBefristet _ | .ausschlussDauernd => true
   | _ => false
 
-/-- Genau die Ausschlüsse sind zu übersenden. -/
+/-- Ausgewiesen (entfaltet die Definition): Genau die Ausschlüsse sind zu übersenden. -/
 theorem uebersenden_gdw_ausschluss (s : Strafe) :
     s.zuUebersenden = true ↔ (∃ m, s = .ausschlussBefristet m) ∨ s = .ausschlussDauernd := by
   cases s <;> simp [Strafe.zuUebersenden]
@@ -119,7 +119,7 @@ example : (Strafe.ausschlussDauernd).zuUebersenden = true := (uebersenden_gdw_au
 /-! ## Verfahren und Verjährung (§ 50 Abs 8 und 9) -/
 
 /-- § 50 Abs 9 Satz 3: „Wenn seit der Begehung der Tat mehr als drei Jahre verstrichen sind, darf eine Disziplinarstrafe nicht mehr verhängt oder
-    eine verhängte Disziplinarstrafe nicht mehr vollstreckt werden.“ Am dritten Jahrestag ist noch nicht „mehr“ verstrichen. -/
+    eine verhängte Disziplinarstrafe nicht mehr vollstreckt werden.“ Am dritten Jahrestag ist noch nicht „mehr“ verstrichen. Die Höchstfrist wird nicht auf den nächsten Werktag verschoben (**Lesart**). -/
 def verjaehrt (tat stichtag : Datum) : Bool := Datum.lt (tat.plusJahre 3) stichtag
 
 /- Begehung am 3. März 2025: bis 3. März 2028 noch, ab 4. März 2028 nicht mehr. -/
@@ -133,7 +133,8 @@ example : verjaehrt ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ = true := by decide +kern
 structure Verfahren where
   /-- § 50 Abs 1: das Ansehen des Standes oder die Pflichten gegenüber dem Verband wurden verletzt. -/
   pflichtverletzung : Wertung := .offen
-  /-- § 50 Abs 1: der Beschuldigte ist Mitglied des Verbandes. -/
+  /-- § 50 Abs 1: der Beschuldigte ist Mitglied des Verbandes. Auf welchen Zeitpunkt es ankommt (Tat oder Verfahren), sagt der Text nicht;
+      der Aufrufer entscheidet das mit diesem Feld. -/
   mitglied : Bool
   /-- § 50 Abs 9 Satz 2: eine mündliche Verhandlung wurde durchgeführt, und das Erkenntnis beruht auf ihrem Ergebnis. -/
   muendlicheVerhandlung : Bool
@@ -221,7 +222,7 @@ example : neuwahlRechtzeitig ⟨2025, 12, 1⟩ = .offen := by decide
 def altesMitgliedImAmt (stichtag : Datum) (nachfolgerGewaehlt : Bool) : Option Bool :=
   if Datum.lt stichtag fassungAb then none else some (!nachfolgerGewaehlt)
 
-/-- Solange nicht neu gewählt ist, bleiben die alten Mitglieder im Amt. -/
+/-- Ausgewiesen (entfaltet die Definition): Solange nicht neu gewählt ist, bleiben die alten Mitglieder im Amt. -/
 theorem altes_mitglied_bleibt (t : Datum) (h : Datum.lt t fassungAb = false) : altesMitgliedImAmt t false = some true := by
   simp [altesMitgliedImAmt, h]
 

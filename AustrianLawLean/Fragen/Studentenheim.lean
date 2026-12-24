@@ -75,15 +75,17 @@ theorem frage_verlaengerung :
 
 open StudHG.Ausnahmen in
 /-- **Frage:** Im Studentenheim wurde ein Bewohner bei einer strafbaren Handlung gegen einen Mitbewohner erwischt. Darf der Betreiber den
-    Vertrag sofort auflösen, wenn die Heimvertretung vorher nicht angehört wurde?
+    Vertrag sofort auflösen, wenn die Heimvertretung vorher nicht angehört wurde, obwohl es eine gibt?
     **Antwort:** Nein, im Modell nicht, außer die Heimvertretung kann in dieser Zeit nicht zusammentreten und es liegt Gefahr in
     Verzug vor. Nach § 12 Abs 5 StudHG kann der Betreiber „nach Anhörung der Heimvertretung“ auflösen; § 12 Abs 6 StudHG erlaubt die
     Auflösung ohne Anhörung nur „in Zeiten, in denen die Heimvertretung nicht zusammentreten kann“, „bei Gefahr in Verzug“. Annahmen:
     Der Grund (die Tat) steht fest; ob Gefahr in Verzug vorliegt, ist hier als Tatsache angenommen. Die schriftliche Verständigung
-    nach Abs 6 Satz 2 ist nicht modelliert (eine Pflicht ohne eigene Rechtsfolge). -/
+    nach Abs 6 Satz 2 ist nicht modelliert (eine Pflicht ohne eigene Rechtsfolge). Ist keine Heimvertretung eingerichtet, kann die
+    Anhörung nach § 8 Abs 2 StudHG entfallen (etwa ab zwei Monaten nach Beginn des Studentenheimjahres). -/
 theorem frage_sofortaufloesung :
-    aufloesungZulaessig ⟨.ja, .nein, false, .ja⟩ = .nein ∧
-    aufloesungZulaessig ⟨.ja, .nein, true, .ja⟩ = .ja := by
+    aufloesungZulaessig ⟨.ja, .nein, false, .ja, .nein⟩ = .nein ∧
+    aufloesungZulaessig ⟨.ja, .nein, true, .ja, .nein⟩ = .ja ∧
+    aufloesungZulaessig ⟨.ja, .nein, false, .nein, .ja⟩ = .ja := by
   decide
 
 open StudHG.Ausnahmen in
@@ -92,7 +94,8 @@ open StudHG.Ausnahmen in
     **Antwort:** Ja bei freien Plätzen, im Modell; bei vollem Heim nein. Nach § 5b Abs 1 Satz 1 StudHG „können kurzfristige
     Gastverträge“ nur abgeschlossen werden, „wenn ein Studentenheim nicht ausgelastet ist“, und nur mit Personen, „die keine
     Studierenden gemäß § 4 Abs. 1 sind“. Lesart: Die Bedingung steht vor der Befugnis. Die Dauer bis zum Ende des Studentenheimjahres
-    ist in `StudHG/Vertrag.lean` modelliert. -/
+    ist in `StudHG/Vertrag.lean` modelliert. Davon unabhängig darf das Heim in der lehrveranstaltungsfreien Zeit als
+    Beherbergungsbetrieb geführt werden (§ 10 Abs 1 StudHG, hier nicht modelliert). -/
 theorem frage_gastvertrag :
     gastvertragZulaessig false false = true ∧ gastvertragZulaessig true false = false := by
   decide
@@ -101,7 +104,8 @@ open StudHG.Ausnahmen in
 /-- **Frage:** Ich bin Studienanfänger und möchte einen Vertrag über 24 Monate. Muss ich das ausdrücklich verlangen?
     **Antwort:** Ja, im Modell (für Studienanfänger). Nach § 5a Abs 2 Satz 1 StudHG ist der Vertrag mit Studienanfängern „auf 24 Monate abzuschließen, wenn
     dies vom Studierenden ausdrücklich verlangt wird“. Ohne Verlangen gilt Abs 1 (12 Monate). Für andere Studierende nennt der Text
-    keine 24-Monats-Form; das Modell gibt dafür „nein“ (Lesart: Abs 2 ist die einzige Abweichung von Abs 1).
+    keine 24-Monats-Form; das Modell gibt dafür „nein“ (Lesart: Abs 2 ist die einzige Abweichung von Abs 1). Wird der Vertrag erst während des
+    Studentenheimjahres geschlossen, kann er nach § 5a Abs 3 kürzer als 24 Monate laufen.
     Die Information nach Satz 2 ist nicht modelliert. -/
 theorem frage_zweijahresvertrag :
     zweijahresvertragZulaessig true true = .ja ∧ zweijahresvertragZulaessig true false = .nein ∧

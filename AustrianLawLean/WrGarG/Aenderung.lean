@@ -48,13 +48,12 @@ in den gesehenen Treffern nichts gefunden.
 * **Ein kleiner Zuwachs kann einen ganzen Stellplatz auslösen (`widmung_runden_je_seite`):** § 50 Abs 5 rechnet bisherige
   und neue Widmung gesondert und rundet jede ab. 199 m² zu 201 m² Büro (2 m² mehr) verlangen einen zusätzlichen
   Stellplatz, 101 m² zu 199 m² (98 m² mehr) keinen.
-* **Beim Umbau eines Wohnhauses zählt jede Wohnung mit 100 m² (`umbau_wohnungen_gegen_flaeche`):** Ob 150 m² oder 40 m² groß:
-  Eine rechtmäßig bestehende Wohnung wird mit 100 m² angerechnet. Der Stellplatzbedarf des Bestands hängt von der Zahl
-  der Wohnungen ab, nicht von ihrer Fläche.
-* **Der Mittelwert des § 50a Abs 4 ist nicht nach Fläche gewichtet (`mittelwert_drei_zonen`):** Lesart des Modells nach
+* **Beim Umbau eines Wohnhauses zählt jede Wohnung im Bestand mit 100 m² (`wohnUmbau_als_differenz`):** Die Fläche des
+  Bestands ist deshalb keine Eingabe; es zählt die Zahl der Wohnungen.
+* **Der Mittelwert des § 50a Abs 4 ist nicht nach Fläche gewichtet:** Lesart des Modells nach
   dem Wortlaut „Mittelwert der jeweiligen Prozentsätze“. Die drei Zonen ergeben 250/3 vH.
-* **Die Aufrechnung ist ein Recht, keine Pflicht (`aufrechnung_nie_mehr`):** Sie mindert die Zahl der zu schaffenden
-  Stellplätze nur, „dürfen“.
+* **Die Aufrechnung mindert die Pflicht nur (`aufrechnung_nie_mehr`):** Nach dem Wortlaut „dürfen“ ist sie ein Recht; ob
+  davon Gebrauch gemacht wird, ist Eingabe.
 
 ## Nicht modelliert
 
@@ -168,7 +167,7 @@ theorem wohnUmbau_antiton (a b m2 : Nat) (h : a ≤ b) : wohnUmbau b m2 ≤ wohn
   simp only [wohnUmbau]
   omega
 
-/-- Zusatz und Guthaben der Widmungsänderung können nicht beide positiv sein, und ihre Differenz ist der Unterschied. -/
+/-- Zusatz und Guthaben der Widmungsänderung können nicht beide positiv sein. -/
 theorem zusatz_oder_guthaben (bisher neu : Nat) : widmungsZusatz bisher neu = 0 ∨ widmungsGuthaben bisher neu = 0 := by
   simp only [widmungsZusatz, widmungsGuthaben]
   omega
@@ -197,10 +196,10 @@ theorem mittelwert_zwischen (a b : Zone) (m : Anteil) (h : mittelwert [a, b] = s
     70 * m.nenner ≤ m.zaehler ∧ m.zaehler ≤ 100 * m.nenner := by
   cases a <;> cases b <;> simp [mittelwert, Zone.prozent] at h <;> subst h <;> simp
 
-/-- Alle drei Zonen: 250 vH in drei Teilen, also 83 ⅓ vH. -/
+/-- Ausgewiesen (Rechenbeispiel zur Definition): Alle drei Zonen: 250 vH in drei Teilen, also 83 ⅓ vH. -/
 theorem mittelwert_drei_zonen : mittelwert [.eins, .zwei, .drei] = some ⟨250, 3⟩ := by decide
 
-/-- Das Regulativ verdrängt den Prozentsatz der Zone. -/
+/-- Ausgewiesen (entfaltet die Definition): Das Regulativ verdrängt den Prozentsatz der Zone. -/
 theorem regulativ_geht_vor (p : Nat) (zonen : List Zone) : massgeblich (some p) zonen = some ⟨p, 1⟩ := rfl
 
 /-- Die Spanne ist nie verkehrt herum. -/

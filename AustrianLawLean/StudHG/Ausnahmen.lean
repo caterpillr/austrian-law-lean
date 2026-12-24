@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.StudHG.Heimbetrieb
 
 /-!
 # Studentenheim: sofortige Auflösung, Gastvertrag und 24-Monats-Vertrag (§ 12 Abs 5 und 6, § 5b Abs 1 Satz 1, § 5a Abs 2 Satz 1 StudHG)
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Studentenheimgesetz (StudHG, BGBl. Nr. 291/1986, Gesetzesnummer
 10009618, zuletzt geändert durch BGBl. I Nr. 15/2019): § 12 (`NOR40212083`, ab 1. 9. 2019), § 5b (`NOR40212094`, ab 1. 9. 2019),
-§ 5a (`NOR40212076`, ab 1. 9. 2019). Ergänzt `StudHG/Vertrag.lean`, das die Kündigung nach § 12 Abs 1 und 2 modelliert.
+§ 5a (`NOR40212076`, ab 1. 9. 2019); dazu § 8 Abs 2 (`NOR40212079`, ab 1. 9. 2019; Wortlaut aus der Gesamtfassung, gelesen am 24. 12. 2026). Ergänzt `StudHG/Vertrag.lean`, das die Kündigung nach § 12 Abs 1 und 2 modelliert.
 
 ## Geltungsbeginn
 
@@ -28,6 +29,10 @@ Zitate:
   abgeschlossen werden, die keine Studierenden gemäß § 4 Abs. 1 sind.“
 * **§ 5a Abs 2 Satz 1 StudHG:** „Abweichend von Abs. 1 ist der Benützungsvertrag mit Studienanfängern auf 24 Monate abzuschließen,
   wenn dies vom Studierenden ausdrücklich verlangt wird.“
+* **§ 8 Abs 2 Satz 1 und 2 StudHG:** „Ist in einem Studentenheim spätestens zwei Monate nach Beginn des Studentenheimjahres keine
+  Heimvertretung eingerichtet, kann der Studentenheimbetreiber sämtliche Maßnahmen, bei denen die Mitwirkung der Heimvertretung
+  vorgesehen ist, ohne diese vornehmen. Bei Gefahr in Verzug sowie im Fall des § 7 Abs. 2 ist der Studentenheimbetreiber auch vor
+  Ablauf des ersten Monats berechtigt, die erforderlichen Maßnahmen zu setzen.“
 
 Lesarten (nicht vom Gesetz selbst entschieden):
 * **Die Auflösung nach Abs 5 ist eine Befugnis neben der Kündigung nach Abs 1.** Sie wirkt sofort und kennt die Frist des Abs 3
@@ -35,6 +40,10 @@ Lesarten (nicht vom Gesetz selbst entschieden):
 * **Die Anhörung ist eine Eingabe mit drei Ausgängen.** `ja`: angehört. `nein`: nicht angehört. `offen`: ob eine Ersatzanhörung nach
   § 12 Abs 2 Satz 2 (Sprecher der Heimvertretungen, Ombudsstelle „auf Verlangen des Heimbewohners“) für Abs 5 gilt, ist nicht
   geklärt. Der Text bezieht Abs 2 Satz 2 ausdrücklich nur auf die Kündigung aus den Gründen der Z 2, 3 und 6.
+* **Ohne eingerichtete Heimvertretung (§ 8 Abs 2):** Die Anhörung nach § 12 Abs 5 wird als „Mitwirkung der Heimvertretung“
+  gelesen, die dann entfällt. Zwischen dem Ablauf des ersten und des zweiten Monats bleibt bei Gefahr in Verzug oder Untersagung
+  nach § 7 Abs 2 das Ergebnis `offen` (wie in `StudHG/Heimbetrieb.lean` nicht aufgelöst). § 8 Abs 2 Satz 3 wahrt das Anhörungsrecht
+  der Ombudsstelle nach § 12 Abs 2, also bei der Kündigung; für die Auflösung nach Abs 5 rechnet das Modell es nicht.
 * **§ 5a Abs 2 Satz 1, andere Studierende:** Der Text lässt die 24-Monats-Form nur für Studienanfänger zu; sonst gilt Abs 1 („ist
   auf die Dauer von 12 Monaten abzuschließen“). Das Modell gibt für andere Studierende `nein`. Das ist eine Lesart, weil Abs 1 die
   Regel ist und Abs 2 die einzige Abweichung nennt.
@@ -58,7 +67,7 @@ Studierenden; Ordnungsvorschrift ohne Rechtsfolge); der Begriff „kurzfristig�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5a Abs 2, 5b Abs 1, 12 Abs 5 und 6 StudHG | `aufloesung_ohne_anhoerung_ohne_ausnahme`, `aufloesung_monoton`, `gastvertrag_ausgelastet`, `zweijahresvertrag_ohne_verlangen`, `aufloesungAm_grenze`
+-- Modultabelle: §§ 5a Abs 2, 5b Abs 1, 12 Abs 5 und 6 StudHG | `aufloesung_ohne_anhoerung_ohne_ausnahme`, `mitwirkung_grenze`, `aufloesung_monoton`, `aufloesungAm_grenze`
 
 namespace AustrianLawLean.StudHG.Ausnahmen
 
@@ -81,60 +90,88 @@ structure Aufloesungslage where
   heimvertretungVerhindert : Bool
   /-- Liegt Gefahr in Verzug vor (Abs 6 Satz 1, Wertung)? -/
   gefahrInVerzug : Wertung
+  /-- Ist die Mitwirkung der Heimvertretung nach § 8 Abs 2 entbehrlich (siehe `mitwirkungEntbehrlich`)? -/
+  entbehrlich : Wertung
 
 /-- **Auflösung nach § 12 Abs 5 und 6 (Voraussetzungen):** Die Auflösung ist zulässig, wenn der Grund vorliegt und entweder die
     Heimvertretung angehört wurde (Abs 5) oder sie in dieser Zeit nicht zusammentreten kann und Gefahr in Verzug vorliegt (Abs 6
-    Satz 1). Die Verständigung nach Abs 6 Satz 2 fehlt im Modell (Ordnungsvorschrift, siehe Dateikopf).
+    Satz 1), oder wenn ihre Mitwirkung nach § 8 Abs 2 entbehrlich ist. Die Verständigung nach Abs 6 Satz 2 fehlt im Modell (Ordnungsvorschrift, siehe Dateikopf).
     `ja`, `nein` oder `offen`; ein feststehender Mangel (keine Anhörung und keine Ausnahme) schlägt eine offene Wertung. -/
 def aufloesungZulaessig (l : Aufloesungslage) : Wertung :=
   Wertung.und l.grundLiegtVor
     (Wertung.oder l.angehoert
-      (Wertung.und (Wertung.ofBool l.heimvertretungVerhindert) l.gefahrInVerzug))
+      (Wertung.oder (Wertung.und (Wertung.ofBool l.heimvertretungVerhindert) l.gefahrInVerzug) l.entbehrlich))
 
-/-- **Satz (§ 12 Abs 5, Anhörung ist Voraussetzung):** Ist die Heimvertretung nicht angehört und greift die Ausnahme des Abs 6
-    nicht, ist die Auflösung nicht zulässig, auch wenn der Grund vorliegt oder offen ist. -/
+/-- **§ 8 Abs 2 Satz 1 und 2:** Darf der Betreiber ohne Mitwirkung der Heimvertretung handeln? Mit eingerichteter
+    Heimvertretung `nein`. Ohne sie ab zwei Monaten nach Beginn des Studentenheimjahres `ja`. Davor nur bei Gefahr in Verzug oder
+    Untersagung nach § 7 Abs 2: vor Ablauf des ersten Monats `ja`, zwischen erstem und zweitem Monat `offen`. -/
+def mitwirkungEntbehrlich (jahresbeginn heute : Datum) (eingerichtet gefahr untersagt : Bool) : Wertung :=
+  if eingerichtet then .nein
+  else if Heimbetrieb.ohneHeimvertretungHandeln jahresbeginn heute eingerichtet then .ja
+  else if gefahr || untersagt then
+    (if Datum.lt heute (plusMonate jahresbeginn 1) then .ja else .offen)
+  else .nein
+
+/-- **Beide Seiten** bei Studentenheimjahr ab 1. 9. 2026: ohne besonderen Grund am 31. 10. `nein`, am 1. 11. `ja`; bei
+    Untersagung am 30. 9. `ja`, am 1. 10. `offen`; mit eingerichteter Heimvertretung `nein`. -/
+theorem mitwirkung_grenze :
+    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 10, 31⟩ false false false = .nein ∧
+    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 11, 1⟩ false false false = .ja ∧
+    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ false false true = .ja ∧
+    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ false true false = .offen ∧
+    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 11, 1⟩ true true true = .nein := by
+  decide
+
+/-- **Satz (§ 12 Abs 5, Anhörung ist Voraussetzung):** Ist die Heimvertretung nicht angehört, greift die Ausnahme des Abs 6
+    nicht und ist ihre Mitwirkung nicht nach § 8 Abs 2 entbehrlich, ist die Auflösung nicht zulässig, auch wenn der Grund vorliegt oder offen ist. -/
 theorem aufloesung_ohne_anhoerung_ohne_ausnahme (w v : Wertung) (verhindert : Bool) (hv : verhindert = false) :
-    aufloesungZulaessig ⟨w, .nein, verhindert, v⟩ = .nein := by
+    aufloesungZulaessig ⟨w, .nein, verhindert, v, .nein⟩ = .nein := by
   cases w <;> cases v <;> simp [aufloesungZulaessig, Wertung.und, Wertung.oder, Wertung.ofBool, hv]
 
 /-- **Beispiel (§ 12 Abs 6 Satz 1, Ausnahme):** Der Grund steht fest, die Heimvertretung ist nicht angehört, kann aber nicht
     zusammentreten, und Gefahr in Verzug steht fest: Ergebnis `ja`. -/
 theorem aufloesung_ausnahme_ja :
-    aufloesungZulaessig ⟨.ja, .nein, true, .ja⟩ = .ja := by
+    aufloesungZulaessig ⟨.ja, .nein, true, .ja, .nein⟩ = .ja := by
   decide
 
 /-- **Beispiel (§ 12 Abs 6 Satz 1, Ausnahme ohne Gefahr in Verzug):** Dieselben Tatsachen, aber ohne Gefahr in Verzug: `nein`. -/
 theorem aufloesung_ohne_gefahr_verzug :
-    aufloesungZulaessig ⟨.ja, .nein, true, .nein⟩ = .nein := by
+    aufloesungZulaessig ⟨.ja, .nein, true, .nein, .nein⟩ = .nein := by
   decide
 
 /-- **Beispiel (offene Anhörung):** Ob die Ersatzanhörung genügt, ist offen: Auch bei festem Grund bleibt die Auflösung offen. -/
 theorem aufloesung_offen_beispiel :
-    aufloesungZulaessig ⟨.ja, .offen, false, .ja⟩ = .offen := by
+    aufloesungZulaessig ⟨.ja, .offen, false, .ja, .nein⟩ = .offen := by
+  decide
+
+/-- **Beispiel (§ 8 Abs 2):** Ohne Anhörung und ohne Ausnahme nach Abs 6 ist die Auflösung zulässig, wenn die Mitwirkung
+    entbehrlich ist. -/
+theorem aufloesung_ohne_heimvertretung : aufloesungZulaessig ⟨.ja, .nein, false, .nein, .ja⟩ = .ja := by
   decide
 
 /-- Monotonie: Wird eine offene Wertung (Grund, Anhörung oder Gefahr in Verzug) entschieden, ändert das ein schon entschiedenes
     Ergebnis nicht. -/
-theorem aufloesung_monoton (w w' a a' v v' : Wertung) (m : Bool)
-    (hw : Wertung.Verfeinert w w') (ha : Wertung.Verfeinert a a') (hv : Wertung.Verfeinert v v') :
-    Wertung.Verfeinert (aufloesungZulaessig ⟨w, a, m, v⟩) (aufloesungZulaessig ⟨w', a', m, v'⟩) := by
+theorem aufloesung_monoton (w w' a a' v v' u u' : Wertung) (m : Bool)
+    (hw : Wertung.Verfeinert w w') (ha : Wertung.Verfeinert a a') (hv : Wertung.Verfeinert v v')
+    (hu : Wertung.Verfeinert u u') :
+    Wertung.Verfeinert (aufloesungZulaessig ⟨w, a, m, v, u⟩) (aufloesungZulaessig ⟨w', a', m, v', u'⟩) := by
   unfold aufloesungZulaessig
-  exact Wertung.und_mono hw (Wertung.oder_mono ha (Wertung.und_mono (Wertung.verfeinert_refl _) hv))
+  exact Wertung.und_mono hw (Wertung.oder_mono ha (Wertung.oder_mono (Wertung.und_mono (Wertung.verfeinert_refl _) hv) hu))
 
 /-! ## Gastvertrag (§ 5b Abs 1 Satz 1) -/
 
-/-- **Satz (§ 5b Abs 1 Satz 1, Lesart):** Ein kurzfristiger Gastvertrag ist nur zulässig, wenn das Studentenheim nicht ausgelastet
+/-- **§ 5b Abs 1 Satz 1 (Lesart):** Ein kurzfristiger Gastvertrag ist nur zulässig, wenn das Studentenheim nicht ausgelastet
     ist („Wenn … nicht ausgelastet ist, können … abgeschlossen werden“), und nur mit Personen, die keine Studierenden nach § 4
     Abs 1 sind. Die Befugnis ist an beide Bedingungen gebunden (Lesart). Die beiden Tatsachen sind Pflichtfelder. -/
 def gastvertragZulaessig (ausgelastet studierender : Bool) : Bool :=
   !ausgelastet && !studierender
 
-/-- **Satz (§ 5b Abs 1 Satz 1, Auslastung):** Ist das Studentenheim ausgelastet, ist der Gastvertrag unzulässig, auch für
+/-- **Satz (§ 5b Abs 1 Satz 1, Auslastung; ausgewiesen, entfaltet die Definition):** Ist das Studentenheim ausgelastet, ist der Gastvertrag unzulässig, auch für
     Personen, die keine Studierenden sind. -/
 theorem gastvertrag_ausgelastet (s : Bool) : gastvertragZulaessig true s = false := by
   simp [gastvertragZulaessig]
 
-/-- **Satz (§ 5b Abs 1 Satz 1, Studierende):** Ein Studierender nach § 4 Abs 1 kann keinen Gastvertrag bekommen, auch wenn das
+/-- **Satz (§ 5b Abs 1 Satz 1, Studierende; ausgewiesen, entfaltet die Definition):** Ein Studierender nach § 4 Abs 1 kann keinen Gastvertrag bekommen, auch wenn das
     Heim nicht ausgelastet ist. -/
 theorem gastvertrag_studierender (a : Bool) : gastvertragZulaessig a true = false := by
   simp [gastvertragZulaessig]
@@ -154,12 +191,12 @@ theorem gastvertrag_beispiele :
 def zweijahresvertragZulaessig (anfaenger verlangt : Bool) : Wertung :=
   if anfaenger then Wertung.ofBool verlangt else Wertung.nein
 
-/-- **Satz (§ 5a Abs 2 Satz 1, Verlangen):** Studienanfänger ohne ausdrückliches Verlangen: die 24-Monats-Form ist nicht
+/-- **Satz (§ 5a Abs 2 Satz 1, Verlangen; ausgewiesen, entfaltet die Definition):** Studienanfänger ohne ausdrückliches Verlangen: die 24-Monats-Form ist nicht
     zulässig (Abs 1 gilt). -/
 theorem zweijahresvertrag_ohne_verlangen : zweijahresvertragZulaessig true false = .nein := by
   decide
 
-/-- **Satz (§ 5a Abs 2 Satz 1, andere Studierende, Lesart):** Für einen Studierenden, der kein Studienanfänger ist, ist die
+/-- **Satz (§ 5a Abs 2 Satz 1, andere Studierende, Lesart; ausgewiesen):** Für einen Studierenden, der kein Studienanfänger ist, ist die
     24-Monats-Form nicht zulässig (Abs 1 gilt; Lesart, siehe Dateikopf). -/
 theorem zweijahresvertrag_nur_anfaenger (v : Bool) : zweijahresvertragZulaessig false v = .nein := by
   simp [zweijahresvertragZulaessig]
@@ -193,12 +230,12 @@ def zweijahresvertragAm (stichtag : Datum) (anfaenger verlangt : Bool) : Wertung
 /-- **Satz (Stichtag, Grenzfall):** Am letzten Tag vor dem Beginn der Fassung (31. 8. 2019) ist die Auflösung offen, auch wenn
     die Voraussetzungen der Fassung erfüllt wären; am ersten Tag (1. 9. 2019) gilt die Regel. -/
 theorem aufloesungAm_grenze :
-    aufloesungZulaessigAm ⟨2019, 8, 31⟩ ⟨.ja, .ja, false, .ja⟩ = .offen ∧
-    aufloesungZulaessigAm ⟨2019, 9, 1⟩ ⟨.ja, .ja, false, .ja⟩ = .ja := by
+    aufloesungZulaessigAm ⟨2019, 8, 31⟩ ⟨.ja, .ja, false, .ja, .nein⟩ = .offen ∧
+    aufloesungZulaessigAm ⟨2019, 9, 1⟩ ⟨.ja, .ja, false, .ja, .nein⟩ = .ja := by
   decide
 
 /-- **Beispiel (Stichtag, nach der Fassung):** Am 1. 9. 2019 ist ein Gastvertrag an Studierende ausgeschlossen (`nein`), für
-    einen Nicht-Studierenden bei freien Plätzen `ja`; davor überall `offen`. -/
+    einen Nicht-Studierenden bei freien Plätzen `ja`; am 31. 8. 2019 ist der jeweils gezeigte Fall `offen`. -/
 theorem gastvertrag_zweijahr_grenze :
     gastvertragAm ⟨2019, 8, 31⟩ false false = .offen ∧ gastvertragAm ⟨2019, 9, 1⟩ false false = .ja ∧
     gastvertragAm ⟨2019, 9, 1⟩ false true = .nein ∧
