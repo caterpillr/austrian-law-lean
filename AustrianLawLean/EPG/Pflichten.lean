@@ -87,9 +87,8 @@ Gründe, Unzumutbarkeit des Zusammenlebens, Rechtsmissbrauch und Unvermögen sin
   Formel vor. Der Geldunterhalt auf Verlangen (§ 12 Abs 3 Satz 1), die Rechtsprechung zur Bemessung, der Unterhalt
   gemeinsamer Kinder (Verweis des § 43 Abs 1 Z 27 auf die kindschaftsrechtlichen Bestimmungen).
 * Die Unterlassungs- und Vorkehrungspflicht bei der Wohnung (§ 9 Abs 1), das gerichtliche Verfahren über Verlegung
-  und gesonderte Wohnungnahme (§ 9 Abs 4), die gesetzliche Vertretungsmacht für Geschäfte des täglichen Lebens
-  (§ 10), § 8 Abs 1 (gleiche persönliche Rechte), § 8 Abs 3 Satz 1, § 11 Abs 3 Satz 1 (Übertragbarkeit und
-  Vererbung des Abgeltungsanspruchs).
+  und gesonderte Wohnungnahme (§ 9 Abs 4), § 8 Abs 1 (gleiche persönliche Rechte), § 8 Abs 3 Satz 1, § 11 Abs 3 Satz 1 (Übertragbarkeit und
+  Vererbung des Abgeltungsanspruchs). Die Vertretungsmacht nach § 10 steht in `EPG.Vertretungsmacht`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

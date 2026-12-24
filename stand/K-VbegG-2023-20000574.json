@@ -1,0 +1,122 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000574",
+  "indizes": [
+    "04 Direkte Demokratie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40017741",
+      "hash": "sha256:56428f4835a37bfd2efb808726a4ee5ec1ce2a44a8955da34e625c0f59602a9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40017743",
+      "hash": "sha256:56b304f73cc369550c7bbef4b1df76d860669ab8c2d20368b8445311d0d28176",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40017744",
+      "hash": "sha256:c6124f78ebcc57b96f9db7d02eefb60459fce6b80f1953ea13a7ec4240779411",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40017745",
+      "hash": "sha256:ae7c7264affd6da13a7115ee5e62fea5cfd72d5ea2d14bef8778e9ba84294f05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40017747",
+      "hash": "sha256:e084ef94db321e8545db1730ffab64d1559cc6533a902d3fda1378e7c3e4214a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40017748",
+      "hash": "sha256:fd723833f550a507357ff5d90ce5553feb34de173c4fb3bbb689e7890e6cab93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40017755",
+      "hash": "sha256:b4b6a9076518c16a71e542a7dc0c4b71a5510fb548d59d90396b8d609c6e951a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "K-VbegG 2023",
+      "gesetzesnummer": "20000574",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40018248",
+      "hash": "sha256:32cec64997229f670628913560575268d1be42a4783dd98279f199b1cbe60400",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnVbegG/Volksbegehren.lean"
+      ],
+      "notiz": "§ 22 Abs 1 (Inkrafttreten 1. 7. 2025) und Abs 3 (Übergang)"
+    }
+  ]
+}
