@@ -868,6 +868,19 @@
       "dateien": [
         "AustrianLawLean/AktG/PruefungAnmeldung.lean"
       ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40279674",
+      "hash": "sha256:f3d02bd11032a9ce3600bd4cab9f25313b10b708ff40724ef224e7493ed77a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Inhaberaktien.lean"
+      ]
     }
   ],
   "judikatur": [

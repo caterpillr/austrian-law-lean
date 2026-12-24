@@ -45,19 +45,11 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`: ‚AktG §11‘ drei Treffer, 
 
 * **Gestimmt wird nach Beträgen oder Stückzahl (`stimmgewicht_beispiele`):** Ein Aktionär darf mit verschiedenen Aktien verschieden stimmen (`gespaltene_stimmen`).
 * **Höchststimmrecht nur bei mehreren Aktien (`hoechststimmrecht_grenze`):** Die Satzung darf die Stimmen begrenzen, wenn jemand mehrere Aktien hat. Mehrstimmrechtsaktien gibt es nicht (`kein_mehrstimmrecht`).
-* **Höchstens ein Drittel Vorzugsaktien ohne Stimmrecht (`drittel_grenze`):** genau ein Drittel ist noch zulässig.
-* **Das Stimmrecht kommt erst nach dem zweiten Jahr wieder (`stimmrecht_lebt_auf`):** Ein Jahr Ausfall allein genügt nicht. Erst wenn auch im Folgejahr der Rückstand nicht zusätzlich zum vollen Vorzug nachgezahlt wird, lebt das Stimmrecht auf, und zwar bis die Rückstände bezahlt sind (`stimmrecht_endet_mit_nachzahlung`).
+* **Höchstens ein Drittel Vorzugsaktien ohne Stimmrecht (`vorzugsdrittel12a_grenze`):** genau ein Drittel ist noch zulässig.
+* **Das Stimmrecht kommt erst nach dem zweiten Jahr wieder (`stimmrecht_lebt_auf`):** Ein Jahr Ausfall allein genügt nicht. Erst wenn auch im Folgejahr der Rückstand nicht zusätzlich zum vollen Vorzug nachgezahlt wird, lebt das Stimmrecht auf.
+* **Es endet erst, wenn alles nachgezahlt ist (`stimmrecht_endet_mit_nachzahlung`):** Auch ein später entstandener Rückstand zählt mit; wer nur den alten begleicht, lässt das Stimmrecht bestehen.
 
-**Annahmen:** (1) Jahre folgen lückenlos aufeinander; `Zahlung` ist, was in diesem Jahr auf Vorzug und Rückstände gezahlt wurde. (2) Im Jahr, in dem das Stimmrecht aufgrund der alten Rückstände entsteht, besteht es (auch wenn die alten Rückstände damit bezahlt, aber der laufende Vorzug nicht voll ist). (3) Ist in einem späteren Jahr der alte Rückstand gedeckt, aber ein neuer offen, ist offen, ob das Stimmrecht endet (Wortlaut „die Rückstände“).
-
-## Spannungen
-
-### Nachzahlung in Teilen: welche Rückstände beenden das Stimmrecht
-**Art:** Auslegung
-
-**Wortlaut:** § 12a Abs 2 Satz 2 AktG: „… so haben die Vorzugsaktionäre das Stimmrecht so lange, bis die Rückstände nachgezahlt sind.“ (`NOR40109222`).
-
-**Modell:** Der Wortlaut sagt nicht, ob ein Rückstand, der erst nach dem Aufleben entstanden ist, mitzählt, wenn nur der alte bezahlt ist. `vorzugsStimmrecht12a` gibt dann `offen`.
+**Annahmen:** (1) Jahre folgen lückenlos aufeinander; `Zahlung` ist, was in diesem Jahr auf Vorzug und Rückstände gezahlt wurde. (2) Der Wortlaut „bis die Rückstände nachgezahlt sind“ ist auf alle offenen Rückstände gelesen, auch auf solche, die nach dem Aufleben entstanden sind.
 
 ## Nicht modelliert
 
@@ -68,7 +60,7 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`: ‚AktG §11‘ drei Treffer, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 12, 12a AktG, OGH RS0080296, RS0114149 | `drittel_grenze`, `stimmrecht_lebt_auf`, `kein_mehrstimmrecht`
+-- Modultabelle: §§ 11, 12, 12a AktG, OGH RS0080296, RS0114149 | `vorzugsdrittel12a_grenze`, `stimmrecht_lebt_auf`, `kein_mehrstimmrecht`
 
 namespace AustrianLawLean.AktG.Stimmrecht
 
@@ -150,9 +142,7 @@ def jahr12a (vor : Stand12a) (vorzug zahlung : Nat) : Stand12a :=
   ⟨rest,
     if vor.rueckstand = 0 then .nein
     else if faellig ≤ zahlung then .nein
-    else match vor.stimmrecht with
-      | .nein => .ja
-      | _ => if vor.rueckstand ≤ zahlung then .offen else .ja⟩
+    else .ja⟩
 
 /-- Alle Jahre nacheinander; das Ergebnis enthält den Stand nach jedem Jahr. -/
 def jahre12a : Stand12a → List (Nat × Nat) → List Stand12a
@@ -195,7 +185,7 @@ theorem vorzug_ohne_stimmrecht :
     andereRechte12a ⟨2026, 12, 24⟩ true false = some .besteht ∧ andereRechte12a ⟨2026, 12, 24⟩ true true = some .nichtGeregelt := by decide
 
 /-- § 12a Abs 2 Satz 1: 100 000 von 300 000 gehen, ein Cent mehr nicht. -/
-theorem drittel_grenze :
+theorem vorzugsdrittel12a_grenze :
     vorzugsanteil12a ⟨2026, 12, 24⟩ 10000000 30000000 = some .nichtGeregelt ∧
     vorzugsanteil12a ⟨2026, 12, 24⟩ 10000001 30000000 = some .ausgeschlossen ∧
     vorzugsanteil12a ⟨2026, 12, 24⟩ 1 0 = none := by decide
@@ -207,13 +197,19 @@ theorem stimmrecht_lebt_auf :
     vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 200)] = some [⟨100, .nein⟩, ⟨0, .nein⟩] ∧
     vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150)] = some [⟨100, .nein⟩, ⟨50, .ja⟩] := by decide
 
-/-- § 12a Abs 2: Das Stimmrecht endet mit der Nachzahlung; bei nur teilweiser Deckung offen oder weiter bestehend. -/
+/-- § 12a Abs 2: Das Stimmrecht endet erst, wenn alle Rückstände nachgezahlt sind; solange etwas offen ist, bleibt es. -/
 theorem stimmrecht_endet_mit_nachzahlung :
     vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 100), (100, 200)] = some [⟨100, .nein⟩, ⟨100, .ja⟩, ⟨0, .nein⟩] ∧
-    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 100)] = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨50, .offen⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 60), (100, 140)] = some [⟨40, .nein⟩, ⟨0, .nein⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 60), (100, 120)] = some [⟨40, .nein⟩, ⟨20, .ja⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 100)] = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨50, .ja⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 50), (100, 150)]
+      = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨100, .ja⟩, ⟨50, .ja⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 0), (100, 300)] = some [⟨100, .nein⟩, ⟨200, .ja⟩, ⟨0, .nein⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(0, 0), (100, 0), (0, 0)] = some [⟨0, .nein⟩, ⟨100, .nein⟩, ⟨100, .ja⟩] ∧
     vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 40)] = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨110, .ja⟩] ∧
     vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 50), (100, 60)]
-      = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨100, .offen⟩, ⟨140, .ja⟩] ∧
+      = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨100, .ja⟩, ⟨140, .ja⟩] ∧
     vorzugsStimmrecht12a ⟨2009, 7, 31⟩ [] = none := by decide
 
 /-- § 12a Abs 2: Auch das gesamte Grundkapital als Vorzug ist eine zulässige Eingabe und überschreitet das Drittel. -/

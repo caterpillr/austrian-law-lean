@@ -81,22 +81,26 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`: ‚AktG §17‘ sieben Treffer
 * **Notariatsakt und beglaubigte Vollmacht (`satzung_form`, `vollmacht_weniger_als_gmbh`):** Anders als bei der GmbH verlangt das AktG für den Bevollmächtigten eine öffentlich beglaubigte Vollmacht, aber keine besondere für dieses Geschäft.
 * **Was fehlt in der Satzung (`mindestinhalt_leer`):** § 17 zählt auf, was drin stehen muss. Welche Folge ein Fehlen hat, sagt § 17 nicht (die Prüfung steht bei der Eintragung, § 31).
 * **Veröffentlichung heute in EVI (`pflichtorgan_wechsel`):** Der Gesetzestext nennt noch die Wiener Zeitung; seit 1. Juli 2023 ist es die EVI. Zusätzliche Blätter darf die Satzung bestimmen, sie ersetzen das Pflichtorgan nicht.
-* **Ohne Festsetzung unwirksam (`sondervorteil_ohne_festsetzung`, `sacheinlage_ohne_festsetzung`):** Sondervorteile, Gründungsaufwand, Sacheinlagen und Sachübernahmen müssen in der Satzung stehen; sonst sind die Abkommen gegenüber der Gesellschaft unwirksam. Nach der Eintragung heilt keine Satzungsänderung (`keine_heilung`).
+* **Ohne Festsetzung unwirksam (`sondervorteil_ohne_festsetzung`, `gruendungsaufwand_festsetzung`, `sacheinlage_ohne_festsetzung`):** Sondervorteile, Gründungsaufwand, Sacheinlagen und Sachübernahmen müssen in der Satzung stehen; sonst sind die Abkommen gegenüber der Gesellschaft unwirksam. Beim Gründungsaufwand über dem festgesetzten Betrag ist offen, was mit dem Mehrbetrag geschieht. Nach der Eintragung heilt keine Satzungsänderung (`keine_heilung`).
 * **Dienste sind nie eine Sacheinlage (`dienstleistung_keine_sacheinlage`):** Wer eine unwirksame Sacheinlage vereinbart hat, muss den Ausgabebetrag in Geld zahlen.
 
-**Annahmen:** (1) Beträge in Cent. (2) Der Gründungsaufwand: Liegt der tatsächliche Aufwand über dem festgesetzten Betrag, ist die Folge offen (§ 19 Abs 3 nennt nur das Fehlen der Festsetzung). (3) Die Anordnung des § 18, in der Wiener Zeitung zu veröffentlichen, ist eine bundesgesetzliche; ob das WZEVI-Gesetz auch eine nur in der Satzung angeordnete Veröffentlichung erfasst, ist hier so gelesen, dass die Satzung auf § 18 verweist.
+**Annahmen:** (1) Beträge in Cent. (2) § 18 ordnet das Blatt selbst bundesgesetzlich an, auch für Veröffentlichungen, die die Satzung vorsieht; deshalb gilt auch für diese das WZEVI-Gesetz.
+
+## Spannungen
+
+**Wortlautfragen:** § 19 Abs 3 Satz 1 nennt nur das Fehlen „dieser Festsetzung“. Liegt der Gründungsaufwand über dem festgesetzten Gesamtbetrag, kann man sagen, für den Mehrbetrag fehle eine Festsetzung (dann unwirksam), oder die Festsetzung als solche liege vor (dann trifft Satz 1 nicht). Näher liegt die erste Lesart; `aufwandFolge19` gibt `offen`, weil der Wortlaut den Teilbetrag nicht nennt und dazu keine Entscheidung gefunden wurde.
 
 ## Nicht modelliert
 
-* Die frühen Fassungen dieser Paragraphen (vor 1. August 2009); Folgen der Verletzung der Firma-, Sitz- und Kapitalangaben.
-* Die Rechtsfolge fehlender Angaben in § 16 Abs 2, § 17, § 22 und § 24 (siehe § 31 und § 199 AktG).
+* Die frühen Fassungen dieser Paragraphen (vor 1. August 2009).
+* Die Rechtsfolge fehlender Angaben: Fehlen in der Satzung Firma, Höhe des Grundkapitals oder Gegenstand des Unternehmens, kann auf Nichtigerklärung geklagt werden (§ 216 Abs 1 Z 1, binnen einem Jahr ab Eintragung nach Abs 3); diese Klage ist nicht modelliert. Sonst prüft das Gericht bei der Eintragung (§ 31).
 * Die verdeckte Sacheinlage (Umgehung durch Bareinlage und Rückkauf): nach dem Gesetzeswortlaut nicht eigens geregelt.
 * @nicht-modelliert p18/t1/satz2: Bloße Erlaubnis, weitere Bekanntmachungsblätter zu bestimmen; sie ändern das Pflichtorgan nach Satz 1 nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 16, 17, 18, 19, 20, 21, 22, 23, 24 AktG, OGH RS0054821, RS0114152, RS0118302 | `satzung_form`, `keine_heilung`, `dienstleistung_keine_sacheinlage`
+-- Modultabelle: §§ 16, 17, 18, 19, 20, 21, 22, 23, 24 AktG, OGH RS0054821, RS0114152, RS0118302 | `satzung_form`, `keine_heilung`, `dienstleistung_keine_sacheinlage`, `gruendungsaufwand_festsetzung`
 
 namespace AustrianLawLean.AktG.Satzung
 
@@ -254,13 +258,25 @@ def pflichtmedium18 (tag : Datum) (veroeffentlichungAngeordnet : Bool) : Option 
 def sondervorteilUnwirksam19 (tag : Datum) (festgesetzt berechtigterBezeichnet : Bool) : Option Ausgang :=
   seit fassung2009 tag (folgeWenn (Wertung.ofBool (!(festgesetzt && berechtigterBezeichnet))))
 
-/-- **§ 19 Abs 2:** Der Gründungsaufwand (Entschädigung oder Belohnung für Gründung oder Vorbereitung zu Lasten der Gesellschaft) ist gesondert als
-    Gesamtbetrag festzusetzen. Deckt die Festsetzung den Aufwand? Ohne Festsetzung `nein`, bis zum festgesetzten Betrag `ja`, darüber `offen`.
-    * @key p19/abs2 -/
-def aufwandGedeckt19 (tag : Datum) (festgesetzterGesamtbetrag : Option Nat) (aufwand : Nat) : Option Wertung :=
-  seit fassung2009 tag (match festgesetzterGesamtbetrag with
-    | none => .nein
-    | some b => if aufwand ≤ b then .ja else .offen)
+/-- Der Gründungsaufwand, nach der Festsetzung geteilt. -/
+structure AufwandFolge19 where
+  /-- Vom festgesetzten Gesamtbetrag gedeckter Teil (Cent); ihn trifft Abs 3 Satz 1 nicht. -/
+  festgesetzterTeil : Nat
+  /-- Nicht gedeckter Teil (Cent). -/
+  mehrbetrag : Nat
+  /-- Sind die Abkommen über den `mehrbetrag` der Gesellschaft gegenüber unwirksam? (`besteht`: unwirksam). -/
+  unwirksam : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 19 Abs 2 und 3 Satz 1:** Der Gründungsaufwand (Entschädigung oder Belohnung für Gründung oder Vorbereitung zu Lasten der Gesellschaft) ist
+    gesondert als Gesamtbetrag festzusetzen. Ohne Festsetzung sind die Abkommen unwirksam; über der Festsetzung ist die Folge für den Mehrbetrag offen.
+    * @key p19/abs2
+    * @key p19/abs3/satz1 -/
+def aufwandFolge19 (tag : Datum) (festgesetzterGesamtbetrag : Option Nat) (aufwand : Nat) : Option AufwandFolge19 :=
+  seit fassung2009 tag (
+    let gedeckt := min aufwand (festgesetzterGesamtbetrag.getD 0)
+    let mehr := aufwand - gedeckt
+    ⟨gedeckt, mehr, if mehr = 0 then .nichtGeregelt else if festgesetzterGesamtbetrag.isNone then .besteht else .offen⟩)
 
 /-- **§ 19 Abs 3 Satz 2 und § 20 Abs 3 Satz 4:** Nach der Eintragung kann die Unwirksamkeit nicht durch Satzungsänderung geheilt werden. Eine
     gemeinsame Regel für beide Sätze.
@@ -328,10 +344,11 @@ def sacheinlageUnwirksam20 (tag : Datum) (festgesetzt : Bool) : Option Ausgang :
 def satzungBleibtGueltig20 (tag : Datum) (eingetragen : Bool) : Option Ausgang :=
   seit fassung2009 tag (folgeWenn (Wertung.ofBool eingetragen))
 
-/-- **§ 20 Abs 3 Satz 3:** Bei unwirksamer Vereinbarung einer Sacheinlage bleibt der Aktionär verpflichtet, den Ausgabebetrag einzuzahlen.
+/-- **§ 20 Abs 3 Satz 3:** Bei unwirksamer Vereinbarung einer Sacheinlage (ohne Festsetzung, Satz 1) bleibt der Aktionär verpflichtet, den
+    Ausgabebetrag einzuzahlen. Bei einer Sachübernahme ordnet der Satz das nicht an.
     * @key p20/abs3/satz3 -/
-def bareinzahlungBleibt20 (tag : Datum) (vereinbarungUnwirksam : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool vereinbarungUnwirksam))
+def bareinzahlungBleibt20 (tag : Datum) (art : Art20) (festgesetzt : Bool) : Option Ausgang :=
+  seit fassung2009 tag (folgeWenn (Wertung.ofBool (decide (art = .sacheinlage) && !festgesetzt)))
 
 /-! ## Errichtung (§§ 21, 22), erste Organe (§ 23), Gründungsbericht (§ 24) -/
 
@@ -341,11 +358,12 @@ def errichtet21 (tag : Datum) (aktienGesamt vonGruendernUebernommen : Nat) : Opt
   if aktienGesamt = 0 ∨ aktienGesamt < vonGruendernUebernommen then none
   else seit fassung2009 tag (folgeWenn (Wertung.ofBool (decide (vonGruendernUebernommen = aktienGesamt))))
 
-/-- **§ 22 Satz 1:** Übernehmen die Gründer nachträglich Aktien, die sie bei der Feststellung der Satzung noch nicht übernommen haben, braucht es
-    notarielle Beurkundung.
+/-- **§ 22 Satz 1:** Übernehmen die Gründer Aktien, die sie bei der Feststellung der Satzung noch nicht übernommen haben, braucht es notarielle
+    Beurkundung (`ausgeschlossen`: ohne Beurkundung). Für andere Übernehmer und für bei der Feststellung übernommene Aktien sagt der Satz nichts.
     * @key p22/t1/satz1 -/
-def beurkundungNoetig22 (tag : Datum) (nachtraeglicheUebernahmeDurchGruender : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool nachtraeglicheUebernahmeDurchGruender))
+def beurkundungErfuellt22 (tag : Datum) (gruender beiFeststellungNochNichtUebernommen notariellBeurkundet : Bool) : Option Ausgang :=
+  seit fassung2009 tag (if gruender && beiFeststellungNochNichtUebernommen then notwendigeBedingung (Wertung.ofBool notariellBeurkundet)
+    else .nichtGeregelt)
 
 /-- **§ 22 Satz 2:** Was in dieser Urkunde je Beteiligtem fehlt (ohne die Namen, die der Satz nicht verlangt).
     * @key p22/t1/satz2 -/
@@ -467,9 +485,16 @@ theorem pflichtorgan_wechsel :
 /-- § 19: Ohne Festsetzung oder ohne Bezeichnung des Berechtigten unwirksam. -/
 theorem sondervorteil_ohne_festsetzung :
     sondervorteilUnwirksam19 ⟨2026, 12, 24⟩ false true = some .besteht ∧ sondervorteilUnwirksam19 ⟨2026, 12, 24⟩ true false = some .besteht ∧
-    sondervorteilUnwirksam19 ⟨2026, 12, 24⟩ true true = some .nichtGeregelt ∧
-    aufwandGedeckt19 ⟨2026, 12, 24⟩ none 1 = some .nein ∧ aufwandGedeckt19 ⟨2026, 12, 24⟩ (some 100) 100 = some .ja ∧
-    aufwandGedeckt19 ⟨2026, 12, 24⟩ (some 100) 101 = some .offen := by decide
+    sondervorteilUnwirksam19 ⟨2026, 12, 24⟩ true true = some .nichtGeregelt := by decide
+
+/-- § 19 Abs 2 und 3: Ohne Festsetzung unwirksam, bis zum festgesetzten Betrag nicht, der Mehrbetrag offen; ohne Aufwand nichts. -/
+theorem gruendungsaufwand_festsetzung :
+    aufwandFolge19 ⟨2026, 12, 24⟩ none 1 = some ⟨0, 1, .besteht⟩ ∧
+    aufwandFolge19 ⟨2026, 12, 24⟩ none 0 = some ⟨0, 0, .nichtGeregelt⟩ ∧
+    aufwandFolge19 ⟨2026, 12, 24⟩ (some 100) 100 = some ⟨100, 0, .nichtGeregelt⟩ ∧
+    aufwandFolge19 ⟨2026, 12, 24⟩ (some 100) 101 = some ⟨100, 1, .offen⟩ ∧
+    aufwandFolge19 ⟨2026, 12, 24⟩ (some 100) 30 = some ⟨30, 0, .nichtGeregelt⟩ ∧
+    aufwandFolge19 ⟨2009, 7, 31⟩ (some 100) 30 = none := by decide
 
 /-- § 19 Abs 3 Satz 2, § 20 Abs 3 Satz 4: Nach der Eintragung keine Heilung. -/
 theorem keine_heilung :
@@ -485,7 +510,8 @@ theorem sacheinlage_ohne_festsetzung :
     fehlendeFestsetzung20 ⟨2026, 12, 24⟩ .sacheinlage ⟨true, true, false, true⟩ = some [.aktien] ∧
     fehlendeFestsetzung20 ⟨2026, 12, 24⟩ .sachuebernahme ⟨false, false, true, false⟩ = some [.gegenstand, .veraeusserer, .verguetung] ∧
     sacheinlageUnwirksam20 ⟨2026, 12, 24⟩ false = some .besteht ∧ sacheinlageUnwirksam20 ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧
-    bareinzahlungBleibt20 ⟨2026, 12, 24⟩ true = some .besteht ∧ bareinzahlungBleibt20 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
+    bareinzahlungBleibt20 ⟨2026, 12, 24⟩ .sacheinlage false = some .besteht ∧ bareinzahlungBleibt20 ⟨2026, 12, 24⟩ .sacheinlage true = some .nichtGeregelt ∧
+    bareinzahlungBleibt20 ⟨2026, 12, 24⟩ .sachuebernahme false = some .nichtGeregelt ∧
     satzungBleibtGueltig20 ⟨2026, 12, 24⟩ true = some .besteht ∧ satzungBleibtGueltig20 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
     sacheinlageTauglich20 ⟨2026, 12, 24⟩ false .nein = some .ausgeschlossen ∧
     sacheinlageTauglich20 ⟨2026, 12, 24⟩ false .offen = some .offen ∧
@@ -495,7 +521,8 @@ theorem sacheinlage_ohne_festsetzung :
 theorem errichtung_und_organe :
     errichtet21 ⟨2026, 12, 24⟩ 100 100 = some .besteht ∧ errichtet21 ⟨2026, 12, 24⟩ 100 99 = some .nichtGeregelt ∧
     errichtet21 ⟨2026, 12, 24⟩ 0 0 = none ∧ errichtet21 ⟨2026, 12, 24⟩ 100 101 = none ∧
-    beurkundungNoetig22 ⟨2026, 12, 24⟩ true = some .besteht ∧ beurkundungNoetig22 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
+    beurkundungErfuellt22 ⟨2026, 12, 24⟩ true true false = some .ausgeschlossen ∧ beurkundungErfuellt22 ⟨2026, 12, 24⟩ true true true = some .nichtGeregelt ∧
+    beurkundungErfuellt22 ⟨2026, 12, 24⟩ false true false = some .nichtGeregelt ∧ beurkundungErfuellt22 ⟨2026, 12, 24⟩ true false false = some .nichtGeregelt ∧
     besteller23 ⟨2026, 12, 24⟩ .vorstand = some .aufsichtsrat ∧ besteller23 ⟨2026, 12, 24⟩ .abschlusspruefer = some .gruender ∧
     beurkundungDerBestellung23 ⟨2026, 12, 24⟩ .aufsichtsrat = some .besteht ∧
     beurkundungDerBestellung23 ⟨2026, 12, 24⟩ .vorstand = some .nichtGeregelt := by decide

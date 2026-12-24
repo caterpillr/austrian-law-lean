@@ -1,7 +1,7 @@
 import AustrianLawLean.AktG.FormKonzern
 
 /-!
-# Aktiengesellschaft: Namens- und Inhaberaktien und die Depotbestätigung (§§ 9, 10, 10a AktG)
+# Aktiengesellschaft: Namens- und Inhaberaktien, alte Aktienurkunden und die Depotbestätigung (§§ 9, 10, 10a, 262 Abs 28 und 33 AktG)
 
 Eine **Namensaktie** lautet auf eine bestimmte Person; eine **Inhaberaktie** gehört dem, der sie innehat. Inhaberaktien werden in einer
 **Sammelurkunde** (eine Urkunde für viele Aktien) bei der Wertpapiersammelbank hinterlegt. Die **Depotbestätigung** ist die Bescheinigung der
@@ -9,10 +9,10 @@ depotführenden Bank oder Wertpapierfirma, dass jemand Aktien in seinem Depot ha
 
 Das Modul erfasst die Regel ‚Namensaktien, außer § 10 Abs 1‘, die Angabe der Teilleistungen, den Ausschluss der Verbriefung (§ 9), wann Aktien auf
 Inhaber lauten dürfen, die Sammelurkunde und die Zeit vor und nach der Börsenotierung (§ 10) sowie Aussteller, Inhalt, Alter, Form und Sprache der
-Depotbestätigung (§ 10a). Jede Funktion bekommt den Tag, für den sie antworten soll; vor Beginn der gelesenen Fassung ist die Antwort `none`.
+Depotbestätigung (§ 10a) und aus dem Übergangsrecht, was mit alten Inhaberaktien und Zwischenscheinen geschah (§ 262 Abs 28 und 33). Jede Funktion bekommt den Tag, für den sie antworten soll; vor Beginn der gelesenen Fassung ist die Antwort `none`.
 Beim Aussteller ist auch die Fassung von 2014 bis 29. Juni 2026 gerechnet (sie nennt keine Wertpapierfirma).
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 9 (`NOR40130126`), § 10 (`NOR40208814`), § 10a (`NOR40277157`), § 10a (`NOR40130128`). Die erste Nummer des § 10a gilt seit 30. Juni 2026, die zweite von 1. Jänner 2014 bis 29. Juni 2026.
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 9 (`NOR40130126`), § 10 (`NOR40208814`), § 10a (`NOR40277157`), § 10a (`NOR40130128`), § 262 (`NOR40279674`). Die erste Nummer des § 10a gilt seit 30. Juni 2026, die zweite von 1. Jänner 2014 bis 29. Juni 2026.
 
 Zitate:
 * **§ 9 AktG:**
@@ -45,17 +45,22 @@ Zitate:
   * § 10a Abs 4 Satz 1: „Die Gesellschaft muss Depotbestätigungen in deutscher Sprache und, wenn sie börsenotiert ist, auch in englischer Sprache entgegennehmen.“
   * § 10a Abs 4 Satz 2: „In der Satzung oder in der Einberufung können weitere Sprachen vorgesehen werden.“
 
+* **§ 262 AktG (Übergangsrecht):**
+  * § 262 Abs 28 Satz 1: „Ab 1. Jänner 2014 sind Gesellschaften mit Inhaberaktien zur Befolgung des § 10 Abs. 2 zweiter und dritter Satz verpflichtet.“
+  * § 262 Abs 28 Satz 2: „Ab diesem Zeitpunkt gelten auf Inhaber lautende Aktien, die die Voraussetzungen des § 10 Abs. 1 und 2 nicht erfüllen, sowie Zwischenscheine als Namensaktien; auf Verlangen eines Aktionärs hat ihm die Gesellschaft im Austausch gegen seine Inhaberaktie oder seinen Zwischenschein eine Namensaktie auszustellen.“
+  * § 262 Abs 33: „Ausgegebene Urkunden über Inhaberaktien oder Zwischenscheine, die aufgrund des Gesellschaftsrechts-Änderungsgesetzes 2011, BGBl. I Nr. 53/2011, oder wegen des genannten Bundesgesetzes beschlossener Änderungen der Satzung unzulässig geworden sind, gelten mit Ablauf des 30. September 2014 als gemäß § 67 für kraftlos erklärt.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen (24. Dezember 2026): `--gericht Justiz` ‚AktG §9‘ und ‚AktG §10a‘ keine Rechtssätze, ‚AktG §10‘ zehn (die meisten zum AktG 1965 und zu nicht wirksam
+Abfragen (24. Dezember 2026): `--gericht Justiz` ‚AktG §9‘ und ‚AktG §10a‘ keine Rechtssätze, ‚AktG §10‘ zehn (die meisten zu einer früheren Fassung und zu nicht wirksam
 verbrieften Anteilsrechten); Suche ‚Inhaberaktie‘ kein Rechtssatz, ‚Depotbestätigung‘ keine Rechtssätze und sechs Entscheidungstexte; VwGH und VfGH
 zu § 10a keine Treffer.
 
 * **OLG Wien 33R183/23h** (Entscheidungstext, zum Übernahmeverfahren): »Die Depotbestätigung nach § 10a AktG begründet eine widerlegliche Vermutung der Aktionärsstellung«.
   Die Entscheidung stützt sich dafür auf die Literatur. Das Modell prüft nur Aussteller, Inhalt, Alter, Form und Sprache; ob die Vermutung widerlegt ist, ist Beweisfrage.
-* **OGH RS0010517** (6Ob519/82, `ECLI:AT:OGH0002:1982:RS0010517`), zum AktG 1965: »Wenn die Anteilsrechte aktienrechtlich verbrieft nicht wirksam sind, bedarf es zur Übertragung der Gesellschafterstellung des Treuhänders auf den Treugeber keines förmlichen Rechtsaktes; eine solche Übertragung kann auch schlüssig erfolgen.«
+* **OGH RS0010517** (6Ob519/82, `ECLI:AT:OGH0002:1982:RS0010517`), zu einer früheren Fassung: »Wenn die Anteilsrechte aktienrechtlich verbrieft nicht wirksam sind, bedarf es zur Übertragung der Gesellschafterstellung des Treuhänders auf den Treugeber keines förmlichen Rechtsaktes; eine solche Übertragung kann auch schlüssig erfolgen.«
   Die Übertragung von Aktien ist nicht Gegenstand des Moduls.
 
 ## Befunde
@@ -64,22 +69,34 @@ zu § 10a keine Treffer.
 * **Inhaberaktien erst nach voller Zahlung (`inhaberaktie_nur_voll_eingezahlt`):** und sie werden in Sammelurkunden bei der Wertpapiersammelbank hinterlegt.
 * **Vor der Börse und ab einem Jahr danach wie Namensaktien (`namensregeln_grenztage`):** Am Tag der Zulassung und bis einschließlich dem Jahrestag der Beendigung gilt das nicht; ab dem Tag danach wieder. Der Jahrestag wird nicht wegen Wochenende oder Feiertag verschoben.
 * **Verbriefung abschaffen braucht mehr als die Mehrheit (`verbriefung_ausschluss`):** Zur Dreiviertelmehrheit (§ 146) kommt die Zustimmung jedes Aktionärs, dem nicht einmal ein Anspruch auf eine Sammelurkunde bleibt, außer die Aktien sind börsennotiert.
+* **Alte Inhaberaktien sind seit 2014 Namensaktien (`alte_inhaberaktie_grenztage`):** Wer nicht (mehr) Inhaberaktien halten durfte, verliert die Beteiligung nicht; auf Verlangen gibt es eine Namensaktie im Austausch.
+* **Die alten Papiere gelten seit 1. Oktober 2014 als kraftlos (`alte_urkunden_kraftlos`):** soweit sie wegen der Novelle 2011 unzulässig geworden sind.
 * **Depotbestätigung höchstens sieben Tage alt (`sieben_tage`):** Genau sieben Tage sind noch zulässig. Die Satzung darf nur kürzen, und nur wenn sie zugleich die Annahme über das gesicherte Bankennetz vorsieht. Das gilt nur, wenn damit die heutige Aktionärseigenschaft bewiesen werden soll.
 * **Seit 30. Juni 2026 auch Wertpapierfirmen (`aussteller_fassungen`):** aus dem Europäischen Wirtschaftsraum.
+
+## Spannungen
+
+**Wortlautfragen:** § 262 Abs 28 nennt für den Umtauschanspruch (`umtauschAnspruch262`) kein Ende. Ob der Anspruch nach der Kraftloserklärung der alten Urkunden (Abs 33) noch „im Austausch gegen“ das Papier zu erfüllen ist oder auf andere Weise nachzuweisen ist, sagt der Text nicht; das Modell lässt den Anspruch bestehen und prüft den Nachweis nicht.
 
 **Annahmen:** (1) Die Sätze zur Zeit vor und nach der Börsenotierung sind auf einen einzigen Zeitraum der Notierung angewendet. (2) „Nicht älter als sieben Tage“ rechnet die Tage zwischen Ausstellung und Vorlage. (3) Der Aussteller ist der depotführende.
 
 ## Nicht modelliert
 
 * Die früheren Fassungen: § 9 vor 1. August 2011, § 10 vor 1. Jänner 2019 (dazwischen andere Regeln), § 10a vor 1. Jänner 2014.
-* Das Übergangsrecht: Seit 1. Jänner 2014 gelten Inhaberaktien, die § 10 Abs 1 und 2 nicht entsprechen, nach dem Übergangsrecht als Namensaktien. Das Modell rechnet das nicht.
+* Das übrige Übergangsrecht des § 262 (nur die Abs 28 und 33 sind hier gerechnet); die Kraftloserklärung nach § 67 selbst.
+* @nicht-modelliert p262/abs1-2: Übrige Inkrafttretens- und Übergangsregeln des § 262, die andere Teile des Gesetzes betreffen; hier sind nur Abs 28 und 33 gerechnet, der Rest ist noch nicht modelliert.
+* @nicht-modelliert p262/abs5-27: Übrige Inkrafttretens- und Übergangsregeln des § 262, die andere Teile des Gesetzes betreffen; hier sind nur Abs 28 und 33 gerechnet, der Rest ist noch nicht modelliert.
+* @nicht-modelliert p262/abs29: Übrige Inkrafttretens- und Übergangsregeln des § 262, die andere Teile des Gesetzes betreffen; hier sind nur Abs 28 und 33 gerechnet, der Rest ist noch nicht modelliert.
+* @nicht-modelliert p262/abs31-32: Übrige Inkrafttretens- und Übergangsregeln des § 262, die andere Teile des Gesetzes betreffen; hier sind nur Abs 28 und 33 gerechnet, der Rest ist noch nicht modelliert.
+* @nicht-modelliert p262/abs34-49: Übrige Inkrafttretens- und Übergangsregeln des § 262, die andere Teile des Gesetzes betreffen; hier sind nur Abs 28 und 33 gerechnet, der Rest ist noch nicht modelliert.
+* @nicht-modelliert p262/abs28/satz1: Pflicht zur Befolgung der Sammelurkunden-Regeln ab 2014 ohne eigene Bedingung; der Inhalt ist `sammelurkundenPflichtErfuellt10`.
 * Die Nachweisstichtag-Regel des § 111 AktG für börsennotierte Gesellschaften.
 * @nicht-modelliert p9/abs3/satz1: Bloße Erlaubnis („kann … ausgeschlossen oder eingeschränkt werden“); die Voraussetzungen einer Änderung stehen in Satz 2 (`aenderungVerbriefung9`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 10, 10a AktG, OLG Wien 33R183/23h | `inhaberaktie_nur_voll_eingezahlt`, `namensregeln_grenztage`, `sieben_tage`
+-- Modultabelle: §§ 9, 10, 10a, 262 AktG, OLG Wien 33R183/23h | `inhaberaktie_nur_voll_eingezahlt`, `namensregeln_grenztage`, `sieben_tage`, `alte_inhaberaktie_grenztage`
 
 namespace AustrianLawLean.AktG.Inhaberaktien
 
@@ -97,6 +114,12 @@ def fassung10aAlt : Datum := ⟨2014, 1, 1⟩
 
 /-- Beginn der geltenden Fassung des § 10a. -/
 def fassung10aNeu : Datum := ⟨2026, 6, 30⟩
+
+/-- Ab diesem Tag gelten die Folgen des § 262 Abs 28 (Umtausch, Namensaktien). -/
+def beginnUebergang262 : Datum := ⟨2014, 1, 1⟩
+
+/-- Letzter Tag vor der Kraftloserklärung nach § 262 Abs 33 („mit Ablauf des 30. September 2014“). -/
+def ablaufKraftlos262 : Datum := ⟨2014, 9, 30⟩
 
 /-! ## Namensaktien (§ 9) -/
 
@@ -144,10 +167,10 @@ def ausgabeInhaberaktie10 (tag : Datum) (zulaessig : Wertung) (voll : Bool) : Op
   seit fassung10 tag (notwendigeBedingung (Wertung.und zulaessig (Wertung.ofBool voll)))
 
 /-- **§ 10 Abs 2 Satz 2:** Inhaberaktien sind in einer oder mehreren Sammelurkunden zu verbriefen und bei einer Wertpapiersammelbank (§ 1 Abs 3
-    Depotgesetz) zu hinterlegen. Gibt an, ob beides erfüllt ist.
+    Depotgesetz) zu hinterlegen. Beides ist bei Inhaberaktien nötig; für Namensaktien sagt der Satz nichts.
     * @key p10/abs2/satz2 -/
-def sammelurkundenPflichtErfuellt10 (tag : Datum) (inSammelurkunden beiSammelbankHinterlegt : Bool) : Option Bool :=
-  seit fassung10 tag (inSammelurkunden && beiSammelbankHinterlegt)
+def sammelurkundenPflichtErfuellt10 (tag : Datum) (inhaberaktie inSammelurkunden beiSammelbankHinterlegt : Bool) : Option Ausgang :=
+  seit fassung10 tag (if inhaberaktie then notwendigeBedingung (Wertung.ofBool (inSammelurkunden && beiSammelbankHinterlegt)) else .nichtGeregelt)
 
 /-- **§ 10 Abs 3:** Vor der Zulassung oder MTF-Einbeziehung und nach Ablauf eines Jahres nach deren Beendigung sind auf Inhaberaktien die Vorschriften
     über Namensaktien sinngemäß anzuwenden. `beginn` ist der Tag der Zulassung (`none`: nie zugelassen), `ende` der Tag der Beendigung (`none`:
@@ -164,11 +187,36 @@ def namensregelnAufInhaberaktien10 (tag : Datum) (beginn ende : Option Datum) : 
       else some (if Datum.lt tag b || Datum.lt (Datum.plusJahre e 1) tag then .besteht else .nichtGeregelt)
     : Option Ausgang).bind (fun a => seit fassung10 tag a)
 
-/-- **§ 10 Abs 4:** Wenn die Satzung es bestimmt, sind auf Verlangen Inhaberaktien in Namensaktien und, in den Fällen des Abs 1, Namensaktien in
-    Inhaberaktien umzuwandeln. `inhaberaktie`: ob das Verlangen eine Inhaberaktie betrifft.
+/-- **§ 10 Abs 4 mit Abs 2 Satz 1:** Wenn die Satzung es bestimmt, sind auf Verlangen Inhaberaktien in Namensaktien und, in den Fällen des Abs 1,
+    Namensaktien in Inhaberaktien umzuwandeln. Inhaberaktien gibt es erst nach voller Leistung (`voll`), sonst ist die Umwandlung in eine solche
+    ausgeschlossen. `inhaberaktie`: ob das Verlangen eine Inhaberaktie betrifft.
     * @key p10/abs4 -/
-def umwandlungAufVerlangen10 (tag : Datum) (satzungBestimmt verlangt inhaberaktie : Bool) (inhaberZulaessig : Wertung) : Option Ausgang :=
-  seit fassung10 tag (if satzungBestimmt && verlangt then (if inhaberaktie then .besteht else folgeWenn inhaberZulaessig) else .nichtGeregelt)
+def umwandlungAufVerlangen10 (tag : Datum) (satzungBestimmt verlangt inhaberaktie : Bool) (inhaberZulaessig : Wertung) (voll : Bool) : Option Ausgang :=
+  seit fassung10 tag (if satzungBestimmt && verlangt then
+    (if inhaberaktie then .besteht else if voll then folgeWenn inhaberZulaessig else .ausgeschlossen)
+    else .nichtGeregelt)
+
+/-! ## Alte Inhaberaktien (§ 262 Abs 28 und 33) -/
+
+/-- **§ 262 Abs 28 Satz 2 Halbsatz 1:** Ab 1. Jänner 2014 gelten Inhaberaktien, die § 10 Abs 1 und 2 nicht erfüllen, und alle Zwischenscheine als
+    Namensaktien. `erfuellt10` ist, ob § 10 Abs 1 und 2 erfüllt sind.
+    * @key p262/abs28/satz2 -/
+def giltAlsNamensaktie262 (tag : Datum) (zwischenschein inhaberaktie : Bool) (erfuellt10 : Wertung) : Option Ausgang :=
+  seit beginnUebergang262 tag (folgeWenn (Wertung.oder (Wertung.ofBool zwischenschein)
+    (Wertung.und (Wertung.ofBool inhaberaktie) (Wertung.nicht erfuellt10))))
+
+/-- **§ 262 Abs 28 Satz 2 Halbsatz 2:** Verlangt der Aktionär es, muss die Gesellschaft im Austausch gegen die Inhaberaktie oder den Zwischenschein,
+    die als Namensaktie gelten, eine Namensaktie ausstellen.
+    * @key p262/abs28/satz2 -/
+def umtauschAnspruch262 (tag : Datum) (verlangt zwischenschein inhaberaktie : Bool) (erfuellt10 : Wertung) : Option Ausgang :=
+  seit beginnUebergang262 tag (folgeWenn (Wertung.und (Wertung.ofBool verlangt) (Wertung.oder (Wertung.ofBool zwischenschein)
+    (Wertung.und (Wertung.ofBool inhaberaktie) (Wertung.nicht erfuellt10)))))
+
+/-- **§ 262 Abs 33:** Ausgegebene Urkunden über Inhaberaktien oder Zwischenscheine, die wegen der Novelle 2011 oder der deshalb beschlossenen
+    Satzungsänderungen unzulässig geworden sind, gelten mit Ablauf des 30. September 2014 als kraftlos (`besteht`: kraftlos, also ab 1. Oktober 2014).
+    * @key p262/abs33 -/
+def urkundeKraftlos262 (tag : Datum) (unzulaessigGeworden : Wertung) : Option Ausgang :=
+  seit beginnUebergang262 tag (if Datum.lt ablaufKraftlos262 tag then folgeWenn unzulaessigGeworden else .nichtGeregelt)
 
 /-! ## Depotbestätigung (§ 10a) -/
 
@@ -381,7 +429,7 @@ theorem aussteller_fassungen :
     ausstellerZulaessig10a ⟨2013, 12, 31⟩ (.kreditinstitut .ewr) = none := by decide
 
 /-- § 10a Abs 2: Eine juristische Person ohne Registerführung braucht keine Registerangabe. -/
-theorem angaben_beispiele :
+theorem depotangaben10a_beispiele :
     fehlendeAngaben10a ⟨2026, 12, 24⟩ (.juristisch false) false false ⟨true, true, false, false, true, true, false, false, true⟩ = some [] ∧
     fehlendeAngaben10a ⟨2026, 12, 24⟩ (.juristisch true) true true ⟨true, true, false, false, true, true, false, false, true⟩
       = some [.registerUndNummer, .nennbetrag, .gattung] ∧
@@ -389,13 +437,18 @@ theorem angaben_beispiele :
       = some [.aussteller, .aktionaer, .geburtsdatum, .depot, .anzahl, .zeitpunkt] := by decide
 
 /-- § 9 Abs 2, § 10 Abs 2 und 4, § 10a Abs 3 und 4: Beispiele. -/
-theorem weitere_beispiele :
+theorem inhaberaktien_beispiele :
     teilleistungenAngeben9 ⟨2026, 12, 24⟩ true true = some .besteht ∧ teilleistungenAngeben9 ⟨2026, 12, 24⟩ true false = some .nichtGeregelt ∧
-    sammelurkundenPflichtErfuellt10 ⟨2026, 12, 24⟩ true false = some false ∧ sammelurkundenPflichtErfuellt10 ⟨2026, 12, 24⟩ true true = some true ∧
-    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true true .nein = some .besteht ∧
-    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true false .ja = some .besteht ∧
-    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true false .nein = some .nichtGeregelt ∧
-    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ false true true .ja = some .nichtGeregelt ∧
+    sammelurkundenPflichtErfuellt10 ⟨2026, 12, 24⟩ true true false = some .ausgeschlossen ∧
+    sammelurkundenPflichtErfuellt10 ⟨2026, 12, 24⟩ true false true = some .ausgeschlossen ∧
+    sammelurkundenPflichtErfuellt10 ⟨2026, 12, 24⟩ true true true = some .nichtGeregelt ∧
+    sammelurkundenPflichtErfuellt10 ⟨2026, 12, 24⟩ false false false = some .nichtGeregelt ∧
+    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true true .nein false = some .besteht ∧
+    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true false .ja true = some .besteht ∧
+    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true false .ja false = some .ausgeschlossen ∧
+    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true true false .nein true = some .nichtGeregelt ∧
+    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ false true true .ja true = some .nichtGeregelt ∧
+    umwandlungAufVerlangen10 ⟨2026, 12, 24⟩ true false false .ja true = some .nichtGeregelt ∧
     formDerDepotbestaetigung10a ⟨2026, 12, 24⟩ false true false = some .ausgeschlossen ∧
     formDerDepotbestaetigung10a ⟨2026, 12, 24⟩ false true true = some .nichtGeregelt ∧
     formDerDepotbestaetigung10a ⟨2026, 12, 24⟩ true false false = some .nichtGeregelt ∧
@@ -411,12 +464,12 @@ theorem stichtage_und_grenzen :
     inhaberaktieZulaessig10 ⟨2018, 12, 31⟩ .ja false false false = none ∧
     ausgabeInhaberaktie10 ⟨2019, 1, 1⟩ .ja true ≠ none ∧
     ausgabeInhaberaktie10 ⟨2018, 12, 31⟩ .ja true = none ∧
-    sammelurkundenPflichtErfuellt10 ⟨2019, 1, 1⟩ true true ≠ none ∧
-    sammelurkundenPflichtErfuellt10 ⟨2018, 12, 31⟩ true true = none ∧
+    sammelurkundenPflichtErfuellt10 ⟨2019, 1, 1⟩ true true true ≠ none ∧
+    sammelurkundenPflichtErfuellt10 ⟨2018, 12, 31⟩ true true true = none ∧
     namensregelnAufInhaberaktien10 ⟨2019, 1, 1⟩ none none ≠ none ∧
     namensregelnAufInhaberaktien10 ⟨2018, 12, 31⟩ none none = none ∧
-    umwandlungAufVerlangen10 ⟨2019, 1, 1⟩ true true true .ja ≠ none ∧
-    umwandlungAufVerlangen10 ⟨2018, 12, 31⟩ true true true .ja = none ∧
+    umwandlungAufVerlangen10 ⟨2019, 1, 1⟩ true true true .ja true ≠ none ∧
+    umwandlungAufVerlangen10 ⟨2018, 12, 31⟩ true true true .ja true = none ∧
     ausstellerZulaessig10a ⟨2014, 1, 1⟩ (.kreditinstitut .ewr) ≠ none ∧
     ausstellerZulaessig10a ⟨2013, 12, 31⟩ (.kreditinstitut .ewr) = none ∧
     fehlendeAngaben10a ⟨2014, 1, 1⟩ .natuerlich false false ⟨true, true, true, true, true, true, true, true, true⟩ ≠ none ∧
@@ -437,5 +490,35 @@ theorem stichtage_und_grenzen :
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩ true (some 7) true = some .nichtGeregelt ∧
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 1⟩ ⟨2026, 12, 8⟩ true (some 3) false = some .nichtGeregelt ∧
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 1⟩ ⟨2026, 12, 9⟩ true (some 3) false = some .ausgeschlossen := by decide +kernel
+
+/-- § 10 Abs 4 und Abs 2 Satz 1 widersprechen einander nie: Wo die Ausgabe als Inhaberaktie ausgeschlossen ist, kommt keine Umwandlung in eine solche
+    heraus. -/
+theorem umwandlung_und_ausgabe (tag : Datum) (w : Wertung) (voll : Bool) :
+    ¬ (umwandlungAufVerlangen10 tag true true false w voll = some .besteht ∧ ausgabeInhaberaktie10 tag w voll = some .ausgeschlossen) := by
+  unfold umwandlungAufVerlangen10 ausgabeInhaberaktie10 AustrianLawLean.AktG.GruenderFirma.seit
+  cases Datum.lt tag fassung10 <;> cases w <;> cases voll <;> decide
+
+/-- § 262 Abs 28: Grenztage 31. Dezember 2013 und 1. Jänner 2014; eine zulässige Inhaberaktie bleibt eine, ein Zwischenschein gilt immer als Namensaktie. -/
+theorem alte_inhaberaktie_grenztage :
+    giltAlsNamensaktie262 ⟨2013, 12, 31⟩ false true .nein = none ∧
+    giltAlsNamensaktie262 ⟨2014, 1, 1⟩ false true .nein = some .besteht ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 24⟩ false true .ja = some .nichtGeregelt ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 24⟩ false true .offen = some .offen ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 24⟩ true false .ja = some .besteht ∧
+    giltAlsNamensaktie262 ⟨2026, 12, 24⟩ false false .nein = some .nichtGeregelt ∧
+    umtauschAnspruch262 ⟨2013, 12, 31⟩ true false true .nein = none ∧
+    umtauschAnspruch262 ⟨2014, 1, 1⟩ true false true .nein = some .besteht ∧
+    umtauschAnspruch262 ⟨2026, 12, 24⟩ false false true .nein = some .nichtGeregelt ∧
+    umtauschAnspruch262 ⟨2026, 12, 24⟩ true true false .ja = some .besteht ∧
+    umtauschAnspruch262 ⟨2026, 12, 24⟩ true false true .ja = some .nichtGeregelt := by decide +kernel
+
+/-- § 262 Abs 33: Grenztage 30. September und 1. Oktober 2014. -/
+theorem alte_urkunden_kraftlos :
+    urkundeKraftlos262 ⟨2014, 9, 30⟩ .ja = some .nichtGeregelt ∧
+    urkundeKraftlos262 ⟨2014, 10, 1⟩ .ja = some .besteht ∧
+    urkundeKraftlos262 ⟨2026, 12, 24⟩ .nein = some .nichtGeregelt ∧
+    urkundeKraftlos262 ⟨2026, 12, 24⟩ .offen = some .offen ∧
+    urkundeKraftlos262 ⟨2013, 12, 31⟩ .ja = none ∧
+    urkundeKraftlos262 ⟨2014, 1, 1⟩ .ja = some .nichtGeregelt := by decide +kernel
 
 end AustrianLawLean.AktG.Inhaberaktien

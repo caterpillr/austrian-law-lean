@@ -88,19 +88,23 @@ einer; Suche ‚Gründungsprüfer‘ zwei Rechtssätze und 14 Entscheidungstexte
 
 * **Wann ein Prüfer nötig ist (`pruefer_noetig_faelle`):** Wenn jemand aus Vorstand oder Aufsichtsrat sich einen Vorteil oder eine Belohnung ausbedungen hat, oder bei Sacheinlagen und Sachübernahmen.
 * **Wer nicht Prüfer sein darf (`pruefer_ausschluss`):** Nur Wirtschaftsprüfer, und weder Organmitglieder noch Angestellte; dazu die Ausschlussgründe der §§ 271 und 271a UGB.
+* **Auch Befangenheit sperrt (`pruefer_befangen_offen`):** Steht nur ein offener Grund im Raum, ist die Antwort offen, nie ‚kein Ausschluss‘. Wie weit die zusätzlichen Gründe für sehr große Gesellschaften hier gelten, ist eine Frage der sinngemäßen Anwendung.
 * **Bericht ist einsehbar (`bericht_einsicht`):** Den Bericht der Gründungsprüfer darf jede Person beim Gericht einsehen.
 * **Streit über Auskünfte (`aufklaerungsstreit`):** Das Gericht entscheidet, unanfechtbar; solange sich die Gründer weigern, gibt es keinen Prüfbericht.
 * **Erst einzahlen, dann anmelden (`anmeldung_einzahlung`):** Das eingeforderte Geld muss ordnungsgemäß gezahlt sein und, soweit nicht für Gründungsabgaben verbraucht, dem Vorstand frei zur Verfügung stehen; Sacheinlagen ebenfalls.
 * **Mindesteinforderung mit Aufgeld (`einforderung_ohne_aufgeld`):** Ein Viertel des geringsten Ausgabebetrags und das gesamte Aufgeld.
 * **Ablehnung und Nachbesserung (`ablehnung_und_abhilfe`):** Ablehnen muss das Gericht bei Mängeln, und vor der Ablehnung nach Abs 2 Gelegenheit zur Abhilfe geben.
 
-**Annahmen:** (1) Beträge in Cent. (2) „Angemessene Entlohnung“ und „notwendige Auslagen“ werden als Beträge eingegeben, die das Gericht bestimmt. (3) Bei § 28 sind „Gründer“, „Vorstand“ und „Aufsichtsrat“ je als „alle haben angemeldet“ eingegeben.
+**Annahmen:** (1) Beträge in Cent. (2) „Angemessene Entlohnung“ und „notwendige Auslagen“ werden als Beträge eingegeben, die das Gericht bestimmt. (3) § 271a Abs 1 gilt im UGB nur für sehr große Gesellschaften; ob seine Gründe (auch nach Abs 2 und 3) bei der Gründungsprüfung sinngemäß gelten, ist eine Wertung (`ugbAusschlussGrund25`). (4) Bei § 28 sind „Gründer“, „Vorstand“ und „Aufsichtsrat“ je als „alle haben angemeldet“ eingegeben.
 
 ## Nicht modelliert
 
 * Die frühen Fassungen vor 1. August 2009 (§ 27: 2011).
 * § 30 (aufgehoben mit 31. Juli 2009).
 * Ablauf des Firmenbuchverfahrens, Rechtsmittel dagegen.
+* @nicht-modelliert p25/abs1: Prüfpflicht der Vorstands- und Aufsichtsratsmitglieder ohne eigene Bedingung und ohne genannte Rechtsfolge; was zu prüfen ist, steht in `pruefpunkte26`.
+* @nicht-modelliert p29/abs3: Pflicht der Vorstandsmitglieder zur Unterschriftszeichnung beim Gericht ohne eigene Bedingung und ohne genannte Rechtsfolge.
+* Die Verantwortlichkeit des Kreditinstituts für die Richtigkeit seiner Bestätigung (§ 29 Abs 1 Satz 3 zweiter Halbsatz) ist nicht gerechnet.
 * @nicht-modelliert p25/abs3: Zuständigkeit („Die Gründungsprüfer bestellt das Gericht“); welches Gericht, steht in `FormKonzern.gericht14`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -115,14 +119,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn notwendigeBedingung)
 open AustrianLawLean.AktG.GruenderFirma (seit fassung2009 fassung2011)
-open AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit (Grund Grund271a)
+open AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit (Grund Grund271a neutral neutral271a)
 
 /-! ## Gründungsprüfung (§§ 25 bis 27) -/
-
-/-- **§ 25 Abs 1:** Vorstands- und Aufsichtsratsmitglieder haben den Hergang der Gründung zu prüfen.
-    * @key p25/abs1 -/
-def mussPruefen25 (tag : Datum) (mitgliedVonVorstandOderAufsichtsrat : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool mitgliedVonVorstandOderAufsichtsrat))
 
 /-- **§ 25 Abs 2:** Außerdem prüft ein Gründungsprüfer, wenn sich ein Vorstands- oder Aufsichtsratsmitglied einen besonderen Vorteil oder eine
     Entschädigung oder Belohnung ausbedungen hat (Z 1) oder Sacheinlagen oder Sachübernahmen vorliegen (Z 2).
@@ -132,14 +131,17 @@ def mussPruefen25 (tag : Datum) (mitgliedVonVorstandOderAufsichtsrat : Bool) : O
 def gruendungsprueferNoetig25 (tag : Datum) (vorteilFuerVorstandOderAufsichtsrat sacheinlagenOderUebernahmen : Bool) : Option Ausgang :=
   seit fassung2009 tag (folgeWenn (Wertung.ofBool (vorteilFuerVorstandOderAufsichtsrat || sacheinlagenOderUebernahmen)))
 
-/-- **§ 25 Abs 5 Satz 2:** Die §§ 271 und 271a UGB gelten sinngemäß. Ergebnis der beiden UGB-Prüfungen zusammen; ‚sinngemäß‘ bleibt Sache der
-    Anwendung.
+/-- **§ 25 Abs 5 Satz 2:** Die §§ 271 und 271a UGB gelten sinngemäß. Zusammengefasst werden: Befangenheit (§ 271 Abs 1, `befangen`), die Gründe des
+    § 271 Abs 2 und 3, die Gründe für eine Prüfungsgesellschaft (§ 271 Abs 4, `gesellschaft271`, bei einer natürlichen Person `nein`) und, soweit er
+    sinngemäß gilt (`anwendung271a`), § 271a: Abs 1 (`g271a`) sowie Abs 2 und 3 (`weitere271a`). Kein `nein`, solange ein Grund offen ist.
     * @key p25/abs5/satz2 -/
-def ugbAusschlussGrund25 (tag : Datum) (g : Grund) (berufsgemeinschaftMitAusgeschlossenem : Bool) (partner : Grund) (gemeinsamZ7 : Wertung)
-    (g271a : Grund271a) : Option Wertung :=
+def ugbAusschlussGrund25 (tag : Datum) (befangen : Wertung) (g : Grund) (berufsgemeinschaftMitAusgeschlossenem : Bool) (partner : Grund)
+    (gemeinsamZ7 gesellschaft271 anwendung271a : Wertung) (g271a : Grund271a) (weitere271a : Wertung) : Option Wertung :=
   seit fassung2009 tag (Wertung.oder
-    (AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.ausgeschlossen g berufsgemeinschaftMitAusgeschlossenem partner gemeinsamZ7)
-    (AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.gruende271a g271a))
+    (Wertung.oder befangen
+      (AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.ausgeschlossen g berufsgemeinschaftMitAusgeschlossenem partner gemeinsamZ7))
+    (Wertung.oder gesellschaft271 (Wertung.und anwendung271a
+      (Wertung.oder (AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.gruende271a g271a) weitere271a))))
 
 /-- **§ 25 Abs 4 und 5:** Gründungsprüfer darf nur ein Wirtschaftsprüfer oder eine Wirtschaftsprüfungsgesellschaft sein, nicht ein Organmitglied oder
     Angestellter, nicht wer unter maßgebendem Einfluss der Gründer, der Personen, für die sie Aktien übernommen haben, oder der Gesellschaft steht, und
@@ -189,10 +191,11 @@ def berichtsmaengel26 (tag : Datum) (schriftlich darlegtUmstaende sacheinlagenOd
     (if sacheinlagenOderUebernahmen && !beschreibtGegenstaende then [.gegenstand] else []) ++
     (if sacheinlagenOderUebernahmen && !nenntMethoden then [.methoden] else []))
 
-/-- **§ 26 Abs 3 Satz 1:** Vom Bericht der Gründungsprüfer ist je ein Stück dem Gericht und dem Vorstand einzureichen.
+/-- **§ 26 Abs 3 Satz 1:** Vom Bericht der Gründungsprüfer ist je ein Stück dem Gericht und dem Vorstand einzureichen; für den Bericht der
+    Organmitglieder sagt der Satz nichts.
     * @key p26/abs3/satz1 -/
-def berichtEingereicht26 (tag : Datum) (anGericht anVorstand : Bool) : Option Bool :=
-  seit fassung2009 tag (anGericht && anVorstand)
+def berichtEingereicht26 (tag : Datum) (berichtDerGruendungspruefer anGericht anVorstand : Bool) : Option Ausgang :=
+  seit fassung2009 tag (if berichtDerGruendungspruefer then notwendigeBedingung (Wertung.ofBool (anGericht && anVorstand)) else .nichtGeregelt)
 
 /-- **§ 26 Abs 3 Satz 2:** Jedermann kann den Bericht (der Gründungsprüfer) beim Gericht einsehen.
     * @key p26/abs3/satz2 -/
@@ -214,12 +217,20 @@ def rechtsmittelGegenAufklaerungsentscheidung27 (tag : Datum) (streitUeberUmfang
 def pruefberichtErstattet27 (tag : Datum) (gruenderWeigernSich : Bool) : Option Ausgang :=
   seit fassung2011 tag (ausschlussWenn (Wertung.ofBool gruenderWeigernSich))
 
-/-- **§ 27 Abs 2 Satz 1:** Anspruch auf die notwendigen baren Auslagen (`auslagen` als `(Betrag, notwendig)`) und auf angemessene Entlohnung. `none`
-    auch, solange die Notwendigkeit einer Auslage offen ist.
+/-- Der Anspruch der Gründungsprüfer: was feststeht, und die Auslagen, deren Notwendigkeit offen ist. -/
+structure Anspruch27 where
+  /-- Notwendige Auslagen und angemessene Entlohnung (Cent). -/
+  feststehend : Nat
+  /-- Beträge (Cent) mit offener Notwendigkeit. -/
+  offeneAuslagen : List Nat
+  deriving DecidableEq, Repr
+
+/-- **§ 27 Abs 2 Satz 1:** Anspruch auf die notwendigen baren Auslagen (`auslagen` als `(Betrag, notwendig)`) und auf angemessene Entlohnung.
+    Auslagen mit offener Notwendigkeit stehen getrennt.
     * @key p27/abs2/satz1 -/
-def anspruchDerPruefer27 (tag : Datum) (auslagen : List (Nat × Wertung)) (angemesseneEntlohnung : Nat) : Option Nat :=
-  if auslagen.any (fun a => a.2 = .offen) then none
-  else seit fassung2011 tag (((auslagen.filter (fun a => a.2 = .ja)).map Prod.fst).sum + angemesseneEntlohnung)
+def anspruchDerPruefer27 (tag : Datum) (auslagen : List (Nat × Wertung)) (angemesseneEntlohnung : Nat) : Option Anspruch27 :=
+  seit fassung2011 tag
+    ⟨((auslagen.filter (fun a => a.2 = .ja)).map Prod.fst).sum + angemesseneEntlohnung, (auslagen.filter (fun a => a.2 = .offen)).map Prod.fst⟩
 
 /-- Welche Instanz entschieden hat. -/
 inductive Instanz27 where
@@ -291,15 +302,12 @@ def fehlendeAnmeldeangaben29 (tag : Datum) (erklaerung ausgabebetrag eingezahlte
 def nachweisFreieVerfuegung29 (tag : Datum) (schriftlicheBestaetigungEinesKreditinstituts : Bool) : Option Ausgang :=
   seit fassung2009 tag (notwendigeBedingung (Wertung.ofBool schriftlicheBestaetigungEinesKreditinstituts))
 
-/-- **§ 29 Abs 1 Satz 3 Halbsatz 2:** Für die Richtigkeit der Bestätigung ist das Kreditinstitut der Gesellschaft verantwortlich.
-    * @key p29/abs1/satz3 -/
-def kreditinstitutVerantwortlich29 (tag : Datum) (bestaetigungUnrichtig : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool bestaetigungUnrichtig))
-
-/-- **§ 29 Abs 1 Satz 4:** Bezahlte Abgaben, Gebühren und Kosten sind nach Art und Höhe nachzuweisen.
+/-- **§ 29 Abs 1 Satz 4:** Sind aus dem eingezahlten Betrag Abgaben, Gebühren und Kosten bezahlt worden (`verwendetFuerKosten` in Cent), sind sie nach
+    Art und Höhe nachzuweisen; ohne solche Zahlung sagt der Satz nichts.
     * @key p29/abs1/satz4 -/
-def kostennachweisNoetig29 (tag : Datum) (ausEingezahltemBetragBezahlt : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool ausEingezahltemBetragBezahlt))
+def kostennachweisGenuegt29 (tag : Datum) (verwendetFuerKosten : Nat) (artNachgewiesen hoeheNachgewiesen : Bool) : Option Ausgang :=
+  seit fassung2009 tag (if verwendetFuerKosten = 0 then .nichtGeregelt
+    else notwendigeBedingung (Wertung.ofBool (artNachgewiesen && hoeheNachgewiesen)))
 
 /-- Eine Beilage der Anmeldung (§ 29 Abs 2). -/
 inductive Beilage29 where
@@ -331,11 +339,6 @@ def beilagen29 (tag : Datum) (festsetzungenNach19oder20 gruendungspruefer genehm
   seit fassung2009 tag (.satzungUndUrkunden :: (if festsetzungenNach19oder20 then [.vertraege, .aufwandsberechnung] else []) ++
     [.bestellungsurkunden, .berichte] ++ (if gruendungspruefer then [.pruefberichtDerGruendungspruefer] else []) ++
     (if genehmigungsbeduerftig then [.genehmigung] else []))
-
-/-- **§ 29 Abs 3:** Die Vorstandsmitglieder haben ihre Namensunterschrift beim Gericht zu zeichnen.
-    * @key p29/abs3 -/
-def mussUnterschriftZeichnen29 (tag : Datum) (vorstandsmitglied : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool vorstandsmitglied))
 
 /-- In welcher Form ein Dokument eingereicht wird. -/
 inductive Einreichform29 where
@@ -377,11 +380,12 @@ def ablehnungWegenWert31 (tag : Datum) (prueferErklaeren offensichtlich : Bool) 
   seit fassung2009 tag (if gegenwert ≤ wert then .nichtGeregelt
     else folgeWenn (Wertung.und (Wertung.ofBool (prueferErklaeren || offensichtlich)) nichtUnwesentlich))
 
-/-- **§ 31 Abs 2 Satz 2:** Vor der Ablehnung nach Abs 2 ist Gelegenheit zur Abhilfe zu geben. `ablehnungsgrund` ist der Grund nach Satz 1; ist er
-    offen, ist offen, ob die Gelegenheit zu geben ist.
+/-- **§ 31 Abs 2 Satz 2:** Bevor das Gericht nach Satz 1 ablehnt, gibt es den Beteiligten Gelegenheit, den Beanstandungen abzuhelfen. `bericht` und
+    `wert` sind die Ergebnisse von `ablehnungWegenBericht31` und `ablehnungWegenWert31`; für die Ablehnung nach Abs 1 sagt der Satz nichts.
     * @key p31/abs2/satz2 -/
-def gelegenheitZurAbhilfe31 (tag : Datum) (ablehnungsgrund : Wertung) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn ablehnungsgrund)
+def gelegenheitZurAbhilfe31 (tag : Datum) (bericht wert : Ausgang) : Option Ausgang :=
+  seit fassung2009 tag (if bericht = .besteht || wert = .besteht then .besteht
+    else if bericht = .offen || wert = .offen then .offen else .nichtGeregelt)
 
 /-- Ein Punkt der Eintragung (§ 32). -/
 inductive Eintrag32 where
@@ -420,8 +424,8 @@ def eintragungsinhalt32 (tag : Datum) (satzungBestimmtZeitdauer satzungBestimmtG
 /-- § 25 Abs 2: Jeder der beiden Fälle genügt; ohne beide ordnet Abs 2 keinen Prüfer an. -/
 theorem pruefer_noetig_faelle :
     gruendungsprueferNoetig25 ⟨2026, 12, 24⟩ true false = some .besteht ∧ gruendungsprueferNoetig25 ⟨2026, 12, 24⟩ false true = some .besteht ∧
-    gruendungsprueferNoetig25 ⟨2026, 12, 24⟩ false false = some .nichtGeregelt ∧ gruendungsprueferNoetig25 ⟨2009, 7, 31⟩ true true = none ∧
-    mussPruefen25 ⟨2026, 12, 24⟩ true = some .besteht ∧ mussPruefen25 ⟨2026, 12, 24⟩ false = some .nichtGeregelt := by decide
+    gruendungsprueferNoetig25 ⟨2026, 12, 24⟩ false false = some .nichtGeregelt ∧ gruendungsprueferNoetig25 ⟨2009, 7, 31⟩ true true = none := by
+  decide
 
 /-- § 25 Abs 4 und 5: Nur Wirtschaftsprüfer; Organe und Angestellte nie; UGB-Gründe sperren. -/
 theorem pruefer_ausschluss :
@@ -435,19 +439,36 @@ theorem pruefer_ausschluss :
 
 /-- § 25 Abs 5 Satz 2: Anteile an der Gesellschaft schließen über §§ 271 UGB aus; die neutrale Person nicht. -/
 theorem pruefer_ugb_grund :
-    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral false
-      AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral .nein AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral271a
-      = some .nein ∧
-    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ { AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral with besitztAnteileGesellschaft := true } false
-      AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral .nein AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral271a
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .nein .nein neutral271a .nein = some .nein ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein { neutral with besitztAnteileGesellschaft := true } false neutral .nein .nein .nein neutral271a .nein
       = some .ja := by decide
+
+/-- § 25 Abs 5 Satz 2: Befangenheit (§ 271 Abs 1), Gesellschaftsgründe (Abs 4) und § 271a, soweit er sinngemäß gilt; ein offener Grund gibt `offen`,
+    nie `nein`. Gilt § 271a nicht sinngemäß, sperrt er nicht. -/
+theorem pruefer_befangen_offen :
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .ja neutral false neutral .nein .nein .nein neutral271a .nein = some .ja ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .offen neutral false neutral .nein .nein .nein neutral271a .nein = some .offen ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .ja .nein neutral271a .nein = some .ja ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .offen .nein neutral271a .nein = some .offen ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .nein .ja
+      { neutral271a with mitwirkungInformationssysteme := true } .nein = some .ja ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .nein .offen
+      { neutral271a with mitwirkungInformationssysteme := true } .nein = some .offen ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .nein .nein
+      { neutral271a with mitwirkungInformationssysteme := true } .nein = some .nein ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .nein .ja neutral271a .ja = some .ja ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false neutral .nein .nein .nein neutral271a .ja = some .nein ∧
+    ugbAusschlussGrund25 ⟨2009, 7, 31⟩ .ja neutral false neutral .nein .nein .nein neutral271a .nein = none := by decide
 
 /-- § 26: Umfang, Berichtsinhalt, Einreichung. -/
 theorem pruefung_und_bericht :
     pruefpunkte26 ⟨2026, 12, 24⟩ false = some [.angaben] ∧ pruefpunkte26 ⟨2026, 12, 24⟩ true = some [.angaben, .wert] ∧
     berichtsmaengel26 ⟨2026, 12, 24⟩ true true false false false = some [] ∧
     berichtsmaengel26 ⟨2026, 12, 24⟩ false false true false false = some [.schriftlich, .darlegung, .gegenstand, .methoden] ∧
-    berichtEingereicht26 ⟨2026, 12, 24⟩ true false = some false ∧ berichtEingereicht26 ⟨2026, 12, 24⟩ true true = some true := by decide
+    berichtEingereicht26 ⟨2026, 12, 24⟩ true true false = some .ausgeschlossen ∧
+    berichtEingereicht26 ⟨2026, 12, 24⟩ true false true = some .ausgeschlossen ∧
+    berichtEingereicht26 ⟨2026, 12, 24⟩ true true true = some .nichtGeregelt ∧
+    berichtEingereicht26 ⟨2026, 12, 24⟩ false false false = some .nichtGeregelt := by decide
 
 /-- § 26 Abs 3 Satz 2: Der Bericht ist beim Gericht einsehbar, ohne Interessennachweis. -/
 theorem bericht_einsicht :
@@ -462,10 +483,11 @@ theorem aufklaerungsstreit :
     aufklaerungspflicht27 ⟨2026, 12, 24⟩ .ja = some .besteht ∧ aufklaerungspflicht27 ⟨2026, 12, 24⟩ .offen = some .offen ∧
     aufklaerungspflicht27 ⟨2011, 7, 31⟩ .ja = none := by decide
 
-/-- § 27 Abs 2: Nur notwendige Auslagen zählen; offene Notwendigkeit gibt keinen Betrag. -/
+/-- § 27 Abs 2: Nur notwendige Auslagen zählen zum Feststehenden; offene Posten stehen getrennt. -/
 theorem pruefer_anspruch :
-    anspruchDerPruefer27 ⟨2026, 12, 24⟩ [(500, .ja), (300, .nein)] 10000 = some 10500 ∧
-    anspruchDerPruefer27 ⟨2026, 12, 24⟩ [(500, .offen)] 10000 = none ∧
+    anspruchDerPruefer27 ⟨2026, 12, 24⟩ [(500, .ja), (300, .nein)] 10000 = some ⟨10500, []⟩ ∧
+    anspruchDerPruefer27 ⟨2026, 12, 24⟩ [(500, .ja), (300, .offen), (7, .offen)] 10000 = some ⟨10500, [300, 7]⟩ ∧
+    anspruchDerPruefer27 ⟨2011, 7, 31⟩ [] 10000 = none ∧
     rekursGegenEntlohnung27 ⟨2026, 12, 24⟩ .erste = some .besteht ∧ rekursGegenEntlohnung27 ⟨2026, 12, 24⟩ .zweite = some .ausgeschlossen := by decide
 
 /-- § 28: Alle drei Gruppen; die Einzahlung darf um bezahlte Gründungskosten vermindert zur Verfügung stehen. -/
@@ -496,12 +518,13 @@ theorem anmeldeunterlagen :
     fehlendeAnmeldeangaben29 ⟨2026, 12, 24⟩ true false true false true = some [.ausgabebetrag, .geburtsdatum] ∧
     nachweisFreieVerfuegung29 ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧
     nachweisFreieVerfuegung29 ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧
-    kreditinstitutVerantwortlich29 ⟨2026, 12, 24⟩ true = some .besteht ∧
-    kostennachweisNoetig29 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
+    kostennachweisGenuegt29 ⟨2026, 12, 24⟩ 0 false false = some .nichtGeregelt ∧
+    kostennachweisGenuegt29 ⟨2026, 12, 24⟩ 1 true true = some .nichtGeregelt ∧
+    kostennachweisGenuegt29 ⟨2026, 12, 24⟩ 1 false true = some .ausgeschlossen ∧
+    kostennachweisGenuegt29 ⟨2026, 12, 24⟩ 1 true false = some .ausgeschlossen ∧
     beilagen29 ⟨2026, 12, 24⟩ false false false = some [.satzungUndUrkunden, .bestellungsurkunden, .berichte] ∧
     beilagen29 ⟨2026, 12, 24⟩ true true true = some [.satzungUndUrkunden, .vertraege, .aufwandsberechnung, .bestellungsurkunden, .berichte,
       .pruefberichtDerGruendungspruefer, .genehmigung] ∧
-    mussUnterschriftZeichnen29 ⟨2026, 12, 24⟩ true = some .besteht ∧
     einreichformGenuegt29 ⟨2026, 12, 24⟩ .einfacheKopie = some .ausgeschlossen ∧
     einreichformGenuegt29 ⟨2026, 12, 24⟩ .ausfertigung = some .nichtGeregelt := by decide
 
@@ -513,7 +536,12 @@ theorem ablehnung_und_abhilfe :
     ablehnungWegenWert31 ⟨2026, 12, 24⟩ true false 100 100 .ja = some .nichtGeregelt ∧
     ablehnungWegenWert31 ⟨2026, 12, 24⟩ false false 1 100 .ja = some .nichtGeregelt ∧
     ablehnungWegenWert31 ⟨2026, 12, 24⟩ false true 90 100 .offen = some .offen ∧
-    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .ja = some .besteht ∧ gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .offen = some .offen := by decide
+    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .besteht .nichtGeregelt = some .besteht ∧
+    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .nichtGeregelt .besteht = some .besteht ∧
+    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .offen .besteht = some .besteht ∧
+    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .nichtGeregelt .offen = some .offen ∧
+    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .offen .nichtGeregelt = some .offen ∧
+    gelegenheitZurAbhilfe31 ⟨2026, 12, 24⟩ .nichtGeregelt .nichtGeregelt = some .nichtGeregelt := by decide
 
 /-- § 32: Zeitdauer und genehmigtes Kapital nur, wenn die Satzung sie regelt. -/
 theorem eintragungsinhalt_grund :
@@ -522,9 +550,9 @@ theorem eintragungsinhalt_grund :
     (eintragungsinhalt32 ⟨2026, 12, 24⟩ true true).map List.length = some 10 := by decide
 
 /-- § 25 Abs 5: Ausschlussgründe eines Berufsgenossen wirken nur bei gemeinsamer Berufsausübung; §§ 29 und 32: die vollständigen Listen. -/
-theorem listen_vollstaendig :
-    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral true { AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral with besitztAnteileGesellschaft := true } .nein AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral271a = some .ja ∧
-    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral false { AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral with besitztAnteileGesellschaft := true } .nein AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit.neutral271a = some .nein ∧
+theorem aktg_listen25_29_32 :
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral true { neutral with besitztAnteileGesellschaft := true } .nein .nein .nein neutral271a .nein = some .ja ∧
+    ugbAusschlussGrund25 ⟨2026, 12, 24⟩ .nein neutral false { neutral with besitztAnteileGesellschaft := true } .nein .nein .nein neutral271a .nein = some .nein ∧
     fehlendeAnmeldeangaben29 ⟨2026, 12, 24⟩ false false false false false
       = some [.erklaerung, .ausgabebetrag, .eingezahlterBetrag, .geburtsdatum, .vertretungsbefugnis] ∧
     eintragungsinhalt32 ⟨2026, 12, 24⟩ true false

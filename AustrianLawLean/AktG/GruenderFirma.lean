@@ -40,7 +40,7 @@ Abfragen (24. Dezember 2026), `--gericht Justiz`, je Paragraph ‚AktG §N‘: �
 * **OGH RS0113061** (`ECLI:AT:OGH0002:2000:RS0113061`), zu § 4 AktG: »Der Zweck der Regelung, dass die Firma einer AG die Rechtsform zu enthalten hat, liegt darin, dass der Geschäftsverkehr eindeutig über die Haftungsverhältnisse der Gesellschaft informiert wird.«
   Im Modell: nicht gerechnet; ob der Zusatz die Rechtsform eindeutig erkennen lässt, ist über die Art der Abkürzung hinaus eine Frage des Einzelfalls.
 * **OGH RS0121130** (6Ob15/05g, `ECLI:AT:OGH0002:2006:RS0121130`), zu §§ 4, 203, 205 AktG: »Die aufgelöste Gesellschaft führt an sich die Firma unverändert fort und muss die Firma der Abwicklungsgesellschaft den Anforderungen des § 4 AktG entsprechen.« Nicht modelliert (Abwicklung).
-* Zu § 2 zitieren die zwei Treffer die Bestimmung nur am Rand (verbriefte Anteilsrechte, AktG 1965; ein Kartellfall); kein Satz daraus ist gerechnet.
+* Zu § 2 zitieren die zwei Treffer die Bestimmung nur am Rand (verbriefte Anteilsrechte, zu einer früheren Fassung; ein Kartellfall); kein Satz daraus ist gerechnet.
 
 ## Befunde
 
@@ -181,7 +181,7 @@ theorem unter_pari_nie (a b t : Nat) (ht : 0 < t) (h : a * t < b) : ausgabe8a �
   have hd : Datum.lt ⟨2026, 12, 24⟩ fassung2011 = false := by decide
   simp [ausgabe8a, seit, h0, hd, h]
 
-/-- Grenzwerte zu § 8a: 9,99 Euro nicht, 10 Euro nur nach § 6 ff, 10,01 Euro zulässig. -/
+/-- Grenzwerte zu § 8a: 9,99 Euro nicht, 10,01 Euro zulässig; zu genau 10 Euro sagt § 8a nichts. -/
 theorem ausgabe8a_grenzen :
     ausgabe8a ⟨2026, 12, 24⟩ 999 7000000 7000 = some .ausgeschlossen ∧
     ausgabe8a ⟨2026, 12, 24⟩ 1000 7000000 7000 = some .nichtGeregelt ∧

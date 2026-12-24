@@ -35,7 +35,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfragen (24. Dezember 2026), `--gericht Justiz`: ‚AktG §13‘ zwei Treffer (beide zum AktG 1965, nicht zur heutigen Textform), ‚AktG §14‘ drei, ‚AktG §15‘ zehn.
+Abfragen (24. Dezember 2026), `--gericht Justiz`: ‚AktG §13‘ zwei Treffer (beide zu einer früheren Fassung, nicht zur heutigen Textform), ‚AktG §14‘ drei, ‚AktG §15‘ zehn; `--gericht Vwgh` ‚AktG §15‘ 23 Rechtssätze.
+
+* **VwGH 2008/15/0049** (`ECLI:AT:VWGH:2009:2008150049.X03`), zu § 15 Abs 1: »Mindesterfordernis für die Annahme einer (tatsächlich wahrgenommenen) "einheitlichen Leitung" ist, dass eine sich "auf Grundsätzliches beschränkende Koordinierung in den wichtigsten Fragen der Unternehmenspolitik" vorhanden ist.«
+  Ob das zutrifft, ist im Modell die Wertung `einheitlicheLeitung`. Nach einem weiteren Rechtssatz derselben Entscheidung können auch mehrere Unternehmen zusammen die Konzernspitze bilden.
 
 * **OGH RS0049295** (`ECLI:AT:OGH0002:1983:RS0049295`), zu § 15: »Der Konzern ist - gleichviel ob er auf vertraglicher Grundlage oder auf faktischen Zusammenschluss beruht - keine Gesellschaft, sondern zeigt bloß ein bestimmtes "Verbundenheitsverhältnis" zwischen Unternehmen an, die zu einer wirtschaftlichen Einheit zusammengefasst sind.«
   Der Konzern ist damit keine eigene Gesellschaft; `konzern15Abs1` und `konzern15Abs2` sagen nur, ob eine solche Verbindung besteht.
