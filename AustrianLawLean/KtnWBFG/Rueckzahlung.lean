@@ -52,6 +52,13 @@ Treffer) und ‚Kärntner Wohnbauförderungsgesetz Veräußerungsverbot‘ (Just
 * § 31 Abs 4 (Einkommensnachweis bei Übertragung an Ehegatten und Lebensgefährten), § 32 Satz 2 (frühere Löschung bei Förderungen nach § 14,
   ein Ermessen), § 33 (befristete Vermietung).
 * § 46 Abs 3 und 4 (Einreichung, Anrechnung fälliger Annuitäten) außer als Folge, Abs 6 (juristische Personen, Verordnung).
+* @nicht-modelliert 20000312/p31/abs1: Einverleibung des Verbots vor der Zuzählung; das Modell nimmt sie als Tatsache.
+* @nicht-modelliert 20000312/p31/abs4: Einkommensnachweis bei Übertragung an Ehegatten und Partner; Einkommensermittlung ist nicht modelliert.
+* @nicht-modelliert 20000312/p32/t1/satz2: Befugnis zur früheren Löschung bei Förderungen nach § 14 (Ermessen).
+* @nicht-modelliert 20000312/p46/abs3: Einreichungsstelle.
+* @nicht-modelliert 20000312/p46/abs4/satz1: Vorschreibung des Tilgungsbetrags durch das Amt.
+* @nicht-modelliert 20000312/p46/abs4/satz2: Fällig werdende Annuitäten laufen nach dem Vertrag weiter.
+* @nicht-modelliert 20000312/p46/abs6: Verordnungsermächtigung für die begünstigte Rückzahlung durch juristische Personen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,7 +105,7 @@ def zustimmung (v : Vorhaben) (u : Uebertragung) : Option Zustimmung :=
       | .offen => .offen
 
 /-- § 32 Satz 1: Muss das Land der Löschung zustimmen?
-    @key 20000312/p32/satz1 -/
+    @key 20000312/p32/t1/satz1 -/
 def loeschung (v : Vorhaben) (heute einverleibtAm : Datum) (zurueckgezahlt weitereFoerderungen : Bool) : Option Bool :=
   if !anwendbar v then none
   else some (Datum.lt (Datum.plusJahre einverleibtAm 8) heute && zurueckgezahlt && !weitereFoerderungen)
@@ -135,13 +142,14 @@ def zusicherungMoeglich : Vorhaben → Datum → Bool
 
 /-- § 46 Abs 1: Nachlass in Cent; `some 0`, wenn die Voraussetzungen fehlen (der Text gibt dann keinen Nachlass an). `none`, wenn das Gesetz für das
     Vorhaben nicht gilt oder die Eingabe unmöglich ist (Zusicherung vor dem Antrag).
-    @key 20000312/p46/abs1/satz2 -/
+    @key 20000312/p46/abs1 -/
 def nachlass (v : Vorhaben) (a : Ansuchen) : Option Nat :=
   if !(anwendbar v && zusicherungMoeglich v a.zugesichertAm) then none
   else if voraussetzungen a then some (a.restschuldCent * 25 / 100 - a.beihilfenSiebenJahreCent) else some 0
 
 /-- § 46 Abs 4 und 5: Wirksam wird die Begünstigung erst mit der vollständigen Zahlung in der Frist, sonst verfällt der Nachlass.
-    @key 20000312/p46/abs5 -/
+    @key 20000312/p46/abs5
+    @key 20000312/p46/abs4/satz3 -/
 def nachlassNachZahlung (nachlassCent : Nat) (fristEingehalten : Bool) : Nat := if fristEingehalten then nachlassCent else 0
 
 /-! ## Beispiele und Sätze -/
