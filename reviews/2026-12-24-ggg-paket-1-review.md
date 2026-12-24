@@ -192,3 +192,7 @@ Offen:
 
 Mutation der geänderten und neuen Definitionen: 225 Mutanten, 167 gültig, 166 getötet, 1 überlebt (`schiedsspruch`, `vrunAb`
 zu `lesestand15`: beide der 18. Juli 2024, gleichwertig).
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `b862be7eb`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
