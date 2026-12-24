@@ -24,7 +24,7 @@ Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten zu den Suchw
 Zwei Fassungen von § 10: die Dokumentnummer LKT40020077 gilt von 01.01.2025 bis 31.12.2026 (Eintrag im Stand, `stand/`);
 die Nachfolgefassung ab 01.01.2027 (Dokumentnummer LKT40020078, im Stand als künftige Fassung vermerkt; Abruf der RIS-Seite am 16.12.2026) hat in
 Abs 2 lit a und d denselben Wortlaut der Staffel (24, 23, 22, 21, 20) und in lit c dieselbe Grenze (20, höchstens sieben; Stichtag „zu Beginn des jeweiligen
-Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wortlaut zur Anwesenheit (Ausnahme für Einrichtungen nach Abs 2 lit a oder d); er ist nicht modelliert. Die übrigen Absätze sind nicht verglichen; das Modell stützt sich nur auf Abs 2.
+Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wortlaut zur Anwesenheit (Ausnahme für Einrichtungen nach Abs 2 lit a oder d); er steht in `KKBBG.GruppenAusnahmen`. Dieses Modul stützt sich nur auf Abs 2.
 
 ## Lesart
 
@@ -35,7 +35,7 @@ Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wort
 * **Keine Untergrenze.** § 10 Abs 2 nennt nur Obergrenzen („darf … nicht überschreiten“); eine Mindestzahl ist nicht
   geregelt. Das Modell prüft deshalb nur die Obergrenze.
 * **Ausnahmen nach Abs 4 nicht berücksichtigt.** Die Genehmigung einer Erhöhung um höchstens zwei Kinder ist eine
-  Verwaltungsentscheidung mit eigenen Voraussetzungen und bleibt außerhalb des Modells.
+  Verwaltungsentscheidung mit eigenen Voraussetzungen; sie steht in `KKBBG.GruppenAusnahmen`.
 
 ## Befunde
 
@@ -52,11 +52,10 @@ Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wort
 
 ## Nicht modelliert
 
-* Abs 3: Kinder mit Behinderung zählen doppelt (höchstens fünf je Gruppe).
-* Abs 4: Erhöhung um höchstens zwei Kinder auf Antrag, mit Voraussetzungen zu Anwesenheit, Beruf und Familie.
-* Abs 2 lit d: die Grenze von höchstens neun schulpflichtigen Kindern in der alterserweiterten Gruppe ab drei Jahren.
-* Abs 5: Genehmigung einer Gruppengröße von 27 Kindern im Einzelfall (befristet auf höchstens drei Jahre); Abs 6: weitere Kinder während der Hauptferien.
-* Abs 4 Satz 2: bei Inklusionsgruppen ist keine Überschreitung zulässig; Abs 2 lit c: Mindestalter „ab Vollendung des ersten Lebensjahres“.
+* § 10 Abs 2 lit d (neun schulpflichtige Kinder), Abs 3 bis 6 (Doppelzählung bei Behinderung, Erhöhung, 27 Kinder,
+  Hauptferien): in `KKBBG.GruppenAusnahmen`.
+* Abs 2 lit c: Mindestalter „ab Vollendung des ersten Lebensjahres“ (vorzeitige Aufnahme nach § 3a siehe
+  `KKBBG.Besuchsausnahmen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

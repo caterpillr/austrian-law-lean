@@ -1,0 +1,87 @@
+import AustrianLawLean.KKBBG.GruppenAusnahmen
+import AustrianLawLean.KKBBG.Besuchsausnahmen
+import AustrianLawLean.TKBG.GruppenAusnahmen
+import AustrianLawLean.TKBG.Besuchsausnahmen
+import AustrianLawLean.VbgKBBG.Besuchsausnahmen
+
+/-!
+# Fragen: Ausnahmen bei Kindergartengruppen und Besuchspflicht (Kärnten, Tirol, Vorarlberg)
+
+Beispielfragen an die Module zu den Ausnahmen der Kinderbildungs- und -betreuungsgesetze. Die Antworten gelten im Modell
+(siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.KinderbildungAusnahmen
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Kärnten -/
+
+open AustrianLawLean.KKBBG.GruppenAusnahmen in
+/-- **Frage:** Darf eine Kindergartengruppe in Kärnten 2026/27 20 Kinder haben, wenn fünf davon eine Behinderung haben?
+    **Antwort:** Nein, nach der Grundregel: Ein Kind mit Behinderung zählt doppelt, das sind 25, die Höchstzahl ist 24
+    (§ 10 Abs 2 und 3). Eine Genehmigung nach Abs 4 bleibt möglich. -/
+theorem frage_kaernten_doppelt :
+    belegungZulaessig 2026 ⟨.allgemeinerKindergarten, 20, 5, 0, 0, 0, 0⟩ = some .nein := by
+  decide
+
+open AustrianLawLean.KKBBG.GruppenAusnahmen in
+/-- **Frage:** Kann die Landesregierung in Kärnten ab 2027 zwei zusätzliche Kinder in einem Kindergarten genehmigen, die
+    beide gleichzeitig anwesend sind?
+    **Antwort:** Ja, wenn die übrigen Voraussetzungen vorliegen (Antrag der Leiterin, Räume und Personal, gerechtfertigter
+    Grund, keine Inklusionsgruppe). Die Fassung ab 1. Jänner 2027 nimmt Einrichtungen nach Abs 2 lit a und d von der
+    Anwesenheitsgrenze aus; 2026 wäre die Antwort Nein. -/
+theorem frage_kaernten_zwei_anwesend :
+    erhoehungGenehmigungsfaehig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ beispielAntrag = .ja ∧
+    erhoehungGenehmigungsfaehig ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ ⟨2027, 2, 1⟩ beispielAntrag = .nein := by
+  decide
+
+open AustrianLawLean.KKBBG.Besuchsausnahmen in
+/-- **Frage:** Ist ein Urlaub von 40 Tagen ein gerechtfertigter Grund, dem Pflichtkindergartenjahr in Kärnten
+    fernzubleiben?
+    **Antwort:** Offen. Ausdrücklich genannt sind bis zu fünf Wochen (§ 23 Abs 3 lit b); die Aufzählung ist aber nur
+    beispielhaft („wie insbesondere“). -/
+theorem frage_kaernten_urlaub : fernbleibenGerechtfertigt (.urlaub 40) = .offen := by
+  decide
+
+/-! ## Tirol -/
+
+open AustrianLawLean.TKBG.GruppenAusnahmen AustrianLawLean.TKBG.Gruppen in
+/-- **Frage:** Darf eine Tiroler Kinderkrippengruppe vorübergehend um zwei Kinder überbelegt werden?
+    **Antwort:** Nein: § 10 Abs 4 erlaubt in Kinderkrippengruppen höchstens ein Kind mehr. -/
+theorem frage_tirol_krippe_zwei_mehr :
+    ueberschreitungZulaessig modellBeginn .krippe 2 ⟨true, .ja, .ja⟩ = some .nein := by
+  decide
+
+open AustrianLawLean.TKBG.GruppenAusnahmen in
+/-- **Frage:** Ist eine Überschreitung in Tirol genehmigt, wenn die Landesregierung auf die Anzeige nicht antwortet?
+    **Antwort:** Ja, nach Ablauf von zwei Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6). Beispiel: Anzeige
+    vollständig am 2. März 2027, genehmigt ab 4. Mai 2027. -/
+theorem frage_tirol_schweigen : anzeigeStand ⟨⟨2027, 3, 2⟩, none, false⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
+  decide +kernel
+
+open AustrianLawLean.TKBG.Besuchsausnahmen in
+/-- **Frage:** Können Eltern in Tirol ihr häuslich betreutes Kind von der Besuchspflicht ausnehmen lassen, wenn es
+    Deutschförderung braucht?
+    **Antwort:** Nein, nicht nach lit e. Sie verlangt, dass das Kind keine Förderung in der Bildungssprache Deutsch
+    braucht (§ 26 Abs 4 lit e). Die anderen Gründe bleiben unberührt. -/
+theorem frage_tirol_haeuslich :
+    ausnahmegrund { musterLage with haeuslichOderTagesbetreuung := true, elternErklaerung := true, brauchtDeutschfoerderung := .ja } = .nein := by
+  decide
+
+/-! ## Vorarlberg -/
+
+open AustrianLawLean.VbgKBBG.Besuchsausnahmen in
+/-- **Frage:** Endet in Vorarlberg eine erteilte Ausnahme von der Besuchspflicht von selbst, sobald ihr Grund wegfällt?
+    **Antwort:** Nein. Die Landesregierung muss dann mit Bescheid widerrufen; bis dahin wirkt die Ausnahme (§ 26 Abs 4). -/
+theorem frage_vorarlberg_widerruf :
+    widerrufGeboten true .nein = .ja ∧ ausnahmeAufrecht true false = true := by
+  decide
+
+open AustrianLawLean.VbgKBBG.Besuchsausnahmen in
+/-- **Frage:** Darf in Vorarlberg trotz entgeltfreiem Besuch für das Mittagessen Geld verlangt werden?
+    **Antwort:** Ja, ein Beitrag zu Mahlzeiten ist nicht ausgeschlossen (§ 27 Abs 3); das Modell sagt nichts über die Höhe. -/
+theorem frage_vorarlberg_mittagessen : vonEntgeltfreiheitErfasst true .mahlzeiten = false := by
+  decide
+
+end AustrianLawLean.Fragen.KinderbildungAusnahmen

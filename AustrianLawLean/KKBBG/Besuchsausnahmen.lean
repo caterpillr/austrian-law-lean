@@ -1,0 +1,386 @@
+import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Kärntner Kinderbildungs- und -betreuungsgesetz: Aufnahme, Zeitraum, Ausnahmen, Fernbleiben und Strafen (§§ 3a, 20a, 21, 23, 24, 57)
+
+Wortlaut aus dem RIS (Gesetzesnummer 20000229), CC BY 4.0. § 21 Dokumentnummer LKT40017880, § 23 Dokumentnummer LKT40015033.
+
+§ 21 Abs 1 Satz 2: „Die Verpflichtung zum Kindergartenbesuch beginnt mit dem zweiten Montag im September dieses
+Kindergartenjahres und endet mit Beginn der Hauptferien nach § 74 Abs. 2 des Kärntner Schulgesetzes, die vor dem ersten
+Schuljahr liegen.“
+
+§ 21 Abs 2: „Ausgenommen von der Verpflichtung zum Besuch eines Kindergartens sind: a) Kinder, die die Volksschule nach § 7
+Schulpflichtgesetz 1985 vorzeitig besuchen; b) Kinder mit physischer oder psychischer Behinderung, die einer besonderen
+sonderpädagogischen Förderung bedürfen; c) Kinder, bei welchen medizinische Gründe dem Besuch eines Kindergartens
+entgegenstehen; d) Kinder, bei welchen der Besuch des Kindergartens aufgrund der Entfernung des Kindergartens von ihrem
+Wohnsitz oder aufgrund der schwierigen Wegverhältnisse zu einer für das Kind unzumutbaren Belastung würde.“
+
+§ 21 Abs 3: „Auf Antrag der Erziehungsberechtigten hat die Landesregierung mit Bescheid binnen einem Monat ab Antragstellung
+festzustellen, ob eine der Ausnahmevoraussetzungen nach Abs. 2 vorliegt.“
+
+§ 21 Abs 4: „Es liegt im freien Ermessen der Erziehungsberechtigten, welchen öffentlichen oder privaten Kindergarten im Sinne
+dieses Gesetzes ihr Kind besucht. Wird von den Erziehungsberechtigten die Bereitstellung eines Kindergartenplatzes gegenüber
+der Gemeinde des Hauptwohnsitzes des Kindes gemäß § 19a Abs. 1 geltend gemacht, ist der von der Gemeinde zugewiesene
+Kindergartenplatz in Anspruch zu nehmen.“
+
+§ 23 Abs 2: „Die Besuchspflicht gilt nicht an den gemäß § 74 Abs. 4 des Kärntner Schulgesetzes schulfreien Tagen sowie im Fall
+der Unbenützbarkeit des Gebäudes, in Katastrophenfällen oder aus sonstigen zwingenden oder im öffentlichen Interesse gelegenen
+Gründen.“
+
+§ 23 Abs 3 Satz 1: „Während der Zeit nach Abs. 1 ist ein Fernbleiben vom Kindergarten nur im Fall einer gerechtfertigten
+Verhinderung des Kindes wie insbesondere a) einer Erkrankung des Kindes oder eines Angehörigen oder Tod eines Angehörigen, b) bei
+urlaubsbedingten Abwesenheiten bis zu einem Ausmaß von fünf Wochen innerhalb des Zeitraumes gemäß § 21 Abs. 1, oder c) eines
+außergewöhnlichen Ereignisses oder d) einer Absonderung oder Ausschließung des Kindes oder eines Angehörigen nach dem
+Epidemiegesetz 1950, einer Einschränkung oder Schließung des Betriebes des Kindergartens oder eines Betretungsverbotes oder
+einer Betretungseinschränkung aufgrund von Maßnahmen nach dem Epidemiegesetz 1950 oder nach dem COVID-19-Maßnahmengesetz
+zulässig.“
+
+§ 3a (LKT40017870) Abs 1 und 2: „Ein Kind kann vor der Vollendung des ersten Lebensjahres in eine Kindertagesstätte aufgenommen
+werden, wenn der erste Geburtstag innerhalb des der Aufnahme in die Kindertagesstätte folgenden Monats liegt und dies aus
+pädagogischen Gründen sinnvoll erscheint.“ „Ein Kind kann vor der Vollendung des dritten Lebensjahres in einen Kindergarten
+aufgenommen werden, wenn der dritte Geburtstag innerhalb der der Aufnahme in den Kindergarten folgenden drei Monaten liegt und
+dies aus pädagogischen Gründen sinnvoll erscheint.“ Abs 6: „Nach Ablauf dieser Frist gilt die vorzeitige Aufnahme oder die
+Verlängerung des Besuches als genehmigt. Die Aufnahme des Kindes in die Kinderbildungs- und -betreuungseinrichtung vor Ablauf der
+Untersagungsfrist ist unzulässig.“
+
+§ 20a (LKT40014631): „Die Gemeinden haben die Erziehungsberechtigten jener Kinder, die bis zum Ablauf des 1. September des
+jeweiligen Jahres das fünfte Lebensjahr vollendet haben und einer Verpflichtung zum Kindergartenbesuch unterliegen, bis zum
+1. April des jeweiligen Kalenderjahres über die halbtägige beitragsfreie Besuchspflicht zu informieren.“
+
+§ 24 (LKT40013115): „Die Verpflichtungen nach § 21 Abs. 1 können auch durch den Besuch einer anderen Einrichtung oder im Rahmen
+der häuslichen Erziehung erfüllt werden, sofern die Aufgaben und Zielsetzungen im Sinne des § 20 in mindestens gleicher Weise
+erfüllt werden und das Kind keiner Förderung in der Bildungssprache Deutsch bedarf; dies ist von den Erziehungsberechtigten
+entsprechend nachzuweisen.“ Abs 2: „Die Erziehungsberechtigten haben die Erfüllung ihrer Verpflichtungen im Sinne des Abs. 1 in
+Verbindung mit § 21 Abs. 1 der Landesregierung bis 1. Mai vor Beginn des verpflichtenden Kindergartenjahres schriftlich
+anzuzeigen.“
+
+§ 57 Abs 1 lit i und j (LKT40019751): „i) entgegen § 21 nicht dafür Sorge trägt, dass sein Kind einen Kindergarten besucht, obwohl
+ein Kindergartenplatz nach § 22 zur Verfügung gestellt wird. j) nicht dafür Sorge trägt, dass sein Kind der Besuchspflicht gemäß
+§ 21 in dem in § 23 vorgesehenen Ausmaß nachkommt.“ Abs 2: „Verwaltungsübertretungen nach Abs. 1 lit. h sind mit einer Geldstrafe
+bis zu 300 Euro und Verwaltungsübertretungen nach Abs. 1 lit. i mit einer Geldstrafe von 110 bis 440 Euro zu bestrafen.
+Ersatzfreiheitsstrafen werden nicht verhängt.“
+
+## Befunde
+
+* **Keine Strafhöhe für lit j.** § 57 Abs 1 lit j erklärt das Unterschreiten des Besuchsausmaßes zur Verwaltungsübertretung, Abs 2
+  nennt aber nur Strafen für lit a bis i. Das Modell gibt dafür keinen Rahmen (`strafrahmen .ausmass = none`).
+* **Verweis auf den entfallenen § 22.** Lit i setzt einen „nach § 22 zur Verfügung gestellten“ Kindergartenplatz voraus; § 22 ist
+  in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht; das Modell nimmt die
+  Bereitstellung als Eingabe.
+
+## Geltungsbeginn
+
+Die Funktion mit `stichtag` rechnet ab dem 24. Dezember 2026 (Tag des Modells); die früheren Fassungen der §§ 21 und 23 sind
+nicht modelliert.
+
+## Lesart
+
+* **Zweiter Montag im September** wird berechnet; das Ende (Beginn der Hauptferien) ist eine Eingabe. Der erste Tag der Hauptferien
+  gehört nicht mehr zum Zeitraum.
+* **Kraft Gesetzes.** Die Ausnahmen des Abs 2 wirken ohne Antrag; der Bescheid nach Abs 3 stellt sie nur fest.
+* **Monatsfrist des Abs 3** (§ 32 Abs 2 AVG, Klemmregel): nur das rechnerische Ende; eine Folge für das Versäumen nennt das
+  Gesetz nicht (Säumnis nach VwGVG, nicht modelliert).
+* **Fünf Wochen** sind 35 Kalendertage.
+* **Folgender Monat** (§ 3a Abs 1 und 2): entweder die Monatsfrist ab der Aufnahme oder die folgenden Kalendermonate; wo beide
+  Lesarten auseinandergehen, ist das Ergebnis `offen`.
+* **Vier Wochen** (§ 3a Abs 6, 28 Tage ab der Anzeige): nur das rechnerische Ende, ob es an freien Tagen verschoben wird, ist offen.
+* **Lebensalter** (§ 20a): Ein Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet; wer am 2. September geboren ist,
+  hat es also mit Ablauf des 1. September vollendet.
+* **Anzeige bis 1. Mai** (§ 24 Abs 2): Der 1. Mai ist ein Feiertag; ob die Frist auf den nächsten Werktag rückt, ist offen.
+* **„wie insbesondere“**: andere Gründe bleiben `offen`.
+
+## Rechtsprechung
+
+Siehe `KKBBG.Besuchspflicht`.
+
+## Nicht modelliert
+
+* § 23 Abs 1 Satz 2 (Aushang der Zeiten) und Abs 3 Satz 2 (Benachrichtigung der Leiterin): Ordnungsvorschriften ohne
+  genannte Rechtsfolge.
+* Wann eine Behinderung, medizinische Gründe oder eine Entfernung den Besuch ausschließen: Wertungen, Eingaben.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 3a, 20a, 21, 23, 24, 57 K-KBBG (Kärnten): vorzeitige Aufnahme, Pflichtzeitraum, Ausnahmen, Fernbleiben, häusliche Erziehung, Strafrahmen | `vorzeitigKindergarten`, `ausgenommen`, `erfuellbarAnderswo`, `strafrahmen`
+
+namespace AustrianLawLean.KKBBG.Besuchsausnahmen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende
+
+/-- Ab diesem Tag rechnet das Modell. -/
+def modellBeginn : Datum := ⟨2026, 12, 24⟩
+
+/-! ## Abs 1: Zeitraum -/
+
+/-- § 21 Abs 1 Satz 2: der zweite Montag im September des Jahres. `Datum.wochentag` gibt 0 für Montag. -/
+def zweiterMontagSeptember (jahr : Nat) : Datum :=
+  ⟨jahr, 9, 8 + (7 - Datum.wochentag ⟨jahr, 9, 8⟩) % 7⟩
+
+/-- § 21 Abs 1: Liegt der Tag im Pflichtzeitraum, vom zweiten Montag im September bis zum Tag vor dem Beginn der Hauptferien? -/
+def imPflichtzeitraum (jahr : Nat) (beginnHauptferien tag : Datum) : Bool :=
+  Datum.le (zweiterMontagSeptember jahr) tag && Datum.lt tag beginnHauptferien
+
+/-! ## Abs 2: Ausnahmen kraft Gesetzes -/
+
+/-- Die Gründe des § 21 Abs 2. -/
+structure Lage where
+  /-- Lit a: vorzeitiger Volksschulbesuch. -/
+  vorzeitigVolksschule : Bool
+  /-- Lit b: Behinderung mit besonderem sonderpädagogischem Förderbedarf. -/
+  behinderungMitFoerderbedarf : Wertung := .offen
+  /-- Lit c: Medizinische Gründe stehen dem Besuch entgegen. -/
+  medizinischeGruende : Wertung := .offen
+  /-- Lit d: unzumutbare Belastung durch Entfernung oder Wegverhältnisse. -/
+  wegUnzumutbar : Wertung := .offen
+
+/-- § 21 Abs 2: Ist das Kind ausgenommen? -/
+def ausgenommen (l : Lage) : Wertung :=
+  (Wertung.ofBool l.vorzeitigVolksschule).oder (l.behinderungMitFoerderbedarf.oder (l.medizinischeGruende.oder l.wegUnzumutbar))
+
+/-! ## Abs 3 und 4 -/
+
+/-- § 21 Abs 3: der rechnerisch letzte Tag der Monatsfrist für den Feststellungsbescheid. -/
+def bescheidBis (antrag : Datum) : Datum := antrag.plusMonate 1
+
+/-- Welcher Kindergarten ist zu besuchen? -/
+inductive Platz where
+  /-- Freie Wahl der Erziehungsberechtigten. -/
+  | freieWahl
+  /-- Der von der Gemeinde zugewiesene Platz. -/
+  | zugewiesen
+  /-- Die Bereitstellung ist geltend gemacht, ein Platz noch nicht zugewiesen: nicht geregelt. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 4: freie Wahl, außer die Bereitstellung wurde nach § 19a Abs 1 geltend gemacht. -/
+def platzwahl (geltendGemacht zugewiesen : Bool) : Platz :=
+  if !geltendGemacht then .freieWahl else if zugewiesen then .zugewiesen else .nichtGeregelt
+
+/-! ## § 23 Abs 2 und 3 -/
+
+/-- § 23 Abs 2: Gilt die Besuchspflicht an diesem Tag? -/
+def pflichtAmTag (stichtag : Datum) (schulfrei unbenuetzbar katastrophe zwingenderGrund : Bool) : Option Bool :=
+  if Datum.lt stichtag modellBeginn then none
+  else some (!schulfrei && !unbenuetzbar && !katastrophe && !zwingenderGrund)
+
+/-- Die Gründe des Fernbleibens nach § 23 Abs 3. -/
+inductive Grund where
+  /-- Lit a: Erkrankung des Kindes oder eines Angehörigen, Tod eines Angehörigen. -/
+  | erkrankungOderTod
+  /-- Lit b: Urlaub; `tageImZeitraum` sind die Urlaubstage im Zeitraum nach § 21 Abs 1 einschließlich dieses Urlaubs. -/
+  | urlaub (tageImZeitraum : Nat)
+  /-- Lit c: außergewöhnliches Ereignis. -/
+  | aussergewoehnlich
+  /-- Lit d: Maßnahmen nach dem Epidemiegesetz 1950 oder dem COVID-19-Maßnahmengesetz. -/
+  | epidemie
+  /-- Ein anderer Grund. -/
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 23 Abs 3 Satz 1: Ist das Fernbleiben gerechtfertigt? -/
+def fernbleibenGerechtfertigt : Grund → Wertung
+  | .erkrankungOderTod => .ja
+  | .urlaub t => if t ≤ 35 then .ja else .offen
+  | .aussergewoehnlich => .ja
+  | .epidemie => .ja
+  | .sonstiger => .offen
+
+/-! ## Sätze -/
+
+/-- § 21 Abs 1: der zweite Montag im September 2026 ist der 14., 2027 der 13., 2030 der 9. -/
+theorem zweiter_montag_beispiele :
+    zweiterMontagSeptember 2026 = ⟨2026, 9, 14⟩ ∧ zweiterMontagSeptember 2027 = ⟨2027, 9, 13⟩ ∧
+    zweiterMontagSeptember 2030 = ⟨2030, 9, 9⟩ := by
+  decide +kernel
+
+/-- § 21 Abs 1: Für jedes Jahr liegt der berechnete Tag zwischen dem 8. und dem 14. September. -/
+theorem zweiter_montag_spanne (j : Nat) :
+    8 ≤ (zweiterMontagSeptember j).tag ∧ (zweiterMontagSeptember j).tag ≤ 14 := by
+  unfold zweiterMontagSeptember
+  dsimp only
+  omega
+
+example : 8 ≤ (zweiterMontagSeptember 2026).tag := (zweiter_montag_spanne 2026).1
+
+/-- § 21 Abs 1: Der Tag vor dem zweiten Montag zählt nicht, der Montag zählt; der Tag des Beginns der Hauptferien nicht. -/
+theorem zeitraum_grenzen :
+    imPflichtzeitraum 2026 ⟨2027, 7, 10⟩ ⟨2026, 9, 13⟩ = false ∧ imPflichtzeitraum 2026 ⟨2027, 7, 10⟩ ⟨2026, 9, 14⟩ = true ∧
+    imPflichtzeitraum 2026 ⟨2027, 7, 10⟩ ⟨2027, 7, 9⟩ = true ∧ imPflichtzeitraum 2026 ⟨2027, 7, 10⟩ ⟨2027, 7, 10⟩ = false := by
+  decide +kernel
+
+/-- § 21 Abs 2: Ein vorzeitiger Volksschulbesuch allein befreit; ohne jeden Grund nicht; eine offene Behinderungsfrage bleibt
+offen. -/
+theorem ausnahme_beispiele :
+    ausgenommen ⟨true, .nein, .nein, .nein⟩ = .ja ∧ ausgenommen ⟨false, .nein, .nein, .nein⟩ = .nein ∧
+    ausgenommen ⟨false, .offen, .nein, .nein⟩ = .offen ∧ ausgenommen ⟨false, .offen, .ja, .nein⟩ = .ja := by
+  decide
+
+/-- § 21 Abs 3: Antrag am 31. Jänner 2027, rechnerisches Ende am 28. Februar (Klemmregel). -/
+theorem bescheid_bis_klemmung : bescheidBis ⟨2027, 1, 31⟩ = ⟨2027, 2, 28⟩ ∧ bescheidBis ⟨2027, 3, 15⟩ = ⟨2027, 4, 15⟩ := by
+  decide
+
+/-- § 21 Abs 4: freie Wahl ohne Geltendmachung; nach Zuweisung der zugewiesene Platz. -/
+theorem platzwahl_faelle :
+    platzwahl false false = .freieWahl ∧ platzwahl true true = .zugewiesen ∧ platzwahl true false = .nichtGeregelt := by
+  decide
+
+/-- § 23 Abs 2: Die Pflicht gilt nicht an schulfreien Tagen und nicht bei unbenützbarem Gebäude, Katastrophe oder zwingendem
+Grund. -/
+theorem pflichtAmTag_faelle :
+    pflichtAmTag modellBeginn false false false false = some true ∧ pflichtAmTag modellBeginn true false false false = some false ∧
+    pflichtAmTag modellBeginn false true false false = some false ∧ pflichtAmTag modellBeginn false false true false = some false ∧
+    pflichtAmTag modellBeginn false false false true = some false ∧ pflichtAmTag ⟨2026, 12, 23⟩ false false false false = none := by
+  decide
+
+/-- § 23 Abs 3: bis 35 Urlaubstage gerechtfertigt, darüber offen; Erkrankung, außergewöhnliches Ereignis und Epidemiemaßnahmen
+gerechtfertigt. -/
+theorem fernbleiben_grenzen :
+    fernbleibenGerechtfertigt (.urlaub 35) = .ja ∧ fernbleibenGerechtfertigt (.urlaub 36) = .offen ∧
+    fernbleibenGerechtfertigt .erkrankungOderTod = .ja ∧ fernbleibenGerechtfertigt .epidemie = .ja ∧
+    fernbleibenGerechtfertigt .aussergewoehnlich = .ja ∧ fernbleibenGerechtfertigt .sonstiger = .offen := by
+  decide
+
+/-! ## § 3a: vorzeitige Aufnahme -/
+
+/-- § 3a Abs 1 und 2: Liegt der Geburtstag „innerhalb der folgenden“ `monate` Monate nach der Aufnahme? Beide Lesarten (Monatsfrist
+ab der Aufnahme; folgende Kalendermonate) müssen übereinstimmen, sonst `offen`. Ein Geburtstag vor der Aufnahme oder an ihr: `nein`,
+denn dann ist das Alter erreicht und Abs 1 und 2 passen nicht. -/
+def geburtstagInFolgemonaten (aufnahme geburtstag : Datum) (monate : Nat) : Wertung :=
+  if Datum.le geburtstag aufnahme then .nein
+  else
+    let frist := Datum.le geburtstag (aufnahme.plusMonate monate)
+    let ende := aufnahme.plusMonate monate
+    let kalender := Datum.le geburtstag ⟨ende.jahr, ende.monat, Datum.tageImMonat ende.jahr ende.monat⟩ &&
+      !(geburtstag.jahr == aufnahme.jahr && geburtstag.monat == aufnahme.monat)
+    if frist && kalender then .ja else if frist || kalender then .offen else .nein
+
+/-- § 3a Abs 1: Aufnahme in die Kindertagesstätte vor dem ersten Geburtstag. -/
+def vorzeitigKindertagesstaette (aufnahme ersterGeburtstag : Datum) (paedagogischSinnvoll : Wertung) : Wertung :=
+  (geburtstagInFolgemonaten aufnahme ersterGeburtstag 1).und paedagogischSinnvoll
+
+/-- § 3a Abs 2: Aufnahme in den Kindergarten vor dem dritten Geburtstag. -/
+def vorzeitigKindergarten (aufnahme dritterGeburtstag : Datum) (paedagogischSinnvoll : Wertung) : Wertung :=
+  (geburtstagInFolgemonaten aufnahme dritterGeburtstag 3).und paedagogischSinnvoll
+
+/-- Stand der Anzeige nach § 3a Abs 6. -/
+inductive Untersagungsstand where
+  | genehmigt
+  | untersagt
+  | schwebend
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 3a Abs 6: vier Wochen ab der Anzeige; `untersagt` ist der Tag des Untersagungsbescheids. Nach Ablauf gilt die Aufnahme als
+genehmigt. -/
+def aufnahmeStand (anzeige : Datum) (untersagt : Option Datum) (heute : Datum) : Untersagungsstand :=
+  let r := anzeige.plusTage 28
+  let e := Ende.aus r.toTag (fristendeAvg33 r).toTag
+  match untersagt with
+  | some u =>
+    match e.rechtzeitig u.toTag with
+    | .ja => .untersagt
+    | .nein => .genehmigt
+    | .offen => .offen
+  | none =>
+    if e.spaet < heute.toTag then .genehmigt
+    else if heute.toTag ≤ e.frueh then .schwebend
+    else .offen
+
+/-- § 3a Abs 6 letzter Satz: Darf das Kind am Tag `heute` aufgenommen werden? Erst wenn die Aufnahme als genehmigt gilt. -/
+def aufnahmeZulaessig (s : Untersagungsstand) : Wertung :=
+  match s with
+  | .genehmigt => .ja
+  | .untersagt => .nein
+  | .schwebend => .nein
+  | .offen => .offen
+
+/-! ## § 20a: Information -/
+
+/-- § 20a: Hat das Kind bis zum Ablauf des 1. September `jahr` das fünfte Lebensjahr vollendet (Lesart Lebensalter, siehe Kopf)? -/
+def fuenfBisErstemSeptember (geburt : Datum) (jahr : Nat) : Bool :=
+  Datum.le geburt ⟨jahr - 5, 9, 2⟩
+
+/-- § 20a: Informationsfrist bis zum 1. April des Kalenderjahres. -/
+def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Bool :=
+  Datum.le informiert ⟨jahr, 4, 1⟩
+
+/-! ## § 24: Erfüllung außerhalb des Kindergartens -/
+
+/-- § 24 Abs 1: Kann die Pflicht durch eine andere Einrichtung oder häusliche Erziehung erfüllt werden? -/
+def erfuellbarAnderswo (aufgabenGleichwertig deutschfoerderungNoetig : Wertung) (nachgewiesen : Bool) : Wertung :=
+  (aufgabenGleichwertig.und deutschfoerderungNoetig.nicht).und (Wertung.ofBool nachgewiesen)
+
+/-- § 24 Abs 2 Satz 1: Anzeige bis 1. Mai vor dem Kindergartenjahr, das im September `jahr` beginnt. -/
+def anzeige24Rechtzeitig (jahr : Nat) (angezeigt : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung ⟨jahr, 5, 1⟩ angezeigt
+
+/-! ## § 57: Strafen -/
+
+/-- Die Übertretungen des § 57 Abs 1 lit i und j. -/
+inductive Uebertretung where
+  /-- Lit i: kein Besuch trotz bereitgestellten Platzes. -/
+  | keinBesuch
+  /-- Lit j: Besuchsausmaß nach § 23 nicht erreicht. -/
+  | ausmass
+  deriving DecidableEq, Repr
+
+/-- § 57 Abs 2: der Strafrahmen in Cent `(Mindeststrafe, Höchststrafe)`; für lit j nennt Abs 2 keinen. -/
+def strafrahmen : Uebertretung → Option (Nat × Nat)
+  | .keinBesuch => some (11000, 44000)
+  | .ausmass => none
+
+/-! ### Sätze zu §§ 3a, 20a, 24, 57 -/
+
+/-- § 3a Abs 2: Aufnahme am 1. September 2027. Dritter Geburtstag am 30. November und am 1. Dezember 2027: `ja`; am 2. Dezember 2027:
+`offen` (nach der Monatsfrist zu spät, nach Kalendermonaten noch im Dezember); am 1. Jänner 2028 und am Aufnahmetag: `nein`. -/
+theorem vorzeitig_grenzen :
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 11, 30⟩ .ja = .ja ∧
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 12, 1⟩ .ja = .ja ∧
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 12, 2⟩ .ja = .offen ∧
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2028, 1, 1⟩ .ja = .nein ∧
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ .ja = .nein := by
+  decide
+
+/-- § 3a Abs 1: ohne pädagogischen Sinn keine Aufnahme. -/
+theorem vorzeitig_ohne_sinn (a g : Datum) : vorzeitigKindertagesstaette a g .nein = .nein := by
+  unfold vorzeitigKindertagesstaette
+  cases geburtstagInFolgemonaten a g 1 <;> rfl
+
+example : vorzeitigKindertagesstaette ⟨2027, 1, 10⟩ ⟨2027, 2, 5⟩ .nein = .nein := vorzeitig_ohne_sinn _ _
+
+/-- § 3a Abs 6: Anzeige am 1. März 2027, vier Wochen enden am 29. März 2027 (Ostermontag): Am 29. März schwebt die Anzeige, am
+30. März ist offen, ob die Frist abgelaufen ist, am 31. März gilt die Aufnahme als genehmigt. Während des Schwebens ist sie
+unzulässig. -/
+theorem untersagung_grenzen :
+    aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 29⟩ = .schwebend ∧ aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 31⟩ = .genehmigt ∧
+    aufnahmeZulaessig .schwebend = .nein ∧ aufnahmeZulaessig .genehmigt = .ja := by
+  decide +kernel
+
+/-- § 20a: Geboren am 2. September 2022 wird bis zum Ablauf des 1. September 2027 noch fünf, am 3. September 2022 nicht. -/
+theorem fuenf_grenzen :
+    fuenfBisErstemSeptember ⟨2022, 9, 2⟩ 2027 = true ∧ fuenfBisErstemSeptember ⟨2022, 9, 3⟩ 2027 = false ∧
+    informationRechtzeitig 2027 ⟨2027, 4, 1⟩ = true ∧ informationRechtzeitig 2027 ⟨2027, 4, 2⟩ = false := by
+  decide
+
+/-- § 24 Abs 1: Alle drei Voraussetzungen sind nötig. -/
+theorem anderswo_beispiele :
+    erfuellbarAnderswo .ja .nein true = .ja ∧ erfuellbarAnderswo .ja .ja true = .nein ∧
+    erfuellbarAnderswo .nein .nein true = .nein ∧ erfuellbarAnderswo .ja .nein false = .nein ∧
+    erfuellbarAnderswo .offen .nein true = .offen := by
+  decide
+
+/-- § 24 Abs 2: 2027 ist der 1. Mai ein Samstag: rechtzeitig, am 3. Mai offen, am 4. Mai nicht. -/
+theorem anzeige24_grenzen :
+    anzeige24Rechtzeitig 2027 ⟨2027, 5, 1⟩ = .ja ∧ anzeige24Rechtzeitig 2027 ⟨2027, 5, 3⟩ = .offen ∧
+    anzeige24Rechtzeitig 2027 ⟨2027, 5, 4⟩ = .nein := by
+  decide +kernel
+
+/-- § 57 Abs 2: lit i hat einen Rahmen von 110 bis 440 Euro, lit j keinen. -/
+theorem strafrahmen_faelle :
+    strafrahmen .keinBesuch = some (11000, 44000) ∧ strafrahmen .ausmass = none := ⟨rfl, rfl⟩
+
+end AustrianLawLean.KKBBG.Besuchsausnahmen
