@@ -122,8 +122,17 @@ sind nur Rechtssätze, die über den Wortlaut hinausgehen (die Sätze stehen bei
 **Stand der Suche zum „Ausmaß der Überschreitung“ (§ 12 Abs 5, Issue #1058, teilweise; RIS, 24. 12. 2026):** VwGH mit den
 Suchworten ‚Ausmaß der Überschreitung Kleingarten‘ 23 Treffer; von den noch nicht zitierten wurden die zehn neuesten
 abgerufen und nach Stichwörtern durchsucht. Mit der Norm ‚KlGG Wr 1996 §12‘ und ‚Balkon Dachvorsprung‘ ein Treffer
-(2008/05/0133, in dieser Suche nicht erneut gelesen). LVwG 34 Treffer (alle Länder), zehn abgerufen. In den abgerufenen
-Texten fand sich zur Frage nur VGW-112/067/2255/2025 (siehe „Spannungen“); die übrigen Treffer sind nicht gelesen. Der Satz
+(2008/05/0133, siehe unten). LVwG 34 Treffer (alle Länder), zehn abgerufen. In den abgerufenen
+Texten fand sich zur Zurechnung VGW-112/067/2255/2025 (siehe „Spannungen“). Danach im Volltext gelesen:
+* LVwG Wien 16. 12. 2019, VGW-211/026/7935/2019/VOR (`ECLI:AT:LVWGWI:2019:VGW.211.026.7935.2019.VOR`): Die Behörde bringt in
+  ihrer Vorstellung zu einem 1,60 m ausladenden Balkon vor, es ‚wäre die überschrittene Fläche der bebauten Fläche
+  anzurechnen‘. Das ist Parteivorbringen; das Gericht entscheidet darüber nicht (es ging um einen Zubau).
+* VwGH 13. 4. 2010, 2008/05/0133, zum Umfang eines Bauauftrags, nicht zur Flächenrechnung: Zu einem 1,50 m tiefen
+  Dachvorsprung (`ECLI:AT:VWGH:2010:2008050133.X00`) »stellt eine bauliche Einheit dar, sodass auch keine Bedenken dagegen bestehen, dass der gesamte Dachvorsprung und nicht etwa nur der über 0,70 m hinausragende Teil den Gegenstand des Bauauftrages bildete«.
+  Ein Beseitigungsauftrag kann also den ganzen Bauteil erfassen, auch wenn nur der Teil über der Grenze zur bebauten
+  Fläche zählt.
+
+Die übrigen Treffer sind nicht gelesen. Der Satz
 steht in allen drei Fassungen des § 12 seit 1. 1. 2014 (`LWI40001409`, `LWI40013151`, `LWI40016494`), ebenso die Grenzen
 70 cm und 1,20 m. Materialien nicht gelesen.
 
@@ -138,16 +147,18 @@ steht in allen drei Fassungen des § 12 seit 1. 1. 2014 (`LWI40001409`, `LWI4001
   festsetzt, die zulässige bebaute Fläche bleibt höchstens 35, 50 bzw. 16 m²; das steckt schon im Minimum der Definition.
 * **Balkon mit Freibetrag, Gerätehütte mit Freigrenze (`balkon_freibetrag`, `huette_freigrenze`):** Ein Balkon, der 1 cm
   weiter ausladet als 1,20 m, bringt nur diesen Zentimeter mal seine Länge in die bebaute Fläche (§ 12 Abs 5: „im Ausmaß der
-  Überschreitung“; Lesart, nur der Streifen zählt). Die Gerätehütte nach § 12 Abs 4 dagegen ist mit 5 m² Bodenfläche ganz frei; mit 1 cm² mehr fällt sie
+  Überschreitung“). Grund: Zählte der ganze Bauteil, wären diese Worte ohne Wirkung, und für die volle Zurechnung hat das
+  Gesetz im nächsten Satz eine eigene Formulierung („Erker sind der bebauten Fläche zuzurechnen.“). Die Gerätehütte nach § 12 Abs 4 dagegen ist mit 5 m² Bodenfläche ganz frei; mit 1 cm² mehr fällt sie
   ganz aus Abs 4 und ist auch kein Nebengebäude nach § 2 Abs 9 mehr: Ohne Aufenthaltsraum ist sie in einem Kleingarten dann
   keine der zulässigen Gebäudearten (`schuppen_1087`). Verfehlt eine Hütte bis 5 m² und 3 m Abs 4 nur wegen Fenster, Keller oder
   Höhe über 2,20 m, bleibt sie ein zulässiges Nebengebäude und zählt in die bebaute Fläche
   (am Beispiel mit Fenster: `huette_mit_fenster_ist_nebengebaeude`; Keller und Höhe über 2,20 m sind nicht gesondert bewiesen).
-* **Wann die Lesart zum Balkon entscheidet (`ausmass_unterschied`, `ausmass_gleich_gdw`, `flaeche_lesart_offen_gdw`,
-  Issue #1058):** Beide Lesarten rechnen für einen Bauteil bis zur Grenze dasselbe zu (nichts), darüber unterscheiden sie sich
-  genau um den Freibetrag (1,20 m bzw. 70 cm mal Länge). Auf das Ergebnis der Flächenprüfung wirkt das nur, wenn die
-  höchstzulässige Fläche zwischen den beiden Summen liegt. Nach der Gegenlesart springt die Zurechnung bei 1 cm Überschreitung
-  auf die ganze Ausladung (`ausmass_sprung`); „kein Sprung“ (`balkon_freibetrag`) gilt nur für die Streifen-Lesart.
+* **Was eine Zurechnung des ganzen Bauteils änderte (`ausmass_unterschied`, `ausmass_gleich_gdw`, `flaeche_lesart_offen_gdw`,
+  Issue #1058; Vergleich, nicht das Ergebnis des Modells):** Bis zur Grenze rechnen beide Wege dasselbe zu (nichts),
+  darüber unterscheiden sie sich genau um den Freibetrag (1,20 m bzw. 70 cm mal Länge). Auf die Flächenprüfung wirkt das nur,
+  wenn die höchstzulässige Fläche zwischen den beiden Summen liegt. Zählte der ganze Bauteil, spränge die Zurechnung bei 1 cm
+  Überschreitung auf die ganze Ausladung (`ausmass_sprung`); nach der Rechnung des Modells gibt es keinen Sprung
+  (`balkon_freibetrag`).
 * **Sprung bei 10 m Gartenbreite (`abstand_sprung_10m`):** Ein freistehendes Kleingartenhaus braucht in einem 9,99 m breiten
   Garten 1 m Abstand zur Nachbargrenze, in einem 10 m breiten 2 m. Dazwischen (1 m bis unter 2 m) ist es im breiteren Garten
   unzulässig.
@@ -183,9 +194,11 @@ steht schon im Ortsaugenschein der Behörde; deren wiedergegebene Begründung f�
 Überschreitung‘ an. Für das Ergebnis kam es
 darauf nicht an: Wohnhaus (49,96 m²) und Poolhaus (5,36 m²) überschreiten die 50 m² schon ohne den Vorsprung.
 
-**Modell:** `Bebauung.bebauteFlaeche`, `maengel` und `zulaessigkeit` rechnen nur den Streifen über der Grenze zu (Lesart; dafür
-spricht, dass der folgende Satz anders formuliert: „Erker sind der bebauten Fläche zuzurechnen.“). `flaecheBeideLesarten`
-führt beide Lesarten und ist `offen`, wo sie verschieden ausgehen (`flaeche_lesart_offen_gdw`, Unterschied am Beispiel in
+**Modell:** `Bebauung.bebauteFlaeche`, `maengel` und `zulaessigkeit` rechnen nur den Streifen über der Grenze zu. Dafür
+spricht: Zählte der ganze Bauteil, wären die Worte „im Ausmaß der Überschreitung“ ohne Wirkung; und für die volle
+Zurechnung hat das Gesetz im nächsten Satz eine eigene Formulierung („Erker sind der bebauten Fläche zuzurechnen.“). Die
+Aussage des Gerichts weicht davon ab, ist nicht begründet und trug das Ergebnis nicht. `Bebauung.flaecheBeideLesarten`
+stellt die Rechnung mit dem ganzen Bauteil zum Vergleich daneben und ist nicht das Ergebnis des Modells (Beispiel in
 `Faelle.Kleingarten.variante_haengt_an_lesart`).
 
 ## Nicht modelliert
@@ -205,7 +218,7 @@ führt beide Lesarten und ist `offen`, wo sie verschieden ausgehen (`flaeche_les
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 5, 7, 12 bis 16 Wiener Kleingartengesetz 1996, VwGH 2003/05/0032, 2009/05/0012, 2013/05/0043, 2005/05/0316 | `flaeche_zulaessig_gdw`, `volle_flaeche_ab`, `plan_erhoeht_nie`, `balkon_freibetrag`, `flaeche_lesart_offen_gdw`, `abstand_sprung_10m`, `haus_terrasse_drittel`, `grenzen_reichen_nicht`
+-- Modultabelle: §§ 1, 2, 3, 5, 7, 12 bis 16 Wiener Kleingartengesetz 1996, VwGH 2003/05/0032, 2009/05/0012, 2013/05/0043, 2005/05/0316 | `flaeche_zulaessig_gdw`, `volle_flaeche_ab`, `plan_erhoeht_nie`, `balkon_freibetrag`, `abstand_sprung_10m`, `haus_terrasse_drittel`, `grenzen_reichen_nicht`
 
 namespace AustrianLawLean.WKlG.Bebauung
 
@@ -648,7 +661,7 @@ inductive Mangel
 
 /-- Die Mängel eines Vorhabens nach den modellierten Grenzen der §§ 7, 12, 13, 14 Abs 3 und 16. Leere Liste heißt nur: Diese
     Grenzen sind eingehalten (siehe `zulaessigkeit`). Die Abstände gelten nur für das Haus (§ 14 Abs 3 Satz 6). Die bebaute
-    Fläche rechnet mit der Lesart `streifen` zu § 12 Abs 5 (`flaecheBeideLesarten` führt beide). -/
+    Fläche rechnet nach § 12 Abs 5 nur den Streifen über der Grenze zu. -/
 def maengel (k : Kleingarten) (v : Vorhaben) : List Mangel :=
   (if v.gebaeude.all (fun x => art k.gebiet x != .keineZulaessigeArt) then [] else [.artUnzulaessig])
   ++ (if v.gebaeude.all (fun x => art k.gebiet x == .keineZulaessigeArt || groesseEingehalten k.gebiet x) then []
@@ -670,8 +683,7 @@ def grenzenFestgestellt (k : Kleingarten) (v : Vorhaben) : Bool := (maengel k v)
     und befestigte Flächen nur im unbedingt erforderlichen Ausmaß vorliegen (§ 16 Abs 2 erster Satz) und was unter „Nicht
     modelliert“ steht (etwa § 14 Abs 1 und 2, § 15 Abs 2 bis 9). Die ersten beiden sind Rechtsfragen (VwGH 27. 8. 2014,
     2013/05/0043, `ECLI:AT:VWGH:2014:2013050043.X05`: »stellen Rechtsfragen dar, die nicht mit Sachverständigenbeweis zu
-    klären sind«). `ja` heißt also nur: im Modell und nach der Streifen-Lesart zu § 12 Abs 5 zulässig, wenn der Aufrufer die übrigen
-    Anforderungen bejaht (beide Lesarten: `flaecheBeideLesarten`). -/
+    klären sind«). `ja` heißt also nur: im Modell zulässig, wenn der Aufrufer die übrigen Anforderungen bejaht. -/
 def zulaessigkeit (k : Kleingarten) (v : Vorhaben) (uebrige : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (grenzenFestgestellt k v)) uebrige
 
@@ -696,31 +708,32 @@ theorem zulaessigkeit_monoton (k : Kleingarten) (v : Vorhaben) : Monoton (zulaes
 theorem zulaessigkeit_exakt (k : Kleingarten) (v : Vorhaben) : Exakt (zulaessigkeit k v) :=
   AustrianLawLean.Grundlagen.WertungSchnittstelle.Exakt.ofBool_und (grenzenFestgestellt k v) exakt_wertung
 
-/-! ## Die offene Frage zum „Ausmaß der Überschreitung“ (§ 12 Abs 5, Issue #1058) -/
+/-! ## Vergleich zum „Ausmaß der Überschreitung“ (§ 12 Abs 5, Issue #1058) -/
 
-/-- Die zwei Lesarten zu § 12 Abs 5: Wird eine Grenze überschritten, sind die Bauteile „im Ausmaß der Überschreitung“
-    zuzurechnen. `streifen`: nur was über die Grenze hinausragt (die Lesart, nach der `Bauteil.zugerechnet`, `maengel`
-    und `zulaessigkeit` rechnen). `ganzerBauteil` (Gegenlesart): der überschreitende Bauteil mit seiner ganzen Ausladung. -/
+/-- Zwei Rechenwege zum Vergleich: Wird eine Grenze überschritten, sind die Bauteile „im Ausmaß der Überschreitung“
+    zuzurechnen. `streifen`: nur was über die Grenze hinausragt; das ist die Rechnung des Modells (`Bauteil.zugerechnet`,
+    `maengel`, `zulaessigkeit`; Gründe im Kopf). `ganzerBauteil`: der überschreitende Bauteil mit seiner ganzen Ausladung;
+    nur zum Vergleich (siehe „Spannungen“). -/
 inductive Ausmasslesart
   | streifen
   | ganzerBauteil
   deriving DecidableEq, Repr
 
-/-- Die zugerechnete Fläche (cm²) eines Bauteils nach der Lesart `l`. Bis zur Grenze rechnet keine von beiden etwas zu. -/
+/-- Die zugerechnete Fläche (cm²) eines Bauteils nach dem Rechenweg `l`. Bis zur Grenze rechnet keine von beiden etwas zu. -/
 def Bauteil.zugerechnetNach (l : Ausmasslesart) (b : Bauteil) : Nat :=
   match l with
   | .streifen => b.zugerechnet
   | .ganzerBauteil => if b.art.grenze < b.ausladung then b.ausladung * b.laenge else 0
 
-/-- Die bebaute Fläche des Vorhabens nach der Lesart `l`, sonst wie `bebauteFlaeche`. -/
+/-- Die bebaute Fläche des Vorhabens nach dem Rechenweg `l`, sonst wie `bebauteFlaeche`. -/
 def bebauteFlaecheNach (l : Ausmasslesart) (v : Vorhaben) : Nat :=
   (v.gebaeude.map Gebaeude.flaeche).foldr (· + ·) 0
   + (v.bauteile.map (Bauteil.zugerechnetNach l)).foldr (· + ·) 0
 
-/-- Die Lesart `streifen` ist die Rechnung von `bebauteFlaeche`. *Ausgewiesen:* entfaltet nur die Definitionen. -/
+/-- Der Rechenweg `streifen` ist die Rechnung von `bebauteFlaeche`. *Ausgewiesen:* entfaltet nur die Definitionen. -/
 theorem bebauteFlaecheNach_streifen (v : Vorhaben) : bebauteFlaecheNach .streifen v = bebauteFlaeche v := rfl
 
-/-- **Satz (Größe des Unterschieds):** Für jeden Bauteil über der Grenze rechnet die Gegenlesart genau den Freibetrag
+/-- **Satz (Größe des Unterschieds):** Für jeden Bauteil über der Grenze rechnet der Vergleichsweg `ganzerBauteil` genau den Freibetrag
     (Grenze mal Länge) zusätzlich zu, für jeden anderen nichts zusätzlich. -/
 theorem ausmass_unterschied (b : Bauteil) :
     b.zugerechnetNach .ganzerBauteil
@@ -730,7 +743,7 @@ theorem ausmass_unterschied (b : Bauteil) :
   · next h => rw [← Nat.add_mul, Nat.sub_add_cancel (Nat.le_of_lt h)]
   · next h => rw [Nat.sub_eq_zero_of_le (Nat.le_of_not_lt h), Nat.zero_mul]
 
-/-- **Satz (wann die Frage offen bleiben kann):** Beide Lesarten rechnen für einen Bauteil genau dann dasselbe zu, wenn er die
+/-- **Satz (wann die Rechenwege dasselbe geben):** Beide rechnen für einen Bauteil genau dann dasselbe zu, wenn er die
     Grenze nicht überschreitet (oder keine Länge hat). -/
 theorem ausmass_gleich_gdw (b : Bauteil) :
     b.zugerechnetNach .streifen = b.zugerechnetNach .ganzerBauteil ↔ b.ausladung ≤ b.art.grenze ∨ b.laenge = 0 := by
@@ -748,14 +761,14 @@ theorem ausmass_gleich_gdw (b : Bauteil) :
       · simp [hl]
   · next h => exact ⟨fun _ => Or.inl (Nat.le_of_not_lt h), fun _ => rfl⟩
 
-/-- **Satz (Sprung nach der Gegenlesart):** 1 cm über der Grenze rechnet die Lesart `streifen` 1 cm mal Länge zu, die
-    Gegenlesart die ganze Ausladung mal Länge. Dass es keinen Sprung gibt (`balkon_freibetrag`), gilt nur für `streifen`. -/
+/-- **Satz (Sprung im Vergleichsweg):** 1 cm über der Grenze rechnet `streifen` 1 cm mal Länge zu,
+    `ganzerBauteil` die ganze Ausladung mal Länge. Dass es keinen Sprung gibt (`balkon_freibetrag`), gilt nur für `streifen`. -/
 theorem ausmass_sprung (a : Auskragung) (laenge : Nat) :
     Bauteil.zugerechnetNach .streifen ⟨a, a.grenze + 1, laenge⟩ = laenge ∧
     Bauteil.zugerechnetNach .ganzerBauteil ⟨a, a.grenze + 1, laenge⟩ = (a.grenze + 1) * laenge := by
   simp [Bauteil.zugerechnetNach, Bauteil.zugerechnet, Nat.add_sub_cancel_left]
 
-/-- Nach `streifen` ist die bebaute Fläche jedes Vorhabens höchstens so groß wie nach der Gegenlesart. -/
+/-- Nach `streifen` ist die bebaute Fläche jedes Vorhabens höchstens so groß wie im Vergleichsweg. -/
 theorem bebauteFlaecheNach_le (v : Vorhaben) :
     bebauteFlaecheNach .streifen v ≤ bebauteFlaecheNach .ganzerBauteil v := by
   have h : ∀ bs : List Bauteil, (bs.map (Bauteil.zugerechnetNach .streifen)).foldr (· + ·) 0
@@ -769,15 +782,16 @@ theorem bebauteFlaecheNach_le (v : Vorhaben) :
       simpa only [List.map_cons, List.foldr_cons] using Nat.add_le_add hb ih
   exact Nat.add_le_add_left (h v.bauteile) _
 
-/-- **§ 12 Abs 1 bis 5 unter beiden Lesarten** (nur die bebaute Fläche, nicht die übrigen Grenzen): `ja`, wenn die Fläche auch
-    nach der Gegenlesart eingehalten ist, `nein`, wenn sie schon nach `streifen` verletzt ist, sonst `offen`. -/
+/-- **Vergleich der beiden Rechenwege** (nur die bebaute Fläche, nicht die übrigen Grenzen), nicht das Ergebnis des
+    Modells (das ist `flaecheEingehalten` mit `bebauteFlaeche`): `ja`, wenn die Fläche auch mit dem ganzen Bauteil eingehalten
+    ist, `nein`, wenn sie schon mit dem Streifen verletzt ist, `offen`, wenn die Rechenwege verschieden ausgehen. -/
 def flaecheBeideLesarten (k : Kleingarten) (v : Vorhaben) : Wertung :=
   if flaecheEingehalten k (bebauteFlaecheNach .ganzerBauteil v) then .ja
   else if flaecheEingehalten k (bebauteFlaecheNach .streifen v) then .offen
   else .nein
 
-/-- **Satz (wann die offene Frage entscheidet):** Das Ergebnis ist genau dann `offen`, wenn die höchstzulässige Fläche von der
-    Rechnung `streifen` eingehalten und von der Gegenlesart überschritten wird. Für jeden Kleingarten und jedes Vorhaben. -/
+/-- **Satz (wann die Rechenwege verschieden ausgehen):** Der Vergleich ist genau dann `offen`, wenn die höchstzulässige Fläche
+    mit `streifen` eingehalten und mit `ganzerBauteil` überschritten wird. Für jeden Kleingarten und jedes Vorhaben. -/
 theorem flaeche_lesart_offen_gdw (k : Kleingarten) (v : Vorhaben) :
     flaecheBeideLesarten k v = .offen ↔
       bebauteFlaecheNach .streifen v ≤ zulaessigeFlaeche k ∧ zulaessigeFlaeche k < bebauteFlaecheNach .ganzerBauteil v := by
@@ -786,8 +800,8 @@ theorem flaeche_lesart_offen_gdw (k : Kleingarten) (v : Vorhaben) :
   cases flaecheEingehalten k (bebauteFlaecheNach .ganzerBauteil v) <;>
     cases flaecheEingehalten k (bebauteFlaecheNach .streifen v) <;> simp
 
-/-- **Satz (entschieden):** `ja` heißt, dass die Fläche nach jeder der beiden Lesarten eingehalten ist, `nein`, dass sie nach
-    keiner eingehalten ist. -/
+/-- **Satz (einig):** `ja` heißt, dass die Fläche nach jedem der beiden Rechenwege eingehalten ist, `nein`, dass sie nach
+    keinem eingehalten ist. -/
 theorem flaeche_lesart_entschieden (k : Kleingarten) (v : Vorhaben) :
     (flaecheBeideLesarten k v = .ja ↔ ∀ l, flaecheEingehalten k (bebauteFlaecheNach l v) = true) ∧
     (flaecheBeideLesarten k v = .nein ↔ ∀ l, flaecheEingehalten k (bebauteFlaecheNach l v) = false) := by

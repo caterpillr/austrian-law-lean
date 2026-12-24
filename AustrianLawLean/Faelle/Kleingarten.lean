@@ -26,8 +26,8 @@ am 5. Juli 2027.
   § 13 (265 m³, 5,50 m) und die Abstände sind eingehalten. Dazu scheitert die Terrasse am Drittel (unten).
 * **Der Balkon zählt zum Teil (§ 12 Abs 5, `variante_passt`):** Verkleinert die Eigentümerin das Haus auf 44 m², kommen vom Balkon nur die
   20 cm über 1,20 m dazu, mal 5 m Länge: 1 m². Die bebaute Fläche ist dann genau 45 m². Mit 1 cm² mehr Haus wäre sie zu groß.
-  Das gilt nur nach der Lesart, dass bloß der Streifen über der Grenze zählt. Zählt der ganze Balkon (7 m²), sind es 51 m²
-  (`variante_haengt_an_lesart`, offene Frage, Issue #1058).
+  Zum Vergleich (nicht das Ergebnis des Modells): Zählte der ganze Balkon (7 m²), wären es 51 m²
+  (`variante_haengt_an_lesart`, Issue #1058).
 * **Die Terrasse scheitert an beiden Grenzen des § 16, am Drittel deutlicher (`variante_passt`, `terrasse`):** Nach § 16 Abs 2
   darf die Terrasse zwei Drittel der bebauten Fläche des Hauses haben, beim 44-m²-Haus 29,3333 m²; 30 m² sind zu viel
   (Lesart: Bezug ist die Fläche des Hauses selbst, ohne den zugerechneten Balkon; mit 45 m² wären 30 m² genau zulässig, am
@@ -35,8 +35,8 @@ am 5. Juli 2027.
   des Gartens (120 m²) müssen gärtnerisch ausgestaltet sein. Neben 44 m² Haus bleiben dafür nur 16 m² Terrasse (Lesart: Haus
   und Terrasse sind nicht gärtnerisch ausgestaltet, der übrige Garten schon; der Balkon liegt über dem Garten und zählt hier
   nicht).
-* **Mit 44 m² Haus und 16 m² Terrasse ist keine modellierte Grenze verletzt (`variante_passt`; Lesart: vom Balkon zählt nur
-  der Streifen):** Zulässig ist das Haus damit noch
+* **Mit 44 m² Haus und 16 m² Terrasse ist keine modellierte Grenze verletzt (`variante_passt`):** Zulässig ist das Haus damit
+  noch
   nicht „jedenfalls“: Ob das Äußere den Charakter des Gebiets wahrt (§ 15 Abs 1) und was das Modell sonst nicht prüft, ist
   eine Wertung; offen bleibt das Ergebnis offen, nach dem VwGH (3. 5. 2011, 2009/05/0012) ist der Bau bei einem Widerspruch zu
   § 15 unzulässig.
@@ -103,9 +103,9 @@ theorem variante_passt :
     zulaessigkeit garten (vorhaben (quadratmeter 44) (quadratmeter 16)) .ja = .ja := by
   decide
 
-/-- **Die Variante hängt an der Lesart zum Balkon** (§ 12 Abs 5, Issue #1058), für jede Hausfläche `h` und Terrasse `t`:
-    Unter beiden Lesarten passt die Fläche genau bis 38 m²; darüber bis einschließlich 44 m² ist das Ergebnis offen; über
-    44 m² passt sie nach keiner. -/
+/-- **Vergleich zum Balkon** (§ 12 Abs 5, Issue #1058), für jede Hausfläche `h` und Terrasse `t`: Auch wenn der ganze
+    Balkon zählte, passte die Fläche bis 38 m²; darüber bis einschließlich 44 m² gehen die Rechenwege verschieden aus (nach
+    der Rechnung des Modells passt sie); über 44 m² passt sie nach keinem. -/
 theorem variante_haengt_an_lesart (h t : Nat) :
     (flaecheBeideLesarten garten (vorhaben h t) = .ja ↔ h ≤ quadratmeter 38) ∧
     (flaecheBeideLesarten garten (vorhaben h t) = .offen ↔ quadratmeter 38 < h ∧ h ≤ quadratmeter 44) ∧
@@ -122,8 +122,8 @@ theorem variante_haengt_an_lesart (h t : Nat) :
     · simp only [ite_eq_right h1, ite_eq_left h2, reduceCtorEq, true_iff, false_iff]; omega
     · simp only [ite_eq_right h1, ite_eq_right h2, reduceCtorEq, true_iff, false_iff]; omega
 
-/-- **Beispiel** zum Satz: Mit 44 m² Haus sind es nach der Gegenlesart 51 m²; 38 m² passen, 1 cm² mehr ist offen,
-    44 m² und 1 cm² passt nicht. -/
+/-- **Beispiel** zum Vergleich: Mit 44 m² Haus wären es mit dem ganzen Balkon 51 m²; 38 m² passen auf beiden Wegen, bei
+    1 cm² mehr gehen sie auseinander, 44 m² und 1 cm² passt auf keinem. -/
 example :
     bebauteFlaecheNach .ganzerBauteil (vorhaben (quadratmeter 44) (quadratmeter 16)) = quadratmeter 51 ∧
     flaecheBeideLesarten garten (vorhaben (quadratmeter 38) (quadratmeter 16)) = .ja ∧

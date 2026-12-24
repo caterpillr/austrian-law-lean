@@ -25,12 +25,21 @@ verbindlichen Vorvertrag erhält, sofern dieser nach dem in Z 1 genannten Zeitpu
   des Rücktrittsformblatts um maximal ein Jahr verlängert‘. Das spricht für eine Obergrenze ab einem festen Tag, sagt
   aber nicht, welcher Tag das ohne Dokument ist.
 
-**Richtlinie 2008/122/EG, Art 6** (CELEX 32008L0122, über CELLAR gelesen am 24. Dezember 2026), die §§ 8 und 9 nach den
-Erläuterungen umsetzen. Abs 2: Die Widerrufsfrist wird berechnet ‚ab dem Tag des Abschlusses des Vertrags oder
-verbindlichen Vorvertrags oder‘ ‚ab dem Tag, an dem der Verbraucher den Vertrag oder verbindlichen Vorvertrag erhält,
-sofern dieser nach dem unter Buchstabe a genannten Zeitpunkt liegt‘. Nach Abs 3 Buchstabe a endet die Widerrufsfrist
-ohne ausgefülltes Widerrufsformblatt ein Jahr und 14 Kalendertage nach dem in Abs 2 genannten Tag (Inhalt
-wiedergegeben).
+**Richtlinie 2008/122/EG** (CELEX 32008L0122, über CELLAR gelesen am 24. Dezember 2026), die §§ 8 und 9 nach den
+Erläuterungen umsetzen.
+
+* Art 6 Abs 2: ‚Die Widerrufsfrist wird wie folgt berechnet: a) ab dem Tag des Abschlusses des Vertrags oder verbindlichen
+  Vorvertrags oder b) ab dem Tag, an dem der Verbraucher den Vertrag oder verbindlichen Vorvertrag erhält, sofern dieser nach
+  dem unter Buchstabe a genannten Zeitpunkt liegt.‘ Nach Abs 3 Buchstabe a endet die Widerrufsfrist ohne ausgefülltes
+  Widerrufsformblatt ein Jahr und 14 Kalendertage nach dem in Abs 2 genannten Tag (Inhalt wiedergegeben).
+  **Richtung:** Buchstabe b spricht für das Warten auf den Erhalt, weil auch die Höchstfrist an den Tag des Abs 2 anknüpft.
+* Anhang V, Formblatt: ‚Hat der Verbraucher dieses Formblatt nicht erhalten, so beginnt die Widerrufsfrist, wenn der
+  Verbraucher dieses Formblatt erhalten hat, endet aber in jedem Fall nach einem Jahr und 14 Kalendertagen.‘ **Richtung:**
+  ein feststehendes Ende (eher Lesart `abschluss`); ab welchem Tag, sagt der Satz nicht.
+* Art 5 Abs 5 und § 6 Abs 6 TNG 2011: Der Verbraucher bekommt die Ausfertigung bei Vertragsschluss („Unmittelbar nach
+  Vertragsabschluss muss dem Verbraucher eine Ausfertigung des Vertragsdokuments zur Verfügung gestellt werden.“,
+  § 6 Abs 6). Erwägungsgrund 12 verlangt das ebenso, nennt die erweiterte Frist aber nur für fehlende Informationen.
+  **Richtung:** Die Pflicht allein entscheidet nicht, ab wann eine Frist läuft.
 
 ## Was daraus folgt und was offen bleibt
 
@@ -43,11 +52,18 @@ die Obergrenze zählt, solange das Dokument fehlt. Das Modell führt zwei **Lesa
 * `wartetAufDokument`: Der Zeitpunkt nach § 8 Abs 2 steht erst mit dem Erhalt fest; vorher läuft weder die Frist noch
   eine Obergrenze.
 
+**Fehlt nur das Dokument** (Informationen und Formblatt sind da), greift § 9 nicht. Die Lesart `abschluss` lässt dann die
+14 Tage ab dem Abschluss ablaufen; § 8 Abs 2 Z 2 stellt aber auf den späteren Erhalt ab. Ob die Frist nach Z 1 schon läuft,
+solange das Dokument nicht da ist, ist nicht entschieden. Das Modell gibt nach dem Ablauf `offen`
+(`nurDokumentFehlt_grenze`).
+
 `standOhneDokument` antwortet nur dann `laeuft`, wenn beide Lesarten so antworten, sonst `offen`, nie `abgelaufen`.
 Wird das Dokument später ausgehändigt, ist nach dem Wortlaut von § 8 Abs 2 Z 2 der Tag des Erhalts maßgeblich. Die
-Rechnung des § 9 ab diesem Tag endet frühestens 14 Tage danach (`spaetere_aushaendigung_wortlaut`). **Gegenlesart:**
-Ein nach § 9 erloschenes Recht lebt nicht wieder auf („kann das Rücktrittsrecht jedoch nicht mehr ausgeübt werden“).
-Welche gilt, ist offen; `standOhneDokument` rechnet die spätere Aushändigung nicht.
+Rechnung des § 9 ab diesem Tag endet frühestens 14 Tage danach (`spaetere_aushaendigung_wortlaut`). **Gegenlesart** bei
+fehlenden Informationen oder fehlendem Formblatt: Ein nach § 9 erloschenes Recht lebt nicht wieder auf („kann das
+Rücktrittsrecht jedoch nicht mehr ausgeübt werden“). Fehlt nur das Dokument, trägt dieser Satz nicht; dagegen spräche nur,
+dass die Frist nach Z 1 schon abgelaufen wäre. Welche Lesart gilt, ist offen; `standOhneDokument` rechnet die spätere
+Aushändigung nicht.
 
 In der Lesart `wartetAufDokument` gilt eine Erklärung vor Fristbeginn als rechtzeitig (`laeuft`). Das ist die
 unbelegte Lesart zum Absenden vor dem Fristbeginn aus `TNG/Ruecktritt.lean`.
@@ -72,7 +88,7 @@ siehe `TNG/Ruecktritt.lean`). Unionsgerichtliche Entscheidungen zu Art 6 der Ric
 
 * **Vierzehn Tage sind sicher (`ohneDokument_laeuft_bis_14`):** Bis zum 14. Tag nach dem Abschluss läuft die Frist in
   beiden Lesarten.
-* **Danach offen (`ohneDokument_beispiel`):** Ohne Dokument gibt das Modell nach dem Ende der Lesart `abschluss`
+* **Danach offen (`ohneDokument_beispiel`, `nurDokumentFehlt_grenze`):** Ohne Dokument gibt das Modell nach dem Ende der Lesart `abschluss`
   `offen`, weil die Lesart `wartetAufDokument` keine Obergrenze kennt. Dass nie `abgelaufen` herauskommt
   (`ohneDokument_nie_abgelaufen`), folgt unmittelbar aus der Definition (ausgewiesen), ebenso `ohneDokument_laeuft_gdw`.
 * **Lesart `abschluss` begrenzt auf 380 Tage (`abschluss_hoechstens_380`)**, gerechnet vor jeder Verschiebung über freie
@@ -88,7 +104,7 @@ siehe `TNG/Ruecktritt.lean`). Unionsgerichtliche Entscheidungen zu Art 6 der Ric
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Abs 2 TNG 2011 ohne Vertragsdokument, ErläutRV 1028 BlgNR XXIV. GP, Art 6 RL 2008/122/EG (Issue #833) | `ohneDokument_laeuft_bis_14`, `abschluss_hoechstens_380`, `ohneDokument_beispiel`
+-- Modultabelle: § 8 Abs 2 TNG 2011 ohne Vertragsdokument, ErläutRV 1028 BlgNR XXIV. GP, Art 6 RL 2008/122/EG (Issue #833) | `ohneDokument_laeuft_bis_14`, `abschluss_hoechstens_380`, `ohneDokument_beispiel`, `nurDokumentFehlt_grenze`
 
 namespace AustrianLawLean.TNG.OhneDokument
 
@@ -169,7 +185,8 @@ theorem fristlage_beginn (l : Lage833) : l.fristlage.beginnDatum = l.abschluss :
   simp [Lage833.fristlage, Fristlage.beginnDatum]
 
 /-- **Befund:** Bis zum 14. Tag nach dem Abschluss läuft die Frist in beiden Lesarten, gleich welche Unterlagen fehlen.
-    Für jeden Vertrag unter dem TNG 2011 mit gültigem Abschlussdatum ab 2000. -/
+    Für jeden Vertrag unter dem TNG 2011 mit gültigem Abschlussdatum ab 2000, außer gleichzeitig angebotenen
+    Tauschsystemverträgen (§ 8 Abs 3). -/
 theorem ohneDokument_laeuft_bis_14 (art : Vertragsart) (l : Lage833) (tag : Nat)
     (h : fassung art l.abschluss = some .tng2011) (h3 : ¬ (art = .tauschsystem ∧ l.gleichzeitigAngeboten = true))
     (hd : l.abschluss.gueltig = true) (h2000 : 2000 ≤ l.abschluss.jahr)
@@ -252,6 +269,17 @@ theorem ohneDokument_beispiel :
     standOhneDokument .teilzeitnutzung { nieErhalten with abschluss := ⟨2011, 2, 22⟩ } (tag 2011 3 1) = none ∧
     standOhneDokument .teilzeitnutzung { nieErhalten with abschluss := ⟨2011, 2, 23⟩ } (tag 2011 3 1) = some .laeuft ∧
     standOhneDokument .tauschsystem { nieErhalten with gleichzeitigAngeboten := true } (tag 2027 7 20) = none := by
+  decide +kernel
+
+/-- Beispiel: Vertrag am 10. Juli 2027, Informationen und Rücktrittsformular sofort, nur das Vertragsdokument fehlt. -/
+def nurDokumentFehlt : Lage833 :=
+  { nieErhalten with ruecktrittsformular := some ⟨2027, 7, 10⟩ }
+
+/-- Beispiel zum Teilfall ‚nur das Dokument fehlt‘, beide Grenztage: Die 14 Tage nach dem 10. Juli 2027 enden am Samstag,
+    24. Juli, und rücken auf Montag, den 26. Juli. Am 26. Juli läuft die Frist in beiden Lesarten, am 27. Juli ist sie offen. -/
+theorem nurDokumentFehlt_grenze :
+    standOhneDokument .teilzeitnutzung nurDokumentFehlt (tag 2027 7 26) = some .laeuft ∧
+    standOhneDokument .teilzeitnutzung nurDokumentFehlt (tag 2027 7 27) = some .offen := by
   decide +kernel
 
 /-- Beispiel zu `abschluss_hoechstens_380`: Der Abschluss am 10. Juli 2027 erreicht die Grenze (das Jahr enthält den
