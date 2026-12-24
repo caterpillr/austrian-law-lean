@@ -64,6 +64,69 @@
         "AustrianLawLean/OoeStrG/Bauabstand.lean"
       ],
       "notiz": "nur Abs 3 Z 3 (15 m), nur zitiert"
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40024697",
+      "hash": "sha256:c63401ce5272102b404fee262c540f3776c0ef1366149bc46a1b67e0e74bd41b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40024698",
+      "hash": "sha256:d0e54ee2762d3a99b1d8eb49f0a6e7b55891076c5f1e7214f51f1d8c7d61114a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LOO40024705",
+      "hash": "sha256:68a878601de5fd1347bf0c9083747c9c27982e9661a0bff6e7d9ac5be13c83c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Enteignung.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ],
+      "historisch": [
+        "LOO12008000"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO40014636",
+      "hash": "sha256:284e762f6daaaf1160f803442915b3f1b17e4426ea4abec46c3d952cd68afd3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Strafen.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
     }
   ]
 }

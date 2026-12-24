@@ -64,6 +64,129 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "Abs 1 (sechs Wochen)"
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LKT40011383",
+      "hash": "sha256:03e67df5a678d2d75544d212d54a2fb255e38810093ce1b8c41523ffffd948be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LKT40011385",
+      "hash": "sha256:022e255a3f14375e74b3dabeb3422f35e035017ed8d4bf9ed0344681b5737896",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LKT40011386",
+      "hash": "sha256:d6bee3525d7ba0cf385d43b15df3134927f1619e5ddacfdcbc671baeedc0f521",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LKT40011387",
+      "hash": "sha256:f9417638a1461efdd6c62d97db0fe1b2e9ce8564583a090ef1d8041763cd9f7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LKT40018196",
+      "hash": "sha256:1689de476b1835cc9ca459a493053f36f88e89cb94adfc68f5df2230259f0ee9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40018190",
+      "hash": "sha256:d74061c47f7a6896a2248d1ce67c7fd3ff33bc7fb675635fc176d119f0c07b59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Enteignung.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ],
+      "historisch": [
+        "LKT40011371"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40011372",
+      "hash": "sha256:916d66254cebd8ea8758592282a22767118469faaa56ce7bdd424364157e6315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Enteignung.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
+    },
+    {
+      "kurz": "K-StrG 2017",
+      "gesetzesnummer": "20000303",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LKT40011405",
+      "hash": "sha256:3abf226793974a959ed0bc12d9650a8d4d575434f10c54ccba40434e1f9e7ce5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnStrG/Strafen.lean",
+        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+      ]
     }
   ]
 }
