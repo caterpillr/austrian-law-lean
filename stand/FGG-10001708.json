@@ -1,0 +1,23 @@
+{
+  "gesetzesnummer": "10001708",
+  "indizes": [
+    "22/03 Außerstreitverfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "FGG",
+      "gesetzesnummer": "10001708",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR12022591",
+      "hash": "sha256:9a5031c4104365a7fec0c6a9a8957a7fd4a3a108ecfa96f2a8efd53626abc481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ],
+      "notiz": "§ 149 FGG (Dispache), aufgehoben durch BGBl. I Nr. 191/1999; nur zitiert, nicht modelliert",
+      "ausser_kraft": "1999-12-31"
+    }
+  ]
+}
