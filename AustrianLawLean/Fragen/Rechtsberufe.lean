@@ -11,6 +11,10 @@ import AustrianLawLean.NO.Bekanntmachung
 import AustrianLawLean.NO.NotariatsaktOnline
 import AustrianLawLean.NO.NotariatsaktSprache
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.Register
+import AustrianLawLean.NO.Substitutenbestellung
+import AustrianLawLean.NO.SubstitutWirkung
+import AustrianLawLean.NO.Kammeraufgaben
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
@@ -18,11 +22,11 @@ import AustrianLawLean.WTBG.Disziplinar
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den acht Notariatsfragen am Ende der 24. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den elf Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Dreizehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`
+-- Modultabelle: Sechzehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen, Testament im Register, Notar krank oder gestorben, Rechnung des Notars | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`, `frage_testament_register`, `frage_notar_ausfall`, `frage_notar_rechnung`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -184,6 +188,38 @@ theorem frage_notar_zugang :
     ersatzweg85 ⟨2026, 12, 24⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧
     antwortAufnehmen83 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen ∧
     offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben] = some [.fortsetzungNachFristablauf] := by
+  decide
+
+/-! ## Notare: Testamentsregister, Ausfall, Rechnung -/
+
+open NO.Register in
+/-- **Frage:** Muss mein Testament ins Testamentsregister, und gilt es auch ohne Eintrag?
+    **Antwort:** Sie selbst müssen nichts melden. Liegt Ihr Testament bei einem Gericht oder Notar, muss dieses es an das Österreichische Zentrale Testamentsregister melden; ein Rechtsanwalt darf es melden, muss aber nicht (§ 140c Abs 2 Notariatsordnung). Ein Testament, das zu Hause liegt, ist damit nicht erfasst.
+    Ob ein Testament gültig ist, hängt an seiner Form (§§ 577 ff ABGB); die dort gelesenen Formvorschriften verlangen keine Registrierung. Die Registrierung macht umgekehrt ein formwidriges Testament nicht gültig. Auskunft aus dem Register bekommen nach dem Gesetz das Verlassenschaftsgericht und der Notar als Gerichtskommissär in Ihrer Verlassenschaft, Ihre Erben nicht direkt. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Lassen Sie das Testament bei einem Notar oder Rechtsanwalt verwahren und fragen Sie, ob er es registriert; dann wird es nach Ihrem Tod eher gefunden. -/
+theorem frage_testament_register :
+    meldepflicht140c ⟨2026, 12, 24⟩ .notar = some true ∧ meldepflicht140c ⟨2026, 12, 24⟩ .gericht = some true ∧
+    meldepflicht140c ⟨2026, 12, 24⟩ .rechtsanwalt = some false ∧
+    uebermittlung140c ⟨2026, 12, 24⟩ (.gerichtskommissaer true) = some .ja ∧ uebermittlung140c ⟨2026, 12, 24⟩ .erbe = some .nein := by
+  decide
+
+open NO.Substitutenbestellung NO.SubstitutWirkung in
+/-- **Frage:** Mein Notar ist krank oder gestorben. Wer macht weiter?
+    **Antwort:** Für die Vertretung wird ein Substitut bestellt (§ 119 Notariatsordnung). Bei Urlaub oder Krankheit, wenn es notwendig ist, ein Notarsubstitut; ist die Stelle durch Tod oder Verzicht verwaist, ein Notariatssubstitut. Manche Notare haben schon vorab einen Dauersubstituten (§ 120).
+    Ihre Vollmacht für den Notar gilt auch für den Substituten. Aufträge an den Notar erlöschen aber, wenn die Stelle verwaist ist, etwa bei Tod (§ 123 Abs 1). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Fragen Sie in der Kanzlei oder bei der Notariatskammer, wer der Substitut ist. Nach einem Todesfall erteilen Sie den Auftrag am besten neu und fragen nach Ihren Unterlagen. -/
+theorem frage_notar_ausfall :
+    substitutsart119 ⟨2026, 12, 24⟩ .krankheit .ja = some (.ja, .notarsubstitut) ∧ substitutsart119 ⟨2026, 12, 24⟩ .tod .nein = some (.ja, .notariatssubstitut) ∧
+    vollmachtGilt123 ⟨2026, 12, 24⟩ .derNotar = some .ja ∧ auftrag123 ⟨2026, 12, 24⟩ true = some .erloschen ∧ auftrag123 ⟨2026, 12, 24⟩ false = some .bleibt := by
+  decide
+
+open NO.Kammeraufgaben in
+/-- **Frage:** Ich halte die Rechnung des Notars für zu hoch. An wen wende ich mich?
+    **Antwort:** An die Notariatskammer: Sie vermittelt, wenn Sie und der Notar über die verlangten Gebühren streiten (§ 134 Abs 2 Z 4 Notariatsordnung). Ein vor der Kammer beurkundeter Vergleich über die Gebühren kann vollstreckt werden. Die Vermittlung ist keine Entscheidung; was vor Gericht gilt, sagt diese Stelle nicht. Angenommen ist: Der Notar gehört zum Sprengel der Kammer. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Lassen Sie sich die Rechnung aufschlüsseln, legen Sie Ihre Einwände schriftlich dar und schicken Sie beides an die Notariatskammer Ihres Bundeslandes. -/
+theorem frage_notar_rechnung :
+    vermittelt134 ⟨2026, 12, 24⟩ .notarUndPartei = some .notariatskammer ∧
+    exekutionstitel134 ⟨2026, 12, 24⟩ .vergleichGebuehrenBeurkundetVonKammer = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe

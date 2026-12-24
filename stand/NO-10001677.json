@@ -1623,6 +1623,475 @@
       "dateien": [
         "AustrianLawLean/NO/NotariellesTestament.lean"
       ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40015778",
+      "hash": "sha256:ba970a2e732c939b64a0dc685e9af02e151cecda83e6bc1d16969123da74016b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Substitutenbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "121a",
+      "dokumentnummer": "NOR40015780",
+      "hash": "sha256:086c918c8d9e5be902a17f04471d6eb7e885a62ad5f70f90a49d07c311fcda97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Substitutenbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "121b",
+      "dokumentnummer": "NOR40015781",
+      "hash": "sha256:f756cc61a170d94666914fa88808b62ea46780d245f7f3313b13e94e0091893e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Substitutenbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR40156008",
+      "hash": "sha256:7900f95a7c9a33e80bd051c84540d650883d8b1fa1e13df7148c9050ae2f350f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR40154376",
+      "hash": "sha256:b70722bfa0e6de09a88ae707bdb864268e7115d5c1c18879747fdad7afbf1ed9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40015788",
+      "hash": "sha256:a04cdb0cb22a61e51b9087b4ed5af4d91a585c43d5acf95cdd504b836d377871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR40015789",
+      "hash": "sha256:6f8c37a904752c4dbc9b9afd8b967a67d2572d7e7a59ec2a940622d9db4d2cde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR40015790",
+      "hash": "sha256:ed7f34ebc0c1b9438830a0415fd112352f630c07793d3c55aba2e872a45d7341",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR40156009",
+      "hash": "sha256:d73311cb4771fdda76a8e3a2d1482d73bcfac4a22df57040200975259fd8341f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "133",
+      "dokumentnummer": "NOR40072218",
+      "hash": "sha256:e9f95cded496577300cfd0010781db79b717fed530e6d9a7316e1d2c5e938df4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40015786",
+      "hash": "sha256:83f2e03b93b429d968dc3d38566cca4afa1cb43fa35c3081fe086d18cf0bf0e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "136",
+      "dokumentnummer": "NOR40015796",
+      "hash": "sha256:c3218c3582f88b0a1f6f9a5c8eafa15f158e1a792c5afe36942733e64b26df9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40156011",
+      "hash": "sha256:5901fa81b87083af108ce4b123fb27f18d42d0ac48eb32ef257571306ced4948",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40244404",
+      "hash": "sha256:c43dbbbf6b864a9cd1b936072038948b4b4c922ce9af09f56afc2228b69c3eb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammerwahl.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "131a",
+      "dokumentnummer": "NOR40244411",
+      "hash": "sha256:a4aa1da26e5f86bfc57429c82cd18f14e5bcd7e4e5a08ec2a0142a3569dbd818",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammerwahl.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40015799",
+      "hash": "sha256:373160af0d487c799b4bdd167bcbaac036523a087f35b52f165124a9bc9c0cef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammeraufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "117a",
+      "dokumentnummer": "NOR40277142",
+      "hash": "sha256:eff2d3b2b5a6edb18c36262e89265beb40efacdf3e6d929b573952d77c4f8b77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "118a",
+      "dokumentnummer": "NOR40156007",
+      "hash": "sha256:082bfaa25fc3b507a3d6bf18a1fdf53b4de27a9c7b5f8288b21881049566b96e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/KandidatenStreichung.lean",
+        "AustrianLawLean/NO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR40097925",
+      "hash": "sha256:3d56e240b781eaa54c57167b95c1e9f0fe1ed620db2ec6f239d7e270ce77df4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/KandidatenStreichung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40244401",
+      "hash": "sha256:41b837a3af22ca48c9e446ad66c3f4369f2153598e12be04cb8b766662916e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Substitutenbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40263756",
+      "hash": "sha256:296f6b7986201883ef2647fb24da608808f99dfa5ff7f0b57b9fd986dc1daf82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Substitutenbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40072216",
+      "hash": "sha256:31f16968b080c15126bb0e6a638de65d4078699df8bdd6b2dafee2d8c63e35c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Substitutenbestellung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40114721",
+      "hash": "sha256:85f956a681464914b144b5d6a2962cb0fb842ed18a927edccbbcba5b2ac12a80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/SubstitutWirkung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR40114722",
+      "hash": "sha256:6d2d4eec0882b0a5ccb2d18dbefa1147f405dd1045d8601a2095c06230a66169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "125b",
+      "dokumentnummer": "NOR40244403",
+      "hash": "sha256:b8267642f4c47a02c60047d7cfc39c19568e9694c98e5a957f38af24e805f50a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40244405",
+      "hash": "sha256:3bc0d8747ed740cca36c13220e599130faa6bf6ea727cac6f680afced5dbdcdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40203013",
+      "hash": "sha256:d466c51fce25b4e64970db57e26fcaf284830a96e032b1bd7a6281db63a41f23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammeraufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "134a",
+      "dokumentnummer": "NOR40192902",
+      "hash": "sha256:70fc152233a5e431b3588ecdbc04e2cf1feb0779ab13455589181cffab69c512",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammeraufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "140",
+      "dokumentnummer": "NOR40114727",
+      "hash": "sha256:a0dcf5b66665b147d755e16de86b57766b8ff59b3d9fbe63c10f38a639a9aa0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammeraufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "140a",
+      "dokumentnummer": "NOR40280250",
+      "hash": "sha256:dc0b793deae219b4a2c5335ad8eafd1e8f122ca2b4740a48b0d0c741c1cc0af9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Kammeraufgaben.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "125a",
+      "dokumentnummer": "NOR40244402",
+      "hash": "sha256:eee4ccdd32e19cb97c892474a24b937bd4ea7f12fefe15ed71632e880ed41e07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Beitragsordnung.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40156012",
+      "hash": "sha256:689e0c3e762da276f172ef2612b2cabeeb84e7e4fde16b3be6031e4b757bb54f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "140b",
+      "dokumentnummer": "NOR40203015",
+      "hash": "sha256:1d89ef563dc4d21b93da1daa6df10b8e41b2df53b8649e5e9c9ab5b39acdcfbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Register.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "140c",
+      "dokumentnummer": "NOR40114730",
+      "hash": "sha256:bf505b34cf45517b9c70421fa65a43011836a7c3d5254a33ed7632575b134ef7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Register.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "140d",
+      "dokumentnummer": "NOR40263758",
+      "hash": "sha256:a860c48fd2a902130411e436e83b5034b8921c671a73c6a45b16b7693453d03b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Register.lean"
+      ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "140e",
+      "dokumentnummer": "NOR40094861",
+      "hash": "sha256:cba27a1792fc3772a1d9d95751921712c392e59b6d7e45e6191f63caacefe346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/Register.lean"
+      ]
     }
   ],
   "judikatur": [
