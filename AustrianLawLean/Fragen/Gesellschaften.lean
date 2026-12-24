@@ -2,6 +2,9 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Ersatzansprueche134
+import AustrianLawLean.AktG.Kapitalerhoehung149
+import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.AktG.Einzahlung57
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.Nachgruendung45
@@ -179,6 +182,41 @@ theorem frage_alte_depotbestaetigung :
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true none false = some .ausgeschlossen ∧
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true (some 30) true = some .ausgeschlossen ∧
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ true none false = some .nichtGeregelt := by
+  decide +kernel
+
+open AktG.Kapitalerhoehung149 in
+/-- **Frage:** Ihre AG gibt neue Aktien aus. Dürfen Sie welche kaufen, bevor andere zum Zug kommen?
+    **Antwort:** Ja, grundsätzlich haben Sie ein Bezugsrecht im Verhältnis Ihrer bisherigen Aktien: Bei 1 000 000 alten und 250 000 neuen Aktien
+    bekommen Sie für 10 Aktien 2 ganze, für die verbleibende halbe Aktie sagt das Gesetz nichts. Sie haben dafür mindestens zwei Wochen Zeit. Die
+    Hauptversammlung kann das Recht nur im Erhöhungsbeschluss mit drei Vierteln des vertretenen Kapitals ausschließen, nach Ankündigung und
+    schriftlichem Bericht des Vorstands (§ 153 AktG). -/
+theorem frage_bezugsrecht_ag153 :
+    bezugsAnteil153 ⟨2026, 12, 24⟩ 10 1000000 250000 = some (2, 500000) ∧
+    bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 17⟩ = some true ∧
+    ausschlussZulaessig153 ⟨2026, 12, 24⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen := by
+  decide +kernel
+
+open AktG.Sonderpruefung130 in
+/-- **Frage:** Sie vermuten, dass der Vorstand der AG geschadet hat. Können Sie als Kleinaktionär eine Prüfung verlangen?
+    **Antwort:** Allein mit wenigen Aktien nicht vor Gericht: Lehnt die Hauptversammlung eine Sonderprüfung ab, braucht der Antrag Aktien von zusammen
+    mindestens zehn Prozent des Grundkapitals, die seit drei Monaten gehalten werden. Sie brauchen außerdem Verdachtsgründe für Unredlichkeiten oder
+    grobe Verstöße, und der Vorgang bei der Geschäftsführung darf nicht über zwei Jahre zurückliegen. In der Hauptversammlung selbst genügt für die
+    Bestellung die einfache Stimmenmehrheit (§ 130 AktG). -/
+theorem frage_sonderpruefung_ag130 :
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .besteht ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 99 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen ∧
+    bestelltHV130 ⟨2027, 6, 1⟩ true 51 49 = some .besteht := by
+  decide +kernel
+
+open AktG.Ersatzansprueche134 in
+/-- **Frage:** Die Hauptversammlung will den Vorstand nicht klagen. Können Aktionäre das erzwingen?
+    **Antwort:** Ja, wenn Aktionäre mit zusammen zehn Prozent des Grundkapitals es verlangen und der Anspruch nicht offenkundig unbegründet ist. Stellt
+    ein Prüfungsbericht Tatsachen für die Ersatzpflicht fest, genügen gegen den Vorstand fünf Prozent. Die Ansprüche sind dann binnen sechs Monaten
+    seit der Hauptversammlung geltend zu machen, und die Minderheit trägt der Gesellschaft die ihr zur Last fallenden Kosten (§§ 134, 135 AktG). -/
+theorem frage_klage_gegen_vorstand_ag134 :
+    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 100 true 100 1000 false .nein = some .besteht ∧
+    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 100 true 50 1000 true .nein = some .besteht ∧
+    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 100 true 50 1000 false .nein = some .nichtGeregelt := by
   decide +kernel
 
 /-! ## Genossenschaft -/
