@@ -61,7 +61,8 @@ der Indexrechnung enthalten die Stellen zum Baukostenindex nicht.
 * **Die Abbauabgabe bleibt bei kleiner Teuerung stehen.** Weil die gerundeten Beträge die Ausgangsbasis sind, bleiben 30 Cent je m³ bei jedem
   Jahresfaktor von 0,984 bis 1,016 unverändert, auch über beliebig viele Jahre (`abbau_bleibt_stehen`); beim Faktor 1,017 werden daraus 31 Cent
   (`abbau_grenzen`). Gezeigt ist das für 30 Cent.
-* **Die Beträge können unter die des Gesetzes fallen:** Die Kappung gilt nur für Erhöhungen; sinkt der Index, sinkt der Betrag (`senkung_unter_gesetz`).
+* **Die Beträge können unter die des Gesetzes fallen:** Die Kappung gilt nur für Erhöhungen; eine Senkung des
+  Index kann den Betrag unter den des Gesetzes drücken (bei 27,50 Cent und 2 v.H. auf 27 Cent, `senkung_unter_gesetz`).
 * **Vorarlberg rechnet anders:** immer vom 1. 1. 1994 aus, ohne Kette; lit b wird abgerundet und lit a ist genau die Hälfte davon
   (`vbg_haelfte`, `vbg_abrundung`). **Anwendung** auf kleine Indexänderungen: Wegen des Abrundens von 41,40 Cent senkt ein Anstieg des Index um
   1 v.H. seit 1994 den Satz von 41,40 auf 41 Cent, bei 1,5 v.H. sind es 42 Cent (`vbg_kleiner_anstieg_senkt`). Der tatsächliche Index ist nicht gelesen.
@@ -94,6 +95,7 @@ def runden (b z n : Nat) : Nat := (2 * b * z + 100 * n) / (200 * n) * 100
     zweitvorangegangenen Jahres (`juniVorvor`): Ändert sich der Index nicht, ändert sich der Betrag nicht (gerundet werden nur
     „Die sich ändernden Beträge“); eine Erhöhung ist mit 5 v.H. begrenzt, eine Senkung nicht. `none` ohne Indexwerte.
     **Lesart:** zuerst die Grenze, dann die Rundung.
+    **Lesart:** Ohne Indexänderung bleibt auch ein Betrag mit halbem Cent ungerundet (`ohne_aenderung`).
     @key 20000252/p19/abs5a/satz1
     @key 20000252/p19/abs5a/satz2
     @key 20000252/p19/abs5a/satz4 -/
@@ -102,6 +104,9 @@ def valorisiert (b juniVor juniVorvor : Nat) : Option Nat :=
   else if juniVor = juniVorvor then some b
   else if 105 * juniVorvor < 100 * juniVor then some (runden b 105 100)
   else some (runden b juniVor juniVorvor)
+
+/-- Bei unverändertem Index bleiben 27,50 Cent; schon ein Rückgang um 0,1 v.H. ändert den Betrag, der dann auf 27 Cent gerundet wird. -/
+theorem ohne_aenderung : valorisiert 2750 100 100 = some 2750 ∧ valorisiert 2750 999 1000 = some 2700 := by decide
 
 /-- Die Beträge des § 19 Abs 3 und der Verordnungen: fünf Vorhaben und der Höchstbetrag für Sportanlagen. -/
 inductive Posten where

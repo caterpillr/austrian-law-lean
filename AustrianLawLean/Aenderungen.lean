@@ -1,3 +1,4 @@
+import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EStG.Tarif
@@ -685,5 +686,11 @@ theorem test_motorboot_gewerbe_2027 :
 theorem test_fagg_online_ruecktritt_2026 :
     FAGG.OnlineRuecktritt.funktionGeschuldet ⟨some ⟨2026, 9, 30⟩, some true, some true⟩ = .nein ∧
     FAGG.OnlineRuecktritt.funktionGeschuldet ⟨some ⟨2026, 10, 1⟩, some true, some true⟩ = .ja := by decide
+
+/-- Vorher/Nachher nach der Tiroler Verordnung LGBl. Nr. 106/2026 (Naturschutzabgabe 2027) je Kubikmeter Abbau, in Hundertstel Cent:
+    am 31. 12. 2026 gelten 29 Cent, am 1. 1. 2027 30 Cent. -/
+theorem test_tirol_naturschutzabgabe_2027 :
+    LandesAbg.NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
+    LandesAbg.NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide
 
 end AustrianLawLean.Aenderungen

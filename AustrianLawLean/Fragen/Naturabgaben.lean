@@ -72,13 +72,14 @@ theorem frage_tirol_jede_teuerung :
   ⟨NaturabgabenIndex.abbau_grenzen.1, NaturabgabenIndex.abbau_grenzen.2.1⟩
 
 /-- **Frage:** Kann ein Tiroler Betrag trotz der Grenze von 5 v.H. um mehr als 5 v.H. steigen?
-    **Antwort:** Ja, durch die Rundung, wenn zuerst die Grenze angewendet und dann gerundet wird (**Lesart**): Aus 27,50 Cent würden 29 Cent. -/
+    **Antwort:** Ja, durch die Rundung, wenn zuerst die Grenze angewendet und dann gerundet wird (**Lesart**): Aus 27,50 Cent würden bei einem Indexanstieg von 10 v.H. 29 Cent. -/
 theorem frage_tirol_ueber_fuenf :
     NaturabgabenIndex.valorisiert 2750 110 100 = some 2900 ∧ 105 * 2750 < 100 * 2900 :=
   NaturabgabenIndex.ueber_fuenf_prozent
 
-/-- **Frage:** Gilt für den Abbau in Tirol im Jahr 2027 noch der Satz von 2026?
-    **Antwort:** Nein, die Verordnung LGBl. Nr. 106/2026 setzt für 2027 30 Cent je Kubikmeter fest (2026: 29 Cent). -/
+/-- **Frage:** Gilt in Tirol für einen Abgabenanspruch, der 2027 entsteht, noch der Satz von 2026 für den Abbau?
+    **Antwort:** Nein, die Verordnung LGBl. Nr. 106/2026 setzt für 2027 30 Cent je Kubikmeter fest (2026: 29 Cent). Maßgebend ist hier das Jahr, in dem der Anspruch
+    mit der Rechtskraft der Bewilligung entsteht (§ 19 Abs 4; **Lesart**), nicht das Jahr des Abbaus. -/
 theorem frage_tirol_2027 :
     NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
     NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide
