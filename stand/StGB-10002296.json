@@ -5573,7 +5573,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/StGB/Verleumdung.lean"
+        "AustrianLawLean/StGB/Verleumdung.lean",
+        "AustrianLawLean/FinStrG/Artikel2.lean"
       ]
     },
     {
@@ -5599,7 +5600,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/StGB/Beguenstigung.lean"
+        "AustrianLawLean/StGB/Beguenstigung.lean",
+        "AustrianLawLean/FinStrG/Artikel2.lean"
+      ],
+      "historisch": [
+        "NOR40093016"
       ]
     },
     {
