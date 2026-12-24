@@ -7,13 +7,12 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Kärnten, Gesamtfassung am 24. Dezember 2026 (Abruf), Gesetzesnummer 10000216 (K-SSchG),
 Stammfassung LGBl Nr 53/1997 (WV), zuletzt geändert durch LGBl Nr 51/2024 (Art XXI: § 21 „Umsetzung von Unionsrecht“).
-Dokumentnummern (Reader, 24. 12. 2026): § 3 `LKT40016788`, § 3a `LKT40016789`, § 4 `LKT40016790` (jeweils gültig ab 9. August 2022,
-LGBl Nr 69/2022), § 21 `LKT40019673`; für § 1 ist die Dokumentnummer nicht festgestellt (nur die Gesamtfassung gelesen).
+Dokumentnummern (Reader, 24. 12. 2026): § 1 `LKT40016786`, § 3 `LKT40016788`, § 3a `LKT40016789`, § 4 `LKT40016790` (jeweils gültig ab 9. August 2022,
+LGBl Nr 69/2022), § 21 `LKT40019673`.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung von §§ 3 und 4 ab 9. August 2022 (LGBl Nr 69/2022, Art IV: „Dieses Gesetz tritt mit dem der Kundmachung
-folgenden Tag in Kraft.“, Kundmachung 8. 8. 2022). Die Novelle LGBl Nr 51/2024 fügt nur § 21 an (Art XXI); ihr Inkrafttretenssatz steht
+Modelliert ist die Fassung von §§ 3 und 4 ab 9. August 2022 (LGBl Nr 69/2022, Art IV: „Dieses Gesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.“, Kundmachung 8. 8. 2022). Die Novelle LGBl Nr 51/2024 fügt nur § 21 an (Art XXI); ihr Inkrafttretenssatz steht
 im PDF der Kundmachung nicht, das RIS-Feld „Inkrafttretensdatum“ des § 21 nennt 5. 7. 2024 (ein RIS-Feld, kein Gesetzestext).
 Frühere Fassungen (§ 3 bis 8. 8. 2022 `LKT40009554`, § 4 bis 8. 8. 2022 `LKT12004183`) sind nicht modelliert; `erteilungGeltend` gibt
 für einen Stichtag davor `offen` aus.
