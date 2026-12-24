@@ -49,6 +49,8 @@ Entscheidung 2 Ob 111/26a im Volltext, alle am 24. Dezember 2026.
   stand durch eine Kopie fest (`fall_2ob111`). Sachverhalt hier gekürzt.
 * **OGH RS0012801** (`ECLI:AT:OGH0002:1960:RS0012801`): »Eine zufällige Vernichtung iS des § 722 ABGB liegt dann vor, wenn das Abhandenkommen oder die
   Beseitigung der Urkunde nicht mit Wissen und Willen des Erblassers geschehen ist.«
+* **OGH RS0012793** (`ECLI:AT:OGH0002:1950:RS0012793`): »Stützt sich der Kläger in einem Erbrechtsstreit auf eine Testamentsfotokopie und ist er nicht in
+  der Lage das Original vorzulegen, so muss er beweisen, dass das Testament nur zufällig und ohne Kenntnis des Erblassers in Verlust geraten ist.«
 * **OGH RS0012797** (`ECLI:AT:OGH0002:1983:RS0012797`): »Wer sich auf ein in Verlust geratenes Testament beruft, muss nicht nur dessen Inhalt nachweisen,
   sondern auch den Umstand, dass der Verlust oder die Vernichtung des Testaments auf einem Zufall beruht und nicht auf den Willen des Erblassers
   zurückzuführen ist.« Im Modell: `Hand.ungeklaert` und `inhaltBewiesen`.
@@ -95,6 +97,7 @@ den Unterschied an einem Beispiel zeigt `zerstoerung_wortlaut_zu_weit`.
 
 ## Nicht modelliert
 
+* Der Verfügende erfährt erst später vom Verlust der Urkunde (RS0012793 verlangt auch Verlust ohne Kenntnis): keine eigene Eingabe.
 * § 719 (ausdrücklicher Widerruf), § 723 (Wiederaufleben, siehe `TestamentWiderruf`), § 724.
 * Der Irrtum beim ausdrücklichen Widerruf, § 571, die Beweislast für den Irrtum und die Verjährung.
 * Die Abschrift- und Durchschriftfälle (RS0012461, RS0012787, RS0012788) und die teilweise Vernichtung (RS0012510).
@@ -189,6 +192,8 @@ inductive Folge where
   | bleibtWirksam
   /-- Inhalt oder Zufall nicht bewiesen: Die Verfügung lässt sich nicht durchsetzen (§ 722, RS0012797). -/
   | beweisFehlt
+  /-- Das Modell entscheidet nicht. Das kann auch heißen, dass nur der Grund offen ist: ob widerrufen wurde oder der
+      Beweis fehlt, in beiden Fällen lässt sich aus der Urkunde nichts ableiten. -/
   | offen
   deriving DecidableEq, Repr
 
