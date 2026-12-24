@@ -15,7 +15,7 @@ LGBl Nr 69/2022), § 21 `LKT40019673`.
 Modelliert ist die Fassung von §§ 3 und 4 ab 9. August 2022 (LGBl Nr 69/2022, Art IV: „Dieses Gesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.“, Kundmachung 8. 8. 2022). Die Novelle LGBl Nr 51/2024 fügt nur § 21 an (Art XXI); ihr Inkrafttretenssatz steht
 im PDF der Kundmachung nicht, das RIS-Feld „Inkrafttretensdatum“ des § 21 nennt 5. 7. 2024 (ein RIS-Feld, kein Gesetzestext).
 Frühere Fassungen (§ 3 bis 8. 8. 2022 `LKT40009554`, § 4 bis 8. 8. 2022 `LKT12004183`) sind nicht modelliert; `erteilungGeltend` gibt
-für einen Stichtag davor `offen` aus.
+für einen Stichtag davor `offen` aus. Der Stichtag ist der Tag der Entscheidung (Erteilung), nicht der Antragstag.
 
 * **§ 1 Abs 1 und 2 K-SSchG:** Der selbständige erwerbsmäßige Unterricht im Schilaufen (Betrieb einer Schischule) bedarf der Bewilligung der Landesregierung. „Die Bewilligung ist zu erteilen, wenn ein Bewerber die persönlichen Voraussetzungen (§ 3) und die sachlichen Anforderungen (§ 4) erfüllt.“
 * **§ 3 Abs 1 Z 1 bis 9 K-SSchG:** Die persönlichen Voraussetzungen sind: die österreichische Staatsbürgerschaft oder die eines Mitgliedstaates der Europäischen Union; die Volljährigkeit und Entscheidungsfähigkeit; die Verläßlichkeit; ein Alter von mindestens 24 Jahren; die körperliche und gesundheitliche Eignung; die Diplomschilehrerprüfung; die Schiführerprüfung; die Verwendung als Diplomschilehrer an einer inländischen Schischule durch mindestens zwei Saisonen nach der Diplomschilehrerprüfung; der Nachweis von unternehmerischem Wissen und Können nach Maßgabe einer Verordnung (Z 8a); die zur Erteilung des Unterrichts unumgänglich notwendigen Kenntnisse der deutschen Sprache.
@@ -29,7 +29,7 @@ Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schisch
 
 ## Befunde
 
-* **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`mangel_schlaegt_offen`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 Abs 1 erfüllt sind. Fehlt eine Tatsache, ist das Ergebnis `nein`.
+* **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`verlaesslich_feststehend`, `erteilung`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 Abs 1 erfüllt sind. Fehlt eine Tatsache, ist das Ergebnis `nein`.
 * **Die Verläßlichkeit hat einen Vorrang der Tatbestände (`verlaesslich_feststehend`):** Liegt eine Verurteilung nach Abs 3 vor, die in die Strafregisterbescheinigung aufzunehmen ist, ist die Verläßlichkeit `nein` für jede Persönlichkeitsprüfung. Sonst entscheidet Abs 2 (Wertung).
 * **Das Alter von 24 Jahren ist eine Grenze auf den Tag (`alter_grenze`):** Am 23. Geburtstag fehlt noch ein Jahr; am 24. Geburtstag ist die Grenze erreicht. Gerechnet werden vollendete Lebensjahre (Lesart, siehe `Grundlagen/Lebensalter.lean`).
 
@@ -38,8 +38,11 @@ Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schisch
 * § 2 (Schischulen als Unternehmen, Auskunftspflichten), § 3a (juristische Personen und Gesellschaften), § 1a (Dienstleistungsfreiheit und Mitgliedstaaten), die Standorte in §§ 1 Abs 3 und 3b.
 * Die Verordnung zu § 3 Abs 1 Z 6 bis 8a und zu § 4 Abs 4 (Prüfungen und Anforderungen im Einzelnen): die Nachweise sind Eingaben.
 * Die Übergangsbestimmungen der Anlage 1 (Artikel II der Novellen LGBl 3/1990, 29/1992, 4/2007, 34/2010 und folgende): sie betreffen Bewilligungen vor den genannten Fassungen; das Modell gilt für die heutige Fassung.
-* **Lücke:** Der Inkrafttretensartikel der Novellen LGBl Nr 69/2022 und LGBl Nr 51/2024 ist im Gesetzestext der Gesamtfassung nicht gefunden (Reader-Bericht, Punkt 3 und 4). Ob das Modell für den Stichtag der Novelle gilt, ist offen.
+* **Lücke (nur LGBl 51/2024):** Der Inkrafttretenssatz dieser Novelle steht im PDF der Kundmachung nicht (Reader); das RIS-Feld nennt 5. 7. 2024. Das Modell beruht auf LGBl 69/2022, Art IV, nicht auf 51/2024.
 * Der Nachweis der Verläßlichkeit durch Strafregister (Tilgung, Auskunftsbeschränkung) und die Wertung der Persönlichkeit (Abs 2) sind Eingaben.
+* § 1a Abs 1 (Gleichstellung von Personen aus anderen Staaten der EU, Dienstleistungsfreiheit): Staatsbürgerschaft ist Eingabe.
+* § 4 Abs 4: die Grundflächen müssen in einem Schigebiet liegen (§ 1 Abs 4); die Lage ist nicht geprüft, die Eingabe ist die Tatsache, dass die Flächen zum Schigebiet gehören.
+* § 3 Abs 1 Z 1 bis 9 ohne Prüfung der Zeiträume (Saisonen, Ausbildung) und die Verordnung zu Z 8a: die Nachweise sind Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -52,13 +55,13 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Eingaben für § 3 und § 4. Tatsachen sind Pflichtfelder ohne Voreinstellung; die Persönlichkeit ist eine Wertung (Abs 2). -/
 structure Bewerber where
-  /-- § 3 Abs 1 Z 1: Staatsbürgerschaft Österreichs oder eines Mitgliedstaates der EU. -/
+  /-- § 3 Abs 1 Z 1: Staatsbürgerschaft Österreichs oder eines Mitgliedstaates der EU (die Gleichstellung nach § 1a Abs 1 ist Eingabe, nicht geprüft). -/
   staatsbuergerschaftEU : Bool
   /-- § 3 Abs 1 Z 2: Volljährigkeit und Entscheidungsfähigkeit. -/
   volljaehrig : Bool
   /-- § 3 Abs 1 Z 4: Geburtsdatum (Eingabe in Tagen, nicht in Jahren). -/
   geburt : Datum
-  /-- Stichtag der Prüfung (Antragstellung). -/
+  /-- Stichtag der Entscheidung (Erteilung). -/
   stichtag : Datum
   /-- § 3 Abs 3 lit a: vorsätzliche Handlung mit mehr als einjähriger Freiheitsstrafe, rechtskräftig verurteilt. -/
   verurteiltVorsatz : Bool

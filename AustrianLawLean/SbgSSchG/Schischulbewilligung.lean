@@ -15,7 +15,7 @@ zuletzt geändert durch LGBl Nr 76/2018 (§ 37 Abs 9: in Kraft 1. Dezember 2018)
 
 ## Geltungsbeginn
 
-Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026; für § 8 gilt die Fassung ab 19. November 2015 (LGBl Nr 95/2015, vorher `LSB40009586`, 1. 7. 2008 bis 18. 11. 2015, nicht modelliert). `erteilungGeltend` gibt für einen Stichtag davor `offen` aus, statt die heutige Regel auf alte Fälle anzuwenden. Die Übergangsbestimmungen des § 35 (Bewilligungen nach dem Schischulgesetz 1955 oder 1976) und § 34 (Inkrafttreten des Gesetzes, Außerkrafttreten des Gesetzes 1976) sind nicht modelliert.
+Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026 für §§ 6, 7 und 8 zusammen; die jeweils geltende Fassung der drei gilt ab 1. Dezember 2018 (§ 6 `LSB40021500` ab 1. 12. 2018, § 7 `LSB40019482` ab 1. 7. 2017, § 8 `LSB40017780` ab 19. 11. 2015). `erteilungGeltend` gibt für einen Stichtag davor `offen` aus, statt die heutige Regel auf alte Fälle anzuwenden. Die Übergangsbestimmungen des § 35 (Bewilligungen nach dem Schischulgesetz 1955 oder 1976) und § 34 (Inkrafttreten des Gesetzes, Außerkrafttreten des Gesetzes 1976) sind nicht modelliert.
 
 ## Rechtsprechung
 
@@ -25,14 +25,18 @@ Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026; für § 8 g
 ## Befunde
 
 * **Ein feststehender Mangel schlägt eine offene Wertung (`mangel_schlaegt_offen`):** Ist eine Voraussetzung nach §§ 7, 8 aus den Tatsachen klar nicht erfüllt, ist die Erteilung `nein`, auch wenn die Verläßlichkeit offen bleibt.
-* **Unbeschränkte Bewilligung in einem besetzten Ort (`unbeschraenkt_ohne_schulen_immer`, `unbeschraenkt_besetzt_nie_ja`):** Gibt es am Standort schon eine Schischule, ist die unbeschränkte Bewilligung nur zulässig, solange die grobe Beeinträchtigung nicht zu erwarten ist. Liegt sie vor, ist die Antwort `nein`; ein offener Befund bleibt offen. Ohne andere Schulen in der Gemeinde ist der Satz 1 nicht einschlägig (`unbeschraenkt_ohne_schulen_immer`).
-* **Die Berufspraxis ist eine Grenze bei 25 Wochen (`praxis_grenze`):** 24 Wochen genügen nicht, 25 Wochen mit den Anteilen des Satzes 1 und 2 schon.
+* **Unbeschränkte Bewilligung in einem besetzten Ort (`unbeschraenkt_ohne_schulen_immer`, `unbeschraenkt_beeintraechtigt_nicht_ja`):** Bestehen in der Gemeinde schon unbeschränkte Schischulen und ist der Antrag unbeschränkt, ist die Bewilligung nur zulässig, solange die grobe Beeinträchtigung nicht zu erwarten ist. Liegt sie vor, ist die Antwort `nein`; ein offener Befund bleibt offen. Ohne andere Schulen in der Gemeinde ist der Satz 1 nicht einschlägig (`unbeschraenkt_ohne_schulen_immer`).
+* **Die Berufspraxis ist eine Grenze bei 25 Wochen (`praxis_grenze`):** 24 Wochen genügen nicht, 25 Wochen mit den Anteilen des Satzes 1 und 2 schon; ob § 7 Abs 6 greift, ist eine offene Eingabe (`ausnahme6`).
 
 ## Nicht modelliert
 
 * Die Kriterien des Satzes 2 zu § 8 Abs 5 (Gelände, Aufstiegshilfen, Auslastung), die Beeinträchtigung selbst: sie sind die Wertung `grobBeeintraechtigt` des Aufrufers.
-* § 7 Abs 2 (Verläßlichkeit bei gerichtlicher Verurteilung, Entziehung, Untersagung): der Satzbau des Textes ist nicht eindeutig, ob die Entziehung und die Untersagung Bedingungen der Verurteilung sind oder eigene Gründe. Das ist eine Lesart und bleibt `offen` (Eingabe `verlaesslichUndGesund`).
-* § 7 Abs 3 (ärztliches Zeugnis), Abs 4 (Nachweis der Prüfungen, Fortbildung), Abs 6 (Absehen von Voraussetzungen).
+* § 7 Abs 2 (Entziehung, Untersagung als eigene Gründe neben der Verurteilung): der Satzbau ist nicht eindeutig; das ist eine Lesart und bleibt `offen` (Eingabe `verlaesslichUndGesund`).
+* § 7 Abs 3 (ärztliches Zeugnis), Abs 4 (Nachweis der Prüfungen, Fortbildung). § 7 Abs 6 ist nur als Wertung `ausnahme6` für lit b und die Praxis eingebaut; die Voraussetzungen des Absehens selbst sind nicht geprüft.
+* § 7 Abs 1 „natürliche Person“ (die Bewilligung geht nur an eine natürliche Person): Eingabe ist die Person, nicht geprüft.
+* § 7 Abs 5 Satz 3 (Überprüfung des technischen Grundkönnens, wenn die Praxis mehr als zehn Jahre zurückliegt).
+* § 7 Abs 2 feste Verurteilung (Verläßlichkeit): in `verlaesslichUndGesund` als Wertung übergeben.
+* § 8 Abs 5 Satz 3 (verordnete Schischulgebiete) und die übrigen Kriterien des Satzes 2 zu § 8 Abs 5 (Gelände, Aufstiegshilfen, Auslastung): `beeintraechtigt` ist eine Wertung des Aufrufers.
 * § 8 Abs 2 (Lage von Büro und Sammelplatz, Größe, Trennung von anderen Sammelplätzen): die Eignung ist die Wertung `raeumeGeeignet`.
 * § 8 Abs 3 (Bestätigung des Versicherers) und § 8 Abs 4 (Art der Bewilligung) als Wahl des Antragstellers.
 * Die Ablegung der Prüfungen und der Zeitraum der Tätigkeit; Anerkennung ausländischer Ausbildungen (§ 21a); die Bewilligung für Snowboardschulen (§§ 15a, 15b).
@@ -42,19 +46,22 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.SbgSSchG.Schischulbewilligung
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Eingaben für die Erteilung einer Schischulbewilligung. Tatsachen sind Pflichtfelder ohne Voreinstellung;
-    die Verläßlichkeit ist eine Wertung (§ 7 Abs 1 lit c). -/
+    Wertungen werden übergeben (ohne Voreinstellung). -/
 structure Bewerber where
-  /-- § 7 Abs 1 lit a: österreichische Staatsbürgerschaft oder begünstigter Staatsangehöriger. -/
+  /-- § 7 Abs 1 lit a: österreichische Staatsbürgerschaft oder begünstigter Staatsangehöriger (Eingabe). -/
   staatsangehoerigkeit : Bool
   /-- § 7 Abs 1 lit b: Hauptwohnsitz in einem unter lit a fallenden Staat. -/
   hauptwohnsitz : Bool
+  /-- § 7 Abs 6: Wertung, ob von lit b und d abgesehen werden kann (Eingabe des Aufrufers). -/
+  ausnahme6 : Wertung
   /-- § 7 Abs 1 lit c: erforderliche Verläßlichkeit und gesundheitliche Eignung (Wertung des Aufrufers). -/
   verlaesslichUndGesund : Wertung
-  /-- § 7 Abs 1 lit d: fachliche Befähigung (Prüfungen nach Abs 4). -/
+  /-- § 7 Abs 1 lit d: fachliche Befähigung (Prüfungen nach Abs 4); nicht von Abs 6 erfasst. -/
   fachlichBefaehigt : Bool
   /-- § 7 Abs 5 Satz 1: Wochen der Tätigkeit als Schilehrer nach der Prüfung. -/
   praxisWochen : Nat
@@ -64,7 +71,7 @@ structure Bewerber where
   praxisDreiSaisonen : Bool
   /-- § 7 Abs 1 lit e: noch keine Schischulbewilligung. -/
   keineSchischulbewilligung : Bool
-  /-- § 8 Abs 1 lit a: geeignetes Schischulbüro, Sammelplatz und Anfängerübungsgelände. -/
+  /-- § 8 Abs 1 lit a: geeignetes Schischulbüro, Sammelplatz und Anfängerübungsgelände (Wertung, Abs 2). -/
   raeumeGeeignet : Wertung
   /-- § 8 Abs 1 lit b: ausreichende Haftpflichtversicherung. -/
   haftpflicht : Bool
@@ -72,46 +79,57 @@ structure Bewerber where
   auswaertigerStandort : Bool
   /-- § 8 Abs 1 lit c: Stellvertreter gemäß § 11 Abs 2 ist bestellt. -/
   stellvertreter : Bool
+  /-- Der Antrag ist auf eine unbeschränkte Bewilligung gerichtet (§ 8 Abs 4). -/
+  unbeschraenkt : Bool
+  /-- § 8 Abs 5 Satz 1: in der Gemeinde bestehen schon unbeschränkte Schischulen (`solche Schischulen`). -/
+  vorhandeneSchulen : Bool
+  /-- § 8 Abs 5 Satz 1: grobe Beeinträchtigung zu erwarten (Wertung des Aufrufers). -/
+  beeintraechtigt : Wertung
 
 /-- § 7 Abs 5 Sätze 1 und 2: mindestens 25 Wochen, zwei Drittel alpin, drei Saisonen (eine Grenze bei 25 Wochen). -/
 def praxisGenug (wochen : Nat) (alpin dreiSaisonen : Bool) : Bool :=
   decide (25 ≤ wochen) && alpin && dreiSaisonen
 
-/-- § 7 Abs 1 lit a, b, d, e und die Praxis des Abs 5 als Bedingungen. -/
+/-- § 7 Abs 1 lit a bis e mit Abs 5 und Abs 6: die Ausnahme nach Abs 6 gilt für lit b und die Praxis des lit d;
+    die Schilehrerprüfung bleibt unabhängig davon. -/
 def persoenlich (b : Bewerber) : Wertung :=
   und (ofBool b.staatsangehoerigkeit)
-    (und (ofBool b.hauptwohnsitz)
-      (und (ofBool (b.fachlichBefaehigt && praxisGenug b.praxisWochen b.praxisAlpin b.praxisDreiSaisonen))
-        (ofBool b.keineSchischulbewilligung)))
+    (und (oder (ofBool b.hauptwohnsitz) b.ausnahme6)
+      (und (oder (ofBool (praxisGenug b.praxisWochen b.praxisAlpin b.praxisDreiSaisonen)) b.ausnahme6)
+        (und (ofBool b.fachlichBefaehigt)
+          (ofBool b.keineSchischulbewilligung))))
 
 /-- § 8 Abs 1 lit b und c: Haftpflicht und, bei auswärtigem Standort, der Stellvertreter. -/
 def sachlich (b : Bewerber) : Wertung :=
   und (ofBool b.haftpflicht)
     (ofBool (!b.auswaertigerStandort || b.stellvertreter))
 
-/-- § 6 Abs 1 mit §§ 7 und 8: die Bewilligung ist zu erteilen, wenn alle Voraussetzungen erfüllt sind.
-    Ein feststehender Mangel ergibt `nein`, auch wenn eine Wertung offen ist. -/
-def erteilung (b : Bewerber) : Wertung :=
-  und (persoenlich b) (und b.verlaesslichUndGesund (und (sachlich b) b.raeumeGeeignet))
-
-/-- § 8 Abs 5 Satz 1: eine unbeschränkte Bewilligung ist nicht zu erteilen, wenn in der Gemeinde schon Schischulen
-    stehen und die grobe Beeinträchtigung zu erwarten ist. `vorhandeneSchulen` ist die Tatsache, `beeintraechtigt` die Wertung. -/
+/-- § 8 Abs 5 Satz 1: eine unbeschränkte Bewilligung ist nicht zu erteilen, wenn schon unbeschränkte Schischulen bestehen
+    und die grobe Beeinträchtigung zu erwarten ist. Ohne bestehende Schulen oder bei beschränktem Antrag ist sie nicht eingeschränkt. -/
 def unbeschraenktZulaessig (vorhandeneSchulen : Bool) (beeintraechtigt : Wertung) : Wertung :=
   if vorhandeneSchulen then nicht beeintraechtigt else ja
 
-/-- Geltungsbeginn der Fassung des § 8 (LGBl Nr 95/2015, in Kraft 19. November 2015). -/
-def fassungSeit : AustrianLawLean.Grundlagen.Datum := ⟨2015, 11, 19⟩
+/-- § 6 Abs 1 mit §§ 7 und 8: die Bewilligung ist zu erteilen, wenn alle Voraussetzungen erfüllt sind.
+    Ein feststehender Mangel ergibt `nein`, auch wenn eine Wertung offen ist. Bei unbeschränktem Antrag gilt zusätzlich § 8 Abs 5. -/
+def erteilung (b : Bewerber) : Wertung :=
+  let basis := und (persoenlich b) (und b.verlaesslichUndGesund (und (sachlich b) b.raeumeGeeignet))
+  if b.unbeschraenkt then und basis (unbeschraenktZulaessig b.vorhandeneSchulen b.beeintraechtigt) else basis
 
-/-- Erteilung zum Stichtag: vor Geltungsbeginn der heutigen Fassung ist das Ergebnis `offen`, nicht die heutige Regel. -/
-def erteilungGeltend (b : Bewerber) (stichtag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
-  if AustrianLawLean.Grundlagen.Datum.lt stichtag fassungSeit then offen else erteilung b
+/-- Geltungsbeginn der drei Vorschriften in der modellierten Fassung (§ 6 ab 1. 12. 2018, in Kraft mit allen drei). -/
+def fassungSeit : Datum := ⟨2018, 12, 1⟩
 
-/-- Beispiel: ein Bewerber, der alle Voraussetzungen erfüllt (25 Wochen, zwei Drittel alpin, drei Saisonen). -/
+/-- Erteilung zum Stichtag: vor dem Geltungsbeginn der modellierten Fassungen ist das Ergebnis `offen`. -/
+def erteilungGeltend (b : Bewerber) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungSeit then offen else erteilung b
+
+/-- Beispiel: ein Bewerber, der alle Voraussetzungen erfüllt (25 Wochen, zwei Drittel alpin, drei Saisonen), beschränkt beantragt. -/
 def beispielBewerber : Bewerber :=
-  { staatsangehoerigkeit := true, hauptwohnsitz := true, verlaesslichUndGesund := ja,
+  { staatsangehoerigkeit := true, hauptwohnsitz := true, ausnahme6 := nein,
+    verlaesslichUndGesund := ja,
     fachlichBefaehigt := true, praxisWochen := 25, praxisAlpin := true, praxisDreiSaisonen := true,
     keineSchischulbewilligung := true, raeumeGeeignet := ja, haftpflicht := true,
-    auswaertigerStandort := false, stellvertreter := false }
+    auswaertigerStandort := false, stellvertreter := false,
+    unbeschraenkt := false, vorhandeneSchulen := false, beeintraechtigt := nein }
 
 /-- Beispiel: die Verläßlichkeit ist offen, sonst alles erfüllt. -/
 def beispielOffen : Bewerber := { beispielBewerber with verlaesslichUndGesund := offen }
@@ -119,7 +137,7 @@ def beispielOffen : Bewerber := { beispielBewerber with verlaesslichUndGesund :=
 /-- Beispiel: keine Haftpflichtversicherung, sonst alles erfüllt. -/
 def beispielOhneHaftpflicht : Bewerber := { beispielBewerber with haftpflicht := false }
 
-/-- Beispiel: ein Bewerber mit 24 Wochen Praxis. -/
+/-- Beispiel: ein Bewerber mit 24 Wochen Praxis, ohne Ausnahme nach Abs 6. -/
 def beispielZuWenigPraxis : Bewerber := { beispielBewerber with praxisWochen := 24 }
 
 /-- Grenze der Praxis (§ 7 Abs 5 Satz 1): 24 Wochen genügen nicht, 25 Wochen schon. -/
@@ -133,24 +151,27 @@ example : erteilung beispielBewerber = ja := by decide
 theorem mangel_schlaegt_offen : erteilung beispielOhneHaftpflicht = nein ∧ erteilung beispielOffen = offen := by
   decide
 
-/-- Eine zu kurze Praxis verhindert die Erteilung. -/
+/-- Eine zu kurze Praxis verhindert die Erteilung, wenn keine Ausnahme nach Abs 6 greift. -/
 example : erteilung beispielZuWenigPraxis = nein := by decide
+
+/-- Eine Ausnahme nach Abs 6 offen lassen heißt, die Erteilung offen lassen, nicht `nein`. -/
+example : erteilung { beispielZuWenigPraxis with ausnahme6 := offen } = offen := by decide
 
 /-- § 8 Abs 5: ohne bestehende Schulen in der Gemeinde ist die unbeschränkte Bewilligung nicht eingeschränkt. -/
 theorem unbeschraenkt_ohne_schulen_immer (w : Wertung) : unbeschraenktZulaessig false w = ja := by
   rfl
 
-/-- § 8 Abs 5: liegt die grobe Beeinträchtigung vor, ist die unbeschränkte Bewilligung `nein`, nicht `offen`. -/
-theorem unbeschraenkt_besetzt_nie_ja :
+/-- § 8 Abs 5: liegt die grobe Beeinträchtigung vor, ist die unbeschränkte Bewilligung `nein`, bei offener Wertung `offen`. -/
+theorem unbeschraenkt_beeintraechtigt_nicht_ja :
     unbeschraenktZulaessig true ja = nein ∧ unbeschraenktZulaessig true offen = offen := by
   decide
 
-/-- Eine Beispielrechnung für die Art der Bewilligung: in einer Gemeinde mit Schulen und ohne Beeinträchtigung ist die unbeschränkte Bewilligung zulässig. -/
+/-- Beispiel: in einer Gemeit mit unbeschränkten Schulen ohne Beeinträchtigung ist die unbeschränkte Bewilligung zulässig. -/
 example : unbeschraenktZulaessig true nein = ja := by decide
 
-/-- Geltungsbeginn (§ 8 Fassung LGBl 95/2015): am Tag vor dem 19. November 2015 `offen`, am 19. November 2015 die heutige Regel. -/
+/-- Geltungsbeginn (1. Dezember 2018): am 30. November 2018 `offen`, am 1. Dezember 2018 die heutige Regel. -/
 theorem geltung_grenze :
-    erteilungGeltend beispielBewerber ⟨2015, 11, 18⟩ = offen ∧ erteilungGeltend beispielBewerber ⟨2015, 11, 19⟩ = ja := by
+    erteilungGeltend beispielBewerber ⟨2018, 11, 30⟩ = offen ∧ erteilungGeltend beispielBewerber ⟨2018, 12, 1⟩ = ja := by
   decide
 
 end AustrianLawLean.SbgSSchG.Schischulbewilligung

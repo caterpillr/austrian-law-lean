@@ -30,7 +30,7 @@ theorem frage_salzburg_unbeschraenkt :
   decide
 
 open AustrianLawLean.KtnSSchG.Schischulbewilligung in
-/-- **Frage:** Eine Person in Kärnten wird am 24. Dezember 2000 geboren und stellt den Antrag am 23. Dezember 2024.
+/-- **Frage:** Eine Person in Kärnten wird am 24. Dezember 2000 geboren; die Bewilligung wird am 23. Dezember 2024 erteilt.
     Darf sie die Schischulbewilligung erhalten, wenn alle anderen Voraussetzungen erfüllt sind?
     **Antwort:** Nein, sie ist 23 Jahre alt und erreicht das Mindestalter von 24 Jahren erst am folgenden Tag (§ 3 Abs 1 Z 4). -/
 theorem frage_kaernten_alter :
