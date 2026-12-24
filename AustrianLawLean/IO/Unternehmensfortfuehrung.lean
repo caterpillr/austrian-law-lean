@@ -54,7 +54,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 114a 0/3, § 115 2/26
 
 **Rechtsprechung:** OGH RS0106331 (1 Ob 2050/96v, 1996), zur KO: »Das muß entgegen dem Wortlaut des § 115 Abs 1 KO nicht "feststehen", sondern es genügt bereits eine hohe Wahrscheinlichkeit, daß sich die Verluste der Konkursgläubiger durch eine allfällige Unternehmensfortführung mehren würden.«
 
-**Modell:** folgt dem Rechtssatz; die Eingabe `nurSoVermeidbar` von `schliessungErlaubt` ist `ja`, wenn es zumindest sehr wahrscheinlich ist.
+**Modell:** folgt dem Rechtssatz; die erste Eingabe von `schliessungErlaubt` ist `ja`, wenn es zumindest sehr wahrscheinlich ist.
 
 ### Schließung zum Schutz neuer Massegläubiger
 **Art:** Ergänzung
@@ -63,7 +63,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 114a 0/3, § 115 2/26
 
 **Rechtsprechung:** OGH RS0106339 (1 Ob 2050/96v, 1996), zur KO: »§ 115 Abs 1 KO erlaubt keine Unternehmensfortführung, die aufgrund wahrscheinlicher und vorhersehbarer Umstände die Vermögensinteressen der mit dem Masseverwalter dann kontrahierenden Massegläubiger verletzen würden.«
 
-**Modell:** folgt dem Rechtssatz mit der eigenen Eingabe `neueUngedeckt`; mit einer genügenden Haftungserklärung ist das Ergebnis offen (`io_schliessung_faelle`).
+**Modell:** folgt dem Rechtssatz mit einer eigenen Eingabe (neue Masseforderungen nicht gedeckt); mit einer genügenden Haftungserklärung ist das Ergebnis offen (`io_schliessung_faelle`).
 
 ### Schließung, weil der Betrieb nicht weitergehen kann
 **Art:** Gerichte
@@ -72,7 +72,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 114a 0/3, § 115 2/26
 
 **Rechtsprechung:** OLG Wien 6 R 13/26i und 6 R 94/26a (2026), als Wiedergabe der Lehre: »So ist das Unternehmen zu schließen, wenn rechtliche« »oder faktische Hindernisse« bestehen.
 
-**Modell:** folgt den Entscheidungen, wenn es keine genügende Haftungserklärung gibt (Eingabe `hindernis`); mit einer solchen ist das Ergebnis offen. Eine Entscheidung des OGH ist nicht gefunden.
+**Modell:** folgt den Entscheidungen, wenn es keine genügende Haftungserklärung gibt (eigene Eingabe); mit einer solchen ist das Ergebnis offen. Eine Entscheidung des OGH ist nicht gefunden.
 
 ## Zeitlicher Bereich
 
