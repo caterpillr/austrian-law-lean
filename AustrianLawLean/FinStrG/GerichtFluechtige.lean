@@ -15,7 +15,7 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 231 `NOR40093
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 231 (7/0/0), § 232 (1/0/0), § 233 (0/0/0), § 235 (6/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 231 (7/0/0), § 232 (1/0/0), § 233 (0/0/0), § 235 (6/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **OGH 13 Os 102/23h:** Die Zustellung an den Verteidiger genügt auch beim Abwesenheitsurteil (§ 427 Abs 1 StPO).
 * **OGH 14 Os 44/03:** Ebenso bei der »Vorladung zur Hauptverhandlung«. Anders noch OGH 13 Os 80/72 zur Fassung bis 1989, die Ladungen ausnahm.
@@ -28,19 +28,20 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 231 (7/0/0), § 2
 ## Befunde
 
 * **Für den Flüchtigen läuft die Frist, ohne dass er vom Urteil weiß** (`frist_laeuft_ab_verteidiger`): Die 14 Tage für den Einspruch gegen das Abwesenheitsurteil beginnen mit der Zustellung an den Verteidiger.
-* **Wegen eines Verbrechens wird auch gegen Flüchtige nicht in Abwesenheit verhandelt** (`verbrechen_nie_in_abwesenheit`). In Finanzstrafsachen kommt es dafür nicht nur auf die Höhe der Strafdrohung an: Verbrechen ist eine Tat nur, wenn mehr als drei Jahre Freiheitsstrafe „zwingend zu verhängen“ sind (§ 1 Abs 3). Eine Abgabenhinterziehung mit bis zu vier Jahren ist daher keines, ein Abgabenbetrug mit bis zu fünf Jahren schon (`hinterziehung_in_abwesenheit_betrug_nicht`).
+* **Wegen eines Verbrechens wird auch gegen Flüchtige nicht in Abwesenheit verhandelt** (`verbrechen_nie_in_abwesenheit`). In Finanzstrafsachen kommt es dafür nicht nur auf die Höhe der Strafdrohung an: Verbrechen ist eine Tat nur, wenn sie mit einer „zwingend zu verhängenden Freiheitsstrafe von mehr als drei Jahren bedroht“ ist (§ 1 Abs 3, `NOR40123205`). Eine Abgabenhinterziehung mit bis zu vier Jahren ist daher keines, ein Abgabenbetrug mit bis zu fünf Jahren schon (`hinterziehung_in_abwesenheit_betrug_nicht`).
 * **Die Beschlagnahme gegen Flüchtige ist Pflicht, die nach § 207a nur zulässig** (`beschlagnahme_gegen_fluechtige_beispiele`).
 
 ## Auslegung
 
 * **Aufenthalt im Ausland** genügt nicht; er muss dazu dienen, sich dem Gericht zu entziehen. Das ist die Eingabe `entziehtSich`.
 * **Flüchtiger mit gewähltem Verteidiger (§ 232):** Lesart 1: Er braucht keinen weiteren. Lesart 2: Der Wortlaut macht keine Ausnahme. `offen`.
+* **Wer nicht flüchtig ist (§ 232):** Die Bestimmung sagt nichts; ob er einen Verteidiger braucht und einer beizugeben ist, richtet sich nach § 61 StPO: `offen`.
 * **Sicherung einer Haftung nach § 28:** § 233 nennt sie nicht; dafür bleibt § 207a (`GerichtSicherung.sicherungZulaessig`).
 * **Zustellung an beide:** Es zählt die frühere.
 
 ## Zeitlicher Bereich
 
-* § 235 gilt seit 1. Oktober 1989 auch für Ladungen, § 233 mit der Beschlagnahme nach der StPO seit 2008; § 231 ist seit 1976 inhaltlich gleich. Die Funktionen sind für die Zeit seit 2008 geschrieben.
+* § 235 gilt seit 1. Oktober 1989 auch für Ladungen, § 233 mit der Beschlagnahme nach der StPO seit 2008; § 231 ist seit 1976 inhaltlich gleich. Die Funktionen sind für die Zeit seit 2008 geschrieben; für ein davor zugestelltes Urteil rechnet `einspruchBis` keine Frist (`none`).
 
 ## Nicht modelliert
 
@@ -80,11 +81,14 @@ theorem finstrg_fluechtig_beispiele :
     fluechtig .ausland .ja = .ja ∧ fluechtig .ausland .nein = .nein ∧ fluechtig .ausland .offen = .offen ∧ fluechtig .imInlandVerborgen .ja = .ja ∧ fluechtig .unauffindbar .nein = .ja ∧ fluechtig .erreichbar .ja = .nein := by
   decide
 
-/-- § 232: Muss das Gericht von Amts wegen einen Verteidiger bestellen? -/
-def verteidigerBestellen (fluechtig : Wertung) (hatVerteidiger : Bool) : Wertung := Wertung.und fluechtig (if hatVerteidiger then .offen else .ja)
+/-- § 232: Muss das Gericht von Amts wegen einen Verteidiger bestellen? `offen` auch, wenn er nicht flüchtig ist: Dann gilt § 61 StPO. -/
+def verteidigerBestellen (fluechtig : Wertung) (hatVerteidiger : Bool) : Wertung :=
+  match fluechtig, hatVerteidiger with
+  | .ja, false => .ja
+  | _, _ => .offen
 
 /-- Beispiele. -/
-theorem verteidiger_bestellen_beispiele : verteidigerBestellen .ja false = .ja ∧ verteidigerBestellen .ja true = .offen ∧ verteidigerBestellen .nein false = .nein := by
+theorem verteidiger_bestellen_beispiele : verteidigerBestellen .ja false = .ja ∧ verteidigerBestellen .ja true = .offen ∧ verteidigerBestellen .nein false = .offen ∧ verteidigerBestellen .offen false = .offen := by
   decide
 
 /-- § 233 Abs 1: Verlangt diese Bestimmung die Beschlagnahme zu diesem Zweck? `verdacht`: hinreichender Verdacht; `gefaehrdet`: Ohne sie wäre die Einbringung voraussichtlich gefährdet oder wesentlich erschwert. -/
@@ -133,13 +137,13 @@ theorem hinterziehung_in_abwesenheit_betrug_nicht :
     inAbwesenheit (verbrechen .hinterziehung) true d = .nichtGeregelt ∧ inAbwesenheit (verbrechen (.abgabenbetrug false)) true d = .ausgeschlossen := by
   decide +kernel
 
-/-- § 427 Abs 3 StPO mit § 235: Letzter Tag für den Einspruch gegen das Abwesenheitsurteil. -/
+/-- § 427 Abs 3 StPO mit § 235: Letzter Tag für den Einspruch gegen das Abwesenheitsurteil. `none`: noch nicht oder vor 2008 zugestellt. -/
 def einspruchBis (k : Fristkalender) (urteilZugestellt : Option Datum) : Option Datum :=
-  urteilZugestellt.map fun d => Datum.ofTag (StPO.VerfahrenGegenAbwesende.einspruchsfristEnde k d.toTag)
+  urteilZugestellt.bind fun d => Geltung.nurSeit2008 d <| Datum.ofTag (StPO.VerfahrenGegenAbwesende.einspruchsfristEnde k d.toTag)
 
 /-- **Befund:** Urteil am 1. Dezember 2026 an den Verteidiger zugestellt: Der Flüchtige kann bis 15. Dezember Einspruch erheben. Wer nicht flüchtig ist, dem läuft ohne eigene Zustellung keine Frist. -/
 theorem frist_laeuft_ab_verteidiger :
-    einspruchBis kalender2026 (zugestelltAm true none (some ⟨2026, 12, 1⟩)) = some ⟨2026, 12, 15⟩ ∧ einspruchBis kalender2026 (zugestelltAm false none (some ⟨2026, 12, 1⟩)) = none := by
+    einspruchBis kalender2026 (zugestelltAm true none (some ⟨2026, 12, 1⟩)) = some ⟨2026, 12, 15⟩ ∧ einspruchBis kalender2026 (zugestelltAm false none (some ⟨2026, 12, 1⟩)) = none ∧ einspruchBis kalender2026 (some ⟨2007, 12, 31⟩) = none := by
   decide +kernel
 
 end AustrianLawLean.FinStrG.GerichtFluechtige

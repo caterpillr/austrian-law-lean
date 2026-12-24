@@ -20,7 +20,7 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 236 `NOR12043
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 236 (4/0/0), § 237 (2/0/0), § 238 (12/0/0), § 239 (0/0/0), § 240 (2/0/0), § 241 (3/0/0), § 242 (4/0/0), § 243 (3/0/0), §§ 244 und 245 (0/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 236 (4/0/0), § 237 (2/0/0), § 238 (12/0/0), § 239 (0/0/0), § 240 (2/0/0), § 241 (3/0/0), § 242 (4/0/0), § 243 (3/0/0), §§ 244 und 245 (0/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **OGH 9 Os 119/68:** Der Angeklagte kann eine Berufung nach § 238 »nicht zu seinem Nachteil erheben«. **OGH 11 Os 172/77:** Die »Nichtanerkennung von Pfandrechten oder Zurückbehaltungsrechten Dritter, kann vom Angeklagten nicht angefochten werden«; denn stünde der Sache das Recht eines Dritten entgegen, hätte er Wertersatz zu leisten.
 * **OGH 11 Os 170/72:** Der Haftungsbeteiligte ist »zur Anfechtung der Höhe des Wertersatzes mit Berufung legitimiert«, nicht aber gegen den Vorbehalt eines Anteils für einen abgesondert verfolgten Beteiligten. Eine »Frist zur Vorbereitung auf die Hauptverhandlung steht dem Nebenbeteiligten nicht zu«.
@@ -38,20 +38,20 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 236 (4/0/0), § 2
 * **Die Finanzstrafbehörde ist beim Beginn der Frist besser gestellt als der Nebenbeteiligte** (`nebenbeteiligter_frist_ab_verkuendung`): Waren beide bei der Verkündung nicht vertreten, läuft die Frist der Behörde erst ab der Zustellung (§ 219 Abs 1), jene des Nebenbeteiligten schon ab der Verkündung.
 * **Nach drei Jahren hilft auch ein fortdauerndes Hindernis nicht** (`drei_jahre_enden_immer`).
 * **Der Erfolg des Dritten kostet den Verurteilten Geld** (`finstrg_242_beispiele`): Er schuldet dann Wertersatz.
-* **§ 245 Abs 1 verweist für die Personen auf „Abs. 3“**, sie stehen aber seit 12. Jänner 2013 in Abs 2. Das Modell liest Abs 2. Siehe die Seite „§ 245 Abs 1 FinStrG verweist auf Abs. 3“ in der Fehlersammlung.
+* **§ 245 Abs 1 verweist für die Personen auf „Abs. 3“**, sie stehen aber seit 12. Jänner 2013 in Abs 2. Das Modell liest Abs 2. Siehe die Seite `site/fehler/finstrg-245-abs-1-verweis-abs-3.md`.
 
 ## Auslegung
 
 * **Berufung wegen eines fremden Rechts (§ 238):** Lesart 1: „allen anderen Verfahrensbeteiligten“ steht sie zu, auch einem Nebenbeteiligten wegen des Rechts eines anderen. Lesart 2: Wie jedes Rechtsmittel setzt sie voraus, dass er selbst beschwert ist. `offen`.
 * **Haftung und § 245:** Wer nur gehaftet hat, ist in § 245 nicht genannt; § 245 betrifft den Verfall.
 * **Dreißig Jahre nach § 444 Abs 2 StPO:** Wer sein Recht nicht vor der Rechtskraft geltend gemacht hat, kann den Bund nach der StPO dreißig Jahre lang klagen. Lesart 1: § 242 ist die engere Sonderregel des FinStrG („Soweit in diesem Bundesgesetz nicht anderes bestimmt ist“, § 236); so im Ergebnis OGH 1 Ob 55/66 zu einem Verfahren aus der Zeit vor 1975. Lesart 2: § 242 regelt nur das Ergänzungsurteil, der Zivilrechtsweg bleibt daneben offen. Nicht entschieden; siehe `StPO.SelbstaendigesVermoegensverfahren.anspruchGegenDenBund`.
-* **Drei Jahre nach Rechtskraft:** Endet die Frist an einem Samstag, Sonntag oder Feiertag, ist strittig, ob der nächste Werktag noch genügt: § 84 Abs 1 Z 5 StPO verschiebt Fristen, § 242 sagt aber „niemals später“. Dazwischen `offen`.
+* **Drei Jahre nach Rechtskraft:** Endet die Frist an einem Samstag, Sonntag oder Feiertag, ist nicht entschieden, ob der nächste Werktag noch genügt: § 84 Abs 1 Z 5 StPO verschiebt Fristen, § 242 sagt aber „niemals später“. Dazwischen `offen`.
 * **Andere Personen im nachträglichen Verfahren (§ 242 Abs 3):** Beizuziehen sind die Verurteilten nach dem Wortlaut nur beim Eigentum. Bei Pfandrecht spricht dafür, dass auch sie Wertersatz leisten müssen. `offen`, ebenso bei der Haftung.
 * **„nicht schuldig erkannt“ (§ 245):** Der Freispruch genügt. Ob das auch gilt, wenn das Gericht nur unzuständig war, wenn es kein Verfahren gibt oder nur einer von mehreren verurteilt wird, sagt der Text nicht: `offen`. Bis 11. Jänner 2013 regelte Abs 2 den Fall, dass ein Verfahren „nicht eingeleitet“ wird.
 
 ## Zeitlicher Bereich
 
-* Die Funktionen sind für die Zeit seit 2008 geschrieben (Beschwerde- und Rechtsmittelfristen der StPO), `entschaedigung245` für die Zeit seit 12. Jänner 2013. § 238, § 239 und § 242 wurden 2013 nur sprachlich angepasst.
+* Die Funktionen sind für die Zeit seit 2008 geschrieben (Beschwerde- und Rechtsmittelfristen der StPO); für Tage davor geben sie keine Antwort (`none`). `entschaedigung245` gilt für die Zeit seit 12. Jänner 2013. § 238, § 239 und § 242 wurden 2013 nur sprachlich angepasst.
 
 ## Nicht modelliert
 
@@ -70,7 +70,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.StPO.Fristberechnung84 (fristende wochenfristEnde)
-open Geltung (seit)
+open Geltung (nurSeit2008 seit)
 
 /-! ## Im Ausland (§ 237) -/
 
@@ -144,12 +144,12 @@ theorem finstrg_238_beispiele :
 theorem nicht_zugezogen_keine_berufung (p : Streitpunkt) (e : Bool) : berufungNach238 p (.nebenbeteiligter false e) = .nein := by
   cases p <;> cases e <;> rfl
 
-/-- § 294 Abs 1 StPO mit OGH 9 Os 169/75: Letzter Tag, an dem der Nebenbeteiligte die Berufung anmelden kann: drei Tage ab der Verkündung, auch wenn er weder da noch vertreten war. -/
-def anmeldungNebenbeteiligter (k : Fristkalender) (verkuendung : Datum) : Datum := Datum.ofTag (fristende k verkuendung.toTag 3)
+/-- § 294 Abs 1 StPO mit OGH 9 Os 169/75: Letzter Tag, an dem der Nebenbeteiligte die Berufung anmelden kann: drei Tage ab der Verkündung, auch wenn er weder da noch vertreten war. `none`: vor 2008. -/
+def anmeldungNebenbeteiligter (k : Fristkalender) (verkuendung : Datum) : Option Datum := nurSeit2008 verkuendung <| Datum.ofTag (fristende k verkuendung.toTag 3)
 
 /-- **Befund:** Urteil am Montag, 7. Dezember 2026, niemand von beiden vertreten, der Behörde am 21. Dezember zugestellt: Der Nebenbeteiligte muss bis 10. Dezember anmelden, die Behörde hat bis 24. Dezember Zeit. -/
 theorem nebenbeteiligter_frist_ab_verkuendung :
-    anmeldungNebenbeteiligter kalender2026 ⟨2026, 12, 7⟩ = ⟨2026, 12, 10⟩ ∧ GerichtUrteil.anmeldungBis kalender2026 ⟨2026, 12, 7⟩ false (some ⟨2026, 12, 21⟩) = some ⟨2026, 12, 24⟩ := by
+    anmeldungNebenbeteiligter kalender2026 ⟨2026, 12, 7⟩ = some ⟨2026, 12, 10⟩ ∧ anmeldungNebenbeteiligter kalender2026 ⟨2007, 12, 31⟩ = none ∧ GerichtUrteil.anmeldungBis kalender2026 ⟨2026, 12, 7⟩ false (some ⟨2026, 12, 21⟩) = some ⟨2026, 12, 24⟩ := by
   decide +kernel
 
 /-! ## Entschädigung und Kosten (§§ 240, 241) -/
@@ -213,12 +213,12 @@ structure Antrag where
 def innerhalbDreierJahre (k : Fristkalender) (rechtskraft gestellt : Datum) : Wertung :=
   (StPO.AntragEinstellung.endeMitOderOhneVerschiebung k (rechtskraft.plusJahre 3).toTag).rechtzeitig gestellt.toTag
 
-/-- § 242 Abs 1: Ist auf den Antrag mit Ergänzungsurteil zu entscheiden? -/
-def ergaenzungsurteil (k : Fristkalender) (a : Antrag) : Wertung :=
+/-- § 242 Abs 1: Ist auf den Antrag mit Ergänzungsurteil zu entscheiden? `none`: Antrag vor 2008. -/
+def ergaenzungsurteil (k : Fristkalender) (a : Antrag) : Option Wertung :=
   let sechsWochen := match a.hindernisWeg with
     | none => true
     | some d => decide (a.gestellt.toTag ≤ wochenfristEnde k d.toTag 6)
-  Wertung.und (Wertung.ofBool (a.betroffen && sechsWochen)) (Wertung.und (innerhalbDreierJahre k a.rechtskraft a.gestellt) (Wertung.und a.unabwendbarVerhindert a.ohneSchuld))
+  nurSeit2008 a.gestellt <| Wertung.und (Wertung.ofBool (a.betroffen && sechsWochen)) (Wertung.und (innerhalbDreierJahre k a.rechtskraft a.gestellt) (Wertung.und a.unabwendbarVerhindert a.ohneSchuld))
 
 /-- Die Eigentümerin des verfallenen Autos lag bis Montag, 2. November 2026, im Koma; das Urteil ist seit 1. September 2025 rechtskräftig; Antrag am 14. Dezember 2026. -/
 def musterAntrag : Antrag := ⟨true, .ja, .ja, some ⟨2026, 11, 2⟩, ⟨2025, 9, 1⟩, ⟨2026, 12, 14⟩⟩
@@ -227,18 +227,18 @@ def musterAntrag : Antrag := ⟨true, .ja, .ja, some ⟨2026, 11, 2⟩, ⟨2025,
 theorem ergaenzungsurteil_beispiele :
     let e := ergaenzungsurteil kalender2026
     let m := musterAntrag
-    e m = .ja ∧ e { m with gestellt := ⟨2026, 12, 15⟩ } = .nein ∧ e { m with betroffen := false } = .nein ∧ e { m with unabwendbarVerhindert := .nein } = .nein ∧ e { m with ohneSchuld := .nein } = .nein ∧ e { m with ohneSchuld := .offen } = .offen ∧
-    e { m with hindernisWeg := none, gestellt := ⟨2026, 12, 22⟩ } = .ja ∧
-    e { m with rechtskraft := ⟨2023, 12, 12⟩, gestellt := ⟨2026, 12, 12⟩ } = .ja ∧ e { m with rechtskraft := ⟨2023, 12, 12⟩ } = .offen ∧ e { m with rechtskraft := ⟨2023, 12, 11⟩ } = .nein := by
+    e m = some .ja ∧ e { m with gestellt := ⟨2026, 12, 15⟩ } = some .nein ∧ e { m with betroffen := false } = some .nein ∧ e { m with unabwendbarVerhindert := .nein } = some .nein ∧ e { m with ohneSchuld := .nein } = some .nein ∧ e { m with ohneSchuld := .offen } = some .offen ∧
+    e { m with hindernisWeg := none, gestellt := ⟨2026, 12, 22⟩ } = some .ja ∧
+    e { m with rechtskraft := ⟨2023, 12, 12⟩, gestellt := ⟨2026, 12, 12⟩ } = some .ja ∧ e { m with rechtskraft := ⟨2023, 12, 12⟩ } = some .offen ∧ e { m with rechtskraft := ⟨2023, 12, 11⟩ } = some .nein ∧ e { m with gestellt := ⟨2007, 12, 31⟩ } = none := by
   decide +kernel
 
 /-- **Satz:** Sind die drei Jahre vorbei, gibt es kein Ergänzungsurteil mehr, auch wenn das Hindernis noch besteht und niemanden eine Schuld trifft. -/
-theorem drei_jahre_enden_immer (k : Fristkalender) (a : Antrag) (h : innerhalbDreierJahre k a.rechtskraft a.gestellt = .nein) : ergaenzungsurteil k a = .nein := by
+theorem drei_jahre_enden_immer (k : Fristkalender) (a : Antrag) (h : innerhalbDreierJahre k a.rechtskraft a.gestellt = .nein) : ergaenzungsurteil k a = nurSeit2008 a.gestellt .nein := by
   unfold ergaenzungsurteil
   rw [h]
   have hu : ∀ x : Wertung, Wertung.und x (Wertung.und .nein (Wertung.und a.unabwendbarVerhindert a.ohneSchuld)) = .nein := by
     intro x; cases x <;> cases a.unabwendbarVerhindert <;> cases a.ohneSchuld <;> rfl
-  exact hu _
+  exact congrArg (nurSeit2008 a.gestellt) (hu _)
 
 /-- § 242 Abs 2: Hat der Antrag in diesem Punkt Erfolg, ist dann zugleich auf Wertersatz des Verurteilten zu erkennen? -/
 def wertersatzBeiErfolg : Ausspruch → Bool
@@ -258,16 +258,16 @@ inductive Anfechtung where
   | mitBerufung
   deriving DecidableEq, Repr
 
-/-- § 242 Abs 4 und 5. `zurueckgewiesen`: Tag, an dem der ablehnende Beschluss zugestellt wurde; `none`: Der Antrag wurde zugelassen. -/
-def anfechtung242 (k : Fristkalender) : Option Datum → Anfechtung
-  | some d => .beschwerde (GerichtUrteil.beschwerdeBis k d)
-  | none => .mitBerufung
+/-- § 242 Abs 4 und 5. `zurueckgewiesen`: Tag, an dem der ablehnende Beschluss zugestellt wurde; `none` als Eingabe: Der Antrag wurde zugelassen; als Ergebnis: Zustellung vor 2008. -/
+def anfechtung242 (k : Fristkalender) : Option Datum → Option Anfechtung
+  | some d => (GerichtUrteil.beschwerdeBis k d).map .beschwerde
+  | none => some .mitBerufung
 
 /-- **Befund:** Jeder Ausspruch und beide Wege der Anfechtung; Zustellung der Zurückweisung am 1. Dezember 2026. -/
 theorem finstrg_242_beispiele :
     wertersatzBeiErfolg .eigentumsverlust = true ∧ wertersatzBeiErfolg .rechtNichtAnerkannt = true ∧ wertersatzBeiErfolg .haftung = false ∧
     verurteilteBeizuziehen .eigentumsverlust = .ja ∧ verurteilteBeizuziehen .rechtNichtAnerkannt = .offen ∧ verurteilteBeizuziehen .haftung = .offen ∧
-    anfechtung242 kalender2026 (some ⟨2026, 12, 1⟩) = .beschwerde ⟨2026, 12, 15⟩ ∧ anfechtung242 kalender2026 none = .mitBerufung := by
+    anfechtung242 kalender2026 (some ⟨2026, 12, 1⟩) = some (.beschwerde ⟨2026, 12, 15⟩) ∧ anfechtung242 kalender2026 (some ⟨2007, 12, 31⟩) = none ∧ anfechtung242 kalender2026 none = some .mitBerufung := by
   decide +kernel
 
 /-! ## Selbständiges Verfahren (§ 243) -/
@@ -290,16 +290,16 @@ inductive Besetzung where
   | einzelrichter (organ : StPO.SelbstaendigesVermoegensverfahren.Organ)
   deriving DecidableEq, Repr
 
-/-- § 243 mit § 445 Abs 2 StPO: Wer entscheidet im selbständigen Verfahren? `geurteilt`: Das Schöffengericht hat schon über die Tat geurteilt oder sich die Entscheidung vorbehalten. Bis 2010 das Schöffengericht. -/
-def besetzung (tag : Datum) (geurteilt : Bool) : Besetzung :=
-  if seit .novelle2011 tag then .einzelrichter (StPO.SelbstaendigesVermoegensverfahren.entscheidendesOrgan .schoeffengericht geurteilt) else .schoeffengericht
+/-- § 243 mit § 445 Abs 2 StPO: Wer entscheidet im selbständigen Verfahren? `geurteilt`: Das Schöffengericht hat schon über die Tat geurteilt oder sich die Entscheidung vorbehalten. Bis 2010 das Schöffengericht. `none`: vor 2008. -/
+def besetzung (tag : Datum) (geurteilt : Bool) : Option Besetzung :=
+  nurSeit2008 tag <| if seit .novelle2011 tag then .einzelrichter (StPO.SelbstaendigesVermoegensverfahren.entscheidendesOrgan .schoeffengericht geurteilt) else .schoeffengericht
 
 /-- Beispiele: Schmuggelware ohne bekannten Täter; Täter mit bekanntem Aufenthalt; jede Vorgeschichte; die Besetzung vor und seit 2011. -/
 theorem finstrg_243_beispiele :
     let unbekannt := Verfall.selbstaendigesVerfahren true true false false
     selbstaendigerVerfall .keinUrteil unbekannt = true ∧ selbstaendigerVerfall .andererFreispruch unbekannt = true ∧ selbstaendigerVerfall .freispruchWegenUnzustaendigkeit unbekannt = false ∧
     selbstaendigerVerfall .keinUrteil (Verfall.selbstaendigesVerfahren true false false false) = false ∧
-    besetzung ⟨2010, 12, 31⟩ false = .schoeffengericht ∧ besetzung ⟨2011, 1, 1⟩ false = .einzelrichter .einzelrichter ∧ besetzung ⟨2026, 12, 23⟩ true = .einzelrichter .vorsitzenderAlsEinzelrichter := by
+    besetzung ⟨2010, 12, 31⟩ false = some .schoeffengericht ∧ besetzung ⟨2007, 12, 31⟩ false = none ∧ besetzung ⟨2011, 1, 1⟩ false = some (.einzelrichter .einzelrichter) ∧ besetzung ⟨2026, 12, 23⟩ true = some (.einzelrichter .vorsitzenderAlsEinzelrichter) := by
   decide
 
 /-! ## Entschädigung, wenn der Täter später gefunden wird (§ 245) -/
@@ -326,7 +326,7 @@ inductive Spaeter where
   | keinUrteil
   deriving DecidableEq, Repr
 
-/-- § 245 Abs 1 und 2 seit 12. Jänner 2013: Schuldet der Bund ihm Entschädigung? -/
+/-- § 245 Abs 1 und 2 seit 12. Jänner 2013: Schuldet der Bund ihm nach dieser Bestimmung Entschädigung? `nein` heißt nur: nicht nach § 245; andere Ansprüche sind nicht geprüft. -/
 def entschaedigung245 (g : Geschaedigter) (s : Spaeter) : Wertung :=
   match g with
   | .anderer => .nein

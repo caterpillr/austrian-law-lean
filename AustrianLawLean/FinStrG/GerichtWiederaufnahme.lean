@@ -18,7 +18,7 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 220 `NOR40093
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 220 (3/0/0), § 221 (4/0/0), § 222 (5/2/0), § 223 (4/2/0), § 224 (0/0/0), § 226 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 220 (3/0/0), § 221 (4/0/0), § 222 (5/2/0), § 223 (4/2/0), § 224 (0/0/0), § 226 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **OGH 13 Os 93/10s:** § 221 Abs 1 erfasst jede Wiederaufnahme zugunsten des Verurteilten wegen Tatsachen, die die Zuständigkeit oder den Wertbetrag in Frage stellen, auch die Fälle der §§ 222 und 223; darüber entscheidet der Vorsitzende allein. Über die Wiederaufnahme nach § 220 und über eine, die auf einen Freispruch zielt, entscheidet ein »mit drei Richtern besetzter Senat«. § 221 meint »allein die Trennlinie zwischen gerichtlicher und sonstiger Ahndung«; ein sofortiger Freispruch nach § 360 StPO »scheidet bei Wiederaufnahme nach § 221 FinStrG aus«.
 * **OGH 12 Os 37/92:** Ein Schuldspruch ohne die nötige Wiederaufnahme nach § 220 ist nichtig.
@@ -46,7 +46,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 220 (3/0/0), § 2
 
 ## Zeitlicher Bereich
 
-* Die Funktionen sind für die Zeit seit 2008 geschrieben; davor entschied über § 221 die Ratskammer. §§ 222 bis 224 und 226 sind seit 1959 unverändert.
+* Die Funktionen sind für die Zeit seit 2008 geschrieben; davor entschied über § 221 die Ratskammer. Eingaben sind der Tag der Verneinung und der Tag eines weiteren Vergehens, nicht der Tag des Antrags; die Funktionen setzen einen Antrag seit 2008 voraus. §§ 222 bis 224 und 226 sind seit 1959 unverändert.
 * Von 1. Jänner 2011 bis 14. Dezember 2012 verwies § 221 Abs 3 auf § 202, der seit 2011 etwas anderes regelt; was damals für die Beschwerde galt, ist nicht gerechnet.
 * Bis Ende 1988 konnte nach § 225 (`NOR12043257`) jeder Erbe die Wiederaufnahme begehren; heute gilt § 354 StPO.
 

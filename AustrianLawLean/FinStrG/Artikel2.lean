@@ -13,7 +13,7 @@ Der Titel des Artikels lautet „Gerichtlich strafbare Handlungen, die keine Fin
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 248 (4/0/0), § 250 (0/0/0). Alle vier Rechtssätze betreffen die Begünstigung nach § 51 in der Fassung vor 1976; dort genügte bedingter Vorsatz, heute verlangt § 248 Absicht.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 248 (4/0/0), § 250 (0/0/0). Alle vier Rechtssätze betreffen die Begünstigung nach § 51 in der Fassung vor 1976; dort genügte bedingter Vorsatz, heute verlangt § 248 Absicht. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **OGH 9 Os 49/62:** Der Begünstigte muss »tatsächlich« ein Finanzvergehen begangen haben. »Der bloße Verdacht oder die Einleitung eines Strafverfahrens allein genügt nicht.«
 * **OGH 11 Os 89/74:** Der Begünstiger muss von der Vortat wissen, »wenn auch nicht in allen Einzelheiten«.
@@ -39,7 +39,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 248 (4/0/0), § 2
 
 * Ob das Gericht oder die Finanzstrafbehörde die Vortat zu ahnden hat (`Zustaendigkeit`), Eingabe.
 * Zuständigkeit und Verfahren: Beide Taten sind keine Finanzvergehen; das FinStrG enthält für sie keine Sonderregeln, es gilt die StPO.
-* § 249 und §§ 251, 252: aufgehoben.
+* § 249 (`NOR12043282`, aufgehoben seit 1. Jänner 1976) und §§ 251, 252 (aufgehoben).
 
 Keine Rechtsauskunft. Siehe README.
 -/

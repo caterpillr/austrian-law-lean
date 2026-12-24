@@ -20,7 +20,7 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 227 `NOR40224
 
 ## Rechtsprechung
 
-Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 227 (7/0/0), § 228 (1/0/0), § 228a (0/0/0), § 229 (1/0/0), § 230 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
+Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 227 (7/0/0), § 228 (1/0/0), § 228a (0/0/0), § 229 (1/0/0), § 230 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **OGH 12 Os 157/72:** Unmittelbar zu erstatten sind die Auslagen nach § 227 Abs 1; die Kosten nach Abs 2 sind »grundsätzlich nur bei der Bestimmung des Pauschalkostenbeitrages zu berücksichtigen«. Der Beschluss über die Kosten nach Abs 1 »ist nicht in das Urteil aufzunehmen«.
 * **OGH 9 Os 25/70:** § 227 »ergänzt § 381 StPO«; der Ausspruch über die Kostenpflicht im Urteil stützt sich allein auf § 389 StPO.
