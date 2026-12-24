@@ -1852,6 +1852,7 @@ import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tilgung
+import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -2164,6 +2165,7 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.Grundlagen.Pruefabstand
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
+import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.Grundlagen.Sammlungsrecht
 import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
@@ -2564,6 +2566,7 @@ import AustrianLawLean.LandesAbg.JagdFischerei
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
 import AustrianLawLean.LandesAbg.Naturabgaben
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
+import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.Umlagen
@@ -2703,6 +2706,7 @@ import AustrianLawLean.NISG.Einstufung
 import AustrianLawLean.NISG.Meldung
 import AustrianLawLean.NISG.Registrierung
 import AustrianLawLean.NISG.Strafen
+import AustrianLawLean.NO.Aktenuebernahme
 import AustrianLawLean.NO.Aktenverwahrung
 import AustrianLawLean.NO.Amtsantritt
 import AustrianLawLean.NO.AmtsendeUndAbwesenheit
@@ -2714,6 +2718,7 @@ import AustrianLawLean.NO.Bekanntmachung
 import AustrianLawLean.NO.Beschluesse
 import AustrianLawLean.NO.Besetzung
 import AustrianLawLean.NO.Beurkundung
+import AustrianLawLean.NO.Delegiertentag
 import AustrianLawLean.NO.Disziplinar
 import AustrianLawLean.NO.Einfuehrung1871
 import AustrianLawLean.NO.Ernennung
@@ -2728,6 +2733,7 @@ import AustrianLawLean.NO.KandidatenEintragung
 import AustrianLawLean.NO.KandidatenStreichung
 import AustrianLawLean.NO.Kanzlei
 import AustrianLawLean.NO.Kollegium
+import AustrianLawLean.NO.Notarenrichter
 import AustrianLawLean.NO.NotariatsaktAufnahme
 import AustrianLawLean.NO.NotariatsaktMaengel
 import AustrianLawLean.NO.NotariatsaktOnline
@@ -2744,7 +2750,9 @@ import AustrianLawLean.NO.PolitischExponiert
 import AustrianLawLean.NO.Rechtsmittel
 import AustrianLawLean.NO.Register
 import AustrianLawLean.NO.RegisterBestaetigung
+import AustrianLawLean.NO.Revision
 import AustrianLawLean.NO.SiegelUndSignatur
+import AustrianLawLean.NO.Standesverfahren
 import AustrianLawLean.NO.Studium
 import AustrianLawLean.NO.Substitutenbestellung
 import AustrianLawLean.NO.SubstitutWirkung
@@ -2752,9 +2760,11 @@ import AustrianLawLean.NO.TatsaechlicheVorgaenge
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll
+import AustrianLawLean.NO.Vertretungsverzeichnis
 import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.ZentraleRegister
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
@@ -3545,6 +3555,7 @@ import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
+import AustrianLawLean.TNG.OhneDokument
 import AustrianLawLean.TNG.Ruecktritt
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche

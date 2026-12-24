@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20008120",
+  "indizes": [
+    "10/10 Grundrechte, Datenschutz, Auskunftspflicht"
+  ],
+  "normen": [
+    {
+      "kurz": "GTelG 2012",
+      "gesetzesnummer": "20008120",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40272273",
+      "hash": "sha256:f8939fd0658cf54e38ee494d628c2913997097aba79ae52bd712cd580f2e283e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/ZentraleRegister.lean"
+      ],
+      "notiz": "Z 10 lit a (Ärztinnen und Ärzte mit Ausnahmen), Verweisziel des § 140i Abs 3 NO"
+    }
+  ]
+}

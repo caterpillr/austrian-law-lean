@@ -49,7 +49,7 @@ Das Modell nimmt den Schaden deshalb als Betrag in Cent (Vermögensschaden) und 
 
 ## Nicht modelliert
 
-* Das Verfahren vor der Notariatskammer und dem Disziplinargericht (§§ 161 bis 180), die Strafbemessung (§ 159 Abs 1), die Strafverfügung, die Bekanntmachung der Strafen, Rechtsmittel, die Suspension nach § 180 (siehe `NO.Haftpflicht`), Tilgung, die Bewertung, ob ein Verhalten eine Standespflichtverletzung ist, und das Disziplinarrecht der Rechtsanwälte (Disziplinarstatut).
+* Das Verfahren vor der Notariatskammer mit Strafverfügung, Rechtsmittel und Bekanntmachung der Strafen (§§ 157, 159, 161 bis 170: `NO/Standesverfahren`; Notarenrichter §§ 171, 172: `NO/Notarenrichter`), §§ 173 bis 180, die Strafbemessung (§ 159 Abs 1), die Suspension nach § 180 (siehe `NO.Haftpflicht`), Tilgung, die Bewertung, ob ein Verhalten eine Standespflichtverletzung ist, und das Disziplinarrecht der Rechtsanwälte (Disziplinarstatut).
 
 Keine Rechtsauskunft. Siehe README.
 -/

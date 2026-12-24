@@ -15,11 +15,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean",
+        "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
       ],
       "land": "Tirol",
       "befristet": "2026-12-31",
-      "notiz": "Naturschutzabgabe, Höhe für das Jahr 2026 (LGBl. Nr. 84/2025): tritt mit Ablauf des 31. 12. 2026 außer Kraft; am 9. 12. 2026 keine Verordnung für 2027 im RIS, das Modell antwortet für 2027 mit geltenderWertNichtGelesen (Grundbetrag des Gesetzes bleibt)."
+      "notiz": "Naturschutzabgabe, Höhe für das Jahr 2026 (LGBl. Nr. 84/2025): tritt mit Ablauf des 31. 12. 2026 außer Kraft. Die Verordnung für 2027 (LGBl. Nr. 106/2026) steht als eigener Eintrag (LTI40056582)."
     }
   ]
 }
