@@ -3748,6 +3748,12 @@ import AustrianLawLean.UGB.SchifferLadungVerbodmung
 import AustrianLawLean.UGB.SchifferPflichtenReeder
 import AustrianLawLean.UGB.SchifferTodSchiffsverlust
 import AustrianLawLean.UGB.SchifferVertretungsbefugnis
+import AustrianLawLean.UGB.SeeversicherungAbschluss
+import AustrianLawLean.UGB.SeeversicherungAnzeige
+import AustrianLawLean.UGB.SeeversicherungDoppel
+import AustrianLawLean.UGB.SeeversicherungEntschaedigung
+import AustrianLawLean.UGB.SeeversicherungPraemieGefahr
+import AustrianLawLean.UGB.SeeversicherungWert
 import AustrianLawLean.UGB.SpeditionFesteSpesenVerjaehrung
 import AustrianLawLean.UGB.Speditionsgeschaeft
 import AustrianLawLean.UGB.StilleGesellschaft
