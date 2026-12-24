@@ -13,6 +13,9 @@ import AustrianLawLean.NO.NotariatsaktSprache
 import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.NO.Herausgabe
 import AustrianLawLean.NO.Uebernahme
+import AustrianLawLean.NO.Aktenuebernahme
+import AustrianLawLean.NO.Revision
+import AustrianLawLean.NO.Standesverfahren
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
@@ -20,11 +23,11 @@ import AustrianLawLean.WTBG.Disziplinar
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den elf Notariatsfragen am Ende der 24. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den dreizehn Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Sechzehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen, Testament beim Notar zu Lebzeiten, zweite Ausfertigung, Geld beim Notar | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`, `frage_notar_testament_einsicht`, `frage_notar_zweite_ausfertigung`, `frage_notar_geld`
+-- Modultabelle: Achtzehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen, Testament beim Notar zu Lebzeiten, zweite Ausfertigung, Geld beim Notar, Notar im Ruhestand, Beschwerde über einen Notar | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`, `frage_notar_testament_einsicht`, `frage_notar_zweite_ausfertigung`, `frage_notar_geld`, `frage_notar_ruhestand`, `frage_notar_beschwerde`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -186,6 +189,32 @@ theorem frage_notar_zugang :
     ersatzweg85 ⟨2026, 12, 24⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧
     antwortAufnehmen83 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen ∧
     offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben] = some [.fortsetzungNachFristablauf] := by
+  decide
+
+/-! ## Notare: Amtsende und Beschwerde -/
+
+open NO.Aktenuebernahme in
+/-- **Frage:** Mein Notar ist im Ruhestand. Wo sind jetzt mein Testament und meine Verträge?
+    **Antwort:** Die Urkunden übernimmt zuerst der Notariatssubstitut und dann der Amtsnachfolger; wird die Stelle aufgelassen, die Notare, die die Kammer bestimmt (§ 146 Abs 1 NO). Wer übernimmt, muss Ausfertigungen und Abschriften erteilen und Einsicht gewähren (§ 146 Abs 2). Bei einem Privattestament oder einer anderen Erbsache geht eine abweichende Vereinbarung vor. Geld oder Wertsachen, die nicht übernommen werden, kommen zu Gericht (§ 147 Abs 2). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Fragen Sie bei der Notariatskammer, welcher Notar die Akten übernommen hat. -/
+theorem frage_notar_ruhestand :
+    uebernehmer146 ⟨2026, 12, 24⟩ ⟨true, .amtsakten, false, false, false, true⟩ = some (some .substitut) ∧
+    uebernehmer146 ⟨2026, 12, 24⟩ ⟨true, .amtsakten, false, false, true, false⟩ = some (some .amtsnachfolger) ∧
+    uebernehmer146 ⟨2026, 12, 24⟩ ⟨true, .amtsakten, false, true, true, false⟩ = some (some .bestimmteNotare) ∧
+    uebernehmer146 ⟨2026, 12, 24⟩ ⟨true, .erbsachen, true, false, true, false⟩ = some (some .nachVereinbarung) ∧
+    verwahrnis147 ⟨2026, 12, 24⟩ false = some .gerichtserlag ∧
+    zugang146 ⟨2026, 12, 24⟩ false = some .parteien := by
+  decide
+
+open NO.Revision NO.Standesverfahren in
+/-- **Frage:** Ich will mich über einen Notar beschweren. Wohin, und was passiert dann?
+    **Antwort:** Wenden Sie sich an die Notariatskammer, die die Notare zunächst beaufsichtigt (§ 153 Abs 2 NO). Sie gibt dem Notar die Beschuldigung bekannt und beschließt, ob sie ein Verfahren einleitet (§ 161 Abs 1 und 2). Über bloße Ordnungswidrigkeiten entscheidet sie selbst, über Disziplinarvergehen das Oberlandesgericht als Disziplinargericht (§ 157 Abs 1 und § 155 Abs 2). Akteneinsicht gibt das Gesetz dabei nur dem Beschuldigten und seinem Verteidiger (§ 163 Abs 2), und der OGH sieht im Disziplinarverfahren keine Parteirechte für Anzeiger (3 Ds 2/26p). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Schreiben Sie der Kammer auf, was wann geschehen ist, und legen Sie Ihre Belege bei. -/
+theorem frage_notar_beschwerde :
+    aufsicht153 ⟨2026, 12, 24⟩ .wirkenUndVerhalten = some .notariatskammern ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .beschuldigung .einleitungEntscheiden .nein false .nein = some .besteht ∧
+    zustaendig157 ⟨2026, 12, 24⟩ .ordnungswidrigkeit false false = some .notariatskammer ∧
+    zustaendig157 ⟨2026, 12, 24⟩ .disziplinarvergehen false false = some .disziplinargericht := by
   decide
 
 /-! ## Notare: Testament, Ausfertigungen, Geld -/

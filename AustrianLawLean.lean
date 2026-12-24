@@ -2683,6 +2683,7 @@ import AustrianLawLean.NISG.Einstufung
 import AustrianLawLean.NISG.Meldung
 import AustrianLawLean.NISG.Registrierung
 import AustrianLawLean.NISG.Strafen
+import AustrianLawLean.NO.Aktenuebernahme
 import AustrianLawLean.NO.Aktenverwahrung
 import AustrianLawLean.NO.Amtsantritt
 import AustrianLawLean.NO.AmtsendeUndAbwesenheit
@@ -2692,6 +2693,7 @@ import AustrianLawLean.NO.Beglaubigungen
 import AustrianLawLean.NO.Bekanntmachung
 import AustrianLawLean.NO.Besetzung
 import AustrianLawLean.NO.Beurkundung
+import AustrianLawLean.NO.Delegiertentag
 import AustrianLawLean.NO.Disziplinar
 import AustrianLawLean.NO.Einfuehrung1871
 import AustrianLawLean.NO.Ernennung
@@ -2701,6 +2703,7 @@ import AustrianLawLean.NO.Geschaeftsregister
 import AustrianLawLean.NO.Haftpflicht
 import AustrianLawLean.NO.Herausgabe
 import AustrianLawLean.NO.Kanzlei
+import AustrianLawLean.NO.Notarenrichter
 import AustrianLawLean.NO.NotariatsaktAufnahme
 import AustrianLawLean.NO.NotariatsaktMaengel
 import AustrianLawLean.NO.NotariatsaktOnline
@@ -2715,15 +2718,19 @@ import AustrianLawLean.NO.NotarTreuhand
 import AustrianLawLean.NO.PartnerschaftErfordernisse
 import AustrianLawLean.NO.PolitischExponiert
 import AustrianLawLean.NO.RegisterBestaetigung
+import AustrianLawLean.NO.Revision
 import AustrianLawLean.NO.SiegelUndSignatur
+import AustrianLawLean.NO.Standesverfahren
 import AustrianLawLean.NO.Studium
 import AustrianLawLean.NO.TatsaechlicheVorgaenge
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
 import AustrianLawLean.NO.VersammlungProtokoll
+import AustrianLawLean.NO.Vertretungsverzeichnis
 import AustrianLawLean.NO.VerwahrungUndPflichten
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.ZentraleRegister
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt

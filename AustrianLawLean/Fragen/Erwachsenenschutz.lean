@@ -1,6 +1,7 @@
 import AustrianLawLean.ABGB.Erwachsenenschutz
 import AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
 import AustrianLawLean.PatVG.Patientenverfuegung
+import AustrianLawLean.NO.Vertretungsverzeichnis
 
 /-!
 # Fragen: Erwachsenenschutz und Patientenverfügung
@@ -39,6 +40,17 @@ open ABGB.Erwachsenenschutz in
     Zentralen Vertretungsverzeichnis eingetragen ist (§ 245 Abs 1 ABGB). -/
 theorem vorsorgefall_nicht_eingetragen :
     entstanden .vorsorgevollmacht false false = false := by
+  decide
+
+open ABGB.Erwachsenenschutz NO.Vertretungsverzeichnis in
+/-- **Frage:** Gilt meine Vorsorgevollmacht auch ohne Eintrag im Vertretungsverzeichnis?
+    **Antwort:** Nein, sie wirkt erst, wenn der Eintritt des Vorsorgefalls im Österreichischen Zentralen Vertretungsverzeichnis eingetragen ist (§ 245 Abs 1 ABGB). Auch die Vollmacht selbst ist dort einzutragen, und zwar von einem Notar, Rechtsanwalt oder Erwachsenenschutzverein (§ 263 Abs 1 ABGB, § 140h Abs 3 NO). Einsicht in das Verzeichnis bekommen auf Anfrage Sie, Ihr Vorsorgebevollmächtigter, die Gerichte und einige andere Stellen; Angehörige nennt das Gesetz dafür nicht (§ 140h Abs 8 NO). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Fragen Sie den Notar, ob Ihre Vollmacht eingetragen ist, und lassen Sie sich die Bestätigung geben. -/
+theorem vorsorgevollmacht_ohne_eintrag :
+    entstanden .vorsorgevollmacht false false = false ∧
+    eintragendeStellen140h ⟨2026, 12, 24⟩ .vorsorgevollmacht = some [.notar, .rechtsanwalt, .verein] ∧
+    einsicht140h ⟨2026, 12, 24⟩ .vertretene true false = some .besteht ∧
+    einsicht140h ⟨2026, 12, 24⟩ .andere true false = some .nichtGeregelt := by
   decide
 
 /-! ## Rechtsgeschäfte und Behandlung -/
