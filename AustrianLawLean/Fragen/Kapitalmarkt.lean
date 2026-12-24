@@ -1,5 +1,6 @@
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
+import AustrianLawLean.KMG.ProspektVO
 import AustrianLawLean.WAG.Beratung
 import AustrianLawLean.BoerseG.Beteiligungen
 import AustrianLawLean.VAG.Grossrisiken
@@ -7,22 +8,39 @@ import AustrianLawLean.VAG.Grossrisiken
 /-!
 # Fragen: Kapitalmarkt und Versicherungsaufsicht
 
-Beispielfragen an die Module von AP 142 (KMG 2019, WAG 2018, BörseG 2018, VAG 2016). Die Antworten gelten im Modell (siehe Dateikopf der Module); Zahlen und Personen sind angenommen. Keine Rechtsauskunft. Siehe README.
+Beispielfragen an die Module von AP 142 (KMG 2019, Verordnung (EU) 2017/1129, WAG 2018, BörseG 2018, VAG 2016). Die Antworten gelten im Modell (siehe Dateikopf der Module); Zahlen und Personen sind angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: fünf Fragen zu Prospektpflicht, Prospektfrist, Zertifikat ohne Beratung, Beteiligungsmeldung, Großrisiko | `frage_prospekt_zwei_millionen`, `frage_prospekt_frist`, `frage_zertifikat_ohne_beratung`, `frage_beteiligung_fuenf_prozent`, `frage_grossrisiko`
+-- Modultabelle: sieben Fragen zu Prospektpflicht, Prospektfrist, Zertifikat ohne Beratung, Beteiligungsmeldung, Großrisiko | `frage_prospekt_zwei_millionen`, `frage_prospekt_frist`, `frage_mitarbeiteraktien`, `frage_mindeststueckelung`, `frage_zertifikat_ohne_beratung`, `frage_beteiligung_fuenf_prozent`, `frage_grossrisiko`
 
 namespace AustrianLawLean.Fragen.Kapitalmarkt
 
 set_option maxRecDepth 8192 in
 open AustrianLawLean.KMG.Prospektpflicht in
 /-- **Frage:** Ich will Aktien meiner AG im Gesamtwert von genau 2 000 000 Euro öffentlich anbieten (andere befreite Angebote gab es in den letzten zwölf Monaten nicht, die Emission insgesamt bleibt unter zwölf Millionen Euro). Brauche ich nach dem KMG 2019 einen Prospekt?
-    **Antwort:** Nach dem Wortlaut ja, einen vereinfachten Prospekt nach Anlage D (§ 12 Abs 3 KMG 2019): Die Befreiung des § 12 Abs 2 gilt nur für weniger als zwei Millionen Euro, bei genau zwei Millionen Euro greift sie nicht. Bei 1 999 999,99 Euro wäre das Angebot befreit. Ab zwölf Millionen Euro in zwölf Monaten ist die Verordnung (EU) 2017/1129 maßgebend; das ist nicht modelliert. Ob die Befreiungen der Verordnung (zum Beispiel weniger als 150 Personen je Mitgliedstaat) auch die Pflicht zum vereinfachten Prospekt beseitigen, ist offen (Issue #144, Wortlaut der Verordnung nicht geprüft). Das spielt nur eine Rolle, wenn das Angebot überhaupt eine solche Befreiung hat: Richtet es sich an 200 nicht qualifizierte Personen je Staat (wie hier angenommen) und nicht nur an qualifizierte Anleger, liegt keine vor, und `prospektpflichtWertpapierMitVO` gibt `prospektAnlageD` aus, die Pflicht nach dem Wortlaut (Issue #780: ein feststehender Mangel schlägt Offen). Bei 149 Personen je Staat läge eine Befreiung vor, und das Ergebnis bliebe, solange die Rechtsfrage offen ist, `anlageDVorbehaltlichVO`, also weder „Pflicht“ noch „keine Pflicht“. -/
+    **Antwort:** Nach dem Wortlaut ja, einen vereinfachten Prospekt nach Anlage D (§ 12 Abs 3 KMG 2019): Die Befreiung des § 12 Abs 2 gilt nur für weniger als zwei Millionen Euro, bei genau zwei Millionen Euro greift sie nicht. Bei 1 999 999,99 Euro wäre das Angebot befreit. Ab zwölf Millionen Euro in zwölf Monaten ist die Verordnung (EU) 2017/1129 maßgebend; das ist nicht modelliert. Ob die Befreiungen des Art 1 Abs 4 der Verordnung auch die Pflicht zum vereinfachten Prospekt beseitigen, ist offen (Issue #144). Das spielt nur eine Rolle, wenn das Angebot eine solche Befreiung haben kann: Richtet es sich an 200 nicht qualifizierte Personen je Staat (wie hier angenommen), nicht nur an qualifizierte Anleger, hat es weder Mindestbetrag noch Mindeststückelung von 100 000 Euro und ist auch keiner der übrigen Tatbestände des Abs 4 erfüllt, gibt `prospektpflichtWertpapierMitVO` `prospektAnlageD` aus, die Pflicht nach dem Wortlaut. Sind die übrigen Tatbestände nicht geprüft, oder sind es nur 149 Personen je Staat, lautet das Ergebnis `anlageDVorbehaltlichVO`, also weder „Pflicht“ noch „keine Pflicht“. -/
 theorem frage_prospekt_zwei_millionen :
     prospektpflicht ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .prospektAnlageD ∧
-    prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ .offen .nein = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .anlageDVorbehaltlichVO ∧
     prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 149⟩ = .anlageDVorbehaltlichVO ∧
     prospektpflicht ⟨.wertpapier, 199999999, 0, 0, 199999999, false, 0, 0, false, 200⟩ = .befreit .unterZweiMillionen := by
+  decide
+
+open AustrianLawLean.KMG.ProspektVO in
+/-- **Frage:** Meine AG will ihren Beschäftigten am 24. Dezember 2026 Aktien anbieten und gibt ihnen ein Dokument über Anzahl und Art der Aktien sowie Gründe und Einzelheiten des Angebots. Ist dieses Angebot von der Prospektpflicht der Verordnung (EU) 2017/1129 ausgenommen?
+    **Antwort:** Ja: Art 1 Abs 4 lit. i nimmt Angebote an derzeitige oder ehemalige Führungskräfte oder Beschäftigte durch den Arbeitgeber oder ein verbundenes Unternehmen aus, wenn ein solches Dokument zur Verfügung gestellt wird. Das sagt nur etwas über die Verordnung: Ob damit auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 entfällt, ist offen (Issue #144). -/
+theorem frage_mitarbeiteraktien :
+    litI true true = .ja ∧ ({ i := litI true true } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja ∧ litI true false = .nein := by
+  decide
+
+set_option maxRecDepth 8192 in
+open AustrianLawLean.KMG.Prospektpflicht in
+/-- **Frage:** Meine AG bietet Aktien für acht Millionen Euro mit einer Mindeststückelung von 100 000 Euro an (keine anderen Angebote). Steht fest, dass ich nach § 12 Abs 3 KMG 2019 einen vereinfachten Prospekt erstellen muss?
+    **Antwort:** Nein, es ist offen: Die Verordnung nimmt ein solches Angebot von ihrer eigenen Prospektpflicht aus (Art 1 Abs 4 lit. c). Ob das auch die Pflicht zum vereinfachten Prospekt nach dem KMG beseitigt, ist nicht entschieden (Issue #144); der Wortlaut des § 12 Abs 3 sieht keine solche Ausnahme vor. -/
+theorem frage_mindeststueckelung :
+    befreiungNachVOTatfrage ⟨.wertpapier, 800000000, 0, 0, 800000000, false, 0, 10000000, false, 300⟩ = .ja ∧
+    prospektpflichtWertpapierMitVO ⟨.wertpapier, 800000000, 0, 0, 800000000, false, 0, 10000000, false, 300⟩ = .anlageDVorbehaltlichVO := by
   decide
 
 set_option maxRecDepth 8192 in
