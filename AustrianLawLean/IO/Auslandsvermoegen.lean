@@ -23,8 +23,8 @@ Diese Paragraphen gelten, wenn die europäische Insolvenzverordnung (EuInsVO) ni
 Abfrage am 24. Dezember 2026 nach Norm (Justiz, VwGH, VfGH), IO/KO: §§ 236 bis 239 je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO). Im Volltext gelesen: 8 Ob 129/24i, 14 Os 167/13k, 15 Os 176/11p, OLG Wien 6 R 162/25z.
 
 * **OGH 8 Ob 129/24i** (2024): § 236 stellt nur klar, dass ausländische Gläubiger gleich behandelt werden. Sie können auch die Eröffnung beantragen.
-* **OGH 14 Os 167/13k** (2014) und **15 Os 176/11p** (2012), beide in Strafsachen: Auch Vermögen im Ausland gehört zur österreichischen Insolvenz.
-* **OLG Wien 6 R 162/25z** (2025, russisches Verfahren): § 239 Abs 1 verpflichtet das Gericht nicht, den ausländischen Verwalter von der Eröffnung einzeln zu verständigen. Seine Rekursfrist läuft ab der Bekanntmachung.
+* **OGH 15 Os 176/11p** (2012, Strafsache, nebenbei gesagt): Nach § 237 erstreckt sich die österreichische Insolvenz grundsätzlich auch auf Vermögen im Ausland. In **14 Os 167/13k** (2014, Strafsache) verweist der OGH auf § 237, weist den Einwand, ausländisches Vermögen sei nicht erfasst, aber schon aus Verfahrensgründen zurück. Eine tragende Entscheidung dazu ist nicht gefunden.
+* **OLG Wien 6 R 162/25z** (2025, russisches Verfahren): Auch für den ausländischen Verwalter läuft die Rekursfrist ab der Bekanntmachung, außer die Einsicht in die Insolvenzdatei war ihm tatsächlich unmöglich (Art 6 EMRK). Nebenbei gesagt: § 239 Abs 1 verpflichtet das Gericht nicht, ihn von der Eröffnung einzeln zu verständigen.
 
 **Materialien** (Auslegungshilfe): ErläutRV 33 BlgNR XXII. GP: Die frühere Rechtsprechung (7 Ob 663/85) nahm Vermögen im Ausland aus. Seit 2003 ist es erfasst, egal nach welchem Punkt des § 63 das Gericht zuständig ist. Der Schuldner muss dem Verwalter etwa eine Vollmacht geben. Wer in einer ausländischen Insolvenz eine Quote bekommen hat, behält sie, sie wird ihm aber angerechnet. ErläutRV 1588 BlgNR XXV. GP: Der Verweis auf § 101 stellt nur klar, was schon galt.
 
@@ -37,12 +37,12 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz, VwGH, VfGH), IO/KO: §§ 236 bis
 ## Auslegung
 
 * **Erfasst das österreichische Verfahren das Vermögen nicht** (Abs 1 Z 1 bis 3), verlangt das Modell auch keine Mitwirkung und keine Herausgabe.
-* **Weigerung, eine Vollmacht zu geben:** § 101 spricht von der Pflicht zur Auskunft. Weil § 237 Abs 2 ihn für anwendbar erklärt, setzt das Modell die verweigerte Mitwirkung an deren Stelle: Haft gibt es nur, wenn die Weigerung beharrlich ist und keinen hinreichenden Grund hat.
+* **Weigerung, eine Vollmacht zu geben:** § 101 spricht von der Pflicht zur Auskunft. Weil § 237 Abs 2 ihn für anwendbar erklärt, setzt das Modell die verweigerte Mitwirkung an deren Stelle: Haft gibt es, wenn die Weigerung beharrlich ist und keinen hinreichenden Grund hat. Unabhängig davon genügt, dass Haft zur Sicherung der Masse oder gegen schädliche Umtriebe notwendig ist (§ 101 Abs 1). Ist das Vermögen nicht erfasst, sagt § 237 zur Haft nichts.
 * **Kosten über dem Erlös:** Dann ist nichts herauszugeben. Zurück bekommt der Gläubiger den Fehlbetrag nach § 237 nicht.
 
 ## Zeitlicher Bereich
 
-* §§ 236 bis 239 gelten für Verfahren, die nach dem 30. Juni 2003 eröffnet wurden (Art VI BGBl I 36/2003, `NOR40041896`). Der Verweis auf § 101 steht seit 1. August 2017 im Gesetz, nach den Materialien nur zur Klarstellung.
+* §§ 236 bis 239 gelten für Verfahren, die nach dem 30. Juni 2003 eröffnet wurden (Art VI BGBl I 36/2003, `NOR40041896`). Die Funktionen fragen das nicht ab, sie setzen ein solches Verfahren voraus. Der Verweis auf § 101 steht seit 1. August 2017 im Gesetz, nach den Materialien nur zur Klarstellung.
 
 ## Nicht modelliert
 
@@ -88,16 +88,18 @@ theorem io_auslandsvermoegen_umfang :
 
 /-! ## Mitwirkung (§ 237 Abs 2) -/
 
-/-- § 237 Abs 2 mit § 101: Darf das Gericht den Schuldner in Haft nehmen, weil er bei der Verwertung nicht mitwirkt, etwa dem Verwalter keine Vollmacht gibt? Bei Vermögen, das nicht erfasst ist, besteht keine Pflicht.
+/-- § 237 Abs 2 mit § 101: Darf das Gericht den Schuldner in Haft nehmen, weil er bei der Verwertung nicht mitwirkt, etwa dem Verwalter keine Vollmacht gibt, oder weil sonst Vermögen verschwindet? `sicherungNotwendig`: Haft ist notwendig, um die Masse zu sichern oder schädliche Umtriebe zu verhindern. Bei Vermögen, das nicht erfasst ist, gilt § 237 Abs 2 nicht.
     * @key p237/abs2/satz1
     * @key p237/abs2/satz2 -/
-def Ausland.haft (a : Ausland) (verweigert beharrlich grund : Wertung) : Ausgang :=
-  AuskunftSchuldner.haft ⟨a.erfasst.und verweigert, beharrlich, grund, .nein, .nein⟩
+def Ausland.haft (a : Ausland) (verweigert beharrlich grund sicherungNotwendig : Wertung) : Ausgang := match a.erfasst with
+  | .ja => AuskunftSchuldner.haft ⟨verweigert, beharrlich, grund, .nein, sicherungNotwendig⟩
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
-/-- Wer die Vollmacht für das Konto in Dubai trotz Aufforderungen verweigert, riskiert Haft. Ein einmaliges Zögern oder ein guter Grund genügt nicht. -/
+/-- Wer die Vollmacht für das Konto in Dubai trotz Aufforderungen verweigert, riskiert Haft. Ein einmaliges Zögern genügt nicht, und ein guter Grund schützt. Räumt der Schuldner das Konto gerade leer, ist Haft auch ohne beharrliche Weigerung möglich. -/
 theorem io_auslandsvermoegen_mitwirkung :
     let a : Ausland := ⟨.nein, .nein, .nein⟩
-    a.haft .ja .ja .nein = .besteht ∧ a.haft .ja .nein .nein = .ausgeschlossen ∧ a.haft .ja .ja .ja = .ausgeschlossen ∧ a.haft .nein .ja .nein = .ausgeschlossen ∧ (⟨.ja, .ja, .ja⟩ : Ausland).haft .ja .ja .nein = .ausgeschlossen ∧ (⟨.ja, .ja, .offen⟩ : Ausland).haft .ja .ja .nein = .offen := by
+    a.haft .ja .ja .nein .nein = .besteht ∧ a.haft .ja .nein .nein .nein = .ausgeschlossen ∧ a.haft .ja .ja .ja .nein = .ausgeschlossen ∧ a.haft .nein .ja .nein .nein = .ausgeschlossen ∧ a.haft .ja .nein .nein .ja = .besteht ∧ a.haft .ja .nein .nein .offen = .offen ∧ (⟨.ja, .ja, .ja⟩ : Ausland).haft .ja .ja .nein .ja = .nichtGeregelt ∧ (⟨.ja, .ja, .offen⟩ : Ausland).haft .ja .ja .nein .nein = .offen := by
   decide
 
 /-! ## Herausgabe (§ 237 Abs 3) -/
@@ -161,17 +163,17 @@ inductive Mitteilung where
   | eroeffnungsbeschluss
   deriving DecidableEq, Repr
 
-/-- § 239 mit OLG Wien 6 R 162/25z: Müssen Gericht oder Verwalter das tun?
+/-- § 239 mit OLG Wien 6 R 162/25z: Verlangt § 239 das von Gericht oder Verwalter?
     * @key p239/abs1
     * @key p239/abs2/satz1
     * @key p239/abs2/satz2 -/
 def Mitteilung.noetig : Mitteilung → Ausgang
   | .umstand bedeutung => folgeWenn bedeutung
   | .vorschlaege | .sanierungsplan => .besteht
-  | .eroeffnungsbeschluss => .ausgeschlossen
+  | .eroeffnungsbeschluss => .nichtGeregelt
 
-/-- Vom Eröffnungsbeschluss muss er selbst erfahren; seine Frist läuft ab der Bekanntmachung. -/
-theorem io_auslandsverwalter_information : (Mitteilung.umstand .ja).noetig = .besteht ∧ (Mitteilung.umstand .nein).noetig = .nichtGeregelt ∧ (Mitteilung.umstand .offen).noetig = .offen ∧ Mitteilung.vorschlaege.noetig = .besteht ∧ Mitteilung.sanierungsplan.noetig = .besteht ∧ Mitteilung.eroeffnungsbeschluss.noetig = .ausgeschlossen := by
+/-- Eine eigene Verständigung vom Eröffnungsbeschluss verlangt § 239 nach dem OLG Wien nicht. Die Rekursfrist läuft ab der Bekanntmachung, außer die Einsicht in die Insolvenzdatei war unmöglich. -/
+theorem io_auslandsverwalter_information : (Mitteilung.umstand .ja).noetig = .besteht ∧ (Mitteilung.umstand .nein).noetig = .nichtGeregelt ∧ (Mitteilung.umstand .offen).noetig = .offen ∧ Mitteilung.vorschlaege.noetig = .besteht ∧ Mitteilung.sanierungsplan.noetig = .besteht ∧ Mitteilung.eroeffnungsbeschluss.noetig = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.IO.Auslandsvermoegen

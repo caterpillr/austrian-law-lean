@@ -4658,6 +4658,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean"
+      ],
+      "historisch": [
+        "NOR40041878"
       ]
     },
     {

@@ -11,9 +11,9 @@ Kreditinstitute sind Banken. EWR heißt Europäischer Wirtschaftsraum: die EU mi
 
 * **§ 243:** Die Regeln gelten für Banken und Versicherungen aus dem EWR, für andere nur mit einer Zweigstelle oder Zweigniederlassung „in zumindest einem EWR-Staat“.
 * **§ 244:** Österreichische Gerichte eröffnen das Verfahren über Institute aus dem EWR „nur dann“, wenn sie „in Österreich zugelassen sind“, über andere nur bei einer Zweigstelle „in Österreich“.
-* **§ 245:** Laufen über dasselbe Institut Verfahren in mehreren Staaten, stimmen sich Gerichte und Verwalter ab.
+* **§ 245:** Hat ein Institut von außerhalb des EWR Zweigstellen in Österreich und in einem anderen EWR-Staat und laufen in beiden Verfahren, stimmen sich Gericht und Verwalter mit den Stellen dort ab.
 * **§ 246:** Die Finanzmarktaufsicht (FMA) bekommt das Edikt und verständigt die Behörden der anderen Staaten. Bekannte Gläubiger im übrigen EWR bekommen es einzeln, mit einer Belehrung.
-* **§ 247:** Der Verwalter macht das Edikt im Amtsblatt der EU bekannt, bei Banken auch in Zeitungen.
+* **§ 247:** Der Verwalter macht das Edikt im Amtsblatt der EU bekannt, bei Banken auch in Zeitungen. Bei Banken mit Sitz außerhalb des EWR genügt das Amtsblatt.
 * **§ 248:** Er kann die Eintragung in Register anderer Staaten verlangen.
 * **§ 249:** Gläubiger aus dem übrigen EWR dürfen in ihrer Sprache anmelden.
 * **§§ 250, 251:** Die Eröffnung in einem anderen EWR-Staat gilt in Österreich ohne weitere Prüfung und wird auf Antrag eingetragen.
@@ -22,25 +22,27 @@ Kreditinstitute sind Banken. EWR heißt Europäischer Wirtschaftsraum: die EU mi
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz, VwGH, VfGH), IO/KO: §§ 243 bis 251 je 0. Die Suche in den Entscheidungstexten brachte nichts zur Sache.
 
-**Materialien** (Auslegungshilfe): ErläutRV 33 BlgNR XXII. GP: Für eine Bank von außerhalb des EWR mit einer Zweigstelle im EWR genügt bloßes Vermögen in Österreich nicht. Hat sie im EWR gar keine Zweigstelle, bleibt es bei § 63; dann genügt auch Vermögen. Bekannte Gläubiger sind auch dann einzeln zu verständigen, wenn es sehr viele sind.
+**Materialien** (Auslegungshilfe): ErläutRV 33 BlgNR XXII. GP zu § 244: Für eine Bank von außerhalb des EWR mit einer Zweigstelle im EWR genügt bloßes Vermögen in Österreich nicht. Hat sie im EWR gar keine Zweigstelle, bleibt es bei § 63; dann genügt auch Vermögen. Zu § 246: Bekannte Gläubiger sind auch dann einzeln zu verständigen, wenn es sehr viele sind.
 
 ## Befunde
 
 * **Die Filiale einer deutschen Bank geht nicht in Wien in Konkurs** (`io_bank_gericht`): Zuständig ist der Staat, der sie zugelassen hat.
-* **Weniger Bezug, mehr Zuständigkeit** (`io_bank_gericht`): Eine Schweizer Bank mit Filiale nur in Deutschland kann in Österreich nicht insolvent werden, auch wenn sie hier ein Haus hat. Ohne jede Filiale im EWR ginge es nach § 63.
-* **Anerkennung ohne Wenn und Aber** (`io_bank_anerkennung`): Auch ein österreichisches Verfahren oder ein Widerspruch zu Grundwertungen ist hier kein Hindernis, anders als bei § 240.
+* **Weniger Bezug, mehr Zuständigkeit** (`io_bank_gericht`): Eine Schweizer Bank mit Filiale nur in Deutschland kann in Österreich nicht insolvent werden, auch wenn sie hier ein Haus hat. Ohne jede Filiale im EWR gilt stattdessen § 63 mit seinen eigenen Voraussetzungen.
 * **Eine Übersetzung kann nur bei Banken verlangt werden** (`io_bank_anmeldung`), nicht bei Versicherungen.
 
 ## Auslegung
 
 * **Institute von außerhalb des EWR ohne Zweigstelle im EWR:** §§ 244 bis 251 gelten für sie nicht (§ 243 Abs 2). Das Modell antwortet `nichtGeregelt`; dann gelten die allgemeinen Regeln.
-* **§ 245 nur für Institute von außerhalb:** § 243 Abs 1 nennt § 245 nicht, weil es bei Instituten aus dem EWR nur ein Verfahren gibt.
+* **§ 245 nur für Institute von außerhalb:** § 243 Abs 1 nennt § 245 nicht. Das passt dazu, dass für Institute aus dem EWR nach § 244 nur der Zulassungsstaat zuständig ist; diese Begründung ist eine eigene Folgerung.
+* **Nur österreichische Verfahren:** §§ 246 bis 249 rechnet das Modell nur, wenn ein österreichisches Gericht nach § 244 eröffnen kann. Sonst antwortet es `nichtGeregelt` oder `none`.
+* **Anerkennung „ohne Rücksicht auf die Voraussetzungen des § 240“** (§ 250): Das Modell fragt deshalb auch nicht nach einem österreichischen Verfahren oder einem Widerspruch zu Grundwertungen (§ 240 Abs 2). Ob der Text auch diese Hindernisse meint, ist nicht ausdrücklich gesagt.
+* **Eintragung nach § 251 mit § 242:** Grundbuch und Firmenbuch setzen ein Grundstück oder eine Niederlassung voraus. Für die Insolvenzdatei verlangt § 251 selbst keine Niederlassung, § 242 Abs 1 schon; ohne Niederlassung antwortet das Modell `offen`.
 * **Anmeldung in einer anderen Sprache ohne die deutsche Überschrift:** § 249 verlangt sie, nennt aber keine Folge. Das Modell antwortet `offen`.
 
 ## Zeitlicher Bereich
 
-* Die Regeln gelten für Verfahren über Versicherungen, die nach dem 18. April 2003, und über Banken, die nach dem 4. Mai 2004 eröffnet wurden (Art VI BGBl I 36/2003, `NOR40041896`).
-* § 243 Abs 1 umfasste von 2015 bis 16. Juli 2021 auch Wertpapierfirmen (in Kraft getreten nach § 283 Abs 1, `NOR40237003`); das rechnet das Modell nicht. § 251 gilt so, wenn das ausländische Verfahren nach dem 25. Juni 2017 eröffnet wurde (§ 278 Abs 9, `NOR40194075`).
+* Die Regeln gelten für Verfahren über Versicherungen, die nach dem 18. April 2003, und über Banken, die nach dem 4. Mai 2004 eröffnet wurden (Art VI BGBl I 36/2003, `NOR40041896`). Danach fragt nur `gilt`; die anderen Funktionen zu §§ 243 bis 249 setzen ein solches Verfahren voraus.
+* § 243 Abs 1 umfasste von 2015 bis 16. Juli 2021 auch Wertpapierfirmen (in Kraft getreten nach § 283 Abs 1, `NOR40237003`); das rechnet das Modell nicht. § 251 gilt so, wenn das ausländische Verfahren nach dem 25. Juni 2017 eröffnet wurde (§ 278 Abs 9, `NOR40194075`); für ältere gibt `Antragsteller.eintragen` `none`.
 
 ## Nicht modelliert
 
@@ -54,7 +56,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.IO.InsolvenzBanken
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.IO.InsolvenzAnerkennung (Verfahren schweiz)
+open AustrianLawLean.IO.InsolvenzAnerkennung (Ort heutigeFassung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Zuständigkeit und Abstimmung (§§ 243 bis 245) -/
@@ -119,19 +121,24 @@ inductive Taetigkeit where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 246 Abs 1: Muss die FMA die Behörde dieses anderen EWR-Staates von der Eröffnung in Österreich verständigen? `ausserhalb`: Das Institut hat seinen Sitz außerhalb des EWR.
+/-- Der Sitz ist außerhalb des EWR. -/
+def Herkunft.sitzAusserhalb : Herkunft → Bool
+  | .ausserhalb _ _ => true
+  | .oesterreich | .andererEwrStaat => false
+
+/-- § 246 Abs 1 mit §§ 243, 244: Muss die FMA die Behörde dieses anderen EWR-Staates von der Eröffnung in Österreich verständigen? `t`: was das Institut in diesem Staat tut.
     * @key p246/abs1/satz2
     * @key p246/abs1/satz3
     * @nicht-modelliert p246/abs1/satz1: Zustellung des Edikts an die FMA. -/
-def behoerdeVerstaendigen (b : Branche) (ausserhalb : Bool) (t : Taetigkeit) : Bool := match b, t with
-  | .versicherung, _ => true
-  | .bank, .zweigstelle => true
-  | .bank, .dienstleistung => !ausserhalb
-  | .bank, .keine => false
+def behoerdeVerstaendigen (h : Herkunft) (b : Branche) (t : Taetigkeit) : Ausgang :=
+  if h.gerichtInOesterreich ≠ .besteht then .nichtGeregelt else match b, t with
+    | .versicherung, _ | .bank, .zweigstelle => .besteht
+    | .bank, .dienstleistung => if h.sitzAusserhalb then .nichtGeregelt else .besteht
+    | .bank, .keine => .nichtGeregelt
 
-/-- Bei einer Versicherung erfahren es alle Staaten, bei einer Bank nur jene, in denen sie tätig ist. -/
+/-- Bei einer Versicherung erfahren es alle Staaten, bei einer Bank nur jene, in denen sie tätig ist. Für eine Versicherung von außerhalb ohne Zweigstelle im EWR gilt § 246 nicht. -/
 theorem io_bank_behoerden :
-    ([Taetigkeit.zweigstelle, .dienstleistung, .keine].map (behoerdeVerstaendigen .bank false)) = [true, true, false] ∧ ([Taetigkeit.zweigstelle, .dienstleistung, .keine].map (behoerdeVerstaendigen .bank true)) = [true, false, false] ∧ ([Taetigkeit.zweigstelle, .dienstleistung, .keine].map (behoerdeVerstaendigen .versicherung false)) = [true, true, true] := by
+    ([Taetigkeit.zweigstelle, .dienstleistung, .keine].map (behoerdeVerstaendigen .oesterreich .bank)) = [.besteht, .besteht, .nichtGeregelt] ∧ ([Taetigkeit.zweigstelle, .dienstleistung, .keine].map (behoerdeVerstaendigen (.ausserhalb true true) .bank)) = [.besteht, .nichtGeregelt, .nichtGeregelt] ∧ ([Taetigkeit.zweigstelle, .dienstleistung, .keine].map (behoerdeVerstaendigen .oesterreich .versicherung)) = [.besteht, .besteht, .besteht] ∧ behoerdeVerstaendigen (.ausserhalb false false) .versicherung .keine = .nichtGeregelt ∧ behoerdeVerstaendigen .andererEwrStaat .bank .zweigstelle = .nichtGeregelt := by
   decide
 
 /-- Wo ein Gläubiger wohnt oder seinen Sitz hat. -/
@@ -144,11 +151,12 @@ inductive Wohnort where
   | ausserhalb
   deriving DecidableEq, Repr
 
-/-- § 246 Abs 2 Satz 1: Ist das Edikt diesem Gläubiger nach § 246 einzeln zuzustellen? Das gilt auch, wenn es so viele sind, dass sonst die Bekanntmachung genügt (§ 257 Abs 3). `bekannt`: Er ist dem Gericht bekannt.
+/-- § 246 Abs 2 Satz 1 mit §§ 243, 244: Ist das Edikt diesem Gläubiger nach § 246 einzeln zuzustellen? Das gilt auch, wenn es so viele sind, dass sonst die Bekanntmachung genügt (§ 257 Abs 3). `bekannt`: Er ist dem Gericht bekannt.
     * @key p246/abs2/satz1
     * @nicht-modelliert p246/abs2/satz3: Angabe, ob gesicherte Gläubiger anmelden müssen.
     * @nicht-modelliert p246/abs2/satz4: Hinweis auf die Insolvenzdatei. -/
-def einzelnZustellen (w : Wohnort) (bekannt : Bool) : Ausgang := if w = .andererEwrStaat && bekannt then .besteht else .nichtGeregelt
+def einzelnZustellen (h : Herkunft) (w : Wohnort) (bekannt : Bool) : Ausgang :=
+  if h.gerichtInOesterreich = .besteht && w = .andererEwrStaat && bekannt then .besteht else .nichtGeregelt
 
 /-- In welcher Sprache die Belehrung sein muss. -/
 inductive Belehrung where
@@ -158,54 +166,63 @@ inductive Belehrung where
   | inSeinerSprache
   deriving DecidableEq, Repr
 
-/-- § 246 Abs 2 und 3: Welche Belehrung liegt bei? `versicherungsforderung`: Der Gläubiger hat eine Forderung aus einer Versicherung.
+/-- § 246 Abs 2 und 3: Welche Belehrung liegt dem Edikt bei? `versicherungsforderung`: Der Gläubiger hat eine Forderung aus einer Versicherung. `none`: Er bekommt das Edikt nicht nach § 246.
     * @key p246/abs2/satz2
     * @key p246/abs3/satz1
     * @nicht-modelliert p246/abs3/satz2: Ende der Versicherungsverträge und Rechte des Versicherten. -/
-def belehrung (versicherungsforderung : Bool) : Belehrung := if versicherungsforderung then .inSeinerSprache else .nurUeberschriftInAllenSprachen
+def belehrung (h : Herkunft) (w : Wohnort) (bekannt versicherungsforderung : Bool) : Option Belehrung :=
+  if einzelnZustellen h w bekannt ≠ .besteht then none else some (if versicherungsforderung then .inSeinerSprache else .nurUeberschriftInAllenSprachen)
 
-/-- Eine Sparerin in München bekommt das Edikt mit der Post, ein Sparer in Graz oder Zürich nicht nach dieser Regel. Ein Versicherter in Italien wird auf Italienisch belehrt. -/
+/-- Eine Sparerin in München bekommt das Edikt mit der Post, ein Sparer in Graz oder Zürich nicht nach dieser Regel. Ein Versicherter in Italien wird auf Italienisch belehrt. Für eine Schweizer Bank ohne Filiale im EWR gilt das alles nicht. -/
 theorem io_bank_zustellung :
-    einzelnZustellen .andererEwrStaat true = .besteht ∧ einzelnZustellen .andererEwrStaat false = .nichtGeregelt ∧ einzelnZustellen .oesterreich true = .nichtGeregelt ∧ einzelnZustellen .ausserhalb true = .nichtGeregelt ∧ belehrung true = .inSeinerSprache ∧ belehrung false = .nurUeberschriftInAllenSprachen := by
+    let z := einzelnZustellen .oesterreich
+    z .andererEwrStaat true = .besteht ∧ z .andererEwrStaat false = .nichtGeregelt ∧ z .oesterreich true = .nichtGeregelt ∧ z .ausserhalb true = .nichtGeregelt ∧ einzelnZustellen (.ausserhalb false false) .andererEwrStaat true = .nichtGeregelt ∧ belehrung .oesterreich .andererEwrStaat true true = some .inSeinerSprache ∧ belehrung .oesterreich .andererEwrStaat true false = some .nurUeberschriftInAllenSprachen ∧ belehrung .oesterreich .oesterreich true true = none := by
   decide
 
-/-- § 247: In wie vielen Zeitungen dieses anderen Staates muss der Verwalter das Edikt mindestens bekannt machen, neben dem Amtsblatt der EU?
+/-- § 247 mit §§ 243, 244: In wie vielen Zeitungen dieses anderen Staates muss der Verwalter das Edikt mindestens bekannt machen, neben dem Amtsblatt der EU? `none`: § 247 gilt nicht.
     * @key p247/t1/satz1
     * @key p247/t1/satz2
     * @nicht-modelliert p247/t1/satz3: Bei Versicherungen der Hinweis, dass österreichisches Recht gilt.
     * @nicht-modelliert p248/t1: Der Verwalter kann die Eintragung in Register der anderen EWR-Staaten verlangen. -/
-def zeitungen (b : Branche) (ausserhalb : Bool) (t : Taetigkeit) : Nat := if b = .bank && !ausserhalb && t ≠ .keine then 2 else 0
+def zeitungen (h : Herkunft) (b : Branche) (t : Taetigkeit) : Option Nat :=
+  if h.gerichtInOesterreich ≠ .besteht then none else some (if b = .bank && !h.sitzAusserhalb && t ≠ .keine then 2 else 0)
 
 /-- Zwei überregionale Zeitungen in jedem Staat, in dem die Bank tätig ist, aber nicht bei Banken von außerhalb des EWR und nicht bei Versicherungen. -/
 theorem io_bank_bekanntmachung :
-    zeitungen .bank false .zweigstelle = 2 ∧ zeitungen .bank false .dienstleistung = 2 ∧ zeitungen .bank false .keine = 0 ∧ zeitungen .bank true .zweigstelle = 0 ∧ zeitungen .versicherung false .zweigstelle = 0 := by
+    zeitungen .oesterreich .bank .zweigstelle = some 2 ∧ zeitungen .oesterreich .bank .dienstleistung = some 2 ∧ zeitungen .oesterreich .bank .keine = some 0 ∧ zeitungen (.ausserhalb true true) .bank .zweigstelle = some 0 ∧ zeitungen .oesterreich .versicherung .zweigstelle = some 0 ∧ zeitungen (.ausserhalb false false) .bank .keine = none := by
   decide
 
 /-! ## Anmeldung in einer anderen Sprache (§ 249) -/
 
-/-- § 249: Kann ein Gläubiger in der Amtssprache seines Wohnsitzstaates anmelden? `ueberschrift`: Die Anmeldung trägt die deutsche Überschrift „Anmeldung einer Forderung“. `uebersetzungFehlt`: Eine Übersetzung wurde verlangt, und er hat keine vorgelegt.
+/-- § 249 mit §§ 243, 244: Kann ein Gläubiger in der Amtssprache seines Wohnsitzstaates anmelden? `ueberschrift`: Die Anmeldung trägt die deutsche Überschrift „Anmeldung einer Forderung“. `uebersetzungFehlt`: Eine Übersetzung wurde verlangt, und er hat keine vorgelegt.
     * @key p249/t1/satz1
     * @key p249/t1/satz2
     * @key p249/t1/satz3 -/
-def fremdspracheGenuegt (b : Branche) (w : Wohnort) (ueberschrift uebersetzungFehlt : Bool) : Ausgang :=
-  if w ≠ .andererEwrStaat then .nichtGeregelt
+def fremdspracheGenuegt (h : Herkunft) (b : Branche) (w : Wohnort) (ueberschrift uebersetzungFehlt : Bool) : Ausgang :=
+  if h.gerichtInOesterreich ≠ .besteht || w ≠ .andererEwrStaat then .nichtGeregelt
   else if !ueberschrift || (b = .bank && uebersetzungFehlt) then .offen
   else .besteht
 
-/-- Eine Sparerin aus Rom meldet auf Italienisch an. Verlangt der Verwalter bei der Bank eine Übersetzung, sollte sie eine schicken; bei einer Versicherung kann er das nicht verlangen. Für einen Kunden aus der Türkei gilt § 249 nicht. -/
+/-- Eine Sparerin aus Rom meldet auf Italienisch an. Verlangt der Verwalter bei der Bank eine Übersetzung, sollte sie eine schicken; bei einer Versicherung kann er das nicht verlangen. Für einen Kunden aus der Türkei gilt § 249 nicht, auch nicht bei einer japanischen Bank ohne Filiale im EWR. -/
 theorem io_bank_anmeldung :
-    fremdspracheGenuegt .bank .andererEwrStaat true false = .besteht ∧ fremdspracheGenuegt .bank .andererEwrStaat true true = .offen ∧ fremdspracheGenuegt .versicherung .andererEwrStaat true true = .besteht ∧ fremdspracheGenuegt .versicherung .andererEwrStaat false false = .offen ∧ fremdspracheGenuegt .bank .ausserhalb true false = .nichtGeregelt ∧ fremdspracheGenuegt .bank .oesterreich true false = .nichtGeregelt := by
+    let f := fremdspracheGenuegt .oesterreich
+    f .bank .andererEwrStaat true false = .besteht ∧ f .bank .andererEwrStaat true true = .offen ∧ f .versicherung .andererEwrStaat true true = .besteht ∧ f .versicherung .andererEwrStaat false false = .offen ∧ f .bank .ausserhalb true false = .nichtGeregelt ∧ f .bank .oesterreich true false = .nichtGeregelt ∧ fremdspracheGenuegt (.ausserhalb false false) .bank .andererEwrStaat true false = .nichtGeregelt := by
   decide
 
 /-! ## Verfahren aus dem EWR in Österreich (§§ 250, 251) -/
 
-/-- § 250: Gilt die Eröffnung der Liquidation einer Bank oder Versicherung in einem anderen EWR-Staat an diesem Tag in Österreich? `wirksam`: Tag, an dem die Entscheidung dort wirksam wurde.
+/-- § 250: Gilt die Eröffnung der Liquidation einer Bank oder Versicherung in einem anderen EWR-Staat an diesem Tag in Österreich? `eroeffnet`, `wirksam`: Tag der Eröffnung und Tag, an dem die Entscheidung dort wirksam wurde. `none`: Das Verfahren ist älter als die Regel (Art VI BGBl I 36/2003).
     * @key p250/t1/satz1
     * @key p250/t1/satz2 -/
-def gilt (wirksam tag : Datum) : Bool := Datum.le wirksam tag
+def gilt (b : Branche) (eroeffnet wirksam tag : Datum) : Option Bool :=
+  let letzterAlterTag : Datum := match b with
+    | .versicherung => ⟨2003, 4, 18⟩
+    | .bank => ⟨2004, 5, 4⟩
+  if Datum.le eroeffnet letzterAlterTag then none else some (Datum.le wirksam tag)
 
-/-- Sie gilt ab demselben Tag wie im anderen Staat. Ein Verfahren aus der Schweiz verliert dagegen seine Wirkung, wenn in Österreich eines eröffnet ist. -/
-theorem io_bank_anerkennung : gilt ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧ gilt ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = false ∧ ({ schweiz with verfahrenInOesterreich := true } : Verfahren).anerkannt = .nein := by
+/-- Sie gilt ab demselben Tag wie im anderen Staat. Für Banken gilt die Regel bei einer Eröffnung ab 5. Mai 2004, für Versicherungen ab 19. April 2003. -/
+theorem io_bank_anerkennung :
+    gilt .bank ⟨2027, 2, 26⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some true ∧ gilt .bank ⟨2027, 2, 26⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = some false ∧ gilt .bank ⟨2004, 5, 4⟩ ⟨2004, 5, 4⟩ ⟨2004, 6, 1⟩ = none ∧ gilt .bank ⟨2004, 5, 5⟩ ⟨2004, 5, 5⟩ ⟨2004, 6, 1⟩ = some true ∧ gilt .versicherung ⟨2003, 4, 18⟩ ⟨2003, 4, 18⟩ ⟨2003, 6, 1⟩ = none ∧ gilt .versicherung ⟨2003, 4, 19⟩ ⟨2003, 4, 19⟩ ⟨2003, 6, 1⟩ = some true := by
   decide
 
 /-- Wer die Eintragung in Österreich verlangt. -/
@@ -218,15 +235,21 @@ inductive Antragsteller where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 251: Wird die Eröffnung in Insolvenzdatei, Grundbuch und Firmenbuch eingetragen?
+/-- § 251 mit § 242 Abs 1 und 2 und § 278 Abs 9: Wird die Eröffnung an diesem Ort eingetragen? `eroeffnung`: Tag der Eröffnung im anderen EWR-Staat. `niederlassung`, `grundstueck`: Das Institut hat so etwas in Österreich. `none`: ältere Fassung.
     * @key p251/t1/satz1
-    * @nicht-modelliert p251/t1/satz2: Sinngemäße Anwendung des § 242. -/
-def Antragsteller.eintragen : Antragsteller → Ausgang
-  | .verwalter | .behoerde => .besteht
-  | .anderer => .nichtGeregelt
+    * @key p251/t1/satz2 -/
+def Antragsteller.eintragen (a : Antragsteller) (eroeffnung : Datum) (niederlassung grundstueck : Bool) (o : Ort) : Option Ausgang :=
+  if !heutigeFassung eroeffnung then none
+  else some (
+    if a = .anderer then .nichtGeregelt
+    else if o.betroffen niederlassung grundstueck then .besteht
+    else if o = .insolvenzdatei then .offen
+    else .nichtGeregelt)
 
-/-- Ein Gläubiger kann das nach § 251 nicht verlangen. -/
-theorem io_bank_eintragung : Antragsteller.verwalter.eintragen = .besteht ∧ Antragsteller.behoerde.eintragen = .besteht ∧ Antragsteller.anderer.eintragen = .nichtGeregelt := by
+/-- Eine deutsche Bank mit Filiale in Wien: Auf Antrag kommt die Eröffnung in Insolvenzdatei und Firmenbuch, mit einem Haus in Wien auch ins Grundbuch. Hat sie hier nur das Haus, ist die Insolvenzdatei nicht geklärt. Ein Gläubiger kann die Eintragung nach § 251 nicht verlangen. -/
+theorem io_bank_eintragung :
+    let e := fun (a : Antragsteller) n g => [Ort.insolvenzdatei, .grundbuch, .firmenbuch].map (a.eintragen ⟨2027, 3, 1⟩ n g)
+    e .verwalter true false = [some .besteht, some .nichtGeregelt, some .besteht] ∧ e .behoerde false true = [some .offen, some .besteht, some .nichtGeregelt] ∧ e .anderer true true = [some .nichtGeregelt, some .nichtGeregelt, some .nichtGeregelt] ∧ Antragsteller.verwalter.eintragen ⟨2017, 6, 25⟩ true true .grundbuch = none ∧ Antragsteller.verwalter.eintragen ⟨2017, 6, 26⟩ true true .grundbuch = some .besteht := by
   decide
 
 end AustrianLawLean.IO.InsolvenzBanken
