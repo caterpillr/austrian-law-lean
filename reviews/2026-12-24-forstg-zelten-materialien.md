@@ -41,7 +41,7 @@ Keine Funde.
 
 ### Klasse 3 — Fehlendes oder über die Quelle hinaus
 
-1. **Der Allgemeine Teil fehlt** (`AustrianLawLean/ForstG/Betreten.lean`, Punkt ‚Materialien zu Abs 2 und 3‘). S. 95 sagt zur
+1. **Die Einleitung zum Unterabschnitt fehlt** (`AustrianLawLean/ForstG/Betreten.lean`, Punkt ‚Materialien zu Abs 2 und 3‘). S. 95 sagt zur
    Frage mehr als die angeführte Satzhälfte: ‚Ausgenommen von dem allgemeinen Betretungsrecht sollen nur Waldflächen bleiben,
    die, wie etwa Aufforstungsflächen, in Auswirkung der Waldöffnung möglichen Schädigungen ausgesetzt wären, weiters jene
    Waldteile, in denen für den Waldbesucher aus forstlichen Arbeiten Gefahren entstehen können, und schließlich Waldflächen,
