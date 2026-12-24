@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wiener Garagengesetz 2008: Erfüllung der Stellplatzverpflichtung (§§ 48, 49, 51 bis 55, § 62 Abs 10 Wiener Garagengesetz 2008)
 
-Fassung: RIS, Landesrecht Wien, geltende Fassung am 22. Dezember 2026 (Volltext); § 48 `LWI40016501`, § 51 `LWI40016503` (seit
-14. Dezember 2023), § 52 `LWI40014389` (seit 14. Oktober 2020), § 54 `LWI40016505`, § 62 `LWI40001332`.
+Fassung: RIS, Landesrecht Wien, geltende Fassung am 22. Dezember 2026 (Volltext); § 48 `LWI40016501`, § 49 `LWI40001319`,
+§ 53 `LWI40016504`, § 51 `LWI40016503` (seit 14. Dezember 2023), § 52 `LWI40014389` (seit 14. Oktober 2020), § 54 `LWI40016505`, § 62 `LWI40001332`.
 
 Zitate:
 * **§ 48 Abs 5:** „so ist die dementsprechende Ausgleichsabgabe in der zum Zeitpunkt des Wegfalls oder der Feststellung der Nichtaufrechterhaltung geltenden Höhe vorzuschreiben und zu entrichten.“
@@ -56,7 +56,7 @@ sichergestellt‘ (VwGH 5, LVwG 2). Die Entscheidungsgründe wurden nur zum Teil
   940 m verneint es (VwGH 2006/05/0182), dazwischen entscheidet die Wertung, ob das Überschreiten geringfügig ist.
 * **Das eigene Auto davor ist kein Hindernis (`eigenes_fahrzeug_davor`):** § 49 verlangt nur, dass nicht „durch Dritte“
   ein Fahrzeug entfernt werden muss; der Hinterstellplatz mit dem eigenen Wagen davor genügt dem Wortlaut.
-* **Gleiche Kosten sind nicht unwirtschaftlich (`kosten_grenze`):** „übersteigen“: Kosten in Höhe des Abgabebetrags
+* **Gleiche Kosten sind nicht unwirtschaftlich (`stellplatzkosten_grenze`):** „übersteigen“: Kosten in Höhe des Abgabebetrags
   halten den Stellplatz wirtschaftlich; erst ein Cent mehr führt zur Ausgleichsabgabe.
 
 ## Nicht modelliert
@@ -177,7 +177,7 @@ theorem ab_940_nie (m : Nat) (h : 940 ≤ m) (w : Wertung) : ausserhalb true fal
   simp [ausserhalb, h1, h]
 
 /-- Ausgewiesen (entfaltet die Definition): Gleiche Kosten sind nicht unwirtschaftlich, ein Cent mehr ist es. -/
-theorem kosten_grenze : unwirtschaftlich 1632000 1632000 = false ∧ unwirtschaftlich 1632001 1632000 = true := by
+theorem stellplatzkosten_grenze : unwirtschaftlich 1632000 1632000 = false ∧ unwirtschaftlich 1632001 1632000 = true := by
   decide
 
 /-- Ausgewiesen (entfaltet die Definition): Was schon hergestellt oder außerhalb errichtet ist, ist erfüllt, gleich wie teuer. -/

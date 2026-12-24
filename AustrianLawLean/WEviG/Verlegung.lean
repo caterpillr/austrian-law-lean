@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.WEviG.Eintragung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wählerevidenz: Festnahme, Verlegung des Hauptwohnsitzes und Auslandsführung (§ 2 Abs 1 Satz 2, Abs 2 und 3 WEviG 2018)
@@ -38,8 +39,9 @@ für die Führung nach Abs 3 nehmen den Stichtag als Eingabe (`imAuslandGefuehrt
 
 Zu § 2 Abs 1 Satz 2, Abs 2 und 3 WEviG wurde keine Entscheidung gefunden: Die Normabfrage zu § 2 vom 12. 12. 2026
 (VfGH, VwGH, BVwG, LVwG; siehe `WEviG/Eintragung.lean`) ergab nur VfGH WIV90/2020 zur Auskunftssperre. Eine
-Volltextsuche nach Verlegung und Auslandsführung und eine Abfrage zum Wählerevidenzgesetz 1973 wurden nicht
-durchgeführt.
+Suche nach ‚Wählerevidenz Auslandsaufenthalt zehn Jahre‘ brachte beim VfGH einen Treffer (WI6/2016), beim VwGH keinen; die Abfrage zum
+Wählerevidenzgesetz 1973 ergab beim VfGH 24 und beim VwGH 5 Treffer. Davon wurden nur die Trefferlisten angesehen: nach Titel und
+Normenliste betrifft keine den § 2 Abs 3 des geltenden Gesetzes; im Volltext nicht geprüft.
 
 ## Befunde
 
@@ -52,13 +54,14 @@ durchgeführt.
   verhindert die Eintragung in der neuen Gemeinde, nicht die Streichung in der alten (`ausschluss_streicht_trotzdem`).
 * **Auslandsführung (Abs 3 Satz 1):** Ohne schriftliche Anzeige schweigt der Text: das Ergebnis ist `none`, nicht
   ‚nein‘ (`ohne_anzeige_nichts_geregelt`). Mit Anzeige gilt die Führung höchstens zehn Jahre und nur während des
-  Auslandsaufenthalts (`ausland_bis_zehn_jahre`).
+  Auslandsaufenthalts. Wo die beiden Lesarten zum Fristbeginn verschieden ausgehen, ist das Ergebnis `offen`
+  (`ausland_bis_zehn_jahre`, `fristbeginn_offen`).
 
 ## Lesarten und Annahmen
 
-* **Lesart (Abs 3, Beginn der Zehnjahresfrist):** Das Gesetz nennt keinen Anfangstag. Das Modell rechnet ab dem Tag,
-  den der Aufrufer als `beginn` übergibt (Lesart: Tag der schriftlichen Anzeige). Die Gegenlesart (Beginn mit der
-  Verlegung) ergibt andere Grenzen; der Aufrufer muss sie wählen.
+* **Lesart (Abs 3, Beginn der Zehnjahresfrist):** Das Gesetz nennt keinen Anfangstag. ‚Für die Dauer ihres
+  Auslandsaufenthalts, längstens jedoch über einen Zeitraum von zehn Jahren‘ spricht für den Beginn mit dem Auslandsaufenthalt; die
+  schwächere Lesart beginnt mit der schriftlichen Anzeige. Das Modell rechnet beide und gibt bei verschiedenem Ergebnis `offen`.
 * **Lesart (Abs 3, Grenztag):** „über einen Zeitraum von zehn Jahren“ wird so gelesen, dass am Tag, an dem zehn Jahre
   vollendet sind, die Führung noch gilt (`le`). Die Gegenlesart (der Tag selbst schon nicht mehr) gäbe am Tag der
   Vollendung `some false`; das Beispiel zeigt nur die gewählte Lesart.
@@ -98,6 +101,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.WEviG.Verlegung
 
 open Grundlagen Grundlagen.Datum
+open Grundlagen.Wertung (Wertung)
 open AustrianLawLean.WEviG.Eintragung
 
 /-! ## Festnahme oder Anhaltung (§ 2 Abs 1 Satz 2) -/
@@ -207,39 +211,55 @@ example :
 
 /-! ## Auslandsverlegung und Führung in der alten Gemeinde (§ 2 Abs 3 Satz 1) -/
 
-/-- Die Zehnjahresgrenze des § 2 Abs 3 Satz 1: der Tag, an dem zehn Jahre ab `beginn` vollendet sind.
-    Lesart: `beginn` ist der Tag der schriftlichen Anzeige (das Gesetz nennt keinen Beginn). -/
+/-- Die Zehnjahresgrenze des § 2 Abs 3 Satz 1: der Tag, an dem zehn Jahre ab `beginn` vollendet sind. Der Text nennt keinen
+    Beginn (`imAuslandGefuehrt` rechnet beide Lesarten). -/
 def zehnJahreEnde (beginn : Datum) : Datum := plusJahre beginn 10
 
-/-- § 2 Abs 3 Satz 1 WEviG: Führung in der Wählerevidenz der alten Gemeinde am `stichtag`.
-    Ohne schriftliche Anzeige regelt der Text den Fall nicht: `none` (kein Umkehrschluss zu ‚nein‘).
-    Mit Anzeige gilt die Führung nur, solange der Auslandsaufenthalt dauert (`imAusland`) und der Stichtag
-    nicht nach der Zehnjahresgrenze liegt (Lesart: am Tag der Vollendung noch innerhalb). -/
-def imAuslandGefuehrt (anzeigeSchriftlich : Bool) (beginn stichtag : Datum) (imAusland : Bool) : Option Bool :=
+/-- § 2 Abs 3 Satz 1 WEviG: Führung in der Wählerevidenz der alten Gemeinde am `stichtag`. `aufenthaltAb` ist der Beginn des
+    Auslandsaufenthalts, `angezeigt` der Tag der schriftlichen Anzeige. Ohne schriftliche Anzeige regelt der Text den Fall nicht:
+    `none` (kein Umkehrschluss zu ‚nein‘). Mit Anzeige gilt die Führung nur, solange der Auslandsaufenthalt dauert (`imAusland`)
+    und der Stichtag nicht nach der Zehnjahresgrenze liegt (Lesart: am Tag der Vollendung noch innerhalb). Weichen die Grenzen ab
+    Aufenthaltsbeginn und ab Anzeige am Stichtag im Ergebnis ab, ist es `offen`. -/
+def imAuslandGefuehrt (anzeigeSchriftlich : Bool) (aufenthaltAb angezeigt stichtag : Datum) (imAusland : Bool) :
+    Option Wertung :=
   if anzeigeSchriftlich then
-    some (imAusland && stichtag.le (zehnJahreEnde beginn))
+    let abAufenthalt := stichtag.le (zehnJahreEnde aufenthaltAb)
+    let abAnzeige := stichtag.le (zehnJahreEnde angezeigt)
+    some (if !imAusland then .nein
+      else if abAufenthalt && abAnzeige then .ja
+      else if abAufenthalt || abAnzeige then .offen
+      else .nein)
   else none
 
-/-- Ohne schriftliche Anzeige schweigt der Text: das Ergebnis ist `none`, nicht `some false`. -/
-theorem ohne_anzeige_nichts_geregelt (beginn stichtag : Datum) (imAusland : Bool) :
-    imAuslandGefuehrt false beginn stichtag imAusland = none := by
+/-- Ohne schriftliche Anzeige schweigt der Text: das Ergebnis ist `none`, nicht `some .nein`. -/
+theorem ohne_anzeige_nichts_geregelt (a b stichtag : Datum) (imAusland : Bool) :
+    imAuslandGefuehrt false a b stichtag imAusland = none := by
   simp [imAuslandGefuehrt]
 
-/-- § 2 Abs 3 Satz 1 WEviG: Mit Anzeige ist die Führung nur während des Auslandsaufenthalts und höchstens
-    zehn Jahre möglich: Der Stichtag muss im Ausland liegen und vor oder am Tag der Vollendung der zehn Jahre. -/
-theorem ausland_bis_zehn_jahre (beginn stichtag : Datum) (imAusland : Bool) :
-    imAuslandGefuehrt true beginn stichtag imAusland = some true ↔
-      imAusland = true ∧ stichtag.le (zehnJahreEnde beginn) = true := by
-  simp [imAuslandGefuehrt, Bool.and_eq_true]
+/-- § 2 Abs 3 Satz 1 WEviG: Mit Anzeige steht die Führung nur fest, wenn die Person im Ausland ist und der Stichtag nach beiden
+    Lesarten vor oder am Tag der Vollendung der zehn Jahre liegt. -/
+theorem ausland_bis_zehn_jahre (a b stichtag : Datum) (imAusland : Bool) :
+    imAuslandGefuehrt true a b stichtag imAusland = some .ja ↔
+      imAusland = true ∧ stichtag.le (zehnJahreEnde a) = true ∧ stichtag.le (zehnJahreEnde b) = true := by
+  unfold imAuslandGefuehrt
+  cases imAusland <;> cases stichtag.le (zehnJahreEnde a) <;> cases stichtag.le (zehnJahreEnde b) <;> simp
 
-/-- Grenzfälle an der Zehnjahresgrenze (Lesart: der Tag der Vollendung zählt noch). Beginn 17. März 2026:
-    die Grenze ist der 17. März 2036; am 18. März 2036 ist die Führung vorbei, am 17. März noch nicht. Im Ausland
-    und mit Anzeige. Ohne Anzeige: nichts geregelt. -/
+/-- Aufenthalt ab 1. März, Anzeige am 17. März 2026: zwischen dem 1. März und dem 17. März 2036 ist offen. -/
+theorem fristbeginn_offen :
+    imAuslandGefuehrt true ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ ⟨2036, 3, 1⟩ true = some .ja ∧
+      imAuslandGefuehrt true ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ ⟨2036, 3, 2⟩ true = some .offen ∧
+      imAuslandGefuehrt true ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ ⟨2036, 3, 17⟩ true = some .offen ∧
+      imAuslandGefuehrt true ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ ⟨2036, 3, 18⟩ true = some .nein ∧
+      imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2026, 3, 1⟩ ⟨2036, 3, 2⟩ true = some .offen ∧
+      imAuslandGefuehrt true ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ ⟨2030, 6, 1⟩ false = some .nein := by
+  decide
+
+/-- Grenzfälle, wenn beide Tage zusammenfallen (Lesart: der Tag der Vollendung zählt noch). Beginn 17. März 2026: die Grenze ist der
+    17. März 2036. -/
 example :
-    imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2036, 3, 17⟩ true = some true ∧
-    imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2036, 3, 18⟩ true = some false ∧
-    imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2030, 6, 1⟩ false = some false ∧
-    imAuslandGefuehrt false ⟨2026, 3, 17⟩ ⟨2030, 6, 1⟩ true = none := by
+    imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2026, 3, 17⟩ ⟨2036, 3, 17⟩ true = some .ja ∧
+    imAuslandGefuehrt true ⟨2026, 3, 17⟩ ⟨2026, 3, 17⟩ ⟨2036, 3, 18⟩ true = some .nein ∧
+    imAuslandGefuehrt false ⟨2026, 3, 17⟩ ⟨2026, 3, 17⟩ ⟨2030, 6, 1⟩ true = none := by
   decide
 
 /-- Gegenlesart am Grenztag: Gälte der Tag der Vollendung schon nicht mehr (`lt` statt `le`), fiele der 17. März 2036

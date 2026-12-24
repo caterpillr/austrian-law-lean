@@ -29,7 +29,7 @@ open TSchischG.Ausflugsverkehr in
 example : ({ musterEinsatz with haftpflichtMitLehrkraeften := false }).zulaessig = .nein := frage_versicherung_ohne_lehrkraefte _ rfl rfl
 
 open TSchischG.Ausflugsverkehr in
-/-- **Frage:** Ich will mit einer Gruppe am 9. Jänner 2027 erstmals in Tirol unterrichten. Reicht es, wenn die Meldung am 19. Dezember 2026 beim
+/-- **Frage:** Meine Schischule hat ihren Sitz außerhalb Tirols. Ich will mit einer Gruppe am 9. Jänner 2027 erstmals in Tirol unterrichten. Reicht es, wenn die Meldung am 19. Dezember 2026 beim
     Tiroler Schilehrerverband einlangt? **Antwort:** Offen. Drei Wochen vorher ist Samstag, der 19. Dezember 2026; ob eine zurückgerechnete
     Frist dann schon am Freitag davor endet, sagt das Gesetz nicht (§ 4a Abs 4). Am 18. Dezember wäre es sicher rechtzeitig, am
     20. Dezember sicher zu spät. -/
@@ -38,7 +38,7 @@ theorem frage_meldung_vor_wochenende :
     meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 20⟩ = .nein := by decide +kernel
 
 open TSchischG.Ausflugsverkehr in
-/-- **Frage:** Ich habe am 15. Jänner 2027 Gäste in Tirol unterrichtet. Muss die Jahresmeldung über Gemeinden, Zeiten und Gruppen bis 31. Mai 2027
+/-- **Frage:** Meine Schischule hat ihren Sitz außerhalb Tirols und ich habe am 15. Jänner 2027 Gäste in Tirol unterrichtet. Muss die Jahresmeldung über Gemeinden, Zeiten und Gruppen bis 31. Mai 2027
     erstattet sein? **Antwort:** Ja. Der Bericht erfasst die Zeit vom 1. Mai 2026 bis 30. April 2027 (§ 4b Abs 2). Eine Tätigkeit am 1. Mai 2027
     gehört in den Bericht bis 31. Mai 2028. -/
 theorem frage_jahresmeldung :
@@ -52,21 +52,21 @@ theorem frage_ohne_diplom_allein :
     ({ diplomniveau := .nein, qualifizierterVorOrt := false, aufsichtWahrgenommen := false } : Lehrkraft).darfAusueben = .nein := by decide
 
 open TSchischG.Fortbildung in
-/-- **Frage:** Ich leite eine Schischule und war zuletzt am 20. November 2023 bei der Fortbildung. Bin ich im Jänner 2027 noch gedeckt?
+/-- **Frage:** Ich leite eine Schischule in Tirol und war zuletzt am 20. November 2023 bei der Fortbildung. Bin ich im Jänner 2027 noch rechtzeitig?
     **Antwort:** Nein, wenn keine Verhinderung nach § 40 Abs 3 vorlag. Schischulinhaber müssen alle drei Jahre teilnehmen (§ 40 Abs 2); Ende November 2026 war der dritte Jahrestag, bis
     Ende 2026 ist die Zählweise offen, 2027 ist auch nach Kalenderjahren zu spät. -/
 theorem frage_inhaber_fortbildung :
     eingehalten 3 ⟨2023, 11, 20⟩ ⟨2027, 1, 15⟩ = .nein ∧ eingehalten 3 ⟨2023, 11, 20⟩ ⟨2026, 12, 15⟩ = .offen := by decide +kernel
 
 open TSchischG.Fortbildung in
-/-- **Frage:** Muss ich als Diplomschilehrer, die nicht mehr unterrichtet, an der Fortbildung teilnehmen? **Antwort:** Nein. Die Pflicht zur
+/-- **Frage:** Ich bin in Tirol Diplomschilehrerin, unterrichte aber nicht mehr. Muss ich an der Fortbildung teilnehmen? **Antwort:** Nein. Die Pflicht zur
     Teilnahme alle fünf Jahre trifft die geprüften Lehrkräfte, „die eine Tätigkeit als Lehrkraft ausüben“ (§ 40 Abs 2); berechtigt zur
     Teilnahme bleiben Sie. -/
 theorem frage_nicht_taetig :
     pflicht .gepruefteLehrkraft false = none ∧ berechtigt .gepruefteLehrkraft = some true := by decide
 
 open TSchischG.Verband in
-/-- **Frage:** Der Landesausschuss soll in einem dringenden Fall im Umlaufweg beschließen. Von den neun übrigen Mitgliedern schreiben drei Ja,
+/-- **Frage:** Der Landesausschuss des Tiroler Schilehrerverbandes soll in einem dringenden Fall im Umlaufweg beschließen. Von den neun übrigen Mitgliedern schreiben drei Ja,
     eines Nein, fünf antworten nicht. Ist der Beschluss gefasst? **Antwort:** Nein. Eine nicht fristgerechte Stimmabgabe gilt als Ablehnung
     (§ 45 Abs 6); es stehen drei Ja gegen sechs. In einer Sitzung, in der die fünf sich enthalten, wäre derselbe Antrag angenommen
     (§ 45 Abs 5). -/
@@ -74,13 +74,13 @@ theorem frage_umlauf :
     angenommenImUmlauf true 9 ⟨3, 1, 0⟩ = some false ∧ angenommen ⟨3, 1, 5⟩ = true := by decide
 
 open TSchischG.Verband in
-/-- **Frage:** Mein festgesetzter Mitgliedsbeitrag ist 120 Euro, ich habe aber mit dem Schiunterricht nur 1.000 Euro netto verdient. Muss ich 120 Euro
+/-- **Frage:** Mein festgesetzter Mitgliedsbeitrag beim Tiroler Schilehrerverband ist 120 Euro, ich habe aber mit dem Schiunterricht nur 1.000 Euro netto verdient. Muss ich 120 Euro
     zahlen? **Antwort:** Nein. Der Beitrag ist auf 5 v. H. des Jahresnettoeinkommens aus der Tätigkeit begrenzt (§ 41 Abs 7), hier 50 Euro. -/
 theorem frage_beitragsdeckel :
-    beitragCent 12000 100000 = 5000 := by decide
+    beitragCent .ordentlich 12000 100000 = some 5000 := by decide
 
 open TSchischG.Disziplin in
-/-- **Frage:** Ein Mitglied hat am 3. März 2025 seine Pflichten gegenüber dem Verband verletzt. Kann der Disziplinarausschuss noch am 4. März 2028
+/-- **Frage:** Ein Mitglied des Tiroler Schilehrerverbandes hat am 3. März 2025 seine Pflichten gegenüber dem Verband verletzt. Kann der Disziplinarausschuss noch am 4. März 2028
     eine Geldstrafe verhängen? **Antwort:** Nein. Wenn seit der Begehung der Tat mehr als drei Jahre verstrichen sind, darf keine Disziplinarstrafe
     mehr verhängt werden (§ 50 Abs 9); auch eine schon verhängte darf nicht mehr vollstreckt werden. -/
 theorem frage_disziplinar_verjaehrung :
@@ -88,15 +88,16 @@ theorem frage_disziplinar_verjaehrung :
   decide +kernel
 
 open TSchischG.Disziplin in
-/-- **Frage:** Kann der Ausschluss aus dem Verband für acht Jahre ausgesprochen werden? **Antwort:** Nein. Er kann befristet bis zu fünf Jahren oder
+/-- **Frage:** Kann der Ausschluss aus dem Tiroler Schilehrerverband für acht Jahre ausgesprochen werden? **Antwort:** Nein. Er kann befristet bis zu fünf Jahren oder
     auf Dauer verhängt werden (§ 50 Abs 7). -/
 theorem frage_ausschluss_acht_jahre :
     Strafe.zulaessig (.ausschlussBefristet 96) = false ∧ Strafe.zulaessig .ausschlussDauernd = true := by decide
 
 open TSchischG.Aufsicht in
-/-- **Frage:** Ich habe bis 4. Jänner 2026 eine Schischule geführt. Kann ich am 3. Jänner 2027 zum Aufsichtsorgan bestellt werden? **Antwort:** Nein, im Modell.
+/-- **Frage:** Ich habe bis 4. Jänner 2026 eine Schischule in Tirol geführt. Kann ich am 3. Jänner 2027 zum Aufsichtsorgan bestellt werden? **Antwort:** Nein.
     Wer in dem der Bestellung unmittelbar vorangegangenen Jahr eine Schischulbewilligung besessen hat, darf nicht bestellt werden
-    (§ 52 Abs 1 lit d). Für den 5. Jänner 2027 ist es offen (zählt das Kalenderjahr 2026, noch nicht möglich), ab 2028 möglich. -/
+    (§ 52 Abs 1 lit d). Am 5. Jänner 2027 ist es offen: Ob ‚das Jahr davor‘ das Kalenderjahr 2026 oder die zwölf Monate
+    davor meint, sagt das Gesetz nicht. Ab 2028 ist es möglich. -/
 theorem frage_aufsichtsorgan_karenz :
     ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 3⟩ = .nein ∧
     ({ musterBewerber with bewilligungBis := some ⟨2026, 1, 4⟩ }).bestellbar ⟨2027, 1, 5⟩ = .offen ∧

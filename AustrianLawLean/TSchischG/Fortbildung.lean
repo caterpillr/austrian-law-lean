@@ -31,7 +31,8 @@ VwGH nach „SchischulG Tir 1995 §40“: 0 Treffer; LVwG Tirol: 1 Treffer (24. 
   Universitäts-Sportinstituts und einer Bundessportakademie anzuerkennen, blieb erfolglos: »Eine sachliche Gleichwertigkeit der Fortbildungen von
   genannten Institutionen (USI und BSA), die nicht einer gesetzlichen Regelung oder einem staatlichen Aufsichts- bzw. Weisungsrecht unterliegen,
   liegt nicht vor.« Am Anfang der Erwägungen steht dagegen, maßgeblich sei allein die fachlich-inhaltliche Gleichwertigkeit und nicht eine
-  gesetzliche Grundlage; das Gericht nennt daneben auch inhaltliche Mängel. Die ordentliche Revision wurde zugelassen. Das ist keine Entscheidung eines Höchstgerichts.
+  gesetzliche Grundlage. Zur Sache sagt es aber auch ausdrücklich, es teile die Auffassung der Behörde: »teilt das Landesverwaltungsgericht die Rechtsauffassung der Erstbehörde, dass es im vorliegenden Fall an der einer rechtlichen Grundlage mangelt« (so wörtlich).
+  Das trägt die Lesart des Gerichts mehr als der Satz zum Maßstab. Daneben nennt es inhaltliche Mängel. Die ordentliche Revision wurde zugelassen. Das ist keine Entscheidung eines Höchstgerichts.
 
 ## Befunde
 
@@ -48,7 +49,7 @@ VwGH nach „SchischulG Tir 1995 §40“: 0 Treffer; LVwG Tirol: 1 Treffer (24. 
 
 **Rechtsprechung:** LVwG Tirol LVwG-2024/24/2763-1, 7. 7. 2025, ECLI:AT:LVWGTI:2025:LVwG.2024.24.2763.1: »Eine sachliche Gleichwertigkeit der
 Fortbildungen von genannten Institutionen (USI und BSA), die nicht einer gesetzlichen Regelung oder einem staatlichen Aufsichts- bzw.
-Weisungsrecht unterliegen, liegt nicht vor.«
+Weisungsrecht unterliegen, liegt nicht vor.« Das Gericht teilt zugleich die Auffassung der Behörde, dass es an einer rechtlichen Grundlage mangelt.
 
 **Modell:** `Auswaertige.anzuerkennen` folgt dem Wortlaut, `Auswaertige.anzuerkennenNachLvwG` der Lesart des Gerichts (bei ungeregeltem Veranstalter höchstens `offen`);
 `wortlaut_und_lvwg_verschieden` zeigt den Unterschied.

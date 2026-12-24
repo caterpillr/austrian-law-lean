@@ -39,8 +39,8 @@ VwGH und LVwG Tirol nach „SchischulG Tir 1995 §41“: jeweils 0 Treffer (24. 
 * **Dieselben Stimmen, anderes Ergebnis im Umlaufweg** (`umlauf_kann_abweichen`, `umlauf_nur_strenger`): Wer nicht abstimmt, zählt im Umlauf als Ablehnung
   (§ 45 Abs 6, nur in dringenden Fällen), in der Sitzung zählt nur die abgegebene Stimme (§ 45 Abs 5). Drei Ja und ein Nein genügen in der
   Sitzung, im Umlauf unter neun übrigen Mitgliedern nicht.
-* **Der Beitrag ist bei kleinem Einkommen gedeckelt** (`beitrag_gedeckelt`). Ob der Deckel auch für freiwillige Mitglieder ohne Einkommen aus der Tätigkeit
-  gilt (dann Beitrag 0), ist offen; `beitragCent` rechnet ihn für jedes übergebene Einkommen.
+* **Der Beitrag ist bei kleinem Einkommen gedeckelt** (`beitrag_gedeckelt`). Ob der Deckel auch für freiwillige Mitglieder ohne
+  Einkommen aus der Tätigkeit gilt (dann Beitrag 0), ist offen; `beitragCent` gibt dafür `none` (`freiwillig_ohne_einkommen_offen`).
 
 ## Nicht modelliert
 
@@ -104,27 +104,47 @@ example : mitgliedBis ⟨2026, 1, 3⟩ = ⟨2026, 12, 31⟩ := by decide
 example : Datum.le ⟨2026, 3, 8⟩ (mitgliedBis ⟨2026, 3, 8⟩) = true := mitgliedBis_nicht_frueher _ (by decide) (by decide)
 
 /-- § 41 Abs 7 Satz 3: übersteigt der festgesetzte Beitrag im Einzelfall 5 v. H. des Jahresnettoeinkommens aus der Tätigkeit, ist nur dieser
-    Betrag zu leisten. Beträge in Cent; die 5 v. H. werden auf ganze Cent abgerundet (**Lesart**: der Text rundet nicht). -/
-def beitragCent (festgesetzt jahresnettoeinkommen : Nat) : Nat :=
-  min festgesetzt (jahresnettoeinkommen * 5 / 100)
+    Betrag zu leisten. Beträge in Cent; die 5 v. H. werden auf ganze Cent abgerundet (**Lesart**: der Text rundet nicht).
+    `none`: Ehrenmitglieder nennt Satz 1 nicht; ob der Deckel für freiwillige Mitglieder ohne Einkommen aus der Tätigkeit gilt, ist offen. -/
+def beitragCent (art : Mitglied) (festgesetzt jahresnettoeinkommen : Nat) : Option Nat :=
+  match art with
+  | .ehren => none
+  | .freiwillig =>
+      if jahresnettoeinkommen = 0 then none else some (min festgesetzt (jahresnettoeinkommen * 5 / 100))
+  | .ordentlich => some (min festgesetzt (jahresnettoeinkommen * 5 / 100))
 
 /-- Der Beitrag übersteigt weder den festgesetzten Betrag noch 5 v. H. des Einkommens. -/
-theorem beitrag_gedeckelt (f e : Nat) : beitragCent f e ≤ f ∧ beitragCent f e * 100 ≤ e * 5 := by
-  unfold beitragCent
-  refine ⟨Nat.min_le_left _ _, ?_⟩
-  have h := Nat.div_mul_le_self (e * 5) 100
-  have h2 := Nat.mul_le_mul_right 100 (Nat.min_le_right f (e * 5 / 100))
-  omega
+theorem beitrag_gedeckelt (a : Mitglied) (f e n : Nat) (h : beitragCent a f e = some n) : n ≤ f ∧ n * 100 ≤ e * 5 := by
+  have key : ∀ m, m = min f (e * 5 / 100) → m ≤ f ∧ m * 100 ≤ e * 5 := by
+    intro m hm
+    subst hm
+    refine ⟨Nat.min_le_left _ _, ?_⟩
+    have h1 := Nat.div_mul_le_self (e * 5) 100
+    have h2 := Nat.mul_le_mul_right 100 (Nat.min_le_right f (e * 5 / 100))
+    omega
+  unfold beitragCent at h
+  cases a <;> dsimp only at h
+  · exact key n (Option.some.inj h).symm
+  · split at h
+    · cases h
+    · exact key n (Option.some.inj h).symm
+  · cases h
 
 /-- Liegt der festgesetzte Betrag innerhalb der 5 v. H., bleibt er. -/
-theorem beitrag_ungekuerzt (f e : Nat) (h : f * 100 ≤ e * 5) : beitragCent f e = f := by
+theorem beitrag_ungekuerzt (f e : Nat) (h : f * 100 ≤ e * 5) : beitragCent .ordentlich f e = some f := by
   unfold beitragCent
-  exact Nat.min_eq_left ((Nat.le_div_iff_mul_le (by omega)).2 h)
+  exact congrArg some (Nat.min_eq_left ((Nat.le_div_iff_mul_le (by omega)).2 h))
 
-example : beitragCent 12000 1000000 = 12000 := beitrag_ungekuerzt _ _ (by decide)
-example : beitragCent 12000 100000 = 5000 := by decide
-example : beitragCent 12000 0 = 0 := by decide
-example : beitragCent 5000 100000 * 100 ≤ 100000 * 5 := (beitrag_gedeckelt _ _).2
+/-- Ein freiwilliges Mitglied ohne Einkommen aus der Tätigkeit: offen. -/
+theorem freiwillig_ohne_einkommen_offen (f : Nat) : beitragCent .freiwillig f 0 = none := rfl
+
+example : beitragCent .ordentlich 12000 1000000 = some 12000 := beitrag_ungekuerzt _ _ (by decide)
+example : beitragCent .ordentlich 12000 100000 = some 5000 := by decide
+example : beitragCent .ordentlich 12000 0 = some 0 := by decide
+example : beitragCent .freiwillig 12000 100000 = some 5000 := by decide
+example : beitragCent .freiwillig 12000 1 = some 0 := by decide
+example : beitragCent .ehren 12000 100000 = none := by decide
+example : (5000 : Nat) * 100 ≤ 100000 * 5 := (beitrag_gedeckelt .ordentlich 12000 100000 5000 (by decide)).2
 
 /-! ## Abstimmungen (§ 44 Abs 6, § 45 Abs 5 und 6) -/
 
@@ -192,21 +212,24 @@ example : angenommen ⟨1, 0, 99⟩ = angenommen ⟨1, 0, 0⟩ := enthaltungen_e
 
 /-- § 44 Abs 5: die Landesversammlung ist beschlussfähig, wenn alle Mitglieder ordnungsgemäß eingeladen wurden und mindestens die Hälfte davon
     anwesend ist; eine halbe Stunde nach dem in der Ladung festgesetzten Beginn unabhängig von der Zahl der Anwesenden. Lesart: Auch die zweite
-    Regel setzt die ordnungsgemäße Einladung voraus (sie steht im selben Absatz als Ergänzung). -/
-def versammlungBeschlussfaehig (alleEingeladen : Bool) (mitglieder anwesend minutenNachBeginn : Nat) : Bool :=
-  alleEingeladen && (decide (mitglieder ≤ 2 * anwesend) || decide (30 ≤ minutenNachBeginn))
+    Regel setzt die ordnungsgemäße Einladung voraus (sie steht im selben Absatz als Ergänzung). `none` bei mehr Anwesenden als Mitgliedern. -/
+def versammlungBeschlussfaehig (alleEingeladen : Bool) (mitglieder anwesend minutenNachBeginn : Nat) : Option Bool :=
+  if mitglieder < anwesend then none
+  else some (alleEingeladen && (decide (mitglieder ≤ 2 * anwesend) || decide (30 ≤ minutenNachBeginn)))
 
 /-- Ausgewiesen (entfaltet die Definition): Nach dreißig Minuten zählt die Zahl der Anwesenden nicht mehr. -/
-theorem nach_halber_stunde (m a t : Nat) (h : 30 ≤ t) : versammlungBeschlussfaehig true m a t = true := by
-  simp [versammlungBeschlussfaehig, h]
+theorem nach_halber_stunde (m a t : Nat) (ha : a ≤ m) (h : 30 ≤ t) : versammlungBeschlussfaehig true m a t = some true := by
+  simp [versammlungBeschlussfaehig, Nat.not_lt.mpr ha, h]
 
 /-- Ohne ordnungsgemäße Einladung aller ist die Versammlung nie beschlussfähig. -/
-theorem ohne_einladung_nie (m a t : Nat) : versammlungBeschlussfaehig false m a t = false := rfl
+theorem ohne_einladung_nie (m a t : Nat) (ha : a ≤ m) : versammlungBeschlussfaehig false m a t = some false := by
+  simp [versammlungBeschlussfaehig, Nat.not_lt.mpr ha]
 
-example : versammlungBeschlussfaehig true 400 200 0 = true := by decide
-example : versammlungBeschlussfaehig true 400 199 29 = false := by decide
-example : versammlungBeschlussfaehig true 400 1 30 = true := nach_halber_stunde _ _ _ (by decide)
-example : versammlungBeschlussfaehig false 400 400 60 = false := ohne_einladung_nie _ _ _
+example : versammlungBeschlussfaehig true 400 200 0 = some true := by decide
+example : versammlungBeschlussfaehig true 400 199 29 = some false := by decide
+example : versammlungBeschlussfaehig true 400 400 0 = some true ∧ versammlungBeschlussfaehig true 400 401 60 = none := by decide
+example : versammlungBeschlussfaehig true 400 1 30 = some true := nach_halber_stunde _ _ _ (by decide) (by decide)
+example : versammlungBeschlussfaehig false 400 400 60 = some false := ohne_einladung_nie _ _ _ (by decide)
 
 /-- § 45 Abs 5: der Landesausschuss ist beschlussfähig, wenn alle Mitglieder eingeladen wurden und der Präsident oder der Vizepräsident und
     mindestens sechs weitere Mitglieder oder Ersatzmitglieder anwesend sind (per Video Zugeschaltete gelten als anwesend, § 45 Abs 3). -/

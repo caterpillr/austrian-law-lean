@@ -52,7 +52,9 @@ in den gesehenen Treffern nichts gefunden.
   Bestands ist deshalb keine Eingabe; es zählt die Zahl der Wohnungen.
 * **Der Mittelwert des § 50a Abs 4 ist nicht nach Fläche gewichtet:** Lesart des Modells nach
   dem Wortlaut „Mittelwert der jeweiligen Prozentsätze“. Die drei Zonen ergeben 250/3 vH.
-* **Die Aufrechnung mindert die Pflicht nur (`aufrechnung_nie_mehr`):** Nach dem Wortlaut „dürfen“ ist sie ein Recht; ob
+* **Fehlende Beilagen sind kein Nein (`erloeschen_ohne_beilagen_nie_nein`):** Die Beilagen nach § 48 Abs 4a Satz 2 sind
+  nicht Teil der Voraussetzungen; fehlen sie, gibt das Modell `offen` (Verbesserungsauftrag, § 13 Abs 3 AVG).
+* **Die Aufrechnung mindert die Pflicht nur (`widmung_aufrechnung_nie_mehr`):** Nach dem Wortlaut „dürfen“ ist sie ein Recht; ob
   davon Gebrauch gemacht wird, ist Eingabe.
 
 ## Nicht modelliert
@@ -60,11 +62,11 @@ in den gesehenen Treffern nichts gefunden.
 * Was ‚neu geschaffene Wohnnutzfläche‘ ist (nur der Zuwachs oder der ganze Zustand nach dem Umbau): Die Funktion nimmt die
   Fläche, die der Aufrufer so nennt.
 * **§ 48 Abs 3 Z 1 bis 7** (die Gesichtspunkte der Festsetzung) und die Gültigkeit eines Regulativs im Übrigen (Verordnungsprüfung).
-* **§ 48 Abs 4** (Offenstehen ab der Fertigstellungsanzeige), Abs 6 (Anzeige), die Anschlüsse zum Antrag nach Abs 4a
-  einzeln (Eingabe `nachweise`).
+* **§ 48 Abs 4** (Offenstehen ab der Fertigstellungsanzeige), Abs 6 (Anzeige), der Inhalt der Beilagen zum Antrag nach
+  Abs 4a und die Zustimmung als solche (nur ob sie angeschlossen ist).
 
 -/
--- Modultabelle: §§ 48 Abs 2, 3 und 4a, 50 Abs 1 Z 1, 5 und 6, 50a Abs 3 und 4 Wiener Garagengesetz 2008 | `widmung_runden_je_seite`, `mittelwert_zwischen`, `erloeschen_grenze`
+-- Modultabelle: §§ 48 Abs 2, 3 und 4a, 50 Abs 1 Z 1, 5 und 6, 50a Abs 3 und 4 Wiener Garagengesetz 2008 | `widmung_runden_je_seite`, `mittelwert_zwischen`, `vorzeitiges_erloeschen_grenze`
 
 namespace AustrianLawLean.WrGarG.Aenderung
 
@@ -116,10 +118,12 @@ def anwenden (a : Anteil) (n : Nat) : Spanne :=
 def regulativRahmen (prozent : Nat) : Bool := decide (10 ≤ prozent ∧ prozent ≤ 110)
 
 /-- Art. V Abs 6 LGBl. Nr. 37/2023: Bestehende Stellplatzregulative (`bestehend`) berührt die Neufassung des § 48 Abs 2
-nicht; ihre Gültigkeit nach dem früheren Recht prüft das Modell nicht (`offen`). Sonst: § 48 Abs 3 letzter Satz: unter 50 vH nur bei besonders guter Erschließung (jedenfalls bei höchstens 300 m
-Gehentfernung) oder bei speziellen Nutzungen. `gehentfernung`: erwartete Gehentfernung in Metern; über 300 m ist die
-Erschließung nicht schon deshalb schlecht, daher die Wertung `erschliessung`. -/
-def regulativZulaessig (bestehend : Bool) (prozent gehentfernung : Nat) (erschliessung nutzungen : Wertung) : Wertung :=
+nicht; ihre Gültigkeit nach dem früheren Recht prüft das Modell nicht (`offen`). Sonst geprüft werden nur der Rahmen des
+§ 48 Abs 2 und die Schwelle des Abs 3 letzter Satz: unter 50 vH nur bei besonders guter Erschließung (jedenfalls bei
+höchstens 300 m Gehentfernung) oder bei speziellen Nutzungen. `ja` heißt: Rahmen und Schwelle sind eingehalten, nicht, dass
+das Regulativ zulässig ist (die Gesichtspunkte des Abs 3 sind nicht modelliert). `gehentfernung`: erwartete Gehentfernung in
+Metern; über 300 m ist die Erschließung nicht schon deshalb schlecht, daher die Wertung `erschliessung`. -/
+def rahmenUndSchwelleEingehalten (bestehend : Bool) (prozent gehentfernung : Nat) (erschliessung nutzungen : Wertung) : Wertung :=
   if bestehend then .offen
   else if !regulativRahmen prozent then .nein
   else if 50 ≤ prozent then .ja
@@ -128,23 +132,51 @@ def regulativZulaessig (bestehend : Bool) (prozent gehentfernung : Nat) (erschli
 
 /-! ## Vorzeitiges Erlöschen (§ 48 Abs 4a) -/
 
-/-- Antrag auf vorzeitiges Erlöschen der Verpflichtung. Zeiten in Monaten innerhalb der zehn Jahre vor dem Antrag. -/
+/-- § 48 Abs 4a Satz 2: die Beilagen zum Antrag. -/
+structure Beilagen where
+  /-- Nachweis über den Leerstand im genannten Zeitraum. -/
+  leerstandsnachweis : Bool
+  /-- Verkehrsgutachten zum fehlenden Stellplatzbedarf. -/
+  verkehrsgutachten : Bool
+  /-- Nachvollziehbare Berechnung des Umfanges der Stellplatzverpflichtung. -/
+  berechnung : Bool
+  /-- Nachweis der Zustimmung aller Miteigentümer des Bauwerks. -/
+  zustimmung : Bool
+
+/-- Antrag auf vorzeitiges Erlöschen der Verpflichtung. Die Zeit ohne Verwendung innerhalb der zehn Jahre vor dem Antrag
+steht in Monaten und den darüber hinausgehenden Tagen (0 bis 30). -/
 structure Erloeschensantrag where
-  /-- Monate ohne Verwendung für das Einstellen von Kraftfahrzeugen, innerhalb von 120 Monaten vor dem Antrag. -/
+  /-- Volle Monate ohne Verwendung für das Einstellen von Kraftfahrzeugen, innerhalb von 120 Monaten vor dem Antrag. -/
   monateUngenutzt : Nat
+  /-- Die Tage über die vollen Monate hinaus. -/
+  tageDarueber : Nat
   /-- Bedarf an Stellplätzen im Gebiet unter Berücksichtigung des Abs 3 Z 1 bis 3 (`.ja`: Bedarf besteht). -/
   bedarfImGebiet : Wertung
   /-- Der erforderliche Umfang nach §§ 48 und 50 „in der nach Inkrafttreten des Gesetzes LGBl. für Wien Nr. 26/2014
   geltenden Fassung“ und § 50a bleibt gewahrt (Eingabe; diese Fassung ist nicht eigens modelliert). -/
   umfangGewahrt : Bool
-  /-- Nachweis, Verkehrsgutachten, Berechnung und Zustimmung der Eigentümer liegen an. -/
-  nachweise : Bool
+  /-- Die Beilagen. -/
+  beilagen : Beilagen
 
-/-- § 48 Abs 4a (Monate als volle Monate: angefangene zählt der Aufrufer nicht mit, ein Überschreiten um Tage geht so
-verloren): „hat“ auszusprechen, wenn alle Voraussetzungen vorliegen: „mehr als fünf Jahre“ (also mehr als 60 Monate),
-kein Bedarf, Umfang nicht unterschritten, Nachweise angeschlossen. -/
+/-- § 48 Abs 4a Satz 2: ob alle vier Beilagen angeschlossen sind. Eine Frage der Vollständigkeit des Antrags, keine
+Voraussetzung des Erlöschens. -/
+def antragVollstaendig (a : Erloeschensantrag) : Bool :=
+  a.beilagen.leerstandsnachweis && a.beilagen.verkehrsgutachten && a.beilagen.berechnung && a.beilagen.zustimmung
+
+/-- Die Zeit ohne Verwendung passt in die zehn Jahre vor dem Antrag (höchstens 120 Monate, Resttage höchstens 30). -/
+def zeitraumMoeglich (a : Erloeschensantrag) : Bool :=
+  decide (a.tageDarueber ≤ 30 ∧ (a.monateUngenutzt < 120 ∨ a.monateUngenutzt = 120 ∧ a.tageDarueber = 0))
+
+/-- „mehr als fünf Jahre“: mehr als 60 Monate, oder 60 Monate und mindestens ein Tag. -/
+def mehrAlsFuenfJahre (a : Erloeschensantrag) : Bool :=
+  decide (60 < a.monateUngenutzt ∨ a.monateUngenutzt = 60 ∧ 0 < a.tageDarueber)
+
+/-- § 48 Abs 4a Satz 1: „hat“ auszusprechen, wenn mehr als fünf Jahre nicht verwendet wurde, kein Bedarf besteht und der
+Umfang nicht unterschritten wird. Fehlen Beilagen (Satz 2 nennt keine Rechtsfolge; Verbesserung nach § 13 Abs 3 AVG) oder
+passt die Zeit nicht in zehn Jahre, ist die Sachentscheidung `offen`. -/
 def erloeschen (a : Erloeschensantrag) : Wertung :=
-  if a.monateUngenutzt ≤ 60 || !a.umfangGewahrt || !a.nachweise then .nein
+  if !zeitraumMoeglich a || !antragVollstaendig a then .offen
+  else if !mehrAlsFuenfJahre a || !a.umfangGewahrt then .nein
   else Wertung.nicht a.bedarfImGebiet
 
 /-! ## Stichtag -/
@@ -178,7 +210,7 @@ theorem widmung_runden_je_seite :
   decide
 
 /-- Die Aufrechnung verringert die Pflicht nie unter null und nie über die Pflicht hinaus. -/
-theorem aufrechnung_nie_mehr (e w : Bool) (p g : Nat) : aufrechnen e w p g ≤ p := by
+theorem widmung_aufrechnung_nie_mehr (e w : Bool) (p g : Nat) : aufrechnen e w p g ≤ p := by
   unfold aufrechnen
   split <;> omega
 
@@ -211,29 +243,67 @@ theorem anwenden_unten_le_oben (a : Anteil) (n : Nat) : (anwenden a n).unten ≤
 theorem anwenden_wie_zonenUmfang_beispiele :
     (List.range 11).all (fun n => anwenden ⟨70, 1⟩ n == zonenUmfang .eins n) = true := by decide
 
-/-- § 48 Abs 2: außerhalb von 10 bis 110 vH ist kein Regulativ zulässig. -/
+/-- § 48 Abs 2: außerhalb von 10 bis 110 vH ist der Rahmen nicht eingehalten. -/
 theorem regulativ_rahmen_grenzen :
-    regulativZulaessig false 9 100 .ja .ja = .nein ∧ regulativZulaessig false 10 100 .ja .ja = .ja ∧
-      regulativZulaessig false 110 900 .nein .nein = .ja ∧ regulativZulaessig false 111 100 .ja .ja = .nein := by
+    rahmenUndSchwelleEingehalten false 9 100 .ja .ja = .nein ∧ rahmenUndSchwelleEingehalten false 10 100 .ja .ja = .ja ∧
+      rahmenUndSchwelleEingehalten false 110 900 .nein .nein = .ja ∧
+      rahmenUndSchwelleEingehalten false 111 100 .ja .ja = .nein := by
   decide
 
 /-- § 48 Abs 3: unter 50 vH genügen 300 m, darüber braucht es eine Wertung; ab 50 vH braucht es nichts. -/
 theorem regulativ_unter_fuenfzig :
-    regulativZulaessig false 49 300 .nein .nein = .ja ∧ regulativZulaessig false 49 301 .nein .nein = .nein ∧
-      regulativZulaessig false 49 301 .offen .nein = .offen ∧ regulativZulaessig false 50 5000 .nein .nein = .ja := by
+    rahmenUndSchwelleEingehalten false 49 300 .nein .nein = .ja ∧
+      rahmenUndSchwelleEingehalten false 49 301 .nein .nein = .nein ∧
+      rahmenUndSchwelleEingehalten false 49 301 .offen .nein = .offen ∧
+      rahmenUndSchwelleEingehalten false 50 5000 .nein .nein = .ja := by
   decide
 
-/-- Genau 60 Monate reichen nicht, 61 reichen; ohne Nachweise oder bei Bedarf kommt nichts heraus. -/
-theorem erloeschen_grenze :
-    erloeschen ⟨60, .nein, true, true⟩ = .nein ∧ erloeschen ⟨61, .nein, true, true⟩ = .ja ∧
-      erloeschen ⟨61, .ja, true, true⟩ = .nein ∧ erloeschen ⟨61, .offen, true, true⟩ = .offen ∧
-      erloeschen ⟨61, .nein, false, true⟩ = .nein ∧ erloeschen ⟨61, .nein, true, false⟩ = .nein := by
+/-- Muster: ein vollständiger Antrag. -/
+def musterAntrag : Erloeschensantrag :=
+  ⟨61, 0, .nein, true, ⟨true, true, true, true⟩⟩
+
+/-- Genau 60 Monate reichen nicht, ein Tag mehr oder 61 Monate reichen; bei Bedarf oder unterschrittenem Umfang nicht. -/
+theorem vorzeitiges_erloeschen_grenze :
+    erloeschen { musterAntrag with monateUngenutzt := 60 } = .nein ∧
+      erloeschen { musterAntrag with monateUngenutzt := 60, tageDarueber := 1 } = .ja ∧
+      erloeschen { musterAntrag with monateUngenutzt := 59, tageDarueber := 30 } = .nein ∧
+      erloeschen musterAntrag = .ja ∧
+      erloeschen { musterAntrag with bedarfImGebiet := .ja } = .nein ∧
+      erloeschen { musterAntrag with bedarfImGebiet := .offen } = .offen ∧
+      erloeschen { musterAntrag with umfangGewahrt := false } = .nein := by
+  decide
+
+/-- Unmögliche Angaben (mehr als zehn Jahre, 31 Resttage) bleiben offen. -/
+theorem erloeschen_unmoeglich :
+    erloeschen { musterAntrag with monateUngenutzt := 120 } = .ja ∧
+      erloeschen { musterAntrag with monateUngenutzt := 119, tageDarueber := 30 } = .ja ∧
+      erloeschen { musterAntrag with monateUngenutzt := 120, tageDarueber := 1 } = .offen ∧
+      erloeschen { musterAntrag with monateUngenutzt := 121 } = .offen ∧
+      erloeschen { musterAntrag with tageDarueber := 30 } = .ja ∧
+      erloeschen { musterAntrag with tageDarueber := 31 } = .offen := by
+  decide
+
+/-- Ohne vollständige Beilagen lautet die Sachentscheidung nie `nein`, sondern `offen`. -/
+theorem erloeschen_ohne_beilagen_nie_nein (a : Erloeschensantrag) (h : antragVollstaendig a = false) :
+    erloeschen a = .offen := by
+  unfold erloeschen
+  rw [h]
+  simp
+
+/-- Jede der vier Beilagen zählt. -/
+theorem antragVollstaendig_je_beilage :
+    antragVollstaendig musterAntrag = true ∧
+      antragVollstaendig { musterAntrag with beilagen := ⟨false, true, true, true⟩ } = false ∧
+      antragVollstaendig { musterAntrag with beilagen := ⟨true, false, true, true⟩ } = false ∧
+      antragVollstaendig { musterAntrag with beilagen := ⟨true, true, false, true⟩ } = false ∧
+      antragVollstaendig { musterAntrag with beilagen := ⟨true, true, true, false⟩ } = false := by
   decide
 
 /-- Ein bestehendes Regulativ wird am neuen Rahmen nicht gemessen (Art. V Abs 6 LGBl. Nr. 37/2023). -/
-theorem bestehendes_regulativ_offen (p g : Nat) (e n : Wertung) : regulativZulaessig true p g e n = .offen := rfl
+theorem bestehendes_regulativ_offen (p g : Nat) (e n : Wertung) :
+    rahmenUndSchwelleEingehalten true p g e n = .offen := rfl
 
-example : regulativZulaessig true 200 900 .nein .nein = .offen := by decide
+example : rahmenUndSchwelleEingehalten true 200 900 .nein .nein = .offen := by decide
 
 /-! ## Beispiele -/
 

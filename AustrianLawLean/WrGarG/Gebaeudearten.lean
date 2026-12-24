@@ -89,9 +89,14 @@ def badGetrennt (kabinen kaestchen : Nat) : Nat := kabinen / 10 + kaestchen / 30
 /-- § 50 Abs 1 Z 7: Kabinen und Kästchen anteilig zusammengezählt (10 Kabinen wie 30 Kästchen). -/
 def badGemeinsam (kabinen kaestchen : Nat) : Nat := (3 * kabinen + kaestchen) / 30
 
-/-- Die Zahl nach § 50 Abs 1 Z 2 bis 7 (Personenkraftwagenstellplätze) und Abs 3 (nur volle Verhältniszahl). Bei
-Bädern ist die Zählung von Kabinen und Kästchen offen, daher eine Spanne. -/
-def zahl : Nutzung → Spanne
+/-- Ob die Angaben möglich sind: Die Unterrichtsräume sind Teil der Aufenthaltsfläche. -/
+def Nutzung.moeglich : Nutzung → Bool
+  | .bildung m2 u => decide (u ≤ m2)
+  | _ => true
+
+/-- Die Rechnung zu § 50 Abs 1 Z 2 bis 7 und Abs 3 (nur volle Verhältniszahl). Bei Bädern ist die Zählung von Kabinen und
+Kästchen offen, daher eine Spanne. -/
+def zahlRechnerisch : Nutzung → Spanne
   | .beherbergung e => ⟨e / 5, e / 5⟩
   | .heimMitWohneinheiten w => ⟨w / 10, w / 10⟩
   | .heimOhneWohneinheiten m2 => ⟨m2 / 300, m2 / 300⟩
@@ -101,6 +106,10 @@ def zahl : Nutzung → Spanne
   | .bad k c wk wc => ⟨badGetrennt k c + wk + wc, badGemeinsam k c + wk + wc⟩
   | .kultOderBestattung => ⟨0, 0⟩
 
+/-- Die Zahl der Personenkraftwagenstellplätze; `none` bei unmöglichen Angaben. -/
+def zahl (n : Nutzung) : Option Spanne :=
+  if n.moeglich then some (zahlRechnerisch n) else none
+
 /-- § 50 Abs 1 Z 2: die Alternative „oder für je 30 Zimmereinheiten oder Wohneinheiten ein Busstellplatz“. -/
 def busstellplaetze (einheiten : Nat) : Nat := einheiten / 30
 
@@ -108,11 +117,12 @@ def busstellplaetze (einheiten : Nat) : Nat := einheiten / 30
 (Art. V Abs 1 LGBl. Nr. 37/2023). Bei Beherbergungsstätten (Z 2) ist das der Weg über Personenkraftwagenstellplätze; die
 Alternative Busstellplatz steht in `busstellplaetze`, ob gemischt werden darf, ist offen. -/
 def bedarf (stichtag : Datum) (anhaengig : Bool) (n : Nutzung) : Option Spanne :=
-  if Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none else some (zahl n)
+  if Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none else zahl n
 
-/-- § 50a Abs 2 auf beide Enden der Zahl: Prozentsatz der Zone, die Enden wie in `zonenUmfang`. -/
-def zonenBedarf (z : Zone) (n : Nutzung) : Spanne :=
-  { unten := (zonenUmfang z (zahl n).unten).unten, oben := (zonenUmfang z (zahl n).oben).oben }
+/-- § 50a Abs 2 auf beide Enden der Zahl: Prozentsatz der Zone, die Enden wie in `zonenUmfang`; `none` bei unmöglichen
+Angaben. -/
+def zonenBedarf (z : Zone) (n : Nutzung) : Option Spanne :=
+  (zahl n).map fun s => { unten := (zonenUmfang z s.unten).unten, oben := (zonenUmfang z s.oben).oben }
 
 /-- § 50 Abs 2 und Abs 3: Stellplätze für neue Kleingärten: bei „Kleingartengebiet für ganzjähriges Wohnen“ je
 Kleingarten, sonst je fünf Kleingärten einer. -/
@@ -124,27 +134,29 @@ def ueberwiegendBebaut (bebaut kleingaerten : Nat) : Bool := decide (kleingaerte
 
 /-- § 50 Abs 2 Satz 2: die gestundete Zahl bei Neufestsetzung der Widmung: die fehlenden Stellplätze, soweit dafür keine
 Grundfläche zur Verfügung steht (`flaechenFuer`: Zahl der Stellplätze, für die Flächen da sind). Ohne Neufestsetzung oder
-wenn nicht überwiegend bebaut ist, wird nichts gestundet. -/
-def gestundet (neufestsetzung : Bool) (bebaut kleingaerten : Nat) (ganzjaehrig : Bool) (flaechenFuer : Nat) : Nat :=
-  if neufestsetzung && ueberwiegendBebaut bebaut kleingaerten then
-    kleingartenBedarf ganzjaehrig kleingaerten - flaechenFuer
-  else 0
+wenn nicht überwiegend bebaut ist, wird nichts gestundet. `none` bei mehr bebauten Kleingärten als Kleingärten. -/
+def gestundet (neufestsetzung : Bool) (bebaut kleingaerten : Nat) (ganzjaehrig : Bool) (flaechenFuer : Nat) : Option Nat :=
+  if kleingaerten < bebaut then none
+  else if neufestsetzung && ueberwiegendBebaut bebaut kleingaerten then
+    some (kleingartenBedarf ganzjaehrig kleingaerten - flaechenFuer)
+  else some 0
 
 /-! ## Sätze -/
 
 /-- Mehr Einheiten, Fläche oder Personen verlangen nie weniger Stellplätze (für Z 2 bis 6). -/
 theorem bedarf_monoton_einheiten (a b : Nat) (h : a ≤ b) :
-    (zahl (.beherbergung a)).unten ≤ (zahl (.beherbergung b)).unten ∧
-    (zahl (.heimMitWohneinheiten a)).unten ≤ (zahl (.heimMitWohneinheiten b)).unten ∧
-    (zahl (.heimOhneWohneinheiten a)).unten ≤ (zahl (.heimOhneWohneinheiten b)).unten ∧
-    (zahl (.betriebsartig a)).unten ≤ (zahl (.betriebsartig b)).unten ∧
-    (zahl (.veranstaltung a)).unten ≤ (zahl (.veranstaltung b)).unten := by
-  simp only [zahl, regelbedarf]
+    (zahlRechnerisch (.beherbergung a)).unten ≤ (zahlRechnerisch (.beherbergung b)).unten ∧
+    (zahlRechnerisch (.heimMitWohneinheiten a)).unten ≤ (zahlRechnerisch (.heimMitWohneinheiten b)).unten ∧
+    (zahlRechnerisch (.heimOhneWohneinheiten a)).unten ≤ (zahlRechnerisch (.heimOhneWohneinheiten b)).unten ∧
+    (zahlRechnerisch (.betriebsartig a)).unten ≤ (zahlRechnerisch (.betriebsartig b)).unten ∧
+    (zahlRechnerisch (.veranstaltung a)).unten ≤ (zahlRechnerisch (.veranstaltung b)).unten := by
+  simp only [zahlRechnerisch, regelbedarf]
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> omega
 
 /-- Die Spanne eines Bades ist nie verkehrt herum. -/
-theorem bad_unten_le_oben (k c wk wc : Nat) : (zahl (.bad k c wk wc)).unten ≤ (zahl (.bad k c wk wc)).oben := by
-  simp only [zahl, badGetrennt, badGemeinsam]
+theorem bad_unten_le_oben (k c wk wc : Nat) :
+    (zahlRechnerisch (.bad k c wk wc)).unten ≤ (zahlRechnerisch (.bad k c wk wc)).oben := by
+  simp only [zahlRechnerisch, badGetrennt, badGemeinsam]
   omega
 
 /-- Die getrennte und die gemeinsame Zählung unterscheiden sich um höchstens einen Stellplatz. -/
@@ -153,27 +165,27 @@ theorem bad_unterschied_hoechstens_eins (k c : Nat) : badGemeinsam k c ≤ badGe
   omega
 
 /-- 5 Kabinen und 15 Kästchen: getrennt keiner, gemeinsam einer. -/
-theorem baeder_getrennt_oder_gemeinsam : zahl (.bad 5 15 0 0) = ⟨0, 1⟩ := by decide
+theorem baeder_getrennt_oder_gemeinsam : zahl (.bad 5 15 0 0) = some ⟨0, 1⟩ := by decide
 
 /-- Eine Wechselkabine verlangt einen ganzen Stellplatz, eine gewöhnliche Kabine nicht. -/
-theorem wechselkabine_je_eine : zahl (.bad 0 0 1 1) = ⟨2, 2⟩ ∧ zahl (.bad 1 1 0 0) = ⟨0, 0⟩ := by decide
+theorem wechselkabine_je_eine : zahl (.bad 0 0 1 1) = some ⟨2, 2⟩ ∧ zahl (.bad 1 1 0 0) = some ⟨0, 0⟩ := by decide
 
 /-- Ist die ganze Fläche Unterrichtsfläche, ist kein Stellplatz verlangt; dieselbe Fläche als Büro verlangt ihn. -/
 theorem bildung_ohne_unterricht (m2 : Nat) :
-    zahl (.bildung m2 m2) = ⟨0, 0⟩ ∧ (100 ≤ m2 → 1 ≤ (zahl (.betriebsartig m2)).unten) := by
+    zahl (.bildung m2 m2) = some ⟨0, 0⟩ ∧ (100 ≤ m2 → 1 ≤ (zahlRechnerisch (.betriebsartig m2)).unten) := by
   constructor
-  · simp [zahl, regelbedarf]
+  · simp [zahl, Nutzung.moeglich, zahlRechnerisch, regelbedarf]
   · intro h
-    simp only [zahl, regelbedarf]
+    simp only [zahlRechnerisch, regelbedarf]
     omega
 
 /-- Der Busstellplatz ist nie häufiger verlangt als ein gewöhnlicher Stellplatz. -/
-theorem bus_hoechstens_pkw (e : Nat) : busstellplaetze e ≤ (zahl (.beherbergung e)).unten := by
-  simp only [zahl, busstellplaetze]
+theorem bus_hoechstens_pkw (e : Nat) : busstellplaetze e ≤ (zahlRechnerisch (.beherbergung e)).unten := by
+  simp only [zahlRechnerisch, busstellplaetze]
   omega
 
 /-- Kultische und Bestattungsanlagen verlangen keinen Stellplatz, in jeder Zone (§ 50 Abs 4 Z 2). -/
-theorem kult_befreit (z : Zone) : zonenBedarf z .kultOderBestattung = ⟨0, 0⟩ := by
+theorem kult_befreit (z : Zone) : zonenBedarf z .kultOderBestattung = some ⟨0, 0⟩ := by
   cases z <;> decide
 
 /-- Ganzjähriges Wohnen verlangt nie weniger Kleingartenstellplätze als das übrige Kleingartengebiet. -/
@@ -182,29 +194,35 @@ theorem ganzjaehrig_mehr (n : Nat) : kleingartenBedarf false n ≤ kleingartenBe
   omega
 
 /-- Ohne Neufestsetzung wird nie gestundet. -/
-theorem ohne_neufestsetzung_keine_stundung (b n f : Nat) (g : Bool) : gestundet false b n g f = 0 := by
-  simp [gestundet]
+theorem ohne_neufestsetzung_keine_stundung (b n f : Nat) (g : Bool) (h : b ≤ n) : gestundet false b n g f = some 0 := by
+  simp [gestundet, Nat.not_lt.mpr h]
 
 /-- Gestundet wird nur bei überwiegend bebauten Kleingärten: genau die Hälfte bebaut genügt nicht, eine mehr genügt. -/
 theorem kleingarten_gestundet :
-    gestundet true 5 10 true 4 = 0 ∧ gestundet true 6 10 true 4 = 6 ∧ gestundet true 6 10 true 10 = 0 := by
+    gestundet true 5 10 true 4 = some 0 ∧ gestundet true 6 10 true 4 = some 6 ∧ gestundet true 6 10 true 10 = some 0 ∧
+      gestundet true 10 10 true 4 = some 6 ∧ gestundet true 11 10 true 4 = none := by
   decide
 
 /-! ## Beispiele (beide Seiten der Grenzen) -/
 
-example : zahl (.beherbergung 4) = ⟨0, 0⟩ ∧ zahl (.beherbergung 5) = ⟨1, 1⟩ ∧ busstellplaetze 29 = 0 ∧
+example : zahl (.beherbergung 4) = some ⟨0, 0⟩ ∧ zahl (.beherbergung 5) = some ⟨1, 1⟩ ∧ busstellplaetze 29 = 0 ∧
     busstellplaetze 30 = 1 := by decide
 
-example : zahl (.heimMitWohneinheiten 9) = ⟨0, 0⟩ ∧ zahl (.heimMitWohneinheiten 10) = ⟨1, 1⟩ ∧
-    zahl (.heimOhneWohneinheiten 299) = ⟨0, 0⟩ ∧ zahl (.heimOhneWohneinheiten 300) = ⟨1, 1⟩ := by decide
+example : zahl (.heimMitWohneinheiten 9) = some ⟨0, 0⟩ ∧ zahl (.heimMitWohneinheiten 10) = some ⟨1, 1⟩ ∧
+    zahl (.heimOhneWohneinheiten 299) = some ⟨0, 0⟩ ∧ zahl (.heimOhneWohneinheiten 300) = some ⟨1, 1⟩ := by decide
 
-example : zahl (.veranstaltung 49) = ⟨0, 0⟩ ∧ zahl (.veranstaltung 50) = ⟨1, 1⟩ ∧ zahl (.betriebsartig 99) = ⟨0, 0⟩ ∧
-    zahl (.betriebsartig 100) = ⟨1, 1⟩ ∧ zahl (.bildung 1000 700) = ⟨3, 3⟩ := by decide
+example : zahl (.veranstaltung 49) = some ⟨0, 0⟩ ∧ zahl (.veranstaltung 50) = some ⟨1, 1⟩ ∧
+    zahl (.betriebsartig 99) = some ⟨0, 0⟩ ∧ zahl (.betriebsartig 100) = some ⟨1, 1⟩ ∧
+    zahl (.bildung 1000 700) = some ⟨3, 3⟩ := by decide
 
-example : zahl (.bad 10 30 0 0) = ⟨2, 2⟩ ∧ zahl (.bad 9 29 0 0) = ⟨0, 1⟩ := by decide
+/-- Mehr Unterrichtsfläche als Aufenthaltsfläche ist unmöglich. -/
+example : zahl (.bildung 700 700) = some ⟨0, 0⟩ ∧ zahl (.bildung 700 701) = none ∧
+    bedarf ⟨2026, 12, 24⟩ false (.bildung 700 701) = none ∧ zonenBedarf .eins (.bildung 700 701) = none := by decide
+
+example : zahl (.bad 10 30 0 0) = some ⟨2, 2⟩ ∧ zahl (.bad 9 29 0 0) = some ⟨0, 1⟩ := by decide
 
 /-- 500 Personen in Zone 1: zehn Stellplätze, zu 70 vH genau sieben. -/
-example : zonenBedarf .eins (.veranstaltung 500) = ⟨7, 7⟩ := by decide
+example : zonenBedarf .eins (.veranstaltung 500) = some ⟨7, 7⟩ := by decide
 
 example : kleingartenBedarf true 4 = 4 ∧ kleingartenBedarf false 4 = 0 ∧ kleingartenBedarf false 5 = 1 := by decide
 

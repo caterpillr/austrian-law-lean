@@ -41,8 +41,8 @@ Lesarten (nicht vom Gesetz selbst entschieden):
   § 12 Abs 2 Satz 2 (Sprecher der Heimvertretungen, Ombudsstelle „auf Verlangen des Heimbewohners“) für Abs 5 gilt, ist nicht
   geklärt. Der Text bezieht Abs 2 Satz 2 ausdrücklich nur auf die Kündigung aus den Gründen der Z 2, 3 und 6.
 * **Ohne eingerichtete Heimvertretung (§ 8 Abs 2):** Die Anhörung nach § 12 Abs 5 wird als „Mitwirkung der Heimvertretung“
-  gelesen, die dann entfällt. Zwischen dem Ablauf des ersten und des zweiten Monats bleibt bei Gefahr in Verzug oder Untersagung
-  nach § 7 Abs 2 das Ergebnis `offen` (wie in `StudHG/Heimbetrieb.lean` nicht aufgelöst). § 8 Abs 2 Satz 3 wahrt das Anhörungsrecht
+  gelesen, die dann entfällt. Bei Gefahr in Verzug oder Untersagung nach § 7 Abs 2 gilt die Befugnis nach Satz 2 „auch vor
+  Ablauf des ersten Monats“ und damit erst recht danach: Dass sie einen Monat lang ruht, trägt der Text nicht. § 8 Abs 2 Satz 3 wahrt das Anhörungsrecht
   der Ombudsstelle nach § 12 Abs 2, also bei der Kündigung; für die Auflösung nach Abs 5 rechnet das Modell es nicht.
 * **§ 5a Abs 2 Satz 1, andere Studierende:** Der Text lässt die 24-Monats-Form nur für Studienanfänger zu; sonst gilt Abs 1 („ist
   auf die Dauer von 12 Monaten abzuschließen“). Das Modell gibt für andere Studierende `nein`. Das ist eine Lesart, weil Abs 1 die
@@ -60,14 +60,14 @@ Materialien (ErläutRV zu BGBl. I Nr. 15/2019) nicht gelesen: nur die Fundstelle
 Nicht modelliert: die Anhörung selbst und ihr Ergebnis (Eingabe `angehoert`); die Verständigung nach Abs 6 Satz 2 (eine Pflicht ohne
 eigene Rechtsfolge im Wortlaut, daher kein Eingabefeld); die Frage, wann die Heimvertretung „nicht zusammentreten kann“ (Tatsache
 `heimvertretungVerhindert`); die Wirkung der Auflösung auf die Kündigungsfrist; die Kündigung nach § 12 Abs 1 ohne Anhörung nach
-Abs 6 (in `Vertrag.lean` weiterhin mit Anhörungspflicht für Z 2, 3 und 6; offener Punkt); § 5a Abs 2 Satz 2 (Information des
+Abs 6 (in `Vertrag.lean`, `betreiberkuendigung`); § 5a Abs 2 Satz 2 (Information des
 Studierenden; Ordnungsvorschrift ohne Rechtsfolge); der Begriff „kurzfristig“ und die Höchstdauer aus § 5b Abs 1 Satz 2 (siehe
 `Vertrag.lean`); Studienanfänger nach § 4 (Tatsache `anfaenger`, nicht hier geprüft); kirchliche Heime (§ 20 mit Maßgabe); Entgelt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5a Abs 2, 5b Abs 1, 12 Abs 5 und 6 StudHG | `aufloesung_ohne_anhoerung_ohne_ausnahme`, `mitwirkung_grenze`, `aufloesung_monoton`, `aufloesungAm_grenze`
+-- Modultabelle: §§ 5a Abs 2, 5b Abs 1, 12 Abs 5 und 6 StudHG | `aufloesung_ohne_anhoerung_ohne_ausnahme`, `mitwirkung_grenze`, `sofortaufloesung_monoton`, `aufloesungAm_grenze`
 
 namespace AustrianLawLean.StudHG.Ausnahmen
 
@@ -103,22 +103,27 @@ def aufloesungZulaessig (l : Aufloesungslage) : Wertung :=
       (Wertung.oder (Wertung.und (Wertung.ofBool l.heimvertretungVerhindert) l.gefahrInVerzug) l.entbehrlich))
 
 /-- **§ 8 Abs 2 Satz 1 und 2:** Darf der Betreiber ohne Mitwirkung der Heimvertretung handeln? Mit eingerichteter
-    Heimvertretung `nein`. Ohne sie ab zwei Monaten nach Beginn des Studentenheimjahres `ja`. Davor nur bei Gefahr in Verzug oder
-    Untersagung nach § 7 Abs 2: vor Ablauf des ersten Monats `ja`, zwischen erstem und zweitem Monat `offen`. -/
+    Heimvertretung `nein`. Ohne sie ab zwei Monaten nach Beginn des Studentenheimjahres `ja`; davor nur bei Gefahr in Verzug
+    oder Untersagung nach § 7 Abs 2 („auch vor Ablauf des ersten Monats“, also ab Beginn und erst recht danach). -/
 def mitwirkungEntbehrlich (jahresbeginn heute : Datum) (eingerichtet gefahr untersagt : Bool) : Wertung :=
   if eingerichtet then .nein
   else if Heimbetrieb.ohneHeimvertretungHandeln jahresbeginn heute eingerichtet then .ja
-  else if gefahr || untersagt then
-    (if Datum.lt heute (plusMonate jahresbeginn 1) then .ja else .offen)
+  else if gefahr || untersagt then .ja
   else .nein
 
+/-- Ohne Heimvertretung ändert sich bei Gefahr oder Untersagung am Tag nichts: die Befugnis besteht an jedem Tag. -/
+theorem mitwirkung_bei_anlass (jahresbeginn heute : Datum) (gefahr untersagt : Bool) (h : (gefahr || untersagt) = true) :
+    mitwirkungEntbehrlich jahresbeginn heute false gefahr untersagt = .ja := by
+  unfold mitwirkungEntbehrlich
+  simp [h]
+
 /-- **Beide Seiten** bei Studentenheimjahr ab 1. 9. 2026: ohne besonderen Grund am 31. 10. `nein`, am 1. 11. `ja`; bei
-    Untersagung am 30. 9. `ja`, am 1. 10. `offen`; mit eingerichteter Heimvertretung `nein`. -/
+    Untersagung am 30. 9. und am 1. 10. `ja`; mit eingerichteter Heimvertretung `nein`. -/
 theorem mitwirkung_grenze :
     mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 10, 31⟩ false false false = .nein ∧
     mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 11, 1⟩ false false false = .ja ∧
     mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ false false true = .ja ∧
-    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ false true false = .offen ∧
+    mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ false true false = .ja ∧
     mitwirkungEntbehrlich ⟨2026, 9, 1⟩ ⟨2026, 11, 1⟩ true true true = .nein := by
   decide
 
@@ -151,7 +156,7 @@ theorem aufloesung_ohne_heimvertretung : aufloesungZulaessig ⟨.ja, .nein, fals
 
 /-- Monotonie: Wird eine offene Wertung (Grund, Anhörung oder Gefahr in Verzug) entschieden, ändert das ein schon entschiedenes
     Ergebnis nicht. -/
-theorem aufloesung_monoton (w w' a a' v v' u u' : Wertung) (m : Bool)
+theorem sofortaufloesung_monoton (w w' a a' v v' u u' : Wertung) (m : Bool)
     (hw : Wertung.Verfeinert w w') (ha : Wertung.Verfeinert a a') (hv : Wertung.Verfeinert v v')
     (hu : Wertung.Verfeinert u u') :
     Wertung.Verfeinert (aufloesungZulaessig ⟨w, a, m, v, u⟩) (aufloesungZulaessig ⟨w', a', m, v', u'⟩) := by

@@ -7,6 +7,8 @@ import AustrianLawLean.StudHG.Ausnahmen
 # Fragen: Wohnen im Studentenheim
 
 Beispielfragen an die Module `StudHG/Vertrag.lean`, `StudHG/Verlaengerung.lean`, `StudHG/Heimbetrieb.lean` und `StudHG/Ausnahmen.lean` (Studentenheimgesetz).
+Fassungen (StudHG): § 5a `NOR40212076`, § 5b `NOR40212094`, § 6 `NOR40212077`, § 8 `NOR40212079`, § 12 `NOR40212083`,
+§ 14 `NOR40212085`; § 19 ABGB `NOR12017709`.
 Die Antworten gelten im Modell (siehe Dateikopf der Module, Abschnitt „Lesarten“). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -77,7 +79,8 @@ open StudHG.Ausnahmen in
 /-- **Frage:** Im Studentenheim wurde ein Bewohner bei einer strafbaren Handlung gegen einen Mitbewohner erwischt. Darf der Betreiber den
     Vertrag sofort auflösen, wenn die Heimvertretung vorher nicht angehört wurde, obwohl es eine gibt?
     **Antwort:** Nein, im Modell nicht, außer die Heimvertretung kann in dieser Zeit nicht zusammentreten und es liegt Gefahr in
-    Verzug vor. Nach § 12 Abs 5 StudHG kann der Betreiber „nach Anhörung der Heimvertretung“ auflösen; § 12 Abs 6 StudHG erlaubt die
+    Verzug vor. Dasselbe gilt für eine Kündigung, die eine Anhörung braucht. Auflösen ist nicht räumen: Wer sich
+    „der eigenmächtigen Hülfe bedienet“, ist dafür verantwortlich (§ 19 ABGB, `NOR12017709`). Nach § 12 Abs 5 StudHG kann der Betreiber „nach Anhörung der Heimvertretung“ auflösen; § 12 Abs 6 StudHG erlaubt die
     Auflösung ohne Anhörung nur „in Zeiten, in denen die Heimvertretung nicht zusammentreten kann“, „bei Gefahr in Verzug“. Annahmen:
     Der Grund (die Tat) steht fest; ob Gefahr in Verzug vorliegt, ist hier als Tatsache angenommen. Die schriftliche Verständigung
     nach Abs 6 Satz 2 ist nicht modelliert (eine Pflicht ohne eigene Rechtsfolge). Ist keine Heimvertretung eingerichtet, kann die
@@ -91,11 +94,11 @@ theorem frage_sofortaufloesung :
 open StudHG.Ausnahmen in
 /-- **Frage:** Das Studentenheim hat im Moment freie Plätze. Kann es einer Person, die nicht studiert, einen kurzfristigen Gastvertrag
     anbieten, und ist das bei vollem Heim auch möglich?
-    **Antwort:** Ja bei freien Plätzen, im Modell; bei vollem Heim nein. Nach § 5b Abs 1 Satz 1 StudHG „können kurzfristige
-    Gastverträge“ nur abgeschlossen werden, „wenn ein Studentenheim nicht ausgelastet ist“, und nur mit Personen, „die keine
-    Studierenden gemäß § 4 Abs. 1 sind“. Lesart: Die Bedingung steht vor der Befugnis. Die Dauer bis zum Ende des Studentenheimjahres
-    ist in `StudHG/Vertrag.lean` modelliert. Davon unabhängig darf das Heim in der lehrveranstaltungsfreien Zeit als
-    Beherbergungsbetrieb geführt werden (§ 10 Abs 1 StudHG, hier nicht modelliert). -/
+    **Antwort:** Ja bei freien Plätzen, bei vollem Heim nein. Nach § 5b Abs 1 Satz 1 StudHG „können kurzfristige
+    Gastverträge“ mit Personen abgeschlossen werden, „die keine Studierenden gemäß § 4 Abs. 1 sind“, und das „Wenn ein
+    Studentenheim nicht ausgelastet ist“. Dass es bei vollem Heim nicht geht, folgern wir aus diesem Satz; das Wort ‚nur‘ steht
+    dort nicht. Der Vertrag läuft längstens bis zum Ende des Studentenheimjahres. Davon unabhängig darf das Heim in der
+    lehrveranstaltungsfreien Zeit als Beherbergungsbetrieb geführt werden (§ 10 Abs 1 StudHG). -/
 theorem frage_gastvertrag :
     gastvertragZulaessig false false = true ∧ gastvertragZulaessig true false = false := by
   decide

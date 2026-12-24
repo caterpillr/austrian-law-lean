@@ -49,8 +49,11 @@ bis 3f; Materialien nicht gelesen.
 * **§ 6 Abs 3e hat keine Mindestzahl (`oeffentlich_ohne_schwelle`):** Anders als Abs 3c (mehr als 20) erfasst er auch ein
   Nicht-Wohngebäude öffentlicher Einrichtungen mit einem Stellplatz.
 * **Abs 3c lässt die Wahl (`abs3c_wahl`):** Ladepunkte je zehn Stellplätze oder Leitungen für die Hälfte; die Frist läuft
-  bis zum 1. Jänner 2027. Die Verschiebung dieses Feiertags auf den nächsten Werktag ist offen, das Modell gibt vom
-  1. bis 4. Jänner 2027 keine Antwort, solange die Pflicht unerfüllt ist.
+  bis zum 1. Jänner 2027 (Lesart: der Tag zählt noch). Ob sich dieser Feiertag auf den nächsten Werktag verschiebt, ist
+  offen: Vom 2. bis 4. Jänner 2027 gibt das Modell keine Antwort, solange die Pflicht unerfüllt ist.
+* **Schnellladepunkt im Freien (Wortlautfrage ohne eigenen Rechtssatz):** § 3 Abs 1 Z 4 nennt Parkdecks, Garagen und
+  Garagengebäude; ob das auch für Ladepunkte über 22 kW gilt oder nur für Batteriewechselpunkte, lässt der Satz offen
+  (`bewilligung_laden_grenze`).
 * **Büro-Renovierung und Kostenschwelle (Wortlautfrage ohne eigenen Rechtssatz):** Abs 3d nennt die größere Renovierung
   ohne Kostenschwelle und sagt: „Die übrigen Bestimmungen des Abs. 3a bleiben unberührt.“; ob die 10-vH-Schwelle auch für die
   Ladepunkte je zwei Stellplätze gilt, führt das Modell als offen.
@@ -82,14 +85,18 @@ def groessereRenovierung (renoviertM2 huelleM2 : Nat) : Bool := decide (huelleM2
 
 /-- § 3 Abs 1 Z 4: Bewilligungspflicht für Ladepunkte über 22 kW und für Batteriewechselpunkte, soweit nicht § 62 oder
 § 62a der Bauordnung für Wien zur Anwendung kommt (§ 3 Abs 1 erster Satz; Eingabe `ausnahmeBO`, diese Paragraphen sind
-nicht gelesen). **Lesart:** die Ortsangabe (Parkdecks, Garagen, Garagengebäude) wird auf beide bezogen. -/
-def bewilligungspflichtLadenGeltend (ausnahmeBO aufParkdeckGarage : Bool) (watt : Nat) (batteriewechsel : Bool) : Bool :=
-  !ausnahmeBO && aufParkdeckGarage && (decide (22000 < watt) || batteriewechsel)
+nicht gelesen). Die Ortsangabe (Parkdecks, Garagen, Garagengebäude) steht beim Batteriewechselpunkt; ob sie auch den
+Ladepunkt meint, sagt der Satz nicht: außerhalb dieser Orte ist ein Ladepunkt über 22 kW `offen`. -/
+def bewilligungspflichtLadenGeltend (ausnahmeBO aufParkdeckGarage : Bool) (watt : Nat) (batteriewechsel : Bool) : Wertung :=
+  if ausnahmeBO then .nein
+  else if aufParkdeckGarage && (decide (22000 < watt) || batteriewechsel) then .ja
+  else if !aufParkdeckGarage && decide (22000 < watt) then .offen
+  else .nein
 
 /-- § 3 Abs 1 Z 4 am Stichtag (Fassung seit 15. Juli 2026); anhängige Verfahren und frühere Tage: `none`. -/
 def bewilligungspflichtLaden (stichtag : Datum) (anhaengig ausnahmeBO aufParkdeckGarage : Bool) (watt : Nat)
     (batteriewechsel : Bool) :
-    Option Bool :=
+    Option Wertung :=
   if Datum.lt stichtag ⟨2026, 7, 15⟩ || anhaengig then none
   else some (bewilligungspflichtLadenGeltend ausnahmeBO aufParkdeckGarage watt batteriewechsel)
 
@@ -184,7 +191,7 @@ def ladepunkteBueroVorhaben (stichtag : Datum) (anhaengig : Bool) (v : Vorhaben)
 inductive Stand where
   /-- Nicht erfasst oder ausgenommen oder erfüllt. -/
   | erfuellt
-  /-- Die Frist läuft noch, unerfüllt ist derzeit kein Verstoß. -/
+  /-- Die Frist läuft noch (auch am Termintag), unerfüllt ist derzeit kein Verstoß. -/
   | fristLaeuft
   /-- Die Frist ist abgelaufen und die Pflicht nicht erfüllt. -/
   | verletzt
@@ -192,15 +199,16 @@ inductive Stand where
   | offen
   deriving DecidableEq, Repr
 
-/-- Endtermin 1. Jänner 2027 (ein Feiertag, der Freitag ist): nach dem 4. Jänner ist die Frist abgelaufen, vor dem
-1. Jänner läuft sie, dazwischen ist offen, ob sie auf den Montag verschoben ist (**Lesart offen**). -/
+/-- Termin „bis zum“ 1. Jänner (**Lesart:** der Tag zählt noch, die Frist läuft an ihm). Er ist ein Feiertag; ob er sich
+auf den nächsten Werktag (`ende`) verschiebt, regelt das Gesetz nicht: nach dem Termin bis zum `ende` offen, danach
+abgelaufen. -/
 def terminStand (stichtag termin ende : Datum) (erfuellt : Bool) (ausnahme : Wertung) : Stand :=
   if erfuellt then .erfuellt
   else match ausnahme with
     | .ja => .erfuellt
-    | .offen => if Datum.lt stichtag termin then .fristLaeuft else .offen
+    | .offen => if Datum.le stichtag termin then .fristLaeuft else .offen
     | .nein =>
-        if Datum.lt stichtag termin then .fristLaeuft
+        if Datum.le stichtag termin then .fristLaeuft
         else if Datum.le stichtag ende then .offen
         else .verletzt
 
@@ -214,7 +222,7 @@ def abs3c (stichtag : Datum) (n ladepunkte leitungen : Nat) (ausnahme : Wertung)
   else some (terminStand stichtag ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ (abs3cErfuellt n ladepunkte leitungen) ausnahme)
 
 /-- § 6 Abs 3e am Stichtag: öffentlich genutzte Nicht-Wohngebäude, Vorverkabelung für die Hälfte bis zum 1. Jänner 2033
-(ein Samstag; die Verschiebung auf Montag, den 3. Jänner, ist offen). -/
+(Feiertag und Samstag; die Verschiebung auf Montag, den 3. Jänner, ist offen). -/
 def abs3e (stichtag : Datum) (oeffentlich : Bool) (n vorverkabelt : Nat) (ausnahme : Wertung) : Option Stand :=
   if Datum.lt stichtag ⟨2026, 7, 15⟩ then none
   else some (terminStand stichtag ⟨2033, 1, 1⟩ ⟨2033, 1, 3⟩ (!oeffentlich || decide (haelfte n ≤ vorverkabelt)) ausnahme)
@@ -245,16 +253,28 @@ theorem groessere_renovierung_grenze :
     groessereRenovierung 25 100 = false ∧ groessereRenovierung 26 100 = true := by
   decide
 
-/-- Bewilligung erst über 22 kW. -/
+/-- Bewilligung erst über 22 kW, auf Parkdeck und in der Garage; außerhalb ist der Schnellladepunkt offen, der
+Batteriewechselpunkt nicht bewilligungspflichtig. -/
 theorem bewilligung_laden_grenze :
-    bewilligungspflichtLadenGeltend false true 22000 false = false ∧ bewilligungspflichtLadenGeltend false true 22001 false = true ∧
-      bewilligungspflichtLadenGeltend false false 50000 true = false ∧ bewilligungspflichtLadenGeltend false true 0 true = true := by
+    bewilligungspflichtLadenGeltend false true 22000 false = .nein ∧
+      bewilligungspflichtLadenGeltend false true 22001 false = .ja ∧
+      bewilligungspflichtLadenGeltend false false 22000 false = .nein ∧
+      bewilligungspflichtLadenGeltend false false 22001 false = .offen ∧
+      bewilligungspflichtLadenGeltend false false 0 true = .nein ∧
+      bewilligungspflichtLadenGeltend false true 0 true = .ja := by
   decide
 
-example : bewilligungspflichtLadenGeltend true true 50000 false = false := by decide
+/-- Die stichtagsabhängige Fassung reicht die Angaben unverändert weiter. -/
+theorem bewilligung_laden_am_stichtag :
+    bewilligungspflichtLaden ⟨2026, 12, 24⟩ false false true 0 true = some .ja ∧
+      bewilligungspflichtLaden ⟨2026, 12, 24⟩ false false true 0 false = some .nein := by
+  decide
+
+example : bewilligungspflichtLadenGeltend true true 50000 false = .nein ∧
+    bewilligungspflichtLadenGeltend true false 50000 false = .nein := by decide
 
 example : bewilligungspflichtLaden ⟨2026, 7, 14⟩ false false true 50000 false = none ∧
-    bewilligungspflichtLaden ⟨2026, 7, 15⟩ false false true 50000 false = some true ∧
+    bewilligungspflichtLaden ⟨2026, 7, 15⟩ false false true 50000 false = some .ja ∧
     bewilligungspflichtLaden ⟨2026, 12, 24⟩ true false true 50000 false = none := by decide
 
 example : ladepunkteBueroVorhaben ⟨2026, 7, 14⟩ false .neubau 10 = none ∧
@@ -311,12 +331,20 @@ theorem abs3c_wahl :
       abs3cErfuellt 20 0 0 = true := by
   decide
 
-/-- Abs 3c am 31. Dezember 2026, am 1. und 4. Jänner und am 5. Jänner 2027, unerfüllt und ohne Ausnahme. -/
+/-- Abs 3c am Termintag, danach bis zum 4. und am 5. Jänner 2027, unerfüllt und ohne Ausnahme. -/
 theorem abs3c_frist :
-    abs3c ⟨2026, 12, 31⟩ 30 0 0 .nein = some .fristLaeuft ∧ abs3c ⟨2027, 1, 1⟩ 30 0 0 .nein = some .offen ∧
-      abs3c ⟨2027, 1, 4⟩ 30 0 0 .nein = some .offen ∧ abs3c ⟨2027, 1, 5⟩ 30 0 0 .nein = some .verletzt ∧
+    abs3c ⟨2026, 12, 31⟩ 30 0 0 .nein = some .fristLaeuft ∧ abs3c ⟨2027, 1, 1⟩ 30 0 0 .nein = some .fristLaeuft ∧
+      abs3c ⟨2027, 1, 2⟩ 30 0 0 .nein = some .offen ∧ abs3c ⟨2027, 1, 4⟩ 30 0 0 .nein = some .offen ∧
+      abs3c ⟨2027, 1, 5⟩ 30 0 0 .nein = some .verletzt ∧
       abs3c ⟨2027, 1, 5⟩ 30 3 0 .nein = some .erfuellt ∧ abs3c ⟨2027, 1, 5⟩ 30 0 0 .ja = some .erfuellt ∧
-      abs3c ⟨2027, 1, 5⟩ 30 0 0 .offen = some .offen ∧ abs3c ⟨2026, 7, 14⟩ 30 0 0 .nein = none := by
+      abs3c ⟨2027, 1, 1⟩ 30 0 0 .offen = some .fristLaeuft ∧ abs3c ⟨2027, 1, 5⟩ 30 0 0 .offen = some .offen ∧
+      abs3c ⟨2026, 7, 14⟩ 30 0 0 .nein = none := by
+  decide
+
+/-- Abs 3e: derselbe Verlauf um den 1. Jänner 2033. -/
+theorem abs3e_frist :
+    abs3e ⟨2033, 1, 1⟩ true 10 0 .nein = some .fristLaeuft ∧ abs3e ⟨2033, 1, 2⟩ true 10 0 .nein = some .offen ∧
+      abs3e ⟨2033, 1, 3⟩ true 10 0 .nein = some .offen ∧ abs3e ⟨2033, 1, 4⟩ true 10 0 .nein = some .verletzt := by
   decide
 
 /-- Abs 3e erfasst auch ein Nicht-Wohngebäude öffentlicher Einrichtungen mit einem Stellplatz. -/

@@ -72,8 +72,9 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
   unterschreitet aber die Frist des Satzes 1 nicht). Liegt ein Semesterende zwischen dem Tag der Kündigung und dem Ablauf des Folgemonats,
   ergibt das Modell daher das vereinbarte Ende (Beispiel in `wirksamesEnde_beispiele`); ob das Semesterende dann „jedenfalls“ wirkt, sagt der
   Wortlaut nicht. Bei den üblichen Semesterenden (Ende Jänner, Ende Juni und später) tritt der Fall nicht ein.
-* **Gefahr (§ 6, siehe `Heimbetrieb`) und Anhörung:** Das Modell verlangt die Anhörung bei Z 2, 3 und 6 stets; die Ausnahme des
-  Abs 6 (Gefahr in Verzug, wenn die Heimvertretung nicht zusammentreten kann) ist nicht modelliert.
+* **Anhörung und § 12 Abs 6:** Die Ausnahme gilt nur, wenn beides zutrifft: Die Heimvertretung kann nicht zusammentreten **und**
+  Gefahr in Verzug liegt vor. Gelesen wird ‚ohne Anhörung der Heimvertretung‘ auch auf die Anhörung des Vorsitzenden nach
+  Abs 2 Satz 1 bezogen, weil Abs 6 die Kündigung nennt und die Kündigung keine andere Anhörung kennt.
 * **Z 6 mischt Tat- und Rechtsfrage:** `grundLiegtVor` fasst bei Z 1, 2, 3, 5 und 6 Tatsachenfeststellung und Wertung („grob“) in
   einer Wertung zusammen; das Modell trennt sie nicht.
 * **Ablauf des nächstfolgenden Kalendermonats:** letzter Tag des Monats, der auf den Monat der Kündigung folgt (Kündigung am 31. 1.
@@ -100,6 +101,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "StudHG"` beim OGH (`Justiz`), ein 
   `StudHG.Verlaengerung`).
 * Kündigung aus Z 1 und Z 5 des § 12 Abs 1 ohne Anhörung (Abs 2 verlangt sie nur für Z 2, 3 und 6; das Modell bildet das ab:
   `anhoerungNoetig`), die Beweislast und die Zumutbarkeit.
+* Die Mitwirkung nach § 8 Abs 2 bei der Kündigung (die Anhörung durch Sprecher oder Ombudsstelle bleibt nach § 8 Abs 2 Satz 3
+  und § 12 Abs 2 Satz 2 bestehen); wer angehört wurde, steht in der Eingabe.
 * § 12 Abs 4 (gerichtliche Kündigung nach §§ 561 ff ZPO), die Verschiebung von Fristenden auf freie Tage, die Pflicht zur
   schriftlichen Verständigung nach Abs 6 Satz 2, die Folgen einer unterlassenen Anhörung (Wirksamkeit der Kündigung).
 * **§ 1117 ABGB** neben § 12 StudHG (RS0133964, siehe oben).
@@ -418,58 +421,82 @@ structure Kuendigungslage where
   gemahnt : Bool
   /-- Hat der Betreiber vor der Kündigung den Vorsitzenden der Heimvertretung (usw.) angehört? -/
   angehoert : Bool
+  /-- Kann die Heimvertretung in dieser Zeit nicht zusammentreten (§ 12 Abs 6 Satz 1, Tatsache)? -/
+  heimvertretungVerhindert : Bool
+  /-- Liegt Gefahr in Verzug vor (§ 12 Abs 6 Satz 1, Wertung)? -/
+  gefahrInVerzug : Wertung
   /-- Liegt der Grund selbst vor, soweit er nicht aus den Feldern oben folgt (Z 1, 2, 3, 5: Tatsachenfeststellung; Z 6: ob der
       Verstoß grob ist, eine Wertung)? -/
   grundLiegtVor : Wertung
 
-/-- Ob die Betreiberkündigung nach § 12 Abs 1 und 2 zulässig ist: `ja`, `nein` oder `offen`. Feststehende Mängel (fehlende
-    Mahnung mit Androhung, Rückstand unter zwei Monaten, fehlende Anhörung) schlagen eine offene Wertung. Für Z 4 ersetzt der
-    Rückstand die Wertung `grundLiegtVor`. -/
+/-- Ob die Betreiberkündigung nach § 12 Abs 1, 2 und 6 zulässig ist: `ja`, `nein` oder `offen`. Feststehende Mängel (fehlende
+    Mahnung mit Androhung, Rückstand unter zwei Monaten, fehlende Anhörung ohne Ausnahme) schlagen eine offene Wertung. Die
+    Anhörung entfällt nach Abs 6 nur, wenn die Heimvertretung nicht zusammentreten kann **und** Gefahr in Verzug vorliegt. Für
+    Z 4 ersetzt der Rückstand die Wertung `grundLiegtVor`. -/
 def betreiberkuendigung (l : Kuendigungslage) : Wertung :=
   let grund :=
     match l.grund with
     | .zahlungsrueckstand => Wertung.ofBool (2 ≤ l.rueckstandMonate)
     | _ => l.grundLiegtVor
   let mahnung := if mahnungNoetig l.grund then Wertung.ofBool l.gemahnt else Wertung.ja
-  let anhoerung := if anhoerungNoetig l.grund then Wertung.ofBool l.angehoert else Wertung.ja
+  let anhoerung :=
+    if anhoerungNoetig l.grund then
+      Wertung.oder (Wertung.ofBool l.angehoert)
+        (Wertung.und (Wertung.ofBool l.heimvertretungVerhindert) l.gefahrInVerzug)
+    else Wertung.ja
   Wertung.und (Wertung.und mahnung anhoerung) grund
 
 /-- **Satz (§ 12 Abs 1 Z 4):** Ohne schriftliche Mahnung mit Androhung der Kündigung ist die Kündigung wegen Zahlungsrückstands
     nicht zulässig, gleich wie hoch der Rückstand ist. -/
-theorem betreiberkuendigung_ohne_mahnung (n : Nat) (a : Bool) (w : Wertung) :
-    betreiberkuendigung ⟨.zahlungsrueckstand, n, false, a, w⟩ = .nein := by
-  cases a <;> by_cases h : 2 ≤ n <;>
+theorem betreiberkuendigung_ohne_mahnung (n : Nat) (a v : Bool) (w g : Wertung) :
+    betreiberkuendigung ⟨.zahlungsrueckstand, n, false, a, v, g, w⟩ = .nein := by
+  by_cases h : 2 ≤ n <;>
     simp [betreiberkuendigung, mahnungNoetig, anhoerungNoetig, Wertung.ofBool, Wertung.und, h]
 
 /-- **Satz (§ 12 Abs 1 Z 4):** Bei weniger als zwei Monaten Rückstand ist die Kündigung wegen Zahlungsrückstands nicht
     zulässig, auch mit Mahnung und Androhung. -/
-theorem betreiberkuendigung_rueckstand_zu_kurz (n : Nat) (hn : n < 2) (a : Bool) (w : Wertung) :
-    betreiberkuendigung ⟨.zahlungsrueckstand, n, true, a, w⟩ = .nein := by
+theorem betreiberkuendigung_rueckstand_zu_kurz (n : Nat) (hn : n < 2) (a v : Bool) (w g : Wertung) :
+    betreiberkuendigung ⟨.zahlungsrueckstand, n, true, a, v, g, w⟩ = .nein := by
   have h : ¬ (2 ≤ n) := by omega
   simp [betreiberkuendigung, mahnungNoetig, anhoerungNoetig, Wertung.ofBool, Wertung.und, h]
 
-/-- **Satz (§ 12 Abs 2 Satz 1):** Ohne Anhörung ist die Kündigung aus Z 3 (fremde Person) nicht zulässig, auch wenn der Grund
-    feststeht oder offen ist (Ausnahmen des Abs 6 nicht modelliert). -/
-theorem betreiberkuendigung_ohne_anhoerung (n : Nat) (m : Bool) (w : Wertung) :
-    betreiberkuendigung ⟨.fremdePerson, n, m, false, w⟩ = .nein := by
-  cases w <;> simp [betreiberkuendigung, mahnungNoetig, anhoerungNoetig, Wertung.ofBool, Wertung.und]
+/-- **Satz (§ 12 Abs 2 Satz 1):** Ohne Anhörung und ohne verhinderte Heimvertretung ist die Kündigung aus Z 3 (fremde Person)
+    nicht zulässig, auch wenn der Grund feststeht oder Gefahr in Verzug vorliegt. -/
+theorem betreiberkuendigung_ohne_anhoerung (n : Nat) (m : Bool) (w g : Wertung) :
+    betreiberkuendigung ⟨.fremdePerson, n, m, false, false, g, w⟩ = .nein := by
+  cases w <;> cases g <;>
+    simp [betreiberkuendigung, mahnungNoetig, anhoerungNoetig, Wertung.ofBool, Wertung.und, Wertung.oder]
+
+/-- **Satz (§ 12 Abs 6):** Die Ausnahme braucht beides: nur verhindert (keine Gefahr) oder nur Gefahr (nicht verhindert)
+    genügt nicht, beides zusammen ja. -/
+theorem betreiberkuendigung_abs6 :
+    betreiberkuendigung ⟨.fremdePerson, 0, false, false, true, .ja, .ja⟩ = .ja ∧
+    betreiberkuendigung ⟨.fremdePerson, 0, false, false, true, .nein, .ja⟩ = .nein ∧
+    betreiberkuendigung ⟨.fremdePerson, 0, false, false, false, .ja, .ja⟩ = .nein ∧
+    betreiberkuendigung ⟨.fremdePerson, 0, false, false, true, .offen, .ja⟩ = .offen := by
+  decide
 
 /-- Beispiele für jeden Ausgang: Zahlungsrückstand von zwei Monaten mit Mahnung und Androhung: `ja`; grobe Pflichtverletzung mit
     Mahnung und Anhörung, aber offener Wertung „grob“: `offen`; fremde Person ohne Anhörung: `nein`. -/
 theorem betreiberkuendigung_beispiele :
-    betreiberkuendigung ⟨.zahlungsrueckstand, 2, true, false, .offen⟩ = .ja ∧
-    betreiberkuendigung ⟨.grobePflichtverletzung, 0, true, true, .offen⟩ = .offen ∧
-    betreiberkuendigung ⟨.fremdePerson, 0, false, false, .ja⟩ = .nein := by
+    betreiberkuendigung ⟨.zahlungsrueckstand, 2, true, false, false, .nein, .offen⟩ = .ja ∧
+    betreiberkuendigung ⟨.grobePflichtverletzung, 0, true, true, false, .nein, .offen⟩ = .offen ∧
+    betreiberkuendigung ⟨.fremdePerson, 0, false, false, false, .nein, .ja⟩ = .nein := by
   decide
 
-/-- **Satz (Monotonie):** Wird eine offene Wertung `grundLiegtVor` entschieden, ändert das nie ein schon entschiedenes Ergebnis. -/
-theorem betreiberkuendigung_monoton (g : Kuendigungsgrund) (n : Nat) (m a : Bool) (w w' : Wertung)
-    (h : Wertung.Verfeinert w w') :
-    Wertung.Verfeinert (betreiberkuendigung ⟨g, n, m, a, w⟩) (betreiberkuendigung ⟨g, n, m, a, w'⟩) := by
+/-- **Satz (Monotonie):** Wird eine offene Wertung (Grund oder Gefahr in Verzug) entschieden, ändert das nie ein schon
+    entschiedenes Ergebnis. -/
+theorem betreiberkuendigung_monoton (g : Kuendigungsgrund) (n : Nat) (m a v : Bool) (w w' u u' : Wertung)
+    (h : Wertung.Verfeinert w w') (hu : Wertung.Verfeinert u u') :
+    Wertung.Verfeinert (betreiberkuendigung ⟨g, n, m, a, v, u, w⟩) (betreiberkuendigung ⟨g, n, m, a, v, u', w'⟩) := by
   unfold betreiberkuendigung
-  cases g <;> dsimp only <;>
+  have ha : Wertung.Verfeinert (Wertung.oder (Wertung.ofBool a) (Wertung.und (Wertung.ofBool v) u))
+      (Wertung.oder (Wertung.ofBool a) (Wertung.und (Wertung.ofBool v) u')) :=
+    Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) hu)
+  cases g <;> dsimp only [anhoerungNoetig, mahnungNoetig] <;>
     first
+    | exact Wertung.und_mono (Wertung.und_mono (Wertung.verfeinert_refl _) ha) h
     | exact Wertung.und_mono (Wertung.verfeinert_refl _) h
-    | exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.verfeinert_refl _)
+    | exact Wertung.verfeinert_refl _
 
 end AustrianLawLean.StudHG.Vertrag

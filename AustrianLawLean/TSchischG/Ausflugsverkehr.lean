@@ -46,6 +46,14 @@ Tirol 5 Treffer. § 4b: 0 Treffer. Gelesen sind drei LVwG-Entscheidungen; sie er
 * **LVwG Tirol LVwG-2016/14/0664-1, 7. 9. 2016** (Hilfsschilehrer aus Bayern; Abweisung) und **LVwG-2016/18/0180-1, 16. 2. 2016** (Aufhebung einer
   Zurückweisung): ebenfalls altes Recht.
 
+* **VwGH 18. 1. 1999, 98/10/0046 (`ECLI:AT:VWGH:1999:1998100046.X00`, gelesen):** Ergangen zu § 2 Abs 4 und § 30 Abs 1 lit a des Tiroler
+  Bergführergesetzes und zur bayerischen Berg- und Skiführerverordnung (ein in Bayern aufgenommener Kletterkurs eines Hilfslehrers), **nicht zu
+  § 4a TSchischG**: Ob die Befugnis bestand, richtete sich nach dem bayerischen Recht; dass der Leiter den Hilfslehrer zu wenig überwacht hatte,
+  machte dessen Tätigkeit nicht unbefugt. Das Modell rechnet daraus nichts.
+* **LVwG Tirol LVwG-2020/25/0211-3, 24. 2. 2020 (`ECLI:AT:LVWGTI:2020:LVwG.2020.25.0211.3`, gelesen), zu § 51a:** Snowskaten ist Schilaufen nach § 1 Abs 3;
+  die Untersagung des Unterrichts durch eine Gesellschaft ohne Schischulbewilligung wurde bestätigt. Die ordentliche Revision wurde nicht zugelassen.
+  Zur Frage, ob vor dem Bescheid eine Aufforderung ergehen muss, äußert sich das Gericht nicht.
+
 ## Befunde
 
 * **Die Meldung ist im Modell keine Voraussetzung der Zulässigkeit, aber strafbewehrt** (Lesart) (`Pflichten.tatbestandLitI`, `verspaetete_meldung_erfuellt`): § 4a Abs 1
@@ -100,9 +108,11 @@ structure Vorpraxis where
   deriving DecidableEq, Repr
 
 /-- § 4a Abs 1 letzter Satz: „zumindest ein Jahr lang“. Ein ununterbrochenes Jahr genügt, weniger als zwölf Monate insgesamt genügen nicht. Ob
-    zusammengestückelte Monate „ein Jahr lang“ sind, sagt der Text nicht (**Lesart**: offen). -/
+    zusammengestückelte Monate „ein Jahr lang“ sind, sagt der Text nicht (**Lesart**: offen). Unmögliche Angaben (längste Strecke über der
+    Gesamtzeit, mehr als 120 Monate in zehn Jahren): offen. -/
 def Vorpraxis.einJahrLang (v : Vorpraxis) : Wertung :=
-  if 12 ≤ v.laengsteStreckeMonate then .ja
+  if v.monateInZehnJahren < v.laengsteStreckeMonate || 120 < v.monateInZehnJahren then .offen
+  else if 12 ≤ v.laengsteStreckeMonate then .ja
   else if v.monateInZehnJahren < 12 then .nein
   else .offen
 
@@ -169,6 +179,9 @@ def musterEinsatz : Einsatz :=
     fachlichBefaehigt := .ja, deutschAusreichend := .ja }
 
 example : musterEinsatz.zulaessig = .ja := by decide
+example : (⟨5, 12⟩ : Vorpraxis).einJahrLang = .offen := by decide
+example : (⟨121, 12⟩ : Vorpraxis).einJahrLang = .offen ∧ (⟨120, 12⟩ : Vorpraxis).einJahrLang = .ja ∧
+    (⟨12, 12⟩ : Vorpraxis).einJahrLang = .ja ∧ (⟨12, 13⟩ : Vorpraxis).einJahrLang = .offen := by decide
 example : ({ musterEinsatz with herkunftOhneBefaehigung := true }).zulaessig = .nein := by decide
 example : ({ musterEinsatz with herkunftOhneBefaehigung := true, vorpraxis := ⟨12, 12⟩ }).zulaessig = .ja := by decide
 example : ({ musterEinsatz with herkunftOhneBefaehigung := true, vorpraxis := ⟨11, 11⟩ }).zulaessig = .nein := by decide
