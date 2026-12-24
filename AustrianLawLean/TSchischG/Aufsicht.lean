@@ -7,10 +7,12 @@ import AustrianLawLean.TSchischG.Ausflugsverkehr
 
 Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 24. Dezember 2026, Gesetz LGBl. Nr. 15/1995, zuletzt geändert durch LGBl. Nr. 22/2026
 (Gesetzesnummer 10000183).
-Dokumentnummern: § 52 `LTI40049897`, § 54 `LTI40034882`, § 55 `LTI40029433`.
+Dokumentnummern (§ 51 Abs 1a aus der Gesamtfassung): § 52 `LTI40049897`, § 54 `LTI40034882`, § 55 `LTI40029433`.
 
 * **§ 52 Abs 1 TSchischG:** bestellt werden dürfen nur Personen, die unter anderem „weder die Schischulbewilligung besitzen noch in dem der
   Bestellung unmittelbar vorangegangenen Jahr eine solche Bewilligung besessen haben.“
+* **§ 51 Abs 1a TSchischG:** für die zur Unterstützung der Bezirksverwaltungsbehörde bestellten Personen gelten §§ 53 und 54 (ohne Abs 2 lit e)
+  sinngemäß, und der Verband hat im Widerrufsverfahren keine Parteistellung.
 * **§ 54 Abs 3 TSchischG:** „Im Verfahren zum Widerruf der Bestellung nach Abs. 2 kommt dem Tiroler Schilehrerverband, in den Fällen des Abs. 2
   lit. a bis d auch dem Aufsichtsorgan, Parteistellung zu.“
 * **§ 54 Abs 4 TSchischG:** der Verzicht „wird mit dem Einlangen der Verzichtserklärung bei der Landesregierung unwiderruflich und, sofern in der
@@ -37,7 +39,7 @@ Für §§ 52, 54 und 55 wurde die Rechtsprechung nicht abgefragt.
 
 ## Nicht modelliert
 
-* Die Aufgaben und Befugnisse der Kontrollorgane (§ 51), Angelobung und Dienstausweis (§ 53), die Befangenheit (§ 52 Abs 3), das Erlöschen durch
+* Die Aufgaben und Befugnisse der Kontrollorgane (§ 51; von Abs 1a nur die Parteistellung, `verbandIstPartei`), Angelobung und Dienstausweis (§ 53), die Befangenheit (§ 52 Abs 3), das Erlöschen durch
   Tod (§ 54 Abs 1) und die Widerrufsgründe als Wertungen.
 * § 55 Abs 2, 4, 6 und 8 (Teilnahme, Auskunft, Ersatzvornahme).
 
@@ -46,7 +48,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 54, 55 Tiroler Schischulgesetz 1995, Aufsichtsorgane und Verbandsaufsicht | `bewilligungsinhaber_nicht_bestellbar`, `antrag_ohne_parteistellung`, `aufgehoben_nie_wirksam`
+-- Modultabelle: §§ 52, 54, 55 Tiroler Schischulgesetz 1995, Aufsichtsorgane und Verbandsaufsicht | `bewilligungsinhaber_nicht_bestellbar`, `antrag_ohne_parteistellung`
 namespace AustrianLawLean.TSchischG.Aufsicht
 
 open AustrianLawLean.Grundlagen
@@ -127,7 +129,7 @@ inductive Widerrufsgrund where
   | antragDesVerbandes
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 3: dem Aufsichtsorgan kommt Parteistellung nur in den Fällen lit a bis d zu; der Verband ist in jedem Fall Partei. -/
+/-- § 54 Abs 3: dem Aufsichtsorgan des Verbandes kommt Parteistellung nur in den Fällen lit a bis d zu. -/
 def organIstPartei : Widerrufsgrund → Bool
   | .antragDesVerbandes => false
   | _ => true
@@ -138,6 +140,16 @@ theorem antrag_ohne_parteistellung (g : Widerrufsgrund) : organIstPartei g = fal
 
 example : organIstPartei .bewilligungErteilt = true := by decide
 example : organIstPartei .antragDesVerbandes = false := (antrag_ohne_parteistellung _).2 rfl
+
+/-- § 54 Abs 3 und § 51 Abs 1a: ob dem Tiroler Schilehrerverband im Widerrufsverfahren Parteistellung zukommt. Bei den Aufsichtsorganen des
+    Verbandes ja; bei den zur Unterstützung der Bezirksverwaltungsbehörde bestellten Personen (`fuerBehoerde`) nein, und dort gilt lit e nicht
+    (§ 51 Abs 1a nennt nur § 54 Abs 2 lit a bis d; `none` für diesen Grund). -/
+def verbandIstPartei (fuerBehoerde : Bool) (g : Widerrufsgrund) : Option Bool :=
+  if fuerBehoerde then (if g = .antragDesVerbandes then none else some false) else some true
+
+example : verbandIstPartei false .antragDesVerbandes = some true := by decide
+example : verbandIstPartei true .bewilligungErteilt = some false := by decide
+example : verbandIstPartei true .antragDesVerbandes = none := by decide
 
 /-- § 54 Abs 4: der Verzicht wird mit dem Einlangen bei der Landesregierung wirksam, oder zu dem in der Erklärung angegebenen späteren Zeitpunkt. -/
 def verzichtWirksam (einlangen : Datum) (angegeben : Option Datum) : Datum :=
@@ -151,34 +163,44 @@ example : verzichtWirksam ⟨2027, 1, 4⟩ (some ⟨2026, 12, 1⟩) = ⟨2027, 1
 
 /-! ## Aufsicht über den Verband (§ 55) -/
 
-/-- § 55 Abs 5: die sechs Wochen ab dem Einlangen der Mitteilung (42 Tage; das Ende verschiebt sich nach § 33 Abs 2 AVG, **Lesart**). -/
-def aufhebungsfristBis (einlangen : Datum) : Datum := fristendeAvg33 (einlangen.plusTage 42)
+/-- § 55 Abs 5: die sechs Wochen ab dem Einlangen der Mitteilung (42 Tage). Es ist eine Höchstfrist der Behörde; ob ein Ende an einem freien Tag auf
+    den nächsten Werktag rückt, sagt der Text nicht (**Lesart** offen: zwischen dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag). -/
+def aufhebungsfrist (einlangen : Datum) : Ende :=
+  let t := einlangen.plusTage 42
+  if einlangen.jahr < 2000 then .offen 0 0
+  else Ende.aus t.toTag (fristendeAvg33 t).toTag
 
 /-- § 55 Abs 5 Satz 3: ob ein mitgeteilter Beschluss über die Satzung oder den Mitgliedsbeitrag am Tag `stichtag` rechtswirksam ist: „Erfolgt keine
-    Aufhebung, so wird der Beschluß mit dem Ablauf dieser Frist rechtswirksam.“ Eine innerhalb der Frist erfolgte Aufhebung schließt das aus. -/
-def beschlussWirksam (einlangen stichtag : Datum) (aufgehoben : Bool) : Bool :=
-  !aufgehoben && Datum.lt (aufhebungsfristBis einlangen) stichtag
-
-/-- Ein aufgehobener Beschluss wird nie wirksam. -/
-theorem aufgehoben_nie_wirksam (e t : Datum) : beschlussWirksam e t true = false := rfl
+    Aufhebung, so wird der Beschluß mit dem Ablauf dieser Frist rechtswirksam.“ `aufhebung` ist der Tag einer Aufhebung; eine Aufhebung innerhalb
+    der Frist schließt die Wirksamkeit aus, eine spätere nicht (**Lesart**). Vor dem Jahr 2000 `offen`. -/
+def beschlussWirksam (einlangen stichtag : Datum) (aufhebung : Option Datum) : Wertung :=
+  if einlangen.jahr < 2000 ∨ stichtag.jahr < 2000 then .offen
+  else
+    let aufgehobenInFrist := match aufhebung with
+      | none => .nein
+      | some a => (aufhebungsfrist einlangen).rechtzeitig a.toTag
+    Wertung.und (Wertung.nicht ((aufhebungsfrist einlangen).rechtzeitig stichtag.toTag)) (Wertung.nicht aufgehobenInFrist)
 
 /-- § 55 Abs 5 Satz 2: die Landesregierung hat einen Beschluss, der dem Gesetz widerspricht, aufzuheben. Ob er widerspricht, ist eine Wertung. -/
 def aufhebungPflicht (widerspricht : Wertung) : Wertung := widerspricht
 
-example : aufhebungsfristBis ⟨2027, 1, 4⟩ = ⟨2027, 2, 15⟩ := by decide +kernel
-/- 42 Tage nach Freitag, dem 13. November 2026, ist der 25. Dezember: Ende am Montag, dem 28. Dezember. -/
-example : aufhebungsfristBis ⟨2026, 11, 13⟩ = ⟨2026, 12, 28⟩ := by decide +kernel
-example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ false = false := by decide +kernel
-example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ false = true := by decide +kernel
-example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ true = false := aufgehoben_nie_wirksam _ _
+example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 15⟩ none = .nein := by decide +kernel
+example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ none = .ja := by decide +kernel
+example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 15⟩) = .nein := by decide +kernel
+example : beschlussWirksam ⟨2027, 1, 4⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 16⟩) = .ja := by decide +kernel
+/- 42 Tage nach Freitag, dem 13. November 2026, ist der 25. Dezember (Feiertag, verschoben auf den 28.): dazwischen offen. -/
+example : beschlussWirksam ⟨2026, 11, 13⟩ ⟨2026, 12, 25⟩ none = .nein := by decide +kernel
+example : beschlussWirksam ⟨2026, 11, 13⟩ ⟨2026, 12, 26⟩ none = .offen := by decide +kernel
+example : beschlussWirksam ⟨2026, 11, 13⟩ ⟨2026, 12, 29⟩ none = .ja := by decide +kernel
 
 /-- § 55 Abs 7 Satz 3: der Antrag, eine Wahl als ungültig zu erklären, muss binnen zwei Wochen nach ihrer Durchführung eingebracht werden. -/
 def wahlanfechtungBis (wahl : Datum) : Datum := fristendeAvg33 (wahl.plusTage 14)
 
-/-- § 55 Abs 7: ob eine Wahl als ungültig zu erklären ist: Antrag eines bei der Wahl anwesenden Wahlberechtigten (oder von Amts wegen), die
-    Rechtswidrigkeit des Verfahrens erwiesen und von Einfluss auf das Ergebnis. -/
-def wahlUngueltig (rechtswidrigErwiesen einflussAufErgebnis : Wertung) (antragRechtzeitig : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool antragRechtzeitig) (Wertung.und rechtswidrigErwiesen einflussAufErgebnis)
+/-- § 55 Abs 7 Satz 2: ob eine Wahl als ungültig zu erklären ist: „auf Antrag eines bei der Wahl anwesenden Wahlberechtigten oder von Amts wegen“,
+    wenn die Rechtswidrigkeit des Verfahrens erwiesen und von Einfluss auf das Ergebnis ist. `antragRechtzeitig`: ein solcher Antrag wurde binnen
+    zwei Wochen eingebracht; `amtswegig`: die Aufhebung von Amts wegen ist noch zulässig (`amtswegigZulaessig`). -/
+def wahlUngueltig (rechtswidrigErwiesen einflussAufErgebnis : Wertung) (antragRechtzeitig amtswegig : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool (antragRechtzeitig || amtswegig)) (Wertung.und rechtswidrigErwiesen einflussAufErgebnis)
 
 /-- § 55 Abs 7 letzter Satz: von Amts wegen ist eine Aufhebung nach dem Ablauf von zwei Monaten nach der Durchführung nicht mehr zulässig. Das
     Ende der zwei Monate ist eine Höchstfrist der Behörde; am rechnerischen Tag bleibt sie stehen (**Lesart**, keine Handlung der Partei). -/
@@ -187,10 +209,11 @@ def amtswegigZulaessig (wahl stichtag : Datum) : Bool := Datum.le stichtag (wahl
 example : wahlanfechtungBis ⟨2027, 1, 4⟩ = ⟨2027, 1, 18⟩ := by decide +kernel
 example : amtswegigZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = true := by decide +kernel
 example : amtswegigZulaessig ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = false := by decide +kernel
-example : wahlUngueltig .ja .ja true = .ja := by decide
-example : wahlUngueltig .ja .nein true = .nein := by decide
-example : wahlUngueltig .ja .offen true = .offen := by decide
-example : wahlUngueltig .ja .ja false = .nein := by decide
+example : wahlUngueltig .ja .ja true false = .ja := by decide
+example : wahlUngueltig .ja .ja false true = .ja := by decide
+example : wahlUngueltig .ja .nein true true = .nein := by decide
+example : wahlUngueltig .ja .offen true false = .offen := by decide
+example : wahlUngueltig .ja .ja false false = .nein := by decide
 
 /-- § 55 Abs 3: die Landesregierung ist mindestens eine Woche vor einer Sitzung schriftlich zu verständigen (7 Tage zurück). -/
 def verstaendigungRechtzeitig (sitzung verstaendigung : Datum) : Wertung := Ausflugsverkehr.vorherRechtzeitig sitzung 7 verstaendigung

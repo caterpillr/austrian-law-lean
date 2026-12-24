@@ -30,12 +30,13 @@ VwGH nach „SchischulG Tir 1995 §40“: 0 Treffer; LVwG Tirol: 1 Treffer (24. 
 * **LVwG Tirol LVwG-2024/24/2763-1, 7. 7. 2025 (`ECLI:AT:LVWGTI:2025:LVwG.2024.24.2763.1`):** Ein Antrag, Fortbildungen eines
   Universitäts-Sportinstituts und einer Bundessportakademie anzuerkennen, blieb erfolglos: »Eine sachliche Gleichwertigkeit der Fortbildungen von
   genannten Institutionen (USI und BSA), die nicht einer gesetzlichen Regelung oder einem staatlichen Aufsichts- bzw. Weisungsrecht unterliegen,
-  liegt nicht vor.« Die ordentliche Revision wurde zugelassen. Das ist keine Entscheidung eines Höchstgerichts.
+  liegt nicht vor.« Am Anfang der Erwägungen steht dagegen, maßgeblich sei allein die fachlich-inhaltliche Gleichwertigkeit und nicht eine
+  gesetzliche Grundlage; das Gericht nennt daneben auch inhaltliche Mängel. Die ordentliche Revision wurde zugelassen. Das ist keine Entscheidung eines Höchstgerichts.
 
 ## Befunde
 
-* **Wortlaut und Landesverwaltungsgericht** (`wortlaut_und_lvwg_verschieden`): Der Text nennt nur die Gleichwertigkeit; das Gericht verneint sie für
-  Veranstalter ohne gesetzliche Regelung oder Aufsicht.
+* **Wortlaut und Landesverwaltungsgericht** (`wortlaut_und_lvwg_verschieden`): Der Text nennt nur die Gleichwertigkeit; das Gericht verneinte sie
+  für zwei Veranstalter ohne gesetzliche Regelung oder Aufsicht, nennt aber zugleich allein den Inhalt als Maßstab.
 * **„Alle drei Jahre“ hat zwei Zählweisen** (`eingehalten`): Nach dem dritten Jahrestag, aber im dritten Kalenderjahr, ist das Ergebnis `offen`.
 
 ## Spannungen
@@ -49,7 +50,7 @@ VwGH nach „SchischulG Tir 1995 §40“: 0 Treffer; LVwG Tirol: 1 Treffer (24. 
 Fortbildungen von genannten Institutionen (USI und BSA), die nicht einer gesetzlichen Regelung oder einem staatlichen Aufsichts- bzw.
 Weisungsrecht unterliegen, liegt nicht vor.«
 
-**Modell:** `Auswaertige.anzuerkennen` folgt dem Wortlaut, `Auswaertige.anzuerkennenNachLvwG` der Lesart des Gerichts;
+**Modell:** `Auswaertige.anzuerkennen` folgt dem Wortlaut, `Auswaertige.anzuerkennenNachLvwG` der Lesart des Gerichts (bei ungeregeltem Veranstalter höchstens `offen`);
 `wortlaut_und_lvwg_verschieden` zeigt den Unterschied.
 
 ## Nicht modelliert
@@ -130,7 +131,8 @@ example : berechtigt .anwaerter = none := by decide
 
 /-- „alle `n` Jahre“: ist die Pflicht am Tag `stichtag` erfüllt, wenn zuletzt am Tag `letzte` teilgenommen wurde? Bis zum `n`-ten Jahrestag ja.
     Später im `n`-ten Kalenderjahr ist offen, ob „alle `n` Jahre“ rollierend ab der letzten Teilnahme oder nach Kalenderjahren zu zählen ist
-    (**Lesart**: beide werden gerechnet). Nach dem `n`-ten Kalenderjahr nein. -/
+    (**Lesart**: beide werden gerechnet). Nach dem `n`-ten Kalenderjahr nein. Eine Verhinderung nach Abs 3 ist nicht berücksichtigt
+    (`naechsteVeranstaltungGeschuldet`). -/
 def eingehalten (n : Nat) (letzte stichtag : Datum) : Wertung :=
   if Datum.le stichtag (letzte.plusJahre n) then .ja
   else if stichtag.jahr ≤ letzte.jahr + n then .offen
@@ -148,7 +150,7 @@ example : eingehalten 5 ⟨2022, 1, 10⟩ ⟨2026, 12, 24⟩ = .ja := by decide 
 example : eingehalten 3 ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ = .ja := by decide +kernel
 example : eingehalten 3 ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 
-/-- Am Tag der letzten Teilnahme selbst ist nichts versäumt, wenn das Datum des `n`-ten Jahrestags nicht davor liegt. -/
+/-- Das Ergebnis ist `ja` genau bis zum `n`-ten Jahrestag der letzten Teilnahme. -/
 theorem eingehalten_ja_gdw (n : Nat) (letzte stichtag : Datum) :
     eingehalten n letzte stichtag = .ja ↔ Datum.le stichtag (letzte.plusJahre n) = true := by
   unfold eingehalten
@@ -237,22 +239,22 @@ example : eingehaltenAm 3 ⟨2005, 1, 1⟩ ⟨2011, 12, 2⟩ = .nein := by decid
 
 /-! ## Die Lesart des Landesverwaltungsgerichts zu § 40 Abs 4 -/
 
-/-- LVwG Tirol LVwG-2024/24/2763-1 (7. 7. 2025): Veranstaltungen von Einrichtungen, die weder einer gesetzlichen Regelung noch einem
-    staatlichen Aufsichts- oder Weisungsrecht unterliegen, sind nicht gleichwertig. Die ordentliche Revision wurde zugelassen; eine Entscheidung
-    des Verwaltungsgerichtshofes dazu ist nicht bekannt. Der Wortlaut nennt nur die Gleichwertigkeit (`Auswaertige.anzuerkennen`); weicht die
-    Antwort ab, gibt diese Funktion die Lesart des Gerichts an. -/
+/-- LVwG Tirol LVwG-2024/24/2763-1 (7. 7. 2025): Das Gericht verneinte die Gleichwertigkeit von Veranstaltungen zweier Einrichtungen ohne
+    gesetzliche Regelung oder staatliche Aufsicht, stützte sich daneben auf inhaltliche Mängel und nennt am Anfang seiner Erwägungen selbst allein
+    die fachlich-inhaltliche Gleichwertigkeit als Maßstab. Ob die fehlende Regelung für sich genügt, bleibt damit unklar: Die Funktion gibt für
+    ungeregelte Veranstalter nie `ja`, sondern höchstens `offen`. Die ordentliche Revision wurde zugelassen. -/
 def Auswaertige.anzuerkennenNachLvwG (a : Auswaertige) (geregeltOderBeaufsichtigt : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool geregeltOderBeaufsichtigt) a.anzuerkennen
+  if geregeltOderBeaufsichtigt then a.anzuerkennen else Wertung.und .offen a.anzuerkennen
 
-/-- Ohne gesetzliche Regelung und Aufsicht über den Veranstalter wird nach dem Gericht nicht anerkannt, gleich wie die Inhalte beurteilt werden. -/
-theorem lvwg_ohne_regelung (a : Auswaertige) : a.anzuerkennenNachLvwG false = .nein := by
+/-- Ohne gesetzliche Regelung und Aufsicht über den Veranstalter ist die Anerkennung nach dieser Lesart nie festgestellt. -/
+theorem lvwg_ohne_regelung (a : Auswaertige) : a.anzuerkennenNachLvwG false ≠ .ja := by
   unfold Auswaertige.anzuerkennenNachLvwG
-  cases a.anzuerkennen <;> rfl
+  cases a.anzuerkennen <;> decide
 
 /-- Die beiden Antworten können auseinandergehen: inhaltlich gleichwertig, der Veranstalter aber ungeregelt. -/
 theorem wortlaut_und_lvwg_verschieden :
-    ∃ a : Auswaertige, a.anzuerkennen = .ja ∧ a.anzuerkennenNachLvwG false = .nein :=
-  ⟨{ teilgenommen := true, antrag := true, imKreisDesAbs3 := true, gleichwertig := .ja }, by decide, lvwg_ohne_regelung _⟩
+    ∃ a : Auswaertige, a.anzuerkennen = .ja ∧ a.anzuerkennenNachLvwG false = .offen :=
+  ⟨{ teilgenommen := true, antrag := true, imKreisDesAbs3 := true, gleichwertig := .ja }, by decide, by decide⟩
 
 example : ({ teilgenommen := true, antrag := true, imKreisDesAbs3 := true, gleichwertig := .ja } : Auswaertige).anzuerkennenNachLvwG true = .ja := by
   decide
