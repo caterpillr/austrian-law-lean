@@ -302,12 +302,16 @@ theorem auflage_schule_zu_kurz :
       auflageGesamt .ausschreibungstagMitgezaehlt ⟨2027, 5, 20⟩ ⟨2027, 6, 1⟩ [⟨2027, 6, 2⟩] = .nein := by
   decide +kernel
 
-/-- Vor dem 1. Jänner 2019 geben die Fristfunktionen `offen`, die Zusammensetzung `none`. -/
+/-- Vor dem 1. Jänner 2019 geben die Fristfunktionen `offen`, die Zusammensetzung `none`; am 1. Jänner 2019 rechnen sie. -/
 theorem stichtag_vor_2019 :
     mitgliederZahlZumDatum ⟨2018, 12, 31⟩ 12 = none ∧ mitgliederZahlZumDatum ⟨2019, 1, 1⟩ 12 = some true ∧
       ausschreibungRechtzeitig beispielWahltag ⟨2018, 12, 31⟩ = .offen ∧
       verstaendigungRechtzeitig beispielWahltag ⟨2018, 12, 31⟩ = .offen ∧
-      auflageAusreichend .ausschreibungstagMitgezaehlt ⟨2018, 12, 1⟩ ⟨2018, 12, 20⟩ = .offen := by
+      auflageAusreichend .ausschreibungstagMitgezaehlt ⟨2018, 12, 1⟩ ⟨2018, 12, 20⟩ = .offen ∧
+      ausschreibungRechtzeitig ⟨2019, 6, 6⟩ ⟨2019, 1, 1⟩ = .ja ∧
+      verstaendigungRechtzeitig ⟨2019, 6, 6⟩ ⟨2019, 1, 1⟩ = .ja ∧
+      auflageAusreichend .ausschreibungstagMitgezaehlt ⟨2019, 1, 1⟩ ⟨2019, 2, 1⟩ = .ja ∧
+      auflageAusreichend .ausschreibungstagMitgezaehlt ⟨2018, 12, 31⟩ ⟨2019, 2, 1⟩ = .offen := by
   decide +kernel
 
 /-! ## Funktionsende (§ 7 Abs 3 SchVG) -/
@@ -338,9 +342,11 @@ theorem nur_schulwechsel_ohne_bereichswechsel_endet_nicht (g : Funktionsende)
     (h : endetFunktion g = false) : g = .schulwechselOhneBereichswechsel := by
   cases g <;> simp_all [endetFunktion]
 
-/-- Beispiele: Rücktritt beendet die Funktion, ein Schulwechsel mit Wechsel des Zuständigkeitsbereichs ebenfalls. -/
+/-- Beispiele: Rücktritt beendet die Funktion, ein Schulwechsel mit Wechsel des Zuständigkeitsbereichs ebenfalls, ein Schulwechsel ohne
+    Bereichswechsel nicht. -/
 theorem beispiel_ruecktritt_und_wechsel :
-    endetFunktion .ruecktritt = true ∧ endetFunktion .schulwechselMitBereichswechsel = true := by
+    endetFunktion .ruecktritt = true ∧ endetFunktion .schulwechselMitBereichswechsel = true ∧
+      endetFunktion .schulwechselOhneBereichswechsel = false := by
   decide
 
 end AustrianLawLean.SchVG.Landesvertretung

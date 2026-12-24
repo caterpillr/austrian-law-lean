@@ -141,7 +141,7 @@ def hoechstdauerStichtag (beginn : Datum) (vorgesehen bisher : Nat) : Option Boo
 /-- Vor dem 1. März 1997 gibt es kein Ergebnis, danach das Ergebnis der Höchstdauer. -/
 theorem hoechstdauer_zum_datum :
     hoechstdauerStichtag ⟨1996, 12, 31⟩ 8 15 = none ∧ hoechstdauerStichtag ⟨1997, 3, 1⟩ 8 16 = some true ∧
-      hoechstdauerStichtag ⟨1997, 3, 1⟩ 0 16 = none := by
+      hoechstdauerStichtag ⟨1997, 3, 1⟩ 0 16 = none ∧ hoechstdauerStichtag ⟨1997, 2, 28⟩ 8 16 = none := by
   decide +kernel
 
 /-- Achtsemestrige Ausbildung (vier Jahre): das sechzehnte Semester ist noch im Rahmen, das siebzehnte nicht mehr. -/
@@ -210,7 +210,8 @@ theorem erneuteAufnahme_stichtage :
       erneuteAufnahmeStichtag ⟨2013, 1, 1⟩ ⟨2022, 10, 31⟩ .abschluss = none ∧
       erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2022, 11, 1⟩ .abschluss = some true ∧
       erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2023, 1, 2⟩ .abschluss = none ∧
-      erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ .abschluss = some true := by
+      erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2023, 1, 1⟩ .abschluss = some true ∧
+      erneuteAufnahmeStichtag ⟨2023, 1, 1⟩ ⟨2022, 10, 31⟩ .abschluss = none := by
   decide +kernel
 
 /-! ## Wiederholen (§ 28 Abs 1) -/
