@@ -80,7 +80,7 @@ von öffentlichen Verhandlungen aus und ist nicht übertragbar.
 * **§ 18, 22, 24, 25 Abs 1 und 2, 31:** neue Fassung nur bei Verfahren, die nach dem 30. Juni 2023 anhängig werden (§ 42 Abs 5 Z 3).
 * **§ 25 Abs 3** in der Fassung BGBl. I Nr. 77/2023 gilt für Verhandlungen ab dem 14. Juli 2023; maßgeblich ist allein § 42 Abs 6.
 * **Minderjährige:** § 40c Abs 4 ändert die Bestellung des zweiten Sachverständigen (auch auf Verlangen des Abteilungsleiters, tunlichst
-  Kinder- und Jugendpsychiatrie); es gibt `.paragraf40ff`.
+  Kinder- und Jugendpsychiatrie); es gibt `.paragraf40ff`, die Zahl rechnet `UbG.Minderjaehrige.mindestzahlSachverstaendigeMj`.
 * **‚Allgemein vorherrschende Krisensituation‘**, die ernstliche Gefährdung und die fehlende Abwendbarkeit sind Wertungen.
 
 ## Nicht modelliert

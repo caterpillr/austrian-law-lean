@@ -1,4 +1,7 @@
 import AustrianLawLean.UbG.Behandlung
+import AustrianLawLean.UbG.GefahrImVerzug
+import AustrianLawLean.UbG.MinderjaehrigeBehandlung
+import AustrianLawLean.UbG.Ueberpruefung
 import AustrianLawLean.UbG.Kontrolle
 import AustrianLawLean.UbG.Polizei
 import AustrianLawLean.UbG.Rechte
@@ -87,8 +90,7 @@ open UbG.Behandlung UbG.Geltung in
     unaufschiebbare Fälle (§ 37). Wenn Sie nicht entscheidungsfähig sind, braucht es die Zustimmung Ihrer gewählten oder gesetzlichen Vertretung;
     haben Sie keine, darf ohne Zustimmung behandelt werden, und die Patientenanwaltschaft wird verständigt (§ 36 Abs 3), sie ist aber nicht diese
     Vertretung. Sie können nach Belehrung verlangen, dass das Gericht vor der Behandlung entscheidet (§ 36a Abs 1 Z 3). Gerechnet ist der Fall ohne
-    Patientenverfügung: Eine verbindliche Ablehnung darin geht grundsätzlich vor. Für Minderjährige gelten eigene Regeln (§ 40d), hier nicht
-    gerechnet. Praktisch: Sagen Sie, wenn Sie nicht einverstanden sind, und wenden Sie sich an die Patientenanwaltschaft. Keine Rechtsauskunft.
+    Patientenverfügung: Eine verbindliche Ablehnung darin geht grundsätzlich vor. Für Minderjährige gelten eigene Regeln (§ 40d), siehe die Frage zum Kind. Praktisch: Sagen Sie, wenn Sie nicht einverstanden sind, und wenden Sie sich an die Patientenanwaltschaft. Keine Rechtsauskunft.
     Stand: 24. Dezember 2026. -/
 theorem frage_medikamente_nehmen :
     zustimmung neu (fall .ja .nein false) = .geprueft (.einwilligung .nein) ∧
@@ -96,6 +98,42 @@ theorem frage_medikamente_nehmen :
     zustimmung neu (fall .nein .nein false) = .geprueft .ohneMitVerstaendigung ∧
     gericht neu (fall .ja .nein false) ⟨false, .offen, true, false⟩ = .geprueft .ja ∧
     gericht neu (fall .nein .ja true) ⟨false, .offen, false, false⟩ = .geprueft .ja := by
+  decide
+
+/-! ## Unterbringung: Notfall, Kinder, nachträgliche Prüfung (§§ 37, 38a, 40d UbG) -/
+
+open UbG.GefahrImVerzug in
+/-- **Frage:** Darf man mich im Notfall ohne meine Einwilligung behandeln? **Antwort:** Ja, wenn das Warten auf Aufklärung, Einwilligung oder Gericht Ihr Leben gefährden, Ihre
+    Gesundheit schwer schädigen oder starke Schmerzen bedeuten würde (§ 37 UbG). Dann werden Sie und Ihre Vertretung nicht vorher gefragt; die Vertretung wird danach verständigt.
+    Hatten Sie schon klar abgelehnt und waren entscheidungsfähig, darf nach der Rechtsprechung zum früheren Recht trotzdem nicht behandelt werden (OGH 7 Ob 168/18h). Bei einer
+    Patientenverfügung ist das nicht entschieden. Praktisch: Sagen Sie, was Sie nicht wollen, und wenden Sie sich an die Patientenanwaltschaft. In einer akuten Krise: Rettung 144
+    oder Telefonseelsorge 142. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+theorem frage_notfall_behandlung :
+    gefahrImVerzug ⟨.ja, .nein, .nein, .ja⟩ = .ja ∧ gefahrImVerzug ⟨.nein, .nein, .ja, .ja⟩ = .ja ∧
+    gefahrImVerzug ⟨.ja, .nein, .nein, .nein⟩ = .nein ∧
+    gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .nein .patient = .nein ∧ gegenWeigerung ⟨.ja, .nein, .nein, .ja⟩ .nein .patientenverfuegung = .offen := by
+  decide
+
+open UbG.MinderjaehrigeBehandlung UbG.Geltung in
+/-- **Frage:** Mein Kind ist 15 und in der Psychiatrie. Wer entscheidet über die Behandlung? **Antwort:** Kann Ihr Kind die Sache verstehen (bei 14 und älter wird das im Zweifel
+    angenommen), entscheidet es selbst. Bei einem schweren Eingriff muss Ihr Kind schriftlich einwilligen und Sie als Erziehungsberechtigte schriftlich zustimmen (§ 40d Abs 1 UbG). Kann es das nicht,
+    entscheiden Sie (Abs 2). Vor der Behandlung kann das Gericht angerufen werden: von Ihrem Kind (nach Belehrung), von der Vertretung oder der Abteilungsleitung (Abs 3). Im Notfall gilt § 37.
+    Praktisch: Fragen Sie nach der Patientenanwaltschaft. Hilfe für Kinder und Jugendliche: Rat auf Draht 147; in einer akuten Krise Rettung 144. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+theorem frage_kind_behandlung :
+    zustimmung40d neu 15 .offen .nein .nein = .geprueft (some (.braucht ⟨some .formfrei, none⟩)) ∧
+    zustimmung40d neu 15 .ja .ja .nein = .geprueft (some (.braucht ⟨some .schriftlich, some .schriftlich⟩)) ∧
+    zustimmung40d neu 15 .nein .nein .nein = .geprueft (some (.braucht ⟨none, some .formfrei⟩)) ∧
+    gerichtAbs3 neu ⟨2024, 1, 8⟩ 15 true true false false .nein = .geprueft (some .ja) := by
+  decide
+
+open UbG.Ueberpruefung UbG.Geltung in
+/-- **Frage:** Die Unterbringung ist vorbei. Kann ich noch prüfen lassen, ob sie erlaubt war? **Antwort:** Ja, wenn seit dem Ende nicht mehr als drei Jahre vergangen sind: Sie oder Ihre
+    Vertretung können beim Bezirksgericht einen Antrag stellen (§ 38a Abs 1 UbG), auch zu Beschränkungen und Behandlungen. Das gilt für Verfahren, die nach dem 30. Juni 2023 begonnen haben.
+    Beispiel: Endet die Unterbringung am 1. März 2024, ist der Antrag bis 1. März 2027 möglich. Praktisch: Die Patientenanwaltschaft hilft beim Antrag. Wenn Sie wieder in einer Krise sind:
+    Telefonseelsorge 142 oder Rettung 144. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+theorem frage_nachtraegliche_pruefung :
+    nachpruefung neu ⟨.patient, some ⟨2024, 3, 1⟩, none, false, ⟨2027, 3, 1⟩⟩ = .geprueft .zuEntscheiden ∧
+    nachpruefung neu ⟨.patient, some ⟨2024, 3, 1⟩, none, false, ⟨2027, 3, 2⟩⟩ = .geprueft .keinePflicht := by
   decide
 
 /-! ## Heimaufenthalt: Freiheitsbeschränkung -/
