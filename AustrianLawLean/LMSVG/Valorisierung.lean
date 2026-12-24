@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Rundung
 
 /-!
 # Valorisierung der Gebühren für Kontrollen (§ 62 Abs 2, § 64 Abs 4 und 6, § 66 Abs 2 LMSVG)
@@ -94,8 +95,8 @@ def rundungseinheitCent : Fassung → Nat
   | .bis2026 => 10
   | .ab2027 => 1
 
-/-- Kaufmännisch runden: `n / d` (in Cent) auf ein Vielfaches von `u` Cent, ab der Hälfte auf. Die Berechnung `u * ((2 * n + u * d) / (2 * u * d))` ist die ganzzahlige Form von `u * ⌊n / (u * d) + 1/2⌋`. -/
-def rundeKaufmaennisch (n d u : Nat) : Nat := u * ((2 * n + u * d) / (2 * u * d))
+-- Die Rundung steht in `Grundlagen/Rundung.lean` (auch für die Tiroler Indexregel).
+export AustrianLawLean.Grundlagen (rundeKaufmaennisch)
 
 /-- Der Stand einer Gebühr: der kundgemachte Betrag und der Indexstand (Zehntel), der die Basis der nächsten Valorisierung bildet. -/
 structure Stand where

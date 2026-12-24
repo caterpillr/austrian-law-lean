@@ -105,6 +105,9 @@ Entschädigungen oder Zinsen.“
   (`offen_nur_bei_beiden_maengeln`, `zusammentreffen_offen`). Eine Entscheidung dazu fand sich nicht (Abfragen siehe
   `TNG/Begriffe.lean`, Abschnitt Rechtsprechung).
 
+* **Vertragsdokument fehlt (Issue #833):** `Fristlage.dokument` setzt einen Erhalt voraus. Den Stand, solange das
+  Dokument nicht ausgehändigt ist, rechnet `TNG/OhneDokument.lean` (zwei Lesarten, ErläutRV 1028 BlgNR XXIV. GP).
+
 ## Rechtsprechung
 
 Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben keine Entscheidung, die Normabfrage „TNG“

@@ -682,6 +682,8 @@ import AustrianLawLean.BRPG.WiederholungAllaussagen
 import AustrianLawLean.BRPG.Zugang
 import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.BSchEG.Hoehe
+import AustrianLawLean.BSG.Spende
+import AustrianLawLean.BSG.Strafen
 import AustrianLawLean.BSpG.Begriffe
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Zinsen
@@ -1663,6 +1665,7 @@ import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
 import AustrianLawLean.Fragen.InsolvenzForderungenAntrag
+import AustrianLawLean.Fragen.InsolvenzVerteilung
 import AustrianLawLean.Fragen.InsolvenzVertraegeAnfechtung
 import AustrianLawLean.Fragen.InsolvenzVerwalterKosten
 import AustrianLawLean.Fragen.InsolvenzWirkungen
@@ -1702,6 +1705,7 @@ import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
+import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
@@ -1851,6 +1855,7 @@ import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tilgung
+import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.Umgruendung
@@ -2163,7 +2168,9 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.Grundlagen.Pruefabstand
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
+import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.Grundlagen.Sammlungsrecht
+import AustrianLawLean.Grundlagen.Strafenfenster
 import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Grundlagen.Uhrzeit
@@ -2211,6 +2218,8 @@ import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
+import AustrianLawLean.GSG.Spende
+import AustrianLawLean.GSG.Strafen
 import AustrianLawLean.GSpG.Abgabenschuld
 import AustrianLawLean.GSpG.Begriffe
 import AustrianLawLean.GSpG.Gluecksspielabgabe
@@ -2292,6 +2301,7 @@ import AustrianLawLean.IO.AussonderungSondermasse
 import AustrianLawLean.IO.Bekanntmachung
 import AustrianLawLean.IO.BestandArbeitsvertrag
 import AustrianLawLean.IO.Entlohnung
+import AustrianLawLean.IO.Entlohnungsverfahren
 import AustrianLawLean.IO.Eroeffnungsantrag
 import AustrianLawLean.IO.ForderungenMitverpflichtete
 import AustrianLawLean.IO.Forderungsanmeldung
@@ -2306,14 +2316,22 @@ import AustrianLawLean.IO.Inventar
 import AustrianLawLean.IO.Kostendeckung
 import AustrianLawLean.IO.KostenvorschussOrgane
 import AustrianLawLean.IO.Masseforderungen
+import AustrianLawLean.IO.Masseunzulaenglichkeit
+import AustrianLawLean.IO.Pfandverwertung
 import AustrianLawLean.IO.Pruefungsprozess
+import AustrianLawLean.IO.Rechnungslegung
 import AustrianLawLean.IO.RechtsstreitVerjaehrung
 import AustrianLawLean.IO.Sanierung
+import AustrianLawLean.IO.Schlussverteilung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IO.Sicherung
+import AustrianLawLean.IO.Unternehmensfortfuehrung
+import AustrianLawLean.IO.Verfahrensaufhebung
+import AustrianLawLean.IO.Verteilung
 import AustrianLawLean.IO.Vertragserfuellung
 import AustrianLawLean.IO.Verwalterbestellung
 import AustrianLawLean.IO.Verwalterpflichten
+import AustrianLawLean.IO.Verwertungsgeschaefte
 import AustrianLawLean.IO.WirkungEroeffnung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
@@ -2554,6 +2572,7 @@ import AustrianLawLean.LandesAbg.JagdFischerei
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
 import AustrianLawLean.LandesAbg.Naturabgaben
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
+import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.Umlagen
@@ -3542,6 +3561,7 @@ import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
+import AustrianLawLean.TNG.OhneDokument
 import AustrianLawLean.TNG.Ruecktritt
 import AustrianLawLean.TNG.Zahlung
 import AustrianLawLean.TNRSG.Jugendliche

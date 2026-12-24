@@ -26,6 +26,8 @@ am 5. Juli 2027.
   § 13 (265 m³, 5,50 m) und die Abstände sind eingehalten. Dazu scheitert die Terrasse am Drittel (unten).
 * **Der Balkon zählt zum Teil (§ 12 Abs 5, `variante_passt`):** Verkleinert die Eigentümerin das Haus auf 44 m², kommen vom Balkon nur die
   20 cm über 1,20 m dazu, mal 5 m Länge: 1 m². Die bebaute Fläche ist dann genau 45 m². Mit 1 cm² mehr Haus wäre sie zu groß.
+  Zum Vergleich (nicht das Ergebnis des Modells): Zählte der ganze Balkon (7 m²), wären es 51 m²
+  (`variante_haengt_an_lesart`, Issue #1058).
 * **Die Terrasse scheitert an beiden Grenzen des § 16, am Drittel deutlicher (`variante_passt`, `terrasse`):** Nach § 16 Abs 2
   darf die Terrasse zwei Drittel der bebauten Fläche des Hauses haben, beim 44-m²-Haus 29,3333 m²; 30 m² sind zu viel
   (Lesart: Bezug ist die Fläche des Hauses selbst, ohne den zugerechneten Balkon; mit 45 m² wären 30 m² genau zulässig, am
@@ -33,7 +35,8 @@ am 5. Juli 2027.
   des Gartens (120 m²) müssen gärtnerisch ausgestaltet sein. Neben 44 m² Haus bleiben dafür nur 16 m² Terrasse (Lesart: Haus
   und Terrasse sind nicht gärtnerisch ausgestaltet, der übrige Garten schon; der Balkon liegt über dem Garten und zählt hier
   nicht).
-* **Mit 44 m² Haus und 16 m² Terrasse ist keine modellierte Grenze verletzt (`variante_passt`):** Zulässig ist das Haus damit noch
+* **Mit 44 m² Haus und 16 m² Terrasse ist keine modellierte Grenze verletzt (`variante_passt`):** Zulässig ist das Haus damit
+  noch
   nicht „jedenfalls“: Ob das Äußere den Charakter des Gebiets wahrt (§ 15 Abs 1) und was das Modell sonst nicht prüft, ist
   eine Wertung; offen bleibt das Ergebnis offen, nach dem VwGH (3. 5. 2011, 2009/05/0012) ist der Bau bei einem Widerspruch zu
   § 15 unzulässig.
@@ -98,6 +101,34 @@ theorem variante_passt :
     maengel garten (vorhaben (quadratmeter 44 + 1) (quadratmeter 16)) = [.bebauteFlaeche, .gaertnerischeFlaeche] ∧
     zulaessigkeit garten (vorhaben (quadratmeter 44) (quadratmeter 16)) .offen = .offen ∧
     zulaessigkeit garten (vorhaben (quadratmeter 44) (quadratmeter 16)) .ja = .ja := by
+  decide
+
+/-- **Vergleich zum Balkon** (§ 12 Abs 5, Issue #1058), für jede Hausfläche `h` und Terrasse `t`: Auch wenn der ganze
+    Balkon zählte, passte die Fläche bis 38 m²; darüber bis einschließlich 44 m² gehen die Rechenwege verschieden aus (nach
+    der Rechnung des Modells passt sie); über 44 m² passt sie nach keinem. -/
+theorem variante_haengt_an_lesart (h t : Nat) :
+    (flaecheBeideLesarten garten (vorhaben h t) = .ja ↔ h ≤ quadratmeter 38) ∧
+    (flaecheBeideLesarten garten (vorhaben h t) = .offen ↔ quadratmeter 38 < h ∧ h ≤ quadratmeter 44) ∧
+    (flaecheBeideLesarten garten (vorhaben h t) = .nein ↔ quadratmeter 44 < h) := by
+  have hs : bebauteFlaecheNach .streifen (vorhaben h t) = h + 10000 := rfl
+  have hg : bebauteFlaecheNach .ganzerBauteil (vorhaben h t) = h + 70000 := rfl
+  have hz : zulaessigeFlaeche garten = 450000 := by decide
+  have e : ∀ b, flaecheEingehalten garten b = decide (b ≤ 450000) := fun b => by
+    rw [Bool.eq_iff_iff, flaeche_zulaessig_gdw, hz, decide_eq_true_eq]
+  simp only [flaecheBeideLesarten, hs, hg, e, quadratmeter, decide_eq_true_eq]
+  by_cases h1 : h + 70000 ≤ 450000
+  · simp only [ite_eq_left h1, reduceCtorEq, true_iff, false_iff]; omega
+  · by_cases h2 : h + 10000 ≤ 450000
+    · simp only [ite_eq_right h1, ite_eq_left h2, reduceCtorEq, true_iff, false_iff]; omega
+    · simp only [ite_eq_right h1, ite_eq_right h2, reduceCtorEq, true_iff, false_iff]; omega
+
+/-- **Beispiel** zum Vergleich: Mit 44 m² Haus wären es mit dem ganzen Balkon 51 m²; 38 m² passen auf beiden Wegen, bei
+    1 cm² mehr gehen sie auseinander, 44 m² und 1 cm² passt auf keinem. -/
+example :
+    bebauteFlaecheNach .ganzerBauteil (vorhaben (quadratmeter 44) (quadratmeter 16)) = quadratmeter 51 ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 38) (quadratmeter 16)) = .ja ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 38 + 1) (quadratmeter 16)) = .offen ∧
+    flaecheBeideLesarten garten (vorhaben (quadratmeter 44 + 1) (quadratmeter 16)) = .nein := by
   decide
 
 /-- Terrasse neben dem 44-m²-Haus: 30 m² verletzen § 16 Abs 2 (höchstens 29,3333 m²; mit 45 m² als Bezug wären sie genau
