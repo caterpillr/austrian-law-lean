@@ -19,13 +19,21 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 23 2/33, § 24 2/7, § 25 10/101; VwGH: § 23 0/2, § 25 2/42; VfGH: § 23 0/0, § 25 0/6; je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet.
 
 * **OGH RS0115880** (zur KO): In Bestand genommen ist eine Sache erst, »wenn dem Bestandnehmer das Bestandobjekt bereits überlassen wurde«; davor gilt § 21.
-* **OGH RS0064141** (zur KO): Der Verwalter soll »zum frühestmöglichen Zeitpunkt beenden können«, je nachdem, ob das Ende nach Gesetz oder nach Vereinbarung früher liegt. **RS0116579** (zur KO, 6 Ob 65/02f): Er hat »nur die gesetzlichen Kündigungsfristen, nicht aber auch die im Gesetz vorgesehenen Kündigungstermine einzuhalten«. Anders **RS0064151** (zur KO, 5 Ob 549/89): Die Regel für Arbeitsverhältnisse »kann« auf Mieten »nicht ohne weiteres übertragen werden«. 3 Ob 67/03d nennt das eine »Judikaturdivergenz« und lässt sie offen.
-* **OGH RS0032080** (zur KO): Das Kündigungsrecht »ist durch vor Konkurseröffnung geschlossene Vereinbarungen nicht beschränkbar«. **RS0134783** (9 Ob 70/23v, zu § 23 IO): Der Schaden tritt schon mit der Umwandlung in einen Ersatzanspruch ein. **RS0118424** (zur KO): Bis das Gericht die Wohnung nach § 5 Abs 4 überlässt, kann der Verwalter kündigen.
-* **RS0020908** (zur KO) nennt auch ein Kündigungsrecht des Vermieters; das ist mit dem IRÄG 2010 entfallen (siehe Materialien).
-* **OGH RS0064423** (zur KO, zuletzt 17 Ob 18/25h zur IO): Der Verwalter kann vom Mietvertrag des Schuldners als Vermieter nicht »durch jederzeitigen Rücktritt« nach § 21 loskommen. **RS0119264** (zur KO, 2 Ob 123/04h): Die Regel über die Vorauszahlung ist »im Anwendungsbereich des MRG-Kündigungsschutzes unanwendbar«; die Vorauszahlung wirkt dann ganz.
+* **OGH RS0064141** (zur KO): Der Verwalter soll »zum frühestmöglichen Zeitpunkt beenden können«, je nachdem, ob das Ende nach Gesetz oder nach Vereinbarung früher liegt.
+* **OGH RS0116579** (zur KO, 6 Ob 65/02f): Er hat »nur die gesetzlichen Kündigungsfristen, nicht aber auch die im Gesetz vorgesehenen Kündigungstermine einzuhalten«.
+* **OGH RS0064151** (Gegenansicht, zur KO, 5 Ob 549/89): Die Regel für Arbeitsverhältnisse »kann« auf Mieten »nicht ohne weiteres übertragen werden«.
+* **OGH 3 Ob 67/03d** (zur KO) nennt das eine »Judikaturdivergenz« und lässt sie offen.
+* **OGH RS0032080** (zur KO): Das Kündigungsrecht »ist durch vor Konkurseröffnung geschlossene Vereinbarungen nicht beschränkbar«.
+* **OGH RS0134783** (9 Ob 70/23v, zu § 23 IO): Der Schaden tritt schon mit der Umwandlung in einen Ersatzanspruch ein.
+* **OGH RS0118424** (zur KO): Bis das Gericht die Wohnung nach § 5 Abs 4 überlässt, kann der Verwalter kündigen.
+* **OGH RS0020908** (zur KO) nennt auch ein Kündigungsrecht des Vermieters; das ist mit dem IRÄG 2010 entfallen (siehe Materialien).
+* **OGH RS0064423** (zur KO, zuletzt 17 Ob 18/25h zur IO): Der Verwalter kann vom Mietvertrag des Schuldners als Vermieter nicht »durch jederzeitigen Rücktritt« nach § 21 loskommen.
+* **OGH RS0119264** (zur KO, 2 Ob 123/04h): Die Regel über die Vorauszahlung ist »im Anwendungsbereich des MRG-Kündigungsschutzes unanwendbar«; die Vorauszahlung wirkt dann ganz.
 * **OGH RS0118883** (zur KO, 8 ObS 5/04z): Die Frist beginnt erst, wenn der Beschluss über die Fortführung »tatsächlich ergeht«.
-* **OGH RS0119684** und **RS0120259** (zur KO, zuletzt 2025): Der ausgetretene Arbeitnehmer bekommt Kündigungsentschädigung bis zu dem Tag, an dem das Arbeitsverhältnis durch »ordnungsgemäße Kündigung« geendet hätte, mit der vereinbarten längeren Frist und dem Termin. **RS0134935** (8 ObS 5/23b): Für die Dauer der Dienstzeit zählt »der letztmögliche Kündigungszeitpunkt«.
-* **OGH RS0021734** (zur KO, zuletzt 2025): § 25 gilt auch für den freien Dienstvertrag. **RS0128505**: Verliert die Masse das Fortbetriebsrecht am Gewerbe, endet das Arbeitsverhältnis von selbst.
+* **OGH RS0119684** und **RS0120259** (zur KO, zuletzt 2025): Der ausgetretene Arbeitnehmer bekommt Kündigungsentschädigung bis zu dem Tag, an dem das Arbeitsverhältnis durch »ordnungsgemäße Kündigung« geendet hätte, mit der vereinbarten längeren Frist und dem Termin.
+* **OGH RS0134935** (8 ObS 5/23b): Für die Dauer der Dienstzeit zählt »der letztmögliche Kündigungszeitpunkt«.
+* **OGH RS0021734** (zur KO, zuletzt 2025): § 25 gilt auch für den freien Dienstvertrag.
+* **OGH RS0128505**: Verliert die Masse das Fortbetriebsrecht am Gewerbe, endet das Arbeitsverhältnis von selbst.
 * **VfGH G 15/93** (zur KO): Eine Regelung, die dem gekündigten Arbeitnehmer den Schadenersatz versagt, war verfassungswidrig; seither gibt es Abs 2.
 
 **Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP zu § 23: Es ‚besteht keine Rechtfertigung dafür, dass auch dem Bestandgeber ein besonderes Kündigungsrecht eingeräumt ist‘. Zu § 25: Bei Eigenverwaltung treffen die Arbeitgeberpflichten ‚im Regelfall den Schuldner‘. Offene Löhne aus der Zeit nach der Eröffnung sind Masseforderungen und ‚durch Ansprüche auf Insolvenz-Entgelt nach dem IESG gesichert‘.

@@ -16,14 +16,20 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 31 10/221, § 33 0/6, § 35 0/5, § 36 0/6, §§ 36a und 36b keine; VwGH: § 31 0/16; VfGH: § 31 2/0; je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet.
 
-* **OGH RS0126559** (zu § 66 KO, zuletzt 2026): Zahlungsunfähig ist, wer »mehr als 5 % aller fälligen Schulden nicht begleichen kann«. **RS0126561**: Eine bloße Zahlungsstockung dauert in der Regel höchstens drei Monate. **RS0064788** (zur KO, zuletzt 2026): Auch »die verschuldete Unkenntnis der Überschuldung« reicht; dazu § 67 Abs 2.
-* **OGH RS0064726** (zur KO, zuletzt 2022): »"Zug-um-Zug-Geschäfte" sind nicht nach § 31 Abs 1 Z 2 KO anfechtbar«. **RS0111466**: ebenso nicht als Zahlung an nahe Angehörige.
+* **OGH RS0126559** (zu § 66 KO, zuletzt 2026): Zahlungsunfähig ist, wer »mehr als 5 % aller fälligen Schulden nicht begleichen kann«.
+* **OGH RS0126561** (zur KO): Eine bloße Zahlungsstockung dauert in der Regel höchstens drei Monate.
+* **OGH RS0064788** (zur KO, zuletzt 2026): Auch »die verschuldete Unkenntnis der Überschuldung« reicht; dazu § 67 Abs 2.
+* **OGH RS0064726** (zur KO, zuletzt 2022): »"Zug-um-Zug-Geschäfte" sind nicht nach § 31 Abs 1 Z 2 KO anfechtbar«.
+* **OGH RS0111466** (zur KO): Zug-um-Zug-Geschäfte sind auch nicht als Zahlung an nahe Angehörige (§ 31 Abs 1 Z 1) anfechtbar.
 * **OGH RS0111461** und **RS0117945** (zur KO, 17 Ob 5/24w zur IO): Bei einem laufenden Kontokredit geht die Anfechtung nur bis zu dem Betrag, um den der Schuldenstand bei der Eröffnung unter dem Höchststand in der kritischen Zeit liegt.
 * **OGH RS0112654** (zur KO, zuletzt 2022): Eine Zahlung auf Grund eines gepfändeten Anspruchs kann nach § 31 Abs 1 Z 2 anfechtbar sein, auch wenn § 30 Abs 1 Z 1 ausscheidet.
 * **VfGH G 257/2023** (zu § 31 Abs 1 Z 2 IO): Antrag auf Aufhebung abgelehnt; die Regelung überschreitet den »rechtspolitischen Gestaltungsspielraum nicht«.
-* **OGH RS0113858** und **RS0113857** (zur KO, 4 Ob 123/00t): § 33 Abs 2 soll verhindern, dass jemand »in Kenntnis der Krise das Risiko der Insolvenz des Wechselschuldners auf einen anderen ablädt«; es zählt die Kenntnis beim Weitergeben des Wechsels.
+* **OGH RS0113858** (zur KO, 4 Ob 123/00t): § 33 Abs 2 soll verhindern, dass jemand »in Kenntnis der Krise das Risiko der Insolvenz des Wechselschuldners auf einen anderen ablädt«.
+* **OGH RS0113857** (zur KO, 4 Ob 123/00t): Es zählt die Kenntnis beim Weitergeben des Wechsels.
 * **OGH RS0050276** (zur KO): Der Verwalter hat die Wahl, ob er den Anspruch, »den Erwerb des Exekutionstitels« oder die Exekutionshandlung anficht.
-* **OGH RS0083044** (zur KO, 1995): Dass der Schuldner keinen Insolvenzantrag stellt, »kann unter die Bestimmung des § 36 KO« nicht fallen. **RS0113244** (zur KO, 2000) sagt dagegen: »Ein weiterer möglicher Anfechtungstatbestand könnte in einer unterlassenen Antragstellung auf Konkurseröffnung liegen«. **RS0050284** (zur KO): »Eine Unterlassung wird so lange begangen, als man die unterlassene Handlung vornehmen könnte.«
+* **OGH RS0083044** (zur KO, 1995): Dass der Schuldner keinen Insolvenzantrag stellt, »kann unter die Bestimmung des § 36 KO« nicht fallen.
+* **OGH RS0113244** (zur KO, 2000) sagt dagegen: »Ein weiterer möglicher Anfechtungstatbestand könnte in einer unterlassenen Antragstellung auf Konkurseröffnung liegen«.
+* **OGH RS0050284** (zur KO): »Eine Unterlassung wird so lange begangen, als man die unterlassene Handlung vornehmen könnte.«
 
 **Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP zu § 31: Für die Vorhersehbarkeit ist der ‚Zeitpunkt des Geschäftsabschlusses maßgebend‘. Es soll verhindert werden, ‚dass ein ex ante tauglich erscheinendes Sanierungskonzept später ex post anders beurteilt wird‘. Die Untauglichkeit ‚muss auf der Hand liegen‘.
 

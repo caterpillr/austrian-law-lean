@@ -16,15 +16,27 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 37 1/17, § 38 2/10, § 39 4/35, § 40 0/0, § 41 1/6, § 42 2/2, § 43 12/42; VwGH: § 39 5/0, § 43 3/0; VfGH: §§ 39 und 43 0/0; je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet.
 
-* **OGH RS0112593** (zur KO, zuletzt 2023): § 37 gibt dem Verwalter das »Anfechtungsmonopol« und bindet alle Gläubiger »an jede Art der Ausübung oder Nichtausübung«. **RS0107601** (zur KO, 17 Ob 5/23v zur IO): Das gilt auch im Schuldenregulierungsverfahren, wenn ein Verwalter bestellt ist; ohne Verwalter ficht jeder Insolvenzgläubiger an (§ 189).
-* **OGH RS0134427** (17 Ob 5/23v): Der Eintritt in den Prozess eines Gläubigers »kann auch noch nach Ablauf der Einjahresfrist des § 43 Abs 2 IO erfolgen«. **RS0122149** (zur KO): Absonderungsgläubiger »können einzelanfechten«.
-* **OGH RS0064554** (zur KO): Gegner ist, »zu dessen Gunsten die angefochtene Rechtshandlung vorgenommen wurde und der aus ihr einen Vorteil erlangt hat«. **RS0064549** (zur KO): Wer die Sache weitergibt, haftet neben dem Nachfolger weiter.
-* **OGH RS0050372** (zur KO, zuletzt 2024): Ziel ist der Zustand, »in dem sich die Masse befände, wenn die anfechtbare Rechtshandlung nicht vorgenommen worden wäre«. **RS0064614** (zur KO): Für den Wert zählt der »Zeitpunkt der erfolgreichen Anfechtung«. **VwGH Ra 2018/15/0060** folgt dem: Was auch beim Schuldner an Wert verloren gegangen wäre, mindert den Ersatz.
-* **OGH RS0050381** (zur KO): Gutgläubig ist, wer weder von Benachteiligungs- oder Begünstigungsabsicht noch von Zahlungsunfähigkeit oder Antrag »Kenntnis hatte oder haben musste«. **RS0018841** (zur KO): Wurde das Geschenk gutgläubig verbraucht, ist »eine Bereicherung nicht mehr vorhanden«.
-* **OGH RS0064616** (zur KO): Der Anspruch auf die Gegenleistung ist eine Masseforderung. Ein Zurückbehaltungsrecht gibt er nicht, gleichartige Leistungen werden verrechnet. **RS0033772** (zur KO, zuletzt 2025): Mit einer Masseforderung kann der Gegner »ohne jede Einschränkung aufrechnen«. **RS0122030** (zur KO): Auch eine Forderung, die keine Insolvenzforderung sein kann (dort: Geldstrafe), lebt wieder auf.
+* **OGH RS0112593** (zur KO, zuletzt 2023): § 37 gibt dem Verwalter das »Anfechtungsmonopol« und bindet alle Gläubiger »an jede Art der Ausübung oder Nichtausübung«.
+* **OGH RS0107601** (zur KO, 17 Ob 5/23v zur IO): Das gilt auch im Schuldenregulierungsverfahren, wenn ein Verwalter bestellt ist; ohne Verwalter ficht jeder Insolvenzgläubiger an (§ 189).
+* **OGH RS0134427** (17 Ob 5/23v): Der Eintritt in den Prozess eines Gläubigers »kann auch noch nach Ablauf der Einjahresfrist des § 43 Abs 2 IO erfolgen«.
+* **OGH RS0122149** (zur KO): Absonderungsgläubiger »können einzelanfechten«.
+* **OGH RS0064554** (zur KO): Gegner ist, »zu dessen Gunsten die angefochtene Rechtshandlung vorgenommen wurde und der aus ihr einen Vorteil erlangt hat«.
+* **OGH RS0064549** (zur KO): Wer die Sache weitergibt, haftet neben dem Nachfolger weiter.
+* **OGH RS0050372** (zur KO, zuletzt 2024): Ziel ist der Zustand, »in dem sich die Masse befände, wenn die anfechtbare Rechtshandlung nicht vorgenommen worden wäre«.
+* **OGH RS0064614** (zur KO): Für den Wert zählt der »Zeitpunkt der erfolgreichen Anfechtung«.
+* **VwGH Ra 2018/15/0060** (zu § 39 IO): Was auch beim Schuldner an Wert verloren gegangen wäre, mindert den Ersatz.
+* **OGH RS0050381** (zur KO): Gutgläubig ist, wer weder von Benachteiligungs- oder Begünstigungsabsicht noch von Zahlungsunfähigkeit oder Antrag »Kenntnis hatte oder haben musste«.
+* **OGH RS0018841** (zur KO): Wurde das Geschenk gutgläubig verbraucht, ist »eine Bereicherung nicht mehr vorhanden«.
+* **OGH RS0064616** (zur KO): Der Anspruch auf die Gegenleistung ist eine Masseforderung. Ein Zurückbehaltungsrecht gibt er nicht, gleichartige Leistungen werden verrechnet.
+* **OGH RS0033772** (zur KO, zuletzt 2025): Mit einer Masseforderung kann der Gegner »ohne jede Einschränkung aufrechnen«.
+* **OGH RS0122030** (zur KO): Auch eine Forderung, die keine Insolvenzforderung sein kann (dort: Geldstrafe), lebt wieder auf.
 * **OGH RS0032229** (zur KO, zuletzt 2019): »Das Wiederaufleben der Hauptschuld« nach der Anfechtung einer Zahlung betrifft auch die Haftung des Bürgen.
-* **OGH RS0064691** (zur KO, zuletzt 2025): »Bei der Berechnung ist der Tag der Konkurseröffnung nicht mitzuzählen«. **RS0064658** (zur KO, zuletzt 2026): Der Ablauf ist »von Amts wegen zu beachten«. **RS0034507** (zur KO): Die Regel über die Unterbrechung der Verjährung (§ 1497 ABGB) gilt entsprechend; ebenso VwGH Ra 2018/15/0060, auch für die Hemmung.
-* **OGH RS0064680** (zur KO, zuletzt 2025): Die Einrede ist »an die einjährige Frist« nicht gebunden. **RS0131337** (3 Ob 14/17f): Für den Widerspruch bei der Verteilung gilt die Frist. **RS0135523** (17 Ob 12/25a): Der Ablauf trifft nur das Recht »der jeweiligen Masse«; in einem späteren Verfahren läuft eine neue Frist.
+* **OGH RS0064691** (zur KO, zuletzt 2025): »Bei der Berechnung ist der Tag der Konkurseröffnung nicht mitzuzählen«.
+* **OGH RS0064658** (zur KO, zuletzt 2026): Der Ablauf ist »von Amts wegen zu beachten«.
+* **OGH RS0034507** (zur KO): Die Regel über die Unterbrechung der Verjährung (§ 1497 ABGB) gilt entsprechend; ebenso VwGH Ra 2018/15/0060, auch für die Hemmung.
+* **OGH RS0064680** (zur KO, zuletzt 2025): Die Einrede ist »an die einjährige Frist« nicht gebunden.
+* **OGH RS0131337** (3 Ob 14/17f): Für den Widerspruch bei der Verteilung gilt die Frist.
+* **OGH RS0135523** (17 Ob 12/25a): Der Ablauf trifft nur das Recht »der jeweiligen Masse«; in einem späteren Verfahren läuft eine neue Frist.
 * **OGH RS0050390** (zur KO): Die Anmerkung der Klage im Grundbuch gibt keinen Rang, sie soll nur »den guten Glauben der Person ausschließen«, die danach erwirbt.
 * **VwGH Ra 2022/08/0166** (zu §§ 27, 41): Nach der Anfechtung lebt die Beitragsforderung wieder auf und ist »als Insolvenzforderung geltend zu machen«.
 

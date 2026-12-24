@@ -17,14 +17,25 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 27 10/74, § 28 16/75, § 29 8/51, § 30 5/207, § 32 1/9, § 34 0/2; VwGH: § 27 18/20, § 28 2/19, § 30 0/23; VfGH: § 27 0/2, §§ 28 und 30 0/0; je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet.
 
-* **OGH RS0064333** (zur KO, zuletzt 2024): Allen Anfechtungsgründen liegt »zum Teil unausgesprochen das Erfordernis der Gläubigerbenachteiligung zugrunde«. **RS0064354** (zur KO): Die Anfechtung muss »befriedigungstauglich« sein, also die Aussichten der Gläubiger verbessern können. Beides muss der Kläger beweisen (RS0050751).
+* **OGH RS0064333** (zur KO, zuletzt 2024): Allen Anfechtungsgründen liegt »zum Teil unausgesprochen das Erfordernis der Gläubigerbenachteiligung zugrunde«.
+* **OGH RS0064354** (zur KO): Die Anfechtung muss »befriedigungstauglich« sein, also die Aussichten der Gläubiger verbessern können. Beides muss der Kläger beweisen (RS0050751).
 * **OGH RS0064410** (zur KO): Zahlt ein Dritter mit fremdem Geld, ist das in der Regel nicht anfechtbar; es hat »nur ein Gläubigerwechsel stattgefunden«.
-* **OGH RS0064166** (zur KO, zuletzt 2025): Benachteiligungsabsicht hat, wer »weiß und will, dass durch seine Rechtshandlungen Gläubiger benachteiligt werden«; bedingter Vorsatz genügt. **RS0131766** (zu §§ 27 und 28 IO): Es genügt der Vorsatz, »einen Gläubiger zu benachteiligen«. **RS0064273** (zur KO): Es zählt die Kenntnis bei der Handlung, »nachträgliche Kenntnis schadet nicht«.
-* **OGH RS0064269** und **RS0064277** (zur KO, zuletzt 2024): Bei nahen Angehörigen beweist der Kläger nur Handlung, Benachteiligung, Beteiligung und Verwandtschaft. Dass es keine Absicht gab oder sie unerkennbar war, muss der Gegner beweisen; »bleibt etwas unklar, so hat die Anfechtung Erfolg«.
-* **OGH RS0050235** (zur KO): Unentgeltlich ist eine Verfügung, wenn der Handelnde »kein Entgelt oder nur ein Scheinentgelt erhält«. **RS0125792** (zur KO, 17 Ob 11/22z zur IO): Die Anfechtung einer unentgeltlichen Verfügung (dort: Scheingewinne) setzt voraus, »dass die Unentgeltlichkeit für den Zahlungsempfänger erkennbar war«. **RS0064311** (zur KO): Die Ausnahmen beweist der Anfechtungsgegner.
-* **OGH RS0110009** (zur KO, 17 Ob 1/21b zur IO): Kein Fall der Z 1 ist es, wenn die Sicherheit »dem Gläubiger nach dem Inhalt der getroffenen Vereinbarung zustand«. **RS0064420**: „in der Zeit zu beanspruchen“ verlangt einen klagbaren Anspruch schon zu Beginn der 60 Tage. **RS0003845** (zur KO, zuletzt 2022): Die Zahlung an den Gerichtsvollzieher fällt nicht unter Z 1, wohl aber die »bloße Erwerbung eines exekutiven Pfandrechtes«.
-* **OGH RS0064489** (zur KO, zuletzt 2019): Wer aus der Sache befriedigt wird, an der er ein Pfandrecht hat, muss nichts zurückgeben. **RS0064426**: § 30 Abs 1 Z 1 betrifft nur Handlungen für eine »bereits bestehende Gläubigerstellung«.
-* **OGH 17 Ob 2/24d** (zu § 32 Abs 2 IO): Der faktische Geschäftsführer zählt wie ein Mitglied des Leitungsorgans, seine Ehegattin als nahe Angehörige. **RS0050271** (zur KO): Maßgeblich ist der Zeitpunkt der Rechtshandlung. **RS0108512** (zur KO): Eine juristische Person kann nicht Angehörige sein; das betrifft Verwandtschaft und Ehe, nicht Gesellschafter nach Abs 2.
+* **OGH RS0064166** (zur KO, zuletzt 2025): Benachteiligungsabsicht hat, wer »weiß und will, dass durch seine Rechtshandlungen Gläubiger benachteiligt werden«; bedingter Vorsatz genügt.
+* **OGH RS0131766** (zu §§ 27 und 28 IO): Es genügt der Vorsatz, »einen Gläubiger zu benachteiligen«.
+* **OGH RS0064273** (zur KO): Es zählt die Kenntnis bei der Handlung, »nachträgliche Kenntnis schadet nicht«.
+* **OGH RS0064269** (zur KO, zuletzt 2024): Bei nahen Angehörigen beweist der Kläger nur Handlung, Benachteiligung, Beteiligung und Verwandtschaft.
+* **OGH RS0064277** (zur KO, zuletzt 2024): Dass es keine Absicht gab oder sie unerkennbar war, muss der Gegner beweisen; »bleibt etwas unklar, so hat die Anfechtung Erfolg«.
+* **OGH RS0050235** (zur KO): Unentgeltlich ist eine Verfügung, wenn der Handelnde »kein Entgelt oder nur ein Scheinentgelt erhält«.
+* **OGH RS0125792** (zur KO, 17 Ob 11/22z zur IO): Die Anfechtung einer unentgeltlichen Verfügung (dort: Scheingewinne) setzt voraus, »dass die Unentgeltlichkeit für den Zahlungsempfänger erkennbar war«.
+* **OGH RS0064311** (zur KO): Die Ausnahmen beweist der Anfechtungsgegner.
+* **OGH RS0110009** (zur KO, 17 Ob 1/21b zur IO): Kein Fall der Z 1 ist es, wenn die Sicherheit »dem Gläubiger nach dem Inhalt der getroffenen Vereinbarung zustand«.
+* **OGH RS0064420** (zur KO): „in der Zeit zu beanspruchen“ verlangt einen klagbaren Anspruch schon zu Beginn der 60 Tage.
+* **OGH RS0003845** (zur KO, zuletzt 2022): Die Zahlung an den Gerichtsvollzieher fällt nicht unter Z 1, wohl aber die »bloße Erwerbung eines exekutiven Pfandrechtes«.
+* **OGH RS0064489** (zur KO, zuletzt 2019): Wer aus der Sache befriedigt wird, an der er ein Pfandrecht hat, muss nichts zurückgeben.
+* **OGH RS0064426** (zur KO): § 30 Abs 1 Z 1 betrifft nur Handlungen für eine »bereits bestehende Gläubigerstellung«.
+* **OGH 17 Ob 2/24d** (zu § 32 Abs 2 IO): Der faktische Geschäftsführer zählt wie ein Mitglied des Leitungsorgans, seine Ehegattin als nahe Angehörige.
+* **OGH RS0050271** (zur KO): Maßgeblich ist der Zeitpunkt der Rechtshandlung.
+* **OGH RS0108512** (zur KO): Eine juristische Person kann nicht Angehörige sein; das betrifft Verwandtschaft und Ehe, nicht Gesellschafter nach Abs 2.
 * **OGH RS0064256** (zur KO): Bei Einzelverkäufen scheiden § 28 Z 4, § 30 und § 31 aus.
 
 ## Befunde

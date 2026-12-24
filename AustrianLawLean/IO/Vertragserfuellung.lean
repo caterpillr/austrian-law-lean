@@ -18,17 +18,28 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 21 17/94, § 22 0/2, § 25a 1 (nur IO), § 25b 5 (nur IO), § 26 4/18, § 26a 0 (nur IO); VwGH: § 21 2/4, § 22 0/0; VfGH: §§ 21 und 22 0/0; je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet.
 
-* **OGH RS0064493** (zur KO, zuletzt 2025): Durch den Rücktritt »wird der Vertrag nicht aufgehoben: es unterbleibt diesfalls nur die weitere Erfüllung des Vertrages«. **RS0064471** (zur KO): Tritt der Verwalter ein, »wird der andere Teil Massegläubiger«.
-* **OGH RS0064477** (zur KO, Versicherungsverträge): Solange der Verwalter keinen der beiden Wege beschritten hat, »ist er dieses Wahlrechts nicht verlustig geworden«. **RS0064514** (zur KO): »Der Rücktritt kann auch konkludent erfolgen.« **RS0128887**: Beide Erklärungen sind empfangsbedürftig und gehen an den Vertragspartner.
+* **OGH RS0064493** (zur KO, zuletzt 2025): Durch den Rücktritt »wird der Vertrag nicht aufgehoben: es unterbleibt diesfalls nur die weitere Erfüllung des Vertrages«.
+* **OGH RS0064471** (zur KO): Tritt der Verwalter ein, »wird der andere Teil Massegläubiger«.
+* **OGH RS0064477** (zur KO, Versicherungsverträge): Solange der Verwalter keinen der beiden Wege beschritten hat, »ist er dieses Wahlrechts nicht verlustig geworden«.
+* **OGH RS0064514** (zur KO): »Der Rücktritt kann auch konkludent erfolgen.«
+* **OGH RS0128887**: Beide Erklärungen sind empfangsbedürftig und gehen an den Vertragspartner.
 * **OGH RS0129727**: Bei Eigenverwaltung erklärt der Schuldner den Eintritt oder Rücktritt selbst; der Rücktritt bedarf der Genehmigung des Sanierungsverwalters.
-* **OGH RS0097121** (zur KO): »Gesellschaftsverträge sind von der Vorschrift des § 21 KO nicht umfasst.« **RS0133366**: Auch §§ 25a und 25b sind »auf mehrseitige Verträge (hier: Gesellschaftsverträge) nicht anwendbar«. **RS0064423** (zur KO): Als Vermieter kann der Verwalter nicht nach § 21 zurücktreten; dafür gilt § 24. **RS0064545** (zur KO): Von einem eingeräumten einseitigen Gestaltungsrecht (Wiederkaufsrecht) kann er nicht zurücktreten.
-* **OGH RS0128988**: Beim Kauf einer Liegenschaft besteht das Wahlrecht auch, »wenn der Kaufpreis bereits zur Gänze entrichtet wurde, aber noch keine grundbuchsfähige Verkaufsurkunde vorliegt«. **RS0131371**: § 21 gilt »auch beim Kauf unter Eigentumsvorbehalt«.
+* **OGH RS0097121** (zur KO): »Gesellschaftsverträge sind von der Vorschrift des § 21 KO nicht umfasst.«
+* **OGH RS0133366**: Auch §§ 25a und 25b sind »auf mehrseitige Verträge (hier: Gesellschaftsverträge) nicht anwendbar«.
+* **OGH RS0064423** (zur KO): Als Vermieter kann der Verwalter nicht nach § 21 zurücktreten; dafür gilt § 24.
+* **OGH RS0064545** (zur KO): Von einem eingeräumten einseitigen Gestaltungsrecht (Wiederkaufsrecht) kann er nicht zurücktreten.
+* **OGH RS0128988**: Beim Kauf einer Liegenschaft besteht das Wahlrecht auch, »wenn der Kaufpreis bereits zur Gänze entrichtet wurde, aber noch keine grundbuchsfähige Verkaufsurkunde vorliegt«.
+* **OGH RS0131371**: § 21 gilt »auch beim Kauf unter Eigentumsvorbehalt«.
 * **OGH RS0131372**: Bei Teilbarkeit erfasst das Wahlrecht »nur« die bei der Eröffnung »noch nicht wechselseitig erbrachten Leistungen«; für seine Teilleistung ist der Partner »nur Konkursgläubiger«.
 * **OGH RS0062614** (zur KO): Das Fixgeschäft des § 22 »deckt sich mit jenem nach § 376 HGB«.
 * **OGH RS0135469** (17 Ob 6/25v): Eine Beschränkung nach § 25b Abs 1 liegt schon vor, wenn dem Verwalter das Recht »auch nur – sei es rechtlich, sei es wirtschaftlich – erschwert wird«. Dort galt eine Vertragsstrafe von 10 % nicht für den Rücktritt nach § 21.
-* **OGH RS0129170**: Nicht unzulässig nach § 25b Abs 2 ist eine Klausel, nach der der »zum Zweck der Sanierung des Schuldners erklärte Verzicht eines Gläubigers« mit der Eröffnung wegfällt. **RS0131754**: § 25b Abs 2 gilt nicht für den »Zwangsabstieg« in einer Fußballmeisterschaft.
-* **OGH RS0089385** (zur KO): § 26 Abs 1 gilt »nur für Aufträge, die sich auf die Masse beziehen, also zu einer Schmälerung der Masse führen können«. **RS0019967** (zur KO): Eine Prozessvollmacht erlischt nicht. **RS0016151** (zur KO): Bei der mehrseitigen Treuhand ändert die Eröffnung über einen Treugeber am »Abwicklungsmodus« nichts.
-* **OGH RS0134182** (17 Ob 14/22s): § 26 Abs 3 gilt für eine noch nicht ausgeübte Option »jedenfalls dann« nicht, wenn sie vor der Eröffnung eingeräumt und bezahlt wurde. **RS0133367**: Aufgriffsrechte im Gesellschaftsvertrag fallen nicht darunter.
+* **OGH RS0129170**: Nicht unzulässig nach § 25b Abs 2 ist eine Klausel, nach der der »zum Zweck der Sanierung des Schuldners erklärte Verzicht eines Gläubigers« mit der Eröffnung wegfällt.
+* **OGH RS0131754**: § 25b Abs 2 gilt nicht für den »Zwangsabstieg« in einer Fußballmeisterschaft.
+* **OGH RS0089385** (zur KO): § 26 Abs 1 gilt »nur für Aufträge, die sich auf die Masse beziehen, also zu einer Schmälerung der Masse führen können«.
+* **OGH RS0019967** (zur KO): Eine Prozessvollmacht erlischt nicht.
+* **OGH RS0016151** (zur KO): Bei der mehrseitigen Treuhand ändert die Eröffnung über einen Treugeber am »Abwicklungsmodus« nichts.
+* **OGH RS0134182** (17 Ob 14/22s): § 26 Abs 3 gilt für eine noch nicht ausgeübte Option »jedenfalls dann« nicht, wenn sie vor der Eröffnung eingeräumt und bezahlt wurde.
+* **OGH RS0133367**: Aufgriffsrechte im Gesellschaftsvertrag fallen nicht darunter.
 
 **Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP zu § 25a: Erfasst sind ‚nur solche Verträge, deren Aufrechterhaltung für die Fortführung erforderlich ist‘; eine ordentliche Kündigung ist ausgeschlossen. Bei Verzug mit neuen Forderungen sind die ‚Auflösungsmöglichkeiten aus wichtigem Grund überdies nicht beschränkt‘. Die Sperre gilt nur, ‚solange das Unternehmen fortgeführt wird‘.
 
