@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000216",
+  "indizes": [
+    "57 Sport"
+  ],
   "normen": [
     {
       "kurz": "K-SSchG",
@@ -10,6 +13,20 @@
       "nummer": "1",
       "dokumentnummer": "LKT40016786",
       "hash": "sha256:11f611e8d542f1bb0ba28ac4c28ff82143c5e87a99e7c09d38267f729ca564db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LKT40009553",
+      "hash": "sha256:2d299d10f2f9cfa2a4dd69e95eb43af3898e894aafe9e57c023cecd3b474b275",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
@@ -38,6 +55,21 @@
       "gesetzesnummer": "10000216",
       "land": "Kärnten",
       "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LKT40016789",
+      "hash": "sha256:6448217693fafacb7072489fed346e945627a99774d67c8cde97ddb4c4304ec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "notiz": "nur im Kopf zitiert (Geltungsbeginn)",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
       "nummer": "4",
       "dokumentnummer": "LKT40016790",
       "hash": "sha256:3c27e649e4ccc86bdcdaf901b8a6acd5276ece6fc0279f3b47ab33a59d4e03ce",
@@ -55,12 +87,11 @@
       "gesetzesnummer": "10000216",
       "land": "Kärnten",
       "art": "§",
-      "nummer": "3a",
-      "dokumentnummer": "LKT40016789",
-      "hash": "sha256:6448217693fafacb7072489fed346e945627a99774d67c8cde97ddb4c4304ec1",
+      "nummer": "9",
+      "dokumentnummer": "LKT40016794",
+      "hash": "sha256:4a14e4715841826568f283f1148b24926230a03ae9b78660e7904545d570401e",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
-      "notiz": "nur im Kopf zitiert (Geltungsbeginn)",
       "dateien": [
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]
@@ -76,6 +107,18 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "notiz": "nur im Kopf zitiert (Novelle 51/2024)",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT12004195",
+      "notiz": "Übergangsbestimmungen, Art II Abs 3 der Novelle LGBl Nr 34/2010",
       "dateien": [
         "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
       ]

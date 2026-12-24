@@ -13,19 +13,18 @@ namespace AustrianLawLean.Fragen.SchischulenLaender
 /-! ## Schischulen in Salzburg und Kärnten -/
 
 open AustrianLawLean.SbgSSchG.Schischulbewilligung in
-/-- **Frage:** Eine Person in Salzburg hat 25 Wochen Tätigkeit als Schilehrer, davon zwei Drittel in alpinem Gelände und
-    verteilt auf drei Wintersaisonen, und erfüllt alle übrigen Voraussetzungen. Ist ihr eine beschränkte Schischulbewilligung
-    zu erteilen?
-    **Antwort:** Ja (§ 6 Abs 1 mit §§ 7 und 8, für Verfahren seit 1. Dezember 2018). -/
+/-- **Frage:** Jemand in Salzburg hat 25 Wochen als Schilehrer gearbeitet und erfüllt auch sonst alles. Muss die
+    Schischulbehörde eine beschränkte Bewilligung erteilen?
+    **Antwort:** Ja. Die Behörde ist der Vorsitzende des Salzburger Berufs-Schi- und Snowboardlehrerverbandes (§ 6 Abs 1,
+    § 28a Abs 3 Z 2 SSchG). -/
 theorem frage_salzburg_praxis : erteilung beispielBewerber = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by
   decide
 
 open AustrianLawLean.SbgSSchG.Schischulbewilligung in
-/-- **Frage:** In einer Salzburger Gemeinde gibt es schon eine unbeschränkte Schischule. Jemand, der alle übrigen
-    Voraussetzungen erfüllt, beantragt eine weitere unbeschränkte Bewilligung. Ist sie zu erteilen, wenn offen ist, ob
-    dadurch das Schischulwesen grob beeinträchtigt würde?
-    **Antwort:** Offen. § 8 Abs 5 verbietet die Erteilung, wenn die grobe Beeinträchtigung zu erwarten ist; ist sie es nicht,
-    ist die Bewilligung nach § 6 Abs 1 zu erteilen. Diese Prognose ist im Modell eine Wertung. -/
+/-- **Frage:** Im Ort gibt es schon eine unbeschränkte Schischule. Jemand, der sonst alles erfüllt, will auch eine
+    unbeschränkte Bewilligung. Ist sie zu erteilen?
+    **Antwort:** Offen, solange nicht feststeht, ob das Schischulwesen im Ort dadurch grob beeinträchtigt würde. Ist das nicht
+    zu erwarten, muss die Behörde sie erteilen, sonst nicht (§ 8 Abs 5 SSchG). -/
 theorem frage_salzburg_unbeschraenkt :
     erteilung { beispielBewerber with unbeschraenkt := true, vorhandeneSchulen := true,
                                       beeintraechtigt := AustrianLawLean.Grundlagen.Wertung.Wertung.offen } =
@@ -33,18 +32,18 @@ theorem frage_salzburg_unbeschraenkt :
   decide
 
 open AustrianLawLean.KtnSSchG.Schischulbewilligung in
-/-- **Frage:** Eine Person in Kärnten wurde am 24. Dezember 2000 geboren; die Bewilligung wird am 23. Dezember 2024 erteilt.
-    Darf sie die Schischulbewilligung erhalten, wenn alle anderen Voraussetzungen erfüllt sind?
-    **Antwort:** Nein, sie ist 23 Jahre alt und erreicht das Mindestalter von 24 Jahren erst am folgenden Tag (§ 3 Abs 1 Z 4). -/
+/-- **Frage:** Die Kärntner Landesregierung entscheidet am 23. Dezember 2024 über jemanden, der am 24. Dezember 2000 geboren
+    wurde und sonst alles erfüllt. Darf sie die Schischulbewilligung erteilen?
+    **Antwort:** Nein. Die Person ist erst 23, mit 24 wird sie am nächsten Tag (§ 3 Abs 1 Z 4). -/
 theorem frage_kaernten_alter :
     erteilung { beispielBewerber with geburt := ⟨2000, 12, 24⟩, stichtag := ⟨2024, 12, 23⟩ } =
       AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
   decide
 
 open AustrianLawLean.KtnSSchG.Schischulbewilligung in
-/-- **Frage:** Eine Person in Kärnten wurde wegen einer vorsätzlichen, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung
-    rechtskräftig verurteilt, und die Verurteilung ist im Strafregister aufzunehmen. Kann sie die Bewilligung erhalten?
-    **Antwort:** Nein, eine solche Verurteilung schließt die Verläßlichkeit nach § 3 Abs 3 lit a aus. -/
+/-- **Frage:** Jemand wurde wegen einer vorsätzlichen Tat, auf die mehr als ein Jahr Haft steht, rechtskräftig verurteilt, und das
+    steht in der Strafregisterbescheinigung. Gibt es in Kärnten noch eine Schischulbewilligung?
+    **Antwort:** Nein. Mit dieser Verurteilung gilt die Person nicht als verlässlich (§ 3 Abs 3 lit a). -/
 theorem frage_kaernten_verurteilung :
     erteilung beispielVerurteilt = AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
   decide

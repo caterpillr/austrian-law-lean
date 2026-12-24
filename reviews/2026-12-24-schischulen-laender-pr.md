@@ -9,7 +9,7 @@ Ktn = `AustrianLawLean/KtnSSchG/Schischulbewilligung.lean`.
 - (c) Prognose offen: offen. § 8 Abs 5 versagt nur bei zu erwartender grober Beeinträchtigung, sonst ist zu erteilen.
 - (d) Am 1. 12. 2018 anhängig: bisheriges Recht (§ 37 Abs 9).
 - (e) 23. 12. 2024: nein (23 Jahre); 24. 12. 2024: ja.
-- (f) Außerhalb jedes Schigebiets: nein (§ 4 Abs 4 Satz 3; der Auszug unter /tmp war gekürzt, gelesen in der gespeicherten Gesamtfassung).
+- (f) Außerhalb jedes Schigebiets: nein (§ 4 Abs 4 Satz 3; der erste Auszug war gekürzt, gelesen in der gespeicherten Gesamtfassung).
 - (g) Aus dem Gesetzestext allein nicht zu beantworten; nach LGBl 69/2022 Art IV (Kundmachung 8. 8. 2022): 8. 8. alte, 9. 8. neue Fassung.
 - Gegenfälle: Sbg § 9 Abs 2a (ohne Bescheid binnen drei Monaten gilt die Bewilligung als erteilt, auch bei fehlender Prüfung); Ktn § 4 Abs 4 Satz 4
   (Flächen außerhalb Kärntens genügen, wenn sie zum Schigebiet des Standorts gehören würden).
@@ -75,5 +75,5 @@ Alle modellierten Bestimmungen und die Übergangsbestimmungen beider Gesetze noc
   `ausbildungAbschluss` und `snowboardAusbildung`, Satz `alte_ausbildung_snowboard` mit dem Grenztag, Kopf berichtigt.
 - **D-2 (Klasse 3), Sbg:** § 35 Abs 3 (Prüfungen nach früherem Recht), § 9 Abs 2 (Auflagen, Befristung) und die Bedeutung von `nein` beim
   unbeschränkten Antrag (Rechtssatz 2) waren nicht genannt. Ergänzt.
-- **D-3 (Klasse 3), Fragen:** § 8 Abs 5 ordnet die Erteilung nicht an, das tut § 6 Abs 1; Frage 1 nennt jetzt die Art der Bewilligung und den
-  Geltungsbeginn. Berichtigt.
+- **D-3 (Klasse 3), Fragen:** Die Erteilung ordnet § 6 Abs 1 an, dazu § 8 Abs 5 letzter Satz („Ist der Eintritt solcher nachteiliger Folgen zufolge der
+  Erteilung der beantragten Schischulbewilligung nicht zu erwarten, ist diese zu erteilen.“); Frage 1 nennt jetzt die Art der Bewilligung. Berichtigt.
