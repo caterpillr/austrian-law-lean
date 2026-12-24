@@ -53,7 +53,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz): § 4 2, § 5 0, § 6 8, § 8 17
 
 * Ob eine Praktik aggressiv oder irreführend ist, rechnet `UWG.Geschaeftspraktik`; was ein Geheimnis ist, `UWG.Geschaeftsgeheimnis`. Hier sind es Eingaben. Schadenersatz und Unterlassung: `UWG.Ansprueche`.
 * @nicht-modelliert p4/abs2: Die Befreiung des Medienunternehmens von der Prüfung rechnet `UWG.VergleichUndMedien`.
-* @nicht-modelliert p4/abs3/satz2: Zuständigkeit der Gerichte in Mediensachen.
+* @nicht-modelliert p4/abs3/satz2-3: Zuständigkeit der Gerichte in Mediensachen.
 * @nicht-modelliert p6/abs2/satz2-3: Frist der Wirtschaftskammer und Fortsetzung des Verfahrens.
 * @nicht-modelliert p11/abs3/satz2, p12/abs3/satz2: Zuständigkeit des Einzelrichters.
 * @nicht-modelliert p22/abs2: Kriterien der Strafbemessung; sie wiederholen § 32 Abs 4 KSchG, siehe `KSchG.Strafbestimmungen`.
