@@ -35,6 +35,9 @@ zum Wohnsitz oder Arbeitsplatz keine geeignete Kinderbetreuungseinrichtung errei
 nicht zulässig.“ § 21a Abs 4 letzter Satz (LTI40047755, Waldkindergartengruppen): „Eine Überschreitung der Kinderhöchstzahl nach
 § 10 Abs. 4 und 5 ist nicht zulässig.“
 
+§ 2 Abs 6 (LTI40049360): „Integrationsgruppen sind Kinderkrippen-, Kindergarten- oder Hortgruppen, in denen auch Kinder mit
+erhöhtem Förderbedarf […] betreut werden.“
+
 ## Geltungsbeginn
 
 Fassung LTI40047727, seit 1. Jänner 2023 unverändert (Fassungen im RIS zu diesem und zu späteren Stichtagen verglichen). Die
@@ -46,16 +49,21 @@ Funktionen mit `stichtag` geben für frühere Tage `offen`, weil die früheren F
   Überschreitung ist `nein`, und eine Anzeige führt nicht zur Genehmigungsfiktion. Dass die Fiktion des Abs 6 auch bei
   alterserweiterten Gruppen nicht greift (§ 21 Abs 1 nennt nur Abs 4), ist eine Lesart: Die Fiktion gilt für eine nach Abs 4
   zulässige Art der Überschreitung.
-* **Integrationsgruppen.** Abs 4 nennt nur Kinderkrippen-, Kindergarten- und Hortgruppen. Für Integrationsgruppen ist die
-  Höchstüberschreitung im Modell nicht geregelt (`none`).
+* **Integrationsgruppen** sind nach § 2 Abs 6 Kinderkrippen-, Kindergarten- oder Hortgruppen; für die Überschreitung gelten ihre
+  Zahlen (Lesart). Ob die Teilgrenze von drei Kindern mit erhöhtem Förderbedarf mitwächst, ist nicht modelliert. Die Gruppenart
+  `integrationKindergartenHort` fasst Kindergarten und Hort zusammen: `teilungZulaessig` antwortet dort nur, wenn beide Regeln
+  übereinstimmen, sonst `offen`.
+* **Kleingruppen** (Abs 7): Ob Abs 4 für sie gilt, sagt der Wortlaut nicht; Überschreitung und Anzeige sind `offen`.
+* **Zustimmung nach Untersagung:** Ob eine schriftliche Zustimmung einen rechtzeitigen Untersagungsbescheid überholt, ist `offen`
+  (§ 68 AVG).
 * **Frist des Abs 5.** Zwei Monate ab dem vollständigen Vorliegen der Anzeige (§ 32 Abs 2 AVG, Klemmregel). Die Frist läuft
   gegen die Behörde; ob ein Ende an einem freien Tag nach § 33 Abs 2 AVG verschoben wird, führt das Modell offen (beide Enden,
   dazwischen `offen`).
 * **Genehmigungsfiktion.** Ein Untersagungsbescheid, der innerhalb der Frist erlassen (zugestellt) wird, verhindert sie. Ergeht
   innerhalb der Frist keine bescheidmäßige Erledigung, gilt die Überschreitung als genehmigt, auch wenn die Voraussetzungen des
   Abs 4 fehlen (Wortlaut der Fiktion). Die schriftliche Zustimmung wirkt jederzeit.
-* **Teilung** (Abs 2): „nach 11.30 Uhr“ wird als ab 11.30 Uhr ausschließlich gelesen (ab 11.31 Uhr); eine Teilung, die um
-  11.30 Uhr beginnt, ist `offen`. Außerhalb des Kindergartenjahres gilt die Zeitgrenze nicht.
+* **Teilung** (Abs 2): „nach 11.30 Uhr“: ein Beginn ab 11.31 Uhr ist zulässig, vor 11.30 Uhr nicht, genau um 11.30 Uhr `offen`.
+  Außerhalb des Kindergartenjahres gilt die Zeitgrenze nicht.
 
 ## Rechtsprechung
 
@@ -89,14 +97,18 @@ def modellBeginn : Datum := ⟨2023, 1, 1⟩
 Mitternacht, `angemeldet` die Zahl der angemeldeten Kinder der Gruppe nach der Teilung. In der Kindergartengruppe gilt während
 des Kindergartenjahres die Zeitgrenze 11.30 Uhr, in der Hortgruppe die Höchstzahl 40. -/
 def teilungZulaessig (g : Gruppenart) (imKindergartenjahr : Bool) (beginnMinute angemeldet : Nat) : Wertung :=
-  match g with
-  | .kindergarten =>
+  let kindergarten : Wertung :=
     if !imKindergartenjahr then .ja
     else if beginnMinute < 690 then .nein
     else if beginnMinute = 690 then .offen
     else .ja
-  | .hort => Wertung.ofBool (decide (angemeldet ≤ 40))
-  | _ => .ja
+  let hort : Wertung := Wertung.ofBool (decide (angemeldet ≤ 40))
+  match g with
+  | .kindergarten => kindergarten
+  | .hort => hort
+  | .integrationKindergartenHort => if kindergarten = hort then kindergarten else .offen
+  | .krippe => .ja
+  | .integrationKrippe => .ja
 
 /-! ## Abs 4: vorübergehende Überschreitung -/
 
@@ -106,20 +118,22 @@ structure Gruppenform where
   alterserweitert : Bool
   /-- Die Gruppe ist eine Waldkindergartengruppe (§ 21a). -/
   waldkindergarten : Bool
+  /-- Die Gruppe ist eine Kleingruppe nach Abs 7. -/
+  kleingruppe : Bool
 
 /-- § 21 Abs 1 letzter Satz und § 21a Abs 4 letzter Satz: Ist die Überschreitung für die Gruppenform ausgeschlossen? -/
 def Gruppenform.ausgeschlossen (f : Gruppenform) : Bool := f.alterserweitert || f.waldkindergarten
 
 /-- Eine Gruppe ohne besondere Form. -/
-def regelgruppe : Gruppenform := ⟨false, false⟩
+def regelgruppe : Gruppenform := ⟨false, false, false⟩
 
-/-- § 10 Abs 4: um wie viele Kinder die Höchstzahl vorübergehend überschritten werden darf; `none`, wo Abs 4 die Gruppenart
-nicht nennt. -/
-def hoechstUeberschreitung : Gruppenart → Option Nat
-  | .krippe => some 1
-  | .kindergarten => some 2
-  | .hort => some 2
-  | _ => none
+/-- § 10 Abs 4 mit § 2 Abs 6: um wie viele Kinder die Höchstzahl vorübergehend überschritten werden darf. -/
+def hoechstUeberschreitung : Gruppenart → Nat
+  | .krippe => 1
+  | .integrationKrippe => 1
+  | .kindergarten => 2
+  | .hort => 2
+  | .integrationKindergartenHort => 2
 
 /-- Tatsachen und Wertungen zu Abs 4. -/
 structure Mehrbedarf where
@@ -133,11 +147,11 @@ structure Mehrbedarf where
 /-- § 10 Abs 4: Ist die vorübergehende Überschreitung um `ueber` Kinder materiell zulässig? Ohne Anzeige und Frist; siehe
 `anzeigeStand`. -/
 def ueberschreitungZulaessig (stichtag : Datum) (g : Gruppenart) (f : Gruppenform) (ueber : Nat) (m : Mehrbedarf) :
-    Option Wertung :=
-  (hoechstUeberschreitung g).map fun h =>
-    if Datum.lt stichtag modellBeginn then .offen
-    else if f.ausgeschlossen || h < ueber || !m.raeumlichMoeglich then .nein
-    else m.keineWeitereGruppeKurzfristig.oder m.erweiterungMoeglich
+    Wertung :=
+  if Datum.lt stichtag modellBeginn then .offen
+  else if f.ausgeschlossen || hoechstUeberschreitung g < ueber || !m.raeumlichMoeglich then .nein
+  else if f.kleingruppe then .offen
+  else m.keineWeitereGruppeKurzfristig.oder m.erweiterungMoeglich
 
 /-! ## Abs 5 und 6: Anzeige und Genehmigungsfiktion -/
 
@@ -175,17 +189,17 @@ def fristEnde (vollstaendig : Datum) : Ende :=
 /-- § 10 Abs 5 und 6: der Stand der Anzeige am Tag `heute`. -/
 def anzeigeStand (a : Anzeige) (heute : Datum) : AnzeigeStand :=
   if a.form.ausgeschlossen then .unzulaessig
-  else if a.schriftlichZugestimmt then .genehmigt
+  else if a.form.kleingruppe then .offen
   else
     let e := fristEnde a.vollstaendig
     match a.untersagungErlassen with
     | some u =>
       match e.rechtzeitig u.toTag with
-      | .ja => .untersagt
+      | .ja => if a.schriftlichZugestimmt then .offen else .untersagt
       | .nein => .genehmigt
       | .offen => .offen
     | none =>
-      if e.spaet < heute.toTag then .genehmigt
+      if a.schriftlichZugestimmt || e.spaet < heute.toTag then .genehmigt
       else if heute.toTag ≤ e.frueh then .schwebend
       else .offen
 
@@ -221,44 +235,51 @@ theorem teilung_hort_grenze (im : Bool) (t : Nat) :
     teilungZulaessig .hort im t 40 = .ja ∧ teilungZulaessig .hort im t 41 = .nein := by
   simp [teilungZulaessig, Wertung.ofBool]
 
-/-- § 10 Abs 4: eine Krippengruppe höchstens um ein Kind, Kindergarten- und Hortgruppen höchstens um zwei; für
-Integrationsgruppen regelt Abs 4 nichts. -/
+/-- § 10 Abs 4: eine Krippengruppe höchstens um ein Kind, Kindergarten- und Hortgruppen höchstens um zwei, Integrationsgruppen
+entsprechend; bei Kleingruppen offen. -/
 theorem ueberschreitung_grenzen :
     let m : Mehrbedarf := ⟨true, .ja, .nein⟩
-    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 1 m = some .ja ∧
-    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 m = some .nein ∧
-    ueberschreitungZulaessig modellBeginn .kindergarten regelgruppe 2 m = some .ja ∧
-    ueberschreitungZulaessig modellBeginn .hort regelgruppe 3 m = some .nein ∧
-    ueberschreitungZulaessig modellBeginn .integrationKrippe regelgruppe 1 m = none ∧
-    ueberschreitungZulaessig modellBeginn .integrationKindergartenHort regelgruppe 1 m = none ∧
-    ueberschreitungZulaessig ⟨2022, 12, 31⟩ .krippe regelgruppe 1 m = some .offen := by
+    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 1 m = .ja ∧
+    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 m = .nein ∧
+    ueberschreitungZulaessig modellBeginn .kindergarten regelgruppe 2 m = .ja ∧
+    ueberschreitungZulaessig modellBeginn .hort regelgruppe 3 m = .nein ∧
+    ueberschreitungZulaessig modellBeginn .integrationKrippe regelgruppe 2 m = .nein ∧
+    ueberschreitungZulaessig modellBeginn .integrationKindergartenHort regelgruppe 2 m = .ja ∧
+    ueberschreitungZulaessig modellBeginn .kindergarten ⟨false, false, true⟩ 1 m = .offen ∧
+    ueberschreitungZulaessig ⟨2022, 12, 31⟩ .krippe regelgruppe 1 m = .offen := by
+  decide
+
+/-- § 10 Abs 2 bei Integrationsgruppen: Verletzt die Teilung beide Regeln, ist sie unzulässig; verletzt sie nur eine, offen. -/
+theorem teilung_integration :
+    teilungZulaessig .integrationKindergartenHort true 480 100 = .nein ∧
+    teilungZulaessig .integrationKindergartenHort true 480 20 = .offen ∧
+    teilungZulaessig .integrationKindergartenHort true 700 20 = .ja := by
   decide
 
 /-- Ohne räumliche Möglichkeit ist jede Überschreitung nach Abs 4 unzulässig, gleich wie die Wertungen ausfallen. -/
-theorem ohne_raum_nein (s : Datum) (g : Gruppenart) (f : Gruppenform) (n : Nat) (a b : Wertung) (w : Wertung)
-    (hs : Datum.lt s modellBeginn = false) (h : ueberschreitungZulaessig s g f n ⟨false, a, b⟩ = some w) : w = .nein := by
-  unfold ueberschreitungZulaessig at h
-  obtain ⟨x, _, hx⟩ := Option.map_eq_some_iff.mp h
-  simpa [hs] using hx.symm
+theorem ohne_raum_nein (s : Datum) (g : Gruppenart) (f : Gruppenform) (n : Nat) (a b : Wertung)
+    (hs : Datum.lt s modellBeginn = false) : ueberschreitungZulaessig s g f n ⟨false, a, b⟩ = .nein := by
+  simp [ueberschreitungZulaessig, hs]
 
-example : ueberschreitungZulaessig modellBeginn .krippe regelgruppe 1 ⟨false, .ja, .ja⟩ = some .nein := by decide
+example : ueberschreitungZulaessig modellBeginn .krippe regelgruppe 1 ⟨false, .ja, .ja⟩ = .nein := by decide
 
-/-- § 10 Abs 6: Mit schriftlicher Zustimmung gilt die Überschreitung an jedem Tag als genehmigt, auch nach einer Untersagung. -/
-theorem zustimmung_genehmigt (v : Datum) (u : Option Datum) (heute : Datum) :
-    anzeigeStand ⟨regelgruppe, v, u, true⟩ heute = .genehmigt := by
+/-- § 10 Abs 6: Mit schriftlicher Zustimmung und ohne Untersagung gilt die Überschreitung an jedem Tag als genehmigt; nach einer
+rechtzeitigen Untersagung ist es offen. -/
+theorem zustimmung_genehmigt (v heute : Datum) :
+    anzeigeStand ⟨regelgruppe, v, none, true⟩ heute = .genehmigt := by
   simp [anzeigeStand, regelgruppe, Gruppenform.ausgeschlossen]
+
+example : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, some ⟨2027, 4, 1⟩, true⟩ ⟨2027, 6, 1⟩ = .offen := by decide +kernel
 
 /-- §§ 21, 21a: In alterserweiterten Gruppen und Waldkindergartengruppen ist keine Überschreitung zulässig, auch nicht um ein
 Kind und auch nicht durch Zustimmung oder Schweigen. -/
-theorem besondere_form_keine_ueberschreitung (s heute v : Datum) (g : Gruppenart) (n : Nat) (m : Mehrbedarf) (w : Wertung)
-    (u : Option Datum) (z : Bool) (f : Gruppenform) (hf : f.ausgeschlossen = true) (hs : Datum.lt s modellBeginn = false)
-    (h : ueberschreitungZulaessig s g f n m = some w) : w = .nein ∧ anzeigeStand ⟨f, v, u, z⟩ heute = .unzulaessig := by
-  unfold ueberschreitungZulaessig at h
-  obtain ⟨x, _, hx⟩ := Option.map_eq_some_iff.mp h
-  exact ⟨by simpa [hs, hf] using hx.symm, by simp [anzeigeStand, hf]⟩
+theorem besondere_form_keine_ueberschreitung (s heute v : Datum) (g : Gruppenart) (n : Nat) (m : Mehrbedarf)
+    (u : Option Datum) (z : Bool) (f : Gruppenform) (hf : f.ausgeschlossen = true) (hs : Datum.lt s modellBeginn = false) :
+    ueberschreitungZulaessig s g f n m = .nein ∧ anzeigeStand ⟨f, v, u, z⟩ heute = .unzulaessig :=
+  ⟨by simp [ueberschreitungZulaessig, hs, hf], by simp [anzeigeStand, hf]⟩
 
-example : ueberschreitungZulaessig modellBeginn .kindergarten ⟨false, true⟩ 1 ⟨true, .ja, .ja⟩ = some .nein ∧
-    anzeigeStand ⟨⟨true, false⟩, ⟨2027, 3, 2⟩, none, true⟩ ⟨2027, 6, 1⟩ = .unzulaessig := by decide
+example : ueberschreitungZulaessig modellBeginn .kindergarten ⟨false, true, false⟩ 1 ⟨true, .ja, .ja⟩ = .nein ∧
+    anzeigeStand ⟨⟨true, false, false⟩, ⟨2027, 3, 2⟩, none, true⟩ ⟨2027, 6, 1⟩ = .unzulaessig := by decide
 
 /-- § 10 Abs 5 und 6: Anzeige vollständig am 2. März 2027 (Frist bis 2. Mai 2027, einem Sonntag, verschoben bis Montag,
 3. Mai): Am 2. Mai läuft die Frist noch, am 3. Mai ist offen, ob sie abgelaufen ist, am 4. Mai gilt die Überschreitung als

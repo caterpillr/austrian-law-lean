@@ -67,8 +67,8 @@ Ersatzfreiheitsstrafen werden nicht verhängt.“
   nennt aber nur Strafen für lit a bis i. Lit j lautete bis 31. August 2024 ‚(entfällt)‘ und kam mit der Fassung LKT40019751
   dazu, ohne dass Abs 2 ergänzt wurde. Das Modell gibt dafür keinen Rahmen (`strafrahmen` ist `none`).
 * **Verweis auf den entfallenen § 22.** Lit i setzt voraus, dass ein Kindergartenplatz „nach § 22 zur Verfügung gestellt wird“; § 22 ist
-  in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht; das Modell nimmt die
-  Bereitstellung als Eingabe.
+  in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht. Das Modell gibt nur den
+  Strafrahmen; ob ein Platz bereitgestellt wurde, prüft es nicht.
 
 ## Geltungsbeginn
 
@@ -85,6 +85,7 @@ unverändert. § 57 Abs 1 lit j gilt seit 1. September 2024. Die Funktionen mit 
 * **Monatsfrist des Abs 3** (§ 32 Abs 2 AVG, Klemmregel): nur das rechnerische Ende; eine Folge für das Versäumen nennt das
   Gesetz nicht (Säumnis nach VwGVG, nicht modelliert).
 * **Fünf Wochen** sind 35 Kalendertage.
+* **Geburtstag im Aufnahmemonat** nach der Aufnahme: erst recht innerhalb der Frist (Lesart).
 * **Folgender Monat** (§ 3a Abs 1 und 2): entweder die Monatsfrist ab der Aufnahme oder die folgenden Kalendermonate; wo beide
   Lesarten auseinandergehen, ist das Ergebnis `offen`.
 * **Vier Wochen** (§ 3a Abs 6, 28 Tage ab der Anzeige): nur das rechnerische Ende, ob es an freien Tagen verschoben wird, ist offen.
@@ -95,11 +96,14 @@ unverändert. § 57 Abs 1 lit j gilt seit 1. September 2024. Die Funktionen mit 
 
 ## Rechtsprechung
 
-Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH mit den Suchworten ‚K-KBBG‘ ohne Treffer. Die Suche
+Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH nach der Norm ‚K-KBBG‘ ohne Treffer. Die Suche
 ‚Kindergarten UND Besuchspflicht‘ (LVwG, 20 Treffer) wurde nach Kärntner Entscheidungen zu §§ 3a, 20a bis 24 und 57
 durchsucht. Keine Rechtssätze zu diesen Bestimmungen gefunden.
 
 ## Nicht modelliert
+
+* § 3a Abs 3 bis 5 (Verbleib in der Kindertagesstätte, Aufnahme Schulpflichtiger in den Kindergarten, Mutter-Kind-Pass).
+* § 15 Abs 2 (mindestens fünf Wochen Ferien außerhalb der Einrichtung).
 
 * § 14a Abs 3 und 4: befristeter Ausschluss im Pflichtjahr (höchstens im Ausmaß des zulässigen Fernbleibens nach § 23) und das
   Antragsrecht der Gemeinde nach § 21 Abs 3.
@@ -174,7 +178,8 @@ def platzwahl (stichtag : Datum) (geltendGemacht zugewiesen : Bool) : Platz :=
 
 /-! ## § 23 Abs 2 und 3 -/
 
-/-- § 23 Abs 2: Gilt die Besuchspflicht an diesem Tag? -/
+/-- § 23 Abs 2: Gilt die Besuchspflicht an diesem Tag? `zwingenderGrund` sind die sonstigen zwingenden oder im öffentlichen
+Interesse gelegenen Gründe. -/
 def pflichtAmTag (stichtag : Datum) (schulfrei unbenuetzbar katastrophe zwingenderGrund : Bool) : Option Bool :=
   if Datum.lt stichtag modellBeginn then none
   else some (!schulfrei && !unbenuetzbar && !katastrophe && !zwingenderGrund)
@@ -183,7 +188,7 @@ def pflichtAmTag (stichtag : Datum) (schulfrei unbenuetzbar katastrophe zwingend
 inductive Grund where
   /-- Lit a: Erkrankung des Kindes oder eines Angehörigen, Tod eines Angehörigen. -/
   | erkrankungOderTod
-  /-- Lit b: Urlaub; `tageImZeitraum` sind die Urlaubstage im Zeitraum nach § 21 Abs 1 einschließlich dieses Urlaubs. -/
+  /-- Lit b: Urlaub; `tageImZeitraum` sind die Urlaubstage in Kalendertagen im Zeitraum nach § 21 Abs 1 einschließlich dieses Urlaubs. -/
   | urlaub (tageImZeitraum : Nat)
   /-- Lit c: außergewöhnliches Ereignis. -/
   | aussergewoehnlich
@@ -265,11 +270,11 @@ ab der Aufnahme; folgende Kalendermonate) müssen übereinstimmen, sonst `offen`
 denn dann ist das Alter erreicht und Abs 1 und 2 passen nicht. -/
 def geburtstagInFolgemonaten (aufnahme geburtstag : Datum) (monate : Nat) : Wertung :=
   if Datum.le geburtstag aufnahme then .nein
+  else if geburtstag.jahr == aufnahme.jahr && geburtstag.monat == aufnahme.monat then .ja
   else
     let frist := Datum.le geburtstag (aufnahme.plusMonate monate)
     let ende := aufnahme.plusMonate monate
-    let kalender := Datum.le geburtstag ⟨ende.jahr, ende.monat, Datum.tageImMonat ende.jahr ende.monat⟩ &&
-      !(geburtstag.jahr == aufnahme.jahr && geburtstag.monat == aufnahme.monat)
+    let kalender := Datum.le geburtstag ⟨ende.jahr, ende.monat, Datum.tageImMonat ende.jahr ende.monat⟩
     if frist && kalender then .ja else if frist || kalender then .offen else .nein
 
 /-- § 3a Abs 1: Aufnahme in die Kindertagesstätte vor dem ersten Geburtstag. Vor dem 1. September 2023 gab es § 3a nicht:
@@ -291,9 +296,10 @@ inductive Untersagungsstand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 3a Abs 6: vier Wochen ab der Anzeige; `untersagt` ist der Tag des Untersagungsbescheids. Nach Ablauf gilt die Aufnahme als
-genehmigt. -/
+/-- § 3a Abs 6: vier Wochen ab der Anzeige; `untersagt` ist der Tag, an dem die Untersagung zugestellt wurde. Nach Ablauf gilt die
+Aufnahme als genehmigt. Anzeigen vor dem 1. September 2023: `offen`. -/
 def aufnahmeStand (anzeige : Datum) (untersagt : Option Datum) (heute : Datum) : Untersagungsstand :=
+  if Datum.lt anzeige beginnAbs4 then .offen else
   let r := anzeige.plusTage 28
   let e := Ende.aus r.toTag (fristendeAvg33 r).toTag
   match untersagt with
@@ -321,15 +327,16 @@ def aufnahmeZulaessig (s : Untersagungsstand) : Wertung :=
 def fuenfBisErstemSeptember (geburt : Datum) (jahr : Nat) : Bool :=
   Datum.le geburt ⟨jahr - 5, 9, 2⟩
 
-/-- § 20a: Informationsfrist bis zum 1. April des Kalenderjahres. -/
-def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Bool :=
-  Datum.le informiert ⟨jahr, 4, 1⟩
+/-- § 20a: Informationsfrist bis zum 1. April des Kalenderjahres; ist dieser Tag frei, ist der nächste Werktag `offen`. -/
+def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 1⟩ informiert
 
 /-! ## § 24: Erfüllung außerhalb des Kindergartens -/
 
-/-- § 24 Abs 1: Kann die Pflicht durch eine andere Einrichtung oder häusliche Erziehung erfüllt werden? -/
-def erfuellbarAnderswo (aufgabenGleichwertig deutschfoerderungNoetig : Wertung) (nachgewiesen : Bool) : Wertung :=
-  (aufgabenGleichwertig.und deutschfoerderungNoetig.nicht).und (Wertung.ofBool nachgewiesen)
+/-- § 24 Abs 1 und Abs 2 Satz 2: Kann die Pflicht durch eine andere Einrichtung oder häusliche Erziehung erfüllt werden?
+`verpflichtet`: Die Landesregierung hat mit Bescheid zum Kindergartenbesuch verpflichtet. -/
+def erfuellbarAnderswo (aufgabenGleichwertig deutschfoerderungNoetig : Wertung) (nachgewiesen verpflichtet : Bool) : Wertung :=
+  (aufgabenGleichwertig.und deutschfoerderungNoetig.nicht).und (Wertung.ofBool (nachgewiesen && !verpflichtet))
 
 /-- § 24 Abs 2 Satz 1: Anzeige bis 1. Mai vor dem Kindergartenjahr, das im September `jahr` beginnt. -/
 def anzeige24Rechtzeitig (jahr : Nat) (angezeigt : Datum) : Wertung :=
@@ -356,6 +363,12 @@ def ausmassStrafbar (tattag : Datum) : Bool := Datum.le ⟨2024, 9, 1⟩ tattag
 
 /-! ### Sätze zu §§ 3a, 20a, 24, 57 -/
 
+/-- § 3a Abs 2: Ein Geburtstag noch im Aufnahmemonat liegt in der Frist. -/
+theorem vorzeitig_aufnahmemonat :
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 9, 15⟩ .ja = .ja ∧
+    vorzeitigKindertagesstaette ⟨2027, 9, 1⟩ ⟨2027, 9, 30⟩ .ja = .ja := by
+  decide
+
 /-- § 3a Abs 2: Aufnahme am 1. September 2027. Dritter Geburtstag am 30. November und am 1. Dezember 2027: `ja`; am 2. Dezember 2027:
 `offen` (nach der Monatsfrist zu spät, nach Kalendermonaten noch im Dezember); am 1. Jänner 2028 und am Aufnahmetag: `nein`. -/
 theorem vorzeitig_grenzen :
@@ -380,21 +393,26 @@ example : vorzeitigKindertagesstaette ⟨2027, 1, 10⟩ ⟨2027, 2, 5⟩ .nein =
 30. März ist offen, ob die Frist abgelaufen ist, am 31. März gilt die Aufnahme als genehmigt. Während des Schwebens ist sie
 unzulässig. -/
 theorem untersagung_grenzen :
-    aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 29⟩ = .schwebend ∧ aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 31⟩ = .genehmigt ∧
+    aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 29⟩ = .schwebend ∧ aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 30⟩ = .offen ∧
+    aufnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 3, 31⟩ = .genehmigt ∧
+    aufnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 3, 29⟩) ⟨2027, 5, 1⟩ = .untersagt ∧
+    aufnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 3, 31⟩) ⟨2027, 5, 1⟩ = .genehmigt ∧
+    aufnahmeStand ⟨2022, 3, 1⟩ none ⟨2022, 5, 1⟩ = .offen ∧
     aufnahmeZulaessig .schwebend = .nein ∧ aufnahmeZulaessig .genehmigt = .ja := by
   decide +kernel
 
 /-- § 20a: Geboren am 2. September 2022 wird bis zum Ablauf des 1. September 2027 noch fünf, am 3. September 2022 nicht. -/
 theorem fuenf_grenzen :
     fuenfBisErstemSeptember ⟨2022, 9, 2⟩ 2027 = true ∧ fuenfBisErstemSeptember ⟨2022, 9, 3⟩ 2027 = false ∧
-    informationRechtzeitig 2027 ⟨2027, 4, 1⟩ = true ∧ informationRechtzeitig 2027 ⟨2027, 4, 2⟩ = false := by
-  decide
+    informationRechtzeitig 2027 ⟨2027, 4, 1⟩ = .ja ∧ informationRechtzeitig 2027 ⟨2027, 4, 2⟩ = .nein ∧
+    informationRechtzeitig 2028 ⟨2028, 4, 3⟩ = .offen := by
+  decide +kernel
 
-/-- § 24 Abs 1: Alle drei Voraussetzungen sind nötig. -/
+/-- § 24: Alle drei Voraussetzungen sind nötig, und ein Verpflichtungsbescheid schließt die Erfüllung anderswo aus. -/
 theorem anderswo_beispiele :
-    erfuellbarAnderswo .ja .nein true = .ja ∧ erfuellbarAnderswo .ja .ja true = .nein ∧
-    erfuellbarAnderswo .nein .nein true = .nein ∧ erfuellbarAnderswo .ja .nein false = .nein ∧
-    erfuellbarAnderswo .offen .nein true = .offen := by
+    erfuellbarAnderswo .ja .nein true false = .ja ∧ erfuellbarAnderswo .ja .ja true false = .nein ∧
+    erfuellbarAnderswo .nein .nein true false = .nein ∧ erfuellbarAnderswo .ja .nein false false = .nein ∧
+    erfuellbarAnderswo .offen .nein true false = .offen ∧ erfuellbarAnderswo .ja .nein true true = .nein := by
   decide
 
 /-- § 24 Abs 2: 2027 ist der 1. Mai ein Samstag: rechtzeitig, am 3. Mai offen, am 4. Mai nicht. -/

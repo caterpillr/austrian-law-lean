@@ -57,8 +57,7 @@ Fassung (LVB40045914, LGBl. Nr. 52/2026); lit c und die 440 Euro bleiben, lit e 
   Antrag nichts weiter.
 * **Vierzehn Tage** (Abs 1) ab dem Tag nach der Mitteilung (§ 32 Abs 1 AVG); freies Fristende offen wie oben.
 * **Fünf Wochen** sind 35 Kalendertage. **„insbesondere“**: andere Gründe bleiben `offen`.
-* **Informationsfrist** (§ 27 Abs 1 Satz 2): bis einschließlich 1. April, ohne Verschiebung, weil die Pflicht den Rechtsträger
-  trifft und keine Folge genannt ist.
+* **Informationsfrist** (§ 27 Abs 1 Satz 2): bis 1. April; fällt er auf einen freien Tag, ist der nächste Werktag `offen`.
 
 ## Rechtsprechung
 
@@ -67,6 +66,7 @@ Abgefragt am 24.12.2026 (LVwG, Suchworte ‚Kindergartenpflicht UND Vorarlberg�
 
 ## Nicht modelliert
 
+* § 26 Abs 3 ‚ganz oder teilweise‘: Das Modell kennt nur die ganze Ausnahme.
 * § 30 Abs 1: Bewilligte Modellversuche dürfen von den Bestimmungen des 2. bis 4. Abschnitts abweichen, also auch von §§ 26
   und 27.
 * § 26 Abs 4 Satz 2 bis 3 und letzter Satz (Information durch das Aufsichtsorgan, Bescheid auf Verlangen, Kenntnis der
@@ -113,7 +113,8 @@ def ausnahmegrund (l : Lage) : Wertung :=
 def antragRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung ⟨jahr, 5, 31⟩ eingebracht
 
-/-- § 26 Abs 4 letzter Satz: Eine erteilte Ausnahme ist zu widerrufen, wenn die Voraussetzungen nachträglich weggefallen sind.
+/-- § 26 Abs 4 letzter Satz: Eine erteilte Ausnahme ist zu widerrufen, wenn die Voraussetzungen nachträglich weggefallen sind (`voraussetzungen = nein`
+heißt: nachträglich weggefallen; von Anfang an fehlende Voraussetzungen regelt der Satz nicht).
 `widerrufen` ist der erlassene Widerrufsbescheid; ohne ihn wirkt die Ausnahme weiter. -/
 def ausnahmeAufrecht (erteilt widerrufen : Bool) : Bool := erteilt && !widerrufen
 
@@ -139,7 +140,7 @@ def pflichtAmTag (stichtag : Datum) (hauptferien schulfrei : Bool) : Option Bool
 inductive Grund where
   /-- Erkrankung des Kindes oder der Erziehungsberechtigten. -/
   | erkrankung
-  /-- Urlaub; `tageImJahr` sind die Urlaubstage im Betreuungsjahr einschließlich dieses Urlaubs. -/
+  /-- Urlaub; `tageImJahr` sind die Urlaubstage in Kalendertagen im Betreuungsjahr einschließlich dieses Urlaubs. -/
   | urlaub (tageImJahr : Nat)
   /-- Außergewöhnliches Ereignis. -/
   | aussergewoehnlich
@@ -156,9 +157,9 @@ def fernbleibenGerechtfertigt : Grund → Wertung
 
 /-! ## § 27: Information und was nicht frei ist -/
 
-/-- § 27 Abs 1 Satz 2: Information bis zum 1. April des Kalenderjahres. -/
-def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Bool :=
-  Datum.le informiert ⟨jahr, 4, 1⟩
+/-- § 27 Abs 1 Satz 2: Information bis zum 1. April des Kalenderjahres; ist dieser Tag frei, ist der nächste Werktag `offen`. -/
+def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 1⟩ informiert
 
 /-- Die Posten, nach denen § 27 fragt. -/
 inductive Posten where
@@ -229,10 +230,11 @@ theorem fernbleiben_grenzen :
     fernbleibenGerechtfertigt .erkrankung = .ja ∧ fernbleibenGerechtfertigt .sonstiger = .offen := by
   decide
 
-/-- § 27 Abs 1 Satz 2: am 1. April rechtzeitig, am 2. April nicht. -/
+/-- § 27 Abs 1 Satz 2: 2027 am 1. April rechtzeitig, am 2. April nicht; 2028 ist der 1. April ein Samstag, der 3. April offen. -/
 theorem information_grenzen :
-    informationRechtzeitig 2027 ⟨2027, 4, 1⟩ = true ∧ informationRechtzeitig 2027 ⟨2027, 4, 2⟩ = false := by
-  decide
+    informationRechtzeitig 2027 ⟨2027, 4, 1⟩ = .ja ∧ informationRechtzeitig 2027 ⟨2027, 4, 2⟩ = .nein ∧
+    informationRechtzeitig 2028 ⟨2028, 4, 3⟩ = .offen := by
+  decide +kernel
 
 /-- § 27 Abs 3: Auch bei Entgeltfreiheit sind Mahlzeiten und Spezialangebote nicht erfasst. -/
 theorem mahlzeiten_nie_erfasst (e : Bool) :

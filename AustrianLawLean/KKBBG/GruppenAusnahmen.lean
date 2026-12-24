@@ -38,7 +38,7 @@ rechtfertigt. Die Genehmigung hat befristet für höchstens drei Jahre zu erfolg
 Maßgabe, dass weitere Kinder befristet für die Dauer der Hauptferien oder eines Teiles davon in eine Gruppe aufgenommen
 werden dürfen, wenn die Zahl der gleichzeitig anwesenden Kinder die Höchstzahl gemäß Abs. 2 oder 5 nicht überschreitet.“
 
-§ 6 Abs 5 (LKT40017871), erster Halbsatz: „Die Landesregierung darf unter Bedachtnahme auf § 5 sowie einer auf dieser
+§ 6 Abs 5 (LKT40021368), erster Halbsatz: „Die Landesregierung darf unter Bedachtnahme auf § 5 sowie einer auf dieser
 Grundlage erlassenen Verordnung in der Bewilligung die Höchstzahl der Kinder, die in die Kinderbildungs- und
 -betreuungseinrichtung aufgenommen werden dürfen, abweichend von § 10 verringern, wenn die Größe des Gebäudes und der
 Liegenschaften eine Einschränkung erforderlich macht“.
@@ -59,6 +59,9 @@ sie galt (2023/24 und 2024/25, je 24), stimmt sie mit `KKBBG.Gruppen.hoechstzahl
 * **Niedrigere Höchstzahl aus der Bewilligung** (§ 6 Abs 5): `belegungZulaessig` nimmt sie als Eingabe. Das Gesetz spricht von
   der Höchstzahl der Kinder der Einrichtung; das Modell nimmt die auf die Gruppe entfallende Zahl und zählt Kinder mit
   Behinderung auch gegen sie doppelt (Lesart).
+* **Köpfe.** `zusaetzlich` und `davonAnwesend` (Abs 4) sowie `aufgenommen` und `gleichzeitigAnwesend` (Abs 6) sind Köpfe; ob
+  Kinder mit Behinderung hier doppelt zählen, sagt der Wortlaut nicht. Widersprüchliche Zahlen (mehr Kinder einer Teilgruppe als
+  insgesamt, mehr Anwesende als Zusätzliche) geben `offen`.
 * **Kein Antrag, keine Genehmigung.** Abs 4 und 5 sagen „darf … genehmigen“. `ja` heißt nur: die Voraussetzungen des Textes
   liegen vor, die Landesregierung darf genehmigen; ein Anspruch folgt daraus nicht.
 * **„von diesen“** (Abs 4) sind die höchstens zwei zusätzlichen Kinder.
@@ -66,22 +69,23 @@ sie galt (2023/24 und 2024/25, je 24), stimmt sie mit `KKBBG.Gruppen.hoechstzahl
   Aufnahmetag (Klemmregel am Monatsende) der Arbeitsbeginn nicht danach liegt. Ergibt das Rückwärtsrechnen vom Arbeitsbeginn
   einen anderen Tag (Monatsende), ist das Ergebnis `offen`. Ob „frühestens zwei Monate vor Arbeitsbeginn“ auch für die
   zweite Möglichkeit („aus vergleichbaren sozialen Gründen“) gilt, liest das Modell als nein: diese steht für sich.
-* **Kindergartengruppe** (Abs 5) ist die Gruppe des allgemeinen Kindergartens (lit a). Für andere Gruppenarten ist die Zahl 27
-  nicht geregelt (`none`).
-* **Befristung** (Abs 5): drei Jahre ab dem ersten Tag der Genehmigung; das Ende wird nicht auf einen Werktag verschoben, weil
-  keine Handlung daran hängt.
+* **Kindergartengruppe** (Abs 5): die Gruppe des allgemeinen Kindergartens (lit a). Nach § 1 Abs 2 lit b sind auch
+  Förderkindergärten und alterserweiterte Kindergruppen „Kindergärten“; ob Abs 5 für sie gilt, ist `offen`. Für Horte und
+  Kindertagesstätten ist die Zahl 27 nicht geregelt (`none`).
+* **Befristung** (Abs 5): höchstens drei Jahre; das Modell vergleicht die beantragte Dauer in Monaten (36) und rechnet kein Ende.
 * **Hauptferien** (Abs 6): Die Höchstzahl gilt für die gleichzeitig anwesenden Kinder; ob weitere Kinder aufgenommen werden,
   ist eine Befugnis („dürfen“).
 
 ## Rechtsprechung
 
-Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH mit den Suchworten ‚K-KBBG‘ ohne Treffer. Keine Rechtssätze zu § 10
+Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH nach der Norm ‚K-KBBG‘ ohne Treffer. Keine Rechtssätze zu § 10
 gefunden.
 
 ## Nicht modelliert
 
 * § 10 Abs 1 (Gruppenbildung) und die Frage, wer ein Kind mit Behinderung ist (§ 1 Abs 2, § 3).
 * Fassungen von § 10 vor dem 1. September 2023.
+* § 3 Abs 1 und 2: ob ein Kind mit Behinderung überhaupt aufgenommen werden darf; die Zählregeln setzen die Aufnahme voraus.
 * Sonderformen mit Bewilligung (§ 17a), die von §§ 5, 10 und 11 Abs 2 abweichen dürfen.
 * Die weiteren Bestimmungen zum Personaleinsatz (Gruppenpersonal) und zu Inklusionsgruppen (§ 1 Abs 2 lit j) außer dem
   Verbot der Überschreitung.
@@ -137,6 +141,11 @@ structure Belegung where
   /-- Davon schulpflichtige Kinder mit Behinderung. -/
   schulpflichtigMitBehinderung : Nat
 
+/-- Mehr Kinder einer Teilgruppe als insgesamt: eine unmögliche Eingabe. -/
+def Belegung.widerspruechlich (b : Belegung) : Bool :=
+  decide (b.kinder < b.mitBehinderung ∨ b.kinder < b.unterDrei ∨ b.kinder < b.schulpflichtig ∨
+    b.unterDrei < b.unterDreiMitBehinderung ∨ b.schulpflichtig < b.schulpflichtigMitBehinderung)
+
 /-- § 10 Abs 2 lit c und d: die Teilgrenze der Gruppenart als `(Grenze, Kinder nach Köpfen, davon mit Behinderung)`;
 `none`, wenn die Art keine Teilgrenze hat. -/
 def teilgrenze (b : Belegung) : Option (Nat × Nat × Nat) :=
@@ -160,7 +169,8 @@ höchstens fünf Kinder mit Behinderung in lit a, c, d, e, Teilgrenze nach lit c
 nach § 6 Abs 5 verringerte Höchstzahl (`none`: nicht verringert). `none` als Ergebnis für Jahre vor 2023/24. -/
 def belegungZulaessig (jahr : Nat) (bewilligt : Option Nat) (b : Belegung) : Option Wertung :=
   (hoechstzahl jahr b.art).map fun h =>
-    if (match bewilligt with | some n => min h n | none => h) < gesamtzahlMitBehinderung b.art b.kinder b.mitBehinderung then .nein
+    if b.widerspruechlich then .offen
+    else if (match bewilligt with | some n => min h n | none => h) < gesamtzahlMitBehinderung b.art b.kinder b.mitBehinderung then .nein
     else if behinderungsregelGilt b.art && decide (5 < b.mitBehinderung) then .nein
     else teilgrenzeEingehalten b
 
@@ -217,6 +227,7 @@ def anwesenheitErfuellt (stichtag : Datum) (a : Antrag4) : Bool :=
 Fassungen nicht gelesen). Stichtag ist der Tag der Entscheidung. -/
 def erhoehungGenehmigungsfaehig (stichtag aufnahme arbeitsbeginn : Datum) (a : Antrag4) : Wertung :=
   if Datum.lt stichtag beginnFassung2023 then .offen
+  else if a.zusaetzlich < a.davonAnwesend then .offen
   else if a.inklusionsgruppe || !a.antragDerLeiterin || !a.raeumlichUndPersonell || decide (2 < a.zusaetzlich) ||
       !anwesenheitErfuellt stichtag a then .nein
   else grundNachAbs4 a aufnahme arbeitsbeginn
@@ -234,10 +245,11 @@ structure Antrag5 where
   /-- Dauer der beantragten Genehmigung in Monaten. -/
   dauerMonate : Nat
 
-/-- § 10 Abs 5: Darf die Landesregierung 27 Kinder genehmigen? Nur in der Gruppe des allgemeinen Kindergartens (lit a); für andere
-Gruppenarten `none`. Höchstens drei Jahre (36 Monate). -/
+/-- § 10 Abs 5: Darf die Landesregierung 27 Kinder genehmigen? Für die anderen Kindergärten nach
+§ 1 Abs 2 lit b `offen`, für Horte und Kindertagesstätten `none`. Höchstens drei Jahre (36 Monate). -/
 def gruppe27Genehmigungsfaehig (stichtag : Datum) (g : Gruppenart) (a : Antrag5) : Option Wertung :=
-  if g ≠ .allgemeinerKindergarten then none
+  if g = .foerderkindergarten ∨ g = .alterserweitertKleinkinder ∨ g = .alterserweitertKinder then some .offen
+  else if g ≠ .allgemeinerKindergarten then none
   else if Datum.lt stichtag beginnFassung2023 then some .offen
   else if !a.antragDerTraegerin || decide (36 < a.dauerMonate) then some .nein
   else some (a.keineSteigerung.und a.keineWeitereGruppe)
@@ -271,11 +283,11 @@ example : gesamtzahlMitBehinderung .allgemeinerKindergarten 20 3 = 23 ∧
 /-- § 10 Abs 3, höchstens fünf: In lit a, c, d, e ist jede Belegung mit mehr als fünf Kindern mit Behinderung nach der Grundregel
 unzulässig, in jedem Kindergartenjahr ab 2023/24. -/
 theorem mehr_als_fuenf_nein (jahr : Nat) (bew : Option Nat) (b : Belegung) (hg : behinderungsregelGilt b.art = true)
-    (h : 5 < b.mitBehinderung) (w : Wertung) (hw : belegungZulaessig jahr bew b = some w) : w = .nein := by
+    (h : 5 < b.mitBehinderung) (hb : b.widerspruechlich = false) (w : Wertung) (hw : belegungZulaessig jahr bew b = some w) : w = .nein := by
   unfold belegungZulaessig at hw
   obtain ⟨x, _, hx⟩ := Option.map_eq_some_iff.mp hw
   subst hx
-  simp [hg, h]
+  simp [hg, h, hb]
 
 /-- Kindergartengruppe 2026/27 mit Doppelzählung: 19 Kinder, davon fünf mit Behinderung, zählen 24 (zulässig); 20 Kinder, davon
 fünf, zählen 25 (nicht). Sechs Kinder mit Behinderung sind auch bei kleiner Gruppe nicht zulässig. -/
@@ -302,7 +314,7 @@ theorem neun_schulpflichtige :
     belegungZulaessig 2026 none ⟨.alterserweitertKinder, 20, 1, 0, 0, 9, 1⟩ = some .offen := by
   decide
 
-/-- § 10 Abs 2 lit c: die siebte Grenze mit Doppelzählung. -/
+/-- § 10 Abs 2 lit c: die Grenze von sieben mit Doppelzählung. -/
 theorem sieben_unter_drei :
     belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 18, 0, 7, 0, 0, 0⟩ = some .ja ∧
     belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 18, 0, 8, 0, 0, 0⟩ = some .nein ∧
@@ -311,15 +323,15 @@ theorem sieben_unter_drei :
 
 /-- § 10 Abs 4 Satz 2: In Inklusionsgruppen ist eine Erhöhung nie genehmigungsfähig (ab 1. September 2023). -/
 theorem inklusion_nie (s au ab : Datum) (a : Antrag4) (hs : Datum.lt s beginnFassung2023 = false)
-    (h : a.inklusionsgruppe = true) : erhoehungGenehmigungsfaehig s au ab a = .nein := by
+    (hz : ¬a.zusaetzlich < a.davonAnwesend) (h : a.inklusionsgruppe = true) : erhoehungGenehmigungsfaehig s au ab a = .nein := by
   unfold erhoehungGenehmigungsfaehig
-  simp [hs, h]
+  simp [hs, hz, h]
 
 /-- § 10 Abs 4: höchstens zwei zusätzliche Kinder; drei sind nie genehmigungsfähig. -/
 theorem drei_nie (s au ab : Datum) (a : Antrag4) (hs : Datum.lt s beginnFassung2023 = false)
-    (h : 2 < a.zusaetzlich) : erhoehungGenehmigungsfaehig s au ab a = .nein := by
+    (hz : ¬a.zusaetzlich < a.davonAnwesend) (h : 2 < a.zusaetzlich) : erhoehungGenehmigungsfaehig s au ab a = .nein := by
   unfold erhoehungGenehmigungsfaehig
-  simp [hs, h]
+  simp [hs, hz, h]
 
 /-- Beispielantrag: Kindergarten, zwei zusätzliche Kinder, beide anwesend, Gründe gerechtfertigt. -/
 def beispielAntrag : Antrag4 :=
@@ -340,11 +352,12 @@ theorem erhoehung_2027_lockerung :
 /-- Ab 2027 ist in Kindergarten und Kindergruppe ab drei die Zahl der anwesenden zusätzlichen Kinder unerheblich. -/
 theorem anwesenheit_2027_unerheblich (s au ab : Datum) (a : Antrag4) (n : Nat)
     (hs : Datum.le beginnFassung2027 s = true)
-    (hg : a.art = .allgemeinerKindergarten ∨ a.art = .alterserweitertKinder) :
+    (hg : a.art = .allgemeinerKindergarten ∨ a.art = .alterserweitertKinder)
+    (hn : n ≤ a.zusaetzlich) (ha : a.davonAnwesend ≤ a.zusaetzlich) :
     erhoehungGenehmigungsfaehig s au ab { a with davonAnwesend := n } =
       erhoehungGenehmigungsfaehig s au ab a := by
   unfold erhoehungGenehmigungsfaehig anwesenheitErfuellt grundNachAbs4
-  rcases hg with h | h <;> simp [hs, h]
+  rcases hg with h | h <;> simp [hs, h, Nat.not_lt.mpr hn, Nat.not_lt.mpr ha]
 
 example : anwesenheitErfuellt ⟨2027, 1, 1⟩ { beispielAntrag with davonAnwesend := 2 } = true := by decide
 
@@ -356,13 +369,20 @@ theorem zwei_monate_grenzen :
     zweiMonateVorArbeitsbeginn ⟨2027, 2, 28⟩ ⟨2027, 4, 30⟩ = .offen := by
   decide
 
+/-- Unmögliche Eingaben geben `offen`: fünf Anwesende bei zwei Zusätzlichen, neun Schulpflichtige bei fünf Kindern. -/
+theorem unmoegliche_eingaben :
+    erhoehungGenehmigungsfaehig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ { beispielAntrag with davonAnwesend := 5 } = .offen ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 5, 0, 0, 0, 9, 0⟩ = some .offen := by
+  decide
+
 /-- § 10 Abs 5: 36 Monate sind genehmigungsfähig, 37 nicht; andere Gruppen als der allgemeine Kindergarten sind nicht geregelt. -/
 theorem gruppe27_grenzen :
     gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .allgemeinerKindergarten ⟨true, .ja, .ja, 36⟩ = some .ja ∧
     gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .allgemeinerKindergarten ⟨true, .ja, .ja, 37⟩ = some .nein ∧
     gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .allgemeinerKindergarten ⟨true, .nein, .offen, 36⟩ = some .nein ∧
     gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .allgemeinerKindergarten ⟨false, .ja, .ja, 36⟩ = some .nein ∧
-    gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .allgemeinerHort ⟨true, .ja, .ja, 36⟩ = none := by
+    gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .allgemeinerHort ⟨true, .ja, .ja, 36⟩ = none ∧
+    gruppe27Genehmigungsfaehig ⟨2026, 12, 24⟩ .alterserweitertKinder ⟨true, .ja, .ja, 36⟩ = some .offen := by
   decide
 
 /-- § 10 Abs 5 mit Abs 3: 27 Plätze, mit fünf Kindern mit Behinderung also 22 Köpfe; 23 Köpfe nicht. -/
