@@ -36,7 +36,7 @@ Entscheidung“ ist ein Parameter nötig (Wertung).
 
 ## Nicht modelliert
 
-* Die Abwägung der Dauer und Intensität (§ 32a UbG), die Entlassungsgespräche, der Behandlungsplan und die Verständigung nach der Aufhebung (§ 32b UbG), das Verfahren bei Aufhebung durch das Gericht (§§ 20, 26, 29), die Folge der Aufhebung für einen Patienten, der nach § 37a UbG außerhalb der Abteilung behandelt wird
+* Die Abwägung der Dauer und Intensität (§ 32a UbG), die Entlassungsgespräche, der Behandlungsplan und die Verständigung nach der Aufhebung (§ 32b UbG), das Verfahren bei Aufhebung durch das Gericht (§§ 20, 26, 29), die Folge der Aufhebung für einen Patienten, der nach § 37a UbG außerhalb der Abteilung behandelt wird (`UbG.GefahrImVerzug.ausserhalbBehandlung`)
   (Fortbestand der Unterbringung „nach Maßgabe des § 32 Abs. 3 Z 2 und 3“).
 * Wer der behandelnde Arzt oder der Abteilungsleiter ist (§ 2 Abs 3 UbG).
 

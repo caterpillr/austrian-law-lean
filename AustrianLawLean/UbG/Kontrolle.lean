@@ -59,6 +59,7 @@ Abgefragt: `ris.py judikatur "UbG §19" --gericht Justiz --text` (10 Treffer, al
 
 ## Nicht modelliert
 
+* Bei Minderjährigen: Selbständig vor Gericht handeln können nach § 40b Abs 1 nur Mündige (`UbG.Minderjaehrige.handeltSelbstaendig`); für Unmündige sagt das Gesetz nichts. Der Rekurs ‚Patient‘ ist hier ohne Alter gerechnet.
 * Die Anhörung im Einzelnen (§ 19 Abs 2 bis 4), die mündliche Verhandlung (§§ 22 bis 25: Sachverständige, Ladung, Öffentlichkeit), die schriftliche Ausfertigung und Zustellung des Beschlusses
   (§ 27: sieben Tage, wenn die Unterbringung noch andauert), das Rekursverfahren (§ 29: 14 Tage für das Gericht zweiter Instanz) und der Revisionsrekurs (§ 29a), die Ausführungsfrist von drei Tagen (§ 20 Abs 2 letzter Satz).
 * Die weitere Unterbringung (§ 30, siehe `UbG.Fortdauer`), die Aufhebung vor Ablauf der Fristen auf Antrag (§ 31), die nachträgliche Überprüfung (§ 38a).
