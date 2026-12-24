@@ -1,0 +1,118 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001955",
+  "indizes": [
+    "3800 Verwaltungsabgaben"
+  ],
+  "normen": [
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40036654",
+      "hash": "sha256:d75596b2f7e1c9c347ee56e4ff2cf90abbee4aebda28b91cb791f0e5be920a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40036655",
+      "hash": "sha256:f8727939ecc08ec048aa64b488c2bb841fdf1570be94b0bc3eb36310783b1545",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40036656",
+      "hash": "sha256:ed1b997227e457987fe55c57f1a8889f26ff591230cd265db99c20b5f657f4de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40036657",
+      "hash": "sha256:8db4020224c8522d3dd8c68f65d2dc55a585d0bbab8f95ebfde7fed4b5b83faa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40036658",
+      "hash": "sha256:02b3937332a0e630710b0ff60414d21931407db34415e7863fa95fd4d2b1a0bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40036659",
+      "hash": "sha256:2c97b44074e58c011e0af597d43b20296a1e71f26031f9185cd61918f3cf19c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40036660",
+      "hash": "sha256:1f79b7512a2d47df38814d6d58e8e7a780ec662fba9248745942d2b4cf7388df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Gemeinde-Verwaltungsabgabenverordnung 2026",
+      "gesetzesnummer": "20001955",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LST40036661",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}
