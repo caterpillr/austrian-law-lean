@@ -137,7 +137,7 @@ betrifft nur § 35, nicht § 37. ‚Dieselbe Finanzstrafbehörde‘ ist ein Para
 * Vergleich in der ‚Gesamtauswirkung‘ (§ 4 Abs 2): Verglichen werden hier nur die Wertgrenzen, wie in 13 Os 47/25y. Dass das spätere Recht aus anderen Gründen strenger ist, bleibt außer Betracht.
 * Zweiter Rechtsgang: Hebt eine höhere Instanz auf und wird neu entschieden, sagt § 4 Abs 2 nicht, ob die erste oder die neue Entscheidung zählt; der Tag ist Eingabe.
 * Für Verfahren, die am 1. Jänner 2011 anhängig waren, ließ § 265 Abs 1p die alten Wertgrenzen der §§ 53 und 58 Abs 2 weitergelten. Der Verfassungsgerichtshof hat das aufgehoben (G 94/2017, siehe Rechtsprechung). Dass bis dahin danach entschieden wurde, bildet `organNachRecht` für die Jahre 2011 bis 2017 nicht ab.
-* § 265 Abs 2c (alte Taten, die nur wegen der Behördenreform vor den Spruchsenat kämen) ist nicht modelliert.
+* § 265 Abs 2c (alte Taten, die nur wegen der Behördenreform vor den Spruchsenat kämen) steht in `Uebergang.spruchsenatNach2c`.
 
 ## Auslegung
 

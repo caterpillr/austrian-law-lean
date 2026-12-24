@@ -56,7 +56,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 175 (31/0/15), §
 ## Zeitlicher Bereich
 
 * Seit 1. März 2014. Davor inhaltlich gleich seit 1. Jänner 2014 (`NOR40154161`, `NOR40144952`), zuvor mit einer Behörde zweiter Instanz statt des Bundesfinanzgerichts. Fahndung und § 179 Abs 3 gibt es seit 1. August 2013. Außer `fahndung` haben die Funktionen keine Eingabe für die Fassung und gelten nur für den Vollzug seit 1. März 2014.
-* § 265 Abs 1v enthält eine Übergangsregel für Erklärungen vor dem 1. August 2013; sie ist nicht modelliert.
+* Für Erklärungen vor dem 1. August 2013 gilt § 265 Abs 1v (`Uebergang.einigungsfristBeginn`).
 
 ## Nicht modelliert
 

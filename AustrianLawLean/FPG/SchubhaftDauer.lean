@@ -195,10 +195,10 @@ theorem ohne_realisierbarkeit_aufzuheben (f : Fall) (h : Tag) (b : Bool) (e : Op
     Aufhebung.nichtRealisierbar ∈ aufhebungsgruende f h b e u false := by
   simp [aufhebungsgruende]
 
-/-- Ein Beispiel für den Anschluss an § 22a BFA-VG: Beschwerde am Montag, 7. Dezember 2026, Entscheidungsfrist (verschoben) nicht nach dem 21. Tag. -/
+/-- Ein Beispiel für den Anschluss an § 22a BFA-VG: Beschwerde am Montag, 7. Dezember 2026, und am Freitag, 18. Dezember 2026: Auch das spätere Ende der Entscheidungsfrist liegt nicht nach dem 21. Tag. -/
 theorem entscheidung_frist_vor_freilassung :
-    BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 7) 0 ≤ freilassungSpaetestens (tagNr 2026 12 7) ∧
-    BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 18) 0 ≤ freilassungSpaetestens (tagNr 2026 12 18) := by decide
+    (BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 7) 0).spaet ≤ freilassungSpaetestens (tagNr 2026 12 7) ∧
+    (BFAVG.Schubhaftkontrolle.entscheidungSpaetestens (tagNr 2026 12 18) 0).spaet ≤ freilassungSpaetestens (tagNr 2026 12 18) := by decide
 
 /-! ## Beispiele (Nicht-Leerheit: jeder Grund der Aufhebung kommt vor) -/
 

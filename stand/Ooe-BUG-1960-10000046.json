@@ -31,6 +31,23 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Umlagen.lean"
       ],
+      "land": "Oberösterreich",
+      "historisch": [
+        "LOO12000417"
+      ]
+    },
+    {
+      "kurz": "Oö. BUG 1960",
+      "gesetzesnummer": "10000046",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "LOO40022454",
+      "hash": "sha256:6229d4048b00d1cb45b0a45c6ed36d5a24410d8b4b1accc364fcafbbf9c1580f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Umlagen.lean"
+      ],
       "land": "Oberösterreich"
     }
   ]
