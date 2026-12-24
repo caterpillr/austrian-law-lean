@@ -1,0 +1,149 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Kärntner Schischulgesetz: Bewilligung und persönliche und sachliche Anforderungen (§§ 1, 3, 4)
+
+Fassung: RIS, Landesrecht Kärnten, Gesamtfassung am 24. Dezember 2026 (Abruf), Gesetzesnummer 10000216 (K-SSchG),
+Stammfassung LGBl Nr 53/1997 (WV), zuletzt geändert durch LGBl Nr 51/2024 (Art XXI: § 21 „Umsetzung von Unionsrecht“).
+Dokumentnummern der Paragraphen: § 3a `LKT40016789`, § 21 `LKT40019673`; für §§ 1, 3, 4 ist die Dokumentnummer
+nicht festgestellt (Gesamtfassung gelesen).
+Das Inkrafttreten der Novellen LGBl Nr 69/2022 und 51/2024 für dieses Modell ist nicht gefunden (Lücke, siehe „Nicht modelliert“).
+
+* **§ 1 Abs 1 und 2 K-SSchG:** Der selbständige erwerbsmäßige Unterricht im Schilaufen (Betrieb einer Schischule) bedarf der Bewilligung der Landesregierung. „Die Bewilligung ist zu erteilen, wenn ein Bewerber die persönlichen Voraussetzungen (§ 3) und die sachlichen Anforderungen (§ 4) erfüllt.“
+* **§ 3 Abs 1 Z 1 bis 9 K-SSchG:** Die persönlichen Voraussetzungen sind: die österreichische Staatsbürgerschaft oder die eines Mitgliedstaates der Europäischen Union; die Volljährigkeit und Entscheidungsfähigkeit; die Verläßlichkeit; ein Alter von mindestens 24 Jahren; die körperliche und gesundheitliche Eignung; die Diplomschilehrerprüfung; die Schiführerprüfung; die Verwendung als Diplomschilehrer an einer inländischen Schischule durch mindestens zwei Saisonen nach der Diplomschilehrerprüfung; der Nachweis von unternehmerischem Wissen und Können nach Maßgabe einer Verordnung (Z 8a); die zur Erteilung des Unterrichts unumgänglich notwendigen Kenntnisse der deutschen Sprache.
+* **§ 3 Abs 2 K-SSchG:** „Die zur Führung einer Schischule erforderliche Verläßlichkeit ist dann gegeben, wenn die Persönlichkeit des Antragstellers erwarten läßt, daß er bei der Ausübung seiner Tätigkeit mit dem erforderlichen Verantwortungsbewußtsein und der entsprechenden Sorgfalt tätig sein wird und die ihm durch dieses Gesetz auferlegten Pflichten erfüllen wird.“
+* **§ 3 Abs 3 K-SSchG:** „Die erforderliche Verlässlichkeit ist jedenfalls dann nicht gegeben, wenn der Antragsteller a) wegen einer vorsätzlichen, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung oder b) wegen einer aus Gewinnsucht begangenen oder gegen die öffentliche Sittlichkeit verstoßenden sonstigen strafbaren Handlung von einem ordentlichen Gericht rechtskräftig verurteilt wurde und die Verurteilung in Strafregisterbescheinigungen aufzunehmen ist.“
+* **§ 4 Abs 1 lit a bis d K-SSchG:** Nachzuweisen sind das Verfügungsrecht über für ein Schischulbüro geeignete Räumlichkeiten mit sanitären Anlagen, das Verfügungsrecht über einen geeigneten Schischulsammelplatz, das Verfügungsrecht über ein geeignetes Anfängerübungsgelände (ein Mitbenützungsrecht genügt) und eine ausreichende Haftpflichtversicherung. Nach § 4 Abs 4 kann die Anforderung lit a bis c auch durch eine bindende Zusage nachgewiesen werden.
+
+## Rechtsprechung
+
+Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schischulgesetz“ und „Schischule“. Zum Kärntner Schischulgesetz wurde kein Rechtssatz gefunden, der sich auf §§ 1, 3 oder 4 bezieht. Nicht abgefragt: die Treffer jenseits der ersten Seite (Vwgh „Schischule“, 226 Treffer, nur Seite 1 gelesen). Dieses Modul zieht daher keine Rechtsprechung heran.
+
+## Befunde
+
+* **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`mangel_schlaegt_offen`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 Abs 1 erfüllt sind. Fehlt eine Tatsache, ist das Ergebnis `nein`.
+* **Die Verläßlichkeit hat einen Vorrang der Tatbestände (`verlaesslich_feststehend`):** Liegt eine Verurteilung nach Abs 3 vor, die in die Strafregisterbescheinigung aufzunehmen ist, ist die Verläßlichkeit `nein` für jede Persönlichkeitsprüfung. Sonst entscheidet Abs 2 (Wertung).
+* **Das Alter von 24 Jahren ist eine Grenze auf den Tag (`alter_grenze`):** Am 23. Geburtstag fehlt noch ein Jahr; am 24. Geburtstag ist die Grenze erreicht. Gerechnet werden vollendete Lebensjahre (Lesart, siehe `Grundlagen/Lebensalter.lean`).
+
+## Nicht modelliert
+
+* § 2 (Schischulen als Unternehmen, Auskunftspflichten), § 3a (juristische Personen und Gesellschaften), § 1a (Dienstleistungsfreiheit und Mitgliedstaaten), die Standorte in §§ 1 Abs 3 und 3b.
+* Die Verordnung zu § 3 Abs 1 Z 6 bis 8a und zu § 4 Abs 4 (Prüfungen und Anforderungen im Einzelnen): die Nachweise sind Eingaben.
+* Die Übergangsbestimmungen der Anlage 1 (Artikel II der Novellen LGBl 3/1990, 29/1992, 4/2007, 34/2010 und folgende): sie betreffen Bewilligungen vor den genannten Fassungen; das Modell gilt für die heutige Fassung.
+* **Lücke:** Der Inkrafttretensartikel der Novellen LGBl Nr 69/2022 und LGBl Nr 51/2024 ist im Gesetzestext der Gesamtfassung nicht gefunden (Reader-Bericht, Punkt 3 und 4). Ob das Modell für den Stichtag der Novelle gilt, ist offen.
+* Der Nachweis der Verläßlichkeit durch Strafregister (Tilgung, Auskunftsbeschränkung) und die Wertung der Persönlichkeit (Abs 2) sind Eingaben.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.KtnSSchG.Schischulbewilligung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Eingaben für § 3 und § 4. Tatsachen sind Pflichtfelder ohne Voreinstellung; die Persönlichkeit ist eine Wertung (Abs 2). -/
+structure Bewerber where
+  /-- § 3 Abs 1 Z 1: Staatsbürgerschaft Österreichs oder eines Mitgliedstaates der EU. -/
+  staatsbuergerschaftEU : Bool
+  /-- § 3 Abs 1 Z 2: Volljährigkeit und Entscheidungsfähigkeit. -/
+  volljaehrig : Bool
+  /-- § 3 Abs 1 Z 4: Geburtsdatum (Eingabe in Tagen, nicht in Jahren). -/
+  geburt : Datum
+  /-- Stichtag der Prüfung (Antragstellung). -/
+  stichtag : Datum
+  /-- § 3 Abs 3 lit a: vorsätzliche Handlung mit mehr als einjähriger Freiheitsstrafe, rechtskräftig verurteilt. -/
+  verurteiltVorsatz : Bool
+  /-- § 3 Abs 3 lit b: Gewinnsucht oder Sittlichkeit, rechtskräftig verurteilt. -/
+  verurteiltGewinnsucht : Bool
+  /-- § 3 Abs 3: die Verurteilung ist in die Strafregisterbescheinigung aufzunehmen. -/
+  strafregisterAufnahme : Bool
+  /-- § 3 Abs 2: Persönlichkeit läßt verantwortungsbewußtes Tätigsein erwarten (Wertung des Aufrufers). -/
+  persoenlichkeit : Wertung
+  /-- § 3 Abs 1 Z 5: körperliche und gesundheitliche Eignung (Zeugnis, Abs 4). -/
+  gesund : Bool
+  /-- § 3 Abs 1 Z 6: Diplomschilehrerprüfung. -/
+  diplomschilehrer : Bool
+  /-- § 3 Abs 1 Z 7: Schiführerprüfung. -/
+  schifuehrer : Bool
+  /-- § 3 Abs 1 Z 8: Verwendung als Diplomschilehrer durch mindestens zwei Saisonen. -/
+  zweiSaisonen : Bool
+  /-- § 3 Abs 1 Z 8a: unternehmerisches Wissen und Können nach Verordnung. -/
+  unternehmerWissen : Bool
+  /-- § 3 Abs 1 Z 9: Kenntnisse der deutschen Sprache. -/
+  deutsch : Bool
+  /-- § 4 Abs 1 lit a: Räumlichkeiten für das Schischulbüro (oder bindende Zusage, Abs 4). -/
+  raeume : Bool
+  /-- § 4 Abs 1 lit b: Schischulsammelplatz. -/
+  sammelplatz : Bool
+  /-- § 4 Abs 1 lit c: Anfängerübungsgelände (Mitbenützungsrecht genügt). -/
+  anfaengerGelaende : Bool
+  /-- § 4 Abs 1 lit d: ausreichende Haftpflichtversicherung. -/
+  haftpflicht : Bool
+
+/-- § 3 Abs 1 Z 4: vollendete Lebensjahre mindestens 24 (Lesart: vollendete Jahre am Stichtag). -/
+def alterGenug (b : Bewerber) : Bool :=
+  decide (24 ≤ AustrianLawLean.Grundlagen.Datum.lebensalter b.geburt b.stichtag)
+
+/-- § 3 Abs 2 und 3: feststehende Verurteilung (lit a oder b, mit Aufnahme ins Strafregister) ergibt `nein`;
+    sonst entscheidet die Persönlichkeit (Wertung). -/
+def verlaesslich (verurteilt : Bool) (persoenlichkeit : Wertung) : Wertung :=
+  if verurteilt then nein else persoenlichkeit
+
+/-- § 3 Abs 1 Z 1, 2, 4 bis 9 und Abs 2, 3. -/
+def persoenlich (b : Bewerber) : Wertung :=
+  und (ofBool b.staatsbuergerschaftEU)
+    (und (ofBool b.volljaehrig)
+      (und (verlaesslich ((b.verurteiltVorsatz || b.verurteiltGewinnsucht) && b.strafregisterAufnahme) b.persoenlichkeit)
+        (und (ofBool (alterGenug b))
+          (und (ofBool b.gesund)
+            (und (ofBool b.diplomschilehrer)
+              (und (ofBool b.schifuehrer)
+                (und (ofBool b.zweiSaisonen)
+                  (und (ofBool b.unternehmerWissen) (ofBool b.deutsch)))))))))
+
+/-- § 4 Abs 1 lit a bis d. -/
+def sachlich (b : Bewerber) : Wertung :=
+  und (ofBool b.raeume) (und (ofBool b.sammelplatz) (und (ofBool b.anfaengerGelaende) (ofBool b.haftpflicht)))
+
+/-- § 1 Abs 2: die Bewilligung ist zu erteilen, wenn die persönlichen und die sachlichen Anforderungen erfüllt sind. -/
+def erteilung (b : Bewerber) : Wertung :=
+  und (persoenlich b) (sachlich b)
+
+/-- Beispiel: ein Bewerber, der alle Anforderungen erfüllt, geboren am 24. Dezember 2000. -/
+def beispielBewerber : Bewerber :=
+  { staatsbuergerschaftEU := true, volljaehrig := true,
+    geburt := ⟨2000, 12, 24⟩, stichtag := ⟨2025, 6, 1⟩,
+    verurteiltVorsatz := false, verurteiltGewinnsucht := false, strafregisterAufnahme := false,
+    persoenlichkeit := ja, gesund := true, diplomschilehrer := true, schifuehrer := true,
+    zweiSaisonen := true, unternehmerWissen := true, deutsch := true,
+    raeume := true, sammelplatz := true, anfaengerGelaende := true, haftpflicht := true }
+
+/-- Beispiel: die Persönlichkeit ist offen, sonst alles erfüllt. -/
+def beispielOffen : Bewerber := { beispielBewerber with persoenlichkeit := offen }
+
+/-- Beispiel: eine rechtskräftige Verurteilung wegen Vorsatz, ins Strafregister aufzunehmen. -/
+def beispielVerurteilt : Bewerber :=
+  { beispielBewerber with verurteiltVorsatz := true, strafregisterAufnahme := true }
+
+/-- Grenze des Alters (§ 3 Abs 1 Z 4): am 23. Geburtstag fehlt noch ein Jahr, am 24. Geburtstag ist er erreicht. -/
+theorem alter_grenze :
+    AustrianLawLean.Grundlagen.Datum.lebensalter ⟨2000, 12, 24⟩ ⟨2024, 12, 23⟩ = 23 ∧
+    AustrianLawLean.Grundlagen.Datum.lebensalter ⟨2000, 12, 24⟩ ⟨2024, 12, 24⟩ = 24 := by
+  decide
+
+/-- Ein feststehender Mangel schlägt eine offene Wertung: eine rechtskräftige Verurteilung macht die Verläßlichkeit `nein`, auch wenn die Persönlichkeit offen ist. -/
+theorem verlaesslich_feststehend (w : Wertung) : verlaesslich true w = nein := by
+  rfl
+
+/-- Beispiel für ein Ergebnis `ja`. -/
+example : erteilung beispielBewerber = ja := by decide
+
+/-- Eine Verurteilung mit Strafregisteraufnahme verhindert die Erteilung, auch bei offener Persönlichkeit. -/
+example : erteilung beispielVerurteilt = nein := by decide
+
+/-- Eine offene Persönlichkeit lässt die Erteilung offen. -/
+example : erteilung beispielOffen = offen := by decide
+
+end AustrianLawLean.KtnSSchG.Schischulbewilligung
