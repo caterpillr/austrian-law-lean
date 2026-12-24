@@ -77,7 +77,11 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 149 (2, beide gelesen),
 
 ## Spannungen
 
-* **§ 150 Abs 1 Satz 1:** ‚bei Stückaktien die Zahl und der Ausgabebetrag‘: Ob der Ausgabebetrag auch bei Nennbetragsaktien festzusetzen ist, bleibt offen (`ausgabebetragBeiNennbetrag150`); § 161 sagt ausdrücklich ‚jeweils‘.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **§ 149 Abs 1 Satz 2:** ‚eine andere Kapitalmehrheit‘: Ob eine Klausel, die die Hälfte oder weniger genügen lässt, wegfällt und das Gesetz gilt, sagt der Text nicht (`kapitalErreicht` antwortet zwischen der Hälfte und drei Vierteln offen).
+* **§ 150 Abs 1 Satz 1:** ‚bei Stückaktien die Zahl und der Ausgabebetrag‘: Ob der Ausgabebetrag auch bei Nennbetragsaktien festzusetzen ist, bleibt offen (`fehlendeFestsetzungen150`); § 161 sagt ausdrücklich ‚jeweils‘.
+* **§ 152 Abs 1 Satz 2:** Ob ein Schein, der nicht doppelt ausgestellt ist, nichtig ist, sagt Abs 2 nicht (er nennt Angaben und Beschränkungen; `zeichnungNichtig152` antwortet offen).
 * **§ 153 Abs 3:** Eine sachliche Rechtfertigung des Ausschlusses steht nicht im Text. Gefunden wurde eine Aussage des OGH nur zum genehmigten Kapital (6Ob178/22b); `ausschlussZulaessig153` antwortet bei verneinter Rechtfertigung offen.
 
 ## Befunde
@@ -87,11 +91,13 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 149 (2, beide gelesen),
 * **Zeichnungsschein:** Das ist die schriftliche Erklärung, neue Aktien zu übernehmen. Fehlt eine Angabe, ist er nichtig (`zeichnung_ag152`). Ist die Erhöhung bis zum genannten Tag nicht eingetragen, ist er unverbindlich (`unverbindlichkeit_ag152`).
 * **Bezugsrecht (`bezugsverhaeltnis_ag153`):** Wer Aktien hat, darf im selben Verhältnis neue beziehen, mindestens zwei Wochen lang. Ein Ausschluss geht nur im Erhöhungsbeschluss mit Ankündigung, Bericht und drei Vierteln (`ausschluss_ag153`); die Vorzugsaktionäre behalten ihr Recht auf neue gleichrangige Aktien (`vorzug_bezug_unentziehbar_ag153`).
 
-**Annahmen:** (1) Eine Satzungsklausel zur Kapitalmehrheit ist ein Bruch oder die einfache Mehrheit. (2) Die Bezugsfrist misst sich vom Beginn bis zum Ende; ‚mindestens zwei Wochen‘ heißt Ende frühestens 14 Tage nach Beginn. (3) ‚Unerheblich‘ und ‚noch geleistet werden können‘ sind Wertungen. (4) Ob eine Beschränkung im Zeichnungsschein vorliegt, ist Eingabe.
+**Annahmen:** (1) Eine Satzungsklausel zur Kapitalmehrheit ist ein Bruch oder die einfache Mehrheit; ein Bruch von höchstens der Hälfte ist keine Kapitalmehrheit. (2) Die Bezugsfrist misst sich vom Beginn bis zum Ende; ‚mindestens zwei Wochen‘ heißt Ende frühestens 14 Tage nach Beginn. (3) ‚Unerheblich‘ und ‚noch geleistet werden können‘ sind Wertungen. (4) Ob eine Beschränkung im Zeichnungsschein vorliegt, ist Eingabe.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p150/abs3/satz2: Verweisung auf §§ 25 Abs 3 bis 5, 26, 27, 42 und 44 für die Prüfer; dort gerechnet (Module zur Gründung) und hier nicht wiederholt.
+
+Übergang: § 262 Abs 16 AktG (Hauptversammlung vor dem 1. August 2009 einberufen: altes Recht) ist für § 150 Abs 1 und § 153 Abs 4 gerechnet (`Abstimmungsergebnis128.seitHV`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,6 +112,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn notwendigeBedingung)
 open AustrianLawLean.AktG.GruenderFirma (seit fassung2009)
 open AustrianLawLean.AktG.Grundzuege (einfacheMehrheit dreiViertelKapital satzungsaenderungBeschlossen Aktienart)
+open AustrianLawLean.AktG.Abstimmungsergebnis128 (seitHV)
 
 /-! ## Mehrheiten (§ 149 Abs 1, § 153 Abs 3, § 160 Abs 1) -/
 
@@ -119,20 +126,29 @@ inductive Kapitalmehrheit where
   | bruch (zaehler nenner : Nat)
   deriving DecidableEq, Repr
 
-/-- Ist die Kapitalmehrheit erreicht? Ein unmöglicher Bruch (Nenner null oder über eins) gilt nicht (`none`). -/
-def kapitalErreicht (m : Kapitalmehrheit) (jaKapital vertreten : Nat) : Option Bool :=
+/-- Ist die Kapitalmehrheit erreicht? Ein unmöglicher Bruch (Nenner null, über eins oder null) gilt nicht (`none`). Ein Bruch von höchstens der Hälfte
+    ist keine Kapitalmehrheit: Ab drei Vierteln ja (auch nach dem Gesetz), bis zur Hälfte nein, dazwischen `offen` (ob die Klausel dann wegfällt und
+    das Gesetz gilt, sagt der Text nicht). -/
+def kapitalErreicht (m : Kapitalmehrheit) (jaKapital vertreten : Nat) : Option Wertung :=
   match m with
-  | .gesetzlich => some (dreiViertelKapital jaKapital vertreten)
-  | .einfach => some (decide (0 < vertreten) && decide (vertreten < 2 * jaKapital))
+  | .gesetzlich => some (Wertung.ofBool (dreiViertelKapital jaKapital vertreten))
+  | .einfach => some (Wertung.ofBool (decide (0 < vertreten) && decide (vertreten < 2 * jaKapital)))
   | .bruch z n =>
-      if n = 0 || n < z || z = 0 then none else some (decide (0 < vertreten) && decide (z * vertreten ≤ n * jaKapital))
+      if n = 0 || n < z || z = 0 then none
+      else if 2 * z ≤ n then
+        some (if 0 < vertreten && 3 * vertreten ≤ 4 * jaKapital then .ja else if 2 * jaKapital ≤ vertreten then .nein else .offen)
+      else some (Wertung.ofBool (decide (0 < vertreten) && decide (z * vertreten ≤ n * jaKapital)))
 
-/-- **§ 149 Abs 1:** Ist der Erhöhungsbeschluss gefasst? Einfache Stimmenmehrheit (§ 121 Abs 2) und Kapitalmehrheit; die Satzung kann die drei Viertel
+/-- Die gemeinsame Bauart für Beschlüsse mit Kapitalmehrheit (§ 149 Abs 1, § 160 Abs 1): einfache Stimmenmehrheit (§ 121 Abs 2) und Kapitalmehrheit. -/
+def mehrheit149 (satzung : Kapitalmehrheit) (ja nein jaKapital vertreten : Nat) : Option Wertung :=
+  (kapitalErreicht satzung jaKapital vertreten).map (Wertung.und (Wertung.ofBool (einfacheMehrheit ja nein)))
+
+/-- **§ 149 Abs 1:** Ist der Erhöhungsbeschluss gefasst? Einfache Stimmenmehrheit und Kapitalmehrheit (`mehrheit149`); die Satzung kann die drei Viertel
     durch eine andere, auch kleinere, Kapitalmehrheit ersetzen.
     * @key p149/abs1/satz1
     * @key p149/abs1/satz2 -/
-def erhoehungBeschlossen149 (tag : Datum) (satzung : Kapitalmehrheit) (ja nein jaKapital vertreten : Nat) : Option (Option Bool) :=
-  seit fassung2009 tag ((kapitalErreicht satzung jaKapital vertreten).map (fun k => einfacheMehrheit ja nein && k))
+def erhoehungBeschlossen149 (tag : Datum) (satzung : Kapitalmehrheit) (ja nein jaKapital vertreten : Nat) : Option (Option Wertung) :=
+  seit fassung2009 tag (mehrheit149 satzung ja nein jaKapital vertreten)
 
 /-- Die Kapitalmehrheit, wenn die Satzung die drei Viertel **nur durch eine größere** ersetzen darf (§ 153 Abs 3 Satz 3, § 160 Abs 1 Satz 1): Eine
     kleinere ist unbeachtlich. -/
@@ -142,13 +158,13 @@ def nurGroesser (m : Kapitalmehrheit) : Kapitalmehrheit :=
   | _ => .gesetzlich
 
 /-- **§ 149 Abs 2:** Bei mehreren Gattungen stimmberechtigter Aktien braucht jede in gesonderter Abstimmung die Mehrheit des Abs 1. Je Gattung `(ja,
-    nein, jaKapital, vertreten)`. Bei nur einer Gattung gibt es keinen Sonderbeschluss. Die Satzungsmehrheit gilt für alle.
+    nein, jaKapital, vertreten)`. Bei nur einer Gattung gibt es keinen Sonderbeschluss. Die Satzungsmehrheit gilt für alle; eine unmögliche
+    Satzungsklausel ergibt keine Antwort (`none`).
     * @key p149/abs2 -/
 def gattungenZugestimmt149 (tag : Datum) (satzung : Kapitalmehrheit) (gattungen : List (Nat × Nat × Nat × Nat)) : Option Ausgang :=
-  seit fassung2009 tag
-    (if gattungen.length ≤ 1 then .nichtGeregelt
-     else notwendigeBedingung (Wertung.ofBool (gattungen.all (fun g =>
-       einfacheMehrheit g.1 g.2.1 && (kapitalErreicht satzung g.2.2.1 g.2.2.2).getD false))))
+  if gattungen.length ≤ 1 then seit fassung2009 tag .nichtGeregelt
+  else (gattungen.mapM (fun g => mehrheit149 satzung g.1 g.2.1 g.2.2.1 g.2.2.2)).bind (fun ws =>
+    seit fassung2009 tag (notwendigeBedingung (ws.foldl Wertung.und .ja)))
 
 /-! ## Mindestbetrag, ausstehende Einlagen, Stückaktien (§ 149 Abs 1, 3, 4) -/
 
@@ -194,21 +210,28 @@ def fehlendeFestsetzungen (art : Aktienart) (ausgabebetragAuchBeiNennbetrag gege
          (if ausgabebetragAuchBeiNennbetrag && !ausgabebetrag then [.ausgabebetrag] else [])
      | .stueck => (if zahl then [] else [.zahl]) ++ (if ausgabebetrag then [] else [.ausgabebetrag]))
 
-/-- **§ 150 Abs 1 Satz 1:** Fehlende Festsetzungen im Erhöhungsbeschluss. Bei Nennbetragsaktien ist offen, ob auch der Ausgabebetrag festzusetzen ist
-    (`ausgabebetragBeiNennbetrag150`); er ist hier nicht verlangt.
-    * @key p150/abs1/satz1 -/
-def fehlendeFestsetzungen150 (tag : Datum) (art : Aktienart) (gegenstand person nennbetrag zahl ausgabebetrag : Bool) : Option (List Festsetzung150) :=
-  seit fassung2009 tag (fehlendeFestsetzungen art false gegenstand person nennbetrag zahl ausgabebetrag)
+/-- Der Befund nach § 150 Abs 1: was sicher fehlt und was nach dem Wortlaut offen ist. -/
+structure Festsetzungsbefund150 where
+  /-- Fehlende Festsetzungen. -/
+  fehlt : List Festsetzung150
+  /-- Nicht festgesetzt, aber offen, ob nötig. -/
+  offen : List Festsetzung150
+  deriving DecidableEq, Repr
 
-/-- Verlangt § 150 bei Nennbetragsaktien auch den Ausgabebetrag? Wortlaut ‚bei Nennbetragsaktien der Nennbetrag, bei Stückaktien die Zahl und der
-    Ausgabebetrag‘: beide Lesarten sind möglich (in § 161 steht ‚jeweils‘). -/
-def ausgabebetragBeiNennbetrag150 : Wertung := .offen
+/-- **§ 150 Abs 1 Satz 1:** Fehlende Festsetzungen im Erhöhungsbeschluss. Bei Nennbetragsaktien ist offen, ob auch der Ausgabebetrag festzusetzen ist
+    (Wortlaut ‚bei Nennbetragsaktien der Nennbetrag, bei Stückaktien die Zahl und der Ausgabebetrag‘; in § 161 steht ‚jeweils‘); fehlt er, steht er
+    in `offen`.
+    * @key p150/abs1/satz1 -/
+def fehlendeFestsetzungen150 (einberufen tag : Datum) (art : Aktienart) (gegenstand person nennbetrag zahl ausgabebetrag : Bool) :
+    Option Festsetzungsbefund150 :=
+  seitHV einberufen tag ⟨fehlendeFestsetzungen art false gegenstand person nennbetrag zahl ausgabebetrag,
+    if art == .nennbetrag && !ausgabebetrag then [.ausgabebetrag] else []⟩
 
 /-- **§ 150 Abs 1 Satz 2, § 161 Abs 1 Satz 3:** Kann der Beschluss gefasst werden? Nur wenn die Einbringung von Sacheinlagen in der Tagesordnung
     ausdrücklich angekündigt ist. Ohne Sacheinlage sagt der Satz nichts.
     * @key p150/abs1/satz2 -/
-def sacheinlageAngekuendigt150 (tag : Datum) (sacheinlage angekuendigt : Bool) : Option Ausgang :=
-  seit fassung2009 tag (if !sacheinlage then .nichtGeregelt else notwendigeBedingung (Wertung.ofBool angekuendigt))
+def sacheinlageAngekuendigt150 (einberufen tag : Datum) (sacheinlage angekuendigt : Bool) : Option Ausgang :=
+  seitHV einberufen tag (if !sacheinlage then .nichtGeregelt else notwendigeBedingung (Wertung.ofBool angekuendigt))
 
 /-- Was aus einer fehlenden Festsetzung folgt. -/
 structure SacheinlageFolge where
@@ -293,9 +316,11 @@ structure Zeichnungsinhalt152 where
   sacheinlageFestsetzungen : Bool
   kapitalJeGattung : Bool
   unverbindlichkeitszeitpunkt : Bool
+  /-- Doppelt ausgestellt (§ 152 Abs 1 Satz 2). -/
+  doppelt : Bool
   deriving DecidableEq, Repr
 
-/-- Die fehlende Angabe. -/
+/-- Die fehlende Angabe oder Ausfertigung. -/
 inductive Zeichnungsmangel152 where
   | zahl
   | nennbetrag
@@ -305,9 +330,11 @@ inductive Zeichnungsmangel152 where
   | sacheinlage
   | kapitalJeGattung
   | unverbindlichkeit
+  /-- Nicht doppelt ausgestellt. -/
+  | ausfertigung
   deriving DecidableEq, Repr
 
-/-- **§ 152 Abs 1:** Was der Zeichnungsschein an Angaben vermissen lässt. Nennbetrag nur bei Nennbetragsaktien, Gattung und Kapital je Gattung nur bei
+/-- **§ 152 Abs 1:** Was der Zeichnungsschein an Angaben und an der doppelten Ausstellung vermissen lässt. Nennbetrag nur bei Nennbetragsaktien, Gattung und Kapital je Gattung nur bei
     mehreren Gattungen, Sacheinlage-Festsetzungen nur bei Sacheinlagen.
     * @key p152/abs1/satz1
     * @key p152/abs1/satz2
@@ -322,14 +349,15 @@ def fehlendeZeichnung152 (tag : Datum) (art : Aktienart) (mehrereGattungen mitSa
     (if i.ausgabebetragEinzahlungenNebenpflichten then [] else [.betraege]) ++
     (if mitSacheinlage && !i.sacheinlageFestsetzungen then [.sacheinlage] else []) ++
     (if mehrereGattungen && !i.kapitalJeGattung then [.kapitalJeGattung] else []) ++
-    (if i.unverbindlichkeitszeitpunkt then [] else [.unverbindlichkeit]))
+    (if i.unverbindlichkeitszeitpunkt then [] else [.unverbindlichkeit]) ++ (if i.doppelt then [] else [.ausfertigung]))
 
-/-- **§ 152 Abs 1 und 2:** Ist der Schein nichtig? Ohne Schriftform (RS0049457), bei unvollständigen Angaben (`fehlende` aus `fehlendeZeichnung152`)
-    oder bei anderen Beschränkungen als dem Vorbehalt des Abs 1 Z 4.
+/-- **§ 152 Abs 1 und 2:** Ist der Schein nichtig? Ja ohne Schriftform (RS0049457), bei unvollständigen Angaben (`fehlende` aus `fehlendeZeichnung152`)
+    oder bei anderen Beschränkungen als dem Vorbehalt des Abs 1 Z 4. Fehlt nur die zweite Ausfertigung: `offen` (Abs 2 nennt sie nicht).
     * @key p152/abs1/satz1
     * @key p152/abs2 -/
-def zeichnungNichtig152 (tag : Datum) (schriftlich : Bool) (fehlende : List Zeichnungsmangel152) (weitereBeschraenkung : Bool) : Option Bool :=
-  seit fassung2009 tag (!schriftlich || !fehlende.isEmpty || weitereBeschraenkung)
+def zeichnungNichtig152 (tag : Datum) (schriftlich : Bool) (fehlende : List Zeichnungsmangel152) (weitereBeschraenkung : Bool) : Option Wertung :=
+  seit fassung2009 tag (if !schriftlich || fehlende.any (fun m => m != .ausfertigung) || weitereBeschraenkung then .ja
+    else if fehlende.contains .ausfertigung then .offen else .nein)
 
 /-- **§ 152 Abs 1 Z 4:** Ist die Zeichnung am Tag `tag` unverbindlich? Wenn bis zum genannten Zeitpunkt die Durchführung nicht eingetragen ist.
     * @key p152/abs1/z4 -/
@@ -366,10 +394,16 @@ def bezugsAnteil153 (tag : Datum) (eigene alteGesamt neue : Nat) : Option (Nat �
 def bezugsfristGenuegt153 (beginn ende : Datum) : Option Bool :=
   seit fassung2009 beginn (Datum.le (Datum.plusTage beginn 14) ende)
 
+/-- Eine Angabe der Veröffentlichung nach § 153 Abs 2. -/
+inductive Bekanntmachung153 where
+  | ausgabebetrag
+  | bezugsfrist
+  deriving DecidableEq, Repr
+
 /-- **§ 153 Abs 2:** Der Vorstand veröffentlicht Ausgabebetrag und Frist gemäß § 18; was fehlt.
     * @key p153/abs2 -/
-def fehltInVeroeffentlichung153 (tag : Datum) (ausgabebetrag frist : Bool) : Option (List Bool) :=
-  seit fassung2009 tag ([ausgabebetrag, frist].filter (fun x => !x))
+def fehltInVeroeffentlichung153 (tag : Datum) (ausgabebetrag frist : Bool) : Option (List Bekanntmachung153) :=
+  seit fassung2009 tag ((if ausgabebetrag then [] else [.ausgabebetrag]) ++ (if frist then [] else [.bezugsfrist]))
 
 /-- **§ 153 (RS0118264):** Eine Erschwerung, die die Entschlussfreiheit zum Bezug wesentlich einschränkt, steht einem Ausschluss gleich. -/
 def giltAlsAusschluss153 (wesentlichEingeschraenkt : Wertung) : Ausgang := folgeWenn wesentlichEingeschraenkt
@@ -405,11 +439,11 @@ def grund153 (vorrangigAnMitarbeiter : Bool) (sachlichGerechtfertigt : Wertung) 
     * @key p153/abs4/satz1
     * @key p153/abs4/satz2
     * @key p153/abs4/satz3 -/
-def ausschlussZulaessig153 (tag : Datum) (a : Ausschluss153) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) (grund : Wertung) :
+def ausschlussZulaessig153 (einberufen tag : Datum) (a : Ausschluss153) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) (grund : Wertung) :
     Option Ausgang :=
-  seit fassung2009 tag
+  seitHV einberufen tag
     (if !(a.imErhoehungsbeschluss && a.angekuendigt && a.bericht && a.ausgabebetragBegruendet &&
-          (!a.bedientOptionen || a.optionenBerichtEntsprechend) && (kapitalErreicht (nurGroesser satzung) jaKapital vertreten).getD false) then
+          (!a.bedientOptionen || a.optionenBerichtEntsprechend) && decide ((kapitalErreicht (nurGroesser satzung) jaKapital vertreten) = some .ja)) then
        .ausgeschlossen
      else match grund with
        | .ja => .nichtGeregelt
@@ -421,10 +455,16 @@ def ausschlussZulaessig153 (tag : Datum) (a : Ausschluss153) (satzung : Kapitalm
 def keinAusschlussDurchKreditinstitut153 (tag : Datum) (kreditinstitut mitAngebotspflicht : Bool) : Option Ausgang :=
   seit fassung2009 tag (folgeWenn (Wertung.ofBool (kreditinstitut && mitAngebotspflicht)))
 
+/-- Eine Angabe des mittelbaren Bezugsangebots nach § 153 Abs 6 Satz 2. -/
+inductive Bezugsangebot153 where
+  | entgelt
+  | annahmefrist
+  deriving DecidableEq, Repr
+
 /-- **§ 153 Abs 6 Satz 2:** Was im Bezugsangebot fehlt: das Entgelt und die Annahmefrist, gemäß § 18 bekanntzumachen.
     * @key p153/abs6/satz2 -/
-def fehltImMittelbarenAngebot153 (tag : Datum) (entgelt annahmefrist : Bool) : Option (List Bool) :=
-  seit fassung2009 tag ([entgelt, annahmefrist].filter (fun x => !x))
+def fehltImMittelbarenAngebot153 (tag : Datum) (entgelt annahmefrist : Bool) : Option (List Bezugsangebot153) :=
+  seit fassung2009 tag ((if entgelt then [] else [.entgelt]) ++ (if annahmefrist then [] else [.annahmefrist]))
 
 /-! ## Zusicherungen (§ 154) -/
 
@@ -439,18 +479,25 @@ def zusicherung154 (tag : Datum) (vorbehalt vorBeschluss : Bool) : Option Ausgan
 
 /-- § 149 Abs 1 und § 146: Ohne Satzungsklausel ist der Erhöhungsbeschluss dasselbe wie die Satzungsänderung im Regelfall. -/
 theorem erhoehung_wie_satzungsaenderung_ag149 (ja nein jaK v : Nat) :
-    erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich ja nein jaK v = some (some (satzungsaenderungBeschlossen ja nein jaK v)) := by
-  rfl
+    erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich ja nein jaK v =
+      some (some (Wertung.ofBool (satzungsaenderungBeschlossen ja nein jaK v))) := by
+  simp [erhoehungBeschlossen149, mehrheit149, kapitalErreicht, satzungsaenderungBeschlossen, seit, fassung2009, Datum.lt, Wertung.und, Wertung.ofBool]
+  cases einfacheMehrheit ja nein <;> cases dreiViertelKapital jaK v <;> rfl
 
 /-- § 149 Abs 1: Drei Viertel genau genügen, 74 Prozent nicht; die Satzung kann auf die einfache Mehrheit senken (RS0118262), beim Ausschluss des
     Bezugsrechts aber nur erhöhen. -/
 theorem mehrheiten_ag149 :
-    kapitalErreicht .gesetzlich 75 100 = some true ∧ kapitalErreicht .gesetzlich 74 100 = some false ∧
-      kapitalErreicht .einfach 51 100 = some true ∧ kapitalErreicht .einfach 50 100 = some false ∧
-      kapitalErreicht (.bruch 9 10) 89 100 = some false ∧ kapitalErreicht (.bruch 9 10) 90 100 = some true ∧
+    kapitalErreicht .gesetzlich 75 100 = some .ja ∧ kapitalErreicht .gesetzlich 74 100 = some .nein ∧
+      kapitalErreicht .einfach 51 100 = some .ja ∧ kapitalErreicht .einfach 50 100 = some .nein ∧
+      kapitalErreicht (.bruch 9 10) 89 100 = some .nein ∧ kapitalErreicht (.bruch 9 10) 90 100 = some .ja ∧
       kapitalErreicht (.bruch 1 0) 1 1 = none ∧ kapitalErreicht (.bruch 3 2) 1 1 = none ∧ kapitalErreicht (.bruch 0 1) 1 1 = none ∧
       nurGroesser .einfach = .gesetzlich ∧ nurGroesser (.bruch 1 2) = .gesetzlich ∧ nurGroesser (.bruch 9 10) = .bruch 9 10 ∧
-      nurGroesser (.bruch 3 4) = .bruch 3 4 ∧ nurGroesser (.bruch 5 4) = .gesetzlich := by
+      nurGroesser (.bruch 3 4) = .bruch 3 4 ∧ nurGroesser (.bruch 5 4) = .gesetzlich ∧
+      kapitalErreicht (.bruch 1 10) 10 100 = some .nein ∧ kapitalErreicht (.bruch 1 10) 50 100 = some .nein ∧
+      kapitalErreicht (.bruch 1 10) 51 100 = some .offen ∧ kapitalErreicht (.bruch 1 2) 74 100 = some .offen ∧
+      kapitalErreicht (.bruch 1 2) 75 100 = some .ja ∧ kapitalErreicht (.bruch 1 2) 1 1 = some .ja ∧ kapitalErreicht (.bruch 51 100) 51 100 = some .ja ∧
+      erhoehungBeschlossen149 ⟨2027, 1, 1⟩ (.bruch 1 10) 1 10 80 100 = some (some .nein) ∧
+      erhoehungBeschlossen149 ⟨2027, 1, 1⟩ (.bruch 1 10) 10 1 60 100 = some (some .offen) := by
   decide
 
 /-- § 149 Abs 2: Jede Gattung entscheidet für sich; eine ohne Mehrheit verhindert den Beschluss. -/
@@ -481,16 +528,16 @@ theorem stueckaktien_ag149 :
       stueckVerhaeltnisGewahrt149 0 1 1 1 = none ∧ stueckVerhaeltnisGewahrt149 1 1 0 0 = none := by
   decide
 
-/-- § 150 Abs 1 und § 161 Abs 1: Bei Nennbetragsaktien verlangt § 161 den Ausgabebetrag ‚jeweils‘, § 150 lässt es offen. -/
+/-- § 150 Abs 1: Bei Nennbetragsaktien ohne Ausgabebetrag fehlt sicher nichts, aber offen bleibt, ob er nötig ist; § 161 verlangt ihn ‚jeweils‘. -/
 theorem festsetzungen_ag150 :
-    fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ .nennbetrag true true true false false = some [] ∧
-      fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ .stueck false false false false false = some [.gegenstand, .person, .zahl, .ausgabebetrag] ∧
-      fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ .nennbetrag false false false false false = some [.gegenstand, .person, .nennbetrag] ∧
+    fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .nennbetrag true true true false false = some ⟨[], [.ausgabebetrag]⟩ ∧
+      fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .nennbetrag true true true false true = some ⟨[], []⟩ ∧
+      fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .stueck false false false false false = some ⟨[.gegenstand, .person, .zahl, .ausgabebetrag], []⟩ ∧
+      fehlendeFestsetzungen150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .nennbetrag false false false false false = some ⟨[.gegenstand, .person, .nennbetrag], [.ausgabebetrag]⟩ ∧
       fehlendeFestsetzungen .nennbetrag true true true true false false = [.ausgabebetrag] ∧
-      ausgabebetragBeiNennbetrag150 = .offen ∧
-      sacheinlageAngekuendigt150 ⟨2027, 1, 1⟩ true true = some .nichtGeregelt ∧
-      sacheinlageAngekuendigt150 ⟨2027, 1, 1⟩ true false = some .ausgeschlossen ∧
-      sacheinlageAngekuendigt150 ⟨2027, 1, 1⟩ false false = some .nichtGeregelt := by
+      sacheinlageAngekuendigt150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true true = some .nichtGeregelt ∧
+      sacheinlageAngekuendigt150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some .ausgeschlossen ∧
+      sacheinlageAngekuendigt150 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false false = some .nichtGeregelt := by
   decide
 
 /-- § 150 Abs 2 und 3: Vor der Eintragung ist nur die Vereinbarung unwirksam; danach bleibt die Erhöhung gültig, die Einzahlung in Geld geschuldet und
@@ -519,11 +566,14 @@ theorem anmeldung_ag151 :
 /-- § 152: Nennbetrag nur bei Nennbetragsaktien; Gattungsangaben nur bei mehreren Gattungen; nichtig bei fehlender Angabe, fehlender Schriftform oder
     weiterer Beschränkung. -/
 theorem zeichnung_ag152 :
-    fehlendeZeichnung152 ⟨2027, 1, 1⟩ .stueck false false ⟨true, false, false, true, true, false, false, true⟩ = some [] ∧
-      fehlendeZeichnung152 ⟨2027, 1, 1⟩ .nennbetrag true true ⟨false, false, false, false, false, false, false, false⟩ =
-        some [.zahl, .nennbetrag, .gattung, .beschlusstag, .betraege, .sacheinlage, .kapitalJeGattung, .unverbindlichkeit] ∧
-      zeichnungNichtig152 ⟨2027, 1, 1⟩ true [] false = some false ∧ zeichnungNichtig152 ⟨2027, 1, 1⟩ false [] false = some true ∧
-      zeichnungNichtig152 ⟨2027, 1, 1⟩ true [.zahl] false = some true ∧ zeichnungNichtig152 ⟨2027, 1, 1⟩ true [] true = some true := by
+    fehlendeZeichnung152 ⟨2027, 1, 1⟩ .stueck false false ⟨true, false, false, true, true, false, false, true, true⟩ = some [] ∧
+      fehlendeZeichnung152 ⟨2027, 1, 1⟩ .stueck false false ⟨true, false, false, true, true, false, false, true, false⟩ = some [.ausfertigung] ∧
+      fehlendeZeichnung152 ⟨2027, 1, 1⟩ .nennbetrag true true ⟨false, false, false, false, false, false, false, false, false⟩ =
+        some [.zahl, .nennbetrag, .gattung, .beschlusstag, .betraege, .sacheinlage, .kapitalJeGattung, .unverbindlichkeit, .ausfertigung] ∧
+      zeichnungNichtig152 ⟨2027, 1, 1⟩ true [] false = some .nein ∧ zeichnungNichtig152 ⟨2027, 1, 1⟩ false [] false = some .ja ∧
+      zeichnungNichtig152 ⟨2027, 1, 1⟩ true [.zahl] false = some .ja ∧ zeichnungNichtig152 ⟨2027, 1, 1⟩ true [] true = some .ja ∧
+      zeichnungNichtig152 ⟨2027, 1, 1⟩ true [.ausfertigung] false = some .offen ∧
+      zeichnungNichtig152 ⟨2027, 1, 1⟩ true [.ausfertigung, .zahl] false = some .ja := by
   decide
 
 /-- § 152 Abs 1 Z 4, Abs 3 und 4: Unverbindlich erst nach dem Zeitpunkt; die Eintragung bis dahin verhindert es. Berufung entfällt erst nach der
@@ -546,28 +596,28 @@ theorem bezugsverhaeltnis_ag153 :
       bezugsAnteil153 ⟨2027, 1, 1⟩ 1000000 1000000 250000 = some (250000, 0) ∧ bezugsAnteil153 ⟨2027, 1, 1⟩ 2 1 1 = none ∧
       bezugsAnteil153 ⟨2027, 1, 1⟩ 0 0 1 = none ∧
       bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 17⟩ = some true ∧ bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 16⟩ = some false ∧
-      fehltInVeroeffentlichung153 ⟨2027, 1, 1⟩ false false = some [false, false] ∧ fehltInVeroeffentlichung153 ⟨2027, 1, 1⟩ true true = some [] ∧
+      fehltInVeroeffentlichung153 ⟨2027, 1, 1⟩ false false = some [.ausgabebetrag, .bezugsfrist] ∧ fehltInVeroeffentlichung153 ⟨2027, 1, 1⟩ true true = some [] ∧
       giltAlsAusschluss153 .ja = .besteht := by
   decide
 
 /-- § 153 Abs 3 bis 6: Ausschluss nur im Erhöhungsbeschluss mit Ankündigung, Bericht und drei Vierteln; die Optionenbedienung braucht den Bericht nach
     § 159 Abs 2 Z 3; Mitarbeiteraktien sind ein ausreichender Grund; das Angebot durch ein Kreditinstitut ist kein Ausschluss. -/
 theorem ausschluss_ag153 :
-    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 75 100 (grund153 true .nein) = some .nichtGeregelt ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .einfach 74 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨false, true, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, false, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, false, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, false, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, true⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, true, true, true⟩ .gesetzlich 80 100 .ja = some .nichtGeregelt ∧
-      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 80 100 (grund153 false .nein) = some .offen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 75 100 (grund153 true .nein) = some .nichtGeregelt ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .einfach 74 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨false, true, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, false, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, false, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, false, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, true⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, true, true⟩ .gesetzlich 80 100 .ja = some .nichtGeregelt ∧
+      ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 80 100 (grund153 false .nein) = some .offen ∧
       grund153 false .ja = .ja ∧ grund153 false .offen = .offen ∧
       keinAusschlussDurchKreditinstitut153 ⟨2027, 1, 1⟩ true true = some .besteht ∧
       keinAusschlussDurchKreditinstitut153 ⟨2027, 1, 1⟩ true false = some .nichtGeregelt ∧
       keinAusschlussDurchKreditinstitut153 ⟨2027, 1, 1⟩ false true = some .nichtGeregelt ∧
-      fehltImMittelbarenAngebot153 ⟨2027, 1, 1⟩ false true = some [false] := by
+      fehltImMittelbarenAngebot153 ⟨2027, 1, 1⟩ false true = some [.entgelt] := by
   decide
 
 /-- § 154: Ohne Vorbehalt oder vor dem Beschluss unwirksam. -/
@@ -579,14 +629,17 @@ theorem zusicherung_ag154 :
 /-- § 129 Abs 2 Satz 3 und § 153: Auch mit ausreichendem Grund nach § 153 Abs 5 bleibt das Bezugsrecht der Vorzugsaktionäre auf neue gleichstehende
     Aktien unentziehbar. -/
 theorem vorzug_bezug_unentziehbar_ag153 :
-    AustrianLawLean.AktG.Abstimmungsergebnis128.bezugEntziehbar129 ⟨2027, 1, 1⟩ true true = some .ausgeschlossen ∧
+    AustrianLawLean.AktG.Abstimmungsergebnis128.bezugEntziehbar129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true true = some .ausgeschlossen ∧
       grund153 true .nein = .ja := by
   decide
 
 /-- §§ 149 bis 154 gelten ab 1. August 2009. -/
 theorem geltungstage_ag149 :
     erhoehungBeschlossen149 ⟨2009, 7, 31⟩ .gesetzlich 1 0 1 1 = none ∧
-      erhoehungBeschlossen149 ⟨2009, 8, 1⟩ .gesetzlich 1 0 1 1 = some (some true) ∧
+      erhoehungBeschlossen149 ⟨2009, 8, 1⟩ .gesetzlich 1 0 1 1 = some (some .ja) ∧
+      fehlendeFestsetzungen150 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ .stueck true true true true true = none ∧
+      sacheinlageAngekuendigt150 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ true true = none ∧
+      ausschlussZulaessig153 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 80 100 .ja = none ∧
       zusicherung154 ⟨2009, 7, 31⟩ true false = none ∧ bezugsAnteil153 ⟨2009, 7, 31⟩ 1 1 1 = none ∧
       zeichnerBerufung152 ⟨2009, 7, 31⟩ true true true = none := by
   decide
@@ -594,18 +647,20 @@ theorem geltungstage_ag149 :
 /-- § 149 Abs 1: Grenzfälle der Satzungsmehrheit: ein Kapitalteil genügt sich selbst, ohne vertretenes Kapital ist nichts erreicht, und drei Fünftel
     sind keine größere Mehrheit als drei Viertel. -/
 theorem mehrheit_grenzfaelle_ag149 :
-    kapitalErreicht .einfach 1 1 = some true ∧ kapitalErreicht (.bruch 1 1) 1 1 = some true ∧ kapitalErreicht (.bruch 1 2) 0 0 = some false ∧
+    kapitalErreicht .einfach 1 1 = some .ja ∧ kapitalErreicht (.bruch 1 1) 1 1 = some .ja ∧ kapitalErreicht (.bruch 1 2) 0 0 = some .nein ∧
       nurGroesser (.bruch 1 1) = .bruch 1 1 ∧ nurGroesser (.bruch 3 5) = .gesetzlich := by
   decide
 
-/-- § 149 Abs 2: Bei nur einer Gattung kein Sonderbeschluss, auch wenn sie ablehnt; eine unmögliche Satzungsklausel ergibt keine Zustimmung. -/
+/-- § 149 Abs 2: Bei nur einer Gattung kein Sonderbeschluss, auch wenn sie ablehnt; eine unmögliche Satzungsklausel ergibt keine Antwort, eine Klausel unter der Hälfte nur im Zwischenbereich eine offene. -/
 theorem gattungen_grenzfaelle_ag149 :
     gattungenZugestimmt149 ⟨2027, 1, 1⟩ .gesetzlich [(1, 10, 0, 100)] = some .nichtGeregelt ∧
-      gattungenZugestimmt149 ⟨2027, 1, 1⟩ (.bruch 1 0) [(10, 1, 80, 100), (10, 1, 80, 100)] = some .ausgeschlossen := by
+      gattungenZugestimmt149 ⟨2027, 1, 1⟩ (.bruch 1 0) [(10, 1, 80, 100), (10, 1, 80, 100)] = none ∧
+      gattungenZugestimmt149 ⟨2027, 1, 1⟩ (.bruch 1 10) [(10, 1, 80, 100), (10, 1, 60, 100)] = some .offen ∧
+      gattungenZugestimmt149 ⟨2027, 1, 1⟩ (.bruch 1 10) [(10, 1, 80, 100), (10, 1, 50, 100)] = some .ausgeschlossen := by
   decide
 
 /-- § 153 Abs 6 Satz 2: Fehlt nur die Annahmefrist, fehlt genau eine Angabe. -/
-theorem annahmefrist_fehlt_ag153 : fehltImMittelbarenAngebot153 ⟨2027, 1, 1⟩ true false = some [false] := by
+theorem annahmefrist_fehlt_ag153 : fehltImMittelbarenAngebot153 ⟨2027, 1, 1⟩ true false = some [.annahmefrist] := by
   decide
 
 /-- Abweichung zur GmbH (§ 52 GmbHG): Dort laufen vier Wochen für das Vorrecht, das Aktiengesetz verlangt für die Bezugsfrist mindestens zwei. -/

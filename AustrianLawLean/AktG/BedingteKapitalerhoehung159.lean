@@ -82,14 +82,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 159 (4, alle gelesen), §§ 160 bis 168 (je 0). Volltextsuche ‚bedingtes Kapital Aktienoptionen‘ (0 Treffer). VwGH und VfGH: nicht abgefragt.
 
-* § 159 Abs 2 Z 3, OGH **RS0117642** (`ECLI:AT:OGH0002:2003:RS0117642`, 8ObA161/02p): »Eine Bindung von Aktienoptionen, die dem Arbeitnehmer am Unternehmen des Arbeitgebers gegeben werden, an eine 5-jährige Wartezeit ist auch dann zulässig« Einordnung: Arbeitsrecht; nicht gerechnet.
+* § 159 Abs 2 Z 3, OGH **RS0117642** (`ECLI:AT:OGH0002:2003:RS0117642`, 8ObA161/02p): »Eine Bindung von Aktienoptionen, die dem Arbeitnehmer am Unternehmen des Arbeitgebers gegeben werden, an eine 5-jährige Wartezeit ist auch dann zulässig, wenn eine während dieser Zeit vom Arbeitgeber aus Gründen in der Person des Arbeitnehmers ausgesprochene Kündigung nach der Vereinbarung den Anspruchsverlust bewirkt.« Einordnung: Arbeitsrecht; nicht gerechnet.
 * § 159 Abs 3 gegenüber § 169 Abs 3, OGH **RS0109375** (`ECLI:AT:OGH0002:1998:RS0109375`, 6Ob200/97y): »Nach § 169 Abs 3 AktG ist, anders als nach § 159 Abs 3 leg cit bei der Berechnung des Höchstausmaßes des genehmigten Kapitales, nicht der Zeitpunkt der Beschlußfassung (durch die Gesellschafter oder) durch die Hauptversammlung, sondern jener der Eintragung (der Gesellschaft oder) des satzungsändernden Hauptversammlungsbeschlusses im Firmenbuch entscheidend.« Einordnung: zur damaligen Zählung der Absätze; dass es beim bedingten Kapital auf den Beschluss ankommt, sagt heute § 159 Abs 4 (`haelfteEingehalten159`, Eingabe ist das Kapital zur Zeit des Beschlusses).
 * § 159, OGH **RS0112787** (`ECLI:AT:OGH0002:1999:RS0112787`, 6Ob214/99k): »Die Unabänderlichkeit des registrierten Kapitalerhöhungsbeschlusses dient dem Schutz der mit der Eintragung konkret bevorrechteten Umtauschrechte und Bezugsrechte der Inhaber von Wandelschuldverschreibungen.« Einordnung: stützt § 159 Abs 6; nicht gesondert gerechnet.
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * **§ 159 Abs 4 Satz 1:** Ob die zehn Prozent je Beschluss oder für alle Optionskapitalien zusammen gelten, sagt der Satz nicht (`zehnProzentEingehalten159`).
-* **§ 159 Abs 5:** Der Satz nennt keine Quelle der Aktien; ob eigene Aktien und genehmigtes Kapital mitzählen, ist offen, wenn sie den Ausschlag geben (`zwanzigProzentEingehalten159`).
+* **§ 165 Abs 1 Satz 2:** Ob eine nicht doppelt ausgestellte Bezugserklärung nichtig ist, sagt Abs 2 nicht (er nennt den Inhalt und Beschränkungen; `bezugserklaerungNichtig165` antwortet offen).
 
 ## Befunde
 
@@ -99,18 +101,19 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 159 (4, alle gelese
 * **Wandelschuld (`wandel_ag166`):** Kosten die Aktien mehr als die eingereichten Anleihen gebracht haben, muss der Unterschied gedeckt sein, außer die Anleihen insgesamt decken den Gesamtbetrag.
 * **Jährliche Anmeldung (`anmeldefrist_ag168`):** Die ausgegebenen Aktien sind binnen eines Monats nach Ende des Geschäftsjahres anzumelden.
 
-**Annahmen:** (1) Kapitalbeträge in Cent oder Euro, nur im selben Maß. (2) Beträge nach § 159 Abs 5 sind Kapitalbeträge der beziehbaren Aktien. (3) Bei der Berichtsfrist ist zwischen dem 14. Tag davor und dem vorangehenden Werktag offen, wenn der 14. Tag frei ist. (4) Ein freies Ende der Monatsfrist des § 168 rückt, gerechnet mit beiden Regeln (`handlungRechtzeitig`). (5) Die Deckung bei Wandelschuld rechnet mit Gesamtbeträgen.
+**Annahmen:** (1) Kapitalbeträge in Cent oder Euro, nur im selben Maß. (2) Beträge nach § 159 Abs 5 sind Kapitalbeträge der beziehbaren Aktien; das ‚Gesamtausmaß‘ zählt alle auf Grund der Optionen beziehbaren Aktien, gleich aus welcher Quelle (bedingtes Kapital, eigene Aktien, genehmigtes Kapital), weil der Satz an die Option und nicht an die Herkunft anknüpft. (3) Bei der Berichtsfrist ist zwischen dem 14. Tag davor und dem vorangehenden Werktag offen, wenn der 14. Tag frei ist. (4) Ein freies Ende der Monatsfrist des § 168 rückt, gerechnet mit beiden Regeln (`handlungRechtzeitig`). (5) Die Deckung bei Wandelschuld rechnet mit Gesamtbeträgen.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p159/abs7: Verweisung auf § 153 Abs 6; keine eigene Regel.
-* @nicht-modelliert p160/abs1/satz2: Verweisung auf § 149 Abs 2 und § 154 Abs 2 sinngemäß; die Funktionen dort gelten (siehe `bedingtBeschlossen160`).
+* @nicht-modelliert p159/abs7: Erstreckt die folgenden Vorschriften über das Bezugsrecht sinngemäß auf das Umtauschrecht; was sinngemäß heißt, ist nicht gerechnet.
+* @nicht-modelliert p165/abs2/satz1: Gleichstellung der Bezugserklärung mit der Zeichnungserklärung; die Wirkung der Zeichnungserklärung ist in diesen Paragraphen nicht gerechnet.
 * @nicht-modelliert p161/abs1/satz3: Die Ankündigung der Sacheinlage in der Tagesordnung ist dieselbe wie bei § 150 (`Kapitalerhoehung149.sacheinlageAngekuendigt150`).
 * @nicht-modelliert p161/abs3/satz1: Verweisung auf die Prüfung wie nach § 150 Abs 3 (`Kapitalerhoehung149.sacheinlagePruefungNoetig150`).
 * @nicht-modelliert p161/abs3/satz2: Verweisung auf die Prüfervorschriften der Gründung.
 * @nicht-modelliert p162/abs3/satz2: Die Abhilfegelegenheit steht in `Kapitalerhoehung149.abhilfeVorAblehnung151`.
 * @nicht-modelliert p162/abs4: Einreichungsform wie nach § 155 Abs 5 (`Durchfuehrung155.einreichform155`).
-* @nicht-modelliert p168/abs4: Die Verantwortlichkeit für die Angaben richtet sich nach allgemeinen Vorschriften; keine eigene Regel.
+* @nicht-modelliert p168/abs4: Ordnungsvorschrift über die Aufbewahrung der eingereichten Schriftstücke beim Gericht ohne eigene Rechtsfolge.
+* Übergang: § 262 Abs 16 AktG (Hauptversammlung vor dem 1. August 2009 einberufen: altes Recht) ist für § 159 Abs 2 und 5 und § 161 Abs 1 gerechnet (`Abstimmungsergebnis128.seitHV`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,10 +129,11 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn notwendigeBedingung)
 open AustrianLawLean.AktG.GruenderFirma (seit fassung2009)
 open AustrianLawLean.AktG.Grundzuege (Aktienart)
-open AustrianLawLean.AktG.Kapitalerhoehung149 (Kapitalmehrheit kapitalErreicht nurGroesser Festsetzung150 fehlendeFestsetzungen sacheinlageFolge
+open AustrianLawLean.AktG.Kapitalerhoehung149 (Kapitalmehrheit mehrheit149 gattungenZugestimmt149 nurGroesser Festsetzung150 fehlendeFestsetzungen sacheinlageFolge
   SacheinlageFolge anmelderVollzaehlig ablehnungWegenWert151 berufungAusgeschlossen)
 open AustrianLawLean.AktG.Durchfuehrung155 (Ausgabefolge vorzeitigeAusgabe grundkapitalNachEreignis)
 open AustrianLawLean.AktG.Sonderpruefung130 (handlungRechtzeitig)
+open AustrianLawLean.AktG.Abstimmungsergebnis128 (seitHV)
 
 /-- Erster Tag der gelesenen Fassung des § 163 (BGBl. Nr. 304/1996). -/
 def ab163 : Datum := ⟨1996, 7, 1⟩
@@ -155,8 +159,8 @@ inductive Zweck159 where
     * @key p159/abs2/z1
     * @key p159/abs2/z2
     * @key p159/abs2/z3/satz1 -/
-def zweckZulaessig159 (tag : Datum) (z : Zweck159) (rechtUnentziehbar : Bool) : Option Ausgang :=
-  seit fassung2009 tag (notwendigeBedingung (Wertung.ofBool (decide (z ≠ .sonstiger) && rechtUnentziehbar)))
+def zweckZulaessig159 (einberufen : Datum) (tag : Datum) (z : Zweck159) (rechtUnentziehbar : Bool) : Option Ausgang :=
+  seitHV einberufen tag (notwendigeBedingung (Wertung.ofBool (decide (z ≠ .sonstiger) && rechtUnentziehbar)))
 
 /-- Was der Bericht über die Aktienoptionen enthalten muss. -/
 inductive Berichtspunkt159 where
@@ -170,9 +174,9 @@ inductive Berichtspunkt159 where
 
 /-- **§ 159 Abs 2 Z 3 Satz 2:** Was der schriftliche Bericht vermissen lässt. Die Behaltefrist nur, wenn es eine gibt (‚allfällige‘).
     * @key p159/abs2/z3/satz2 -/
-def fehlendeBerichtspunkte159 (tag : Datum) (grundsaetze anzahlAufteilung bedingungenPreis laufzeitFenster uebertragbarkeit hatBehaltefrist
+def fehlendeBerichtspunkte159 (einberufen : Datum) (tag : Datum) (grundsaetze anzahlAufteilung bedingungenPreis laufzeitFenster uebertragbarkeit hatBehaltefrist
     behaltefrist : Bool) : Option (List Berichtspunkt159) :=
-  seit fassung2009 tag ((if grundsaetze then [] else [.grundsaetze]) ++ (if anzahlAufteilung then [] else [.anzahlUndAufteilung]) ++
+  seitHV einberufen tag ((if grundsaetze then [] else [.grundsaetze]) ++ (if anzahlAufteilung then [] else [.anzahlUndAufteilung]) ++
     (if bedingungenPreis then [] else [.ausuebungspreis]) ++ (if laufzeitFenster then [] else [.laufzeitFenster]) ++
     (if uebertragbarkeit then [] else [.uebertragbarkeit]) ++ (if hatBehaltefrist && !behaltefrist then [.behaltefrist] else []))
 
@@ -184,8 +188,8 @@ inductive Berichterstatter159 where
 
 /-- **§ 159 Abs 2 Z 3 Satz 2 und 3:** Der Vorstand, bei Optionen an Vorstandsmitglieder der Aufsichtsrat.
     * @key p159/abs2/z3/satz3 -/
-def berichterstatter159 (tag : Datum) (anVorstandsmitglieder : Bool) : Option Berichterstatter159 :=
-  seit fassung2009 tag (if anVorstandsmitglieder then .aufsichtsrat else .vorstand)
+def berichterstatter159 (einberufen : Datum) (tag : Datum) (anVorstandsmitglieder : Bool) : Option Berichterstatter159 :=
+  seitHV einberufen tag (if anVorstandsmitglieder then .aufsichtsrat else .vorstand)
 
 /-- Die Empfänger der Optionen. -/
 inductive Empfaenger159 where
@@ -237,13 +241,12 @@ def zehnProzentEingehalten159 (tag : Datum) (gk neuFuerOptionen bestehendFuerOpt
 def stueckVerhaeltnis159 (gk erhoehung alt neu : Nat) : Option Bool :=
   AustrianLawLean.AktG.Kapitalerhoehung149.stueckVerhaeltnisGewahrt149 gk erhoehung alt neu
 
-/-- **§ 159 Abs 5:** Die auf Grund von Optionen der Arbeitnehmer, leitenden Angestellten und Organmitglieder beziehbaren Aktien höchstens zwanzig vom
-    Hundert des vorhandenen Grundkapitals. Der Wortlaut nennt keine Quelle; ob eigene Aktien und genehmigtes Kapital mitzählen, ist offen, wenn sie den
-    Ausschlag geben. Beträge als Kapitalbetrag der beziehbaren Aktien.
+/-- **§ 159 Abs 5:** Das Gesamtausmaß der auf Grund von Optionen der Arbeitnehmer, leitenden Angestellten und Organmitglieder beziehbaren Aktien
+    höchstens zwanzig vom Hundert des vorhandenen Grundkapitals. Gezählt werden alle auf Grund dieser Optionen beziehbaren Aktien, auch eigene und
+    solche aus genehmigtem Kapital. Beträge als Kapitalbetrag der beziehbaren Aktien.
     * @key p159/abs5 -/
-def zwanzigProzentEingehalten159 (tag : Datum) (gk ausBedingtem ausEigenenOderGenehmigtem : Nat) : Option Wertung :=
-  seit fassung2009 tag
-    (if gk < 5 * ausBedingtem then .nein else if gk < 5 * (ausBedingtem + ausEigenenOderGenehmigtem) then .offen else .ja)
+def zwanzigProzentEingehalten159 (einberufen tag : Datum) (gk ausBedingtem ausEigenenOderGenehmigtem : Nat) : Option Bool :=
+  seitHV einberufen tag (decide (5 * (ausBedingtem + ausEigenenOderGenehmigtem) ≤ gk))
 
 /-- **§ 159 Abs 6:** Ein dem Beschluss über die bedingte Erhöhung entgegenstehender Hauptversammlungsbeschluss ist nichtig.
     * @key p159/abs6 -/
@@ -252,11 +255,17 @@ def gegenbeschlussNichtig159 (tag : Datum) (entgegenstehend : Wertung) : Option 
 
 /-! ## Beschluss (§ 160) -/
 
-/-- **§ 160 Abs 1 Satz 1:** Drei Viertel des vertretenen Kapitals; die Satzung nur mehr (`nurGroesser`). Nach Satz 2 gelten § 149 Abs 2
-    (`Kapitalerhoehung149.gattungenZugestimmt149`) und § 154 Abs 2 sinngemäß.
+/-- **§ 160 Abs 1 Satz 1:** Einfache Stimmenmehrheit und drei Viertel des vertretenen Kapitals (`Kapitalerhoehung149.mehrheit149`); die Satzung nur
+    mehr (`nurGroesser`). § 154 Abs 2 (Zusicherungen vor dem Beschluss) gilt sinngemäß (`Kapitalerhoehung149.zusicherung154`).
     * @key p160/abs1/satz1 -/
-def bedingtBeschlossen160 (tag : Datum) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) : Option (Option Bool) :=
-  seit fassung2009 tag (kapitalErreicht (nurGroesser satzung) jaKapital vertreten)
+def bedingtBeschlossen160 (tag : Datum) (satzung : Kapitalmehrheit) (ja nein jaKapital vertreten : Nat) : Option (Option Wertung) :=
+  seit fassung2009 tag (mehrheit149 (nurGroesser satzung) ja nein jaKapital vertreten)
+
+/-- **§ 160 Abs 1 Satz 2:** § 149 Abs 2 gilt sinngemäß: bei mehreren Gattungen stimmberechtigter Aktien ein Sonderbeschluss je Gattung, mit der
+    Kapitalmehrheit des Satzes 1 (auch hier nur größer).
+    * @key p160/abs1/satz2 -/
+def gattungenZugestimmt160 (tag : Datum) (satzung : Kapitalmehrheit) (gattungen : List (Nat × Nat × Nat × Nat)) : Option Ausgang :=
+  gattungenZugestimmt149 tag (nurGroesser satzung) gattungen
 
 /-- Was der Beschluss feststellen muss. -/
 inductive Feststellung160 where
@@ -280,9 +289,9 @@ def fehlendeFeststellungen160 (tag : Datum) (zweck kreis betrag grundlagen : Boo
     im Umtausch gegen Bezugsaktien ist keine Sacheinlage (leere Liste).
     * @key p161/abs1/satz1
     * @key p161/abs1/satz2 -/
-def fehlendeFestsetzungen161 (tag : Datum) (art : Aktienart) (wandelschuldImUmtausch gegenstand person nennbetrag zahl ausgabebetrag : Bool) :
+def fehlendeFestsetzungen161 (einberufen tag : Datum) (art : Aktienart) (wandelschuldImUmtausch gegenstand person nennbetrag zahl ausgabebetrag : Bool) :
     Option (List Festsetzung150) :=
-  seit fassung2009 tag (if wandelschuldImUmtausch then [] else
+  seitHV einberufen tag (if wandelschuldImUmtausch then [] else
     fehlendeFestsetzungen art true gegenstand person nennbetrag zahl ausgabebetrag)
 
 /-- **§ 161 Abs 2:** Folgen der fehlenden Festsetzung; Ereignis ist die **Ausgabe der Bezugsaktien** (nicht die Eintragung wie in § 150).
@@ -363,9 +372,11 @@ structure Bezugsinhalt165 where
   feststellungen160 : Bool
   festsetzungen161 : Bool
   beschlusstag : Bool
+  /-- Doppelt ausgestellt (§ 165 Abs 1 Satz 2). -/
+  doppelt : Bool
   deriving DecidableEq, Repr
 
-/-- Die fehlende Angabe. -/
+/-- Die fehlende Angabe oder Ausfertigung. -/
 inductive Bezugsmangel165 where
   | zahl
   | nennbetrag
@@ -373,24 +384,28 @@ inductive Bezugsmangel165 where
   | feststellungen
   | festsetzungen
   | beschlusstag
+  /-- Nicht doppelt ausgestellt. -/
+  | ausfertigung
   deriving DecidableEq, Repr
 
-/-- **§ 165 Abs 1 Satz 2:** Was fehlt. Nennbetrag nur bei Nennbetragsaktien, Gattung nur bei mehreren; die Festsetzungen nach § 161 nur, wenn es
+/-- **§ 165 Abs 1 Satz 2:** Was fehlt, auch die doppelte Ausstellung. Nennbetrag nur bei Nennbetragsaktien, Gattung nur bei mehreren; die Festsetzungen nach § 161 nur, wenn es
     Sacheinlagen gibt. Anders als der Zeichnungsschein enthält die Bezugserklärung keinen Zeitpunkt der Unverbindlichkeit.
     * @key p165/abs1/satz2 -/
 def fehlendeBezugsangaben165 (tag : Datum) (art : Aktienart) (mehrereGattungen mitSacheinlage : Bool) (i : Bezugsinhalt165) :
     Option (List Bezugsmangel165) :=
   seit fassung2009 tag ((if i.zahl then [] else [.zahl]) ++ (if art == .nennbetrag && !i.nennbetrag then [.nennbetrag] else []) ++
     (if mehrereGattungen && !i.gattung then [.gattung] else []) ++ (if i.feststellungen160 then [] else [.feststellungen]) ++
-    (if mitSacheinlage && !i.festsetzungen161 then [.festsetzungen] else []) ++ (if i.beschlusstag then [] else [.beschlusstag]))
+    (if mitSacheinlage && !i.festsetzungen161 then [.festsetzungen] else []) ++ (if i.beschlusstag then [] else [.beschlusstag]) ++
+    (if i.doppelt then [] else [.ausfertigung]))
 
 /-- **§ 165 Abs 1 Satz 1 und Abs 2 Satz 2:** Ist die Erklärung nichtig? Ohne Schriftform (Satz 1, ebenso die Zeichnung, Abs 2 Satz 1), mit
-    unvollständigem Inhalt oder mit einer Beschränkung (jede; einen Vorbehalt wie bei § 152 Abs 1 Z 4 gibt es nicht).
+    unvollständigem Inhalt oder mit einer Beschränkung (jede; einen Vorbehalt wie bei § 152 Abs 1 Z 4 gibt es nicht). Fehlt nur die zweite
+    Ausfertigung: `offen` (Abs 2 Satz 2 nennt den Inhalt).
     * @key p165/abs1/satz1
-    * @key p165/abs2/satz1
     * @key p165/abs2/satz2 -/
-def bezugserklaerungNichtig165 (tag : Datum) (schriftlich : Bool) (fehlende : List Bezugsmangel165) (beschraenkung : Bool) : Option Bool :=
-  seit fassung2009 tag (!schriftlich || !fehlende.isEmpty || beschraenkung)
+def bezugserklaerungNichtig165 (tag : Datum) (schriftlich : Bool) (fehlende : List Bezugsmangel165) (beschraenkung : Bool) : Option Wertung :=
+  seit fassung2009 tag (if !schriftlich || fehlende.any (fun m => m != .ausfertigung) || beschraenkung then .ja
+    else if fehlende.contains .ausfertigung then .offen else .nein)
 
 /-- **§ 165 Abs 3:** Werden trotz Nichtigkeit Bezugsaktien ausgegeben, kann sich der Erklärende nicht berufen, wenn er als Aktionär Rechte ausgeübt oder
     Pflichten erfüllt hat (Bauart wie § 152 Abs 3; Ereignis ist die Ausgabe, nicht die Eintragung).
@@ -454,11 +469,11 @@ def fehlendeBeilagen168 (tag : Datum) (erklaerungen verzeichnis erklaerungZweck 
 /-- § 159 Abs 1 und 2: Nie mehr als das bedingte Kapital; nur drei Zwecke, nur unentziehbare Rechte. -/
 theorem zweck_ag159 :
     durchgefuehrt159 100 40 = 40 ∧ durchgefuehrt159 100 140 = 100 ∧
-      zweckZulaessig159 ⟨2027, 1, 1⟩ .zusammenschluss true = some .nichtGeregelt ∧
-      zweckZulaessig159 ⟨2027, 1, 1⟩ .wandelschuldverschreibungen true = some .nichtGeregelt ∧
-      zweckZulaessig159 ⟨2027, 1, 1⟩ .aktienoptionen true = some .nichtGeregelt ∧
-      zweckZulaessig159 ⟨2027, 1, 1⟩ .sonstiger true = some .ausgeschlossen ∧
-      zweckZulaessig159 ⟨2027, 1, 1⟩ .aktienoptionen false = some .ausgeschlossen := by
+      zweckZulaessig159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .zusammenschluss true = some .nichtGeregelt ∧
+      zweckZulaessig159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .wandelschuldverschreibungen true = some .nichtGeregelt ∧
+      zweckZulaessig159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .aktienoptionen true = some .nichtGeregelt ∧
+      zweckZulaessig159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .sonstiger true = some .ausgeschlossen ∧
+      zweckZulaessig159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .aktienoptionen false = some .ausgeschlossen := by
   decide
 
 /-- § 159 Abs 4: Bei 1 000 000 Euro Grundkapital: genau die Hälfte erlaubt, mehr nicht; genau zehn Prozent für Optionen erlaubt; zusammen mit
@@ -467,8 +482,10 @@ theorem grenzen_ag159 :
     haelfteEingehalten159 ⟨2027, 1, 1⟩ 1000000 0 500000 = some true ∧ haelfteEingehalten159 ⟨2027, 1, 1⟩ 1000000 1 500000 = some false ∧
       zehnProzentEingehalten159 ⟨2027, 1, 1⟩ 1000000 100000 0 = some .ja ∧ zehnProzentEingehalten159 ⟨2027, 1, 1⟩ 1000000 100001 0 = some .nein ∧
       zehnProzentEingehalten159 ⟨2027, 1, 1⟩ 1000000 60000 60000 = some .offen ∧
-      zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ 1000000 200000 0 = some .ja ∧ zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ 1000000 200001 0 = some .nein ∧
-      zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ 1000000 150000 100000 = some .offen ∧
+      zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 1000000 200000 0 = some true ∧
+      zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 1000000 200001 0 = some false ∧
+      zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 1000000 150000 100000 = some false ∧
+      zwanzigProzentEingehalten159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 1000000 150000 50000 = some true ∧
       stueckVerhaeltnis159 1000000 100000 1000 100 = some true ∧ stueckVerhaeltnis159 1000000 100000 1000 99 = some false := by
   decide
 
@@ -484,25 +501,28 @@ theorem ermaechtigung_ag159 :
       berichtRechtzeitig159 (argKalender .offen) ⟨2027, 5, 4⟩ ⟨2027, 5, 17⟩ = some .nein ∧
       berichtRechtzeitig159 (argKalender .offen) ⟨2027, 5, 1⟩ ⟨2027, 5, 16⟩ = some .offen ∧
       berichtRechtzeitig159 (argKalender .offen) ⟨2027, 4, 30⟩ ⟨2027, 5, 16⟩ = some .ja ∧
-      berichterstatter159 ⟨2027, 1, 1⟩ true = some .aufsichtsrat ∧ berichterstatter159 ⟨2027, 1, 1⟩ false = some .vorstand := by
+      berichterstatter159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true = some .aufsichtsrat ∧ berichterstatter159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false = some .vorstand := by
   decide +kernel
 
 /-- § 159 Abs 2 Z 3 und Abs 6, § 160: Berichtspunkte, Nichtigkeit des Gegenbeschlusses, Mehrheit und Feststellungen. -/
 theorem beschluss_ag160 :
-    fehlendeBerichtspunkte159 ⟨2027, 1, 1⟩ false false false false false true false =
+    fehlendeBerichtspunkte159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false false false false false true false =
         some [.grundsaetze, .anzahlUndAufteilung, .ausuebungspreis, .laufzeitFenster, .uebertragbarkeit, .behaltefrist] ∧
-      fehlendeBerichtspunkte159 ⟨2027, 1, 1⟩ true true true true true false false = some [] ∧
+      fehlendeBerichtspunkte159 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true true true true true false false = some [] ∧
       gegenbeschlussNichtig159 ⟨2027, 1, 1⟩ .ja = some .besteht ∧ gegenbeschlussNichtig159 ⟨2027, 1, 1⟩ .nein = some .nichtGeregelt ∧
-      bedingtBeschlossen160 ⟨2027, 1, 1⟩ .einfach 74 100 = some (some false) ∧
-      bedingtBeschlossen160 ⟨2027, 1, 1⟩ .gesetzlich 75 100 = some (some true) ∧
+      bedingtBeschlossen160 ⟨2027, 1, 1⟩ .einfach 10 1 74 100 = some (some .nein) ∧
+      bedingtBeschlossen160 ⟨2027, 1, 1⟩ .gesetzlich 10 1 75 100 = some (some .ja) ∧
+      bedingtBeschlossen160 ⟨2027, 1, 1⟩ .gesetzlich 1 10 75 100 = some (some .nein) ∧
+      gattungenZugestimmt160 ⟨2027, 1, 1⟩ (.bruch 1 10) [(10, 1, 74, 100), (10, 1, 80, 100)] = some .ausgeschlossen ∧
+      gattungenZugestimmt160 ⟨2027, 1, 1⟩ .gesetzlich [(10, 1, 75, 100), (10, 1, 80, 100)] = some .nichtGeregelt ∧
       fehlendeFeststellungen160 ⟨2027, 1, 1⟩ false false false false = some [.zweck, .kreis, .ausgabebetrag] ∧
       fehlendeFeststellungen160 ⟨2027, 1, 1⟩ true true false true = some [] := by
   decide
 
 /-- § 161: Wandelschuldverschreibungen im Umtausch sind keine Sacheinlage; der Ausgabebetrag gilt ‚jeweils‘; Ereignis ist die Ausgabe. -/
 theorem sacheinlage_bedingt_ag161 :
-    fehlendeFestsetzungen161 ⟨2027, 1, 1⟩ .nennbetrag false true true true false false = some [.ausgabebetrag] ∧
-      fehlendeFestsetzungen161 ⟨2027, 1, 1⟩ .nennbetrag true false false false false false = some [] ∧
+    fehlendeFestsetzungen161 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .nennbetrag false true true true false false = some [.ausgabebetrag] ∧
+      fehlendeFestsetzungen161 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .nennbetrag true false false false false false = some [] ∧
       sacheinlageOhneFestsetzung161 ⟨2027, 1, 1⟩ false true = some ⟨.besteht, .besteht, .besteht, .ausgeschlossen⟩ ∧
       sacheinlageOhneFestsetzung161 ⟨2027, 1, 1⟩ false false = some ⟨.besteht, .nichtGeregelt, .offen, .nichtGeregelt⟩ := by
   decide
@@ -529,11 +549,14 @@ theorem ausgabe_vor_eintragung_ag164 :
 
 /-- § 165: Nennbetrag nur bei Nennbetragsaktien; jede Beschränkung macht nichtig; Berufung entfällt erst nach der Ausgabe. -/
 theorem bezugserklaerung_ag165 :
-    fehlendeBezugsangaben165 ⟨2027, 1, 1⟩ .stueck false false ⟨true, false, false, true, false, true⟩ = some [] ∧
-      fehlendeBezugsangaben165 ⟨2027, 1, 1⟩ .nennbetrag true true ⟨false, false, false, false, false, false⟩ =
-        some [.zahl, .nennbetrag, .gattung, .feststellungen, .festsetzungen, .beschlusstag] ∧
-      bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [] false = some false ∧ bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [] true = some true ∧
-      bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ false [] false = some true ∧ bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [.zahl] false = some true ∧
+    fehlendeBezugsangaben165 ⟨2027, 1, 1⟩ .stueck false false ⟨true, false, false, true, false, true, true⟩ = some [] ∧
+      fehlendeBezugsangaben165 ⟨2027, 1, 1⟩ .stueck false false ⟨true, false, false, true, false, true, false⟩ = some [.ausfertigung] ∧
+      fehlendeBezugsangaben165 ⟨2027, 1, 1⟩ .nennbetrag true true ⟨false, false, false, false, false, false, false⟩ =
+        some [.zahl, .nennbetrag, .gattung, .feststellungen, .festsetzungen, .beschlusstag, .ausfertigung] ∧
+      bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [] false = some .nein ∧ bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [] true = some .ja ∧
+      bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ false [] false = some .ja ∧ bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [.zahl] false = some .ja ∧
+      bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [.ausfertigung] false = some .offen ∧
+      bezugserklaerungNichtig165 ⟨2027, 1, 1⟩ true [.ausfertigung, .zahl] false = some .ja ∧
       erklaerenderBerufung165 ⟨2027, 1, 1⟩ true false true = some .ausgeschlossen ∧
       erklaerenderBerufung165 ⟨2027, 1, 1⟩ false true true = some .nichtGeregelt ∧
       zusatzUnwirksam165 ⟨2027, 1, 1⟩ true = some .besteht := by
@@ -559,12 +582,14 @@ theorem wirksamwerden_ag167 :
   decide
 
 /-- § 168: Geschäftsjahr bis 31. Dezember 2026: bis 31. Jänner 2027 (Sonntag), also Montag, 1. Februar. Geschäftsjahr bis 30. Juni 2027: bis 30. Juli
-    (Freitag). Geschäftsjahr bis 28. Februar 2027: bis 28. März (Sonntag), also 29. März (Ostermontag ist Feiertag, also 30. März). -/
+    (Freitag). Geschäftsjahr bis 28. Februar 2027: ein Monat bis 28. März (Sonntag), der 29. März ist Ostermontag, also 30. März. -/
 theorem anmeldefrist_ag168 :
     anmeldungRechtzeitig168 (argKalender .offen) true ⟨2026, 12, 31⟩ ⟨2027, 2, 1⟩ = some (some .ja) ∧
       anmeldungRechtzeitig168 (argKalender .offen) true ⟨2026, 12, 31⟩ ⟨2027, 2, 2⟩ = some (some .nein) ∧
       anmeldungRechtzeitig168 (argKalender .offen) true ⟨2027, 6, 30⟩ ⟨2027, 7, 30⟩ = some (some .ja) ∧
       anmeldungRechtzeitig168 (argKalender .offen) true ⟨2027, 6, 30⟩ ⟨2027, 7, 31⟩ = some (some .nein) ∧
+      anmeldungRechtzeitig168 (argKalender .offen) true ⟨2027, 2, 28⟩ ⟨2027, 3, 30⟩ = some (some .ja) ∧
+      anmeldungRechtzeitig168 (argKalender .offen) true ⟨2027, 2, 28⟩ ⟨2027, 3, 31⟩ = some (some .nein) ∧
       anmeldungRechtzeitig168 (argKalender .offen) false ⟨2027, 6, 30⟩ ⟨2028, 1, 1⟩ = some none ∧
       fehlendeBeilagen168 ⟨2027, 1, 1⟩ false false false = some [.bezugserklaerungen, .verzeichnis, .zweckUndLeistungsErklaerung] ∧
       fehlendeBeilagen168 ⟨2027, 1, 1⟩ true true true = some [] := by
@@ -572,12 +597,22 @@ theorem anmeldefrist_ag168 :
 
 /-- §§ 159 bis 168 gelten ab 1. August 2009, § 163 ab 1. Juli 1996. -/
 theorem geltungstage_ag159 :
-    zweckZulaessig159 ⟨2009, 7, 31⟩ .zusammenschluss true = none ∧
-      zweckZulaessig159 ⟨2009, 8, 1⟩ .zusammenschluss true = some .nichtGeregelt ∧
+    zweckZulaessig159 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ .zusammenschluss true = none ∧
+      zweckZulaessig159 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ .zusammenschluss true = some .nichtGeregelt ∧
       grundkapital167 1 1 none ⟨2009, 7, 31⟩ = none ∧ anspruchEntsteht164 none ⟨2009, 7, 31⟩ = none ∧
       fehltInVeroeffentlichung163 ⟨1996, 6, 30⟩ true true false false false false = none ∧
       anmeldungRechtzeitig168 (argKalender .offen) true ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ = none := by
   decide +kernel
+
+/-- § 262 Abs 16: Vor dem 1. August 2009 einberufene Versammlungen: keine Antwort zu § 159 Abs 2 und 5 und § 161 Abs 1. -/
+theorem uebergang_ag159 :
+    zweckZulaessig159 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ .zusammenschluss true = none ∧
+      zweckZulaessig159 ⟨2009, 8, 1⟩ ⟨2009, 9, 1⟩ .zusammenschluss true = some .nichtGeregelt ∧
+      fehlendeBerichtspunkte159 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ true true true true true false false = none ∧
+      berichterstatter159 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ false = none ∧
+      zwanzigProzentEingehalten159 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ 100 1 0 = none ∧
+      fehlendeFestsetzungen161 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ .stueck false true true true true true = none := by
+  decide
 
 /-- § 159 Abs 3 und 4: Veröffentlicht am freien 14. Tag davor (Sonntag, 2. Mai 2027) ist offen; 105 000 Optionskapital bei 1 000 000 liegen über zehn
     Prozent. -/
@@ -589,7 +624,7 @@ theorem grenzfaelle_offen_ag159 :
 /-- §§ 161 bis 165: fehlende Zahl bei Stückaktien; ohne Erklärung der Prüfer und ohne Offensichtlichkeit keine Ablehnung; ohne Rechtsausübung bleibt
     die Berufung; § 163 gilt schon am 1. Juli 1996. -/
 theorem einzelfaelle_ag161 :
-    fehlendeFestsetzungen161 ⟨2027, 1, 1⟩ .stueck false true true false false true = some [.zahl] ∧
+    fehlendeFestsetzungen161 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .stueck false true true false false true = some [.zahl] ∧
       ablehnungWegenWert162 ⟨2027, 1, 1⟩ false false 50 100 .ja = some .nichtGeregelt ∧
       erklaerenderBerufung165 ⟨2027, 1, 1⟩ true false false = some .nichtGeregelt ∧
       fehltInVeroeffentlichung163 ⟨1996, 7, 1⟩ true true false false false false = some [] := by

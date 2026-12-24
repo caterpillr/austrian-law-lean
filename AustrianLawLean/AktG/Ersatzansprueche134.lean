@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.AktG.Sonderpruefung130
 import AustrianLawLean.ZPO.Sicherheitsleistung56
 
@@ -29,27 +30,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 134 (1, RS0019511, zur GmbH, nicht einschlägig), § 135 (1, RS0049432, alte Fassung), § 136 (1, RS0049438, alte Fassung). Volltextsuche ‚Ersatzansprüche Minderheit AG‘ (7 Entscheidungen), ‚besonderer Vertreter Hauptversammlung‘ (24). Zur Folge der versäumten sechs Monate des § 135 Abs 1 wurde auf diesem Weg nichts gefunden. VwGH und VfGH: nicht abgefragt.
+Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 134 (1, RS0019511, zur GmbH, nicht einschlägig), § 135 (1, RS0049432, alte Fassung), § 136 (1, RS0049438, alte Fassung). Volltextsuche ‚Ersatzansprüche Minderheit AG‘ (7 Entscheidungen), ‚besonderer Vertreter Hauptversammlung‘ (24). Zur Folge der versäumten sechs Monate des § 135 Abs 1 wurde auf diesem Weg nichts gefunden. VwGH und VfGH: nicht abgefragt. Volltexte zu 5Ob153/62, 6Ob163/61 und 5Ob266/61 gelesen (alle zum AktG 1965, §§ 122, 123).
 
+* § 134 Abs 1 (früher § 122), OGH **RS0049416** (`ECLI:AT:OGH0002:1962:RS0049416`, 5Ob153/62), alte Rechtslage: »Es genügt, daß aus ihm die Tatbestände, aus denen die Ansprüche abgeleitet werden, die Personen der Schuldner und die Höhe der Ansprüche entnommen werden können.« In den Gründen heißt es, herrschende Meinung sei, dass das Verlangen in einer Hauptversammlung gestellt werden muss. Einordnung: gerechnet als Eingabe `inHauptversammlung`; ohne Verlangen dort `offen`, weil die Entscheidung zum alten Recht ergangen ist. Heute setzen § 135 Abs 1 Satz 2 (Niederschrift der Hauptversammlung) und Abs 2 eine Hauptversammlung ebenfalls voraus. Wie bestimmt das Verlangen sein muss, ist nicht gerechnet.
+* § 134 Abs 2 (früher § 122 Abs 2), OGH **RS0049421** (`ECLI:AT:OGH0002:1961:RS0049421`, 6Ob163/61), alte Rechtslage: Das Gericht muss keine persönlich oder fachlich ungeeignete Person bestellen. Einordnung: in der Eingabe `wichtigerGrundEntgegen`.
+* § 134 Abs 2, OGH **RS0049392** (`ECLI:AT:OGH0002:1961:RS0049392`, 5Ob266/61), alte Rechtslage: Der Sondervertreter darf nicht auf eigene Faust eine Sonderprüfung vornehmen. Einordnung: betrifft die Befugnisse des Vertreters; nicht gerechnet.
 * § 134, OGH 6Ob178/22b (28. Juni 2023, `ECLI:AT:OGH0002:2023:0060OB00178.22B.0628.000`): »Die in § 134 AktG verankerten Minderheitenrechte sind ihren gesetzlich normierten Beschränkungen nach zu beachten und nicht darüber hinaus auf jeden einzelnen Aktionär, unabhängig von seiner Beteiligung (etwa auch nur mit einer Aktie), auszudehnen.« Einordnung: gerechnet, die Schwellen gelten.
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * **§ 134 Abs 1 Satz 3:** Die Fünf-Prozent-Minderheit wird ohne ‚nicht offenkundig unbegründet‘ erwähnt. Ob das für sie auch gilt, sagt der Satz nicht; `minderheitVerlangt134` antwortet dort offen, wenn der Anspruch offenkundig unbegründet ist.
-* **§ 135 Abs 1:** Der Satz sagt nicht, was bei Versäumung der sechs Monate geschieht; die Verjährung bleibt daneben bestehen.
 
 ## Befunde
 
-* **Wenn die Hauptversammlung nicht klagt:** Die Gesellschaft muss Ersatzansprüche trotzdem geltend machen, wenn zehn Prozent des Kapitals es verlangen und der Anspruch nicht offenkundig unbegründet ist. Stellt der Prüfungsbericht Tatsachen fest, genügen fünf Prozent, aber nur gegen einen engeren Kreis (`fuenf_prozent_kreis_enger_ag134`, `geltendmachung_grenzen_ag134`).
-* **Sechs Monate (`sechs_monate_ag135`):** Die Klage ist binnen sechs Monaten nach der Hauptversammlung einzubringen. Die Aktien müssen drei Monate davor bis zum Ende des Streits gehalten werden.
+* **Wenn die Hauptversammlung nicht klagt:** Die Gesellschaft muss Ersatzansprüche trotzdem geltend machen, wenn Aktionäre mit zehn Prozent des Kapitals es in der Hauptversammlung verlangen, ihre Aktien seit drei Monaten davor bis zum Ende des Streits halten und der Anspruch nicht offenkundig unbegründet ist. Stellt der Prüfungsbericht Tatsachen fest, genügen fünf Prozent, aber nur gegen einen engeren Kreis (`fuenf_prozent_kreis_enger_ag134`, `geltendmachung_grenzen_ag134`).
+* **Sechs Monate (`sechs_monate_ag135`):** Die Klage ist binnen sechs Monaten nach der Hauptversammlung einzubringen; danach ist der Anspruch auf diesem Weg ausgeschlossen (‚nur binnen‘). Die Verjährung läuft daneben.
 * **Kosten und Sicherheit:** Die Minderheit trägt der Gesellschaft die Kosten, die ihr zur Last fallen, kann Sicherheit leisten müssen und haftet dem Beklagten bei unbegründeter Klage nur bei Vorsatz oder grober Fahrlässigkeit.
 * **Verzicht (`verzicht_grenzen_ag136`):** Die Gesellschaft darf sich nur vergleichen, wenn so viele Aktien der Minderheit zustimmen, dass der Rest die Schwelle nicht mehr erreicht. Genau zehn Prozent Rest sind zu viel.
 
-**Annahmen:** (1) Schwellen: Anteil mal hundert mindestens Prozent mal Grundkapital. (2) Die Minderheit ist bei § 135 Abs 2 die Gesamtheit der Verlangenden. (3) Das Ergebnis der Prüfung, ob Tatsachen im Prüfungsbericht stehen, ist Eingabe. (4) Die Klagefrist rechnet mit beiden Regeln (`handlungRechtzeitig`).
+**Annahmen:** (1) Schwellen: Anteil mal hundert mindestens Prozent mal Grundkapital. (2) Die Minderheit ist bei § 135 Abs 2 die Gesamtheit der Verlangenden; die drei Monate werden vom Tag der Hauptversammlung zurückgerechnet (`monateZurueck`). (3) Das Ergebnis der Prüfung, ob Tatsachen im Prüfungsbericht stehen, ist Eingabe. (4) Die Klagefrist rechnet mit beiden Regeln (`handlungRechtzeitig`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p135/abs1/satz2: Ordnungsvorschrift (der Klage ist die Niederschrift beizufügen) ohne eigene Rechtsfolge.
+* Schnittstelle: Die Gesellschaft kann auf Ersatzansprüche nach § 84 Abs 4 erst nach fünf Jahren verzichten; § 136 kommt daneben. Die Fünfjahresgrenze ist hier nicht gerechnet.
 * @nicht-modelliert p134/abs2/satz3: Verweist nur auf die allgemeinen Regeln über die Vertretung im Rechtsstreit (§ 97); dort nicht Gegenstand dieses Moduls.
+
+Übergang: § 262 Abs 16 AktG (Hauptversammlung vor dem 1. August 2009 einberufen: altes Recht) ist gerechnet (`Abstimmungsergebnis128.seitHV`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -65,7 +74,9 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn notwendigeBedingung)
 open AustrianLawLean.AktG.GruenderFirma (seit fassung2009)
 open AustrianLawLean.AktG.Grundzuege (einfacheMehrheit)
-open AustrianLawLean.AktG.Sonderpruefung130 (handlungRechtzeitig haftungNachErfolglosigkeit)
+open AustrianLawLean.AktG.Sonderpruefung130 (handlungRechtzeitig haftungNachErfolglosigkeit schwelleErreicht)
+open AustrianLawLean.AktG.Abstimmungsergebnis128 (seitHV)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 
 /-! ## Gegen wen (§ 134 Abs 1) -/
 
@@ -103,10 +114,6 @@ def erfasstFuenfProzent134 : Gegner134 → Bool
   | .aktionaer | .paragraph39 | .paragraph40z1 | .paragraph40z2 | .paragraph47 | .vorstand | .aufsichtsrat => true
   | _ => false
 
-/-- Anteile der Minderheit erreichen die Schwelle in Prozent des Grundkapitals. -/
-def schwelleErreicht (prozent anteil grundkapital : Nat) : Bool :=
-  decide (0 < grundkapital) && decide (prozent * grundkapital ≤ 100 * anteil)
-
 /-- Die nötige Minderheit in Prozent: fünf im engeren Kreis, wenn der Prüfungsbericht Tatsachen feststellt, sonst zehn. -/
 def schwelle134 (g : Gegner134) (berichtStelltTatsachenFest : Bool) : Nat :=
   if berichtStelltTatsachenFest && erfasstFuenfProzent134 g then 5 else 10
@@ -123,33 +130,62 @@ def minderheitVerlangt134 (g : Gegner134) (verlangt : Bool) (anteil grundkapital
     (match offenkundigUnbegruendet with | .nein => .ja | _ => .offen)
   else .nein
 
+/-- Das Verlangen einer Minderheit nach § 134 Abs 1 samt dem Besitz nach § 135 Abs 2. -/
+structure Verlangen134 where
+  /-- Gegen wen. -/
+  gegner : Gegner134
+  /-- Eine Minderheit verlangt die Geltendmachung. -/
+  verlangt : Bool
+  /-- Das Verlangen wurde in einer Hauptversammlung gestellt (5Ob153/62, alte Rechtslage). -/
+  inHauptversammlung : Bool
+  /-- Anteile der Minderheit. -/
+  anteil : Nat
+  /-- Grundkapital (im selben Maß). -/
+  grundkapital : Nat
+  /-- Im Prüfungsbericht sind Tatsachen festgestellt. -/
+  berichtStelltTatsachenFest : Bool
+  /-- Der Anspruch ist offenkundig unbegründet. -/
+  offenkundigUnbegruendet : Wertung
+  /-- Erster Tag, seit dem die Minderheit die Anteile hat. -/
+  anteilSeit : Datum
+  /-- Tag der Hauptversammlung. -/
+  versammlung : Datum
+  /-- Hält die Aktien bis zur Erledigung des Rechtsstreits. -/
+  haelt : Wertung
+  deriving DecidableEq, Repr
+
+/-- **§ 134 Abs 1 mit § 135 Abs 2:** Ist die Minderheit berechtigt? Schwelle und Anspruch (`minderheitVerlangt134`), Besitz seit mindestens drei Monaten vor
+    der Hauptversammlung (zurückgerechnet) und Halten bis zur Erledigung. Verlangen außerhalb einer Hauptversammlung: `offen` (5Ob153/62 zum alten
+    Recht verlangt es dort). Fehlt der Besitz sicher, `nein`. -/
+def minderheitBerechtigt134 (v : Verlangen134) : Wertung :=
+  Wertung.und (minderheitVerlangt134 v.gegner v.verlangt v.anteil v.grundkapital v.berichtStelltTatsachenFest v.offenkundigUnbegruendet)
+    (Wertung.und (Wertung.und (Wertung.ofBool (Datum.le v.anteilSeit (monateZurueck v.versammlung 3))) v.haelt)
+      (if v.inHauptversammlung then .ja else .offen))
+
 /-- **§ 134 Abs 1:** Muss die Gesellschaft den Anspruch geltend machen? Wenn die Hauptversammlung mit einfacher Mehrheit es beschließt oder eine
-    Minderheit es verlangt (zehn Prozent und nicht offenkundig unbegründet; fünf Prozent bei Tatsachen im Prüfungsbericht). Ein Gegner außerhalb
-    der Aufzählung: nicht geregelt.
+    Minderheit berechtigt verlangt (`minderheitBerechtigt134`). Ein Gegner außerhalb der Aufzählung: nicht geregelt.
     * @key p134/abs1/satz1
     * @key p134/abs1/satz2
     * @key p134/abs1/satz3 -/
-def mussGeltendMachen134 (tag : Datum) (g : Gegner134) (ja nein : Nat) (verlangt : Bool) (anteil grundkapital : Nat)
-    (berichtStelltTatsachenFest : Bool) (offenkundigUnbegruendet : Wertung) : Option Ausgang :=
-  seit fassung2009 tag
-    (if !erfasst134 g then .nichtGeregelt
-     else folgeWenn (Wertung.oder (Wertung.ofBool (einfacheMehrheit ja nein))
-       (minderheitVerlangt134 g verlangt anteil grundkapital berichtStelltTatsachenFest offenkundigUnbegruendet)))
+def mussGeltendMachen134 (einberufen tag : Datum) (ja nein : Nat) (v : Verlangen134) : Option Ausgang :=
+  seitHV einberufen tag
+    (if !erfasst134 v.gegner then .nichtGeregelt
+     else folgeWenn (Wertung.oder (Wertung.ofBool (einfacheMehrheit ja nein)) (minderheitBerechtigt134 v)))
 
 /-! ## Vertreter für den Rechtsstreit (§ 134 Abs 2) -/
 
 /-- **§ 134 Abs 2 Satz 1:** Die Hauptversammlung kann besondere Vertreter bestellen.
     * @key p134/abs2/satz1 -/
-def besondererVertreterDurchHV134 (tag : Datum) (ja nein : Nat) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool (einfacheMehrheit ja nein)))
+def besondererVertreterDurchHV134 (einberufen : Datum) (tag : Datum) (ja nein : Nat) : Option Ausgang :=
+  seitHV einberufen tag (folgeWenn (Wertung.ofBool (einfacheMehrheit ja nein)))
 
-/-- **§ 134 Abs 2 Satz 2:** Muss das Gericht die von der Minderheit bezeichneten Personen als Vertreter bestellen? Die Minderheit hat die Geltendmachung
-    verlangt, der Anspruch ist nicht offenkundig unbegründet, und kein wichtiger Grund steht entgegen. `minderheit` ist das Ergebnis von
-    `minderheitVerlangt134`.
+/-- **§ 134 Abs 2 Satz 2:** Muss das Gericht die von der Minderheit bezeichneten Personen als Vertreter bestellen? Die Minderheit ist berechtigt
+    (`minderheitBerechtigt134`), der Anspruch nicht offenkundig unbegründet, und kein wichtiger Grund steht entgegen (dazu RS0049421).
     * @key p134/abs2/satz2 -/
-def gerichtlicherVertreter134 (tag : Datum) (minderheit offenkundigUnbegruendet wichtigerGrundEntgegen : Wertung) : Option Ausgang :=
-  seit fassung2009 tag
-    (match Wertung.und minderheit (Wertung.und (Wertung.nicht offenkundigUnbegruendet) (Wertung.nicht wichtigerGrundEntgegen)) with
+def gerichtlicherVertreter134 (einberufen tag : Datum) (v : Verlangen134) (wichtigerGrundEntgegen : Wertung) : Option Ausgang :=
+  seitHV einberufen tag
+    (match Wertung.und (minderheitBerechtigt134 v)
+        (Wertung.und (Wertung.nicht v.offenkundigUnbegruendet) (Wertung.nicht wichtigerGrundEntgegen)) with
      | .ja => .besteht
      | .nein => .ausgeschlossen
      | .offen => .offen)
@@ -158,21 +194,16 @@ def gerichtlicherVertreter134 (tag : Datum) (minderheit offenkundigUnbegruendet 
 
 /-- **§ 135 Abs 1 Satz 1:** Binnen sechs Monaten seit dem Tag der Hauptversammlung. Die Verjährung des Anspruchs ist davon unabhängig.
     * @key p135/abs1/satz1 -/
-def geltendmachungRechtzeitig135 (k : Fristkalender) (versammlung klage : Datum) : Option Wertung :=
-  seit fassung2009 versammlung (handlungRechtzeitig k (Datum.plusMonate versammlung 6) klage)
-
-/-- **§ 135 Abs 1 Satz 2:** Fehlt der Klage die Niederschrift, soweit sie die Geltendmachung betrifft, in öffentlich beglaubigter Abschrift?
-    * @key p135/abs1/satz2 -/
-def klagebeilageFehlt135 (tag : Datum) (niederschriftBetreffendBeglaubigt : Bool) : Option Bool :=
-  seit fassung2009 tag (!niederschriftBetreffendBeglaubigt)
+def geltendmachungRechtzeitig135 (einberufen : Datum) (k : Fristkalender) (versammlung klage : Datum) : Option Wertung :=
+  seitHV einberufen versammlung (handlungRechtzeitig k (Datum.plusMonate versammlung 6) klage)
 
 /-- **§ 135 Abs 2:** Die Minderheit verfügt seit mindestens drei Monaten vor der Hauptversammlung über die Anteile (`anteilSeit`: erster Tag) und hält die
     Aktien bis zur Erledigung des Rechtsstreits (`haelt`). Die Höhe ist zehn oder, im Fall des § 134 Abs 1 dritter Satz, fünf Prozent
-    (`minderheitVerlangt134`).
+    (`schwelle134`).
     * @key p135/abs2 -/
-def besitzDerMinderheit135 (tag : Datum) (anteilSeit versammlung : Datum) (anteil grundkapital prozent : Nat) (haelt : Wertung) : Option Wertung :=
-  seit fassung2009 tag (Wertung.und
-    (Wertung.ofBool (schwelleErreicht prozent anteil grundkapital && Datum.le (Datum.plusMonate anteilSeit 3) versammlung)) haelt)
+def besitzDerMinderheit135 (einberufen : Datum) (tag : Datum) (anteilSeit versammlung : Datum) (anteil grundkapital prozent : Nat) (haelt : Wertung) : Option Wertung :=
+  seitHV einberufen tag (Wertung.und
+    (Wertung.ofBool (schwelleErreicht prozent anteil grundkapital && Datum.le anteilSeit (monateZurueck versammlung 3))) haelt)
 
 /-- **§ 135 Abs 3 Satz 1:** Macht der Beklagte einen Ersatzanspruch gegen die Minderheit glaubhaft, ordnet das Prozessgericht angemessene Sicherheit an.
     * @key p135/abs3/satz1 -/
@@ -186,11 +217,11 @@ def folgeNichterlag135 (k : Fristkalender) (st : AustrianLawLean.ZPO.Sicherheits
     AustrianLawLean.ZPO.Sicherheitsleistung56.Folge60 :=
   AustrianLawLean.ZPO.Sicherheitsleistung56.folge60 k st
 
-/-- **§ 135 Abs 4:** Welche der der Gesellschaft zur Last fallenden Kosten hat die Minderheit ihr gegenüber zu tragen? Alle, wenn eine Minderheit die
-    Geltendmachung verlangt hat; sonst sagt der Absatz nichts (`none`).
+/-- **§ 135 Abs 4:** Trägt die Minderheit der Gesellschaft gegenüber die ihr zur Last fallenden Kosten des Rechtsstreits? Ja, wenn eine berechtigte
+    Minderheit die Geltendmachung verlangt hat (`minderheit` aus `minderheitBerechtigt134`); sonst sagt der Absatz nichts.
     * @key p135/abs4 -/
-def kostenDerMinderheit135 (tag : Datum) (minderheitHatVerlangt : Bool) (kostenZulastenGesellschaft : Nat) : Option (Option Nat) :=
-  seit fassung2009 tag (if minderheitHatVerlangt then some kostenZulastenGesellschaft else none)
+def kostenpflichtDerMinderheit135 (tag : Datum) (minderheit : Wertung) : Option Ausgang :=
+  seit fassung2009 tag (folgeWenn minderheit)
 
 /-- **§ 135 Abs 5:** Haftet ein Aktionär für den Schaden des Beklagten aus einer unbegründeten Klage? Bei Vorsatz oder grober Fahrlässigkeit, zur
     ungeteilten Hand (dieselbe Bauart wie § 133 Abs 4).
@@ -221,48 +252,64 @@ theorem fuenf_prozent_kreis_enger_ag134 :
 
 /-- § 134 Abs 1: Fünf Prozent genügen nur mit Tatsachen im Prüfungsbericht; genau zehn Prozent genügen; die Hauptversammlung braucht keine Minderheit. -/
 theorem geltendmachung_grenzen_ag134 :
-    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 50 1000 true .nein = some .besteht ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 50 1000 false .nein = some .nichtGeregelt ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 49 1000 true .nein = some .nichtGeregelt ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 100 1000 false .nein = some .besteht ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 100 1000 false .ja = some .nichtGeregelt ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 100 1000 false .offen = some .offen ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 50 1000 true .ja = some .offen ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .aktionaer 51 49 false 0 1000 false .ja = some .besteht ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .sonstiger 51 49 true 500 1000 true .nein = some .nichtGeregelt ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .paragraph40z3 0 0 true 50 1000 true .nein = some .nichtGeregelt := by
+    mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 50, 1000, true, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .besteht ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 50, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 49, 1000, true, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .besteht ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 100, 1000, false, .ja, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 100, 1000, false, .offen, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .offen ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 50, 1000, true, .ja, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .offen ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 51 49 ⟨.aktionaer, false, true, 0, 1000, false, .ja, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .besteht ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 51 49 ⟨.sonstiger, true, true, 500, 1000, true, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.paragraph40z3, true, true, 50, 1000, true, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt := by
   decide
 
-/-- § 134 Abs 2: Besondere Vertreter durch Mehrheit; das Gericht nur mit Minderheit, ohne offenkundige Unbegründetheit und ohne wichtigen Grund. -/
+/-- § 134 Abs 1 mit § 135 Abs 2: Erwerb erst am 2. März (Hauptversammlung am 1. Juni) oder kein Halten: keine Pflicht. Halten noch nicht feststehend oder Verlangen außerhalb der Hauptversammlung: offen. Die Hauptversammlungsmehrheit braucht all das nicht. -/
+theorem besitz_und_verlangen_ag134 :
+    mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 2⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .nein⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .offen⟩ = some .offen ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, false, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .offen ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, false, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .nein⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 51 49 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .nein⟩ = some .besteht := by
+  decide
+
+/-- § 134 Abs 2: Besondere Vertreter durch Mehrheit; das Gericht nur mit berechtigter Minderheit, ohne offenkundige Unbegründetheit und ohne wichtigen Grund. -/
 theorem vertreter_ag134 :
-    besondererVertreterDurchHV134 ⟨2027, 1, 1⟩ 51 49 = some .besteht ∧ besondererVertreterDurchHV134 ⟨2027, 1, 1⟩ 49 51 = some .nichtGeregelt ∧
-      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ .ja .nein .nein = some .besteht ∧
-      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ .nein .nein .nein = some .ausgeschlossen ∧
-      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ .ja .ja .nein = some .ausgeschlossen ∧
-      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ .ja .nein .ja = some .ausgeschlossen ∧
-      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ .ja .nein .offen = some .offen := by
+    besondererVertreterDurchHV134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 51 49 = some .besteht ∧
+      besondererVertreterDurchHV134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 49 51 = some .nichtGeregelt ∧
+      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ .nein = some .besteht ∧
+      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨.vorstand, false, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ .nein = some .ausgeschlossen ∧
+      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨.vorstand, true, true, 100, 1000, false, .ja, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ .nein = some .ausgeschlossen ∧
+      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ .ja = some .ausgeschlossen ∧
+      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ .offen = some .offen ∧
+      gerichtlicherVertreter134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨.vorstand, true, false, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ .nein = some .offen := by
   decide
 
 /-- § 135 Abs 1: Hauptversammlung am 1. Februar 2027 (Montag): sechs Monate enden Sonntag, 1. August, rückt auf Montag, 2. August. -/
 theorem sechs_monate_ag135 :
-    geltendmachungRechtzeitig135 (argKalender .offen) ⟨2027, 2, 1⟩ ⟨2027, 8, 2⟩ = some .ja ∧
-      geltendmachungRechtzeitig135 (argKalender .offen) ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ = some .nein := by
+    geltendmachungRechtzeitig135 ⟨2027, 2, 1⟩ (argKalender .offen) ⟨2027, 2, 1⟩ ⟨2027, 8, 2⟩ = some .ja ∧
+      geltendmachungRechtzeitig135 ⟨2027, 2, 1⟩ (argKalender .offen) ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ = some .nein := by
   decide +kernel
 
-/-- § 135 Abs 2: Besitz drei Monate vor der Versammlung am 1. Juni: seit 1. März genügt, seit 2. März nicht; die Höhe zählt mit. -/
+/-- § 135 Abs 2: Besitz drei Monate vor der Versammlung am 1. Juni: seit 1. März genügt, seit 2. März nicht; vor dem 30. April genügt der 30. Jänner,
+    nicht der 31.; die Höhe zählt mit. -/
 theorem besitz_minderheit_ag135 :
-    besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 100 1000 10 .ja = some .ja ∧
-      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ 100 1000 10 .ja = some .nein ∧
-      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 99 1000 10 .ja = some .nein ∧
-      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 50 1000 5 .ja = some .ja ∧
-      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 100 1000 10 .nein = some .nein := by
+    besitzDerMinderheit135 ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 1, 30⟩ ⟨2027, 4, 30⟩ 100 1000 10 .ja = some .ja ∧
+      besitzDerMinderheit135 ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ 100 1000 10 .ja = some .nein ∧
+      besitzDerMinderheit135 ⟨2027, 5, 31⟩ ⟨2027, 5, 31⟩ ⟨2027, 2, 28⟩ ⟨2027, 5, 31⟩ 100 1000 10 .ja = some .ja ∧
+      besitzDerMinderheit135 ⟨2027, 5, 31⟩ ⟨2027, 5, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ 100 1000 10 .ja = some .nein ∧
+    besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 100 1000 10 .ja = some .ja ∧
+      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ 100 1000 10 .ja = some .nein ∧
+      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 99 1000 10 .ja = some .nein ∧
+      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 50 1000 5 .ja = some .ja ∧
+      besitzDerMinderheit135 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ 100 1000 10 .nein = some .nein := by
   decide
 
-/-- § 135 Abs 1 Satz 2, Abs 3 bis 5: Beilage, Sicherheit, Kosten und Haftung. -/
+/-- § 135 Abs 3 bis 5: Sicherheit, Kosten und Haftung. -/
 theorem klage_folgen_ag135 :
-    klagebeilageFehlt135 ⟨2027, 1, 1⟩ false = some true ∧ klagebeilageFehlt135 ⟨2027, 1, 1⟩ true = some false ∧
-      sicherheitAnzuordnen135 ⟨2027, 1, 1⟩ .ja = some .besteht ∧ sicherheitAnzuordnen135 ⟨2027, 1, 1⟩ .nein = some .nichtGeregelt ∧
-      kostenDerMinderheit135 ⟨2027, 1, 1⟩ true 5000 = some (some 5000) ∧ kostenDerMinderheit135 ⟨2027, 1, 1⟩ false 5000 = some none ∧
+    sicherheitAnzuordnen135 ⟨2027, 1, 1⟩ .ja = some .besteht ∧ sicherheitAnzuordnen135 ⟨2027, 1, 1⟩ .nein = some .nichtGeregelt ∧
+      kostenpflichtDerMinderheit135 ⟨2027, 1, 1⟩ .ja = some .besteht ∧ kostenpflichtDerMinderheit135 ⟨2027, 1, 1⟩ .nein = some .nichtGeregelt ∧
       haftungGegenueberBeklagtem135 ⟨2027, 1, 1⟩ .ja .nein .ja = some .besteht ∧
       haftungGegenueberBeklagtem135 ⟨2027, 1, 1⟩ .ja .nein .nein = some .nichtGeregelt ∧
       haftungGegenueberBeklagtem135 ⟨2027, 1, 1⟩ .nein .ja .ja = some .nichtGeregelt := by
@@ -279,21 +326,22 @@ theorem verzicht_grenzen_ag136 :
       verzichtZulaessig136 ⟨2027, 1, 1⟩ true 10 150 151 1000 = none := by
   decide
 
-/-- §§ 134 bis 136 gelten ab 1. August 2009. -/
+/-- §§ 134 bis 136 gelten ab 1. August 2009, für die Regeln zur Hauptversammlung auch nur, wenn diese ab dann einberufen wurde (§ 262 Abs 16). -/
 theorem geltungstage_ag134 :
-    mussGeltendMachen134 ⟨2009, 7, 31⟩ .vorstand 1 0 false 0 100 false .nein = none ∧
-      mussGeltendMachen134 ⟨2009, 8, 1⟩ .vorstand 1 0 false 0 100 false .nein = some .besteht ∧
+    mussGeltendMachen134 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ 1 0 ⟨.vorstand, false, true, 100, 1000, false, .nein, ⟨2009, 1, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = none ∧
+      mussGeltendMachen134 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ 1 0 ⟨.vorstand, false, true, 100, 1000, false, .nein, ⟨2009, 1, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = none ∧
+      mussGeltendMachen134 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ 1 0 ⟨.vorstand, false, true, 100, 1000, false, .nein, ⟨2009, 1, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .besteht ∧
       verzichtZulaessig136 ⟨2009, 7, 31⟩ true 10 100 0 1000 = none ∧
-      geltendmachungRechtzeitig135 (argKalender .offen) ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ = none := by
+      geltendmachungRechtzeitig135 ⟨2009, 7, 31⟩ (argKalender .offen) ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ = none := by
   decide +kernel
 
 /-- § 134 Abs 1: Die Schwellen genau: 100 von 1 010 sind weniger als zehn Prozent, 90 von 1 000 auch; ohne Verlangen oder ohne Kapital zählt keine
     Minderheit; auch Organe der Gründung (§ 41) erfasst die Mehrheit. -/
 theorem schwellen_genau_ag134 :
     schwelleErreicht 10 100 1010 = false ∧ schwelleErreicht 10 90 1000 = false ∧ schwelleErreicht 10 1 1 = true ∧ schwelleErreicht 10 0 0 = false ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 false 500 1000 true .nein = some .nichtGeregelt ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .paragraph41 51 49 false 0 1000 false .nein = some .besteht ∧
-      mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 0 true 90 1000 false .nein = some .nichtGeregelt := by
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, false, true, 500, 1000, true, .nein, ⟨2009, 1, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 51 49 ⟨.paragraph41, false, true, 0, 1000, false, .nein, ⟨2009, 1, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .besteht ∧
+      mussGeltendMachen134 ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 0 0 ⟨.vorstand, true, true, 90, 1000, false, .nein, ⟨2009, 1, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ = some .nichtGeregelt := by
   decide
 
 /-- § 136: Stimmt die ganze Minderheit zu, bleibt niemand übrig. -/

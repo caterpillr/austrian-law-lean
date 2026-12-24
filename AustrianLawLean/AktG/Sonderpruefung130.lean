@@ -1,3 +1,6 @@
+import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.AktG.Abstimmungsergebnis128
+import AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung
 import AustrianLawLean.GmbHG.Minderheitsrechte45
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Prozessfaehigkeit
@@ -46,11 +49,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 130 (2, beide gelesen), § 131 (1, RS0022126, zu einer früheren Rechtslage, nicht einschlägig), § 132 (1, derselbe), § 133 (0). Volltextsuche ‚Sonderprüfung AG Minderheit‘ (6 Entscheidungen, 6Ob93/20z und 6Ob178/22b gelesen). VwGH und VfGH: nicht abgefragt.
 
+* § 132 mit § 275 Abs 5 UGB (Ansprüche verjähren in fünf Jahren; der Text nennt keinen Beginn): gerechnet (`verjaehrtSonderpruefer132`); zum Beginn beim Abschlussprüfer OGH RS0128616 (siehe `UGB.PruefungsberichtBestaetigungsvermerkHaftung`), für den Sonderprüfer nicht abgefragt.
 * § 130 Abs 1, OGH **RS0123704** (`ECLI:AT:OGH0002:2008:RS0123704`, 6Ob28/08y), zur Vorgängerbestimmung § 118 Abs 1 Satz 2: »Die Erweiterung und Verschärfung besteht darin, dass das Stimmverbot bereits an die abstrakte Organstellung anknüpft und gerade von einer konkreten Befangenheit des betreffenden Aktionärs losgelöst ist.« und »Diese ratio gebietet jedenfalls eine extensive Auslegung des Stimmverbots.« Einordnung: gerechnet insoweit, als `stimmverbot130` an die Organstellung anknüpft; wie weit die extensive Auslegung reicht, ist nicht gerechnet.
 * § 130, OGH **RS0134444** (`ECLI:AT:OGH0002:2023:RS0134444`, 6Ob178/22b): »Zuschüsse der Gesellschaft an eine Aktionärin, deren Aktionärin die Gesellschaft aufgrund einer Rückbeteiligung (mittelbar) selbst ist, sind Geschäftsführungsmaßnahmen.« Einordnung: stützt, was ein Vorgang der Geschäftsführung sein kann; nicht gerechnet.
 * § 130 Abs 2, OGH 6Ob93/20z (25. November 2020, `ECLI:AT:OGH0002:2020:0060OB00093.20Z.1125.000`): »Unredlichkeit erfordert die subjektive Vorwerfbarkeit und einen besonderen subjektiven Unwert des Verhaltens« und »Die Beurteilung, ob es sich um eine grobe Verletzung des Gesetzes oder der Satzung handelt, hat anhand der Umstände des Einzelfalls unter Einbeziehung des Verschuldensgrades, der Schwere des Pflichtverstoßes und der Schadenshöhe zu erfolgen«. Einordnung: die Verdachtsgründe bleiben Wertung (`gerichtlicheBestellung130`); nicht zerlegt.
 
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **§ 130 Abs 2 Satz 1:** Das Wort ‚zurückliegenden‘ sagt nicht, ab welchem Tag die zwei Jahre rückwärts zählen; `zweiJahre130` rechnet mit Versammlung und Antrag und antwortet bei Abweichung offen.
 * **Fristen für Anträge:** Ob für die zwei Wochen des § 130 Abs 3 die Zivilfristen oder § 126 ZPO gelten, sagt das Gesetz nicht (`handlungRechtzeitig`).
@@ -62,11 +68,11 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: § 130 (2, beide gelesen),
 * **Andere Prüfer (`austausch_ag130`):** Hat die Versammlung selbst Prüfer bestellt, kann dieselbe Minderheit binnen zwei Wochen einen Austausch beantragen, etwa wegen Befangenheit.
 * **Risiko der Antragsteller (`antragsteller_haftung_ag133`):** Bleibt der Antrag erfolglos, haften sie nur bei Vorsatz oder grober Fahrlässigkeit.
 
-**Annahmen:** (1) ‚Zehn vom Hundert erreichen‘: genau zehn Prozent genügen. (2) Drei Monate vor dem Versammlungstag: Erwerb plus drei Monate höchstens am Versammlungstag. (3) Besitz bis zur Entscheidung ist eine Wertung, weil er erst dann feststeht. (4) Für das Halten und die Verdachtsgründe entscheidet das Gericht; sie sind Wertungen.
+**Annahmen:** (1) ‚Zehn vom Hundert erreichen‘: genau zehn Prozent genügen. (2) Drei Monate und zwei Jahre ‚vor‘ dem Versammlungstag bzw. Antrag werden von diesem zurückgerechnet (`Grundlagen.DatumZurueck.monateZurueck`, fehlt der Tag, gilt der Monatsletzte). (3) Besitz bis zur Entscheidung ist eine Wertung, weil er erst dann feststeht. (4) Für das Halten und die Verdachtsgründe entscheidet das Gericht; sie sind Wertungen.
 
 ## Nicht modelliert
 
-Alle Stellen dieser Paragrafen sind oben gerechnet.
+Alle Stellen dieser Paragrafen sind oben gerechnet. Übergang: § 262 Abs 16 AktG (Einberufung vor dem 1. August 2009: altes Recht) ist für die Regeln, die eine Hauptversammlung betreffen, gerechnet (`Abstimmungsergebnis128.seitHV`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,6 +87,8 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn notwendigeBedingung)
 open AustrianLawLean.AktG.GruenderFirma (seit fassung2009)
+open AustrianLawLean.AktG.Abstimmungsergebnis128 (seitHV)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.AktG.Grundzuege (einfacheMehrheit)
 open AustrianLawLean.UGB.AbschlusspruefungUnabhaengigkeit (Grund Grund271a)
 open AustrianLawLean.UGB.Rechnungslegung (Merkmale)
@@ -99,8 +107,8 @@ def handlungRechtzeitig (k : Fristkalender) (ende tag : Datum) : Wertung :=
 /-- **§ 130 Abs 1 Satz 1:** Kann die Hauptversammlung Sonderprüfer bestellen? Bei Vorgängen der Gründung oder Geschäftsführung mit einfacher
     Stimmenmehrheit. Für andere Gegenstände sagt der Satz nichts.
     * @key p130/abs1/satz1 -/
-def bestelltHV130 (tag : Datum) (vorgangGruendungOderGeschaeftsfuehrung : Bool) (ja nein : Nat) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool (vorgangGruendungOderGeschaeftsfuehrung && einfacheMehrheit ja nein)))
+def bestelltHV130 (einberufen : Datum) (tag : Datum) (vorgangGruendungOderGeschaeftsfuehrung : Bool) (ja nein : Nat) : Option Ausgang :=
+  seitHV einberufen tag (folgeWenn (Wertung.ofBool (vorgangGruendungOderGeschaeftsfuehrung && einfacheMehrheit ja nein)))
 
 /-- Wer bei der Abstimmung abstimmen will. -/
 inductive Stimmende130 where
@@ -119,29 +127,30 @@ inductive Stimmende130 where
     an, nicht an eine Befangenheit im Einzelfall (RS0123704).
     * @key p130/abs1/satz2
     * @key p130/abs1/satz3 -/
-def stimmverbot130 (tag : Datum) (zusammenhang : Wertung) (wer : Stimmende130) : Option Ausgang :=
-  seit fassung2009 tag (match wer with
+def stimmverbot130 (einberufen : Datum) (tag : Datum) (zusammenhang : Wertung) (wer : Stimmende130) : Option Ausgang :=
+  seitHV einberufen tag (match wer with
     | .anderer => .nichtGeregelt
     | _ => ausschlussWenn zusammenhang)
 
 /-! ## Bestellung durch das Gericht (§ 130 Abs 2 bis 4) -/
 
-/-- Anteile von zusammen zehn vom Hundert des Grundkapitals erreicht (`erreichen`: genau zehn Prozent genügen); ohne Grundkapital keiner. -/
-def zehnProzent (anteil grundkapital : Nat) : Bool := decide (0 < grundkapital) && decide (grundkapital ≤ 10 * anteil)
+/-- Anteile der Minderheit erreichen die Schwelle in Prozent des Grundkapitals (genau die Schwelle genügt); ohne Grundkapital keiner. -/
+def schwelleErreicht (prozent anteil grundkapital : Nat) : Bool :=
+  decide (0 < grundkapital) && decide (prozent * grundkapital ≤ 100 * anteil)
 
 /-- Liegt der Vorgang nicht über zwei Jahre zurück? Bei Gründungsvorgängen keine Grenze. Bei der Geschäftsführung wird sowohl vom Tag der
-    Hauptversammlung als auch vom Tag des Antrags an zurückgerechnet; wo die zwei Lesarten auseinandergehen, `offen`. -/
+    Hauptversammlung als auch vom Tag des Antrags 24 Monate zurückgerechnet (`monateZurueck`); wo die zwei Lesarten auseinandergehen, `offen`. -/
 def zweiJahre130 (gruendung : Bool) (vorgang versammlung antrag : Datum) : Wertung :=
   if gruendung then .ja
   else
-    let a := Datum.le versammlung (Datum.plusJahre vorgang 2)
-    let b := Datum.le antrag (Datum.plusJahre vorgang 2)
+    let a := Datum.le (monateZurueck versammlung 24) vorgang
+    let b := Datum.le (monateZurueck antrag 24) vorgang
     if a = b then Wertung.ofBool a else .offen
 
-/-- Besitz: seit mindestens drei Monaten vor dem Tag der Hauptversammlung (`erwerb` plus drei Monate höchstens der Versammlungstag) und gehalten bis zur
-    Entscheidung (`haelt`, vor der Entscheidung offen). -/
+/-- Besitz: seit mindestens drei Monaten vor dem Tag der Hauptversammlung (`erwerb` spätestens drei Monate vor dem Versammlungstag, zurückgerechnet)
+    und gehalten bis zur Entscheidung (`haelt`, vor der Entscheidung offen). -/
 def besitzGenuegt130 (erwerb versammlung : Datum) (haelt : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (Datum.le (Datum.plusMonate erwerb 3) versammlung)) haelt
+  Wertung.und (Wertung.ofBool (Datum.le erwerb (monateZurueck versammlung 3))) haelt
 
 /-- **§ 130 Abs 2:** Muss das Gericht Sonderprüfer bestellen? Die Hauptversammlung hat abgelehnt, der Vorgang ist bei Gründung oder nicht über zwei Jahre
     bei der Geschäftsführung zurückliegend, zehn Prozent, Besitzdauer und Halten, und Verdachtsgründe für Unredlichkeiten oder grobe Verletzungen
@@ -149,10 +158,10 @@ def besitzGenuegt130 (erwerb versammlung : Datum) (haelt : Wertung) : Wertung :=
     * @key p130/abs2/satz1
     * @key p130/abs2/satz2
     * @key p130/abs2/satz3 -/
-def gerichtlicheBestellung130 (tag : Datum) (hvAbgelehnt gruendung : Bool) (vorgang versammlung antrag : Datum) (anteil grundkapital : Nat)
+def gerichtlicheBestellung130 (einberufen : Datum) (tag : Datum) (hvAbgelehnt gruendung : Bool) (vorgang versammlung antrag : Datum) (anteil grundkapital : Nat)
     (erwerb : Datum) (haelt verdachtsgruende : Wertung) : Option Ausgang :=
-  seit fassung2009 tag
-    (match Wertung.und (Wertung.ofBool (hvAbgelehnt && zehnProzent anteil grundkapital))
+  seitHV einberufen tag
+    (match Wertung.und (Wertung.ofBool (hvAbgelehnt && schwelleErreicht 10 anteil grundkapital))
         (Wertung.und (zweiJahre130 gruendung vorgang versammlung antrag)
           (Wertung.und (besitzGenuegt130 erwerb versammlung haelt) verdachtsgruende)) with
      | .ja => .besteht
@@ -174,9 +183,9 @@ structure Personengrund130 where
 /-- **§ 130 Abs 3 Satz 1:** Bestellt das Gericht einen anderen Sonderprüfer? Die Hauptversammlung hat bestellt, zehn Prozent beantragen, und ein Grund in
     der Person macht es geboten. Eine Mindestbesitzdauer verlangt Abs 3 nicht.
     * @key p130/abs3/satz1 -/
-def austausch130 (tag : Datum) (hvBestellt : Bool) (anteil grundkapital : Nat) (g : Personengrund130) : Option Ausgang :=
-  seit fassung2009 tag
-    (match Wertung.und (Wertung.ofBool (hvBestellt && zehnProzent anteil grundkapital))
+def austausch130 (einberufen : Datum) (tag : Datum) (hvBestellt : Bool) (anteil grundkapital : Nat) (g : Personengrund130) : Option Ausgang :=
+  seitHV einberufen tag
+    (match Wertung.und (Wertung.ofBool (hvBestellt && schwelleErreicht 10 anteil grundkapital))
         (Wertung.oder g.fehlendeKenntnisse (Wertung.oder g.befangenheitZuBesorgen (Wertung.oder g.bedenkenZuverlaessigkeit g.andererGrund))) with
      | .ja => .besteht
      | .nein => .ausgeschlossen
@@ -184,8 +193,8 @@ def austausch130 (tag : Datum) (hvBestellt : Bool) (anteil grundkapital : Nat) (
 
 /-- **§ 130 Abs 3 Satz 2:** Binnen zwei Wochen seit dem Tag der Hauptversammlung.
     * @key p130/abs3/satz2 -/
-def austauschRechtzeitig130 (k : Fristkalender) (versammlung antrag : Datum) : Option Wertung :=
-  seit fassung2009 versammlung (handlungRechtzeitig k (Datum.plusTage versammlung 14) antrag)
+def austauschRechtzeitig130 (einberufen : Datum) (k : Fristkalender) (versammlung antrag : Datum) : Option Wertung :=
+  seitHV einberufen versammlung (handlungRechtzeitig k (Datum.plusTage versammlung 14) antrag)
 
 /-- Wen das Gericht zu hören hat. -/
 inductive Anzuhoerende130 where
@@ -199,15 +208,15 @@ def anzuhoeren130 (tag : Datum) (austauschAntrag : Bool) : Option (List Anzuhoer
   seit fassung2009 tag (.aufsichtsrat :: (if austauschAntrag then [.bestellterPruefer] else []))
 
 /-- **§ 130 Abs 4 Satz 2:** Das Gericht kann die Bestellung nach Abs 2 auf Verlangen von einer angemessenen Sicherheit abhängig machen, wenn ein
-    Ersatzanspruch gegen die Antragsteller glaubhaft gemacht wird. Für Abs 3 sagt der Satz nichts.
+    Ersatzanspruch gegen die Antragsteller glaubhaft gemacht wird. `offen`: die Voraussetzungen liegen vor, ob das Gericht Sicherheit verlangt, steht
+    in seinem Ermessen (‚kann‘). Für Abs 3 sagt der Satz nichts.
     * @key p130/abs4/satz2 -/
 def sicherheit130 (tag : Datum) (bestellungNachAbs2 verlangt : Bool) (ersatzanspruchGlaubhaft : Wertung) : Option Ausgang :=
   seit fassung2009 tag
     (if !bestellungNachAbs2 then .nichtGeregelt
      else match Wertung.und (Wertung.ofBool verlangt) ersatzanspruchGlaubhaft with
-       | .ja => .besteht
        | .nein => .ausgeschlossen
-       | .offen => .offen)
+       | .ja | .offen => .offen)
 
 /-! ## Auswahl und Haftung (§§ 131, 132) -/
 
@@ -256,6 +265,13 @@ def bestellbar131 (tag : Datum) (b : Besteller131) (c : Kandidat131) : Option Au
 def ersatzSonderpruefer132 (tag : Datum) (verletzt : Bool) (m : Merkmale) (nurFahrlaessig befangen : Bool) (schadenEuro : Nat) : Option Nat :=
   AustrianLawLean.AktG.Gruendungshaftung39.prueferErsatz42 tag verletzt m nurFahrlaessig befangen schadenEuro
 
+/-- **§ 132 mit § 275 Abs 5 UGB:** Sind die Ansprüche aus der Haftung des Sonderprüfers am Tag `tag` verjährt? Fünf Jahre; wann die Frist beginnt, sagt
+    der Absatz nicht, der Tag (`beginn`) ist Eingabe (beim Abschlussprüfer hängt er nach RS0128616 vom Verschulden ab). Gerechnet wie dort
+    (`PruefungsberichtBestaetigungsvermerkHaftung.verjaehrt`).
+    * @key p132/t1 -/
+def verjaehrtSonderpruefer132 (beginn tag : Datum) : Option Wertung :=
+  seit fassung2009 tag (AustrianLawLean.UGB.PruefungsberichtBestaetigungsvermerkHaftung.verjaehrt beginn tag)
+
 /-! ## Rechte, Bericht, Kosten (§ 133) -/
 
 /-- Von wem die Sonderprüfer Aufklärungen verlangen. -/
@@ -300,8 +316,8 @@ def fehltBeimBericht133 (tag : Datum) (schriftlich anVorstand anAufsichtsrat zum
 /-- **§ 133 Abs 3 Satz 4:** Der Vorstand kündigt den Bericht bei der Einberufung der nächsten Hauptversammlung als Gegenstand der Beschlussfassung an.
     `naechsteVersammlung`: Es ist die nächste nach der Vorlage.
     * @key p133/abs3/satz4 -/
-def ankuendigungNoetig133 (tag : Datum) (naechsteVersammlung : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool naechsteVersammlung))
+def ankuendigungNoetig133 (einberufen : Datum) (tag : Datum) (naechsteVersammlung : Bool) : Option Ausgang :=
+  seitHV einberufen tag (folgeWenn (Wertung.ofBool naechsteVersammlung))
 
 /-- **§ 133 Abs 4 Satz 1:** Bestellt das Gericht, trägt die Gesellschaft die Kosten. Für die von der Hauptversammlung bestellten sagt der Satz nichts.
     * @key p133/abs4/satz1 -/
@@ -323,32 +339,36 @@ def haftungAntragsteller133 (tag : Datum) (abgewiesen : Bool) (nachErgebnisUnbeg
 
 /-- § 130 Abs 1: Eine Stimmenmehrheit von 51 zu 49 genügt, 50 zu 50 nicht. -/
 theorem hv_einfache_mehrheit_ag130 :
-    bestelltHV130 ⟨2027, 1, 1⟩ true 51 49 = some .besteht ∧ bestelltHV130 ⟨2027, 1, 1⟩ true 50 50 = some .nichtGeregelt ∧
-      bestelltHV130 ⟨2027, 1, 1⟩ false 100 0 = some .nichtGeregelt := by
+    bestelltHV130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 51 49 = some .besteht ∧ bestelltHV130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 50 50 = some .nichtGeregelt ∧
+      bestelltHV130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false 100 0 = some .nichtGeregelt := by
   decide
 
 /-- § 130 Abs 1 Satz 2 und 3: Das Stimmverbot trifft alle drei Wege, sobald der Zusammenhang feststeht. -/
 theorem stimmverbot_alle_wege_ag130 :
-    stimmverbot130 ⟨2027, 1, 1⟩ .ja .organmitgliedSelbst = some .ausgeschlossen ∧
-      stimmverbot130 ⟨2027, 1, 1⟩ .ja .organmitgliedFuerAnderen = some .ausgeschlossen ∧
-      stimmverbot130 ⟨2027, 1, 1⟩ .ja .vertreterDesOrganmitglieds = some .ausgeschlossen ∧
-      stimmverbot130 ⟨2027, 1, 1⟩ .nein .organmitgliedSelbst = some .nichtGeregelt ∧
-      stimmverbot130 ⟨2027, 1, 1⟩ .offen .organmitgliedSelbst = some .offen ∧
-      stimmverbot130 ⟨2027, 1, 1⟩ .ja .anderer = some .nichtGeregelt := by
+    stimmverbot130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .ja .organmitgliedSelbst = some .ausgeschlossen ∧
+      stimmverbot130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .ja .organmitgliedFuerAnderen = some .ausgeschlossen ∧
+      stimmverbot130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .ja .vertreterDesOrganmitglieds = some .ausgeschlossen ∧
+      stimmverbot130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .nein .organmitgliedSelbst = some .nichtGeregelt ∧
+      stimmverbot130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .offen .organmitgliedSelbst = some .offen ∧
+      stimmverbot130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ .ja .anderer = some .nichtGeregelt := by
   decide
 
 /-- § 130 Abs 2: Genau zehn Prozent genügen; neun reichen nicht. Zwei Jahre nur bei der Geschäftsführung, nicht bei der Gründung. -/
 theorem gericht_grenzen_ag130 :
-    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2025, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .besteht ∧
-      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2025, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 99 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen ∧
-      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2025, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen ∧
-      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true true ⟨2009, 8, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .besteht ∧
-      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ false false ⟨2025, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen := by
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2025, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .besteht ∧
+      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2025, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 99 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen ∧
+      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2025, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen ∧
+      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true true ⟨2009, 8, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .besteht ∧
+      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ false false ⟨2025, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen := by
   decide
 
-/-- § 130 Abs 2 Satz 3: Drei Monate vor der Hauptversammlung am 1. Juni: erworben am 1. März genügt, am 2. März nicht; ohne Halten nichts. -/
+/-- § 130 Abs 2 Satz 3: Drei Monate vor der Hauptversammlung am 30. April: Erwerb am 30. Jänner genügt, am 31. nicht; vor dem 31. Mai reicht der
+    28. Februar, vor dem 28. Februar der 28. November. Vor dem 1. Juni: 1. März genügt, 2. März nicht; ohne Halten nichts. -/
 theorem besitzdauer_ag130 :
-    besitzGenuegt130 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .ja = .ja ∧ besitzGenuegt130 ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ .ja = .nein ∧
+    besitzGenuegt130 ⟨2027, 1, 30⟩ ⟨2027, 4, 30⟩ .ja = .ja ∧ besitzGenuegt130 ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ .ja = .nein ∧
+      besitzGenuegt130 ⟨2027, 2, 28⟩ ⟨2027, 5, 31⟩ .ja = .ja ∧ besitzGenuegt130 ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ .ja = .nein ∧
+      besitzGenuegt130 ⟨2026, 11, 28⟩ ⟨2027, 2, 28⟩ .ja = .ja ∧ besitzGenuegt130 ⟨2026, 11, 29⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧
+      besitzGenuegt130 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .ja = .ja ∧ besitzGenuegt130 ⟨2027, 3, 2⟩ ⟨2027, 6, 1⟩ .ja = .nein ∧
       besitzGenuegt130 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .nein = .nein ∧ besitzGenuegt130 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .offen = .offen := by
   decide
 
@@ -357,27 +377,28 @@ theorem besitzdauer_ag130 :
 theorem zwei_jahre_lesarten_ag130 :
     zweiJahre130 false ⟨2025, 6, 10⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .offen ∧
       zweiJahre130 false ⟨2025, 7, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .ja ∧
-      zweiJahre130 false ⟨2025, 5, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .nein := by
+      zweiJahre130 false ⟨2025, 5, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .nein ∧
+      zweiJahre130 false ⟨2026, 2, 28⟩ ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ = .ja := by
   decide
 
 /-- § 130 Abs 3: Der Austausch verlangt keine Besitzdauer (kein Erwerbstag unter den Eingaben); ohne jeden Grund ausgeschlossen, ein Beispiel genügt. -/
 theorem austausch_ag130 :
-    austausch130 ⟨2027, 1, 1⟩ true 100 1000 ⟨.ja, .nein, .nein, .nein⟩ = some .besteht ∧
-      austausch130 ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .ja, .nein, .nein⟩ = some .besteht ∧
-      austausch130 ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .nein, .ja, .nein⟩ = some .besteht ∧
-      austausch130 ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .nein, .nein, .ja⟩ = some .besteht ∧
-      austausch130 ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .nein, .nein, .nein⟩ = some .ausgeschlossen ∧
-      austausch130 ⟨2027, 1, 1⟩ false 100 1000 ⟨.ja, .nein, .nein, .nein⟩ = some .ausgeschlossen ∧
-      austausch130 ⟨2027, 1, 1⟩ true 99 1000 ⟨.ja, .nein, .nein, .nein⟩ = some .ausgeschlossen := by
+    austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 100 1000 ⟨.ja, .nein, .nein, .nein⟩ = some .besteht ∧
+      austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .ja, .nein, .nein⟩ = some .besteht ∧
+      austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .nein, .ja, .nein⟩ = some .besteht ∧
+      austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .nein, .nein, .ja⟩ = some .besteht ∧
+      austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 100 1000 ⟨.nein, .nein, .nein, .nein⟩ = some .ausgeschlossen ∧
+      austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false 100 1000 ⟨.ja, .nein, .nein, .nein⟩ = some .ausgeschlossen ∧
+      austausch130 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true 99 1000 ⟨.ja, .nein, .nein, .nein⟩ = some .ausgeschlossen := by
   decide
 
 /-- § 130 Abs 3 Satz 2: Versammlung Freitag, 23. April 2027: die zwei Wochen enden Freitag, 7. Mai. Versammlung Samstag, 24. April: Ende Samstag, 8. Mai,
     rückt auf Montag, 10. Mai. -/
 theorem austausch_frist_ag130 :
-    austauschRechtzeitig130 (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 7⟩ = some .ja ∧
-      austauschRechtzeitig130 (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 8⟩ = some .nein ∧
-      austauschRechtzeitig130 (argKalender .offen) ⟨2027, 4, 24⟩ ⟨2027, 5, 10⟩ = some .ja ∧
-      austauschRechtzeitig130 (argKalender .offen) ⟨2027, 4, 24⟩ ⟨2027, 5, 11⟩ = some .nein := by
+    austauschRechtzeitig130 ⟨2027, 4, 23⟩ (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 7⟩ = some .ja ∧
+      austauschRechtzeitig130 ⟨2027, 4, 23⟩ (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 8⟩ = some .nein ∧
+      austauschRechtzeitig130 ⟨2027, 4, 24⟩ (argKalender .offen) ⟨2027, 4, 24⟩ ⟨2027, 5, 10⟩ = some .ja ∧
+      austauschRechtzeitig130 ⟨2027, 4, 24⟩ (argKalender .offen) ⟨2027, 4, 24⟩ ⟨2027, 5, 11⟩ = some .nein := by
   decide +kernel
 
 /-- § 131: Die Hauptversammlung ist nicht auf Wirtschaftsprüfer beschränkt, das Gericht schon; Organmitglieder sind in beiden Wegen ausgeschlossen. -/
@@ -400,7 +421,7 @@ theorem bericht_und_kosten_ag133 :
       tatsacheImBericht133 ⟨2027, 1, 1⟩ .ja = some .ausgeschlossen ∧ tatsacheImBericht133 ⟨2027, 1, 1⟩ .nein = some .nichtGeregelt ∧
       fehltBeimBericht133 ⟨2027, 1, 1⟩ false false false false = some [.schriftlich, .vorstand, .aufsichtsrat, .firmenbuch] ∧
       fehltBeimBericht133 ⟨2027, 1, 1⟩ true true true true = some [] ∧
-      ankuendigungNoetig133 ⟨2027, 1, 1⟩ true = some .besteht ∧
+      ankuendigungNoetig133 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true = some .besteht ∧
       gesellschaftTraegtKosten133 ⟨2027, 1, 1⟩ true = some .besteht ∧ gesellschaftTraegtKosten133 ⟨2027, 1, 1⟩ false = some .nichtGeregelt := by
   decide
 
@@ -413,45 +434,57 @@ theorem antragsteller_haftung_ag133 :
       haftungAntragsteller133 ⟨2027, 1, 1⟩ true .nein .offen .nein = some .offen := by
   decide
 
-/-- § 130 Abs 4 Satz 2: Sicherheit nur für die Bestellung nach Abs 2, auf Verlangen und bei glaubhaftem Anspruch. -/
+/-- § 130 Abs 4 Satz 2: Sicherheit nur für die Bestellung nach Abs 2, auf Verlangen und bei glaubhaftem Anspruch; liegt alles vor, entscheidet das
+    Gericht (`offen`), es muss nicht. -/
 theorem sicherheit_ag130 :
-    sicherheit130 ⟨2027, 1, 1⟩ true true .ja = some .besteht ∧ sicherheit130 ⟨2027, 1, 1⟩ true false .ja = some .ausgeschlossen ∧
+    sicherheit130 ⟨2027, 1, 1⟩ true true .ja = some .offen ∧ sicherheit130 ⟨2027, 1, 1⟩ true false .ja = some .ausgeschlossen ∧
       sicherheit130 ⟨2027, 1, 1⟩ true true .nein = some .ausgeschlossen ∧ sicherheit130 ⟨2027, 1, 1⟩ false true .ja = some .nichtGeregelt := by
   decide
 
 /-- §§ 130 bis 133 gelten ab 1. August 2009. -/
 theorem geltungstage_ag130 :
-    bestelltHV130 ⟨2009, 7, 31⟩ true 1 0 = none ∧ bestelltHV130 ⟨2009, 8, 1⟩ true 1 0 = some .besteht ∧
+    bestelltHV130 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ true 1 0 = none ∧ bestelltHV130 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ true 1 0 = some .besteht ∧
       einsichtZuGestatten133 ⟨2009, 7, 31⟩ true = none ∧ anzuhoeren130 ⟨2009, 7, 31⟩ true = none ∧
-      austauschRechtzeitig130 (argKalender .offen) ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ = none := by
+      austauschRechtzeitig130 ⟨2009, 7, 31⟩ (argKalender .offen) ⟨2009, 7, 31⟩ ⟨2009, 8, 1⟩ = none := by
   decide +kernel
 
 /-- § 130 Abs 3 Satz 2: Wo die beiden Fristregeln auseinandergehen (Ende am Karfreitag, dem 26. März 2027), ist ein Antrag am Dienstag nach Ostern offen. -/
-theorem fristregeln_offen_ag130 : austauschRechtzeitig130 (argKalender .offen) ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ = some .offen := by
+theorem fristregeln_offen_ag130 : austauschRechtzeitig130 ⟨2027, 3, 12⟩ (argKalender .offen) ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ = some .offen := by
   decide +kernel
 
 /-- § 130 Abs 2: Zehn Prozent brauchen ein Grundkapital; und Verdachtsgründe ersetzen den Besitz nicht. -/
 theorem voraussetzungen_einzeln_ag130 :
-    zehnProzent 1 1 = true ∧ zehnProzent 0 0 = false ∧
-      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 2⟩ .ja .ja = some .ausgeschlossen := by
+    schwelleErreicht 10 1 1 = true ∧ schwelleErreicht 10 0 0 = false ∧ schwelleErreicht 10 100 1010 = false ∧
+      gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 2⟩ .ja .ja = some .ausgeschlossen := by
   decide
 
-/-- § 131 Abs 2 Satz 2: Die §§ 271 und 271a UGB gelten für den Sonderprüfer wie für den Gründungsprüfer. -/
-theorem ausschlussgruende_wie_gruendungspruefer_ag131 (tag : Datum) (befangen : Wertung) (g : Grund) (b : Bool) (p : Grund) (z7 g271 a271 : Wertung)
-    (g271a : Grund271a) (w : Wertung) :
-    ugbGrund131 tag befangen g b p z7 g271 a271 g271a w =
-      AustrianLawLean.AktG.PruefungAnmeldung.ugbAusschlussGrund25 tag befangen g b p z7 g271 a271 g271a w := by
-  rfl
+/-- § 131 Abs 2 Satz 2: Wer befangen ist, scheidet als Sonderprüfer aus, gleich welche Merkmale der §§ 271 und 271a UGB sonst vorliegen. -/
+theorem befangener_ausgeschlossen_ag131 (g p : Grund) (b : Bool) (z7 g271 a271 : Wertung) (g271a : Grund271a) (w : Wertung) :
+    ugbGrund131 ⟨2027, 1, 1⟩ .ja g b p z7 g271 a271 g271a w = some .ja ∧
+      bestellbar131 ⟨2027, 1, 1⟩ .gericht ⟨true, false, false, .nein, .ja⟩ = some .ausgeschlossen := by
+  exact ⟨rfl, by decide⟩
 
-/-- § 132: Der Sonderprüfer haftet wie der Gründungsprüfer nach § 42. -/
-theorem ersatz_wie_gruendungspruefer_ag132 (tag : Datum) (verletzt : Bool) (m : Merkmale) (leicht befangen : Bool) (schaden : Nat) :
-    ersatzSonderpruefer132 tag verletzt m leicht befangen schaden =
-      AustrianLawLean.AktG.Gruendungshaftung39.prueferErsatz42 tag verletzt m leicht befangen schaden := by
-  rfl
+/-- § 132 mit § 275 UGB: Ohne Verletzung nichts; bei leichter Fahrlässigkeit an einer kleinen Gesellschaft höchstens zwei Millionen Euro, bei
+    Befangenheit ohne Grenze. -/
+theorem ersatz_sonderpruefer_ag132 :
+    ersatzSonderpruefer132 ⟨2027, 1, 1⟩ false { bilanzsumme := 1000000, umsatz := 1000000, arbeitnehmer := 5 } true false 3000000 = some 0 ∧
+      ersatzSonderpruefer132 ⟨2027, 1, 1⟩ true { bilanzsumme := 1000000, umsatz := 1000000, arbeitnehmer := 5 } true false 3000000 = some 2000000 ∧
+      ersatzSonderpruefer132 ⟨2027, 1, 1⟩ true { bilanzsumme := 1000000, umsatz := 1000000, arbeitnehmer := 5 } true true 3000000 = some 3000000 := by
+  decide
+
+/-- § 132 mit § 275 Abs 5 UGB: Fünf Jahre ab dem als Beginn angegebenen 1. März 2027: am 1. März 2032 noch nicht verjährt, am 2. März schon. -/
+theorem verjaehrung_ag132 :
+    verjaehrtSonderpruefer132 ⟨2027, 3, 1⟩ ⟨2032, 3, 1⟩ = some .nein ∧ verjaehrtSonderpruefer132 ⟨2027, 3, 1⟩ ⟨2032, 3, 2⟩ = some .ja := by
+  decide +kernel
+
+/-- § 262 Abs 16: Eine vor dem 1. August 2009 einberufene Hauptversammlung fällt unter das alte Recht. -/
+theorem uebergang_ag130 :
+    bestelltHV130 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ true 1 0 = none ∧ bestelltHV130 ⟨2009, 8, 1⟩ ⟨2009, 9, 1⟩ true 1 0 = some .besteht := by
+  decide
 
 /-- Abweichung zur GmbH (§ 45 GmbHG): Dort genügt auch eine Stammeinlage von 700 000 Euro (in Cent) ohne zehn Prozent; § 130 Abs 2 kennt nur den Anteil. -/
 theorem minderheit_ohne_betragsgrenze_ag130 :
-    AustrianLawLean.GmbHG.Minderheitsrechte45.minderheitErreicht45 70000000 1000000000 = some true ∧ zehnProzent 70000000 1000000000 = false := by
+    AustrianLawLean.GmbHG.Minderheitsrechte45.minderheitErreicht45 70000000 1000000000 = some true ∧ schwelleErreicht 10 70000000 1000000000 = false := by
   decide
 
 end AustrianLawLean.AktG.Sonderpruefung130

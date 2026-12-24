@@ -38,6 +38,8 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 145 (3, alle gelese
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * **§ 148 Abs 2a:** Die Sechs-Monats-Grenze steht nach dem Wortlaut beim Hinweis auf die geplante Änderung; ob sie auch für den Hinweis auf den gefassten Beschluss gilt, ist eine Frage der Auslegung. `angebotGenuegt148` wendet sie nur auf die erste Variante an.
 
 ## Befunde
@@ -51,7 +53,8 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 145 (3, alle gelese
 
 ## Nicht modelliert
 
-* @nicht-modelliert p145/abs1/satz3: Verweist auf die Nichtigkeit und Anfechtbarkeit nach den allgemeinen Vorschriften; die §§ 195 ff sind nicht Gegenstand.
+* @nicht-modelliert p145/abs1/satz3: Kein Regelungsgehalt: Die Stelle ist nur die Anmerkung des RIS, dass Abs 2 aufgehoben ist (BGBl. I Nr. 71/2009).
+* Übergang: § 262 Abs 17 AktG erlaubte dem Aufsichtsrat bis 31. Juli 2010 Fassungsänderungen zur Anpassung an das Aktienrechts-Änderungsgesetz 2009 auch ohne Ermächtigung. Ob eine Änderung dafür erforderlich war, kann `zustaendig145` nicht sehen; für diesen Fall antwortet die Funktion nicht (`none`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,11 +85,12 @@ inductive Organ145 where
 
 /-- **§ 145 Abs 1:** Darf dieses Organ die Änderung beschließen? Die Hauptversammlung ist zuständig. Der Aufsichtsrat nur bei Änderungen, die nur die
     Fassung betreffen, wenn die Satzung oder ein Hauptversammlungsbeschluss ihm die Befugnis übertragen hat (RS0115720: keine inhaltlichen
-    Änderungen). Andere Organe nicht.
+    Änderungen). Andere Organe nicht. Nicht übertragener Aufsichtsrat bis 31. Juli 2010 mit möglicher Fassungsfrage: `none` (§ 262 Abs 17).
     * @key p145/abs1/satz1
     * @key p145/abs1/satz2 -/
 def zustaendig145 (tag : Datum) (o : Organ145) (nurFassung : Wertung) (uebertragen : Bool) : Option Ausgang :=
-  seit fassung2009 tag (match o with
+  if decide (o = .aufsichtsrat) && !uebertragen && decide (nurFassung ≠ .nein) && Datum.le tag ⟨2010, 7, 31⟩ then none
+  else seit fassung2009 tag (match o with
     | .hauptversammlung => .besteht
     | .aufsichtsrat =>
         (match Wertung.und nurFassung (Wertung.ofBool uebertragen) with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
@@ -233,6 +237,13 @@ theorem geltungstage_ag145 :
     wirktNochNicht148 ⟨2018, 1, 2⟩ none = none ∧ wirktNochNicht148 ⟨2018, 1, 3⟩ none = some .ausgeschlossen ∧
       zustaendig145 ⟨2009, 7, 31⟩ .hauptversammlung .ja true = none ∧ zustaendig145 ⟨2009, 8, 1⟩ .hauptversammlung .ja true = some .besteht ∧
       nebenpflichtBeschluss147 ⟨2009, 7, 31⟩ true 1 1 = none := by
+  decide
+
+/-- § 262 Abs 17: Bis 31. Juli 2010 keine Aussage für den nicht ermächtigten Aufsichtsrat bei möglicher Fassungsänderung, ab 1. August 2010 ausgeschlossen. -/
+theorem uebergang_ag145 :
+    zustaendig145 ⟨2010, 7, 31⟩ .aufsichtsrat .ja false = none ∧ zustaendig145 ⟨2010, 8, 1⟩ .aufsichtsrat .ja false = some .ausgeschlossen ∧
+      zustaendig145 ⟨2010, 7, 31⟩ .aufsichtsrat .nein false = some .ausgeschlossen ∧
+      zustaendig145 ⟨2010, 7, 31⟩ .aufsichtsrat .ja true = some .besteht := by
   decide
 
 /-- § 148 Abs 2a: Ein am Tag der Anmeldung veröffentlichtes Angebot genügt. -/

@@ -34,19 +34,20 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 155 (5), § 156 (0)
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * **§ 158:** Ob eine am Tag der Eintragung ausgegebene Aktie vorzeitig ist, lässt sich aus Tagen allein nicht sagen; die Funktionen antworten offen.
 
 ## Befunde
 
-* **Durchführung anmelden (`beilagen_ag155`):** Vorstand und Aufsichtsratsvorsitz melden an, mit Zeichnungsscheinen, Verzeichnis, Kostenrechnung und bei Sacheinlagen den Verträgen.
+* **Durchführung anmelden (`beilagen_ag155`, `anmeldung_einlagen_ag155`):** Vorstand und Aufsichtsratsvorsitz melden an, mit Zeichnungsscheinen, Verzeichnis, Kostenrechnung und bei Sacheinlagen den Verträgen. Wie bei der Gründung müssen die eingeforderten Einlagen dem Vorstand frei zur Verfügung stehen, und eine Bank muss das bestätigen.
 * **Grundkapital (`grundkapital_ag156`):** Es ist erst erhöht, wenn die Durchführung im Firmenbuch eingetragen ist, nicht schon mit dem Beschluss.
 * **Zu früh ausgegeben (`ausgabe_ag158`):** Vor der Eintragung ausgegebene Aktien sind nichtig; die Ausgeber haften den Besitzern.
 
-**Annahmen:** (1) Am Tag des Ereignisses gilt für das Grundkapital schon der neue Stand. (2) Ob eine Sacheinlage vorliegt und eine Genehmigung nötig ist, sind Eingaben.
+**Annahmen:** (1) Am Tag des Ereignisses gilt für das Grundkapital schon der neue Stand. (Die Anmeldung nach § 155 Abs 2 rechnet mit den Regeln der Gründung aus `PruefungAnmeldung`, sinngemäß.) (2) Ob eine Sacheinlage vorliegt und eine Genehmigung nötig ist, sind Eingaben.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p155/abs2/satz1: Verweist für die Leistung der Einlagen auf § 49 Abs 3 und § 28 Abs 2; die freie Verfügung des Vorstands ist dort nicht gerechnet.
 * @nicht-modelliert p155/abs4: Die Verbindung der Anmeldungen nach § 151 und § 155 ist eine bloße Erlaubnis ohne Tatbestand.
 
 Keine Rechtsauskunft. Siehe README.
@@ -67,6 +68,33 @@ open AustrianLawLean.AktG.Kapitalerhoehung149 (anmelderVollzaehlig)
 def ab157 : Datum := ⟨1996, 7, 1⟩
 /-- Erster Tag der gelesenen Fassung des § 158 (BGBl. I Nr. 53/2011). -/
 def ab158 : Datum := ⟨2011, 8, 1⟩
+
+/-- Was bei der Anmeldung der Durchführung nach § 155 Abs 2 Satz 1 erfüllt sein oder fehlen kann. -/
+structure Anmeldung155 where
+  /-- Die Einlagen sind geleistet und zur freien Verfügung (§ 28 Abs 2, § 28a). -/
+  einlagen : Ausgang
+  /-- Fehlende Angaben nach § 29 Abs 1. -/
+  fehlendeAngaben : List AustrianLawLean.AktG.PruefungAnmeldung.Anmeldeangabe29
+  /-- Nachweis der freien Verfügung durch Bankbestätigung (§ 29 Abs 1). -/
+  nachweis : Ausgang
+  /-- Nachweis bezahlter Abgaben, Gebühren und Kosten (§ 29 Abs 1). -/
+  kostennachweis : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 155 Abs 2 Satz 1:** §§ 28 Abs 2, 28a und 29 Abs 1 gelten sinngemäß. Geringster Ausgabebetrag, Ausgabebetrag, eingeforderter, eingezahlter, für
+    Kosten verwendeter und frei verfügbarer Betrag je Aktie in Cent. `none` bei Ausgabebetrag unter dem geringsten.
+    * @key p155/abs2/satz1 -/
+def anmeldung155 (tag : Datum) (ordnungsgemaessEingezahlt : Bool)
+    (geringsterAusgabebetrag ausgabebetrag eingefordert eingezahlt verwendetFuerKosten frei : Nat)
+    (sacheinlagenFrei erklaerung angabeAusgabebetrag angabeEingezahlt geburtsdaten vertretungsbefugnis : Bool)
+    (bankbestaetigung artNachgewiesen hoeheNachgewiesen : Bool) : Option Anmeldung155 :=
+  open AustrianLawLean.AktG.PruefungAnmeldung in
+  (bareinlageErfuellt28 tag ordnungsgemaessEingezahlt eingefordert eingezahlt verwendetFuerKosten frei).bind (fun b =>
+  (eingeforderterBetragGenuegt28a tag geringsterAusgabebetrag ausgabebetrag eingefordert).bind (fun m =>
+  (anmeldungZulaessig28 tag (b && m) sacheinlagenFrei).bind (fun z =>
+  (fehlendeAnmeldeangaben29 tag erklaerung angabeAusgabebetrag angabeEingezahlt geburtsdaten vertretungsbefugnis).bind (fun a =>
+  (nachweisFreieVerfuegung29 tag bankbestaetigung).bind (fun n =>
+  (kostennachweisGenuegt29 tag verwendetFuerKosten artNachgewiesen hoeheNachgewiesen).map (fun k => ⟨z, a, n, k⟩))))))
 
 /-- **§ 155 Abs 2 Satz 2:** Eine Gutschrift auf ein Konto des Vorstands leistet die Einzahlung nicht.
     * @key p155/abs2/satz2 -/
@@ -158,7 +186,7 @@ def vorzeitigeAusgabe (ereignis : Option Datum) (ausgabe : Datum) : Ausgabefolge
 def ausgabeVorDurchfuehrung158 (durchfuehrungEingetragen : Option Datum) (ausgabe : Datum) : Option Ausgabefolge :=
   seit ab158 ausgabe (vorzeitigeAusgabe durchfuehrungEingetragen ausgabe)
 
-/-- **§ 158 Satz 1:** Können die neuen Anteilsrechte übertragen werden? Vor der Eintragung der Durchführung nicht.
+/-- **§ 158 Satz 1:** Können die neuen Anteilscheine übertragen werden? Vor der Eintragung der Durchführung nicht.
     * @key p158/t1/satz1 -/
 def uebertragbarkeit158 (durchfuehrungEingetragen : Option Datum) (tag : Datum) : Option Ausgang :=
   seit ab158 tag (match durchfuehrungEingetragen with
@@ -166,6 +194,20 @@ def uebertragbarkeit158 (durchfuehrungEingetragen : Option Datum) (tag : Datum) 
     | some e => if Datum.lt tag e then .ausgeschlossen else if tag = e then .offen else .nichtGeregelt)
 
 /-! ## Sätze -/
+
+/-- § 155 Abs 2 Satz 1: Ein Viertel eingefordert und frei verfügbar genügt (ohne Aufgeld); weniger eingefordert oder eingezahlt nicht; ohne Erklärung
+    fehlt sie; ohne Bankbestätigung fehlt der Nachweis; Kosten sind nach Art und Höhe nachzuweisen. -/
+theorem anmeldung_einlagen_ag155 :
+    anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 25 0 25 true true true true true true true true true = some ⟨.nichtGeregelt, [], .nichtGeregelt, .nichtGeregelt⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 24 24 0 24 true true true true true true true true true = some ⟨.ausgeschlossen, [], .nichtGeregelt, .nichtGeregelt⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 24 0 25 true true true true true true true true true = some ⟨.ausgeschlossen, [], .nichtGeregelt, .nichtGeregelt⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 25 0 25 false true true true true true true true true = some ⟨.ausgeschlossen, [], .nichtGeregelt, .nichtGeregelt⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 25 0 25 true false true true true true false true true = some ⟨.nichtGeregelt, [.erklaerung], .ausgeschlossen, .nichtGeregelt⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 25 5 20 true true true true true true true false true = some ⟨.nichtGeregelt, [], .nichtGeregelt, .ausgeschlossen⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 25 5 20 true true true true true true true true true = some ⟨.nichtGeregelt, [], .nichtGeregelt, .nichtGeregelt⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 100 25 25 5 20 true true true true true true true true false = some ⟨.nichtGeregelt, [], .nichtGeregelt, .ausgeschlossen⟩ ∧
+      anmeldung155 ⟨2027, 1, 1⟩ true 100 99 25 25 0 25 true true true true true true true true true = none := by
+  decide
 
 /-- § 155: Alle Beilagen; Verträge nur bei Sacheinlagen, Genehmigung nur wenn nötig. -/
 theorem beilagen_ag155 :

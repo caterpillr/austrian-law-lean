@@ -228,37 +228,61 @@ theorem frage_alte_depotbestaetigung :
 
 open AktG.Kapitalerhoehung149 in
 /-- **Frage:** Ihre AG gibt neue Aktien aus. Dürfen Sie welche kaufen, bevor andere zum Zug kommen?
-    **Antwort:** Ja, grundsätzlich haben Sie ein Bezugsrecht im Verhältnis Ihrer bisherigen Aktien: Bei 1 000 000 alten und 250 000 neuen Aktien
-    bekommen Sie für 10 Aktien 2 ganze, für die verbleibende halbe Aktie sagt das Gesetz nichts. Sie haben dafür mindestens zwei Wochen Zeit. Die
-    Hauptversammlung kann das Recht nur im Erhöhungsbeschluss mit drei Vierteln des vertretenen Kapitals ausschließen, nach Ankündigung und
-    schriftlichem Bericht des Vorstands (§ 153 AktG). -/
+    **Antwort:** Meistens ja: Sie dürfen neue Aktien im selben Anteil kaufen, den Sie jetzt halten. Dafür haben Sie mindestens zwei Wochen Zeit. Die
+    Hauptversammlung (das Treffen der Aktionäre) kann dieses Recht ausschließen. Dafür braucht sie mehr Ja- als Nein-Stimmen und drei Viertel des
+    dabei vertretenen Kapitals, außerdem eine Ankündigung und einen Bericht des Vorstands (§ 153 AktG). -/
 theorem frage_bezugsrecht_ag153 :
-    bezugsAnteil153 ⟨2026, 12, 24⟩ 10 1000000 250000 = some (2, 500000) ∧
-    bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 17⟩ = some true ∧
-    ausschlussZulaessig153 ⟨2026, 12, 24⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen := by
+    bezugsAnteil153 ⟨2026, 12, 24⟩ 100 1000000 250000 = some (25, 0) ∧
+    bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 17⟩ = some true ∧ bezugsfristGenuegt153 ⟨2027, 5, 3⟩ ⟨2027, 5, 16⟩ = some false ∧
+    erhoehungBeschlossen149 ⟨2027, 1, 1⟩ .gesetzlich 10 20 80 100 = some (some .nein) ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 74 100 .ja = some .ausgeschlossen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, false, true, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, false, true, false, false⟩ .gesetzlich 80 100 .ja = some .ausgeschlossen ∧
+    ausschlussZulaessig153 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, true, false, false⟩ .gesetzlich 75 100 .ja = some .nichtGeregelt := by
   decide +kernel
 
 open AktG.Sonderpruefung130 in
 /-- **Frage:** Sie vermuten, dass der Vorstand der AG geschadet hat. Können Sie als Kleinaktionär eine Prüfung verlangen?
-    **Antwort:** Allein mit wenigen Aktien nicht vor Gericht: Lehnt die Hauptversammlung eine Sonderprüfung ab, braucht der Antrag Aktien von zusammen
-    mindestens zehn Prozent des Grundkapitals, die seit drei Monaten gehalten werden. Sie brauchen außerdem Verdachtsgründe für Unredlichkeiten oder
-    grobe Verstöße, und der Vorgang bei der Geschäftsführung darf nicht über zwei Jahre zurückliegen. In der Hauptversammlung selbst genügt für die
-    Bestellung die einfache Stimmenmehrheit (§ 130 AktG). -/
+    **Antwort:** Mit wenigen Aktien allein nicht: Lehnt die Hauptversammlung (das Treffen der Aktionäre) die Prüfung ab, braucht es beim Gericht
+    Aktionäre mit zusammen zehn Prozent des Kapitals. Diese müssen ihre Aktien seit mindestens drei Monaten vor der Versammlung bis zur Entscheidung
+    halten und Gründe für einen Verdacht auf Unredlichkeit oder grobe Verstöße haben. Geht es um die Geschäftsführung, darf der Vorgang höchstens
+    zwei Jahre alt sein (§ 130 AktG). -/
 theorem frage_sonderpruefung_ag130 :
-    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja = some .besteht ∧
-    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 99 1000 ⟨2027, 3, 1⟩ .ja .ja = some .ausgeschlossen ∧
-    bestelltHV130 ⟨2027, 6, 1⟩ true 51 49 = some .besteht := by
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja =
+      some .besteht ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 99 1000 ⟨2027, 3, 1⟩ .ja .ja =
+      some .ausgeschlossen ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 2⟩ .ja .ja =
+      some .ausgeschlossen ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .nein =
+      some .ausgeschlossen ∧
+    gerichtlicheBestellung130 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ true false ⟨2025, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 100 1000 ⟨2027, 3, 1⟩ .ja .ja =
+      some .ausgeschlossen := by
   decide +kernel
 
 open AktG.Ersatzansprueche134 in
 /-- **Frage:** Die Hauptversammlung will den Vorstand nicht klagen. Können Aktionäre das erzwingen?
-    **Antwort:** Ja, wenn Aktionäre mit zusammen zehn Prozent des Grundkapitals es verlangen und der Anspruch nicht offenkundig unbegründet ist. Stellt
-    ein Prüfungsbericht Tatsachen für die Ersatzpflicht fest, genügen gegen den Vorstand fünf Prozent. Die Ansprüche sind dann binnen sechs Monaten
-    seit der Hauptversammlung geltend zu machen, und die Minderheit trägt der Gesellschaft die ihr zur Last fallenden Kosten (§§ 134, 135 AktG). -/
+    **Antwort:** Ja, aber nur Aktionäre mit zusammen zehn Prozent des Kapitals, in manchen Fällen mit fünf. Sie verlangen es in der
+    Hauptversammlung (dem Treffen der Aktionäre) und müssen ihre Aktien seit drei Monaten davor bis zum Ende des Streits halten. Der Anspruch darf
+    nicht offensichtlich unbegründet sein, und geklagt werden muss binnen sechs Monaten. Sie tragen die Kosten, die die Gesellschaft sonst selbst
+    hätte, und müssen vielleicht Geld als Sicherheit hinterlegen. Klagen Sie grundlos und handeln dabei mit Absicht oder grob fahrlässig, müssen
+    Sie den Schaden ersetzen (§§ 134, 135 AktG). -/
 theorem frage_klage_gegen_vorstand_ag134 :
-    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 100 true 100 1000 false .nein = some .besteht ∧
-    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 100 true 50 1000 true .nein = some .besteht ∧
-    mussGeltendMachen134 ⟨2027, 1, 1⟩ .vorstand 0 100 true 50 1000 false .nein = some .nichtGeregelt := by
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .besteht ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 50, 1000, true, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .besteht ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 50, 1000, false, .nein, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .nichtGeregelt ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 100, 1000, false, .nein, ⟨2027, 3, 2⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .nichtGeregelt ∧
+    mussGeltendMachen134 ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ 0 100 ⟨.vorstand, true, true, 100, 1000, false, .ja, ⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩, .ja⟩ =
+      some .nichtGeregelt ∧
+    geltendmachungRechtzeitig135 ⟨2027, 2, 1⟩ (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2027, 2, 1⟩ ⟨2027, 8, 3⟩ = some .nein ∧
+    kostenpflichtDerMinderheit135 ⟨2027, 6, 1⟩ .ja = some .besteht ∧
+    sicherheitAnzuordnen135 ⟨2027, 6, 1⟩ .ja = some .besteht ∧
+    haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .ja = some .besteht ∧
+    haftungGegenueberBeklagtem135 ⟨2027, 6, 1⟩ .ja .nein .nein = some .nichtGeregelt := by
   decide +kernel
 
 /-! ## Genossenschaft -/

@@ -10,6 +10,8 @@ import AustrianLawLean.AktG.Grundzuege
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0, Aktiengesetz (Gesetzesnummer `10002070`): § 128 (`NOR40216752`), § 129 (`NOR40109321`). Geltungsbeginn: § 128 10. Juni 2019, § 129 1. August 2009. Die Fassungen des § 128 ab 2009, 2011 und 2014 wurden nicht gerechnet; die Funktionen liefern vor dem Geltungsbeginn kein Ergebnis.
 
+Übergang (§ 262 AktG, gelesen am 24. Dezember 2026): Nach Abs 16 gelten §§ 102 bis 136, § 150 Abs 1, § 153 Abs 4, § 159 Abs 2 und 5 und § 161 Abs 1 nicht für Hauptversammlungen, die vor dem 1. August 2009 einberufen wurden; die Funktionen dieser Paragraphen nehmen den Tag der Einberufung (`einberufen`) und liefern dann nichts (`seitHV`). Nach Abs 41 gilt § 128 Abs 4 nur für Hauptversammlungen, deren Einberufung nach dem 9. Juni 2019 bekannt gemacht wurde (`bestaetigungsrecht128`, `bestaetigungRechtzeitig128`).
+
 Zitate:
 * **§ 128 AktG:**
   * § 128 Abs 1 Satz 1: „Nach jeder Abstimmung verkündet der Vorsitzende“
@@ -48,6 +50,8 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 128 (0 Treffer), §
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * **§ 128 Abs 4:** Satz 2 beginnt mit ‚Ist dies nicht der Fall‘. Gemeint sein kann die Satzung ohne Klausel oder auch die nicht börsenotierte Gesellschaft; `bestaetigungsrecht128` antwortet für diese offen.
 * **§ 128 Abs 3:** Die Fristen sind nach Tagen bemessen; welche Regel ein freies Ende verschiebt, sagt das AktG nicht. Gerechnet mit dem Europäischen Fristenübereinkommen.
 
@@ -56,7 +60,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 128 (0 Treffer), §
 * **Zweiter Werktag (`zweiter_werktag_ag128`):** Eine börsennotierte Gesellschaft muss Beschlüsse und Abstimmungszahlen bis zum zweiten Werktag nach der Versammlung ins Internet stellen. Samstag, Sonntag und Feiertag zählen nicht.
 * **Vorzugsaktien:** Eine Vorzugsaktie gibt bei der Dividende Vorrang und kann dafür das Stimmrecht nehmen. Wird dieser Vorrang gekürzt, müssen die Vorzugsaktionäre zustimmen. Werden neue gleichrangige Aktien ausgegeben, brauchen sie nicht zuzustimmen, wenn das früher ausdrücklich vorbehalten wurde. Bei Aktien mit höherem Rang hilft der Vorbehalt nicht (`vorbehalt_nur_gleichstehend_ag129`).
 * **Stimmen statt Kapital (`sonderbeschluss_stimmen_ag129`):** Für die Zustimmung zählen drei Viertel der abgegebenen Stimmen, nicht des Kapitals.
-* **Fristen (`fristen_ag128`):** Nichtbörsennotierte Gesellschaften müssen auf Verlangen die Ergebnisse binnen 15 Tagen zusenden, außer sie stellen sie ins Internet. Eine Stimmbestätigung kann binnen 14 Tagen verlangt werden.
+* **Fristen (`fristen_ag128`):** Nichtbörsennotierte Gesellschaften müssen auf Verlangen die Ergebnisse binnen 15 Tagen zusenden, außer die Ergebnisse stehen mindestens einen Monat lang auf ihrer Internetseite. Eine Stimmbestätigung kann binnen 14 Tagen verlangt werden.
 
 **Annahmen:** (1) Werktag nach § 13 Abs 6 AktG; Karfreitag ist Werktag. (2) Ein freies Ende der 15 und 14 Tage rückt nach Art 5 EuFrÜb (Annahme). (3) Die Monatsfrist des § 108 Abs 4 läuft ab und rückt nicht. (4) Stimmen- und Kapitalzahlen sind Eingaben.
 
@@ -82,6 +86,11 @@ open AustrianLawLean.AktG.Grundzuege (dreiViertelKapital)
 
 /-- Erster Tag der gelesenen Fassung des § 128 (BGBl. I Nr. 63/2019). -/
 def ab128 : Datum := ⟨2019, 6, 10⟩
+
+/-- **§ 262 Abs 16:** Regeln, die ab dem 1. August 2009 gelten, finden auf vorher einberufene Hauptversammlungen keine Anwendung (`none`: altes Recht,
+    nicht gerechnet). `einberufen`: Tag der Einberufung; `tag`: der Stichtag der Regel. -/
+def seitHV {α : Type} (einberufen tag : Datum) (x : α) : Option α :=
+  if Datum.lt einberufen fassung2009 then none else seit fassung2009 tag x
 
 /-! ## Verkündung (§ 128 Abs 1) -/
 
@@ -139,21 +148,22 @@ def veroeffentlichung128 (k : Fristkalender) (versammlung : Datum) (boersennotie
 
 /-- **§ 128 Abs 2 Satz 2 mit § 108 Abs 4 letzter Satz:** Die Angaben müssen bis zum Ablauf eines Monats nach der Versammlung durchgehend zugänglich
     sein; `bis` ist der letzte Tag, an dem sie noch auf der Seite stehen. Zeitablauf: kein Rücken an freien Tagen.
-    * @key p128/abs2/satz2
-    * @key p128/abs3/satz3 -/
+    * @key p128/abs2/satz2 -/
 def dauerErfuellt128 (versammlung bis : Datum) : Option Bool :=
   seit ab128 versammlung (Datum.le (Datum.plusMonate versammlung 1) bis)
 
 /-! ## Übersendung an Aktionäre nicht börsenotierter Gesellschaften (§ 128 Abs 3) -/
 
-/-- **§ 128 Abs 3 Satz 1 und 2:** Muss die Gesellschaft übersenden? Nur die nicht börsenotierte auf Verlangen eines Aktionärs; die Pflicht entfällt, wenn
-    sie die Angaben auf ihrer im Firmenbuch eingetragenen Internetseite zugänglich macht.
+/-- **§ 128 Abs 3 Satz 1 bis 3:** Muss die Gesellschaft übersenden? Nur die nicht börsenotierte auf Verlangen eines Aktionärs; die Pflicht entfällt, wenn
+    sie die Angaben auf ihrer im Firmenbuch eingetragenen Internetseite zugänglich macht, und zwar so lange, wie Abs 2 es verlangt
+    (`dauerErfuellt128`). `aufSeiteBis`: letzter Tag, an dem die Angaben dort stehen (`none`: sie stehen nicht dort).
     * @key p128/abs3/satz1
-    * @key p128/abs3/satz2 -/
-def uebersendungspflicht128 (versammlung : Datum) (boersennotiert verlangt aufInternetseite : Bool) : Option Ausgang :=
+    * @key p128/abs3/satz2
+    * @key p128/abs3/satz3 -/
+def uebersendungspflicht128 (versammlung : Datum) (boersennotiert verlangt : Bool) (aufSeiteBis : Option Datum) : Option Ausgang :=
   seit ab128 versammlung
     (if boersennotiert then .nichtGeregelt
-     else if aufInternetseite then .ausgeschlossen
+     else if (match aufSeiteBis with | some b => (dauerErfuellt128 versammlung b).getD false | none => false) then .ausgeschlossen
      else if verlangt then .besteht else .nichtGeregelt)
 
 /-- **§ 128 Abs 3 Satz 1:** Sind die 15 Tage nach der Versammlung eingehalten (Art 5 EuFrÜb: ein freies Ende rückt auf den nächsten Werktag)?
@@ -181,16 +191,19 @@ def wegGenuegt128 (versammlung : Datum) (w : Versandweg128) : Option Ausgang :=
 /-- **§ 128 Abs 4:** Kann ein Aktionär die Bestätigung über die Erfassung und Zählung seiner Stimmen verlangen? Bei der börsenotierten Gesellschaft ohne
     Satzungsklausel: ja; mit Klausel sagt Satz 2 nichts. Bei der nicht börsenotierten Gesellschaft ist offen, ob ‚dies nicht der Fall‘ auch sie meint
     (Satz 1 spricht nur von der börsenotierten). `satzungVeroeffentlicht`: Die Satzung sieht die Veröffentlichung des Stimmverhaltens vor.
+    Nach § 262 Abs 41 nur, wenn die Einberufung nach dem 9. Juni 2019 bekannt gemacht wurde (`bekanntgemacht`).
     * @key p128/abs4/satz1
     * @key p128/abs4/satz2 -/
-def bestaetigungsrecht128 (versammlung : Datum) (boersennotiert satzungVeroeffentlicht : Bool) : Option Ausgang :=
-  seit ab128 versammlung
+def bestaetigungsrecht128 (bekanntgemacht versammlung : Datum) (boersennotiert satzungVeroeffentlicht : Bool) : Option Ausgang :=
+  if Datum.lt bekanntgemacht ab128 then none
+  else seit ab128 versammlung
     (if !boersennotiert then .offen else if satzungVeroeffentlicht then .nichtGeregelt else .besteht)
 
 /-- **§ 128 Abs 4 Satz 2:** Binnen 14 Tagen nach der Abstimmung (Art 5 EuFrÜb: ein freies Ende rückt).
     * @key p128/abs4/satz2 -/
-def bestaetigungRechtzeitig128 (k : Fristkalender) (abstimmung verlangt : Datum) : Option Wertung :=
-  seit ab128 abstimmung ((Regel.zivilrecht.ende k (Datum.plusTage abstimmung 14).toTag).rechtzeitig verlangt.toTag)
+def bestaetigungRechtzeitig128 (bekanntgemacht : Datum) (k : Fristkalender) (abstimmung verlangt : Datum) : Option Wertung :=
+  if Datum.lt bekanntgemacht ab128 then none
+  else seit ab128 abstimmung ((Regel.zivilrecht.ende k (Datum.plusTage abstimmung 14).toTag).rechtzeitig verlangt.toTag)
 
 /-! ## Deutsche Sprachfassung (§ 128 Abs 5) -/
 
@@ -237,8 +250,8 @@ def vorbehalten129 (spaeter beiEinraeumung beiAusschliessung : Bool) : Bool :=
     * @key p129/abs1
     * @key p129/abs2/satz1
     * @key p129/abs2/satz2 -/
-def zustimmungNoetig129 (tag : Datum) (vorzugOhneStimmrecht : Bool) (f : Vorzugsfall129) : Option Ausgang :=
-  seit fassung2009 tag
+def zustimmungNoetig129 (einberufen : Datum) (tag : Datum) (vorzugOhneStimmrecht : Bool) (f : Vorzugsfall129) : Option Ausgang :=
+  seitHV einberufen tag
     (if !vorzugOhneStimmrecht then .nichtGeregelt
      else match f with
        | .aufhebung | .beschraenkung | .ausgabeVorgehend => .besteht
@@ -247,39 +260,39 @@ def zustimmungNoetig129 (tag : Datum) (vorzugOhneStimmrecht : Bool) (f : Vorzugs
 /-- **§ 129 Abs 2 Satz 3:** Kann den Vorzugsaktionären das Bezugsrecht auf die neuen vorgehenden oder gleichstehenden Aktien entzogen werden? Nein.
     Für andere neue Aktien sagt der Satz nichts.
     * @key p129/abs2/satz3 -/
-def bezugEntziehbar129 (tag : Datum) (vorzugOhneStimmrecht neueVorgehendOderGleichstehend : Bool) : Option Ausgang :=
-  seit fassung2009 tag (ausschlussWenn (Wertung.ofBool (vorzugOhneStimmrecht && neueVorgehendOderGleichstehend)))
+def bezugEntziehbar129 (einberufen : Datum) (tag : Datum) (vorzugOhneStimmrecht neueVorgehendOderGleichstehend : Bool) : Option Ausgang :=
+  seitHV einberufen tag (ausschlussWenn (Wertung.ofBool (vorzugOhneStimmrecht && neueVorgehendOderGleichstehend)))
 
 /-- **§ 129 Abs 3 Satz 4:** Mindestens drei Viertel der **abgegebenen Stimmen** (nicht des Kapitals). Ohne Stimme kein Beschluss.
     * @key p129/abs3/satz4 -/
-def sonderbeschlussAngenommen129 (tag : Datum) (ja nein : Nat) : Option Bool :=
-  seit fassung2009 tag (decide (0 < ja + nein) && decide (3 * (ja + nein) ≤ 4 * ja))
+def sonderbeschlussAngenommen129 (einberufen : Datum) (tag : Datum) (ja nein : Nat) : Option Bool :=
+  seitHV einberufen tag (decide (0 < ja + nein) && decide (3 * (ja + nein) ≤ 4 * ja))
 
 /-- **§ 129 Abs 3 Satz 1 und 3:** Ist das Verfahren eingehalten? Gesonderte Versammlung der Vorzugsaktionäre, und ihre Einberufung wird nicht mit einer
     Veröffentlichung über die Einberufung einer Hauptversammlung verbunden.
     * @key p129/abs3/satz1
     * @key p129/abs3/satz3 -/
-def verfahrenEingehalten129 (tag : Datum) (gesonderteVersammlung einberufungVerbunden : Bool) : Option Ausgang :=
-  seit fassung2009 tag (notwendigeBedingung (Wertung.ofBool (gesonderteVersammlung && !einberufungVerbunden)))
+def verfahrenEingehalten129 (einberufen : Datum) (tag : Datum) (gesonderteVersammlung einberufungVerbunden : Bool) : Option Ausgang :=
+  seitHV einberufen tag (notwendigeBedingung (Wertung.ofBool (gesonderteVersammlung && !einberufungVerbunden)))
 
 /-- **§ 129 Abs 1:** Ist der Beschluss wirksam, soweit es auf die Zustimmung der Vorzugsaktionäre ankommt? Ohne sie nicht; mit ihr folgt aus § 129
     allein nichts (andere Erfordernisse bleiben).
     * @key p129/abs1 -/
-def beschlussOhneZustimmung129 (tag : Datum) (vorzugOhneStimmrecht : Bool) (f : Vorzugsfall129) (zugestimmt : Bool) : Option Ausgang :=
-  (zustimmungNoetig129 tag vorzugOhneStimmrecht f).map (fun z =>
+def beschlussOhneZustimmung129 (einberufen tag : Datum) (vorzugOhneStimmrecht : Bool) (f : Vorzugsfall129) (zugestimmt : Bool) : Option Ausgang :=
+  (zustimmungNoetig129 einberufen tag vorzugOhneStimmrecht f).map (fun z =>
     if z = .besteht ∧ !zugestimmt then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 129 Abs 4:** Ist der Vorzug aufgehoben, gewähren die Aktien das Stimmrecht. Sonst sagt der Absatz nichts.
     * @key p129/abs4 -/
-def stimmrechtNachAufhebung129 (tag : Datum) (vorzugAufgehoben : Bool) : Option Ausgang :=
-  seit fassung2009 tag (folgeWenn (Wertung.ofBool vorzugAufgehoben))
+def stimmrechtNachAufhebung129 (einberufen : Datum) (tag : Datum) (vorzugAufgehoben : Bool) : Option Ausgang :=
+  seitHV einberufen tag (folgeWenn (Wertung.ofBool vorzugAufgehoben))
 
 /-! ## Sätze -/
 
 /-- § 129 Abs 2 Satz 2: Der Vorbehalt wirkt nur bei gleichstehenden Aktien; für vorgehende Aktien bleibt die Zustimmung nötig. -/
 theorem vorbehalt_nur_gleichstehend_ag129 (s e a : Bool) :
-    zustimmungNoetig129 ⟨2027, 1, 1⟩ true .ausgabeVorgehend = some .besteht ∧
-      (zustimmungNoetig129 ⟨2027, 1, 1⟩ true (.ausgabeGleichstehend s e a) = some .ausgeschlossen ↔ vorbehalten129 s e a = true) := by
+    zustimmungNoetig129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .ausgabeVorgehend = some .besteht ∧
+      (zustimmungNoetig129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true (.ausgabeGleichstehend s e a) = some .ausgeschlossen ↔ vorbehalten129 s e a = true) := by
   cases s <;> cases e <;> cases a <;> decide
 
 /-- § 129 Abs 2 Satz 2: Ist das Stimmrecht später ausgeschlossen worden, zählt nur der Vorbehalt bei der Ausschließung, sonst der bei der Einräumung. -/
@@ -291,15 +304,15 @@ theorem vorbehalt_zeitpunkt_ag129 :
 /-- § 129 Abs 3 Satz 4: Gezählt werden Stimmen. 75 von 100 abgegebenen Stimmen genügen, 74 nicht; das Kapital spielt keine Rolle, während die
     Satzungsänderung nach § 146 drei Viertel des Kapitals braucht. -/
 theorem sonderbeschluss_stimmen_ag129 :
-    sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ 75 25 = some true ∧ sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ 74 26 = some false ∧
-      sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ 0 0 = some false ∧ dreiViertelKapital 74 100 = false := by
+    sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 75 25 = some true ∧ sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 74 26 = some false ∧
+      sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 0 0 = some false ∧ dreiViertelKapital 74 100 = false := by
   decide
 
 /-- § 129 Abs 1: Ohne Zustimmung keine Wirkung bei Aufhebung; mit Zustimmung nicht schon deshalb Wirkung. -/
 theorem ohne_zustimmung_unwirksam_ag129 :
-    beschlussOhneZustimmung129 ⟨2027, 1, 1⟩ true .aufhebung false = some .ausgeschlossen ∧
-      beschlussOhneZustimmung129 ⟨2027, 1, 1⟩ true .aufhebung true = some .nichtGeregelt ∧
-      beschlussOhneZustimmung129 ⟨2027, 1, 1⟩ false .aufhebung false = some .nichtGeregelt := by
+    beschlussOhneZustimmung129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .aufhebung false = some .ausgeschlossen ∧
+      beschlussOhneZustimmung129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .aufhebung true = some .nichtGeregelt ∧
+      beschlussOhneZustimmung129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false .aufhebung false = some .nichtGeregelt := by
   decide
 
 /-- § 128 Abs 2: Nach einer Versammlung am Freitag, dem 23. April 2027, ist der zweite Werktag Dienstag, der 27. April; der 26. (Montag) zählt als erster.
@@ -314,8 +327,8 @@ theorem zweiter_werktag_ag128 :
 theorem fristen_ag128 :
     uebersendungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 10⟩ = some .ja ∧
       uebersendungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 11⟩ = some .nein ∧
-      bestaetigungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 7⟩ = some .ja ∧
-      bestaetigungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 8⟩ = some .nein := by
+      bestaetigungRechtzeitig128 ⟨2027, 3, 1⟩ (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 7⟩ = some .ja ∧
+      bestaetigungRechtzeitig128 ⟨2027, 3, 1⟩ (argKalender .offen) ⟨2027, 4, 23⟩ ⟨2027, 5, 8⟩ = some .nein := by
   decide +kernel
 
 /-- § 128 Abs 2 mit § 108 Abs 4: Bei Versammlung am 31. Jänner 2027 genügt Zugang bis zum 28. Februar, der 27. ist zu wenig. -/
@@ -327,8 +340,20 @@ theorem dauer_monat_ag128 :
 theorem geltungstage_ag128 :
     fehlendeVerkuendung128 ⟨2019, 6, 9⟩ true true true true true = none ∧
       fehlendeVerkuendung128 ⟨2019, 6, 10⟩ true true true true true = some [] ∧
-      zustimmungNoetig129 ⟨2009, 7, 31⟩ true .aufhebung = none ∧ zustimmungNoetig129 ⟨2009, 8, 1⟩ true .aufhebung = some .besteht := by
+      zustimmungNoetig129 ⟨2009, 7, 31⟩ ⟨2009, 7, 31⟩ true .aufhebung = none ∧ zustimmungNoetig129 ⟨2009, 8, 1⟩ ⟨2009, 8, 1⟩ true .aufhebung = some .besteht := by
   decide
+
+/-- § 262 Abs 41 und Abs 16: Wurde die Einberufung vor dem 10. Juni 2019 bekannt gemacht, gilt § 128 Abs 4 nicht, auch wenn die Versammlung später
+    liegt; für vor dem 1. August 2009 einberufene Versammlungen rechnet § 129 nichts. -/
+theorem uebergang_ag128 :
+    bestaetigungsrecht128 ⟨2019, 6, 9⟩ ⟨2019, 7, 1⟩ true false = none ∧
+      bestaetigungsrecht128 ⟨2019, 6, 10⟩ ⟨2019, 7, 1⟩ true false = some .besteht ∧
+      bestaetigungRechtzeitig128 ⟨2019, 6, 10⟩ (argKalender .offen) ⟨2019, 7, 1⟩ ⟨2019, 7, 2⟩ = some .ja ∧
+      bestaetigungRechtzeitig128 ⟨2019, 6, 9⟩ (argKalender .offen) ⟨2019, 7, 1⟩ ⟨2019, 7, 2⟩ = none ∧
+      zustimmungNoetig129 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ true .aufhebung = none ∧
+      zustimmungNoetig129 ⟨2009, 8, 1⟩ ⟨2009, 9, 1⟩ true .aufhebung = some .besteht ∧
+      sonderbeschlussAngenommen129 ⟨2009, 7, 31⟩ ⟨2009, 9, 1⟩ 100 0 = none := by
+  decide +kernel
 
 /-- Je fehlender Angabe ein Punkt (§ 128 Abs 1). -/
 theorem verkuendung_vollstaendig_ag128 :
@@ -342,14 +367,15 @@ theorem faelle_ag128 :
       veroeffentlichung128 (argKalender .offen) ⟨2027, 4, 23⟩ true (some ⟨2027, 4, 28⟩) = some .ausgeschlossen ∧
       veroeffentlichung128 (argKalender .offen) ⟨2027, 4, 23⟩ true none = some .ausgeschlossen ∧
       veroeffentlichung128 (argKalender .offen) ⟨2027, 4, 23⟩ false none = some .nichtGeregelt ∧
-      uebersendungspflicht128 ⟨2027, 4, 23⟩ false true false = some .besteht ∧
-      uebersendungspflicht128 ⟨2027, 4, 23⟩ false true true = some .ausgeschlossen ∧
-      uebersendungspflicht128 ⟨2027, 4, 23⟩ false false false = some .nichtGeregelt ∧
-      uebersendungspflicht128 ⟨2027, 4, 23⟩ true true false = some .nichtGeregelt ∧
+      uebersendungspflicht128 ⟨2027, 4, 23⟩ false true none = some .besteht ∧
+      uebersendungspflicht128 ⟨2027, 4, 23⟩ false true (some ⟨2027, 5, 23⟩) = some .ausgeschlossen ∧
+      uebersendungspflicht128 ⟨2027, 4, 23⟩ false true (some ⟨2027, 5, 22⟩) = some .besteht ∧
+      uebersendungspflicht128 ⟨2027, 4, 23⟩ false false none = some .nichtGeregelt ∧
+      uebersendungspflicht128 ⟨2027, 4, 23⟩ true true none = some .nichtGeregelt ∧
       wegGenuegt128 ⟨2027, 4, 23⟩ .anderer = some .ausgeschlossen ∧ wegGenuegt128 ⟨2027, 4, 23⟩ .eingeschrieben = some .nichtGeregelt ∧
-      bestaetigungsrecht128 ⟨2027, 4, 23⟩ true false = some .besteht ∧
-      bestaetigungsrecht128 ⟨2027, 4, 23⟩ true true = some .nichtGeregelt ∧
-      bestaetigungsrecht128 ⟨2027, 4, 23⟩ false false = some .offen ∧
+      bestaetigungsrecht128 ⟨2027, 3, 1⟩ ⟨2027, 4, 23⟩ true false = some .besteht ∧
+      bestaetigungsrecht128 ⟨2027, 3, 1⟩ ⟨2027, 4, 23⟩ true true = some .nichtGeregelt ∧
+      bestaetigungsrecht128 ⟨2027, 3, 1⟩ ⟨2027, 4, 23⟩ false false = some .offen ∧
       deutscheFassungMassgeblich128 ⟨2027, 4, 23⟩ .beschluss true = some .besteht ∧
       deutscheFassungMassgeblich128 ⟨2027, 4, 23⟩ .beschluss false = some .nichtGeregelt ∧
       deutscheFassungMassgeblich128 ⟨2027, 4, 23⟩ (.unterlage .nein) true = some .nichtGeregelt ∧
@@ -357,12 +383,12 @@ theorem faelle_ag128 :
   decide +kernel
 
 theorem vorzug_folgen_ag129 :
-    bezugEntziehbar129 ⟨2027, 1, 1⟩ true true = some .ausgeschlossen ∧ bezugEntziehbar129 ⟨2027, 1, 1⟩ true false = some .nichtGeregelt ∧
-      stimmrechtNachAufhebung129 ⟨2027, 1, 1⟩ true = some .besteht ∧ stimmrechtNachAufhebung129 ⟨2027, 1, 1⟩ false = some .nichtGeregelt ∧
-      verfahrenEingehalten129 ⟨2027, 1, 1⟩ true false = some .nichtGeregelt ∧
-      verfahrenEingehalten129 ⟨2027, 1, 1⟩ true true = some .ausgeschlossen ∧
-      zustimmungNoetig129 ⟨2027, 1, 1⟩ false .aufhebung = some .nichtGeregelt ∧
-      zustimmungNoetig129 ⟨2027, 1, 1⟩ true .beschraenkung = some .besteht := by
+    bezugEntziehbar129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true true = some .ausgeschlossen ∧ bezugEntziehbar129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some .nichtGeregelt ∧
+      stimmrechtNachAufhebung129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true = some .besteht ∧ stimmrechtNachAufhebung129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false = some .nichtGeregelt ∧
+      verfahrenEingehalten129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some .nichtGeregelt ∧
+      verfahrenEingehalten129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true true = some .ausgeschlossen ∧
+      zustimmungNoetig129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false .aufhebung = some .nichtGeregelt ∧
+      zustimmungNoetig129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .beschraenkung = some .besteht := by
   decide
 
 /-- § 128 Abs 3 und 4: Liegt das Ende auf einem Werktag, rückt nichts. Versammlung Dienstag, 20. April 2027: 15 Tage enden Mittwoch, 5. Mai, 14 Tage
@@ -370,12 +396,12 @@ theorem vorzug_folgen_ag129 :
 theorem fristende_werktag_ag128 :
     uebersendungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 20⟩ ⟨2027, 5, 5⟩ = some .ja ∧
       uebersendungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 20⟩ ⟨2027, 5, 6⟩ = some .nein ∧
-      bestaetigungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 20⟩ ⟨2027, 5, 4⟩ = some .ja ∧
-      bestaetigungRechtzeitig128 (argKalender .offen) ⟨2027, 4, 20⟩ ⟨2027, 5, 5⟩ = some .nein := by
+      bestaetigungRechtzeitig128 ⟨2027, 3, 1⟩ (argKalender .offen) ⟨2027, 4, 20⟩ ⟨2027, 5, 4⟩ = some .ja ∧
+      bestaetigungRechtzeitig128 ⟨2027, 3, 1⟩ (argKalender .offen) ⟨2027, 4, 20⟩ ⟨2027, 5, 5⟩ = some .nein := by
   decide +kernel
 
 /-- § 129 Abs 3 Satz 4: Eine einzige abgegebene Ja-Stimme ist eine Mehrheit von drei Vierteln. -/
-theorem sonderbeschluss_eine_stimme_ag129 : sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ 1 0 = some true := by
+theorem sonderbeschluss_eine_stimme_ag129 : sonderbeschlussAngenommen129 ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 1 0 = some true := by
   decide
 
 end AustrianLawLean.AktG.Abstimmungsergebnis128

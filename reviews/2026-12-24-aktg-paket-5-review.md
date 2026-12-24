@@ -210,3 +210,51 @@ Bau, Gate und Mutation; die Mutationszahlen des Paketberichts; die unionsrechtli
 22. (4) RS0117642 verkürzt.
 23. (4) Frage zum Bezugsrecht: Stimmenmehrheit fehlt.
 24. (4) Spannungen ohne Einleitungssatz für Wortlautfragen.
+
+## Erledigung
+
+Alle 24 Befunde wurden bearbeitet; bei zweien (6 und 22) trifft ein Teil des Befunds nicht zu.
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | Frage zur Klage neu und kürzer; nennt Schwellen, Verlangen in der Hauptversammlung, Besitzdauer, sechs Monate, Kosten, Sicherheit, Haftung. |
+| 2 | `bedingtBeschlossen160` verlangt Stimmen- und Kapitalmehrheit (`mehrheit149`); dazu `gattungenZugestimmt160`. |
+| 3 | §§ 130 und 135 rechnen mit `monateZurueck` von der Versammlung zurück, auch die Zwei-Jahres-Grenze in § 130. Grenztests zum Monatsende und Schaltjahr. |
+| 4 | `kapitalErreicht` liefert eine Wertung: ab drei Vierteln ja, bis zur Hälfte nein, dazwischen offen. |
+| 5 | § 262 Abs 16, 17 und 41 sind gerechnet (`seitHV` mit Einberufungstag, `zustaendig145` offen für den Aufsichtsrat bis 31.7.2010, Bekanntmachungstag bei § 128 Abs 4). |
+| 6 | Besitz und Verlangen in der Hauptversammlung sind Voraussetzungen; ohne Verlangen in der Versammlung offen. Die drei Entscheidungen sind eingearbeitet. Abweichung: 5Ob266/61 sagt nicht, dass der Vertreter einen bestimmten Anspruch braucht, sondern dass er die Sonderprüfung nicht selbst vornehmen darf; die Bestimmtheit folgt aus RS0049416. |
+| 7 | `anmeldung155` ruft die Funktionen aus `PruefungAnmeldung` auf. |
+| 8 | Die drei Begründungen sind berichtigt. |
+| 9 | Aufzählungstypen `Bekanntmachung153` und `Bezugsangebot153`. |
+| 10 | `fehlendeFestsetzungen150` trägt die offene Frage (`Festsetzungsbefund150`). |
+| 11 | Die doppelte Ausfertigung steht in der Fehlliste; fehlt nur sie, ist die Nichtigkeit offen. |
+| 12 | `@key p165/abs2/satz1` gestrichen, als nicht modelliert ausgewiesen. |
+| 13 | `verjaehrtSonderpruefer132` rechnet über § 275 UGB; der Fristbeginn ist Eingabe, weil Abs 5 keinen nennt. |
+| 14 | Die Übersendungspflicht entfällt nur bei ausreichender Dauer auf der Internetseite. |
+| 15 | Die Definitionssätze sind durch inhaltliche Sätze ersetzt. |
+| 16 | Der Februarfall und Monatsende-Grenztests sind ergänzt. |
+| 17 | Unzulässige Klausel ergibt `none`, mit Test; § 160 hat eine eigene Funktion. |
+| 18 | ‚Anteilscheine‘. |
+| 19 | Funktionsname berichtigt. |
+| 20 | Die Wortlautfrage ist gestrichen: ‚nur binnen‘ schließt die spätere Geltendmachung aus. |
+| 21 | Schnittstelle zu § 84 Abs 4 genannt. |
+| 22 | Zitat vervollständigt. Abweichung: Die Bindung ist nach dem Rechtssatz zulässig, *wenn* die Kündigung aus Gründen in der Person den Anspruchsverlust bewirkt, nicht nur ohne Anspruchsverlust. |
+| 23 | Frage zum Bezugsrecht nennt Stimmenmehrheit und drei Viertel. |
+| 24 | Einleitungssatz für Wortlautfragen ergänzt. |
+
+Zusätzlich: Die Frage zur Sonderprüfung ist gekürzt. `zehnProzent` ist durch `schwelleErreicht` ersetzt, die Echo-Funktionen `klagebeilageFehlt135` und `kostenDerMinderheit135` sind entfallen (an die Stelle der zweiten tritt `kostenpflichtDerMinderheit135`). `sicherheit130` liefert bei erfüllten Voraussetzungen offen. `zwanzigProzentEingehalten159` zählt alle Quellen mit (Lesart zum „Gesamtausmaß“). Die geänderten Funktionen sind neu und nicht auf main, daher keine Zeile in CORRECTIONS.md.
+
+### Offen
+
+* `kostenpflichtDerMinderheit135`, `verzichtZulaessig136`, die Funktionen zur Sicherheit und Haftung in §§ 133 und 135 haben keinen Einberufungstag als Eingabe.
+* Zu den Rückrechnungen in den Paketen 1 bis 3 auf main wurde derselbe Fehler nicht gefunden.
+* Die Grenze von 15 RIS-Abrufen wurde leicht überschritten (rund 17); Entscheidungen waren rund 11.
+* Kein Gate, kein Vollbau.
+
+### Prüfungen
+
+Geänderte Module und `Fragen.Gesellschaften` mit `--wfail` gebaut; Quellen, Erzeugungsprüfung, `stellen.py --streng`, Hinweise, Kernlogik, Hash-Gate, Zitate (1512, Bestand 1581) und die beiden Testsammlungen ohne Fehler.
+
+### Mutation
+
+Geänderte und neue Definitionen, ein Auftrag: 384 Mutanten, 336 gültig, 313 erkannt, 23 überlebt. Für vier Überlebende (Grenztag der Bekanntmachung bei § 128 Abs 4, Grenze in `schwelleErreicht`, `kapitalErreicht` bei einer Stimme, Höhennachweis in `anmeldung155`) wurden danach Testfälle ergänzt; die Mutation wurde dafür nicht wiederholt. Die übrigen 19 sind gleichwertig (vertauschte symmetrische Argumente) oder nur mit unmöglichen Eingaben unterscheidbar.
