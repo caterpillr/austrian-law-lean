@@ -65,6 +65,7 @@ Eine Entscheidung zum geltenden § 154 wurde nicht gefunden.
 
 * **Drei Ebenen der Aufsicht:** Bundesminister für Justiz (oberste Aufsicht), die Gerichtshofpräsidenten (Amtsführung), zunächst die Notariatskammern (Wirken und
   Verhalten) (`no_aufsicht_153_beispiele`).
+* **Unterstützung bei der Revision:** Die beigezogene Person muss geeignet und fachkundig sein und verschwiegen oder verpflichtet (`no_revision_154_beispiele`).
 * **Gerichtliche Revision:** Der Präsident des Landesgerichts darf erst untersuchen, wenn die Kammer die Bedenken nicht binnen vier Wochen nach dem Hinweis beseitigt
   (`no_untersuchung_154_beispiele`).
 * **Keine Ablehnung der Amtshilfe** wegen steuerlicher Belange oder anderer Art der Behörde; die Verschwiegenheit der Notare ist ein zulässiger Grund
@@ -74,7 +75,8 @@ Eine Entscheidung zum geltenden § 154 wurde nicht gefunden.
 
 * Die Vierwochenfrist des Abs 7 rechnet nach Art 5 EuFrÜb (`Grundlagen/Fristende`), der Tag des Hinweises zählt nicht.
 * Der Bericht bis zum 31. März (Abs 6) rechnet ohne Verschiebung als rechtzeitig; fällt er auf einen freien Tag und wird danach übermittelt, ist es offen.
-* § 154 wird ab dem 1. 9. 2025 (§ 189 Abs 20 NO) beantwortet, § 153 ab dem 1. 8. 1989.
+* § 154 wird ab der gelesenen Fassung (1. 9. 2025) beantwortet, § 153 ab dem 1. 8. 1989. Der Wortlaut des § 154 hat sich zuletzt mit 1. 1. 2025 (Abs 1, 3, 4, 6,
+  § 189 Abs 18 NO) und 1. 9. 2025 (Abs 3, § 189 Abs 20 NO) geändert.
 
 ## Nicht modelliert
 
@@ -82,7 +84,6 @@ Eine Entscheidung zum geltenden § 154 wurde nicht gefunden.
 * @nicht-modelliert p154/t1/satz3: Inhalt der Überwachung (Geldwäsche, Sanktionen) und risikobasierter Ansatz; keine Rechtsfolge je Fall.
 * @nicht-modelliert p154/t1/satz5: Ermessensspielräume der Notare; Abwägungsgebot.
 * @nicht-modelliert p154/t1/satz1: Bruchstück „§.“ aus der Satztrennung von „§. 154.“.
-* @nicht-modelliert p154/abs1a/satz2: Die Streichung aus der Liste folgt aus Abs 1a Satz 1 (`Revision.listenpruefung154`); die Liste führt § 134a.
 * @nicht-modelliert p154/abs2/satz3: Vorgehen nach § 36c Abs 1 und Prüfung nach § 78 Abs 1 StPO bei Geldwäschetatsachen; in den Geldwäsche-Modulen.
 * @nicht-modelliert p154/abs2/satz4: Auskunft an die Geldwäschemeldestelle nach § 37 Abs 6 sinngemäß.
 * @nicht-modelliert p154/abs2/satz5: Recht der Kammer, die Geldwäschemeldestelle zu befragen; keine Unterscheidung je Fall.
@@ -154,15 +155,18 @@ def risikoNeuBewerten154 (stichtag : Datum) (regelAbstandErreicht risikoAenderun
 /-- **§ 154 Abs 1 Satz 6:** Wer die Revision durchführt: ein Kollegiumsmitglied, das Notar ist, für drei Jahre bestellt.
     * @key p154/t1/satz6 -/
 def revisorGeeignet154 (bestellung heute : Datum) (notar kollegiumsmitglied : Bool) : Option Bool :=
-  abFassung ⟨2025, 9, 1⟩ heute (notar && kollegiumsmitglied && Datum.lt heute (bestellung.plusJahre 3))
+  abFassung ⟨2025, 9, 1⟩ heute
+    (notar && kollegiumsmitglied && Datum.le bestellung heute && Datum.lt heute (bestellung.plusJahre 3))
 
-/-- **§ 154 Abs 1 Satz 6 zweiter Halbsatz:** Eine fachkundige Person darf unterstützen, wenn sie beruflich verschwiegen ist oder von der Kammer bestellt wurde und
-    sich ausdrücklich verpflichtet hat.
+/-- **§ 154 Abs 1 Satz 6 zweiter Halbsatz:** Eine „geeignete fachkundige Person“ darf unterstützen, wenn sie beruflich verschwiegen ist oder von der Kammer
+    bestellt wurde und sich ausdrücklich verpflichtet hat. Eignung und Fachkunde sind Wertungen.
     * @key p154/t1/satz6 -/
-def helferZulaessig154 (stichtag : Datum) (berufsverschwiegenheit kammerBestellt ausdruecklichVerpflichtet : Bool) : Option Bool :=
-  abFassung ⟨2025, 9, 1⟩ stichtag (berufsverschwiegenheit || (kammerBestellt && ausdruecklichVerpflichtet))
+def helferZulaessig154 (stichtag : Datum) (geeignet fachkundig : Wertung) (berufsverschwiegenheit kammerBestellt ausdruecklichVerpflichtet : Bool) : Option Wertung :=
+  abFassung ⟨2025, 9, 1⟩ stichtag
+    (Wertung.und (Wertung.und geeignet fachkundig) (Wertung.ofBool (berufsverschwiegenheit || (kammerBestellt && ausdruecklichVerpflichtet))))
 
 /-- **§ 154 Abs 1a:** Bei Notaren in der Liste nach § 134 Abs 2 Z 16 prüft die Kammer die Voraussetzungen des § 134a; fehlen sie, ist zu streichen.
+    `ja`: Der Notar ist aus der Liste zu streichen.
     * @key p154/abs1a/satz1
     * @key p154/abs1a/satz2 -/
 def listenpruefung154 (stichtag : Datum) (inListe : Bool) (voraussetzungenGegeben : Wertung) : Option Wertung :=
@@ -195,9 +199,15 @@ theorem no_revision_154_beispiele :
     revisorGeeignet154 ⟨2024, 1, 1⟩ ⟨2026, 12, 24⟩ true true = some true ∧
     revisorGeeignet154 ⟨2023, 12, 24⟩ ⟨2026, 12, 24⟩ true true = some false ∧
     revisorGeeignet154 ⟨2024, 1, 1⟩ ⟨2026, 12, 24⟩ false true = some false ∧
-    helferZulaessig154 ⟨2026, 12, 24⟩ true false false = some true ∧
-    helferZulaessig154 ⟨2026, 12, 24⟩ false true false = some false ∧
-    helferZulaessig154 ⟨2026, 12, 24⟩ false true true = some true ∧
+    revisorGeeignet154 ⟨2027, 1, 1⟩ ⟨2026, 12, 24⟩ true true = some false ∧
+    revisorGeeignet154 ⟨2026, 12, 24⟩ ⟨2026, 12, 24⟩ true true = some true ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .ja .ja true false false = some .ja ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .ja .ja false true false = some .nein ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .ja .ja false true true = some .ja ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .nein .ja true false false = some .nein ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .ja .nein true false false = some .nein ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .offen .ja true false false = some .offen ∧
+    helferZulaessig154 ⟨2026, 12, 24⟩ .ja .offen true false false = some .offen ∧
     listenpruefung154 ⟨2026, 12, 24⟩ true .nein = some .ja ∧
     listenpruefung154 ⟨2026, 12, 24⟩ false .nein = some .nein ∧
     mangelFolge154 ⟨2026, 12, 24⟩ true false = some [.erinnerung] ∧
@@ -224,8 +234,7 @@ inductive Ablehnungsgrund154 where
   deriving DecidableEq, Repr
 
 /-- **§ 154 Abs 3:** Darf die Kammer mit diesem Grund ablehnen? Die Gründe Z 1 und 3 nicht; Z 2 nur dann nicht, wenn das Verfahren nicht beeinträchtigt wird; die
-    Geheimhaltung nur, soweit die Verschwiegenheit der Notare (oder die gleichartige) greift. Die Ermächtigung zur Amtshilfe selbst steht in Satz 1.
-    * @key p154/abs3/satz1
+    Geheimhaltung nur, soweit die Verschwiegenheit der Notare (oder die gleichartige) greift. Die Ermächtigung zur Amtshilfe selbst rechnet `informationsaustausch154`.
     * @key p154/abs3/satz2
     * @key p154/abs3/z1
     * @key p154/abs3/z2
@@ -241,6 +250,12 @@ def ablehnung154 (stichtag : Datum) (g : Ablehnungsgrund154) (beeintraechtigt : 
         | .offen => .offen)
     | .verschwiegenheit => .besteht)
 
+/-- **§ 154 Abs 3 Satz 1:** Ist die Kammer zum Informationsaustausch und zur Amtshilfe ermächtigt? Zu Zwecken der Verhinderung von Geldwäscherei,
+    Terrorismusfinanzierung oder Sanktionsumgehung gegenüber anderen insofern zuständigen Behörden; sonst sagt der Satz nichts.
+    * @key p154/abs3/satz1 -/
+def informationsaustausch154 (stichtag : Datum) (zweckGeldwaescheUsw behoerdeZustaendig : Bool) : Option Ausgang :=
+  abFassung ⟨2025, 9, 1⟩ stichtag (if zweckGeldwaescheUsw && behoerdeZustaendig then .besteht else .nichtGeregelt)
+
 /-- Beispiele zur Amtshilfe. -/
 theorem no_amtshilfe_154_beispiele :
     ablehnung154 ⟨2026, 12, 24⟩ .steuerlich .nein = some .ausgeschlossen ∧
@@ -250,16 +265,32 @@ theorem no_amtshilfe_154_beispiele :
     ablehnung154 ⟨2026, 12, 24⟩ .anhaengigesVerfahren .offen = some .offen ∧
     ablehnung154 ⟨2026, 12, 24⟩ .verschwiegenheit .nein = some .besteht ∧
     ablehnung154 ⟨2026, 12, 24⟩ .sonstigeGeheimhaltung .nein = some .ausgeschlossen ∧
-    ablehnung154 ⟨2025, 8, 31⟩ .steuerlich .nein = none := by decide
+    ablehnung154 ⟨2025, 8, 31⟩ .steuerlich .nein = none ∧
+    informationsaustausch154 ⟨2026, 12, 24⟩ true true = some .besteht ∧
+    informationsaustausch154 ⟨2026, 12, 24⟩ false true = some .nichtGeregelt ∧
+    informationsaustausch154 ⟨2026, 12, 24⟩ true false = some .nichtGeregelt ∧
+    informationsaustausch154 ⟨2025, 9, 1⟩ true true = some .besteht ∧
+    informationsaustausch154 ⟨2025, 8, 31⟩ true true = none := by decide
 
 /-! ## Jahresbericht und gerichtliche Untersuchung: § 154 Abs 6 und 7 -/
 
+/-- Wie ein Verfahren in der Gesamtübersicht nach § 154 Abs 6 steht. -/
+inductive Bericht154 where
+  /-- Nicht in die Übersicht aufzunehmen. -/
+  | nichtAufgenommen
+  /-- Aufzunehmen (anhängig). -/
+  | ohneAusgang
+  /-- Aufzunehmen samt Ausgang (abgeschlossen). -/
+  | mitAusgang
+  deriving DecidableEq, Repr
+
 /-- **§ 154 Abs 6:** Berichtspflichtig sind die Verfahren wegen Standespflichtverletzungen, in denen ein Verstoß gegen Geldwäsche-, Terrorismus- oder
-    Sanktionsbestimmungen angelastet wird; bei abgeschlossenen auch der Ausgang. Gibt (im Bericht, mit Ausgang).
+    Sanktionsbestimmungen angelastet wird; bei abgeschlossenen auch der Ausgang.
     * @key p154/abs6/satz1
     * @key p154/abs6/satz2 -/
-def imBericht154 (stichtag : Datum) (geldwaescheVorwurf abgeschlossen : Bool) : Option (Bool × Bool) :=
-  abFassung ⟨2025, 9, 1⟩ stichtag (geldwaescheVorwurf, geldwaescheVorwurf && abgeschlossen)
+def imBericht154 (stichtag : Datum) (verfahrenStandespflicht geldwaescheVorwurf abgeschlossen : Bool) : Option Bericht154 :=
+  abFassung ⟨2025, 9, 1⟩ stichtag
+    (if !(verfahrenStandespflicht && geldwaescheVorwurf) then .nichtAufgenommen else if abgeschlossen then .mitAusgang else .ohneAusgang)
 
 /-- **§ 154 Abs 6 Satz 1:** Ist der Bericht zum Jahr `jahr` rechtzeitig übermittelt? Bis zum 31. März des Folgejahres.
     * @key p154/abs6/satz1 -/
@@ -276,21 +307,27 @@ def fristEnde154 (hinweis : Datum) : Ende :=
   Regel.zivilrecht.ende (argKalender .offen) (hinweis.toTag + 28)
 
 /-- **§ 154 Abs 7:** Darf der Präsident des Landesgerichts (oder ein abgeordneter Richter mit einem von der Kammer namhaft gemachten Notar) die Akten
-    untersuchen? Bei gegründetem Bedenken, nach dem Hinweis an die Kammer und Ablauf der vier Wochen ohne Beseitigung.
-    * @key p154/abs7/satz1
-    * @key p154/abs7/satz2 -/
-def untersuchungZulaessig154 (hinweis heute : Datum) (bedenken : Wertung) (beseitigt : Bool) : Option Wertung :=
+    untersuchen? Bei gegründetem Bedenken, nach dem Hinweis an die Kammer und Ablauf der vier Wochen ohne Beseitigung. `beseitigt`: Sind die Bedenken
+    innerhalb der vier Wochen beseitigt (Wertung)?
+    * @key p154/abs7/satz1 -/
+def untersuchungZulaessig154 (hinweis heute : Datum) (bedenken beseitigt : Wertung) : Option Wertung :=
   abFassung ⟨2025, 9, 1⟩ hinweis
-    (if beseitigt then .nein
-     else if (fristEnde154 hinweis).spaet < heute.toTag then bedenken
-     else if (fristEnde154 hinweis).frueh < heute.toTag then Wertung.und bedenken .offen
+    (let grund := Wertung.und bedenken (Wertung.nicht beseitigt)
+     if (fristEnde154 hinweis).spaet < heute.toTag then grund
+     else if (fristEnde154 hinweis).frueh < heute.toTag then Wertung.und grund .offen
      else .nein)
+
+/-- **§ 154 Abs 7 Satz 2:** Vom Ergebnis der Untersuchung ist der Notariatskammer Mitteilung zu machen.
+    * @key p154/abs7/satz2 -/
+def ergebnisMitteilen154 (stichtag : Datum) (untersucht : Bool) : Option Ausgang :=
+  abFassung ⟨2025, 9, 1⟩ stichtag (if untersucht then .besteht else .nichtGeregelt)
 
 /-- Beispiele: Bericht bis 31. März (Samstag 31. 3. 2029 offen), Vierwochenfrist an der Grenze. -/
 theorem no_bericht_154_beispiele :
-    imBericht154 ⟨2026, 12, 24⟩ true false = some (true, false) ∧
-    imBericht154 ⟨2026, 12, 24⟩ true true = some (true, true) ∧
-    imBericht154 ⟨2026, 12, 24⟩ false true = some (false, false) ∧
+    imBericht154 ⟨2026, 12, 24⟩ true true false = some .ohneAusgang ∧
+    imBericht154 ⟨2026, 12, 24⟩ true true true = some .mitAusgang ∧
+    imBericht154 ⟨2026, 12, 24⟩ true false true = some .nichtAufgenommen ∧
+    imBericht154 ⟨2026, 12, 24⟩ false true true = some .nichtAufgenommen ∧
     berichtRechtzeitig154 2026 ⟨2027, 3, 31⟩ = some .ja ∧
     berichtRechtzeitig154 2026 ⟨2027, 4, 1⟩ = some .nein ∧
     berichtRechtzeitig154 2028 ⟨2029, 4, 2⟩ = some .offen ∧
@@ -298,11 +335,17 @@ theorem no_bericht_154_beispiele :
 
 /-- Beispiele zur gerichtlichen Untersuchung: die vier Wochen ab 1. 9. 2026 enden am 29. 9. 2026. -/
 theorem no_untersuchung_154_beispiele :
-    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ .ja false = some .nein ∧
-    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .ja false = some .ja ∧
-    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .ja true = some .nein ∧
-    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .offen false = some .offen ∧
-    untersuchungZulaessig154 ⟨2025, 8, 1⟩ ⟨2025, 9, 30⟩ .ja false = none := by decide
+    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 29⟩ .ja .nein = some .nein ∧
+    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .ja .nein = some .ja ∧
+    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .ja .ja = some .nein ∧
+    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .offen .nein = some .offen ∧
+    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .ja .offen = some .offen ∧
+    untersuchungZulaessig154 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ .nein .offen = some .nein ∧
+    ergebnisMitteilen154 ⟨2026, 12, 24⟩ true = some .besteht ∧
+    ergebnisMitteilen154 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
+    ergebnisMitteilen154 ⟨2025, 9, 1⟩ true = some .besteht ∧
+    ergebnisMitteilen154 ⟨2025, 8, 31⟩ true = none ∧
+    untersuchungZulaessig154 ⟨2025, 8, 1⟩ ⟨2025, 9, 30⟩ .ja .nein = none := by decide
 
 /-! ## Stichtage und Randfälle -/
 
@@ -314,8 +357,8 @@ theorem no_p6_stichtage_revision :
     (risikoNeuBewerten154 ⟨2025, 8, 31⟩ true false).isNone = true ∧
     (revisorGeeignet154 ⟨2025, 1, 1⟩ ⟨2025, 9, 1⟩ true true).isSome = true ∧
     (revisorGeeignet154 ⟨2025, 1, 1⟩ ⟨2025, 8, 31⟩ true true).isNone = true ∧
-    (helferZulaessig154 ⟨2025, 9, 1⟩ true false false).isSome = true ∧
-    (helferZulaessig154 ⟨2025, 8, 31⟩ true false false).isNone = true ∧
+    (helferZulaessig154 ⟨2025, 9, 1⟩ .ja .ja true false false).isSome = true ∧
+    (helferZulaessig154 ⟨2025, 8, 31⟩ .ja .ja true false false).isNone = true ∧
     (listenpruefung154 ⟨2025, 9, 1⟩ true .nein).isSome = true ∧
     (listenpruefung154 ⟨2025, 8, 31⟩ true .nein).isNone = true ∧
     (mangelFolge154 ⟨2025, 9, 1⟩ true true).isSome = true ∧
@@ -324,10 +367,10 @@ theorem no_p6_stichtage_revision :
     (fehlendeUrkunde154 ⟨2025, 8, 31⟩ true true).isNone = true ∧
     (ablehnung154 ⟨2025, 9, 1⟩ .steuerlich .nein).isSome = true ∧
     (ablehnung154 ⟨2025, 8, 31⟩ .steuerlich .nein).isNone = true ∧
-    (imBericht154 ⟨2025, 9, 1⟩ true true).isSome = true ∧
-    (imBericht154 ⟨2025, 8, 31⟩ true true).isNone = true ∧
-    (untersuchungZulaessig154 ⟨2025, 9, 1⟩ ⟨2026, 1, 1⟩ .ja false).isSome = true ∧
-    (untersuchungZulaessig154 ⟨2025, 8, 31⟩ ⟨2026, 1, 1⟩ .ja false).isNone = true := by decide
+    (imBericht154 ⟨2025, 9, 1⟩ true true true).isSome = true ∧
+    (imBericht154 ⟨2025, 8, 31⟩ true true true).isNone = true ∧
+    (untersuchungZulaessig154 ⟨2025, 9, 1⟩ ⟨2026, 1, 1⟩ .ja .nein).isSome = true ∧
+    (untersuchungZulaessig154 ⟨2025, 8, 31⟩ ⟨2026, 1, 1⟩ .ja .nein).isNone = true := by decide
 
 /-- Randfälle: Grenzen, Karfreitag bei offener Wertung und die übrigen Zweige. -/
 theorem no_p6_raender_revision :
@@ -337,6 +380,6 @@ theorem no_p6_raender_revision :
     berichtRechtzeitig154 2028 ⟨2029, 4, 4⟩ = some .nein ∧
     berichtRechtzeitig154 2050 ⟨2051, 4, 4⟩ = some .offen ∧
     berichtRechtzeitig154 2050 ⟨2051, 4, 5⟩ = some .nein ∧
-    untersuchungZulaessig154 ⟨2027, 2, 26⟩ ⟨2027, 3, 29⟩ .ja false = some .offen := by decide
+    untersuchungZulaessig154 ⟨2027, 2, 26⟩ ⟨2027, 3, 29⟩ .ja .nein = some .offen := by decide
 
 end AustrianLawLean.NO.Revision

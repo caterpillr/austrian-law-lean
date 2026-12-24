@@ -1,5 +1,6 @@
 import AustrianLawLean.NO.Aktenverwahrung
 import AustrianLawLean.NO.Ausfertigung
+import AustrianLawLean.NO.SubstitutWirkung
 import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
@@ -48,6 +49,9 @@ Eine Entscheidung zur Auslegung der §§ 146 bis 148 wurde nicht gefunden.
   weiteres an die Stelle des Substituten tritt, sagt der Satz nicht näher; das Modell liest ihn so (`Aktenuebernahme.uebernehmer146`).
 * § 146 Abs 2 Satz 3 regelt nur den Zugang zu den im Urkundenarchiv nach § 140e gespeicherten Urkunden. Für Papierurkunden und Verwahrnisse ohne Übernehmer
   sagt er nichts.
+* § 123 Abs 1 Satz 4 lässt dem Notar erteilte Aufträge mit der Verwaisung erlöschen (`SubstitutWirkung.auftrag123`), § 147 Abs 2 Satz 1 lässt Verwahrungsaufträge als
+  für den Übernehmer erteilt gelten; erster Übernehmer ist gerade der Substitut bei Verwaisung. Das Modell liest § 147 Abs 2 als Sonderregel für
+  Verwahrungsaufträge (Lesart; `Aktenuebernahme.verwahrnis147`, `no_auftrag_123_147_beispiele`).
 
 ## Befunde
 
@@ -70,7 +74,7 @@ Eine Entscheidung zur Auslegung der §§ 146 bis 148 wurde nicht gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 143, 146 bis 148 NO (Übernahme der Akten und Verwahrnisse) | `no_uebernehmer_146_beispiele`, `no_ausweiskarten_146_beispiele`, `no_pflichten_146_beispiele`, `no_verwahrnis_147_beispiele`, `no_vollstaendigkeit_148_beispiele`
+-- Modultabelle: §§ 143, 146 bis 148 NO (Übernahme der Akten und Verwahrnisse) | `no_uebernehmer_146_beispiele`, `no_ausweiskarten_146_beispiele`, `no_pflichten_146_beispiele`, `no_verwahrnis_147_beispiele`, `no_auftrag_123_147_beispiele`, `no_vollstaendigkeit_148_beispiele`
 
 namespace AustrianLawLean.NO.Aktenuebernahme
 
@@ -265,7 +269,8 @@ inductive Verbleib147 where
   | gerichtserlag
   deriving DecidableEq, Repr
 
-/-- **§ 147 Abs 2:** Übernommene Verwahrnisse gehen mit dem Auftrag über; nicht übernommene sind bei Gericht zu erlegen.
+/-- **§ 147 Abs 2:** Übernommene Verwahrnisse gehen mit dem Auftrag über; nicht übernommene sind bei Gericht zu erlegen. **Lesart:** Satz 1 geht als Sonderregel
+    § 123 Abs 1 Satz 4 vor (dort erlöschen die dem Notar erteilten Aufträge mit der Verwaisung).
     * @key p147/abs2/satz1
     * @key p147/abs2/satz2 -/
 def verwahrnis147 (stichtag : Datum) (uebernommen : Bool) : Option Verbleib147 :=
@@ -278,6 +283,11 @@ theorem no_verwahrnis_147_beispiele :
     verwahrnis147 ⟨2026, 12, 24⟩ true = some .uebernehmer ∧
     verwahrnis147 ⟨2026, 12, 24⟩ false = some .gerichtserlag ∧
     verwahrnis147 ⟨2008, 6, 30⟩ true = none := by decide
+
+/-- Der Unterschied zu § 123 Abs 1 Satz 4: Bei Verwaisung erlöschen dem Notar erteilte Aufträge, der Verwahrungsauftrag gilt nach § 147 Abs 2 als für den
+    Übernehmer erteilt. -/
+theorem no_auftrag_123_147_beispiele :
+    NO.SubstitutWirkung.auftrag123 ⟨2026, 12, 24⟩ true = some .erloschen ∧ verwahrnis147 ⟨2026, 12, 24⟩ true = some .uebernehmer := by decide
 
 /-! ## Vollständigkeit: § 148 -/
 

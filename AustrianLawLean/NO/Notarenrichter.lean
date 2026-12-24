@@ -33,7 +33,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026: Justiz, Rechtssätze unter ‚NO §171‘ 1 Treffer (**RS0071095**, zu § 171 Abs 3 alter Fassung über Gebühren; hier nicht modelliert), ‚§172‘ 0;
-Entscheidungstexte unter ‚Notarenrichter‘ 8 Treffer, darunter OGH 12 Ns 53/17s (ein Notarenrichter, der Revisor war, ist ausgeschlossen).
+Entscheidungstexte unter ‚Notarenrichter‘ 8 Treffer, darunter OGH 12 Ns 53/17s (29. 6. 2017): Ein Notarenrichter, der in derselben Sache im Auftrag der Notariatskammer als ‚Revisionsassistent‘ an der Kanzleirevision
+mitgewirkt hatte, ist von der Entscheidung über die Berufung ausgeschlossen (§ 170 Abs 1 NO mit § 115 Abs 2 RStDG und § 43 Abs 1 Z 3 StPO).
 
 Eine Entscheidung zur Wählbarkeit und zur Zahl der Notarenrichter wurde nicht gefunden.
 
@@ -64,7 +65,7 @@ Eine Entscheidung zur Wählbarkeit und zur Zahl der Notarenrichter wurde nicht g
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 171, 172 NO (Notarenrichter: Zahl, Wählbarkeit, Vertretung, Ruhen, Erlöschen), OGH RS0071095 | `no_anzahl_171_beispiele`, `no_waehlbar_171_beispiele`, `no_ruhen_172_beispiele`
+-- Modultabelle: §§ 171, 172 NO (Notarenrichter: Zahl, Wählbarkeit, Vertretung, Ruhen, Erlöschen) | `no_anzahl_171_beispiele`, `no_waehlbar_171_beispiele`, `no_ruhen_172_beispiele`
 
 namespace AustrianLawLean.NO.Notarenrichter
 
@@ -122,10 +123,11 @@ def waehlbar171 (wahl : Datum) (b : Bewerber171) : Option Bool :=
 def wahlperiodeEnde171 (wahl : Datum) : Option Datum :=
   abFassung ⟨2014, 1, 1⟩ wahl (wahl.plusJahre 5)
 
-/-- **§ 171 Abs 1:** Die Hälfte der Mitgliederstellen der Disziplinarsenate bei den Oberlandesgerichten und beim Obersten Gerichtshof sind Notare; als Bruch.
+/-- **§ 171 Abs 1:** Die Hälfte der Mitgliederstellen der Disziplinarsenate bei den Oberlandesgerichten und beim Obersten Gerichtshof sind Notare: Entspricht die
+    Besetzung dem?
     * @key p171/abs1 -/
-def notarenanteil171 (stichtag : Datum) : Option (Nat × Nat) :=
-  abFassung ⟨2014, 1, 1⟩ stichtag (1, 2)
+def notarenHaelfte171 (stichtag : Datum) (mitgliederstellen notare : Nat) : Option Bool :=
+  abFassung ⟨2014, 1, 1⟩ stichtag (2 * notare == mitgliederstellen)
 
 /-- **§ 171 Abs 2 Satz 3:** Das Amt beim Obersten Gerichtshof ist mit dem beim Oberlandesgericht unvereinbar.
     * @key p171/abs2/satz3 -/
@@ -142,7 +144,9 @@ theorem no_waehlbar_171_beispiele :
     waehlbar171 ⟨2026, 12, 24⟩ ⟨true, false, none, ⟨2000, 1, 1⟩, true⟩ = some false ∧
     waehlbar171 ⟨2026, 12, 24⟩ ⟨false, false, none, ⟨2000, 1, 1⟩, false⟩ = some false ∧
     wahlperiodeEnde171 ⟨2026, 12, 24⟩ = some ⟨2031, 12, 24⟩ ∧
-    notarenanteil171 ⟨2026, 12, 24⟩ = some (1, 2) ∧
+    notarenHaelfte171 ⟨2026, 12, 24⟩ 4 2 = some true ∧
+    notarenHaelfte171 ⟨2026, 12, 24⟩ 4 1 = some false ∧
+    notarenHaelfte171 ⟨2026, 12, 24⟩ 5 2 = some false ∧
     vereinbar171 ⟨2026, 12, 24⟩ true true = some false ∧
     vereinbar171 ⟨2026, 12, 24⟩ true false = some true ∧
     waehlbar171 ⟨2013, 12, 31⟩ ⟨true, false, none, ⟨2000, 1, 1⟩, false⟩ = none := by decide
@@ -210,8 +214,8 @@ theorem no_p6_stichtage_notarenrichter :
     (waehlbar171 ⟨2013, 12, 31⟩ ⟨true, false, none, ⟨2000, 1, 1⟩, false⟩).isNone = true ∧
     (wahlperiodeEnde171 ⟨2014, 1, 1⟩).isSome = true ∧
     (wahlperiodeEnde171 ⟨2013, 12, 31⟩).isNone = true ∧
-    (notarenanteil171 ⟨2014, 1, 1⟩).isSome = true ∧
-    (notarenanteil171 ⟨2013, 12, 31⟩).isNone = true ∧
+    (notarenHaelfte171 ⟨2014, 1, 1⟩ 4 2).isSome = true ∧
+    (notarenHaelfte171 ⟨2013, 12, 31⟩ 4 2).isNone = true ∧
     (vereinbar171 ⟨2014, 1, 1⟩ true true).isSome = true ∧
     (vereinbar171 ⟨2013, 12, 31⟩ true true).isNone = true ∧
     (ersatz172 ⟨2008, 1, 1⟩ true true).isSome = true ∧

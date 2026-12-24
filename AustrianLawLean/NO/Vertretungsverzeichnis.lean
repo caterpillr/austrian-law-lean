@@ -81,6 +81,8 @@ Vorsorgevollmacht wirksam‘ (12) und ‚Vertretungsverzeichnis UND konstitutiv�
   (`no_eintragende_stellen_beispiele`).
 * **Eintragung wirkt:** Die Vorsorgevollmacht wirkt erst mit dem eingetragenen Vorsorgefall, die gewählte und gesetzliche Vertretung mit ihrer Eintragung, die
   gerichtliche ohne Register (`no_registrierung_wirkt_konstitutiv`, § 245 ABGB).
+* **Bescheinigung:** Die Voraussetzungen der Eintragung bescheinigt die vertretene Person oder wer als Vertreter eingetragen werden will; einer von beiden genügt.
+  Wird ein weiterer Vertreter eingetragen, ist der bisherige zu informieren (`no_information_140h_beispiele`).
 * **Einsicht:** Die vertretene Person, der Vorsorgebevollmächtigte, der gewählte und der gesetzliche Vertreter erhalten auf Anfrage Einsicht (`no_einsicht_140h_beispiele`).
 
 ## Annahmen
@@ -91,7 +93,7 @@ Vorsorgevollmacht wirksam‘ (12) und ‚Vertretungsverzeichnis UND konstitutiv�
 
 ## Nicht modelliert
 
-* @nicht-modelliert p140h/abs6/satz4: Die Information des bereits eingetragenen Vertreters knüpft allein an das Eintragen eines weiteren; eine Rechenregel gibt es nicht.
+Alle Stellen des § 140h sind abgebildet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -319,13 +321,11 @@ inductive Person140h where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 140h Abs 5 Satz 1:** Wer die Voraussetzungen zu bescheinigen hat: die vertretene Person und wer als Bevollmächtigter oder Erwachsenenvertreter
-    eingetragen werden will.
+/-- **§ 140h Abs 5 Satz 1:** Ist die Pflicht zur Bescheinigung erfüllt? Sie trifft „die vertretene oder zu vertretende Person oder die Person, die“ eingetragen
+    werden will: Die Bescheinigung durch eine der beiden genügt.
     * @key p140h/abs5/satz1 -/
-def bescheinigungspflichtig140h (stichtag : Datum) (p : Person140h) : Option Ausgang :=
-  abFassung ⟨2023, 7, 1⟩ stichtag (match p with
-    | .vertretene | .bevollmaechtigter | .gewaehlterVertreter | .gesetzlicherVertreter => .besteht
-    | .nurInVerfuegungGenannt | .gerichtlicherVertreter | .andere => .nichtGeregelt)
+def bescheinigungErbracht140h (stichtag : Datum) (durchVertretene durchEinzutragende : Bool) : Option Bool :=
+  abFassung ⟨2023, 7, 1⟩ stichtag (durchVertretene || durchEinzutragende)
 
 /-- Die Nachweise zur Eintragung. -/
 inductive Nachweis140h where
@@ -365,7 +365,12 @@ def uebersicht140h (stichtag : Datum) (g : Gegenstand140h) : Option Ausgang :=
 def ablehnungBestaetigen140h (stichtag : Datum) (abgelehnt verlangt : Bool) : Option Ausgang :=
   abFassung ⟨2023, 7, 1⟩ stichtag (if abgelehnt && verlangt then .besteht else .nichtGeregelt)
 
-/-- Beispiele: die Informierten, die Übersicht, die Ablehnungsbestätigung, die Nachweise. -/
+/-- **§ 140h Abs 6 Satz 4:** Über die Eintragung eines weiteren Vertreters ist der bereits eingetragene zu informieren.
+    * @key p140h/abs6/satz4 -/
+def bisherigenInformieren140h (stichtag : Datum) (weitererVertreterEingetragen : Bool) : Option Ausgang :=
+  abFassung ⟨2023, 7, 1⟩ stichtag (if weitererVertreterEingetragen then .besteht else .nichtGeregelt)
+
+/-- Beispiele: die Informierten, die Übersicht, die Ablehnungsbestätigung, die Bescheinigung, die Nachweise. -/
 theorem no_information_140h_beispiele :
     information140h ⟨2026, 12, 24⟩ .vertretene = some .besteht ∧
     information140h ⟨2026, 12, 24⟩ .nurInVerfuegungGenannt = some .ausgeschlossen ∧
@@ -375,8 +380,12 @@ theorem no_information_140h_beispiele :
     uebersicht140h ⟨2026, 12, 24⟩ .verfuegung = some .nichtGeregelt ∧
     ablehnungBestaetigen140h ⟨2026, 12, 24⟩ true true = some .besteht ∧
     ablehnungBestaetigen140h ⟨2026, 12, 24⟩ true false = some .nichtGeregelt ∧
-    bescheinigungspflichtig140h ⟨2026, 12, 24⟩ .bevollmaechtigter = some .besteht ∧
-    bescheinigungspflichtig140h ⟨2026, 12, 24⟩ .andere = some .nichtGeregelt ∧
+    bescheinigungErbracht140h ⟨2026, 12, 24⟩ true false = some true ∧
+    bescheinigungErbracht140h ⟨2026, 12, 24⟩ false true = some true ∧
+    bescheinigungErbracht140h ⟨2026, 12, 24⟩ false false = some false ∧
+    bescheinigungErbracht140h ⟨2026, 12, 24⟩ true true = some true ∧
+    bisherigenInformieren140h ⟨2026, 12, 24⟩ true = some .besteht ∧
+    bisherigenInformieren140h ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
     nachweise140h ⟨2026, 12, 24⟩ true = some [.bescheinigung, .aerztlichesZeugnis] ∧
     nachweise140h ⟨2026, 12, 24⟩ false = some [.bescheinigung] := by decide
 
@@ -484,8 +493,10 @@ theorem no_p6_stichtage_vertretungsverzeichnis :
     (eintragendeStellen140h ⟨2023, 6, 30⟩ .vorsorgevollmacht).isNone = true ∧
     (pflichtangaben140h ⟨2023, 7, 1⟩ .vorsorgevollmacht).isSome = true ∧
     (pflichtangaben140h ⟨2023, 6, 30⟩ .vorsorgevollmacht).isNone = true ∧
-    (bescheinigungspflichtig140h ⟨2023, 7, 1⟩ .vertretene).isSome = true ∧
-    (bescheinigungspflichtig140h ⟨2023, 6, 30⟩ .vertretene).isNone = true ∧
+    (bescheinigungErbracht140h ⟨2023, 7, 1⟩ true false).isSome = true ∧
+    (bescheinigungErbracht140h ⟨2023, 6, 30⟩ true false).isNone = true ∧
+    (bisherigenInformieren140h ⟨2023, 7, 1⟩ true).isSome = true ∧
+    (bisherigenInformieren140h ⟨2023, 6, 30⟩ true).isNone = true ∧
     (nachweise140h ⟨2023, 7, 1⟩ true).isSome = true ∧
     (nachweise140h ⟨2023, 6, 30⟩ true).isNone = true ∧
     (information140h ⟨2023, 7, 1⟩ .vertretene).isSome = true ∧

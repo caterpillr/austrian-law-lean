@@ -199,9 +199,13 @@ theorem frage_notar_zugang :
 /-! ## Notare: Amtsende und Beschwerde -/
 
 open NO.Aktenuebernahme in
-/-- **Frage:** Mein Notar ist im Ruhestand. Wo sind jetzt mein Testament und meine Verträge?
-    **Antwort:** Die Urkunden übernimmt zuerst der Notariatssubstitut und dann der Amtsnachfolger; wird die Stelle aufgelassen, die Notare, die die Kammer bestimmt (§ 146 Abs 1 NO). Wer übernimmt, muss Ausfertigungen und Abschriften erteilen und Einsicht gewähren (§ 146 Abs 2). Bei einem Privattestament oder einer anderen Erbsache geht eine abweichende Vereinbarung vor. Geld oder Wertsachen, die nicht übernommen werden, kommen zu Gericht (§ 147 Abs 2). Stand: 24. Dezember 2026.
-    **Was Sie tun können:** Fragen Sie bei der Notariatskammer, welcher Notar die Akten übernommen hat. -/
+/-- **Frage:** Mein Notar ist im Ruhestand. Wo sind jetzt meine notariellen Urkunden und mein Testament?
+    **Antwort:** Urkunden, Register, Bücher sowie Testamente und andere Urkunden zum Erbrecht übernimmt zuerst der Notariatssubstitut und dann der Amtsnachfolger, bei
+    Auflassung der Stelle die Notare, die die Kammer bestimmt (§ 146 Abs 1 NO); bei Testamenten und Erbrechtsurkunden kann eine abweichende Vereinbarung vorgehen.
+    Wer übernimmt, muss Ihnen Ausfertigungen, Abschriften und Einsicht geben (§ 146 Abs 2). Ist noch niemand im Amt, ermöglicht Ihnen die Österreichische
+    Notariatskammer den Zugang zu den im Urkundenarchiv gespeicherten Urkunden. Sehr alte Urkunden können auch in einem Archiv liegen (§ 110a NO). Stand:
+    24. Dezember 2026.
+    **Was Sie tun können:** Fragen Sie bei der Notariatskammer, wer die Akten übernommen hat. -/
 theorem frage_notar_ruhestand :
     uebernehmer146 ⟨2026, 12, 24⟩ ⟨true, .amtsakten, false, false, false, true⟩ = some (some .substitut) ∧
     uebernehmer146 ⟨2026, 12, 24⟩ ⟨true, .amtsakten, false, false, true, false⟩ = some (some .amtsnachfolger) ∧
@@ -213,13 +217,18 @@ theorem frage_notar_ruhestand :
 
 open NO.Revision NO.Standesverfahren in
 /-- **Frage:** Ich will mich über einen Notar beschweren. Wohin, und was passiert dann?
-    **Antwort:** Wenden Sie sich an die Notariatskammer, die die Notare zunächst beaufsichtigt (§ 153 Abs 2 NO). Sie gibt dem Notar die Beschuldigung bekannt und beschließt, ob sie ein Verfahren einleitet (§ 161 Abs 1 und 2). Über bloße Ordnungswidrigkeiten entscheidet sie selbst, über Disziplinarvergehen das Oberlandesgericht als Disziplinargericht (§ 157 Abs 1 und § 155 Abs 2). Akteneinsicht gibt das Gesetz dabei nur dem Beschuldigten und seinem Verteidiger (§ 163 Abs 2), und der OGH sieht im Disziplinarverfahren keine Parteirechte für Anzeiger (3 Ds 2/26p). Stand: 24. Dezember 2026.
+    **Antwort:** Wenden Sie sich an die Notariatskammer, die die Notare zunächst beaufsichtigt (§ 153 Abs 2 NO); über Ordnungswidrigkeiten entscheidet sie selbst,
+    über Disziplinarvergehen das Oberlandesgericht (§ 157 Abs 1). Geld bringt Ihnen das Verfahren nicht: Geldbußen gehen an das Notariatskollegium (§ 159 Abs 2),
+    Schadenersatz müssten Sie gesondert verlangen. Akteneinsicht nennt das Gesetz für den Beschuldigten und seinen Verteidiger (§ 163 Abs 2), und die Kammer darf den
+    Ausgang in der Regel nicht öffentlich mitteilen (§ 165 Abs 2a). Stand: 24. Dezember 2026.
     **Was Sie tun können:** Schreiben Sie der Kammer auf, was wann geschehen ist, und legen Sie Ihre Belege bei. -/
 theorem frage_notar_beschwerde :
     aufsicht153 ⟨2026, 12, 24⟩ .wirkenUndVerhalten = some .notariatskammern ∧
     zulaessig161 ⟨2026, 12, 24⟩ .beschuldigung .einleitungEntscheiden .nein false .nein = some .besteht ∧
     zustaendig157 ⟨2026, 12, 24⟩ .ordnungswidrigkeit false false = some .notariatskammer ∧
-    zustaendig157 ⟨2026, 12, 24⟩ .disziplinarvergehen false false = some .disziplinargericht := by
+    zustaendig157 ⟨2026, 12, 24⟩ .disziplinarvergehen false false = some .disziplinargericht ∧
+    akteneinsicht163 ⟨2026, 12, 24⟩ true .nein = some .gewaehren ∧
+    mitteilung165 ⟨2026, 12, 24⟩ false true false false = some .ausgeschlossen := by
   decide
 
 /-! ## Notare: Testament, Ausfertigungen, Geld -/

@@ -143,3 +143,33 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Build, Gate, Mutation; BVwG; die Richtlinien nach § 140b Abs 5; §§ 112 ff RStDG außer § 165; die historischen Fassungen außer § 140b und § 22 BPGG.
+
+## Erledigung
+
+Alle 18 Befunde und die Empfehlung 19 hielten der Prüfung am Text stand und sind behoben.
+
+1. `zulaessig161`: Abtretung nach Freispruch oder Schuldspruch ist `nichtGeregelt`; Tests für jede Lage (`no_abtretung_169_beispiele`).
+2. Statt `bescheinigungspflichtig140h` nun `bescheinigungErbracht140h`: Die Bescheinigung einer der beiden Personen genügt; beide Fälle und ‚keine‘ sind getestet.
+3. `helferZulaessig154` verlangt Eignung und Fachkunde als eigene Wertungen.
+4. § 2 Z 10 lit a GTelG 2012 gelesen (`NOR40272273`, in `stand/`): Die ausgenommenen Tätigkeiten sind `Arzttaetigkeit140i`; für sie sagt § 140i nichts (`nichtGeregelt`). Zahnärzte stehen in lit b und sind in § 140i nicht genannt.
+5. § 147 Abs 2 gegen § 123 Abs 1 Satz 4: als Wortlautfrage unter Spannungen; gewählte Lesart ‚Sonderregel‘ gekennzeichnet (`no_auftrag_123_147_beispiele`). Nicht `offen`, weil § 147 Abs 2 die Erteilung an den Übernehmer ausdrücklich fingiert.
+6. Die Abberufung in `angenommen141d` setzt die geheime Wahl mit Stimmzetteln voraus; schriftlich bleibt offen.
+7. `strafen157` rechnet ‚nur eine Disziplinarstrafe‘ mit dem Vorbehalt des § 158 Abs 4 (Geldbuße neben Suspension oder Entziehung der Substitutionsberechtigung), ab 1. 1. 2025.
+8. `bisherigenInformieren140h` und `ausschussBesorgt141f` rechnen die beiden Sätze.
+9. `Einsicht163` und `Oeffentlichkeit170` haben eigene Werte für das Ermessen.
+10. `informationsaustausch154`, `ergebnisMitteilen154` und `abschnittIIIAnwendbar167` rechnen ihre Stellen; die doppelte Markierung zu § 154 Abs 1a ist entfernt; vor der Bestellung ist ein Revisor nicht geeignet.
+11. `notarenHaelfte171`, `imBericht154` (mit dem Parameter zum Verfahren) und `zustellung165` entscheiden nun; `organe141` und `pflichten146` bleiben als Aufzählungen des Gesetzes.
+12. Die neue Frage ist in `vorsorgefall_nicht_eingetragen` eingearbeitet und gestrichen.
+13. Antwort zum Ruhestand neu gefasst (Reichweite des § 146, Zugang über die Österreichische Notariatskammer, § 110a).
+14. Antwort zur Beschwerde neu gefasst: ‚nennt das Gesetz‘, kein Geld für Anzeigende, keine öffentliche Mitteilung; zu Kosten nichts.
+15. `mitteilung165` hat den Parameter zur Veröffentlichung nach § 159 Abs 3.
+16. Lesart ‚mindestens zwei‘ steht unter Annahmen; `praesidiumGueltig141b` prüft auch, dass Präsident und Kassier Notare sind.
+17. 12 Ns 53/17s im Volltext gelesen und berichtigt (Revisionsassistent). Zu 3 Ds 1/17b fand sich kein Entscheidungstext, der Satz ist gestrichen. RS0071095 aus der Modultabelle entfernt.
+18. Fassungstabelle im Paketbericht berichtigt.
+19. §§ 212 bis 217 TKG 2021 gelesen: Keine Regel lenkt den alten Verweis um. Eine Fehlerseite für § 137 Abs 4 und § 141e Abs 3 (`no-137-abs-4-141e-abs-3-verweis-107-tkg`).
+
+Zusatzfragen: Die Beschreibung von `durchDatenverarbeitung` ist klargestellt, `aufzuheben142` ist außerhalb der Z 8 ‚nicht geregelt‘, `beseitigt` ist eine Wertung.
+
+Mutation (geänderte und neue Definitionen, `-j 1`): 238 Mutanten, 223 gültig, 219 getötet, 4 überleben, alle gleichwertig (vertauschte Argumente von `Wertung.und` oder `Wertung.oder` in `helferZulaessig154`, `untersuchungZulaessig154` und zweimal `zulaessig161`).
+
+Offen: Kein Gate und kein Vollbau (Auftrag). Die Grenze von 25 RIS-Abrufen ist ausgeschöpft.

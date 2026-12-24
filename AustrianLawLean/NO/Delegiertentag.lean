@@ -108,7 +108,7 @@ Eine Entscheidung zur Auslegung dieser Paragraphen wurde nicht gefunden.
   sein Nachfolger ist § 174 TKG 2021, § 107 TKG 2021 regelt anderes (Universaldienst). Die NO wurde nicht angepasst. Praktisch erheblich ist das kaum, weil
   § 174 TKG 2021 eine Einwilligung nur für Direktwerbung verlangt.
 * § 141b Abs 1 Satz 3 („Zwei der drei, gegebenenfalls vier Präsidenten-Stellvertreter dürfen nicht demselben Kollegium angehören“) liest das Modell als
-  ‚mindestens zwei‘ (`Delegiertentag.stellvertreterGueltig141b`).
+  ‚mindestens zwei‘ (`Delegiertentag.praesidiumGueltig141b`).
 * § 141d Abs 4 Satz 2 lässt Abs 2 sinngemäß auch für schriftliche Abstimmungen gelten; die Abberufung verlangt aber eine geheime Wahl mit Stimmzetteln. Ob sie
   schriftlich möglich ist, bleibt offen.
 
@@ -116,12 +116,14 @@ Eine Entscheidung zur Auslegung dieser Paragraphen wurde nicht gefunden.
 
 * **Entsendung:** Wien, Niederösterreich und Burgenland entsendet Präsident, 5 Notare und 3 Kandidaten, Oberösterreich und Steiermark je Präsident, 3 und 2, jede
   andere Kammer Präsident, 1 und 1; fehlende Kandidaten werden durch Notare ersetzt (`no_entsendung_141a_beispiele`).
-* **Mehrheiten:** Gleichstand ist abgelehnt; die Abberufung braucht zwei Drittel; bei schriftlicher Abstimmung zählt die Gesamtzahl (`no_mehrheit_141_beispiele`).
+* **Mehrheiten:** Gleichstand ist abgelehnt; die Abberufung braucht zwei Drittel der in geheimer Wahl mit Stimmzetteln abgegebenen Stimmen; bei schriftlicher
+  Abstimmung zählt die Gesamtzahl (`no_mehrheit_141_beispiele`).
 
 ## Annahmen
 
 * Eine einfache Mehrheit ist mehr als die Hälfte der abgegebenen Stimmen (bei schriftlicher Abstimmung: der Stimmberechtigten), eine Zweidrittelmehrheit mindestens
   zwei Drittel. Ob Enthaltungen ‚abgegebene Stimmen‘ sind, entscheidet der Aufrufer mit der Zahl, die er eingibt.
+* § 141b Abs 1 Satz 3: ‚Zwei der drei, gegebenenfalls vier‘ Stellvertreter heißt mindestens zwei (Lesart).
 * „Mindestens einmal jährlich“: Ob im maßgeblichen Jahr noch keine Tagung stattgefunden hat, ist Eingabe.
 * Die Vierwochenfrist des § 142 rechnet als gesetzliche Frist nach Art 5 EuFrÜb (`Grundlagen/Fristende`), der Beschlusstag zählt nicht.
 
@@ -137,7 +139,6 @@ Eine Entscheidung zur Auslegung dieser Paragraphen wurde nicht gefunden.
 * @nicht-modelliert p141a/abs3/satz2: Anzeige der Namen an den Bundesminister.
 * @nicht-modelliert p141a/abs5: § 132 NO (Ablehnung der Wahl) sinngemäß; nicht Teil dieses Moduls.
 * @nicht-modelliert p141d/abs1: Auffangzuständigkeit des Delegiertentags; welche Angelegenheit zur Kammer gehört, steht in § 140a.
-* @nicht-modelliert p141f/abs1: Aufgabe des Ständigen Ausschusses; ohne eigene Rechenregel.
 * @nicht-modelliert p141g/t1/satz1: Prüfungsauftrag der Rechnungsprüfer ohne Rechtsfolge je Fall.
 * @nicht-modelliert p141g/t1/satz2: Sorgfalts- und Berichtspflicht der Rechnungsprüfer.
 * @nicht-modelliert p141i/t1/satz1: Pflicht zur Geschäftsordnung; Aufgabenkatalog.
@@ -154,7 +155,7 @@ Eine Entscheidung zur Auslegung dieser Paragraphen wurde nicht gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 141 bis 142 NO (Organe der Österreichischen Notariatskammer, Delegiertentag, Präsident, Ständiger Ausschuss, Aufsicht über Beschlüsse) | `no_entsendung_141a_beispiele`, `no_praesidium_141b_beispiele`, `no_tagung_141c_beispiele`, `no_mehrheit_141_beispiele`, `no_quorum_141_beispiele`, `no_praesident_141e_beispiele`, `no_kosten_141h_beispiele`, `no_beschluss_142_beispiele`
+-- Modultabelle: §§ 141 bis 142 NO (Organe der Österreichischen Notariatskammer, Delegiertentag, Präsident, Ständiger Ausschuss, Aufsicht über Beschlüsse) | `no_entsendung_141a_beispiele`, `no_praesidium_141b_beispiele`, `no_tagung_141c_beispiele`, `no_mehrheit_141_beispiele`, `no_quorum_141_beispiele`, `no_praesident_141e_beispiele`, `no_ausschuss_141f_beispiele`, `no_kosten_141h_beispiele`, `no_beschluss_142_beispiele`
 
 namespace AustrianLawLean.NO.Delegiertentag
 
@@ -255,14 +256,14 @@ structure Stellvertreter141b where
   kollegiumDesPraesidenten : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 141b Abs 1 Satz 1 bis 3:** Die Stellvertreter: drei oder vier (der vierte ist wählbar), alle Notare, mindestens zwei nicht aus dem Kollegium des
-    Präsidenten.
+/-- **§ 141b Abs 1 Satz 1 bis 3:** Präsident, Stellvertreter und Kassier: alle aus dem Notarenstand; drei oder vier Stellvertreter (der vierte ist wählbar),
+    mindestens zwei nicht aus dem Kollegium des Präsidenten.
     * @key p141b/abs1/satz1
     * @key p141b/abs1/satz2
     * @key p141b/abs1/satz3 -/
-def stellvertreterGueltig141b (stichtag : Datum) (v : List Stellvertreter141b) : Option Bool :=
+def praesidiumGueltig141b (stichtag : Datum) (praesidentNotar kassierNotar : Bool) (v : List Stellvertreter141b) : Option Bool :=
   abFassung ⟨2017, 1, 1⟩ stichtag
-    ((v.length == 3 || v.length == 4) && v.all (·.notar) && decide (2 ≤ (v.filter (!·.kollegiumDesPraesidenten)).length))
+    (praesidentNotar && kassierNotar && (v.length == 3 || v.length == 4) && v.all (·.notar) && decide (2 ≤ (v.filter (!·.kollegiumDesPraesidenten)).length))
 
 /-- Eine Funktion, die für die Zugehörigkeit zum Ständigen Ausschuss zählt. -/
 inductive Funktion141b where
@@ -315,10 +316,12 @@ def stimmrecht141b (stichtag : Datum) (t : Teilnehmer141) : Option Ausgang :=
 
 /-- Beispiele: das Präsidium, die Mitgliedschaft, die Rechnungsprüfer, das Stimmrecht. -/
 theorem no_praesidium_141b_beispiele :
-    stellvertreterGueltig141b ⟨2026, 12, 24⟩ [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩] = some true ∧
-    stellvertreterGueltig141b ⟨2026, 12, 24⟩ [⟨true, false⟩, ⟨true, true⟩, ⟨true, true⟩] = some false ∧
-    stellvertreterGueltig141b ⟨2026, 12, 24⟩ [⟨true, false⟩, ⟨true, false⟩] = some false ∧
-    stellvertreterGueltig141b ⟨2026, 12, 24⟩ [⟨true, false⟩, ⟨true, false⟩, ⟨false, true⟩] = some false ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true true [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩] = some true ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true true [⟨true, false⟩, ⟨true, true⟩, ⟨true, true⟩] = some false ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true true [⟨true, false⟩, ⟨true, false⟩] = some false ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true true [⟨true, false⟩, ⟨true, false⟩, ⟨false, true⟩] = some false ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ false true [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩] = some false ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true false [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩] = some false ∧
     mitglied141b ⟨2026, 12, 24⟩ .kassier = some .besteht ∧
     mitglied141b ⟨2026, 12, 24⟩ .vierterStellvertreter = some .ausgeschlossen ∧
     pruefer141b ⟨2026, 12, 24⟩ 1 1 1 1 = some true ∧
@@ -345,8 +348,8 @@ theorem no_tagung_141c_beispiele :
 inductive Beschlussart141 where
   /-- Gewöhnlicher Beschluss. -/
   | gewoehnlich
-  /-- Abberufung des Präsidenten der Österreichischen Notariatskammer. -/
-  | abberufungPraesident
+  /-- Abberufung des Präsidenten der Österreichischen Notariatskammer; `geheimMitStimmzetteln`: in geheimer Wahl mit Stimmzetteln abgestimmt. -/
+  | abberufungPraesident (geheimMitStimmzetteln : Bool)
   deriving DecidableEq, Repr
 
 /-- Das Verfahren der Abstimmung. -/
@@ -358,7 +361,8 @@ inductive Verfahren141 where
   deriving DecidableEq, Repr
 
 /-- **§ 141d Abs 2 und 4:** Ist der Antrag im Delegiertentag angenommen? `basis`: in der Sitzung die abgegebenen Stimmen, schriftlich die Zahl der
-    Stimmberechtigten. Die Abberufung braucht zwei Drittel; ob sie schriftlich möglich ist, ist offen.
+    Stimmberechtigten. Die Abberufung braucht zwei Drittel der in geheimer Wahl mit Stimmzetteln abgegebenen Stimmen (sonst ist sie nicht beschlossen); ob sie
+    schriftlich möglich ist, ist offen.
     * @key p141d/abs2/satz1
     * @key p141d/abs2/satz2
     * @key p141d/abs2/satz5
@@ -368,8 +372,9 @@ inductive Verfahren141 where
 def angenommen141d (stichtag : Datum) (art : Beschlussart141) (v : Verfahren141) (ja basis : Nat) : Option Wertung :=
   abFassung ⟨2022, 7, 1⟩ stichtag (match art, v with
     | .gewoehnlich, _ => Wertung.ofBool (decide (basis < 2 * ja))
-    | .abberufungPraesident, .sitzung => Wertung.ofBool (decide (2 * basis ≤ 3 * ja) && decide (0 < ja))
-    | .abberufungPraesident, .schriftlich => .offen)
+    | .abberufungPraesident false, _ => .nein
+    | .abberufungPraesident true, .sitzung => Wertung.ofBool (decide (2 * basis ≤ 3 * ja) && decide (0 < ja))
+    | .abberufungPraesident true, .schriftlich => .offen)
 
 /-- **§ 141d Abs 4 Satz 1:** Schriftlich darf nur in dringenden oder einfachen Fällen abgestimmt werden.
     * @key p141d/abs4/satz1 -/
@@ -414,10 +419,12 @@ theorem no_mehrheit_141_beispiele :
     angenommen141d ⟨2026, 12, 24⟩ .gewoehnlich .sitzung 5 10 = some .nein ∧
     angenommen141d ⟨2026, 12, 24⟩ .gewoehnlich .sitzung 6 11 = some .ja ∧
     angenommen141d ⟨2026, 12, 24⟩ .gewoehnlich .sitzung 5 9 = some .ja ∧
-    angenommen141d ⟨2026, 12, 24⟩ .abberufungPraesident .sitzung 8 12 = some .ja ∧
-    angenommen141d ⟨2026, 12, 24⟩ .abberufungPraesident .sitzung 7 11 = some .nein ∧
-    angenommen141d ⟨2026, 12, 24⟩ .abberufungPraesident .sitzung 0 0 = some .nein ∧
-    angenommen141d ⟨2026, 12, 24⟩ .abberufungPraesident .schriftlich 20 20 = some .offen ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident true) .sitzung 8 12 = some .ja ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident true) .sitzung 7 11 = some .nein ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident true) .sitzung 0 0 = some .nein ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident true) .schriftlich 20 20 = some .offen ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident false) .sitzung 12 12 = some .nein ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident false) .schriftlich 20 20 = some .nein ∧
     angenommen141f ⟨2026, 12, 24⟩ .sitzung 4 7 20 = some true ∧
     angenommen141f ⟨2026, 12, 24⟩ .schriftlich 4 7 20 = some false ∧
     angenommen141f ⟨2026, 12, 24⟩ .schriftlich 11 11 20 = some true ∧
@@ -438,6 +445,21 @@ theorem no_quorum_141_beispiele :
     beschlussfaehig141f ⟨2026, 12, 24⟩ 8 16 4 = some true ∧
     beschlussfaehig141f ⟨2026, 12, 24⟩ 8 17 4 = some false ∧
     beschlussfaehig141f ⟨2026, 12, 24⟩ 9 17 3 = some false := by decide
+
+/-- **§ 141f Abs 1:** Hat der Ständige Ausschuss ein Geschäft zu besorgen? Die laufenden, soweit nicht schon der Präsident sie erledigt hat; zu anderen Geschäften
+    sagt der Absatz nichts.
+    * @key p141f/abs1 -/
+def ausschussBesorgt141f (stichtag : Datum) (laufend vomPraesidentenErledigt : Bool) : Option Ausgang :=
+  abFassung ⟨2022, 7, 1⟩ stichtag
+    (if !laufend then .nichtGeregelt else if vomPraesidentenErledigt then .ausgeschlossen else .besteht)
+
+/-- Beispiele zu den laufenden Geschäften. -/
+theorem no_ausschuss_141f_beispiele :
+    ausschussBesorgt141f ⟨2026, 12, 24⟩ true false = some .besteht ∧
+    ausschussBesorgt141f ⟨2026, 12, 24⟩ true true = some .ausgeschlossen ∧
+    ausschussBesorgt141f ⟨2026, 12, 24⟩ false false = some .nichtGeregelt ∧
+    ausschussBesorgt141f ⟨2022, 6, 30⟩ true false = none ∧
+    ausschussBesorgt141f ⟨2022, 7, 1⟩ true false = some .besteht := by decide
 
 /-! ## Präsident: § 141e -/
 
@@ -523,10 +545,14 @@ def fristEnde142 (beschluss : Datum) : Ende :=
 def mitteilungRechtzeitig142 (beschluss mitteilung : Datum) : Option Wertung :=
   abFassung ⟨1977, 5, 1⟩ beschluss ((fristEnde142 beschluss).rechtzeitig mitteilung.toTag)
 
-/-- **§ 142 Satz 2:** Der Bundesminister hat den Beschluss aufzuheben, wenn er Gesetzen oder Verordnungen widerspricht.
+/-- **§ 142 Satz 2:** Der Bundesminister hat den Beschluss aufzuheben, wenn er Gesetzen oder Verordnungen widerspricht. Zu Beschlüssen außerhalb der Z 8 sagt
+    § 142 nichts.
     * @key p142/t1/satz2 -/
-def aufzuheben142 (stichtag : Datum) (angelegenheitZ8 : Bool) (widerspricht : Wertung) : Option Wertung :=
-  abFassung ⟨1977, 5, 1⟩ stichtag (if angelegenheitZ8 then widerspricht else .nein)
+def aufzuheben142 (stichtag : Datum) (angelegenheitZ8 : Bool) (widerspricht : Wertung) : Option Ausgang :=
+  abFassung ⟨1977, 5, 1⟩ stichtag (if !angelegenheitZ8 then .nichtGeregelt else match widerspricht with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen)
 
 /-- Beispiele: die Frist an ihrem Ende und am freien Tag (Sonntag 24. Jänner 2027), die Aufhebung. -/
 theorem no_beschluss_142_beispiele :
@@ -534,8 +560,10 @@ theorem no_beschluss_142_beispiele :
     mitteilungRechtzeitig142 ⟨2026, 9, 1⟩ ⟨2026, 9, 30⟩ = some .nein ∧
     mitteilungRechtzeitig142 ⟨2026, 12, 27⟩ ⟨2027, 1, 25⟩ = some .ja ∧
     mitteilungRechtzeitig142 ⟨2026, 12, 27⟩ ⟨2027, 1, 26⟩ = some .nein ∧
-    aufzuheben142 ⟨2026, 12, 24⟩ true .ja = some .ja ∧
-    aufzuheben142 ⟨2026, 12, 24⟩ false .ja = some .nein := by decide
+    aufzuheben142 ⟨2026, 12, 24⟩ true .ja = some .besteht ∧
+    aufzuheben142 ⟨2026, 12, 24⟩ true .nein = some .ausgeschlossen ∧
+    aufzuheben142 ⟨2026, 12, 24⟩ true .offen = some .offen ∧
+    aufzuheben142 ⟨2026, 12, 24⟩ false .ja = some .nichtGeregelt := by decide
 
 /-! ## Stichtage und Randfälle -/
 
@@ -549,8 +577,8 @@ theorem no_p6_stichtage_delegiertentag :
     (entsendbar141a ⟨1993, 10, 31⟩ true false false).isNone = true ∧
     (amtiert141a ⟨1993, 11, 1⟩ ⟨2026, 1, 1⟩ false).isSome = true ∧
     (amtiert141a ⟨1993, 10, 31⟩ ⟨2026, 1, 1⟩ false).isNone = true ∧
-    (stellvertreterGueltig141b ⟨2017, 1, 1⟩ []).isSome = true ∧
-    (stellvertreterGueltig141b ⟨2016, 12, 31⟩ []).isNone = true ∧
+    (praesidiumGueltig141b ⟨2017, 1, 1⟩ true true []).isSome = true ∧
+    (praesidiumGueltig141b ⟨2016, 12, 31⟩ true true []).isNone = true ∧
     (mitglied141b ⟨2017, 1, 1⟩ .kassier).isSome = true ∧
     (mitglied141b ⟨2016, 12, 31⟩ .kassier).isNone = true ∧
     (pruefer141b ⟨2017, 1, 1⟩ 1 1 1 1).isSome = true ∧
@@ -594,10 +622,10 @@ theorem no_p6_stichtage_delegiertentag :
 
 /-- Randfälle: Grenzen, Karfreitag bei offener Wertung und die übrigen Zweige. -/
 theorem no_p6_raender_delegiertentag :
-    stellvertreterGueltig141b ⟨2026, 12, 24⟩ [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩, ⟨true, true⟩] = some true ∧
-    stellvertreterGueltig141b ⟨2026, 12, 24⟩ [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩, ⟨true, true⟩, ⟨true, true⟩] = some false ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true true [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩, ⟨true, true⟩] = some true ∧
+    praesidiumGueltig141b ⟨2026, 12, 24⟩ true true [⟨true, false⟩, ⟨true, false⟩, ⟨true, true⟩, ⟨true, true⟩, ⟨true, true⟩] = some false ∧
     pruefer141b ⟨2026, 12, 24⟩ 1 0 1 1 = some false ∧
-    angenommen141d ⟨2026, 12, 24⟩ .abberufungPraesident .sitzung 1 1 = some .ja ∧
+    angenommen141d ⟨2026, 12, 24⟩ (.abberufungPraesident true) .sitzung 1 1 = some .ja ∧
     angenommen141f ⟨2026, 12, 24⟩ .sitzung 4 8 20 = some false ∧
     angenommen141f ⟨2026, 12, 24⟩ .schriftlich 5 5 10 = some false ∧
     unterfertigungGehoerig141e ⟨2026, 12, 24⟩ true true true = some true ∧

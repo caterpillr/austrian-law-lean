@@ -113,7 +113,6 @@ betreffen die frühere Fassung der §§ 157 bis 172 und sind hier nicht verwende
 * **RS0129410** (OGH Ds 31/13): Die Beschuldigungspunkte bestimmt der Einleitungsbeschluss, nicht der Abtretungsbeschluss; nicht modelliert.
 * OGH 3 Ds 2/26p (21. 5. 2026, `ECLI:AT:OGH0002:2026:0030DS00002.26P.0521.000`): Parteistellung im Disziplinarverfahren haben nur der Beschuldigte und der Disziplinaranwalt; einen
   Anzeiger oder ein angebliches Opfer kennt die NO nicht. Zum Verfahren vor der Notariatskammer sagt die Entscheidung nichts Bindendes.
-* OGH 3 Ds 1/17b (11. 9. 2017): nur eine Disziplinarstrafe für Disziplinarvergehen und Ordnungswidrigkeiten nach § 157 Abs 1.
 * VwGH 2003/06/0025 (22. 1. 2004): das Ablehnungsrecht ohne Gründe besteht nur für Mitglieder der Notariatskammer (alter Instanzenzug). VwGH Ra 2022/03/0279 (10. 1. 2023): der
   Instanzenzug nach § 167 geht an die ordentlichen Gerichte.
 
@@ -129,7 +128,9 @@ betreffen die frühere Fassung der §§ 157 bis 172 und sind hier nicht verwende
 ## Befunde
 
 * **Wohin und wie:** Die Kammer gibt die Beschuldigung bekannt, beschließt die Einleitung, bestellt einen Untersuchungskommissär und entscheidet nach seinem Bericht; in einfachen
-  Fällen ohne ihn; bei Gründen für die Zuständigkeit des Disziplinargerichts tritt sie in jeder Lage ab (`no_verfahren_beispiele`).
+  Fällen ohne ihn; bei Gründen für die Zuständigkeit des Disziplinargerichts tritt sie in jeder Lage des bei ihr anhängigen Verfahrens ab (`no_abtretung_169_beispiele`).
+* **Eine Strafe:** Treffen Disziplinarvergehen und Ordnungswidrigkeiten zusammen, gibt es nur eine Disziplinarstrafe, neben Suspension oder Entziehung auch eine
+  Geldbuße (`no_strafen_157_beispiele`).
 * **Berufung:** nur der Beschuldigte, nur gegen den Schuldspruch, binnen 14 Tagen bei der Notariatskammer; ans Oberlandesgericht ohne weiteren Rechtszug; rechtzeitige Berufung
   hat aufschiebende Wirkung (`no_rechtsmittel_167_beispiele`).
 * **Einspruch:** Binnen vierzehn Tagen tritt die Strafverfügung außer Kraft (`no_fristen_berufung_einspruch_beispiele`).
@@ -167,7 +168,7 @@ betreffen die frühere Fassung der §§ 157 bis 172 und sind hier nicht verwende
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 157, 159, 161 bis 170 NO (Zuständigkeit, Untersuchung, Verhandlung, Strafverfügung, Berufung, Veröffentlichung), OGH RS0129410, RS0131596 | `no_zustaendigkeit_157_beispiele`, `no_verfahren_beispiele`, `no_ausschluss_164_beispiele`, `no_verhandlung_165_beispiele`, `no_fristen_berufung_einspruch_beispiele`, `no_rechtsmittel_167_beispiele`, `no_veroeffentlichung_159_beispiele`, `no_untersuchung_162_beispiele`
+-- Modultabelle: §§ 157, 159, 161 bis 170 NO (Zuständigkeit, Untersuchung, Verhandlung, Strafverfügung, Berufung, Veröffentlichung), OGH RS0129410, RS0131596 | `no_zustaendigkeit_157_beispiele`, `no_strafen_157_beispiele`, `no_verfahren_beispiele`, `no_abtretung_169_beispiele`, `no_ausschluss_164_beispiele`, `no_verhandlung_165_beispiele`, `no_fristen_berufung_einspruch_beispiele`, `no_rechtsmittel_167_beispiele`, `no_veroeffentlichung_159_beispiele`, `no_untersuchung_162_beispiele`
 
 namespace AustrianLawLean.NO.Standesverfahren
 
@@ -200,6 +201,41 @@ def zustaendig157 (stichtag : Datum) (tat : Disziplinar.Art) (auchDisziplinarver
   abFassung ⟨1983, 1, 1⟩ stichtag (match tat with
     | .disziplinarvergehen => .disziplinargericht
     | .ordnungswidrigkeit => if auchDisziplinarvergehen && zusammenhang then .disziplinargericht else .notariatskammer)
+
+/-- Ob eine Liste von Disziplinarstrafen die Obergrenze wahrt: höchstens eine, oder die Geldbuße zugleich mit Suspension oder Entziehung der
+    Substitutionsberechtigung (§ 158 Abs 4). -/
+def eineDisziplinarstrafe157 : List Disziplinar.Disziplinarstrafe → Bool
+  | [] => true
+  | [_] => true
+  | [.geldbusse _, .suspension _] => true
+  | [.suspension _, .geldbusse _] => true
+  | [.geldbusse _, .entziehungSubstitution _] => true
+  | [.entziehungSubstitution _, .geldbusse _] => true
+  | _ => false
+
+/-- **§ 157 Abs 1, zweite Rechtsfolge:** Ahndet das Disziplinargericht Disziplinarvergehen und Ordnungswidrigkeiten im Zusammenhang, „nur eine Disziplinarstrafe“,
+    soweit § 158 Abs 4 nichts anderes bestimmt. Nur die Obergrenze; ob überhaupt eine auszusprechen ist, sagt die Stelle nicht. Ohne Zusammentreffen: nicht
+    geregelt.
+    * @key p157/abs1 -/
+def strafen157 (stichtag : Datum) (beidesImZusammenhang : Bool) (strafen : List Disziplinar.Disziplinarstrafe) : Option Ausgang :=
+  abFassung ⟨2025, 1, 1⟩ stichtag
+    (if !beidesImZusammenhang then .nichtGeregelt else if eineDisziplinarstrafe157 strafen then .besteht else .ausgeschlossen)
+
+/-- Beispiele zur einen Disziplinarstrafe. -/
+theorem no_strafen_157_beispiele :
+    strafen157 ⟨2026, 12, 24⟩ true [.geldbusse 100] = some .besteht ∧
+    strafen157 ⟨2026, 12, 24⟩ true [] = some .besteht ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.geldbusse 100, .suspension 3] = some .besteht ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.suspension 3, .geldbusse 100] = some .besteht ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.geldbusse 100, .entziehungSubstitution 3] = some .besteht ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.entziehungSubstitution 3, .geldbusse 100] = some .besteht ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.schriftlicherVerweis, .geldbusse 100] = some .ausgeschlossen ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.geldbusse 100, .geldbusse 200] = some .ausgeschlossen ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.geldbusse 100, .entsetzung] = some .ausgeschlossen ∧
+    strafen157 ⟨2026, 12, 24⟩ true [.geldbusse 100, .suspension 3, .schriftlicherVerweis] = some .ausgeschlossen ∧
+    strafen157 ⟨2026, 12, 24⟩ false [.schriftlicherVerweis, .geldbusse 100] = some .nichtGeregelt ∧
+    strafen157 ⟨2025, 1, 1⟩ true [] = some .besteht ∧
+    strafen157 ⟨2024, 12, 31⟩ true [] = none := by decide
 
 /-- Ein Stand der Zuständigkeit: seit wann welcher Ort (Amtssitz oder Dienstort) gilt, aufsteigend. -/
 def ortBei157 {α : Type} (verlauf : List (Datum × α)) (einleitung : Datum) : Option α :=
@@ -269,7 +305,8 @@ inductive Schritt161 where
   deriving DecidableEq, Repr
 
 /-- **Welcher Schritt in welcher Lage.** `einfach`: ein einfacher Fall; `gestaendig`: der Beschuldigte erklärt sich für schuldig; `disziplinarGruende`: hinreichende
-    Gründe, dass das Disziplinargericht zuständig ist (Abtretung in jeder Lage). `.nichtGeregelt`: die Paragraphen sehen den Schritt in dieser Lage nicht vor.
+    Gründe, dass das Disziplinargericht zuständig ist (Abtretung in jeder Lage des Verfahrens vor der Kammer; nach Freispruch oder Schuldspruch ist dort keines
+    mehr anhängig, Lesart). `.nichtGeregelt`: die Paragraphen sehen den Schritt in dieser Lage nicht vor.
     * @key p161/abs1
     * @key p161/abs2
     * @key p161/abs3/satz1
@@ -280,6 +317,7 @@ inductive Schritt161 where
     * @key p169/abs1/satz1 -/
 def zulaessig161 (stichtag : Datum) (l : Lage161) (s : Schritt161) (einfach : Wertung) (gestaendig : Bool) (disziplinarGruende : Wertung) : Option Ausgang :=
   abFassung ⟨2025, 9, 1⟩ stichtag (match l, s with
+    | .freispruch, .abtreten | .schuldspruch, .abtreten => .nichtGeregelt
     | _, .abtreten => (match disziplinarGruende with | .ja => .besteht | .offen => .offen | .nein => .nichtGeregelt)
     | .beschuldigung, .bekanntgeben | .beschuldigung, .einleitungEntscheiden => .besteht
     | .eingeleitet, .kommissaerBestellen => .besteht
@@ -309,6 +347,20 @@ theorem no_verfahren_beispiele :
     zulaessig161 ⟨2026, 12, 24⟩ .verhandlung .abtreten .nein false .nein = some .nichtGeregelt ∧
     zulaessig161 ⟨2026, 12, 24⟩ .freispruch .berufung .nein false .nein = some .ausgeschlossen ∧
     zulaessig161 ⟨2025, 8, 31⟩ .beschuldigung .bekanntgeben .nein false .nein = none := by decide
+
+/-- **§ 169 Abs 1 Satz 1:** Die Abtretung in jeder Lage des anhängigen Verfahrens, nicht mehr nach dem Erkenntnis. -/
+theorem no_abtretung_169_beispiele :
+    zulaessig161 ⟨2026, 12, 24⟩ .beschuldigung .abtreten .nein false .ja = some .besteht ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .eingeleitet .abtreten .nein false .ja = some .besteht ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .nachBericht .abtreten .nein false .ja = some .besteht ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .verhandlung .abtreten .nein false .ja = some .besteht ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .strafverfuegung .abtreten .nein false .ja = some .besteht ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .einspruchErhoben .abtreten .nein false .ja = some .besteht ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .eingeleitet .abtreten .nein false .offen = some .offen ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .freispruch .abtreten .nein false .ja = some .nichtGeregelt ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .schuldspruch .abtreten .nein false .ja = some .nichtGeregelt ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .freispruch .abtreten .nein false .offen = some .nichtGeregelt ∧
+    zulaessig161 ⟨2026, 12, 24⟩ .schuldspruch .abtreten .nein false .offen = some .nichtGeregelt := by decide
 
 /-- **§ 169 Abs 1 Satz 3:** Nach der Abtretung wird das Verfahren vor der Kammer fortgesetzt, wenn das Disziplinargericht nach § 176 beschließt.
     * @key p169/abs1/satz3 -/
@@ -426,12 +478,25 @@ def verteidigerZulaessig162 (stichtag : Datum) (v : Verteidiger162) : Option Aus
     | .andere => .nichtGeregelt
     | _ => .besteht)
 
+/-- Die Akteneinsicht des Beschuldigten und seines Verteidigers. -/
+inductive Einsicht163 where
+  /-- Ist zu gewähren. -/
+  | gewaehren
+  /-- Der Untersuchungskommissär darf sie einschränken, soweit sie mit dem Verfahrenszweck unvereinbar ist. -/
+  | darfEingeschraenktWerden
+  /-- Hängt von der offenen Wertung ab. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- **§ 163 Abs 2:** Akteneinsicht für Beschuldigten und Verteidiger; bis zum schriftlichen Bericht darf der Kommissär sie einschränken, soweit sie mit dem
-    Verfahrenszweck unvereinbar ist.
+    Verfahrenszweck unvereinbar ist. Das ist eine Befugnis, kein Entzug.
     * @key p163/abs2/satz1
     * @key p163/abs2/satz2 -/
-def akteneinsicht163 (stichtag : Datum) (berichtVorliegt : Bool) (unvereinbar : Wertung) : Option Wertung :=
-  abFassung ⟨1983, 1, 1⟩ stichtag (if berichtVorliegt then .ja else Wertung.nicht unvereinbar)
+def akteneinsicht163 (stichtag : Datum) (berichtVorliegt : Bool) (unvereinbar : Wertung) : Option Einsicht163 :=
+  abFassung ⟨1983, 1, 1⟩ stichtag (if berichtVorliegt then .gewaehren else match unvereinbar with
+    | .ja => .darfEingeschraenktWerden
+    | .nein => .gewaehren
+    | .offen => .offen)
 
 /-- Beispiele zur Untersuchung. -/
 theorem no_untersuchung_162_beispiele :
@@ -445,8 +510,9 @@ theorem no_untersuchung_162_beispiele :
     zwangsmittel162 ⟨2026, 12, 24⟩ true = some .besteht ∧
     verteidigerZulaessig162 ⟨2026, 12, 24⟩ .rechtsanwalt = some .besteht ∧
     verteidigerZulaessig162 ⟨2026, 12, 24⟩ .andere = some .nichtGeregelt ∧
-    akteneinsicht163 ⟨2026, 12, 24⟩ true .ja = some .ja ∧
-    akteneinsicht163 ⟨2026, 12, 24⟩ false .ja = some .nein ∧
+    akteneinsicht163 ⟨2026, 12, 24⟩ true .ja = some .gewaehren ∧
+    akteneinsicht163 ⟨2026, 12, 24⟩ false .ja = some .darfEingeschraenktWerden ∧
+    akteneinsicht163 ⟨2026, 12, 24⟩ false .nein = some .gewaehren ∧
     akteneinsicht163 ⟨2026, 12, 24⟩ false .offen = some .offen ∧
     information162 ⟨2016, 12, 31⟩ .nein = none := by decide
 
@@ -484,13 +550,14 @@ def anwesenheit165 (stichtag : Datum) (w : Anwesender165) (verlangt : Bool) : Op
     | .oeffentlichkeit => .ausgeschlossen)
 
 /-- **§ 165 Abs 2a:** Mitteilungen an die Öffentlichkeit über Verlauf, Ergebnis und Entscheidungen in Ordnungsstrafsachen und über Disziplinarakten sind untersagt; der
-    betroffene Notar darf über den Ausgang berichten, soweit er seine Verschwiegenheit nicht verletzt. Die Veröffentlichung nach § 159 Abs 3 rechnet
-    `veroeffentlichung159`.
+    betroffene Notar darf über den Ausgang berichten, soweit er seine Verschwiegenheit nicht verletzt. `bekanntmachungNach159`: die Mitteilung ist die nach
+    § 159 Abs 3 vorgeschriebene Bekanntmachung der Kammer (`veroeffentlichung159`); sie ist nicht untersagt (Lesart: § 159 Abs 3 als besondere Pflicht).
     * @key p165/abs2a/satz1
     * @key p165/abs2a/satz2 -/
-def mitteilung165 (stichtag : Datum) (betroffenerNotar ueberAusgang verletztVerschwiegenheit : Bool) : Option Ausgang :=
+def mitteilung165 (stichtag : Datum) (betroffenerNotar ueberAusgang verletztVerschwiegenheit bekanntmachungNach159 : Bool) : Option Ausgang :=
   abFassung ⟨2013, 9, 1⟩ stichtag
-    (if betroffenerNotar && ueberAusgang && !verletztVerschwiegenheit then .besteht else .ausgeschlossen)
+    (if (bekanntmachungNach159 && Datum.le ⟨2017, 6, 26⟩ stichtag) || (betroffenerNotar && ueberAusgang && !verletztVerschwiegenheit) then .besteht
+     else .ausgeschlossen)
 
 /-- Das Erkenntnis. -/
 inductive Erkenntnis165 where
@@ -516,11 +583,20 @@ def erkenntnis165 (stichtag : Datum) (schuldig : Bool) (absehen : Wertung) : Opt
 def fristEnde165 (beschluss : Datum) : Ende :=
   Regel.zivilrecht.ende (argKalender .offen) (beschluss.plusMonate 1).toTag
 
+/-- Wem die Ausfertigung des Beschlusses zuzustellen ist. -/
+inductive Empfaenger165 where
+  /-- Dem Beschuldigten. -/
+  | beschuldigter
+  /-- Seinem Verteidiger. -/
+  | verteidiger
+  deriving DecidableEq, Repr
+
 /-- **§ 165 Abs 4 Satz 2:** Die Ausfertigung ist innerhalb eines Monats dem Beschuldigten, mit Verteidiger diesem, zuzustellen; die Folge der Säumnis regelt der Text
-    nicht. Gibt (an den Verteidiger, fristgerecht).
+    nicht. Gibt (Empfänger, fristgerecht).
     * @key p165/abs4/satz2 -/
-def zustellung165 (beschluss zugestellt : Datum) (hatVerteidiger : Bool) : Option (Bool × Wertung) :=
-  abFassung ⟨2013, 9, 1⟩ beschluss (hatVerteidiger, (fristEnde165 beschluss).rechtzeitig zugestellt.toTag)
+def zustellung165 (beschluss zugestellt : Datum) (hatVerteidiger : Bool) : Option (Empfaenger165 × Wertung) :=
+  abFassung ⟨2013, 9, 1⟩ beschluss
+    (if hatVerteidiger then .verteidiger else .beschuldigter, (fristEnde165 beschluss).rechtzeitig zugestellt.toTag)
 
 /-- Beispiele zur Verhandlung. -/
 theorem no_verhandlung_165_beispiele :
@@ -531,13 +607,17 @@ theorem no_verhandlung_165_beispiele :
     zuLaden165 ⟨2026, 12, 24⟩ false = some 1 ∧
     anwesenheit165 ⟨2026, 12, 24⟩ .vertrauensperson true = some .besteht ∧
     anwesenheit165 ⟨2026, 12, 24⟩ .oeffentlichkeit true = some .ausgeschlossen ∧
-    mitteilung165 ⟨2026, 12, 24⟩ true true false = some .besteht ∧
-    mitteilung165 ⟨2026, 12, 24⟩ true true true = some .ausgeschlossen ∧
-    mitteilung165 ⟨2026, 12, 24⟩ false true false = some .ausgeschlossen ∧
+    mitteilung165 ⟨2026, 12, 24⟩ true true false false = some .besteht ∧
+    mitteilung165 ⟨2026, 12, 24⟩ true true true false = some .ausgeschlossen ∧
+    mitteilung165 ⟨2026, 12, 24⟩ false true false false = some .ausgeschlossen ∧
+    mitteilung165 ⟨2026, 12, 24⟩ true false false false = some .ausgeschlossen ∧
+    mitteilung165 ⟨2026, 12, 24⟩ false false false true = some .besteht ∧
+    mitteilung165 ⟨2017, 6, 25⟩ false false false true = some .ausgeschlossen ∧
+    mitteilung165 ⟨2017, 6, 26⟩ false false false true = some .besteht ∧
     erkenntnis165 ⟨2026, 12, 24⟩ true .ja = some .schuldspruchOhneStrafe ∧
     erkenntnis165 ⟨2026, 12, 24⟩ false .ja = some .freispruch ∧
-    zustellung165 ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ true = some (true, .ja) ∧
-    zustellung165 ⟨2026, 9, 1⟩ ⟨2026, 10, 2⟩ false = some (false, .nein) ∧
+    zustellung165 ⟨2026, 9, 1⟩ ⟨2026, 10, 1⟩ true = some (.verteidiger, .ja) ∧
+    zustellung165 ⟨2026, 9, 1⟩ ⟨2026, 10, 2⟩ false = some (.beschuldigter, .nein) ∧
     zuLaden165 ⟨2013, 8, 31⟩ true = none := by decide
 
 /-! ## Einspruch und Berufung: §§ 166, 167 -/
@@ -603,7 +683,6 @@ structure Weg167 where
 /-- **§ 167 Abs 1, 3 Satz 3 und 4:** Welches Rechtsmittel dem Beschuldigten zusteht: Berufung gegen den Schuldspruch, Beschwerde gegen die Zurückweisung, beide an
     das Oberlandesgericht ohne weiteren Rechtszug; andere Beschlüsse sind nicht gesondert anfechtbar. Die Berufung ist bei der Notariatskammer einzubringen.
     * @key p167/abs1/satz1
-    * @key p167/abs1/satz2
     * @key p167/abs1/satz3
     * @key p167/abs3/satz3
     * @key p167/abs4 -/
@@ -612,6 +691,12 @@ def rechtsmittel167 (stichtag : Datum) (b : Beschluss167) (beschuldigter : Bool)
     | .schuldspruch => some ⟨true, true, false⟩
     | .zurueckweisung => some ⟨false, true, false⟩
     | .sonstiger => none)
+
+/-- **§ 167 Abs 1 Satz 2:** Gilt im Verfahren der III. Abschnitt (Disziplinarverfahren)? Auf das Verfahren vor dem Oberlandesgericht als
+    Disziplinargericht; die Maßgabe zum Rechtszug (Satz 3) trägt `rechtsmittel167`.
+    * @key p167/abs1/satz2 -/
+def abschnittIIIAnwendbar167 (stichtag : Datum) (verfahrenVorOlgDisziplinargericht : Bool) : Option Ausgang :=
+  abFassung ⟨2014, 1, 1⟩ stichtag (if verfahrenVorOlgDisziplinargericht then .besteht else .nichtGeregelt)
 
 /-- Was mit einer Berufung geschieht. -/
 inductive Behandlung167 where
@@ -638,6 +723,10 @@ theorem no_rechtsmittel_167_beispiele :
     rechtsmittel167 ⟨2026, 12, 24⟩ .zurueckweisung true = some (some ⟨false, true, false⟩) ∧
     rechtsmittel167 ⟨2026, 12, 24⟩ .sonstiger true = some none ∧
     rechtsmittel167 ⟨2026, 12, 24⟩ .schuldspruch false = some none ∧
+    abschnittIIIAnwendbar167 ⟨2026, 12, 24⟩ true = some .besteht ∧
+    abschnittIIIAnwendbar167 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
+    abschnittIIIAnwendbar167 ⟨2014, 1, 1⟩ true = some .besteht ∧
+    abschnittIIIAnwendbar167 ⟨2013, 12, 31⟩ true = none ∧
     behandlung167 ⟨2026, 12, 24⟩ .ja true = some .aufschiebend ∧
     behandlung167 ⟨2026, 12, 24⟩ .nein true = some .zurueckweisen ∧
     behandlung167 ⟨2026, 12, 24⟩ .ja false = some .zurueckweisen ∧
@@ -651,21 +740,36 @@ theorem no_rechtsmittel_167_beispiele :
 def aufschub168 (stichtag : Datum) (unbedingtErforderlich verhaeltnismaessig : Wertung) : Option Wertung :=
   abFassung ⟨2018, 5, 25⟩ stichtag (Wertung.und unbedingtErforderlich verhaeltnismaessig)
 
+/-- Die Öffentlichkeit der Verhandlung vor dem Obersten Gerichtshof. -/
+inductive Oeffentlichkeit170 where
+  /-- Öffentlich. -/
+  | oeffentlich
+  /-- Die Öffentlichkeit darf aus den Gründen des § 229 StPO ausgeschlossen werden. -/
+  | darfAusgeschlossenWerden
+  /-- Ob Gründe vorliegen, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- **§ 170 Abs 2:** Vor den Disziplinarsenaten des Obersten Gerichtshofs ist die Verhandlung auf Antrag des Beschuldigten öffentlich; die Gründe des § 229 StPO
-    erlauben den Ausschluss. Für die anderen Senate regelt Abs 2 nichts.
+    erlauben den Ausschluss (Befugnis, keine Pflicht). Für die anderen Senate regelt Abs 2 nichts.
     * @key p170/abs2/satz1
     * @key p170/abs2/satz2 -/
-def oeffentlich170 (stichtag : Datum) (ogh antragBeschuldigter : Bool) (gruende229 : Wertung) : Option (Option Wertung) :=
+def oeffentlich170 (stichtag : Datum) (ogh antragBeschuldigter : Bool) (gruende229 : Wertung) : Option (Option Oeffentlichkeit170) :=
   abFassung ⟨2010, 1, 1⟩ stichtag
-    (if ogh && antragBeschuldigter then some (Wertung.nicht gruende229) else none)
+    (if ogh && antragBeschuldigter then some (match gruende229 with
+      | .ja => .darfAusgeschlossenWerden
+      | .nein => .oeffentlich
+      | .offen => .offen) else none)
 
 /-- Beispiele zu Datenschutz und Öffentlichkeit. -/
 theorem no_datenschutz_168_beispiele :
     aufschub168 ⟨2026, 12, 24⟩ .ja .ja = some .ja ∧
     aufschub168 ⟨2026, 12, 24⟩ .ja .nein = some .nein ∧
     aufschub168 ⟨2026, 12, 24⟩ .offen .ja = some .offen ∧
-    oeffentlich170 ⟨2026, 12, 24⟩ true true .nein = some (some .ja) ∧
-    oeffentlich170 ⟨2026, 12, 24⟩ true true .ja = some (some .nein) ∧
+    oeffentlich170 ⟨2026, 12, 24⟩ true true .nein = some (some .oeffentlich) ∧
+    oeffentlich170 ⟨2026, 12, 24⟩ true true .ja = some (some .darfAusgeschlossenWerden) ∧
+    oeffentlich170 ⟨2026, 12, 24⟩ true true .offen = some (some .offen) ∧
+    oeffentlich170 ⟨2026, 12, 24⟩ true false .nein = some none ∧
     oeffentlich170 ⟨2026, 12, 24⟩ false true .nein = some none ∧
     fortsetzen169 ⟨2026, 12, 24⟩ true = some .besteht ∧
     fortsetzen169 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧
@@ -752,8 +856,8 @@ theorem no_p6_stichtage_standesverfahren :
     (zuLaden165 ⟨2013, 8, 31⟩ true).isNone = true ∧
     (anwesenheit165 ⟨2013, 9, 1⟩ .oeffentlichkeit false).isSome = true ∧
     (anwesenheit165 ⟨2013, 8, 31⟩ .oeffentlichkeit false).isNone = true ∧
-    (mitteilung165 ⟨2013, 9, 1⟩ true true false).isSome = true ∧
-    (mitteilung165 ⟨2013, 8, 31⟩ true true false).isNone = true ∧
+    (mitteilung165 ⟨2013, 9, 1⟩ true true false false).isSome = true ∧
+    (mitteilung165 ⟨2013, 8, 31⟩ true true false false).isNone = true ∧
     (erkenntnis165 ⟨2013, 9, 1⟩ true .ja).isSome = true ∧
     (erkenntnis165 ⟨2013, 8, 31⟩ true .ja).isNone = true ∧
     (zustellung165 ⟨2013, 9, 1⟩ ⟨2026, 1, 1⟩ true).isSome = true ∧
@@ -782,6 +886,6 @@ theorem no_p6_raender_standesverfahren :
     ablehnung164 ⟨2026, 12, 24⟩ (.mitGruenden .nein) = some (.ausgeschlossen, true) ∧
     anwesenheit165 ⟨2026, 12, 24⟩ .vertrauensperson false = some .nichtGeregelt ∧
     erkenntnis165 ⟨2026, 12, 24⟩ true .nein = some .schuldspruchMitStrafe ∧
-    zustellung165 ⟨2027, 2, 26⟩ ⟨2027, 3, 29⟩ false = some (false, .offen) := by decide
+    zustellung165 ⟨2027, 2, 26⟩ ⟨2027, 3, 29⟩ false = some (.beschuldigter, .offen) := by decide
 
 end AustrianLawLean.NO.Standesverfahren

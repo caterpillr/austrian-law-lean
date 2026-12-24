@@ -32,25 +32,19 @@ theorem tochter_gesetzlich :
     abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 4⟩ = .ja := by
   decide +kernel
 
-open ABGB.Erwachsenenschutz in
+open ABGB.Erwachsenenschutz NO.Vertretungsverzeichnis in
 /-- **Frage:** Mein Vater hat mich im Notariat zur Vertreterin per Vorsorgevollmacht bestimmt, aber er
     ist erst seit kurzem verwirrt, und eingetragen ist bisher nur die Vollmacht. Darf ich schon in
     seinem Namen handeln?
-    **Antwort:** Nein, die Vorsorgevollmacht ist erst wirksam, wenn der Eintritt des Vorsorgefalls im
-    Zentralen Vertretungsverzeichnis eingetragen ist (§ 245 Abs 1 ABGB). -/
+    **Antwort:** Nein, die Vorsorgevollmacht wirkt erst, wenn der Eintritt des Vorsorgefalls im Österreichischen Zentralen Vertretungsverzeichnis eingetragen ist
+    (§ 245 Abs 1 ABGB). Dass die Vollmacht selbst schon eingetragen ist, genügt dafür nicht. Hat er Ihnen zusätzlich eine gewöhnliche Vollmacht gegeben, verlangt
+    das Gesetz für diese keine solche Eintragung. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Gehen Sie mit einem ärztlichen Zeugnis zu einem Notar, Rechtsanwalt oder Erwachsenenschutzverein und lassen Sie den Vorsorgefall
+    eintragen (§ 140h NO). -/
 theorem vorsorgefall_nicht_eingetragen :
-    entstanden .vorsorgevollmacht false false = false := by
-  decide
-
-open ABGB.Erwachsenenschutz NO.Vertretungsverzeichnis in
-/-- **Frage:** Gilt meine Vorsorgevollmacht auch ohne Eintrag im Vertretungsverzeichnis?
-    **Antwort:** Nein, sie wirkt erst, wenn der Eintritt des Vorsorgefalls im Österreichischen Zentralen Vertretungsverzeichnis eingetragen ist (§ 245 Abs 1 ABGB). Auch die Vollmacht selbst ist dort einzutragen, und zwar von einem Notar, Rechtsanwalt oder Erwachsenenschutzverein (§ 263 Abs 1 ABGB, § 140h Abs 3 NO). Einsicht in das Verzeichnis bekommen auf Anfrage Sie, Ihr Vorsorgebevollmächtigter, die Gerichte und einige andere Stellen; Angehörige nennt das Gesetz dafür nicht (§ 140h Abs 8 NO). Stand: 24. Dezember 2026.
-    **Was Sie tun können:** Fragen Sie den Notar, ob Ihre Vollmacht eingetragen ist, und lassen Sie sich die Bestätigung geben. -/
-theorem vorsorgevollmacht_ohne_eintrag :
     entstanden .vorsorgevollmacht false false = false ∧
-    eintragendeStellen140h ⟨2026, 12, 24⟩ .vorsorgevollmacht = some [.notar, .rechtsanwalt, .verein] ∧
-    einsicht140h ⟨2026, 12, 24⟩ .vertretene true false = some .besteht ∧
-    einsicht140h ⟨2026, 12, 24⟩ .andere true false = some .nichtGeregelt := by
+    eintragendeStellen140h ⟨2026, 12, 24⟩ .aenderungVorsorge = some [.notar, .rechtsanwalt, .verein] ∧
+    nachweise140h ⟨2026, 12, 24⟩ true = some [.bescheinigung, .aerztlichesZeugnis] := by
   decide
 
 /-! ## Rechtsgeschäfte und Behandlung -/

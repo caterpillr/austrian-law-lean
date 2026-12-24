@@ -52,20 +52,24 @@ Eine Entscheidung zur Auslegung dieser Paragraphen wurde nicht gefunden.
 * § 140g Abs 3 Satz 2 kennt zwei Kreise: „an jeden Abfragenden oder nur an den registrierenden Notar oder die Partei selbst“; einen Zwischenkreis (benannte
   Personen) nennt der Satz nicht, obwohl Abs 2 lit d vom „Kreis der abfrageberechtigten Personen“ spricht. Das Modell rechnet nur die zwei genannten
   (`ZentraleRegister.auskunft140g`).
-* § 140i Abs 3 verweist auf § 2 Z 10 lit a GTelG 2012 (Ärztinnen und Ärzte mit Ausnahmen); andere Gesundheitsdiensteanbieter sind damit nicht genannt.
+* § 140i Abs 3 verweist auf § 2 Z 10 lit a GTelG 2012 (`NOR40272273`): Angehörige des ärztlichen Berufs, ausgenommen im chef- und kontrollärztlichen Dienst der
+  Sozialversicherung, bei der Beurteilung von Versicherungsverhältnissen, als Arbeitsmediziner, Amtsarzt, bei der Feststellung der Wehrdiensteignung und als
+  Schularzt. Andere Gesundheitsdiensteanbieter und die Ausgenommenen sind damit nicht genannt; das Modell macht daraus kein Verbot (`ZentraleRegister.zugang140i`).
 
 ## Befunde
 
 * **Keine Wirksamkeit durch Register:** Weder § 140g noch § 140i machen die Wirksamkeit einer Urkunde oder Patientenverfügung von der Eintragung abhängig; § 6 Abs 1
   PatVG verlangt für die verbindliche Verfügung keine Registrierung. Die Registrierung nach § 140i Abs 2 geschieht auf Verlangen der Partei.
-* **Wer die Patientenverfügung abfragen darf:** Ärztinnen und Ärzte im Sinn des GTelG und Krankenanstalten direkt, die Partei über einen Notar; andere sind
-  nicht genannt (`no_patientenregister_beispiele`).
+* **Wer die Patientenverfügung abfragen darf:** Krankenanstalten und Ärztinnen und Ärzte direkt, nicht aber etwa als Schul-, Amts- oder Arbeitsmediziner; die
+  Partei über einen Notar. Alle anderen nennt der Absatz nicht (`no_patientenregister_beispiele`).
 * **Haftung der Kammer:** für Fehler der Datenverarbeitung verschuldensunabhängig, außer bei einem unabwendbaren Ereignis ohne Beschaffenheitsfehler und Versagen;
   sonst nach dem Amtshaftungsgesetz sinngemäß (`no_haftung_140j_beispiele`).
 
 ## Annahmen
 
 * ‚Unabwendbar‘ ist Wertung; ob ein Schaden durch die automationsunterstützte Datenverarbeitung verursacht wurde, ist Sachverhalt.
+* Bei der Abfrage nach § 140i Abs 3 zählt die Tätigkeit, in der die Ärztin oder der Arzt anfragt (Lesart; der Verweis knüpft die Ausnahmen an die Person, die die
+  Aufgaben erfüllt).
 * Die Funktionen zu § 140i antworten ab dem 15. 1. 2025 (§ 189 Abs 18 NO), die zu §§ 140j und 140k ab dem 25. 5. 2018 (§ 189 Abs 8 NO).
 
 ## Nicht modelliert
@@ -195,10 +199,28 @@ def registrierungsPflicht140i (stichtag : Datum) (vorIhmErrichtetOderWirksam ver
   abFassung ⟨2025, 1, 15⟩ stichtag
     (if vorIhmErrichtetOderWirksam && verlangt && technischMoeglich then .besteht else .nichtGeregelt)
 
+/-- In welcher Tätigkeit eine Ärztin oder ein Arzt abfragt: die Ausnahmen des § 2 Z 10 lit a sublit aa bis ff GTelG 2012 und der Regelfall. -/
+inductive Arzttaetigkeit140i where
+  /-- Keine der Ausnahmen (etwa die Behandlung). -/
+  | keineAusnahme
+  /-- aa: chef- und kontrollärztlicher Dienst der Sozialversicherungsträger. -/
+  | chefOderKontrollarzt
+  /-- bb: Beurteilung von Versicherungsverhältnissen und Ansprüchen daraus. -/
+  | versicherungsbeurteilung
+  /-- cc: Arbeitsmedizin. -/
+  | arbeitsmedizin
+  /-- dd: Amtsärztin oder Amtsarzt. -/
+  | amtsarzt
+  /-- ee: Feststellung der Eignung zum Wehrdienst. -/
+  | wehrdiensteignung
+  /-- ff: Schulärztin oder Schularzt. -/
+  | schularzt
+  deriving DecidableEq, Repr
+
 /-- Wer im Patientenverfügungsregister abfragt. -/
 inductive Abfragender140i where
-  /-- Gesundheitsdiensteanbieter im Sinn des § 2 Z 10 lit a GTelG 2012 (Ärztinnen und Ärzte). -/
-  | arzt
+  /-- Angehörige des ärztlichen Berufs (§ 2 Z 10 lit a GTelG 2012) in einer bestimmten Tätigkeit. -/
+  | arzt (taetigkeit : Arzttaetigkeit140i)
   /-- Krankenanstalt nach § 1 KAKuG. -/
   | krankenanstalt
   /-- Die Partei selbst, über ihr Ersuchen. -/
@@ -207,13 +229,14 @@ inductive Abfragender140i where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 140i Abs 3 Satz 1 und Abs 4:** Zugang zum Register: Ärzte und Krankenanstalten durch direkte Abfrage der Daten über das aufrechte Bestehen; die
-    Partei Einsicht und Registerauszug im Weg eines Notars. `ueberNotar`: Die Partei geht über einen Notar.
+/-- **§ 140i Abs 3 Satz 1 und Abs 4:** Zugang zum Register: Ärzte (ohne die Ausnahmen des § 2 Z 10 lit a GTelG 2012) und Krankenanstalten durch direkte
+    Abfrage der Daten über das aufrechte Bestehen; die Partei Einsicht und Registerauszug im Weg eines Notars. `ueberNotar`: Die Partei geht über einen Notar.
     * @key p140i/abs3/satz1
     * @key p140i/abs4 -/
 def zugang140i (stichtag : Datum) (wer : Abfragender140i) (ueberNotar : Bool) : Option Ausgang :=
   abFassung ⟨2025, 1, 15⟩ stichtag (match wer with
-    | .arzt | .krankenanstalt => .besteht
+    | .arzt .keineAusnahme | .krankenanstalt => .besteht
+    | .arzt _ => .nichtGeregelt
     | .partei => if ueberNotar then .besteht else .nichtGeregelt
     | .andere => .nichtGeregelt)
 
@@ -227,7 +250,14 @@ theorem no_patientenregister_beispiele :
     zugang140i ⟨2026, 12, 24⟩ .partei true = some .besteht ∧
     zugang140i ⟨2026, 12, 24⟩ .partei false = some .nichtGeregelt ∧
     zugang140i ⟨2026, 12, 24⟩ .andere true = some .nichtGeregelt ∧
-    zugang140i ⟨2025, 1, 14⟩ .arzt false = none := by decide
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .keineAusnahme) false = some .besteht ∧
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .chefOderKontrollarzt) false = some .nichtGeregelt ∧
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .versicherungsbeurteilung) false = some .nichtGeregelt ∧
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .arbeitsmedizin) false = some .nichtGeregelt ∧
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .amtsarzt) false = some .nichtGeregelt ∧
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .wehrdiensteignung) false = some .nichtGeregelt ∧
+    zugang140i ⟨2026, 12, 24⟩ (.arzt .schularzt) false = some .nichtGeregelt ∧
+    zugang140i ⟨2025, 1, 14⟩ (.arzt .keineAusnahme) false = none := by decide
 
 /-! ## Haftung: § 140j -/
 
@@ -244,7 +274,9 @@ inductive Haftung140j where
   deriving DecidableEq, Repr
 
 /-- **§ 140j:** Haftung für Schäden aus Fehlern bei der Führung der Register und Archive. Ausgeschlossen, wenn das Ereignis unabwendbar ist und weder auf
-    einem Fehler in der Beschaffenheit noch auf einem Versagen der Mittel der Datenverarbeitung beruht.
+    einem Fehler in der Beschaffenheit noch auf einem Versagen der Mittel der Datenverarbeitung beruht. `durchDatenverarbeitung`: Der Schaden ist durch den
+    Einsatz der automationsunterstützten Datenverarbeitung verursacht (sonst gilt Satz 3); dass er aus einem Fehler bei der Führung eines Registers oder
+    Archivs der Kammer stammt, ist vorausgesetzt und wird nicht geprüft. `fehlerOderVersagen`: Fehler in der Beschaffenheit oder Versagen der Mittel.
     * @key p140j/t1/satz1
     * @key p140j/t1/satz2
     * @key p140j/t1/satz3 -/
@@ -298,8 +330,8 @@ theorem no_p6_stichtage_zentraleregister :
     (angaben140i ⟨2025, 1, 14⟩ true true).isNone = true ∧
     (registrierungsPflicht140i ⟨2025, 1, 15⟩ true true true).isSome = true ∧
     (registrierungsPflicht140i ⟨2025, 1, 14⟩ true true true).isNone = true ∧
-    (zugang140i ⟨2025, 1, 15⟩ .arzt false).isSome = true ∧
-    (zugang140i ⟨2025, 1, 14⟩ .arzt false).isNone = true ∧
+    (zugang140i ⟨2025, 1, 15⟩ .krankenanstalt false).isSome = true ∧
+    (zugang140i ⟨2025, 1, 14⟩ .krankenanstalt false).isNone = true ∧
     (haftung140j ⟨2018, 5, 25⟩ true .ja false).isSome = true ∧
     (haftung140j ⟨2018, 5, 24⟩ true .ja false).isNone = true ∧
     (kundgemacht140k ⟨2018, 5, 25⟩ true true true .ja).isSome = true ∧
