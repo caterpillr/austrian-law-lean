@@ -1,0 +1,69 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000216",
+  "normen": [
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40016786",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40016788",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ],
+      "historisch": [
+        "LKT40009554"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40016790",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ],
+      "historisch": [
+        "LKT12004183"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LKT40016789",
+      "notiz": "nur im Kopf zitiert (Geltungsbeginn)",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SSchG",
+      "gesetzesnummer": "10000216",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40019673",
+      "notiz": "nur im Kopf zitiert (Novelle 51/2024)",
+      "dateien": [
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+      ]
+    }
+  ]
+}

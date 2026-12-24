@@ -1,0 +1,115 @@
+{
+ "ap": 0,
+ "titel": "Schischulgesetze Salzburg und Kärnten: Bewilligung",
+ "normen": [
+  {
+   "kurz": "SSchG",
+   "gesetzesnummer": "10001085",
+   "land": "Salzburg",
+   "art": "§",
+   "nummer": "6",
+   "dokumentnummer": "LSB40021500",
+   "dateien": [
+    "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+   ]
+  },
+  {
+   "kurz": "SSchG",
+   "gesetzesnummer": "10001085",
+   "land": "Salzburg",
+   "art": "§",
+   "nummer": "7",
+   "dokumentnummer": "LSB40019482",
+   "dateien": [
+    "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+   ]
+  },
+  {
+   "kurz": "SSchG",
+   "gesetzesnummer": "10001085",
+   "land": "Salzburg",
+   "art": "§",
+   "nummer": "8",
+   "dokumentnummer": "LSB40017780",
+   "dateien": [
+    "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+   ]
+  },
+  {
+   "kurz": "K-SSchG",
+   "gesetzesnummer": "10000216",
+   "land": "Kärnten",
+   "art": "§",
+   "nummer": "1",
+   "dokumentnummer": "LKT40016786",
+   "dateien": [
+    "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+   ]
+  },
+  {
+   "kurz": "K-SSchG",
+   "gesetzesnummer": "10000216",
+   "land": "Kärnten",
+   "art": "§",
+   "nummer": "3",
+   "dokumentnummer": "LKT40016788",
+   "dateien": [
+    "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+   ],
+   "historisch": [
+    "LKT40009554"
+   ]
+  },
+  {
+   "kurz": "K-SSchG",
+   "gesetzesnummer": "10000216",
+   "land": "Kärnten",
+   "art": "§",
+   "nummer": "4",
+   "dokumentnummer": "LKT40016790",
+   "dateien": [
+    "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+   ],
+   "historisch": [
+    "LKT12004183"
+   ]
+  },
+  {
+   "kurz": "K-SSchG",
+   "gesetzesnummer": "10000216",
+   "land": "Kärnten",
+   "art": "§",
+   "nummer": "3a",
+   "dokumentnummer": "LKT40016789",
+   "notiz": "nur im Kopf zitiert (Geltungsbeginn)",
+   "dateien": [
+    "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+   ]
+  },
+  {
+   "kurz": "K-SSchG",
+   "gesetzesnummer": "10000216",
+   "land": "Kärnten",
+   "art": "§",
+   "nummer": "21",
+   "dokumentnummer": "LKT40019673",
+   "notiz": "nur im Kopf zitiert (Novelle 51/2024)",
+   "dateien": [
+    "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+   ]
+  }
+ ],
+ "judikatur": [
+  {
+   "norm": "SSchG § 8",
+   "gericht": "Vwgh",
+   "dateien": [
+    "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+   ]
+  }
+ ],
+ "befund": "**Schischulbewilligung in Salzburg und Kärnten.** Ein feststehender Mangel ergibt die Versagung, auch wenn eine Wertung offen ist; in Salzburg wird die unbeschränkte Bewilligung in einer Gemeinde mit schon bestehenden Schulen nur zugelassen, solange die grobe Beeinträchtigung nicht zu erwarten ist.",
+ "commit": "Schischulgesetze Salzburg und Kärnten: Bewilligung formalisiert (SSchG §§ 6, 7, 8; K-SSchG §§ 1, 3, 4), Fragen",
+ "offen": "Vorarlberg nicht modelliert; Inkrafttretenssatz LGBl 51/2024 nicht im Text; Salzburg § 35 Übergangsbestimmungen nicht modelliert.",
+ "hinweise": "Nur Gesamtfassung und Paragraphenseiten vom RIS gelesen; keine Rechtsprechung zu Kärnten gefunden."
+}

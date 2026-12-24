@@ -1,0 +1,49 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001085",
+  "normen": [
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40021500",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40019482",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40017780",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SSchG § 8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    }
+  ]
+}
