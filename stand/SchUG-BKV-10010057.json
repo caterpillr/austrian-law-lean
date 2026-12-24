@@ -1,0 +1,55 @@
+{
+  "gesetzesnummer": "10010057",
+  "normen": [
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40136189",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40173235",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12126957",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40247618",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40282022",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    }
+  ]
+}

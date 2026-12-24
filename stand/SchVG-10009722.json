@@ -1,0 +1,65 @@
+{
+  "gesetzesnummer": "10009722",
+  "normen": [
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40197193",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12122931",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12122932",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40197177",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40197178",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    },
+    {
+      "kurz": "SchVG",
+      "gesetzesnummer": "10009722",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40204233",
+      "dateien": [
+        "AustrianLawLean/SchVG/Landesvertretung.lean"
+      ]
+    }
+  ]
+}
