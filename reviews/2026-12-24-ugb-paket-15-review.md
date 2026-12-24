@@ -213,3 +213,48 @@ RIS-Schreibfehler (nur genannt, Hamburger Regeln): Art. 1 Z 7 „Person der an O
 18. K4 Bedeutung von `tag` undokumentiert.
 
 Urteil: **nicht reif**.
+
+## Erledigung
+
+Jeden Befund am Normtext geprüft; alle tragen. `main` (mit Paket 14) ist eingemischt, die sieben Module bauten damit unverändert.
+
+1. § 656 Abs 2 Z 2: Art, Maß/Zahl/Gewicht und Wert sagen jetzt, ob sie den Inhalt betreffen; verpackt mit ‚Inhalt unbekannt‘ nimmt die Vermutung nur dafür weg, die Zahl der Packungen bleibt, unbekannter Bezug ist `offen` (`inhalt_unbekannt_656`). Beispiele und Wortlautfrage berichtigt.
+2. § 658 Abs 2: Ort (`ort658`) und Zeit (`zeit658`) getrennt; am Ort des Reiseendes gilt der Beginn der Löschung, ohne Entlöschung die Ankunft (`bezug_658_beispiele`).
+3. § 706 Z 4: Ohne feststehende gemeinsame Gefahr ist der Nothafen wegen Ausbesserung `offen` (`nothafenGrund`); fehlen Gefahr und Ausbesserung, bleibt es bei keiner großen Haverei.
+4. § 663 Abs 2 Z 4: neue Eingabe, ob die Klausel zwischen den Parteien der Chartepartie wirken soll; gegenüber dem Dritten nach Begebung gilt § 662 (`chartepartie_663a`).
+5. § 708: außerhalb der großen Haverei `nichtGeregelt` (eigener Ergebnistyp `Ansatz708`).
+6. § 706 Z 4 Satz 4: Grund in der Ausbesserung und vollendbare Zeit sind zwei Eingaben; bei unbekannter Zeit oder offenem Grund keine Zahl.
+7. § 706 Z 5 Satz 2: Belohnungen unter derselben Bedingung wie Heilung und Begräbnis; Kopf sagt ‚keine Höhe‘.
+8. § 669: `ruecktrittsrecht669` gibt `nein`, wenn feststehend kein Fall vorliegt; die Kette führt dann zu § 667 (`kette_669_667`).
+9. §§ 666, 667: Grund des Ausbleibens ist Eingabe, Vorrang als Satz (`vorrang_667_vor_666`); die Lesart ‚vor Antritt nichts‘ heißt `keinesNachLesart`.
+10. § 709: Taxe mit drei Werten (veranschlagt, nicht ausführbar, unbekannt); unbekannt gibt keine Zahl.
+11. § 657: vierter Wert `unbekannt` mit Ergebnis `offen`.
+12. Kopfsatz in allen 39 Seehandelsmodulen mit dem alten Satz ersetzt: selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w. In den 32 älteren Modulen ist nur dieser Satz (und der Vorrang, siehe 14) geändert; kein Ergebnis ändert sich, daher keine Zeile in CORRECTIONS.md.
+13. Satz zum Volltext von 6Ob295/98w berichtigt (§ 666 kommt als »Überfahrtsgeld (§ 666 HGB)« vor, ohne Auslegung).
+14. Hamburger Regeln mit BGBl. Nr. 836/1993 und Inkrafttreten 1. 8. 1994 (RIS, Art. 2 nachgelesen) in den Modulen zur Güterbeförderung.
+15. Das Entscheidungszitat steht in »…«; der Unionswortlaut bleibt in ‚…‘, weil das Zitat-Gate „…“ dort nicht prüfen kann.
+16. § 704: Die Lesart steht am Satz.
+17. § 486 als nicht gerechnet genannt.
+18. Docstrings zu `tag`: Welcher Tag gilt, sagt § 660 nicht.
+
+Außerdem: Sätze mit `_gdw` ohne Äquivalenz umbenannt (`ersatz_verlust_wert`, `ersatz_beschaedigung_wert`, `ausnahme_663_faelle`, `ausser_708_faelle`, `entgelt_666_667`); `vermutung_656_gdw` ist jetzt eine Äquivalenz. Doppeltes zu Paket 14: `betragCent` rechnet den Anteil mit `distanzfrachtCent`; die Berührungen mit §§ 621, 628, 645, 646 und 654 bleiben Eingaben, weil die dortigen Funktionen andere Fragen entscheiden.
+
+### Geänderte Signaturen (für Paket 16)
+
+- `Angabe656`: `art`, `masszahlGewicht`, `wert` haben das Argument `betrifftInhalt`; `inhaltVerpackterGueter` entfällt; neu `ausgenommenZ2`.
+- `Abweichung657`: neu `unbekannt`.
+- `Reiseverlauf658`: `bestimmungsortErreicht`, `nichtErreicht`, `schiffsverlust`; `bezug658 r entloescht`; neu `ort658`, `zeit658`.
+- `Ausnahmen663`: neues Feld `zwischenParteienDerChartepartie` (letztes); neu `ausnahmeZ4`.
+- `Ereignis.nichtRechtzeitigAnBord ohneZuWarten wegenKrankheitOderZufall`; `Geld.keines` heißt `keinesNachLesart`; neu `saeumig666`.
+- `Verteidigungsposten.belohnung` hat ein Argument wie `heilungUndBegraebnis`; neu `nothafenGrund`.
+- `anrechenbareAufenthaltstage a g grundInAusbesserung vollendbarInTagen : Option Nat`.
+- `ausserAnsatz` liefert `Ansatz708`.
+- `Position709.taxe : Taxe709`.
+
+### Mutation
+
+352 Mutanten, 293 gültig, 258 getötet, 35 überlebt, alle gleichwertig (32 vertauschte Argumente von `und`/`oder`, 3 Rundungsfälle). Einzelheiten im Paketbericht.
+
+### Offen
+
+Gate, Vollbau und Linkprüfung der Webseite.
