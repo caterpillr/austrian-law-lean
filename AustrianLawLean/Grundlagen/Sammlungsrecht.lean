@@ -77,7 +77,7 @@ def monatsfristRueckwaerts (beginn : Datum) (n : Nat) : Ende :=
     if beginn.tag = Datum.tageImMonat beginn.jahr beginn.monat then ⟨z.jahr, z.monat, Datum.tageImMonat z.jahr z.monat⟩ else z
   Ende.aus (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) z.toTag).frueh spaet.toTag
 
-/-- Grenzfälle: ein Werktag; ein rechnerischer Samstag (bis zum Freitag sicher); ein Beginn am Monatsletzten (bis zum
+/-- Grenzfälle: ein Werktag; ein rechnerischer Sonntag (bis zum Freitag sicher); ein Beginn am Monatsletzten (bis zum
     Monatsletzten des Zielmonats offen); am 24. Dezember und am Karfreitag als rechnerischem Tag offen. -/
 theorem monatsfristRueckwaerts_beispiele :
     monatsfristRueckwaerts ⟨2027, 6, 15⟩ 2 = .am (Datum.toTag ⟨2027, 4, 15⟩) ∧

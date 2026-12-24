@@ -250,9 +250,11 @@ def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
   abGeltungFrist (geltungsbeginn .antrag) beginn eingang ((monatsfristRueckwaerts beginn 2).rechtzeitig eingang.toTag)
 
 /-- Befund `tir_antrag_zwei_monate`: Beginn 15. 6. 2027: 15. 4. rechtzeitig, 16. 4. nicht. Beginn 29. 4. 2027: der rechnerische
-    Tag ist Sonntag, 28. 2.: Freitag, 26. 2., sicher, Samstag und Sonntag offen, Montag zu spät. -/
+    Tag ist Sonntag, 28. 2.: Freitag, 26. 2., sicher, Samstag und Sonntag offen, Montag zu spät. Sammlung am 29. 7. 2027 (rechnerisch Samstag, 29. 5.): an diesem Tag offen. -/
 theorem tir_antrag_zwei_monate :
     antragRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 4, 16⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 7, 29⟩ ⟨2027, 5, 28⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 7, 29⟩ ⟨2027, 5, 29⟩ = some .offen ∧
+    antragRechtzeitig ⟨2027, 7, 29⟩ ⟨2027, 5, 30⟩ = some .nein ∧
     antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 26⟩ = some .ja ∧
     antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 27⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 28⟩ = some .offen ∧
     antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 3, 1⟩ = some .nein ∧ antragRechtzeitig ⟨1977, 12, 15⟩ ⟨1977, 9, 30⟩ = none := by

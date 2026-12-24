@@ -212,9 +212,11 @@ def anzeigeRechtzeitig (beginn anzeige : Datum) : Option Wertung :=
 /-- Befund `sbg_anzeige_grenze_vierzehn`: Beginn Montag, 14. 6. 2027: der 14. Tag davor (31. 5., Montag) ist rechtzeitig, der
     13. nicht. Beginn Sonntag, 13. 6. 2027: der 14. Tag ist Sonntag, 30. 5.: Freitag, 28. 5., sicher, Samstag und Sonntag offen,
     Montag zu spät. Ist der 14. Tag Karfreitag (26. 3. 2027, Beginn 9. 4.) oder der 24. Dezember (Beginn 7. 1. 2027), ist auch an
-    ihm offen. -/
+    ihm offen, ebenso am Samstag (Beginn 12. 6.: 28. 5. sicher, 29. 5. offen, 30. 5. zu spät). -/
 theorem sbg_anzeige_grenze_vierzehn :
     anzeigeRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 5, 31⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 6, 1⟩ = some .nein ∧
+    anzeigeRechtzeitig ⟨2027, 6, 12⟩ ⟨2027, 5, 28⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 6, 12⟩ ⟨2027, 5, 29⟩ = some .offen ∧
+    anzeigeRechtzeitig ⟨2027, 6, 12⟩ ⟨2027, 5, 30⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 28⟩ = some .ja ∧
     anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 29⟩ = some .offen ∧ anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 30⟩ = some .offen ∧
     anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 31⟩ = some .nein ∧
