@@ -40,7 +40,8 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1, § 2 (Begriffe; die Ausnahme vom Begriff der Neuaufstellung in Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen), § 4 bis § 8, § 10 (Zustimmung des Grundstücksbesitzers, 15 m zu den Nachbarn), § 11, § 12, § 14 bis § 17a, § 19, § 20; die übrigen Vorschriften, etwa des Baurechts.
+§ 1, § 2 (Begriffe; die Ausnahme vom Begriff der Neuaufstellung in Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen), § 4 bis § 8, § 10 (Zustimmung des Grundstücksbesitzers, 15 m zu den Nachbarn), § 11, § 12, § 14 bis § 17a, § 19, § 20; die übrigen Vorschriften, etwa des Baurechts. Nicht modelliert ist auch § 9 Abs 1 Satz 2 (‚genügend weiter Abstand‘ der
+Wandervölker von besiedelten Hausbienenständen): Ob 600 m ihn immer erfüllen, ist nicht entschieden; `wanderHausRegel` prüft nur die Zahl.
 
 Keine Rechtsauskunft. Siehe README.
 -/

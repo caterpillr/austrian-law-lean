@@ -31,7 +31,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 ## Befunde
 
 * **Ein Abstand nach diesem Gesetz macht einen Stand nicht schon zulässig:** Nach VwGH 92/06/0062 bleiben die baurechtlichen Abstände daneben. Die Funktionen sagen nur, ob diese Vorschrift entgegensteht.
-* **Auf der Flugseite zählen 7 m, mit Flughindernis 5 m, sonst 2 m (`vbg_heim_hoechstens_sieben`):** Mehr als 7 m verlangt § 2 in keinem Fall.
+* **Auf der Flugseite zählen 7 m, mit Flughindernis 5 m, auf den übrigen Seiten 2 m (`vbg_heim_hoechstens_sieben`):** Mehr als 7 m verlangt § 2 in keinem Fall.
 * **Sensible Nachbarn bleiben bei 7 m (`vbg_sensibel_sieben`):** Auch mit Flughindernis und mit Zustimmung nach Abs 4, weil Abs 4 nur die Abstände aus Abs 1 und 2 nennt.
 * **Der Bestandsschutz des § 10 Abs 2 gilt nur Heimbienenständen (`vbg_bestand_nur_heim`):** Ein Wanderbienenstand fällt unter § 2, auch wenn er schon stand.
 * **400 m zum Heimbienenstand sind nur die Untergrenze (`vbg_wander_vierhundert_genuegt_nicht`):** Wer 400 m hält, aber die Bienenhaltung im Heimbienenstand beeinträchtigt, verfehlt § 3 Abs 1 Satz 1.

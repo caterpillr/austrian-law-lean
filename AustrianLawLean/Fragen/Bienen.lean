@@ -67,8 +67,9 @@ theorem frage_ktn_schule_zwanzig : genuegt (heimRegel ⟨.sensibel, false, false
 open AustrianLawLean.KtnBiWG.Bienenstand in
 /-- **Frage:** Kann ich in Kärnten gegenüber einem sonstigen Nachbarn auf 4 m gehen, wenn ein 2,5 m hohes Hindernis steht, aber
 offen ist, ob Belästigungen zu befürchten sind?
-**Antwort:** Offen. Die Verringerung nach Abs 2 setzt voraus, dass Belästigungen nicht zu befürchten sind. -/
-theorem frage_ktn_offen_belaestigung : heimRegel ⟨.sonst, true, false, false, .offen⟩ = .offen := by
+**Antwort:** Offen. Die Verringerung nach Abs 2 setzt voraus, dass Belästigungen nicht zu befürchten sind. Annahme: keine Zustimmung der
+Nachbarn (Abs 1 lit c). -/
+theorem frage_ktn_offen_belaestigung : genuegt (heimRegel ⟨.sonst, true, false, false, .offen⟩) 4 = none := by
   decide
 
 /-! ## Steiermark -/
