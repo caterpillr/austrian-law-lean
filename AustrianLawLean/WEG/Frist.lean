@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kalendertage und Monatsfristen im WEG (Hilfsmodul)
@@ -22,9 +23,10 @@ Vergleich liefert dasselbe, denn kein echter Tag liegt zwischen dem letzten Tag 
 ## Nicht modelliert
 
 * Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, endet die Frist erst am nächsten Werktag
-  (§ 903 ABGB; Art 5 des Fristenübereinkommens nennt auch den Samstag, siehe `Grundlagen/Fristende.lean`); die Funktionen
-  dieses Hilfsmoduls kennen keinen Kalender. Die Antragsfristen der §§ 24, 29 und 30 rechnet `WEG.Minderheit.antragsfristEnde`
-  mit Kalender.
+  (§ 903 ABGB; Art 5 des Fristenübereinkommens nennt auch den Samstag, siehe `Grundlagen/Fristende.lean`). Mit Kalender rechnet nur
+  `monatsfristEnde`; es steckt in den Antragsfristen der §§ 24, 29 und 30 (`WEG.Minderheit.antragsfristEnde`) und in der
+  Widerspruchsfrist des § 16 Abs 5 (`WEG.Aenderung.fiktion`). Die übrigen Funktionen dieses Hilfsmoduls (`innerhalb`, gebraucht
+  etwa bei § 36 Abs 4) kennen keinen Kalender.
 * Gültige Tage: Das Modell prüft nicht, ob ein Tag im Kalender existiert (31. April).
 
 Keine Rechtsauskunft. Siehe README.
@@ -58,6 +60,12 @@ abbrev monatslaenge (jahr monat : Nat) : Nat := Grundlagen.Datum.tageImMonat jah
 /-- Das tatsächliche Ende einer Frist von `n` Monaten: derselbe Tag im Monat, sonst der letzte Tag
     (`Grundlagen.Datum.plusMonate`). -/
 def Tag.fristende (t : Tag) (n : Nat) : Tag := Grundlagen.Datum.plusMonate t n
+
+/-- Das Ende einer Frist von `n` Monaten ab dem Tag `start` mit Kalender: rechnerisch `Tag.fristende`; fällt das auf einen
+    Samstag, Sonntag oder anerkannten Feiertag, rückt das Ende auf den nächsten Werktag (`Regel.zivilrecht`, § 903 ABGB,
+    Art 5 EuFrÜb). Am Karfreitag ist es bei offener Notifikation `offen`. -/
+def monatsfristEnde (k : Grundlagen.Fristende.Fristkalender) (start : Tag) (n : Nat) : Grundlagen.Fristende.Ende :=
+  Grundlagen.Fristende.Regel.zivilrecht.ende k (Grundlagen.Datum.toTag (start.fristende n))
 
 /-- Ein Monat ab 31. Jänner endet am 28. Februar (2028: am 29.); ab 15. März am 15. April. -/
 theorem fristende_beispiele :

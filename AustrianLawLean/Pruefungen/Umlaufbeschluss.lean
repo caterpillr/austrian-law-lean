@@ -14,12 +14,18 @@ an den Mangel knüpft:
 * Fehlt einem Wohnungseigentümer die Gelegenheit zur Äußerung, ist der Beschluss noch **nicht wirksam**
   (§ 24 Abs 1 Satz 2; OGH RS0108769: er kommt erst zustande, wenn auch dem letzten Miteigentümer die
   Gelegenheit geboten wurde) (`.nochNichtWirksam`).
-* Formelle Mängel, Gesetzwidrigkeit oder eine fehlende Mehrheit machen den Beschluss **anfechtbar**: Jeder
+* Formelle Mängel der Abstimmung, Gesetzwidrigkeit oder eine fehlende Mehrheit machen den Beschluss **anfechtbar**: Jeder
   Wohnungseigentümer kann binnen eines Monats ab Anschlag beantragen, dass die Rechtsunwirksamkeit
   gerichtlich festgestellt wird (§ 24 Abs 6) (`.anfechtbar`). Ob ein Formfehler den Beschluss tatsächlich
   unwirksam macht, hängt nach OGH RS0112201 von den Umständen des Einzelfalls ab; die Prüfung nennt nur die
   Mängel.
-* Fehlt der Anschlag, beginnt die Frist des Abs 6 nicht zu laufen (`anfechtungsfristEnde = none`).
+* **Fehler in der Bekanntmachung** (kein Hinweis auf die Maßgeblichkeit des Anschlags, Tag des Anschlags oder Fristende fehlen oder
+  sind falsch; § 24 Abs 5 Satz 4) sind **kein Anfechtungsgrund** und ändern die Frist nicht (OGH 5 Ob 20/16a: »die Rechtswirksamkeit des
+  Beschlusses ist davon entgegen der Ansicht der Antragsteller jedoch nicht berührt«; 5 Ob 183/24h, Rz 20, 35 und 37). Der Verwalter kann
+  allenfalls haften (5 Ob 183/24h, Rz 35). Die Prüfung führt sie getrennt (`bekanntmachungsfehler`).
+* Fehlt der Anschlag, beginnt die Frist des Abs 6 nicht zu laufen (`anfechtungsfristEnde = none`; nur der Anschlag löst sie aus,
+  OGH RS0130029, 5 Ob 183/24h Rz 20). Fehlt die Übersendung, läuft sie dennoch ab dem Anschlag (5 Ob 183/24h, Rz 34, nebenbei). Ob
+  eines der beiden den Beschluss anfechtbar macht, hat der OGH nicht entschieden; die Prüfung lässt das `offen` (`.kundmachungOffen`).
 * Das Ende der Frist, das die Bekanntmachung nennen muss, ist ein Monat ab dem Anschlag; fällt er auf einen
   Samstag, Sonntag oder Feiertag, rückt das Ende auf den nächsten Werktag (§ 903 ABGB, Art 5 EuFrÜb,
   `WEG.Minderheit.antragsfristEnde`; **Anwendung**). Ob es auch genügt, den unverschobenen Tag zu nennen, sagt § 24
@@ -68,6 +74,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
   `WEG.Verwaltung`).
 * OGH RS0108769, RS0112201, RS0130029 (Wortlaut in `WEG.Minderheit`).
 * **OGH RS0135296** (5 Ob 183/24h, 18.12.2024): »Die Anfechtungsfrist nach § 24 Abs 6 WEG 2002 wird auch dann (allein) durch das Datum des tatsächlichen Anschlags ausgelöst, wenn die auf dem Anschlag selbst enthaltene Information über den Tag des Anschlags unrichtig ist. Auf eine unrichtige Fristberechnung des Verwalters kommt es nicht an.« Ein falsch genanntes Ende (`.fristendeFehltOderFalsch`) verschiebt die Frist also nicht.
+* **OGH 5 Ob 20/16a** (14.6.2016): zur Übersendung mit Hinweis, Tag des Anschlags und Fristende siehe oben; Fehler in diesen Angaben »können Fragen allenfalls im Zusammenhang mit dem Fristenlauf aufwerfen«. Die Frage nach dem Fristenlauf ist seit 5 Ob 183/24h verneint.
 
 ## Nicht modelliert
 
@@ -85,7 +92,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Prüfung 8: Umlaufbeschluss der Eigentümergemeinschaft, § 24 WEG 2002 | `muster_umlaufbeschluss_zulaessig`, `gegenbeispiel_einer_vergessen`, `gegenbeispiel_mehrheit_fehlt`, `ohne_anschlag_keine_frist`
+-- Modultabelle: Prüfung 8: Umlaufbeschluss der Eigentümergemeinschaft, § 24 WEG 2002 | `muster_umlaufbeschluss_zulaessig`, `gegenbeispiel_einer_vergessen`, `gegenbeispiel_mehrheit_fehlt`, `ohne_anschlag_keine_frist`, `angaben_zur_frist_aendern_nichts`
 
 namespace AustrianLawLean.Pruefungen.Umlaufbeschluss
 
@@ -139,7 +146,7 @@ structure UmlaufEntwurf where
   fristendeGenannt : Option Tag
   deriving DecidableEq, Repr
 
-/-- Die einzelnen Mängel. -/
+/-- Die Anfechtungsgründe (§ 24 Abs 6: formelle Mängel, Gesetzwidrigkeit, fehlende Mehrheit). -/
 inductive Mangel where
   /-- § 24 Abs 4 Satz 4: keine Information über die Mehrheitsregeln. -/
   | keineInformationMehrheitsregeln
@@ -151,15 +158,23 @@ inductive Mangel where
   | stimmrechtMissachtet
   /-- § 24 Abs 4: Die erforderliche Mehrheit fehlt. -/
   | mehrheitFehlt
+  deriving DecidableEq, Repr
+
+/-- Die Kundmachung nach § 24 Abs 5 Satz 1 ist unvollständig. Ob das den Beschluss anfechtbar macht, ist nicht entschieden. -/
+inductive Kundmachungsluecke where
   /-- § 24 Abs 5 Satz 1: kein Anschlag im Haus. -/
   | keinAnschlag
   /-- § 24 Abs 5 Satz 1: keine Übersendung. -/
   | keineUebersendung
-  /-- § 24 Abs 5 Satz 4: kein Hinweis auf die Maßgeblichkeit des Anschlags. -/
+  deriving DecidableEq, Repr
+
+/-- Fehler in den Angaben des § 24 Abs 5 Satz 4: kein Anfechtungsgrund, ändern die Frist nicht (OGH 5 Ob 20/16a, 5 Ob 183/24h). -/
+inductive Bekanntmachungsfehler where
+  /-- Kein Hinweis auf die Maßgeblichkeit des Anschlags. -/
   | hinweisAnschlagFehlt
-  /-- § 24 Abs 5 Satz 4: Der Tag des Anschlags ist nicht genannt. -/
+  /-- Der Tag des Anschlags ist nicht genannt. -/
   | tagDesAnschlagsFehlt
-  /-- § 24 Abs 5 Satz 4: Das Ende der Frist ist nicht oder falsch genannt. -/
+  /-- Das Ende der Frist ist nicht oder falsch genannt. -/
   | fristendeFehltOderFalsch
   deriving DecidableEq, Repr
 
@@ -170,9 +185,13 @@ inductive Befund where
   /-- § 24 Abs 1 Satz 2: Nicht allen wurde Gelegenheit zur Äußerung gegeben; der Beschluss ist noch
       nicht wirksam. -/
   | nochNichtWirksam
-  /-- Es gibt Mängel; innerhalb eines Monats ab Anschlag kann jeder Wohnungseigentümer die gerichtliche
+  /-- Es gibt Anfechtungsgründe; innerhalb eines Monats ab Anschlag kann jeder Wohnungseigentümer die gerichtliche
       Feststellung der Rechtsunwirksamkeit beantragen (§ 24 Abs 6). -/
   | anfechtbar (maengel : List Mangel)
+  /-- Kein Anfechtungsgrund aus der Abstimmung, aber Anschlag oder Übersendung fehlen; ob das den Beschluss anfechtbar macht, ist offen. -/
+  | kundmachungOffen (luecken : List Kundmachungsluecke)
+  /-- Nur Fehler in den Angaben zur Frist: kein Anfechtungsgrund. -/
+  | nurBekanntmachungsfehler (fehler : List Bekanntmachungsfehler)
   /-- Kein feststehender Mangel; ob das genannte Ende der Frist genügt, ist offen (`fristendeRichtig`). -/
   | fristendeOffen
   deriving DecidableEq, Repr
@@ -198,27 +217,42 @@ def fristendeRichtig (e : UmlaufEntwurf) : Wertung :=
       else if Datum.toTag g = Datum.toTag (a.fristende 1) ∨ Datum.toTag g = ende.frueh ∨ Datum.toTag g = ende.spaet then .offen
       else .nein
 
-/-- Alle Mängel in der Reihenfolge der Stufen. -/
+/-- Alle Anfechtungsgründe in der Reihenfolge der Stufen. -/
 def maengel (e : UmlaufEntwurf) : List Mangel :=
   (if e.informationMehrheitsregeln then [] else [.keineInformationMehrheitsregeln]) ++
   (if e.hinweisSchweigenVerhindertNicht then [] else [.keinHinweisSchweigen]) ++
   (if e.vertretungen.all Vertretung.wirksam then [] else [.vertretungUnwirksam]) ++
   (if e.stimmrechtBeachtet then [] else [.stimmrechtMissachtet]) ++
-  (if Beschluss.beschlossen e.gesamt e.ja e.nein then [] else [.mehrheitFehlt]) ++
+  (if Beschluss.beschlossen e.gesamt e.ja e.nein then [] else [.mehrheitFehlt])
+
+/-- Fehlender Anschlag und fehlende Übersendung. -/
+def kundmachungsluecken (e : UmlaufEntwurf) : List Kundmachungsluecke :=
   (if e.anschlag.isSome then [] else [.keinAnschlag]) ++
-  (if e.uebersandt then [] else [.keineUebersendung]) ++
+  (if e.uebersandt then [] else [.keineUebersendung])
+
+/-- Fehler in den Angaben des Abs 5 Satz 4. Sie gehören zum übersendeten Beschluss: Ohne Übersendung wird keiner gemeldet, ohne
+    Anschlag gibt es weder einen Tag noch ein Ende zu nennen. -/
+def bekanntmachungsfehler (e : UmlaufEntwurf) : List Bekanntmachungsfehler :=
+  if !e.uebersandt then [] else
   (if e.hinweisAnschlagMassgeblich then [] else [.hinweisAnschlagFehlt]) ++
-  (if e.tagDesAnschlagsGenannt then [] else [.tagDesAnschlagsFehlt]) ++
+  (if e.tagDesAnschlagsGenannt || e.anschlag.isNone then [] else [.tagDesAnschlagsFehlt]) ++
   (match fristendeRichtig e with
    | .nein => [.fristendeFehltOderFalsch]
    | _ => [])
 
-/-- Die Prüfung: Ohne Gelegenheit für alle ist der Beschluss noch nicht wirksam; sonst entscheiden die
-    Mängel. -/
+/-- Die Prüfung: Ohne Gelegenheit für alle ist der Beschluss noch nicht wirksam; sonst entscheiden die Anfechtungsgründe; ohne solche
+    bleibt bei fehlendem Anschlag oder fehlender Übersendung offen, was folgt. Fehler in den Angaben zur Frist machen den Beschluss
+    nicht anfechtbar. -/
 def pruefe (e : UmlaufEntwurf) : Befund :=
   if !e.alleHabenGelegenheit then .nochNichtWirksam
   else match maengel e with
-    | [] => if fristendeRichtig e = .offen then .fristendeOffen else .ordnungsgemaess
+    | [] =>
+      match kundmachungsluecken e with
+      | [] =>
+        match bekanntmachungsfehler e with
+        | [] => if fristendeRichtig e = .offen then .fristendeOffen else .ordnungsgemaess
+        | f => .nurBekanntmachungsfehler f
+      | l => .kundmachungOffen l
     | m => .anfechtbar m
 
 /-- Ende der Frist des Abs 6, falls angeschlagen wurde; sonst beginnt die Frist nicht. -/
@@ -298,24 +332,24 @@ theorem gegenbeispiel_mehrheit_fehlt :
 /-- **Frage:** Gegenbeispiel 4 (nur per Post): Das Ergebnis wird allen Wohnungseigentümern übersandt, aber
     nicht im Haus angeschlagen. Ab wann läuft die Anfechtungsfrist?
     **Antwort:** Sie läuft nicht. Die Frist des § 24 Abs 6 WEG beginnt mit dem Anschlag nach Abs 5; ohne
-    Anschlag fehlt der Beginn (`anfechtungsfristEnde = none`), und der Beschluss weist den Mangel
-    `.keinAnschlag` auf. Die Übersendung allein setzt keine Frist in Gang. -/
+    Anschlag fehlt der Beginn (`anfechtungsfristEnde = none`). Die Übersendung allein setzt keine Frist in Gang. Ob der
+    fehlende Anschlag den Beschluss anfechtbar macht, hat der OGH nicht entschieden (`.kundmachungOffen`). -/
 theorem gegenbeispiel_nur_per_post :
     pruefe { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none }
-      = .anfechtbar [.keinAnschlag] ∧
+      = .kundmachungOffen [.keinAnschlag] ∧
     anfechtungsfristEnde { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none } = none := by
   decide +kernel
 
 /-- **Frage:** Gegenbeispiel 5 (Übersendung ohne Fristhinweis): Das übersendete Beschlussergebnis enthält
     keinen Hinweis, dass der Anschlag für den Fristbeginn maßgeblich ist, und nennt weder den Tag des
-    Anschlags noch das Fristende. Welche Mängel gibt es?
-    **Antwort:** Drei: `.hinweisAnschlagFehlt`, `.tagDesAnschlagsFehlt` und `.fristendeFehltOderFalsch`
-    (§ 24 Abs 5 Satz 4 WEG). Den Lauf der Frist ändert das nach OGH 5 Ob 183/24h (RS0135296) nicht: Sie
-    beginnt mit dem tatsächlichen Anschlag; eine unterlassene oder unrichtige Angabe des Tags des Anschlags ändert
-    den Fristenlauf nicht (Rn 37), auf eine unrichtige Fristberechnung des Verwalters kommt es nicht an. -/
+    Anschlags noch das Fristende. Ist der Beschluss deshalb anfechtbar?
+    **Antwort:** Nein. Das sind drei Fehler in der Bekanntmachung (§ 24 Abs 5 Satz 4 WEG), aber kein Anfechtungsgrund. Die
+    Frist läuft ab dem tatsächlichen Anschlag (OGH 5 Ob 20/16a; 5 Ob 183/24h, Rz 20 und 37). -/
 theorem gegenbeispiel_ohne_fristhinweis :
     pruefe { musterUmlaufbeschluss with hinweisAnschlagMassgeblich := false, tagDesAnschlagsGenannt := false, fristendeGenannt := none }
-      = .anfechtbar [.hinweisAnschlagFehlt, .tagDesAnschlagsFehlt, .fristendeFehltOderFalsch] := by
+      = .nurBekanntmachungsfehler [.hinweisAnschlagFehlt, .tagDesAnschlagsFehlt, .fristendeFehltOderFalsch] ∧
+    anfechtungsfristEnde { musterUmlaufbeschluss with hinweisAnschlagMassgeblich := false, tagDesAnschlagsGenannt := false, fristendeGenannt := none }
+      = anfechtungsfristEnde musterUmlaufbeschluss := by
   decide +kernel
 
 /-- **Frage:** Gegenbeispiel 6 (falsches Fristende): Bei Anschlag am 31. Jänner 2027 wird als Fristende der
@@ -323,16 +357,16 @@ theorem gegenbeispiel_ohne_fristhinweis :
     **Antwort:** Nein. Die Frist beträgt einen Monat ab Anschlag (§ 24 Abs 6 WEG). Bei Anschlag am 10. Februar
     endet sie am 10. März, bei Anschlag am 31. Jänner rechnerisch am 28. Februar 2027; das ist ein Sonntag, das
     Ende ist der Montag, 1. März (§ 903 ABGB, Art 5 EuFrÜb). Der 10. April, der 3. März und ein Datum, das es
-    nicht gibt, sind der Mangel `.fristendeFehltOderFalsch`; zum 28. Februar siehe `fristende_am_sonntag_offen`. -/
+    nicht gibt, sind der Fehler `.fristendeFehltOderFalsch` in der Bekanntmachung (kein Anfechtungsgrund); zum 28. Februar siehe `fristende_am_sonntag_offen`. -/
 theorem gegenbeispiel_falsches_fristende :
     pruefe { musterUmlaufbeschluss with fristendeGenannt := some ⟨2027, 4, 10⟩ }
-      = .anfechtbar [.fristendeFehltOderFalsch] ∧
+      = .nurBekanntmachungsfehler [.fristendeFehltOderFalsch] ∧
     pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 3, 3⟩ }
-      = .anfechtbar [.fristendeFehltOderFalsch] ∧
+      = .nurBekanntmachungsfehler [.fristendeFehltOderFalsch] ∧
     pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 3, 1⟩ }
       = .ordnungsgemaess ∧
     pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 2, 29⟩ }
-      = .anfechtbar [.fristendeFehltOderFalsch] := by
+      = .nurBekanntmachungsfehler [.fristendeFehltOderFalsch] := by
   decide +kernel
 
 /-- **Frage:** Am 31. Jänner 2027 wurde angeschlagen und in der Bekanntmachung steht „28. Februar 2027“ als Ende
@@ -386,6 +420,13 @@ theorem ohne_mehrheit_nie_ordnungsgemaess (e : UmlaufEntwurf)
   · simp
   · simp [maengel, h]
 
+/-- Die Angaben zur Frist im übersendeten Beschluss ändern weder die Anfechtungsgründe noch das Ende der Frist, gleich was sie
+    sagen (OGH 5 Ob 20/16a, 5 Ob 183/24h). -/
+theorem angaben_zur_frist_aendern_nichts (e : UmlaufEntwurf) (h t : Bool) (f : Option Tag) :
+    maengel { e with hinweisAnschlagMassgeblich := h, tagDesAnschlagsGenannt := t, fristendeGenannt := f } = maengel e ∧
+    anfechtungsfristEnde { e with hinweisAnschlagMassgeblich := h, tagDesAnschlagsGenannt := t, fristendeGenannt := f }
+      = anfechtungsfristEnde e := ⟨rfl, rfl⟩
+
 /-- Ohne Anschlag gibt es nie `.ordnungsgemaess` und keinen Beginn der Anfechtungsfrist. -/
 theorem ohne_anschlag_keine_frist (e : UmlaufEntwurf) (h : e.anschlag = none) :
     anfechtungsfristEnde e = none ∧ pruefe e ≠ .ordnungsgemaess := by
@@ -393,14 +434,21 @@ theorem ohne_anschlag_keine_frist (e : UmlaufEntwurf) (h : e.anschlag = none) :
   unfold pruefe
   split
   · simp
-  · simp [maengel, h]
+  · cases hm : maengel e with
+    | cons m ms => simp
+    | nil =>
+      have hl : kundmachungsluecken e = .keinAnschlag :: (if e.uebersandt then [] else [.keineUebersendung]) := by
+        simp [kundmachungsluecken, h]
+      simp [hl]
 
 /-- Das Muster hat in allen Stufen Spielraum: Jeder der Befunde kommt vor (`fristendeOffen` siehe
     `fristende_am_sonntag_offen`). -/
 theorem befunde_erreichbar :
     pruefe musterUmlaufbeschluss = .ordnungsgemaess ∧
     pruefe { musterUmlaufbeschluss with alleHabenGelegenheit := false } = .nochNichtWirksam ∧
-    pruefe { musterUmlaufbeschluss with uebersandt := false } = .anfechtbar [.keineUebersendung] := by
+    pruefe { musterUmlaufbeschluss with uebersandt := false } = .kundmachungOffen [.keineUebersendung] ∧
+    pruefe { musterUmlaufbeschluss with tagDesAnschlagsGenannt := false } = .nurBekanntmachungsfehler [.tagDesAnschlagsFehlt] ∧
+    pruefe { musterUmlaufbeschluss with ja := 300 } = .anfechtbar [.mehrheitFehlt] := by
   decide +kernel
 
 /-! ## Der Prüfbericht als Text
@@ -417,7 +465,7 @@ def endeText : Ende → String
   | .am t => tagText (Datum.ofTag t)
   | .offen f s => s!"{tagText (Datum.ofTag f)} oder {tagText (Datum.ofTag s)} (offen: Karfreitag)"
 
-/-- Beschreibung und Norm eines Mangels (alle in § 24 WEG 2002, NOR40240614). -/
+/-- Beschreibung und Norm eines Anfechtungsgrunds (alle in § 24 WEG 2002, NOR40240614). -/
 def mangelText : Mangel → String × String
   | .keineInformationMehrheitsregeln =>
       ("Der Vorschlag informiert nicht über die gesetzlichen Regelungen über die Stimmenmehrheit.", "§ 24 Abs 4 Satz 4 WEG")
@@ -430,29 +478,47 @@ def mangelText : Mangel → String × String
       ("Ein Stimmrechtsausschluss in eigener Sache wurde missachtet.", "§ 24 Abs 3 WEG")
   | .mehrheitFehlt =>
       ("Die erforderliche Mehrheit fehlt.", "§ 24 Abs 4 WEG")
-  | .keinAnschlag =>
-      ("Der Beschluss wurde nicht im Haus angeschlagen.", "§ 24 Abs 5 Satz 1 WEG")
-  | .keineUebersendung =>
-      ("Der Beschluss wurde nicht jedem Wohnungseigentümer schriftlich übersandt.", "§ 24 Abs 5 Satz 1 WEG")
-  | .hinweisAnschlagFehlt =>
-      ("Der übersendete Beschluss weist nicht darauf hin, dass der Anschlag für den Beginn der Anfechtungsfrist maßgeblich ist.",
-       "§ 24 Abs 5 Satz 4 WEG")
-  | .tagDesAnschlagsFehlt =>
-      ("Der übersendete Beschluss nennt den Tag des Anschlags nicht.", "§ 24 Abs 5 Satz 4 WEG")
-  | .fristendeFehltOderFalsch =>
-      ("Das Ende der Anfechtungsfrist ist nicht oder falsch genannt.", "§ 24 Abs 5 Satz 4 und Abs 6 WEG")
 
-/-- Ein Mangel als Block des Prüfberichts (Nummer `i`). -/
+/-- Beschreibung einer Lücke in der Kundmachung samt Folge für die Frist. -/
+def lueckeText : Kundmachungsluecke → String × String
+  | .keinAnschlag =>
+      ("Der Beschluss wurde nicht im Haus angeschlagen.",
+       "Die Monatsfrist des § 24 Abs 6 WEG beginnt nicht zu laufen (OGH RS0130029; 5 Ob 183/24h).")
+  | .keineUebersendung =>
+      ("Der Beschluss wurde nicht jedem Wohnungseigentümer schriftlich übersandt.",
+       "Die Frist läuft dennoch ab dem Anschlag (OGH 5 Ob 183/24h).")
+
+/-- Beschreibung eines Fehlers in der Bekanntmachung. -/
+def fehlerText : Bekanntmachungsfehler → String
+  | .hinweisAnschlagFehlt =>
+      "Der übersendete Beschluss weist nicht darauf hin, dass der Anschlag für den Beginn der Anfechtungsfrist maßgeblich ist."
+  | .tagDesAnschlagsFehlt => "Der übersendete Beschluss nennt den Tag des Anschlags nicht."
+  | .fristendeFehltOderFalsch => "Das Ende der Anfechtungsfrist ist nicht oder falsch genannt."
+
+/-- Ein Anfechtungsgrund als Block des Prüfberichts (Nummer `i`). -/
 def mangelBlock (i : Nat) (m : Mangel) : String :=
   let (text, norm) := mangelText m
-  let frist :=
-    if m == .keinAnschlag then "keine; ohne Anschlag beginnt die Frist des § 24 Abs 6 WEG nicht zu laufen"
-    else "ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)"
   String.intercalate "\n"
     [s!"[{i}] {text}",
      s!"    Norm:         {norm} (NOR40240614)",
      "    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).",
+     "    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)"]
+
+/-- Eine Lücke in der Kundmachung als Block (Nummer `i`). -/
+def lueckeBlock (i : Nat) (l : Kundmachungsluecke) : String :=
+  let (text, frist) := lueckeText l
+  String.intercalate "\n"
+    [s!"[{i}] {text}",
+     "    Norm:         § 24 Abs 5 Satz 1 WEG (NOR40240614)",
+     "    Rechtsfolge:  Ob der Beschluss deshalb anfechtbar ist, ist offen.",
      s!"    Frist:        {frist}"]
+
+/-- Ein Fehler in der Bekanntmachung als Block (Nummer `i`). -/
+def fehlerBlock (i : Nat) (f : Bekanntmachungsfehler) : String :=
+  String.intercalate "\n"
+    [s!"[{i}] {fehlerText f}",
+     "    Norm:         § 24 Abs 5 Satz 4 WEG (NOR40240614)",
+     "    Rechtsfolge:  Fehler in der Bekanntmachung, kein Anfechtungsgrund; die Frist ändert sich nicht (OGH 5 Ob 20/16a, 5 Ob 183/24h). Der Verwalter kann allenfalls haften."]
 
 /-- Der Prüfbericht für den Umlaufbeschluss `e` mit der Überschrift `titel`. -/
 def bericht (titel : String) (e : UmlaufEntwurf) : String :=
@@ -460,31 +526,39 @@ def bericht (titel : String) (e : UmlaufEntwurf) : String :=
     match e.anschlag, anfechtungsfristEnde e with
     | some a, some t => s!"Anschlag am {tagText a}; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): {endeText t}."
     | _, _ => "Kein Anschlag: Die Anfechtungsfrist des § 24 Abs 6 WEG beginnt nicht zu laufen."
-  let (ergebnis, ms) :=
+  let ergebnis :=
     match pruefe e with
-    | .ordnungsgemaess => ("kein Mangel; der Beschluss ist im Modell ordnungsgemäß", [])
+    | .ordnungsgemaess => "kein Mangel; der Beschluss ist im Modell ordnungsgemäß"
     | .nochNichtWirksam =>
-        ("Der Beschluss ist noch nicht wirksam: Nicht allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben (§ 24 Abs 1 Satz 2 WEG, OGH RS0108769)", [])
+        "Der Beschluss ist noch nicht wirksam: Nicht allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben (§ 24 Abs 1 Satz 2 WEG, OGH RS0108769)"
     | .fristendeOffen =>
-        ("kein feststehender Mangel; ob das genannte Ende der Anfechtungsfrist genügt, ist offen (§ 24 Abs 5 Satz 4 WEG)", [])
-    | .anfechtbar m => (s!"{m.length} {if m.length == 1 then "Mangel" else "Mängel"}; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG)", m)
+        "kein feststehender Mangel; ob das genannte Ende der Anfechtungsfrist genügt, ist offen (§ 24 Abs 5 Satz 4 WEG)"
+    | .kundmachungOffen _ => "Die Kundmachung ist unvollständig; ob der Beschluss deshalb anfechtbar ist, ist offen"
+    | .nurBekanntmachungsfehler _ => "Fehler in der Bekanntmachung; sie machen den Beschluss nicht anfechtbar"
+    | .anfechtbar m => s!"{m.length} {if m.length == 1 then "Anfechtungsgrund" else "Anfechtungsgründe"}; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG)"
+  let gelegenheit : Bool := decide (pruefe e ≠ .nochNichtWirksam)
+  let ms := if gelegenheit then maengel e else []
+  let ls := if gelegenheit then kundmachungsluecken e else []
+  let fs := if gelegenheit then bekanntmachungsfehler e else []
+  let bloecke :=
+    ms.map (fun m i => mangelBlock i m) ++ ls.map (fun l i => lueckeBlock i l) ++ fs.map (fun f i => fehlerBlock i f)
   let kopf :=
     [s!"PRÜFBERICHT: {titel}",
      s!"Anteile: {e.gesamt} insgesamt, {e.ja} Ja, {e.nein} Nein.",
      frist,
      s!"Ergebnis: {ergebnis}."]
   let hinweis :=
-    if !ms.isEmpty ∧ fristendeRichtig e = .offen then
+    if !bloecke.isEmpty ∧ e.uebersandt ∧ fristendeRichtig e = .offen then
       ["Offen ist außerdem, ob das genannte Ende der Anfechtungsfrist genügt (§ 24 Abs 5 Satz 4 WEG).", ""]
     else []
-  String.intercalate "\n" (kopf ++ [""] ++ hinweis ++ (ms.zipIdx.map fun (m, i) => mangelBlock (i + 1) m ++ "\n") ++
+  String.intercalate "\n" (kopf ++ [""] ++ hinweis ++ (bloecke.zipIdx.map fun (b, i) => b (i + 1) ++ "\n") ++
     ["Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet."])
 
 /-! ## Der erfundene Umlaufbeschluss mit Mängeln -/
 
 /-- **Der Entwurf mit Mängeln:** Der „knappe“ Vorschlag ohne beide Hinweise zu den Mehrheitsregeln, eine Vertretung ohne
-    schriftliche Vollmacht, nur 300 Ja gegen 100 Nein von 1000 Anteilen, kein Hinweis auf die Maßgeblichkeit des Anschlags
-    und ein um einen Tag zu spät genanntes Ende der Frist. -/
+    schriftliche Vollmacht, nur 300 Ja gegen 100 Nein von 1000 Anteilen, kein Hinweis auf die Maßgeblichkeit des Anschlags,
+    kein Tag des Anschlags und ein um einen Tag zu spät genanntes Ende der Frist. -/
 def beispielEntwurf : UmlaufEntwurf :=
   { musterUmlaufbeschluss with
       informationMehrheitsregeln := false
@@ -493,22 +567,25 @@ def beispielEntwurf : UmlaufEntwurf :=
       nein := 100
       vertretungen := [{ schriftlicheVollmacht := false }]
       hinweisAnschlagMassgeblich := false
+      tagDesAnschlagsGenannt := false
       fristendeGenannt := some ⟨2027, 3, 11⟩ }
 
-/-- Der Entwurf mit Mängeln hat genau diese sechs Mängel. -/
+/-- Der Entwurf mit Mängeln hat genau diese vier Anfechtungsgründe und drei Fehler in der Bekanntmachung. -/
 theorem beispiel_entwurf_maengel :
     pruefe beispielEntwurf =
-      .anfechtbar [.keineInformationMehrheitsregeln, .keinHinweisSchweigen, .vertretungUnwirksam, .mehrheitFehlt,
-        .hinweisAnschlagFehlt, .fristendeFehltOderFalsch] := by
+      .anfechtbar [.keineInformationMehrheitsregeln, .keinHinweisSchweigen, .vertretungUnwirksam, .mehrheitFehlt] ∧
+    bekanntmachungsfehler beispielEntwurf =
+      [.hinweisAnschlagFehlt, .tagDesAnschlagsFehlt, .fristendeFehltOderFalsch] := by
   decide +kernel
 
-/-- Ohne Anschlag ist das der einzige Mangel (`keinAnschlag`); mit Missachtung des Stimmrechtsausschlusses, ohne Übersendung
-    und ohne Nennung des Tags des Anschlags sind es diese drei Mängel. Mit `beispiel_entwurf_maengel` kommt jede Art von Mangel
-    in einem Bericht der Webseite vor. -/
+/-- Ohne Anschlag bleibt offen, ob der Beschluss anfechtbar ist; mit Missachtung des Stimmrechtsausschlusses und ohne Übersendung
+    ist der Stimmrechtsverstoß der Anfechtungsgrund. Mit `beispiel_entwurf_maengel` kommt jede Art von Befund in einem Bericht der
+    Webseite vor. -/
 theorem beispiel_uebrige_maengel :
-    pruefe { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none } = .anfechtbar [.keinAnschlag] ∧
-    pruefe { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false, tagDesAnschlagsGenannt := false } =
-      .anfechtbar [.stimmrechtMissachtet, .keineUebersendung, .tagDesAnschlagsFehlt] := by
+    pruefe { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none } = .kundmachungOffen [.keinAnschlag] ∧
+    pruefe { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false } =
+      .anfechtbar [.stimmrechtMissachtet] ∧
+    kundmachungsluecken { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false } = [.keineUebersendung] := by
   decide +kernel
 
 /-- Ein Tag mit ausgeschriebenem Monat, österreichisch „10. Februar 2027“ (der Bericht oben schreibt dagegen
@@ -638,8 +715,8 @@ def zusatzText (titel : String) (e : UmlaufEntwurf) : String :=
   { musterUmlaufbeschluss with alleHabenGelegenheit := false })
 #eval IO.println (bericht "Der Beschluss wurde nicht im Haus angeschlagen"
   { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none })
-#eval IO.println (bericht "Die übrigen Mängel: Stimmrecht, Übersendung und Tag des Anschlags"
-  { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false, tagDesAnschlagsGenannt := false })
+#eval IO.println (bericht "Die übrigen Fälle: Stimmrecht und Übersendung"
+  { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false })
 
 -- NUR SCHNAPPSCHUSS: Ab hier steht die Ausgabe nicht auf der Webseite (site/build.py schneidet sie ab), sie hält nur
 -- die Zweige von `formularText` im Schnappschuss fest.

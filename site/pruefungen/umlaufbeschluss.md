@@ -2,7 +2,7 @@
 Ist ein schriftlicher Beschluss der Wohnungseigentümer in Ordnung, und bis wann kann man ihn anfechten?
 
 <!-- ABSCHNITT gesetze -->
-Geprüft wird nach § 24 WEG 2002 und den OGH-Rechtssätzen RS0108769 und RS0112201. Konnte sich ein Wohnungseigentümer nicht äußern, ist der Beschluss noch nicht wirksam. Andere Mängel machen ihn anfechtbar, binnen eines Monats ab Anschlag. Endet der Monat an einem Samstag, Sonntag oder Feiertag, läuft die Frist bis zum nächsten Werktag (ob der Karfreitag mitzählt, ist offen).
+Geprüft wird nach § 24 WEG 2002 und den OGH-Rechtssätzen RS0108769 und RS0112201. Konnte sich ein Wohnungseigentümer nicht äußern, ist der Beschluss noch nicht wirksam. Fehlende Mehrheit, fehlende Hinweise im Vorschlag, eine unwirksame Vollmacht oder ein Stimmrechtsverstoß machen ihn anfechtbar, binnen eines Monats ab Anschlag. Fehler in den Angaben zur Frist (Hinweis, Tag des Anschlags, Ende) sind kein Anfechtungsgrund und verschieben die Frist nicht (OGH 5 Ob 20/16a, 5 Ob 183/24h). Ohne Anschlag läuft die Frist nicht. Ob fehlender Anschlag oder fehlende Zusendung den Beschluss anfechtbar machen, ist offen. Endet der Monat an einem Samstag, Sonntag oder Feiertag, läuft die Frist bis zum nächsten Werktag. Ob auch der Karfreitag die Frist verlängert, ist offen; verlassen Sie sich nicht darauf. Der Antrag muss bis dahin beim Gericht sein.
 
 <!-- ABSCHNITT formular_text -->
 Die Hausverwaltung der Mustergasse 12 (erfunden) schlägt eine höhere Rücklage vor und hängt das Ergebnis aus:
@@ -12,11 +12,12 @@ Geprüft wird dieser Wert (`UmlaufEntwurf`); der Text oben entsteht aus ihm (`fo
 kommt darin als Satz vor, und die Vertretungen werden so eingeteilt, wie `Vertretung.wirksam` sie unterscheidet (Sätze
 `Vertretung.art_wirksam` und `Vertretung.art_mem_alle`). Der Text ist so eine Ansicht desselben Werts. Der Wert hat Anteile, Stimmen,
 Vertretungen, Anschlag und die Angaben der Bekanntmachung. `beispielEntwurf` ist das Muster mit den Fehlern aus dem Text. Der Satz `beispiel_entwurf_maengel` hält
-die sechs Mängel fest.
+die Anfechtungsgründe und die Fehler in der Bekanntmachung fest.
 
 <!-- ABSCHNITT bericht_1 -->
-Sechs Mängel nach § 24 Abs 2, 4 und 5 WEG. Das Ende der Frist, das der Bericht ausrechnet (dritte Zeile), weicht von dem
-im Text des Beschlusses genannten ab; deshalb der sechste Mangel.
+Vier Anfechtungsgründe nach § 24 Abs 2 und 4 WEG und drei Fehler in der Bekanntmachung nach Abs 5. Das Ende der Frist, das der
+Bericht ausrechnet (dritte Zeile), weicht von dem im Text des Beschlusses genannten ab; das ist ein Fehler, aber kein
+Anfechtungsgrund.
 
 <!-- ABSCHNITT bericht_2 -->
 Das Musterdokument besteht die Prüfung; der Bericht nennt das Ende der Anfechtungsfrist.
@@ -27,13 +28,12 @@ Hat auch nur ein Wohnungseigentümer noch keine Gelegenheit zur Äußerung bekom
 dem Gesetzestext aus Abs 6 ergibt, bildet das Modell nicht ab.
 
 <!-- ABSCHNITT bericht_4 -->
-Ohne Anschlag im Haus gibt es kein Fristende: Die Frist des § 24 Abs 6 WEG beginnt nicht zu laufen (der Bericht sagt es in der
-dritten Zeile und beim Mangel).
+Ohne Anschlag im Haus gibt es kein Fristende: Die Frist des § 24 Abs 6 WEG beginnt nicht zu laufen. Ob der Beschluss
+deshalb anfechtbar ist, ist offen.
 
 <!-- ABSCHNITT bericht_5 -->
-Die übrigen drei Mängel des Prüfers: Ein Stimmrechtsausschluss in eigener Sache (§ 24 Abs 3 WEG) wurde
-missachtet, der Beschluss wurde nicht übersandt, und die Bekanntmachung nennt den Tag des Anschlags nicht (§ 24 Abs 5 WEG). Zusammen mit den Berichten oben kommt jede
-Art von Mangel einmal vor.
+Ein Stimmrechtsausschluss in eigener Sache (§ 24 Abs 3 WEG) wurde missachtet, und der Beschluss wurde nicht übersandt. Anfechtbar
+macht das der Stimmrechtsverstoß; ob die fehlende Übersendung dazu etwas tut, ist offen.
 
 <!-- ABSCHNITT nachwort -->
 ### Selbst ändern

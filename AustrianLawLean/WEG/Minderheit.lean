@@ -142,7 +142,9 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   mehrere durch ein familiäres oder wirtschaftliches Naheverhältnis verbundene Personen zusammen über die
   Mehrheit verfügen. `hatMehrheitAllein` rechnet nur die Anteile eines einzelnen.
 * Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetzgebung) und die Frage, ob ein Antrag bei einem unzuständigen Gericht
-  oder im Postlauf die Frist wahrt: `antragInFrist` nimmt als `heute` den Tag, an dem der Antrag bei Gericht einlangt.
+  die Frist wahrt. Der Postlauf wahrt sie nicht: Der Antrag muss innerhalb der Frist bei Gericht einlangen (OGH 5 Ob 183/24h,
+  Rz 19); `antragInFrist` nimmt als `heute` diesen Tag.
+* Anschläge vor dem 1. Juli 2002 (§ 56 Abs 9: § 13b Abs 4 WEG 1975) und die verfrühte Antragstellung; beides ist `offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -169,17 +171,22 @@ open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
     (RIS-Rechtssätze zur Norm nach Überschriften gesichtet, 24. Dezember 2026). Am Karfreitag ist das Ende bei offener
     Notifikation `offen`. Der Antragstag ist der Tag des Einlangens bei Gericht. -/
 def antragsfristEnde (k : Fristkalender) (start : Tag) (n : Nat) : Ende :=
-  Regel.zivilrecht.ende k (Datum.toTag (start.fristende n))
+  monatsfristEnde k start n
 
-/-- Ist ein Antrag am Tag `heute` in der Frist von `n` Monaten ab `start`? Vor dem Ereignis `nein` (wie `Frist.innerhalb`).
-    Für ein Ereignis vor dem Jahr 2000 `offen`: Die Tageszählung beginnt dort, und das WEG 2002 gilt erst seit 1. Juli 2002. -/
+/-- Ist ein Antrag am Tag `heute` in der Frist von `n` Monaten ab `start`? Zwei Fälle bleiben `offen`:
+    * Das Ereignis liegt vor dem 1. Juli 2002: Das WEG 2002 galt noch nicht. Für § 24 Abs 6 gilt nach § 56 Abs 9 für früher
+      bekannt gemachte Beschlüsse § 13b Abs 4 WEG 1975 weiter (nicht modelliert); für die §§ 29 und 30 sagt § 56 nichts Eigenes.
+    * Der Antrag wird vor dem Ereignis eingebracht (vor dem Anschlag, vor der Erkennbarkeit): Ob er als verfrüht abgewiesen
+      wird oder wirkt, sagt das Gesetz nicht; eine Entscheidung dazu wurde nicht gefunden (RIS-Volltextsuche, 24. Dezember 2026).
+      5 Ob 18/07v betrifft einen anderen Antrag (auf Feststellung der Rechtswirksamkeit vor der Bekanntmachung). -/
 def antragInFrist (start heute : Tag) (n : Nat) (k : Fristkalender) : Wertung :=
-  if start.jahr < 2000 then .offen
-  else if start.hoechstens heute then (antragsfristEnde k start n).rechtzeitig (Datum.toTag heute) else .nein
+  if !Tag.hoechstens ⟨2002, 7, 1⟩ start then .offen
+  else if start.hoechstens heute then (antragsfristEnde k start n).rechtzeitig (Datum.toTag heute) else .offen
 
-/-- Grenze der Tageszählung: Anschlag am 31. Dezember 1999 `offen`, am 1. Jänner 2000 wird gerechnet. -/
-example : antragInFrist ⟨1999, 12, 31⟩ ⟨2003, 1, 1⟩ 1 argKalender = .offen ∧
-    antragInFrist ⟨2000, 1, 1⟩ ⟨2003, 1, 1⟩ 1 argKalender = .nein := by decide +kernel
+/-- Grenze des Übergangsrechts: Anschlag am 30. Juni 2002 `offen`, am 1. Juli 2002 wird gerechnet (Ende 1. August). -/
+example : antragInFrist ⟨2002, 6, 30⟩ ⟨2002, 7, 15⟩ 1 argKalender = .offen ∧
+    antragInFrist ⟨2002, 7, 1⟩ ⟨2002, 8, 1⟩ 1 argKalender = .ja ∧
+    antragInFrist ⟨2002, 7, 1⟩ ⟨2002, 8, 2⟩ 1 argKalender = .nein := by decide +kernel
 
 /-- § 24 Abs 6: Ein Monat ab dem Anschlag des Beschlusses im Haus. `heute` ist der Tag des Antrags. -/
 def anfechtungInFrist (anschlag heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
@@ -190,12 +197,6 @@ def anfechtungInFrist (anschlag heute : Tag) (k : Fristkalender := argKalender) 
     ihrem Gegenstand (§ 25 Abs 2) sechs Monate. -/
 def fristMonateP29 (verstaendigt : Bool) : Nat := if verstaendigt then 3 else 6
 
-/-- Vergleich mit dem unverschobenen Monatstag der Frist des § 29 Abs 1, ohne Kalender: `true` heißt, der Antrag liegt
-    spätestens an diesem Tag; `false` heißt nicht, dass er zu spät ist (freie Tage). Die Antwort mit Kalender gibt
-    `aufhebungsantragRechtzeitig`. -/
-def aufhebungsantragInFrist (verstaendigt : Bool) (anschlag heute : Tag) : Bool :=
-  innerhalb anschlag heute (fristMonateP29 verstaendigt)
-
 /-- § 29 Abs 1: Ist der Antrag auf Aufhebung des Mehrheitsbeschlusses in der Frist (drei oder sechs Monate, mit
     Verschiebung über freie Tage)? -/
 def aufhebungsantragRechtzeitig (verstaendigt : Bool) (anschlag heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
@@ -205,13 +206,13 @@ def aufhebungsantragRechtzeitig (verstaendigt : Bool) (anschlag heute : Tag) (k 
 def antragGegenMehrheitseigentuemerInFrist (erkennbar heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
   antragInFrist erkennbar heute 3 k
 
-/-- Wer spätestens am rechnerischen Tag beantragt, ist in jedem Kalender in der Frist (Ereignis ab dem Jahr 2000): Die Verschiebung über freie Tage
-    verlängert sie nur. -/
+/-- Wer spätestens am rechnerischen Tag beantragt, ist in jedem Kalender in der Frist (Ereignis ab dem 1. Juli 2002, Antrag nicht
+    davor): Die Verschiebung über freie Tage verlängert sie nur. -/
 theorem antrag_bis_rechnerisch_rechtzeitig (start heute : Tag) (n : Nat) (k : Fristkalender)
-    (h2000 : 2000 ≤ start.jahr) (hv : start.hoechstens heute = true) (h : Datum.toTag heute ≤ Datum.toTag (start.fristende n)) :
+    (h2002 : Tag.hoechstens ⟨2002, 7, 1⟩ start = true) (hv : start.hoechstens heute = true) (h : Datum.toTag heute ≤ Datum.toTag (start.fristende n)) :
     antragInFrist start heute n k = .ja := by
-  have hj : ¬ start.jahr < 2000 := Nat.not_lt.mpr h2000
-  simp only [antragInFrist, hj, hv, ite_true, ite_false, antragsfristEnde]
+  simp only [antragInFrist, h2002, hv, Bool.not_true, Bool.false_eq_true, ite_true, ite_false, antragsfristEnde,
+    monatsfristEnde]
   exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
     (Nat.le_trans h (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
 
@@ -228,7 +229,7 @@ theorem monatsfrist_ab_anschlag :
     anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
     anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 15⟩ = .ja ∧
     anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 4, 16⟩ = .nein ∧
-    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .nein := by decide +kernel
+    anfechtungInFrist ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen := by decide +kernel
 
 /-- **Karfreitag:** Anschlag am 26. Februar 2027, rechnerisches Ende Karfreitag, 26. März. Bis dahin ist der Antrag in der
     Frist; am Dienstag nach Ostern, 30. März, ist es `offen`, solange die Notifikation des Karfreitags nicht geklärt ist; am
@@ -250,16 +251,31 @@ theorem zwei_fristen_zwei_wege :
 theorem frist_verlaengert_sich :
     aufhebungsantragRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 8, 2⟩ = .nein ∧
     aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 8, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
     aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧
     aufhebungsantragRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja := by decide +kernel
+
+/-- **Drei und sechs Monate, Ende an freien Tagen:** Ereignis am 31. Juli 2027; das rechnerische Ende 31. Oktober ist ein
+    Sonntag, der 1. November Allerheiligen, die Frist läuft bis Dienstag, 2. November (§§ 29 Abs 1 und 30 Abs 2). Sechs Monate ab
+    31. Jänner 2027 enden am Samstag, 31. Juli, also am Montag, 2. August. -/
+theorem lange_fristen_ueber_freie_tage :
+    aufhebungsantragRechtzeitig true ⟨2027, 7, 31⟩ ⟨2027, 11, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 7, 31⟩ ⟨2027, 11, 3⟩ = .nein ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 7, 31⟩ ⟨2027, 11, 2⟩ = .ja ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 7, 31⟩ ⟨2027, 11, 3⟩ = .nein ∧
+    antragGegenMehrheitseigentuemerInFrist ⟨2027, 7, 31⟩ ⟨2027, 7, 30⟩ = .offen ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 1, 31⟩ ⟨2027, 8, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig false ⟨2027, 1, 31⟩ ⟨2027, 8, 3⟩ = .nein := by decide +kernel
 
 /-- Die Frist für Verständigte endet nie später als die für Nichtverständigte: Wer verständigt in der Frist ist, wäre es
     auch unverständigt (für gültige Tage ab 2000, in jedem Kalender). -/
 theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.gueltig = true) (h2000 : 2000 ≤ a.jahr)
     (hja : aufhebungsantragRechtzeitig true a h k = .ja) : aufhebungsantragRechtzeitig false a h k = .ja := by
   unfold aufhebungsantragRechtzeitig antragInFrist at hja ⊢
-  have hj : ¬ a.jahr < 2000 := Nat.not_lt.mpr h2000
-  simp only [hj, ite_false] at hja ⊢
+  cases h02 : Tag.hoechstens ⟨2002, 7, 1⟩ a with
+  | false => simp [h02] at hja
+  | true =>
+  simp only [h02, Bool.not_true, Bool.false_eq_true, ite_false] at hja ⊢
   cases hv : a.hoechstens h with
   | false => simp [hv] at hja
   | true =>
