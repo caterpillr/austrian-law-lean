@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
@@ -36,24 +37,26 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 33 (0 Treffer), § 
 * **Stichtag (`stichtag_neun_monate_ag33`):** Die Eröffnungsbilanz steht auf den Tag der Errichtung. Nur wenn ein Unternehmen als Sacheinlage kommt, darf sie auf dessen Stichtag stehen, wenn dieser höchstens neun Monate vor der Errichtung liegt.
 * **Ein Aktionär (`einpersonen_beide_richtungen_ag35`):** Gehören nach der Eintragung alle Aktien, die nicht die Gesellschaft selbst hält, einem Aktionär, meldet er es dem Vorstand. Kommt ein weiterer dazu, unterrichtet er den Vorstand und dieser lässt den Vermerk löschen.
 
-**Annahmen:** (1) Der Vorstand erfüllt die Aufgaben selbst. (2) Ob der Vorstand unverzüglich gehandelt hat, ist eine Wertung. (3) Die Frist von drei Monaten läuft ab der Eintragung; ein freies Ende rückt nach Art 5 EuFrÜb (Voreinstellung des Zivilrechts).
+**Annahmen:** (1) Der Vorstand erfüllt die Aufgaben selbst. (2) Die Frist von drei Monaten läuft ab der Eintragung; ein freies Ende rückt nach Art 5 EuFrÜb (Voreinstellung des Zivilrechts).
 
 ## Nicht modelliert
 
 * Der Inhalt der Eröffnungsbilanz (Vorschriften über den Jahresabschluss) und die Prüfung durch die Gründungsprüfer im Einzelnen (§ 25 Abs 2 bis 5).
 * Was das Gericht sonst veröffentlicht (allgemeine unternehmensrechtliche Vorschriften).
+* @nicht-modelliert p35/abs2/satz2: Die Anmeldung durch den Vorstand folgt aus der Mitteilung ohne weitere Voraussetzung; ob sie ‚unverzüglich‘ erfolgt, ist nicht gerechnet.
 * @nicht-modelliert p33/abs3/satz4: Verweis auf die Vorschriften für den Jahresabschluss.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 35 AktG | `eroeffnungsbilanz_nur_mit_sacheinlagen_ag33`, `stichtag_neun_monate_ag33`, `einpersonen_beide_richtungen_ag35`
+-- Modultabelle: §§ 33, 35 AktG | `eroeffnungsbilanz_nur_mit_sacheinlagen_ag33`, `stichtag_neun_monate_ag33`, `stichtag_monatsende_ag33`, `einpersonen_beide_richtungen_ag35`
 
 namespace AustrianLawLean.AktG.Eintragungsfolgen33
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel)
+open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- Erster Tag, für den § 33 in der gelesenen Fassung gerechnet wird. -/
@@ -110,7 +113,7 @@ def stichtagZulaessig33 (tag errichtung stichtag : Datum) (bilanzstichtag : Opti
      else match bilanzstichtag with
        | none => .ausgeschlossen
        | some b =>
-         if stichtag = b ∧ Datum.le errichtung (Datum.plusMonate b 9) then .besteht else .ausgeschlossen)
+         if stichtag = b ∧ Datum.le (monateZurueck errichtung 9) b then .besteht else .ausgeschlossen)
 
 /-- Die Schritte nach der Aufstellung (§ 33 Abs 3 Satz 1 und 2). -/
 inductive Schritt33 where
@@ -169,12 +172,6 @@ def mitteilungspflicht35 (tag : Datum) (eingetragen : Bool) (aktien eigene seine
   else gelesen ab35 tag
     (if eingetragen ∧ 0 < seine ∧ seine + eigene = aktien then .besteht else .nichtGeregelt)
 
-/-- **§ 35 Abs 2 Satz 2:** Muss der Vorstand die Angaben zum Firmenbuch anmelden? Ja, wenn sie ihm mitgeteilt sind; das
-    ‚unverzüglich‘ ist nicht gerechnet. Ohne Mitteilung sagt der Satz nichts.
-    @key 10002070/p35/abs2/satz2 -/
-def anmeldungDurchVorstand35 (tag : Datum) (angabenMitgeteilt : Bool) : Option Ausgang :=
-  gelesen ab35 tag (if angabenMitgeteilt then .besteht else .nichtGeregelt)
-
 /-- Unterrichtung des Vorstands. -/
 def unterrichtungspflicht35 (tag : Datum) (alsEinpersonenEingetragen weiterePersonErwirbt : Bool) : Option Ausgang :=
   gelesen ab35 tag (if alsEinpersonenEingetragen ∧ weiterePersonErwirbt then .besteht else .nichtGeregelt)
@@ -223,6 +220,12 @@ theorem stichtag_neun_monate_ag33 :
     stichtagZulaessig33 ⟨2011, 8, 1⟩ ⟨2011, 1, 1⟩ ⟨2011, 1, 1⟩ none = some .besteht := by
   decide
 
+/-- Neun Monate vor dem 30. November 2026 ist der 28. Februar 2026 (Monatsende); der 27. Februar liegt davor. -/
+theorem stichtag_monatsende_ag33 :
+    stichtagZulaessig33 ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ ⟨2026, 2, 28⟩ (some ⟨2026, 2, 28⟩) = some .besteht ∧
+    stichtagZulaessig33 ⟨2026, 12, 1⟩ ⟨2026, 11, 30⟩ ⟨2026, 2, 27⟩ (some ⟨2026, 2, 27⟩) = some .ausgeschlossen := by
+  decide
+
 /-- Die Veröffentlichung binnen drei Monaten: Eintragung am 2. März 2026, Ende am 2. Juni 2026 (Dienstag). Fällt das Ende
     auf einen Samstag (Eintragung am 6. März, Ende am 6. Juni), gilt nach der Regel des Zivilrechts der Montag. -/
 theorem bilanzfrist_beispiele_ag33 :
@@ -260,16 +263,13 @@ theorem einpersonen_beide_richtungen_ag35 :
   decide
 
 /-- Bei einer Alleingründung werden Umstand und Name angemeldet, Geburtsdatum oder Nummer nur, wenn es sie gibt; bei zwei
-    Gründern nichts nach Abs 1. Die Anmeldung durch den Vorstand folgt der Mitteilung. -/
+    Gründern nichts nach Abs 1. -/
 theorem anmeldung_alleingesellschafter_ag35 :
     angabenBeiAnmeldung35 ⟨2026, 1, 1⟩ 1 true =
       some [.alleinaktionaerUmstand, .name, .geburtsdatumOderFirmenbuchnummer] ∧
     angabenBeiAnmeldung35 ⟨2026, 1, 1⟩ 1 false = some [.alleinaktionaerUmstand, .name] ∧
     angabenBeiAnmeldung35 ⟨2026, 1, 1⟩ 2 true = some [] ∧
-    angabenBeiAnmeldung35 ⟨2026, 1, 1⟩ 0 true = none ∧
-    anmeldungDurchVorstand35 ⟨2026, 1, 1⟩ true = some .besteht ∧
-    anmeldungDurchVorstand35 ⟨2026, 1, 1⟩ false = some .nichtGeregelt ∧
-    anmeldungDurchVorstand35 ⟨2009, 7, 31⟩ true = none := by
+    angabenBeiAnmeldung35 ⟨2026, 1, 1⟩ 0 true = none := by
   decide
 
 /-- Jede Funktion antwortet ab dem ersten Tag ihrer Fassung und nicht am Vortag. -/
@@ -284,8 +284,6 @@ theorem geltungstage_ag33 :
     angabenBeiAnmeldung35 ⟨2009, 7, 31⟩ 1 true = none ∧
     (mitteilungspflicht35 ⟨2009, 8, 1⟩ true 100 99 1).isSome = true ∧
     mitteilungspflicht35 ⟨2009, 7, 31⟩ true 100 99 1 = none ∧
-    (anmeldungDurchVorstand35 ⟨2009, 8, 1⟩ true).isSome = true ∧
-    anmeldungDurchVorstand35 ⟨2009, 7, 31⟩ true = none ∧
     (unterrichtungspflicht35 ⟨2009, 8, 1⟩ true true).isSome = true ∧
     unterrichtungspflicht35 ⟨2009, 7, 31⟩ true true = none := by
   decide +kernel

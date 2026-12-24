@@ -192,6 +192,19 @@
       "kurz": "AktG",
       "gesetzesnummer": "10002070",
       "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40109300",
+      "hash": "sha256:b53e5dfd81be043fdc9b9f5e8b7b9d3fb7659ce50727ba7ed20ff0e0fcd6fbf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Einzahlung57.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
       "nummer": "220",
       "dokumentnummer": "NOR40070163",
       "hash": "sha256:12b49fd26c18238b30f6a06adfa36d3e6e6ad89bce08b7c1658fa71bad911b47",
@@ -343,7 +356,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/AktG/ErwerbEigenerAktien65.lean",
         "AustrianLawLean/GmbHG/Teilung79.lean"
+      ],
+      "historisch": [
+        "NOR40109196"
       ]
     },
     {

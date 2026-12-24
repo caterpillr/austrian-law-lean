@@ -47,11 +47,6 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 39 (0 Treffer), § 
   Ein-Aktionärs-Gesellschaft auf den vollen Wert, keine Haftung gegenüber dem Sacheinleger. Nicht gerechnet.
 * § 44, OGH **RS0128186** (`ECLI:AT:OGH0002:2012:RS0128186`, 1Ob35/12x): »§ 275 Abs 5 UGB gilt auch gegenüber
   geschädigten Dritten.« Einordnung: Dritthaftung des Prüfers; nicht gerechnet.
-* § 42, OGH **RS0123693** (`ECLI:AT:OGH0002:2008:RS0123693`, 1Ob128/07s) und **RS0120539** (`ECLI:AT:OGH0002:2006:RS0120539`,
-  6Ob39/06p): beide zur Sacheinlageprüfung bei der Kapitalerhöhung (§ 150 AktG): kein Anspruch der solventen
-  Ein-Aktionärs-Gesellschaft auf den vollen Wert, keine Haftung gegenüber dem Sacheinleger. Nicht gerechnet.
-* § 44, OGH **RS0128186** (`ECLI:AT:OGH0002:2012:RS0128186`, 1Ob35/12x): »§ 275 Abs 5 UGB gilt auch gegenüber
-  geschädigten Dritten.« Einordnung: Dritthaftung des Prüfers; nicht gerechnet.
 * § 44, OGH **RS0128185** (`ECLI:AT:OGH0002:2012:RS0128185`, 10Ob88/11f): »In gleicher Weise wie die (objektiven, von der Kenntnis des Schadens und Schädigers unabhängigen) Fristen gemäß § 275 Abs 5 UGB und § 44 AktG (die nicht nur die kurze, sondern auch die lange Frist des § 1489 ABGB verdrängen) analog auf die Dritthaftung eines Abschluss- oder Gründungs-(Sacheinlagen‑)prüfers anzuwenden sind, ist auch die Präklusivfrist des § 11 Abs 7 KMG (hier: in der Fassung vor der KMG-Novelle 2005, BGBl I 2005/78) für die Verfristung der besonderen Haftung des Prospektkontrollors nach allgemeinen Grundsätzen des Zivilrechts maßgebend.« Einordnung: stützt, dass die Frist des § 44 von der Kenntnis unabhängig ist; die Analogie auf die Prospektkontrolle ist nicht gerechnet.
 * § 44, OGH **RS0049330** (`ECLI:AT:OGH0002:1994:RS0049330`, 8Ob629/93), zur Bankbestätigung nach § 29 AktG: »In beiden Fällen verjähren die Ansprüche gegen die Bank in fünf Jahren ab Eintragung der Gesellschaft bzw ab Eintragung der Kapitalerhöhung.« Einordnung: Ansprüche gegen die Bank sind nicht Gegenstand der §§ 39 bis 42; nicht gerechnet.
 
@@ -59,6 +54,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 39 (0 Treffer), § 
 
 **Wortlautfragen (§ 43 und § 47):**
 
+* **Ungeeignete Stelle beim Organ (§ 41):** Der zweite Halbsatz macht Vorstand und Aufsichtsrat für die Eignung der Einzahlungsstelle verantwortlich, ohne Sorgfaltsverstoß oder Schaden zu nennen. `organHaftung41` rechnet die Haftung allein aus der Ungeeignetheit; man kann auch beides dazulesen.
 * Ob die fünfjährige Sperre und die Verjährung bei der Nachgründung ab der Eintragung der Gesellschaft oder ab dem Nachgründungsvorgang laufen, sagt § 47 mit ‚gelten die §§ 39, 40, 42 bis 44‘ nicht. Die Funktionen nehmen den Beginn als Eingabe.
 
 ## Befunde
@@ -68,7 +64,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 39 (0 Treffer), § 
 * **Verzicht und Vergleich (`verzicht_sperre_ag43`):** Fünf Jahre seit der Eintragung, Zustimmung der Hauptversammlung und kein Widerspruch von 20 Prozent des Grundkapitals. Nur die Zeit fällt weg, wenn der Ersatzpflichtige zahlungsunfähig oder überschuldet ist und sich deshalb mit den Gläubigern vergleicht.
 * **Verjährung ab Eintragung (`verjaehrung_ab_eintragung_ag44`):** Die Ansprüche verjähren fünf Jahre nach der Eintragung, auch wenn die Gesellschaft von Schaden und Schädiger nichts weiß.
 
-**Annahmen:** (1) Beträge in Cent. (2) ‚Kannte‘, ‚kennen mußte‘, ‚vorsätzlich‘, ‚grob fahrlässig‘, ‚unrichtig‘ und ‚Sorgfalt außer acht‘ sind Wertungen. (3) Ein freies Ende der Verjährungsfrist rückt nach Art 5 EuFrÜb (Klage ist eine Handlung). (4) ‚Erst nach fünf Jahren‘ meint Tage nach dem fünften Jahrestag.
+**Annahmen:** (1) Beträge in Cent. (2) ‚Kannte‘, ‚kennen mußte‘, ‚vorsätzlich‘, ‚grob fahrlässig‘, ‚unrichtig‘ und ‚Sorgfalt außer acht‘ sind Wertungen. (3) Ein freies Ende der Verjährungsfrist rückt nach Art 5 EuFrÜb (Klage ist eine Handlung). (4) ‚Erst nach fünf Jahren‘ meint Tage nach dem fünften Jahrestag. (5) Die ungeeignete Einzahlungsstelle genügt bei Vorstand und Aufsichtsrat ohne Sorgfaltsverstoß und Schaden (§ 41, Lesart).
 
 ## Nicht modelliert
 
@@ -77,11 +73,12 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: § 39 (0 Treffer), § 
 * Aus § 275 Abs 1 bis 4 UGB die Verschwiegenheit und das Verwertungsverbot. Dass die Ersatzpflicht vertraglich weder
   ausgeschlossen noch beschränkt werden kann (Abs 4), steht im Modul zum UGB (`haftungsvereinbarungWirksam`).
 * Wer Gründer, Vorstand oder Aufsichtsrat ist.
+* @nicht-modelliert p47/t1/satz2: Der Sorgfaltsmaßstab des Geschäftsleiters statt des Geschäftsmanns ändert nur, wie die Wertung ‚musste kennen‘ zu beurteilen ist; er steht bei `Wissen39`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 39, 40, 41, 42, 43, 44, 47 AktG, OGH RS0135426, RS0135503, RS0128185, RS0049330 | `verschulden_je_person_ag39`, `ausfall_ohne_befreiung_ag39`, `verzicht_sperre_ag43`, `verjaehrung_ab_eintragung_ag44`
+-- Modultabelle: §§ 39, 40, 41, 42, 43, 44, 47 AktG, OGH RS0135426, RS0135503, RS0123693, RS0120539, RS0128186, RS0128185, RS0049330 | `verschulden_je_person_ag39`, `ausfall_ohne_befreiung_ag39`, `verzicht_sperre_ag43`, `verjaehrung_ab_eintragung_ag44`
 
 namespace AustrianLawLean.AktG.Gruendungshaftung39
 
@@ -145,11 +142,16 @@ def schaedigungHaftung39 (tag : Datum) (vonGruendernVorsaetzlichOderGrobGeschaed
   gelesen ab39 tag
     (haftung (Wertung.und vonGruendernVorsaetzlichOderGrobGeschaedigt (Wertung.nicht (befreit39 w))))
 
-/-- **§ 39 Abs 1 Satz 2:** Was schuldet ein nach Abs 1 haftender Gründer in Geld: die fehlenden Einzahlungen und die
-    nicht als Gründungsaufwand aufgenommene Vergütung, ‚unbeschadet‘ des sonst entstehenden Schadens (also zusätzlich).
+/-- **§ 39 Abs 1 Satz 2 und Abs 3:** Was schuldet ein nach Abs 1 haftender Gründer in Geld: die fehlenden Einzahlungen und
+    die nicht als Gründungsaufwand aufgenommene Vergütung, ‚unbeschadet‘ des sonst entstehenden Schadens (also zusätzlich).
+    Wer befreit ist, schuldet `0`. `none`: offen oder kein Haftungsgrund.
     @key 10002070/p39/abs1/satz2 -/
-def gruenderSchuld39 (tag : Datum) (fehlendeEinzahlungen verdeckteVerguetung sonstigerSchaden : Nat) : Option Nat :=
-  gelesen ab39 tag (fehlendeEinzahlungen + verdeckteVerguetung + sonstigerSchaden)
+def gruenderSchuld39 (tag : Datum) (angaben stelle : Wertung) (w : Wissen39)
+    (fehlendeEinzahlungen verdeckteVerguetung sonstigerSchaden : Nat) : Option Nat :=
+  match angabenHaftung39 tag angaben stelle w with
+  | some .besteht => some (fehlendeEinzahlungen + verdeckteVerguetung + sonstigerSchaden)
+  | some _ => if befreit39 w = .ja then some 0 else none
+  | none => none
 
 /-- **§ 39 Abs 4:** Haftet ein Gründer für den Ausfall durch die Zahlungsunfähigkeit eines Aktionärs? Nur wenn er die
     Beteiligung dieses Aktionärs in Kenntnis seiner Zahlungsunfähigkeit angenommen hat. Die Befreiung des Abs 3 gilt
@@ -159,14 +161,37 @@ def ausfallHaftung39 (tag : Datum) (ausfallDurchZahlungsunfaehigkeit : Wertung) 
     Option Ausgang :=
   gelesen ab39 tag (haftung (Wertung.und ausfallDurchZahlungsunfaehigkeit beteiligungInKenntnisAngenommen))
 
+/-- Der Fall, in dem die Gründer nach § 39 haften. -/
+inductive Haftungsfall39 where
+  /-- Abs 1: unrichtige Angaben oder ungeeignete Einzahlungsstelle. -/
+  | angaben (angaben stelle : Wertung)
+  /-- Abs 2: Schädigung durch Einlagen, Sachübernahmen oder Gründungsaufwand. -/
+  | schaedigung (vonGruendernVorsaetzlichOderGrobGeschaedigt : Wertung)
+  /-- Abs 4: Ausfall durch Zahlungsunfähigkeit, Beteiligung in Kenntnis angenommen. -/
+  | ausfall (ausfallDurchZahlungsunfaehigkeit beteiligungInKenntnisAngenommen : Wertung)
+  deriving DecidableEq
+
 /-- **§ 39 Abs 5:** Wer haftet ‚in gleicher Weise‘ neben den Gründern? Die Person, für deren Rechnung ein Gründer Aktien
-    übernommen hat. Sie ist befreit, wenn weder sie noch der für sie handelnde Gründer wusste oder wissen musste.
+    übernommen hat, in jedem Fall des § 39. Ihr wird das Wissen und Wissenmüssen des für sie handelnden Gründers
+    zugerechnet; für den Ausfall (Abs 4) gibt es keine Befreiung.
     @key 10002070/p39/abs5/satz1
     @key 10002070/p39/abs5/satz2 -/
-def hintermannHaftung39 (tag : Datum) (fuerSeineRechnungUebernommen : Bool) (angaben stelle : Wertung)
+def hintermannHaftung39 (tag : Datum) (fuerSeineRechnungUebernommen : Bool) (fall : Haftungsfall39)
     (eigenes gruender : Wissen39) : Option Ausgang :=
   if !fuerSeineRechnungUebernommen then gelesen ab39 tag .nichtGeregelt
-  else angabenHaftung39 tag angaben stelle (wissenHintermann39 eigenes gruender)
+  else match fall with
+    | .angaben a s => angabenHaftung39 tag a s (wissenHintermann39 eigenes gruender)
+    | .schaedigung g => schaedigungHaftung39 tag g (wissenHintermann39 eigenes gruender)
+    | .ausfall a k => ausfallHaftung39 tag a k
+
+/-- **§ 39 Abs 5 mit Abs 1 Satz 2:** Was schuldet die Person, für deren Rechnung übernommen wurde, in Geld? Wie der Gründer,
+    mit dem zugerechneten Wissen; ohne Übernahme für ihre Rechnung nichts nach dieser Bestimmung (`none`).
+    @key 10002070/p39/abs5/satz1 -/
+def hintermannSchuld39 (tag : Datum) (fuerSeineRechnungUebernommen : Bool) (angaben stelle : Wertung)
+    (eigenes gruender : Wissen39) (fehlendeEinzahlungen verdeckteVerguetung sonstigerSchaden : Nat) : Option Nat :=
+  if !fuerSeineRechnungUebernommen then none
+  else gruenderSchuld39 tag angaben stelle (wissenHintermann39 eigenes gruender) fehlendeEinzahlungen verdeckteVerguetung
+    sonstigerSchaden
 
 /-! ## Andere Personen (§ 40) -/
 
@@ -278,19 +303,6 @@ def giltBeiNachgruendung47 : Vorschrift47 → Ausgang
   | .p41 => .nichtGeregelt
   | _ => .besteht
 
-/-- Die Sorgfalt, nach der sich das Kennenmüssen beurteilt. -/
-inductive Sorgfalt47 where
-  | ordentlicherGeschaeftsmann
-  | ordentlicherUndGewissenhafterGeschaeftsleiter
-  deriving DecidableEq, Repr
-
-/-- **§ 47 Satz 2:** Welcher Sorgfaltsmaßstab gilt für die Mitglieder des Vorstands und des Aufsichtsrats, die an die
-    Stelle der Gründer treten? Der des ordentlichen und gewissenhaften Geschäftsleiters; bei der Gründung der des
-    ordentlichen Geschäftsmanns (§ 39 Abs 3).
-    @key 10002070/p47/t1/satz2 -/
-def sorgfaltsmassstab47 (nachgruendung : Bool) : Sorgfalt47 :=
-  if nachgruendung then .ordentlicherUndGewissenhafterGeschaeftsleiter else .ordentlicherGeschaeftsmann
-
 /-! ## Sätze -/
 
 /-- Jede Person hat ihr eigenes Maß: der Gründer haftet schon bei bloßem Kennenmüssen und ist nur bei Nichtwissen und
@@ -334,24 +346,31 @@ theorem ausfall_ohne_befreiung_ag39 :
     ausfallHaftung39 ⟨2026, 1, 1⟩ .ja .ja = some .besteht ∧
     ausfallHaftung39 ⟨2026, 1, 1⟩ .ja .nein = some .nichtGeregelt ∧
     ausfallHaftung39 ⟨2026, 1, 1⟩ .nein .ja = some .nichtGeregelt ∧
-    gruenderSchuld39 ⟨2026, 1, 1⟩ 100 20 3 = some 123 := by
+    gruenderSchuld39 ⟨2026, 1, 1⟩ .ja .nein { kannte := .ja, mussteKennen := .nein } 100 20 3 = some 123 ∧
+    gruenderSchuld39 ⟨2026, 1, 1⟩ .ja .nein { kannte := .nein, mussteKennen := .nein } 100 20 3 = some 0 ∧
+    gruenderSchuld39 ⟨2026, 1, 1⟩ .nein .nein { kannte := .ja, mussteKennen := .ja } 100 20 3 = none ∧
+    gruenderSchuld39 ⟨2026, 1, 1⟩ .offen .nein { kannte := .ja, mussteKennen := .ja } 100 20 3 = none := by
   decide
 
 /-- Der Hintermann haftet, wenn er selbst oder der Gründer für ihn wusste oder wissen musste; er haftet nicht, wenn
     keine Aktien für seine Rechnung übernommen wurden. -/
 theorem hintermann_wissen_zugerechnet_ag39 :
-    hintermannHaftung39 ⟨2026, 1, 1⟩ true .ja .nein { kannte := .nein, mussteKennen := .nein }
-      { kannte := .ja, mussteKennen := .nein } = some .besteht ∧
-    hintermannHaftung39 ⟨2026, 1, 1⟩ true .ja .nein { kannte := .nein, mussteKennen := .nein }
-      { kannte := .nein, mussteKennen := .nein } = some .nichtGeregelt ∧
-    hintermannHaftung39 ⟨2026, 1, 1⟩ true .ja .nein { kannte := .nein, mussteKennen := .nein }
-      { kannte := .nein, mussteKennen := .ja } = some .besteht ∧
-    hintermannHaftung39 ⟨2026, 1, 1⟩ true .ja .nein { kannte := .ja, mussteKennen := .nein }
-      { kannte := .nein, mussteKennen := .nein } = some .besteht ∧
-    hintermannHaftung39 ⟨2026, 1, 1⟩ false .ja .nein { kannte := .ja, mussteKennen := .ja }
-      { kannte := .ja, mussteKennen := .ja } = some .nichtGeregelt ∧
-    hintermannHaftung39 ⟨2009, 7, 31⟩ false .ja .nein { kannte := .ja, mussteKennen := .ja }
-      { kannte := .ja, mussteKennen := .ja } = none := by
+    let n : Wissen39 := { kannte := .nein, mussteKennen := .nein }
+    let k : Wissen39 := { kannte := .ja, mussteKennen := .nein }
+    let m : Wissen39 := { kannte := .nein, mussteKennen := .ja }
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.angaben .ja .nein) n k = some .besteht ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.angaben .ja .nein) n n = some .nichtGeregelt ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.angaben .ja .nein) n m = some .besteht ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.angaben .ja .nein) k n = some .besteht ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.schaedigung .ja) n m = some .besteht ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.schaedigung .ja) n n = some .nichtGeregelt ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.ausfall .ja .ja) n n = some .besteht ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ true (.ausfall .ja .nein) k k = some .nichtGeregelt ∧
+    hintermannHaftung39 ⟨2026, 1, 1⟩ false (.angaben .ja .nein) k k = some .nichtGeregelt ∧
+    hintermannHaftung39 ⟨2009, 7, 31⟩ false (.angaben .ja .nein) k k = none ∧
+    hintermannSchuld39 ⟨2026, 1, 1⟩ true .ja .nein n k 100 20 3 = some 123 ∧
+    hintermannSchuld39 ⟨2026, 1, 1⟩ true .ja .nein n n 100 20 3 = some 0 ∧
+    hintermannSchuld39 ⟨2026, 1, 1⟩ false .ja .nein k k 100 20 3 = none := by
   decide
 
 /-- Der Gründungsprüfer: ohne Pflichtverletzung nichts, bei Fahrlässigkeit in einer kleinen Gesellschaft höchstens zwei
@@ -406,21 +425,16 @@ theorem verjaehrung_ab_eintragung_ag44 :
     klageRechtzeitig44 argKalender ⟨1990, 3, 2⟩ ⟨2026, 3, 2⟩ = some .nein := by
   decide +kernel
 
-/-- § 47: Bei der Nachgründung gelten die Vorschriften außer § 41, und der Maßstab des Geschäftsleiters tritt an die
-    Stelle des Maßstabs des Geschäftsmanns. -/
-theorem nachgruendung_vorschriften_ag47 :
-    (∀ v : Vorschrift47, giltBeiNachgruendung47 v = .nichtGeregelt ↔ v = .p41) ∧
-    sorgfaltsmassstab47 true = .ordentlicherUndGewissenhafterGeschaeftsleiter ∧
-    sorgfaltsmassstab47 false = .ordentlicherGeschaeftsmann := by
-  refine ⟨fun v => ?_, rfl, rfl⟩
+/-- § 47: Bei der Nachgründung gelten die Vorschriften außer § 41. -/
+theorem nachgruendung_vorschriften_ag47 (v : Vorschrift47) : giltBeiNachgruendung47 v = .nichtGeregelt ↔ v = .p41 := by
   cases v <;> decide
 
 /-- Jede Funktion antwortet ab dem 1. August 2009 und nicht am Vortag. -/
 theorem geltungstage_ag39 :
     (schaedigungHaftung39 ⟨2009, 8, 1⟩ .ja { kannte := .ja, mussteKennen := .ja }).isSome = true ∧
     schaedigungHaftung39 ⟨2009, 7, 31⟩ .ja { kannte := .ja, mussteKennen := .ja } = none ∧
-    (gruenderSchuld39 ⟨2009, 8, 1⟩ 1 1 1).isSome = true ∧
-    gruenderSchuld39 ⟨2009, 7, 31⟩ 1 1 1 = none ∧
+    (gruenderSchuld39 ⟨2009, 8, 1⟩ .ja .nein { kannte := .ja, mussteKennen := .ja } 1 1 1).isSome = true ∧
+    gruenderSchuld39 ⟨2009, 7, 31⟩ .ja .nein { kannte := .ja, mussteKennen := .ja } 1 1 1 = none ∧
     (ausfallHaftung39 ⟨2009, 8, 1⟩ .ja .ja).isSome = true ∧
     ausfallHaftung39 ⟨2009, 7, 31⟩ .ja .ja = none ∧
     (verheimlicherHaftet40 ⟨2009, 8, 1⟩ true .ja .nein).isSome = true ∧
@@ -439,7 +453,7 @@ theorem geltungstage_ag39 :
 
 /-- Auch die Antwort für den, für dessen Rechnung nicht übernommen wurde, gibt es ab dem ersten Tag der Fassung. -/
 theorem hintermann_geltungstag_ag39 :
-    hintermannHaftung39 ⟨2009, 8, 1⟩ false .ja .nein { kannte := .ja, mussteKennen := .ja } { kannte := .ja, mussteKennen := .ja } =
+    hintermannHaftung39 ⟨2009, 8, 1⟩ false (.angaben .ja .nein) { kannte := .ja, mussteKennen := .ja } { kannte := .ja, mussteKennen := .ja } =
       some .nichtGeregelt := by
   decide
 

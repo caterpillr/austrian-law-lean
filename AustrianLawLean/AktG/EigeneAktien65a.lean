@@ -5,7 +5,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 /-!
 # Aktiengesellschaft: Eigene Aktien, Strohmänner und Rechtsgemeinschaft an Aktien (§§ 51 und 63 bis 66 AktG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, Aktiengesetz (Gesetzesnummer `10002070`): § 51 (`NOR40167746`) (Geltungsbeginn 20. Juli 2015), § 63 (`NOR40109194`), § 64 (`NOR40109195`) (beide 1. August 2009), § 65a (`NOR40017663`) (1. Mai 2001), § 65b (`NOR12040523`) (1. Jänner 1999), § 66 (`NOR40167748`) (20. Juli 2015). § 65 ist nicht Teil dieses Moduls; wo die §§ 65a, 65b und 66 auf ihn verweisen, ist die Zulässigkeit des Erwerbs eine Eingabe.
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, Aktiengesetz (Gesetzesnummer `10002070`): § 51 (`NOR40167746`) (Geltungsbeginn 20. Juli 2015), § 63 (`NOR40109194`), § 64 (`NOR40109195`) (beide 1. August 2009), § 65a (`NOR40017663`) (1. Mai 2001), § 65b (`NOR12040523`) (1. Jänner 1999), § 66 (`NOR40167748`) (20. Juli 2015). § 65 rechnet `AktG/ErwerbEigenerAktien65`; dort werden die Ergebnisse an die §§ 65a, 65b und 66 übergeben. Hier ist die Zulässigkeit des Erwerbs eine Eingabe.
 
 **Übergang (§ 262 Abs 34):** § 51 Abs 2 und 3 und § 66 Abs 1 und 2 in der Fassung BGBl I Nr. 22/2015 gelten erstmals für Geschäftsjahre, die nach dem 31. Dezember 2015 beginnen. Dafür gibt das Modul erst für Tage ab dem 1. Jänner 2017 eine Antwort, weil erst dann jedes Geschäftsjahr nach diesem Tag begonnen hat.
 
@@ -51,7 +51,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚AktG §51‘ (2 Rechtssätze, gelesen
 
 * § 51, OGH **RS0134442** (`ECLI:AT:OGH0002:2023:RS0134442`, 6Ob178/22b): »Die Zeichnung von Aktien durch Unternehmen, die keine Tochterunternehmen iSd § 51 Abs 2 AktG sind, ist nicht (schon wegen jedweder Beteiligung) verboten.« Einordnung: `uebernahme51` verbietet nur dem Tochterunternehmen; für andere Unternehmen folgt aus § 51 nichts.
 * § 51, OGH **RS0134443** (`ECLI:AT:OGH0002:2023:RS0134443`, 6Ob178/22b): zur wechselseitigen Beteiligung bis zu einer durchgerechneten Selbstbeteiligung von 10 %. Nicht gerechnet.
-* § 65a, OGH **RS0133131** (`ECLI:AT:OGH0002:2020:RS0133131`, 6Ob56/20h): »Die Aktiengesellschaft darf zulässigerweise erworbene eigene Aktien, die nicht die 10%-Grenze überschreiten, auch auf Dauer behalten.« Einordnung: `zuVeraeussern65a` verlangt in diesem Fall nichts.
+* § 65a, OGH **RS0133131** (`ECLI:AT:OGH0002:2020:RS0133131`, 6Ob56/20h): »Die Aktiengesellschaft darf zulässigerweise erworbene eigene Aktien, die nicht die 10%-Grenze überschreiten, auch auf Dauer behalten.« Einordnung: `zuVeraeussern65a` verlangt in diesem Fall nichts, `einzuziehen65a` nimmt nichts zum Einziehen an (`behalten_auf_dauer_ag65a`).
 
 ## Spannungen
 
@@ -64,22 +64,23 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚AktG §51‘ (2 Rechtssätze, gelesen
 
 * **Keine eigenen Aktien (`keine_eigene_zeichnung_ag51`):** Die Gesellschaft darf nicht zeichnen; das Tochterunternehmen auch nicht, aber seine Übernahme ist wirksam.
 * **Strohmann (`strohmann_volle_einlage_ag51`):** Wer für Rechnung der Gesellschaft übernimmt, haftet auf die volle Einlage und hat vorher keine Rechte.
-* **Zehn Prozent und drei Jahre (`veraeusserung_fristen_ag65a`):** Rechtswidrig erworbene Aktien binnen eines Jahres, nur der Teil über zehn Prozent binnen drei Jahren; Aktien des Tochterunternehmens und des Treuhänders zählen mit.
+* **Zehn Prozent und drei Jahre (`veraeusserung_fristen_ag65a`):** Rechtswidrig erworbene Aktien binnen eines Jahres; von den zulässig erworbenen nur der Teil über zehn Prozent binnen drei Jahren; Aktien des Tochterunternehmens und des Treuhänders zählen mit.
+* **Kein Zwang bis zehn Prozent (`behalten_auf_dauer_ag65a`):** Zulässig erworbene Aktien bis zehn Prozent darf die Gesellschaft behalten; einzuziehen ist nichts.
 * **Pfand (`pfand_dinglich_wirksam_ag65b`):** Die Verpfändung bleibt dinglich wirksam; das schuldrechtliche Geschäft ist insoweit unwirksam.
 * **Besitzzeit (`besitzzeit_zaehlt_vorgaenger_ag64`):** Die Zeit des Vorgängers zählt nur in den vier genannten Fällen.
 
-**Annahmen:** (1) Beträge und Kapitalanteile in Cent. (2) Ein freies Ende einer Veräußerungsfrist rückt nach Art 5 EuFrÜb. (3) Die Frist des § 65a beginnt mit dem Erwerbstag. (4) Ob ein Erwerb nach § 65 zulässig ist, sagt der Aufrufer.
+**Annahmen:** (1) Beträge und Kapitalanteile in Cent. (2) Ein freies Ende einer Veräußerungsfrist rückt nach Art 5 EuFrÜb. (3) Die Frist des § 65a beginnt mit dem Erwerbstag. (4) Ob ein Erwerb nach § 65 zulässig ist, sagt der Aufrufer (`AktG/ErwerbEigenerAktien65` rechnet es). (5) `veraeussert` ist der Tag, an dem der zu veräußernde Teil vollständig veräußert war; ist nichts zu veräußern, ist nichts versäumt.
 
 ## Nicht modelliert
 
-* § 65 selbst (nicht Teil dieses Pakets; die Sicht der GmbH in `GmbHG/Teilung79` rechnet ihn teilweise sinngemäß).
+* § 65 selbst rechnet `AktG/ErwerbEigenerAktien65`.
 * @nicht-modelliert p66/abs1/satz4: Verweis auf § 65 Abs 3 und 4 und §§ 65a, 65b, 66a; §§ 65a und 65b rechnen mit den zusammengezählten Aktien, die übrigen nicht.
 * Die Einziehung nach § 192 selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 51, 63, 64, 65a, 65b, 66 AktG, OGH RS0134442, RS0134443, RS0133131 | `keine_eigene_zeichnung_ag51`, `strohmann_volle_einlage_ag51`, `veraeusserung_fristen_ag65a`, `pfand_dinglich_wirksam_ag65b`, `besitzzeit_zaehlt_vorgaenger_ag64`
+-- Modultabelle: §§ 51, 63, 64, 65a, 65b, 66 AktG, OGH RS0134442, RS0134443, RS0133131 | `keine_eigene_zeichnung_ag51`, `strohmann_volle_einlage_ag51`, `veraeusserung_fristen_ag65a`, `behalten_auf_dauer_ag65a`, `pfand_dinglich_wirksam_ag65b`, `besitzzeit_zaehlt_vorgaenger_ag64`
 
 namespace AustrianLawLean.AktG.EigeneAktien65a
 
@@ -124,16 +125,19 @@ structure Uebernahme51 where
   wirksam : Ausgang
   deriving DecidableEq
 
-/-- **§ 51 Abs 1 und 2:** Die Gesellschaft darf nicht zeichnen; das Tochterunternehmen darf als Gründer, Zeichner oder
-    Bezugsberechtigter nicht übernehmen, seine Übernahme bleibt aber wirksam. Über andere und über sonstigen Erwerb sagt
-    § 51 nichts.
+/-- **§ 51 Abs 1 und 2:** Die Gesellschaft darf keine eigenen Aktien zeichnen, weder als Gründer noch als Zeichner noch in
+    Ausübung eines Bezugsrechts (jede Form der Zeichnung). Das Tochterunternehmen darf so nicht übernehmen, seine
+    Übernahme bleibt aber wirksam; über die Wirksamkeit der Zeichnung durch die Gesellschaft sagt Abs 1 nichts. Über andere
+    und über sonstigen Erwerb sagt § 51 nichts.
     @key 10002070/p51/abs1
     @key 10002070/p51/abs2/satz1
     @key 10002070/p51/abs2/satz2 -/
 def uebernahme51 (tag : Datum) (wer : Uebernehmer51) (weg : Weg51) : Option Uebernahme51 :=
   gelesen ab51 tag
     (match wer, weg with
-      | .gesellschaftSelbst, .zeichner => { erlaubt := .ausgeschlossen, wirksam := .nichtGeregelt }
+      | .gesellschaftSelbst, .gruender
+      | .gesellschaftSelbst, .zeichner
+      | .gesellschaftSelbst, .bezugsrecht => { erlaubt := .ausgeschlossen, wirksam := .nichtGeregelt }
       | .tochterunternehmen, .gruender
       | .tochterunternehmen, .zeichner
       | .tochterunternehmen, .bezugsrecht => { erlaubt := .ausgeschlossen, wirksam := .besteht }
@@ -194,10 +198,13 @@ def erklaerungAnEinenGenuegt63 (tag : Datum) (vertreterVorhanden mehrereErben ve
 
 /-! ## Besitzzeit (§ 64) -/
 
-/-- **§ 64 Satz 1:** Zählt das als Inhaberschaft? Das Eigentum oder der Anspruch auf Übereignung gegen ein Kreditinstitut.
+/-- **§ 64 Satz 1:** Hängt ein Recht davon ab, dass der Aktionär während eines Zeitraums Inhaber war: Steht der Zeitraum
+    dafür? Eigentum oder der Anspruch auf Übereignung gegen ein Kreditinstitut ja. Sonst sagt der Satz nichts.
     @key 10002070/p64/t1/satz1 -/
-def giltAlsInhaber64 (tag : Datum) (eigentum anspruchGegenKreditinstitut : Bool) : Option Bool :=
-  gelesen ab63 tag (eigentum || anspruchGegenKreditinstitut)
+def giltAlsInhaber64 (tag : Datum) (rechtHaengtVonBesitzzeitAb eigentum anspruchGegenKreditinstitut : Bool) :
+    Option Ausgang :=
+  gelesen ab63 tag
+    (if rechtHaengtVonBesitzzeitAb && (eigentum || anspruchGegenKreditinstitut) then .besteht else .nichtGeregelt)
 
 /-- Auf welche Weise die Aktie vom Rechtsvorgänger erworben wurde. -/
 inductive Vorerwerb64 where
@@ -230,31 +237,48 @@ def anteilEigen66 (tag : Datum) (eigene tochter fuerRechnung : Nat) : Option Nat
 /-- Der Teil, der zehn vom Hundert des Grundkapitals übersteigt. -/
 def ueberschuss65a (grundkapital anteil : Nat) : Nat := anteil - grundkapital / 10
 
-/-- **§ 65a Abs 1 und 2:** Wie viel ist zu veräußern? Rechtswidrig (entgegen § 65 Abs 1, 1a, 1b oder 2) Erworbenes ganz,
-    zulässig Erworbenes nur, soweit es zehn Prozent übersteigt (RS0133131).
-    @key 10002070/p65a/abs1
-    @key 10002070/p65a/abs2 -/
-def zuVeraeussern65a (tag : Datum) (entgegenParagraf65Erworben : Bool) (grundkapital anteilUnzulaessig anteilZulaessig : Nat) :
-    Option Nat :=
-  gelesen ab65a tag (if entgegenParagraf65Erworben then anteilUnzulaessig else ueberschuss65a grundkapital anteilZulaessig)
+/-- Die beiden Mengen, die nach § 65a zu veräußern sind, in Cent Nennbetrag. -/
+structure Veraeusserung65a where
+  /-- Entgegen § 65 Abs 1, 1a, 1b oder 2 erworben: binnen eines Jahres nach dem Erwerb. -/
+  binnenEinemJahr : Nat
+  /-- Zulässig erworben, soweit über zehn Prozent: binnen drei Jahren nach dem Erwerb. -/
+  binnenDreiJahren : Nat
+  deriving DecidableEq, Repr
 
-/-- **§ 65a Abs 1 und 2:** Ist die Veräußerung am Tag `veraeussert` rechtzeitig? Ein Jahr beim rechtswidrigen, drei Jahre
-    beim zulässigen Erwerb; ein freies Ende rückt.
+/-- **§ 65a Abs 1 und 2:** Wie viel ist binnen welcher Frist zu veräußern? Rechtswidrig Erworbenes ganz, vom zulässig
+    Erworbenen nur der Teil über zehn Prozent (RS0133131). Beide Mengen können gleichzeitig bestehen.
     @key 10002070/p65a/abs1
     @key 10002070/p65a/abs2 -/
-def veraeusserungRechtzeitig65a (k : Fristkalender) (entgegenParagraf65Erworben : Bool) (erwerb veraeussert : Datum) :
+def zuVeraeussern65a (tag : Datum) (grundkapital anteilUnzulaessig anteilZulaessig : Nat) : Option Veraeusserung65a :=
+  gelesen ab65a tag
+    { binnenEinemJahr := anteilUnzulaessig, binnenDreiJahren := ueberschuss65a grundkapital anteilZulaessig }
+
+/-- Was von den Aktien einer Art binnen welcher Jahre zu veräußern ist. -/
+private def pflicht65a (unzulaessig : Bool) (grundkapital anteil : Nat) : Nat × Nat :=
+  if unzulaessig then (anteil, 1) else (ueberschuss65a grundkapital anteil, 3)
+
+/-- **§ 65a Abs 1 und 2:** Ist die Veräußerung am Tag `veraeussert` rechtzeitig? `anteil` sind die Aktien dieser Art
+    (unzulässig oder zulässig erworben). Ein Jahr beim rechtswidrigen, drei Jahre beim zulässigen Erwerb; ein freies Ende
+    rückt. Ist nichts zu veräußern, ist nichts versäumt.
+    @key 10002070/p65a/abs1
+    @key 10002070/p65a/abs2 -/
+def veraeusserungRechtzeitig65a (k : Fristkalender) (unzulaessig : Bool) (grundkapital anteil : Nat) (erwerb veraeussert : Datum) :
     Option Wertung :=
+  let p := pflicht65a unzulaessig grundkapital anteil
   gelesen ab65a erwerb
-    ((Regel.zivilrecht.ende k (Datum.plusJahre erwerb (if entgegenParagraf65Erworben then 1 else 3)).toTag).rechtzeitig
-      veraeussert.toTag)
+    (if p.1 = 0 then .ja
+     else (Regel.zivilrecht.ende k (Datum.plusJahre erwerb p.2).toTag).rechtzeitig veraeussert.toTag)
 
-/-- **§ 65a Abs 3:** Ist am Tag `stand` einzuziehen? Wenn die Frist abgelaufen ist, ohne dass rechtzeitig veräußert wurde.
+/-- **§ 65a Abs 3:** Ist am Tag `stand` einzuziehen? Wenn etwas zu veräußern war, die Frist abgelaufen ist und nicht
+    rechtzeitig veräußert wurde. Eingezogen wird nur, was fristgerecht zu veräußern gewesen wäre (`zuVeraeussern65a`).
     @key 10002070/p65a/abs3 -/
-def einzuziehen65a (k : Fristkalender) (entgegenParagraf65Erworben : Bool) (erwerb : Datum) (veraeussert : Option Datum)
-    (stand : Datum) : Option Wertung :=
-  let frist := Regel.zivilrecht.ende k (Datum.plusJahre erwerb (if entgegenParagraf65Erworben then 1 else 3)).toTag
+def einzuziehen65a (k : Fristkalender) (unzulaessig : Bool) (grundkapital anteil : Nat) (erwerb : Datum)
+    (veraeussert : Option Datum) (stand : Datum) : Option Wertung :=
+  let p := pflicht65a unzulaessig grundkapital anteil
+  let frist := Regel.zivilrecht.ende k (Datum.plusJahre erwerb p.2).toTag
   gelesen ab65a erwerb
-    (Wertung.und (Wertung.nicht (frist.rechtzeitig stand.toTag))
+    (if p.1 = 0 then .nein
+     else Wertung.und (Wertung.nicht (frist.rechtzeitig stand.toTag))
       (Wertung.nicht (match veraeussert with | some v => frist.rechtzeitig v.toTag | none => .nein)))
 
 /-! ## Pfand (§ 65b, § 66 Abs 2) -/
@@ -325,11 +349,10 @@ inductive Geschaeft66 where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- **§ 66 Abs 2:** Ist das Geschäft unwirksam? Ja, soweit dadurch gegen § 66 Abs 1 oder § 65 Abs 1, 1a, 1b oder 2
-    verstoßen wird; § 65b gilt sinngemäß.
+/-- **§ 66 Abs 2 Satz 1 und 2:** Ist das Geschäft unwirksam? Ja, soweit dadurch gegen § 66 Abs 1 oder § 65 Abs 1, 1a, 1b
+    oder 2 verstoßen wird.
     @key 10002070/p66/abs2/satz1
-    @key 10002070/p66/abs2/satz2
-    @key 10002070/p66/abs2/satz3 -/
+    @key 10002070/p66/abs2/satz2 -/
 def unwirksam66 (tag : Datum) (g : Geschaeft66) (verstoss : Wertung) : Option Ausgang :=
   gelesen ab51 tag
     (match g with
@@ -339,11 +362,29 @@ def unwirksam66 (tag : Datum) (g : Geschaeft66) (verstoss : Wertung) : Option Au
         | .nein => .nichtGeregelt
         | .offen => .offen)
 
+/-- **§ 66 Abs 2 Satz 3 mit § 65b Abs 2:** Verpfändet ein Dritter auf Rechnung der Gesellschaft, gilt § 65b sinngemäß: Die
+    Verpfändung bleibt wirksam, das schuldrechtliche Geschäft ist unwirksam, soweit es gegen § 65b Abs 1 verstößt.
+    @key 10002070/p66/abs2/satz3 -/
+def verpfaendungDurchDritten66 (tag : Datum) (verpfaendet erlaubterTeil : Nat) : Option Pfandfolge65b :=
+  if Datum.lt tag ab51 then none else verpfaendung65b tag verpfaendet erlaubterTeil
+
 /-! ## Sätze -/
+
+theorem verpfaendung_dritter_ag66 :
+    verpfaendungDurchDritten66 ⟨2026, 1, 1⟩ 150 100 = some { verpfaendungWirksam := true, schuldrechtlichUnwirksam := 50 } ∧
+    verpfaendungDurchDritten66 ⟨2017, 1, 1⟩ 1 1 = some { verpfaendungWirksam := true, schuldrechtlichUnwirksam := 0 } ∧
+    verpfaendungDurchDritten66 ⟨2016, 12, 31⟩ 1 1 = none := by
+  decide
 
 theorem keine_eigene_zeichnung_ag51 :
     uebernahme51 ⟨2026, 1, 1⟩ .gesellschaftSelbst .zeichner =
       some { erlaubt := .ausgeschlossen, wirksam := .nichtGeregelt } ∧
+    uebernahme51 ⟨2026, 1, 1⟩ .gesellschaftSelbst .gruender =
+      some { erlaubt := .ausgeschlossen, wirksam := .nichtGeregelt } ∧
+    uebernahme51 ⟨2026, 1, 1⟩ .gesellschaftSelbst .bezugsrecht =
+      some { erlaubt := .ausgeschlossen, wirksam := .nichtGeregelt } ∧
+    uebernahme51 ⟨2026, 1, 1⟩ .gesellschaftSelbst .sonstigerErwerb =
+      some { erlaubt := .nichtGeregelt, wirksam := .nichtGeregelt } ∧
     uebernahme51 ⟨2026, 1, 1⟩ .tochterunternehmen .gruender = some { erlaubt := .ausgeschlossen, wirksam := .besteht } ∧
     uebernahme51 ⟨2026, 1, 1⟩ .tochterunternehmen .zeichner = some { erlaubt := .ausgeschlossen, wirksam := .besteht } ∧
     uebernahme51 ⟨2026, 1, 1⟩ .tochterunternehmen .bezugsrecht = some { erlaubt := .ausgeschlossen, wirksam := .besteht } ∧
@@ -385,26 +426,40 @@ theorem besitzzeit_zaehlt_vorgaenger_ag64 :
     besitzzeit64 ⟨2026, 1, 1⟩ 1 2 .genehmigteVermoegensuebertragung = some 3 ∧
     besitzzeit64 ⟨2026, 1, 1⟩ 1 2 .sonstige = some 1 ∧
     einberufungVerlangen 50 1000 3 = true ∧ einberufungVerlangen 50 1000 1 = false ∧
-    giltAlsInhaber64 ⟨2026, 1, 1⟩ false true = some true ∧ giltAlsInhaber64 ⟨2026, 1, 1⟩ true false = some true ∧
-    giltAlsInhaber64 ⟨2026, 1, 1⟩ false false = some false := by
+    giltAlsInhaber64 ⟨2026, 1, 1⟩ true false true = some .besteht ∧
+    giltAlsInhaber64 ⟨2026, 1, 1⟩ true true false = some .besteht ∧
+    giltAlsInhaber64 ⟨2026, 1, 1⟩ true false false = some .nichtGeregelt ∧
+    giltAlsInhaber64 ⟨2026, 1, 1⟩ false true true = some .nichtGeregelt := by
   decide
 
-/-- Genau zehn Prozent sind erlaubt, ein Cent mehr ist zu veräußern; rechtswidrig Erworbenes ganz. -/
+/-- Genau zehn Prozent sind erlaubt, ein Cent mehr ist zu veräußern; rechtswidrig Erworbenes ganz, auch neben zulässig
+    Erworbenem. -/
 theorem veraeusserung_fristen_ag65a :
-    zuVeraeussern65a ⟨2026, 1, 1⟩ false 1000000 0 100000 = some 0 ∧
-    zuVeraeussern65a ⟨2026, 1, 1⟩ false 1000000 0 100001 = some 1 ∧
-    zuVeraeussern65a ⟨2026, 1, 1⟩ false 1005 0 101 = some 1 ∧
-    zuVeraeussern65a ⟨2026, 1, 1⟩ true 1000000 7 0 = some 7 ∧
+    zuVeraeussern65a ⟨2026, 1, 1⟩ 1000000 0 100000 = some { binnenEinemJahr := 0, binnenDreiJahren := 0 } ∧
+    zuVeraeussern65a ⟨2026, 1, 1⟩ 1000000 0 100001 = some { binnenEinemJahr := 0, binnenDreiJahren := 1 } ∧
+    zuVeraeussern65a ⟨2026, 1, 1⟩ 1005 0 101 = some { binnenEinemJahr := 0, binnenDreiJahren := 1 } ∧
+    zuVeraeussern65a ⟨2026, 1, 1⟩ 1000000 7 0 = some { binnenEinemJahr := 7, binnenDreiJahren := 0 } ∧
+    zuVeraeussern65a ⟨2026, 1, 1⟩ 1000000 7 100001 = some { binnenEinemJahr := 7, binnenDreiJahren := 1 } ∧
     anteilEigen66 ⟨2026, 1, 1⟩ 60000 30000 20000 = some 110000 ∧
-    veraeusserungRechtzeitig65a argKalender true ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
-    veraeusserungRechtzeitig65a argKalender true ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧
-    veraeusserungRechtzeitig65a argKalender true ⟨2025, 3, 8⟩ ⟨2026, 3, 9⟩ = some .ja ∧
-    veraeusserungRechtzeitig65a argKalender false ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
-    veraeusserungRechtzeitig65a argKalender false ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧
-    einzuziehen65a argKalender true ⟨2025, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
-    einzuziehen65a argKalender true ⟨2025, 3, 2⟩ none ⟨2026, 3, 3⟩ = some .ja ∧
-    einzuziehen65a argKalender true ⟨2025, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 3⟩ = some .nein ∧
-    einzuziehen65a argKalender true ⟨2025, 3, 2⟩ (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = some .ja := by
+    veraeusserungRechtzeitig65a argKalender true 1000000 1 ⟨2025, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    veraeusserungRechtzeitig65a argKalender true 1000000 1 ⟨2025, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧
+    veraeusserungRechtzeitig65a argKalender true 1000000 1 ⟨2025, 3, 8⟩ ⟨2026, 3, 9⟩ = some .ja ∧
+    veraeusserungRechtzeitig65a argKalender false 1000000 100001 ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    veraeusserungRechtzeitig65a argKalender false 1000000 100001 ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ = some .nein ∧
+    einzuziehen65a argKalender true 1000000 1 ⟨2025, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
+    einzuziehen65a argKalender true 1000000 1 ⟨2025, 3, 2⟩ none ⟨2026, 3, 3⟩ = some .ja ∧
+    einzuziehen65a argKalender true 1000000 1 ⟨2025, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨2026, 3, 3⟩ = some .nein ∧
+    einzuziehen65a argKalender true 1000000 1 ⟨2025, 3, 2⟩ (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = some .ja := by
+  decide +kernel
+
+/-- RS0133131: Zulässig erworbene Aktien bis zehn Prozent sind auch nach drei Jahren weder zu veräußern noch einzuziehen;
+    ein Cent mehr ist es. Unzulässig erworbene sind auch darunter einzuziehen. -/
+theorem behalten_auf_dauer_ag65a :
+    veraeusserungRechtzeitig65a argKalender false 1000000 100000 ⟨2020, 3, 2⟩ ⟨2026, 3, 2⟩ = some .ja ∧
+    einzuziehen65a argKalender false 1000000 100000 ⟨2020, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
+    einzuziehen65a argKalender false 1000000 100001 ⟨2020, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .ja ∧
+    einzuziehen65a argKalender true 1000000 0 ⟨2020, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
+    einzuziehen65a argKalender true 1000000 1 ⟨2020, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .ja := by
   decide +kernel
 
 /-- Die Pfandnahme ist so weit erlaubt wie der Erwerb; dem Kreditinstitut im gewöhnlichen Betrieb bis zu zehn Prozent
@@ -449,16 +504,16 @@ theorem geltungstage_ag65a :
     vonEinemForderbar63 ⟨2009, 7, 31⟩ 2 1 1 = none ∧
     (erklaerungAnEinenGenuegt63 ⟨2009, 8, 1⟩ false false false).isSome = true ∧
     erklaerungAnEinenGenuegt63 ⟨2009, 7, 31⟩ false false false = none ∧
-    (giltAlsInhaber64 ⟨2009, 8, 1⟩ true true).isSome = true ∧
-    giltAlsInhaber64 ⟨2009, 7, 31⟩ true true = none ∧
+    (giltAlsInhaber64 ⟨2009, 8, 1⟩ true true true).isSome = true ∧
+    giltAlsInhaber64 ⟨2009, 7, 31⟩ true true true = none ∧
     (besitzzeit64 ⟨2009, 8, 1⟩ 1 1 .sonstige).isSome = true ∧
     besitzzeit64 ⟨2009, 7, 31⟩ 1 1 .sonstige = none ∧
-    (zuVeraeussern65a ⟨2001, 5, 1⟩ true 1 1 1).isSome = true ∧
-    zuVeraeussern65a ⟨2001, 4, 30⟩ true 1 1 1 = none ∧
-    (veraeusserungRechtzeitig65a argKalender true ⟨2001, 5, 1⟩ ⟨2001, 6, 1⟩).isSome = true ∧
-    veraeusserungRechtzeitig65a argKalender true ⟨2001, 4, 30⟩ ⟨2001, 6, 1⟩ = none ∧
-    (einzuziehen65a argKalender true ⟨2001, 5, 1⟩ none ⟨2002, 8, 1⟩).isSome = true ∧
-    einzuziehen65a argKalender true ⟨2001, 4, 30⟩ none ⟨2002, 8, 1⟩ = none ∧
+    (zuVeraeussern65a ⟨2001, 5, 1⟩ 1 1 1).isSome = true ∧
+    zuVeraeussern65a ⟨2001, 4, 30⟩ 1 1 1 = none ∧
+    (veraeusserungRechtzeitig65a argKalender true 1 1 ⟨2001, 5, 1⟩ ⟨2001, 6, 1⟩).isSome = true ∧
+    veraeusserungRechtzeitig65a argKalender true 1 1 ⟨2001, 4, 30⟩ ⟨2001, 6, 1⟩ = none ∧
+    (einzuziehen65a argKalender true 1 1 ⟨2001, 5, 1⟩ none ⟨2002, 8, 1⟩).isSome = true ∧
+    einzuziehen65a argKalender true 1 1 ⟨2001, 4, 30⟩ none ⟨2002, 8, 1⟩ = none ∧
     (pfandnahmeErlaubt65b ⟨1999, 1, 1⟩ .ja false false 1 1 1).isSome = true ∧
     pfandnahmeErlaubt65b ⟨1998, 12, 31⟩ .ja false false 1 1 1 = none ∧
     (verpfaendung65b ⟨1999, 1, 1⟩ 1 1).isSome = true ∧
@@ -468,8 +523,8 @@ theorem geltungstage_ag65a :
 /-- Zwei Berechtigte genügen für die Gesamtschuld; beim zulässigen Erwerb ist erst nach drei Jahren einzuziehen. -/
 theorem grenzfaelle_ag65a :
     vonEinemForderbar63 ⟨2026, 1, 1⟩ 2 900 900 = some .besteht ∧
-    einzuziehen65a argKalender false ⟨2023, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
-    einzuziehen65a argKalender false ⟨2023, 3, 2⟩ none ⟨2026, 3, 3⟩ = some .ja := by
+    einzuziehen65a argKalender false 1000 101 ⟨2023, 3, 2⟩ none ⟨2026, 3, 2⟩ = some .nein ∧
+    einzuziehen65a argKalender false 1000 101 ⟨2023, 3, 2⟩ none ⟨2026, 3, 3⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.AktG.EigeneAktien65a

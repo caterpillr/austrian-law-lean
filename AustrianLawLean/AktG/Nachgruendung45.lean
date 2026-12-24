@@ -1,4 +1,6 @@
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.PruefungAnmeldung
+import AustrianLawLean.AktG.Satzung
 import AustrianLawLean.EO.Rechtshandlung438
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
@@ -48,21 +50,21 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚AktG §45‘ (1 Rechtssatz), ‚AktG 
 * **Folge:** Ohne Zustimmung der Hauptversammlung oder ohne Eintragung sind Vertrag und Ausführung unwirksam (`unwirksam_ohne_beides_ag45`).
 * **Mehrheit (`mehrheit_erstes_jahr_ag45`):** Drei Viertel des vertretenen Kapitals; im ersten Jahr zusätzlich ein Viertel des gesamten Grundkapitals.
 * **Ablehnung durch das Gericht (`ablehnung_erst_nach_abhilfe_ag46`):** Erst nach Gelegenheit zur Abhilfe.
+* **Bericht und Prüfer wie bei der Gründung (`bericht_und_pruefer_wie_bei_gruendung_ag45`):** Der Nachgründungsbericht braucht die Angaben des Gründungsberichts, Prüfer dürfen dieselben Personen sein.
+* **Unwirksame Gründerabrede schadet nicht (`gruenderabrede_schadet_nicht_ag46`):** Der Vertrag kann trotzdem wirksam sein.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die zwei Jahre und das erste Jahr zählen bis einschließlich zum Jahrestag der Eintragung. (3) Die Beschlussmehrheit verlangt neben der Kapitalmehrheit die einfache Stimmenmehrheit nach § 121 Abs 2, wie `AktG/Grundzuege` sie rechnet.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p45/abs2/satz2: Verweis auf § 24 Abs 2 und 3; das Recht des Gründungsberichts steht nicht in diesem Modul.
-* @nicht-modelliert p45/abs3/satz2: Verweis auf §§ 25 bis 27; das Recht der Gründungsprüfung steht nicht in diesem Modul.
 * @nicht-modelliert p46/abs3/satz1: Die Bezugnahme auf die Urkunden genügt; keine Funktion rechnet den Inhalt der Eintragung.
-* @nicht-modelliert p46/abs5: Die nach § 20 Abs 3 unwirksame Gründervereinbarung schadet nicht; keine Funktion hängt davon ab.
+* Aus den §§ 25 und 27, die sinngemäß gelten, rechnet dieses Modul nur, wer Prüfer sein darf, und die Prüfpunkte des § 26 Abs 1; der Rest steht im Modul `AktG/PruefungAnmeldung`.
 * Ob Vermögensgegenstände ‚vorhandene oder herzustellende Anlagen‘ sind; das Vertragsrecht und die Rückabwicklung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 45, 46 AktG, OGH RS0125867 | `pflicht_grenzen_ag45`, `unwirksam_ohne_beides_ag45`, `mehrheit_erstes_jahr_ag45`, `ablehnung_erst_nach_abhilfe_ag46`
+-- Modultabelle: §§ 45, 46 AktG, OGH RS0125867 | `pflicht_grenzen_ag45`, `unwirksam_ohne_beides_ag45`, `mehrheit_erstes_jahr_ag45`, `ablehnung_erst_nach_abhilfe_ag46`, `bericht_und_pruefer_wie_bei_gruendung_ag45`, `gruenderabrede_schadet_nicht_ag46`
 
 namespace AustrianLawLean.AktG.Nachgruendung45
 
@@ -71,6 +73,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.EO.Rechtshandlung438 (Naehe32 angehoeriger32)
 open AustrianLawLean.AktG.Grundzuege (einfacheMehrheit dreiViertelKapital)
+open AustrianLawLean.AktG.Satzung (Bericht24 Punkt24 fehlendeBerichtspunkte24 sacheinlageUnwirksam20)
+open AustrianLawLean.AktG.PruefungAnmeldung (Pruefpunkt26 pruefpunkte26 bestellbarAlsGruendungspruefer25)
 
 /-- Erster Tag der gelesenen Fassung des § 45. -/
 def ab45 : Datum := ⟨2021, 7, 1⟩
@@ -180,6 +184,26 @@ def fehlendeSchritte45 (tag : Datum) (bericht pruefung : Bool) : Option (List Sc
   gelesen ab45 tag
     ((if bericht then [] else [.nachgruendungsbericht]) ++ (if pruefung then [] else [.gruendungspruefung]))
 
+/-- **§ 45 Abs 2 Satz 2 mit § 24 Abs 2 und 3:** Was fehlt dem Nachgründungsbericht? Die Angaben des Gründungsberichts
+    sinngemäß (`fehlendeBerichtspunkte24`, für erworbene Gegenstände); geht ein Unternehmen über, auch der Betriebsertrag.
+    @key 10002070/p45/abs2/satz2 -/
+def fehlendeBerichtspunkte45 (tag : Datum) (unternehmenGehtUeber : Bool) (b : Bericht24) : Option (List Punkt24) :=
+  if Datum.lt tag ab45 then none else fehlendeBerichtspunkte24 tag true unternehmenGehtUeber b
+
+/-- **§ 45 Abs 3 Satz 2 mit § 25 Abs 4 und 5:** Wer darf die Nachgründung prüfen? Wie bei der Gründung.
+    @key 10002070/p45/abs3/satz2 -/
+def pruefer45Bestellbar (tag : Datum) (wirtschaftsprueferOderGesellschaft organmitglied angestellter : Bool)
+    (unterMassgebendemEinfluss ugbGrund : Wertung) : Option Ausgang :=
+  if Datum.lt tag ab45 then none
+  else bestellbarAlsGruendungspruefer25 tag wirtschaftsprueferOderGesellschaft organmitglied angestellter
+    unterMassgebendemEinfluss ugbGrund
+
+/-- **§ 45 Abs 3 Satz 2 mit § 26 Abs 1:** Worauf erstreckt sich die Prüfung? Auf die Angaben und, weil Vermögensgegenstände
+    erworben werden, auf deren Wert.
+    @key 10002070/p45/abs3/satz2 -/
+def pruefpunkte45 (tag : Datum) : Option (List Pruefpunkt26) :=
+  if Datum.lt tag ab45 then none else pruefpunkte26 tag true
+
 /-- **§ 45 Abs 4:** Ist der Beschluss zustande gekommen? Einfache Stimmenmehrheit, mindestens drei Viertel des vertretenen
     Grundkapitals, bei Abschluss im ersten Jahr zusätzlich Ja-Kapital von mindestens einem Viertel des Grundkapitals, und
     was die Satzung darüber hinaus verlangt (größere Kapitalmehrheit, weitere Erfordernisse).
@@ -259,7 +283,39 @@ def angaben46 : List Angabe46 := [.tagDesVertrags, .tagDerZustimmung, .gegenstan
 def fehlendeAngaben46 (tag : Datum) (enthalten : List Angabe46) : Option (List Angabe46) :=
   gelesen ab46 tag (angaben46.filter (fun a => !enthalten.contains a))
 
+/-- **§ 46 Abs 5:** Schließt die nach § 20 Abs 3 unwirksame Gründerabrede (`abrede`, Ergebnis von
+    `Satzung.sacheinlageUnwirksam20`) die Wirksamkeit des Vertrags aus? Nein, gleichviel wann er geschlossen ist. Ist die
+    Abrede nicht unwirksam, sagt Abs 5 nichts.
+    @key 10002070/p46/abs5 -/
+def abredeSchliesstAus46 (tag : Datum) (abrede : Ausgang) : Option Ausgang :=
+  gelesen ab46 tag
+    (match abrede with
+      | .besteht => .ausgeschlossen
+      | .offen => .offen
+      | _ => .nichtGeregelt)
+
 /-! ## Sätze -/
+
+theorem bericht_und_pruefer_wie_bei_gruendung_ag45 :
+    fehlendeBerichtspunkte45 ⟨2026, 1, 1⟩ false ⟨true, true, true, true, false, true⟩ = some [] ∧
+    fehlendeBerichtspunkte45 ⟨2026, 1, 1⟩ true ⟨true, true, true, true, false, true⟩ = some [.ertrag] ∧
+    fehlendeBerichtspunkte45 ⟨2026, 1, 1⟩ false ⟨true, false, true, true, true, true⟩ = some [.wesentlicheUmstaende] ∧
+    pruefer45Bestellbar ⟨2026, 1, 1⟩ false false false .nein .nein = some .ausgeschlossen ∧
+    pruefer45Bestellbar ⟨2026, 1, 1⟩ true false false .nein .nein = some .nichtGeregelt ∧
+    pruefer45Bestellbar ⟨2021, 6, 30⟩ true false false .nein .nein = none ∧
+    pruefpunkte45 ⟨2026, 1, 1⟩ = some [.angaben, .wert] ∧
+    fehlendeBerichtspunkte45 ⟨2021, 6, 30⟩ false ⟨true, true, true, true, true, true⟩ = none ∧
+    pruefpunkte45 ⟨2021, 6, 30⟩ = none := by
+  decide
+
+theorem gruenderabrede_schadet_nicht_ag46 :
+    sacheinlageUnwirksam20 ⟨2026, 1, 1⟩ false = some .besteht ∧
+    abredeSchliesstAus46 ⟨2026, 1, 1⟩ .besteht = some .ausgeschlossen ∧
+    abredeSchliesstAus46 ⟨2026, 1, 1⟩ .nichtGeregelt = some .nichtGeregelt ∧
+    abredeSchliesstAus46 ⟨2026, 1, 1⟩ .offen = some .offen ∧
+    abredeSchliesstAus46 ⟨2009, 7, 31⟩ .besteht = none := by
+  decide
+
 
 /-- Vertrag eines Gründers, Vergütung genau ein Zehntel des Grundkapitals, ein halbes Jahr nach der Eintragung. -/
 def beispiel45 : Vertrag45 :=

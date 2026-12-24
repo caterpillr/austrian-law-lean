@@ -6,7 +6,7 @@ import AustrianLawLean.GmbHG.Stammeinlagen61
 /-!
 # Aktiengesellschaft: Säumige Aktionäre, Ausschluss und Vormänner (§§ 57 bis 60 AktG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, Aktiengesetz (Gesetzesnummer `10002070`): § 57 (`NOR40109188`), § 58 (`NOR40109189`), § 59 (`NOR40109190`), § 60 (`NOR40109191`); Geltungsbeginn 1. August 2009. Gelesene Vorfassungen: `NOR40034185`, `NOR12027304`, `NOR12027305`, `NOR12027306`; für sie gibt das Modul keine Antwort.
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, Aktiengesetz (Gesetzesnummer `10002070`): § 57 (`NOR40109188`), § 58 (`NOR40109189`), § 59 (`NOR40109190`), § 60 (`NOR40109191`); Geltungsbeginn 1. August 2009. § 179 Abs 3 (`NOR40109300`), soweit § 59 darauf verweist. Gelesene Vorfassungen: `NOR40034185`, `NOR12027304`, `NOR12027305`, `NOR12027306`; für sie gibt das Modul keine Antwort.
 
 Erklärungen der Begriffe: **Kaduzierung** ist der Ausschluss eines Aktionärs, der seine Einlage nicht zahlt; er verliert die Aktie und das schon Gezahlte. **Vormann** ist, wer die Aktie vor ihm gehalten hat.
 
@@ -32,6 +32,12 @@ Zitate:
   * § 59 Abs 2: „Jeder Vormann ist nur zur Zahlung der Beträge verpflichtet, die binnen zwei Jahren eingefordert werden; die Frist beginnt mit dem Tag, an dem die Übertragung der Aktie zum Aktienbuch der Gesellschaft angemeldet wird.“
   * § 59 Abs 3 Satz 1: „Ist die Zahlung des rückständigen Betrags von Vormännern nicht zu erlangen, so hat die Gesellschaft die Aktie zum Börsenpreis durch Vermittlung eines Börsesensals und beim Fehlen eines Börsenpreises durch öffentliche Versteigerung zu verkaufen.“
   * § 59 Abs 3 Satz 2: „Im übrigen gilt § 179 Abs. 3 sinngemäß.“
+* **§ 179 AktG:**
+  * § 179 Abs 3 Satz 2: „Ist von der Versteigerung am Sitz der Gesellschaft kein angemessener Erfolg zu erwarten, so sind die Aktien zwecks Erzielung eines höheren Erlöses an einen anderen Ort zur Versteigerung zu übersenden.“
+  * § 179 Abs 3 Satz 3: „Zeit, Ort und Gegenstand der Versteigerung sind zu veröffentlichen.“
+  * § 179 Abs 3 Satz 4: „Die Beteiligten sind besonders zu benachrichtigen; die Benachrichtigung kann unterbleiben, wenn sie untunlich ist.“
+  * § 179 Abs 3 Satz 5: „Veröffentlichung und Benachrichtigung müssen mindestens vierzehn Tage vor der Versteigerung ergehen.“
+  * § 179 Abs 3 Satz 6: „Der Erlös ist den Beteiligten auszuzahlen oder, wenn ein Recht zur Hinterlegung besteht, zu hinterlegen.“
 * **§ 60 AktG:**
   * § 60: „Die Aktionäre und ihre Vormänner können von ihren Leistungspflichten nach den §§ 49 und 59 nicht befreit werden, sie können gegen diese Pflichten eine Forderung an die Gesellschaft nicht aufrechnen.“
 
@@ -53,19 +59,24 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚AktG §57‘ bis ‚AktG §60‘ je 0
 * **Drei Veröffentlichungen (`nachfrist_abstaende_ag58`):** Die erste mindestens drei Monate, die letzte mindestens einen Monat vor Fristablauf; bei vinkulierten Aktien genügt statt dessen eine Aufforderung an den Säumigen mit mindestens einem Monat seit dem Empfang.
 * **Ausschluss erst am Ende (`verlust_erst_nach_erklaerung_ag58`):** Nachfrist mit Androhung, fruchtloser Ablauf, veröffentlichte Erklärung.
 * **Vormänner (`vormann_zwei_jahre_ag59`):** Nur, soweit vom Nachmann nicht zu erlangen, und nur für Beträge, die binnen zwei Jahren ab Anmeldung der Übertragung eingefordert werden. Nach einem Monat ohne Zahlung wird vermutet, dass nichts zu erlangen ist.
+* **Versteigerung (`versteigerung_vierzehn_tage_ag59`):** Ohne Börsenpreis wird versteigert, angekündigt und dem Ausgeschlossenen mitgeteilt mindestens 14 Tage vorher.
 * **Kein Erlass (`kein_erlass_ag60`):** Erlass und Aufrechnung durch den Zahlungspflichtigen befreien nicht.
 
-**Annahmen:** (1) Beträge in Cent. (2) Eine Veröffentlichung genau drei Monate (einen Monat) vor Fristablauf genügt. (3) Ein freies Ende einer Zahlungsfrist oder des Zweijahreszeitraums rückt nach Art 5 EuFrÜb. (4) Die Frist für die Vermutung beginnt mit dem späteren von Zahlungsaufforderung und Benachrichtigung.
+**Annahmen:** (1) Beträge in Cent. (2) Eine Veröffentlichung genau drei Monate (einen Monat) vor Fristablauf genügt. (3) Ein freies Ende einer Zahlungsfrist oder des Zweijahreszeitraums rückt nach Art 5 EuFrÜb. (4) Die Frist für die Vermutung beginnt mit dem späteren von Zahlungsaufforderung und Benachrichtigung. (5) Beteiligter im Sinn des sinngemäß angewendeten § 179 Abs 3 ist der ausgeschlossene Aktionär.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p59/abs3/satz2: Verweis auf § 179 Abs 3, der nicht Teil dieses Moduls ist.
+* @nicht-modelliert p58/abs4/satz1: Inhalt der neuen Urkunden; keine Rechtsfolge.
+* Aus § 179 Abs 3 der Verkauf selbst, den § 59 Abs 3 Satz 1 regelt; die übrigen Absätze des § 179 rechnet dieses Modul nicht.
+* @nicht-modelliert p179/abs1: Kraftloserklärung bei der Kapitalherabsetzung; § 59 verweist nicht darauf.
+* @nicht-modelliert p179/abs2: Verfahren der Kraftloserklärung bei der Kapitalherabsetzung; § 59 verweist nicht darauf.
+* @nicht-modelliert p179/abs3/satz1: Verkauf der neuen Aktien bei der Kapitalherabsetzung; für § 59 regelt ihn dessen Abs 3 Satz 1.
 * Die Höhe der Zinsen und die Art der Veröffentlichung nach § 18.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 57, 58, 59, 60 AktG | `nachfrist_abstaende_ag58`, `verlust_erst_nach_erklaerung_ag58`, `vormann_zwei_jahre_ag59`, `kein_erlass_ag60`
+-- Modultabelle: §§ 57, 58, 59, 60 AktG | `nachfrist_abstaende_ag58`, `verlust_erst_nach_erklaerung_ag58`, `vormann_zwei_jahre_ag59`, `kein_erlass_ag60`, `versteigerung_vierzehn_tage_ag59`
 
 namespace AustrianLawLean.AktG.Einzahlung57
 
@@ -83,31 +94,34 @@ private def gelesen {α : Type} (tag : Datum) (x : α) : Option α := if Datum.l
 
 /-! ## Einzahlung und Verzug (§ 57) -/
 
-/-- **§ 57 Abs 1:** Ist die Aufforderung des Vorstands richtig veröffentlicht? Gemäß § 18, wenn die Satzung nichts anderes
-    bestimmt, sonst nach der Satzung.
+/-- **§ 57 Abs 1:** Muss der Aktionär die Einlage jetzt einzahlen? Nach Aufforderung durch den Vorstand, die gemäß § 18
+    veröffentlicht ist oder, wenn die Satzung etwas anderes bestimmt, so wie sie es bestimmt. Ohne eine solche Aufforderung
+    verlangt § 57 keine Zahlung.
     @key 10002070/p57/abs1/satz1
     @key 10002070/p57/abs1/satz2 -/
-def aufforderungRichtig57 (tag : Datum) (satzungBestimmtAnders nachSatzung nachParagraf18 : Bool) : Option Bool :=
-  gelesen tag (if satzungBestimmtAnders then nachSatzung else nachParagraf18)
+def zahlungGeschuldet57 (tag : Datum) (aufgefordert satzungBestimmtAnders nachSatzung nachParagraf18 : Bool) : Option Ausgang :=
+  gelesen tag
+    (if aufgefordert && (if satzungBestimmtAnders then nachSatzung else nachParagraf18) then .besteht else .nichtGeregelt)
 
 /-- Die Folgen nicht rechtzeitiger Einzahlung. -/
 structure Folgen57 where
   /-- Zinsen ab diesem Tag (`none`: keine). -/
   zinsenAb : Option Datum
-  /-- Weitere Schadenersatzansprüche: nicht ausgeschlossen (`besteht`: es kann sie geben). -/
+  /-- Weitere Schadenersatzansprüche: nicht ausgeschlossen (`offen`: ob es sie gibt, folgt aus anderen Regeln). -/
   weitererSchadenMoeglich : Ausgang
   vertragsstrafe : Ausgang
   deriving DecidableEq
 
 /-- **§ 57 Abs 2 und 3:** Was folgt, wenn der eingeforderte Betrag nicht rechtzeitig gezahlt wird? Zinsen ab Fälligkeit,
-    weiterer Schadenersatz nicht ausgeschlossen, Vertragsstrafe nur, wenn die Satzung sie festsetzt.
+    weiterer Schadenersatz nicht ausgeschlossen (also möglich, nicht zugesprochen), Vertragsstrafe nur, wenn die Satzung sie
+    festsetzt.
     @key 10002070/p57/abs2/satz1
     @key 10002070/p57/abs2/satz2
     @key 10002070/p57/abs3 -/
 def folgenDesVerzugs57 (faellig : Datum) (rechtzeitig satzungSetztStrafeFest : Bool) : Option Folgen57 :=
   gelesen faellig
     (if rechtzeitig then { zinsenAb := none, weitererSchadenMoeglich := .nichtGeregelt, vertragsstrafe := .nichtGeregelt }
-     else { zinsenAb := some faellig, weitererSchadenMoeglich := .besteht,
+     else { zinsenAb := some faellig, weitererSchadenMoeglich := .offen,
             vertragsstrafe := if satzungSetztStrafeFest then .besteht else .nichtGeregelt })
 
 /-! ## Nachfrist und Ausschluss (§ 58) -/
@@ -167,19 +181,20 @@ def verlustig58 (tag : Datum) (androhung : Bool) (nachfristGenuegt : Wertung) (t
       | .offen => .offen
       | .nein => .ausgeschlossen)
 
-/-- **§ 58 Abs 4 Satz 1:** Sind die neuen Urkunden vollständig? Sie nennen die geleisteten Teilzahlungen und den
-    rückständigen Betrag.
-    @key 10002070/p58/abs4/satz1 -/
-def neueUrkundeVollstaendig58 (tag : Datum) (teilzahlungenAngegeben rueckstandAngegeben : Bool) : Option Bool :=
-  gelesen tag (teilzahlungenAngegeben && rueckstandAngegeben)
-
 /-- **§ 58 Abs 4 Satz 2:** Wie viel haftet der Ausgeschlossene für den Ausfall? Den Ausfall, höchstens den Rückstand
-    zusammen mit den später eingeforderten Beträgen. Wer nicht ausgeschlossen ist, haftet nach diesem Satz nicht.
+    zusammen mit den später eingeforderten Beträgen. Wer nicht ausgeschlossen ist, fällt nicht unter diesen Satz (`none`);
+    er schuldet die Einlage nach § 57.
     @key 10002070/p58/abs4/satz2 -/
 def ausfallHaftung58 (tag : Datum) (ausgeschlossen : Bool) (rueckstand spaeterEingefordert ausfall : Nat) : Option Nat :=
-  gelesen tag (if ausgeschlossen then min ausfall (rueckstand + spaeterEingefordert) else 0)
+  if ausgeschlossen then gelesen tag (min ausfall (rueckstand + spaeterEingefordert)) else none
 
 /-! ## Vormänner (§ 59) -/
+
+/-- **§ 59 Abs 1 Satz 2:** Muss die Gesellschaft den unmittelbaren Vormann benachrichtigen? Wenn sie einen früheren Aktionär
+    zur Zahlung auffordert und dieser selbst einen Vormann hat. Sonst sagt der Satz nichts.
+    @key 10002070/p59/abs1/satz2 -/
+def benachrichtigungVormann59 (tag : Datum) (aufforderungAnFrueherenAktionaer hatUnmittelbarenVormann : Bool) : Option Ausgang :=
+  gelesen tag (if aufforderungAnFrueherenAktionaer && hatUnmittelbarenVormann then .besteht else .nichtGeregelt)
 
 /-- **§ 59 Abs 1 Satz 3 mit Satz 2:** Wird vermutet, dass die Zahlung nicht zu erlangen ist? Wenn sie nicht innerhalb
     eines Monats seit Zahlungsaufforderung und Benachrichtigung des Vormanns eingegangen ist. Ohne Benachrichtigung gibt
@@ -225,19 +240,55 @@ def neueUrkundeAushaendigen59 (tag : Datum) (rueckstand gezahlt : Nat) : Option 
 inductive Verwertung59 where
   | boersensensal
   | oeffentlicheVersteigerung
-  | keinVerkauf
+  | nichtGeregelt
   | offen
   deriving DecidableEq, Repr
 
 /-- **§ 59 Abs 3 Satz 1:** Wie wird die Aktie verkauft, wenn die Zahlung von Vormännern nicht zu erlangen ist? Zum
-    Börsenpreis durch einen Börsesensal, ohne Börsenpreis durch öffentliche Versteigerung.
+    Börsenpreis durch einen Börsesensal, ohne Börsenpreis durch öffentliche Versteigerung. Ist sie zu erlangen, sagt der
+    Satz nichts.
     @key 10002070/p59/abs3/satz1 -/
 def verwertung59 (tag : Datum) (vonVormaennernNichtZuErlangen : Wertung) (hatBoersenpreis : Bool) : Option Verwertung59 :=
   gelesen tag
     (match vonVormaennernNichtZuErlangen with
       | .ja => if hatBoersenpreis then .boersensensal else .oeffentlicheVersteigerung
-      | .nein => .keinVerkauf
+      | .nein => .nichtGeregelt
       | .offen => .offen)
+
+/-- Was bei der öffentlichen Versteigerung nach § 179 Abs 3 sinngemäß gilt. -/
+structure Versteigerung59 where
+  /-- Müssen die Aktien an einen anderen Ort übersendet werden? -/
+  andererOrt : Ausgang
+  /-- Sind Veröffentlichung und Benachrichtigung rechtzeitig (mindestens 14 Tage vorher)? -/
+  ankuendigung : Wertung
+  /-- Ist der Erlös zu hinterlegen? Sonst ist er auszuzahlen. -/
+  hinterlegen : Bool
+  deriving DecidableEq
+
+/-- **§ 59 Abs 3 Satz 2 mit § 179 Abs 3:** Was gilt für die Versteigerung am Tag `versteigerung`? Ist am Sitz kein
+    angemessener Erfolg zu erwarten, anderer Ort; Zeit, Ort und Gegenstand veröffentlichen und den Ausgeschlossenen
+    benachrichtigen (außer wenn untunlich), beides mindestens 14 Tage vorher; Erlös auszahlen oder hinterlegen.
+    @key 10002070/p59/abs3/satz2
+    @key 10002070/p179/abs3/satz2
+    @key 10002070/p179/abs3/satz3
+    @key 10002070/p179/abs3/satz4
+    @key 10002070/p179/abs3/satz5
+    @key 10002070/p179/abs3/satz6 -/
+def versteigerung59 (k : Fristkalender) (versteigerung : Datum) (veroeffentlicht benachrichtigt : Option Datum)
+    (benachrichtigungUntunlich : Bool) (erfolgAmSitzZuErwarten : Wertung) (rechtZurHinterlegung : Bool) :
+    Option Versteigerung59 :=
+  let frist := Fristfunktion.rueckwaerts.ende k (versteigerung.toTag - 14)
+  let rechtzeitig : Option Datum → Wertung
+    | some d => frist.rechtzeitig d.toTag
+    | none => .nein
+  gelesen versteigerung
+    { andererOrt := match erfolgAmSitzZuErwarten with
+        | .ja => .nichtGeregelt
+        | .nein => .besteht
+        | .offen => .offen
+      ankuendigung := Wertung.und (rechtzeitig veroeffentlicht)
+        (Wertung.oder (Wertung.ofBool benachrichtigungUntunlich) (rechtzeitig benachrichtigt))
+      hinterlegen := rechtZurHinterlegung }
 
 /-! ## Keine Befreiung (§ 60) -/
 
@@ -303,23 +354,23 @@ theorem verlust_erst_nach_erklaerung_ag58 :
     zahlungVorFristablauf58 argKalender ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some .ja ∧
     ausfallHaftung58 ⟨2026, 6, 2⟩ true 300 100 500 = some 400 ∧
     ausfallHaftung58 ⟨2026, 6, 2⟩ true 300 100 250 = some 250 ∧
-    ausfallHaftung58 ⟨2026, 6, 2⟩ false 300 100 500 = some 0 ∧
-    neueUrkundeVollstaendig58 ⟨2026, 6, 2⟩ true false = some false ∧
-    neueUrkundeVollstaendig58 ⟨2026, 6, 2⟩ false true = some false := by
+    ausfallHaftung58 ⟨2026, 6, 2⟩ false 300 100 500 = none ∧
+    ausfallHaftung58 ⟨2026, 6, 2⟩ false 300 100 0 = none := by
   decide +kernel
 
 /-- Folgen des Verzugs und Aufforderung: Zinsen ab Fälligkeit, Schadenersatz bleibt möglich, Strafe nur mit Satzung. -/
 theorem verzug_folgen_ag57 :
     folgenDesVerzugs57 ⟨2026, 3, 2⟩ false true =
-      some { zinsenAb := some ⟨2026, 3, 2⟩, weitererSchadenMoeglich := .besteht, vertragsstrafe := .besteht } ∧
+      some { zinsenAb := some ⟨2026, 3, 2⟩, weitererSchadenMoeglich := .offen, vertragsstrafe := .besteht } ∧
     folgenDesVerzugs57 ⟨2026, 3, 2⟩ false false =
-      some { zinsenAb := some ⟨2026, 3, 2⟩, weitererSchadenMoeglich := .besteht, vertragsstrafe := .nichtGeregelt } ∧
+      some { zinsenAb := some ⟨2026, 3, 2⟩, weitererSchadenMoeglich := .offen, vertragsstrafe := .nichtGeregelt } ∧
     folgenDesVerzugs57 ⟨2026, 3, 2⟩ true true =
       some { zinsenAb := none, weitererSchadenMoeglich := .nichtGeregelt, vertragsstrafe := .nichtGeregelt } ∧
-    aufforderungRichtig57 ⟨2026, 3, 2⟩ false true false = some false ∧
-    aufforderungRichtig57 ⟨2026, 3, 2⟩ false false true = some true ∧
-    aufforderungRichtig57 ⟨2026, 3, 2⟩ true true false = some true ∧
-    aufforderungRichtig57 ⟨2026, 3, 2⟩ true false true = some false := by
+    zahlungGeschuldet57 ⟨2026, 3, 2⟩ true false false true = some .besteht ∧
+    zahlungGeschuldet57 ⟨2026, 3, 2⟩ false false false true = some .nichtGeregelt ∧
+    zahlungGeschuldet57 ⟨2026, 3, 2⟩ true false true false = some .nichtGeregelt ∧
+    zahlungGeschuldet57 ⟨2026, 3, 2⟩ true true true false = some .besteht ∧
+    zahlungGeschuldet57 ⟨2026, 3, 2⟩ true true false true = some .nichtGeregelt := by
   decide
 
 /-- Vormänner: Die Vermutung entsteht erst nach dem Monat (ab der späteren von Aufforderung und Benachrichtigung);
@@ -343,8 +394,29 @@ theorem vormann_zwei_jahre_ag59 :
     neueUrkundeAushaendigen59 ⟨2026, 3, 9⟩ 500 499 = some false ∧
     verwertung59 ⟨2026, 3, 9⟩ .ja true = some .boersensensal ∧
     verwertung59 ⟨2026, 3, 9⟩ .ja false = some .oeffentlicheVersteigerung ∧
-    verwertung59 ⟨2026, 3, 9⟩ .nein true = some .keinVerkauf ∧
-    verwertung59 ⟨2026, 3, 9⟩ .offen true = some .offen := by
+    verwertung59 ⟨2026, 3, 9⟩ .nein true = some .nichtGeregelt ∧
+    verwertung59 ⟨2026, 3, 9⟩ .offen true = some .offen ∧
+    benachrichtigungVormann59 ⟨2026, 3, 9⟩ true true = some .besteht ∧
+    benachrichtigungVormann59 ⟨2026, 3, 9⟩ true false = some .nichtGeregelt ∧
+    benachrichtigungVormann59 ⟨2026, 3, 9⟩ false true = some .nichtGeregelt := by
+  decide +kernel
+
+/-- Versteigerung am 22. April 2026: 14 Tage vorher ist der 8. April, ein Tag später ist zu spät; ohne
+    Benachrichtigung nur, wenn sie untunlich ist; ohne angemessenen Erfolg am Sitz anderer Ort. -/
+theorem versteigerung_vierzehn_tage_ag59 :
+    versteigerung59 argKalender ⟨2026, 4, 22⟩ (some ⟨2026, 4, 8⟩) (some ⟨2026, 4, 8⟩) false .ja false =
+      some { andererOrt := .nichtGeregelt, ankuendigung := .ja, hinterlegen := false } ∧
+    versteigerung59 argKalender ⟨2026, 4, 22⟩ (some ⟨2026, 4, 9⟩) (some ⟨2026, 4, 8⟩) false .nein true =
+      some { andererOrt := .besteht, ankuendigung := .nein, hinterlegen := true } ∧
+    versteigerung59 argKalender ⟨2026, 4, 22⟩ (some ⟨2026, 4, 8⟩) (some ⟨2026, 4, 9⟩) false .offen false =
+      some { andererOrt := .offen, ankuendigung := .nein, hinterlegen := false } ∧
+    versteigerung59 argKalender ⟨2026, 4, 22⟩ (some ⟨2026, 4, 8⟩) none true .ja false =
+      some { andererOrt := .nichtGeregelt, ankuendigung := .ja, hinterlegen := false } ∧
+    versteigerung59 argKalender ⟨2026, 4, 22⟩ (some ⟨2026, 4, 8⟩) none false .ja false =
+      some { andererOrt := .nichtGeregelt, ankuendigung := .nein, hinterlegen := false } ∧
+    versteigerung59 argKalender ⟨2026, 4, 22⟩ none (some ⟨2026, 4, 8⟩) false .ja false =
+      some { andererOrt := .nichtGeregelt, ankuendigung := .nein, hinterlegen := false } ∧
+    versteigerung59 argKalender ⟨2009, 7, 31⟩ none none true .ja false = none := by
   decide +kernel
 
 /-- Kein Erlass und keine Aufrechnung durch den Schuldner; die übrigen Wege und andere Pflichten regelt § 60 nicht. -/
@@ -359,8 +431,11 @@ theorem kein_erlass_ag60 :
 
 /-- Jede Funktion antwortet ab dem 1. August 2009 und nicht am Vortag. -/
 theorem geltungstage_ag57 :
-    (aufforderungRichtig57 ⟨2009, 8, 1⟩ false true true).isSome = true ∧
-    aufforderungRichtig57 ⟨2009, 7, 31⟩ false true true = none ∧
+    (zahlungGeschuldet57 ⟨2009, 8, 1⟩ true false true true).isSome = true ∧
+    zahlungGeschuldet57 ⟨2009, 7, 31⟩ true false true true = none ∧
+    (benachrichtigungVormann59 ⟨2009, 8, 1⟩ true true).isSome = true ∧
+    benachrichtigungVormann59 ⟨2009, 7, 31⟩ true true = none ∧
+    (versteigerung59 argKalender ⟨2009, 8, 1⟩ none none true .ja false).isSome = true ∧
     (folgenDesVerzugs57 ⟨2009, 8, 1⟩ true true).isSome = true ∧
     folgenDesVerzugs57 ⟨2009, 7, 31⟩ true true = none ∧
     (nachfristGenuegt58 argKalender { beispielNachfrist58 with fristende := ⟨2009, 8, 1⟩ }).isSome = true ∧
@@ -369,8 +444,6 @@ theorem geltungstage_ag57 :
     zahlungVorFristablauf58 argKalender ⟨2009, 9, 1⟩ ⟨2009, 7, 31⟩ = none ∧
     (verlustig58 ⟨2009, 8, 1⟩ true .ja true true).isSome = true ∧
     verlustig58 ⟨2009, 7, 31⟩ true .ja true true = none ∧
-    (neueUrkundeVollstaendig58 ⟨2009, 8, 1⟩ true true).isSome = true ∧
-    neueUrkundeVollstaendig58 ⟨2009, 7, 31⟩ true true = none ∧
     (ausfallHaftung58 ⟨2009, 8, 1⟩ true 1 1 1).isSome = true ∧
     ausfallHaftung58 ⟨2009, 7, 31⟩ true 1 1 1 = none ∧
     (vermutungNichtZuErlangen59 argKalender ⟨2009, 8, 1⟩ none none ⟨2010, 1, 1⟩).isSome = true ∧

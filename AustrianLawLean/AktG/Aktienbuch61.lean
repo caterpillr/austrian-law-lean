@@ -6,6 +6,8 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, Aktiengesetz (Gesetzesnummer `10002070`): § 61 (`NOR40162300`) (Geltungsbeginn 1. Oktober 2014), § 62 (`NOR40233220`) (Geltungsbeginn 1. Juli 2021). Gelesene Vorfassungen: § 61 `NOR40130134`, § 62 `NOR40130135`; für sie gibt das Modul keine Antwort.
 
+**Übergang (§ 262 Abs 32):** § 61 Abs 5 gilt für Dividendenansprüche aus Gewinnverwendungsbeschlüssen, die nach dem 30. September 2014 gefasst werden. Für frühere Beschlüsse gibt `dividendeVerfallen61` keine Antwort.
+
 Erklärungen der Begriffe: Das **Aktienbuch** ist das Verzeichnis der Namensaktionäre, das die Gesellschaft führt. Das **Indossament** ist die Übertragung durch schriftlichen Vermerk auf der Urkunde. **Vinkulierung** heißt: Die Übertragung braucht die Zustimmung der Gesellschaft.
 
 Zitate:
@@ -61,7 +63,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚AktG §61‘ (4 Rechtssätze, alle ge
 
 * **Wer als Aktionär gilt (`aktionaer_nur_wenn_eingetragen_ag61`):** Gegenüber der Gesellschaft nur, wer im Aktienbuch steht.
 * **Kreditinstitut (`stimmabgabe_bleibt_gueltig_ag61`):** Ohne Ermächtigung in Textform darf es nicht stimmen; seine Stimmen sind trotzdem gültig.
-* **Verfall (`dividende_verfaellt_ag61`):** Ist niemand eingetragen, verfällt die Dividende mit Ende des Geschäftsjahres des Beschlusses.
+* **Verfall (`dividende_verfaellt_ag61`):** Ist bis zum Ende des Geschäftsjahres niemand eingetragen, verfällt die Dividende mit diesem Ende; das gilt für Beschlüsse seit Oktober 2014.
 * **Gestattung (`gestattung_alle_voraussetzungen_ag62`):** Nur bei versagter Zustimmung, eingezahltem eingefordertem Betrag, ohne wichtigen Grund und ohne Schaden für Gesellschaft, Aktionäre und Gläubiger.
 * **Ersatzerwerber (`ersatzerwerber_ein_monat_ag62`):** Teilt die Gesellschaft binnen eines Monats eingeschrieben mit, sie gestatte die Übertragung an einen anderen, so wirkt die Gestattung nicht.
 
@@ -70,6 +72,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚AktG §61‘ (4 Rechtssätze, alle ge
 ## Nicht modelliert
 
 * @nicht-modelliert p62/abs3/satz4: nur der Vermerk über aufgehobene Absätze.
+* @nicht-modelliert p62/abs1/satz1: Befugnis zur Übertragung durch Indossament; ohne die Regeln des Wechselgesetzes wird sie nicht geprüft.
 * @nicht-modelliert p62/abs1/satz2: Form des Indossaments, Rechtsausweis und Herausgabe nach Art 12, 13 und 16 WG; dazu gibt es kein Modul.
 * Das Einsichtsrecht in das Aktienbuch (RS0035082) und das Verfahren vor Gericht.
 
@@ -157,17 +160,19 @@ def fehlendeAngaben61 (tag : Datum) (e : Eintrag61) (enthalten : List Angabe61) 
 
 /-! ## Wer als Aktionär gilt, Stimmrecht, Umschreibung, Löschung, Verfall (§ 61 Abs 2 bis 5) -/
 
-/-- **§ 61 Abs 2 Satz 1:** Gilt die Person im Verhältnis zur Gesellschaft als Aktionär? Nur wenn eingetragen.
+/-- **§ 61 Abs 2 Satz 1:** Gilt die Person als Aktionär? Im Verhältnis zur Gesellschaft nur, wenn sie eingetragen ist; für
+    andere Verhältnisse sagt der Satz nichts.
     @key 10002070/p61/abs2/satz1 -/
-def giltAlsAktionaer61 (tag : Datum) (eingetragen : Bool) : Option Ausgang :=
-  gelesen ab61 tag (if eingetragen then .besteht else .ausgeschlossen)
+def giltAlsAktionaer61 (tag : Datum) (imVerhaeltnisZurGesellschaft eingetragen : Bool) : Option Ausgang :=
+  gelesen ab61 tag
+    (if !imVerhaeltnisZurGesellschaft then .nichtGeregelt else if eingetragen then .besteht else .ausgeschlossen)
 
 /-- Stimmrechtsausübung durch ein eingetragenes Kreditinstitut. -/
 structure Stimmrecht61 where
   /-- Darf es das Stimmrecht ausüben? -/
   befugt : Ausgang
-  /-- Ändert das Fehlen der Ermächtigung die Gültigkeit der Stimmen? -/
-  stimmabgabeBleibtGueltig : Bool
+  /-- Macht das Fehlen der Ermächtigung die Stimmabgabe ungültig? -/
+  gueltigkeitBeruehrt : Ausgang
   deriving DecidableEq
 
 /-- **§ 61 Abs 2 Satz 2 und 3:** Gehören die Aktien dem eingetragenen Kreditinstitut nicht, so braucht es zum Stimmen
@@ -176,16 +181,16 @@ structure Stimmrecht61 where
     @key 10002070/p61/abs2/satz3 -/
 def stimmrechtKreditinstitut61 (tag : Datum) (kreditinstitutEingetragen aktienGehoerenAnderem ermaechtigungInTextform : Bool) :
     Option Stimmrecht61 :=
+  let betroffen := kreditinstitutEingetragen && aktienGehoerenAnderem
   gelesen ab61 tag
-    { befugt := if kreditinstitutEingetragen && aktienGehoerenAnderem then
-        (if ermaechtigungInTextform then .besteht else .ausgeschlossen)
-        else .nichtGeregelt,
-      stimmabgabeBleibtGueltig := true }
+    { befugt := if betroffen then (if ermaechtigungInTextform then .besteht else .ausgeschlossen) else .nichtGeregelt,
+      gueltigkeitBeruehrt := if betroffen && !ermaechtigungInTextform then .ausgeschlossen else .nichtGeregelt }
 
-/-- **§ 61 Abs 3:** Erfolgen Löschung und Neueintragung? Auf Mitteilung und Nachweis.
+/-- **§ 61 Abs 3:** Erfolgen Löschung und Neueintragung, wenn die Aktie übergegangen ist? Auf Mitteilung und Nachweis.
+    Ohne sie sagt Abs 3 nichts (Abs 4 kennt eine Löschung durch die Gesellschaft).
     @key 10002070/p61/abs3 -/
 def umschreibung61 (tag : Datum) (mitgeteilt nachgewiesen : Bool) : Option Ausgang :=
-  gelesen ab61 tag (if mitgeteilt && nachgewiesen then .besteht else .ausgeschlossen)
+  gelesen ab61 tag (if mitgeteilt && nachgewiesen then .besteht else .nichtGeregelt)
 
 /-- **§ 61 Abs 4:** Darf die Gesellschaft eine nach ihrer Ansicht unrichtige Eintragung löschen? Nur nach nachweislicher
     Benachrichtigung der Beteiligten und Setzen einer angemessenen Frist, nach deren Ablauf und ohne Widerspruch innerhalb
@@ -202,32 +207,26 @@ def loeschungErlaubt61 (tag : Datum) (nachweislichBenachrichtigt fristGesetzt : 
       | .nein => .ausgeschlossen
       | .offen => .offen)
 
-/-- **§ 61 Abs 5:** Ist der Dividendenanspruch verfallen? Wenn niemand als Aktionär eingetragen ist, mit Ablauf des
-    Geschäftsjahres, in dem der Gewinnverwendungsbeschluss gefasst wurde. `geschaeftsjahrEnde` ist das Ende dieses Jahres,
-    `stand` der gefragte Tag; der Zeitablauf rückt nicht.
+/-- **§ 61 Abs 5:** Ist der Dividendenanspruch verfallen? Wenn bis zum Ablauf des Geschäftsjahres des Gewinnverwendungs-
+    beschlusses (`beschluss`, Ende `geschaeftsjahrEnde`) niemand als Aktionär eingetragen ist, mit diesem Ablauf. `stand`
+    ist der gefragte Tag; der Zeitablauf rückt nicht. `none`: Beschluss vor dem 1. Oktober 2014 (§ 262 Abs 32) oder nach
+    dem Ende des Geschäftsjahres.
     @key 10002070/p61/abs5 -/
-def dividendeVerfallen61 (jemandEingetragen : Bool) (geschaeftsjahrEnde stand : Datum) : Option Bool :=
-  gelesen ab61 stand (!jemandEingetragen && Datum.lt geschaeftsjahrEnde stand)
+def dividendeVerfallen61 (beschluss geschaeftsjahrEnde stand : Datum) (eingetragenBisEnde : Bool) : Option Bool :=
+  if Datum.lt beschluss ab61 || Datum.lt geschaeftsjahrEnde beschluss then none
+  else some (!eingetragenBisEnde && Datum.lt geschaeftsjahrEnde stand)
 
 /-! ## Indossament (§ 62 Abs 1) -/
 
-/-- Was die Gesellschaft bei der Anmeldung prüft. -/
-inductive Pruefung62 where
-  | reiheDerIndossamenteUndAbtretungen
-  | unterschriften
-  deriving DecidableEq, Repr
-
-/-- **§ 62 Abs 1 Satz 4:** Muss die Gesellschaft das prüfen? Die Reihe ja, die Unterschriften nicht.
+/-- **§ 62 Abs 1 Satz 3 und 4:** Kann die Eintragung des Erwerbers erfolgen? Die Urkunde ist vorzulegen, die Gesellschaft
+    prüft die Ordnungsmäßigkeit der Reihe der Indossamente und Abtretungserklärungen (nicht die Unterschriften); bei
+    vinkulierten Aktien muss die Zustimmung erteilt oder die Übertragung gerichtlich gestattet sein (Abs 2 und 3).
+    @key 10002070/p62/abs1/satz3
     @key 10002070/p62/abs1/satz4 -/
-def pruefpflicht62 (tag : Datum) (p : Pruefung62) : Option Ausgang :=
-  gelesen ab62 tag (match p with | .reiheDerIndossamenteUndAbtretungen => .besteht | .unterschriften => .ausgeschlossen)
-
-/-- **§ 62 Abs 1 Satz 1 und 3:** Kann die Eintragung des Erwerbers erfolgen? Die Namensaktie ist durch Indossament
-    übertragbar; bei der Anmeldung ist die Urkunde vorzulegen, die Reihe muss ordnungsgemäß sein.
-    @key 10002070/p62/abs1/satz1
-    @key 10002070/p62/abs1/satz3 -/
-def erwerberEintragbar62 (tag : Datum) (urkundeVorgelegt : Bool) (reiheOrdnungsgemaess : Wertung) : Option Wertung :=
-  gelesen ab62 tag (Wertung.und (Wertung.ofBool urkundeVorgelegt) reiheOrdnungsgemaess)
+def erwerberEintragbar62 (tag : Datum) (urkundeVorgelegt : Bool) (reiheOrdnungsgemaess : Wertung)
+    (vinkuliert zustimmungOderGestattung : Bool) : Option Wertung :=
+  gelesen ab62 tag (Wertung.und (Wertung.ofBool (urkundeVorgelegt && (!vinkuliert || zustimmungOderGestattung)))
+    reiheOrdnungsgemaess)
 
 /-! ## Vinkulierung (§ 62 Abs 2 und 3) -/
 
@@ -354,27 +353,28 @@ theorem pflichtangaben_je_fall_ag61 :
   decide
 
 theorem aktionaer_nur_wenn_eingetragen_ag61 :
-    giltAlsAktionaer61 ⟨2026, 1, 1⟩ true = some .besteht ∧
-    giltAlsAktionaer61 ⟨2026, 1, 1⟩ false = some .ausgeschlossen := by
+    giltAlsAktionaer61 ⟨2026, 1, 1⟩ true true = some .besteht ∧
+    giltAlsAktionaer61 ⟨2026, 1, 1⟩ true false = some .ausgeschlossen ∧
+    giltAlsAktionaer61 ⟨2026, 1, 1⟩ false true = some .nichtGeregelt := by
   decide
 
 theorem stimmabgabe_bleibt_gueltig_ag61 :
     stimmrechtKreditinstitut61 ⟨2026, 1, 1⟩ true true false =
-      some { befugt := .ausgeschlossen, stimmabgabeBleibtGueltig := true } ∧
+      some { befugt := .ausgeschlossen, gueltigkeitBeruehrt := .ausgeschlossen } ∧
     stimmrechtKreditinstitut61 ⟨2026, 1, 1⟩ true true true =
-      some { befugt := .besteht, stimmabgabeBleibtGueltig := true } ∧
+      some { befugt := .besteht, gueltigkeitBeruehrt := .nichtGeregelt } ∧
     stimmrechtKreditinstitut61 ⟨2026, 1, 1⟩ true false false =
-      some { befugt := .nichtGeregelt, stimmabgabeBleibtGueltig := true } ∧
+      some { befugt := .nichtGeregelt, gueltigkeitBeruehrt := .nichtGeregelt } ∧
     stimmrechtKreditinstitut61 ⟨2026, 1, 1⟩ false true false =
-      some { befugt := .nichtGeregelt, stimmabgabeBleibtGueltig := true } := by
+      some { befugt := .nichtGeregelt, gueltigkeitBeruehrt := .nichtGeregelt } := by
   decide
 
 /-- Umschreibung nur auf Mitteilung und Nachweis; Löschung nur nach Benachrichtigung, angemessener Frist, deren Ablauf
     und ohne Widerspruch. -/
 theorem loeschung_nur_nach_verfahren_ag61 :
     umschreibung61 ⟨2026, 1, 1⟩ true true = some .besteht ∧
-    umschreibung61 ⟨2026, 1, 1⟩ true false = some .ausgeschlossen ∧
-    umschreibung61 ⟨2026, 1, 1⟩ false true = some .ausgeschlossen ∧
+    umschreibung61 ⟨2026, 1, 1⟩ true false = some .nichtGeregelt ∧
+    umschreibung61 ⟨2026, 1, 1⟩ false true = some .nichtGeregelt ∧
     loeschungErlaubt61 ⟨2026, 1, 1⟩ true true .ja true false = some .besteht ∧
     loeschungErlaubt61 ⟨2026, 1, 1⟩ false true .ja true false = some .ausgeschlossen ∧
     loeschungErlaubt61 ⟨2026, 1, 1⟩ true false .ja true false = some .ausgeschlossen ∧
@@ -384,11 +384,17 @@ theorem loeschung_nur_nach_verfahren_ag61 :
     loeschungErlaubt61 ⟨2026, 1, 1⟩ true true .offen true false = some .offen := by
   decide
 
-/-- Verfall erst nach dem Ende des Geschäftsjahres, nie bei eingetragenem Aktionär. -/
+/-- Verfall erst nach dem Ende des Geschäftsjahres, nie bei rechtzeitig eingetragenem Aktionär; Beschlüsse vor Oktober
+    2014 bleiben ohne Antwort. -/
 theorem dividende_verfaellt_ag61 :
-    dividendeVerfallen61 false ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = some false ∧
-    dividendeVerfallen61 false ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = some true ∧
-    dividendeVerfallen61 true ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = some false := by
+    dividendeVerfallen61 ⟨2026, 5, 4⟩ ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ false = some false ∧
+    dividendeVerfallen61 ⟨2026, 5, 4⟩ ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ false = some true ∧
+    dividendeVerfallen61 ⟨2026, 5, 4⟩ ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ true = some false ∧
+    dividendeVerfallen61 ⟨2012, 5, 4⟩ ⟨2012, 12, 31⟩ ⟨2026, 1, 1⟩ false = none ∧
+    dividendeVerfallen61 ⟨2014, 9, 30⟩ ⟨2014, 12, 31⟩ ⟨2026, 1, 1⟩ false = none ∧
+    dividendeVerfallen61 ⟨2014, 10, 1⟩ ⟨2014, 12, 31⟩ ⟨2026, 1, 1⟩ false = some true ∧
+    dividendeVerfallen61 ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ false = some true ∧
+    dividendeVerfallen61 ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ ⟨2027, 1, 2⟩ false = none := by
   decide
 
 /-- Ein vinkulierter Aktionär, dem die Zustimmung versagt wurde: eingezahlt, nichts spricht dagegen. -/
@@ -420,11 +426,12 @@ theorem verweigerung_nur_aus_wichtigem_grund_ag62 :
     nominierungErsatzerwerber62 ⟨2026, 1, 1⟩ (some .hauptversammlung) false = some .ausgeschlossen ∧
     nominierungErsatzerwerber62 ⟨2026, 1, 1⟩ (some .hauptversammlung) true = some .besteht ∧
     nominierungErsatzerwerber62 ⟨2026, 1, 1⟩ (some .aufsichtsrat) false = some .nichtGeregelt ∧
-    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .ja = some .ja ∧
-    erwerberEintragbar62 ⟨2026, 1, 1⟩ false .ja = some .nein ∧
-    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .nein = some .nein ∧
-    pruefpflicht62 ⟨2026, 1, 1⟩ .reiheDerIndossamenteUndAbtretungen = some .besteht ∧
-    pruefpflicht62 ⟨2026, 1, 1⟩ .unterschriften = some .ausgeschlossen := by
+    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .ja false false = some .ja ∧
+    erwerberEintragbar62 ⟨2026, 1, 1⟩ false .ja false false = some .nein ∧
+    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .nein false false = some .nein ∧
+    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .ja true false = some .nein ∧
+    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .ja true true = some .ja ∧
+    erwerberEintragbar62 ⟨2026, 1, 1⟩ true .offen true true = some .offen := by
   decide
 
 /-- Rechtskraft am 2. März 2026: Zugang bis 2. April sperrt; abgesendet in der Frist und später zugegangen: offen;
@@ -449,20 +456,16 @@ theorem ersatzerwerber_ein_monat_ag62 :
 theorem geltungstage_ag61 :
     (pflichtangaben61 ⟨2014, 10, 1⟩ beispiel61).isSome = true ∧
     pflichtangaben61 ⟨2014, 9, 30⟩ beispiel61 = none ∧
-    (giltAlsAktionaer61 ⟨2014, 10, 1⟩ true).isSome = true ∧
-    giltAlsAktionaer61 ⟨2014, 9, 30⟩ true = none ∧
+    (giltAlsAktionaer61 ⟨2014, 10, 1⟩ true true).isSome = true ∧
+    giltAlsAktionaer61 ⟨2014, 9, 30⟩ true true = none ∧
     (stimmrechtKreditinstitut61 ⟨2014, 10, 1⟩ true true true).isSome = true ∧
     stimmrechtKreditinstitut61 ⟨2014, 9, 30⟩ true true true = none ∧
     (umschreibung61 ⟨2014, 10, 1⟩ true true).isSome = true ∧
     umschreibung61 ⟨2014, 9, 30⟩ true true = none ∧
     (loeschungErlaubt61 ⟨2014, 10, 1⟩ true true .ja true false).isSome = true ∧
     loeschungErlaubt61 ⟨2014, 9, 30⟩ true true .ja true false = none ∧
-    (dividendeVerfallen61 true ⟨2010, 1, 1⟩ ⟨2014, 10, 1⟩).isSome = true ∧
-    dividendeVerfallen61 true ⟨2010, 1, 1⟩ ⟨2014, 9, 30⟩ = none ∧
-    (pruefpflicht62 ⟨2021, 7, 1⟩ .unterschriften).isSome = true ∧
-    pruefpflicht62 ⟨2021, 6, 30⟩ .unterschriften = none ∧
-    (erwerberEintragbar62 ⟨2021, 7, 1⟩ true .ja).isSome = true ∧
-    erwerberEintragbar62 ⟨2021, 6, 30⟩ true .ja = none ∧
+    (erwerberEintragbar62 ⟨2021, 7, 1⟩ true .ja false false).isSome = true ∧
+    erwerberEintragbar62 ⟨2021, 6, 30⟩ true .ja false false = none ∧
     (zustaendig62 ⟨2021, 7, 1⟩ none).isSome = true ∧
     zustaendig62 ⟨2021, 6, 30⟩ none = none ∧
     (nominierungErsatzerwerber62 ⟨2021, 7, 1⟩ none false).isSome = true ∧

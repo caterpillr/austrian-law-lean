@@ -338,6 +338,7 @@ import AustrianLawLean.AktG.Aktienbuch61
 import AustrianLawLean.AktG.EigeneAktien65a
 import AustrianLawLean.AktG.Eintragungsfolgen33
 import AustrianLawLean.AktG.Einzahlung57
+import AustrianLawLean.AktG.ErwerbEigenerAktien65
 import AustrianLawLean.AktG.FormKonzern
 import AustrianLawLean.AktG.GruenderFirma
 import AustrianLawLean.AktG.Gruendungshaftung39
