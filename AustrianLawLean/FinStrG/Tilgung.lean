@@ -133,7 +133,7 @@ theorem tilgung_freier_tag_beispiele :
     let a : Bestrafung := ⟨false, ⟨2021, 6, 1⟩, some ⟨2021, 12, 26⟩⟩
     let b : Bestrafung := ⟨true, ⟨2026, 12, 28⟩, some ⟨2027, 1, 7⟩⟩
     getilgt (some ⟨2026, 12, 26⟩) ⟨2026, 12, 26⟩ = .nein ∧ getilgt (some ⟨2026, 12, 26⟩) ⟨2026, 12, 28⟩ = .offen ∧ getilgt (some ⟨2026, 12, 26⟩) ⟨2026, 12, 29⟩ = .ja ∧ tilgungsenden [a, b] = none ∧ tilgungsenden [a, { b with rechtskraft := ⟨2026, 12, 29⟩ }] = some [some ⟨2026, 12, 26⟩, some ⟨2030, 1, 7⟩] ∧
-    getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 6, 1⟩ = .nein ∧ getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 7, 1⟩ = .offen ∧ getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 7, 2⟩ = .ja ∧ getilgt (some ⟨2000, 6, 1⟩) ⟨2000, 6, 5⟩ = .ja := by
+    getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 6, 1⟩ = .nein ∧ getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 7, 1⟩ = .offen ∧ getilgt (some ⟨1998, 6, 1⟩) ⟨1998, 7, 2⟩ = .ja ∧ getilgt (some ⟨1999, 6, 1⟩) ⟨1999, 6, 20⟩ = .offen ∧ getilgt (some ⟨2000, 6, 1⟩) ⟨2000, 6, 5⟩ = .ja := by
   decide +kernel
 
 /-- **Befund (Abs 4):** Wird die zweite Strafe spätestens am letzten Tag der ersten Frist rechtskräftig, haben beide dasselbe Ende, und es liegt nicht vor dem der ersten allein. -/

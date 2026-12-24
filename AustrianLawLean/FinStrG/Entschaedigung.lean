@@ -204,7 +204,7 @@ def klageMoeglich (a : Aufforderung) (heute : Datum) : Wertung :=
 theorem finstrg_klage_beispiele :
     let a : Aufforderung := ⟨some ⟨2026, 6, 26⟩, none, false⟩
     klageMoeglich a ⟨2026, 12, 23⟩ = .nein ∧ klageMoeglich a ⟨2026, 12, 26⟩ = .nein ∧ klageMoeglich a ⟨2026, 12, 28⟩ = .offen ∧ klageMoeglich a ⟨2026, 12, 29⟩ = .ja ∧ klageMoeglich { a with erhalten := none } ⟨2026, 12, 29⟩ = .nein ∧ klageMoeglich { a with wiederaufgenommen := true } ⟨2026, 12, 29⟩ = .nein ∧
-    klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 9, 1⟩ = .ja ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 8, 31⟩ = .nein ∧ klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 9, 1⟩) } ⟨2026, 12, 29⟩ = .offen := by
+    klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 9, 1⟩ = .ja ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 8, 31⟩ = .nein ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2027, 2, 1⟩) } ⟨2026, 12, 1⟩ = .nein ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2027, 2, 1⟩) } ⟨2026, 12, 29⟩ = .ja ∧ klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 9, 1⟩) } ⟨2026, 12, 29⟩ = .offen := by
   decide +kernel
 
 /-! ## Verjährung (§ 191) und Rückforderung (§ 194 Abs 2) -/

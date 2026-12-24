@@ -73,7 +73,7 @@ def pauschale (tag : Datum) (geldstrafeCent freiheitsstrafeTage : Nat) : Option 
 theorem finanz_pauschalkosten_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
     pauschale t 300000 0 = some 30000 ∧ pauschale t 500000 0 = some 50000 ∧ pauschale t 500010 0 = some 50000 ∧ pauschale t 499990 0 = some 49999 ∧ pauschale t 0 30 = some 15000 ∧ pauschale t 0 101 = some 50000 ∧ pauschale t 400000 30 = some 50000 ∧ pauschale t 300000 30 = some 45000 ∧
-    pauschale ⟨2011, 1, 1⟩ 0 1 = some 500 ∧ pauschale ⟨2010, 12, 31⟩ 0 1 = some 363 ∧ pauschale ⟨2010, 12, 31⟩ 500000 0 = some 36300 ∧ pauschale ⟨2002, 1, 1⟩ 100000 0 = some 10000 ∧ pauschale ⟨2001, 12, 31⟩ 100000 0 = none := by
+    pauschale ⟨2011, 1, 1⟩ 0 1 = some 500 ∧ pauschale ⟨2010, 12, 31⟩ 0 1 = some 363 ∧ pauschale ⟨2010, 12, 31⟩ 0 2 = some 726 ∧ pauschale ⟨2010, 12, 31⟩ 500000 0 = some 36300 ∧ pauschale ⟨2002, 1, 1⟩ 100000 0 = some 10000 ∧ pauschale ⟨2001, 12, 31⟩ 100000 0 = none := by
   decide
 
 /-- **Befund:** Ab 5 000 Euro Geldstrafe beträgt der Pauschalbeitrag immer 500 Euro. -/
