@@ -24,14 +24,14 @@ Früher: § 213 `NOR40144963` (2013 bis 31. August 2025), § 219 `NOR12043251` (
 
 Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 209 (2/0/0), § 210 (1/2/0), § 211 (0/0/0), § 212 (1/4/0), § 213 (2/0/0), § 214 (30/18/0), § 215 (6/2/0), § 217 (0/2/0), § 218 (1/0/0), § 219 (0/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze.
 
-* **OGH 13 Os 72/00, 12 Os 38/76:** Der Freispruch nach § 214 setzt voraus, dass ein von der Finanzstrafbehörde zu ahndendes Finanzvergehen in Betracht kommt.
+* **OGH 12 Os 38/76:** Der Freispruch nach § 214 »setzt die Möglichkeit einer anderweitigen finanzstrafbehördlichen Zuständigkeit« voraus.
 * **OGH 14 Os 18/91, 11 Os 101/88:** Die Frage der Zuständigkeit geht den anderen Gründen für einen Freispruch vor.
 * **OGH 12 Os 24/73:** Das Gericht muss auch noch bei der Urteilsfällung zuständig sein; sonst ist der Schuldspruch nichtig (§ 281 Abs 1 Z 9 lit a StPO).
 * **OGH 15 Os 112/91:** Ist die Strafbarkeit durch (absolute) Verjährung erloschen, ergeht ein Freispruch nach § 259 Z 3 StPO.
 * **OGH 13 Os 71/06z:** § 214 ermöglicht neben einer Verurteilung wegen derselben Tat einen »sonst unzulässigen Subsumtionsfreispruch«.
-* **OGH 11 Os 142/06a:** Auch ein schon rechtskräftiger Schuldspruch fällt weg, wenn nach einem weiteren Rechtsgang die Grenze der gerichtlichen Zuständigkeit nicht mehr erreicht wird.
+* **OGH 11 Os 142/06a:** Ein teilweise rechtskräftiger Schuldspruch, dessen Betrag allein unter der Grenze der gerichtlichen Zuständigkeit liegt, ist nur »auflösend bedingt« rechtskräftig: Wird die Grenze auch im nächsten Rechtsgang nicht erreicht, ergeht insoweit ein Freispruch nach § 214.
 * **OGH 13 Os 7/19g:** Hält das Gericht im Freispruch ein Finanzvergehen für verwirklicht, bindet das die Finanzstrafbehörde nicht.
-* **OGH 10 Os 44/76, 13 Os 72/00 gegen VwGH 2002/13/0222:** Fehlt im Urteilssatz der Hinweis auf die Unzuständigkeit, genügen dem OGH die Gründe des Urteils, damit die Finanzstrafbehörde fortsetzen darf. Der VwGH stellt auf den Urteilssatz ab (`Verfahrensgrundsaetze`, § 54 Abs 5 und 6).
+* **OGH 10 Os 44/76, 13 Os 72/00 gegen VwGH 2002/13/0222:** Fehlt im Urteilssatz der Hinweis auf die Unzuständigkeit, genügen dem OGH die Gründe des Urteils, damit die Finanzstrafbehörde fortsetzen darf, nach 13 Os 72/00 sogar bei einem Freispruch nach § 259 Z 3 StPO, wenn das Gericht ein von der Behörde zu ahndendes Finanzvergehen für möglich hält. Der VwGH stellt auf den Urteilssatz ab (`Verfahrensgrundsaetze`, § 54 Abs 5 und 6).
 * **OGH 12 Os 37/92:** Ein Schuldspruch nach rechtskräftiger Ablehnung der Zuständigkeit ohne Wiederaufnahme ist nichtig (§ 281 Abs 1 Z 9 lit b StPO).
 * **OGH 13 Os 40/26w:** Gegen einen Verband ergeht kein Freispruch, sondern die Abweisung des Antrags auf eine Geldbuße.
 * **OGH 13 Os 76/11t:** Die Zustellung der Anklageschrift gibt der Finanzstrafbehörde kein Recht auf Einspruch.
@@ -54,12 +54,12 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 209 (2/0/0), § 2
 
 * **Freispruch bei Unzuständigkeit, wenn auch die Behörde nichts mehr ahnden kann:** nach § 259 StPO. So die Rechtsprechung zur Verjährung und zur Voraussetzung einer Zuständigkeit der Behörde. Gegenlesart: § 214 Abs 2 verlangt den Freispruch wegen Unzuständigkeit ohne Rücksicht auf andere Gründe.
 * **Vertretene Finanzstrafbehörde:** Für sie gelten die Fristen der StPO: Anmeldung drei Tage ab der Verkündung, Ausführung vier Wochen ab der Anmeldung oder der späteren Zustellung des Urteils (§§ 284, 285, 294 StPO).
-* **Gegenausführung:** Die vier Wochen laufen ab der Mitteilung der Beschwerdeschrift oder Berufung an die Finanzstrafbehörde.
+* **Gegenausführung:** Die vier Wochen laufen ab der Mitteilung der Beschwerdeschrift oder Berufung an die Finanzstrafbehörde. Für den Übergang auf vier Wochen zählt im Modell, ob ab 1. Jänner 2011 mitgeteilt wurde. Gegenlesart: Auch eine an diesem Tag noch laufende Frist von 14 Tagen verlängert sich.
 * **Anrechnung (§ 215 Abs 1 lit d):** Abgezogen wird der vollstreckte Betrag; mehr als die gerichtliche Strafe kann nicht wegfallen.
 
 ## Zeitlicher Bereich
 
-* § 212 in dieser Fassung seit 15. Dezember 2012; davor verwies er auf § 202. § 219 mit vier Wochen und gekürzter Ausfertigung seit 1. Jänner 2011, davor 14 Tage.
+* Die Regeln über das Verfahren vor Gericht sind für die Zeit seit 2008 geschrieben. § 212 in dieser Fassung seit 15. Dezember 2012; davor verwies er auf § 202. § 219 mit vier Wochen und gekürzter Ausfertigung seit 1. Jänner 2011, davor 14 Tage.
 * Den Ausschluss auf übereinstimmendes Verlangen des Angeklagten und der Nebenbeteiligten gab es bis 31. August 2025.
 * § 214 Abs 3 (Hinweis „wegen Unzuständigkeit“ im Urteilssatz) ist seit 2008 aufgehoben.
 
@@ -144,7 +144,7 @@ def gruendeMitzuteilen (inHauptverhandlung behoerdeVertreten : Bool) : Bool := !
 /-- § 212 Abs 3: Letzter Tag für die Beschwerde gegen den Beschluss des Landesgerichts, 14 Tage ab der Zustellung. -/
 def beschwerdeBis (k : Fristkalender) (zustellung : Datum) : Datum := Datum.ofTag (fristende k zustellung.toTag 14)
 
-/-- Beispiele zu Rücktritt, Mitteilung und Frist (Zustellung am 9. und 11. Dezember 2026; der 24. Dezember zählt hier, anders als vor der Finanzstrafbehörde, als Werktag). -/
+/-- Beispiele zu Rücktritt, Mitteilung und Frist (Zustellung am 9., 10. und 11. Dezember 2026; der 24. Dezember zählt hier, anders als vor der Finanzstrafbehörde, als Werktag). -/
 theorem ruecktritt_beispiele :
     vorgehen false false = .ruecktritt ∧ vorgehen false true = .ruecktritt ∧ vorgehen true false = .beschlussEinholen ∧ vorgehen true true = .urteilAbwarten ∧ gruendeMitzuteilen false true = true ∧ gruendeMitzuteilen true false = true ∧ gruendeMitzuteilen true true = false ∧
     beschwerdeBis kalender2026 ⟨2026, 12, 9⟩ = ⟨2026, 12, 23⟩ ∧ beschwerdeBis kalender2026 ⟨2026, 12, 10⟩ = ⟨2026, 12, 24⟩ ∧ beschwerdeBis kalender2026 ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ := by

@@ -127,17 +127,19 @@ inductive Zweck where
   | wertersatz
   deriving DecidableEq, Repr
 
-/-- § 207a Abs 1 mit §§ 110 Abs 1 Z 3 und 115 Abs 1 Z 3 StPO (seit 2008): Ist die Maßnahme zu diesem Zweck zulässig? `erforderlich`: Sie scheint zur Sicherung erforderlich; bei der Beschlagnahme: Die Sachen werden voraussichtlich dazu dienen. -/
-def sicherungZulaessig (tag : Datum) (m : Massnahme) (z : Zweck) (erforderlich : Wertung) : Wertung :=
-  Wertung.und erforderlich <| match m, z with
+/-- § 207a Abs 1 mit §§ 110 Abs 1 Z 3 und 115 Abs 1 Z 3 StPO (seit 2008): Ist die Maßnahme zu diesem Zweck zulässig? `erforderlich`: Sie scheint zur Sicherung erforderlich; bei der Beschlagnahme: Die Sachen werden voraussichtlich dazu dienen. `none`: vor 2008 (einstweilige Verfügung nach der Exekutionsordnung). -/
+def sicherungZulaessig (tag : Datum) (m : Massnahme) (z : Zweck) (erforderlich : Wertung) : Option Wertung :=
+  if !seit .auslieferung2008 tag then none
+  else some <| Wertung.und erforderlich <| match m, z with
     | .sicherstellung, .geldstrafe | .sicherstellung, .haftung => if seit .zuschlag2014 tag then .ja else .offen
     | _, _ => .ja
 
-/-- Beispiele zu jedem Zweck und Grenztag 30. Dezember 2014. -/
+/-- Beispiele zu jedem Zweck und die Grenztage. -/
 theorem finstrg_sicherung_beispiele :
     let t : Datum := ⟨2026, 12, 24⟩
-    sicherungZulaessig t .sicherstellung .geldstrafe .ja = .ja ∧ sicherungZulaessig t .sicherstellung .geldstrafe .nein = .nein ∧ sicherungZulaessig t .beschlagnahme .haftung .offen = .offen ∧ sicherungZulaessig ⟨2014, 12, 30⟩ .sicherstellung .haftung .ja = .ja ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .haftung .ja = .offen ∧
-    sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .geldstrafe .ja = .offen ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .beschlagnahme .geldstrafe .ja = .ja ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .verfall .ja = .ja ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .wertersatz .ja = .ja := by
+    sicherungZulaessig t .sicherstellung .geldstrafe .ja = some .ja ∧ sicherungZulaessig t .sicherstellung .geldstrafe .nein = some .nein ∧ sicherungZulaessig t .beschlagnahme .haftung .offen = some .offen ∧ sicherungZulaessig ⟨2014, 12, 30⟩ .sicherstellung .haftung .ja = some .ja ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .haftung .ja = some .offen ∧
+    sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .geldstrafe .ja = some .offen ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .beschlagnahme .geldstrafe .ja = some .ja ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .verfall .ja = some .ja ∧ sicherungZulaessig ⟨2014, 12, 29⟩ .sicherstellung .wertersatz .ja = some .ja ∧
+    sicherungZulaessig ⟨2008, 1, 1⟩ .beschlagnahme .geldstrafe .ja = some .ja ∧ sicherungZulaessig ⟨2007, 12, 31⟩ .beschlagnahme .geldstrafe .ja = none := by
   decide
 
 /-- § 207a Abs 2 Satz 3: Deckt der bestimmte Geldbetrag, was zu sichern ist? Alle Beträge in Cent; 0 für das, was nicht zu sichern ist. -/
