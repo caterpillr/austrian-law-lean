@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Geschäftsgeheimnis: Begriff, rechtswidrige Offenlegung und Ausnahmen (§§ 26b, 26c Abs 2, 26d UWG)
 
-Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bundesgesetz gegen den unlauteren Wettbewerb 1984 (BGBl. Nr. 448/1984, Gesetzesnummer 10002665): § 26b (`NOR40212408`), § 26c (`NOR40212409`), § 26d (`NOR40212410`). Keine kundgemachte künftige Fassung.
+Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bundesgesetz gegen den unlauteren Wettbewerb 1984 (BGBl. Nr. 448/1984, Gesetzesnummer `10002665`): § 26b (`NOR40212408`), § 26c (`NOR40212409`), § 26d (`NOR40212410`). Keine kundgemachte künftige Fassung.
 
 Zitate:
 * **§ 26b Abs 1:** „Geschäftsgeheimnis ist eine Information, die 1. geheim ist, weil sie weder in ihrer Gesamtheit noch in der genauen Anordnung und Zusammensetzung ihrer Bestandteile den Personen in den Kreisen, die üblicherweise mit dieser Art von Informationen zu tun haben, allgemein bekannt noch ohne weiteres zugänglich ist, 2. von kommerziellem Wert ist, weil sie geheim ist, und 3. Gegenstand von den Umständen entsprechenden angemessenen Geheimhaltungsmaßnahmen durch die Person ist, welche die rechtmäßige Verfügungsgewalt über diese Informationen ausübt.“
@@ -41,7 +41,7 @@ Greift eine Ausnahme des § 26d (Zustimmung, Abs 3 Z 1: vorgeschrieben oder erla
 
 ## Nicht modelliert
 
-* § 26b Abs 2 bis 4, § 26c Abs 1, 3 und 4 (Erwerb, Weiterverwendung über Dritte, rechtsverletzende Produkte), § 26d Abs 2 (rechtmäßiger Erwerb), die Rechtsfolgen (§§ 26e ff UWG: Unterlassung, Beseitigung, Schadenersatz) und das Hinweisgeberschutzrecht.
+* Das Hinweisgeberschutzrecht. § 26b Abs 2 bis 4, § 26c Abs 1, 3 und 4, § 26d Abs 2 und die Rechtsfolgen (§§ 26e bis 26h) rechnet `UWG.GeheimnisAnsprueche`.
 * Die Frage, was „angemessene“ Geheimhaltungsmaßnahmen im Einzelfall sind (ein Rechtssatz, RS0135255, nennt ein Beispiel) und die Prüfung der Charta.
 * Betriebsgeheimnis im Dienstverhältnis (Verschwiegenheitspflicht, `AngG.Entlassung` Z 1, Konkurrenzklausel `AVRAG.Konkurrenzklausel`).
 
@@ -114,11 +114,13 @@ structure Offenlegung where
 
 namespace Offenlegung
 
-/-- § 26b Abs 1: geheim, kommerzieller Wert und angemessene Geheimhaltungsmaßnahmen (alle drei). -/
+/-- § 26b Abs 1: geheim, kommerzieller Wert und angemessene Geheimhaltungsmaßnahmen (alle drei).
+    * @key p26b/abs1 -/
 def istGeschaeftsgeheimnis (s : Offenlegung) : Wertung :=
   und s.geheim (und s.kommerziellerWert s.geheimhaltungsmassnahmen)
 
-/-- § 26c Abs 2: rechtswidrig erworben oder Verstoß gegen die Vertraulichkeitspflicht. -/
+/-- § 26c Abs 2: rechtswidrig erworben oder Verstoß gegen die Vertraulichkeitspflicht.
+    * @key p26c/abs2 -/
 def rechtswidrigNachAbs2 (s : Offenlegung) : Wertung := oder s.rechtswidrigErworben s.vertraulichkeitsverstoss
 
 /-- Die Ausnahme zu lit b: Aufdeckung und Absicht zusammen. -/
@@ -134,7 +136,9 @@ def ausnahme? (s : Offenlegung) : Option Ausnahme :=
   else if s.legitimesInteresse = .ja then some .legitimesInteresse
   else none
 
-/-- Alle Ausnahmen zusammen (Kleene-„oder“); die Zustimmung ist eine Tatsache. -/
+/-- Alle Ausnahmen zusammen (Kleene-„oder“); die Zustimmung ist eine Tatsache.
+    * @key p26d/abs1
+    * @key p26d/abs3 -/
 def ausnahmen (s : Offenlegung) : Wertung :=
   oder (ofBool s.zustimmung) (oder s.vorgeschriebenOderErlaubt
     (oder s.meinungsfreiheit (oder (aufdeckungInAbsicht s) (oder s.arbeitnehmervertreter s.legitimesInteresse))))
