@@ -13,7 +13,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 2 (`NOR402
 * **§ 91 Abs 2 und 3:** Einberufung und Gegenstand sind öffentlich bekannt zu machen, außer eine Versammlung setzt die Fortsetzung mit „Ort, Tag und Stunde“ fest. Über andere Gegenstände „können Beschlüsse nicht gefaßt werden“, ausgenommen über den Antrag auf eine neue Versammlung.
 * **§ 91a:** Ist das Unternehmen noch nicht geschlossen, muss es eine Berichtstagsatzung über Fortführung, Schließung oder Sanierungsplan geben, „spätestens 90 Tage nach Eröffnung des Insolvenzverfahrens“.
 * **§ 92:** Beschlüsse und Anträge „bedürfen der absoluten Mehrheit der Stimmen, die nach dem Betrag der Forderungen zu berechnen ist“. Es zählen „nur die Stimmen der bei der Gläubigerversammlung erschienenen Insolvenzgläubiger“. „Ein Mitstimmen in eigener Sache ist nur bei Anträgen möglich.“
-* **§ 93 Abs 1 und 2:** Festgestellte Forderungen berechtigen zur Abstimmung. Wer ein Pfand hat oder auch die insolvente Personengesellschaft belangen kann, stimmt nur mit, „soweit der Gläubiger dies begehrt, und nur für den Teil der Forderung, der voraussichtlich durch die anderweitige Geltendmachung nicht gedeckt ist“.
+* **§ 93 Abs 1 und 2:** Festgestellte Forderungen berechtigen zur Abstimmung. Wer ein Pfand hat oder „Gläubiger einer eingetragenen Personengesellschaft im Insolvenzverfahren eines unbeschränkt haftenden Gesellschafters“ ist, stimmt nur mit, „soweit der Gläubiger dies begehrt, und nur für den Teil der Forderung, der voraussichtlich durch die anderweitige Geltendmachung nicht gedeckt ist“.
 * **§ 93 Abs 3 und 4:** Ungeprüfte, bestrittene und bedingte Forderungen „nehmen zunächst an der Abstimmung teil“. Nur wenn das Ergebnis davon abhängt, entscheidet das Gericht über die Stimme. „Ein Rechtsmittel gegen die Entscheidung ist unzulässig“.
 * **§ 94:** Wer die Forderung erst nach der Eröffnung „durch rechtsgeschäftliche Abtretung erworben“ hat, hat kein Stimmrecht, außer er war dazu schon vorher verpflichtet.
 
@@ -38,7 +38,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 91 0/0, § 91a 0/4, �
 
 ## Auslegung
 
-* **Stimmenthaltung** (§ 92 Abs 1): Das Gesetz sagt nicht, ob sie bei der absoluten Mehrheit mitzählt. Hängt das Ergebnis davon ab, bleibt es `offen`.
+* **Stimmenthaltung** (§ 92 Abs 1): Das Gesetz sagt nicht, ob sie bei der absoluten Mehrheit mitzählt. Hängt das Ergebnis davon ab, bleibt es `offen`; ebenso, ob das Gericht über eine strittige Stimme entscheiden muss, wenn sie nur nach einer der beiden Zählweisen den Ausschlag gibt.
 * **Der vierte Teil „erreichen“** (§ 91 Abs 1): Genau ein Viertel genügt.
 * **90 Tage** (§ 91a): Sie sind vom Tag der Bekanntmachung und vom folgenden Tag gerechnet, an dem die Eröffnung wirkt (§ 2). Der Tag, um den sich beide unterscheiden, ist `offen`.
 * **Verspätete Berichtstagsatzung:** Eine Folge nennt § 91a nicht.
@@ -71,8 +71,8 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 /-! ## Einberufung (§§ 91, 91a) -/
 
 /-- § 91 Abs 1: Hat das Gericht auf Antrag eine Versammlung einzuberufen? `glaeubiger`: Forderungen der Insolvenzgläubiger, die sie verlangen, `insgesamt`: alle Insolvenzforderungen, beides nach der Schätzung des Gerichts. `gegenstand`: Der Antrag nennt den Gegenstand der Verhandlung.
-    * @key p91/abs1/satz1
-    * @key p91/abs1/satz2 -/
+    * @key p91/abs1/satz2
+    * @nicht-modelliert p91/abs1/satz1: Das Insolvenzgericht beruft die Versammlung ein und leitet sie. -/
 def einzuberufen (verwalter ausschuss : Bool) (glaeubiger : List Nat) (insgesamt : Nat) (gegenstand : Bool) : Ausgang :=
   if gegenstand && (verwalter || ausschuss || decide (2 ≤ glaeubiger.length ∧ insgesamt ≤ 4 * glaeubiger.sum)) then .besteht else .nichtGeregelt
 
@@ -150,7 +150,7 @@ theorem io_versammlung_eigene_sache :
 
 /-! ## Stimmrecht (§§ 93, 94) -/
 
-/-- Was ein Gläubiger mit Pfand oder mit Ansprüchen gegen die insolvente Personengesellschaft verlangt. -/
+/-- Was ein Gläubiger verlangt, der ein Pfand hat oder dem im Insolvenzverfahren eines unbeschränkt haftenden Gesellschafters auch die Personengesellschaft haftet. -/
 inductive Begehren where
   /-- Kein Stimmrecht. -/
   | keines
@@ -160,7 +160,7 @@ inductive Begehren where
   | betrag (n : Nat)
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 1 und 2: Mit welchem Betrag stimmt der Gläubiger mit? `anderweitig`: `none`, wenn er weder ein Pfand hat noch die insolvente Personengesellschaft belangen kann; sonst sein Begehren und der Teil der Forderung, der dort voraussichtlich gedeckt ist.
+/-- § 93 Abs 1 und 2: Mit welchem Betrag stimmt der Gläubiger mit? `anderweitig`: `none`, wenn er weder ein Pfand hat noch Gläubiger einer eingetragenen Personengesellschaft ist, für die der insolvente Gesellschafter unbeschränkt haftet; sonst sein Begehren und der Teil der Forderung, der voraussichtlich aus dem Pfand oder von der Gesellschaft gedeckt ist.
     * @key p93/abs1
     * @key p93/abs2 -/
 def stimmbetrag (forderung : Nat) (anderweitig : Option (Begehren × Nat)) : Nat :=
@@ -198,21 +198,23 @@ theorem io_stimmrecht_abtretung :
     s .eigene = .besteht ∧ s .gesetz = .besteht ∧ s (.abtretung ⟨2027, 3, 1⟩ none) = .besteht ∧ s (.abtretung ⟨2027, 3, 2⟩ none) = .ausgeschlossen ∧ s (.abtretung ⟨2027, 5, 1⟩ (some ⟨2027, 2, 1⟩)) = .besteht ∧ s (.abtretung ⟨2027, 5, 1⟩ (some ⟨2027, 3, 2⟩)) = .ausgeschlossen := by
   decide
 
-/-- § 93 Abs 3 und 4: Muss das Gericht über eine strittige Stimme entscheiden? `dafuer`, `dagegen`: die übrigen Stimmen, `strittig`: der Betrag der strittigen Stimme, `fuerAntrag`: Sie wurde für den Antrag abgegeben. Verglichen wird das Ergebnis mit und ohne diese Stimme.
+/-- § 93 Abs 3 und 4: Muss das Gericht über eine strittige Stimme entscheiden? `dafuer`, `dagegen`: die übrigen Stimmen, `strittig`: der Betrag der strittigen Stimme, `enthalten`: Beträge der Enthaltungen, `fuerAntrag`: Sie wurde für den Antrag abgegeben. Verglichen wird das Ergebnis mit und ohne diese Stimme, einmal zählen die Enthaltungen bei der Mehrheit mit, einmal nicht. Gehen die Antworten auseinander, ist es offen.
     * @key p93/abs3
     * @key p93/abs4/satz1 -/
-def entscheidungNoetig (dafuer dagegen strittig : Nat) (fuerAntrag : Bool) : Bool :=
-  let mit := if fuerAntrag then decide (dagegen < dafuer + strittig) else decide (dagegen + strittig < dafuer)
-  mit ≠ decide (dagegen < dafuer)
+def entscheidungNoetig (dafuer dagegen enthalten strittig : Nat) (fuerAntrag : Bool) : Wertung :=
+  let kippt := fun gegen : Nat => (if fuerAntrag then decide (gegen < dafuer + strittig) else decide (gegen + strittig < dafuer)) != decide (gegen < dafuer)
+  if kippt dagegen = kippt (dagegen + enthalten) then Wertung.ofBool (kippt dagegen) else .offen
 
-/-- Nur wenn das Ergebnis kippt, in beide Richtungen. -/
+/-- Nur wenn das Ergebnis kippt, in beide Richtungen. Kippt es nur, wenn die Enthaltungen mitzählen oder nur, wenn sie nicht mitzählen, ist es offen. -/
 theorem io_stimmrecht_entscheidung :
-    entscheidungNoetig 60000 40000 10000 true = false ∧ entscheidungNoetig 60000 40000 10000 false = false ∧ entscheidungNoetig 60000 40000 20000 false = true ∧ entscheidungNoetig 40000 50000 10000 true = false ∧ entscheidungNoetig 40000 50000 10001 true = true := by
+    let e := entscheidungNoetig
+    e 60000 40000 0 10000 true = .nein ∧ e 60000 40000 0 10000 false = .nein ∧ e 60000 40000 0 20000 false = .ja ∧ e 40000 50000 0 10000 true = .nein ∧ e 40000 50000 0 10001 true = .ja ∧
+    e 50000 30000 10000 10000 true = .nein ∧ e 50000 30000 20000 10000 true = .offen ∧ e 50000 30000 10000 10000 false = .offen ∧ e 50000 30000 10000 20000 false = .ja ∧ e 40000 50000 10000 20001 true = .ja ∧ e 40000 50000 10000 20000 true = .offen := by
   decide
 
 /-- „ob und inwieweit“: Ist die Entscheidung bei der ganzen strittigen Stimme nicht nötig, dann auch bei keinem Teilbetrag. -/
-theorem io_stimmrecht_teilbetrag (d g s t : Nat) (f : Bool) (h : t ≤ s) (n : entscheidungNoetig d g s f = false) : entscheidungNoetig d g t f = false := by
-  cases f <;> simp only [entscheidungNoetig] at * <;> simp at * <;> omega
+theorem io_stimmrecht_teilbetrag (d g e s t : Nat) (f : Bool) (h : t ≤ s) (n : entscheidungNoetig d g e s f = .nein) : entscheidungNoetig d g e t f = .nein := by
+  cases f <;> simp only [entscheidungNoetig, Wertung.ofBool] at * <;> grind
 
 /-- Wo die Entscheidung über das Stimmrecht angegriffen wird. -/
 inductive Angriff where

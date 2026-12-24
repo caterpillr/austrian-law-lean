@@ -39,24 +39,26 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 99 2/5, § 100 0/7, �
 ## Auslegung
 
 * **Sechs Monate Haft in mehreren Teilen** (§ 101 Abs 2): Sechs Monate haben 181 bis 184 Tage. Dazwischen bleibt `offen`, ob die Grenze überschritten ist.
+* **Sechs Monate Haft ohne Unterbrechung:** nach dem Kalender gerechnet, bis zum Tag mit derselben Zahl (so § 902 Abs 2 ABGB und § 125 Abs 2 ZPO, auf den § 252 verweist). Ob der Schuldner an diesem Tag noch angehalten werden darf, sagt § 101 nicht; er ist `offen`, wie bei der Haft nach der EO (`EO.Haft360.entlassung361`). Auf den nächsten Werktag verschiebt sich das Ende nicht: § 126 Abs 2 ZPO betrifft Fristen für Handlungen, nicht die Dauer einer Haft.
 * **Haft ohne Grund nach § 101:** `ausgeschlossen`, weil ein Eingriff in die Freiheit ein Gesetz braucht.
 * **Vorführung im eröffneten Verfahren:** § 101 sagt „kann“. Das Modell sagt nur, dass sie zulässig ist, nicht, dass sie sein muss.
-* **Vernehmung des Ausschusses** (§ 101 Abs 3): Ist keiner bestellt, tritt das Gericht an seine Stelle (§ 90); es ist dann niemand zu vernehmen.
+* **Vernehmung des Ausschusses** (§ 101 Abs 3): Ist keiner bestellt, tritt das Gericht an seine Stelle (§ 90); es ist dann niemand zu vernehmen. Ob die Vernehmung „tunlich“ ist, muss das Gericht werten; ist das unklar, bleibt das Ergebnis `offen`.
 * **Zwei Jahre vor dem Antrag** (§ 100a Abs 2): Der gleiche Kalendertag zwei Jahre vorher und der Tag des Antrags zählen mit.
-* **Unentgeltliche Verfügungen** nach § 29 Z 1 bleiben außer Betracht. Ob das auch die Auseinandersetzung des Vermögens betrifft, ist hier nicht gefragt.
+* **Unentgeltliche Verfügungen** nach § 29 Z 1 bleiben außer Betracht: Erfüllung einer gesetzlichen Pflicht, gebräuchliche Gelegenheitsgeschenke, angemessene Verfügungen zu gemeinnützigen Zwecken oder aus sittlicher Pflicht oder Anstand. Die Erklärung, ob es Verfügungen gab, ist trotzdem immer beizufügen. Ob das auch die Auseinandersetzung des Vermögens betrifft, ist hier nicht gefragt.
 
 ## Zeitlicher Bereich
 
-* § 100a gilt für Verfahren, die ab 1. Juli 2010 eröffnet sind (§ 273 Abs 1); davor antwortet `erklaerungNoetig` mit `none`. In §§ 99 bis 101 kennen die Funktionen den Stichtag nicht; die Texte vor 2010 waren im Kern gleich, der Offenbarungseid hieß noch so.
+* § 100a gilt für Verfahren, die ab 1. Juli 2010 eröffnet sind (§ 273 Abs 1); davor antwortet `verfuegungAnzugeben` mit `none`. In §§ 99 bis 101 kennen die Funktionen den Stichtag nicht; die Texte vor 2010 waren im Kern gleich, der Offenbarungseid hieß noch so.
 
 ## Nicht modelliert
 
 * Vollzug der Haft (§§ 360 bis 366 EO), Verfahren über den Eröffnungsantrag (§ 70, in `IO.Eroeffnungsantrag`), das Verzeichnis im Schuldenregulierungsverfahren (§ 185), Strafrecht.
+* Ob der Schuldner eine Auskunft verweigern darf, weil er sich damit der Strafverfolgung aussetzt. Bei der Haft ist das eine Frage des „hinreichenden Grundes“ und als Wertung einzusetzen. Rechtsprechung dazu ist nicht gefunden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 99 bis 101 IO (Auskunft, Vermögensverzeichnis, Bilanz, Vorführung und Haft des Schuldners), OGH 8 Ob 8/88, OLG Wien 6 R 331/24a | `io_auskunft_umfang`, `io_verzeichnis_vorlage`, `io_verzeichnis_unterfertigung`, `io_bilanz_verwalter`, `io_verzeichnis_inhalt`, `io_verzeichnis_angehoerige`, `io_vorfuehrung`, `io_haft_grund`, `io_haft_dauer`, `io_haft_ausschuss`
+-- Modultabelle: §§ 99 bis 101 IO (Auskunft, Vermögensverzeichnis, Bilanz, Vorführung und Haft des Schuldners), OGH 8 Ob 8/88, OLG Wien 6 R 331/24a | `io_auskunft_umfang`, `io_verzeichnis_vorlage`, `io_verzeichnis_unterfertigung`, `io_bilanz_verwalter`, `io_verzeichnis_inhalt`, `io_verzeichnis_angehoerige`, `io_vorfuehrung`, `io_haft_grund`, `io_haft_dauer`, `io_haft_ohne_unterbrechung`, `io_haft_ausschuss`
 
 namespace AustrianLawLean.IO.AuskunftSchuldner
 
@@ -203,18 +205,18 @@ theorem io_verzeichnis_inhalt :
     angaben (.verbindlichkeit true) false true = [.betrag, .person, .anschrift, .grund, .faelligkeit, .sicherheiten, .naheverhaeltnis, .ausfall] := by
   decide
 
-/-- § 100a Abs 2: Muss der Schuldner diese Verfügung oder Auseinandersetzung mit nahen Angehörigen angeben? `ausgenommen`: eine unentgeltliche Verfügung, die nach § 29 Z 1 nicht anfechtbar ist. `none`: Das Verfahren wurde vor dem 1. Juli 2010 eröffnet.
+/-- § 100a Abs 2: Muss der Schuldner diese Verfügung zugunsten naher Angehöriger oder diese Auseinandersetzung mit ihnen angeben? Die Erklärung, ob es so etwas gab, gehört immer ins Verzeichnis. `ausgenommen`: eine unentgeltliche Verfügung, die nach § 29 Z 1 nicht anfechtbar ist. `none`: Das Verfahren wurde vor dem 1. Juli 2010 eröffnet.
     * @key p100a/abs2/satz1
     * @key p100a/abs2/satz2 -/
-def erklaerungNoetig (eroeffnung antrag verfuegung : Datum) (nahe ausgenommen : Bool) : Option Ausgang :=
+def verfuegungAnzugeben (eroeffnung antrag verfuegung : Datum) (nahe ausgenommen : Bool) : Option Ausgang :=
   if Datum.lt eroeffnung ⟨2010, 7, 1⟩ then none
   else if nahe && !ausgenommen && Datum.le (monateZurueck antrag 24) verfuegung && Datum.le verfuegung antrag then some .besteht else some .nichtGeregelt
 
 /-- Antrag am 1. März 2027: Schenkungen an Angehörige ab 1. März 2025 sind anzugeben. -/
 theorem io_verzeichnis_angehoerige :
-    let e := erklaerungNoetig ⟨2027, 3, 20⟩ ⟨2027, 3, 1⟩
+    let e := verfuegungAnzugeben ⟨2027, 3, 20⟩ ⟨2027, 3, 1⟩
     e ⟨2025, 3, 1⟩ true false = some .besteht ∧ e ⟨2025, 2, 28⟩ true false = some .nichtGeregelt ∧ e ⟨2027, 3, 1⟩ true false = some .besteht ∧ e ⟨2027, 3, 2⟩ true false = some .nichtGeregelt ∧ e ⟨2026, 5, 1⟩ false false = some .nichtGeregelt ∧ e ⟨2026, 5, 1⟩ true true = some .nichtGeregelt ∧
-    erklaerungNoetig ⟨2010, 6, 30⟩ ⟨2010, 6, 1⟩ ⟨2010, 1, 1⟩ true false = none ∧ erklaerungNoetig ⟨2010, 7, 1⟩ ⟨2010, 6, 1⟩ ⟨2010, 1, 1⟩ true false = some .besteht := by
+    verfuegungAnzugeben ⟨2010, 6, 30⟩ ⟨2010, 6, 1⟩ ⟨2010, 1, 1⟩ true false = none ∧ verfuegungAnzugeben ⟨2010, 7, 1⟩ ⟨2010, 6, 1⟩ ⟨2010, 1, 1⟩ true false = some .besteht := by
   decide
 
 /-! ## Vorführung und Haft (§ 101) -/
@@ -254,7 +256,7 @@ theorem io_haft_grund :
     haft ⟨.ja, .ja, .nein, .nein, .nein⟩ = .besteht ∧ haft ⟨.ja, .nein, .nein, .nein, .nein⟩ = .ausgeschlossen ∧ haft ⟨.ja, .ja, .ja, .nein, .nein⟩ = .ausgeschlossen ∧ haft ⟨.ja, .ja, .offen, .nein, .nein⟩ = .offen ∧ haft ⟨.nein, .ja, .nein, .nein, .nein⟩ = .ausgeschlossen ∧ haft ⟨.nein, .nein, .nein, .ja, .nein⟩ = .besteht ∧ haft ⟨.nein, .nein, .nein, .nein, .ja⟩ = .besteht ∧ haft ⟨.nein, .nein, .nein, .nein, .nein⟩ = .ausgeschlossen := by
   decide
 
-/-- § 101 Abs 2 Satz 2: Ist die Höchstdauer eingehalten? `tage`: alle Haftzeiten nach der Eröffnung, in Tagen.
+/-- § 101 Abs 2 Satz 2: Ist die Höchstdauer eingehalten, wenn die Haft unterbrochen war? `tage`: Dauer jeder „nach der Eröffnung des Insolvenzverfahrens verhängten Haft“, in Tagen; eine früher verhängte Haft zählt nicht. Für eine Haft ohne Unterbrechung ist `haftAmTag` genauer.
     * @key p101/abs2/satz2
     * @nicht-modelliert p101/abs2/satz1: Vollzug nach §§ 360 bis 366 EO.
     * @nicht-modelliert p101/abs2/satz3: Kosten der Haft als Kosten des Verfahrens. -/
@@ -265,13 +267,25 @@ theorem io_haft_dauer :
     hoechstdauerEingehalten [90, 91] = .ja ∧ hoechstdauerEingehalten [90, 92] = .offen ∧ hoechstdauerEingehalten [184] = .offen ∧ hoechstdauerEingehalten [100, 85] = .nein ∧ hoechstdauerEingehalten [] = .ja := by
   decide
 
-/-- § 101 Abs 3 mit § 90: Ist das Verfahren vor der Haft richtig? `vernommen`: Der Gläubigerausschuss wurde vernommen; `none`: Es ist keiner bestellt. `tunlich`: Dafür war Zeit.
-    * @key p101/abs3 -/
-def ausschussVernommen (vernommen : Option Bool) (tunlich : Bool) : Bool := !tunlich || ausschussOderGericht vernommen true
+/-- § 101 Abs 2 Satz 2: Darf eine Haft, die nach der Eröffnung verhängt wurde und seit `beginn` ohne Unterbrechung dauert, an diesem Tag noch andauern? Es gibt keine andere nach der Eröffnung verhängte Haft. `none`: Der Tag liegt vor dem Beginn.
+    * @key p101/abs2/satz2 -/
+def haftAmTag (beginn tag : Datum) : Option Wertung :=
+  let ende := beginn.plusMonate 6
+  if Datum.lt tag beginn then none else if Datum.lt tag ende then some .ja else if tag = ende then some .offen else some .nein
 
-/-- Eilt es oder gibt es keinen Ausschuss, geht es ohne ihn. -/
+/-- Haft ab 10. März 2027: bis 9. September zulässig, am 10. offen, danach nicht mehr. Beginnt sie am 31. August, ist es der letzte Februartag. -/
+theorem io_haft_ohne_unterbrechung :
+    let h := haftAmTag ⟨2027, 3, 10⟩
+    h ⟨2027, 3, 9⟩ = none ∧ h ⟨2027, 3, 10⟩ = some .ja ∧ h ⟨2027, 9, 9⟩ = some .ja ∧ h ⟨2027, 9, 10⟩ = some .offen ∧ h ⟨2027, 9, 11⟩ = some .nein ∧ haftAmTag ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = some .offen ∧ haftAmTag ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = some .nein := by
+  decide
+
+/-- § 101 Abs 3 mit § 90: Ist das Verfahren vor der Haft richtig? `vernommen`: Der Gläubigerausschuss wurde vernommen; `none`: Es ist keiner bestellt. `tunlich`: Die Vernehmung war möglich und zumutbar, etwa weil die Zeit reichte.
+    * @key p101/abs3 -/
+def ausschussVernommen (vernommen : Option Bool) (tunlich : Wertung) : Wertung := if ausschussOderGericht vernommen true then .ja else tunlich.nicht
+
+/-- Eilt es oder gibt es keinen Ausschuss, geht es ohne ihn. Ist unklar, ob die Vernehmung tunlich war, ist es offen. -/
 theorem io_haft_ausschuss :
-    ausschussVernommen (some true) true = true ∧ ausschussVernommen (some false) true = false ∧ ausschussVernommen (some false) false = true ∧ ausschussVernommen none true = true := by
+    ausschussVernommen (some true) .ja = .ja ∧ ausschussVernommen (some false) .ja = .nein ∧ ausschussVernommen (some false) .nein = .ja ∧ ausschussVernommen (some false) .offen = .offen ∧ ausschussVernommen none .ja = .ja := by
   decide
 
 end AustrianLawLean.IO.AuskunftSchuldner

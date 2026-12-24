@@ -98,7 +98,7 @@ def schaetzungGenuegt : Sache → Schaetzer → Ausgang
 
 /-- Der Sachverständige genügt immer, das Vollstreckungsorgan nur für Hausrat und Ähnliches. -/
 theorem io_inventar_schaetzung :
-    schaetzungGenuegt .liegenschaft .sachverstaendiger = .besteht ∧ schaetzungGenuegt .sonstige .sachverstaendiger = .besteht ∧ schaetzungGenuegt .geringwertig .vollstreckungsorgan = .besteht ∧ schaetzungGenuegt .sonstige .vollstreckungsorgan = .ausgeschlossen ∧ schaetzungGenuegt .liegenschaft .vollstreckungsorgan = .ausgeschlossen ∧
+    schaetzungGenuegt .liegenschaft .sachverstaendiger = .besteht ∧ schaetzungGenuegt .sonstige .sachverstaendiger = .besteht ∧ schaetzungGenuegt .geringwertig .sachverstaendiger = .besteht ∧ schaetzungGenuegt .geringwertig (.ausschussmitglieder false) = .ausgeschlossen ∧ schaetzungGenuegt .geringwertig .vollstreckungsorgan = .besteht ∧ schaetzungGenuegt .sonstige .vollstreckungsorgan = .ausgeschlossen ∧ schaetzungGenuegt .liegenschaft .vollstreckungsorgan = .ausgeschlossen ∧
     schaetzungGenuegt .sonstige (.ausschussmitglieder true) = .besteht ∧ schaetzungGenuegt .geringwertig (.ausschussmitglieder true) = .besteht ∧ schaetzungGenuegt .sonstige (.ausschussmitglieder false) = .ausgeschlossen ∧ schaetzungGenuegt .liegenschaft (.ausschussmitglieder true) = .offen ∧ schaetzungGenuegt .liegenschaft (.ausschussmitglieder false) = .ausgeschlossen := by
   decide
 
@@ -142,18 +142,20 @@ theorem io_inventar_aufnahme :
     * @key p97/abs2 -/
 def anzeigepflicht (gehoertZurMasse kenntnis : Wertung) : Ausgang := folgeWenn (gehoertZurMasse.und kenntnis)
 
-/-- § 97 Abs 2: Haftet er, weil er nicht gemeldet hat? `schuldhaft`: Er hat den Schaden verschuldet.
+/-- § 97 Abs 2: Haftet er, weil er eine dieser Pflichten verletzt hat? `angezeigt`: Er hat die Sache gemeldet, sobald er von der Eröffnung wusste; eine verspätete Meldung ist `nein`. `gestattet`: Er hat sie verzeichnen und schätzen lassen; `ja` auch, wenn das niemand verlangt hat. `schuldhaft`: Dadurch ist ein Schaden entstanden, den er verschuldet hat.
     * @key p97/abs2 -/
-def haftung (pflicht : Ausgang) (gemeldet : Bool) (schuldhaft : Wertung) : Ausgang :=
-  if gemeldet then .nichtGeregelt else match pflicht with
-    | .besteht => folgeWenn schuldhaft
-    | .offen => folgeWenn (Wertung.offen.und schuldhaft)
-    | _ => .nichtGeregelt
+def haftung (pflicht : Ausgang) (angezeigt gestattet schuldhaft : Wertung) : Ausgang :=
+  let folge := (angezeigt.und gestattet).nicht.und schuldhaft
+  match pflicht with
+  | .besteht => folgeWenn folge
+  | .offen => folgeWenn (Wertung.offen.und folge)
+  | _ => .nichtGeregelt
 
-/-- Die Pflicht beginnt mit der Kenntnis. Wer sie verletzt, haftet nur für verschuldeten Schaden. -/
+/-- Die Pflicht beginnt mit der Kenntnis. Wer zu spät meldet oder die Schätzung verweigert, haftet wie jemand, der schweigt, aber nur für verschuldeten Schaden. -/
 theorem io_gewahrsam_anzeige :
     anzeigepflicht .ja .ja = .besteht ∧ anzeigepflicht .ja .nein = .nichtGeregelt ∧ anzeigepflicht .nein .ja = .nichtGeregelt ∧ anzeigepflicht .offen .ja = .offen ∧
-    haftung .besteht false .ja = .besteht ∧ haftung .besteht false .nein = .nichtGeregelt ∧ haftung .besteht true .ja = .nichtGeregelt ∧ haftung .offen false .ja = .offen ∧ haftung .offen false .nein = .nichtGeregelt ∧ haftung .nichtGeregelt false .ja = .nichtGeregelt := by
+    haftung .besteht .nein .ja .ja = .besteht ∧ haftung .besteht .ja .nein .ja = .besteht ∧ haftung .besteht .nein .ja .nein = .nichtGeregelt ∧ haftung .besteht .ja .ja .ja = .nichtGeregelt ∧ haftung .besteht .offen .ja .ja = .offen ∧
+    haftung .offen .nein .ja .ja = .offen ∧ haftung .offen .nein .ja .nein = .nichtGeregelt ∧ haftung .nichtGeregelt .nein .ja .ja = .nichtGeregelt := by
   decide
 
 /-- § 97 Abs 3: Muss, wer an diesem Tag Buchforderungen des Schuldners erworben hat, auf Verlangen des Verwalters ein Verzeichnis und Abrechnungen geben?

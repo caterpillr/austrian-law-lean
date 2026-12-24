@@ -25,7 +25,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 105 2/11, § 108 0/7,
 * **OGH 5 Ob 165/71, RS0065463** (zur KO, zuletzt 2024): Der Verwalter kann sein Anerkenntnis mit Zustimmung des Gläubigers jederzeit zurücknehmen, ohne sie »nur bis zum Schluß der Prüfungsverhandlung«, und nur, »wenn der Anmeldende bei der Prüfungsverhandlung nicht anwesend war oder nicht verhandelte«.
 * **OGH 8 Ob 4/92, RS0065507** (zur KO, zuletzt 2018): Eine Bestreitung kann er nachträglich durch ein Anerkenntnis gegenüber dem Gericht ersetzen.
 * **OGH 5 Ob 140/64, RS0065456** (zur KO, 1964): Eine unbestimmte Erklärung führt nicht zu einem Anerkenntnis; es kann zum Prüfungsprozess kommen.
-* **OGH 8 Ob 312/98k, RS0113041** (zur KO, zuletzt 2024): Im Schuldenregulierungsverfahren kann auch das ausdrückliche Anerkenntnis des Schuldners die Forderung feststellen. **6 Ob 309/00k** (zur KO, 2001): »fällt es doch in die Eigenverwaltung des Schuldners, jede angemeldete Forderung anzuerkennen oder zu bestreiten«.
+* **OGH 8 Ob 312/98k, RS0113041** (zur KO, zuletzt 2024): Im Schuldenregulierungsverfahren kann auch das ausdrückliche Anerkenntnis des Schuldners die Forderung feststellen. **6 Ob 309/00k** (zur KO, 2001), nur nebenbei in einem Streit über ein Absonderungsrecht: »fällt es doch in die Eigenverwaltung des Schuldners, jede angemeldete Forderung anzuerkennen oder zu bestreiten«.
 * **OGH RS0064819** (zur KO, zuletzt 2003): Hat der Schuldner ausdrücklich bestritten, ist die Eintragung kein Exekutionstitel.
 * **OGH 9 ObA 50/12m, RS0128386** (2012): Die Feststellung bindet für Grund und Höhe, nicht dafür, ob es eine Insolvenz- oder eine Masseforderung ist. **RS0064818** (zur KO, zuletzt 2025): Bei Absonderungsgläubigern wird der volle Betrag festgestellt.
 
@@ -38,8 +38,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 105 2/11, § 108 0/7,
 
 ## Auslegung
 
-* **Erklärt sich der Verwalter unbestimmt oder unter Vorbehalt,** ist die Forderung nicht festgestellt (RS0065456). Das Gericht muss auf eine bestimmte Erklärung dringen.
-* **Schuldner in Eigenverwaltung ohne Verwalter:** Er tritt an die Stelle des Verwalters (RS0113041, 6 Ob 309/00k); seine Bestreitung hindert die Feststellung. Ob er dabei auch den Rang bestreiten kann, ist `offen`.
+* **Erklärt sich der Verwalter unbestimmt oder unter Vorbehalt,** ist die Forderung nicht festgestellt (RS0065456).
+* **Schuldner in Eigenverwaltung ohne Verwalter:** Er tritt an die Stelle des Verwalters. RS0113041 sagt das für sein Anerkenntnis. Dass auch seine Bestreitung die Feststellung hindert, ist daraus und aus der Nebenbemerkung in 6 Ob 309/00k gefolgert. Ob er dabei auch den Rang bestreiten kann, ist `offen`.
+* **Seine Erklärung gibt es nur einmal:** Sie steht bei `festgestellt` an der Stelle der Erklärung des Verwalters. Steht er außerdem in der Liste der anderen Bestreitenden, oder steht dort der Verwalter, ist die Eingabe unmöglich und das Ergebnis `none`.
 * **Rücknahme des Anerkenntnisses, wenn der Gläubiger verhandelt hat:** ohne seine Zustimmung nicht mehr möglich (RS0065463).
 
 ## Zeitlicher Bereich
@@ -48,7 +49,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 105 2/11, § 108 0/7,
 
 ## Nicht modelliert
 
-* Reihenfolge der Prüfung (§ 105 Abs 2), Klagen über bestrittene Forderungen (§§ 110 bis 113, in `IO.Pruefungsprozess`), Rückforderung zu viel ausgezahlter Quoten.
+* Reihenfolge der Prüfung (§ 105 Abs 2), Klagen über bestrittene Forderungen (§§ 110 bis 113, in `IO.Pruefungsprozess`), Rückforderung zu viel ausgezahlter Quoten, Folgen für die Feststellung, wenn der Schuldner in Eigenverwaltung nur den Rang bestreitet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +82,6 @@ inductive Punkt where
   deriving DecidableEq, Repr
 
 /-- § 105 Abs 3 bis 5 und § 107 Abs 3: Kann er das bestreiten?
-    * @key p105/abs3
     * @key p105/abs4
     * @key p105/abs5
     * @key p107/abs3
@@ -106,29 +106,35 @@ theorem io_bestreiten_wer :
 inductive Erklaerung where
   /-- Anerkannt, nach Richtigkeit und Rang. -/
   | anerkannt
-  /-- Bestritten. -/
+  /-- Bestritten; beim Schuldner in Eigenverwaltung: die Richtigkeit. -/
   | bestritten
   /-- Unbestimmt oder unter Vorbehalt. -/
   | unbestimmt
   deriving DecidableEq, Repr
 
-/-- § 109 Abs 1 und 2: Ist die Forderung für das Verfahren festgestellt? `bestreitende`: alle, die neben dem Verwalter in der Tagsatzung etwas bestritten haben, und was. Eine Bestreitung zählt nur, wenn sie von einem Gläubiger kommt, der dazu berechtigt ist.
+/-- Neben dem Verwalter können nur Gläubiger und ein Schuldner bestreiten, der nicht selbst an der Stelle des Verwalters steht. -/
+def moeglich (bestreitende : List (Person × Punkt)) : Bool := bestreitende.all fun (p, _) => match p with
+  | .verwalter | .schuldner true => false
+  | .schuldner false | .glaeubiger _ _ _ => true
+
+/-- § 109 Abs 1 und 2: Ist die Forderung für das Verfahren festgestellt? `verwalter`: seine Erklärung oder, in Eigenverwaltung ohne Verwalter, die des Schuldners; unbestimmt oder unter Vorbehalt genügt nicht (§ 105 Abs 3). `bestreitende`: alle, die daneben in der Tagsatzung etwas bestritten haben, und was. Eine Bestreitung zählt nur, wenn sie von einem Gläubiger kommt, der dazu berechtigt ist. `none`: unmögliche Eingabe.
+    * @key p105/abs3
     * @key p109/abs1
     * @key p109/abs2 -/
-def festgestellt (verwalter : Erklaerung) (bestreitende : List (Person × Punkt)) : Bool :=
-  verwalter = .anerkannt && !bestreitende.any fun (p, q) => match p with
+def festgestellt (verwalter : Erklaerung) (bestreitende : List (Person × Punkt)) : Option Bool :=
+  if moeglich bestreitende then some (verwalter = .anerkannt && !bestreitende.any fun (p, q) => match p with
     | .glaeubiger _ _ _ => kannBestreiten p q = .besteht
-    | _ => false
+    | _ => false) else none
 
 /-- Anerkennung durch den Verwalter und kein Widerspruch eines berechtigten Gläubigers. Der Schuldner und ein nicht berechtigter Gläubiger hindern sie nicht. -/
 theorem io_forderung_festgestellt :
-    festgestellt .anerkannt [] = true ∧ festgestellt .bestritten [] = false ∧ festgestellt .unbestimmt [] = false ∧ festgestellt .anerkannt [(.schuldner false, .richtigkeit)] = true ∧ festgestellt .anerkannt [(.glaeubiger true false false, .rang)] = false ∧ festgestellt .anerkannt [(.glaeubiger false false false, .richtigkeit)] = true ∧
-    festgestellt .anerkannt [(.schuldner false, .richtigkeit), (.glaeubiger false true false, .richtigkeit)] = false ∧ festgestellt .anerkannt [(.glaeubiger true true true, .richtigkeit)] = true := by
+    let f := festgestellt
+    f .anerkannt [] = some true ∧ f .bestritten [] = some false ∧ f .unbestimmt [] = some false ∧ f .anerkannt [(.schuldner false, .richtigkeit)] = some true ∧ f .anerkannt [(.glaeubiger true false false, .rang)] = some false ∧ f .anerkannt [(.glaeubiger false false false, .richtigkeit)] = some true ∧
+    f .anerkannt [(.schuldner false, .richtigkeit), (.glaeubiger false true false, .richtigkeit)] = some false ∧ f .anerkannt [(.glaeubiger true true true, .richtigkeit)] = some true ∧ f .anerkannt [(.schuldner true, .richtigkeit)] = none ∧ f .anerkannt [(.glaeubiger true false false, .rang), (.verwalter, .rang)] = none := by
   decide
 
-/-- § 109 Abs 2 allgemein: Eine Bestreitung durch den Schuldner ändert am Ergebnis nie etwas. -/
-theorem io_feststellung_ohne_schuldner (v : Erklaerung) (l : List (Person × Punkt)) (a : Bool) (q : Punkt) : festgestellt v ((.schuldner a, q) :: l) = festgestellt v l := by
-  simp [festgestellt]
+/-- § 109 Abs 2 allgemein: Eine Bestreitung durch den Schuldner der nicht an der Stelle des Verwalters steht, ändert am Ergebnis nie etwas. -/
+theorem io_feststellung_ohne_schuldner (v : Erklaerung) (l : List (Person × Punkt)) (q : Punkt) : festgestellt v ((.schuldner false, q) :: l) = festgestellt v l := rfl
 
 /-- RS0065463: Kann der Verwalter sein Anerkenntnis zurücknehmen? `zustimmung`: Der Gläubiger stimmt zu. `abgeschlossen`: Die Prüfungsverhandlung ist zu Ende. `glaeubigerVerhandelte`: Er war dabei und hat verhandelt. -/
 def anerkenntnisZuruecknehmen (zustimmung abgeschlossen glaeubigerVerhandelte : Bool) : Ausgang :=
@@ -145,20 +151,20 @@ def schuldnerBestritt (bestreitende : List (Person × Punkt)) : Bool := bestreit
   | .schuldner _ => q = .richtigkeit
   | _ => false
 
-/-- § 109 Abs 2 mit §§ 60, 61: Bindet das Ergebnis der Prüfung nach der Aufhebung die Gerichte, und kann der Gläubiger aus dem Verzeichnis Exekution führen? Für eine unbedingte Forderung.
+/-- § 109 Abs 2 mit §§ 60, 61: Bindet das Ergebnis der Prüfung nach der Aufhebung die Gerichte, und kann der Gläubiger aus dem Verzeichnis Exekution führen? Für eine unbedingte Forderung. `none`: unmögliche Eingabe.
     * @key p109/abs2
     * @nicht-modelliert p108/abs1: Eintragung des Ergebnisses.
     * @nicht-modelliert p108/abs2/satz1: Das Verzeichnis ist Teil des Protokolls.
     * @nicht-modelliert p108/abs2/satz2: Beglaubigte Auszüge für die Gläubiger. -/
-def nachDemVerfahren (a : Aufhebung) (verwalter : Erklaerung) (bestreitende : List (Person × Punkt)) : Ausgang × Verzeichnistitel :=
-  let f := festgestellt verwalter bestreitende
-  let b := schuldnerBestritt bestreitende
-  (bindung f b .gericht, exekutionAusVerzeichnis (some a) f b .ja)
+def nachDemVerfahren (a : Aufhebung) (verwalter : Erklaerung) (bestreitende : List (Person × Punkt)) : Option (Ausgang × Verzeichnistitel) :=
+  (festgestellt verwalter bestreitende).map fun f =>
+    let b := schuldnerBestritt bestreitende
+    (bindung f b .gericht, exekutionAusVerzeichnis (some a) f b .ja)
 
 /-- Schweigt der Schuldner, ist er gebunden, und der Auszug ist ein Exekutionstitel. Bestreitet er, beides nicht, obwohl die Forderung im Verfahren festgestellt bleibt. -/
 theorem io_schuldner_bestreitet :
-    nachDemVerfahren .sonst .anerkannt [] = (.besteht, .exekution .ganzerRest) ∧ nachDemVerfahren .sonst .anerkannt [(.schuldner false, .richtigkeit)] = (.nichtGeregelt, .nichtGeregelt) ∧ nachDemVerfahren .zahlungsplan .anerkannt [] = (.besteht, .exekution .nurNachPlan) ∧ nachDemVerfahren .sonst .bestritten [] = (.nichtGeregelt, .nichtGeregelt) ∧
-    nachDemVerfahren .sonst .anerkannt [(.schuldner false, .rang)] = (.besteht, .exekution .ganzerRest) ∧ festgestellt .anerkannt [(.schuldner false, .richtigkeit)] = true ∧
+    nachDemVerfahren .sonst .anerkannt [] = some (.besteht, .exekution .ganzerRest) ∧ nachDemVerfahren .sonst .anerkannt [(.schuldner false, .richtigkeit)] = some (.nichtGeregelt, .nichtGeregelt) ∧ nachDemVerfahren .zahlungsplan .anerkannt [] = some (.besteht, .exekution .nurNachPlan) ∧ nachDemVerfahren .sonst .bestritten [] = some (.nichtGeregelt, .nichtGeregelt) ∧
+    nachDemVerfahren .sonst .anerkannt [(.schuldner false, .rang)] = some (.besteht, .exekution .ganzerRest) ∧ nachDemVerfahren .sonst .anerkannt [(.schuldner true, .richtigkeit)] = none ∧ festgestellt .anerkannt [(.schuldner false, .richtigkeit)] = some true ∧
     schuldnerBestritt [(.glaeubiger true false false, .richtigkeit)] = false ∧ schuldnerBestritt [(.glaeubiger true false false, .richtigkeit), (.schuldner false, .richtigkeit)] = true := by
   decide
 

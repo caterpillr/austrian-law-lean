@@ -1,3 +1,4 @@
+import AustrianLawLean.IO.RechtsstreitVerjaehrung
 import AustrianLawLean.IO.WirkungEroeffnung
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
@@ -39,6 +40,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 102 2/25, § 103 3/23
 
 * **Eine versäumte Anmeldefrist ist kein Verlust** (`io_anmeldung_verspaetet`), sie kostet meist 50 Euro plus Umsatzsteuer. Verloren ist die Teilnahme erst kurz vor dem Ende des Verfahrens.
 * **Wer den Lohn des Schuldners gepfändet oder abgetreten bekommen hat, muss das eigens melden** (`io_lohnpfand_erloschen`), sonst ist das Recht mit der Abstimmung über den Zahlungsplan weg. Wer nur die Forderung anmeldet, muss das Recht am Lohn dabei auch nennen.
+* **Auch eine verspätete Anmeldung hält die Verjährung auf** (`io_anmeldung_verjaehrung`), wenn sie vor deren Ende beim Gericht ist (§ 9).
 * **Auch wer schon klagt, muss anmelden** (`io_anmeldung_noetig`).
 * **Den Grund für die Verspätung muss man schon in der Anmeldung nennen** (`io_anmeldung_kosten`); später hilft er nicht mehr.
 
@@ -47,26 +49,27 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 102 2/25, § 103 3/23
 * **„später als 14 Tage vor“** (§ 107 Abs 1): Langt die Anmeldung genau am 14. Tag vor der Tagsatzung ein, ist sie noch zu beachten (RS0112865: »zumindest 14 Tage vor«).
 * **Beiseite gelegte Anmeldung:** Wird die Tagsatzung zur Schlussrechnung verschoben, rechnet das Modell mit dem Tag, an dem sie wirklich stattfindet (8 Ob 45/08p).
 * **Anmeldung am Tag der Abstimmung** (§§ 113a, 197): Es kommt darauf an, was zuerst war; am gleichen Tag ist das Ergebnis `offen`.
-* **Grund in der Person des Gläubigers** (§ 107 Abs 2): Ob etwa eine schwere Krankheit befreit, ist nach OLG Wien 6 R 69/25y zu verneinen. Eine Aussage des OGH ist nicht gefunden.
-* **Andere Änderungen nach dem Ende der Prüfungsverhandlung** (§ 106 Abs 2): nicht mehr möglich (RS0065456, zur KO, 1964); es bleibt eine neue Anmeldung. Einschränken und zurückziehen geht immer (RS0065502, zur KO, 1956).
+* **Grund in der Person des Gläubigers** (§ 107 Abs 2): OLG Wien 6 R 69/25y lässt nur Gründe gelten, die nicht in der Person liegen. Daraus folgt, dass etwa eine schwere Krankheit nicht befreit; über diesen Fall hat das Gericht aber nicht entschieden. Eine Aussage des OGH ist nicht gefunden.
+* **Andere Änderungen nach dem Ende der Prüfungsverhandlung** (§ 106 Abs 2): im Modell nicht mehr möglich; es bleibt eine neue Anmeldung. Das ist eine Folgerung: § 106 Abs 2 stellt auf die Prüfungsverhandlung ab, und RS0065456 (zur KO, 1964) erwähnt nur nebenbei, dass Änderungen bei dieser Verhandlung noch möglich sind. Einschränken und zurückziehen geht immer (RS0065502, zur KO, 1956).
 * **Reine Absonderungsrechte** ohne eigene Forderung gegen den Schuldner müssen außer nach § 113a nicht angemeldet werden; das sagt § 102 nicht ausdrücklich.
+* **Abgetretener Lohn:** § 113a nennt auch Aussonderungsberechtigte. Wer den Lohn nicht als Sicherheit, sondern endgültig erworben hat, muss ihn deshalb ebenfalls melden.
 * **Kurator** (§ 95a Abs 2): „vorzugsweise“ Befriedigung ist als volles Stimmrecht in diesen Angelegenheiten gelesen.
 
 ## Zeitlicher Bereich
 
 * § 103 Abs 4 (Eigentumsvorbehalt, Aufrechnung), Abs 5 und das Formblatt gelten für Verfahren, die nach dem 25. Juni 2017 eröffnet sind (§ 278 Abs 1).
-* §§ 102, 103 und 113a gelten so für Verfahren, die nach dem 30. Juni 2010 eröffnet sind (§ 273 Abs 1); für frühere antworten `pflichtangaben` und `lohnpfandErloschen` mit `none`, `anzumelden` kennt diesen Stichtag nicht. § 107 galt im Kern schon seit 1997.
+* §§ 102, 103 und 113a gelten so für Verfahren, die nach dem 30. Juni 2010 eröffnet sind (§ 273 Abs 1); für frühere antworten `pflichtangaben` und `lohnrechtNach113aErloschen` mit `none`, `anzumelden` kennt diesen Stichtag nicht. § 107 galt im Kern schon seit 1997.
 * § 95a gilt für Verfahren, die nach dem 7. Juli 2022 eröffnet sind (§ 284).
 * Wiederaufgenommene Verfahren (§ 158 Abs 2) zählen nach dem Tag der Wiederaufnahme; diesen Tag muss einsetzen, wer rechnet.
 
 ## Nicht modelliert
 
-* Anmeldung im Schuldenregulierungsverfahren nach dem Zahlungsplan (§ 197), nachrangige Forderungen (§ 57a, in `IO.Insolvenzforderungen`), Unterbrechung der Verjährung (§ 9, in `IO.RechtsstreitVerjaehrung`), Anmeldung ausländischer Gläubiger (Art 53 ff EuInsVO).
+* Anmeldung im Schuldenregulierungsverfahren nach dem Zahlungsplan (§ 197), nachrangige Forderungen (§ 57a, in `IO.Insolvenzforderungen`), Ende eines rechtzeitig gemeldeten Rechts am Lohn nach zwei Jahren oder, bei einer Exekution, schon nach ein bis zwei Monaten (§ 12a, in `IO.Absonderung`), Anmeldung ausländischer Gläubiger (Art 53 ff EuInsVO).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95a, 102 bis 104, 106, 107, 113a IO (Forderungsanmeldung: Inhalt, Form, Änderung, Verspätung, Kosten, Lohnpfand, Kurator), OGH 8 Ob 45/08p, 8 Ob 72/01y, 8 Ob 13/09h, OLG Wien 6 R 69/25y | `io_anmeldung_noetig`, `io_anmeldung_inhalt`, `io_anmeldung_ausfertigungen`, `io_anmeldung_aenderung`, `io_anmeldung_verspaetet`, `io_anmeldung_zahlungsplan`, `io_anmeldung_kosten`, `io_lohnpfand_erloschen`, `io_kurator_stimmrecht`
+-- Modultabelle: §§ 95a, 102 bis 104, 106, 107, 113a IO (Forderungsanmeldung: Inhalt, Form, Änderung, Verspätung, Kosten, Lohnpfand, Kurator), OGH 8 Ob 45/08p, 8 Ob 72/01y, 8 Ob 13/09h, OLG Wien 6 R 69/25y | `io_anmeldung_noetig`, `io_anmeldung_inhalt`, `io_anmeldung_ausfertigungen`, `io_anmeldung_aenderung`, `io_anmeldung_verspaetet`, `io_anmeldung_verjaehrung`, `io_anmeldung_zahlungsplan`, `io_anmeldung_kosten`, `io_lohnpfand_erloschen`, `io_kurator_stimmrecht`
 
 namespace AustrianLawLean.IO.Forderungsanmeldung
 
@@ -82,8 +85,8 @@ inductive Anspruch where
   | insolvenzforderung
   /-- Eine Masseforderung. -/
   | masseforderung
-  /-- Herausgabe einer eigenen Sache. -/
-  | aussonderung
+  /-- Herausgabe einer eigenen Sache oder ein eigenes Recht. `arbeitseinkommen`: Es geht um Lohn oder Pension des Schuldners. -/
+  | aussonderung (arbeitseinkommen : Bool)
   /-- Nur das Pfand, ohne Forderung gegen den Schuldner. `arbeitseinkommen`: am Lohn oder an der Pension. -/
   | absonderung (arbeitseinkommen : Bool)
   deriving DecidableEq, Repr
@@ -94,12 +97,12 @@ inductive Anspruch where
     * @nicht-modelliert p113a/abs1/satz2: Inhalt der Meldung, ähnlich wie nach § 103 Abs 1.
     * @nicht-modelliert p113a/abs1/satz3: § 103 Abs 2 und § 104 Abs 3 bis 5 gelten sinngemäß. -/
 def anzumelden : Anspruch → Ausgang
-  | .insolvenzforderung | .absonderung true => .besteht
-  | .masseforderung | .aussonderung | .absonderung false => .ausgeschlossen
+  | .insolvenzforderung | .aussonderung true | .absonderung true => .besteht
+  | .masseforderung | .aussonderung false | .absonderung false => .ausgeschlossen
 
-/-- Insolvenzforderungen immer; Pfandrechte nur, wenn sie das Arbeitseinkommen betreffen. -/
+/-- Insolvenzforderungen immer; Pfandrechte und eigene Rechte nur, wenn sie das Arbeitseinkommen betreffen. -/
 theorem io_anmeldung_noetig :
-    anzumelden .insolvenzforderung = .besteht ∧ anzumelden .masseforderung = .ausgeschlossen ∧ anzumelden .aussonderung = .ausgeschlossen ∧ anzumelden (.absonderung true) = .besteht ∧ anzumelden (.absonderung false) = .ausgeschlossen := by
+    anzumelden .insolvenzforderung = .besteht ∧ anzumelden .masseforderung = .ausgeschlossen ∧ anzumelden (.aussonderung false) = .ausgeschlossen ∧ anzumelden (.aussonderung true) = .besteht ∧ anzumelden (.absonderung true) = .besteht ∧ anzumelden (.absonderung false) = .ausgeschlossen := by
   decide
 
 /-- Angaben in der Anmeldung. -/
@@ -127,7 +130,7 @@ inductive Angabe where
     * @key p103/abs2
     * @key p103/abs3
     * @key p103/abs4
-    * @key p103/abs5
+    * @nicht-modelliert p103/abs5: E-Mail-Adresse und Bankverbindung „soll“ der Gläubiger angeben; keine Pflichtangabe.
     * @nicht-modelliert p103/abs1/satz2: Formblatt auf der Website der Justiz.
     * @nicht-modelliert p103/abs1/satz3: Weitere Angaben, die nur das Formblatt nennt. -/
 def pflichtangaben (eroeffnung : Datum) (rechtsstreit pfand : Bool) : Option (List Angabe) :=
@@ -249,6 +252,12 @@ theorem io_anmeldung_verspaetet :
     behandlung { v with schlussrechnung := none } ⟨2027, 10, 7⟩ false = .besonderePruefung := by
   decide
 
+/-- § 9 Abs 1 mit § 107: Die Forderung verjährt am 1. Juni 2027. Eine verspätete Anmeldung an diesem Tag unterbricht noch, wenn sie später festgestellt wird; am Tag danach ist es zu spät, obwohl sie im Verfahren noch geprüft wird. -/
+theorem io_anmeldung_verjaehrung :
+    let v : Verfahrensstand := ⟨⟨2027, 4, 1⟩, none, none⟩
+    behandlung v ⟨2027, 6, 1⟩ false = .besonderePruefung ∧ RechtsstreitVerjaehrung.verjaehrung ⟨2027, 6, 1⟩ 3 (.unbestritten ⟨2027, 6, 1⟩ none) = .unterbrochen ∧ behandlung v ⟨2027, 6, 2⟩ false = .besonderePruefung ∧ RechtsstreitVerjaehrung.verjaehrung ⟨2027, 6, 1⟩ 3 (.unbestritten ⟨2027, 6, 2⟩ none) = .endetAm ⟨2027, 6, 1⟩ := by
+  decide +kernel
+
 /-- Lag ein Ereignis vor der Abstimmung über den Zahlungsplan? Am gleichen Tag kommt es auf die Reihenfolge an. -/
 def vorAbstimmung (abstimmung tag : Datum) : Wertung := if Datum.lt tag abstimmung then .ja else if tag = abstimmung then .offen else .nein
 
@@ -280,20 +289,20 @@ theorem io_anmeldung_kosten :
 
 /-! ## Rechte am Arbeitseinkommen (§ 113a) -/
 
-/-- § 113a Abs 2: Ist das Pfand oder die Abtretung am Arbeitseinkommen erloschen? `gemeldet`: Tag, an dem das Recht beim Insolvenzgericht geltend gemacht wurde. `abstimmung`: Tag der Abstimmung über den Zahlungsplan. `none` als Ergebnis: Eröffnung vor dem 1. Juli 2010.
+/-- § 113a Abs 2: Ist das Pfand oder die Abtretung am Arbeitseinkommen erloschen, weil es nicht vor der Abstimmung über den Zahlungsplan gemeldet wurde? `nein` heißt nur, dass § 113a es nicht erlöschen lässt; ob es nach § 12a schon früher geendet hat, rechnet `IO.Absonderung` (`endeAbtretung`, `endePfaendungOderVerwaltung`). `gemeldet`: Tag, an dem das Recht beim Insolvenzgericht geltend gemacht wurde. `abstimmung`: Tag der Abstimmung über den Zahlungsplan. `none` als Ergebnis: Eröffnung vor dem 1. Juli 2010.
     * @key p113a/abs2/satz1
     * @nicht-modelliert p113a/abs2/satz2: Kosten, wenn die Zahlungsplantagsatzung deshalb verschoben werden muss (wie § 107 Abs 2). -/
-def lohnpfandErloschen (eroeffnung : Datum) (gemeldet abstimmung : Option Datum) : Option Wertung :=
+def lohnrechtNach113aErloschen (eroeffnung : Datum) (gemeldet abstimmung : Option Datum) : Option Wertung :=
   if Datum.lt eroeffnung ⟨2010, 7, 1⟩ then none else match abstimmung, gemeldet with
     | none, _ => some .nein
     | some _, none => some .ja
     | some a, some g => some (vorAbstimmung a g).nicht
 
-/-- Ohne Abstimmung erlischt nichts. Wer erst danach meldet oder gar nicht, verliert das Recht. -/
+/-- Ohne Abstimmung erlischt nach § 113a nichts. Wer erst danach meldet oder gar nicht, verliert das Recht. -/
 theorem io_lohnpfand_erloschen :
-    let l := lohnpfandErloschen ⟨2027, 3, 1⟩
+    let l := lohnrechtNach113aErloschen ⟨2027, 3, 1⟩
     l none none = some .nein ∧ l none (some ⟨2027, 6, 1⟩) = some .ja ∧ l (some ⟨2027, 5, 31⟩) (some ⟨2027, 6, 1⟩) = some .nein ∧ l (some ⟨2027, 6, 1⟩) (some ⟨2027, 6, 1⟩) = some .offen ∧ l (some ⟨2027, 6, 2⟩) (some ⟨2027, 6, 1⟩) = some .ja ∧
-    lohnpfandErloschen ⟨2010, 6, 30⟩ none (some ⟨2010, 9, 1⟩) = none ∧ lohnpfandErloschen ⟨2010, 7, 1⟩ none (some ⟨2010, 9, 1⟩) = some .ja := by
+    lohnrechtNach113aErloschen ⟨2010, 6, 30⟩ none (some ⟨2010, 9, 1⟩) = none ∧ lohnrechtNach113aErloschen ⟨2010, 7, 1⟩ none (some ⟨2010, 9, 1⟩) = some .ja := by
   decide
 
 /-! ## Kurator (§ 95a) -/
