@@ -51,9 +51,27 @@
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/GGG/Eintragungsgebuehr.lean",
-        "AustrianLawLean/GGG/Pauschalgebuehr.lean"
+        "AustrianLawLean/GGG/Pauschalgebuehr.lean",
+        "AustrianLawLean/GGG/TarifAusserstreit.lean",
+        "AustrianLawLean/GGG/TarifBeglaubigung.lean",
+        "AustrianLawLean/GGG/TarifBetraege.lean",
+        "AustrianLawLean/GGG/TarifExekution.lean",
+        "AustrianLawLean/GGG/TarifFirmenbuch.lean",
+        "AustrianLawLean/GGG/TarifGrundbuch.lean",
+        "AustrianLawLean/GGG/TarifInsolvenz.lean",
+        "AustrianLawLean/GGG/TarifPflegschaft.lean",
+        "AustrianLawLean/GGG/TarifStrafUndBehoerden.lean",
+        "AustrianLawLean/GGG/TarifVerwaltung.lean",
+        "AustrianLawLean/GGG/TarifZivilprozess.lean"
       ],
-      "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31; NOR40280380 ab 2034-01-01 (BGBl. Nr. 501/1984 idF BGBl. I Nr. 62/2026): nur Anmerkung 5 zur Tarifpost 1 (Abwehr von Störungen durch Kraftfahrzeuge, 70 Euro) entfällt, sonst im Satzvergleich unverändert; die Anmerkung 5 ist im Modell nicht modelliert, Modell unverändert",
+      "historisch": [
+        "NOR40254325",
+        "NOR40260993",
+        "NOR40273743",
+        "NOR40030319",
+        "NOR40280378"
+      ],
+      "notiz": "Art 1 § 32 mit dem Tarif (im RIS ein Dokument); zitiert Tarifpost 9 lit b Z 1, 4, 5. Gültig ab 2026-10-01 bis 2033-12-31; NOR40280380 ab 2034-01-01 (BGBl. Nr. 501/1984 idF BGBl. I Nr. 62/2026): nur Anmerkung 5 zur Tarifpost 1 (Abwehr von Störungen durch Kraftfahrzeuge, 70 Euro) entfällt, sonst im Satzvergleich unverändert; Anmerkung 5 steht in GGG/TarifZivilprozess (bis 31. Dezember 2033). Frühere Fassungen (historisch) für die Zeitgrenzen der Tarifposten 1 bis 3 und 9 in TarifZivilprozess, TarifGrundbuch und TarifVerwaltung zitiert",
       "bekannt": [
         "NOR40280380"
       ]
@@ -520,6 +538,383 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/GGG/Akteneinsicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "31",
+      "dokumentnummer": "NOR40232523",
+      "hash": "sha256:8c77428e30754560fbdd8c32c5d9ac38d19ff4d87ffb48e1143a266c5190aac0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Mehrbetrag.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40137632",
+      "hash": "sha256:f0837205efaca73ac4b9984956103e8b114bb878e670629a3bc222c512d3a60c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 5 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40144777",
+      "hash": "sha256:4845bc15be8917e55b920607b71f76f935054b7d3306f5fe21399a917d9b3b6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40130218",
+      "hash": "sha256:7068c7664ece76b075c94bbf643b69d0be739628d706596987195439c288a8ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40200805",
+      "hash": "sha256:5ea8c58c697877f1386b5f605aafbc7d71d10351ad97c8c3e1ee9f7d2e83832a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40192716",
+      "hash": "sha256:c2450a31cf4143563aba48b98ebec9d545271989b3c7f9709baae11490e5685e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40248546",
+      "hash": "sha256:93cb4900db6454af7a128c381062be5fbbbc38806ecdd0c14df71b6d9b68a31e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40254327",
+      "hash": "sha256:fc8d76c320e5237607bdea1131ee0f55703f7c7f829793f0629c9d121536837c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "NOR40229314",
+      "hash": "sha256:efd9788602956adac96f9f0711a3a69f2c442b3c410cb7dc634fc8a1f76df4e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 17 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40155725",
+      "hash": "sha256:dcbbc2ad714eaef2714bf019e984a70ca0dd6c07563b8ff23adf12c39b62c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160273",
+      "hash": "sha256:443ab25f2de45d6aeb90d2e6dd0d11704b21397171eb413a9a7098fc5e0b23e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40047086",
+      "hash": "sha256:8806c91241f1a45db4cf7f29f935633556680143d4a78cac934279923223f061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 4 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160264",
+      "hash": "sha256:c5f752ae77f4b7bf87e4998254120e3c581a6bc464d6893f0c66724d6d844ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR12160315",
+      "hash": "sha256:2255d7c9d4d0469f35fb67625ff815777500ce8272d60acadcb4e8e4cd3ec842",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40114603",
+      "hash": "sha256:23ccb5cc0a9ec46c08e6a85a09bd52ce44f8a35e1f4cb11b4eb6e47a7b724c61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR12160313",
+      "hash": "sha256:4cf9dca406e773f7d9f42937b127fd9de2388cc6d7bf9565c1041e2ae3c05423",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR12160300",
+      "hash": "sha256:c4101299ab4cb485934e5948d5d63c91f4706cd301f51c6cbad3d6a7c3cec3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160304",
+      "hash": "sha256:8d6af5b6202d6e5eb476cdbf7b73d955c8a0ca14fcd7055e05a1e5e19618e1b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "NOR12160363",
+      "hash": "sha256:5fe65699571ff8f2c86dd84a4df283f2f7349e41abad26c901ea3e90b13a8090",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "13",
+      "dokumentnummer": "NOR40024004",
+      "hash": "sha256:a7f5956fa19ad45c9cc067b2759b8a2e4349afeee1f17ebcc1aa71c8e655639c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "17",
+      "dokumentnummer": "NOR12160383",
+      "hash": "sha256:3957ead0752ae8e0f6db66563004c3ea7427db94e158fce7dcc705684eafeb61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 18 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109629",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 18 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109630",
+      "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 18 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40013513",
+      "hash": "sha256:1a53fb3edae646a8bbddef158310f4c714ad6327f6f055883a60793f9f294f6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "23",
+      "dokumentnummer": "NOR12160272",
+      "hash": "sha256:920461df7c6f0aa3acf7d92b0628182ecf9150f1f3e8cbf55fdbe5cffe4b3438",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40047085",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160364",
+      "hash": "sha256:caec6037eb28ddb60fd856d5e393b2db5997c318afb02358414b7aed7eeb1ee4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "33",
+      "dokumentnummer": "NOR40007698",
+      "hash": "sha256:32db0638eef942cebb1b17c2ea62153982ca90707d07fdf752b8f69c619b44b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art.",
+      "nummer": "41",
+      "dokumentnummer": "NOR12160260",
+      "hash": "sha256:77abaff3d4aa09d5a8ea097742cf88435445bc3bb68bffc7e0400318d972be54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Uebergangsrecht.lean"
       ]
     }
   ],

@@ -162,7 +162,9 @@ inductive Ende where
   | vergleichErsteTagsatzung
   deriving DecidableEq, Repr
 
-/-- Volle Gebühr vor Ermäßigungen: Anmerkung 8 (gebührenfrei), Anmerkung 9 (410 Euro) oder Tarif. -/
+/-- Volle Gebühr vor Ermäßigungen: Anmerkung 8 (gebührenfrei), Anmerkung 9 (410 Euro) oder Tarif. Die 410 Euro gelten für
+    Ansprüche, die nach dem 30. September 2026 entstehen (BGBl. I Nr. 62/2026); für den 1. August bis 30. September 2026 waren es
+    433 Euro (BGBl. II Nr. 227/2026). Die nach Tagen rechnende Darstellung ist `GGG.TarifZivilprozess.tp1`. -/
 def vollgebuehr (art : Art) (streitwert : Nat) : Nat :=
   match art with
   | .streitig => grundgebuehr streitwert
