@@ -125,6 +125,7 @@ SEITEN = [
     ("site/steuern.md", "steuern.html"),
     ("site/koerperschaften.md", "koerperschaften.html"),
     ("site/pflichtexemplare.md", "pflichtexemplare.html"),
+    ("site/feiertage.md", "feiertage.html"),
     ("site/richtlinien.md", "richtlinien.html"),
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
@@ -167,6 +168,7 @@ MENUE = [
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
         ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
         ("pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
+        ("feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
     ]),
     ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
@@ -319,7 +321,7 @@ THEMA_GESETZ = {
        "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG",
     2: "AMPFG AMSG KliBG WHKZG GebBremseG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
-       "WrKGG WrJSchG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
+       "WrKGG WrJSchG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG "
@@ -1748,6 +1750,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "RuecktrittFreieTage": 4,  # AustrianLawLean/Fragen/RuecktrittFreieTage.lean (wie Konsumentenschutz)
     "KarenzSchutz": 1,  # AustrianLawLean/Fragen/KarenzSchutz.lean (wie Mutterschutz)
     "SchischulenLaender": 2,  # AustrianLawLean/Fragen/SchischulenLaender.lean

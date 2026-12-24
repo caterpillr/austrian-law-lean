@@ -261,6 +261,7 @@
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/Fragen/Lebensalter.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
