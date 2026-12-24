@@ -151,7 +151,7 @@ def rechtzeitig (zahlungsplaene : List Datum) (aufgehoben : Option Datum) (antra
 /-- Zahlungsplan beantragt am 1. März 2027: Der Antrag geht bis zu diesem Tag. Kommt später ein zweiter Zahlungsplan, ist es dazwischen nicht geklärt. -/
 theorem io_abschoepfung_frist :
     let r := rechtzeitig [⟨2027, 3, 1⟩] none
-    r ⟨2027, 3, 1⟩ = .besteht ∧ r ⟨2027, 3, 2⟩ = .ausgeschlossen ∧ rechtzeitig [] none ⟨2027, 3, 2⟩ = .besteht ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 2, 1⟩ = .besteht ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 5, 1⟩ = .offen ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 6, 2⟩ = .ausgeschlossen ∧
+    r ⟨2027, 3, 1⟩ = .besteht ∧ r ⟨2027, 3, 2⟩ = .ausgeschlossen ∧ rechtzeitig [] none ⟨2027, 3, 2⟩ = .besteht ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 2, 1⟩ = .besteht ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 5, 1⟩ = .offen ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 6, 1⟩ = .offen ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 6, 2⟩ = .ausgeschlossen ∧
     rechtzeitig [] (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .ausgeschlossen ∧ rechtzeitig [] (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .besteht := by
   decide
 
@@ -369,7 +369,7 @@ theorem io_abschoepfung_verschwendung :
 theorem io_abschoepfung_dreissig_tage :
     let h := Hindernis.liegtVor .tilgungsplan tage
     let b : Datum := ⟨2027, 1, 28⟩
-    h (.offenkundig b (some ⟨2027, 3, 1⟩) .ja none .nein) = .nein ∧ h (.offenkundig b (some ⟨2027, 3, 2⟩) .ja none .nein) = .ja ∧ h (.offenkundig b none .ja (some ⟨2027, 2, 5⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 1⟩) .nein) = .nein ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 2⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 5⟩) .ja) = .ja ∧ h (.offenkundig b none .nein none .nein) = .ja ∧ h (.offenkundig b none .offen (some ⟨2027, 2, 5⟩) .nein) = .offen ∧
+    h (.offenkundig b (some ⟨2027, 3, 1⟩) .ja none .nein) = .nein ∧ h (.offenkundig b (some ⟨2027, 3, 2⟩) .ja none .nein) = .ja ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 17⟩) .ja none .nein) = .nein ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 18⟩) .ja none .nein) = .ja ∧ h (.offenkundig b none .ja (some ⟨2027, 2, 5⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 1⟩) .nein) = .nein ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 2⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 5⟩) .ja) = .ja ∧ h (.offenkundig b none .nein none .nein) = .ja ∧ h (.offenkundig b none .offen (some ⟨2027, 2, 5⟩) .nein) = .offen ∧
     Hindernis.liegtVor .abschoepfungsplan tage (.offenkundig b none .ja none .ja) = .nein := by
   decide +kernel
 
@@ -469,6 +469,7 @@ theorem io_abschoepfung_zweiter_plan :
     let h : Einwand := ⟨.verschwendet ⟨2023, 3, 1⟩ .ja .ja, true, .ja⟩
     let d := fun l => entscheideDerReihe false tage l (fun _ => .ja)
     d [h] [.tilgungsplan, .abschoepfungsplan] = some (.abschoepfungsplan, .eingeleitet) ∧ d [h] [.tilgungsplan] = some (.tilgungsplan, .abgewiesen) ∧ d [] [.tilgungsplan, .abschoepfungsplan] = some (.tilgungsplan, .eingeleitet) ∧ d [{ h with glaubhaft := .offen }] [.tilgungsplan, .abschoepfungsplan] = some (.tilgungsplan, .offen) ∧ d [] [] = none ∧
+    entscheideDerReihe true tage [] (fun p => Wertung.ofBool (p = .tilgungsplan)) [.abschoepfungsplan, .tilgungsplan] = some (.tilgungsplan, .planNichtMoeglich) ∧
     entscheideDerReihe true tage [] (fun _ => .ja) [.tilgungsplan, .abschoepfungsplan] = some (.abschoepfungsplan, .eingeleitet) ∧ entscheideDerReihe true ⟨⟨2021, 6, 1⟩, ⟨2021, 7, 16⟩⟩ [] (fun _ => .ja) [.abschoepfungsplan] = none := by
   decide
 

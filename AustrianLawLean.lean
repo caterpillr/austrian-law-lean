@@ -1663,6 +1663,7 @@ import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.Fragen.Immobiliengesellschaft
 import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
+import AustrianLawLean.Fragen.InsolvenzAbschoepfung
 import AustrianLawLean.Fragen.InsolvenzEigenverwaltung
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
 import AustrianLawLean.Fragen.InsolvenzForderungenAntrag
@@ -2293,6 +2294,9 @@ import AustrianLawLean.IntG.Vereinbarung
 import AustrianLawLean.IntG.Zielgruppen
 import AustrianLawLean.InvFG.Ausschuettungsgleich
 import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.AbschoepfungGlaeubiger
+import AustrianLawLean.IO.AbschoepfungObliegenheiten
+import AustrianLawLean.IO.AbschoepfungTreuhaender
 import AustrianLawLean.IO.Absonderung
 import AustrianLawLean.IO.AnfechtungKrise
 import AustrianLawLean.IO.Anfechtungsanspruch
@@ -2317,6 +2321,7 @@ import AustrianLawLean.IO.Insolvenzforderungen
 import AustrianLawLean.IO.Insolvenzgericht
 import AustrianLawLean.IO.InsolvenzGmbH
 import AustrianLawLean.IO.Insolvenzgruende
+import AustrianLawLean.IO.InsolvenzInternational
 import AustrianLawLean.IO.Insolvenzkonzern
 import AustrianLawLean.IO.Inventar
 import AustrianLawLean.IO.Kostendeckung
@@ -2331,6 +2336,7 @@ import AustrianLawLean.IO.PrivatinsolvenzVerlauf
 import AustrianLawLean.IO.Pruefungsprozess
 import AustrianLawLean.IO.Rechnungslegung
 import AustrianLawLean.IO.RechtsstreitVerjaehrung
+import AustrianLawLean.IO.Restschuldbefreiung
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.SanierungsplanAntrag
 import AustrianLawLean.IO.SanierungsplanBestaetigung

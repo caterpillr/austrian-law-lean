@@ -20,7 +20,7 @@ theorem frage_plan_abgelehnt :
 
 /-- **Frage:** Ich hatte vor fünfzehn Jahren schon ein Abschöpfungsverfahren und wurde damals schuldenfrei. Kann ich noch eines machen?
     **Antwort:** Nein, wenn ein Gläubiger sich darauf beruft: Zwischen den beiden Verfahren müssen 20 Jahre liegen (§ 201 Insolvenzordnung). Beantragt das kein Gläubiger, wird das Verfahren trotzdem eingeleitet. Ein Zahlungsplan ist schon nach zehn Jahren wieder möglich, dafür brauchen Sie aber die Mehrheit der Gläubiger. Endete das alte Verfahren ohne Befreiung, weil die damalige Mindestquote fehlte, gilt die Sperre nicht. Lassen Sie sich vorher bei der Schuldenberatung beraten. -/
-theorem frage_zweites_mal :
+theorem frage_abschoepfung_zweites_mal :
     let d := Abschoepfung.entscheide true Abschoepfung.tage .abschoepfungsplan
     d [⟨.frueher ⟨2012, 3, 1⟩ .restschuldbefreiung, true, .ja⟩] .ja = some .abgewiesen ∧ d [⟨.frueher ⟨2012, 3, 1⟩ .restschuldbefreiung, false, .ja⟩] .ja = some .eingeleitet ∧ d [⟨.frueher ⟨2007, 3, 1⟩ .restschuldbefreiung, true, .ja⟩] .ja = some .eingeleitet ∧ d [⟨.frueher ⟨2012, 3, 1⟩ .ohneBefreiung, true, .ja⟩] .ja = some .eingeleitet ∧ Schuldenregulierung.inZehnJahren (some (⟨2012, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
   decide
@@ -38,7 +38,7 @@ theorem frage_arbeit_verloren :
   decide +kernel
 
 /-- **Frage:** Darf ich im Abschöpfungsverfahren etwas auf Raten kaufen?
-    **Antwort:** Nur, wenn Sie die Raten sicher zahlen können. Neue Schulden, die Sie bei Fälligkeit nicht zahlen können, sind verboten (§ 210 Insolvenzordnung). Dann genügt der Antrag eines alten Gläubigers, und das Gericht stellt das Verfahren ein, auch wenn ihm dadurch gar kein Schaden entstanden ist. Zahlen Sie auch keinem alten Gläubiger heimlich etwas extra. -/
+    **Antwort:** Ja, aber nur, wenn Sie die Raten sicher zahlen können. Neue Schulden, die Sie bei Fälligkeit nicht zahlen können, sind verboten (§ 210 Insolvenzordnung). Dann genügt der Antrag eines alten Gläubigers, und das Gericht stellt das Verfahren ein, auch wenn ihm dadurch gar kein Schaden entstanden ist. Zahlen Sie auch keinem alten Gläubiger heimlich etwas extra. -/
 theorem frage_ratenkauf :
     (AbschoepfungObliegenheiten.Verstoss.neueSchulden true .ja).verletzt = .nein ∧ (AbschoepfungObliegenheiten.Verstoss.neueSchulden true .nein).verletzt = .ja ∧ (AbschoepfungObliegenheiten.Grund.verstoss (.neueSchulden true .nein) .nein .ja).reicht = .ja ∧ (AbschoepfungObliegenheiten.Verstoss.vorteil).verletzt = .ja := by
   decide

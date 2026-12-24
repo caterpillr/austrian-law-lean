@@ -1,4 +1,5 @@
 import AustrianLawLean.IO.Bekanntmachung
+import AustrianLawLean.IO.Glaeubigerausschuss
 import AustrianLawLean.IO.Insolvenzgericht
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.Verteilung
@@ -8,7 +9,7 @@ import AustrianLawLean.IO.Verteilung
 
 Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 217 (`NOR40194023`), § 218 (`NOR40194024`), § 219 (`NOR40194025`), § 220 (`NOR40194026`), § 220a (`NOR40194028`), § 220b (`NOR40194029`), § 220c (`NOR40194030`), § 220d (`NOR40194031`), § 220e (`NOR40194032`), § 220f (`NOR40194033`), § 220g (`NOR40194034`), § 220h (`NOR40194035`), § 220i (`NOR40194036`).
 
-Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: örtliche Zuständigkeit (§ 63) in `IO.Insolvenzgericht`, Angaben im Edikt (§ 74) in `IO.Bekanntmachung`, Erinnerungen gegen einen Verteilungsentwurf (§ 130) in `IO.Verteilung`, Mehrheiten beim Sanierungsplan (§§ 147, 148) in `IO.Sanierung`, Gründe für die Versagung (§§ 153, 154) in `IO.SanierungsplanBestaetigung`.
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: örtliche Zuständigkeit (§ 63) in `IO.Insolvenzgericht`, Angaben im Edikt (§ 74) in `IO.Bekanntmachung`, Erinnerungen gegen einen Verteilungsentwurf (§ 130) in `IO.Verteilung`, Genehmigung durch den Gläubigerausschuss oder das Gericht (§ 90) in `IO.Glaeubigerausschuss`, Mehrheiten beim Sanierungsplan (§§ 147, 148) in `IO.Sanierung`, Gründe für die Versagung (§§ 153, 154) in `IO.SanierungsplanBestaetigung`.
 
 Diese Paragraphen ergänzen die europäische Insolvenzverordnung (EuInsVO, Verordnung (EU) 2015/848). Ein **Hauptverfahren** erfasst das Vermögen in allen Mitgliedstaaten außer Dänemark. Gibt es in einem anderen Staat eine Niederlassung, ist dort daneben ein **Sekundärverfahren** möglich, nur für das Vermögen in diesem Staat. Ohne Hauptverfahren heißt es **Partikularverfahren**.
 
@@ -226,8 +227,10 @@ theorem io_international_haftung : haftet .ja .ja .ja = .besteht ∧ haftet .ja 
 
 /-- Die Zusicherung eines österreichischen Verwalters, um ein Sekundärverfahren im Ausland zu vermeiden. -/
 structure Zusicherung where
-  /-- Der Gläubigerausschuss hat sie genehmigt. -/
-  genehmigt : Bool
+  /-- Entscheidung des Gläubigerausschusses, ob er sie genehmigt; `none`: Es gibt keinen. -/
+  ausschuss : Option Bool
+  /-- Wenn es keinen Ausschuss gibt: Das Gericht hat sie an seiner Stelle genehmigt (§ 90). -/
+  gericht : Bool
   /-- Sie nennt, was der Verwalter seit dem Insolvenzantrag in einen anderen Staat gebracht hat, oder dass es nichts war. -/
   nenntVerbrachtes : Bool
   deriving DecidableEq, Repr
@@ -239,12 +242,12 @@ structure Zusicherung where
     * @nicht-modelliert p220b/abs1/satz3: Entscheidung wie beim Verteilungsentwurf.
     * @nicht-modelliert p220h/t1: Verteilung des Erlöses. -/
 def Zusicherung.erinnern (z : Zusicherung) (e : Einwender) (verstaendigt : Option Datum) (tag : Datum) : Option Ausgang :=
-  if z.genehmigt && z.nenntVerbrachtes then some (Verteilung.erinnern e verstaendigt tag) else none
+  if Glaeubigerausschuss.ausschussOderGericht z.ausschuss z.gericht && z.nenntVerbrachtes then some (Verteilung.erinnern e verstaendigt tag) else none
 
 /-- Verständigt am 1. Juni 2027: bis 15. Juni. Fehlt die Genehmigung oder die Liste, gibt es noch nichts, wogegen man sich wenden kann. -/
 theorem io_zusicherung_erinnerung :
-    let z : Zusicherung := ⟨true, true⟩
-    z.erinnern .insolvenzglaeubiger (some ⟨2027, 6, 1⟩) ⟨2027, 6, 15⟩ = some .besteht ∧ z.erinnern .insolvenzglaeubiger (some ⟨2027, 6, 1⟩) ⟨2027, 6, 16⟩ = some .ausgeschlossen ∧ (⟨false, true⟩ : Zusicherung).erinnern .schuldner none ⟨2027, 6, 1⟩ = none ∧ (⟨true, false⟩ : Zusicherung).erinnern .schuldner none ⟨2027, 6, 1⟩ = none := by
+    let z : Zusicherung := ⟨some true, false, true⟩
+    z.erinnern .insolvenzglaeubiger (some ⟨2027, 6, 1⟩) ⟨2027, 6, 15⟩ = some .besteht ∧ z.erinnern .insolvenzglaeubiger (some ⟨2027, 6, 1⟩) ⟨2027, 6, 16⟩ = some .ausgeschlossen ∧ ({ z with ausschuss := none }).erinnern .schuldner none ⟨2027, 6, 1⟩ = none ∧ ({ z with ausschuss := none, gericht := true }).erinnern .schuldner none ⟨2027, 6, 1⟩ = some .besteht ∧ ({ z with nenntVerbrachtes := false }).erinnern .schuldner none ⟨2027, 6, 1⟩ = none := by
   decide +kernel
 
 /-! ## Abstimmung in Österreich (§§ 220c bis 220g) -/

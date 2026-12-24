@@ -140,7 +140,7 @@ def vorzeitigVerteilen (verteilbar forderungen : Nat) (hinreichend : Wertung) : 
   if 0 < verteilbar ∧ forderungen ≤ 10 * verteilbar then .besteht else folgeWenn ((Wertung.ofBool (decide (0 < verteilbar))).und hinreichend)
 
 /-- 50.000 Euro Schulden: Ab 5.000 Euro wird jedenfalls verteilt. Darunter kommt es darauf an, ob es sich lohnt. -/
-theorem io_treuhaender_vorzeitig : vorzeitigVerteilen 500000 5000000 .nein = .besteht ∧ vorzeitigVerteilen 499999 5000000 .nein = .nichtGeregelt ∧ vorzeitigVerteilen 499999 5000000 .offen = .offen ∧ vorzeitigVerteilen 400000 5000000 .ja = .besteht ∧ vorzeitigVerteilen 0 5000000 .ja = .nichtGeregelt ∧ vorzeitigVerteilen 0 0 .ja = .nichtGeregelt := by
+theorem io_treuhaender_vorzeitig : vorzeitigVerteilen 500000 5000000 .nein = .besteht ∧ vorzeitigVerteilen 499999 5000000 .nein = .nichtGeregelt ∧ vorzeitigVerteilen 499999 5000000 .offen = .offen ∧ vorzeitigVerteilen 400000 5000000 .ja = .besteht ∧ vorzeitigVerteilen 0 5000000 .ja = .nichtGeregelt ∧ vorzeitigVerteilen 0 0 .ja = .nichtGeregelt ∧ vorzeitigVerteilen 1 10 .nein = .besteht ∧ vorzeitigVerteilen 1 11 .ja = .besteht := by
   decide
 
 /-! ## Verwertung und Prüfung (§ 203 Abs 2 bis 4) -/
@@ -210,7 +210,7 @@ def verguetung (mindest : Nat) (eingaenge : List Nat) : Nat × Nat :=
 
 /-- Geht fünf Jahre nichts ein, sind es 900 Euro. Bei 285 Euro im Monat bringen die Prozente 17,10 Euro und damit mehr als den Mindestbetrag. Ein Jahr mit sechs Monaten zu 1.000 Euro und sechs ohne Eingang: 360 oder 450 Euro. Von 120.000 Euro auf einmal: 5.280 Euro. -/
 theorem io_treuhaender_verguetung :
-    verguetung 1500 (List.replicate 60 0) = (90000, 90000) ∧ verguetung 1500 (List.replicate 60 28500) = (102600, 102600) ∧ verguetung 1500 (List.replicate 6 100000 ++ List.replicate 6 0) = (36000, 45000) ∧ verguetung 1500 [12000000] = (528000, 528000) ∧ verguetung 1500 [4400000] = (264000, 264000) ∧ verguetung 1500 [10000000] = (488000, 488000) ∧ verguetung 1500 [] = (0, 0) ∧
+    verguetung 1500 (List.replicate 60 0) = (90000, 90000) ∧ verguetung 1500 (List.replicate 60 28500) = (102600, 102600) ∧ verguetung 1500 (List.replicate 6 100000 ++ List.replicate 6 0) = (36000, 45000) ∧ verguetung 1500 [12000000] = (528000, 528000) ∧ verguetung 1500 [4400000] = (264000, 264000) ∧ verguetung 1500 [10000000] = (488000, 488000) ∧ verguetung 1500 [] = (0, 0) ∧ verguetung 1500 [3000000, 3000000, 5000000] = (508000, 508000) ∧ prozente 4400001 = 2640000400 ∧ prozente 10000001 = 4880000200 ∧
     mindestImMonat ⟨2021, 8, 1⟩ = 1000 ∧ mindestImMonat ⟨2021, 8, 2⟩ = 1500 ∧ verguetung 1000 [0] = (1000, 1000) := by
   decide +kernel
 
@@ -305,7 +305,7 @@ def Sicherheit.beruecksichtigt (verteilung : Datum) : Sicherheit → Wertung
 /-- Verteilung am 1. Februar 2028: Die Aufstellung war bis 17. Dezember 2027 fällig. Ist die Sicherheit erloschen, zählt ab der Aufstellung über den Ausfall jede weitere Verteilung. -/
 theorem io_treuhaender_aufstellung :
     let v : Datum := ⟨2028, 2, 1⟩
-    (Sicherheit.besteht false (some ⟨2027, 12, 17⟩)).beruecksichtigt v = .ja ∧ (Sicherheit.besteht false (some ⟨2027, 12, 18⟩)).beruecksichtigt v = .offen ∧ (Sicherheit.besteht false (some ⟨2026, 12, 1⟩)).beruecksichtigt v = .offen ∧ (Sicherheit.besteht false (some ⟨2028, 2, 2⟩)).beruecksichtigt v = .nein ∧ (Sicherheit.besteht false none).beruecksichtigt v = .nein ∧ (Sicherheit.besteht true (some ⟨2027, 12, 1⟩)).beruecksichtigt v = .offen ∧
+    (Sicherheit.besteht false (some ⟨2027, 12, 17⟩)).beruecksichtigt v = .ja ∧ (Sicherheit.besteht false (some ⟨2027, 12, 18⟩)).beruecksichtigt v = .offen ∧ (Sicherheit.besteht false (some ⟨2026, 12, 1⟩)).beruecksichtigt v = .offen ∧ (Sicherheit.besteht false (some ⟨2028, 2, 1⟩)).beruecksichtigt v = .offen ∧ (Sicherheit.besteht false (some ⟨2028, 2, 2⟩)).beruecksichtigt v = .nein ∧ (Sicherheit.besteht false none).beruecksichtigt v = .nein ∧ (Sicherheit.besteht true (some ⟨2027, 12, 1⟩)).beruecksichtigt v = .offen ∧
     (Sicherheit.erloschen none).beruecksichtigt v = .nein ∧ (Sicherheit.erloschen (some ⟨2028, 2, 1⟩)).beruecksichtigt v = .ja ∧ (Sicherheit.erloschen (some ⟨2028, 2, 2⟩)).beruecksichtigt v = .nein ∧ stichtag ⟨2027, 12, 18⟩ = ⟨2027, 12, 17⟩ ∧ stichtag ⟨2027, 12, 17⟩ = ⟨2026, 12, 17⟩ := by
   decide
 

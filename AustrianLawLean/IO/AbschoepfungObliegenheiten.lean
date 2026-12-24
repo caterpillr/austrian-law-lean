@@ -183,10 +183,10 @@ theorem io_obliegenheit_vermoegen : ([Erworben.vonTodesWegen, .kuenftigesErbrech
 theorem io_obliegenheit_auskunft : (Verstoss.auskunft true).verletzt = .ja ∧ (Verstoss.auskunft false).verletzt = .nein ∧ (Verstoss.wechsel .nein).verletzt = .ja ∧ (Verstoss.wechsel .ja).verletzt = .nein ∧ (Verstoss.wechsel .offen).verletzt = .offen ∧ Verstoss.zahlung.verletzt = .ja ∧ Verstoss.vorteil.verletzt = .ja := by
   decide
 
-/-- Nachfrist zugestellt am 1. März 2027: Bis 15. März kann er den Bericht nachholen. Ohne Nachfrist ist noch nichts verletzt. Endet sie am Ostermontag, 29. März, geht es noch am Dienstag. -/
+/-- Nachfrist zugestellt am 3. März 2027: Bis 17. März kann er den Bericht nachholen. Ohne Nachfrist ist noch nichts verletzt. Endet sie am Ostermontag, 29. März, geht es noch am Dienstag. -/
 theorem io_obliegenheit_bericht :
-    let v := fun b h => (Verstoss.bericht (some ⟨2027, 3, 1⟩) b h).verletzt
-    v (some ⟨2027, 3, 15⟩) ⟨2027, 4, 1⟩ = .nein ∧ v (some ⟨2027, 3, 16⟩) ⟨2027, 4, 1⟩ = .ja ∧ v none ⟨2027, 3, 15⟩ = .nein ∧ v none ⟨2027, 3, 16⟩ = .ja ∧ (Verstoss.bericht none none ⟨2027, 4, 1⟩).verletzt = .nein ∧ (Verstoss.bericht (some ⟨2027, 3, 15⟩) (some ⟨2027, 3, 30⟩) ⟨2027, 4, 1⟩).verletzt = .nein ∧ (Verstoss.bericht (some ⟨2027, 3, 15⟩) (some ⟨2027, 3, 31⟩) ⟨2027, 4, 1⟩).verletzt = .ja := by
+    let v := fun b h => (Verstoss.bericht (some ⟨2027, 3, 3⟩) b h).verletzt
+    v (some ⟨2027, 3, 17⟩) ⟨2027, 4, 1⟩ = .nein ∧ v (some ⟨2027, 3, 18⟩) ⟨2027, 4, 1⟩ = .ja ∧ v none ⟨2027, 3, 17⟩ = .nein ∧ v none ⟨2027, 3, 18⟩ = .ja ∧ (Verstoss.bericht none none ⟨2027, 4, 1⟩).verletzt = .nein ∧ (Verstoss.bericht (some ⟨2027, 3, 15⟩) (some ⟨2027, 3, 30⟩) ⟨2027, 4, 1⟩).verletzt = .nein ∧ (Verstoss.bericht (some ⟨2027, 3, 15⟩) (some ⟨2027, 3, 31⟩) ⟨2027, 4, 1⟩).verletzt = .ja := by
   decide +kernel
 
 /-- Ein Handyvertrag, den er nicht zahlen kann, ist eine Verletzung, eine Steuerschuld oder ein Darlehen nach Möglichkeit und Tunlichkeit nicht. -/
