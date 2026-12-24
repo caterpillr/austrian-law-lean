@@ -93,9 +93,11 @@ Abgefragt: `ris.py judikatur "KHVG §26" --gericht Justiz` (OGH, 7 Treffer) und 
   `regress_nie_mehr_als_gezahlt`):** Was der Versicherer an den Dritten zahlt, obwohl er dem
   Versicherungsnehmer gegenüber frei ist, kann er höchstens bis zur Leistungsfreiheit (11 000 Euro je
   Obliegenheit, 22 000 Euro je Versicherungsfall) zurückfordern.
-* **Verjährung (`verjaehrung_hoechstens_zehn_jahre`):** Die Verjährung des Anspruchs gegen den
-  Versicherer endet spätestens zehn Jahre nach dem Schadenereignis, auch wenn die Frist gegen den
-  Versicherten später endet.
+* **Verjährung (`verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`):** Die Verjährung des Anspruchs gegen den
+  Versicherer endet spätestens mit dem zehnten Jahrestag des Schadenereignisses, auch wenn die Frist gegen den Versicherten
+  später endet; ist der Jahrestag ein freier Tag, mit dem nächsten Werktag (Annahme 5).
+* **Anzeige über das Wochenende (`anzeige_freie_tage`):** Endet die Vierwochenfrist des § 29 Abs 1 an einem freien Tag, genügt
+  die Anzeige am nächsten Werktag.
 
 **Annahmen:** (1) Beträge in ganzen Cent, Zeitpunkte als Tagesnummern oder Datum wie in `AVG.Fristen`.
 (2) „erst nach Ablauf von drei Monaten“ wird als: bis einschließlich des Tags, an dem drei Monate
@@ -103,6 +105,11 @@ nach der Anzeige abgelaufen sind (`plusMonate anzeige 3`), gelesen; tagesgenaue 
 nicht modelliert (Lesart, keine Rechtsprechung abgefragt). (3) Ob der Versicherte „ersatzpflichtig“ ist
 und wie hoch der Schadenersatz ist, geben die Haftungsmodule (`EKHG`, `ABGB`) vor; hier ist der Betrag
 ein Parameter. (4) Die Verjährungsfrist gegen den Versicherten wird als Tagesnummer übergeben.
+(5) **Freie Tage (Issue #932):** Die Anzeigefrist des § 29 Abs 1 und die Höchstfrist des § 27 Abs 1 rechnet das Modell mit
+`Regel.zivilrecht` (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, Belege im Kopf von `Grundlagen.Fristende`) und dem Kalender des § 7 Abs 2
+ARG; am Karfreitag bleiben zwei Ergebnisse. Die Nachfrist des § 24 Abs 2 ist ein Zeitablauf, an dem keine Handlung hängt: Sie
+bleibt beim rechnerischen Tag (Lesart; Gegenlesart: auch sie endet erst am nächsten Werktag, dann wäre der Dritte an diesem Tag
+noch gedeckt).
 
 ## Nicht modelliert
 
@@ -118,11 +125,14 @@ ein Parameter. (4) Die Verjährungsfrist gegen den Versicherten wird als Tagesnu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 59 KFG, §§ 24, 26, 27, 29 KHVG, OGH RS0121052, RS0130396, RS0134597 | `leistungsfreiheit_aendert_nichts`, `zahlung_hoechstens_summe_und_schaden`, `schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`, `regress_hoechstens_deckel`, `verjaehrung_hoechstens_zehn_jahre`
+-- Modultabelle: § 59 KFG, §§ 24, 26, 27, 29 KHVG, OGH RS0121052, RS0130396, RS0134597 | `leistungsfreiheit_aendert_nichts`, `zahlung_hoechstens_summe_und_schaden`, `schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`, `regress_hoechstens_deckel`, `verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`, `anzeige_freie_tage`
 
 namespace AustrianLawLean.KHVG.Direktanspruch
 
 open AVG.Fristen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.WertungSchnittstelle
+open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
 
 /-! ## Versicherungspflicht (§ 59 KFG) -/
 
@@ -267,14 +277,45 @@ theorem regress_hoechstens_deckel (g : Nat) (einzeln : List Nat) (h : Bool) :
 
 /-! ## Verjährung (§ 27) und Anzeige des Geschädigten (§ 29) -/
 
-/-- § 27 Abs 1: Ende der Verjährung des Anspruchs gegen den Versicherer: wie gegen den Versicherten
-    (`gegenVersicherten`), spätestens zehn Jahre nach dem Schadenereignis. -/
-def verjaehrungEnde (gegenVersicherten : Tag) (schadenereignis : Datum) : Tag :=
-  min gegenVersicherten (plusJahre schadenereignis 10).toTag
+/-- § 27 Abs 1: Ende der Verjährung des Anspruchs gegen den Versicherer: wie gegen den Versicherten (`gegenVersicherten`,
+    das schon gerechnete Ende dort), spätestens zehn Jahre nach dem Schadenereignis. Fällt der zehnte Jahrestag auf einen
+    Samstag, Sonntag oder Feiertag, endet auch diese Frist erst am nächsten Werktag (Art 5 EuFrÜb, § 903 Satz 3 ABGB,
+    `Regel.zivilrecht`; OGH RS0017550 wendet § 903 Satz 3 auf Verjährungsfristen an; **Anwendung** auf die Höchstfrist des § 27,
+    keine Entscheidung zum KHVG). Am Karfreitag bleiben zwei Enden. -/
+def verjaehrungEnde (gegenVersicherten : Tag) (schadenereignis : Datum) (k : Fristkalender := argKalender) : Ende :=
+  k.auswerten fun karfreitagFrei =>
+    min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei (plusJahre schadenereignis 10).toTag)
 
-/-- Befund (§ 27 Abs 1): Die Verjährung gegen den Versicherer endet nie nach zehn Jahren. -/
-theorem verjaehrung_hoechstens_zehn_jahre (g : Tag) (s : Datum) :
-    verjaehrungEnde g s ≤ (plusJahre s 10).toTag := Nat.min_le_right _ _
+/-- Befund (§ 27 Abs 1): Die Verjährung gegen den Versicherer endet nie nach dem (auf den Werktag gerückten) zehnten Jahrestag
+    und nie nach der Verjährung gegen den Versicherten. -/
+theorem verjaehrung_hoechstens_zehn_jahre (g : Tag) (s : Datum) (k : Fristkalender) :
+    (verjaehrungEnde g s k).spaet ≤ (Regel.zivilrecht.ende k (plusJahre s 10).toTag).spaet ∧
+    (verjaehrungEnde g s k).spaet ≤ g := by
+  unfold verjaehrungEnde Grundlagen.Fristende.Fristkalender.auswerten Grundlagen.Fristende.Regel.ende
+  cases k.karfreitagNotifiziert <;> (try simp only [Grundlagen.Fristende.aus_spaet]) <;>
+    exact ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
+
+/-- Befund (§ 27 Abs 1): Endet die Verjährung gegen den Versicherten bis zum rechnerischen zehnten Jahrestag, so endet die gegen
+    den Versicherer in jedem Kalender genau dann: Die Verschiebung der Höchstfrist ändert dort nichts. -/
+theorem verjaehrung_wie_gegen_versicherten (g : Tag) (s : Datum) (k : Fristkalender) (h : g ≤ (plusJahre s 10).toTag) :
+    verjaehrungEnde g s k = .am g := by
+  have hm : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf (plusJahre s 10).toTag) = g := fun kf =>
+    Nat.min_eq_left (Nat.le_trans h (Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _))
+  unfold verjaehrungEnde Grundlagen.Fristende.Fristkalender.auswerten
+  cases k.karfreitagNotifiziert <;> simp [hm, Grundlagen.Fristende.Ende.aus]
+
+/-- **Monotonie:** Entscheidet man die Notifikation des Karfreitags, verfeinert sich das Ende der Verjährung nach § 27 Abs 1. -/
+theorem verjaehrungEnde_monoton (g : Tag) (s : Datum) (k : Fristkalender) :
+    Monoton (fun w : Wertung => verjaehrungEnde g s { k with karfreitagNotifiziert := w }) := by
+  intro a a' h
+  rcases h with h | h
+  · subst h
+    cases a'
+    · exact (Grundlagen.Fristende.aus_verfeinert _ _).2
+    · exact (Grundlagen.Fristende.aus_verfeinert _ _).1
+    · exact Or.inl rfl
+  · subst h
+    exact Or.inl rfl
 
 /-- § 27 Abs 2 Satz 1: Die Verjährung ist gehemmt, wenn der Anspruch dem Versicherer gemeldet wurde und
     ihm noch keine schriftliche Ablehnung zugestellt wurde (`ablehnung`; Tage; am Tag der Zustellung
@@ -284,9 +325,17 @@ def gehemmtAm (meldung : Tag) (ablehnung : Option Tag) (heute : Tag) : Bool :=
     | none => true
     | some a => decide (heute < a))
 
-/-- § 29 Abs 1 Satz 1: Anzeige des Geschädigten binnen vier Wochen ab Kenntnis der Person des
-    Versicherers (Tage, keine Werktagsverschiebung). -/
-def anzeigeGeschaedigter (kenntnis anzeige : Tag) : Bool := decide (anzeige ≤ kenntnis + 28)
+/-- § 29 Abs 1 Satz 1: Anzeige des Geschädigten binnen vier Wochen ab dem Tag, an dem er von der Person des Versicherers Kenntnis
+    erhalten hat oder erhalten hätte müssen (`kenntnis`). Endet die Frist an einem Samstag, Sonntag oder Feiertag, genügt der
+    nächste Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, `Regel.zivilrecht`; Anwendung der allgemeinen Regel, keine Entscheidung zum
+    KHVG); `offen` nur beim Karfreitag. Die Schriftform ist vorausgesetzt. -/
+def anzeigeGeschaedigter (kenntnis anzeige : Tag) (k : Fristkalender := argKalender) : Wertung :=
+  (Regel.zivilrecht.ende k (kenntnis + 28)).rechtzeitig anzeige
+
+/-- **Monotonie:** Entscheidet man die Notifikation des Karfreitags, verfeinert sich die Antwort zur Anzeige. -/
+theorem anzeigeGeschaedigter_monoton (kenntnis anzeige : Tag) (k : Fristkalender) :
+    Monoton (fun w : Wertung => anzeigeGeschaedigter kenntnis anzeige { k with karfreitagNotifiziert := w }) :=
+  Grundlagen.Fristende.rechtzeitig_monoton _ k _ _
 
 /-- § 29 Abs 3 Satz 1: Verletzt der Geschädigte seine Pflichten, haftet der Versicherer nur für den
     Betrag, den er bei gehöriger Erfüllung zu leisten gehabt hätte (`ohnePflichtverletzung`). -/
@@ -336,13 +385,32 @@ example :
 example : regress 18300000 1100000 true = 1100000 ∧ regress 500000 1100000 true = 500000 ∧
     regress 18300000 1100000 false = 0 := by decide
 
-/-- Verjährung und Hemmung: Frist gegen den Versicherten endet nach 30 Jahren, gegen den Versicherer
-    spätestens nach zehn; Hemmung ab Meldung bis zur Ablehnung; Anzeige binnen vier Wochen. -/
-example : verjaehrungEnde (tagNr 2056 1 1) ⟨2026, 12, 5⟩ = tagNr 2036 12 5 ∧
-    verjaehrungEnde (tagNr 2029 12 5) ⟨2026, 12, 5⟩ = tagNr 2029 12 5 ∧
+/-- Verjährung und Hemmung: Frist gegen den Versicherten endet nach 30 Jahren, gegen den Versicherer spätestens nach zehn;
+    Hemmung ab Meldung bis zur Ablehnung. -/
+example : verjaehrungEnde (tagNr 2056 1 1) ⟨2026, 12, 5⟩ = .am (tagNr 2036 12 5) ∧
+    verjaehrungEnde (tagNr 2029 12 5) ⟨2026, 12, 5⟩ = .am (tagNr 2029 12 5) ∧
     gehemmtAm 100 none 150 = true ∧ gehemmtAm 100 (some 120) 150 = false ∧
     gehemmtAm 100 (some 120) 110 = true ∧ gehemmtAm 100 none 50 = false ∧
-    anzeigeGeschaedigter 100 128 = true ∧ anzeigeGeschaedigter 100 129 = false ∧
-    haftungNachPflichtverletzung 1000000 800000 = 800000 := by decide
+    haftungNachPflichtverletzung 1000000 800000 = 800000 := by decide +kernel
+
+/-- **Zehnter Jahrestag am Samstag:** Schadenereignis am 6. März 2028, der zehnte Jahrestag ist Samstag, der 6. März 2038; die
+    Höchstfrist endet am Montag, dem 8. März. -/
+theorem verjaehrung_samstag_am_montag :
+    verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ = .am (tagNr 2038 3 8) := by decide +kernel
+
+/-- **Anzeige des Geschädigten:** Kenntnis am 30. Jänner 2027, die vier Wochen enden am Samstag, dem 27. Februar: der Montag,
+    1. März, genügt, der Dienstag nicht. Kenntnis am 26. Februar 2027: Ende am Karfreitag, 26. März; über Ostern `offen`. -/
+theorem anzeige_freie_tage :
+    anzeigeGeschaedigter (tagNr 2027 1 30) (tagNr 2027 3 1) = .ja ∧
+    anzeigeGeschaedigter (tagNr 2027 1 30) (tagNr 2027 3 2) = .nein ∧
+    anzeigeGeschaedigter (tagNr 2027 2 26) (tagNr 2027 3 26) = .ja ∧
+    anzeigeGeschaedigter (tagNr 2027 2 26) (tagNr 2027 3 30) = .offen ∧
+    anzeigeGeschaedigter (tagNr 2027 2 26) (tagNr 2027 3 31) = .nein := by decide +kernel
+
+/-- Anwendung von `verjaehrung_hoechstens_zehn_jahre` und `verjaehrung_wie_gegen_versicherten`. -/
+example : (verjaehrungEnde (tagNr 2029 12 5) ⟨2026, 12, 5⟩ argKalender) = .am (tagNr 2029 12 5) ∧
+    (verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ argKalender).spaet ≤ tagNr 2050 1 1 :=
+  ⟨verjaehrung_wie_gegen_versicherten _ _ argKalender (by decide),
+   (verjaehrung_hoechstens_zehn_jahre _ _ argKalender).2⟩
 
 end AustrianLawLean.KHVG.Direktanspruch
