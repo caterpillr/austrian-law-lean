@@ -343,8 +343,9 @@ theorem noe_nur_jahreskarte (jahr : Nat) (s : Stufe) :
 
 /-- **Satz (Steiermark, andere Jahre als 2026 und 2027):** Für jedes andere Jagdjahr bzw. Kalenderjahr liest das Modell weder Grundbetrag noch
 geltenden Wert. Das ist eine Grenze des Modells: Die Jagdkartenbeträge von 2026 stehen nach den Anmerkungen des RIS seit 1. Jänner 2013 im Gesetz, und für
-2028 hängt der Betrag an Verordnungen nach § 1a. Auch die Drittstaatenkarte beantwortet das Modell für 2028 so, für 2027 dagegen mit
-`nichtGeregelt` (eine weitere Grenze des Modells). -/
+2028 hängt der Betrag an Verordnungen nach § 1a. Auch die Drittstaatenkarte beantwortet das Modell für 2028 so, obwohl die neue Fassung sie
+nicht mehr nennt (eine weitere Grenze des Modells; für 2027 antwortet der Grundbetrag mit `nichtGeregelt`, der geltende Wert mit
+`geltenderWertNichtGelesen`). -/
 theorem stmk_andere_jahre (jahr : Nat) (h1 : jahr ≠ 2026) (h2 : jahr ≠ 2027) (s : Stufe) :
     (∀ k, jagdkartenabgabe .steiermark jahr s k = .geltenderWertNichtGelesen) ∧
     fischkartenabgabe .steiermark jahr s .jahreskarte = .geltenderWertNichtGelesen := by
