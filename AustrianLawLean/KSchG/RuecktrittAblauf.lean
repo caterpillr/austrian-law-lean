@@ -45,7 +45,7 @@ Rücktrittsrecht besteht, entscheiden die `Bool`-Felder des bestehenden Moduls (
 * **Die Schablone rechnet wie das Tageszahlenmodell (`rechtzeitig_iff_tageszahl`):** Eine Handlung am Tag `t` ist rechtzeitig genau dann, wenn die Tageszahl von `t`
   nicht größer ist als `Ruecktritt.fristendeAbDatum` (für gültige Daten ab 2000). Damit stimmt die Schablone mit der bestehenden Rechnung überein; sie fügt
   Zustand, Monotonie und Diagramm hinzu.
-* **Grenzen beidseitig für jede Urkundenlage (`grenzen_beidseitig`):** Am letzten Tag der Frist, ob mit oder ohne Urkunde, ist die Absendung rechtzeitig; am Tag danach
+* **Grenzen beidseitig für jede Urkundenlage (`grenzen_beidseitig`):** Am letzten Tag der rechnerischen Frist (ohne Verschiebung an freien Tagen), ob mit oder ohne Urkunde, ist die Absendung rechtzeitig; am Tag danach
   ist die Frist (ohne Hinderungsgrund) versäumt. Für jedes gültige Datum ab 2000 als Anker. Das Fristende liegt nie vor dem 14. Tag nach dem Anker (`frist_mindestens_14_tage`).
 * **Ohne Recht keine Ausübung (`kein_recht_nie_ausgeuebt`, `ausgeuebt_ja_iff`):** Besteht nach den Ausnahmen des Abs 3 kein Rücktrittsrecht, ist `ausgeuebt` `nein`, auch wenn die Erklärung
   rechtzeitig abgesendet wurde.

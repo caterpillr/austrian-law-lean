@@ -85,7 +85,9 @@ open KSchG.Ruecktritt KSchG.Reihenfolge in
     Monate und dann die Tage zählt oder umgekehrt?
     **Antwort:** Nein, in diesem Fall nicht: Erst die Monate gerechnet endet die Frist am 2. März 2024, erst die Tage
     gerechnet am 3. März 2024 (ein Tag Unterschied, weil 2024 ein Schaltjahr ist). Welche Reihenfolge das Gesetz meint,
-    ist nicht entschieden (Lesart, Issue #400). -/
+    ist nicht entschieden (Lesart, Issue #400). Beide Daten sind rechnerische Enden und fallen auf ein Wochenende: Zum Absenden
+    genügt in beiden Lesarten Montag, der 4. März (`KSchG.RuecktrittFristende.lesarten_im_wochenende_gleich`, Anwendung von Art 5
+    EuFrÜb). -/
 theorem frage_reihenfolge_schaltjahr :
     langesEnde .monateZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 2 ∧
     langesEnde .tageZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 3 := by
