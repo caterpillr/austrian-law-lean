@@ -1788,6 +1788,7 @@ import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
 import AustrianLawLean.Fragen.PflegekarenzVersicherung
 import AustrianLawLean.Fragen.Pflichten
+import AustrianLawLean.Fragen.Pflichtexemplare
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
@@ -2587,6 +2588,8 @@ import AustrianLawLean.MaklerG.Uebergang
 import AustrianLawLean.MaklerG.Versicherungsmakler
 import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Verletzung
+import AustrianLawLean.MedienG.Bibliotheksstuecke
+import AustrianLawLean.MedienG.BibliotheksstueckeOnline
 import AustrianLawLean.MedienG.Entschaedigung
 import AustrianLawLean.MedienG.Gegendarstellung
 import AustrianLawLean.MedienG.Impressum

@@ -1,0 +1,164 @@
+{
+  "gesetzesnummer": "20006424",
+  "indizes": [
+    "16/01 Medien, Presseförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40116928",
+      "hash": "sha256:593c88714f149fef048c464cd371e86a81a5431c8f5db7ab1d2fcf38b4aad8a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40109610",
+      "hash": "sha256:ac3f95e3f450f3f1be1c5a0f6e29598e25101adb8eb14861db1394a4c173cb78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40109611",
+      "hash": "sha256:280226eceab05cfcc94c5f42d3a1dad5838532334ffbcab03fe29c53e95537dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109612",
+      "hash": "sha256:6672910e8027ecb5e5bef0615ad7cc7ec58f08ce11edc899f25daf0cb211a55e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40109613",
+      "hash": "sha256:fea09ac381b24d515112a9edd40d35a9794ba1523b6e3a1c0a062984a632f3e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40109614",
+      "hash": "sha256:9926950678be70a513f44700ff501e4de10e73f887fe3076b3ed26aa179f970b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40109615",
+      "hash": "sha256:12339af593c05301bbfee6036b78b28f6d85fa0e23626b0cdc8d74702e04e613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40109616",
+      "hash": "sha256:15a88a75e617027973fb72f1aca5a58283191c938f6f9d90879588fb4817a461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40109617",
+      "hash": "sha256:944396e4d68e8dbaea5b0c6cf21f44ab8f54f4921868b0e96cb3f3122262fc94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40109618",
+      "hash": "sha256:986f404451bd646b64ff3d1e6bea3e01d6d0f8eedff1298e65c2d37d790dcc00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40109619",
+      "hash": "sha256:f6d8448bc66f76891660be110076c3ee6daca865a0e6b67dc9fcfaf8704e907e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "PflAV",
+      "gesetzesnummer": "20006424",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40109620",
+      "hash": "sha256:3a20f874e28345eae904f60cc41d0e9c02ce8ff8403a572141e2ba091abd7f9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    }
+  ]
+}

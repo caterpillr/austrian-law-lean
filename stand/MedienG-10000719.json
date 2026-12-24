@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/MedienG/Impressum.lean",
-        "AustrianLawLean/Faelle/Wanderblog.lean"
+        "AustrianLawLean/Faelle/Wanderblog.lean",
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean",
+        "AustrianLawLean/MedienG/Impressum.lean"
       ]
     },
     {
@@ -147,6 +148,111 @@
         "AustrianLawLean/MedienG/Impressum.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean"
       ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40065033",
+      "hash": "sha256:dba62cee42bbbe85c4662714a79e6c571d54e902d471660436b6bd409f48d523",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40277088",
+      "hash": "sha256:821b0c815c448e1af7eda5ca7951a5a61f23760e1763c04e98f235989605f304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40104332",
+      "hash": "sha256:fbf39a431b0b2715d8fa9f7c063d819eeb83a22d940d010019122280c402eb88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean",
+        "AustrianLawLean/MedienG/BibliotheksstueckeOnline.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40139212",
+      "hash": "sha256:7f197e39352d6c7c0836a8687f58f4762bec8acc7f0893abee998ca40097c41b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40229363",
+      "hash": "sha256:d2f71aeea7e8a4525d0b3a0019729cdc602fe6e129d0da6f8e33631458cdf565",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "43b",
+      "dokumentnummer": "NOR40277089",
+      "hash": "sha256:2c5eac8def05402bebb1c8c20885eb1865bc1c32b50ca95d4b36cf90519bd2c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/BibliotheksstueckeOnline.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "43c",
+      "dokumentnummer": "NOR40104330",
+      "hash": "sha256:c9e107cfda72e5fbd5ae22cc04b0d8476cf8dec8da0eeba4acc4984ecce9c33c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/BibliotheksstueckeOnline.lean"
+      ]
+    },
+    {
+      "kurz": "MedienG",
+      "gesetzesnummer": "10000719",
+      "art": "§",
+      "nummer": "43d",
+      "dokumentnummer": "NOR40104331",
+      "hash": "sha256:de54b0c284eacab456caa11a2d7c79de6eda407b514df419212f959b79c20174",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/MedienG/BibliotheksstueckeOnline.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -199,6 +305,30 @@
         "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ],
       "notiz": "OGH 13 Os 127/95 (RS0074823): Fristberechnung im MedienG, Fristende 28. 2. 1994 bei Erscheinen 31. 8. 1993"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §45",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/MedienG/Bibliotheksstuecke.lean"
+      ]
     }
   ]
 }
