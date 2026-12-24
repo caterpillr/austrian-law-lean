@@ -1690,6 +1690,30 @@
       "dateien": [
         "AustrianLawLean/NOeHHG/Nachweise.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LVergRG Krnt 2018 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnVergRSG/Nachpruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LVergKG Slbg 2018 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgVergKG/Nachpruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LVergRG Bgld 2006 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldVergRSG/Nachpruefung.lean"
+      ]
     }
   ]
 }
