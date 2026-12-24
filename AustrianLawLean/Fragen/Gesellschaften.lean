@@ -4,6 +4,7 @@ import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.Nachgruendung45
+import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.GenG.Genossenschaft
 
 /-!
@@ -106,6 +107,54 @@ theorem frage_zustimmung_verweigert_ag62 :
     entscheidung62 ⟨2026, 1, 1⟩ beispiel62 = some .gestatten ∧
     entscheidung62 ⟨2026, 1, 1⟩ { beispiel62 with eingeforderterBetragEingezahlt := false } = some .abweisen := by
   decide
+
+open AktG.Stimmrecht in
+/-- **Frage:** Sie haben Vorzugsaktien ohne Stimmrecht. Können Sie trotzdem einmal mitstimmen?
+    **Antwort:** Ja, wenn Ihr Vorzug ausfällt. Ein Jahr Ausfall genügt noch nicht: Erst wenn auch im nächsten Jahr der Rückstand nicht zusätzlich
+    zum vollen Vorzug dieses Jahres nachgezahlt wird, haben Sie das Stimmrecht (§ 12a Abs 2 AktG). Es bleibt, bis alle Rückstände bezahlt sind, auch später entstandene.
+    Zahlt die Gesellschaft im Folgejahr alles nach, bekommen Sie keines. -/
+theorem frage_vorzugsaktien_stimmrecht :
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 100)] = some [⟨100, .nein⟩, ⟨100, .ja⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 200)] = some [⟨100, .nein⟩, ⟨0, .nein⟩] ∧
+    vorzugsStimmrecht12a ⟨2026, 12, 24⟩ [(100, 0), (100, 150), (100, 100)] = some [⟨100, .nein⟩, ⟨50, .ja⟩, ⟨50, .ja⟩] := by
+  decide
+
+open AktG.Inhaberaktien in
+/-- **Frage:** Darf unsere nicht börsennotierte AG Inhaberaktien ausgeben?
+    **Antwort:** Nur in zwei Fällen: wenn ihre Aktien mit ihrem Wissen über ein multilaterales Handelssystem (eine Handelsplattform) gehandelt werden
+    oder die Satzung eine Börsennotierung oder einen solchen Handel als Absicht vorsieht (§ 10 Abs 1 AktG). Sonst müssen die Aktien auf Namen
+    lauten (§ 9 Abs 1). Inhaberaktien dürfen außerdem erst nach voller Einzahlung ausgegeben werden. Und bis die Aktien tatsächlich an einer Börse
+    oder Handelsplattform zugelassen sind, gelten auch für diese Inhaberaktien die Regeln für Namensaktien (§ 10 Abs 3); eine Absicht in der Satzung
+    allein gibt also vorerst keine gewöhnlichen Inhaberaktien. -/
+theorem frage_inhaberaktien_nicht_boersennotiert :
+    inhaberaktieZulaessig10 ⟨2026, 12, 24⟩ .nein false false false = some .nein ∧
+    inhaberaktieZulaessig10 ⟨2026, 12, 24⟩ .nein false false true = some .ja ∧
+    inhaberaktieZulaessig10 ⟨2026, 12, 24⟩ .nein true true false = some .ja ∧
+    ausgabeInhaberaktie10 ⟨2026, 12, 24⟩ .ja false = some .ausgeschlossen ∧
+    namensregelnAufInhaberaktien10 ⟨2026, 12, 24⟩ none none = some .besteht := by
+  decide
+
+open AktG.Inhaberaktien in
+/-- **Frage:** Sie haben alte Inhaberaktien auf Papier. Was sind sie noch wert?
+    **Antwort:** Durfte Ihre Gesellschaft keine Inhaberaktien mehr haben (etwa weil sie weder an der Börse ist noch eine Notierung beabsichtigt), gilt
+    Ihre Aktie seit 2014 als Namensaktie: Die Beteiligung ist also nicht weg. Die Papierurkunde selbst gilt dann seit 1. Oktober 2014 als kraftlos.
+    Verlangen Sie von der Gesellschaft eine Namensaktie im Austausch (§ 262 Abs 28 und 33 AktG). -/
+theorem frage_alte_inhaberaktien :
+    giltAlsNamensaktie262 ⟨2026, 12, 24⟩ false true .nein = some .besteht ∧
+    urkundeKraftlos262 ⟨2026, 12, 24⟩ .ja = some .besteht ∧
+    umtauschAnspruch262 ⟨2026, 12, 24⟩ true false true .nein = some .besteht := by
+  decide +kernel
+
+open AktG.Inhaberaktien in
+/-- **Frage:** Genügt eine zehn Tage alte Depotbestätigung, um zu zeigen, dass Sie jetzt Aktionär sind?
+    **Antwort:** Nein. Soll die heutige Aktionärseigenschaft bewiesen werden, darf die Bestätigung bei der Vorlage höchstens sieben Tage alt sein
+    (§ 10a Abs 2 AktG). Die Satzung darf die Frist nur verkürzen, nicht verlängern. Für die Teilnahme an der Hauptversammlung einer
+    börsennotierten Gesellschaft gilt ein eigener Stichtag (§ 111), der hier nicht gerechnet ist. -/
+theorem frage_alte_depotbestaetigung :
+    alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true none false = some .ausgeschlossen ∧
+    alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true (some 30) true = some .ausgeschlossen ∧
+    alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ true none false = some .nichtGeregelt := by
+  decide +kernel
 
 /-! ## Genossenschaft -/
 

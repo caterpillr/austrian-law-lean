@@ -929,6 +929,425 @@
       "dateien": [
         "AustrianLawLean/AktG/EigeneAktien65a.lean"
       ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40109135",
+      "hash": "sha256:ccd47b68969e78fea9a0c5bd5b87fb3b5ee8198dfba9ba5abfb94e78183dc79a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/GruenderFirma.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40194642",
+      "hash": "sha256:be468c5dbe63b661ec51c2b78b89d0213960b514b226750db8be18bf664c2f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/GruenderFirma.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40070135",
+      "hash": "sha256:3c77c419c53cb5afc6a6f261a9ed6555896f23b1fee70520ee16bd30296ba960",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/GruenderFirma.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40109137",
+      "hash": "sha256:ff1b7061bd66171ba49850fcc8c0e16d1beceb7dbb2493b74709430cc2338d69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/GruenderFirma.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12040508",
+      "hash": "sha256:d379385cf216e8299ce2054d4906fb23aa01ee9be169b6a0c71cddfe655125ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/GruenderFirma.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40131479",
+      "hash": "sha256:01a8202b75532e5b6fc8e93807b16c7b6637fbc8323ebacb42e06261cfc47e00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/GruenderFirma.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40130129",
+      "hash": "sha256:ea0f7f1f38679519306cf7af8e05fc830567d230adddb4c06e16c3898e010a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/FormKonzern.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40109146",
+      "hash": "sha256:dfb57c022731a6ada7763362ed44b03aacedc717ffdaddea7cf76e42e262286d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/FormKonzern.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40109147",
+      "hash": "sha256:ea3cdc548879064ea49f18d5a862dda9939bd738e8fc1e760557ad82e86b42e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/FormKonzern.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40130126",
+      "hash": "sha256:766bf2ad0186f4912d275f67b34351c0896e40e8d41b92f71db7d71d414cf48d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Inhaberaktien.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40208814",
+      "hash": "sha256:532cedacc82dfbe01e5308e74ecde87cf96fdd0f8fa4f4a6d7f4e11fae63513f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Inhaberaktien.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "NOR40277157",
+      "hash": "sha256:4ab309542f5a08d5c89a7cd07d2fe281298cdf249b5e8aa957edf390ba392577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Inhaberaktien.lean"
+      ],
+      "historisch": [
+        "NOR40130128"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40109143",
+      "hash": "sha256:e7533ff4edcb1fd9e95564f850285fd09a89300f1ced2b4a451795bf90a89c73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Stimmrecht.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40109144",
+      "hash": "sha256:732d47d3a40f49457e6208b3145ed2953a1cd162f7d930323b2fe38a2883c44f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Stimmrecht.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40109222",
+      "hash": "sha256:0c12ac704407894d3b5c5f41de71af0b2f7ba3d9801ae406367dc8ecabd01a04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Stimmrecht.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40109148",
+      "hash": "sha256:7b2cbc258317ca1c35d378dca902dde9e7a04588baa18fce8fc9189fc5e471a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40109149",
+      "hash": "sha256:89c04288d6658982a91a602666aa88bd172a5c102cb0f7e8c5304cb865f866ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40109150",
+      "hash": "sha256:ee0f10c6d9b7d1d1bfed84e1e967f9ae4f0bf27aee1181b62459e15729a2fe90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40109151",
+      "hash": "sha256:a88c2d9e0698ad0caa685ee1e5a55e223b008d9f2f1670c70941132c4670a8e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40109152",
+      "hash": "sha256:801bd43efb32101d0066859d4942105c41da6c9b953408ea0c223d01f228830c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40109153",
+      "hash": "sha256:643dba9e33bd99fac86f30c4df9e75e4546c4cf53a0f9f5135273b7de1d33594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40109154",
+      "hash": "sha256:b71d29d0e2c2702892c17270953a5f82ec5f38b51aaface1183b8307af69b6f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40109155",
+      "hash": "sha256:075466e3c97c0064b8b4d67d1bdb426bc6839582d295920c20da929e2ec37349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40109156",
+      "hash": "sha256:303cc2af22f4b4e7703bb3106ef826ffbb9910e276b0116f77c55669263f78af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Satzung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40109157",
+      "hash": "sha256:054727f73f5b371c8bd5afd7e2f874553ff8930c0595bfc207501679ce482139",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40109158",
+      "hash": "sha256:60e6f406635e02cb5d872b805aad313bd1e13028d5f90b84e1740ffc77b7a0ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40130130",
+      "hash": "sha256:54c82574257d4dc6614cbd7ec6afd2ca1352d41cb6feb261be5d37614af986f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40109160",
+      "hash": "sha256:286f238563b17783fc5515335733a2bd266326d2d6be2bbde6d83dd0ac13a008",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40109162",
+      "hash": "sha256:40b11dcbf03601d37ddeadd99a429aa65acb6a62ec1cdd1accde85dbb7c83273",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40109163",
+      "hash": "sha256:75782cd6145dee0f319832f53a1b9b8b1a2cf4eec3d67bed2ed1810f9ed20a2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40109164",
+      "hash": "sha256:b7f334a6db5fbf4bf6eebb5843d02680673a07eef8c69e2de49269483c94e9cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/PruefungAnmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "AktG",
+      "gesetzesnummer": "10002070",
+      "art": "§",
+      "nummer": "262",
+      "dokumentnummer": "NOR40279674",
+      "hash": "sha256:f3d02bd11032a9ce3600bd4cab9f25313b10b708ff40724ef224e7493ed77a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/AktG/Inhaberaktien.lean"
+      ]
     }
   ],
   "judikatur": [

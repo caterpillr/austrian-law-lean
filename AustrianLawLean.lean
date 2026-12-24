@@ -338,10 +338,16 @@ import AustrianLawLean.AktG.Aktienbuch61
 import AustrianLawLean.AktG.EigeneAktien65a
 import AustrianLawLean.AktG.Eintragungsfolgen33
 import AustrianLawLean.AktG.Einzahlung57
+import AustrianLawLean.AktG.FormKonzern
+import AustrianLawLean.AktG.GruenderFirma
 import AustrianLawLean.AktG.Gruendungshaftung39
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.Inhaberaktien
 import AustrianLawLean.AktG.Kapitalbindung52
 import AustrianLawLean.AktG.Nachgruendung45
+import AustrianLawLean.AktG.PruefungAnmeldung
+import AustrianLawLean.AktG.Satzung
+import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.ALSAG.Befreiungen
