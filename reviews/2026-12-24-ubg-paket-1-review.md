@@ -171,3 +171,7 @@ Zeugnis, Anhörung) Stellen der älteren Module `Aufnahme` und `Kontrolle`, die 
 **Prüfungen:** geänderte Module und `Fragen.Unterbringung` mit `--wfail`; Quellenprüfung ohne Selbsttests, Hinweise, Stellen (streng),
 Zitat-Gate, Kernlogik, Hash-Gate, RIS- und Gesetzestests grün. Kein Gate. Ein Vollbau wurde durch einen Fehler im Befehl (leere Zielliste)
 begonnen und nach rund zehn Minuten abgebrochen.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `a08eb1149`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
