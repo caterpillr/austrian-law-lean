@@ -212,3 +212,7 @@ der Kostenbeschwerde Privatbeteiligter und die Befundaufnahme ohne ausdrücklich
 Mutation der geänderten Definitionen (`-j 1`): 590 Mutanten, 527 gültig, 524 getötet, 3 überlebt, alle ohne anderes Ergebnis
 (ein nicht erreichbarer Zweig in `schriftsatzEntgelt`, zwei am Höchstbetrag von 185 Euro in TP 8). Die Zahlen je Modul stehen im
 Paketbericht. Kein Gate und kein Vollbau.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `099df0d8e`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
