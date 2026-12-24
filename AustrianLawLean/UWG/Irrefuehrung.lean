@@ -15,7 +15,15 @@ Die allgemeinen Tatbestände und den Anspruch rechnet `UWG.Geschaeftspraktik`.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG
+Abfrage am 24. Dezember 2026 nach Norm: § 2 736 (Justiz), davon § 2 Abs 3 13, Abs 4 4, Abs 5 5, Abs 6, 6a und 6b 0; VwGH: § 2 13; VfGH: § 2 1. Gelesen sind die Rechtssätze zu Abs 3 bis 6b.
+
+* **OGH RS0127266** (zu § 2 Abs 3 Z 1): Für Ansprüche wegen Verwechslung ist »Verkehrsgeltung der Ausstattung bzw des zur Kennzeichnung der Waren oder Dienstleistungen verwendeten Kennzeichens erforderlich.«
+* **OGH RS0124842:** Z 1 ist erfüllt, »wenn eine Produktverpackung, die geeignet ist, beim Verbraucher eine Herkunftsvorstellung auszulösen (also wettbewerbliche Eigenart besitzt), herkunftstäuschend nachgeahmt wird.«
+* **OGH RS0126780:** Ein Verstoß gegen Z 1 »kann von allen in § 14 Abs 1 und 2 UWG genannten Personen klageweise geltend gemacht werden«, nicht nur der nachgeahmte Mitbewerber.
+* **OGH RS0124472** (zu Abs 4): Es kommt darauf an, »ob wesentliche Umstände verschwiegen werden, die der Durchschnittsverbraucher zu einer informierten geschäftlichen Entscheidung benötigt« und ob sich das auswirken kann; dabei ist »den allenfalls beschränkten Möglichkeiten zur Informationsvermittlung Rechnung zu tragen.«
+* **OGH RS0124471:** Es genügt, dass die Werbung anlockt, auch wenn der Irrtum vor der endgültigen Entscheidung aufgeklärt wird.
+* **OGH RS0132621** (zu Abs 5): Es macht »keinen Unterschied, in welchem (rechtmäßig zustande gekommenen) Unionsrechtsakt die jeweilige Informationsanforderung normiert ist.«
+* **OGH RS0132620:** Ob eine Information »„vorenthalten“ wurde«, dazu enthält Abs 5 »keine Rechtsvermutung.«
 
 **Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu § 2 Abs 3 Z 4: Umweltaussagen über die Zukunft sollen untersagt werden, wenn sie ‚keine klaren, objektiven, öffentlich zugänglichen und überprüfbaren Verpflichtungen‘ haben. Zu Z 5: Es kommt darauf an, ob der Unternehmer etwas als Alleinstellungsmerkmal hervorhebt, das ‚nahezu allen Produkten in dieser Produktgruppe‘ fremd ist, etwa glutenfreies Wasser. ErläutRV 1530 BlgNR XXVII. GP zu Z 3: Zum Vergleich ‚sind […] mindestens zwei andere Mitgliedstaaten heranzuziehen‘; keine Irreführung, wenn Unterschiede leicht zu erkennen sind. Zu Abs 6a: Webshops, ‚die nur eigene Produkte anbieten‘, sind nicht umfasst. Zu Abs 6b: Zur Prüfung der Bewertung selbst ist der Unternehmer ‚nicht verpflichtet‘.
 
@@ -78,8 +86,8 @@ structure Zukunftsaussage where
 
 /-- Die besonderen Fälle des § 2 Abs 3. -/
 inductive Fall where
-  /-- Z 1: Verwechslungsgefahr mit dem Produkt oder Kennzeichen eines Mitbewerbers. -/
-  | verwechslung (gefahr : Wertung)
+  /-- Z 1: Verwechslung mit dem Produkt oder Kennzeichen eines Mitbewerbers. `bekannt`: Die Kunden sehen in dessen Aufmachung oder Zeichen einen Hinweis auf ihn (OGH RS0127266). -/
+  | verwechslung (bekannt gefahr : Wertung)
   /-- Z 2: Verstoß gegen einen Verhaltenskodex. `eindeutig`: klare, nachprüfbare Verpflichtung, nicht nur eine Absicht. `hinweis`: Der Unternehmer wirbt damit, an den Kodex gebunden zu sein. -/
   | kodex (verstoss eindeutig hinweis : Wertung)
   /-- Z 3: Eine Ware wird als identisch mit der in `andereStaaten` anderen Mitgliedstaaten verkauft, ist aber wesentlich anders. -/
@@ -94,7 +102,7 @@ inductive Fall where
     * @key p2/abs3 -/
 def Fall.irrefuehrend (f : Fall) (veranlasst : Wertung) (tag : Datum) : Option Wertung :=
   let (ab, erfuellt) : Datum × Wertung := match f with
-    | .verwechslung g => (⟨2007, 12, 12⟩, g)
+    | .verwechslung b g => (⟨2007, 12, 12⟩, und b g)
     | .kodex v e h => (⟨2007, 12, 12⟩, und v (und e h))
     | .zweierleiQualitaet n i w g => (novelle2022, und (if n = 0 then .nein else if n = 1 then .offen else .ja) (und i (und w (nicht g))))
     | .zukunft a => (novelle2026, und a.umweltaussage (nicht (und a.verpflichtungen (und a.plan (und a.externGeprueft a.ergebnisseOeffentlich)))))
@@ -105,8 +113,8 @@ def Fall.irrefuehrend (f : Fall) (veranlasst : Wertung) (tag : Datum) : Option W
 theorem uwg_verwechslung_und_kodex :
     let t : Datum := ⟨2026, 11, 3⟩
     (Fall.kodex .ja .ja .ja).irrefuehrend .ja t = some .ja ∧ (Fall.kodex .ja .nein .ja).irrefuehrend .ja t = some .nein ∧ (Fall.kodex .ja .ja .nein).irrefuehrend .ja t = some .nein ∧ (Fall.kodex .nein .ja .ja).irrefuehrend .ja t = some .nein ∧
-    (Fall.verwechslung .ja).irrefuehrend .ja t = some .ja ∧ (Fall.verwechslung .ja).irrefuehrend .nein t = some .nein ∧ (Fall.verwechslung .nein).irrefuehrend .ja t = some .nein ∧
-    (Fall.verwechslung .ja).irrefuehrend .ja ⟨2007, 12, 12⟩ = some .ja ∧ (Fall.verwechslung .ja).irrefuehrend .ja ⟨2007, 12, 11⟩ = none ∧ (Fall.kodex .ja .ja .ja).irrefuehrend .ja ⟨2007, 12, 12⟩ = some .ja ∧ (Fall.kodex .ja .ja .ja).irrefuehrend .ja ⟨2007, 12, 11⟩ = none := by
+    (Fall.verwechslung .ja .ja).irrefuehrend .ja t = some .ja ∧ (Fall.verwechslung .ja .ja).irrefuehrend .nein t = some .nein ∧ (Fall.verwechslung .ja .nein).irrefuehrend .ja t = some .nein ∧ (Fall.verwechslung .nein .ja).irrefuehrend .ja t = some .nein ∧
+    (Fall.verwechslung .ja .ja).irrefuehrend .ja ⟨2007, 12, 12⟩ = some .ja ∧ (Fall.verwechslung .ja .ja).irrefuehrend .ja ⟨2007, 12, 11⟩ = none ∧ (Fall.kodex .ja .ja .ja).irrefuehrend .ja ⟨2007, 12, 12⟩ = some .ja ∧ (Fall.kodex .ja .ja .ja).irrefuehrend .ja ⟨2007, 12, 11⟩ = none := by
   decide
 
 /-- Eine Schokocreme enthält in Österreich weniger Nüsse als unter derselben Marke in Deutschland und Frankreich: irreführend, außer es gibt einen sachlichen Grund. Bei nur einem anderen Staat ist es offen. -/

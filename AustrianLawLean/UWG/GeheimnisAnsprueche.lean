@@ -17,9 +17,15 @@ Dazu gerechnet: § 26b Abs 2 bis 4 (`NOR40212408`), § 26c Abs 1, 3 und 4 (`NOR4
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm: § 26a 2, § 26b 10, § 26h 1, §§ 26c bis 26g 0 (Justiz); VwGH: § 26b 2, sonst 0; VfGH: je 0.
+Abfrage am 24. Dezember 2026 nach Norm: § 26a 2, § 26b 10, § 26h 1, §§ 26c bis 26g 0 (Justiz); VwGH: § 26b 2, sonst 0; VfGH: je 0. Alle gelesen.
 
-RECHTSPRECHUNG
+* **OGH RS0133444** (zu § 26b Abs 2): Verfügungsgewalt ist »die tatsächliche Möglichkeit […], den Zugriff auf das Geschäftsgeheimnis bestimmen, einschränken oder ausschließen zu können.«
+* **OGH RS0133445:** Rechtmäßig ist sie jedenfalls, »wenn das Geschäftsgeheimnis originär im Unternehmen des Inhabers entwickelt wurde«, aber auch, »wenn die Berechtigung vertraglich vom bisherigen Inhaber abgeleitet wird.«
+* **OGH RS0133443:** »Grundsätzlich können auch mehrere Personen Inhaber eines Geschäftsgeheimnisses sein.«
+* **OGH RS0133484:** Der Schutz »setzt weder ein Wettbewerbsverhältnis noch besondere Auswirkungen auf den Wettbewerb« voraus. Darum fragt das Modell nicht danach.
+* **OGH RS0133485:** Daneben bleibt § 1 UWG anwendbar; die §§ 26a ff gehen ihm »als Spezialbestimmungen vor.«
+* **OGH RS0134048** (zu § 26h): Der Geheimnisschutz im Prozess ist auf Verfahren über Geschäftsgeheimnisse beschränkt. Im Verlassenschaftsverfahren schränkt er die Akteneinsicht nicht ein.
+* **Zum Begriff** (§ 26b Abs 1) siehe OGH RS0133480 bis RS0133483, RS0135255 und VwGH Ra 2019/03/0128.
 
 **Materialien** (Auslegungshilfe): ErläutRV 375 BlgNR XXVI. GP zu § 26e: ‚Der Umfang der Schadenersatzpflicht richtet sich nach § 16 UWG.‘ Inhaber ist auch ‚der Lizenznehmer, wenn ihm im Lizenzvertrag ein ausschließliches Gebrauchsrecht mit Wirkung gegen Dritte übertragen worden ist‘. Wer erst später erfährt, dass seine Quelle verboten war, handelt ab dann rechtswidrig; die Entschädigung darf ‚nicht rückwirkend für die Zeit verlangt werden‘, ‚in der die Nutzung noch rechtmäßig erfolgte‘. Zu § 26h Abs 2: Die Zusammenfassung des Sachverständigen ‚unterliegt der Akteneinsicht‘, Befund und Gutachten nicht.
 
@@ -42,7 +48,7 @@ RECHTSPRECHUNG
 
 ## Zeitlicher Bereich
 
-* §§ 26a bis 26h gelten seit 29. Jänner 2019 (§ 44 Abs 11 UWG). `verjaehrung` antwortet für frühere Verletzungen mit `none`. § 26e Abs 1 in der Fassung vom 20. Juli 2022 (§ 44 Abs 13) nennt dieselben Ansprüche; die ältere Fassung ist nicht verglichen.
+* §§ 26a bis 26h gelten seit 29. Jänner 2019 (§ 44 Abs 11 UWG). `verjaehrung` antwortet für frühere Verletzungen mit `none`. § 26e Abs 1 in der Fassung vom 20. Juli 2022 (§ 44 Abs 13) nennt den Ersatz des immateriellen Schadens und den entgangenen Gewinn ausdrücklich; davor verwies Abs 1 nur auf § 16. `Streit.anspruch` rechnet die heutige Fassung.
 
 ## Nicht modelliert
 
@@ -222,7 +228,7 @@ def Streit.anspruch (s : Streit) : Anspruch → Ausgang
 /-- Eine frühere Mitarbeiterin nimmt eine Kundenliste mit und nutzt sie. Dem Inhaber entgehen Aufträge. -/
 def kundenliste : Streit := ⟨.ja, .ja, .ja, .ja, .ja, .nein, .nein, .nein, .ja⟩
 
-/-- Alle Ansprüche.-/
+/-- Alle Ansprüche. -/
 def ansprueche : List Anspruch := [.unterlassung, .beseitigung, .schadenersatz, .entgelt, .gewinn, .immateriell]
 
 /-- Bei der Kundenliste bestehen alle Ansprüche außer dem Ersatz des immateriellen Schadens. Ohne Verschulden bleiben Unterlassung und Beseitigung, der Gewinn ist offen. Droht die Verletzung erst, gibt es nur die Unterlassung. Wer nicht Inhaber ist, kann nichts verlangen. -/
