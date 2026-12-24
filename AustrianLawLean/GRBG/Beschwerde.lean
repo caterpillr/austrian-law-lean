@@ -222,8 +222,18 @@ def pruefeZulaessigkeit (b : Beschwerde) : Zulaessigkeit :=
       if !b.entscheidungBezeichnet then .offen
       else if b.verteidigerUnterschrift then .zulaessig else .verbesserungsauftrag
 
-/-- § 3 Abs 2: Die Verbesserung (Unterschrift) ist binnen einer Woche dem Gericht erster Instanz vorzulegen: Tag der Zurückstellung plus 7. -/
-def verbesserungsFrist (zurueckgestellt : Tag) : Tag := zurueckgestellt + 7
+/-- § 3 Abs 2: Die Verbesserung (Unterschrift) ist binnen einer Woche dem Gericht erster Instanz vorzulegen: Tag der Zurückstellung plus 7, an einem
+    freien Tag der nächste Werktag (§ 84 Abs 1 Z 5 StPO mit § 10 GRBG, dieselbe Anwendung wie bei `fristEnde`). -/
+def verbesserungsFrist (zurueckgestellt : Tag) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagStPO (zurueckgestellt + 7)
+
+/-- Die Verbesserungsfrist ist nie kürzer als eine Woche. -/
+theorem verbesserungsFrist_mindestens (t : Tag) : t + 7 ≤ verbesserungsFrist t :=
+  AustrianLawLean.Grundlagen.Fristende.werktagStPO_nie_frueher _
+
+/-- Zurückgestellt am Freitag, 18. Dezember 2026: Der 25. ist Feiertag, der 26. und 27. sind frei: Ende am 28. Dezember. Zurückgestellt am
+    17. Dezember: Der 24. Dezember ist nach der StPO ein Werktag. -/
+example : verbesserungsFrist (tagNr 2026 12 18) = tagNr 2026 12 28 ∧ verbesserungsFrist (tagNr 2026 12 17) = tagNr 2026 12 24 ∧
+    17 + 7 ≤ verbesserungsFrist 17 := ⟨by decide, by decide, verbesserungsFrist_mindestens 17⟩
 
 /-- **Satz (ohne Unterschrift nie zulässig):** Ohne Verteidigerunterschrift ist das Ergebnis nie `zulaessig`. -/
 theorem ohne_unterschrift_nie_zulaessig (b : Beschwerde) (h : b.verteidigerUnterschrift = false) : pruefeZulaessigkeit b ≠ .zulaessig := by

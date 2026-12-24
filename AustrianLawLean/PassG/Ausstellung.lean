@@ -115,7 +115,8 @@ nur die Frist.
 **Annahmen:** (1) Alter in vollendeten Lebensjahren nach der zivilrechtlichen Regel (Stichtag:
 Antragstag), mündig ab 14, volljährig ab 18 (ABGB § 21 Abs 2). (2) Die Obsorge wird nur als beide, nur
 Mutter oder nur Vater erfasst (`ABGB/Obsorge.lean`), nicht als Teilobsorge für Pflege und
-Erziehung. (3) Die Fristen des § 17 laufen ohne Verschiebung auf einen Werktag (§ 33 Abs 2 AVG).
+Erziehung. (3) Die Entscheidungsfrist des § 17 endet
+an einem freien Tag erst am nächsten Werktag (§ 33 Abs 2 AVG, `fristEnde`).
 
 ## Nicht modelliert
 
@@ -492,7 +493,7 @@ theorem oertliche_zustaendigkeit_beispiele :
 /-! ## Entscheidungsfrist (§ 17 Abs 1) -/
 
 /-- § 17 Abs 1: Entscheidungsfrist drei Monate. Ende nach § 32 Abs 2 AVG, bei freiem Endtag (Samstag,
-    Sonntag, Feiertag) nach § 33 Abs 2 AVG am nächsten Werktag (Feiertage jedes Jahres, `Grundlagen.Fristende.werktagAvg`; die Verschiebung auf die
+    Sonntag, Feiertag, Karfreitag, 24. Dezember) nach § 33 Abs 2 AVG am nächsten Werktag (Feiertage jedes Jahres, `Grundlagen.Fristende.werktagAvg`; die Verschiebung auf die
     Entscheidungsfrist ist Analogie zu VwGH Fr 2025/20/0024, siehe `VwGVG.Beschwerde`). -/
 def fristEnde (antrag : Datum) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagAvg (plusMonate antrag 3).toTag
 
@@ -511,7 +512,7 @@ theorem saeumig_erst_nach_fristende :
   decide
 
 /-- Auch nach 2027 zählen die Feiertage: Beantragt am 1. Februar 2028, wäre der rechnerische Endtag der 1. Mai 2028 (Feiertag). -/
-example : fristEnde ⟨2028, 2, 1⟩ = tagNr 2028 5 2 := by decide
+example : fristEnde ⟨2028, 2, 1⟩ = tagNr 2028 5 2 ∧ fristEnde ⟨2029, 9, 24⟩ = tagNr 2029 12 27 := by decide
 
 /-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
 
