@@ -276,4 +276,12 @@ theorem stvgVerweis163 :
       ∧ gilt163 ⟨2026, 11, 1⟩ "12" = some .ausgeschlossen ∧ gilt163 ⟨2026, 11, 1⟩ "11h" = some .ausgeschlossen
       ∧ gilt163 ⟨2026, 11, 1⟩ "16" = some .nichtGeregelt ∧ gilt163 ⟨2026, 11, 1⟩ "20" = some .nichtGeregelt ∧ gilt163 ⟨2026, 10, 31⟩ "11" = none := by decide
 
+/-- Die ältesten gelesenen Stände: am ersten Tag gibt es eine Antwort; dazu die aufgehobenen §§ 11a bis 11g. -/
+theorem stvgMassnahmenStaende :
+    bestimmtDurch ⟨2018, 5, 25⟩ = some .justizministerium
+      ∧ andereAnstalt ⟨2023, 2, 28⟩ .ja .nein .nein .nein = some .besteht
+      ∧ besetzung ⟨2009, 6, 18⟩ .widerruf = some .senatVonDreiRichtern
+      ∧ beschraenkungImGericht ⟨2009, 6, 18⟩ true false = some .besteht
+      ∧ (["11a", "11b", "11c", "11d", "11e", "11f", "11g"].all fun p => decide (gilt163 ⟨2026, 11, 1⟩ p = some .ausgeschlossen)) = true := by decide
+
 end AustrianLawLean.StVG.MassnahmenZustaendigkeit

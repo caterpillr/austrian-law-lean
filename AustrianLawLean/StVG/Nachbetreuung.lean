@@ -137,4 +137,8 @@ theorem stvgKostenGrenze :
       ∧ hoehe ⟨2026, 12, 1⟩ false 8001 8000 = some (.grundsaetzlichBegrenzt 8000) ∧ hoehe ⟨2026, 12, 1⟩ true 10000 8000 = some .offen
       ∧ hoehe ⟨2026, 12, 1⟩ true 7000 8000 = some (.voll 7000) ∧ hoehe ⟨2009, 5, 31⟩ false 1 1 = none := by decide
 
+/-- Am ersten Tag des ältesten gelesenen Stands gibt es eine Antwort. -/
+theorem stvgNachbetreuungStand :
+    unterstuetzung ⟨2009, 6, 1⟩ .ja true = some .besteht := by decide
+
 end AustrianLawLean.StVG.Nachbetreuung

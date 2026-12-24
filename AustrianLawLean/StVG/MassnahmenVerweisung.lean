@@ -16,8 +16,6 @@ Zitate:
 * **§ 170 StVG:**
   * § 170 Satz 1: „Soweit die §§ 168 und 169 nichts anderes bestimmen, gelten die §§ 20 bis 129, 131 bis 135, 144 bis 150 und 152 dem Sinne nach.“
   * § 170 Satz 2: „Eine Anhörung des Untergebrachten durch das Gericht vor der Entscheidung über die bedingte Entlassung (§ 152a) hat mindestens einmal innerhalb von zwei Jahren stattzufinden.“
-  * § 170 Satz 3: „(_________ Anm. 1: Art. 1 Z 79 der Strafvollzugsnovelle 2026, BGBl. I Nr. 91/2026 lautet: … In den §§ 167 Abs. 1 und § 170 wird jeweils die Wendung … §§ 20 bis 129, 131 bis 135, 146 bis 150 und 152 … durch die Wendung … §§ 20 bis 126, 127 mit Ausnahme des Abs. 2a, 128, 129, 131 bis 133, 134, 135, 146 bis 150, 152 und 152b … ersetzt. … .“
-  * § 170 Satz 4: „Diese Novellierungsanordnung konnte nicht durchgeführt werden.)“
 * **§ 178 StVG:**
   * § 178 Satz 1: „Soweit die §§ 171 bis 177 nichts anderes bestimmen, gelten die §§ 20 bis 98, 100 bis 126, 127 mit Ausnahme des Abs. 2a, 128, 129, 131 bis 133, 134, 135, 144 bis 150, 152 und 152b dem Sinne nach.“
   * § 178 Satz 2: „Eine Anhörung des Untergebrachten durch das Gericht vor der Entscheidung über die bedingte Entlassung (§ 152a) hat mindestens einmal innerhalb von zwei Jahren stattzufinden.“
@@ -90,7 +88,7 @@ structure Bereich where
   von : Nat
   bis : Nat
   /-- Ist die obere Grenze mit Buchstaben offen (etwa 150a) oder bewusst ausgelassen (133a)? -/
-  grenzeOffen : Bool := true
+  grenzeOffen : Bool
   deriving DecidableEq, Repr
 
 /-- Liste der Bereiche zur Unterbringung. `neu`: ab 1. November 2026. -/
@@ -146,7 +144,7 @@ def anhoerungNoetig (k : Fristkalender) (bezug entscheidung : Datum) : Option Fo
   if !seit standP167 entscheidung || Datum.lt bezug ⟨2000, 1, 1⟩ then none
   else
     let jahrestag := Datum.toTag (Datum.plusJahre bezug 2)
-    let ende := max (Regel.zpo126.verschiebe k true jahrestag) (Regel.zpo126.verschiebe k false jahrestag)
+    let ende := Regel.zpo126.verschiebe k false jahrestag
     let t := Datum.toTag entscheidung
     some (if t < jahrestag then .nichtGeregelt else if t ≤ ende then .offen else .besteht)
 
@@ -213,5 +211,38 @@ theorem stvgSicherheitsbehoerdeStellungnahme :
       ∧ stellungnahmeSicherheitsbehoerde .forensisch false false = .nichtGeregelt
       ∧ stellungnahmeSicherheitsbehoerde .entwoehnung true true = .nichtGeregelt
       ∧ stellungnahmeSicherheitsbehoerde .rueckfall true true = .nichtGeregelt := by decide
+
+/-- Die drei Aufzählungen vollständig, Zahl für Zahl (bis 179): ohne Buchstaben bestehen die Zahlen der Aufzählung, mit Buchstaben `a` ist an einer offenen oberen Grenze offen, aufgehobene Paragraphen sind ausgeschlossen. -/
+theorem stvgVerweisungListen :
+    let zahlen := fun (d : Datum) (a : Massnahme) (b : String) (f : Folge) =>
+      (List.range 180).filter fun n => decide (gilt d a (.paragraph ⟨n, b⟩) .nein = some f)
+    let alt : Datum := ⟨2026, 10, 31⟩
+    let neu : Datum := ⟨2026, 11, 1⟩
+    let weg := [130] ++ List.range' 136 8 ++ [155] ++ List.range' 172 5
+    zahlen alt .forensisch "" .besteht = List.range' 20 110 ++ List.range' 131 5 ++ List.range' 146 5 ++ [152]
+    ∧ zahlen neu .forensisch "" .besteht = List.range' 20 110 ++ List.range' 131 5 ++ List.range' 146 5 ++ [152]
+    ∧ zahlen alt .forensisch "a" .besteht = List.range' 20 109 ++ List.range' 131 4 ++ List.range' 146 4
+    ∧ zahlen neu .forensisch "a" .besteht = List.range' 20 106 ++ [128, 131, 132, 134] ++ List.range' 146 4
+    ∧ zahlen alt .forensisch "a" .offen = [129, 135, 150, 152]
+    ∧ zahlen neu .forensisch "a" .offen = [126, 150, 152]
+    ∧ zahlen neu .entwoehnung "" .besteht = List.range' 20 110 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152]
+    ∧ zahlen neu .entwoehnung "a" .besteht = List.range' 20 109 ++ List.range' 131 4 ++ List.range' 144 6
+    ∧ zahlen neu .entwoehnung "a" .offen = [129, 135, 150, 152]
+    ∧ zahlen alt .rueckfall "" .besteht = List.range' 20 79 ++ List.range' 100 30 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152]
+    ∧ zahlen neu .rueckfall "" .besteht = List.range' 20 79 ++ List.range' 100 30 ++ List.range' 131 5 ++ List.range' 144 7 ++ [152]
+    ∧ zahlen alt .rueckfall "a" .besteht = List.range' 20 78 ++ List.range' 100 29 ++ List.range' 131 4 ++ List.range' 144 6
+    ∧ zahlen neu .rueckfall "a" .besteht = List.range' 20 78 ++ List.range' 100 26 ++ [128, 131, 132, 134] ++ List.range' 144 6
+    ∧ zahlen alt .rueckfall "a" .offen = [98, 129, 135, 150, 152]
+    ∧ zahlen neu .rueckfall "a" .offen = [98, 126, 150, 152]
+    ∧ zahlen neu .forensisch "" .ausgeschlossen = weg
+    ∧ zahlen alt .entwoehnung "" .ausgeschlossen = weg := by decide +kernel
+
+/-- Die Anhörung an den Rändern: ab dem Bezugstag 1. Jänner 2000; fällt der Jahrestag auf den Karfreitag (26. März 2027), ist bis zum Dienstag nach Ostern offen, danach ist anzuhören. Dazu der erste Tag des ältesten gelesenen Stands. -/
+theorem stvgAnhoerungRaender :
+    anhoerungNoetig kalender2026 ⟨2000, 1, 1⟩ ⟨2027, 3, 2⟩ = some .besteht
+      ∧ anhoerungNoetig kalender2026 ⟨2025, 3, 26⟩ ⟨2027, 3, 29⟩ = some .offen
+      ∧ anhoerungNoetig kalender2026 ⟨2025, 3, 26⟩ ⟨2027, 3, 30⟩ = some .offen
+      ∧ anhoerungNoetig kalender2026 ⟨2025, 3, 26⟩ ⟨2027, 3, 31⟩ = some .besteht
+      ∧ gilt ⟨2015, 1, 1⟩ .forensisch (.paragraph ⟨20, ""⟩) .nein = some .besteht := by decide +kernel
 
 end AustrianLawLean.StVG.MassnahmenVerweisung

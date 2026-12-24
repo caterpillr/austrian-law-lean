@@ -157,4 +157,8 @@ theorem stvgIdentitaetUndBehoerde :
       ∧ behoerde ⟨2012, 8, 31⟩ true = some .bundespolizeibehoerde ∧ behoerde ⟨2012, 9, 1⟩ true = some .landespolizeidirektion
       ∧ behoerde ⟨2026, 12, 1⟩ false = some .bezirksverwaltungsbehoerde ∧ behoerde ⟨2006, 12, 31⟩ false = none := by decide
 
+/-- Am ersten Tag des ältesten gelesenen Stands gibt es eine Antwort. -/
+theorem stvgUnerlaubterVerkehrStand :
+    identitaetFeststellen ⟨2007, 1, 1⟩ true = some .besteht := by decide
+
 end AustrianLawLean.StVG.UnerlaubterVerkehr

@@ -212,4 +212,9 @@ theorem stvgHaftEinMonat :
     haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ = some .nichtAusgeschlossen ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = some .offen
       ∧ haftdauer ⟨2026, 12, 1⟩ ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = some .ausgeschlossen ∧ haftdauer ⟨2009, 12, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 2⟩ = none := by decide
 
+/-- Am ersten Tag des ältesten gelesenen Stands gibt es eine Antwort. -/
+theorem stvgNachEntlassungStand :
+    zustaendig ⟨2008, 1, 1⟩ false false .ja true false = some .vollzugsgericht
+      ∧ gebotenerSchritt ⟨2010, 1, 1⟩ .widerruf .akteneinsicht false .nein = some .besteht := by decide
+
 end AustrianLawLean.StVG.NachEntlassung

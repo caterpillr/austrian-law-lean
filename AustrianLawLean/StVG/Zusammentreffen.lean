@@ -94,4 +94,8 @@ theorem stvgAnrechnung :
     anhaltungAnzurechnen ⟨2026, 12, 1⟩ .forensisch = some .besteht ∧ anhaltungAnzurechnen ⟨2026, 12, 1⟩ .entwoehnung = some .besteht
       ∧ anhaltungAnzurechnen ⟨2026, 12, 1⟩ .rueckfall = some .nichtGeregelt ∧ anhaltungAnzurechnen ⟨2014, 12, 31⟩ .forensisch = none := by decide
 
+/-- Am ersten Tag des ältesten gelesenen Stands gibt es eine Antwort. -/
+theorem stvgZusammentreffenStand :
+    massnahmeVorStrafe ⟨2015, 1, 1⟩ .forensisch = some true := by decide
+
 end AustrianLawLean.StVG.Zusammentreffen

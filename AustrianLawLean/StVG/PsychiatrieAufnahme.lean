@@ -185,4 +185,14 @@ theorem stvgHausgeldKrankenanstalt :
     hausgeldCent ⟨2026, 12, 1⟩ true false 100000 = some 8000 ∧ hausgeldCent ⟨2026, 12, 1⟩ false true 100000 = some 5000
       ∧ hausgeldCent ⟨2026, 12, 1⟩ false false 100000 = none ∧ hausgeldCent ⟨2010, 6, 30⟩ true false 100000 = none := by decide
 
+/-- Am ersten Tag des ältesten gelesenen Stands gibt es eine Antwort. -/
+theorem stvgPsychiatrieStand :
+    vorgangZulaessig ⟨2010, 7, 1⟩ .entlassung .ja .ja .ja = some .nichtAusgeschlossen
+      ∧ ubgGilt ⟨2010, 7, 1⟩ "33" = some .besteht
+      ∧ vollzugsgerichtAnstelleUnterbringungsgericht ⟨2010, 7, 1⟩ true = some .besteht
+      ∧ beschraenkungZulaessig ⟨2010, 7, 1⟩ .besteht .ja = some .nichtAusgeschlossen
+      ∧ kostenTraegtBund ⟨2010, 7, 1⟩ none = some .besteht
+      ∧ verguetungVereinbarung ⟨2010, 7, 1⟩ .ja .ja = some .besteht
+      ∧ hausgeldCent ⟨2010, 7, 1⟩ true false 100000 = some 8000 := by decide
+
 end AustrianLawLean.StVG.PsychiatrieAufnahme
