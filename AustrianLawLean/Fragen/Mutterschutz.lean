@@ -88,7 +88,7 @@ open MSchG.Schutzfristen in
 /-- **Frage:** Ich habe am 31. Oktober 2026 entbunden. Läuft die Viermonatsfrist des Kündigungsschutzes am
     28. Februar 2027 noch, am 1. März nicht mehr?
     **Antwort:** Ja, im Modell: am 28. Februar 2027 noch (Schutz, wenn dem Dienstgeber die Entbindung bekannt
-    ist; die Kenntnis ist hier nicht Gegenstand, siehe `MSchG.Mutterschutz.kuendigung`), am 1. März nein, wenn keine Karenz in Anspruch genommen wird (bei Karenz erstreckt sich der Kündigungsschutz nach § 15 Abs 4 MSchG „bis zum Ablauf von vier Wochen nach Beendigung der Karenz“; nicht modelliert). Der Schutz dauert „bis zum Ablauf von vier Monaten nach der Entbindung“ (§ 10
+    ist; die Kenntnis ist hier nicht Gegenstand, siehe `MSchG.Mutterschutz.kuendigung`), am 1. März nein, wenn keine Karenz in Anspruch genommen wird (bei Karenz erstreckt sich der Kündigungsschutz nach § 15 Abs 4 MSchG „bis zum Ablauf von vier Wochen nach Beendigung der Karenz“; siehe `MSchG.KarenzSchutz.karenzSchutz`). Der Schutz dauert „bis zum Ablauf von vier Monaten nach der Entbindung“ (§ 10
     Abs 1 MSchG); das Modell rechnet das Ende nach § 902 Abs 2 ABGB auf den entsprechenden Tag, im Februar auf
     dessen letzten Tag, also den 28. Februar 2027 (einschließlich). Ob die Gerichte den Tag so zählen oder einen
     Tag früher enden lassen, ist offen (Issue #99). Dass beide Zählungen des Schutzendes im Modell für jede gültige Entbindung und jeden gültigen Tag ab 2000 übereinstimmen,

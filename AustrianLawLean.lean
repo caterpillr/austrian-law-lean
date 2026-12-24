@@ -1671,6 +1671,7 @@ import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
 import AustrianLawLean.Fragen.Kapitalmarkt
+import AustrianLawLean.Fragen.KarenzSchutz
 import AustrianLawLean.Fragen.Kartellrecht
 import AustrianLawLean.Fragen.Katastrophenfonds
 import AustrianLawLean.Fragen.KennzeichenMiete
@@ -2001,9 +2002,19 @@ import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GGG.Akteneinsicht
+import AustrianLawLean.GGG.Bemessung
 import AustrianLawLean.GGG.Eintragungsgebuehr
+import AustrianLawLean.GGG.Entrichtung
 import AustrianLawLean.GGG.ErwerbVonTodesWegen
+import AustrianLawLean.GGG.Exekution
+import AustrianLawLean.GGG.Gebuehrenfreiheit
+import AustrianLawLean.GGG.Gebuehrenpflicht
+import AustrianLawLean.GGG.Grundbuch
+import AustrianLawLean.GGG.Insolvenz
 import AustrianLawLean.GGG.Pauschalgebuehr
+import AustrianLawLean.GGG.Streitgenossen
+import AustrianLawLean.GGG.Zahlungspflicht
 import AustrianLawLean.GKTG.Amtshandlungen
 import AustrianLawLean.GKTG.Tarif
 import AustrianLawLean.GlBG.Beendigung
@@ -2599,6 +2610,7 @@ import AustrianLawLean.MRG.Verfahren
 import AustrianLawLean.MRG.Vollziehung
 import AustrianLawLean.MRG.Wertsicherung
 import AustrianLawLean.MSchG.Entlassungsschutz
+import AustrianLawLean.MSchG.KarenzSchutz
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein

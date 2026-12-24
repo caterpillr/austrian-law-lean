@@ -136,8 +136,8 @@ Bekanntgabe rechtzeitig war, ist ein Parameter.
 * Meldefristen der Karenz (§ 15 Abs 3), aufgeschobene Karenz (§ 15b), Karenz der Adoptiv- und
   Pflegemutter (§ 15c), Teilzeit bei Kinderbetreuung im Einzelnen (§ 15j Abs 2 bis 10), die
   Ausschöpfung des Anspruchs nach § 15h (§ 15i), das Höchstausmaß bei Schuleintritt nach dem siebten Lebensjahr als Eingabe.
-* Der Kündigungsschutz bei Karenz (§ 15 Abs 4) und Teilzeit (§ 15n) und die Kündigung im zweiten
-  Lebensjahr (Abs 4 von § 10).
+* Der Kündigungsschutz bei Karenz (§ 15 Abs 4) und Teilzeit (§ 15n), siehe `MSchG/KarenzSchutz`, und die Kündigung im
+  zweiten Lebensjahr (Abs 4 von § 10).
 
 Keine Rechtsauskunft. Siehe README.
 -/

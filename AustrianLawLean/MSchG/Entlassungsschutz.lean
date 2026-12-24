@@ -169,7 +169,7 @@ einer offenen Unverzüglichkeitswertung, liefert `entlassung` den eigenen Offen-
   Prüfung von Amts wegen).
 * Das Wahlrecht der Dienstnehmerin, die Entlassung gegen sich wirken zu lassen (RS0070860, RS0070823,
   RS0131679), und die daraus folgenden Ersatzansprüche; 
-* Der Entlassungsschutz bei Karenz und Teilzeit (§ 15n), befristete Dienstverhältnisse (§ 10a), freie
+* Der Entlassungsschutz bei Karenz und Teilzeit (§§ 15, 15n: siehe `MSchG/KarenzSchutz`), befristete Dienstverhältnisse (§ 10a), freie
   Dienstnehmerinnen (§ 10 Abs 8), die Entlassung durch die Dienstnehmerin (Austritt) und die einvernehmliche
   Auflösung (§ 10 Abs 7).
 
