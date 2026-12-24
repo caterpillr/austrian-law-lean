@@ -1,0 +1,58 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001085",
+  "normen": [
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40021500",
+      "hash": "sha256:8adc553a00318c1d7f91e0a99a162981c951b6480c83ea6b27bf2c3087bce8fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40019482",
+      "hash": "sha256:a25c74accd772ebad8c4a21bd88e6fc9d2579f5787d2f1994f9185195cf61129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SSchG",
+      "gesetzesnummer": "10001085",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40017780",
+      "hash": "sha256:c168cea2697f6a4061ddad2dfb880a3923b3e920f3058bd76ac9bd0c9ec2b40b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SSchG § 8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgSSchG/Schischulbewilligung.lean"
+      ]
+    }
+  ]
+}
