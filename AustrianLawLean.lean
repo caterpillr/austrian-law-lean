@@ -335,10 +335,14 @@ import AustrianLawLean.AGesVG.Vollziehung
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AKG.Umlage
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.AufsichtsratAufgaben
+import AustrianLawLean.AktG.AufsichtsratSitzungen
+import AustrianLawLean.AktG.AufsichtsratWahl
 import AustrianLawLean.AktG.EigeneAktien65a
 import AustrianLawLean.AktG.Eintragungsfolgen33
 import AustrianLawLean.AktG.Einzahlung57
 import AustrianLawLean.AktG.ErwerbEigenerAktien65
+import AustrianLawLean.AktG.ErwerbFinanzierung
 import AustrianLawLean.AktG.FormKonzern
 import AustrianLawLean.AktG.GruenderFirma
 import AustrianLawLean.AktG.Gruendungshaftung39
@@ -349,6 +353,10 @@ import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.PruefungAnmeldung
 import AustrianLawLean.AktG.Satzung
 import AustrianLawLean.AktG.Stimmrecht
+import AustrianLawLean.AktG.VorstandBezuege
+import AustrianLawLean.AktG.VorstandPflichten
+import AustrianLawLean.AktG.VorstandVertretung
+import AustrianLawLean.AktG.ZugangsportalVorstand
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.ALSAG.Befreiungen
