@@ -1,0 +1,160 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.Zustimmung
+
+/-!
+# Burgenländisches Flurverfassungs-Landesgesetz: Ausschuss, Verwaltungsausschuss, Teilungs- und Regelungsantrag, Zustimmung
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Flurverfassungs-Landesgesetz (Burgenland; Gesetzesnummer 10000082), Gesamtfassung abgerufen am 24. Dezember 2026,
+Stammfassung LGBl. Nr. 40/1970. Dokumentnummern: § 9 `LBG40009636`, § 26 `LBG40015841`, § 50 `LBG40024525`, § 62 `LBG12001456`,
+§ 81 `LBG12001474`.
+
+Wortlaut (Auszug):
+
+* § 9 Abs 4: „Der Ausschuß ist beschlußfähig, wenn sämtliche Mitglieder ordnungsgemäß zur Sitzung eingeladen wurden und die
+  Mehrheit der Mitglieder bei der Beschlußfassung anwesend ist.“
+* § 9 Abs 5: „Der Ausschuß beschließt mit einfacher Stimmenmehrheit. Stimmenthaltung gilt als Ablehnung. Bei Stimmengleichheit
+  entscheidet die Stimme des Obmannes.“
+* § 26 Abs 1 lit e: „mindestens zwei Drittel der nach Köpfen gerechneten Parteien, die Grundabfindungen übernehmen sollen, der
+  vorläufigen Übernahme zugestimmt haben; wer keine Erklärung abgibt, hat als zustimmend zu gelten.“
+* § 50 Abs 2: „Der Ausschuß besteht bei nicht mehr als 50 Mitgliedern der Agrargemeinschaft aus 5 Mitgliedern, bei 51 bis 100
+  Mitgliedern der Agrargemeinschaft aus 7 Mitgliedern, bei 101 bis 150 Mitgliedern der Agrargemeinschaft aus 9 Mitgliedern und
+  bei mehr als 150 Mitgliedern der Agrargemeinschaft aus 11 Mitgliedern.“
+* § 62 Abs 1: „Ein Teilungsverfahren nach § 60 lit. a und c wird auf Antrag von mindestens zwei Drittel der Anteile der
+  Mitglieder der Agrargemeinschaft durch Bescheid eingeleitet.“
+* § 81 Abs 2: „Auf Antrag ist das Regelungsverfahren einzuleiten, wenn sich mindestens ein Viertel der nach Anteilen zu
+  berechnenden Stimmen der Parteien für die Einleitung des Verfahrens erklärt.“
+
+Modelliert werden fünf Stellen: die Beschlussfähigkeit und die Mehrheit im Ausschuss der Zusammenlegungsgemeinschaft (§ 9
+Abs 4 und 5), die Größe des Verwaltungsausschusses einer Agrargemeinschaft (§ 50 Abs 2), das Quorum des Teilungsantrags
+(§ 62 Abs 1) und des Regelungsantrags (§ 81 Abs 2) sowie das Zustimmungsquorum zur vorläufigen Übernahme (§ 26 Abs 1 lit e,
+im gemeinsamen Baustein `Flurverfassung/Zustimmung.lean`). Die Umlage nach dem Wert der Grundabfindungen (§ 104 Abs 1) steht im
+Baustein `Flurverfassung/Umlage.lean`; die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
+
+## Lesarten
+
+* **Mehrheit der Mitglieder (Lesart):** „die Mehrheit der Mitglieder bei der Beschlußfassung anwesend“ wird als mehr als die
+  Hälfte gelesen (wie Oö. FLG § 9 Abs 3). Der Wortlaut sagt nicht ausdrücklich „mehr als die Hälfte“.
+* **Anteile als ganze Zahl (Lesart):** Die Anteile der Mitglieder und die Stimmen nach Anteilen werden in ganzen Einheiten
+  eingegeben (etwa Quadratmeter oder Zähler), gleich in Zähler und Nenner.
+* **Stimmenthaltung (Wortlaut):** Stimmenthaltung gilt als Ablehnung. Das Modell zählt sie deshalb in `nein`.
+* **Stimmen der Parteien (Lesart):** Bei § 81 Abs 2 bildet die Summe der nach Anteilen berechneten Stimmen der Parteien den
+  Nenner; das Modell nimmt sie als Eingabe.
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "Flurverfassungs-Landesgesetz" --gericht Lvwg` (32 Treffer, die ersten zehn gezeigt, alle aus
+Burgenland): LVwG Burgenland E 215/03/2019.002/003 (Rechtssatz zu § 51, § 56 und § 57), E 215/03/2017.002/010 (§ 21),
+E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (§ 9 Abs 4/5, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2,
+§ 26 Abs 1 lit e) sind darin keine Rechtssätze gezeigt; die übrigen 22 Treffer sind nicht gesichtet. Das Modell folgt dem Wortlaut.
+
+## Befunde
+
+* **Mehr als die Hälfte (`ausschuss_haelfte_grenze`):** Bei zehn Mitgliedern genügen sechs Anwesende, fünf nicht. Nach dem
+  Burgenländischen Gesetz ohne Obmann-Pflicht; das Kärntner Gesetz verlangt dagegen nur die Hälfte.
+* **Stimmenthaltung ist Nein (Befund aus dem Wortlaut):** Eine Enthaltung zählt wie eine Ablehnung, die Stichstimme des
+  Obmannes gilt bei Gleichstand.
+* **Verwaltungsausschuss wächst in Stufen (`verwaltungsausschuss_grenzen`):** 50 Mitglieder ergeben 5, 51 ergeben 7, 101 ergeben 9,
+  151 ergeben 11. Der Sprung liegt jeweils genau zwischen 50 und 51, 100 und 101, 150 und 151.
+* **Größe nie fallend (`verwaltungsausschuss_monoton`):** Mehr Mitglieder der Agrargemeinschaft ergeben nie einen kleineren
+  Verwaltungsausschuss.
+* **Teilung mit zwei Dritteln der Anteile (`teilung_grenze`):** Bei sechs Anteilseinheiten genügen vier, drei nicht.
+* **Regelung mit einem Viertel (`regelung_grenze`):** Bei acht Stimmeinheiten genügen zwei, eine nicht.
+* **Köpfe statt Parteien (Befund):** Das Zustimmungsquorum zur vorläufigen Übernahme zählt in Burgenland Köpfe, in Oberösterreich
+  Parteien. Ein Miteigentümer mit drei Köpfen zählt hier als drei, im Oö. Gesetz als eine Partei.
+
+## Nicht modelliert
+
+* § 9 Abs 1 (Wahl des Obmannes; bei Stimmengleichheit entscheidet das Los) und § 9 Abs 3 (Einberufung, Frist von acht Tagen,
+  drei Tage Vorlauf): nicht modelliert; das Los ist keine Wertung im Modell.
+* § 8 Abs 3 (Einberufung der Vollversammlung auf Verlangen eines Zehntels): nicht modelliert.
+* § 41 Abs 1 (Grund und Kosten gemeinsamer Anlagen „im Verhältnis der Vorteile“, nicht der Werte): nicht modelliert; der Vorteil
+  ist eine Wertung. Der Unterschied zum Wertmaßstab des § 104 Abs 1 ist im Wortlaut belegt.
+* § 50 Abs 3 bis 7 (Beschlussfassung im Umlaufweg, Genehmigung, Neuwahl) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
+* § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
+* § 26 Abs 1 lit a bis d und § 26 Abs 3 (Geldabfindungen): nicht modelliert.
+* Übergangsbestimmungen und Fassungen vor dem 24. Dezember 2026: nicht untersucht; das Modell gilt für diese Fassung.
+-/
+
+-- Modultabelle: § 9 Abs 4 und 5, § 26 Abs 1 lit e, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2 Bgld. FLG (Ausschuss, Verwaltungsausschuss, Teilungs- und Regelungsantrag, Zustimmung nach Köpfen) | `ausschuss_haelfte_grenze`, `verwaltungsausschuss_grenzen`, `verwaltungsausschuss_monoton`, `teilung_grenze`, `regelung_grenze`
+
+namespace AustrianLawLean.BgldFLG.Verfahren
+
+open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
+
+/-- § 9 Abs 4 Bgld. FLG: Beschlussfähigkeit des Ausschusses, wenn alle Mitglieder ordnungsgemäß eingeladen sind und mehr als
+die Hälfte der Mitglieder anwesend ist (`mitglieder < 2 · anwesend`, Lesart). `eingeladen` ist eine Tatsache. -/
+def ausschussBeschlussfaehig (eingeladen : Bool) (mitglieder anwesend : Nat) : Bool :=
+  eingeladen && decide (mitglieder < 2 * anwesend)
+
+/-- § 9 Abs 5 Bgld. FLG: einfache Stimmenmehrheit; Stimmenthaltung gilt als Ablehnung (also in `nein` zu zählen); bei
+Gleichstand entscheidet die Stimme des Obmannes (`obmannJa`). -/
+def ausschussBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
+  decide (nein < ja) || (decide (ja = nein) && obmannJa)
+
+/-- § 50 Abs 2 Bgld. FLG: Zahl der Mitglieder des Verwaltungsausschusses einer Agrargemeinschaft nach der Zahl der
+Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. -/
+def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
+  if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
+
+/-- § 62 Abs 1 Bgld. FLG: Teilungsverfahren auf Antrag von mindestens zwei Dritteln der Anteile (`3 · antrag ≥ 2 · gesamt`). -/
+def teilungsantragZweiDrittel (anteileAntrag anteileGesamt : Nat) : Bool :=
+  decide (2 * anteileGesamt ≤ 3 * anteileAntrag)
+
+/-- § 81 Abs 2 Bgld. FLG: Regelungsverfahren auf Antrag, wenn sich mindestens ein Viertel der nach Anteilen berechneten Stimmen
+dafür erklärt (`4 · dafür ≥ gesamt`). -/
+def regelungsantragViertel (anteileDafuer anteileGesamt : Nat) : Bool :=
+  decide (anteileGesamt ≤ 4 * anteileDafuer)
+
+/-- Grenze bei mehr als der Hälfte (§ 9 Abs 4): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun vier nein, fünf ja. -/
+theorem ausschuss_haelfte_grenze :
+    ausschussBeschlussfaehig true 10 5 = false ∧ ausschussBeschlussfaehig true 10 6 = true ∧
+    ausschussBeschlussfaehig true 9 4 = false ∧ ausschussBeschlussfaehig true 9 5 = true := by
+  decide
+
+/-- Einladung ist Pflicht (§ 9 Abs 4): ohne ordnungsgemäße Einladung nicht beschlussfähig, auch wenn alle da sind. -/
+theorem ausschuss_einladung_pflicht : ausschussBeschlussfaehig false 10 10 = false := by
+  decide
+
+/-- Verwaltungsausschuss (§ 50 Abs 2): die Stufen 5, 7, 9, 11 mit den Sprüngen zwischen 50 und 51, 100 und 101, 150 und 151. -/
+theorem verwaltungsausschuss_grenzen :
+    verwaltungsausschussGroesse 50 = 5 ∧ verwaltungsausschussGroesse 51 = 7 ∧
+    verwaltungsausschussGroesse 100 = 7 ∧ verwaltungsausschussGroesse 101 = 9 ∧
+    verwaltungsausschussGroesse 150 = 9 ∧ verwaltungsausschussGroesse 151 = 11 := by
+  decide
+
+/-- Die Größe des Verwaltungsausschusses wächst nie mit weniger Mitgliedern der Agrargemeinschaft: für alle Zahlen
+`m ≤ m'` gilt `groesse m ≤ groesse m'`. -/
+theorem verwaltungsausschuss_monoton (m m' : Nat) (h : m ≤ m') :
+    verwaltungsausschussGroesse m ≤ verwaltungsausschussGroesse m' := by
+  unfold verwaltungsausschussGroesse
+  repeat' split
+  all_goals omega
+
+/-- Beispiel zu `verwaltungsausschuss_monoton`: 50 Mitglieder ergeben 5, 151 ergeben 11, und die Größe steigt zwischen beiden. -/
+example : verwaltungsausschussGroesse 50 ≤ verwaltungsausschussGroesse 151 :=
+  verwaltungsausschuss_monoton 50 151 (by decide)
+
+/-- Teilungsantrag (§ 62 Abs 1): sechs Einheiten gesamt, vier genügen (zwei Drittel), drei genügen nicht. -/
+theorem teilung_grenze :
+    teilungsantragZweiDrittel 4 6 = true ∧ teilungsantragZweiDrittel 3 6 = false := by
+  decide
+
+/-- Regelungsantrag (§ 81 Abs 2): acht Einheiten gesamt, zwei genügen (ein Viertel), eine genügt nicht. -/
+theorem regelung_grenze :
+    regelungsantragViertel 2 8 = true ∧ regelungsantragViertel 1 8 = false := by
+  decide
+
+/-- Beschluss im Ausschuss (§ 9 Abs 5, Stimmengleichheit mit Stichstimme): drei zu drei entscheidet allein der Obmann. -/
+theorem ausschuss_gleichstand_bgld :
+    ausschussBeschlossen 3 3 true = true ∧ ausschussBeschlossen 3 3 false = false ∧
+    ausschussBeschlossen 4 3 false = true := by
+  decide
+
+/-- Zustimmung nach Köpfen (§ 26 Abs 1 lit e, Baustein): vier von sechs Köpfen genügen, drei von sechs nicht. -/
+theorem zustimmung_koepfe :
+    zweiDrittelZustimmung 4 2 0 = true ∧ zweiDrittelZustimmung 3 3 0 = false := by
+  decide
+
+end AustrianLawLean.BgldFLG.Verfahren
