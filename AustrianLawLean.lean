@@ -1753,6 +1753,7 @@ import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
+import AustrianLawLean.Fragen.SchuelerbeihilfeBezuege
 import AustrianLawLean.Fragen.Schulden
 import AustrianLawLean.Fragen.Schule
 import AustrianLawLean.Fragen.Schulorganisation
