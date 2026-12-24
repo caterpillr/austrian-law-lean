@@ -153,3 +153,42 @@ Nicht gemacht.
 * Justiz-Abfragen zu §§ 2, 9, 14; VfGH und BVwG zu §§ 2, 7, 9, 14, 16, 30 (nachgeholt nur zu § 19a). Die Grenze von rund 25 Abfragen war erreicht.
 * VwGH 99/16/0437, 2010/16/0088, 2009/16/0140, 2007/16/0037 nicht einzeln nachgelesen.
 * Module außerhalb des Pakets nur per Suche auf Widersprüche.
+
+## Erledigung
+
+Alle 19 Befunde am Normtext geprüft und umgesetzt.
+
+| Befund | Erledigung |
+|---|---|
+| K1-1 | `grundlage` gibt bei der unbewerteten vermögensrechtlichen Klage den Zweifelswert des § 56 Abs 2 JN (ein Rechenweg über `JN.Streitwert`), § 17 nur, wo die JN nichts liefern; Vergleich ohne Bewertung als eigene Eingabe mit § 17 (VwGH 86/16/0186). Ergebnis `Option Nat`, `none` statt `.nichtErmittelbar`; die Spannung ist als ‚Höchstgericht‘ umgeschrieben. |
+| K1-2 | `anzahlAbs5` mit `Rechtsmittelform`: gemeinsam in Zivil- und Exekutionsverfahren eine Gebühr (§ 19a Abs 1, § 7 Abs 4), in den anderen Gruppen `none`; gesondert je Person. |
+| K1-3 | `erloeschenDurchEntscheidung` gibt vor dem 1. August 2017 `nichtGeregelt`; beide Grenztage in den Beispielen. |
+| K1-4 | `bestandNachAufhebung` mit `Verfahrensart4` nach der Aufzählung des § 3 Abs 4 Satz 1, außerhalb `nichtGeregelt`. |
+| K2-1 | `freiNachVerfahrenshilfe` mit `Gebuehrenart9`; Satz 2 über `beistandAntragRechtzeitig`, am Tag der Rechtskraft `nichtGeregelt` (`ggg9_beistand_frei`). |
+| K2-2 | `Datenbank.grundbuchTP9e` trägt die Ziffer; Übermittlungsstellen nur für Z 1 bis 16. |
+| K2-3 | `beschlussZuFassen` gibt `Option Bool`, vor dem 17. Juli 2021 `none`. |
+| K2-4 | `fehlbetragBeimFinanzamt` mit der Verordnung als Eingabe; `some 0` heißt ‚nichts fehlt‘. |
+| K2-5 | `Fall7.sozialgerichtlich` trägt die Eigenschaft; bei Trägern der Sozialversicherung `none`, weil Z 1 für sie niemand anderen nennt. `sozialgerichtlichZahlt` entfällt. |
+| K2-6 | Beides wird gerechnet: Teilanfechtung nach § 18 Abs 2 Z 3 entsprechend (`Schiedsklage.aufhebungTeil`), Fortsetzung nach Aufhebung (`anzahlNachFortsetzung`). |
+| K3-1 | `Vorgang12`: Die ungeteilte Hand zählt nur bei sonstigen Amtshandlungen. |
+| K3-2 | `ggg3_abs3_gleich_ob_zu_ende`, `ggg3_abs5_gleich_wie_oft`, `ggg15a_beitritt_aendert_nichts`. |
+| K3-3 | `Pauschalgebuehr.anspruchEntstanden` durch `Gebuehrenpflicht.anspruchEntsteht` ersetzt (Zeile in `CORRECTIONS.md`); `geldbetragBegehrt` hat die Bedingung ‚nicht als Leistungsbegehren‘; die anderen beiden hatten eine Bedingung und bleiben. |
+| K4-1 bis K4-3 | Die drei Antworten siezen; Nachzahlung nach § 71 ZPO, Ausnahmen des § 8 Abs 2 GGG und § 45 ZPO ergänzt. |
+| K4-4 | Zwei `###`-Spannungen mit Art (§ 17 gegen § 56 Abs 2 JN; § 25 Abs 3 gegen VwGH Ra 2025/16/0073), der Rest als Wortlautfragen. |
+| K4-5, K4-6 | Docstrings berichtigt und ergänzt. |
+
+Die Hinweise sind eingearbeitet: Der Umfang der Bewilligung (§ 64 ZPO) steht als Annahme im Kopf, die Übertragung von VwGH
+Ro 2014/16/0040 auf auferlegte Kosten ist als Analogie bezeichnet. Die Befund-Zeilen aller zehn Modulköpfe sind in
+Alltagssprache gefasst.
+
+Offen:
+
+* VwGH 97/16/0360 lässt ausdrücklich offen, ob § 17 GGG gilt, wenn der Kläger die Bewertung unterlassen hat, obwohl er dazu
+  in der Lage war. Das Modell folgt dem Wortlaut (§ 56 Abs 2 JN liefert einen Wert) und nennt das in der Spannung.
+* Zu VwGH 86/16/0186 führt das RIS nur Rechtssätze, keinen Volltext; die Entscheidung erging zu einem Vergleich im
+  Scheidungsprozess.
+* § 3 Abs 5: Gemeinsame Rechtsmittel außerhalb der Zivil- und Exekutionsverfahren bleiben offen.
+* § 16 Abs 2 in der Fassung vor dem 30. Juli 2026 ist nicht modelliert.
+
+Mutation der geänderten und neuen Definitionen: 225 Mutanten, 167 gültig, 166 getötet, 1 überlebt (`schiedsspruch`, `vrunAb`
+zu `lesestand15`: beide der 18. Juli 2024, gleichwertig).
