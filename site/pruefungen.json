@@ -61,7 +61,7 @@
       "datei": "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean",
       "beginn": "UMLAUFBESCHLUSS",
       "defs": ["musterUmlaufbeschluss", "beispielEntwurf"],
-      "berichte": ["Der Entwurf mit Mängeln", "Der Muster-Umlaufbeschluss", "Einem Eigentümer wurde die Gelegenheit nicht gegeben", "Der Beschluss wurde nicht im Haus angeschlagen", "Die übrigen Mängel: Stimmrecht, Übersendung und Tag des Anschlags"],
+      "berichte": ["Der Entwurf mit Mängeln", "Der Muster-Umlaufbeschluss", "Einem Eigentümer wurde die Gelegenheit nicht gegeben", "Der Beschluss wurde nicht im Haus angeschlagen", "Die übrigen Fälle: Stimmrecht und Übersendung"],
       "kurz": "Schriftlicher Beschluss der Wohnungseigentümer nach § 24 WEG: Mehrheit, Vertretung, Anschlag und Anfechtungsfrist."
     },
     {

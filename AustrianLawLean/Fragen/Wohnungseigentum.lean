@@ -94,16 +94,19 @@ theorem partner_stirbt :
 open WEG.Minderheit in
 /-- **Frage:** Ein Beschluss unserer Eigentümergemeinschaft über den Umbau der Garage (außerordentliche
     Verwaltung) wurde am 31. Jänner 2027 im Haus angeschlagen, und ich wurde von der Beschlussfassung
-    verständigt. Kann ich am 1. März 2027 noch beantragen, dass der Beschluss gerichtlich aufgehoben wird?
-    **Antwort:** Ja. Wegen formeller Mängel, Gesetzwidrigkeit oder fehlender Mehrheit gilt zwar nur ein
-    Monat ab Anschlag (§ 24 Abs 6 WEG), der am 28. Februar abgelaufen ist; die Aufhebung eines Beschlusses
-    der außerordentlichen Verwaltung kann aber binnen drei Monaten ab Anschlag beantragt werden (§ 29 Abs 1),
-    hier bis zum 30. April. -/
+    verständigt. Kann ich am 2. März 2027 noch beantragen, dass der Beschluss gerichtlich aufgehoben wird?
+    **Antwort:** Ja, wenn Sie überstimmt wurden. Aufgehoben wird aber nur, wenn der Umbau Sie übermäßig
+    beeinträchtigen würde oder die Kosten nicht aus der Rücklage gedeckt werden könnten (§ 29 Abs 2 WEG, mit den
+    Ausnahmen der Abs 3 und 4). Für Formfehler und fehlende Mehrheit war am 1. März Schluss (§ 24 Abs 6 WEG; der
+    28. Februar ist ein Sonntag). Die Frist nach § 29 endet am 30. April. Dass sich WEG-Fristen über freie Tage
+    verschieben, hat noch kein Gericht eigens entschieden. Warten Sie nicht bis zum letzten Tag: Der Antrag muss
+    vor Ablauf beim Gericht eingelangt sein. -/
 theorem anfechtung_garagenumbau :
-    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = false ∧
-    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = true ∧
-    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = true ∧
-    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = false := by decide
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 1, 31⟩ ⟨2027, 3, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = .ja ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 1, 31⟩ ⟨2027, 5, 3⟩ = .nein := by decide +kernel
 
 /-! ## Kurzzeitvermietung in Wien -/
 

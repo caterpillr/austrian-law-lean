@@ -36,7 +36,7 @@ Abgefragt: `ris.py judikatur "NO §56"` (3 Treffer) und `"NO §79"` (11 Treffer,
 
 ## Nicht modelliert
 
-* Die Anwesenheit der Zeugen (§ 58 bis 61), die Anforderung, dass einer der Zeugen lesen und schreiben können muss (§ 57 Abs 2), die Ausnahme des § 65, die Aufnahme des Notariatsakts im Übrigen (§§ 52 ff), die Beglaubigung nach Abs 2 bis 6, die Beurkundung der Vorweisung einer Urkunde (§ 80) und die disziplinären Folgen (RS0056621 und andere).
+* Die Anforderung, dass einer der Zeugen lesen und schreiben können muss (§ 57 Abs 2), die Ausnahme des § 65, die Aufnahme des Notariatsakts im Übrigen (§§ 52 ff), die Beglaubigung nach Abs 2 bis 6 und die disziplinären Folgen (RS0056621 und andere).
 
 Keine Rechtsauskunft. Siehe README.
 -/

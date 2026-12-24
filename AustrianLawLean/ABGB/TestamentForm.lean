@@ -336,7 +336,7 @@ structure Notariell where
   zeugen : List Zeuge := []
   /-- § 589: Die Notare sind unbefangen und fähig (wie Zeugen). -/
   notareUnbefangen : Bool := true
-  /-- § 583 Satz 2: §§ 67 und 70 bis 75 Notariatsordnung eingehalten (nicht modelliert). -/
+  /-- § 583 Satz 2: §§ 67 und 70 bis 75 Notariatsordnung eingehalten; hier Eingabe, gerechnet in `AustrianLawLean.NO.NotariellesTestament`. -/
   notariatsordnungEingehalten : Bool := true
   deriving DecidableEq, Repr
 
