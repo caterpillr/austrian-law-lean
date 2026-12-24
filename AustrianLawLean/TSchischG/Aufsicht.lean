@@ -73,7 +73,7 @@ structure Bewerber where
   bewilligungBis : Option Datum
   deriving Repr
 
-/-- § 52 Abs 1 lit d: „in dem der Bestellung unmittelbar vorangegangenen Jahr“ keine Bewilligung: die zwölf Monate vor dem Tag der Bestellung
+/-- § 52 Abs 1 lit d: „in dem der Bestellung unmittelbar vorangegangenen Jahr“ keine Bewilligung: die zwölf Monate, die am Tag der Bestellung enden
     (**Lesart**; die andere wäre das Kalenderjahr davor). Liegt das Ende der Bewilligung auf den Tag genau ein Jahr zurück, ist offen, ob dieser Tag
     noch in das Jahr fällt. -/
 def ohneFruehereBewilligung (bestellung : Datum) : Option Datum → Wertung
