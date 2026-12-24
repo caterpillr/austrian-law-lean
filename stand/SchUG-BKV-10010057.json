@@ -1,0 +1,70 @@
+{
+  "gesetzesnummer": "10010057",
+  "normen": [
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40136189",
+      "hash": "sha256:78ea940bb384ac94d669e0f61b06bfc04de28d6038fa6f7f2695457436b86529",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40173235",
+      "hash": "sha256:c34d8cec694df92483705ef0504d428ac2f96ea54656f455019c34c729462f2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12126957",
+      "hash": "sha256:8e611641ab794ce0456c9ccbbd0b9f355599e2a1c5db4932a54da129424cb399",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40247618",
+      "hash": "sha256:f7c0d1d3cbda465e4b43959aade77afc0075e24ec98b9f77b92d91e07445c9d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    },
+    {
+      "kurz": "SchUG-BKV",
+      "gesetzesnummer": "10010057",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40282022",
+      "hash": "sha256:18c10d84d8fd308f49c031bb7e7abb00c6ccc12a3f13c9c134389d354b3f2343",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchUGBer/Dauer.lean"
+      ]
+    }
+  ]
+}
