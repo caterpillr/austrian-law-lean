@@ -164,3 +164,51 @@ Klasse 1: 2. Klasse 2: 10. Klasse 3: 5. Klasse 4: 4.
 21. K4: Antwort zum Anruf schwer verständlich.
 
 **Urteil: nach kleinem Fix.** Vor dem Zusammenführen sollten die Befunde 1 bis 6 behoben sein; die übrigen sind kleine Korrekturen oder Offenlegungen.
+
+## Erledigung
+
+Stand 24. Dezember 2026. Alle 21 Befunde wurden am Normtext nachgeprüft; alle tragen.
+
+1. Die Antwort zur Werklohnklage nennt 120 Prozent (125,52 Euro bei 104,60 Euro), ohne bedingten Zahlungsbefehl 60 Prozent
+   (§ 244 Abs 2 ZPO), und den Vorbehalt der Vereinbarung.
+2. Die Forderungsanmeldung steht seit 1. Jänner 2017 nicht mehr in TP 1 IV, die im Restrukturierungsverfahren seit 17. Juli 2021.
+   Modulkopf, Sätze und Paketbericht sind berichtigt.
+3. TP 3 Anm 1 ist gerechnet: neuer Schriftsatz `abaenderungsantragZulassung`, Zuordnung `enthaltenIn`, Betrag null
+   (`ratgSchriftsatz_abaenderungsantrag`). Die 154 Sätze der Anlage sind einmal von Hand durchgegangen: Außer TP 3 Anm 1 ist
+   jeder entweder gerechnet oder unter ‚Nicht modelliert‘ genannt (TP 7 Abs 1 Zeitversäumnis und Massenbeförderung stehen dort,
+   TP 9 Anm 2 deckt eine Eingabe).
+4. `CORRECTIONS.md` hat eine Zeile zu §§ 4, 5, 11, 12 und 23.
+5. Jede Übergangsregel nennt ihren Gegenstand in Zitat und Doc-Text; `neuesRecht` verlangt die Bestimmung und antwortet außerhalb
+   des Gegenstands nicht (`ratgUebergang_ausserhalb`, `ratgUebergang_gegenstand`).
+6. und 7. Schriftsätze und Tagsatzung benutzen dieselbe Prüfung `verbandsklagePruefung`; die Befundaufnahme liefert im
+   Verbandsklageverfahren eine Spanne aus beiden Höchstbeträgen (`ratgTagsatzung_befund_verbandsklage`).
+8. `vollzugsbeteiligung` fällt wie `geschaeft` auf den Satz nach Abs 1 zurück, bei offen mit Spanne.
+9. Der Höchstbetrag der Kostenbeschwerde des Privatbeteiligten ist eine Spanne zwischen Hälfte und vollem Anklagesatz, als Annahme genannt
+   (`ratgStrafsachen_kostenbeschwerde`).
+10. Neue Eingabe `unterTarifpost1`; fällt die Eingabe unter TP 1, verweist das Ergebnis dorthin.
+11. ‚Im Kostenantrag verzeichnet‘ statt gerichtlich bestätigt.
+12. Jede der drei Fragen nennt, dass der Tarif gegenüber dem eigenen Anwalt nur ohne andere Vereinbarung gilt.
+13. Der tautologische Satzteil ist durch den ausgerechneten Betrag ersetzt.
+14. Unmögliche Eingaben sind nicht mehr festgeschrieben.
+15. `wartezeit` und `abberaumt` tragen die Schlüssel der Anmerkungen, `z2/lita` und `z2/litb` liegen bei `rang`.
+16. Die Durchreicher sind durch `klasse` (höchste oder nächstniedrigere) und `fahrpreisImKanzleiort` ersetzt.
+17. `verpflegung` rechnet je Tag ab drei Stunden; `ratgTarif_monoton_stufen` prüft auch den Ansatz; `ratgStrafsachen_offizial` ist
+    verschärft.
+18. Stichtag der Listen ist der 17. Juli 2021.
+19. Befund im Modul `Schriftsaetze`: TP 1 II lit f verweist auf den alten § 398 Abs 2 ZPO. Keine eigene Fehlerseite, weil die neue
+    Fassung nur für nach 2002 eingebrachte Klagen gilt (Art XI Abs 2 BGBl. I Nr. 76/2002; AGENTS.md 8a).
+20. Die Entscheidungen stehen in der Gegenprobe des Paketberichts, als Testfälle in `ratgNeben_gegenprobe` und
+    `ratgStrafsachen_gegenprobe`. Eine Abweichung: In 11Ra50/24p sind die 207,90 Euro, die das Erstgericht zugrunde legte, nach
+    dem Modell der Betrag für 20 900 Euro seit Mai 2023, nicht für 23 000 Euro (213,80). RW0000884 und RKL0000132 sind bei der
+    Befundaufnahme erwähnt.
+21. Die Antwort zum Anruf besteht aus kurzen Sätzen: Regel, dann Wahlrecht.
+
+Außerdem trennt ein neuer Ergebnistyp `Entlohnung` die Fälle ‚vor der Fassung‘, ‚nicht geregelt‘, ‚Eingabe unmöglich‘ und ‚andere
+Tarifpost‘. Die Tariftabelle ist unverändert.
+
+Offen: Ob die besonderen Verbandsklage-Höchstbeträge neben der Vorabentscheidung des EuGH gelten, bleibt ungeregelt. Der Höchstbetrag
+der Kostenbeschwerde Privatbeteiligter und die Befundaufnahme ohne ausdrücklichen Auftrag bleiben offen.
+
+Mutation der geänderten Definitionen (`-j 1`): 590 Mutanten, 527 gültig, 524 getötet, 3 überlebt, alle ohne anderes Ergebnis
+(ein nicht erreichbarer Zweig in `schriftsatzEntgelt`, zwei am Höchstbetrag von 185 Euro in TP 8). Die Zahlen je Modul stehen im
+Paketbericht. Kein Gate und kein Vollbau.

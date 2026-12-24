@@ -198,7 +198,8 @@ theorem ratgNeben_textzahlen :
       geschaeft ⟨2006, 1, 1⟩ false .ja 1000000000 90 = some (genau 41670) ∧
       geschaeft ⟨2006, 1, 1⟩ true .offen 1000000000 90 = some ⟨41670, 83250⟩ ∧
       vollzugsbeteiligung ⟨2006, 1, 1⟩ true .nein 1000000000 90 = some (genau 83250) ∧
-      vollzugsbeteiligung ⟨2006, 1, 1⟩ true .ja 1000000000 90 = some (genau 41670) := by decide +kernel
+      vollzugsbeteiligung ⟨2006, 1, 1⟩ true .ja 1000000000 90 = some (genau 41670) ∧
+      vollzugsbeteiligung ⟨2006, 1, 1⟩ true .offen 1000000000 90 = some ⟨41670, 83250⟩ := by decide +kernel
 
 /-- Gegenprobe: OLG Innsbruck 1R196/25w (Bemessungsgrundlage 16 538,54 Euro: Telefonat 69,80, Brief 87,60, einfaches Schreiben
     43,80), OLG Innsbruck 12Bs35/25d (TP 7 Abs 2, 27 600 Euro, eine halbe Stunde 280,80), OLG Linz 11Ra50/24p (halbe Stunde nach TP 8

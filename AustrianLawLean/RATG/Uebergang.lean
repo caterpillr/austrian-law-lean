@@ -196,7 +196,12 @@ theorem ratgUebergang_gegenstand :
     gegenstand .art17Par17 = [.tp2LitC, .tp3AIII] ∧ gegenstand .art11Par13 = [.tp4LitD] ∧ gegenstand .art17Par16 = [.p11] ∧
       gegenstand .art10of2006 = [.p23a] ∧ gegenstand .art16of2004 = [.p23] ∧ gegenstand .art16Abs5Par23Abs6 = [.p23Abs6] ∧
       gegenstand .art5of1999Scheidung = [.tp3D] ∧ gegenstand .art4of2001Scheidung = [.tp3D] ∧
-      (gegenstand .art10of2003).length = 23 ∧ (gegenstand .art4of2001Leistungen).length = 25 ∧
-      (gegenstand .art96of2001).length = 19 ∧ (gegenstand .art5of1999Leistungen).length = 10 := by decide
+      gegenstand .art10of2003 = [.p3, .p4, .p5Abs1, .p7, .p8, .p10Z2und3, .p11, .p12, .p16, .p22, .p23, .p23Abs6, .tp1,
+        .tp2, .tp2LitC, .tp3, .tp3A, .tp3AIII, .tp3B, .tp3C, .tp3D, .tp3Anm5, .tp3Anmerkungen] ∧
+      gegenstand .art4of2001Leistungen = [.p1, .p10, .p10Z2und3, .p11, .p12, .p14, .p23, .p23Abs6, .p23a, .p25, .tp1, .tp2,
+        .tp2LitC, .tp3, .tp3A, .tp3AIII, .tp3B, .tp3C, .tp4, .tp4LitD, .tp5, .tp6, .tp7, .tp8, .tp9] ∧
+      gegenstand .art96of2001 = [.p11, .tp1, .tp2, .tp2LitC, .tp3, .tp3A, .tp3AIII, .tp3B, .tp3C, .tp3D, .tp3Anm5,
+        .tp3Anmerkungen, .tp4, .tp4LitD, .tp5, .tp6, .tp7, .tp8, .tp9] ∧
+      gegenstand .art5of1999Leistungen = [.p9Abs3, .p10, .p10Z2und3, .p16, .tp1, .tp2, .tp2LitC, .tp3B, .tp3C, .tp3Anm5] := by decide
 
 end AustrianLawLean.RATG.Uebergang
