@@ -58,21 +58,28 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 
 **Rechtsprechung:** OGH 2 Ob 210/10m, 7. April 2011, **RS0126887**: »Barauslagen für einen Firmenbuchauszug und eine Halterauskunft sind vom Einheitssatz abgedeckt.«
 
+Der Volltext von 2 Ob 210/10m sagt nur, dass die Barauslagen für den Firmenbuchauszug und die Halterauskunft nicht zustehen; der
+Einheitssatz kommt darin nicht vor, die Begründung mit dem Einheitssatz steht nur im Rechtssatz.
+
 **Modell:** `auslage` folgt dem Wortlaut (‚gesondert‘); die Ausnahme für Firmenbuchauszug und Halterauskunft ist nicht als eigener Fall nachgebildet.
 
 ## Befunde
 
-* Jeder von mehreren beauftragten Anwälten hat gegen die Partei den vollen Anspruch (`ratg19_voller_anspruch`).
-* Der Offenbarungseid fiel mit dem 1. Juli 2021 aus dem Normalkostentarif (`ratg24_normalkostentarif`).
+* **Befund:** Wer mehrere Anwälte gemeinsam beauftragt, schuldet jedem das volle Honorar (`ratg19_voller_anspruch`).
+* **Befund:** Die abgekürzte Verzeichnung nach Normalkostentarif gibt es für Anträge nur im Zivilprozess und im
+  Exekutionsverfahren, etwa nicht im Außerstreit- oder Strafverfahren (`ratg24_normalkostentarif`).
 
 ## Annahmen
 
 * Ob eine Leistung den Durchschnitt erheblich übersteigt (§ 21 Abs 1), ist eine Wertung.
 * Ob eine Verordnung einen Normalkostentarif festsetzt, ist nicht Gegenstand.
+* Die Art des Verfahrens bei § 24 Abs 1 lit c ist Eingabe. Ob ein Sicherungsverfahren unter ‚Exekutionsverfahren‘ fällt, sagt § 24
+  nicht (§§ 13 und 22 schreiben ‚Exekutions(Sicherungs)verfahren‘); diese Einordnung ist damit Sache der Eingabe.
 
 ## Nicht modelliert
 
-* Die richterliche Prüfung der Notwendigkeit und Zweckmäßigkeit (§ 21 Abs 1 Satz 1 bleibt unberührt) selbst.
+* @nicht-modelliert 10002143/p21/abs1/satz1: Vorbehalt; der Satz lässt die richterliche Prüfung der Notwendigkeit und
+  Zweckmäßigkeit bestehen, ohne selbst eine Voraussetzung oder Folge zu nennen.
 * @nicht-modelliert 10002143/p24@NOR40233246/abs1/satz1: Verordnungsermächtigung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -100,10 +107,11 @@ inductive Verguetung where
   deriving DecidableEq, Repr
 
 /-- § 16 Satz 1: Auslagen samt Umsatzsteuer werden gesondert vergütet, soweit § 23 nichts anderes bestimmt: die Inlandspostgebühren
-    sind bei Leistungen mit Einheitssatz darin enthalten (§ 23 Abs 1).
+    sind im Einheitssatz enthalten (§ 23 Abs 1). `einheitssatzVerrechnet`: Der Einheitssatz wird verrechnet; verrechnet der Anwalt
+    gegenüber der eigenen Partei die Nebenleistungen einzeln (§ 23 Abs 2), sind die Postgebühren gesondert.
 @key 10002143/p16/t1/satz1 -/
-def auslage (art : Auslage) (einheitssatzGebuehrt : Bool) : Verguetung :=
-  if art == .postgebuehrenInland && einheitssatzGebuehrt then .imEinheitssatz else .gesondert
+def auslage (art : Auslage) (einheitssatzVerrechnet : Bool) : Verguetung :=
+  if art == .postgebuehrenInland && einheitssatzVerrechnet then .imEinheitssatz else .gesondert
 
 /-- § 16 Satz 2: Zusätzliche Auslagen für den Einvernehmensrechtsanwalt nach § 5 Abs 1 EIRAG, höchstens 25 vH der Verdienstsumme samt
     Einheitssatz (Reisekosten, Zeitversäumnis und sonstige Auslagen zählen nicht).
@@ -160,9 +168,8 @@ inductive Bestimmung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1: Übersteigt die Leistung nach Umfang oder Art den Durchschnitt erheblich, ist sie unabhängig vom Tarif angemessen
-    festzusetzen. Die richterliche Prüfung der Notwendigkeit und Zweckmäßigkeit bleibt unberührt.
-@key 10002143/p21/abs1/satz1
+/-- § 21 Abs 1 Satz 2: Übersteigt die Leistung nach Umfang oder Art den Durchschnitt erheblich, ist sie unabhängig vom Tarif
+    angemessen festzusetzen.
 @key 10002143/p21/abs1/satz2 -/
 def bestimmung21 (erheblichUeberDurchschnitt : Wertung) : Bestimmung :=
   match erheblichUeberDurchschnitt with
@@ -177,10 +184,18 @@ def untergrenze21 (ansatz verlangt : Nat) : Nat := min ansatz verlangt
 
 /-! ## § 24: Normalkostentarif -/
 
+/-- Das Verfahren, in dem ein Antrag gestellt wird. -/
+inductive NktVerfahren where
+  | zivilprozess
+  | exekutionsverfahren
+  /-- Etwa Außerstreit-, Straf- oder Verwaltungsverfahren. -/
+  | anderes
+  deriving DecidableEq, Repr
+
 inductive NktFall where
   | versaeumungsurteil
   | offenbarungseid
-  | antragOhneMuendlicheVerhandlung (rechtsmittel : Bool)
+  | antragOhneMuendlicheVerhandlung (verfahren : NktVerfahren) (rechtsmittel : Bool)
   | sonstiges
   deriving DecidableEq, Repr
 
@@ -189,15 +204,17 @@ inductive Nkt where
   | ausgeschlossen
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 1: Auf diese Fälle darf sich der Normalkostentarif ‚nur erstrecken‘. Die lit b (Offenbarungseid) gehörte bis 30. Juni
-    2021 dazu. Ob eine Verordnung ihn für den Fall tatsächlich vorsieht, ist nicht modelliert.
+/-- § 24 Abs 1: Auf diese Fälle darf sich der Normalkostentarif ‚nur erstrecken‘. Anträge nach lit c zählen nur ‚im Zivilprozeß und
+    im Exekutionsverfahren‘; wegen ‚nur‘ sind Anträge in anderen Verfahren ausgeschlossen. Die lit b (Offenbarungseid) gehörte bis
+    30. Juni 2021 dazu. Ob eine Verordnung ihn für den Fall tatsächlich vorsieht, ist nicht modelliert.
 @key 10002143/p24@NOR40233246/abs1/satz2
 @key 10002143/p24@NOR40233246/abs1/lita
 @key 10002143/p24@NOR40233246/abs1/litc -/
 def normalkostentarif (leistung : Datum) : NktFall → Nkt
   | .versaeumungsurteil => .imErmaechtigungsrahmen
   | .offenbarungseid => if Datum.le leistung ⟨2021, 6, 30⟩ then .imErmaechtigungsrahmen else .ausgeschlossen
-  | .antragOhneMuendlicheVerhandlung rechtsmittel => if rechtsmittel then .ausgeschlossen else .imErmaechtigungsrahmen
+  | .antragOhneMuendlicheVerhandlung verfahren rechtsmittel =>
+    if rechtsmittel || verfahren == .anderes then .ausgeschlossen else .imErmaechtigungsrahmen
   | .sonstiges => .ausgeschlossen
 
 inductive Verzeichnisart where
@@ -245,8 +262,11 @@ theorem ratg24_normalkostentarif :
     normalkostentarif ⟨2026, 1, 1⟩ .versaeumungsurteil = .imErmaechtigungsrahmen ∧
       normalkostentarif ⟨2021, 6, 30⟩ .offenbarungseid = .imErmaechtigungsrahmen ∧
       normalkostentarif ⟨2021, 7, 1⟩ .offenbarungseid = .ausgeschlossen ∧
-      normalkostentarif ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung false) = .imErmaechtigungsrahmen ∧
-      normalkostentarif ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung true) = .ausgeschlossen ∧
+      normalkostentarif ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung .zivilprozess false) = .imErmaechtigungsrahmen ∧
+      normalkostentarif ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung .exekutionsverfahren false) = .imErmaechtigungsrahmen ∧
+      normalkostentarif ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung .anderes false) = .ausgeschlossen ∧
+      normalkostentarif ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung .zivilprozess true) = .ausgeschlossen ∧
+      verzeichnisarten ⟨2026, 1, 1⟩ (.antragOhneMuendlicheVerhandlung .anderes false) = [.einzeln] ∧
       verzeichnisarten ⟨2026, 1, 1⟩ .versaeumungsurteil = [.einzeln, .nachNormalkostentarif] ∧
       verzeichnisarten ⟨2026, 1, 1⟩ .sonstiges = [.einzeln] := by decide
 

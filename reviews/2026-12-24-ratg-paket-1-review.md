@@ -129,3 +129,37 @@ Nichts gebaut: Kein Satz ist von mir elaboriert, die Beispiele sind von Hand ger
 12. K4: Fragen 2 und 3 etwas zu sicher.
 13. K4: Spannung §§ 4/14 lässt den tragenden Halbsatz weg.
 14. K4: Umkehrschluss im Befund zu § 2; kein Verweis auf `RAO/Honorar`.
+
+## Erledigung
+
+Alle 14 Befunde wurden am Normtext und an den Rechtssätzen geprüft; alle tragen.
+
+1. § 13 lit c: Ohne Kapital zählt der Wert nach lit a als Vergleichsbetrag. Der Vergleichszeitpunkt ist aus dem Wortlaut nicht zu
+   entnehmen: Lesarten zu Beginn und später, Antwort nur bei gleichem Ergebnis (`ratg13_drittschuldner_ohne_kapital`,
+   `ratg13_drittschuldner_zeitpunkt`).
+2. § 24 lit c: Verfahrensart als Eingabe (`NktVerfahren`). Für andere Verfahren ‚ausgeschlossen‘ statt ‚nicht geregelt‘, weil der
+   Text „nur“ sagt. Das Sicherungsverfahren ist keine eigene Eingabe, die Frage steht in den Annahmen.
+3. `entgelt` folgt `anwendung`: neuer Ausgang `Entgelt.nichtNachTarif`, emeritiert offen (`ratg1_eigene_sache`).
+4. § 11 2005 bis 2007: Die Aufhebung gilt auch beim Kostenrekurs (`ratg11_aufhebung`).
+5. § 21 Abs 1 Satz 1: `@nicht-modelliert` mit Grund.
+6. § 23: `NOR40058257` gegen `NOR40095125` gelesen (nur die Bezeichnung der Tarifposten in Abs 5 und Striche verschieden);
+   gerechnet ab 1. Jänner 2005. Eine Übergangsregel der ZVN 2004 ist nicht gelesen (Annahme im Kopf).
+7. Frage auf ‚Antrag beim Bezirksgericht‘ umgestellt, Ausschluss des Kostenersatzes für das minderjährige Kind an
+   `kostenersatz101` angeschlossen; Vertretung ohne Anwalt nach § 101 Abs 1 AußStrG.
+8. RW0000479 aufgenommen und als Gegenansicht geführt; RS0130169 und RW0000464 als übereinstimmend.
+9. RS0127199 als Sozialrechtssache eingeordnet.
+10. RS0036027: kein Übergangsrecht.
+11. RW0000385 und RW0000309 aufgenommen; für den Einspruch ist die Ausnahme weiter nicht belegt.
+12. Fragen 2 und 3 abgeschwächt (‚höchstens‘, ‚nach dem Tarif‘).
+13. Spannung §§ 4/14 mit dem Vorbehalt des § 4 zitiert.
+14. Befund zu § 2 ohne Umkehrschluss; Verweis auf `RAO/Honorar`, KSchG nicht geprüft.
+
+Dazu aus dem Wortvergleich: Parameter von `auslage` heißt `einheitssatzVerrechnet`; in der Spannung zu Firmenbuchauszug und
+Halterauskunft steht, dass der Volltext den Einheitssatz nicht nennt; bei § 9 Abs 3 ist das Argument für ‚unter einem Jahr‘
+ergänzt, das Ergebnis bleibt offen.
+
+**Mutation** (`-j 1`, nur `wert13`, `drittschuldnerLesart`, `wertLitA`, `normalkostentarif`, `auslage`, `entgelt`, `grundlage11`,
+`vervielfachung`): 139 Mutanten, 121 gültig, 121 getötet, 0 überlebt, 18 ungültig. Bei `entgelt` sind 6 von 8 ungültig, die
+beiden gültigen sind getötet.
+
+**Offen:** Kein Gate und kein Vollbau (Auftrag).

@@ -8,6 +8,10 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, RATG (Gesetzesn
 
 Ältere Fassungen, nur zum Vergleich zitiert: § 23 (`NOR40095125`).
 
+Mit gerechnet wird auch die Fassung 2005 bis 2007, § 23 (`NOR40058257`): Sie stimmt mit der von 2008 bis 2016 Wort für Wort
+überein, nur Abs 5 bezeichnet die Tarifposten anders (‚Tarifpost 3 Abschnitt A Z. II‘ usw.); sie
+wird deshalb ebenso gerechnet.
+
 Zitate:
 * **§ 22 RATG:**
   * § 22: „Im zivilgerichtlichen Verfahren und im Exekutions(Sicherungs)verfahren werden Schriftsätze nur dann abgesondert entlohnt, wenn sie mit anderen Schriftsätzen nicht verbunden werden können oder das Gericht ihre abgesonderte Anbringung als notwendig oder als zweckmäßig erkennt.“
@@ -34,6 +38,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS Justiz), mit Text, je Paragraph die ersten 30 Treffer: § 22 (4 Treffer), § 23 (62 Treffer, alle abgerufen). VwGH und VfGH: nicht abgefragt.
 
 * **RS0072316** (`ECLI:AT:OGH0002:1991:RS0072316`, 10ObS169/91; 10ObS234/91; 10ObS170/95; 10ObS97/22w; 2022-11-22): »Bei einer Klage in einer Sozialrechtssache nach § 65 Abs 1 Z 1 und 2 ASGG handelt es sich nicht um einen Fall des § 23 Abs 6 RATG idF Art XII Z 1 ZVN 1983, BGBl 1983/135, sodaß der Einheitssatz nicht doppelt zuzusprechen ist.« Trägt die Ausnahme für Sozialrechtssachen (zur Fassung der ZVN 1983; 10ObS97/22w, 2022, führt ihn fort).
+* **RW0000385** (`ECLI:AT:OLG0009:2006:RW0000385`, 8Rs185/06v; 2006-12-18): »Durch die Neufassung der Bestimmung des § 23 Abs 6 RATG durch Art XII BGBl I Nr 128/2004 (Zivilverfahrens-Novelle 2004) ist in Sozialrechtsstreitigkeiten - wie bereits bisher- weder für die Klage noch für die Beantwortung der Klage der auf diese Leistung entfallende Teil des Einheitssatzes doppelt zuzusprechen.« Trägt die Ausnahme auch für die Klagebeantwortung und für die Fassung seit 2005.
+* **RW0000309** (`ECLI:AT:OLG0009:1999:RW0000309`, 7Ra388/98z; 1999-03-24): »Der vierfache Einheitssatz für die Berufung oder Berufungsbeantwortung steht nur dann zu, wenn tatsächlich eine Berufungsverhandlung stattfindet und diese von einem Rechtsanwalt außerhalb seines Kanzleisitzes verrichtet wird; dies unter der sonstigen Bedingung, daß im Berufungsverfahren keine Beweise aufgenommen oder keine sonstigen Ergänzungen des Verfahrens vorgenommen wurden.« Trägt ‚vierfach nur mit auswärtiger Berufungsverhandlung‘ (1999, Fassung vor 2005).
 * **RS0120431** (`ECLI:AT:OGH0002:2005:RS0120431`, 3Ob127/05f; 6Ob131/05s; 6Ob294/05m; 8Ob136/05s; 2Ob295/05d; 1Ob69/06p; 2Ob211/05a; 2Ob124/05g; 2Ob268/06k; 2Ob135/07b; 4Ob136/08s; 7Ob201/08x; 8Ob80/13t; 6Ob76/19y; 7Ob126/23i; 6Ob178/24f; 2Ob104/25w; 5Ob196/25x; 2026-04-14): »§ 23 RATG gilt auch nach der Einfügung des § 1333 Abs 3 ABGB als speziellere Norm für rechtsanwaltliche Leistungen. Mit letzterer Bestimmung wurde daher keine selbständige Anspruchsgrundlage betreffend den Ersatz anwaltlicher Kosten für außergerichtliche Betreibungs- und Einbringungsmaßnahmen geschaffen. Solange solche Kosten in Akzessorietät zum Hauptanspruch stehen, sind sie durch Rechtsanwälte weiterhin als vorprozessuale Kosten im Kostenverzeichnis geltend zu machen, sodass ihrer klageweisen Geltendmachung die Unzulässigkeit des Rechtswegs entgegensteht. Eine Wahlmöglichkeit für deren Geltendmachung besteht nicht, weil insoweit die öffentlich-rechtlichen prozessualen Kostenersatzregeln vorrangig sind.« Vorprozessuale Kosten: nicht modelliert.
 * **RS0135508** (`ECLI:AT:OGH0002:2025:RS0135508`, 20Ds8/24t; 2025-08-13): »Aus § 11 AHK iVm § 23 Abs 1 und 2 RATG folgt, dass in Verfahrenshilfesachen eine Abrechnung nach Einheitssatz zulässig, jedoch nicht zwingend ist. Dem Rechtsanwalt kommt insoweit ein Wahlrecht zu.« Zum Einheitssatz: nicht gesondert modelliert.
 * **RS0072322** (`ECLI:AT:OGH0002:1976:RS0072322`, 2Ob504/76; 1Ob510/89; 3Ob555/89; 7Ob250/05y; 7Ob164/18w; 2019-01-30): »Wird von dem Rechtsanwalt oder Notar sowohl der Einheitssatz verrechnet als auch eine Entlohnung der einzelnen Nebenleistungen verlangt, dann ist die Gebühr nach dem für den Rechtsanwalt oder Notar günstigeren Ergebnis zu bestimmen.« Günstigeres zwischen Einheitssatz und Einzelverrechnung (Abs 2).
@@ -51,22 +57,27 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 
 **Rechtsprechung:** OGH **RS0072316** (10ObS169/91 bis 10ObS97/22w): »Bei einer Klage in einer Sozialrechtssache nach § 65 Abs 1 Z 1 und 2 ASGG handelt es sich nicht um einen Fall des § 23 Abs 6 RATG«.
 
-**Modell:** folgt dem OGH; die Eingabe ‚Sozialrechtssache‘ meint eine Klage nach § 65 Abs 1 Z 1 oder 2 ASGG (`ratg23_klage`).
+**Modell:** folgt dem OGH und, für die Klagebeantwortung, **RW0000385**; die Eingabe ‚Sozialrechtssache‘ meint eine Klage nach § 65
+Abs 1 Z 1 oder 2 ASGG (`ratg23_klage`). Für den Einspruch ist die Ausnahme nicht belegt.
 
 ## Befunde
 
-* Der Einheitssatz sinkt von 60 auf 50 vH ab einem Streitwert über 10 170 Euro (`ratg23_grenze`).
-* Bei höchstens 360 Euro im Mahnverfahren wird die Klage erst mit Einspruch doppelt entlohnt (`ratg23_klage`).
-* **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 23 Abs 9 sagt, mit der Vervielfachung seien ‚alle mit der Verrichtung der Berufungsverhandlung verbundenen Leistungen abgegolten‘; ob das auch gilt, wenn die Verhandlung nicht die Voraussetzungen des Abs 5 erfüllt, bleibt offen.
+* **Befund:** Über 10 170 Euro Streitwert sinkt der Einheitssatz von 60 auf 50 vH (`ratg23_grenze`).
+* **Befund:** Bei höchstens 360 Euro im Mahnverfahren wird die Klage erst mit Einspruch doppelt entlohnt (`ratg23_klage`).
+* **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+  * § 23 Abs 9 sagt, mit der Vervielfachung seien ‚alle mit der Verrichtung der Berufungsverhandlung verbundenen Leistungen
+    abgegolten‘; ob das auch gilt, wenn die Verhandlung nicht die Voraussetzungen des Abs 5 erfüllt, bleibt offen
+    (`ratg23_berufung`).
 
 ## Annahmen
 
 * Die Vervielfachung wird nur für den Einheitssatzteil der genannten Leistung gerechnet; Verdienst und Streitwert sind Eingaben.
 * Ob Abs 7 nur bei ‚Geldbetrag‘ greift, folgt der Eingabe ‚Geldklage‘.
+* Welche Fassung gilt, bestimmt der Tag der Leistung; eine Übergangsregel der Zivilverfahrens-Novelle 2004 ist nicht gelesen.
 
 ## Nicht modelliert
 
-* Die Fassungen vor 2008 (§ 23); die Fassung 2005 bis 2007 ist nicht gelesen.
+* Die Fassungen des § 23 vor 2005.
 * Die Verrechnung einzelner Nebenleistungen nach Abs 2 (Tarif, Paket 2).
 
 Keine Rechtsauskunft. Siehe README.
@@ -215,7 +226,7 @@ inductive Faktor where
   | vorDerFassung
   deriving DecidableEq, Repr
 
-/-- Die Vervielfachung nach § 23 Abs 5 bis 10. Vor dem 1. Jänner 2008 ist nicht gerechnet; die Befundaufnahme nach TP 3A III
+/-- Die Vervielfachung nach § 23 Abs 5 bis 10. Vor dem 1. Jänner 2005 ist nicht gerechnet; die Befundaufnahme nach TP 3A III
     zählt in Abs 5 erst seit 1. Jänner 2017. Für die Berufungsverhandlung selbst bleibt es offen, ob sie auch dann mit der Berufung
     abgegolten ist, wenn sie die Voraussetzungen des Abs 5 nicht erfüllt (‚damit sind auch alle mit der Verrichtung der
     Berufungsverhandlung verbundenen Leistungen abgegolten‘).
@@ -227,7 +238,7 @@ inductive Faktor where
 @key 10002143/p23@NOR40190342/abs9
 @key 10002143/p23@NOR40190342/abs10 -/
 def vervielfachung (leistung : Datum) (art : Leistungsart) (v : Verfahren) (a : Auswaerts) : Faktor :=
-  if Datum.lt leistung ⟨2008, 1, 1⟩ then .vorDerFassung
+  if Datum.lt leistung ⟨2005, 1, 1⟩ then .vorDerFassung
   else
     match art with
     | .verhandlungNachAbs5 => .mal (if auswaertsBedingung a then 2 else 1)
@@ -293,8 +304,9 @@ theorem ratg23_klage :
       vervielfachung t .einspruch mahn hier = .mal 2 ∧
       vervielfachung t .klagebeantwortung { mahn with sozialrechtssache := true } hier = .mal 1 ∧
       vervielfachung t .exekutionsantragOderTP3AIZ2 mahn hier = .mal 2 ∧ vervielfachung t .sonstigeHauptleistung mahn hier = .mal 1 ∧
-      vervielfachung ⟨2007, 12, 31⟩ (.klage true) mahn hier = .vorDerFassung ∧
-      vervielfachung ⟨2008, 1, 1⟩ (.klage true) mahn hier = .mal 2 := by decide
+      vervielfachung ⟨2004, 12, 31⟩ (.klage true) mahn hier = .vorDerFassung ∧
+      vervielfachung ⟨2005, 1, 1⟩ (.klage true) mahn hier = .mal 2 ∧
+      vervielfachung ⟨2007, 12, 31⟩ .klagebeantwortung mahn hier = .mal 2 := by decide
 
 /-- § 23 Abs 9 und 10: Berufung ohne Beweisaufnahme dreifach, mit Berufungsverhandlung nach Abs 5 vierfach, die Verhandlung damit
     abgegolten; bei einer anderen Verhandlung offen; in Bagatellsachen (§ 501 Abs 1 ZPO) und mit Beweisaufnahme einfach. -/

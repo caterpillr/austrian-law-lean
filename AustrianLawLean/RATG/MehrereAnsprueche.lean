@@ -59,12 +59,18 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 
 ## Befunde
 
-* Anders als § 55 JN rechnet § 12 Abs 1 auch Ansprüche ohne Zusammenhang zusammen (`ratg12_anders_als_jn55`).
-* Die Untergrenze bei Einschränkung ist der halbe ursprüngliche Wert (`ratg12_nebengebuehren`).
+* **Befund:** Wer zwei Forderungen ohne Zusammenhang in eine Klage packt, zahlt den Anwalt nach der Summe, obwohl die
+  Zuständigkeit nach der JN jede für sich zählt (`ratg12_anders_als_jn55`).
+* **Befund:** Schränkt jemand die Klage auf Nebengebühren ein, gilt ein Mindestwert, aber nie mehr als die Hälfte des bisherigen
+  Werts (`ratg12_nebengebuehren`).
+* **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+  * § 13 Abs 1 lit c sagt nicht, ob beim Vergleich der Anspruch mit oder ohne Nebengebühren zählt (`ratg13_drittschuldner`).
+  * § 13 Abs 1 lit c sagt nicht, ob zu Beginn oder später verglichen wird (`ratg13_drittschuldner_zeitpunkt`).
 
 ## Annahmen
 
-* Beim Drittschuldner (§ 13 Abs 1 lit c) ist unklar, ob ‚der Anspruch‘ Kapital allein meint; wo die Lesarten auseinandergehen, gibt es keine Antwort.
+* Beim Drittschuldner (§ 13 Abs 1 lit c) zählen ‚zu Beginn‘ und ‚später‘ jeweils für die gepfändete Forderung und den Anspruch
+  zugleich; der Wert nach lit a ist stets der zu Beginn.
 * Die Beträge sind Cent; bei ungerader Zahl wird die Hälfte abgerundet (im Gesetz nicht geregelt).
 
 ## Nicht modelliert
@@ -75,7 +81,7 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 13 RATG, OGH RS0072286, RW0001065 | `ratg12_zusammenrechnung`, `ratg12_anders_als_jn55`, `ratg12_nebengebuehren`, `ratg13_drittschuldner`
+-- Modultabelle: §§ 12, 13 RATG, OGH RS0072286, RW0001065 | `ratg12_zusammenrechnung`, `ratg12_anders_als_jn55`, `ratg12_nebengebuehren`, `ratg13_drittschuldner`, `ratg13_drittschuldner_ohne_kapital`
 
 namespace AustrianLawLean.RATG.MehrereAnsprueche
 
@@ -190,9 +196,15 @@ structure Exekutionswerte where
 private def wertLitA (w : Exekutionswerte) : Nat :=
   if w.anspruchKapital = 0 then w.anspruchNebengebuehren else w.anspruchKapital
 
-/-- § 13 Abs 1: je Beteiligtem. `bei` sind die Werte zu Beginn, `jetzt` die späteren; für den betreibenden Gläubiger ändert sich die
-    Bemessungsgrundlage während des Verfahrens nicht. Beim Drittschuldner ist unklar, ob mit dem Anspruch Kapital allein oder samt
-    Nebengebühren verglichen wird: Wo die Lesarten auseinandergehen, `none`. Andere Beteiligte: `none` (nicht geregelt).
+/-- § 13 Abs 1 lit c, eine Lesart: gepfändete Forderung gegen den Anspruch `anspruch`; ist sie nicht niedriger, der Wert nach lit a,
+    der sich während des Verfahrens nicht ändert. -/
+private def drittschuldnerLesart (beginn zu : Exekutionswerte) (anspruch : Nat) : Nat :=
+  if zu.gepfaendeteForderung < anspruch then zu.gepfaendeteForderung else wertLitA beginn
+
+/-- § 13 Abs 1: je Beteiligtem. `beginn` sind die Werte zu Beginn, `jetzt` die späteren; für den betreibenden Gläubiger ändert sich die
+    Bemessungsgrundlage während des Verfahrens nicht. Beim Drittschuldner sagt der Text weder, ob mit dem Anspruch Kapital allein oder
+    samt Nebengebühren verglichen wird (besteht der Anspruch nur aus Kosten oder Nebengebühren, sind das dieselben Beträge), noch ob zu
+    Beginn oder später: Wo die Lesarten auseinandergehen, `none`. Andere Beteiligte: `none` (nicht geregelt).
 @key 10002143/p13/abs1/satz1
 @key 10002143/p13/abs1/lita
 @key 10002143/p13/abs1/litb
@@ -203,11 +215,11 @@ def wert13 (rolle : Rolle) (beginn jetzt : Exekutionswerte) : Option Nat :=
   | .betreibender => some (wertLitA beginn)
   | .verpflichteter => some jetzt.betroffenDurchAntragDesVerpflichteten
   | .drittschuldner =>
-    let nurKapital := if jetzt.gepfaendeteForderung < jetzt.anspruchKapital then jetzt.gepfaendeteForderung else wertLitA beginn
-    let mitNeben :=
-      if jetzt.gepfaendeteForderung < jetzt.anspruchKapital + jetzt.anspruchNebengebuehren then jetzt.gepfaendeteForderung
-      else wertLitA beginn
-    if nurKapital = mitNeben then some nurKapital else none
+    let amAnfang := drittschuldnerLesart beginn beginn (wertLitA beginn)
+    let amAnfangMitNeben := drittschuldnerLesart beginn beginn (beginn.anspruchKapital + beginn.anspruchNebengebuehren)
+    let spaeter := drittschuldnerLesart beginn jetzt (wertLitA jetzt)
+    let spaeterMitNeben := drittschuldnerLesart beginn jetzt (jetzt.anspruchKapital + jetzt.anspruchNebengebuehren)
+    if amAnfang = amAnfangMitNeben ∧ amAnfang = spaeter ∧ amAnfang = spaeterMitNeben then some amAnfang else none
   | .bieterOderErsteher => some jetzt.meistbot
   | .sonstige => none
 
@@ -276,6 +288,21 @@ theorem ratg13_rollen :
 theorem ratg13_nebengebuehren_allein :
     wert13 .betreibender ⟨0, 100000, 0, 0, 0⟩ ⟨0, 100000, 0, 0, 0⟩ = some 100000 ∧
       wert13 .betreibender ⟨1000000, 100000, 0, 0, 0⟩ ⟨1000000, 100000, 0, 0, 0⟩ = some 1000000 := by decide
+
+/-- § 13 Abs 1 lit c ohne Kapital: Der Anspruch ist dann der Betrag der Kosten und Nebengebühren. -/
+theorem ratg13_drittschuldner_ohne_kapital :
+    wert13 .drittschuldner ⟨0, 100000, 0, 50000, 0⟩ ⟨0, 100000, 0, 50000, 0⟩ = some 50000 ∧
+      wert13 .drittschuldner ⟨0, 100000, 0, 100000, 0⟩ ⟨0, 100000, 0, 100000, 0⟩ = some 100000 ∧
+      wert13 .drittschuldner ⟨0, 100000, 0, 150000, 0⟩ ⟨0, 100000, 0, 150000, 0⟩ = some 100000 := by decide
+
+/-- § 13 Abs 1 lit c bei Änderungen: Kommen die Werte zu Beginn und später zum selben Ergebnis, gilt es, sonst gibt es keine
+    Antwort; der Wert nach lit a bleibt der zu Beginn. -/
+theorem ratg13_drittschuldner_zeitpunkt :
+    wert13 .drittschuldner ⟨1000000, 0, 0, 2000000, 0⟩ ⟨500000, 0, 0, 2000000, 0⟩ = some 1000000 ∧
+      wert13 .drittschuldner ⟨1000000, 0, 0, 600000, 0⟩ ⟨500000, 0, 0, 600000, 0⟩ = none ∧
+      wert13 .drittschuldner ⟨1000000, 0, 0, 2000000, 0⟩ ⟨1000000, 0, 0, 600000, 0⟩ = none ∧
+      wert13 .drittschuldner ⟨1000000, 0, 0, 300000, 0⟩ ⟨500000, 0, 0, 300000, 0⟩ = some 300000 ∧
+      wert13 .drittschuldner ⟨1000000, 100000, 0, 1050000, 0⟩ ⟨1100000, 0, 0, 1050000, 0⟩ = none := by decide
 
 /-- § 13 Abs 1 lit c: Liegt die gepfändete Forderung zwischen Kapital und Kapital samt Nebengebühren, gehen die Lesarten
     auseinander; bei höherer Forderung zählt der Wert nach lit a. -/

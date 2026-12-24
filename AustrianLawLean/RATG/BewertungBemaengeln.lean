@@ -37,8 +37,9 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 * **RS0046539** (`ECLI:AT:OGH0002:1961:RS0046539`, 5Ob300/61; 7Ob94/64; 6Ob133/64; 5Ob255/66; 5Ob278/66 (5Ob279/66); 6Ob718/81; 6Ob658/82; 3Ob14/83; 1983-02-16): »Kein Beschwerderecht der Parteien gegen den Beschluß, womit ihr Antrag auf Herabsetzung des Streitwertes abgewiesen wurde.« Zum Ausschluss des Rechtsmittels nach § 7: passt zu `anfechtung`.
 * **RS0044083** (`ECLI:AT:OGH0002:1987:RS0044083`, 6Ob539/87; 1987-03-26): »Die Regelung nach dem letzten Halbsatz des § 197 Abs 6 AktG schließt zwar als Sonderbestimmung die Anwendung des Rekursausschlusses nach § 7 letzter Satz RATG aus, nicht aber die Anwendung des § 528 ZPO über die Anfechtung von zweitinstanzlichen Beschlüssen.« Ausnahme beim Antrag nach § 197 Abs 6 AktG: nicht modelliert.
 * **RS0111573** (`ECLI:AT:OGH0002:1999:RS0111573`, 2Ob8/99m; 1Ob149/14i; 2014-09-18): »Eine gemäß § 7 RATG erfolgte Festsetzung des Streitwertes hat für die Zuständigkeit und Besetzung der Gerichte, die Anwaltspflicht und die Rechtsmittelzulässigkeit keine Auswirkungen.« Kein Einfluss auf Zuständigkeit und Rechtsmittelzulässigkeit: nicht modelliert.
-* **RS0130169** (`ECLI:AT:OGH0002:2015:RS0130169`, 1Ob76/15f; 2015-05-21): »Wird ein Teilbegehren gemäß § 7 Abs 2 RATG abweichend von der Angabe des Klägers bewertet, ist bei einer Kostenentscheidung nach § 43 Abs 1 ZPO für die Ermittlung der Erfolgsquote von der gerichtlichen Bewertung auszugehen. Dies gilt auch für den Ersatz der Gerichtsgebühren, die gemäß § 18 Abs 2 Z 1 GGG ebenfalls auf der geänderten Bemessungsgrundlage anfallen.« Zur Kostenquote nach § 43 ZPO; nicht modelliert, gegen RW0000464 nicht einheitlich.
-* **RW0000464** (`ECLI:AT:OLG0009:2009:RW0000464`, 16R166/09p; 2009-10-13): »Bei einer Herabsetzung des Streitwertes durch das Gericht gemäß § 7 RATG wirkt sich diese nicht nur auf die Kostenbemessungsgrundlage, sondern auch auf die Berechnung der Obsiegensquote nach § 43 Abs 1 ZPO aus.« Andere Ansicht zur Kostenquote; nicht modelliert.
+* **RS0130169** (`ECLI:AT:OGH0002:2015:RS0130169`, 1Ob76/15f; 2015-05-21): »Wird ein Teilbegehren gemäß § 7 Abs 2 RATG abweichend von der Angabe des Klägers bewertet, ist bei einer Kostenentscheidung nach § 43 Abs 1 ZPO für die Ermittlung der Erfolgsquote von der gerichtlichen Bewertung auszugehen. Dies gilt auch für den Ersatz der Gerichtsgebühren, die gemäß § 18 Abs 2 Z 1 GGG ebenfalls auf der geänderten Bemessungsgrundlage anfallen.« Zur Kostenquote nach § 43 ZPO, wie RW0000464: Die gerichtliche Bewertung zählt; nicht modelliert.
+* **RW0000464** (`ECLI:AT:OLG0009:2009:RW0000464`, 16R166/09p; 2009-10-13): »Bei einer Herabsetzung des Streitwertes durch das Gericht gemäß § 7 RATG wirkt sich diese nicht nur auf die Kostenbemessungsgrundlage, sondern auch auf die Berechnung der Obsiegensquote nach § 43 Abs 1 ZPO aus.« Ebenso wie RS0130169 (OLG Wien 2009); nicht modelliert.
+* **RW0000479** (`ECLI:AT:OLG0009:2010:RW0000479`, 12R93/10z; 2010-06-25): »Die Streitwertbemängelung nach § 7 RATG hat keine Auswirkungen auf die Berechnung der Obsiegensquote nach § 43 Abs 1 ZPO (Ablehung von RIS-Justiz RW0000464)« Gegenansicht des OLG Wien; der OGH hat 2015 in RS0130169 gegenteilig entschieden; nicht modelliert.
 * **RS0128579** (`ECLI:AT:OGH0002:2012:RS0128579`, 7Ob143/12y; 1Ob111/14a; 2014-09-18): »Die anwaltlich vertretene Partei, die ein Außerstreitverfahren einleitet, hat gemäß § 4 RATG im Antrag die Bewertung des Verfahrensgegenstandes vorzunehmen. Wählt die Partei durch Unterlassung der Bewertung im Antrag den Zweifelsstreitwert, so ist sie an diesen gebunden, und zwar solange, bis es über eine abweichende Bewertung einer anderen Partei zu einer einvernehmlichen oder vom Gericht nach § 7 RATG erfolgten Festsetzung der Bemessungsgrundlage kommt. Im außerstreitigen Zweiparteienverfahren, in dem die Parteien von Beginn an anwaltlich vertreten sind, ist aufgrund der vergleichbaren Interessenlagen von der für das streitige Verfahren geltenden Regelung hinsichtlich des Zeitpunkts der abweichenden Bewertung (§ 7 Abs 1 RATG) auszugehen.« Zeitgrenze im außerstreitigen Zweiparteienverfahren (`ausserstreitWerte`).
 
 ## Spannungen
@@ -47,9 +48,10 @@ Keine in diesem Modul.
 
 ## Befunde
 
-* Der Beschluss über die Bewertung ist nicht anfechtbar (`ratg7_unanfechtbar`).
-* Das Gericht bewertet nur im Rahmen der behaupteten Beträge (`ratg7_gericht_im_rahmen`).
-* Bei der Verbandsklage wird auch ein Schriftsatz, der daneben Individualansprüche betrifft, auf der Basis des Zwischenfeststellungsantrags entlohnt (`ratg7a_basis`).
+* **Befund:** Streiten die Parteien über den Wert, setzt ihn das Gericht nur innerhalb der behaupteten Beträge fest, und dagegen
+  gibt es kein Rechtsmittel (`ratg7_gericht_im_rahmen`, `ratg7_unanfechtbar`).
+* **Befund:** Bei der Verbandsklage wird auch ein Schriftsatz, der daneben eigene Ansprüche betrifft, nach dem Wert des
+  Zwischenfeststellungsantrags entlohnt (`ratg7a_basis`).
 
 ## Annahmen
 

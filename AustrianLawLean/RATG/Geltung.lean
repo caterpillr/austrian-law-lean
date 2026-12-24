@@ -42,7 +42,7 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 * **RS0129371** (`ECLI:AT:OGH0002:2014:RS0129371`, 7Ob233/13k; 2014-02-26): »Bei § 2 Abs 2 RATG kommt es nicht nur darauf an, wie viele Stunden der Rechtsanwalt aufwendete, sondern darauf, ob dieser Aufwand zur zweckentsprechenden Rechtsverfolgung notwendig und angemessen war.« Wertung für den höheren Anspruch (§ 2 Abs 2): notwendig und angemessen.
 * **RS0043700** (`ECLI:AT:OGH0002:1971:RS0043700`, 1Ob296/71; 1Ob608/92; 1992-11-11): »Ob ein Mehranspruch eines Rechtsanwaltes gegenüber seinem Klienten durch besondere Umstände oder durch besondere Inanspruchnahme seitens des Klienten gerechtfertigt ist, ist keine auf Grund eines Sachverständigengutachtens zu beurteilende Tatsachenfrage, sondern eine auf Grund der Feststellungen zu beurteilende Rechtsfrage, die auch noch vom OGH überprüft werden kann.« Die Notwendigkeit und Angemessenheit ist Rechtsfrage; im Modell eine Wertung.
 * **RS0121614** (`ECLI:AT:OGH0002:2006:RS0121614`, 16Bkd3/06; 16Bkd4/07; 10Bkd3/08; 2009-05-18) (Rechtssatz enthält Anführungszeichen, Wortlaut im RIS). Vereinbarungen nach oben und unten sind möglich (mit Aufklärungspflicht; diese ist nicht modelliert).
-* **RS0036027** (`ECLI:AT:OGH0002:1951:RS0036027`, 1Ob796/51; 1951-11-21): »Im Rechtsmittelverfahren kann ein Pauschalbetrag für Kosten nicht begehrt werden.« Übergang: Leistungen vor dem 1. Juli 1969; die Folgen für alte Leistungen sind nicht modelliert.
+* **RS0036027** (`ECLI:AT:OGH0002:1951:RS0036027`, 1Ob796/51; 1951-11-21): »Im Rechtsmittelverfahren kann ein Pauschalbetrag für Kosten nicht begehrt werden.« Betrifft das Begehren eines Pauschalbetrags, nicht den Übergang nach § 26; nicht modelliert.
 
 ## Spannungen
 
@@ -58,12 +58,15 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 ## Befunde
 
 * Der Tarif gilt nach § 1 Abs 1 nur für die dort genannten Verfahren; die Antwort ‚nicht in § 1‘ sagt nicht, dass dort nichts geschuldet wird.
-* Die Vereinbarung wirkt nur zwischen Anwalt und Partei (`ratg1_vereinbarung_trifft_gegner_nicht`).
-* § 2 Abs 2 gibt den höheren Anspruch nur gegen die eigene Partei und nur ohne Vereinbarung.
+* **Befund:** Was Sie mit Ihrem Anwalt vereinbaren, ändert nichts daran, was der Gegner ersetzen muss
+  (`ratg1_vereinbarung_trifft_gegner_nicht`).
+* **Befund:** Den höheren Anspruch nach § 2 Abs 2 regelt das Gesetz nur gegen die eigene Partei und ausdrücklich für den Fall ohne
+  Vereinbarung; was bei einer Vereinbarung gilt, sagt er nicht (`ratg1_mehranspruch`).
 
 ## Annahmen
 
-* **Wirksamkeit** einer Vereinbarung ist eine Wertung (Voreinstellung offen).
+* **Wirksamkeit** einer Vereinbarung ist eine Wertung (Voreinstellung offen). Die Grenzen der freien Vereinbarung nach § 16 RAO
+  und § 879 Abs 2 Z 2 ABGB (Verbot der quota litis) stehen in `RAO/Honorar`; das KSchG ist hier nicht geprüft.
 * Bei genau 5 Cent sagt § 1 Abs 1 nicht, ob auf- oder abgerundet wird: keine Antwort.
 * § 26 Abs 5 und 6: Die Fassung des § 10 Z 5 wird nach dem Tag der Einbringung bestimmt (mit § 26a Abs 6 ab 1. Jänner 2024); die Bewertung selbst ist nicht modelliert.
 
@@ -176,24 +179,31 @@ structure Vereinbarung where
 inductive Entgelt where
   | vereinbart (cent : Nat)
   | tarif (cent : Nat)
+  /-- Die Vorschriften des RATG gelten in diesem Verhältnis nicht; was stattdessen gilt, sagt das Modell nicht. -/
+  | nichtNachTarif
   | offen
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 1 mit § 1 Abs 2: Im Verhältnis zur eigenen Partei geht eine wirksame Vereinbarung vor; für die Kosten, die der Gegner
-    zu ersetzen hat, bleibt der Tarif. In eigener Sache gegen den Gegner gibt es keine Vereinbarung mit sich selbst: Tarif.
+/-- § 2 Abs 1 mit § 1 Abs 2: Ob der Tarif im Verhältnis gilt, entscheidet allein `anwendung`. Gilt er nicht, ist er auch nicht die
+    Grundlage; ist es offen, bleibt es offen. Im Verhältnis zur eigenen Partei geht eine wirksame Vereinbarung vor; für die Kosten,
+    die der Gegner zu ersetzen hat, bleibt der Tarif. In eigener Sache gegen den Gegner gibt es keine Vereinbarung mit sich selbst.
 @key 10002143/p2/abs1 -/
 def entgelt (wem : Verhaeltnis) (vereinbarung : Option Vereinbarung) (tarifCent : Nat) : Entgelt :=
-  match wem with
-  | .parteiUndAnwalt =>
-    match vereinbarung with
-    | none => .tarif tarifCent
-    | some v =>
-      match v.wirksam with
-      | .ja => .vereinbart v.betrag
-      | .nein => .tarif tarifCent
-      | .offen => .offen
-  | .kostenGegenGegner => .tarif tarifCent
-  | .eigeneSacheGegenGegner .. => .tarif tarifCent
+  match anwendung wem with
+  | .giltNicht => .nichtNachTarif
+  | .offen => .offen
+  | .gilt =>
+    match wem with
+    | .parteiUndAnwalt =>
+      match vereinbarung with
+      | none => .tarif tarifCent
+      | some v =>
+        match v.wirksam with
+        | .ja => .vereinbart v.betrag
+        | .nein => .tarif tarifCent
+        | .offen => .offen
+    | .kostenGegenGegner => .tarif tarifCent
+    | .eigeneSacheGegenGegner .. => .tarif tarifCent
 
 /-- Ergebnis des § 2 Abs 2. -/
 inductive Mehranspruch where
@@ -290,8 +300,18 @@ theorem ratg1_partei :
     entgelt .parteiUndAnwalt (some ⟨500000, .ja⟩) 300000 = .vereinbart 500000 ∧
       entgelt .parteiUndAnwalt (some ⟨500000, .nein⟩) 300000 = .tarif 300000 ∧
       entgelt .parteiUndAnwalt (some ⟨500000, .offen⟩) 300000 = .offen ∧
-      entgelt .parteiUndAnwalt none 300000 = .tarif 300000 ∧
-      entgelt (.eigeneSacheGegenGegner .rechtsanwalt false true) (some ⟨500000, .ja⟩) 300000 = .tarif 300000 := by decide
+      entgelt .parteiUndAnwalt none 300000 = .tarif 300000 := by decide
+
+/-- § 2 Abs 1 in eigener Sache folgt § 1 Abs 2: Tarif nur, wo er gilt; beim emeritierten Anwalt offen; im Strafverfahren, ohne
+    Kostenersatz und beim Nicht-Anwalt nicht. -/
+theorem ratg1_eigene_sache :
+    let v : Option Vereinbarung := some ⟨500000, .ja⟩
+    entgelt (.eigeneSacheGegenGegner .rechtsanwalt false true) v 300000 = .tarif 300000 ∧
+      entgelt (.eigeneSacheGegenGegner .rechtsanwalt true true) v 300000 = .nichtNachTarif ∧
+      entgelt (.eigeneSacheGegenGegner .rechtsanwalt false false) v 300000 = .nichtNachTarif ∧
+      entgelt (.eigeneSacheGegenGegner .keinRechtsanwalt false true) v 300000 = .nichtNachTarif ∧
+      entgelt (.eigeneSacheGegenGegner .emeritiert false true) v 300000 = .offen ∧
+      entgelt (.eigeneSacheGegenGegner .emeritiert true true) v 300000 = .nichtNachTarif := by decide
 
 /-- § 2 Abs 2: nur gegen die eigene Partei ohne Vereinbarung; dann genügt einer der beiden Gründe. -/
 theorem ratg1_mehranspruch :

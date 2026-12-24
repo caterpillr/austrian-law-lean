@@ -49,7 +49,7 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 * **RS0130811** (`ECLI:AT:OGH0002:2016:RS0130811`, 6Ob18/16i; 6Ob174/23s; 2023-10-23): »Ist im außerstreitigen Unterhaltsverfahren ausschließlich ein Unterhaltsrückstand gegenständlich, dann ist bei der Kostenentscheidung als Bemessungsgrundlage der Durchschnittsjahresbetrag des Unterhaltsrückstands zugrundezulegen.« Nur Rückstand im Außerstreit: Durchschnittsjahresbetrag.
 * **RS0072269** (`ECLI:AT:OGH0002:1968:RS0072269`, 8Ob256/68; 3Ob662/78; 1979-10-03): »Renten sind nur mit dem dreifachen Jahresbetrag zu bewerten; ob im Zeitpunkt der klageweisen Geltendmachung bereits Rückstände vorhanden sind, ist unerheblich.« Renten mit dem Dreifachen, Rückstand unerheblich; entspricht `bewertung9`.
 * **RS0035910** (`ECLI:AT:OGH0002:1976:RS0035910`, 8Ob208/76; 8Ob197/79; 1979-11-22): »Zur Ermittlung des Prozeßerfolges und Rechtsmittelerfolges hinsichtlich eines Rentenbegehrens ist dessen Bewertung nach § 58 JN, der Bemessung der Kosten jedoch dessen Bewertung nach § 9 RATG zugrundezulegen.« Für den Erfolg § 58 JN, für die Kosten § 9 RATG: die Werte sind verschieden.
-* **RS0127199** (`ECLI:AT:OGH0002:2011:RS0127199`, 7Ob162/11s; 7Ob245/11x; 2012-01-25): »Bei wiederkehrenden Sozialleistungen ergibt sich aus § 77 Abs 2 ASGG, dass sich nicht nur der Kostenersatzanspruch des Versicherten gegenüber dem (Sozial-)Versicherungsträger, sondern aus Rechtsschutzerwägungen und nach dem Normzweck auch der gesetzliche Tarifanspruch des den Versicherten vertretenden Rechtsanwalts nach dem Betrag von (derzeit) 3.600 EUR richten. Die vom Rechtsschutzversicherer gemäß Art 6.6.1. ARB 2003 zu zahlenden angemessenen Kosten des für den Versicherungsnehmer in einer Sozialrechtssache auf wiederkehrende Leistungen (hier: Invaliditätspension) tätigen Rechtsanwalts sind auf der gesetzlichen Bemessungsgrundlage gemäß § 77 Abs 2 ASGG zu berechnen.« Arbeitsrechtssachen (§ 77 Abs 2 ASGG): nicht modelliert.
+* **RS0127199** (`ECLI:AT:OGH0002:2011:RS0127199`, 7Ob162/11s; 7Ob245/11x; 2012-01-25): »Bei wiederkehrenden Sozialleistungen ergibt sich aus § 77 Abs 2 ASGG, dass sich nicht nur der Kostenersatzanspruch des Versicherten gegenüber dem (Sozial-)Versicherungsträger, sondern aus Rechtsschutzerwägungen und nach dem Normzweck auch der gesetzliche Tarifanspruch des den Versicherten vertretenden Rechtsanwalts nach dem Betrag von (derzeit) 3.600 EUR richten. Die vom Rechtsschutzversicherer gemäß Art 6.6.1. ARB 2003 zu zahlenden angemessenen Kosten des für den Versicherungsnehmer in einer Sozialrechtssache auf wiederkehrende Leistungen (hier: Invaliditätspension) tätigen Rechtsanwalts sind auf der gesetzlichen Bemessungsgrundlage gemäß § 77 Abs 2 ASGG zu berechnen.« Sozialrechtssachen (§ 77 Abs 2 ASGG): nicht modelliert.
 * **RS0125846** (`ECLI:AT:OGH0002:2010:RS0125846`, 7Ob34/10s; 4Ob66/10z; 6Ob216/10y; 2Ob230/10b; 3Ob25/11i; 8Ob67/11b; 3Ob126/11t; 2Ob164/12z; 2Ob197/13d; 8ObA69/13z; 2014-06-26): »Für erfolgreiche Einwendungen, die zur Reduktion des Kostenzuspruchs führen, gebührt Kostenersatz auf Basis des § 11 RATG per analogiam nach TP 2.I.1.e) RATG. Die Einwendungen der in der Hauptsache obsiegenden Partei begründen keinen Kostenersatzanspruch, denn § 50 Abs 2 ZPO gilt nur für Rechtsmittel und ist auf Einwendungen nicht anwendbar. Es würde auch den Zweck der Bestimmung, die Kostenentscheidung für das Gericht zu erleichtern, völlig unterlaufen, müsste man hypothetisch nachvollziehen, ob Einwendungen gegen eine der Kostenentscheidung gar nicht zugrunde liegende Kostennote erfolgreich wären.« Zu § 11: nicht gesondert modelliert.
 * **RS0126888** (`ECLI:AT:OGH0002:2011:RS0126888`, 2Ob210/10m; 3Ob258/15k; 3Ob118/18a; 2018-08-14): »Bei teilweisem Obsiegen mit einem zweiseitig gewordenen Kostenrekurs sind die Kosten nach den Grundsätzen des § 43 Abs 1 ZPO verhältnismäßig zuzusprechen (Quotenkompensation).« Zu § 11: nicht gesondert modelliert.
 * **RS0122796** (`ECLI:AT:OGH0002:2007:RS0122796`, 2Ob135/07b; 1Ob158/10g; 2010-12-15): »Zur Anwendung von § 11 RATG kommt es bei der Kostenentscheidung nur dann, wenn der Rechtsmittelwerber eine Berufung in der Hauptsache unterlässt und lediglich Kostenrekurs erhebt.« Zu § 11: nicht gesondert modelliert.
@@ -59,7 +59,7 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 ### Ohne Bewertung: Verweis auf die JN oder Auffangwert des § 14
 **Art:** Einschränkung
 
-**Wortlaut:** § 4: „richtet sich die Bemessungsgrundlage (§ 3) nach den Vorschriften der §§ 54 bis 59 der Jurisdiktionsnorm“ (`NOR40047100`)
+**Wortlaut:** § 4: „Soweit im Folgenden nicht anderes bestimmt wird, richtet sich die Bemessungsgrundlage (§ 3) nach den Vorschriften der §§ 54 bis 59 der Jurisdiktionsnorm“ (`NOR40047100`). Auf den Vorbehalt stützt sich OGH 8 ObA 61/98y: § 14 ist eine solche andere Bestimmung.
 
 **Rechtsprechung:** OGH 3Ob235/09v, 27. Jänner 2010: »In diesem Fall gilt nicht der Zweifelsstreitwert des § 56 Abs 2 JN.« Ebenso **RS0109658**.
 
@@ -76,14 +76,20 @@ Abgefragt am 24. Dezember 2026 beim OGH und den Gerichten zweiter Instanz (RIS J
 
 ## Befunde
 
-* Teilklage: Für den Tarif zählt der begehrte Teil, für die Zuständigkeit nach der JN die ganze Forderung (`ratg4_teilklage`).
-* Kindes- und Ehegattenunterhalt zählt mit dem Einfachen, Versorgung und Renten mit dem Dreifachen (`ratg9_unterhalt_ein_drittel`).
-* **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 9 Abs 3 verweist für kürzere Zeiträume auf Abs 1 letzter Satz; ob dort unter einem oder unter drei Jahren gemeint ist, bleibt offen, wenn die Ergebnisse auseinandergehen.
+* **Befund:** Bei einer Teilklage zählt für das Anwaltshonorar nur der eingeklagte Teil, für die Zuständigkeit nach der JN die ganze
+  Forderung (`ratg4_teilklage`).
+* **Befund:** Kindes- und Ehegattenunterhalt zählt mit einer Jahresleistung, Versorgung und Renten mit dreien
+  (`ratg9_unterhalt_ein_drittel`).
+* **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+  * § 9 Abs 3 verweist für kürzere Zeiträume auf Abs 1 letzter Satz; ob dort unter einem oder unter drei Jahren gemeint ist, bleibt
+    offen, wenn die Ergebnisse auseinandergehen (`ratg9_grenzmonate`). Für ‚unter einem Jahr‘ spricht, dass bei ‚unter drei
+    Jahren‘ ein befristeter Anspruch mehr wert wäre als derselbe unbefristete; der Wortlaut entscheidet das nicht.
 
 ## Annahmen
 
 * Die Bewertung nach der JN (Eingabe) und der Antragswert sind Eingaben; welche Sonderregel nach §§ 5 bis 13 zutrifft, bestimmt die Wahl der Funktion.
-* Ein Kostenersatz, der gegeneinander aufzuheben ist, ergibt bei der Kostenbestimmung keine Grundlage (§ 11 Abs 1 erster Halbsatz).
+* Ein Kostenersatz, der gegeneinander aufzuheben ist, ergibt bei der Kostenbestimmung keine Grundlage (§ 11 Abs 1 erster Halbsatz);
+  2005 bis 2007 auch beim Kostenrekurs.
 
 ## Nicht modelliert
 
@@ -312,14 +318,15 @@ inductive Grundlage11 where
 
 /-- § 11: Seit 2008 der beantragte Betrag (Abs 1 Satz 1 und 2); 2005 bis 2007 gegenüber dem Gegner der ersiegte, gegenüber der
     eigenen Partei der beantragte Betrag. Bei höchstens 100 Euro nur Barauslagen im Verhältnis des Obsiegens (Abs 2). Sind die
-    Kosten gegeneinander aufzuheben, ist nach Abs 1 keine Grundlage anzusetzen. Vor 2005: nicht gerechnet.
+    Kosten gegeneinander aufzuheben, ist nach Abs 1 keine Grundlage anzusetzen: seit 2008 beim Antrag auf Kostenbestimmung, 2005 bis
+    2007 auch beim Kostenrekurs, weil der Vorbehalt damals für beide in einem Satz stand. Vor 2005: nicht gerechnet.
 @key 10002143/p11@NOR40095124/abs1/satz1
 @key 10002143/p11@NOR40095124/abs1/satz2
 @key 10002143/p11@NOR40095124/abs2 -/
 def grundlage11 (leistung : Datum) (antrag : Kostenantrag) (wem : Gegenueber) (gegeneinanderAufzuheben : Bool)
     (beantragt ersiegt : Nat) : Grundlage11 :=
   if !ab2005 leistung then .nichtGerechnet
-  else if gegeneinanderAufzuheben && antrag == .kostenbestimmung then .kostenAufgehoben
+  else if gegeneinanderAufzuheben && (antrag == .kostenbestimmung || Datum.lt leistung ⟨2008, 1, 1⟩) then .kostenAufgehoben
   else if beantragt ≤ 10000 then .nurBarauslagen
   else if Datum.lt leistung ⟨2008, 1, 1⟩ && wem == .gegner then .wert ersiegt
   else .wert beantragt
@@ -435,6 +442,15 @@ theorem ratg11_hundert_euro :
       grundlage11 ⟨2026, 1, 1⟩ .kostenbestimmung .gegner true 10001 0 = .kostenAufgehoben ∧
       grundlage11 ⟨2026, 1, 1⟩ .kostenrekurs .gegner true 10001 0 = .wert 10001 ∧
       grundlage11 ⟨2004, 12, 31⟩ .kostenrekurs .gegner false 20000 0 = .nichtGerechnet := by decide
+
+/-- § 11 Abs 1 am Stichtag: Kosten, die gegeneinander aufzuheben sind, geben 2007 auch beim Kostenrekurs keine Grundlage, 2008
+    nur beim Antrag auf Kostenbestimmung. -/
+theorem ratg11_aufhebung :
+    grundlage11 ⟨2007, 12, 31⟩ .kostenrekurs .gegner true 50000 20000 = .kostenAufgehoben ∧
+      grundlage11 ⟨2007, 12, 31⟩ .kostenrekurs .eigenePartei true 50000 20000 = .kostenAufgehoben ∧
+      grundlage11 ⟨2008, 1, 1⟩ .kostenrekurs .gegner true 50000 20000 = .wert 50000 ∧
+      grundlage11 ⟨2007, 12, 31⟩ .kostenbestimmung .gegner true 50000 20000 = .kostenAufgehoben ∧
+      grundlage11 ⟨2008, 1, 1⟩ .kostenbestimmung .gegner true 50000 20000 = .kostenAufgehoben := by decide
 
 /-- § 11 bis Ende 2007: gegenüber dem Gegner zählte der ersiegte Betrag, seit 2008 der beantragte. -/
 theorem ratg11_fassungen :
