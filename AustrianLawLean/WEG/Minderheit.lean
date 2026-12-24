@@ -93,6 +93,10 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   Parteiwille ist irrelevant.
 * **RS0121904** (ECLI:AT:OGH0002:2007:RS0121904, zu § 30): Besteht die Willensbildung in einem Willensakt des Mehrheitseigentümers und kommt es zu einer fristauslösenden Bekanntmachung, richtet sich die Bekämpfung »formell nach Beschlussrecht (und zunächst nicht nach § 30 Abs 2 WEG)«. Das Modell prüft
   deshalb die Frist von § 30 Abs 2 getrennt und nicht gegen die des § 24 Abs 6.
+* **1 Ob 55/13i** (11. April 2013, ECLI:AT:OGH0002:2013:0010OB00055.13I.0411.000, zur Verjährung nach § 1489 ABGB, **Anwendung** auf das WEG): Für alle
+  materiellrechtlichen Fristen des Privatrechts gelten § 903 Satz 3 ABGB und Art 5 EuFrÜb (`antragsfristEnde`).
+* **5 Ob 183/24h** (ECLI:AT:OGH0002:2024:0050OB00183.24H.1218.000, RS0135296): Die Frist des § 24 Abs 6 ist eine
+  materiell-rechtliche Ausschlussfrist; sie läuft ab dem tatsächlichen Anschlag, auch wenn der Anschlag einen falschen Tag nennt.
 
 ## Befunde
 
@@ -159,7 +163,9 @@ open Grundlagen.Fristende (Fristkalender Regel Ende argKalender)
     auf den nächsten Werktag (`Regel.zivilrecht`, § 903 ABGB, Art 5 EuFrÜb). Das ist eine **Anwendung** auf die Fristen
     des WEG: OGH 1 Ob 55/13i (zur Verjährung nach § 1489 ABGB) sagt es für alle materiellrechtlichen Fristen des
     Privatrechts; die Frist des § 24 Abs 6 ist nach OGH 5 Ob 183/24h (18. Dezember 2024, Rz 19, mit RS0106946) eine
-    materiell-rechtliche Ausschlussfrist (für §§ 29 und 30 ist das nicht belegt). Eine Entscheidung zum Fristende der §§ 24, 29, 30 WEG an einem freien Tag wurde nicht gefunden
+    materiell-rechtliche Ausschlussfrist. Nach dem Ausschussbericht 1050 BlgNR 21. GP (gelesen nur in der Wiedergabe in
+    Rz 32 dieser Entscheidung) gilt das für die ein-, drei- oder sechsmonatige Anfechtungsfrist, also auch für § 29; für
+    § 30 Abs 2 ist es nicht belegt. Eine Entscheidung zum Fristende der §§ 24, 29, 30 WEG an einem freien Tag wurde nicht gefunden
     (RIS-Rechtssätze zur Norm nach Überschriften gesichtet, 24. Dezember 2026). Am Karfreitag ist das Ende bei offener
     Notifikation `offen`. Der Antragstag ist der Tag des Einlangens bei Gericht. -/
 def antragsfristEnde (k : Fristkalender) (start : Tag) (n : Nat) : Ende :=
