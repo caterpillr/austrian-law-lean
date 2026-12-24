@@ -2168,8 +2168,15 @@ import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HeimarbG.Entgelt
 import AustrianLawLean.HeimarbG.Pflichten
 import AustrianLawLean.HeimarbG.Urlaub
+import AustrianLawLean.HeimAufG.Aufhebung
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
+import AustrianLawLean.HeimAufG.Geltung
 import AustrianLawLean.HeimAufG.Gericht
+import AustrianLawLean.HeimAufG.Haftung
+import AustrianLawLean.HeimAufG.Nachpruefung
+import AustrianLawLean.HeimAufG.Rechtsmittel
+import AustrianLawLean.HeimAufG.Verhandlung
+import AustrianLawLean.HeimAufG.Vertretung
 import AustrianLawLean.Heimrecht.Rueckfrist
 import AustrianLawLean.HeizKG.Abrechnung
 import AustrianLawLean.HeizKG.AbrechnungInfo

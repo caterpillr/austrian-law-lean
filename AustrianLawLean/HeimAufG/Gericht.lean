@@ -57,7 +57,7 @@ Das Modell bleibt bei der Lesart; ein Beschluss, der die Jahresfrist ab der Verk
 
 ## Nicht modelliert
 
-* Die Zuständigkeit (§ 11 Abs 2), die Kostentragung durch den Bund, die Anhörung im Einzelnen (wen das Gericht hört, Sachverständige, Videokonferenz nach § 12 Abs 3), die mündliche Verhandlung (§ 14), das Rekursverfahren (§ 17: Entscheidung binnen 14 Tagen), die Rekursbeantwortung gegen andere Rechtsmittel, die Feststellung nach Aufhebung (§ 18), die Inhalte des Beschlusses (RS0132722), Auflagen (§ 15 Abs 2 Satz 2).
+* Die Zuständigkeit (§ 11 Abs 2), die Kostentragung durch den Bund, die Anhörung im Einzelnen (wen das Gericht hört, Sachverständige, Videokonferenz nach § 12 Abs 3), die Rekursbeantwortung gegen andere Rechtsmittel, die Inhalte des Beschlusses (RS0132722), Auflagen (§ 15 Abs 2 Satz 2). Die mündliche Verhandlung (§ 14), das Rekursverfahren (§§ 17, 17a), § 18 und die nachträgliche Überprüfung (§ 19a) stehen in eigenen Modulen.
 * Ob die Anhörung mit einer mündlichen Verhandlung verbunden wurde (dann folgt § 13 Abs 1 nicht): das Modell prüft die erste Entscheidung nur für den Fall ohne Verbindung.
 * Die Verständigung des Bewohners nach § 19 Abs 1 Satz 1 (sinngemäß § 7 Abs 1 erster Satz), das Antragsverfahren nach Abs 2 (Mitteilung des Vertreters, Einleitung von Amts wegen).
 
