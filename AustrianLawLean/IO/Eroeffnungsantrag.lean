@@ -10,6 +10,7 @@ Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 
 * **§ 68:** Nach der Auflösung ist die Eröffnung „zulässig, solange das Vermögen nicht verteilt ist“. Wird deshalb nicht eröffnet, sind Beschluss und Rechtskraft „öffentlich bekanntzumachen“.
 * **§ 69 Abs 1:** „Auf Antrag des Schuldners ist das Insolvenzverfahren sofort zu eröffnen.“ Die „Anzeige von der Zahlungseinstellung gilt als Antrag“.
 * **§ 69 Abs 3:** Die Pflicht trifft „natürliche Personen, die unbeschränkt haftenden Gesellschafter und Liquidatoren einer eingetragenen Personengesellschaft und die organschaftlichen Vertreter juristischer Personen“; bei fehlender voller Handlungsfähigkeit „ihre gesetzlichen Vertreter“.
+* **§ 69 Abs 3a:** Hat eine Kapitalgesellschaft keine organschaftlichen Vertreter, trifft die Pflicht den Gesellschafter, „der mit einem Anteil von mehr als der Hälfte am Stammkapital beteiligt ist“. Nur „Abs. 3 letzter Satz gilt sinngemäß“.
 * **§ 69 Abs 4:** Beantragen nicht alle Verpflichteten, sind „die übrigen über den Antrag zu vernehmen“. Ohne Einverständnis ist „nur dann zu eröffnen, wenn die Zahlungsunfähigkeit glaubhaft gemacht wird“. Dasselbe gilt bei Erben.
 * **§ 70 Abs 1:** Auf Antrag eines Gläubigers ist zu eröffnen, „wenn er glaubhaft macht, dass er eine“ […] „wenngleich nicht fällige“ […] „Insolvenzforderung oder Forderung aus einer Eigenkapital ersetzenden Leistung hat und dass der Schuldner zahlungsunfähig ist“.
 * **§ 70 Abs 2:** Der Antrag ist „ohne Anhörung sofort abzuweisen, wenn er offenbar unbegründet ist, insbesondere, wenn die Glaubhaftmachung nicht erbracht ist, oder wenn er offenbar missbräuchlich gestellt ist“.
@@ -48,8 +49,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 67 0/33, § 68 1/31, 
 * **Fünf Prozent:** RS0126559 nennt die Grenze ohne Vorbehalt; das Modell rechnet sie mit fälligen Schulden und verfügbaren Mitteln. Eine Zahlungsstockung schließt die Zahlungsunfähigkeit aus. Dauert sie länger als drei Monate, ist die Antwort `offen`; ohne fällige Schulden ist niemand zahlungsunfähig.
 * **Verlassenschaft:** Für den Kurator folgt das Modell RS0135283; die Entscheidungen, die RS0035116 dort noch anführen, sind dieselben. Ob Erben verpflichtet sind, sagt § 69 Abs 3 nicht: `nichtGeregelt`.
 * **Faktischer Geschäftsführer:** `offen`, weil RS0123113 die Haftung nur unter bestimmten Voraussetzungen bejaht.
-* **Schuldnerantrag:** „sofort“ heißt, ohne Erhebungen; bei Bedenken entscheidet, ob der Grund vorliegt (RS0064982). Bei Überschuldung gelten § 69 Abs 4 und § 70 Abs 1 sinngemäß (§ 67 Abs 2): `eroeffnungsgrundGlaubhaft` umfasst sie bei Schuldnern nach § 67 Abs 1.
-* **Sechs Monate** (§ 70 Abs 3): Die Frist beginnt mit der Zurückziehung; ein neuer Antrag ist am Tag nach ihrem Ende zulässig.
+* **Handlungsfähigkeit:** Ist die verpflichtete Person nicht voll handlungsfähig, geht die Pflicht auf den gesetzlichen Vertreter über (§ 69 Abs 3 Satz 2); für sie selbst `ausgeschlossen`. Abs 3a verweist nur auf den letzten Satz des Abs 3; beim Mehrheitsgesellschafter, der nicht voll handlungsfähig ist, bleibt die Antwort `offen`.
+* **Schuldnerantrag:** „sofort“ heißt, ohne Erhebungen; bei Bedenken entscheidet, ob der Grund vorliegt (RS0064982). Steht fest, dass er fehlt, sind das jedenfalls Bedenken, und es wird nicht eröffnet, auch wenn alle einig sind (§ 66 Abs 1). Bei Überschuldung gelten § 69 Abs 4 und § 70 Abs 1 sinngemäß (§ 67 Abs 2): `grundGlaubhaft` umfasst sie bei Schuldnern nach § 67 Abs 1.
+* **Sechs Monate** (§ 70 Abs 3): Die Frist beginnt mit der Zurückziehung; ein neuer Antrag ist am Tag nach ihrem Ende zulässig. Sie ist eine Sperre, bis zu deren Ende niemand handeln muss; das Modell liest sie als bloßen Zeitablauf, der auch an einem Sonntag oder Feiertag endet (wie `EO.Fristart78`, `Art78.zeitablauf`). Gegenlesart: § 126 Abs 2 ZPO nennt nur „das Ende einer Frist“; dann wäre der Antrag erst nach dem nächsten Werktag zulässig.
 
 ## Zeitlicher Bereich
 
@@ -62,16 +64,15 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 67 0/33, § 68 1/31, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 67, 68, 69, 70 IO (Schuldnerart, aufgelöste Gesellschaft, Antragspflicht, Antrag des Schuldners und des Gläubigers), OGH RS0126559, RS0126561, RS0135283, RS0123950 | `io_schuldnerart_faelle`, `io_fuenf_prozent`, `io_aufgeloeste_gesellschaft`, `io_nichteroeffnung_bekanntmachung`, `io_antragspflicht_faelle`, `io_antragspflicht_kette`, `io_schuldnerantrag_faelle`, `io_nicht_alle_einig`, `io_glaeubigerantrag_faelle`, `io_faelligkeit_unerheblich`, `io_zahlung_nach_antrag_unerheblich`, `io_antrag_sperre`, `io_tagsatzung_erstrecken`
+-- Modultabelle: §§ 67, 68, 69, 70 IO (Schuldnerart, aufgelöste Gesellschaft, Antragspflicht, Antrag des Schuldners und des Gläubigers), OGH RS0126559, RS0126561, RS0135283, RS0123950 | `io_schuldnerart_faelle`, `io_fuenf_prozent`, `io_aufgeloeste_gesellschaft`, `io_nichteroeffnung_bekanntmachung`, `io_antragspflicht_faelle`, `io_antragspflicht_kette`, `io_antragspflicht_mehrheitsgesellschafter`, `io_schuldnerantrag_faelle`, `io_nicht_alle_einig`, `io_glaeubigerantrag_faelle`, `io_faelligkeit_unerheblich`, `io_zahlung_nach_antrag_unerheblich`, `io_antrag_sperre`, `io_tagsatzung_erstrecken`
 
 namespace AustrianLawLean.IO.Eroeffnungsantrag
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und nicht)
-open AustrianLawLean.IO.Insolvenzgruende (Schuldnerart)
+open AustrianLawLean.IO.Insolvenzgruende (Schuldnerart antragspflichtigerGesellschafter)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Wer insolvent werden kann (§§ 66 bis 68) -/
 
@@ -148,6 +149,8 @@ inductive Rolle where
   | organ
   /-- Gesetzlicher Vertreter einer verpflichteten Person, die nicht voll handlungsfähig ist. -/
   | gesetzlicherVertreter
+  /-- Gesellschafter einer Kapitalgesellschaft: ob sie organschaftliche Vertreter hat, und sein Anteil am Stammkapital in Promille. -/
+  | gesellschafter (hatVertreter : Bool) (anteilPromille : Nat)
   /-- Prokurist. -/
   | prokurist
   /-- Wer die Geschäfte führt, ohne bestellt zu sein. -/
@@ -158,18 +161,30 @@ inductive Rolle where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 69 Abs 3 Satz 1 und 2: Muss diese Person den Antrag stellen, wenn ein Eröffnungsgrund vorliegt?
+/-- § 69 Abs 3 Satz 1 und 2, Abs 3a: Muss diese Person den Antrag stellen, wenn ein Eröffnungsgrund vorliegt? `vollHandlungsfaehig`: Sie ist voll handlungsfähig; beim gesetzlichen Vertreter kommt es darauf nicht an, weil seine Rolle voraussetzt, dass der Vertretene es nicht ist.
     * @key p69/abs3/satz1
-    * @key p69/abs3/satz2 -/
-def antragspflicht : Rolle → Ausgang
-  | .schuldnerSelbst | .haftenderGesellschafter | .organ | .gesetzlicherVertreter => .besteht
+    * @key p69/abs3/satz2
+    * @key p69/abs3a -/
+def antragspflicht (r : Rolle) (vollHandlungsfaehig : Wertung) : Ausgang :=
+  match r with
+  | .schuldnerSelbst | .haftenderGesellschafter | .organ => match vollHandlungsfaehig with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
+  | .gesetzlicherVertreter => .besteht
+  | .gesellschafter v p => if antragspflichtigerGesellschafter v p then (if vollHandlungsfaehig = .ja then .besteht else .offen) else .nichtGeregelt
   | .faktischerGeschaeftsfuehrer => .offen
   | .prokurist | .verlassenschaftskurator | .andere => .nichtGeregelt
 
-/-- Alle Rollen. -/
+/-- Alle Rollen; Schuldner, Gesellschafter und Organ auch ohne volle Handlungsfähigkeit. -/
 theorem io_antragspflicht_faelle :
-    antragspflicht .schuldnerSelbst = .besteht ∧ antragspflicht .haftenderGesellschafter = .besteht ∧ antragspflicht .organ = .besteht ∧ antragspflicht .gesetzlicherVertreter = .besteht ∧ antragspflicht .faktischerGeschaeftsfuehrer = .offen ∧
-    antragspflicht .prokurist = .nichtGeregelt ∧ antragspflicht .verlassenschaftskurator = .nichtGeregelt ∧ antragspflicht .andere = .nichtGeregelt := by
+    let p := fun r => antragspflicht r .ja
+    p .schuldnerSelbst = .besteht ∧ p .haftenderGesellschafter = .besteht ∧ p .organ = .besteht ∧ p .gesetzlicherVertreter = .besteht ∧ p .faktischerGeschaeftsfuehrer = .offen ∧
+    p .prokurist = .nichtGeregelt ∧ p .verlassenschaftskurator = .nichtGeregelt ∧ p .andere = .nichtGeregelt ∧
+    antragspflicht .schuldnerSelbst .nein = .ausgeschlossen ∧ antragspflicht .haftenderGesellschafter .nein = .ausgeschlossen ∧ antragspflicht .organ .nein = .ausgeschlossen ∧ antragspflicht .organ .offen = .offen := by
+  decide
+
+/-- § 69 Abs 3a: Die GmbH hat keine Geschäftsführung mehr. Pflichtig ist die Gesellschafterin mit mehr als der Hälfte, nicht die mit genau der Hälfte; gibt es eine Geschäftsführung, keine von beiden.
+    * @key p69/abs3a -/
+theorem io_antragspflicht_mehrheitsgesellschafter :
+    antragspflicht (.gesellschafter false 501) .ja = .besteht ∧ antragspflicht (.gesellschafter false 500) .ja = .nichtGeregelt ∧ antragspflicht (.gesellschafter true 501) .ja = .nichtGeregelt ∧ antragspflicht (.gesellschafter false 501) .nein = .offen ∧ antragspflicht (.gesellschafter false 501) .offen = .offen := by
   decide
 
 /-- Wer zur Vertretung berufen ist: ein Mensch, oder eine Gesellschaft mit eigenen Vertretern. -/
@@ -210,7 +225,7 @@ inductive Einigkeit where
   | nichtAlle
   deriving DecidableEq, Repr
 
-/-- § 69 Abs 1 und 4: Ist auf die Eingabe des Schuldners zu eröffnen, wenn die Kosten gedeckt sind? `bedenken`: Es gibt Bedenken, ob ein Eröffnungsgrund vorliegt. `grundGlaubhaft`: Der Eröffnungsgrund ist glaubhaft.
+/-- § 69 Abs 1 und 4: Ist auf die Eingabe des Schuldners zu eröffnen, wenn die Kosten gedeckt sind? `bedenken`: Es gibt Bedenken, ob ein Eröffnungsgrund vorliegt. `grundGlaubhaft`: Der Eröffnungsgrund ist glaubhaft; `nein` heißt, dass er nicht glaubhaft ist, `offen`, dass dazu nichts bekannt ist. `ausgeschlossen`: nicht zu eröffnen.
     * @key p69/abs1/satz1
     * @key p69/abs1/satz2
     * @key p69/abs4/satz2
@@ -218,18 +233,20 @@ inductive Einigkeit where
     * @nicht-modelliert p69/abs1/satz3: Begründung der örtlichen Zuständigkeit im Beschluss.
     * @nicht-modelliert p69/abs4/satz1: Vernehmung der übrigen Personen. -/
 def schuldnerantrag (e : Eingabe) (einig : Einigkeit) (bedenken : Bool) (grundGlaubhaft : Wertung) : Ausgang :=
-  match e, einig, bedenken with
-  | .anderes, _, _ => .nichtGeregelt
-  | _, .alle, false => .besteht
-  | _, _, _ => folgeWenn grundGlaubhaft
+  if e = .anderes then .nichtGeregelt
+  else match grundGlaubhaft with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => if einig = .alle && !bedenken then .besteht else .offen
 
-/-- Beim gemeinsamen Antrag wird ohne Prüfung eröffnet; bei Bedenken kommt es auf den Grund an. -/
+/-- Beim gemeinsamen Antrag wird ohne Prüfung eröffnet; bei Bedenken kommt es auf den Grund an. Steht fest, dass er fehlt, hilft auch Einigkeit nicht. -/
 theorem io_schuldnerantrag_faelle :
-    schuldnerantrag .antrag .alle false .offen = .besteht ∧ schuldnerantrag .anzeigeZahlungseinstellung .alle false .offen = .besteht ∧ schuldnerantrag .anderes .alle false .ja = .nichtGeregelt ∧ schuldnerantrag .antrag .alle true .nein = .nichtGeregelt ∧ schuldnerantrag .antrag .alle true .ja = .besteht := by
+    schuldnerantrag .antrag .alle false .offen = .besteht ∧ schuldnerantrag .anzeigeZahlungseinstellung .alle false .offen = .besteht ∧ schuldnerantrag .anderes .alle false .ja = .nichtGeregelt ∧ schuldnerantrag .antrag .alle true .nein = .ausgeschlossen ∧ schuldnerantrag .antrag .alle true .offen = .offen ∧ schuldnerantrag .antrag .alle true .ja = .besteht ∧
+    schuldnerantrag .antrag .alle false .nein = .ausgeschlossen := by
   decide
 
 /-- Zwei Geschäftsführer, nur einer will den Antrag: Der Grund muss glaubhaft sein, auch ohne besondere Bedenken. -/
-theorem io_nicht_alle_einig : schuldnerantrag .antrag .nichtAlle false .ja = .besteht ∧ schuldnerantrag .antrag .nichtAlle false .nein = .nichtGeregelt ∧ schuldnerantrag .antrag .nichtAlle false .offen = .offen := by
+theorem io_nicht_alle_einig : schuldnerantrag .antrag .nichtAlle false .ja = .besteht ∧ schuldnerantrag .antrag .nichtAlle false .nein = .ausgeschlossen ∧ schuldnerantrag .antrag .nichtAlle false .offen = .offen := by
   decide
 
 /-! ## Antrag eines Gläubigers (§ 70) -/
@@ -302,9 +319,10 @@ theorem io_zahlung_nach_antrag_unerheblich (a : Glaeubigerantrag) (z b : Bool) :
 def neuerAntrag (zurueckgezogen neu : Datum) (dieselbeForderung vermoegenEntdeckt : Bool) : Ausgang :=
   if dieselbeForderung && !vermoegenEntdeckt && Datum.le neu (zurueckgezogen.plusMonate 6) then .ausgeschlossen else .nichtGeregelt
 
-/-- Zurückgezogen am 10. März 2027: gesperrt bis 10. September 2027, wenn es um dieselbe Forderung geht. -/
+/-- Zurückgezogen am 10. März 2027: gesperrt bis 10. September 2027, wenn es um dieselbe Forderung geht. Zurückgezogen am 12. März 2027: Die Sperre endet am Sonntag, 12. September, der Antrag vom Montag ist zulässig (Zeitablauf, Gegenlesart im Kopf). -/
 theorem io_antrag_sperre :
-    neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ true false = .ausgeschlossen ∧ neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ true false = .nichtGeregelt ∧ neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ false false = .nichtGeregelt ∧ neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ true true = .nichtGeregelt := by
+    neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 9, 10⟩ true false = .ausgeschlossen ∧ neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 9, 11⟩ true false = .nichtGeregelt ∧ neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ false false = .nichtGeregelt ∧ neuerAntrag ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ true true = .nichtGeregelt ∧
+    neuerAntrag ⟨2027, 3, 12⟩ ⟨2027, 9, 12⟩ true false = .ausgeschlossen ∧ neuerAntrag ⟨2027, 3, 12⟩ ⟨2027, 9, 13⟩ true false = .nichtGeregelt := by
   decide
 
 /-- § 70 Abs 2 letzter Satz: Darf die Tagsatzung zur Vernehmung verschoben werden? Nur von Amts wegen und nicht, damit Raten vereinbart werden. `none` für Anträge bis 30. Juni 2010.

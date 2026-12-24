@@ -216,7 +216,8 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- Eröffnungsgrund nach §§ 66, 67 IO: Zahlungsunfähigkeit geht vor; Überschuldung gilt nur für die
-    Schuldner des § 67 Abs 1.
+    Schuldner des § 67 Abs 1. Von § 67 Abs 2 setzt die Funktion nur um, dass Überschuldung als Grund an die
+    Stelle der Zahlungsunfähigkeit tritt, nicht die übrigen sinngemäß geltenden Regeln.
     * @key p66/abs1
     * @key p67/abs1
     * @key p67/abs2 -/

@@ -45,6 +45,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 59 1/17, § 60 7/16, 
 
 * **§ 60 Abs 1 Satz 2** nennt nur den Sanierungsplan. Für den Zahlungsplan folgt das Modell VwGH Ra 2022/08/0005. Für andere Aufhebungen gibt § 60 keine Regel für Massegläubiger: `nichtGeregelt`; dazu RS0110274.
 * **Nach Sanierungsplan oder Zahlungsplan** gilt für Insolvenzgläubiger der Plan (§§ 62, 156, 193 ff), im Abschöpfungsverfahren sind Exekutionen einzelner Gläubiger unzulässig (§ 206 Abs 1). Das Ergebnis verweist darauf.
+* **Exekution aus dem Anmeldungsverzeichnis** (§ 61): § 61 unterscheidet nicht, wie das Verfahren geendet hat. Das Ergebnis nennt deshalb den Umfang nach `zugriff`: nach einem Plan nur, was er vorsieht; im Abschöpfungsverfahren keine Exekution (§ 206 Abs 1, `NOR40236989`).
 * **Tag der Rechtskraft:** Der Schuldner verfügt ab diesem Tag wieder frei.
 
 ## Zeitlicher Bereich
@@ -66,7 +67,6 @@ namespace AustrianLawLean.IO.AufhebungWirkungen
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Der Schuldner (§ 59) -/
 
@@ -181,14 +181,32 @@ theorem io_kosten_trotz_sieg :
 
 /-! ## Exekution aus dem Anmeldungsverzeichnis (§ 61) -/
 
-/-- § 61 Satz 1: Kann auf Grund der Eintragung in das Anmeldungsverzeichnis Exekution geführt werden? `aufgehoben`: Die Aufhebung ist rechtskräftig (RS0108263). `bedingungErfuellt`: `ja`, wenn die Forderung unbedingt ist oder der Eintritt der Bedingung nachgewiesen wird (RS0001299).
-    * @key p61/t1/satz1 -/
-def exekutionAusVerzeichnis (aufgehoben festgestellt bestritten : Bool) (bedingungErfuellt : Wertung) : Ausgang :=
-  if !aufgehoben then .ausgeschlossen else if festgestellt && !bestritten then folgeWenn bedingungErfuellt else .nichtGeregelt
+/-- Ergebnis zur Exekution aus dem Anmeldungsverzeichnis. -/
+inductive Verzeichnistitel where
+  /-- Exekution ist möglich, im angegebenen Umfang. -/
+  | exekution (umfang : Zugriff)
+  /-- Derzeit nicht zulässig. -/
+  | unzulaessig
+  /-- § 61 gibt keinen Titel. -/
+  | nichtGeregelt
+  /-- Es ist noch nicht geklärt, ob die Bedingung eingetreten ist. -/
+  | offen
+  deriving DecidableEq, Repr
 
-/-- Mit jeder fehlenden Voraussetzung. -/
+/-- § 61 Satz 1: Kann ein Insolvenzgläubiger auf Grund der Eintragung in das Anmeldungsverzeichnis Exekution führen, und in welchem Umfang? `aufhebung`: wie das Verfahren rechtskräftig geendet hat; `none`, solange es das nicht hat (RS0108263). Bei `abschoepfung` läuft das Abschöpfungsverfahren noch. `bedingungErfuellt`: `ja`, wenn die Forderung unbedingt ist oder der Eintritt der Bedingung nachgewiesen wird (RS0001299).
+    * @key p61/t1/satz1 -/
+def exekutionAusVerzeichnis (aufhebung : Option Aufhebung) (festgestellt bestritten : Bool) (bedingungErfuellt : Wertung) : Verzeichnistitel :=
+  match aufhebung with
+  | none | some .abschoepfung => .unzulaessig
+  | some a =>
+    if !festgestellt || bestritten then .nichtGeregelt
+    else match bedingungErfuellt with | .ja => .exekution (zugriff a (.insolvenz true)) | .nein => .nichtGeregelt | .offen => .offen
+
+/-- Mit jeder fehlenden Voraussetzung und jeder Art der Aufhebung. -/
 theorem io_titel_aus_verzeichnis :
-    exekutionAusVerzeichnis true true false .ja = .besteht ∧ exekutionAusVerzeichnis false true false .ja = .ausgeschlossen ∧ exekutionAusVerzeichnis true true true .ja = .nichtGeregelt ∧ exekutionAusVerzeichnis true false false .ja = .nichtGeregelt ∧ exekutionAusVerzeichnis true true false .nein = .nichtGeregelt := by
+    let e := exekutionAusVerzeichnis
+    e (some .sonst) true false .ja = .exekution .ganzerRest ∧ e (some .sanierungsplan) true false .ja = .exekution .nurNachPlan ∧ e (some .zahlungsplan) true false .ja = .exekution .nurNachPlan ∧ e (some .abschoepfung) true false .ja = .unzulaessig ∧ e none true false .ja = .unzulaessig ∧
+    e (some .sonst) true true .ja = .nichtGeregelt ∧ e (some .sonst) false false .ja = .nichtGeregelt ∧ e (some .sonst) true false .nein = .nichtGeregelt ∧ e (some .sonst) true false .offen = .offen := by
   decide
 
 /-- § 61 Satz 2: Darf für dieselbe Forderung eine Exekution aus einem zweiten Titel bewilligt werden? Nicht, solange das Exekutionsverfahren aus dem ersten läuft; eine trotzdem bewilligte ist einzustellen.

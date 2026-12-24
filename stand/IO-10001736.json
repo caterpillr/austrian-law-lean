@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     },
@@ -43,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     },
@@ -1476,6 +1478,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12039485"
       ]
     },
     {
@@ -1489,6 +1494,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12160331"
       ]
     },
     {
@@ -1502,6 +1510,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12160332"
       ]
     },
     {
@@ -1515,6 +1526,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Kostendeckung.lean"
+      ],
+      "historisch": [
+        "NOR12039486"
       ]
     },
     {
@@ -1531,6 +1545,97 @@
       ],
       "historisch": [
         "NOR12039487"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40118452",
+      "hash": "sha256:8d66f67a4585342556f816e41d86ab0610e0ac033d22b81243e564916714be4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72a",
+      "dokumentnummer": "NOR40118453",
+      "hash": "sha256:bc81f993872273ef6640cf7f1c0233cd033824e856b248a2a684df9a8540e2e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "72d",
+      "dokumentnummer": "NOR40118027",
+      "hash": "sha256:456102e513a43e41a38b095f3ebae9eb995faa2038498728919e7bd7829b968f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40194007",
+      "hash": "sha256:6e6099bd1219b6145615170532eddbda411627622a8285c04f8b42ea7e85b728",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "183a",
+      "dokumentnummer": "NOR40233192",
+      "hash": "sha256:e17b4334042fbfd9f112dca6e741c92ba8f3ee10541dea217a8dddb8c75ac1b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "206",
+      "dokumentnummer": "NOR40236989",
+      "hash": "sha256:1ea62f2241818f34d0ce6dcddc958a7c34a28ef5b9756bb903d08aa9ef21a39c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40233199",
+      "hash": "sha256:79569a9c3438b690848e887b1c172d1abe37242ea6d5bde7d82fd1fcdcd9c382",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Kostendeckung.lean"
       ]
     }
   ],

@@ -44,6 +44,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 46 11/179, § 47 4/50
 
 ## Auslegung
 
+* **Abgaben auf Löhne** (§ 46 Z 2 Satz 3) folgen dem Rang des Lohns nur „im Insolvenzverfahren eines Unternehmers“. Sonst zählt nach Satz 1, wann der Sachverhalt verwirklicht wurde; ist ungeklärt, ob der Schuldner Unternehmer ist, ist der Rang nur dann nicht `offen`, wenn beide Wege gleich enden.
+* **Bestattung** (§ 46 Z 7): Kostet sie mehr als eine einfache, sind die Kosten geteilt (`bestattungskosten`): Der einfache Anteil bleibt Masseforderung.
 * **Tag der Bekanntmachung:** Die Wirkung beginnt am Folgetag (§ 2 Abs 1); Leistungen am Tag der Bekanntmachung gehören zur Zeit davor.
 * **Umkehrschlüsse:** `insolvenz` steht, wo Gesetz oder Rechtsprechung die Insolvenzforderung nennt. Sonst steht `nichtGeregelt`; ob es dann eine Insolvenzforderung nach § 51 Abs 1 ist, prüft `IO.Insolvenzforderungen`.
 * **Anteile in Cent** werden abgerundet; die Restcent verteilt das Modell nicht.
@@ -61,7 +63,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 46 11/179, § 47 4/50
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 46, 47, 50, 51 Abs 2 Z 2 IO (Masseforderungen, Beendigungsansprüche, Rangordnung bei zu wenig Geld, Quote), OGH RS0064127, RS0132616, RS0130658 | `io_rang_nach_zeit`, `io_beendigung_faelle`, `io_nichtzahlung_nach_25_unerheblich`, `io_vertrag_und_uebrige`, `io_persoenliche_abgabe`, `io_masse_im_zweifel`, `io_rangordnung_beispiel`, `io_gruppen_zuordnung`, `io_verhaeltnis_hoechstens_masse`, `io_rueckforderung_faelle`, `io_quote_beispiel`
+-- Modultabelle: §§ 46, 47, 50, 51 Abs 2 Z 2 IO (Masseforderungen, Beendigungsansprüche, Rangordnung bei zu wenig Geld, Quote), OGH RS0064127, RS0132616, RS0130658 | `io_rang_nach_zeit`, `io_beendigung_faelle`, `io_nichtzahlung_nach_25_unerheblich`, `io_vertrag_und_uebrige`, `io_bestattung_geteilt`, `io_persoenliche_abgabe`, `io_masse_im_zweifel`, `io_rangordnung_beispiel`, `io_gruppen_zuordnung`, `io_verhaeltnis_hoechstens_masse`, `io_rueckforderung_faelle`, `io_quote_beispiel`
 
 namespace AustrianLawLean.IO.Masseforderungen
 
@@ -154,15 +156,15 @@ inductive Forderung where
   | abgabe (sachverhalt : Datum)
   /-- Forderung eines Arbeitnehmers. -/
   | arbeitnehmer (a : Arbeit)
-  /-- Abgabe oder Fondsbeitrag, der auf eine Arbeitnehmerforderung entfällt. -/
-  | lohnabgabe (a : Arbeit)
+  /-- Abgabe oder Fondsbeitrag, der auf eine Arbeitnehmerforderung entfällt: ob der Schuldner Unternehmer ist, die Arbeitnehmerforderung und der Tag, an dem der auslösende Sachverhalt verwirklicht wurde. -/
+  | lohnabgabe (unternehmer : Wertung) (a : Arbeit) (sachverhalt : Datum)
   /-- Forderung aus einem Vertrag, in den der Verwalter eingetreten ist. -/
   | vertrag (v : Vertragsteil)
   /-- Aus einer Rechtshandlung des Verwalters, auch Schadenersatz. -/
   | handlungVerwalter
   /-- Rechtsgrundlos in die Masse oder an den Schuldner gelangt, an diesem Tag. -/
   | bereicherung (am : Datum)
-  /-- Bestattung des Schuldners; ob die Kosten die einer einfachen Bestattung sind. -/
+  /-- Teil der Bestattungskosten des Schuldners: ob er noch zu einer einfachen Bestattung gehört (`bestattungskosten` teilt den Betrag). -/
   | bestattung (einfach : Wertung)
   /-- Belohnung eines bevorrechteten Gläubigerschutzverbandes. -/
   | glaeubigerschutzverband
@@ -185,16 +187,23 @@ def rang (bekanntmachung : Datum) (f : Forderung) : Rang :=
   else match f with
     | .verfahrenskosten | .verwaltung | .handlungVerwalter | .glaeubigerschutzverband => .masse
     | .abgabe t | .bereicherung t => if nachEroeffnung bekanntmachung t then .masse else .insolvenz
-    | .arbeitnehmer a | .lohnabgabe a => a.rang bekanntmachung
+    | .arbeitnehmer a => a.rang bekanntmachung
+    | .lohnabgabe u a t =>
+      let nachSachverhalt : Rang := if nachEroeffnung bekanntmachung t then .masse else .insolvenz
+      match u with
+      | .ja => a.rang bekanntmachung
+      | .nein => nachSachverhalt
+      | .offen => if a.rang bekanntmachung = nachSachverhalt then nachSachverhalt else .offen
     | .vertrag .nachher | .vertrag .unteilbar => .masse
     | .vertrag .vorherTeilbar => .insolvenz
     | .vertrag .anderes | .andere => .nichtGeregelt
     | .bestattung w => match w with | .ja => .masse | .nein => .nichtGeregelt | .offen => .offen
 
-/-- Bekanntmachung am 12. November 2026: Lohn, Steuer und Bereicherung vom selben Tag gehören zur Zeit davor. Verfahren vor dem 1. Juli 2010 rechnet das Modell nicht. -/
+/-- Bekanntmachung am 12. November 2026: Lohn, Steuer und Bereicherung vom selben Tag gehören zur Zeit davor. Die Abgabe auf den Lohn folgt beim Unternehmer dem Lohn, sonst dem Tag des Sachverhalts. Verfahren vor dem 1. Juli 2010 rechnet das Modell nicht. -/
 theorem io_rang_nach_zeit :
     let r := rang ⟨2026, 11, 12⟩
-    r (.arbeitnehmer (.entgelt ⟨2026, 11, 12⟩)) = .insolvenz ∧ r (.arbeitnehmer (.entgelt ⟨2026, 11, 13⟩)) = .masse ∧ r (.lohnabgabe (.entgelt ⟨2026, 11, 12⟩)) = .insolvenz ∧ r (.lohnabgabe (.entgelt ⟨2026, 11, 13⟩)) = .masse ∧
+    r (.arbeitnehmer (.entgelt ⟨2026, 11, 12⟩)) = .insolvenz ∧ r (.arbeitnehmer (.entgelt ⟨2026, 11, 13⟩)) = .masse ∧ r (.lohnabgabe .ja (.entgelt ⟨2026, 11, 12⟩) ⟨2026, 11, 30⟩) = .insolvenz ∧ r (.lohnabgabe .ja (.entgelt ⟨2026, 11, 13⟩) ⟨2026, 11, 30⟩) = .masse ∧
+    r (.lohnabgabe .nein (.entgelt ⟨2026, 11, 12⟩) ⟨2026, 11, 30⟩) = .masse ∧ r (.lohnabgabe .nein (.entgelt ⟨2026, 11, 12⟩) ⟨2026, 11, 12⟩) = .insolvenz ∧ r (.lohnabgabe .offen (.entgelt ⟨2026, 11, 12⟩) ⟨2026, 11, 30⟩) = .offen ∧ r (.lohnabgabe .offen (.entgelt ⟨2026, 11, 13⟩) ⟨2026, 11, 30⟩) = .masse ∧
     r (.abgabe ⟨2026, 11, 12⟩) = .insolvenz ∧ r (.abgabe ⟨2026, 11, 13⟩) = .masse ∧ r (.bereicherung ⟨2026, 11, 12⟩) = .insolvenz ∧ r (.bereicherung ⟨2026, 11, 13⟩) = .masse ∧
     rang ⟨2010, 6, 30⟩ .verfahrenskosten = .offen ∧ rang ⟨2010, 7, 1⟩ .verfahrenskosten = .masse := by
   decide
@@ -203,7 +212,7 @@ theorem io_rang_nach_zeit :
 theorem io_beendigung_faelle :
     let r := fun e => rang ⟨2026, 11, 12⟩ (.arbeitnehmer (.beendigung e))
     r .vorEroeffnungErklaert = .insolvenz ∧ r (.nach25 false) = .insolvenz ∧ r .durchVerwalter = .masse ∧ r (.durchArbeitnehmer .ja) = .masse ∧ r (.durchArbeitnehmer .nein) = .insolvenz ∧ r (.durchArbeitnehmer .offen) = .offen ∧
-    r .offenesEntgeltMasseunzulaenglich = .masse ∧ r .anders = .nichtGeregelt ∧ rang ⟨2026, 11, 12⟩ (.arbeitnehmer .beendigungNeu) = .masse ∧ rang ⟨2026, 11, 12⟩ (.lohnabgabe (.beendigung (.nach25 false))) = .insolvenz := by
+    r .offenesEntgeltMasseunzulaenglich = .masse ∧ r .anders = .nichtGeregelt ∧ rang ⟨2026, 11, 12⟩ (.arbeitnehmer .beendigungNeu) = .masse ∧ rang ⟨2026, 11, 12⟩ (.lohnabgabe .ja (.beendigung (.nach25 false)) ⟨2026, 12, 31⟩) = .insolvenz := by
   decide
 
 /-- § 51 Abs 2 Z 2 lit a: Tritt der nach § 25 Gekündigte in der Frist noch wegen offenen Entgelts aus, ändert das am Rang nichts.
@@ -216,6 +225,14 @@ theorem io_vertrag_und_uebrige :
     let r := rang ⟨2026, 11, 12⟩
     r (.vertrag .nachher) = .masse ∧ r (.vertrag .vorherTeilbar) = .insolvenz ∧ r (.vertrag .unteilbar) = .masse ∧ r (.vertrag .anderes) = .nichtGeregelt ∧ r .verfahrenskosten = .masse ∧ r .verwaltung = .masse ∧ r .handlungVerwalter = .masse ∧
     r .glaeubigerschutzverband = .masse ∧ r (.bestattung .ja) = .masse ∧ r (.bestattung .nein) = .nichtGeregelt ∧ r (.bestattung .offen) = .offen ∧ r .andere = .nichtGeregelt := by
+  decide
+
+/-- § 46 Z 7: Teilt die Kosten der Bestattung in Cent: der Teil, den eine einfache Bestattung gekostet hätte (Masseforderung), und der Rest. Was einfach ist, richtet sich nach Ortsgebrauch, Stand und Vermögen (RS0111506) und ist Eingabe.
+    * @key p46/z7 -/
+def bestattungskosten (kosten einfache : Nat) : Nat × Nat := (min kosten einfache, kosten - einfache)
+
+/-- Bestattung um 9.000 Euro, eine einfache hätte 6.000 Euro gekostet: 6.000 Euro sind Masseforderung. -/
+theorem io_bestattung_geteilt : bestattungskosten 900000 600000 = (600000, 300000) ∧ bestattungskosten 500000 600000 = (500000, 0) := by
   decide
 
 /-- § 46 Z 2 Satz 2: Anteil einer persönlichen Abgabe (etwa Einkommensteuer), der Masseforderung ist, in Cent. `anderesEinkommen`: Teil, der nach dem Bescheid auf Einkommen außerhalb der Masse entfällt.
@@ -337,7 +354,7 @@ theorem io_rueckforderung_faelle : rueckforderbar .masseglaeubiger = .ausgeschlo
 
 /-! ## Die Quote (§ 50) -/
 
-/-- § 50: Zahlung in Cent auf eine Insolvenzforderung: Vom Vermögen gehen Masseforderungen und Absonderungsansprüche ab, der Rest wird nach dem Verhältnis der Beträge verteilt. `summe`: alle Insolvenzforderungen.
+/-- § 50: Zahlung in Cent auf eine Insolvenzforderung: Vom Vermögen gehen Masseforderungen und die Beträge ab, die Absonderungsgläubiger daraus tatsächlich bekommen (nicht ihre ganze Forderung); der Rest wird nach dem Verhältnis der Beträge verteilt. `absonderung`: diese Beträge. `summe`: alle Insolvenzforderungen.
     * @key p50/t1 -/
 def quotenzahlung (vermoegen masseforderungen absonderung summe forderung : Nat) : Nat := anteil (vermoegen - masseforderungen - absonderung) summe forderung
 
