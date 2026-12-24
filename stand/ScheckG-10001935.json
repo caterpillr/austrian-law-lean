@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10001935",
+  "indizes": [
+    "21/06 Wertpapierrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "ScheckG",
+      "gesetzesnummer": "10001935",
+      "art": "Art",
+      "nummer": "55",
+      "dokumentnummer": "NOR12025970",
+      "hash": "sha256:1e6707db01e9dcadd1df2d025bfe23099f34d783d852bf8b689250f7fca0c7cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ]
+    }
+  ]
+}

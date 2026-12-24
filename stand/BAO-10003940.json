@@ -51,13 +51,14 @@
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean",
         "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean",
         "AustrianLawLean/FinStrG/Verhandlung.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
-        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean",
-        "AustrianLawLean/FinStrG/CovidFristen.lean"
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
     },
     {

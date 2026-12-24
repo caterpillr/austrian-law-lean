@@ -436,6 +436,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/GRBG/Beschwerde.lean",
         "AustrianLawLean/GSchG/Listen.lean",
         "AustrianLawLean/PersFrBVG/Festnahme.lean",

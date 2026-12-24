@@ -1,0 +1,23 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000013",
+  "indizes": [
+    "5000 Hauptschule, Pflichtschule, Volksschule"
+  ],
+  "normen": [
+    {
+      "kurz": "TirSchOG",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LTI40047584",
+      "hash": "sha256:acb3082e2a8ed67370cc599a6afdfa6ea71e0381617aa0184f36f7ae423896aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Tirol"
+    }
+  ]
+}
