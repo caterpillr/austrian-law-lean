@@ -53,7 +53,8 @@ open ABGB.Verzug in
     § 918 Abs 1 ABGB vor?
     **Antwort:** Nein. Er hat in der Nachfrist geleistet; im Modell sind dann die Voraussetzungen nicht erfüllt (`nachholung_in_nachfrist_vermeidet_ruecktritt`). Leistet er
     erst am 21. April, ist die Nachfrist fruchtlos abgelaufen und die Voraussetzungen sind erfüllt (im Modell): Eine zu späte Leistung heilt nicht. Ob die Nachfrist
-    „angemessen“ war und ob der Rücktritt angedroht wurde, sind in diesem Beispiel angenommene Wertungen. Die Nachfrist wurde nach dem Ende der Leistungszeit gesetzt; eine
+    „angemessen“ war und ob der Rücktritt angedroht wurde, sind in diesem Beispiel angenommene Wertungen; ebenso, dass er die Erfüllung nicht verweigert hat und
+    die Nachholung nicht aussichtslos war und der Gläubiger selbst vertragstreu ist (bei Verweigerung oder Aussichtslosigkeit entfiele nach der Rechtsprechung die Nachfrist, `ABGB.Verzug.ruecktritt_bei_verweigerung`). Die Nachfrist wurde nach dem Ende der Leistungszeit gesetzt; eine
     früher gesetzte zählt im Modell nicht (Ergebnis `offen`, `vorzeitige_nachfrist_nie_ja`). -/
 theorem frage_nachholung_in_nachfrist :
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis, ⟨⟨2027, 4, 20⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .nein ∧
@@ -72,6 +73,20 @@ theorem frage_haustuer_ohne_urkunde :
     (ruecktrittsfrist vertrag none).ende = ⟨2028, 3, 24⟩ ∧
     ausgeuebt KSchG.Ruecktritt.haustuer vertrag none [⟨⟨2028, 3, 24⟩, .handlung .ruecktrittAbsenden⟩] ⟨2028, 3, 24⟩ = .ja ∧
     ausgeuebt KSchG.Ruecktritt.haustuer vertrag none [⟨⟨2028, 3, 25⟩, .handlung .ruecktrittAbsenden⟩] ⟨2028, 3, 25⟩ = .offen := by
+  decide +kernel
+
+/-! ## § 918 ABGB: Verweigerung der Erfüllung -/
+
+open ABGB.Verzug in
+/-- **Frage:** Der Handwerker soll bis zum 31. März 2027 liefern. Schon am 10. März erklärt er ernsthaft und endgültig, er werde nicht liefern. Muss ich
+    den Termin abwarten und eine Nachfrist setzen, bevor die Voraussetzungen des Rücktritts nach § 918 ABGB erfüllt sind?
+    **Antwort:** Nein. Nach der Rechtsprechung des OGH (RS0018416, RS0024465) kann bei ernsthafter Verweigerung auch schon vor Fälligkeit ohne Nachfrist
+    zurückgetreten werden; der Wortlaut des § 918 Abs 1 ABGB nennt diese Ausnahme nicht. Angenommen sind ein entgeltlicher Vertrag, dass ich selbst
+    vertragstreu bin, dass noch nichts geliefert ist, und dass die Weigerung wirklich ernsthaft und endgültig ist (eine Wertung des Einzelfalls; steht sie nicht fest, ist das Ergebnis offen).
+    Der Rücktritt selbst muss noch erklärt werden; das rechnet das Modell nicht. -/
+theorem frage_verweigerung_vor_faelligkeit :
+    ({ ABGB.Verzug.beispiel with erfuellungVerweigert := .ja } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .ja ∧
+    ({ ABGB.Verzug.beispiel with erfuellungVerweigert := .offen } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Pflichten
