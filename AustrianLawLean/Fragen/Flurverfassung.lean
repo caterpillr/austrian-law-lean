@@ -29,7 +29,7 @@ theorem frage_ktn_vorstand_haelfte : vorstandBeschlussfaehig 10 5 = true := by
   decide
 
 open AustrianLawLean.OoeFLG.Verfahren in
-/-- **Frage:** Der Oberösterreichische Ausschuss hat zehn Mitglieder. Fünf sind anwesend, darunter der Obmann. Ist der Ausschuss
+/-- **Frage:** Der Oberösterreichische Ausschuss hat zehn Mitglieder. Alle sind nachweisbar eingeladen, fünf sind anwesend, darunter der Obmann. Ist der Ausschuss
 beschlussfähig?
     **Antwort:** Nein, die Zahl muss mehr als die Hälfte sein, also mindestens sechs (§ 9 Abs 3). Anders als in Kärnten genügt
     hier die Hälfte nicht. -/
@@ -37,7 +37,7 @@ theorem frage_ooe_ausschuss_haelfte : ausschussBeschlussfaehig true true 10 5 = 
   decide
 
 open AustrianLawLean.Flurverfassung.Zustimmung in
-/-- **Frage:** Bei der vorläufigen Übernahme von Grundabfindungen stimmt eine von drei übernehmenden Parteien zu, zwei geben
+/-- **Frage:** Bei der vorläufigen Übernahme von Grundabfindungen in Oberösterreich (heutige Fassung) stimmt eine von drei übernehmenden Parteien zu, zwei geben
 keine Erklärung ab. Ist das Zustimmungsquorum von zwei Dritteln erfüllt?
     **Antwort:** Ja, wer keine Erklärung abgibt, gilt als zustimmend (§ 22 Abs 1 Z 6); es sind dann alle drei zustimmend. -/
 theorem frage_ooe_uebernahme_schweigen : zweiDrittelZustimmung 1 0 2 = true := by
@@ -51,7 +51,7 @@ theorem frage_bgld_teilung_zwei_drittel : teilungsantragZweiDrittel 4 6 = true :
   decide
 
 open AustrianLawLean.VbgFLG.Verfahren in
-/-- **Frage:** In Vorarlberg hat ein Grundstück 70 Ar Fläche unter den Abfindungsgrundstücken eines Verfahrens, die anderen beiden Parteien zusammen 30 Ar. Stimmt nur der Eigentümer mit 70 Ar zu und lehnen die anderen ab: genügt das für das Zustimmungserfordernis der vorläufigen Übernahme?
+/-- **Frage:** In Vorarlberg hat eine von drei Parteien Abfindungsgrundstücke mit 70 Ar, die beiden anderen zusammen 30 Ar. Stimmt nur der Eigentümer mit 70 Ar zu und lehnen die anderen ab: genügt das für das Zustimmungserfordernis der vorläufigen Übernahme?
     **Antwort:** Ja, nach Fläche genügen 70 von 100 Ar (§ 22 Abs 1 lit d). Die übrigen Voraussetzungen der vorläufigen Übernahme (§ 22 Abs 1 lit a bis c) sind damit nicht geprüft. -/
 theorem frage_vbg_flaeche_allein : zweiDrittelFlaeche 70 100 = true := by
   decide

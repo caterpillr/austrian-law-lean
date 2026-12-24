@@ -14,7 +14,7 @@ oder Erweiterung eines Plans (Vbg. § 16a Abs 2 letzter Satz, `LVB40045101`); da
 ## Geltungsbeginn
 
 Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
-Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
+Die Funktion mit Stichtag (`uvpPflichtAb`) gibt für einen Stichtag vor dem übergebenen Datum `offen`.
 
 ## Lesarten
 
@@ -31,8 +31,8 @@ Keine Entscheidung zu diesen Schwellen im Modell eingetragen. Das Modell folgt d
 
 * **Grenze 30 ha (`uvp_grenze_30ha`):** 3 000 Ar lösen die Pflicht nach der Entwässerungs-Schwelle nicht aus, 3 001 Ar schon.
 * **Gelände nur mit Fläche (`uvp_gelaende_grenze`):** Eine Höhenänderung von mehr als einem Meter auf 2 000 Ar löst nichts aus,
-  auf 2 001 Ar schon; ohne Höhenänderung nie.
-* **Offene Lage bleibt offen (`uvp_offen`):** Sind die Zahlenschwellen nicht erfüllt und ist die Schutzgebiets-Wertung offen,
+  auf 2 001 Ar schon; ohne Höhenänderung zum Beispiel auch auf 5 000 Ar nichts.
+* **Offene Lage bleibt offen (ausgewiesen, `uvp_offen`):** Sind die Zahlenschwellen nicht erfüllt, eine Wertung offen und keine `ja`,
   ist die UVP-Pflicht offen und nicht „nein“.
 
 ## Nicht modelliert
@@ -61,7 +61,7 @@ def uvpPflicht (a b : Bool) (c d : Wertung) : Wertung :=
   Wertung.oder (Wertung.ofBool a) (Wertung.oder (Wertung.ofBool b) (Wertung.oder c d))
 
 /-- UVP-Pflicht für einen Stichtag: nur, wenn die Fassung mit den Schwellen (Datum `ab`, Zahl `JJJJMMTT`) gilt; davor `offen`
-(Baustein `Flurverfassung.Fassung`). Datum der Schwellen: Kärnten 20140101, Burgenland 20070403. -/
+(Baustein `Flurverfassung.Fassung`). Datum der Schwellen: Kärnten 20140101. -/
 def uvpPflichtAb (ab stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung ab stichtag (uvpPflicht a b c d)
 

@@ -32,7 +32,7 @@ die Entscheidung bei Stimmengleichheit (§ 11 Abs 4), die Schwellen der UVP-Pfli
 Die UVP-Schwellen (§ 20a Abs 2) und die Auflagefrist (§ 20b Abs 4) gelten nach RIS „ab“ seit 1. Jänner 2014; davor `offen`
 (Funktionen `uvpPflichtKtnAm`, `auflageFristKtnAm`). § 11 und § 115 gelten nach RIS „ab“ seit der Stammfassung vom 8. August 1979.
 Gelesen: §§ 117 bis 119 (Strafen, Verweisungen, Umsetzung von Unionsrecht). Frühere Wortlaute der modellierten Stellen sind nicht
-hinterlegt; ob § 11 Abs 4 oder § 20b vor 2014 anders lauteten, ist nicht geprüft.
+hinterlegt; ob § 20b vor 2014 anders lautete, ist nicht geprüft.
 
 ## Lesarten
 
@@ -66,9 +66,9 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
 * **Stichstimme (`vorstand_gleichstand`):** Bei Gleichstand von drei zu drei entscheidet allein die Stimme des Obmannes.
 * **Umlage (§ 115 Abs 2):** Die Umlage nach dem Wert der Grundabfindungen steht im gemeinsamen Baustein
   `AustrianLawLean/Flurverfassung/Umlage.lean` (Rest von einem Cent, Monotonie); dieses Modul rechnet sie nicht selbst.
-* **Grenze 30 ha (`uvp_grenze_30ha`):** 3 000 Ar lösen die Pflicht nach lit a nicht aus, 3 001 Ar schon.
-* **Offene Wertung bleibt offen (`uvp_offen`):** Sind lit a und lit b nicht erfüllt und ist die Lage nach lit c offen, ist die
-  UVP-Pflicht offen und nicht „nein“.
+* **Grenze 30 ha (`uvp_grenze_30ha_ktn`):** 3 000 Ar lösen die Pflicht nach lit a nicht aus, 3 001 Ar schon.
+* **Offene Wertung bleibt offen (ausgewiesen, `uvp_offen_ktn`):** Sind lit a, lit b und lit d nicht erfüllt und ist die Lage nach
+  lit c offen, ist die UVP-Pflicht offen und nicht „nein“.
 * **Auflagefrist (`auflage_grenze`):** 42 Tage genügen, 41 Tage nicht (sechs Wochen).
 
 ## Nicht modelliert
@@ -96,7 +96,7 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
   Vorstand): ob die Quoren des § 11 dort sinngemäß gelten, ist offen und nicht modelliert.
 -/
 
--- Modultabelle: § 11 Abs 1, Abs 4, § 20a Abs 2, § 20b Abs 4 K-FLG (Quoren, Stichstimme, UVP-Schwellen, Auflagefrist) | `wahl_drittel_grenze`, `vorstand_haelfte_grenze`, `vorstand_gleichstand`, `uvp_grenze_30ha`, `uvp_offen`, `auflage_grenze`
+-- Modultabelle: § 11 Abs 1, Abs 4, § 20a Abs 2, § 20b Abs 4 K-FLG (Quoren, Stichstimme, UVP-Schwellen, Auflagefrist) | `wahl_drittel_grenze`, `vorstand_haelfte_grenze`, `vorstand_gleichstand`, `uvp_grenze_30ha_ktn`, `auflage_grenze`
 
 namespace AustrianLawLean.KtnFLG.Verfahren
 
@@ -150,17 +150,17 @@ theorem vorstand_mehrheit :
   decide
 
 /-- Grenze 30 ha (§ 20a Abs 2 lit a): 3 000 Ar lösen die Pflicht nicht aus, 3 001 Ar schon. -/
-theorem uvp_grenze_30ha :
+theorem uvp_grenze_30ha_ktn :
     uvpEntwaesserung 3000 = false ∧ uvpEntwaesserung 3001 = true := by
   decide
 
-/-- Grenze 20 ha bei mehr als einem Meter (§ 20a Abs 2 lit b): 2 000 Ar nicht, 2 001 Ar ja; ohne Höhenänderung nie. -/
-theorem uvp_gelaende_grenze :
+/-- Grenze 20 ha bei mehr als einem Meter (§ 20a Abs 2 lit b): 2 000 Ar nicht, 2 001 Ar ja; ohne Höhenänderung zum Beispiel auch bei 5 000 Ar nicht. -/
+theorem uvp_gelaende_grenze_ktn :
     uvpGelaende true 2000 = false ∧ uvpGelaende true 2001 = true ∧ uvpGelaende false 5000 = false := by
   decide
 
-/-- Offene Lage bleibt offen (§ 20a Abs 2 lit c, Wertung): weder lit a noch lit b erfüllt, lit c offen, ergibt `offen`. -/
-theorem uvp_offen : uvpPflicht false false .offen .nein = .offen := by
+/-- Offene Lage bleibt offen (§ 20a Abs 2 lit c, Wertung): weder lit a, lit b noch lit d erfüllt, lit c offen, ergibt `offen` (ausgewiesen, entfaltet die Definition). -/
+theorem uvp_offen_ktn : uvpPflicht false false .offen .nein = .offen := by
   rfl
 
 /-- Eine erfüllte Schwelle genügt (§ 20a Abs 2 lit a): lit a erfüllt ergibt `ja`, auch bei offener Wertung. -/

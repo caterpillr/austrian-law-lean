@@ -56,12 +56,11 @@ Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer)
   allein; nach Köpfen (eins von drei) wäre es verfehlt. Die Zählweise entscheidet.
 * **Einzelteilung mit einem Drittel (`einzelteilung_grenze`):** Bei sechs bekannten Teilgenossen genügen zwei Erklärungen, eine nicht;
   im Wald genügen vier, drei nicht (zwei Drittel).
-* **Antragsfrist mit offenem Ende (`antrag_frist_samstag`):** Fällt das Ende der sechs Wochen auf einen Samstag, ist ein Antrag am
+* **Antragsfrist mit offenem Ende (`antrag_frist_samstag`):** Zum Beispiel: Fällt das Ende der sechs Wochen auf Samstag, den 18. April 2026, ist ein Antrag am
   folgenden Montag weder sicher rechtzeitig noch sicher verspätet.
 
 ## Nicht modelliert
 
-* § 16a Abs 2 letzter Satz (UVP auch bei Änderung oder Erweiterung eines Plans): nicht modelliert.
 * § 16b Abs 2 Satz 2 (die Behörde entscheidet binnen drei Monaten) und § 16b Abs 1 (Information der Behörden): nicht modelliert.
   Die drei Monate sind eine Monatsfrist ohne Fristende-Baustein im Modell.
 * § 22 Abs 1 lit a bis c und § 22 Abs 2 (Abstecken, Erläuterung der Abfindungen): nicht modelliert.
@@ -70,7 +69,8 @@ Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer)
   `einzelteilungZustimmung` gilt nur für die Auflösung.
 * § 62 (Ausgleichung nicht berücksichtigter Verhältnisse) und § 73 (Satzungen der Agrargemeinschaften): nicht modelliert.
 * Frühere Fassungen: außer den unter Geltungsbeginn genannten nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
-* § 15 Abs 2 (Aufbringung des Grundes nach den Abfindungsansprüchen) und § 16a Abs 2 (UVP-Schwellen): nicht modelliert.
+* § 15 Abs 2 (Aufbringung des Grundes nach den Abfindungsansprüchen) und § 16a Abs 2 (UVP-Schwellen, auch bei Änderung oder Erweiterung
+  eines Plans): nicht modelliert.
 * § 16b Abs 2 Satz 3 (Feststellung von Amts wegen): nicht modelliert.
 * Sinngemäße Anwendung des § 22 in Flurbereinigung (§ 29) und Teilung (§ 50 Abs 1, § 67): nicht modelliert.
 -/

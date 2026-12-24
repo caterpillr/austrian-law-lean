@@ -48,3 +48,33 @@ Gilt nur bei gerader Zahl; bei neun Mitgliedern verlangen beide fünf.
 
 ## Geprüft und richtig
 Quoren Ktn § 11 (Drittel, Hälfte), Oö. § 9 Abs 3, Bgld § 9 Abs 4; Schweigen als Zustimmung (Oö., Bgld); 2/3 nach Fläche; 2/3 und 1/4 der Anteile (§ 62, § 81); Stufen 5/7/9/11; UVP-Schwellen 30 ha/20 ha und 42 Tage Auflage (Ktn). Datumsfunktionen geben am Vortag `offen`/`none`; „ab“-Daten (§§ 11, 20a, 20b, 115; Oö. 9, 22; Bgld 9, 26, 50, 62, 81; Vbg 15, 16b, 22, 40) stimmen mit dem lokalen RIS-Zwischenspeicher überein. Die „…“-Zitate finden sich im Normtext (Ausnahme F14). Rechtsprechungsabfragen nicht nachgeprüft.
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| F1 | Wahl in Oberösterreich und Kärnten gleich dargestellt (Stichwahl, dann Los). |
+| F2 | Behaupteter Unterschied Köpfe/Parteien aus Befunden und Köpfen gestrichen. |
+| F3, F4 | Umlage-Baustein nur für Kärnten § 115 Abs 2 und den Grund nach Oö. § 16 Abs 2; Befund eingeschränkt. |
+| F5 | Frist nach § 16b Abs 2 Vbg. über `Grundlagen/Fristende`; zwischen rechnerischem und verschobenem Ende offen. |
+| F6 bis F9 | Unter „Nicht modelliert“ ergänzt. |
+| F10, F11 | Fragen auf das Quorum eingeschränkt. |
+| F12 | Fassung des § 50 Abs 2 ab 1. Jänner 2021 (§ 109 Abs 5). |
+| F13, F14 | Text berichtigt. |
+| F15 | Stichstimme gibt ohne abgegebene Stimme oder ohne bekannte Stimme des Obmannes `none`. |
+
+## Zweiter Durchgang: Lektüre je Gesetz
+
+Je Gesetz las ein eigener Agent den Gesetzestext gegen das Modell, mit eigenen Antworten vor dem Lesen des Modells. Kein
+berechnetes Quorum war falsch. Gefunden und behoben: falsche Satzangabe zu § 20b Abs 4 K-FLG; unzutreffende Aussage zum
+Quorum des § 31 K-FLG; § 41 Abs 1 Bgld. FLG als allgemeine Kostenregel dargestellt (er gilt für die Waldzusammenlegung);
+widersprüchliche Angaben zu den gelesenen Übergangsbestimmungen; Umlage-Baustein fälschlich für Burgenland und Vorarlberg
+genannt; unmögliche Eingaben (null Parteien, mehr Zustimmende als Beteiligte) erfüllen kein Quorum mehr; fehlende Lesarten
+(Enthaltungen, Miteigentum, gemischte Grundstücke) und fehlende Einträge unter „Nicht modelliert“.
+
+## Dritter Durchgang: Sätze und Prosa
+
+Ein weiterer Agent prüfte nur die Sätze und die Prosa. Gefunden und behoben: zu weite Aussagen zur offenen UVP-Wertung,
+falsche Funktionsnamen in den Köpfen der Bausteine, Befunde über ein beliebiges Datum mit Beweis nur für 2014
+(`ausFassung_vor`, `ausFassung_am` jetzt allgemein), Befunde aus Einzelbeispielen ohne „zum Beispiel“, ein Befund ohne Satz
+(Stimmenthaltung), unvollständige Fragen und doppelte Satznamen.

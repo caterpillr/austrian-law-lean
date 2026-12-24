@@ -48,13 +48,13 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
 
 ## Befunde
 
-* **Mehr als die Hälfte (`ausschuss_haelfte_grenze`):** Bei zehn Mitgliedern genügen sechs Anwesende, fünf nicht; bei
+* **Mehr als die Hälfte (`ausschuss_haelfte_grenze_ooe`):** Bei zehn Mitgliedern genügen sechs Anwesende, fünf nicht; bei
   neun Mitgliedern genügen fünf, vier nicht. Die Kärntner Regel „mindestens die Hälfte“ (K-FLG § 11 Abs 4) verlangt bei zehn
-  Mitgliedern dagegen fünf. Bei gerader Zahl unterscheiden sich die beiden Regeln;
+  Mitgliedern dagegen fünf. Bei zehn unterscheiden sich die beiden Regeln;
   bei ungerader Zahl (neun) verlangen beide fünf.
 * **Obmann und Einladung zwingend (`ausschuss_obmann_pflicht`):** Fehlt der Obmann oder eine nachweisbare Einladung, ist der
-  Ausschuss nicht beschlussfähig, auch wenn die Zahl stimmt.
-* **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt`):** Bei drei Parteien genügen eine ausdrückliche Zustimmung
+  Ausschuss nicht beschlussfähig, zum Beispiel auch bei neun von zehn Anwesenden.
+* **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt_ooe`):** Bei drei Parteien genügen eine ausdrückliche Zustimmung
   und zwei Schweigende für die vorläufige Übernahme; eine ausdrückliche Zustimmung und zwei Ablehnungen genügen nicht.
 * **Schweigen kippt nichts (`zustimmung_schweigen_monoton`):** Kommt eine schweigende Partei hinzu, kippt ein erfülltes
   Quorum nicht auf ‚nicht erfüllt‘.
@@ -78,7 +78,7 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
 * § 17 Abs 1 (Kosten nach Wert und sonstigem Vorteil) und § 102a (UVP, gleiche Zahlenschwellen wie in Kärnten): nicht modelliert.
 -/
 
--- Modultabelle: § 9 Abs 3 und Abs 5, § 22 Abs 1 Z 6 Oö. FLG 1979 (Beschlussfähigkeit, Stichstimme, Zustimmung zur vorläufigen Übernahme) | `ausschuss_haelfte_grenze`, `ausschuss_obmann_pflicht`, `zustimmung_schweigen_zaehlt`
+-- Modultabelle: § 9 Abs 3 und Abs 5, § 22 Abs 1 Z 6 Oö. FLG 1979 (Beschlussfähigkeit, Stichstimme, Zustimmung zur vorläufigen Übernahme) | `ausschuss_haelfte_grenze_ooe`, `ausschuss_obmann_pflicht`, `zustimmung_schweigen_zaehlt_ooe`
 
 namespace AustrianLawLean.OoeFLG.Verfahren
 
@@ -107,7 +107,7 @@ theorem zustimmung_oe_vor_2014 : zustimmungAm 20131231 1 0 2 = .offen :=
 
 /-- Grenze bei mehr als der Hälfte (§ 9 Abs 3): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun Mitgliedern
 vier nein, fünf ja (Obmann und Einladung vorhanden). -/
-theorem ausschuss_haelfte_grenze :
+theorem ausschuss_haelfte_grenze_ooe :
     ausschussBeschlussfaehig true true 10 5 = false ∧ ausschussBeschlussfaehig true true 10 6 = true ∧
     ausschussBeschlussfaehig true true 9 4 = false ∧ ausschussBeschlussfaehig true true 9 5 = true := by
   decide
@@ -126,7 +126,7 @@ theorem ausschuss_gleichstand :
 
 /-- Zustimmung durch Schweigen (§ 22 Abs 1 Z 6): der Baustein `Flurverfassung.Zustimmung` ergibt für drei Parteien, eine
 zustimmend und zwei schweigend: erfüllt; eine zustimmend und zwei ablehnend: nicht erfüllt. -/
-theorem zustimmung_schweigen_zaehlt :
+theorem zustimmung_schweigen_zaehlt_ooe :
     zweiDrittelZustimmung 1 0 2 = true ∧ zweiDrittelZustimmung 1 2 0 = false := by
   decide
 

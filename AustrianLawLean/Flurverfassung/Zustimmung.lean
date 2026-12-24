@@ -15,7 +15,7 @@ als Partei bzw. Kopf zählt, bestimmt der Aufrufer.
 ## Geltungsbeginn
 
 Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
-Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
+Die Funktion mit Stichtag (`zustimmungAb`) gibt für einen Stichtag vor dem übergebenen Datum `offen`.
 
 ## Lesarten
 
@@ -25,7 +25,7 @@ Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Sticht
 ## Befunde
 
 * **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt`):** Ein Ja und zwei Schweigende genügen bei drei Parteien,
-  ein Ja und ein Nein nicht.
+  ein Ja und zwei Nein nicht.
 * **Schweigen kippt nichts (`zustimmung_schweigen_monoton`):** Ein erfülltes Quorum bleibt erfüllt, wenn eine schweigende
   Partei hinzukommt.
 

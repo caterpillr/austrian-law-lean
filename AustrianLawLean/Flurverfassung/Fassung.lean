@@ -15,7 +15,7 @@ gerechnet.
 ## Geltungsbeginn
 
 Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
-Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
+Die Funktion mit Stichtag (`ausFassung`) gibt für einen Stichtag vor dem übergebenen Datum `offen`.
 
 ## Lesarten
 
@@ -46,13 +46,13 @@ def fassungGilt (ab stichtag : Nat) : Bool :=
 def ausFassung (ab stichtag : Nat) (w : Wertung) : Wertung :=
   if fassungGilt ab stichtag then w else .offen
 
-/-- Vor dem Fassungsdatum ist jedes Ergebnis offen (Befund `ausFassung_vor`). -/
-theorem ausFassung_vor (w : Wertung) : ausFassung 20140101 20131231 w = .offen := by
+/-- Vor dem Fassungsdatum ist jedes Ergebnis offen, für jedes Datum und jeden Stichtag davor (Befund `ausFassung_vor`). -/
+theorem ausFassung_vor (w : Wertung) {ab stichtag : Nat} (h : stichtag < ab := by decide) : ausFassung ab stichtag w = .offen := by
   unfold ausFassung fassungGilt
-  simp
+  simp [Nat.not_le.mpr h]
 
-/-- Am Fassungsdatum selbst gilt das Ergebnis unverändert (Befund `ausFassung_am`). -/
-theorem ausFassung_am (w : Wertung) : ausFassung 20140101 20140101 w = w := by
+/-- Am Fassungsdatum selbst gilt das Ergebnis unverändert, für jedes Datum (Befund `ausFassung_am`). -/
+theorem ausFassung_am (w : Wertung) (ab : Nat) : ausFassung ab ab w = w := by
   unfold ausFassung fassungGilt
   simp
 
@@ -60,6 +60,6 @@ theorem ausFassung_am (w : Wertung) : ausFassung 20140101 20140101 w = w := by
 example : ausFassung 20140101 20131231 .ja = .offen ∧ ausFassung 20140101 20140101 .ja = .ja := by
   constructor
   · exact ausFassung_vor .ja
-  · exact ausFassung_am .ja
+  · exact ausFassung_am .ja _
 
 end AustrianLawLean.Flurverfassung.Fassung

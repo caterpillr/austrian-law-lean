@@ -30,14 +30,15 @@ Wortlaut (Auszug):
 Modelliert werden fünf Stellen: die Beschlussfähigkeit und die Mehrheit im Ausschuss der Zusammenlegungsgemeinschaft (§ 9
 Abs 4 und 5), die Größe des Verwaltungsausschusses einer Agrargemeinschaft (§ 50 Abs 2), das Quorum des Teilungsantrags
 (§ 62 Abs 1) und des Regelungsantrags (§ 81 Abs 2) sowie das Zustimmungsquorum zur vorläufigen Übernahme (§ 26 Abs 1 lit e,
-im gemeinsamen Baustein `Flurverfassung/Zustimmung.lean`). Die Kostenregel des § 104 Abs 1 ist nicht modelliert; die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
+im gemeinsamen Baustein `Flurverfassung/Zustimmung.lean`). Die Kostenregel des § 104 Abs 1 ist nicht modelliert; die UVP-Schwellen (§ 16a Abs 2) sind hier nicht angeschlossen (der Baustein `Flurverfassung/UVP.lean` rechnet nur die
+Zahlenschwellen).
 
 ## Geltungsbeginn
 
 Nach RIS „ab“: § 9 seit 8. September 1979; § 26 seit 1. Jänner 2014 (§ 109 Abs 1 Bgld. FLG: die Fassung des Gesetzes LGBl. Nr. 79/2013
 tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 Abs 2 seit 1. Jänner 2021 (§ 109 Abs 5, Fassung LGBl. Nr. 83/2020); § 62 und § 81 seit der Stammfassung
 (22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2021 `none`) prüfen
-den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1. § 109 Abs 2 bis 6 sind gelesen.
+den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1 bis 6.
 Frühere Wortlaute sind nicht hinterlegt.
 
 ## Lesarten
@@ -59,10 +60,9 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
 
 ## Befunde
 
-* **Mehr als die Hälfte (`ausschuss_haelfte_grenze`):** Bei zehn Mitgliedern genügen sechs Anwesende, fünf nicht. Nach dem
+* **Mehr als die Hälfte (`ausschuss_haelfte_grenze_bgld`):** Bei zehn Mitgliedern genügen sechs Anwesende, fünf nicht. Nach dem
   Burgenländischen Gesetz ohne Obmann-Pflicht; das Kärntner Gesetz verlangt dagegen nur die Hälfte.
-* **Stimmenthaltung ist Nein (Befund aus dem Wortlaut):** Eine Enthaltung zählt wie eine Ablehnung, die Stichstimme des
-  Obmannes gilt bei Gleichstand.
+* **Stichstimme (`ausschuss_gleichstand_bgld`):** Bei drei zu drei entscheidet die Stimme des Obmannes.
 * **Verwaltungsausschuss wächst in Stufen (`verwaltungsausschuss_grenzen`):** 50 Mitglieder ergeben 5, 51 ergeben 7, 101 ergeben 9,
   151 ergeben 11. Der Sprung liegt jeweils genau zwischen 50 und 51, 100 und 101, 150 und 151.
 * **Größe nie fallend (`verwaltungsausschuss_monoton`):** Mehr Mitglieder der Agrargemeinschaft ergeben nie einen kleineren
@@ -86,7 +86,7 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
 * § 44 Z 5 (Flurbereinigung ohne Ausschuss): § 9 gilt dort nicht; nicht modelliert.
 -/
 
--- Modultabelle: § 9 Abs 4 und 5, § 26 Abs 1 lit e, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2 Bgld. FLG (Ausschuss, Verwaltungsausschuss, Teilungs- und Regelungsantrag, Zustimmung nach Köpfen) | `ausschuss_haelfte_grenze`, `verwaltungsausschuss_grenzen`, `verwaltungsausschuss_monoton`, `teilung_grenze`, `regelung_grenze`
+-- Modultabelle: § 9 Abs 4 und 5, § 26 Abs 1 lit e, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2 Bgld. FLG (Ausschuss, Verwaltungsausschuss, Teilungs- und Regelungsantrag, Zustimmung nach Köpfen) | `ausschuss_haelfte_grenze_bgld`, `verwaltungsausschuss_grenzen`, `verwaltungsausschuss_monoton`, `teilung_grenze`, `regelung_grenze`
 
 namespace AustrianLawLean.BgldFLG.Verfahren
 
@@ -131,7 +131,7 @@ def regelungsantragViertel (anteileDafuer anteileGesamt : Nat) : Bool :=
   decide (0 < anteileGesamt ∧ anteileDafuer ≤ anteileGesamt ∧ anteileGesamt ≤ 4 * anteileDafuer)
 
 /-- Grenze bei mehr als der Hälfte (§ 9 Abs 4): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun vier nein, fünf ja. -/
-theorem ausschuss_haelfte_grenze :
+theorem ausschuss_haelfte_grenze_bgld :
     ausschussBeschlussfaehig true 10 5 = false ∧ ausschussBeschlussfaehig true 10 6 = true ∧
     ausschussBeschlussfaehig true 9 4 = false ∧ ausschussBeschlussfaehig true 9 5 = true := by
   decide

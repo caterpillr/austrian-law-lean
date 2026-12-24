@@ -16,7 +16,7 @@ Werte ihrer Grundabfindungen aufzubringen, soweit er durch vorhandene gemeinsame
 ## Geltungsbeginn
 
 Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
-Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
+Die Funktion mit Stichtag (`umlageAb`) gibt für einen Stichtag vor dem übergebenen Datum `none`.
 
 ## Lesarten
 
@@ -28,8 +28,7 @@ Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Sticht
 
 ## Rechtsprechung
 
-Keine Entscheidung zur Umlage im Modell gefunden; die Suche nach den Rechtssätzen zu den Landesgesetzen ist in den Dateien
-der einzelnen Gesetze beschrieben. Das Modell folgt dem Wortlaut.
+Keine Entscheidung zur Umlage im Modell gefunden (Abfragen zu Kärnten: `KtnFLG/Verfahren.lean`; zum Oö. FLG ist keine eigene gemacht). Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
