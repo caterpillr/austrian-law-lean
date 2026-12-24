@@ -58,11 +58,15 @@ Zitate:
   an Monatsenden ab). Ein Hinausschieben des letzten Tages auf den **nächsten** Werktag gibt es bei dieser Rückwärtsfrist nie: Art 1 Abs 1
   letzter Satz EuFrÜb nimmt zurückberechnete Fristen aus (Wortlaut in `Grundlagen/Fristende.lean`), und der Zweck der Frist spricht
   dagegen: VwGH Ra 2020/03/0048 (`ECLI:AT:VWGH:2020:RA2020030048.L01`): »Der Behörde soll demnach ein Zeitraum von zumindest drei
-  Monaten zur Verfügung stehen«; ein späterer letzter Tag würde ihn verkürzen. Offen sind zwei Lesarten: der Antrag am rechnerisch letzten Tag (auch
-  einem freien Tag) ist rechtzeitig (‚keine Wirkung‘; `antragRechtzeitig`), oder der letzte Tag ist der **vorangehende** Werktag
-  (`Fristfunktion.rueckwaerts`, 10 ObS 90/20p; `antragRechtzeitigW`). Ob § 33 Abs 2 AVG oder § 903 ABGB auf diese Frist
-  anzuwenden ist, wurde nicht geprüft. Im Beispiel `fenster_grenzen` fällt der letzte Tag (15. 3. 2031) auf einen Samstag: Beide Lesarten lassen das Ende auf dem Samstag (der Samstag zählt rückwärts als Werktag, siehe
-  `Grundlagen.Fristende`, Annahme 8), der Antrag am Freitag, 14. 3., und am Samstag, 15. 3., ist rechtzeitig, am Sonntag, 16. 3. 2031, zu spät (`fenster_freier_tag`); `offen` wird das Ende erst, wenn der letzte Tag ein Sonntag oder Feiertag ist.
+  Monaten zur Verfügung stehen«; ein späterer letzter Tag würde ihn verkürzen. Der Antrag geht an eine Verwaltungsbehörde (§ 13 Abs 1: Bundesminister für Justiz), darum stehen
+  zwei Lesarten nebeneinander: der Antrag am rechnerisch letzten Tag (auch einem freien Tag) ist rechtzeitig (‚keine Wirkung‘;
+  `antragRechtzeitig`), oder § 33 Abs 2 AVG wirkt spiegelbildlich und der letzte Tag ist der vorangehende Tag, der kein Samstag,
+  Sonntag, Feiertag, Karfreitag oder 24. Dezember ist (`Fristfunktion.rueckwaertsBehoerde`, `Grundlagen.Fristende`, Annahme 11).
+  Dazwischen antwortet `antragRechtzeitigW` mit `offen`. Ob die Frist verfahrens- oder materiellrechtlich ist (§ 33 Abs 2 AVG
+  oder § 903 ABGB), wurde nicht geprüft. Im Beispiel `fenster_grenzen` fällt der letzte Tag (15. 3. 2031) auf einen Samstag:
+  Der Antrag am Freitag, 14. 3., ist rechtzeitig, am Samstag, 15. 3., `offen`, am Sonntag, 16. 3. 2031, zu spät
+  (`fenster_freier_tag`). Der Eingabetag `antrag` ist der Tag, an dem der Antrag bei der Behörde einlangt (**Annahme**); der
+  Postlauf (§ 33 Abs 3 AVG) ist nicht modelliert.
 * **Ende der Eintragung nach Ablauf:** „Ablauf der Frist“ nach § 14 Abs 2 ist der Tag nach dem Ende (`lt ende stichtag`); nach
   § 13 Abs 2 Satz 2 bleibt der Mediator trotzdem eingetragen, solange über einen fristgerechten Antrag nicht entschieden ist.
 * **Wertungen:** Fachliche Qualifikation (§ 10), Vertrauenswürdigkeit (§ 9 Abs 1 Z 3, § 11 Abs 2 Satz 2), gröbliche oder
@@ -305,14 +309,15 @@ def verlaengerungsEnde (bisherigesEnde : Datum) : Datum := Datum.plusJahre bishe
 
 /-- § 13 Abs 2 Satz 1: Ist ein Antrag auf Aufrechterhaltung am `antrag` rechtzeitig, wenn die Eintragung am `ende` abläuft?
     Frühestens ein Jahr (`ende ≤ antrag + 1 Jahr`), spätestens drei Monate vor Ablauf (`antrag + 3 Monate ≤ ende`); die Rückrechnung
-    ist als Vorwärtsrechnung vom Antragstag gelesen (**Lesart**, siehe Dateikopf). -/
+    ist als Vorwärtsrechnung vom Antragstag gelesen (**Lesart**, siehe Dateikopf). Ein freier Tag am Fristende wirkt hier nicht (Lesart ‚keine
+    Wirkung‘; mit beiden Lesarten: `antragRechtzeitigW`). -/
 def antragRechtzeitig (ende antrag : Datum) : Bool :=
   Datum.le ende (Datum.plusJahre antrag 1) && Datum.le (Datum.plusMonate antrag 3) ende
 
 /-- Ein Antrag auf Aufrechterhaltung ist zulässig, wenn er im Fenster des § 13 Abs 2 liegt; ein verspäteter oder zu früher Antrag
     ist unzulässig (der zu frühe nach dem Wortlaut „frühestens“, der verspätete auch nach VwGH Ra 2020/03/0048, Rechtssatz L02: nicht in
     einen Antrag auf Neueintragung zu verbessern; die Zurückweisung und der neue Antrag sind nicht modelliert). Ausgewiesen: gleichbedeutend mit
-    `antragRechtzeitig`. -/
+    `antragRechtzeitig`, also ohne Wirkung eines freien Tags am Fristende (siehe `antragRechtzeitigW`). -/
 def antragZulaessig (ende antrag : Datum) : Bool := antragRechtzeitig ende antrag
 
 /-- Der rechnerisch letzte Antragstag (Tageszahl): der späteste Tag, dessen drei Monate (`Datum.plusMonate`) nicht nach dem `ende` enden; von hinten gesucht (höchstens 400 Tage). -/
@@ -320,27 +325,39 @@ def spaetesterAntragSuche (ende : Datum) : Nat → Nat → Nat
   | 0, t => t
   | n + 1, t => if Datum.le (Datum.plusMonate (Datum.ofTag t) 3) ende then t else spaetesterAntragSuche ende n (t - 1)
 
-/-- Das Ende der Frist, bis zu der der Antrag spätestens gestellt sein muss (rückgerechnet, `Fristfunktion.rueckwaerts`): zwischen dem **vorangehenden Werktag** des
-    rechnerisch letzten Tags und diesem Tag selbst; der nächste Werktag ist keine Lesart (Art 1 Abs 1 letzter Satz EuFrÜb; 10 ObS 90/20p). -/
+/-- Das Ende der Frist, bis zu der der Antrag spätestens gestellt sein muss (rückgerechnet, `Fristfunktion.rueckwaertsBehoerde`): zwischen dem rechnerisch letzten Tag
+    und dem vorangehenden Tag, der nach § 33 Abs 2 AVG nicht frei ist (**Lesart**); der nächste Werktag ist keine Lesart (Art 1 Abs 1 letzter Satz EuFrÜb). -/
 def antragSpaetEnde (ende : Datum) : Fristende.Ende :=
-  Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (spaetesterAntragSuche ende 400 ende.toTag)
+  Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) (spaetesterAntragSuche ende 400 ende.toTag)
 
-/-- Wie `antragRechtzeitig`, mit beiden Lesarten zum letzten Tag: `ja` bis zum vorangehenden Werktag, `offen` zwischen ihm und einem Sonntag oder Feiertag am Ende, `nein` danach; zu früh (mehr als ein Jahr vor dem Ende) ist `nein`.
+/-- Wie `antragRechtzeitig`, mit beiden Lesarten zum letzten Tag: `ja` bis zum vorangehenden nicht freien Tag, `offen` nach ihm bis zum rechnerisch letzten Tag, wenn dieser ein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember ist, `nein` danach; zu früh (mehr als ein Jahr vor dem Ende) ist `nein`.
     Endet die Eintragung vor dem 1. Jänner 2001 (dann kann der Antrag vor dem 1. Jänner 2000 liegen), bleibt die Antwort `offen`: Die Tageszählung des Modells beginnt erst 2000. -/
 def antragRechtzeitigW (ende antrag : Datum) : Wertung :=
   if Datum.lt ende ⟨2001, 1, 1⟩ then .offen
   else if Datum.le ende (Datum.plusJahre antrag 1) then (antragSpaetEnde ende).rechtzeitig antrag.toTag else .nein
 
-/-- **Samstag am letzten Tag des Fensters** (§ 13 Abs 2): Endet die Eintragung am 15. 6. 2031, ist der letzte Tag rechnerisch Samstag, 15. 3. 2031; beide Lesarten lassen ihn auf dem Samstag (Annahme 8 in `Grundlagen.Fristende`). Antrag am 14. und 15. 3. `ja`,
-    am Sonntag, 16., und Montag, 17. 3. `nein` (der nächste Werktag ist keine Lesart); zu früh (14. 6. 2030) `nein`. Ein Ende, dessen letzter Tag ein Werktag ist (15. 6. 2032: Dienstag, 15. 3. 2032 ist Montag), rückt nicht. Ein Sonntag am letzten Tag (Ende 15. 6. 2026, letzter Tag Sonntag, 15. 3. 2026): Antrag am Samstag, 14. 3. `ja`
-    (vorangehender Werktag), am Sonntag `offen`, am Montag, 16. 3. `nein`. -/
+/-- **Freier Tag am Ende des Fensters** (§ 13 Abs 2). Endet die Eintragung am 15. 6. 2031, ist der letzte Antragstag rechnerisch
+    Samstag, 15. 3. 2031: Antrag am Freitag, 14. 3. `ja`, am Samstag `offen`, am Sonntag und am Montag, 17. 3. `nein` (der nächste
+    Werktag ist keine Lesart); zu früh (14. 6. 2030) `nein`. Ist der letzte Tag ein Werktag (Ende 15. 6. 2032, letzter Tag
+    Montag, 15. 3. 2032), rückt nichts. Ein Sonntag (Ende 15. 6. 2026): Freitag, 13. 3. `ja`, Samstag und Sonntag `offen`, Montag,
+    16. 3. `nein`. -/
 theorem fenster_freier_tag :
-    antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2031, 3, 14⟩ = .ja ∧ antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2031, 3, 15⟩ = .ja ∧
+    antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2031, 3, 14⟩ = .ja ∧ antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2031, 3, 15⟩ = .offen ∧
     antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2031, 3, 16⟩ = .nein ∧ antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2031, 3, 17⟩ = .nein ∧
     antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2030, 6, 14⟩ = .nein ∧ antragRechtzeitigW ⟨2031, 6, 15⟩ ⟨2030, 6, 15⟩ = .ja ∧
     antragRechtzeitigW ⟨2032, 6, 15⟩ ⟨2032, 3, 15⟩ = .ja ∧ antragRechtzeitigW ⟨2032, 6, 15⟩ ⟨2032, 3, 16⟩ = .nein ∧
-    antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 14⟩ = .ja ∧ antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 15⟩ = .offen ∧
-    antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 16⟩ = .nein := by
+    antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 13⟩ = .ja ∧ antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 14⟩ = .offen ∧
+    antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 15⟩ = .offen ∧ antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 16⟩ = .nein := by
+  decide +kernel
+
+/-- **Karfreitag und 24. Dezember am Ende des Fensters** (Lesart wie oben): Endet die Eintragung am 26. 6. 2027, ist der rechnerisch
+    letzte Tag Karfreitag, 26. 3. 2027: am 25. 3. `ja`, am 26. 3. `offen`, am 27. 3. `nein`. Endet sie am 24. 3. 2028, ist er der 24. 12. 2027 (ein
+    Freitag): am 23. 12. `ja`, am 24. 12. `offen`, am 25. 12. `nein`. -/
+theorem fenster_karfreitag_heiligabend :
+    antragRechtzeitigW ⟨2027, 6, 26⟩ ⟨2027, 3, 25⟩ = .ja ∧ antragRechtzeitigW ⟨2027, 6, 26⟩ ⟨2027, 3, 26⟩ = .offen ∧
+    antragRechtzeitigW ⟨2027, 6, 26⟩ ⟨2027, 3, 27⟩ = .nein ∧
+    antragRechtzeitigW ⟨2028, 3, 24⟩ ⟨2027, 12, 23⟩ = .ja ∧ antragRechtzeitigW ⟨2028, 3, 24⟩ ⟨2027, 12, 24⟩ = .offen ∧
+    antragRechtzeitigW ⟨2028, 3, 24⟩ ⟨2027, 12, 25⟩ = .nein := by
   decide +kernel
 
 /-- **Grenze der Zählung:** Ein Ende am 31. 12. 2000 bleibt `offen`, ein Ende ab dem 1. 1. 2001 wird gerechnet. -/
@@ -358,7 +375,7 @@ theorem ende_beispiele :
 
 /-- **Grenzen des Fensters (beidseitig):** Endet die Eintragung am 15. 6. 2031, ist ein Antrag am 15. 6. 2030 (ein Jahr vor dem
     Ende) rechtzeitig, am 14. 6. 2030 zu früh; am 15. 3. 2031 (drei Monate vor dem Ende, ein Samstag) rechtzeitig, am 16. 3. 2031 zu spät
-    (Lesart ‚keine Wirkung‘ des freien Tags, siehe Dateikopf; mit dem vorangehenden Werktag: `antragRechtzeitigW`). -/
+    (Lesart ‚keine Wirkung‘ des freien Tags, siehe Dateikopf; mit beiden Lesarten: `antragRechtzeitigW`). -/
 theorem fenster_grenzen :
     antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2030, 6, 15⟩ = true ∧ antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2030, 6, 14⟩ = false ∧
     antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2031, 3, 15⟩ = true ∧ antragRechtzeitig ⟨2031, 6, 15⟩ ⟨2031, 3, 16⟩ = false := by
