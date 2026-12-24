@@ -205,6 +205,9 @@ python3 verify/richtlinien_gate.py || fail=1
 #    (Ratchet; Regeln im Docstring von verify/hash_gate.py). Ob der Hash zum heutigen RIS-Text passt, prüft von Hand `python3 tools/ris.py stand --hash-pruefen`
 #    (Netz, nie im Gate).
 python3 verify/hash_gate.py || fail=1
+# Seite „Körperschaften und Gesellschaften“ (offline): site/koerperschaften.json (Felder, Eindeutigkeit, Dokumentnummern, https).
+python3 verify/koerperschaften_gate.py || fail=1
+selbsttest test_koerperschaften.py
 # 10. Seiten „Gesetze“ (offline, Konzept abdeckung-grosse-gesetze.md): site/gesetze/*.json (Gliederung und Überschriften aus dem RIS,
 #    tools/gesetze_gliederung.py) und die erzeugten Seiten gegen stand.json: Zahlen, jede Norm auf einer Seite, Seitengröße.
 #    Dazu die Gruppen kleiner Gesetze (tools/gesetzesgruppen.py): Regel, höchstens eine Gruppe je Eintrag, Zahlen, Orte der Karte.
