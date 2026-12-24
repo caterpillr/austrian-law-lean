@@ -41,7 +41,7 @@ von § 16a sind nicht gelesen; zu § 40 zeigt das RIS keine frühere Fassung.
 * **Teilgenossen gezählt nach Köpfen (Lesart):** „der bekannten Teilgenossen“ wird als Zahl der Personen gelesen, die bekannt sind;
   das Gesetz sagt nicht, ob Miteigentümer einzeln zählen.
 * **Ende der sechs Wochen (Lesart):** Das rechnerische Ende ist der gleiche Wochentag sechs Wochen nach der Zustellung. Ob sich ein
-  Ende an einem Samstag, Sonntag oder Feiertag nach § 33 Abs 2 AVG verschiebt, hängt davon ab, ob das AVG gilt; das ist nicht
+  Ende an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember nach § 33 Abs 2 AVG verschiebt, hängt davon ab, ob das AVG gilt; das ist nicht
   geprüft, also liegt das Ende offen zwischen beiden Tagen.
 * **Miteigentum und Teilübernahme (Lesart):** Wie Miteigentümer einer Abfindung zählen und ob bei einer teilweisen Übernahme nur
   über die betroffene Fläche gezählt wird, ist offen; der Aufrufer gibt die Flächen an.
@@ -99,7 +99,7 @@ def zustimmungFlaecheAm (stichtag flaecheZustimmend flaecheGesamt : Nat) : Austr
   AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
     (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelFlaeche flaecheZustimmend flaecheGesamt))
 
-/-- § 40 Abs 3 Vbg., nur das Quorum (die übrigen Voraussetzungen der §§ 40 und 41 sind nicht geprüft): mindestens ein Drittel der bekannten Teilgenossen die Auflösung erklärt
+/-- § 40 Abs 3 Vbg., nur das Quorum (die übrigen Voraussetzungen der §§ 40 und 41 sind nicht geprüft): mindestens ein Drittel der bekannten Teilgenossen erklärt die Auflösung
 (`3 · erklaert ≥ bekannt`). Bei Waldgrundstücken zwei Drittel (`waldZweiDrittel`). -/
 def einzelteilungZustimmung (erklaert bekannt : Nat) (wald : Bool) : Bool :=
   decide (0 < bekannt ∧ erklaert ≤ bekannt) &&
@@ -135,7 +135,9 @@ def antragsfristEnde (zustellung : Datum) : Option Ende :=
     ((Fristfunktion.handlung Regel.avg33).ende argKalender (zustellung.toTag + 42)).spaet)
 
 /-- Rechtzeitigkeit des Antrags des Naturschutzanwalts (§ 16b Abs 2 Satz 1 Vbg.) für einen Stichtag (Fassung ab 16. Juli 2025,
-davor `offen`; ebenso für Daten vor 2000, die der Kalender nicht zählt): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+davor `offen`; ebenso für Daten vor 2000, die der Kalender nicht zählt): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`.
+`antrag` ist der für die Rechtzeitigkeit maßgebliche Tag (bei Geltung des AVG nach § 33 Abs 3 die Übergabe an den Zustelldienst,
+nicht das Einlangen). Ein Tag vor der Zustellung ergibt `ja` (Lesart: ein früher gestellter Antrag ist nicht verspätet). -/
 def antragInFristAm (stichtag : Nat) (zustellung antrag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
   if antrag.jahr < 2000 then .offen
   else match antragsfristEnde zustellung with

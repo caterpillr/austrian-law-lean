@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Gemeinsamer Baustein der Zahlenschwellen in K-FLG § 20a Abs 2 lit a und lit b (Kärnten, `LKT40009031`, Fläche in „30 ha“ und „20 ha“)
 und Bgld. FLG § 16a Abs 2 Z 1 und Z 2 (Burgenland, `LBG40007686`, „30 Hektar“ und „20 Hektar“). Die Lagen nach Schutzgebiet und
-naturnahen Strukturelementen (K-FLG lit c, d; Bgld. Z 3 und Z 4) sind Wertungen und kommen als Parameter. Vorarlberg und Oberösterreich sind nicht angeschlossen. Nicht hier: die Änderung
+naturnahen Strukturelementen (K-FLG lit c, d; Bgld. Z 3 und Z 4) sind Wertungen und kommen als Parameter. Angeschlossen ist nur das Kärntner Modul; Burgenland, Vorarlberg und Oberösterreich nutzen den Baustein nicht. Nicht hier: die Änderung
 oder Erweiterung eines Plans (Vbg. § 16a Abs 2 letzter Satz, `LVB40045101`); das ist nicht modelliert.
 
 ## Geltungsbeginn
@@ -32,8 +32,8 @@ Keine Entscheidung zu diesen Schwellen im Modell eingetragen. Das Modell folgt d
 * **Grenze 30 ha (`uvp_grenze_30ha`):** 3 000 Ar lösen die Pflicht nach der Entwässerungs-Schwelle nicht aus, 3 001 Ar schon.
 * **Gelände nur mit Fläche (`uvp_gelaende_grenze`):** Eine Höhenänderung von mehr als einem Meter auf 2 000 Ar löst nichts aus,
   auf 2 001 Ar schon; ohne Höhenänderung zum Beispiel auch auf 5 000 Ar nichts.
-* **Offene Lage bleibt offen (ausgewiesen, `uvp_offen`):** Sind die Zahlenschwellen nicht erfüllt, eine Wertung offen und keine `ja`,
-  ist die UVP-Pflicht offen und nicht „nein“.
+* **Offene Lage bleibt offen (ausgewiesen, `uvp_offen`):** Zum Beispiel: Sind die Zahlenschwellen nicht erfüllt, lit c offen und
+  lit d nein, ist die UVP-Pflicht offen und nicht „nein“.
 
 ## Nicht modelliert
 

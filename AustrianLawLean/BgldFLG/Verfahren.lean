@@ -108,7 +108,7 @@ def ausschussBeschlussfaehig (eingeladen : Bool) (mitglieder anwesend : Nat) : B
 /-- § 9 Abs 5 Bgld. FLG: einfache Stimmenmehrheit; Stimmenthaltung gilt als Ablehnung (also in `nein` zu zählen); bei
 Gleichstand entscheidet die Stimme des Obmannes (`obmannJa`). Enthaltungen zählt der Aufrufer in `nein`; die Stichstimme
 setzt voraus, dass `ja + nein` mindestens eins ist (eine leere Abstimmung ist kein Gleichstand im Sinne des Gesetzes). `none`: Gleichstand
-ohne bekannte Stimme des Obmannes oder ohne abgegebene Stimme (der Text schweigt). -/
+ohne bekannte Stimme des Obmannes oder ohne abgegebene Stimme (nur zur leeren Abstimmung schweigt der Text; sonst fehlt die Eingabe). -/
 def ausschussBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :=
   if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 

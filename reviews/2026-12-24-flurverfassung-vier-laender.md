@@ -89,3 +89,19 @@ modelliert“ (Kärnten); zwei Doc-Kommentare mit überholter Begründung; ein z
 ### Erledigung
 
 Alle behoben. Kein Ergebnis einer Funktion ist geändert.
+
+## Nachprüfung der späten Korrekturen (24. Dezember 2026)
+
+Ein frischer KI-Agent hat die nach dem dritten Durchgang geänderten Definitionen, Sätze, Fragen und die Angaben zur Suche beim
+Verwaltungsgerichtshof gegen die Gesetzestexte und die RIS-Seiten geprüft. Keine Funde der Klassen 1 und 2.
+
+| Fund (Klasse) | Erledigung |
+|---|---|
+| `antragInFristAm`: maßgeblicher Tag des Antrags nicht genannt (3) | im Docstring genannt |
+| `antragInFristAm`: Antrag vor der Zustellung ergibt `ja` (3) | im Docstring als Lesart ausgewiesen |
+| `UVP.lean`: Befund zu `uvp_offen` allgemeiner als der Satz (3) | auf das Beispiel eingeschränkt |
+| `VbgFLG/Verfahren.lean`: Satzbau am Quorum, Aufzählung der freien Tage (4) | berichtigt |
+| `UVP.lean`: „nicht angeschlossen“ missverständlich (4) | berichtigt |
+| `ausschussBeschlossen`: „der Text schweigt“ (4) | berichtigt |
+| `OoeFLG/Verfahren.lean`: „die drei ältesten“ (4) | berichtigt |
+| Frage zum Burgenland mit Stichtag 1. Jänner 2027 (4) | belassen: die Fassung vom 24. Dezember 2026 gilt an diesem Tag nach dem Modell fort |
