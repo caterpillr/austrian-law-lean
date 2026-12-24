@@ -26,6 +26,7 @@ und 1. 2. 2013); für sie gilt das Modell nicht.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10000313/p39/abs3: Widmung der Strafgelder ohne Rechtsfolge für den Beschuldigten
 * § 39 Abs 3 (Verwendung der Strafgelder); der Verwaltungsstraftatbestand als solcher (Verschulden nach § 5 VStG, Verjährung nach §§ 31 VStG) und der Schadenersatz.
 -/
 

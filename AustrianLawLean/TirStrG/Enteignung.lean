@@ -32,6 +32,9 @@ VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG Tir`): § 73 3 Treffer,
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000250/p73/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Rechte nach Rückübereignung
+* @nicht-modelliert 20000250/p73/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Rückerstattungsbetrag
+* @nicht-modelliert 20000250/p73/abs4: Verweis auf den Vollzug nach § 71, nicht modelliert
 * **COVID-19:** Lief die Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende `offen`
   (`mitHemmung`); die Rechtsfrage ist nicht geprüft.
 * § 73 Abs 2 bis 4 (Folgen für erloschene Rechte, Rückerstattungsbetrag, Vollzug), § 70 Abs 2 lit b und § 44 Abs 6 (die Fristen selbst sind Eingabe).

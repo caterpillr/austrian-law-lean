@@ -40,6 +40,9 @@ geltende Fassung für Enteignungen davor gilt, ist nicht geprüft. § 40 Abs 7 e
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10000313/p38/abs3/satz1: Setzung der Ausführungsfrist: Ermessen der Behörde, die Einhaltung ist Eingabe
+* @nicht-modelliert 10000313/p38/abs4: Rechte der Nebenberechtigten (drei Monate), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 10000313/p38/abs7: Wirkung der Rechtskraft und Grundbuch, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * § 38 Abs 4 (Nebenberechtigte, drei Monate), Abs 6 Satz 1, 3, 4 und 6 (Inhalt des Bescheides, Nebenberechtigte, Raten), Abs 7 (Wirkung der Rechtskraft).
 * § 35 bis § 37 (Enteignung und Entschädigung), § 38a.
 -/
@@ -88,6 +91,7 @@ inductive Antrag where
     (siehe `## Geltungsbeginn`). Feststehend schlägt offen: Verwendung, Ausführungsfrist, sechs und zehn Jahre werden vor der
     Jahresfrist ausgewertet.
     @key 10000313/p38/abs1
+    @key 10000313/p38/abs3/satz2
     @key 10000313/p38/abs2 -/
 def antrag (k : Fristkalender) (rechtskraft tag : Datum) (aufforderung : Option Datum) (nichtZweckgemaess ausfuehrungsfristEingehalten : Bool) :
     Option Antrag :=

@@ -40,6 +40,19 @@ Die Funktionen mit Stichtag sagen `none` vor dem 5. 7. 2008: §§ 25, 25a und 26
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000068/p25/abs1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25/abs6: entfallen
+* @nicht-modelliert 20000068/p25/abs7: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25a/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Entscheidung bei verweigerter Zustimmung und Beseitigung
+* @nicht-modelliert 20000068/p25a/abs2a: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Anpassung bestehender Zufahrten
+* @nicht-modelliert 20000068/p25a/abs3: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p26/abs1: Benützungsrecht der Straßenverwaltung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p26/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Duldung und Ableitungsverbote
+* @nicht-modelliert 20000068/p26/abs5: Rücksichtnahmegebot ohne bestimmte Rechtsfolge
 * § 25 Abs 1 bis 5 (Einfriedung von Gruben, Verrichtungen, Sprengungen, Lagerung, Grabenüberbrückung), Abs 7 (Verbot des Einackerns,
   der Abdämmung und der Verschlammung), § 26 Abs 1, 2 und 5 (Duldungs- und Benützungsrechte), die Ableitungsverbote des Abs 2.
 * § 27 (Entscheidung über die Maßnahmen nach § 26, Entschädigung und Schadenersatz des Grundeigentümers).
