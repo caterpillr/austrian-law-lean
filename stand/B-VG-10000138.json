@@ -372,6 +372,7 @@
       "dateien": [
         "AustrianLawLean/BVG/Individualantrag.lean",
         "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
+        "AustrianLawLean/FinStrG/GerichtKostenVollzug.lean",
         "AustrianLawLean/Fragen/Kopftuchverbot.lean",
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",

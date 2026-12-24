@@ -52,7 +52,7 @@ ernstlicher und erheblicher Fremdgefährdung unangewendet bleibt. `zustimmung` f
 
 * **Eilfall und Patientenverfügung.** § 37 verlangt im Eilfall weder Einwilligung noch Zustimmung und erwähnt die Verfügung nicht; § 12 PatVG
   lässt die Notfallversorgung nur unberührt, soweit die Suche nach einer Verfügung Leben oder Gesundheit gefährdet. `zustimmung` verweist für den
-  Eilfall auf § 37 und entscheidet das nicht (Paket 2).
+  Eilfall auf § 37 und entscheidet das nicht; `UbG.GefahrImVerzug.gegenWeigerung` gibt dafür `.offen`, für die erklärte Ablehnung eines Entscheidungsfähigen folgt es OGH 7 Ob 168/18h (§ 37 trägt nicht).
 * **Wann der Eilfall vorgeht.** Liegt ein Eilfall vor, prüft das Modul die §§ 36 und 36a nicht.
 * **Vergleich mit §§ 252 bis 254 ABGB.** Im ABGB (`ABGB.ErwachsenenschutzBehandlung`) entscheidet bei Ablehnung des Vertreters das Gericht; das
   UbG verlangt bei besonderer Heilbehandlung nicht entscheidungsfähiger Personen zusätzlich dessen vorherige Entscheidung (§ 36a Abs 1 Z 1).
@@ -73,14 +73,14 @@ ernstlicher und erheblicher Fremdgefährdung unangewendet bleibt. `zustimmung` f
   Vertreter gilt, ist nach der Stellung im Satz nicht so gelesen.
 * **§ 36a Abs 1 Z 1 bis 3:** Z 1 und Z 2 verlangen einen Fall des § 36 Abs 2 (Z 1 auch Abs 3); Z 3 („wenn der Patient dies … verlangt sowie
   auf Verlangen seines Vertreters oder des Abteilungsleiters“) gilt für jede Behandlung; das Verlangen des Patienten nur nach Belehrung.
-* **Minderjährige:** § 40d ändert §§ 36 und 36a; es gibt `.paragraf40ff`. Im Eilfall gilt § 37 auch für Minderjährige (§ 40d regelt ihn nicht).
+* **Minderjährige:** § 40d ändert §§ 36 und 36a; es gibt `.paragraf40ff`, die Regeln rechnet `UbG.MinderjaehrigeBehandlung`. Im Eilfall gilt § 37 auch für Minderjährige (§ 40d regelt ihn nicht).
 * **Nur die neue Fassung:** § 35 und § 36 (§ 42 Abs 5 Z 2), § 36a (Z 2 und Z 3, siehe `UbG.Geltung`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p35/abs1/satz1: „nur nach den Grundsätzen und anerkannten Methoden der medizinischen Wissenschaft“ ist eine
   Fachfrage der Medizin.
-* Unaufschiebbare Behandlung (§ 37) und Minderjährige (§§ 40 ff), Paket 2; die alten Fassungen.
+* Unaufschiebbare Behandlung (§ 37, `UbG.GefahrImVerzug`), Minderjährige (§§ 40 ff, `UbG.MinderjaehrigeBehandlung`); die alten Fassungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
