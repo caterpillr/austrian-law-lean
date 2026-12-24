@@ -34,13 +34,13 @@ Wiederverwendet: `BAO.Fristen`, `StVG.Aufschub` (§ 176 Abs 2 entspricht § 5 Ab
 | `hervorgehobenerFall`, `verteidigerVonAmtsWegen` | § 180 Abs 2 | „erforderlich ist“; „Dies gilt insbesondere“; „bleibt aufrecht“ |
 | `beistand` | § 182 Abs 1 | „nicht bekannt oder nicht erreichbar“; „hat die Finanzstrafbehörde“ „eine solche zu bestellen“ |
 | `dokumentation` | § 182 Abs 2 | „keinen Verteidiger beizieht oder kein Verteidiger beizugeben ist und auch kein gesetzlicher Vertreter bzw. keine Vertrauensperson anwesend ist“ |
-| `darfBeiwohnen`, `darfFuerJugendlichenHandeln`, `vertreterRechtzeitig`, `verzichtMitunterfertigt` | § 182 Abs 3 bis 5 | „auch gegen den Willen des Beschuldigten zu dessen Gunsten“; „bedarf der Mitunterfertigung“ |
+| `pflegepersonBerechtigt`, `darfBeiwohnen`, `darfFuerJugendlichenHandeln`, `vertreterRechtzeitig`, `verzichtMitunterfertigt` | § 182 Abs 3 bis 5 | „auch gegen den Willen des Beschuldigten zu dessen Gunsten“; „bedarf der Mitunterfertigung“ |
 | `abschriftAn`, `jugendstrafvollzug` | §§ 183, 184 | „zum Zeitpunkt des Antrittes einer Ersatzfreiheitsstrafe das 18. Lebensjahr noch nicht vollendet“ |
 | `pauschale`, `anteil`, `eigeneAuslagen`, `zuErsetzendeAuslagen`, `Auslage.vomNebenbeteiligten` | § 185 Abs 1, 2 | „mit 10 v. H. der verhängten Geldstrafe“; „nur insoweit zu ersetzen, als sie den Pauschalkostenbeitrag übersteigen“ (Schlussteil, für lit b und c) |
 | `pflichtBekaempfbar`, `faellig`, `vollzugsbeitrag` | § 185 Abs 3, 4, 6 | „kann nur die ziffernmäßige Höhe“; „weder ein vorsätzliches noch ein grob fahrlässiges Verschulden trifft“ |
 | `fristJahre`, `einzelEnde`, `laeuftNoch`, `gruppen`, `getilgt` | § 186 | „sobald die Strafen vollzogen oder nachgesehen worden sind oder die Vollstreckbarkeit verjährt ist“; „nur gemeinsam“ |
 | `gnadentraeger`, `mittelMoeglich`, `gnadenantwort` | § 187 | „durch die Finanzstrafbehörden verhängte Strafen“; „steht nur dem Bundespräsidenten“ zu |
-| `ausgeschlossen`, `minderbar`, `pruefe`, `zuEntschaedigendeTage` | § 188 | „soweit eine Anrechnung der Vorhaft“; „weder ausgeschlossen noch gemindert“ |
+| `geschuetzt`, `ausgeschlossen`, `minderbar`, `pruefe`, `zuEntschaedigendeTage` | § 188 | „soweit eine Anrechnung der Vorhaft“; „weder ausgeschlossen noch gemindert“ |
 | `klageMoeglich`, `verjaehrungsende`, `verjaehrt`, `rueckforderung` | §§ 190, 191, 194 | „nicht binnen sechs Monaten“; „nach Ablauf des Jahres“; „gutgläubig verbraucht“ |
 | `loeschung`, `auskunft` | §§ 194c, 194d | „spätestens zwei Jahre“; „Nur den Finanzstrafbehörden, dem Bundesfinanzgericht und dem Bundesministerium für Finanzen“ |
 
@@ -58,7 +58,7 @@ Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirkli
 * **Wortlaut und Materialien widersprechen einander bei der Aufnahme der Vernehmung Jugendlicher** (§ 182 Abs 2).
 * **Pauschalkosten und Barauslagen ergeben zusammen den höheren der beiden Beträge, nie die Summe.**
 * **Eine neue Strafe hält alle noch nicht getilgten am Leben.**
-* **Entschädigung:** § 191 regelt keine Hemmung durch die Aufforderung. Wer erst im letzten halben Jahr auffordert, kann nach dem Wortlaut nicht mehr rechtzeitig klagen.
+* **Entschädigung:** § 191 regelt keine Hemmung durch die Aufforderung. Wer erst im letzten halben Jahr auffordert und bis zum Jahresende keine Antwort hat, kann nach dem Wortlaut erst nach dem Ende der Verjährungsfrist klagen; ob der Anspruch dann verjährt ist, ist offen.
 * **Der Verweis in § 188 Abs 3 lit b auf § 23 Abs 4 zeigt auf den falschen Absatz;** die Anrechnung der Vorhaft steht seit 5. Juni 2004 in § 23 Abs 5.
 * **Vom 1. August 2013 bis 28. Februar 2014 verwies § 178 auf den falschen Satz des § 175 Abs 2.**
 
@@ -74,6 +74,8 @@ Alle stehen mit beiden Lesarten im Kopf der Module; das Ergebnis ist jeweils `of
 * **Geldstrafe und Freiheitsstrafe nebeneinander:** eine gemeinsame Grenze von 500 Euro.
 * **Gnade, wenn das Bundesfinanzgericht die Strafe der Behörde bestätigt hat.**
 * **Angerechnete Hafttage bei einer Grundrechtsverletzung:** kleinste und größte Zahl.
+* **Grundrechtsverletzung und vorsätzlich herbeigeführter Verdacht** (§ 188 Abs 3 lit a und Abs 6).
+* **Erklärung zu gemeinnützigen Leistungen vor der Aufforderung zum Strafantritt.**
 * **Hemmung der Verjährung während der Aufforderung oder der Wiederaufnahme.**
 
 ## Gesucht
@@ -93,6 +95,7 @@ VwGH, OGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 * **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren, nach dem Einmischen von main mit Paket 9: ohne Fehler und Warnung.
 * **Mutation,** getötete von gültigen Mutanten: Geldstrafenvollzug 37 von 37, Strafvollzug 91 von 94, Jugendverfahren 67 von 71, Kosten 43 von 44, Tilgung 63 von 65, Entschädigung 48 von 55. Vier der 17 Überlebenden zeigten fehlende Beispiele in `pauschale`, `laeuftNoch` und `klageMoeglich` (zwei); diese sind ergänzt, und die drei Funktionen haben beim zweiten Lauf keine Überlebenden. Die übrigen 13 sind gleichwertig: vertauschte Seiten von `Wertung.und` und `Wertung.oder` oder von zwei gleich behandelten Eingaben, in `loeschung` „vor“ statt „vor oder gleich“ bei gleichen Tagen.
+* **Nach dem Review:** Importeure auf dem Stand von main mit StVG Paket 6, VbVG und #1314 neu gebaut (480 Schritte, `--wfail`), danach ein Beispiel ergänzt und Modul samt Fragen neu gebaut. Mutation der zwölf neuen oder geänderten Funktionen: ein fehlendes Beispiel in `leistungsstand` ergänzt; die sechs übrigen Überlebenden sind gleichwertig (vertauschte Seiten von `Wertung.oder`, zwei gleich behandelte Eingaben, ein Tag, der auf beiden Wegen derselbe ist).
 * **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
 * **Nach den Lehren aus Paket 9 durchgesehen:** Fristen, die auf eine Lesart festgelegt waren, zu weite `nein`, Tage vor 2000 und Quellen der Materialien (Regierungsvorlage, nicht Ministerialentwurf).

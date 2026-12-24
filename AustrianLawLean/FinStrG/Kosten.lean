@@ -35,7 +35,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 185 (10/1/0). Die
 * **Geldstrafe und Freiheitsstrafe nebeneinander:** Beide Beiträge werden zusammengezählt, die Grenze von 500 Euro gilt für die Summe („der Pauschalbetrag“). Gegenlesart: Die Grenze gilt für jede Strafe gesondert.
 * **Vergleich mit der Pauschale:** Lit b und c werden zusammengezählt und einmal mit der Pauschale verglichen. Gegenlesart: Jede Gruppe wird für sich verglichen; dann zahlt der Bestrafte weniger.
 * **Wertersatz und Ersatzfreiheitsstrafe** erhöhen die Pauschale nicht: Lit a nennt nur die Geldstrafe und die Freiheitsstrafe.
-* **Mehrere Bestrafte ohne Geldstrafe:** Der Schlüssel des Abs 1 lit b versagt, wenn niemand eine Geldstrafe bekam; `none`.
+* **Mehrere Bestrafte ohne Geldstrafe:** Der Schlüssel des Abs 1 lit b versagt, wenn bei „einer Mehrheit von Bestraften“ niemand eine Geldstrafe bekam; `none`. Ein einziger Bestrafter trägt die Auslagen immer ganz, auch bei einer reinen Freiheitsstrafe.
 * **Ohne Verschulden an der fehlenden Arbeit:** Eingabe sind die Stunden, für die ihn ein grobes oder vorsätzliches Verschulden trifft.
 * **Cent-Beträge** werden abgerundet; das Gesetz sagt dazu nichts.
 
@@ -111,12 +111,15 @@ def Auslage.aufzuteilen : Auslage → Bool
   | .verfahren _ _ | .dolmetscher _ _ => true
   | .beschlagnahme _ | .haft _ => false
 
-/-- § 185 Abs 1 lit b: Anteil eines von mehreren Bestraften. `none`: Niemand bekam eine Geldstrafe. -/
-def anteil (cent eigeneGeldstrafe summeGeldstrafen : Nat) : Option Nat := if summeGeldstrafen = 0 then none else some (cent * eigeneGeldstrafe / summeGeldstrafen)
+/-- § 185 Abs 1 lit b: Anteil eines Bestraften. `andere`: Geldstrafen der übrigen Bestraften in Cent, 0 für einen ohne Geldstrafe; leer: Er ist der einzige und trägt alles. `none`: mehrere Bestrafte, aber niemand mit einer Geldstrafe. -/
+def anteil (cent eigeneGeldstrafe : Nat) (andere : List Nat) : Option Nat :=
+  if andere.isEmpty then some cent
+  else if eigeneGeldstrafe + andere.sum = 0 then none
+  else some (cent * eigeneGeldstrafe / (eigeneGeldstrafe + andere.sum))
 
 /-- Barauslagen, die auf einen Bestraften entfallen: sein Anteil an lit b und seine eigenen Kosten nach lit c. -/
-def eigeneAuslagen (auslagen : List Auslage) (eigeneGeldstrafe summeGeldstrafen : Nat) : Option Nat :=
-  (anteil ((auslagen.filter Auslage.aufzuteilen).map Auslage.ersatzfaehig).sum eigeneGeldstrafe summeGeldstrafen).map (· + ((auslagen.filter (!·.aufzuteilen)).map Auslage.ersatzfaehig).sum)
+def eigeneAuslagen (auslagen : List Auslage) (eigeneGeldstrafe : Nat) (andere : List Nat) : Option Nat :=
+  (anteil ((auslagen.filter Auslage.aufzuteilen).map Auslage.ersatzfaehig).sum eigeneGeldstrafe andere).map (· + ((auslagen.filter (!·.aufzuteilen)).map Auslage.ersatzfaehig).sum)
 
 /-- § 185 Abs 1, Schlussteil: Barauslagen sind nur zu ersetzen, soweit sie die Pauschale übersteigen. -/
 def zuErsetzendeAuslagen (auslagenCent pauschaleCent : Nat) : Nat := auslagenCent - pauschaleCent
@@ -129,7 +132,7 @@ theorem gesamt_ist_maximum (auslagen pausch : Nat) : pausch + zuErsetzendeAuslag
 /-- Beispiel: 900 Euro Gutachten, 200 Euro notwendiger Dolmetscher, 100 Euro Lagerung. Von zwei Bestraften mit 2 000 und 1 000 Euro Geldstrafe trägt der erste 600 Euro vom Gutachten und die Lagerung seiner Ware; über seiner Pauschale von 200 Euro liegen 500 Euro. -/
 theorem finanz_barauslagen_beispiele :
     let a : List Auslage := [.verfahren 90000 false, .verfahren 5000 true, .dolmetscher 20000 true, .beschlagnahme 10000]
-    eigeneAuslagen a 200000 300000 = some 70000 ∧ zuErsetzendeAuslagen 70000 20000 = 50000 ∧ zuErsetzendeAuslagen 10000 20000 = 0 ∧ eigeneAuslagen a 200000 200000 = some 100000 ∧ eigeneAuslagen a 0 0 = none ∧ Auslage.ersatzfaehig (.dolmetscher 20000 false) = 20000 ∧ Auslage.aufzuteilen (.dolmetscher 1 false) = true ∧
+    eigeneAuslagen a 200000 [100000] = some 70000 ∧ zuErsetzendeAuslagen 70000 20000 = 50000 ∧ zuErsetzendeAuslagen 10000 20000 = 0 ∧ eigeneAuslagen a 200000 [] = some 100000 ∧ eigeneAuslagen a 0 [] = some 100000 ∧ eigeneAuslagen a 200000 [0] = some 100000 ∧ eigeneAuslagen a 0 [200000] = some 10000 ∧ eigeneAuslagen a 0 [0] = none ∧ Auslage.ersatzfaehig (.dolmetscher 20000 false) = 20000 ∧ Auslage.aufzuteilen (.dolmetscher 1 false) = true ∧
     Auslage.ersatzfaehig (.haft 7000) = 7000 ∧ Auslage.aufzuteilen (.haft 7000) = false ∧ Auslage.vomNebenbeteiligten (.haft 7000) = 0 ∧ Auslage.vomNebenbeteiligten (.beschlagnahme 10000) = 10000 ∧ Auslage.vomNebenbeteiligten (.verfahren 5000 true) = 0 ∧ Auslage.vomNebenbeteiligten (.dolmetscher 5000 true) = 0 := by
   decide
 

@@ -21,26 +21,28 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 188 `NOR40123
 
 Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): §§ 188 bis 194 je 0/0/0. Zur Entschädigung nach gerichtlicher Haft siehe `StEG`. Das Bundesfinanzgericht ist nicht durchsucht.
 
-**Materialien** (Auslegungshilfe): ErläutRV 874 BlgNR XXIV. GP, Zu Z 51 und 52: Die Fassung 2011 folgt dem StEG 2005 und Art 5 Abs 5 EMRK und umfasst nun auch ‚immaterieller Schäden‘; das Ausmaß ‚soll analog zu § 5 Abs. 2 StEG geregelt werden‘. Nach einer Einstellung im Erkenntnis dürfen die Haftgründe und die Gründe der Einstellung weiter gewertet werden. Abs 6 soll ‚die Nichtanwendung der Ausschluss- und Minderungsgründe der Abs. 3, 4 und 5‘ regeln.
+**Materialien** (Auslegungshilfe): ErläutRV 874 BlgNR XXIV. GP, Zu Z 51 und 52: Die Fassung 2011 folgt dem StEG 2005 und Art 5 Abs 5 EMRK und umfasst nun auch ‚immaterieller Schäden‘; das Ausmaß ‚soll analog zu § 5 Abs. 2 StEG geregelt werden‘. Nach einer Einstellung im Erkenntnis dürfen die Haftgründe und die Gründe der Einstellung weiter gewertet werden. Abs 6 soll ‚die Nichtanwendung der Ausschluss- und Minderungsgründe der Abs. 3, 4 und 5‘ regeln; andererseits soll der Ausschluss nach Abs 3 lit a ‚unverändert bestehen‘ bleiben.
 
 ## Befunde
 
 * **Anders als im StEG gibt es keinen festen Betrag je Tag:** § 5 Abs 2 StEG nennt 20 bis 50 Euro (`StEG.Hoehe`), § 188 Abs 1 nur eine „angemessene“ Entschädigung. Welcher Betrag angemessen ist, sagt das Gesetz nicht.
-* **§ 191 regelt keine Hemmung durch die Aufforderung,** anders als § 8 Abs 2 StEG. Die Aufforderung ist aber Voraussetzung der Klage, und der Bund hat sechs Monate Zeit. Wer erst im letzten halben Jahr auffordert, kann nach dem Wortlaut nicht mehr rechtzeitig klagen (`aufforderung_im_letzten_halbjahr`).
+* **§ 191 regelt keine Hemmung durch die Aufforderung,** anders als § 8 Abs 2 StEG. Die Aufforderung ist aber Voraussetzung der Klage, und der Bund hat sechs Monate Zeit. Wer erst im letzten halben Jahr auffordert und bis zum Jahresende keine Antwort hat, kann nach dem Wortlaut erst nach dem Ende der Verjährungsfrist klagen; ob der Anspruch dann verjährt ist, ist offen (`aufforderung_im_letzten_halbjahr`). Verweigert der Bund früher, ist die Klage sofort möglich.
 * **Der Verweis in § 188 Abs 3 lit b zeigt auf den falschen Absatz:** Die Anrechnung der Vorhaft steht seit 5. Juni 2004 in § 23 Abs 5 (`Bemessung.haftAnrechenbar`); Abs 4 regelt seither die Mindesthöhe der Geldstrafe.
-* **Bei einer Verletzung des Grundrechts auf persönliche Freiheit bleibt der Anspruch immer ungekürzt** (`grundrechtsverletzung_ungekuerzt`).
+* **Bei einer Verletzung des Grundrechts auf persönliche Freiheit mindert ein Mitverschulden den Anspruch nicht** (`grundrechtsverletzung_ungekuerzt`). Strittig ist nur der Fall, dass der Geschädigte den Verdacht vorsätzlich herbeigeführt hat.
 
 ## Auslegung
 
+* **Vorsätzlich herbeigeführter Verdacht und Abs 6:** Lesart 1: Abs 6 sperrt jeden Ausschluss, auch den nach Abs 3 lit a (so der Satz der Materialien zu Abs 6). Lesart 2: Nach Abs 3 „ist“ der Anspruch schon ausgeschlossen; Abs 6 („kann“ „weder ausgeschlossen noch gemindert werden“) nimmt nur das Ermessen nach Abs 4 und 5 (so der Satz der Materialien zu Abs 3 lit a). `offen`.
+* **Tage nach einer kürzeren neuen Strafe (lit c):** Entschädigt werden nur die Tage über die neue Strafe hinaus, weil der Anspruch an die „kürzere Freiheitsstrafe“ „als die bereits verbüßte“ anknüpft. Gegenlesart: Das Gesetz ordnet keinen Abzug an; die ganze Haft ist zu entschädigen und die neue Strafe nur bei der Angemessenheit zu berücksichtigen.
 * **Anrechnung der Vorhaft und Abs 6:** Lesart 1 (Materialien): Bei einer Grundrechtsverletzung gilt auch Abs 3 lit b nicht; alle Tage sind zu entschädigen. Lesart 2: Die angerechneten Tage sind schon ausgeglichen; eine Haftung „ausgeschlossen“ wird dadurch nicht. Das Modell nennt beide Zahlen (`zuEntschaedigendeTage`).
 * **Hemmung der Verjährung:** Lesart 1: Die drei Jahre laufen auch während des Aufforderungsverfahrens und eines wiederaufgenommenen Strafverfahrens, weil § 191 nichts anderes sagt. Lesart 2: Solange die Klage nach § 190 oder § 194 nicht möglich ist, läuft die Frist nicht ab (wie § 8 Abs 2 StEG und § 6 Abs 1 AHG). `offen`.
-* **Anerkannt, aber nicht bezahlt:** § 190 Abs 2 regelt die Klage nur bei Schweigen und Verweigerung: `offen`.
+* **Anerkannt, aber nicht bezahlt:** § 190 Abs 2 regelt die Klage nur bei Schweigen und Verweigerung: `offen` ab dem Tag des Anerkenntnisses. Kam es erst nach den sechs Monaten, ist die Klage möglich.
 * **Fristende an einem freien Tag:** Ob sich die sechs Monate des Bundes und die Verjährungsfrist bis zum nächsten Werktag verlängern, regelt das FinStrG nicht (vergleiche § 903 ABGB); dazwischen ist das Ergebnis `offen`.
 * **Verdachtslage nach Aufhebung einer Strafe (lit c):** Abs 5 Satz 2 gilt auch hier, wenn die Einstellung im Erkenntnis ausgesprochen wurde.
 
 ## Zeitlicher Bereich
 
-* § 188 in dieser Fassung seit 1. Jänner 2011; davor `none`: Ersetzt wurden nur Vermögensnachteile, und bei lit b musste der Verdacht „entkräftet“ sein (`NOR12043218`).
+* § 188 in dieser Fassung seit 1. Jänner 2011; davor `none`: Ersetzt wurden nur Vermögensnachteile, und bei lit b musste der Verdacht „entkräftet“ sein (`NOR12043218`). Eine Übergangsregel gibt es für § 188 nicht. Ob bei Fällen um den 1. Jänner 2011 der Tag der Haft, der Einstellung oder der Entscheidung zählt, sagt das Gesetz nicht; `pruefe` bekommt den Tag, dessen Recht gelten soll.
 * §§ 189, 191, 193 und 194 seit 1. Jänner 1976, § 190 seit 1. Oktober 1989, § 192 seit 1. März 1993.
 
 ## Nicht modelliert
@@ -94,19 +96,22 @@ structure Umstaende where
   unangemessenMitVerdacht : Wertung
   deriving DecidableEq, Repr
 
-/-- Abs 6: Ist der Anspruch vor Ausschluss und Minderung geschützt? -/
+/-- Abs 6: Gilt für den Anspruch, dass er „weder ausgeschlossen noch gemindert werden“ kann? -/
 def geschuetzt : Fall → Wertung
   | .gesetzwidrigeHaft g => g
   | _ => .nein
 
-/-- § 188 Abs 3 lit a, c und d: Ist der Anspruch zur Gänze ausgeschlossen? Lit b wirkt nur tageweise (`zuEntschaedigendeTage`). -/
+/-- § 188 Abs 3 lit a, c und d: Ist der Anspruch zur Gänze ausgeschlossen? Lit b wirkt nur tageweise (`zuEntschaedigendeTage`). Bei einer Grundrechtsverletzung ist strittig, ob Abs 6 auch den Ausschluss nach lit a sperrt: `offen`. -/
 def ausgeschlossen (f : Fall) (u : Umstaende) : Wertung :=
   let grund := match f with
     | .gesetzwidrigeHaft _ => u.verdachtVorsaetzlich
     | .haftUndEinstellung _ => Wertung.oder u.verdachtVorsaetzlich u.nurZurechnungsunfaehig
     | .strafeVerbuesst _ => Wertung.oder u.verdachtVorsaetzlich (Wertung.oder u.nurZurechnungsunfaehig u.nurGesetzesaenderung)
     | .verfall => Wertung.oder u.verdachtVorsaetzlich u.nurGesetzesaenderung
-  Wertung.und (Wertung.nicht (geschuetzt f)) grund
+  match geschuetzt f, grund with
+    | .nein, g => g
+    | _, .nein => .nein
+    | _, _ => .offen
 
 /-- § 188 Abs 4 und 5: Kann der Anspruch gemindert oder ausgeschlossen werden? -/
 def minderbar (f : Fall) (u : Umstaende) : Wertung :=
@@ -152,12 +157,12 @@ theorem entschaedigung_faelle :
     p { u with nurZurechnungsunfaehig := .ja } = [some .ungekuerzt, some .ausgeschlossen, some .ausgeschlossen, some .ungekuerzt] ∧ p { u with nurGesetzesaenderung := .ja } = [some .ungekuerzt, some .ungekuerzt, some .ausgeschlossen, some .ausgeschlossen] ∧
     p { u with mitverschulden := .ja } = [some .minderbar, some .minderbar, some .minderbar, some .ungekuerzt] ∧ p { u with mitverschulden := .offen } = [some .offen, some .offen, some .offen, some .ungekuerzt] ∧ p { u with unangemessenMitVerdacht := .ja } = [some .ungekuerzt, some .minderbar, some .minderbar, some .ungekuerzt] ∧ p { u with unangemessenOhneVerdacht := .ja } = List.replicate 4 (some .ungekuerzt) ∧
     [Fall.haftUndEinstellung true, .strafeVerbuesst true].map (pruefe t · { u with unangemessenMitVerdacht := .ja }) = List.replicate 2 (some .ungekuerzt) ∧ [Fall.haftUndEinstellung true, .strafeVerbuesst true].map (pruefe t · { u with unangemessenOhneVerdacht := .ja }) = List.replicate 2 (some .minderbar) ∧
-    pruefe t (.gesetzwidrigeHaft .offen) { u with verdachtVorsaetzlich := .ja } = some .offen ∧ pruefe t (.gesetzwidrigeHaft .offen) { u with mitverschulden := .ja } = some .offen ∧ pruefe ⟨2011, 1, 1⟩ .verfall u = some .ungekuerzt ∧ pruefe ⟨2010, 12, 31⟩ .verfall u = none := by
+    pruefe t (.gesetzwidrigeHaft .ja) { u with verdachtVorsaetzlich := .ja } = some .offen ∧ pruefe t (.gesetzwidrigeHaft .ja) { u with mitverschulden := .ja } = some .ungekuerzt ∧ pruefe t (.gesetzwidrigeHaft .offen) { u with verdachtVorsaetzlich := .ja } = some .offen ∧ pruefe t (.gesetzwidrigeHaft .offen) { u with mitverschulden := .ja } = some .offen ∧ pruefe ⟨2011, 1, 1⟩ .verfall u = some .ungekuerzt ∧ pruefe ⟨2010, 12, 31⟩ .verfall u = none := by
   decide +kernel
 
-/-- **Befund (Abs 6):** Verletzte die gesetzwidrige Haft das Grundrecht auf persönliche Freiheit, wird der Anspruch durch nichts ausgeschlossen oder gemindert. -/
-theorem grundrechtsverletzung_ungekuerzt (tag : Datum) (u : Umstaende) (h : seit .novelle2011 tag = true) (hu : u.fallLiegtVor = .ja) : pruefe tag (.gesetzwidrigeHaft .ja) u = some .ungekuerzt := by
-  simp [pruefe, h, hu, ausgeschlossen, minderbar, geschuetzt, Wertung.nicht, Wertung.und]
+/-- **Befund (Abs 6):** Verletzte die gesetzwidrige Haft das Grundrecht auf persönliche Freiheit und hat der Geschädigte den Verdacht nicht vorsätzlich herbeigeführt, wird der Anspruch durch nichts ausgeschlossen oder gemindert. -/
+theorem grundrechtsverletzung_ungekuerzt (tag : Datum) (u : Umstaende) (h : seit .novelle2011 tag = true) (hu : u.fallLiegtVor = .ja) (hv : u.verdachtVorsaetzlich = .nein) : pruefe tag (.gesetzwidrigeHaft .ja) u = some .ungekuerzt := by
+  simp [pruefe, h, hu, hv, ausgeschlossen, minderbar, geschuetzt, Wertung.nicht, Wertung.und]
 
 /-- Tage, für die Entschädigung gebührt, als kleinste und größte Zahl nach den beiden Lesarten. `haft`: Tage der Haft oder der verbüßten Strafe; `gedeckt`: bei lit a und b die auf eine Strafe angerechneten Tage (Abs 3 lit b), bei lit c die Dauer der neuen Strafe. -/
 def zuEntschaedigendeTage (f : Fall) (haft gedeckt : Nat) : Nat × Nat :=
@@ -191,20 +196,24 @@ structure Aufforderung where
   wiederaufgenommen : Bool
   deriving DecidableEq, Repr
 
-/-- § 190 Abs 2, § 194 Abs 1 Satz 3: Ist die Klage am Tag `heute` möglich? -/
+/-- § 190 Abs 2, § 194 Abs 1 Satz 3: Ist die Klage am Tag `heute` möglich? Nach einem Anerkenntnis innerhalb der sechs Monate ist es `offen`; ein späteres ändert nichts mehr daran, dass die Klage möglich ist. -/
 def klageMoeglich (a : Aufforderung) (heute : Datum) : Wertung :=
   if a.wiederaufgenommen then .nein
   else match a.erhalten, a.antwort with
     | none, _ => .nein
     | some e, some (.verweigert d) => if Datum.le d heute then .ja else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate e 6) heute)
-    | some _, some (.anerkannt _) => .offen
+    | some e, some (.anerkannt d) =>
+      let rechtzeitig := rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate e 6)
+      if Datum.le d heute && decide (rechtzeitig d ≠ .nein) then .offen else Wertung.nicht (rechtzeitig heute)
     | some e, none => Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate e 6) heute)
 
 /-- Beispiele: Die sechs Monate nach dem 26. Juni 2026 enden am Samstag, 26. Dezember 2026. -/
 theorem finstrg_klage_beispiele :
     let a : Aufforderung := ⟨some ⟨2026, 6, 26⟩, none, false⟩
     klageMoeglich a ⟨2026, 12, 23⟩ = .nein ∧ klageMoeglich a ⟨2026, 12, 26⟩ = .nein ∧ klageMoeglich a ⟨2026, 12, 28⟩ = .offen ∧ klageMoeglich a ⟨2026, 12, 29⟩ = .ja ∧ klageMoeglich { a with erhalten := none } ⟨2026, 12, 29⟩ = .nein ∧ klageMoeglich { a with wiederaufgenommen := true } ⟨2026, 12, 29⟩ = .nein ∧
-    klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 9, 1⟩ = .ja ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 8, 31⟩ = .nein ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2027, 2, 1⟩) } ⟨2026, 12, 1⟩ = .nein ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2027, 2, 1⟩) } ⟨2026, 12, 29⟩ = .ja ∧ klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 9, 1⟩) } ⟨2026, 12, 29⟩ = .offen := by
+    klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 9, 1⟩ = .ja ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2026, 9, 1⟩) } ⟨2026, 8, 31⟩ = .nein ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2027, 2, 1⟩) } ⟨2026, 12, 1⟩ = .nein ∧ klageMoeglich { a with antwort := some (.verweigert ⟨2027, 2, 1⟩) } ⟨2026, 12, 29⟩ = .ja ∧ klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 9, 1⟩) } ⟨2026, 12, 29⟩ = .offen ∧
+    klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 9, 1⟩) } ⟨2026, 9, 1⟩ = .offen ∧ klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 9, 1⟩) } ⟨2026, 8, 31⟩ = .nein ∧ klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 12, 29⟩) } ⟨2026, 12, 29⟩ = .ja ∧
+    klageMoeglich { a with antwort := some (.anerkannt ⟨2026, 12, 28⟩) } ⟨2026, 12, 30⟩ = .offen := by
   decide +kernel
 
 /-! ## Verjährung (§ 191) und Rückforderung (§ 194 Abs 2) -/

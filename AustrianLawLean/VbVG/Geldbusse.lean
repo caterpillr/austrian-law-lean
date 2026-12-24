@@ -8,6 +8,9 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. Verbandsverantwortlichkeitsg
 (Gesetzesnummer 20004425): § 4 (`NOR40254276`), § 5 (`NOR40071336`), § 6 (`NOR40071337`),
 § 7 (`NOR40071338`).
 
+Gerechnet ist nur die heutige Rechtslage ohne Datum; § 4 Abs 4 (Tagessatzgrenzen) gilt in dieser Fassung seit 1. September 2023,
+die übrigen hier gerechneten Bestimmungen seit 1. Jänner 2006.
+
 Zitate:
 * **§ 4 Abs 1 und 2 VbVG:** „Ist ein Verband für eine Straftat verantwortlich, so ist über ihn eine
   Verbandsgeldbuße zu verhängen. […] Die Verbandsgeldbuße ist in Tagessätzen zu bemessen. Sie beträgt

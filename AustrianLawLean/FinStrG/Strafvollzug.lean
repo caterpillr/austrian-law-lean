@@ -24,20 +24,20 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 175 `NOR40161
 
 Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 175 (31/0/15), § 176 (7/0/0), § 177 (12/0/2), § 178 (0/0/0), § 179 (32/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze, von Ra 2025/16/0042 auch der Text. Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **VfGH B 1070/11** und **VwGH 2012/16/0236** (X01): Schon vor § 179 Abs 3 konnten Bestrafte die Ersatzfreiheitsstrafe durch gemeinnützige Leistungen abwenden, weil § 175 Abs 2 die §§ 3 und 3a StVG nur beim Strafantritt und bei der Vorführung verdrängt. Nach dem VwGH besteht die Möglichkeit »seit 1. Jänner 2008«.
+* **VfGH B 1070/11** und **VwGH 2012/16/0236** (X01): Schon vor § 179 Abs 3 konnten Bestrafte die Ersatzfreiheitsstrafe durch gemeinnützige Leistungen abwenden, weil § 175 Abs 2 die §§ 3 und 3a StVG nur beim Strafantritt und bei der Vorführung verdrängt. Dass die Möglichkeit »seit 1. Jänner 2008« besteht, gibt der VwGH dort als Bemerkung aus dem Erkenntnis 2010/16/0279 wieder, die er selbst als »obiter« bezeichnet.
 * **VwGH Ra 2025/16/0042** (L02, L03, L05): Die Fristen des § 3 Abs 2 und des § 3a Abs 2 StVG gelten auch hier. Die Einrichtung muss zustimmen, denn »keine Einrichtung ist verpflichtet, jedermann unter allen Umständen bei sich arbeiten zu lassen«. Ohne Einvernehmen läuft die Frist zum Antritt weiter; »bewusstes Verzögern« soll nichts bringen. Dann ist kein Aufschub zu widerrufen, »weil dieser schon dem Grunde nach nicht eingetreten ist« (Rn 34), sondern vorzuführen, und das Gericht kann auch keinen Aufschub verlängern.
-* **VfGH B 275/87:** Die schriftliche Aufforderung ist »zwingend vorgeschrieben«; ohne sie verletzt die Festnahme das Recht auf persönliche Freiheit.
+* **VfGH B 275/87:** Die schriftliche Aufforderung ist »zwingend vorgeschrieben«; ohne sie verletzt die Festnahme das Recht auf persönliche Freiheit. In diesem Fall hatte die Behörde auch keine Fluchtgefahr dargetan; mit ihr wäre die sofortige Vorführung erlaubt.
 * **VfGH B 177/10**, **VwGH 2006/15/0241** (X01), **92/14/0171** (X01): Die Aufforderung ist kein Bescheid und nicht anfechtbar, ebenso das Ersuchen an die Anstalt. **VwGH 90/13/0203** (X01): Erst die Vorführung ist Befehls- und Zwangsgewalt.
 * **VwGH 92/14/0171** (X02): Die Ersatzfreiheitsstrafe setzt »die Rechtskraft der Bestrafung bzw die Uneinbringlichkeit der Geldstrafe« voraus.
 * **VwGH AW 90/14/0024** (A01): § 175 Abs 6 gilt über § 179 Abs 1 auch für die Ersatzfreiheitsstrafe.
 * **VwGH 98/13/0123** (X01 bis X03): Auf den Aufschub nach § 176 Abs 1 besteht »Ein subjektiv-öffentliches Recht«; der Bestrafte darf ihn beantragen, muss den Zustand aber »ausreichend deutlich« darstellen und das Gutachten des Amtsarztes zu sehen bekommen.
 * **VwGH 2007/15/0080** (X01): Hat die Behörde faktisch zugewartet, folgt daraus kein Anspruch auf Aufschub nach § 177. **VwGH 2006/15/0241** (X02, X03): Die Behörde muss nicht beraten, welche Gründe triftig wären, und prüft im Verfahren über den Aufschub nicht die Einbringlichkeit der Geldstrafe.
-* **VwGH 2002/15/0014** (X02): Ein Konkurs- oder Schuldenregulierungsverfahren hindert den Vollzug der Ersatzfreiheitsstrafe nicht. **VwGH 84/16/0113** (X05): Ein Aufschub verlängert die Strafe nicht.
+* **VwGH 2002/15/0014** (X02): Ein Konkurs- oder Schuldenregulierungsverfahren hindert den Vollzug der Ersatzfreiheitsstrafe nicht (ergangen zu § 58 Z 2 der Konkursordnung). **VwGH 84/16/0113** (X05): Ein Aufschub verlängert die Strafe nicht.
 
 ## Befunde
 
 * **Wer sich zu gemeinnützigen Leistungen bereit erklärt, aber keine Einrichtung findet, hat noch keinen Aufschub** (`ohne_einigung_kein_aufschub`): Es gibt nichts zu widerrufen und nichts zu verlängern, auch nicht wegen eines unvorhersehbaren Ereignisses. Es bleibt nur der Rest der Frist zum Antritt.
-* **Wer während eines Verfahrens beim Verfassungs- oder Verwaltungsgerichtshof nicht flüchten will, muss die Haft nicht antreten** (`hoechstgericht_wartet`), auch ohne aufschiebende Wirkung. Die Geldstrafe ist davon nicht erfasst.
+* **Wer während eines Verfahrens beim Verfassungs- oder Verwaltungsgerichtshof nicht fluchtgefährdet ist, muss die Haft nicht antreten** (`hoechstgericht_wartet`), auch ohne aufschiebende Wirkung. Die Geldstrafe ist davon nicht erfasst.
 * **Jede Zahlung verkürzt die Ersatzfreiheitsstrafe, auch in der Haft** (`zahlung_verkuerzt`); mit der vollen Zahlung endet sie (`volle_zahlung_beendet`).
 * **Der Aufschub aus persönlichen Gründen ist hier schwächer als vor dem Strafgericht:** Nach § 6 Abs 1 StVG ist der Vollzug bei Vorliegen der Voraussetzungen „aufzuschieben“, nach § 177 Abs 1 „kann“ die Finanzstrafbehörde es tun.
 * **Vom 1. August 2013 bis 28. Februar 2014 verwies § 178 auf den falschen Satz:** „§ 175 Abs. 2 letzter Satz“ war seit der Novelle nicht mehr der über die sofortige Vorführung, sondern der über die Datenübermittlung. Seit 1. März 2014 heißt es „vierter Satz“.
@@ -47,6 +47,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 175 (31/0/15), §
 * **Ende der Fristen an einem freien Tag:** Lesart 1: Die Monatsfristen für den Antritt und für das Einvernehmen laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2 FinStrG). Lesart 2: Es sind Fristen des Vollzugsrechts, für die das StVG keine Verschiebung kennt (so `StVG.Strafzeit.antrittsfristEnde`). Die Funktionen nennen den Tag ohne Verschiebung; dazwischen sind `schritt` und `leistungsstand` `offen`.
 * **Fluchtgefahr entsteht erst nach der Aufforderung:** Lesart 1: Die Vorführung ist sofort möglich, weil der Zweck derselbe ist. Lesart 2: Sie tritt nur „An Stelle der Aufforderung“; ist die Monatsfrist gewährt, gilt sie. `offen`, solange die Frist läuft.
 * **Fortlauf der Frist nach gescheitertem Einvernehmen:** Gehemmt ist sie von der Erklärung bis zum Ende des Monats für das Einvernehmen; danach laufen die übrigen Tage. Gegenlesart: Sie läuft schon weiter, sobald feststeht, dass kein Einvernehmen zustande kommt.
+* **Erklärung vor der Aufforderung:** § 3a Abs 2 StVG verlangt sie „innerhalb der Frist“ für den Antritt, die erst mit der Zustellung der Aufforderung beginnt. Lesart 1: Eine frühere Erklärung wirkt ab der Zustellung. Lesart 2: Sie ist zu wiederholen. `offen`.
 * **Teilzahlung:** Der Umfang ist in Stunden gerechnet und zugunsten des Bestraften abgerundet, weil nach OGH RS0087340 (zu § 1 Z 5 StVG) die kürzeste zu messende Strafzeit eine Stunde ist. Gegenlesart: Nur ganze Tage zählen.
 * **Teilweise erbrachte Leistungen:** „entsprechend zu berücksichtigen“ (§ 3a Abs 4 StVG) heißt hier sechs Stunden Haft je Stunde Leistung.
 * **Sicherheit, wenn die Strafe anders als durch Vollzug erledigt ist:** § 177 Abs 1 verweist nur auf das Freiwerden mit Beginn des Vollzugs. Wird die Strafe bezahlt oder nachgesehen, ist es `offen`.
@@ -87,13 +88,59 @@ def anstaltErlaubt (unmittelbarNachGerichtlicher zustimmung : Bool) : Bool := un
 /-- § 175 Abs 2 Satz 1: letzter Tag für den Antritt, ohne Verschiebung an freien Tagen (siehe Auslegung im Kopf). Dieselbe Rechnung gilt für das Einvernehmen nach § 3a Abs 2 StVG. -/
 def antrittBis (zustellung : Datum) : Datum := Datum.plusMonate zustellung 1
 
+/-- Wo das Verfahren über gemeinnützige Leistungen steht. -/
+inductive Leistungsstand where
+  /-- Nur die Ersatzfreiheitsstrafe kann so abgewendet werden. -/
+  | nichtVorgesehen
+  /-- Die Erklärung kam nach dem Ende der Frist zum Antritt. -/
+  | verspaetet
+  /-- Bis zu diesem Tag müssen das Einvernehmen erreicht und die Mitteilung bei der Finanzstrafbehörde sein. -/
+  | einvernehmenBis (tag : Datum)
+  /-- Der Vollzug gilt als aufgeschoben, bis die Leistungen nachgewiesen sind. -/
+  | aufgeschoben
+  /-- Kein Einvernehmen: Die Frist zum Antritt läuft weiter und endet an diesem Tag. -/
+  | antrittBis (tag : Datum)
+  /-- Ob Erklärung oder Mitteilung rechtzeitig sind, hängt davon ab, ob sich die Frist an freien Tagen verlängert. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 3a Abs 2 StVG: Stand am Tag `heute`. `erklaerung`: Tag, an dem der Bestrafte seine Bereitschaft mitteilt; `einigung`: Tag, an dem die Mitteilung über das Einvernehmen einlangt; ein Tag nach `heute` zählt noch nicht. Eine Erklärung vor der Aufforderung oder nach `heute` ist `offen` (siehe Auslegung im Kopf). -/
+def leistungsstand (ersatzfreiheitsstrafe : Bool) (aufforderung erklaerung : Datum) (einigung : Option Datum) (heute : Datum) : Leistungsstand :=
+  let bis := antrittBis erklaerung
+  let danach := Leistungsstand.antrittBis (Datum.ofTag (bis.toTag + ((antrittBis aufforderung).toTag - erklaerung.toTag)))
+  if !ersatzfreiheitsstrafe then .nichtVorgesehen
+  else if Datum.lt erklaerung aufforderung || Datum.lt heute erklaerung then .offen
+  else match rechtzeitigMitOderOhneVerschiebung (antrittBis aufforderung) erklaerung with
+    | .nein => .verspaetet
+    | .offen => .offen
+    | .ja => match einigung.filter (Datum.le · heute), rechtzeitigMitOderOhneVerschiebung bis ((einigung.filter (Datum.le · heute)).getD heute) with
+      | some _, .ja => .aufgeschoben
+      | none, .ja => .einvernehmenBis bis
+      | _, .offen => .offen
+      | _, .nein => danach
+
+/-- Beispiel: Aufforderung am 1. Dezember 2026, Erklärung am 15. Dezember. Bis 15. Jänner 2027 muss die Einigung gemeldet sein; sonst laufen die restlichen 17 Tage bis 1. Februar. Die Frist für die Erklärung endet am 1. Jänner; am Montag, 4. Jänner, ist es `offen`. -/
+theorem finstrg_leistungsstand_beispiele :
+    let s := leistungsstand true ⟨2026, 12, 1⟩
+    let e : Datum := ⟨2026, 12, 15⟩
+    s e none ⟨2027, 1, 15⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 18⟩ = .aufgeschoben ∧ s e (some ⟨2027, 1, 18⟩) ⟨2027, 1, 18⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ s e none ⟨2027, 1, 16⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧
+    s ⟨2027, 1, 1⟩ none ⟨2027, 1, 1⟩ = .einvernehmenBis ⟨2027, 2, 1⟩ ∧ s ⟨2027, 1, 4⟩ none ⟨2027, 1, 4⟩ = .offen ∧ s ⟨2027, 1, 5⟩ none ⟨2027, 1, 5⟩ = .verspaetet ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 2⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ leistungsstand false ⟨2026, 12, 1⟩ e none e = .nichtVorgesehen ∧
+    s ⟨2026, 11, 30⟩ none ⟨2026, 12, 2⟩ = .offen ∧ s ⟨2026, 12, 1⟩ none ⟨2026, 12, 2⟩ = .einvernehmenBis ⟨2027, 1, 1⟩ ∧ s e none ⟨2026, 12, 14⟩ = .offen ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 14⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ ∧ s e (some ⟨2027, 1, 14⟩) ⟨2027, 1, 14⟩ = .aufgeschoben := by
+  decide +kernel
+
+/-- Das Angebot, gemeinnützige Leistungen zu erbringen (Tage wie bei `leistungsstand`). -/
+structure Leistungsangebot where
+  erklaerung : Datum
+  einigung : Option Datum
+  deriving DecidableEq, Repr
+
 /-- Lage vor dem Vollzug. -/
 structure Lage where
   /-- Die Strafe ist rechtskräftig. -/
   rechtskraeftig : Bool
   /-- Nur bei einer Ersatzfreiheitsstrafe: Ist der offene Teil der Geldstrafe oder des Wertersatzes uneinbringlich? `none`: Freiheitsstrafe. -/
   uneinbringlich : Option Wertung
-  /-- Der Vollzug ist aufgeschoben (§§ 176, 177, § 3a StVG) und der Aufschub nicht widerrufen. -/
+  /-- Der Vollzug ist nach §§ 176, 177 aufgeschoben und der Aufschub nicht widerrufen. -/
   aufgeschoben : Bool
   /-- Beschwerde an den Verfassungsgerichtshof oder Revision an den Verwaltungsgerichtshof gegen die Verhängung ist eingebracht und noch nicht entschieden. -/
   hoechstgericht : Bool
@@ -101,8 +148,8 @@ structure Lage where
   gruende : Haftgruende
   /-- Tag, an dem die Aufforderung zugestellt wurde. -/
   aufforderung : Option Datum
-  /-- Hat der Bestrafte rechtzeitig gemeinnützige Leistungen angeboten: der Tag aus `leistungsstand`, bis zu dem die Frist zum Antritt dadurch hinausgeschoben ist (§ 3a Abs 2 StVG). -/
-  gehemmtBis : Option Datum
+  /-- Hat der Bestrafte nach der Aufforderung gemeinnützige Leistungen angeboten? `none` auch, wenn der dadurch eingetretene Aufschub widerrufen ist (§ 3a Abs 4 StVG). -/
+  leistung : Option Leistungsangebot
   heute : Datum
   deriving DecidableEq, Repr
 
@@ -118,6 +165,8 @@ inductive Schritt where
   | auffordern
   /-- Die Monatsfrist läuft. -/
   | fristLaeuft
+  /-- Die Frist ist gehemmt, weil das Einvernehmen über gemeinnützige Leistungen noch rechtzeitig möglich ist (§ 3a Abs 2 StVG). -/
+  | gehemmt
   /-- Zwangsweise vorführen. -/
   | vorfuehren
   /-- Er ist schon in Haft: nur das Ersuchen an die Anstalt (Abs 3). -/
@@ -125,12 +174,15 @@ inductive Schritt where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 175 Abs 2, 3 und 6. -/
+/-- § 175 Abs 2, 3 und 6, mit der Hemmung und dem Aufschub nach § 3a Abs 2 StVG. -/
 def schritt (l : Lage) : Schritt :=
   let flucht := Untersuchungshaft.fluchtgefahr l.gruende
+  let stand := match l.aufforderung, l.leistung with
+    | some z, some a => leistungsstand l.uneinbringlich.isSome z a.erklaerung a.einigung l.heute
+    | _, _ => .nichtVorgesehen
   if !l.rechtskraeftig || l.uneinbringlich = some .nein then .nichtVollziehen
   else if l.uneinbringlich = some .offen then .offen
-  else if l.aufgeschoben then .aufgeschoben
+  else if l.aufgeschoben || decide (stand = .aufgeschoben) then .aufgeschoben
   else if l.hoechstgericht && decide (flucht = .nein) then .zuwarten
   else if l.hoechstgericht && decide (flucht = .offen) then .offen
   else if !l.aufFreiemFuss then .anstaltErsuchen
@@ -138,10 +190,16 @@ def schritt (l : Lage) : Schritt :=
     | none, .ja => .vorfuehren
     | none, .nein => .auffordern
     | none, .offen => .offen
-    | some z, f => match rechtzeitigMitOderOhneVerschiebung (l.gehemmtBis.getD (antrittBis z)) l.heute with
-      | .nein => .vorfuehren
+    | some z, f =>
+      let bis (ende : Datum) : Schritt := match rechtzeitigMitOderOhneVerschiebung ende l.heute with
+        | .nein => .vorfuehren
+        | .offen => .offen
+        | .ja => if f = .nein then .fristLaeuft else .offen
+      match stand with
       | .offen => .offen
-      | .ja => if f = .nein then .fristLaeuft else .offen
+      | .einvernehmenBis _ => if f = .nein then .gehemmt else .offen
+      | .antrittBis ende => bis ende
+      | _ => bis (antrittBis z)
 
 /-- Musterfall: Ersatzfreiheitsstrafe, Geldstrafe uneinbringlich, keine Fluchtgefahr, aufgefordert am 24. November 2026. -/
 def musterLage : Lage := ⟨true, some .ja, false, false, true, Untersuchungshaft.ohneGrund, some ⟨2026, 11, 24⟩, none, ⟨2026, 12, 24⟩⟩
@@ -152,11 +210,21 @@ theorem finstrg_strafantritt_beispiele :
     let s := schritt
     let flucht := { Untersuchungshaft.ohneGrund with flucht := .ja }
     let zweifel := { Untersuchungshaft.ohneGrund with flucht := .offen }
-    s l = .fristLaeuft ∧ s { l with heute := ⟨2026, 12, 28⟩ } = .offen ∧ s { l with heute := ⟨2026, 12, 29⟩ } = .vorfuehren ∧ s { l with gehemmtBis := some ⟨2027, 1, 15⟩, heute := ⟨2027, 1, 15⟩ } = .fristLaeuft ∧ s { l with gehemmtBis := some ⟨2027, 1, 15⟩, heute := ⟨2027, 1, 16⟩ } = .vorfuehren ∧ s { l with aufforderung := none } = .auffordern ∧ s { l with aufforderung := none, gruende := flucht } = .vorfuehren ∧ s { l with aufforderung := none, gruende := zweifel } = .offen ∧
+    s l = .fristLaeuft ∧ s { l with heute := ⟨2026, 12, 28⟩ } = .offen ∧ s { l with heute := ⟨2026, 12, 29⟩ } = .vorfuehren ∧ s { l with aufforderung := none } = .auffordern ∧ s { l with aufforderung := none, gruende := flucht } = .vorfuehren ∧ s { l with aufforderung := none, gruende := zweifel } = .offen ∧
     s { l with gruende := flucht } = .offen ∧ s { l with gruende := flucht, heute := ⟨2026, 12, 29⟩ } = .vorfuehren ∧ s { l with aufforderung := none, gruende := { flucht with geordnetMitWohnsitz := true } } = .auffordern ∧
     s { l with rechtskraeftig := false } = .nichtVollziehen ∧ s { l with uneinbringlich := some .nein } = .nichtVollziehen ∧ s { l with uneinbringlich := some .offen } = .offen ∧ s { l with uneinbringlich := none } = .fristLaeuft ∧ s { l with aufgeschoben := true } = .aufgeschoben ∧
     s { l with hoechstgericht := true, heute := ⟨2026, 12, 29⟩ } = .zuwarten ∧ s { l with hoechstgericht := true, aufforderung := none, gruende := flucht } = .vorfuehren ∧ s { l with hoechstgericht := true, gruende := zweifel, heute := ⟨2026, 12, 29⟩ } = .offen ∧ s { l with aufFreiemFuss := false } = .anstaltErsuchen ∧
     anstaltErlaubt true true = true ∧ anstaltErlaubt true false = false ∧ anstaltErlaubt false true = false := by
+  decide +kernel
+
+/-- Beispiele mit gemeinnützigen Leistungen: Aufforderung am 24. November 2026, Angebot am 14. Dezember. Bis 14. Jänner 2027 ist die Frist gehemmt; ohne Einigung laufen die restlichen zehn Tage bis Sonntag, 24. Jänner. Wegen des freien Tages ist es am Montag `offen`, am Dienstag wird vorgeführt. -/
+theorem finstrg_antritt_leistung_beispiele :
+    let l := { musterLage with leistung := some ⟨⟨2026, 12, 14⟩, none⟩ }
+    let s := schritt
+    let flucht := { Untersuchungshaft.ohneGrund with flucht := .ja }
+    s { l with heute := ⟨2026, 12, 29⟩ } = .gehemmt ∧ s { l with heute := ⟨2027, 1, 14⟩ } = .gehemmt ∧ s { l with heute := ⟨2027, 1, 15⟩ } = .fristLaeuft ∧ s { l with heute := ⟨2027, 1, 24⟩ } = .fristLaeuft ∧ s { l with heute := ⟨2027, 1, 25⟩ } = .offen ∧ s { l with heute := ⟨2027, 1, 26⟩ } = .vorfuehren ∧
+    s { l with heute := ⟨2026, 12, 29⟩, gruende := flucht } = .offen ∧ s { l with heute := ⟨2027, 1, 26⟩, leistung := some ⟨⟨2026, 12, 14⟩, some ⟨2027, 1, 14⟩⟩ } = .aufgeschoben ∧ s { l with heute := ⟨2027, 1, 26⟩, leistung := some ⟨⟨2026, 12, 14⟩, some ⟨2027, 1, 14⟩⟩, aufFreiemFuss := false } = .aufgeschoben ∧
+    s { l with heute := ⟨2026, 12, 29⟩, leistung := some ⟨⟨2026, 12, 28⟩, none⟩ } = .offen ∧ s { l with heute := ⟨2026, 12, 29⟩, leistung := some ⟨⟨2026, 12, 29⟩, none⟩ } = .vorfuehren ∧ s { l with heute := ⟨2026, 12, 29⟩, uneinbringlich := none } = .vorfuehren ∧ s { l with aufforderung := none } = .auffordern := by
   decide +kernel
 
 /-- **Befund (§ 175 Abs 6):** Ohne Fluchtgefahr wird während des Verfahrens beim Gerichtshof nie vorgeführt oder zum Antritt aufgefordert. -/
@@ -181,8 +249,9 @@ theorem finanz_fahndung_beispiele :
 structure Ersatzhaft where
   /-- Festgesetzte Ersatzfreiheitsstrafe in Tagen. -/
   tage : Nat
-  /-- Geldstrafe oder Wertersatz in Cent. -/
+  /-- Geldstrafe oder Wertersatz in Cent; ohne sie gibt es keine Ersatzfreiheitsstrafe. -/
   strafeCent : Nat
+  strafePositiv : 0 < strafeCent
   /-- Davon bezahlt oder eingebracht. -/
   bezahltCent : Nat
   /-- Erbrachte Stunden gemeinnütziger Leistungen. -/
@@ -198,7 +267,7 @@ def stundenFuerOffenenTeil (e : Ersatzhaft) : Nat := 24 * e.tage * (e.strafeCent
 def nochZuVollziehen (e : Ersatzhaft) : Nat := stundenFuerOffenenTeil e - 6 * e.leistungsstunden - e.haftstunden
 
 /-- Musterfall: 5 000 Euro Geldstrafe, 20 Tage Ersatzfreiheitsstrafe. -/
-def musterErsatz : Ersatzhaft := ⟨20, 500000, 0, 0, 0⟩
+def musterErsatz : Ersatzhaft := ⟨20, 500000, by decide, 0, 0, 0⟩
 
 /-- Beispiele: ein Viertel bezahlt, 15 Tage; ungerade Beträge werden abgerundet; 80 Stunden Leistung ersetzen alles. -/
 theorem finstrg_ersatzhaft_beispiele :
@@ -222,55 +291,17 @@ theorem volle_zahlung_beendet (e : Ersatzhaft) (h : e.strafeCent ≤ e.bezahltCe
   simp [nochZuVollziehen, stundenFuerOffenenTeil, this]
 
 /-- **Satz (§ 3a Abs 1 StVG):** Vier Stunden Leistung je Tag ersetzen die ganze Ersatzfreiheitsstrafe. -/
-theorem leistungen_ersetzen_haft (e : Ersatzhaft) (hs : 0 < e.strafeCent) (h : StVG.Strafzeit.gemeinnuetzigeStunden e.tage ≤ e.leistungsstunden) : nochZuVollziehen e = 0 := by
+theorem leistungen_ersetzen_haft (e : Ersatzhaft) (h : StVG.Strafzeit.gemeinnuetzigeStunden e.tage ≤ e.leistungsstunden) : nochZuVollziehen e = 0 := by
   have h1 : stundenFuerOffenenTeil e ≤ 24 * e.tage := by
     unfold stundenFuerOffenenTeil
     calc 24 * e.tage * (e.strafeCent - e.bezahltCent) / e.strafeCent
         ≤ 24 * e.tage * e.strafeCent / e.strafeCent := Nat.div_le_div_right (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
-      _ = 24 * e.tage := Nat.mul_div_cancel _ hs
+      _ = 24 * e.tage := Nat.mul_div_cancel _ e.strafePositiv
   unfold StVG.Strafzeit.gemeinnuetzigeStunden at h
   unfold nochZuVollziehen
   omega
 
 /-! ## Gemeinnützige Leistungen statt Haft (§ 179 Abs 3, § 3a StVG) -/
-
-/-- Wo das Verfahren über gemeinnützige Leistungen steht. -/
-inductive Leistungsstand where
-  /-- Nur die Ersatzfreiheitsstrafe kann so abgewendet werden. -/
-  | nichtVorgesehen
-  /-- Die Erklärung kam nach dem Ende der Frist zum Antritt. -/
-  | verspaetet
-  /-- Bis zu diesem Tag müssen das Einvernehmen erreicht und die Mitteilung bei der Finanzstrafbehörde sein. -/
-  | einvernehmenBis (tag : Datum)
-  /-- Der Vollzug gilt als aufgeschoben, bis die Leistungen nachgewiesen sind. -/
-  | aufgeschoben
-  /-- Kein Einvernehmen: Die Frist zum Antritt läuft weiter und endet an diesem Tag. -/
-  | antrittBis (tag : Datum)
-  /-- Ob Erklärung oder Mitteilung rechtzeitig sind, hängt davon ab, ob sich die Frist an freien Tagen verlängert. -/
-  | offen
-  deriving DecidableEq, Repr
-
-/-- § 3a Abs 2 StVG: Stand am Tag `heute`. `erklaerung`: Tag, an dem der Bestrafte seine Bereitschaft mitteilt; `einigung`: Tag, an dem die Mitteilung über das Einvernehmen einlangt. -/
-def leistungsstand (ersatzfreiheitsstrafe : Bool) (aufforderung erklaerung : Datum) (einigung : Option Datum) (heute : Datum) : Leistungsstand :=
-  let bis := antrittBis erklaerung
-  let danach := Leistungsstand.antrittBis (Datum.ofTag (bis.toTag + ((antrittBis aufforderung).toTag - erklaerung.toTag)))
-  if !ersatzfreiheitsstrafe then .nichtVorgesehen
-  else match rechtzeitigMitOderOhneVerschiebung (antrittBis aufforderung) erklaerung with
-    | .nein => .verspaetet
-    | .offen => .offen
-    | .ja => match einigung, rechtzeitigMitOderOhneVerschiebung bis (einigung.getD heute) with
-      | some _, .ja => .aufgeschoben
-      | none, .ja => .einvernehmenBis bis
-      | _, .offen => .offen
-      | _, .nein => danach
-
-/-- Beispiel: Aufforderung am 1. Dezember 2026, Erklärung am 15. Dezember. Bis 15. Jänner 2027 muss die Einigung gemeldet sein; sonst laufen die restlichen 17 Tage bis 1. Februar. Die Frist für die Erklärung endet am 1. Jänner; am Montag, 4. Jänner, ist es `offen`. -/
-theorem finstrg_leistungsstand_beispiele :
-    let s := leistungsstand true ⟨2026, 12, 1⟩
-    let e : Datum := ⟨2026, 12, 15⟩
-    s e none ⟨2027, 1, 15⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 18⟩ = .aufgeschoben ∧ s e (some ⟨2027, 1, 18⟩) ⟨2027, 1, 18⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ s e none ⟨2027, 1, 16⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧
-    s ⟨2027, 1, 1⟩ none ⟨2027, 1, 1⟩ = .einvernehmenBis ⟨2027, 2, 1⟩ ∧ s ⟨2027, 1, 4⟩ none ⟨2027, 1, 4⟩ = .offen ∧ s ⟨2027, 1, 5⟩ none ⟨2027, 1, 5⟩ = .verspaetet ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 2⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ leistungsstand false ⟨2026, 12, 1⟩ e none e = .nichtVorgesehen := by
-  decide +kernel
 
 /-- Was geschieht, wenn die Leistungen nicht oder nicht vollständig erbracht wurden (§ 3a Abs 4 StVG). -/
 inductive Leistungsfolge where
@@ -303,8 +334,8 @@ theorem leistungsfolge_beispiele :
 theorem ohne_einigung_kein_aufschub (e : Bool) (auf erkl heute : Datum) (v g : Wertung) :
     leistungsstand e auf erkl none heute ≠ .aufgeschoben ∧ leistungsfolge (leistungsstand e auf erkl none heute) v g ≠ .widerrufen ∧ leistungsfolge (leistungsstand e auf erkl none heute) v g ≠ .verlaengern := by
   have h : leistungsstand e auf erkl none heute ≠ .aufgeschoben := by
-    simp only [leistungsstand, Option.getD_none]
-    cases e <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis auf) erkl <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis erkl) heute <;> simp
+    simp only [leistungsstand, Option.filter_none, Option.getD_none]
+    cases e <;> cases (Datum.lt erkl auf || Datum.lt heute erkl) <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis auf) erkl <;> cases rechtzeitigMitOderOhneVerschiebung (antrittBis erkl) heute <;> simp
   refine ⟨h, ?_, ?_⟩ <;> (unfold leistungsfolge; (repeat' split) <;> simp_all)
 
 /-! ## Aufschub von Amts wegen (§ 176) -/
