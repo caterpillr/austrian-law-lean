@@ -311,13 +311,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean",
+        "AustrianLawLean/SMG/Verwaltungsstrafen.lean"
       ],
       "historisch": [
         "NOR40103154",
         "NOR40176838"
-      ],
-      "notiz": "nur Abs 2 Ziffern für den Verweis in § 21 Abs 1"
+      ]
     },
     {
       "kurz": "SMG",
@@ -499,6 +499,367 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/SMG/Substitution.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40124590",
+      "hash": "sha256:86bc47463e6d0ab86ca7d41f11ff47e2e9f648a60a48175ac2ec657e199500de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Aufschub.lean"
+      ],
+      "historisch": [
+        "NOR12141048",
+        "NOR40093198"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40139153",
+      "hash": "sha256:2411e48986f3075fdd45561a098a63f342d6a8fa53926686427ef5a3cbf8ec11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Auskunft.lean"
+      ],
+      "historisch": [
+        "NOR40093202",
+        "NOR40128106"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40093203",
+      "hash": "sha256:37697ff3935a5cd327b8536ecd694c28051ad8439429c77c10d73911e06838d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Befugnisse.lean"
+      ],
+      "historisch": [
+        "NOR12141052"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40093191",
+      "hash": "sha256:bbb98ae31622670c74bb9722acae3d3e2d3486049e57ce36422ad4bbfa6a9ceb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstraftat.lean"
+      ],
+      "historisch": [
+        "NOR12141041"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40093192",
+      "hash": "sha256:0e6d448a84b55a329a8baf9ee66408a387efb67e290ab3d8b2055fc512de845c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstraftat.lean"
+      ],
+      "historisch": [
+        "NOR12141042"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40164053",
+      "hash": "sha256:b801678327451e2d2b1342f761affe39c5fc54ee7d356ea6548309e6934fb169",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Einziehung.lean"
+      ],
+      "historisch": [
+        "NOR12141043"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40124591",
+      "hash": "sha256:02e352589e07edd80482b9f595d997885832df0b2e20d7cf041b4d68c89e0ccc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Nachsicht.lean"
+      ],
+      "historisch": [
+        "NOR12141049",
+        "NOR40093200"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40093187",
+      "hash": "sha256:f8275168d029e0834ad1212c87a314ce61e42c855048d6504b688bd56b7c6413",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/PsychotropeStoffe.lean"
+      ],
+      "historisch": [
+        "NOR12141039"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40093188",
+      "hash": "sha256:2e0d9d31a5c0d0c6649629656e1a6491b0794a7cd99aac2a59e3cbf5c3890e1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/PsychotropeStoffe.lean"
+      ],
+      "historisch": [
+        "NOR12141040"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "31a",
+      "dokumentnummer": "NOR40093189",
+      "hash": "sha256:2b72371a5f5fe93032d482eca5caa5ec4dd9f31d8b869d896d4879a805e4e111",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/PsychotropeStoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "31b",
+      "dokumentnummer": "NOR40176835",
+      "hash": "sha256:718fdc8e2694e11c41dd2acc3c15512e2b6ddfd0b729dba6b84644d0278d2d3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/PsychotropeStoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "24d",
+      "dokumentnummer": "NOR40203914",
+      "hash": "sha256:a1a62ae2792b138919bcfd93371922eeede10c0fb1a736ef6b59db9395ac820d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Registerdaten.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40203915",
+      "hash": "sha256:0a12b533a413fb0c4a35bc0e1c36cc80c921d1c62bc2b39ffe5c893d73ffcd99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Registerdaten.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40193988",
+      "hash": "sha256:543ae5d42ca1bf57c3e1a8c4316103ceffd97f788f7f92aed88232c3b19d6e41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Registerdaten.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40176832",
+      "hash": "sha256:bf220ba312adf60a740b5e633ac98a3d87a34d16a214e3f1bb1d007dee1ecfea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Registerdaten.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40220736",
+      "hash": "sha256:1b7ea019006773e25e1526975e13eef6783dec396c4b23393d205d8d8ae468f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Therapiekosten.lean"
+      ],
+      "historisch": [
+        "NOR40176837"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40176839",
+      "hash": "sha256:f5fa1038905b3732a212724f32b3544526560a9b68cf4b121318fe25a2ffa359",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12141055",
+      "hash": "sha256:987aa92bdf90c3266fcb7db3fbd3504c569c3359caafee3e120eb2ff53cfb3f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40279730",
+      "hash": "sha256:b8fc753ded3c2bfed433d40c3af8f7c4327cfbb8fae8fe7aed653b639ee5530e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12141057",
+      "hash": "sha256:2fa5a386816e4a5563b3cdd522c05e4011534fa44fdd1fa3613a4bcbe9aa1b65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12141058",
+      "hash": "sha256:26cce53ea5b78d5b3d014e5b3cfc82e930d45d1e4b64d17dc7d0875ad811e763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40240937",
+      "hash": "sha256:91aa7eae5730cdd7ce355afed308c14a78164a68a4591ad3470739cd0de67bf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR40033882",
+      "hash": "sha256:b84cbc6bc9d8807921e7ec39e5213b4f47bcdf2394b97d53ce84986d775532e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40093195",
+      "hash": "sha256:b67343ec98f7a62def17f6f3cba1463251e5bb623244817716a0f49c8d536060",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Ueberwachung.lean"
+      ],
+      "historisch": [
+        "NOR12141045"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "44a",
+      "dokumentnummer": "NOR40193991",
+      "hash": "sha256:f3925ac23fd452dbd7acb4f5d1491d0fef5dd4e16bca6d420dd3d073c05a454f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SMG/Verwaltungsstrafen.lean"
       ]
     }
   ],

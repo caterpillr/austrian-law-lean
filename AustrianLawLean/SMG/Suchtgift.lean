@@ -7,6 +7,8 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Suchtmittelgesetz
 10011040): § 27 (`NOR40180743`), § 28 (`NOR40176833`), § 28a (`NOR40093185`), § 28b (`NOR40176834`).
 Suchtgift-Grenzmengenverordnung (Gesetzesnummer 10011056): § 1 (`NOR40122602`), § 2 (`NOR12141499`).
 
+Gerechnet ist nur die heutige Rechtslage; die gerechneten §§ 27 bis 28b gelten so seit dem 1. Juni 2016. Für frühere Tage gibt das Modul keine verlässliche Antwort.
+
 Zitate:
 * **§ 27 Abs 1 SMG:** „Wer vorschriftswidrig 1. Suchtgift erwirbt, besitzt, erzeugt, befördert,
   einführt, ausführt oder einem anderen anbietet, überlässt oder verschafft, 2. Opiummohn, den
