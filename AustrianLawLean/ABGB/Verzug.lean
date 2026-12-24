@@ -44,6 +44,7 @@ mit Text gelesen). Die folgenden Rechtssätze betreffen den Weg mit Nachfrist un
   Beklagte zur Zeit der Klagszustellung im Verzug, steht ihm eine von diesem Zeitpunkt an zu berechnende angemessene Nachfrist offen; sie knüpft an den Verzug an,
   sagt aber nichts über eine Nachfrist vor dem Verzug). **RS0024465** betrifft nur den Rücktritt ohne Nachfrist, wenn der Schuldner schon vor der Fälligkeit zu
   erkennen gibt, dass er nicht erfüllen will oder kann; das ist der Weg ohne Nachfrist (siehe unten), nicht die vorzeitige Nachfrist.
+
 **Weg ohne Nachfrist und Vertragstreue (Ergänzung zum Wortlaut; Issue #952).** Website des RIS, gelesen am 24. Dezember 2026. Suche Justiz, Norm
 `ABGB §918`: Suchwort »vor Fälligkeit« 11 Treffer (darunter RS0018416, RS0024465, RS0016326); »Erfüllungsverweigerung« und »Verweigerung
 zurückgezogen« je kein Treffer.
@@ -281,6 +282,8 @@ def Lage.mitNachfrist (l : Lage) (evs : List (Ereignis Handlung)) (s : Datum) : 
 /-- **Die Voraussetzungen des Rücktritts nach § 918 Abs 1 ABGB (im Modell):** Entgeltlichkeit, Vertragstreue des Gläubigers (RS0016326) und (Weg ohne Nachfrist nach der Rechtsprechung,
     `Lage.ohneNachfrist`, oder Weg des Wortlauts mit Nachfrist, `Lage.mitNachfrist`), dreiwertig. `ja` heißt: alle Merkmale eines Wegs sind erfüllt;
     `nein`: die Entgeltlichkeit, die Vertragstreue oder beide Wege scheiden fest aus; `offen`: das Modell entscheidet nicht (nie als „Rücktritt möglich“ zu lesen).
+    Ein `nein` sagt nur das: Ob ein ohne Nachfrist erklärter Rücktritt nach einer angemessenen Frist doch wirksam wird (OGH RS0018395) oder was eine zu kurze
+    Nachfrist bewirkt, ist nicht modelliert (siehe Kopf).
     Verweigerung und Aussichtslosigkeit beschreiben den Stand **zum Stichtag**; einen Tag der Verweigerung kennt das Modell nicht. Im Weg ohne Nachfrist ist der Stichtag
     der Tag, an dem der Rücktritt erklärt werden soll: Was danach geschieht (etwa eine Lieferung nach erklärtem Rücktritt), gehört nicht in
     die Prüfung. -/
