@@ -6,7 +6,7 @@ import AustrianLawLean.UGB.Schiffer
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 642 (`NOR12022177`), § 643 (`NOR12022178`), § 644 (`NOR12022179`), § 645 (`NOR12022180`), § 646 (`NOR12022181`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘. §§ 642 bis 646 stehen laut RIS seit 1. 1. 1940 in Kraft (zuletzt geändert durch dRGBl. I S 2501/1939); eine frühere Fassung ist nicht gespeichert. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, kaum ein praktischer Anwendungsfall. Wo der Text schweigt, ist das Ergebnis `offen`.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘. §§ 642 bis 646 stehen laut RIS seit 1. 1. 1940 in Kraft (zuletzt geändert durch dRGBl. I S 2501/1939); eine frühere Fassung ist nicht gespeichert. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w. Wo der Text schweigt, ist das Ergebnis `offen`.
 
 Zitate:
 * **§ 642 UGB:**
