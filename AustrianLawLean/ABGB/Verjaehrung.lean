@@ -68,8 +68,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 1497 II (Anerkenntnis).
-Abgefragt am 24. Dezember 2026 (Suche im RIS nach Norm § 1497 mit „Anerkenntnis“, „Samstag“, „Sonntag“, „Feiertag“ und nach
-§ 903 mit „Verjährung“): Keiner der gefundenen Rechtssätze sagt, ob ein Anerkenntnis nach dem rechnerischen, aber vor dem
+Abgefragt am 24. Dezember 2026 (Suche im RIS nach Norm § 1497 mit ‚Anerkenntnis‘, 55 Rechtssätze, und nach § 903 mit
+‚Verjährung‘, ein Rechtssatz und ein nicht gelesener Entscheidungstext; Suchen mit mehreren Wörtern ergaben keine Treffer und
+sind nicht verlässlich): Keiner der gefundenen Rechtssätze sagt, ob ein Anerkenntnis nach dem rechnerischen, aber vor dem
 verschobenen Ende die Verjährung unterbricht.
 
 * **OGH RS0034206** (Norm § 1486 Z 1): »Die Verjährung einer Forderung für den Werklohn in einem
@@ -116,9 +117,12 @@ verschobenen Ende die Verjährung unterbricht.
   5. Dezember 2026, die Klage am Montag, 7. Dezember, ist noch rechtzeitig. Am Karfreitag bleiben zwei Enden
   (`karfreitag_ende_offen`), dazwischen ist das Ergebnis offen (`Stand.fristendeOffen`).
 * **Anerkenntnis bis zum verschobenen Ende (`anerkenntnis_bis_zum_verschobenen_ende`):** Endet die Frist an einem
-  Samstag, unterbricht auch ein Anerkenntnis am Sonntag oder Montag danach, am Dienstag nicht mehr (Anwendung von
-  Art 5 EuFrÜb auf § 1497; eine Entscheidung dazu ist nicht belegt). Ebenso zählt ein Anerkenntnis während der
-  Ablaufhemmung nach § 1494 Abs 3 (`anerkenntnis_waehrend_ablaufhemmung`).
+  freien Tag, unterbricht auch ein Anerkenntnis bis zum nächsten Werktag, danach nicht mehr. Beginn 5. Dezember 2023:
+  Sonntag, 6., und Montag, 7. Dezember 2026, unterbrechen, Dienstag, 8. Dezember, nicht. Das ist eine **Lesart**
+  (Anwendung von Art 5 EuFrÜb auf § 1497; eine Entscheidung dazu ist nicht belegt). Gegenlesart: Art 5 verlängert nur
+  für eine Handlung des Berechtigten; dann wirkte das Anerkenntnis des Schuldners nach dem rechnerischen Ende nicht.
+  Ebenso zählt nach weggefallenem Hindernis ein Anerkenntnis während der Ablaufhemmung nach § 1494 Abs 3
+  (`anerkenntnis_waehrend_ablaufhemmung`).
 * **AHG und PHG: gleiche Dreijahresfrist, nicht dieselbe Frist ohne Kenntnis
   (`ahg_ohne_hemmung_ist_1489`):** Ohne Aufforderung, ohne Rechtskraft, ohne strafbare Handlung, ab Kenntnis
   seit dem 30. April 2020 (davor verlängert § 2 1. COVID-19-JuBG) und solange die drei Jahre nicht nach den zehn enden, endet die Frist des § 6 AHG rechnerisch mit der des § 1489 Satz 1:
@@ -152,7 +156,11 @@ Tag des Monats; dieselbe Regel steht in § 32 Abs 2 AVG, und die Datumsarithmeti
 Repos setzt sie um (Beispiele und Februar 29: `fristende_beispiele`). (3) Die Rechtsfolgen treten nach § 903
 Satz 2 mit Ablauf des letzten Tages ein: eine Klage am letzten Tag (`letzterTag`) ist rechtzeitig. (4) Anerkenntnisse sind in
 zeitlicher Reihenfolge angegeben. (5) § 1494 Abs 3 wird als Untergrenze für das Fristende
-(Wegfalltag plus zwei Jahre) modelliert; besteht das Hindernis noch (`Hindernis.dauertAn`), steht das Ende
+(Wegfalltag plus zwei Jahre) modelliert; angenommen ist, dass das Hindernis während der laufenden Frist
+bestand. Ein Anerkenntnis während des Hindernisses lässt die Frist sofort neu beginnen, das Ende ist dann der spätere
+der beiden Tage (**Lesart**; Gegenlesart: der Neubeginn ist bis zum Wegfall gehemmt und die neue Frist läuft ab dem
+Wegfall; den Unterschied zeigt ein Beispiel nach `anerkenntnis_waehrend_ablaufhemmung`). Besteht das Hindernis noch
+(`Hindernis.dauertAn`), steht das Ende
 nicht fest (`ende = none`); der verschobene Beginn nach Abs 1 und 2 ist Sache des Aufrufers
 (Datum des Wegfalls als `beginn`).
 
@@ -203,6 +211,10 @@ von `letzterTag` (Karfreitag), tragen beide bei verneinter Klagewirkung den Ausg
   Hemmung, Judikatschuld, Gewährleistung), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
 * Fortlaufshemmung durch die COVID-19-Gesetze (§ 2 1. COVID-19-JuBG, 22. März bis 30. April 2020) für die Fristen dieses
   Moduls (für § 6 AHG: `AHG.Haftung`).
+* Karfreitag bis 2011: Bis zur Aufhebung des Hemmungsgesetzes BGBl Nr 37/1961 (31. Dezember 2011) verschob auch der
+  Karfreitag das Ende (Kopf von `ABGB.VerjaehrungHemmung`). Das Modell antwortet für solche Enden `offen`.
+* Fortdauerndes Hindernis (`Hindernis.dauertAn`): Ein Anerkenntnis nach der Grundfrist wird nicht berücksichtigt; die
+  Antwort bleibt offen, auch wo das Anerkenntnis die Rechtzeitigkeit sichern würde.
 * Mehrere Schuldner, Solidarität, Bürgschaft; Verzicht nach Eintritt der Verjährung nur als Bool.
 
 Keine Rechtsauskunft. Siehe README.
@@ -330,7 +342,8 @@ def endeRechnerisch (v : Sachverhalt) (karfreitagFrei : Bool) : Option Tag :=
   | .dauertAn => none
 
 /-- **Rechnerisches** Ende der Frist: nach den Anerkenntnissen, nach § 1494 Abs 3 nie früher als zwei Jahre
-    nach Wegfall des Hindernisses, selbst nicht an einen Werktag verschoben (dafür `letzterTag`). Bei noch
+    nach Wegfall des Hindernisses, selbst nicht an einen Werktag verschoben (dafür `letzterTag`). Ob ein
+    Anerkenntnis noch rechtzeitig war, beurteilt es in der Lesart ohne den Karfreitag als freien Tag. Bei noch
     fortdauerndem Hindernis (`Hindernis.dauertAn`) steht es nicht fest (`none`). -/
 def ende (v : Sachverhalt) : Option Tag := endeRechnerisch v false
 
@@ -372,8 +385,8 @@ inductive Stand where
   /-- Die Frist ist abgelaufen (§ 1451: Verlust des Rechtes, soweit sich der Schuldner darauf beruft,
       § 1501). -/
   | verjaehrt
-  /-- § 1497 (OGH RS0034849): Rechtzeitige, nicht unstatthafte Klage liegt vor, aber die gehörige
-      Fortsetzung (`klageGehoerigFortgesetzt`) oder die Rechtzeitigkeit der Klage (fortdauerndes
+  /-- § 1497 (OGH RS0034849): Eine nicht unstatthafte, nicht feststehend verspätete Klage liegt vor, aber die
+      gehörige Fortsetzung (`klageGehoerigFortgesetzt`) oder die Rechtzeitigkeit der Klage (fortdauerndes
       Hindernis, offenes Ende in `letzterTag`) ist offen; ob die Klage unterbricht, ist nicht entschieden (AP 177). -/
   | klageFortsetzungOffen
   /-- § 1494 Abs 3: Die Grundfrist ist abgelaufen, aber das Hindernis dauert noch an; der Wegfall
@@ -825,6 +838,21 @@ theorem anerkenntnis_waehrend_ablaufhemmung :
     let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩,
                              hindernis := .weggefallen ⟨2026, 1, 1⟩, anerkenntnisse := [⟨2027, 6, 1⟩] }
     ende v = some (tagNr 2030 6 1) ∧ stand v (tagNr 2028 6 1) = .laeuft := by
+  decide
+
+/-- Lesart beim Anerkenntnis während des Hindernisses (1. Juni 2025, Wegfall 1. Jänner 2026): Das Modell endet am
+    1. Juni 2028; nach der Gegenlesart (neue Frist ab dem Wegfall) erst am 1. Jänner 2029. -/
+example :
+    ende { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .weggefallen ⟨2026, 1, 1⟩,
+           anerkenntnisse := [⟨2025, 6, 1⟩] } = some (tagNr 2028 6 1) ∧
+    tagNr 2028 6 1 < endeNach 3 ⟨2026, 1, 1⟩ := by
+  decide
+
+/-- Lesart beim Anerkenntnis am freien Tag (Sonntag, 6. Dezember 2026): Ohne die Verlängerung (wie nach der
+    Gegenlesart) bliebe es beim Ende am 5. Dezember 2026. -/
+example :
+    ende { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines,
+           anerkenntnisse := [⟨2026, 12, 6⟩], regel := .keine } = some (tagNr 2026 12 5) := by
   decide
 
 /-- Befund (§ 1502): Eine längere als die gesetzliche Frist ist nie wirksam vereinbar. -/
