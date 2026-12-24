@@ -2,7 +2,7 @@
 
 Stand 24. 12. 2026. Gegenstand: der neue Punkt ‚Materialien zu Abs 2 und 3‘ im Modulkopf von
 `AustrianLawLean/ForstG/Betreten.lean` (nur Dokumentation). Geprüft gegen § 33 ForstG (`NOR12132163`), ErläutRV 1266 BlgNR
-XIII. GP (Seitenbilder: Gesetzestext S. 14, Allgemeiner Teil zum Unterabschnitt III/C S. 94 f, Zu § 35 S. 96; übrige Stellen
+XIII. GP (Seitenbilder: Gesetzestext S. 14, Einleitung zum Unterabschnitt III/C S. 94 f, Zu § 35 S. 96; übrige Stellen
 im OCR-Text gesucht) und AB 1677 BlgNR XIII. GP (Seite 2 als Bild, Rest im OCR-Text gesucht). Zuerst wurden die Quellen ohne
 die Änderung gelesen, dann verglichen. Materialien späterer Novellen und Rechtsprechung wurden nicht gelesen. Keine
 Rechtsauskunft.
@@ -70,7 +70,7 @@ Keine Funde.
 
 | Fund | Erledigung |
 |---|---|
-| 1 (Klasse 3, Allgemeiner Teil S. 95 fehlt) | Stelle wörtlich aufgenommen (gegen das Seitenbild geprüft), Gefahr für Besucher als Schutzzweck genannt. |
+| 1 (Klasse 3, Einleitung zum Unterabschnitt, S. 95, fehlt) | Stelle wörtlich aufgenommen (gegen das Seitenbild geprüft), Gefahr für Besucher als Schutzzweck genannt. |
 | 2 (Klasse 3, Zitat zum Verfügungsrecht verkürzt) | ‚die Entscheidung über diese besonderen Arten der Waldbenützung‘ mitzitiert; gesagt, dass es um Nutzungsarten geht. |
 | 3 (Klasse 4, Zusammenhang der „Sperre“) | Als schwächeres Argument mit Zusammenhang (Kennzeichnung) und dem ‚lit. b‘ der Vorlage beschrieben. |
 | 4 (Klasse 4, „ältere Fassung“) | Auf Stammfassung umgestellt; Entwurf (zwei Meter) und Ausschussfassung (drei Meter) getrennt. |
