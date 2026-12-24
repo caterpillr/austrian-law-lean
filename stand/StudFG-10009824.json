@@ -167,6 +167,22 @@
         "AustrianLawLean/Faelle/Studienwechsel.lean",
         "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
+    },
+    {
+      "kurz": "StudFG",
+      "gesetzesnummer": "10009824",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40229035",
+      "hash": "sha256:b4eaab8a4863377202447ffb85466a81ef6758dbfbae88ef4c540bb394cecda8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "historisch": [
+        "NOR12125510"
+      ],
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
     }
   ],
   "judikatur": [
