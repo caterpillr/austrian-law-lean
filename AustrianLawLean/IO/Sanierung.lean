@@ -1,11 +1,11 @@
 import AustrianLawLean.IO.Insolvenzgruende
 
 /-!
-# Sanierungsplan und Sanierungsverfahren mit Eigenverwaltung (§§ 140 bis 148, 167, 169, 170 IO)
+# Sanierungsplan und Sanierungsverfahren mit Eigenverwaltung (§§ 140 bis 148, 167, 169 IO)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. IO § 140 (`NOR40117962`), § 141 (`NOR40117963`),
 § 143 (`NOR40236978`), § 147 (`NOR40117970`), § 148 (`NOR40117971`), § 167 (`NOR40118001`), § 169
-(`NOR40118003`), § 170 (`NOR40118004`).
+(`NOR40118003`).
 
 Zitate:
 * **§ 140 Abs 1 IO:** „Der Schuldner kann bereits zugleich mit dem Antrag auf Eröffnung des
@@ -66,11 +66,6 @@ Zitate:
   vorgeschriebenen Urkunden angeschlossen, so ist der Schriftsatz zur Verbesserung zurückzustellen. Wird
   der Antrag nicht fristgerecht verbessert, so ist das Sanierungsverfahren nach dem Dritten Teil oder der
   Konkurs zu eröffnen.“
-* **§ 170 Abs 1 IO:** „Das Gericht hat dem Schuldner die Eigenverwaltung zu entziehen und einen
-  Masseverwalter zu bestellen, wenn 1. Umstände bekannt sind, die erwarten lassen, dass die
-  Eigenverwaltung zu Nachteilen für die Gläubiger führen wird“ […] „2. die Voraussetzungen des § 167
-  Abs. 3 erfüllt sind; 3. der Sanierungsplan nicht innerhalb von 90 Tagen nach Eröffnung des Verfahrens
-  von den Gläubigern angenommen wurde oder 4. der Schuldner dies beantragt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -101,9 +96,6 @@ Abgefragt: `ris.py judikatur "IO §141"`, Gericht `Justiz` (drei Treffer).
   juristischen Person ist der Sanierungsplanantrag wegen Flucht oder fehlendem Vermögensverzeichnis nur
   unzulässig, wenn das auf alle organschaftlichen Vertreter zutrifft, wegen betrügerischer Krida schon,
   wenn es auf einen zutrifft (§ 141 Abs 3).
-* **Neunzig Tage (`eigenverwaltung_90_tage`, `entziehung_monoton`):** Die Eigenverwaltung wird entzogen,
-  wenn der Sanierungsplan nicht binnen 90 Tagen nach Eröffnung angenommen wurde (ab dem 91. Tag); mit
-  der Zeit wird der Entzug nie unwahrscheinlicher.
 
 **Annahmen:** (1) Quoten in Promille, Fristen in Monaten und Tagen. (2) Bei natürlichen Personen ist die
 Liste der Vertreter ein einziger Eintrag, der Schuldner selbst. (3) Für § 148 gilt jeder als naher
@@ -119,12 +111,14 @@ Parameter `stimmberechtigt`, ebenso die Anwesenheit bei der Tagsatzung.
   155, `IO.SanierungsplanBestaetigung`), Wirkung (§§ 156, 156c, `IO.SanierungsplanWirkung`), Verzug
   (§§ 156a, 156b, `IO.SanierungsplanVerzug`), Überwachung (§§ 157 ff, `IO.SanierungsplanUeberwachung`),
   Stimmrecht (§ 93, `IO.Glaeubigerversammlung`), Zahlungsplan (`IO.Schuldenregulierung`).
-* Unzulässigkeit Z 4 und 5 nur als Parameter, Rechte des Sanierungsverwalters (§§ 171 ff).
+* Unzulässigkeit Z 4 und 5 nur als Parameter. Bezeichnung und Ablauf des Sanierungsverfahrens (§§ 166 bis 168)
+  in `IO.Sanierungsverfahren`, Eigenverwaltung im Einzelnen und Tag der Entziehung (§§ 169 bis 171, 173 bis 175)
+  in `IO.Eigenverwaltung`, Sanierungsverwalter (§§ 172, 176 bis 179) in `IO.Sanierungsverwalter`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 141, 143, 147, 148, 167, 169, 170 IO, OGH RS0134010 | `beispiele_angebot`, `flucht_juristische_person_enger`, `angehoerige_zustimmung_aendert_nichts`, `eigenverwaltung_strenger`, `eigenverwaltung_90_tage`, `entziehung_monoton`
+-- Modultabelle: §§ 141, 143, 147, 148, 167, 169 IO, OGH RS0134010 | `beispiele_angebot`, `flucht_juristische_person_enger`, `angehoerige_zustimmung_aendert_nichts`, `eigenverwaltung_strenger`
 
 namespace AustrianLawLean.IO.Sanierung
 
@@ -363,7 +357,7 @@ theorem beispiele_sanierungsverfahren :
     aufKonkursAbzuaendern false false false false = false := by
   decide
 
-/-! ## Eigenverwaltung (§§ 169, 170) -/
+/-! ## Eigenverwaltung (§ 169) -/
 
 /-- Antrag auf Sanierungsverfahren mit Eigenverwaltung: Plan, Urkunden und Angaben nach § 169 Abs 1. -/
 structure Eigenverwaltungsantrag where
@@ -404,17 +398,19 @@ inductive Entscheidung where
   | eigenverwaltung
   /-- Schriftsatz zur Verbesserung zurückstellen (§ 169 Abs 5 Satz 1). -/
   | verbesserungAuftragen
-  /-- Keine Eigenverwaltung: bei zu niedriger Quote, oder nach nicht fristgerechter Verbesserung ein
-      Sanierungsverfahren nach dem Dritten Teil oder der Konkurs (§ 169 Abs 5 Satz 2). -/
+  /-- Keine Eigenverwaltung: nach nicht fristgerechter Verbesserung ein Sanierungsverfahren nach dem
+      Dritten Teil oder der Konkurs (§ 169 Abs 5 Satz 2). -/
   | keineEigenverwaltung
   deriving DecidableEq, Repr
 
 /-- § 169: Eigenverwaltung nur bei einem Plan mit mindestens 30 % und vollständigem Antrag; fehlt etwas,
     ist zur Verbesserung zurückzustellen, und nach nicht fristgerechter Verbesserung
-    (`verbesserungsfristVerstrichen`) gibt es keine Eigenverwaltung. -/
+    (`verbesserungsfristVerstrichen`) gibt es keine Eigenverwaltung. Das gilt auch für eine zu niedrige
+    Quote: Vorgeschrieben ist als Urkunde ein Plan mit mindestens 30 % (Abs 1 Z 1 lit a), ein anderer ist
+    nicht diese Urkunde (Abs 5 Satz 1). Dass auch inhaltliche Mängel zu verbessern sind, sagt OLG Wien
+    6 R 142/24g nebenbei. Wie die Eigenverwaltung endet, steht in `IO.Eigenverwaltung.entziehen`. -/
 def entscheidung (a : Eigenverwaltungsantrag) (verbesserungsfristVerstrichen : Bool) : Entscheidung :=
-  if !planAusreichend a then .keineEigenverwaltung
-  else if vollstaendig a then .eigenverwaltung
+  if planAusreichend a && vollstaendig a then .eigenverwaltung
   else if verbesserungsfristVerstrichen then .keineEigenverwaltung
   else .verbesserungAuftragen
 
@@ -422,15 +418,17 @@ def entscheidung (a : Eigenverwaltungsantrag) (verbesserungsfristVerstrichen : B
 def antragVollstaendig : Eigenverwaltungsantrag :=
   ⟨300, 24, true, true, true, true, true, true, true, true⟩
 
-/-- Beispiele: der vollständige Antrag erhält die Eigenverwaltung; 29,9 % nicht; fehlt der Finanzplan,
-    wird zur Verbesserung zurückgestellt, nach Fristablauf gibt es keine Eigenverwaltung; 25 Monate sind
-    zu lang. -/
+/-- Beispiele: der vollständige Antrag erhält die Eigenverwaltung; bietet er 29,9 % oder 25 Monate oder
+    fehlt der Finanzplan, wird zur Verbesserung zurückgestellt; nach Fristablauf gibt es keine
+    Eigenverwaltung. -/
 theorem beispiele_eigenverwaltung :
     entscheidung antragVollstaendig false = .eigenverwaltung ∧
-    entscheidung { antragVollstaendig with quotePromille := 299 } false = .keineEigenverwaltung ∧
+    entscheidung { antragVollstaendig with quotePromille := 299 } false = .verbesserungAuftragen ∧
+    entscheidung { antragVollstaendig with quotePromille := 299 } true = .keineEigenverwaltung ∧
     entscheidung { antragVollstaendig with finanzplan := false } false = .verbesserungAuftragen ∧
     entscheidung { antragVollstaendig with finanzplan := false } true = .keineEigenverwaltung ∧
-    entscheidung { antragVollstaendig with zahlungsfristMonate := 25 } false = .keineEigenverwaltung := by
+    entscheidung { antragVollstaendig with zahlungsfristMonate := 25 } false = .verbesserungAuftragen ∧
+    entscheidung { antragVollstaendig with zahlungsfristMonate := 25 } true = .keineEigenverwaltung := by
   decide
 
 /-- Befund (§ 169 mit § 141): Wer die Eigenverwaltung erhält, hat ein Angebot, das auch nach § 141
@@ -444,51 +442,6 @@ theorem eigenverwaltung_strenger (a : Eigenverwaltungsantrag) (v : Bool)
   · simp only [planAusreichend, Bool.and_eq_true, decide_eq_true_eq] at hp
     simp only [decide_eq_true_eq, Bool.and_eq_true, Bool.or_eq_true]
     exact ⟨by omega, Or.inl hp.2⟩
-  · simp [hp] at h
-
-/-- Entziehung der Eigenverwaltung. -/
-structure Verfahrenslage where
-  /-- Tage seit der Eröffnung des Verfahrens. -/
-  tageSeitEroeffnung : Nat
-  /-- Der Sanierungsplan wurde von den Gläubigern angenommen. -/
-  planAngenommen : Bool
-  /-- Z 1: Umstände lassen Nachteile für die Gläubiger erwarten (Parameter). -/
-  nachteileErwartet : Bool
-  /-- Z 2: Die Voraussetzungen des § 167 Abs 3 sind erfüllt (Umwandlung in Konkurs). -/
-  umwandlungInKonkurs : Bool
-  /-- Z 4: Der Schuldner beantragt die Entziehung. -/
-  schuldnerBeantragt : Bool
-  deriving DecidableEq, Repr
-
-/-- § 170 Abs 1: Die Eigenverwaltung ist zu entziehen bei erwarteten Nachteilen (Z 1), bei Umwandlung in
-    Konkurs (Z 2), wenn der Plan nicht innerhalb von 90 Tagen nach Eröffnung angenommen wurde (Z 3: ab
-    dem 91. Tag) oder auf Antrag des Schuldners (Z 4). -/
-def eigenverwaltungEntzogen (l : Verfahrenslage) : Bool :=
-  l.nachteileErwartet || l.umwandlungInKonkurs ||
-    (decide (90 < l.tageSeitEroeffnung) && !l.planAngenommen) || l.schuldnerBeantragt
-
-/-- Befund (§ 170 Abs 1 Z 3): Ohne sonstigen Grund wird die Eigenverwaltung bis zum 90. Tag nicht
-    entzogen, ab dem 91. Tag ohne angenommenen Plan schon, mit angenommenem Plan nie wegen der Frist. -/
-theorem eigenverwaltung_90_tage :
-    eigenverwaltungEntzogen ⟨90, false, false, false, false⟩ = false ∧
-    eigenverwaltungEntzogen ⟨91, false, false, false, false⟩ = true ∧
-    eigenverwaltungEntzogen ⟨200, true, false, false, false⟩ = false ∧
-    eigenverwaltungEntzogen ⟨10, true, true, false, false⟩ = true ∧
-    eigenverwaltungEntzogen ⟨10, false, false, true, false⟩ = true ∧
-    eigenverwaltungEntzogen ⟨10, false, false, false, true⟩ = true := by
-  decide
-
-/-- Befund: Mit der Zeit wird die Entziehung nie unwahrscheinlicher: Ist die Eigenverwaltung nach `t`
-    Tagen zu entziehen, dann auch nach jeder späteren Zeit (bei sonst gleicher Lage). -/
-theorem entziehung_monoton (l : Verfahrenslage) (t : Nat) (h : l.tageSeitEroeffnung ≤ t)
-    (he : eigenverwaltungEntzogen l = true) :
-    eigenverwaltungEntzogen { l with tageSeitEroeffnung := t } = true := by
-  unfold eigenverwaltungEntzogen at *
-  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true'] at *
-  rcases he with ((h1 | h2) | ⟨h3, h4⟩) | h5
-  · exact Or.inl (Or.inl (Or.inl h1))
-  · exact Or.inl (Or.inl (Or.inr h2))
-  · exact Or.inl (Or.inr ⟨by omega, h4⟩)
-  · exact Or.inr h5
+  · cases v <;> simp [hp] at h
 
 end AustrianLawLean.IO.Sanierung

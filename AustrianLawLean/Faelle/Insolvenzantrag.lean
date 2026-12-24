@@ -1,4 +1,5 @@
 import AustrianLawLean.IO.Insolvenzgruende
+import AustrianLawLean.IO.Eigenverwaltung
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.InsolvenzGmbH
 import AustrianLawLean.URG.Reorganisation
@@ -59,13 +60,15 @@ Zahlungsverbot), IO (Insolvenzgründe und Frist, Sanierungsplan und Eigenverwalt
   beträgt 3 200 Euro (Zahlung abzüglich 20 % Quote). Hätte die Zahlungsunfähigkeit eine Naturkatastrophe
   (etwa ein Hochwasser) ausgelöst, wären es 120 Tage.
 * **Sanierungsverfahren (`sanierung_eigenverwaltung`):** Ein Plan mit 25 % in 24 Monaten ist als Sanierungsplan
-  zulässig (mindestens 20 %), für die Eigenverwaltung aber zu wenig (mindestens 30 %). Mit 30 % und
+  zulässig (mindestens 20 %), für die Eigenverwaltung aber zu wenig (mindestens 30 %); das Gericht gibt dafür
+  zuerst Zeit zur Verbesserung. Mit 30 % und
   vollständigen Urkunden gibt es die Eigenverwaltung; ohne Finanzplan wird zur Verbesserung zurückgestellt.
 * **Bens Zustimmung (`abstimmung_mit_ben`):** Zählte man Ben mit, wäre der Plan angenommen (drei von fünf
   Köpfen, 60 000 von 110 000 Euro). Nach § 148 IO zählt die Zustimmung des nahen Angehörigen nicht: Von vier
   mitgezählten Gläubigern stimmen zwei zu (nicht mehr als die Hälfte), und die Zustimmenden halten 50 000
-  von 100 000 Euro, genau die Hälfte: abgelehnt. Wird der Plan binnen 90 Tagen nach Eröffnung nicht
-  angenommen, ist die Eigenverwaltung vom 91. Tag an zu entziehen (`entziehung_nach_90_tagen`).
+  von 100 000 Euro, genau die Hälfte: abgelehnt. Wird das Verfahren am
+  20. November 2028 eröffnet und der Plan nicht binnen 90 Tagen angenommen, ist die Eigenverwaltung zu
+  entziehen: am 18. Februar 2029 noch nicht, am 19. ist es offen, ab dem 20. sicher (`entziehung_nach_90_tagen`).
 
 ## Verwendete Normen
 
@@ -195,12 +198,14 @@ theorem zahlung_an_lieferanten :
 def antragEV : Sanierung.Eigenverwaltungsantrag := Sanierung.antragVollstaendig
 
 /-- Teil 4: Ein Plan mit 25 % in 24 Monaten ist als Sanierungsplan zulässig (mindestens 20 %), reicht für die
-    Eigenverwaltung aber nicht (30 %). Mit 30 % und allen Urkunden gibt es die Eigenverwaltung; fehlt der
-    Finanzplan, wird zur Verbesserung zurückgestellt. Die Antragsteller (zwei Geschäftsführerinnen, keine
+    Eigenverwaltung aber nicht (30 %): Das Gericht stellt den Antrag zur Verbesserung zurück, und wird er nicht
+    rechtzeitig verbessert, gibt es keine Eigenverwaltung. Mit 30 % und allen Urkunden gibt es sie; fehlt der
+    Finanzplan, wird ebenso zur Verbesserung zurückgestellt. Die Antragsteller (zwei Geschäftsführerinnen, keine
     flüchtig, Vermögensverzeichnis vorhanden) sind nicht unzulässig. -/
 theorem sanierung_eigenverwaltung :
     Sanierung.angebotZulaessig ⟨250, 24, false⟩ = true ∧
-    Sanierung.entscheidung { antragEV with quotePromille := 250 } false = .keineEigenverwaltung ∧
+    Sanierung.entscheidung { antragEV with quotePromille := 250 } false = .verbesserungAuftragen ∧
+    Sanierung.entscheidung { antragEV with quotePromille := 250 } true = .keineEigenverwaltung ∧
     Sanierung.entscheidung antragEV false = .eigenverwaltung ∧
     Sanierung.entscheidung { antragEV with finanzplan := false } false = .verbesserungAuftragen ∧
     Sanierung.antragUnzulaessig true [Sanierung.sauber, Sanierung.sauber] Sanierung.nichts = false := by
@@ -234,11 +239,13 @@ theorem abstimmung_mit_ben :
     Sanierung.abstimmung glaeubigerBenDagegen = .abgelehnt := by
   decide
 
-/-- Teil 5b: Wird der Plan nicht angenommen, ist die Eigenverwaltung ab dem 91. Tag nach Eröffnung zu
-    entziehen, nicht schon am 90. Tag. -/
+/-- Teil 5b: Eröffnung mit Bekanntmachung am 20. November 2028, der Plan wird nicht angenommen. Bis 18. Februar
+    2029 bleibt die Eigenverwaltung. Am 19. Februar kommt es darauf an, ob der Tag der Bekanntmachung mitzählt,
+    ab dem 20. ist sie zu entziehen. -/
 theorem entziehung_nach_90_tagen :
-    Sanierung.eigenverwaltungEntzogen ⟨90, false, false, false, false⟩ = false ∧
-    Sanierung.eigenverwaltungEntzogen ⟨91, false, false, false, false⟩ = true := by
-  decide
+    let z := fun heute => Eigenverwaltung.zuSpaetAngenommen ⟨2028, 11, 20⟩ heute none
+    z ⟨2029, 2, 18⟩ = .nein ∧ z ⟨2029, 2, 19⟩ = .offen ∧ z ⟨2029, 2, 20⟩ = .ja ∧
+    Eigenverwaltung.entziehen .nein .nein (z ⟨2029, 2, 20⟩) false = .besteht := by
+  decide +kernel
 
 end AustrianLawLean.Faelle.Insolvenzantrag

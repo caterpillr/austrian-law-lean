@@ -154,6 +154,76 @@
         "AustrianLawLean/ABGB/Versicherungsvertrag.lean"
       ],
       "notiz": "Abs 1 zitiert (Verweis aus ABGB § 1290)"
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR12037726",
+      "hash": "sha256:5e0795095e5475ad375fe0ec2f77aabeb241c0b91daffa1d8e1c2662d81c7ada",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbschluss.lean",
+        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean",
+        "AustrianLawLean/UGB/SeeversicherungDoppel.lean",
+        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean",
+        "AustrianLawLean/UGB/SeeversicherungPraemieGefahr.lean",
+        "AustrianLawLean/UGB/SeeversicherungWert.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12026435",
+      "hash": "sha256:d93b3e7989d619ffc98b06e9c0066e8f93d43977d6dd87b25319666e25405007",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12026475",
+      "hash": "sha256:8b027ac7856c0f126388eb823a3baa667f3c25a25654d04df0aa606bc8908560",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungEntschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12037684",
+      "hash": "sha256:69f8b16e340ae26f16d8705d7275a97ad56d65a01155906ddf8d9dea494c9925",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungDoppel.lean"
+      ]
+    },
+    {
+      "kurz": "VersVG",
+      "gesetzesnummer": "10001979",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12037668",
+      "hash": "sha256:1af8db666f551a7ee2444006783374936daa9259186678976e50af7347bd77d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAnzeige.lean"
+      ]
     }
   ],
   "judikatur": [
