@@ -38,7 +38,7 @@ inductive Richtung where
   | dahinter
   deriving DecidableEq
 
-/-- Genügt ein Abstand von `abstand` Metern Metern dieser Vorschrift? Die Grenze zählt mit (‚mindestens‘). `none`: die Vorschrift
+/-- Genügt ein Abstand von `abstand` Metern dieser Vorschrift? Die Grenze zählt mit (‚mindestens‘). `none`: die Vorschrift
 beantwortet das nicht (gilt nicht, offen, nicht gelesen). Bei `offenZwischen` steht die Antwort unter `unten` und ab `oben` fest. `some true` heißt nur, dass diese Vorschrift nicht entgegensteht. -/
 def genuegt : Abstandsregel → Nat → Option Bool
   | .mindestens m, abstand => some (decide (m ≤ abstand))
