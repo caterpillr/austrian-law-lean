@@ -7,7 +7,7 @@ import AustrianLawLean.UGB.Schiffer
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 751 (`NOR12022288`), § 752 (`NOR12022289`), § 753 (`NOR12022290`). Zum Verweis in § 751 Abs 2: der frühere § 696 (`NOR12022233`, Fassung bis 31. Dezember 2006) und § 906 Abs 14.
 
-Fünftes Buch ‚Seehandel‘, Achter Abschnitt ‚Bergung und Hilfsleistung in Seenot‘. Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. Gleiches gilt für §§ 752 und 753. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
+Fünftes Buch ‚Seehandel‘, Achter Abschnitt ‚Bergung und Hilfsleistung in Seenot‘. Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. Gleiches gilt für §§ 752 und 753. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
 
 Zitate:
 * **§ 751 UGB:**
@@ -39,9 +39,9 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 
 **Wortlaut:** § 751 Abs 2 UGB: „Auf die Geltendmachung des Pfandrechts finden die Vorschriften des § 696 entsprechende Anwendung.“ (`NOR12022288`)
 
-**Änderungsgesetz:** Das Handelsrechts-Änderungsgesetz, BGBl. I Nr. 120/2005, hat die §§ 679 bis 699 mit Ablauf des 31. Dezember 2006 außer Kraft gesetzt (§ 906 Abs 14 UGB). Art. XXX Abs 2 (im Modul zum Verfrachterpfandrecht, `ZeitfrachtPfandrechtVerfrachter.gutglaubensGleichstellung`) leitet nur Verweise anderer Gesetze auf geänderte Bestimmungen um und nennt für den entfallenen § 696 keine Nachfolge.
+**Änderungsgesetz:** Das Handelsrechts-Änderungsgesetz, BGBl. I Nr. 120/2005, hat die §§ 679 bis 699 mit Ablauf des 31. Dezember 2006 außer Kraft gesetzt (§ 906 Abs 14 UGB). Sein Art. XXX Abs 2 sagt (Wortlaut laut Bundesgesetzblatt, im RIS kein eigenes Dokument): ‚Soweit in anderen Bundesgesetzen und Verordnungen auf Bestimmungen verwiesen ist, die durch dieses Bundesgesetz geändert oder aufgehoben werden, erhält die Verweisung ihren Inhalt aus den entsprechenden Bestimmungen dieses Bundesgesetzes einschließlich der Übergangsvorschriften.‘ Wie beim Pfandrecht des Verfrachters (`ZeitfrachtPfandrechtVerfrachter.gutglaubensGleichstellung`) zählt dazu auch das UGB selbst. Für § 696 enthält das Änderungsgesetz aber keine entsprechende Bestimmung; die Übergangsvorschrift (§ 906 Abs 14) erhält nur das alte Recht für frühere Sachverhalte.
 
-**Modell:** `verweisziel751`: Für Sachverhalte vor 2007 führt der Verweis auf das alte Recht, seit 2007 ins Leere. Eine Ersatzregel wird nicht erfunden; die Befriedigung richtet sich im Übrigen nach den allgemeinen Vorschriften, die hier nicht modelliert sind. Siehe die Seite zu den Gesetzesfehlern.
+**Modell:** `verweisziel751`: Für Sachverhalte vor 2007 führt der Verweis auf das alte Recht, seit 2007 auf keine Nachfolgebestimmung. Für Schiff und Fracht gilt trotzdem § 761, denn die Bergungs- und Hilfskosten sind Schiffsgläubigerforderungen (§ 754 Z 4); für die geretteten Güter ist die Klage und der Schutz eines gutgläubigen Erwerbers nicht geregelt. Siehe die Seite zu den Gesetzesfehlern.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 751 Abs 1 sagt ‚an den geborgenen Gegenständen bis zur Sicherheitsleistung zugleich das Zurückbehaltungsrecht‘; an nur geretteten Gegenständen gewährt § 751 keines.
@@ -51,15 +51,16 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 
 ## Befunde
 
-* **Sicherungsrechte (`bergelohn_sicherung_beispiele`, `bergelohn_verweis_beispiele`).**
-* **Haftung des Schiffers gedeckelt (`schiffer_gedeckelt`, `schiffer_beispiele`).**
-* **Empfänger (`bergelohn_empfaenger_beispiele`):** Ohne Kenntnis keine Haftung.
+* **Pfandrecht an allem Geretteten, Zurückbehalten nur beim Geborgenen (`bergelohn_sicherung_beispiele`).**
+* **Der Verweis auf die aufgehobene Bodmerei (`bergelohn_verweis_beispiele`):** Seit 2007 fehlt für die geretteten Güter die Klage-Regel.
+* **Wer zu früh ausliefert, haftet höchstens mit dem, was zu holen war (`schiffer_gedeckelt`, `schiffer_beispiele`).**
+* **Ohne Kenntnis haftet der Empfänger nicht (`bergelohn_empfaenger_beispiele`).**
 
 **Annahmen:** Forderung, Sicherheit, Kenntnis und Anordnung sind Eingaben. § 752 Abs 2 verwendet `Schiffer.befreitDurchAnweisung` und `Schiffer.reederPersoenlichVerpflichtet`.
 
 ## Nicht modelliert
 
-* Die Geltendmachung des Pfandrechts selbst (§ 751 Abs 2 führt seit 2007 ins Leere), die Höhe der Sicherheit und die Verwertung.
+* Die Geltendmachung des Pfandrechts selbst (§ 751 Abs 2 verweist seit 2007 auf keine Nachfolgebestimmung; für Schiff und Fracht siehe § 761), die Höhe der Sicherheit und die Verwertung.
 
 * @nicht-modelliert 10001702/p696: aufgehoben mit Ablauf des 31. Dezember 2006; hier nur zur Erklärung des Verweises in § 751 Abs 2 zitiert.
 
@@ -89,30 +90,24 @@ inductive Sicherungsrecht where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 751 Abs 1: Wegen der Bergungs- und Hilfskosten, insbesondere des Lohnes, hat der Gläubiger ein Pfandrecht an den geborgenen oder geretteten Gegenständen.
+/-- § 751 Abs 1: Wegen der Bergungs- und Hilfskosten, insbesondere des Lohnes, hat der Gläubiger ein Pfandrecht an den geborgenen oder geretteten Gegenständen (erster Wert); das Zurückbehaltungsrecht besteht nur an geborgenen Gegenständen und nur bis zur Sicherheitsleistung (zweiter Wert).
     @key 10001702/p751/abs1 -/
-def pfandrecht751 (forderungAufBergungsOderHilfskosten : Wertung) : Sicherungsrecht :=
-  match forderungAufBergungsOderHilfskosten with
-  | .ja => .besteht
-  | .nein => .nichtNach751
-  | .offen => .offen
-
-/-- § 751 Abs 1: Das Zurückbehaltungsrecht besteht nur an geborgenen Gegenständen und nur bis zur Sicherheitsleistung.
-    @key 10001702/p751/abs1 -/
-def zurueckbehaltungsrecht751 (weg : Rettungsweg) (forderungAufBergungsOderHilfskosten sicherheitGeleistet : Wertung) : Sicherungsrecht :=
-  match weg with
-  | .gerettet => .nichtNach751
-  | .geborgen =>
-    match Wertung.und forderungAufBergungsOderHilfskosten (Wertung.nicht sicherheitGeleistet) with
+def sicherungsrechte751 (weg : Rettungsweg) (forderungAufBergungsOderHilfskosten sicherheitGeleistet : Wertung) :
+    Sicherungsrecht × Sicherungsrecht :=
+  let alsRecht : Wertung → Sicherungsrecht
     | .ja => .besteht
     | .nein => .nichtNach751
     | .offen => .offen
+  (alsRecht forderungAufBergungsOderHilfskosten,
+    match weg with
+    | .gerettet => .nichtNach751
+    | .geborgen => alsRecht (Wertung.und forderungAufBergungsOderHilfskosten (Wertung.nicht sicherheitGeleistet)))
 
 /-- Das Ziel des Verweises in § 751 Abs 2. -/
 inductive Verweisziel where
   /-- § 696 in der bis 31. Dezember 2006 geltenden Fassung (Sachverhalte vor 2007, § 906 Abs 14). -/
   | paragraph696AltesRecht
-  /-- § 696 ist aufgehoben und kein Gesetz nennt eine Nachfolgebestimmung: Der Verweis geht ins Leere. -/
+  /-- § 696 ist aufgehoben und das Änderungsgesetz enthält keine entsprechende Bestimmung (Art. XXX Abs 2). -/
   | aufgehobenOhneNachfolge
   deriving DecidableEq, Repr
 
@@ -173,12 +168,14 @@ def empfaengerHaftungGemeinschaftlichCent (abs2 : Option Nat) (andereGemeinschaf
 
 /-- **Befund (§ 751 Abs 1):** Das Pfandrecht besteht an geborgenen und geretteten Gegenständen, das Zurückbehaltungsrecht nur an geborgenen und nur bis zur Sicherheit. -/
 theorem bergelohn_sicherung_beispiele :
-    pfandrecht751 .ja = .besteht ∧ pfandrecht751 .nein = .nichtNach751 ∧ pfandrecht751 .offen = .offen ∧
-    zurueckbehaltungsrecht751 .geborgen .ja .nein = .besteht ∧ zurueckbehaltungsrecht751 .geborgen .ja .ja = .nichtNach751 ∧
-    zurueckbehaltungsrecht751 .geborgen .nein .nein = .nichtNach751 ∧ zurueckbehaltungsrecht751 .gerettet .ja .nein = .nichtNach751 ∧
-    zurueckbehaltungsrecht751 .geborgen .ja .offen = .offen := by decide
+    sicherungsrechte751 .geborgen .ja .nein = (.besteht, .besteht) ∧
+    sicherungsrechte751 .gerettet .ja .nein = (.besteht, .nichtNach751) ∧
+    sicherungsrechte751 .geborgen .ja .ja = (.besteht, .nichtNach751) ∧
+    sicherungsrechte751 .geborgen .nein .nein = (.nichtNach751, .nichtNach751) ∧
+    sicherungsrechte751 .geborgen .offen .nein = (.offen, .offen) ∧
+    sicherungsrechte751 .geborgen .ja .offen = (.besteht, .offen) := by decide
 
-/-- **Befund (§ 751 Abs 2):** Bis Ende 2006 führt der Verweis auf § 696, seit 2007 ins Leere. -/
+/-- **Befund (§ 751 Abs 2):** Bis Ende 2006 führt der Verweis auf § 696, seit 2007 auf keine Nachfolgebestimmung. -/
 theorem bergelohn_verweis_beispiele :
     verweisziel751 ⟨2006, 12, 31⟩ = .paragraph696AltesRecht ∧ verweisziel751 ⟨2007, 1, 1⟩ = .aufgehobenOhneNachfolge ∧
     verweisziel751 ⟨2026, 12, 24⟩ = .aufgehobenOhneNachfolge := by decide

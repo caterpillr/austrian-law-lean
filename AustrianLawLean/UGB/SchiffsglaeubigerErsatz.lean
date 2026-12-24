@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UGB.SchiffsglaeubigerRang
+import AustrianLawLean.UGB.SchiffsglaeubigerForderungen
 
 /-!
 # Seehandel: Erlöschen des Pfandrechts, Ersatzgegenstände und persönliche Haftung des Reeders (§§ 764, 765, 771 bis 775 UGB)
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 764 (`NOR12022301`), § 765 (`NOR12022302`), § 771 (`NOR12022308`), § 772 (`NOR12022309`), § 773 (`NOR12022310`), § 774 (`NOR12022311`), § 775 (`NOR12022312`).
 
-Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘. Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘. Die Verteilung richtet sich nach den §§ 766 bis 770 (`SchiffsglaeubigerRang.verteile`), die in dieser Fassung seit 15. April 1981 stehen.
+Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘. Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘. Die Verteilung richtet sich nach den §§ 766 bis 770 (`SchiffsglaeubigerRang.verteile`), die in dieser Fassung seit 15. April 1981 stehen.
 
 Zitate:
 * **§ 764 UGB:**
@@ -51,10 +52,10 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Erlöschen (`pfandrecht_erloeschen_beispiele`).**
-* **Haftung nach Rang (`reeder_einziehung_beispiel`):** Aus dem eingezogenen Betrag je Gläubiger der Anteil nach der Rangordnung.
-* **Neue Reise (`neue_reise_gedeckelt`, `neue_reise_beispiele`):** Nie mehr als die Forderung.
-* **Fracht und Ersatz (`frachtpfand_beispiele`, `pfandrecht_ersatz_beispiele`).**
+* **Wann das Pfandrecht am Schiff erlischt (`pfandrecht_erloeschen_beispiele`):** Zwangsversteigerung im Inland und Notverkauf; ein gewöhnlicher Verkauf lässt es bestehen.
+* **Wer die Fracht oder das Kaufgeld einzieht, haftet persönlich (`reeder_einziehung_beispiel`, `reeder_fracht_beispiele`):** Jeder Gläubiger bekommt, was er bei der Verteilung nach der Rangordnung bekommen hätte, an der Fracht aber nur die Forderungen der Reise (und die Besatzung für spätere Reisen).
+* **Neue Reise ohne Befriedigung (`neue_reise_gedeckelt`, `neue_reise_beispiele`):** Der Reeder haftet persönlich, bis zur vollen Forderung, solange die Vermutung nicht widerlegt ist.
+* **Was an die Stelle von Schiff und Fracht tritt (`frachtpfand_beispiele`, `pfandrecht_ersatz_beispiele`).**
 
 **Annahmen:** Eingezogene Beträge und Werte sind Eingaben in Cent.
 
@@ -66,13 +67,14 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 764, 765, 771 bis 775 UGB (Erlöschen, Kaufgeld, Aufgebot, Frachtpfand, Haftung des Reeders nach Einziehung und neuer Reise, Vergütung und Entschädigung) | `pfandrecht_erloeschen_beispiele`, `reeder_einziehung_beispiel`, `neue_reise_gedeckelt`, `pfandrecht_ersatz_beispiele`
+-- Modultabelle: §§ 764, 765, 771 bis 775 UGB (Erlöschen, Kaufgeld, Aufgebot, Frachtpfand, Haftung des Reeders nach Einziehung und neuer Reise, Vergütung und Entschädigung) | `pfandrecht_erloeschen_beispiele`, `reeder_einziehung_beispiel`, `reeder_fracht_beispiele`, `neue_reise_gedeckelt`, `pfandrecht_ersatz_beispiele`
 
 namespace AustrianLawLean.UGB.SchiffsglaeubigerErsatz
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.UGB.SchiffsglaeubigerRang (Forderung Nr10Lesart NotfallZeit verteile beispielForderung)
+open AustrianLawLean.UGB.SchiffsglaeubigerRang (Forderung Nr10Lesart Abs3Lesart NotfallZeit Verteilungsergebnis verteile beispielForderung)
+open AustrianLawLean.UGB.SchiffsglaeubigerForderungen (Frachtpfand frachtpfandrecht)
 
 /-! ## §§ 764, 765: Erlöschen des Pfandrechts am Schiff, Aufgebot -/
 
@@ -81,14 +83,17 @@ inductive Veraeusserung where
   | inlaendischeZwangsversteigerung
   /-- Verkauf durch den Schiffer im Falle zwingender Notwendigkeit auf Grund seiner gesetzlichen Befugnisse (§ 530). -/
   | notverkaufDesSchiffers
+  /-- Verkauf oder sonstige Übereignung durch Rechtsgeschäft. -/
+  | rechtsgeschaeftlich
   | andere
   deriving DecidableEq, Repr
 
-/-- § 764 Abs 1 und 2: Ob das Pfandrecht am Schiff durch die Veräußerung erlischt (Schiffsgläubiger und, nach Abs 2, sonstige Pfandrechte). Für andere Veräußerungen sagt Abs 1 nichts, die ‚auch‘ dort genannten sind zwei Fälle neben weiteren.
+/-- § 764 Abs 1 und 2 mit §§ 755 Abs 2, 765: Ob das Pfandrecht am Schiff durch die Veräußerung erlischt. Bei der rechtsgeschäftlichen Veräußerung bleibt es (es ist gegen jeden dritten Besitzer verfolgbar, und § 765 setzt für den Erwerber ein Aufgebot voraus); das gilt für die Schiffsgläubiger, für sonstige Pfandrechte (Abs 2) sagt der Text dazu nichts. Für andere Veräußerungen, etwa eine ausländische Versteigerung, sagt Abs 1 nichts.
     @key 10001702/p764/abs1, 10001702/p764/abs2 -/
 def pfandrechtErlischt (grund : Veraeusserung) : Wertung :=
   match grund with
   | .inlaendischeZwangsversteigerung | .notverkaufDesSchiffers => .ja
+  | .rechtsgeschaeftlich => .nein
   | .andere => .offen
 
 /-- § 764 Abs 1 zweiter Halbsatz: Beim Verkauf durch den Schiffer tritt für die Schiffsgläubiger das Kaufgeld an die Stelle des Schiffes, solange es beim Käufer aussteht oder in den Händen des Schiffers ist. Ob das auch bei der Zwangsversteigerung gilt, sagt der Halbsatz nicht.
@@ -96,13 +101,13 @@ def pfandrechtErlischt (grund : Veraeusserung) : Wertung :=
 def kaufgeldAnDerStelleDesSchiffes (grund : Veraeusserung) (beimKaeuferAusstehend inHaendenDesSchiffers : Wertung) : Wertung :=
   match grund with
   | .notverkaufDesSchiffers => Wertung.oder beimKaeuferAusstehend inHaendenDesSchiffers
-  | .inlaendischeZwangsversteigerung | .andere => .offen
+  | .inlaendischeZwangsversteigerung | .rechtsgeschaeftlich | .andere => .offen
 
 /-- § 765: Außer den Fällen des § 764 kann der Erwerber die Ausschließung der unbekannten Schiffsgläubiger im Aufgebotsverfahren beantragen. Ob ein solches Verfahren heute besteht, ist am RIS nicht gefunden.
     @key 10001702/p765/t1 -/
 def aufgebotsantrag (grund : Veraeusserung) (antragstellerIstErwerber : Bool) : Wertung :=
   match grund with
-  | .andere => if antragstellerIstErwerber then .ja else .offen
+  | .rechtsgeschaeftlich | .andere => if antragstellerIstErwerber then .ja else .offen
   | _ => .nein
 
 /-! ## §§ 771, 772: Die Fracht -/
@@ -117,11 +122,36 @@ def frachtpfandWirksam (frachtAusstehend gelderInHaendenDesSchiffers : Wertung) 
 def gegenNeuenGlaeubiger (abgetreten : Bool) (frachtAusstehend gelderInHaendenDesSchiffers : Wertung) : Wertung :=
   if abgetreten then frachtpfandWirksam frachtAusstehend gelderInHaendenDesSchiffers else .offen
 
-/-- § 771 Abs 4 und 5, § 773, § 775 Abs 3: Zieht der Reeder ein, was an die Stelle der Sicherheit getreten ist (Fracht, übliche Fracht für eigene Güter, Kaufgeld, Vergütung oder Entschädigung), haftet er jedem Gläubiger, dem das Pfandrecht dadurch ganz oder teilweise entgeht, persönlich in Höhe dessen, was sich für ihn bei einer Verteilung des eingezogenen Betrags nach der gesetzlichen Rangordnung ergibt: je Forderung der Anteil aus §§ 766 bis 770.
-    @key 10001702/p771/abs4, 10001702/p771/abs5, 10001702/p775/abs3 -/
-def reederHaftung (tag : Datum) (l : Option Nr10Lesart) (nz : Option NotfallZeit) (letzteReise eingezogenCent : Nat)
-    (glaeubiger : List Forderung) : Option (List Nat) :=
-  verteile tag l nz letzteReise eingezogenCent glaeubiger
+/-- § 771 Abs 4, § 773, § 775 Abs 3: Zieht der Reeder ein, was an die Stelle der Sicherheit getreten ist (Kaufgeld, Vergütung oder Entschädigung), haftet er jedem Gläubiger, dem das Pfandrecht dadurch ganz oder teilweise entgeht, persönlich in Höhe dessen, was sich für ihn bei einer Verteilung des eingezogenen Betrags nach der gesetzlichen Rangordnung ergibt. Für die Fracht siehe `reederHaftungFracht`.
+    @key 10001702/p775/abs3 -/
+def reederHaftung (tag : Datum) (l : Option Nr10Lesart) (a : Option Abs3Lesart) (nz : Option NotfallZeit) (letzteReise eingezogenCent : Nat)
+    (glaeubiger : List Forderung) : Verteilungsergebnis :=
+  verteile tag l a nz letzteReise eingezogenCent glaeubiger
+
+/-- Ob die Forderung an der Fracht der betreffenden Reise ein Pfandrecht hat (§§ 756, 758); `none`, wenn für die Besatzung offen ist, ob ein Vertrag beide Reisen umfasst. Übergeben werden auch die Dienst- und Heuerverträge der Frachtreise. -/
+def anDerFrachtBerechtigt (reiseDerFracht : Nat) (vertraege : Option (List Nat)) (f : Forderung) : Option Bool :=
+  let ergebnis (selber : Bool) : Bool := decide (frachtpfandrecht f.nummer f.reise reiseDerFracht selber ≠ .nichtNach756und758)
+  if ergebnis false = ergebnis true then some (ergebnis false)
+  else
+    match vertraege, f.dienstvertrag with
+    | some vs, some v => some (ergebnis (vs.contains v))
+    | _, _ => none
+
+/-- § 771 Abs 4 und 5: Zieht der Reeder die Fracht einer Reise ein (oder, für eigene Güter, die übliche Fracht), haftet er den Gläubigern, die an dieser Fracht ein Pfandrecht haben (§§ 756, 758); die übrigen erhalten nichts.
+    @key 10001702/p771/abs4, 10001702/p771/abs5 -/
+def reederHaftungFracht (tag : Datum) (l : Option Nr10Lesart) (a : Option Abs3Lesart) (nz : Option NotfallZeit)
+    (letzteReise eingezogenCent reiseDerFracht : Nat) (vertraegeDerFrachtreise : Option (List Nat))
+    (glaeubiger : List Forderung) : Verteilungsergebnis :=
+  let berechtigt := glaeubiger.map (anDerFrachtBerechtigt reiseDerFracht vertraegeDerFrachtreise)
+  if berechtigt.any (· == none) then .angabeOffen
+  else
+    let beteiligte := glaeubiger.filter fun f => anDerFrachtBerechtigt reiseDerFracht vertraegeDerFrachtreise f == some true
+    match verteile tag l a nz letzteReise eingezogenCent beteiligte with
+    | .verteilt betraege =>
+      .verteilt ((glaeubiger.foldl (fun (r : List Nat × List Nat) f =>
+        if anDerFrachtBerechtigt reiseDerFracht vertraegeDerFrachtreise f == some true then (r.1 ++ [r.2.headD 0], r.2.tail)
+        else (r.1 ++ [0], r.2)) ([], betraege)).1)
+    | e => e
 
 /-- § 772: Verwendet der Reeder die Fracht zur Befriedigung pfandberechtigter Gläubiger, ist er den vorgehenden nur insoweit verantwortlich, als er sie wissentlich verkürzt hat.
     @key 10001702/p772/t1 -/
@@ -133,16 +163,16 @@ def haftungNachBefriedigungCent (verkuerzungCent : Nat) (wissentlich : Wertung) 
 
 /-- § 773: Zieht der Reeder in den Fällen der §§ 764, 765 das Kaufgeld ein, haftet er den Gläubigern, deren Pfandrechte durch Zwangsversteigerung, Verkauf oder Aufgebot erloschen sind, wie bei der Fracht.
     @key 10001702/p773/t1 -/
-def reederHaftungKaufgeld (tag : Datum) (l : Option Nr10Lesart) (nz : Option NotfallZeit) (letzteReise eingezogenCent : Nat)
-    (erloschen : List Forderung) (grundErfasst : Wertung) : Option (List Nat) :=
+def reederHaftungKaufgeld (tag : Datum) (l : Option Nr10Lesart) (a : Option Abs3Lesart) (nz : Option NotfallZeit)
+    (letzteReise eingezogenCent : Nat) (erloschen : List Forderung) (grundErfasst : Wertung) : Verteilungsergebnis :=
   match grundErfasst with
-  | .ja => reederHaftung tag l nz letzteReise eingezogenCent erloschen
-  | .nein => some (erloschen.map fun _ => 0)
-  | .offen => none
+  | .ja => reederHaftung tag l a nz letzteReise eingezogenCent erloschen
+  | .nein => .verteilt (erloschen.map fun _ => 0)
+  | .offen => .angabeOffen
 
 /-! ## § 774: Neue Reise ohne Befriedigung -/
 
-/-- § 774 Abs 1 und 2: Sendet der Reeder, nachdem er von einer Forderung wusste, für die er nur mit Schiff und Fracht haftet, das Schiff auf eine neue Reise, ohne dass das Interesse des Gläubigers es gebietet, wird er persönlich verpflichtet, und zwar in Höhe dessen, was sich bei einer Verteilung des Schiffswerts beim Antritt ergeben hätte; vermutet wird volle Befriedigung. Ist die Vermutung widerlegt, gilt der Verteilungsbetrag, gedeckelt mit der Forderung. Ohne Tatbestand haftet er nach § 774 nicht (`some 0`); ist etwas ungewiss, gibt es keinen Betrag.
+/-- § 774 Abs 1 und 2: Sendet der Reeder, nachdem er von einer Forderung wusste, für die er nur mit Schiff und Fracht haftet, das Schiff auf eine neue Reise, ohne dass das Interesse des Gläubigers es gebietet, wird er persönlich verpflichtet, und zwar in Höhe dessen, was sich bei einer Verteilung des Schiffswerts beim Antritt ergeben hätte; vermutet wird volle Befriedigung, solange die Vermutung nicht widerlegt ist. Ist sie widerlegt, gilt der Verteilungsbetrag, gedeckelt mit der Forderung. Ohne Tatbestand haftet er nach § 774 nicht (`some 0`); ist etwas ungewiss, gibt es keinen Betrag.
     @key 10001702/p774/abs1, 10001702/p774/abs2 -/
 def haftungNeueReiseCent (kenntnisVorDerReise neueReiseAngetreten nurMitSchiffUndFracht interesseGebietetReise vermutungWiderlegt : Wertung)
     (forderungCent : Nat) (verteilungsbetragCent : Option Nat) : Option Nat :=
@@ -151,15 +181,14 @@ def haftungNeueReiseCent (kenntnisVorDerReise neueReiseAngetreten nurMitSchiffUn
   | .offen => none
   | .ja =>
     match vermutungWiderlegt with
-    | .nein => some forderungCent
+    | .nein | .offen => some forderungCent
     | .ja => verteilungsbetragCent.map (min forderungCent)
-    | .offen => if verteilungsbetragCent = some forderungCent then some forderungCent else none
 
 /-- § 774 Abs 1: Der Verteilungsbetrag der Forderung an Stelle `i` aus dem Wert des Schiffes beim Antritt der Reise.
     @key 10001702/p774/abs1 -/
-def anteilAmSchiffswertCent (tag : Datum) (l : Option Nr10Lesart) (nz : Option NotfallZeit) (letzteReise wertCent : Nat)
-    (glaeubiger : List Forderung) (i : Nat) : Option Nat :=
-  (verteile tag l nz letzteReise wertCent glaeubiger).bind fun r => r[i]?
+def anteilAmSchiffswertCent (tag : Datum) (l : Option Nr10Lesart) (a : Option Abs3Lesart) (nz : Option NotfallZeit)
+    (letzteReise wertCent : Nat) (glaeubiger : List Forderung) (i : Nat) : Option Nat :=
+  (verteile tag l a nz letzteReise wertCent glaeubiger).betraege.bind fun r => r[i]?
 
 /-! ## § 775: Was an die Stelle tritt -/
 
@@ -174,10 +203,10 @@ inductive Ersatzforderung where
 
 /-- § 775 Abs 1 und 2: Ob die Forderung für die Schiffsgläubiger an die Stelle tritt. Über Versicherungsleistungen sagt § 775 nichts.
     @key 10001702/p775/abs1, 10001702/p775/abs2 -/
-def trittAnDieStelle (e : Ersatzforderung) (vonDemReederZuZahlenDurchDenSchaediger : Wertung) : Wertung :=
+def trittAnDieStelle (e : Ersatzforderung) (demReederVomSchaedigerZuZahlen : Wertung) : Wertung :=
   match e with
   | .havereiVerguetung => .ja
-  | .entschaedigungWegenRechtswidrigerHandlung => vonDemReederZuZahlenDurchDenSchaediger
+  | .entschaedigungWegenRechtswidrigerHandlung => demReederVomSchaedigerZuZahlen
   | .versicherungsleistung => .offen
 
 /-! ## Sätze -/
@@ -185,12 +214,14 @@ def trittAnDieStelle (e : Ersatzforderung) (vonDemReederZuZahlenDurchDenSchaedig
 /-- **Befund (§§ 764, 765):** Zwangsversteigerung im Inland und Notverkauf lassen das Pfandrecht erlöschen, auch für sonstige Pfandrechte; das Aufgebot steht dem Erwerber nur außerhalb dieser Fälle zu. -/
 theorem pfandrecht_erloeschen_beispiele :
     pfandrechtErlischt .inlaendischeZwangsversteigerung = .ja ∧ pfandrechtErlischt .notverkaufDesSchiffers = .ja ∧
-    pfandrechtErlischt .andere = .offen ∧ aufgebotsantrag .andere true = .ja ∧ aufgebotsantrag .andere false = .offen ∧
+    pfandrechtErlischt .rechtsgeschaeftlich = .nein ∧ pfandrechtErlischt .andere = .offen ∧
+    aufgebotsantrag .rechtsgeschaeftlich true = .ja ∧ aufgebotsantrag .andere true = .ja ∧ aufgebotsantrag .andere false = .offen ∧
     aufgebotsantrag .notverkaufDesSchiffers true = .nein ∧ aufgebotsantrag .inlaendischeZwangsversteigerung true = .nein ∧
     kaufgeldAnDerStelleDesSchiffes .notverkaufDesSchiffers .ja .nein = .ja ∧
     kaufgeldAnDerStelleDesSchiffes .notverkaufDesSchiffers .nein .ja = .ja ∧
     kaufgeldAnDerStelleDesSchiffes .notverkaufDesSchiffers .nein .nein = .nein ∧
-    kaufgeldAnDerStelleDesSchiffes .inlaendischeZwangsversteigerung .ja .ja = .offen := by decide
+    kaufgeldAnDerStelleDesSchiffes .inlaendischeZwangsversteigerung .ja .ja = .offen ∧
+    kaufgeldAnDerStelleDesSchiffes .rechtsgeschaeftlich .ja .ja = .offen := by decide
 
 theorem frachtpfand_beispiele :
     frachtpfandWirksam .ja .nein = .ja ∧ frachtpfandWirksam .nein .ja = .ja ∧ frachtpfandWirksam .nein .nein = .nein ∧
@@ -198,13 +229,25 @@ theorem frachtpfand_beispiele :
     gegenNeuenGlaeubiger false .ja .nein = .offen ∧ haftungNachBefriedigungCent 500 .nein = some 0 ∧
     haftungNachBefriedigungCent 500 .ja = some 500 ∧ haftungNachBefriedigungCent 500 .offen = none := by decide
 
-/-- **Befund (§ 771 Abs 4, § 773, § 775 Abs 3):** Aus dem eingezogenen Betrag ergibt sich die persönliche Haftung je Gläubiger nach der Rangordnung. -/
+/-- **Befund (§ 773, § 775 Abs 3):** Aus dem eingezogenen Betrag ergibt sich die persönliche Haftung je Gläubiger nach der Rangordnung. -/
 theorem reeder_einziehung_beispiel :
-    reederHaftung ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 8000 1 1, beispielForderung 9 8000 1 1] = some [8000, 2000] ∧
-    reederHaftungKaufgeld ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 8000 1 1] .ja = some [8000] ∧
-    reederHaftungKaufgeld ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 8000 1 1] .nein = some [0] ∧
-    reederHaftungKaufgeld ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 8000 1 1] .offen = none ∧
-    reederHaftung ⟨2026, 1, 1⟩ none none 1 4000 [beispielForderung 7 8000 1 1] = some [4000] := by decide +kernel
+    reederHaftung ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 8000 1 1, beispielForderung 9 8000 1 1] = .verteilt [8000, 2000] ∧
+    reederHaftungKaufgeld ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 8000 1 1] .ja = .verteilt [8000] ∧
+    reederHaftungKaufgeld ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 8000 1 1] .nein = .verteilt [0] ∧
+    reederHaftungKaufgeld ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 8000 1 1] .offen = .angabeOffen ∧
+    reederHaftung ⟨2026, 1, 1⟩ none none none 1 4000 [beispielForderung 7 8000 1 1] = .verteilt [4000] := by decide +kernel
+
+/-- **Befund (§ 771 Abs 4, 5 mit §§ 756, 758):** An der Fracht der ersten Reise haften die Forderungen dieser Reise und die Heuer der zweiten Reise unter demselben Vertrag, andere Forderungen späterer Reisen nicht; ist für die Besatzung offen, ob der Vertrag beide Reisen umfasst, gibt es keine Beträge. -/
+theorem reeder_fracht_beispiele :
+    let heuer2 := { beispielForderung 3 4000 2 5 with dienstvertrag := some 1 }
+    let alle := [beispielForderung 7 8000 2 2, beispielForderung 4 8000 1 1, heuer2]
+    reederHaftungFracht ⟨2026, 1, 1⟩ none none none 2 10000 1 (some [1]) alle = .verteilt [0, 6000, 4000] ∧
+    reederHaftungFracht ⟨2026, 1, 1⟩ none none none 2 10000 1 (some [2]) alle = .verteilt [0, 8000, 0] ∧
+    reederHaftungFracht ⟨2026, 1, 1⟩ none none none 2 10000 1 none alle = .angabeOffen ∧
+    reederHaftungFracht ⟨2026, 1, 1⟩ none none none 2 10000 1 (some []) [beispielForderung 3 100 2 1] = .angabeOffen ∧
+    reederHaftungFracht ⟨2026, 1, 1⟩ none none none 2 10000 2 none [beispielForderung 4 100 1 1, beispielForderung 4 100 2 1] =
+      .verteilt [0, 100] ∧
+    reederHaftungFracht ⟨1981, 4, 14⟩ none none none 1 10000 1 none [beispielForderung 4 100 1 1] = .keineFassung := by decide +kernel
 
 /-- **Befund (§ 774 Abs 1, 2):** Die Haftung nach § 774 übersteigt die Forderung nicht; ohne Gebot des Gläubigerinteresses und mit Kenntnis gilt bis zum Gegenbeweis die volle Forderung. -/
 theorem neue_reise_gedeckelt (k n s i v : Wertung) (f : Nat) (w : Option Nat) (x : Nat)
@@ -218,26 +261,22 @@ theorem neue_reise_gedeckelt (k n s i v : Wertung) (f : Nat) (w : Option Nat) (x
       cases w <;> simp at h
       omega
     | nein => simp at h; omega
-    | offen =>
-      simp only [] at h
-      split at h
-      · injection h with h; omega
-      · cases h
+    | offen => simp at h; omega
 
 theorem neue_reise_beispiele :
     haftungNeueReiseCent .ja .ja .ja .nein .nein 1000 (some 400) = some 1000 ∧
     haftungNeueReiseCent .ja .ja .ja .nein .ja 1000 (some 400) = some 400 ∧
     haftungNeueReiseCent .ja .ja .ja .nein .ja 1000 (some 4000) = some 1000 ∧
     haftungNeueReiseCent .ja .ja .ja .nein .ja 1000 none = none ∧
-    haftungNeueReiseCent .ja .ja .ja .nein .offen 1000 (some 400) = none ∧
+    haftungNeueReiseCent .ja .ja .ja .nein .offen 1000 (some 400) = some 1000 ∧
     haftungNeueReiseCent .ja .ja .ja .nein .offen 1000 (some 1000) = some 1000 ∧
     haftungNeueReiseCent .ja .ja .ja .ja .nein 1000 none = some 0 ∧
     haftungNeueReiseCent .nein .ja .ja .nein .nein 1000 none = some 0 ∧
     haftungNeueReiseCent .ja .nein .ja .nein .nein 1000 none = some 0 ∧
     haftungNeueReiseCent .ja .ja .nein .nein .nein 1000 none = some 0 ∧
     haftungNeueReiseCent .ja .ja .ja .offen .nein 1000 none = none ∧
-    anteilAmSchiffswertCent ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 8000 1 1, beispielForderung 9 8000 1 1] 1 = some 2000 ∧
-    anteilAmSchiffswertCent ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 8000 1 1] 1 = none := by decide +kernel
+    anteilAmSchiffswertCent ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 8000 1 1, beispielForderung 9 8000 1 1] 1 = some 2000 ∧
+    anteilAmSchiffswertCent ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 8000 1 1] 1 = none := by decide +kernel
 
 theorem pfandrecht_ersatz_beispiele :
     trittAnDieStelle .havereiVerguetung .nein = .ja ∧ trittAnDieStelle .entschaedigungWegenRechtswidrigerHandlung .ja = .ja ∧

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 754 (`NOR12022291`), § 755 (`NOR12022292`), § 756 (`NOR12022293`), § 757 (`NOR12022294`), § 758 (`NOR12022295`), § 759 (`NOR12022296`), § 760 (`NOR12022297`), § 761 (`NOR12022298`), § 762 (`NOR12022299`), § 763 (`NOR12022300`). Zum Verweis in §§ 759, 754 Z 8 und 9 und zur Bodmerei: § 906 Abs 14, früherer § 679 (`NOR12022216`) und § 680 (`NOR12022217`), Fassung bis 31. Dezember 2006; § 486 (`NOR12022017`).
 
-Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘. § 754 steht laut RIS in dieser Fassung seit 15. April 1981 (vor diesem Tag keine Antwort zu den Nummern), die §§ 755 bis 763 sind seit 1. März 1939 gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
+Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘. § 754 steht laut RIS in dieser Fassung seit 15. April 1981 (vor diesem Tag keine Antwort zu den Nummern), die §§ 755 bis 763 sind seit 1. März 1939 gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
 
 **Verweise auf die Bodmerei.** § 759 verweist auf §§ 679 und 680, die mit Ablauf des 31. Dezember 2006 außer Kraft traten (§ 906 Abs 14); für frühere Sachverhalte gilt das alte Recht weiter. § 754 Z 8 und 9 verweisen auf § 486 Abs 1 Nr 1 bis 3, den es unverändert gibt (Modul zu Reeder und Reederei).
 
@@ -64,11 +64,10 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Nummern und Merkmale des § 754 (`nummern_und_merkmale`).**
-* **Forderungsarten (`art_beispiele`, `nummer_beispiele`).**
-* **Pfandrecht am Schiff (`schiffsglaeubiger_pfandrecht_beispiele`):** Persönliche Haftung des Reeders (§ 762) und Reederei (§ 763) sind keine Eingaben, weil sie nichts ändern.
-* **Fracht (`schiffsglaeubiger_fracht_beispiele`):** eigene Reise; frühere Reisen nur für die Besatzung desselben Vertrags.
-* **Umfang und Bodmerei (`bodmerei_umfang_beispiele`), Klage (`schiffsglaeubiger_klage_beispiele`).**
+* **Welche Forderungen ein Pfandrecht am Schiff geben (`nummern_und_merkmale`, `art_beispiele`, `nummer_beispiele`):** Zehn Arten, von den Bewachungskosten bis zu den Sozialversicherungsbeiträgen; jede hat eigene Merkmale.
+* **Das Pfandrecht folgt dem Schiff (`schiffsglaeubiger_pfandrecht_beispiele`, `pfandrecht_unabhaengig`):** Es ist gegen jeden Besitzer verfolgbar, auch wenn der Reeder zugleich persönlich haftet oder das Schiff einer Reederei gehört.
+* **Fracht (`schiffsglaeubiger_fracht_beispiele`):** Haftet nur für die eigene Reise; die Besatzung greift unter demselben Vertrag auch auf frühere Reisen zu.
+* **Zinsen und Kosten sind mitgesichert (`bodmerei_umfang_beispiele`); geklagt werden kann gegen Reeder oder Schiffer (`schiffsglaeubiger_klage_beispiele`).**
 
 **Annahmen:** Die Einordnung einer Forderung ist Eingabe je Art; Reisen sind fortlaufend gezählt.
 
@@ -83,7 +82,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 754 bis 763 UGB (Forderungsarten, Pfandrecht am Schiff und an der Fracht, Reise, Bodmerei, Umfang, Klage) | `art_beispiele`, `schiffsglaeubiger_pfandrecht_beispiele`, `schiffsglaeubiger_fracht_beispiele`, `bodmerei_umfang_beispiele`, `schiffsglaeubiger_klage_beispiele`
+-- Modultabelle: §§ 754 bis 763 UGB (Forderungsarten, Pfandrecht am Schiff und an der Fracht, Reise, Bodmerei, Umfang, Klage) | `art_beispiele`, `schiffsglaeubiger_pfandrecht_beispiele`, `pfandrecht_unabhaengig`, `schiffsglaeubiger_fracht_beispiele`, `bodmerei_umfang_beispiele`, `schiffsglaeubiger_klage_beispiele`
 
 namespace AustrianLawLean.UGB.SchiffsglaeubigerForderungen
 
@@ -173,9 +172,9 @@ inductive Schiffspfandrecht where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 755 Abs 1: Schiffsgläubigern, denen das Schiff nicht schon durch Verbodmung verpfändet ist, steht ein gesetzliches Pfandrecht an Schiff und Zubehör zu. Ob der Reeder zugleich persönlich haftet (§ 762) oder das Schiff einer Reederei gehört (§ 763), ändert daran nichts, sie ist daher keine Eingabe.
+/-- § 755 Abs 1: Schiffsgläubigern, denen das Schiff nicht schon durch Verbodmung verpfändet ist, steht ein gesetzliches Pfandrecht an Schiff und Zubehör zu. Ob der Reeder zugleich persönlich haftet (§ 762, insbesondere bei Forderungen der Besatzung) oder das Schiff einer Reederei gehört (§ 763), ändert daran nichts (`pfandrecht_unabhaengig`).
     @key 10001702/p755/abs1, 10001702/p762/abs1, 10001702/p762/abs2, 10001702/p763/t1 -/
-def pfandrechtSchiff (schiffsglaeubiger durchVerbodmungVerpfaendet : Wertung) :
+def pfandrechtSchiff (schiffsglaeubiger durchVerbodmungVerpfaendet : Wertung) (_reederHaftetAuchPersoenlich _schiffGehoertReederei : Bool) :
     Schiffspfandrecht :=
   match schiffsglaeubiger with
   | .nein => .keines
@@ -186,13 +185,13 @@ def pfandrechtSchiff (schiffsglaeubiger durchVerbodmungVerpfaendet : Wertung) :
     | .nein => .gesetzlich
     | .offen => .offen
 
-/-- § 755 Abs 2: Das Pfandrecht ist gegen jeden dritten Besitzer des Schiffes verfolgbar.
+/-- § 755 Abs 2 mit § 759 Abs 1: Das Pfandrecht ist gegen jeden dritten Besitzer des Schiffes verfolgbar; für das Pfandrecht des Bodmereigläubigers (Altfälle) gelten dieselben Vorschriften.
     @key 10001702/p755/abs2 -/
 def verfolgbarGegenDritten (p : Schiffspfandrecht) : Wertung :=
   match p with
-  | .gesetzlich => .ja
+  | .gesetzlich | .ausVerbodmung => .ja
   | .keines => .nein
-  | _ => .offen
+  | .offen => .offen
 
 /-! ## §§ 756 bis 758: Fracht und Reise -/
 
@@ -290,10 +289,14 @@ theorem nummer_beispiele :
     gesicherterLieferungsbetragCent 1000 600 = 600 ∧ gesicherterLieferungsbetragCent 500 600 = 500 := by decide
 
 theorem schiffsglaeubiger_pfandrecht_beispiele :
-    pfandrechtSchiff .ja .nein = .gesetzlich ∧ pfandrechtSchiff .ja .ja = .ausVerbodmung ∧
-    pfandrechtSchiff .nein .nein = .keines ∧ pfandrechtSchiff .offen .nein = .offen ∧
-    pfandrechtSchiff .ja .offen = .offen ∧ verfolgbarGegenDritten .gesetzlich = .ja ∧
-    verfolgbarGegenDritten .keines = .nein ∧ verfolgbarGegenDritten .ausVerbodmung = .offen := by decide
+    pfandrechtSchiff .ja .nein false false = .gesetzlich ∧ pfandrechtSchiff .ja .ja false false = .ausVerbodmung ∧
+    pfandrechtSchiff .nein .nein false false = .keines ∧ pfandrechtSchiff .offen .nein false false = .offen ∧
+    pfandrechtSchiff .ja .offen false false = .offen ∧ verfolgbarGegenDritten .gesetzlich = .ja ∧
+    verfolgbarGegenDritten .ausVerbodmung = .ja ∧ verfolgbarGegenDritten .keines = .nein ∧
+    verfolgbarGegenDritten .offen = .offen := by decide
+
+/-- **Befund (§§ 762, 763):** Persönliche Haftung des Reeders und Eigentum einer Reederei ändern das Pfandrecht nicht. -/
+theorem pfandrecht_unabhaengig (s v : Wertung) (p r : Bool) : pfandrechtSchiff s v p r = pfandrechtSchiff s v false false := rfl
 
 /-- **Befund (§ 754):** Jede Ziffer trägt ihre Nummer, und jedes Merkmal einer Ziffer ist nötig. -/
 theorem nummern_und_merkmale :

@@ -174,3 +174,29 @@ RIS-Schreibfehler (nur genannt): § 749 Abs 1 ‚je ein Viertel enthält‘ (woh
 16. K4 Parametername § 775 Abs 2 verkehrt.
 17. K4 Befunde ohne Aussage, interne Wörter.
 18. K4 Art 8 ‚dieselben Umstände‘ zu glatt.
+
+## Erledigung
+
+Alle 18 Befunde am Normtext geprüft (RIS am 24. 12. 2026: Übereinkommen Art 3, 6 bis 9; BGBl. I Nr. 120/2005 Art. XXX; Verordnung 1940 Art 22 §§ 21, 29). Alle tragen.
+
+1. `rangReise` prüft `abloest` zuerst; Test `beispiel_abloesung_nach_ende`.
+2. `haftungNeueReiseCent`: `offen` wie `nein` (Forderung).
+3. `Regime` an `festsetzungZulaessig`, `imLohnEnthalten`, `vertragsaenderung747` (mit Verheimlichung) und `anwendbar749`/`verteile749`; bei offenem Recht offen. `grundlageBetrag`, `stufe`, `herabsetzung748`, `lebensretter`, `mussLohnEntrichten` bleiben: Art 6, 8, 9 geben dort dasselbe.
+4. Art. XXX Abs 2 im Wortlaut (Kopf und Fehlerseite, als ‚…‘, weil im RIS kein Dokument), eine Lesart wie beim Verfrachterpfandrecht (auch Verweise im UGB); für § 696 enthält das Änderungsgesetz keine entsprechende Bestimmung. Die Umschreibung im Modul zum Verfrachterpfandrecht (‚entsprechenden neuen Bestimmungen‘, ausdrücklich ‚sinngemäß‘) ist nicht angefasst.
+5. `verfolgbarGegenDritten .ausVerbodmung = .ja`.
+6. Neuer Fall `Veraeusserung.rechtsgeschaeftlich`: Pfandrecht bleibt, Aufgebot für den Erwerber.
+7. Fehlerseite bleibt, neu geschrieben: Titel und `kurz` nennen, was gilt (§ 761 für Schiff und Fracht) und was fehlt (Klage-Regel und gutgläubiger Erwerber für die Güter).
+8. Vorbehalt im Kopf der Rangordnung und bei `verteile`; keine Eingabe ‚angemeldet‘, weil der Nachrang an einen Widerspruch wegen mangelnder Deckung anknüpft und die Verteilung umgebaut werden müsste. Stand: `stand/SchiffsrechteV-10011241.json`.
+9. `verteile` gibt `Verteilungsergebnis` (`verteilt`, `lesartOffen`, `angabeOffen`, `keineFassung`, `unzulaessig`).
+10. `reederHaftungFracht` mit Reise der Fracht und deren Dienst- und Heuerverträgen; filtert mit `frachtpfandrecht`. `reederHaftung` bleibt für Kaufgeld und Vergütung.
+11. Zweite Lesart als `Abs3Lesart`, neues Pflichtfeld `Forderung.vertragBisReise`.
+12. § 749 Abs 5 wirkt auf `verteile749`; `anwendbar777Abs2`, `pfandrecht751` (jetzt `sicherungsrechte751`), `wortlaut_paare` und der doppelte Notfalltyp entfernt; § 777 Abs 2 als `@nicht-modelliert`. `paarweiseVor` und `vorNachWortlaut` bleiben als Gegenbeispiele zu den Lesarten.
+13. Tests `beispiel_abloesung_nach_ende`, `beispiel_heuer_gegen_andere`, `reeder_fracht_beispiele` (§ 758 mit der Haftung).
+14. Zwei Eingaben an `pfandrechtSchiff` mit Satz `pfandrecht_unabhaengig`.
+15. bis 18. Kopf zu § 744 Abs 3, Parameter `demReederVomSchaedigerZuZahlen`, Befunde in Alltagssprache ohne Paketnummern, Vergleich mit Art 8 berichtigt.
+
+Zu den Schnittstellen: Höchstbetrag und Regime aus §§ 740 bis 743 sind verbunden; `HavereiSicherheitDispache` (§§ 725, 731) nicht (bräuchte Zustellungs- und Fristangaben je Pfandrecht).
+
+**Offen:** Die Verordnung von 1940 ist nicht gerechnet. Kein Gate, kein Vollbau, keine Linkprüfung der gebauten Webseite.
+
+**Mutation** (`-j 1`, sieben Module): 454 gültige Mutanten, 403 getötet, 51 überlebt. Überlebende: vertauschte Argumente von `Wertung.und`/`oder`; Rang-Konstanten in Gruppen ohne Vergleichspartner (Nummer 1, Nummer 10 nach § 770, Fracht); `<` zu `≤` nach abgefangener Gleichheit; unerreichbare Zweige (`[]` in `verteile`, `headD` in `reederHaftungFracht`, gleiche Äste in `anDerFrachtBerechtigt`). Nicht gleichwertig, aber ohne Rechtsfolge: `paarweiseVor` und `vorNachWortlaut` sind nur noch durch die Existenzsätze `paarweise_nicht_transitiv` und `wortlaut_kreis` gebunden.

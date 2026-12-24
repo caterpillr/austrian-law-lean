@@ -5,7 +5,9 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 766 (`NOR12022303`), § 767 (`NOR12022304`), § 768 (`NOR12022305`), § 769 (`NOR12022306`), § 770 (`NOR12022307`), § 776 (`NOR12022313`).
 
-Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘. §§ 768 bis 770 stehen laut RIS in dieser Fassung seit 15. April 1981 (zuletzt geändert durch BGBl. Nr. 174/1981; frühere Fassungen nicht gespeichert, der Text der Novelle nicht gelesen): Vor diesem Tag gibt die Verteilung keine Antwort. §§ 766, 767 und 776 sind seit 1. März 1939 gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
+Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘. §§ 768 bis 770 stehen laut RIS in dieser Fassung seit 15. April 1981 (zuletzt geändert durch BGBl. Nr. 174/1981; frühere Fassungen nicht gespeichert, der Text der Novelle nicht gelesen): Vor diesem Tag gibt die Verteilung keine Antwort. §§ 766, 767 und 776 sind seit 1. März 1939 gespeichert. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
+
+**Eingetragene Schiffe (Vorbehalt, nicht gerechnet):** Die Zwangsversteigerung eingetragener Schiffe regelt die Verordnung dRGBl. I S 1609/1940 (Art 22, im RIS in Geltung, Gesetzesnummer `10011241`). Nach § 21 Abs 2 (`NOR12144905`) werden Schiffsgläubiger, deren Rechte nicht aus dem Schiffsregister ersichtlich sind, aufgefordert, diese spätestens im Versteigerungstermin anzumelden, sonst werden sie bei Widerspruch wegen mangelnder Deckung nicht berücksichtigt und den übrigen Rechten nachgesetzt; nach § 29 Abs 1 (`NOR12144913`) kommen zuerst die Kosten der gerichtlichen Bewachung und Verwahrung, dann die rechtzeitig angemeldeten Schiffsgläubigerrechte und die Schiffshypotheken in der Reihenfolge des Gesetzes. `verteile` unterstellt, dass alle Forderungen rechtzeitig angemeldet sind.
 
 Dieselbe Rangordnung gilt für die Fracht (§ 771 Abs 2) und steckt in der Haftung des Reeders (§§ 771 bis 775, Modul zu Erlöschen und Ersatz).
 
@@ -45,7 +47,7 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung zwischen Wortlaut und Rechtsprechung geführt):
 * **Nummer 10.** § 767 Abs 1 nennt nur die Nummern 2 bis 9; § 768 Z 2 reiht Nummer 10 innerhalb derselben Reise; § 770 setzt sie ‚allen übrigen‘ nach, ‚soweit sie nicht unter § 768 Nr. 2 fallen‘. Liest man § 770 für jede andere Reise, entsteht ein Kreis (`wortlaut_kreis`). Das Modell führt zwei Lesarten (`Nr10Lesart`: nur die letzte Reise fällt unter § 768 Nr. 2, oder jede Reise), und ohne gewählte Lesart antwortet es nur, wenn beide dasselbe ergeben.
-* **§ 767 Abs 3** gibt der Heuer früherer Reisen ‚dasselbe Vorzugsrecht‘ wie der späteren. Paarweise verglichen ist diese Ordnung nicht transitiv (`paarweise_nicht_transitiv`); das Modell nimmt als Rang der Forderung die späteste Reise, für die die Besatzung unter demselben Vertrag eine Forderung hat (`rangReise`).
+* **§ 767 Abs 3** gibt der Heuer früherer Reisen ‚dasselbe Vorzugsrecht‘ wie wegen der späteren Reise. Ob dafür eine Forderung der späteren Reise noch offen sein muss oder genügt, dass der Vertrag sie umfasst (die spätere Heuer also auch bezahlt sein kann), sagt der Text nicht: zwei Lesarten (`Abs3Lesart`). Paarweise verglichen ist die Ordnung außerdem nicht transitiv (`paarweise_nicht_transitiv`); das Modell reiht die Forderung nach der spätesten Reise (`rangReise`).
 * **§ 769 Abs 3** sagt ‚gleichzeitig‘, nennt aber keinen Zeitpunkt; hängt das Ergebnis davon ab, ob der früheste oder späteste gilt, gibt es keines.
 * **§ 769 Abs 4:** Die Ablösung erbt Rang und Reise der früheren Forderung und zählt in Ziffer 4.
 * **Rundung:** Gleichberechtigte werden im Verhältnis abgerundet; der Rest bleibt unverteilt.
@@ -54,13 +56,13 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 
 ## Befunde
 
-* **Ziffern, Ablösung, Grenzen (`ziffern_und_abloesung`, `rang_zulaessig_grenzen`, `wortlaut_paare`).**
-* **Verteilung (`summe_zahlungen_le_erloes`, `anteil_le_betrag`, `vorrang`):** Nie mehr als der Erlös oder die Forderung; vorgehende voll, bevor nachgehende etwas erhalten.
-* **Ordnung (`rang_vor_trans`, `vor_oder_gleich`, `nummer1_vor`, `spaetere_reise_vor`).**
-* **Zahlen (`beispiel_zwei_reisen`):** Zwei Reisen, vier Forderungen, 1 000 Euro: Ladungsschaden 500, Havereibeitrag 400, Heuer der ersten Reise 100, Bergungskosten 0. Mit einer Heuerforderung der zweiten Reise aus demselben Vertrag rückt die alte Heuer nach vorn (`beispiel_selber_vertrag`).
-* **Weitere (`beispiel_gleichrang`, `beispiel_ziffer_vier`, `beispiel_notfall`, `beispiel_abloesung_und_bodmerei`, `beispiel_nach_ende`, `beispiel_sozialversicherung`, `beispiel_rang_grenzen`, `andere_nur_bei_voller_befriedigung`).**
+* **Niemand bekommt mehr als seine Forderung, und alle zusammen nicht mehr als den Erlös (`summe_zahlungen_le_erloes`, `anteil_le_betrag`); wer vorgeht, wird voll bedient, bevor der Nachgehende etwas erhält (`vorrang`).**
+* **Die Kosten der Bewachung zuerst (`nummer1_vor`), dann die neueste Reise (`spaetere_reise_vor`):** Zwei Reisen, vier Forderungen, 1 000 Euro: Ladungsschaden 500, Havereibeitrag 400, Heuer der ersten Reise 100, Bergungskosten 0 (`beispiel_zwei_reisen`).
+* **Die alte Heuer kann nach vorn rücken (`beispiel_selber_vertrag`, `beispiel_abs3_lesarten`):** Fällt sie unter denselben Vertrag wie eine spätere Reise, zählt sie wie diese; ob dafür noch etwas aus der späteren Reise offen sein muss, ist umstritten lesbar.
+* **Ablösungskredite stehen dort, wo die alte Forderung stand (`beispiel_abloesung_und_bodmerei`, `ziffern_und_abloesung`).**
+* **Wenn der Text zwei Antworten zulässt, sagt das Ergebnis das auch (`beispiel_sozialversicherung`, `beispiel_notfall`).**
 
-**Annahmen:** Reisen sind fortlaufend gezählt, die letzte Reise ist Eingabe; die Forderungen der Liste sind Schiffsgläubigerforderungen. Nummer 1 setzt den Verkauf im Weg der Zwangsvollstreckung voraus (Modul zu den Forderungen).
+**Annahmen:** Reisen sind fortlaufend gezählt, die letzte Reise ist Eingabe; die Forderungen der Liste sind Schiffsgläubigerforderungen. Nummer 1 setzt den Verkauf im Weg der Zwangsvollstreckung voraus (`SchiffsglaeubigerForderungen`).
 
 ## Nicht modelliert
 
@@ -69,7 +71,7 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 766 bis 770, 776 UGB (Rang der Schiffsgläubiger: Bewachungskosten, Reisen, Ordnung innerhalb der Reise, Gleichrang, Sozialversicherungsbeiträge, Vorrang vor anderen; Verteilung in Cent) | `summe_zahlungen_le_erloes`, `vorrang`, `beispiel_zwei_reisen`, `paarweise_nicht_transitiv`, `wortlaut_kreis`
+-- Modultabelle: §§ 766 bis 770, 776 UGB (Rang der Schiffsgläubiger: Bewachungskosten, Reisen, Ordnung innerhalb der Reise, Gleichrang, Sozialversicherungsbeiträge, Vorrang vor anderen; Verteilung in Cent) | `summe_zahlungen_le_erloes`, `vorrang`, `beispiel_zwei_reisen`, `beispiel_abs3_lesarten`, `paarweise_nicht_transitiv`, `wortlaut_kreis`
 
 namespace AustrianLawLean.UGB.SchiffsglaeubigerRang
 
@@ -431,6 +433,8 @@ structure Forderung where
   nachBeendigungLetzterReise : Bool
   /-- Dienst- oder Heuervertrag, unter den die Forderung fällt (§ 767 Abs 3). -/
   dienstvertrag : Option Nat
+  /-- Die letzte Reise, die dieser Vertrag umfasst (auch wenn daraus nichts mehr offen ist); die eigene Reise, wenn keine spätere. -/
+  vertragBisReise : Nat
   /-- Der Notfall, aus dessen Anlass der Schiffer das Geschäft geschlossen hat (§ 769 Abs 3). -/
   notfall : Option Nat
   /-- Die erste der Reisen, die die Bodmereireise umfasst (§ 767 Abs 4). -/
@@ -447,27 +451,38 @@ inductive Nr10Lesart where
   | jedeReise
   deriving DecidableEq, Repr
 
+/-- Wie § 767 Abs 3 (‚dasselbe Vorzugsrecht ... wegen der eine spätere Reise betreffenden Forderungen‘) gelesen wird. -/
+inductive Abs3Lesart where
+  /-- Die spätere Reise zählt nur, wenn aus ihr eine Forderung derselben Besatzung offen ist. -/
+  | nurMitOffenerForderung
+  /-- Es genügt, dass der Vertrag die spätere Reise umfasst, auch wenn ihre Heuer schon bezahlt ist. -/
+  | jedeSpaetereReise
+  deriving DecidableEq, Repr
+
 /-- Welchen gemeinsamen Zeitpunkt die Forderungen aus demselben Notfall haben (§ 769 Abs 3 sagt nur ‚gleichzeitig‘). -/
 inductive NotfallZeit where
   | fruehestes
   | spaetestes
   deriving DecidableEq, Repr
 
-/-- § 767 Abs 1, 3 und 4: Die Reise, auf die die Forderung für den Rang zählt. Nach Beendigung der letzten Reise entstandene Forderungen zählen zur letzten; eine Ablösung erbt die Reise der früheren; eine Bodmerei über mehrere Reisen zählt zur ersten; die Besatzung nimmt für frühere Reisen unter demselben Vertrag den Rang der spätesten Reise, für die sie Forderungen der Nummer 3 hat.
+/-- § 767 Abs 1, 3 und 4 mit § 769 Abs 4: Die Reise, auf die die Forderung für den Rang zählt. Eine Ablösung erbt die Reise der früheren Forderung, auch wenn sie erst nach Ende der letzten Reise aufgenommen wurde; sonst zählen nach Ende der letzten Reise entstandene Forderungen zur letzten; eine Bodmerei über mehrere Reisen zählt zur ersten; die Besatzung nimmt für frühere Reisen unter demselben Vertrag den Rang der spätesten Reise, für die sie Forderungen der Nummer 3 hat (nach der anderen Lesart genügt, dass der Vertrag sie umfasst).
     @key 10001702/p767/abs1, 10001702/p767/abs3, 10001702/p767/abs4 -/
-def rangReise (letzteReise : Nat) (alle : List Forderung) (f : Forderung) : Nat :=
-  if f.nachBeendigungLetzterReise then letzteReise
-  else
-    match f.abloest with
-    | some (r, _) => r
-    | none =>
-      if f.nummer = 6 then f.bodmereiErsteReise.getD f.reise
-      else if f.nummer = 3 then
-        match f.dienstvertrag with
-        | some v => (alle.filter fun g => decide (g.nummer = 3 ∧ g.dienstvertrag = some v)).foldl
+def rangReise (a : Abs3Lesart) (letzteReise : Nat) (alle : List Forderung) (f : Forderung) : Nat :=
+  match f.abloest with
+  | some (r, _) => r
+  | none =>
+    if f.nachBeendigungLetzterReise then letzteReise
+    else if f.nummer = 6 then f.bodmereiErsteReise.getD f.reise
+    else if f.nummer = 3 then
+      match f.dienstvertrag with
+      | some v =>
+        let offen := (alle.filter fun g => decide (g.nummer = 3 ∧ g.dienstvertrag = some v)).foldl
           (fun m g => max m (if g.nachBeendigungLetzterReise then letzteReise else g.reise)) f.reise
-        | none => f.reise
-      else f.reise
+        match a with
+        | .nurMitOffenerForderung => offen
+        | .jedeSpaetereReise => max offen f.vertragBisReise
+      | none => f.reise
+    else f.reise
 
 /-- § 769 Abs 3 und 4: Der Zeitpunkt, der für den Rang zählt. Eine Ablösung erbt den Zeitpunkt der früheren Forderung; Geschäfte aus demselben Notfall gelten als gleichzeitig.
     @key 10001702/p769/abs3, 10001702/p769/abs4 -/
@@ -503,43 +518,64 @@ def spaetesteZeit (alle : List Forderung) : Nat :=
 
 /-- §§ 766 bis 770: Der Rang einer Forderung. Nummer 1 steht allen voran (§ 766); die anderen reihen sich nach der Reise (letzte zuerst), dann nach § 768, innerhalb der Ziffer 4 die später entstandene vor der früheren (§ 769 Abs 1 und 2); Beiträge zur Sozialversicherung außerhalb des § 768 Nr. 2 stehen nach § 770 zuletzt.
     @key 10001702/p766/t1, 10001702/p767/abs2, 10001702/p769/abs1, 10001702/p769/abs2, 10001702/p770/t1 -/
-def rang (l : Nr10Lesart) (nz : NotfallZeit) (letzteReise : Nat) (alle : List Forderung) (f : Forderung) : Rang :=
+def rang (l : Nr10Lesart) (a : Abs3Lesart) (nz : NotfallZeit) (letzteReise : Nat) (alle : List Forderung) (f : Forderung) : Rang :=
   if f.nummer = 1 then ⟨0, 0, 0, 0⟩
-  else if f.nummer = 10 ∧ l = .nurLetzteReise ∧ rangReise letzteReise alle f ≠ letzteReise then ⟨2, 0, 0, 0⟩
+  else if f.nummer = 10 ∧ l = .nurLetzteReise ∧ rangReise a letzteReise alle f ≠ letzteReise then ⟨2, 0, 0, 0⟩
   else
     let z := if f.abloest.isSome then 4 else ziffer768 f.nummer
-    ⟨1, letzteReise - rangReise letzteReise alle f, z,
+    ⟨1, letzteReise - rangReise a letzteReise alle f, z,
       if z = 4 then spaetesteZeit alle - rangZeit nz alle f else 0⟩
 
 /-- Die Forderungen als Posten der Verteilung. -/
-def posten (l : Nr10Lesart) (nz : NotfallZeit) (letzteReise : Nat) (alle : List Forderung) : List Posten :=
-  alle.map fun f => ⟨rang l nz letzteReise alle f, f.betragCent⟩
+def posten (l : Nr10Lesart) (a : Abs3Lesart) (nz : NotfallZeit) (letzteReise : Nat) (alle : List Forderung) : List Posten :=
+  alle.map fun f => ⟨rang l a nz letzteReise alle f, f.betragCent⟩
 
 /-- Verteilung eines Erlöses in einer Lesart: je Forderung der Betrag, den sie erhält, in der Reihenfolge der Eingabe. -/
-def verteileIn (l : Nr10Lesart) (nz : NotfallZeit) (letzteReise erloesCent : Nat) (alle : List Forderung) : List Nat :=
-  let ps := posten l nz letzteReise alle
+def verteileIn (l : Nr10Lesart) (a : Abs3Lesart) (nz : NotfallZeit) (letzteReise erloesCent : Nat) (alle : List Forderung) : List Nat :=
+  let ps := posten l a nz letzteReise alle
   ps.map (anteil erloesCent ps)
 
 /-- Die Eingabe ist zulässig: Nummern 1 bis 10 und keine Reise nach der letzten. -/
 def zulaessig (letzteReise : Nat) (alle : List Forderung) : Bool :=
   alle.all fun f => decide (1 ≤ f.nummer ∧ f.nummer ≤ 10 ∧ f.reise ≤ letzteReise ∧ (f.abloest.map (·.1)).getD 0 ≤ letzteReise ∧
-    f.bodmereiErsteReise.getD 0 ≤ letzteReise)
+    f.bodmereiErsteReise.getD 0 ≤ letzteReise ∧ f.vertragBisReise ≤ letzteReise)
 
 /-- Der erste Tag, an dem die §§ 768 bis 770 in der gelesenen Fassung stehen. -/
 def fassungAb : AustrianLawLean.Grundlagen.Datum := ⟨1981, 4, 15⟩
 
-/-- §§ 766 bis 770 und § 771 Abs 2: Die Verteilung eines Erlöses (Schiff oder Fracht) unter die Schiffsgläubiger. Ist eine Lesart offen, gibt es nur dann ein Ergebnis, wenn alle Lesarten dasselbe ergeben. Vor dem 15. April 1981 und bei unzulässiger Eingabe gibt es keines.
+/-- Ergebnis einer Verteilung nach der Rangordnung. -/
+inductive Verteilungsergebnis where
+  /-- Je Forderung der Betrag, in der Reihenfolge der Eingabe. -/
+  | verteilt (betraege : List Nat)
+  /-- Die Lesarten (Nummer 10, § 767 Abs 3, Zeitpunkt des Notfalls) ergeben Verschiedenes. -/
+  | lesartOffen
+  /-- Eine Tatsache fehlt, von der das Ergebnis abhängt. -/
+  | angabeOffen
+  /-- Vor dem 15. April 1981 liegt keine gelesene Fassung vor. -/
+  | keineFassung
+  /-- Die Eingabe ist unmöglich (Nummer außerhalb 1 bis 10, Reise nach der letzten). -/
+  | unzulaessig
+  deriving DecidableEq, Repr
+
+/-- Die Beträge, soweit verteilt wurde. -/
+def Verteilungsergebnis.betraege : Verteilungsergebnis → Option (List Nat)
+  | .verteilt b => some b
+  | _ => none
+
+/-- §§ 766 bis 770 und § 771 Abs 2: Die Verteilung eines Erlöses (Schiff oder Fracht) unter die Schiffsgläubiger. Ist eine Lesart offen, gibt es nur dann Beträge, wenn alle Lesarten dasselbe ergeben, sonst `lesartOffen`. Für eingetragene Schiffe bei Zwangsversteigerung gilt zusätzlich der Vorbehalt der Anmeldung (Kopf).
     @key 10001702/p771/abs2 -/
-def verteile (tag : AustrianLawLean.Grundlagen.Datum) (l : Option Nr10Lesart) (nz : Option NotfallZeit)
-    (letzteReise erloesCent : Nat) (alle : List Forderung) : Option (List Nat) :=
-  if AustrianLawLean.Grundlagen.Datum.lt tag fassungAb ∨ ¬ zulaessig letzteReise alle = true then none
+def verteile (tag : AustrianLawLean.Grundlagen.Datum) (l : Option Nr10Lesart) (a : Option Abs3Lesart) (nz : Option NotfallZeit)
+    (letzteReise erloesCent : Nat) (alle : List Forderung) : Verteilungsergebnis :=
+  if AustrianLawLean.Grundlagen.Datum.lt tag fassungAb then .keineFassung
+  else if ¬ zulaessig letzteReise alle = true then .unzulaessig
   else
     let ls := match l with | some x => [x] | none => [Nr10Lesart.nurLetzteReise, Nr10Lesart.jedeReise]
+    let as := match a with | some x => [x] | none => [Abs3Lesart.nurMitOffenerForderung, Abs3Lesart.jedeSpaetereReise]
     let ns := match nz with | some x => [x] | none => [NotfallZeit.fruehestes, NotfallZeit.spaetestes]
-    let ergebnisse := ls.flatMap fun x => ns.map fun y => verteileIn x y letzteReise erloesCent alle
+    let ergebnisse := ls.flatMap fun x => as.flatMap fun y => ns.map fun z => verteileIn x y z letzteReise erloesCent alle
     match ergebnisse with
-    | [] => none
-    | r :: rs => if rs.all (fun s => decide (s = r)) then some r else none
+    | [] => .lesartOffen
+    | r :: rs => if rs.all (fun s => decide (s = r)) then .verteilt r else .lesartOffen
 
 /-- § 776: Was für andere Pfandgläubiger und sonstige Gläubiger bleibt, nachdem die Schiffsgläubiger den Vorzug hatten.
     @key 10001702/p776/t1 -/
@@ -549,24 +585,24 @@ def fuerAndereGlaeubiger (erloesCent : Nat) (schiffsglaeubiger : List Posten) : 
 /-! ## Sätze zur Rangordnung -/
 
 /-- **Befund (§ 766):** Die Bewachungs- und Verwahrungskosten (Nummer 1) gehen jeder anderen Forderung vor, gleich welche Lesart. -/
-theorem nummer1_vor (l : Nr10Lesart) (nz : NotfallZeit) (n : Nat) (alle : List Forderung) (a b : Forderung)
-    (ha : a.nummer = 1) (hb : b.nummer ≠ 1) : Rang.vor (rang l nz n alle a) (rang l nz n alle b) := by
+theorem nummer1_vor (l : Nr10Lesart) (k : Abs3Lesart) (nz : NotfallZeit) (n : Nat) (alle : List Forderung) (a b : Forderung)
+    (ha : a.nummer = 1) (hb : b.nummer ≠ 1) : Rang.vor (rang l k nz n alle a) (rang l k nz n alle b) := by
   unfold rang
   rw [ite_eq_left ha, ite_eq_right hb]
   split <;> simp [Rang.vor]
 
 /-- **Befund (§ 767 Abs 1 und 2):** Unter den Nummern 2 bis 9 geht die Forderung der späteren Reise vor. -/
-theorem spaetere_reise_vor (l : Nr10Lesart) (nz : NotfallZeit) (n : Nat) (alle : List Forderung) (a b : Forderung)
+theorem spaetere_reise_vor (l : Nr10Lesart) (k : Abs3Lesart) (nz : NotfallZeit) (n : Nat) (alle : List Forderung) (a b : Forderung)
     (ha : 2 ≤ a.nummer ∧ a.nummer ≤ 9) (hb : 2 ≤ b.nummer ∧ b.nummer ≤ 9)
-    (h : rangReise n alle b < rangReise n alle a) (hn : rangReise n alle a ≤ n) :
-    Rang.vor (rang l nz n alle a) (rang l nz n alle b) := by
+    (h : rangReise k n alle b < rangReise k n alle a) (hn : rangReise k n alle a ≤ n) :
+    Rang.vor (rang l k nz n alle a) (rang l k nz n alle b) := by
   have ha1 : a.nummer ≠ 1 := by omega
   have hb1 : b.nummer ≠ 1 := by omega
-  have ha10 : ¬ (a.nummer = 10 ∧ l = .nurLetzteReise ∧ rangReise n alle a ≠ n) := by omega
-  have hb10 : ¬ (b.nummer = 10 ∧ l = .nurLetzteReise ∧ rangReise n alle b ≠ n) := by omega
+  have ha10 : ¬ (a.nummer = 10 ∧ l = .nurLetzteReise ∧ rangReise k n alle a ≠ n) := by omega
+  have hb10 : ¬ (b.nummer = 10 ∧ l = .nurLetzteReise ∧ rangReise k n alle b ≠ n) := by omega
   unfold rang
   rw [ite_eq_right ha1, ite_eq_right hb1, ite_eq_right ha10, ite_eq_right hb10]
-  exact Or.inr ⟨rfl, Or.inl (show n - rangReise n alle a < n - rangReise n alle b by omega)⟩
+  exact Or.inr ⟨rfl, Or.inl (show n - rangReise k n alle a < n - rangReise k n alle b by omega)⟩
 
 /-- **Befund (§ 776):** Bleibt für andere Gläubiger etwas, so haben alle Schiffsgläubiger ihren vollen Betrag erhalten. -/
 theorem andere_nur_bei_voller_befriedigung (e : Nat) (l : List Posten) (h : 0 < fuerAndereGlaeubiger e l) (x : Posten)
@@ -590,7 +626,7 @@ theorem andere_nur_bei_voller_befriedigung (e : Nat) (l : List Posten) (h : 0 < 
 /-- Eine Forderung ohne besondere Angaben (Hilfe für Beispiele). -/
 def beispielForderung (nummer betrag reise zeit : Nat) : Forderung :=
   { nummer := nummer, betragCent := betrag, reise := reise, entstanden := zeit, nachBeendigungLetzterReise := false,
-    dienstvertrag := none, notfall := none, bodmereiErsteReise := none, abloest := none }
+    dienstvertrag := none, vertragBisReise := reise, notfall := none, bodmereiErsteReise := none, abloest := none }
 
 /-- Zwei Reisen: Heuer und Bergungskosten der ersten Reise, Havereibeitrag und Ladungsschaden der zweiten (letzten). -/
 def beispielZweiReisen : List Forderung :=
@@ -600,61 +636,80 @@ def beispielZweiReisen : List Forderung :=
 /-- **Befund (§§ 767, 768):** Von 1 000 Euro erhält zuerst der Ladungsschaden der letzten Reise 500 Euro, dann der Havereibeitrag
     400 Euro, dann von der Heuer der ersten Reise 100 Euro und die Bergungskosten der ersten Reise nichts. -/
 theorem beispiel_zwei_reisen :
-    verteile ⟨2026, 1, 1⟩ none none 2 100000 beispielZweiReisen = some [10000, 0, 40000, 50000] := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 2 100000 beispielZweiReisen = .verteilt [10000, 0, 40000, 50000] := by decide +kernel
 
 /-- **Befund (§ 767 Abs 3):** Hat die Besatzung unter demselben Vertrag auch eine Forderung der zweiten Reise, nimmt ihre Heuer der ersten Reise deren Rang: Sie geht dann den Havereibeiträgen und dem Ladungsschaden vor. -/
 theorem beispiel_selber_vertrag :
-    verteile ⟨2026, 1, 1⟩ none none 2 60000 (beispielZweiReisen ++ [{ beispielForderung 3 10000 2 12 with dienstvertrag := some 1 }]) =
-      some [30000, 0, 0, 20000, 10000] := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 2 60000 (beispielZweiReisen ++ [{ beispielForderung 3 10000 2 12 with dienstvertrag := some 1 }]) =
+      .verteilt [30000, 0, 0, 20000, 10000] := by decide +kernel
 
 /-- **Befund (§ 769 Abs 1):** Gleichberechtigte werden im Verhältnis bedient; der Rest von 1 Cent bleibt unverteilt. -/
 theorem beispiel_gleichrang :
-    verteile ⟨2026, 1, 1⟩ none none 1 20000 [beispielForderung 7 30000 1 1, beispielForderung 7 10000 1 2] = some [15000, 5000] ∧
-    verteile ⟨2026, 1, 1⟩ none none 1 100 [beispielForderung 7 100 1 1, beispielForderung 7 100 1 2, beispielForderung 7 100 1 3] =
-      some [33, 33, 33] := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 1 20000 [beispielForderung 7 30000 1 1, beispielForderung 7 10000 1 2] = .verteilt [15000, 5000] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 1 100 [beispielForderung 7 100 1 1, beispielForderung 7 100 1 2, beispielForderung 7 100 1 3] =
+      .verteilt [33, 33, 33] := by decide +kernel
 
 /-- **Befund (§ 769 Abs 2):** In Ziffer 4 geht die später entstandene Forderung vor, die gleichzeitig entstandenen sind gleichberechtigt. -/
 theorem beispiel_ziffer_vier :
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 10000 1 1, beispielForderung 5 10000 1 2] = some [0, 10000] ∧
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 10000 1 2, beispielForderung 5 10000 1 2] = some [5000, 5000] := by
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 10000 1 1, beispielForderung 5 10000 1 2] = .verteilt [0, 10000] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 10000 1 2, beispielForderung 5 10000 1 2] = .verteilt [5000, 5000] := by
   decide +kernel
 
 /-- **Befund (§ 769 Abs 3):** Geschäfte aus demselben Notfall gelten als gleichzeitig; hängt das Ergebnis davon ab, mit welchem
     Zeitpunkt, gibt es keine Antwort. -/
 theorem beispiel_notfall :
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [{ beispielForderung 6 10000 1 1 with notfall := some 1 },
-      { beispielForderung 6 10000 1 3 with notfall := some 1 }] = some [5000, 5000] ∧
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [{ beispielForderung 6 10000 1 1 with notfall := some 1 },
-      { beispielForderung 6 10000 1 3 with notfall := some 1 }, beispielForderung 4 10000 1 2] = none := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [{ beispielForderung 6 10000 1 1 with notfall := some 1 },
+      { beispielForderung 6 10000 1 3 with notfall := some 1 }] = .verteilt [5000, 5000] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [{ beispielForderung 6 10000 1 1 with notfall := some 1 },
+      { beispielForderung 6 10000 1 3 with notfall := some 1 }, beispielForderung 4 10000 1 2] = .lesartOffen := by decide +kernel
 
 /-- **Befund (§ 769 Abs 4, § 767 Abs 4):** Ein Kredit zur Berichtigung einer früheren Forderung steht in deren Rang; eine Bodmerei über zwei Reisen steht hinter den Forderungen der zweiten. -/
 theorem beispiel_abloesung_und_bodmerei :
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [{ beispielForderung 6 10000 1 9 with abloest := some (1, 1) },
-      beispielForderung 4 10000 1 5] = some [0, 10000] ∧
-    verteile ⟨2026, 1, 1⟩ none none 2 10000 [{ beispielForderung 6 10000 2 9 with bodmereiErsteReise := some 1 },
-      beispielForderung 4 10000 2 5] = some [0, 10000] := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [{ beispielForderung 6 10000 1 9 with abloest := some (1, 1) },
+      beispielForderung 4 10000 1 5] = .verteilt [0, 10000] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 2 10000 [{ beispielForderung 6 10000 2 9 with bodmereiErsteReise := some 1 },
+      beispielForderung 4 10000 2 5] = .verteilt [0, 10000] := by decide +kernel
+
+/-- **Befund (§ 767 Abs 3):** Ist aus der späteren Reise nichts mehr offen, sind zwei Lesarten möglich: Die alte Heuer steht dann hinter oder vor den Forderungen der späteren Reise, und ohne gewählte Lesart gibt es keine Beträge. -/
+theorem beispiel_abs3_lesarten :
+    let alle := [{ beispielForderung 3 10000 1 1 with dienstvertrag := some 1, vertragBisReise := 2 }, beispielForderung 4 10000 2 5]
+    verteile ⟨2026, 1, 1⟩ none (some .nurMitOffenerForderung) none 2 10000 alle = .verteilt [0, 10000] ∧
+    verteile ⟨2026, 1, 1⟩ none (some .jedeSpaetereReise) none 2 10000 alle = .verteilt [10000, 0] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 2 10000 alle = .lesartOffen := by decide +kernel
+
+/-- **Befund (§ 767 Abs 2 und 3, § 768):** Die Heuer der ersten Reise aus demselben Vertrag rückt mit der der zweiten nach vorn und geht den Bergungskosten der ersten Reise und dem Ladungsschaden der zweiten vor; die Bergungskosten der ersten Reise bleiben zuletzt. -/
+theorem beispiel_heuer_gegen_andere :
+    verteile ⟨2026, 1, 1⟩ none none none 2 25000 [{ beispielForderung 3 10000 1 1 with dienstvertrag := some 1, vertragBisReise := 2 },
+      beispielForderung 4 10000 1 2, beispielForderung 7 10000 2 3, { beispielForderung 3 5000 2 4 with dienstvertrag := some 1 }] =
+      .verteilt [10000, 0, 10000, 5000] := by decide +kernel
+
+/-- **Befund (§ 769 Abs 4):** Ein nach Ende der letzten Reise aufgenommener Kredit zur Berichtigung einer Forderung der ersten Reise steht in deren Reise, hinter den Forderungen der zweiten. -/
+theorem beispiel_abloesung_nach_ende :
+    verteile ⟨2026, 1, 1⟩ none none none 2 10000 [{ beispielForderung 6 10000 2 9 with abloest := some (1, 1), nachBeendigungLetzterReise := true },
+      beispielForderung 8 10000 2 5] = .verteilt [0, 10000] := by decide +kernel
 
 /-- **Befund (§ 767 Abs 1):** Eine nach Beendigung der letzten Reise entstandene Forderung zählt zur letzten Reise. -/
 theorem beispiel_nach_ende :
-    verteile ⟨2026, 1, 1⟩ none none 2 10000 [{ beispielForderung 4 10000 1 9 with nachBeendigungLetzterReise := true },
-      beispielForderung 3 10000 1 1] = some [10000, 0] := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 2 10000 [{ beispielForderung 4 10000 1 9 with nachBeendigungLetzterReise := true },
+      beispielForderung 3 10000 1 1] = .verteilt [10000, 0] := by decide +kernel
 
 /-- **Befund (§ 770 gegen § 768 Z 2):** Der Beitrag einer früheren Reise steht in der einen Lesart allen nach und in der anderen in der Reisenordnung; der Beitrag der letzten Reise steht in beiden vor dem Ladungsschaden. -/
 theorem beispiel_sozialversicherung :
-    verteileIn .nurLetzteReise .fruehestes 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] = [0, 10000] ∧
-    verteileIn .jedeReise .fruehestes 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] = [10000, 0] ∧
-    verteile ⟨2026, 1, 1⟩ none none 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] = none ∧
-    verteile ⟨2026, 1, 1⟩ (some .jedeReise) none 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] =
-      some [10000, 0] ∧
-    verteile ⟨2026, 1, 1⟩ none none 2 10000 [beispielForderung 10 10000 2 1, beispielForderung 7 10000 2 1] =
-      some [10000, 0] := by decide +kernel
+    verteileIn .nurLetzteReise .nurMitOffenerForderung .fruehestes 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] = [0, 10000] ∧
+    verteileIn .jedeReise .nurMitOffenerForderung .fruehestes 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] = [10000, 0] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] = .lesartOffen ∧
+    verteile ⟨2026, 1, 1⟩ (some .jedeReise) none none 2 10000 [beispielForderung 10 10000 1 1, beispielForderung 2 10000 1 1] =
+      .verteilt [10000, 0] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 2 10000 [beispielForderung 10 10000 2 1, beispielForderung 7 10000 2 1] =
+      .verteilt [10000, 0] := by decide +kernel
 
 /-- **Befund (Stichtage):** Vor dem 15. April 1981 und bei einer Reise nach der letzten gibt es keine Antwort. -/
 theorem beispiel_rang_grenzen :
-    verteile ⟨1981, 4, 14⟩ none none 1 10000 [beispielForderung 4 10000 1 1] = none ∧
-    verteile ⟨1981, 4, 15⟩ none none 1 10000 [beispielForderung 4 10000 1 1] = some [10000] ∧
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 4 10000 2 1] = none ∧
-    verteile ⟨2026, 1, 1⟩ none none 1 10000 [beispielForderung 11 10000 1 1] = none := by decide +kernel
+    (Verteilungsergebnis.verteilt [7]).betraege = some [7] ∧ Verteilungsergebnis.lesartOffen.betraege = none ∧
+    verteile ⟨1981, 4, 14⟩ none none none 1 10000 [beispielForderung 4 10000 1 1] = .keineFassung ∧
+    verteile ⟨1981, 4, 15⟩ none none none 1 10000 [beispielForderung 4 10000 1 1] = .verteilt [10000] ∧
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 4 10000 2 1] = .unzulaessig ∧
+    verteile ⟨2026, 1, 1⟩ none none none 1 10000 [beispielForderung 11 10000 1 1] = .unzulaessig := by decide +kernel
 
 /-! ## Warum der Wortlaut zwei Vergleiche nicht trägt -/
 
@@ -689,8 +744,8 @@ theorem wortlaut_kreis :
 theorem ziffern_und_abloesung :
     ziffer768 3 = 1 ∧ ziffer768 10 = 2 ∧ ziffer768 7 = 3 ∧ ziffer768 4 = 4 ∧ ziffer768 5 = 4 ∧ ziffer768 6 = 4 ∧
     ziffer768 8 = 5 ∧ ziffer768 9 = 5 ∧ ziffer768 2 = 6 ∧ ziffer768 1 = 7 ∧ spaetesteZeit [] = 0 ∧
-    verteile ⟨2026, 1, 1⟩ none none 1 100 [{ beispielForderung 6 100 1 2 with abloest := some (1, 1) }, beispielForderung 8 100 1 1] =
-      some [100, 0] := by decide +kernel
+    verteile ⟨2026, 1, 1⟩ none none none 1 100 [{ beispielForderung 6 100 1 2 with abloest := some (1, 1) }, beispielForderung 8 100 1 1] =
+      .verteilt [100, 0] := by decide +kernel
 
 /-- Die Zulässigkeit der Eingabe an den Grenzen: Nummern 1 bis 10, keine Reise nach der letzten. -/
 theorem rang_zulaessig_grenzen :
@@ -701,11 +756,5 @@ theorem rang_zulaessig_grenzen :
     zulaessig 2 [{ beispielForderung 6 1 2 1 with bodmereiErsteReise := some 3 }] = false ∧
     zulaessig 2 [{ beispielForderung 6 1 2 1 with abloest := some (3, 1) }] = false ∧
     zulaessig 0 [beispielForderung 5 1 0 1] = true := by decide +kernel
-
-/-- Die wörtliche Lesart des § 770 an einzelnen Paaren: Keine Forderung steht vor sich selbst, der Beitrag einer anderen Reise steht zuletzt. -/
-theorem wortlaut_paare :
-    vorNachWortlaut (beispielForderung 5 1 1 1) (beispielForderung 5 1 1 1) = false ∧
-    vorNachWortlaut (beispielForderung 10 1 2 1) (beispielForderung 5 1 1 1) = false ∧
-    vorNachWortlaut (beispielForderung 5 1 1 1) (beispielForderung 10 1 2 1) = true := by decide +kernel
 
 end AustrianLawLean.UGB.SchiffsglaeubigerRang

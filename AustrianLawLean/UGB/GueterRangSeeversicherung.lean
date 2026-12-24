@@ -7,7 +7,7 @@ import AustrianLawLean.UGB.SchiffsglaeubigerRang
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 777 (`NOR12022314`), § 778 (`NOR12022315`). Zum Verweis auf § 679: früherer § 679 (`NOR12022216`) und § 906 Abs 14.
 
-Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘ (§ 777) und Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Erster Titel (§ 778). Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘. Die Seeversicherung im Übrigen kommt in Paket 18.
+Fünftes Buch ‚Seehandel‘, Neunter Abschnitt ‚Schiffsgläubiger‘ (§ 777) und Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Erster Titel (§ 778). Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘. Die Seeversicherung im Übrigen (§§ 779 ff.) ist hier nicht modelliert.
 
 **Verweis auf die Bodmerei.** § 777 Abs 1 nennt Bodmereigelder und § 679; § 679 trat mit Ablauf des 31. Dezember 2006 außer Kraft (§ 906 Abs 14). Gesicherte Bodmereigelder werden für Sachverhalte ab 2007 nicht gerechnet. Die anderen Verweise (§§ 623, 725, 751) bestehen.
 
@@ -36,25 +36,26 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Güter (`gueter_beispiele`, `gueter_bodmerei_und_notfall`, `gueter_nie_mehr_als_erloes`):** Spätere vor früheren, Fracht zuletzt.
-* **Verweis und Versicherung (`verweis_und_versicherung_beispiele`).**
+* **Bei den Gütern geht das spätere Pfandrecht vor, die Fracht zuletzt (`gueter_beispiele`, `gueter_nie_mehr_als_erloes`):** Aus demselben Notfall stammende Geschäfte gelten als gleichzeitig (`gueter_bodmerei_und_notfall`).
+* **Versichern kann man jedes in Geld schätzbare Interesse an Schiff und Ladung (`seeversicherung_778_beispiele`);** zu anderen Interessen sagt der Satz nichts.
 
 **Annahmen:** Die Verteilung benützt die Anteilsrechnung der Rangordnung des Schiffsrechts (`SchiffsglaeubigerRang.anteil`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001702/p777/abs2: bloßer Anwendungsbefehl auf §§ 775, 764 und 773; die Regeln selbst sind beim Schiff modelliert (`SchiffsglaeubigerErsatz.trittAnDieStelle`, `SchiffsglaeubigerErsatz.pfandrechtErlischt`, `SchiffsglaeubigerErsatz.reederHaftungKaufgeld`), die Übertragung auf die Güter wird nicht gerechnet.
 * Die Seeversicherung über das versicherbare Interesse hinaus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 777, 778 UGB (Rang der Pfandrechte auf den Gütern, Verweisfälle, versicherbares Interesse) | `gueter_beispiele`, `gueter_nie_mehr_als_erloes`, `verweis_und_versicherung_beispiele`
+-- Modultabelle: §§ 777, 778 UGB (Rang der Pfandrechte auf den Gütern, versicherbares Interesse) | `gueter_beispiele`, `gueter_nie_mehr_als_erloes`, `seeversicherung_778_beispiele`
 
 namespace AustrianLawLean.UGB.GueterRangSeeversicherung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.UGB.SchiffsglaeubigerRang (Rang Posten anteil zahlungen summe)
+open AustrianLawLean.UGB.SchiffsglaeubigerRang (Rang Posten anteil zahlungen summe NotfallZeit)
 
 /-! ## § 777: Rang der Pfandrechte auf den Gütern -/
 
@@ -74,12 +75,6 @@ structure Guetepfandrecht where
   entstanden : Nat
   /-- Der Notfall, aus dessen Anlass der Schiffer das Geschäft geschlossen hat. -/
   notfall : Option Nat
-  deriving DecidableEq, Repr
-
-/-- Welchen gemeinsamen Zeitpunkt die Forderungen aus demselben Notfall haben. -/
-inductive NotfallZeit where
-  | fruehestes
-  | spaetestes
   deriving DecidableEq, Repr
 
 /-- § 777 Abs 1 Satz 2: Forderungen aus Geschäften des Schiffers aus Anlass desselben Notfalls gelten als gleichzeitig entstanden.
@@ -114,25 +109,6 @@ def verteileGueter (sachverhalt : Datum) (nz : Option NotfallZeit) (erloesCent :
     match ergebnisse with
     | [] => none
     | r :: rs => if rs.all (fun s => decide (s = r)) then some r else none
-
-/-- Der Fall des § 777 Abs 2. -/
-inductive Fall777 where
-  | grosseHaverei
-  | rechtswidrigeHandlung
-  /-- Verkauf durch den Schiffer zur Abwendung oder Verringerung eines Verlustes nach § 535 Abs 3. -/
-  | verkaufNach535
-  deriving DecidableEq, Repr
-
-/-- § 777 Abs 2: Welche Bestimmungen zur Anwendung kommen: § 775 bei Haverei und rechtswidriger Handlung; § 764 beim Verkauf nach § 535 Abs 3 und, wenn derjenige, für dessen Rechnung verkauft wurde, das Kaufgeld einzieht, auch § 773 (Nummern der Paragraphen; bei ungewisser Einziehung keine Antwort).
-    @key 10001702/p777/abs2 -/
-def anwendbar777Abs2 (f : Fall777) (kaufgeldVomBerechtigtenEingezogen : Wertung) : Option (List Nat) :=
-  match f with
-  | .grosseHaverei | .rechtswidrigeHandlung => some [775]
-  | .verkaufNach535 =>
-    match kaufgeldVomBerechtigtenEingezogen with
-    | .ja => some [764, 773]
-    | .nein => some [764]
-    | .offen => none
 
 /-! ## § 778: Versicherbares Interesse -/
 
@@ -174,10 +150,9 @@ theorem gueter_nie_mehr_als_erloes (nz : NotfallZeit) (e : Nat) (alle : List Gue
     summe (zahlungen e (posten777 nz alle) (posten777 nz alle)) ≤ e :=
   AustrianLawLean.UGB.SchiffsglaeubigerRang.summe_zahlungen_le_erloes _ _
 
-theorem verweis_und_versicherung_beispiele :
-    anwendbar777Abs2 .grosseHaverei .nein = some [775] ∧ anwendbar777Abs2 .rechtswidrigeHandlung .ja = some [775] ∧
-    anwendbar777Abs2 .verkaufNach535 .ja = some [764, 773] ∧ anwendbar777Abs2 .verkaufNach535 .nein = some [764] ∧
-    anwendbar777Abs2 .verkaufNach535 .offen = none ∧ versicherbar .schiff .ja .ja = .ja ∧ versicherbar .ladung .ja .ja = .ja ∧
+/-- **Befund (§ 778):** Versicherbar ist, was in Geld schätzbar ist und am Bestehen von Schiff oder Ladung hängt; für andere Gegenstände sagt der Satz nichts. -/
+theorem seeversicherung_778_beispiele :
+    versicherbar .schiff .ja .ja = .ja ∧ versicherbar .ladung .ja .ja = .ja ∧
     versicherbar .ladung .nein .ja = .offen ∧ versicherbar .schiff .ja .nein = .offen ∧ versicherbar .sonstiges .ja .ja = .offen := by
   decide
 
