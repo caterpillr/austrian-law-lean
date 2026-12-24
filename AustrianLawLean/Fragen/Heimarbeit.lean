@@ -71,8 +71,9 @@ open HeimarbG.UrlaubEnde in
 /-- **Frage:** Mein Heimarbeitsverhältnis endet am 30. Juni 2027, und ich habe noch offenen Urlaub. Bekomme ich Geld dafür? **Antwort:** Ja. Es
     gebührt eine Urlaubsentschädigung in der Höhe des Urlaubsentgelts samt den aliquoten Teilen von Urlaubszuschuss und Weihnachtsremuneration,
     und für die noch nicht von einem Urlaubsanspruch erfasste Zeit eine Abfindung (§ 23 Abs 1 und 2 HeimarbG). Im Beispiel 1 150 € Entschädigung
-    und 600 € Abfindung. **Annahmen:** Die Beträge für Urlaubsentgelt und Sonderzahlungen sind vorgegeben, kein Verlust nach § 27a Abs 8, und
-    Abfindung und Entschädigung treffen zusammen (Lesart). -/
+    und 600 € Abfindung. **Annahmen:** Die Beträge für Urlaubsentgelt und Sonderzahlungen sind vorgegeben, ich habe die Sonderzahlungen nicht durch
+    eine eigene Kündigung ohne Einhaltung der Frist oder durch grundlose Ablehnung weiterer Aufträge verloren, und Abfindung und Entschädigung
+    treffen zusammen. -/
 theorem frage_urlaub_bei_ende : beiLoesung musterLoesung = some ⟨60000, some 115000, false⟩ := by decide
 
 open HeimarbG.Aufloesung in

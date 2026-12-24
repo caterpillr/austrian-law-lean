@@ -63,6 +63,8 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 ## Nicht modelliert
 
 * @nicht-modelliert 10001436/p77/abs1: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
+* @nicht-modelliert 10001436/p81/abs2/satz3: Verlautbarung der Berufung: Kundmachung ohne Rechtsfolge im Modell.
+* @nicht-modelliert 10001436/p81/abs4/satz2: Verlautbarung der Streichung: Kundmachung ohne Rechtsfolge im Modell.
 * @nicht-modelliert 10001436/p77/abs2: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
 * @nicht-modelliert 10001436/p77/abs3: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.
 * @nicht-modelliert 10001436/p77/abs4: Ermittlung und Zuweisung der Mandate: modelliert in `EuWO/Mandatsverteilung.lean`.

@@ -270,8 +270,10 @@ Familienzeit weitergeführt werden.‘
 **Rechtsprechung:** OGH 10 ObS 10/19x (ECLI:AT:OGH0002:2019:0100OBS00010.19.0219.000, Punkt 5.4) liest den Satz
 im Zusammenhang damit, »dass eine Beendigung der zuvor ausgeübten Erwerbstätigkeit oder der Beginn einer anderen
 Erwerbstätigkeit als der zuvor ausgeübten zum Anspruchsverlust führen soll«; einen neuen Dienstgeber im Anschluss
-hält RS0134454 später für unschädlich. 10 ObS 88/26b (Zurückweisung der Revision) hält es für im Rahmen der
-Rechtsprechung, dass eine Wiederaufnahme, die erst mehr als ein Jahr später erfolgt, nicht schadet. Ob die
+halten spätere Entscheidungen für unschädlich (RS0134454).
+
+Dass auch eine Wiederaufnahme, die erst mehr als ein Jahr später erfolgt, nicht schadet, liegt nach 10 ObS 88/26b
+(Zurückweisung der Revision) im Rahmen der Rechtsprechung. Ob die
 Fortführung überhaupt erforderlich ist, lässt 10 ObS 68/26m (Rz 17) offen.
 
 **Modell:** folgt der Rechtsprechung für die abgebildeten Verläufe: Dort ändert der Anschluss nichts (`anschluss_unerheblich`,
@@ -583,9 +585,9 @@ structure Familienzeit where
       Wiederaufnahme der Arbeit: Was nach dem vereinbarten Ende geschieht, steht in `anschluss`
       (`bisTag_ist_das_vereinbarte_ende`). -/
   bisTag : Nat
-  /-- In der Unterbrechung eine andere Erwerbstätigkeit, Leistungen aus der Arbeitslosenversicherung,
-      Entgeltfortzahlung aufgrund von oder Leistungen bei Krankheit (§ 2 Abs 4). Ob solche Einkünfte, die erst im Überhang nach dem Bezug
-      zufließen, schaden, ist in keiner gelesenen Entscheidung gesagt; das Feld meint die Zeit des Bezugs. -/
+  /-- Während des Bezugs eine andere Erwerbstätigkeit, Leistungen aus der Arbeitslosenversicherung, Entgeltfortzahlung aufgrund von oder
+      Leistungen bei Krankheit (§ 2 Abs 4). Ob solche Einkünfte, die erst im Überhang nach dem Bezug zufließen, schaden, ist in keiner
+      gelesenen Entscheidung gesagt; dafür hat das Modell keine eigene Eingabe. -/
   schaedlicheEinkuenfte : Bool
   /-- Wertung nach RS0132552: Geht die Unterbrechung nur „wenige Tage“ über den Bezug hinaus? Nur bei einem
       Überhang von Bedeutung. Voreinstellung `offen` (sichtbar, entscheidet nichts). -/
@@ -680,7 +682,7 @@ theorem bisTag_ist_das_vereinbarte_ende :
     Familienzeit.pruefen ⟨10, 425, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .offen ∧
     Familienzeit.pruefen ⟨10, 40, false, .offen, .geringfuegigUndKarenzen⟩ 10 31 = .ja := by decide
 
-/-- § 2 Abs 4: Schädliche Einkünfte in der Unterbrechung (andere Erwerbstätigkeit, Leistungen aus der
+/-- § 2 Abs 4: Schädliche Einkünfte während des Bezugs (andere Erwerbstätigkeit, Leistungen aus der
     Arbeitslosenversicherung, Entgeltfortzahlung wegen Krankheit) schließen die Familienzeit aus, auch wenn die
     Unterbrechung den ganzen Bezug deckt. -/
 theorem schaedliche_einkuenfte_schliessen_aus :

@@ -87,8 +87,8 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
 
 /-! ## Anrechnung von Vordienstzeiten (§ 20a Abs 2 bis 4) -/
 
-/-- § 20a Abs 1 bis 3 HeimarbG: Monate für die Bemessung des Urlaubsausmaßes: die schon zusammengerechneten Monate bei demselben Auftraggeber
-    plus die angerechneten Zeiten nach Abs 2 innerhalb der Höchstgrenzen des Abs 3 (dieselbe Rechnung wie § 3 Abs 2 und 3 UrlG,
+/-- § 20a HeimarbG: Monate für die Bemessung des Urlaubsausmaßes: die schon zusammengerechneten Monate bei demselben Auftraggeber (die
+    Zusammenrechnung nach Abs 1 ist Sache des Aufrufers) plus die angerechneten Zeiten nach Abs 2 innerhalb der Höchstgrenzen des Abs 3 (dieselbe Rechnung wie § 3 Abs 2 und 3 UrlG,
     `UrlG.Anspruch.Anrechnung.monate`; die Lesart zu „darüber hinaus“ steht dort). Zeiten, die zusammenfallen, gibt der Aufrufer nur einmal an
     (Abs 4). -/
 def bemessungsMonate (beimAuftraggeber : Nat) (a : UrlG.Anspruch.Anrechnung) : Nat := beimAuftraggeber + a.monate

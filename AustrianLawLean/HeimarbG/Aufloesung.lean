@@ -16,6 +16,8 @@ seit 30. 12. 1992).
 Zitate:
 * **§ 18 Abs 4 Satz 1 HeimarbG:** „Das Feiertagsentgelt ist jeweils bei der ersten Entgeltzahlung nach dem 15. Juni und nach dem 15. Dezember
   abzurechnen und auszuzahlen.“
+* **§ 18 Abs 4 Satz 2 HeimarbG:** „Hat der Heimarbeiter einen Anspruch auf Urlaubszuschuß und Weihnachtsremuneration, so kann das
+  Feiertagsentgelt gemeinsam mit dem Urlaubszuschuß und der Weihnachtsremuneration abgerechnet und ausgezahlt werden.“
 * **§ 18 Abs 4 Satz 3 HeimarbG:** „Endet das Heimarbeitsverhältnis früher, so ist das Feiertagsentgelt bei der letzten Entgeltabrechnung
   abzurechnen und auszuzahlen.“
 * **§ 27a Abs 8 HeimarbG:** „Hält der Heimarbeiter die in Abs. 2 festgelegte Frist für die Auflösungserklärung grundlos nicht ein oder wird das
@@ -83,12 +85,13 @@ Abgefragt am 24. 12. 2026 (Justiz): Norm ‚HeimarbG §27a‘: 0 Treffer; ‚Hei
   Geburt oder Alterspension): das Ergebnis `vorbehalt23a` sagt nur, dass § 23a zu prüfen ist.
 * § 23 Abs 3 AngG (nicht geprüft).
 * § 23 Abs 4 AngG (Fälligkeit in Raten) und die Anrechnung einer Abfertigung aus einem Arbeitsverhältnis auf die Staffel.
-* § 18 Abs 4 Satz 2 (gemeinsame Abrechnung mit Urlaubszuschuss und Weihnachtsremuneration: Befugnis).
+* Wann der Urlaubszuschuss und die Weihnachtsremuneration bezahlt werden, mit denen das Feiertagsentgelt nach § 18 Abs 4 Satz 2
+  gemeinsam ausgezahlt werden kann.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 27a, 27b, 75 HeimarbG, OGH RS0115628 | `etappen_grenzen`, `abfertigung_beispiele`, `weigerung_ungeregelt`, `feiertagsentgelt_termine`
+-- Modultabelle: §§ 18, 27a, 27b, 75 HeimarbG, OGH RS0115628 | `etappen_grenzen`, `heimarbeit_abfertigung_beispiele`, `weigerung_ungeregelt`, `feiertagsentgelt_termine`
 
 namespace AustrianLawLean.HeimarbG.Aufloesung
 
@@ -103,21 +106,45 @@ def ersteZahlungNachStichtag (vorige diese : Datum) : Bool :=
   [⟨diese.jahr, 6, 15⟩, ⟨diese.jahr, 12, 15⟩, ⟨diese.jahr - 1, 12, 15⟩].any
     (fun s => Datum.le vorige s && Datum.lt s diese)
 
-/-- § 18 Abs 4: Ist das Feiertagsentgelt mit dieser Zahlung abzurechnen und auszuzahlen? Ja bei der ersten Zahlung nach dem 15. Juni oder
-    15. Dezember (Satz 1) und bei der letzten Abrechnung, wenn das Verhältnis früher endet (Satz 3). Satz 2 erlaubt die gemeinsame Abrechnung
-    mit den Sonderzahlungen (Befugnis, nicht modelliert). -/
-def feiertagsentgeltAuszuzahlen (vorige diese : Datum) (letzteAbrechnung : Bool) : Bool :=
-  letzteAbrechnung || ersteZahlungNachStichtag vorige diese
+/-- Was für das Feiertagsentgelt bei dieser Zahlung gilt. -/
+inductive Auszahlung where
+  /-- Mit dieser Zahlung abzurechnen und auszuzahlen. -/
+  | auszuzahlen
+  /-- Nach den Sätzen 1 und 3 nicht mit dieser Zahlung. -/
+  | nichtFaellig
+  /-- Satz 2 erlaubt, das Feiertagsentgelt gemeinsam mit Urlaubszuschuss und Weihnachtsremuneration auszuzahlen: `regeltermin` sagt, ob diese
+      Zahlung die erste nach dem Stichtag ist. Der Termin steht damit nicht allein durch Satz 1 fest. -/
+  | gemeinsamZulaessig (regeltermin : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 18 Abs 4: Was gilt für das Feiertagsentgelt bei dieser Zahlung? Bei der letzten Abrechnung, wenn das Verhältnis früher endet, ist es
+    auszuzahlen (Satz 3). Hat der Heimarbeiter Anspruch auf Urlaubszuschuss und Weihnachtsremuneration (`anspruchBeide`), kann es gemeinsam
+    mit diesen ausgezahlt werden (Satz 2, Befugnis). Sonst entscheidet Satz 1: die erste Zahlung nach dem 15. Juni oder 15. Dezember. -/
+def feiertagsentgeltAuszuzahlen (vorige diese : Datum) (letzteAbrechnung anspruchBeide : Bool) : Auszahlung :=
+  if letzteAbrechnung then .auszuzahlen
+  else if anspruchBeide then .gemeinsamZulaessig (ersteZahlungNachStichtag vorige diese)
+  else if ersteZahlungNachStichtag vorige diese then .auszuzahlen
+  else .nichtFaellig
 
 /-- § 18 Abs 4: Zahlung am 16. 6. nach einer am 15. 6. ist die erste nach dem 15. Juni; am 15. 6. selbst noch nicht; am 16. 6. nach einer
     Zahlung am 16. 5. ebenso; die Juli-Zahlung nach der vom 16. 6. nicht mehr; die erste Zahlung im Jänner nach einer vom 10. 12. ist nach dem
-    15. 12.; die letzte Abrechnung immer. -/
+    15. 12.; die letzte Abrechnung immer. Mit Anspruch auf beide Sonderzahlungen ist der gemeinsame Termin erlaubt, außer bei der letzten
+    Abrechnung. -/
 theorem feiertagsentgelt_termine :
-    feiertagsentgeltAuszuzahlen ⟨2027, 6, 15⟩ ⟨2027, 6, 16⟩ false = true ∧
-    feiertagsentgeltAuszuzahlen ⟨2027, 5, 15⟩ ⟨2027, 6, 15⟩ false = false ∧
-    feiertagsentgeltAuszuzahlen ⟨2027, 6, 16⟩ ⟨2027, 7, 16⟩ false = false ∧
-    feiertagsentgeltAuszuzahlen ⟨2027, 12, 10⟩ ⟨2028, 1, 10⟩ false = true ∧
-    feiertagsentgeltAuszuzahlen ⟨2027, 6, 16⟩ ⟨2027, 7, 16⟩ true = true := by decide +kernel
+    feiertagsentgeltAuszuzahlen ⟨2027, 6, 15⟩ ⟨2027, 6, 16⟩ false false = .auszuzahlen ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 5, 15⟩ ⟨2027, 6, 15⟩ false false = .nichtFaellig ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 6, 16⟩ ⟨2027, 7, 16⟩ false false = .nichtFaellig ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 12, 10⟩ ⟨2028, 1, 10⟩ false false = .auszuzahlen ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 6, 16⟩ ⟨2027, 7, 16⟩ true false = .auszuzahlen ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 6, 15⟩ ⟨2027, 6, 16⟩ false true = .gemeinsamZulaessig true ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 6, 16⟩ ⟨2027, 7, 16⟩ false true = .gemeinsamZulaessig false ∧
+    feiertagsentgeltAuszuzahlen ⟨2027, 6, 16⟩ ⟨2027, 7, 16⟩ true true = .auszuzahlen := by decide +kernel
+
+/-- § 18 Abs 4 Satz 1, die Grenze am 15. Dezember, im laufenden Jahr und im Vorjahr: der 16. ist ‚nach‘ dem Stichtag, der 15. nicht. -/
+example : ersteZahlungNachStichtag ⟨2027, 12, 1⟩ ⟨2027, 12, 16⟩ = true ∧ ersteZahlungNachStichtag ⟨2027, 12, 15⟩ ⟨2027, 12, 16⟩ = true ∧
+    ersteZahlungNachStichtag ⟨2027, 12, 14⟩ ⟨2027, 12, 15⟩ = false ∧ ersteZahlungNachStichtag ⟨2027, 12, 16⟩ ⟨2027, 12, 20⟩ = false ∧
+    ersteZahlungNachStichtag ⟨2027, 12, 15⟩ ⟨2028, 1, 10⟩ = true ∧ ersteZahlungNachStichtag ⟨2027, 12, 16⟩ ⟨2028, 1, 10⟩ = false := by
+  decide +kernel
 
 /-! ## Ende des Verhältnisses (§ 27a Abs 8 und § 27b) -/
 
@@ -176,7 +203,7 @@ def zusammenNachAbs4 (e : Ende) (tageBisNeuerAuftrag : Nat) : Option Bool :=
   | _ => none
 
 /-- § 27b Abs 4: 30 Tage genügen, für 31 und für die Selbstauflösung ist nichts angeordnet. -/
-theorem abs4_grenzen :
+theorem heimarbeit_abs4_grenzen :
     zusammenNachAbs4 (.erklaerungAuftraggeber .nein) 30 = some true ∧ zusammenNachAbs4 (.erklaerungAuftraggeber .nein) 31 = none ∧
     zusammenNachAbs4 (.erklaerungHeimarbeiter .nein) 10 = none := by decide
 
@@ -195,7 +222,7 @@ theorem abs5_lagen :
     (`none`). -/
 def endeDurchUmwandlung (typisch : Bool) : Option Ende := if typisch then some .umwandlung else none
 
-/-- RS0115628: Die typische Umwandlung ist ein Ende; die Abfertigung dafür zeigt `abfertigung_beispiele`. -/
+/-- RS0115628: Die typische Umwandlung ist ein Ende; die Abfertigung dafür zeigt `heimarbeit_abfertigung_beispiele`. -/
 theorem umwandlung_beendet : endeDurchUmwandlung true = some .umwandlung ∧ endeDurchUmwandlung false = none := by decide
 
 /-! ## Abfertigung: Etappen, Grundlage und Höhe -/
@@ -281,7 +308,7 @@ def abfertigung (e : Ende) (ende : Datum) (anwartschaftsMonate grundlageCent : N
 /-- § 27b: zehn Jahre, 1 140 € Grundlage, Ende 2027: vierfach (4 560 €) bei Auflösung durch den Auftraggeber ohne Verschulden, berechtigter
     Auflösung durch den Heimarbeiter, mangels Aufträgen oder Umwandlung, halb beim Tod; bei verschuldeter Auflösung oder eigener ohne wichtigen
     Grund Vorbehalt § 23a; offenes Verschulden offen; 35 Monate nichts, 36 zweifach. -/
-theorem abfertigung_beispiele :
+theorem heimarbeit_abfertigung_beispiele :
     abfertigung (.erklaerungAuftraggeber .nein) ⟨2027, 6, 30⟩ 120 114000 false = some (.betrag 456000) ∧
     abfertigung (.erklaerungAuftraggeber .ja) ⟨2027, 6, 30⟩ 120 114000 false = some .vorbehalt23a ∧
     abfertigung (.erklaerungAuftraggeber .offen) ⟨2027, 6, 30⟩ 120 114000 false = some .nichtGeregelt ∧

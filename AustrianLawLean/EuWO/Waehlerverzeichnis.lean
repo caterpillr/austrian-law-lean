@@ -62,7 +62,7 @@ Wählerverzeichnisse sowie am zweiten Tag vor dem Wahltag vorzugehen.“
 Wählerverzeichnis enthalten sind.“
 
 § 84 EuWO (`NOR40137016`): „(1) Der Beginn und Lauf einer in diesem Bundesgesetz vorgesehenen Frist wird durch
-Sonntage oder gesetzliche Feiertage nicht behindert.“
+Sonntage oder gesetzliche Feiertage nicht behindert. Das gleiche gilt für Samstage und den Karfreitag.“
 
 ## Geltungsbeginn
 
@@ -111,6 +111,13 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 * @nicht-modelliert 10001436/p13/abs3: Einsicht für jedermann und Online-Prüfung: Zugang ohne eigene Rechtsfolge.
 * @nicht-modelliert 10001436/p13/abs4: Änderungen nur noch im Berichtigungsverfahren, mit Ausnahmen (offenkundige Unrichtigkeiten, Formgebrechen): Verbot, dessen Ausnahmen Wertungen sind.
 * @nicht-modelliert 10001436/p13/abs5: Einsicht der Wahlbeobachter: Organisation.
+* @nicht-modelliert 10001436/p14/abs1/satz2: QR-Code auf der Kundmachung: Gestaltung ohne Rechtsfolge für die Fristen.
+* @nicht-modelliert 10001436/p15/abs5/satz2: Information der Betroffenen „in geeigneter Weise“: Wertung ohne Rechtsfolge.
+* @nicht-modelliert 10001436/p15/abs5/satz3: Vorbehalt der Abs 1 bis 4: keine eigene Regel.
+* @nicht-modelliert 10001436/p16/abs1/satz2: Inhalt des Verlangens (Aufnahme oder Streichung): kein Prüfschritt, `berichtigungZulaessig` entscheidet nicht über die Sache.
+* @nicht-modelliert 10001436/p18/abs1/satz2: Verweis auf § 7 AVG (Befangenheit): in diesem Modul nicht gerechnet.
+* @nicht-modelliert 10001436/p20/abs1/satz2: Verständigung des Beschwerdegegners und dessen Stellungnahme: „unverzüglich“ ohne Maß.
+* @nicht-modelliert 10001436/p23/abs1/satz2: getrennter Ausweis der im Ausland Lebenden: Berichtsinhalt.
 * @nicht-modelliert 10001436/p15/abs1: Antragsberechtigte Parteien, Ausfolgung spätestens am ersten Auflegungstag gegen Kostenersatz, Informationspflicht: die Frist des Antrags steht in Abs 2.
 * @nicht-modelliert 10001436/p15/abs3: Nachträge „unter denselben Voraussetzungen“.
 * @nicht-modelliert 10001436/p15/abs4: Herstellung mit Hilfe des ZeWaeR: Technik.
@@ -129,7 +136,7 @@ Abgefragt am 24. Dezember 2026 beim VfGH (Norm „EuropawahlO“: 15 Treffer, 8 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 12 bis 18, 20, 21, 23, 24 EuWO | `ende_gleich`, `entscheidung_spaetestens`, `frist_grenze`
+-- Modultabelle: §§ 12 bis 18, 20, 21, 23, 24 EuWO | `ende_gleich`, `entscheidung_spaetestens`, `waehlerverzeichnis_frist_grenze`
 
 namespace AustrianLawLean.EuWO.Waehlerverzeichnis
 
@@ -148,7 +155,7 @@ def kundmachungPflicht (einwohner : Nat) : Bool := 10000 < einwohner
 def angeschlagen (einwohner : Nat) (freiwillig : Bool) : Bool := kundmachungPflicht einwohner || freiwillig
 
 /-- Grenze des § 14 Abs 1: 10 000 Einwohner sind noch nicht „mehr als 10 000“. -/
-theorem kundmachung_grenze : kundmachungPflicht 10000 = false ∧ kundmachungPflicht 10001 = true := by decide
+theorem waehlerverzeichnis_kundmachung_grenze : kundmachungPflicht 10000 = false ∧ kundmachungPflicht 10001 = true := by decide
 
 /-- Erster und letzter Tag des Einsichtszeitraums als Tageszahlen. -/
 structure Zeitraum where
@@ -308,24 +315,25 @@ def einwendungRechtzeitig (zustellung tag : Nat) : Bool := innerhalb zustellung 
     @key 10001436/p18/abs1/satz1 -/
 def entscheidungRechtzeitig (z : Zeitraum) (tag : Nat) : Bool := tag ≤ z.ende + 6
 
-/-- § 20 Abs 1: Beschwerde von Antragsteller oder Betroffenem binnen vier Tagen nach Zustellung der Entscheidung. `tag`:
+/-- § 20 Abs 1: Beschwerde von Antragsteller oder Betroffenem, ‚schriftlich‘, binnen vier Tagen nach Zustellung der Entscheidung.
+    `schriftlich`: die Beschwerde ist schriftlich eingebracht (eine mündliche genügt nicht). `tag`:
     Einlangen bei der Gemeinde (§ 84 Abs 2).
     @key 10001436/p20/abs1/satz1 -/
-def beschwerdeZulaessig (antragstellerOderBetroffener : Bool) (zustellung tag : Nat) : Bool :=
-  antragstellerOderBetroffener && innerhalb zustellung 4 tag
+def beschwerdeZulaessig (antragstellerOderBetroffener schriftlich : Bool) (zustellung tag : Nat) : Bool :=
+  antragstellerOderBetroffener && schriftlich && innerhalb zustellung 4 tag
 
 /-- § 20 Abs 2: Das Bundesverwaltungsgericht entscheidet binnen sechs Tagen nach Einlangen bei der Gemeinde.
     @key 10001436/p20/abs2 -/
 def bvwgRechtzeitig (einlangenGemeinde tag : Nat) : Bool := tag ≤ einlangenGemeinde + 6
 
 /-- Grenze jeder Frist in Tagen beidseitig: der letzte Tag noch, der nächste nicht mehr. -/
-theorem frist_grenze (t : Nat) :
+theorem waehlerverzeichnis_frist_grenze (t : Nat) :
     einwendungRechtzeitig t (t + 4) = true ∧ einwendungRechtzeitig t (t + 5) = false ∧
-    beschwerdeZulaessig true t (t + 4) = true ∧ beschwerdeZulaessig true t (t + 5) = false ∧
-    beschwerdeZulaessig false t t = false ∧
+    beschwerdeZulaessig true true t (t + 4) = true ∧ beschwerdeZulaessig true true t (t + 5) = false ∧
+    beschwerdeZulaessig false true t t = false ∧ beschwerdeZulaessig true false t t = false ∧
     bvwgRechtzeitig t (t + 6) = true ∧ bvwgRechtzeitig t (t + 7) = false ∧
     verstaendigungRechtzeitig t (t + 24) = true ∧ verstaendigungRechtzeitig t (t + 25) = false := by
-  refine ⟨?_, ?_, ?_, ?_, rfl, ?_, ?_, ?_, ?_⟩ <;>
+  refine ⟨?_, ?_, ?_, ?_, rfl, rfl, ?_, ?_, ?_, ?_⟩ <;>
     simp [einwendungRechtzeitig, beschwerdeZulaessig, innerhalb, bvwgRechtzeitig, verstaendigungRechtzeitig] <;>
     omega
 
@@ -346,7 +354,7 @@ theorem entscheidung_spaetestens (s : Nat) (a v : Bool) (z : Zeitraum) (h : eins
   omega
 
 example : entscheidungRechtzeitig ⟨10, 19⟩ 25 = true ∧ verstaendigungRechtzeitig 5 4 = false ∧
-    einwendungRechtzeitig 5 4 = false ∧ beschwerdeZulaessig true 5 9 = true := by decide
+    einwendungRechtzeitig 5 4 = false ∧ beschwerdeZulaessig true true 5 9 = true := by decide
 
 /-- § 21: Die §§ 16 bis 20 gelten auch für die bei Beginn des Einsichtszeitraums noch nicht entschiedenen
     Berichtigungsanträge und Beschwerden gegen die Europa-Wählerevidenz (§§ 7 bis 10 EuWEG). `entschieden` ist der

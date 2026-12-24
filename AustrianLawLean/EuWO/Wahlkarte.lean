@@ -93,11 +93,24 @@ Ein Rechtssatz zu den Antragsfristen oder zu den Nichtigkeitsgründen ist darunt
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 46 Abs 2 Satz 4 nennt „außerhalb des Europäischen Wirtschaftsraums oder außerhalb der Schweiz“; siehe Lesarten.
+* § 46 Abs 2 Satz 6 nennt „außerhalb des Europäischen Wirtschaftsraums oder außerhalb der Schweiz“; siehe Lesarten.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10001436/p26/abs3: Verzicht auf den Besuch der besonderen Wahlbehörde, „rechtzeitig“ ohne Maß.
+* @nicht-modelliert 10001436/p27/abs1/satz7: Antrag im Ausland über eine Vertretungsbehörde: weiterer Weg ohne eigene Frist.
+* @nicht-modelliert 10001436/p27/abs1/satz8-9: Glaubhaftmachung der Identität: `antragswegUndFrist` prüft nur Weg und Zeit.
+* @nicht-modelliert 10001436/p27/abs1/satz10-11: Überprüfungsbefugnisse der Gemeinde: Datenabgleich.
+* @nicht-modelliert 10001436/p27/abs5/satz1: Einleitungssatz der Regeln zur Ausfolgung; die Folgen stehen in den Ziffern.
+* @nicht-modelliert 10001436/p27/abs5/z1: Übernahmebestätigung bei persönlicher Ausfolgung: Vollzug.
+* @nicht-modelliert 10001436/p27/abs5/z3: Übernahmebestätigung bei Boten an Pflegebedürftige: Vollzug.
+* @nicht-modelliert 10001436/p27/abs5/z5: Ausfolgung durch Boten oder Vertretungsbehörde nach dem Zustellgesetz: Vollzug.
+* @nicht-modelliert 10001436/p27/abs5/z6: Übernahmebestätigung bei Abholung: Vollzug.
+* @nicht-modelliert 10001436/p27/abs5/z7: Verbot der Mitnahme durch den Boten: ohne Rechtsfolge im Modell.
+* @nicht-modelliert 10001436/p27/abs7/satz4-5: Kennzeichnung und Aufbewahrung der unbrauchbaren Wahlkarte: Aktenführung.
+* @nicht-modelliert 10001436/p28/abs1/satz1: Vermerk in der Datenverarbeitung: Vollzug.
+* @nicht-modelliert 10001436/p28/abs1/satz3: Glaubhaftmachung der Identität bei der Anfrage: `auskunftsPflicht` prüft nur die Zeit.
+* @nicht-modelliert 10001436/p46/abs2/satz8: Kostentragung des Bundes für den Postweg.
 * @nicht-modelliert 10001436/p27/abs2: Verständigung der Auslandsösterreicher und amtswegige Übermittlung: ohne Frist in Tagen.
 * @nicht-modelliert 10001436/p27/abs3: Form der Wahlkarte.
 * @nicht-modelliert 10001436/p27/abs4: Inhalt der Sendung: Stimmzettel, Wahlkuvert, Beiblatt, Schablone.
@@ -124,7 +137,7 @@ Ein Rechtssatz zu den Antragsfristen oder zu den Nichtigkeitsgründen ist darunt
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 26 bis 28, 46 EuWO | `schriftlich_kuerzer`, `kuverts_genau_eins`, `z5_bezirk`, `antrag_grenzen`
+-- Modultabelle: §§ 26 bis 28, 46 EuWO | `schriftlich_kuerzer`, `kuverts_genau_eins`, `z5_bezirk`, `wahlkarte_antrag_grenzen`
 
 namespace AustrianLawLean.EuWO.Wahlkarte
 
@@ -145,7 +158,7 @@ def anspruch (wahltag : Nat) (verhindert unmoeglichMobilitaetOderHaft willBesond
 
 /-- Abs 1 genügt allein; Abs 2 scheitert, wenn §§ 58 oder 60 in Betracht kommen oder keine besondere Wahlbehörde
     gewollt ist. -/
-theorem anspruch_faelle (w : Nat) (h : inkrafttreten ≤ w) :
+theorem wahlkarte_anspruch_faelle (w : Nat) (h : inkrafttreten ≤ w) :
     (∀ m b a : Bool, anspruch w true m b a = some true) ∧ (∀ m b : Bool, anspruch w false m b true = some false) ∧
     (∀ m a : Bool, anspruch w false m false a = some false) ∧ anspruch w false true true false = some true := by
   have h' : ¬ w < inkrafttreten := by omega
@@ -186,7 +199,7 @@ def antragswegUndFrist (wahltag ausschreibung tag minute : Nat) (weg : Antragswe
 /-- Die Grenzen beidseitig, für jeden Wahltag ab 2024: mündlich am zweiten Tag um 12.00 ja, um 12.01 nein, am
     ersten Tag vorher nein; schriftlich am vierten Tag ja, am dritten nein; mit persönlicher Übergabe am zweiten
     Tag um 12.00 ja. -/
-theorem antrag_grenzen (w : Nat) (h : inkrafttreten ≤ w) (h9 : 9 ≤ w) :
+theorem wahlkarte_antrag_grenzen (w : Nat) (h : inkrafttreten ≤ w) (h9 : 9 ≤ w) :
     antragswegUndFrist w 0 (w - 2) 720 .muendlich false false = some true ∧
     antragswegUndFrist w 0 (w - 2) 721 .muendlich false false = some false ∧
     antragswegUndFrist w 0 (w - 1) 0 .muendlich true false = some false ∧
@@ -288,7 +301,7 @@ example : duplikat true false false = .nein ∧ duplikat false false false = .be
 def auskunftsPflicht (wahltag tag : Nat) : Option Bool :=
   if wahltag < inkrafttreten then none else some (decide (tag ≤ wahltag + 29))
 
-theorem auskunft_grenze (w : Nat) (h : inkrafttreten ≤ w) :
+theorem wahlkarte_auskunft_grenze (w : Nat) (h : inkrafttreten ≤ w) :
     auskunftsPflicht w (w + 29) = some true ∧ auskunftsPflicht w (w + 30) = some false := by
   have h' : ¬ w < inkrafttreten := by omega
   simp [auskunftsPflicht, h']
@@ -379,6 +392,7 @@ def gruende (k : Karte) : List Nat :=
 /-- § 46 Abs 3: Ist die Stimmabgabe nichtig? Steht ein Grund fest, ja; sonst entscheiden Z 5 und die
     Beschädigung (Z 3).
     `none` für Wahltage vor 2024.
+    @key 10001436/p46/abs3/satz1
     @key 10001436/p46/abs3/z3 -/
 def nichtig (wahltag : Nat) (k : Karte) (e : Eingang) : Option Wertung :=
   match z5 wahltag e with
@@ -391,7 +405,7 @@ def musterKarte : Karte :=
     datenErkennbar := true, wahlkuverts := 1, andere := 0, kuvertBeschriftet := false }
 
 /-- Jeder Grund kommt vor: ohne Mangel nichtig nein, dann je ein Mangel. -/
-theorem jeder_grund :
+theorem wahlkarte_jeder_grund :
     gruende musterKarte = [] ∧
     gruende { musterKarte with erklaerung := false } = [1] ∧
     gruende { musterKarte with nachweislichFremd := true } = [1] ∧

@@ -18,7 +18,7 @@ open EuWO.Waehlerverzeichnis in
     wird angeschlagen und die Einsicht ins Wählerverzeichnis auf eine Woche verkürzt. Endet die Frist für
     Berichtigungsanträge dann früher als anderswo?
     **Antwort:** Nein. Beide Zeiträume enden am 30. Tag nach dem Stichtag, hier am 25. April; der verkürzte beginnt
-    nur drei Tage später (Lesart: der erste Tag zählt mit). -/
+    nur drei Tage später. -/
 theorem frage_einsicht :
     einsichtszeitraum (AVG.Fristen.tagNr 2024 3 26) true true =
       some ⟨AVG.Fristen.tagNr 2024 4 19, AVG.Fristen.tagNr 2024 4 25⟩ ∧
@@ -28,22 +28,25 @@ theorem frage_einsicht :
 open EuWO.Waehlerverzeichnis in
 /-- **Frage:** Ich habe am Montag die Entscheidung über meinen Berichtigungsantrag zugestellt bekommen. Genügt es, wenn
     meine Beschwerde am Freitag derselben Woche bei der Gemeinde einlangt?
-    **Antwort:** Ja, die Beschwerde ist binnen vier Tagen nach Zustellung bei der Gemeinde einzubringen (§ 20 Abs 1);
-    Freitag ist der vierte Tag, am Samstag wäre es zu spät (§ 84 Abs 1 verschiebt nichts). Die Tage des Postlaufs
-    zählen mit (§ 84 Abs 2): Absenden am Freitag genügt nicht. -/
+    **Antwort:** Ja, wenn die Beschwerde schriftlich ist. Sie muss binnen vier Tagen nach der Zustellung bei der
+    Gemeinde einlangen, und Freitag ist der vierte Tag. Nur absenden reicht nicht, weil die Postlaufzeit mitzählt. Am
+    besten geben Sie die Beschwerde selbst bei der Gemeinde ab. -/
 theorem frage_beschwerde :
-    beschwerdeZulaessig true (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 3) = true ∧
-    beschwerdeZulaessig true (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 4) = false := by decide
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 3) = true ∧
+    beschwerdeZulaessig true false (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 3) = false ∧
+    beschwerdeZulaessig true true (AVG.Fristen.tagNr 2024 4 29) (AVG.Fristen.tagNr 2024 5 4) = false := by decide
 
 open EuWO.Wahlkarte in
 /-- **Frage:** Die Europawahl ist am Sonntag, 9. Juni 2024. Kann ich am Freitag, 7. Juni um 11 Uhr noch mündlich eine
     Wahlkarte beantragen?
-    **Antwort:** Ja, mündlich geht es bis zum zweiten Tag vor dem Wahltag, 12 Uhr (§ 27 Abs 1); ein schriftlicher Antrag
-    ohne persönliche Übergabe hätte schon am Mittwoch, 5. Juni eingehen müssen. Angenommen: Die Wahl ist ausgeschrieben
-    und kein Vertreter handelt. -/
+    **Antwort:** Ja, mündlich geht es bis zum Freitag vor der Wahl um 12 Uhr. Gehen Sie persönlich zur Gemeinde und
+    nehmen Sie einen Ausweis mit; telefonisch geht es nicht. Schriftlich hätte der Antrag schon bis Mittwoch, 5. Juni,
+    eingehen müssen, außer jemand mit Vollmacht kann die Karte persönlich abholen. -/
 theorem frage_wahlkarte_muendlich :
     antragswegUndFrist (AVG.Fristen.tagNr 2024 6 9) 0 (AVG.Fristen.tagNr 2024 6 7) 660 .muendlich false false =
       some true ∧
+    antragswegUndFrist (AVG.Fristen.tagNr 2024 6 9) 0 (AVG.Fristen.tagNr 2024 6 7) 660 .telefonisch false false =
+      some false ∧
     antragswegUndFrist (AVG.Fristen.tagNr 2024 6 9) 0 (AVG.Fristen.tagNr 2024 6 6) 0 .schriftlich false false =
       some false ∧
     antragswegUndFrist (AVG.Fristen.tagNr 2024 6 9) 0 (AVG.Fristen.tagNr 2024 6 5) 0 .schriftlich false false =
@@ -52,8 +55,9 @@ theorem frage_wahlkarte_muendlich :
 open EuWO.Wahlkarte in
 /-- **Frage:** Ich habe meine Briefwahlkarte am Freitag vor der Wahl zur Post gegeben, sie langt erst am Montag nach der
     Wahl bei der Bezirkswahlbehörde ein. Zählt meine Stimme?
-    **Antwort:** Nein, die Karte muss spätestens am Wahltag, 17 Uhr, eingelangt sein; die Absendung genügt nicht
-    (§ 46 Abs 3 Z 5). -/
+    **Antwort:** Nein. Die Karte muss spätestens am Wahltag um 17 Uhr bei der Bezirkswahlbehörde eingelangt oder in
+    einem Wahllokal abgegeben worden sein; das Absenden genügt nicht. Wenn die Post knapp wird, geben Sie die Karte am
+    Wahltag selbst in einem Wahllokal oder bei der Bezirkswahlbehörde ab. -/
 theorem frage_briefwahl_spaet :
     nichtig (AVG.Fristen.tagNr 2024 6 9) musterKarte (.bezirk (AVG.Fristen.tagNr 2024 6 10) 480) =
       some .ja := by decide
@@ -61,9 +65,9 @@ theorem frage_briefwahl_spaet :
 open EuWO.Wahlkarte in
 /-- **Frage:** Meine Wahlkarte ist am Sonntag um 16 Uhr eingelangt, aber am Umschlag ist eine eingerissene Stelle. Ist
     die Stimme nichtig?
-    **Antwort:** Offen. Das hängt davon ab, ob ein missbräuchliches Entnehmen oder Zurücklegen des Wahlkuverts nicht
-    ausgeschlossen werden kann (§ 46 Abs 3 Z 3); das ist eine Wertung, die das Modell nicht trifft. Angenommen: sonst
-    kein Mangel. -/
+    **Antwort:** Offen. Es kommt darauf an, ob durch den Riss jemand das Kuvert mit dem Stimmzettel unbefugt
+    herausnehmen oder hineinlegen hätte können. Das muss die Wahlbehörde beurteilen. Sonst hat die Karte nach Ihren
+    Angaben keinen Mangel. -/
 theorem frage_briefwahl_riss :
     nichtig (AVG.Fristen.tagNr 2024 6 9) { musterKarte with beschaedigung := .offen }
       (.bezirk (AVG.Fristen.tagNr 2024 6 9) 960) = some .offen := by decide

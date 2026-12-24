@@ -54,12 +54,17 @@ die §§ 62 und 64 seit 1996. `stimmzettel` und `kuvertStimme` liefern für Wahl
   (§ 65 Abs 1 Z 7), ist eine Eingabe.
 * Ist keine Partei angezeichnet, nennen die Einträge aber Bewerber nur einer Partei in deren Zeile, so ist diese
   Partei gewählt (§ 62 Abs 2 letzter Fall). Bewerber verschiedener Parteien ohne Zeichen ergeben keinen
-  eindeutigen Willen (Z 7).
+  eindeutigen Willen (Z 7). Nennen die Einträge Bewerber derselben Partei aber nicht alle in deren Zeile
+  (auch denselben Bewerber zweimal), und liegt Z 6 nicht vor, ist offen, ob der Wille „eindeutig zu erkennen ist“ (§ 62 Abs 2): eine
+  Wertung (`Gueltigkeit.offen`). Ist der Zettel als unklar eingegeben (`zeichenUnklar`), ist er ungültig (Z 7).
 * Z 6 („nur ein Bewerber … nicht Bewerber der in der gleichen Zeile angeführten Partei“) wird auf den Fall ohne
   angezeichnete Partei mit genau einem bezeichneten Bewerber in fremder Zeile angewandt.
 * Ein Bewerber, der in mehreren Einträgen derselbe ist, zählt einmal (§ 63 Abs 3: „mehrere Bewerber“).
 * Ist eine Partei angezeichnet, zählt für die Vorzugsstimme die Partei des bezeichneten Bewerbers, nicht die Zeile,
   in der er steht (§ 63 Abs 3 nennt nur den Bewerber einer nicht gewählten Partei).
+* § 64 Abs 1 Z 1 gilt für ein Kuvert mit mehreren Zetteln, wenn alle dieselbe Partei bezeichnen, auch wenn keiner
+  gültig ausgefüllt ist. Bezeichnet ein nicht gültiger Zettel neben einem gültigen eine andere Partei, ist das im
+  Modell nicht geregelt.
 * § 63 Abs 2 nennt hinreichende Fälle („insbesondere“): Fehlen sie, ist die Eindeutigkeit offen, nicht verneint.
 
 ## Rechtsprechung
@@ -77,6 +82,9 @@ keinen Rechtssatz.
 
 ## Nicht modelliert
 
+* Welche Vorzugsstimme zählt, wenn ein Kuvert mehrere Stimmzettel mit Vorzugsstimmen enthält (§§ 63, 64):
+  `kuvert` liefert nur die Partei.
+* @nicht-modelliert 10001436/p63/abs2/satz1: Befugnis, Name oder Reihungsnummer einzutragen; die Gültigkeit steht in Satz 2 und 3 (`eintragungEindeutig`).
 * @nicht-modelliert 10001436/p64/abs2: Nichtamtliche Stimmzettel neben einem gültigen schaden nicht; sie sind daher nicht Eingabe von `kuvert`.
 * @nicht-modelliert 10001436/p65/abs3: Zusätzliche Worte und Beilagen schaden nur, wenn sich ein Ungültigkeitsgrund ergibt: in den Eingaben von `pruefe` enthalten (`zeichenUnklar`), keine eigene Funktion.
 * Die Gestaltung des Stimmzettels, § 36 Abs 5 (Listen ohne Parteibezeichnung nur als Eingabe `nurListennummer`), das
@@ -128,6 +136,8 @@ inductive Gueltigkeit where
   | gueltig (partei : Nat)
   /-- Ungültig, mit der Ziffer des § 65 Abs 1. -/
   | ungueltig (ziffer : Nat)
+  /-- Ob der Wille nach § 62 Abs 2 eindeutig zu erkennen ist, ist eine Wertung. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 62 Abs 2: die Partei, die die Bewerbereinträge allein bezeichnen: alle Einträge nennen Bewerber einer
@@ -136,6 +146,12 @@ def durchBewerber (z : Zettel) : Option Nat :=
   match z.eintraege with
   | [] => none
   | e :: es => if (e :: es).all (fun f => f.partei == e.partei && f.zeile == e.partei) then some e.partei else none
+
+/-- Nennen alle Einträge Bewerber derselben Partei? -/
+def einePartei (z : Zettel) : Bool :=
+  match z.eintraege with
+  | [] => false
+  | e :: es => (e :: es).all (fun f => f.partei == e.partei)
 
 /-- §§ 62 und 65 Abs 1: Ist der Stimmzettel gültig, und für welche Partei? Die Gründe in der Reihenfolge des § 65
     Abs 1.
@@ -152,7 +168,8 @@ def pruefe (z : Zettel) : Gueltigkeit :=
         if (bewerber z).length == 1 && z.eintraege.all (fun e => e.zeile != e.partei) then .ungueltig 6
         else match durchBewerber z with
           | some p => if z.zeichenUnklar then .ungueltig 7 else .gueltig p
-          | none => .ungueltig 7
+          | none => if einePartei z && !z.zeichenUnklar then .offen
+                    else .ungueltig 7
 
 /-- Inkrafttreten der heutigen Fassung des § 65 (§ 91 Abs 20): 1. Jänner 2024, als Tageszahl. -/
 def inkrafttreten : Nat := AVG.Fristen.tagNr 2024 1 1
@@ -165,7 +182,8 @@ example : stimmzettel (AVG.Fristen.tagNr 2024 6 9) musterZettelOhneEintrag = som
     stimmzettel (AVG.Fristen.tagNr 2019 5 26) musterZettelOhneEintrag = none := by decide
 
 /-- § 63 Abs 1 und 3: die Vorzugsstimme eines gültigen Zettels: genau ein bezeichneter Bewerber und er gehört der
-    gewählten Partei an; sonst keine.
+    gewählten Partei an; sonst keine. Bei offener Gültigkeit (`Gueltigkeit.offen`) ebenfalls `none`: Das sagt dann
+    nicht, dass keine Vorzugsstimme zählt.
     @key 10001436/p63/abs1
     @key 10001436/p63/abs3 -/
 def vorzugsstimme (z : Zettel) : Option (Nat × Nat) :=
@@ -191,7 +209,7 @@ def musterZettel : Zettel :=
     zeichenUnklar := false, eintraege := [⟨1, 1, 2⟩] }
 
 /-- Jeder Ausgang kommt vor. -/
-theorem jeder_grund :
+theorem stimmzettel_jeder_grund :
     pruefe musterZettel = .gueltig 1 ∧
     pruefe { musterZettel with amtlich := false } = .ungueltig 1 ∧
     pruefe { musterZettel with abgerissenUnklar := true } = .ungueltig 2 ∧
@@ -201,7 +219,15 @@ theorem jeder_grund :
     pruefe { musterZettel with angezeichnet := [], eintraege := [⟨1, 2, 2⟩] } = .ungueltig 6 ∧
     pruefe { musterZettel with zeichenUnklar := true } = .ungueltig 7 ∧
     pruefe { musterZettel with angezeichnet := [], eintraege := [⟨1, 1, 2⟩, ⟨2, 2, 3⟩] } = .ungueltig 7 ∧
-    pruefe { musterZettel with angezeichnet := [] } = .gueltig 1 := by decide
+    pruefe { musterZettel with angezeichnet := [] } = .gueltig 1 ∧
+    pruefe { musterZettel with angezeichnet := [], eintraege := [⟨1, 1, 2⟩, ⟨2, 1, 2⟩] } = .offen ∧
+    pruefe { musterZettel with angezeichnet := [], eintraege := [⟨1, 1, 2⟩, ⟨2, 1, 3⟩] } = .offen ∧
+    pruefe { musterZettel with angezeichnet := [], zeichenUnklar := true, eintraege := [⟨1, 1, 2⟩, ⟨2, 1, 2⟩] } = .ungueltig 7 ∧
+    pruefe { musterZettel with angezeichnet := [], eintraege := [⟨2, 1, 2⟩, ⟨2, 1, 3⟩] } = .offen := by decide
+
+/-- Doppelt angezeichnete Partei (unmögliche Eingabe) und ein als unklar eingegebener Zettel ohne Kreuz: ungültig nach Z 7. -/
+example : pruefe { musterZettel with angezeichnet := [1, 1] } = .ungueltig 7 ∧
+    pruefe { musterZettel with angezeichnet := [], zeichenUnklar := true } = .ungueltig 7 := by decide
 
 /-- § 63 Abs 3: Ein Kreuz für Partei 1 und ein Bewerber der Partei 2: gültig für Partei 1, ohne Vorzugsstimme. -/
 theorem fremder_bewerber :
@@ -229,8 +255,9 @@ inductive Blatt where
   | gueltig (partei : Nat)
   /-- Unausgefüllt. -/
   | leer
-  /-- Nicht gültig ausgefüllt; `zweifel`: aus seiner Bezeichnung ergibt sich Zweifel über die gewählte Partei. -/
-  | sonst (zweifel : Bool)
+  /-- Nicht gültig ausgefüllt. `bezeichnet`: die Partei, die auf ihm bezeichnet ist (`none`: keine oder keine
+      eindeutige); `zweifel`: aus seiner Bezeichnung ergibt sich Zweifel über die gewählte Partei. -/
+  | sonst (bezeichnet : Option Nat) (zweifel : Bool)
   deriving DecidableEq, Repr
 
 /-- Was aus dem Kuvert gezählt wird. -/
@@ -247,22 +274,43 @@ def parteien (l : List Blatt) : List Nat :=
     | .gueltig p => some p
     | _ => none
 
+/-- § 64 Abs 1 Z 1: die Partei, die auf dem Zettel bezeichnet ist. -/
+def bezeichnet : Blatt → Option Nat
+  | .gueltig p => some p
+  | .leer => none
+  | .sonst p _ => p
+
+/-- § 64 Abs 1 Z 1: die Partei, die auf allen Zetteln eines Kuverts mit mehreren Zetteln bezeichnet ist. -/
+def alleGleich : List Blatt → Option Nat
+  | a :: b :: r =>
+      match bezeichnet a with
+      | some p => if (b :: r).all (fun x => bezeichnet x == some p) then some p else none
+      | none => none
+  | _ => none
+
+/-- Weckt der Zettel Zweifel an der Partei `p`: nach der Eingabe, oder weil er eine andere Partei bezeichnet. -/
+def weckt (p : Nat) : Blatt → Bool
+  | .sonst q zweifel => zweifel || (q != none && q != some p)
+  | _ => false
+
 /-- §§ 64 und 65 Abs 2: die eine Stimme des Kuverts. `beschriftet`: das Wahlkuvert ist abgesehen vom Aufdruck gemäß
     § 50 Abs 1 beschriftet; dann ist die Stimme ungültig. Ein leeres Kuvert ist eine ungültige Stimme; gültige Zettel
-    für verschiedene Parteien zählen als eine ungültige (§ 65 Abs 2 Satz 2); gültige Zettel derselben Partei zählen
-    für sie, wenn kein anderer Zettel Zweifel weckt (§ 64 Abs 1 Z 2 und 3); weckt einer Zweifel, sagt § 64 dazu
-    nichts; ohne einen gültigen Zettel ist die Stimme ungültig. Nichtamtliche Zettel neben einem gültigen schaden
+    für verschiedene Parteien zählen als eine ungültige (§ 65 Abs 2 Satz 2); mehrere Zettel, die alle dieselbe Partei
+    bezeichnen, zählen für sie (§ 64 Abs 1 Z 1); gültige Zettel derselben Partei zählen für sie, wenn kein anderer
+    Zettel Zweifel weckt (Z 2 und 3); weckt einer Zweifel, sagt § 64 dazu nichts; sonst ist die Stimme ungültig. Nichtamtliche Zettel neben einem gültigen schaden
     nicht (§ 64 Abs 2) und sind daher nicht Eingabe.
     @key 10001436/p64/abs1
     @key 10001436/p65/abs2 -/
 def kuvert (beschriftet : Bool) (l : List Blatt) : Stimme :=
   if beschriftet then .ungueltig
-  else match parteien l with
-  | [] => .ungueltig
-  | p :: ps =>
-      if !ps.all (· == p) then .ungueltig
-      else if l.any (· == .sonst true) then .nichtGeregelt
-      else .fuer p
+  else match alleGleich l with
+  | some p => .fuer p
+  | none => match parteien l with
+    | [] => .ungueltig
+    | p :: ps =>
+        if !ps.all (· == p) then .ungueltig
+        else if l.any (weckt p) then .nichtGeregelt
+        else .fuer p
 
 /-- Das Kuvert bei der Wahl am Tag `wahltag`; `none` für Wahltage vor 2024. -/
 def kuvertStimme (wahltag : Nat) (beschriftet : Bool) (l : List Blatt) : Option Stimme :=
@@ -281,22 +329,25 @@ example : kuvert true [.gueltig 1] = .ungueltig ∧ kuvert false [.gueltig 1] = 
 theorem kuvert_faelle :
     kuvert false [.gueltig 1] = .fuer 1 ∧ kuvert false [.gueltig 1, .gueltig 1] = .fuer 1 ∧
     kuvert false [.gueltig 1, .gueltig 2] = .ungueltig ∧ kuvert false [] = .ungueltig ∧ kuvert false [.leer] = .ungueltig ∧
-    kuvert false [.gueltig 1, .leer] = .fuer 1 ∧ kuvert false [.gueltig 1, .sonst false] = .fuer 1 ∧
-    kuvert false [.gueltig 1, .sonst true] = .nichtGeregelt := by decide
+    kuvert false [.gueltig 1, .leer] = .fuer 1 ∧ kuvert false [.gueltig 1, .sonst none false] = .fuer 1 ∧
+    kuvert false [.gueltig 1, .sonst none true] = .nichtGeregelt ∧
+    kuvert false [.gueltig 1, .sonst (some 2) false] = .nichtGeregelt ∧
+    kuvert false [.gueltig 1, .sonst (some 1) true] = .fuer 1 ∧
+    kuvert false [.sonst (some 1) false, .sonst (some 1) false] = .fuer 1 ∧
+    kuvert false [.sonst (some 1) false, .sonst (some 2) false] = .ungueltig ∧
+    kuvert false [.sonst (some 1) false, .leer] = .ungueltig ∧
+    kuvert false [.sonst (some 1) false] = .ungueltig := by decide
+
+/-- Ein nicht gültiger Zettel, der dieselbe Partei bezeichnet, weckt ohne Zweifel keinen Zweifel. -/
+example : kuvert false [.gueltig 1, .sonst (some 1) false, .leer] = .fuer 1 := by decide
 
 /-- Für jede Zahl gleicher gültiger Zettel: eine Stimme für die Partei. -/
 theorem kuvert_gleiche_partei (p n : Nat) : kuvert false (List.replicate (n + 1) (.gueltig p)) = .fuer p := by
-  have hp : parteien (List.replicate (n + 1) (.gueltig p)) = p :: List.replicate n p := by
-    induction n with
-    | zero => rfl
-    | succ k ih =>
-        rw [List.replicate_succ]
-        simp only [parteien, List.filterMap_cons] at ih ⊢
-        rw [ih, List.replicate_succ]
-  have ha : (List.replicate n p).all (· == p) = true := by
-    simp
-  have hz : (List.replicate (n + 1) (Blatt.gueltig p)).any (· == .sonst true) = false := by
-    simp
-  simp [kuvert, hp, ha, hz]
+  cases n with
+  | zero => rfl
+  | succ k =>
+      have ha : alleGleich (List.replicate (k + 1 + 1) (.gueltig p)) = some p := by
+        simp [List.replicate_succ, alleGleich, bezeichnet]
+      simp [kuvert, ha]
 
 end AustrianLawLean.EuWO.Stimmzettel

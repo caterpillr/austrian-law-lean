@@ -61,27 +61,23 @@ theorem frage_luecke_privatrecht :
 
 open ABGB.Auslegung Grundlagen.Rechtssatz in
 /-- **Frage:** Im Verwaltungsrecht schweigt das Gesetz zu einem Fall, und es ist zweifelhaft, ob das ein Versehen war. Darf die Behörde dann analog anwenden?
-    **Antwort:** Nein, im öffentlichen Recht ist eine Lücke im Zweifel als beabsichtigt anzusehen (OGH RS0008912, 4 Entscheidungen; VwGH Ro 2026/12/0001);
-    mit der Schwelle 5 wäre dieser Satz nicht mehr gefestigt belegt. -/
+    **Antwort:** Nein. Im öffentlichen Recht gilt eine Lücke im Zweifel als beabsichtigt, dann darf nicht analog angewendet werden. Das sagen
+    der Verwaltungsgerichtshof (mindestens 6 Entscheidungen gefunden) und der Oberste Gerichtshof (4 Entscheidungen). -/
 theorem frage_luecke_verwaltungsrecht :
-    (lageBsp .oeffentlichesRecht).behandlung 6 = .beabsichtigteLuecke ∧ belegt 4 lueckeZweifelOeffentlich = true ∧
-    belegt 5 lueckeZweifelOeffentlich = false := by
+    (lageBsp .oeffentlichesRecht).behandlung 6 = .beabsichtigteLuecke ∧ belegt 6 lueckeZweifelOeffentlich = true := by
   decide
 
 /-! ## Das Bundesstraßen-Mautgesetz -/
 
 open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
 /-- **Frage:** Gelten die Auslegungsregeln der §§ 6, 7 ABGB auch für das Bundesstraßen-Mautgesetz, also für öffentliches Recht?
-    **Antwort:** Im Grundsatz ja, aber nicht für beide gleich gut belegt. Zu § 6: Der VwGH geht im öffentlichen Recht nach „den im ABGB normierten
-    grundlegenden Regeln“ vor und nennt § 6 ABGB die „grundlegende Auslegungsregel“ (ständige Rechtsprechung seit 98/06/0240 vom 23. 2. 2001, dieser Stammrechtssatz mit
-    6 Entscheidungen; ECLI:AT:VWGH:2017:RA2014080056.L02 mit 2). Zu § 7: Der VfGH nennt ihn die „auch für den Bereich des öffentlichen
-    Rechtes geltende allgemeine Auslegungsregel“ (B54/72, 1972, 1 Entscheidung; WI-3/49, 1950, füllt Lücken nach § 7), der VwGH erkennt die Analogie an (2012/04/0145, 4 Entscheidungen; dieser Satz nennt § 7 nicht selbst)
-    und zieht § 7 heran, um eine ausdrückliche Verjährungsregel des öffentlichen Rechts aus dem ABGB zu ergänzen (2011/08/0214, Ra 2021/03/0309). Die
-    natürlichen Rechtsgrundsätze (§ 7 Satz 2) nennt er als Mittel der Lückenfüllung (2000/16/0599, 1 Entscheidung), gegen eine klare Frist
-    helfen sie nicht (1647/63). Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Die Zahlen sind Untergrenzen. -/
+    **Antwort:** Im Grundsatz ja, aber § 6 ist besser belegt als § 7. Für § 6 (Auslegung nach Wortlaut und Zweck) sagt das der
+    Verwaltungsgerichtshof in ständiger Rechtsprechung. Für § 7 (Lücken schließen) lässt er die Analogie zu und ergänzt bei der Verjährung
+    ausdrückliche Regeln aus dem bürgerlichen Recht; die natürlichen Rechtsgrundsätze erwähnt er nebenbei. Zum Mautgesetz selbst haben wir keinen
+    Rechtssatz gefunden. -/
 theorem frage_abgb_im_oeffentlichen_recht :
     belegt 6 geltungParagraph6Oeffentlich = true ∧ belegt 7 geltungParagraph6Oeffentlich = false ∧
-    belegt 4 geltungParagraph7Oeffentlich = true ∧ belegt 5 geltungParagraph7Oeffentlich = false := by
+    belegt 6 geltungParagraph7Oeffentlich = true := by
   decide
 
 open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
