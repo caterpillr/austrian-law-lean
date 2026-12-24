@@ -25,7 +25,7 @@ Verordnung (`wienEinheitssatz`). Beträge in Cent.
 
 Ein Stichtag vor dem 14. Dezember 2023 (LGBl. Nr. 37/2023) gibt `none`; anhängige Verfahren bleiben
 nach Art. V Abs 1 dieser Novelle beim alten Recht (Eingabe `anhaengig`). Bestehende Sicherstellungen nach § 51 aus der Zeit
-vor dem Gesetz (§ 62 Abs 10) sind eine Eingabe `altSicherstellung`.
+vor dem Gesetz (§ 62 Abs 10), soweit behördlich anerkannt, sind die Eingabe `altAnerkannt`.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -92,11 +92,12 @@ def anfahrbar : Zufahrt → Bool
 
 /-- § 51: Erfüllt außerhalb des Bauplatzes bei vertraglicher Sicherstellung im Umkreis von „zirka 500 m“. Bis 500 m ja; ab
 940 m nein (VwGH 2006/05/0182 zur gleichlautenden Vorgängerbestimmung, **Anwendung** auf weitere Entfernungen); dazwischen
-die Wertung `geringfuegig`, ob das Überschreiten noch geringfügig ist. Eine Sicherstellung aus der Zeit vor dem Gesetz
-(§ 62 Abs 10) bleibt anerkannt, ohne Prüfung der Entfernung. -/
-def ausserhalb (vertraglichGesichert altSicherstellung : Bool) (entfernungM : Nat) (geringfuegig : Wertung) : Wertung :=
+die Wertung `geringfuegig`, ob das Überschreiten noch geringfügig ist. § 62 Abs 10 erhält bei bestehenden
+Sicherstellungen Gültigkeit und behördliche Anerkennung: `altAnerkannt` ist eine schon vor dem Gesetz behördlich
+anerkannte Sicherstellung. Eine nicht anerkannte alte Sicherstellung wird nach der Entfernung geprüft. -/
+def ausserhalb (vertraglichGesichert altAnerkannt : Bool) (entfernungM : Nat) (geringfuegig : Wertung) : Wertung :=
   if !vertraglichGesichert then .nein
-  else if altSicherstellung || decide (entfernungM ≤ 500) then .ja
+  else if altAnerkannt || decide (entfernungM ≤ 500) then .ja
   else if 940 ≤ entfernungM then .nein
   else geringfuegig
 
@@ -123,11 +124,12 @@ def jeStellplatz (hergestellt ausserhalbErrichtet moeglichUndZulaessig : Bool) (
   else if moeglichUndZulaessig && !unwirtschaftlich herstellungCent abgabeCent then .herstellen
   else .abgabe
 
-/-- § 54 am Stichtag: die Abgabe für die Differenz aus gesetzlich geforderten und vorgesehenen Stellplätzen mit dem
-geltenden Einheitssatz; `none` vor dem 14. Dezember 2023 oder bei anhängigem Verfahren. -/
-def abgabeAm (stichtag : Datum) (anhaengig : Bool) (gefordert vorgesehen : Nat) : Option Ergebnis :=
+/-- § 54 am Stichtag: die Abgabe für die Differenz aus gesetzlich geforderten und vorgesehenen Stellplätzen mit dem am
+Stichtag geltenden Einheitssatz `satzCent` (`wienEinheitssatz` ist der Stand vom 7. Dezember 2026; seit wann er gilt, ist
+nicht geprüft); `none` vor dem 14. Dezember 2023 oder bei anhängigem Verfahren. -/
+def abgabeAm (stichtag : Datum) (anhaengig : Bool) (satzCent gefordert vorgesehen : Nat) : Option Ergebnis :=
   if Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none
-  else some (wienAusgleich wienEinheitssatz gefordert vorgesehen)
+  else some (wienAusgleich satzCent gefordert vorgesehen)
 
 /-- § 48 Abs 5: fällt ein angerechneter Stellplatz weg und kann die Verpflichtung nicht anders erfüllt werden, oder ist
 eine Kompensationsmaßnahme nicht aufrecht, ist die Abgabe in der dann geltenden Höhe vorzuschreiben. `satzCent` ist der
@@ -159,7 +161,7 @@ theorem eigenes_fahrzeug_davor : anfahrbar .eigenesDavor = true ∧ anfahrbar .f
 /-- Ohne Vertrag nie erfüllt, auch nicht bei Altbestand oder kurzer Entfernung. -/
 theorem ohne_vertrag_nie (a : Bool) (m : Nat) (w : Wertung) : ausserhalb false a m w = .nein := rfl
 
-/-- Bis 500 m ja, darüber nur bei geringfügigem Überschreiten, ab 940 m nie (außer bei einer alten Sicherstellung). -/
+/-- Bis 500 m ja, darüber nur bei geringfügigem Überschreiten, ab 940 m nie (außer bei einer schon anerkannten alten Sicherstellung). -/
 theorem umkreis_radius :
     ausserhalb true false 500 .nein = .ja ∧ ausserhalb true false 501 .offen = .offen ∧
       ausserhalb true false 939 .ja = .ja ∧ ausserhalb true false 940 .ja = .nein ∧
@@ -186,8 +188,8 @@ theorem herstellen_oder_abgabe :
 
 /-- Zwei fehlende Stellplätze kosten zweimal den Einheitssatz von 16.320 Euro. -/
 theorem abgabe_je_fehlendem_stellplatz :
-    abgabeAm ⟨2026, 12, 24⟩ false 5 3 = some (.betrag 3264000) ∧ abgabeAm ⟨2026, 12, 24⟩ false 3 5 = some (.betrag 0) ∧
-      abgabeAm ⟨2023, 12, 13⟩ false 5 3 = none ∧ abgabeAm ⟨2026, 12, 24⟩ true 5 3 = none := by
+    abgabeAm ⟨2026, 12, 24⟩ false wienEinheitssatz 5 3 = some (.betrag 3264000) ∧ abgabeAm ⟨2026, 12, 24⟩ false wienEinheitssatz 3 5 = some (.betrag 0) ∧
+      abgabeAm ⟨2023, 12, 13⟩ false wienEinheitssatz 5 3 = none ∧ abgabeAm ⟨2026, 12, 24⟩ true wienEinheitssatz 5 3 = none := by
   decide
 
 /-- Solange der Stellplatz anderweitig erfüllbar ist und keine Maßnahme weggefallen ist, fällt nichts an. -/

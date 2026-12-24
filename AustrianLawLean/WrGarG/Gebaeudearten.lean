@@ -26,7 +26,8 @@ noch § 50b an (**Lesart**, aus dem Wortlaut der Verweisung).
 
 ## Geltungsbeginn
 
-14. Dezember 2023. Für einen Stichtag davor geben die Funktionen `none`; Art. V Abs 1 LGBl. Nr. 37/2023
+14. Dezember 2023. Für einen Stichtag davor gibt `bedarf` `none` (die übrigen Funktionen rechnen die geltende
+Regel); Art. V Abs 1 LGBl. Nr. 37/2023
 lässt außerdem für anhängige Verfahren das alte Recht gelten (Eingabe `anhaengig`).
 
 Keine Rechtsauskunft. Siehe README.

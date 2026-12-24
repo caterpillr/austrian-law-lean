@@ -28,7 +28,8 @@ Stellplatzregulative nicht.‘ (Wortlaut nach dem Landesgesetzblatt.)
 
 ## Geltungsbeginn
 
-14. Dezember 2023 (LGBl. Nr. 37/2023). Für einen Stichtag davor geben die Funktionen `none`; anhängige
+14. Dezember 2023 (LGBl. Nr. 37/2023). Für einen Stichtag davor gibt `widmungsZusatzAm` `none` (die übrigen Funktionen rechnen die
+geltende Regel); anhängige
 Verfahren bleiben nach Art. V Abs 1 LGBl. Nr. 37/2023 beim alten Recht (Eingabe `anhaengig`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,12 +135,14 @@ structure Erloeschensantrag where
   monateUngenutzt : Nat
   /-- Bedarf an Stellplätzen im Gebiet unter Berücksichtigung des Abs 3 Z 1 bis 3 (`.ja`: Bedarf besteht). -/
   bedarfImGebiet : Wertung
-  /-- Der nach §§ 48, 50 und 50a erforderliche Umfang bleibt nach dem Erlöschen gewahrt. -/
+  /-- Der erforderliche Umfang nach §§ 48 und 50 „in der nach Inkrafttreten des Gesetzes LGBl. für Wien Nr. 26/2014
+  geltenden Fassung“ und § 50a bleibt gewahrt (Eingabe; diese Fassung ist nicht eigens modelliert). -/
   umfangGewahrt : Bool
   /-- Nachweis, Verkehrsgutachten, Berechnung und Zustimmung der Eigentümer liegen an. -/
   nachweise : Bool
 
-/-- § 48 Abs 4a: „hat“ auszusprechen, wenn alle Voraussetzungen vorliegen: „mehr als fünf Jahre“ (also mehr als 60 Monate),
+/-- § 48 Abs 4a (Monate als volle Monate: angefangene zählt der Aufrufer nicht mit, ein Überschreiten um Tage geht so
+verloren): „hat“ auszusprechen, wenn alle Voraussetzungen vorliegen: „mehr als fünf Jahre“ (also mehr als 60 Monate),
 kein Bedarf, Umfang nicht unterschritten, Nachweise angeschlossen. -/
 def erloeschen (a : Erloeschensantrag) : Wertung :=
   if a.monateUngenutzt ≤ 60 || !a.umfangGewahrt || !a.nachweise then .nein
@@ -147,7 +150,7 @@ def erloeschen (a : Erloeschensantrag) : Wertung :=
 
 /-! ## Stichtag -/
 
-/-- Die Zahl der zusätzlich zu schaffenden Stellplätze bei Widmungsänderung (§ 50 Abs 5) am Stichtag; `none` vor dem
+/-- Die Zahl der zusätzlich zu schaffenden Stellplätze bei Widmungsänderung (§ 50 Abs 5, vor Zone und Ausgleich) am Stichtag; `none` vor dem
 14. Dezember 2023 oder bei damals anhängigem Verfahren. -/
 def widmungsZusatzAm (stichtag : Datum) (anhaengig : Bool) (bisher neu : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none else some (widmungsZusatz bisher neu)
