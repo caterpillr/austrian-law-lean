@@ -48,7 +48,12 @@ modelliert.
 
 * **Ende Februar** ist der letzte Tag des Februar (28. oder 29.). Fällt er auf einen freien Tag, ist offen, ob die Frist nach
   § 33 Abs 2 AVG auf den nächsten Werktag rückt; das Modell führt beide Enden.
-* **Verspätete Anzeige.** Der Wortlaut nennt keine Folge, das Landesverwaltungsgericht entscheidet verschieden (Spannungen).
+* **Verspätete Anzeige.** Der Wortlaut nennt keine Folge. Nach dem Landesverwaltungsgericht ist die Frist materiell-rechtlich und
+  die verspätete Anzeige zurückzuweisen (Rechtsprechung). Die Gegenmeinung (Ordnungsfrist, keine Folge ohne Verständigung nach
+  Abs 3) war Beschwerdevorbringen und blieb ohne Erfolg.
+* **Vollständigkeit.** Die Sechswochenfrist läuft erst ab der vollständigen Anzeige. Wird eine rechtzeitig eingebrachte Anzeige erst
+  nach Ende Februar vervollständigt, ist das Ergebnis `offen`: Sie wäre zurückzuweisen; hat die Behörde eine Frist zur Verbesserung
+  eingeräumt, darf das nach LVwG-2022/17/1410-2 nicht schaden.
 * **Genehmigungsfiktion** (Abs 6). Die Frist läuft sechs Wochen (42 Tage) ab dem Einlangen der vollständigen Anzeige; ob ihr
   Ende an einem freien Tag verschoben wird, ist offen. Ein innerhalb der Frist erlassener Versagungsbescheid verhindert die
   Ausnahme; nach Ablauf gilt sie als genehmigt, auch wenn die Voraussetzungen fehlen.
@@ -57,33 +62,24 @@ modelliert.
 
 ## Rechtsprechung
 
-Zur Anzeigefrist des Abs 5 gibt es Entscheidungen des LVwG Tirol (Abfrage: LVwG, Suchworte ‚Kindergarten UND Besuchspflicht‘,
-20 Treffer; VwGH und VfGH: keine Entscheidung zur Frist gefunden), siehe Spannungen.
+Abfrage: LVwG, Suchworte ‚Kindergarten UND Besuchspflicht‘, 20 Treffer; VwGH und VfGH: keine Entscheidung zur Frist gefunden.
 
-## Spannungen
-
-### Ob eine nach Ende Februar eingebrachte Anzeige ihre Wirkung verliert
-**Art:** Gerichte
-
-**Wortlaut:** § 26 Abs 5 „Eine Anzeige nach Abs. 4 ist bis spätestens Ende Februar vor dem Beginn des Kindergartenjahres bei der Gemeinde, in der das Kind seinen Hauptwohnsitz hat, schriftlich einzubringen.“ (LTI40051531); eine Folge der Verspätung nennt er nicht.
-
-**Rechtsprechung:** LVwG Tirol LVwG-2021/32/2114-1, 14.09.2021 (ECLI:AT:LVWGTI:2021:LVwG.2021.32.2114.1): »Da die materiell-rechtliche Frist zur Einbringung der Anzeige versäumt wurde, war der behördliche Spruch insofern zu korrigieren, wonach die Anzeige als verspätet zurückzuweisen ist.« Ebenso LVwG-2020/32/1462-1, 22.07.2020.
-
-**Rechtsprechung:** LVwG Tirol LVwG-2021/27/1335-1, 09.06.2021 (ECLI:AT:LVWGTI:2021:LVwG.2021.27.1335.1): »Die Beachtung der Frist zählt nicht zu den Voraussetzungen für die Ausnahme von der Besuchspflicht.« Dort auch: Ohne fristgerechte Verständigung der Gemeinde nach Abs 3 sei die Frist nicht beachtlich.
-
-**Modell:** Die Folge der Verspätung ist `offen` (`folgeVerspaetung` rechnet die drei Lesarten, `verspaetung_offen` zeigt, dass sie auseinandergehen).
+* LVwG Tirol LVwG-2021/32/2114-1, 14.09.2021 (ECLI:AT:LVWGTI:2021:LVwG.2021.32.2114.1): »Da die materiell-rechtliche Frist zur Einbringung der Anzeige versäumt wurde, war der behördliche Spruch insofern zu korrigieren, wonach die Anzeige als verspätet zurückzuweisen ist.«
+* LVwG Tirol LVwG-2021/27/1335-1, 09.06.2021 (ECLI:AT:LVWGTI:2021:LVwG.2021.27.1335.1): ebenso materiell-rechtlich, auch wenn die Gemeinde nicht verständigt hatte.
+* LVwG Tirol LVwG-2021/27/1657-5 (unvollständige Anzeige ohne Sprachstandsnachweis: keine Sechswochenfrist) und LVwG-2022/17/1410-2 (Vervollständigung nach eingeräumter Verbesserungsfrist).
 
 ## Nicht modelliert
 
-* § 26 Abs 5 Satz 2 und 3 (Begründung und Unterlagen, Sprachstandsnachweis bei lit e): Ordnungsvorschriften ohne genannte
-  Rechtsfolge; die Behörde kann die Anzeige als nicht vollständig behandeln, das Datum der Vollständigkeit ist Eingabe.
+* § 26 Abs 5 Satz 2 und 3 (Begründung und Unterlagen, Sprachstandsnachweis bei lit e): Was zur Vollständigkeit gehört, wird nicht
+  geprüft; der Tag der Vollständigkeit ist Eingabe.
+* § 24 (Suspendierung eines Kindes wegen Eigen- oder Fremdgefährdung).
 * § 26 Abs 6 Satz 1 (Weiterleitung) und Satz 3 (Kenntnisnahme), § 26 Abs 8 (Besuchszeiten durch den Erhalter).
 * § 40 Abs 2 (Pauschalersatz an den Erhalter): Zahlung zwischen Land und Erhalter.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 26 Abs 2 bis 7 TKBG (Tirol): Ausnahmegründe, Anzeige bis Ende Februar, Sechswochenfrist mit Genehmigungsfiktion, Informationspflicht, Fernbleiben | `ausnahmegrund`, `anzeigeRechtzeitig`, `ausnahmeStand`, `fernbleibenGerechtfertigt`
+-- Modultabelle: § 26 Abs 2 bis 7 TKBG (Tirol): Ausnahmegründe, Anzeige bis Ende Februar, verspätete und unvollständige Anzeige, Sechswochenfrist mit Genehmigungsfiktion, Informationspflicht, Fernbleiben | `ausnahmegrund`, `anzeigeRechtzeitig`, `ausnahmeStand`, `fernbleibenGerechtfertigt`
 
 namespace AustrianLawLean.TKBG.Besuchsausnahmen
 
@@ -91,7 +87,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
 
-/-- Ab diesem Tag ist der Wortlaut gelesen; die früheren Fassungen sind nicht modelliert. -/
+/-- Ab diesem Tag ist der Wortlaut gelesen; die früheren Fassungen sind nicht modelliert (`ausnahmeStand` gibt dort `offen`). -/
 def modellBeginn : Datum := ⟨2023, 1, 1⟩
 
 /-! ## Abs 4: die Ausnahmegründe -/
@@ -132,23 +128,6 @@ def endeFebruar (jahr : Nat) : Datum := ⟨jahr, 2, Datum.tageImMonat jahr 2⟩
 def anzeigeRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (endeFebruar jahr) eingebracht
 
-/-- Die drei Lesarten des LVwG Tirol zur verspäteten Anzeige. -/
-inductive Lesart where
-  /-- Materiell-rechtliche Frist: Die Anzeige ist zurückzuweisen. -/
-  | materiell
-  /-- Ordnungsfrist: Die Verspätung schadet nicht. -/
-  | ordnungsfrist
-  /-- Die Frist zählt nur, wenn die Gemeinde nach Abs 3 rechtzeitig verständigt hat. -/
-  | verstaendigung
-  deriving DecidableEq, Repr
-
-/-- § 26 Abs 3 und 5: Führt die Verspätung nach der Lesart zum Verlust der Anzeige? -/
-def folgeVerspaetung (l : Lesart) (gemeindeRechtzeitigVerstaendigt : Bool) : Bool :=
-  match l with
-  | .materiell => true
-  | .ordnungsfrist => false
-  | .verstaendigung => gemeindeRechtzeitigVerstaendigt
-
 /-! ## Abs 6: Sechswochenfrist -/
 
 /-- Der Stand einer Ausnahme. -/
@@ -159,17 +138,30 @@ inductive Stand where
   | versagt
   /-- Die Frist läuft noch. -/
   | schwebend
+  /-- Die Anzeige ist verspätet und zurückzuweisen (Abs 5, Rechtsprechung). -/
+  | verspaetet
+  /-- Die Anzeige ist noch nicht vollständig: Die Sechswochenfrist läuft nicht. -/
+  | unvollstaendig
   /-- Das Ergebnis hängt an einer offenen Frage. -/
   | offen
   deriving DecidableEq, Repr
+
+/-- Die Tatsachen zur Anzeige. -/
+structure Anzeige where
+  /-- Die Anzeige betrifft das Kindergartenjahr, das im September `jahr` beginnt. -/
+  jahr : Nat
+  /-- Tag des Einlangens bei der Gemeinde. -/
+  eingebracht : Datum
+  /-- Tag, an dem die Anzeige vollständig vorliegt; `none`, solange etwas fehlt. -/
+  vollstaendig : Option Datum
 
 /-- Das Ende der Sechswochenfrist ab dem Einlangen der vollständigen Anzeige. -/
 def fristEnde (einlangen : Datum) : Ende :=
   let r := einlangen.plusTage 42
   Ende.aus r.toTag (fristendeAvg33 r).toTag
 
-/-- § 26 Abs 6: der Stand am Tag `heute`; `versagung` ist der Tag, an dem der Versagungsbescheid erlassen wurde. -/
-def ausnahmeStand (einlangen : Datum) (versagung : Option Datum) (heute : Datum) : Stand :=
+/-- § 26 Abs 6 ab dem Einlangen der vollständigen Anzeige: Versagung innerhalb der Frist oder Genehmigungsfiktion. -/
+def standAbVollstaendig (einlangen : Datum) (versagung : Option Datum) (heute : Datum) : Stand :=
   let e := fristEnde einlangen
   match versagung with
   | some v =>
@@ -182,12 +174,23 @@ def ausnahmeStand (einlangen : Datum) (versagung : Option Datum) (heute : Datum)
     else if heute.toTag ≤ e.frueh then .schwebend
     else .offen
 
+/-- § 26 Abs 5 und 6: der Stand am Tag `heute`; `versagung` ist der Tag, an dem der Versagungsbescheid erlassen wurde. -/
+def ausnahmeStand (a : Anzeige) (versagung : Option Datum) (heute : Datum) : Stand :=
+  if Datum.lt a.eingebracht modellBeginn then .offen
+  else match anzeigeRechtzeitig a.jahr a.eingebracht with
+  | .nein => .verspaetet
+  | .offen => .offen
+  | .ja =>
+    match a.vollstaendig with
+    | none => .unvollstaendig
+    | some v => if anzeigeRechtzeitig a.jahr v = .ja then standAbVollstaendig v versagung heute else .offen
+
 /-! ## Abs 3: Information, Abs 2: Zeiten ohne Pflicht -/
 
 /-- § 26 Abs 3: Die Information ist rechtzeitig, wenn sie spätestens am 31. Dezember vor dem Kindergartenjahr erfolgt, das im
-September `jahr` beginnt. -/
-def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Bool :=
-  Datum.le informiert ⟨jahr - 1, 12, 31⟩
+September `jahr` beginnt; ist dieser Tag frei, ist der nächste Werktag `offen`. -/
+def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung ⟨jahr - 1, 12, 31⟩ informiert
 
 /-- § 26 Abs 2 Satz 2: Gilt die Besuchspflicht an diesem Tag? Nur im Kindergartenjahr, nicht bei Unbenützbarkeit des Gebäudes
 oder einem Grund nach § 8 Abs 8 Schulzeitgesetz 1985. -/
@@ -200,7 +203,7 @@ def pflichtAmTag (imKindergartenjahr gebaeudeUnbenuetzbar grundNachSchulzeitgese
 inductive Grund where
   /-- Erkrankung des Kindes oder der Eltern. -/
   | erkrankung
-  /-- Urlaub; `tageImJahr` sind die Urlaubstage im Kindergartenjahr einschließlich dieses Urlaubs. -/
+  /-- Urlaub; `tageImJahr` sind die Urlaubstage in Kalendertagen im Kindergartenjahr einschließlich dieses Urlaubs. -/
   | urlaub (tageImJahr : Nat)
   /-- Außergewöhnliches Ereignis. -/
   | aussergewoehnlich
@@ -258,25 +261,37 @@ theorem anzeige_grenzen :
     anzeigeRechtzeitig 2028 ⟨2028, 3, 1⟩ = .nein := by
   decide +kernel
 
-/-- Die Lesarten gehen für jede verspätete Anzeige auseinander, auch wenn die Gemeinde rechtzeitig verständigt hat. -/
-theorem verspaetung_offen (v : Bool) : folgeVerspaetung .materiell v ≠ folgeVerspaetung .ordnungsfrist v := by
-  cases v <;> decide
-
-example : folgeVerspaetung .verstaendigung false = false ∧ folgeVerspaetung .verstaendigung true = true := by decide
-
-/-- § 26 Abs 6: Anzeige vollständig am 1. März 2027: Die sechs Wochen enden am 12. April 2027 (Montag). Bis dahin schwebt die
-Ausnahme, am 13. April gilt sie als genehmigt. Ein Versagungsbescheid am 12. April wirkt, am 13. April nicht mehr. -/
+/-- § 26 Abs 6: Anzeige am 1. Februar 2027 eingebracht, vollständig am 15. Februar: Die sechs Wochen enden am 29. März 2027
+(Ostermontag, verschoben 30. März). Bis 29. März schwebt die Ausnahme, am 30. ist offen, am 31. gilt sie als genehmigt. Ein
+Versagungsbescheid am 29. März wirkt, am 31. nicht mehr. -/
 theorem sechs_wochen_grenzen :
-    ausnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 4, 12⟩ = .schwebend ∧
-    ausnahmeStand ⟨2027, 3, 1⟩ none ⟨2027, 4, 13⟩ = .genehmigt ∧
-    ausnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 4, 12⟩) ⟨2027, 5, 1⟩ = .versagt ∧
-    ausnahmeStand ⟨2027, 3, 1⟩ (some ⟨2027, 4, 13⟩) ⟨2027, 5, 1⟩ = .genehmigt := by
+    let a : Anzeige := ⟨2027, ⟨2027, 2, 1⟩, some ⟨2027, 2, 15⟩⟩
+    ausnahmeStand a none ⟨2027, 3, 29⟩ = .schwebend ∧ ausnahmeStand a none ⟨2027, 3, 30⟩ = .offen ∧
+    ausnahmeStand a none ⟨2027, 3, 31⟩ = .genehmigt ∧ ausnahmeStand a (some ⟨2027, 3, 29⟩) ⟨2027, 5, 1⟩ = .versagt ∧
+    ausnahmeStand a (some ⟨2027, 3, 31⟩) ⟨2027, 5, 1⟩ = .genehmigt := by
   decide +kernel
 
-/-- § 26 Abs 3: am 31. Dezember 2026 für 2027/28 rechtzeitig, am 1. Jänner 2027 nicht. -/
+/-- § 26 Abs 5 und 6: Eine verspätete Anzeige führt nie zur Genehmigung, weder durch Schweigen noch bei Vollständigkeit. -/
+theorem verspaetet_nie_genehmigt (a : Anzeige) (v : Option Datum) (heute : Datum)
+    (hm : Datum.lt a.eingebracht modellBeginn = false) (h : anzeigeRechtzeitig a.jahr a.eingebracht = .nein) :
+    ausnahmeStand a v heute = .verspaetet := by
+  simp [ausnahmeStand, hm, h]
+
+example : ausnahmeStand ⟨2027, ⟨2027, 9, 6⟩, some ⟨2027, 9, 6⟩⟩ none ⟨2027, 11, 1⟩ = .verspaetet := by decide +kernel
+
+/-- § 26 Abs 5 und 6: ohne vollständige Anzeige keine Frist; Vervollständigung nach Ende Februar ist offen. -/
+theorem unvollstaendig_keine_fiktion :
+    ausnahmeStand ⟨2027, ⟨2027, 2, 1⟩, none⟩ none ⟨2028, 1, 1⟩ = .unvollstaendig ∧
+    ausnahmeStand ⟨2027, ⟨2027, 2, 1⟩, some ⟨2027, 3, 15⟩⟩ none ⟨2028, 1, 1⟩ = .offen ∧
+    ausnahmeStand ⟨2022, ⟨2022, 2, 1⟩, some ⟨2022, 2, 1⟩⟩ none ⟨2023, 1, 1⟩ = .offen := by
+  decide +kernel
+
+/-- § 26 Abs 3: für 2029/30 ist der 31. Dezember 2028 ein Sonntag und an ihm rechtzeitig, der 2. Jänner 2029 offen, der 3. zu
+spät; 2026 ist der 31. Dezember ein Werktag. -/
 theorem information_grenzen :
-    informationRechtzeitig 2027 ⟨2026, 12, 31⟩ = true ∧ informationRechtzeitig 2027 ⟨2027, 1, 1⟩ = false := by
-  decide
+    informationRechtzeitig 2029 ⟨2028, 12, 31⟩ = .ja ∧ informationRechtzeitig 2029 ⟨2029, 1, 2⟩ = .offen ∧
+    informationRechtzeitig 2029 ⟨2029, 1, 3⟩ = .nein ∧ informationRechtzeitig 2027 ⟨2027, 1, 1⟩ = .nein := by
+  decide +kernel
 
 /-- § 26 Abs 2: Die Pflicht gilt an einem Tag nur im Kindergartenjahr ohne einen der beiden Ausnahmegründe. -/
 theorem pflichtAmTag_gdw (a b c : Bool) : pflichtAmTag a b c = true ↔ a = true ∧ b = false ∧ c = false := by
@@ -292,17 +307,29 @@ theorem fernbleiben_grenzen :
 
 /-! ## §§ 28, 48: Strafe -/
 
-/-- § 48 Abs 1 lit r und Abs 2 lit b: Höchststrafe in Cent für Eltern, die nicht für die Erfüllung der Besuchspflicht sorgen;
-`none`, wenn die Pflicht nicht besteht oder das Kind gerechtfertigt fernbleibt (keine Übertretung nach diesem Tatbestand),
-und bei offener Rechtfertigung. -/
-def hoechststrafe (besuchspflichtig pflichtErfuellt : Bool) (fernbleiben : Wertung) : Option Nat :=
-  if besuchspflichtig && !pflichtErfuellt && fernbleiben == .nein then some 44000 else none
+/-- Ergebnis zum Strafrahmen. -/
+inductive Strafe where
+  /-- Keine Übertretung nach diesem Tatbestand. -/
+  | keine
+  /-- Geldstrafe bis zu `cent`. -/
+  | bis (cent : Nat)
+  /-- Offen, weil die Rechtfertigung des Fernbleibens offen ist. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 1 lit r und Abs 2 lit b: Höchststrafe für Eltern, die nicht für die Erfüllung der Besuchspflicht sorgen. -/
+def hoechststrafe (besuchspflichtig pflichtErfuellt : Bool) (fernbleiben : Wertung) : Strafe :=
+  if !besuchspflichtig || pflichtErfuellt then .keine
+  else match fernbleiben with
+  | .ja => .keine
+  | .nein => .bis 44000
+  | .offen => .offen
 
 /-- § 48 Abs 2 lit b: 440 Euro, nur wenn die Pflicht besteht, nicht erfüllt ist und kein Rechtfertigungsgrund vorliegt. -/
 theorem strafe_faelle :
-    hoechststrafe true false .nein = some 44000 ∧ hoechststrafe true true .nein = none ∧
-    hoechststrafe false false .nein = none ∧ hoechststrafe true false .ja = none ∧
-    hoechststrafe true false .offen = none := by
+    hoechststrafe true false .nein = .bis 44000 ∧ hoechststrafe true true .nein = .keine ∧
+    hoechststrafe false false .nein = .keine ∧ hoechststrafe true false .ja = .keine ∧
+    hoechststrafe true false .offen = .offen := by
   decide
 
 end AustrianLawLean.TKBG.Besuchsausnahmen

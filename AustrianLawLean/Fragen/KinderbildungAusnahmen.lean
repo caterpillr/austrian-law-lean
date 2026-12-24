@@ -51,13 +51,13 @@ open AustrianLawLean.TKBG.GruppenAusnahmen AustrianLawLean.TKBG.Gruppen in
     **Antwort:** Nein: § 10 Abs 4 erlaubt in Kinderkrippengruppen höchstens ein Kind mehr. In alterserweiterten Gruppen und
     Waldkindergartengruppen ist gar keine Überschreitung zulässig (§§ 21, 21a). -/
 theorem frage_tirol_krippe_zwei_mehr :
-    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 ⟨true, .ja, .ja⟩ = some .nein := by
+    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 ⟨true, .ja, .ja⟩ = .nein := by
   decide
 
 open AustrianLawLean.TKBG.GruppenAusnahmen in
 /-- **Frage:** Ist eine Überschreitung in Tirol genehmigt, wenn die Landesregierung auf die Anzeige nicht antwortet?
     **Antwort:** Ja, in einer Gruppe, die weder alterserweitert noch Waldkindergartengruppe ist, nach Ablauf von zwei
-    Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6). Beispiel: Anzeige
+    Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6); Kleingruppen nach Abs 7 ausgenommen. Beispiel: Anzeige
     vollständig am 2. März 2027, genehmigt ab 4. Mai 2027. -/
 theorem frage_tirol_schweigen : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
   decide +kernel
