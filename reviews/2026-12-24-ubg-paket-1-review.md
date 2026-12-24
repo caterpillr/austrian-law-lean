@@ -131,3 +131,43 @@ Klasse 1: 5 (1 bis 5). Klasse 2: 4 (6 bis 9). Klasse 3: 1 (10). Klasse 4: 5 (11 
 1. § 32a ist nicht neu. 2. Minderjährige fehlen ohne Hinweis. 3. § 13: erfundene Schulungsvoraussetzung. 4. Polizeifrage: Bericht, Gründe, Maßnahmenbeschwerde. 5. Medikamentenfrage: ohne Vertreter, Gericht auf Verlangen. 6. Patientenverfügung. 7. Gemischter Übergang einseitig. 8. Gerichtsfrist trotz offen fest. 9. Zwang ohne zulässige Vorführung. 10. Durchreichen. 11. Spannungen ohne Art. 12. Keine Befunde in den Köpfen. 13. § 29a Übergang. 14. Rechtsprechungsangaben. 15. Fragen und veraltete Verweise.
 
 **Urteil: nach kleinem Fix** (vor dem Merge 1 bis 7 beheben; 2 als Eingabe oder klar ausgewiesene Einschränkung).
+
+## Erledigung
+
+Alle 15 Befunde wurden am Normtext geprüft; alle tragen.
+
+1. § 32a: galt mit demselben Inhalt seit 1. Juli 2010 (Fassung 2010 mit „Kranke“), § 32b ist neu. `abwaegung` rechnet ab diesem Tag, der Satz
+   im Kopf ist berichtigt. Andere Angaben ‚neu seit …‘ in den elf Köpfen gab es nicht.
+2. Minderjährige: neuer Ausgang `Zeitlich.paragraf40ff` mit Eingabe `volljaehrig` bei §§ 22, 34, 34a, 36, 36a, dazu bei § 33
+   (`Beschraenkung.pruefe`, nur mehrere Räume oder Bereiche). §§ 13 bis 16a und § 35 ändern die §§ 40 ff nicht; § 37 gilt im Eilfall
+   unverändert.
+3. § 13: `uebtVertretungAus := namhaftGemacht`; die Schulung bleibt Voraussetzung der Namhaftmachung (`zulaessig`).
+4. Polizeifrage neu: Voraussetzungen der Ausnahmen, kein Einsichtsrecht, Maßnahmenbeschwerde binnen sechs Wochen (an `VwGVG.Beschwerde`
+   angeschlossen), daneben das Unterbringungsgericht.
+5. Medikamentenfrage: Fall ohne Vertretung, Verlangen nach § 36a Abs 1 Z 3, Annahmen volljährig und keine Patientenverfügung.
+6. Patientenverfügung: Eingaben `patientenverfuegung` und `unangewendet`, `ablehnungAus` schließt an `PatVG` an. Aus RS0135505 (OGH
+   7 Ob 78/25h gelesen) folgt: Die Verfügung wirkt auch bei § 36 Abs 3 und bleibt nur nach Abwägung bei ernstlicher und erheblicher
+   Fremdgefährdung unangewendet. Zu § 37 sagt die Entscheidung nichts; das bleibt Wortlautfrage für Paket 2 (§ 12 PatVG).
+7. Übergang: Jede der beiden Anordnungen des § 42 Abs 5 genügt, in beiden Richtungen; als Lesart mit Gegenlesart ausgewiesen. § 9 wird nach
+   dem Tag der Amtshandlung beurteilt, § 25 Abs 3 nur nach Abs 6 (§ 29 Abs 2 Satz 3 ebenso).
+8. Gerichtsfrist: `UbG.Fristen` verschiebt auch Fristen des Gerichts; dieselbe Antwort, als gewählte Lesart mit Grenztest.
+9. § 9 Abs 4: Zwang nur, wenn die Vorführung nach Abs 2 oder Abs 3 zulässig ist.
+10. Durchreichen und Konstanten: `vereinNebenVertreter`, `ermittlungen`, `ergaenzung`, `auskunftspersonVernehmen` gestrichen
+    (`@nicht-modelliert`); `verhaeltnis` und `betreuungBemuehen` rechnen jetzt eine Folge. Wertungen statt `Bool`: Entscheidungsfähigkeit,
+    besondere Heilbehandlung, die Annahmen nach § 9 Abs 3 Z 2 und Z 3, der Grund für die Annahme (§ 11), die Krisensituation (§ 25 Abs 3).
+11. Spannungen: zwei mit Art (Öffentlichkeit, Patientenverfügung), die übrigen als Wortlautfragen.
+12. Jeder Kopf hat Befundzeilen mit Satzname.
+13. § 29a: zwei Zeitpunkte mit beiden Grenztagen.
+14. LVwG NÖ M-48/001-2025 und M-29/001-2026 eingeordnet; RS0076093 mit Hinweis auf § 2 Abs 3 Z 15.
+15. Fragen und `UbG/Aufnahme.lean` berichtigt.
+
+**Offen für Paket 2:** die §§ 37 bis 47 selbst. Bei Minderjährigen ändern auch § 40b (Verfahrensfähigkeit) und § 40c Abs 1 und 3 (zweites
+Zeugnis, Anhörung) Stellen der älteren Module `Aufnahme` und `Kontrolle`, die dieser Fix nicht anfasst.
+
+**Geänderte veröffentlichte Ergebnisse:** nur `UbG.Beschraenkung.pruefe` (Eintrag in `CORRECTIONS.md`).
+
+**Mutation:** 395 gültige Mutanten, 369 getötet, 26 überlebt (nur vertauschte Argumente und Beispieldaten); Tabelle im Paketbericht.
+
+**Prüfungen:** geänderte Module und `Fragen.Unterbringung` mit `--wfail`; Quellenprüfung ohne Selbsttests, Hinweise, Stellen (streng),
+Zitat-Gate, Kernlogik, Hash-Gate, RIS- und Gesetzestests grün. Kein Gate. Ein Vollbau wurde durch einen Fehler im Befehl (leere Zielliste)
+begonnen und nach rund zehn Minuten abgebrochen.
