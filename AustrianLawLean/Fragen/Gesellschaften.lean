@@ -2,6 +2,8 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.AufsichtsratAufgaben
+import AustrianLawLean.AktG.AufsichtsratWahl
 import AustrianLawLean.GenG.Genossenschaft
 
 /-!
@@ -69,6 +71,33 @@ open AktG.Grundzuege in
 theorem frage_ag_kapital :
     grundkapitalOk 7000000 = true ∧ grundkapitalOk 6999900 = false ∧
     einforderungOk 7000000 1750000 = true ∧ einforderungOk 7000000 1749900 = false := by
+  decide
+
+open AktG.VorstandVertretung in
+/-- **Frage:** Ein Vorstand hat den Vertrag allein unterschrieben. Gilt er?
+    **Antwort:** Bei mehreren Vorstandsmitgliedern müssen ohne andere Regel alle zusammenwirken (§ 71 Abs 2 AktG). Die Satzung, also die Gründungsurkunde der AG, kann Einzelvertretung erlauben. Dann bindet die Unterschrift die AG. Auch eine Ermächtigung durch den Vorstand für dieses Geschäft genügt. Sehen Sie im Firmenbuch nach, wie die Vertretung geregelt ist. -/
+theorem frage_vorstand_allein :
+    wirksamVertreten71 ⟨2026, 12, 24⟩ .gesetzlich ⟨2, [.vorstandsmitglied], false⟩ = some .ausgeschlossen ∧
+    wirksamVertreten71 ⟨2026, 12, 24⟩ (.satzung .einzeln) ⟨2, [.vorstandsmitglied], true⟩ = some .besteht ∧
+    wirksamMitErmaechtigung71 ⟨2026, 12, 24⟩ .gesetzlich ⟨2, [.vorstandsmitglied], false⟩ .ja = some .besteht := by
+  decide
+
+open AktG.AufsichtsratAufgaben in
+/-- **Frage:** Der Aufsichtsrat hat dem Geschäft nicht zugestimmt. Ist Ihr Vertrag mit der AG trotzdem gültig?
+    **Antwort:** Grundsätzlich ja. Die Zustimmung nach § 95 Abs 5 AktG bindet den Vorstand nur innen (§ 74 Abs 2 AktG). Anders ist es, wenn Sie wussten oder erkennen mussten, dass der Vorstand seine Befugnis überschreitet (OGH RS0019708). Dann kann sich die AG darauf berufen. -/
+theorem frage_ohne_zustimmung :
+    ohneZustimmungGegenDritte95 ⟨2026, 12, 24⟩ .nein .nein = some .ausgeschlossen ∧
+    ohneZustimmungGegenDritte95 ⟨2026, 12, 24⟩ .ja .nein = some .besteht ∧
+    ohneZustimmungGegenDritte95 ⟨2026, 12, 24⟩ .nein .ja = some .besteht := by
+  decide
+
+open AktG.AufsichtsratWahl in
+/-- **Frage:** Wir haben 35 % der Stimmen. Bekommen wir jemanden in den Aufsichtsrat?
+    **Antwort:** Vielleicht, wenn dieselbe Hauptversammlung mindestens drei Mitglieder wählt. Bringt Ihre Person in allen früheren Abstimmungen ein Drittel der abgegebenen Stimmen und wird nicht gewählt, muss sie für die letzte Stelle als gewählt erklärt werden. Sie muss aber auch für diese Stelle kandidieren. Sitzt schon ein so gewähltes Mitglied im Aufsichtsrat, gilt das nicht (§ 87 Abs 4 AktG). -/
+theorem frage_minderheit_aufsichtsrat :
+    minderheitsvertreter87 ⟨2026, 12, 24⟩ false 3 false true [⟨35, 100, false⟩, ⟨35, 100, false⟩] = some .besteht ∧
+    minderheitsvertreter87 ⟨2026, 12, 24⟩ false 3 true true [⟨35, 100, false⟩, ⟨35, 100, false⟩] = some .nichtGeregelt ∧
+    minderheitsvertreter87 ⟨2026, 12, 24⟩ false 3 false false [⟨35, 100, false⟩, ⟨35, 100, false⟩] = some .nichtGeregelt := by
   decide
 
 /-! ## Genossenschaft -/
