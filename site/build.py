@@ -324,10 +324,10 @@ THEMA_GESETZ = {
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
-       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG",
+       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
-       "FSGGV LandesProstitution KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
+       "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
     7: "BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG "
        "GebAG VolksAG RATG GemeindeOrdnung BgldGO KtnAGO NOeGO OoeGO SbgGO StmkGO TirGO KtnPFG SbgPFG VbgPFG KtnFwG NOeFwG OoeFwG StmkFwG VbgFwG WrFwG TirLFG SbgFwG BgldFwG",
@@ -1744,6 +1744,7 @@ FRAGEN_GRUPPE = {
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
+    "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "Bergfuehrer": 2, "Ortsbild": 2, "Rettungsdienst3": 2, "Krankenanstalten": 1,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
@@ -1768,8 +1769,10 @@ FRAGEN_GRUPPE = {
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
     "LandesVeranstaltungenRest": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungenRest.lean
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
+    "ProstitutionLaender": 7,  # AustrianLawLean/Fragen/ProstitutionLaender.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
+    "Musikschulen": 5,  # AustrianLawLean/Fragen/Musikschulen.lean
     "Feuerwehr": 6, "Jagdgesetze": 4,
     "FeuerwehrLaender": 6,  # AustrianLawLean/Fragen/FeuerwehrLaender.lean
     "GemeindeVertragsbedienstete": 2,  # AustrianLawLean/Fragen/GemeindeVertragsbedienstete.lean

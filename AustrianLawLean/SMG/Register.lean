@@ -122,7 +122,7 @@ und 4: Die drei Monate laufen ab dem letzten wahrgenommenen Termin.
 
 ## Nicht modelliert
 
-* Die Verarbeitung, Löschung und Auskunft aus den Registern (§§ 24d und 25, Paket 2).
+* Die Verarbeitung, Löschung und Auskunft aus den Registern (§§ 24d bis 26a: siehe `Registerdaten`).
 * @nicht-modelliert p24a/abs1/satz2: Verständigung der Gesundheitsbehörde ohne weitere Unterscheidung.
 * @nicht-modelliert p24c/abs3: Formvorschrift (elektronisch, auch online).
 

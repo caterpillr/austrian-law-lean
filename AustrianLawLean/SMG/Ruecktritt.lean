@@ -7,6 +7,8 @@ import AustrianLawLean.StPO.Diversion
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Suchtmittelgesetz (Gesetzesnummer
 10011040): § 35 (`NOR40180744`), § 37 (`NOR40093196`), § 38 (`NOR40173757`).
 
+Gerechnet ist nur die heutige Rechtslage; die gerechneten §§ 35, 37 und 38 gelten so seit dem 1. Juni 2016. Für frühere Tage gibt das Modul keine verlässliche Antwort.
+
 Zitate:
 * **§ 35 Abs 1 SMG:** „Die Staatsanwaltschaft hat unter den in den Abs. 3 bis 7 genannten
   Voraussetzungen und Bedingungen von der Verfolgung einer Straftat nach den §§ 27 Abs. 1 oder 2 oder

@@ -16,9 +16,142 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
       ],
       "notiz": "Abs 2 (Bäckereien ab 5:30 Uhr) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40008998",
+      "hash": "sha256:733cff3d43e3e4e78035f423eaac0852d915f9879d5ae670afaf487349831311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40011949",
+      "hash": "sha256:c35d97f802c7c74a9ec9253e3c78c6b3544a6eee1bad433f2ce949b6390a2d3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ],
+      "historisch": [
+        "LSB40009000"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40013703",
+      "hash": "sha256:58301818d3611a0c418f9df94caeb03b5694bdcac777e2060137d678c368fad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40009002",
+      "hash": "sha256:e821179b4c37cd14851ff386739ef3dc48cfce39fe9d8c61185e8ae6b5860aaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40009003",
+      "hash": "sha256:cabde97c2a08c3c3c3fcafc5fb2eb74e36ac0f48307ddfa05937ac23376551ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40024702",
+      "hash": "sha256:f1332c79efea3289a3e5f3ff79b0e4342d19a4064d43b69cf14e276faa6c910c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ],
+      "historisch": [
+        "LSB40024700"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40027245",
+      "hash": "sha256:79b854e974b809286885b374d7146fbaa0ee750d912ba11dcb72163c9ac575e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40015998",
+      "hash": "sha256:4daf73bf87efd588d937216c5d2191531cdbbb8a9a6adafa5b28b9a85cce26fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Öffnungszeitenverordnung 2008",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000537",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40027246",
+      "hash": "sha256:c8300371a24fbe4e8d8b90c72ec97984f7a9b55ae2f4b2802d6c4637e96d8869",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOeffnV/Offenhaltezeiten.lean"
+      ]
     }
   ]
 }
