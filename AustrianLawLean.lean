@@ -2261,8 +2261,12 @@ import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.HBeG.Betreuung
 import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.HbG.Beendigung
+import AustrianLawLean.HbG.Dienstverhinderung
 import AustrianLawLean.HbG.Entgelt
+import AustrianLawLean.HbG.Entlassung
 import AustrianLawLean.HbG.Geltung
+import AustrianLawLean.HbG.Pflichten
+import AustrianLawLean.HbG.Raeumung
 import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Entgelt
@@ -2294,8 +2298,12 @@ import AustrianLawLean.HG.Anerkennung
 import AustrianLawLean.HG.Erloeschen
 import AustrianLawLean.HG.Fristen
 import AustrianLawLean.HG.Zulassung
+import AustrianLawLean.HGG.Besoldung
 import AustrianLawLean.HGG.Bezuege
+import AustrianLawLean.HGG.Einkommen
+import AustrianLawLean.HGG.Entschaedigung
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.HGG.Verjaehrung
 import AustrianLawLean.HOG.Anspruch
 import AustrianLawLean.HOG.Rente
 import AustrianLawLean.HOG.Verfahren
