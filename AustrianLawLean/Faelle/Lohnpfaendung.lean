@@ -1,7 +1,8 @@
 import AustrianLawLean.EO.Existenzminimum
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.IO.Schuldenregulierung
-import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.AbschoepfungTreuhaender
+import AustrianLawLean.IO.Restschuldbefreiung
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
@@ -55,7 +56,7 @@ zwölf Jahren schon einmal ein Abschöpfungsverfahren hatte?
   9 270 Euro (11,6 % der Gesamtschulden).
 * **Variante (`jonas_variante_sperre`):** Wurde vor zwölf Jahren ein Abschöpfungsverfahren eingeleitet,
   ist der Zahlungsplan wieder zulässig (Sperre zehn Jahre), das neue Abschöpfungsverfahren aber noch
-  nicht (Sperre 20 Jahre, auf Antrag eines Gläubigers).
+  nicht (Sperre 20 Jahre, auf Antrag eines Gläubigers), wenn das alte mit einer Restschuldbefreiung endete.
 
 ## Verwendete Normen
 
@@ -168,19 +169,24 @@ theorem jonas_zahlungsplan :
     Schuldenregulierung.weg (zahlungsplan none) .ja [] .nein .nein abstimmung = .abschoepfungPruefen := by
   decide +kernel
 
+/-- Antrag und Eröffnung; angenommen ist, dass das Gericht am 14. Dezember 2026 eröffnet. -/
+def tage : Abschoepfung.Tage := ⟨⟨2026, 12, 14⟩, antragsdatum⟩
+
 /-- Teil 5: Was Jonas als Verbraucher am 4. Dezember 2026 offensteht (§ 283 Abs 9 IO): nur der
     Abschöpfungsplan mit fünf Jahren; der Tilgungsplan ist für Verbraucher seit dem 17. Juli 2026 nicht
     mehr möglich. Der Treuhänder erhält 60 mal 285 Euro und zehnmal 85 Euro, zusammen 17 950 Euro; nach
     Kosten von 1 500 Euro (ohne Masseforderungen) bleiben 16 450 Euro für die Insolvenzgläubiger, mehr
-    als 20 % der Gesamtschulden. Nach drei Jahren gibt es noch keine Restschuldbefreiung, nach fünf ja. -/
+    als 20 % der Gesamtschulden. Angenommen ist, dass die Einleitung am 1. März 2027 rechtskräftig wird: Bis
+    1. März 2032 läuft das Verfahren, am Tag danach ist er zu befreien. -/
 theorem jonas_abschoepfung :
+    let lage : Restschuldbefreiung.Lage := ⟨antragsdatum, Restschuldbefreiung.laufzeitEnde ⟨2027, 3, 1⟩ .abschoepfungsplan, [(gesamtschulden, 1645000)], .keiner⟩
     Abschoepfung.offenePlaene true antragsdatum = [.abschoepfungsplan] ∧
-    Abschoepfung.entscheide {} true true = .eingeleitet ∧
+    Abschoepfung.entscheide true tage .abschoepfungsplan [] .ja = some .eingeleitet ∧
     Abschoepfung.Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
-    Abschoepfung.restschuldbefreiung .abschoepfungsplan 3 false false = false ∧
-    Abschoepfung.restschuldbefreiung .abschoepfungsplan 5 false false = true ∧
+    lage.ergebnis ⟨2032, 3, 1⟩ = some .laeuft ∧
+    lage.ergebnis ⟨2032, 3, 2⟩ = some .befreit ∧
     60 * 28500 + 10 * 8500 = 1795000 ∧
-    Abschoepfung.verteile 1795000 0 150000
+    AbschoepfungTreuhaender.verteile 1795000 0 150000
       = { masse := 0, kosten := 150000, glaeubiger := 1645000 } ∧
     20 * gesamtschulden < 100 * 1645000 := by
   decide
@@ -192,9 +198,9 @@ theorem jonas_abschoepfung :
 theorem jonas_altfall_tilgungsplan :
     Plan.tilgungsplan ∈ Abschoepfung.offenePlaene true { jahr := 2026, monat := 7, tag := 16 } ∧
     Plan.tilgungsplan ∈ Abschoepfung.offenePlaene false antragsdatum ∧
-    Abschoepfung.restschuldbefreiung .tilgungsplan 3 false false = true ∧
+    Restschuldbefreiung.laufzeitEnde ⟨2027, 3, 1⟩ .tilgungsplan = ⟨2030, 3, 1⟩ ∧
     36 * 28500 + 6 * 8500 = 1077000 ∧
-    Abschoepfung.verteile 1077000 0 150000
+    AbschoepfungTreuhaender.verteile 1077000 0 150000
       = { masse := 0, kosten := 150000, glaeubiger := 927000 } ∧
     11 * gesamtschulden < 100 * 927000 ∧ 100 * 927000 < 12 * gesamtschulden := by
   decide
@@ -205,8 +211,8 @@ theorem jonas_altfall_tilgungsplan :
 theorem jonas_variante_sperre :
     (zahlungsplan (some ⟨2014, 12, 4⟩)).unzulaessig = .nein ∧
     (zahlungsplan (some ⟨2018, 12, 4⟩)).unzulaessig = .ja ∧
-    Abschoepfung.entscheide { jahreSeitAbschoepfung := some 12 } true true = .abgewiesen ∧
-    Abschoepfung.entscheide { jahreSeitAbschoepfung := some 12 } false true = .eingeleitet := by
+    Abschoepfung.entscheide true tage .abschoepfungsplan [⟨.frueher ⟨2014, 12, 4⟩ .restschuldbefreiung, true, .ja⟩] .ja = some .abgewiesen ∧
+    Abschoepfung.entscheide true tage .abschoepfungsplan [⟨.frueher ⟨2014, 12, 4⟩ .restschuldbefreiung, false, .ja⟩] .ja = some .eingeleitet := by
   decide +kernel
 
 end AustrianLawLean.Faelle.Lohnpfaendung
