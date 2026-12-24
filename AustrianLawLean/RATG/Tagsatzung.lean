@@ -23,6 +23,7 @@ Zitate (Anlage 1):
 
 Abgefragt am 24. Dezember 2026 (RIS Justiz) zur Norm ‚RATG TP2‘ (29 Treffer) und ‚RATG TP3A‘ (17 Treffer), mit Text. VwGH und VfGH: nicht abgefragt.
 
+* **RW0000884** (`ECLI:AT:OLG0009:2017:RW0000884`, 133R122/17i; 1R171/18a; 2017-12-05): »Der Auftrag, die Parteien über den Termin der Befundaufnahme zu informieren, kommt einer Aufforderung gleich, die Parteien beizuziehen.« Dagegen LG Klagenfurt 3R197/13z (RKL0000132, 2013-10-16): »Der vom Gericht an den Sachverständigen erteilte Auftrag, die Parteien(vertreter) vom Termin der Befundaufnahme „zu verständigen“, stellt keinen gerichtlichen Auftrag zur Beiziehung der Parteienvertreter iSd TP 3A III. RATG dar (hier: Befundaufnahme im Beweissicherungsverfahren).« Ob eine Verständigung genügt, sehen die Gerichte verschieden; `gerichtlicherAuftrag` ist eine Eingabe.
 * **RL0000224** (`ECLI:AT:OLG0459:2023:RL0000224`, 11Rs59/23k; 2023-08-28): »Ohne Vergleichsabschluss kommt eine Honorierung nach TP 2 II Z 1 lit c letzter Fall RATG nicht in Betracht.« Trägt: ohne Vergleichsabschluss nicht TP 2 II Z 1 lit c.
 * **RW0000495** (`ECLI:AT:OLG0009:2010:RW0000495`, 16R180/10y; 2010-10-15): »Ergeht der Auftrag an den Sachverständigen, den Parteien Gelegenheit zur Teilnahme an der Befundaufnahme zu geben, so gibt das Gericht damit zu erkennen, dass es die Beiziehung der Parteien für notwendig erachtet. Dies gilt insbesondere in Prozessen, wo die Beiziehung der Parteienvertreter zur Befundaufnahme sinnvoll ist, weil dadurch ein Beitrag zur Aufklärung des Sachverhaltes und/oder zur vollständigen Beachtung des Verfahrensstoffes geleistet werden kann, wie beispielsweise in Bauprozessen. Der Auftrag der Verständigung ist ein ausdrücklicher Auftrag, weshalb die Kosten für die Teilnahme an der Befundaufnahme in diesem Fall nach TP 3A III zu RAT zu bestimmen sind« Zum ausdrücklichen Auftrag zur Beiziehung bei der Befundaufnahme; `gerichtlicherAuftrag` ist eine Eingabe.
 * **RGZ0000085** (`ECLI:AT:LG00638:2013:RGZ0000085`, 4R42/13w; 2013-03-18): »Erteilt das Exekutionsgericht dem Sachverständigen keinen "ausdrücklichen Auftrag" zur Beiziehung der Parteienvertreter ist deren Teilnahme an der Befundaufnahme im Zwangsversteigerungsverfahren (in der Regel) nicht nach TP 3A, sondern nach TP 7 RATG zu honorieren.« Ohne Auftrag (hier im Zwangsversteigerungsverfahren) in der Regel TP 7; abweichend LG Klagenfurt (RKL0000101: TP 3A). Offen.
@@ -79,6 +80,8 @@ inductive Tagsatzung where
 /-- Die Tarifpost der Tagsatzung; `none`: in den Tarifposten nicht geregelt.
 @key 10002143/anl1/z1/satz1
 @key 10002143/anl1/z2/satz1
+@key 10002143/anl1/z2/lita
+@key 10002143/anl1/z2/litb
 @key 10002143/anl1/z3/satz1 -/
 def rang : Tagsatzung → Option Post
   | .zivilprozess erstreckt urteil vergleich unterblieben =>
@@ -121,25 +124,48 @@ def weitereStunde (f : Fassung) (tag : Datum) (p : Post) (bmgl : Nat) (verbandsk
     let c := if verbandsklageAbhilfe then weiterCapVerbandsklage p else betrag f (weiterCapGrund p)
     some ((((ohne.deckel erste).anteil 1 2).deckel c).huelle ((ohne.anteil 1 2).deckel c))
 
-/-- Verbandsklage auf Abhilfe: nur im Zivilprozess und in Rechtsmittelverhandlungen. -/
-def verbandsklageMoeglich : Tagsatzung → Bool
-  | .zivilprozess .. | .berufungOderRekurs | .revisionOderRevisionsrekurs => true
+/-- Ob die Tagsatzung in einem Zivilprozess oder seinen Rechtsmitteln stattfinden kann, also auch in einer Verbandsklage. Die
+    Befundaufnahme gibt es in allen Verfahren. -/
+def imZivilprozessMoeglich : Tagsatzung → Bool
+  | .zivilprozess .. | .berufungOderRekurs | .revisionOderRevisionsrekurs | .befundaufnahme _ | .vorabentscheidungEuGH => true
   | _ => false
 
+/-- Erste Stunde und jede weitere begonnene Stunde nach den Höchstbeträgen mit oder ohne Verbandsklage. -/
+def stundensumme (f : Fassung) (tag : Datum) (p : Post) (bmgl minuten : Nat) (verbandsklageHoechst : Bool) : Option Spanne :=
+  match ansatz tag p bmgl verbandsklageHoechst, weitereStunde f tag p bmgl verbandsklageHoechst with
+  | some erste, some weiter => some (erste.plus (weiter.mal (weitereStunden minuten)))
+  | _, _ => none
+
 /-- Die Entlohnung einer Tagsatzung: erste Stunde nach Abschnitt I, jede weitere begonnene Stunde die Hälfte; vor dem EuGH doppelt.
-    Ohne Einheitssatz, Zuschläge und Umsatzsteuer. `none`: nicht geregelt, vor der Fassung oder Verbandsklage, wo es keine gibt.
+    Ohne Einheitssatz, Zuschläge und Umsatzsteuer. Bei der Befundaufnahme in einer Verbandsklage ist offen, ob der besondere
+    Höchstbetrag gilt (er nennt nur die Tagsatzungen des Abschnitts II, die Befundaufnahme steht in Abschnitt III): die Spanne reicht
+    vom Betrag mit diesem bis zum Betrag mit dem allgemeinen Höchstbetrag. Ob der Höchstbetrag der Verbandsklage in der
+    Vorabentscheidung mitverdoppelt wird, regelt der Text nicht.
 @key 10002143/anl1/z2/s2 -/
-def entgelt (tag : Datum) (t : Tagsatzung) (bmgl minuten : Nat) (verbandsklageAbhilfe : Bool) : Option Spanne :=
-  if verbandsklageAbhilfe && !verbandsklageMoeglich t then none
-  else
-    match rang t, fassungAm tag with
-    | some p, some f =>
-      match ansatz tag p bmgl verbandsklageAbhilfe, weitereStunde f tag p bmgl verbandsklageAbhilfe with
-      | some erste, some weiter =>
-        let gesamt := erste.plus (weiter.mal (weitereStunden minuten))
-        some (if t = .vorabentscheidungEuGH then gesamt.mal 2 else gesamt)
-      | _, _ => none
-    | _, _ => none
+def entgelt (tag : Datum) (t : Tagsatzung) (bmgl minuten : Nat) (verbandsklageAbhilfe : Bool) : Entlohnung :=
+  match verbandsklagePruefung (imZivilprozessMoeglich t) verbandsklageAbhilfe with
+  | none => .unmoeglich
+  | some vk =>
+    match fassungAm tag with
+    | none => .vorDerFassung
+    | some f =>
+      match rang t with
+      | none => .nichtGeregelt
+      | some p =>
+        if vk && t == .vorabentscheidungEuGH then .nichtGeregelt
+        else
+          match stundensumme f tag p bmgl minuten vk with
+          | none => .vorDerFassung
+          | some x =>
+            match t with
+            | .vorabentscheidungEuGH => .betrag (x.mal 2)
+            | .befundaufnahme _ =>
+              if vk then
+                match stundensumme f tag p bmgl minuten false with
+                | some y => .betrag (x.huelle y)
+                | none => .vorDerFassung
+              else .betrag x
+            | _ => .betrag x
 
 /-! ## Wartezeit und Abberaumung -/
 
@@ -148,7 +174,7 @@ def wartehalbstunden (minuten : Nat) : Nat := (minuten - 30 + 29) / 30
 
 /-- Das Zuwarten zu einer Tagsatzung der TP 2 oder TP 3: je weitere halbe Stunde ein Viertel der Entlohnung nach TP 2, höchstens 6
     Euro (TP 2) oder 11,90 Euro (TP 3) in den Zahlen des Textes. `tagsatzungNachTP3`: welche Anmerkung gilt.
-@key 10002143/anl1/z2/lita -/
+@key 10002143/anl1/z2/satz1 -/
 def wartezeit (tag : Datum) (tagsatzungNachTP3 : Bool) (bmgl minuten : Nat) : Option Spanne :=
   match fassungAm tag, ansatz tag .tp2 bmgl false with
   | some f, some tp2 =>
@@ -159,7 +185,7 @@ def wartezeit (tag : Datum) (tagsatzungNachTP3 : Bool) (bmgl minuten : Nat) : Op
 /-- Die abberaumte oder mangels Zustellausweises nicht abgehaltene Tagsatzung, zu der der Rechtsanwalt erschienen ist: die Hälfte
     der Entlohnung nach TP 2, höchstens 11,90 Euro (TP 2) oder 23,30 Euro (TP 3). Ohne diese Voraussetzungen nichts nach dieser
     Anmerkung.
-@key 10002143/anl1/z2/litb -/
+@key 10002143/anl1/z3/satz1 -/
 def abberaumt (tag : Datum) (tagsatzungNachTP3 erschienen nichtRechtzeitigVerstaendigt ohneZustellausweis : Bool)
     (bmgl : Nat) : Option Spanne :=
   if !(erschienen && (nichtRechtzeitigVerstaendigt || ohneZustellausweis)) then some (genau 0)
@@ -181,9 +207,9 @@ theorem ratgTagsatzung_rang :
 /-- 5 000 Euro, TP 3 A am 10. März 2026: 0, 60 und 61 Minuten. Eine Stunde 208,20, die angefangene zweite noch einmal 104,10. -/
 theorem ratgTagsatzung_stunden :
     weitereStunden 0 = 0 ∧ weitereStunden 60 = 0 ∧ weitereStunden 61 = 1 ∧ weitereStunden 120 = 1 ∧ weitereStunden 121 = 2 ∧
-      entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 60 false = some (genau 20820) ∧
-      entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 61 false = some (genau 31230) ∧
-      entgelt ⟨2026, 3, 10⟩ .vorabentscheidungEuGH 500000 45 false = some (genau 62440) := by decide +kernel
+      entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 60 false = .betrag (genau 20820) ∧
+      entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 61 false = .betrag (genau 31230) ∧
+      entgelt ⟨2026, 3, 10⟩ .vorabentscheidungEuGH 500000 45 false = .betrag (genau 62440) := by decide +kernel
 
 /-- Die ersten 30 Minuten Wartezeit sind frei; bei 5 000 Euro ist das Viertel von TP 2 über dem Höchstbetrag. -/
 theorem ratgTagsatzung_wartezeit :
@@ -197,11 +223,27 @@ theorem ratgTagsatzung_abberaumt :
       abberaumt ⟨2026, 3, 10⟩ true true false true 500000 = some (genau 3510) ∧
       abberaumt ⟨2026, 3, 10⟩ false false true true 500000 = some (genau 0) := by decide +kernel
 
-/-- Die Verbandsklage-Höchstbeträge gibt es nur im Zivilprozess und im Rechtsmittelverfahren, erst ab dem 18. Juli 2024. -/
+/-- Die Verbandsklage-Höchstbeträge gibt es nur im Zivilprozess und im Rechtsmittelverfahren, erst ab dem 18. Juli 2024; außerhalb
+    ist die Eingabe unmöglich. -/
 theorem ratgTagsatzung_verbandsklage :
-    entgelt ⟨2026, 3, 10⟩ (.ausserstreit false false false) 500000000 60 true = none ∧
-      entgelt ⟨2024, 7, 17⟩ (.zivilprozess false false false false) 500000000 60 true = none ∧
-      entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000000 61 true = some ⟨318550, 318560⟩ := by
+    entgelt ⟨2026, 3, 10⟩ (.ausserstreit false false false) 500000000 60 true = .unmoeglich ∧
+      entgelt ⟨2026, 3, 10⟩ (.exekution false true false) 500000000 60 true = .unmoeglich ∧
+      entgelt ⟨2026, 3, 10⟩ (.insolvenz true) 500000000 60 true = .unmoeglich ∧
+      entgelt ⟨2024, 7, 17⟩ (.zivilprozess false false false false) 500000000 60 true = .vorDerFassung ∧
+      entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000000 61 true = .betrag ⟨318550, 318560⟩ ∧
+      entgelt ⟨2026, 3, 10⟩ .berufungOderRekurs 500000000 60 true = .betrag (genau 265150) ∧
+      entgelt ⟨2026, 3, 10⟩ .revisionOderRevisionsrekurs 500000000 60 true = .betrag (genau 318260) ∧
+      entgelt ⟨2026, 3, 10⟩ .vorabentscheidungEuGH 500000000 60 true = .nichtGeregelt ∧
+      entgelt ⟨2026, 3, 10⟩ (.befundaufnahme false) 500000000 60 true = .nichtGeregelt ∧
+      entgelt ⟨2004, 3, 10⟩ (.zivilprozess false false false false) 500000 60 false = .vorDerFassung := by
+  decide +kernel
+
+/-- Die Befundaufnahme im Verbandsklageverfahren: an einer großen Grundlage reicht die Spanne vom Höchstbetrag der Verbandsklage bis
+    zum allgemeinen, an einer kleinen sind beide gleich. -/
+theorem ratgTagsatzung_befund_verbandsklage :
+    entgelt ⟨2026, 3, 10⟩ (.befundaufnahme true) 10000000000 60 true = .betrag ⟨212370, 2077060⟩ ∧
+      entgelt ⟨2026, 3, 10⟩ (.befundaufnahme true) 10000000000 60 false = .betrag (genau 2077060) ∧
+      entgelt ⟨2026, 3, 10⟩ (.befundaufnahme true) 500000 61 true = .betrag (genau 31230) := by
   decide +kernel
 
 /-- Jedes Merkmal allein und die Höchstbeträge der weiteren Stunde (Grundzahlen). -/
@@ -250,7 +292,7 @@ theorem ratgTagsatzung_textzahlen :
 
 /-- Ab 2008 wird der Höchstbetrag je weiterer Stunde mit dem Zuschlag der Verordnung 2007 erhöht (11,5 vH, nicht 4 vH). -/
 theorem ratgTagsatzung_weiterCap2008 :
-    entgelt ⟨2010, 6, 1⟩ (.zivilprozess false false false false) 10000000000 121 false = some ⟨3090840, 3090860⟩ := by
+    entgelt ⟨2010, 6, 1⟩ (.zivilprozess false false false false) 10000000000 121 false = .betrag ⟨3090840, 3090860⟩ := by
   decide +kernel
 
 end AustrianLawLean.RATG.Tagsatzung

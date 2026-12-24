@@ -4,6 +4,7 @@ import AustrianLawLean.RATG.Geltung
 import AustrianLawLean.RATG.Zuschlaege
 import AustrianLawLean.RATG.Schriftsaetze
 import AustrianLawLean.RATG.Tagsatzung
+import AustrianLawLean.RATG.Einheitssatz
 import AustrianLawLean.RATG.Nebenleistungen
 import AustrianLawLean.AussStrG.Unterhaltsverfahren
 
@@ -79,20 +80,29 @@ theorem frage_drei_beklagte :
 
 /-! ## Was kostet eine einzelne Leistung? -/
 
-open RATG.Schriftsaetze in
+open RATG.Schriftsaetze RATG.Einheitssatz in
 /-- **Frage:** Ein Handwerker klagt 5 000 Euro Werklohn ein. Was kostet allein die Klage nach dem Tarif (Stand 2026)?
-    **Antwort:** Lässt sich der Sachverhalt kurz darstellen, 104,60 Euro, sonst 208,20 Euro. Dazu kommen der Einheitssatz (hier
-    60 Prozent), die Umsatzsteuer und die Gerichtsgebühr. Ob eine kurze Darstellung möglich ist, entscheidet im Einzelfall das Gericht. -/
+    **Antwort:** Lässt sich der Sachverhalt kurz darstellen, 104,60 Euro, sonst 208,20 Euro. Dazu kommt der Einheitssatz, bei einer
+    solchen Klage in der Regel doppelt, also 120 Prozent (bei 104,60 Euro sind das 125,52 Euro). Darf kein Zahlungsbefehl erlassen
+    werden (§ 244 Abs 2 ZPO), sind es nur 60 Prozent. Dazu kommen Umsatzsteuer und Gerichtsgebühr. Ob sich der Sachverhalt kurz
+    darstellen lässt, entscheidet im Einzelfall das Gericht. Gegenüber Ihrem eigenen Anwalt gilt der Tarif nur, wenn nichts anderes
+    vereinbart ist (§ 2 Abs 1 RATG). -/
 theorem frage_klage_5000 :
-    schriftsatzEntgelt ⟨2026, 3, 10⟩ .zivilprozess (.klage .artNachLitB .ja) false 500000 false = some (RATG.Tariftabelle.genau 10460) ∧
+    schriftsatzEntgelt ⟨2026, 3, 10⟩ .zivilprozess (.klage .artNachLitB .ja) false 500000 false =
+        .betrag (RATG.Tariftabelle.genau 10460) ∧
       schriftsatzEntgelt ⟨2026, 3, 10⟩ .zivilprozess (.klage .artNachLitB .nein) false 500000 false =
-        some (RATG.Tariftabelle.genau 20820) := by decide +kernel
+        .betrag (RATG.Tariftabelle.genau 20820) ∧
+      einheitssatz ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ 500000 10460 (.klage true)
+        ⟨true, false, false, 500000, true, false, false, false, false⟩ ⟨false, false, false, false⟩ = some 12552 ∧
+      einheitssatz ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ 500000 10460 (.klage true)
+        ⟨false, false, false, 500000, true, false, false, false, false⟩ ⟨false, false, false, false⟩ = some 6276 := by
+  decide +kernel
 
 open RATG.Nebenleistungen in
-/-- **Frage:** Mein Anwalt hat mich wegen meines Prozesses um 5 000 Euro angerufen, fünf Minuten. Was darf er dafür verrechnen?
-    **Antwort:** Nach dem Tarif 34,30 Euro (vier Zehntel der halben Stunde von 85,80 Euro), ohne Umsatzsteuer. Gegenüber dem Gegner
-    und oft auch gegenüber Ihnen ist der Anruf aber mit dem Einheitssatz auf die Hauptleistungen abgegolten (§ 23 RATG); Ihr Anwalt
-    darf Ihnen gegenüber statt des Einheitssatzes die einzelnen Nebenleistungen verrechnen. -/
+/-- **Frage:** Mein Anwalt hat mich wegen meines Prozesses um 5 000 Euro angerufen, fünf Minuten. Was darf dafür verrechnet werden?
+    **Antwort:** In der Regel ist der Anruf mit dem Einheitssatz auf die Hauptleistungen abgegolten (§ 23 RATG). Ihr Anwalt darf
+    Ihnen gegenüber aber stattdessen die Nebenleistungen einzeln verrechnen, nach dem Tarif 34,30 Euro ohne Umsatzsteuer (vier
+    Zehntel der halben Stunde von 85,80 Euro), sofern Sie nichts anderes vereinbart haben (§ 2 Abs 1 RATG). -/
 theorem frage_kurzer_anruf :
     besprechung ⟨2026, 3, 10⟩ false true 500000 5 = some (RATG.Tariftabelle.genau 3430) := by decide +kernel
 
@@ -100,9 +110,11 @@ open RATG.Tagsatzung in
 /-- **Frage:** Die Verhandlung im Zivilprozess um 5 000 Euro dauert 90 Minuten, der Sachverhalt wurde erörtert. Was kostet der Anwalt
     nach dem Tarif dafür?
     **Antwort:** 312,30 Euro: 208,20 Euro für die erste Stunde und 104,10 Euro für die angefangene zweite. Dazu kommen der
-    Einheitssatz und die Umsatzsteuer; Wegzeiten und Wartezeit sind hier nicht gerechnet. -/
+    Einheitssatz und die Umsatzsteuer; Wegzeiten und Wartezeit sind hier nicht gerechnet. Gegenüber Ihrem eigenen Anwalt gilt der
+    Tarif nur, wenn nichts anderes vereinbart ist (§ 2 Abs 1 RATG). -/
 theorem frage_verhandlung_90_minuten :
-    entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 90 false = some (RATG.Tariftabelle.genau 31230) := by
+    entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 90 false =
+      .betrag (RATG.Tariftabelle.genau 31230) := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Rechtsanwaltstarif

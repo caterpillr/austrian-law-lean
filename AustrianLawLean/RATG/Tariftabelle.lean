@@ -206,6 +206,26 @@ def ansatz (tag : Datum) (p : Post) (bmgl : Nat) (verbandsklageAbhilfe : Bool) :
     | none => none
     | some c => some ((ansatzOhneDeckel f (satz p) bmgl).deckel c)
 
+/-! ## Ergebnis mit Grund und die Verbandsklage -/
+
+/-- Die Entlohnung einer Leistung. Wo es keinen Betrag gibt, sagt der Konstruktor, warum. -/
+inductive Entlohnung where
+  | betrag (s : Spanne)
+  /-- Vor der gelesenen Fassung (oder bevor es das Verbandsklageverfahren auf Abhilfe gab). -/
+  | vorDerFassung
+  /-- Der Tarif regelt den Fall nicht. -/
+  | nichtGeregelt
+  /-- Die Eingabe kann so nicht vorkommen. -/
+  | unmoeglich
+  /-- Die Leistung fällt unter eine andere Tarifpost. -/
+  | andereTarifpost
+  deriving DecidableEq, Repr
+
+/-- Ob die Höchstbeträge für Verbandsklagen auf Abhilfe gelten. Die Verbandsklage (§§ 623 ff. ZPO) ist ein Zivilprozess; die
+    Anmerkungen gelten dort und in seinen Rechtsmitteln. `none`: Die Eingabe ‚Verbandsklage‘ passt nicht zum Verfahren. -/
+def verbandsklagePruefung (zivilprozessOderRechtsmittelDarin verbandsklageAbhilfe : Bool) : Option Bool :=
+  if !verbandsklageAbhilfe then some false else if zivilprozessOderRechtsmittelDarin then some true else none
+
 /-! ## Die Staffeln der Tarifposten 5 und 8 -/
 
 /-- TP 5: sechs feste Stufen bis 2 910 Euro, darüber je angefangene 1 450 Euro, höchstens der Deckel.
@@ -320,9 +340,13 @@ theorem ratgTarif_runden_wie_geltung :
       ratgRunden 1235 = none ∧ runden 1235 1 = ⟨1230, 1240⟩ ∧ ratgRunden (12349 / 10) = some 1230 ∧
       runden 12349 10 = genau 1230 := by decide +kernel
 
-/-- Die festen Stufen sind in jeder Fassung nach oben geordnet: eine höhere Stufe kostet nie weniger. -/
+/-- Die festen Stufen sind in jeder Fassung nach oben geordnet, und am Ansatz selbst kostet ein Cent mehr an jeder Stufen- und
+    Zuschlagsgrenze nie weniger (Stand 2026). -/
 theorem ratgTarif_monoton_stufen (p : Post) :
-    ((satz p).stufen.map (betrag .vo2023)).Pairwise (· ≤ ·) ∧ ((satz p).stufen.map (betrag .text)).Pairwise (· ≤ ·) := by
+    ((satz p).stufen.map (betrag .vo2023)).Pairwise (· ≤ ·) ∧ ((satz p).stufen.map (betrag .text)).Pairwise (· ≤ ·) ∧
+      (grenzen ++ [3482000, 3634000, 36336000]).map
+          (fun g => decide ((ansatzOhneDeckel .vo2023 (satz p) g).oben ≤ (ansatzOhneDeckel .vo2023 (satz p) (g + 1)).unten)) =
+        List.replicate 15 true := by
   cases p <;> decide +kernel
 
 /-- Die Gegenprobe zu OGH 8 Ob 32/26b (TP 3 C, 55 045,34 Euro) und zum Urteil erster Instanz in OLG Innsbruck 2R70/25y. -/

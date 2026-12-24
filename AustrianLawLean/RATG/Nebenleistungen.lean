@@ -40,6 +40,7 @@ Keine eigene Spannung geführt; die Wertungsfragen stehen unter ‚Annahmen‘.
 * Ob ein Schreiben einfach ist, ein Rechtsgutachten oder eine Vertragsurkunde, sind Eingaben.
 * Die halben Stunden der TP 7 werden aus Minuten gezählt; null Minuten sind keine begonnene halbe Stunde.
 * Wenn die Vornahme durch den Rechtsanwalt nach TP 7 Abs 1 nicht erforderlich war, gilt der erste Satz (Entlohnung wie bei Kanzleikräften).
+* Ebenso bei TP 7 Abs 2, wenn die Beteiligung aus besonderen Gründen nicht erforderlich war; LG Klagenfurt (RKL0000012) nennt TP 7 Abs 2 oder ausnahmsweise Abs 1.
 
 ## Nicht modelliert
 
@@ -110,13 +111,21 @@ def geschaeft (tag : Datum) (durchAnwalt : Bool) (erforderlich : Wertung) (bmgl 
   | _, _ => none
 
 /-- TP 7 Abs 2: Beteiligung an Exekutions- und Sicherungshandlungen: der Anwaltssatz, außer die Beteiligung war aus besonderen
-    Gründen nicht erforderlich (oder offen).
+    Gründen nicht erforderlich. Dann bleibt der Satz wie für Kanzleikräfte (Abs 1 Satz 1, als Lesart); ist das offen, die Spanne.
+    Fand keine Handlung statt, gebührt nach TP 7 nichts (RRD0000025, LG Ried). `none`: vor der Fassung.
 @key 10002143/anl1/z2/satz1 -/
 def vollzugsbeteiligung (tag : Datum) (handlungFandStatt : Bool) (nichtErforderlichAusBesonderenGruenden : Wertung) (bmgl minuten : Nat) :
-    Option Nat :=
-  if handlungFandStatt && nichtErforderlichAusBesonderenGruenden == .nein then
-    (jeHalbeStundeAnwalt tag bmgl).map (· * halbstunden minuten)
-  else none
+    Option Spanne :=
+  match jeHalbeStundeKanzlei tag bmgl, jeHalbeStundeAnwalt tag bmgl with
+  | some k, some a =>
+    let n := halbstunden minuten
+    if !handlungFandStatt then some (genau 0)
+    else
+      match nichtErforderlichAusBesonderenGruenden with
+      | .nein => some (genau (a * n))
+      | .ja => some (genau (k * n))
+      | .offen => some ⟨k * n, a * n⟩
+  | _, _ => none
 
 /-- TP 7 Abs 3: unter keine andere Tarifpost fallende Geschäfte, die regelmäßig ein Anwalt vornimmt: der Anwaltssatz.
 @key 10002143/anl1/z3/satz1
@@ -163,8 +172,9 @@ theorem ratgNeben_geschaefte :
     geschaeft ⟨2026, 3, 10⟩ false .nein 500000 31 = some (genau 6960) ∧
       geschaeft ⟨2026, 3, 10⟩ true .ja 500000 30 = some (genau 6960) ∧
       geschaeft ⟨2026, 3, 10⟩ true .offen 500000 30 = some ⟨3480, 6960⟩ ∧
-      vollzugsbeteiligung ⟨2026, 3, 10⟩ true .ja 500000 30 = none ∧ vollzugsbeteiligung ⟨2026, 3, 10⟩ true .nein 500000 30 = some 6960 ∧
-      vollzugsbeteiligung ⟨2026, 3, 10⟩ false .nein 500000 30 = none ∧
+      vollzugsbeteiligung ⟨2026, 3, 10⟩ true .ja 500000 30 = some (genau 3480) ∧
+      vollzugsbeteiligung ⟨2026, 3, 10⟩ true .nein 500000 30 = some (genau 6960) ∧
+      vollzugsbeteiligung ⟨2026, 3, 10⟩ false .nein 500000 30 = some (genau 0) ∧
       anwaltsgeschaeft ⟨2026, 3, 10⟩ true true 500000 30 = none := by decide +kernel
 
 /-- Die Höchstbeträge an einer großen Grundlage, die Wege der TP 7 und die Grenzen vor der Fassung. -/
@@ -174,7 +184,8 @@ theorem ratgNeben_deckel :
       geschaeft ⟨2026, 3, 10⟩ false .ja 500000 30 = some (genau 3480) ∧ geschaeft ⟨2026, 3, 10⟩ true .nein 500000 30 = some (genau 3480) ∧
       geschaeft ⟨2026, 3, 10⟩ true .ja 500000 0 = some (genau 0) ∧ geschaeft ⟨2004, 3, 10⟩ true .ja 500000 30 = none ∧
       anwaltsgeschaeft ⟨2026, 3, 10⟩ false true 500000 31 = some 13920 ∧ anwaltsgeschaeft ⟨2026, 3, 10⟩ false false 500000 30 = none ∧
-      vollzugsbeteiligung ⟨2026, 3, 10⟩ true .offen 500000 30 = none ∧
+      vollzugsbeteiligung ⟨2026, 3, 10⟩ true .offen 500000 30 = some ⟨3480, 6960⟩ ∧
+      vollzugsbeteiligung ⟨2004, 3, 10⟩ true .nein 500000 30 = none ∧
       besprechung ⟨2004, 3, 10⟩ false true 500000 9 = none ∧ briefentgelt ⟨2004, 3, 10⟩ .einfach 500000 = none ∧
       besprechung ⟨2026, 3, 10⟩ false true 1000000000 9 = some (genau 27720) := by decide +kernel
 
@@ -186,6 +197,18 @@ theorem ratgNeben_textzahlen :
       geschaeft ⟨2006, 1, 1⟩ true .nein 1000000000 90 = some (genau 41670) ∧
       geschaeft ⟨2006, 1, 1⟩ false .ja 1000000000 90 = some (genau 41670) ∧
       geschaeft ⟨2006, 1, 1⟩ true .offen 1000000000 90 = some ⟨41670, 83250⟩ ∧
-      vollzugsbeteiligung ⟨2006, 1, 1⟩ true .nein 1000000000 90 = some 83250 := by decide +kernel
+      vollzugsbeteiligung ⟨2006, 1, 1⟩ true .nein 1000000000 90 = some (genau 83250) ∧
+      vollzugsbeteiligung ⟨2006, 1, 1⟩ true .ja 1000000000 90 = some (genau 41670) := by decide +kernel
+
+/-- Gegenprobe: OLG Innsbruck 1R196/25w (Bemessungsgrundlage 16 538,54 Euro: Telefonat 69,80, Brief 87,60, einfaches Schreiben
+    43,80), OLG Innsbruck 12Bs35/25d (TP 7 Abs 2, 27 600 Euro, eine halbe Stunde 280,80), OLG Linz 11Ra50/24p (halbe Stunde nach TP 8
+    bei 20 900 Euro: 172,50 nach den Beträgen vor Mai 2023; die 207,90, die das Erstgericht zugrunde legte, sind der Betrag für 20 900
+    Euro seit Mai 2023, für 23 000 Euro wären es 213,80). -/
+theorem ratgNeben_gegenprobe :
+    besprechung ⟨2024, 10, 31⟩ false true 1653854 5 = some (genau 6980) ∧
+      briefentgelt ⟨2025, 2, 12⟩ .andererBrief 1653854 = some 8760 ∧ briefentgelt ⟨2025, 8, 19⟩ .einfach 1653854 = some 4380 ∧
+      vollzugsbeteiligung ⟨2025, 5, 14⟩ true .nein 2760000 30 = some (genau 28080) ∧
+      ansatzTP8 ⟨2023, 9, 1⟩ 2090000 = some 20790 ∧ ansatzTP8 ⟨2023, 9, 1⟩ 2300000 = some 21380 ∧ ansatzTP8 ⟨2021, 6, 1⟩ 2090000 = some 17250 := by
+  decide +kernel
 
 end AustrianLawLean.RATG.Nebenleistungen

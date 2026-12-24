@@ -32,6 +32,7 @@ Keine eigene Spannung geführt; die Wertungsfragen stehen unter ‚Annahmen‘.
 ## Annahmen
 
 * Fahrpreis, Vergütung für das Kraftfahrzeug, Verpflegs- und Übernachtungskosten sind Eingaben: Die Anlage nennt keine Beträge dafür.
+* Gegenprobe zur Zeitversäumnis: OLG Wien 16R23/25g und 2R17/25x setzen je Stunde 33,90 Euro an, wie `ratgReise_stunden`.
 * Ob die Übernachtung notwendig ist, ist eine `Wertung`.
 * Ob ein Massenbeförderungsmittel nicht ohne bedeutenden Zeitverlust benützt werden kann, ist eine Eingabe.
 
@@ -71,9 +72,17 @@ inductive Fahrt where
   | sonst (minuten : Nat)
   deriving DecidableEq, Repr
 
-/-- Die Klasse für Eisenbahn, Schiff und Flugzeug: höchste für Rechtsanwalt und Anwärter, sonst die nächstniedrigere.
+/-- Die Fahrtklasse, deren Vergütung gebührt. -/
+inductive Klasse where
+  | hoechste
+  | naechstniedrigere
+  deriving DecidableEq, Repr
+
+/-- Eisenbahn, Schiff und Flugzeug: Rechtsanwalt und Rechtsanwaltsanwärter die höchste, ein anderer Bediensteter die
+    nächstniedrigere tatsächlich geführte Klasse.
 @key 10002143/anl1/z1/lita -/
-def hoechsteKlasse (rechtsanwaltOderAnwaerter : Bool) : Bool := rechtsanwaltOderAnwaerter
+def klasse (rechtsanwaltOderAnwaerter : Bool) : Klasse :=
+  if rechtsanwaltOderAnwaerter then .hoechste else .naechstniedrigere
 
 /-- TP 9 Z 1: die Reisekosten. Die Wegentschädigung beträgt je begonnene Stunde 11,90 Euro in den Zahlen des Textes.
 @key 10002143/anl1/z1/litb
@@ -88,10 +97,11 @@ def reisekosten (tag : Datum) : Fahrt → Option Nat
 def zeitversaeumnis (tag : Datum) (minuten : Nat) : Option Nat :=
   (fassungAm tag).map fun f => betragZeitversaeumnis f 2410 * stunden minuten
 
-/-- TP 9 Z 2: Verpflegskosten, wenn die Abwesenheit vom Wohnort mindestens drei Stunden dauert, der ortsübliche Betrag.
+/-- TP 9 Z 2: Verpflegskosten für jeden Tag, an dem die Abwesenheit vom Wohnort mindestens drei Stunden dauert. Je Tag: Dauer in
+    Minuten und der ortsübliche Betrag für die üblicherweise in diese Zeit fallenden Hauptmahlzeiten.
 @key 10002143/anl1/z2/satz1 -/
-def verpflegung (abwesenheitMinuten ortsueblicherBetrag : Nat) : Nat :=
-  if 180 ≤ abwesenheitMinuten then ortsueblicherBetrag else 0
+def verpflegung (tage : List (Nat × Nat)) : Nat :=
+  ((tage.filter fun t => decide (180 ≤ t.1)).map (·.2)).sum
 
 /-- TP 9 Z 3: Übernachtungskosten, wenn eine Übernachtung außerhalb des Wohnorts notwendig ist, je Nacht.
 @key 10002143/anl1/z3/satz1 -/
@@ -101,10 +111,11 @@ def uebernachtung (notwendig : Wertung) (naechte ortsueblicherBetrag : Nat) : Op
   | .nein => some 0
   | .offen => none
 
-/-- Anm 1: In Orten mit Straßenbahn oder Autobus wird der Fahrpreis auch innerhalb des Kanzleiortes ohne Rücksicht auf die
-    Entfernung vergütet.
+/-- Anm 1: In Orten mit Straßenbahn oder Autobus wird der Fahrpreis auch bei Geschäften innerhalb des Kanzleiortes ohne
+    Rücksicht auf die Entfernung vergütet. `none`: nicht nach dieser Anmerkung (dann gilt TP 9 mit seinen Voraussetzungen).
 @key 10002143/anl1/z1/satz1 -/
-def stadtfahrtVerguetet (ortMitStrassenbahnOderBus : Bool) : Bool := ortMitStrassenbahnOderBus
+def fahrpreisImKanzleiort (geschaeftImKanzleiort ortMitStrassenbahnOderBus : Bool) (fahrpreis : Nat) : Option Nat :=
+  if geschaeftImKanzleiort && ortMitStrassenbahnOderBus then some fahrpreis else none
 
 /-! ## Sätze -/
 
@@ -120,18 +131,20 @@ theorem ratgReise_stunden :
       zeitversaeumnis ⟨2026, 3, 10⟩ 61 = some 6780 ∧ reisekosten ⟨2026, 3, 10⟩ (.sonst 30) = some 1790 ∧
       zeitversaeumnis ⟨2016, 3, 10⟩ 60 = some 2820 := by decide +kernel
 
-/-- Verpflegskosten ab genau drei Stunden. -/
+/-- Verpflegskosten je Tag ab genau drei Stunden Abwesenheit. -/
 theorem ratgReise_verpflegung :
-    verpflegung 179 2000 = 0 ∧ verpflegung 180 2000 = 2000 ∧ uebernachtung .ja 2 9000 = some 18000 ∧
+    verpflegung [(179, 2000)] = 0 ∧ verpflegung [(180, 2000)] = 2000 ∧ verpflegung [] = 0 ∧
+      verpflegung [(600, 2000), (179, 1500), (200, 1500)] = 3500 ∧ uebernachtung .ja 2 9000 = some 18000 ∧
       uebernachtung .offen 1 9000 = none := by decide
 
-/-- Die Beförderungsarten, die Klassen, die Stadtfahrt und die Grenze der Fassung. -/
+/-- Die Beförderungsarten, die Klassen, die Fahrt im Kanzleiort und die Grenze der Fassung. -/
 theorem ratgReise_befoerderung :
     reisekosten ⟨2026, 3, 10⟩ (.massenbefoerderung 500) = some 500 ∧ reisekosten ⟨2026, 3, 10⟩ (.kraftfahrzeug 700) = some 700 ∧
       reisekosten ⟨2026, 3, 10⟩ (.sonst 61) = some 3580 ∧ reisekosten ⟨2004, 3, 10⟩ (.sonst 61) = none ∧
       reisekosten ⟨2004, 3, 10⟩ (.kraftfahrzeug 700) = none ∧ reisekosten ⟨2004, 3, 10⟩ (.massenbefoerderung 500) = none ∧
-      zeitversaeumnis ⟨2004, 3, 10⟩ 60 = none ∧ hoechsteKlasse true = true ∧ hoechsteKlasse false = false ∧
-      stadtfahrtVerguetet true = true ∧ stadtfahrtVerguetet false = false ∧ uebernachtung .nein 2 9000 = some 0 := by decide +kernel
+      zeitversaeumnis ⟨2004, 3, 10⟩ 60 = none ∧ klasse true = .hoechste ∧ klasse false = .naechstniedrigere ∧
+      fahrpreisImKanzleiort true true 250 = some 250 ∧ fahrpreisImKanzleiort true false 250 = none ∧
+      fahrpreisImKanzleiort false true 250 = none ∧ uebernachtung .nein 2 9000 = some 0 := by decide +kernel
 
 /-- Die Stundensätze in den Zahlen des Gesetzestextes (Leistung 2006). -/
 theorem ratgReise_textzahlen :

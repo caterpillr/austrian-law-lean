@@ -7,6 +7,7 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, RATG (Gesetzesn
 
 Zitate (Anlage 1, TP 4):
 * I: „Im strafgerichtlichen Verfahren über eine Privatanklage sowie über Anträge nach dem Mediengesetz:“
+* I Z 3: „für Beweisanträge und für alle anderen Eingaben, soweit sie nicht unter Z 4 dieser Tarifpost oder unter Tarifpost 1 fallen“
 * I Z 3: „die für Anklagen (Anträge nach Z 2) festgesetzte Entlohnung, soweit es sich aber um kurze und einfache oder um Folgeanträge nach § 20 Mediengesetz handelt, die Hälfte;“
 * I Z 4 lit a: „ein Zehntel der für Anklagen (Anträge nach Z 2) festgesetzten Entlohnung;“
 * I Z 4 lit c: „das Eineinhalbfache der für Anklagen (Anträge nach Z 2) festgesetzten Entlohnung;“
@@ -24,7 +25,7 @@ Abgefragt am 24. Dezember 2026 (RIS Justiz) zur Norm ‚RATG TP4‘ (3 Treffer),
 * **RS0072241** (`ECLI:AT:OGH0002:1989:RS0072241`, 14Os100/89; 15Os149/90 (15Os150/90); 11Os117/91 (11Os118/91); 15Os65/93; 1993-08-19): »Die Verteidigungskosten des auf Grund einer Subsidiaranklage Verfolgten sind gemäß § 395 Abs 3 StPO nicht nach TP 4 RATG, sondern mangels einer Regelung im RATG nach freiem Ermessen zu bestimmen; dabei können die autonomen Honorarrichtlinien des Österreichischen Rechtsanwaltskammertages als Grundlage herangezogen werden, ohne daß sie allerdings rechtsverbindlich wären. OLG Innsbruck vom 21.02.1973, Bs 46/73; Veröff: EvBl 1973/194 S 409« Keine Regel im RATG für die Verteidigung gegen die Subsidiaranklage: freies Ermessen; das Modell liefert für die Verteidigung in Offizialsachen nichts.
 * **RI0000077** (`ECLI:AT:OLG0819:1998:RI0000077`, 6Bs412/98; 1998-10-13): »Vertritt der Rechtsanwalt dieselbe Person als Verteidiger und als Privatbeteiligter, so gebührt ihm - sofern die Leistungen nicht trennbar sind - die Hälfte des Honorars nach TP 4 RATG, weil er nicht besser gestellt werden kann gegenüber dem, der in derselben Strafsache zwei Personen zwei Personen (eine als Verteidiger und eine als PB-Vertreter) vertritt und der gemäß § 15 RATG ein um 10 % erhöhtes Honorar auch nur zur Hälfte zugesprochen erhält.« Verteidiger und Privatbeteiligtenvertreter derselben Person: nicht modelliert.
 
-OLG Linz 7Bs100/26v (10. Juni 2026) und OLG Wien 17Bs128/26m (7. Mai 2026) rechnen die Kostenbeschwerde des Privatbeteiligten nach TP 2 und nicht nur zur Hälfte; OLG Linz setzt für Anschluss und halbstündige Hauptverhandlung 76,90 und 153,80 Euro an, wie das Modell. OLG Innsbruck 12Bs35/26f (22. Juni 2026) rechnet die Privatanklage nach § 111 StGB als Medieninhaltsdelikt mit 307,60 Euro.
+OLG Linz 7Bs100/26v (10. Juni 2026) und OLG Wien 17Bs128/26m (7. Mai 2026) rechnen die Kostenbeschwerde des Privatbeteiligten nach TP 2 und nicht nur zur Hälfte; OLG Linz setzt für Anschluss und halbstündige Hauptverhandlung 76,90 und 153,80 Euro an, wie das Modell. Bei den beiden Kostenbeschwerden liegt der Betrag (130,20 und 35,10 Euro) unter der Hälfte des Anklagesatzes; über den Höchstbetrag entscheiden sie nicht. Bei OLG Innsbruck 12Bs35/26f (22. Juni 2026, Privatanklage nach § 111 StGB als Medieninhaltsdelikt) ist der Betrag von 307,60 Euro im Kostenantrag verzeichnet; entschieden wurde nur über Ersatz für eine Replik und zwei Eingaben, das ist keine Bestätigung des Gerichts.
 
 ## Spannungen
 
@@ -32,11 +33,13 @@ Keine eigene Spannung geführt; die Wertungsfragen stehen unter ‚Annahmen‘.
 
 ## Befunde
 
-* **Befund:** Die Verteidigung in Offizialsachen ist in TP 4 nicht genannt; das Modul liefert dafür nichts (`ratgStrafsachen_offizial`).
+* **Befund:** Die Verteidigung in Offizialsachen ist in TP 4 nicht genannt; dafür gibt das Modul keinen Betrag, sondern ‚nicht geregelt‘ (`ratgStrafsachen_offizial`).
 * **Befund:** Der Halbstundensatz der zweiten Instanz lässt zwei Lesarten zu: Hälfte des Anklagesatzes oder Hälfte des Eineinhalbfachen (`ratgStrafsachen_verhandlung`).
 
 ## Annahmen
 
+* Bei der Kostenbeschwerde des Privatbeteiligten gilt Abschnitt I Z 4 lit d ‚sinngemäß‘: Ob der Höchstbetrag dann der volle Anklagesatz ist oder die Hälfte (wie sonst beim Privatbeteiligten), sagt der Text nicht; die Spanne reicht von der Hälfte bis zum ganzen Satz.
+* Ob eine Eingabe unter TP 1 fällt, ist eine Eingabe (TP 4 I Z 3).
 * ‚Die für Anklagen festgesetzte Entlohnung‘ ist die des Vergehens, um das es geht (bezirksgerichtlich oder nicht); bei selbständigen Anträgen nach dem Mediengesetz die nach Z 2.
 * Ob eine Eingabe kurz und einfach ist, ist eine `Wertung`.
 * Die Verurteilung nur wegen eines bezirksgerichtlichen Vergehens (Anm 3) betrifft nur den Kostenersatz.
@@ -76,7 +79,7 @@ inductive Vertretung where
 
 inductive Leistung where
   | anklage
-  | eingabe (kurzUndEinfach : Wertung) (folgeantrag20 : Bool)
+  | eingabe (kurzUndEinfach : Wertung) (folgeantrag20 unterTarifpost1 : Bool)
   | rechtsmittelanmeldung
   | beschwerdeEinspruchWiedereinsetzungWiederaufnahme
   | berufungsausfuehrungOderNichtigkeit
@@ -108,7 +111,7 @@ def weitereHalbstunden (minuten : Nat) : Nat := (minuten - 30 + 29) / 30
 @key 10002143/anl1/z5/satz1 -/
 def abschnittI (tag : Datum) (a : Nat) : Leistung → Option Spanne
   | .anklage => some (genau a)
-  | .eingabe kurz folge =>
+  | .eingabe kurz folge _ =>
     if folge then some ((genau a).anteil 1 2)
     else
       match kurz with
@@ -125,25 +128,33 @@ def abschnittI (tag : Datum) (a : Nat) : Leistung → Option Spanne
     let halbe := ((genau a).anteil 1 2).huelle ((genau a).anteil 3 4)
     some (((genau a).anteil 3 2).plus (halbe.mal (weitereHalbstunden m)))
 
-/-- TP 4: die Entlohnung je Leistung. Privatbeteiligte: die Hälfte; die Kostenbeschwerde nach Z 4 lit d voll nach TP 2 (‚sinngemäß‘; OLG Linz
-    7Bs100/26v, OLG Wien 17Bs128/26m).
-    Verteidigung in Offizialsachen: nicht geregelt. `none` auch vor der Fassung und für Privatbeteiligte nach dem Mediengesetz.
+/-- TP 4: die Entlohnung je Leistung. Privatbeteiligte: die Hälfte. Die Kostenbeschwerde nach Z 4 lit d sinngemäß nach TP 2 (OLG Linz
+    7Bs100/26v, OLG Wien 17Bs128/26m); ihr Höchstbetrag liegt zwischen der Hälfte und dem ganzen Anklagesatz. Eine Eingabe, die unter
+    TP 1 fällt, wird nicht nach TP 4 entlohnt. Verteidigung in Offizialsachen und Privatbeteiligte nach dem Mediengesetz: nicht
+    geregelt.
 @key 10002143/anl1/lita
 @key 10002143/anl1/litb -/
-def entgelt (tag : Datum) (v : Vertretung) (art : Strafart) (l : Leistung) : Option Spanne :=
+def entgelt (tag : Datum) (v : Vertretung) (art : Strafart) (l : Leistung) : Entlohnung :=
   match fassungAm tag with
-  | none => none
+  | none => .vorDerFassung
   | some f =>
     let a := betrag f (anklageGrund art)
     match v, art with
-    | .verteidigungInOffizialsache, _ => none
-    | .privatanklageOderMediengesetz, _ => abschnittI tag a l
-    | .privatbeteiligte, .mediengesetzAntrag => none
-    | .privatbeteiligte, _ =>
-      (abschnittI tag a l).map fun s =>
-        match l with
-        | .kostenbeschwerde _ => s
-        | _ => s.anteil 1 2
+    | .verteidigungInOffizialsache, _ => .nichtGeregelt
+    | .privatbeteiligte, .mediengesetzAntrag => .nichtGeregelt
+    | _, _ =>
+      match l with
+      | .eingabe _ _ true => .andereTarifpost
+      | _ =>
+        match abschnittI tag a l with
+        | none => .vorDerFassung
+        | some s =>
+          match v with
+          | .privatbeteiligte =>
+            match l with
+            | .kostenbeschwerde _ => .betrag ((s.deckel ((genau a).anteil 1 2).unten).huelle s)
+            | _ => .betrag (s.anteil 1 2)
+          | _ => .betrag s
 
 /-- TP 4 Anm 3: Wer wegen eines Verbrechens oder eines nicht bezirksgerichtlichen Vergehens angeklagt war und nur eines
     bezirksgerichtlichen Vergehens schuldig erkannt wird, erhält im Kostenersatzverfahren nur den Satz lit a.
@@ -169,22 +180,22 @@ def abberaumt (tag : Datum) (art : Strafart) (erschienen nichtRechtzeitigVerstae
 
 /-- Die Anklagesätze 2026: 184,60 und 307,60 Euro; der Privatbeteiligte die Hälfte, die Rechtsmittelanmeldung ein Zehntel. -/
 theorem ratgStrafsachen_anklage :
-    entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .bezirksgerichtlichesVergehen .anklage = some (genau 18460) ∧
-      entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen .anklage = some (genau 30760) ∧
-      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .bezirksgerichtlichesVergehen .anklage = some (genau 9230) ∧
+    entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .bezirksgerichtlichesVergehen .anklage = .betrag (genau 18460) ∧
+      entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen .anklage = .betrag (genau 30760) ∧
+      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .bezirksgerichtlichesVergehen .anklage = .betrag (genau 9230) ∧
       entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen .rechtsmittelanmeldung =
-        some (genau 3080) ∧
-      entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen (.eingabe .offen false) =
-        some ⟨15380, 30760⟩ := by decide +kernel
+        .betrag (genau 3080) ∧
+      entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen (.eingabe .offen false false) =
+        .betrag ⟨15380, 30760⟩ := by decide +kernel
 
 /-- Hauptverhandlung: 30 Minuten einfach, 31 Minuten mit einer halben mehr; in zweiter Instanz zwei Lesarten. -/
 theorem ratgStrafsachen_verhandlung :
     entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen
-        (.hauptverhandlungOderBeweisaufnahme 30) = some (genau 30760) ∧
+        (.hauptverhandlungOderBeweisaufnahme 30) = .betrag (genau 30760) ∧
       entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen
-        (.hauptverhandlungOderBeweisaufnahme 31) = some (genau 46140) ∧
+        (.hauptverhandlungOderBeweisaufnahme 31) = .betrag (genau 46140) ∧
       entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen
-        (.verhandlungZweiterInstanz 60) = some ⟨61520, 69210⟩ := by decide +kernel
+        (.verhandlungZweiterInstanz 60) = .betrag ⟨61520, 69210⟩ := by decide +kernel
 
 /-- Verurteilung nur wegen eines bezirksgerichtlichen Vergehens. -/
 theorem ratgStrafsachen_anmerkung3 :
@@ -193,8 +204,31 @@ theorem ratgStrafsachen_anmerkung3 :
       satzImKostenersatz .mediengesetzAntrag true = .mediengesetzAntrag := by decide
 
 theorem ratgStrafsachen_offizial :
-    entgelt ⟨2026, 3, 10⟩ .verteidigungInOffizialsache .sonstigesVergehenOderVerbrechen .anklage = none ∧
-      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .mediengesetzAntrag .anklage = none := by decide +kernel
+    entgelt ⟨2026, 3, 10⟩ .verteidigungInOffizialsache .sonstigesVergehenOderVerbrechen .anklage = .nichtGeregelt ∧
+      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .mediengesetzAntrag .anklage = .nichtGeregelt ∧
+      entgelt ⟨2004, 1, 1⟩ .verteidigungInOffizialsache .sonstigesVergehenOderVerbrechen .anklage = .vorDerFassung ∧
+      entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen (.eingabe .nein false true) =
+        .andereTarifpost ∧
+      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .bezirksgerichtlichesVergehen (.eingabe .nein true true) = .andereTarifpost := by
+  decide +kernel
+
+/-- Die Kostenbeschwerde des Privatbeteiligten an einer großen Grundlage: zwischen der Hälfte und dem ganzen Anklagesatz. -/
+theorem ratgStrafsachen_kostenbeschwerde :
+    entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.kostenbeschwerde 100000000) = .betrag ⟨15380, 30760⟩ ∧
+      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .bezirksgerichtlichesVergehen (.kostenbeschwerde 100000000) = .betrag ⟨9230, 18460⟩ ∧
+      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.kostenbeschwerde 598606) = .betrag (genau 13020) ∧
+      entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz .sonstigesVergehenOderVerbrechen (.kostenbeschwerde 100000000) =
+        .betrag (genau 30760) := by
+  decide +kernel
+
+/-- Gegenprobe OLG Linz 7Bs100/26v (10. Juni 2026): kurze Eingabe des Privatbeteiligten 76,90, halbe Stunde Hauptverhandlung
+    153,80, Kostenbeschwerde bei 100,23 Euro 35,10. -/
+theorem ratgStrafsachen_gegenprobe :
+    entgelt ⟨2026, 3, 3⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.eingabe .ja false false) = .betrag (genau 7690) ∧
+      entgelt ⟨2026, 3, 3⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.hauptverhandlungOderBeweisaufnahme 30) =
+        .betrag (genau 15380) ∧
+      entgelt ⟨2026, 3, 16⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.kostenbeschwerde 10023) = .betrag (genau 3510) := by
+  decide +kernel
 
 /-- Wartezeit und Abberaumung an den Grenzen. -/
 theorem ratgStrafsachen_warten :
@@ -208,25 +242,25 @@ theorem ratgStrafsachen_warten :
 /-- Jede Leistung nach Abschnitt I für beide Vergehensarten (Stand 2026). -/
 theorem ratgStrafsachen_alle :
     ([Strafart.bezirksgerichtlichesVergehen, .sonstigesVergehenOderVerbrechen, .mediengesetzAntrag].map fun a =>
-      ([Leistung.anklage, .eingabe .ja false, .eingabe .nein false, .eingabe .nein true, .rechtsmittelanmeldung,
+      ([Leistung.anklage, .eingabe .ja false false, .eingabe .nein false false, .eingabe .nein true false, .rechtsmittelanmeldung,
         .beschwerdeEinspruchWiedereinsetzungWiederaufnahme, .berufungsausfuehrungOderNichtigkeit, .kostenbeschwerde 500000,
         .kostenbeschwerde 100000000, .hauptverhandlungOderBeweisaufnahme 90, .verhandlungZweiterInstanz 31] : List Leistung).map fun l =>
         entgelt ⟨2026, 3, 10⟩ .privatanklageOderMediengesetz a l) =
-      [[some (genau 18460), some (genau 9230), some (genau 18460), some (genau 9230), some (genau 1850), some (genau 18460),
-          some (genau 27690), some (genau 10460), some (genau 18460), some (genau 36920), some ⟨36920, 41540⟩],
-        [some (genau 30760), some (genau 15380), some (genau 30760), some (genau 15380), some (genau 3080), some (genau 30760),
-          some (genau 46140), some (genau 10460), some (genau 30760), some (genau 61520), some ⟨61520, 69210⟩],
-        [some (genau 30760), some (genau 15380), some (genau 30760), some (genau 15380), some (genau 3080), some (genau 30760),
-          some (genau 46140), some (genau 10460), some (genau 30760), some (genau 61520), some ⟨61520, 69210⟩]] := by
+      [[.betrag (genau 18460), .betrag (genau 9230), .betrag (genau 18460), .betrag (genau 9230), .betrag (genau 1850), .betrag (genau 18460),
+          .betrag (genau 27690), .betrag (genau 10460), .betrag (genau 18460), .betrag (genau 36920), .betrag ⟨36920, 41540⟩],
+        [.betrag (genau 30760), .betrag (genau 15380), .betrag (genau 30760), .betrag (genau 15380), .betrag (genau 3080), .betrag (genau 30760),
+          .betrag (genau 46140), .betrag (genau 10460), .betrag (genau 30760), .betrag (genau 61520), .betrag ⟨61520, 69210⟩],
+        [.betrag (genau 30760), .betrag (genau 15380), .betrag (genau 30760), .betrag (genau 15380), .betrag (genau 3080), .betrag (genau 30760),
+          .betrag (genau 46140), .betrag (genau 10460), .betrag (genau 30760), .betrag (genau 61520), .betrag ⟨61520, 69210⟩]] := by
   decide +kernel
 
-/-- Privatbeteiligte: die Hälfte, die Kostenbeschwerde voll; Wartezeit und Abberaumung je Art. -/
+/-- Privatbeteiligte: die Hälfte, die Kostenbeschwerde bei kleinem Streitwert voll; Wartezeit und Abberaumung je Art. -/
 theorem ratgStrafsachen_privatbeteiligte :
-    entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.eingabe .ja false) = some (genau 7690) ∧
+    entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.eingabe .ja false false) = .betrag (genau 7690) ∧
       entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.hauptverhandlungOderBeweisaufnahme 30) =
-        some (genau 15380) ∧
-      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.kostenbeschwerde 10023) = some (genau 3510) ∧
-      entgelt ⟨2004, 1, 1⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen .anklage = none ∧
+        .betrag (genau 15380) ∧
+      entgelt ⟨2026, 3, 10⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen (.kostenbeschwerde 10023) = .betrag (genau 3510) ∧
+      entgelt ⟨2004, 1, 1⟩ .privatbeteiligte .sonstigesVergehenOderVerbrechen .anklage = .vorDerFassung ∧
       wartezeit ⟨2026, 3, 10⟩ .mediengesetzAntrag 31 = some 1790 ∧ wartezeit ⟨2026, 3, 10⟩ .sonstigesVergehenOderVerbrechen 91 = some 5370 ∧
       abberaumt ⟨2026, 3, 10⟩ .mediengesetzAntrag true true true = some 3510 ∧
       abberaumt ⟨2026, 3, 10⟩ .bezirksgerichtlichesVergehen true false true = some 1790 ∧
@@ -242,6 +276,6 @@ theorem ratgStrafsachen_textzahlen :
       abberaumt ⟨2006, 1, 1⟩ .bezirksgerichtlichesVergehen true true true = some 1190 ∧
       abberaumt ⟨2006, 1, 1⟩ .sonstigesVergehenOderVerbrechen true true true = some 2330 ∧
       entgelt ⟨2006, 1, 1⟩ .privatanklageOderMediengesetz .bezirksgerichtlichesVergehen (.kostenbeschwerde 100000000) =
-        some (genau 12310) := by decide +kernel
+        .betrag (genau 12310) := by decide +kernel
 
 end AustrianLawLean.RATG.Strafsachen
