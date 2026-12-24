@@ -34,6 +34,109 @@
         "AustrianLawLean/StmkStrG/Bauabstand.lean"
       ],
       "notiz": "Abs 1 Z 1 bis 3, Abs 2"
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LST40000931",
+      "hash": "sha256:ea0604c5d9ede8fc4bfd25134f8ca9d2e39e3fba9cef07a7486b1163ee6d18ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LST40000932",
+      "hash": "sha256:133c26a7283309d607fb661f8804a9f01833953e386eeccd44df01832b4af43e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40000933",
+      "hash": "sha256:271201a1c2d1d4325f61f7fe489e3c3339d0cb584a354bfd8b3735257403ef81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Anrainer.lean",
+        "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LST40000957",
+      "hash": "sha256:8d97fb5fbffeb22741eccdfc3d7142ec48ba3c32e011ccbd74ff6789b87a1741",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignung.lean",
+        "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LST40000960",
+      "hash": "sha256:29736ebef3c1cfd2e2d24d0403cf70f3bbee8cf05dd41b80482ae051fb3471dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Strafen.lean",
+        "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LST40015417",
+      "hash": "sha256:0a63ebeac17b35cb7b0b608a87fa0d2a346a32116bdc4baf13a5a4950bd5ae01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignung.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "58b",
+      "dokumentnummer": "LST40015420",
+      "hash": "sha256:64c5923ce64688313c025e1404f31df62c7b47952fcc082243f87182015c8cab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignung.lean"
+      ]
     }
   ]
 }

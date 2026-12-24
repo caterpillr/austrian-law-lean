@@ -1,0 +1,24 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000197",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/30 Schulrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "WrSchG",
+      "gesetzesnummer": "20000197",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LWI40015345",
+      "hash": "sha256:a31e7e4231e3299198db6541b0432a43b724a8469bf9570e8b6c7b95f7300f15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean"
+      ],
+      "land": "Wien"
+    }
+  ]
+}
