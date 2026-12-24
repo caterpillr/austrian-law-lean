@@ -119,6 +119,37 @@
         "AustrianLawLean/Faelle/DaheimOderHeim.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "368",
+      "dokumentnummer": "NOR40096375",
+      "hash": "sha256:cf2aaae2c094e7cf1aac1dfaebd8940e41e2877ab42205cb733a29195eb633ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "historisch": [
+        "NOR12082641"
+      ],
+      "notiz": "Altfassung NOR12082641 (Fassung vom 1. 1. 1996) als Normgeschichte zu § 376 Z 39 zitiert; im RIS nur mit --datum 1996-01-01 abrufbar."
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "376",
+      "dokumentnummer": "NOR40281316",
+      "hash": "sha256:d83a57750a26e5e0b23a43035b13152f37e219851534f571fe22544a58c00455",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+      ],
+      "notiz": "nur Z 39 zitiert"
     }
   ],
   "judikatur": [
