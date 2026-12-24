@@ -33,6 +33,86 @@
       "dateien": [
         "AustrianLawLean/SbgStrG/Bauabstand.lean"
       ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB12002275",
+      "hash": "sha256:a715b091032ca60781693eac9d70485d30a43a0d950b8217d927195d34ad9dd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40004253",
+      "hash": "sha256:a7142dd5dc1b80a454290670db27a4214b16482010d68c0a5bcf6d34d187d0b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "LSB40002895",
+      "hash": "sha256:e3e594605bc73dfaab050e8674547f341c17171fae2d996747baec49bbcd4613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB12002278",
+      "hash": "sha256:ec320d12a14a18a9f68945038c4d8e864247a498f4615f846fe95c6fef5a4447",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LSB40029695",
+      "hash": "sha256:0e3c7e1846055c4f2be579f2df27f86c68d245f504c03b731a2bd7ed0322fb82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ],
+      "land": "Salzburg"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LStG Sbg 1972 §15a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Enteignung.lean"
+      ]
     }
   ]
 }
