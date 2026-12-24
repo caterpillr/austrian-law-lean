@@ -319,7 +319,8 @@
       "norm": "MuttSchG §15",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/KarenzSchutz.lean"
       ]
     },
     {
@@ -1718,14 +1719,6 @@
     {
       "gesichtet": [],
       "norm": "MSchG §15n",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/MSchG/KarenzSchutz.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "MSchG §15",
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/MSchG/KarenzSchutz.lean"
