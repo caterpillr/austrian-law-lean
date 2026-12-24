@@ -60,7 +60,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §N‘ und ‚HGB §N‘ für N = 628, 629, 630, 633, 634, 636 und 641 (je 0 Treffer), außerdem die Suchworte ‚Konnossement‘, ‚Distanzfracht‘, ‚Verfrachter‘ und ‚Seefracht‘ in Rechtssätzen und Entscheidungstexten; die Treffer zu § 641 betreffen den § 641 des deutschen HGB (Gerichtsstandsklausel). Nicht abgefragt: VwGH und VfGH. Zu diesen Paragraphen keine Rechtssätze gefunden.
+Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §N‘ und ‚HGB §N‘ für N = 628, 629, 630, 633, 634, 636 und 641 (je 0 Treffer), außerdem die Suchworte ‚Konnossement‘, ‚Distanzfracht‘, ‚Verfrachter‘ und ‚Seefracht‘ in Rechtssätzen und Entscheidungstexten; die Treffer zu § 641 betreffen den § 641 des deutschen HGB (Gerichtsstandsklausel). VwGH und VfGH sind nur mit den Suchworten ‚Konnossement‘, ‚Verfrachter‘ und ‚Seefracht‘ abgefragt; nichts Einschlägiges. Zu diesen Paragraphen keine Rechtssätze gefunden.
 
 ## Spannungen
 

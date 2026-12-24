@@ -22,7 +22,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §625‘ bis ‚UGB §627‘ und ‚HGB §625‘ bis ‚HGB §627‘ (je 0 Treffer). Nicht abgefragt: VwGH und VfGH. Zu diesen Paragraphen keine Rechtssätze gefunden.
+Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §625‘ bis ‚UGB §627‘ und ‚HGB §625‘ bis ‚HGB §627‘ (je 0 Treffer). VwGH und VfGH sind nur mit den Suchworten ‚Konnossement‘, ‚Verfrachter‘ und ‚Seefracht‘ abgefragt; nichts Einschlägiges. Zu diesen Paragraphen keine Rechtssätze gefunden.
 
 ## Spannungen
 

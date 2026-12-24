@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §621‘ bis ‚UGB §624‘ und ‚HGB §621‘ bis ‚HGB §624‘ (je 0 Treffer); außerdem die Suchworte ‚Konnossement‘, ‚Distanzfracht‘, ‚Verfrachter‘ und ‚Seefracht‘ in Rechtssätzen und Entscheidungstexten. In OGH 6 Ob 611/84 (14. 2. 1985) werden §§ 623 und 614 HGB nur im Vorbringen und in der Vorinstanz erörtert; der Oberste Gerichtshof hob wegen fehlender Feststellungen auf und entschied zum Pfandrecht nicht. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §621‘ bis ‚UGB §624‘ und ‚HGB §621‘ bis ‚HGB §624‘ (je 0 Treffer); außerdem die Suchworte ‚Konnossement‘, ‚Distanzfracht‘, ‚Verfrachter‘ und ‚Seefracht‘ in Rechtssätzen und Entscheidungstexten. In OGH 6 Ob 611/84 (14. 2. 1985) werden §§ 623 und 614 HGB nur im Vorbringen und in der Vorinstanz erörtert; der Oberste Gerichtshof hob wegen fehlender Feststellungen auf und entschied zum Pfandrecht nicht. VwGH und VfGH sind nur mit den Suchworten ‚Konnossement‘, ‚Verfrachter‘ und ‚Seefracht‘ abgefragt; nichts Einschlägiges.
 
 ## Spannungen
 

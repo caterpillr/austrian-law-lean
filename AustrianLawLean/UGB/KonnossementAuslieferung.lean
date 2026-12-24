@@ -46,7 +46,7 @@ Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §N‘ und ‚HGB §N�
 * OGH 3 Ob 168/11v (18. 1. 2012, eigene Begründung): Das Konnossement ist ein Wertpapier des Seefrachtrechts, in Österreich in den §§ 642 ff. UGB geregelt; als Orderpapier ist es Traditionspapier (Wirkung nach § 650). Die Bank hatte mit der Übergabe der Dokumente den Besitz erlangt (unstrittig).
 * OGH 3 Ob 519/92 (29. 4. 1992, RS0062426, Norm § 363 HGB): Das FIATA Combined Transport Bill of Lading ist mit den in § 363 HGB genannten Wertpapieren eng verwandt und in Analogie zu Konnossement und Ladeschein ein Orderpapier. § 648 wird dort nur in der wiedergegebenen Begründung der zweiten Instanz genannt.
 
-Nicht abgefragt: VwGH und VfGH.
+VwGH und VfGH sind nur mit den Suchworten ‚Konnossement‘, ‚Verfrachter‘ und ‚Seefracht‘ abgefragt; nichts Einschlägiges.
 
 ## Spannungen
 

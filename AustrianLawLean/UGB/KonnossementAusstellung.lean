@@ -44,7 +44,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §N‘ und ‚HGB §N‘ für N = 642 bis 646 (je 0 Treffer) und das Suchwort ‚Konnossement‘ in Rechtssätzen und Entscheidungstexten. In OGH 3 Ob 168/11v (18. 1. 2012) stehen die §§ 642 ff. UGB in der Begründung: Das Konnossement ist ein Wertpapier des Seefrachtrechts mit den Funktionen Empfangsbekenntnis und Herausgabeanspruch, Beweisurkunde und Traditionspapier. Die Entscheidung legt die §§ 642 bis 646 nicht aus. Nicht abgefragt: VwGH und VfGH.
+Abgefragt am 24. Dezember 2026, Justiz, mit Text: ‚UGB §N‘ und ‚HGB §N‘ für N = 642 bis 646 (je 0 Treffer) und das Suchwort ‚Konnossement‘ in Rechtssätzen und Entscheidungstexten. In OGH 3 Ob 168/11v (18. 1. 2012) stehen die §§ 642 ff. UGB in der Begründung: Das Konnossement ist ein Wertpapier des Seefrachtrechts mit den Funktionen Empfangsbekenntnis und Herausgabeanspruch, Beweisurkunde und Traditionspapier. Die Entscheidung legt die §§ 642 bis 646 nicht aus. VwGH und VfGH sind nur mit den Suchworten ‚Konnossement‘, ‚Verfrachter‘ und ‚Seefracht‘ abgefragt; nichts Einschlägiges.
 
 ## Spannungen
 
