@@ -6,9 +6,9 @@ import AustrianLawLean.StPO.SelbstaendigesVermoegensverfahren
 /-!
 # Gerichtliches Finanzstrafverfahren: Nebenbeteiligte, nachträgliches und selbständiges Verfahren (§§ 236 bis 245 FinStrG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 236 `NOR12043269`, § 237 `NOR12043270`, § 238 `NOR40144967`, § 239 `NOR40144968`, § 240 `NOR40144969`, § 241 `NOR12043274`, § 242 `NOR40144970`, § 243 `NOR40123266`, § 244 `NOR12043277`, § 245 `NOR40144971`. Früher: § 243 `NOR12043276` (bis 2010), § 240 `NOR12043273` und § 245 `NOR12043278` (bis 11. Jänner 2013). § 246 ist seit 12. Jänner 2013 aufgehoben.
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 236 `NOR12043269`, § 237 `NOR12043270`, § 238 `NOR40144967`, § 239 `NOR40144968`, § 240 `NOR40144969`, § 241 `NOR12043274`, § 242 `NOR40144970`, § 243 `NOR40123266`, § 244 `NOR12043277`, § 245 `NOR40144971`. Früher: § 243 `NOR12043276` (bis 2010), § 240 `NOR12043273` und § 245 `NOR12043278` (bis 11. Jänner 2013). Strafprozessordnung: § 444 `NOR40267204`. § 246 ist seit 12. Jänner 2013 aufgehoben.
 
-* **§ 236:** § 444 StPO gilt „dem Sinne nach auch für die Nebenbeteiligten (§ 76)“, also für Eigentümer und Pfandgläubiger der verfallsbedrohten Sache und für die Haftenden: Wer ordnungsgemäß geladen ist, ohne den darf verhandelt werden.
+* **§ 236:** § 444 StPO gilt „dem Sinne nach auch für die Nebenbeteiligten (§ 76)“, also für Eigentümer und Pfandgläubiger der verfallsbedrohten Sache und für die Haftenden: Ohne ihn darf verhandelt werden, „wenn dieser ordnungsgemäß zur Hauptverhandlung geladen wurde“ (§ 444 Abs 1 StPO).
 * **§ 237:** Wer seinen Wohnsitz im Ausland hat oder „sich nicht nur vorübergehend im Ausland“ aufhält, kann „einen im Inland wohnhaften Bevollmächtigten“ nennen; dann wird „nur dieser am Verfahren beteiligt“, er selbst darf aber jederzeit erscheinen.
 * **§ 238:** „Der Staatsanwaltschaft und allen anderen Verfahrensbeteiligten steht die Berufung zu“: gegen die Entscheidung über Eigentumsverlust, Pfand- oder Zurückbehaltungsrecht und Haftung (lit a) und „gegen den Ausspruch über den Rang und die Höhe der gesicherten Forderung“ (lit b). **§ 239:** „Soweit“ die Berufung zusteht, kann auch die Wiederaufnahme begehrt werden.
 * **§ 240 Abs 1:** Hat die Wiederaufnahme „Erfolg zugunsten eines Nebenbeteiligten“, entschädigt ihn der Bund. „Sein Anspruch gegen den Bund geht auf den Verurteilten, der ihm den Schaden ersetzt hat, oder dessen Rechtsnachfolger über.“ **Abs 2:** §§ 9 und 12 StEG 2005 gelten sinngemäß.
@@ -23,11 +23,11 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 236 `NOR12043
 Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 236 (4/0/0), § 237 (2/0/0), § 238 (12/0/0), § 239 (0/0/0), § 240 (2/0/0), § 241 (3/0/0), § 242 (4/0/0), § 243 (3/0/0), §§ 244 und 245 (0/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
 * **OGH 9 Os 119/68:** Der Angeklagte kann eine Berufung nach § 238 »nicht zu seinem Nachteil erheben«. **OGH 11 Os 172/77:** Die »Nichtanerkennung von Pfandrechten oder Zurückbehaltungsrechten Dritter, kann vom Angeklagten nicht angefochten werden«; denn stünde der Sache das Recht eines Dritten entgegen, hätte er Wertersatz zu leisten.
-* **OGH 11 Os 170/72:** Der Haftungsbeteiligte ist »zur Anfechtung der Höhe des Wertersatzes mit Berufung legitimiert«, nicht aber gegen den Vorbehalt eines Anteils für einen abgesondert verfolgten Beteiligten. Eine »Frist zur Vorbereitung auf die Hauptverhandlung steht dem Nebenbeteiligten nicht zu«.
+* **OGH 11 Os 170/72:** Der Haftungsbeteiligte (§ 76 lit b) ist »zur Anfechtung der Höhe des Wertersatzes mit Berufung legitimiert«, nicht aber gegen den Vorbehalt eines Anteils für einen abgesondert verfolgten Beteiligten. Eine »Frist zur Vorbereitung auf die Hauptverhandlung steht dem Nebenbeteiligten nicht zu«.
 * **OGH 9 Os 143/76 und 9 Os 140/75:** Nebenbeteiligte können auch Nichtigkeitsbeschwerde erheben, so gegen den Schuldspruch des Angeklagten oder wenn Verfall auf die Tat gar nicht angedroht ist. **OGH 13 Os 119/96:** Sind die Voraussetzungen des § 28 nicht bekämpft, bleibt dem Haftungsbeteiligten »nur mehr die Berufungsmöglichkeit«.
 * **OGH 9 Os 169/75:** Für den »abwesenden, aber auch unvertretenen Nebenbeteiligten beginnt die Rechtsmittelfrist mit Urteilsverkündung zu laufen«. **OGH 9 Os 120/70:** Form und Frist sind seine Sache.
 * **OGH 12 Os 156/74:** Wer am Verfahren erster Instanz nicht beteiligt war, »ist nicht als Berufungswerberin anzusehen«; ihm bleibt das Verfahren nach § 242 (im Rechtssatz noch als § 247 Abs 3 bezeichnet).
-* **OGH 1 Ob 55/66:** »Nach Ablauf der im § 242 Abs 1 FinStrG normierten Frist von drei Jahren kann ein Nebenbeteiligter auf sein durch das Verfallserkenntnis […] auf die Republik Österreich übergegangenes Eigentumsrecht nicht mehr zurückgreifen.«
+* **OGH 1 Ob 55/66:** »Nach Ablauf der im § 242 Abs 1 FinStrG normierten Frist von drei Jahren kann ein Nebenbeteiligter auf sein durch das Verfallserkenntnis […] auf die Republik Österreich übergegangenes Eigentumsrecht nicht mehr zurückgreifen.« Zu einer Klage gegen den Bund nach § 444 Abs 2 StPO sagt der Rechtssatz nichts.
 * **OGH 13 Os 119/96 und 13 Os 42/09i:** § 241 geht § 390a StPO vor; im Rechtsmittelverfahren haften Haftungsbeteiligte nur für die Kosten »ihres erfolglosen Rechtsmittels«. **OGH 10 Os 36/85:** nicht für das Rechtsmittel eines nicht bevollmächtigten Vertreters. **OGH 13 Os 18/87:** Im selbständigen Verfahren »wird niemand "schuldig erkannt", weshalb ein Kostenausspruch entfallen muß«.
 * **OGH 12 Os 16/81:** Ist der Aufenthalt auch nur bekannt, sei es im Ausland, »ist das selbständige Verfahren nicht durchführbar«. **OGH 10 Os 6/78:** Anfechten können das selbständige Erkenntnis der Ankläger und der Betroffene.
 
@@ -43,8 +43,10 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 236 (4/0/0), § 2
 ## Auslegung
 
 * **Berufung wegen eines fremden Rechts (§ 238):** Lesart 1: „allen anderen Verfahrensbeteiligten“ steht sie zu, auch einem Nebenbeteiligten wegen des Rechts eines anderen. Lesart 2: Wie jedes Rechtsmittel setzt sie voraus, dass er selbst beschwert ist. `offen`.
+* **Höhe des Wertersatzes und Vorbehalt eines Anteils (§ 238):** § 238 nennt beides nicht; OGH 11 Os 170/72 entscheidet es nur für den Haftungsbeteiligten (§ 76 lit b). Für Eigentümer und Pfandgläubiger (lit a) `offen`.
+* **Wer nicht ordnungsgemäß geladen war:** § 444 Abs 1 StPO deckt die Verhandlung ohne ihn dann nicht. Ob die Anmeldefrist trotzdem mit der Verkündung beginnt (Lesart 1, nach dem allgemein gefassten Rechtssatz OGH 9 Os 169/75) oder nicht (Lesart 2, weil er vom Termin nichts wissen konnte), ist nicht geklärt: Das Modell nennt keinen Tag (`none`). Für den Antrag nach § 242 kommt es auf die Hinderung ohne Schuld an.
 * **Haftung und § 245:** Wer nur gehaftet hat, ist in § 245 nicht genannt; § 245 betrifft den Verfall.
-* **Dreißig Jahre nach § 444 Abs 2 StPO:** Wer sein Recht nicht vor der Rechtskraft geltend gemacht hat, kann den Bund nach der StPO dreißig Jahre lang klagen. Lesart 1: § 242 ist die engere Sonderregel des FinStrG („Soweit in diesem Bundesgesetz nicht anderes bestimmt ist“, § 236); so im Ergebnis OGH 1 Ob 55/66 zu einem Verfahren aus der Zeit vor 1975. Lesart 2: § 242 regelt nur das Ergänzungsurteil, der Zivilrechtsweg bleibt daneben offen. Nicht entschieden; siehe `StPO.SelbstaendigesVermoegensverfahren.anspruchGegenDenBund`.
+* **Dreißig Jahre nach § 444 Abs 2 StPO:** Wer sein Recht nicht vor der Rechtskraft geltend gemacht hat, kann den Bund nach der StPO dreißig Jahre lang klagen. Lesart 1: § 242 ist die engere Sonderregel des FinStrG („Soweit in diesem Bundesgesetz nicht anderes bestimmt ist“, § 236); in diese Richtung weist OGH 1 Ob 55/66, wonach der Nebenbeteiligte nach drei Jahren auf das Eigentum nicht mehr zurückgreifen kann. Lesart 2: § 242 regelt nur das Ergänzungsurteil, der Zivilrechtsweg bleibt daneben offen. Nicht geklärt; das Modell sagt nur, dass es nach drei Jahren für den Antrag nach § 242 zu spät ist; siehe `StPO.SelbstaendigesVermoegensverfahren.anspruchGegenDenBund`.
 * **Drei Jahre nach Rechtskraft:** Endet die Frist an einem Samstag, Sonntag oder Feiertag, ist nicht entschieden, ob der nächste Werktag noch genügt: § 84 Abs 1 Z 5 StPO verschiebt Fristen, § 242 sagt aber „niemals später“. Dazwischen `offen`.
 * **Andere Personen im nachträglichen Verfahren (§ 242 Abs 3):** Beizuziehen sind die Verurteilten nach dem Wortlaut nur beim Eigentum. Bei Pfandrecht spricht dafür, dass auch sie Wertersatz leisten müssen. `offen`, ebenso bei der Haftung.
 * **„nicht schuldig erkannt“ (§ 245):** Der Freispruch genügt. Ob das auch gilt, wenn das Gericht nur unzuständig war, wenn es kein Verfahren gibt oder nur einer von mehreren verurteilt wird, sagt der Text nicht: `offen`. Bis 11. Jänner 2013 regelte Abs 2 den Fall, dass ein Verfahren „nicht eingeleitet“ wird.
@@ -113,6 +115,14 @@ def Streitpunkt.genannt : Streitpunkt → Bool
   | .eigentum | .pfandrecht | .haftung | .rangOderHoehe => true
   | .hoeheWertersatz | .vorbehaltAnteil => false
 
+/-- In welcher Rolle jemand Nebenbeteiligter ist (§ 76). -/
+inductive Rolle where
+  /-- lit a: Eigentümer oder Pfand- oder Zurückbehaltungsberechtigter. -/
+  | verfallsbeteiligter
+  /-- lit b: Er kann zur Haftung herangezogen werden. -/
+  | haftungsbeteiligter
+  deriving DecidableEq, Repr
+
 /-- Wer die Entscheidung bekämpft. -/
 inductive Werber where
   | staatsanwaltschaft
@@ -120,36 +130,45 @@ inductive Werber where
   /-- `zumVorteil`: Der Erfolg nützt ihm. Beruft er sich auf das Recht eines Dritten, führt der Erfolg zum Wertersatz: nein. -/
   | angeklagter (zumVorteil : Bool)
   /-- `zugezogen`: Er war am Verfahren erster Instanz beteiligt; `eigenesRecht`: Es geht um sein Recht oder seine Haftung. -/
-  | nebenbeteiligter (zugezogen eigenesRecht : Bool)
+  | nebenbeteiligter (rolle : Rolle) (zugezogen eigenesRecht : Bool)
   deriving DecidableEq, Repr
 
 /-- §§ 238 und 239: Steht ihm wegen dieses Punktes die Berufung und, soweit sie zusteht, die Wiederaufnahme zu? Zu den Punkten, die § 238 nicht nennt, nur die Rechtsprechung zum Haftungsbeteiligten (OGH 11 Os 170/72); für andere richtet sich die Berufung nach der StPO: `offen`. -/
 def berufungNach238 (p : Streitpunkt) : Werber → Wertung
   | .staatsanwaltschaft | .finanzstrafbehoerde => if p.genannt then .ja else .offen
   | .angeklagter zumVorteil => if !zumVorteil then .nein else if p.genannt then .ja else .offen
-  | .nebenbeteiligter zugezogen eigenesRecht =>
-    if !zugezogen || p = .vorbehaltAnteil then .nein else if eigenesRecht then .ja else .offen
+  | .nebenbeteiligter rolle zugezogen eigenesRecht =>
+    if !zugezogen then .nein
+    else if p = .vorbehaltAnteil && rolle = .haftungsbeteiligter then .nein
+    else if eigenesRecht && (p.genannt || (p = .hoeheWertersatz && rolle = .haftungsbeteiligter)) then .ja
+    else .offen
 
 /-- Beispiele zu jedem Punkt und jedem Werber. -/
 theorem finstrg_238_beispiele :
     let b := berufungNach238
-    let ich : Werber := .nebenbeteiligter true true
+    let ich : Werber := .nebenbeteiligter .haftungsbeteiligter true true
+    let eigentuemer : Werber := .nebenbeteiligter .verfallsbeteiligter true true
     b .eigentum ich = .ja ∧ b .pfandrecht ich = .ja ∧ b .haftung ich = .ja ∧ b .rangOderHoehe ich = .ja ∧ b .hoeheWertersatz ich = .ja ∧ b .vorbehaltAnteil ich = .nein ∧
-    b .eigentum (.nebenbeteiligter true false) = .offen ∧ b .eigentum (.nebenbeteiligter false true) = .nein ∧
+    b .eigentum eigentuemer = .ja ∧ b .pfandrecht eigentuemer = .ja ∧ b .hoeheWertersatz eigentuemer = .offen ∧ b .vorbehaltAnteil eigentuemer = .offen ∧ b .hoeheWertersatz (.nebenbeteiligter .haftungsbeteiligter true false) = .offen ∧
+    b .eigentum (.nebenbeteiligter .verfallsbeteiligter true false) = .offen ∧ b .eigentum (.nebenbeteiligter .verfallsbeteiligter false true) = .nein ∧
     b .eigentum .staatsanwaltschaft = .ja ∧ b .rangOderHoehe .finanzstrafbehoerde = .ja ∧ b .hoeheWertersatz .staatsanwaltschaft = .offen ∧
     b .haftung (.angeklagter true) = .ja ∧ b .pfandrecht (.angeklagter false) = .nein ∧ b .hoeheWertersatz (.angeklagter true) = .offen := by
   decide
 
 /-- **Satz (OGH 12 Os 156/74):** Wer nicht zugezogen war, hat keine Berufung, gleich worum es geht; ihm bleibt der Antrag nach § 242. -/
-theorem nicht_zugezogen_keine_berufung (p : Streitpunkt) (e : Bool) : berufungNach238 p (.nebenbeteiligter false e) = .nein := by
-  cases p <;> cases e <;> rfl
+theorem nicht_zugezogen_keine_berufung (p : Streitpunkt) (r : Rolle) (e : Bool) : berufungNach238 p (.nebenbeteiligter r false e) = .nein := rfl
 
-/-- § 294 Abs 1 StPO mit OGH 9 Os 169/75: Letzter Tag, an dem der Nebenbeteiligte die Berufung anmelden kann: drei Tage ab der Verkündung, auch wenn er weder da noch vertreten war. `none`: vor 2008. -/
-def anmeldungNebenbeteiligter (k : Fristkalender) (verkuendung : Datum) : Option Datum := nurSeit2008 verkuendung <| Datum.ofTag (fristende k verkuendung.toTag 3)
+/-- § 294 Abs 1 StPO mit OGH 9 Os 169/75: Letzter Tag, an dem der Nebenbeteiligte die Berufung anmelden kann: drei Tage ab der Verkündung, auch wenn er weder da noch vertreten war. `geladen`: Er war ordnungsgemäß zur Hauptverhandlung geladen (§ 444 Abs 1 StPO). `none`: vor 2008, oder er war nicht so geladen; dann ist der Beginn der Frist nicht geklärt. -/
+def anmeldungNebenbeteiligter (k : Fristkalender) (geladen : Bool) (verkuendung : Datum) : Option Datum :=
+  if geladen then nurSeit2008 verkuendung <| Datum.ofTag (fristende k verkuendung.toTag 3) else none
 
-/-- **Befund:** Urteil am Montag, 7. Dezember 2026, niemand von beiden vertreten, der Behörde am 21. Dezember zugestellt: Der Nebenbeteiligte muss bis 10. Dezember anmelden, die Behörde hat bis 24. Dezember Zeit. -/
+/-- **Befund:** Urteil am Montag, 7. Dezember 2026, beide geladen, niemand von beiden vertreten, der Behörde am 21. Dezember zugestellt: Der Nebenbeteiligte muss bis 10. Dezember anmelden, die Behörde hat bis 24. Dezember Zeit. -/
 theorem nebenbeteiligter_frist_ab_verkuendung :
-    anmeldungNebenbeteiligter kalender2026 ⟨2026, 12, 7⟩ = some ⟨2026, 12, 10⟩ ∧ anmeldungNebenbeteiligter kalender2026 ⟨2007, 12, 31⟩ = none ∧ GerichtUrteil.anmeldungBis kalender2026 ⟨2026, 12, 7⟩ false (some ⟨2026, 12, 21⟩) = some ⟨2026, 12, 24⟩ := by
+    anmeldungNebenbeteiligter kalender2026 true ⟨2026, 12, 7⟩ = some ⟨2026, 12, 10⟩ ∧ anmeldungNebenbeteiligter kalender2026 false ⟨2026, 12, 7⟩ = none ∧ anmeldungNebenbeteiligter kalender2026 true ⟨2007, 12, 31⟩ = none ∧ GerichtUrteil.anmeldungBis kalender2026 ⟨2026, 12, 7⟩ false (some ⟨2026, 12, 21⟩) = some ⟨2026, 12, 24⟩ := by
+  decide +kernel
+
+/-- Verkündung am Mittwoch, 9. Dezember 2026: Die drei Tage enden am Samstag, die Frist läuft bis Montag, 14. Dezember. -/
+theorem anmeldung_ende_am_samstag : anmeldungNebenbeteiligter kalender2026 true ⟨2026, 12, 9⟩ = some ⟨2026, 12, 14⟩ := by
   decide +kernel
 
 /-! ## Entschädigung und Kosten (§§ 240, 241) -/
@@ -175,12 +194,12 @@ structure Kosten where
   zurechenbar : Bool
   deriving DecidableEq, Repr
 
-/-- § 241 mit OGH 10 Os 36/85: Zu welchem Ersatz kann ein Nebenbeteiligter höchstens verurteilt werden? -/
-def kostenHoechstens (ks : List Kosten) : Nat := ((ks.filter fun k => !k.ohnehin && k.zurechenbar).map (·.cent)).sum
+/-- § 241 mit OGH 10 Os 36/85: Zu welchem Ersatz kann ein Nebenbeteiligter höchstens verurteilt werden? `selbstaendig`: im selbständigen Verfahren über den Verfall (§ 243); dort gibt es nach OGH 13 Os 18/87 keinen Kostenausspruch. -/
+def kostenHoechstens (selbstaendig : Bool) (ks : List Kosten) : Nat := if selbstaendig then 0 else ((ks.filter fun k => !k.ohnehin && k.zurechenbar).map (·.cent)).sum
 
 /-- Beispiel: 800 Euro Sachverständiger im Hauptverfahren, 300 Euro für das eigene erfolglose Rechtsmittel, 200 Euro für ein Rechtsmittel ohne Vollmacht. -/
 theorem finstrg_241_beispiel :
-    kostenHoechstens [⟨80000, true, true⟩, ⟨30000, false, true⟩, ⟨20000, false, false⟩] = 30000 ∧ kostenHoechstens [⟨80000, true, true⟩] = 0 := by
+    kostenHoechstens false [⟨80000, true, true⟩, ⟨30000, false, true⟩, ⟨20000, false, false⟩] = 30000 ∧ kostenHoechstens false [⟨80000, true, true⟩] = 0 ∧ kostenHoechstens true [⟨30000, false, true⟩] = 0 := by
   decide
 
 /-! ## Nachträgliches Verfahren (§ 242) -/

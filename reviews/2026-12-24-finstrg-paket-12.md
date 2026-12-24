@@ -47,7 +47,7 @@ Tage vor dem 1. Jänner 2008: keine Antwort (`none`), außer beim Beitrag zu den
 
 ## Befunde
 
-* **Wer nur wegen Unzuständigkeit freigesprochen wird, bekommt seit 2024 denselben Beitrag zu den Verteidigungskosten wie jeder Freigesprochene.** Für 2023 fehlt eine Regel.
+* **Wer nur wegen Unzuständigkeit freigesprochen wird, bekommt seit 2024 denselben Beitrag zu den Verteidigungskosten wie jeder Freigesprochene.** Für 2023 ist nicht geklärt, ob es einen Beitrag gibt.
 * **Ein zu hoher Wertbetrag hilft auf zwei Wegen:** Bleibt das Gericht zuständig, wird die Strafe neu bemessen; sonst wird die Verurteilung aufgehoben.
 * **Eine Strafe des Gerichts kann ohne die Folgen einer gerichtlichen Verurteilung sein** (§ 224 Abs 2).
 * **Für den Flüchtigen läuft die Frist gegen das Abwesenheitsurteil, ohne dass er davon weiß.**
@@ -61,7 +61,11 @@ Alle stehen mit beiden Lesarten im Kopf der Module.
 * **Freispruch wegen Unzuständigkeit im Jahr 2023:** kein Beitrag oder voller Beitrag, `offen`; Stichtag ist die Rechtskraft.
 * **Erkenntnisse des Bundesfinanzgerichts nach § 223:** `offen`.
 * **Drei Jahre nach § 242, wenn der letzte Tag kein Werktag ist:** dazwischen `offen`.
-* **Klage gegen den Bund binnen dreißig Jahren (§ 444 Abs 2 StPO) neben § 242:** nicht entschieden, nicht gerechnet.
+* **Klage gegen den Bund binnen dreißig Jahren (§ 444 Abs 2 StPO) neben § 242:** nicht geklärt, nicht gerechnet.
+* **Verjährung bei der Wiederaufnahme nach § 220** (§§ 352, 355 StPO): Ist die Tat verjährt, `offen`.
+* **Abgabenentscheidungen außerhalb des § 223** (zum Nachteil oder nur mit anderen Tatsachen): `offen`.
+* **Wiedereinsetzung für Flüchtige** (§ 364 StPO): Frist gerechnet, Reichweite offen.
+* **Beginn der Anmeldefrist für nicht geladene Nebenbeteiligte:** nicht geklärt, kein Tag.
 * **Rundung nach § 230:** zugunsten des Verurteilten.
 
 ## Gesucht
@@ -79,9 +83,18 @@ OGH, VwGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
+Die Zahlen gelten für den Stand vor dem Review; was danach lief, steht am Ende.
+
 * **Build:** `lake build --wfail` der fünf Module und der Fragen nach dem Einmischen von main (200 Schritte): ohne Fehler und Warnung. Der Zweig ändert kein bestehendes Modul, daher gibt es keine anderen Importeure.
 * **Mutation,** getötete von gültigen Mutanten: GerichtWiederaufnahme 47 von 49, GerichtKostenVollzug 46 von 47, GerichtFluechtige 16 von 18, GerichtNebenbeteiligte 55 von 56, Artikel2 12 von 12. Die sechs Überlebenden sind gleichwertig: vertauschte Seiten von `Wertung.und`, einer Summe oder eines Minimums, in `zugestelltAm` „vor“ statt „vor oder am selben Tag“, und in `allein` zwei Eingaben von `Zustaendigkeit.organ`, auf die es bei einem einzelnen Vergehen und der Frage „Gericht oder nicht“ nicht ankommt.
 * **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`, `zitate.py` nur ein Zitat in `FinStrG/Schenkungsmeldung.lean`; beide Dateien ändert der Zweig nicht.
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, Zitate mit Auslassung Teil für Teil.
 * **Doppelte Satznamen:** keine neuen.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
+
+### Nach dem Review
+
+* **Build:** `lake build --wfail` der fünf Module und beider Fragendateien zum gerichtlichen Verfahren, nach dem Einmischen von main (208 Schritte): ohne Fehler und Warnung. In `FinStrG/GerichtUrteil.lean` ist nur ein Satz im Modulkopf geändert.
+* **Mutation** der geänderten Funktionen, getötete von gültigen Mutanten: `zaehltAlsNeu`, `zurueckholen` und `entscheider` 29 von 29, `gegenVerteilung` 3 von 3, `berufungNach238`, `anmeldungNebenbeteiligter` und `kostenHoechstens` 29 von 30. Der Überlebende ist gleichwertig (Beginn und Dauer der Frist vertauscht, beide werden addiert).
+* **Skripte, Tests und Zitate** sind wiederholt, mit demselben Ergebnis wie oben; `zitate.py` lief nur über die geänderten Dateien.
 * **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.

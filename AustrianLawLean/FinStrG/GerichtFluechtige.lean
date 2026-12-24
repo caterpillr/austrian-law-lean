@@ -2,11 +2,12 @@ import AustrianLawLean.FinStrG.Anwendungsbereich
 import AustrianLawLean.FinStrG.GerichtSicherung
 import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.StPO.VerfahrenGegenAbwesende
+import AustrianLawLean.StPO.WiedereinsetzungVorigerStand
 
 /-!
 # Gerichtliches Finanzstrafverfahren gegen Flüchtige (§§ 231 bis 235 FinStrG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 231 `NOR40093047`, § 232 `NOR40093048`, § 233 `NOR40088809`, § 235 `NOR12050406`. § 234 (öffentliche Ladung) ist aufgehoben. Früher: § 235 `NOR12043268` (bis 30. September 1989), § 233 `NOR12050404` (1989 bis 2007).
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 231 `NOR40093047`, § 232 `NOR40093048`, § 233 `NOR40088809`, § 235 `NOR12050406`. § 234 (öffentliche Ladung) ist aufgehoben. Früher: § 235 `NOR12043268` (bis 30. September 1989), § 233 `NOR12050404` (1989 bis 2007). Strafprozessordnung: § 364 `NOR40093419`.
 
 * **§ 231:** „Flüchtig ist, wer sich der inländischen Gerichtsbarkeit dadurch entzieht, daß er sich im Ausland aufhält oder im Inland verbirgt. Wie ein Flüchtiger wird auch behandelt, wer sonst unauffindbar ist.“
 * **§ 232:** „Flüchtigen Beschuldigten ist im Verfahren von Amts wegen ein Verteidiger zu bestellen.“
@@ -24,10 +25,11 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 231 (7/0/0), § 2
 * **OGH 12 Os 141/71:** Wer im Ausland arbeitet und Ladungen nicht folgt, ist flüchtig, auch wenn er einen Rechtsanwalt bevollmächtigt hat.
 * **OGH 11 Os 155/64:** Weil es Ausnahmen zum Nachteil des Angeklagten sind, »müssen zu Vermeidung einer Benachteiligung des Angeklagten alle Vorschriften, die zur Sicherung seiner Rechte dienen, genau eingehalten werden«.
 * **OGH 11 Os 9/62:** Der bestellte Verteidiger darf auch selbständig Rechtsmittel ergreifen.
+* **OGH 9 Os 158/78 und 13 Os 80/82:** »Zu den Rechtsmitteln des § 364 StPO zählt auch der Einspruch gegen ein Abwesenheitsurteil.«
 
 ## Befunde
 
-* **Für den Flüchtigen läuft die Frist, ohne dass er vom Urteil weiß** (`frist_laeuft_ab_verteidiger`): Die 14 Tage für den Einspruch gegen das Abwesenheitsurteil beginnen mit der Zustellung an den Verteidiger.
+* **Für den Flüchtigen läuft die Frist, ohne dass er vom Urteil weiß** (`frist_laeuft_ab_verteidiger`): Die 14 Tage für den Einspruch gegen das Abwesenheitsurteil beginnen mit der Zustellung an den Verteidiger. Danach bleibt nur die Wiedereinsetzung nach § 364 StPO (`wiedereinsetzung_nach_versaeumtem_einspruch`): „innerhalb von vierzehn Tagen nach dem Aufhören des Hindernisses“, mit dem versäumten Einspruch zugleich.
 * **Wegen eines Verbrechens wird auch gegen Flüchtige nicht in Abwesenheit verhandelt** (`verbrechen_nie_in_abwesenheit`). In Finanzstrafsachen kommt es dafür nicht nur auf die Höhe der Strafdrohung an: Verbrechen ist eine Tat nur, wenn sie mit einer „zwingend zu verhängenden Freiheitsstrafe von mehr als drei Jahren bedroht“ ist (§ 1 Abs 3, `NOR40123205`). Eine Abgabenhinterziehung mit bis zu vier Jahren ist daher keines, ein Abgabenbetrug mit bis zu fünf Jahren schon (`hinterziehung_in_abwesenheit_betrug_nicht`).
 * **Die Beschlagnahme gegen Flüchtige ist Pflicht, die nach § 207a nur zulässig** (`beschlagnahme_gegen_fluechtige_beispiele`).
 
@@ -37,6 +39,7 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 231 (7/0/0), § 2
 * **Flüchtiger mit gewähltem Verteidiger (§ 232):** Lesart 1: Er braucht keinen weiteren. Lesart 2: Der Wortlaut macht keine Ausnahme. `offen`.
 * **Wer nicht flüchtig ist (§ 232):** Die Bestimmung sagt nichts; ob er einen Verteidiger braucht und einer beizugeben ist, richtet sich nach § 61 StPO: `offen`.
 * **Sicherung einer Haftung nach § 28:** § 233 nennt sie nicht; dafür bleibt § 207a (`GerichtSicherung.sicherungZulaessig`).
+* **Wiedereinsetzung für Flüchtige (§ 364 StPO):** Sie setzt „unvorhersehbare oder unabwendbare Ereignisse“ voraus und scheitert an einem „Versehen nicht bloß minderen Grades“, auch des Vertreters. Lesart 1: Wer sich dem Gericht entzieht, hat selbst verschuldet, dass er vom Urteil nichts erfährt. Lesart 2: Es kommt auf den Grund im Einzelfall an, vor allem bei Personen, die nur unauffindbar waren und nach § 231 bloß wie Flüchtige behandelt werden. Keine Entscheidung dazu gefunden (Suche in den Texten der Justiz nach Wiedereinsetzung, flüchtig und FinStrG am 24. Dezember 2026: kein Treffer).
 * **Zustellung an beide:** Es zählt die frühere.
 
 ## Zeitlicher Bereich
@@ -47,11 +50,12 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 231 (7/0/0), § 2
 
 * Die weiteren Gründe gegen eine Verhandlung in Abwesenheit und die Abbrechung des Verfahrens (`StPO.VerfahrenGegenAbwesende`, `StPO.AbbrechungErmittlungsverfahren`), das sichere Geleit (§ 197 Abs 4 StPO).
 * Die Höhe des Geldbetrags, durch den die Beschlagnahme abgewendet wird (`GerichtSicherung.betragDeckt`, `nachErlag`).
+* Ob die Wiedereinsetzung zu bewilligen ist und wer darüber entscheidet (`StPO.WiedereinsetzungVorigerStand`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 231 bis 233, 235 FinStrG (Flüchtige, Verteidiger von Amts wegen, Beschlagnahme, Zustellung an den Verteidiger), OGH 13 Os 102/23h, 14 Os 44/03, 12 Os 16/81, 12 Os 26/67 | `frist_laeuft_ab_verteidiger`, `verbrechen_nie_in_abwesenheit`, `hinterziehung_in_abwesenheit_betrug_nicht`, `beschlagnahme_gegen_fluechtige_beispiele`
+-- Modultabelle: §§ 231 bis 233, 235 FinStrG (Flüchtige, Verteidiger von Amts wegen, Beschlagnahme, Zustellung an den Verteidiger), OGH 13 Os 102/23h, 14 Os 44/03, 12 Os 16/81, 12 Os 26/67 | `frist_laeuft_ab_verteidiger`, `wiedereinsetzung_nach_versaeumtem_einspruch`, `verbrechen_nie_in_abwesenheit`, `hinterziehung_in_abwesenheit_betrug_nicht`, `beschlagnahme_gegen_fluechtige_beispiele`
 
 namespace AustrianLawLean.FinStrG.GerichtFluechtige
 
@@ -144,6 +148,16 @@ def einspruchBis (k : Fristkalender) (urteilZugestellt : Option Datum) : Option 
 /-- **Befund:** Urteil am 1. Dezember 2026 an den Verteidiger zugestellt: Der Flüchtige kann bis 15. Dezember Einspruch erheben. Wer nicht flüchtig ist, dem läuft ohne eigene Zustellung keine Frist. -/
 theorem frist_laeuft_ab_verteidiger :
     einspruchBis kalender2026 (zugestelltAm true none (some ⟨2026, 12, 1⟩)) = some ⟨2026, 12, 15⟩ ∧ einspruchBis kalender2026 (zugestelltAm false none (some ⟨2026, 12, 1⟩)) = none ∧ einspruchBis kalender2026 (some ⟨2007, 12, 31⟩) = none := by
+  decide +kernel
+
+/-- Zustellung an den Verteidiger am 11. Dezember 2026: Die 14 Tage enden am Christtag, die Frist läuft bis Montag, 28. Dezember. -/
+theorem einspruch_ende_am_feiertag : einspruchBis kalender2026 (some ⟨2026, 12, 11⟩) = some ⟨2026, 12, 28⟩ := by
+  decide +kernel
+
+/-- **Befund (§ 364 Abs 1 Z 2 StPO):** Die Einspruchsfrist ist versäumt, das Hindernis fällt am 1. oder am 11. Dezember 2026 weg: Der Antrag auf Wiedereinsetzung ist bis 15. oder 28. Dezember möglich. Ob er bei einem Flüchtigen Erfolg haben kann, steht unter „Auslegung“. -/
+theorem wiedereinsetzung_nach_versaeumtem_einspruch :
+    let bis := fun d : Datum => Datum.ofTag (StPO.WiedereinsetzungVorigerStand.wiedereinsetzungsfristEnde kalender2026 d.toTag)
+    bis ⟨2026, 12, 1⟩ = ⟨2026, 12, 15⟩ ∧ bis ⟨2026, 12, 11⟩ = ⟨2026, 12, 28⟩ := by
   decide +kernel
 
 end AustrianLawLean.FinStrG.GerichtFluechtige

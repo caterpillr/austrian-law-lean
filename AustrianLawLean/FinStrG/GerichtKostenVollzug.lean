@@ -27,15 +27,15 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 227 (7/0/0), § 2
 * **OGH 13 Os 128/75:** Die hinterzogenen Abgaben selbst werden nicht im Strafverfahren zugesprochen.
 * **OLG Linz 8 Bs 184/12h:** Kosten der Finanzprokuratur werden nur ersetzt, wenn sie »im Zuge eines tatsächlichen formellen Einschreitens als Rechtsvertreterin des Privatbeteiligten aufgelaufen sind«.
 * **OGH 11 Os 101/88:** Eine Verurteilung der Finanzstrafbehörde zu Kosten verstößt gegen § 228.
-* **OGH 10 Os 49/83:** Weil nur der aus dem Erlös aufgewendete Betrag eingefordert wird, kann der Verlust des Täters »letztlich den effektiven Wert der verfallenen Gegenstände nicht übersteigen«.
-* **OGH 8 Ob 544/92:** Die Einforderung des Wertersatzes ist »nicht ein Vorgang im Strafverfahren«, sondern wird im Verwaltungsweg bekämpft.
+* **OGH 10 Os 49/83:** Weil nur der aus dem Erlös aufgewendete Betrag eingefordert wird, kann der Verlust des Täters »letztlich den effektiven Wert der verfallenen Gegenstände nicht übersteigen« (zu § 19 Abs 3).
+* **OGH 8 Ob 544/92:** Muss ein Haftungsbeteiligter für den Wertersatz einstehen, ist die Einforderung bei ihm »nicht ein Vorgang im Strafverfahren«; sie wird im Verwaltungsweg bekämpft.
 
 **Materialien** (Auslegungshilfe): AB 16 BlgNR XXVIII. GP, Zu Z 4 und 5: Der frühere § 228a verwies auf den aufgehobenen § 393a Abs 2 StPO und ging ‚ins Leere‘. Künftig sollen ‚sowohl im Falle der Einstellung des Ermittlungsverfahrens wegen eines Finanzvergehens durch die Staatsanwaltschaft als auch bei einer nicht verurteilenden Beendigung des gerichtlichen Finanzstrafverfahrens Ansprüche auf den Beitrag zu den Kosten der Verteidigung‘ bestehen. ErläutRV 2007 BlgNR XXIV. GP, Zu Z 67: Die Beschwerde gegen den Beschluss nach § 229 Abs 1 folgt aus §§ 87 und 88 StPO und wurde deshalb gestrichen.
 
 ## Befunde
 
 * **Wer nur wegen Unzuständigkeit freigesprochen wird, bekommt seit 2024 denselben Beitrag wie jeder Freigesprochene** (`unzustaendigkeit_wie_freispruch`), obwohl die Finanzstrafbehörde ihn noch bestrafen kann. Bis 2022 war es nur ein Teil davon.
-* **Für 2023 fehlt eine Regel** (`beitrag_ohne_regel_2023`): § 393a Abs 2 StPO war mit Ablauf des 31. Dezember 2022 aufgehoben (`NOR40164035`), und § 265 Abs 6 lässt für dieses Jahr die alte Fassung gelten, die auf ihn verweist.
+* **Für 2023 ist nicht geklärt, ob es nach einem Freispruch wegen Unzuständigkeit einen Beitrag gibt** (`beitrag_2023_offen`): § 393a Abs 2 StPO war mit Ablauf des 31. Dezember 2022 aufgehoben (`NOR40164035`), und § 265 Abs 6 lässt für dieses Jahr die alte Fassung des § 228a gelten, die auf ihn verweist.
 * **Vom Verurteilten wird als Wertersatz nie mehr eingefordert, als der Verkauf gebracht hat** (`wertersatz_hoechstens_erloes`).
 * **Wer einen Teil der Ersatzfreiheitsstrafe verbüßt hat, schuldet nur noch den Rest der Geldstrafe** (`verbuesste_tage_tilgen`).
 
@@ -43,8 +43,9 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 227 (7/0/0), § 2
 
 * **Einstellung durch das Oberlandesgericht wegen Unzuständigkeit (§ 210):** § 228a Abs 2 nennt sie nicht, § 393a Abs 1 StPO nennt die Einstellung nach § 215 Abs 2 StPO. Lesart 1: Anspruch wie dort; dafür sprechen die Materialien (jede nicht verurteilende Beendigung). Lesart 2: Die Aufzählung ist abschließend. `offen`.
 * **Einstellung vor 2024 durch die Staatsanwaltschaft:** Das alte Recht gab dafür keinen Beitrag (§ 196a StPO gibt es erst seit 2024): `nichtGeregelt`.
-* **Freispruch wegen Unzuständigkeit im Jahr 2023:** Lesart 1: Der Verweis geht ins Leere, es gibt nichts. Lesart 2: Voller Beitrag nach § 393a Abs 1 StPO, weil auch das ein Freispruch ist. `offen`. Im Modell zählt der Tag der Rechtskraft; Gegenlesart: der Tag der Entscheidung über den Beitrag.
+* **Freispruch wegen Unzuständigkeit im Jahr 2023:** Lesart 1: Der Verweis geht ins Leere, es gibt nichts. Lesart 2: Voller Beitrag nach § 393a Abs 1 StPO, weil auch das ein Freispruch ist. `offen`. Im Modell zählt der Tag der Rechtskraft; Gegenlesart: der Tag der Entscheidung über den Beitrag. Gegen sie spricht Art 140 Abs 7 B-VG (`NOR40152548`): Hat der VfGH eine Frist gesetzt, ist das aufgehobene Gesetz „auf alle bis zum Ablauf dieser Frist verwirklichten Tatbestände“ weiter anzuwenden, also der Teilbetrag auf Freisprüche bis Ende 2022.
 * **Wer verkauft (§ 229 Abs 2 und 3):** Nach Abs 2 die Finanzstrafbehörde, nach Abs 3 bei anerkannten Rechten Dritter „das Gericht“. Lesart 1: Abs 3 geht als besondere Regel vor. Lesart 2: Auch dann führt die Behörde den Verkauf für das Gericht durch. Am eingeforderten Betrag ändert das nichts.
+* **Der jeweils andere Weg gegen die Verteilung (§ 229 Abs 4):** Das Gesetz gibt „dem Betroffenen“ die Beschwerde und dem, der nicht beteiligt war, die Klage. Es sagt weder, dass Beteiligte nicht klagen können, noch, ob auch ein Unbeteiligter zu den Betroffenen zählt: `offen`.
 * **Rundung (§ 230 Abs 1):** Das Gesetz sagt nichts; das Modell rundet auf ganze Cent und ganze Stunden zugunsten des Verurteilten ab.
 
 ## Zeitlicher Bereich
@@ -61,11 +62,13 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 227 (7/0/0), § 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 227 bis 230, 265 Abs 6 FinStrG (Kosten der Finanzstrafbehörde, Beitrag zu den Verteidigungskosten, Wertersatz für nicht zustande gebrachte Gegenstände, Verwertungserlös, Zahlung nach Haftantritt), OGH 12 Os 157/72, 10 Os 49/83, OLG Linz 8 Bs 184/12h | `unzustaendigkeit_wie_freispruch`, `beitrag_ohne_regel_2023`, `wertersatz_hoechstens_erloes`, `verbuesste_tage_tilgen`
+-- Modultabelle: §§ 227 bis 230, 265 Abs 6 FinStrG (Kosten der Finanzstrafbehörde, Beitrag zu den Verteidigungskosten, Wertersatz für nicht zustande gebrachte Gegenstände, Verwertungserlös, Zahlung nach Haftantritt), OGH 12 Os 157/72, 10 Os 49/83, OLG Linz 8 Bs 184/12h | `unzustaendigkeit_wie_freispruch`, `beitrag_2023_offen`, `wertersatz_hoechstens_erloes`, `verbuesste_tage_tilgen`
 
 namespace AustrianLawLean.FinStrG.GerichtKostenVollzug
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (kalender2026)
 
 /-! ## Kosten der Finanzverwaltung (§ 227) -/
 
@@ -160,8 +163,8 @@ theorem unzustaendigkeit_wie_freispruch :
     beitragsregel ⟨2024, 1, 1⟩ .freispruchWegenUnzustaendigkeit = beitragsregel ⟨2024, 1, 1⟩ .freispruch ∧ beitragsregel ⟨2022, 12, 31⟩ .freispruchWegenUnzustaendigkeit = some .teilbetrag ∧ beitragsregel ⟨2022, 12, 31⟩ .freispruch = some .hauptverfahren := by
   decide
 
-/-- **Befund:** erster und letzter Tag ohne Regel. -/
-theorem beitrag_ohne_regel_2023 : beitragsregel ⟨2023, 1, 1⟩ .freispruchWegenUnzustaendigkeit = some .offen ∧ beitragsregel ⟨2023, 12, 31⟩ .freispruchWegenUnzustaendigkeit = some .offen := by
+/-- **Befund:** erster und letzter Tag, für die nicht geklärt ist, ob es einen Beitrag gibt. -/
+theorem beitrag_2023_offen : beitragsregel ⟨2023, 1, 1⟩ .freispruchWegenUnzustaendigkeit = some .offen ∧ beitragsregel ⟨2023, 12, 31⟩ .freispruchWegenUnzustaendigkeit = some .offen := by
   decide
 
 /-- § 265 Abs 6 Satz 3 und 4: Was nach einem neuerlichen Antrag noch zu zahlen ist (Cent). -/
@@ -205,7 +208,7 @@ theorem finstrg_einforderung_beispiele :
 /-- § 229 Abs 3 und 4 mit § 215 Abs 2: Wertersatz in Cent, der nach dem Verkauf eingefordert wird. `raenge`: anerkannte Forderungen, nach Rang geordnet. Die Verteilung ist dieselbe wie nach § 171 Abs 4. -/
 def nachVerwertung (wertersatz erloes : Nat) (raenge : List (List Nat)) : Nat := GerichtUrteil.einzufordern wertersatz (Geldstrafenvollzug.wertersatzNachVerwertung erloes raenge)
 
-/-- **Satz (OGH 10 Os 49/83):** Mehr als der Erlös wird nie eingefordert. -/
+/-- **Satz:** Mehr als der Erlös wird nie eingefordert; das folgt aus § 229 Abs 3. -/
 theorem wertersatz_hoechstens_erloes (w e : Nat) (r : List (List Nat)) : nachVerwertung w e r ≤ e := by
   have := Geldstrafenvollzug.verteilung_hoechstens_erloes r e
   unfold nachVerwertung GerichtUrteil.einzufordern
@@ -223,11 +226,21 @@ inductive Weg where
   | zivilrechtsweg
   deriving DecidableEq, Repr
 
-/-- § 229 Abs 4 Satz 3 und 4. `beteiligt`: Er war am Verfahren beteiligt. -/
-def gegenVerteilung (beteiligt : Bool) : Weg := if beteiligt then .beschwerde else .zivilrechtsweg
+/-- § 229 Abs 4 Satz 3 und 4: Steht dieser Weg offen? `beteiligt`: Er war am Verfahren beteiligt und ist von der Verteilung betroffen. `offen`: Das Gesetz nennt den Fall nicht. -/
+def gegenVerteilung (w : Weg) (beteiligt : Bool) : Wertung :=
+  match w, beteiligt with
+  | .beschwerde, true | .zivilrechtsweg, false => .ja
+  | .beschwerde, false | .zivilrechtsweg, true => .offen
 
-/-- Ausgewiesen (beide Fälle). -/
-theorem gegen_verteilung_faelle : gegenVerteilung true = .beschwerde ∧ gegenVerteilung false = .zivilrechtsweg := ⟨rfl, rfl⟩
+/-- Ausgewiesen (alle Fälle). -/
+theorem gegen_verteilung_faelle :
+    gegenVerteilung .beschwerde true = .ja ∧ gegenVerteilung .beschwerde false = .offen ∧ gegenVerteilung .zivilrechtsweg false = .ja ∧ gegenVerteilung .zivilrechtsweg true = .offen := by
+  decide
+
+/-- § 229 Abs 4: 14 Tage ab der Zustellung des Verteilungsbeschlusses (`GerichtUrteil.beschwerdeBis`). Zustellung am 1. und am 11. Dezember 2026; im zweiten Fall enden die 14 Tage am Christtag, und die Frist läuft bis Montag, 28. Dezember. -/
+theorem verteilung_beschwerdefrist :
+    GerichtUrteil.beschwerdeBis kalender2026 ⟨2026, 12, 1⟩ = some ⟨2026, 12, 15⟩ ∧ GerichtUrteil.beschwerdeBis kalender2026 ⟨2026, 12, 11⟩ = some ⟨2026, 12, 28⟩ := by
+  decide +kernel
 
 /-! ## Zahlung nach Antritt der Ersatzfreiheitsstrafe (§ 230) -/
 

@@ -5267,6 +5267,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/FinStrG/GerichtWiederaufnahme.lean",
         "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
       ]
     },
@@ -5306,6 +5307,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/FinStrG/GerichtWiederaufnahme.lean",
         "AustrianLawLean/StPO/WiederaufnahmeGruende.lean"
       ]
     },
@@ -5437,6 +5439,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/FinStrG/GerichtFluechtige.lean",
         "AustrianLawLean/StPO/WiedereinsetzungVorigerStand.lean"
       ]
     },
@@ -6736,6 +6739,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
+        "AustrianLawLean/FinStrG/GerichtNebenbeteiligte.lean",
         "AustrianLawLean/StPO/SelbstaendigesVermoegensverfahren.lean"
       ]
     },

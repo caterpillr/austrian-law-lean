@@ -4,7 +4,7 @@ bestimmung: § 245 Abs 1 Finanzstrafgesetz (FinStrG)
 art: Verweis auf das falsche Ziel (Gliederung geändert, Verweis nicht nachgezogen)
 issue: keines
 modul: AustrianLawLean/FinStrG/GerichtNebenbeteiligte.lean
-kurz: Wird Schmuggelware für verfallen erklärt und der gefundene Täter später nicht schuldig gesprochen, entschädigt der Bund bestimmte Personen. Für die Frage, wer das ist, verweist das Gesetz auf den falschen Absatz.
+kurz: Wird eine Sache wegen eines Finanzvergehens für verfallen erklärt und der gefundene Täter später nicht schuldig gesprochen, entschädigt der Bund bestimmte Personen. Für die Frage, wer das ist, verweist das Gesetz auf den falschen Absatz.
 ---
 
 ## Wortlaut

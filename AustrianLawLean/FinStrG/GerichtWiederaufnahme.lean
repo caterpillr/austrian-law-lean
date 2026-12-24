@@ -4,7 +4,7 @@ import AustrianLawLean.FinStrG.Zustaendigkeit
 /-!
 # Gerichtliches Finanzstrafverfahren: Wiederaufnahme (§§ 220 bis 226 FinStrG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 220 `NOR40093046`, § 221 `NOR40143700`, § 222 `NOR12043254`, § 223 `NOR12043255`, § 224 `NOR12043256`, § 226 `NOR12043258`. § 225 ist seit 1989 aufgehoben. Früher: § 221 `NOR40088808` (2008 bis 14. Dezember 2012).
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 220 `NOR40093046`, § 221 `NOR40143700`, § 222 `NOR12043254`, § 223 `NOR12043255`, § 224 `NOR12043256`, § 226 `NOR12043258`. § 225 ist seit 1989 aufgehoben. Früher: § 221 `NOR40088808` (2008 bis 14. Dezember 2012). Strafprozessordnung: § 352 `NOR40093401`, § 355 `NOR40173774`.
 
 * **§ 220 Abs 1:** Ist die gerichtliche Zuständigkeit „rechtskräftig abgelehnt“, der Anklage deshalb keine Folge gegeben oder der Angeklagte deshalb freigesprochen, „kann das Strafverfahren wegen dieses Vergehens nur nach Wiederaufnahme eingeleitet oder fortgesetzt werden“.
 * **§ 220 Abs 2:** Sie „ist zu bewilligen, wenn sich neue Tatsachen oder Beweise ergeben, die für die gerichtliche Zuständigkeit sprechen“. Auf Finanzvergehen „nach der Fällung einer Unzuständigkeitsentscheidung in erster Instanz“ kann sie „nicht gegründet werden“.
@@ -34,12 +34,14 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 220 (3/0/0), § 2
 
 * **Ein zu hoher Betrag hilft auf zwei Wegen** (`zu_hoher_betrag_zwei_wege`): Bleibt das Gericht auch mit dem richtigen Betrag zuständig, wird das Verfahren wiederaufgenommen; sonst fällt das Urteil über das Finanzvergehen weg.
 * **Der Antrag beim Finanzamt genügt nicht** (`abgabenentscheidung_muss_rechtskraeftig_sein`): Erst die rechtskräftige günstigere Entscheidung steht neuen Tatsachen gleich.
-* **Ein ungünstigerer Bescheid öffnet ein Verfahren nach § 220 nicht** (`bescheid_wirkt_nur_zugunsten`): Die bloß andere rechtliche Beurteilung ist weder Tatsache noch Beweis, und § 223 gilt nur zugunsten des Verurteilten.
+* **§ 223 gilt nur zugunsten des Verurteilten** (`bescheid_zum_nachteil_offen`): Zum Nachteil stellt kein Gesetz einen Abgabenbescheid neuen Tatsachen gleich. Ob er selbst eine neue Tatsache oder ein neuer Beweis nach § 220 Abs 2 sein kann, ist nicht geklärt.
 * **Eine Strafe des Gerichts kann ohne die Folgen einer gerichtlichen Verurteilung sein** (`gerichtsstrafe_mit_behoerdenfolgen`).
 
 ## Auslegung
 
 * **Erkenntnisse des Bundesfinanzgerichts (§ 223):** Seit 2014 entscheidet es statt einer Abgabenbehörde über Beschwerden; § 223 nennt weiter nur „Abgabenbehörden“. Lesart 1: Sie stehen gleich; dafür spricht OGH 11 Os 84/81, der sogar den Erfolg vor den Höchstgerichten genügen lässt. Lesart 2: Nach dem Wortlaut nicht. `offen`.
+* **Abgabenentscheidungen außerhalb des § 223:** Weicht die Entscheidung nur in den Tatsachen ab oder soll sie dem Betroffenen schaden, ist sie nicht gleichgestellt. Lesart 1: Sie ist nur eine Beurteilung und zählt nicht; was sie an neuen Tatsachen nennt, zählt für sich (Eingabe `tatsachen`). Lesart 2: Sie kann selbst ein neuer Beweis sein, etwa nach einer Betriebsprüfung mit neuen Feststellungen. `offen`.
+* **Verjährung bei der Wiederaufnahme nach § 220:** Nach § 355 mit § 352 Abs 1 StPO kann ein Freigesprochener nur wieder verfolgt werden, „wenn die Strafbarkeit der Tat noch nicht durch Verjährung erloschen ist“. Lesart 1: Das gilt über § 195 auch hier. Lesart 2: § 220 regelt die Voraussetzungen dieser Wiederaufnahme selbst und nennt die Verjährung nicht; sie wäre erst im fortgesetzten Verfahren zu beachten. Keine Entscheidung gefunden: Ist die Tat verjährt, `offen`.
 * **Tat am Tag der Unzuständigkeitsentscheidung (§ 220 Abs 2):** Es kommt darauf an, was früher geschah; im Modell `offen`.
 * **Wer antragsberechtigt ist (§ 220 Abs 5):** nur die beiden genannten Stellen.
 * **Vergleich der Beträge (§ 222):** Zu hoch ist der Betrag, wenn der neue niedriger ist. Eine spätere Erhöhung der Wertgrenzen des § 53 ist keine neue Tatsache.
@@ -53,18 +55,19 @@ Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 220 (3/0/0), § 2
 ## Nicht modelliert
 
 * § 220 Abs 3 und 4: Eine andere Verfolgung derselben Tat ändert nichts am Ergebnis und ist daher keine Eingabe; das Verfahren beginnt immer wieder im Ermittlungsverfahren.
-* Die Verjährung bei der Wiederaufnahme zum Nachteil: § 220 erwähnt sie nicht (zur StPO `StPO.WiederaufnahmeGruende`).
+* Ob die Tat verjährt ist (`Verjaehrung`), Eingabe. Ob neue Tatsachen in erster Instanz gegen die gerichtliche Zuständigkeit sprechen, ist keine Wiederaufnahme; dann gelten §§ 212 und 214 (`GerichtUrteil`).
 * Das Verfahren über den Antrag und die Hemmung des Vollzugs (`StPO.WiederaufnahmeVerfahren`), die Wiederaufnahme mit dem Ziel eines Freispruchs (§ 353 StPO).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 220 bis 224, 226 FinStrG (Wiederaufnahme nach Unzuständigkeit, Aufhebung des Urteils, zu hoher Wertbetrag, Abgabenentscheidungen, Strafe für den Rest), OGH 13 Os 93/10s, 10 Os 18/81, 11 Os 84/81, VwGH Ro 2024/13/0027 | `zu_hoher_betrag_zwei_wege`, `abgabenentscheidung_muss_rechtskraeftig_sein`, `bescheid_wirkt_nur_zugunsten`, `gerichtsstrafe_mit_behoerdenfolgen`
+-- Modultabelle: §§ 220 bis 224, 226 FinStrG (Wiederaufnahme nach Unzuständigkeit, Aufhebung des Urteils, zu hoher Wertbetrag, Abgabenentscheidungen, Strafe für den Rest), OGH 13 Os 93/10s, 10 Os 18/81, 11 Os 84/81, VwGH Ro 2024/13/0027 | `zu_hoher_betrag_zwei_wege`, `abgabenentscheidung_muss_rechtskraeftig_sein`, `bescheid_zum_nachteil_offen`, `gerichtsstrafe_mit_behoerdenfolgen`
 
 namespace AustrianLawLean.FinStrG.GerichtWiederaufnahme
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (kalender2026)
 
 /-! ## Was als neu zählt (§ 223) -/
 
@@ -88,24 +91,25 @@ inductive Neuerung where
 def zaehltAlsNeu (zugunsten : Bool) : Neuerung → Wertung
   | .tatsachen n => n
   | .abgabenentscheidung s rechtskraeftig andere =>
-    if zugunsten && rechtskraeftig && andere then (match s with
+    if !zugunsten then .offen
+    else if !rechtskraeftig then .nein
+    else if !andere then .offen
+    else match s with
       | .abgabenbehoerde | .hoechstgericht => .ja
-      | .bundesfinanzgericht => .offen)
-    else .nein
+      | .bundesfinanzgericht => .offen
 
 /-- Beispiele zu jeder Stelle. -/
 theorem abgabenentscheidung_beispiele :
     let z := zaehltAlsNeu true
-    z (.abgabenentscheidung .abgabenbehoerde true true) = .ja ∧ z (.abgabenentscheidung .hoechstgericht true true) = .ja ∧ z (.abgabenentscheidung .bundesfinanzgericht true true) = .offen ∧ z (.abgabenentscheidung .abgabenbehoerde true false) = .nein ∧
+    z (.abgabenentscheidung .abgabenbehoerde true true) = .ja ∧ z (.abgabenentscheidung .hoechstgericht true true) = .ja ∧ z (.abgabenentscheidung .bundesfinanzgericht true true) = .offen ∧ z (.abgabenentscheidung .abgabenbehoerde true false) = .offen ∧
     z (.tatsachen .ja) = .ja ∧ z (.tatsachen .nein) = .nein ∧ zaehltAlsNeu false (.tatsachen .ja) = .ja := by
   decide
 
-/-- **Satz (OGH 10 Os 18/81):** Solange die Entscheidung über die Abgabe nicht rechtskräftig ist, zählt sie nicht. -/
-theorem abgabenentscheidung_muss_rechtskraeftig_sein (z a : Bool) (s : Stelle) : zaehltAlsNeu z (.abgabenentscheidung s false a) = .nein := by
-  cases z <;> cases a <;> rfl
+/-- **Satz (OGH 10 Os 18/81):** Solange die Entscheidung über die Abgabe nicht rechtskräftig ist, hilft sie dem Verurteilten nicht. -/
+theorem abgabenentscheidung_muss_rechtskraeftig_sein (a : Bool) (s : Stelle) : zaehltAlsNeu true (.abgabenentscheidung s false a) = .nein := rfl
 
-/-- **Satz:** Zum Nachteil des Betroffenen steht eine bloß anders beurteilende Abgabenentscheidung neuen Tatsachen nie gleich. -/
-theorem bescheid_wirkt_nur_zugunsten (r a : Bool) (s : Stelle) : zaehltAlsNeu false (.abgabenentscheidung s r a) = .nein := rfl
+/-- **Befund:** Zum Nachteil des Betroffenen gilt die Gleichstellung des § 223 nicht; ob die Abgabenentscheidung dennoch zählt, bleibt in jedem Fall offen. -/
+theorem bescheid_zum_nachteil_offen (r a : Bool) (s : Stelle) : zaehltAlsNeu false (.abgabenentscheidung s r a) = .offen := rfl
 
 /-! ## Nach der Verneinung der Zuständigkeit (§ 220) -/
 
@@ -134,6 +138,8 @@ structure Zurueckholung where
   fuerGericht : Wertung
   /-- Tag eines anderen Finanzvergehens, ohne das sie nicht dafür spräche (Zusammenrechnung nach § 53 Abs 1); `none`: Es braucht keines. -/
   weiteresVergehen : Option Datum
+  /-- Die Strafbarkeit der Tat ist durch Verjährung erloschen. -/
+  verjaehrt : Wertung
   deriving DecidableEq, Repr
 
 /-- Ergebnis über den Antrag. -/
@@ -149,25 +155,26 @@ inductive Bewilligung where
 /-- § 220 Abs 2 Satz 2: Darf der Antrag auf ein Finanzvergehen vom Tag `tat` gestützt werden? -/
 def vergehenZaehlt (gefaellt tat : Datum) : Wertung := if Datum.lt tat gefaellt then .ja else if tat = gefaellt then .offen else .nein
 
-/-- § 220 Abs 1, 2 und 5. -/
+/-- § 220 Abs 1, 2 und 5. Ist die Tat verjährt oder ist das offen, wird nicht `zuBewilligen` ausgegeben (§§ 352, 355 StPO, siehe „Auslegung“). -/
 def zurueckholen (l : Zurueckholung) : Bewilligung :=
   if !(GerichtUrteil.wiederaufnahmeNoetig l.entscheidung && l.rechtskraeftig) then .nichtNoetig
   else if !l.antragsteller.berechtigt then .nichtBerechtigt
-  else match Wertung.und (zaehltAlsNeu false l.neuerung) (Wertung.und l.fuerGericht ((l.weiteresVergehen.map (vergehenZaehlt l.gefaellt)).getD .ja)) with
+  else match Wertung.und (if l.verjaehrt = .nein then .ja else .offen) (Wertung.und (zaehltAlsNeu false l.neuerung) (Wertung.und l.fuerGericht ((l.weiteresVergehen.map (vergehenZaehlt l.gefaellt)).getD .ja))) with
     | .ja => .zuBewilligen
     | .nein => .abzuweisen
     | .offen => .offen
 
 /-- Musterfall: Freispruch wegen Unzuständigkeit am 10. März 2026; danach findet die Finanzstrafbehörde Belege für eine höhere Hinterziehung. -/
-def musterZurueckholung : Zurueckholung := ⟨.freispruch, true, ⟨2026, 3, 10⟩, .finanzstrafbehoerde, .tatsachen .ja, .ja, none⟩
+def musterZurueckholung : Zurueckholung := ⟨.freispruch, true, ⟨2026, 3, 10⟩, .finanzstrafbehoerde, .tatsachen .ja, .ja, none, .nein⟩
 
 /-- Beispiele zu jeder Voraussetzung und zum Tag der Entscheidung. -/
 theorem finstrg_220_beispiele :
     let l := musterZurueckholung
     zurueckholen l = .zuBewilligen ∧ zurueckholen { l with antragsteller := .staatsanwaltschaft } = .zuBewilligen ∧ zurueckholen { l with antragsteller := .andere } = .nichtBerechtigt ∧ zurueckholen { l with rechtskraeftig := false } = .nichtNoetig ∧
     zurueckholen { l with entscheidung := .staatsanwaltschaft } = .nichtNoetig ∧ zurueckholen { l with entscheidung := .beschluss } = .zuBewilligen ∧ zurueckholen { l with entscheidung := .einspruch } = .zuBewilligen ∧ zurueckholen { l with neuerung := .tatsachen .nein } = .abzuweisen ∧
-    zurueckholen { l with neuerung := .abgabenentscheidung .abgabenbehoerde true true } = .abzuweisen ∧ zurueckholen { l with fuerGericht := .nein } = .abzuweisen ∧ zurueckholen { l with fuerGericht := .offen } = .offen ∧
-    zurueckholen { l with weiteresVergehen := some ⟨2026, 3, 9⟩ } = .zuBewilligen ∧ zurueckholen { l with weiteresVergehen := some ⟨2026, 3, 10⟩ } = .offen ∧ zurueckholen { l with weiteresVergehen := some ⟨2026, 3, 11⟩ } = .abzuweisen := by
+    zurueckholen { l with neuerung := .abgabenentscheidung .abgabenbehoerde true true } = .offen ∧ zurueckholen { l with fuerGericht := .nein } = .abzuweisen ∧ zurueckholen { l with fuerGericht := .offen } = .offen ∧
+    zurueckholen { l with weiteresVergehen := some ⟨2026, 3, 9⟩ } = .zuBewilligen ∧ zurueckholen { l with weiteresVergehen := some ⟨2026, 3, 10⟩ } = .offen ∧ zurueckholen { l with weiteresVergehen := some ⟨2026, 3, 11⟩ } = .abzuweisen ∧
+    zurueckholen { l with verjaehrt := .ja } = .offen ∧ zurueckholen { l with verjaehrt := .offen } = .offen ∧ zurueckholen { l with verjaehrt := .ja, neuerung := .tatsachen .nein } = .abzuweisen := by
   decide
 
 /-! ## Nach der Verurteilung (§§ 221, 222) -/
@@ -222,7 +229,20 @@ theorem finstrg_folge_beispiele :
     folge ⟨.abgabenentscheidung .bundesfinanzgericht true true, 17000000, 16000000, .ja⟩ = .offen ∧ folge ⟨.abgabenentscheidung .bundesfinanzgericht true true, 17000000, 17000000, .ja⟩ = .nichts := by
   decide
 
+/-- § 221 Abs 3 mit § 212 Abs 3: Gegen den Beschluss gibt es die Beschwerde binnen 14 Tagen (`GerichtUrteil.beschwerdeBis`). Zustellung am 1. und am 11. Dezember 2026; im zweiten Fall enden die 14 Tage am Christtag, und die Frist läuft bis Montag, 28. Dezember. -/
+theorem finstrg_221_beschwerdefrist :
+    GerichtUrteil.beschwerdeBis kalender2026 ⟨2026, 12, 1⟩ = some ⟨2026, 12, 15⟩ ∧ GerichtUrteil.beschwerdeBis kalender2026 ⟨2026, 12, 11⟩ = some ⟨2026, 12, 28⟩ := by
+  decide +kernel
+
 /-! ## Wer entscheidet (§§ 220 bis 222, 226) -/
+
+/-- Wie weit das Strafverfahren ist, wenn die neuen Tatsachen hervorkommen. -/
+inductive Stand where
+  /-- Erste Instanz, auch noch nach dem Urteil, solange niemand ein Rechtsmittel erhoben hat. -/
+  | ersteInstanz
+  | rechtsmittelverfahren
+  | rechtskraeftig
+  deriving DecidableEq, Repr
 
 /-- Worauf der Antrag zielt. -/
 inductive Ziel where
@@ -245,20 +265,24 @@ inductive Entscheider where
   | rechtsmittelgericht
   deriving DecidableEq, Repr
 
-/-- §§ 221, 226 und OGH 13 Os 93/10s. `rechtskraeftig`: Die Entscheidung über das Finanzvergehen ist rechtskräftig. `none`: Vor der Rechtskraft gibt es dafür keine Wiederaufnahme. -/
-def entscheider (rechtskraeftig : Bool) (z : Ziel) : Option Entscheider :=
-  match rechtskraeftig, z with
-  | true, .gerichtlicheVerfolgung | true, .freispruch => some .senat
-  | true, .unzustaendigkeit | true, .niedrigererBetrag => some .vorsitzender
-  | false, .unzustaendigkeit => some .rechtsmittelgericht
-  | false, _ => none
+/-- §§ 221, 226 und OGH 13 Os 93/10s. `none`: Vor der Rechtskraft gibt es keine Wiederaufnahme; in erster Instanz entscheidet das Landesgericht über seine Zuständigkeit nach §§ 212 und 214. -/
+def entscheider (stand : Stand) (z : Ziel) : Option Entscheider :=
+  match stand, z with
+  | .rechtskraeftig, .gerichtlicheVerfolgung | .rechtskraeftig, .freispruch => some .senat
+  | .rechtskraeftig, .unzustaendigkeit | .rechtskraeftig, .niedrigererBetrag => some .vorsitzender
+  | .rechtsmittelverfahren, .unzustaendigkeit => some .rechtsmittelgericht
+  | _, _ => none
 
 /-- Ausgewiesen (alle Fälle). -/
 theorem finstrg_wiederaufnahme_entscheider :
-    let r := entscheider true
-    let n := entscheider false
+    let r := entscheider .rechtskraeftig
+    let n := entscheider .rechtsmittelverfahren
     r .gerichtlicheVerfolgung = some .senat ∧ r .freispruch = some .senat ∧ r .unzustaendigkeit = some .vorsitzender ∧ r .niedrigererBetrag = some .vorsitzender ∧ n .unzustaendigkeit = some .rechtsmittelgericht ∧ n .gerichtlicheVerfolgung = none ∧ n .niedrigererBetrag = none ∧ n .freispruch = none := by
   decide
+
+/-- **Satz:** In erster Instanz entscheidet nie das Rechtsmittelgericht nach § 226, und es gibt keine Wiederaufnahme. -/
+theorem finstrg_226_nicht_in_erster_instanz (z : Ziel) : entscheider .ersteInstanz z = none := by
+  cases z <;> rfl
 
 /-! ## Strafe nach der Bewilligung (§ 224) -/
 

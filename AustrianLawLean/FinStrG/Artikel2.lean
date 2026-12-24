@@ -15,7 +15,7 @@ Der Titel des Artikels lautet „Gerichtlich strafbare Handlungen, die keine Fin
 
 Abfragen am 24. Dezember 2026 nach Norm (Justiz/VwGH/VfGH): § 248 (4/0/0), § 250 (0/0/0). Alle vier Rechtssätze betreffen die Begünstigung nach § 51 in der Fassung vor 1976; dort genügte bedingter Vorsatz, heute verlangt § 248 Absicht. Entscheidungen des Bundesfinanzgerichts (Findok) sind nicht abgefragt.
 
-* **OGH 9 Os 49/62:** Der Begünstigte muss »tatsächlich« ein Finanzvergehen begangen haben. »Der bloße Verdacht oder die Einleitung eines Strafverfahrens allein genügt nicht.«
+* **OGH 9 Os 49/62** (zu § 51 alt): Erforderlich ist, »daß der Begünstigte tatsächlich ein gerichtlich strafbares Finanzvergehen begangen hat. Der bloße Verdacht oder die Einleitung eines Strafverfahrens allein genügt nicht. Dolus eventualis genügt.« § 248 betrifft heute gerade die nicht gerichtlich strafbaren Vergehen und verlangt Absicht; dass auch hier die Vortat tatsächlich begangen sein muss, ist im Modell eine Analogie, gestützt auf die Worte „der ein Finanzvergehen begangen hat“.
 * **OGH 11 Os 89/74:** Der Begünstiger muss von der Vortat wissen, »wenn auch nicht in allen Einzelheiten«.
 * **OGH 11 Os 170/72:** »Vollendet ist die Begünstigung auch dann, wenn der angestrebte Erfolg nicht auf Dauer eintritt.«
 
