@@ -57,6 +57,8 @@ Treffer). Keine Entscheidung zu §§ 12 und 13 gefunden.
 * Was „triftige Gründe“ und „wesentliche Änderungen“ über die Nutzflächen-Regel hinaus sind (Wertungen).
 * Der Eigenmittelersatzkredit (§ 23 Abs 3: § 12 sinngemäß, zusätzliche Gründe der sofortigen Fälligstellung) und wer „nahestehend“ ist (§ 5).
 * Das Recht der Vorhaben vor 2018 (K-WBFG 1997 und früher).
+* @nicht-modelliert 20000312/p12/abs3: Verzinsung und Stundung bei Kündigung; Zinssätze nach Richtlinien.
+* @nicht-modelliert 20000312/p12/abs5: Zinsen bei Absehen von der Kündigung; Höhe nach Richtlinien.
 
 Keine Rechtsauskunft. Siehe README.
 -/

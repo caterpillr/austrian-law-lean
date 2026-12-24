@@ -73,6 +73,8 @@ Nutzungsvertrags nach dem Mietrechtsgesetz, nicht die Kündigung des Förderungs
 * Wer „nahestehende Person“ ist (§ 2) und ob eine Person begünstigt ist (§ 18): Tatsachen des Aufrufers. Die Wohnung in Abs 2 lit a ist als
   nicht benützt vorausgesetzt.
 * Die Fassung des § 23 vor 2021 und die Regeln der früheren Förderungsgesetze (§ 45 Abs 1 bis 4).
+* @nicht-modelliert 20000205/p23/abs3: Teilbetrag des Kredits je Wohnung oder Geschäftsraum nach dem Schlüssel des § 2 Abs 14, der nicht modelliert ist.
+* @nicht-modelliert 20000205/p23/abs4: Befugnis zur Verzinsung zum Höchstzinssatz des § 6 Abs 5, der nicht modelliert ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/

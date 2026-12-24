@@ -58,6 +58,12 @@ Keine Entscheidung zu § 11 TWFG 1991 gefunden.
 * Die Höhe der Beihilfe, die anrechenbare Nutzfläche und das Familieneinkommen (Richtlinien, § 2), § 11 Abs 3 letzter Satz (Auszahlung an den
   Kreditempfänger), Abs 7 (gemeinsame Berechnung).
 * § 45 Abs 5 (Beihilfen für Wohnungen mit Bundesförderung) außer als Teil der Eingabe `gefoerdert`.
+* @nicht-modelliert 20000205/p11/abs7: Befugnis zur gemeinsamen Berechnung bei Errichtung und Sanierung; die Höhe der Beihilfe ist nicht modelliert.
+* @nicht-modelliert 20000205/p17/abs1: Förderungswerber um einen Förderungskredit oder Sanierungszuschuss (Grundeigentum, Baurecht); Gewährung, nicht Beihilfe.
+* @nicht-modelliert 20000205/p17/abs2: Kreis der Werber um Förderungskredite; Gewährung des Kredits, nicht Beihilfe.
+* @nicht-modelliert 20000205/p17/abs3: Staatsbürgerschaft bei Zuschüssen; Gewährung der Zuschüsse, nicht Beihilfe.
+* @nicht-modelliert 20000205/p17/abs5: Bürgschaften.
+* @nicht-modelliert 20000205/p17/abs7: Ausschluss gemeinnütziger Bauvereinigungen mit offenen Mängeln von der Förderung; betrifft keine Beihilfe an natürliche Personen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

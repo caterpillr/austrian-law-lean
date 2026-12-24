@@ -75,6 +75,23 @@ Keine Entscheidung zu §§ 9, 25, 26 oder 33 gefunden.
   von Wohnungseigentum) und Abs 6 (Belastungsverbot bei Bauvereinigungen und juristischen Personen).
 * § 33 Abs 1: Staffelung je nach Alter der Zusicherung, gleichzeitige Rückzahlung aller Kredite, befristete Aktionen; die Höhe unter zehn Jahren.
 * § 9 Abs 1 bis 3 (Berechnung des Kredits).
+* @nicht-modelliert 20000205/p9/abs1: Art der Berechnung des Kreditbetrags (Richtlinien).
+* @nicht-modelliert 20000205/p9/abs2: Kredite nach Errichtungsstufen; Berechnung der Höhe.
+* @nicht-modelliert 20000205/p9/abs3: Unterschiedliches Ausmaß des Kredits (Richtlinien).
+* @nicht-modelliert 20000205/p9/abs5: Auszahlung in Teilbeträgen nach Baufortschritt; Vollzug ohne Schwelle oder Frist.
+* @nicht-modelliert 20000205/p25/abs1: Einverleibung des Verbots durch das Land samt Ausnahmen nach Festlegung; das Modell nimmt die Einverleibung als Tatsache.
+* @nicht-modelliert 20000205/p25/abs4: Ermessen und Bedingungen der Zustimmung (Rückzahlung, Tilgungsplan, Eigenmittel nach § 7).
+* @nicht-modelliert 20000205/p25/abs6: Belastungsverbot bei Bauvereinigungen und juristischen Personen.
+* @nicht-modelliert 20000205/p26/abs3: Inhalt der Endabrechnung.
+* @nicht-modelliert 20000205/p45/abs1: Fortgeltung der früheren Gesetze; in den Funktionen nur als `Recht.frueher` berücksichtigt.
+* @nicht-modelliert 20000205/p45/abs2: Endabrechnung und Eigenmittelersatzdarlehen früherer Förderungen.
+* @nicht-modelliert 20000205/p45/abs3: Zugesagte Förderungen beim Inkrafttreten; Übergang der Gewährung.
+* @nicht-modelliert 20000205/p45/abs4: Fortgeltung von Bestimmungen des Gesetzes 1954.
+* @nicht-modelliert 20000205/p45/abs5: Beihilfen für bundesgeförderte Wohnungen; in `Beihilfe.Antrag.gefoerdert` nur als Teil der Eingabe.
+* @nicht-modelliert 20000205/p45/abs6: Organe.
+* @nicht-modelliert 20000205/p45/abs7: Auflösung eines Fonds.
+* @nicht-modelliert 20000205/p45/abs8: Recht des Tiroler Landeswohnbaufonds samt Verwaltungskostenbeitrag; nicht Gegenstand dieses Pakets.
+* @nicht-modelliert 20000205/p45/abs11: Verweisungen in anderen Gesetzen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -137,7 +154,8 @@ def ausgenommen (u : Uebertragung) : Bool :=
 
 /-- § 25 Abs 2 und 3: Zustimmung zur Übertragung. Die Regeln gelten nach § 45 Abs 9 auch für frühere Förderungen. `none` für Tage vor dem
     1. Jänner 2021.
-    @key 20000205/p25/abs2 -/
+    @key 20000205/p25/abs2
+    @key 20000205/p45/abs9/satz1 -/
 def zustimmung (heute : Datum) (u : Uebertragung) : Option Zustimmung :=
   if Datum.lt heute fassung23 then none
   else some <|
