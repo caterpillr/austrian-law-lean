@@ -54,7 +54,7 @@ Rechnung noch durchsetzen?
   Monats.
 * **Anerkenntnis (§ 1497; Varianten F und J):** Die Ratenzahlung vom 15. September 2026 ist als
   schlüssiges Anerkenntnis anzusehen (Anwendung von RS0034477, RS0034516); die Frist beginnt neu und
-  endet am 15. September 2029 (`variante_f`). Das Anerkenntnis nach Ablauf (Variante J) belebt nichts;
+  endet am 15. September 2029, einem Samstag; letzter Tag ist der 17. (`variante_f`). Das Anerkenntnis nach Ablauf (Variante J) belebt nichts;
   nach RS0032401 verzichtet Nora aber mit der Zusage auf die Einrede, daher wird zugesprochen
   (`variante_j`; Zusage als Verzicht ist Anwendung des Rechtssatzes).
 * **Klage (§ 1497; Varianten G und H):** Eine vor Fristende erhobene und gehörig fortgesetzte Klage
@@ -165,10 +165,10 @@ theorem ingo_verjaehrt :
   decide
 
 /-- Variante F: Die Rate am 15. September 2026 ist ein Anerkenntnis vor Fristende; die Frist läuft neu
-    bis zum 15. September 2029, die Forderung ist am 5. Dezember 2026 nicht verjährt. -/
+    bis zum 15. September 2029 (einem Samstag; letzter Tag ist Montag, der 17.), die Forderung ist am 5. Dezember 2026 nicht verjährt. -/
 theorem variante_f :
     let v := { ingo with anerkenntnisse := [⟨2026, 9, 15⟩] }
-    ende v = tagNr 2029 9 15 ∧ stand v heute = .laeuft ∧
+    ende v = tagNr 2029 9 15 ∧ letzterTag v = some (.am (tagNr 2029 9 17)) ∧ stand v heute = .laeuft ∧
     ausgang v heute true false = .nichtVerjaehrt := by
   decide
 
