@@ -218,7 +218,7 @@ example : geburtBefreit .oberoesterreich .gemeinde .erstreckungVerleihung 1 ≠ 
     Landesverwaltungsabgaben befreit sein (Lesart: § 1 Abs 5a Z 1 kennt keine Ausnahme nach der Art des Erwerbs). -/
 theorem nachweis_zur_verleihung_nur_steiermark_land (l : Land) (e : Ebene) (m : Nat)
     (h : geburtBefreit l e .nachweisZurVerleihung m = .befreit) : l = .steiermark ∧ e = .land := by
-  cases l <;> cases e <;> simp_all [geburtBefreit]
+  cases l <;> cases e <;> simp only [geburtBefreit] at h <;> (try split at h) <;> simp_all
 
 example : geburtBefreit .steiermark .land .nachweisZurVerleihung 3 = .befreit := by decide
 example : geburtBefreit .burgenland .land .nachweisZurVerleihung 3 ≠ .befreit := fun h =>
@@ -263,7 +263,7 @@ theorem geburt_allsatz_beispiele :
     geburtBefreit .tirol .land .nachweis 6 = .nichtGefunden := by decide
 
 /-- Beispiele zur Reichweite der Befreiung (Review), je Land, das nur einen Teil der Gegenstände befreit: Salzburg befreit Bestätigungen, über den Staatsbürgerschaftsnachweis sagt der gelesene Wortlaut nichts
-    (`nichtGeregelt`); das Burgenland befreit Schriften (im Modell Bestätigungen) auf Landesebene mit 24, nicht mit 25 Monaten; die Steiermark nur den Nachweis (Bestätigungen: `nichtGeregelt`). -/
+    (`nichtGeregelt`); das Burgenland befreit Schriften (im Modell Bestätigungen) auf Landesebene mit 24, nicht mit 25 Monaten; zu sonstigen Bestätigungen ohne Zusammenhang mit dem Nachweis sagt die Steiermark nichts (`nichtGeregelt`). -/
 theorem geburt_reichweite_beispiele :
     geburtBefreit .salzburg .land .nachweis 6 = .nichtGeregelt ∧
     geburtBefreit .burgenland .land .bestaetigung 24 = .befreit ∧ geburtBefreit .burgenland .land .bestaetigung 25 = .nichtBefreit ∧
