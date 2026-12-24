@@ -1,7 +1,9 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Insolvenzgründe und Antragspflicht (§§ 66, 67, 69 IO)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. IO § 66 (`NOR40236929`), § 67 (`NOR40236930`),
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026. IO § 66 (`NOR40236929`), § 67 (`NOR40236930`),
 § 69 (`NOR40236931`).
 
 Zitate:
@@ -51,7 +53,7 @@ Abgefragt: `ris.py judikatur "IO §66"`, `"IO §67"` (keine Treffer unter diesem
   Überschuldung (einer Kapitalgesellschaft) ist nicht schon beim Überwiegen der Passiven über die
   Aktiven anzunehmen. Die rein rechnerische Überschuldungsprüfung ist durch eine Fortbestehensprognose
   zu ergänzen«. Das Modell macht daraus den Parameter `fortbestehensprognosePositiv`; der Rechtssatz
-  verlangt für eine positive Prognose eine „überwiegende Wahrscheinlichkeit“ (RS0064989), die das Modell
+  verlangt für eine positive Prognose eine überwiegende Wahrscheinlichkeit (RS0064989), die das Modell
   nicht berechnet. Die Rechtssätze sind zu § 67 KO ergangen; § 67 IO entspricht ihm, die Übertragung ist
   eine **Anwendung**.
 * **OGH RS0122035** (ECLI:AT:OGH0002:2007:RS0122035) zu § 69 Abs 2: Der Schutzzweck der Antragspflicht
@@ -93,8 +95,8 @@ Eröffnungsgrunds. (3) Geldbeträge in Cent.
 * Wann Zahlungsunfähigkeit tatsächlich eintritt (Tatsachenfrage), die Abgrenzung von der Zahlungsstockung
   und die Prognose zur Fortbestehensprognose (Parameter). Die Bewertung von Aktiva und Passiva (Fortführungs-
   oder Liquidationswerte).
-* Drohende Zahlungsunfähigkeit (§ 167 Abs 2 nur in `Sanierung`), Gläubigerantrag (§ 70), Antrag mehrerer
-  Antragspflichtiger (§ 69 Abs 4), gesetzliche Vertreter nicht voll Handlungsfähiger (§ 69 Abs 3 Satz 2),
+* Drohende Zahlungsunfähigkeit (§ 167 Abs 2 nur in `Sanierung`), Gläubigerantrag, Rechtsform und Personenkreis der
+  Antragspflicht (§ 67 Abs 1, § 69 Abs 1, 3 und 4, § 70: `IO.Eroeffnungsantrag`),
   Verschulden und Schaden bei Verletzung (§ 69 Abs 5 nur als Zeitpunkt), Schutzzweck gegenüber
   Neugläubigern (RS0122035), strafrechtliche Folgen.
 
@@ -123,12 +125,16 @@ structure Zahlungslage where
 
 /-- § 66 Abs 1 und 2 IO mit OGH RS0064528: zahlungsunfähig ist, wer seine Zahlungen einstellt oder
     dauerhaft außerstande ist, fällige Geldforderungen regelmäßig zu erfüllen. Das Andrängen von
-    Gläubigern und die Befriedigung einzelner Gläubiger spielen nach § 66 Abs 3 keine Rolle. -/
+    Gläubigern und die Befriedigung einzelner Gläubiger spielen nach § 66 Abs 3 keine Rolle.
+    * @key p66/abs1
+    * @key p66/abs2 -/
 def zahlungsunfaehig (l : Zahlungslage) : Bool :=
   l.zahlungenEingestellt || l.mittelFehlenDauerhaft
 
 /-- Befund (§ 66 Abs 3): Ob Gläubiger andrängen oder einzelne Gläubiger befriedigt wurden, ändert an der
-    Zahlungsunfähigkeit nichts. -/
+    Zahlungsunfähigkeit nichts.
+    * @key p66/abs3/satz1
+    * @key p66/abs3/satz2 -/
 theorem zahlungsunfaehig_unabhaengig_von_abs3 (l : Zahlungslage) (a b : Bool) :
     zahlungsunfaehig { l with glaeubigerDraengen := a, einzelneBefriedigt := b } = zahlungsunfaehig l :=
   rfl
@@ -159,7 +165,8 @@ structure Vermoegen where
   deriving DecidableEq, Repr
 
 /-- § 67 Abs 3: Verbindlichkeiten, die bei der rechnerischen Prüfung zu berücksichtigen sind. Ein
-    Rangrücktritt, der die Passiva übersteigt, wird auf die Passiva begrenzt. -/
+    Rangrücktritt, der die Passiva übersteigt, wird auf die Passiva begrenzt.
+    * @key p67/abs3 -/
 def passivaZuBeruecksichtigen (v : Vermoegen) : Nat := v.passiva - v.rangruecktritt
 
 /-- Rechnerische Überschuldung: die zu berücksichtigenden Passiva übersteigen die Aktiva (§ 67 Abs 3). -/
@@ -209,13 +216,18 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- Eröffnungsgrund nach §§ 66, 67 IO: Zahlungsunfähigkeit geht vor; Überschuldung gilt nur für die
-    Schuldner des § 67 Abs 1. -/
+    Schuldner des § 67 Abs 1. Von § 67 Abs 2 setzt die Funktion nur um, dass Überschuldung als Grund an die
+    Stelle der Zahlungsunfähigkeit tritt, nicht die übrigen sinngemäß geltenden Regeln.
+    * @key p66/abs1
+    * @key p67/abs1
+    * @key p67/abs2 -/
 def eroeffnungsgrund (s : Schuldnerart) (l : Zahlungslage) (v : Vermoegen) : Grund :=
   if zahlungsunfaehig l then .zahlungsunfaehigkeit
   else if s = .mitUeberschuldungsgrund ∧ ueberschuldet v = true then .ueberschuldung
   else .keiner
 
-/-- Beispiele: jeder der drei Ausgänge; Überschuldung zählt bei einer natürlichen Person nicht. -/
+/-- Beispiele: jeder der drei Ausgänge; Überschuldung zählt bei einer natürlichen Person nicht
+    und auch nicht bei positiver Fortbestehensprognose. -/
 theorem beispiele_eroeffnungsgrund :
     eroeffnungsgrund .mitUeberschuldungsgrund ⟨true, false, false, false⟩ ⟨0, 0, 0, true⟩
       = .zahlungsunfaehigkeit ∧
@@ -224,13 +236,17 @@ theorem beispiele_eroeffnungsgrund :
     eroeffnungsgrund .nurZahlungsunfaehigkeit ⟨false, false, false, false⟩
       ⟨10000000, 15000000, 0, false⟩ = .keiner ∧
     eroeffnungsgrund .mitUeberschuldungsgrund ⟨false, false, true, true⟩
-      ⟨15000000, 10000000, 0, true⟩ = .keiner := by
+      ⟨15000000, 10000000, 0, true⟩ = .keiner ∧
+    eroeffnungsgrund .mitUeberschuldungsgrund ⟨false, false, false, false⟩
+      ⟨10000000, 15000000, 0, true⟩ = .keiner := by
   decide
 
 /-! ## Antragspflicht und Frist (§ 69) -/
 
 /-- § 69 Abs 2 und 2a: Höchstfrist in Tagen für den Antrag. Sechzig Tage, bei einer durch eine
-    Naturkatastrophe eingetretenen Zahlungsunfähigkeit 120 Tage. -/
+    Naturkatastrophe eingetretenen Zahlungsunfähigkeit 120 Tage.
+    * @key p69/abs2/satz1
+    * @key p69/abs2a -/
 def hoechstfristTage (katastrophe : Bool) : Nat := if katastrophe then 120 else 60
 
 /-- Ein Antrag auf Eröffnung des Insolvenzverfahrens. Tage zählen ab einem Bezugstag. -/
@@ -249,12 +265,14 @@ structure Antrag where
   deriving DecidableEq, Repr
 
 /-- § 69 Abs 2 Satz 2: Schuldhaft verzögert ist der Antrag nicht, wenn die Eröffnung eines
-    Sanierungsverfahrens mit Eigenverwaltung sorgfältig betrieben worden ist. -/
+    Sanierungsverfahrens mit Eigenverwaltung sorgfältig betrieben worden ist.
+    * @key p69/abs2/satz2 -/
 def schuldhaftVerzoegert (a : Antrag) : Bool :=
   a.zoegerlichSchuldhaft && !a.sanierungSorgfaeltigBetrieben
 
 /-- § 69 Abs 2: Der Antrag ist rechtzeitig, wenn er nicht schuldhaft verzögert und spätestens am
-    letzten Tag der Höchstfrist (60 bzw. 120 Tage nach dem Eintritt) gestellt wurde. -/
+    letzten Tag der Höchstfrist (60 bzw. 120 Tage nach dem Eintritt) gestellt wurde.
+    * @key p69/abs2/satz1 -/
 def rechtzeitig (a : Antrag) : Bool :=
   !schuldhaftVerzoegert a && decide (a.antragTag ≤ a.eintrittTag + hoechstfristTage a.katastrophe)
 
@@ -282,6 +300,7 @@ theorem katastrophe_verlaengert (a : Antrag) (h : rechtzeitig { a with katastrop
 theorem hochwasser_90_tage :
     rechtzeitig ⟨0, 90, true, false, false⟩ = true ∧
     rechtzeitig ⟨0, 90, false, false, false⟩ = false ∧
+    rechtzeitig ⟨0, 120, true, false, false⟩ = true ∧
     rechtzeitig ⟨0, 121, true, false, false⟩ = false := by
   decide
 
@@ -302,7 +321,8 @@ theorem sanierung_schadet_nie (a : Antrag) (h : rechtzeitig a = true) :
 
 /-- § 69 Abs 3a Satz 1: Hat eine Kapitalgesellschaft keine organschaftlichen Vertreter, trifft die
     Antragspflicht den Gesellschafter mit einem Anteil von mehr als der Hälfte am Stammkapital
-    (Anteil in Promille). -/
+    (Anteil in Promille).
+    * @key p69/abs3a -/
 def antragspflichtigerGesellschafter (hatOrganschaftlicheVertreter : Bool) (anteilPromille : Nat) :
     Bool :=
   !hatOrganschaftlicheVertreter && decide (500 < anteilPromille)
@@ -316,12 +336,16 @@ theorem beispiele_abs3a :
   decide
 
 /-- § 69 Abs 5: Schadenersatzansprüche wegen Quotenverschlechterung können die Insolvenzgläubiger erst
-    nach Rechtskraft der Aufhebung des Insolvenzverfahrens geltend machen. -/
-def quotenschadenGeltendmachbar (aufhebungRechtskraeftig : Bool) : Bool := aufhebungRechtskraeftig
+    nach Rechtskraft der Aufhebung des Insolvenzverfahrens geltend machen.
+    * @key p69/abs5 -/
+def quotenschadenGeltendmachbar (aufhebungRechtskraeftigAm : Option Grundlagen.Datum) (tag : Grundlagen.Datum) : Bool :=
+  match aufhebungRechtskraeftigAm with
+  | none => false
+  | some r => Grundlagen.Datum.le r tag
 
-/-- Beispiele zu § 69 Abs 5: vor der Aufhebung nein, danach ja. -/
+/-- Beispiele zu § 69 Abs 5: Rechtskraft am 15. März 2027; davor und im laufenden Verfahren nein, ab dann ja. -/
 theorem beispiele_abs5 :
-    quotenschadenGeltendmachbar false = false ∧ quotenschadenGeltendmachbar true = true := by
+    quotenschadenGeltendmachbar none ⟨2027, 3, 15⟩ = false ∧ quotenschadenGeltendmachbar (some ⟨2027, 3, 15⟩) ⟨2027, 3, 14⟩ = false ∧ quotenschadenGeltendmachbar (some ⟨2027, 3, 15⟩) ⟨2027, 3, 15⟩ = true := by
   decide
 
 end AustrianLawLean.IO.Insolvenzgruende
