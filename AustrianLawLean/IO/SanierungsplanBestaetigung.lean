@@ -295,12 +295,12 @@ inductive Angriff where
 
 /-- § 152 Abs 3 mit § 260 Abs 1: Kann jemand, der nach § 155 Rekurs erheben darf, die am genannten Tag öffentlich bekannt gemachte Bestätigung so noch bekämpfen?
     * @key p152/abs3/satz2 -/
-def angreifbar (bekanntmachung : Datum) : Angriff → Bool
-  | .rekurs tag => rekursRechtzeitig (some bekanntmachung) none tag
-  | .klage => false
+def angreifbar (bekanntmachung : Datum) : Angriff → Wertung
+  | .rekurs tag => rekursRechtzeitig true (some bekanntmachung) none tag
+  | .klage => .nein
 
 /-- 14 Tage ab der Bekanntmachung, danach nichts mehr. -/
-theorem io_plan_rekursfrist : angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 15⟩) = true ∧ angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 16⟩) = false ∧ angreifbar ⟨2027, 6, 1⟩ .klage = false := by
+theorem io_plan_rekursfrist : angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 15⟩) = .ja ∧ angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 16⟩) = .nein ∧ angreifbar ⟨2027, 6, 1⟩ .klage = .nein := by
   decide +kernel
 
 end AustrianLawLean.IO.SanierungsplanBestaetigung
