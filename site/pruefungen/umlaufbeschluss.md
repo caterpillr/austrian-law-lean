@@ -2,7 +2,7 @@
 Ist ein schriftlicher Beschluss der Wohnungseigentümer in Ordnung, und bis wann kann man ihn anfechten?
 
 <!-- ABSCHNITT gesetze -->
-Geprüft wird nach § 24 WEG 2002 und den OGH-Rechtssätzen RS0108769 und RS0112201. Konnte sich ein Wohnungseigentümer nicht äußern, ist der Beschluss noch nicht wirksam. Andere Mängel machen ihn anfechtbar, binnen eines Monats ab Anschlag.
+Geprüft wird nach § 24 WEG 2002 und den OGH-Rechtssätzen RS0108769 und RS0112201. Konnte sich ein Wohnungseigentümer nicht äußern, ist der Beschluss noch nicht wirksam. Andere Mängel machen ihn anfechtbar, binnen eines Monats ab Anschlag. Endet der Monat an einem Samstag, Sonntag oder Feiertag, läuft die Frist bis zum nächsten Werktag (ob der Karfreitag mitzählt, ist offen).
 
 <!-- ABSCHNITT formular_text -->
 Die Hausverwaltung der Mustergasse 12 (erfunden) schlägt eine höhere Rücklage vor und hängt das Ergebnis aus:
