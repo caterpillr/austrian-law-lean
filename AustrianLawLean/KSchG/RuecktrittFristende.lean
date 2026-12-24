@@ -34,7 +34,7 @@ gerechnet werden.
 * **„Innerhalb von zwölf Monaten“ (`nachholung_am_feiertag`):** Endet dieser Zeitraum an einem freien Tag, ordnet weder der
   Text noch eine gefundene Entscheidung an, ob die Urkunde am nächsten Werktag noch rechtzeitig nachgeholt ist; wo es darauf
   ankommt, ist das Ergebnis `offen`.
-* **Reihenfolge „zwölf Monate und 14 Tage“:** Das Modell entscheidet die Frage nicht (`Ruecktritt.LesartReihenfolge`): Gehen die
+* **Reihenfolge ‚zwölf Monate und 14 Tage‘:** Das Modell entscheidet die Frage nicht (`Ruecktritt.LesartReihenfolge`): Gehen die
   beiden Lesarten auseinander, ist das Ergebnis offen. Das Wochenende kann den Unterschied aufheben (`lesarten_im_wochenende_gleich`)
   oder bestehen lassen (`lesarten_bleiben_verschieden`).
 * **§ 3a: die Grenze „spätestens einen Monat“ (`monatsgrenze_am_wochenende`):** Sie ist eine Höchstfrist, nach der das Recht
@@ -106,7 +106,7 @@ def anker (vertrag : Datum) : Lieferung → Option Datum
   | .ausstehend => none
 
 /-- Ist eine am Tag `t` abgesendete Erklärung bis zum Fristende rechtzeitig? Beide Lesarten der Reihenfolge werden gerechnet.
-    Kommt die Urkunde nach dem rechnerischen Ende der „zwölf Monate“, aber noch bis zu dem nach `r` verschobenen Tag, so ist offen,
+    Kommt die Urkunde nach dem rechnerischen Ende der zwölf Monate, aber noch bis zu dem nach `r` verschobenen Tag, so ist offen,
     ob sie „innerhalb von zwölf Monaten“ nachgeholt ist: Es wird auch mit der Nachholung (14 Tage ab Erhalt) gerechnet. -/
 def gewahrt (k : Fristkalender) (a : Datum) (urkunde : Option Datum) (t : Datum) (r : Regel := Regel.zivilrecht) : Wertung :=
   let fest := beide ((fristende k .monateZuerst a urkunde r).rechtzeitig t.toTag)
