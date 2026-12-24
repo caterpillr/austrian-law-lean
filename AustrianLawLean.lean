@@ -223,6 +223,7 @@ import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
 import AustrianLawLean.ABGB.TestamentVermaechtnis
 import AustrianLawLean.ABGB.TestamentVerweisGemeinschaft
 import AustrianLawLean.ABGB.TestamentWiderruf
+import AustrianLawLean.ABGB.TestamentZerstoerung
 import AustrianLawLean.ABGB.Testierfaehigkeit
 import AustrianLawLean.ABGB.UebergabeArten
 import AustrianLawLean.ABGB.Uebergang1983
@@ -1787,6 +1788,7 @@ import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.Fragen.Testament
+import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tilgung
