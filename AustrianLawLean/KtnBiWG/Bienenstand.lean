@@ -77,12 +77,12 @@ def grund : Art → Nat
 def heimRegel (l : Lage) : Abstandsregel :=
   if l.art = .sonst ∧ l.zustimmung = true then .ohneMindestzahl
   else if l.art = .sonst ∧ l.hoch3 = true then
-    (if l.ungestoert = .ja then .mindestens 4 else .offen)
+    (if l.ungestoert = .ja then .mindestens 4 else .offenZwischen 4 (grund l.art))
   else if l.hindernis then
     match l.ungestoert with
     | .ja => .mindestens (if l.art = .sonst then 4 else grund l.art - 5)
     | .nein => .mindestens (grund l.art)
-    | .offen => .offen
+    | .offen => .offenZwischen (if l.art = .sonst then 4 else grund l.art - 5) (grund l.art)
   else .mindestens (grund l.art)
 
 /-- Musterfall: sonstiger Nachbar ohne Hindernis, Höhe und Zustimmung. -/
@@ -101,13 +101,13 @@ theorem ktn_reduktion_nur_mit_wertung :
     heimRegel ⟨.strasse, true, false, false, .ja⟩ = .mindestens 10 ∧
     heimRegel ⟨.sonst, true, false, false, .ja⟩ = .mindestens 4 ∧
     heimRegel ⟨.strasse, true, false, false, .nein⟩ = .mindestens 15 ∧
-    heimRegel ⟨.strasse, true, false, false, .offen⟩ = .offen := by
+    heimRegel ⟨.strasse, true, false, false, .offen⟩ = .offenZwischen 10 15 := by
   decide
 
 /-- § 4 Abs 2 Satz 2: 4 m bei 3 m Höhe stehen nur fest, wenn auch Belästigungsfreiheit vorliegt. -/
 theorem ktn_hoehe_ohne_hindernis :
     heimRegel { musterLage with hoch3 := true, ungestoert := .ja } = .mindestens 4 ∧
-    heimRegel { musterLage with hoch3 := true, ungestoert := .nein } = .offen := by
+    heimRegel { musterLage with hoch3 := true, ungestoert := .nein } = .offenZwischen 4 10 := by
   decide
 
 /-- § 4 Abs 1 lit c: Die Zustimmung wirkt nur gegenüber sonstigen Nachbarn. -/
@@ -132,7 +132,7 @@ def wanderHeimRegel (neuaufstellung : Bool) (stoecke : Nat) (heimMehrAls15 zusti
 def wanderWanderRegel (neuaufstellung : Bool) (stoecke : Nat) (zuFlugoeffnungen zustimmung : Bool) : Abstandsregel :=
   if !neuaufstellung then .giltNicht
   else if zustimmung then .ohneMindestzahl
-  else if stoecke < 20 then .offen
+  else if stoecke < 20 then .offenZwischen 0 (if zuFlugoeffnungen then 200 else 100)
   else .mindestens (if zuFlugoeffnungen then 200 else 100)
 
 /-- § 4 Abs 3 lit a und b: 20 und 50 Stöcke ergeben 300 m, 51 ergeben 500 m; 19 Stöcke oder ein Heimstand mit höchstens 15
@@ -146,7 +146,9 @@ theorem ktn_wander_300_500 :
 /-- § 4 Abs 3: Ab 20 Stöcken 200 m zu den Flugöffnungen und 100 m nach den übrigen Seiten; darunter offen. -/
 theorem ktn_wander_unter_zwanzig :
     wanderWanderRegel true 20 true false = .mindestens 200 ∧ wanderWanderRegel true 20 false false = .mindestens 100 ∧
-    wanderWanderRegel true 19 true false = .offen := by
+    wanderWanderRegel true 19 true false = .offenZwischen 0 200 ∧
+    genuegt (wanderWanderRegel true 19 true false) 200 = some true ∧
+    genuegt (wanderWanderRegel true 19 true false) 199 = none := by
   decide
 
 /-- § 4 Abs 3: Mit Zustimmung der benachbarten Halter nennt das Gesetz keine Zahl, was immer die Stockzahl ist. -/

@@ -79,7 +79,7 @@ def heimRegel (l : Lage) : Abstandsregel :=
     match l.ungestoert with
     | .ja => reduziert l.flugseite
     | .nein => grundRegel l.flugseite
-    | .offen => .offen
+    | .offen => if l.flugseite then .offenZwischen 4 7 else .offenZwischen 0 4
   else grundRegel l.flugseite
 
 /-- Musterfall: Flugseite, gewöhnlicher Nachbar, keine Ausnahme. -/
@@ -100,7 +100,8 @@ theorem tirol_reduktion :
 theorem tirol_aussenorts :
     heimRegel { musterLage with ausserorts := true, ungestoert := .ja } = .mindestens 4 ∧
     heimRegel { musterLage with ausserorts := true, ungestoert := .nein } = .mindestens 7 ∧
-    heimRegel { musterLage with ausserorts := true } = .offen ∧
+    heimRegel { musterLage with ausserorts := true } = .offenZwischen 4 7 ∧
+    genuegt (heimRegel { musterLage with ausserorts := true }) 3 = some false ∧
     heimRegel { musterLage with ausserorts := true, hindernisOderHoehe := true } = .mindestens 4 := by
   decide
 

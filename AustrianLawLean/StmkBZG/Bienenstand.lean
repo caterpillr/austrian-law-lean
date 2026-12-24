@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh): Die gefundenen Entscheidungen zum Gesetz von 1998 nennen in den Normangaben § 22 (Belegstellen und Schutzgebiete) und § 24; zu §§ 4, 12 und 16 nichts. Zum Vorgängergesetz (LGBl Nr 61/1956): OGH RS0033302 (ECLI:AT:OGH0002:1967:RS0033302): »Ein über die Bestimmungen des stmk LG über die Bienenzucht LGBl Nr 61/1956 hinausgehender Schutz des Nachbarn auf Grund des § 364 ABGB ist nicht auszuschließen.«
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und ‚Bienenstand‘ (Vwgh, Lvwg, Justiz, Vfgh): Die gefundenen Entscheidungen zum Gesetz von 1998 nennen in den Normangaben § 22 (Bienenrassen) und § 24; zu §§ 4, 12 und 16 nichts. Zum Vorgängergesetz (LGBl Nr 61/1956): OGH RS0033302 (ECLI:AT:OGH0002:1967:RS0033302): »Ein über die Bestimmungen des stmk LG über die Bienenzucht LGBl Nr 61/1956 hinausgehender Schutz des Nachbarn auf Grund des § 364 ABGB ist nicht auszuschließen.«
 
 ## Befunde
 
@@ -43,7 +43,8 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1 bis § 3 (die Ausnahme vom Begriff der Neuaufstellung in § 3 Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen; § 2 lässt andere Abstandsvorschriften unberührt), § 4 Abs 4 (Abrücken nach Verlegung eines Verkehrsweges), § 5 bis § 11, § 13 bis § 15, § 16 Abs 3 und 4 (Trachtschutz im Umkreis von 3 km), § 17 bis § 26.
+§ 1 bis § 3 (die Ausnahme vom Begriff der Neuaufstellung in § 3 Abs 2 ist in die Eingabe `neuaufstellung` zu nehmen; § 2 lässt andere Abstandsvorschriften unberührt), § 4 Abs 4 (Abrücken nach Verlegung eines Verkehrsweges), § 5 bis § 11, § 13 bis § 15, § 16 Abs 3 und 4 (Trachtschutz im Umkreis von 3 km), § 17 bis § 26. Nicht modelliert ist auch § 12 Abs 1 (‚genügend
+weiter Abstand‘ von den besiedelten Ortsbienenständen): `wanderOrtRegel` prüft nur die Zahl des Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/

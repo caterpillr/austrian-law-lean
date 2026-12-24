@@ -23,15 +23,19 @@ inductive Abstandsregel where
   | giltNicht
   /-- Das Ergebnis hängt an einer offenen Wertung, einem Bescheid oder einer offenen Lesart. -/
   | offen
+  /-- Offen, aber jede Lesart verlangt mindestens `unten` und höchstens `oben` Meter. -/
+  | offenZwischen (unten oben : Nat)
   /-- Stichtag vor der gelesenen Fassung. -/
   | nichtModelliert
   deriving DecidableEq
 
 /-- Genügt ein Abstand von `abstand` Metern dieser Vorschrift? Die Grenze zählt mit (‚mindestens‘). `none`: die Vorschrift
-beantwortet das nicht (gilt nicht, offen, nicht gelesen). `some true` heißt nur, dass diese Vorschrift nicht entgegensteht. -/
+beantwortet das nicht (gilt nicht, offen, nicht gelesen). Bei `offenZwischen` steht die Antwort unter `unten` und ab `oben` fest. `some true` heißt nur, dass diese Vorschrift nicht entgegensteht. -/
 def genuegt : Abstandsregel → Nat → Option Bool
   | .mindestens m, abstand => some (decide (m ≤ abstand))
   | .ohneMindestzahl, _ => some true
+  | .offenZwischen unten oben, abstand =>
+    if oben ≤ abstand then some true else if abstand < unten then some false else none
   | _, _ => none
 
 /-- Was bei einem Abstand genügt, genügt auch bei jedem größeren. -/
@@ -44,6 +48,13 @@ theorem genuegt_mono (r : Abstandsregel) (a b : Nat) (h : genuegt r a = some tru
   | ohneMindestzahl => rfl
   | giltNicht => simp [genuegt] at h
   | offen => simp [genuegt] at h
+  | offenZwischen u o =>
+    have ha : o ≤ a := by
+      by_cases h1 : o ≤ a
+      · exact h1
+      · by_cases h2 : a < u <;> simp [genuegt, h1, h2] at h
+    have hb : o ≤ b := by omega
+    simp [genuegt, hb]
   | nichtModelliert => simp [genuegt] at h
 
 /-- Anwendung von `genuegt_mono`: Genügen 10 m, so genügen 12 m. -/

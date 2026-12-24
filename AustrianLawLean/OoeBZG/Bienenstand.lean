@@ -31,7 +31,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 * **Sensible Nachbarn verlangen 50 m, Hindernis und Höhe helfen dort nicht (`ooe_sensibel_fuenfzig`):** Abs 4 überträgt nur Abs 2 lit a und Abs 3.
 * **Wanderstände 1000 m bei mehr als 30 Völkern, sonst 500 m, 10 m oder 50 m zur Grenze (`ooe_wander_stufen`, `ooe_wander_grenze`).**
 
-**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) § 8 Abs 2 zählt die Völker des neuen Wanderbienenstandes. (3) ‚Sinngemäß‘ in Abs 4 überträgt auch die Untergrenze von 3 m. (4) § 3 Abs 4 hat keine Beschränkung auf die Aufstellung; ob er auf bestehende Stände wirkt, ist offen. (5) Ob das Halten beeinträchtigt wird, ist eine Wertung.
+**Annahmen (Lesarten):** (1) Die Grenze gilt inklusive (‚mindestens‘). (2) § 8 Abs 2 zählt die Völker des neuen Wanderbienenstandes. (3) ‚Sinngemäß‘ in Abs 4 überträgt auch die Untergrenze von 3 m. (4) § 3 Abs 4 hat keine Beschränkung auf die Aufstellung; ob er auf bestehende Stände wirkt, ist offen. (5) Ob das Halten beeinträchtigt wird, ist eine Wertung. (6) § 9 misst wie § 3 Abs 1 nur zu den der Flugfront gegenüberliegenden Grenzen.
 
 ## Geltungsbeginn
 
@@ -52,7 +52,8 @@ open AustrianLawLean.Grundlagen.Wertung
 /-! ## Heimbienenstand: Abstand zur Nachbargrenze (§ 3) -/
 
 /-- Festgestellte Tatsachen zu § 3. `aufstellung`: Neuaufstellung, Wiederaufstellung oder Erweiterung; `sensibel`: Grundstück
-nach Abs 4; `vereinbart`, `hindernis`, `hoeher`: Abs 2 lit a bis c; `bewilligt`: der im Bescheid nach Abs 3 bewilligte Abstand. -/
+nach Abs 4; `vereinbart`, `hindernis`, `hoeher`: Abs 2 lit a bis c; `bewilligt`: der im Bescheid nach Abs 3 bewilligte Abstand; `gegenueberFlugfront`: die Grenze liegt der Flugfront gegenüber
+(Abs 1 misst nur dorthin; Abs 4 kennt diese Beschränkung nicht). -/
 structure Lage where
   aufstellung : Bool
   sensibel : Bool
@@ -60,13 +61,15 @@ structure Lage where
   hindernis : Bool
   hoeher : Bool
   bewilligt : Option Nat
+  gegenueberFlugfront : Bool
 
 /-- Grundabstand: 10 m (Abs 1), 50 m zu Grundstücken nach Abs 4. -/
 def grund (sensibel : Bool) : Nat := if sensibel then 50 else 10
 
 /-- § 3 Abs 1 bis 4. -/
 def heimRegel (l : Lage) : Abstandsregel :=
-  if !l.aufstellung then (if l.sensibel then .offen else .giltNicht)
+  if !l.aufstellung then (if l.sensibel then .offenZwischen 0 50 else .giltNicht)
+  else if !l.sensibel && !l.gegenueberFlugfront then .giltNicht
   else if l.vereinbart then .ohneMindestzahl
   else if !l.sensibel && (l.hindernis || l.hoeher) then .ohneMindestzahl
   else match l.bewilligt with
@@ -74,7 +77,7 @@ def heimRegel (l : Lage) : Abstandsregel :=
     | some b => if b < 3 then .offen else .mindestens (min b (grund l.sensibel))
 
 /-- Musterfall: Neuaufstellung neben einem gewöhnlichen Grundstück ohne Ausnahme. -/
-def musterLage : Lage := ⟨true, false, false, false, false, none⟩
+def musterLage : Lage := ⟨true, false, false, false, false, none, true⟩
 
 /-- § 3 Abs 1: 9 m sind zu wenig, 10 m genügen. -/
 theorem ooe_heim_zehn :
@@ -85,8 +88,10 @@ theorem ooe_heim_zehn :
 theorem ooe_sensibel_fuenfzig :
     heimRegel { musterLage with sensibel := true, hindernis := true, hoeher := true } = .mindestens 50 ∧
     heimRegel { musterLage with sensibel := true, vereinbart := true } = .ohneMindestzahl ∧
-    heimRegel { musterLage with sensibel := true, aufstellung := false } = .offen ∧
-    heimRegel { musterLage with aufstellung := false } = .giltNicht := by
+    heimRegel { musterLage with sensibel := true, aufstellung := false } = .offenZwischen 0 50 ∧
+    heimRegel { musterLage with aufstellung := false } = .giltNicht ∧
+    heimRegel { musterLage with gegenueberFlugfront := false } = .giltNicht ∧
+    heimRegel { musterLage with sensibel := true, gegenueberFlugfront := false } = .mindestens 50 := by
   decide
 
 /-- § 3 Abs 3: Der bewilligte Abstand gilt, unter 3 m ist offen, mehr als der Grundabstand wird nicht verlangt. -/
@@ -103,6 +108,8 @@ theorem ooe_heim_grenzen (l : Lage) (m : Nat) (h : heimRegel l = .mindestens m) 
   unfold heimRegel at h
   split at h
   · split at h <;> cases h
+  split at h
+  · cases h
   split at h
   · cases h
   split at h
@@ -130,8 +137,9 @@ def wanderStandZulaessig (voelker : Nat) (vereinbart : Bool) (abstand : Nat) (be
   mitBeeintraechtigung (wanderStandRegel voelker vereinbart) abstand beeintraechtigt
 
 /-- § 9: Abstand zur gegenüberliegenden Nachbargrundgrenze. -/
-def wanderGrenzeRegel (sensibel vereinbart : Bool) : Abstandsregel :=
-  if vereinbart then .ohneMindestzahl else .mindestens (grund sensibel)
+def wanderGrenzeRegel (gegenueberFlugfront sensibel vereinbart : Bool) : Abstandsregel :=
+  if !gegenueberFlugfront then .giltNicht
+  else if vereinbart then .ohneMindestzahl else .mindestens (grund sensibel)
 
 /-- § 8 Abs 2: 30 Völker ergeben 500 m, 31 ergeben 1000 m. -/
 theorem ooe_wander_stufen :
@@ -146,8 +154,8 @@ theorem ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung :
 
 /-- § 9: 10 m, 50 m zu Grundstücken nach § 3 Abs 4; die Vereinbarung nimmt die Zahl weg. -/
 theorem ooe_wander_grenze :
-    wanderGrenzeRegel false false = .mindestens 10 ∧ wanderGrenzeRegel true false = .mindestens 50 ∧
-    wanderGrenzeRegel true true = .ohneMindestzahl := by
+    wanderGrenzeRegel true false false = .mindestens 10 ∧ wanderGrenzeRegel true true false = .mindestens 50 ∧
+    wanderGrenzeRegel true true true = .ohneMindestzahl ∧ wanderGrenzeRegel false false false = .giltNicht := by
   decide
 
 /-! ## Stichtag -/
@@ -164,16 +172,17 @@ def wanderStandRegelAm (stichtag : Grundlagen.Datum) (voelker : Nat) (vereinbart
   if Grundlagen.Datum.lt stichtag fassungAb then .nichtModelliert else wanderStandRegel voelker vereinbart
 
 /-- § 9 am Stichtag. -/
-def wanderGrenzeRegelAm (stichtag : Grundlagen.Datum) (sensibel vereinbart : Bool) : Abstandsregel :=
-  if Grundlagen.Datum.lt stichtag fassungAb then .nichtModelliert else wanderGrenzeRegel sensibel vereinbart
+def wanderGrenzeRegelAm (stichtag : Grundlagen.Datum) (gegenueberFlugfront sensibel vereinbart : Bool) : Abstandsregel :=
+  if Grundlagen.Datum.lt stichtag fassungAb then .nichtModelliert
+  else wanderGrenzeRegel gegenueberFlugfront sensibel vereinbart
 
 /-- Grenztage. -/
 theorem ooe_stichtag_inkrafttreten :
     heimRegelAm ⟨1983, 8, 31⟩ musterLage = .nichtModelliert ∧ heimRegelAm ⟨1983, 9, 1⟩ musterLage = .mindestens 10 ∧
     wanderStandRegelAm ⟨1983, 8, 31⟩ 31 false = .nichtModelliert ∧
     wanderStandRegelAm ⟨1983, 9, 1⟩ 31 false = .mindestens 1000 ∧
-    wanderGrenzeRegelAm ⟨1983, 8, 31⟩ false false = .nichtModelliert ∧
-    wanderGrenzeRegelAm ⟨1983, 9, 1⟩ false false = .mindestens 10 := by
+    wanderGrenzeRegelAm ⟨1983, 8, 31⟩ true false false = .nichtModelliert ∧
+    wanderGrenzeRegelAm ⟨1983, 9, 1⟩ true false false = .mindestens 10 := by
   decide
 
 end AustrianLawLean.OoeBZG.Bienenstand
