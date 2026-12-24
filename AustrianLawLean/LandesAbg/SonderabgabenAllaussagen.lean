@@ -62,7 +62,7 @@ Zusätzlich (Review): die weiteren Ausnahmen der Kurabgabe (§ 2 Abs 2 lit a zwe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Rechtsprechung zur Bauabgabe im Kopf: VwGH 2007/17/0084 und Ro 2023/13/0022, bewilligte Fläche und Anrechnung nicht modelliert) | `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
+-- Modultabelle: Allaussagen zu `LandesAbg/Sonderabgaben`: ORF-Zuschlag, Wiener Sportförderungsbeitrag und Umweltabgabe, Kärntner Motorbootabgabe, NÖ Seuchenvorsorgeabgabe, Steirische Kur- und Bauabgabe (Rechtsprechung zur Bauabgabe im Kopf: VwGH 2007/17/0084 und Ro 2023/13/0022, bewilligte Fläche und Anrechnung nicht modelliert) | `wiedererrichtung_ohne_beitrag_wie_neubau`, `anrechnung_ausgeglichen`, `betriebsflaeche_viertel`, `orf_kaernten_lt_steiermark`, `sport_neu_ge_alt`, `umweltRahmen_scharf`, `motorboot_2027_nicht_niedriger`, `gewerbsmaessig_ab2027_dann_2026`, `seuche_schritt`, `kurabgabe_hoechstens`, `bauabgabe_erdgeschoss_teurer`
 
 namespace AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 
@@ -430,5 +430,80 @@ theorem bauabgabe_erdgeschoss_teurer (s : Stufe) (e u x : Nat) : bauabgabe s e (
 /-- Beispiel: 100 m² Erdgeschoss kosten beim Einheitssatz 13,04 Euro 1.304 Euro, 100 m² übriges Geschoss 652 Euro; 1 m² übriges Geschoss ergibt 652 Cent; 101 m² übrige Geschosse (65 852 Cent) kosten nicht mehr als 1 m² mehr im Erdgeschoss bei sonst 100 m² übrigen Geschossen (66 504 Cent). -/
 example : bauabgabe .geltend 100 0 = 130400 ∧ bauabgabe .geltend 0 100 = 65200 ∧ bauabgabe .geltend 0 1 = 652 ∧
     bauabgabe .geltend 0 (100 + 1) ≤ bauabgabe .geltend (0 + 1) 100 := by decide
+
+/-! ## Steiermark: die Vorschreibung der Bauabgabe -/
+
+/-- Für reine Wohn- oder Vollflächen rechnet `errechnet` wie die Formel des Abs 3 (`bauabgabe`). -/
+theorem errechnet_ohne_wirtschaft (s : Stufe) (e u : Nat) :
+    errechnet (bauEinheitssatz s) ⟨⟨e, u⟩, ⟨0, 0⟩⟩ = bauabgabe s e u := by
+  unfold errechnet bauabgabe Flaeche.gewichtet
+  simp only [Nat.mul_zero, Nat.add_zero]
+  rw [Nat.mul_left_comm]
+  omega
+
+/-- Abs 7: Dieselbe Fläche als landwirtschaftliche Betriebsfläche kostet höchstens ein Viertel (in Cent, mit Abrundung). -/
+theorem betriebsflaeche_viertel (es : Nat) (f : Flaeche) :
+    4 * errechnet es ⟨⟨0, 0⟩, f⟩ ≤ errechnet es ⟨f, ⟨0, 0⟩⟩ := by
+  unfold errechnet
+  simp only [Flaeche.gewichtet, Nat.mul_zero, Nat.add_zero, Nat.zero_add]
+  rw [Nat.mul_left_comm es 4]
+  omega
+
+/-- Anrechnung (Abs 1 Satz 3): Vorschreibung plus verbrauchtes Guthaben ergibt genau den errechneten Betrag, was übrig ist, bleibt: nichts wird
+erstattet und nichts geht verloren. -/
+theorem anrechnung_ausgeglichen (es g : Nat) (f : BauFlaechen) (c r : Nat) (h : mitAnrechnung es g f = .betrag c r) :
+    c + g = errechnet es f + r ∧ c ≤ errechnet es f := by
+  unfold mitAnrechnung at h
+  injection h with h1 h2
+  omega
+
+/-- Abs 8 Z 1 in der Auslegung des VwGH (2005/17/0005): Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau behandelt, auch bei
+gleichem Ausmaß. -/
+theorem wiedererrichtung_ohne_beitrag_wie_neubau (d : Grundlagen.Datum) (alt neu : BauFlaechen) (g : Nat) :
+    bauabgabeVorschreibung d (.wiedererrichtung alt neu .keinBeitrag) g = bauabgabeVorschreibung d (.neubau neu) g := by
+  unfold bauabgabeVorschreibung
+  cases bauEinheitssatzAm d <;> rfl
+
+/-- Mit entrichteter Abgabe und höchstens demselben Ausmaß entfällt die Vorschreibung, und das Guthaben bleibt unberührt. -/
+theorem wiedererrichtung_gleiches_ausmass (d : Grundlagen.Datum) (es : Nat) (hd : bauEinheitssatzAm d = some es) (alt neu : BauFlaechen)
+    (h : neu.le alt = true) (g : Nat) : bauabgabeVorschreibung d (.wiedererrichtung alt neu .entrichtet) g = .entfaellt := by
+  simp [bauabgabeVorschreibung, hd, h]
+
+/-- Abs 2: Ein Umbau ohne neu gewonnene Fläche kostet nichts, ein Guthaben bleibt ganz erhalten. -/
+theorem umbau_ohne_neue_flaeche (d : Grundlagen.Datum) (es : Nat) (hd : bauEinheitssatzAm d = some es) (f : BauFlaechen) (g : Nat) :
+    bauabgabeVorschreibung d (.zuOderUmbau f f) g = .betrag 0 g := by
+  have h : f.le f = true := by simp [BauFlaechen.le]
+  have z : errechnet es (f.zuwachs f) = 0 := by
+    simp [errechnet, BauFlaechen.zuwachs, Flaeche.gewichtet]
+  have g2 : ¬ 2 * f.gesamt < f.gesamt := by omega
+  simp [bauabgabeVorschreibung, hd, h, mitAnrechnung, z, g2]
+
+/-- Beispiele an den Grenztagen: Neubau mit 100 m² Erdgeschoss und 100 m² Obergeschoss (150 m² gewichtet). -/
+theorem vorschreibung_grenztage :
+    let f : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
+    bauabgabeVorschreibung ⟨2021, 12, 31⟩ (.neubau f) 0 = .vorDemFassungsstand ∧
+    bauabgabeVorschreibung ⟨2022, 1, 1⟩ (.neubau f) 0 = .betrag 171000 0 ∧
+    bauabgabeVorschreibung ⟨2024, 12, 31⟩ (.neubau f) 0 = .betrag 171000 0 ∧
+    bauabgabeVorschreibung ⟨2025, 1, 1⟩ (.neubau f) 0 = .betrag 195600 0 := by decide
+
+/-- Beispiele zu Wiedererrichtung, Anrechnung, Zubau und Abs 7 (erfundene Zahlen, Bewilligung 2026). -/
+theorem vorschreibung_beispiele :
+    let d : Grundlagen.Datum := ⟨2026, 3, 2⟩
+    let alt : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
+    let neu : BauFlaechen := ⟨⟨150, 100⟩, ⟨0, 0⟩⟩
+    bauabgabeVorschreibung d (.wiedererrichtung alt alt .entrichtet) 0 = .entfaellt ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt alt .keinBeitrag) 0 = .betrag 195600 0 ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt alt .nurVorgeschrieben) 0 = .offen ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt neu .entrichtet) 0 = .betrag 65200 0 ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩ .entrichtet) 0 = .offen ∧
+    bauabgabeVorschreibung d (.neubau alt) 100000 = .betrag 95600 0 ∧
+    bauabgabeVorschreibung d (.neubau alt) 200000 = .betrag 0 4400 ∧
+    bauabgabeVorschreibung d (.zuOderUmbau alt neu) 0 = .betrag 65200 0 ∧
+    bauabgabeVorschreibung d (.zuOderUmbau neu alt) 7 = .betrag 0 7 ∧
+    bauabgabeVorschreibung d (.zuOderUmbau alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
+    bauabgabeVorschreibung d (.zuOderUmbau alt ⟨⟨300, 100⟩, ⟨0, 0⟩⟩) 0 = .betrag 260800 0 ∧
+    bauabgabeVorschreibung d (.zuOderUmbau alt ⟨⟨301, 100⟩, ⟨0, 0⟩⟩) 0 = .offen ∧
+    bauabgabeVorschreibung d (.neubau ⟨⟨0, 0⟩, ⟨100, 100⟩⟩) 0 = .betrag 48900 0 ∧
+    bauabgabeVorschreibung d .nebengebaeude 5000 = .entfaellt := by decide
 
 end AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
