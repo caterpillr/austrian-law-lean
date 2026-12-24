@@ -154,7 +154,8 @@ WI6/2022, WI9/2022).
 * Was folgt, wenn bei nur einem Wahlwerber die Nein-Stimmen überwiegen oder gleich viele sind; das Modell
   sagt nur „nicht gewählt“ (`Abstimmung.nichtGewaehlt`).
 * Die Stimmenzählung und die Ungültigkeit einzelner Stimmzettel (§§ 13, 14), die Briefwahl im Einzelnen
-  (§ 10 Abs 3, 5 bis 8), Einsprüche gegen die Ermittlungen der Landeswahlbehörden (§ 16), die Kundmachung
+  (§ 10 Abs 3, 5 bis 8; Einlangen, Weiterleitung aus dem Ausland und die zeitliche Nichtigkeit nach Abs 5 Z 5
+  und 6 stehen in `BPraesWG/Briefwahl.lean`), Einsprüche gegen die Ermittlungen der Landeswahlbehörden (§ 16), die Kundmachung
   durch den Bundeskanzler (§ 22).
 * Der Losentscheid selbst (§ 18 Satz 2): Das Modell sagt nur, für wen das Los entscheidet.
 * Ob eine Rechtswidrigkeit auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und

@@ -1,10 +1,12 @@
 import AustrianLawLean.BPraesWG.Ergebnis
+import AustrianLawLean.BPraesWG.Briefwahl
 
 /-!
 # Fragen: Bundespräsidentenwahl
 
 Beispielfragen an die Module zum Bundespräsidentenwahlgesetz 1971 (`BPraesWG/Wahlvorschlag.lean`,
-`BPraesWG/Ergebnis.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft.
+`BPraesWG/Ergebnis.lean`,
+`BPraesWG/Briefwahl.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft.
 Siehe README.
 -/
 
@@ -78,6 +80,47 @@ open BPraesWG.Ergebnis in
     BPräsWG). -/
 theorem frage_gleichstand_stichwahl :
     engereWahl 2000000 2000000 = .wiederholen ∧ engereWahl 2000001 2000000 = .ersterGewaehlt := by
+  decide
+
+/-! ## Briefwahl -/
+
+open BPraesWG.Briefwahl in
+/-- **Frage:** Die Wahl ist am Sonntag, 23. April 2028. Zählt meine Wahlkarte, wenn sie am Montag danach mit der
+    Post bei der Bezirkswahlbehörde ankommt?
+    **Antwort:** Nein, per Brief abgegeben muss sie spätestens am Wahltag um 17.00 Uhr dort eingelangt (oder bis
+    dahin in einem Wahllokal abgegeben) sein, sonst ist die Stimme nichtig (§ 10 Abs 5 Z 5 BPräsWG). Das gilt
+    nicht für Karten, die bis zum zweiten Tag vor der Wahl bei der Gemeinde hinterlegt wurden (§ 5a
+    Abs 17). -/
+theorem frage_wahlkarte_nach_wahltag :
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.bezirk (AVG.Fristen.tagNr 2028 4 24) 480) .nein
+      = some .ja := by
+  decide
+
+open BPraesWG.Briefwahl in
+/-- **Frage:** Ich habe meine Wahlkarte für den zweiten Wahlgang gleich bei der Gemeinde ausgefüllt und
+    hinterlegt, schon am fünften Tag nach dem ersten Wahlgang. Ist die Stimme nichtig?
+    **Antwort:** Offen, § 10 Abs 5 Z 6 BPräsWG macht Wahlkarten nichtig, die vor dem neunten Tag einlangen oder
+    offenkundig vorher verwendet wurden; ob die Hinterlegung ein Einlangen ist, sagt der Text nicht. Steht die
+    frühe Verwendung offenkundig fest, ist die Stimme nichtig. Zulässig ist die Briefwahl ohnehin erst ab dem
+    neunten Tag (§ 10 Abs 4). Angenommen: Wahltag 23. April 2028, zweiter Wahlgang 21. Mai 2028. -/
+theorem frage_frueh_hinterlegt :
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
+      (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .nein = some .offen ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
+      (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .ja = some .ja := by
+  decide
+
+open BPraesWG.Briefwahl in
+/-- **Frage:** Ich wähle in den USA und gebe meine Wahlkarte fünf Tage vor der Wahl bei der österreichischen
+    Vertretung ab. Muss die Vertretung sie weiterschicken?
+    **Antwort:** Nein, außerhalb von EWR und Schweiz besteht die Pflicht nur bis zum neunten Tag vor dem Wahltag
+    (§ 10 Abs 3 Satz 6 BPräsWG, Lesart ‚außerhalb beider‘). Sie darf sie aber weiterleiten, wenn das rechtzeitige
+    Einlangen gewährleistet erscheint oder Sie auf die Gefahr hingewiesen werden (Satz 7). -/
+theorem frage_weiterleitung_usa :
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung false false) .nein false
+      = some .ohneGrundlage ∧
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung false false) .nein true
+      = some .zulaessig := by
   decide
 
 end AustrianLawLean.Fragen.Bundespraesidentenwahl
