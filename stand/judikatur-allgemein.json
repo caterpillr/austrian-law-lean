@@ -1690,6 +1690,15 @@
       "dateien": [
         "AustrianLawLean/NOeHHG/Nachweise.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauG Stmk 1995 §15",
+      "gericht": "Vwgh",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Sonderabgaben.lean"
+      ]
     }
   ]
 }
