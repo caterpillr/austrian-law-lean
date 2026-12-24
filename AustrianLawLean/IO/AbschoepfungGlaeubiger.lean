@@ -39,7 +39,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 205 4/2, § 206 2/2, 
 ## Auslegung
 
 * **Forderungen zwischen Eröffnung und Einleitung** sind keine Insolvenzforderungen (§ 51 Abs 1). Das Modell wendet die Sperre auf sie nicht an.
-* **Drei Jahre:** Gerechnet wird wie bei der gleichlautenden Regel für den Sanierungsplan (§ 150a, `IO.SanierungsplanInhalt`): Endet die Frist an einem freien Tag, läuft sie bis zum nächsten Werktag.
+* **Drei Jahre:** Gerechnet wird wie bei der gleichlautenden Regel für den Sanierungsplan (§ 150a, `IO.SanierungsplanInhalt`): Endet die Frist an einem freien Tag, läuft sie bis zum nächsten Werktag, am Karfreitag ist das `offen`.
 * **Vorteil von Dritten:** Auch das Versprechen eines Angehörigen ist ungültig („oder anderer Personen“).
 
 ## Zeitlicher Bereich
@@ -185,10 +185,10 @@ def Vereinbarung.rueckforderbar (v : Vereinbarung) (ende : Option Datum) (tag : 
     | none => .ja
     | some e => inFrist (argKalender .offen) (e.plusJahre 3) tag))
 
-/-- Ende am 1. März 2032: Zurückgefordert werden kann bis 1. März 2035. Fällt der letzte Tag auf einen Samstag, wie der 1. März 2036, geht es noch am Montag. -/
+/-- Ende am 1. März 2032: Zurückgefordert werden kann bis 1. März 2035. Fällt der letzte Tag auf einen Samstag, wie der 1. März 2036, geht es noch am Montag. Fällt er auf den Karfreitag, wie der 23. März 2035, ist es danach nicht geklärt. -/
 theorem io_abschoepfung_rueckforderung :
     let v : Vereinbarung := ⟨true, .ja⟩
-    v.rueckforderbar none ⟨2028, 1, 1⟩ = .ja ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 1⟩ = .ja ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 2⟩ = .nein ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 3⟩ = .ja ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 4⟩ = .nein ∧ (⟨true, .nein⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nein ∧ (⟨false, .ja⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nein := by
+    v.rueckforderbar none ⟨2028, 1, 1⟩ = .ja ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 1⟩ = .ja ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 2⟩ = .nein ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 3⟩ = .ja ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 4⟩ = .nein ∧ v.rueckforderbar (some ⟨2032, 3, 23⟩) ⟨2035, 3, 24⟩ = .offen ∧ (⟨true, .nein⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nein ∧ (⟨false, .ja⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nein := by
   decide +kernel
 
 /-! ## Aufrechnung und neue Insolvenz (§ 206 Abs 3, § 208) -/
