@@ -46,11 +46,16 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §69b‘ (0 Treffer). Nicht abgefr
 **Wortlautfragen:**
 * § 69b Abs 4 Satz 1 verlangt, dass die verbundene Partei ihre elektronische Signatur vor der anwesenden beifügt; Abs 4a Satz 6 bis 8 erlaubt, dass zuerst die anwesenden Parteien das Papierdokument händisch unterschreiben und die übrigen Parteien danach elektronisch signieren. Abs 4a ist ein zweiter Weg (‚kann auch dadurch erfolgen‘).
 * § 69b Abs 1: ‚nach Maßgabe der verfügbaren technischen Voraussetzungen‘; was verfügbar ist, ist Eingabe.
-* Abs 2 verweist für das videogestützte Verfahren auf eine Verordnung des Justizministers und Richtlinien der Notariatskammer, die hier nicht gelesen sind.
+* Abs 2 verweist für das videogestützte Verfahren auf eine Verordnung des Justizministers und auf Richtlinien der Notariatskammer. Die Richtlinien sind hier nicht gelesen.
+* Die Verordnung ist die Notar-E-Identifikations-Verordnung (NEIV, BGBl. II Nr. 1/2019 in der Fassung BGBl. II Nr. 185/2020, Gesetzesnummer 20010541, gelesen in der Fassung vom 24. Dezember 2026). Sie verlangt geschulte Mitarbeiter und einen abgetrennten Raum mit Zugangskontrolle (§ 2),
+  Tonaufzeichnung, Bildschirmkopien von Gesicht und beiden Seiten des Ausweises, Kopfbewegung, Nennung der Seriennummer, Prüfung der Sicherheitsmerkmale und die Eingabe einer zugesandten Ziffernfolge (§ 3). Das Eingabefeld `identitaetSicher` meint diese Anforderungen mit.
+* § 4 Abs 1 NEIV bricht die Online-Identifikation ab, wenn die Sichtprüfung nicht möglich ist oder ‚sonstige Unstimmigkeiten oder Unsicherheiten vorliegen‘; dann ist `identitaetSicher` `nein` und der Akt nach § 69b Abs 2 nicht per Video aufzunehmen. Ausnahme ist § 4 Abs 2
+  (Geldwäscheverdacht): Die Identifikation wird zu Ende geführt, damit die Partei nichts merkt; ob dann aufgenommen werden darf, richtet sich nach § 69b Abs 2 Schlussteil Satz 5 (`sorgfaltErfuellbar`).
 
 ## Befunde
 
 * **Ja, ein Notariatsakt per Video ist möglich**, außer bei letztwilligen Anordnungen und bei der Beurkundung der Bekanntmachung (`no_video_ausschluss`); dazu Identitätsprüfung und ununterbrochene Verbindung (`no_video_beispiele`).
+* **Alle unterschreiben elektronisch,** auch Zeugen; nur eine vor dem Notar anwesende Partei darf im Fall des § 69b Abs 4a mit der Hand unterschreiben (`no_video_signaturen`).
 * **Unterbrechung:** Der Notar hält inne, bis die Verbindung wieder vollständig steht (`no_unterbrechung`).
 * **Die fehlende Angabe über die Video-Teilnahme** nimmt dem Akt nicht die Kraft einer öffentlichen Urkunde (`no_video_angabe_fehlt_kein_verlust`).
 
@@ -65,13 +70,14 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §69b‘ (0 Treffer). Nicht abgefr
 * @nicht-modelliert p69b/abs2/s1/satz2: Richtlinienermächtigung.
 * @nicht-modelliert p69b/abs2/s1/satz3: Die Verantwortung bleibt beim Notar; keine Voraussetzung.
 * @nicht-modelliert p69b/abs2/s1/satz4: Datenverfügbarkeit beim Notar; organisatorische Pflicht.
+* @nicht-modelliert p69b/abs4a/satz7: Das elektronische Bereitstellen des Dokuments ist ein Arbeitsschritt ohne eigene Rechtsfolge.
 * @nicht-modelliert p69b/abs4a/satz5: Speicherung im Urkundenarchiv; Ablauf, keine Voraussetzung.
 * @nicht-modelliert p69b/abs5: Datenschutz-Rechtsgrundlage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 69b NO (Notariatsakt per Video: Identitätsprüfung, Verbindung, Unterbrechung, Reihenfolge der Signaturen) | `no_video_beispiele`, `no_video_ausschluss`, `no_signaturwege`, `no_unterbrechung`
+-- Modultabelle: § 69b NO (Notariatsakt per Video: Identitätsprüfung, Verbindung, Unterbrechung, Reihenfolge der Signaturen) | `no_video_beispiele`, `no_video_ausschluss`, `no_signaturwege`, `no_video_signaturen`, `no_unterbrechung`
 
 namespace AustrianLawLean.NO.NotariatsaktOnline
 
@@ -98,6 +104,25 @@ inductive Identitaetsweg69b where
   | anderer
   deriving DecidableEq, Repr
 
+/-- Wer beim Videoakt unterschreibt. -/
+inductive Rolle69b where
+  /-- Partei, die physisch vor dem Notar ist. -/
+  | anwesendePartei
+  /-- Partei, die elektronisch verbunden ist. -/
+  | verbundenePartei
+  /-- Zeuge, Dolmetsch, Vertrauensperson. -/
+  | andere
+  deriving DecidableEq, Repr
+
+structure Unterzeichner69b where
+  rolle : Rolle69b
+  zeichnung : AustrianLawLean.NO.NotariatsaktMaengel.Zeichnung
+  deriving DecidableEq, Repr
+
+/-- **§ 68 Abs 1 lit g Satz 3 und 4 mit § 69b Abs 4a Satz 1:** Alle unterschreiben elektronisch; die anwesende Partei darf wahlweise händisch unterschreiben. -/
+def signaturenGehoerig69b (stichtag : Datum) (u : List Unterzeichner69b) : Bool :=
+  u.all (fun x => AustrianLawLean.NO.NotariatsaktMaengel.zeichnungGehoerig68 stichtag true (x.rolle == .anwesendePartei) x.zeichnung == some true)
+
 /-- Die Voraussetzungen der Videoerrichtung. -/
 structure Video69b where
   /-- Verfügbare technische Voraussetzungen. -/
@@ -109,6 +134,8 @@ structure Video69b where
   sorgfaltErfuellbar : Wertung
   /-- Alle Parteien ununterbrochen anwesend oder in Echtzeit optisch und akustisch in beide Richtungen verbunden. -/
   verbindungUnunterbrochen : Bool
+  /-- Wer unterschreibt und wie. -/
+  unterzeichner : List Unterzeichner69b
   deriving DecidableEq, Repr
 
 /-- **§ 69b Abs 2 Schlussteil Satz 5:** Ist die Errichtung mangels abschließender Sorgfaltspflichten zu unterlassen?
@@ -116,8 +143,8 @@ structure Video69b where
 def unterbleibt69b (stichtag : Datum) (sorgfaltErfuellbar : Wertung) : Option Wertung :=
   abFassung ⟨2022, 7, 1⟩ stichtag (Wertung.nicht sorgfaltErfuellbar)
 
-/-- **§ 69b Abs 1 bis 3:** Darf der Akt elektronisch unter Nutzung einer elektronischen Kommunikationsmöglichkeit errichtet werden? Nicht für letztwillige Anordnungen und die Bekanntmachung; sonst nur, wenn die Technik verfügbar, die Identität der nicht anwesenden Partei
-    nach Z 1 oder Z 2 sicher geprüft, die Sorgfaltspflichten erfüllbar und die Verbindung ununterbrochen ist.
+/-- **§ 69b Abs 1 bis 4a:** Darf der Akt elektronisch unter Nutzung einer elektronischen Kommunikationsmöglichkeit errichtet werden? Nicht für letztwillige Anordnungen und die Bekanntmachung; sonst nur, wenn die Technik verfügbar, die Identität der nicht anwesenden Partei
+    nach Z 1 oder Z 2 sicher geprüft, die Sorgfaltspflichten erfüllbar, die Verbindung ununterbrochen ist und alle so unterschreiben, wie § 68 Abs 1 lit g und § 69b Abs 4a es zulassen.
     * @key p69b/abs1/satz1
     * @key p69b/abs2/satz1
     * @key p69b/abs2/z1
@@ -126,7 +153,7 @@ def unterbleibt69b (stichtag : Datum) (sorgfaltErfuellbar : Wertung) : Option We
 def videoNotariatsakt69b (stichtag : Datum) (g : Gegenstand69b) (v : Video69b) : Option Ausgang :=
   abFassung ⟨2022, 7, 1⟩ stichtag
     (if g != .rechtsgeschaeft then .ausgeschlossen
-     else if !v.technikVerfuegbar || v.identitaet == .anderer || !v.verbindungUnunterbrochen then .ausgeschlossen
+     else if !v.technikVerfuegbar || v.identitaet == .anderer || !v.verbindungUnunterbrochen || !signaturenGehoerig69b stichtag v.unterzeichner then .ausgeschlossen
      else match Wertung.und v.identitaetSicher v.sorgfaltErfuellbar with
        | .ja => .besteht
        | .nein => .ausgeschlossen
@@ -163,9 +190,12 @@ structure Reihenfolge69b where
   handAufAusdruckNachElektronisch : Bool
   /-- Die händischen Unterschriften stehen auf dem Papier, bevor die übrigen elektronisch signieren. -/
   handVorElektronisch : Bool
-  /-- Eine anwesende Partei hat händisch unterschrieben. -/
-  anwesendeHaendisch : Bool
+  /-- Wie die anwesende Partei unterschreibt. -/
+  anwesende : AustrianLawLean.NO.NotariatsaktMaengel.Zeichnung
   deriving DecidableEq, Repr
+
+/-- Ob die anwesende Partei mit der Hand zeichnet (alles außer der elektronischen Signatur). -/
+def haendisch69b (z : AustrianLawLean.NO.NotariatsaktMaengel.Zeichnung) : Bool := z != .elektronischeSignatur
 
 /-- **§ 69b Abs 4 Satz 1 und Abs 4a:** Ist die Reihenfolge der Unterschriften auf diesem Weg eingehalten? Abs 4: verbundene Partei vor der anwesenden. Abs 4a: anwesende Parteien wahlweise händisch; dann erst alle elektronischen, dann der Ausdruck mit den händischen; oder zuerst das Papier, sofern sie nicht elektronisch signieren wollen.
     * @key p69b/abs4/satz1
@@ -176,9 +206,9 @@ structure Reihenfolge69b where
 def reihenfolgeEingehalten69b (stichtag : Datum) (w : Weg69b) (r : Reihenfolge69b) : Option Bool :=
   abFassung ⟨2022, 7, 1⟩ stichtag
     (match w with
-     | .nurElektronisch => !r.anwesendeHaendisch && r.verbundeneZuerst
-     | .elektronischDannAusdruck => !r.anwesendeHaendisch || r.handAufAusdruckNachElektronisch
-     | .papierDannElektronisch => r.anwesendeHaendisch && r.handVorElektronisch)
+     | .nurElektronisch => !haendisch69b r.anwesende && r.verbundeneZuerst
+     | .elektronischDannAusdruck => if haendisch69b r.anwesende then r.handAufAusdruckNachElektronisch else r.verbundeneZuerst
+     | .papierDannElektronisch => haendisch69b r.anwesende && r.handVorElektronisch)
 
 /-- Der Abschluss durch den Notar je nach Weg. -/
 inductive NotarAbschluss69b where
@@ -188,16 +218,14 @@ inductive NotarAbschluss69b where
   | beurkundungssignatur
   deriving DecidableEq, Repr
 
-/-- **§ 69b Abs 4a Satz 4 und 7 bis 8:** Was der Notar zum Abschluss tut. Für den rein elektronischen Weg gilt § 68 Abs 1 lit h.
+/-- **§ 69b Abs 4a Satz 4 und 8:** Was der Notar zum Abschluss tut. Ausdruck mit händischen Unterschriften: selbst händisch unterschreiben und siegeln; sonst die Beurkundungssignatur (für den rein elektronischen Weg § 68 Abs 1 lit h).
     * @key p69b/abs4a/satz4
-    * @key p69b/abs4a/satz7
     * @key p69b/abs4a/satz8 -/
-def notarAbschluss69b (stichtag : Datum) (w : Weg69b) (anwesendeHaendisch : Bool) : Option (List NotarAbschluss69b) :=
+def notarAbschluss69b (stichtag : Datum) (w : Weg69b) (anwesende : AustrianLawLean.NO.NotariatsaktMaengel.Zeichnung) : Option NotarAbschluss69b :=
   abFassung ⟨2022, 7, 1⟩ stichtag
     (match w with
-     | .nurElektronisch => [.beurkundungssignatur]
-     | .elektronischDannAusdruck => if anwesendeHaendisch then [.ausdruckUnterschreibenUndSiegeln] else [.beurkundungssignatur]
-     | .papierDannElektronisch => [.beurkundungssignatur])
+     | .elektronischDannAusdruck => if haendisch69b anwesende then .ausdruckUnterschreibenUndSiegeln else .beurkundungssignatur
+     | .nurElektronisch | .papierDannElektronisch => .beurkundungssignatur)
 
 /-- Ob die zusätzlichen Angaben vollständig sind und was ihr Fehlen für die Urkunde bedeutet. -/
 structure Videoangaben69b where
@@ -214,7 +242,14 @@ def videoAngaben69b (stichtag : Datum) (zustandekommenAngefuehrt parteiAngefuehr
 
 /-! ## Beispiele -/
 
-def musterVideo : Video69b := ⟨true, .videoMitLichtbildausweis, .ja, .ja, true⟩
+def musterVideo : Video69b :=
+  ⟨true, .videoMitLichtbildausweis, .ja, .ja, true, [⟨.verbundenePartei, .elektronischeSignatur⟩]⟩
+
+theorem no_video_signaturen :
+    videoNotariatsakt69b ⟨2026, 12, 24⟩ .rechtsgeschaeft { musterVideo with unterzeichner := [⟨.verbundenePartei, .elektronischeSignatur⟩, ⟨.anwesendePartei, .unterschrift⟩] } = some .besteht ∧
+    videoNotariatsakt69b ⟨2026, 12, 24⟩ .rechtsgeschaeft { musterVideo with unterzeichner := [⟨.verbundenePartei, .unterschrift⟩] } = some .ausgeschlossen ∧
+    videoNotariatsakt69b ⟨2026, 12, 24⟩ .rechtsgeschaeft { musterVideo with unterzeichner := [⟨.verbundenePartei, .elektronischeSignatur⟩, ⟨.andere, .unterschrift⟩] } = some .ausgeschlossen ∧
+    videoNotariatsakt69b ⟨2026, 12, 24⟩ .rechtsgeschaeft { musterVideo with unterzeichner := [⟨.anwesendePartei, .handzeichen false⟩] } = some .ausgeschlossen := by decide
 
 theorem no_video_beispiele :
     videoNotariatsakt69b ⟨2026, 12, 24⟩ .rechtsgeschaeft musterVideo = some .besteht ∧ videoNotariatsakt69b ⟨2026, 12, 24⟩ .rechtsgeschaeft { musterVideo with identitaet := .elektronischerAusweis } = some .besteht ∧
@@ -236,13 +271,15 @@ theorem no_video_angabe_fehlt_kein_verlust :
     videoAngaben69b ⟨2022, 6, 30⟩ true true = none := by decide
 
 theorem no_signaturwege :
-    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .nurElektronisch ⟨true, false, false, false⟩ = some true ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .nurElektronisch ⟨false, false, false, false⟩ = some false ∧
-    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .nurElektronisch ⟨true, false, false, true⟩ = some false ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨false, true, false, true⟩ = some true ∧
-    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨false, false, false, true⟩ = some false ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨false, false, false, false⟩ = some true ∧
-    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .papierDannElektronisch ⟨false, false, true, true⟩ = some true ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .papierDannElektronisch ⟨false, false, false, true⟩ = some false ∧
-    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .papierDannElektronisch ⟨false, false, true, false⟩ = some false ∧ reihenfolgeEingehalten69b ⟨2022, 6, 30⟩ .nurElektronisch ⟨true, false, false, false⟩ = none ∧
-    notarAbschluss69b ⟨2026, 12, 24⟩ .nurElektronisch false = some [.beurkundungssignatur] ∧ notarAbschluss69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck true = some [.ausdruckUnterschreibenUndSiegeln] ∧
-    notarAbschluss69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck false = some [.beurkundungssignatur] ∧ notarAbschluss69b ⟨2026, 12, 24⟩ .papierDannElektronisch true = some [.beurkundungssignatur] ∧ notarAbschluss69b ⟨2022, 6, 30⟩ .nurElektronisch false = none := by decide
+    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .nurElektronisch ⟨true, false, false, .elektronischeSignatur⟩ = some true ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .nurElektronisch ⟨false, false, false, .elektronischeSignatur⟩ = some false ∧
+    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .nurElektronisch ⟨true, false, false, .unterschrift⟩ = some false ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨false, true, false, .unterschrift⟩ = some true ∧
+    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨false, false, false, .unterschrift⟩ = some false ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨false, false, false, .elektronischeSignatur⟩ = some false ∧
+    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck ⟨true, false, false, .elektronischeSignatur⟩ = some true ∧
+    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .papierDannElektronisch ⟨false, false, true, .unterschrift⟩ = some true ∧ reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .papierDannElektronisch ⟨false, false, false, .unterschrift⟩ = some false ∧
+    reihenfolgeEingehalten69b ⟨2026, 12, 24⟩ .papierDannElektronisch ⟨false, false, true, .elektronischeSignatur⟩ = some false ∧ reihenfolgeEingehalten69b ⟨2022, 6, 30⟩ .nurElektronisch ⟨true, false, false, .elektronischeSignatur⟩ = none ∧
+    notarAbschluss69b ⟨2026, 12, 24⟩ .nurElektronisch .elektronischeSignatur = some .beurkundungssignatur ∧ notarAbschluss69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck .unterschrift = some .ausdruckUnterschreibenUndSiegeln ∧
+    notarAbschluss69b ⟨2026, 12, 24⟩ .elektronischDannAusdruck .elektronischeSignatur = some .beurkundungssignatur ∧ notarAbschluss69b ⟨2026, 12, 24⟩ .papierDannElektronisch .unterschrift = some .beurkundungssignatur ∧
+    notarAbschluss69b ⟨2022, 6, 30⟩ .nurElektronisch .elektronischeSignatur = none := by decide
 
 /-! Am ersten Tag der jeweiligen Fassung wird schon geantwortet. -/
 
@@ -250,8 +287,8 @@ set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn1_NotariatsaktOnline :
     unterbleibt69b ⟨2022, 7, 1⟩ .nein = some .ja ∧
     unterbrechung69b ⟨2022, 7, 1⟩ false = some .innehalten ∧
-    reihenfolgeEingehalten69b ⟨2022, 7, 1⟩ .nurElektronisch ⟨true, false, false, false⟩ = some true ∧
-    notarAbschluss69b ⟨2022, 7, 1⟩ .nurElektronisch false = some [.beurkundungssignatur] := by decide
+    reihenfolgeEingehalten69b ⟨2022, 7, 1⟩ .nurElektronisch ⟨true, false, false, .elektronischeSignatur⟩ = some true ∧
+    notarAbschluss69b ⟨2022, 7, 1⟩ .nurElektronisch .elektronischeSignatur = some .beurkundungssignatur := by decide
 
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn2_NotariatsaktOnline :

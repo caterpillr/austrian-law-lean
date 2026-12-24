@@ -64,7 +64,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87a‘ bis ‚§87d‘ (0 Treffer); Volltextsuche ‚freiwillige Feilbietung Notar § 87a NO‘ (1 Treffer, 3 Ob 112/12k, ohne Aussage zu §§ 87a bis 87d). Nicht abgefragt: VwGH, VfGH. Die Verweise auf §§ 85 und 86 EO wurden am heutigen Text gelesen (`NOR40233627`, `NOR40233628`, Versteigerung beweglicher Sachen und Bieterabsprachen).
+Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87a‘ bis ‚§87d‘ (0 Treffer); Volltextsuche ‚freiwillige Feilbietung Notar § 87a NO‘ (1 Treffer, 3 Ob 112/12k, ohne Aussage zu §§ 87a bis 87d). Nicht abgefragt: VfGH. Die Verweise auf §§ 85 und 86 EO wurden am heutigen Text gelesen (`NOR40233627`, `NOR40233628`: die allgemeinen Regeln zum Ablauf der Versteigerung, § 85 Abs 9 nennt unbewegliche Sachen, und zu Bieterabsprachen).
+
+* §§ 87a ff, VwGH 25. Februar 2022, Ra 2020/11/0196 (`ECLI:AT:VWGH:2022:RA2020110196.L01`, VwGH-Abfrage zu ‚NO §87a‘, 4 Rechtssätze gelesen): Die Ausnahme des Salzburger Grundverkehrsgesetzes für die freiwillige Feilbietung gilt für die Feilbietung nach §§ 87a ff NO. Einordnung: Grundverkehrsrecht, hier nicht gerechnet.
 
 ## Spannungen
 
@@ -85,6 +87,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87a‘ bis ‚§87d‘ (0 Treffe
 
 ## Nicht modelliert
 
+* @nicht-modelliert p87c/abs1/satz3: Dass der Notar auch beurkundet, wenn ein anderer versteigert, ist mit Satz 5 (‚in jedem Fall‘) in `protokollGehoerig87c` gerechnet.
 * @nicht-modelliert p87a/abs2/satz1: Einleitung der Aufzählung der Mindestinhalte; die Ziffern sind gerechnet.
 * @nicht-modelliert p87b/abs1/satz2: Einleitung der Hinweispflichten; die Ziffern sind gerechnet.
 * @nicht-modelliert p87b/abs2/satz1: Einleitung der Informationspflichten; die Ziffern sind gerechnet.
@@ -231,7 +234,6 @@ inductive Durchfuehrende87c where
 /-- **§ 87c Abs 1:** Wer führt die Versteigerung durch? Auf Begehren des Eigentümers ein Rechtsanwalt oder befugter Gewerbetreibender mit Haftpflicht nach § 21a RAO, sonst der Notar; der Notar beurkundet in beiden Fällen.
     * @key p87c/abs1/satz1
     * @key p87c/abs1/satz2
-    * @key p87c/abs1/satz3
     * @key p87c/abs1/satz4 -/
 def durchfuehrende87c (stichtag : Datum) (anderenBegehrt befugt : Bool) (versicherung21a : Wertung) : Option Durchfuehrende87c :=
   abFassung ⟨2021, 7, 1⟩ stichtag
@@ -295,11 +297,15 @@ def rueckzug87c (stichtag : Datum) (gueltigesGebot alleBieterZustimmen vorbehalt
 
 /-! ## § 87d: Meistbot und Amtsbestätigung -/
 
-/-- **§ 87d Satz 1 und 2:** Die Amtsbestätigung ist auszustellen, wenn die allenfalls nötigen Genehmigungen vorliegen; ihr ist eine beglaubigte Abschrift der Bedingungen beizuheften.
-    * @key p87d/t1/satz1
+/-- **§ 87d Satz 1:** Ist die Amtsbestätigung auszustellen? Nach Einlangen des Meistbots und Vorliegen der allenfalls noch nötigen Genehmigungen.
+    * @key p87d/t1/satz1 -/
+def amtsbestaetigungFaellig87d (stichtag : Datum) (meistbotEingelangt genehmigungenVorhanden : Bool) : Option Bool :=
+  abFassung ⟨2009, 1, 1⟩ stichtag (meistbotEingelangt && genehmigungenVorhanden)
+
+/-- **§ 87d Satz 1 und 2:** Ist die ausgestellte Amtsbestätigung gehörig? Sie muss als Grundlage für die Verbücherung oder Hinterlegung geeignet sein, und eine beglaubigte Abschrift der Bedingungen ist beizuheften.
     * @key p87d/t1/satz2 -/
-def amtsbestaetigungFaellig87d (stichtag : Datum) (meistbotEingelangt genehmigungenVorhanden abschriftBeigeheftet : Bool) : Option Bool :=
-  abFassung ⟨2009, 1, 1⟩ stichtag (meistbotEingelangt && genehmigungenVorhanden && abschriftBeigeheftet)
+def amtsbestaetigungGehoerig87d (stichtag : Datum) (alsGrundlageGeeignet beglaubigteAbschriftBeigeheftet : Bool) : Option Bool :=
+  abFassung ⟨2009, 1, 1⟩ stichtag (alsGrundlageGeeignet && beglaubigteAbschriftBeigeheftet)
 
 /-- **§ 87d Satz 3 und 4:** Die Amtsbestätigung ist eine öffentliche Urkunde im Sinn des § 33 GBG und genügt für die darin bezeichneten Eintragungen oder Hinterlegungen; für andere sagt der Satz nichts.
     * @key p87d/t1/satz3
@@ -353,7 +359,8 @@ theorem no_vollmacht_alter :
 
 theorem no_kosten :
     kosten87a ⟨2026, 12, 24⟩ false = some [.eigentuemer] ∧ kosten87a ⟨2026, 12, 24⟩ true = some [.eigentuemer, .ersatzDurchMeistbieter] ∧ kosten87a ⟨2008, 12, 31⟩ true = none ∧
-    amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ true true true = some true ∧ amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ false true true = some false ∧ amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ true false true = some false ∧ amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ true true false = some false ∧ amtsbestaetigungFaellig87d ⟨2008, 12, 31⟩ true true true = none ∧
+    amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ true true = some true ∧ amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ false true = some false ∧ amtsbestaetigungFaellig87d ⟨2026, 12, 24⟩ true false = some false ∧ amtsbestaetigungFaellig87d ⟨2008, 12, 31⟩ true true = none ∧
+    amtsbestaetigungGehoerig87d ⟨2026, 12, 24⟩ true true = some true ∧ amtsbestaetigungGehoerig87d ⟨2026, 12, 24⟩ false true = some false ∧ amtsbestaetigungGehoerig87d ⟨2026, 12, 24⟩ true false = some false ∧ amtsbestaetigungGehoerig87d ⟨2008, 12, 31⟩ true true = none ∧
     amtsbestaetigungReicht87d ⟨2026, 12, 24⟩ true = some .besteht ∧ amtsbestaetigungReicht87d ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧ amtsbestaetigungReicht87d ⟨2008, 12, 31⟩ true = none := by decide
 
 /-! Am ersten Tag der jeweiligen Fassung wird schon geantwortet. -/
@@ -389,7 +396,8 @@ theorem no_fassungsbeginn4_FreiwilligeFeilbietung :
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn5_FreiwilligeFeilbietung :
     rueckzug87c ⟨2021, 7, 1⟩ false false false false = some .besteht ∧
-    amtsbestaetigungFaellig87d ⟨2009, 1, 1⟩ true true true = some true ∧
+    amtsbestaetigungFaellig87d ⟨2009, 1, 1⟩ true true = some true ∧
+    amtsbestaetigungGehoerig87d ⟨2009, 1, 1⟩ true true = some true ∧
     amtsbestaetigungReicht87d ⟨2009, 1, 1⟩ true = some .besteht := by decide
 
 end AustrianLawLean.NO.FreiwilligeFeilbietung

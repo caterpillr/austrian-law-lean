@@ -34,7 +34,8 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87‘ (1 Treffer, gelesen). VwGH
 
 ## Befunde
 
-* **Unterschrift** vom Vorsitzenden, ohne Vorsitz von allen Teilnehmern; ihr Fehlen berührt die Wirksamkeit der Beurkundung nicht (`no_versammlung_unterschrift`).
+* **Unterschrift** vom Vorsitzenden, ohne Vorsitz von allen Teilnehmern; fehlt sie, hält der Notar die Gründe im Protokoll fest (`no_versammlung_unterschrift`). Nach § 87 Abs 2 Satz 3 wird die Beurkundung dadurch nicht unwirksam.
+* **Protokoll:** Ort, Zeit, Beratungen und Beschlüsse gehören immer hinein, Ereignisse und Erklärungen, soweit sie für die Regelmäßigkeit bedeutsam sind (`no_versammlung_inhalt`).
 
 ## Annahmen
 
@@ -42,6 +43,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87‘ (1 Treffer, gelesen). VwGH
 
 ## Nicht modelliert
 
+* @nicht-modelliert p87/abs2/satz3: Das Fehlen der Unterschrift ändert an der Wirksamkeit nichts; es gibt nichts zu rechnen.
 * Die Folgen eines unvollständigen Protokolls (dazu schweigt § 87; § 76 Abs 2 gilt).
 
 Keine Rechtsauskunft. Siehe README.
@@ -88,17 +90,12 @@ inductive Zeichnende87 where
 def zuUnterschreiben87 (stichtag : Datum) (jemandHatGeleitet : Bool) : Option Zeichnende87 :=
   abFassung ⟨2013, 9, 1⟩ stichtag (if jemandHatGeleitet then .vorsitzender else .alleTeilnehmer)
 
-/-- Die Folge des Unterbleibens. -/
-structure FolgeFehlt87 where
-  gruendeAnfuehren : Bool
-  wirksamkeitBeruehrt : Ausgang
-  deriving DecidableEq, Repr
-
-/-- **§ 87 Abs 2 Satz 2 und 3:** Unterbleibt die Unterschrift, führt der Notar die Gründe an; die Wirksamkeit der Beurkundung berührt es nicht.
-    * @key p87/abs2/satz2
-    * @key p87/abs2/satz3 -/
-def folgeFehlendeUnterschrift87 (stichtag : Datum) (unterschriftFehlt : Bool) : Option FolgeFehlt87 :=
-  abFassung ⟨2013, 9, 1⟩ stichtag (if unterschriftFehlt then ⟨true, .ausgeschlossen⟩ else ⟨false, .ausgeschlossen⟩)
+/-- **§ 87 Abs 2 Satz 2:** Muss der Notar Gründe im Protokoll anführen? Ja, wenn die nach Satz 1 verlangte Unterschrift unterbleibt: mit Vorsitz die des Vorsitzenden, ohne Vorsitz die aller Teilnehmer.
+    * @key p87/abs2/satz2 -/
+def gruendeAnzufuehren87 (stichtag : Datum) (jemandHatGeleitet vorsitzenderUnterschrieben alleTeilnehmerUnterschrieben : Bool) : Option Bool :=
+  (zuUnterschreiben87 stichtag jemandHatGeleitet).map (fun z => match z with
+    | .vorsitzender => !vorsitzenderUnterschrieben
+    | .alleTeilnehmer => !alleTeilnehmerUnterschrieben)
 
 /-- **§ 87 Abs 3:** Identität: auf Verlangen des Vorsitzenden angeben (wenn § 55 vorliegt); sonst haftet der Notar nicht für die Identität der genannten Personen.
     * @key p87/abs3/satz1
@@ -113,7 +110,8 @@ def teilBeurkundung87 (stichtag : Datum) (nurTeile ersichtlichGemacht : Bool) : 
 
 theorem no_versammlung_unterschrift :
     zuUnterschreiben87 ⟨2026, 12, 24⟩ true = some .vorsitzender ∧ zuUnterschreiben87 ⟨2026, 12, 24⟩ false = some .alleTeilnehmer ∧ zuUnterschreiben87 ⟨2013, 8, 31⟩ true = none ∧ zuUnterschreiben87 ⟨2013, 9, 1⟩ true = some .vorsitzender ∧
-    folgeFehlendeUnterschrift87 ⟨2026, 12, 24⟩ true = some ⟨true, .ausgeschlossen⟩ ∧ folgeFehlendeUnterschrift87 ⟨2026, 12, 24⟩ false = some ⟨false, .ausgeschlossen⟩ ∧ folgeFehlendeUnterschrift87 ⟨2013, 8, 31⟩ true = none ∧
+    gruendeAnzufuehren87 ⟨2026, 12, 24⟩ true false true = some true ∧ gruendeAnzufuehren87 ⟨2026, 12, 24⟩ true true false = some false ∧
+    gruendeAnzufuehren87 ⟨2026, 12, 24⟩ false true false = some true ∧ gruendeAnzufuehren87 ⟨2026, 12, 24⟩ false false true = some false ∧ gruendeAnzufuehren87 ⟨2013, 8, 31⟩ true false false = none ∧
     haftungIdentitaet87 ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧ haftungIdentitaet87 ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧ haftungIdentitaet87 ⟨2013, 8, 31⟩ true = none := by decide
 
 theorem no_versammlung_inhalt :
@@ -129,7 +127,7 @@ set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn1_VersammlungProtokoll :
     protokollVollstaendig87 ⟨2013, 9, 1⟩ ⟨true, true, true, .ja⟩ = some .ja ∧
     formProtokoll87 ⟨2013, 9, 1⟩ true true = some true ∧
-    folgeFehlendeUnterschrift87 ⟨2013, 9, 1⟩ true = some ⟨true, .ausgeschlossen⟩ ∧
+    gruendeAnzufuehren87 ⟨2013, 9, 1⟩ true false false = some true ∧
     haftungIdentitaet87 ⟨2013, 9, 1⟩ false = some .ausgeschlossen := by decide
 
 set_option maxRecDepth 10000 in

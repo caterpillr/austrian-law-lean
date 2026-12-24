@@ -1,5 +1,5 @@
 import AustrianLawLean.NO.Wirkungskreis
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -61,17 +61,20 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §83‘ (1 Treffer), ‚§85‘ (1
 
 **Wortlautfragen:**
 * § 86a sagt, die Einhaltung der §§ 83 ff ‚gilt als Nachweis der ordnungsgemäßen Bekanntmachung‘; über den Zugang anderer Erklärungen oder ein Fehlschlagen sagt er nichts.
-* § 83 Abs 5 Satz 1 nennt keine Regel für ein Fristende an einem freien Tag; die Frist steht in der Erklärung.
+* § 83 Abs 5 nennt keine Regel für ein Fristende an einem freien Tag; die Frist steht in der Erklärung. Gerechnet ist § 903 Satz 3 ABGB: Der bestimmte letzte Tag rückt, ‚vorbehaltlich gegenteiliger Vereinbarung‘, auf den nächsten Werktag.
+* § 83 Abs 4 Satz 2 lässt die Antwort nur mit Zustimmung ins Protokoll; Abs 5 Satz 3 verlangt nach Fristablauf in der neuen Fortsetzung ohnehin, ob und mit welchem Inhalt geantwortet wurde.
 
 ## Befunde
 
 * **Nachweis:** Der Notar trägt die Erklärung vor oder stellt sie zu; die Einhaltung der §§ 83 ff gilt als Nachweis der Bekanntmachung (`no_nachweis_beispiele`).
-* **Antwort** kommt in das Protokoll nur, wenn die Gegenpartei das verlangt oder gestattet und unterschreibt (`no_antwort_protokoll`).
+* **Antwort** beim Vortragen kommt in das Protokoll nur, wenn die Gegenpartei das verlangt oder gestattet und unterschreibt (`no_antwort_protokoll`); bei einer Aufforderung mit Frist hält der Notar nach Fristablauf in jedem Fall fest, was eingelangt ist (`no_pflichten_835`).
+* **Fristende am Wochenende:** Die Antwort ist noch am nächsten Werktag rechtzeitig, wenn nichts anderes vereinbart ist (`no_antwortfrist_beispiele`).
+* **Nachweis ist nicht in jedem Fall Zugang:** § 86a betrifft die ordnungsgemäße Bekanntmachung; ob die Erklärung im Sinn des § 862a ABGB zugegangen ist, etwa bei Zustellung nach § 85, sagt er nicht.
 * **Nicht angetroffen oder verweigert:** Protokoll und Zustellung per Einschreiben mit Rückschein oder über das Gericht; ein Ersatzempfänger ist zulässig (`no_ersatzzustellung`).
 
 ## Annahmen
 
-* Die Antwort an den Notar ist eine Handlung bis zum Ende der Frist: fällt das Ende auf einen freien Tag, ist es bei einer Frist nach Dauer verschoben (Art 5 EuFrÜb, § 903 ABGB), bei einem festen Kalendertag offen. Die Funktionen gelten ab den Fassungen: § 83 ab 1. 7. 2008, § 84 und § 86a ab 1. 11. 1993, § 85 ab 1. 5. 2011, § 86 ab 1. 7. 2007; davor `none`.
+* Die Antwort an den Notar ist eine Erklärung bis zum Ende der Frist (§ 903 Satz 3 ABGB, `AustrianLawLean.Grundlagen.MaterielleFrist.inFrist`; Karfreitag offen wie dort). Ob die Frist der Erklärung der Vereinbarung oder dem Gesetz entspricht, wird nicht geprüft. Die Funktionen gelten ab den Fassungen: § 83 ab 1. 7. 2008, § 84 und § 86a ab 1. 11. 1993, § 85 ab 1. 5. 2011, § 86 ab 1. 7. 2007; davor `none`.
 
 ## Nicht modelliert
 
@@ -86,13 +89,14 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §83‘ (1 Treffer), ‚§85‘ (1
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 83 bis 86a NO (Bekanntmachung von Erklärungen, Antwortfrist, Zustellung an Ersatzempfänger, Nachweis), OGH RS0123747 | `no_nachweis_beispiele`, `no_antwort_protokoll`, `no_antwortfrist_beispiele`, `no_ersatzzustellung`
+-- Modultabelle: §§ 83 bis 86a NO (Bekanntmachung von Erklärungen, Antwortfrist, Zustellung an Ersatzempfänger, Nachweis), OGH RS0123747 | `no_nachweis_beispiele`, `no_antwort_protokoll`, `no_pflichten_835`, `no_antwortfrist_beispiele`, `no_ersatzzustellung`
 
 namespace AustrianLawLean.NO.Bekanntmachung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Regel Ende)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.NO.Wirkungskreis (abFassung)
 
@@ -125,47 +129,46 @@ structure Protokoll83 where
 def muendlichGehoerig83 (stichtag : Datum) (p : Protokoll83) : Option Bool :=
   abFassung ⟨2008, 7, 1⟩ stichtag (p.erklaerungWoertlich && p.vonParteiUnterzeichnet && p.vorgetragen && p.fortsetzungMitZeitpunkt)
 
-/-- **§ 83 Abs 4 Satz 2:** Darf die Antwort der Gegenpartei in das Protokoll? Nur, wenn sie es verlangt oder gestattet und unterzeichnet.
+/-- **§ 83 Abs 4 Satz 2:** Darf die Antwort der Gegenpartei in das Protokoll über die Bekanntmachung? Nur, wenn sie es verlangt oder gestattet und unterzeichnet. Ausnahme: Im Fall des Abs 5 führt der Notar nach Fristablauf in einer neuen Fortsetzung in jedem Fall an,
+    ob und mit welchem Inhalt eine Antwort eingelangt ist (Abs 5 Satz 3, `offeneAufgaben835`).
     * @key p83/abs4/satz2 -/
 def antwortAufnehmen83 (stichtag : Datum) (verlangtOderGestattet unterzeichnet : Bool) : Option Ausgang :=
   abFassung ⟨2008, 7, 1⟩ stichtag (if verlangtOderGestattet && unterzeichnet then .besteht else .ausgeschlossen)
 
-/-- Die Pflichten bei einer Aufforderung mit Ausübungsfrist. -/
+/-- Die Erklärung, die zur Ausübung eines Rechts auffordert. -/
 structure Aufforderung835 where
-  /-- Die Erklärung fordert auf, ein Recht innerhalb der Frist auszuüben, wirksam nur gegenüber dem beurkundenden Notar. -/
+  /-- Die Erklärung fordert die Gegenpartei auf, von einem eingeräumten Recht Gebrauch zu machen. -/
+  fordertAusuebung : Bool
+  /-- Die Frist ist in der Erklärung angeführt. -/
+  fristAngefuehrt : Bool
+  /-- Die Ausübung ist wirksam nur gegenüber dem beurkundenden Notar möglich. -/
   nurGegenueberNotar : Bool
   deriving DecidableEq, Repr
 
 /-- Was der Notar dann zusätzlich tut. -/
-structure Folge835 where
-  hinweisDerGegenparteiUndProtokollvermerk : Ausgang
-  identitaetDerGegenparteiAngeben : Ausgang
-  fortsetzungNachFristablauf : Ausgang
+inductive Aufgabe835 where
+  /-- Satz 1: ausdrücklich hinweisen und den Hinweis in das fortgesetzte Protokoll aufnehmen. -/
+  | hinweisMitVermerk
+  /-- Satz 2: angeben, ob er die Gegenpartei kennt oder wie ihre Identität bestätigt wurde. -/
+  | identitaetAngeben
+  /-- Satz 3: unmittelbar nach Fristablauf neue Fortsetzung mit Antwort und Inhalt. -/
+  | fortsetzungNachFristablauf
   deriving DecidableEq, Repr
 
-/-- **§ 83 Abs 5:** Bei der Aufforderung mit Frist, die nur gegenüber dem Notar wirksam ausgeübt werden kann: Hinweis mit Vermerk, Angabe zur Identität, nach Fristablauf neue Fortsetzung mit Antwort und Inhalt.
+/-- **§ 83 Abs 5:** Welche der zusätzlichen Aufgaben sind noch offen? Sie treffen den Notar nur, wenn die Erklärung zur Ausübung eines Rechts innerhalb der angeführten Frist auffordert und die Ausübung wirksam nur ihm gegenüber möglich ist.
     * @key p83/abs5/satz1
     * @key p83/abs5/satz2
     * @key p83/abs5/satz3 -/
-def folge835 (stichtag : Datum) (a : Aufforderung835) : Option Folge835 :=
+def offeneAufgaben835 (stichtag : Datum) (a : Aufforderung835) (erledigt : List Aufgabe835) : Option (List Aufgabe835) :=
   abFassung ⟨2008, 7, 1⟩ stichtag
-    (if a.nurGegenueberNotar then ⟨.besteht, .besteht, .besteht⟩ else ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩)
+    (if a.fordertAusuebung && a.fristAngefuehrt && a.nurGegenueberNotar then
+       [.hinweisMitVermerk, .identitaetAngeben, .fortsetzungNachFristablauf].filter (fun x => !erledigt.contains x)
+     else [])
 
-/-- Wie die Frist in der Erklärung bestimmt ist. -/
-inductive Frist835 where
-  /-- Nach Dauer ab der Bekanntmachung (rechnerisches Ende als Datum). -/
-  | nachDauer
-  /-- Ein fester Kalendertag. -/
-  | fixerTag
-  deriving DecidableEq, Repr
-
-/-- **§ 83 Abs 5:** Ist die Antwort, die am Tag `eingelangt` beim Notar einlangt, rechtzeitig? Bis zum rechnerischen Ende ja; an einem freien Ende rückt eine Frist nach Dauer (Art 5 EuFrÜb), bei einem festen Kalendertag ist die spätere Antwort offen. -/
-def antwortRechtzeitig83 (stichtag : Datum) (f : Frist835) (fristEnde eingelangt : Datum) : Option Wertung :=
+/-- **§ 83 Abs 5 mit § 903 Satz 3 ABGB:** Ist die Antwort, die am Tag `eingelangt` beim Notar einlangt, rechtzeitig? Fällt der letzte Tag der Frist auf einen Samstag, Sonntag oder Feiertag, tritt an seine Stelle der nächste Werktag, außer es ist Gegenteiliges vereinbart. -/
+def antwortRechtzeitig83 (stichtag : Datum) (fristEnde eingelangt : Datum) (gegenteiligeVereinbarung : Bool) : Option Wertung :=
   abFassung ⟨2008, 7, 1⟩ stichtag
-    (let spaet := (Regel.zivilrecht.ende (argKalender .offen) fristEnde.toTag)
-     match f with
-     | .nachDauer => spaet.rechtzeitig eingelangt.toTag
-     | .fixerTag => (Ende.aus fristEnde.toTag spaet.spaet).rechtzeitig eingelangt.toTag)
+    (if gegenteiligeVereinbarung then Wertung.ofBool (Datum.le eingelangt fristEnde) else inFrist (argKalender .offen) fristEnde eingelangt)
 
 /-- **§ 83 Abs 6:** Schriftlich begehrte Bekanntmachung: im Protokoll anführen und Zustellung nach § 85 Abs 1 vornehmen.
     * @key p83/abs6 -/
@@ -252,11 +255,20 @@ inductive Verlangen86 where
   | muendlich | brief | telegramm | telefax | elektronisch
   deriving DecidableEq, Repr
 
-/-- **§ 86 Abs 1 Satz 2:** Das Verlangen kann auch brieflich, telegraphisch, per Fax oder elektronisch gestellt werden; dann vertritt das Schreiben das Protokollansuchen, ist beizuheften und in der Beurkundung anzuführen (Abs 2). Das mündliche Verlangen ist der Fall des § 83 Abs 2.
+/-- Was für ein nicht mündliches Verlangen gilt. -/
+structure FolgeVerlangen86 where
+  vertrittProtokollansuchen : Ausgang
+  demProtokollBeizuheften : Ausgang
+  inBeurkundungAnzufuehren : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 86 Abs 1 Satz 2 und Abs 2:** Das Verlangen kann auch brieflich, telegraphisch, per Fax oder elektronisch gestellt werden; dann vertritt das Schreiben (bei elektronischer Zusendung der Papierausdruck) das Protokollansuchen, ist beizuheften und in der Beurkundung anzuführen.
+    Für das mündliche Verlangen (§ 83 Abs 2) sagt § 86 nichts.
     * @key p86/abs1/satz2
     * @key p86/abs2 -/
-def schriftlichesVerlangen86 (stichtag : Datum) (v : Verlangen86) : Option Bool :=
-  abFassung ⟨2007, 7, 1⟩ stichtag (v != .muendlich)
+def schriftlichesVerlangen86 (stichtag : Datum) (v : Verlangen86) : Option FolgeVerlangen86 :=
+  abFassung ⟨2007, 7, 1⟩ stichtag
+    (if v == .muendlich then ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ else ⟨.besteht, .besteht, .besteht⟩)
 
 /-- **§ 86a:** Nachweis der ordnungsgemäßen Bekanntmachung: Ist die Erklärung unter Einhaltung der §§ 83 ff bekannt gemacht, gilt dies als Nachweis. Für den Zugang jeder Erklärung sagt der Paragraph nichts.
     * @key p86a/t1 -/
@@ -279,24 +291,31 @@ theorem no_antwort_protokoll :
     beurkundungVollstaendig84 ⟨2026, 12, 24⟩ ⟨true, true, false, false, false⟩ = some false ∧ beurkundungVollstaendig84 ⟨2026, 12, 24⟩ ⟨true, true, true, true, false⟩ = some false ∧ beurkundungVollstaendig84 ⟨2026, 12, 24⟩ ⟨true, true, true, true, true⟩ = some true ∧ beurkundungVollstaendig84 ⟨1993, 10, 31⟩ ⟨true, true, true, false, false⟩ = none ∧
     antwortInBeurkundung84 ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧ antwortInBeurkundung84 ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧ antwortInBeurkundung84 ⟨1993, 10, 31⟩ true = none ∧
     angaben841a ⟨2026, 12, 24⟩ true true = some (.besteht, .besteht) ∧ angaben841a ⟨2026, 12, 24⟩ true false = some (.besteht, .nichtGeregelt) ∧ angaben841a ⟨2026, 12, 24⟩ false true = some (.nichtGeregelt, .nichtGeregelt) ∧ angaben841a ⟨1993, 10, 31⟩ true true = none ∧
-    haftungIdentitaet84 ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧ haftungIdentitaet84 ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧ haftungIdentitaet84 ⟨1993, 10, 31⟩ true = none ∧
-    folge835 ⟨2026, 12, 24⟩ ⟨true⟩ = some ⟨.besteht, .besteht, .besteht⟩ ∧ folge835 ⟨2026, 12, 24⟩ ⟨false⟩ = some ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ ∧ folge835 ⟨2008, 6, 30⟩ ⟨true⟩ = none := by decide
+    haftungIdentitaet84 ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧ haftungIdentitaet84 ⟨2026, 12, 24⟩ true = some .nichtGeregelt ∧ haftungIdentitaet84 ⟨1993, 10, 31⟩ true = none := by decide
 
-/-- Fristende am Samstag, 3. Oktober 2026: eine Frist nach Dauer läuft bis Montag, 5. Oktober; bei festem Tag ist der Montag offen. -/
+theorem no_pflichten_835 :
+    offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [] = some [.hinweisMitVermerk, .identitaetAngeben, .fortsetzungNachFristablauf] ∧
+    offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben] = some [.fortsetzungNachFristablauf] ∧
+    offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨false, true, true⟩ [] = some [] ∧ offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, false, true⟩ [] = some [] ∧ offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, false⟩ [] = some [] ∧
+    offeneAufgaben835 ⟨2008, 6, 30⟩ ⟨true, true, true⟩ [] = none := by decide
+
+/-- Fristende am Samstag, 3. Oktober 2026: Die Antwort am Montag, 5. Oktober, ist rechtzeitig, außer es ist Gegenteiliges vereinbart. Fristende am Karfreitag, 3. April 2026: am Dienstag nach Ostern offen, am Mittwoch zu spät. -/
 theorem no_antwortfrist_beispiele :
-    antwortRechtzeitig83 ⟨2026, 9, 1⟩ .nachDauer ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ = some .ja ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ .nachDauer ⟨2026, 10, 3⟩ ⟨2026, 10, 5⟩ = some .ja ∧
-    antwortRechtzeitig83 ⟨2026, 9, 1⟩ .nachDauer ⟨2026, 10, 3⟩ ⟨2026, 10, 6⟩ = some .nein ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ .fixerTag ⟨2026, 10, 3⟩ ⟨2026, 10, 5⟩ = some .offen ∧
-    antwortRechtzeitig83 ⟨2026, 9, 1⟩ .fixerTag ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ = some .ja ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ .fixerTag ⟨2026, 10, 3⟩ ⟨2026, 10, 6⟩ = some .nein ∧
-    antwortRechtzeitig83 ⟨2026, 9, 1⟩ .nachDauer ⟨2026, 10, 7⟩ ⟨2026, 10, 7⟩ = some .ja ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ .nachDauer ⟨2026, 10, 7⟩ ⟨2026, 10, 8⟩ = some .nein ∧
-    antwortRechtzeitig83 ⟨2008, 6, 30⟩ .nachDauer ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ = none := by decide
+    antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ false = some .ja ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 5⟩ false = some .ja ∧
+    antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 6⟩ false = some .nein ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ true = some .ja ∧
+    antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 5⟩ true = some .nein ∧
+    antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 7⟩ ⟨2026, 10, 7⟩ false = some .ja ∧ antwortRechtzeitig83 ⟨2026, 9, 1⟩ ⟨2026, 10, 7⟩ ⟨2026, 10, 8⟩ false = some .nein ∧
+    antwortRechtzeitig83 ⟨2026, 3, 1⟩ ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ false = some .offen ∧ antwortRechtzeitig83 ⟨2026, 3, 1⟩ ⟨2026, 4, 3⟩ ⟨2026, 4, 8⟩ false = some .nein ∧
+    antwortRechtzeitig83 ⟨2008, 6, 30⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ false = none := by decide +kernel
 
 theorem no_ersatzzustellung :
     ersatzweg85 ⟨2026, 12, 24⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧ ersatzweg85 ⟨2026, 12, 24⟩ .zutrittVerweigert false = some ⟨true, .besteht, .besteht⟩ ∧
     ersatzweg85 ⟨2026, 12, 24⟩ .anhoerungVerweigert false = some ⟨true, .besteht, .besteht⟩ ∧ ersatzweg85 ⟨2026, 12, 24⟩ .identitaetsfeststellungVerweigert true = some ⟨true, .besteht, .besteht⟩ ∧
     ersatzweg85 ⟨2026, 12, 24⟩ .identitaetsfeststellungVerweigert false = some ⟨false, .nichtGeregelt, .nichtGeregelt⟩ ∧ ersatzweg85 ⟨2011, 4, 30⟩ .nichtAnzutreffen false = none ∧
     vorgangAngefuehrt85 ⟨2026, 12, 24⟩ true true true = some true ∧ vorgangAngefuehrt85 ⟨2026, 12, 24⟩ false true true = some false ∧ vorgangAngefuehrt85 ⟨2026, 12, 24⟩ true false true = some false ∧ vorgangAngefuehrt85 ⟨2026, 12, 24⟩ true true false = some false ∧ vorgangAngefuehrt85 ⟨2011, 4, 30⟩ true true true = none ∧
-    schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .brief = some true ∧ schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .telegramm = some true ∧ schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .telefax = some true ∧
-    schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .elektronisch = some true ∧ schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .muendlich = some false ∧ schriftlichesVerlangen86 ⟨2007, 6, 30⟩ .brief = none := by decide
+    schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .brief = some ⟨.besteht, .besteht, .besteht⟩ ∧ schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .telegramm = some ⟨.besteht, .besteht, .besteht⟩ ∧
+    schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .telefax = some ⟨.besteht, .besteht, .besteht⟩ ∧ schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .elektronisch = some ⟨.besteht, .besteht, .besteht⟩ ∧
+    schriftlichesVerlangen86 ⟨2026, 12, 24⟩ .muendlich = some ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ ∧ schriftlichesVerlangen86 ⟨2007, 6, 30⟩ .brief = none := by decide
 
 /-! Am ersten Tag der jeweiligen Fassung wird schon geantwortet. -/
 
@@ -309,8 +328,8 @@ theorem no_fassungsbeginn1_Bekanntmachung :
 
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn2_Bekanntmachung :
-    folge835 ⟨2008, 7, 1⟩ ⟨true⟩ = some ⟨.besteht, .besteht, .besteht⟩ ∧
-    antwortRechtzeitig83 ⟨2008, 7, 1⟩ .nachDauer ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ = some .ja ∧
+    offeneAufgaben835 ⟨2008, 7, 1⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben, .fortsetzungNachFristablauf] = some [] ∧
+    antwortRechtzeitig83 ⟨2008, 7, 1⟩ ⟨2026, 10, 3⟩ ⟨2026, 10, 3⟩ false = some .ja ∧
     schriftlicherWeg83 ⟨2008, 7, 1⟩ true true true = some true ∧
     beurkundungAn84 ⟨1993, 11, 1⟩ false = some [.ersuchendePartei] := by decide
 
@@ -325,11 +344,7 @@ set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn4_Bekanntmachung :
     ersatzweg85 ⟨2011, 5, 1⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧
     vorgangAngefuehrt85 ⟨2011, 5, 1⟩ true true true = some true ∧
-    schriftlichesVerlangen86 ⟨2007, 7, 1⟩ .brief = some true ∧
+    schriftlichesVerlangen86 ⟨2007, 7, 1⟩ .brief = some ⟨.besteht, .besteht, .besteht⟩ ∧
     bekanntmachungNachweis86a ⟨1993, 11, 1⟩ .ja = some .besteht := by decide
-
-set_option maxRecDepth 10000 in
-theorem no_fassungsbeginn5_Bekanntmachung :
-    antwortRechtzeitig83 ⟨2026, 3, 1⟩ .nachDauer ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = some .offen := by decide
 
 end AustrianLawLean.NO.Bekanntmachung

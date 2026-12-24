@@ -1,4 +1,7 @@
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.NotariatsaktAufnahme
+import AustrianLawLean.NO.NotariatsaktZeugen
+import AustrianLawLean.NO.NotariatsaktSprache
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -49,17 +52,18 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §66‘ (1 Treffer), ‚§68‘ (6
 ## Spannungen
 
 **Wortlautfragen:**
-* § 66 verweist auf die §§ 54 bis 65; die §§ 58 bis 65 enthalten auch Ablaufregeln (Belehrung, Reihenfolge). Welche Verstöße ‚Förmlichkeiten und Vorsichten‘ sind, ist Sache der Gerichte; das Modell nimmt die Verletzung als Wertung. § 52 ist nach RS0134012 gerade nicht erfasst.
+* § 66 verweist auf die §§ 54 bis 65; die §§ 58 bis 65 enthalten auch Ablaufregeln (Belehrung, Reihenfolge). Welche Verstöße ‚Förmlichkeiten und Vorsichten‘ sind, ist Sache der Gerichte. `verletzt54bis65` liest jedes in den §§ 54 bis 65 gerechnete Erfordernis als Förmlichkeit (Lesart); `urkundenkraft66` nimmt die Verletzung als Wertung. § 52 liegt außerhalb der genannten Paragraphen (RS0134012) und zählt nicht.
 * § 68 Abs 1 lit g sagt, Identitätszeugen ‚können‘ am Schluss oder nach der Anführung unterschreiben; die Nennung von Vertrauenspersonen und Dolmetschern in der Unterschrift knüpft an die Notwendigkeit der Zuziehung.
 
 ## Befunde
 
 * **Ein Verstoß gegen §§ 54 bis 65 oder ein fehlender Inhalt nach § 68 Abs 1** nimmt die Kraft einer öffentlichen Urkunde, ein Verstoß gegen § 68 Abs 2 oder die Angaben nach § 69b Abs 4 nicht (`no_kraft_beispiele`, `no_kraft_einig_mit_69b`).
+* **Vom Mangel zur Folge:** Aus den Angaben zum Akt folgt der Verlust, etwa wenn die Zeugen beim Vorlesen fehlen oder ein Dolmetscher fehlt (`no_akt_beispiele`).
 * **Zivilrechtliche Folge** nur dort, wo das Gesetz den Notariatsakt für das Geschäft verlangt (`no_form_beispiele`).
 
 ## Annahmen
 
-* Ob eine Förmlichkeit der §§ 54 bis 65 verletzt und ob ein Inhalt nach Abs 1 fehlt, ist Wertung beziehungsweise Eingabe. Die Funktionen gelten ab 1. Juli 2022 (älteste gelesene Fassung von § 68); davor `none`. Lit f hat erst seit 1. August 2024 die Vorlage nicht oder schwer vorlesbarer Beilagen.
+* `urkundenkraft66` nimmt die Verletzung der §§ 54 bis 65 und das Fehlen eines Inhalts nach Abs 1 als Wertung; `urkundenkraftAkt66` leitet beides aus den Angaben zum Akt ab (ab 1. 8. 2024, weil § 55 in der heutigen Fassung erst dann gerechnet wird). Die Funktionen gelten ab 1. Juli 2022 (älteste gelesene Fassung von § 68); davor `none`. Lit f hat erst seit 1. August 2024 die Vorlage nicht oder schwer vorlesbarer Beilagen.
 
 ## Nicht modelliert
 
@@ -126,26 +130,27 @@ def fehlend68 (stichtag : Datum) (i : Inhalt68) : Option (List Litera68) :=
 /-- Wie die Unterschrift einer Partei oder eines Zeugen zustande kommt. -/
 inductive Zeichnung where
   | unterschrift
-  /-- Handzeichen; `nameBeigesetztVon`: der Name ist von der vorgesehenen Person beigesetzt. -/
+  /-- Handzeichen; `nameBeigesetzt`: der Name ist von der vorgesehenen Person beigesetzt. -/
   | handzeichen (nameBeigesetzt : Bool)
   /-- Auch kein Handzeichen möglich: Hindernis angeführt und von den Aktszeugen bestätigt. -/
   | keinHandzeichen (hindernisAngefuehrt vonAktszeugenBestaetigt : Bool)
   | elektronischeSignatur
   deriving DecidableEq, Repr
 
-/-- **§ 68 Abs 1 lit g Satz 3 bis 6:** Ist die Zeichnung einer Person in Ordnung? Elektronisch errichtet: nur elektronische Signatur (Ausnahme § 69b Abs 4a, dort gerechnet); auf Papier: Unterschrift, bei Schreibunfähigkeit Handzeichen mit Namensbeisetzung, ohne Handzeichen
-    Anführung und Bestätigung.
+/-- **§ 68 Abs 1 lit g Satz 3 bis 6:** Ist die Zeichnung einer Person in Ordnung? Elektronisch errichtet: elektronische Signatur; nur im Fall des § 69b Abs 4a (`nach69bAbs4a`: eine physisch anwesende Partei unterschreibt auf dem Ausdruck oder Papier händisch)
+    zählt auch die händische Zeichnung. Auf Papier: Unterschrift, bei Schreibunfähigkeit Handzeichen mit Namensbeisetzung, ohne Handzeichen Anführung und Bestätigung.
     * @key p68/abs1/litg/satz3
     * @key p68/abs1/litg/satz4
     * @key p68/abs1/litg/satz5
     * @key p68/abs1/litg/satz6 -/
-def zeichnungGehoerig68 (stichtag : Datum) (elektronischerAkt : Bool) (z : Zeichnung) : Option Bool :=
+def zeichnungGehoerig68 (stichtag : Datum) (elektronischerAkt nach69bAbs4a : Bool) (z : Zeichnung) : Option Bool :=
   abFassung ⟨2022, 7, 1⟩ stichtag
-    (match z with
+    (let haendischZulaessig := !elektronischerAkt || nach69bAbs4a
+     match z with
      | .elektronischeSignatur => elektronischerAkt
-     | .unterschrift => !elektronischerAkt
-     | .handzeichen n => !elektronischerAkt && n
-     | .keinHandzeichen a b => !elektronischerAkt && a && b)
+     | .unterschrift => haendischZulaessig
+     | .handzeichen n => haendischZulaessig && n
+     | .keinHandzeichen a b => haendischZulaessig && a && b)
 
 /-- Wer außer den Parteien unterschreiben muss. -/
 inductive Mitwirkende where
@@ -246,7 +251,161 @@ def formgueltig66 (notariatsaktGesetzlichVerlangt : Bool) : Urkundenkraft → Au
   | .offen => if notariatsaktGesetzlichVerlangt then .offen else .nichtGeregelt
   | .dadurchNichtBeruehrt => .nichtGeregelt
 
+/-! ## Vom Mangel zum Verlust: der ganze Akt -/
+
+open AustrianLawLean.NO.NotariatsaktAufnahme (Nachweis55 identitaetBestaetigt55 Bekraeftigung54 bekraeftigungGehoerig54)
+open AustrianLawLean.NO.NotariatsaktZeugen (Ausschluss58 Erfordernis Lage erfordernisse zeugenRechtzeitig58)
+open AustrianLawLean.NO.NotariatsaktSprache
+
+/-- Die Bestandteile nach § 68 Abs 1 lit a bis f; Unterschriften und Fertigung (lit g, h) werden gerechnet. -/
+structure Text68 where
+  ortUndDatum : Bool
+  notarAngaben : Bool
+  personenNamen : Bool
+  geschaeftsinhalt : Bool
+  vorlesungOderErsatz : Bool
+  beilagenVorgelegtOderNichtNoetig : Bool
+  genehmigung : Bool
+  deriving DecidableEq, Repr
+
+/-- Die Angaben zu einem Akt, aus denen die Verstöße gegen die §§ 54 bis 65 und 68 folgen. -/
+structure Akt66 where
+  elektronisch : Bool
+  /-- § 54: die Bekräftigung einer Privaturkunde, wenn der Akt eine ist. -/
+  bekraeftigung54 : Option Bekraeftigung54
+  /-- § 55: je Partei der Identitätsnachweis. -/
+  nachweise55 : List Nachweis55
+  /-- § 57: die mitwirkenden Zeugen; der zweite Wert sagt, ob der Fall des § 65 vorliegt (dann muss der Zeuge die Sprache nicht verstehen). -/
+  zeugen57 : List (AustrianLawLean.NO.Beurkundung.Zeuge × Bool)
+  zeugenNotwendig : Bool
+  gegenwaertigBeimVorlesen : Bool
+  gegenwaertigBeimUnterschreiben : Bool
+  ausschluss58 : Option Ausschluss58
+  /-- §§ 59 bis 61: die Lagen der Parteien und was davon erfüllt wurde. -/
+  lagen : List Lage
+  erfuellt59 : List Erfordernis
+  /-- § 62: bei einem Akt in einer fremden Sprache Verlangen, Qualifikation und Anführung. -/
+  fremdsprache62 : Option (Bool × Qualifikation × Bool)
+  parteiKundig63 : Wertung
+  verzicht63 : Verzicht63
+  /-- Der beigezogene Dolmetscher: allgemein beeidet und zertifiziert, und seine Zeugeneigenschaften. -/
+  dolmetscher63 : Option (Bool × AustrianLawLean.NO.Beurkundung.Zeuge)
+  ohneDolmetscherAngefuehrt63 : Bool
+  uebersetzungVerlangt64 : Bool
+  erledigt64 : List Schritt64
+  lage65 : Zeugenlage65
+  dolmetscherFuerZeugen65Beigezogen : Bool
+  verstaendlich65 : Bool
+  verstaendlichAngefuehrt65 : Bool
+  text68 : Text68
+  /-- Je Unterfertigendem die Zeichnung und, ob er als anwesende Partei nach § 69b Abs 4a händisch unterschreibt. -/
+  zeichnungen : List (Zeichnung × Bool)
+  alleParteienUnterschrieben : Bool
+  notwendigeMitwirkende : List Mitwirkende
+  unterschriebeneMitwirkende : List Mitwirkende
+  notar : Notarfertigung
+  angaben682 : Angaben682
+  deriving DecidableEq, Repr
+
+/-- **§ 66:** Wurde gegen die in den §§ 54 bis 65 gebotenen Förmlichkeiten und Vorsichten verstoßen? Jeder Paragraph wird mit seiner eigenen Rechnung geprüft. §§ 52, 53 und alles außerhalb dieser Paragraphen zählen nicht. -/
+def verletzt54bis65 (s : Datum) (a : Akt66) : Wertung :=
+  let noetig := (dolmetscherNoetig63 s a.parteiKundig63 a.verzicht63).getD .offen
+  let v54 := Wertung.ofBool (a.bekraeftigung54.any (fun b => bekraeftigungGehoerig54 s b == some false))
+  let v55 := a.nachweise55.foldl (fun w n => Wertung.oder w (Wertung.nicht ((identitaetBestaetigt55 s n).getD .offen))) Wertung.nein
+  let v57 := Wertung.ofBool (a.zeugen57.any (fun z => !AustrianLawLean.NO.Beurkundung.geeignet { z.1 with verstehtSprache := z.1.verstehtSprache || z.2 }))
+  let v58 := Wertung.ofBool (zeugenRechtzeitig58 s a.zeugenNotwendig a.gegenwaertigBeimVorlesen a.gegenwaertigBeimUnterschreiben (!a.lagen.isEmpty)
+    (a.dolmetscher63.isNone && a.parteiKundig63 != .ja) a.ausschluss58 == some .ausgeschlossen)
+  let v59 := Wertung.ofBool (((erfordernisse s a.elektronisch a.lagen).getD []).any (fun e => !a.erfuellt59.contains e))
+  let v62 := Wertung.ofBool (a.fremdsprache62.any (fun f => fremdspracheZulaessig62 s f.1 f.2.1 f.2.2 == some .ausgeschlossen))
+  let v63 := match a.dolmetscher63 with
+    | none => Wertung.oder noetig (Wertung.ofBool (a.parteiKundig63 == .nein && (dolmetscherEntbehrlich63 s a.verzicht63 == some true) && !a.ohneDolmetscherAngefuehrt63))
+    | some d => Wertung.und noetig (Wertung.ofBool (dolmetscherTauglich63 s d.1 d.2 != some true))
+  let v64 := match a.dolmetscher63 with
+    | none => Wertung.nein
+    | some _ => Wertung.und noetig (Wertung.ofBool (((schritte64 s true a.uebersetzungVerlangt64).getD []).any (fun x => !a.erledigt64.contains x)))
+  let v65 := Wertung.ofBool ((dolmetscherFuerZeugen65 s a.lage65 == some .noetig && !a.dolmetscherFuerZeugen65Beigezogen) ||
+    (a.lage65.zeugenNotwendig && a.lage65.sprachunkundigerZeugeGewuenscht && verstaendlichmachung65 s a.verstaendlich65 a.verstaendlichAngefuehrt65 != some true))
+  [v54, v55, v57, v58, v59, v62, v63, v64, v65].foldl Wertung.oder .nein
+
+/-- **§§ 66, 68:** Verliert dieser Akt die Kraft einer öffentlichen Urkunde? Aus den Angaben werden die Verstöße gegen §§ 54 bis 65 (`verletzt54bis65`), die fehlenden Bestandteile nach § 68 Abs 1 (`fehlend68`) und die Verstöße gegen Abs 2
+    (`angabenVollstaendig682`) abgeleitet und in `urkundenkraft66` zusammengeführt. -/
+def urkundenkraftAkt66 (s : Datum) (a : Akt66) : Option Urkundenkraft :=
+  let g := a.zeichnungen.all (fun z => zeichnungGehoerig68 s a.elektronisch z.2 z.1 == some true) &&
+    unterschriftenVollstaendig68 s a.alleParteienUnterschrieben a.notwendigeMitwirkende a.unterschriebeneMitwirkende == some true
+  let h := notarfertigung68 s a.notar == some true && a.notar.elektronisch == a.elektronisch
+  let t := a.text68
+  let inhalt : Inhalt68 := ⟨t.ortUndDatum, t.notarAngaben, t.personenNamen, t.geschaeftsinhalt, t.vorlesungOderErsatz, t.beilagenVorgelegtOderNichtNoetig, t.genehmigung, g, h⟩
+  (abFassung ⟨2024, 8, 1⟩ s ⟨verletzt54bis65 s a, Wertung.ofBool (fehlend68 s inhalt != some []), angabenVollstaendig682 s a.angaben682 != some true⟩).bind
+    (urkundenkraft66 s)
+
 /-! ## Beispiele -/
+
+def musterZeuge68 : AustrianLawLean.NO.Beurkundung.Zeuge := ⟨40, true, true, true, false, false⟩
+
+def musterAkt66 : Akt66 where
+  elektronisch := false
+  bekraeftigung54 := none
+  nachweise55 := [.lichtbildausweis]
+  zeugen57 := []
+  zeugenNotwendig := false
+  gegenwaertigBeimVorlesen := true
+  gegenwaertigBeimUnterschreiben := true
+  ausschluss58 := none
+  lagen := []
+  erfuellt59 := []
+  fremdsprache62 := none
+  parteiKundig63 := .ja
+  verzicht63 := ⟨false, false, keineQualifikation⟩
+  dolmetscher63 := none
+  ohneDolmetscherAngefuehrt63 := false
+  uebersetzungVerlangt64 := false
+  erledigt64 := []
+  lage65 := ⟨false, false, keineQualifikation, false⟩
+  dolmetscherFuerZeugen65Beigezogen := false
+  verstaendlich65 := false
+  verstaendlichAngefuehrt65 := false
+  text68 := ⟨true, true, true, true, true, true, true⟩
+  zeichnungen := [(.unterschrift, false)]
+  alleParteienUnterschrieben := true
+  notwendigeMitwirkende := []
+  unterschriebeneMitwirkende := []
+  notar := ⟨false, true, true, false, false, false⟩
+  angaben682 := ⟨true, true, false, false, false, false⟩
+
+set_option maxRecDepth 10000 in
+theorem no_akt_beispiele :
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ musterAkt66 = some .dadurchNichtBeruehrt ∧ urkundenkraftAkt66 ⟨2024, 7, 31⟩ musterAkt66 = none ∧ urkundenkraftAkt66 ⟨2024, 8, 1⟩ musterAkt66 = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with nachweise55 := [.zeugen []] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugenNotwendig := true, gegenwaertigBeimVorlesen := false } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugenNotwendig := true, gegenwaertigBeimVorlesen := false, ausschluss58 := some ⟨true, true, true, true, true⟩ } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugen57 := [({ musterZeuge68 with alter := 17 }, false)] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugen57 := [({ musterZeuge68 with verstehtSprache := false }, false)] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeugen57 := [({ musterZeuge68 with verstehtSprache := false }, true)] } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with lagen := [.gehoerlos true] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with lagen := [.gehoerlos true], erfuellt59 := [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren, .selbstLesenUndBestaetigenVorUnterschrift] } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with fremdsprache62 := some (false, gerichtsdolmetsch, true) } = some .verloren := by decide
+
+set_option maxRecDepth 10000 in
+theorem no_akt_dolmetscher :
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .nein } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .offen } = some .offen ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .nein, dolmetscher63 := some (true, musterZeuge68), erledigt64 := [.willenDurchDolmetschErforschen, .aktInLandesspracheAbfassen, .aufsatzUebersetzenLassen] } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .nein, dolmetscher63 := some (true, musterZeuge68), erledigt64 := [.willenDurchDolmetschErforschen] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .nein, dolmetscher63 := some (false, musterZeuge68), erledigt64 := [.willenDurchDolmetschErforschen, .aktInLandesspracheAbfassen, .aufsatzUebersetzenLassen] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .nein, verzicht63 := musterVerzicht63, ohneDolmetscherAngefuehrt63 := true } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with parteiKundig63 := .nein, verzicht63 := musterVerzicht63 } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with lage65 := ⟨true, true, keineQualifikation, false⟩, verstaendlich65 := true, verstaendlichAngefuehrt65 := true } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with lage65 := ⟨true, true, keineQualifikation, false⟩, dolmetscherFuerZeugen65Beigezogen := true, verstaendlich65 := true, verstaendlichAngefuehrt65 := true } = some .dadurchNichtBeruehrt ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with bekraeftigung54 := some ⟨true, false, false, true, true, true⟩ } = some .verloren := by decide
+
+set_option maxRecDepth 10000 in
+theorem no_akt_paragraph68 :
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with text68 := { musterAkt66.text68 with ortUndDatum := false } } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with zeichnungen := [(.elektronischeSignatur, false)] } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with alleParteienUnterschrieben := false } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with notar := ⟨false, true, false, false, false, false⟩ } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with notar := ⟨true, true, false, true, false, false⟩ } = some .verloren ∧
+    urkundenkraftAkt66 ⟨2026, 12, 24⟩ { musterAkt66 with angaben682 := ⟨false, false, false, false, false, false⟩ } = some .dadurchNichtBeruehrt := by decide
 
 def vollstaendig68 : Inhalt68 := ⟨true, true, true, true, true, true, true, true, true⟩
 
@@ -260,11 +419,13 @@ theorem no_inhalt_beispiele :
     fehlend68 ⟨2022, 6, 30⟩ vollstaendig68 = none ∧ fehlend68 ⟨2022, 7, 1⟩ vollstaendig68 = some [] := by decide
 
 theorem no_unterschriften_beispiele :
-    zeichnungGehoerig68 ⟨2026, 12, 24⟩ false .unterschrift = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ true .unterschrift = some false ∧
-    zeichnungGehoerig68 ⟨2026, 12, 24⟩ true .elektronischeSignatur = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false .elektronischeSignatur = some false ∧
-    zeichnungGehoerig68 ⟨2026, 12, 24⟩ false (.handzeichen true) = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false (.handzeichen false) = some false ∧
-    zeichnungGehoerig68 ⟨2026, 12, 24⟩ false (.keinHandzeichen true true) = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false (.keinHandzeichen true false) = some false ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false (.keinHandzeichen false true) = some false ∧
-    zeichnungGehoerig68 ⟨2022, 6, 30⟩ false .unterschrift = none ∧ zeichnungGehoerig68 ⟨2022, 7, 1⟩ false .unterschrift = some true ∧
+    zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false .unterschrift = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ true false .unterschrift = some false ∧
+    zeichnungGehoerig68 ⟨2026, 12, 24⟩ true true .unterschrift = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ true true (.handzeichen true) = some true ∧
+    zeichnungGehoerig68 ⟨2026, 12, 24⟩ true true (.keinHandzeichen true true) = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ true false (.handzeichen true) = some false ∧
+    zeichnungGehoerig68 ⟨2026, 12, 24⟩ true false .elektronischeSignatur = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false .elektronischeSignatur = some false ∧
+    zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false (.handzeichen true) = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false (.handzeichen false) = some false ∧
+    zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false (.keinHandzeichen true true) = some true ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false (.keinHandzeichen true false) = some false ∧ zeichnungGehoerig68 ⟨2026, 12, 24⟩ false false (.keinHandzeichen false true) = some false ∧
+    zeichnungGehoerig68 ⟨2022, 6, 30⟩ false false .unterschrift = none ∧ zeichnungGehoerig68 ⟨2022, 7, 1⟩ false false .unterschrift = some true ∧
     unterschriftenVollstaendig68 ⟨2026, 12, 24⟩ true [.zeugen] [.zeugen] = some true ∧ unterschriftenVollstaendig68 ⟨2026, 12, 24⟩ true [.zeugen, .dolmetsch] [.zeugen] = some false ∧
     unterschriftenVollstaendig68 ⟨2026, 12, 24⟩ false [] [] = some false ∧ unterschriftenVollstaendig68 ⟨2026, 12, 24⟩ true [.vertrauensperson] [.vertrauensperson] = some true ∧
     unterschriftenVollstaendig68 ⟨2022, 6, 30⟩ true [] [] = none ∧

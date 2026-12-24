@@ -108,6 +108,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §76‘ (5 Treffer, alle gelesen),
 
 **Wortlautfragen:**
 * § 76 Abs 2: Beweiskraft ‚dann‘, wenn die Vorschriften der §§ 77 bis 90 beobachtet sind. Das Modell liest die Beachtung als notwendige Voraussetzung.
+* § 82 Abs 3: Für das gesonderte Vermerkblatt gilt Abs 2 Satz 1 nicht. Wie es sich zum Unterschriftenregister nach Abs 2 Satz 4 verhält, sagt der Text nicht; gelesen wird, dass dann auf dem Blatt unterschrieben wird (`unterschriftenort82`).
 * § 77 Abs 3 Z 5 Satz 2 spricht von den ‚unter den Z 2 und 5 genannten Angaben‘, die bei einer fotomechanischen Kopie entfallen können; Z 4 (zerrissen oder bedenklich) bleibt.
 
 ## Befunde
@@ -115,13 +116,28 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §76‘ (5 Treffer, alle gelesen),
 * **Kopie unter Aufsicht** genügt bei mechanisch hergestellten Kopien (`no_vidimierung_beispiele`).
 * **Identität des Vorweisenden** bei der Vorweisungsbestätigung nur auf Verlangen; sonst haftet der Notar dafür nicht (`no_vorweisung_beispiele`).
 * **Lebenszeugnis** nur bei bekannter oder nach § 55 bestätigter Person (`no_lebenszeugnis_beispiele`).
+* **Register:** Unterschriftsbeglaubigung, Vorweisung und Lebenszeugnis kommen in das Beurkundungsregister und nicht in das Geschäftsregister; wer nicht schreiben kann, setzt ein Handzeichen (`no_register_unterschriften`).
 
 ## Annahmen
 
-* Ob die Urkunde eindeutig lesbar ist und die Vorschriften beachtet sind, ist Wertung. Die Funktionen gelten ab den Fassungen: § 76 ab 1. 7. 2007, § 77, § 80 und § 81 ab 1. 7. 2008, § 78 ab 1. 7. 2022, § 82 ab 1. 1. 2025; davor `none`. § 81 Abs 1 und die Identitätsfeststellung nach § 80 Abs 2 rechnen mit § 55 in seiner heutigen Fassung und antworten daher erst ab 1. 8. 2024.
+* Ob die Urkunde eindeutig lesbar ist und die Vorschriften beachtet sind, ist Wertung. Die Funktionen gelten ab den Fassungen: § 76 ab 1. 7. 2007, § 77, § 80 und § 81 ab 1. 7. 2008 (§ 77 Abs 4 wie § 78 Abs 4 ab 1. 7. 2022), § 78 ab 1. 7. 2022, § 82 ab 1. 1. 2025; davor `none`. § 81 Abs 1 und die Identitätsfeststellung nach § 80 Abs 2 rechnen mit § 55 in seiner heutigen Fassung und antworten daher erst ab 1. 8. 2024.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p76/abs1/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert p76/abs1/lita: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litb: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litc: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litd: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/lite: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litf: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litg: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/lith: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/liti: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litj: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litk: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p76/abs1/litl: Aufzählung der Gegenstände; die Regeln stehen in den jeweiligen Paragraphen.
+* @nicht-modelliert p82/abs4/satz4: Ersichtlichmachen im Register, ohne eigene Rechtsfolge.
 * @nicht-modelliert p76/abs2/satz2: Zweiter Teil des Verweissatzes (‚77-90 gegebenen Vorschriften …‘); die Bedingung ist mit Satz 1 in `beweiskraft76` gerechnet.
 * @nicht-modelliert p77/abs3/z5/satz1: Die Angabe bei Änderungen ist in `klauselAngaben77` Z 5 erfasst; kein gesonderter Satz.
 * @nicht-modelliert p82/abs1/satz2: Einleitung der Rubrikenliste des Registers.
@@ -145,7 +161,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §76‘ (5 Treffer, alle gelesen),
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 76 bis 78, 80 bis 82 NO (Arten der Beurkundung, Vidimierung, Übersetzung, Vorweisung, Lebenszeugnis, Beurkundungsregister), OGH RS0040488 | `no_zweck_beispiele`, `no_vidimierung_beispiele`, `no_uebersetzung_beglaubigt`, `no_vorweisung_beispiele`, `no_lebenszeugnis_beispiele`, `no_register_unterschriften`
+-- Modultabelle: §§ 76 bis 78, 80 bis 82 NO (Arten der Beurkundung, Vidimierung, Übersetzung, Vorweisung, Lebenszeugnis, Beurkundungsregister), OGH RS0040488 | `no_beweiskraft_beispiele`, `no_vidimierung_beispiele`, `no_uebersetzung_beglaubigt`, `no_vorweisung_beispiele`, `no_lebenszeugnis_beispiele`, `no_register_unterschriften`
 
 namespace AustrianLawLean.NO.Beglaubigungen
 
@@ -164,39 +180,6 @@ inductive Zweck76 where
   | bekanntmachungUndZustellung | beratungenUndBeschluesse | protesteWechselUndPapiere | andereTatsaechlicheVorgaenge
   | eintragungenRegister | tatsachenAusUrkunden | sonstigeTatsachenBesondereVorschrift
   deriving DecidableEq, Repr
-
-/-- Die maßgebende Vorschrift. -/
-inductive Regelung76 where
-  | p77 | p78 | p79 | p80 | p81 | p83 | p87
-  /-- Im III. Abschnitt an anderer Stelle (§§ 88 ff, nächstes Paket). -/
-  | spaeter
-  deriving DecidableEq, Repr
-
-/-- **§ 76 Abs 1:** Nach welcher Vorschrift richtet sich die Beurkundung? `none` vor dem 1. Juli 2007.
-    * @key p76/abs1/satz1
-    * @key p76/abs1/lita
-    * @key p76/abs1/litb
-    * @key p76/abs1/litc
-    * @key p76/abs1/litd
-    * @key p76/abs1/lite
-    * @key p76/abs1/litf
-    * @key p76/abs1/litg
-    * @key p76/abs1/lith
-    * @key p76/abs1/liti
-    * @key p76/abs1/litj
-    * @key p76/abs1/litk
-    * @key p76/abs1/litl -/
-def regelung76 (stichtag : Datum) (z : Zweck76) : Option Regelung76 :=
-  abFassung ⟨2007, 7, 1⟩ stichtag
-    (match z with
-     | .abschriftUebereinstimmung => .p77
-     | .uebersetzungRichtigkeit => .p78
-     | .echtheitUnterschrift => .p79
-     | .zeitpunktVorweisung => .p80
-     | .lebenPerson => .p81
-     | .bekanntmachungUndZustellung => .p83
-     | .beratungenUndBeschluesse => .p87
-     | .protesteWechselUndPapiere | .andereTatsaechlicheVorgaenge | .eintragungenRegister | .tatsachenAusUrkunden | .sonstigeTatsachenBesondereVorschrift => .spaeter)
 
 /-- **§ 76 Abs 2:** Hat die Beurkundung die Beweiskraft öffentlicher Urkunden? Nur, wenn die Vorschriften der §§ 77 bis 90 bei Aufnahme und Erteilung beobachtet wurden.
     * @key p76/abs2/satz1 -/
@@ -245,8 +228,12 @@ structure Klausel77 where
   geaendertOderZusaetze : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 77 Abs 2 bis 3:** Welche Angaben gehören in die Beglaubigungsklausel?
-    * @key p77/abs2
+/-- **§ 77 Abs 2:** Hat der Notar die Abschrift sorgfältig mit der Urkunde verglichen und die Übereinstimmung beglaubigt (auf Papier) bzw. den Vermerk beigefügt (elektronisch)?
+    * @key p77/abs2 -/
+def vergleichGehoerig77 (stichtag : Datum) (verglichen beglaubigtOderVermerkBeigefuegt : Bool) : Option Bool :=
+  abFassung ⟨2008, 7, 1⟩ stichtag (verglichen && beglaubigtOderVermerkBeigefuegt)
+
+/-- **§ 77 Abs 3:** Welche Angaben gehören in die Beglaubigungsklausel?
     * @key p77/abs3/satz1
     * @key p77/abs3/z1
     * @key p77/abs3/z2
@@ -276,19 +263,15 @@ def uebersetzungBeurkunden78 (stichtag : Datum) (q : Qualifikation) (selbstGemac
 def landessprachen78 (stichtag : Datum) (inBeidenSprachenBefugt selbstGemachtOderGeprueft : Bool) : Option Ausgang :=
   abFassung ⟨2022, 7, 1⟩ stichtag (if inBeidenSprachenBefugt && selbstGemachtOderGeprueft then .besteht else .nichtGeregelt)
 
-/-- Die Ausfertigung der Beurkundung (§ 78 Abs 3). -/
-inductive Verbindung78 where
-  | fadenUndSiegel
-  | abbildOderUrkundeAlsBeilage
-  deriving DecidableEq, Repr
-
-/-- **§ 78 Abs 3:** Die Beurkundung steht auf der Übersetzung; auf Papier mit Faden und Amtssiegel mit der übersetzten Urkunde verbunden, elektronisch mit Abbild oder Urkunde als Beilage und elektronischer Beurkundungssignatur.
+/-- **§ 78 Abs 3:** Ist die Beurkundung richtig ausgefertigt? Sie steht in Urschrift auf der Übersetzung; auf Papier ist diese mit Faden und Amtssiegel mit der übersetzten Urkunde verbunden, elektronisch ist Abbild oder Urkunde beigefügt und beides
+    mit der elektronischen Beurkundungssignatur unterfertigt.
     * @key p78/abs3/satz1
     * @key p78/abs3/satz2
     * @key p78/abs3/satz3
     * @key p78/abs3/satz4 -/
-def verbindung78 (stichtag : Datum) (elektronisch : Bool) : Option Verbindung78 :=
-  abFassung ⟨2022, 7, 1⟩ stichtag (if elektronisch then .abbildOderUrkundeAlsBeilage else .fadenUndSiegel)
+def verbindungGehoerig78 (stichtag : Datum) (elektronisch aufDerUebersetzung mitFadenUndSiegelVerbunden abbildOderUrkundeBeigefuegt elektronischUnterfertigt : Bool) : Option Bool :=
+  abFassung ⟨2022, 7, 1⟩ stichtag
+    (aufDerUebersetzung && (if elektronisch then abbildOderUrkundeBeigefuegt && elektronischUnterfertigt else mitFadenUndSiegelVerbunden))
 
 /-! ## § 80: Zeitpunkt der Vorweisung -/
 
@@ -350,11 +333,20 @@ def zeugnisVollstaendig81 (stichtag : Datum) (z : Zeugnis81) (urschriftPapierOde
 
 /-! ## § 82: Beurkundungsregister -/
 
-/-- **§ 82 Abs 1 Satz 1 und Abs 5:** Gehört die Beurkundung in das Beurkundungsregister? Die der §§ 79 bis 81; sie kommt nicht in das Geschäftsregister.
+/-- In welches Register die Beurkundung kommt. -/
+structure Register82 where
+  beurkundungsregister : Ausgang
+  geschaeftsregister : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 82 Abs 1 Satz 1 und Abs 5:** Die Beurkundungen der §§ 79 bis 81 (Unterschrift, Vorweisung, Leben) kommen in das Beurkundungsregister; in das Geschäftsregister werden sie nicht eingetragen. Für andere Beurkundungen sagen die Sätze nichts.
     * @key p82/abs1/satz1
     * @key p82/abs5 -/
-def inBeurkundungsregister82 (stichtag : Datum) (r : Regelung76) : Option Ausgang :=
-  abFassung ⟨2025, 1, 1⟩ stichtag (match r with | .p79 | .p80 | .p81 => .besteht | _ => .nichtGeregelt)
+def inBeurkundungsregister82 (stichtag : Datum) (z : Zweck76) : Option Register82 :=
+  abFassung ⟨2025, 1, 1⟩ stichtag
+    (match z with
+     | .echtheitUnterschrift | .zeitpunktVorweisung | .lebenPerson => ⟨.besteht, .ausgeschlossen⟩
+     | _ => ⟨.nichtGeregelt, .nichtGeregelt⟩)
 
 /-- Wer unter die Eintragung schreibt. -/
 inductive Zeichner82 where
@@ -362,24 +354,41 @@ inductive Zeichner82 where
   | zeuge (kannSchreiben : Bool)
   deriving DecidableEq, Repr
 
-/-- **§ 82 Abs 2 Satz 2 und 3:** Was ist bei Schreibunfähigkeit nötig? Partei: Handzeichen, zwei Zeugen, deren einer den Namen beisetzt; Zeuge: Handzeichen, vom zweiten Zeugen bestätigt. Liefert die Zahl der zuzuziehenden Zeugen.
+/-- Wie jemand die Eintragung unterfertigt. -/
+inductive Unterfertigung82 where
+  | unterschreibtSelbst
+  /-- Die Partei setzt ihr Handzeichen bei; zwei Zeugen sind zuzuziehen, einer setzt den Namen bei. -/
+  | handzeichenMitZweiZeugen
+  /-- Das Handzeichen des Zeugen wird durch den zweiten Zeugen bestätigt. -/
+  | handzeichenVomZweitenZeugenBestaetigt
+  deriving DecidableEq, Repr
+
+/-- **§ 82 Abs 2 Satz 2 und 3:** Was ist bei Schreibunfähigkeit nötig?
     * @key p82/abs2/satz2
     * @key p82/abs2/satz3 -/
-def zusatzZeugen82 (stichtag : Datum) (z : Zeichner82) : Option Nat :=
-  abFassung ⟨2025, 1, 1⟩ stichtag (match z with | .partei false => 2 | .zeuge false => 1 | _ => 0)
+def unterfertigung82 (stichtag : Datum) (z : Zeichner82) : Option Unterfertigung82 :=
+  abFassung ⟨2025, 1, 1⟩ stichtag
+    (match z with
+     | .partei false => .handzeichenMitZweiZeugen
+     | .zeuge false => .handzeichenVomZweitenZeugenBestaetigt
+     | .partei true | .zeuge true => .unterschreibtSelbst)
 
-/-- Wie die Eintragung unterschrieben wird. -/
+/-- Wo die Eintragung unterschrieben wird. -/
 inductive Unterschriftenort82 where
   | register
   /-- Gesondertes Unterschriftenregister bei automationsunterstützter Führung. -/
   | unterschriftenregister
+  /-- Das gesonderte Blatt, auf dem die Beurkundung vermerkt ist (Abs 3). -/
+  | aufDemVermerkblatt
   deriving DecidableEq, Repr
 
-/-- **§ 82 Abs 2 Satz 1 und 4:** Wo die Beteiligten und Zeugen unterschreiben.
+/-- **§ 82 Abs 2 Satz 1 und 4, Abs 3 Satz 2:** Wo die Beteiligten und Zeugen unterschreiben. Beim Vermerk auf gesondertem Blatt gilt Abs 2 Satz 1 nicht.
     * @key p82/abs2/satz1
-    * @key p82/abs2/satz4 -/
-def unterschriftenort82 (stichtag : Datum) (automationsunterstuetzt : Bool) : Option Unterschriftenort82 :=
-  abFassung ⟨2025, 1, 1⟩ stichtag (if automationsunterstuetzt then .unterschriftenregister else .register)
+    * @key p82/abs2/satz4
+    * @key p82/abs3/satz2 -/
+def unterschriftenort82 (stichtag : Datum) (gesondertesBlatt automationsunterstuetzt : Bool) : Option Unterschriftenort82 :=
+  abFassung ⟨2025, 1, 1⟩ stichtag
+    (if gesondertesBlatt then .aufDemVermerkblatt else if automationsunterstuetzt then .unterschriftenregister else .register)
 
 /-- Wer das gesonderte Vermerkblatt unterfertigt. -/
 inductive Vermerkblatt82 where
@@ -389,25 +398,18 @@ inductive Vermerkblatt82 where
 
 /-- **§ 82 Abs 3:** Vermerk auf gesondertem Blatt: Unterschrift der Beteiligten und Zeugen; bei elektronischer Signatur mit Speicherung im Urkundenarchiv nur der Notar.
     * @key p82/abs3/satz1
-    * @key p82/abs3/satz2
     * @key p82/abs3/satz3 -/
 def vermerkblatt82 (stichtag : Datum) (elektronischeSignaturBeglaubigt imArchivGespeichert : Bool) : Option Vermerkblatt82 :=
   abFassung ⟨2025, 1, 1⟩ stichtag (if elektronischeSignaturBeglaubigt && imArchivGespeichert then .nurNotar else .beteiligteUndZeugen)
 
 /-- **§ 82 Abs 4 Satz 1 und 4:** Ersetzt die schriftliche Anerkennungserklärung die Unterschrift der Partei? Ja, wenn die Echtheit auf ihrer Grundlage nach § 79 Abs 2 oder 2a beglaubigt wird.
-    * @key p82/abs4/satz1
-    * @key p82/abs4/satz4 -/
+    * @key p82/abs4/satz1 -/
 def anerkennungErsetzt82 (stichtag : Datum) (beglaubigtAufGrundAnerkennung : Bool) : Option Ausgang :=
   abFassung ⟨2025, 1, 1⟩ stichtag (if beglaubigtAufGrundAnerkennung then .besteht else .nichtGeregelt)
 
 /-! ## Beispiele -/
 
-theorem no_zweck_beispiele :
-    regelung76 ⟨2026, 12, 24⟩ .abschriftUebereinstimmung = some .p77 ∧ regelung76 ⟨2026, 12, 24⟩ .uebersetzungRichtigkeit = some .p78 ∧ regelung76 ⟨2026, 12, 24⟩ .echtheitUnterschrift = some .p79 ∧
-    regelung76 ⟨2026, 12, 24⟩ .zeitpunktVorweisung = some .p80 ∧ regelung76 ⟨2026, 12, 24⟩ .lebenPerson = some .p81 ∧ regelung76 ⟨2026, 12, 24⟩ .bekanntmachungUndZustellung = some .p83 ∧
-    regelung76 ⟨2026, 12, 24⟩ .beratungenUndBeschluesse = some .p87 ∧ regelung76 ⟨2026, 12, 24⟩ .protesteWechselUndPapiere = some .spaeter ∧ regelung76 ⟨2026, 12, 24⟩ .andereTatsaechlicheVorgaenge = some .spaeter ∧
-    regelung76 ⟨2026, 12, 24⟩ .eintragungenRegister = some .spaeter ∧ regelung76 ⟨2026, 12, 24⟩ .tatsachenAusUrkunden = some .spaeter ∧ regelung76 ⟨2026, 12, 24⟩ .sonstigeTatsachenBesondereVorschrift = some .spaeter ∧
-    regelung76 ⟨2007, 6, 30⟩ .lebenPerson = none ∧ regelung76 ⟨2007, 7, 1⟩ .lebenPerson = some .p81 ∧
+theorem no_beweiskraft_beispiele :
     beweiskraft76 ⟨2026, 12, 24⟩ .ja = some .besteht ∧ beweiskraft76 ⟨2026, 12, 24⟩ .nein = some .ausgeschlossen ∧ beweiskraft76 ⟨2026, 12, 24⟩ .offen = some .offen ∧ beweiskraft76 ⟨2007, 6, 30⟩ .ja = none := by decide
 
 theorem no_vidimierung_beispiele :
@@ -417,13 +419,16 @@ theorem no_vidimierung_beispiele :
     auslassungenKenntlich77 ⟨2026, 12, 24⟩ true false = some true ∧ auslassungenKenntlich77 ⟨2026, 12, 24⟩ false false = some false ∧ auslassungenKenntlich77 ⟨2026, 12, 24⟩ false true = some true ∧ auslassungenKenntlich77 ⟨2008, 6, 30⟩ true true = none ∧
     klauselAngaben77 ⟨2026, 12, 24⟩ ⟨false, false, false, false⟩ = some [.z1, .z2, .z3] ∧ klauselAngaben77 ⟨2026, 12, 24⟩ ⟨true, true, false, true⟩ = some [.z1, .z3] ∧
     klauselAngaben77 ⟨2026, 12, 24⟩ ⟨true, false, false, true⟩ = some [.z1, .z2, .z3, .z5] ∧ klauselAngaben77 ⟨2026, 12, 24⟩ ⟨false, true, true, true⟩ = some [.z1, .z2, .z3, .z4, .z5] ∧
-    klauselAngaben77 ⟨2008, 6, 30⟩ ⟨false, false, false, false⟩ = none ∧ geschaeftsregisterNoetig77 ⟨2026, 12, 24⟩ = some .ausgeschlossen ∧ geschaeftsregisterNoetig77 ⟨2022, 6, 30⟩ = none := by decide
+    klauselAngaben77 ⟨2008, 6, 30⟩ ⟨false, false, false, false⟩ = none ∧
+    vergleichGehoerig77 ⟨2026, 12, 24⟩ true true = some true ∧ vergleichGehoerig77 ⟨2026, 12, 24⟩ false true = some false ∧ vergleichGehoerig77 ⟨2026, 12, 24⟩ true false = some false ∧ vergleichGehoerig77 ⟨2008, 6, 30⟩ true true = none ∧ geschaeftsregisterNoetig77 ⟨2026, 12, 24⟩ = some .ausgeschlossen ∧ geschaeftsregisterNoetig77 ⟨2022, 6, 30⟩ = none := by decide
 
 theorem no_uebersetzung_beglaubigt :
     uebersetzungBeurkunden78 ⟨2026, 12, 24⟩ ⟨true, 0, false, false⟩ true = some .besteht ∧ uebersetzungBeurkunden78 ⟨2026, 12, 24⟩ ⟨true, 0, false, false⟩ false = some .ausgeschlossen ∧
     uebersetzungBeurkunden78 ⟨2026, 12, 24⟩ ⟨false, 0, false, false⟩ true = some .ausgeschlossen ∧ uebersetzungBeurkunden78 ⟨2022, 6, 30⟩ ⟨true, 0, false, false⟩ true = none ∧
     landessprachen78 ⟨2026, 12, 24⟩ true true = some .besteht ∧ landessprachen78 ⟨2026, 12, 24⟩ false true = some .nichtGeregelt ∧ landessprachen78 ⟨2026, 12, 24⟩ true false = some .nichtGeregelt ∧ landessprachen78 ⟨2022, 6, 30⟩ true true = none ∧
-    verbindung78 ⟨2026, 12, 24⟩ false = some .fadenUndSiegel ∧ verbindung78 ⟨2026, 12, 24⟩ true = some .abbildOderUrkundeAlsBeilage ∧ verbindung78 ⟨2022, 6, 30⟩ true = none := by decide
+    verbindungGehoerig78 ⟨2026, 12, 24⟩ false true true false false = some true ∧ verbindungGehoerig78 ⟨2026, 12, 24⟩ false true false true true = some false ∧ verbindungGehoerig78 ⟨2026, 12, 24⟩ false false true false false = some false ∧
+    verbindungGehoerig78 ⟨2026, 12, 24⟩ true true false true true = some true ∧ verbindungGehoerig78 ⟨2026, 12, 24⟩ true true true false true = some false ∧ verbindungGehoerig78 ⟨2026, 12, 24⟩ true true true true false = some false ∧
+    verbindungGehoerig78 ⟨2022, 6, 30⟩ true true true true true = none := by decide
 
 def musterVermerk : Vermerk80 := ⟨true, false, false, true, true, true⟩
 
@@ -446,10 +451,13 @@ theorem no_lebenszeugnis_beispiele :
     zeugnisVollstaendig81 ⟨2026, 12, 24⟩ ⟨true, true, false, false, true⟩ false = some false ∧ zeugnisVollstaendig81 ⟨2008, 6, 30⟩ ⟨true, true, false, false, true⟩ true = none := by decide
 
 theorem no_register_unterschriften :
-    inBeurkundungsregister82 ⟨2026, 12, 24⟩ .p79 = some .besteht ∧ inBeurkundungsregister82 ⟨2026, 12, 24⟩ .p80 = some .besteht ∧ inBeurkundungsregister82 ⟨2026, 12, 24⟩ .p81 = some .besteht ∧
-    inBeurkundungsregister82 ⟨2026, 12, 24⟩ .p77 = some .nichtGeregelt ∧ inBeurkundungsregister82 ⟨2024, 12, 31⟩ .p79 = none ∧ inBeurkundungsregister82 ⟨2025, 1, 1⟩ .p79 = some .besteht ∧
-    zusatzZeugen82 ⟨2026, 12, 24⟩ (.partei false) = some 2 ∧ zusatzZeugen82 ⟨2026, 12, 24⟩ (.zeuge false) = some 1 ∧ zusatzZeugen82 ⟨2026, 12, 24⟩ (.partei true) = some 0 ∧ zusatzZeugen82 ⟨2026, 12, 24⟩ (.zeuge true) = some 0 ∧ zusatzZeugen82 ⟨2024, 12, 31⟩ (.partei false) = none ∧
-    unterschriftenort82 ⟨2026, 12, 24⟩ true = some .unterschriftenregister ∧ unterschriftenort82 ⟨2026, 12, 24⟩ false = some .register ∧ unterschriftenort82 ⟨2024, 12, 31⟩ true = none ∧
+    inBeurkundungsregister82 ⟨2026, 12, 24⟩ .echtheitUnterschrift = some ⟨.besteht, .ausgeschlossen⟩ ∧ inBeurkundungsregister82 ⟨2026, 12, 24⟩ .zeitpunktVorweisung = some ⟨.besteht, .ausgeschlossen⟩ ∧
+    inBeurkundungsregister82 ⟨2026, 12, 24⟩ .lebenPerson = some ⟨.besteht, .ausgeschlossen⟩ ∧ inBeurkundungsregister82 ⟨2026, 12, 24⟩ .abschriftUebereinstimmung = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    inBeurkundungsregister82 ⟨2024, 12, 31⟩ .lebenPerson = none ∧ inBeurkundungsregister82 ⟨2025, 1, 1⟩ .lebenPerson = some ⟨.besteht, .ausgeschlossen⟩ ∧
+    unterfertigung82 ⟨2026, 12, 24⟩ (.partei false) = some .handzeichenMitZweiZeugen ∧ unterfertigung82 ⟨2026, 12, 24⟩ (.zeuge false) = some .handzeichenVomZweitenZeugenBestaetigt ∧ unterfertigung82 ⟨2026, 12, 24⟩ (.partei true) = some .unterschreibtSelbst ∧
+    unterfertigung82 ⟨2026, 12, 24⟩ (.zeuge true) = some .unterschreibtSelbst ∧ unterfertigung82 ⟨2024, 12, 31⟩ (.partei false) = none ∧
+    unterschriftenort82 ⟨2026, 12, 24⟩ false true = some .unterschriftenregister ∧ unterschriftenort82 ⟨2026, 12, 24⟩ false false = some .register ∧ unterschriftenort82 ⟨2026, 12, 24⟩ true true = some .aufDemVermerkblatt ∧
+    unterschriftenort82 ⟨2026, 12, 24⟩ true false = some .aufDemVermerkblatt ∧ unterschriftenort82 ⟨2024, 12, 31⟩ false true = none ∧
     vermerkblatt82 ⟨2026, 12, 24⟩ true true = some .nurNotar ∧ vermerkblatt82 ⟨2026, 12, 24⟩ true false = some .beteiligteUndZeugen ∧ vermerkblatt82 ⟨2026, 12, 24⟩ false true = some .beteiligteUndZeugen ∧ vermerkblatt82 ⟨2024, 12, 31⟩ true true = none ∧
     anerkennungErsetzt82 ⟨2026, 12, 24⟩ true = some .besteht ∧ anerkennungErsetzt82 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧ anerkennungErsetzt82 ⟨2024, 12, 31⟩ true = none := by decide
 
@@ -466,7 +474,8 @@ set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn2_Beglaubigungen :
     uebersetzungBeurkunden78 ⟨2022, 7, 1⟩ ⟨true, 0, false, false⟩ true = some .besteht ∧
     landessprachen78 ⟨2022, 7, 1⟩ true true = some .besteht ∧
-    verbindung78 ⟨2022, 7, 1⟩ false = some .fadenUndSiegel ∧
+    verbindungGehoerig78 ⟨2022, 7, 1⟩ false true true false false = some true ∧
+    vergleichGehoerig77 ⟨2008, 7, 1⟩ true true = some true ∧
     vermerkVollstaendig80 ⟨2008, 7, 1⟩ musterVermerk false false = some true := by decide
 
 set_option maxRecDepth 10000 in
@@ -479,8 +488,8 @@ theorem no_fassungsbeginn3_Beglaubigungen :
 
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn4_Beglaubigungen :
-    zusatzZeugen82 ⟨2025, 1, 1⟩ (.partei false) = some 2 ∧
-    unterschriftenort82 ⟨2025, 1, 1⟩ true = some .unterschriftenregister ∧
+    unterfertigung82 ⟨2025, 1, 1⟩ (.partei false) = some .handzeichenMitZweiZeugen ∧
+    unterschriftenort82 ⟨2025, 1, 1⟩ false true = some .unterschriftenregister ∧
     vermerkblatt82 ⟨2025, 1, 1⟩ true true = some .nurNotar ∧
     anerkennungErsetzt82 ⟨2025, 1, 1⟩ true = some .besteht := by decide
 

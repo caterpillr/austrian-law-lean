@@ -150,7 +150,7 @@ theorem frage_notar_ausweis :
 
 open NO.NotariatsaktOnline in
 /-- **Frage:** Geht ein Notariatsakt auch per Video, ohne dass ich in die Kanzlei komme?
-    **Antwort:** Ja, für die meisten Geschäfte (§ 69b Notariatsordnung, seit Juli 2022). Sie weisen sich in einer Videoidentifikation mit einem amtlichen Lichtbildausweis oder mit einem elektronischen Ausweis aus, alle sind durchgehend mit Bild und Ton verbunden, und Sie unterschreiben elektronisch.
+    **Antwort:** Ja, für die meisten Geschäfte (§ 69b Notariatsordnung). Sie weisen sich in einer Videoidentifikation mit einem amtlichen Lichtbildausweis oder mit einem elektronischen Ausweis aus, alle sind durchgehend mit Bild und Ton verbunden, und Sie unterschreiben elektronisch.
     Bricht die Verbindung ab, wartet der Notar, bis sie wieder steht. Nicht per Video geht ein Testament oder ein Erbvertrag (§ 70): dafür müssen Sie persönlich kommen.
     Angenommen ist: Die Technik ist verfügbar, und der Notar kann Ihre Identität sicher prüfen und seine Sorgfaltspflichten erfüllen. Stand: 24. Dezember 2026.
     **Was Sie tun können:** Fragen Sie vorab, welches Verfahren die Kanzlei verwendet, und halten Sie Ausweis und elektronische Signatur bereit. -/
@@ -164,24 +164,26 @@ theorem frage_notar_video :
 open NO.NotariatsaktSprache in
 /-- **Frage:** Ich kann nur wenig Deutsch. Kann ich trotzdem beim Notar unterschreiben?
     **Antwort:** Ja. Verstehen Sie die Sprache des Akts nicht gut genug, zieht der Notar einen Dolmetscher bei (§ 63 Notariatsordnung). Ohne Dolmetscher geht es, wenn der Notar selbst Ihre Sprache kann, die Zeugen oder ein zweiter Notar sie ebenfalls verstehen und der Leiter der Amtshandlung eine geprüfte Sprachqualifikation hat.
-    Wenn Sie es ausdrücklich verlangen und der Notar dafür qualifiziert ist, kann der Akt auch gleich in Ihrer Sprache aufgenommen werden (§ 62). Angenommen ist: Sie können hören und sprechen; für gehörlose oder blinde Menschen gelten weitere Regeln. Stand: 24. Dezember 2026.
+    Wenn alle Parteien es ausdrücklich verlangen und der Notar dafür qualifiziert ist, kann der Akt auch gleich in Ihrer Sprache aufgenommen werden (§ 62). Angenommen ist: Sie können hören und sprechen; für gehörlose oder blinde Menschen gelten weitere Regeln. Stand: 24. Dezember 2026.
     **Was Sie tun können:** Sagen Sie beim ersten Kontakt, welche Sprache Sie brauchen, damit rechtzeitig ein Dolmetscher da ist, und lassen Sie sich den Entwurf übersetzen. -/
 theorem frage_notar_deutsch :
     dolmetscherNoetig63 ⟨2026, 12, 24⟩ .nein { musterVerzicht63 with notarKundig := false } = some .ja ∧
     dolmetscherNoetig63 ⟨2026, 12, 24⟩ .nein musterVerzicht63 = some .nein ∧
-    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true gerichtsdolmetsch = some .besteht ∧
-    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true keineQualifikation = some .ausgeschlossen := by
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true gerichtsdolmetsch true = some .besteht ∧
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true keineQualifikation true = some .ausgeschlossen := by
   decide
 
 open NO.Bekanntmachung in
 /-- **Frage:** Wie beweise ich, dass jemand meine Erklärung wirklich bekommen hat?
     **Antwort:** Sie können sie durch einen Notar bekannt geben lassen (§§ 83 bis 86a Notariatsordnung). Der Notar liest die Erklärung der anderen Person vor oder stellt sie ihr zu und beurkundet das; hält er die Regeln ein, gilt das als Nachweis der Bekanntmachung.
-    Trifft er niemanden an oder wird er abgewiesen, hält er das fest und schickt die Erklärung eingeschrieben mit Rückschein oder über das Gericht. Ob ein bloßer Einschreibebrief ohne Notar genügt, regelt die Notariatsordnung nicht. Die Antwort der anderen Person steht nur dann im Protokoll, wenn sie das will und unterschreibt. Stand: 24. Dezember 2026.
+    Trifft er niemanden an oder wird er abgewiesen, hält er das fest und schickt die Erklärung eingeschrieben mit Rückschein oder über das Gericht. Ob ein bloßer Einschreibebrief ohne Notar genügt, regelt die Notariatsordnung nicht. Die Antwort der anderen Person steht nur dann im Protokoll, wenn sie das will und unterschreibt; setzt Ihre Erklärung eine Frist für ein Recht, das nur beim Notar ausgeübt werden kann, hält er nach Fristablauf in jedem Fall fest, ob und was geantwortet wurde.
+    Der Nachweis der Bekanntmachung beweist nicht in jedem Fall, dass die Erklärung auch im Rechtssinn zugegangen ist. Stand: 24. Dezember 2026.
     **Was Sie tun können:** Bringen Sie dem Notar den Text der Erklärung und die Anschrift der anderen Person. Gibt es eine Frist, gehen Sie früh genug hin. -/
 theorem frage_notar_zugang :
     bekanntmachungNachweis86a ⟨2026, 12, 24⟩ .ja = some .besteht ∧ bekanntmachungNachweis86a ⟨2026, 12, 24⟩ .nein = some .nichtGeregelt ∧
     ersatzweg85 ⟨2026, 12, 24⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧
-    antwortAufnehmen83 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen := by
+    antwortAufnehmen83 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen ∧
+    offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben] = some [.fortsetzungNachFristablauf] := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe

@@ -10,7 +10,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Kann man ein Testament beim Notar digital machen, wer muss dabei sein, wenn man blind oder sprachunkundig ist, und wie wird ein Testament beim Notar widerrufen?
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 67 (`NOR40279840`), § 70 (`NOR40279841`), § 71 (`NOR40173223`), § 72 (`NOR40263749`), § 73 (`NOR40279842`), § 75 (`NOR40279843`); frühere Fassungen (bis 31. Juli 2026) `NOR40072158` (§ 67), `NOR40173222` (§ 70), `NOR40015723` (§ 73), `NOR40015725` (§ 75).
-Die §§ 67 Abs 1, 70, 75 Abs 1 und 2 in der Fassung BGBl I 62/2026 sind seit 1. August 2026 in Kraft; § 73 Abs 3 und § 74 sind mit Ablauf des 31. Juli 2026 außer Kraft (§ 189 Abs 22 NO).
+Die §§ 67 Abs 1, 70, 75 Abs 1 und 2 in der Fassung BGBl I 62/2026 sind seit 1. August 2026 in Kraft; § 73 Abs 3 und § 74 sind mit Ablauf des 31. Juli 2026 außer Kraft (§ 189 Abs 22 NO, `NOR40280325`). Die Änderungen der NO in Art. 20 BGBl. I Nr. 62/2026 wurden am 24. Dezember 2026 gelesen und stimmen mit dem hier gerechneten Stichtag überein.
 
 Zitate:
 * **§ 67 NO:**
@@ -39,7 +39,9 @@ Zitate:
   * § 75 Abs 3: „Die gleiche Anmerkung hat der Notar dann vorzunehmen, wenn er über den Widerruf einen Notariatsact aufnimmt, oder wenn eine letztwillige Anordnung widerrufen wird, über welche er einen Notariatsact aufgenommen hat.“
   * § 75 Abs 4: „Gleiches gilt, wenn dem Notar eine beglaubigte Abschrift eines in Form der §§ 70 bis 73 oder eines Notariatsakts errichteten Widerrufs übermittelt wird.“
 
-* § 189 Abs 22 Satz 2 NO (nicht wörtlich zitiert): vor dem 1. August 2026 errichtete und bei einem Notar hinterlegte letztwillige Anordnungen bleiben in ihrer Gültigkeit unberührt.
+* **§ 189 NO:**
+  * § 189 Abs 22 Satz 1: „§ 67 Abs. 1, § 70, § 75 Abs. 1 und 2, § 96 Abs. 1, § 111 Abs. 1 in der Fassung des Budgetbegleitgesetzes 2027-2028, BGBl. I Nr. 62/2026, treten mit 1. August 2026 in Kraft; § 73 Abs. 3 und § 74 sowie § 111 Abs. 2 treten mit Ablauf des 31. Juli 2026 außer Kraft.“
+  * § 189 Abs 22 Satz 2: „Die Gültigkeit der vor dem 1. August 2026 nach diesen Bestimmungen errichteten und bei einem Notar hinterlegten letztwilligen Anordnungen bleiben von den Änderungen unberührt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -65,15 +67,18 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §67‘ (1 Treffer), ‚§70‘ (7
 * **Kein digitales Testament beim Notar:** letztwillige Anordnungen können nicht wirksam in elektronischer Form errichtet werden (`no_testament_nicht_elektronisch`).
 * **Zwei Notare als Zeugen:** sind beide testamentszeugenfähig, braucht es keinen dritten Zeugen (`no_dritter_zeuge_entfaellt`).
 * **Formprüfung** nach § 583 ABGB mit den Zeugenregeln der §§ 587 bis 589, ohne zweite Zeugenprüfung (`no_form_testament`).
-* **Seit 1. August 2026** dürfen die Parteien nicht mehr ihr Siegel auf den Umschlag drücken (§ 73 Abs 3 aufgehoben, `no_siegel_aufgehoben`); vor dem 1. August 2026 errichtete und hinterlegte Testamente bleiben gültig (`no_alte_testamente`).
+* **Seit 1. August 2026** dürfen die Parteien nicht mehr ihr Siegel auf den Umschlag drücken (§ 73 Abs 3 aufgehoben, `no_siegel_aufgehoben`); Testamente, die vor dem 1. August 2026 nach diesen Bestimmungen errichtet und bei einem Notar hinterlegt wurden, verlieren durch die Änderung nichts an Gültigkeit (`no_alte_testamente`).
 
 ## Annahmen
 
-* Ob die Zeugen und Notare fähig sind, rechnet `AustrianLawLean.ABGB.TestamentForm.Zeuge.faehig`. Ob die Belehrung nach § 71 angemessen ist, ist Wertung. Die Funktionen rechnen das Recht am Tag der Errichtung: § 70 ab 1. 1. 2017 (§ 189 Abs 1), § 71 ab 1. 1. 2017, § 72 ab 19. 7. 2024, § 73 ab 1. 8. 1989, § 75 ab 1. 11. 1993; davor `none`.
+* Ob die Zeugen und Notare fähig sind, rechnet `AustrianLawLean.ABGB.TestamentForm.Zeuge.faehig`. Ob die Belehrung nach § 71 angemessen ist, ist Wertung. Die Funktionen rechnen das Recht am Tag der Errichtung: § 70 ab 1. 1. 2017 (§ 189 Abs 1), § 71 ab 1. 1. 2017, § 72 ab 19. 7. 2024, § 73 ab 1. 8. 1989, § 75 ab 1. 11. 1993; davor `none`. § 67 Abs 2 ab 1. 1. 2017, weil die Zeugenfähigkeit nach ABGB erst ab dann gerechnet ist.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p189/abs1: Inkrafttreten der §§ 70 bis 72 aus 2015; als Stichtag 1. Jänner 2017 in den Funktionen berücksichtigt.
+* @nicht-modelliert p189/abs2-21, p189/abs23: Inkrafttretens- und Übergangsregeln anderer Novellen.
 * @nicht-modelliert p72/t1/satz1: Nur der erste Satzteil (‚… in den §§.‘); die Regel steht in den Sätzen 2 und 3 und ist in `erfordernisse72` gerechnet.
+* @nicht-modelliert p72/t1/satz3: Verweis auf die §§ 62 bis 64 bei Sprachunkenntnis; sie sind in `AustrianLawLean.NO.NotariatsaktSprache` gerechnet.
 * @nicht-modelliert p73/abs1/satz1: Nur der erste Satzteil (‚… des §.‘); der Verweis auf § 68 steht in Satz 2.
 * @nicht-modelliert p73/abs1/satz2: Verweis auf die Förmlichkeiten des § 68, die in `AustrianLawLean.NO.NotariatsaktMaengel` gerechnet sind.
 * @nicht-modelliert p73/abs2/satz2: Nur die Anmerkung des RIS über die Aufhebung von Abs 3.
@@ -119,7 +124,7 @@ def elektronischeErrichtung67 (errichtung : Datum) : Option Ausgang :=
 /-- **§ 67 Abs 2:** Braucht es einen dritten Zeugen des letzten Willens, wenn zwei Notare zugezogen sind? Er entfällt, wenn beide die Eignung als Zeugen haben; sonst sagt der Satz nichts.
     * @key p67/abs2 -/
 def dritterZeugeEntfaellt67 (stichtag : Datum) (zweiNotare : Bool) (n1 n2 : Zeuge) : Option Ausgang :=
-  abFassung ⟨1989, 8, 1⟩ stichtag
+  abFassung ⟨2017, 1, 1⟩ stichtag
     (if zweiNotare && Zeuge.faehig false n1 && Zeuge.faehig false n2 then .besteht else .nichtGeregelt)
 
 /-- **§ 70 Satz 1 (mit § 583 ABGB):** Die Form des notariellen Testaments: Besetzung und Fähigkeit nach ABGB, die Förmlichkeiten der Notariatsordnung als Eingabe.
@@ -129,34 +134,35 @@ def formNotariell70 (errichtung : Datum) (noEingehalten : Bool) (n : Notariell) 
 
 /-! ## §§ 71 bis 73: Belehrung, Behinderung, Protokoll -/
 
-/-- Was der Notar bei dunklen, zweideutigen oder untauglichen Bestimmungen tut. -/
+/-- Was der Notar bei dunklen, zweideutigen oder untauglichen Bestimmungen tut. `besteht`: die Pflicht bzw. das Aufnehmen ist angeordnet; `nichtGeregelt`: § 71 sagt dazu nichts. -/
 structure Folge71 where
-  belehren : Wertung
+  belehren : Ausgang
   aufnehmen : Ausgang
-  vorstellungAnfuehren : Wertung
+  vorstellungAnfuehren : Ausgang
   deriving DecidableEq, Repr
 
-/-- **§ 71:** Bei mündlichen letztwilligen Anordnungen: bei dunklen oder zweideutigen Bestimmungen mit Anlass zu Streit oder untauglich zur Wirkung belehren; besteht der Verfügende darauf, trotzdem aufnehmen und die Vorstellung anführen. Bei schriftlich übergebenen sagt der Paragraph nichts.
+/-- Aus der Wertung, ob die Voraussetzung vorliegt, die Folge des § 71. -/
+def angeordnet71 : Wertung → Ausgang
+  | .ja => .besteht
+  | .offen => .offen
+  | .nein => .nichtGeregelt
+
+/-- **§ 71:** Bei mündlichen letztwilligen Anordnungen: bei dunklen oder zweideutigen Bestimmungen mit Anlass zu Streit oder untauglich zur Wirkung belehren; besteht der Verfügende darauf, trotzdem aufnehmen und die Vorstellung anführen. Sonst sagt der Paragraph nichts;
+    die allgemeine Belehrungspflicht des Notars bei der Testamentserrichtung bleibt (OGH RS0026322).
     * @key p71/abs1
     * @key p71/abs2 -/
 def folge71 (errichtung : Datum) (muendlich : Bool) (dunkelOderZweideutigOderUntauglich : Wertung) (bestehtDarauf : Bool) : Option Folge71 :=
   abFassung ⟨2017, 1, 1⟩ errichtung
-    (if !muendlich then ⟨.nein, .nichtGeregelt, .nein⟩
+    (if !muendlich then ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩
      else
        let w := dunkelOderZweideutigOderUntauglich
-       ⟨w, if !bestehtDarauf then .nichtGeregelt else match w with | .ja => .besteht | .offen => .offen | .nein => .nichtGeregelt,
-        Wertung.und w (Wertung.ofBool bestehtDarauf)⟩)
+       let beharrt := angeordnet71 (Wertung.und w (Wertung.ofBool bestehtDarauf))
+       ⟨angeordnet71 w, beharrt, beharrt⟩)
 
 /-- **§ 72:** Bei einem blinden, gehörlosen, hochgradig hörbehinderten oder sprachbehinderten Verfügenden gelten die §§ 59 bis 61, bei Sprachunkenntnis die §§ 62 bis 64.
-    * @key p72/t1/satz2
-    * @key p72/t1/satz3 -/
+    * @key p72/t1/satz2 -/
 def erfordernisse72 (errichtung : Datum) (lagen : List AustrianLawLean.NO.NotariatsaktZeugen.Lage) : Option (List AustrianLawLean.NO.NotariatsaktZeugen.Erfordernis) :=
   if Datum.lt errichtung ⟨2024, 7, 19⟩ then none else AustrianLawLean.NO.NotariatsaktZeugen.erfordernisse errichtung false lagen
-
-/-- **§ 72:** Sind wegen Sprachunkenntnis die Vorschriften der §§ 62 bis 64 zu beachten? Nur, wenn einer der dort bezeichneten Fälle eintritt.
-    * @key p72/t1/satz3 -/
-def sprachregelnAnwendbar72 (errichtung : Datum) (fallDer62bis64 : Bool) : Option Ausgang :=
-  abFassung ⟨2024, 7, 19⟩ errichtung (if fallDer62bis64 then .besteht else .nichtGeregelt)
 
 /-- **§ 73 Abs 2:** Kann die Partei auch nicht das Handzeichen beisetzen: Hindernis ausdrücklich anführen und von den Aktszeugen bestätigen lassen.
     * @key p73/abs2/satz1 -/
@@ -170,13 +176,15 @@ inductive Siegel73 where
   | aufgehoben
   deriving DecidableEq, Repr
 
-/-- **§ 73 Abs 3 (aufgehoben):** Darf die Partei beim Verschließen ihr eigenes Siegel beidrücken? Nur bis 31. Juli 2026. -/
+/-- **§ 73 Abs 3 (aufgehoben):** Darf die Partei beim Verschließen ihr eigenes Siegel beidrücken? Nur bis 31. Juli 2026.
+    * @key p189/abs22/satz1 -/
 def siegelUmschlag73 (errichtung : Datum) : Option Siegel73 :=
   abFassung ⟨1989, 8, 1⟩ errichtung (if Datum.lt errichtung ⟨2026, 8, 1⟩ then .erlaubtUndZuErwaehnen else .aufgehoben)
 
-/-- **§ 189 Abs 22 Satz 2:** Bleibt die Gültigkeit einer Anordnung von den Änderungen unberührt? Wenn sie vor dem 1. August 2026 errichtet und bei einem Notar hinterlegt ist; für andere sagt der Satz nichts. -/
-def gueltigkeitUnberuehrt189 (errichtung : Datum) (beiNotarHinterlegt : Bool) : Ausgang :=
-  if Datum.lt errichtung ⟨2026, 8, 1⟩ && beiNotarHinterlegt then .besteht else .nichtGeregelt
+/-- **§ 189 Abs 22 Satz 2:** Bleibt die Gültigkeit einer Anordnung von den Änderungen unberührt? Wenn sie vor dem 1. August 2026 nach diesen Bestimmungen errichtet und bei einem Notar hinterlegt ist; für andere sagt der Satz nichts.
+    * @key p189/abs22/satz2 -/
+def gueltigkeitUnberuehrt189 (errichtung : Datum) (nachDiesenBestimmungen beiNotarHinterlegt : Bool) : Ausgang :=
+  if Datum.lt errichtung ⟨2026, 8, 1⟩ && nachDiesenBestimmungen && beiNotarHinterlegt then .besteht else .nichtGeregelt
 
 /-! ## § 75: Widerruf -/
 
@@ -184,7 +192,7 @@ def gueltigkeitUnberuehrt189 (errichtung : Datum) (beiNotarHinterlegt : Bool) : 
 inductive Anmerkung75 where
   /-- Auf dem ursprünglich aufgenommenen Protokoll. -/
   | aufDemProtokoll
-  /-- Bis 31. Juli 2026: betrifft der Widerruf eine übergebene schriftliche Anordnung, auf dieser selbst. -/
+  /-- Bis 31. Juli 2026: betrifft der Widerruf eine übergebene schriftliche Anordnung, zusätzlich auf dieser selbst. -/
   | aufDerSchriftlichenAnordnung
   deriving DecidableEq, Repr
 
@@ -214,7 +222,7 @@ structure Widerruf75 where
 def anmerkung75 (stichtag : Datum) (w : Widerruf75) : Option (List Anmerkung75) :=
   abFassung ⟨1993, 11, 1⟩ stichtag
     (if w.vorNotarErrichtet || w.notariatsaktUeberWiderruf || w.notariatsaktUeberAnordnung || w.abschriftUebermittelt then
-       (if w.uebergebeneSchriftliche && Datum.lt stichtag ⟨2026, 8, 1⟩ then [.aufDerSchriftlichenAnordnung] else [.aufDemProtokoll])
+       .aufDemProtokoll :: (if w.uebergebeneSchriftliche && Datum.lt stichtag ⟨2026, 8, 1⟩ then [.aufDerSchriftlichenAnordnung] else [])
      else [])
 
 /-! ## Beispiele -/
@@ -229,7 +237,7 @@ theorem no_testament_nicht_elektronisch :
 theorem no_dritter_zeuge_entfaellt :
     dritterZeugeEntfaellt67 ⟨2026, 12, 24⟩ true fz fz = some .besteht ∧ dritterZeugeEntfaellt67 ⟨2026, 12, 24⟩ false fz fz = some .nichtGeregelt ∧
     dritterZeugeEntfaellt67 ⟨2026, 12, 24⟩ true fz { fz with alter := 17 } = some .nichtGeregelt ∧ dritterZeugeEntfaellt67 ⟨2026, 12, 24⟩ true { fz with bedachtOderNahestehend := true } fz = some .nichtGeregelt ∧
-    dritterZeugeEntfaellt67 ⟨1989, 7, 31⟩ true fz fz = none ∧ dritterZeugeEntfaellt67 ⟨1989, 8, 1⟩ true fz fz = some .besteht := by decide
+    dritterZeugeEntfaellt67 ⟨2016, 12, 31⟩ true fz fz = none ∧ dritterZeugeEntfaellt67 ⟨2017, 1, 1⟩ true fz fz = some .besteht := by decide
 
 theorem no_abgb_verweise :
     abgbVerweise70 ⟨2026, 7, 31⟩ = some [.p569, .p581, .p582, .p587, .p588, .p589, .p590, .p591] ∧ abgbVerweise70 ⟨2026, 8, 1⟩ = some [.p569, .p587, .p588, .p589, .p591] ∧ abgbVerweise70 ⟨2016, 12, 31⟩ = none ∧
@@ -238,25 +246,26 @@ theorem no_abgb_verweise :
 theorem no_form_testament :
     formNotariell70 ⟨2026, 12, 24⟩ true musterNotariell = some .formgueltig ∧ formNotariell70 ⟨2016, 12, 31⟩ true musterNotariell = none ∧ formNotariell70 ⟨2017, 1, 1⟩ true musterNotariell = some .formgueltig ∧
     (formNotariell70 ⟨2026, 12, 24⟩ false musterNotariell).map Pruefung.istGueltig = some false ∧ (formNotariell70 ⟨2026, 12, 24⟩ true { musterNotariell with zeugen := [fz] }).map Pruefung.istGueltig = some false ∧
-    folge71 ⟨2026, 12, 24⟩ true .ja true = some ⟨.ja, .besteht, .ja⟩ ∧ folge71 ⟨2026, 12, 24⟩ true .ja false = some ⟨.ja, .nichtGeregelt, .nein⟩ ∧ folge71 ⟨2026, 12, 24⟩ true .nein true = some ⟨.nein, .nichtGeregelt, .nein⟩ ∧
-    folge71 ⟨2026, 12, 24⟩ true .offen true = some ⟨.offen, .offen, .offen⟩ ∧ folge71 ⟨2026, 12, 24⟩ false .ja true = some ⟨.nein, .nichtGeregelt, .nein⟩ ∧ folge71 ⟨2016, 12, 31⟩ true .ja true = none := by decide
+    folge71 ⟨2026, 12, 24⟩ true .ja true = some ⟨.besteht, .besteht, .besteht⟩ ∧ folge71 ⟨2026, 12, 24⟩ true .ja false = some ⟨.besteht, .nichtGeregelt, .nichtGeregelt⟩ ∧
+    folge71 ⟨2026, 12, 24⟩ true .nein true = some ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ ∧ folge71 ⟨2026, 12, 24⟩ true .offen true = some ⟨.offen, .offen, .offen⟩ ∧
+    folge71 ⟨2026, 12, 24⟩ false .ja true = some ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ ∧ folge71 ⟨2016, 12, 31⟩ true .ja true = none := by decide
 
 theorem no_blinder_und_protokoll :
     erfordernisse72 ⟨2026, 12, 24⟩ [.blind] = some [.aktszeugenDurchgehendAnwesend, .anwesenheitImAktAnfuehren] ∧ erfordernisse72 ⟨2024, 7, 18⟩ [.blind] = none ∧ erfordernisse72 ⟨2024, 7, 19⟩ [] = some [] ∧
-    sprachregelnAnwendbar72 ⟨2026, 12, 24⟩ true = some .besteht ∧ sprachregelnAnwendbar72 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧ sprachregelnAnwendbar72 ⟨2024, 7, 18⟩ true = none ∧
     handzeichenHindernis73 ⟨2026, 12, 24⟩ true true = some true ∧ handzeichenHindernis73 ⟨2026, 12, 24⟩ true false = some false ∧ handzeichenHindernis73 ⟨2026, 12, 24⟩ false true = some false ∧ handzeichenHindernis73 ⟨1989, 7, 31⟩ true true = none := by decide
 
 theorem no_siegel_aufgehoben :
     siegelUmschlag73 ⟨2026, 7, 31⟩ = some .erlaubtUndZuErwaehnen ∧ siegelUmschlag73 ⟨2026, 8, 1⟩ = some .aufgehoben ∧ siegelUmschlag73 ⟨1989, 7, 31⟩ = none := by decide
 
 theorem no_alte_testamente :
-    gueltigkeitUnberuehrt189 ⟨2026, 7, 31⟩ true = .besteht ∧ gueltigkeitUnberuehrt189 ⟨2026, 8, 1⟩ true = .nichtGeregelt ∧ gueltigkeitUnberuehrt189 ⟨2026, 7, 31⟩ false = .nichtGeregelt := by decide
+    gueltigkeitUnberuehrt189 ⟨2026, 7, 31⟩ true true = .besteht ∧ gueltigkeitUnberuehrt189 ⟨2026, 8, 1⟩ true true = .nichtGeregelt ∧ gueltigkeitUnberuehrt189 ⟨2026, 7, 31⟩ true false = .nichtGeregelt ∧
+    gueltigkeitUnberuehrt189 ⟨2026, 7, 31⟩ false true = .nichtGeregelt := by decide
 
 theorem no_widerruf_anmerkung :
     formWiderruf75 ⟨2026, 12, 24⟩ true = some .besteht ∧ formWiderruf75 ⟨2026, 12, 24⟩ false = some .nichtGeregelt ∧ formWiderruf75 ⟨1993, 10, 31⟩ true = none ∧
     anmerkung75 ⟨2026, 12, 24⟩ ⟨true, false, false, false, false⟩ = some [.aufDemProtokoll] ∧ anmerkung75 ⟨2026, 12, 24⟩ ⟨false, false, true, false, false⟩ = some [.aufDemProtokoll] ∧
     anmerkung75 ⟨2026, 12, 24⟩ ⟨false, false, false, true, false⟩ = some [.aufDemProtokoll] ∧ anmerkung75 ⟨2026, 12, 24⟩ ⟨false, false, false, false, true⟩ = some [.aufDemProtokoll] ∧
-    anmerkung75 ⟨2026, 12, 24⟩ ⟨false, false, false, false, false⟩ = some [] ∧ anmerkung75 ⟨2026, 7, 31⟩ ⟨true, true, false, false, false⟩ = some [.aufDerSchriftlichenAnordnung] ∧
+    anmerkung75 ⟨2026, 12, 24⟩ ⟨false, false, false, false, false⟩ = some [] ∧ anmerkung75 ⟨2026, 7, 31⟩ ⟨true, true, false, false, false⟩ = some [.aufDemProtokoll, .aufDerSchriftlichenAnordnung] ∧
     anmerkung75 ⟨2026, 8, 1⟩ ⟨true, true, false, false, false⟩ = some [.aufDemProtokoll] ∧ anmerkung75 ⟨1993, 10, 31⟩ ⟨true, false, false, false, false⟩ = none := by decide
 
 /-! Am ersten Tag der jeweiligen Fassung wird schon geantwortet. -/
@@ -264,8 +273,8 @@ theorem no_widerruf_anmerkung :
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn1_NotariellesTestament :
     abgbVerweise70 ⟨2017, 1, 1⟩ = some [.p569, .p581, .p582, .p587, .p588, .p589, .p590, .p591] ∧
-    folge71 ⟨2017, 1, 1⟩ true .ja true = some ⟨.ja, .besteht, .ja⟩ ∧
-    sprachregelnAnwendbar72 ⟨2024, 7, 19⟩ true = some .besteht ∧
+    folge71 ⟨2017, 1, 1⟩ true .ja true = some ⟨.besteht, .besteht, .besteht⟩ ∧
+    erfordernisse72 ⟨2024, 7, 19⟩ [] = some [] ∧
     handzeichenHindernis73 ⟨1989, 8, 1⟩ true true = some true := by decide
 
 set_option maxRecDepth 10000 in

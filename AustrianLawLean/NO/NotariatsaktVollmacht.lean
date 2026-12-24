@@ -44,12 +44,13 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §69‘ (3 Treffer, alle gelesen s
 
 **Wortlautfragen:**
 * § 69 Abs 1 Satz 1: ‚gerichtlich, notariell oder von einer österreichischen Vertretungsbehörde im Ausland‘ sagt nicht, ob auch eine ausländische notarielle Beglaubigung genügt. Das Modell nimmt sie als Wertung.
-* § 69a Abs 2 Satz 2 erlaubt eine längere Frist bis zu sechs Monaten ‚in den Notariatsakt‘ aufzunehmen; Satz 3 verlangt die Anführung der Zustimmung. Was gilt, wenn die Anführung fehlt, sagt der Text nicht.
+* § 69a Abs 2 Satz 2 erlaubt eine längere Frist bis zu sechs Monaten ‚in den Notariatsakt‘ aufzunehmen; Satz 3 verlangt die Anführung der Zustimmung. Was gilt, wenn die Anführung fehlt oder die Frist länger ist, sagt der Text nicht. `fristEnde69a` gibt darum das sichere und das späteste mögliche Ende an.
 * § 69a Abs 2: ‚innerhalb von 30 Tagen‘ ohne Regel für ein Fristende an einem freien Tag. § 903 Satz 3 ABGB nennt die Abgabe einer Erklärung oder eine Leistung; ob das Vorlegen der Vollmacht darunter fällt, ist nicht entschieden.
 
 ## Befunde
 
-* **Nicht beglaubigt ist nicht verloren:** Mit schriftlicher Vollmacht kann der Akt errichtet werden; öffentliche Urkunde wird er erst mit der Vorlage in der richtigen Form innerhalb der Frist (`no_schwebe_beispiele`, `no_schwebe_stand`, `no_schwebe_spaet`, `no_schwebe_verlaengert`).
+* **Nicht beglaubigt ist nicht verloren:** Mit schriftlicher Vollmacht kann der Akt errichtet werden; öffentliche Urkunde wird er erst mit der Vorlage in der richtigen Form innerhalb der Frist (`no_schwebe_beispiele`, `no_schwebe_stand`, `no_schwebe_spaet`).
+* **Fehlerhafte Verlängerung:** Was in jeder Lesart feststeht, wird gesagt: innerhalb von 30 Tagen öffentliche Urkunde, nach dem vereinbarten Tag (höchstens sechs Monate) nicht mehr (`no_schwebe_verlaengert`, `no_schwebe_tabelle`).
 * **Keine Ausfertigung bis dahin** (`no_herausgabe_69a`).
 * **Die Beglaubigung darf nachgeholt werden**, auch nach der Errichtung (`stand69a` fragt nur, wann die formgerechte Vollmacht vorliegt).
 
@@ -59,6 +60,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §69‘ (3 Treffer, alle gelesen s
 
 ## Nicht modelliert
 
+* @nicht-modelliert p69/abs1/satz2: Vorbehalt für Vorschriften über die Verwendung von Urkunden vor Behörden; keine eigene Regel.
 * @nicht-modelliert p69a/abs4/satz3: Vorbehalt für abgabenrechtliche Bestimmungen; keine Folge für die Form.
 * Abgabenrechtliche Folgen (§ 69a Abs 4 Satz 3 lässt die Abgabenbestimmungen unberührt).
 
@@ -95,8 +97,7 @@ inductive Vollmachtform where
   deriving DecidableEq, Repr
 
 /-- **§ 69 Abs 1 Satz 1:** Genügt die Form? Öffentliche Urkunden und beglaubigte Privaturkunden; eine im Ausland beglaubigte durch die österreichische Vertretungsbehörde braucht keine weitere Beglaubigung. Beim ausländischen Notar offen.
-    * @key p69/abs1/satz1
-    * @key p69/abs1/satz2 -/
+    * @key p69/abs1/satz1 -/
 def formGenuegt69 (stichtag : Datum) : Vollmachtform → Option Wertung
   | f => abFassung ⟨2010, 1, 1⟩ stichtag
       (match f with
@@ -135,20 +136,21 @@ inductive Anschluss69 where
   | hinweisAufBereitsGespeicherte
   deriving DecidableEq, Repr
 
-/-- **§ 69 Abs 2 Satz 2 und 3:** Anschließen oder beifügen und speichern; ist die Vollmacht schon im Urkundenarchiv, genügt der Hinweis.
+/-- **§ 69 Abs 2 Satz 2 und 3:** Die zulässigen Wege: anschließen oder beifügen und speichern. Ist die Vollmacht schon im Urkundenarchiv, ‚kann‘ der Notar statt dessen auf die Speicherung hinweisen; das Beifügen bleibt möglich.
     * @key p69/abs2/satz2
     * @key p69/abs2/satz3 -/
-def anschluss69 (stichtag : Datum) (elektronisch schonGespeichert : Bool) : Option Anschluss69 :=
+def anschluss69 (stichtag : Datum) (elektronisch schonGespeichert : Bool) : Option (List Anschluss69) :=
   abFassung ⟨2010, 1, 1⟩ stichtag
-    (if !elektronisch then .demPapieraktAnschliessen
-     else if schonGespeichert then .hinweisAufBereitsGespeicherte else .demElektronischenAktBeifuegenUndSpeichern)
+    (if !elektronisch then [.demPapieraktAnschliessen]
+     else .demElektronischenAktBeifuegenUndSpeichern :: (if schonGespeichert then [.hinweisAufBereitsGespeicherte] else []))
 
-/-- **§ 69 Abs 3:** Bei einer im Firmenbuch eingetragenen Prokura reicht eine Beurkundung der Eintragung nach § 89a statt der Vollmacht nach Abs 1 und 2. Ob die Prokura eingetragen ist und die Beurkundung vorliegt, ist Eingabe.
+/-- **§ 69 Abs 3:** Bei einer im Firmenbuch eingetragenen Prokura reicht eine Beurkundung der Eintragung nach § 89a statt der Vollmacht nach Abs 1 und 2: entweder nimmt der Notar sie im Notariatsakt vor, oder er schließt die Bestätigung an (Papier) bzw. fügt sie bei
+    und speichert sie (elektronisch).
     * @key p69/abs3/satz1
     * @key p69/abs3/satz2 -/
-def prokura69 (stichtag : Datum) (prokuraEingetragen beurkundungNach89a : Bool) : Option Ausgang :=
+def prokura69 (stichtag : Datum) (prokuraEingetragen imAktBeurkundet bestaetigungAngeschlossenOderGespeichert : Bool) : Option Ausgang :=
   abFassung ⟨2010, 1, 1⟩ stichtag
-    (if prokuraEingetragen && beurkundungNach89a then .besteht else .nichtGeregelt)
+    (if prokuraEingetragen && (imAktBeurkundet || bestaetigungAngeschlossenOderGespeichert) then .besteht else .nichtGeregelt)
 
 /-! ## § 69a: Die noch nicht formgerechte Vollmacht -/
 
@@ -168,16 +170,26 @@ structure Verlaengerung69a where
 /-- Die längste Frist: sechs Monate nach der Errichtung. -/
 def hoechstfrist69a (errichtung : Datum) : Datum := errichtung.plusMonate 6
 
-/-- **§ 69a Abs 2:** Der rechnerische letzte Tag, bis zu dem die Vollmacht in der Form vorliegen muss. Ohne Verlängerung 30 Tage nach der Errichtung; mit Zustimmung aller Parteien, angeführt im Akt, der vereinbarte Tag (höchstens sechs Monate).
-    `none`, wenn eine Verlängerung nicht sicher wirkt (kein vereinbarter Tag, der länger als sechs Monate reicht, oder Anführung fehlt).
+/-- Die möglichen letzten Tage der Frist: bis `sicher` ist die Vorlage in jeder Lesart rechtzeitig, nach `spaetestens` in keiner. -/
+structure Fristenden69a where
+  sicher : Datum
+  spaetestens : Datum
+  deriving DecidableEq, Repr
+
+/-- **§ 69a Abs 2:** Der rechnerische letzte Tag, bis zu dem die Vollmacht in der Form vorliegen muss. Ohne Verlängerung oder ohne Zustimmung aller 30 Tage nach der Errichtung; mit Zustimmung aller, angeführt im Akt, der vereinbarte Tag (höchstens sechs Monate,
+    nie weniger als 30 Tage). Fehlt die Anführung oder reicht der Tag über sechs Monate, ist unklar, ob die Vereinbarung wirkt: sicher 30 Tage, spätestens der vereinbarte Tag (höchstens sechs Monate).
     * @key p69a/abs2/satz2
     * @key p69a/abs2/satz3 -/
-def fristEnde69a (errichtung : Datum) : Option Verlaengerung69a → Option Datum
-  | none => some (errichtung.plusTage 30)
+def fristEnde69a (errichtung : Datum) : Option Verlaengerung69a → Fristenden69a
+  | none => ⟨errichtung.plusTage 30, errichtung.plusTage 30⟩
   | some v =>
-    if !v.alleZugestimmt then some (errichtung.plusTage 30)
-    else if !v.zustimmungImAktAngefuehrt || Datum.lt (hoechstfrist69a errichtung) v.bis then none
-    else some (if Datum.lt v.bis (errichtung.plusTage 30) then errichtung.plusTage 30 else v.bis)
+    let kurz := errichtung.plusTage 30
+    let lang := if Datum.lt v.bis kurz then kurz else v.bis
+    let hoechst := hoechstfrist69a errichtung
+    if !v.alleZugestimmt then ⟨kurz, kurz⟩
+    else if !v.zustimmungImAktAngefuehrt then ⟨kurz, if Datum.lt hoechst lang then hoechst else lang⟩
+    else if Datum.lt hoechst v.bis then ⟨kurz, hoechst⟩
+    else ⟨lang, lang⟩
 
 /-- Ob die Vorlage am Tag `tag` innerhalb der Frist liegt: `ja` bis zum rechnerischen Ende, `nein` nach dem nächsten Werktag (Art 5 EuFrÜb), dazwischen offen. -/
 def rechtzeitig69a (ende tag : Datum) : Wertung :=
@@ -193,27 +205,34 @@ inductive Stand69a where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 69a Abs 2 Satz 1:** Der Stand am Tag `stichtag`: `vorlage` ist der Tag, an dem die Vollmacht in der Form beim Notar vorlag (`none`: noch nicht).
+/-- Ob der Tag `tag` in der Frist liegt: `ja` bis zum sicheren Ende, `nein` nach dem spätesten, dazwischen offen. -/
+def inFrist69a (e : Fristenden69a) (tag : Datum) : Wertung :=
+  match rechtzeitig69a e.sicher tag, rechtzeitig69a e.spaetestens tag with
+  | .ja, _ => .ja
+  | _, .nein => .nein
+  | _, _ => .offen
+
+/-- **§ 69a Abs 2 Satz 1:** Der Stand am Tag `stichtag`: `vorlage` ist der Tag, an dem die Vollmacht in der Form beim Notar vorlag (`none`: noch nicht). Liegt die Vorlage erst nach dem Stichtag, zählt der Stand am Stichtag: Ist die Frist dann schon abgelaufen,
+    ist die Kraft nicht erlangt.
     * @key p69a/abs2/satz1
     Wann die Unterschrift beglaubigt wurde, auch erst nach der Errichtung, ist ohne Bedeutung (Abs 3); gefragt ist nur der Tag der Vorlage.
     * @key p69a/abs3 -/
 def stand69a (errichtung stichtag : Datum) (vorlage : Option Datum) (v : Option Verlaengerung69a) : Option Stand69a :=
   if Datum.lt errichtung ⟨2007, 7, 1⟩ then none
-  else some (match fristEnde69a errichtung v with
-    | none => .offen
-    | some e =>
-      match vorlage with
+  else
+    let e := fristEnde69a errichtung v
+    let offeneFrist : Stand69a := match inFrist69a e stichtag with
+      | .ja => .schwebend
+      | .nein => .nichtErlangt
+      | .offen => .offen
+    some (match vorlage with
       | some d =>
-        if Datum.lt stichtag d then .schwebend
-        else match rechtzeitig69a e d with
+        if Datum.lt stichtag d then offeneFrist
+        else match inFrist69a e d with
           | .ja => .oeffentlicheUrkunde
           | .nein => .nichtErlangt
           | .offen => .offen
-      | none =>
-        match rechtzeitig69a e stichtag with
-        | .ja => .schwebend
-        | .nein => .nichtErlangt
-        | .offen => .offen)
+      | none => offeneFrist)
 
 /-- Was der Notar vor dem Einlangen nicht darf. -/
 structure Herausgabe69a where
@@ -244,7 +263,7 @@ def belehrungErfuellt69a (stichtag : Datum) (b : Belehrung69a) : Option Bool :=
 
 /-! ## Beispiele -/
 
-theorem no_vollmacht_beispiele :
+theorem no_vollmachtform_beispiele :
     formGenuegt69 ⟨2026, 12, 24⟩ .oeffentlicheUrkunde = some .ja ∧ formGenuegt69 ⟨2026, 12, 24⟩ .gerichtlichBeglaubigt = some .ja ∧ formGenuegt69 ⟨2026, 12, 24⟩ .notariellBeglaubigt = some .ja ∧
     formGenuegt69 ⟨2026, 12, 24⟩ .vertretungsbehoerdeBeglaubigt = some .ja ∧ formGenuegt69 ⟨2026, 12, 24⟩ .auslaendischerNotar = some .offen ∧ formGenuegt69 ⟨2026, 12, 24⟩ .schriftlichUnbeglaubigt = some .nein ∧
     formGenuegt69 ⟨2026, 12, 24⟩ .muendlich = some .nein ∧ formGenuegt69 ⟨2009, 12, 31⟩ .oeffentlicheUrkunde = none ∧ formGenuegt69 ⟨2010, 1, 1⟩ .oeffentlicheUrkunde = some .ja ∧
@@ -252,17 +271,18 @@ theorem no_vollmacht_beispiele :
     vollmachtGenuegt69 ⟨2026, 12, 24⟩ .notariellBeglaubigt .gattung true = some .nein ∧ vollmachtGenuegt69 ⟨2026, 12, 24⟩ .notariellBeglaubigt .keine false = some .nein ∧
     vollmachtGenuegt69 ⟨2026, 12, 24⟩ .schriftlichUnbeglaubigt .einzeln false = some .nein ∧ vollmachtGenuegt69 ⟨2026, 12, 24⟩ .auslaendischerNotar .einzeln false = some .offen ∧ vollmachtGenuegt69 ⟨2009, 12, 31⟩ .oeffentlicheUrkunde .einzeln false = none ∧
     vorlage69 ⟨2026, 12, 24⟩ true false = some true ∧ vorlage69 ⟨2026, 12, 24⟩ false true = some true ∧ vorlage69 ⟨2026, 12, 24⟩ false false = some false ∧ vorlage69 ⟨2009, 12, 31⟩ true true = none ∧
-    anschluss69 ⟨2026, 12, 24⟩ false false = some .demPapieraktAnschliessen ∧ anschluss69 ⟨2026, 12, 24⟩ true false = some .demElektronischenAktBeifuegenUndSpeichern ∧
-    anschluss69 ⟨2026, 12, 24⟩ true true = some .hinweisAufBereitsGespeicherte ∧ anschluss69 ⟨2009, 12, 31⟩ true true = none ∧
-    prokura69 ⟨2026, 12, 24⟩ true true = some .besteht ∧ prokura69 ⟨2026, 12, 24⟩ true false = some .nichtGeregelt ∧ prokura69 ⟨2026, 12, 24⟩ false true = some .nichtGeregelt ∧ prokura69 ⟨2009, 12, 31⟩ true true = none ∧
+    anschluss69 ⟨2026, 12, 24⟩ false false = some [.demPapieraktAnschliessen] ∧ anschluss69 ⟨2026, 12, 24⟩ true false = some [.demElektronischenAktBeifuegenUndSpeichern] ∧
+    anschluss69 ⟨2026, 12, 24⟩ true true = some [.demElektronischenAktBeifuegenUndSpeichern, .hinweisAufBereitsGespeicherte] ∧ anschluss69 ⟨2009, 12, 31⟩ true true = none ∧
+    prokura69 ⟨2026, 12, 24⟩ true true false = some .besteht ∧ prokura69 ⟨2026, 12, 24⟩ true false true = some .besteht ∧ prokura69 ⟨2026, 12, 24⟩ true false false = some .nichtGeregelt ∧ prokura69 ⟨2026, 12, 24⟩ false true true = some .nichtGeregelt ∧ prokura69 ⟨2009, 12, 31⟩ true true true = none ∧
     errichtungMoeglich69a ⟨2026, 12, 24⟩ true = some .besteht ∧ errichtungMoeglich69a ⟨2026, 12, 24⟩ false = some .ausgeschlossen ∧ errichtungMoeglich69a ⟨2007, 6, 30⟩ true = none ∧ errichtungMoeglich69a ⟨2007, 7, 1⟩ true = some .besteht := by decide
 
 set_option maxRecDepth 10000 in
 /-- Errichtung am 1. April 2026: 30 Tage enden am 1. Mai (Staatsfeiertag, Freitag), der nächste Werktag ist der 4. Mai; sechs Monate enden am 1. Oktober. -/
 theorem no_schwebe_beispiele :
-    fristEnde69a ⟨2026, 4, 1⟩ none = some ⟨2026, 5, 1⟩ ∧ fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 1⟩, true, true⟩) = some ⟨2026, 10, 1⟩ ∧
-    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 2⟩, true, true⟩) = none ∧ fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 1⟩, false, true⟩) = some ⟨2026, 5, 1⟩ ∧
-    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 1⟩, true, false⟩) = none ∧ fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 4, 2⟩, true, true⟩) = some ⟨2026, 5, 1⟩ := by decide
+    fristEnde69a ⟨2026, 4, 1⟩ none = ⟨⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩⟩ ∧ fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 1⟩, true, true⟩) = ⟨⟨2026, 10, 1⟩, ⟨2026, 10, 1⟩⟩ ∧
+    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 2⟩, true, true⟩) = ⟨⟨2026, 5, 1⟩, ⟨2026, 10, 1⟩⟩ ∧ fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 10, 1⟩, false, true⟩) = ⟨⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩⟩ ∧
+    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 9, 1⟩, true, false⟩) = ⟨⟨2026, 5, 1⟩, ⟨2026, 9, 1⟩⟩ ∧ fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2027, 1, 1⟩, true, false⟩) = ⟨⟨2026, 5, 1⟩, ⟨2026, 10, 1⟩⟩ ∧
+    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 4, 2⟩, true, true⟩) = ⟨⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩⟩ := by decide
 
 set_option maxRecDepth 10000 in
 theorem no_schwebe_stand :
@@ -279,9 +299,33 @@ theorem no_schwebe_spaet :
 
 set_option maxRecDepth 10000 in
 theorem no_schwebe_verlaengert :
-    stand69a ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ none (some ⟨⟨2026, 10, 1⟩, true, false⟩) = some .offen ∧
+    stand69a ⟨2026, 4, 1⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 4, 20⟩) (some ⟨⟨2026, 10, 1⟩, true, false⟩) = some .oeffentlicheUrkunde ∧
+    stand69a ⟨2026, 4, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 4, 1⟩) (some ⟨⟨2027, 1, 1⟩, true, true⟩) = some .nichtErlangt ∧
+    stand69a ⟨2026, 4, 1⟩ ⟨2026, 9, 1⟩ (some ⟨2026, 9, 1⟩) (some ⟨⟨2027, 1, 1⟩, true, true⟩) = some .offen ∧
     stand69a ⟨2007, 6, 30⟩ ⟨2007, 7, 15⟩ none none = none ∧
     stand69a ⟨2007, 7, 1⟩ ⟨2007, 7, 15⟩ none none = some .schwebend := by decide
+
+/-! Die Fälle: Stichtag vor oder nach dem Fristende, Einlangen davor, danach oder nie; vereinbarte Frist fehlt, gültig (1. 9.), zu lang (1. 1. 2027), nicht angeführt, ohne Zustimmung aller. Errichtung am 1. April 2026. -/
+
+set_option maxRecDepth 10000 in
+theorem no_schwebe_tabelle :
+    -- keine Vereinbarung und ohne Zustimmung aller: 30 Tage (bis 4. Mai offen)
+    (∀ v ∈ [none, some (⟨⟨2026, 9, 1⟩, false, true⟩ : Verlaengerung69a)],
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 4, 20⟩ none v = some .schwebend ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 6, 1⟩ none v = some .nichtErlangt ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 4, 20⟩ (some ⟨2026, 4, 15⟩) v = some .oeffentlicheUrkunde ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 4, 15⟩) v = some .oeffentlicheUrkunde ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 4, 20⟩ (some ⟨2026, 6, 1⟩) v = some .schwebend ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 7, 1⟩) v = some .nichtErlangt ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 5⟩) v = some .nichtErlangt ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 6, 1⟩ (some ⟨2026, 5, 4⟩) v = some .offen) ∧
+    -- gültig bis 1. September
+    (stand69a ⟨2026, 4, 1⟩ ⟨2026, 9, 1⟩ none (some ⟨⟨2026, 9, 1⟩, true, true⟩) = some .schwebend ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 9, 2⟩ none (some ⟨⟨2026, 9, 1⟩, true, true⟩) = some .nichtErlangt ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 9, 2⟩ (some ⟨2026, 9, 1⟩) (some ⟨⟨2026, 9, 1⟩, true, true⟩) = some .oeffentlicheUrkunde ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 9, 2⟩ (some ⟨2026, 9, 2⟩) (some ⟨⟨2026, 9, 1⟩, true, true⟩) = some .nichtErlangt ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 8, 1⟩ (some ⟨2026, 10, 1⟩) (some ⟨⟨2026, 9, 1⟩, true, true⟩) = some .schwebend) ∧
+    -- zu lang (1. Jänner 2027) und nicht angeführt (1. September): bis 30 Tage sicher, nach sechs Monaten bzw. dem Tag sicher nicht, dazwischen offen
+    (∀ v ∈ [(⟨⟨2027, 1, 1⟩, true, true⟩ : Verlaengerung69a), ⟨⟨2026, 10, 1⟩, true, false⟩],
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 5, 1⟩ none (some v) = some .schwebend ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 7, 1⟩ none (some v) = some .offen ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 10, 1⟩ none (some v) = some .offen ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 10, 2⟩ none (some v) = some .nichtErlangt ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 12, 1⟩ (some ⟨2026, 5, 1⟩) (some v) = some .oeffentlicheUrkunde ∧ stand69a ⟨2026, 4, 1⟩ ⟨2026, 12, 1⟩ (some ⟨2026, 7, 1⟩) (some v) = some .offen ∧
+      stand69a ⟨2026, 4, 1⟩ ⟨2026, 12, 1⟩ (some ⟨2026, 10, 2⟩) (some v) = some .nichtErlangt) := by decide
 
 theorem no_herausgabe_69a :
     herausgabe69a ⟨2026, 12, 24⟩ false = some ⟨.ausgeschlossen, .ausgeschlossen, false⟩ ∧ herausgabe69a ⟨2026, 12, 24⟩ true = some ⟨.nichtGeregelt, .nichtGeregelt, true⟩ ∧
@@ -294,12 +338,12 @@ theorem no_herausgabe_69a :
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn1_NotariatsaktVollmacht :
     vorlage69 ⟨2010, 1, 1⟩ true false = some true ∧
-    anschluss69 ⟨2010, 1, 1⟩ false false = some .demPapieraktAnschliessen ∧
-    prokura69 ⟨2010, 1, 1⟩ true true = some .besteht ∧
+    anschluss69 ⟨2010, 1, 1⟩ false false = some [.demPapieraktAnschliessen] ∧
+    prokura69 ⟨2010, 1, 1⟩ true true false = some .besteht ∧
     belehrungErfuellt69a ⟨2007, 7, 1⟩ ⟨true, true, true⟩ = some true := by decide
 
 set_option maxRecDepth 10000 in
 theorem no_fassungsbeginn2_NotariatsaktVollmacht :
-    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 4, 30⟩, true, true⟩) = some ⟨2026, 5, 1⟩ := by decide
+    fristEnde69a ⟨2026, 4, 1⟩ (some ⟨⟨2026, 4, 30⟩, true, true⟩) = ⟨⟨2026, 5, 1⟩, ⟨2026, 5, 1⟩⟩ := by decide
 
 end AustrianLawLean.NO.NotariatsaktVollmacht

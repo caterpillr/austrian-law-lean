@@ -51,7 +51,8 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §63‘ (2 Treffer, beide gelesen 
 
 ## Befunde
 
-* **Fremde Sprache** nur auf ausdrückliches Verlangen und mit qualifiziertem Notar (`no_fremdsprache_beispiele`).
+* **Fremde Sprache** nur auf ausdrückliches Verlangen der Parteien, mit qualifiziertem Notar und mit Vermerk im Akt (`no_fremdsprache_beispiele`).
+* **Dolmetscher für einen Zeugen:** nicht nötig, wenn der Notar die Sprache darf und keine Partei widerspricht; verboten ist er nicht (`no_dolmetscher_beispiele`).
 * **Übersetzung** kann nur unterbleiben, wenn alle drei Voraussetzungen zusammentreffen (`no_uebersetzung_nur_kumulativ`).
 * **Fernübersetzung** seit 1. August 2024, wenn kein Dolmetscher in angemessener Zeit beigezogen werden kann, mit den Regeln der Zweiweg-Verbindung (`no_fernuebersetzung_beispiele`).
 
@@ -90,11 +91,11 @@ structure Qualifikation where
 def Qualifikation.genuegt (q : Qualifikation) : Bool :=
   q.gerichtsdolmetscher || (decide (120 ≤ q.ectsTranslation) && q.akademischerGrad) || q.uebersetzerFachpruefung
 
-/-- **§ 62 Abs 1:** Darf der Akt in der fremden Sprache aufgenommen werden? Nur, wenn die Parteien es ausdrücklich verlangen **und** der aufnehmende Notar oder Substitut qualifiziert ist, was im Akt angeführt werden muss.
+/-- **§ 62 Abs 1:** Ist der Akt in der fremden Sprache gehörig aufgenommen? Nur, wenn die Parteien es ausdrücklich verlangen, der aufnehmende Notar oder Substitut qualifiziert ist **und** das im Akt angeführt wird.
     * @key p62/abs1/satz1
     * @key p62/abs1/satz2 -/
-def fremdspracheZulaessig62 (stichtag : Datum) (ausdruecklichVerlangt : Bool) (q : Qualifikation) : Option Ausgang :=
-  abFassung ⟨2022, 7, 1⟩ stichtag (if ausdruecklichVerlangt && q.genuegt then .besteht else .ausgeschlossen)
+def fremdspracheZulaessig62 (stichtag : Datum) (ausdruecklichVerlangt : Bool) (q : Qualifikation) (imAktAngefuehrt : Bool) : Option Ausgang :=
+  abFassung ⟨2022, 7, 1⟩ stichtag (if ausdruecklichVerlangt && q.genuegt && imAktAngefuehrt then .besteht else .ausgeschlossen)
 
 /-- **§ 62 Abs 2:** Darf die Übersetzung in eine Landessprache unterbleiben? Nur, wenn der Akt vom Notar errichtet wird **und** alle Parteien darauf verzichten **und** kein inländisches Gericht und keine inländische Behörde sie verlangt.
     * @key p62/abs2/satz1
@@ -111,13 +112,13 @@ structure Gegenueberstellung62a where
   hervorhebenNoetig : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 62a:** Auf Verlangen einer Partei kann eine von den Parteien gemeinsam vorgelegte fremdsprachige Übersetzung dem verbindlichen Text gegenübergestellt werden; sie ist keine öffentliche Urkunde. Ohne Verlangen oder gemeinsame Vorlage sagt der Paragraph nichts.
+/-- **§ 62a:** Auf Verlangen einer Partei kann eine von den Parteien gemeinsam vorgelegte fremdsprachige Übersetzung dem von allen Parteien als verbindlich anerkannten Text gegenübergestellt werden; sie ist keine öffentliche Urkunde. Fehlt eines davon, sagt der Paragraph nichts.
     * @key p62a/t1/satz1
     * @key p62a/t1/satz2
     * @key p62a/t1/satz3 -/
-def gegenueberstellung62a (stichtag : Datum) (verlangtVonPartei gemeinsamVorgelegt : Bool) : Option Gegenueberstellung62a :=
+def gegenueberstellung62a (stichtag : Datum) (verlangtVonPartei gemeinsamVorgelegt textVonAllenAlsVerbindlichAnerkannt : Bool) : Option Gegenueberstellung62a :=
   abFassung ⟨2010, 1, 1⟩ stichtag
-    (if verlangtVonPartei && gemeinsamVorgelegt then ⟨.besteht, .ausgeschlossen, true⟩ else ⟨.nichtGeregelt, .nichtGeregelt, false⟩)
+    (if verlangtVonPartei && gemeinsamVorgelegt && textVonAllenAlsVerbindlichAnerkannt then ⟨.besteht, .ausgeschlossen, true⟩ else ⟨.nichtGeregelt, .nichtGeregelt, false⟩)
 
 /-! ## § 63: Dolmetscher -/
 
@@ -131,8 +132,8 @@ structure Verzicht63 where
   deriving DecidableEq, Repr
 
 /-- **§ 63 Abs 2:** Ist der Dolmetscher unnötig? Nur bei Kenntnis aller und Qualifikation des leitenden Notars; dann dürfen die Zeugen nicht vom Vorlesen ausgeschlossen werden und die Voraussetzungen sind im Akt anzuführen.
-    * @key p63/abs2/satz1
-    * @key p63/abs2/satz2 -/
+    Dass die Zeugen dann nicht vom Vorlesen ausgeschlossen werden dürfen, rechnet `ausschlussVomVorlesen58`, die Anführung `verletzt54bis65`.
+    * @key p63/abs2/satz1 -/
 def dolmetscherEntbehrlich63 (stichtag : Datum) (v : Verzicht63) : Option Bool :=
   abFassung ⟨2022, 7, 1⟩ stichtag (v.notarKundig && v.zeugenOderZweiterNotarKundig && v.leitung.genuegt)
 
@@ -198,14 +199,21 @@ structure Zeugenlage65 where
   parteiDagegen : Bool
   deriving DecidableEq, Repr
 
+/-- Ob für den Zeugen ein Dolmetscher beizuziehen ist. ‚Entbehrlich‘ heißt nicht verboten. -/
+inductive DolmetschPflicht65 where
+  | noetig
+  | entbehrlich
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
 /-- **§ 65 Abs 1 und 3:** Muss für den Zeugen ein Dolmetscher beigezogen werden? Entbehrlich, wenn der Notar berechtigt ist und keine Partei sich dagegen ausspricht.
     * @key p65/abs1/satz2
     * @key p65/abs3 -/
-def dolmetscherFuerZeugen65 (stichtag : Datum) (l : Zeugenlage65) : Option Ausgang :=
+def dolmetscherFuerZeugen65 (stichtag : Datum) (l : Zeugenlage65) : Option DolmetschPflicht65 :=
   abFassung ⟨2006, 1, 1⟩ stichtag
     (if !(l.zeugenNotwendig && l.sprachunkundigerZeugeGewuenscht) then .nichtGeregelt
-     else if l.notarQualifiziert.genuegt && !l.parteiDagegen then .ausgeschlossen
-     else .besteht)
+     else if l.notarQualifiziert.genuegt && !l.parteiDagegen then .entbehrlich
+     else .noetig)
 
 /-- **§ 65 Abs 2 (nach Abs 3 sinngemäß auch ohne Dolmetscher):** Wurde der Inhalt dem Zeugen in Gegenwart der Parteien verständlich gemacht und das im Akt angeführt?
     * @key p65/abs2 -/
@@ -219,12 +227,13 @@ def keineQualifikation : Qualifikation := ⟨false, 0, false, false⟩
 def musterVerzicht63 : Verzicht63 := ⟨true, true, gerichtsdolmetsch⟩
 
 theorem no_fremdsprache_beispiele :
-    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true gerichtsdolmetsch = some .besteht ∧ fremdspracheZulaessig62 ⟨2026, 12, 24⟩ false gerichtsdolmetsch = some .ausgeschlossen ∧
-    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true keineQualifikation = some .ausgeschlossen ∧ fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 120, true, false⟩ = some .besteht ∧
-    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 119, true, false⟩ = some .ausgeschlossen ∧ fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 120, false, false⟩ = some .ausgeschlossen ∧
-    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 0, false, true⟩ = some .besteht ∧ fremdspracheZulaessig62 ⟨2022, 6, 30⟩ true gerichtsdolmetsch = none ∧ fremdspracheZulaessig62 ⟨2022, 7, 1⟩ true gerichtsdolmetsch = some .besteht ∧
-    gegenueberstellung62a ⟨2026, 12, 24⟩ true true = some ⟨.besteht, .ausgeschlossen, true⟩ ∧ gegenueberstellung62a ⟨2026, 12, 24⟩ false true = some ⟨.nichtGeregelt, .nichtGeregelt, false⟩ ∧
-    gegenueberstellung62a ⟨2026, 12, 24⟩ true false = some ⟨.nichtGeregelt, .nichtGeregelt, false⟩ ∧ gegenueberstellung62a ⟨2009, 12, 31⟩ true true = none ∧ gegenueberstellung62a ⟨2010, 1, 1⟩ true true = some ⟨.besteht, .ausgeschlossen, true⟩ := by decide
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true gerichtsdolmetsch true = some .besteht ∧ fremdspracheZulaessig62 ⟨2026, 12, 24⟩ false gerichtsdolmetsch true = some .ausgeschlossen ∧
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true keineQualifikation true = some .ausgeschlossen ∧ fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 120, true, false⟩ true = some .besteht ∧
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 119, true, false⟩ true = some .ausgeschlossen ∧ fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 120, false, false⟩ true = some .ausgeschlossen ∧
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true ⟨false, 0, false, true⟩ true = some .besteht ∧ fremdspracheZulaessig62 ⟨2022, 6, 30⟩ true gerichtsdolmetsch true = none ∧ fremdspracheZulaessig62 ⟨2022, 7, 1⟩ true gerichtsdolmetsch true = some .besteht ∧
+    fremdspracheZulaessig62 ⟨2026, 12, 24⟩ true gerichtsdolmetsch false = some .ausgeschlossen ∧
+    gegenueberstellung62a ⟨2026, 12, 24⟩ true true true = some ⟨.besteht, .ausgeschlossen, true⟩ ∧ gegenueberstellung62a ⟨2026, 12, 24⟩ false true true = some ⟨.nichtGeregelt, .nichtGeregelt, false⟩ ∧
+    gegenueberstellung62a ⟨2026, 12, 24⟩ true false true = some ⟨.nichtGeregelt, .nichtGeregelt, false⟩ ∧ gegenueberstellung62a ⟨2009, 12, 31⟩ true true true = none ∧ gegenueberstellung62a ⟨2026, 12, 24⟩ true true false = some ⟨.nichtGeregelt, .nichtGeregelt, false⟩ ∧ gegenueberstellung62a ⟨2010, 1, 1⟩ true true true = some ⟨.besteht, .ausgeschlossen, true⟩ := by decide
 
 theorem no_uebersetzung_nur_kumulativ :
     uebersetzungEntbehrlich62 ⟨2026, 12, 24⟩ true true false = some .besteht ∧ uebersetzungEntbehrlich62 ⟨2026, 12, 24⟩ false true false = some .ausgeschlossen ∧
@@ -243,9 +252,9 @@ theorem no_dolmetscher_beispiele :
     schritte64 ⟨2026, 12, 24⟩ true false = some [.willenDurchDolmetschErforschen, .aktInLandesspracheAbfassen, .aufsatzUebersetzenLassen] ∧
     schritte64 ⟨2026, 12, 24⟩ true true = some [.willenDurchDolmetschErforschen, .aktInLandesspracheAbfassen, .aufsatzUebersetzenLassen, .uebersetzungBeiheften] ∧
     schritte64 ⟨2026, 12, 24⟩ false true = some [] ∧ schritte64 ⟨1871, 9, 13⟩ true true = none ∧
-    dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, true, keineQualifikation, false⟩ = some .besteht ∧ dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, true, gerichtsdolmetsch, false⟩ = some .ausgeschlossen ∧
-    dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, true, gerichtsdolmetsch, true⟩ = some .besteht ∧ dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨false, true, keineQualifikation, false⟩ = some .nichtGeregelt ∧
-    dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, false, keineQualifikation, false⟩ = some .nichtGeregelt ∧ dolmetscherFuerZeugen65 ⟨2005, 12, 31⟩ ⟨true, true, keineQualifikation, false⟩ = none ∧ dolmetscherFuerZeugen65 ⟨2006, 1, 1⟩ ⟨true, true, keineQualifikation, false⟩ = some .besteht ∧
+    dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, true, keineQualifikation, false⟩ = some .noetig ∧ dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, true, gerichtsdolmetsch, false⟩ = some .entbehrlich ∧
+    dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, true, gerichtsdolmetsch, true⟩ = some .noetig ∧ dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨false, true, keineQualifikation, false⟩ = some .nichtGeregelt ∧
+    dolmetscherFuerZeugen65 ⟨2026, 12, 24⟩ ⟨true, false, keineQualifikation, false⟩ = some .nichtGeregelt ∧ dolmetscherFuerZeugen65 ⟨2005, 12, 31⟩ ⟨true, true, keineQualifikation, false⟩ = none ∧ dolmetscherFuerZeugen65 ⟨2006, 1, 1⟩ ⟨true, true, keineQualifikation, false⟩ = some .noetig ∧
     verstaendlichmachung65 ⟨2026, 12, 24⟩ true true = some true ∧ verstaendlichmachung65 ⟨2026, 12, 24⟩ false true = some false ∧ verstaendlichmachung65 ⟨2026, 12, 24⟩ true false = some false ∧
     verstaendlichmachung65 ⟨2005, 12, 31⟩ true true = none ∧ verstaendlichmachung65 ⟨2006, 1, 1⟩ true true = some true := by decide
 
