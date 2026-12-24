@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.Fassung
 
 /-!
 # Flurverfassung: Umlage der gemeinsamen Kosten nach dem Wert der Grundabfindungen (gemeinsamer Baustein)
@@ -10,6 +11,11 @@ umlegen. Der Wortlaut ist in jedem Gesetz eigens: K-FLG § 115 Abs 2 Satz 1 (Kä
 wenn nicht anderes vereinbart worden ist, … auf die Parteien nach dem Verhältnis der Werte ihrer Grundabfindungen
 umzulegen.“ Oö. FLG § 16 Abs 2 (`LOO12001983`): „Der Grund für gemeinsame Anlagen ist von den Parteien im Verhältnis der
 Werte ihrer Grundabfindungen aufzubringen, soweit er durch vorhandene gemeinsame Anlagen nicht gedeckt ist.“
+
+## Geltungsbeginn
+
+Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
+Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
 
 ## Lesarten
 
@@ -44,6 +50,19 @@ namespace AustrianLawLean.Flurverfassung.Umlage
 siehe Dateikopf). Ist `summe = 0`, ist die Umlage `0`. -/
 def umlageCent (kostenCent wert summe : Nat) : Nat :=
   if summe = 0 then 0 else kostenCent * wert / summe
+
+/-- Umlage für einen Stichtag: nur, wenn die Fassung mit dem Datum `ab` (Zahl `JJJJMMTT`) gilt; sonst `none`
+(Baustein `Flurverfassung.Fassung`). -/
+def umlageAb (ab stichtag kostenCent wert summe : Nat) : Option Nat :=
+  if AustrianLawLean.Flurverfassung.Fassung.fassungGilt ab stichtag then some (umlageCent kostenCent wert summe) else none
+
+/-- Vor dem Datum der Fassung gibt es keine Umlage im Modell (`none`), auch bei gleichen Zahlen. -/
+theorem umlageAb_vor : umlageAb 19790808 19780101 100000 1 3 = none := by
+  decide
+
+/-- Am Datum der Fassung (8. August 1979, Kärnten § 115) gilt die Umlage: 100 000 Cent mit Wert 1 von 3 ergeben 33 333 Cent. -/
+theorem umlageAb_am : umlageAb 19790808 19790808 100000 1 3 = some 33333 := by
+  decide
 
 /-- Umlage mit Rest (Lesart): Werte 1 und 2 bei der Summe 3 und 100 000 Cent ergeben 33 333 und 66 666 Cent, zusammen
 99 999 Cent. Der Cent Rest ist im Modell nicht verteilt. -/

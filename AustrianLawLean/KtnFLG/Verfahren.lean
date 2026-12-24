@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.Fassung
 import AustrianLawLean.Flurverfassung.UVP
 
 /-!
@@ -25,6 +26,13 @@ Wortlaut (Auszug):
 
 Modelliert werden fünf Stellen: die Anwesenheitsquoren der Wahl (§ 11 Abs 1) und des Vorstandsbeschlusses (§ 11 Abs 4),
 die Entscheidung bei Stimmengleichheit (§ 11 Abs 4), die Schwellen der UVP-Pflicht (§ 20a Abs 2) sowie die Mindestlänge der Auflagefrist (§ 20b Abs 4).
+
+## Geltungsbeginn
+
+Die UVP-Schwellen (§ 20a Abs 2) und die Auflagefrist (§ 20b Abs 4) gelten nach RIS „ab“ seit 1. Jänner 2014; davor `offen`
+(Funktionen `uvpPflichtKtnAm`, `auflageFristKtnAm`). § 11 und § 115 gelten nach RIS „ab“ seit der Stammfassung vom 8. August 1979.
+Gelesen: §§ 117 bis 119 (Strafen, Verweisungen, Umsetzung von Unionsrecht). Frühere Wortlaute der modellierten Stellen sind nicht
+hinterlegt; ob § 11 Abs 4 oder § 20b vor 2014 anders lauteten, ist nicht geprüft.
 
 ## Lesarten
 
@@ -83,7 +91,7 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
 namespace AustrianLawLean.KtnFLG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Flurverfassung.UVP (uvpEntwaesserung uvpGelaende uvpPflicht)
+open AustrianLawLean.Flurverfassung.UVP (uvpEntwaesserung uvpGelaende uvpPflicht uvpPflichtAb uvpPflichtAb_vor)
 
 /-- § 11 Abs 1 Satz 2 K-FLG: Bei der Wahl des Vorstandes ist die Anwesenheit von mindestens einem Drittel der
 Grundeigentümer erforderlich. Mit `eigentuemer` als Anzahl und `anwesend` als Anzahl der Anwesenden: `3 · anwesend ≥ eigentuemer`. -/
@@ -99,6 +107,11 @@ def vorstandBeschlussfaehig (mitglieder anwesend : Nat) : Bool :=
 Stimme des Obmannes (`obmannJa`). Die Stimme des Obmannes zählt schon in `ja` oder `nein`. -/
 def vorstandBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
   decide (nein < ja) || (decide (ja = nein) && obmannJa)
+
+/-- UVP-Pflicht nach § 20a Abs 2 K-FLG für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“ von
+§ 20a und § 20b); davor `offen`, weil die frühere Fassung nicht hinterlegt ist. -/
+def uvpPflichtKtnAm (stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
+  uvpPflichtAb 20140101 stichtag a b c d
 
 /-- § 20b Abs 4 Satz 1 K-FLG: Auflagefrist mindestens sechs Wochen, das sind 42 Tage. -/
 def auflageFristGenuegt (tage : Nat) : Bool :=
@@ -142,6 +155,19 @@ theorem uvp_offen : uvpPflicht false false .offen .nein = .offen := by
 /-- Eine erfüllte Schwelle genügt (§ 20a Abs 2 lit a): lit a erfüllt ergibt `ja`, auch bei offener Wertung. -/
 theorem uvp_ja_bei_lit_a : uvpPflicht true false .offen .offen = .ja := by
   rfl
+
+/-- Stichtag vor 2014: die UVP-Pflicht ist offen, auch bei erfüllter Schwelle (Fassung ab 1. Jänner 2014). -/
+theorem ktn_uvp_vor_2014 : uvpPflichtKtnAm 20131231 true false .nein .nein = .offen := by
+  exact uvpPflichtAb_vor _ _ _ _
+
+/-- Auflagefrist für einen Stichtag (§ 20b Abs 4, Fassung ab 1. Jänner 2014): davor `offen`. -/
+def auflageFristKtnAm (stichtag tage : Nat) : Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
+    (Wertung.ofBool (auflageFristGenuegt tage))
+
+/-- Stichtag vor 2014: die Auflagefrist ist offen, auch bei 42 Tagen. -/
+theorem auflage_ktn_vor_2014 : auflageFristKtnAm 20131231 42 = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 /-- Grenze der Auflagefrist (§ 20b Abs 4 Satz 1): 41 Tage genügen nicht, 42 Tage genügen. -/
 theorem auflage_grenze :

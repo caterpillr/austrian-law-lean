@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Flurverfassung.Zustimmung
+import AustrianLawLean.Flurverfassung.Fassung
 
 /-!
 # Burgenländisches Flurverfassungs-Landesgesetz: Ausschuss, Verwaltungsausschuss, Teilungs- und Regelungsantrag, Zustimmung
@@ -31,6 +32,14 @@ Abs 4 und 5), die Größe des Verwaltungsausschusses einer Agrargemeinschaft (§
 (§ 62 Abs 1) und des Regelungsantrags (§ 81 Abs 2) sowie das Zustimmungsquorum zur vorläufigen Übernahme (§ 26 Abs 1 lit e,
 im gemeinsamen Baustein `Flurverfassung/Zustimmung.lean`). Die Umlage nach dem Wert der Grundabfindungen (§ 104 Abs 1) steht im
 Baustein `Flurverfassung/Umlage.lean`; die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
+
+## Geltungsbeginn
+
+Nach RIS „ab“: § 9 seit 8. September 1979; § 26 seit 1. Jänner 2014 (§ 109 Abs 1 Bgld. FLG: die Fassung des Gesetzes LGBl. Nr. 79/2013
+tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 seit 2. März 2022; § 62 und § 81 seit der Stammfassung
+(22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2022 `none`) prüfen
+den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1. § 109 Abs 2 ff. ist nicht gelesen.
+Frühere Wortlaute sind nicht hinterlegt.
 
 ## Lesarten
 
@@ -98,6 +107,18 @@ Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 n
 def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
   if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
 
+/-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): die Stufen gelten ab dem 2. März 2022 (RIS „ab“ von § 50);
+davor `none` (die frühere Fassung ist nicht hinterlegt, also nicht „nein“, sondern unbekannt). -/
+def verwaltungsausschussAm (stichtag mitglieder : Nat) : Option Nat :=
+  if AustrianLawLean.Flurverfassung.Fassung.fassungGilt 20220302 stichtag then
+    some (verwaltungsausschussGroesse mitglieder)
+  else none
+
+/-- Zustimmungsquorum nach § 26 Abs 1 lit e für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“); davor `offen`. -/
+def zustimmungAm (stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelZustimmung ja nein schweigend))
+
 /-- § 62 Abs 1 Bgld. FLG: Teilungsverfahren auf Antrag von mindestens zwei Dritteln der Anteile (`3 · antrag ≥ 2 · gesamt`). -/
 def teilungsantragZweiDrittel (anteileAntrag anteileGesamt : Nat) : Bool :=
   decide (2 * anteileGesamt ≤ 3 * anteileAntrag)
@@ -151,6 +172,18 @@ theorem ausschuss_gleichstand_bgld :
     ausschussBeschlossen 3 3 true = true ∧ ausschussBeschlossen 3 3 false = false ∧
     ausschussBeschlossen 4 3 false = true := by
   decide
+
+/-- Stichtag vor dem 2. März 2022: keine Größe bekannt (`none`), nicht „fünf“ und nicht „elf“. -/
+theorem verwaltungsausschuss_vor_2022 : verwaltungsausschussAm 20220301 51 = none := by
+  decide
+
+/-- Stichtag ab dem 2. März 2022: 51 Mitglieder ergeben sieben. -/
+theorem verwaltungsausschuss_ab_2022 : verwaltungsausschussAm 20220302 51 = some 7 := by
+  decide
+
+/-- Stichtag vor 2014: das Zustimmungsquorum ist offen. -/
+theorem zustimmung_bgld_vor_2014 : zustimmungAm 20131231 1 0 2 = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 /-- Zustimmung nach Köpfen (§ 26 Abs 1 lit e, Baustein): vier von sechs Köpfen genügen, drei von sechs nicht. -/
 theorem zustimmung_koepfe :

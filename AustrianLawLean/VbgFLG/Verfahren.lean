@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Flurverfassung.Zustimmung
+import AustrianLawLean.Flurverfassung.Fassung
 
 /-!
 # Vorarlberger Flurverfassungsgesetz: Zustimmung nach Fläche, Einzelteilung, Antragsfrist des Naturschutzanwalts
@@ -22,6 +23,14 @@ Modelliert werden drei Stellen: das Zustimmungsquorum zur vorläufigen Übernahm
 das Quorum der Einzelteilung (§ 40 Abs 3) und die Frist des Naturschutzanwalts für den Antrag auf Feststellung der UVP-Pflicht
 (§ 16b Abs 2). Die Umlage nach dem Wert der Abfindungsansprüche (§ 15 Abs 2) steht im Baustein `Flurverfassung/Umlage.lean`,
 die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
+
+## Geltungsbeginn
+
+Nach RIS „ab“: § 15, § 40 seit der Stammfassung vom 6. Februar 1979; § 22 seit 1. Jänner 2014 (Gewichtung nach Fläche, davor
+`offen`, Funktion `zustimmungFlaecheAm`); § 16a und § 16b seit 16. Juli 2025 (Anmerkung: zuletzt geändert durch LGBl. Nr. 37/2025;
+davor `offen`, Funktion `antragInFristAm`). Gelesen: § 111 (Inkrafttreten, Übergang vom Gesetz von 1921), § 113 Abs 1 (Novelle
+LGBl. Nr. 4/2022, in Kraft 1. Juli 2022), § 109 Abs 1 (Übertretungen) und § 92 (Übergangsverfügungen). Die Vorfassungen von § 16a
+und § 16b (vor 2025) sind nicht gelesen.
 
 ## Lesarten
 
@@ -65,6 +74,12 @@ open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
 def zweiDrittelFlaeche (flaecheZustimmend flaecheGesamt : Nat) : Bool :=
   decide (2 * flaecheGesamt ≤ 3 * flaecheZustimmend)
 
+/-- Zustimmung nach Fläche für einen Stichtag (§ 22 Abs 1 lit d): die Fassung mit der Gewichtung nach Fläche gilt ab dem
+1. Jänner 2014 (RIS „ab“ von § 22); davor `offen`. -/
+def zustimmungFlaecheAm (stichtag flaecheZustimmend flaecheGesamt : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelFlaeche flaecheZustimmend flaecheGesamt))
+
 /-- § 40 Abs 3 Vbg.: Einzelteilung, wenn mindestens ein Drittel der bekannten Teilgenossen die Auflösung erklärt
 (`3 · erklaert ≥ bekannt`). Bei Waldgrundstücken zwei Drittel (`waldZweiDrittel`). -/
 def einzelteilungZustimmung (erklaert bekannt : Nat) (wald : Bool) : Bool :=
@@ -74,6 +89,10 @@ def einzelteilungZustimmung (erklaert bekannt : Nat) (wald : Bool) : Bool :=
 Dateikopf): `tage ≤ 42`. -/
 def antragInFrist (tageNachZustellung : Nat) : Bool :=
   decide (tageNachZustellung ≤ 42)
+
+/-- Stichtag vor 2014: die Gewichtung nach Fläche ist offen, auch wenn 70 von 100 Ar genügen würden. -/
+theorem zustimmung_flaeche_vor_2014 : zustimmungFlaecheAm 20131231 70 100 = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 /-- Gewicht nach Fläche (§ 22 Abs 1 lit d): eine Partei mit 70 von 100 Ar genügt allein, nach Köpfen (eins von drei) nicht. -/
 theorem flaeche_nicht_koepfe :
@@ -90,6 +109,15 @@ theorem einzelteilung_grenze :
     einzelteilungZustimmung 2 6 false = true ∧ einzelteilungZustimmung 1 6 false = false ∧
     einzelteilungZustimmung 4 6 true = true ∧ einzelteilungZustimmung 3 6 true = false := by
   decide
+
+/-- Frist des Naturschutzanwalts für einen Stichtag (§ 16b Abs 2, Fassung ab 16. Juli 2025): davor `offen`. -/
+def antragInFristAm (stichtag tage : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (antragInFrist tage))
+
+/-- Stichtag vor dem 16. Juli 2025: die Frist ist offen, auch am 42. Tag. -/
+theorem antrag_frist_vor_2025 : antragInFristAm 20250715 42 = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 /-- Frist des Naturschutzanwalts (§ 16b Abs 2): am 42. Tag rechtzeitig, am 43. nicht mehr. -/
 theorem antrag_frist_grenze : antragInFrist 42 = true ∧ antragInFrist 43 = false := by
