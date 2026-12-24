@@ -1,11 +1,12 @@
 import AustrianLawLean.StudHG.Vertrag
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Heimbetrieb
+import AustrianLawLean.StudHG.Ausnahmen
 
 /-!
 # Fragen: Wohnen im Studentenheim
 
-Beispielfragen an die Module `StudHG/Vertrag.lean`, `StudHG/Verlaengerung.lean` und `StudHG/Heimbetrieb.lean` (Studentenheimgesetz).
+Beispielfragen an die Module `StudHG/Vertrag.lean`, `StudHG/Verlaengerung.lean`, `StudHG/Heimbetrieb.lean` und `StudHG/Ausnahmen.lean` (Studentenheimgesetz).
 Die Antworten gelten im Modell (siehe Dateikopf der Module, Abschnitt „Lesarten“). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -70,6 +71,41 @@ open StudHG.Verlaengerung in
 theorem frage_verlaengerung :
     anspruch ⟨4, 7, false, false, 0, false⟩ .offen .offen .offen = .nein ∧
     anspruch ⟨4, 6, false, false, 0, false⟩ .offen .offen .offen = .ja := by
+  decide
+
+open StudHG.Ausnahmen in
+/-- **Frage:** Im Studentenheim wurde ein Bewohner bei einer strafbaren Handlung gegen einen Mitbewohner erwischt. Darf der Betreiber den
+    Vertrag sofort auflösen, wenn die Heimvertretung vorher nicht angehört wurde?
+    **Antwort:** Nein, im Modell nicht, außer die Heimvertretung kann in dieser Zeit nicht zusammentreten und es liegt Gefahr in
+    Verzug vor. Nach § 12 Abs 5 StudHG kann der Betreiber „nach Anhörung der Heimvertretung“ auflösen; § 12 Abs 6 StudHG erlaubt die
+    Auflösung ohne Anhörung nur „in Zeiten, in denen die Heimvertretung nicht zusammentreten kann“, „bei Gefahr in Verzug“. Annahmen:
+    Der Grund (die Tat) steht fest; ob Gefahr in Verzug vorliegt, ist hier als Tatsache angenommen. Die schriftliche Verständigung
+    nach Abs 6 Satz 2 ist nicht modelliert (eine Pflicht ohne eigene Rechtsfolge). -/
+theorem frage_sofortaufloesung :
+    aufloesungZulaessig ⟨.strafbareHandlung, .ja, false, false, .ja⟩ = .nein ∧
+    aufloesungZulaessig ⟨.strafbareHandlung, .ja, false, true, .ja⟩ = .ja := by
+  decide
+
+open StudHG.Ausnahmen in
+/-- **Frage:** Das Studentenheim hat im Moment freie Plätze. Kann es einer Person, die nicht studiert, einen kurzfristigen Gastvertrag
+    anbieten, und ist das bei vollem Heim auch möglich?
+    **Antwort:** Ja bei freien Plätzen, im Modell; bei vollem Heim nein. Nach § 5b Abs 1 Satz 1 StudHG „können kurzfristige
+    Gastverträge“ nur abgeschlossen werden, „wenn ein Studentenheim nicht ausgelastet ist“, und nur mit Personen, „die keine
+    Studierenden gemäß § 4 Abs. 1 sind“. Lesart: Die Bedingung steht vor der Befugnis. Die Dauer bis zum Ende des Studentenheimjahres
+    ist in `StudHG/Vertrag.lean` modelliert. -/
+theorem frage_gastvertrag :
+    gastvertragZulaessig false false = true ∧ gastvertragZulaessig true false = false := by
+  decide
+
+open StudHG.Ausnahmen in
+/-- **Frage:** Ich bin Studienanfänger und möchte einen Vertrag über 24 Monate. Muss ich das ausdrücklich verlangen?
+    **Antwort:** Ja, im Modell (für Studienanfänger). Nach § 5a Abs 2 Satz 1 StudHG ist der Vertrag mit Studienanfängern „auf 24 Monate abzuschließen, wenn
+    dies vom Studierenden ausdrücklich verlangt wird“. Ohne Verlangen gilt Abs 1 (12 Monate). Für andere Studierende nennt der Text
+    keine 24-Monats-Form ausdrücklich; das Modell lässt sie daher „offen“ (nicht „nein“, denn das wäre ein Umkehrschluss, Lesart).
+    Die Information nach Satz 2 ist nicht modelliert. -/
+theorem frage_zweijahresvertrag :
+    zweijahresvertragZulaessig true true = .ja ∧ zweijahresvertragZulaessig true false = .nein ∧
+    zweijahresvertragZulaessig false true = .offen := by
   decide
 
 end AustrianLawLean.Fragen.Studentenheim
