@@ -67,7 +67,7 @@ modelliert.
 * Inhalt der Meldung (§ 5 Abs 2, 3), Jahresliste bis 15. Jänner (§ 5 Abs 5), Dienstzettel (§ 8), Entgeltverzeichnis (§ 8 Abs 3), Ausgabenachweise (§ 10), Mengenbeschränkung (§ 14 Abs 2), Lieferfristen (§ 14 Abs 3),
   Heimarbeit von im Betrieb Beschäftigten (§ 15), Verbote nach § 17.
 * Entgeltersatz bei Pflege (§ 26 Abs 2: Höhe nach dem täglichen Wochengeld nach § 102a Abs 5 GSVG), Mitteilungspflichten (§ 26 Abs 3), Versicherungsschutz nach § 122 ASVG.
-* Anspruch auf Vergabe von Arbeit in der Woche nach Zugang der Auflösung und die Entschädigung (§ 27a Abs 3 bis 7; die Höhe in `HeimarbG.Entgelt`), Verlust der Ansprüche (§ 27a Abs 8), Abfertigung (§ 27b),
+* Anspruch auf Vergabe von Arbeit in der Woche nach Zugang der Auflösung und die Entschädigung (§ 27a Abs 3 bis 7; die Höhe in `HeimarbG.Entgelt`), Verlust der Ansprüche (§ 27a Abs 8) und Abfertigung (§ 27b) in `HeimarbG.Aufloesung`,
   Heimarbeitstarife und Gesamtverträge (§§ 34 bis 50), Ausgabeverbot nach § 65.
 * Konkurrenz mit strengeren Strafen nach anderen Vorschriften („sofern die Tat nicht nach anderen Vorschriften strenger zu bestrafen ist“): das Modell nennt nur den Rahmen des § 64.
 
