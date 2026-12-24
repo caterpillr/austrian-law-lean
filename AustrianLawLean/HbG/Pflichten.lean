@@ -226,6 +226,9 @@ theorem fenster_nur_bei_allen_sicherungen (l : Fensterlage) (h : fensterputzenJa
     simpa [Bool.and_eq_true, and_assoc] using hh
   · cases h
 
+example : (⟨true, true, true, true, true, true⟩ : Fensterlage).sicherheitsguertel = true :=
+  (fenster_nur_bei_allen_sicherungen ⟨true, true, true, true, true, true⟩ (by decide)).2.2.2.1
+
 /-- **Beispiele:** Alle Voraussetzungen: dreimal jährlich; ohne Sicherheitsgürtel keine Pflicht. -/
 theorem hbg_fenster_beispiele :
     fensterputzenJaehrlich ⟨true, true, true, true, true, true⟩ = some 3 ∧
@@ -264,6 +267,9 @@ theorem zusatzdienst_schluessig :
   cases v <;> first
     | rfl
     | exact absurd rfl hv
+
+example : zusatzdienstLohnWortlaut .keine = zusatzdienstLohnOgh .keine :=
+  zusatzdienst_schluessig.2.2 .keine (by decide)
 
 /-- Wer eine Auskunft über Privat- und Familienverhältnisse verlangt. -/
 inductive Empfaenger where
@@ -311,6 +317,9 @@ theorem sicherstellung_ohne_inkasso (b a : Nat) (v : Bool) :
     sicherstellungZulaessig false b a v = .nein ∧ rueckforderbar (sicherstellungZulaessig false b a v) = .ja := by
   unfold sicherstellungZulaessig rueckforderbar
   simp [Wertung.nicht]
+
+example : rueckforderbar (sicherstellungZulaessig false 50000 20000 true) = .ja :=
+  (sicherstellung_ohne_inkasso 50000 20000 true).2
 
 /-- **Beispiele (§ 26):** Mit Inkasso in Höhe des anvertrauten Betrags zulässig, ein Cent mehr nicht, in Bargeld nicht, weniger
     offen. -/

@@ -187,6 +187,9 @@ theorem verlaengerung_nie_bei_feststehendem_mangel (art : Aufloesung) (antrag ab
   · subst h
     cases antragsfristGewahrt art antrag ablauf <;> cases e <;> rfl
 
+example : verlaengerungZuBewilligen .entlassung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ .ja .nein = .nein :=
+  verlaengerung_nie_bei_feststehendem_mangel .entlassung ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ .ja .nein (Or.inr (Or.inr rfl))
+
 /-- § 23 Abs 3: Spätester Termin, bis zu dem verlängert werden darf: fünf Monate (Kündigung und Austritt) bzw. vier Wochen
     (Entlassung) nach dem Ablauf der ursprünglichen Räumungsfrist; für Abläufe vor 2000 `none`. -/
 def hoechstTermin (art : Aufloesung) (ablauf : Datum) : Option Datum :=
@@ -221,6 +224,8 @@ def teilbeschraenkung (antragEigentuemer weiterleistungVerlangt : Bool) (notwend
 theorem teilraeumung_nie_bei_weiterdienst (a : Bool) (n : Wertung) : teilbeschraenkung a true n = .nein := by
   unfold teilbeschraenkung
   cases a <;> cases n <;> rfl
+
+example : teilbeschraenkung true true .ja = .nein := teilraeumung_nie_bei_weiterdienst true .ja
 
 /-- § 23 Abs 5 Satz 3: Ist die Verlängerung zu widerrufen? Antrag des Hauseigentümers während laufender Verlängerung, und
     Dienstverweigerung nach verlangter Weiterleistung, oder es tritt während der Verlängerung ein Grund ein, der nach § 20 zur
@@ -290,6 +295,8 @@ def teilraeumungNachTod (erforderlich : Wertung) (hinterbliebeneDienen : Bool) :
 /-- **Satz (Weiterdienst sperrt die Teilräumung nach dem Tod):** Solange die Hinterbliebenen dienen, besteht das Recht nicht. -/
 theorem tod_teilraeumung_nie_bei_weiterdienst (e : Wertung) : teilraeumungNachTod e true = .nein := by
   cases e <;> rfl
+
+example : teilraeumungNachTod .ja true = .nein := tod_teilraeumung_nie_bei_weiterdienst .ja
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (§ 24):** Tod am 15. Jänner 2026, 12 Dienstjahre, ohne Weiterarbeit drei Monate: 15. April; mit Weiterarbeit fünf

@@ -173,6 +173,8 @@ theorem fassung2000_nie_mehr (u : Ursache) (dj w : Nat) : prozentStand false u d
     all_goals omega
   · simp [prozentStand]
 
+example : prozentStand false .krankheit 6 3 ≤ prozentStand true .krankheit 6 3 := fassung2000_nie_mehr .krankheit 6 3
+
 /-- **Satz (Verschulden nimmt den Anspruch):** Bei Krankheit, die vorsätzlich oder grob fahrlässig herbeigeführt wurde, gebührt
     nach § 14 Abs 1 (beide Fassungen) in keiner Woche und bei keiner Dienstdauer Entgelt (nach Dienstantritt). -/
 theorem entgelt_krankheit_verschuldet (v : Verhinderung) (hk : v.ursache = .krankheit)
@@ -180,6 +182,11 @@ theorem entgelt_krankheit_verschuldet (v : Verhinderung) (hk : v.ursache = .kran
     (hd : v.nachDienstantritt = true) : entgelt v = .prozent 0 := by
   unfold entgelt
   simp [hk, hv, ha, hd]
+
+example : entgelt
+    { ursache := .krankheit, nachDienstantritt := true, vorsaetzlichOderGrobFahrlaessig := .ja,
+      arbeitsjahrBeginn := ⟨2026, 1, 1⟩, dienstjahre := 3, woche := 2 } = .prozent 0 :=
+  entgelt_krankheit_verschuldet _ rfl rfl (by decide) rfl
 
 /-- **Satz (Unfall und Verschulden offen):** Bei Arbeitsunfall und vorsätzlicher Herbeiführung ist der Anspruch in jeder Woche der
     Staffel offen (**Lesart**). -/
@@ -191,6 +198,11 @@ theorem entgelt_unfall_verschuldet_offen (v : Verhinderung) (hk : v.ursache = .a
   rw [hk] at hp
   simp [hk, hv, ha, hd, hp]
 
+example : entgelt
+    { ursache := .arbeitsunfallOderBerufskrankheit, nachDienstantritt := true, vorsaetzlichOderGrobFahrlaessig := .ja,
+      arbeitsjahrBeginn := ⟨2026, 1, 1⟩, dienstjahre := 3, woche := 2 } = .offen :=
+  entgelt_unfall_verschuldet_offen _ rfl rfl (by decide) rfl (by decide)
+
 /-- **Satz (Ohne Verschulden wie die Staffel):** Ist kein Vorsatz und keine grobe Fahrlässigkeit, gilt die Staffel der für das
     Arbeitsjahr geltenden Fassung. -/
 theorem entgelt_unverschuldet (v : Verhinderung) (hv : v.vorsaetzlichOderGrobFahrlaessig = .nein)
@@ -199,6 +211,11 @@ theorem entgelt_unverschuldet (v : Verhinderung) (hv : v.vorsaetzlichOderGrobFah
   unfold entgelt
   simp only [ha, hd, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Bool.and_false, hv]
   split <;> simp_all
+
+example : entgelt
+    { ursache := .krankheit, nachDienstantritt := true, vorsaetzlichOderGrobFahrlaessig := .nein,
+      arbeitsjahrBeginn := ⟨2026, 1, 1⟩, dienstjahre := 3, woche := 2 } = .prozent (prozentStand (fassung2001 ⟨2026, 1, 1⟩) .krankheit 3 2) :=
+  entgelt_unverschuldet _ rfl (by decide) rfl
 
 /-- **Beispiele (Grenzen, § 31 Abs 1c und Dienstantritt):** Arbeitsjahr ab dem 31. Dezember 2000: alte Fassung (vier
     Dienstjahre: 4 Wochen, Woche 5 nichts); ab dem 1. Jänner 2001 die neue (Woche 5 voll). Vor dem 1. September 1974 nicht
@@ -306,6 +323,10 @@ def ursacheBeimAufenthalt (nachArbeitsunfallOderBerufskrankheit : Bool) : Ursach
 theorem zuzahlung_unerheblich (s : Datum) (a : Aufenthalt) (z : Bool) :
     gleichgehalten s { a with zuzahlung := z } = gleichgehalten s a := rfl
 
+example : gleichgehalten ⟨2026, 3, 2⟩ ⟨.kurOderErholung, true, .sozialversicherungstraeger, true, true⟩ =
+    gleichgehalten ⟨2026, 3, 2⟩ ⟨.kurOderErholung, true, .sozialversicherungstraeger, true, false⟩ :=
+  zuzahlung_unerheblich ⟨2026, 3, 2⟩ ⟨.kurOderErholung, true, .sozialversicherungstraeger, true, false⟩ true
+
 /-- **Beispiele:** Rehabilitation auf Rechnung der Sozialversicherung zählt, auch mit Zuzahlung; ein privat bezahlter Aufenthalt,
     ein anderer Zweck oder ein sonstiger Aufenthalt nicht. Das Sozialministeriumservice zählt seit dem 1. Juni 2014, davor das
     Bundessozialamt, bis 30. Dezember 2010 das Landesinvalidenamt. Nach Arbeitsunfall gilt Abs 4. -/
@@ -388,18 +409,28 @@ def vertretungskostenErsatz (a : Abwesenheit) (kostenCent entgeltImZeitraumCent 
     Vertretungskosten nach Abs 2, gleich wie hoch Kosten und Entgelt sind. (ausgewiesen: Entfaltung eines Zweigs.) -/
 theorem absonderung_kein_ersatz (k e : Nat) : vertretungskostenErsatz .absonderungEpidemieG k e = none := rfl
 
+example : vertretungskostenErsatz .absonderungEpidemieG 80000 120000 = none := absonderung_kein_ersatz 80000 120000
+
 /-- **Satz (nie mehr als die Kosten):** Der Ersatz übersteigt die Kosten der Vertretung nicht. -/
 theorem vertretungsersatz_le_kosten (a : Abwesenheit) (k e x : Nat) (h : vertretungskostenErsatz a k e = some x) : x ≤ k := by
   cases a <;> simp [vertretungskostenErsatz] at h <;> omega
+
+example : ∀ x, vertretungskostenErsatz .urlaub 80000 120000 = some x → x ≤ 80000 :=
+  fun x h => vertretungsersatz_le_kosten .urlaub 80000 120000 x h
 
 /-- **Satz (Deckel):** Der Ersatz übersteigt das durchschnittliche Monatsbruttoentgelt des Zeitraums nicht. -/
 theorem ersatz_le_deckel (a : Abwesenheit) (k e x : Nat) (h : vertretungskostenErsatz a k e = some x) : x ≤ e := by
   cases a <;> simp [vertretungskostenErsatz] at h <;> omega
 
+example : ∀ x, vertretungskostenErsatz .urlaub 150000 120000 = some x → x ≤ 120000 :=
+  fun x h => ersatz_le_deckel .urlaub 150000 120000 x h
+
 /-- **Satz (Abs 2 und Abs 3 schließen sich aus):** Wo der Hauseigentümer nach Abs 3 selbst für die Vertretung sorgt, ersetzt
     Abs 2 nichts. -/
 theorem abs3_kein_ersatz (a : Abwesenheit) (h : inAbs3 a = true) (k e : Nat) : vertretungskostenErsatz a k e = none := by
   cases a <;> simp_all [inAbs3, vertretungskostenErsatz]
+
+example : vertretungskostenErsatz .karenz 80000 120000 = none := abs3_kein_ersatz .karenz rfl 80000 120000
 
 /-- **Beispiele (Grenzen):** Plötzlich krank und außerstande: die Pflicht ruht; krank mit Vorsorge möglich und Urlaub: der
     Hausbesorger; Karenz: der Hauseigentümer; vor 1993 nicht beurteilt. Vertretung 1 200 € bei 1 000 € Monatsentgelt: ersetzt

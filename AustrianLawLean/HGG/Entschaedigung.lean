@@ -123,6 +123,8 @@ def entschaedigung (stichtag : Datum) (dienstNachAbs1 antragGestellt : Bool) (en
 theorem zusatz_hoechstens (e r : Nat) : zusatz e r ≤ hoechstbetrag r - pauschal r := by
   unfold zusatz; omega
 
+example : zusatz 500000 360000 ≤ hoechstbetrag 360000 - pauschal 360000 := zusatz_hoechstens 500000 360000
+
 /-- Entschädigung und Pauschale zusammen nie mehr als der Höchstbetrag. -/
 theorem entschaedigung_summe_hoechstens (e r : Nat) : pauschal r + zusatz e r ≤ hoechstbetrag r := by
   have h : pauschal r ≤ hoechstbetrag r := by
@@ -130,9 +132,14 @@ theorem entschaedigung_summe_hoechstens (e r : Nat) : pauschal r + zusatz e r �
     exact Nat.div_le_div_right (by omega)
   unfold zusatz; omega
 
+example : pauschal 360000 + zusatz 500000 360000 ≤ hoechstbetrag 360000 :=
+  entschaedigung_summe_hoechstens 500000 360000
+
 /-- Deckt die Pauschale den Entgang, gibt es keinen Zusatz; darüber wächst er mit dem Entgang. -/
 theorem zusatz_null_wenn_gedeckt (e r : Nat) (h : e ≤ pauschal r) : zusatz e r = 0 := by
   unfold zusatz; omega
+
+example : zusatz 100 360000 = 0 := zusatz_null_wenn_gedeckt 100 360000 (by decide)
 
 /-- Bezugsansatz 2026: Pauschale 1.690,73 €, Höchstbetrag 12.680,46 €; Grenzen an der Pauschale, am Höchstbetrag und am
     Kleinbetragsviertel (Kleinbetrag 1 € als Beispiel). -/
@@ -156,6 +163,8 @@ theorem kleinbetrag_ganzer_wehrdienst :
 /-- Ohne Einkommensentgang kein Zusatz, nur die Pauschale (VwGH 2003/11/0303). -/
 theorem ohne_entgang_kein_zusatz (r : Nat) : zusatz 0 r = 0 := by
   unfold zusatz; omega
+
+example : zusatz 0 360000 = 0 := ohne_entgang_kein_zusatz 360000
 
 /-! ## § 37: Grundbetrag und Zuschläge der unselbständig Erwerbstätigen -/
 
@@ -224,6 +233,9 @@ def entschaedigungGemischt (unselbstaendig selbstaendig r : Nat) : Gemischt :=
 theorem gemischt_jeArt_le (u s r : Nat) : (entschaedigungGemischt u s r).jeArt ≤ (entschaedigungGemischt u s r).einmal := by
   simp only [entschaedigungGemischt, zusatz]; omega
 
+example : (entschaedigungGemischt 200000 100000 360000).jeArt ≤ (entschaedigungGemischt 200000 100000 360000).einmal :=
+  gemischt_jeArt_le 200000 100000 360000
+
 /-- Je 3.000 € Entgang in beiden Arten: 2.618,54 € oder 4.309,27 € Zusatz; unterschiedlich um die Pauschale. -/
 theorem gemischt_lesarten_beispiel :
     (entschaedigungGemischt 300000 300000 352235).jeArt = 261854 ∧
@@ -240,6 +252,8 @@ def fortzahlung (verbleibend r : Nat) : Nat := zusatz verbleibend r
 /-- § 40 Abs 1 und § 36 Abs 2 rechnen denselben Betrag (ausgewiesen: gleiche Definition); der Unterschied ist, was als
     Einkommen zählt. -/
 theorem fortzahlung_wie_zusatz (v r : Nat) : fortzahlung v r = zusatz v r := rfl
+
+example : fortzahlung 250000 360000 = zusatz 250000 360000 := fortzahlung_wie_zusatz 250000 360000
 
 /-- § 40 Abs 2: Bezüge sind Monatsbezüge und regelmäßige Nebengebühren (Z 1) und der Durchschnitt der übrigen (Z 2); Belohnungen,
     Jubiläumszuwendungen und Reisegebühren nicht. `uebrige`: die übrigen der letzten drei oder zwölf Monate.
@@ -277,6 +291,9 @@ def kostenersatz (antragGestellt : Bool) (fortgezahlt entschaedigungsHoehe netto
 /-- § 41 Abs 2: Der Ersatz ist nie höher als die fortgezahlten Bezüge oder die Entschädigung. -/
 theorem kostenersatz_schranke (a : Bool) (f e n k r : Nat) : kostenersatz a f e n k r ≤ min f e := by
   unfold kostenersatz; split <;> omega
+
+example : kostenersatz true 200000 150000 100000 50000 360000 ≤ min 200000 150000 :=
+  kostenersatz_schranke true 200000 150000 100000 50000 360000
 
 theorem kostenersatz_beispiel :
     kostenersatz true 500000 300000 500000 100 352235 = 300000 ∧ kostenersatz true 250000 300000 250000 100 352235 = 250000 ∧
@@ -320,6 +337,9 @@ def mehrereArbeitgeber (antragGestellt : Bool) (n : Nat) (a : Aufwand) (r : Nat)
 theorem zusatz_neben_fortzahlung_gedeckelt (a : Aufwand) (e r : Nat) (h : a.summe ≤ hoechstbetrag r) :
     a.summe + zusatzNebenFortzahlung a e r ≤ hoechstbetrag r := by
   unfold zusatzNebenFortzahlung; omega
+
+example : (⟨1000, 2000, 0, 0⟩ : Aufwand).summe + zusatzNebenFortzahlung ⟨1000, 2000, 0, 0⟩ 500000 360000 ≤ hoechstbetrag 360000 :=
+  zusatz_neben_fortzahlung_gedeckelt ⟨1000, 2000, 0, 0⟩ 500000 360000 (by decide)
 
 theorem hgg_zusammenrechnung_beispiele :
     uebergenussSumme ⟨169073, 600000, 500000, 0⟩ 352235 = 1027 ∧ uebergenussSumme ⟨169073, 0, 500000, 0⟩ 352235 = 0 ∧

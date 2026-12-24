@@ -254,6 +254,9 @@ theorem kuerzen_unter_grenze (bg : Nat) (l : List Nat) (h : l.sum ≤ 8000 * bg 
   unfold kuerzen
   simp only [h, ↓reduceIte]
 
+example : kuerzen 200000 [50000, 60000] = [50000, 60000] :=
+  kuerzen_unter_grenze 200000 _ (by decide)
+
 /-- § 30 Abs 4: Die gekürzten Ansprüche übersteigen zusammen nie 80 vH der Bemessungsgrundlage.
     @key 20001214/p30/abs4 -/
 theorem kuerzen_nie_ueber_grenze (bg : Nat) (l : List Nat) : (kuerzen bg l).sum ≤ 8000 * bg / 10000 := by
@@ -274,6 +277,9 @@ theorem kuerzen_nie_ueber_grenze (bg : Nat) (l : List Nat) : (kuerzen bg l).sum 
     rw [Nat.mul_comm (8000 * bg / 10000)]
     exact h _ _ l
 
+example : (kuerzen 200000 [90000, 110000]).sum ≤ 8000 * 200000 / 10000 :=
+  kuerzen_nie_ueber_grenze 200000 _
+
 /-- Ehegatte 50 vH und vier weitere Personen zu je 10 vH sind 90 vH; gekürzt auf 80 vH. -/
 theorem hgg_kuerzung_hoechstens :
     (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]) = [88888, 17777, 17777, 17777, 17777] ∧
@@ -288,6 +294,8 @@ def anteilMehrere (erster : Bool) (eigener andererErster : Nat) : Nat :=
 
 theorem zweiter_hoechstens_eigener (e a : Nat) : anteilMehrere false e a ≤ e := by
   unfold anteilMehrere; simp
+
+example : anteilMehrere false 80000 120000 ≤ 80000 := zweiter_hoechstens_eigener 80000 120000
 
 theorem mehrere_beispiel : anteilMehrere false 40000 30000 = 10000 ∧ anteilMehrere false 30000 40000 = 0 := by decide
 

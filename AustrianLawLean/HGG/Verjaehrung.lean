@@ -87,6 +87,8 @@ theorem guter_glaube_schuetzt (z : Bool) (g : Wertung) :
     ersatzpflichtig z .ja = .nein ∧ ersatzpflichtig false g = .nein ∧ ersatzpflichtig true .offen = .offen := by
   cases z <;> cases g <;> decide
 
+example : ersatzpflichtig true .ja = .nein := (guter_glaube_schuetzt true .ja).1
+
 /-! ## § 56: Härteausgleich -/
 
 /-- § 56 Abs 3: höchstmöglicher Ausgleich: das vorgesehene Ausmaß abzüglich des Gebührenden.
@@ -109,6 +111,8 @@ def ausgleichFamilie (antragstag : Datum) (nurWegenWehrdienst : Wertung) : Wertu
 
 theorem haerte_hoechstens_ausmass (a g : Nat) : ausgleichHoechstens a g + g ≤ max a g := by
   unfold ausgleichHoechstens; omega
+
+example : ausgleichHoechstens 100000 30000 + 30000 ≤ max 100000 30000 := haerte_hoechstens_ausmass 100000 30000
 
 theorem haerte_beispiele :
     ausgleichHoechstens 100000 60000 = 40000 ∧ ausgleichHoechstens 100000 100000 = 0 ∧
@@ -169,5 +173,7 @@ theorem hgg_verjaehrung_wochenende :
 /-- § 56 Abs 1: Bei Übergenüssen kommt ein Härteausgleich nie in Betracht. -/
 theorem kein_ausgleich_bei_uebergenuss (w : Wertung) : ausgleichMoeglich true w = .nein := by
   cases w <;> rfl
+
+example : ausgleichMoeglich true .ja = .nein := kein_ausgleich_bei_uebergenuss .ja
 
 end AustrianLawLean.HGG.Verjaehrung

@@ -215,6 +215,8 @@ theorem entlassung_nie_nein (vs : List Vorfall) : entlassungsgrund vs ≠ .nein 
   unfold entlassungsgrund
   split <;> simp
 
+example : entlassungsgrund [.ehre .hauseigentuemer .ja .nein] ≠ .nein := entlassung_nie_nein _
+
 /-- **Satz (ein feststehender Grund genügt):** Steht für einen Vorfall der Tatbestand fest, ist die Antwort `ja`, was auch sonst
     offen ist. -/
 theorem feststehender_grund (vs : List Vorfall) (v : Vorfall) (h : v ∈ vs) (hv : benannt v = .ja) :
@@ -222,6 +224,9 @@ theorem feststehender_grund (vs : List Vorfall) (v : Vorfall) (h : v ∈ vs) (hv
   unfold entlassungsgrund
   rw [ite_eq_left]
   exact List.any_eq_true.mpr ⟨v, h, by simp [hv]⟩
+
+example : entlassungsgrund [.ehre .hauseigentuemer .ja .nein] = .ja :=
+  feststehender_grund _ (.ehre .hauseigentuemer .ja .nein) (by simp) (by decide)
 
 /-- **Satz (Mehr Vorfälle schaden nie):** Ein weiterer Vorfall macht aus `ja` kein anderes Ergebnis. -/
 theorem grund_monoton_liste (vs : List Vorfall) (v : Vorfall) (h : entlassungsgrund vs = .ja) :
@@ -232,11 +237,17 @@ theorem grund_monoton_liste (vs : List Vorfall) (v : Vorfall) (h : entlassungsgr
   · rw [ite_eq_right ha] at h
     cases h
 
+example : entlassungsgrund [.wohnungsfuersorge false .nein, .ehre .hauseigentuemer .ja .nein] = .ja :=
+  grund_monoton_liste [.ehre .hauseigentuemer .ja .nein] (.wohnungsfuersorge false .nein) (by decide)
+
 /-- **Satz (Mitbewohner):** Das Verhalten einer Person in der Wohnung des Hausbesorgers zählt nach Z 2 nicht, wenn er nicht
     aufgefordert wurde oder keine ihm mögliche Abhilfe unterließ. -/
 theorem mitbewohner_nur_nach_aufforderung (a u : Bool) (h : (a && u) = false) (g : Rechtsgut) (o : Opfer) (s k : Wertung) :
     z2 (.mitbewohner a u) g o s k = .nein := by
   cases a <;> cases u <;> simp at h <;> simp [z2, Wertung.ofBool, Wertung.und]
+
+example : z2 (.mitbewohner true false) .eigentum .hauseigentuemer .ja .nein = .nein :=
+  mitbewohner_nur_nach_aufforderung true false rfl .eigentum .hauseigentuemer .ja .nein
 
 /-- **Satz (Ehre gegen Bewohner):** Z 3 nennt Hausbewohner nicht; die Ehrverletzung gegen sie ist kein benannter Grund, die
     Verletzung der körperlichen Sicherheit desselben Bewohners dagegen schon (Z 2). -/
@@ -365,6 +376,8 @@ theorem austritt_nie_nein (vs : List AustrittsVorfall) : austrittsgrund vs ≠ .
   unfold austrittsgrund
   split <;> simp
 
+example : austrittsgrund [.entgeltVorenthalten .ja] ≠ .nein := austritt_nie_nein _
+
 /-- **Satz (Handlungen Dritter nur bei verweigertem Schutz):** Ohne verweigerten Schutz begründet die Handlung eines
     Stellvertreters, Angehörigen oder Hausbewohners keinen benannten Austrittsgrund nach Z 1. -/
 theorem dritte_nur_mit_verweigertem_schutz (w : Handelnder) (hw : w ≠ .hauseigentuemer) (g : AustrittsGut)
@@ -372,6 +385,9 @@ theorem dritte_nur_mit_verweigertem_schutz (w : Handelnder) (hw : w ≠ .hauseig
   cases w <;> first
     | exact absurd rfl hw
     | (simp [austrittZ1, Wertung.ofBool, Wertung.und])
+
+example : austrittZ1 .hausbewohner .ehre .hausbesorger false .ja .nein = .nein :=
+  dritte_nur_mit_verweigertem_schutz .hausbewohner (by decide) .ehre .hausbesorger .ja .nein
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (acht Tage, Grenzen):** Aufforderung am Montag, 2. März 2026: Fristende Dienstag, 10. März; Zahlung an diesem Tag

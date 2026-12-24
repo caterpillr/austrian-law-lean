@@ -153,6 +153,9 @@ theorem einsatzsatz_ordnung (a : Einsatzart) (g : Gruppe) :
     einsatzSatz .litBC g < einsatzSatz .litA g := by
   cases a <;> cases g <;> decide
 
+example : einsatzSatz .litA .rekrutenChargen < einsatzSatz .litA .unteroffiziere :=
+  (einsatzsatz_ordnung .litA .rekrutenChargen).1
+
 /-- Grenze des Geltungsbeginns: am 31. 7. 2021 frühere Fassung, am 1. 8. 2021 die Tabelle; Grundwehrdiener nie. -/
 theorem einsatzmonatsgeld_grenzen :
     einsatzmonatsgeld ⟨2021, 7, 31⟩ false .litA .offiziere .einsatz 352235 = .fruehereFassung ∧
@@ -298,6 +301,9 @@ theorem erstattung_kleiner_als_praemien (r : Nat) :
   unfold rueckSatzJePraemie betrag praemienSatz rundeKaufm
   exact Nat.div_le_div_right (by simp; omega)
 
+example : rueckSatzJePraemie 36000 ≤ betrag (praemienSatz (.ausbildungsdienst 1)) 36000 :=
+  erstattung_kleiner_als_praemien 36000
+
 /-! ## § 9a: Milizprämie -/
 
 /-- § 9a: Hundertsatz der Milizprämie eines Kalendermonats.
@@ -401,6 +407,9 @@ theorem milizuebung_fuenf_tage_grenze :
 /-- § 9b Satz 3: nie mehr als die Kosten. -/
 theorem verguetung_hoechstens_kosten (antrag : Datum) (u : List Uebung) (k r : Nat) : verguetung antrag u k r ≤ k :=
   Nat.min_le_left _ _
+
+example : verguetung ⟨2027, 3, 1⟩ [⟨⟨2026, 5, 4⟩, 12⟩] 150000 36000 ≤ 150000 :=
+  verguetung_hoechstens_kosten ⟨2027, 3, 1⟩ _ 150000 36000
 
 /-- § 9b: 17 Tage beim Bezugsansatz 2026 (1.982,03 €); Kosten von 1.500 € begrenzen die Vergütung. -/
 theorem milizverguetung_beispiel :
