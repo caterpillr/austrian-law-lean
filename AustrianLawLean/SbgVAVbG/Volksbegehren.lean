@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Salzburger Volksabstimmungs- und Volksbegehrengesetz: Unterstützung, Gültigkeitsdauer und Fristen (§§ 6, 7, 8, 18, 19, 20 Sbg. VAVbG)
@@ -41,30 +42,36 @@ ohne Geltungssperre modelliert; ob ihre Absätze 4 und 5 bzw. 3 vor 2008 anders 
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (VfGH, Entscheidungstexte): keine Treffer zu diesem Gesetz. Die Modelle dieser Datei
-sind Gesetzeswortlaut.
+Abgefragt am 24. Dezember 2026 im RIS beim Verwaltungsgerichtshof, beim Verfassungsgerichtshof und bei den Landesverwaltungsgerichten, je
+Rechtssätze und Entscheidungstexte getrennt. Suchworte ‚Volksbegehren‘ UND ‚Salzburg‘: Verwaltungsgerichtshof 0 und 2, Verfassungsgerichtshof 0 und 15,
+Landesverwaltungsgerichte 7 und 7 Treffer. Suchworte ‚Volksbegehrengesetz‘ UND ‚Salzburg‘: nur 2 Texte des Verfassungsgerichtshofs (WIII1/2019 zum
+Volksbegehrengesetz des Bundes und G218/88). Suchworte ‚Volksabstimmungs- und Volksbegehrengesetz‘: 0. Gelesen sind nur die zwei Texte, und zwar
+nach den hier gerechneten Regeln durchsucht; die übrigen Treffer sind nicht gelesen. Eine Entscheidung zu den Regeln dieser Datei ist dabei nicht aufgefallen.
 
 ## Befunde
 
-* **Die Unterstützung zählt nur, wenn sie nicht älter als sechs Monate ist (`zaehlt`, `zaehlt_grenze`).** Eine Bestätigung am 1. Dezember
-  2026 zählt für einen Antrag am 1. Juni 2027, nicht für einen am 2. Juni. Für einen Antrag am 31. August 2027 klemmt die Rückrechnung
-  auf den 28. Februar 2027: eine an diesem Tag bestätigte Unterstützung zählt, eine vom 27. Februar nicht (`zaehlt_klemmregel`).
-* **Schwelle 10 000 ist genau gefasst (`antrag_grenze`).** Der Antrag braucht mindestens 10 000 gültige Unterstützungserklärungen; 9 999
-  reichen nicht.
-* **Der Abstimmungstag ist ein Sonntag oder ein Ruhetag, und § 20 Abs 1 verschiebt nichts (`frist_ohne_verschiebung`).** Ein Fristende auf
-  einem Sonntag bleibt am Sonntag; die Behörden müssen nur dafür sorgen, dass sie die Handlung an diesem Tag erreicht. Das Modell verschiebt
-  deshalb keine Frist auf einen Werktag.
+* **Die Unterstützung zählt nur, wenn sie nicht älter als sechs Monate ist (`zaehlt`, `sbg_zaehlt_grenze`).** Eine Bestätigung am 1. Dezember
+  2026 zählt für einen Antrag am 1. Juni 2027, nicht für einen am 2. Juni.
+* **Am Monatsende kann offen sein, ob sie zählt (`sbg_zaehlt_monatsende`).** Ob man vom Einbringungstag sechs Monate zurück oder von der
+  Bestätigung sechs Monate vorwärts rechnet, geht am Monatsende auseinander: Eine Bestätigung am 28. Februar 2027 und ein Antrag am 31. August 2027
+  ergeben `offen`.
+* **Jede Person zählt höchstens einmal (`antragReichtListe`).** § 18 Abs 3 erlaubt nur eine Unterstützungserklärung. Was bei einer zweiten gilt,
+  sagt der Text nicht; hat eine Person mehrere abgegeben, ist offen, ob sie mitzählt.
+* **Schwelle 10 000 ist genau gefasst (`sbg_antrag_grenze`).** Der Antrag braucht mindestens 10 000 Unterstützungserklärungen; 9 999 reichen nicht.
+* **Ein Fristende am Sonntag bleibt dort (`frist_ohne_verschiebung`).** § 20 Abs 1 verschiebt keine Frist auf einen Werktag; die Behörden müssen nur
+  dafür sorgen, dass sie die Handlung an diesem Tag erreicht.
 
 **Annahmen (Lesarten):**
-(1) „innerhalb der letzten sechs Monate vor dem Tag der Einbringung des Antrages bestätigt wurden“ wird rückwärts vom Einbringungstag gerechnet
-(`DatumZurueck.monateZurueck`, Klemmregel: fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats). ‚Vor dem Tag‘ heißt: am Einbringungstag
-selbst bestätigt zählt nicht; der Tag sechs Monate davor zählt mit (Lesart; eine Rechnung vorwärts vom Bestätigungstag könnte am Monatsende anders ausgehen).
+(1) „innerhalb der letzten sechs Monate vor dem Tag der Einbringung des Antrages bestätigt wurden“ wird rückwärts vom Einbringungstag
+(`DatumZurueck.monateZurueck`) und vorwärts vom Bestätigungstag (`Datum.plusMonate`) gerechnet, je mit Klemmregel: fehlt der Tag im Zielmonat, gilt der
+letzte Tag dieses Monats. Gehen beide auseinander, ist das Ergebnis `offen`. ‚Vor dem Tag‘ heißt: am Einbringungstag selbst bestätigt zählt nicht; der
+Tag sechs Monate davor zählt mit.
 (2) Der Stichtag der Stimmverzeichnisfrist (§ 8 Abs 3) ist der Tag 0; „am 21. Tag nach dem Stichtag“ ist der Tag, der 21 Tage nach ihm liegt.
 (3) Der Abstimmungstag hat die Eigenschaft „öffentlicher Ruhetag“ als Eingabe (Feiertagsliste nicht modelliert).
 
 ## Nicht modelliert
 
-* Die Antragsberechtigung (§ 3 Abs 2) und die Zählung nur einer Unterstützungserklärung je Person (§ 18 Abs 3 Satz 5): `gueltigeZahl` zählt doppelte Einträge mit.
+* Die Antragsberechtigung (§ 3 Abs 2) und was mit den weiteren Erklärungen derselben Person geschieht (§ 18 Abs 3 Satz 5).
 * Der Form-Teil der Unterstützungserklärung und des Antrags (§ 18 Abs 2 und 4 Satz 1, Anlagen 3 und 4) sowie der Gegenstand des Antrags (§ 2 Abs 1).
 * Die Zulässigkeitsprüfung des § 19 Abs 1 (Verbesserung nach § 13 Abs 3 AVG).
 * Der Einspruch gegen den Bescheid über das Abstimmungsergebnis (§ 16 Abs 2, zwei Wochen) und die Einsichtsfrist (§ 7 Abs 5, zehn Tage).
@@ -74,32 +81,56 @@ selbst bestätigt zählt nicht; der Tag sechs Monate davor zählt mit (Lesart; e
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 18, 20 Sbg. VAVbG (Volksbegehren, Fristen) | `antrag_grenze`, `zaehlt_grenze`, `zaehlt_klemmregel`, `frist_ohne_verschiebung`, `verlautbarung_grenze`, `geltung_grenze`
+-- Modultabelle: §§ 7, 8, 18, 20 Sbg. VAVbG (Volksbegehren, Fristen) | `sbg_antrag_grenze`, `sbg_zaehlt_grenze`, `sbg_zaehlt_monatsende`, `frist_ohne_verschiebung`, `verlautbarung_grenze`, `sbg_geltung_grenze`
 
 namespace AustrianLawLean.SbgVAVbG.Volksbegehren
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 18 Abs 3 Satz 1: Mindestzahl gültiger Unterstützungserklärungen für ein Volksbegehren. -/
 def unterstuetzungsMinimum : Nat := 10000
 
-/-- § 18 Abs 3 Satz 6 (Lesart, rückwärts gerechnet): eine Unterstützung zählt für einen Antrag am Tag `einbringung`, wenn sie vor diesem
-    Tag bestätigt wurde (`bestaetigt < einbringung`) und der Bestätigungstag nicht vor dem Tag liegt, der sechs Monate vor der Einbringung
-    ist (`DatumZurueck.monateZurueck`, Klemmregel). Eine Bestätigung am Einbringungstag selbst zählt nicht. -/
-def zaehlt (bestaetigt einbringung : Datum) : Bool :=
-  Datum.le (DatumZurueck.monateZurueck einbringung 6) bestaetigt && Datum.lt bestaetigt einbringung
+/-- § 18 Abs 3 Satz 6: eine Unterstützung zählt für einen Antrag am Tag `einbringung`, wenn sie vor diesem Tag bestätigt wurde und höchstens sechs
+    Monate davor. Rückwärts (`DatumZurueck.monateZurueck`) und vorwärts (`Datum.plusMonate`) gerechnet, je mit Klemmregel; gehen die beiden auseinander,
+    ist das Ergebnis `offen`. -/
+def zaehlt (bestaetigt einbringung : Datum) : Wertung :=
+  if !Datum.lt bestaetigt einbringung then .nein
+  else Lesarten.zusammen
+    (Wertung.ofBool (Datum.le (DatumZurueck.monateZurueck einbringung 6) bestaetigt))
+    (Wertung.ofBool (Datum.le einbringung (bestaetigt.plusMonate 6)))
 
-/-- Gültige Unterstützungserklärungen für einen Antrag am Tag `einbringung`, aus einer Liste von Bestätigungstagen. -/
-def gueltigeZahl (einbringung : Datum) (bestaetigungen : List Datum) : Nat :=
-  (bestaetigungen.filter (fun b => zaehlt b einbringung)).length
+/-- Die Personen (Nummern) mit einer Erklärung; `erklaerungen`: je Erklärung die Person und der Tag der Bestätigung. -/
+def personen (erklaerungen : List (Nat × Datum)) : List Nat :=
+  (erklaerungen.map Prod.fst).eraseDups
+
+/-- § 18 Abs 3 Satz 5 und 6: Zahl der Personen, deren Unterstützung sicher zählt: genau eine Erklärung, und die zählt. -/
+def sicherGezaehlt (einbringung : Datum) (erklaerungen : List (Nat × Datum)) : Nat :=
+  ((personen erklaerungen).filter fun p =>
+    let eigene := erklaerungen.filter (·.1 == p)
+    eigene.length == 1 && eigene.all (fun x => zaehlt x.2 einbringung == .ja)).length
+
+/-- Zahl der Personen, deren Unterstützung höchstens zählt: mindestens eine Erklärung, die zählt oder offen ist. -/
+def hoechstensGezaehlt (einbringung : Datum) (erklaerungen : List (Nat × Datum)) : Nat :=
+  ((personen erklaerungen).filter fun p =>
+    (erklaerungen.filter (·.1 == p)).any (fun x => zaehlt x.2 einbringung != .nein)).length
 
 /-- § 18 Abs 3 und § 19 Abs 2: Hat der Antrag die Mindestzahl gültiger Unterstützungserklärungen? -/
 def antragReicht (gueltig : Nat) : Bool :=
   decide (unterstuetzungsMinimum ≤ gueltig)
 
-/-- § 18 Abs 4: ein bevollmächtigter Vertreter und zwei Stellvertreter. -/
-def stellvertreterZulaessig (anzahl : Nat) : Bool :=
-  decide (anzahl = 2)
+/-- § 18 Abs 4: Der Antrag bezeichnet einen Vertreter und zwei Stellvertreter. Weniger als zwei Stellvertreter: nein; ob ein dritter schadet,
+    sagt der Text nicht. -/
+def stellvertreterZulaessig (anzahl : Nat) : Wertung :=
+  if anzahl < 2 then .nein else if anzahl = 2 then .ja else .offen
+
+/-- § 18 Abs 3 Satz 1 aus der sicheren und der höchsten möglichen Zahl. -/
+def antragAus (sicher hoechstens : Nat) : Wertung :=
+  if antragReicht sicher then .ja else if antragReicht hoechstens then .offen else .nein
+
+/-- § 18 Abs 3 aus der Liste der Erklärungen. -/
+def antragReichtListe (einbringung : Datum) (erklaerungen : List (Nat × Datum)) : Wertung :=
+  antragAus (sicherGezaehlt einbringung erklaerungen) (hoechstensGezaehlt einbringung erklaerungen)
 
 /-- § 7 Abs 4 lit a: der Abstimmungstag ist ein Sonntag oder ein anderer öffentlicher Ruhetag. Ob der Tag ein Ruhetag ist,
     ist eine Eingabe. -/
@@ -121,45 +152,86 @@ def geltungsbeginn : Datum := ⟨2011, 6, 1⟩
 def antragReichtAm (einbringung : Datum) (gueltig : Nat) : Option Bool :=
   if Datum.le geltungsbeginn einbringung then some (antragReicht gueltig) else none
 
+/-- § 18 Abs 3 am Tag der Einbringung, aus der Liste der Erklärungen: `none` vor dem Geltungsbeginn. -/
+def antragReichtListeAm (einbringung : Datum) (erklaerungen : List (Nat × Datum)) : Option Wertung :=
+  if Datum.le geltungsbeginn einbringung then some (antragReichtListe einbringung erklaerungen) else none
+
 /-- § 18 Abs 3 Satz 6 am Tag der Einbringung: `none` vor dem Geltungsbeginn. -/
-def zaehltAm (bestaetigt einbringung : Datum) : Option Bool :=
+def zaehltAm (bestaetigt einbringung : Datum) : Option Wertung :=
   if Datum.le geltungsbeginn einbringung then some (zaehlt bestaetigt einbringung) else none
 
 /-! ## Sätze -/
 
 /-- Geltungsbeginn (Grenze): ein Antrag am 31. Mai 2011 fällt unter die frühere Fassung (`none`), am 1. Juni 2011 gilt die jetzige. -/
-theorem geltung_grenze :
+theorem sbg_geltung_grenze :
     antragReichtAm ⟨2011, 5, 31⟩ 10000 = none ∧ antragReichtAm ⟨2011, 6, 1⟩ 10000 = some true ∧
     antragReichtAm ⟨2011, 6, 1⟩ 9999 = some false := by
   decide +kernel
 
 /-- § 18 Abs 3: 9 999 gültige Unterstützungserklärungen reichen nicht, 10 000 reichen. -/
-theorem antrag_grenze :
+theorem sbg_antrag_grenze :
     antragReicht 9999 = false ∧ antragReicht 10000 = true := by
   decide
 
 /-- § 18 Abs 3 (Grenze für die Bestätigung): eine am 1. Dezember 2026 bestätigte Unterstützung zählt für einen Antrag am 1. Juni 2027,
     nicht für einen am 2. Juni 2027. -/
-theorem zaehlt_grenze :
-    zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = true ∧ zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ = false := by
-  decide
+theorem sbg_zaehlt_grenze :
+    zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ = .nein := by
+  decide +kernel
 
-/-- Klemmregel (Lesart): sechs Monate vor dem 31. August 2027 liegt der 28. Februar 2027; dieser Tag zählt noch, der 27. nicht. -/
-theorem zaehlt_klemmregel :
-    zaehlt ⟨2027, 2, 28⟩ ⟨2027, 8, 31⟩ = true ∧ zaehlt ⟨2027, 2, 27⟩ ⟨2027, 8, 31⟩ = false := by
+/-- Monatsende: Für einen Antrag am 31. August 2027 zählt eine Bestätigung vom 28. Februar 2027 nur nach der Rückrechnung, also offen; eine vom
+    27. Februar nach beiden nicht, eine vom 1. März nach beiden. -/
+theorem sbg_zaehlt_monatsende :
+    zaehlt ⟨2027, 2, 28⟩ ⟨2027, 8, 31⟩ = .offen ∧ zaehlt ⟨2027, 2, 27⟩ ⟨2027, 8, 31⟩ = .nein ∧
+    zaehlt ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = .ja := by
   decide +kernel
 
 /-- Eine Unterstützung, die erst nach der Einbringung bestätigt wird, zählt nicht; eine am Einbringungstag selbst bestätigte auch nicht. -/
-example : zaehlt ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ = false ∧ zaehlt ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = false := by
+example : zaehlt ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ = .nein ∧ zaehlt ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = .nein := by
   decide +kernel
 
-/-- Eine Liste mit drei Bestätigungen: zwei davon zählen für einen Antrag am 1. Juni 2027. -/
-example : gueltigeZahl ⟨2027, 6, 1⟩ [⟨2026, 12, 1⟩, ⟨2026, 11, 30⟩, ⟨2027, 5, 1⟩] = 2 := by
+/-- Vier Erklärungen von drei Personen: Person 1 zählt sicher, Person 2 ist zu alt, Person 3 hat zwei abgegeben (offen). -/
+theorem sbg_doppelte_erklaerung :
+    sicherGezaehlt ⟨2027, 6, 1⟩ [(1, ⟨2026, 12, 1⟩), (2, ⟨2026, 11, 30⟩), (3, ⟨2027, 5, 1⟩), (3, ⟨2027, 5, 2⟩)] = 1 ∧
+    hoechstensGezaehlt ⟨2027, 6, 1⟩ [(1, ⟨2026, 12, 1⟩), (2, ⟨2026, 11, 30⟩), (3, ⟨2027, 5, 1⟩), (3, ⟨2027, 5, 2⟩)] = 2 := by
+  decide +kernel
+
+/-- Zwei Personen mit je einer Erklärung, die zählt, und eine zu alte: sicher gezählt sind zwei. -/
+theorem sbg_sicher_beispiel :
+    sicherGezaehlt ⟨2027, 6, 1⟩ [(1, ⟨2027, 5, 1⟩), (2, ⟨2027, 5, 2⟩), (3, ⟨2026, 11, 30⟩)] = 2 := by
+  decide +kernel
+
+/-- Aus der Liste: »ja« nur, wenn schon die sicher gezählten Personen reichen. -/
+theorem sbg_liste_ja (e : Datum) (l : List (Nat × Datum)) (h : antragReichtListe e l = .ja) :
+    antragReicht (sicherGezaehlt e l) = true := by
+  unfold antragReichtListe antragAus at h
+  by_cases h1 : antragReicht (sicherGezaehlt e l) = true
+  · exact h1
+  · by_cases h2 : antragReicht (hoechstensGezaehlt e l) = true <;> simp [h1, h2] at h
+
+/-- Aus der Liste: »nein« nur, wenn auch die höchstens gezählten Personen nicht reichen. -/
+theorem sbg_liste_nein (e : Datum) (l : List (Nat × Datum)) (h : antragReichtListe e l = .nein) :
+    antragReicht (hoechstensGezaehlt e l) = false := by
+  unfold antragReichtListe antragAus at h
+  by_cases h1 : antragReicht (sicherGezaehlt e l) = true
+  · simp [h1] at h
+  · by_cases h2 : antragReicht (hoechstensGezaehlt e l) = true
+    · simp [h1, h2] at h
+    · simpa using h2
+
+/-- Die Liste vor und ab dem Geltungsbeginn (leere Liste). -/
+theorem sbg_liste_stichtag :
+    antragReichtListeAm ⟨2011, 5, 31⟩ [] = none ∧ antragReichtListeAm ⟨2011, 6, 1⟩ [] = some .nein := by
+  decide +kernel
+
+/-- § 18 Abs 3: Reicht die sichere Zahl, ja; reicht nicht einmal die höchste, nein; dazwischen offen. -/
+theorem sbg_antrag_aus :
+    antragAus 10000 10000 = .ja ∧ antragAus 9999 10000 = .offen ∧ antragAus 9999 9999 = .nein := by
   decide
 
-/-- § 18 Abs 4: ein Vertreter und zwei Stellvertreter, sonst nichts. -/
+/-- § 18 Abs 4: ein Stellvertreter ist zu wenig, zwei passen, bei dreien sagt der Text nichts. -/
 theorem stellvertreter_beispiel :
-    stellvertreterZulaessig 2 = true ∧ stellvertreterZulaessig 1 = false ∧ stellvertreterZulaessig 3 = false := by
+    stellvertreterZulaessig 1 = .nein ∧ stellvertreterZulaessig 2 = .ja ∧ stellvertreterZulaessig 3 = .offen := by
   decide
 
 /-- § 7 Abs 4 lit a: der 6. Juni 2027 ist ein Sonntag. Ein Werktag ist nur mit Ruhetag zulässig (Eingabe). -/
@@ -183,7 +255,7 @@ theorem frist_ohne_verschiebung :
 example : stimmverzeichnisFrist ⟨2027, 6, 1⟩ = ⟨2027, 6, 22⟩ := by
   decide +kernel
 /-- § 18 Abs 3 mit Stichtag: vor dem 1. Juni 2011 keine Antwort. -/
-example : zaehltAm ⟨2011, 1, 3⟩ ⟨2011, 5, 31⟩ = none ∧ zaehltAm ⟨2011, 1, 3⟩ ⟨2011, 6, 1⟩ = some true := by
+example : zaehltAm ⟨2011, 1, 3⟩ ⟨2011, 5, 31⟩ = none ∧ zaehltAm ⟨2011, 1, 3⟩ ⟨2011, 6, 1⟩ = some .ja := by
   decide +kernel
 
 end AustrianLawLean.SbgVAVbG.Volksbegehren

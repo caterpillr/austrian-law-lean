@@ -1,4 +1,6 @@
+import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Lesarten
 
 /-!
 # Kärntner Volksbegehrensgesetz 2023: Einleitungsantrag, Eintragungszeitraum und Kostenbeitrag (§§ 1, 3, 5, 7, 8 K-VbegG 2023)
@@ -36,14 +38,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Woche
 Die Fassung dieses Moduls gilt seit dem 1. Juli 2025 (§ 22 Abs 1 K-VbegG 2023; RIS: ‚ab 2025-07-01‘ für alle hier zitierten Bestimmungen).
 § 20 (Datenschutz) gilt seit dem 20. Oktober 2026 in der jetzigen Fassung und ist hier nicht modelliert. Für Einleitungsanträge, die vor dem
 1. Juli 2025 eingebracht wurden, gilt das Kärntner Volksbegehrensgesetz LGBl. Nr. 28/1975 in der Fassung LGBl. Nr. 29/2020 (§ 22 Abs 3;
-Anlage 7, Art II Abs 2 und 3). Das Modell rechnet solche Fälle nicht: `eintragungszeitraumAm` gibt für sie `none` aus, und der Kostenbeitrag
-(`kostenbeitrag`) ist nur für Anmeldungen modelliert, die nach dem Geltungsbeginn liegen.
+Anlage 7, Art II Abs 2 und 3). Das Modell rechnet solche Fälle nicht: `eintragungszeitraumAm` gibt für sie `none` aus. `kostenbeitrag` hat keinen Stichtag: Es gibt nur an, was das heutige Gesetz sagt, und gilt
+nicht für Volksbegehren nach dem Gesetz von 1975. Zur Anlage 7: Mit ‚dieses Gesetz‘ meint Art II Abs 3 das Änderungsgesetz LGBl. Nr. 60/2023
+(kundgemacht am 17. Juli 2023), nicht das K-VbegG 2023.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026: VfGH- und Justiz-Rechtssätze und LVwG-Entscheidungstexte zum Gesetzesnamen (keine Treffer), VfGH-Entscheidungstexte
-zum Wort ‚Volksbegehren‘ (ein Treffer zum Vorarlberger Gesetz, nicht zitiert). Die Bestimmungen sind aus dem Gesetzeswortlaut modelliert; die Landesverfassung (Art 31 K-LVG, Quorum 7.500)
-steht in `Landesverfassung.Volksrechte`.
+Abgefragt am 24. Dezember 2026 im RIS beim Verwaltungsgerichtshof, beim Verfassungsgerichtshof und bei den Landesverwaltungsgerichten, je
+Rechtssätze und Entscheidungstexte getrennt. Suchworte ‚Volksbegehren‘ UND ‚Kärnten‘: Verwaltungsgerichtshof 0 und 1, Verfassungsgerichtshof 1 und 14,
+Landesverwaltungsgerichte 3 und 3 Treffer. Suchworte ‚Volksbegehrensgesetz‘ UND ‚Kärnten‘ und ‚K-VbegG‘: nur je eine Entscheidung der
+Landesverwaltungsgerichte, gelesen: LVwG Kärnten KLVwG-337/6/2022 vom 9. Mai 2022 (eine Versammlung während der Pandemie; das Gesetz von 2023 gab es noch
+nicht). Die übrigen Treffer sind nicht gelesen. Die Landesverfassung (Art 31 K-LVG, Quorum 7.500) steht in `Landesverfassung.Volksrechte`.
 
 ## Befunde
 
@@ -51,26 +56,26 @@ steht in `Landesverfassung.Volksrechte`.
   `anmeldung_zurueck_ungeregelt`).** Wird die Anmeldung vor dem Einleitungsantrag zurückgezogen, sagt das Gesetz nichts zum
   Kostenbeitrag (§ 4 Abs 6). Das Modell gibt dort `nichtGeregelt` aus, nicht ‚verfallen‘ und nicht ‚zurückerstattet‘. Auch die
   Nichtzulassung (§ 4 Abs 2 und 3) und der Fristablauf ohne Einleitungsantrag (§ 4 Abs 7) sind nicht als Anlass geführt.
-* **Verweis auf ‚Abs. 5‘ in § 3 Abs 7 und 8 zeigt auf den falschen Absatz.** Der Kostenbeitrag steht nach dem Wortlaut in § 3 Abs 6; Abs 5 betrifft
-  die Bevollmächtigten und ihre Stellvertreter. Das Modell liest „Abs. 5“ als Verweis auf den Kostenbeitrag (Abs 6). Das ist eine
-  Lesart, kein gesicherter Fehler des Textes; ob der Gesetzgeber einen Fehler gemacht hat, bleibt offen.
-* **Mindestzahl und Eintragungszeitraum (`einleitungsAntragGenug`, `eintragungszeitraum_grenzen`).** 1 999 Unterstützungserklärungen
-  reichen nicht, 2 000 reichen (§ 5 Abs 3). Der Abstand zur Verlautbarung ist auf den Tag genau geprüft (Lesart: der 64. Tag nach der Verlautbarung ist der früheste erste Tag).
-* **Wochenende am Rand des Zeitraums (`randtag_samstag`).** Ein Zeitraum, der durch einen Feiertag auf neun Tage verlängert wird,
-  kann an einem Samstag enden; die Regel gilt dann für das Ende, nicht nur für den Beginn.
+* **Der Verweis auf ‚Abs. 5‘ in § 3 Abs 7 und 8 zeigt auf den falschen Absatz.** Der Kostenbeitrag steht in § 3 Abs 6; Abs 5 sagt, wer Bevollmächtigter
+  sein kann. Das Modell liest den Verweis als Verweis auf den Kostenbeitrag. Mutmaßlich ein Redaktionsversehen, das schon im Entwurf steht.
+* **Ohne Kostenbeitrag keine Anmeldung (`anmeldungScheitertAmBeitrag`).** Erlegt der Bevollmächtigte die 500 Euro nicht in bar, liegt keine Anmeldung
+  vor (§ 3 Abs 6 Satz 2). Ob auch sonst alles stimmt, prüft das Modell nicht.
+* **Mindestzahl und Eintragungszeitraum (`einleitungsAntragGenug`, `ktn_vbeg_abstand_grenze`).** 1 999 Unterstützungserklärungen reichen nicht, 2 000 reichen
+  (§ 5 Abs 3). Der früheste erste Tag des Eintragungszeitraums ist der 64. Tag nach der Verlautbarung.
+* **Feiertage verlängern den Zeitraum (`eintragungszeitraumZulaessig`).** Die Zahl der Feiertage kommt aus dem Kalender; der Zeitraum wird so lange
+  verlängert, bis die Feiertage darin mitgezählt sind. Ob auch ein Feiertag am Wochenende verlängert, ist offen. Wo beide Zählungen verschieden
+  ausgehen, ist das Ergebnis `offen` (`ktn_feiertag_am_wochenende`).
 
 **Annahmen (Lesarten):**
-(1) „Zwischen“ der Verlautbarung und dem ersten Tag liegen mindestens neun Wochen (63 Tage): der erste Tag ist frühestens der 64. Tag
-nach der Verlautbarung (`Datum.plusTage` mit 64), so dass zwischen beiden genau 63 Tage liegen. Liest man ‚Frist von neun Wochen‘ als
-Abstand von 63 Tagen, wäre der 63. Tag zulässig; der Wortlaut entscheidet das nicht sicher. Das Modell folgt dem Wortlaut („zwischen“).
-(2) ‚Sechs Monate nach dem Tag der Verlautbarung‘ wird mit der Klemmregel gerechnet (`Datum.plusMonate`): fehlt der Tag im Zielmonat,
-gilt der letzte Tag dieses Monats. Das Gesetz enthält dazu keine eigene Regel.
-(3) ‚entsprechend‘ verlängert: jeder Feiertag im Zeitraum verlängert um einen Tag. Die Zahl der Feiertage ist eine Eingabe; das
-Modell prüft nicht, ob sie zur gewählten Länge passt (die Länge hängt von der Zahl ab, die Zahl von der Länge).
-(3a) Gegenlesarten: ein Feiertag, der auf ein Wochenende fällt, verlängert vielleicht nicht; statt unzulässig zu sein könnte sich ein
-Zeitraum, der am Wochenende enden würde, bis Montag verlängern; § 8 Abs 2 spricht nur ‚grundsätzlich‘ von acht Tagen.
-(4) Die Ende-Regel gilt für den Tag, an dem der Zeitraum tatsächlich endet (der letzte Tag ist der Tag, der `laenge − 1` Tage nach
-dem ersten liegt).
+(1) „Zwischen“ dem Tag der Verlautbarung und dem ersten Tag liegen mindestens neun Wochen: Keiner der beiden Tage zählt zur Frist. Die neun Wochen nach
+der Verlautbarung enden nach § 32 Abs 2 AVG mit Ablauf des 63. Tages; der erste Tag ist daher frühestens der 64. Tag nach der Verlautbarung.
+(2) ‚Sechs Monate nach dem Tag der Verlautbarung‘ wird mit der Klemmregel gerechnet (`Datum.plusMonate`, § 32 Abs 2 AVG): fehlt der Tag im Zielmonat,
+gilt der letzte Tag dieses Monats.
+(3) ‚entsprechend‘ verlängert: jeder gesetzliche Feiertag im Zeitraum (§ 7 Abs 2 ARG, `ARG.Feiertage.istFeiertag`) verlängert um einen Tag, auch einer,
+der erst durch die Verlängerung in den Zeitraum fällt. Ob ein Feiertag am Samstag oder Sonntag mitzählt, lässt das Modell offen.
+(3a) Gegenlesarten: statt unzulässig zu sein, könnte sich ein Zeitraum, der am Wochenende enden würde, bis Montag verlängern; § 8 Abs 2 spricht nur
+‚grundsätzlich‘ von acht Tagen.
+(4) Die Ende-Regel gilt für den Tag, an dem der Zeitraum tatsächlich endet.
 
 ## Nicht modelliert
 
@@ -90,11 +95,12 @@ dem ersten liegt).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 4, 5, 7, 8, 15, 22 K-VbegG 2023 | `einleitung_grenze`, `volksbegehren_grenze`, `eintragungszeitraum_grenzen`, `randtag_samstag`, `sechs_monate_grenze`, `geltung_grenze`
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 8, 15, 22 K-VbegG 2023 | `ktn_einleitung_grenze`, `ktn_volksbegehren_grenze`, `ktn_vbeg_abstand_grenze`, `randtag_samstag`, `ktn_sechs_monate_grenze`, `ktn_geltung_grenze`
 
 namespace AustrianLawLean.KtnVbegG.Volksbegehren
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 1 Abs 1 Satz 1: Wahlberechtigte, die das Recht haben, ein Volksbegehren zu stellen. -/
 def mindestWahlberechtigte : Nat := 7500
@@ -112,6 +118,10 @@ def einleitungsAntragGenug (unterstuetzungen : Nat) : Bool :=
 
 /-- § 3 Abs 6: Kostenbeitrag von 500 Euro, in ganzen Cent. -/
 def kostenbeitragCent : Nat := 50000
+
+/-- § 3 Abs 6 Satz 2: Wird der Kostenbeitrag nicht (in bar) erlegt, liegt keine Anmeldung vor. -/
+def anmeldungScheitertAmBeitrag (barErlegtCent : Nat) : Bool :=
+  decide (barErlegtCent < kostenbeitragCent)
 
 /-- Anlass, der den Kostenbeitrag der Anmeldung betrifft. -/
 inductive Anlass where
@@ -149,18 +159,24 @@ def istWerktag (d : Datum) : Bool :=
 /-- § 8 Abs 2 Satz 1: die Grundlänge des Eintragungszeitraums sind acht aufeinanderfolgende Tage. -/
 def grundlaenge : Nat := 8
 
-/-- § 8 Abs 2 Satz 2 (Lesart): jeder gesetzliche Feiertag im Zeitraum verlängert ihn um einen Tag.
-    Die Zahl der Feiertage ist eine Eingabe. -/
-def laengeEintragungszeitraum (feiertage : Nat) : Nat :=
-  grundlaenge + feiertage
+/-- Die gesetzlichen Feiertage (§ 7 Abs 2 ARG) unter den `tage` Tagen ab `beginn`; mit `nurWerktage` nur die auf Montag bis Freitag. -/
+def feiertageIm (beginn : Datum) (tage : Nat) (nurWerktage : Bool) : Nat :=
+  ((List.range tage).filter fun i =>
+    ARG.Feiertage.istFeiertag (Datum.plusTage beginn i) && (!nurWerktage || istWerktag (Datum.plusTage beginn i))).length
+
+/-- § 8 Abs 2 Satz 2 (Lesart): acht Tage, verlängert um jeden Feiertag im Zeitraum, auch um die, die erst durch die Verlängerung hineinfallen
+    (vier Schritte reichen: mehr als vier Feiertage liegen nie in zwölf Tagen). `nurWerktage`: die Lesart, dass ein Feiertag am Wochenende nicht verlängert. -/
+def laengeEintragungszeitraum (beginn : Datum) (nurWerktage : Bool) : Nat :=
+  let schritt := fun l => grundlaenge + feiertageIm beginn l nurWerktage
+  schritt (schritt (schritt (schritt grundlaenge)))
 
 /-- Letzter Tag des Eintragungszeitraums (Lesart: der erste Tag zählt mit). -/
-def eintragungsEnde (beginn : Datum) (feiertage : Nat) : Datum :=
-  Datum.plusTage beginn (laengeEintragungszeitraum feiertage - 1)
+def eintragungsEnde (beginn : Datum) (nurWerktage : Bool) : Datum :=
+  Datum.plusTage beginn (laengeEintragungszeitraum beginn nurWerktage - 1)
 
 /-- § 8 Abs 2 Satz 1: weder der erste noch der letzte Tag fällt auf einen Samstag oder Sonntag. -/
-def randtagenZulaessig (beginn : Datum) (feiertage : Nat) : Bool :=
-  istWerktag beginn && istWerktag (eintragungsEnde beginn feiertage)
+def randtagenZulaessig (beginn : Datum) (nurWerktage : Bool) : Bool :=
+  istWerktag beginn && istWerktag (eintragungsEnde beginn nurWerktage)
 
 /-- § 8 Abs 3 Satz 1 (Lesart: zwischen beiden Tagen liegen neun Wochen, also 63 Tage; der früheste erste Tag ist der 64. Tag):
     der erste Tag liegt mindestens 64 Tage nach der Verlautbarung. -/
@@ -168,13 +184,18 @@ def abstandZulaessig (verlautbarung beginn : Datum) : Bool :=
   Datum.le (Datum.plusTage verlautbarung 64) beginn
 
 /-- § 8 Abs 3 Satz 2 (Lesart: Klemmregel): der Zeitraum endet spätestens sechs Monate nach der Verlautbarung. -/
-def endeInSechsMonaten (verlautbarung beginn : Datum) (feiertage : Nat) : Bool :=
-  Datum.le (eintragungsEnde beginn feiertage) (Datum.plusMonate verlautbarung 6)
+def endeInSechsMonaten (verlautbarung beginn : Datum) (nurWerktage : Bool) : Bool :=
+  Datum.le (eintragungsEnde beginn nurWerktage) (Datum.plusMonate verlautbarung 6)
 
-/-- § 8 Abs 2 und 3 zusammen: ist der Eintragungszeitraum nach dem Gesetz zulässig? -/
-def eintragungszeitraumZulaessig (verlautbarung beginn : Datum) (feiertage : Nat) : Bool :=
-  randtagenZulaessig beginn feiertage && abstandZulaessig verlautbarung beginn
-    && endeInSechsMonaten verlautbarung beginn feiertage
+/-- § 8 Abs 2 und 3 nach einer der beiden Zählungen der Feiertage. -/
+def zulaessigNachZaehlung (verlautbarung beginn : Datum) (nurWerktage : Bool) : Bool :=
+  randtagenZulaessig beginn nurWerktage && abstandZulaessig verlautbarung beginn
+    && endeInSechsMonaten verlautbarung beginn nurWerktage
+
+/-- § 8 Abs 2 und 3: ist der Eintragungszeitraum zulässig? `offen`, wenn es davon abhängt, ob ein Feiertag am Wochenende verlängert. -/
+def eintragungszeitraumZulaessig (verlautbarung beginn : Datum) : Wertung :=
+  Lesarten.zusammen (Wertung.ofBool (zulaessigNachZaehlung verlautbarung beginn false))
+    (Wertung.ofBool (zulaessigNachZaehlung verlautbarung beginn true))
 
 /-- Geltungsbeginn der hier modellierten Fassung (§ 22 Abs 1 K-VbegG 2023). -/
 def geltungsbeginn : Datum := ⟨2025, 7, 1⟩
@@ -182,25 +203,25 @@ def geltungsbeginn : Datum := ⟨2025, 7, 1⟩
 /-- § 8 Abs 2 und 3 am Tag der Einbringung des Einleitungsantrags: `none`, wenn der Antrag vor dem Geltungsbeginn eingebracht wurde
     (dann gilt das Gesetz von 1975, § 22 Abs 3). Vorausgesetzt ist, dass die Anmeldung nicht vor der Kundmachung dieses Gesetzes
     eingebracht wurde (Anlage 7, Art II Abs 3; nicht geprüft). -/
-def eintragungszeitraumAm (einbringung verlautbarung beginn : Datum) (feiertage : Nat) : Option Bool :=
-  if Datum.le geltungsbeginn einbringung then some (eintragungszeitraumZulaessig verlautbarung beginn feiertage) else none
+def eintragungszeitraumAm (einbringung verlautbarung beginn : Datum) : Option Wertung :=
+  if Datum.le geltungsbeginn einbringung then some (eintragungszeitraumZulaessig verlautbarung beginn) else none
 
 /-! ## Sätze -/
 
 /-- Geltungsbeginn (Grenze): ein Einleitungsantrag am 30. Juni 2025 fällt noch unter das alte Gesetz (`none`); am 1. Juli 2025 gilt die
     Fassung. Verlautbarung 1. August 2025 (Freitag), Beginn 6. Oktober 2025 (Montag, 66 Tage später) ist zulässig. -/
-theorem geltung_grenze :
-    eintragungszeitraumAm ⟨2025, 6, 30⟩ ⟨2025, 8, 1⟩ ⟨2025, 10, 6⟩ 0 = none ∧
-    eintragungszeitraumAm ⟨2025, 7, 1⟩ ⟨2025, 8, 1⟩ ⟨2025, 10, 6⟩ 0 = some true := by
+theorem ktn_geltung_grenze :
+    eintragungszeitraumAm ⟨2025, 6, 30⟩ ⟨2025, 8, 1⟩ ⟨2025, 10, 6⟩ = none ∧
+    eintragungszeitraumAm ⟨2025, 7, 1⟩ ⟨2025, 8, 1⟩ ⟨2025, 10, 6⟩ = some .ja := by
   decide +kernel
 
 /-- § 5 Abs 3: 1 999 Unterstützungserklärungen reichen nicht, 2 000 reichen. -/
-theorem einleitung_grenze :
+theorem ktn_einleitung_grenze :
     einleitungsAntragGenug 1999 = false ∧ einleitungsAntragGenug 2000 = true := by
   decide
 
 /-- § 1 Abs 1: 7 499 Wahlberechtigte reichen nicht, 7 500 reichen. -/
-theorem volksbegehren_grenze :
+theorem ktn_volksbegehren_grenze :
     volksbegehrenRecht 7499 = false ∧ volksbegehrenRecht 7500 = true := by
   decide
 
@@ -216,40 +237,69 @@ example : kostenbeitrag .volksbegehrenFestgestellt = .zurueckerstattet ∧
     kostenbeitrag .keinVolksbegehren = .verfallen := by
   decide
 
+/-- § 3 Abs 7 und 8: je Anlass, in der Reihenfolge des Gesetzes, zurückerstattet, zurückerstattet, verfallen, verfallen. -/
+theorem ktn_kostenbeitrag_anlaesse :
+    kostenbeitrag .volksbegehrenFestgestellt = .zurueckerstattet ∧ kostenbeitrag .einleitungsantragZurueckgezogen = .zurueckerstattet ∧
+    kostenbeitrag .einleitungsantragAbgewiesen = .verfallen ∧ kostenbeitrag .keinVolksbegehren = .verfallen := by
+  decide
+
 /-- § 3 Abs 6: 500 Euro sind 50 000 Cent. -/
 theorem kostenbeitrag_betrag : kostenbeitragCent = 500 * 100 := by
   decide
 
 /-- Wochentage: der 1. März 2027 ist ein Montag (0). -/
-theorem wochentag_beispiel : Datum.wochentag ⟨2027, 3, 1⟩ = 0 := by
+theorem ktn_wochentag_beispiel : Datum.wochentag ⟨2027, 3, 1⟩ = 0 := by
+  decide
+
+/-- § 3 Abs 6 Satz 2 (Grenze): 499,99 Euro reichen nicht, 500 Euro schon. -/
+theorem ktn_beitrag_grenze :
+    anmeldungScheitertAmBeitrag 49999 = true ∧ anmeldungScheitertAmBeitrag 50000 = false := by
   decide
 
 /-- § 8 Abs 3 Satz 1 (Grenze): Verlautbarung am 5. Januar 2027 (Dienstag). Am 9. März 2027 (63 Tage später) reicht der Abstand nicht,
-    am 10. März 2027 (64 Tage später, Mittwoch) schon. Nach der Gegenlesart (Abstand von 63 Tagen, Annahme 1) wäre schon der 9. März zulässig. -/
-theorem eintragungszeitraum_grenzen :
+    am 10. März 2027 (64 Tage später, Mittwoch) schon. -/
+theorem ktn_vbeg_abstand_grenze :
     abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ = false ∧
     abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ = true := by
   decide
 
-/-- Ein achttägiger Zeitraum ab Mittwoch, 10. März 2027, ohne Feiertag, endet am 17. März 2027 und ist zulässig. -/
-example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ 0 = true := by
-  decide
+/-- Ein Zeitraum ab Mittwoch, 10. März 2027, ohne Feiertag, hat acht Tage, endet am 17. März 2027 und ist zulässig. -/
+example : laengeEintragungszeitraum ⟨2027, 3, 10⟩ false = 8 ∧
+    eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ = .ja := by
+  decide +kernel
 
-/-- § 8 Abs 2 Satz 1 (Randtag): Ein Zeitraum ab Freitag, 22. Oktober 2027, mit einem Feiertag (26. Oktober, neun Tage) endet
-    am Samstag, 30. Oktober 2027, und ist unzulässig. Ohne Feiertag (acht Tage) endete er am Freitag, 29. Oktober. -/
+/-- § 8 Abs 2 Satz 1 (Randtag): Ein Zeitraum ab Freitag, 22. Oktober 2027, enthält den Feiertag 26. Oktober, hat neun Tage und endet
+    am Samstag, 30. Oktober 2027: unzulässig. Ab Freitag, 15. Oktober, ohne Feiertag, endet er nach acht Tagen am Freitag und ist zulässig. -/
 theorem randtag_samstag :
-    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ 1 = false ∧
-    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ 0 = true := by
-  decide
+    laengeEintragungszeitraum ⟨2027, 10, 22⟩ false = 9 ∧
+    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ = .nein ∧
+    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 15⟩ = .ja := by
+  decide +kernel
+
+/-- Zählen Feiertage am Wochenende mit (25. und 26. Dezember 2027), reicht der Zeitraum ab Donnerstag, 23. Dezember, bis Sonntag, 2. Jänner 2028
+    (elf Tage, unzulässig); sonst endet er am Donnerstag, 30. Dezember. Das Ergebnis ist offen. -/
+theorem ktn_feiertag_am_wochenende :
+    laengeEintragungszeitraum ⟨2027, 12, 23⟩ false = 11 ∧ laengeEintragungszeitraum ⟨2027, 12, 23⟩ true = 8 ∧
+    eintragungszeitraumZulaessig ⟨2027, 9, 1⟩ ⟨2027, 12, 23⟩ = .offen := by
+  decide +kernel
+
+/-- Dieselben Feiertage am Wochenende nach beiden Zählungen: letzter Tag, Randtage und die sechs Monate (Verlautbarung 1. Juli 2027) gehen
+    auseinander. -/
+theorem ktn_zaehlungen_verschieden :
+    eintragungsEnde ⟨2027, 12, 23⟩ false = ⟨2028, 1, 2⟩ ∧ eintragungsEnde ⟨2027, 12, 23⟩ true = ⟨2027, 12, 30⟩ ∧
+    randtagenZulaessig ⟨2027, 12, 23⟩ false = false ∧ randtagenZulaessig ⟨2027, 12, 23⟩ true = true ∧
+    endeInSechsMonaten ⟨2027, 7, 1⟩ ⟨2027, 12, 23⟩ false = false ∧ endeInSechsMonaten ⟨2027, 7, 1⟩ ⟨2027, 12, 23⟩ true = true ∧
+    zulaessigNachZaehlung ⟨2027, 9, 1⟩ ⟨2027, 12, 23⟩ false = false ∧ zulaessigNachZaehlung ⟨2027, 7, 1⟩ ⟨2027, 12, 23⟩ true = true := by
+  decide +kernel
 
 /-- § 8 Abs 3 Satz 2 (Grenze, Lesart Klemmregel): Verlautbarung am 5. Januar 2027; ein achttägiger Zeitraum, der am 28. Juni 2027 beginnt,
     endet am 5. Juli 2027 und ist noch zulässig; ab 29. Juni 2027 endet er nach den sechs Monaten. -/
-theorem sechs_monate_grenze :
-    endeInSechsMonaten ⟨2027, 1, 5⟩ ⟨2027, 6, 28⟩ 0 = true ∧ endeInSechsMonaten ⟨2027, 1, 5⟩ ⟨2027, 6, 29⟩ 0 = false := by
+theorem ktn_sechs_monate_grenze :
+    endeInSechsMonaten ⟨2027, 1, 5⟩ ⟨2027, 6, 28⟩ false = true ∧ endeInSechsMonaten ⟨2027, 1, 5⟩ ⟨2027, 6, 29⟩ false = false := by
   decide +kernel
 
 /-- § 8 Abs 2 Satz 1 (Beginn): Ein Zeitraum, der am Samstag, 13. März 2027, beginnt, ist unzulässig. -/
-example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 13⟩ 0 = false := by
-  decide
+example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 13⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.KtnVbegG.Volksbegehren

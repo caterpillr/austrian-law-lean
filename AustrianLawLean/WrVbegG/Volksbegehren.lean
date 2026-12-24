@@ -44,8 +44,13 @@ Für Anträge aus 2014 bis April 2016 geben diese beiden Funktionen keine Antwor
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026: Rechtssätze der Landesverwaltungsgerichte und Entscheidungstexte des VwGH zum Wort ‚Volksbegehren‘,
-keine Treffer. Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; die Jahresfrist folgt dem AVG nach der Verweisung in § 12 Abs 1.
+Abgefragt am 24. Dezember 2026 im RIS beim Verwaltungsgerichtshof, beim Verfassungsgerichtshof und bei den Landesverwaltungsgerichten, je
+Rechtssätze und Entscheidungstexte getrennt. Suchworte ‚Wiener Volksbegehrensgesetz‘ und ‚WVBegG‘: 0 Treffer in allen Abfragen. Suchworte
+‚Volksbegehren‘ UND ‚Wien‘: Verwaltungsgerichtshof 0 und 37, Verfassungsgerichtshof 3 und 39, Landesverwaltungsgerichte 36 und 36 Treffer. Suchworte
+‚Volksbegehrensgesetz‘ UND ‚Wien‘: 2 Texte des Verwaltungsgerichtshofs und 2 Entscheidungen der Landesverwaltungsgerichte. Gelesen sind davon nur der
+Anfang von VwGH 99/01/0430 (3. Mai 2000, Kostenersatz bei Volksbegehren des Bundes) sowie LVwG NÖ LVwG-S-1133/004-2022 und LVwG Kärnten
+KLVwG-337/6/2022, nach dem Wiener Gesetz durchsucht; keine betrifft es. Die übrigen Treffer sind nicht gelesen. Die Bestimmungen sind aus dem
+Gesetzeswortlaut modelliert; die Jahresfrist folgt dem AVG nach der Verweisung in § 12 Abs 1.
 
 ## Befunde
 
@@ -58,8 +63,8 @@ keine Treffer. Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; d
   ist das Ergebnis `offen` (vom Antrag zurückgerechnet zählt sie, von der Bestätigung vorwärts gerechnet nicht mehr; Annahme 1).
 * **Die Mindestanzahl ist eine Verordnungszahl, nicht die Rechnung des Modells (`pruefeMindestanzahl`).** § 6 Abs 1 gibt die Zahl durch Verordnung,
   die Stadtverfassung gibt 5 v. H. vor. Das Modell nimmt die Verordnungszahl als Eingabe und rechnet nur zur Veranschaulichung nach (`mindestanzahlLesart`).
-* **Bevollmächtigte: drei bis sechs (`bevollmaechtigteZulaessig`).** Das Modell prüft nur die Anzahl; ob jeder Bevollmächtigte eine eigene
-  Erklärung abgegeben hat (§ 4 Abs 1), wird nicht geprüft.
+* **Bevollmächtigte: drei bis sechs, jede Person mit eigener Erklärung (`bevollmaechtigteZulaessig`).** Nach § 4 Abs 1 kann nur bevollmächtigt
+  sein, wer dem Antrag mit einer eigenen Volksbegehrenserklärung beigetreten ist.
 
 **Annahmen (Lesarten):**
 (1) „länger als ein Jahr, gerechnet vom Tag der Einbringung des Antrages beim Magistrat, zurückliegt“ lässt sich vom Einbringungstag zurück
@@ -82,7 +87,7 @@ auf den nächsten Werktag rückt, ist offen; das Modell gibt für die Tage dazwi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `geltung_grenze`
+-- Modultabelle: §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `wien_geltung_grenze`
 
 namespace AustrianLawLean.WrVbegG.Volksbegehren
 
@@ -96,9 +101,10 @@ def mindestProzent : Nat := 5
 def mindestanzahlLesart (wahlberechtigte : Nat) : Nat :=
   wahlberechtigte * mindestProzent / 100
 
-/-- § 3 lit c: mindestens drei und höchstens sechs Bevollmächtigte. -/
-def bevollmaechtigteZulaessig (anzahl : Nat) : Bool :=
-  decide (3 ≤ anzahl ∧ anzahl ≤ 6)
+/-- § 3 lit c und § 4 Abs 1: mindestens drei und höchstens sechs Bevollmächtigte, jede Person mit eigener Volksbegehrenserklärung.
+    `eigeneErklaerung`: je bevollmächtigter Person, ob sie eine abgegeben hat. -/
+def bevollmaechtigteZulaessig (eigeneErklaerung : List Bool) : Bool :=
+  decide (3 ≤ eigeneErklaerung.length ∧ eigeneErklaerung.length ≤ 6) && eigeneErklaerung.all id
 
 /-- § 6 Abs 4 mit § 12 Abs 1 (§ 32 Abs 2 AVG): Zählt eine Erklärung, die am Tag `bestaetigt` bestätigt wurde, für einen Antrag am Tag `einbringung`?
     `ja` bis zum Jahrestag der Bestätigung (Klemmregel). `offen`, wenn der Jahrestag auf einen freien Tag fällt, bis zum nächsten Werktag (§ 33 Abs 2 AVG
@@ -138,15 +144,17 @@ def pruefeMindestanzahlAm (einbringung : Datum) (gueltig mindest : Nat) : Option
 /-! ## Sätze -/
 
 /-- Geltungsbeginn (Grenze): eine Einbringung am 19. April 2016 fällt noch unter die frühere Fassung (`none`), am 20. April 2016 nicht mehr. -/
-theorem geltung_grenze :
+theorem wien_geltung_grenze :
     erklaerungZaehltAm ⟨2015, 6, 1⟩ ⟨2016, 4, 19⟩ = none ∧
     erklaerungZaehltAm ⟨2015, 6, 1⟩ ⟨2016, 4, 20⟩ = some .ja := by
   decide +kernel
 
-/-- § 3 lit c: 2 Bevollmächtigte sind zu wenig, 3 und 6 reichen, 7 sind zu viele. -/
+/-- § 3 lit c und § 4 Abs 1: zwei Bevollmächtigte sind zu wenig, drei und sechs reichen, sieben sind zu viele; eine Person ohne eigene
+    Erklärung macht die Liste unzulässig. -/
 theorem bevollmaechtigte_grenze :
-    bevollmaechtigteZulaessig 2 = false ∧ bevollmaechtigteZulaessig 3 = true ∧
-    bevollmaechtigteZulaessig 6 = true ∧ bevollmaechtigteZulaessig 7 = false := by
+    bevollmaechtigteZulaessig (List.replicate 2 true) = false ∧ bevollmaechtigteZulaessig (List.replicate 3 true) = true ∧
+    bevollmaechtigteZulaessig (List.replicate 6 true) = true ∧ bevollmaechtigteZulaessig (List.replicate 7 true) = false ∧
+    bevollmaechtigteZulaessig [true, true, false] = false := by
   decide
 
 /-- § 6 Abs 4 (Grenze): Bestätigung am 3. März 2025 zählt für einen Antrag am 3. März 2026 (Dienstag), nicht am 4. März 2026. -/

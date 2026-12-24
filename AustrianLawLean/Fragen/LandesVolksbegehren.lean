@@ -15,9 +15,9 @@ namespace AustrianLawLean.Fragen.LandesVolksbegehren
 
 open KtnVbegG.Volksbegehren in
 /-- **Frage:** Ich will in Kärnten ein Volksbegehren anmelden und zahle dafür den Kostenbeitrag. Bekomme ich das Geld zurück, wenn die
-    Landeswahlbehörde später feststellt, dass ein Volksbegehren vorliegt?
-    **Antwort:** Ja, der Kostenbeitrag wird in diesem Fall zurückerstattet (§ 3 Abs 7 Z 1 K-VbegG 2023). Verfällt er dagegen, wenn der
-    Einleitungsantrag abgewiesen wird? Ja, dann verfällt er (§ 3 Abs 8 Z 1). -/
+    Landeswahlbehörde später feststellt, dass ein Volksbegehren vorliegt, und verliere ich es, wenn mein Einleitungsantrag abgewiesen wird?
+    **Antwort:** Ja, beides: Im ersten Fall wird der Kostenbeitrag zurückerstattet (§ 3 Abs 7 Z 1 K-VbegG 2023), im zweiten verfällt er
+    (§ 3 Abs 8 Z 1). -/
 theorem frage_kaernten_kostenbeitrag :
     kostenbeitrag .volksbegehrenFestgestellt = .zurueckerstattet ∧
     kostenbeitrag .einleitungsantragAbgewiesen = .verfallen := by
@@ -32,13 +32,13 @@ theorem frage_kaernten_einleitung :
   decide
 
 open KtnVbegG.Volksbegehren in
-/-- **Frage:** In Kärnten soll der Eintragungszeitraum am Freitag, dem 22. Oktober 2027, beginnen und wegen des Feiertags am 26. Oktober neun Tage dauern (Verlautbarung am 2. August 2027). Ist das
+/-- **Frage:** In Kärnten soll der Eintragungszeitraum am Freitag, dem 22. Oktober 2027, beginnen (Verlautbarung am 2. August 2027). Ist das
     zulässig?
-    **Antwort:** Nein, der Zeitraum würde am Samstag, dem 30. Oktober 2027, enden; er darf weder an einem Samstag noch an einem Sonntag enden
-    (§ 8 Abs 2 K-VbegG 2023). -/
+    **Antwort:** Nein. Wegen des Feiertags am 26. Oktober dauert der Zeitraum neun Tage und endete am Samstag, dem 30. Oktober 2027; er darf weder
+    an einem Samstag noch an einem Sonntag enden (§ 8 Abs 2 K-VbegG 2023). Ab Freitag, dem 15. Oktober, wäre er zulässig. -/
 theorem frage_kaernten_eintragung :
-    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ 1 = false ∧
-    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ 0 = true := by
+    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ = .nein ∧
+    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 15⟩ = .ja := by
   decide +kernel
 
 /-! ## Salzburg: Unterstützung, Gültigkeit und Abstimmungstag -/
@@ -46,10 +46,9 @@ theorem frage_kaernten_eintragung :
 open SbgVAVbG.Volksbegehren in
 /-- **Frage:** Ich habe in Salzburg am 1. Dezember 2026 einen Volksbegehren-Antrag unterstützt, und die Gemeinde hat meine Unterstützung am selben Tag
     bestätigt. Der Antrag wird am 1. Juni 2027 eingebracht. Zählt meine Unterstützung noch?
-    **Antwort:** Ja, sie zählt noch: die Bestätigung liegt nicht vor dem Tag, der sechs Monate vor der Einbringung ist
-    (§ 18 Abs 3 Sbg. VAVbG; Lesart der Rückrechnung). Bei einer Einbringung am 2. Juni 2027 zählt sie nicht mehr. -/
+    **Antwort:** Ja, sie zählt noch: die Bestätigung liegt nicht länger als sechs Monate vor dem Tag der Einbringung (§ 18 Abs 3 Sbg. VAVbG). Bei einer Einbringung am 2. Juni 2027 zählt sie nicht mehr. -/
 theorem frage_salzburg_gueltigkeit :
-    zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = true ∧ zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ = false := by
+    zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ = .nein := by
   decide +kernel
 
 open SbgVAVbG.Volksbegehren in
@@ -81,9 +80,10 @@ theorem frage_wien_erklaerung :
 
 open WrVbegG.Volksbegehren in
 /-- **Frage:** Ein Antrag nach dem Wiener Volksbegehrensgesetz soll nur zwei Bevollmächtigte benennen. Ist das zulässig?
-    **Antwort:** Nein, es müssen mindestens drei und dürfen höchstens sechs Bevollmächtigte sein (§ 3 lit c WVBegG). -/
+    **Antwort:** Nein, es müssen mindestens drei und dürfen höchstens sechs Bevollmächtigte sein (§ 3 lit c WVBegG), und jede dieser Personen
+    muss dem Antrag mit einer eigenen Erklärung beigetreten sein (§ 4 Abs 1). -/
 theorem frage_wien_bevollmaechtigte :
-    bevollmaechtigteZulaessig 2 = false ∧ bevollmaechtigteZulaessig 3 = true := by
+    bevollmaechtigteZulaessig [true, true] = false ∧ bevollmaechtigteZulaessig [true, true, true] = true := by
   decide
 
 end AustrianLawLean.Fragen.LandesVolksbegehren

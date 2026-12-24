@@ -14,11 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚StAWG‘ (Landesverwaltungsgerichte 12 Treffer) und ‚Stmk AWG 2004‘ (VwGH 25 Treffer).
-Das LVwG Steiermark gibt § 18 Abs 1 mit dem Vorbehalt für gerichtlich strafbare Taten wieder (LVwG 61.37-1831/2023 vom 2. Februar 2024,
-ECLI:AT:LVWGST:2024:LVwG.61.37.1831.2023). Eine Entscheidung, die den modellierten Lesarten entgegensteht, wurde in den Trefferstellen nicht
-gefunden; die Entscheidungen sind nicht ganz gelesen.
-
+Abgefragt am 24. Dezember 2026 im RIS beim Verwaltungsgerichtshof, beim Verfassungsgerichtshof und bei den Landesverwaltungsgerichten, je Rechtssätze und Entscheidungstexte getrennt. Norm ‚AWG Stmk 2004 §18‘: 0 Treffer in allen sechs Abfragen. Suchworte ‚StAWG‘: Verwaltungsgerichtshof 1 Rechtssatz und 33 Texte, Verfassungsgerichtshof 0 und 11, Landesverwaltungsgerichte 12 und 7. Suchworte ‚Stmk AWG 2004‘: 38 und 30, 0 und 2, 23 und 17. Diese Treffer sind nicht gelesen. Suchworte ‚AWG 2004‘ UND ‚§ 18‘ UND ‚Geldstrafe‘: nur eine Entscheidung. Das LVwG Steiermark gibt § 18 Abs 1 mit dem Vorbehalt für gerichtlich strafbare Taten wieder (LVwG 61.37-1831/2023 vom 2. Februar 2024, ECLI:AT:LVWGST:2024:LVwG.61.37.1831.2023).
 
 ## Geltungsbeginn
 
@@ -26,21 +22,21 @@ Gelesen: § 22 Inkrafttreten (1. November 2004, Monatserster nach der Kundmachun
 
 ## Befunde
 
-* **Die Obergrenze ist 30 000 Euro (`Ergebnis`, `hoechstbetrag`):** Der Strafrahmen gilt, wenn § 18 Abs 1 anwendbar ist. Die Ersatzfreiheitsstrafe bis zu sechs Wochen ist nicht modelliert. Der Text nennt nur die Obergrenze; jeder Betrag bis 30 000 Euro liegt im Rahmen (`strafe_grenze`).
+* **Die Obergrenze ist 30 000 Euro (`Ergebnis`, `hoechstbetrag`):** Der Strafrahmen gilt, wenn § 18 Abs 1 anwendbar ist, oder mit einer Ersatzfreiheitsstrafe bis zu sechs Wochen (`ersatzImRahmen`). Der Text nennt nur die Obergrenze; jeder Betrag bis 30 000 Euro liegt im Rahmen (`stmk_strafe_grenze`).
 * **Die Subsidiarität verdrängt die Landesstrafe (`ergebnisAm`, `verdraengt_wenn_strenger`):** Ist die Tat eine gerichtlich strafbare Handlung oder steht eine andere Verwaltungsstrafbestimmung mit strengerer Strafe, ergibt das Modell `verdraengt`. Das ist kein Betrag: die Landesstrafe gilt dann nicht. Eine Tat außerhalb der Z 1 bis 8 ergibt `nichtErfasst`. Ob die andere Bestimmung strenger ist, ist eine Tatfrage, die als Eingabe kommt.
 * **Der Text gilt seit dem 1. November 2004 (`ergebnisAm`):** Für frühere Taten sagt das Modell nichts (`vorFassung`). Dieser Stichtag ist das Datum der Fassung im RIS; ob die Bestimmung vorher anders lautete, ist nicht abgefragt.
 * **Die Geldstrafe fließt der Gemeinde zu (§ 18 Abs 2):** Das ist keine Strafzumessung; das Modell rechnet es nicht.
 
-**Annahmen (Lesarten):** (1) Die Tat zählt nach dem Tag der Begehung. (2) ‚Strengere Strafe‘ wird als Vergleich des Höchstbetrags mit den anderen Bestimmungen verstanden; die Entscheidung über den Vergleich ist Eingabe, nicht berechnet. (3) Die Ersatzfreiheitsstrafe ist nicht modelliert.
+**Annahmen (Lesarten):** (1) Die Tat zählt nach dem Tag der Begehung. (2) ‚Strengere Strafe‘ wird als Vergleich des Höchstbetrags mit den anderen Bestimmungen verstanden; die Entscheidung über den Vergleich ist Eingabe, nicht berechnet.
 
 ## Nicht modelliert
 
-Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe; Z 7 nimmt Gebührenbescheide aus, nicht modelliert), die Ersatzfreiheitsstrafe bis zu sechs Wochen, der Versuch (nicht geregelt in § 18), die Verwaltungsübertretungen anderer Gesetze die Bemessung innerhalb des Rahmens (§ 19 VStG) und der Geltungsbereich des Gesetzes (§ 3).
+Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe; Z 7 nimmt Gebührenbescheide aus, nicht modelliert), der Versuch (nicht geregelt in § 18), die Verwaltungsübertretungen anderer Gesetze, die Bemessung innerhalb des Rahmens (§ 19 VStG) und der Geltungsbereich des Gesetzes (§ 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `strafe_grenze`
+-- Modultabelle: § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `stmk_strafe_grenze`
 
 namespace AustrianLawLean.StmkAWG.Strafen
 
@@ -48,7 +44,7 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- Das Ergebnis des Strafrahmens: eine Obergrenze in Euro, die Verdrängung durch eine strengere Bestimmung, oder die Fassung ist für die Tat nicht bekannt. -/
 inductive Ergebnis where
-  | hoechstens (euro : Nat)
+  | hoechstens (euro ersatzWochen : Nat)
   | verdraengt
   | nichtErfasst
   | vorFassung
@@ -56,6 +52,9 @@ inductive Ergebnis where
 
 /-- § 18 Abs 1: Geldstrafe bis zu 30 000 Euro (Obergrenze in Euro). -/
 def hoechstbetrag : Nat := 30000
+
+/-- § 18 Abs 1: Ersatzfreiheitsstrafe bis zu sechs Wochen. -/
+def ersatzWochen : Nat := 6
 
 /-- Die Fassung von § 18 gilt ab dem 1. November 2004. -/
 def fassungGilt (stichtag : Datum) : Bool :=
@@ -66,19 +65,24 @@ def ergebnisAm (stichtag : Datum) (erfasst strengerAnders : Bool) : Ergebnis :=
   if !fassungGilt stichtag then .vorFassung
   else if !erfasst then .nichtErfasst
   else if strengerAnders then .verdraengt
-  else .hoechstens hoechstbetrag
+  else .hoechstens hoechstbetrag ersatzWochen
 
 /-- Ein Betrag liegt im Rahmen, wenn er die Obergrenze nicht übersteigt. -/
 def imRahmen (betrag : Nat) : Bool :=
   decide (betrag ≤ hoechstbetrag)
 
+/-- Eine Ersatzfreiheitsstrafe von `wochen` Wochen liegt im Rahmen, wenn sie sechs Wochen nicht übersteigt. -/
+def ersatzImRahmen (wochen : Nat) : Bool :=
+  decide (wochen ≤ ersatzWochen)
+
 /-! ## Grenzen -/
 
-theorem strafe_grenze : imRahmen 30000 = true ∧ imRahmen 30001 = false := by
+theorem stmk_strafe_grenze :
+    imRahmen 30000 = true ∧ imRahmen 30001 = false ∧ ersatzImRahmen 6 = true ∧ ersatzImRahmen 7 = false := by
   decide
 
 /-- Nicht-Leerheit: eine erfasste Tat ohne strengere Bestimmung nach dem Stichtag erreicht die Obergrenze 30 000 Euro. -/
-example : ergebnisAm ⟨2010, 6, 1⟩ true false = .hoechstens 30000 := by
+example : ergebnisAm ⟨2010, 6, 1⟩ true false = .hoechstens 30000 6 := by
   decide
 
 /-! ## Subsidiarität und Fassung -/
@@ -86,18 +90,18 @@ example : ergebnisAm ⟨2010, 6, 1⟩ true false = .hoechstens 30000 := by
 /-- Eine strengere Bestimmung verdrängt die Landesstrafe, auch wenn die Tat erfasst ist. -/
 theorem verdraengt_wenn_strenger :
     ergebnisAm ⟨2010, 6, 1⟩ true true = .verdraengt ∧
-      ergebnisAm ⟨2010, 6, 1⟩ true false = .hoechstens 30000 := by
+      ergebnisAm ⟨2010, 6, 1⟩ true false = .hoechstens 30000 6 := by
   decide
 
 /-- Eine Tat außerhalb der Z 1 bis 8 wird nicht nach § 18 bestraft (`nichtErfasst`, nicht `verdraengt`: die Landesstrafe ist dann gar nicht berührt). -/
-theorem nicht_erfasst :
+theorem stmk_nicht_erfasst :
     ergebnisAm ⟨2010, 6, 1⟩ false false = .nichtErfasst := by
   decide
 
 /-- Vor dem 1. November 2004 ist das Ergebnis unbekannt (`vorFassung`); am Stichtag gilt die Fassung. -/
-theorem fassung_grenze :
+theorem stmk_fassung_grenze :
     ergebnisAm ⟨2004, 10, 31⟩ true false = .vorFassung ∧
-      ergebnisAm ⟨2004, 11, 1⟩ true false = .hoechstens 30000 := by
+      ergebnisAm ⟨2004, 11, 1⟩ true false = .hoechstens 30000 6 := by
   decide
 
 end AustrianLawLean.StmkAWG.Strafen
