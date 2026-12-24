@@ -7,7 +7,7 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "26",
       "dokumentnummer": "NOR40232522",
       "hash": "sha256:f76ccad5ff1f11fd741f58cc87e63d5995869adc2c93f0002355942b3efc201b",
@@ -23,7 +23,7 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "26a",
       "dokumentnummer": "NOR40243698",
       "hash": "sha256:b8e11987af74722f9009bf51561818a19b028be35005ffc693886b8d1bd18609",
@@ -43,7 +43,7 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "32",
       "dokumentnummer": "NOR40280379",
       "dateien": [
@@ -61,23 +61,28 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "2",
       "dokumentnummer": "NOR40279819",
+      "hash": "sha256:96d84477d89c70388e455164e72ab6ddfb2fb5319dd9cd28b8b84d47d1e03afb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/GGG/ErwerbVonTodesWegen.lean",
+        "AustrianLawLean/GGG/Gebuehrenpflicht.lean",
         "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
       "notiz": "Art 1 § 2; nur Z 1 lit a zitiert",
       "historisch": [
-        "NOR40237152"
+        "NOR40237152",
+        "NOR40243688"
       ]
     },
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "18",
       "dokumentnummer": "NOR40279822",
       "hash": "sha256:7b14fa358e1e2b1b92ecea972d3e0c2d28ee325ef7c7e2ae31b9586b45791026",
@@ -91,10 +96,14 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "6",
       "dokumentnummer": "NOR40177049",
+      "hash": "sha256:53cb777af0f3a9ce6ccf6537e776ea82440bebcda53fa7d3adc4670c2cfc0fd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/GGG/Entrichtung.lean",
         "AustrianLawLean/GGG/Pauschalgebuehr.lean"
       ],
       "notiz": "Art 1 § 6; Abs 2 zitiert"
@@ -102,7 +111,7 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "31a",
       "dokumentnummer": "NOR40279824",
       "hash": "sha256:a274c60e5789ed26a9990be3e39a2b73ed137b8c4fed617071a489034698a3fb",
@@ -130,7 +139,7 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "24",
       "dokumentnummer": "NOR40173177",
       "hash": "sha256:f8f48c0736078d8cb5b521c28ae0d1069898142cf071e4c5830738b4f9d9c781",
@@ -143,7 +152,7 @@
     {
       "kurz": "GGG",
       "gesetzesnummer": "10002667",
-      "art": "§",
+      "art": "Art. 1 §",
       "nummer": "21",
       "dokumentnummer": "NOR40243696",
       "hash": "sha256:beab41fe9c842fa77d44c49bb4b81bc7a80e813485d2f7490942c114562a1460",
@@ -151,6 +160,366 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/EO/Vollzugsgebuehr454.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40144778",
+      "hash": "sha256:d45c6e96fe9c4e4e4158a56f0c6092f841defbe6720048b427c6e58f89e3d345",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40195888",
+      "hash": "sha256:22163d83f4989f6a8a281e2a79b020c8a51c221efb31f22034e5a12c2482a677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "30",
+      "dokumentnummer": "NOR40167918",
+      "hash": "sha256:9dda11c88961e796452f6e04367e5dc719aabbf7b3c4f1697798e4c20aed0b15",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40260991",
+      "hash": "sha256:7841c1ffe2e25a7a8788d7f12ba5daa37218cbd61fff608622174fb053fdfef8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Entrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40279820",
+      "hash": "sha256:d4bc1076c3afa292dea71ac475501ed72f7e73486074f8488669d1d0bd9800c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Zahlungspflicht.lean"
+      ],
+      "historisch": [
+        "NOR40248541"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR12033547",
+      "hash": "sha256:4663a466cf12d352e25ddef8921125a5b9c90a60184c0c346a7186d2ee2e82dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Zahlungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "20",
+      "dokumentnummer": "NOR12033556",
+      "hash": "sha256:d2d387f288abd7e76272307207b108fe8960afc706d76773d7de70e323bce075",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Zahlungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "23",
+      "dokumentnummer": "NOR40237157",
+      "hash": "sha256:b5a642e283803bf902c8c2c55fdca318fb03422dcce69340bd0f0cd06105d093",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Zahlungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "27",
+      "dokumentnummer": "NOR12033563",
+      "hash": "sha256:cea239f16acb6e348618763845f2bf048438752c3be0ef35ccb5a21e533e15df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Zahlungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "28",
+      "dokumentnummer": "NOR40254324",
+      "hash": "sha256:7f13f7e34159a4277609cac2b4baddca57f7c945da6db4446c6d4d7f6b4144c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Zahlungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40243691",
+      "hash": "sha256:1493eb15fd10d0446c06d7749226547f2ae733eaeb4e8ad42cdb08da42db8b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenfreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40243692",
+      "hash": "sha256:68dd320ac72739e031770d3af87e5e5645f79f9a80e1e08a0e75d5cabae84b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenfreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR40243693",
+      "hash": "sha256:2bd68ac180ea3cab65773b712fe01c74980e9b74d5a40f99300fb01d8a60de39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenfreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40243694",
+      "hash": "sha256:1b41c562f65d8fff197d97515f74171e64c8193047081e8dc63d1bd35f4b3b36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenfreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "13",
+      "dokumentnummer": "NOR40023411",
+      "hash": "sha256:6fe0c992c90df99084721e51aed4cf98124b94bd1354a3fd617de59849c68173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Gebuehrenfreiheit.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "14",
+      "dokumentnummer": "NOR12033550",
+      "hash": "sha256:993ed558f58854c2723d8b3f57fa6babd8ab83a874fb5045e74e31fd08e1799e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40263864",
+      "hash": "sha256:706b49a467adc3f59b104a6082a4bb8ac159bfd182320770847b9b70590aef91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40263868",
+      "hash": "sha256:b1695003ee021db90cffac4815c8c6fc8de43906eae611e5218c3f70d6db893e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "16",
+      "dokumentnummer": "NOR40279821",
+      "hash": "sha256:0859ad25168db77593fd82ae985e3b83997c45666c142b73d6d89eb20216cc59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Bemessung.lean"
+      ],
+      "historisch": [
+        "NOR40229315"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "17",
+      "dokumentnummer": "NOR40124862",
+      "hash": "sha256:fada74c8376eb0cecfaf6bc23be7756061f61858691a6137bacb14aeb48ce5e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "29",
+      "dokumentnummer": "NOR40097941",
+      "hash": "sha256:a044cd1f7467c6bd6f55cddf2b75fb30e6c1847fb1081e2411aab9f618b4839b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "19",
+      "dokumentnummer": "NOR40177051",
+      "hash": "sha256:2c66c1116d76dcc11e8418e3c3fe16329e71790608f857166edd0c19bb0b436d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Exekution.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40263866",
+      "hash": "sha256:f2855fe11d0897a5c1257eab571a0178b774c7d97d2aa0fcaf87289fa6cbfe2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Streitgenossen.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "22",
+      "dokumentnummer": "NOR40237153",
+      "hash": "sha256:cf58f59f1a21751be553156d17fd60cc74f6267861ee1b0ce0b9c8b6e83f439b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Insolvenz.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "25",
+      "dokumentnummer": "NOR40279823",
+      "hash": "sha256:d18f6cc0b8a207c9a59a6f332570094c8fef1ba973b03e28f5c57383eb16d68c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Grundbuch.lean"
+      ],
+      "historisch": [
+        "NOR40243697"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "26b",
+      "dokumentnummer": "NOR40248542",
+      "hash": "sha256:c9eab3443f362ec70f80cb04896640f59731fe3e4906fbccdd73605623945dd9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Grundbuch.lean"
+      ]
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "Art. 1 §",
+      "nummer": "29a",
+      "dokumentnummer": "NOR40243699",
+      "hash": "sha256:8c22eeacdc58f2d38ad7d316fe5cccd0ca2313b71560d6cc7272c697d59c27fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GGG/Akteneinsicht.lean"
       ]
     }
   ],

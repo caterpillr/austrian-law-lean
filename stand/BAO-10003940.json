@@ -56,7 +56,8 @@
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
-        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean",
+        "AustrianLawLean/FinStrG/CovidFristen.lean"
       ]
     },
     {
