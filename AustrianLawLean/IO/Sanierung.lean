@@ -119,7 +119,9 @@ Parameter `stimmberechtigt`, ebenso die Anwesenheit bei der Tagsatzung.
   155, `IO.SanierungsplanBestaetigung`), Wirkung (§§ 156, 156c, `IO.SanierungsplanWirkung`), Verzug
   (§§ 156a, 156b, `IO.SanierungsplanVerzug`), Überwachung (§§ 157 ff, `IO.SanierungsplanUeberwachung`),
   Stimmrecht (§ 93, `IO.Glaeubigerversammlung`), Zahlungsplan (`IO.Schuldenregulierung`).
-* Unzulässigkeit Z 4 und 5 nur als Parameter, Rechte des Sanierungsverwalters (§§ 171 ff).
+* Unzulässigkeit Z 4 und 5 nur als Parameter. Bezeichnung und Ablauf des Sanierungsverfahrens (§§ 166 bis 168)
+  in `IO.Sanierungsverfahren`, Eigenverwaltung im Einzelnen und Tag der Entziehung (§§ 169 bis 171, 173 bis 175)
+  in `IO.Eigenverwaltung`, Sanierungsverwalter (§§ 172, 176 bis 179) in `IO.Sanierungsverwalter`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -404,17 +406,17 @@ inductive Entscheidung where
   | eigenverwaltung
   /-- Schriftsatz zur Verbesserung zurückstellen (§ 169 Abs 5 Satz 1). -/
   | verbesserungAuftragen
-  /-- Keine Eigenverwaltung: bei zu niedriger Quote, oder nach nicht fristgerechter Verbesserung ein
-      Sanierungsverfahren nach dem Dritten Teil oder der Konkurs (§ 169 Abs 5 Satz 2). -/
+  /-- Keine Eigenverwaltung: nach nicht fristgerechter Verbesserung ein Sanierungsverfahren nach dem
+      Dritten Teil oder der Konkurs (§ 169 Abs 5 Satz 2). -/
   | keineEigenverwaltung
   deriving DecidableEq, Repr
 
 /-- § 169: Eigenverwaltung nur bei einem Plan mit mindestens 30 % und vollständigem Antrag; fehlt etwas,
     ist zur Verbesserung zurückzustellen, und nach nicht fristgerechter Verbesserung
-    (`verbesserungsfristVerstrichen`) gibt es keine Eigenverwaltung. -/
+    (`verbesserungsfristVerstrichen`) gibt es keine Eigenverwaltung. Auch inhaltliche Mängel wie eine zu
+    niedrige Quote sind zu verbessern (OLG Wien 6 R 142/24g). -/
 def entscheidung (a : Eigenverwaltungsantrag) (verbesserungsfristVerstrichen : Bool) : Entscheidung :=
-  if !planAusreichend a then .keineEigenverwaltung
-  else if vollstaendig a then .eigenverwaltung
+  if planAusreichend a && vollstaendig a then .eigenverwaltung
   else if verbesserungsfristVerstrichen then .keineEigenverwaltung
   else .verbesserungAuftragen
 
@@ -422,15 +424,17 @@ def entscheidung (a : Eigenverwaltungsantrag) (verbesserungsfristVerstrichen : B
 def antragVollstaendig : Eigenverwaltungsantrag :=
   ⟨300, 24, true, true, true, true, true, true, true, true⟩
 
-/-- Beispiele: der vollständige Antrag erhält die Eigenverwaltung; 29,9 % nicht; fehlt der Finanzplan,
-    wird zur Verbesserung zurückgestellt, nach Fristablauf gibt es keine Eigenverwaltung; 25 Monate sind
-    zu lang. -/
+/-- Beispiele: der vollständige Antrag erhält die Eigenverwaltung; bietet er 29,9 % oder 25 Monate oder
+    fehlt der Finanzplan, wird zur Verbesserung zurückgestellt; nach Fristablauf gibt es keine
+    Eigenverwaltung. -/
 theorem beispiele_eigenverwaltung :
     entscheidung antragVollstaendig false = .eigenverwaltung ∧
-    entscheidung { antragVollstaendig with quotePromille := 299 } false = .keineEigenverwaltung ∧
+    entscheidung { antragVollstaendig with quotePromille := 299 } false = .verbesserungAuftragen ∧
+    entscheidung { antragVollstaendig with quotePromille := 299 } true = .keineEigenverwaltung ∧
     entscheidung { antragVollstaendig with finanzplan := false } false = .verbesserungAuftragen ∧
     entscheidung { antragVollstaendig with finanzplan := false } true = .keineEigenverwaltung ∧
-    entscheidung { antragVollstaendig with zahlungsfristMonate := 25 } false = .keineEigenverwaltung := by
+    entscheidung { antragVollstaendig with zahlungsfristMonate := 25 } false = .verbesserungAuftragen ∧
+    entscheidung { antragVollstaendig with zahlungsfristMonate := 25 } true = .keineEigenverwaltung := by
   decide
 
 /-- Befund (§ 169 mit § 141): Wer die Eigenverwaltung erhält, hat ein Angebot, das auch nach § 141
@@ -444,7 +448,7 @@ theorem eigenverwaltung_strenger (a : Eigenverwaltungsantrag) (v : Bool)
   · simp only [planAusreichend, Bool.and_eq_true, decide_eq_true_eq] at hp
     simp only [decide_eq_true_eq, Bool.and_eq_true, Bool.or_eq_true]
     exact ⟨by omega, Or.inl hp.2⟩
-  · simp [hp] at h
+  · cases v <;> simp [hp] at h
 
 /-- Entziehung der Eigenverwaltung. -/
 structure Verfahrenslage where

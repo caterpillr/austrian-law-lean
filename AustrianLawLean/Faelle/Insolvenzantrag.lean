@@ -59,7 +59,8 @@ Zahlungsverbot), IO (Insolvenzgründe und Frist, Sanierungsplan und Eigenverwalt
   beträgt 3 200 Euro (Zahlung abzüglich 20 % Quote). Hätte die Zahlungsunfähigkeit eine Naturkatastrophe
   (etwa ein Hochwasser) ausgelöst, wären es 120 Tage.
 * **Sanierungsverfahren (`sanierung_eigenverwaltung`):** Ein Plan mit 25 % in 24 Monaten ist als Sanierungsplan
-  zulässig (mindestens 20 %), für die Eigenverwaltung aber zu wenig (mindestens 30 %). Mit 30 % und
+  zulässig (mindestens 20 %), für die Eigenverwaltung aber zu wenig (mindestens 30 %); das Gericht gibt dafür
+  zuerst Zeit zur Verbesserung. Mit 30 % und
   vollständigen Urkunden gibt es die Eigenverwaltung; ohne Finanzplan wird zur Verbesserung zurückgestellt.
 * **Bens Zustimmung (`abstimmung_mit_ben`):** Zählte man Ben mit, wäre der Plan angenommen (drei von fünf
   Köpfen, 60 000 von 110 000 Euro). Nach § 148 IO zählt die Zustimmung des nahen Angehörigen nicht: Von vier
@@ -195,12 +196,14 @@ theorem zahlung_an_lieferanten :
 def antragEV : Sanierung.Eigenverwaltungsantrag := Sanierung.antragVollstaendig
 
 /-- Teil 4: Ein Plan mit 25 % in 24 Monaten ist als Sanierungsplan zulässig (mindestens 20 %), reicht für die
-    Eigenverwaltung aber nicht (30 %). Mit 30 % und allen Urkunden gibt es die Eigenverwaltung; fehlt der
-    Finanzplan, wird zur Verbesserung zurückgestellt. Die Antragsteller (zwei Geschäftsführerinnen, keine
+    Eigenverwaltung aber nicht (30 %): Das Gericht stellt den Antrag zur Verbesserung zurück, und wird er nicht
+    rechtzeitig verbessert, gibt es keine Eigenverwaltung. Mit 30 % und allen Urkunden gibt es sie; fehlt der
+    Finanzplan, wird ebenso zur Verbesserung zurückgestellt. Die Antragsteller (zwei Geschäftsführerinnen, keine
     flüchtig, Vermögensverzeichnis vorhanden) sind nicht unzulässig. -/
 theorem sanierung_eigenverwaltung :
     Sanierung.angebotZulaessig ⟨250, 24, false⟩ = true ∧
-    Sanierung.entscheidung { antragEV with quotePromille := 250 } false = .keineEigenverwaltung ∧
+    Sanierung.entscheidung { antragEV with quotePromille := 250 } false = .verbesserungAuftragen ∧
+    Sanierung.entscheidung { antragEV with quotePromille := 250 } true = .keineEigenverwaltung ∧
     Sanierung.entscheidung antragEV false = .eigenverwaltung ∧
     Sanierung.entscheidung { antragEV with finanzplan := false } false = .verbesserungAuftragen ∧
     Sanierung.antragUnzulaessig true [Sanierung.sauber, Sanierung.sauber] Sanierung.nichts = false := by
