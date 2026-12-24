@@ -36,6 +36,8 @@ Novelle LGBl. Nr. 82/1997) nennen §§ 19 und 20 nicht.
 
 * @nicht-modelliert 10000313/p20/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Bescheid bei verweigerter Zustimmung und Beseitigung
 * @nicht-modelliert 10000313/p20/abs5: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 10000313/p19/abs1/satz4-5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
+* @nicht-modelliert 10000313/p20/abs1/satz4-5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 * § 18 Abs 1: Lebende Zäune und Hecken brauchen innerhalb von 8 m vom Straßenrand die Zustimmung der Straßenverwaltung (soweit der
   Bebauungsplan nichts anderes festlegt); `pflanzen` prüft nur § 19, für § 18 siehe `OoeStrG/Bauabstand.lean`.
 * § 20 Abs 4 (Entscheidung der Behörde mit Auflagen und Befristungen, Beseitigungsauftrag) und Abs 5 (Kosten).
@@ -128,23 +130,51 @@ inductive Anschluss where
   | offen
   deriving DecidableEq, Repr
 
+/-- Art der Verkehrsfläche, an die angeschlossen wird (§ 20 Abs 1 bis 3). -/
+inductive Strassenart where
+  /-- Verkehrsfläche des Landes (Abs 1 und 2). -/
+  | landesstrasse
+  /-- Verkehrsfläche der Gemeinde (Abs 3: Abs 1 sinngemäß). -/
+  | gemeindestrasse
+  deriving DecidableEq, Repr
+
+/-- Was angeschlossen wird. -/
+inductive Anschliessend where
+  /-- Eine Verkehrsfläche der Gemeinde. -/
+  | gemeindeflaeche
+  /-- Eine nichtöffentliche Straße einschließlich Grundstückszufahrt. -/
+  | nichtoeffentlich
+  deriving DecidableEq, Repr
+
+/-- **§ 20 Abs 1 Satz 1 und Abs 3**: Braucht der Anschluss die Zustimmung der Straßenverwaltung? An eine Verkehrsfläche des Landes ja
+    (**Lesart** außerhalb des Ortsgebiets: Satz 1 nennt das Ortsgebiet, Abs 2 setzt die Zustimmung außerhalb voraus); an eine
+    Gemeindefläche für nichtöffentliche Straßen ja (Abs 3). `none` für den Anschluss einer Gemeindefläche an eine Gemeindefläche:
+    dazu sagt § 20 nichts.
+    @key 10000313/p20/abs1/satz1 -/
+def zustimmungErforderlich : Strassenart → Anschliessend → Option Bool
+  | .landesstrasse, _ => some true
+  | .gemeindestrasse, .nichtoeffentlich => some true
+  | .gemeindestrasse, .gemeindeflaeche => none
+
 /-- **§ 20 Abs 1 und 2**: Innerhalb des Ortsgebiets ist die Zustimmung zu erteilen, wenn keine Beeinträchtigungen für die
     Benützbarkeit zu erwarten sind. Außerhalb darf sie zusätzlich nur erteilt werden, wenn die Aufschließung in wirtschaftlich
     vertretbarer Weise nur über die Verkehrsfläche des Landes möglich ist und für deren Leistungsfähigkeit keine Nachteile zu erwarten
     sind; dort wertet das Modell die Voraussetzungen des Abs 2 zuerst (feststehend schlägt offen). Weil Abs 2 „zusätzlich zur dort genannten
     Voraussetzung“ verlangt, ist außerhalb auch bei feststehender Beeinträchtigung „darf nicht erteilt werden“ das Ergebnis.
-    Für Anschlüsse nichtöffentlicher Straßen an Verkehrsflächen der Gemeinde gilt Abs 1 sinngemäß (Abs 3): Dort ist „im Ortsgebiet“ einzugeben,
-    weil Abs 2 nicht verwiesen ist. Sind außerhalb alle Voraussetzungen erfüllt, ist das Ergebnis `offen`: Die Pflicht „ist zu
+    Für Anschlüsse nichtöffentlicher Straßen an Verkehrsflächen der Gemeinde (`strasse = gemeindestrasse`) gilt Abs 1 sinngemäß, innerhalb
+    und außerhalb des Ortsgebiets (Abs 3); Abs 2 ist nicht verwiesen. Sind außerhalb alle Voraussetzungen erfüllt, ist das Ergebnis `offen`: Die Pflicht „ist zu
     erteilen“ steht in Abs 1 nur für das Ortsgebiet, Abs 2 sagt nur, wann erteilt werden darf.
     @key 10000313/p20/abs3
     @key 10000313/p20/abs1/satz2
     @key 10000313/p20/abs2/satz1 -/
-def anschlussZustimmung (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesflaeche leistungsNachteil : Wertung) : Anschluss :=
+def anschlussZustimmung (strasse : Strassenart) (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesflaeche leistungsNachteil : Wertung) :
+    Anschluss :=
+  let nurAbs1 := ortsgebiet || strasse == .gemeindestrasse
   let bedingung : Wertung := Wertung.und nurUeberLandesflaeche leistungsNachteil.nicht
-  if !ortsgebiet && (bedingung == .nein || beeintraechtigung == .ja) then .darfNichtErteiltWerden
-  else match beeintraechtigung, (if ortsgebiet then Wertung.ja else bedingung) with
+  if !nurAbs1 && (bedingung == .nein || beeintraechtigung == .ja) then .darfNichtErteiltWerden
+  else match beeintraechtigung, (if nurAbs1 then Wertung.ja else bedingung) with
     | .ja, _ => .keinePflicht
-    | .nein, .ja => if ortsgebiet then .zuErteilen else .offen
+    | .nein, .ja => if nurAbs1 then .zuErteilen else .offen
     | _, _ => .offen
 
 /-- **§ 20 Abs 1 Satz 3**: Befristet oder auf Widerruf darf die Zustimmung nur für nichtöffentliche Straßen (einschließlich
@@ -153,9 +183,10 @@ def anschlussZustimmung (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesfla
 def befristungZulaessig (nichtoeffentlich sonstigerAnschluss : Bool) : Bool := nichtoeffentlich && sonstigerAnschluss
 
 /-- **§ 20 Abs 2 Satz 2**: Die Zustimmung außerhalb des Ortsgebiets ist zu widerrufen, wenn nachträglich ein sonstiger zumutbarer
-    Anschluss gewährleistet wird.
+    Anschluss gewährleistet wird. Nur für Verkehrsflächen des Landes: Abs 3 verweist nicht auf Abs 2.
     @key 10000313/p20/abs2/satz2 -/
-def zuWiderrufen (ortsgebiet nachtraeglicherAnschluss : Bool) : Bool := !ortsgebiet && nachtraeglicherAnschluss
+def zuWiderrufen (strasse : Strassenart) (ortsgebiet nachtraeglicherAnschluss : Bool) : Bool :=
+  strasse == .landesstrasse && !ortsgebiet && nachtraeglicherAnschluss
 
 /-- **Ein Antrag fehlt: kein Auftrag zur Beseitigung**, auch bei einer unzulässigen Neupflanzung. -/
 theorem ohne_antrag_keine_beseitigung (n : Bool) (e : Pflanzung) : beseitigungMoeglich false n e = false := by
@@ -179,7 +210,7 @@ theorem radweg_nicht_erfasst (o z : Bool) (a : Nat) (w : Wertung) : pflanzen .ra
 
 /-- **Außerorts ist die Zustimmung nie zu erteilen, wenn ein anderer vertretbarer Weg besteht**, gleich wie die Beeinträchtigung
     beurteilt wird. -/
-theorem ausserorts_anderer_weg (b l : Wertung) : anschlussZustimmung false b .nein l = .darfNichtErteiltWerden := by
+theorem ausserorts_anderer_weg (b l : Wertung) : anschlussZustimmung .landesstrasse false b .nein l = .darfNichtErteiltWerden := by
   cases b <;> cases l <;> rfl
 
 example : pflanzen .sonstige true 100 false .offen = .zulaessig ∧ pflanzen .sonstige true 99 false .nein = .unzulaessig ∧
@@ -190,20 +221,30 @@ example : beseitigungMoeglich true true .unzulaessig = true ∧ beseitigungMoegl
 example : waldAnordnung true true 400 .ja = .ja ∧ waldAnordnung true true 401 .ja = .nein ∧
     waldAnordnung false true 300 .ja = .nein ∧ waldAnordnung true false 300 .ja = .nein ∧
     waldAnordnung true true 300 .offen = .offen := by decide
-example : anschlussZustimmung true .nein .offen .offen = .zuErteilen ∧ anschlussZustimmung true .ja .ja .nein = .keinePflicht ∧
-    anschlussZustimmung true .offen .ja .nein = .offen ∧ anschlussZustimmung false .nein .ja .nein = .offen ∧
-    anschlussZustimmung false .nein .ja .ja = .darfNichtErteiltWerden ∧ anschlussZustimmung false .nein .offen .nein = .offen ∧
-    anschlussZustimmung false .ja .ja .nein = .darfNichtErteiltWerden := by decide
+example : anschlussZustimmung .landesstrasse true .nein .offen .offen = .zuErteilen ∧
+    anschlussZustimmung .landesstrasse true .ja .ja .nein = .keinePflicht ∧
+    anschlussZustimmung .landesstrasse true .offen .ja .nein = .offen ∧ anschlussZustimmung .landesstrasse false .nein .ja .nein = .offen ∧
+    anschlussZustimmung .landesstrasse false .nein .ja .ja = .darfNichtErteiltWerden ∧
+    anschlussZustimmung .landesstrasse false .nein .offen .nein = .offen ∧
+    anschlussZustimmung .landesstrasse false .ja .ja .nein = .darfNichtErteiltWerden ∧
+    anschlussZustimmung .gemeindestrasse false .nein .nein .ja = .zuErteilen ∧
+    anschlussZustimmung .gemeindestrasse false .ja .nein .ja = .keinePflicht := by decide
 example : befristungZulaessig true true = true ∧ befristungZulaessig false true = false ∧ befristungZulaessig true false = false ∧
-    zuWiderrufen false true = true ∧ zuWiderrufen true true = false ∧ zuWiderrufen false false = false := by decide
+    zuWiderrufen .landesstrasse false true = true ∧ zuWiderrufen .landesstrasse true true = false ∧
+    zuWiderrufen .landesstrasse false false = false ∧ zuWiderrufen .gemeindestrasse false true = false := by decide
+example : zustimmungErforderlich .landesstrasse .gemeindeflaeche = some true ∧
+    zustimmungErforderlich .landesstrasse .nichtoeffentlich = some true ∧
+    zustimmungErforderlich .gemeindestrasse .nichtoeffentlich = some true ∧
+    zustimmungErforderlich .gemeindestrasse .gemeindeflaeche = none := by decide
 
 /-- `pflanzen` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
 def pflanzenAm (tag : Datum) (flaeche : Flaeche) (ortsgebiet : Bool) (abstandCm : Nat) (zustimmung : Bool) (beeintraechtigt : Wertung) : Option Pflanzung :=
   if tag.lt giltAb then none else some (pflanzen flaeche ortsgebiet abstandCm zustimmung beeintraechtigt)
 
 /-- `anschlussZustimmung` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
-def anschlussZustimmungAm (tag : Datum) (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesflaeche leistungsNachteil : Wertung) : Option Anschluss :=
-  if tag.lt giltAb then none else some (anschlussZustimmung ortsgebiet beeintraechtigung nurUeberLandesflaeche leistungsNachteil)
+def anschlussZustimmungAm (tag : Datum) (strasse : Strassenart) (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesflaeche leistungsNachteil : Wertung) :
+    Option Anschluss :=
+  if tag.lt giltAb then none else some (anschlussZustimmung strasse ortsgebiet beeintraechtigung nurUeberLandesflaeche leistungsNachteil)
 
 /-- `waldAnordnung` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
 def waldAnordnungAm (tag : Datum) (verkehrsflaecheLand antrag : Bool) (breiteCm : Nat) (erforderlich : Wertung) : Option Wertung :=
@@ -211,8 +252,8 @@ def waldAnordnungAm (tag : Datum) (verkehrsflaecheLand antrag : Bool) (breiteCm 
 
 example : pflanzenAm ⟨2024, 1, 31⟩ .sonstige true 100 false .nein = none ∧
     pflanzenAm ⟨2024, 2, 1⟩ .sonstige true 100 false .nein = some .zulaessig ∧
-    anschlussZustimmungAm ⟨2024, 1, 31⟩ true .nein .ja .nein = none ∧
-    anschlussZustimmungAm ⟨2024, 2, 1⟩ true .nein .ja .nein = some .zuErteilen ∧
+    anschlussZustimmungAm ⟨2024, 1, 31⟩ .landesstrasse true .nein .ja .nein = none ∧
+    anschlussZustimmungAm ⟨2024, 2, 1⟩ .landesstrasse true .nein .ja .nein = some .zuErteilen ∧
     waldAnordnungAm ⟨2024, 2, 1⟩ true true 400 .ja = some .ja ∧ waldAnordnungAm ⟨2024, 1, 31⟩ true true 400 .ja = none := by decide
 example : pflanzen .sonstige false 299 true .ja = .unzulaessig := zustimmung_heilt_beeintraechtigung_nicht false 299 (by decide)
 example : pflanzen .sonstige true 150 false .offen = .zulaessig ∧ pflanzen .sonstige false 150 false .offen = .unzulaessig :=

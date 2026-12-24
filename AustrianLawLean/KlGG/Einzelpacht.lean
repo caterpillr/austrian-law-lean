@@ -142,7 +142,7 @@ def raeumungsklage (gestuetztAufMahnverzug bezahltVorSchluss : Bool) (grobesVers
   if gestuetztAufMahnverzug then some (aufhebungNachAbs5Abs6 true bezahltVorSchluss grobesVerschulden) else none
 
 /-- Gezahlt vor Schluss der Verhandlung und ohne grobes Verschulden: abgewehrt; bei anderem Klagegrund nicht geregelt. -/
-theorem raeumung_beispiele :
+theorem klgg_raeumung_beispiele :
     raeumungsklage true true .nein = some .ja ∧ raeumungsklage true false .nein = some .offen ∧
     raeumungsklage true true .ja = some .offen ∧ raeumungsklage false true .nein = none := by
   decide

@@ -1712,7 +1712,6 @@ import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
-import AustrianLawLean.Fragen.KleingartenNachtrag
 import AustrianLawLean.Fragen.KleingartenRueckforderung
 import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
@@ -1849,7 +1848,6 @@ import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
-import AustrianLawLean.Fragen.StrassenNachtrag
 import AustrianLawLean.Fragen.StrassenRest
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen

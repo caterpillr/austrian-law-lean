@@ -106,7 +106,7 @@ def nichtigWegenPartner (p : Vertragspartner) (bestandBeiInkrafttreten kleingaer
 
 /-- Unternehmer nur mit Weitergabe an Betriebsangehörige; ein Altvertrag bleibt aufrecht, wenn das Grundstück
     kleingärtnerisch genutzt wird. -/
-theorem partner_beispiele :
+theorem klgg_partner_beispiele :
     nichtigWegenPartner (.unternehmer true) false false = .nein ∧
     nichtigWegenPartner (.unternehmer false) false false = .ja ∧
     nichtigWegenPartner .andere false true = .ja ∧
@@ -189,7 +189,7 @@ theorem ersetzung_monoton (d : Datum) (eb : Bool) (e : Erwerber) : Monoton (erse
 def zustimmungserfordernisErfuellt (schriftlicheZustimmung gerichtHatErsetzt aufteilungsanordnungEhewohnung : Bool) : Bool :=
   schriftlicheZustimmung || gerichtHatErsetzt || aufteilungsanordnungEhewohnung
 
-theorem uebertragung_beispiele :
+theorem klgg_uebertragung_beispiele :
     zustimmungserfordernisErfuellt false false false = false ∧ zustimmungserfordernisErfuellt true false false = true ∧
     zustimmungserfordernisErfuellt false true false = true ∧ zustimmungserfordernisErfuellt false false true = true ∧
     ersetzungMoeglich ⟨2027, 1, 4⟩ false .wahlkind .nein = .moeglich ∧

@@ -60,7 +60,7 @@ def hoechststrafeCent (tatTag : Datum) (tat : Tat) : Option Nat :=
     | .kennzeichnung false => none
     | _ => some 72000
 
-/-- **§ 76 Abs 2**: Haftung des Zulassungsbesitzers zur ungeteilten Hand mit dem Lenker, nur bei lit b und nur, wenn er das Fahrzeug
+/-- **§ 76 Abs 2**: Haftung des Zulassungsbesitzers für Geldstrafe und Verfahrenskosten zur ungeteilten Hand mit dem Lenker, nur bei lit b und nur, wenn er das Fahrzeug
     selbst oder über Dritte überlassen hat. `none` für eine Tat vor dem Geltungsbeginn der Fassung.
     @key 20000250/p76/abs2 -/
 def zulassungsbesitzerHaftet (tatTag : Datum) (tat : Tat) (ueberlassen : Bool) : Option Bool :=

@@ -20,6 +20,12 @@ Keine Rechtsauskunft. Siehe README.
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026: `LStG Krnt 2017` § 39 und `K-StrG 2017` § 39, je 0 Treffer. OGH, VfGH und Entscheidungstexte nicht abgefragt. Auch `LStG Krnt 1991` § 39: 0 Treffer. Für § 38 ebenfalls 0 Treffer.
 
+## Fristende an freien Tagen
+
+Die fünf Jahre des § 39 sind eine materiellrechtliche Erklärungsfrist (Begehren auf Rückübereignung, mit dem Ablauf geht das Recht verloren). Die drei Monate des § 38 Abs 6 (Anrufung des Landesgerichts) sind eine Frist für eine Handlung, deren Einordnung als materiell- oder verfahrensrechtlich offen ist; an Samstag, Sonntag und Feiertag geben Art 5 EuFrÜb und § 126 Abs 2 ZPO denselben Tag. Nach VwGH 95/18/0786 gilt für materiellrechtliche Fristen nicht § 33 Abs 2 AVG, wohl aber Art 5
+EuFrÜb (`Grundlagen.Fristende`, `Regel.zivilrecht`); keine Entscheidung zu diesem Gesetz. `offen` bleiben der Karfreitag und der
+24. Dezember.
+
 ## Geltungsbeginn
 
 § 38 ist erst ab 1. 7. 2023 modelliert (frühere Fassung ab 10. 3. 2017, `LKT40011371`, nicht ausgewertet), § 39 ab 10. 3. 2017. Vor dem
@@ -28,7 +34,7 @@ jeweiligen Tag sagen die Funktionen `none`.
 ## Befunde
 
 * **Die Rückübereignung läuft ab dem Ende der Baubeginnfrist, bei teilweiser Verwendung erst ab der Fertigstellung (`teilverwendung_spaeter`).**
-* **Die Pauschalvergütung hat einen Mindestbetrag von 365 Euro, aber keinen Höchstbetrag (`pauschal_mindestens`).**
+* **Die Pauschalvergütung hat einen Mindestbetrag von 365 Euro, aber keinen Höchstbetrag (`ktnstrg_pauschal_mindestens`).**
 
 ## Nicht modelliert
 
@@ -39,11 +45,13 @@ jeweiligen Tag sagen die Funktionen `none`.
 * @nicht-modelliert 20000303/p38/abs8: Verweis auf das Verfahren nach dem EisbEG, das nicht gelesen ist
 * **COVID-19:** Lief die Frist über den 22. 3. bis 30. 4. 2020, antwortet das Modell in den 44 Tagen nach dem rechnerischen Ende `offen`
   (`mitHemmung`); die Rechtsfrage ist nicht geprüft.
-* § 36, § 37 (Enteignung und Entschädigung), § 38 Abs 1 bis 3, 7 und 8 (Verfahren, Vollzug), die Höhe des Rückersatzes und die Ratenzahlung des § 39 Abs 1 Satz 2 bis 5.
+* @nicht-modelliert 20000303/p38/abs5/satz1: Inhalt des Enteignungserkenntnisses; die darin bestimmte Frist ist Eingabe von `rueckuebereignung`
+* @nicht-modelliert 20000303/p39/abs1/satz5: Ratenzahlung bei unbilligen Härten; Härte und Raten sind Entscheidung im Einzelfall
+* § 36, § 37 (Enteignung und Entschädigung), § 38 Abs 1 bis 3, 7 und 8 (Verfahren, Vollzug), die Ratenzahlung des § 39 Abs 1 Satz 5.
 * Ob eine wichtige Verlängerung bewilligt wird (Ermessen): die bewilligte Verlängerung ist Eingabe.
 -/
 
--- Modultabelle: §§ 38, 39 Kärntner Straßengesetz 2017 (Pauschalvergütung, Baubeginnfrist, Klage auf Entschädigung, Rückübereignung binnen fünf Jahren) | `teilverwendung_spaeter`, `pauschal_mindestens`
+-- Modultabelle: §§ 38, 39 Kärntner Straßengesetz 2017 (Pauschalvergütung, Baubeginnfrist, Klage auf Entschädigung, Rückübereignung binnen fünf Jahren) | `teilverwendung_spaeter`, `ktnstrg_pauschal_mindestens`
 
 namespace AustrianLawLean.KtnStrG.Enteignung
 
@@ -57,11 +65,13 @@ def giltAb : Datum := ⟨2017, 3, 10⟩
 /-- Ab diesem Tag gilt die modellierte Fassung (1. 7. 2023, siehe `## Geltungsbeginn`). -/
 def giltAb38 : Datum := ⟨2023, 7, 1⟩
 
-/-- Ist `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? Bis zum rechnerischen Tag `ja`, nach dem verschobenen Tag
-    (§ 33 Abs 2 AVG) `nein`, dazwischen `offen`: Ob §§ 38, 39 die Verschiebung mitmeinen, sagt das Gesetz nicht. -/
+/-- Ist `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? Materiellrechtliche Frist, vor deren Ablauf zu handeln ist
+    (siehe `## Fristende an freien Tagen`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb auf den nächsten
+    Werktag (VwGH 95/18/0786). `offen` bleiben der Karfreitag (Notifikation offen) und der 24. Dezember (§ 33 Abs 2 AVG nennt ihn, Art 5
+    nicht). -/
 def bisEnde (k : Fristkalender) (ende : Datum) (tag : Datum) : Wertung :=
   if tag.jahr < 2000 then .ja -- liegt vor jedem Fristende; `Datum.toTag` zählt erst ab 2000
-  else (Ende.aus ende.toTag (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
+  else (Ende.aus (Regel.zivilrecht.ende k ende.toTag).frueh (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- **§ 38 Abs 4**: Die Pauschalvergütung in Tausendstel Cent (damit 1,5 vH ohne Rundung bleibt): 1,5 vH der Entschädigung, mindestens
     365 Euro, nur bei anwaltlicher Vertretung oder sachverständiger Beratung. `massgeblichCent` ist die festgesetzte Entschädigung,
@@ -111,13 +121,64 @@ def rueckuebereignung (k : Fristkalender) (fristgerechtBegonnen teilverwendet : 
     else if tag.le b then some (if teilverwendet then .offen else .nein)
     else some (mitHemmung b (b.plusJahre 5) tag (bisEnde k (b.plusJahre 5) tag))
 
+/-- **§ 39 Abs 1 Satz 2 bis 4**: Die zurückzuerstattende Entschädigung: Wertverminderungen am Gegenstand mindern, Werterhöhungen zählen
+    nur, soweit ein Aufwand des aus der Enteignung Berechtigten sie herbeigeführt hat, höchstens die geleistete Entschädigung (Satz 2);
+    dazu die Entschädigungen für Nebenberechtigte, soweit ihr Fehlen werterhöhend ist, und sonstige Ausgleichsbeträge für wegfallende
+    Nachteile (Satz 3, `weitereCent`). Gezogene Nutzungen und Zinsen sind keine Eingabe (Satz 4). Beträge in Cent.
+    **Offene Lesart:** ob die Obergrenze des Satzes 2 auch für die Beträge des Satzes 3 gilt; beide Lesarten werden gerechnet,
+    `none`, wenn sie auseinanderfallen.
+    @key 20000303/p39/abs1/satz2
+    @key 20000303/p39/abs1/satz3
+    @key 20000303/p39/abs1/satz4 -/
+def rueckerstattungCent (entschaedigungCent minderungCent erhoehungAufwandCent weitereCent : Nat) : Option Nat :=
+  let grund := min (entschaedigungCent + erhoehungAufwandCent - minderungCent) entschaedigungCent
+  if grund + weitereCent ≤ entschaedigungCent then some (grund + weitereCent) else none
+
+/-- Art des Streits nach der Rückübereignung. -/
+inductive Streit where
+  /-- Streit wegen der Rückübereignung. -/
+  | rueckuebereignung
+  /-- Streit aus den wechselseitigen vermögensrechtlichen Ansprüchen aus Anlass der Rückübereignung. -/
+  | vermoegensrechtlich
+  deriving DecidableEq, Repr
+
+/-- Wer entscheidet. -/
+inductive Zustaendig where
+  /-- Die Behörde, die das Enteignungserkenntnis gefällt hat. -/
+  | enteignungsbehoerde
+  /-- Das Landesgericht. -/
+  | landesgericht
+  deriving DecidableEq, Repr
+
+/-- **§ 39 Abs 1 Satz 6 zweiter Halbsatz und Satz 7**: Zuständigkeit je Streit. Die Kosten der Rückübereignung (Satz 6 erster Halbsatz)
+    trägt stets, für wen enteignet wurde; dazu ist nichts zu unterscheiden.
+    @key 20000303/p39/abs1/satz6
+    @key 20000303/p39/abs1/satz7 -/
+def zustaendig : Streit → Zustaendig
+  | .rueckuebereignung => .enteignungsbehoerde
+  | .vermoegensrechtlich => .landesgericht
+
+example : rueckerstattungCent 1000 200 0 0 = some 800 ∧ rueckerstattungCent 1000 200 500 0 = some 1000 ∧
+    rueckerstattungCent 1000 300 100 100 = some 900 ∧ rueckerstattungCent 1000 0 0 50 = none ∧
+    rueckerstattungCent 1000 0 500 0 = some 1000 ∧ rueckerstattungCent 1000 100 0 100 = some 1000 ∧
+    rueckerstattungCent 1000 100 0 101 = none := by decide
+example : zustaendig .rueckuebereignung = .enteignungsbehoerde ∧ zustaendig .vermoegensrechtlich = .landesgericht := by decide
+
+/-- **Die Rückerstattung übersteigt ohne weitere Beträge nie die Entschädigung.** -/
+theorem rueckerstattung_ohne_weitere_le (e m h n : Nat) (hn : rueckerstattungCent e m h 0 = some n) : n ≤ e := by
+  unfold rueckerstattungCent at hn
+  simp only [Nat.add_zero] at hn
+  split at hn
+  · simp only [Option.some.injEq] at hn; omega
+  · cases hn
+
 /-- **Wurde fristgerecht mit den Arbeiten begonnen und nichts nur teilweise verwendet, besteht kein Anspruch.** -/
 theorem begonnen_kein_anspruch (k : Fristkalender) (f tag : Datum) (h : f.lt giltAb = false) :
     rueckuebereignung k true false f none tag = some .nein := by
   simp [rueckuebereignung, h]
 
 /-- **Die Pauschale ist nie unter 365 Euro.** -/
-theorem pauschal_mindestens (a : Bool) (e x : Nat) (n : Nat) (h : pauschalMilliCent true a e x = some n) : 36500 * 1000 ≤ n := by
+theorem ktnstrg_pauschal_mindestens (a : Bool) (e x : Nat) (n : Nat) (h : pauschalMilliCent true a e x = some n) : 36500 * 1000 ≤ n := by
   simp only [pauschalMilliCent, ite_true, Option.some.injEq] at h
   omega
 
@@ -154,5 +215,8 @@ example : rueckuebereignung beispielKalender false false ⟨2020, 5, 1⟩ none �
     rueckuebereignung beispielKalender false false ⟨2016, 1, 1⟩ none ⟨2018, 1, 1⟩ = none := by decide +kernel
 example : rueckuebereignung beispielKalender false true ⟨2018, 5, 1⟩ (some ⟨2021, 6, 1⟩) ⟨2024, 6, 1⟩ = some .ja := by decide +kernel
 example : rueckuebereignung beispielKalender false false ⟨2018, 5, 1⟩ none ⟨2024, 6, 3⟩ = some .nein := by decide +kernel
+
+-- Ein Tag vor 2000 liegt vor jedem Fristende, das das Modul rechnet.
+example : bisEnde beispielKalender ⟨2025, 1, 1⟩ ⟨1999, 12, 31⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.KtnStrG.Enteignung

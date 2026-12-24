@@ -24,7 +24,7 @@ steht unter dem früheren Straßengesetz.
 ## Befunde
 
 * **Anders als in den anderen drei Ländern gibt es keine Ersatzfreiheitsstrafe.** (Ausgewiesen: `ersatzfreiheitsstrafeTage` ist diese Zahl.)
-* **Die Strafbestimmung tritt hinter eine strengere zurück (`strengere_strafe_geht_vor`).**
+* **Die Strafbestimmung tritt hinter eine strengere zurück (`ktnstrg_strengere_strafe_geht_vor`).**
 
 ## Nicht modelliert
 
@@ -34,7 +34,7 @@ steht unter dem früheren Straßengesetz.
 * § 72 Abs 3 (Entscheidung über privatrechtliche Ansprüche im Straferkenntnis); Verschulden nach § 5 VStG, Verjährung nach § 31 VStG; die Verweise auf §§ 1 Abs 2, 31 Abs 1, 34 Abs 3 und 45 sind als Paragraphennummern übernommen, ihr Inhalt ist nicht modelliert.
 -/
 
--- Modultabelle: § 72 Kärntner Straßengesetz 2017 (Verwaltungsstrafen bis 500 Euro, keine Ersatzfreiheitsstrafe, Subsidiarität) | `strengere_strafe_geht_vor`, `fahrlaessige_meldung_straflos`
+-- Modultabelle: § 72 Kärntner Straßengesetz 2017 (Verwaltungsstrafen bis 500 Euro, keine Ersatzfreiheitsstrafe, Subsidiarität) | `ktnstrg_strengere_strafe_geht_vor`, `fahrlaessige_meldung_straflos`
 
 namespace AustrianLawLean.KtnStrG.Strafen
 
@@ -78,7 +78,7 @@ def ersatzfreiheitsstrafeTage : Nat := 0
 theorem keine_ersatzfreiheitsstrafe : ersatzfreiheitsstrafeTage = 0 := rfl
 
 /-- **Ist die Tat nach einer anderen Bestimmung strenger bedroht, greift § 72 nicht.** -/
-theorem strengere_strafe_geht_vor (d : Datum) (t : Tat) : hoechststrafeCent d true t = none := by
+theorem ktnstrg_strengere_strafe_geht_vor (d : Datum) (t : Tat) : hoechststrafeCent d true t = none := by
   simp [hoechststrafeCent]
 
 /-- **Fahrlässig verursacht und unverzüglich gemeldet ist keine Übertretung nach lit c**; vorsätzlich bleibt strafbar, gemeldet oder nicht. -/

@@ -8,6 +8,11 @@ Vorstufe der Enteignung: die Verordnung, die eine Fläche für den Straßenbau s
 
 Fassung: RIS, Landesrecht Steiermark, Stichtag 24. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000068. Geltendes Dokument: § 52 `LST40000957`
 (gültig ab 5. 7. 2008, LGBl. Nr. 60/2008).
+
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20000068`: § 50 (`LST40015417`), § 58b (`LST40015420`).
+
+Fassung: RIS, Bundesrecht, Eisenbahn-Enteignungsentschädigungsgesetz, Gesetzesnummer `10001929`: § 37 (`NOR40046995`).
+
 Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 * **§ 52 Abs 1:** „Die Verordnung darf nur erlassen werden, wenn nach dem Stande der Vorbereitungsarbeiten die Einreihung als Landesstraße gemäß § 8 Abs. 1 in absehbarer Zeit zu erwarten ist und befürchtet werden muss, dass durch bauliche Veränderungen auf diesen Grundflächen der geplante Straßenbau erheblich erschwert oder wesentlich verteuert wird.“
 * **§ 52 Abs 2:** „Im Straßenplanungsgebiet dürfen Neu-, Zu- und Umbauten nicht vorgenommen werden; ein Entschädigungsanspruch kann hieraus nicht abgeleitet werden. Die Landesregierung hat jedoch nach Anhörung der Straßenverwaltung mit Bescheid Ausnahmen zuzulassen, wenn diese den geplanten Straßenbau nicht erheblich erschweren oder wesentlich verteuern.“ … „Bauführungen, die in rechtlich zulässiger Weise vor der Erklärung zum Straßenplanungsgebiet begonnen worden sind, werden hiedurch nicht berührt.“
@@ -17,7 +22,11 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStVwG Stmk 1964 §52`): 0 Treffer. OGH, VfGH und Entscheidungstexte nicht abgefragt.
+VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStVwG Stmk 1964 §52`): 0 Treffer. OGH nicht abgefragt.
+* **VfGH 29. 9. 1992, B793/92** (VfSlg 13166, `ECLI:AT:VFGH:1992:B793.1992`, Entscheidungstext gelesen): Die Abweisung eines Antrags
+  auf Rückübereignung, weil das Gesetz dieses Institut nicht kenne, verletzt das Eigentumsrecht. Nach dem Erkenntnis ist in der
+  Eigentumsgarantie des Art 5 StGG auch die Rückgängigmachung der Enteignung grundgelegt, wenn der gesetzliche Enteignungszweck nicht
+  verwirklicht wird. Ob die Voraussetzungen vorlagen, ließ der VfGH offen.
 
 ## Geltungsbeginn
 
@@ -33,8 +42,17 @@ ab 16. 7. 1964, 27. 11. 1969 und 1. 4. 2002, nicht ausgewertet).
 
 * @nicht-modelliert 20000068/p52/abs1: Verordnungserlassung (Voraussetzungen, Anhörung), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * Die Voraussetzungen der Verordnung (Abs 1), Anhörung und Verständigung; Bedingungen und Auflagen einer Ausnahme (Abs 2).
-* §§ 47 bis 51 (Enteignung, Verfahren, Entschädigung, Betretung). Eine eigene Rückübereignungsregel enthält das Gesetz nicht;
-  was sich aus dem sinngemäß anzuwendenden Eisenbahn-Enteignungsentschädigungsgesetz (§ 50 Abs 1) ergibt, ist nicht geprüft.
+* @nicht-modelliert 10001929/p37: Rückübereignung nach dem EisbEG, als Anspruch in der Steiermark nicht modelliert (Lesart der Verweisung, siehe unten)
+* @nicht-modelliert 20000068/p50: Enteignungsverfahren und Entschädigung; § 50 Abs 1 verweist auf das Eisenbahn-Enteignungsentschädigungsgesetz, dessen Verfahren nicht gerechnet wird
+* @nicht-modelliert 20000068/p58b: Verweisungsbestimmung ohne eigene Rechtsfolge (Abs 2: Fassungsklausel für das EisbEG, oben ausgewertet)
+* **Rückübereignung:** Das Gesetz hat keine eigene Regel; der Anspruch besteht nach dem VfGH dennoch (oben) und ist **nicht
+  modelliert**: Eine Funktion gibt es nicht, und kein Ergebnis hier heißt ‚keine Rückübereignung‘. **Lesart:** § 50 Abs 1 wendet
+  sinngemäß Abschnitt IV des EisbEG an, der mit § 37 die Rückübereignung regelt, und § 58b Abs 2 verweist statisch auf das EisbEG in der
+  Fassung BGBl. I Nr. 111/2010, die § 37 in der heutigen Fassung (BGBl. I Nr. 112/2003) enthält. Keine Entscheidung dazu ist
+  gefunden oder ausgewertet; das Erkenntnis von 1992 ist älter als diese Fassung des § 37.
+* §§ 47 bis 51 (Enteignung, Verfahren, Entschädigung, Betretung).
+* @nicht-modelliert 20000068/p52/abs2/satz3: Ermessen (‚kann‘) zu Bedingungen und Auflagen ohne Maßstab
+* @nicht-modelliert 20000068/p52/abs3/satz3: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 -/
 
 -- Modultabelle: § 52 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Straßenplanungsgebiet: Bauverbot, Ausnahmen, Befristung) | `hoechstens_vier_jahre`, `begonnene_bauten_unberuehrt`

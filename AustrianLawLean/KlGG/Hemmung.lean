@@ -61,8 +61,9 @@ structure Verfahren where
 /-- Das rechnerische Ende der drei Jahre als Tag. -/
 def rechnerischesEnde (leistung : Datum) : Nat := (Datum.plusJahre leistung 3).toTag
 
-/-- Tage der ganzen Anhängigkeit des Verfahrens (um sie rückt das Ende, auch wenn es erst nach dem rechnerischen Ende endet), ohne (`mitErstemUndLetztem = false`) oder mit dem ersten
-    und letzten Tag. Ein vor der Leistung begonnenes Verfahren zählt erst ab der Leistung. -/
+/-- Tage der ganzen Anhängigkeit des Verfahrens (um sie rückt das Ende, auch wenn es erst nach dem rechnerischen Ende endet):
+    `ende − beginn` Tage, also mit nur einem der beiden Randtage (`mitErstemUndLetztem = false`), oder einer mehr, also mit beiden
+    (`true`). Ein vor der Leistung begonnenes Verfahren zählt erst ab der Leistung. -/
 def hemmungsTage (leistung beginn ende : Datum) (mitErstemUndLetztem : Bool) : Nat :=
   ende.toTag - (max beginn.toTag leistung.toTag) + (if mitErstemUndLetztem then 1 else 0)
 
@@ -98,9 +99,11 @@ def rueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung
     if v.beginn.jahr < 2000 then .offen
     else if (r.ende k e0).spaet < v.beginn.toTag then covid (r.ende k e0).spaet ohne
     else if e0 < v.beginn.toTag then
-      if ohne = .ja then .ja else match v.ende with
-        | none => .offen
+      match v.ende with
+        | none => if ohne = .ja then .ja else .offen
         | some e =>
+          if e.toTag < v.beginn.toTag then .offen  -- unmögliche Eingabe
+          else if ohne = .ja then .ja else
           let bis := (r.ende k (e0 + hemmungsTage leistung v.beginn e true)).spaet
           if stichtag.toTag ≤ bis then .offen else covid bis .nein
     else match v.ende with
@@ -141,7 +144,7 @@ theorem spaetes_verfahren_wirkungslos (r : Fristende.Regel) (k : Fristende.Frist
     Tage): Ende zwischen Samstag, 8. Juni 2030, das auf Dienstag, 11. Juni rückt (Pfingstmontag 10. Juni), und Sonntag,
     9. Juni, das ebenfalls auf den 11. Juni rückt. Ohne Verfahren wäre am 11. Juni verjährt; mit Verfahren noch nicht,
     am 12. Juni schon. Ein anhängiges Verfahren hält den Anspruch offen; ein nach Ablauf begonnenes nicht. -/
-theorem hemmung_beispiel :
+theorem klgg_hemmung_beispiel :
     let v : Verfahren := { beginn := ⟨2028, 3, 1⟩, ende := some ⟨2028, 3, 30⟩ }
     Pachtzins.pachtzinsRueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 6, 11⟩ = .nein ∧
     rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 6, 11⟩ (some v) = .ja ∧
@@ -163,6 +166,34 @@ example :
     rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2000, 1, 1⟩ ⟨2027, 1, 4⟩ none = .nein ∧
     rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2035, 1, 1⟩
       (some { beginn := ⟨2030, 5, 11⟩, ende := some ⟨2030, 5, 14⟩ }) = .nein := by
+  decide +kernel
+
+/-- Unmögliche Eingabe (Ende vor Beginn) bei einem Beginn zwischen rechnerischem und verschobenem Ende: Leistung am 11. Mai 2027,
+    rechnerisches Ende am Samstag, 11. Mai 2030, Verfahrensbeginn am Sonntag, 12. Mai: `offen`, nie `nein`. -/
+example : rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 11⟩ ⟨2030, 6, 1⟩
+    (some { beginn := ⟨2030, 5, 12⟩, ende := some ⟨2030, 5, 1⟩ }) = .offen := by decide +kernel
+
+-- Verfahrensbeginn am Sonntag, 12. Mai 2030 (zwischen rechnerischem und verschobenem Ende): anhängig bis zum Ende der Frist
+-- zurückzufordern, danach offen. Endet es am 31. Mai, ist bis dahin offen, danach verjährt; Ende am selben Tag ist möglich.
+example :
+    let l : Datum := ⟨2027, 5, 11⟩
+    let am := fun (s : Datum) (e : Option Datum) =>
+      rueckforderbar .zivilrecht Pachtzins.beispielKalender l s (some { beginn := ⟨2030, 5, 12⟩, ende := e })
+    am ⟨2030, 5, 1⟩ none = .ja ∧ am ⟨2030, 6, 1⟩ none = .offen ∧
+    am ⟨2030, 5, 1⟩ (some ⟨2030, 5, 31⟩) = .ja ∧ am ⟨2030, 5, 31⟩ (some ⟨2030, 5, 31⟩) = .offen ∧
+    am ⟨2030, 6, 3⟩ (some ⟨2030, 5, 31⟩) = .nein ∧ am ⟨2031, 1, 2⟩ (some ⟨2030, 5, 12⟩) = .nein ∧
+    am ⟨2030, 5, 14⟩ (some ⟨2030, 5, 14⟩) = .offen := by
+  decide +kernel
+
+-- Verfahren innerhalb der Frist, 1. bis 5. März 2028 (4 oder 5 Tage): am 14. Mai 2030 noch zurückzufordern, am 15. offen, am
+-- 16. verjährt. Ende am Tag des Beginns oder am Tag der Leistung ist möglich; Beginn vor 2000 rechnet das Modell nicht.
+example :
+    let am := fun (s b e : Datum) =>
+      rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ s (some { beginn := b, ende := some e })
+    am ⟨2030, 5, 14⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 5⟩ = .ja ∧ am ⟨2030, 5, 15⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 5⟩ = .offen ∧
+    am ⟨2030, 5, 16⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 5⟩ = .nein ∧ am ⟨2030, 5, 10⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧
+    am ⟨2030, 5, 10⟩ ⟨2028, 3, 5⟩ ⟨2028, 3, 1⟩ = .offen ∧ am ⟨2030, 5, 13⟩ ⟨2027, 1, 1⟩ ⟨2027, 5, 10⟩ = .offen ∧
+    am ⟨2030, 5, 10⟩ ⟨1999, 1, 1⟩ ⟨2028, 3, 1⟩ = .offen := by
   decide +kernel
 
 /-- Verfahren, das schon vor der Leistung endete: keine Wirkung. -/

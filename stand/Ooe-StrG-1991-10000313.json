@@ -77,7 +77,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/OoeStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+        "AustrianLawLean/Fragen/Strassen.lean"
       ]
     },
     {
@@ -92,7 +92,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/OoeStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+        "AustrianLawLean/Fragen/Strassen.lean"
       ]
     },
     {
@@ -107,7 +107,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/OoeStrG/Enteignung.lean",
-        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+        "AustrianLawLean/Fragen/Strassen.lean"
       ],
       "historisch": [
         "LOO12008000"
@@ -125,7 +125,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/OoeStrG/Strafen.lean",
-        "AustrianLawLean/Fragen/StrassenNachtrag.lean"
+        "AustrianLawLean/Fragen/Strassen.lean"
       ]
     }
   ]

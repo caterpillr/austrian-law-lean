@@ -49,6 +49,7 @@ Die Funktionen mit Stichtag sagen `none` vor dem 5. 7. 2008: §§ 25, 25a und 26
 * @nicht-modelliert 20000068/p25/abs5: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000068/p25/abs6: entfallen
 * @nicht-modelliert 20000068/p25/abs7: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p25a/abs1/satz3: Kostentragung; der Satz nennt stets den Erhalter der angeschlossenen Straße, ohne Fallunterscheidung (Verhältnis zu Abs 3 nicht geprüft)
 * @nicht-modelliert 20000068/p25a/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Entscheidung bei verweigerter Zustimmung und Beseitigung
 * @nicht-modelliert 20000068/p25a/abs2a: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Anpassung bestehender Zufahrten
 * @nicht-modelliert 20000068/p25a/abs3: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
@@ -102,6 +103,34 @@ def pfluegen (tag : Datum) (abstandCm : Nat) (gleichlaufend ausnahmeBewilligt oe
       | .ja => .zulaessig
       | .nein => if 400 < abstandCm then .offen else .unzulaessig
       | .offen => .offen
+
+/-- Die Straße, an die angeschlossen wird (§ 25a Abs 1). -/
+inductive AnStrasse where
+  /-- Landesstraße. -/
+  | landesstrasse
+  /-- Verkehrsfläche einer Gemeinde. -/
+  | gemeindeflaeche
+  deriving DecidableEq, Repr
+
+/-- Wessen Zustimmung nötig ist. -/
+inductive Zustimmender where
+  /-- Das Land (Landesstraßenverwaltung). -/
+  | land
+  /-- Die Gemeinde (Gemeindestraßenverwaltung). -/
+  | gemeinde
+  deriving DecidableEq, Repr
+
+/-- **§ 25a Abs 1 Satz 1**: Wessen Zustimmung braucht ein Anschluss oder eine Zufahrt, die angelegt oder abgeändert wird
+    (`anlegtOderAendert`)? `none`, wenn weder angelegt noch abgeändert wird: Dafür verlangt der Satz keine Zustimmung.
+    @key 20000068/p25a/abs1/satz1 -/
+def zustimmungVon (strasse : AnStrasse) (anlegtOderAendert : Bool) : Option Zustimmender :=
+  if !anlegtOderAendert then none
+  else match strasse with
+    | .landesstrasse => some .land
+    | .gemeindeflaeche => some .gemeinde
+
+example : zustimmungVon .landesstrasse true = some .land ∧ zustimmungVon .gemeindeflaeche true = some .gemeinde ∧
+    zustimmungVon .landesstrasse false = none := by decide
 
 /-- **§ 25a Abs 1 Satz 2**: Die Zustimmung zu einem Anschluss ist zu erteilen, wenn keine Nachteile für die Leistungsfähigkeit zu
     erwarten sind **und** die Rücksichten auf die künftige Verkehrsentwicklung und § 16 nicht verletzt werden. `ja`: zu erteilen;

@@ -228,7 +228,7 @@ theorem ohne_erklaerung_kein_entfall (a : Aufwand) (z v : Bool) : nachBeendigung
   simp [nachBeendigung, anspruchEntfaellt]
 
 /-- Alle drei zusammen: kein Anspruch. -/
-theorem entfall_beispiele :
+theorem klgg_entfall_beispiele :
     nachBeendigung musterAufwand true true true = .keiner ∧
     nachBeendigung musterAufwand true true false = .betrag 40000 ∧
     nachBeendigung musterAufwand true false true = .betrag 40000 ∧
@@ -282,7 +282,7 @@ theorem unterpacht_sonst_generalpaechter (e e' g : Wertung) :
   simp [entfernungGegenWillen, massgeblicheSeite]
 
 /-- Jeder Ausgang kommt vor. -/
-theorem entfernung_beispiele :
+theorem klgg_entfernung_beispiele :
     entfernungGegenWillen .ja .nein false false = .ausgeschlossen ∧
     entfernungGegenWillen .ja .nein true false = .schrankeGreiftNicht ∧
     entfernungGegenWillen .nein .ja true false = .ausgeschlossen ∧
@@ -300,7 +300,7 @@ def abweichendeRegelung (beiAbschlussBestimmt nurEinstweilen : Bool) : Option Bo
   if beiAbschlussBestimmt && nurEinstweilen then some true else none
 
 /-- Nur beides zusammen öffnet die Abweichung; `some false` kommt nie heraus. -/
-theorem abweichung_beispiele :
+theorem klgg_abweichung_beispiele :
     abweichendeRegelung true true = some true ∧ abweichendeRegelung true false = none ∧
     abweichendeRegelung false true = none ∧ ∀ a b, abweichendeRegelung a b ≠ some false := by
   refine ⟨rfl, rfl, rfl, ?_⟩
@@ -349,7 +349,7 @@ theorem gerichtlich_nie_mehr (r : Fristende.Regel) (k : Fristende.Fristkalender)
 /-- Grenzfälle: Zurückstellung am 15. Mai 2027, Klage bis Montag, 15. November. Zurückstellung am 1. Mai 2027: Die sechs Monate
     enden rechnerisch am 1. November (Allerheiligen, ein Montag) und rücken auf den 2. November. Zurückstellung am
     31. August 2027: Ende am 29. Februar 2028 (Schalttag). Vor der Zurückstellung: offen. -/
-theorem frist_grenzen :
+theorem klgg_klagefrist_grenzen :
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 15⟩ ⟨2027, 11, 15⟩ = .ja ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 15⟩ ⟨2027, 11, 16⟩ = .nein ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 1⟩ ⟨2027, 11, 2⟩ = .ja ∧
@@ -404,13 +404,15 @@ theorem nachlass_lesarten :
 /-! ## § 11 Abs 5: Ablöse -/
 
 /-- § 11 Abs 5 Satz 1 und 2: Der Teil der Ablöse, der die dem bisherigen Unterpächter nach § 16 Abs 1 geleistete
-    Entschädigung übersteigt (mehr als diese darf der Generalpächter nicht verlangen).
-    @key 10011324/p11/abs5/satz1 -/
+    Entschädigung übersteigt (mehr als diese darf der Generalpächter nach Satz 1 nicht verlangen; Satz 2 regelt den Überschuss).
+    @key 10011324/p11/abs5/satz1
+    @key 10011324/p11/abs5/satz2 -/
 def ueberschussCent (abloeseCent entschaedigungCent : Nat) : Nat := abloeseCent - entschaedigungCent
 
 /-- § 11 Abs 5 Satz 2: Zurückzufordern ist der Überschuss, innerhalb eines Jahres ab der Leistung
     (`KlGG.Pachtzins.abloeseRueckforderbar`; Verschiebung nach der Regel `r`). Für Leistungen vor 2000 rechnet das Modell die
-    Frist nicht (`offen`); reichte die Frist in die COVID-Zeit, wird aus `nein` ein `offen` (`Hemmung.covidOffen`). -/
+    Frist nicht (`offen`); reichte die Frist in die COVID-Zeit, wird aus `nein` ein `offen` (`Hemmung.covidOffen`).
+    @key 10011324/p11/abs5/satz2 -/
 def abloeseRueckforderung (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (abloeseCent entschaedigungCent : Nat) : Ersatz :=
   if ueberschussCent abloeseCent entschaedigungCent = 0 then .keiner

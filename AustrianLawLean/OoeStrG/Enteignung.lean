@@ -19,7 +19,17 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG OÖ 1991 §38`): 1 Treffer (Ro 2014/05/0086, ECLI:AT:VWGH:2016:RO2014050086.J01). Er nennt das Enteignungsverfahren im Zusammenhang mit der Oö. Bauordnung und
-sagt nichts zu den Fristen der Rückübereignung. Zur Frage der frühen Aufforderung ist damit kein Rechtssatz gefunden. OGH, VfGH und Entscheidungstexte nicht abgefragt.
+sagt nichts zu den Fristen der Rückübereignung. Zur Frage der frühen Aufforderung ist damit kein Rechtssatz gefunden. VfGH nicht abgefragt.
+* **OGH RS0118137** (`ECLI:AT:OGH0002:2003:RS0118137`, 3 Ob 310/02p, Entscheidungstext gelesen; Abs 6 in der Fassung LGBl. Nr. 82/1997):
+  Die Wertänderung beim Rückersatz ist nicht in einem noch anhängigen Verfahren zur Neufestsetzung der Enteignungsentschädigung zu
+  berücksichtigen; sie »bezieht sich ja auf nach der Enteignung eingetretene Umstände«. Die damals zugelassene gerichtliche
+  Festsetzung des Rückersatzes (Abs 7) steht im geltenden Wortlaut nicht; das Modell rechnet sie nicht.
+
+## Fristende an freien Tagen
+
+Die Jahres- und die Zehnjahresfrist des § 38 Abs 2 sind Erklärungsfristen (der Antrag muss bei der Behörde geltend gemacht sein) und materiellrechtlich, weil der Anspruch mit ihnen erlischt. Nach VwGH 95/18/0786 gilt für materiellrechtliche Fristen nicht § 33 Abs 2 AVG, wohl aber Art 5
+EuFrÜb (`Grundlagen.Fristende`, `Regel.zivilrecht`); keine Entscheidung zu diesem Gesetz. `offen` bleiben der Karfreitag und der
+24. Dezember.
 
 ## Geltungsbeginn
 
@@ -42,7 +52,11 @@ geltende Fassung für Enteignungen davor gilt, ist nicht geprüft. § 40 Abs 7 e
 
 * @nicht-modelliert 10000313/p38/abs4: Rechte der Nebenberechtigten (drei Monate), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 10000313/p38/abs7: Wirkung der Rechtskraft und Grundbuch, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* § 38 Abs 4 (Nebenberechtigte, drei Monate), Abs 6 Satz 1, 3, 4 und 6 (Inhalt des Bescheides, Nebenberechtigte, Raten), Abs 7 (Wirkung der Rechtskraft).
+* @nicht-modelliert 10000313/p38/abs1/satz2: Verweis auf das Enteignungsverfahren für die Entscheidung über den Antrag, nicht gerechnet
+* @nicht-modelliert 10000313/p38/abs6/satz1: Spruchbestandteil des Rückübereignungsbescheides ohne eigene Voraussetzung oder Rechtsfolge zum Rechnen
+* @nicht-modelliert 10000313/p38/abs6/satz6: Ratenzahlung bei unbilligen Härten; Härte und Raten sind Entscheidung im Einzelfall
+* @nicht-modelliert 10000313/p38/abs6/satz7-8: Novellenvermerk des RIS (‚Anm‘), kein Normtext
+* § 38 Abs 4 (Nebenberechtigte, drei Monate), Abs 7 (Wirkung der Rechtskraft).
 * § 35 bis § 37 (Enteignung und Entschädigung), § 38a.
 -/
 
@@ -58,11 +72,13 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
 /-- Ab diesem Tag gilt die modellierte Fassung (1. 2. 2024, siehe `## Geltungsbeginn`). -/
 def giltAb : Datum := ⟨2024, 2, 1⟩
 
-/-- Ist `tag` noch innerhalb der Frist mit dem rechnerischen Ende `ende`? Bis zum rechnerischen Tag `ja`, nach dem auf einen Werktag
-    verschobenen Tag (§ 33 Abs 2 AVG) `nein`, dazwischen `offen`: Ob die Fristen des § 38 verschoben werden, sagt das Gesetz nicht. -/
+/-- Ist `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? Materiellrechtliche Frist, vor deren Ablauf zu handeln ist
+    (siehe `## Fristende an freien Tagen`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb auf den nächsten
+    Werktag (VwGH 95/18/0786). `offen` bleiben der Karfreitag (Notifikation offen) und der 24. Dezember (§ 33 Abs 2 AVG nennt ihn, Art 5
+    nicht). -/
 def bisEnde (k : Fristkalender) (ende : Datum) (tag : Datum) : Wertung :=
   if tag.jahr < 2000 then .ja -- liegt vor jedem Fristende; `Datum.toTag` zählt erst ab 2000
-  else (Ende.aus ende.toTag (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
+  else (Ende.aus (Regel.zivilrecht.ende k ende.toTag).frueh (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- Sind die sechs Jahre seit der Rechtskraft abgelaufen (§ 38 Abs 1)? Der Jahrestag selbst zählt noch zur Frist (Zählweise nach § 902
     Abs 2 ABGB, analog). -/
@@ -126,16 +142,30 @@ def antrag (k : Fristkalender) (rechtskraft tag : Datum) (aufforderung : Option 
           | .nein => .erloschen
           | .offen => .offen
 
-/-- **§ 38 Abs 5 Satz 1 und 2**: Die Straßenverwaltung darf vor dem Erlöschen nur bei schriftlichem Verzicht des Berechtigten
-    veräußern; sonst ist die Veräußerung rechtsunwirksam.
+/-- **§ 38 Abs 5 Satz 1 und 2**: Steht das Veräußerungsverbot der Straßenverwaltung nicht entgegen? Vor dem Erlöschen nur bei
+    schriftlichem Verzicht des Berechtigten; sonst ist die Veräußerung rechtsunwirksam. Andere Unwirksamkeitsgründe prüft die
+    Funktion nicht.
     @key 10000313/p38/abs5/satz1
     @key 10000313/p38/abs5/satz2 -/
-def veraeusserungWirksam (anspruchErloschen schriftlicherVerzicht : Bool) : Bool := anspruchErloschen || schriftlicherVerzicht
+def keinVeraeusserungsverbot (anspruchErloschen schriftlicherVerzicht : Bool) : Bool := anspruchErloschen || schriftlicherVerzicht
 
-/-- **§ 38 Abs 6**: Der Rückersatz nach Berücksichtigung der Wertänderungen darf die geleistete Entschädigung nicht übersteigen.
-    Beträge in Cent.
-    @key 10000313/p38/abs6/satz2 -/
-def rueckersatzCent (entschaedigungCent bereinigtCent : Nat) : Nat := min bereinigtCent entschaedigungCent
+/-- **§ 38 Abs 5 Satz 3**: Volle Genugtuung der Straßenverwaltung nach diesem Satz: nur für einen gutgläubigen Erwerber, dem durch eine
+    nach Satz 1 und 2 unwirksame Veräußerung ein Schaden entsteht. `false` sagt nichts über andere Anspruchsgrundlagen.
+    @key 10000313/p38/abs5/satz3 -/
+def genugtuungNachAbs5 (anspruchErloschen schriftlicherVerzicht gutglaeubig schaden : Bool) : Bool :=
+  !keinVeraeusserungsverbot anspruchErloschen schriftlicherVerzicht && gutglaeubig && schaden
+
+/-- **§ 38 Abs 6 Satz 2 bis 5**: Der Rückersatz: die nach den Wertminderungen und -erhöhungen durch Maßnahmen bereinigte Entschädigung
+    (`bereinigtCent`), dazu die Werterhöhungen aus dem Wegfall von Rechten ehemaliger Nebenberechtigter (Satz 3) und die sonstigen
+    Entschädigungen, die zum Ausgleich wegfallender Nachteile geleistet wurden (Satz 4), zusammen höchstens die dem Enteigneten
+    geleistete Entschädigung (Satz 2). Gezogene Nutzungen und Zinsen sind keine Eingabe (Satz 5). Beträge in Cent.
+    **Lesart:** Die Obergrenze gilt für den ganzen zu leistenden Betrag, also auch für die Posten der Sätze 3 und 4.
+    @key 10000313/p38/abs6/satz2
+    @key 10000313/p38/abs6/satz3
+    @key 10000313/p38/abs6/satz4
+    @key 10000313/p38/abs6/satz5 -/
+def rueckersatzCent (entschaedigungCent bereinigtCent nebenrechteCent ausgleichCent : Nat) : Nat :=
+  min (bereinigtCent + nebenrechteCent + ausgleichCent) entschaedigungCent
 
 /-- **Frühe Aufforderung:** Wird höchstens fünf Jahre nach der Rechtskraft aufgefordert, ist ein Antrag nach Ablauf der sechs
     Jahre nicht mehr als `zulaessig` und auch nicht als `erloschen` beurteilbar (vorausgesetzt, die anderen Ausschlüsse liegen nicht vor). -/
@@ -150,10 +180,10 @@ theorem nach_zehn_jahren_erloschen (k : Fristkalender) (rk tag : Datum) (auf : O
   simp [antrag, h0, h]
 
 /-- **Veräußert die Straßenverwaltung vor dem Erlöschen ohne Verzicht, ist das unwirksam** (Entfaltung der Definition). -/
-theorem veraeusserung_ohne_verzicht_unwirksam : veraeusserungWirksam false false = false := rfl
+theorem veraeusserung_ohne_verzicht_unwirksam : keinVeraeusserungsverbot false false = false := rfl
 
 /-- **Der Rückersatz übersteigt die Entschädigung nie.** -/
-theorem rueckersatz_le (e b : Nat) : rueckersatzCent e b ≤ e := by simp [rueckersatzCent]; omega
+theorem rueckersatz_le (e b n a : Nat) : rueckersatzCent e b n a ≤ e := by simp [rueckersatzCent]; omega
 
 /-- Kalender ohne Feiertage für die Beispiele. -/
 def beispielKalender : Fristkalender := {}
@@ -167,10 +197,26 @@ example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2033, 6, 1⟩ (some ⟨20
 example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none false .keine = some .keinAnspruch ∧
     antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true .eingehalten = some .abzuweisen ∧
     antrag beispielKalender ⟨2024, 1, 31⟩ ⟨2032, 1, 1⟩ none true .keine = none := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2035, 3, 12⟩ none true .keine = some .offen := by decide +kernel
+-- Zehn Jahre enden am Samstag, 10. 3. 2035: Montag, der 12., genügt, der Dienstag nicht (Art 5 EuFrÜb).
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2035, 3, 12⟩ none true .keine = some .zulaessig := by decide +kernel
+-- Werktag: das Ende selbst gilt noch, der Folgetag nicht. Heiliger Abend 2035 als Ende: am 25. offen.
+example : antrag beispielKalender ⟨2025, 3, 8⟩ ⟨2035, 3, 8⟩ none true .keine = some .zulaessig ∧
+    antrag beispielKalender ⟨2025, 3, 8⟩ ⟨2035, 3, 9⟩ none true .keine = some .erloschen ∧
+    antrag beispielKalender ⟨2025, 12, 24⟩ ⟨2035, 12, 25⟩ none true .keine = some .offen := by decide +kernel
+-- Karfreitag, 11. 4. 2036, als Ende der zehn Jahre: am Dienstag nach Ostern offen.
+open AustrianLawLean.Grundlagen.Fristende in
+example : antrag argKalender ⟨2026, 4, 11⟩ ⟨2036, 4, 15⟩ none true .keine = some .offen ∧
+    antrag argKalender ⟨2026, 4, 11⟩ ⟨2036, 4, 16⟩ none true .keine = some .erloschen := by decide +kernel
 example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true .laeuft = some .ausgesetzt ∧
     antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true .versaeumt = some .zulaessig := by decide +kernel
-example : veraeusserungWirksam true false = true ∧ veraeusserungWirksam false true = true ∧
-    rueckersatzCent 1000 1500 = 1000 ∧ rueckersatzCent 1000 700 = 700 := by decide
+example : keinVeraeusserungsverbot true false = true ∧ keinVeraeusserungsverbot false true = true ∧
+    rueckersatzCent 1000 1500 0 0 = 1000 ∧ rueckersatzCent 1000 700 0 0 = 700 ∧ rueckersatzCent 1000 700 100 50 = 850 ∧
+    rueckersatzCent 1000 700 300 100 = 1000 := by decide
+example : genugtuungNachAbs5 false false true true = true ∧ genugtuungNachAbs5 false false false true = false ∧
+    genugtuungNachAbs5 false false true false = false ∧ genugtuungNachAbs5 true false true true = false ∧
+    genugtuungNachAbs5 false true true true = false := by decide
+
+-- Ein Tag vor 2000 liegt vor jedem Fristende, das das Modul rechnet.
+example : bisEnde beispielKalender ⟨2025, 1, 1⟩ ⟨1999, 12, 31⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.OoeStrG.Enteignung

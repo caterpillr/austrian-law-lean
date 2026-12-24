@@ -20,6 +20,12 @@ VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG Tir`): § 73 3 Treffer,
 * VwGH 90/06/0024, ECLI:AT:VWGH:1990:1990060024.X01: Das Vorhaben ist im Enteignungsbescheid genau zu beschreiben, weil sonst die Rückübereignung nach § 73 beeinträchtigt wäre. VwGH 92/04/0069: § 73 sieht die Rückübereignung auf Antrag des Enteigneten vor. Zu den Fristen sagen sie nichts.
 * VwGH Ro 2016/06/0005, ECLI:AT:VWGH:2017:RO2016060005.J03: Aufwendungen im Verfahren über den Kostenersatz selbst sind nicht ersatzfähig. Den Umfang des vollen Ersatzes rechnet das Modell nicht.
 
+## Fristende an freien Tagen
+
+Die Zwei- und die Zehnjahresfrist des § 73 Abs 1 sind Erklärungsfristen (Antrag auf Rückübereignung) und materiellrechtlich, weil mit ihnen der Anspruch endet. Nach VwGH 95/18/0786 gilt für materiellrechtliche Fristen nicht § 33 Abs 2 AVG, wohl aber Art 5
+EuFrÜb (`Grundlagen.Fristende`, `Regel.zivilrecht`); keine Entscheidung zu diesem Gesetz. `offen` bleiben der Karfreitag und der
+24. Dezember.
+
 ## Geltungsbeginn
 
 § 73 ist für Aussprüche ab dem 1. 6. 2015, § 74 ab dem 1. 1. 2015 modelliert; davor sagen die Funktionen `none` (frühere Fassungen § 73 ab
@@ -55,11 +61,13 @@ def giltAb : Datum := ⟨2015, 6, 1⟩
 /-- Ab diesem Tag gilt die modellierte Fassung (1. 1. 2015, siehe `## Geltungsbeginn`). -/
 def giltAb74 : Datum := ⟨2015, 1, 1⟩
 
-/-- Ist `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? Bis zum rechnerischen Tag `ja`, nach dem verschobenen Tag
-    (§ 33 Abs 2 AVG) `nein`, dazwischen `offen`. -/
+/-- Ist `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? Materiellrechtliche Frist, vor deren Ablauf zu handeln ist
+    (siehe `## Fristende an freien Tagen`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb auf den nächsten
+    Werktag (VwGH 95/18/0786). `offen` bleiben der Karfreitag (Notifikation offen) und der 24. Dezember (§ 33 Abs 2 AVG nennt ihn, Art 5
+    nicht). -/
 def bisEnde (k : Fristkalender) (ende : Datum) (tag : Datum) : Wertung :=
   if tag.jahr < 2000 then .ja -- liegt vor jedem Fristende; `Datum.toTag` zählt erst ab 2000
-  else (Ende.aus ende.toTag (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
+  else (Ende.aus (Regel.zivilrecht.ende k ende.toTag).frueh (Regel.avg33.ende k ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- Die drei Gründe des § 73 Abs 1 mit dem Tag, ab dem die Zweijahresfrist läuft. -/
 inductive Grund where
@@ -145,14 +153,22 @@ example : antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩)
     antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩) ⟨2016, 1, 1⟩ ⟨2020, 5, 4⟩ = some .nein ∧
     antragRechtzeitig beispielKalender (.geringererUmfang ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ = some .nein ∧
     antragRechtzeitig beispielKalender (.geringererUmfang ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 3, 3⟩ = some .offen ∧
-    antragRechtzeitig beispielKalender (.bewilligungErloschen ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = some .offen ∧
+    antragRechtzeitig beispielKalender (.bewilligungErloschen ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 3, 2⟩ = some .ja ∧
     antragRechtzeitig beispielKalender (.fristAbgelaufen ⟨2020, 5, 4⟩) ⟨2015, 5, 31⟩ ⟨2021, 1, 1⟩ = none := by decide +kernel
 example : antragRechtzeitig beispielKalender (.geringererUmfang ⟨2025, 6, 2⟩) ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ = some .nein :=
   zehn_jahre_kappen beispielKalender _ _ _ (by decide) (by decide +kernel) (by decide)
+-- Karfreitag 3. 4. 2026 (zwei Jahre ab 3. 4. 2024): am Donnerstag ja, am Dienstag nach Ostern offen, am Mittwoch nein.
+open AustrianLawLean.Grundlagen.Fristende in
+example : antragRechtzeitig argKalender (.fristAbgelaufen ⟨2024, 4, 3⟩) ⟨2020, 1, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
+    antragRechtzeitig argKalender (.fristAbgelaufen ⟨2024, 4, 3⟩) ⟨2020, 1, 2⟩ ⟨2026, 4, 7⟩ = some .offen ∧
+    antragRechtzeitig argKalender (.fristAbgelaufen ⟨2024, 4, 3⟩) ⟨2020, 1, 2⟩ ⟨2026, 4, 8⟩ = some .nein := by decide +kernel
 example : ersatz true .nein 100 = some .voll ∧ ersatz false .ja 100 = some .voll ∧ ersatz false .offen 100 = none ∧
     ersatz false .nein 100000 = some (.pauschal 50000000) ∧ ersatz false .nein 10000000 = some (.pauschal 150000000) ∧
     ersatz false .nein 100000000 = some (.pauschal 750000000) ∧ ersatzAm ⟨2014, 12, 31⟩ true .nein 1 = none ∧
     ersatzAm ⟨2015, 1, 1⟩ true .nein 1 = some (some .voll) := by decide
 example : enteignerTraegtVerfahrenskosten true = some true ∧ enteignerTraegtVerfahrenskosten false = none := by decide
+
+-- Ein Tag vor 2000 liegt vor jedem Fristende, das das Modul rechnet.
+example : bisEnde beispielKalender ⟨2025, 1, 1⟩ ⟨1999, 12, 31⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.TirStrG.Enteignung
