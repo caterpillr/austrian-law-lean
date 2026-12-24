@@ -334,7 +334,15 @@ import AustrianLawLean.AGesVG.Versammlung
 import AustrianLawLean.AGesVG.Vollziehung
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AKG.Umlage
+import AustrianLawLean.AktG.AblaufStimmrecht
+import AustrianLawLean.AktG.Aktionaersantraege
+import AustrianLawLean.AktG.AufsichtsratVerantwortung
+import AustrianLawLean.AktG.EinberufungFristen
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.JahresabschlussFeststellung
+import AustrianLawLean.AktG.NahestehendeGeschaefte
+import AustrianLawLean.AktG.SchaedlicherEinfluss
+import AustrianLawLean.AktG.TeilnahmeVertretung
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.ALSAG.Befreiungen

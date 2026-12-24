@@ -2,6 +2,9 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.TeilnahmeVertretung
+import AustrianLawLean.AktG.Aktionaersantraege
+import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.GenG.Genossenschaft
 
 /-!
@@ -69,6 +72,34 @@ open AktG.Grundzuege in
 theorem frage_ag_kapital :
     grundkapitalOk 7000000 = true ∧ grundkapitalOk 6999900 = false ∧
     einforderungOk 7000000 1750000 = true ∧ einforderungOk 7000000 1749900 = false := by
+  decide
+
+open AktG.TeilnahmeVertretung in
+/-- **Frage:** Ich habe meine Aktien eine Woche vor der Hauptversammlung verkauft. Darf ich noch teilnehmen und abstimmen?
+    **Antwort:** Bei einer börsennotierten Gesellschaft ja, wenn Sie die Aktien am Ende des zehnten Tages vor der Versammlung noch hatten (§ 111 Abs 1 AktG).
+    Sie müssen das bei Inhaberaktien rechtzeitig mit einer Depotbestätigung nachweisen (Abs 2). Wer die Aktien erst danach gekauft hat, darf nicht. Ohne
+    Börsennotierung zählt dagegen das Aktienbuch zu Beginn der Versammlung, wenn die Satzung nichts anderes bestimmt (§ 112). -/
+theorem frage_aktienverkauf_vor_hauptversammlung :
+    berechtigt111 fassung111 100 false false 1 (some 93) = some true ∧ berechtigt111 fassung111 100 false false 93 none = some false ∧
+    stand112 fassung112 100 false = some (.beginnDesTages 100) := by
+  decide
+
+open AktG.AblaufStimmrecht in
+/-- **Frage:** Der Vorstand beantwortet meine Frage in der Hauptversammlung nicht. Darf er das?
+    **Antwort:** Nur aus bestimmten Gründen. Er muss antworten, soweit Sie die Auskunft zur Beurteilung eines Tagesordnungspunkts brauchen (§ 118 AktG). Er darf
+    schweigen, wenn die Antwort dem Unternehmen erheblich schaden könnte, strafbar wäre oder sieben Tage lang als Frage und Antwort im Netz stand. Den Grund
+    muss er nennen. -/
+theorem frage_auskunft_hauptversammlung :
+    auskunft118 fassung118 .ja .nein .nein none false 100 = some .besteht ∧ auskunft118 fassung118 .ja .ja .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .nein .nein .nein none false 100 = some .ausgeschlossen ∧ grundHinweis118 fassung118 true = some .besteht := by
+  decide
+
+open AktG.Aktionaersantraege in
+/-- **Frage:** Wie viele Aktien brauche ich, um einen Punkt auf die Tagesordnung zu bringen, und bis wann?
+    **Antwort:** Zusammen mit anderen fünf Prozent des Grundkapitals, seit mindestens drei Monaten; die Satzung kann weniger genügen lassen (§ 109 AktG).
+    Das Verlangen muss schriftlich mit Vorschlag und Begründung zugehen, bei einer ordentlichen Versammlung spätestens am 21. Tag davor, sonst am 19. -/
+theorem frage_tagesordnungsantrag :
+    antragsrecht109 50000 1000000 3 none = true ∧ antragsrecht109 49999 1000000 3 none = false ∧ antragsrecht109 50000 1000000 2 none = false := by
   decide
 
 /-! ## Genossenschaft -/
