@@ -1652,6 +1652,7 @@ import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.Fragen.Immobiliengesellschaft
 import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
+import AustrianLawLean.Fragen.InsolvenzWirkungen
 import AustrianLawLean.Fragen.Integration
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
@@ -2238,10 +2239,15 @@ import AustrianLawLean.IntG.Vereinbarung
 import AustrianLawLean.IntG.Zielgruppen
 import AustrianLawLean.InvFG.Ausschuettungsgleich
 import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.Absonderung
+import AustrianLawLean.IO.Aufrechnung
+import AustrianLawLean.IO.ForderungenMitverpflichtete
 import AustrianLawLean.IO.InsolvenzGmbH
 import AustrianLawLean.IO.Insolvenzgruende
+import AustrianLawLean.IO.RechtsstreitVerjaehrung
 import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.Schuldenregulierung
+import AustrianLawLean.IO.WirkungEroeffnung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Behandlungskosten

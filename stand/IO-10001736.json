@@ -371,7 +371,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/EO/Anfechtungsfolgen447.lean"
+        "AustrianLawLean/EO/Anfechtungsfolgen447.lean",
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
       ]
     },
     {
@@ -452,6 +453,342 @@
       "dateien": [
         "AustrianLawLean/JournG/Kuendigung.lean"
       ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40117908",
+      "hash": "sha256:f3ad0ba6bf6409f09b5757b41dbed3537a075cb721b3a5c0e93abe8875a043c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40236873",
+      "hash": "sha256:9f99cce0d6827a7fe1df2fcf4cf76a16d0c0e9c4e23388e5bfa990ae59a0439c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40236874",
+      "hash": "sha256:fd760f9d98f3066697cacba04d22c776c06fb11e9f51801adf899eccdd984e4a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40236875",
+      "hash": "sha256:6033d073c12a4f9f0751276f27e236038b682942aa63c5e6044ca7004663f2f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40236876",
+      "hash": "sha256:2ec31c4434b962021c807a764c8536ca0f3219230c419e0ea24ca1c18ef4266a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40117860",
+      "ohne_normtext": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40236877",
+      "hash": "sha256:c612dcf0f3cc0ffa32c32308914e8ac60a1f4f643a9f94ff62b6c4a586deaa56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40236878",
+      "hash": "sha256:9ddd0fe335c1081dfefc2cf617c333eae779a8e59aaa9deb15c10f419599bb8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40073763",
+      "hash": "sha256:ad483e09e91fc21c2bf723da71cf78e3d0e6d8c965b982dccdee2a2854e3c233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40236880",
+      "hash": "sha256:da0065a831194a2674ce16fa39f2da8f29d753a7e7ebb6cb6fdfc8a63e311ea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40236881",
+      "hash": "sha256:acb2e0af593b016b47911900320a7d87f26fd55deb10fe97dce7a04fde6c72a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40236882",
+      "hash": "sha256:cffbde4c48bce204f537e122e43ca45cd1f5ca327fc64b3bd2ea0664478c6b36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40236883",
+      "hash": "sha256:9a6b73c22a61f5384121181cc155e2207c0551181656075de1e3bb4cd101e58a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40117912",
+      "hash": "sha256:94e74923ca5465f68abcd4a89bcb5ff2932dfbd4286ec2aab87c32e59f82f83b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40117913",
+      "hash": "sha256:5b317d03caf78075aa95bdd60c567dac44d5ce4453880b3d518c603f14b857ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40118024",
+      "hash": "sha256:be2669f4f627aca5026eebc47bea707453a75e690bf25657b4dd2b2d3b082222",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "12d",
+      "dokumentnummer": "NOR40118025",
+      "hash": "sha256:c751ff010e93a1e2834708951f6846b56f2529f7ae29622eda0807615b958392",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40236884",
+      "hash": "sha256:7bc453b0918302a5c6ecab1f9d265833d147fe8d5ac27fa08fbc6e2741104d14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40236885",
+      "hash": "sha256:f5fb40ae1dd8f886fe084e49067e1cf392bfe6d286744d6e1f4a5a5542f43270",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40236886",
+      "hash": "sha256:8dfff0a5d4659f5fda0a385a79d59c297e1f3d227f510587b82f75f65984a036",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40236887",
+      "hash": "sha256:84d51c5f3d9e2573f3a11a8328b732b04dc4cb211f96f55c5501dc0ebec807dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40236888",
+      "hash": "sha256:da468513d952b8e26c82c14b1c8b1d2b50536304b9f1ee3497824312c3b8b473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40236889",
+      "hash": "sha256:dc24df4a1b9e8c8b322c8794cd009c4432c67c13fb8de9d72ae1017291860a67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40118396",
+      "hash": "sha256:9ecdc9ebdc6cd1925e30e44abf0f194f9e67ae749322e39c32b95936aa75f9c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40236890",
+      "hash": "sha256:2ec4f6166efbf0ec2764aa0525b9a7d47a62e49f5878ea023f53bdf9410ed646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40236891",
+      "hash": "sha256:50775f0d4abae09826d123f779daaec6efd513aeb63929fe40b65282f1a9682c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -502,6 +839,326 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/IO/Sanierung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §8a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §18a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/ForderungenMitverpflichtete.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/WirkungEroeffnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/RechtsstreitVerjaehrung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §12a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Absonderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §20",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Aufrechnung.lean"
       ]
     }
   ]
