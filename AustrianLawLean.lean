@@ -1765,6 +1765,7 @@ import AustrianLawLean.Fragen.MietAltvertraege
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
+import AustrianLawLean.Fragen.MindestsicherungTirol
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.Mutterschutz
@@ -3597,7 +3598,11 @@ import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
 import AustrianLawLean.TKJHG.JungeErwachsene
 import AustrianLawLean.TMSG.Anspruch
+import AustrianLawLean.TMSG.Bemessung
+import AustrianLawLean.TMSG.Ersatz
+import AustrianLawLean.TMSG.Kuerzung
 import AustrianLawLean.TMSG.Leistungen
+import AustrianLawLean.TMSG.Mittel
 import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.OhneDokument
