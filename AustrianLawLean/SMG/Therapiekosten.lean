@@ -167,6 +167,7 @@ theorem smg41Beschwerdefrist :
     beschwerdeNach41 .staatsanwaltschaft (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 17) = false ∧
     beschwerdeNach41 .beschuldigterOderVerurteilter (argKalender .offen) (tagNr 2026 3 1) (tagNr 2026 3 16) = true ∧
     beschwerdeNach41 .sonstiger (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 16) = false ∧
+    beschwerdeNach41 .einrichtung (argKalender .offen) (tagNr 2026 3 3) (tagNr 2026 3 17) = true ∧
     beschwerdeAm ⟨2019, 12, 31⟩ .einrichtung (argKalender .offen) (tagNr 2019 12 2) (tagNr 2019 12 16) = none := by
   decide
 

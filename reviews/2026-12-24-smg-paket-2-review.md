@@ -163,3 +163,45 @@ Nicht gemacht.
 Klasse 1: 5. Klasse 2: 7. Klasse 3: 0. Klasse 4: 8.
 
 **Urteil: nicht reif.** Die Befunde 1 bis 5 sind einzeln klein zu beheben, ändern aber Ergebnisse; danach nochmals § 39 und § 40 gegenlesen.
+
+## Erledigung
+
+Alle 20 Befunde am Normtext beziehungsweise an der Entscheidung geprüft; alle tragen. 12Os34/21y, RS0133637, RL0000120 und
+RL0000200 wurden im Wortlaut gelesen. § 39 in der Fassung 1998 bis 2007 (`NOR12141048`) hat keine Übernahme-Klausel, die
+Fassung ab 2008 (`NOR40093198`) hat sie; gerechnet wird § 39 weiter ab dem 1. Jänner 2011.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `Stand` führt den Tag des Antrags oder der Prüfung und den Tag der Übernahme: vorher ja, danach nein, am selben Tag offen. Spannung gestrichen, RL0000115, RL0000168, RG0000090 eingeordnet, Paketbericht berichtigt |
+| 2 | `Lage.nochZuVollziehen`; verbüßte Strafe: nein |
+| 3 | Die Ausnahme des § 25 Abs 14 gilt jetzt auch für Abs 13; die Erforderlichkeit ist eine Wertung |
+| 4 | `Herkunft` (Suchtmittel- oder Substitutionsregister): aus dem Suchtmittelregister nicht an Ärzte, Apotheker oder Dritte; an eine andere Gesundheitsbehörde offen |
+| 5 | Frage und Antwort nennen die Anlässe des § 41 |
+| 6 | Verdrängt werden nur Besitz (RS0135482) und Einführen (RS0135483); sonst offen |
+| 7 | Neuer Ausgang `verfahren445aFehlt` |
+| 8 | `mitverantwortlich` verlangt den Online-Zugriff |
+| 9 | Beschwerde nach § 41 Abs 4 gerechnet (§ 84 StPO wie bei § 40 Abs 2) |
+| 10 | Strafnorm und Beschaffungszusammenhang getrennt. ErläutRV 301 BlgNR 23. GP 27 f sagen zur Überschneidung nichts: offen, als Wortlautfrage genannt |
+| 11 | `rechtNach48Novelle2007` (1. Jänner 2008) |
+| 12 | `fortkommenErschwert` und `anspruchAnderswo` sind Wertungen; dazu im Paket: `beweisBenoetigt`, `dieselbeTat`, Versuch bei § 28a, ‚unverzüglich‘ in § 43, Garantien nach Art 89 DSGVO |
+| 13 | Gerichte berichtigt (OLG Wien, Graz, Linz) |
+| 14 | RS0088115 richtig wiedergegeben |
+| 15 | RS0124621, RS0129963, RL0000115, RL0000168, RG0000090, RS0118544, RW0000919, RS0112525, RS0124177 eingeordnet |
+| 16 | RS0122912 als Eintrag mit Art ‚Einschränkung‘; die übrigen als Wortlautfragen |
+| 17 | p25/abs10/s1 als nicht modelliert; p25/abs2/satz2 wird gerechnet (8) |
+| 18 | p43/abs3/satz2 an `nachVerlangenErfuellt` |
+| 19 | Doc-Text berichtigt |
+| 20 | Antwort: vor der Haft; wer schon in Haft ist, sofort nach Rechtskraft und vor der Übernahme |
+
+§ 445a Abs 2 StPO trägt den Hinweis: nach einer Beendigung auf den dort genannten Wegen hat die Staatsanwaltschaft
+anzuordnen (`staatsanwaltschaftMuss`). Die Köpfe von `Suchtgift`, `Ruecktritt` und `Gesundheit` sagen, ab wann der gerechnete
+Wortlaut gilt; an deren Rechnung ist nichts geändert. `bekannt` beim Behandlungsende ist entfernt (der Tag des
+Bekanntwerdens steht jetzt am Anlass `tod`). Keine auf `main` veröffentlichten Ergebnisse geändert.
+
+Mutation (`-j 1`, geänderte und neue Definitionen): 150 Mutanten, 135 gültig, 134 getötet, 1 überlebt (Beschwerdefrist 13 statt
+14 Tage, weil beide Enden auf ein Wochenende fielen; Beispiel ergänzt, danach getötet). `rechtNach48Novelle2007` hat keinen
+gültigen Mutanten; `smg48UrteilVorInkrafttreten` legt beide Seiten des Stichtags fest.
+
+Offen: Antrag am Tag der Übernahme; SMG-Tat, die zugleich Beschaffungstat ist; Weitergabe von Suchtmittelregister-Daten an
+eine andere Gesundheitsbehörde. Kein Gate und kein Vollbau.
+
