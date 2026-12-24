@@ -107,6 +107,7 @@ Rechtssätze gelesen). Verwendet:
   erwerbstätigen Vaters auf Familienzeitbonus geht nicht dadurch verloren, dass der mit dem Dienstgeber
   vereinbarte Zeitraum der Unterbrechung der Erwerbstätigkeit wenige Tage über den Bezugszeitraum des
   Familienzeitbonus hinausgeht.« → `Familienzeit.ueberhangGering`, `geringer_ueberhang_schadet_nicht`.
+
 **Zum Überhang und zur Zeit nach der Familienzeit** (Issue #826; im RIS gelesen am 24. 12. 2026: die
 Entscheidungstexte der Kette zu RS0132552 und die Volltextsuchen ‚Familienzeitbonus wenige Tage hinausgeht‘ und
 ‚Familienzeit länger als Bezugszeitraum Familienzeitbonus‘ bei der Justiz mit 4 und 5 Treffern):
@@ -118,8 +119,8 @@ Entscheidungstexte der Kette zu RS0132552 und die Volltextsuchen ‚Familienzeit
   Vaters nicht geschmälert.« Der Rechtssatz (Punkt 9) nennt nur ‚wenige Tage‘. Eine Entscheidung, die den Anspruch
   wegen eines längeren vereinbarten Überhangs verneint oder bei mehr als wenigen Tagen bejaht, ist unter den
   Treffern nicht gefunden.
-* OLG Linz 11 Rs 82/26x (28. 10. 2026, Berufungsgericht; ordentliche Revision nicht zugelassen) ordnet elf Tage
-  mit dem Wort ‚wohl‘ noch als wenige Tage ein.
+* OLG Linz 11 Rs 82/26x (28. 10. 2026, ECLI:AT:OLG0459:2026:0110RS00082.26X.1028.000, Berufungsgericht;
+  ordentliche Revision nicht zugelassen) ordnet elf Tage mit dem Wort ‚wohl‘ noch als wenige Tage ein.
 * **Nach dem vereinbarten Ende:** OGH 10 ObS 68/26m (20. 10. 2026,
   ECLI:AT:OGH0002:2026:010OBS00068.26M.1020.000): Das Dienstverhältnis eines Saisonbetriebs endete nach der
   Familienzeit, der Vater bezog Arbeitslosengeld und arbeitete nach zugesagter Wiedereinstellung rund einen Monat
@@ -132,6 +133,8 @@ Entscheidungstexte der Kette zu RS0132552 und die Volltextsuchen ‚Familienzeit
 * **Materialien:** ErläutRV 1110 BlgNR 25. GP, Zu Art. 1, S. 2: ‚Die Erwerbstätigkeit muss im Anschluss an die
   Familienzeit weitergeführt werden.‘ Zu einem Überhang der vereinbarten Unterbrechung sagen die gelesenen
   Erläuterungen zu Art. 1 nichts.
+
+**Weitere Rechtssätze:**
 
 * **RS0133930** (OGH 10 ObS 157/21t, ECLI:AT:OGH0002:2022:RS0133930): Der Anspruch geht nicht verloren, wenn der Vater »im unmittelbaren Anschluss an den Zeitraum des Bezugs des Familienzeitbonus […] eine Karenz nach dem
   VKG in Anspruch nimmt«; **RS0134454** (OGH 10 ObS 88/23y, ECLI:AT:OGH0002:2023:RS0134454): »Eine Fortsetzung

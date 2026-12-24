@@ -94,7 +94,7 @@ dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.« (daher die Zuschläg
 
 * Die Kirchen, deren Angehörige 4 1/3 vH bekommen, sind ein Pflichtfeld (`erhoehterSatz`), keine Prüfung der Mitgliedschaft.
 * Feiertagsentgelt-Termine (§ 18 Abs 4) stehen in `HeimarbG.Aufloesung`, die Zahlung bei Teilurlaub (§ 22 Abs 6) in `HeimarbG.UrlaubEnde`.
-  Heimarbeitsgesamtvertrag und Heimarbeitstarif (§ 22 Abs 4, § 25 Abs 8 Satz 3, § 27 Abs 1: abweichende Berechnung), die Höhe der Krankenentgeltfortzahlung nach
+* Heimarbeitsgesamtvertrag und Heimarbeitstarif (§ 22 Abs 4, § 25 Abs 8 Satz 3, § 27 Abs 1: abweichende Berechnung), die Höhe der Krankenentgeltfortzahlung nach
   Kollektivvertrag (§ 25 Abs 1: Dauer und Ausmaß wie bei den Betriebsarbeitern), Urlaubszuschuss und Weihnachtsremuneration nach Kollektivvertrag (§ 27 Abs 1 Satz 1).
 * Die Abfertigung (§ 27b) steht in `HeimarbG.Aufloesung`. Entgelt bei Leistung im Pflegefall (§ 26 Abs 2: tägliches Wochengeld nach § 102a Abs 5 GSVG).
 
