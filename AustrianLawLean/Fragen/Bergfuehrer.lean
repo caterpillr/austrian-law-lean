@@ -120,7 +120,7 @@ theorem frage_vbg_getilgt_kein_widerruf :
     Ist das eine Übertretung nach § 46 Abs 1 lit a?
     **Antwort:** Nein: nach LVwG Vorarlberg, LVwG-1-1062/2024, ist bloßes Anwerben nicht mit Strafe bedroht (zweite Instanz). -/
 theorem frage_vbg_anwerben :
-    VbgBergfG.Befugnis.tatbestandFuehren ⟨2024, 2, 5⟩ .angeworben false = some .nein := by rfl
+    VbgBergfG.Befugnis.tatbestandFuehren ⟨2024, 2, 5⟩ .angeworben false .offen = some .nein := by rfl
 
 /-- **Frage:** Die Konzession einer Vorarlberger Bergführerin ruht seit dem 1. Juli 2015. Ist sie am 1. Juli 2025 erloschen?
     **Antwort:** Nein: nach § 18 Abs 3 erlischt sie erst, wenn mehr als zehn Jahre verstrichen sind, also ab dem 2. Juli 2025. -/
