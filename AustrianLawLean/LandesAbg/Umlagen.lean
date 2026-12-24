@@ -68,7 +68,7 @@ Zitate (Wortlaut RIS):
 * **Finanzkraft: drei Schlüssel.** Kärnten, Oberösterreich, Salzburg (§ 36 Abs 2 und 3 ALHG 2018: 360 vH und 39 vH der Kommunalsteuer), Steiermark und Tirol nehmen die Grundsteuer zu 360 vH und 39 vH der Kommunalsteuer (Kärnten, Steiermark und Tirol dazu der Lohnsummensteuer); Vorarlberg nimmt die Grundsteuer zu 500 vH und 100 vH der Kommunalsteuer (`finanzkraft_schluessel`);
   Burgenland verweist auf § 27 Abs 2 Z 2 FAG 2024 (nicht modelliert).
 
-**Annahmen:** (0) Oö. Bezirksumlage: Die Umlage je Gemeinde ist ihr Hebesatz mal ihrer Berechnungsgrundlage (Lesart von § 3 Abs 1). (1) Sätze in Hundertstel Prozent (7,6 % = 760), Beträge in Cent, der Betrag ist Ertragsanteile mal Satz, auf ganze Cent **abgerundet** (der Wortlaut regelt die Rundung nicht; Lesart). (2) Die Kärntner Verminderung wirkt auf den Satz: 7,0 vH × (100 − 30) / 100 = 4,9 vH (Lesart von ‚die darin vorgesehene Höhe der Umlage … um 30 vH vermindert‘; die Höhe der Umlage ist hier der Satz). (3) Oberösterreich: „bis zum Jahr 2043“ schließt das Jahr 2043 ein (Lesart).
+**Annahmen:** (0) Oö. Bezirksumlage: Die Umlage je Gemeinde ist der Hebesatz mal der Berechnungsgrundlage der Gemeinde (Lesart von § 3 Abs 1). (1) Sätze in Hundertstel Prozent (7,6 % = 760), Beträge in Cent, der Betrag ist Ertragsanteile mal Satz, auf ganze Cent **abgerundet** (der Wortlaut regelt die Rundung nicht; Lesart). (2) Die Kärntner Verminderung wirkt auf den Satz: 7,0 vH × (100 − 30) / 100 = 4,9 vH (Lesart von ‚die darin vorgesehene Höhe der Umlage … um 30 vH vermindert‘; die Höhe der Umlage ist hier der Satz). (3) Oberösterreich: „bis zum Jahr 2043“ schließt das Jahr 2043 ein (Lesart).
 (4) Die Finanzkraft ist die dem Schlüssel entsprechende Summe; negative Beträge (Burgenland, Kärnten, Vorarlberg: „rechnungsmäßig unter Null sinkende Finanzkraft ist gleich Null zu setzen“) kommen im Modell nicht vor, da die Eingaben natürliche Zahlen sind. (5) Die Aufteilung auf Gemeinden rundet je Gemeinde ab; die Summe der Anteile kann daher unter dem Gesamtbetrag liegen.
 
 ## Nicht modelliert
@@ -169,9 +169,10 @@ def hebesatzImRahmen (hebesatz : Nat) (verordnungssatz : Option Nat) (bedarfNich
     | some satz => if hebesatz ≤ satz then bedarfNichtGedeckt.und entsprichtBedarf else .nein
     | none => .nein
 
-/-- § 3 Abs 3: Der Bezirksgemeindeverband kann den Hebesatz im Kalenderjahr nur einmal ändern. `bisherige`: Änderungen in diesem Kalenderjahr.
-Notwendige Bedingung einer weiteren Änderung. -/
-def aenderungsgrenzeEingehalten (bisherige : Nat) : Bool := decide (bisherige = 0)
+/-- § 3 Abs 3: Der Bezirksgemeindeverband kann den Hebesatz im Kalenderjahr nur einmal ändern. `verbandsAenderungen`: Änderungen des Hebesatzes durch den
+Bezirksgemeindeverband in diesem Kalenderjahr; eine Festsetzung durch Verordnung der Landesregierung (Abs 4) zählt nicht mit. Notwendige Bedingung einer
+weiteren Änderung durch den Verband. -/
+def aenderungsgrenzeEingehalten (verbandsAenderungen : Nat) : Bool := decide (verbandsAenderungen = 0)
 
 /-- § 3 Abs 1 Z 1 bis 4: die Beträge (Cent) eines Jahres in den bezirksangehörigen Gemeinden. -/
 structure Aufkommen where

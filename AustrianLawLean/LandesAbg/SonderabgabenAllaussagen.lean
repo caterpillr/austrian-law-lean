@@ -51,7 +51,7 @@ Alle Aussagen gelten für **jede** Anzahl, jeden Betrag (Cent), jede Fläche und
 * **Steiermark, Bauabgabe (`bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge`, `bauabgabe_erdgeschoss_teurer`):** Die Abrundung kostet weniger als einen Cent. Mehr Fläche wird nie billiger; Fläche im Erdgeschoss
   ist nie billiger als dieselbe Fläche in einem übrigen Geschoss.
 * **Steiermark, Vorschreibung (`wiedererrichtung_ohne_beitrag_wie_neubau`, `wiedererrichtung_gleiches_ausmass`, `anrechnung_ausgeglichen`,
-  `betriebsflaeche_viertel`, `umbau_ohne_neue_flaeche`; der erste Satz ist ausgewiesen):** Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau abgerechnet; die
+  `betriebsflaeche_viertel`, `umbau_ohne_neue_flaeche`; der erste Satz ist ausgewiesen):** Ohne Beitrag für den Altbestand, auch bei einem vor der Bauordnungsnovelle 1988 verjährten Anspruch, wird die Wiedererrichtung wie ein Neubau abgerechnet; die
   Anrechnung erstattet nichts und lässt nichts verfallen (Lesart für den Rest).
 
 **Annahmen:** Wie in `LandesAbg.Sonderabgaben` (Beträge in Cent; Rundungen als Lesart; die Stufe `geltend` für die Motorbootabgabe 2027 und die Seuchenvorsorgeabgabe 2027 nach der dortigen Lesart).
@@ -462,13 +462,16 @@ theorem anrechnung_ausgeglichen (es g : Nat) (f : BauFlaechen) (c r : Nat) (h : 
   omega
 
 /-- Abs 8 Z 1 in der Auslegung des VwGH (2005/17/0005): Ohne Beitrag für den Altbestand wird die Wiedererrichtung wie ein Neubau behandelt, auch bei
-gleichem Ausmaß. Ausgewiesen: Der Satz entfaltet nur den Zweig der Definition. -/
+gleichem Ausmaß; ebenso bei einem nach den Tatbeständen vor der Bauordnungsnovelle 1988 verjährten Anspruch (2002/17/0005). Ausgewiesen: Der Satz
+entfaltet nur die Zweige der Definition. -/
 theorem wiedererrichtung_ohne_beitrag_wie_neubau (d : Grundlagen.Datum) (alt neu : BauFlaechen) (g : Nat) :
-    bauabgabeVorschreibung d (.wiedererrichtung alt neu .keinBeitrag) g = bauabgabeVorschreibung d (.neubau neu) g := by
+    bauabgabeVorschreibung d (.wiedererrichtung alt neu .keinBeitrag) g = bauabgabeVorschreibung d (.neubau neu) g ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt neu .verjaehrtVorNovelle1988) g = bauabgabeVorschreibung d (.neubau neu) g := by
   unfold bauabgabeVorschreibung
-  cases bauEinheitssatzAm d <;> rfl
+  cases bauEinheitssatzAm d <;> exact ⟨rfl, rfl⟩
 
-/-- Mit entrichteter Abgabe und höchstens demselben Ausmaß entfällt die Vorschreibung, und das Guthaben bleibt unberührt. -/
+/-- Mit entrichteter Abgabe und höchstens demselben Ausmaß (kleiner: Lesart, Annahme 6a von `Sonderabgaben`) entfällt die Vorschreibung, und das
+Guthaben bleibt unberührt. -/
 theorem wiedererrichtung_gleiches_ausmass (d : Grundlagen.Datum) (es : Nat) (hd : bauEinheitssatzAm d = some es) (alt neu : BauFlaechen)
     (h : neu.le alt = true) (g : Nat) : bauabgabeVorschreibung d (.wiedererrichtung alt neu .entrichtet) g = .entfaellt := by
   simp [bauabgabeVorschreibung, hd, h]
@@ -497,7 +500,9 @@ theorem vorschreibung_beispiele :
     bauabgabeVorschreibung d (.wiedererrichtung alt alt .entrichtet) 0 = .entfaellt ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt alt .keinBeitrag) 0 = .betrag 195600 0 ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt alt .nurVorgeschrieben) 0 = .offen ∧
-    bauabgabeVorschreibung d (.wiedererrichtung alt alt .verjaehrt) 0 = .offen ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt alt .verjaehrtVorNovelle1988) 0 = .betrag 195600 0 ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt alt .verjaehrtNachBaubewilligung) 0 = .offen ∧
+    bauabgabeVorschreibung d (.wiedererrichtung alt ⟨⟨80, 80⟩, ⟨0, 0⟩⟩ .entrichtet) 0 = .entfaellt ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt neu .entrichtet) 0 = .betrag 65200 0 ∧
     bauabgabeVorschreibung d (.wiedererrichtung alt ⟨⟨150, 50⟩, ⟨0, 0⟩⟩ .entrichtet) 0 = .offen ∧
     bauabgabeVorschreibung d (.neubau alt) 100000 = .betrag 95600 0 ∧

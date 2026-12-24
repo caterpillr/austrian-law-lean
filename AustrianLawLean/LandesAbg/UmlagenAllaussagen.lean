@@ -48,7 +48,7 @@ Keine eigene. Die Rechtsprechung zur Landesumlage (VfGH A31/04, A6/83) steht im 
 und zur Summe der Anteile. Die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
 
 Ergänzend gefunden (`ris.py judikatur --suchworte "Landesumlage" --gericht Vfgh`, 13. 12. 2026: drei Rechtssätze, A31/04, A5/01, A6/83; beim VwGH keiner; „Bezirksumlage“ beim VfGH: kein Treffer): **VfGH 6. 12. 2001, A5/01** (ECLI:AT:VFGH:2001:A5.2001), Rechtssatz zu F-VG 1948 § 3 Abs 2 iVm § 21 Abs 1 FAG 1967 (Rechtslage 1997 bis 2001, nicht zum FAG 2024): eine Umlageberechtigung der Länder, »die sich nicht mehr an einem durch sonstige Einnahmen nicht gedeckten Bedarf orientiert«; ihre Grenzen ergeben sich aus § 2 und § 4 F-VG 1948, und die Rechtslage lasse die Erhebung der Landesumlage »unabhängig davon zu, ob nun der finanzielle Bedarf der beklagten Partei durch sonstige Einnahmen gedeckt ist oder nicht«. Das stimmt zum Modell der Landesumlage (Satz mal Ertragsanteile, keine Bedarfsprüfung). Es gilt nicht für die Bezirksumlage:
-Dort sind die Gemeinden nach § 1 Abs 1 Oö. Bezirksumlagegesetz 1960 „zur Bestreitung des durch sonstige Einzahlungen nicht gedeckten Finanzbedarfes“ zur Umlage verpflichtet, und § 3 Abs 4 den „unbedingt notwendigen Bedarf“; das Modell prüft beides nicht (siehe „Nicht modelliert“). Zur Höhe des Höchstsatzes sagt A5/01 nichts.
+Dort sind die Gemeinden nach § 1 Abs 1 Oö. Bezirksumlagegesetz 1960 „zur Bestreitung des durch sonstige Einzahlungen nicht gedeckten Finanzbedarfes“ zur Umlage verpflichtet, und § 3 Abs 4 nennt den „unbedingt notwendigen Bedarf“; § 1 Abs 1 prüft das Modell nicht, den Bedarf nach Abs 4 nimmt es als Eingabe. Zur Höhe des Höchstsatzes sagt A5/01 nichts.
 
 ## Befunde
 
