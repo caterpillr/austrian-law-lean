@@ -17,7 +17,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStG Tir`): § 73 3 Treffer, § 74 13 Treffer (die sechs jüngsten gesehen). OGH, VfGH und Entscheidungstexte nicht abgefragt.
-* VwGH 90/06/0024, ECLI:AT:VWGH:1990:1990060024.X01, : Das Vorhaben ist im Enteignungsbescheid genau zu beschreiben, weil sonst die Rückübereignung nach § 73 beeinträchtigt wäre. VwGH 92/04/0069: § 73 sieht die Rückübereignung auf Antrag des Enteigneten vor. Zu den Fristen sagen sie nichts.
+* VwGH 90/06/0024, ECLI:AT:VWGH:1990:1990060024.X01: Das Vorhaben ist im Enteignungsbescheid genau zu beschreiben, weil sonst die Rückübereignung nach § 73 beeinträchtigt wäre. VwGH 92/04/0069: § 73 sieht die Rückübereignung auf Antrag des Enteigneten vor. Zu den Fristen sagen sie nichts.
 * VwGH Ro 2016/06/0005, ECLI:AT:VWGH:2017:RO2016060005.J03: Aufwendungen im Verfahren über den Kostenersatz selbst sind nicht ersatzfähig. Den Umfang des vollen Ersatzes rechnet das Modell nicht.
 
 ## Geltungsbeginn
@@ -76,7 +76,7 @@ def Grund.beginn : Grund → Datum
   | .fristAbgelaufen d | .bewilligungErloschen d | .geringererUmfang d => d
 
 /-- **COVID-Unterbrechung als offene Frage:** Lief die Frist (`beginn` bis `ende`) über den Zeitraum 22. 3. bis 30. 4. 2020, dann wird
-    ein „verspätet“ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`: Ob das Verwaltungsrechtliche
+    ein ‚verspätet‘ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`: Ob das Verwaltungsrechtliche
     COVID-19-Begleitgesetz diese Frist erfasst (Text hier nicht gelesen), entscheidet das Modell nicht. -/
 def mitHemmung (beginn ende tag : Datum) (w : Wertung) : Wertung :=
   if w == .nein && beginn.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && decide (2000 ≤ tag.jahr ∧ tag.toTag ≤ ende.toTag + 44) then .offen else w
@@ -92,9 +92,9 @@ def antragRechtzeitig (k : Fristkalender) (grund : Grund) (ausspruch tag : Datum
     else Wertung.und (mitHemmung grund.beginn (grund.beginn.plusJahre 2) tag (bisEnde k (grund.beginn.plusJahre 2) tag))
       (mitHemmung ausspruch (ausspruch.plusJahre 10) tag (bisEnde k (ausspruch.plusJahre 10) tag))
 
-/-- **§ 73 Abs 5**: Bei Stattgabe trägt der Enteigner die Verfahrenskosten.
+/-- **§ 73 Abs 5**: Bei Stattgabe trägt der Enteigner die Verfahrenskosten. Für andere Ausgänge sagt der Absatz nichts: `none`.
     @key 20000250/p73/abs5 -/
-def enteignerTraegtVerfahrenskosten (stattgegeben : Bool) : Bool := stattgegeben
+def enteignerTraegtVerfahrenskosten (stattgegeben : Bool) : Option Bool := if stattgegeben then some true else none
 
 /-- Ergebnis des Kostenersatzes nach § 74. -/
 inductive Ersatz where
@@ -108,7 +108,7 @@ inductive Ersatz where
     Enteignungsantrags; sonst 1,5 vH der festgesetzten Vergütung, mindestens 500 und höchstens 7 500 Euro. `none`: ob die
     Zurückziehung geringfügig ist, ist offen. Beträge in Cent, die Pauschale in Tausendstel Cent (damit 1,5 vH ohne Rundung bleibt).
     **Lesart:** „soweit“ teilt bei teilweiser Abweisung den Ersatz; das Modell rechnet nur den Fall, dass der Antrag insgesamt
-    betroffen ist (`abgewiesenOderZurueckgezogen`), Teilfälle nicht.
+    betroffen ist (`abgewiesenOderZurueckgewiesen`), Teilfälle nicht.
     @key 20000250/p74 -/
 def ersatz (abgewiesenOderZurueckgewiesen : Bool) (zurueckgezogenErheblich : Wertung) (verguetungCent : Nat) : Option Ersatz :=
   if abgewiesenOderZurueckgewiesen then some .voll
@@ -151,6 +151,6 @@ example : ersatz true .nein 100 = some .voll ∧ ersatz false .ja 100 = some .vo
     ersatz false .nein 100000 = some (.pauschal 50000000) ∧ ersatz false .nein 10000000 = some (.pauschal 150000000) ∧
     ersatz false .nein 100000000 = some (.pauschal 750000000) ∧ ersatzAm ⟨2014, 12, 31⟩ true .nein 1 = none ∧
     ersatzAm ⟨2015, 1, 1⟩ true .nein 1 = some (some .voll) := by decide
-example : enteignerTraegtVerfahrenskosten true = true ∧ enteignerTraegtVerfahrenskosten false = false := by decide
+example : enteignerTraegtVerfahrenskosten true = some true ∧ enteignerTraegtVerfahrenskosten false = none := by decide
 
 end AustrianLawLean.TirStrG.Enteignung

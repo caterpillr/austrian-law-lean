@@ -40,6 +40,8 @@ Die Funktionen mit Stichtag sagen `none` vor dem 5. 7. 2008: §§ 25, 25a und 26
 
 ## Nicht modelliert
 
+* § 27 Abs 1: Über Notwendigkeit und Umfang der Maßnahmen nach § 26 entscheidet die Landesregierung bzw. die Gemeinde; die Funktionen
+  zu § 26 prüfen nur die im § 26 genannten Grenzen.
 * @nicht-modelliert 20000068/p25/abs1: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000068/p25/abs2: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 20000068/p25/abs3: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
@@ -84,36 +86,38 @@ inductive Pflug where
 
 /-- **§ 25 Abs 8**: Innerhalb von 400 cm von der Straßengrenze nur gleichlaufend; die Straßenverwaltung kann Ausnahmen bewilligen.
     Muss infolge der örtlichen Verhältnisse im Winkel gepflügt werden (`oertlicheNotwendigkeit`), ist ein genügender Wenderaum
-    freizuhalten (`wenderaum`). „in einer Entfernung von 4 m“ schließt 400 cm ein (**Lesart**). `none` für eine Zeit vor dem
+    freizuhalten (`wenderaum`). Die 4 m nennt nur Satz 1; ob die Freihaltepflicht des Satzes 2
+    auch jenseits davon gilt, ist offen. „in einer Entfernung von 4 m“ schließt 400 cm ein (**Lesart**). `none` für eine Zeit vor dem
     Geltungsbeginn der Fassung.
     @key 20000068/p25/abs8 -/
 def pfluegen (tag : Datum) (abstandCm : Nat) (gleichlaufend ausnahmeBewilligt oertlicheNotwendigkeit : Bool) (wenderaum : Wertung) :
     Option Pflug :=
   if tag.lt giltAb25 then none
   else some <|
-    if 400 < abstandCm || gleichlaufend || ausnahmeBewilligt then .zulaessig
-    else if !oertlicheNotwendigkeit then .unzulaessig
+    if gleichlaufend || ausnahmeBewilligt then .zulaessig
+    else if !oertlicheNotwendigkeit then (if 400 < abstandCm then .zulaessig else .unzulaessig)
     else match wenderaum with
       | .ja => .zulaessig
-      | .nein => .unzulaessig
+      | .nein => if 400 < abstandCm then .offen else .unzulaessig
       | .offen => .offen
 
 /-- **§ 25a Abs 1 Satz 2**: Die Zustimmung zu einem Anschluss ist zu erteilen, wenn keine Nachteile für die Leistungsfähigkeit zu
     erwarten sind **und** die Rücksichten auf die künftige Verkehrsentwicklung und § 16 nicht verletzt werden. `ja`: zu erteilen;
     `nein`: keine Pflicht (ob sie dann erteilt werden darf, sagt der Satz nicht).
     @key 20000068/p25a/abs1/satz2 -/
-def anschlussZustimmungZuErteilen (nachteilLeistungsfaehigkeit widerspruch : Wertung) : Wertung :=
-  Wertung.und nachteilLeistungsfaehigkeit.nicht widerspruch.nicht
+def anschlussZustimmungZuErteilen (nachteilLeistungsfaehigkeit widerspruchVerkehrsentwicklung widerspruchGrundsaetze : Wertung) : Wertung :=
+  Wertung.und nachteilLeistungsfaehigkeit.nicht (Wertung.und widerspruchVerkehrsentwicklung.nicht widerspruchGrundsaetze.nicht)
 
 /-- **§ 26 Abs 3 Satz 2**: Höchste Entfernung in Zentimetern, mit der die Räumung von Waldungen und Gebüschen festgesetzt werden
     darf: 6 m, bei vorwiegend dem lokalen Verkehr dienenden Straßen 3 m.
     @key 20000068/p26/abs3/satz2 -/
 def raeumungHoechstCm (lokalerVerkehr : Bool) : Nat := if lokalerVerkehr then 300 else 600
 
-/-- **§ 26 Abs 3**: Darf die Räumung in dieser Entfernung verlangt werden? Nicht bei Schutz- oder Bannwäldern (Satz 1), sonst
-    höchstens bis zum Deckel (Satz 2).
+/-- **§ 26 Abs 3**: Hält eine Entfernung die gesetzlichen Grenzen ein? Nicht bei Schutz- oder Bannwäldern (Satz 1), sonst höchstens
+    bis zum Deckel (Satz 2). Ob die Räumung verlangt und erforderlich ist, entscheidet nach § 27 Abs 1 die Landesregierung bzw. die
+    Gemeinde; das prüft die Funktion nicht.
     @key 20000068/p26/abs3/satz1 -/
-def raeumungZulaessig (schutzOderBannwald lokalerVerkehr : Bool) (entfernungCm : Nat) : Bool :=
+def raeumungDeckelEingehalten (schutzOderBannwald lokalerVerkehr : Bool) (entfernungCm : Nat) : Bool :=
   !schutzOderBannwald && entfernungCm ≤ raeumungHoechstCm lokalerVerkehr
 
 /-- Ein lebender Zaun oder eine Hecke an der Straße. -/
@@ -131,51 +135,53 @@ structure Hecke where
     @key 20000068/p26/abs4/satz1 -/
 def heckeGenuegt (h : Hecke) : Bool := 200 ≤ h.abstandCm && h.ueberragtCm ≤ 100 && h.durchlaessig
 
-/-- **§ 26 Abs 4 Satz 2**: Auf Verlangen der Straßenverwaltung zu ändern oder zu versetzen ist ein Zaun, der nicht genügt.
+/-- **§ 26 Abs 4 Satz 2**: Auf Verlangen der Straßenverwaltung zu ändern oder zu versetzen ist ein Zaun, der nicht genügt. Über
+    Notwendigkeit und Umfang entscheidet nach § 27 Abs 1 die Landesregierung bzw. die Gemeinde.
     @key 20000068/p26/abs4/satz2 -/
 def heckeZuAendern (h : Hecke) (verlangen : Bool) : Bool := verlangen && !heckeGenuegt h
 
 /-- **Bei lokalen Straßen ist die Räumung enger gedeckelt.** -/
-theorem raeumung_lokal_strenger (s : Bool) (e : Nat) (h : raeumungZulaessig s true e = true) : raeumungZulaessig s false e = true := by
-  simp [raeumungZulaessig, raeumungHoechstCm] at h ⊢; exact ⟨h.1, by omega⟩
+theorem raeumung_lokal_strenger (s : Bool) (e : Nat) (h : raeumungDeckelEingehalten s true e = true) : raeumungDeckelEingehalten s false e = true := by
+  simp [raeumungDeckelEingehalten, raeumungHoechstCm] at h ⊢; exact ⟨h.1, by omega⟩
 
 /-- **Schutz- und Bannwälder sind von der Räumung ausgenommen.** -/
-theorem schutzwald_ausgenommen (l : Bool) (e : Nat) : raeumungZulaessig true l e = false := by
-  simp [raeumungZulaessig]
+theorem schutzwald_ausgenommen (l : Bool) (e : Nat) : raeumungDeckelEingehalten true l e = false := by
+  simp [raeumungDeckelEingehalten]
 
 /-- **Ein zu hoher Zaun ist auch mit Abstand zu ändern.** -/
 theorem hecke_hoch_genug_weit (a u : Nat) (hu : 100 < u) : heckeZuAendern ⟨a, u, true⟩ true = true := by
   simp [heckeZuAendern, heckeGenuegt, Nat.not_le.mpr hu]
 
 /-- **Ein Anschluss mit absehbarem Nachteil ist nie Pflicht.** -/
-theorem anschluss_nur_ohne_nachteil (w : Wertung) : anschlussZustimmungZuErteilen .ja w = .nein := by
-  cases w <;> rfl
+theorem anschluss_nur_ohne_nachteil (v g : Wertung) : anschlussZustimmungZuErteilen .ja v g = .nein := by
+  cases v <;> cases g <;> rfl
 
 /-- `anschlussZustimmungZuErteilen` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
-def anschlussAm (tag : Datum) (nachteilLeistungsfaehigkeit widerspruch : Wertung) : Option Wertung :=
-  if tag.lt giltAb then none else some (anschlussZustimmungZuErteilen nachteilLeistungsfaehigkeit widerspruch)
+def anschlussAm (tag : Datum) (nachteilLeistungsfaehigkeit widerspruchVerkehrsentwicklung widerspruchGrundsaetze : Wertung) : Option Wertung :=
+  if tag.lt giltAb then none else some (anschlussZustimmungZuErteilen nachteilLeistungsfaehigkeit widerspruchVerkehrsentwicklung widerspruchGrundsaetze)
 
-/-- `raeumungZulaessig` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
-def raeumungZulaessigAm (tag : Datum) (schutzOderBannwald lokalerVerkehr : Bool) (entfernungCm : Nat) : Option Bool :=
-  if tag.lt giltAb then none else some (raeumungZulaessig schutzOderBannwald lokalerVerkehr entfernungCm)
+/-- `raeumungDeckelEingehalten` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
+def raeumungDeckelEingehaltenAm (tag : Datum) (schutzOderBannwald lokalerVerkehr : Bool) (entfernungCm : Nat) : Option Bool :=
+  if tag.lt giltAb then none else some (raeumungDeckelEingehalten schutzOderBannwald lokalerVerkehr entfernungCm)
 
 /-- `heckeZuAendern` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
 def heckeZuAendernAm (tag : Datum) (h : Hecke) (verlangen : Bool) : Option Bool :=
   if tag.lt giltAb then none else some (heckeZuAendern h verlangen)
 
 example : pfluegen ⟨2008, 7, 4⟩ 300 false false false .ja = none ∧ pfluegen ⟨2025, 1, 1⟩ 400 false false false .ja = some .unzulaessig ∧
-    pfluegen ⟨2025, 1, 1⟩ 401 false false false .nein = some .zulaessig ∧ pfluegen ⟨2025, 1, 1⟩ 100 true false false .nein = some .zulaessig ∧
+    pfluegen ⟨2025, 1, 1⟩ 401 false false false .nein = some .zulaessig ∧
+    pfluegen ⟨2025, 1, 1⟩ 401 false false true .nein = some .offen ∧ pfluegen ⟨2025, 1, 1⟩ 100 true false false .nein = some .zulaessig ∧
     pfluegen ⟨2025, 1, 1⟩ 100 false true false .nein = some .zulaessig ∧ pfluegen ⟨2025, 1, 1⟩ 100 false false true .ja = some .zulaessig ∧
     pfluegen ⟨2025, 1, 1⟩ 100 false false true .nein = some .unzulaessig ∧ pfluegen ⟨2025, 1, 1⟩ 100 false false true .offen = some .offen := by decide
-example : anschlussZustimmungZuErteilen .nein .nein = .ja ∧ anschlussZustimmungZuErteilen .nein .ja = .nein ∧
-    anschlussZustimmungZuErteilen .offen .nein = .offen := by decide
-example : raeumungZulaessig false false 600 = true ∧ raeumungZulaessig false false 601 = false ∧
-    raeumungZulaessig false true 300 = true ∧ raeumungZulaessig false true 301 = false ∧ raeumungZulaessig true false 100 = false := by decide
-example : raeumungZulaessig false false 300 = true := raeumung_lokal_strenger false 300 (by decide)
+example : anschlussZustimmungZuErteilen .nein .nein .nein = .ja ∧ anschlussZustimmungZuErteilen .nein .ja .nein = .nein ∧
+    anschlussZustimmungZuErteilen .nein .nein .ja = .nein ∧ anschlussZustimmungZuErteilen .offen .nein .nein = .offen := by decide
+example : raeumungDeckelEingehalten false false 600 = true ∧ raeumungDeckelEingehalten false false 601 = false ∧
+    raeumungDeckelEingehalten false true 300 = true ∧ raeumungDeckelEingehalten false true 301 = false ∧ raeumungDeckelEingehalten true false 100 = false := by decide
+example : raeumungDeckelEingehalten false false 300 = true := raeumung_lokal_strenger false 300 (by decide)
 example : heckeGenuegt ⟨200, 100, true⟩ = true ∧ heckeGenuegt ⟨199, 100, true⟩ = false ∧ heckeGenuegt ⟨200, 101, true⟩ = false ∧
     heckeGenuegt ⟨200, 100, false⟩ = false ∧ heckeZuAendern ⟨199, 0, true⟩ false = false := by decide
 example : heckeZuAendern ⟨300, 150, true⟩ true = true := hecke_hoch_genug_weit 300 150 (by decide)
-example : anschlussAm ⟨2008, 7, 4⟩ .nein .nein = none ∧ anschlussAm ⟨2008, 7, 5⟩ .nein .nein = some .ja ∧
-    raeumungZulaessigAm ⟨2025, 1, 1⟩ false true 300 = some true ∧ heckeZuAendernAm ⟨2025, 1, 1⟩ ⟨100, 0, true⟩ true = some true := by decide
+example : anschlussAm ⟨2008, 7, 4⟩ .nein .nein .nein = none ∧ anschlussAm ⟨2008, 7, 5⟩ .nein .nein .nein = some .ja ∧
+    raeumungDeckelEingehaltenAm ⟨2025, 1, 1⟩ false true 300 = some true ∧ heckeZuAendernAm ⟨2025, 1, 1⟩ ⟨100, 0, true⟩ true = some true := by decide
 
 end AustrianLawLean.StmkStrG.Anrainer

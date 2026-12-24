@@ -64,9 +64,10 @@ def bauverbot (vorErklaerungBegonnen eingereiht befristungAbgelaufen ausnahmeBes
   !(vorErklaerungBegonnen || eingereiht || befristungAbgelaufen || ausnahmeBescheid)
 
 /-- **§ 52 Abs 2 Satz 2**: Anspruch auf eine Ausnahme, wenn der geplante Straßenbau nicht erheblich erschwert oder wesentlich
-    verteuert wird (`erschwert` ist die Wertung).
+    verteuert wird (je eine Wertung; beides darf nicht vorliegen).
     @key 20000068/p52/abs2/satz2 -/
-def ausnahmeAnspruch (erschwert : Wertung) : Wertung := erschwert.nicht
+def ausnahmeAnspruch (erschwertErheblich verteuertWesentlich : Wertung) : Wertung :=
+  Wertung.und erschwertErheblich.nicht verteuertWesentlich.nicht
 
 /-- **Die Rechtsfolgen dauern nie über vier Jahre.** -/
 theorem hoechstens_vier_jahre (v n : Nat) (h : dauerHoechstJahre v = some n) : n ≤ 4 := by
@@ -88,6 +89,6 @@ example : dauerHoechstJahre 0 = some 2 ∧ dauerHoechstJahre 2 = some 4 ∧ daue
 example : (2 : Nat) + 2 ≤ 4 := hoechstens_vier_jahre 2 4 rfl
 example : bauverbot false false false false = true ∧ bauverbot false true false false = false ∧ bauverbot false false true false = false ∧
     bauverbot false false false true = false ∧ bauverbotAm ⟨2025, 1, 1⟩ true false false false = some false ∧
-    ausnahmeAnspruch .nein = .ja ∧ ausnahmeAnspruch .ja = .nein ∧ ausnahmeAnspruch .offen = .offen := by decide
+    ausnahmeAnspruch .nein .nein = .ja ∧ ausnahmeAnspruch .ja .nein = .nein ∧ ausnahmeAnspruch .offen .nein = .offen := by decide
 
 end AustrianLawLean.StmkStrG.Enteignung

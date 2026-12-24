@@ -15,7 +15,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStVwG Stmk 1964 §56`): 6 Treffer, alle gesehen. OGH, VfGH und Entscheidungstexte nicht abgefragt.
-* VwGH 1376/77, ECLI:AT:VWGH:1978:1977001376.X02: »Fehlt zu einem Straftatbestand ein erforderliches Merkmal (hier: Öffentlichkeit der Straße nach Stmk LStVG)«, so ist das Strafverfahren einzustellen. Ebenso zur Öffentlichkeit VwGH Ra 2014/06/0010. Das Modell setzt die öffentliche Straße voraus und prüft sie nicht.
+* VwGH 1376/77, ECLI:AT:VWGH:1978:1977001376.X02: »Fehlt zu einem Straftatbestand ein erforderliches Merkmal (hier: Öffentlichkeit der Straße nach Stmk LStVG)«, so ist das Strafverfahren einzustellen. Zum Begriff der Öffentlichkeit nach § 2 siehe VwGH Ra 2014/06/0010. Das Modell setzt die öffentliche Straße voraus und prüft sie nicht.
 * Die übrigen Treffer (VwGH Ra 2023/06/0168, Ra 2025/06/0084) betreffen die Bestrafung nach § 54 Abs 1 mit § 56 Abs 1 und ändern den Strafrahmen nicht.
 
 ## Geltungsbeginn
@@ -72,32 +72,35 @@ inductive Ergebnis where
 def rahmen : Rahmen := ⟨218000, 6⟩
 
 /-- **§ 56**: Übertretung des Paragraphen `p`. Für § 55 (Beschädigung) nur bei Vorsatz oder erheblichem Ausmaß (`erheblich` ist die
-    Wertung); feststehender Vorsatz genügt ohne Wertung. `none` für eine Tat vor dem Geltungsbeginn der Fassung.
+    Wertung); feststehender Vorsatz genügt ohne Wertung. § 55 setzt Verschulden voraus: Vorsatz oder
+    mangelnde pflichtgemäße Aufmerksamkeit (`mangelAufmerksamkeit`); fehlt beides, liegt keine Übertretung vor. `none` für eine Tat vor dem Geltungsbeginn der Fassung.
     @key 20000068/p56/abs1
     @key 20000068/p56/abs2 -/
-def strafbarkeit (tatTag : Datum) (p : Nat) (vorsaetzlich : Bool) (erheblich : Wertung) : Option Ergebnis :=
+def strafbarkeit (tatTag : Datum) (p : Nat) (vorsaetzlich mangelAufmerksamkeit : Bool) (erheblich : Wertung) : Option Ergebnis :=
   if tatTag.lt giltAb then none
   else some <|
     if !erfassterParagraph p then .nichtStrafbar
     else if p != 55 || vorsaetzlich then .strafbar rahmen
+    else if !mangelAufmerksamkeit then .nichtStrafbar
     else match erheblich with
       | .ja => .strafbar rahmen
       | .nein => .nichtStrafbar
       | .offen => .offen
 
 /-- **Fahrlässige, unerhebliche Beschädigung ist straflos.** -/
-theorem fahrlaessig_unerheblich_straflos (d : Datum) (h : d.lt giltAb = false) :
-    strafbarkeit d 55 false .nein = some .nichtStrafbar := by
-  simp [strafbarkeit, h, erfassterParagraph]
+theorem fahrlaessig_unerheblich_straflos (d : Datum) (m : Bool) (h : d.lt giltAb = false) :
+    strafbarkeit d 55 false m .nein = some .nichtStrafbar := by
+  cases m <;> simp [strafbarkeit, h, erfassterParagraph]
 
 /-- **Genau die genannten Paragraphen** sind unter 100 erfasst. -/
 theorem erfasste_paragraphen :
     (List.range 100).filter erfassterParagraph = [5, 24, 25, 26, 52, 54, 55] := by decide
 
-example : strafbarkeit ⟨2008, 7, 4⟩ 25 false .nein = none ∧ strafbarkeit ⟨2008, 7, 5⟩ 25 false .nein = some (.strafbar rahmen) ∧
-    strafbarkeit ⟨2025, 1, 1⟩ 23 false .ja = some .nichtStrafbar ∧ strafbarkeit ⟨2025, 1, 1⟩ 27 false .ja = some .nichtStrafbar ∧
-    strafbarkeit ⟨2025, 1, 1⟩ 55 true .nein = some (.strafbar rahmen) ∧ strafbarkeit ⟨2025, 1, 1⟩ 55 false .ja = some (.strafbar rahmen) ∧
-    strafbarkeit ⟨2025, 1, 1⟩ 55 false .offen = some .offen ∧ rahmen.geldCent = 218000 ∧ rahmen.arrestWochen = 6 := by decide
-example : strafbarkeit ⟨2025, 1, 1⟩ 55 false .nein = some .nichtStrafbar := fahrlaessig_unerheblich_straflos ⟨2025, 1, 1⟩ (by decide)
+example : strafbarkeit ⟨2008, 7, 4⟩ 25 false true .nein = none ∧ strafbarkeit ⟨2008, 7, 5⟩ 25 false true .nein = some (.strafbar rahmen) ∧
+    strafbarkeit ⟨2025, 1, 1⟩ 23 false true .ja = some .nichtStrafbar ∧ strafbarkeit ⟨2025, 1, 1⟩ 27 false true .ja = some .nichtStrafbar ∧
+    strafbarkeit ⟨2025, 1, 1⟩ 55 true true .nein = some (.strafbar rahmen) ∧ strafbarkeit ⟨2025, 1, 1⟩ 55 false true .ja = some (.strafbar rahmen) ∧
+    strafbarkeit ⟨2025, 1, 1⟩ 55 false true .offen = some .offen ∧
+    strafbarkeit ⟨2025, 1, 1⟩ 55 false false .ja = some .nichtStrafbar ∧ rahmen.geldCent = 218000 ∧ rahmen.arrestWochen = 6 := by decide
+example : strafbarkeit ⟨2025, 1, 1⟩ 55 false true .nein = some .nichtStrafbar := fahrlaessig_unerheblich_straflos ⟨2025, 1, 1⟩ true (by decide)
 
 end AustrianLawLean.StmkStrG.Strafen

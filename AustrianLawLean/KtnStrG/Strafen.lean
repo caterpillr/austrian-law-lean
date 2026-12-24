@@ -32,7 +32,7 @@ steht unter dem früheren Straßengesetz.
 * § 72 Abs 3 (Entscheidung über privatrechtliche Ansprüche im Straferkenntnis); Verschulden nach § 5 VStG, Verjährung nach § 31 VStG; die Verweise auf §§ 1 Abs 2, 31 Abs 1, 34 Abs 3 und 45 sind als Paragraphennummern übernommen, ihr Inhalt ist nicht modelliert.
 -/
 
--- Modultabelle: § 72 Kärntner Straßengesetz 2017 (Verwaltungsstrafen bis 500 Euro, keine Ersatzfreiheitsstrafe, Subsidiarität) | `keine_ersatzfreiheitsstrafe`, `strengere_strafe_geht_vor`, `fahrlaessige_meldung_straflos`
+-- Modultabelle: § 72 Kärntner Straßengesetz 2017 (Verwaltungsstrafen bis 500 Euro, keine Ersatzfreiheitsstrafe, Subsidiarität) | `strengere_strafe_geht_vor`, `fahrlaessige_meldung_straflos`
 
 namespace AustrianLawLean.KtnStrG.Strafen
 
@@ -72,7 +72,7 @@ def hoechststrafeCent (tatTag : Datum) (strengereStrafe : Bool) (tat : Tat) : Op
     @key 20000303/p72/abs2 -/
 def ersatzfreiheitsstrafeTage : Nat := 0
 
-/-- **Es gibt keine Ersatzfreiheitsstrafe.** -/
+/-- **Es gibt keine Ersatzfreiheitsstrafe** (Entfaltung der Definition). -/
 theorem keine_ersatzfreiheitsstrafe : ersatzfreiheitsstrafeTage = 0 := rfl
 
 /-- **Ist die Tat nach einer anderen Bestimmung strenger bedroht, greift § 72 nicht.** -/

@@ -27,7 +27,8 @@ open AustrianLawLean.OoeStrG.Anrainer in
 /-- **Frage:** Darf ich in Oberösterreich außerhalb des Ortsgebiets eine Hecke 1,5 m vom Straßenrand pflanzen, wenn die
     Straßenverwaltung zustimmt und die gefahrlose Benützbarkeit nicht leidet?
     **Antwort:** Ja, 2025 (§ 19 Abs 1): Unter 3 m ist es nur mit Zustimmung und ohne Beeinträchtigung zulässig; ohne Zustimmung
-    wäre es unzulässig. Die Hecke wird hier wie ein Strauch behandelt (Annahme). -/
+    wäre es unzulässig. Die Hecke wird hier wie ein Strauch behandelt (Annahme). Daneben verlangt § 18 Abs 1 für Hecken
+    innerhalb von 8 m die Zustimmung, soweit der Bebauungsplan nichts anderes festlegt. -/
 theorem frage_ooe_hecke :
     pflanzenAm ⟨2025, 4, 1⟩ .sonstige false 150 true .nein = some .zulaessig ∧
       pflanzenAm ⟨2025, 4, 1⟩ .sonstige false 150 false .nein = some .unzulaessig := by decide
@@ -38,8 +39,8 @@ open AustrianLawLean.OoeStrG.Enteignung in
     **Antwort:** Nein, die sechs Jahre nach § 38 Abs 1 sind noch nicht abgelaufen; ohne Aufforderung der Straßenverwaltung ist der
     Antrag ab dem 11. März 2031 möglich und nach zehn Jahren erloschen. -/
 theorem frage_ooe_rueckuebereignung_frueh :
-    antrag {} ⟨2025, 3, 10⟩ ⟨2029, 4, 1⟩ none true false = some .verfrueht ∧
-      antrag {} ⟨2025, 3, 10⟩ ⟨2031, 3, 11⟩ none true false = some .zulaessig := by decide +kernel
+    antrag {} ⟨2025, 3, 10⟩ ⟨2029, 4, 1⟩ none true .keine = some .verfrueht ∧
+      antrag {} ⟨2025, 3, 10⟩ ⟨2031, 3, 11⟩ none true .keine = some .zulaessig := by decide +kernel
 
 open AustrianLawLean.OoeStrG.Strafen in
 /-- **Frage:** Ich habe in Oberösterreich beim Einparken fahrlässig einen Straßenbestandteil beschädigt und es sofort mit meinem Namen
@@ -64,7 +65,8 @@ theorem frage_ktn_rueckuebereignung :
 
 open AustrianLawLean.KtnStrG.Strafen in
 /-- **Frage:** Kann mir in Kärnten wegen Weidens am Straßenbankett eine Ersatzfreiheitsstrafe drohen?
-    **Antwort:** Nein. Die Zuwiderhandlung gegen § 52 kostet bis 500 Euro, Ersatzfreiheitsstrafen werden nicht verhängt (§ 72). -/
+    **Antwort:** Nein. Die Zuwiderhandlung gegen § 52 kostet bis 500 Euro, Ersatzfreiheitsstrafen werden nicht verhängt (§ 72); vorausgesetzt ist, dass keine andere
+    Strafbestimmung mit höherer Strafe greift. -/
 theorem frage_ktn_ersatzfreiheitsstrafe :
     hoechststrafeCent ⟨2025, 6, 1⟩ false (.zuwiderhandlung 52 1) = some 50000 ∧ ersatzfreiheitsstrafeTage = 0 := by decide
 
@@ -84,20 +86,21 @@ open AustrianLawLean.StmkStrG.Strafen in
 /-- **Frage:** Ist eine leichte, fahrlässige Beschädigung einer Straße in der Steiermark strafbar?
     **Antwort:** Nein, § 55 ist nur strafbar, wenn der Schaden vorsätzlich oder in erheblichem Ausmaß verursacht wurde (§ 56 Abs 2). -/
 theorem frage_stmk_beschaedigung :
-    strafbarkeit ⟨2025, 1, 1⟩ 55 false .nein = some .nichtStrafbar := by decide
+    strafbarkeit ⟨2025, 1, 1⟩ 55 false true .nein = some .nichtStrafbar := by decide
 
 open AustrianLawLean.TirStrG.Anrainer in
 /-- **Frage:** Ich will in Tirol neben der Straße Bäume fällen, die die Straße gefährden können; reicht die Anzeige eine Woche
     vorher?
-    **Antwort:** Nein, mindestens zwei Wochen vorher und schriftlich (§ 51 Abs 1). -/
+    **Antwort:** Nein, mindestens zwei Wochen vorher und schriftlich beim Straßenverwalter (§ 51 Abs 1), wenn die Arbeit keiner
+    straßenpolizeilichen Bewilligung bedarf. -/
 theorem frage_tir_anzeige :
     anzeigeRechtzeitig {} true ⟨2025, 6, 9⟩ ⟨2025, 6, 16⟩ = some .nein := by decide +kernel
 
 open AustrianLawLean.TirStrG.Enteignung in
 /-- **Frage:** Ich habe in Tirol in einem Enteignungsverfahren 100 000 Euro Vergütung zugesprochen bekommen. Bekomme ich für die
     Vertretungskosten mehr als 1 500 Euro pauschal?
-    **Antwort:** Nein, 1,5 vH sind genau 1 500 Euro (§ 74), sofern der Antrag weder abgewiesen noch nicht nur geringfügig zurückgezogen
-    wurde. -/
+    **Antwort:** Nein, 1,5 vH sind genau 1 500 Euro (§ 74), sofern der Enteignungsantrag weder (auch nicht teilweise) ab- oder zurückgewiesen noch
+    in mehr als geringfügigem Umfang zurückgezogen wurde. -/
 theorem frage_tir_pauschale :
     ersatzAm ⟨2025, 1, 1⟩ false .nein 10000000 = some (some (.pauschal (150000 * 1000))) := by decide
 
