@@ -60,8 +60,8 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.KtnStrG.Enteignung (bisEnde rueckerstattungCent)
-open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung beispielKalender)
+open AustrianLawLean.KtnStrG.Enteignung (rueckerstattungCent)
+open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt beispielKalender)
 
 /-- Inkrafttreten des § 15a (§ 47 Abs 2). -/
 def giltAb : Datum := ⟨2001, 10, 1⟩
@@ -77,7 +77,7 @@ def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraf
   if tag.lt giltAb then none
   else
     let b := fristBeginn rechtskraft durchgefuehrt
-    some (entscheidung nichtVerwendet (stand k (b.plusJahre 3) (some (b.plusJahre 10)) aufforderung tag) ausfuehrung)
+    some (entscheidung nichtVerwendet (stand k b (b.plusJahre 3) (some (b.plusJahre 10)) aufforderung tag) ausfuehrung)
 
 /-- **§ 15a Abs 1 letzter Satz**: Die Ausführungsfrist ist zu bestimmen, wenn die Verwendung unmittelbar bevorsteht oder aus nicht zu
     vertretenden Gründen vorläufig unmöglich ist, aber in absehbarer Zeit erfolgt; bei Verschulden nie. -/
@@ -96,11 +96,11 @@ def rueckersatzCent (entschaedigung minderung erhoehungAufwand : Nat) (zulaessig
 
 /-- **§ 15a Abs 3**: Wiederherstellung der Rechte Nebenberechtigter binnen drei Monaten ab Verständigung (Lesart). -/
 def wiederherstellungRechtzeitig (k : Fristkalender) (verstaendigung tag : Datum) : Option Wertung :=
-  if verstaendigung.lt giltAb then none else some (bisEnde k (verstaendigung.plusMonate 3) tag)
+  if verstaendigung.lt giltAb then none else some (fristWahrt k verstaendigung (verstaendigung.plusMonate 3) tag)
 
 /-- **§ 15 Abs 1 lit c**: Gerichtliche Festsetzung binnen drei Monaten nach Zustellung. `none` vor dem 18. 10. 2002. -/
 def gerichtRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
-  if zustellung.lt ⟨2002, 10, 18⟩ then none else some (bisEnde k (zustellung.plusMonate 3) tag)
+  if zustellung.lt ⟨2002, 10, 18⟩ then none else some (fristWahrt k zustellung (zustellung.plusMonate 3) tag)
 
 /-- **§ 15 Abs 1 lit d**: Nur der gerichtliche Erlag der Entschädigung sperrt das Hindern des Vollzugs; eine bloße Sicherheit nennt der
     Text nicht (anders als § 30 Abs 4 Bgld. StrG). -/
@@ -108,11 +108,11 @@ def vollzugNichtHinderbar (rechtskraeftig betragErlegt : Bool) : Bool := rechtsk
 
 /-- **§ 16 Abs 2 Satz 2**: Ersatzanspruch für Vorarbeiten binnen sechs Monaten ab Kenntnis vom Schaden. -/
 def vorarbeitenAnspruchRechtzeitig (k : Fristkalender) (kenntnis tag : Datum) : Option Wertung :=
-  if kenntnis.lt ⟨1972, 12, 12⟩ then none else some (bisEnde k (kenntnis.plusMonate 6) tag)
+  if kenntnis.lt ⟨1972, 12, 12⟩ then none else some (fristWahrt k kenntnis (kenntnis.plusMonate 6) tag)
 
 /-- **§ 16 Abs 2 Satz 4**: Gerichtliche Entscheidung binnen sechs Monaten nach Zustellung des Bescheides. -/
 def vorarbeitenGerichtRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
-  if zustellung.lt ⟨1972, 12, 12⟩ then none else some (bisEnde k (zustellung.plusMonate 6) tag)
+  if zustellung.lt ⟨1972, 12, 12⟩ then none else some (fristWahrt k zustellung (zustellung.plusMonate 6) tag)
 
 /-- **§ 13 Abs 1**: Ganzes Grundstück auf Verlangen, wenn der Rest nicht mehr zweckmäßig nutzbar ist. -/
 def restEinzuloesen (verlangt : Bool) (nichtMehrNutzbar : Wertung) : Wertung :=
@@ -134,8 +134,8 @@ theorem alt_erloschen_2011 :
 example : rueckuebereignung beispielKalender .ja ⟨1990, 5, 2⟩ ⟨1991, 1, 1⟩ none none ⟨2004, 10, 1⟩ = some .zuFrueh ∧
     rueckuebereignung beispielKalender .ja ⟨1990, 5, 2⟩ ⟨1991, 1, 1⟩ none none ⟨2004, 10, 4⟩ = some .stattzugeben ∧
     rueckuebereignung beispielKalender .ja ⟨1990, 5, 2⟩ ⟨1991, 1, 1⟩ none none ⟨2001, 9, 30⟩ = none := by decide
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ ⟨2016, 6, 1⟩ none none ⟨2019, 3, 2⟩ = some .stattzugeben ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ ⟨2016, 6, 1⟩ (some ⟨2022, 5, 10⟩) none ⟨2023, 5, 11⟩ = some .erloschen := by
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ ⟨2021, 6, 1⟩ none none ⟨2024, 3, 2⟩ = some .stattzugeben ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ ⟨2021, 6, 1⟩ (some ⟨2027, 5, 10⟩) none ⟨2028, 5, 11⟩ = some .erloschen := by
   decide
 example : rueckersatzCent 100000 0 30000 .ja 0 = some 100000 ∧ rueckersatzCent 100000 40000 30000 .ja 0 = some 90000 ∧
     rueckersatzCent 100000 40000 30000 .nein 0 = some 60000 ∧ rueckersatzCent 100000 40000 30000 .offen 0 = none ∧

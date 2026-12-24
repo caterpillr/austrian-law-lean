@@ -67,8 +67,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender)
-open AustrianLawLean.KtnStrG.Enteignung (bisEnde)
-open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung beispielKalender)
+open AustrianLawLean.NOeStrG.Enteignung (Ergebnis Stand stand entscheidung fristWahrt beispielKalender)
 
 /-- Inkrafttreten der modellierten Fassung des § 52. -/
 def giltAb : Datum := ⟨2014, 1, 1⟩
@@ -94,7 +93,7 @@ def rueckuebereignung (k : Fristkalender) (nichtVerwendet : Wertung) (rechtskraf
     (tag : Datum) : Option Ergebnis :=
   if tag.lt giltAb then none
   else some (entscheidung nichtVerwendet
-    (stand k (anspruchAb rechtskraft fristEnde) (zehnEnde rechtskraft fristEnde) aufforderung tag) none)
+    (stand k rechtskraft (anspruchAb rechtskraft fristEnde) (zehnEnde rechtskraft fristEnde) aufforderung tag) none)
 
 /-- Kostenersatz des Enteignungsgegners. -/
 inductive Kostenersatz where
@@ -118,11 +117,11 @@ def kostenersatz (tag : Datum) (abgewiesen : Bool) (nichtNurGeringfuegig : Wertu
 /-- **§ 46 Abs 2, § 47 Abs 3, § 48 Abs 2**: Anspruch binnen zwei Jahren nach Kenntnis vom Eintritt des Schadens. `ab` ist das Inkrafttreten
     der jeweiligen Fassung. -/
 def anspruchRechtzeitig (k : Fristkalender) (ab kenntnis tag : Datum) : Option Wertung :=
-  if kenntnis.lt ab then none else some (bisEnde k (kenntnis.plusJahre 2) tag)
+  if kenntnis.lt ab then none else some (fristWahrt k kenntnis (kenntnis.plusJahre 2) tag)
 
 /-- **Dieselben Absätze Satz 3**: Antrag an die Landesregierung spätestens ein Jahr nach der Geltendmachung. -/
 def festsetzungRechtzeitig (k : Fristkalender) (ab geltendmachung tag : Datum) : Option Wertung :=
-  if geltendmachung.lt ab then none else some (bisEnde k (geltendmachung.plusJahre 1) tag)
+  if geltendmachung.lt ab then none else some (fristWahrt k geltendmachung (geltendmachung.plusJahre 1) tag)
 
 /-- Inkrafttreten § 46 (Anrainer). -/
 def ab46 : Datum := ⟨2014, 9, 10⟩
@@ -180,14 +179,14 @@ example : zehnEnde ⟨2016, 3, 1⟩ (some ⟨2025, 3, 1⟩) = some ⟨2026, 3, 1
 example : zehnEnde ⟨2016, 3, 1⟩ (some ((⟨2016, 3, 1⟩ : Datum).plusJahre 9)) = some ((⟨2016, 3, 1⟩ : Datum).plusJahre 10) :=
   frist_stets_vor_zehn_jahren _ _ (by decide)
 -- Frist sechs Jahre: am letzten Tag zu früh, danach möglich; nach zehn Jahren erloschen.
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 3, 1⟩) none ⟨2022, 3, 1⟩ = some .zuFrueh ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 3, 1⟩) none ⟨2022, 3, 2⟩ = some .stattzugeben ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 3, 1⟩) none ⟨2026, 3, 3⟩ = some .erloschen ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ none none ⟨2019, 3, 2⟩ = some .stattzugeben := by decide
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 1⟩ = some .zuFrueh ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 2⟩ = some .stattzugeben ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) none ⟨2031, 3, 4⟩ = some .erloschen ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ none none ⟨2024, 3, 2⟩ = some .stattzugeben := by decide
 -- Frist über zehn Jahre (hier elf): Die Zehnjahresgrenze entfällt, der Antrag danach ist möglich.
 example : rueckuebereignung beispielKalender .ja ⟨2014, 3, 3⟩ (some ⟨2025, 3, 3⟩) none ⟨2025, 3, 4⟩ = some .stattzugeben := by decide
-example : rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 3, 1⟩) (some ⟨2022, 4, 4⟩) ⟨2023, 4, 4⟩ = some .stattzugeben ∧
-    rueckuebereignung beispielKalender .ja ⟨2016, 3, 1⟩ (some ⟨2022, 3, 1⟩) (some ⟨2022, 4, 4⟩) ⟨2023, 4, 5⟩ = some .erloschen ∧
+example : rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) (some ⟨2027, 4, 4⟩) ⟨2028, 4, 4⟩ = some .stattzugeben ∧
+    rueckuebereignung beispielKalender .ja ⟨2021, 3, 1⟩ (some ⟨2027, 3, 1⟩) (some ⟨2027, 4, 4⟩) ⟨2028, 4, 5⟩ = some .erloschen ∧
     rueckuebereignung beispielKalender .ja ⟨2010, 3, 1⟩ none none ⟨2013, 12, 31⟩ = none := by decide
 example : kostenersatz ⟨2026, 1, 1⟩ false .nein 1000000 = some (.pauschal (50000 * 1000)) ∧
     kostenersatz ⟨2026, 1, 1⟩ false .nein 10000000 = some (.pauschal (10000000 * 15)) ∧
