@@ -137,7 +137,7 @@ header .brand::before, .zeichen { content: ""; flex: none; width: 2.15rem; heigh
 
 /* --- Text --- */
 main { max-width: 51rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; overflow-wrap: break-word; }
-body:not(:has(details.toc)):has(table.steuern, table.gesetze, table.grundrechte) :is(main, footer) { max-width: 72rem; }
+body:not(:has(details.toc)):has(table.steuern, table.gesetze, table.grundrechte, table.koerperschaften) :is(main, footer) { max-width: 72rem; }
 h1, h2, h3 { font-family: var(--sans); line-height: 1.2; text-wrap: balance; overflow-wrap: break-word; }
 @media (max-width: 40rem) { h1, h2, h3 { hyphens: auto; } }
 h1 { margin: .2rem 0 1.2rem; font-size: clamp(1.8rem, 4.5vw, 2.5rem); font-weight: 700; letter-spacing: -.015em; }
@@ -458,6 +458,22 @@ table.steuern details p { margin: 0.3rem 0; }
   table.steuern td:nth-child(3)::before { content: "Satz oder Betrag"; }
   table.steuern td:nth-child(4)::before { content: "Erhebung und Ertrag"; }
   table.steuern td:nth-child(5)::before { content: "Im Modell"; }
+}
+
+table.koerperschaften td:first-child { min-width: 12rem; }
+table.koerperschaften .leer { color: var(--muted); font-style: italic; }
+table.koerperschaften details { margin-top: 0.3rem; font-size: 0.85rem; font-weight: normal; }
+table.koerperschaften details summary { cursor: pointer; color: var(--muted); }
+table.koerperschaften details p { margin: 0.3rem 0; }
+@media (max-width: 40rem) {
+  table.koerperschaften, table.koerperschaften tbody, table.koerperschaften tr, table.koerperschaften td { display: block; width: 100%; }
+  table.koerperschaften thead { display: none; }
+  table.koerperschaften tr { border: 1px solid var(--rule); border-radius: 4px; margin: 0.8rem 0; padding: 0.3rem 0.5rem; }
+  table.koerperschaften td { border-bottom: none; padding: 0.25rem 0; min-width: 0; }
+  table.koerperschaften td:not(:first-child):not(:empty)::before { display: block; font-size: 0.85rem; color: var(--muted); }
+  table.koerperschaften td:nth-child(2)::before { content: "Anzahl"; }
+  table.koerperschaften td:nth-child(3)::before { content: "Gesetz"; }
+  table.koerperschaften td:nth-child(4)::before { content: "Webseite"; }
 }
 
 /* Verweise von Namen im Text auf die API-Dokumentation (site/build.py, api_links) */

@@ -88,6 +88,11 @@ Das gibt es für Mietverträge, Arbeitsverträge, Vereinsstatuten, die Geschäft
 Wie viele Steuern, Abgaben und Gebühren gibt es in Österreich? Deutlich mehr als 100. Die Seite
 [Steuern und Abgaben](steuern.html) zählt sie auf, jede mit dem Gesetz, auf dem sie beruht.
 
+## Körperschaften und Gesellschaften
+
+Welche Einrichtungen ein Gesetz selbst schafft, von der Gemeinde bis zur GmbH, steht mit Anzahl und Fundstelle unter
+[Körperschaften und Gesellschaften](koerperschaften.html).
+
 ## Papers
 
 Drei Papers beschreiben das Projekt und zwei Anwendungen (jeweils das PDF der neuesten Version):
