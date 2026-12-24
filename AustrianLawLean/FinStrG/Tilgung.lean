@@ -33,14 +33,14 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 186 (0/2/0), § 1
 * **Eine neue Strafe hält die alte am Leben** (`neue_strafe_verbindet`): Schon eine kleine Strafe am letzten Tag der Frist schiebt die Tilgung aller hinaus, eine am Tag danach nicht (`tilgung_beispiele`).
 * **Wer nicht zahlt, bei dem beginnt die Frist nicht** (`ohne_vollzug_keine_tilgung`), erst wenn die Vollstreckbarkeit verjährt.
 * **Finanzstrafbehörden sehen getilgte Strafen noch bis zu zwei Jahre, dürfen sie aber nicht mehr verwerten:** § 194d Abs 1 Satz 2 erlaubt die Auskunft, § 186 Abs 2 verbietet die Berücksichtigung. Strafgerichte und Staatsanwaltschaften erfahren sie nicht.
-* **Die Frist ist kürzer als im Strafregister der Gerichte:** Finanzordnungswidrigkeiten sind nach drei Jahren getilgt, im gerichtlichen Bereich dauert es nach § 3 TilgG mindestens fünf (`TilgG.Tilgungsfrist`).
+* **Die Frist ist kürzer als im Strafregister der Gerichte:** Finanzordnungswidrigkeiten sind nach drei Jahren getilgt, nach § 3 Abs 1 TilgG dauert es bei einer einzigen gerichtlichen Verurteilung mindestens fünf, außer bei Jugendstraftaten nach §§ 12 und 13 JGG (drei; `TilgG.Tilgungsfrist`).
 
 ## Auslegung
 
 * **Strafe der Behörde, die das Bundesfinanzgericht bestätigt hat:** Lesart 1 (Wortlaut): Verhängt hat sie die Finanzstrafbehörde, zuständig bleibt das Ministerium. Lesart 2 (Materialien): Es zählt, wer zuletzt entschieden hat, also der Bundespräsident. `offen`; das Ansuchen geht in beiden Fällen an das Ministerium.
 * **Umwandlung und Freigabe bei Strafen des Gerichts:** Abs 2 nennt nur die Nachsicht; ob der Bundespräsident auch umwandeln oder Verfallenes freigeben kann, richtet sich nach Art 65 Abs 2 lit c B-VG: `offen`.
 * **Gerichtliche Vorstrafen wegen Finanzvergehen:** Abs 4 spricht von „Bestrafungen wegen Finanzvergehen“. Lesart 1: Nur die in Abs 1 genannten zählen, für Urteile gilt das Tilgungsgesetz. Lesart 2: Auch ein Urteil hält die Tilgung auf. Die Funktionen nehmen nur Bestrafungen nach Abs 1; ob ein Urteil dazugehört, entscheidet der Aufrufer.
-* **Ende an einem freien Tag:** Lesart 1: Die Tilgungsfrist verlängert sich nicht bis zum nächsten Werktag; sie ist keine Frist für eine Handlung. Lesart 2: § 108 Abs 3 BAO gilt über § 56 Abs 2 auch hier. Die Funktionen nennen den Tag ohne Verschiebung; dazwischen ist `getilgt` `offen`, und `tilgungsenden` ist `none`, wenn gerade dann eine neue Strafe rechtskräftig wird.
+* **Ende an einem freien Tag:** Lesart 1: Die Tilgungsfrist verlängert sich nicht bis zum nächsten Werktag; sie ist keine Frist für eine Handlung. Lesart 2: § 108 Abs 3 BAO gilt über § 56 Abs 2 auch hier. Die Funktionen nennen den Tag ohne Verschiebung; dazwischen ist `getilgt` `offen`, und `tilgungsenden` ist `none`, wenn gerade dann eine neue Strafe rechtskräftig wird. Bei der Löschung im Register (`loeschung`) ist ebenso nur der Tag ohne Verschiebung genannt; für die Höchstfrist von zwei Jahren stellt sich dieselbe Frage.
 * **Auskunft an Stellen, die § 194d nicht nennt:** `keineGrundlage` sagt nur, dass § 194d sie nicht anordnet; ob ein anderes Gesetz sie verlangt, bleibt offen. Das gilt auch, wenn eine der in Abs 1 genannten Stellen die Auskunft für andere Zwecke will; ob sie dann eine „andere“ Stelle nach Abs 2 ist, sagt das Gesetz nicht. Getilgte Bestrafungen sind für solche Zwecke verboten (§ 186 Abs 2).
 
 ## Zeitlicher Bereich
@@ -109,10 +109,23 @@ def gruppen (gruppe : List Bestrafung) (ende : Option Datum) : List Bestrafung �
     | .nein => (gruppen [b] (einzelEnde b) bs).map ((gruppe, ende) :: ·)
     | .offen => none
 
-/-- § 186 Abs 3 und 4: letzter Tag vor der Tilgung für jede Bestrafung. Die Liste ist nach der Rechtskraft geordnet. `none` für das Ganze: Eine neue Strafe wurde rechtskräftig, als offen war, ob die alte schon getilgt ist. -/
-def tilgungsenden : List Bestrafung → Option (List (Option Datum))
-  | [] => some []
-  | b :: bs => (gruppen [b] (einzelEnde b) bs).map (·.flatMap fun (g, e) => g.map fun _ => e)
+/-- Sind die Angaben stimmig? Die Liste ist nach der Rechtskraft geordnet, und keine Strafe ist vor ihrer Rechtskraft erledigt. -/
+def stimmig (l : List Bestrafung) : Bool :=
+  l.all (fun b => b.erledigt.all (Datum.le b.rechtskraft ·)) && (l.zip l.tail).all fun (a, b) => Datum.le a.rechtskraft b.rechtskraft
+
+/-- § 186 Abs 3 und 4: letzter Tag vor der Tilgung für jede Bestrafung. `none` für das Ganze: Die Angaben sind nicht `stimmig`, oder eine neue Strafe wurde rechtskräftig, als offen war, ob die alte schon getilgt ist. -/
+def tilgungsenden (l : List Bestrafung) : Option (List (Option Datum)) :=
+  if !stimmig l then none
+  else match l with
+    | [] => some []
+    | b :: bs => (gruppen [b] (einzelEnde b) bs).map (·.flatMap fun (g, e) => g.map fun _ => e)
+
+/-- Beispiele: falsche Reihenfolge, erledigt vor der Rechtskraft, beides am selben Tag. -/
+theorem tilgung_stimmig_beispiele :
+    let a : Bestrafung := ⟨false, ⟨2021, 6, 1⟩, some ⟨2021, 12, 10⟩⟩
+    let b : Bestrafung := ⟨true, ⟨2026, 12, 10⟩, some ⟨2026, 12, 17⟩⟩
+    stimmig [a, b] = true ∧ tilgungsenden [b, a] = none ∧ tilgungsenden [{ a with erledigt := some ⟨2021, 5, 31⟩ }] = none ∧ tilgungsenden [{ a with erledigt := some ⟨2021, 6, 1⟩ }] = some [some ⟨2026, 6, 1⟩] ∧ stimmig [a, a] = true := by
+  decide +kernel
 
 /-- § 186 Abs 1: Ist die Bestrafung am Tag `heute` getilgt? Erst „mit Ablauf“ des letzten Tages. -/
 def getilgt (ende : Option Datum) (heute : Datum) : Wertung := Wertung.nicht (laeuftNoch ende heute)
@@ -137,15 +150,15 @@ theorem tilgung_freier_tag_beispiele :
   decide +kernel
 
 /-- **Befund (Abs 4):** Wird die zweite Strafe spätestens am letzten Tag der ersten Frist rechtskräftig, haben beide dasselbe Ende, und es liegt nicht vor dem der ersten allein. -/
-theorem neue_strafe_verbindet (a b : Bestrafung) (ea eb : Datum) (ha : einzelEnde a = some ea) (hb : einzelEnde b = some eb) (hr : Datum.le b.rechtskraft ea = true) :
+theorem neue_strafe_verbindet (a b : Bestrafung) (ea eb : Datum) (ha : einzelEnde a = some ea) (hb : einzelEnde b = some eb) (hr : Datum.le b.rechtskraft ea = true) (hs : stimmig [a, b] = true) :
     tilgungsenden [a, b] = some [spaetestes (some ea) (some eb), spaetestes (some ea) (some eb)] ∧ (spaetestes (some ea) (some eb) = some ea ∨ Datum.le ea eb = true) := by
   constructor
-  · simp [tilgungsenden, gruppen, laeuftNoch, ha, hb, hr]
+  · simp [tilgungsenden, hs, gruppen, laeuftNoch, ha, hb, hr]
   · cases h : Datum.le ea eb <;> simp [spaetestes, h]
 
 /-- **Satz:** Solange die Strafe weder vollzogen noch nachgesehen noch verjährt ist, wird sie nie getilgt. -/
 theorem ohne_vollzug_keine_tilgung (b : Bestrafung) (h : b.erledigt = none) (heute : Datum) : (tilgungsenden [b]).map (·.map (getilgt · heute)) = some [.nein] := by
-  simp [tilgungsenden, gruppen, einzelEnde, getilgt, laeuftNoch, Wertung.nicht, h]
+  simp [tilgungsenden, stimmig, gruppen, einzelEnde, getilgt, laeuftNoch, Wertung.nicht, h]
 
 /-! ## Auskünfte aus dem Finanzstrafregister (§ 194d Abs 1 und 2) -/
 

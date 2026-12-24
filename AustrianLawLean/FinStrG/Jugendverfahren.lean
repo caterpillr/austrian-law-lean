@@ -22,31 +22,33 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 180 `NOR40271
 
 Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): §§ 180 bis 184 je 0/0/0. Zum Alter an Geburtstagen siehe `JGG.Geltung` (OGH RS0103987). Das Bundesfinanzgericht ist nicht durchsucht.
 
-**Materialien** (Auslegungshilfe): AB 644 BlgNR XXVI. GP, Zu Z 17 bis 22: Umsetzung der Richtlinie (EU) 2016/800; „Außerstande“ ist der Vertreter, wenn der ‚zu einer einfachen Lebensführung notwendige Unterhalt beeinträchtigt wäre‘. ErläutRV 1534 BlgNR XXVII. GP, Zu Z 17 und 23: Für das Alter ist ‚auf den Zeitpunkt der Tatbegehung abzustellen‘. Zu Z 21 und 24: Die Vertrauensperson ist auch dann zu bestellen, wenn ein Verteidiger beizugeben ist. Zu Z 22: Aufzunehmen ist, ‚wenn die Vernehmung in Abwesenheit des gesetzlichen Vertreters bzw. der Vertrauensperson oder ohne Beiziehung bzw. Beigabe eines (Verfahrenshilfe-)Verteidigers erfolgt‘. Zu Z 25: Die Kinder- und Jugendhilfe soll ‚auch in jenen Fällen‘ eine Mitteilung erhalten, ‚in denen der Jugendliche nicht bestraft wurde‘.
+**Materialien** (Auslegungshilfe): AB 644 BlgNR XXVI. GP, Zu Z 17 bis 22: Umsetzung der Richtlinie (EU) 2016/800; „Außerstande“ ist der Vertreter, wenn der ‚zu einer einfachen Lebensführung notwendige Unterhalt beeinträchtigt wäre‘. ErläutRV 1534 BlgNR XXVII. GP, Zu Z 17 und 23: Für das Alter ist ‚auf den Zeitpunkt der Tatbegehung abzustellen‘. Zu Z 21 und 24: Die Vertrauensperson ist auch dann zu bestellen, wenn ein Verteidiger beizugeben ist. Zu Z 22: Aufzunehmen ist, ‚wenn die Vernehmung in Abwesenheit des gesetzlichen Vertreters bzw. der Vertrauensperson oder ohne Beiziehung bzw. Beigabe eines (Verfahrenshilfe-)Verteidigers erfolgt‘; bei nicht notwendiger Verteidigung erscheine ‚eine generelle Pflicht zur Aufzeichnung der Vernehmung in Ton und Bild als überschießend‘. Zu Z 25: Die Kinder- und Jugendhilfe soll ‚auch in jenen Fällen‘ eine Mitteilung erhalten, ‚in denen der Jugendliche nicht bestraft wurde‘.
 
 ## Befunde
 
-* **Wortlaut und Materialien widersprechen einander bei der Aufnahme der Vernehmung** (`aufnahme_widerspruch`): Nach dem Gesetz genügt es, dass Verteidiger oder Vertreter dabei ist, nach den Erläuterungen müssen es beide sein.
+* **Wortlaut und Materialien widersprechen einander bei der Aufnahme der Vernehmung** (`aufnahme_widerspruch`): Das Gesetz verlangt sie, soweit der Jugendliche „keinen Verteidiger beizieht oder kein Verteidiger beizugeben ist und auch kein gesetzlicher Vertreter bzw. keine Vertrauensperson anwesend ist“. Danach entfällt sie, wenn der Vertreter dabei ist; nach den Erläuterungen reicht das nicht, wenn der Verteidiger fehlt.
 * **Ein Verzicht des Jugendlichen allein ist wirkungslos** (`verzicht_nie_allein`); die Unterschrift eines selbst gewählten Verteidigers nennt das Gesetz nicht, nur die des nach § 180 bestellten.
 * **Anders als ein Erwachsener bekommt ein Jugendlicher den Verteidiger ohne Antrag** und nicht nur vor dem Spruchsenat (vergleiche `Verteidigung.verteidigerBeizugeben`).
 
 ## Auslegung
 
 * **Verteidiger, wenn der Vertreter fehlt, beteiligt oder mittellos ist:** Lesart 1: „Dies gilt insbesondere“ macht diese Fälle zu solchen, in denen er immer erforderlich ist. Lesart 2: Auch dann nur, soweit es zur Wahrung der Verteidigungsrechte „erforderlich ist“. Ist er nach der Schwere des Vergehens nicht erforderlich, ist das Ergebnis `offen`.
-* **Aufnahme der Vernehmung:** Lesart 1 (Wortlaut): Pflicht nur, wenn weder ein Verteidiger noch ein Vertreter dabei ist. Lesart 2 (Materialien): Pflicht, sobald einer von beiden fehlt. `offen`, wenn genau einer dabei ist.
+* **Aufnahme der Vernehmung:** Lesart 1 (Wortlaut): Pflicht nur, wenn weder ein Verteidiger noch ein Vertreter dabei ist. Lesart 2 (Materialien): Pflicht, sobald einer von beiden fehlt. `offen`, wenn genau einer dabei ist. Der Satzbau ist auch in sich unklar: Streng gelesen reicht für den ersten Teil schon, dass kein Verteidiger „beizugeben ist“, auch wenn der Jugendliche selbst einen beizieht. Art 9 der Richtlinie (EU) 2016/800 verlangt die Aufnahme, wenn sie nach den Umständen verhältnismäßig ist, und entscheidet den Streit nicht.
 * **Wer jugendlich ist:** § 180 Abs 1 stellt für die Eile auf die Tat ab, die übrigen Absätze sagen jugendlicher Beschuldigter. Die Funktionen setzen voraus, dass er als Jugendlicher zu behandeln ist; nach den Materialien zählt die Tatzeit. Gegenlesart: das Alter bei der Verfahrenshandlung, wofür spricht, dass Abs 2 letzter Satz das Achtzehnwerden eigens regelt.
 * **Erziehungsberechtigte, die nicht gesetzliche Vertreter sind:** Abs 3 lässt sie bei der Verhandlung zu; Beweisanträge und Rechtsmittel hat nur, wem die Pflege und Erziehung im Sinn des Abs 5 zukommt. Ob das dieselben Personen sind, sagt das Gesetz nicht: `offen`.
 * **Vertrauensperson, die der Jugendliche nennt, die aber nicht geeignet ist:** Die Behörde bestellt eine andere, als wäre keine benannt.
 
 ## Zeitlicher Bereich
 
+* **Vertrauensperson:** Bis 19. Juli 2022 war keine zu bestellen, wenn „von Amts wegen ein Verteidiger beizugeben“ war (`NOR40216024`); seither gibt es die Ausnahme nicht mehr. Für den Verzicht nannte Abs 4 damals nur den gesetzlichen Vertreter und den bestellten Verteidiger; die Vertrauensperson hatte aber schon nach Abs 1 „die Rechte des gesetzlichen Vertreters“.
+* **Pflegeperson (Abs 5):** Bis 17. April 2024 musste ihr die Pflege und Erziehung „vom Pflegschaftsgericht“ „übertragen“ sein (`NOR40246352`); seither genügt, dass sie ihr zukommt.
 * Der Verteidiger nach Abs 2 und die Vertrauensperson seit 23. Juli 2019; davor konnte nach § 180 Abs 2 auch ein Beamter zum Verteidiger bestellt werden (`NOR40144953`). Dass die Beigabe für das ganze Verfahren gilt und aufrecht bleibt, steht erst seit 20. Juli 2022 im Gesetz; für die Zeit davor ist es `offen`. Die Liste der Informationen und die Mitteilung an die Kinder- und Jugendhilfe ebenfalls seit 20. Juli 2022. Zwischen 2019 und 2022 war die Vernehmung immer aufzunehmen.
-* Nur `verteidigerVonAmtsWegen`, `dokumentation`, `abschriftAn` und `jugendstrafvollzug` haben einen Tag als Eingabe; die übrigen Funktionen gelten für Verfahrensschritte seit 23. Juli 2019.
+* Die Funktionen zum Beistand, zur Vernehmung und zur Vertretung sind vor dem 23. Juli 2019 `none`. `verzichtMitunterfertigt` hat keinen Tag als Eingabe und gilt für Verzichte seit 23. Juli 2019.
 * § 184 gilt seit 26. Juni 2002 für unter 18-Jährige (davor `NOR12049673`).
 
 ## Nicht modelliert
 
-* Die Mithilfe von Schule und Jugendgerichtshilfe und das Gebot der Eile (§ 180 Abs 1), die Verständigung des gesetzlichen Vertreters (§ 182 Abs 1 Satz 1), Umstände für Maßnahmen des Pflegschaftsgerichts (§ 183), der Jugendstrafvollzug (`JGG.Vollzug`).
+* Die Mithilfe von Schule und Jugendgerichtshilfe und das Gebot der Eile (§ 180 Abs 1), die Information des Jugendlichen über seine Rechte (§ 180 Abs 3), die Verständigung des gesetzlichen Vertreters (§ 182 Abs 1 Satz 1): Pflichten ohne eigene Rechtsfolge im Gesetz; Umstände für Maßnahmen des Pflegschaftsgerichts (§ 183), der Jugendstrafvollzug (`JGG.Vollzug`).
 * Strafmündigkeit und verzögerte Reife (§ 7 Abs 2 und 3, siehe `Schuld`), Strafrahmen für Jugendliche (§ 24), Kosten (§ 185 Abs 7).
 * Ob ein Verteidiger erforderlich, eine Person geeignet oder eine Gefahr gegeben ist (Eingaben).
 
@@ -111,23 +113,31 @@ inductive Beistand where
   | benannte
   /-- Eine von der Finanzstrafbehörde bestellte Vertrauensperson. -/
   | bestellte
+  /-- Bis 19. Juli 2022: Es ist keine zu bestellen, weil ein Verteidiger von Amts wegen beizugeben ist. -/
+  | keiner
   | offen
   deriving DecidableEq, Repr
 
-/-- § 182 Abs 1 Satz 2 bis 4 (seit 23. Juli 2019). `abtraeglich`: Die Verständigung wäre dem Wohl des Jugendlichen abträglich; `gefaehrdend`: Sie könnte das Verfahren erheblich gefährden; `benannt`: Ist die vom Jugendlichen benannte Person geeignet? `none`: keine benannt. -/
-def beistand (unbekanntOderUnerreichbar : Bool) (abtraeglich gefaehrdend : Wertung) (benannt : Option Wertung) : Beistand :=
-  match Wertung.oder (Wertung.ofBool unbekanntOderUnerreichbar) (Wertung.oder abtraeglich gefaehrdend) with
+/-- § 182 Abs 1 Satz 2 bis 4. `verteidigerBeizugeben`: Von Amts wegen ist ein Verteidiger beizugeben (§ 180 Abs 2; nur bis 19. Juli 2022 von Bedeutung). `abtraeglich`: Die Verständigung wäre dem Wohl des Jugendlichen abträglich; `gefaehrdend`: Sie könnte das Verfahren erheblich gefährden; `benannt`: Ist die vom Jugendlichen benannte Person geeignet? `none` dort: keine benannt; `none` als Ergebnis: vor dem 23. Juli 2019. -/
+def beistand (tag : Datum) (verteidigerBeizugeben : Wertung) (unbekanntOderUnerreichbar : Bool) (abtraeglich gefaehrdend : Wertung) (benannt : Option Wertung) : Option Beistand :=
+  if !seit .umsatzsteuerbetrug2019 tag then none
+  else some <| match Wertung.oder (Wertung.ofBool unbekanntOderUnerreichbar) (Wertung.oder abtraeglich gefaehrdend) with
   | .nein => .gesetzlicherVertreter
   | .offen => .offen
   | .ja => match benannt with
     | some .ja => .benannte
     | some .offen => .offen
-    | _ => .bestellte
+    | _ => if seit .aufnahme2022 tag then .bestellte else match verteidigerBeizugeben with
+      | .ja => .keiner
+      | .nein => .bestellte
+      | .offen => .offen
 
-/-- Beispiele zu jedem Fall. -/
+/-- Beispiele zu jedem Fall und den Grenztagen. -/
 theorem beistand_beispiele :
-    beistand false .nein .nein (some .ja) = .gesetzlicherVertreter ∧ beistand true .nein .nein (some .ja) = .benannte ∧ beistand false .ja .nein (some .ja) = .benannte ∧ beistand false .nein .ja none = .bestellte ∧ beistand true .nein .nein (some .nein) = .bestellte ∧
-    beistand true .nein .nein (some .offen) = .offen ∧ beistand false .offen .nein none = .offen := by
+    let b := beistand ⟨2026, 12, 24⟩ .ja
+    b false .nein .nein (some .ja) = some .gesetzlicherVertreter ∧ b true .nein .nein (some .ja) = some .benannte ∧ b false .ja .nein (some .ja) = some .benannte ∧ b false .nein .ja none = some .bestellte ∧ b true .nein .nein (some .nein) = some .bestellte ∧
+    b true .nein .nein (some .offen) = some .offen ∧ b false .offen .nein none = some .offen ∧ beistand ⟨2022, 7, 20⟩ .ja true .nein .nein none = some .bestellte ∧ beistand ⟨2022, 7, 19⟩ .ja true .nein .nein none = some .keiner ∧ beistand ⟨2022, 7, 19⟩ .nein true .nein .nein none = some .bestellte ∧
+    beistand ⟨2022, 7, 19⟩ .offen true .nein .nein none = some .offen ∧ beistand ⟨2022, 7, 19⟩ .ja true .nein .nein (some .ja) = some .benannte ∧ beistand ⟨2019, 7, 23⟩ .ja true .nein .nein none = some .keiner ∧ beistand ⟨2019, 7, 22⟩ .nein true .nein .nein none = none := by
   decide
 
 /-! ## Aufnahme der Vernehmung (§ 182 Abs 2) -/
@@ -176,8 +186,8 @@ theorem aufnahme_widerspruch (verteidiger vertreter : Bool) : pflichtNachWortlau
 inductive Person where
   | gesetzlicherVertreter
   | vertrauensperson
-  /-- Eine andere Person, der Pflege und Erziehung zukommen. `bekannt`: Die Behörde weiß davon. -/
-  | pflegeperson (bekannt : Bool)
+  /-- Eine andere Person, der Pflege und Erziehung zukommen. `bekannt`: Die Behörde weiß davon; `vomGericht`: Das Pflegschaftsgericht hat sie ihr übertragen. -/
+  | pflegeperson (bekannt vomGericht : Bool)
   | erziehungsberechtigter
   | kinderUndJugendhilfe
   | jugendgerichtshilfe
@@ -185,27 +195,39 @@ inductive Person where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 182 Abs 1, 4 und 5: Darf die Person ohne Vollmacht zugunsten des Jugendlichen, auch gegen seinen Willen, Beweise beantragen, Einspruch und Rechtsmittel erheben, Wiedereinsetzung und Wiederaufnahme beantragen? Die Vertrauensperson, solange sie an die Stelle des gesetzlichen Vertreters tritt. -/
-def darfFuerJugendlichenHandeln : Person → Wertung
-  | .gesetzlicherVertreter | .vertrauensperson => .ja
-  | .pflegeperson bekannt => Wertung.ofBool bekannt
-  | .erziehungsberechtigter => .offen
-  | _ => .nein
+/-- § 182 Abs 5: Hat die Pflegeperson die Rechte des gesetzlichen Vertreters? Bis 17. April 2024 nur nach einer Übertragung durch das Pflegschaftsgericht. -/
+def pflegepersonBerechtigt (tag : Datum) (bekannt vomGericht : Bool) : Bool := bekannt && (vomGericht || seit .verteidiger2024 tag)
 
-/-- § 182 Abs 3 und 5: Darf die Person bei einer nicht öffentlichen Verhandlung dabei sein? `offen` für andere: Sie nennt Abs 3 nicht; für sie gilt § 127 (`Verhandlung`). -/
-def darfBeiwohnen : Person → Wertung
-  | .andere => .offen
-  | .pflegeperson false => .offen
-  | _ => .ja
+/-- § 182 Abs 1, 4 und 5: Darf die Person ohne Vollmacht zugunsten des Jugendlichen, auch gegen seinen Willen, Beweise beantragen, Einspruch und Rechtsmittel erheben, Wiedereinsetzung und Wiederaufnahme beantragen? Die Vertrauensperson, solange sie an die Stelle des gesetzlichen Vertreters tritt. `none`: vor dem 23. Juli 2019. -/
+def darfFuerJugendlichenHandeln (tag : Datum) (p : Person) : Option Wertung :=
+  if !seit .umsatzsteuerbetrug2019 tag then none
+  else some <| match p with
+    | .gesetzlicherVertreter | .vertrauensperson => .ja
+    | .pflegeperson bekannt vomGericht => Wertung.ofBool (pflegepersonBerechtigt tag bekannt vomGericht)
+    | .erziehungsberechtigter => .offen
+    | _ => .nein
+
+/-- § 182 Abs 3 und 5: Darf die Person bei einer nicht öffentlichen Verhandlung dabei sein? `offen` für andere: Sie nennt Abs 3 nicht; für sie gilt § 127 (`Verhandlung`). `none`: vor dem 23. Juli 2019. -/
+def darfBeiwohnen (tag : Datum) (p : Person) : Option Wertung :=
+  if !seit .umsatzsteuerbetrug2019 tag then none
+  else some <| match p with
+    | .andere => .offen
+    | .pflegeperson bekannt vomGericht => if pflegepersonBerechtigt tag bekannt vomGericht then .ja else .offen
+    | _ => .ja
 
 /-- § 182 Abs 4: Kommt das Rechtsmittel des Vertreters rechtzeitig? Es zählt die Frist des Jugendlichen. -/
-def vertreterRechtzeitig (p : Person) (fristDesJugendlichen eingebracht : Datum) : Wertung := Wertung.und (darfFuerJugendlichenHandeln p) (Wertung.ofBool (Datum.le eingebracht fristDesJugendlichen))
+def vertreterRechtzeitig (p : Person) (fristDesJugendlichen eingebracht : Datum) : Option Wertung := (darfFuerJugendlichenHandeln eingebracht p).map fun w => Wertung.und w (Wertung.ofBool (Datum.le eingebracht fristDesJugendlichen))
 
-/-- Beispiele zu jeder Person. -/
+/-- Beispiele zu jeder Person und den Grenztagen. -/
 theorem jugendvertretung_beispiele :
-    darfFuerJugendlichenHandeln .gesetzlicherVertreter = .ja ∧ darfFuerJugendlichenHandeln .vertrauensperson = .ja ∧ darfFuerJugendlichenHandeln (.pflegeperson true) = .ja ∧ darfFuerJugendlichenHandeln (.pflegeperson false) = .nein ∧ darfFuerJugendlichenHandeln .bewaehrungshelfer = .nein ∧ darfFuerJugendlichenHandeln .erziehungsberechtigter = .offen ∧
-    ([.gesetzlicherVertreter, .vertrauensperson, .pflegeperson true, .erziehungsberechtigter, .kinderUndJugendhilfe, .jugendgerichtshilfe, .bewaehrungshelfer] : List Person).map darfBeiwohnen = List.replicate 7 .ja ∧ darfBeiwohnen .andere = .offen ∧ darfBeiwohnen (.pflegeperson false) = .offen ∧
-    vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = .ja ∧ vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 31⟩ = .nein ∧ vertreterRechtzeitig .bewaehrungshelfer ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = .nein := by
+    let t : Datum := ⟨2026, 12, 24⟩
+    let d := darfFuerJugendlichenHandeln
+    let alt : Datum := ⟨2024, 4, 17⟩
+    d t .gesetzlicherVertreter = some .ja ∧ d t .vertrauensperson = some .ja ∧ d t (.pflegeperson true false) = some .ja ∧ d t (.pflegeperson false true) = some .nein ∧ d t .bewaehrungshelfer = some .nein ∧ d t .erziehungsberechtigter = some .offen ∧
+    d ⟨2024, 4, 18⟩ (.pflegeperson true false) = some .ja ∧ d alt (.pflegeperson true false) = some .nein ∧ d alt (.pflegeperson true true) = some .ja ∧ d ⟨2019, 7, 23⟩ .gesetzlicherVertreter = some .ja ∧ d ⟨2019, 7, 22⟩ .gesetzlicherVertreter = none ∧
+    ([.gesetzlicherVertreter, .vertrauensperson, .pflegeperson true false, .erziehungsberechtigter, .kinderUndJugendhilfe, .jugendgerichtshilfe, .bewaehrungshelfer] : List Person).map (darfBeiwohnen t) = List.replicate 7 (some .ja) ∧ darfBeiwohnen t .andere = some .offen ∧ darfBeiwohnen t (.pflegeperson false true) = some .offen ∧
+    darfBeiwohnen alt (.pflegeperson true false) = some .offen ∧ darfBeiwohnen alt (.pflegeperson true true) = some .ja ∧ darfBeiwohnen ⟨2019, 7, 23⟩ .vertrauensperson = some .ja ∧ darfBeiwohnen ⟨2019, 7, 22⟩ .vertrauensperson = none ∧
+    vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = some .ja ∧ vertreterRechtzeitig .gesetzlicherVertreter ⟨2026, 12, 30⟩ ⟨2026, 12, 31⟩ = some .nein ∧ vertreterRechtzeitig .bewaehrungshelfer ⟨2026, 12, 30⟩ ⟨2026, 12, 30⟩ = some .nein := by
   decide
 
 /-- Unterschriften unter einem Verzicht des Jugendlichen auf Rechtsmittel oder Einspruch. -/

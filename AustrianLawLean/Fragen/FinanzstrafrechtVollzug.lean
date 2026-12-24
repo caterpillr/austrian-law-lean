@@ -35,8 +35,8 @@ theorem frage_ersatzhaft_abwenden :
   decide +kernel
 
 /-- **Frage:** Ich habe gegen die Entscheidung des Bundesfinanzgerichts Revision an den Verwaltungsgerichtshof erhoben. Kann ich trotzdem zum Antritt der Ersatzfreiheitsstrafe geholt werden?
-    **Antwort:** Solange der Gerichtshof nicht entschieden hat, nein, außer es besteht Fluchtgefahr (§ 175 Abs 6 Finanzstrafgesetz). Wer in geordneten Verhältnissen lebt und einen festen Wohnsitz in Österreich hat, gilt nicht als fluchtgefährdet, solange er keine Flucht vorbereitet. Das schützt nur vor der Haft: Die Geldstrafe selbst kann weiter eingetrieben werden, außer der
-    Gerichtshof gibt Ihrer Revision auf Antrag aufschiebende Wirkung. Weisen Sie die Finanzstrafbehörde auf die Revision hin. -/
+    **Antwort:** Solange der Gerichtshof nicht entschieden hat, nein, außer es besteht Fluchtgefahr (§ 175 Abs 6 Finanzstrafgesetz). Wer in geordneten Verhältnissen lebt und einen festen Wohnsitz in Österreich hat, gilt nicht als fluchtgefährdet, solange er keine Flucht vorbereitet. Das schützt nur vor der Haft: Die Geldstrafe selbst kann weiter eingetrieben werden, außer Ihre
+    Revision bekommt auf Antrag aufschiebende Wirkung. Darüber entscheidet bis zur Vorlage der Revision das Bundesfinanzgericht, danach der Verwaltungsgerichtshof (§ 30 Verwaltungsgerichtshofgesetz). Weisen Sie die Finanzstrafbehörde auf die Revision hin. -/
 theorem frage_haft_trotz_revision :
     let l := { Strafvollzug.musterLage with hoechstgericht := true, heute := ⟨2026, 12, 29⟩ }
     let s := Strafvollzug.schritt
@@ -64,14 +64,14 @@ theorem frage_finanzstrafe_getilgt :
 
 /-- **Frage:** Kann ich um Gnade ansuchen, weil ich die Finanzstrafe nicht zahlen kann?
     **Antwort:** Ansuchen können Sie immer, und zwar beim Bundesministerium für Finanzen (§ 187 Finanzstrafgesetz). Geldnot allein genügt nach der Rechtsprechung aber nicht. Nennen und belegen Sie Umstände, die die Tat oder Ihre Lage milder erscheinen lassen. Selbst dann entscheidet das Ministerium nach Ermessen; ein Recht auf Nachsicht gibt es nicht. Hat das Bundesfinanzgericht oder der
-    Verwaltungsgerichtshof die Strafe verhängt, entscheidet der Bundespräsident; einbringen müssen Sie das Ansuchen trotzdem beim Ministerium. Bei Geldnot sind Raten oder gemeinnützige Leistungen statt der Ersatzfreiheitsstrafe oft der bessere Weg. -/
+    Verwaltungsgerichtshof die Strafe verhängt, entscheidet der Bundespräsident; einbringen müssen Sie das Ansuchen trotzdem beim Ministerium. Hat das Gericht nur Ihre Beschwerde gegen die Strafe der Finanzstrafbehörde abgewiesen, ist unklar, wer von beiden entscheidet. Unabhängig davon können Sie Raten beantragen oder statt der Ersatzfreiheitsstrafe gemeinnützig arbeiten. -/
 theorem frage_gnadenansuchen :
-    Tilgung.gnadenantwort true true .nein = .abzuweisen ∧ Tilgung.gnadenantwort true false .ja = .ermessen ∧ Tilgung.gnadentraeger ⟨2026, 12, 24⟩ .finanzstrafbehoerde = some .finanzministerium ∧ Tilgung.gnadentraeger ⟨2026, 12, 24⟩ .bundesfinanzgericht = some .bundespraesident := by
+    Tilgung.gnadenantwort true true .nein = .abzuweisen ∧ Tilgung.gnadenantwort true false .ja = .ermessen ∧ Tilgung.gnadentraeger ⟨2026, 12, 24⟩ .finanzstrafbehoerde = some .finanzministerium ∧ Tilgung.gnadentraeger ⟨2026, 12, 24⟩ .bundesfinanzgericht = some .bundespraesident ∧ Tilgung.gnadentraeger ⟨2026, 12, 24⟩ .behoerdeVomGerichtBestaetigt = some .offen := by
   decide
 
 /-- **Frage:** Ich war 2022 zehn Tage in Untersuchungshaft der Finanzstrafbehörde, am 10. März 2023 wurde das Verfahren eingestellt. Bekomme ich etwas dafür?
     **Antwort:** Grundsätzlich ja: Der Bund muss Ihnen den Schaden und eine angemessene Entschädigung für die Haft zahlen (§ 188 Finanzstrafgesetz). Einen festen Betrag je Tag nennt das Gesetz nicht. Nichts bekommen Sie, wenn Sie den Verdacht absichtlich herbeigeführt haben oder nur wegen Zurechnungsunfähigkeit nicht bestraft wurden, und für Hafttage, die auf eine andere Strafe angerechnet wurden; weniger oder nichts kann es werden, wenn Sie an der Haft mitschuldig sind oder voller Ersatz nach den Gründen der Haft
-    und der Einstellung unangemessen wäre. Es eilt: Der Anspruch verjährt mit Ablauf des 31. Dezember 2026. Vor der Klage müssen Sie den Bund schriftlich auffordern, zu Handen der Finanzprokuratur, und dieser hat sechs Monate Zeit für die Antwort. Ob die Aufforderung die Verjährung aufhält, sagt das Finanzstrafgesetz nicht. Gehen Sie deshalb noch vor Jahresende zu einem Rechtsanwalt;
+    und der Einstellung unangemessen wäre. Es eilt: Der Anspruch verjährt mit Ablauf des 31. Dezember 2026. Vor der Klage müssen Sie den Bund schriftlich auffordern, zu Handen der Finanzprokuratur, und dieser hat sechs Monate Zeit für die Antwort. Ob die Aufforderung die Verjährung aufhält, sagt das Finanzstrafgesetz nicht. Gehen Sie deshalb noch vor Jahresende zu einem Rechtsanwalt; er kann die Finanzprokuratur auch ersuchen, auf den Einwand der Verjährung zu verzichten, sie muss das aber nicht tun;
     wenn Sie ihn nicht zahlen können, ist Ihnen für das Aufforderungsverfahren nach den Regeln der Verfahrenshilfe einer beizugeben. Zuständig dafür und für die Klage ist das Landesgericht, in dessen Sprengel Sie in Haft genommen wurden. -/
 theorem frage_haft_entschaedigung :
     let t : Datum := ⟨2026, 12, 24⟩
@@ -83,12 +83,12 @@ theorem frage_haft_entschaedigung :
 
 /-- **Frage:** Meine Tochter ist 16 und wird von der Finanzstrafbehörde wegen Schmuggels als Beschuldigte vernommen. Darf ich dabei sein, und bekommt sie einen Verteidiger?
     **Antwort:** Ja, Sie dürfen sie als gesetzlicher Vertreter in jeder Lage des Verfahrens begleiten (§ 182 Finanzstrafgesetz). Einen Verteidiger muss ihr die Behörde vor der Vernehmung von sich aus und kostenlos beigeben, soweit das nach der Schwere des Falls nötig ist, besonders wenn die Eltern nicht erreichbar oder selbst beteiligt sind oder sich keinen leisten können
-    (§ 180). Verlangen Sie das ausdrücklich. Ist weder ein Verteidiger noch ein Elternteil dabei, muss die Vernehmung grundsätzlich mit Ton und Bild aufgenommen werden. Festnehmen oder in Untersuchungshaft nehmen darf die Finanzstrafbehörde Jugendliche nicht (§ 181). Einspruch und Beschwerde können Sie auch gegen den Willen Ihrer Tochter erheben, aber nur in ihrer Frist; verzichten kann sie
+    (§ 180). Verlangen Sie das ausdrücklich. Ist weder ein Verteidiger noch ein Elternteil dabei, muss die Vernehmung grundsätzlich mit Ton und Bild aufgenommen werden; nach den Erläuterungen zum Gesetz auch dann, wenn nur einer von beiden fehlt. Festnehmen oder in Untersuchungshaft nehmen darf die Finanzstrafbehörde Jugendliche nicht (§ 181). Einspruch und Beschwerde können Sie zu ihren Gunsten auch gegen ihren Willen erheben, aber nur in ihrer Frist; verzichten kann sie
     nicht ohne Ihre Unterschrift oder die des beigegebenen Verteidigers. -/
 theorem frage_jugendliche_vernehmung :
     let t : Datum := ⟨2026, 12, 24⟩
     let l := Jugendverfahren.musterLage
-    Jugendverfahren.darfFuerJugendlichenHandeln .gesetzlicherVertreter = .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with erforderlich := .ja } = some .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with vertreterAusserstande := .ja } = some .offen ∧ Jugendverfahren.dokumentation t false false .nein .nein .nein = some .aufnahme ∧
+    Jugendverfahren.darfFuerJugendlichenHandeln t .gesetzlicherVertreter = some .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with erforderlich := .ja } = some .ja ∧ Jugendverfahren.verteidigerVonAmtsWegen t { l with vertreterAusserstande := .ja } = some .offen ∧ Jugendverfahren.dokumentation t false false .nein .nein .nein = some .aufnahme ∧ Jugendverfahren.dokumentation t false true .nein .nein .nein = some .offen ∧
     Untersuchungshaft.freiheitsentzugMoeglich t { Untersuchungshaft.musterVerdacht with jugendlich := true } = false ∧ Jugendverfahren.verzichtMitunterfertigt ⟨false, false, true⟩ = false ∧ Jugendverfahren.verzichtMitunterfertigt ⟨true, false, false⟩ = true := by
   decide
 

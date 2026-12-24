@@ -25,8 +25,8 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 171 (0/0/0), § 1
 * **VwGH 2012/16/0083** (X01): Für Geldstrafen und Kosten gilt auch der Säumniszuschlag nach § 217 BAO. **VwGH 84/16/0113** (X04): ebenso Stundungszinsen.
 * **VwGH 93/16/0171** (X01): Für die Sicherung einer Geldstrafe genügen »Entscheidungen im Verdachtsbereich«.
 * **VwGH 92/16/0016** (X01): § 172 Abs 1 nennt den Werterlag nicht; er ist »wie eine verfallsbedrohte Ware zu behandeln«.
-* **VwGH 2002/13/0044** (X01), **VfGH B 714/97:** Stirbt der Bestrafte, wird auch seine Beschwerde beim Gerichtshof gegenstandslos, solange die Geldstrafe noch nicht bezahlt ist. **VfGH B 420/78:** »keine Bedenken gegen §§165 Abs3 und 173«.
-* **VwGH 2002/15/0014** (X02): Geldstrafen sind von der Restschuldbefreiung nach einem Konkurs ausgenommen.
+* **VwGH 2002/13/0044** (X01): Stirbt der Bestrafte, wird auch seine Beschwerde beim Gerichtshof gegenstandslos, wenn die Geldstrafe »noch nicht bezahlt ist«. **VfGH B 714/97:** ebenso, weil »kein Rechtsträger vorhanden« ist, der seine Rechte fortsetzt; auf die Zahlung stellt der VfGH nicht ab. **VfGH B 420/78:** »keine Bedenken gegen §§165 Abs3 und 173«.
+* **VwGH 2002/15/0014** (X02): Geldstrafen sind von der Restschuldbefreiung nach einem Konkurs ausgenommen (ergangen zu § 58 Z 2 der Konkursordnung in der Fassung der KO-Novelle 1993).
 
 **Materialien** (Auslegungshilfe): ErläutRV 1534 BlgNR XXVII. GP, Zu Z 26 und 29: Für die Einbringung von Geldstrafen, Wertersätzen, Zwangs- und Ordnungsstrafen und für die Haftung ‚kann‘ die Amtshilfe der Abgabenbehörden in Anspruch genommen werden.
 
