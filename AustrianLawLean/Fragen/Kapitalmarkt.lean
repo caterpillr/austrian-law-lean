@@ -17,19 +17,16 @@ namespace AustrianLawLean.Fragen.Kapitalmarkt
 
 set_option maxRecDepth 8192 in
 open AustrianLawLean.KMG.Prospektpflicht in
-/-- **Frage:** Ich will Aktien meiner AG im Gesamtwert von genau 2 000 000 Euro öffentlich anbieten (andere befreite Angebote gab es in den letzten zwölf Monaten nicht, die Emission insgesamt bleibt unter zwölf Millionen Euro). Brauche ich nach dem KMG 2019 einen Prospekt?
-    **Antwort:** Nach dem Wortlaut ja, einen vereinfachten Prospekt nach Anlage D (§ 12 Abs 3 KMG 2019): Die Befreiung des § 12 Abs 2 gilt nur für weniger als zwei Millionen Euro, bei genau zwei Millionen Euro greift sie nicht. Bei 1 999 999,99 Euro wäre das Angebot befreit. Ab zwölf Millionen Euro in zwölf Monaten ist die Verordnung (EU) 2017/1129 maßgebend; das ist nicht modelliert. Ob die Befreiungen des Art 1 Abs 4 der Verordnung auch die Pflicht zum vereinfachten Prospekt beseitigen, ist offen (Issue #144). Das spielt nur eine Rolle, wenn das Angebot eine solche Befreiung haben kann: Richtet es sich an 200 nicht qualifizierte Personen je Staat (wie hier angenommen), nicht nur an qualifizierte Anleger, hat es weder Mindestbetrag noch Mindeststückelung von 100 000 Euro, ist auch keiner der übrigen Tatbestände des Abs 4 erfüllt und deckt auch keine Kombination nach Abs 6 das Angebot, gibt `prospektpflichtWertpapierMitVO` `prospektAnlageD` aus, die Pflicht nach dem Wortlaut. Sind die übrigen Tatbestände nicht geprüft, oder sind es nur 149 Personen je Staat, lautet das Ergebnis `anlageDVorbehaltlichVO`, also weder „Pflicht“ noch „keine Pflicht“. -/
+/-- **Frage:** Ich will Aktien meiner AG für genau 2 000 000 Euro öffentlich anbieten, und zwar in Österreich an 200 Privatleute, die keine Profi-Anleger sind. Niemand muss 100 000 Euro oder mehr anlegen, auch eine Aktie kostet weniger, keine andere Ausnahme greift, in den letzten zwölf Monaten habe ich nichts ohne Prospekt angeboten, und alle Angebote dieser zwölf Monate bleiben unter zwölf Millionen Euro. Brauche ich einen Prospekt?
+    **Antwort:** Ja, einen vereinfachten Prospekt. Ohne Prospekt geht es nur unter zwei Millionen Euro, und genau zwei Millionen sind nicht darunter. Schon bei einem Cent weniger brauchen Sie keinen. -/
 theorem frage_prospekt_zwei_millionen :
-    prospektpflicht ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .prospektAnlageD ∧
     prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ .offen .nein = .prospektAnlageD ∧
-    prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .anlageDVorbehaltlichVO ∧
-    prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 149⟩ = .anlageDVorbehaltlichVO ∧
-    prospektpflicht ⟨.wertpapier, 199999999, 0, 0, 199999999, false, 0, 0, false, 200⟩ = .befreit .unterZweiMillionen := by
+    prospektpflichtWertpapierMitVO ⟨.wertpapier, 199999999, 0, 0, 199999999, false, 0, 0, false, 200⟩ .offen .nein = .befreit .unterZweiMillionen := by
   decide
 
 open AustrianLawLean.KMG.ProspektVO in
 /-- **Frage:** Meine AG will ihren Beschäftigten am 24. Dezember 2026 Aktien anbieten und gibt ihnen ein Dokument über Anzahl und Art der Aktien sowie Gründe und Einzelheiten des Angebots. Ist dieses Angebot von der Prospektpflicht der Verordnung (EU) 2017/1129 ausgenommen?
-    **Antwort:** Ja: Art 1 Abs 4 lit. i nimmt Angebote an derzeitige oder ehemalige Führungskräfte oder Beschäftigte durch den Arbeitgeber oder ein verbundenes Unternehmen aus, wenn ein solches Dokument zur Verfügung gestellt wird. Das sagt nur etwas über die Verordnung: Ob damit auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 entfällt, ist offen (Issue #144). -/
+    **Antwort:** Ja: Art 1 Abs 4 lit. i nimmt Angebote an derzeitige oder ehemalige Führungskräfte oder Beschäftigte durch den Arbeitgeber oder ein verbundenes Unternehmen aus, wenn ein solches Dokument zur Verfügung gestellt wird. Das sagt nur etwas über die Verordnung: Ob damit auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 entfällt, ist offen. -/
 theorem frage_mitarbeiteraktien :
     litI true true = .ja ∧ ({ i := litI true true } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja ∧ litI true false = .nein := by
   decide
@@ -37,7 +34,7 @@ theorem frage_mitarbeiteraktien :
 set_option maxRecDepth 8192 in
 open AustrianLawLean.KMG.Prospektpflicht in
 /-- **Frage:** Meine AG bietet Aktien für acht Millionen Euro mit einer Mindeststückelung von 100 000 Euro an (keine anderen Angebote). Steht fest, dass ich nach § 12 Abs 3 KMG 2019 einen vereinfachten Prospekt erstellen muss?
-    **Antwort:** Nein, es ist offen: Die Verordnung nimmt ein solches Angebot von ihrer eigenen Prospektpflicht aus (Art 1 Abs 4 lit. c). Ob das auch die Pflicht zum vereinfachten Prospekt nach dem KMG beseitigt, ist nicht entschieden (Issue #144); der Wortlaut des § 12 Abs 3 sieht keine solche Ausnahme vor. -/
+    **Antwort:** Nein, es ist offen: Die Verordnung nimmt ein solches Angebot von ihrer eigenen Prospektpflicht aus (Art 1 Abs 4 lit. c). Ob das auch die Pflicht zum vereinfachten Prospekt nach dem KMG beseitigt, ist nicht entschieden; der Wortlaut des § 12 Abs 3 sieht keine solche Ausnahme vor. -/
 theorem frage_mindeststueckelung :
     befreiungNachVOTatfrage ⟨.wertpapier, 800000000, 0, 0, 800000000, false, 0, 10000000, false, 300⟩ = .ja ∧
     prospektpflichtWertpapierMitVO ⟨.wertpapier, 800000000, 0, 0, 800000000, false, 0, 10000000, false, 300⟩ = .anlageDVorbehaltlichVO := by

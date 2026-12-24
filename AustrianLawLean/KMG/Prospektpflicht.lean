@@ -43,9 +43,12 @@ Die Verordnung gilt nach ihrem Art 49 Abs 2 (mit Ausnahmen, die Art 1 Abs 4 nich
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "KMG 2019 §3"` (0 Treffer), `"KMG §3"` und `"KMG §2"` beim OGH (`Justiz`, je ein Rechtssatz, gelesen). Die Rechtssätze stehen zum KMG in der damaligen Fassung (KMG 1991) und
-gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der §§ 3, 5 und 12 KMG 2019 gibt es keinen Rechtssatz.
+gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der §§ 3, 5 und 12 KMG 2019 ist bei diesen Abfragen kein Rechtssatz bekannt geworden.
 * **OGH RS0125643 (2 Ob 32/09h, ECLI:AT:OGH0002:2009:RS0125643), zu KMG § 1 Abs 1 Z 1 und § 3:** »Von einem öffentlichen Angebot im Sinne des KMG ist grundsätzlich dann auszugehen, wenn es - direkt oder indirekt - an die Allgemeinheit erfolgte« und »Liegt dagegen ein Ausnahmefall nach § 3 KMG vor […], ist von einem öffentlichen Angebot nicht auszugehen.« (Das Modell prüft das öffentliche Angebot nicht, siehe Nicht modelliert.)
 * **OGH RS0125644, zu KMG § 2:** »Adressat der Regelungen über die Zulässigkeit des öffentlichen Angebots ist grundsätzlich der Emittent.«
+* **BVwG 25. 6. 2015, W204 2010318-1, zu § 3 Abs 1 Z 14 KMG 1991** (die Grenze von 150 Personen; Volltext gelesen, gleichlautend W204 2010321-1; nur **Analogie**): Bei einem Angebot auf einer für jedermann zugänglichen Website half weder ein Hinweis auf wenige Adressaten noch eine Zugriffsstatistik.
+  BVwG ECLI:AT:BVWG:2015:W204.2010318.1.00: »Folglich ist irrelevant, wie viele Personen tatsächlich zugegriffen haben, und ist die Bewertung vielmehr anhand jenes unbeschränkten Personenkreises zu tätigen, der auf die Webseite Zugriff hatte.«
+  Gezählt wird also der Kreis, an den sich das Angebot richtet, nicht wer zugreift. Die Revision ist nach dem Spruch nicht zulässig; eine Volltextsuche beim VwGH nach beiden Geschäftszahlen am 24. 12. 2026 ergab keinen Treffer.
 
 ## Befunde
 
@@ -56,16 +59,16 @@ gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der
   zählen mit (`z3_zaehlt_letzte_zwoelf_monate`). Die Fünf-Millionen-Grenze über sieben Jahre (§ 3 Abs 3) schaltet nur die Ausnahme der Z 3 ab, nicht die der Z 2, 4 und 5 (`z3_sieben_jahre`, `sieben_jahre_nur_z3`).
 * **Die Grenzen sind je Ziffer monoton (`z3_mono`, `z5_mono`):** Weniger Gesamtgegenwert oder weniger Angesprochene machen die Ausnahme nie unanwendbar.
 * **Bei Wertpapieren regelt das KMG nur die untere Hälfte (`wertpapier_unter_zwei_millionen`):** Unter zwei Millionen Euro gilt keine Prospektpflicht, unter zwölf Millionen ist nach dem Wortlaut des § 12 Abs 3 ein vereinfachter Prospekt zu erstellen (`prospektAnlageD`; **ohne** Prüfung der Befreiungen der Verordnung, siehe Nicht modelliert und
-  den nächsten Punkt), darüber gilt die Verordnung (EU) 2017/1129, die das Modell nicht abbildet (`prospektVO`, ehrlicher Ergebnistyp). Ausgewiesen: `wertpapier_zwoelf_millionen_pruefung_der_verordnung` entfaltet die Definition.
-* **Tatfrage und Rechtsfrage sind getrennt (`prospektpflichtWertpapierMitVO`, Issues #144 und #780):** Die Tatfrage „liegt eine Befreiung nach Art 1 Abs 4 der Verordnung vor“ wird aus den Feldern von `Angebot`
-  abgeleitet (`befreiungNachVOTatfrage`): `ja`, wenn das Angebot nur an qualifizierte Anleger geht (lit. a), an weniger als 150 nicht qualifizierte Personen je Staat (lit. b) oder eine Mindeststückelung (lit. c) oder einen
-  Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat; sonst das, was der Aufrufer über die übrigen Tatbestände des Art 1 Abs 4 sagt (`weitere`, Voreinstellung `offen`; `KMG.ProspektVO` rechnet sie aus den Tatsachen). `nein` gibt es also nur,
-  wenn die übrigen Tatbestände ausdrücklich verneint sind (`tatfrage_nein_gdw`). Die Rechtsfrage, ob eine solche Befreiung die Pflicht des § 12 Abs 3 beseitigt, ist `beseitigtPflicht` (Voreinstellung `offen`). Ergebnis nach Kleene-„und“ beider: `ja` gibt `befreitNachVO` (Lesart, keine Pflicht), `nein` gibt
-  `prospektAnlageD`, `offen` gibt `anlageDVorbehaltlichVO`, nie „ist zu erstellen“ (`mitVO_offen_nie_pflicht`, solange eine Befreiung in Betracht kommt). **Ein feststehender Mangel schlägt Offen:** Steht keine Befreiung fest
-  (Tatfrage `nein`, dazu müssen auch die übrigen Tatbestände verneint sein) oder verneint der Aufrufer die Rechtsfrage, ist das Ergebnis `prospektAnlageD`, auch wenn der andere Teil offen ist (`vo_nein_schlaegt_offen`, `mitVO_kein_tatbestand_schlaegt_offen`). Verfeinern von `offen` zu `ja` oder `nein` ändert ein
+  den nächsten Punkt), darüber gilt die Verordnung (EU) 2017/1129, deren Prospekt das Modell nicht abbildet (`prospektVO`, ehrlicher Ergebnistyp). Ausgewiesen: `wertpapier_zwoelf_millionen_pruefung_der_verordnung` entfaltet die Definition.
+* **Tatfrage und Rechtsfrage sind getrennt (`prospektpflichtWertpapierMitVO`, Issues #144 und #780):** Die Tatfrage ‚liegt eine Befreiung nach Art 1 Abs 4 der Verordnung vor‘ wird aus den Feldern von `Angebot`
+  abgeleitet (`befreiungNachVOTatfrage`): ja, wenn das Angebot nur an qualifizierte Anleger geht (lit. a), an weniger als 150 nicht qualifizierte Personen je Staat (lit. b) oder eine Mindeststückelung (lit. c) oder einen
+  Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat; sonst das, was der Aufrufer über die übrigen Tatbestände des Art 1 Abs 4 sagt (Voreinstellung offen; `KMG.ProspektVO` rechnet sie aus den Tatsachen). Nein gibt es also nur,
+  wenn die übrigen Tatbestände ausdrücklich verneint sind (`tatfrage_nein_gdw`). Die Rechtsfrage, ob eine solche Befreiung die Pflicht des § 12 Abs 3 beseitigt, ist eine zweite Eingabe (Voreinstellung offen). Ergebnis nach Kleene-‚und‘ beider: ja gibt `befreitNachVO` (Lesart, keine Pflicht), nein gibt
+  `prospektAnlageD`, offen gibt `anlageDVorbehaltlichVO`, nie ‚ist zu erstellen‘ (`mitVO_offen_nie_pflicht`, solange eine Befreiung in Betracht kommt). **Ein feststehender Mangel schlägt Offen:** Steht keine Befreiung fest
+  (Tatfrage nein, dazu müssen auch die übrigen Tatbestände verneint sein) oder verneint der Aufrufer die Rechtsfrage, ist das Ergebnis `prospektAnlageD`, auch wenn der andere Teil offen ist (`vo_nein_schlaegt_offen`, `mitVO_kein_tatbestand_schlaegt_offen`). Verfeinern von offen zu ja oder nein ändert ein
   bestimmtes Ergebnis nie (`vo_bestimmt_bleibt`, `mitVO_bestimmt_bleibt`). Alle anderen Ausgänge bleiben gleich (`mitVO_sonst_wie_bisher`); `prospektpflicht` und `prospektpflichtWertpapier` sind unverändert.
-  **Verhaltensänderung (Issues #794 und #795):** Ein Angebot nur mit Mindestbetrag oder Mindeststückelung hat jetzt die Tatfrage `ja` (bisher `offen`); mit bejahter Rechtsfrage ist das Ergebnis dort `befreitNachVO` (bisher `anlageDVorbehaltlichVO`). Ohne Tatbestand der lit. a bis d ist die Tatfrage jetzt `offen` (bisher `nein`), und bei
-  offener oder bejahter Rechtsfrage ist das Ergebnis `anlageDVorbehaltlichVO` (bisher `prospektAnlageD`); `prospektAnlageD` wie bisher braucht `weitere := .nein` (oder `beseitigtPflicht := .nein`).
+  **Verhaltensänderung (Issues #794 und #795):** Ein Angebot nur mit Mindestbetrag oder Mindeststückelung hat jetzt die Tatfrage ja (bisher offen); mit bejahter Rechtsfrage ist das Ergebnis dort `befreitNachVO` (bisher `anlageDVorbehaltlichVO`). Ohne Tatbestand der lit. a bis d ist die Tatfrage jetzt offen (bisher nein), und bei
+  offener oder bejahter Rechtsfrage ist das Ergebnis `anlageDVorbehaltlichVO` (bisher `prospektAnlageD`); `prospektAnlageD` wie bisher braucht verneinte übrige Tatbestände (oder eine verneinte Rechtsfrage).
 * **Ausgewiesen:** `befreit_gdw_befreiung` entfaltet `prospektpflicht` für Veranlagungen; die `example`-Sätze sind Rechenbeispiele.
 
 **Annahmen:** Alle Geldbeträge in Cent (1 Euro gleich 100). „Gesamtgegenwert im EWR“ ist eine Angabe des Aufrufers; das Modell rechnet nicht in Euro um. Wann eine geplante Emission dazu führen kann, dass fünf Millionen Euro
@@ -82,10 +85,10 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
   Die Fundstellen entscheiden das nicht. (1) Wortlaut der Verordnung: Art. 1 Abs. 4 der Verordnung (EU) 2017/1129 sagt: „Die Pflicht zur Veröffentlichung eines Prospekts gemäß Artikel 3 Absatz 1 findet keine Anwendung“ auf die genannten Angebote; die Pflicht des § 12 Abs 3 steht
   im nationalen Gesetz (geprüft über EUR-Lex/CELLAR, CELEX `32017R1129` und `32024R2809`: Art. 1 Z 1 lit. b der Verordnung (EU) 2024/2809 fügt in Art. 1 Abs. 4 die Buchstaben da und db ein, lässt den Einleitungssatz von Abs. 4 jedoch unverändert). (2) Vorgängerrecht: Im KMG (alt, Fassung vom 1. 7. 2019, `NOR40204657`, `NOR40204658`)
   gilt § 3 Abs 1 „Die Prospektpflicht gemäß § 2 gilt nicht für“ unter anderem Z 9 (Mindestbetrag 100 000 Euro), Z 11 (qualifizierte Anleger) und Z 14 (weniger als 150 Personen je EWR-Vertragsstaat), und der vereinfachte Prospekt in § 7 Abs 8a
-  stand „Abweichend von Abs. 8“, also als Erleichterung innerhalb der Prospektpflicht. Die Materialien zum KMG 2019 (Bericht und Antrag des Finanzausschusses mit den Erläuterungen, 644 der Beilagen XXVI. GP) sagen zu § 12: „Die Abs. 2 und 3 übertragen für Wertpapiere § 3 Abs. 1 Z 10 und § 7 Abs. 8a KMG alt.“
+  stand „Abweichend von Abs. 8“, also als Erleichterung innerhalb der Prospektpflicht. Die Materialien zum KMG 2019 (Bericht und Antrag des Finanzausschusses mit den Erläuterungen, 644 der Beilagen XXVI. GP) sagen zu § 12: ‚Die Abs. 2 und 3 übertragen für Wertpapiere § 3 Abs. 1 Z 10 und § 7 Abs. 8a KMG alt.‘
   Das spricht dafür, dass Abs 3 wie die Altregelung nur ein Angebot erfasst, das überhaupt prospektpflichtig ist, ist aber nur Materialien- und Entstehungsbefund (Auslegungshinweis), keine bindende Entscheidung. (3) Die Materialien der Novelle zur Anhebung auf zwölf Millionen Euro (404 der Beilagen XXVIII. GP) behandeln
-  die Frage nicht; sie nennen Art. 1 Abs. 4 nur zu § 13 Abs. 4. Rechtsprechung dazu gibt es im RIS nicht (OGH, Abfragen „KMG 2019 §12“ und „KMG §7“: 0 Treffer). `prospektAnlageD` rechnet sie bei Wertpapieren zwischen zwei und zwölf Millionen Euro nicht ein
-  (nur die Ausnahme des § 12 Abs 2 unter zwei Millionen Euro); das Ergebnis heißt daher nur „nach dem Wortlaut des § 12 Abs 3“, nicht „endgültig zu erstellen“. Die offene Rechtsfrage steht in
+  die Frage nicht; sie nennen Art. 1 Abs. 4 nur zu § 13 Abs. 4. Rechtsprechung dazu gibt es im RIS nicht (OGH, Abfragen ‚KMG 2019 §12‘ und ‚KMG §7‘: 0 Treffer). `prospektAnlageD` rechnet sie bei Wertpapieren zwischen zwei und zwölf Millionen Euro nicht ein
+  (nur die Ausnahme des § 12 Abs 2 unter zwei Millionen Euro); das Ergebnis heißt daher nur ‚nach dem Wortlaut des § 12 Abs 3‘, nicht ‚endgültig zu erstellen‘. Die offene Rechtsfrage steht in
   `prospektpflichtWertpapierMitVO` als Wertung `beseitigtPflicht` (Voreinstellung `offen`, eigener Ausgang `anlageDVorbehaltlichVO`); die Tatfrage leitet `befreiungNachVOTatfrage` aus `Angebot` und `weitere` ab. Ebenso ist der freiwillige Prospekt nach der Verordnung statt des vereinfachten (§ 12 Abs 2 und 3 jeweils zweiter Satz) nicht abgebildet.
 * Inhalt und Sprache des Prospekts (§ 5 Abs 1, 2, 4, 5), Werbung (§ 4), Verbraucherrücktritt und Haftung (siehe `KMG.Prospektverfahren`).
 
@@ -124,7 +127,7 @@ structure Angebot where
   mindeststueckelungCent : Nat
   /-- Das Angebot richtet sich ausschließlich an qualifizierte Anleger (§ 3 Abs 1 Z 4). -/
   nurQualifizierte : Bool
-  /-- Höchste Zahl der angesprochenen Personen, die keine qualifizierten Anleger sind, in einem EWR-Vertragsstaat (§ 3 Abs 1 Z 5). -/
+  /-- Höchste Zahl der angesprochenen Personen, die keine qualifizierten Anleger sind, in einem EWR-Vertragsstaat (§ 3 Abs 1 Z 5). Angesprochen ist der Kreis, an den sich das Angebot richtet, nicht wer zugreift (zum Vorgängerrecht BVwG W204 2010318-1, siehe Kopf). -/
   nichtQualifizierteJeStaat : Nat
   deriving DecidableEq, Repr
 
@@ -167,7 +170,7 @@ inductive Prospektpflicht where
       `prospektpflichtWertpapierMitVO`. Nicht als endgültige Pflicht lesen. -/
   | prospektAnlageD
   /-- Wie `prospektAnlageD`, aber ausdrücklich vorbehaltlich einer Befreiung nach der Verordnung: Ob die Pflicht des § 12 Abs 3 besteht, ist offen (nur von `prospektpflichtWertpapierMitVO` erzeugt, wenn
-      eine Befreiung nach der Verordnung in Betracht kommt und `beseitigtPflicht` offen ist, oder wenn die Tatfrage offen und die Rechtsfrage nicht verneint ist). Weder „Pflicht“ noch „keine Pflicht“. -/
+      eine Befreiung nach der Verordnung in Betracht kommt und `beseitigtPflicht` offen ist, oder wenn die Tatfrage offen und die Rechtsfrage nicht verneint ist). Weder ‚Pflicht‘ noch ‚keine Pflicht‘. -/
   | anlageDVorbehaltlichVO
   /-- Lesart des Aufrufers (Tatfrage und `beseitigtPflicht` beide `.ja`): Das Angebot ist nach der Verordnung befreit, und diese Befreiung beseitigt auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3. Eine Entscheidung
       dazu gibt es nicht (Issue #144). Das ist nicht `befreit`, denn § 12 Abs 2 und § 3 Abs 1 sind es nicht. -/
@@ -218,7 +221,7 @@ def befreiungNachVOTatfrage (a : Angebot) (weitere : Grundlagen.Wertung.Wertung 
 
 /-- Prospektpflicht bei Wertpapieren mit beiden Fragen als Wertungen: der **Tatfrage** `tatfrage` (liegt eine Befreiung nach der Verordnung vor, siehe `befreiungNachVOTatfrage`) und der **Rechtsfrage** `rechtsfrage`
     (beseitigt eine solche Befreiung die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3? Der Wortlaut des Abs 3 kennt die Ausnahme nicht; im Vorgängerrecht stand der vereinfachte Prospekt innerhalb der Prospektpflicht, § 7 Abs 8a KMG alt
-    „Abweichend von Abs. 8“, was eher für „ja“ spricht, aber nur als Entstehungsbefund ist, keine Entscheidung; Issue #144). Die Pflicht entfällt nur, wenn beides `ja` ist (Kleene-„und“): `ja` gibt `befreitNachVO`, `nein` gibt `prospektAnlageD`,
+    „Abweichend von Abs. 8“, was eher für ‚ja‘ spricht, aber nur als Entstehungsbefund ist, keine Entscheidung; Issue #144). Die Pflicht entfällt nur, wenn beides `ja` ist (Kleene-‚und‘): `ja` gibt `befreitNachVO`, `nein` gibt `prospektAnlageD`,
     `offen` gibt `anlageDVorbehaltlichVO`. Nur der Ausgang `prospektAnlageD` von `prospektpflichtWertpapier` wird so aufgespalten, alle anderen (befreit unter zwei Millionen Euro, Verordnung ab zwölf Millionen Euro) bleiben gleich.
     Ein `nein` auf einer Seite schlägt ein `offen` auf der anderen (`vo_nein_schlaegt_offen`). -/
 def prospektpflichtWertpapierVO (a : Angebot) (tatfrage rechtsfrage : Grundlagen.Wertung.Wertung) : Prospektpflicht :=
@@ -247,7 +250,7 @@ def geldmarktinstrumentFrei (laufzeitMonate : Nat) : Bool := decide (laufzeitMon
 
 /-! ## Sätze -/
 
-/-- Eine Veranlagung ist genau dann „befreit“, wenn eine der Befreiungen zutrifft; ausgewiesen: entfaltet `prospektpflichtVeranlagung`. -/
+/-- Eine Veranlagung ist genau dann ‚befreit‘, wenn eine der Befreiungen zutrifft; ausgewiesen: entfaltet `prospektpflichtVeranlagung`. -/
 theorem befreit_gdw_befreiung (a : Angebot) :
     (∃ g, prospektpflichtVeranlagung a = .befreit g) ↔ befreiungenVeranlagung a ≠ [] := by
   unfold prospektpflichtVeranlagung
@@ -361,7 +364,7 @@ theorem mitVO_kein_tatbestand_schlaegt_offen (a : Angebot) (w x : Grundlagen.Wer
     prospektpflichtWertpapierMitVO a w x = prospektpflichtWertpapier a :=
   vo_nein_schlaegt_offen a _ _ (Or.inl h)
 
-/-- **Offen ist nie „Pflicht“:** Kommt eine Befreiung nach der Verordnung in Betracht (Tatfrage nicht `nein`) und ist die Rechtsfrage offen, ist das Ergebnis weder `prospektAnlageD` („ist zu erstellen“) noch `befreitNachVO`. -/
+/-- **Offen ist nie ‚Pflicht‘:** Kommt eine Befreiung nach der Verordnung in Betracht (Tatfrage nicht `nein`) und ist die Rechtsfrage offen, ist das Ergebnis weder `prospektAnlageD` (‚ist zu erstellen‘) noch `befreitNachVO`. -/
 theorem mitVO_offen_nie_pflicht (a : Angebot) (x : Grundlagen.Wertung.Wertung) (h : befreiungNachVOTatfrage a x ≠ .nein) :
     prospektpflichtWertpapierMitVO a .offen x ≠ .prospektAnlageD ∧ prospektpflichtWertpapierMitVO a .offen x ≠ .befreitNachVO := by
   obtain ⟨h1, h2⟩ := wertpapier_nie_vorbehalt a

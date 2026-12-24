@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Text: Verordnung (EU) 2017/1129, konsolidierte Fassung vom 5. 6. 2026 (CELEX `02017R1129-20260605`), über CELLAR gelesen am 24. 12. 2026; Quelle: EUR-Lex, Amt für Veröffentlichungen der Europäischen Union. Der Wortlaut des Art 1 Abs 4 ist in
 den konsolidierten Fassungen vom 4. 12. 2024, 5. 3. 2026 und 5. 6. 2026 derselbe (bis auf Satzzeichen). Die konsolidierte Fassung dient nach ihrem eigenen Vorspann nur der Information; verbindlich ist das Amtsblatt (Änderung zuletzt
-durch die Verordnung (EU) 2024/2809, ABl L, 14. 11. 2024, in Art 1 wirksam ab ihrem Inkrafttreten am 4. 12. 2024, Art 4 jener Verordnung).
+durch die Verordnung (EU) 2024/2809, ABl L, 14. 11. 2024; ihr Art 1 Nr 1, die Änderung des Art 1, gilt ab dem Inkrafttreten am 4. 12. 2024, Art 4 jener Verordnung).
 
 ## Geltungsbeginn
 
@@ -26,16 +26,16 @@ Einleitung: „Die Pflicht zur Veröffentlichung eines Prospekts gemäß Artikel
   zugelassen waren“, sofern (i) „die öffentlich angebotenen Wertpapiere werden nicht im Zusammenhang mit einer Übernahme im Wege eines Tauschangebots, einer Verschmelzung oder einer Spaltung begeben“, (ii) wie oben und (iii) wie oben.
 * **Unterabsatz zum Dokument:** „Das unter Unterabsatz 1 Buchstabe da Ziffer iii und Buchstabe db Ziffer iii genannte Dokument darf in gedruckter Version nicht mehr als elf DIN-A4-Seiten umfassen“; es „muss in einer Weise präsentiert und aufgemacht sein, die leicht lesbar ist“ und in einer dort genannten Sprache abgefasst sein.
 * **lit. e:** „Aktien, die im Austausch für bereits ausgegebene Aktien derselben Gattung ausgegeben werden, sofern mit der Emission dieser neuen Aktien keine Kapitalerhöhung des Emittenten verbunden ist“.
-* **lit. f:** „Wertpapiere, die anlässlich einer Übernahme im Wege eines Tauschangebots angeboten werden, sofern ein Dokument gemäß den Bestimmungen des Artikels 21 Absatz 2 der Öffentlichkeit zur Verfügung gestellt wurde“.
-* **lit. g:** „Wertpapiere, die anlässlich einer Verschmelzung oder Spaltung angeboten oder zugeteilt werden bzw. zugeteilt werden sollen“, mit demselben Vorbehalt.
+* **lit. f:** „Wertpapiere, die anlässlich einer Übernahme im Wege eines Tauschangebots angeboten werden, sofern ein Dokument gemäß den Bestimmungen des Artikels 21 Absatz 2 der Öffentlichkeit zur Verfügung gestellt wurde, das Informationen zu der Transaktion und ihren Auswirkungen auf den Emittenten enthält“.
+* **lit. g:** „Wertpapiere, die anlässlich einer Verschmelzung oder Spaltung angeboten oder zugeteilt werden bzw. zugeteilt werden sollen“, mit demselben Vorbehalt (ein Dokument mit Informationen zu der Transaktion und ihren Auswirkungen auf den Emittenten).
 * **Abs 6a:** „Die in Absatz 4 Buchstabe f und Absatz 5 Buchstabe e genannten Ausnahmen gelten nur für Dividendenwerte“, und nur wenn a) die angebotenen Dividendenwerte schon vor der Übernahme mit den zugelassenen Dividendenwerten des Emittenten
   fungibel sind und die Übernahme nicht als umgekehrter Unternehmenserwerb (IFRS 3 Paragraph B19) gilt, oder b) die Aufsichtsstelle das Dokument vorher gebilligt hat.
 * **Abs 6b:** lit. g gilt nur für Dividendenwerte, „bezüglich derer die Transaktion nicht als umgekehrter Unternehmenserwerb“ gilt, und nur wenn a) die Dividendenwerte der übernehmenden Einrichtung oder b) die der gespaltenen Einrichtungen schon
   vor der Transaktion an einem geregelten Markt zugelassen waren.
-* **lit. h:** „an die vorhandenen Aktieninhaber ausgeschüttete Dividenden in Form von Aktien derselben Gattung wie die Aktien, für die solche Dividenden ausgeschüttet werden, sofern ein Dokument zur Verfügung gestellt wird“ (Anzahl und Art der
-  Aktien, Gründe und Einzelheiten).
+* **lit. h:** „an die vorhandenen Aktieninhaber ausgeschüttete Dividenden in Form von Aktien derselben Gattung wie die Aktien, für die solche Dividenden ausgeschüttet werden, sofern ein Dokument zur Verfügung gestellt wird, das Informationen über Anzahl und Art der Aktien enthält und in dem die Gründe und Einzelheiten des Angebots
+  dargelegt werden“.
 * **lit. i:** „Wertpapiere, die derzeitigen oder ehemaligen Führungskräften oder Beschäftigten von ihrem Arbeitgeber oder von einem verbundenen Unternehmen angeboten oder zugeteilt werden bzw. zugeteilt werden sollen“, sofern ein Dokument
-  zur Verfügung gestellt wird.
+  „zur Verfügung gestellt wird, das Informationen über Anzahl und Art der Wertpapiere enthält und in dem die Gründe und Einzelheiten des Angebots oder der Zuteilung dargelegt werden“.
 * **lit. j:** „Nichtdividendenwerte, die von einem Kreditinstitut dauernd oder wiederholt begeben werden, wobei der aggregierte Gesamtgegenwert der angebotenen Wertpapiere in der Union weniger als 150 000 000 EUR pro Kreditinstitut über einen
   Zeitraum von 12 Monaten beträgt“, sofern diese Wertpapiere „nicht nachrangig, konvertibel oder austauschbar sind“ und „nicht zur Zeichnung oder zum Erwerb anderer Arten von Wertpapieren berechtigen und nicht an ein Derivat gebunden sind“.
 * **lit. k:** „ein von einem im Rahmen der Verordnung (EU) 2020/1503 des Europäischen Parlaments und des Rates“ zugelassenen Schwarmfinanzierungsdienstleister unterbreitetes Angebot, „sofern es nicht den in Artikel 1 Absatz 2 Buchstabe c jener
@@ -49,32 +49,36 @@ Norm ‚KMG 2019 §12‘ (Justiz, VwGH): kein Treffer. Rechtsprechung des EuGH i
 
 **EFTA-Gerichtshof, 18. 6. 2021, E-10/20 (ADCADA), zu lit. b** (Tenor Nr. 3, ABl C 417 vom 14. 10. 2021, S. 23, CELEX `E2020J0010`, über CELLAR gelesen am 24. 12. 2026; ein Urteil zum EWR-Recht, kein österreichisches Gericht und nicht der EuGH): »muss sich das Wertpapierangebot tatsächlich an weniger als 150
 natürliche oder juristische Personen pro EWR-Staat richten, bei denen es sich nicht um qualifizierte Anleger handelt.« Die Grenze kann nach demselben Tenor nicht dadurch umgangen werden, dass das Angebot in einem EWR-Staat über verschiedene Medien verbreitet wird. Das passt zum Feld
-`nichtQualifizierteJeStaat` (angesprochene Personen) in `KMG.Prospektpflicht`: Der Aufrufer zählt alle Angesprochenen über alle Wege zusammen.
+`nichtQualifizierteJeStaat` (angesprochene Personen) in `KMG.Prospektpflicht`: Der Aufrufer zählt alle Angesprochenen über alle Wege zusammen. Angesprochen ist der Kreis, an den sich das Angebot richtet, nicht wer tatsächlich zugreift.
+
+**BVwG, 25. 6. 2015, W204 2010318-1, zum Vorgängerrecht** (§ 3 Abs 1 Z 14 KMG 1991, Umsetzung der Richtlinie 2003/71/EG; für die Verordnung und das KMG 2019 nur **Analogie**; Volltext gelesen, gleichlautend W204 2010321-1 vom selben Tag): Bei einem Angebot auf einer für jedermann zugänglichen Website half weder ein Hinweis auf wenige Adressaten noch eine Zugriffsstatistik.
+BVwG ECLI:AT:BVWG:2015:W204.2010318.1.00: »Folglich ist irrelevant, wie viele Personen tatsächlich zugegriffen haben, und ist die Bewertung vielmehr anhand jenes unbeschränkten Personenkreises zu tätigen, der auf die Webseite Zugriff hatte.«
+Die Revision ist nach dem Spruch nicht zulässig; eine Volltextsuche beim VwGH nach beiden Geschäftszahlen am 24. 12. 2026 ergab keinen Treffer.
 
 ## Befunde
 
-* **Ein einziger verneinter Buchstabe reicht nicht (`weitere_nein_gdw`):** Die übrigen Tatbestände sind erst verneint, wenn jeder der neun Tatbestände und auch die Kombination nach Abs 6 `nein` ist; ein bejahter Wert genügt für `ja` (`weitere_ja_gdw`).
+* **Die Pflicht steht erst nach allen Verneinungen fest:** Solange die Rechtsfrage zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 nicht verneint ist, ergibt das Modell dessen Pflicht nur, wenn lit. a bis d, die Tatbestände dieses Moduls und die Kombination nach Abs 6 verneint sind (`KMG.Prospektpflicht.anlageD_nur_bei_verneinung`).
 * **Weniger neue Wertpapiere schaden nie (`litDa_weniger_bleibt`):** Ist lit. da bei einer Zahl erfüllt, ist sie es auch bei jeder kleineren.
 * **Grenzen (ausgewiesen, entfalten die Definition):** 30 % (lit. da) und 150 000 000 Euro (lit. j) sind „weniger als“, die 18 Monate (lit. db) „mindestens“; lit. f und g erfassen nur Dividendenwerte (Abs 6a und 6b).
 
 ## Lesarten
 
 * **Ganzes Angebot und Kombination (Abs 6):** Jeder Buchstabe ist erst `ja`, wenn er allein das ganze Angebot deckt; der Aufrufer gibt die Tatsachen für das ganze Angebot an. Decken mehrere Ausnahmen es nur zusammen (etwa lit. i für die Beschäftigten, lit. b für
-  die übrigen), sagt er das im Wert `kombination`; das Modell rechnet die Aufteilung der Angesprochenen nicht selbst.
-* **Mängel der Form des Dokuments (lit. da und db):** Die Verordnung verlangt höchstens elf Seiten, leichte Lesbarkeit und bestimmte Sprachen, nennt aber keine Folge eines Verstoßes. Ist alles andere erfüllt und eines davon verletzt, ist das Ergebnis `offen`, weder `ja` noch `nein`.
+  die übrigen), sagt er das beim Wert zur Kombination; das Modell rechnet die Aufteilung der Angesprochenen nicht selbst.
+* **Mängel der Form des Dokuments (lit. da und db):** Die Verordnung verlangt höchstens elf Seiten, leichte Lesbarkeit und bestimmte Sprachen, nennt aber keine Folge eines Verstoßes. Ist alles andere erfüllt und eines davon verletzt, ist das Ergebnis offen, weder ja noch nein.
 * **lit. da, Zählung:** Die 30 % rechnet das Modell mit der Anzahl der Wertpapiere „über einen Zeitraum von 12 Monaten“ (der Aufrufer zählt sie, dieses Angebot eingeschlossen) gegen die Anzahl der bereits zugelassenen.
 * **lit. g, Buchstaben a und b:** Das Modell verlangt nicht, dass a zur Verschmelzung und b zur Spaltung passt; der Aufrufer beantwortet die beiden Fragen.
 
 ## Nicht modelliert
 
-* Welche Sprachen und welche Gestaltung im Einzelnen genügen (Eingabe `formUndSprache`), und der Inhalt des Dokuments nach Anhang IX; der Inhalt der Dokumente nach lit. f bis i; die Berechnung der Gesamtgegenwerte nach dem Unterabsatz zu lit. j (der Aufrufer gibt die Summe an).
+* Welche Sprachen und welche Gestaltung im Einzelnen genügen (Eingabe `formUndSprache`), und der Inhalt des Dokuments nach Anhang IX; ob die Dokumente nach lit. f bis i den dort genannten Inhalt haben (der Aufrufer beurteilt das); die Berechnung der Gesamtgegenwerte nach dem Unterabsatz zu lit. j (der Aufrufer gibt die Summe an).
 * Der Schwellenwert der Verordnung (EU) 2020/1503 (lit. k; Eingabe).
 * Die Wertpapierarten, auf die die Verordnung nach Art 1 Abs 2 gar nicht anzuwenden ist (unter anderem Anteile offener Fonds, von Mitgliedstaaten garantierte Wertpapiere); Art 1 Abs 5 (Zulassung zum Handel), Art 3; ob eine Befreiung nach Abs 4 die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 KMG 2019 beseitigt, ist offen (`KMG.Prospektpflicht`, Issue #144).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6, 6a und 6b der Verordnung (EU) 2017/1129 | `weitere_nein_gdw`, `weitere_ja_gdw`, `litDa_weniger_bleibt`
+-- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6, 6a und 6b der Verordnung (EU) 2017/1129 | `litDa_weniger_bleibt`
 
 namespace AustrianLawLean.KMG.ProspektVO
 
@@ -99,7 +103,7 @@ structure AngabenDa where
   formUndSprache : Bool
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. da. Ein Dokument mit mehr als elf Seiten oder mit mangelnder Form oder Sprache ergibt bei sonst erfüllten Voraussetzungen `offen` (Lesart, siehe Kopf).
+/-- Art 1 Abs 4 lit. da. Ein Dokument mit mehr als elf Seiten oder mit mangelnder Form oder Sprache ergibt bei sonst erfüllten Voraussetzungen `offen` (Lesart, siehe Kopf). Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`.
 -/
 def litDa (a : AngabenDa) : Wertung :=
   if a.zulassungUndFungibel && decide (10 * a.anzahl12Monate < 3 * a.bereitsZugelassen) && !a.restrukturierungOderInsolvenz &&
@@ -125,14 +129,14 @@ structure AngabenDb where
   formUndSprache : Bool
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. db (Seitenzahl, Form und Sprache wie bei `litDa`). -/
+/-- Art 1 Abs 4 lit. db (Seitenzahl, Form und Sprache wie bei `litDa`). Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litDb (a : AngabenDb) : Wertung :=
   if a.fungibel && decide (18 ≤ a.monateZugelassen) && !a.uebernahmeVerschmelzungSpaltung && !a.restrukturierungOderInsolvenz &&
       a.dokumentHinterlegtUndVeroeffentlicht then
     if a.seiten ≤ 11 && a.formUndSprache then .ja else .offen
   else .nein
 
-/-- Art 1 Abs 4 lit. e: Aktien im Austausch für Aktien derselben Gattung ohne Kapitalerhöhung. -/
+/-- Art 1 Abs 4 lit. e: Aktien im Austausch für Aktien derselben Gattung ohne Kapitalerhöhung. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litE (aktienImAustauschGleicherGattung kapitalerhoehung : Bool) : Wertung :=
   Wertung.ofBool (aktienImAustauschGleicherGattung && !kapitalerhoehung)
 
@@ -140,7 +144,7 @@ def litE (aktienImAustauschGleicherGattung kapitalerhoehung : Bool) : Wertung :=
 structure AngabenF where
   /-- Angeboten anlässlich einer Übernahme im Wege eines Tauschangebots. -/
   tauschangebot : Bool
-  /-- Das Dokument ist nach Art 21 Abs 2 zur Verfügung gestellt. -/
+  /-- Ein Dokument mit Informationen zu der Transaktion und ihren Auswirkungen auf den Emittenten ist nach Art 21 Abs 2 zur Verfügung gestellt. -/
   dokument : Bool
   /-- Es sind Dividendenwerte. -/
   dividendenwert : Bool
@@ -152,7 +156,7 @@ structure AngabenF where
   umgekehrterErwerb : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. f mit Abs 6a. -/
+/-- Art 1 Abs 4 lit. f mit Abs 6a. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litF (a : AngabenF) : Wertung :=
   Wertung.und (Wertung.ofBool (a.tauschangebot && a.dokument && a.dividendenwert))
     (Wertung.oder (Wertung.ofBool a.vorherGebilligt)
@@ -162,7 +166,7 @@ def litF (a : AngabenF) : Wertung :=
 structure AngabenG where
   /-- Angeboten oder zugeteilt anlässlich einer Verschmelzung oder Spaltung. -/
   verschmelzungOderSpaltung : Bool
-  /-- Das Dokument ist nach Art 21 Abs 2 zur Verfügung gestellt. -/
+  /-- Ein Dokument mit Informationen zu der Transaktion und ihren Auswirkungen auf den Emittenten ist nach Art 21 Abs 2 zur Verfügung gestellt. -/
   dokument : Bool
   /-- Es sind Dividendenwerte. -/
   dividendenwert : Bool
@@ -174,17 +178,17 @@ structure AngabenG where
   umgekehrterErwerb : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. g mit Abs 6b. -/
+/-- Art 1 Abs 4 lit. g mit Abs 6b. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litG (a : AngabenG) : Wertung :=
   Wertung.und
     (Wertung.ofBool (a.verschmelzungOderSpaltung && a.dokument && a.dividendenwert && (a.uebernehmendeZugelassen || a.gespalteneZugelassen)))
     (Wertung.nicht a.umgekehrterErwerb)
 
-/-- Art 1 Abs 4 lit. h: Aktiendividende derselben Gattung an die vorhandenen Aktieninhaber mit Dokument. -/
+/-- Art 1 Abs 4 lit. h: Aktiendividende derselben Gattung an die vorhandenen Aktieninhaber. `dokument` heißt: Ein Dokument ist zur Verfügung gestellt, das Informationen über Anzahl und Art der Aktien enthält und die Gründe und Einzelheiten des Angebots darlegt. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litH (dividendeInAktienGleicherGattungAnAktionaere dokument : Bool) : Wertung :=
   Wertung.ofBool (dividendeInAktienGleicherGattungAnAktionaere && dokument)
 
-/-- Art 1 Abs 4 lit. i: Angebot an derzeitige oder ehemalige Führungskräfte oder Beschäftigte durch den Arbeitgeber oder ein verbundenes Unternehmen mit Dokument. -/
+/-- Art 1 Abs 4 lit. i: Angebot an derzeitige oder ehemalige Führungskräfte oder Beschäftigte durch den Arbeitgeber oder ein verbundenes Unternehmen. `dokument` heißt: Ein Dokument ist zur Verfügung gestellt, das Informationen über Anzahl und Art der Wertpapiere enthält und die Gründe und Einzelheiten des Angebots oder der Zuteilung darlegt. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litI (anBeschaeftigteDurchArbeitgeberOderVerbundene dokument : Bool) : Wertung :=
   Wertung.ofBool (anBeschaeftigteDurchArbeitgeberOderVerbundene && dokument)
 
@@ -200,12 +204,12 @@ structure AngabenJ where
   bezugsrechtOderDerivat : Bool
   deriving DecidableEq, Repr
 
-/-- Art 1 Abs 4 lit. j: weniger als 150 000 000 Euro. -/
+/-- Art 1 Abs 4 lit. j: weniger als 150 000 000 Euro. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litJ (a : AngabenJ) : Wertung :=
   Wertung.ofBool (a.nichtdividendenwertKreditinstitutDauernd && decide (a.gesamt12MonateCent < 15000000000) &&
     !a.nachrangigKonvertibelAustauschbar && !a.bezugsrechtOderDerivat)
 
-/-- Art 1 Abs 4 lit. k: Angebot eines zugelassenen Schwarmfinanzierungsdienstleisters, das den Schwellenwert nicht übersteigt. -/
+/-- Art 1 Abs 4 lit. k: Angebot eines zugelassenen Schwarmfinanzierungsdienstleisters, das den Schwellenwert nicht übersteigt. Gerechnet ist der Wortlaut ab 4. 12. 2024; den Stichtag prüft nur `Weitere.tatfrage`. -/
 def litK (zugelassenerDienstleister ueberSchwellenwert : Bool) : Wertung :=
   Wertung.ofBool (zugelassenerDienstleister && !ueberSchwellenwert)
 
@@ -230,7 +234,7 @@ def Weitere.werte (w : Weitere) : List Wertung := [w.da, w.db, w.e, w.f, w.g, w.
 /-- Tag, ab dem der hier gelesene Wortlaut des Abs 4 gilt (Inkrafttreten der Verordnung (EU) 2024/2809). -/
 def fassungAb : Datum := ⟨2024, 12, 4⟩
 
-/-- Die Tatfrage für die übrigen Tatbestände am Tag des Angebots: Kleene-„oder“ der zehn Werte (ein Tatbestand für das ganze Angebot genügt, oder die Kombination nach Abs 6); vor der gelesenen Fassung `offen`. -/
+/-- Die Tatfrage für die übrigen Tatbestände am Tag des Angebots: Kleene-‚oder‘ der zehn Werte (ein Tatbestand für das ganze Angebot genügt, oder die Kombination nach Abs 6); vor der gelesenen Fassung `offen`. -/
 def Weitere.tatfrage (w : Weitere) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassungAb then .offen
   else w.werte.foldl Wertung.oder .nein
@@ -245,7 +249,7 @@ def Weitere.keine : Weitere :=
 theorem weitere_vor_fassung_offen (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = true) : w.tatfrage t = .offen := by
   simp [Weitere.tatfrage, h]
 
-/-- **Verneint ist erst, wer jeden Tatbestand verneint:** ab dem 4. 12. 2024 ist die Tatfrage genau dann `nein`, wenn alle zehn Werte `nein` sind. -/
+/-- Ab dem 4. 12. 2024 ist die Tatfrage genau dann `nein`, wenn alle zehn Werte `nein` sind. Ausgewiesen: entfaltet `Weitere.tatfrage` (Kleene-‚oder‘). -/
 theorem weitere_nein_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
     w.tatfrage t = .nein ↔ w = Weitere.keine := by
   obtain ⟨da, db, e, f, g, h', i, j, k, m⟩ := w
@@ -255,7 +259,7 @@ theorem weitere_nein_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = f
     intro x y; cases x <;> cases y <;> simp [Wertung.oder]
   simp only [hz, true_and, and_assoc]
 
-/-- **Ein bejahter Tatbestand genügt** (ab dem 4. 12. 2024), auch wenn andere offen sind. -/
+/-- Ab dem 4. 12. 2024 genügt ein bejahter Wert, auch wenn andere offen sind. Ausgewiesen: entfaltet `Weitere.tatfrage`. -/
 theorem weitere_ja_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
     w.tatfrage t = .ja ↔ Wertung.ja ∈ w.werte := by
   have hz : ∀ (l : List Wertung) (x : Wertung), l.foldl Wertung.oder x = .ja ↔ x = .ja ∨ Wertung.ja ∈ l := by
