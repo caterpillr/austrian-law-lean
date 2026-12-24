@@ -166,3 +166,7 @@ Stand 24. Dezember 2026. Alle 15 Befunde trugen; jeder wurde am Normtext geprüf
 **Offen:** Innerhalb einer Ziffer des § 6a Abs 2 werden die Fächer nicht einzeln gezählt. Wer den Notar unterhalb der Anwaltspflicht vertreten darf, ist nicht geprüft.
 
 **Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): 185 Mutanten, 155 gültig, 154 getötet, 1 überlebt, 30 ungültig. Der Überlebende vertauscht die Argumente von `Wertung.und` in `studiumGenuegt6a` und ändert kein Ergebnis. Ohne gültigen Mutanten: `altersende19` (Werte durch `no_alter_grenzen` festgelegt).
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `d2d74fba0`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
