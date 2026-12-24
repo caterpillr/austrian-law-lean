@@ -35,7 +35,8 @@ sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.�
 ## Lesarten
 
 * **‚wenn‘ bei § 31 Abs 1.** Die Voraussetzungen „bereits Erziehungshilfen“ und „dringend notwendig“ sind mit ‚wenn‘ verbunden,
-  nicht mit ‚nur wenn‘. Fehlt die dringende Notwendigkeit, ist das nur ‚offen‘, nicht ‚nein‘ (wie bei § 5 Abs 3 TKJHG; `wennOhneNein`). Fehlen dagegen Erziehungshilfen bei Vollendung des 18. Lebensjahres (Tatsache), ist es ‚nein‘.
+  nicht mit ‚nur wenn‘. Fehlt eine von beiden, ist die Antwort ‚offen‘, nicht ‚nein‘ (wie bei WKJHG 2013 § 33 ohne ‚nur wenn‘).
+  **Lesart.** Gegenlesart: § 31 ist die Grundlage der Hilfe, ohne seine Voraussetzungen gibt es keine; dann ‚nein‘.
 * **Feststehende Ausschlüsse.** Ohne Zustimmung (Abs 2 „nur mit Zustimmung“) und ab Vollendung des 21. Lebensjahres ist ‚nein‘ festzustehen.
 * **Zeitpunkt der Erziehungshilfe.** Ob eine vor dem 18. Geburtstag beendete Erziehungshilfe genügt, sagt der Text nicht genau. Die
   Eingabe `erziehungshilfeBei18` ist daher ein Tatbestand, den der Anwender setzt; das Modell entscheidet es nicht.
@@ -45,7 +46,9 @@ sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.�
 ## Geltungsbeginn
 
 Das RIS nennt für § 3, § 31 und § 44 den Geltungsbeginn 31. 12. 2013 (Stand des heutigen Wortlauts; Einzelheiten nicht rekonstruiert).
-Die Funktionen `hilfeMoeglichAm` und `kostenersatzStmkAm` geben für einen Stichtag davor `offen`. Übergangsbestimmungen (§ 50) und Inkrafttreten (§ 51, § 51a) sind im Volltext nicht gelesen und nicht geprüft.
+Die Funktionen `hilfeMoeglichAm` und `kostenersatzStmkAm` geben für einen Stichtag davor `offen`. § 51 Abs 1: Das Gesetz trat mit 31. Dezember 2013 in Kraft. § 50 Abs 1: Hilfen zur Erziehung nach dem StJWG 1991 sind als
+Erziehungshilfen weiterzuführen; sie zählen daher zu `erziehungshilfeBei18`. § 42 Abs 2 gilt in der heutigen Fassung seit
+1. Jänner 2024 (§ 51a Abs 5, LGBl. Nr. 110/2023); seine frühere Fassung wurde nicht gelesen.
 
 ## Nicht modelliert
 
@@ -53,11 +56,14 @@ Die Funktionen `hilfeMoeglichAm` und `kostenersatzStmkAm` geben für einen Stich
 * § 31: die Art der Hilfe (mobil, ambulant, Betreuung) und die Hilfeplanung: nicht modelliert.
 * § 44 Abs 2 (drei Jahre rückwirkend) und Abs 3 (Forderungsübergang): nicht modelliert; die Dreijahresfrist ist kein Fristende
   (`Grundlagen.Fristende` wird hier nicht angewandt).
-* § 42 Abs 2: § 44 Abs 1 spricht von „vorläufig gemäß § 42 Abs. 2 übernommenen Kosten“. Ob § 42 Abs 2 das regelt, ist im Volltext nicht geprüft und offen; das Modell übernimmt nur die Tatsache (`vorlaeufigUebernommen`).
-* Volle Erziehung oder Betreuung junger Erwachsener: `volleErziehungOderBetreuung` ist eine Annahme des Modells (Titel des § 44 und Verweis auf § 31); der Wortlaut von § 44 Abs 1 nennt sie nicht ausdrücklich.
+* § 42 Abs 2: § 44 Abs 1 spricht von „vorläufig gemäß § 42 Abs. 2 übernommenen Kosten“. § 42 Abs 2 in der heutigen Fassung
+  nennt keine vorläufige Übernahme, sondern ordnet an, dass „zu den Kosten der vollen Erziehung (§ 28) und der Betreuung von
+  jungen Erwachsenen (§ 31)“ die Unterhaltspflichtigen „einen Kostenrückersatz nach den Bestimmungen des § 44 zu leisten“ haben.
+  Die Eingabe `vorlaeufigUebernommen` folgt dem Wortlaut des § 44 Abs 1.
+* Volle Erziehung oder Betreuung junger Erwachsener: `volleErziehungOderBetreuung` ist eine Annahme des Modells (Titel des § 44 und § 42 Abs 2); der Wortlaut von § 44 Abs 1 nennt sie nicht ausdrücklich.
 * Die Höhe des Kostenersatzes: nicht modelliert; `ja` heißt Ersatzpflicht dem Grunde nach.
 * Die Annahme, die Person ist in der Steiermark wohnhaft (§ 4 Abs 1), wird nicht geprüft.
-* Übergangs- und Schlussbestimmungen (§ 50, § 51 Inkrafttreten): nicht geprüft.
+* Übrige Übergangs- und Schlussbestimmungen (§ 50 Abs 2 ff., § 52): ohne Wirkung auf die modellierten Fragen.
 -/
 
 -- Modultabelle: §§ 3 Z 2, 31, 44 StKJHG | `hilfeMoeglich`, `kostenersatzStmk`, `stmk_tirol_grosseltern_unterschied`
@@ -92,13 +98,15 @@ structure HilfeLage where
   weiterNotwendig : Wertung.Wertung
 
 /-- § 31 Abs 1 und 2 StKJHG. `none`: die Vorschrift betrifft die Person nicht (unter 18). Feststehend ‚nein‘: Alter ab 21 und
-fehlende Zustimmung. Sonst: ‚wenn‘-Bedingungen (Abs 1) und die fortdauernde Notwendigkeit (Abs 2) nach Kleene. -/
+fehlende Zustimmung. Sonst: die beiden ‚wenn‘-Bedingungen des Abs 1 (fehlt eine: ‚offen‘, Lesart im Dateikopf) und die
+fortdauernde Notwendigkeit (Abs 2) nach Kleene. -/
 def hilfeMoeglich (l : HilfeLage) : Option Wertung.Wertung :=
   if l.alter < 18 then none
   else if 21 ≤ l.alter then some .nein
   else if !l.zustimmung then some .nein
-  else if !l.erziehungshilfeBei18 then some .nein
-  else some (Wertung.Wertung.und (wennOhneNein l.dringendNotwendig) l.weiterNotwendig)
+  else some (Wertung.Wertung.und
+    (wennOhneNein (Wertung.Wertung.und (if l.erziehungshilfeBei18 then .ja else .nein) l.dringendNotwendig))
+    l.weiterNotwendig)
 
 /-- Tatsachen und Wertungen für den Kostenersatz nach § 44 Abs 1 StKJHG. -/
 structure KostenLage where
@@ -129,6 +137,9 @@ example : hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung 
 
 /-- Beispiel: „wenn … dringend notwendig“ ist nicht ‚nur wenn‘: fehlt die Notwendigkeit, bleibt es ‚offen‘. -/
 example : hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung := true, dringendNotwendig := .nein, weiterNotwendig := .ja } = some .offen := by decide
+
+/-- Beispiel: Ohne Erziehungshilfe bei Vollendung des 18. Lebensjahres bleibt es „offen“ (Lesart im Dateikopf). -/
+example : hilfeMoeglich { alter := 19, erziehungshilfeBei18 := false, zustimmung := true, dringendNotwendig := .ja, weiterNotwendig := .ja } = some .offen := by decide
 
 /-- **Satz (Grenze 21):** Ab Vollendung des 21. Lebensjahres endet die Hilfe („enden jedenfalls mit der Vollendung des 21.“). -/
 theorem stkjhg_grenze_21 (l : HilfeLage) (h : 21 ≤ l.alter) : hilfeMoeglich l = some .nein := by
