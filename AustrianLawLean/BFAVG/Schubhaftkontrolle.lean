@@ -23,7 +23,7 @@ Richtungen«; das ist eine Aussage über den Umfang der Prüfung, nicht über Fr
 ## Modellannahmen (Lesart)
 
 * **Beginn der Wochenfrist des Abs 2.** Der Gesetzestext sagt nicht, wann die Woche beginnt. Das Modell nimmt den Tag der Einbringung der Beschwerde (bei der Überprüfung nach Abs 4 den Tag der Vorlage der Verwaltungsakten, denn damit „gilt die Beschwerde als … eingebracht“). Das ist eine Lesart; der Gesetzestext in § 81 Abs 1 Z 3 FPG nennt „Einbringung der Beschwerde oder Vorlage der Verwaltungsakten“ ausdrücklich.
-* **Fristrechnung nach §§ 32, 33 AVG.** Die Wochenfrist rechnet das Modell nach den Regeln des AVG (der Tag der Einbringung zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt es sich); das ist Lesart nach § 17 VwGVG, siehe `VwGVG.Beschwerde`. `entscheidungRohEnde` zeigt das Ende ohne Verschiebung (Beispiel `entscheidung_beispiele`: Ein Ende am Feiertag verlängert die zulässige Anhaltung um das Wochenende).
+* **Fristrechnung nach §§ 32, 33 AVG.** Die Wochenfrist rechnet das Modell nach den Regeln des AVG (der Tag der Einbringung zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder den 24. Dezember, verschiebt es sich); das ist Lesart nach § 17 VwGVG, siehe `VwGVG.Beschwerde`. `entscheidungRohEnde` zeigt das Ende ohne Verschiebung (Beispiel `entscheidung_beispiele`: Ein Ende am Feiertag verlängert die zulässige Anhaltung um das Wochenende).
 * **Die Hemmung ist ein Parameter.** `gehemmteTage` sind die Tage zwischen Mängelbehebungsauftrag und Behebung (oder fruchtlosem Fristablauf); das Modell zählt sie einfach hinzu.
 * **Die Termine der Überprüfung nach Abs 4.** Der erste Termin ist der Tag nach dem Ende des vierten Monats (`plusMonate` nach der Klemmregel, § 32 Abs 2 AVG sinngemäß) ab Beginn der Schubhaft: der „Tag, an dem das vierte Monat überschritten wurde“. Die folgenden Termine liegen je vier Wochen (28 Tage) später. Ob der „Termin“ dieser Tag oder der Tag davor ist, sagt das Gesetz nicht (Lesart, Issue-Kandidat). Beginn der
   Schubhaft ist der Beginn der Anhaltung; „durchgehend“ setzt der Aufrufer voraus.
@@ -98,5 +98,8 @@ theorem entscheidung_beispiele :
 
 /-- Auch nach 2027 zählen die Feiertage: Eine Woche ab dem 24. April 2028 endet rechnerisch am 1. Mai (Feiertag), im Modell am 2. Mai. -/
 example : entscheidungRohEnde (tagNr 2028 4 24) 0 = tagNr 2028 5 1 ∧ entscheidungSpaetestens (tagNr 2028 4 24) 0 = tagNr 2028 5 2 := by decide
+
+/-- Der 24. Dezember ist nach § 33 Abs 2 AVG frei: Eine Woche ab dem 17. Dezember 2029 endet im Modell am 27. Dezember. -/
+example : entscheidungSpaetestens (tagNr 2029 12 17) 0 = tagNr 2029 12 27 := by decide
 
 end AustrianLawLean.BFAVG.Schubhaftkontrolle

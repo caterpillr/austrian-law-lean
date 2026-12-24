@@ -107,7 +107,7 @@ Tage vor“ heißt Zustellung spätestens am 14. Tag vor der Verhandlung. „ers
 fünf Verhandlungstage des § 14 Abs 3 Satz 1 sind die Tage, zu denen geladen wird; Fortsetzungstage einer begonnenen Verhandlung
 zählen nicht dazu (gestützt auf VwGH 2000/19/0154, „grundsätzlich“ fünf Tage, und die Fortsetzungspflicht des Satzes 2). Die
 erforderliche Personenzahl des § 13 Abs 5 wird als Bruch gerechnet (`lesarten_hauptdienstliste` vergleicht mit dem Aufrunden). (4) Die Einspruchsfrist des § 16 Abs 2 läuft ab der Zustellung des Beschlusses; ihre Berechnung folgt über
-§ 19 der StPO (Tag der Zustellung zählt nicht, § 84 Abs 1 Z 5 StPO für das Ende), mit den freien Tagen aus
+§ 19 GSchG mit der StPO (Tag der Zustellung zählt nicht, § 84 Abs 1 Z 5 StPO für das Ende), mit den freien Tagen aus
 `Grundlagen.Fristende.werktagStPO` (Feiertage jedes Jahres). (5) Sollvorschriften (§ 13 Abs 5, § 14 Abs 2 „tunlichst“) ergeben `false` als
 „Soll nicht erfüllt“, nicht als Unwirksamkeit.
 
