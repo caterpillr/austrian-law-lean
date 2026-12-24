@@ -218,3 +218,29 @@ Nicht gemacht.
 * Entscheidungstexte 6Ob180/25a, 33R183/23h und 6Ob132/00f nur an den zitierten Stellen.
 * Trefferzahlen der Justiz-Abfragen in den Modulköpfen.
 * Literatur.
+
+## Erledigung
+
+Alle 15 Befunde sind am Normtext geprüft und tragen. §§ 216 und 262 AktG sowie §§ 271 und 271a UGB wurden dafür abgerufen.
+
+1. § 12a: Bei Vorjahresrückstand und Zahlung unter dem Fälligen besteht das Stimmrecht; `offen` kommt nicht mehr vor. Alle sieben Reihen der Tabelle sind Beispiele (`stimmrecht_endet_mit_nachzahlung`). Annahme, Befunde und die Frage zu den Vorzugsaktien angepasst.
+2. § 25 Abs 5 Satz 2: `ugbAusschlussGrund25` erfasst Befangenheit (§ 271 Abs 1), die Gesellschaftsgründe (Abs 4) und § 271a (Abs 1 samt Abs 2 und 3) nur, soweit er sinngemäß gilt (Wertung). Ein offener Grund gibt `offen` (`pruefer_befangen_offen`).
+3. § 10 Abs 4: Parameter `voll`; `umwandlung_und_ausgabe` zeigt, dass Umwandlung und Ausgabe einander nicht widersprechen.
+4. und 11. § 19: `aufwandFolge19` statt `aufwandGedeckt19`: ohne Festsetzung unwirksam, festgesetzter Teil nicht betroffen, Mehrbetrag `offen`; Wortlautfrage im Modul.
+5. § 262 Abs 28 und 33: `giltAlsNamensaktie262`, `umtauschAnspruch262`, `urkundeKraftlos262` mit Grenztagen, Frage zu alten Inhaberaktien, § 262 im Stand; die übrigen Absätze sind als noch nicht modelliert gekennzeichnet.
+6. Verweis auf § 216 Abs 1 Z 1 und Abs 3 statt § 199.
+7. `anspruchDerPruefer27` gibt `Anspruch27` (Feststehendes und offene Posten getrennt).
+8. Gestrichen: `mussPruefen25` und `mussUnterschriftZeichnen29` (Stellen `@nicht-modelliert`), `kreditinstitutVerantwortlich29` (Haftung als nicht gerechnet genannt). Mit Tatbestand versehen: `kostennachweisGenuegt29` (vorher `kostennachweisNoetig29`), `beurkundungErfuellt22` (vorher `beurkundungNoetig22`), `bareinzahlungBleibt20`, `gelegenheitZurAbhilfe31`, `berichtEingereicht26`, `sammelurkundenPflichtErfuellt10`.
+9. Umbenannt: `depotangaben10a_beispiele`, `inhaberaktien_beispiele`, `vorzugsdrittel12a_grenze`, `aktg_listen25_29_32`.
+10. Spannung zu § 12a entfallen (mit Befund 1).
+12. ‚Zu einer früheren Fassung‘ statt ‚zum AktG 1965‘.
+13. Frage zu den Inhaberaktien nennt den Vorbehalt des § 10 Abs 3.
+14. `AktG.Grundzuege` und der Text zu `barAnteil6a` in `GmbHG.Gesellschaftsvertrag4` berichtigt.
+15. Beide Formulierungen berichtigt.
+
+Zusätzlich: VwGH 2008/15/0049 als Beleg zu § 15 Abs 1 aufgenommen; die Normsuche zu § 15 ergibt beim VwGH 23 Rechtssätze.
+
+**Mutation** der geänderten und neuen Definitionen: 73 Mutanten, 68 gültig, 65 getötet, 3 überlebt (alle gleichwertig, vertauschte Argumente von `und`/`oder`), 5 ungültig.
+
+**Offen:** § 262 Abs 28 nennt kein Ende des Umtauschanspruchs; die sinngemäße Anwendung des § 271a UGB bleibt eine Wertung; der Mehrbetrag beim Gründungsaufwand bleibt `offen`. Kein Gate, kein Vollbau.
+
