@@ -64,3 +64,16 @@ Dazu die Funde einer zweiten Prüfung nur der Lean-Aussagen (L-1 ff).
 | L-4 bis L-10 fehlende Beispiele | ergänzt, samt `unbeschraenkt_gesamt` |
 | L-11, L-12 `rfl`-Sätze als Schlüsselsätze | Befunde und Modultabelle nennen Sätze über die Erteilung; die `rfl`-Sätze sind gekennzeichnet oder entfernt |
 | L-13 Geltungsbeginn | Satz berichtigt |
+
+## Letzte Durchsicht vor dem PR
+
+Alle modellierten Bestimmungen und die Übergangsbestimmungen beider Gesetze noch einmal gegen die gespeicherten Gesamtfassungen gelesen.
+
+- **D-1 (Klasse 1), Ktn `persoenlich`:** Anlage 1, Art II Abs 3 der Novelle LGBl Nr 34/2010 verlangt von Antragstellern, die ihre
+  Diplomschilehrerausbildung vor dem 31. 12. 1996 abgeschlossen haben, zusätzlich eine Snowboardausbildung, ohne Endtermin. Das Modell gab
+  für sie ohne diesen Nachweis `ja`, und der Modulkopf sagte, die Anlage betreffe nur alte Bewilligungen. Erledigt: Eingaben
+  `ausbildungAbschluss` und `snowboardAusbildung`, Satz `alte_ausbildung_snowboard` mit dem Grenztag, Kopf berichtigt.
+- **D-2 (Klasse 3), Sbg:** § 35 Abs 3 (Prüfungen nach früherem Recht), § 9 Abs 2 (Auflagen, Befristung) und die Bedeutung von `nein` beim
+  unbeschränkten Antrag (Rechtssatz 2) waren nicht genannt. Ergänzt.
+- **D-3 (Klasse 3), Fragen:** § 8 Abs 5 ordnet die Erteilung nicht an, das tut § 6 Abs 1; Frage 1 nennt jetzt die Art der Bewilligung und den
+  Geltungsbeginn. Berichtigt.

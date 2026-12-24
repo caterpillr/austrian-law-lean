@@ -54,5 +54,5 @@ Die Normzitate in „…“ (§§ 6, 7 Abs 5, 8 Abs 5 SSchG; §§ 1, 3, Art IV K
 | 7 Kärnten Staatsbürgerschaft § 1a | Gleichstellung als Eingabe, unter „Nicht modelliert“ |
 | 8 Verweis auf `mangel_schlaegt_offen` in Kärnten | Befund verweist auf `verlaesslich_feststehend` und `erteilung` |
 | 9 „Lücke“ bei LGBl 69/2022 | Lücke auf LGBl 51/2024 beschränkt; 69/2022 mit Art IV belegt |
-| Klasse 2: natürliche Person, Praxis über zehn Jahre, feste Verurteilung, verordnete Schischulgebiete, Grundflächen im Schigebiet | unter „Nicht modelliert“ benannt, nicht geprüft |
-| Klasse 3 (Prosa) | teilweise korrigiert; Rest offen (siehe PR.md) |
+| Klasse 2: natürliche Person, Praxis über zehn Jahre, feste Verurteilung, verordnete Schischulgebiete, Grundflächen im Schigebiet | zuerst nur unter „Nicht modelliert“ benannt; nach der zweiten Prüfung Eingaben des Modells |
+| Klasse 3 (Prosa) | korrigiert, zum Teil erst nach der zweiten Prüfung (`reviews/2026-12-24-schischulen-laender-pr.md`) |

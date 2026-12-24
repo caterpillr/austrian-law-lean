@@ -23,6 +23,8 @@ für einen Stichtag davor `offen` aus. Der Stichtag ist der Tag der Entscheidung
 * **§ 3 Abs 3 K-SSchG:** „Die erforderliche Verlässlichkeit ist jedenfalls dann nicht gegeben, wenn der Antragsteller a) wegen einer vorsätzlichen, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung oder b) wegen einer aus Gewinnsucht begangenen oder gegen die öffentliche Sittlichkeit verstoßenden sonstigen strafbaren Handlung von einem ordentlichen Gericht rechtskräftig verurteilt wurde und die Verurteilung in Strafregisterbescheinigungen aufzunehmen ist.“
 * **§ 4 Abs 1 lit a bis d K-SSchG:** Nachzuweisen sind das Verfügungsrecht über für ein Schischulbüro geeignete Räumlichkeiten mit sanitären Anlagen, das Verfügungsrecht über einen geeigneten Schischulsammelplatz, das Verfügungsrecht über ein geeignetes Anfängerübungsgelände (ein Mitbenützungsrecht genügt) und eine ausreichende Haftpflichtversicherung. Nach § 4 Abs 4 kann die Anforderung lit a bis c zur Antragstellung auch durch eine bindende Zusage nachgewiesen werden, und „Die im Abs. 1 lit. a bis c genannten Grundflächen müssen in einem Schigebiet liegen.“
 
+* **Anlage 1, Art II Abs 3 der Novelle LGBl Nr 34/2010** (im RIS als Übergangsrecht in der Gesamtfassung): Wer die Diplomschilehrerausbildung (§ 3 Abs 1 Z 6) vor dem 31. 12. 1996 abgeschlossen hat, muss zusätzlich eine dem Landes-Snowboardlehrer entsprechende Ausbildung nachweisen, wenn der Antrag nach dem Inkrafttreten dieser Novelle gestellt wird. Das gilt ohne Endtermin auch für heutige Anträge. Inhaltlich wiedergegeben nach der Gesamtfassung vom 24. Dezember 2026; die Dokumentnummer der Anlage ist nicht erhoben.
+
 ## Rechtsprechung
 
 Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schischulgesetz“ und „Schischule“. In den gelesenen Rechtssätzen und Listeneinträgen wurde nichts zu §§ 1, 3 oder 4 des Kärntner Schischulgesetzes gefunden. Die Trefferlisten nennen Entscheidungen, deren Text nicht gelesen wurde (etwa VwGH 2004/09/0135); ob sie diese Paragraphen betreffen, ist nicht geprüft. Nicht gelesen auch: die Treffer jenseits der ersten Seite (Vwgh „Schischule“, 226 Treffer, nur Seite 1 gelesen). Dieses Modul zieht daher keine Rechtsprechung heran.
@@ -31,12 +33,13 @@ Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schisch
 
 * **Eine fehlende Anforderung entscheidet, auch wenn eine Wertung offen ist (`mangel_schlaegt_offen`):** Die Bewilligung ist nur zu erteilen, wenn alle Anforderungen des § 3 Abs 1 und des § 4 erfüllt sind. Fehlt eine Tatsache oder liegt eine Verurteilung nach § 3 Abs 3 mit Aufnahme ins Strafregister vor, ist das Ergebnis `nein`; sonst entscheidet für die Verläßlichkeit die Wertung nach Abs 2.
 * **Das Alter von 24 Jahren ist eine Grenze auf den Tag (`alter_grenze`):** Am Tag vor dem 24. Geburtstag ist die Person 23, am 24. Geburtstag ist die Grenze erreicht. Gerechnet werden vollendete Lebensjahre (Lesart, siehe `Grundlagen/Lebensalter.lean`).
+* **Alte Ausbildung verlangt einen Zusatznachweis (`alte_ausbildung_snowboard`):** Bei einem Abschluss der Diplomschilehrerausbildung vor dem 31. 12. 1996 ist die Bewilligung ohne Nachweis der Snowboardausbildung nicht zu erteilen; bei einem Abschluss an diesem Tag oder später verlangt die Übergangsbestimmung ihn nicht. Annahme: Der Antrag wurde nach dem Inkrafttreten der Novelle LGBl Nr 34/2010 gestellt.
 
 ## Nicht modelliert
 
 * § 2 (Ausnahmen vom Gesetz; die Funktion setzt die Bewilligungspflicht voraus), § 2a (Dienstleistungsfreiheit), § 3a (juristische Personen und Gesellschaften), die weiteren Standorte nach § 1 Abs 3 bis 3b.
 * Die Verordnung zu § 3 Abs 1 Z 6 bis 8a und zu § 4 Abs 4 (Prüfungen und Anforderungen im Einzelnen): die Nachweise sind Eingaben.
-* Die Übergangsbestimmungen der Anlage 1 (Artikel II der Novellen LGBl 3/1990, 29/1992, 4/2007, 34/2010 und folgende): sie betreffen Bewilligungen vor den genannten Fassungen; das Modell gilt für die heutige Fassung.
+* Die übrigen Übergangsbestimmungen der Anlage 1 (Novellen LGBl Nr 3/1990, 29/1992, 4/2007 und 34/2010 außer Art II Abs 3): Sie betreffen bestehende Bewilligungen, Verwaltungsstrafen und die Anerkennung früherer Prüfungen (LGBl Nr 29/1992). Ob eine frühere Prüfung als Diplomschilehrer- oder Schiführerprüfung gilt, ist Teil der Eingaben `diplomschilehrer` und `schifuehrer`.
 * **Lücke (nur LGBl 51/2024):** Der Inkrafttretenssatz dieser Novelle steht im PDF der Kundmachung nicht (Reader); das RIS-Feld nennt 5. 7. 2024. Das Modell beruht auf LGBl 69/2022, Art IV, nicht auf 51/2024.
 * Der Nachweis der Verläßlichkeit durch Strafregister (Tilgung, Auskunftsbeschränkung) und die Wertung der Persönlichkeit (Abs 2) sind Eingaben.
 * § 1a Abs 1 (Gleichstellung von Personen aus anderen Staaten der EU, Dienstleistungsfreiheit): Staatsbürgerschaft ist Eingabe.
@@ -46,7 +49,7 @@ Abfrage im RIS (Reader, 24. 12. 2026): Justiz, Vwgh, Vfgh und Lvwg zu „Schisch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 4 Kärntner Schischulgesetz (Schischulbewilligung) | `alter_grenze`, `geltung_grenze`
+-- Modultabelle: §§ 1, 3, 4 und Anlage 1 Kärntner Schischulgesetz (Schischulbewilligung) | `alter_grenze`, `alte_ausbildung_snowboard`, `geltung_grenze`
 
 namespace AustrianLawLean.KtnSSchG.Schischulbewilligung
 
@@ -76,6 +79,10 @@ structure Bewerber where
   gesund : Bool
   /-- § 3 Abs 1 Z 6: Diplomschilehrerprüfung. -/
   diplomschilehrer : Bool
+  /-- Anlage 1, Art II Abs 3 der Novelle LGBl Nr 34/2010: Tag, an dem die Diplomschilehrerausbildung abgeschlossen wurde. -/
+  ausbildungAbschluss : Datum
+  /-- Ebenda: eine dem Landes-Snowboardlehrer entsprechende Ausbildung ist nachgewiesen. -/
+  snowboardAusbildung : Bool
   /-- § 3 Abs 1 Z 7: Schiführerprüfung. -/
   schifuehrer : Bool
   /-- § 3 Abs 1 Z 8: Verwendung als Diplomschilehrer an einer inländischen Schischule durch mindestens zwei Saisonen nach der Prüfung. -/
@@ -104,14 +111,19 @@ def alterGenug (b : Bewerber) : Bool :=
 def verlaesslich (verurteilt : Bool) (persoenlichkeit : Wertung) : Wertung :=
   if verurteilt then nein else persoenlichkeit
 
-/-- § 3 Abs 1 Z 1, 2, 4 bis 9 und Abs 2, 3. -/
+/-- Anlage 1, Art II Abs 3 der Novelle LGBl Nr 34/2010: Bei einem Abschluss der Ausbildung vor dem 31. 12. 1996 ist
+    zusätzlich die Snowboardausbildung nachzuweisen (Annahme: Antrag nach dem Inkrafttreten dieser Novelle). -/
+def snowboardNachweisErfuellt (abschluss : Datum) (nachgewiesen : Bool) : Bool :=
+  !Datum.lt abschluss ⟨1996, 12, 31⟩ || nachgewiesen
+
+/-- § 3 Abs 1 Z 1, 2, 4 bis 9 und Abs 2, 3, dazu Anlage 1, Art II Abs 3 der Novelle LGBl Nr 34/2010. -/
 def persoenlich (b : Bewerber) : Wertung :=
   und (ofBool b.staatsbuergerschaftEU)
     (und (ofBool b.volljaehrig)
       (und (verlaesslich ((b.verurteiltVorsatz || b.verurteiltGewinnsucht) && b.strafregisterAufnahme) b.persoenlichkeit)
         (und (ofBool (alterGenug b))
           (und (ofBool b.gesund)
-            (und (ofBool b.diplomschilehrer)
+            (und (ofBool (b.diplomschilehrer && snowboardNachweisErfuellt b.ausbildungAbschluss b.snowboardAusbildung))
               (und (ofBool b.schifuehrer)
                 (und (ofBool b.zweiSaisonen)
                   (und (ofBool b.unternehmerWissen) (ofBool b.deutsch)))))))))
@@ -137,7 +149,8 @@ def beispielBewerber : Bewerber :=
   { staatsbuergerschaftEU := true, volljaehrig := true,
     geburt := ⟨2000, 12, 24⟩, stichtag := ⟨2025, 6, 1⟩,
     verurteiltVorsatz := false, verurteiltGewinnsucht := false, strafregisterAufnahme := false,
-    persoenlichkeit := ja, gesund := true, diplomschilehrer := true, schifuehrer := true,
+    persoenlichkeit := ja, gesund := true, diplomschilehrer := true,
+    ausbildungAbschluss := ⟨2020, 4, 15⟩, snowboardAusbildung := false, schifuehrer := true,
     zweiSaisonen := true, unternehmerWissen := true, deutsch := true,
     raeume := true, sammelplatz := true, anfaengerGelaende := true, haftpflicht := true, imSchigebiet := true }
 
@@ -168,6 +181,15 @@ example :
 /-- Ausgewiesen (entfaltet die Definition). Ein feststehender Mangel schlägt eine offene Wertung: eine rechtskräftige Verurteilung macht die Verläßlichkeit `nein`, auch wenn die Persönlichkeit offen ist. -/
 theorem verlaesslich_feststehend (w : Wertung) : verlaesslich true w = nein := by
   rfl
+
+/-- Anlage 1, Art II Abs 3 der Novelle LGBl Nr 34/2010, Grenztag: Abschluss am 30. 12. 1996 ohne Snowboardausbildung `nein`,
+    mit ihr `ja`; Abschluss am 31. 12. 1996 `ja` auch ohne sie. -/
+theorem alte_ausbildung_snowboard :
+    erteilung { beispielBewerber with geburt := ⟨1970, 5, 1⟩, ausbildungAbschluss := ⟨1996, 12, 30⟩ } = nein ∧
+    erteilung { beispielBewerber with geburt := ⟨1970, 5, 1⟩, ausbildungAbschluss := ⟨1996, 12, 30⟩,
+                                      snowboardAusbildung := true } = ja ∧
+    erteilung { beispielBewerber with geburt := ⟨1970, 5, 1⟩, ausbildungAbschluss := ⟨1996, 12, 31⟩ } = ja := by
+  decide
 
 /-- § 4 Abs 4: außerhalb eines Schigebiets ist die Bewilligung nicht zu erteilen. -/
 example : erteilung { beispielBewerber with imSchigebiet := false } = nein := by decide

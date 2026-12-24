@@ -14,8 +14,9 @@ namespace AustrianLawLean.Fragen.SchischulenLaender
 
 open AustrianLawLean.SbgSSchG.Schischulbewilligung in
 /-- **Frage:** Eine Person in Salzburg hat 25 Wochen Tätigkeit als Schilehrer, davon zwei Drittel in alpinem Gelände und
-    verteilt auf drei Wintersaisonen, und alle übrigen Voraussetzungen. Erhält sie die Schischulbewilligung?
-    **Antwort:** Ja, im Modell (§ 6 Abs 1 mit §§ 7 und 8). -/
+    verteilt auf drei Wintersaisonen, und erfüllt alle übrigen Voraussetzungen. Ist ihr eine beschränkte Schischulbewilligung
+    zu erteilen?
+    **Antwort:** Ja (§ 6 Abs 1 mit §§ 7 und 8, für Verfahren seit 1. Dezember 2018). -/
 theorem frage_salzburg_praxis : erteilung beispielBewerber = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by
   decide
 
@@ -23,8 +24,8 @@ open AustrianLawLean.SbgSSchG.Schischulbewilligung in
 /-- **Frage:** In einer Salzburger Gemeinde gibt es schon eine unbeschränkte Schischule. Jemand, der alle übrigen
     Voraussetzungen erfüllt, beantragt eine weitere unbeschränkte Bewilligung. Ist sie zu erteilen, wenn offen ist, ob
     dadurch das Schischulwesen grob beeinträchtigt würde?
-    **Antwort:** Offen. § 8 Abs 5 verbietet die Erteilung, wenn die grobe Beeinträchtigung zu erwarten ist, und ordnet sie an,
-    wenn nicht; diese Prognose ist im Modell eine Wertung. -/
+    **Antwort:** Offen. § 8 Abs 5 verbietet die Erteilung, wenn die grobe Beeinträchtigung zu erwarten ist; ist sie es nicht,
+    ist die Bewilligung nach § 6 Abs 1 zu erteilen. Diese Prognose ist im Modell eine Wertung. -/
 theorem frage_salzburg_unbeschraenkt :
     erteilung { beispielBewerber with unbeschraenkt := true, vorhandeneSchulen := true,
                                       beeintraechtigt := AustrianLawLean.Grundlagen.Wertung.Wertung.offen } =

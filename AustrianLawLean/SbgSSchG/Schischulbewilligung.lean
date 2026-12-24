@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Salzburger Schischul- und Snowboardschulgesetz: Schischulbewilligung (§§ 6, 7 Abs 1 und 5, 8)
+# Salzburger Schischul- und Snowboardschulgesetz: Schischulbewilligung (§§ 6, 7 und 8)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 24. Dezember 2026 (Abruf der Gesamtfassung), Gesetzesnummer 10001085,
 zuletzt geändert durch LGBl Nr 76/2018 (§ 37 Abs 9: in Kraft 1. Dezember 2018). Dokumentnummern (Reader, 24. 12. 2026): § 6 `LSB40021500` (ab 1. 12. 2018), § 7 `LSB40019482` (ab 1. 7. 2017), § 8 `LSB40017780` (ab 19. 11. 2015, LGBl Nr 95/2015).
@@ -37,7 +37,8 @@ Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026 für §§ 6,
 * § 7 Abs 2 letzter Satz (Nachweise aus anderen Staaten).
 * § 8 Abs 2 (Lage und Größe von Büro und Sammelplatz): Wertung `raeumeGeeignet`; § 8 Abs 3 (Bestätigung des Versicherers).
 * § 9 Abs 2a: Erlässt die Behörde nicht binnen drei Monaten den Bescheid, gilt die Bewilligung als erteilt. `erteilung` sagt nur, ob sie nach § 6 Abs 1 zu erteilen ist, nicht ob eine Bewilligung besteht.
-* § 35 Abs 1 (Bewilligungen nach den Schischulgesetzen 1955 und 1976 gelten fort): sie zählen bei der Eingabe `keineSchischulbewilligung`. Die übrigen Übergangsbestimmungen (§§ 35 bis 38) sind außer § 37 Abs 9 nicht modelliert.
+* § 35 Abs 1 (Bewilligungen nach den Schischulgesetzen 1955 und 1976 gelten fort): sie zählen bei der Eingabe `keineSchischulbewilligung`. Die übrigen Übergangsbestimmungen (§§ 35 bis 38) sind außer § 37 Abs 9 nicht modelliert; ob eine nach früherem Recht abgelegte Prüfung genügt (§ 35 Abs 3), ist Teil der Eingaben `schilehrerpruefung` und `uebrigeBefaehigung`.
+* § 9 Abs 2 (Auflagen, Bedingungen, Befristung der Bewilligung).
 * Anerkennung ausländischer Ausbildungen (§ 21a); die Bewilligung für Snowboardschulen (§§ 15a, 15b).
 
 Keine Rechtsauskunft. Siehe README.
@@ -133,7 +134,8 @@ def unbeschraenktZulaessig (vorhandeneSchulen : Bool) (beeintraechtigt : Wertung
 
 /-- § 6 Abs 1 mit §§ 7 und 8: die Bewilligung ist zu erteilen, wenn alle Voraussetzungen erfüllt sind.
     Ein feststehender Mangel ergibt `nein`, auch wenn eine Wertung offen ist. Bei unbeschränktem Antrag gilt zusätzlich § 8 Abs 5.
-    Ob eine Bewilligung nach § 9 Abs 2a als erteilt gilt, sagt die Funktion nicht. -/
+    Ein `nein` zum unbeschränkten Antrag sagt nicht, dass auch eine beschränkte Bewilligung ausscheidet; das hat die Behörde
+    zu prüfen (VwGH Ro 2020/10/0024, Rechtssatz 2). Ob eine Bewilligung nach § 9 Abs 2a als erteilt gilt, sagt die Funktion nicht. -/
 def erteilung (b : Bewerber) : Wertung :=
   let basis := und (persoenlich b) (und (verlaesslich b.verurteilt b.entzogenOderUntersagt b.verlaesslichUndGesund)
     (und (sachlich b) b.raeumeGeeignet))
