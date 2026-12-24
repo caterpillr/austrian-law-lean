@@ -98,9 +98,10 @@ Suchworten ‚zehn Jahre‘ 0 Treffer). Norm „KHVG 1994 §29“ 0, „KHVG §2
   `regress_nie_mehr_als_gezahlt`):** Was der Versicherer an den Dritten zahlt, obwohl er dem
   Versicherungsnehmer gegenüber frei ist, kann er höchstens bis zur Leistungsfreiheit (11 000 Euro je
   Obliegenheit, 22 000 Euro je Versicherungsfall) zurückfordern.
-* **Verjährung (`verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`):** Die Verjährung des Anspruchs gegen den
-  Versicherer endet spätestens mit dem zehnten Jahrestag des Schadenereignisses, auch wenn die Frist gegen den Versicherten
-  später endet; ist der Jahrestag ein freier Tag, mit dem nächsten Werktag (Annahme 5).
+* **Verjährung (`verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`, `verjaehrung_covid_offen`):** Ohne
+  Hemmung endet die Verjährung des Anspruchs gegen den Versicherer spätestens mit dem zehnten Jahrestag des Schadenereignisses,
+  auch wenn die Frist gegen den Versicherten später endet; ist der Jahrestag ein freier Tag, mit dem nächsten Werktag
+  (Annahme 5). Lief die Frist im Frühjahr 2020, ist offen, ob sie sich um bis zu 40 Tage verlängert.
 * **Anzeige über das Wochenende (`anzeige_freie_tage`):** Endet die Vierwochenfrist des § 29 Abs 1 an einem freien Tag, genügt
   die Anzeige am nächsten Werktag.
 
@@ -115,7 +116,8 @@ ein Parameter. (4) Die Verjährungsfrist gegen den Versicherten wird als Tagesnu
 ARG; am Karfreitag bleiben zwei Ergebnisse. Die Nachfrist des § 24 Abs 2 ist ein Zeitablauf, an dem keine Handlung hängt: Sie
 bleibt beim rechnerischen Tag (Lesart; Gegenlesart: auch sie endet erst am nächsten Werktag, dann wäre der Dritte an diesem Tag
 noch gedeckt). Die Zehnjahresgrenze ist ohne die Hemmung nach § 27 Abs 2 gerechnet (`gehemmtAm` ist getrennt); ob eine
-Hemmung auch diese Grenze hinausschiebt, rechnet das Modell nicht. Alle Daten ab dem Jahr 2000; §§ 27 und 29 stehen seit
+Hemmung (auch eine gegenüber dem Versicherten oder eine Unterbrechung, § 27 Abs 2 letzter Satz) auch diese Grenze
+hinausschiebt, rechnet das Modell nicht. Die COVID-Hemmung 2020 ist als offen geführt (`covidLaeuft`). Alle Daten ab dem Jahr 2000; §§ 27 und 29 stehen seit
 1. September 1994 in der geltenden Fassung.
 
 ## Nicht modelliert
@@ -135,7 +137,7 @@ Hemmung auch diese Grenze hinausschiebt, rechnet das Modell nicht. Alle Daten ab
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 59 KFG, §§ 24, 26, 27, 29 KHVG, OGH RS0121052, RS0130396, RS0134597 | `leistungsfreiheit_aendert_nichts`, `zahlung_hoechstens_summe_und_schaden`, `schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`, `regress_hoechstens_deckel`, `verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`, `anzeige_freie_tage`
+-- Modultabelle: § 59 KFG, §§ 24, 26, 27, 29 KHVG, OGH RS0121052, RS0130396, RS0134597 | `leistungsfreiheit_aendert_nichts`, `zahlung_hoechstens_summe_und_schaden`, `schaden_in_nachfrist_gedeckt`, `ohne_anzeige_bleibt_deckung`, `regress_hoechstens_deckel`, `verjaehrung_hoechstens_zehn_jahre`, `verjaehrung_samstag_am_montag`, `anzeige_freie_tage`, `verjaehrung_covid_offen`
 
 namespace AustrianLawLean.KHVG.Direktanspruch
 
@@ -287,37 +289,62 @@ theorem regress_hoechstens_deckel (g : Nat) (einzeln : List Nat) (h : Bool) :
 
 /-! ## Verjährung (§ 27) und Anzeige des Geschädigten (§ 29) -/
 
+/-- Lief die Zehnjahresfrist in der Zeit vom 22. März bis 30. April 2020, in der § 2 1. COVID-19-JuBG den Fortlauf von Fristen
+    zur Anrufung eines Gerichts hemmte? -/
+def covidLaeuft (schadenereignis : Datum) : Bool :=
+  decide (schadenereignis.toTag ≤ tagNr 2020 4 30 ∧ tagNr 2020 3 22 ≤ (plusJahre schadenereignis 10).toTag)
+
 /-- § 27 Abs 1: Ende der Verjährung des Anspruchs gegen den Versicherer: wie gegen den Versicherten (`gegenVersicherten`,
     das schon gerechnete Ende dort), spätestens zehn Jahre nach dem Schadenereignis. Fällt der zehnte Jahrestag auf einen
     Samstag, Sonntag oder Feiertag, endet auch diese Frist erst am nächsten Werktag (Art 5 EuFrÜb, § 903 Satz 3 ABGB,
     `Regel.zivilrecht`; OGH RS0017550 wendet § 903 Satz 3 auf Verjährungsfristen an; **Anwendung** auf die Höchstfrist des § 27,
-    keine Entscheidung zum KHVG). Am Karfreitag bleiben zwei Enden. Die Hemmung nach § 27 Abs 2 ist nicht eingerechnet. -/
+    keine Entscheidung zum KHVG). Am Karfreitag bleiben zwei Enden. Lief die Frist im Frühjahr 2020 (`covidLaeuft`), ist offen,
+    ob die COVID-Hemmung auch diese Höchstfrist verlängert (OGH 4 Ob 199/22a verneint das für § 13 PHG, zu § 27 KHVG ist nichts
+    gefunden): Dann reicht das Ende bis zu 40 Tage weiter. Die Hemmung nach § 27 Abs 2 ist nicht eingerechnet. -/
 def verjaehrungEnde (gegenVersicherten : Tag) (schadenereignis : Datum) (k : Fristkalender := argKalender) : Ende :=
-  k.auswerten fun karfreitagFrei =>
-    min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei (plusJahre schadenereignis 10).toTag)
+  let zehn := (plusJahre schadenereignis 10).toTag
+  let ohne := k.auswerten fun karfreitagFrei =>
+    min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei zehn)
+  if covidLaeuft schadenereignis then
+    Ende.aus ohne.frueh (k.auswerten fun karfreitagFrei =>
+      min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei (zehn + 40))).spaet
+  else ohne
 
-/-- Befund (§ 27 Abs 1): Die Verjährung gegen den Versicherer endet nie nach dem (auf den Werktag gerückten) zehnten Jahrestag
-    und nie nach der Verjährung gegen den Versicherten. -/
-theorem verjaehrung_hoechstens_zehn_jahre (g : Tag) (s : Datum) (k : Fristkalender) :
-    (verjaehrungEnde g s k).spaet ≤ (Regel.zivilrecht.ende k (plusJahre s 10).toTag).spaet ∧
+/-- Befund (§ 27 Abs 1): Die Verjährung gegen den Versicherer endet nie nach der Verjährung gegen den Versicherten. -/
+theorem verjaehrung_nie_nach_versicherten (g : Tag) (s : Datum) (k : Fristkalender) :
     (verjaehrungEnde g s k).spaet ≤ g := by
+  unfold verjaehrungEnde Grundlagen.Fristende.Fristkalender.auswerten
+  cases covidLaeuft s <;> cases k.karfreitagNotifiziert <;>
+    simp only [Bool.false_eq_true, ite_false, ite_true] <;>
+    (try simp only [Grundlagen.Fristende.aus_spaet]) <;> exact Nat.min_le_left _ _
+
+/-- Befund (§ 27 Abs 1): Lief die Frist nicht im Frühjahr 2020, so endet die Verjährung gegen den Versicherer (ohne die Hemmung
+    nach § 27 Abs 2) nie nach dem auf den Werktag gerückten zehnten Jahrestag. -/
+theorem verjaehrung_hoechstens_zehn_jahre (g : Tag) (s : Datum) (k : Fristkalender) (h : covidLaeuft s = false) :
+    (verjaehrungEnde g s k).spaet ≤ (Regel.zivilrecht.ende k (plusJahre s 10).toTag).spaet := by
   unfold verjaehrungEnde Grundlagen.Fristende.Fristkalender.auswerten Grundlagen.Fristende.Regel.ende
-  cases k.karfreitagNotifiziert <;> (try simp only [Grundlagen.Fristende.aus_spaet]) <;>
-    exact ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
+  simp only [h, Bool.false_eq_true, ite_false]
+  cases k.karfreitagNotifiziert <;> (try simp only [Grundlagen.Fristende.aus_spaet]) <;> exact Nat.min_le_right _ _
 
 /-- Befund (§ 27 Abs 1): Endet die Verjährung gegen den Versicherten bis zum rechnerischen zehnten Jahrestag, so endet die gegen
-    den Versicherer in jedem Kalender genau dann: Die Verschiebung der Höchstfrist ändert dort nichts. -/
+    den Versicherer in jedem Kalender genau dann: Weder die Verschiebung noch die COVID-Frage ändert dort etwas. -/
 theorem verjaehrung_wie_gegen_versicherten (g : Tag) (s : Datum) (k : Fristkalender) (h : g ≤ (plusJahre s 10).toTag) :
     verjaehrungEnde g s k = .am g := by
-  have hm : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf (plusJahre s 10).toTag) = g := fun kf =>
-    Nat.min_eq_left (Nat.le_trans h (Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _))
+  have hm : ∀ kf t, (plusJahre s 10).toTag ≤ t → min g (Regel.zivilrecht.verschiebe k kf t) = g := fun kf t ht =>
+    Nat.min_eq_left (Nat.le_trans (Nat.le_trans h ht) (Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _))
+  have h0 : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf (plusJahre s 10).toTag) = g := fun kf => hm kf _ (Nat.le_refl _)
+  have h40 : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf ((plusJahre s 10).toTag + 40)) = g := fun kf =>
+    hm kf _ (Nat.le_add_right _ _)
   unfold verjaehrungEnde Grundlagen.Fristende.Fristkalender.auswerten
-  cases k.karfreitagNotifiziert <;> simp [hm, Grundlagen.Fristende.Ende.aus]
+  cases covidLaeuft s <;> cases k.karfreitagNotifiziert <;>
+    simp [h0, h40, Grundlagen.Fristende.Ende.aus, Ende.frueh, Ende.spaet]
 
-/-- **Monotonie:** Entscheidet man die Notifikation des Karfreitags, verfeinert sich das Ende der Verjährung nach § 27 Abs 1. -/
-theorem verjaehrungEnde_monoton (g : Tag) (s : Datum) (k : Fristkalender) :
+/-- **Monotonie** außerhalb der COVID-Zeit: Entscheidet man die Notifikation des Karfreitags, verfeinert sich das Ende. -/
+theorem verjaehrungEnde_monoton (g : Tag) (s : Datum) (k : Fristkalender) (hc : covidLaeuft s = false) :
     Monoton (fun w : Wertung => verjaehrungEnde g s { k with karfreitagNotifiziert := w }) := by
   intro a a' h
+  unfold verjaehrungEnde
+  simp only [hc, Bool.false_eq_true, ite_false]
   rcases h with h | h
   · subst h
     cases a'
@@ -408,6 +435,11 @@ example : verjaehrungEnde (tagNr 2056 1 1) ⟨2026, 12, 5⟩ = .am (tagNr 2036 1
 theorem verjaehrung_samstag_am_montag :
     verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ = .am (tagNr 2038 3 8) := by decide +kernel
 
+/-- **Frist, die im Frühjahr 2020 lief:** Schadenereignis am 10. Jänner 2012, der zehnte Jahrestag ist Montag, der 10. Jänner
+    2022. Ob die COVID-Hemmung die Höchstfrist verlängert, ist offen; mit 40 Tagen wäre es Montag, der 21. Februar. -/
+theorem verjaehrung_covid_offen :
+    verjaehrungEnde (tagNr 2050 1 1) ⟨2012, 1, 10⟩ = .offen (tagNr 2022 1 10) (tagNr 2022 2 21) := by decide +kernel
+
 /-- **Anzeige des Geschädigten:** Kenntnis am 30. Jänner 2027, die vier Wochen enden am Samstag, dem 27. Februar: der Montag,
     1. März, genügt, der Dienstag nicht. Kenntnis am 26. Februar 2027: Ende am Karfreitag, 26. März; über Ostern `offen`. -/
 theorem anzeige_freie_tage :
@@ -417,10 +449,14 @@ theorem anzeige_freie_tage :
     anzeigeGeschaedigter (tagNr 2027 2 26) (tagNr 2027 3 30) = .offen ∧
     anzeigeGeschaedigter (tagNr 2027 2 26) (tagNr 2027 3 31) = .nein := by decide +kernel
 
-/-- Anwendung von `verjaehrung_hoechstens_zehn_jahre` und `verjaehrung_wie_gegen_versicherten`. -/
+/-- Anwendung von `verjaehrung_wie_gegen_versicherten`, `verjaehrung_nie_nach_versicherten` und `verjaehrung_hoechstens_zehn_jahre`. -/
 example : (verjaehrungEnde (tagNr 2029 12 5) ⟨2026, 12, 5⟩ argKalender) = .am (tagNr 2029 12 5) ∧
     (verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ argKalender).spaet ≤ tagNr 2050 1 1 :=
   ⟨verjaehrung_wie_gegen_versicherten _ _ argKalender (by decide),
-   (verjaehrung_hoechstens_zehn_jahre _ _ argKalender).2⟩
+   verjaehrung_nie_nach_versicherten _ _ argKalender⟩
+
+example : (verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ argKalender).spaet ≤
+    (Regel.zivilrecht.ende argKalender (plusJahre ⟨2028, 3, 6⟩ 10).toTag).spaet :=
+  verjaehrung_hoechstens_zehn_jahre _ _ argKalender (by decide)
 
 end AustrianLawLean.KHVG.Direktanspruch
