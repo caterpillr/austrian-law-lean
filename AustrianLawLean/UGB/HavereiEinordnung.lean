@@ -6,7 +6,7 @@ import AustrianLawLean.UGB.ReederReederei
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 700 (`NOR12022237`), § 701 (`NOR12022238`), § 702 (`NOR12022239`), § 703 (`NOR12022240`), § 706 (`NOR12022243`), § 707 (`NOR12022244`).
 
-Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘, Erster Titel ‚Große (gemeinschaftliche) Haverei und besondere Haverei‘. Die Bestimmungen stehen laut RIS seit 1. 3. 1939 in Kraft; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht ohne praktischen Anwendungsfall (Paket 10; RIS-Anmerkung zu § 662: keine österreichischen Häfen). Die Anteilsrechnung (§§ 716 ff) kommt in einem späteren Paket.
+Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘, Erster Titel ‚Große (gemeinschaftliche) Haverei und besondere Haverei‘. Die Bestimmungen stehen laut RIS seit 1. 3. 1939 in Kraft; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10; RIS-Anmerkung zu § 662: keine österreichischen Häfen). Die Anteilsrechnung (§§ 716 ff) kommt in einem späteren Paket.
 
 Modelliert ist eine Einordnung: Ist ein Schaden oder sind Kosten große oder besondere Haverei? Sie folgt dem Grundtatbestand (§ 700), den ‚namentlich‘ genannten Fällen (§ 706, mit eigenen Bedingungen), den Fiktionen der besonderen Haverei (§ 707) und der Auffangregel (§ 701). Dazu kommen die Verteilung (§ 703, § 706 Z 3 Satz 3), die Träger (§ 700 Abs 2, § 701 Abs 2) und die Folgen eines Verschuldens (§ 702).
 
@@ -65,18 +65,20 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 706 verlangt die ‚Erfordernisse der §§ 700, 702, 703 insoweit‘, als die Nummern nichts Besonderes bestimmen. Das Modell führt sie als eine Wertung je Fall (ohne das Erfordernis, das die Nummer selbst ersetzt).
 * § 706 Z 3 Satz 3 nimmt die Verteilung nur bei Strandung zur Abwendung des Untergangs aus, nicht bei Strandung zur Abwendung der Nehmung.
-* § 706 Z 4 Satz 1 nennt die Ausbesserung eines Reiseschadens ‚insbesondere‘ als Beispiel der gemeinsamen Gefahr; das Modell lässt das Beispiel allein genügen.
+* § 706 Z 4 Satz 1 nennt die Ausbesserung eines Reiseschadens ‚insbesondere‘ innerhalb des Tatbestands ‚Vermeidung einer gemeinsamen Gefahr‘. Dass sie ohne diese Gefahr genügt, sagt der Wortlaut nicht: Steht die gemeinsame Gefahr nicht fest, die Ausbesserung aber schon, ist das Ergebnis `offen`.
 * § 706 Z 3 Satz 4 nennt bei unfreiwilliger Strandung die Abbringungskosten und die absichtlichen Schäden; ob ungewollte Schäden aus der Abbringung dazugehören (Satz 2 rechnet die Abbringung zur Strandung, § 700 Abs 1 nennt ferner verursachte Schäden), sagt der Satz nicht: Das Modell gibt `offen`.
-* § 706 Z 5 Satz 2 verweist für die Belohnungen auf §§ 553, 554 und auf §§ 49, 51 der Seemannsordnung. § 553 in der geltenden Fassung regelt die Krankenfürsorge und nennt keine Belohnung; die Belohnung für die Verteidigung steht in § 553b Abs 2 und § 554 Abs 2. Die Seemannsordnung ist im RIS unter diesem Titel nicht gefunden. Das Modell rechnet keine Belohnung.
+* § 706 Z 5 Satz 2 verweist für die Belohnungen auf §§ 553, 554 und auf §§ 49, 51 der Seemannsordnung. § 553 in der geltenden Fassung regelt die Krankenfürsorge und nennt keine Belohnung; die Belohnung für die Verteidigung steht in § 553b Abs 2 und § 554 Abs 2. Die Seemannsordnung ist im RIS unter diesem Titel nicht gefunden. Das Modell rechnet keine Höhe der Belohnung, sondern ordnet sie nur ein. Nach dem Satzbau (‚falls eine Person der Schiffsbesatzung … verwundet oder getötet wird‘) steht sie unter derselben Bedingung wie Heilungs- und Begräbniskosten.
 * § 706 Z 7 Satz 3 nennt die Posten ‚insbesondere‘; andere Posten sind nicht ausgeschlossen.
 
 ## Befunde
 
-* Die Fälle des § 707 sind besondere Haverei, auch wenn der Grundtatbestand erfüllt ist (`fiktion_707`).
+* **Befund:** Geld wegen besonderer Haverei, Reklamekosten und Prangen sind immer besondere Haverei (`fiktion_707`).
+* **Befund:** Der Nothafen wegen Ausbesserung ohne feststehende gemeinsame Gefahr bleibt offen (`nothafen_706`).
 
 ## Nicht modelliert
 
 * Die Verteilung der Anteile (§§ 716 ff) und der Kurswert.
+* Die Beschränkung der Haftung des Reeders nach § 486, auf die § 702 Abs 3 mit ‚nach Maßgabe der §§ 485, 486‘ verweist: Gerechnet ist nur die Zurechnung nach § 485.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -158,8 +160,8 @@ inductive Verteidigungsposten where
   | schiessbedarf
   /-- Heilungs- und Begräbniskosten, falls eine Person der Schiffsbesatzung bei der Verteidigung verwundet oder getötet wird. -/
   | heilungUndBegraebnis (besatzungVerletztOderGetoetet : Wertung)
-  /-- Die Belohnungen (§§ 553, 554 und §§ 49, 51 der Seemannsordnung). -/
-  | belohnung
+  /-- Die Belohnungen (§§ 553, 554 und §§ 49, 51 der Seemannsordnung), unter derselben Bedingung. -/
+  | belohnung (besatzungVerletztOderGetoetet : Wertung)
   deriving DecidableEq, Repr
 
 /-- Ein Schaden oder Kostenposten samt den Tatsachen, die der Text an ihn knüpft. `erfordernisse` sind die Erfordernisse der §§ 700, 702, 703, soweit die Nummer nichts Besonderes bestimmt. -/
@@ -174,7 +176,7 @@ inductive Posten where
   | leichtern (imRegelmaessigenVerlauf erfordernisse : Wertung)
   /-- § 706 Z 3: Strandung; vorsätzlich zur Abwendung des Untergangs oder der Nehmung oder nicht. -/
   | strandung (vorsaetzlichZurRettung : Wertung) (posten : Strandungsposten) (erfordernisse : Wertung)
-  /-- § 706 Z 4: Nothafen: Vermeidung gemeinsamer Gefahr oder notwendige Ausbesserung eines Reiseschadens. -/
+  /-- § 706 Z 4: Nothafen zur Vermeidung gemeinsamer Gefahr, ‚insbesondere‘ bei notwendiger Ausbesserung eines Reiseschadens. -/
   | nothafen (gemeinsameGefahr notwendigeAusbesserung : Wertung) (kosten : Nothafenkosten) (erfordernisse : Wertung)
   /-- § 706 Z 5: Verteidigung gegen Feinde oder Seeräuber (Beschädigungen, Schießbedarf, Heilung und Begräbnis eines Besatzungsmitglieds, Belohnungen). -/
   | verteidigung (posten : Verteidigungsposten) (erfordernisse : Wertung)
@@ -196,11 +198,11 @@ inductive Posten where
 def grundtatbestand700 (vorsaetzlich zweck gefahr : Wertung) : Wertung :=
   Wertung.und vorsaetzlich (Wertung.und zweck gefahr)
 
-/-- § 706 Z 5 Satz 2: Die Bedingung des Verteidigungspostens: Heilungs- und Begräbniskosten nur bei verwundeter oder getöteter Person der Besatzung. -/
+/-- § 706 Z 5 Satz 2: Die Bedingung des Verteidigungspostens: Heilungs- und Begräbniskosten und die Belohnungen nur bei verwundeter oder getöteter Person der Besatzung. -/
 def verteidigungBedingung (p : Verteidigungsposten) : Wertung :=
   match p with
-  | .heilungUndBegraebnis w => w
-  | .beschaedigung | .schiessbedarf | .belohnung => .ja
+  | .heilungUndBegraebnis w | .belohnung w => w
+  | .beschaedigung | .schiessbedarf => .ja
 
 /-- Die Voraussetzungen der Strandung nach § 706 Z 3 Satz 1 bis 4: Vorsätzliche Rettungsstrandung trägt alle Posten; sonst die Abbringungskosten und die absichtlich zur Abbringung zugefügten Schäden, nicht die Strandungsschäden; sonstige Schäden aus der Abbringung bleiben dann offen. -/
 def strandungEinordnung (vorsatz : Wertung) (p : Strandungsposten) (erf : Wertung) : Einordnung :=
@@ -208,6 +210,13 @@ def strandungEinordnung (vorsatz : Wertung) (p : Strandungsposten) (erf : Wertun
   | .abbringungskosten | .absichtlicherSchadenZurAbbringung => alsGrosse erf
   | .strandungsschaden => alsGrosse (Wertung.und vorsatz erf)
   | .schadenDurchAbbringung => alsGrosse (Wertung.und (Wertung.oder vorsatz .offen) erf)
+
+/-- § 706 Z 4 Satz 1: Ist der Grund gegeben? Bei feststehender gemeinsamer Gefahr `ja`. Fehlt sie und ist auch keine Ausbesserung nötig, `nein`; steht die Gefahr nicht fest, die Ausbesserung aber oder die ist offen, `offen`, denn die Ausbesserung ist nur ein Beispiel innerhalb des Gefahrtatbestands. -/
+def nothafenGrund (gemeinsameGefahr notwendigeAusbesserung : Wertung) : Wertung :=
+  match gemeinsameGefahr, notwendigeAusbesserung with
+  | .ja, _ => .ja
+  | g, .nein => g
+  | _, _ => .offen
 
 /-- § 706 Z 4 Satz 2: Die Kostenarten mit ihren eigenen Bedingungen. -/
 def nothafenBedingung (k : Nothafenkosten) : Wertung :=
@@ -261,7 +270,7 @@ def einordnen (p : Posten) : Einordnung :=
     | .nein => alsGrosse e
     | .offen => if e = .nein then .nichtGrosse else .offen
   | .strandung v q e => strandungEinordnung v q e
-  | .nothafen g a k e => alsGrosse (Wertung.und (Wertung.oder g a) (Wertung.und (nothafenBedingung k) e))
+  | .nothafen g a k e => alsGrosse (Wertung.und (nothafenGrund g a) (Wertung.und (nothafenBedingung k) e))
   | .verteidigung q e => alsGrosse (Wertung.und (verteidigungBedingung q) e)
   | .loskauf a b e => alsGrosse (Wertung.und a (Wertung.und b e))
   | .geld a q e => alsGrosse (Wertung.und a (Wertung.und (geldBedingung q) e))
@@ -301,10 +310,14 @@ theorem strandung_706_gdw (v : Wertung) :
       einordnen (.strandung .nein .strandungsschaden .ja) = .nichtGrosse := by
   cases v <;> decide
 
-/-- **Befund (§ 706 Z 4):** Unterbringung am Land und die Ladungskosten brauchen ihre eigene Bedingung; ohne Nothafen-Grund ist nichts große Haverei. -/
+/-- **Befund (§ 706 Z 4):** Die gemeinsame Gefahr trägt den Grund; Ausbesserung ohne sie bleibt offen; Unterbringung am Land und die Ladungskosten brauchen ihre eigene Bedingung; fehlen Gefahr und Ausbesserung, ist es keine große Haverei. -/
 theorem nothafen_706 :
     einordnen (.nothafen .ja .nein .einUndAuslaufen .ja) = .grosse ∧
-      einordnen (.nothafen .nein .ja .aufenthaltSchiff .ja) = .grosse ∧
+      einordnen (.nothafen .nein .ja .aufenthaltSchiff .ja) = .offen ∧
+      einordnen (.nothafen .offen .ja .aufenthaltSchiff .ja) = .offen ∧
+      einordnen (.nothafen .offen .nein .aufenthaltSchiff .ja) = .offen ∧
+      einordnen (.nothafen .ja .offen .aufenthaltSchiff .ja) = .grosse ∧
+      einordnen (.nothafen .nein .offen .aufenthaltSchiff .ja) = .offen ∧
       einordnen (.nothafen .nein .nein .heuerUndKost .ja) = .nichtGrosse ∧
       einordnen (.nothafen .ja .ja (.unterbringungAmLand .nein) .ja) = .nichtGrosse ∧
       einordnen (.nothafen .ja .ja (.verbringenDerLadung .ja) .ja) = .grosse ∧
@@ -313,7 +326,9 @@ theorem nothafen_706 :
 /-- **Befund (§ 706 Z 5 bis 7):** Verteidigung, Loskauf und Geldbeschaffung brauchen ihre Lage; die Bodmereiprämie nur bei Bodmerei, die Versicherungsprämie nur ohne. -/
 theorem faelle_706_z5_z7 :
     einordnen (.verteidigung .beschaedigung .ja) = .grosse ∧ einordnen (.verteidigung (.heilungUndBegraebnis .nein) .ja) = .nichtGrosse ∧
-      einordnen (.verteidigung (.heilungUndBegraebnis .ja) .ja) = .grosse ∧ einordnen (.loskauf .ja .ja .ja) = .grosse ∧
+      einordnen (.verteidigung (.heilungUndBegraebnis .ja) .ja) = .grosse ∧ einordnen (.verteidigung (.belohnung .nein) .ja) = .nichtGrosse ∧
+      einordnen (.verteidigung (.belohnung .ja) .ja) = .grosse ∧ einordnen (.verteidigung (.belohnung .offen) .ja) = .offen ∧
+      einordnen (.loskauf .ja .ja .ja) = .grosse ∧
       einordnen (.loskauf .nein .ja .ja) = .nichtGrosse ∧ einordnen (.loskauf .ja .nein .ja) = .nichtGrosse ∧
       einordnen (.geld .ja (.bodmereipraemie .ja) .ja) = .grosse ∧ einordnen (.geld .ja (.bodmereipraemie .nein) .ja) = .offen ∧
       einordnen (.geld .ja (.versicherungspraemie .nein) .ja) = .grosse ∧ einordnen (.geld .ja (.versicherungspraemie .ja) .ja) = .offen ∧
@@ -389,11 +404,11 @@ structure Folgen702 where
   verguetungEigenerSchaden : Wertung
   /-- Ist er den Beitragspflichtigen für deren Verlust verantwortlich? -/
   ersatzpflicht : Wertung
-  /-- Trägt der Reeder die Folgen (§§ 485, 486)? -/
+  /-- Trägt der Reeder die Folgen nach § 485? Die Beschränkung nach § 486 ist nicht gerechnet. -/
   reederTraegt : Wertung
   deriving DecidableEq, Repr
 
-/-- § 702 Abs 1 bis 3: Die Gefahr ist verschuldet; die Anwendung der großen Haverei bleibt. Der schuldige Beteiligte bekommt wegen seines Schadens keine Vergütung und haftet den Beitragspflichtigen; bei Verschulden der Besatzung trägt der Reeder die Folgen nach § 485 (Eingabe, ob er Reeder ist).
+/-- § 702 Abs 1 bis 3: Die Gefahr ist verschuldet; die Anwendung der großen Haverei bleibt. Der schuldige Beteiligte bekommt wegen seines Schadens keine Vergütung und haftet den Beitragspflichtigen; bei Verschulden der Besatzung trägt der Reeder die Folgen nach § 485 (Eingabe, ob er Reeder ist); die Haftungsbeschränkung nach § 486 ist nicht gerechnet.
 
 @key p702/abs1
 @key p702/abs2

@@ -6,7 +6,7 @@ import AustrianLawLean.UGB.Schiffer
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 534 (`NOR12022065`), § 543 (`NOR12022074`), § 544 (`NOR12022075`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Schiffer‘ (Inkrafttreten laut RIS: 1. 3. 1939). **Geltung (RIS, 17. 12. 2026):** Der RIS-Text der §§ 534, 543 und 544 trägt keinen Aufhebungs- und keinen Derogationsvermerk; die Konsolidierung nennt keine spätere Änderung. Zur Geltung des Fünften Buches insgesamt gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht ohne praktischen Anwendungsfall, kein authentischer Text, Vermerke ‚aufgehoben‘ nur bei § 474 und ‚derogiert‘ bei § 521 und § 566 Abs 2. Das Modell rechnet nach dem RIS-Text. Modelliert ist, wie weit die Befugnisse des Schiffers dem Reeder gegenüber reichen und welche Pflichten er ihm gegenüber hat (§ 534: Unterrichtung und Einholen von Verhaltungsmaßregeln, außergewöhnliche Reparaturen und Anschaffungen, Wahl der Maßregel mit dem geringsten Nachteil, Rechnungslegung), dass er Zuwendungen Dritter dem Reeder als Einnahme in Rechnung zu bringen hat (§ 543) und was er bei Verladung eigener Güter schuldet (§ 544). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; ‚nein‘ steht nur, wo der Text es bestimmt oder eine notwendige Bedingung feststehend fehlt.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Schiffer‘ (Inkrafttreten laut RIS: 1. 3. 1939). **Geltung (RIS, 17. 12. 2026):** Der RIS-Text der §§ 534, 543 und 544 trägt keinen Aufhebungs- und keinen Derogationsvermerk; die Konsolidierung nennt keine spätere Änderung. Zur Geltung des Fünften Buches insgesamt gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w, kein authentischer Text, Vermerke ‚aufgehoben‘ nur bei § 474 und ‚derogiert‘ bei § 521 und § 566 Abs 2. Das Modell rechnet nach dem RIS-Text. Modelliert ist, wie weit die Befugnisse des Schiffers dem Reeder gegenüber reichen und welche Pflichten er ihm gegenüber hat (§ 534: Unterrichtung und Einholen von Verhaltungsmaßregeln, außergewöhnliche Reparaturen und Anschaffungen, Wahl der Maßregel mit dem geringsten Nachteil, Rechnungslegung), dass er Zuwendungen Dritter dem Reeder als Einnahme in Rechnung zu bringen hat (§ 543) und was er bei Verladung eigener Güter schuldet (§ 544). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; ‚nein‘ steht nur, wo der Text es bestimmt oder eine notwendige Bedingung feststehend fehlt.
 
 Zitate:
 * **§ 534 UGB:**
@@ -52,7 +52,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Annahmen:**
 * Beträge in ganzen Cent. ‚Nachteil‘ ist als Zahl in Cent eingegeben (der Text nennt keine Maßeinheit). Tatsachen (Anlass, Vorhandensein einer Weisung) sind Pflichteingaben; unbestimmte Rechtsbegriffe (erheblich, Gestattung durch die Umstände, Notwendigkeit, Einwilligung) sind Wertungen mit Voreinstellung ‚offen‘.
-* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, ohne praktischen Anwendungsfall).
+* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, selten angewendet).
 
 ## Nicht modelliert
 

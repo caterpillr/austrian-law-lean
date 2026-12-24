@@ -6,7 +6,7 @@ import AustrianLawLean.UGB.AbnahmeStueckgueterHaftungVerfrachter
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 671 (`NOR12022208`), § 672 (`NOR12022209`), § 673 (`NOR12022210`), § 674 (`NOR12022211`).
 
-Fünftes Buch ‚Seehandel‘, Fünfter Abschnitt ‚Frachtgeschäft zur Beförderung von Reisenden‘. Laut RIS in Kraft: §§ 671, 672, 674 seit 1. 3. 1939, § 673 seit 1. 1. 1940; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht ohne praktischen Anwendungsfall (Paket 10). **Vorrang:** Für heutige Seereisen gehen, soweit sie gelten, die Verordnung (EG) Nr. 392/2009 (Haftung für Reisende und Gepäck auf See) und die Verordnung (EU) Nr. 1177/2010 (Fahrgastrechte, auch Unterbringung bei Ausfall oder Verspätung) vor; der Anwendungsbereich steht im Kopf des Moduls zum Überfahrtsgeld. Gerechnet ist nur der UGB-Text.
+Fünftes Buch ‚Seehandel‘, Fünfter Abschnitt ‚Frachtgeschäft zur Beförderung von Reisenden‘. Laut RIS in Kraft: §§ 671, 672, 674 seit 1. 3. 1939, § 673 seit 1. 1. 1940; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10). **Vorrang:** Für heutige Seereisen gehen, soweit sie gelten, die Verordnung (EG) Nr. 392/2009 (Haftung für Reisende und Gepäck auf See) und die Verordnung (EU) Nr. 1177/2010 (Fahrgastrechte, auch Unterbringung bei Ausfall oder Verspätung) vor; der Anwendungsbereich steht im Kopf des Moduls zum Überfahrtsgeld. Gerechnet ist nur der UGB-Text.
 
 Zitate:
 * **§ 671 UGB:**
@@ -41,7 +41,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* Die Haftung für Kostbarkeiten im übernommenen Reisegut verlangt die Angabe von Art oder Wert bei der Übergabe (`kostbarkeiten_673_gdw`).
+* **Befund:** Für Wertsachen im übernommenen Reisegut haftet der Verfrachter nur, wenn Art oder Wert bei der Übergabe angegeben waren (`kostbarkeiten_673_gdw`).
 
 ## Nicht modelliert
 

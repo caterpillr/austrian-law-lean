@@ -7,11 +7,11 @@ import AustrianLawLean.UGB.AbnahmeStueckgueterHaftungVerfrachter
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 658 (`NOR12022193`), § 659 (`NOR12022194`), § 660 (`NOR12022195`), § 661 (`NOR12022196`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an die Haftung des Verfrachters (§§ 606 bis 609). Laut RIS in Kraft: §§ 658, 659, 661 seit 1. 1. 1940, § 660 seit 15. 4. 1981 (eine frühere Fassung des § 660 ist im RIS nicht gespeichert). **Geltung:** formell geltendes Recht ohne praktischen Anwendungsfall (Paket 10; RIS-Anmerkung zu § 662). Modelliert ist: der Bezugsort und die Bezugszeit des Wertersatzes (§ 658), die Höhe bei Verlust und Beschädigung mit den Abzügen (§§ 658, 659), der Höchstbetrag je Packung oder Einheit samt Ausnahme und Umrechnung in Euro (§ 660), Ort und Zeit des Kurswerts (§ 661). Die Haftung selbst ist nicht neu gerechnet: ob sie besteht, ist die Antwort zu §§ 606 bis 609 (Modul zur Haftung des Verfrachters); ohne feststehende Haftung wird keine Zahl ausgegeben.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an die Haftung des Verfrachters (§§ 606 bis 609). Laut RIS in Kraft: §§ 658, 659, 661 seit 1. 1. 1940, § 660 seit 15. 4. 1981 (eine frühere Fassung des § 660 ist im RIS nicht gespeichert). **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10; RIS-Anmerkung zu § 662). Modelliert ist: der Bezugsort und die Bezugszeit des Wertersatzes (§ 658), die Höhe bei Verlust und Beschädigung mit den Abzügen (§§ 658, 659), der Höchstbetrag je Packung oder Einheit samt Ausnahme und Umrechnung in Euro (§ 660), Ort und Zeit des Kurswerts (§ 661). Die Haftung selbst ist nicht neu gerechnet: ob sie besteht, ist die Antwort zu §§ 606 bis 609 (Modul zur Haftung des Verfrachters); ohne feststehende Haftung wird keine Zahl ausgegeben.
 
 **Umrechnung (§ 660).** Der RIS-Text nennt den Höchstbetrag in Schilling; § 906 UGB (im RIS vom 24. 12. 2026) enthält dafür keine Anpassung. Nach Art. 14 der Verordnung (EG) Nr. 974/98 sind Bezugnahmen auf nationale Währungseinheiten in Rechtsinstrumenten, die am Ende der Übergangszeit bestehen, ‚als Bezugnahme auf die Euro-Einheit entsprechend dem jeweiligen Umrechnungskurs‘ zu verstehen (Art. 14 bis 16 gelten ab Ende der Übergangszeit, 31. 12. 2001 laut Art. 1); Kurs 13,7603 Schilling je Euro (Verordnung (EG) Nr. 2866/98), Rundung auf den nächstliegenden Cent, in der Mitte aufwärts (Art. 5 der Verordnung (EG) Nr. 1103/97; Art. 4 Abs 2: Kurs nicht runden). 10 000 S sind daher 726,73 Euro. Gerechnet wird der Euro-Betrag erst ab dem 1. 1. 2002; davor keine Antwort in Euro.
 
-**Vorrang:** Österreich ist Vertragsstaat der Hamburger Regeln (Übereinkommen der Vereinten Nationen über die Güterbeförderung auf See; so OGH 7Ob212/10t); wo sie nach ihrem Art. 2 gelten, gehen sie vor. Ihr Inhalt ist nicht modelliert und nicht nachgelesen; gerechnet ist nur der UGB-Text.
+Gerechnet ist nur der UGB-Text; der Inhalt der Hamburger Regeln ist nicht modelliert.
 
 Zitate:
 * **§ 658 UGB:**
@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026: je Paragraph ‚UGB §N‘ und ‚HGB §N‘ (Justiz, Rechtssätze, bis 100 Treffer) für §§ 658 bis 661 (je 0 Treffer). Daneben die Wörter Haverei, Konnossement, Überfahrt, Überfahrtsgeld, Schiffsreise, Kreuzfahrt und Verfrachter in Rechtssätzen und Entscheidungstexten (Justiz und VwGH). Der VfGH wurde nicht abgefragt. Im Volltext der Entscheidungen:
 
-* § 660: OGH 7Ob212/10t (29. 6. 2011): Die Vorinstanzen sprachen für den Verlust des Transportguts nach § 660 UGB 726,73 EUR zu (‚10.000 ATS = 726,73 EUR‘) und wiesen das Mehrbegehren ab; die Revision blieb erfolglos, entschieden hat der OGH nur über die Anwendbarkeit der Hamburger Regeln, nicht über § 660. Die Umrechnung des Modells entspricht dem Betrag.
+* § 660: OGH 7Ob212/10t (29. 6. 2011): Die Vorinstanzen sprachen für den Verlust des Transportguts nach § 660 UGB 726,73 EUR zu (»10.000 ATS = 726,73 EUR«) und wiesen das Mehrbegehren ab; die Revision blieb erfolglos, entschieden hat der OGH nur über die Anwendbarkeit der Hamburger Regeln, nicht über § 660. Die Umrechnung des Modells entspricht dem Betrag.
 
 ## Spannungen
 
@@ -39,7 +39,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * §§ 658 und 659 sagen ‚den gemeinen Handelswert oder den gemeinen Wert‘ und nicht, welcher gilt, wenn beide ermittelt sind und auseinandergehen; das Modell gibt dann die Spanne beider Beträge.
-* § 658 Abs 2 ersetzt nur den Ort. Die Zeit des Abs 1 (Beginn der Löschung, sonst Ankunft) bleibt am neuen Ort; endet die Reise durch Verlust des Schiffes, gibt es weder Löschung noch Ankunft, die Zeit ist dann offen.
+* § 658 Abs 2 ersetzt nur den Ort. Die Zeit des Abs 1 (Beginn der Löschung, sonst Ankunft) bleibt am neuen Ort: Ort und Zeit werden daher getrennt gerechnet, `ort658` und `zeit658`; endet die Reise durch Verlust des Schiffes, gibt es weder Löschung noch Ankunft, die Zeit ist dann offen.
 * § 658 Abs 1 zieht neben ‚Zöllen und sonstigen Kosten‘ auch die ersparte ‚Fracht‘ ab, § 659 nennt nur ‚Zöllen und sonstigen Kosten‘. Das Modell zieht daher bei Beschädigung keine Fracht ab.
 * § 659 nennt als Zeit und Ort den Bestimmungsort zur Zeit der Löschung; ob § 658 Abs 2 bei nicht erreichtem Bestimmungsort auch für die Beschädigung gilt, sagt der Text nicht. `bezug658` ist für § 658 gerechnet.
 * Die Abzüge gehen nicht unter null; was bei höheren Ersparnissen als Ersatzwert gilt, sagt der Text nicht anders.
@@ -48,8 +48,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* Bei Beschädigung wird die ersparte Fracht nicht abgezogen, bei Verlust schon (`fracht_nur_bei_verlust`).
-* Der Höchstbetrag gilt je Packung oder Einheit und fällt nur weg, wenn Art und Wert angegeben und ins Konnossement aufgenommen sind (`deckel_660_gdw`); er gibt nie mehr als den Schaden (`deckel_nie_ueber_schaden`).
+* **Befund:** Endet die Reise anderswo und wird dort entlöscht, zählt der Wert bei Beginn der Löschung an diesem Ort, sonst bei der Ankunft (`bezug_658_beispiele`).
+* **Befund:** Der Höchstbetrag je Packung oder Einheit fällt nur weg, wenn Art und Wert vor der Einladung angegeben und ins Konnossement aufgenommen sind (`deckel_660_gdw`).
 
 ## Nicht modelliert
 
@@ -58,7 +58,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 658 bis 661 UGB (Seehandel: Höhe des Ersatzes, Höchstbetrag 10 000 S je Einheit in Euro, Kurswert) | `ersatz_verlust_gdw`, `ersatz_beschaedigung_gdw`, `deckel_660_gdw`, `umrechnung_660`
+-- Modultabelle: §§ 658 bis 661 UGB (Seehandel: Höhe des Ersatzes, Höchstbetrag 10 000 S je Einheit in Euro, Kurswert) | `ersatz_verlust_wert`, `ersatz_beschaedigung_wert`, `deckel_660_gdw`, `umrechnung_660`
 
 namespace AustrianLawLean.UGB.ErsatzHoeheHoechstbetrag
 
@@ -87,33 +87,49 @@ inductive Zeit658 where
   | offen
   deriving DecidableEq, Repr
 
-/-- Wie die Reise verlaufen ist. -/
+/-- Ob und wie die Reise den Bestimmungsort erreicht. -/
 inductive Reiseverlauf658 where
-  /-- Der Bestimmungsort wird erreicht und das Schiff dort entlöscht. -/
-  | bestimmungsortEntloescht
-  /-- Der Bestimmungsort wird erreicht, das Schiff aber dort nicht entlöscht. -/
-  | bestimmungsortNichtEntloescht
+  /-- Der Bestimmungsort wird erreicht. -/
+  | bestimmungsortErreicht
   /-- Der Bestimmungsort wird nicht erreicht, die Reise endet anders. -/
   | nichtErreicht
   /-- Die Reise endet durch Verlust des Schiffes. -/
   | schiffsverlust
   deriving DecidableEq, Repr
 
-/-- § 658 Abs 1 und 2 (ebenso § 661 Satz 2 für den Kurs): Ort und Zeit nach dem Reiseverlauf. Bei nicht erreichtem Bestimmungsort tritt der Ort des Reiseendes, beim Verlust des Schiffes der Ort der Sicherheit an seine Stelle; dort gilt die Zeit des Abs 1, beim Verlust ist sie offen.
+/-- § 658 Abs 1 und 2: der maßgebende Ort. Bei nicht erreichtem Bestimmungsort tritt der Ort des Reiseendes, beim Verlust des Schiffes der Ort der Sicherheit an seine Stelle.
 
 @key p658/abs2 -/
-def bezug658 (r : Reiseverlauf658) : Ort658 × Zeit658 :=
+def ort658 (r : Reiseverlauf658) : Ort658 :=
   match r with
-  | .bestimmungsortEntloescht => (.bestimmungsort, .beginnLoeschung)
-  | .bestimmungsortNichtEntloescht => (.bestimmungsort, .ankunft)
-  | .nichtErreicht => (.reiseende, .ankunft)
-  | .schiffsverlust => (.ortDerSicherheit, .offen)
+  | .bestimmungsortErreicht => .bestimmungsort
+  | .nichtErreicht => .reiseende
+  | .schiffsverlust => .ortDerSicherheit
 
-/-- **Befund (§ 658 Abs 1, 2):** vier Lagen. -/
+/-- § 658 Abs 1: die maßgebende Zeit, auch am Ort nach Abs 2: der Beginn der Löschung, wird an diesem Ort nicht entlöscht, die Ankunft; beim Verlust des Schiffes ergibt der Text keine Zeit. `entloescht` sagt, ob das Schiff am maßgebenden Ort entlöscht wird.
+
+@key p658/abs1 -/
+def zeit658 (r : Reiseverlauf658) (entloescht : Wertung) : Zeit658 :=
+  match r with
+  | .schiffsverlust => .offen
+  | _ =>
+    match entloescht with
+    | .ja => .beginnLoeschung
+    | .nein => .ankunft
+    | .offen => .offen
+
+/-- § 658 Abs 1 und 2 (Ort und Zeit zusammen). -/
+def bezug658 (r : Reiseverlauf658) (entloescht : Wertung) : Ort658 × Zeit658 :=
+  (ort658 r, zeit658 r entloescht)
+
+/-- **Befund (§ 658 Abs 1, 2):** die vier Lagen (erreicht oder nicht, entlöscht oder nicht) und der Schiffsverlust. -/
 theorem bezug_658_beispiele :
-    bezug658 .bestimmungsortEntloescht = (.bestimmungsort, .beginnLoeschung) ∧
-      bezug658 .bestimmungsortNichtEntloescht = (.bestimmungsort, .ankunft) ∧
-      bezug658 .nichtErreicht = (.reiseende, .ankunft) ∧ bezug658 .schiffsverlust = (.ortDerSicherheit, .offen) := by decide
+    bezug658 .bestimmungsortErreicht .ja = (.bestimmungsort, .beginnLoeschung) ∧
+      bezug658 .bestimmungsortErreicht .nein = (.bestimmungsort, .ankunft) ∧
+      bezug658 .nichtErreicht .ja = (.reiseende, .beginnLoeschung) ∧
+      bezug658 .nichtErreicht .nein = (.reiseende, .ankunft) ∧
+      bezug658 .nichtErreicht .offen = (.reiseende, .offen) ∧
+      bezug658 .schiffsverlust .ja = (.ortDerSicherheit, .offen) := by decide
 
 /-! ## §§ 658 und 659: Höhe des Ersatzes -/
 
@@ -151,14 +167,14 @@ def ersatzBeschaedigungCent (haftung : Wertung) (wOhne : Werte) (verkaufswertBes
   | _, _, _ => none
 
 /-- **Befund (§ 658):** Mit einem bekannten Wert ist der Ersatz der Wert weniger alle Ersparnisse, nie mehr als der Wert. -/
-theorem ersatz_verlust_gdw (x z f a : Nat) :
+theorem ersatz_verlust_wert (x z f a : Nat) :
     ersatzVerlustCent .ja ⟨some x, none⟩ z f = some (x - (z + f), x - (z + f)) ∧ x - (z + f) ≤ x ∧
       ersatzVerlustCent .nein ⟨some x, none⟩ z f = none ∧ ersatzVerlustCent .offen ⟨some x, none⟩ z f = none ∧
       ersatzVerlustCent .ja ⟨some x, some a⟩ z f = some (min x a - (z + f), max x a - (z + f)) := by
   refine ⟨rfl, Nat.sub_le _ _, rfl, rfl, rfl⟩
 
 /-- **Befund (§ 659):** Der Ersatz ist die Wertminderung weniger die ersparten Zölle und Kosten; ohne Verkaufswert oder ohne Haftung keine Zahl. -/
-theorem ersatz_beschaedigung_gdw (x v z : Nat) :
+theorem ersatz_beschaedigung_wert (x v z : Nat) :
     ersatzBeschaedigungCent .ja ⟨some x, none⟩ (some v) z = some ((x - v) - z, (x - v) - z) ∧ (x - v) - z ≤ x ∧
       ersatzBeschaedigungCent .ja ⟨some x, none⟩ none z = none ∧ ersatzBeschaedigungCent .nein ⟨some x, none⟩ (some v) z = none := by
   refine ⟨rfl, ?_, rfl, rfl⟩
@@ -191,7 +207,7 @@ theorem umrechnung_660 : centAusGroschen 1000000 = 72673 ∧ centAusGroschen 137
 /-- **Befund (§ 660):** Rundungsgrenzen der Umrechnung: 1 837 Groschen sind knapp unter einem halben Cent über 133 Cent (133), 135 766 Groschen knapp darüber (9 867). -/
 theorem umrechnung_660_grenzen : centAusGroschen 1837 = 133 ∧ centAusGroschen 135766 = 9867 := by decide
 
-/-- § 660: Der Höchstbetrag je Packung oder Einheit in Cent ab dem 1. 1. 2002; davor lautet er auf Schilling, und in Euro wird nichts gerechnet. -/
+/-- § 660: Der Höchstbetrag je Packung oder Einheit in Cent ab dem 1. 1. 2002; davor lautet er auf Schilling, und in Euro wird nichts gerechnet. `tag` ist der Tag, für den der Betrag in Euro ausgedrückt wird; § 660 sagt nicht, ob das der Tag des Schadens, der Zahlung oder des Urteils ist, und das Modell wählt ihn nicht. -/
 def hoechstbetragCent (tag : Datum) : Option Nat :=
   if Datum.le ⟨2002, 1, 1⟩ tag then some (centAusGroschen 1000000) else none
 
@@ -211,7 +227,7 @@ structure Angabe660 where
 def ausnahme660 (a : Angabe660) : Wertung :=
   Wertung.und a.art (Wertung.und a.wert (Wertung.und a.vorEinladung a.imKonnossement))
 
-/-- § 660: Der Ersatz je Packung oder Einheit in Cent, als Spanne: mit Ausnahme der Schaden, ohne sie höchstens der Höchstbetrag, bei offener Ausnahme zwischen beiden. Ohne Höchstbetrag in Euro (vor 2002) keine Zahl.
+/-- § 660: Der Ersatz je Packung oder Einheit in Cent, als Spanne: mit Ausnahme der Schaden, ohne sie höchstens der Höchstbetrag, bei offener Ausnahme zwischen beiden. Ohne Höchstbetrag in Euro (vor 2002) keine Zahl. `tag` wie bei `hoechstbetragCent` (Tag, für den der Euro-Betrag gerechnet wird; der Text sagt ihn nicht).
 
 @key p660/t1 -/
 def ersatzJeEinheitCent (tag : Datum) (a : Angabe660) (schadenCent : Nat) : Option (Nat × Nat) :=
@@ -244,19 +260,16 @@ theorem deckel_660_beispiele :
 
 /-! ## § 661: Kurswert -/
 
-/-- § 661: Ort und Zeit, deren Kurswert für die Umrechnung maßgebend ist: Satz 1 die Ankunft des Schiffes am Bestimmungsort; wird der nicht erreicht, gilt § 658 Abs 2 sinngemäß. Beim Schiffsverlust ergibt sich keine Ankunft.
+/-- § 661: Ort und Zeit, deren Kurswert für die Umrechnung maßgebend ist: Satz 1 die Ankunft des Schiffes am Bestimmungsort; wird der nicht erreicht, gilt § 658 Abs 2 sinngemäß (nur der Ort). Beim Schiffsverlust ergibt sich keine Ankunft.
 
 @key p661/t1/satz1
 @key p661/t1/satz2 -/
 def bezugKurs661 (r : Reiseverlauf658) : Ort658 × Zeit658 :=
-  match r with
-  | .bestimmungsortEntloescht => (.bestimmungsort, .ankunft)
-  | _ => bezug658 r
+  (ort658 r, zeit658 r .nein)
 
-/-- **Befund (§ 661):** Am Bestimmungsort ist es immer die Ankunft (auch wenn dort entlöscht wird); sonst wie § 658 Abs 2. -/
+/-- **Befund (§ 661):** Es ist immer die Ankunft, außer beim Schiffsverlust; der Ort ist der des § 658 Abs 2. -/
 theorem kurs_661_gdw (r : Reiseverlauf658) :
-    (bezugKurs661 r).1 = (bezug658 r).1 ∧
-      ((bezugKurs661 r).2 = .ankunft ↔ r ≠ .schiffsverlust) := by
+    (bezugKurs661 r).1 = ort658 r ∧ ((bezugKurs661 r).2 = .ankunft ↔ r ≠ .schiffsverlust) := by
   cases r <;> decide
 
 end AustrianLawLean.UGB.ErsatzHoeheHoechstbetrag

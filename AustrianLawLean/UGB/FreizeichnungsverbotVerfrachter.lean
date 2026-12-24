@@ -6,7 +6,7 @@ import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 662 (`NOR12022197`), § 663 (`NOR12022198`), § 663a (`NOR12022199`), § 663b (`NOR12022200`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘. Alle vier Bestimmungen stehen laut RIS seit 1. 1. 1940 in Kraft; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht ohne praktischen Anwendungsfall. Die RIS-Anmerkung zu § 662 sagt, die Bestimmung sei nach Art. 2 der Verordnung dRGBl. I S 2501/1939 in den dort umschriebenen Fällen nicht anwendbar; solche Fälle seien im derzeitigen Geltungsbereich nicht denkbar, weil es keine österreichischen Häfen gibt. **Vorrang:** Österreich ist Vertragsstaat der Hamburger Regeln (Übereinkommen der Vereinten Nationen über die Güterbeförderung auf See; so OGH 7Ob212/10t); wo sie nach ihrem Art. 2 gelten, gehen sie vor. Ihr Inhalt ist nicht modelliert und nicht nachgelesen; gerechnet ist nur der UGB-Text. Modelliert ist eine Entscheidung: Ist eine Vereinbarung über die Haftung des Verfrachters nach diesen Bestimmungen unwirksam? Die Antwort betrifft nur das Verbot der §§ 662 bis 663a; eine nicht erfasste Vereinbarung ist damit nicht schon wirksam.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘. Alle vier Bestimmungen stehen laut RIS seit 1. 1. 1940 in Kraft; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w. Die RIS-Anmerkung zu § 662 sagt, die Bestimmung sei nach Art. 2 der Verordnung dRGBl. I S 2501/1939 in den dort umschriebenen Fällen nicht anwendbar; solche Fälle seien im derzeitigen Geltungsbereich nicht denkbar, weil es keine österreichischen Häfen gibt. Gerechnet ist nur der UGB-Text; der Inhalt der Hamburger Regeln ist nicht modelliert. Modelliert ist eine Entscheidung: Ist eine Vereinbarung über die Haftung des Verfrachters nach diesen Bestimmungen unwirksam? Die Antwort betrifft nur das Verbot der §§ 662 bis 663a; eine nicht erfasste Vereinbarung ist damit nicht schon wirksam.
 
 Zitate:
 * **§ 662 UGB:**
@@ -42,12 +42,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 * § 662 Abs 1 nennt in einer Aufzählung ‚§ 563 Abs. 2‘ unter der Schadensersatzpflicht; § 563 Abs. 2 lautet, dass die Verpflichtungen des Verfrachters gegenüber anderen Personen durch Abs. 1 nicht berührt werden. Das Modell nimmt die Aufzählung wörtlich und prüft die Verweisung nicht.
 * Die Voraussetzung ‚Ist ein Konnossement ausgestellt‘ steht in Abs 1 Satz 1; ohne Konnossement ist nach diesem Text keine Vereinbarung verboten. Für die Erweiterung der Haftung (Abs 3) ohne Konnossement gibt das Modell `offen`.
 * § 663a sagt, § 662 gelte bei Raumverfrachtung mit Konnossement ab der Begebung an einen Dritten; davor ist § 662 auf die Raumverfrachtung nach dieser Lesart nicht anwendbar. Raumverfrachtung ist hier jeder Frachtvertrag nach § 556 Nr. 1 (das Schiff im ganzen, ein Teil oder ein Raum).
-* § 663 Abs 2 Z 4 nimmt ‚Chartepartien‘ aus; das Modell nimmt das als Vereinbarung, die in der Chartepartie selbst zwischen den Vertragsparteien getroffen ist, unabhängig davon, dass das begebene Konnossement nach § 663a erfasst ist.
+* § 663 Abs 2 Z 4 nimmt ‚Chartepartien‘ aus. Das Modell liest das als Ausnahme für die Vereinbarung in der Chartepartie zwischen deren Parteien. Soll sie gegenüber einem Dritten wirken, an den das Konnossement begeben wurde, gilt nach § 663a der § 662; das ist eine Eingabe (`zwischenParteienDerChartepartie`).
 * § 663b nennt die Reichspost; dafür gibt es heute keinen Adressaten.
 
 ## Befunde
 
-* Eine Ausnahme des § 663 oder ihre Unanwendbarkeit nach § 663a schlägt den Ausschluss: Das Verbot greift dann nicht (`ausnahme_schlaegt_verbot`).
+* **Befund:** Die Ausnahme für Chartepartien wirkt nur zwischen den Parteien; gegenüber dem Dritten, an den das Konnossement begeben wurde, bleibt das Verbot (`chartepartie_663a`).
 
 ## Nicht modelliert
 
@@ -56,7 +56,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 662 bis 663b UGB (Seehandel: Verbot der Freizeichnung, Ausnahmen, Raumverfrachtung) | `unwirksam_662_gdw`, `ausnahme_663_gdw`, `raumverfrachtung_663a`, `erweiterung_662_gdw`
+-- Modultabelle: §§ 662 bis 663b UGB (Seehandel: Verbot der Freizeichnung, Ausnahmen, Raumverfrachtung) | `unwirksam_662_gdw`, `ausnahme_663_faelle`, `chartepartie_663a`, `raumverfrachtung_663a`, `erweiterung_662_gdw`
 
 namespace AustrianLawLean.UGB.FreizeichnungsverbotVerfrachter
 
@@ -112,6 +112,8 @@ structure Ausnahmen663 where
   vermerkNichtAnOrder : Wertung
   /-- Die Vereinbarung ist in der Chartepartie selbst getroffen (Z 4). -/
   chartepartie : Wertung
+  /-- Sie soll zwischen den Parteien der Chartepartie wirken (`ja`), nicht gegenüber einem Dritten, an den das Konnossement begeben wurde (`nein`; Z 4 mit § 663a). Nur bei einer Chartepartie von Bedeutung. -/
+  zwischenParteienDerChartepartie : Wertung
   deriving DecidableEq, Repr
 
 /-- § 663 Abs 2 Z 1: lebende Tiere, oder Deckladung, die als solche bezeichnet ist und so befördert wird. -/
@@ -123,18 +125,23 @@ def ausnahmeZ3 (a : Ausnahmen663) : Wertung :=
   Wertung.und a.nichtHandelsueblich
     (Wertung.und a.gerechtfertigt (Wertung.und a.imKonnossementEnthalten a.vermerkNichtAnOrder))
 
+/-- § 663 Abs 2 Z 4 mit § 663a: die Chartepartie-Ausnahme, nur für die Vereinbarung zwischen ihren Parteien.
+
+@key p663/abs2/z4
+@key p663a/t1 -/
+def ausnahmeZ4 (a : Ausnahmen663) : Wertung := Wertung.und a.chartepartie a.zwischenParteienDerChartepartie
+
 /-- § 663 Abs 1 und 2: Greift eine der Ausnahmen (Abs 1: große Haverei; Abs 2 Z 1 bis 4)?
 
 @key p663/abs1
 @key p663/abs2/satz1
 @key p663/abs2/z1
 @key p663/abs2/z2
-@key p663/abs2/z3
-@key p663/abs2/z4 -/
+@key p663/abs2/z3 -/
 def ausnahme663 (a : Ausnahmen663) : Wertung :=
   Wertung.oder a.grosseHaverei
     (Wertung.oder (ausnahmeZ1 a)
-      (Wertung.oder a.vorEinladungNachAusladung (Wertung.oder (ausnahmeZ3 a) a.chartepartie)))
+      (Wertung.oder a.vorEinladungNachAusladung (Wertung.oder (ausnahmeZ3 a) (ausnahmeZ4 a))))
 
 /-- Die Lage des Frachtvertrags: Art, Ausstellung des Konnossements und Begebung an einen Dritten. -/
 structure Lage662 where
@@ -193,7 +200,7 @@ def pruefung662 (l : Lage662) (r : Regelung662) (imVoraus : Wertung) (a : Ausnah
 
 /-- Ausnahmen, von denen feststehend keine greift. -/
 def beispielKeine : Ausnahmen663 :=
-  ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
+  ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
 
 /-- Stückgut mit ausgestelltem Konnossement. -/
 def beispielStueckgut : Lage662 := ⟨.stueckgueter, .ja, .nein⟩
@@ -234,8 +241,8 @@ theorem nicht_erfasst_662 :
 theorem erweiterung_ohne_konnossement_662 :
     pruefung662 ⟨.stueckgueter, .nein, .nein⟩ (.erweiterung .nein) .ja beispielKeine = .offen := by decide
 
-/-- **Befund (§ 663):** Jede einzelne Ausnahme schaltet das Verbot ab: große Haverei, lebende Tiere, bezeichnete und so beförderte Deckladung, Zeit vor Einladung oder nach Ausladung, die nicht handelsübliche Verschiffung mit allen vier Voraussetzungen, die Chartepartie. -/
-theorem ausnahme_663_gdw :
+/-- **Befund (§ 663):** Jede einzelne Ausnahme schaltet das Verbot ab: große Haverei, lebende Tiere, bezeichnete und so beförderte Deckladung, Zeit vor Einladung oder nach Ausladung, die nicht handelsübliche Verschiffung mit allen vier Voraussetzungen, die Chartepartie zwischen ihren Parteien. -/
+theorem ausnahme_663_faelle :
     ausnahme663 beispielKeine = .nein ∧
       ausnahme663 { beispielKeine with grosseHaverei := .ja } = .ja ∧
       ausnahme663 { beispielKeine with lebendeTiere := .ja } = .ja ∧
@@ -245,7 +252,10 @@ theorem ausnahme_663_gdw :
       ausnahme663 { beispielKeine with vorEinladungNachAusladung := .ja } = .ja ∧
       ausnahme663 { beispielKeine with nichtHandelsueblich := .ja, gerechtfertigt := .ja, imKonnossementEnthalten := .ja,
                                         vermerkNichtAnOrder := .ja } = .ja ∧
-      ausnahme663 { beispielKeine with chartepartie := .ja } = .ja := by decide
+      ausnahme663 { beispielKeine with chartepartie := .ja, zwischenParteienDerChartepartie := .ja } = .ja ∧
+      ausnahme663 { beispielKeine with chartepartie := .ja } = .nein ∧
+      ausnahme663 { beispielKeine with chartepartie := .ja, zwischenParteienDerChartepartie := .offen } = .offen ∧
+      ausnahme663 { beispielKeine with zwischenParteienDerChartepartie := .ja } = .nein := by decide
 
 /-- **Befund (§ 663 Abs 2 Z 3):** Fehlt eine der vier Voraussetzungen, greift die Ausnahme nicht. -/
 theorem z3_alle_vier (a b c d : Wertung) :
@@ -266,5 +276,14 @@ theorem raumverfrachtung_663a :
       pruefung662 ⟨.schiffImGanzen, .ja, .ja⟩ (.ausschlussOderBeschraenkung .schadensersatz) .ja beispielKeine = .unwirksam ∧
       pruefung662 ⟨.bestimmtBezeichneterRaum, .ja, .offen⟩ (.ausschlussOderBeschraenkung .schadensersatz) .ja beispielKeine = .offen ∧
       pruefung662 ⟨.stueckgueter, .ja, .nein⟩ (.ausschlussOderBeschraenkung .schadensersatz) .ja beispielKeine = .unwirksam := by decide
+
+/-- **Befund (§ 663 Abs 2 Z 4, § 663a):** Bei Raumverfrachtung mit begebenem Konnossement erfasst das Verbot die Klausel der Chartepartie nur gegenüber dem Dritten; zwischen den Parteien nicht; ist offen, wem gegenüber sie wirken soll, bleibt das Ergebnis offen. -/
+theorem chartepartie_663a :
+    pruefung662 ⟨.schiffImGanzen, .ja, .ja⟩ (.ausschlussOderBeschraenkung .schadensersatz) .ja
+        { beispielKeine with chartepartie := .ja } = .unwirksam ∧
+      pruefung662 ⟨.schiffImGanzen, .ja, .ja⟩ (.ausschlussOderBeschraenkung .schadensersatz) .ja
+        { beispielKeine with chartepartie := .ja, zwischenParteienDerChartepartie := .ja } = .nichtVonVerbotErfasst ∧
+      pruefung662 ⟨.schiffImGanzen, .ja, .ja⟩ (.ausschlussOderBeschraenkung .schadensersatz) .ja
+        { beispielKeine with chartepartie := .ja, zwischenParteienDerChartepartie := .offen } = .offen := by decide
 
 end AustrianLawLean.UGB.FreizeichnungsverbotVerfrachter

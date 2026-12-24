@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 655 (`NOR12022190`), § 656 (`NOR12022191`), § 657 (`NOR12022192`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘. §§ 655 bis 657 stehen laut RIS seit 1. 1. 1940 in Kraft; eine frühere Fassung ist nicht gespeichert, und das Modell nimmt kein Datum (es antwortet für diese Fassung). **Geltung:** Es gilt, was zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht ohne praktischen Anwendungsfall (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen), kein authentischer Text. **Vorrang:** Österreich ist Vertragsstaat der Hamburger Regeln (Übereinkommen der Vereinten Nationen über die Güterbeförderung auf See; so OGH 7Ob212/10t); wo sie nach ihrem Art. 2 gelten, gehen sie vor. Ihr Inhalt ist nicht modelliert und nicht nachgelesen; gerechnet ist nur der UGB-Text. Modelliert ist, welche Urkunde im Verhältnis zum Empfänger oder Befrachter maßgebend ist (§ 656 Abs 1 und 3), wann das Konnossement die Vermutung der beschriebenen Übernahme begründet (§ 656 Abs 2) und wann seine Mengenangabe für die Fracht entscheidet (§ 657). § 655 verweist nur auf § 654 (Paket 14). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘. §§ 655 bis 657 stehen laut RIS seit 1. 1. 1940 in Kraft; eine frühere Fassung ist nicht gespeichert, und das Modell nimmt kein Datum (es antwortet für diese Fassung). **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen), kein authentischer Text. Gerechnet ist nur der UGB-Text; der Inhalt der Hamburger Regeln ist nicht modelliert. Modelliert ist, welche Urkunde im Verhältnis zum Empfänger oder Befrachter maßgebend ist (§ 656 Abs 1 und 3), wann das Konnossement die Vermutung der beschriebenen Übernahme begründet (§ 656 Abs 2) und wann seine Mengenangabe für die Fracht entscheidet (§ 657). § 655 verweist nur auf § 654 (Paket 14). Wo der Text schweigt, ist das Ergebnis `offen` oder ‚nicht geregelt‘, nie ‚nein‘.
 
 Zitate:
 * **§ 655 UGB:**
@@ -34,13 +34,13 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 656 Abs 2 Satz 1 spricht von einer Vermutung und sagt ‚insbesondere‘. Ob sie widerlegt werden kann, sagt der Text nicht: Ist das Gegenteil bewiesen, gibt das Modell `offen`, nicht ‚nein‘. Außerhalb der genannten Angaben (Art, Maß, Zahl oder Gewicht, Merkzeichen, äußerlich erkennbare Verfassung nach § 643 Nr. 8; Art und Wert nach § 660) ist wegen ‚insbesondere‘ nichts gesagt (`offen`).
-* § 656 Abs 2 Z 2 nimmt nur den Inhalt verpackter Güter aus; die Angaben zur Verpackung selbst bleiben. Das Modell prüft die Ausnahme daher nur bei der Angabe über den Inhalt.
+* § 656 Abs 2 Z 2 nimmt die Vermutung nur ‚hinsichtlich des Inhalts‘ weg. Bei Art, Maß, Zahl, Gewicht und Wert ist daher anzugeben, ob die Angabe den Inhalt oder die Verpackung und das Äußere betrifft: Die Zahl der Packungen bleibt vermutet, Art, Maß, Gewicht und Wert des Inhalts nicht. Ist offen, worauf sich die Angabe bezieht, ist auch das Ergebnis `offen`. Merkzeichen und äußerlich erkennbare Verfassung betreffen das Äußere.
 * Wie § 656 Abs 1 und 3 zueinander stehen, wenn der Befrachter zugleich Empfänger ist, sagt der Text nicht; das Modell nimmt die Rolle als Eingabe.
 
 ## Befunde
 
-* Der Befrachter bleibt am Frachtvertrag (§ 656 Abs 3), der Empfänger am Konnossement (§ 656 Abs 1) gemessen (`urkunde_656`).
-* Ein Zusatz nach § 646 nimmt die Vermutung weg (§ 656 Abs 2 Z 1), hindert aber nicht, dass die Mengenangabe des Konnossements für die Fracht entscheidet (§ 657 Abs 1 Satz 2; `zusatz_646_beide_seiten`).
+* **Befund:** Steht im Konnossement ‚Inhalt unbekannt‘ und sind die Güter verpackt, wird über den Inhalt nichts vermutet; die Zahl der Packungen bleibt vermutet (`inhalt_unbekannt_656`).
+* **Befund:** Ein Zusatz nach § 646 nimmt die Vermutung weg, lässt aber die Mengenangabe für die Fracht gelten (`zusatz_646_beide_seiten`).
 
 ## Nicht modelliert
 
@@ -49,7 +49,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 655 bis 657 UGB (Seehandel: Konnossement als Beweisgrundlage, Vermutung der Übernahme, Frachtmenge) | `urkunde_656`, `vermutung_656_gdw`, `menge_657_gdw`, `zusatz_646_beide_seiten`
+-- Modultabelle: §§ 655 bis 657 UGB (Seehandel: Konnossement als Beweisgrundlage, Vermutung der Übernahme, Frachtmenge) | `urkunde_656`, `vermutung_656_gdw`, `inhalt_unbekannt_656`, `menge_657_gdw`, `zusatz_646_beide_seiten`
 
 namespace AustrianLawLean.UGB.KonnossementBeweisFrachtmenge
 
@@ -92,20 +92,18 @@ theorem urkunde_656 :
     massgebendeGrundlage .empfaenger = .konnossement ∧ massgebendeGrundlage .befrachter = .frachtvertrag ∧
       massgebendeGrundlage .andere = .nichtGeregelt := by decide
 
-/-- Die Angabe über die Güter, um die es geht: die in § 643 Nr. 8 und § 660 genannten, der Inhalt verpackter Güter oder eine andere. -/
+/-- Die Angabe über die Güter, um die es geht: die in § 643 Nr. 8 und § 660 genannten oder eine andere. Bei Art, Maß, Zahl, Gewicht und Wert sagt `betrifftInhalt`, ob sie den Inhalt (`ja`) oder die Verpackung und das Äußere (`nein`) betrifft. -/
 inductive Angabe656 where
   /-- Die Art der Güter. -/
-  | art
-  /-- Maß, Zahl oder Gewicht. -/
-  | masszahlGewicht
+  | art (betrifftInhalt : Wertung)
+  /-- Maß, Zahl oder Gewicht (die Zahl der Packungen betrifft das Äußere). -/
+  | masszahlGewicht (betrifftInhalt : Wertung)
   /-- Die Merkzeichen. -/
   | merkzeichen
   /-- Die äußerlich erkennbare Verfassung und Beschaffenheit. -/
   | aeusserlicheBeschaffenheit
   /-- Der Wert des Gutes (§ 660). -/
-  | wert
-  /-- Der Inhalt von Gütern in Verpackung oder geschlossenen Gefäßen. -/
-  | inhaltVerpackterGueter
+  | wert (betrifftInhalt : Wertung)
   /-- Eine andere Angabe. -/
   | andere
   deriving DecidableEq, Repr
@@ -120,7 +118,11 @@ structure Zusaetze656 where
   inhaltUnbekannt : Wertung
   deriving DecidableEq, Repr
 
-/-- § 656 Abs 2: Besteht die Vermutung, dass der Verfrachter die Güter so übernommen hat, wie sie beschrieben sind? Nur im Verhältnis zum Empfänger (Abs 3 lässt den Befrachter beim Frachtvertrag); der Zusatz nach § 646 nimmt sie ganz weg (Z 1), Verpackung mit ‚Inhalt unbekannt‘ für den Inhalt (Z 2); für andere Angaben sagt der Text wegen ‚insbesondere‘ nichts.
+/-- § 656 Abs 2 Z 2: Ist die Angabe als Angabe über den Inhalt verpackter Güter mit ‚Inhalt unbekannt‘ ausgenommen? Nur soweit sie den Inhalt betrifft (`betrifftInhalt`), die Güter nach dem Konnossement verpackt übergeben sind und der Zusatz beigefügt ist. -/
+def ausgenommenZ2 (betrifftInhalt : Wertung) (z : Zusaetze656) : Wertung :=
+  Wertung.und betrifftInhalt (Wertung.und z.nachKonnossementVerpackt z.inhaltUnbekannt)
+
+/-- § 656 Abs 2: Besteht die Vermutung, dass der Verfrachter die Güter so übernommen hat, wie sie beschrieben sind? Nur im Verhältnis zum Empfänger (Abs 3 lässt den Befrachter beim Frachtvertrag); der Zusatz nach § 646 nimmt sie ganz weg (Z 1), Verpackung mit ‚Inhalt unbekannt‘ für Angaben über den Inhalt (Z 2); für andere Angaben sagt der Text wegen ‚insbesondere‘ nichts.
 
 @key p656/abs2/satz1
 @key p656/abs2/satz2
@@ -131,27 +133,33 @@ def vermutungUebernahme (p : Partei656) (a : Angabe656) (z : Zusaetze656) : Wert
   | .empfaenger =>
     match a with
     | .andere => .offen
-    | .inhaltVerpackterGueter =>
-      Wertung.und (Wertung.nicht z.nachParagraph646)
-        (Wertung.nicht (Wertung.und z.nachKonnossementVerpackt z.inhaltUnbekannt))
-    | _ => Wertung.nicht z.nachParagraph646
+    | .art i | .masszahlGewicht i | .wert i =>
+      Wertung.und (Wertung.nicht z.nachParagraph646) (Wertung.nicht (ausgenommenZ2 i z))
+    | .merkzeichen | .aeusserlicheBeschaffenheit => Wertung.nicht z.nachParagraph646
   | _ => .offen
 
-/-- **Befund (§ 656 Abs 2):** Für die genannten Angaben besteht die Vermutung genau ohne Zusatz nach § 646; beim Inhalt verpackter Güter muss außerdem die Kombination aus Verpackung und ‚Inhalt unbekannt‘ fehlen; die Angabe ‚andere‘ bleibt offen; im Verhältnis zum Befrachter ebenfalls. -/
-theorem vermutung_656_gdw (a b c : Wertung) :
-    vermutungUebernahme .empfaenger .art ⟨a, b, c⟩ = Wertung.nicht a ∧
-      vermutungUebernahme .empfaenger .wert ⟨a, b, c⟩ = Wertung.nicht a ∧
-      vermutungUebernahme .empfaenger .inhaltVerpackterGueter ⟨a, b, c⟩ = Wertung.und (Wertung.nicht a) (Wertung.nicht (Wertung.und b c)) ∧
-      vermutungUebernahme .empfaenger .andere ⟨a, b, c⟩ = .offen ∧ vermutungUebernahme .befrachter .art ⟨a, b, c⟩ = .offen := by
-  cases a <;> cases b <;> cases c <;> decide
+/-- **Befund (§ 656 Abs 2):** Für eine Angabe über die Art besteht die Vermutung genau dann, wenn kein Zusatz nach § 646 vorliegt und die Angabe nicht den Inhalt betrifft oder die Güter nicht verpackt sind oder der Zusatz ‚Inhalt unbekannt‘ fehlt. -/
+theorem vermutung_656_gdw (a b c i : Wertung) :
+    vermutungUebernahme .empfaenger (.art i) ⟨a, b, c⟩ = .ja ↔ a = .nein ∧ (i = .nein ∨ b = .nein ∨ c = .nein) := by
+  cases a <;> cases b <;> cases c <;> cases i <;> decide
 
-/-- Beispiele: ohne Zusatz besteht die Vermutung für Art und Inhalt; ‚Inhalt unbekannt‘ allein ohne Verpackung schadet nicht; beides zusammen nimmt sie nur beim Inhalt weg. -/
+/-- **Befund (§ 656 Abs 2 Z 2):** Sind die Güter verpackt und steht ‚Inhalt unbekannt‘ dabei, gilt über Art, Maß, Gewicht und Wert des Inhalts nichts als vermutet; die Angabe zur Verpackung (etwa die Zahl der Packungen) bleibt vermutet, und bei offenem Bezug ist das Ergebnis `offen`. -/
+theorem inhalt_unbekannt_656 :
+    vermutungUebernahme .empfaenger (.art .ja) ⟨.nein, .ja, .ja⟩ = .nein ∧
+      vermutungUebernahme .empfaenger (.masszahlGewicht .ja) ⟨.nein, .ja, .ja⟩ = .nein ∧
+      vermutungUebernahme .empfaenger (.wert .ja) ⟨.nein, .ja, .ja⟩ = .nein ∧
+      vermutungUebernahme .empfaenger (.masszahlGewicht .nein) ⟨.nein, .ja, .ja⟩ = .ja ∧
+      vermutungUebernahme .empfaenger (.art .offen) ⟨.nein, .ja, .ja⟩ = .offen ∧
+      vermutungUebernahme .empfaenger .merkzeichen ⟨.nein, .ja, .ja⟩ = .ja := by decide
+
+/-- Beispiele: ohne Zusatz besteht die Vermutung für Art und Menge des Inhalts; ‚Inhalt unbekannt‘ ohne Verpackung schadet nicht; der Zusatz nach § 646 nimmt sie weg; für andere Angaben und für den Befrachter bleibt das Ergebnis offen. -/
 theorem vermutung_656_beispiele :
-    vermutungUebernahme .empfaenger .art ⟨.nein, .nein, .nein⟩ = .ja ∧
-      vermutungUebernahme .empfaenger .inhaltVerpackterGueter ⟨.nein, .nein, .ja⟩ = .ja ∧
-      vermutungUebernahme .empfaenger .inhaltVerpackterGueter ⟨.nein, .ja, .ja⟩ = .nein ∧
-      vermutungUebernahme .empfaenger .art ⟨.nein, .ja, .ja⟩ = .ja ∧
-      vermutungUebernahme .empfaenger .art ⟨.ja, .nein, .nein⟩ = .nein := by decide
+    vermutungUebernahme .empfaenger (.art .ja) ⟨.nein, .nein, .nein⟩ = .ja ∧
+      vermutungUebernahme .empfaenger (.art .ja) ⟨.nein, .nein, .ja⟩ = .ja ∧
+      vermutungUebernahme .empfaenger (.art .nein) ⟨.ja, .nein, .nein⟩ = .nein ∧
+      vermutungUebernahme .empfaenger .aeusserlicheBeschaffenheit ⟨.ja, .nein, .nein⟩ = .nein ∧
+      vermutungUebernahme .empfaenger .andere ⟨.nein, .nein, .nein⟩ = .offen ∧
+      vermutungUebernahme .befrachter (.art .ja) ⟨.nein, .nein, .nein⟩ = .offen := by decide
 
 /-- § 656 Abs 2 Satz 1: Ist die Übernahme wie beschrieben anzunehmen? Bei Vermutung ohne bewiesenes Gegenteil `ja`; ist das Gegenteil bewiesen oder besteht keine Vermutung, `offen`, denn die Widerlegbarkeit regelt der Text nicht. -/
 def uebernahmeWieBeschrieben (vermutung gegenteilBewiesen : Wertung) : Wertung :=
@@ -174,9 +182,11 @@ inductive Abweichung657 where
   | zusatz646
   /-- Eine andere abweichende Bestimmung. -/
   | andere
+  /-- Ob das Konnossement eine abweichende Bestimmung enthält, ist nicht geklärt (Auslegungsfrage). -/
+  | unbekannt
   deriving DecidableEq, Repr
 
-/-- § 657 Abs 1: Die Mengenangabe im Konnossement ist für die Fracht entscheidend, wenn die Fracht nach der Menge bedungen und die Menge angegeben ist und das Konnossement keine abweichende Bestimmung enthält; ein Zusatz nach § 646 ist keine. Fehlt die Fracht nach Menge oder die Angabe, sagt der Satz nichts (`offen`).
+/-- § 657 Abs 1: Die Mengenangabe im Konnossement ist für die Fracht entscheidend, wenn die Fracht nach der Menge bedungen und die Menge angegeben ist und das Konnossement keine abweichende Bestimmung enthält; ein Zusatz nach § 646 ist keine; ist die Abweichung ungeklärt, ist das Ergebnis `offen`. Fehlt die Fracht nach Menge oder die Angabe, sagt der Satz nichts (`offen`).
 
 @key p657/abs1/satz1
 @key p657/abs1/satz2 -/
@@ -184,13 +194,15 @@ def mengeEntscheidend (frachtNachMenge mengeAngegeben : Wertung) (a : Abweichung
   match Wertung.und frachtNachMenge mengeAngegeben with
   | .ja => match a with
     | .andere => .nein
-    | _ => .ja
+    | .unbekannt => .offen
+    | .keine | .zusatz646 => .ja
   | _ => .offen
 
-/-- **Befund (§ 657 Abs 1):** Entscheidend ist die Angabe genau bei Mengenfracht und Angabe ohne andere abweichende Bestimmung; der Zusatz nach § 646 wirkt wie keine; mit anderer Bestimmung ist sie es nicht. -/
+/-- **Befund (§ 657 Abs 1):** Entscheidend ist die Angabe genau bei Mengenfracht und Angabe ohne andere abweichende Bestimmung; der Zusatz nach § 646 wirkt wie keine; mit anderer Bestimmung ist sie es nicht, bei ungeklärter Abweichung bleibt sie offen. -/
 theorem menge_657_gdw (m a : Wertung) :
     (mengeEntscheidend m a .keine = .ja ↔ m = .ja ∧ a = .ja) ∧ mengeEntscheidend m a .zusatz646 = mengeEntscheidend m a .keine ∧
-      (mengeEntscheidend m a .andere = .nein ↔ m = .ja ∧ a = .ja) ∧ mengeEntscheidend m a .keine ≠ .nein := by
+      (mengeEntscheidend m a .andere = .nein ↔ m = .ja ∧ a = .ja) ∧ mengeEntscheidend m a .keine ≠ .nein ∧
+      mengeEntscheidend m a .unbekannt = .offen := by
   cases m <;> cases a <;> decide
 
 /-- § 657 Abs 1 Satz 1: Die Fracht in Cent aus dem bedungenen Satz je Mengeneinheit und der Menge des Konnossements; nur, wenn die Angabe entscheidend ist, sonst keine Zahl. -/
@@ -236,6 +248,6 @@ theorem einbegriffen_657_gdw (v : Wertung) (b : Vertragsbestimmung657) :
 
 /-- **Befund (§ 656 Abs 2 Z 1 und § 657 Abs 1 Satz 2):** Derselbe Zusatz nach § 646 nimmt die Vermutung weg, lässt aber die Mengenangabe für die Fracht entscheidend. -/
 theorem zusatz_646_beide_seiten :
-    vermutungUebernahme .empfaenger .masszahlGewicht ⟨.ja, .nein, .nein⟩ = .nein ∧ mengeEntscheidend .ja .ja .zusatz646 = .ja := by decide
+    vermutungUebernahme .empfaenger (.masszahlGewicht .nein) ⟨.ja, .nein, .nein⟩ = .nein ∧ mengeEntscheidend .ja .ja .zusatz646 = .ja := by decide
 
 end AustrianLawLean.UGB.KonnossementBeweisFrachtmenge

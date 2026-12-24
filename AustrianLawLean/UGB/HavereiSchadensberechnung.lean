@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 704 (`NOR12022241`), § 705 (`NOR12022242`), § 706 (`NOR12022243`), § 708 (`NOR12022245`), § 709 (`NOR12022246`).
 
-Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘, im Anschluss an die Einordnung. Laut RIS in Kraft: §§ 704, 705, 706, 709 seit 1. 3. 1939, § 708 seit 1. 1. 1940; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht ohne praktischen Anwendungsfall (Paket 10). Modelliert ist: der spätere Unfall (§§ 704, 705) als Betrag, die Aufenthalts- und Ausbesserungskosten im Nothafen (§ 706 Z 4 Sätze 3 bis 5), die außer Ansatz bleibenden Güter (§ 708) und die maßgebende Schadenssumme am Schiff (§ 709). Ob die außer Ansatz bleibenden Güter trotzdem beitragen, regeln spätere Paragraphen (nicht dieses Paket).
+Fünftes Buch ‚Seehandel‘, Siebenter Abschnitt ‚Haverei‘, im Anschluss an die Einordnung. Laut RIS in Kraft: §§ 704, 705, 706, 709 seit 1. 3. 1939, § 708 seit 1. 1. 1940; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10). Modelliert ist: der spätere Unfall (§§ 704, 705) als Betrag, die Aufenthalts- und Ausbesserungskosten im Nothafen (§ 706 Z 4 Sätze 3 bis 5), die außer Ansatz bleibenden Güter (§ 708) und die maßgebende Schadenssumme am Schiff (§ 709). Ob die außer Ansatz bleibenden Güter trotzdem beitragen, regeln spätere Paragraphen (nicht dieses Paket).
 
 Zitate:
 * **§ 704 UGB:**
@@ -38,7 +38,7 @@ Abgefragt am 24. Dezember 2026: je Paragraph ‚UGB §N‘ und ‚HGB §N‘ (Ju
 Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 704 sagt, die Pflicht werde ‚nur dann‘ vollständig aufgehoben, wenn der Gegenstand ganz verloren geht; das Modell liest den vollständigen Verlust durch die spätere besondere Haverei auch als genügend.
+* § 704 sagt, die Pflicht werde ‚nur dann‘ vollständig aufgehoben, wenn der Gegenstand ganz verloren geht; das Modell liest den vollständigen Verlust durch die spätere besondere Haverei auch als genügend (sonst gäbe es keinen Fall der vollständigen Aufhebung).
 * § 705 Abs 1 begrenzt die Aufhebung zweifach (‚nur dann‘, ‚und nur insoweit‘); Abs 2 nimmt bereits getätigte Aufwendungen aus. Das Modell lässt nur den nicht schon aufgewendeten Teil der Vergütung untergehen.
 * § 708 Z 1 verweist für die Küstenschifffahrt auf Landesgesetze nach § 566; § 566 Abs 2 trägt im RIS den Vermerk ‚derogiert‘. Ob eine solche Zulassung heute besteht, ist eine Eingabe.
 * § 709 Abs 1 Satz 3 sagt ‚insoweit maßgebend, als nicht die Ausführungskosten unter den Anschlagssummen bleiben‘; bei mehreren Posten ist offen, ob je Posten oder in Summe verglichen wird: Das Modell gibt beide Beträge als Spanne.
@@ -46,7 +46,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* Ein späterer Unfall nimmt nie mehr als den nicht aufgewendeten Rest der Vergütung (`verguetung_705_untergrenze`).
+* **Befund:** Ein späterer Unfall nimmt nie mehr als den noch nicht für die Wiederherstellung ausgegebenen Teil der Vergütung (`verguetung_705_untergrenze`).
 
 ## Nicht modelliert
 
@@ -55,7 +55,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 704, 705, 708, 709 UGB (Seehandel: späterer Unfall, Güter außer Ansatz, Schadensschätzung am Schiff) | `beitrag_704_gdw`, `verguetung_705_untergrenze`, `ausser_708_gdw`, `schaden_709`
+-- Modultabelle: §§ 704, 705, 708, 709 UGB (Seehandel: späterer Unfall, Güter außer Ansatz, Schadensschätzung am Schiff) | `beitrag_704_gdw`, `verguetung_705_untergrenze`, `ausser_708_faelle`, `schaden_709`
 
 namespace AustrianLawLean.UGB.HavereiSchadensberechnung
 
@@ -72,7 +72,7 @@ def beitragspflichtEntfaelltGanz (spaetereBesondereHaverei ganzVerloren : Wertun
   | .ja, .ja => .ja
   | _, _ => .offen
 
-/-- **Befund (§ 704):** Die Pflicht entfällt genau beim späteren Unfall mit vollständigem Verlust. -/
+/-- **Befund (§ 704):** In der Lesart des Modells (der vollständige Verlust durch die spätere besondere Haverei genügt, obwohl der Text nur ‚nur dann‘ sagt) entfällt die Pflicht genau beim späteren Unfall mit vollständigem Verlust. -/
 theorem beitrag_704_gdw (s g : Wertung) :
     (beitragspflichtEntfaelltGanz s g = .ja ↔ s = .ja ∧ g = .ja) ∧ beitragspflichtEntfaelltGanz s .nein = .nein := by
   cases s <;> cases g <;> decide
@@ -106,24 +106,37 @@ theorem verguetung_705_beispiele :
 
 /-! ## § 706 Z 4: Aufenthalts- und Ausbesserungskosten im Nothafen -/
 
-/-- § 706 Z 4 Satz 3 und 4: Die anrechenbaren Tage der Aufenthaltskosten: nur solange der Grund des Einlaufens fortdauert, und wenn er in einer notwendigen Ausbesserung liegt (dann die Zahl der Tage, in denen sie hätte vollendet sein können), höchstens so viele.
+/-- § 706 Z 4 Satz 3 und 4: Die anrechenbaren Tage der Aufenthaltskosten: nur solange der Grund des Einlaufens fortdauert. Liegt der Grund in einer notwendigen Ausbesserung (`grundInAusbesserung`), höchstens bis zu dem Zeitpunkt, in dem sie hätte vollendet sein können (`vollendbarInTagen`; bei unbekanntem Zeitpunkt keine Zahl). Ist offen, ob der Grund in der Ausbesserung liegt, keine Zahl.
 
 @key p706/z4/satz3
 @key p706/z4/satz4 -/
-def anrechenbareAufenthaltstage (tageAufenthalt tageGrundFortdauert : Nat) (ausbesserungVollendbarIn : Option Nat) : Nat :=
+def anrechenbareAufenthaltstage (tageAufenthalt tageGrundFortdauert : Nat) (grundInAusbesserung : Wertung)
+    (vollendbarInTagen : Option Nat) : Option Nat :=
   let t := min tageAufenthalt tageGrundFortdauert
-  match ausbesserungVollendbarIn with
-  | some v => min t v
-  | none => t
+  match grundInAusbesserung with
+  | .nein => some t
+  | .ja => vollendbarInTagen.map (min t)
+  | .offen => none
 
-/-- **Befund (§ 706 Z 4):** Nie mehr als die Aufenthaltsdauer und die Dauer des Grundes; liegt der Grund in der Ausbesserung, nie mehr als die vollendbare Zeit. -/
-theorem aufenthaltstage_706 (a g v : Nat) (o : Option Nat) :
-    anrechenbareAufenthaltstage a g o ≤ a ∧ anrechenbareAufenthaltstage a g o ≤ g ∧
-      anrechenbareAufenthaltstage a g (some v) ≤ v ∧ anrechenbareAufenthaltstage a g none = min a g := by
-  refine ⟨?_, ?_, ?_, rfl⟩ <;> unfold anrechenbareAufenthaltstage
-  · cases o <;> simp <;> omega
-  · cases o <;> simp <;> omega
-  · simp; omega
+/-- **Befund (§ 706 Z 4):** Nie mehr als die Aufenthaltsdauer und die Dauer des Grundes; liegt der Grund in der Ausbesserung, nie mehr als die vollendbare Zeit; ist sie unbekannt, keine Zahl. -/
+theorem aufenthaltstage_706 (a g v x : Nat) (w : Wertung) (o : Option Nat)
+    (h : anrechenbareAufenthaltstage a g w o = some x) : x ≤ a ∧ x ≤ g ∧ (w = .ja → o = some v → x ≤ v) := by
+  unfold anrechenbareAufenthaltstage at h
+  cases w
+  · cases o with
+    | none => simp at h
+    | some u =>
+      simp at h; subst h
+      refine ⟨by omega, by omega, fun _ hv => ?_⟩
+      injection hv with hv; omega
+  · simp at h; subst h
+    exact ⟨by omega, by omega, fun hw => by cases hw⟩
+  · exact absurd h (by simp)
+
+/-- Beispiele: ohne Ausbesserung die kürzere Dauer; mit Ausbesserung höchstens die vollendbare Zeit; unbekannt oder offener Grund: keine Zahl. -/
+theorem aufenthaltstage_706_beispiele :
+    anrechenbareAufenthaltstage 10 8 .nein none = some 8 ∧ anrechenbareAufenthaltstage 10 8 .ja (some 5) = some 5 ∧
+      anrechenbareAufenthaltstage 10 8 .ja none = none ∧ anrechenbareAufenthaltstage 10 8 .offen (some 5) = none := by decide
 
 /-- § 706 Z 4 Satz 5: Die Ausbesserungskosten gehören nur insoweit zur großen Haverei, als der auszubessernde Schaden selbst große Haverei ist: höchstens die Kosten und höchstens der darauf entfallende Anteil.
 
@@ -168,35 +181,71 @@ def ausserZ2 (g : Gut708) : Wertung :=
 def ausserZ3 (g : Gut708) : Wertung :=
   Wertung.und g.wertsache (Wertung.nicht g.gehoerigBezeichnet)
 
-/-- § 708: Bleiben in Fällen der großen Haverei die Beschädigungen und Verluste des Gutes bei der Schadensberechnung außer Ansatz? Nur in Fällen der großen Haverei.
+/-- Das Ergebnis zu § 708. -/
+inductive Ansatz708 where
+  /-- Die Beschädigungen und Verluste bleiben bei der Schadensberechnung außer Ansatz. -/
+  | ausserAnsatz
+  /-- Keine der drei Nummern trifft zu; sie bleiben im Ansatz. -/
+  | bleibtImAnsatz
+  /-- Keine große Haverei: § 708 regelt den Fall nicht. -/
+  | nichtGeregelt
+  /-- Nicht zu entscheiden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 708: Bleiben in Fällen der großen Haverei die Beschädigungen und Verluste des Gutes bei der Schadensberechnung außer Ansatz? Außerhalb der großen Haverei sagt § 708 nichts.
 
 @key p708/t1/satz1
 @key p708/z1
 @key p708/z2
 @key p708/z3 -/
-def ausserAnsatz (grosseHaverei : Wertung) (g : Gut708) : Wertung :=
-  Wertung.und grosseHaverei (Wertung.oder (ausserZ1 g) (Wertung.oder (ausserZ2 g) (ausserZ3 g)))
+def ausserAnsatz (grosseHaverei : Wertung) (g : Gut708) : Ansatz708 :=
+  match grosseHaverei with
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+  | .ja =>
+    match Wertung.oder (ausserZ1 g) (Wertung.oder (ausserZ2 g) (ausserZ3 g)) with
+    | .ja => .ausserAnsatz
+    | .nein => .bleibtImAnsatz
+    | .offen => .offen
 
 /-- Ein gewöhnliches Gut unter Deck mit Konnossement. -/
 def beispielGut : Gut708 := ⟨.ja, .nein, .nein, .ja, .ja, .nein, .nein⟩
 
-/-- **Befund (§ 708):** Jede der drei Nummern genügt; die Küstenschifffahrt mit zugelassener Deckladung hebt nur Z 1 auf; außerhalb der großen Haverei sagt § 708 nichts. -/
-theorem ausser_708_gdw :
-    ausserAnsatz .ja beispielGut = .nein ∧ ausserAnsatz .ja { beispielGut with unterDeck := .nein } = .ja ∧
-      ausserAnsatz .ja { beispielGut with unterDeck := .nein, kuestenschifffahrt := .ja, landesgesetzErlaubtDeckladung := .ja } = .nein ∧
-      ausserAnsatz .ja { beispielGut with unterDeck := .nein, kuestenschifffahrt := .ja } = .ja ∧
-      ausserAnsatz .ja { beispielGut with konnossement := .nein, manifestOderLadebuch := .nein } = .ja ∧
-      ausserAnsatz .ja { beispielGut with konnossement := .nein } = .nein ∧
-      ausserAnsatz .ja { beispielGut with wertsache := .ja } = .ja ∧
-      ausserAnsatz .ja { beispielGut with wertsache := .ja, gehoerigBezeichnet := .ja } = .nein ∧
-      ausserAnsatz .nein { beispielGut with unterDeck := .nein } = .nein := by decide
+/-- **Befund (§ 708):** Jede der drei Nummern genügt; die Küstenschifffahrt mit zugelassener Deckladung hebt nur Z 1 auf; außerhalb der großen Haverei regelt § 708 nichts. -/
+theorem ausser_708_faelle :
+    ausserAnsatz .ja beispielGut = .bleibtImAnsatz ∧ ausserAnsatz .ja { beispielGut with unterDeck := .nein } = .ausserAnsatz ∧
+      ausserAnsatz .ja { beispielGut with unterDeck := .nein, kuestenschifffahrt := .ja, landesgesetzErlaubtDeckladung := .ja } = .bleibtImAnsatz ∧
+      ausserAnsatz .ja { beispielGut with unterDeck := .nein, kuestenschifffahrt := .ja } = .ausserAnsatz ∧
+      ausserAnsatz .ja { beispielGut with konnossement := .nein, manifestOderLadebuch := .nein } = .ausserAnsatz ∧
+      ausserAnsatz .ja { beispielGut with konnossement := .nein } = .bleibtImAnsatz ∧
+      ausserAnsatz .ja { beispielGut with wertsache := .ja } = .ausserAnsatz ∧
+      ausserAnsatz .ja { beispielGut with wertsache := .ja, gehoerigBezeichnet := .ja } = .bleibtImAnsatz ∧
+      ausserAnsatz .ja { beispielGut with unterDeck := .offen } = .offen ∧
+      ausserAnsatz .nein { beispielGut with unterDeck := .nein } = .nichtGeregelt ∧
+      ausserAnsatz .offen beispielGut = .offen := by decide
 
 /-! ## § 709: Schaden am Schiff und Zubehör -/
 
-/-- Ein Schadensposten: veranschlagte Ausbesserungskosten der Taxe (`none`: Aufnahme nicht ausführbar) und wirklich verwendete Kosten. -/
+/-- Die Taxe eines Schadenspostens (§ 709 Abs 1 Sätze 2 bis 4). -/
+inductive Taxe709 where
+  /-- Die Taxe veranschlagt die Ausbesserungskosten mit diesem Betrag (Cent). -/
+  | veranschlagt (cent : Nat)
+  /-- Die Aufnahme einer Taxe war nicht ausführbar (Satz 4). -/
+  | nichtAusfuehrbar
+  /-- Unbekannt, was die Taxe sagt oder ob sie ausführbar war. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- Der veranschlagte Betrag, wenn die Taxe ihn nennt. -/
+def Taxe709.betrag : Taxe709 → Option Nat
+  | .veranschlagt c => some c
+  | .nichtAusfuehrbar | .unbekannt => none
+
+/-- Ein Schadensposten: die Taxe und die wirklich verwendeten Kosten (`none`: unbekannt). -/
 structure Position709 where
-  /-- Veranschlagte Kosten der Taxe in Cent. -/
-  taxe : Option Nat
+  /-- Die Taxe. -/
+  taxe : Taxe709
   /-- Wirklich verwendete Kosten in Cent. -/
   kosten : Option Nat
   deriving DecidableEq, Repr
@@ -218,7 +267,7 @@ def schaetzort (ausbesserungWaehrendDerReise : Bool) : Schaetzort :=
 /-- **Befund (§ 709 Abs 1 Satz 1):** beide Orte. -/
 theorem schaetzort_709 : schaetzort true = .ortDerAusbesserungVorher ∧ schaetzort false = .reiseende := by decide
 
-/-- § 709 Abs 1 Satz 3, 4 und Abs 2: Der maßgebende Betrag eines Postens: während der Reise ausgebessert: die Taxe, soweit die Kosten nicht darunter bleiben (bei unbekannten Kosten keine Zahl), ohne Taxe die Kosten; sonst nur die Taxe.
+/-- § 709 Abs 1 Satz 3, 4 und Abs 2: Der maßgebende Betrag eines Postens: während der Reise ausgebessert: die Taxe, soweit die Kosten nicht darunter bleiben (bei unbekannten Kosten keine Zahl), bei nicht ausführbarer Taxe die Kosten, bei unbekannter Taxe keine Zahl; sonst nur die Taxe.
 
 @key p709/abs1/satz3
 @key p709/abs1/satz4
@@ -226,18 +275,18 @@ theorem schaetzort_709 : schaetzort true = .ortDerAusbesserungVorher ∧ schaetz
 def massgebendCent (waehrendDerReise : Bool) (p : Position709) : Option Nat :=
   if waehrendDerReise then
     match p.taxe, p.kosten with
-    | some t, some k => some (min t k)
-    | some _, none => none
-    | none, some k => some k
-    | none, none => none
-  else p.taxe
+    | .veranschlagt t, some k => some (min t k)
+    | .nichtAusfuehrbar, some k => some k
+    | _, _ => none
+  else p.taxe.betrag
 
-/-- **Befund (§ 709):** Während der Reise ist die Taxe die Obergrenze; bleiben die Kosten darunter, zählen sie; ohne Taxe zählen die Kosten; ohne Ausbesserung während der Reise nur die Taxe. -/
+/-- **Befund (§ 709):** Während der Reise ist die Taxe die Obergrenze; bleiben die Kosten darunter, zählen sie; war die Taxe nicht ausführbar, zählen die Kosten; ist sie unbekannt, gibt es keine Zahl; ohne Ausbesserung während der Reise nur die Taxe. -/
 theorem schaden_709 (t k : Nat) :
-    massgebendCent true ⟨some t, some k⟩ = some (min t k) ∧ massgebendCent true ⟨none, some k⟩ = some k ∧
-      massgebendCent false ⟨some t, some k⟩ = some t ∧ massgebendCent false ⟨none, some k⟩ = none ∧ min t k ≤ t ∧
-      massgebendCent true ⟨some t, none⟩ = none := by
-  refine ⟨rfl, rfl, rfl, rfl, Nat.min_le_left _ _, rfl⟩
+    massgebendCent true ⟨.veranschlagt t, some k⟩ = some (min t k) ∧ massgebendCent true ⟨.nichtAusfuehrbar, some k⟩ = some k ∧
+      massgebendCent true ⟨.unbekannt, some k⟩ = none ∧
+      massgebendCent false ⟨.veranschlagt t, some k⟩ = some t ∧ massgebendCent false ⟨.nichtAusfuehrbar, some k⟩ = none ∧
+      massgebendCent false ⟨.unbekannt, some k⟩ = none ∧ min t k ≤ t ∧ massgebendCent true ⟨.veranschlagt t, none⟩ = none := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, Nat.min_le_left _ _, rfl⟩
 
 /-- Summe je Posten. -/
 def summeJePosten (w : Bool) (ps : List Position709) : Option Nat :=
@@ -249,15 +298,16 @@ def summeSpanne (w : Bool) (ps : List Position709) : Option (Nat × Nat) :=
   | none => none
   | some je =>
     if w then
-      match ps.mapM (·.taxe), ps.mapM (·.kosten) with
+      match ps.mapM (·.taxe.betrag), ps.mapM (·.kosten) with
       | some ts, some ks => some (je, min ts.sum ks.sum)
       | _, _ => some (je, je)
     else some (je, je)
 
 /-- **Beispiel (§ 709 Abs 1 Satz 3):** Zwei Posten, der eine billiger, der andere teurer als veranschlagt: je Posten 180, in Summe 200; ohne Ausbesserung während der Reise gilt nur die Taxe. -/
 theorem schaden_709_spanne :
-    summeSpanne true [⟨some 100, some 80⟩, ⟨some 100, some 130⟩] = some (180, 200) ∧
-      summeSpanne false [⟨some 100, some 80⟩, ⟨some 100, some 130⟩] = some (200, 200) ∧
-      summeSpanne true [⟨none, none⟩] = none ∧ summeSpanne true [⟨none, some 7⟩] = some (7, 7) := by decide
+    summeSpanne true [⟨.veranschlagt 100, some 80⟩, ⟨.veranschlagt 100, some 130⟩] = some (180, 200) ∧
+      summeSpanne false [⟨.veranschlagt 100, some 80⟩, ⟨.veranschlagt 100, some 130⟩] = some (200, 200) ∧
+      summeSpanne true [⟨.nichtAusfuehrbar, none⟩] = none ∧ summeSpanne true [⟨.nichtAusfuehrbar, some 7⟩] = some (7, 7) ∧
+      summeSpanne true [⟨.unbekannt, some 7⟩] = none := by decide
 
 end AustrianLawLean.UGB.HavereiSchadensberechnung

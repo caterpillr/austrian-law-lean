@@ -7,7 +7,7 @@ import AustrianLawLean.UGB.AllgemeineVorschriften
 
 Fassung: RIS, geltende Fassung vom 17. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 522 (`NOR12022053`), § 523 (`NOR12022054`), § 524 (`NOR12022055`), § 525 (`NOR12022056`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Schiffer‘ (Inkrafttreten laut RIS: 1. 3. 1939). **Geltung (RIS, 17. 12. 2026):** Der RIS-Text der §§ 522 bis 525 trägt keinen Aufhebungs- und keinen Derogationsvermerk; die Konsolidierung nennt keine spätere Änderung. Zur Geltung des Fünften Buches insgesamt gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht ohne praktischen Anwendungsfall (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen), kein authentischer Text, Vermerke ‚aufgehoben‘ nur bei § 474 und ‚derogiert‘ bei § 521 und § 566 Abs 2. § 524 Abs 5 Satz 2 verweist auf § 521 (Tagebuch), der im RIS als derogiert vermerkt ist; der Verweis steht im geltenden Wortlaut. Das Modell rechnet nach dem RIS-Text. Modelliert ist, wer die Verklarung ablegt und wo (§ 522), was sie enthalten muss (§ 523), wie sie bei Gericht angemeldet und aufgenommen wird (§ 524) und was das Gericht vernehmen darf, was zu beschwören und aufzubewahren ist (§ 525). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; ‚nein‘ steht nur, wo eine notwendige Bedingung feststehend fehlt oder der Text es bestimmt.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Schiffer‘ (Inkrafttreten laut RIS: 1. 3. 1939). **Geltung (RIS, 17. 12. 2026):** Der RIS-Text der §§ 522 bis 525 trägt keinen Aufhebungs- und keinen Derogationsvermerk; die Konsolidierung nennt keine spätere Änderung. Zur Geltung des Fünften Buches insgesamt gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10, §§ 474 bis 480) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen), kein authentischer Text, Vermerke ‚aufgehoben‘ nur bei § 474 und ‚derogiert‘ bei § 521 und § 566 Abs 2. § 524 Abs 5 Satz 2 verweist auf § 521 (Tagebuch), der im RIS als derogiert vermerkt ist; der Verweis steht im geltenden Wortlaut. Das Modell rechnet nach dem RIS-Text. Modelliert ist, wer die Verklarung ablegt und wo (§ 522), was sie enthalten muss (§ 523), wie sie bei Gericht angemeldet und aufgenommen wird (§ 524) und was das Gericht vernehmen darf, was zu beschwören und aufzubewahren ist (§ 525). Wo der Text schweigt, ist das Ergebnis `offen`, nie `nein`; ‚nein‘ steht nur, wo eine notwendige Bedingung feststehend fehlt oder der Text es bestimmt.
 
 Zitate:
 * **§ 522 UGB:**
@@ -59,7 +59,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 **Annahmen:**
 * Häfen sind Namen (Zeichenketten). Tatsachen (Unfall, Eingang der Anmeldung, Vorlegung) sind Pflichteingaben; unbestimmte Rechtsbegriffe (‚genügende Anzahl‘, ‚erhebliche Begebenheiten‘, ‚geeigneter Ort‘, ‚sobald als tunlich‘, ‚zuständiges Gericht‘, ‚angemessen‘, ‚Beteiligter‘) sind Wertungen mit Voreinstellung ‚offen‘.
-* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, ohne praktischen Anwendungsfall).
+* Alle Aussagen gelten nach dem RIS-Text der geltenden Fassung; zur Geltung des Fünften Buches siehe den Absatz ‚Geltung‘ im Kopf (formell geltend, selten angewendet).
 
 ## Nicht modelliert
 
