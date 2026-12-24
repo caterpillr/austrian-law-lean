@@ -59,8 +59,8 @@ theorem frage_vbg_veroeffentlichung_offen :
 
 /-- **Frage:** In Vorarlberg wird 2026 ein Auftrag am Montag, 2. März, bekanntgemacht, die Angebotsfrist läuft bis Donnerstag,
 12. März. Kann man die Ausschreibung noch am Montag, 9. März, anfechten?
-**Antwort:** Offen. Sicher ist nur bis Donnerstag, 5. März (sieben Tage vor Ende der Angebotsfrist); ob die zehn Tage ab der
-Bekanntmachung mehr Zeit geben, sagt das Gesetz nicht. -/
+**Antwort:** Offen. Nach dem Wortlaut geht es bis Donnerstag, 5. März (siebter Tag vor Ende der Angebotsfrist), im Zweifel einen Tag
+früher. Ob die zehn Tage ab der Bekanntmachung mehr Zeit geben, sagt das Gesetz nicht. -/
 theorem frage_vbg_ausschreibung_offen :
     AustrianLawLean.VbgVergNG.Nachpruefung.ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 12⟩ .veroeffentlichung false none
       ⟨2026, 3, 9⟩ = some (.bis (.offen (⟨2026, 3, 5⟩ : Datum).toTag (⟨2026, 3, 12⟩ : Datum).toTag)) := by
