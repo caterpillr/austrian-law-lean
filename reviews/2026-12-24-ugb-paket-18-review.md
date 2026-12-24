@@ -151,3 +151,29 @@ Kein Build, kein Gate; die Sätze wurden nicht ausgeführt. Offenes Recht nicht 
 Klasse 1: 2 (Befunde 1, 2). Klasse 2: 4 (3 bis 6). Klasse 3: 5 (7 bis 11). Klasse 4: 4 (12 bis 15).
 
 **Urteil: nach kleinem Fix.** Befunde 1 bis 5 vor dem Merge beheben; alle sind örtlich begrenzt.
+
+## Erledigung
+
+Alle 15 Befunde wurden am Normtext geprüft (§§ 775, 777, 778, 787, 788, 793, 804 neu aus dem RIS, die übrigen an den Paketstellen); alle tragen. Die Befundzeilen oben beschreiben den Stand 4b67c6197.
+
+1. § 793 Abs 4: `ausPolice` rechnet Fracht ohne Abrede ganz mit dem wahren Wert, auch die Grenze nach § 786 und das Verhältnis nach § 792; eine offene Herabsetzung stört dort nicht (`fracht_ohne_abrede_793`, Taxe unter und über dem Wert, Teil- und Totalschaden). Dass für die Gültigkeit der Summe die Taxe zählen könnte, steht als Lesart im Kopf.
+2. § 788 Abs 1: `herabgesetzteSumme` begrenzt jede Summe zuerst mit `wirksameSumme` (`herabsetzung_ueberversichert_788`, mit Grenzfällen).
+3. § 804 Abs 1: `eintrittCent` hat die Wertung `vorrechtSchiffsglaeubiger`; bei ‚ja‘ oder ‚offen‘ kein Betrag, der Eintritt selbst findet nach dem Doc-Text trotzdem statt.
+4. § 785 Abs 4: `unverbindlichAuchFuerRest` fragt auch beim ungültigen Vertrag nach § 810 (`rest_785`).
+5. § 787 Abs 3: Ohne Absicht sind `nichtig` und `ganzePraemie` ‚offen‘.
+6. §§ 788 Abs 3, 804 Abs 3: neu `ristornogebuehrSteht` (knüpft an `herabsetzungsrecht` und das Verlangen an, Höhe offen) und `verantwortlich804` (knüpft an die Erfüllung an, Maß offen).
+7. Allgemeine Sätze: `nie_mehr_als_schaden_summe_wert` (auch aufgerundet, für alle Zahlen), `gesamt_hoechstens_schaden_787`, `ausgleich_hoechstens_eigener_betrag_787`.
+8. § 792: Der Schalter `teilschaden` ist entfallen; die Verhältnisrechnung ergibt ab Schaden gleich Wert von selbst die wirksame Summe.
+9. §§ 795 Abs 2, 799 Abs 3: gemeinsame Funktion `taxeUeberWertCent` auf dem Ergebnis von `schiffswert` bzw. `gueterwertCent`, jeweils mit der vereinbarten anderen Grundlage (`schiff_794_795`, `gueter_799`).
+10. § 811 Abs 2: `zinsenAb` nur, wenn etwas zurückzuzahlen ist, sonst ‚none‘.
+11. § 801 Abs 2: Der bestimmte Teil ohne Taxe ist als Lesart ausgewiesen.
+12. § 785 Abs 3 Satz 2: `vollePraemieTrotzUnverbindlichkeit` fragt das Ereignis; bei nicht mehr möglichem Schaden ‚none‘.
+13. § 811a Abs 1 Satz 2: Lesart im Doc-Text und im Kopf.
+14. § 778: im Kopf zitiert und in `stand/` eingetragen; `versicherbar` nimmt für nicht Aufgezähltes das geldwerte Interesse als Eingabe und bleibt nur ohne festgestelltes Interesse ‚offen‘.
+15. Befunde in allen sechs Köpfen neu in Alltagssprache mit erklärten Fachwörtern; Paketnummern entfernt.
+
+Außerdem: `enthaelt` und `bodmereiVersicherbarCent` gestrichen, `prozent` in `mitversichertCent` gezogen; `p779/abs2`, `p786/abs1` und `p803/abs1` mit Grund als nicht modelliert; Frist-Test mit Erklärung am Tag der Kenntnis.
+
+**Mutation:** 319 gültige Mutanten, 295 getötet, 24 überlebt, alle gleichwertig (Tabelle im Paketbericht).
+
+**Offen:** Höhe der Ristornogebühr, Maß der Verantwortlichkeit nach § 804 Abs 3, Rang der Schiffsgläubiger (§§ 775 Abs 2, 777 Abs 2, Sache der Module zu den Schiffsgläubigern, nicht importiert). Kein Gate, kein Vollbau.

@@ -10,11 +10,11 @@ Weiter zitiert (nicht Gegenstand dieses Moduls): Verweisziel in § 797 Abs 2: §
 
 Zum Vergleich und zum Ausschluss zitiert (geltende Fassung vom 24. Dezember 2026), VersVG (Gesetzesnummer `10001979`): § 186 (`NOR12037726`).
 
-Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Erster Titel. Laut RIS in Kraft seit 1. März 1939. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
+Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Erster Titel. Laut RIS in Kraft seit 1. März 1939. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
 
 **Versicherungsvertragsgesetz.** Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG). Seine Regeln werden nicht übernommen.
 
-**Verweise.** § 619 Abs 1 nennt als übliche Fracht „die am Abladungsorte zur Abladungszeit übliche Fracht“; das Verweisziel besteht. Die §§ 679 bis 699 (Bodmerei) sind mit 31. Dezember 2006 außer Kraft getreten (§ 906 Abs 14); die §§ 779, 803 nennen Bodmereigelder weiter. Eine eigene Fehlerseite entsteht hier nicht (Paket 17 behandelt denselben Verweis bei § 777).
+**Verweise.** § 619 Abs 1 nennt als übliche Fracht „die am Abladungsorte zur Abladungszeit übliche Fracht“; das Verweisziel besteht. Die §§ 679 bis 699 (Bodmerei) sind mit 31. Dezember 2006 außer Kraft getreten (§ 906 Abs 14); die §§ 779, 803 nennen Bodmereigelder weiter. Eine eigene Fehlerseite entsteht hier nicht.
 
 Zitate:
 * **§ 794 UGB:**
@@ -63,17 +63,17 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
 * § 797 Abs 2 nennt den Fall der nicht bedungenen Fracht und ‚soweit‘ Reedergüter; das Modell addiert die übliche Fracht der Reedergüter zur bedungenen.
 * § 798 Abs 3 halbiert die Summe, ohne die Rundung eines ungeraden Cents zu regeln; das Modell gibt beide Grenzen.
-* § 801 Abs 2 nennt Prozentsätze ohne Rundung.
+* § 801 Abs 2 nennt Prozentsätze ohne Rundung. Nur Satz 1 sagt ‚aber nicht bestimmt‘; das Modell lässt als Lesart auch ohne Taxe (Satz 2) einen bestimmten Teil vorgehen.
 * § 802 sagt ‚im Zweifel‘.
 
 ## Befunde
 
-* **Schiff und Güter (`schiff_794_795`, `gueter_799`):** Schiffswert zum Gefahrbeginn; Güterwert mit Kosten bis an Bord, Fracht und Reisekosten nur bei Vereinbarung.
-* **Fracht (`fracht_797_798`):** Ohne Bestimmung die ganze Bruttofracht.
-* **Vermutungen (`gewinn_801`, `zweifel_802_803`):** 10 % Gewinn, 2 % Provision, Summe als Taxe, alle drei Gegenstände bei Bodmerei.
+* **Befund:** Wert des Schiffs ist, wenn nichts anderes vereinbart ist, der bei Beginn der Gefahr, Wert der Güter der beim Verladen samt Kosten bis an Bord; auch eine im Vertrag festgelegte Summe (‚Taxe‘) wird daran gemessen (`schiff_794_795`, `gueter_799`).
+* **Befund:** Ohne nähere Angabe ist bei der Fracht alles brutto versichert, mitversicherter erhoffter Gewinn zählt mit 10 %, Provision mit 2 %; bei Bodmereigeldern (Darlehen auf Schiff oder Ladung, die nur bei heiler Ankunft zurückzuzahlen waren) gelten Schiff, Fracht und Ladung als verpfändet (`fracht_797_798`, `gewinn_801`, `zweifel_802_803`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001702/p803/abs1: Zulässigkeit der Versicherung samt Prämie für den Gläubiger; eine eigene Rechnung steckt nicht darin, neue Bodmereigeschäfte gibt es nicht.
 * Die Schätzung selbst (Werte sind Eingaben).
 
 Keine Rechtsauskunft. Siehe README.
@@ -100,11 +100,11 @@ def gesondertVersichert (mehrereUnterEinerSumme besondereTaxe : Bool) : Wertung 
 def schiffswert (wertAm : Tag → Nat) (gefahrbeginn : Tag) (vereinbarteGrundlageCent : Option Nat) : Nat :=
   vereinbarteGrundlageCent.getD (wertAm gefahrbeginn)
 
-/-- § 795 Abs 2: Auch bei taxiertem Schiff zählt dieser Zeitpunkt: Um so viel übersteigt die Taxe den Wert bei Gefahrbeginn.
+/-- § 795 Abs 2, § 799 Abs 3: Auch beim taxierten Schiff und bei taxierten Gütern gelten die Vorschriften über den Versicherungswert: Um so viel übersteigt die Taxe den danach bestimmten Wert (`schiffswert` bzw. `gueterwertCent`, jeweils samt vereinbarter anderer Schätzgrundlage).
 
-@key 10001702/p795/abs2 -/
-def taxeUeberWertCent (wertAm : Tag → Nat) (gefahrbeginn : Tag) (taxeCent : Nat) : Nat :=
-  taxeCent - schiffswert wertAm gefahrbeginn none
+@key 10001702/p795/abs2
+@key 10001702/p799/abs3 -/
+def taxeUeberWertCent (versicherungswertCent taxeCent : Nat) : Nat := taxeCent - versicherungswertCent
 
 /-! ## Kosten und Heuer (§§ 796, 800) -/
 
@@ -184,8 +184,7 @@ def hinRueckCent (summeCent : Nat) : (Nat × Nat) × (Nat × Nat) :=
 /-- § 799: Wert der Güter am Ort und zur Zeit der Abladung, mit allen Kosten bis an Bord samt Versicherungskosten; Fracht und Kosten der Reise und am Bestimmungsort nur bei Vereinbarung. Eine andere vereinbarte Schätzgrundlage geht vor.
 
 @key 10001702/p799/abs1
-@key 10001702/p799/abs2
-@key 10001702/p799/abs3 -/
+@key 10001702/p799/abs2 -/
 def gueterwertCent (wertBeiAbladungCent kostenBisBordCent versicherungskostenCent frachtUndReisekostenCent : Nat)
     (reisekostenVereinbart : Bool) (vereinbarteGrundlageCent : Option Nat) : Nat :=
   vereinbarteGrundlageCent.getD
@@ -198,11 +197,7 @@ inductive Zusatz where
   | provision
   deriving DecidableEq, Repr
 
-def prozent : Zusatz → Nat
-  | .imaginaererGewinn => 10
-  | .provision => 2
-
-/-- § 801: Bei der Güterversicherung ist der imaginäre Gewinn bzw. die Provision nur mitversichert, wenn es der Vertrag sagt. Ohne bestimmten Teil: 10 % bzw. 2 % der Taxe, ohne Taxe des Versicherungswerts der Güter (§ 799). Ergebnis als (abgerundet, aufgerundet).
+/-- § 801: Bei der Güterversicherung ist der imaginäre Gewinn bzw. die Provision nur mitversichert, wenn es der Vertrag sagt. Ohne bestimmten Teil: 10 % bzw. 2 % der Taxe, ohne Taxe des Versicherungswerts der Güter (§ 799). Lesart: Ein bestimmter Teil geht auch ohne Taxe vor, obwohl ‚aber nicht bestimmt‘ nur in Abs 2 Satz 1 steht. Ergebnis als (abgerundet, aufgerundet).
 
 @key 10001702/p801/abs1
 @key 10001702/p801/abs2/satz1
@@ -216,7 +211,10 @@ def mitversichertCent (art : Zusatz) (imVertrag : Bool) (bestimmterTeilCent : Op
     | some t => (t, t)
     | none =>
       let basis := taxeCent.getD gueterwert
-      (basis * prozent art / 100, (basis * prozent art + 99) / 100)
+      let prozent := match art with
+        | .imaginaererGewinn => 10
+        | .provision => 2
+      (basis * prozent / 100, (basis * prozent + 99) / 100)
 
 /-- § 802: Selbstständig versicherter Gewinn oder Provision ohne Taxe: im Zweifel gilt die Versicherungssumme als Taxe. `gegenteilFeststeht`: der Zweifel ist ausgeräumt.
 
@@ -228,11 +226,6 @@ def taxeBeiSelbstaendigemGewinnCent (selbstaendig : Bool) (taxeCent : Option Nat
   | none => if selbstaendig && decide (gegenteilFeststeht ≠ .ja) then some summeCent else none
 
 /-! ## Bodmereigelder (§ 803) -/
-
-/-- § 803 Abs 1: Bodmereigelder einschließlich Bodmereiprämie, für den Bodmereigläubiger (neue Bodmereigeschäfte nach dem UGB gibt es seit 2007 nicht).
-
-@key 10001702/p803/abs1 -/
-def bodmereiVersicherbarCent (darlehenCent praemieCent : Nat) : Nat := darlehenCent + praemieCent
 
 /-- Verbodmete Gegenstände. -/
 inductive Verbodmet where
@@ -267,7 +260,9 @@ def darfSichAufAnnahmeBerufen (wer : Berufender) (alleVerbodmet : Wertung) : Wer
 theorem schiff_794_795 :
     gesondertVersichert true true = .ja ∧ gesondertVersichert true false = .offen ∧ gesondertVersichert false true = .offen ∧
       schiffswert (fun t => t * 100) 7 none = 700 ∧ schiffswert (fun t => t * 100) 7 (some 5) = 5 ∧
-      taxeUeberWertCent (fun t => t * 100) 7 1000 = 300 ∧ taxeUeberWertCent (fun t => t * 100) 7 500 = 0 := by decide
+      taxeUeberWertCent (schiffswert (fun t => t * 100) 7 none) 1000 = 300 ∧
+      taxeUeberWertCent (schiffswert (fun t => t * 100) 7 none) 500 = 0 ∧
+      taxeUeberWertCent (schiffswert (fun t => t * 100) 7 (some 900)) 1000 = 100 := by decide
 
 /-- **Befund (§ 796):** Mit dem Schiff nur bei besonderer Vereinbarung. -/
 theorem kosten_796 :
@@ -292,7 +287,10 @@ theorem fracht_797_798 :
 /-- **Befund (§ 799):** Kosten bis an Bord immer, Fracht und Reisekosten nur bei Vereinbarung. -/
 theorem gueter_799 :
     gueterwertCent 1000 100 20 300 false none = 1120 ∧ gueterwertCent 1000 100 20 300 true none = 1420 ∧
-      gueterwertCent 1000 100 20 300 true (some 5) = 5 := by decide
+      gueterwertCent 1000 100 20 300 true (some 5) = 5 ∧
+      taxeUeberWertCent (gueterwertCent 1000 100 20 300 false none) 1500 = 380 ∧
+      taxeUeberWertCent (gueterwertCent 1000 100 20 300 true none) 1500 = 80 ∧
+      taxeUeberWertCent (gueterwertCent 1000 100 20 300 true (some 1400)) 1500 = 100 := by decide
 
 /-- **Befund (§ 801):** Nur bei Abrede; 10 % Gewinn, 2 % Provision, von der Taxe, sonst vom Güterwert. -/
 theorem gewinn_801 :
@@ -310,7 +308,6 @@ theorem zweifel_802_803 :
       taxeBeiSelbstaendigemGewinnCent true none 900 .ja = none ∧
       taxeBeiSelbstaendigemGewinnCent false none 900 .nein = none ∧
       taxeBeiSelbstaendigemGewinnCent false (some 5) 900 .nein = some 5 ∧
-      bodmereiVersicherbarCent 1000 50 = 1050 ∧
       angenommeneGegenstaende none = [.schiff, .fracht, .ladung] ∧ angenommeneGegenstaende (some [.schiff]) = [.schiff] ∧
       darfSichAufAnnahmeBerufen .versicherer .nein = .ja ∧ darfSichAufAnnahmeBerufen .anderer .nein = .nein ∧
       darfSichAufAnnahmeBerufen .anderer .ja = .ja ∧ darfSichAufAnnahmeBerufen .anderer .offen = .offen := by decide

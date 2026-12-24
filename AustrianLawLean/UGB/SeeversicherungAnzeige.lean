@@ -9,13 +9,13 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnu
 
 Zum Vergleich und zum Ausschluss zitiert (geltende Fassung vom 24. Dezember 2026), VersVG (Gesetzesnummer `10001979`): § 186 (`NOR12037726`), § 20 (`NOR12026435`), § 21 (`NOR12037668`).
 
-Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Zweiter Titel ‚Anzeigen bei dem Abschlusse des Vertrags‘. Laut RIS in Kraft seit 1. März 1939. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
+Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Zweiter Titel ‚Anzeigen bei dem Abschlusse des Vertrags‘. Laut RIS in Kraft seit 1. März 1939. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
 
 **Versicherungsvertragsgesetz.** Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG). Seine Regeln werden nicht übernommen. Der Unterschied zur Anzeigepflicht dort ist groß: Nach § 20 Abs 1 VersVG ist der Rücktritt „nur innerhalb eines Monates zulässig“, hier innerhalb einer Woche; hier gebührt außerdem bei Rücktritt die ganze Prämie (§ 811 Abs 2).
 
 **Frist.** Die Woche läuft ab der Kenntnis des Versicherers; der Rücktritt ist eine Erklärung, deshalb rückt ein Ende am Samstag, Sonntag oder Feiertag auf den nächsten Werktag (`Regel.zivilrecht`, Art 5 EuFrÜb). Ob der Karfreitag zählt, ist wie in den Grundlagen offen. Vor 2000 wird mit dem Kalender `GmbHG.Uebergang1980` gerechnet.
 
-**Lesart.** § 807 Abs 3 verlangt ‚ohne seinen Auftrag und ohne sein Wissen‘ und die Anzeige des Mangels; das Modell führt alle drei in einer Eingabe. § 811a Abs 1 Satz 1 verlangt, dass der Rücktritt wegen fehlenden Verschuldens ausgeschlossen ist; kannte der Versicherer den Umstand, ist offen, ob das so ist.
+**Lesart.** § 807 Abs 3 verlangt ‚ohne seinen Auftrag und ohne sein Wissen‘ und die Anzeige des Mangels; das Modell führt alle drei in einer Eingabe. § 811a Abs 1 Satz 1 verlangt, dass der Rücktritt wegen fehlenden Verschuldens ausgeschlossen ist; kannte der Versicherer den Umstand, ist offen, ob das so ist. Satz 2 nennt die Kenntnis des Versicherers nicht als Bedingung; das Modell nimmt ihn als Lesart wörtlich und fragt sie dort nicht.
 
 Zitate:
 * **§ 806 UGB:**
@@ -65,9 +65,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Kenntnis (`kenntnis_vertreter_und_dritte`, `rueckausnahmen_807`):** Wessen Kenntnis zählt, hängt von Vertretung und Rechnung ab; zu späte Kenntnis zählt nicht.
-* **Rücktritt (`ruecktrittsrecht_beispiele`, `frist_811_beispiele`):** Grund, kein Ausschluss, Erklärung an den Versicherungsnehmer binnen einer Woche.
-* **Folgen (`folgen_811`):** Die ganze Prämie bleibt, die Entschädigung nur, wenn der Umstand weder auf Eintritt noch Umfang wirkte.
+* **Befund:** Vor Vertragsschluss sind alle bekannten erheblichen Umstände zu melden, auch die des Vertreters und, wenn für jemand anderen versichert wird (‚fremde Rechnung‘), die dieser Person; sonst kann der Versicherer binnen einer Woche zurücktreten und behält die ganze Prämie (`kenntnis_vertreter_und_dritte`, `frist_811_beispiele`, `folgen_811`).
+* **Befund:** Traf den anderen Teil kein Verschulden, gibt es keinen Rücktritt, aber bei höherer Gefahr eine höhere Prämie, die binnen einer Woche verlangt werden muss (`hoehere_praemie_811a`, `erloeschen_811a`).
 
 ## Nicht modelliert
 
@@ -186,7 +185,7 @@ def ruecktrittWirksam (recht : Wertung) (gegenueberVersicherungsnehmer : Bool) (
   Wertung.und recht
     (Wertung.und (Wertung.ofBool gegenueberVersicherungsnehmer) (binnenEinerWoche kenntnisVersicherer erklaerung karfreitag))
 
-/-- Die Folgen eines wirksamen Rücktritts. `praemieCent`: die Prämie, die gebührt. `rueckzuzahlenCent`: die zurückzugewährende Entschädigung (‚none‘: offen). `zinsenAb`: Beginn der Verzinsung. `leistungBleibt`: Die Verpflichtung zur Entschädigung bleibt (§ 811 Abs 3). -/
+/-- Die Folgen eines wirksamen Rücktritts. `praemieCent`: die Prämie, die gebührt. `rueckzuzahlenCent`: die zurückzugewährende Entschädigung (‚none‘: offen). `zinsenAb`: Beginn der Verzinsung dessen, was zurückzuzahlen ist (‚none‘: nichts zurückzuzahlen oder offen). `leistungBleibt`: Die Verpflichtung zur Entschädigung bleibt (§ 811 Abs 3). -/
 structure Folgen where
   praemieCent : Nat
   leistungBleibt : Wertung
@@ -210,7 +209,7 @@ def folgen (praemieCent : Nat) (empfangenCent : Nat) (empfangsTag : Datum) (blei
       | .ja => some 0
       | .nein => some empfangenCent
       | .offen => none
-    zinsenAb := if empfangenCent = 0 ∨ bleibt = .ja then none else some empfangsTag }
+    zinsenAb := if empfangenCent = 0 ∨ bleibt ≠ .nein then none else some empfangsTag }
 
 /-! ## Höhere Prämie (§ 811a) -/
 
@@ -220,7 +219,7 @@ inductive LageHoeherePraemie where
   | nichtBekannt (erheblich nichtAngezeigtMangelsKenntnis : Wertung)
   deriving DecidableEq, Repr
 
-/-- Kann der Versicherer die höhere Prämie verlangen? Nur, wenn eine höhere Prämie mit Rücksicht auf die höhere Gefahr angemessen ist. Bei Satz 1 und einem Versicherer, der den Umstand kannte, ist offen, ob das Rücktrittsrecht ‚weil dem anderen Teile ein Verschulden nicht zur Last fällt‘ ausgeschlossen ist.
+/-- Kann der Versicherer die höhere Prämie verlangen? Nur, wenn eine höhere Prämie mit Rücksicht auf die höhere Gefahr angemessen ist. Bei Satz 1 und einem Versicherer, der den Umstand kannte, ist offen, ob das Rücktrittsrecht ‚weil dem anderen Teile ein Verschulden nicht zur Last fällt‘ ausgeschlossen ist. Lesart zu Satz 2: Er verlangt nur, dass der Umstand dem Versicherer nicht angezeigt wurde, weil er dem anderen Teil unbekannt war; ob der Versicherer ihn kannte, fragt das Modell dort nicht.
 
 @key 10001702/p811a/abs1/satz1
 @key 10001702/p811a/abs1/satz2 -/
@@ -289,9 +288,10 @@ theorem teilruecktritt_810 :
     teilruecktritt .ja .nein = ⟨.ja, .nein⟩ ∧ teilruecktritt .ja .ja = ⟨.ja, .ja⟩ ∧
       teilruecktritt .ja .offen = ⟨.ja, .offen⟩ ∧ teilruecktritt .nein .ja = ⟨.nein, .nein⟩ := by decide
 
-/-- **Befund (§ 811 Abs 1, 2):** Die Woche endet mit dem gleichen Wochentag; fällt er auf einen Samstag, Sonntag oder Feiertag, mit dem nächsten Werktag. Die Erklärung an einen anderen als den Versicherungsnehmer wirkt nicht. -/
+/-- **Befund (§ 811 Abs 1, 2):** Eine Erklärung schon am Tag der Kenntnis wirkt; die Woche endet mit dem gleichen Wochentag; fällt er auf einen Samstag, Sonntag oder Feiertag, mit dem nächsten Werktag. Die Erklärung an einen anderen als den Versicherungsnehmer wirkt nicht. -/
 theorem frist_811_beispiele :
-    ruecktrittWirksam .ja true ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ .nein = .ja ∧
+    ruecktrittWirksam .ja true ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ .nein = .ja ∧
+      ruecktrittWirksam .ja true ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ .nein = .ja ∧
       ruecktrittWirksam .ja true ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ .nein = .nein ∧
       ruecktrittWirksam .ja false ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ .nein = .nein ∧
       ruecktrittWirksam .ja true ⟨2026, 6, 6⟩ ⟨2026, 6, 15⟩ .nein = .ja ∧
@@ -325,7 +325,7 @@ theorem folgen_811 :
       leistungBleibt false .nein .nein = .nein ∧
       folgen 5000 30000 ⟨2026, 3, 2⟩ .ja = ⟨5000, .ja, some 0, none⟩ ∧
       folgen 5000 30000 ⟨2026, 3, 2⟩ .nein = ⟨5000, .nein, some 30000, some ⟨2026, 3, 2⟩⟩ ∧
-      folgen 5000 30000 ⟨2026, 3, 2⟩ .offen = ⟨5000, .offen, none, some ⟨2026, 3, 2⟩⟩ ∧
+      folgen 5000 30000 ⟨2026, 3, 2⟩ .offen = ⟨5000, .offen, none, none⟩ ∧
       folgen 5000 0 ⟨2026, 3, 2⟩ .nein = ⟨5000, .nein, some 0, none⟩ := by decide
 
 /-- **Befund (§ 811a):** Die höhere Prämie braucht die Lage und die Angemessenheit; bei Kenntnis des Versicherers ist die erste Lage offen. -/

@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnu
 
 Zum Vergleich und zum Ausschluss zitiert (geltende Fassung vom 24. Dezember 2026), VersVG (Gesetzesnummer `10001979`): § 186 (`NOR12037726`).
 
-Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Dritter Titel ‚Verpflichtungen des Versicherten aus dem Versicherungsvertrage‘. Laut RIS in Kraft seit 1. März 1939. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
+Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Dritter Titel ‚Verpflichtungen des Versicherten aus dem Versicherungsvertrage‘. Laut RIS in Kraft seit 1. März 1939. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen).
 
 **Versicherungsvertragsgesetz.** Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG). Seine Regeln werden nicht übernommen.
 
@@ -48,9 +48,8 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Prämie (`praemie_812`):** Sofort nach Abschluss, mit Police Zug um Zug, außer anders vereinbart.
-* **Reise (`vor_beginn_813`, `nach_beginn_813`):** Vor Beginn frei bei Schiff und Fracht; nach Beginn Haftung nur ohne Bewirken oder bei Notfall aus getragener Gefahr.
-* **Gefahr (`faelle_814`, `ausnahmen_814`):** Befreiung nur für spätere Unfälle; drei Ausnahmen.
+* **Befund:** Die Prämie ist, wenn nichts anderes vereinbart ist, gleich nach Abschluss zu zahlen; der Versicherungsnehmer schuldet sie (`praemie_812`).
+* **Befund:** Ändert der Versicherte Reise oder Gefahr selbst, haftet der Versicherer für spätere Unfälle meist nicht; Ausnahmen gelten etwa bei einem Notfall oder einer Hilfeleistung für Menschen in Not (`nach_beginn_813`, `ausnahmen_814`).
 
 ## Nicht modelliert
 

@@ -6,15 +6,15 @@ import AustrianLawLean.UGB.SeeversicherungAnzeige
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 779 (`NOR12022316`), § 780 (`NOR12022317`), § 781 (`NOR12022318`), § 783 (`NOR12022320`), § 784 (`NOR12022321`), § 785 (`NOR12022322`).
 
-Weiter zitiert (nicht Gegenstand dieses Moduls): Aufgehoben durch dRGBl. I S 307/1908: § 782 (`NOR12022319`).
+Weiter zitiert (nicht Gegenstand dieses Moduls): Aufgehoben durch dRGBl. I S 307/1908: § 782 (`NOR12022319`). Versicherbares Interesse: § 778 (`NOR12022315`).
 
 Zum Vergleich und zum Ausschluss zitiert (geltende Fassung vom 24. Dezember 2026), VersVG (Gesetzesnummer `10001979`): § 186 (`NOR12037726`).
 
-Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Erster Titel. Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (Paket 10, §§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). § 782 ist aufgehoben.
+Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Erster Titel. Laut RIS in Kraft seit 1. März 1939; eine frühere Fassung ist nicht gespeichert, das Modell nimmt kein Datum. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). § 782 ist aufgehoben.
 
 **Versicherungsvertragsgesetz.** Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG). Seine Regeln werden nicht übernommen.
 
-**Lesarten.** § 785 Abs 1 ist die Grundregel: Der Sachverhalt berührt die Gültigkeit nicht; Abs 2 und 3 sind die einzigen Ausnahmen des Paragraphen. Die übrigen Paare (nur der Versicherer wusste vom Eintritt; nur der Versicherungsnehmer wusste, dass ein Schaden nicht mehr eintreten kann) regelt nur Abs 1, deshalb ‚gueltigNachAbs1‘. § 779 sagt ‚insbesondere‘: Nicht Aufgezähltes bleibt ‚offen‘. Bodmereigelder stehen in § 779 noch; neue Bodmereigeschäfte nach dem UGB gibt es nicht mehr (§§ 679 bis 699 mit 31. Dezember 2006 außer Kraft, § 906 Abs 14).
+**Lesarten.** § 785 Abs 1 ist die Grundregel: Der Sachverhalt berührt die Gültigkeit nicht; Abs 2 und 3 sind die einzigen Ausnahmen des Paragraphen. Die übrigen Paare (nur der Versicherer wusste vom Eintritt; nur der Versicherungsnehmer wusste, dass ein Schaden nicht mehr eintreten kann) regelt nur Abs 1, deshalb ‚gueltigNachAbs1‘. § 779 sagt ‚insbesondere‘. Nach § 778 kann aber jedes Interesse versichert werden, das jemand in Geld schätzen kann und das daran hängt, dass Schiff oder Ladung die Gefahren der Seefahrt überstehen: „Jedes in Geld schätzbare Interesse, welches jemand daran hat, daß Schiff oder Ladung die Gefahren der Seeschiffahrt besteht, kann Gegenstand der Seeversicherung sein.“ Ein nicht aufgezählter Gegenstand ist deshalb versicherbar, wenn ein solches Interesse feststeht, sonst ‚offen‘. Bodmereigelder stehen in § 779 noch; neue Bodmereigeschäfte nach dem UGB gibt es nicht mehr (§§ 679 bis 699 mit 31. Dezember 2006 außer Kraft, § 906 Abs 14).
 
 Zitate:
 * **§ 779 UGB:**
@@ -56,12 +56,12 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt.
 
 ## Befunde
 
-* **Gegenstand (`versicherbar_beispiele`):** Die Heuerforderung der Besatzung ist nicht versicherbar; alles Aufgezählte schon.
-* **Rechnung (`rechnung_781`, `vertreter_783`):** Ohne Angabe eigene Rechnung; der Vertrag im Namen des Versicherten ist keine für fremde Rechnung.
-* **Kenntnis (`tabelle_785`, `wirkung_785_beispiele`):** Wussten beide, ist der Vertrag ungültig; einseitige Kenntnis macht ihn nur in den zwei genannten Paaren unverbindlich.
+* **Befund:** Die Seeversicherung deckt Gefahren der Seefahrt. Versichert werden kann jedes in Geld schätzbare Interesse daran, dass Schiff oder Ladung sie überstehen, nicht aber der Lohn (Heuer) der Besatzung als deren Forderung; wer nichts anderes vereinbart, versichert das eigene Interesse (‚eigene Rechnung‘) und nicht das eines Dritten (‚fremde Rechnung‘) (`versicherbar_beispiele`, `rechnung_781`).
+* **Befund:** Ist der Schaden beim Abschluss schon geschehen oder nicht mehr möglich, gilt der Vertrag trotzdem; wussten beide Seiten davon, ist er ungültig, wusste es nur eine, bindet er die andere in zwei Fällen nicht (`tabelle_785`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001702/p779/abs2: Dass die eine Versicherung die andere nicht enthält, ist ein bloßer Gleichheitsvergleich ohne eigene Rechnung; mitversichert wird nur nach besonderer Abrede (§§ 796, 801).
 * Die Zweifelsfrage, wann ein Umstand erheblich oder ein Schaden schon eingetreten ist (Eingaben).
 
 Keine Rechtsauskunft. Siehe README.
@@ -90,23 +90,19 @@ inductive Gegenstand where
   | rueckversicherung
   | heuerforderung
   | heuerkosten
-  | anderes
+  /-- Nicht aufgezählt. `geldwertesInteresse`: jemand hat ein in Geld schätzbares Interesse daran, dass Schiff oder Ladung die Gefahren der Seefahrt überstehen (§ 778). -/
+  | anderes (geldwertesInteresse : Wertung)
   deriving DecidableEq, Repr
 
-/-- Kann der Gegenstand versichert werden? ‚ja‘: aufgezählt; ‚nein‘: Verbot; ‚offen‘: nicht aufgezählt (§ 779 sagt ‚insbesondere‘, ausgeschlossen ist er damit nicht). Einziges Verbot im Titel: § 780.
+/-- Kann der Gegenstand versichert werden? ‚ja‘: aufgezählt oder nach § 778 ein in Geld schätzbares Interesse; ‚nein‘: Verbot; ‚offen‘: nicht aufgezählt (§ 779 sagt ‚insbesondere‘) und das Interesse steht nicht fest. Einziges Verbot im Titel: § 780.
 
 @key 10001702/p779/abs1
 @key 10001702/p780/t1 -/
 def versicherbar : Gegenstand → Wertung
   | .heuerforderung => .nein
-  | .anderes => .offen
+  | .anderes i => if i = .ja then .ja else .offen
   | .andereForderung d => if d = .ja then .ja else .offen
   | _ => .ja
-
-/-- § 779 Abs 2: Die Versicherung des einen Gegenstands enthält die des anderen nicht. Mitversicherung durch besondere Vereinbarung regeln §§ 796, 801 (im Modul zum Versicherungswert).
-
-@key 10001702/p779/abs2 -/
-def enthaelt (versichert anderer : Gegenstand) : Bool := decide (versichert = anderer)
 
 /-! ## Für wessen Rechnung (§§ 781, 783) -/
 
@@ -226,37 +222,34 @@ def wirkung (e : Ereignis) (versichererWusste : Wertung) (vnSeite : Kenntnisse) 
   | [] => .offen
   | r :: rest => if rest.all (· == r) then r else .offen
 
-/-- § 785 Abs 3 Satz 2: Im zweiten Fall kann der Versicherer auch bei Geltendmachung der Unverbindlichkeit die volle Prämie beanspruchen. ‚none‘: Der Text regelt für diese Wirkung nichts.
+/-- § 785 Abs 3 Satz 2: Im zweiten Fall (Schaden schon eingetreten) kann der Versicherer auch bei Geltendmachung der Unverbindlichkeit die volle Prämie beanspruchen. ‚none‘: Der Text regelt für diese Lage nichts.
 
 @key 10001702/p785/abs3/satz2 -/
-def vollePraemieTrotzUnverbindlichkeit (w : Wirkung) : Option Wertung :=
-  match w with
-  | .unverbindlichFuerVersicherer => some .ja
-  | .offen => some .offen
-  | _ => none
+def vollePraemieTrotzUnverbindlichkeit (e : Ereignis) (w : Wirkung) : Option Wertung :=
+  match e, w with
+  | .schadenEingetreten, .unverbindlichFuerVersicherer => some .ja
+  | .schadenEingetreten, .offen => some .offen
+  | _, _ => none
 
-/-- § 785 Abs 4 mit § 810: Ist der Vertrag nur für einen Teil der Gegenstände unverbindlich, gilt das für den Rest nur, wenn anzunehmen ist, dass er für diesen allein nicht zu gleichen Bedingungen geschlossen worden wäre.
+/-- § 785 Abs 4 mit § 810: Ist der Vertrag nur für einen Teil der Gegenstände unverbindlich oder (Abs 2) ungültig, gilt das für den Rest nur, wenn anzunehmen ist, dass er für diesen allein nicht zu gleichen Bedingungen geschlossen worden wäre.
 
 @key 10001702/p785/abs4 -/
 def unverbindlichAuchFuerRest (teil : Wirkung) (restAlleinNichtGeschlossen : Wertung) : Wertung :=
   match teil with
-  | .unverbindlichFuerVersicherer | .unverbindlichFuerVersicherungsnehmer =>
+  | .unverbindlichFuerVersicherer | .unverbindlichFuerVersicherungsnehmer | .ungueltig =>
     (AustrianLawLean.UGB.SeeversicherungAnzeige.teilruecktritt .ja restAlleinNichtGeschlossen).rest
   | .offen => .offen
-  | _ => .nein
+  | .gueltigNachAbs1 => .nein
 
 /-! ## Sätze -/
 
-/-- **Befund (§ 779, § 780):** Die aufgezählten Gegenstände sind versicherbar, die Heuerforderung der Besatzung nicht, die Heuer als Kosten des Reeders schon; andere Gegenstände bleiben offen. -/
+/-- **Befund (§ 779, § 780):** Die aufgezählten Gegenstände sind versicherbar, die Heuerforderung der Besatzung nicht, die Heuer als Kosten des Reeders schon; anderes mit geldwertem Interesse (§ 778) schon, sonst offen. -/
 theorem versicherbar_beispiele :
     versicherbar .schiff = .ja ∧ versicherbar .bodmereigelder = .ja ∧ versicherbar .rueckversicherung = .ja ∧
-      versicherbar .heuerforderung = .nein ∧ versicherbar .heuerkosten = .ja ∧ versicherbar .anderes = .offen ∧
+      versicherbar .heuerforderung = .nein ∧ versicherbar .heuerkosten = .ja ∧ versicherbar (.anderes .ja) = .ja ∧
+      versicherbar (.anderes .nein) = .offen ∧ versicherbar (.anderes .offen) = .offen ∧
       versicherbar (.andereForderung .ja) = .ja ∧ versicherbar (.andereForderung .nein) = .offen ∧
       versicherbar (.andereForderung .offen) = .offen := by decide
-
-/-- **Befund (§ 779 Abs 2):** Die Versicherung der Güter enthält den imaginären Gewinn nicht. -/
-theorem keine_enthaelt_die_andere :
-    enthaelt .gueter .imaginaererGewinn = false ∧ enthaelt .gueter .gueter = true ∧ enthaelt .schiff .fracht = false := by decide
 
 /-- **Befund (§ 781):** Schweigt der Vertrag, ist es eigene Rechnung; bei ‚wen es angeht‘ entscheidet, was sich ergibt. -/
 theorem rechnung_781 :
@@ -296,17 +289,22 @@ theorem wirkung_785_beispiele :
       wirkung .schadenEingetreten .offen musterKenntnisse = .gueltigNachAbs1 ∧
       wirkung .schadenEingetreten .ja { musterKenntnisse with vnKennt := .ja } = .ungueltig := by decide
 
-/-- **Befund (§ 785 Abs 3 Satz 2):** Die volle Prämie nur gegenüber dem unterrichteten Versicherungsnehmer, sonst nicht geregelt. -/
+/-- **Befund (§ 785 Abs 3 Satz 2):** Die volle Prämie nur, wenn der Schaden schon eingetreten war und der Versicherungsnehmer davon wusste, sonst nicht geregelt. -/
 theorem praemie_785 :
-    vollePraemieTrotzUnverbindlichkeit .unverbindlichFuerVersicherer = some .ja ∧
-      vollePraemieTrotzUnverbindlichkeit .unverbindlichFuerVersicherungsnehmer = none ∧
-      vollePraemieTrotzUnverbindlichkeit .ungueltig = none ∧ vollePraemieTrotzUnverbindlichkeit .offen = some .offen := by
-  decide
+    vollePraemieTrotzUnverbindlichkeit .schadenEingetreten .unverbindlichFuerVersicherer = some .ja ∧
+      vollePraemieTrotzUnverbindlichkeit .schadenEingetreten .unverbindlichFuerVersicherungsnehmer = none ∧
+      vollePraemieTrotzUnverbindlichkeit .schadenEingetreten .ungueltig = none ∧
+      vollePraemieTrotzUnverbindlichkeit .schadenEingetreten .gueltigNachAbs1 = none ∧
+      vollePraemieTrotzUnverbindlichkeit .schadenEingetreten .offen = some .offen ∧
+      vollePraemieTrotzUnverbindlichkeit .schadenUnmoeglich .unverbindlichFuerVersicherer = none ∧
+      vollePraemieTrotzUnverbindlichkeit .schadenUnmoeglich .offen = none := by decide
 
-/-- **Befund (§ 785 Abs 4, § 810):** Für den Rest braucht es die Annahme. -/
+/-- **Befund (§ 785 Abs 4, § 810):** Für den Rest braucht es die Annahme, auch beim ungültigen Vertrag (Abs 2). -/
 theorem rest_785 :
     unverbindlichAuchFuerRest .unverbindlichFuerVersicherer .ja = .ja ∧
       unverbindlichAuchFuerRest .unverbindlichFuerVersicherungsnehmer .nein = .nein ∧
+      unverbindlichAuchFuerRest .ungueltig .ja = .ja ∧ unverbindlichAuchFuerRest .ungueltig .nein = .nein ∧
+      unverbindlichAuchFuerRest .ungueltig .offen = .offen ∧
       unverbindlichAuchFuerRest .gueltigNachAbs1 .ja = .nein ∧ unverbindlichAuchFuerRest .offen .ja = .offen := by decide
 
 end AustrianLawLean.UGB.SeeversicherungAbschluss

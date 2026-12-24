@@ -8037,6 +8037,19 @@
       "kurz": "UGB",
       "gesetzesnummer": "10001702",
       "art": "§",
+      "nummer": "778",
+      "dokumentnummer": "NOR12022315",
+      "hash": "sha256:6e2eef07d938938b02a55057d829786bb2d666f52263054af396062d5a81f68e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SeeversicherungAbschluss.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
       "nummer": "812",
       "dokumentnummer": "NOR12022349",
       "hash": "sha256:9ab442941194e191e6742737c4670fdc563dde7d238ac471fca1831c0492d0f0",
