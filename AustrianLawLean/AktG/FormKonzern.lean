@@ -118,10 +118,13 @@ def internetseite13 (tag : Datum) (einfachAuffindbar lesbar speicherbar ausdruck
 def nurFuerAktionaereGenuegt13 (tag : Datum) (boersennotiert : Wertung) : Option Ausgang :=
   seit fassung2011 tag (folgeWenn (Wertung.nicht boersennotiert))
 
+/-- Der Werktag nach § 13 Abs 6 für den Tag `t` (Tage seit 1. 1. 2000), ohne Prüfung der Fassung; auch `EinberufungFristen.werktagVor` und `werktagNach` zählen damit. -/
+def werktagKern13 (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (t : Nat) : Bool := !(AustrianLawLean.Grundlagen.Fristende.Regel.art5.frei k false t)
+
 /-- **§ 13 Abs 6:** Werktag im Sinn des AktG: nicht Samstag, und nach dem allgemeinen Begriff nicht Sonntag oder Feiertag des Kalenders `k`.
     * @key p13/abs6 -/
 def werktag13 (k : AustrianLawLean.Grundlagen.Fristende.Fristkalender) (tag : Datum) : Option Bool :=
-  seit fassung2011 tag (!(AustrianLawLean.Grundlagen.Fristende.Regel.art5.frei k false tag.toTag))
+  seit fassung2011 tag (werktagKern13 k tag.toTag)
 
 /-! ## Gericht (§ 14) -/
 
