@@ -44,7 +44,8 @@ Einleitung: „Die Pflicht zur Veröffentlichung eines Prospekts gemäß Artikel
 
 ## Rechtsprechung
 
-Keine abgefragt: Die Module rechnen den Wortlaut der Verordnung; Rechtsprechung des EuGH oder österreichischer Gerichte zu den einzelnen Buchstaben ist nicht gesichtet.
+RIS-Volltextsuche nach ‚2017/1129‘ am 24. 12. 2026 (Justiz, VwGH, VfGH, BVwG): sechs Treffer (OGH 1 Ob 261/22x, VwGH Ra 2019/02/0020, VfGH E 3982/2025, BVwG W276 2282010-1, W204 2281982-1, W172 2224700-1); keiner legt Art 1 Abs 4 aus. Zur
+Norm ‚KMG 2019 §12‘ (Justiz, VwGH): kein Treffer. Rechtsprechung des EuGH ist nicht gesichtet.
 
 ## Befunde
 
