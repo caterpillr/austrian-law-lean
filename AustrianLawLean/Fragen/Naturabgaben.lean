@@ -5,7 +5,7 @@ import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 # Fragen: Naturschutz- und Landschaftsabgaben der Länder (Aussagen für alle Eingaben)
 
 Beispielfragen an `AustrianLawLean.LandesAbg.NaturabgabenAllaussagen` (Ergänzung zu `AustrianLawLean.Fragen.Landesabgaben1`). Die Antworten gelten im
-Modell (siehe Dateikopf von `AustrianLawLean.LandesAbg.Naturabgaben`; Stand 7. 12. 2026, Rechenregel: Menge mal Satz, auf ganze Cent abgerundet).
+Modell (siehe Dateikopf von `AustrianLawLean.LandesAbg.Naturabgaben`; Stand 7. 12. 2026, Tiroler Verordnung für 2027 und Indexregeln 24. 12. 2026; Rechenregel: Menge mal Satz, auf ganze Cent abgerundet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
