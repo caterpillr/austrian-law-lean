@@ -2,16 +2,20 @@ import AustrianLawLean.RAO.Haftpflicht
 import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.VollstreckbarerNotariatsakt
+import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
 
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den zwei Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Fünf Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`
+-- Modultabelle: Sieben Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -64,6 +68,36 @@ theorem frage_notar_3600 :
     beurteile ⟨true, false, false, false, true, 360000, false, false⟩ [] ⟨2027, 1, 1⟩ = .ordnungswidrigkeit ∧
     beurteile ⟨true, false, false, false, true, 360001, false, false⟩ [] ⟨2027, 1, 1⟩ = .disziplinarvergehen ∧
     beurteile ⟨true, false, false, false, true, 360001, true, true⟩ [] ⟨2027, 1, 1⟩ = .absehen := by
+  decide
+
+/-! ## Notare: Exekution und Vertretung -/
+
+open NO.VollstreckbarerNotariatsakt EO.Bewilligung7 Grundlagen.Fristende ZPO.UebergangRegel in
+/-- **Frage:** In einem Notariatsakt steht, dass ich meiner Bekannten 10 000 Euro bis Ende Juni zahle. Kann sie ohne Klage auf meine Sachen greifen lassen (Exekution führen)?
+    **Antwort:** Ja, wenn der Notariatsakt alles Nötige enthält: wer wem warum was, wie viel und bis wann schuldet, und Ihre Erklärung, dass sofort vollstreckt werden darf. Diese Erklärung kann auch in einem eigenen Notariatsakt stehen;
+    ob Ihre Bekannte zustimmt, ist egal. Außerdem muss man sich über die Sache einigen dürfen (§ 3 NO). Fehlt etwas davon, braucht sie zuerst ein Urteil oder einen anderen Titel. Vor dem Ende Juni geht noch nichts, weil das Geld erst dann fällig ist (§ 7 Abs 2 EO).
+    Danach stellt Ihre Bekannte beim Gericht einen Antrag auf Exekution. Haben Sie schon bezahlt, wehren Sie sich mit einer Klage (§ 35 EO); ist der Notariatsakt selbst fehlerhaft, können Sie auch das einklagen (§ 4 NO). -/
+theorem frage_exekution_notariatsakt :
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ vollstaendigerAkt = some .ja ∧
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungErklaert := .nein } = some .nein ∧
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with zeit := .nein } = some .nein ∧
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungOrt := .gesondertemNotariatsakt } = some .ja ∧
+    zeitpunkt7 kalender2026 (.faelligAm (kt 2026 6 30)) (kt 2026 6 15) = some .ausgeschlossen := by
+  decide
+
+open NO.Wirkungskreis ZPO.Verfahrensgang in
+/-- **Frage:** Kann mich ein Notar in Österreich vor Gericht vertreten?
+    **Antwort:** Teilweise. Bei Verwaltungsbehörden und Verwaltungsgerichten ja. In Verfahren ohne Kläger und Beklagten (etwa beim Nachlass oder im Grundbuch) und bei der Zwangsvollstreckung ebenfalls, außer das Gesetz lässt dort nur Rechtsanwälte zu.
+    Wenn Sie klagen oder verklagt werden, darf er das nach § 5 der Notariatsordnung in der Regel nicht. Ausnahme: An seinem Ort gibt es weniger als zwei Rechtsanwälte, und es geht vor dem Bezirksgericht, das ihn auch mit eigenen Aufgaben betraut (als Gerichtskommissär).
+    In Strafsachen darf er vor dem Bezirksgericht verteidigen. Bis 5 000 Euro Streitwert besteht vor dem Bezirksgericht in der Regel kein Zwang zum Anwalt (§ 27 der Zivilprozessordnung); ob der Notar Sie dort trotzdem vertreten darf, ist hier nicht geprüft. -/
+theorem frage_notar_vor_gericht :
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .verwaltungsgericht .nein beispielSitz = some .besteht ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .ausserstreitGericht .nein beispielSitz = some .besteht ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .exekutionGericht .ja beispielSitz = some .ausgeschlossen ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein beispielSitz = some .nichtGeregelt ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein { beispielSitz with rechtsanwaelte := 1 } = some .besteht ∧
+    befugnisVertretung5 ⟨2026, 12, 24⟩ (.strafgericht true) .nein beispielSitz = some .besteht ∧
+    absoluteAnwaltspflicht .bezirksgericht { streitwert := 500000 } = false := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe

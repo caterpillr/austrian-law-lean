@@ -671,6 +671,7 @@ import AustrianLawLean.BPGG.UebergangAngehoerigenbonusBPGG
 import AustrianLawLean.BPGG.UebergangBis1999BPGG
 import AustrianLawLean.BPGG.UebergangLaenderBPGG
 import AustrianLawLean.BPGG.UebergangNovellenBPGG
+import AustrianLawLean.BPraesWG.Briefwahl
 import AustrianLawLean.BPraesWG.Ergebnis
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
@@ -1667,6 +1668,7 @@ import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.Jugendstrafrecht
 import AustrianLawLean.Fragen.JungeErwachsene
+import AustrianLawLean.Fragen.JungeErwachsene2
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
@@ -2630,10 +2632,19 @@ import AustrianLawLean.NISG.Einstufung
 import AustrianLawLean.NISG.Meldung
 import AustrianLawLean.NISG.Registrierung
 import AustrianLawLean.NISG.Strafen
+import AustrianLawLean.NO.Amtsantritt
+import AustrianLawLean.NO.AmtsendeUndAbwesenheit
+import AustrianLawLean.NO.Besetzung
 import AustrianLawLean.NO.Beurkundung
 import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.Einfuehrung1871
 import AustrianLawLean.NO.Ernennung
 import AustrianLawLean.NO.Haftpflicht
+import AustrianLawLean.NO.NotarPartnerschaft
+import AustrianLawLean.NO.SiegelUndSignatur
+import AustrianLawLean.NO.Studium
+import AustrianLawLean.NO.VollstreckbarerNotariatsakt
+import AustrianLawLean.NO.Wirkungskreis
 import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
@@ -3072,6 +3083,7 @@ import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.StKAG.Kostenbeitrag
+import AustrianLawLean.StKJHG.JungeErwachsene
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkAWG.Strafen
 import AustrianLawLean.StmkBauG.Querschnitt
@@ -3409,6 +3421,7 @@ import AustrianLawLean.TKBG.Gruppen
 import AustrianLawLean.TKG.Entgelt
 import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
+import AustrianLawLean.TKJHG.JungeErwachsene
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Leistungen
 import AustrianLawLean.TNG.Abgrenzung
