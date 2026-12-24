@@ -106,3 +106,14 @@ nicht die Sozialversicherung, wie die Zeile „44-51“ im Prüfblatt nahelegt. 
 | Klasse 3, 3 | Unter „Nicht modelliert“ genannt: Unterbrechung, neuer Beginn ist einzugeben. |
 | Klasse 3, 4 | Als Annahme bei `dreiMonate` genannt. |
 | Klasse 4, 1 bis 11 | Texte berichtigt; `kein_ausgleich_bei_uebergenuss` als allgemeiner Satz ergänzt. |
+
+## Nachtrag: letzte Durchsicht vor dem PR (weitere KI-Sitzung)
+
+Alle neuen Definitionen gegen den Gesetzestext gelesen. Gefunden und behoben:
+
+* `HGG.Verjaehrung.ausgleichFamilie` gab `nein`, wenn der Fall des § 56 Abs 5 nicht zutrifft. Abs 5 sagt „insbesondere“; eine andere
+  Härte nach Abs 4 bleibt möglich, das Ergebnis ist jetzt `offen` (`haerte_beispiele`).
+* § 61 Abs 20: Dass die fünf Tage aus mehreren Übungen zusammenkommen dürfen, war nicht als Lesart genannt. Jetzt Lesart 9 mit
+  Gegenlesart und Satz (`fuenf_tage_lesarten`).
+* § 6 Abs 4 Z 1: Zwei Teilprämien (Dienstbeginn während des Monats) nimmt `erstattung` nicht entgegen; unter „Nicht modelliert“ genannt.
+* Nummern der Lesarten in `HGG.Besoldung` berichtigt; Betriebsratsumlagen bei § 37 Abs 3 im Kommentar ergänzt.

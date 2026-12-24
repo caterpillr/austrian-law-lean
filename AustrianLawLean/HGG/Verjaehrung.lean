@@ -103,11 +103,13 @@ def ausgleichMoeglich (uebergenuss : Bool) (besondereHaerte : Wertung) : Wertung
   Wertung.und (Wertung.ofBool (!uebergenuss)) besondereHaerte
 
 /-- § 56 Abs 4 und 5: Ausgleich für Härten beim Kinderbetreuungsgeld oder Familienzeitbonus, wenn die Zeit des Präsenz- oder
-    Ausbildungsdienstes nicht zählt; `nurDeshalb` ist glaubhaft zu machen; seit 1. 9. 2024.
+    Ausbildungsdienstes nicht zählt; `nurWegenWehrdienst` (der Nachteil entsteht nur dadurch) ist glaubhaft zu machen; seit
+    1. 9. 2024. Abs 5 nennt diesen Fall mit „insbesondere“: Trifft er nicht zu, kann eine andere Härte nach Abs 4 vorliegen, also
+    `offen`, nie `nein`. `ja` heißt: Ein Ausgleich kommt in Betracht (Ermessen, kein Rechtsanspruch).
     @key 20001214/p56/abs4
     @key 20001214/p56/abs5 -/
 def ausgleichFamilie (antragstag : Datum) (nurWegenWehrdienst : Wertung) : Wertung :=
-  if lt antragstag ⟨2024, 9, 1⟩ then .nein else nurWegenWehrdienst
+  if lt antragstag ⟨2024, 9, 1⟩ then .nein else Wertung.oder nurWegenWehrdienst .offen
 
 theorem haerte_hoechstens_ausmass (a g : Nat) : ausgleichHoechstens a g + g ≤ max a g := by
   unfold ausgleichHoechstens; omega
@@ -117,7 +119,8 @@ example : ausgleichHoechstens 100000 30000 + 30000 ≤ max 100000 30000 := haert
 theorem haerte_beispiele :
     ausgleichHoechstens 100000 60000 = 40000 ∧ ausgleichHoechstens 100000 100000 = 0 ∧
     ausgleichMoeglich true .ja = .nein ∧ ausgleichMoeglich false .offen = .offen ∧
-    ausgleichFamilie ⟨2024, 8, 31⟩ .ja = .nein ∧ ausgleichFamilie ⟨2024, 9, 1⟩ .ja = .ja := by decide
+    ausgleichFamilie ⟨2024, 8, 31⟩ .ja = .nein ∧ ausgleichFamilie ⟨2024, 9, 1⟩ .ja = .ja ∧
+    ausgleichFamilie ⟨2024, 9, 1⟩ .nein = .offen ∧ ausgleichFamilie ⟨2024, 9, 1⟩ .offen = .offen := by decide
 
 /-! ## § 56a: Verjährung -/
 

@@ -80,3 +80,9 @@ Zeitraum, §§ 14b und 17, §§ 26 und 30.
 | 5 | Behoben im Docstring von `Vorfall` und im Befund. |
 | 6 | Behoben: Kopf nennt die Ausnahme `titelAusserKraft`, Abschnitt „Rechtsprechung“ ergänzt, § 23 Abs 8 unter „Nicht modelliert“. |
 | 7 | Behoben: doppelte Satznamen mit Kürzel versehen, Verweise nachgezogen. |
+
+## Nachtrag: letzte Durchsicht vor dem PR (weitere KI-Sitzung)
+
+Alle neuen Definitionen gegen den Gesetzestext gelesen, § 14 auch gegen die Fassung bis 2000. Behoben: Ob eine Vertragspflicht
+„wesentlich“ ist (§ 20 Z 4 HbG), war in `HbG.Entlassung.z4` ein `Bool`; es ist eine Wertung und kann jetzt offen bleiben
+(`hbg_entlassung_beispiele`).

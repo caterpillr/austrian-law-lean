@@ -199,8 +199,8 @@ def familienbetriebZusatz (kvBezuege : Option Nat) (r : Nat) : Nat :=
   | some e => zusatz e r
 
 /-- § 37 Abs 3 Z 1: Zum Einkommen zählen alle steuerpflichtigen und steuerfreien Bezüge außer Familienbeihilfe und den sonstigen
-    Bezügen (§ 67 EStG 1988), vermindert um die Beiträge des § 16 Abs 1 Z 3 lit a, Z 4 und 5 EStG 1988, soweit sie nicht
-    weiter zu entrichten sind.
+    Bezügen (§ 67 EStG 1988), vermindert um die Beiträge des § 16 Abs 1 Z 3 lit a (ohne Betriebsratsumlagen), Z 4 und 5 EStG 1988, soweit
+    sie nicht weiter zu entrichten sind.
     @key 20001214/p37/abs3 -/
 def einkommen (laufend familienbeihilfe sonstigeBezuege beitraege : Nat) (beitraegeWeiter : Bool) : Nat :=
   laufend - familienbeihilfe - sonstigeBezuege - (if beitraegeWeiter then 0 else beitraege)

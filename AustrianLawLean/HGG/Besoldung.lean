@@ -41,9 +41,11 @@ Lesarten:
 4. § 9b: Der Tagessatz wird auf Cent gerundet, dann mit den Tagen vervielfacht, höchstens die Kosten.
 5. § 61 Abs 20: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint BGBl. I Nr. 77/2024, also ab 1. 9. 2024.
 6. § 61 Abs 20: Die Tage einer Übung zählen einzeln nach ihrem Datum (Übungstage aufeinanderfolgend).
-7. Ein Monatsablauf, dessen Tag im Zielmonat fehlt, fällt auf dessen letzten Tag.
 7. § 9b: „geleistet“ sind von einer Übung die Tage bis einschließlich des Antragstags; ob der Antragstag selbst schon zählt,
    sagt der Text nicht.
+8. Ein Monatsablauf, dessen Tag im Zielmonat fehlt, fällt auf dessen letzten Tag.
+9. § 61 Abs 20: Die fünf Tage dürfen aus mehreren Übungen zusammenkommen; der Text („Milizübungen in der Dauer von mindestens
+   fünf Tagen“) ließe sich auch so lesen, dass eine einzelne Übung fünf Tage dauern muss (`fuenf_tage_lesarten`).
 
 ## Rechtsprechung
 
@@ -61,7 +63,6 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
   des fiktiven Betrags (`zwoelfter_monat_grenze`).
 * Einsatzmonatsgeld: Offiziere vor Unteroffizieren vor Rekruten und Chargen, lit. a nie weniger als lit. b und c
   (`einsatzsatz_ordnung`).
-
 * **Zum „Inkrafttreten“ in § 61 Abs 20** (`inkrafttreten_lesarten`): Meint der Satz das Stammgesetz von 2001 statt die Novelle,
   zählen Übungen ab 2020 auch ohne fünf Tage seit September 2024.
 
@@ -70,6 +71,8 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
 * Ob ein Einsatz unter lit. a, b oder c fällt, wann eine Truppe alarmiert wurde und welche Dienstgradgruppe jemand hat: Eingaben.
 * Ob bereits vergütete Übungstage (§ 9b) bei einer weiteren Maßnahme noch einmal zählen, sagt der Text nicht; die
   Funktion rechnet eine Maßnahme.
+* § 6 Abs 4 Z 1 bei Dienstbeginn während eines Kalendermonats: Dann können zwei Teilprämien anfallen; `erstattung` nimmt nur
+  eine Teilprämie entgegen.
 * § 6 Abs 4 setzt Wehrpflichtige voraus; ob jemand wehrpflichtig ist, prüft das Modell nicht.
 * Der Aufschubpräsenzdienst nach § 52 und was für ihn statt „Grundwehrdienst“ gilt: Die Eingabe `grundwehrdiener` des
   Einsatzmonatsgeldes entscheidet der Aufrufer.
@@ -347,7 +350,7 @@ def tageAb (ab : Datum) (u : Uebung) : Nat :=
   else u.beginn.toTag + u.tage - ab.toTag |> min u.tage
 
 /-- § 61 Abs 20: Tage ab 1. 1. 2020, die für die Vergütung zählen; sie zählen nur, wenn ab 1. 9. 2024 Übungstage von
-    zusammen mindestens fünf geleistet wurden (Lesart 5).
+    zusammen mindestens fünf geleistet wurden (Lesarten 5 und 9).
     @key 20001214/p61/abs20 -/
 def anrechenbareTage (uebungen : List Uebung) : Nat :=
   if (uebungen.map (tageAb ⟨2024, 9, 1⟩)).sum < 5 then 0 else (uebungen.map (tageAb ⟨2020, 1, 1⟩)).sum
@@ -426,7 +429,7 @@ theorem geleistet_grenze :
 
 /-! ## § 61 Abs 20: die Gegenlesart zum „Inkrafttreten“ -/
 
-/-- Gegenlesart zu Lesart 4: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint das Stammgesetz (1. April 2001, § 60
+/-- Gegenlesart zu Lesart 5: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint das Stammgesetz (1. April 2001, § 60
     Abs 1); dann zählt die Fünf-Tage-Schwelle schon seit 2001. -/
 def anrechenbareTageGegenlesart (uebungen : List Uebung) : Nat :=
   if (uebungen.map (tageAb ⟨2001, 4, 1⟩)).sum < 5 then 0 else (uebungen.map (tageAb ⟨2020, 1, 1⟩)).sum
@@ -435,6 +438,17 @@ def anrechenbareTageGegenlesart (uebungen : List Uebung) : Nat :=
 theorem inkrafttreten_lesarten :
     anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 0 ∧
     anrechenbareTageGegenlesart [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 16 := by decide
+
+/-- Gegenlesart zu Lesart 9: Die fünf Tage muss eine einzelne Übung seit 1. 9. 2024 erreichen. -/
+def anrechenbareTageEinzeln (uebungen : List Uebung) : Nat :=
+  if uebungen.any (fun u => decide (5 ≤ tageAb ⟨2024, 9, 1⟩ u)) then (uebungen.map (tageAb ⟨2020, 1, 1⟩)).sum else 0
+
+/-- § 61 Abs 20: Zwei Übungen zu drei Tagen seit September 2024 ergeben nach Lesart 9 sechs Tage, nach der Gegenlesart keinen;
+    bei einer Übung von fünf Tagen gehen beide gleich aus. -/
+theorem fuenf_tage_lesarten :
+    anrechenbareTage [⟨⟨2024, 10, 7⟩, 3⟩, ⟨⟨2025, 3, 3⟩, 3⟩] = 6 ∧
+    anrechenbareTageEinzeln [⟨⟨2024, 10, 7⟩, 3⟩, ⟨⟨2025, 3, 3⟩, 3⟩] = 0 ∧
+    anrechenbareTageEinzeln [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] = 17 := by decide
 
 /-- § 9b Satz 5: letzter Tag der Heranziehbarkeit 30. 6. 2027: bis 30. 6. 2031 ja, ab 1. 1. 2032 nein, dazwischen offen. -/
 theorem anspruchsende_grenzen :

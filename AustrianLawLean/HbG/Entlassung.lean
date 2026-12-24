@@ -149,7 +149,7 @@ inductive Vorfall where
   | straftat (s : Straftat)
   | angriff (t : Taeter) (g : Rechtsgut) (o : Opfer) (strafbar geringfuegig : Wertung)
   | ehre (o : Opfer) (strafbar geringfuegig : Wertung)
-  | pflicht (wesentlich : Bool) (groeblich : Wertung) (schriftlichVerwarnt : Bool) (beharrlich : Wertung)
+  | pflicht (wesentlich : Wertung) (groeblich : Wertung) (schriftlichVerwarnt : Bool) (beharrlich : Wertung)
   | wohnungsfuersorge (vereitelt : Bool) (ausGewinnsucht : Wertung)
 
 /-- Z 1: gerichtlich strafbar, nur vorsätzlich, mehr als ein Jahr; oder von Amts wegen zu verfolgen und aus Gewinnsucht oder gegen
@@ -176,8 +176,8 @@ def z3 (o : Opfer) (strafbar geringfuegig : Wertung) : Wertung :=
     (Wertung.und strafbar geringfuegig.nicht)
 
 /-- Z 4: wesentliche Vertragspflichten gröblich und trotz schriftlicher Verwarnung beharrlich vernachlässigt. -/
-def z4 (wesentlich : Bool) (groeblich : Wertung) (schriftlichVerwarnt : Bool) (beharrlich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (wesentlich && schriftlichVerwarnt)) (Wertung.und groeblich beharrlich)
+def z4 (wesentlich : Wertung) (groeblich : Wertung) (schriftlichVerwarnt : Bool) (beharrlich : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool schriftlichVerwarnt) (Wertung.und wesentlich (Wertung.und groeblich beharrlich))
 
 /-- Z 5: Stellung zur Vereitlung von Wohnungsfürsorgemaßnahmen aus Gewinnsucht missbraucht. -/
 def z5 (vereitelt : Bool) (ausGewinnsucht : Wertung) : Wertung :=
@@ -274,10 +274,11 @@ theorem hbg_entlassung_beispiele :
     z2 .hausbesorger .eigentum .hauseigentuemer .offen .nein = .offen ∧
     z3 .hauseigentuemer .nein .nein = .nein ∧
     z2 (.mitbewohner true true) .eigentum .hausbewohner .ja .nein = .ja ∧
-    z4 true .ja false .ja = .nein ∧ z4 true .ja true .ja = .ja ∧ z4 true .ja true .offen = .offen ∧
+    z4 .ja .ja false .ja = .nein ∧ z4 .ja .ja true .ja = .ja ∧ z4 .ja .ja true .offen = .offen ∧
+    z4 .offen .ja true .ja = .offen ∧ z4 .offen .ja false .ja = .nein ∧ z4 .nein .offen true .ja = .nein ∧
     z5 true .ja = .ja ∧ z5 false .ja = .nein ∧ entlassungsgrund [] = .offen ∧
-    entlassungsgrund [.ehre .hausbewohner .ja .nein, .pflicht true .ja true .ja] = .ja ∧
-    benannterOffen [.pflicht true .ja true .offen] = true ∧ benannterOffen [.ehre .hausbewohner .ja .nein] = false := by decide
+    entlassungsgrund [.ehre .hausbewohner .ja .nein, .pflicht .ja .ja true .ja] = .ja ∧
+    benannterOffen [.pflicht .ja .ja true .offen] = true ∧ benannterOffen [.ehre .hausbewohner .ja .nein] = false := by decide
 
 /-! ## Austrittsgründe (§ 21) -/
 
