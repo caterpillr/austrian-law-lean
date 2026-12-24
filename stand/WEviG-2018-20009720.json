@@ -17,8 +17,10 @@
         "AustrianLawLean/Faelle/Volksbegehren.lean",
         "AustrianLawLean/Faelle/Waehlerevidenz.lean",
         "AustrianLawLean/Fragen/Waehlerevidenz.lean",
+        "AustrianLawLean/Fragen/WaehlerevidenzVerlegung.lean",
         "AustrianLawLean/VoBG/Eintragung.lean",
-        "AustrianLawLean/WEviG/Eintragung.lean"
+        "AustrianLawLean/WEviG/Eintragung.lean",
+        "AustrianLawLean/WEviG/Verlegung.lean"
       ]
     },
     {

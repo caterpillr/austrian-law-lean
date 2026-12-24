@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/StudHG/Vertrag.lean",
-        "AustrianLawLean/StudHG/Verlaengerung.lean"
+        "AustrianLawLean/StudHG/Ausnahmen.lean",
+        "AustrianLawLean/StudHG/Verlaengerung.lean",
+        "AustrianLawLean/StudHG/Vertrag.lean"
       ],
       "notiz": "Abs 1 bis 6 in Vertrag, Abs 6 bis 8 in Verlaengerung zitiert"
     },
@@ -29,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/StudHG/Ausnahmen.lean",
         "AustrianLawLean/StudHG/Vertrag.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 und 2 zitiert"
@@ -43,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/StudHG/Ausnahmen.lean",
         "AustrianLawLean/StudHG/Vertrag.lean"
       ],
       "notiz": "Abs 1 (Z 2 bis 4, 6), Abs 2 Satz 1, Abs 3, 5 und 6 zitiert"
@@ -85,9 +88,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/StudHG/Ausnahmen.lean",
         "AustrianLawLean/StudHG/Heimbetrieb.lean"
       ],
-      "notiz": "nur Abs 2 Satz 1 zitiert"
+      "notiz": "nur Abs 2 Satz 1 und 2 zitiert"
     },
     {
       "kurz": "StudHG",
