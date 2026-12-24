@@ -1,0 +1,52 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000550",
+  "indizes": [
+    "9270 Kinder- und Jugendhilfe, Kinderheime"
+  ],
+  "normen": [
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40045525",
+      "hash": "sha256:49d912588345cc496cb2403837e8fc0b021de88b1ff273230ff27a26602cbc6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40045528",
+      "hash": "sha256:c31965fdbfb7d4c34b06dc9c48104e15e717025d9fa19d35e9525aeb658a44ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40053853",
+      "hash": "sha256:af5e44e016a34e65e7aec626f381fab02157ba91dc8485efe1ca2f6acc8a322d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKJHG/JungeErwachsene.lean"
+      ],
+      "notiz": "Fassung ab 1. 1. 2026; frühere Fassungen nicht modelliert"
+    }
+  ]
+}

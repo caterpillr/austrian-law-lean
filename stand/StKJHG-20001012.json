@@ -1,0 +1,62 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001012",
+  "indizes": [
+    "9270 Kinder- und Jugendhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40014789",
+      "hash": "sha256:b0258f03b6b971916d08018c71fbf4dcd9306c031fa77369a2f61bfb3296b58c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ],
+      "notiz": "nur Z 2 (junge Erwachsene) modelliert"
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40014817",
+      "hash": "sha256:aa0b0e8473d2a9ec9ed92dc116edb834081f7c8dbdd75642ff65b1d26ee3a5f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LST40014830",
+      "hash": "sha256:f38bc0f6221a39d8f189da59615495cb734dc3cf0c3f77a2923a63554daabb10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StKJHG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    }
+  ]
+}
