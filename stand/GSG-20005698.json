@@ -1,0 +1,83 @@
+{
+  "gesetzesnummer": "20005698",
+  "normen": [
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40107316",
+      "hash": "sha256:71a2d71484ffa1d1107c5227657ea1e8cd611d55276fff1fe0aba40fc82bbba9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GSG/Spende.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40203829",
+      "hash": "sha256:fb49f87f60cfa0339a855ad2cf756e09e9a6f8dd57b3d06580134be4cf5f62f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GSG/Spende.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40203830",
+      "hash": "sha256:f9b7fed820364e2fc7fc4834648e5a38e8c5568dc2ebd455b891b32e94cded67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GSG/Spende.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "NOR40203837",
+      "hash": "sha256:ab156422d0fd7176a87ef896abd038c3748dfe34b26a179fc7c3ee26876ded29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GSG/Spende.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40096695",
+      "hash": "sha256:364c6cc89e4ef7d2eb4231340eea23badae047b537c3dd39e8c82f3bab4d2d78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GSG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "GSG",
+      "gesetzesnummer": "20005698",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40188216",
+      "hash": "sha256:7719a8efe2a981f6e14aaabd69bc2906f8d815bd81638815046af4a8598be358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/GSG/Strafen.lean"
+      ]
+    }
+  ]
+}
