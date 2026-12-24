@@ -221,3 +221,48 @@ Klasse 1: 5 · Klasse 2: 7 · Klasse 3: 2 · Klasse 4: 6
 * B20 (4) § 879 Abs 3: Parameter `teilWertCent` missverständlich.
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Stand 24. Dezember 2026. Alle zwanzig Befunde wurden am Normtext nachgeprüft; alle tragen. B3 ist am RIS bestätigt (Metadaten zu `NOR12022421`: ‚Anstelle des deutschen nun der österreichische Konsul (letzter Halbsatz).‘).
+
+| Befund | Erledigung |
+|---|---|
+| B1 | `zahlung858Cent` gibt eine Spanne: bei voller Versicherung eine Zahl, bei Unterversicherung mit Ersparnis von ‚Summe weniger Ersparnis‘ bis ‚anteilig‘ (70 000 bis 72 000), Wortlautfrage im Kopf. `zahlung859` rechnet die Summe selbst danach. Satz `total_in_spanne_858_881`: Mit Schaden gleich Wert liegt `ersatz881` in der Spanne. |
+| B2 | `anteil859Cent` rechnet mit `anteil843` (Summe zu Wert, ohne Kappung des Geretteten); Grenztests 150, 120 und 200. |
+| B3 | Konstruktor `oesterreichischerKonsul`, Anmerkung im Kopf, Wortlautfrage gestrichen. |
+| B4 | `rettungspflicht870` ruft vor der Erklärung `pflichten819` auf; neuer Parameter `unfall`. Unbekannte Erklärung: nur was in beiden Fällen gleich ist. |
+| B5 | `gueltig866` rechnet den nötigen Umfang ohne Kappung des Ausgesetzten; Grenztests 150, 100 und 120 (Satz `gueltigkeit_866_ueber_wert`). |
+| B6 | `Ersatz875.kostenCent` ist `Option Nat`, vor 1940 `none`. |
+| B7 | `uebergang868` gibt ‚nein‘ weiter. |
+| B8 | `schaden873` verlangt Verkaufsrecht und öffentlichen Verkauf. |
+| B9 | `gefahrLaeuft873` verlangt den Verkaufsfall der §§ 873, 877, sonst ‚offen‘. |
+| B10 | `verschollen862` hat den Parameter `nachrichtInDerFrist`. |
+| B11 | Eigener Typ `Frachtlast868`; die Zahlung des Frachtversicherers steht unter ‚Nicht modelliert‘. |
+| B12 | `gewinnZahlung860Cent` führt den Versicherungswert des Gewinns und kappt die Summe dort. |
+| B13 | Satz heißt `angekommene_850_ohne_verkauf`, der Befund nennt die Annahme. |
+| B14 | Grenztests zu §§ 858, 859 und 866 ergänzt. |
+| B15, B16, B17 | Befundzeilen um Reparaturunwürdigkeit, Selbstentzündung und Verschulden ergänzt. |
+| B18 | `Gewaesser` schreibt die Meeresklausel nur §§ 861, 864 zu. |
+| B19 | Ein Satz zur Drei-Prozent-Grenze des § 845 in Kopf, Befund und Doc-Text. |
+| B20 | Parameter heißt `teilVersicherungswertCent`, Doc-Text sagt, was gemeint ist. |
+
+Außerdem: Zu Zusatzfrage 2 steht im Kopf und im Doc-Text, dass der Schaden des ganzen Unfalls zusammen einzugeben ist (Lesart), und dass § 847 nach seinem Wortlaut nur §§ 845, 846 ändert. Statt `ueberDreiProzent` wird `ueberschreitetFranchise` aufgerufen. Der doppelte Typ `Posten834` ist zusammengelegt (dieselben vier Nummern des § 834; die Zweckfrage zu Nr. 3 ist jetzt ein eigener Parameter von `posten834Frei`). `bisEnde` rechnet vor 1980 nicht mehr mit dem Kalender ab 1980. Der Zugang am Tag des Abandons bei der Rückversicherung ist als Lesart genannt.
+
+**Geänderte Signaturen:** `zahlung858Cent` (Ergebnis `Spanne`), `zahlung859` (Deckung, Kosten und Ersparnis statt Abzug), `gewinnZahlung860Cent` (`gewinnWertCent`), `Ersatz875.kostenCent`, `nachAbzug860_879` (Parametername), `rettungspflicht870` (`unfall`), `Frachtaufteilung868.frachtversicherer`, `schaden873`, `gefahrLaeuft873`, `verschollen862`, `posten834Frei`; `Posten834` aus den Klauseln und `ueberDreiProzent` entfallen; `deutscherKonsul` heißt `oesterreichischerKonsul`.
+
+**Mutation** der geänderten Definitionen (nacheinander): 104 Mutanten, 89 gültig, 79 getötet, 10 überlebt, 15 ungültig.
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| Totalverlust | 24 | 20 | 18 | 2 |
+| AbandonWirkung | 18 | 18 | 15 | 3 |
+| AbandonFristen | 18 | 17 | 13 | 4 |
+| TeilschadenSchiff | 19 | 17 | 16 | 1 |
+| TeilschadenGut | 14 | 8 | 8 | 0 |
+| Klauseln | 9 | 7 | 7 | 0 |
+| Nachweis | 2 | 2 | 2 | 0 |
+
+Die Überlebenden sind gleichwertig oder an den geprüften Tagen gleichwertig: vertauschte Argumente von Minimum und ‚und‘; Argumente von `pflichten819`, die die Rettungspflicht nicht berühren; die Jahresgrenze 2000 zwischen den beiden Kalendern in `bisEnde`.
+
+**Offen:** keine Befunde. Kein Gate und kein Vollbau; die Webseite wurde nicht gebaut.
