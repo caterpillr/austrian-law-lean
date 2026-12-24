@@ -23,10 +23,25 @@ Definitionen.
   `stmkErtrag_jaegerschaft_rundung`, `stmkErtragLand_mono`, `stmkErtragJaegerschaft_mono`.
 * **Fischereiabgabe (Tirol § 5, Salzburg § 50 Abs 3):** `tirolFischereiabgabe_mono`, `tirolFischereiabgabe_teilen`, `sbgFischereiabgabe_mono`,
   `fischereiabgabe_aus_satz` (Betrag und `fischereiAbgabeProzent` rechnen gleich).
-* **Kartenabgaben (Tabellen):** `bgld_geltend_andere_jahre`, `bgld_grundbetrag_jahresunabhaengig`, `bgld_verordnung_steigt` (Tabellenaussagen über die Werte des Modells, keine Aussage des Gesetzes).
+* **Kartenabgaben (Tabellen):** `bgld_geltend_andere_jahre`, `bgld_grundbetrag_jahresunabhaengig`, `bgld_verordnung_steigt`,
+  `jagdkarte_nichtGefunden_gdw`, `fischkarte_nichtGefunden_gdw`, `noe_geltend_nach_jahr`, `noe_nur_jahreskarte`, `stmk_andere_jahre`,
+  `stmk_jagdkarte_2027_hoeher` (Tabellenaussagen über die Werte des Modells, keine Aussage des Gesetzes).
 
 Die Sätze sagen nichts darüber, ob das Gesetz so rundet; wo das Modell abrundet oder dem Rest einer Seite zuschlägt, ist das eine **Lesart** der
 Annahme 1 im Kopf von `LandesAbg.JagdFischerei`.
+
+## Abgleich der Kartenbeträge mit den Quellen (Issue #967, Teil Jagd und Fischerei)
+
+Am 24. Dezember 2026 auf der Website des RIS gelesen und mit der Tabelle verglichen; alle verglichenen Beträge stimmen:
+
+* Steiermark, Jagdkartenabgabegesetz 1999 § 1: `LST40009688` (bis 31. August 2026), `LST40036618` (LGBl. Nr. 84/2026), Geltung nach § 5 Abs 7 (`LST40036619`).
+* Niederösterreich: NÖ Jagdverordnung § 43 (`LNO40070400`, dazu die Fassung vom 21. Dezember 2023 mit 35,40 Euro), LGBl. Nr. 62/2026 Art 2 Z 31 und 33 (authentische Kundmachung), § 63 NÖ JG (`LNO40085773`),
+  § 15 NÖ FischG 2001 (`LNO40010860`).
+* Burgenland: `LBG40023464`, `LBG40028753`, `LBG40024447`, `LBG40028757` und die Kundmachungen LGBl. Nr. 78/2026 und 80/2026.
+
+Die steirische Fischerkarte (`LST40035343`, `LST40036621`, § 30 Abs 9 `LST40036622`) wurde an den am 13. Dezember 2026 abgerufenen RIS-Texten verglichen.
+
+Die Tarifwerte der Verwaltungsabgaben, die Issue #967 auch nennt, sind hier nicht geprüft.
 
 ## Rechtsprechung
 
@@ -43,7 +58,7 @@ Die VwGH-Treffer zu „Jagdabgabe“ (176) wurden nicht durchgesehen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 6a K-JAG, § 4 Abs 2 Oö. Jagdabgabegesetz, § 8 Stmk. Jagdabgabegesetz, § 5 Tiroler Fischereiabgabegesetz, § 50 Abs 3 Sbg. Fischereigesetz 2002 (Ergänzung zu `LandesAbg/JagdFischerei.lean`; Wortlaut und Rechtsprechung VfGH G36/11, G212/98 dort) | `ktnJagdwert_eq_pachtzins_iff`, `ktn_abgabe_untergrenze`, `ooeMassgeblich_abweichung`, `ooe_abgabe_abweichung`, `stmkErtrag_jaegerschaft_rundung`, `tirolFischereiabgabe_teilen`
+-- Modultabelle: § 6a K-JAG, § 4 Abs 2 Oö. Jagdabgabegesetz, § 8 Stmk. Jagdabgabegesetz, § 5 Tiroler Fischereiabgabegesetz, § 50 Abs 3 Sbg. Fischereigesetz 2002 (Ergänzung zu `LandesAbg/JagdFischerei.lean`; Wortlaut und Rechtsprechung VfGH G36/11, G212/98 dort) | `ktnJagdwert_eq_pachtzins_iff`, `ktn_abgabe_untergrenze`, `ooeMassgeblich_abweichung`, `ooe_abgabe_abweichung`, `stmkErtrag_jaegerschaft_rundung`, `tirolFischereiabgabe_teilen`, `noe_geltend_nach_jahr`, `stmk_jagdkarte_2027_hoeher`, `jagdkarte_nichtGefunden_gdw`
 
 namespace AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
 
@@ -288,6 +303,90 @@ theorem bgld_verordnung_steigt :
     · exact ⟨2500, 2530, 2610, rfl, rfl, rfl, by decide, by decide⟩
     · exact ⟨5000, 5070, 5230, rfl, rfl, rfl, by decide, by decide⟩
     · exact ⟨1500, 1520, 1570, rfl, rfl, rfl, by decide, by decide⟩
+
+/-! ## Kartenabgaben: welche Antwort für welches Jahr und welche Karte -/
+
+/-- **Satz („nicht gefunden“ betrifft nur das Land):** Die Tabelle der Jagdkartenabgabe antwortet `nichtGefunden` genau für die Länder ohne gefundene
+Abgabe, nie wegen des Jahres, der Stufe oder der Kartenart. Fehlt nur die Karte oder der Wert, heißt die Antwort anders. -/
+theorem jagdkarte_nichtGefunden_gdw (l : Land) (jahr : Nat) (s : Stufe) (k : JagdKarte) :
+    jagdkartenabgabe l jahr s k = .nichtGefunden ↔ l ≠ .burgenland ∧ l ≠ .niederoesterreich ∧ l ≠ .steiermark := by
+  cases l <;> simp only [jagdkartenabgabe, ne_eq, reduceCtorEq, not_false_eq_true, not_true_eq_false, and_self, and_false, false_and,
+    iff_false] <;> (split <;> (try split) <;> (try split) <;> simp)
+
+/-- **Satz (dasselbe für die Fischerkartenabgabe).** -/
+theorem fischkarte_nichtGefunden_gdw (l : Land) (jahr : Nat) (s : Stufe) (k : FischKarte) :
+    fischkartenabgabe l jahr s k = .nichtGefunden ↔ l ≠ .burgenland ∧ l ≠ .niederoesterreich ∧ l ≠ .steiermark := by
+  cases l <;> simp only [fischkartenabgabe, ne_eq, reduceCtorEq, not_false_eq_true, not_true_eq_false, and_self, and_false, false_and,
+    iff_false] <;> (split <;> (try split) <;> (try split) <;> simp)
+
+/-- **Satz (Niederösterreich, geltender Wert der Jahreskarte nach Jahren):** 37,90 Euro genau für 2024 bis 2026, 40,40 Euro genau für 2027; für jedes
+andere Jahr liest das Modell keinen Wert. Die Jahre 2024 und 2027 stehen in § 43 NÖ Jagdverordnung (alt und neu). Dass vor 2024 und nach 2027 nichts
+herauskommt, ist eine Grenze des Modells: Für 2022 und 2023 nennt die frühere Fassung 35,40 Euro, und die Fassung ab 2027 nennt kein Ende. -/
+theorem noe_geltend_nach_jahr (jahr : Nat) :
+    (jagdkartenabgabe .niederoesterreich jahr .geltend .jahreskarte = .cent 3790 ↔ 2024 ≤ jahr ∧ jahr ≤ 2026) ∧
+    (jagdkartenabgabe .niederoesterreich jahr .geltend .jahreskarte = .cent 4040 ↔ jahr = 2027) ∧
+    (jagdkartenabgabe .niederoesterreich jahr .geltend .jahreskarte = .geltenderWertNichtGelesen ↔ jahr < 2024 ∨ 2027 < jahr) := by
+  simp only [jagdkartenabgabe]
+  split
+  · simp; omega
+  · split <;> simp <;> omega
+
+/-- **Satz (Niederösterreich, nur die Jahreskarte):** Für eine andere Karte als die Jahreskarte führt die Tabelle in keinem Jahr einen Betrag, weder
+bei der Jagd noch bei der Fischerei (`nichtGeregelt`). Das heißt nur: kein Betrag in der Tabelle. Fischergastkarten nimmt § 15 Abs 1 NÖ FischG 2001 von
+der Fischerkartenabgabe aus. -/
+theorem noe_nur_jahreskarte (jahr : Nat) (s : Stufe) :
+    (∀ k, k ≠ JagdKarte.jahreskarte → jagdkartenabgabe .niederoesterreich jahr s k = .nichtGeregelt) ∧
+    (∀ k, k ≠ FischKarte.jahreskarte → fischkartenabgabe .niederoesterreich jahr s k = .nichtGeregelt) := by
+  constructor
+  · intro k hk; cases s <;> cases k <;> first | rfl | exact absurd rfl hk
+  · intro k hk; cases s <;> cases k <;> first | rfl | exact absurd rfl hk
+
+/-- **Satz (Steiermark, andere Jahre als 2026 und 2027):** Für jedes andere Jagdjahr bzw. Kalenderjahr liest das Modell weder Grundbetrag noch
+geltenden Wert. Das ist eine Grenze des Modells: Die Jagdkartenbeträge von 2026 stehen nach den Anmerkungen des RIS seit 1. Jänner 2013 im Gesetz, und für
+2028 hängt der Betrag an Verordnungen nach § 1a. Auch die Drittstaatenkarte beantwortet das Modell für 2028 so, für 2027 dagegen mit
+`nichtGeregelt` (eine weitere Grenze des Modells). -/
+theorem stmk_andere_jahre (jahr : Nat) (h1 : jahr ≠ 2026) (h2 : jahr ≠ 2027) (s : Stufe) :
+    (∀ k, jagdkartenabgabe .steiermark jahr s k = .geltenderWertNichtGelesen) ∧
+    fischkartenabgabe .steiermark jahr s .jahreskarte = .geltenderWertNichtGelesen := by
+  constructor
+  · intro k
+    simp only [jagdkartenabgabe]; split <;> first | rfl | contradiction
+  · simp only [fischkartenabgabe]; split <;> first | rfl | contradiction
+
+/-- **Satz (Steiermark, Jagdkartenabgabe 2026 und Grundbetrag 2027):** Für jede der vier Karten, die beide Fassungen nennen, ist der Betrag im Gesetz
+für das Jagdjahr 2027/28 höher als der im Jagdjahr 2026/27 (spätere Jahre sagt der Satz nicht; § 1a erlaubt Verordnungen). Ausgenommen ist die eigene Karte für Drittstaatsangehörige (209 Euro, 2026): Die neue Fassung
+unterscheidet nicht mehr nach der Staatsangehörigkeit. -/
+theorem stmk_jagdkarte_2027_hoeher (k : JagdKarte) (hk : k ≠ .jahreskarteDrittstaat) :
+    ∃ a b, jagdkartenabgabe .steiermark 2026 .geltend k = .cent a ∧ jagdkartenabgabe .steiermark 2027 .grundbetrag k = .cent b ∧ a < b := by
+  cases k
+  · exact ⟨2750, 3840, rfl, rfl, by decide⟩
+  · exact absurd rfl hk
+  · exact ⟨1300, 1820, rfl, rfl, by decide⟩
+  · exact ⟨1650, 2310, rfl, rfl, by decide⟩
+  · exact ⟨4100, 5730, rfl, rfl, by decide⟩
+
+/-- Beispiel zu `stmk_jagdkarte_2027_hoeher`: die Gastkarten 2026 (16,50 und 41,00 Euro, in beiden Stufen) und die Beträge für das Jagdjahr 2027
+(18,20; 23,10; 57,30 Euro). -/
+example :
+    jagdkartenabgabe .steiermark 2026 .grundbetrag .gastKurz = .cent 1650 ∧
+    jagdkartenabgabe .steiermark 2026 .geltend .gastKurz = .cent 1650 ∧
+    jagdkartenabgabe .steiermark 2026 .grundbetrag .gastLang = .cent 4100 ∧
+    jagdkartenabgabe .steiermark 2026 .geltend .gastLang = .cent 4100 ∧
+    jagdkartenabgabe .steiermark 2027 .grundbetrag .ermaessigt = .cent 1820 ∧
+    jagdkartenabgabe .steiermark 2027 .grundbetrag .gastKurz = .cent 2310 ∧
+    jagdkartenabgabe .steiermark 2027 .grundbetrag .gastLang = .cent 5730 := by decide
+
+/-- Beispiele zu `noe_geltend_nach_jahr`, `stmk_andere_jahre`, `noe_nur_jahreskarte` und den beiden `nichtGefunden`-Sätzen, an den Grenzjahren. -/
+example :
+    jagdkartenabgabe .niederoesterreich 2023 .geltend .jahreskarte = .geltenderWertNichtGelesen ∧
+    jagdkartenabgabe .niederoesterreich 2024 .geltend .jahreskarte = .cent 3790 ∧
+    jagdkartenabgabe .niederoesterreich 2025 .geltend .gastKurz = .nichtGeregelt ∧
+    jagdkartenabgabe .steiermark 2025 .geltend .jahreskarte = .geltenderWertNichtGelesen ∧
+    jagdkartenabgabe .steiermark 2028 .grundbetrag .jahreskarte = .geltenderWertNichtGelesen ∧
+    fischkartenabgabe .steiermark 2025 .geltend .jahreskarte = .geltenderWertNichtGelesen ∧
+    fischkartenabgabe .steiermark 2026 .geltend .gastkarte = .nichtGeregelt ∧
+    jagdkartenabgabe .wien 2026 .geltend .jahreskarte = .nichtGefunden ∧
+    fischkartenabgabe .tirol 2026 .geltend .jahreskarte = .nichtGefunden := by decide
 
 /-! ## Beispiele zu den Sätzen -/
 

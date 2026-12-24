@@ -119,7 +119,9 @@ inductive Wert where
   | cent (n : Nat)
   /-- Der geltende Wert steht nicht im gelesenen Landesrecht. -/
   | geltenderWertNichtGelesen
-  /-- Der gelesene Wortlaut nennt diese Karte oder Art nicht. -/
+  /-- Der gelesene Wortlaut nennt diese Karte oder Art nicht. Zwei Ausnahmen bei den Fischergastkarten, für die die Tabelle
+  ebenfalls so antwortet: Die Steiermark nennt für sie eine Abgabe (siehe ‚Nicht modelliert‘), und Niederösterreich nimmt sie von der Fischerkartenabgabe
+  aus (§ 15 Abs 1 NÖ FischG 2001). -/
   | nichtGeregelt
   /-- Kein Landesgesetz gefunden: **nicht gefunden, nicht „gibt es nicht“**. -/
   | nichtGefunden
