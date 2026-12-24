@@ -19,6 +19,7 @@ Zitate (wörtlich, Auszüge in „…“):
   rückwirkend gewährt werden.“
 * **§ 11 Abs 4:** „innerhalb eines Monats von dem Zeitpunkt an, in dem er von diesem Umstand Kenntnis erlangt hat, mitzuteilen.“
 * **§ 11 Abs 6:** „Zu Unrecht empfangene Beihilfen sind zurückzuzahlen.“
+* **§ 17 Abs 6 (Auszug):** Vom Erfordernis der Volljährigkeit und der Entscheidungsfähigkeit „kann aus dringenden sozialen Gründen abgesehen werden“.
 * **§ 17 Abs 4:** „Beihilfen dürfen nur gewährt werden: a) volljährigen und entscheidungsfähigen österreichischen Staatsbürgern und b) anderen
   volljährigen und entscheidungsfähigen natürlichen Personen, die seit mindestens fünf Jahren in Tirol ihren Hauptwohnsitz haben.“
 
@@ -41,19 +42,21 @@ Keine Entscheidung zu § 11 TWFG 1991 gefunden.
 * **„zumutbare Ausmaß“**: Die Richtlinien legen es fest, höchstens 25 v. H. Übersteigt der Aufwand (nach anderen Zuschüssen) 25 v. H. des
   Familieneinkommens, ist die Voraussetzung für jede zulässige Festlegung erfüllt; darunter hängt sie von der Festlegung ab (`offen`, wenn
   sie nicht bekannt ist). Der Vergleich ist „übersteigt“ (genau 25 v. H. reicht nicht).
-* **Die Monatsfrist des Abs 4** verschiebt sich, wenn ihr Ende auf Samstag, Sonntag oder Feiertag fällt, nach der Zivilrechtsregel
-  (`Regel.zivilrecht`); der Text sagt dazu nichts.
+* **Die Monatsfrist des Abs 4:** Ob sich ein Ende am Samstag, Sonntag oder Feiertag nach der Zivilrechtsregel (`Regel.zivilrecht`) verschiebt,
+  sagt der Text nicht; dazwischen ist das Ergebnis `offen`.
+* **§ 17 Abs 6** ist ein Ermessen: Liegen dringende soziale Gründe vor, ist offen, ob vom Erfordernis abgesehen wird.
 
 ## Befunde
 
-* **Ein Wohnungsaufwand von mehr als einem Viertel des Familieneinkommens erfüllt die Belastungsschwelle immer** (`ueber_viertel_immer_belastet`).
+* **Übersteigt der Aufwand für die angemessene Nutzfläche, nach Abzug anderer Zuschüsse, ein Viertel des Familieneinkommens, ist die
+  Belastungsschwelle immer erfüllt** (`ueber_viertel_immer_belastet`).
 * **Beihilfen unter 7 Euro gibt es nicht** (`bagatelle`).
 
 ## Nicht modelliert
 
 * Die Höhe der Beihilfe, die anrechenbare Nutzfläche und das Familieneinkommen (Richtlinien, § 2), § 11 Abs 3 letzter Satz (Auszahlung an den
   Kreditempfänger), Abs 7 (gemeinsame Berechnung).
-* §§ 45 Abs 5 (Beihilfen für Wohnungen mit Bundesförderung).
+* § 45 Abs 5 (Beihilfen für Wohnungen mit Bundesförderung) außer als Teil der Eingabe `gefoerdert`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,7 +90,7 @@ inductive Wohnung where
 /-- Die Tatsachen für die Voraussetzungen. -/
 structure Antrag where
   natuerlichePerson : Bool
-  /-- Die Wohnung ist durch Förderungskredit oder Annuitätenzuschuss gefördert (Abs 1). -/
+  /-- Die Wohnung ist durch Förderungskredit oder Annuitätenzuschuss gefördert (Abs 1) oder fällt unter § 45 Abs 5. -/
   gefoerdert : Bool
   wohnung : Wohnung
   haertefall : Wertung
@@ -96,6 +99,8 @@ structure Antrag where
   /-- Seit wann der Hauptwohnsitz in Tirol liegt (lit b); `none`: keiner. -/
   hauptwohnsitzSeit : Option Datum
   volljaehrigEntscheidungsfaehig : Bool
+  /-- § 17 Abs 6: dringende soziale Gründe, von Volljährigkeit und Entscheidungsfähigkeit abzusehen. -/
+  dringendeSozialeGruende : Wertung
   /-- Monatlicher Wohnungsaufwand in Cent nach Abzug anderer Zuschüsse, für die angemessene Nutzfläche. -/
   aufwandCent : Nat
   /-- Monatliches Familieneinkommen in Cent. -/
@@ -108,13 +113,19 @@ structure Antrag where
 def belastet (a : Antrag) : Wertung :=
   match a.zumutbarPromille with
   | some p => Wertung.ofBool (decide (a.einkommenCent * min p 250 < a.aufwandCent * 1000))
-  | none => if a.einkommenCent * 250 < a.aufwandCent * 1000 then .ja else .offen
+  | none => if a.einkommenCent * 250 < a.aufwandCent * 1000 then .ja else if a.aufwandCent = 0 then .nein else .offen
 
-/-- § 17 Abs 4: Staatsbürger oder seit mindestens fünf Jahren Hauptwohnsitz in Tirol.
-    @key 20000205/p17/abs4 -/
-def persoenlich (heute : Datum) (a : Antrag) : Bool :=
-  a.volljaehrigEntscheidungsfaehig &&
-    (a.staatsbuerger || (a.hauptwohnsitzSeit.map (fun s => Datum.le (Datum.plusJahre s 5) heute)).getD false)
+/-- § 17 Abs 4 und 6: Staatsbürger oder seit mindestens fünf Jahren Hauptwohnsitz in Tirol, und volljährig und entscheidungsfähig; davon kann aus
+    dringenden sozialen Gründen abgesehen werden (dann `offen`, Ermessen).
+    @key 20000205/p17/abs4
+    @key 20000205/p17/abs6 -/
+def persoenlich (heute : Datum) (a : Antrag) : Wertung :=
+  Wertung.und
+    (Wertung.ofBool (a.staatsbuerger || (a.hauptwohnsitzSeit.map (fun s => Datum.le (Datum.plusJahre s 5) heute)).getD false))
+    (if a.volljaehrigEntscheidungsfaehig then .ja
+     else match a.dringendeSozialeGruende with
+       | .nein => .nein
+       | _ => .offen)
 
 /-- § 11 Abs 2: Kommt die Wohnung in Betracht? -/
 def wohnungOk (a : Antrag) : Wertung :=
@@ -127,7 +138,7 @@ def wohnungOk (a : Antrag) : Wertung :=
     @key 20000205/p11/abs1 -/
 def anspruchsvoraussetzungen (heute : Datum) (a : Antrag) : Option Wertung :=
   if Datum.lt heute fassung17 then none
-  else some (Wertung.und (Wertung.ofBool (a.natuerlichePerson && a.gefoerdert && persoenlich heute a))
+  else some (Wertung.und (Wertung.und (Wertung.ofBool (a.natuerlichePerson && a.gefoerdert)) (persoenlich heute a))
     (Wertung.und (wohnungOk a) (belastet a)))
 
 /-- § 11 Abs 3 Satz 1: Beihilfen unter 7 Euro werden nicht gewährt.
@@ -144,7 +155,9 @@ def rueckwirkendZulaessig (haertefall : Wertung) (monate : Nat) : Wertung :=
     @key 20000205/p11/abs4 -/
 def meldeEnde (k : Fristkalender) (kenntnisAm : Datum) : Option Ende :=
   if Datum.lt kenntnisAm fassung11 then none
-  else some (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate kenntnisAm 1)))
+  else
+    let tag := Datum.toTag (Datum.plusMonate kenntnisAm 1)
+    some (Ende.aus tag (Regel.zivilrecht.ende k tag).spaet)
 
 /-- Gründe des § 11 Abs 5 für die Einstellung. -/
 inductive Einstellungsgrund where
@@ -182,7 +195,7 @@ def rueckzahlungCent (empfangenCent zustehendCent : Nat) : Nat := empfangenCent 
 /-- Mieter, Staatsbürger, 500 Euro Aufwand bei 1 500 Euro Einkommen. -/
 def musterAntrag : Antrag :=
   { natuerlichePerson := true, gefoerdert := true, wohnung := .mieter, haertefall := .nein, staatsbuerger := true, hauptwohnsitzSeit := none,
-    volljaehrigEntscheidungsfaehig := true, aufwandCent := 50000, einkommenCent := 150000, zumutbarPromille := none }
+    volljaehrigEntscheidungsfaehig := true, dringendeSozialeGruende := .nein, aufwandCent := 50000, einkommenCent := 150000, zumutbarPromille := none }
 
 def heute2026 : Datum := ⟨2026, 11, 2⟩
 
@@ -208,10 +221,11 @@ example : belastet { musterAntrag with zumutbarPromille := some 100 } = .ja :=
   ueber_viertel_immer_belastet _ (by decide)
 
 theorem persoenliche_voraussetzungen :
-    persoenlich heute2026 { musterAntrag with staatsbuerger := false, hauptwohnsitzSeit := some ⟨2021, 11, 2⟩ } = true ∧
-    persoenlich heute2026 { musterAntrag with staatsbuerger := false, hauptwohnsitzSeit := some ⟨2021, 11, 3⟩ } = false ∧
-    persoenlich heute2026 { musterAntrag with staatsbuerger := false } = false ∧
-    persoenlich heute2026 { musterAntrag with volljaehrigEntscheidungsfaehig := false } = false := by decide
+    persoenlich heute2026 { musterAntrag with staatsbuerger := false, hauptwohnsitzSeit := some ⟨2021, 11, 2⟩ } = .ja ∧
+    persoenlich heute2026 { musterAntrag with staatsbuerger := false, hauptwohnsitzSeit := some ⟨2021, 11, 3⟩ } = .nein ∧
+    persoenlich heute2026 { musterAntrag with staatsbuerger := false } = .nein ∧
+    persoenlich heute2026 { musterAntrag with volljaehrigEntscheidungsfaehig := false } = .nein ∧
+    persoenlich heute2026 { musterAntrag with volljaehrigEntscheidungsfaehig := false, dringendeSozialeGruende := .ja } = .offen := by decide
 
 theorem sonstiges_eigenheim_haertefall :
     anspruchsvoraussetzungen heute2026 { musterAntrag with wohnung := .sonstigesEigenheim } = some .nein ∧

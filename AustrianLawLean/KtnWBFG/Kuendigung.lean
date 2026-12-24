@@ -21,11 +21,16 @@ Zitate (wörtlich, Auszüge in „…“):
   Insolvenzverfahren eröffnet oder die Eröffnung eines solchen Verfahrens mangels Vermögen abgewiesen wird.“
 * **§ 50 Abs 6 (Auszug):** das Gesetz ist „nur auf jene Vorhaben anzuwenden, deren Förderung nach dem in Abs. 1 genannten Zeitpunkt beantragt wurde“
   (Zeitpunkt nach Abs 1: 1. Jänner 2018).
+* **§ 50 Abs 7 (Auszug):** Für den III. Abschnitt ist das Gesetz auf alle Bauvorhaben anzuwenden, „die im Wohnbauprogramm 2018 der Landesregierung
+  und in den Wohnbauprogrammen der Landesregierung der Folgejahre ausgewiesen sind“; für Vorhaben aus früheren Programmen mit Antrag nach dem
+  Zeitpunkt gelten die früheren Bestimmungen.
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen den Tag, an dem die Förderung beantragt wurde. Für Anträge vor dem 1. Jänner 2018 gelten die früheren Bestimmungen; das Modell
-antwortet dann `none` (§ 50 Abs 6). Der 1. Jänner 2018 selbst ist Lesart (der Text sagt „nach“ dem Zeitpunkt, zu dem das Gesetz in Kraft tritt).
+Welches Recht gilt, hängt am Vorhaben (`Vorhaben`): Im III. Abschnitt (mehrgeschoßiger Wohnbau) entscheidet das Wohnbauprogramm (§ 50 Abs 7: ab dem
+Programm 2018 dieses Gesetz, unabhängig vom Antragstag), sonst der Antragstag (§ 50 Abs 6). Sonst antwortet das Modell `none`. Der 1. Jänner 2018 selbst
+ist Lesart (der Text sagt „nach“ dem Zeitpunkt, zu dem das Gesetz in Kraft tritt). Vorhaben nach dem IV. Abschnitt des K-WBFG 1997 mit Zusage der
+Förderungsbereitschaft vor 2018 bleiben nach § 50 Abs 5 im alten Recht; als Antrag vor 2018 erfasst.
 
 ## Rechtsprechung
 
@@ -36,7 +41,7 @@ Treffer). Keine Entscheidung zu §§ 12 und 13 gefunden.
 
 * **Die Paragraphen regeln, was der Kreditvertrag vorsehen muss** („ist vorzusehen“); § 13 gibt eine Befugnis.
 * **„für maximal drei Jahre“** (Abs 2 Z 1) steht nach dem Wort „oder“ vor „zwingende berufliche Gründe oder Unterrichtszwecke“; Krankheit und Kur
-  haben keine Zeitgrenze, berufliche Gründe und Unterricht höchstens drei Jahre. Ob die drei Jahre auch das behördliche Nutzungsverbot begrenzen,
+  haben keine Höchstdauer, die Abwesenheit muss aber „vorübergehende“ sein; berufliche Gründe und Unterricht zählen höchstens drei Jahre. Ob die drei Jahre auch das behördliche Nutzungsverbot begrenzen,
   lässt der Satzbau offen.
 * **„Räumlichkeiten weder … noch … benützt“:** die Nutzung durch Eigentümer, Nahestehende oder Dienstnehmer genügt.
 
@@ -44,7 +49,7 @@ Treffer). Keine Entscheidung zu §§ 12 und 13 gefunden.
 
 * **Die Abwendung ist ein Ermessen des Landes, keine Pflicht** (`absehen_ist_ermessen`): Auch bei rechtzeitiger Vermietung an einen von der Gemeinde
   Vorgeschlagenen „kann“ nur abgesehen werden.
-* **Krankheit hat keine Zeitgrenze, beruflich bedingte Abwesenheit schon** (`krankheit_ohne_grenze`, `beruf_drei_jahre`).
+* **Eine auf Dauer angelegte Abwesenheit ist auch bei Krankheit nicht entschuldigt; beruflich bedingte zählt höchstens drei Jahre** (`krankheit_nur_voruebergehend`, `beruf_drei_jahre`).
 
 ## Nicht modelliert
 
@@ -56,7 +61,7 @@ Treffer). Keine Entscheidung zu §§ 12 und 13 gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 13, 50 Abs 6 K-WBFG 2017 | `kuendigungsKlausel`, `krankheit_ohne_grenze`, `beruf_drei_jahre`
+-- Modultabelle: §§ 12, 13, 50 Abs 6 und 7 K-WBFG 2017 | `kuendigungsKlausel`, `krankheit_nur_voruebergehend`, `beruf_drei_jahre`
 
 namespace AustrianLawLean.KtnWBFG.Kuendigung
 
@@ -65,6 +70,19 @@ open AustrianLawLean.Grundlagen (Datum)
 
 /-- Ab diesem Antragstag gilt das Gesetz (§ 50 Abs 1 und 6). -/
 def beginn : Datum := ⟨2018, 1, 1⟩
+
+/-- Das Vorhaben, soweit es für die Anwendbarkeit des Gesetzes zählt (§ 50 Abs 6 und 7). -/
+inductive Vorhaben where
+  /-- III. Abschnitt: im Wohnbauprogramm dieses Jahres ausgewiesen (Abs 7). -/
+  | abschnitt3 (wohnbauprogramm : Nat)
+  /-- Alle anderen Vorhaben: Tag des Förderungsantrags (Abs 6). -/
+  | andere (beantragtAm : Datum)
+  deriving DecidableEq, Repr
+
+/-- § 50 Abs 6 und 7: Gilt das K-WBFG 2017? -/
+def anwendbar : Vorhaben → Bool
+  | .abschnitt3 jahr => decide (2018 ≤ jahr)
+  | .andere beantragtAm => !(Datum.lt beantragtAm beginn)
 
 /-- Ergebnis: Muss der Vertrag die Kündigung (mindestens sechs Monate) vorsehen? -/
 inductive Ergebnis where
@@ -76,9 +94,9 @@ inductive Ergebnis where
 
 /-- Warum die Räumlichkeiten nicht benützt werden. -/
 inductive Abwesenheit where
-  /-- Krankheit oder Kur. -/
-  | krankheitOderKur
-  /-- Zwingende berufliche Gründe oder Unterrichtszwecke, seit so vielen Monaten. -/
+  /-- Krankheit oder Kur; `voruebergehend` wie im Text. -/
+  | krankheitOderKur (voruebergehend : Wertung)
+  /-- Zwingende berufliche Gründe oder Unterrichtszwecke, seit so vielen angefangenen Monaten (36 Monate und ein Tag sind 37). -/
   | berufOderUnterricht (dauerMonate : Nat)
   /-- Behördlich verfügtes Nutzungsverbot, seit so vielen Monaten. -/
   | verbot (dauerMonate : Nat)
@@ -108,7 +126,7 @@ inductive Grund where
 
 /-- Wann ein Abwesenheitsgrund die Kündigung ausschließt: `ja`, `nein`, oder offen (Verbot über drei Jahre). -/
 def entschuldigt : Abwesenheit → Wertung
-  | .krankheitOderKur => .ja
+  | .krankheitOderKur v => v
   | .berufOderUnterricht m => Wertung.ofBool (decide (m ≤ 36))
   | .verbot m => if m ≤ 36 then .ja else .offen
   | .keiner => .nein
@@ -132,11 +150,11 @@ def tatbestand : Grund → Ergebnis
   | .wfg1984Verletzung => .kuendigung
   | .erschlichen => .kuendigung
 
-/-- § 12 Abs 1 und 2: Muss der Kreditvertrag für die Lage die Kündigung vorsehen? `none` für Anträge vor dem 1. Jänner 2018.
+/-- § 12 Abs 1 und 2: Muss der Kreditvertrag für die Lage die Kündigung vorsehen? `none`, wenn das Gesetz für das Vorhaben nicht gilt.
     @key 20000312/p12/abs1
     @key 20000312/p12/abs2 -/
-def kuendigungsKlausel (beantragtAm : Datum) (g : Grund) : Option Ergebnis :=
-  if Datum.lt beantragtAm beginn then none else some (tatbestand g)
+def kuendigungsKlausel (v : Vorhaben) (g : Grund) : Option Ergebnis :=
+  if anwendbar v then some (tatbestand g) else none
 
 /-- § 12 Abs 1 und 2: Ist eine vereinbarte Kündigungsfrist (Monate) zulässig? „mindestens sechs“.
     @key 20000312/p12/abs1/satz1 -/
@@ -144,6 +162,8 @@ def fristZulaessig (monate : Nat) : Bool := decide (6 ≤ monate)
 
 /-- Die Tatsachen zu § 12 Abs 4. -/
 structure Abwendung where
+  /-- Z 1 erfasst nur „die Eigentumswohnung oder das Eigenheim“. -/
+  eigentumswohnungOderEigenheim : Bool
   /-- Z 1: innerhalb der Kündigungsfrist an eine von der Gemeinde Vorgeschlagene vermietet. -/
   vermietetAnVorgeschlagene : Bool
   /-- Z 1: Mietdauer in Jahren. -/
@@ -156,25 +176,26 @@ structure Abwendung where
 /-- § 12 Abs 4: Darf von der Kündigung nach Abs 2 Z 1 abgesehen werden?
     @key 20000312/p12/abs4 -/
 def absehenZulaessig (a : Abwendung) : Bool :=
-  (a.vermietetAnVorgeschlagene && decide (3 ≤ a.mietdauerJahre) && a.preisBisKategorieA) || a.eigennutzungRechtzeitig
+  (a.eigentumswohnungOderEigenheim && a.vermietetAnVorgeschlagene && decide (3 ≤ a.mietdauerJahre) && a.preisBisKategorieA) || a.eigennutzungRechtzeitig
 
 /-- § 12 Abs 2 Z 1 mit Abs 4: Ergebnis nach dem Abwenden. -/
-def nachAbwendung (beantragtAm : Datum) (abw : Abwesenheit) (a : Abwendung) : Option Ergebnis :=
-  match kuendigungsKlausel beantragtAm (.nichtbenuetzung false false abw) with
+def nachAbwendung (v : Vorhaben) (abw : Abwesenheit) (a : Abwendung) : Option Ergebnis :=
+  match kuendigungsKlausel v (.nichtbenuetzung false false abw) with
   | some .kuendigung => some (if absehenZulaessig a then .absehenMoeglich else .kuendigung)
   | e => e
 
-/-- § 13: Darf sofort fällig gestellt werden? `none` für Anträge vor 2018.
+/-- § 13: Darf sofort fällig gestellt werden? `none`, wenn das Gesetz für das Vorhaben nicht gilt.
     @key 20000312/p13 -/
-def faelligstellungMoeglich (beantragtAm : Datum) (insolvenzEroeffnet mangelsVermoegenAbgewiesen : Bool) : Option Bool :=
-  if Datum.lt beantragtAm beginn then none else some (insolvenzEroeffnet || mangelsVermoegenAbgewiesen)
+def faelligstellungMoeglich (v : Vorhaben) (insolvenzEroeffnet mangelsVermoegenAbgewiesen : Bool) : Option Bool :=
+  if anwendbar v then some (insolvenzEroeffnet || mangelsVermoegenAbgewiesen) else none
 
 /-! ## Beispiele und Sätze -/
 
-def antrag2020 : Datum := ⟨2020, 3, 2⟩
+def antrag2020 : Vorhaben := .andere ⟨2020, 3, 2⟩
 
-theorem krankheit_ohne_grenze :
-    kuendigungsKlausel antrag2020 (.nichtbenuetzung false false .krankheitOderKur) = some .keinGrund := by decide
+theorem krankheit_nur_voruebergehend :
+    kuendigungsKlausel antrag2020 (.nichtbenuetzung false false (.krankheitOderKur .ja)) = some .keinGrund ∧
+    kuendigungsKlausel antrag2020 (.nichtbenuetzung false false (.krankheitOderKur .nein)) = some .kuendigung := by decide
 
 theorem beruf_drei_jahre :
     kuendigungsKlausel antrag2020 (.nichtbenuetzung false false (.berufOderUnterricht 36)) = some .keinGrund ∧
@@ -186,13 +207,13 @@ theorem beruf_drei_jahre :
 /-- Wer selbst oder durch Nahestehende oder Dienstnehmer nutzt oder bewilligt vermietet, verwirklicht Z 1 nicht. -/
 theorem benuetzt_oder_vermietet (b v : Bool) (abw : Abwesenheit) (h : b = true ∨ v = true) :
     kuendigungsKlausel antrag2020 (.nichtbenuetzung b v abw) = some .keinGrund := by
-  have h0 : Datum.lt antrag2020 beginn = false := by decide
+  have h0 : anwendbar antrag2020 = true := by decide
   rcases h with h | h <;> subst h <;> simp [kuendigungsKlausel, h0, tatbestand, ausWertung, Wertung.ofBool, Wertung.und]
 
 example : kuendigungsKlausel antrag2020 (.nichtbenuetzung false true .keiner) = some .keinGrund :=
   benuetzt_oder_vermietet false true .keiner (Or.inr rfl)
 
-/-- Änderungen: innerhalb der zulässigen Nutzfläche sind sie nicht wesentlich; dem Vertrag widersprechende Änderungen zählen immer. -/
+/-- Änderungen: innerhalb der zulässigen Nutzfläche sind sie nicht wesentlich; ohne Zustimmung vorgenommene, dem Vertrag widersprechende Änderungen zählen ohne Rücksicht auf die Wesentlichkeit. -/
 theorem aenderungen :
     kuendigungsKlausel antrag2020 (.aenderung false false .ja false) = some .keinGrund ∧
     kuendigungsKlausel antrag2020 (.aenderung false false .ja true) = some .kuendigung ∧
@@ -209,15 +230,18 @@ theorem frist_mindestens_sechs : fristZulaessig 6 = true ∧ fristZulaessig 5 = 
 
 /-- Vermietung an die Vorgeschlagene: drei Jahre und Preisgrenze sind nötig; Eigennutzung genügt allein. -/
 theorem absehen_ist_ermessen :
-    nachAbwendung antrag2020 .keiner ⟨true, 3, true, false⟩ = some .absehenMoeglich ∧
-    nachAbwendung antrag2020 .keiner ⟨true, 2, true, false⟩ = some .kuendigung ∧
-    nachAbwendung antrag2020 .keiner ⟨true, 3, false, false⟩ = some .kuendigung ∧
-    nachAbwendung antrag2020 .keiner ⟨false, 0, false, true⟩ = some .absehenMoeglich ∧
-    nachAbwendung antrag2020 .krankheitOderKur ⟨false, 0, false, false⟩ = some .keinGrund := by decide
+    nachAbwendung antrag2020 .keiner ⟨true, true, 3, true, false⟩ = some .absehenMoeglich ∧
+    nachAbwendung antrag2020 .keiner ⟨true, true, 2, true, false⟩ = some .kuendigung ∧
+    nachAbwendung antrag2020 .keiner ⟨true, true, 3, false, false⟩ = some .kuendigung ∧
+    nachAbwendung antrag2020 .keiner ⟨false, false, 0, false, true⟩ = some .absehenMoeglich ∧
+    nachAbwendung antrag2020 (.krankheitOderKur .ja) ⟨false, false, 0, false, false⟩ = some .keinGrund ∧
+    nachAbwendung antrag2020 .keiner ⟨false, true, 3, true, false⟩ = some .kuendigung := by decide
 
 theorem fassungsgrenze :
-    kuendigungsKlausel ⟨2017, 12, 31⟩ .erschlichen = none ∧ kuendigungsKlausel ⟨2018, 1, 1⟩ .erschlichen = some .kuendigung ∧
-    faelligstellungMoeglich ⟨2017, 12, 31⟩ true false = none ∧ faelligstellungMoeglich antrag2020 false true = some true ∧
+    kuendigungsKlausel (.andere ⟨2017, 12, 31⟩) .erschlichen = none ∧
+    kuendigungsKlausel (.andere ⟨2018, 1, 1⟩) .erschlichen = some .kuendigung ∧
+    kuendigungsKlausel (.abschnitt3 2017) .erschlichen = none ∧ kuendigungsKlausel (.abschnitt3 2018) .erschlichen = some .kuendigung ∧
+    faelligstellungMoeglich (.andere ⟨2017, 12, 31⟩) true false = none ∧ faelligstellungMoeglich antrag2020 false true = some true ∧
     faelligstellungMoeglich antrag2020 false false = some false := by decide
 
 end AustrianLawLean.KtnWBFG.Kuendigung
