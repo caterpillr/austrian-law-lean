@@ -60,6 +60,20 @@
         "AustrianLawLean/BKJHG/Verfahren.lean"
       ],
       "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40149678",
+      "hash": "sha256:94ec88f00d4987513eec87857de62b95141e889492f0be5f410c6ebaf3cc2db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKJHG/JungeErwachsene.lean",
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
     }
   ],
   "judikatur": [

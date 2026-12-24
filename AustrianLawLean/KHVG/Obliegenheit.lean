@@ -100,6 +100,8 @@ Erhöhung des Rahmens um den Vermögensvorteil gelesen, die Ausdehnung bis zur H
 als Rahmen mindestens in dieser Höhe (`rahmen`); in den abgefragten Rechtssätzen zu § 7
 nicht behandelt, daher offen. (4) Bei mehreren Verletzungen wird jede auf 11 000 Euro begrenzt und die
 Summe auf 22 000 Euro (§ 7 Abs 1: „je“ und „insgesamt“). (5) Die Aliquotierung rundet nach unten.
+(6) Die Wochenfrist der Anzeige (§ 6 Abs 1) rückt von einem Samstag, Sonntag oder Feiertag auf den nächsten
+Werktag (Anwendung der allgemeinen Regel, keine Entscheidung zum KHVG; keine abweichende Vereinbarung).
 
 ## Nicht modelliert
 
@@ -125,6 +127,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KHVG.Obliegenheit
 
 open AVG.Fristen
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.WertungSchnittstelle
+open Grundlagen.Fristende (Fristkalender Regel argKalender)
 
 /-! ## Katalog der zulässigen Obliegenheiten (§ 5 Abs 1 und 5) -/
 
@@ -249,6 +254,8 @@ inductive Ergebnis where
   /-- Leistungsfreiheit nur teilweise (anteilig, soweit ursächlich nach § 6 VersVG oder aliquot nach
       § 5 Abs 2), höchstens bis zu dem Betrag (Cent); den Umfang bestimmt der Aufrufer. -/
   | teilweiseBis (hoechstens : Nat)
+  /-- Ob der Versicherer rechtzeitig gekündigt hat, ist offen (`VersVG.Obliegenheit.Folge.offen`). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Die Überladungs-Obliegenheiten, bei denen die Leistungsfreiheit nach § 5 Abs 2 aliquot begrenzt ist
@@ -284,17 +291,18 @@ theorem grenze_gedeckelt (art : Art) (e : Nat) (u : Option (Nat × Nat)) :
     Leistungsfreiheit „höchstens“ den aliquoten Teil (§ 5 Abs 2); das Ergebnis ist dort stets
     `teilweiseBis`. -/
 def pruefe (art : Art) (alkoholFestgestellt : Bool) (v : VersVG.Obliegenheit.Verletzung)
-    (entschaedigung : Nat) (ueberladung : Option (Nat × Nat) := none) : Ergebnis :=
+    (entschaedigung : Nat) (ueberladung : Option (Nat × Nat) := none) (k : Fristkalender := argKalender) : Ergebnis :=
   if !beruftSich art || (decide (art = .alkoholSuchtgift) && !alkoholFestgestellt) then
     .keineLeistungsfreiheit
   else
-    match VersVG.Obliegenheit.folge v with
+    match VersVG.Obliegenheit.folge v k with
     | .keineLeistungsfreiheit => .keineLeistungsfreiheit
     | .leistungsfrei =>
       if istUeberladung art then .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
       else .leistungsfreiBis (grenzeJeVerletzung art entschaedigung ueberladung)
     | .anteilig => .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
     | .soweitKausal => .teilweiseBis (grenzeJeVerletzung art entschaedigung ueberladung)
+    | .offen => .offen
 
 /-- Befund (§ 5 Abs 5): Eine Obliegenheit außerhalb des Katalogs führt nie zur Leistungsfreiheit. -/
 theorem sonstige_obliegenheit_nie_leistungsfrei (b : Bool) (v : VersVG.Obliegenheit.Verletzung)
@@ -312,7 +320,8 @@ theorem alkohol_ohne_feststellung_nie_leistungsfrei (v : VersVG.Obliegenheit.Ver
 theorem unverschuldet_kein_regress (a : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung)
     (hz : v.zeitpunkt = .vorVersicherungsfall) (hv : v.verschulden = .unverschuldet) (e : Nat) :
     pruefe a b v e = .keineLeistungsfreiheit := by
-  have h := VersVG.Obliegenheit.unverschuldet_nie_leistungsfrei v hz hv
+  have h : VersVG.Obliegenheit.folge v = .keineLeistungsfreiheit :=
+    VersVG.Obliegenheit.unverschuldet_nie_leistungsfrei v hz hv
   unfold pruefe
   split
   · rfl
@@ -387,8 +396,11 @@ theorem beifahrer_alkohol_bleibt_gedeckt :
 /-! ## Anzeige nach dem Versicherungsfall (§ 6) -/
 
 /-- § 6 Abs 1: Die Anzeige erfolgt „längstens innerhalb einer Woche ab Kenntnis“ (Tage, Tag der
-    Kenntnis zählt nicht mit; keine Werktagsverschiebung). -/
-def anzeigeRechtzeitig (kenntnis anzeige : Tag) : Bool := decide (anzeige ≤ kenntnis + 7)
+    Kenntnis zählt nicht mit). `anzeige` ist der Tag, an dem die Anzeige dem Versicherer zugeht (Lesart nach RS0122645). Die Anzeige ist eine Handlung vor
+    Ablauf der Frist: Endet die Woche an einem Samstag, Sonntag oder Feiertag, genügt der nächste Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb,
+    `Regel.zivilrecht`; Anwendung der allgemeinen Regel, keine Entscheidung zum KHVG; keine abweichende Vereinbarung angenommen); `offen` nur beim Karfreitag. -/
+def anzeigeRechtzeitig (kenntnis anzeige : Tag) (k : Fristkalender := argKalender) : Wertung :=
+  (Regel.zivilrecht.ende k (kenntnis + 7)).rechtzeitig anzeige
 
 /-! ## Beispiele (Nicht-Leerheit: jeder Ausgang von `pruefe` und der Hilfsfunktionen kommt vor) -/
 
@@ -453,7 +465,73 @@ example :
     pruefe .hoechstanzahl false verletzungOhneKuendigung 3000000 (some (1, 6)) = .keineLeistungsfreiheit := by
   decide
 
-/-- Anzeige: Kenntnis am Tag 100, Anzeige am Tag 107 rechtzeitig, am Tag 108 nicht. -/
-example : anzeigeRechtzeitig 100 107 = true ∧ anzeigeRechtzeitig 100 108 = false := by decide
+/-- Karfreitag 2027: Kenntnis am 26. Februar, der Monat der Kündigung endet am 26. März; geht die Kündigung am Ostermontag
+    zu, ist auch der Regress offen (`VersVG.Obliegenheit.Folge.offen`). -/
+example :
+    pruefe .hoechstanzahl false
+      { zeitpunkt := .vorVersicherungsfall, verschulden := .vorsatz, kenntnis := ⟨2027, 2, 26⟩,
+        kuendigung := some ⟨2027, 3, 29⟩ } 3000000 = .offen := by
+  decide +kernel
+
+/-- Anzeige: Kenntnis am Freitag, 4. Dezember 2026: am 11. Dezember (Freitag) rechtzeitig, am 14. nicht mehr. Kenntnis am Samstag, 5. Dezember: die Woche endet
+    am Samstag, 12., darum genügt Montag, 14.; am 15. nicht. Kenntnis am Freitag, 19. März 2027: die Woche endet am Karfreitag, 26. März, der 29. ist offen. -/
+theorem anzeige_wochenende :
+    anzeigeRechtzeitig (tagNr 2026 12 4) (tagNr 2026 12 11) = .ja ∧ anzeigeRechtzeitig (tagNr 2026 12 4) (tagNr 2026 12 14) = .nein ∧
+    anzeigeRechtzeitig (tagNr 2026 12 5) (tagNr 2026 12 14) = .ja ∧ anzeigeRechtzeitig (tagNr 2026 12 5) (tagNr 2026 12 15) = .nein ∧
+    anzeigeRechtzeitig (tagNr 2027 3 19) (tagNr 2027 3 29) = .offen := by
+  decide +kernel
+
+/-! ## Schnittstelle für den offenen Ausgang (Notifikation des Karfreitags) -/
+
+/-- Ein offenes Ergebnis wird durch jedes Ergebnis verfeinert. -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
+
+/-- **Monotonie:** Entscheidet man die Notifikation des Karfreitags, verfeinert sich das Ergebnis. -/
+theorem pruefe_monoton (art : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung) (e : Nat) (u : Option (Nat × Nat)) (k : Fristkalender) :
+    Monoton (fun w : Wertung => pruefe art b v e u { k with karfreitagNotifiziert := w }) := by
+  intro x y h
+  have hf := VersVG.Obliegenheit.folge_monoton v k x y h
+  dsimp only at hf ⊢
+  unfold pruefe
+  split
+  · exact Or.inr rfl
+  rcases hf with hf | hf
+  · rw [hf]; exact Or.inl rfl
+  · rw [hf]; exact Or.inr rfl
+
+/-- **Exaktheit:** Ist das Ergebnis offen, ergeben zwei Entscheidungen der Notifikation verschiedene Ergebnisse. -/
+theorem pruefe_exakt (art : Art) (b : Bool) (v : VersVG.Obliegenheit.Verletzung) (e : Nat) (u : Option (Nat × Nat)) (k : Fristkalender) :
+    Exakt (fun w : Wertung => pruefe art b v e u { k with karfreitagNotifiziert := w }) := by
+  intro w hnot
+  have hoff : pruefe art b v e u { k with karfreitagNotifiziert := w } = .offen := Classical.byContradiction hnot
+  have hg : ¬ (!beruftSich art || (decide (art = .alkoholSuchtgift) && !b)) = true := by
+    intro h
+    unfold pruefe at hoff
+    rw [ite_eq_left h] at hoff
+    cases hoff
+  have hf : VersVG.Obliegenheit.folge v { k with karfreitagNotifiziert := w } = .offen := by
+    unfold pruefe at hoff
+    rw [ite_eq_right hg] at hoff
+    revert hoff
+    cases VersVG.Obliegenheit.folge v { k with karfreitagNotifiziert := w } <;> simp <;> split <;> simp
+  obtain ⟨a1, a2, h1, h2, f1, f2, hn⟩ := VersVG.Obliegenheit.folge_offen_zwei v k w hf
+  have hfo := VersVG.Obliegenheit.folgeNachKuendigung_ne_offen v
+  have p2 : pruefe art b v e u { k with karfreitagNotifiziert := a2 } = .keineLeistungsfreiheit := by
+    unfold pruefe
+    rw [ite_eq_right hg, f2]
+  have p1 : pruefe art b v e u { k with karfreitagNotifiziert := a1 } ≠ .offen ∧
+      pruefe art b v e u { k with karfreitagNotifiziert := a1 } ≠ .keineLeistungsfreiheit := by
+    unfold pruefe
+    rw [ite_eq_right hg, f1]
+    revert hn hfo
+    cases VersVG.Obliegenheit.folgeNachKuendigung v <;> intro hfo hn <;> simp_all <;> split <;> simp
+  refine ⟨a1, a2, h1, h2, p1.1, ?_, ?_⟩
+  · show pruefe art b v e u { k with karfreitagNotifiziert := a2 } ≠ .offen
+    rw [p2]; simp
+  · rintro (h | h)
+    · exact p1.1 h
+    · have h' : pruefe art b v e u { k with karfreitagNotifiziert := a1 } = pruefe art b v e u { k with karfreitagNotifiziert := a2 } := h
+      rw [p2] at h'
+      exact p1.2 h'
 
 end AustrianLawLean.KHVG.Obliegenheit

@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Eröffnung des Insolvenzverfahrens: Beginn, Masse, Zahlungen, Erbschaft, Unterhalt (§§ 1 bis 5 IO)
 
-Fassung: RIS, Gesetzesnummer 10001736 (Insolvenzordnung), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 1 (`NOR40117908`), § 2 (`NOR40236873`), § 3 (`NOR40236874`), § 4 (`NOR40236875`), § 5 (`NOR40236876`). Titel und Promulgationsklausel § 0 (`NOR40117860`).
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 1 (`NOR40117908`), § 2 (`NOR40236873`), § 3 (`NOR40236874`), § 4 (`NOR40236875`), § 5 (`NOR40236876`). Titel und Promulgationsklausel § 0 (`NOR40117860`).
 
 * **§ 1:** Ein Verfahren mit zwei Formen: „Die Bestimmungen dieses Bundesgesetzes sind, soweit nichts anderes angegeben ist, auf Sanierungsverfahren und Konkursverfahren anzuwenden.“ Wann zu eröffnen ist, rechnet `IO.Insolvenzgruende`.
 * **§ 2 Abs 1:** Die Rechtswirkungen treten „mit Beginn des Tages ein, der der öffentlichen Bekanntmachung des Inhalts des Insolvenzedikts folgt“.
@@ -34,13 +34,14 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 1 2/177, § 2 4/47, �
 
 * **Am Tag der Bekanntmachung ist noch alles wirksam** (`io_wirkung_ab_folgetag`, `io_rechtshandlung_tage`): Ein Edikt vom 31. Dezember wirkt ab 1. Jänner, 0 Uhr. Kauf und Zahlung am 31. Dezember fallen nicht unter § 3.
 * **Doppelt zahlen** (`io_zahlung_an_schuldner`): Wer die Eröffnung kennen musste, zahlt noch einmal, aber nur so viel, wie nicht in der Masse ankam.
-* **Mehr als das Unerlässliche gibt § 5 nie** (`ueberlassen_und_zuschuss_hoechstens`).
+* **Mehr als das Unerlässliche gibt § 5 nie** (`ueberlassen_und_zuschuss_hoechstens`). Mehr behält nur, wessen unpfändbares Einkommen höher ist.
 
 ## Auslegung
 
 * **Teilweise zugewendet** (§ 3 Abs 2): Kam nur ein Teil in der Masse an, ist der Zahler hier in dieser Höhe befreit (`befreitCent`). Der Text spricht nur vom „Geleistete[n]“; eine Entscheidung zum Teil ist in den gelesenen Rechtssätzen nicht enthalten.
 * **Erbschaft unbedingt antreten** (§ 4 Abs 1): Ob das Gesetz mit der bedingten die unbedingte Erklärung ausschließt, sagt der Text nicht: `offen`. Dafür spricht, dass nur diese Form genannt ist und den Zweck erfüllt, die Masse vor Schulden des Nachlasses zu schützen.
 * **Zumutbarer Erwerb** (§ 5 Abs 2): Verrechnet wird der höhere Betrag aus dem, was der Schuldner behält, und dem, was er verdienen könnte.
+* **Unpfändbares zuerst** (§ 5 Abs 1): Nach RS0063790 fällt es gar nicht in die Masse. Das Modell rechnet es auf das Unerlässliche an: Überlassen wird aus dem pfändbaren Teil nur, was dann noch fehlt. Ist der unpfändbare Teil höher, behält ihn der Schuldner ganz.
 
 ## Zeitlicher Bereich
 
@@ -48,7 +49,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 1 2/177, § 2 4/47, �
 
 ## Nicht modelliert
 
-* Eigenverwaltung des Schuldners (§§ 169 ff, 186 ff), Anfechtung früherer Handlungen (§§ 27 ff), Überlassung und Ausscheiden nach § 119 Abs 5.
+* Eigenverwaltung des Schuldners (§§ 169 ff, 186 ff). Alle Funktionen nehmen an, dass ein Verwalter bestellt ist und der Schuldner sich nicht selbst verwaltet. Im Sanierungsverfahren mit Eigenverwaltung darf er grundsätzlich alle Rechtshandlungen selbst vornehmen (§ 171 Abs 1), im Schuldenregulierungsverfahren steht ihm die Verwaltung grundsätzlich selbst zu (§ 186 Abs 1). Anfechtung früherer Handlungen (§§ 27 ff), Überlassung und Ausscheiden nach § 119 Abs 5.
 * Was der Exekution unterworfen ist (Exekutionsordnung) und wie viel eine bescheidene Lebensführung kostet: Eingabe.
 * Zahlung an einen Bevollmächtigten des Schuldners (§ 1026 ABGB, RS0108795 zur KO).
 * Internationale Zuständigkeit und ausländische Verfahren.
@@ -66,7 +67,11 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 
 /-! ## Beginn der Wirkung (§ 2 Abs 1) -/
 
-/-- § 2 Abs 1: Der Tag, mit dessen Beginn die Rechtswirkungen eintreten. Er folgt dem Tag, an dem der Inhalt des Edikts öffentlich bekannt gemacht wurde. -/
+/-- § 2 Abs 1: Der Tag, mit dessen Beginn die Rechtswirkungen eintreten. Er folgt dem Tag, an dem der Inhalt des Edikts öffentlich bekannt gemacht wurde.
+    * @key p2/abs1
+    * @nicht-modelliert p0/t1: Titel, Fundstellen und Promulgationsklausel; keine Rechtsregel.
+    * @nicht-modelliert p1/t1/satz1: Voraussetzungen der Eröffnung; siehe `IO.Insolvenzgruende`.
+    * @nicht-modelliert p1/t1/satz2: Geltung für Sanierungs- und Konkursverfahren, soweit nichts anderes angegeben ist; Grundsatz ohne eigene Rechenregel. -/
 def wirkungsbeginn (bekanntmachung : Datum) : Datum := bekanntmachung.folgetag
 
 /-- §§ 2 und 3: Liegt der Tag nach der Eröffnung, also im Zeitraum, für den ihre Rechtswirkungen gelten? Die Uhrzeit spielt keine Rolle, weil die Wirkung mit dem Beginn eines Tages eintritt. -/
@@ -90,7 +95,8 @@ inductive Erwerb where
   | ausserhalb
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2: Gehört das Stück zur Insolvenzmasse und ist es damit der freien Verfügung des Schuldners entzogen? `exekution`: Es ist der Exekution unterworfen (nach der Exekutionsordnung zu beurteilen, etwa Existenzminimum und unpfändbare Sachen). -/
+/-- § 2 Abs 2: Gehört das Stück zur Insolvenzmasse und ist es damit der freien Verfügung des Schuldners entzogen? `exekution`: Es ist der Exekution unterworfen (nach der Exekutionsordnung zu beurteilen, etwa Existenzminimum und unpfändbare Sachen).
+    * @key p2/abs2 -/
 def inMasse (exekution : Wertung) (e : Erwerb) : Wertung := exekution.und (ofBool (e ≠ .ausserhalb))
 
 /-- Auch was erst während des Verfahrens dazukommt, fällt in die Masse, aber nur, soweit es pfändbar ist. -/
@@ -101,7 +107,8 @@ theorem io_masse_faelle :
 
 /-! ## Rechtshandlungen des Schuldners (§ 3 Abs 1) -/
 
-/-- § 3 Abs 1 Satz 1: Ist eine Rechtshandlung des Schuldners den Insolvenzgläubigern gegenüber unwirksam? `nein` heißt nur: nicht nach § 3. Eine frühere Handlung kann nach §§ 27 ff anfechtbar sein. -/
+/-- § 3 Abs 1 Satz 1: Ist eine Rechtshandlung des Schuldners den Insolvenzgläubigern gegenüber unwirksam? `nein` heißt nur: nicht nach § 3. Eine frühere Handlung kann nach §§ 27 ff anfechtbar sein. Angenommen ist, dass der Schuldner sich nicht selbst verwaltet (§§ 171, 186, 187).
+    * @key p3/abs1/satz1 -/
 def unwirksam (bekanntmachung handlung : Datum) (betrifftMasse : Wertung) : Wertung := (ofBool (nachEroeffnung bekanntmachung handlung)).und betrifftMasse
 
 /-- Kauf am Tag der Bekanntmachung oder am Tag danach; Handlungen, die die Masse nicht betreffen, etwa die Bestellung eines Geschäftsführers (RS0059891). -/
@@ -109,7 +116,8 @@ theorem io_rechtshandlung_tage :
     unwirksam ⟨2026, 11, 12⟩ ⟨2026, 11, 12⟩ .ja = .nein ∧ unwirksam ⟨2026, 11, 12⟩ ⟨2026, 11, 13⟩ .ja = .ja ∧ unwirksam ⟨2026, 11, 12⟩ ⟨2026, 11, 13⟩ .nein = .nein ∧ unwirksam ⟨2026, 11, 12⟩ ⟨2026, 11, 13⟩ .offen = .offen := by
   decide
 
-/-- § 3 Abs 1 Satz 2: Was dem anderen Teil aus der Masse zurückzustellen ist, in Cent: die Gegenleistung, „soweit sich die Masse durch sie bereichern würde“. -/
+/-- § 3 Abs 1 Satz 2: Was dem anderen Teil aus der Masse zurückzustellen ist, in Cent: die Gegenleistung, „soweit sich die Masse durch sie bereichern würde“.
+    * @key p3/abs1/satz2 -/
 def rueckstellungCent (gegenleistung bereicherungDerMasse : Nat) : Nat := min gegenleistung bereicherungDerMasse
 
 /-- Der Schuldner verkauft ein Fahrrad um 800 Euro. Sind noch 300 Euro davon in der Masse, bekommt der Käufer 300 Euro zurück; mehr als er gegeben hat, bekommt er nie. -/
@@ -131,10 +139,12 @@ structure Zahlung where
   /-- Seine Unkenntnis beruht „auf einer Außerachtlassung der gehörigen Sorgfalt“. -/
   sorgfaltVerletzt : Wertung
 
-/-- § 3 Abs 2, zweite Ausnahme: Eröffnung nicht bekannt, und die Unkenntnis ist nicht vorwerfbar. Beweisen muss das der Zahler (RS0063862); gelingt es ihm nicht, ist `bekannt` oder `sorgfaltVerletzt` mit `ja` einzugeben. -/
+/-- § 3 Abs 2, zweite Ausnahme: Eröffnung nicht bekannt, und die Unkenntnis ist nicht vorwerfbar. Beweisen muss das der Zahler (RS0063862); gelingt es ihm nicht, ist `bekannt` oder `sorgfaltVerletzt` mit `ja` einzugeben.
+    * @key p3/abs2 -/
 def gutglaeubig (z : Zahlung) : Wertung := z.bekannt.nicht.und z.sorgfaltVerletzt.nicht
 
-/-- § 3 Abs 2: Ist der Zahler von der Schuld befreit? Vor der Wirkung der Eröffnung gilt § 3 Abs 2 nicht, die Zahlung wirkt dann nach allgemeinem Recht (`none`). Ist nur ein Teil der Masse zugewendet, ist die Befreiung im Ganzen `nein`, wenn der gute Glaube fehlt; den Betrag gibt `befreitCent`. -/
+/-- § 3 Abs 2: Ist der Zahler von der Schuld befreit? Vor der Wirkung der Eröffnung gilt § 3 Abs 2 nicht, die Zahlung wirkt dann nach allgemeinem Recht (`none`). Ist nur ein Teil der Masse zugewendet, ist die Befreiung im Ganzen `nein`, wenn der gute Glaube fehlt; den Betrag gibt `befreitCent`. Angenommen ist, dass ein Insolvenzverwalter bestellt ist und der Schuldner sich nicht selbst verwaltet; bei Eigenverwaltung gelten §§ 171, 186 und 187.
+    * @key p3/abs2 -/
 def befreit (bekanntmachung : Datum) (z : Zahlung) : Option Wertung :=
   if nachEroeffnung bekanntmachung z.tag then some ((ofBool (z.geleistet ≤ z.zugewendet)).oder (gutglaeubig z)) else none
 
@@ -181,10 +191,12 @@ inductive Verhalten where
   | keineErklaerung
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1: Darf der Verwalter die Erbschaft mit dieser Erklärung antreten? Das Gesetz nennt nur den Antritt „mit dem Vorbehalte der Rechtswohltat des Inventars“, heute die bedingte Erbantrittserklärung. Zur unbedingten sagt es nichts ausdrücklich (`offen`). -/
+/-- § 4 Abs 1: Darf der Verwalter die Erbschaft mit dieser Erklärung antreten? Das Gesetz nennt nur den Antritt „mit dem Vorbehalte der Rechtswohltat des Inventars“, heute die bedingte Erbantrittserklärung. Zur unbedingten sagt es nichts ausdrücklich (`offen`).
+    * @key p4/abs1 -/
 def erbantritt (bedingt : Bool) : Wertung := if bedingt then .ja else .offen
 
-/-- § 4 Abs 2: Scheidet das Recht aus der Insolvenzmasse aus? Bei Vermächtnis und Schenkung nur, wenn der Verwalter ablehnt; bei der Erbschaft schon, wenn er sie nicht antritt. Bis wann er sich erklären muss, sagt § 4 nicht: ohne Erklärung `offen` bei der Erbschaft, sonst `nein`. -/
+/-- § 4 Abs 2: Scheidet das Recht aus der Insolvenzmasse aus? Bei Vermächtnis und Schenkung nur, wenn der Verwalter ablehnt; bei der Erbschaft schon, wenn er sie nicht antritt. Bis wann er sich erklären muss, sagt § 4 nicht: ohne Erklärung `offen` bei der Erbschaft, sonst `nein`.
+    * @key p4/abs2 -/
 def scheidetAus : Anfall → Verhalten → Wertung
   | _, .angenommen => .nein
   | _, .abgelehnt => .ja
@@ -199,28 +211,45 @@ theorem io_erbschaft_faelle :
 
 /-! ## Unterhalt und Wohnung (§ 5) -/
 
-/-- § 5 Abs 1 Satz 2: Was dem Schuldner vom Erworbenen zu überlassen ist, in Cent. `erworben`: aus eigener Tätigkeit oder unentgeltlich zugewendet; `unerlaesslich`: was „zu einer bescheidenen Lebensführung“ für ihn und seine gesetzlich Unterhaltsberechtigten unerlässlich ist. -/
-def zuUeberlassenCent (erworben unerlaesslich : Nat) : Nat := min erworben unerlaesslich
+/-- Was der Schuldner während des Verfahrens bekommt, in Cent. -/
+structure Einkommen where
+  /-- Aus eigener Tätigkeit erworben oder unentgeltlich zugewendet. -/
+  erworben : Nat
+  /-- Davon unpfändbar, etwa das Existenzminimum. Es fällt nicht in die Masse und ist auszuscheiden, bevor § 5 angewendet wird (RS0063790). `none`: nicht bekannt. -/
+  unpfaendbar : Option Nat
+  deriving DecidableEq, Repr
 
-/-- § 5 Abs 2: Was die Masse höchstens dazugeben muss, in Cent. `zumutbar`: was er „nach seinen Kräften“ selbst erwerben könnte. Nötig ist die Zustimmung des Gläubigerausschusses; ohne sie steht kein Betrag fest (`none`). -/
-def ausDerMasseCent (erworben unerlaesslich zumutbar : Nat) (zustimmung : Bool) : Option Nat :=
-  if zustimmung then some (unerlaesslich - max (zuUeberlassenCent erworben unerlaesslich) zumutbar) else none
+/-- § 5 Abs 1 Satz 2: Was dem Schuldner aus dem pfändbaren Teil zu überlassen ist, in Cent. `unerlaesslich`: was „zu einer bescheidenen Lebensführung“ für ihn und seine gesetzlich Unterhaltsberechtigten unerlässlich ist; das Unpfändbare wird darauf angerechnet. `none`: Der unpfändbare Teil ist nicht bekannt. Einen Anspruch auf Unterhalt aus der Masse hat er nach Satz 1 nicht.
+    * @key p5/abs1 -/
+def zuUeberlassenCent (e : Einkommen) (unerlaesslich : Nat) : Option Nat := e.unpfaendbar.map fun u => min (e.erworben - u) (unerlaesslich - u)
 
-/-- Unerlässlich sind 1500 Euro im Monat. Wer 2000 verdient, behält 1500; wer 900 verdient und nicht mehr verdienen kann, behält 900 und bekommt mit Zustimmung 600 aus der Masse; wer 1300 verdienen könnte, nur 200. -/
+/-- Was der Schuldner insgesamt behält, in Cent: das Unpfändbare und das, was ihm nach § 5 Abs 1 zu überlassen ist. -/
+def behaeltCent (e : Einkommen) (unerlaesslich : Nat) : Option Nat := e.unpfaendbar.map fun u => min e.erworben u + min (e.erworben - u) (unerlaesslich - u)
+
+/-- § 5 Abs 2: Was die Masse höchstens dazugeben muss, in Cent. `zumutbar`: was er „nach seinen Kräften“ selbst erwerben könnte. Nötig ist die Zustimmung des Gläubigerausschusses; ohne sie, oder wenn der unpfändbare Teil nicht bekannt ist, steht kein Betrag fest (`none`).
+    * @key p5/abs2 -/
+def ausDerMasseCent (e : Einkommen) (unerlaesslich zumutbar : Nat) (zustimmung : Bool) : Option Nat :=
+  if zustimmung then (behaeltCent e unerlaesslich).map fun b => unerlaesslich - max b zumutbar else none
+
+/-- Unerlässlich sind 1500 Euro im Monat. Wer 2000 verdient, davon 1300 unpfändbar, bekommt vom Rest 200 und behält 1500; sind 1700 unpfändbar, behält er 1700. Wer 900 verdient und nicht mehr verdienen kann, behält 900 und bekommt mit Zustimmung 600 aus der Masse; wer 1300 verdienen könnte, nur 200. -/
 theorem io_unterhalt_beispiele :
-    zuUeberlassenCent 200000 150000 = 150000 ∧ zuUeberlassenCent 90000 150000 = 90000 ∧ ausDerMasseCent 90000 150000 90000 true = some 60000 ∧ ausDerMasseCent 90000 150000 130000 true = some 20000 ∧
-    ausDerMasseCent 200000 150000 0 true = some 0 ∧ ausDerMasseCent 0 150000 0 true = some 150000 ∧ ausDerMasseCent 0 150000 150000 true = some 0 ∧ ausDerMasseCent 90000 150000 90000 false = none := by
+    zuUeberlassenCent ⟨200000, some 130000⟩ 150000 = some 20000 ∧ behaeltCent ⟨200000, some 130000⟩ 150000 = some 150000 ∧ zuUeberlassenCent ⟨200000, some 170000⟩ 150000 = some 0 ∧ behaeltCent ⟨200000, some 170000⟩ 150000 = some 170000 ∧ behaeltCent ⟨200000, some 0⟩ 150000 = some 150000 ∧
+    behaeltCent ⟨90000, some 90000⟩ 150000 = some 90000 ∧ behaeltCent ⟨90000, some 130000⟩ 150000 = some 90000 ∧ zuUeberlassenCent ⟨90000, some 0⟩ 150000 = some 90000 ∧ zuUeberlassenCent ⟨90000, some 50000⟩ 150000 = some 40000 ∧ zuUeberlassenCent ⟨200000, none⟩ 150000 = none ∧ behaeltCent ⟨200000, none⟩ 150000 = none ∧
+    ausDerMasseCent ⟨90000, some 90000⟩ 150000 90000 true = some 60000 ∧ ausDerMasseCent ⟨90000, some 90000⟩ 150000 130000 true = some 20000 ∧ ausDerMasseCent ⟨200000, some 170000⟩ 150000 0 true = some 0 ∧ ausDerMasseCent ⟨0, some 0⟩ 150000 0 true = some 150000 ∧
+    ausDerMasseCent ⟨0, some 0⟩ 150000 150000 true = some 0 ∧ ausDerMasseCent ⟨90000, some 90000⟩ 150000 90000 false = none ∧ ausDerMasseCent ⟨90000, none⟩ 150000 90000 true = none := by
   decide
 
-/-- Eigenes Einkommen und Zuschuss ergeben zusammen nie mehr als das Unerlässliche. -/
-theorem ueberlassen_und_zuschuss_hoechstens (e u z n : Nat) (h : ausDerMasseCent e u z true = some n) : zuUeberlassenCent e u + n ≤ u := by
-  simp [ausDerMasseCent, zuUeberlassenCent] at h ⊢; omega
+/-- Was der Schuldner behält und der Zuschuss ergeben zusammen nie mehr als das Unerlässliche, außer der unpfändbare Teil ist höher. -/
+theorem ueberlassen_und_zuschuss_hoechstens (erworben unpf u z b n : Nat) (hb : behaeltCent ⟨erworben, some unpf⟩ u = some b) (h : ausDerMasseCent ⟨erworben, some unpf⟩ u z true = some n) : b + n ≤ max u unpf := by
+  simp [ausDerMasseCent, behaeltCent] at h hb; omega
 
-/-- § 5 Abs 3: Wohnung in einem Haus, das zur Masse gehört. § 105 EO gilt sinngemäß (`EO.Wirkung102.ueberlassung105`). Gehört das Haus nicht zur Masse, ist Abs 3 nicht anwendbar (`none`). -/
+/-- § 5 Abs 3: Wohnung in einem Haus, das zur Masse gehört. § 105 EO gilt sinngemäß (`EO.Wirkung102.ueberlassung105`). Gehört das Haus nicht zur Masse, ist Abs 3 nicht anwendbar (`none`).
+    * @key p5/abs3 -/
 def wohnungImEigenenHaus (hausInMasse : Bool) (wohntDort : Wertung) (p : EO.Wirkung102.Person105) (unentbehrlich : Wertung) : Option ZPO.Prozessfaehigkeit.Ausgang :=
   if hausInMasse then some (EO.Wirkung102.ueberlassung105 wohntDort p unentbehrlich) else none
 
-/-- § 5 Abs 4: Muss das Gericht dem Schuldner das Mietrecht oder ein anderes Nutzungsrecht an der Wohnung zur freien Verfügung überlassen? `unentbehrlich`: für ihn und die Familienangehörigen im gemeinsamen Haushalt. Sind die Räume entbehrlich, bleibt das Recht nach Abs 4 in der Masse (`nein`: keine Pflicht nach Abs 4). -/
+/-- § 5 Abs 4: Muss das Gericht dem Schuldner das Mietrecht oder ein anderes Nutzungsrecht an der Wohnung zur freien Verfügung überlassen? `unentbehrlich`: für ihn und die Familienangehörigen im gemeinsamen Haushalt. Sind die Räume entbehrlich, bleibt das Recht nach Abs 4 in der Masse (`nein`: keine Pflicht nach Abs 4).
+    * @key p5/abs4 -/
 def mietrechtUeberlassen (betrifftWohnraeume : Bool) (unentbehrlich : Wertung) : Wertung := (ofBool betrifftWohnraeume).und unentbehrlich
 
 /-- Mietrechte: überlassen nur bei einer Wohnung und nur, soweit sie unentbehrlich ist. Im eigenen Haus gilt § 105 EO nur, wenn es zur Masse gehört. -/
