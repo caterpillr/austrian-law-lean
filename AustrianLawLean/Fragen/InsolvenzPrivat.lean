@@ -40,8 +40,8 @@ theorem frage_bank_dagegen :
 /-- **Frage:** Ich habe meinen Job verloren und kann die Raten meines Zahlungsplans nicht mehr zahlen. Leben jetzt alle Schulden wieder auf?
     **Antwort:** Nein, nicht sofort. Sind Sie nicht selbst schuld, können Sie einen neuen Zahlungsplan und das Abschöpfungsverfahren beantragen, am besten gleich, spätestens 14 Tage nach der ersten Mahnung eines Gläubigers (§ 198 Insolvenzordnung). Erst wenn der neue Plan nicht bestätigt und auch das Abschöpfungsverfahren abgelehnt wird, leben die Schulden wieder auf; ohne rechtzeitigen Antrag schon nach einer erfolglosen Mahnung. Sieht Ihr Plan für diesen Fall schon eine niedrigere Quote vor, gilt diese. Gehen Sie sofort zur Schuldenberatung. -/
 theorem frage_job_verloren :
-    let n := ZahlungsplanAenderung.neuerAntrag ⟨.ja, .nein, .nein⟩
-    n [⟨2028, 9, 4⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [⟨2028, 9, 4⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [] ⟨2028, 9, 1⟩ = .besteht ∧ ZahlungsplanAenderung.neuerAntrag ⟨.ja, .ja, .nein⟩ [] ⟨2028, 9, 1⟩ = .ausgeschlossen ∧ ZahlungsplanAenderung.neuerAntrag ⟨.ja, .nein, .ja⟩ [] ⟨2028, 9, 1⟩ = .ausgeschlossen ∧
+    let n := ZahlungsplanAenderung.neuerAntrag ⟨.ja, .nein, .nein⟩ .nein
+    n [⟨⟨2028, 9, 4⟩, true⟩] ⟨2028, 9, 18⟩ = .besteht ∧ n [⟨⟨2028, 9, 4⟩, true⟩] ⟨2028, 9, 19⟩ = .ausgeschlossen ∧ n [] ⟨2028, 9, 1⟩ = .besteht ∧ ZahlungsplanAenderung.neuerAntrag ⟨.ja, .ja, .nein⟩ .nein [] ⟨2028, 9, 1⟩ = .ausgeschlossen ∧ ZahlungsplanAenderung.neuerAntrag ⟨.ja, .nein, .ja⟩ .nein [] ⟨2028, 9, 1⟩ = .ausgeschlossen ∧
     ZahlungsplanAenderung.auflebt .ja (.beides .laeuft .laeuft) = .nein ∧ ZahlungsplanAenderung.auflebt .ja (.beides .gescheitert .laeuft) = .nein ∧ ZahlungsplanAenderung.auflebt .ja (.beides .gescheitert .gescheitert) = .ja ∧ ZahlungsplanAenderung.auflebt .ja .nichts = .ja := by
   decide +kernel
 
