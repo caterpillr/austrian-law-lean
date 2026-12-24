@@ -79,7 +79,7 @@ Abgefragt am 24. Dezember 2026 im RIS (VwGH, Rechtssätze mit „GGG §“ und P
 ## Befunde
 
 * **Haus und Grund zählen mit dem Dreifachen des Einheitswerts, außer man weist einen niedrigeren Verkehrswert nach** (`ggg15_liegenschaft`).
-* **Wer bei einer Klage auf eine Sache keinen Wert angibt, zahlt nach 5 000 Euro**, nicht nach dem Auffangwert von 1 500 oder 6 500 Euro (`ggg14_reihenfolge`).
+* **Wer bei einer Klage auf eine Sache keinen Wert angibt, zahlt nach 5 000 Euro**, nicht nach dem Auffangwert von 1 500 oder 6 500 Euro (`ggg14_reihenfolge`). So nach dem Wortlaut; der VwGH hat die Frage offengelassen (siehe Spannungen).
 
 **Annahmen:** Einheitswert, Verkehrswert, Bewertung, Geldbetrag, ob der Gegenstand ein Vergleich ist und die Einordnung in den Katalog des § 16 sind Eingaben. Beträge in Cent.
 
