@@ -1,5 +1,6 @@
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GRBG.Beschwerde
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Geschworene und Schöffen: Auslosung, Fristen, Dienstlisten, fünf Verhandlungstage und Ordnungsstrafe (§§ 5, 6, 10, 13, 14, 16 GSchG)
@@ -106,8 +107,8 @@ Tage vor“ heißt Zustellung spätestens am 14. Tag vor der Verhandlung. „ers
 fünf Verhandlungstage des § 14 Abs 3 Satz 1 sind die Tage, zu denen geladen wird; Fortsetzungstage einer begonnenen Verhandlung
 zählen nicht dazu (gestützt auf VwGH 2000/19/0154, „grundsätzlich“ fünf Tage, und die Fortsetzungspflicht des Satzes 2). Die
 erforderliche Personenzahl des § 13 Abs 5 wird als Bruch gerechnet (`lesarten_hauptdienstliste` vergleicht mit dem Aufrunden). (4) Die Einspruchsfrist des § 16 Abs 2 läuft ab der Zustellung des Beschlusses; ihre Berechnung folgt über
-§ 19 der StPO (Tag der Zustellung zählt nicht, § 84 Abs 1 Z 5 StPO für das Ende), mit dem Feiertagskalender aus
-`GRBG.Beschwerde.kalenderStPO` (nur 2026 und 2027). (5) Sollvorschriften (§ 13 Abs 5, § 14 Abs 2 „tunlichst“) ergeben `false` als
+§ 19 GSchG mit der StPO (Tag der Zustellung zählt nicht, § 84 Abs 1 Z 5 StPO für das Ende), mit den freien Tagen aus
+`Grundlagen.Fristende.werktagStPO` (Feiertage jedes Jahres). (5) Sollvorschriften (§ 13 Abs 5, § 14 Abs 2 „tunlichst“) ergeben `false` als
 „Soll nicht erfüllt“, nicht als Unwirksamkeit.
 
 ## Nicht modelliert
@@ -514,14 +515,14 @@ def beiUneinbringlichkeit : Uneinbringlich := .keineUmwandlung
 
 /-- § 16 Abs 2 mit § 19 und § 84 Abs 1 Z 5 StPO: Der Einspruch gegen den Beschluss ist „binnen vierzehn Tagen“ zu erheben. Lesart:
     ab der Zustellung des Beschlusses, der Tag der Zustellung zählt nicht; endet die Frist an einem Samstag, Sonntag, gesetzlichen
-    Feiertag oder Karfreitag, ist der nächste Werktag der letzte Tag. Kalender der StPO aus `GRBG.Beschwerde.kalenderStPO`
-    (Feiertage nur 2026 und 2027). -/
+    Feiertag oder Karfreitag, ist der nächste Werktag der letzte Tag. Werktag nach der StPO aus `Grundlagen.Fristende.werktagStPO`
+    (Feiertage jedes Jahres nach § 7 Abs 2 ARG). -/
 def einspruchsfristEnde (zustellung : Tag) : Tag :=
-  verschiebe GRBG.Beschwerde.kalenderStPO maxVerschiebung (zustellung + 14)
+  AustrianLawLean.Grundlagen.Fristende.werktagStPO (zustellung + 14)
 
-/-- **Satz (nie kürzer als 14 Tage; ausgewiesen: folgt aus `AVG.Fristen.verschiebe_nie_frueher`):** Die Einspruchsfrist endet nie vor dem 14. Tag nach der Zustellung. -/
+/-- **Satz (nie kürzer als 14 Tage; ausgewiesen: folgt aus `Grundlagen.Fristende.werktagStPO_nie_frueher`):** Die Einspruchsfrist endet nie vor dem 14. Tag nach der Zustellung. -/
 theorem einspruchsfrist_mindestens (zustellung : Tag) : zustellung + 14 ≤ einspruchsfristEnde zustellung :=
-  AVG.Fristen.verschiebe_nie_frueher _ _ _
+  AustrianLawLean.Grundlagen.Fristende.werktagStPO_nie_frueher _
 
 /-- **Beispiele (§ 16 Abs 2):** Zustellung am Donnerstag, 10. Dezember 2026: Ende am Donnerstag, 24. Dezember (der 24. Dezember
     ist nach der StPO kein freier Tag). Zustellung am Samstag, 12. Dezember 2026: Der 26. Dezember ist Samstag und Feiertag, der
@@ -530,5 +531,8 @@ theorem einspruchsfrist_beispiele :
     einspruchsfristEnde (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
     einspruchsfristEnde (tagNr 2026 12 12) = tagNr 2026 12 28 := by
   decide
+
+/-- Auch nach 2027 zählen die Feiertage: Zustellung am 17. April 2028, der 14. Tag ist der 1. Mai (Feiertag); Ende am 2. Mai. -/
+example : einspruchsfristEnde (tagNr 2028 4 17) = tagNr 2028 5 2 := by decide
 
 end AustrianLawLean.GSchG.Listen

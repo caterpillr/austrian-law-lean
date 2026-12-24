@@ -5,6 +5,7 @@ import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.ABGB.Obsorge
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Ausstellung von Reisepässen und Personalausweisen (§§ 4, 7, 8, 11, 12, 16, 17, 19 PassG)
@@ -114,7 +115,8 @@ nur die Frist.
 **Annahmen:** (1) Alter in vollendeten Lebensjahren nach der zivilrechtlichen Regel (Stichtag:
 Antragstag), mündig ab 14, volljährig ab 18 (ABGB § 21 Abs 2). (2) Die Obsorge wird nur als beide, nur
 Mutter oder nur Vater erfasst (`ABGB/Obsorge.lean`), nicht als Teilobsorge für Pflege und
-Erziehung. (3) Die Fristen des § 17 laufen ohne Verschiebung auf einen Werktag (§ 33 Abs 2 AVG).
+Erziehung. (3) Die Entscheidungsfrist des § 17 endet
+an einem freien Tag erst am nächsten Werktag (§ 33 Abs 2 AVG, `fristEnde`).
 
 ## Nicht modelliert
 
@@ -128,7 +130,7 @@ Erziehung. (3) Die Fristen des § 17 laufen ohne Verschiebung auf einen Werktag 
 * Stichtag für § 8 Abs 5 („bis zur Vollendung des 12. Lebensjahres“): das Gesetz sagt nicht, ob
   Antrag oder Ausstellung zählt; das Modell nimmt das Alter am Antragstag. Ohne Rechtsprechung
   (nicht gefunden, nicht gesondert abgefragt).
-* Werktagsverschiebung der Frist, Fristhemmung, Wirkung der Säumnisbeschwerde, die Entscheidungspflicht
+* Fristhemmung, Wirkung der Säumnisbeschwerde, die Entscheidungspflicht
   für Personalausweise (§ 17 nennt nur Reisepässe; § 19 Abs 2 erklärt aber die Bestimmungen über
   die Ausstellung für anwendbar, ob auch § 17, ist nicht entschieden).
 * § 19 Abs 4 (Geltungsbereich der Personalausweise: Staaten, die den Personalausweis anerkennen),
@@ -143,7 +145,7 @@ namespace AustrianLawLean.PassG.Ausstellung
 
 open PassG.Versagung ABGB.Obsorge ABGB.Geschaeftsfaehigkeit
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AVG.Fristen (Datum Datum.toTag plusMonate Tag tagNr fristEndeMonate kalender2026)
+open AVG.Fristen (Datum Datum.toTag plusMonate Tag tagNr)
 
 /-! ## Staatsbürgerschaft (§ 4) -/
 
@@ -491,9 +493,9 @@ theorem oertliche_zustaendigkeit_beispiele :
 /-! ## Entscheidungsfrist (§ 17 Abs 1) -/
 
 /-- § 17 Abs 1: Entscheidungsfrist drei Monate. Ende nach § 32 Abs 2 AVG, bei freiem Endtag (Samstag,
-    Sonntag, Feiertag) nach § 33 Abs 2 AVG am nächsten Werktag (Kalender 2026/27; die Verschiebung auf die
+    Sonntag, Feiertag, Karfreitag, seit 1. 3. 2013 auch 24. Dezember) nach § 33 Abs 2 AVG am nächsten Werktag (Feiertage jedes Jahres, `Grundlagen.Fristende.werktagAvg`; die Verschiebung auf die
     Entscheidungsfrist ist Analogie zu VwGH Fr 2025/20/0024, siehe `VwGVG.Beschwerde`). -/
-def fristEnde (antrag : Datum) : Tag := fristEndeMonate kalender2026 antrag 3
+def fristEnde (antrag : Datum) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagAvg (plusMonate antrag 3).toTag
 
 /-- Säumig ist die Behörde, wenn der Stichtag nach dem Fristende liegt; dann gilt § 8 VwGVG
     (Säumnisbeschwerde). -/
@@ -508,6 +510,12 @@ theorem saeumig_erst_nach_fristende :
     saeumig ⟨2026, 11, 30⟩ (tagNr 2027 3 1) = false ∧
     saeumig ⟨2026, 11, 30⟩ (tagNr 2027 3 2) = true := by
   decide
+
+/-- Auch nach 2027 zählen die Feiertage: Beantragt am 1. Februar 2028, wäre der rechnerische Endtag der 1. Mai 2028 (Feiertag). -/
+example : fristEnde ⟨2028, 2, 1⟩ = tagNr 2028 5 2 ∧ fristEnde ⟨2029, 9, 24⟩ = tagNr 2029 12 27 := by decide
+
+/-- Vor März 2013 war der 24. Dezember nicht frei: Antrag am 24. September 2012, Fristende am Montag, 24. Dezember 2012. -/
+example : fristEnde ⟨2012, 9, 24⟩ = tagNr 2012 12 24 := by decide
 
 /-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
 
