@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -6,9 +7,16 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Kärnten, Gesamtfassung am 24. Dezember 2026 (Abruf), Gesetzesnummer 10000216 (K-SSchG),
 Stammfassung LGBl Nr 53/1997 (WV), zuletzt geändert durch LGBl Nr 51/2024 (Art XXI: § 21 „Umsetzung von Unionsrecht“).
-Dokumentnummern der Paragraphen: § 3a `LKT40016789`, § 21 `LKT40019673`; für §§ 1, 3, 4 ist die Dokumentnummer
-nicht festgestellt (Gesamtfassung gelesen).
-Das Inkrafttreten der Novellen LGBl Nr 69/2022 und 51/2024 für dieses Modell ist nicht gefunden (Lücke, siehe „Nicht modelliert“).
+Dokumentnummern (Reader, 24. 12. 2026): § 3 `LKT40016788`, § 3a `LKT40016789`, § 4 `LKT40016790` (jeweils gültig ab 9. August 2022,
+LGBl Nr 69/2022), § 21 `LKT40019673`; für § 1 ist die Dokumentnummer nicht festgestellt (nur die Gesamtfassung gelesen).
+
+## Geltungsbeginn
+
+Modelliert ist die Fassung von §§ 3 und 4 ab 9. August 2022 (LGBl Nr 69/2022, Art IV: „Dieses Gesetz tritt mit dem der Kundmachung
+folgenden Tag in Kraft.“, Kundmachung 8. 8. 2022). Die Novelle LGBl Nr 51/2024 fügt nur § 21 an (Art XXI); ihr Inkrafttretenssatz steht
+im PDF der Kundmachung nicht, das RIS-Feld „Inkrafttretensdatum“ des § 21 nennt 5. 7. 2024 (ein RIS-Feld, kein Gesetzestext).
+Frühere Fassungen (§ 3 bis 8. 8. 2022 `LKT40009554`, § 4 bis 8. 8. 2022 `LKT12004183`) sind nicht modelliert; `erteilungGeltend` gibt
+für einen Stichtag davor `offen` aus.
 
 * **§ 1 Abs 1 und 2 K-SSchG:** Der selbständige erwerbsmäßige Unterricht im Schilaufen (Betrieb einer Schischule) bedarf der Bewilligung der Landesregierung. „Die Bewilligung ist zu erteilen, wenn ein Bewerber die persönlichen Voraussetzungen (§ 3) und die sachlichen Anforderungen (§ 4) erfüllt.“
 * **§ 3 Abs 1 Z 1 bis 9 K-SSchG:** Die persönlichen Voraussetzungen sind: die österreichische Staatsbürgerschaft oder die eines Mitgliedstaates der Europäischen Union; die Volljährigkeit und Entscheidungsfähigkeit; die Verläßlichkeit; ein Alter von mindestens 24 Jahren; die körperliche und gesundheitliche Eignung; die Diplomschilehrerprüfung; die Schiführerprüfung; die Verwendung als Diplomschilehrer an einer inländischen Schischule durch mindestens zwei Saisonen nach der Diplomschilehrerprüfung; der Nachweis von unternehmerischem Wissen und Können nach Maßgabe einer Verordnung (Z 8a); die zur Erteilung des Unterrichts unumgänglich notwendigen Kenntnisse der deutschen Sprache.
@@ -111,6 +119,13 @@ def sachlich (b : Bewerber) : Wertung :=
 def erteilung (b : Bewerber) : Wertung :=
   und (persoenlich b) (sachlich b)
 
+/-- Geltungsbeginn der Fassung von §§ 3 und 4 (LGBl Nr 69/2022, Art IV): 9. August 2022. -/
+def fassungSeit : Datum := ⟨2022, 8, 9⟩
+
+/-- Erteilung zum Stichtag: vor dem Geltungsbeginn der heutigen Fassung ist das Ergebnis `offen`, nicht die heutige Regel. -/
+def erteilungGeltend (b : Bewerber) : Wertung :=
+  if Datum.lt b.stichtag fassungSeit then offen else erteilung b
+
 /-- Beispiel: ein Bewerber, der alle Anforderungen erfüllt, geboren am 24. Dezember 2000. -/
 def beispielBewerber : Bewerber :=
   { staatsbuergerschaftEU := true, volljaehrig := true,
@@ -145,5 +160,11 @@ example : erteilung beispielVerurteilt = nein := by decide
 
 /-- Eine offene Persönlichkeit lässt die Erteilung offen. -/
 example : erteilung beispielOffen = offen := by decide
+
+/-- Geltungsbeginn (LGBl Nr 69/2022): am 8. August 2022 `offen`, am 9. August 2022 die heutige Regel. -/
+theorem geltung_grenze :
+    erteilungGeltend { beispielBewerber with geburt := ⟨1990, 1, 1⟩, stichtag := ⟨2022, 8, 8⟩ } = offen ∧
+    erteilungGeltend { beispielBewerber with geburt := ⟨1990, 1, 1⟩, stichtag := ⟨2022, 8, 9⟩ } = ja := by
+  decide
 
 end AustrianLawLean.KtnSSchG.Schischulbewilligung
