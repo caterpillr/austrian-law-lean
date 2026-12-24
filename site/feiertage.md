@@ -28,8 +28,9 @@ Betriebsvereinbarungen und Verordnungen können mehr vorsehen.
 | Weihnachten | festes Datum | 25. Dezember |
 | Stephanstag | festes Datum | 26. Dezember |
 
-Wann Ostern ist, erklären die Gesetze nicht ([Rechnung im Modell](AustrianLawLean/ARG/Feiertage.lean)). Am Sonntag gibt es keinen
-Ersatztag ([§ 7 Abs 7 Arbeitsruhegesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html)). Den 26. Oktober benennt auch das Nationalfeiertagsgesetz 1967.
+Wann Ostern ist, erklären die Gesetze nicht ([Rechnung im Modell](AustrianLawLean/ARG/Feiertage.lean)). Fällt ein Feiertag auf einen
+Sonntag, gibt es keinen Ersatztag ([§ 7 Abs 7 Arbeitsruhegesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html)). Den 26. Oktober
+erklärt seit 1967 ein eigenes Gesetz zum [Nationalfeiertag](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006733/NOR12006733.html).
 
 ## Die umstrittenen Tage
 
@@ -66,8 +67,8 @@ Verordnung des Landeshauptmanns ([§ 5](https://www.ris.bka.gv.at/Dokumente/Bund
   15. August, 26. Oktober, 1. November, 8. Dezember, 25. und 26. Dezember ([§ 7 Abs 2](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213419/NOR40213419.html)). Es gibt mindestens
   24 Stunden Ruhe und das Entgelt läuft weiter; wer trotzdem arbeitet, bekommt zusätzlich das Entgelt für die Arbeit, außer bei Zeitausgleich
   ([§ 9](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243257/NOR40243257.html)). ([Modell](AustrianLawLean/ARG/Feiertage.lean))
-- **Feiertagsruhegesetz 1957:** dieselben dreizehn Tage ([§ 1](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213432/NOR40213432.html)). Damit gilt der persönliche Feiertag auch für öffentlich
-  Bedienstete nach Bundesrecht, etwa Landeslehrpersonen. ([Modell](AustrianLawLean/FeiertagsruheG/Feiertage.lean))
+- **Feiertagsruhegesetz 1957:** dieselben dreizehn Tage ([§ 1](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213432/NOR40213432.html)). Es gilt auch für öffentlich Bedienstete nach
+  Bundesrecht, etwa Landeslehrpersonen; auch sie haben den persönlichen Feiertag. ([Modell](AustrianLawLean/FeiertagsruheG/Feiertage.lean))
 - **Persönlicher Feiertag:** Einmal im Urlaubsjahr legen Sie einen Urlaubstag selbst fest, spätestens drei Monate vorher
   schriftlich (seit 2019). Zu spät heißt: Es gelten die allgemeinen Urlaubsregeln. Arbeiten Sie auf Ersuchen doch, behalten Sie den Urlaubstag und bekommen das doppelte Entgelt
   ([§ 7a Arbeitsruhegesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40213425/NOR40213425.html)). ([Modell](AustrianLawLean/FeiertagsruheG/Feiertage.lean))

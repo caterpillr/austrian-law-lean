@@ -33,7 +33,7 @@ theorem frage_landespatron :
 
 /-- **Frage:** Ihre Frist läuft rechnerisch am Donnerstag, 24. Dezember 2026, ab. Haben Sie länger Zeit?
     **Antwort:** Das hängt von der Frist ab. Bei einer Behörde (Verwaltungsverfahrensgesetz) reicht Montag, der 28. Dezember. Eine vom
-    Gericht gesetzte Frist im Zivilprozess endet am 24. Dezember. Eine Berufungsfrist im Zivilprozess ruht dagegen von 24. Dezember bis
+    Gericht gesetzte Frist im Zivilprozess endet am 24. Dezember. Eine Berufungsfrist im Zivilprozess ruht dagegen vom 24. Dezember bis
     6. Jänner: Bei Zustellung des Urteils am 26. November endet sie erst am Donnerstag, 7. Jänner 2027 (außer in den Ausnahmen, etwa bei
     Versäumungsurteilen oder einstweiligen Verfügungen). -/
 theorem frage_frist_heiligabend :
