@@ -1,11 +1,13 @@
 import AustrianLawLean.VbVG.Verantwortlichkeit
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt
+import AustrianLawLean.VbVG.Rechtsnachfolge
+import AustrianLawLean.VbVG.Hauptverfahren
 
 /-!
 # Fragen: Verbandsverantwortlichkeit
 
-Beispielfragen an die Module von AP 40. Die Antworten gelten im Modell (siehe Dateikopf der Module).
+Beispielfragen an die Module zum Verbandsverantwortlichkeitsgesetz. Die Antworten gelten im Modell (siehe Dateikopf der Module).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -86,6 +88,46 @@ theorem frage_diversion :
                unverzueglichNachgewiesen := true, massnahme := .geldbetrag 40 } = .ruecktrittGeboten ∧
     ergebnis { drohung := .freiheitsstrafeMonate 0 6, massnahme := .geldbetrag 40 }
       = .wiedergutmachungFehlt := by
+  decide
+
+/-! ## Nach dem Urteil -/
+
+open VbVG.Rechtsnachfolge in
+/-- **Frage:** Unsere GmbH wurde zu einer Verbandsgeldbuße verurteilt. Kann sie sich das Geld von mir als Mitarbeiterin oder Mitarbeiter
+    zurückholen?
+    **Antwort:** Nein. Für Strafen und andere Folgen, die die Firma nach diesem Gesetz treffen, ist ein Rückgriff auf Entscheidungsträger und
+    Mitarbeiter ausgeschlossen (§ 11 VbVG), auch wenn ein Vertrag das anders vorsieht (OGH 1Ob200/23b). Angenommen: Es geht um die Geldbuße
+    selbst oder eine andere Folge nach dem Gesetz. Für andere Schäden sagt § 11 nichts; ob dafür jemand haftet, entscheidet sich nach dem
+    allgemeinen Recht. Praktisch: Eine solche Forderung mit Hinweis auf § 11 zurückweisen und sich beraten lassen. -/
+theorem frage_rueckgriff :
+    vbvgRueckgriff .mitarbeiter true = .ausgeschlossen ∧ vbvgRueckgriff .entscheidungstraeger true = .ausgeschlossen ∧
+    vbvgRueckgriff .mitarbeiter false = .nichtNachParagraph11 := by
+  decide
+
+open VbVG.Hauptverfahren in
+/-- **Frage:** Der Geschäftsführer wurde freigesprochen. Ist die Firma damit aus dem Schneider?
+    **Antwort:** Nicht automatisch. Bei einem Freispruch muss die Anklage binnen drei Tagen erklären, ob gegen die Firma ein eigenes Verfahren
+    geführt werden soll (§ 22 Abs 3 VbVG). Tut sie das rechtzeitig, kann das Gericht noch über die Firma entscheiden; tut sie es nicht, darf sie
+    die Firma dafür nicht mehr verfolgen. Angenommen: Firma und Geschäftsführer standen gemeinsam vor Gericht; der Freispruch war am Donnerstag,
+    3. Dezember 2026, die Frist endet daher am Montag, 7. Dezember. Wurde er wegen einer anderen Tat schuldig gesprochen, geht das Verfahren
+    gegen die Firma für diese Tat weiter. Praktisch: Den dritten Tag abwarten und prüfen, ob eine Erklärung einlangt. -/
+theorem frage_freispruch_firma :
+    let tag := AVG.Fristen.tagNr 2026 12 3
+    vbvgNachUrteil false true = [.erklaerungAnklaeger] ∧
+    vbvgSelbststaendigNachFreispruch Grundlagen.Fristende.kalender2026 tag (tag + 4) true = true ∧
+    vbvgSelbststaendigNachFreispruch Grundlagen.Fristende.kalender2026 tag (tag + 5) true = false ∧
+    vbvgNachUrteil true true = [.verbandsteil, .erklaerungAnklaeger] := by
+  decide
+
+open VbVG.Rechtsnachfolge Grundlagen.Wertung in
+/-- **Frage:** Unser Betrieb geht auf eine neue GmbH über. Trifft die neue Gesellschaft eine Geldbuße, die gegen die alte verhängt wurde?
+    **Antwort:** Das hängt davon ab, wie der Betrieb übergeht. Bei einer Gesamtrechtsnachfolge (etwa Verschmelzung) ja. Bei einer
+    Übertragung einzelner Sachen und Rechte nur dann, wenn im Wesentlichen dieselben Eigentümer dahinterstehen und der Betrieb im
+    Wesentlichen weitergeführt wird (§ 10 VbVG). Angenommen: Die neue Gesellschaft ist ein Verband im Sinn des Gesetzes. Ob die Voraussetzungen
+    vorliegen, entscheidet das Gericht. -/
+theorem frage_neue_gesellschaft :
+    vbvgTrifftNachfolger .gesamt = .ja ∧ vbvgTrifftNachfolger (.einzel .ja .ja) = .ja ∧
+    vbvgTrifftNachfolger (.einzel .nein .ja) = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Verband

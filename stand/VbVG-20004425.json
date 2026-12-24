@@ -115,6 +115,336 @@
         "AustrianLawLean/VbVG/Ruecktritt.lean",
         "AustrianLawLean/Faelle/Geruest.lean"
       ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40254277",
+      "hash": "sha256:16e9931098a602857f7f2ab3f3cbca558b023d520df7e0308bfb56a06c77b3f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40071360",
+      "hash": "sha256:9c658f01a9500a9dfff2adeed4965c378ff49ed5e983ac9f3d405d8ab37b06ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40071361",
+      "hash": "sha256:c36ac478c4710300975cf657c526c6762456d21fa2ed5dfa287069c4ce196590",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40270752",
+      "hash": "sha256:a75fb9e6b42ec37e8661685f67379588363e047052b90e5023e697d48b3074eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "Art.",
+      "nummer": "24",
+      "dokumentnummer": "NOR40095500",
+      "hash": "sha256:baaa2d7cb67368e1827b2a0004224b526db9e7218303ed136c24a5b4bdd0e445",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40071339",
+      "hash": "sha256:5576aa3e712bbc07a8b441640292e07bc3ad54952db94519e13fa887a83fe2fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Weisungen.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40071340",
+      "hash": "sha256:55c15f3944b69a963a6ad2e47b93fd07a05a0f01fdd899a533aada4c541e2a3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Widerruf.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40071341",
+      "hash": "sha256:02f5404b91454eccc15d302ea32d5e06ac36940e767db6ca8c398a1403c2958f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Rechtsnachfolge.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40071342",
+      "hash": "sha256:1569f12587c0da33fa09f552b2f23e3f8c82017e1cc18b3ce2f3bb91384ad08f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Rechtsnachfolge.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40071343",
+      "hash": "sha256:95fb16daa2d10983825a0f3b64dfe6e941806b69b23c7923bebc5dfa3c83fb6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/AllgemeineStrafgesetze.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40095471",
+      "hash": "sha256:4c733d04f9174495be5b7030ec87a0ab421bf6dcd22fbef09106f1706d9aee85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40095472",
+      "hash": "sha256:d3e762a02c602dc8ad19a1434af0a2f5e84fb4f643ce75fffab6f34a04339ebc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR40071345"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40095476",
+      "hash": "sha256:59f564509968d69443246b901b013fbf6dfe07a618be244e023cf2285dc2068d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40095479",
+      "hash": "sha256:aa3be469b41bca3984e5cf0b7cd66222009f808ac34b1acd60cae2ea42dd5045",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40095480",
+      "hash": "sha256:8a6048c0a0a4256199c207aa513219ef469539223eb34d1a5b08fd0d9ca16938",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verfahren.lean"
+      ],
+      "historisch": [
+        "NOR40071348"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40071349",
+      "hash": "sha256:bb24c2d869cc77bf7b21b56ac9932f4d419dbde35260a32bafd3f06c0f30a936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Verfolgungsermessen.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40095484",
+      "hash": "sha256:0cf48c035ccd1a5f3e59d9a181f036c6af707280c66765f3e57f51fa27c97358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Sicherung.lean"
+      ],
+      "historisch": [
+        "NOR40071351"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40095485",
+      "hash": "sha256:c47a5043a9f7592e0691ad104d24d54d821d67690d9770f21b80ffbc7848bc34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Hauptverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40095486",
+      "hash": "sha256:a83f7efcbcb9d42ed7f1a4fca79bfaa8b0fc260871438811550893f9a5aad3fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Hauptverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40095489",
+      "hash": "sha256:8e9a0da7294c6999b004602bf67ae5ef26456b366764754c5cbdd715a53abece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Hauptverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40071354"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40071355",
+      "hash": "sha256:e0897111233ea45060db70f4d77697630c201815038181b62b9fd9f4d1a4211d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Hauptverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40095492",
+      "hash": "sha256:1a19c2e455e1cac61ac803eaa9e8142238c2423978e281e37f52963eb5b462f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Hauptverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40071356"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40095495",
+      "hash": "sha256:2e01a20bd6af042bb60d4434131cdf6b82ccdefb3343f273945e0566dda44318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Hauptverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "VbVG",
+      "gesetzesnummer": "20004425",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40180948",
+      "hash": "sha256:fbaf0093bbca8012794775e0f1db063463041cdfbcb88185e4036fab6b277478",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbVG/Vollstreckung.lean"
+      ],
+      "historisch": [
+        "NOR40071358"
+      ]
     }
   ],
   "judikatur": [
