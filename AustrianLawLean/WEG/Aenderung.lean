@@ -121,7 +121,8 @@ die Photovoltaik am Balkon und die steckerfertige Anlage (§ 16 Abs 2 und 5 in d
   Langsamladen anbringen will, schickt jedem anderen Wohnungseigentümer eine Verständigung mit klarer
   Beschreibung und dem Hinweis auf die Rechtsfolge. Widerspricht jemand nicht binnen zwei Monaten nach
   Zugang, gilt seine Zustimmung als erteilt. Fehlt der Hinweis oder die Übersendung, beginnt die Frist
-  nicht (`verstaendigung_mangel`).
+  nicht (`verstaendigung_mangel`). Endet die Frist an einem Samstag, Sonntag oder Feiertag, läuft sie bis zum nächsten Werktag
+  (§ 903 ABGB, Art 5 EuFrÜb, **Anwendung**; `widerspruchsfrist_ueber_freie_tage`); hängt das am Karfreitag, ist es offen.
 * **Der Widerspruch muss rechtzeitig und in Form kommen (`widerspruch_zu_spaet`):** Ein Widerspruch nach
   zwei Monaten oder ein mündlicher Widerspruch hindert die Fiktion nicht.
 * **Auch ohne Widerspruch nicht jede Beeinträchtigung (`fiktion_wirkt_nicht_gegen_wesentliche`):** Eine
@@ -162,8 +163,8 @@ ersetzbar“ gelesen würde. Ebenso rechnet `zustimmungGiltW` die Zustimmung ein
 Zweimonatsfrist ergibt `verstaendigungOffen` bereits `nein`, weil die Fiktion dann bei keiner Entscheidung von `beschreibungKlar`
 greift; erst nach Fristablauf `offen`). `zustimmung` hat die Offen-Ausgänge `Zustimmung.erforderlichkeitOffen` (bei offenem
 `beeintraechtigungMoeglich`) und `erforderlichErsetzungOffen` (bei `beeintraechtigungMoeglich = ja` und offenem `keineSchaedigung`,
-`wesentlichUndDauernd` oder `zumutbar`); `fiktion` hat `verstaendigungOffen` (bei offenem `beschreibungKlar`); `ausgang` hat
-`Ausgang.erforderlichkeitOffen`, `fiktionOffen` (nach Ablauf der Frist) und `ersetzungOffen`. Steht schon bei offenen Wertungen ein
+`wesentlichUndDauernd` oder `zumutbar`); `fiktion` hat `verstaendigungOffen` (bei offenem `beschreibungKlar`) und `widerspruchsfristOffen` (Karfreitag); `ausgang` hat
+`Ausgang.erforderlichkeitOffen`, `fiktionOffen` (nach Ablauf der Frist oder am Karfreitag-Ende) und `ersetzungOffen`. Steht schon bei offenen Wertungen ein
 bestimmtes Ergebnis fest, bleibt es bei jeder Verfeinerung der offenen Wertungen gleich (`ersetzbarW_bestimmt_bleibt`,
 `ersetzbarW_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`).
 Auch das wichtige Interesse (`wichtigesInteresse`, Abs 2 Z 2) ist seit AP 209c eine `Wertung` mit Voreinstellung `offen`
@@ -203,20 +204,23 @@ bleibt `formgerecht` `Bool := true` (konservativ gegen `zustimmungFingiert`).
   nach Abs 2 Satz 3 vor dem Bau eingeholt oder ersetzt sein muss.
 * Die Vorrangregel der gemeinsamen Ladeanlage (Abs 8) im Einzelnen (Inbetriebnahme, „besser genützt“ als
   Parameter), die Kostenverteilung der gemeinsamen Anlage (§ 32), die Förderungen.
-* Die Rechnung von Fristen mit Feiertagen und die Frage, ob die Übermittlung des Widerspruchs oder
-  der Zugang beim Änderer entscheidet (das Modell nimmt den Tag der Übermittlung; der Wortlaut sagt nur,
-  der Widerspruch müsse in bestimmter Form „übermittelt“ werden).
+* Ob die Übermittlung des Widerspruchs oder der Zugang beim Änderer entscheidet (das Modell nimmt den Tag der Übermittlung; der
+  Wortlaut sagt nur, der Widerspruch müsse in bestimmter Form „übermittelt“ werden).
+* Die Hemmung von Fristen im Frühjahr 2020; ein Zugang vor dem Jahr 2000 gibt `offen`.
 * Die Zugangsregeln der Verständigung (§ 24 Abs 5: Anschrift, Zustellanschrift; `uebersandt` ist ein
   Parameter) und die steckerfertigen Anlagen im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 WEG 2002, OGH RS0083236 | `anschluss_vorhanden_kein_jedenfalls`, `wallbox_anschluss_moeglich`, `vorbehalt_grenzen`, `wallbox_fiktion`, `widerspruch_zu_spaet`, `schnellladen_keine_fiktion`, `widerspruch_verhindert_fiktion`, `fiktion_nie_vor_fristablauf`, `einzelladestation_fuenf_jahre`, `ersetzbarW_bestimmt_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`, `ersetzbarW_exakt`
+-- Modultabelle: § 16 WEG 2002, OGH RS0083236 | `anschluss_vorhanden_kein_jedenfalls`, `wallbox_anschluss_moeglich`, `vorbehalt_grenzen`, `wallbox_fiktion`, `widerspruch_zu_spaet`, `schnellladen_keine_fiktion`, `widerspruch_verhindert_fiktion`, `fiktion_nie_vor_fristablauf`, `einzelladestation_fuenf_jahre`, `ersetzbarW_bestimmt_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`, `ersetzbarW_exakt`, `widerspruchsfrist_ueber_freie_tage`, `wallbox_ausgang_karfreitag`
 
 namespace AustrianLawLean.WEG.Aenderung
 
 open Frist
+open Grundlagen (Datum)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Fristkalender Ende argKalender)
 
 /-! ## Arten der Änderung -/
 
@@ -1147,33 +1151,52 @@ inductive Fiktion where
   | widersprochen
   /-- Die Frist von zwei Monaten läuft noch. -/
   | fristLaeuft
+  /-- Ob der Widerspruch rechtzeitig kam oder die Frist schon abgelaufen ist, ist offen: Das Ende hängt am Karfreitag (oder der
+      Zugang liegt vor dem Jahr 2000). -/
+  | widerspruchsfristOffen
   /-- Die Zustimmung gilt als erteilt. -/
   | zustimmungFingiert
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 5 Satz 1 bis 3: `heute` ist der Tag der Beurteilung (nicht vor dem Zugang; für `heute` vor
-    `v.zugang` meldet das Modell ebenfalls `.fristLaeuft`). Ein verspäteter oder formloser Widerspruch
-    zählt nicht. Sichere Mängel (`!uebersandt`, `!rechtsfolgenGenannt`, `beschreibungKlar = nein`) greifen
-    vor dem Offen-Ausgang `verstaendigungOffen`. -/
-def fiktion (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag) : Fiktion :=
+/-- Liegt der Tag `tag` in der Frist von zwei Monaten ab dem Zugang (§ 16 Abs 5)? Der Widerspruch ist eine Erklärung im Sinn des
+    § 903 Satz 3 ABGB: Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag
+    (`WEG.Frist.monatsfristEnde`, Art 5 EuFrÜb). Das ist eine **Anwendung**: OGH 1 Ob 55/13i (zur Verjährung nach § 1489 ABGB) sagt
+    es für materiellrechtliche Fristen des Privatrechts; eine Entscheidung zu § 16 Abs 5 WEG wurde nicht gesucht. `offen`, wenn es am
+    Karfreitag hängt, und für einen Zugang vor dem Jahr 2000 (Beginn der Tageszählung). -/
+def inWiderspruchsfrist (k : Fristkalender) (zugang tag : Tag) : Wertung :=
+  if zugang.jahr < 2000 then .offen else (monatsfristEnde k zugang 2).rechtzeitig (Datum.toTag tag)
+
+/-- Ist der Widerspruch formgerecht, nicht vor dem Zugang und in der Frist übermittelt? -/
+def widerspruchRechtzeitig (k : Fristkalender) (zugang : Tag) (w : Widerspruch) : Wertung :=
+  if !w.formgerecht || !zugang.hoechstens w.tag then .nein else inWiderspruchsfrist k zugang w.tag
+
+/-- § 16 Abs 5 Satz 1 bis 3: `heute` ist der Tag der Beurteilung (für `heute` vor `v.zugang` meldet das Modell
+    `.fristLaeuft`). Ein verspäteter oder formloser Widerspruch zählt nicht. Sichere Mängel (`!uebersandt`,
+    `!rechtsfolgenGenannt`, `beschreibungKlar = nein`) greifen vor dem Offen-Ausgang `verstaendigungOffen`. -/
+def fiktion (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag)
+    (k : Fristkalender := argKalender) : Fiktion :=
   if !fiktionsfaehig art then .nichtAnwendbar
   else if !(v.uebersandt && v.rechtsfolgenGenannt) || v.beschreibungKlar = .nein then .verstaendigungMangelhaft
   else if v.beschreibungKlar = .offen then .verstaendigungOffen
   else
-    let wirksam := match w with
-      | some w => w.formgerecht && innerhalb v.zugang w.tag 2
-      | none => false
-    if wirksam then .widersprochen
-    else if heute.hoechstens (v.zugang.plusMonateRoh 2) then .fristLaeuft
-    else .zustimmungFingiert
+    match (match w with
+      | some w => widerspruchRechtzeitig k v.zugang w
+      | none => .nein) with
+    | .ja => .widersprochen
+    | .offen => .widerspruchsfristOffen
+    | .nein =>
+      match inWiderspruchsfrist k v.zugang heute with
+      | .ja => .fristLaeuft
+      | .offen => .widerspruchsfristOffen
+      | .nein => .zustimmungFingiert
 
 /-- **Satz (bestimmt bleibt bestimmt, `fiktion`):** Steht bei offener Wertung `beschreibungKlar` schon ein
     bestimmtes Ergebnis fest (nicht `verstaendigungOffen`, also `nichtAnwendbar` oder
     `verstaendigungMangelhaft`), so bleibt es bei jeder Entscheidung der Wertung dabei. -/
 theorem fiktion_bestimmt_bleibt (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag)
-    (b : Grundlagen.Wertung.Wertung) (h : v.beschreibungKlar = .offen)
-    (hb : fiktion art v w heute ≠ .verstaendigungOffen) :
-    fiktion art { v with beschreibungKlar := b } w heute = fiktion art v w heute := by
+    (k : Fristkalender) (b : Grundlagen.Wertung.Wertung) (h : v.beschreibungKlar = .offen)
+    (hb : fiktion art v w heute k ≠ .verstaendigungOffen) :
+    fiktion art { v with beschreibungKlar := b } w heute k = fiktion art v w heute k := by
   unfold fiktion at hb ⊢
   by_cases hf : fiktionsfaehig art = true
   · by_cases hu : (v.uebersandt && v.rechtsfolgenGenannt) = true
@@ -1196,7 +1219,27 @@ theorem wallbox_fiktion :
     fiktion (.ladestation true) zugangJaenner (some { tag := ⟨2027, 3, 9⟩ }) ⟨2027, 3, 11⟩
       = .widersprochen ∧
     fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩ } none ⟨2027, 3, 11⟩
-      = .verstaendigungOffen := by decide
+      = .verstaendigungOffen := by decide +kernel
+
+/-- **Ende an einem freien Tag:** Zugang am 14. Jänner 2027, das rechnerische Ende 14. März ist ein Sonntag. Ein Widerspruch am
+    Montag, 15. März ist rechtzeitig, am 16. März nicht; ohne Widerspruch läuft die Frist am 15. März noch. Zugang am 26. Jänner:
+    Das Ende ist der Karfreitag, 26. März; für den Dienstag nach Ostern, 30. März, ist es offen, am 31. März abgelaufen. -/
+theorem widerspruchsfrist_ueber_freie_tage :
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 14⟩, beschreibungKlar := .ja } (some { tag := ⟨2027, 3, 15⟩ }) ⟨2027, 4, 1⟩
+      = .widersprochen ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 14⟩, beschreibungKlar := .ja } (some { tag := ⟨2027, 3, 16⟩ }) ⟨2027, 4, 1⟩
+      = .zustimmungFingiert ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 14⟩, beschreibungKlar := .ja } none ⟨2027, 3, 15⟩ = .fristLaeuft ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 14⟩, beschreibungKlar := .ja } none ⟨2027, 3, 16⟩ = .zustimmungFingiert ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 26⟩, beschreibungKlar := .ja } (some { tag := ⟨2027, 3, 30⟩ }) ⟨2027, 4, 1⟩
+      = .widerspruchsfristOffen ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 26⟩, beschreibungKlar := .ja } none ⟨2027, 3, 30⟩ = .widerspruchsfristOffen ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 26⟩, beschreibungKlar := .ja } none ⟨2027, 3, 31⟩ = .zustimmungFingiert := by
+  decide +kernel
+
+/-- Grenze der Tageszählung: Zugang vor dem Jahr 2000 ist offen. -/
+example : fiktion (.ladestation true) { zugang := ⟨1999, 12, 31⟩, beschreibungKlar := .ja } none ⟨2027, 1, 1⟩
+    = .widerspruchsfristOffen := by decide +kernel
 
 /-- Ein Widerspruch nach Ablauf der zwei Monate oder ohne Papier oder dauerhaft speicherbare Form
     hindert die Fiktion nicht. -/
@@ -1204,7 +1247,7 @@ theorem widerspruch_zu_spaet :
     fiktion (.ladestation true) zugangJaenner (some { tag := ⟨2027, 3, 11⟩ }) ⟨2027, 3, 12⟩
       = .zustimmungFingiert ∧
     fiktion (.ladestation true) zugangJaenner (some { tag := ⟨2027, 2, 1⟩, formgerecht := false })
-      ⟨2027, 3, 12⟩ = .zustimmungFingiert := by decide
+      ⟨2027, 3, 12⟩ = .zustimmungFingiert := by decide +kernel
 
 /-- Ohne ordnungsgemäße Verständigung läuft keine Frist: Fehlt der Hinweis auf die Rechtsfolgen oder
     die Übersendung (auch bei offener Klarheit der Beschreibung) oder ist die Beschreibung nicht klar
@@ -1215,7 +1258,7 @@ theorem verstaendigung_mangel :
     fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false } none ⟨2030, 1, 1⟩
       = .verstaendigungMangelhaft ∧
     fiktion (.ladestation true) { zugangJaenner with beschreibungKlar := .nein } none ⟨2030, 1, 1⟩
-      = .verstaendigungMangelhaft := by decide
+      = .verstaendigungMangelhaft := by decide +kernel
 
 /-- Nicht-Leerheit von `fiktion_bestimmt_bleibt`: Fehlt die Übersendung, bleibt es auch bei `beschreibungKlar := ja`
     bei `verstaendigungMangelhaft`; beim Schnellladen bleibt `nichtAnwendbar`. -/
@@ -1224,42 +1267,48 @@ example :
       none ⟨2030, 1, 1⟩ =
     fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false } none ⟨2030, 1, 1⟩ :=
   fiktion_bestimmt_bleibt (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false }
-    none ⟨2030, 1, 1⟩ .ja rfl (by decide)
+    none ⟨2030, 1, 1⟩ argKalender .ja rfl (by decide +kernel)
 
 example :
     fiktion (.ladestation false) { zugang := ⟨2027, 1, 10⟩, beschreibungKlar := .ja } none ⟨2030, 1, 1⟩ =
     fiktion (.ladestation false) { zugang := ⟨2027, 1, 10⟩ } none ⟨2030, 1, 1⟩ :=
   fiktion_bestimmt_bleibt (.ladestation false) { zugang := ⟨2027, 1, 10⟩ }
-    none ⟨2030, 1, 1⟩ .ja rfl (by decide)
+    none ⟨2030, 1, 1⟩ argKalender .ja rfl (by decide +kernel)
 
 /-- Schnellladen und alle anderen Änderungen haben keine Fiktion (auch bei offener Beschreibungsklarheit). -/
 theorem schnellladen_keine_fiktion :
     fiktion (.ladestation false) zugangJaenner none ⟨2030, 1, 1⟩ = .nichtAnwendbar ∧
     fiktion (.ladestation false) { zugang := ⟨2027, 1, 10⟩ } none ⟨2030, 1, 1⟩ = .nichtAnwendbar ∧
-    fiktion .sonstige zugangJaenner none ⟨2030, 1, 1⟩ = .nichtAnwendbar := by decide
+    fiktion .sonstige zugangJaenner none ⟨2030, 1, 1⟩ = .nichtAnwendbar := by decide +kernel
 
-/-- Wer rechtzeitig und formgerecht widerspricht, dessen Zustimmung gilt nie als erteilt, wann auch
-    immer man fragt. -/
-theorem widerspruch_verhindert_fiktion (art : Art) (v : Verstaendigung) (w : Widerspruch) (heute : Tag)
-    (hw : w.formgerecht = true) (hz : innerhalb v.zugang w.tag 2 = true) :
-    fiktion art v (some w) heute ≠ .zustimmungFingiert := by
+/-- Wer formgerecht, nicht vor dem Zugang und spätestens am rechnerischen Ende widerspricht, dessen Zustimmung gilt in keinem
+    Kalender als erteilt, wann auch immer man fragt (Zugang ab 2000). -/
+theorem widerspruch_verhindert_fiktion (art : Art) (v : Verstaendigung) (w : Widerspruch) (heute : Tag) (k : Fristkalender)
+    (hw : w.formgerecht = true) (hv : v.zugang.hoechstens w.tag = true) (h2000 : 2000 ≤ v.zugang.jahr)
+    (hz : Datum.toTag w.tag ≤ Datum.toTag (v.zugang.fristende 2)) :
+    fiktion art v (some w) heute k ≠ .zustimmungFingiert := by
+  have hr : widerspruchRechtzeitig k v.zugang w = .ja := by
+    have hj : ¬ v.zugang.jahr < 2000 := Nat.not_lt.mpr h2000
+    simp only [widerspruchRechtzeitig, hw, hv, Bool.not_true, Bool.or_self, Bool.false_eq_true, ite_false,
+      inWiderspruchsfrist, hj]
+    exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+      (Nat.le_trans hz (Grundlagen.Fristende.ende_frueh_nie_frueher _ _ _))
   unfold fiktion
-  simp only [hw, hz, Bool.and_self]
+  simp only [hr]
   split <;> try simp
   split <;> try simp
   split <;> simp
 
-/-- Eine Fiktion tritt nie ein, solange die Frist läuft: Wer vor dem Ablauf fragt, bekommt nie
-    „Zustimmung gilt“. -/
+/-- Eine Fiktion tritt nie ein, solange die Frist läuft: Wer in der Frist fragt, bekommt nie „Zustimmung gilt“. -/
 theorem fiktion_nie_vor_fristablauf (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag)
-    (h : heute.hoechstens (v.zugang.plusMonateRoh 2) = true) :
-    fiktion art v w heute ≠ .zustimmungFingiert := by
+    (k : Fristkalender) (h : inWiderspruchsfrist k v.zugang heute = .ja) :
+    fiktion art v w heute k ≠ .zustimmungFingiert := by
   unfold fiktion
   simp only [h]
   split <;> try simp
   split <;> try simp
   split <;> try simp
-  split <;> (try split) <;> simp
+  split <;> simp
 
 /-- Was ein einzelner Wohnungseigentümer gesagt hat. -/
 inductive Reaktion where
@@ -1272,29 +1321,30 @@ inductive Reaktion where
   deriving DecidableEq, Repr
 
 /-- Die Zustimmung eines Wohnungseigentümers als `Wertung`: ausdrücklich (`ja`), Widerspruch (`nein`),
-    oder beim Schweigen nach `fiktion` (`zustimmungFingiert` ergibt `ja`; `verstaendigungOffen` ergibt vor
-    Ablauf der Frist `nein`, weil die Zustimmung dann bei keiner Entscheidung von `beschreibungKlar`
-    fingiert sein kann, und erst nach Ablauf der Frist `offen`; sonst `nein`). Das gilt nur für die
+    oder beim Schweigen nach `fiktion` (`zustimmungFingiert` ergibt `ja`; `widerspruchsfristOffen` ergibt `offen`;
+    `verstaendigungOffen` ergibt in der Frist `nein`, weil die Zustimmung dann bei keiner Entscheidung von
+    `beschreibungKlar` fingiert sein kann, sonst `offen`; sonst `nein`). Das gilt nur für die
     Zustimmung als solche, nicht dafür, dass ein wesentlich und dauernd Beeinträchtigter dulden müsste
     (Abs 5 letzter Satz). -/
-def zustimmungGiltW (art : Art) (v : Verstaendigung) (r : Reaktion) (heute : Tag) :
-    Grundlagen.Wertung.Wertung :=
+def zustimmungGiltW (art : Art) (v : Verstaendigung) (r : Reaktion) (heute : Tag)
+    (k : Fristkalender := argKalender) : Grundlagen.Wertung.Wertung :=
   match r with
   | .zugestimmt => .ja
   | .widerspruch => .nein
   | .still =>
-    match fiktion art v none heute with
+    match fiktion art v none heute k with
     | .zustimmungFingiert => .ja
+    | .widerspruchsfristOffen => .offen
     | .verstaendigungOffen =>
-      if heute.hoechstens (v.zugang.plusMonateRoh 2) then .nein else .offen
+      if inWiderspruchsfrist k v.zugang heute = .ja then .nein else .offen
     | _ => .nein
 
 /-- **Satz (Monotonie von `zustimmungGiltW`):** Verfeinert `v'` die offene Wertung `beschreibungKlar` von
     `v`, so verfeinert `zustimmungGiltW art v' r heute` das Ergebnis `zustimmungGiltW art v r heute`. -/
 theorem zustimmungGiltW_mono (art : Art) {v v' : Verstaendigung} (r : Reaktion) (heute : Tag)
-    (hv : v.Verfeinert v') :
-    Grundlagen.Wertung.Wertung.Verfeinert (zustimmungGiltW art v r heute)
-      (zustimmungGiltW art v' r heute) := by
+    (k : Fristkalender) (hv : v.Verfeinert v') :
+    Grundlagen.Wertung.Wertung.Verfeinert (zustimmungGiltW art v r heute k)
+      (zustimmungGiltW art v' r heute k) := by
   rcases hv with ⟨hu, hr, hz, hbk⟩
   cases r with
   | zugestimmt => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
@@ -1314,7 +1364,7 @@ theorem zustimmungGiltW_mono (art : Art) {v v' : Verstaendigung} (r : Reaktion) 
             (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hb] using hbk) (by decide)).symm
           simp [hf, hok, hb', Grundlagen.Wertung.Wertung.verfeinert_refl]
         | offen =>
-          by_cases hfr : heute.hoechstens (v'.zugang.plusMonateRoh 2) = true
+          by_cases hfr : inWiderspruchsfrist k v'.zugang heute = .ja
           · cases v'.beschreibungKlar <;>
               simp [hf, hok, hfr, Grundlagen.Wertung.Wertung.verfeinert_refl]
           · simp [hf, hok, hfr, Grundlagen.Wertung.Wertung.offen_verfeinert]
@@ -1333,31 +1383,31 @@ inductive ReaktionenVerfeinert :
 /-- Ob die Zustimmung aller anderen Wohnungseigentümer gilt (Kleene-„und“ über alle Miteigentümer): ein
     einzelnes `nein` (Widerspruch oder fehlende Fiktion) ergibt `nein`, auch wenn bei anderen die
     Verständigung offen ist. -/
-def alleZugestimmtW (art : Art) (andere : List (Verstaendigung × Reaktion)) (heute : Tag) :
-    Grundlagen.Wertung.Wertung :=
-  andere.foldl (fun acc p => Grundlagen.Wertung.Wertung.und acc (zustimmungGiltW art p.1 p.2 heute)) .ja
+def alleZugestimmtW (art : Art) (andere : List (Verstaendigung × Reaktion)) (heute : Tag)
+    (k : Fristkalender := argKalender) : Grundlagen.Wertung.Wertung :=
+  andere.foldl (fun acc p => Grundlagen.Wertung.Wertung.und acc (zustimmungGiltW art p.1 p.2 heute k)) .ja
 
-private theorem foldl_alleZugestimmtW_mono (art : Art) (heute : Tag) :
+private theorem foldl_alleZugestimmtW_mono (art : Art) (heute : Tag) (k : Fristkalender) :
     ∀ {andere andere' : List (Verstaendigung × Reaktion)} {acc acc' : Grundlagen.Wertung.Wertung},
       Grundlagen.Wertung.Wertung.Verfeinert acc acc' →
       ReaktionenVerfeinert andere andere' →
       Grundlagen.Wertung.Wertung.Verfeinert
-        (andere.foldl (fun a p => Grundlagen.Wertung.Wertung.und a (zustimmungGiltW art p.1 p.2 heute)) acc)
-        (andere'.foldl (fun a p => Grundlagen.Wertung.Wertung.und a (zustimmungGiltW art p.1 p.2 heute)) acc')
+        (andere.foldl (fun a p => Grundlagen.Wertung.Wertung.und a (zustimmungGiltW art p.1 p.2 heute k)) acc)
+        (andere'.foldl (fun a p => Grundlagen.Wertung.Wertung.und a (zustimmungGiltW art p.1 p.2 heute k)) acc')
   | [], [], _, _, hacc, .nil => hacc
   | _, _, _, _, hacc, .cons hv hps => by
     simp only [List.foldl]
-    exact foldl_alleZugestimmtW_mono art heute
-      (Grundlagen.Wertung.Wertung.und_mono hacc (zustimmungGiltW_mono art _ heute hv)) hps
+    exact foldl_alleZugestimmtW_mono art heute k
+      (Grundlagen.Wertung.Wertung.und_mono hacc (zustimmungGiltW_mono art _ heute k hv)) hps
 
 /-- **Satz (Monotonie von `alleZugestimmtW`):** Verfeinert jeder Eintrag von `andere'` die offene Wertung
     `beschreibungKlar` des entsprechenden Eintrags von `andere`, so verfeinert `alleZugestimmtW` das
     Ergebnis. -/
 theorem alleZugestimmtW_mono (art : Art) {andere andere' : List (Verstaendigung × Reaktion)} (heute : Tag)
-    (hl : ReaktionenVerfeinert andere andere') :
-    Grundlagen.Wertung.Wertung.Verfeinert (alleZugestimmtW art andere heute)
-      (alleZugestimmtW art andere' heute) :=
-  foldl_alleZugestimmtW_mono art heute (Grundlagen.Wertung.Wertung.verfeinert_refl _) hl
+    (k : Fristkalender) (hl : ReaktionenVerfeinert andere andere') :
+    Grundlagen.Wertung.Wertung.Verfeinert (alleZugestimmtW art andere heute k)
+      (alleZugestimmtW art andere' heute k) :=
+  foldl_alleZugestimmtW_mono art heute k (Grundlagen.Wertung.Wertung.verfeinert_refl _) hl
 
 /-- Wo steht die Änderung, wenn alle anderen Wohnungseigentümer verständigt wurden? -/
 inductive Ausgang where
@@ -1373,7 +1423,8 @@ inductive Ausgang where
   /-- Ob überhaupt eine Zustimmung nötig ist (`beeintraechtigungMoeglich`), ist nicht entschieden (AP 177). -/
   | erforderlichkeitOffen
   /-- Eine Zustimmung ist nötig, kein Miteigentümer hat widersprochen oder sicher nicht zugestimmt, aber
-      bei mindestens einem Schweigenden ist `beschreibungKlar` nach Ablauf der Frist offen (AP 177). -/
+      bei mindestens einem Schweigenden ist offen, ob die Fiktion gilt (`beschreibungKlar` nach Ablauf der Frist offen,
+      AP 177, oder das Fristende hängt am Karfreitag). -/
   | fiktionOffen
   /-- Es fehlt Zustimmung; ob das Gericht sie ersetzen kann, hängt an mindestens einer nicht entschiedenen
       Wertung (`keineSchaedigung`, `wesentlichUndDauernd` oder `zumutbar` bei fremden Objekten, AP 177). -/
@@ -1382,12 +1433,13 @@ inductive Ausgang where
 
 /-- Zusammenfassung aller anderen Wohnungseigentümer: Jeder hat eine Verständigung (`v`) und eine
     Reaktion. -/
-def ausgang (a : Aenderung) (andere : List (Verstaendigung × Reaktion)) (heute : Tag) : Ausgang :=
+def ausgang (a : Aenderung) (andere : List (Verstaendigung × Reaktion)) (heute : Tag)
+    (k : Fristkalender := argKalender) : Ausgang :=
   match a.beeintraechtigungMoeglich with
   | .nein => .ohneZustimmung
   | .offen => .erforderlichkeitOffen
   | .ja =>
-    match alleZugestimmtW a.art andere heute with
+    match alleZugestimmtW a.art andere heute k with
     | .ja => .zugestimmt
     | .offen => .fiktionOffen
     | .nein =>
@@ -1400,15 +1452,15 @@ def ausgang (a : Aenderung) (andere : List (Verstaendigung × Reaktion)) (heute 
     Offen-Ausgänge (`erforderlichkeitOffen`, `fiktionOffen`, `ersetzungOffen`), so bleibt der Ausgang bei
     jeder Verfeinerung von `a` und der Verständigungen in `andere` gleich. -/
 theorem ausgang_bestimmt_bleibt {a a' : Aenderung} {andere andere' : List (Verstaendigung × Reaktion)}
-    {heute : Tag} (ha : a.Verfeinert a') (hl : ReaktionenVerfeinert andere andere')
-    (h1 : ausgang a andere heute ≠ .erforderlichkeitOffen)
-    (h2 : ausgang a andere heute ≠ .fiktionOffen)
-    (h3 : ausgang a andere heute ≠ .ersetzungOffen) :
-    ausgang a' andere' heute = ausgang a andere heute := by
+    {heute : Tag} (k : Fristkalender) (ha : a.Verfeinert a') (hl : ReaktionenVerfeinert andere andere')
+    (h1 : ausgang a andere heute k ≠ .erforderlichkeitOffen)
+    (h2 : ausgang a andere heute k ≠ .fiktionOffen)
+    (h3 : ausgang a andere heute k ≠ .ersetzungOffen) :
+    ausgang a' andere' heute k = ausgang a andere heute k := by
   have he := ersetzbarW_mono ha
   have hart := ha.1
   have hbm := ha.2.2.2.2.2.1
-  have haz := alleZugestimmtW_mono a.art heute hl
+  have haz := alleZugestimmtW_mono a.art heute k hl
   cases hbm0 : a.beeintraechtigungMoeglich with
   | offen =>
     exfalso; apply h1; simp [ausgang, hbm0]
@@ -1419,16 +1471,16 @@ theorem ausgang_bestimmt_bleibt {a a' : Aenderung} {andere andere' : List (Verst
   | ja =>
     have hbm' : a'.beeintraechtigungMoeglich = .ja :=
       (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
-    cases haz0 : alleZugestimmtW a.art andere heute with
+    cases haz0 : alleZugestimmtW a.art andere heute k with
     | offen =>
       exfalso; apply h2; simp [ausgang, hbm0, haz0]
     | ja =>
-      have haz' : alleZugestimmtW a'.art andere' heute = .ja := by
+      have haz' : alleZugestimmtW a'.art andere' heute k = .ja := by
         rw [← hart]
         exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [haz0] using haz) (by decide)).symm
       simp [ausgang, hbm0, hbm', haz0, haz']
     | nein =>
-      have haz' : alleZugestimmtW a'.art andere' heute = .nein := by
+      have haz' : alleZugestimmtW a'.art andere' heute k = .nein := by
         rw [← hart]
         exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [haz0] using haz) (by decide)).symm
       cases he0 : ersetzbarW a with
@@ -1465,7 +1517,7 @@ theorem wallbox_ausgang :
       = .zustimmungFehlt ∧
     ausgang { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
               beeintraechtigungMoeglich := .ja }
-      [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
+      [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide +kernel
 
 /-- Nicht-Leerheit von `ausgang_bestimmt_bleibt`: Vor Ablauf der Zweimonatsfrist steht `zustimmungFehlt` bei
     `keineSchaedigung := nein` auch bei offener `beschreibungKlar` fest und bleibt bei jeder Verfeinerung
@@ -1475,7 +1527,7 @@ example :
                            beeintraechtigungMoeglich := .ja, keineSchaedigung := .nein }
     ausgang a [(zugangJaenner, .still)] ⟨2027, 3, 10⟩ =
     ausgang a [({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩ :=
-  ausgang_bestimmt_bleibt
+  ausgang_bestimmt_bleibt argKalender
     ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
@@ -1486,7 +1538,16 @@ example :
     (ReaktionenVerfeinert.cons
       ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
       ReaktionenVerfeinert.nil)
-    (by decide) (by decide) (by decide)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- Am Dienstag nach Ostern ist die Frist eines Schweigenden, deren Ende auf dem Karfreitag liegt, offen: Der Ausgang ist
+    `fiktionOffen`; am Mittwoch gilt die Zustimmung als erteilt. -/
+theorem wallbox_ausgang_karfreitag :
+    let wallbox : Aenderung := { art := .ladestation true, allgemeineTeile := true, ladePvAnschlussUnmoeglich := .ja,
+                                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
+    ausgang wallbox [({ zugang := ⟨2027, 1, 26⟩, beschreibungKlar := .ja }, .still)] ⟨2027, 3, 30⟩ = .fiktionOffen ∧
+    ausgang wallbox [({ zugang := ⟨2027, 1, 26⟩, beschreibungKlar := .ja }, .still)] ⟨2027, 3, 31⟩ = .zugestimmt := by
+  decide +kernel
 
 /-- **Beispiel (AP 177):** Bei fremden Objekten, angenommener Beeinträchtigungsmöglichkeit, keiner Schädigung
     und keiner wesentlichen und dauernden Beeinträchtigung (`wesentlichUndDauernd := nein`), aber offener
@@ -1503,10 +1564,10 @@ theorem ausgang_zumutbar_offen :
     ausgang { a with zumutbar := .nein } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt ∧
     ausgang { a with wesentlichUndDauernd := .offen, zumutbar := .ja }
       [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .ersetzungOffen ∧
-    ausgang { art := .sonstige } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .erforderlichkeitOffen := by decide
+    ausgang { art := .sonstige } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .erforderlichkeitOffen := by decide +kernel
 
-private theorem foldl_und_nein (art : Art) (rest : List (Verstaendigung × Reaktion)) (heute : Tag) :
-    rest.foldl (fun acc p => Grundlagen.Wertung.Wertung.und acc (zustimmungGiltW art p.1 p.2 heute)) .nein = .nein := by
+private theorem foldl_und_nein (art : Art) (rest : List (Verstaendigung × Reaktion)) (heute : Tag) (k : Fristkalender) :
+    rest.foldl (fun acc p => Grundlagen.Wertung.Wertung.und acc (zustimmungGiltW art p.1 p.2 heute k)) .nein = .nein := by
   induction rest with
   | nil => rfl
   | cons _ xs ih =>
@@ -1517,17 +1578,17 @@ private theorem foldl_und_nein (art : Art) (rest : List (Verstaendigung × Reakt
     Zustimmung aller zu verhindern (auch wenn bei anderen Nachbarn die Verständigung offen ist und auch
     wenn das Gericht die Zustimmung dann ersetzen kann). -/
 theorem ein_widerspruch_genuegt (a : Aenderung) (v : Verstaendigung)
-    (rest : List (Verstaendigung × Reaktion)) (heute : Tag) :
-    ausgang a ((v, .widerspruch) :: rest) heute ≠ .zugestimmt := by
+    (rest : List (Verstaendigung × Reaktion)) (heute : Tag) (k : Fristkalender) :
+    ausgang a ((v, .widerspruch) :: rest) heute k ≠ .zugestimmt := by
   unfold ausgang
   cases a.beeintraechtigungMoeglich with
   | nein => simp
   | offen => simp
   | ja =>
-    have hw : alleZugestimmtW a.art ((v, .widerspruch) :: rest) heute = .nein := by
+    have hw : alleZugestimmtW a.art ((v, .widerspruch) :: rest) heute k = .nein := by
       unfold alleZugestimmtW
       simp only [List.foldl, zustimmungGiltW, Grundlagen.Wertung.Wertung.und]
-      exact foldl_und_nein a.art rest heute
+      exact foldl_und_nein a.art rest heute k
     rw [hw]
     cases ersetzbarW a <;> simp
 
@@ -1536,22 +1597,29 @@ theorem ein_widerspruch_genuegt (a : Aenderung) (v : Verstaendigung)
     liefert `ausgang` vor Ablauf der Zweimonatsfrist eines Schweigenden immer `zustimmungFehlt`, gleich wie
     dessen Wertung `beschreibungKlar` steht (auch bei `offen`). -/
 theorem ausgang_vor_fristablauf_schaedigung (a : Aenderung) (v : Verstaendigung)
-    (rest : List (Verstaendigung × Reaktion)) (heute : Tag)
+    (rest : List (Verstaendigung × Reaktion)) (heute : Tag) (k : Fristkalender)
     (hbm : a.beeintraechtigungMoeglich = .ja) (hks : a.keineSchaedigung = .nein)
-    (hfr : heute.hoechstens (v.zugang.plusMonateRoh 2) = true) :
-    ausgang a ((v, .still) :: rest) heute = .zustimmungFehlt := by
-  have hz : zustimmungGiltW a.art v .still heute = .nein := by
+    (hfr : inWiderspruchsfrist k v.zugang heute = .ja) :
+    ausgang a ((v, .still) :: rest) heute k = .zustimmungFehlt := by
+  have hz : zustimmungGiltW a.art v .still heute k = .nein := by
     unfold zustimmungGiltW
-    have hnf : fiktion a.art v none heute ≠ .zustimmungFingiert :=
-      fiktion_nie_vor_fristablauf a.art v none heute hfr
-    cases hf : fiktion a.art v none heute with
+    have hnf : fiktion a.art v none heute k ≠ .zustimmungFingiert :=
+      fiktion_nie_vor_fristablauf a.art v none heute k hfr
+    have hno : fiktion a.art v none heute k ≠ .widerspruchsfristOffen := by
+      unfold fiktion
+      simp only [hfr]
+      split <;> try simp
+      split <;> try simp
+      split <;> simp
+    cases hf : fiktion a.art v none heute k with
     | zustimmungFingiert => exact absurd hf hnf
+    | widerspruchsfristOffen => exact absurd hf hno
     | verstaendigungOffen => simp [hfr]
     | _ => rfl
-  have haz : alleZugestimmtW a.art ((v, .still) :: rest) heute = .nein := by
+  have haz : alleZugestimmtW a.art ((v, .still) :: rest) heute k = .nein := by
     unfold alleZugestimmtW
     simp only [List.foldl, hz, Grundlagen.Wertung.Wertung.und]
-    exact foldl_und_nein a.art rest heute
+    exact foldl_und_nein a.art rest heute k
   have he : ersetzbarW a = .nein := schaedigung_blockiert_immer a hks
   simp [ausgang, hbm, haz, he]
 
@@ -1578,7 +1646,7 @@ theorem wallbox_anschluss_moeglich :
     ausgang a [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zugestimmt ∧
     ausgang a [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt ∧
     zustimmung { a with anschlussUnzumutbar := .ja } = .erforderlichErsetzbar ∧
-    zustimmung { a with wichtigesInteresse := .ja } = .erforderlichErsetzbar := by decide
+    zustimmung { a with wichtigesInteresse := .ja } = .erforderlichErsetzbar := by decide +kernel
 
 /-- § 16 Abs 2 Z 2: Wo der Vorbehalt greift und wo nicht, bei möglichem und zumutbarem Anschluss, ohne Übung des Verkehrs und
     ohne wichtiges Interesse. Barrierefreiheit und Leitungen bleiben ersetzbar, die Photovoltaikanlage am Balkon nicht. Für
@@ -1591,7 +1659,7 @@ theorem vorbehalt_grenzen :
     zustimmung { a with art := .leitungenOderHeizung } = .erforderlichErsetzbar ∧
     zustimmung { a with art := .pvAnlageBalkon } = .erforderlichVerweigerbar ∧
     ausgang { a with art := .pvAnlageBalkon } [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zustimmungFehlt ∧
-    ausgang { a with art := .pvSteckerfertig } [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zugestimmt := by decide
+    ausgang { a with art := .pvSteckerfertig } [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zugestimmt := by decide +kernel
 
 /-! ## Bestehende Einrichtung (OGH 5 Ob 158/23f) -/
 

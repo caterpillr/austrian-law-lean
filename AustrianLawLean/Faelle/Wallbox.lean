@@ -209,10 +209,10 @@ theorem gemeinsame_ladeanlage :
     2. Juli. Die Mehrheit trägt den nicht gedeckten Rest: Das Gericht hebt den Beschluss nicht wegen der
     Kosten auf. Ohne Kostenübernahme und mit zu kleiner Rücklage würde es das tun. -/
 theorem anfechtung_gemeinsame_anlage :
-    WEG.Minderheit.aufhebungsantragInFrist true ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ = true ∧
-    WEG.Minderheit.aufhebungsantragInFrist true ⟨2027, 4, 1⟩ ⟨2027, 7, 2⟩ = false ∧
+    WEG.Minderheit.aufhebungsantragRechtzeitig true ⟨2027, 4, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
+    WEG.Minderheit.aufhebungsantragRechtzeitig true ⟨2027, 4, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧
     WEG.Minderheit.entscheidung { nichtAusRuecklageGedeckt := true, mehrheitTraegtRest := true } = .bleibt ∧
     WEG.Minderheit.entscheidung { nichtAusRuecklageGedeckt := true } = .aufheben := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.Faelle.Wallbox
