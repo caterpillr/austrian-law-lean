@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.UVP
 
 /-!
 # Kärntner Flurverfassungs-Landesgesetz 1979 (K-FLG): Anwesenheit, Beschluss, UVP-Schwellen, Auflagefrist
@@ -82,6 +83,7 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
 namespace AustrianLawLean.KtnFLG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Flurverfassung.UVP (uvpEntwaesserung uvpGelaende uvpPflicht)
 
 /-- § 11 Abs 1 Satz 2 K-FLG: Bei der Wahl des Vorstandes ist die Anwesenheit von mindestens einem Drittel der
 Grundeigentümer erforderlich. Mit `eigentuemer` als Anzahl und `anwesend` als Anzahl der Anwesenden: `3 · anwesend ≥ eigentuemer`. -/
@@ -97,20 +99,6 @@ def vorstandBeschlussfaehig (mitglieder anwesend : Nat) : Bool :=
 Stimme des Obmannes (`obmannJa`). Die Stimme des Obmannes zählt schon in `ja` oder `nein`. -/
 def vorstandBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
   decide (nein < ja) || (decide (ja = nein) && obmannJa)
-
-/-- § 20a Abs 2 lit a K-FLG: neue Entwässerung von Kulturland von mehr als 30 ha. Fläche in Ar: `3000 < ar`. -/
-def uvpEntwaesserung (flaecheAr : Nat) : Bool :=
-  decide (3000 < flaecheAr)
-
-/-- § 20a Abs 2 lit b K-FLG: Veränderung des Geländeniveaus von mehr als einem Meter Höhe, sofern die Flächensumme
-20 ha (2 000 Ar) überschreitet. `hoeheMehrAlsEinMeter` ist eine Tatsache, `flaecheAr` die Flächensumme. -/
-def uvpGelaende (hoeheMehrAlsEinMeter : Bool) (flaecheAr : Nat) : Bool :=
-  hoeheMehrAlsEinMeter && decide (2000 < flaecheAr)
-
-/-- § 20a Abs 2 K-FLG: UVP-Pflicht, wenn eine der Schwellen erreicht ist. Die Lagen nach lit c und lit d sind Wertungen
-(Schutzgebiet, erhebliche Beeinträchtigung, Verringerung naturnaher Strukturelemente) und werden nicht ausgewertet. -/
-def uvpPflicht (a b : Bool) (c d : Wertung) : Wertung :=
-  Wertung.oder (Wertung.ofBool a) (Wertung.oder (Wertung.ofBool b) (Wertung.oder c d))
 
 /-- § 20b Abs 4 Satz 1 K-FLG: Auflagefrist mindestens sechs Wochen, das sind 42 Tage. -/
 def auflageFristGenuegt (tage : Nat) : Bool :=

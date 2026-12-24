@@ -1,10 +1,12 @@
 import AustrianLawLean.KtnFLG.Verfahren
 import AustrianLawLean.OoeFLG.Verfahren
+import AustrianLawLean.Flurverfassung.Zustimmung
+import AustrianLawLean.BgldFLG.Verfahren
 
 /-!
-# Fragen: Flurverfassung (Kärnten und Oberösterreich)
+# Fragen: Flurverfassung (Kärnten, Oberösterreich und Burgenland)
 
-Beispielfragen an die Module `KtnFLG.Verfahren` und `OoeFLG.Verfahren`. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an die Module `KtnFLG.Verfahren`, `OoeFLG.Verfahren` und `BgldFLG.Verfahren`. Die Antworten gelten im Modell (siehe Dateikopf der
 Module); die Fassungen sind die vom 24. Dezember 2026. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -33,11 +35,18 @@ beschlussfähig?
 theorem frage_ooe_ausschuss_haelfte : ausschussBeschlussfaehig true true 10 5 = false := by
   decide
 
-open AustrianLawLean.OoeFLG.Verfahren in
+open AustrianLawLean.Flurverfassung.Zustimmung in
 /-- **Frage:** Bei der vorläufigen Übernahme von Grundabfindungen stimmt eine von drei übernehmenden Parteien zu, zwei geben
 keine Erklärung ab. Ist das Zustimmungsquorum von zwei Dritteln erfüllt?
     **Antwort:** Ja, wer keine Erklärung abgibt, gilt als zustimmend (§ 22 Abs 1 Z 6); es sind dann alle drei zustimmend. -/
-theorem frage_ooe_uebernahme_schweigen : zustimmungVorlaeufigeUebernahme 1 0 2 = true := by
+theorem frage_ooe_uebernahme_schweigen : zweiDrittelZustimmung 1 0 2 = true := by
+  decide
+
+open AustrianLawLean.BgldFLG.Verfahren in
+/-- **Frage:** Im Burgenland soll ein Teilungsverfahren für eine Agrargemeinschaft mit sechs Anteilseinheiten eingeleitet werden.
+Reichen Anträge von vier Einheiten?
+    **Antwort:** Ja, zwei Drittel der Anteile genügen (§ 62 Abs 1); drei Einheiten wären zu wenig. -/
+theorem frage_bgld_teilung_zwei_drittel : teilungsantragZweiDrittel 4 6 = true := by
   decide
 
 end AustrianLawLean.Fragen.Flurverfassung

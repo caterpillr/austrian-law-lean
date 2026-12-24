@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.Zustimmung
 
 /-!
 # Oö. Flurverfassungs-Landesgesetz 1979: Beschlussfähigkeit des Ausschusses, Stimmenmehrheit, Zustimmung zur vorläufigen Übernahme
@@ -18,7 +19,7 @@ Wortlaut (Auszug):
   zugestimmt haben; wer keine Erklärung abgibt, gilt als zustimmend.“
 
 Modelliert werden drei Stellen: die Beschlussfähigkeit des Ausschusses (§ 9 Abs 3), die Mehrheit im Ausschuss mit der
-Stichstimme (§ 9 Abs 5) und das Zustimmungsquorum zur vorläufigen Übernahme (§ 22 Abs 1 Z 6). Die Umlage nach dem Wert der
+Stichstimme (§ 9 Abs 5) und das Zustimmungsquorum zur vorläufigen Übernahme (§ 22 Abs 1 Z 6; Rechnung im gemeinsamen Baustein). Die Umlage nach dem Wert der
 Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Flurverfassung/Umlage.lean`.
 
 ## Lesarten
@@ -63,9 +64,11 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
   das Modell gilt für die Fassung vom 24. Dezember 2026.
 -/
 
--- Modultabelle: § 9 Abs 3 und Abs 5, § 22 Abs 1 Z 6 Oö. FLG 1979 (Beschlussfähigkeit, Stichstimme, Zustimmung zur vorläufigen Übernahme) | `ausschuss_haelfte_grenze`, `ausschuss_obmann_pflicht`, `zustimmung_schweigen_zaehlt`, `zustimmung_schweigen_monoton`
+-- Modultabelle: § 9 Abs 3 und Abs 5, § 22 Abs 1 Z 6 Oö. FLG 1979 (Beschlussfähigkeit, Stichstimme, Zustimmung zur vorläufigen Übernahme) | `ausschuss_haelfte_grenze`, `ausschuss_obmann_pflicht`, `zustimmung_schweigen_zaehlt`
 
 namespace AustrianLawLean.OoeFLG.Verfahren
+
+open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
 
 /-- § 9 Abs 3 Satz 1 Oö. FLG 1979: Beschlussfähigkeit des Ausschusses, wenn alle Mitglieder nachweisbar eingeladen sind,
 der Obmann (Obmann-Stellvertreter) anwesend ist und mehr als die Hälfte der Mitglieder anwesend ist
@@ -77,12 +80,6 @@ def ausschussBeschlussfaehig (eingeladen obmannAnwesend : Bool) (mitglieder anwe
 die Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. -/
 def ausschussBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
   decide (nein < ja) || (decide (ja = nein) && obmannJa)
-
-/-- § 22 Abs 1 Z 6 Oö. FLG 1979: mindestens zwei Drittel der Parteien, die Grundabfindungen übernehmen sollen, haben
-zugestimmt; wer keine Erklärung abgibt, gilt als zustimmend. Mit `ja` zustimmend, `nein` ablehnend, `schweigend` ohne
-Erklärung, also `n = ja + nein + schweigend` (Lesart): `2 · n ≤ 3 · (ja + schweigend)`. -/
-def zustimmungVorlaeufigeUebernahme (ja nein schweigend : Nat) : Bool :=
-  decide (2 * (ja + nein + schweigend) ≤ 3 * (ja + schweigend))
 
 /-- Grenze bei mehr als der Hälfte (§ 9 Abs 3): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun Mitgliedern
 vier nein, fünf ja (Obmann und Einladung vorhanden). -/
@@ -103,24 +100,10 @@ theorem ausschuss_gleichstand :
     ausschussBeschlossen 3 3 true = true ∧ ausschussBeschlossen 3 3 false = false := by
   decide
 
-/-- Zustimmung durch Schweigen (§ 22 Abs 1 Z 6): drei Parteien, eine ausdrücklich zustimmend und zwei schweigend, genügen;
-eine zustimmend und zwei ablehnend genügen nicht. Grenze bei drei: ein Ja, ein Nein und ein Schweigen genügen; ein Ja und ein Nein genügen nicht. -/
+/-- Zustimmung durch Schweigen (§ 22 Abs 1 Z 6): der Baustein `Flurverfassung.Zustimmung` ergibt für drei Parteien, eine
+zustimmend und zwei schweigend: erfüllt; eine zustimmend und zwei ablehnend: nicht erfüllt. -/
 theorem zustimmung_schweigen_zaehlt :
-    zustimmungVorlaeufigeUebernahme 1 0 2 = true ∧ zustimmungVorlaeufigeUebernahme 1 2 0 = false ∧
-    zustimmungVorlaeufigeUebernahme 1 1 1 = true ∧ zustimmungVorlaeufigeUebernahme 1 1 0 = false := by
+    zweiDrittelZustimmung 1 0 2 = true ∧ zweiDrittelZustimmung 1 2 0 = false := by
   decide
-
-/-- Eine Partei, die schweigt, kippt das Quorum nicht (§ 22 Abs 1 Z 6, Lesart der Summe): erfüllt bleibt erfüllt, wenn eine
-weitere schweigende Partei dazukommt. Allgemein für alle Zahlen. -/
-theorem zustimmung_schweigen_monoton (ja nein s : Nat)
-    (h : zustimmungVorlaeufigeUebernahme ja nein s = true) :
-    zustimmungVorlaeufigeUebernahme ja nein (s + 1) = true := by
-  unfold zustimmungVorlaeufigeUebernahme at h ⊢
-  simp only [decide_eq_true_eq] at h ⊢
-  omega
-
-/-- Beispiel zu `zustimmung_schweigen_monoton`: aus eins zu eins zu eins (erfüllt) wird eins zu eins zu zwei (ebenfalls erfüllt). -/
-example : zustimmungVorlaeufigeUebernahme 1 1 2 = true :=
-  zustimmung_schweigen_monoton 1 1 1 (by decide)
 
 end AustrianLawLean.OoeFLG.Verfahren

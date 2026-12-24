@@ -1,0 +1,59 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Flurverfassung: Zustimmungsquorum zur vorläufigen Übernahme (gemeinsamer Baustein)
+
+Keine Rechtsauskunft. Siehe README.
+
+Gemeinsamer Baustein für das Zustimmungsquorum zur vorläufigen Übernahme von Grundabfindungen. Der Wortlaut ist je Gesetz
+eigens: Oö. FLG § 22 Abs 1 Z 6 („mindestens zwei Drittel der Parteien, die Grundabfindungen übernehmen sollen, … zugestimmt
+haben; wer keine Erklärung abgibt, gilt als zustimmend.“, `LOO40014277`); Bgld. FLG § 26 Abs 1 lit e („mindestens zwei Drittel
+der nach Köpfen gerechneten Parteien …; wer keine Erklärung abgibt, hat als zustimmend zu gelten.“, `LBG40015841`). Der
+Unterschied liegt in der Zählung: Oö. Parteien, Bgld. Köpfe.
+
+## Lesarten
+
+* **Drittel-Zählung (Lesart):** `n = ja + nein + schweigend` ist die Zahl der Übernehmenden in der jeweiligen Zählung.
+* **Schweigen zählt (Wortlaut):** Wer keine Erklärung abgibt, gilt als zustimmend; das ist kein Lesart-Punkt, sondern der Text.
+
+## Befunde
+
+* **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt`):** Ein Ja und zwei Schweigende genügen bei drei Parteien,
+  ein Ja und ein Nein nicht.
+* **Schweigen kippt nichts (`zustimmung_schweigen_monoton`):** Ein erfülltes Quorum bleibt erfüllt, wenn eine schweigende
+  Partei hinzukommt.
+
+## Nicht modelliert
+
+* Die anderen Voraussetzungen der vorläufigen Übernahme (Oö. § 22 Abs 1 Z 1 bis 5, Bgld. § 26 Abs 1 lit a bis d).
+-/
+
+namespace AustrianLawLean.Flurverfassung.Zustimmung
+
+/-- Zustimmungsquorum zur vorläufigen Übernahme (Lesart der Summe, siehe Dateikopf): mit `ja` zustimmend, `nein` ablehnend,
+`schweigend` ohne Erklärung (gilt als zustimmend). Erfüllt, wenn `2 · n ≤ 3 · (ja + schweigend)` mit `n = ja + nein + schweigend`. -/
+def zweiDrittelZustimmung (ja nein schweigend : Nat) : Bool :=
+  decide (2 * (ja + nein + schweigend) ≤ 3 * (ja + schweigend))
+
+/-- Zustimmung durch Schweigen (Wortlaut): drei Parteien, eine ausdrücklich zustimmend und zwei schweigend, genügen; eine
+zustimmend und zwei ablehnend genügen nicht. Grenze bei drei: ein Ja, ein Nein und ein Schweigen genügen; ein Ja und ein Nein
+genügen nicht. -/
+theorem zustimmung_schweigen_zaehlt :
+    zweiDrittelZustimmung 1 0 2 = true ∧ zweiDrittelZustimmung 1 2 0 = false ∧
+    zweiDrittelZustimmung 1 1 1 = true ∧ zweiDrittelZustimmung 1 1 0 = false := by
+  decide
+
+/-- Eine schweigende Partei kippt das Quorum nicht: erfüllt bleibt erfüllt, wenn eine weitere schweigende Partei dazukommt.
+Allgemein für alle Zahlen. -/
+theorem zustimmung_schweigen_monoton (ja nein s : Nat)
+    (h : zweiDrittelZustimmung ja nein s = true) :
+    zweiDrittelZustimmung ja nein (s + 1) = true := by
+  unfold zweiDrittelZustimmung at h ⊢
+  simp only [decide_eq_true_eq] at h ⊢
+  omega
+
+/-- Beispiel zu `zustimmung_schweigen_monoton`: aus eins zu eins zu eins wird eins zu eins zu zwei, ebenfalls erfüllt. -/
+example : zweiDrittelZustimmung 1 1 2 = true :=
+  zustimmung_schweigen_monoton 1 1 1 (by decide)
+
+end AustrianLawLean.Flurverfassung.Zustimmung
