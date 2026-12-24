@@ -108,9 +108,9 @@ abgegeben. (3) Ja-Stimmen und Ja-Kapital sind getrennte Parameter, weil das Stim
 
 ## Nicht modelliert
 
-* Gründung im Einzelnen (Gründer, Satzungsinhalt, Gründungsprüfung, Sacheinlagen, §§ 2 ff, 19 ff, 28 ff),
-  Aktiengattungen, Namens- und Inhaberaktien, Kapitalerhöhung und -herabsetzung, bedingtes und genehmigtes
-  Kapital, eigene Aktien, Kapitalerhaltung, Konzern (§ 15).
+* Die Gründung im Einzelnen (§§ 2 bis 32: Gründer, Satzung, Aktienarten, Stimmrecht, Sacheinlagen, Gründungsprüfung, Anmeldung, Konzern) steht in
+  den Modulen `AktG.GruenderFirma`, `AktG.FormKonzern`, `AktG.Inhaberaktien`, `AktG.Stimmrecht`, `AktG.Satzung` und `AktG.PruefungAnmeldung`.
+  Nicht modelliert sind Kapitalerhöhung und -herabsetzung, bedingtes und genehmigtes Kapital, eigene Aktien und Kapitalerhaltung.
 * Zusammenwirken der Organe im Einzelnen: Aufgaben des Aufsichtsrats (§ 95), Zustimmungsvorbehalte,
   Arbeitnehmervertreter, Geschlechterquote und Höchstzahl der Mandate (§ 86 Abs 2 bis 9), Wahl und
   Abberufung (§ 87), Vergütung, Einberufung und Ablauf der Hauptversammlung (§§ 104 ff), Anfechtung und
