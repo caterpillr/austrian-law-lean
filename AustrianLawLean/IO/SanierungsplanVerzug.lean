@@ -156,10 +156,10 @@ theorem io_plan_verzug_freier_tag :
     v ⟨2027, 3, 26⟩ ⟨2027, 3, 26⟩ = .nein ∧ v ⟨2027, 3, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧ v ⟨2027, 3, 26⟩ ⟨2027, 3, 31⟩ = .ja := by
   decide +kernel
 
-/-- Eine Rate, die am Samstag, 28. August 2027, zu zahlen wäre, kann noch am Montag, dem 30., gezahlt werden. Eine Mahnung, die an diesem Montag ankommt, ist zu früh. -/
+/-- Eine Rate, die am Samstag, 28. August 2027, zu zahlen wäre, kann noch am Montag, dem 30., gezahlt werden. Eine Mahnung, die an diesem Montag ankommt, ist zu früh. Bei einer Rate vom Karfreitag, 26. März 2027, ist es für eine Mahnung am Dienstag nach Ostern offen. -/
 theorem io_plan_faelligkeit_freier_tag :
     let r : Rate := ⟨⟨2027, 8, 28⟩, ⟨2027, 6, 1⟩, none⟩
-    r.faelligVor ⟨2027, 8, 30⟩ = .nein ∧ r.faelligVor ⟨2027, 8, 31⟩ = .ja := by
+    r.faelligVor ⟨2027, 8, 30⟩ = .nein ∧ r.faelligVor ⟨2027, 8, 31⟩ = .ja ∧ (⟨⟨2027, 3, 26⟩, ⟨2026, 6, 1⟩, none⟩ : Rate).faelligVor ⟨2027, 3, 30⟩ = .offen := by
   decide +kernel
 
 /-- Privater Schuldner mit Raten über mehrere Jahre: Bei einer Rate vom 21. Juli 2027 enden die sechs Wochen am 1. September. Eine Mahnung, die am 2. ankommt, zählt; am 1. ist es offen, davor zählt sie nicht. Bei einer Rate vom 24. Juli, einem Samstag, enden sie ab Montag, dem 26., gerechnet am 6. September. Bei einer Rate vom 14. September enden sie am Nationalfeiertag; am Tag danach ist es noch offen. -/
@@ -185,8 +185,8 @@ def restNachVerzugCent (forderung promille gezahlt : Nat) : Nat :=
   let plan := quoteCent forderung promille
   if plan ≤ gezahlt then 0 else forderung - forderung * gezahlt / plan
 
-/-- 10.000 Euro, Quote 2.000 Euro. Nichts bezahlt: 10.000 Euro. 1.000 Euro bezahlt: Die halbe Schuld ist getilgt, 5.000 bleiben. Alles bezahlt: nichts. -/
-theorem io_plan_wiederaufleben : restNachVerzugCent 1000000 200 0 = 1000000 ∧ restNachVerzugCent 1000000 200 100000 = 500000 ∧ restNachVerzugCent 1000000 200 199999 = 5 ∧ restNachVerzugCent 1000000 200 200000 = 0 := by
+/-- 10.000 Euro, Quote 2.000 Euro. Nichts bezahlt: 10.000 Euro. 1.000 Euro bezahlt: Die halbe Schuld ist getilgt, 5.000 bleiben. Alles bezahlt: nichts. Bei 4 Cent Forderung rundet die Quote auf null, dann lebt nichts auf. -/
+theorem io_plan_wiederaufleben : restNachVerzugCent 1000000 200 0 = 1000000 ∧ restNachVerzugCent 1000000 200 100000 = 500000 ∧ restNachVerzugCent 1000000 200 199999 = 5 ∧ restNachVerzugCent 1000000 200 200000 = 0 ∧ restNachVerzugCent 4 200 0 = 0 := by
   decide
 
 /-- Was eine Klausel im Plan zum Verzug regelt. -/
