@@ -30,7 +30,8 @@ Zitate (wörtlich, Auszüge in „…“):
 Die Funktionen zur Kündigung (§ 23 Abs 1, 2, 5) nehmen den Tag der Beurteilung (`heute`) und antworten vor dem 1. Jänner 2021 mit `none`:
 § 23 Abs 2 lit h lautete damals nur „der Förderungswerber Wohnungen an nicht begünstigte Personen überläßt“, ohne Androhung und
 Sechsmonatsfrist. § 24 gilt in dieser Fassung seit 1. Juli 2012. Für Förderungen nach den früheren Gesetzen (`Recht.frueher`) sagt das Modell zu
-§ 23 Abs 1 und 2 und zu § 24 nichts (§ 45 Abs 9 nennt sie nicht), zu § 23 Abs 4 bis 6 gelten die neuen Regeln.
+§ 23 Abs 1 und 2 und zu § 24 nichts (§ 45 Abs 9 nennt sie nicht), zu § 23 Abs 4 bis 6 gelten die neuen Regeln. `faelligstellungAbsehen` und
+`spaetestensEinzustellen` nehmen keinen Tag und geben nur die geltende Fassung wieder.
 
 ## Rechtsprechung
 
@@ -152,14 +153,22 @@ def sechsMonate (k : Fristkalender) (t : Datum) : Ende :=
   let tag := Datum.toTag (Datum.plusMonate t 6)
   Ende.aus tag (Regel.zivilrecht.ende k tag).spaet
 
-/-- Ist zum Tag `heute` die Sechsmonatsfrist ab `beginn` abgelaufen? `ja` erst nach dem spätesten möglichen letzten Tag. -/
-def abgelaufen (k : Fristkalender) (beginn heute : Datum) : Wertung :=
-  Wertung.nicht ((sechsMonate k beginn).rechtzeitig (Datum.toTag heute))
+/-- Ab diesem Tag zählt `Datum.toTag`; frühere Ereignistage vergleicht das Modell nur grob. -/
+def ab2000 : Datum := ⟨2000, 1, 1⟩
 
-/-- Wurde die Handlung an `handlung` (falls sie stattfand) noch innerhalb der Frist ab `beginn` gesetzt? Keine Handlung ergibt `nein`. -/
+/-- Ist zum Tag `heute` die Sechsmonatsfrist ab `beginn` abgelaufen? `ja` erst nach dem spätesten möglichen letzten Tag. Bei einem Beginn vor
+    2000 ist sie jedenfalls abgelaufen, wenn `heute` nach 2000 liegt. -/
+def abgelaufen (k : Fristkalender) (beginn heute : Datum) : Wertung :=
+  if Datum.lt beginn ab2000 then (if Datum.lt ⟨2000, 12, 31⟩ heute then .ja else .offen)
+  else Wertung.nicht ((sechsMonate k beginn).rechtzeitig (Datum.toTag heute))
+
+/-- Wurde die Handlung an `handlung` (falls sie stattfand) noch innerhalb der Frist ab `beginn` gesetzt? Keine Handlung ergibt `nein`. Liegt ein
+    Tag vor 2000, steht nur fest, dass eine Handlung mehr als ein Jahr danach verspätet ist; sonst `offen`. -/
 def innerhalb (k : Fristkalender) (beginn : Datum) : Option Datum → Wertung
   | none => .nein
-  | some h => (sechsMonate k beginn).rechtzeitig (Datum.toTag h)
+  | some h =>
+      if Datum.lt beginn ab2000 || Datum.lt h ab2000 then (if Datum.lt (Datum.plusJahre beginn 1) h then .nein else .offen)
+      else (sechsMonate k beginn).rechtzeitig (Datum.toTag h)
 
 /-- Kündigungspflicht nach einer Wertung: `ja` zwingt, `nein` gibt keinen Grund. -/
 def ausWertung : Wertung → Folge
@@ -203,8 +212,7 @@ def tatbestand (k : Fristkalender) (heute : Datum) : Grund → Folge
       match erstreckt with
       | none => ausWertung gesetzlich
       | some bis =>
-          ausWertung (Wertung.und gesetzlich (Wertung.ofBool (decide (Datum.toTag bis < Datum.toTag heute) &&
-            (bezogen.map (fun b => decide (Datum.toTag bis < Datum.toTag b))).getD true)))
+          ausWertung (Wertung.und gesetzlich (Wertung.ofBool (Datum.lt bis heute && (bezogen.map (fun b => Datum.lt bis b)).getD true)))
   | .mietzins => .kuendigen
   | .nichtBeguenstigt androhung gekuendigt =>
       match androhung with
@@ -375,6 +383,10 @@ theorem bezug_erstreckung :
     kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 3⟩ .nein (.nichtBezogen ⟨2026, 3, 2⟩ none none) = some .kuendigen ∧
     kuendigungsPflicht k26 .twfg1991 ⟨2026, 9, 3⟩ .nein (.nichtBezogen ⟨2026, 3, 2⟩ none (some ⟨2026, 12, 31⟩)) = some .keinGrund ∧
     kuendigungsPflicht k26 .twfg1991 ⟨2027, 1, 4⟩ .nein (.nichtBezogen ⟨2026, 3, 2⟩ none (some ⟨2026, 12, 31⟩)) = some .kuendigen := by decide
+
+/-- Bezug 1995 und alte Wohnung behalten: Die Frist ist längst abgelaufen. -/
+theorem bezug_vor_2000 :
+    kuendigungsPflicht k26 .twfg1991 heute2026 .nein (.vorwohnung false ⟨1995, 6, 1⟩ .nein none none none) = some .kuendigen := by decide
 
 /-- Insolvenz ist kein Kündigungsgrund des Abs 1 oder 2, sondern eine Fälligstellungsbefugnis. -/
 theorem insolvenz_keine_pflicht :
