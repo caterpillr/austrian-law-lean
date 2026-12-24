@@ -77,7 +77,7 @@ Für Verträge bis 30. Juni 2008 weichen diese Funktionen von der damaligen Fass
 
 * `BTVG.Ratenplan.anwendbar`, `BTVG.Vertrag.anwendbarMitSonderleistungen`: alte Schwelle 145 € bzw. 2 000 S (hier `anwendbarNachSchwelle`).
 * `BTVG.Ratenplan.pruefen` samt Varianten, `zinssatzBasispunkte`: anderer Ratenplan (`hoechstAnteilAlt`), sechs statt acht Punkte (`zinsaufschlag`).
-* `BTVG.Ruecktritt.pruefen`, `pruefenKalender`, `pruefenFoerderung`, `mitteilungNoetig`: eine Woche statt 14 Tage, ein Monat statt sechs Wochen,
+* `BTVG.Ruecktritt.pruefen`, `pruefenFoerderung`, `mitteilungNoetig`: eine Woche statt 14 Tage, ein Monat statt sechs Wochen,
   andere Mitteilungen (`ruecktrittRechtzeitigAlt`, `foerderungEndeAlt`).
 * `BTVG.Sicherung.zuSichern`: alt ohne Ausnahme für Abgaben und Vertragskosten.
 * `BTVG.Sicherung.erfuelltNachAbs6`: alt zusätzlich die unmittelbare Haftung der Gebietskörperschaft, andere Förderungsvariante.
@@ -259,17 +259,19 @@ theorem schwelle_alt :
 def ratenplanPruefenAm (vertragsschluss : Datum) (s : BTVG.Ratenplan.Stand) : Option BTVG.Ratenplan.Ergebnis :=
   if regime vertragsschluss = .fassung2008 then some (BTVG.Ratenplan.pruefen s) else none
 
-/-- Rücktritt nach geltendem § 5 (`BTVG.Ruecktritt.pruefen`), nur für Verträge nach dem 30. Juni 2008; sonst `none`. -/
-def ruecktrittPruefenAm (vertragsschluss : Datum) (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) :
+/-- Rücktritt nach geltendem § 5 (`BTVG.Ruecktritt.pruefen`), nur für Verträge nach dem 30. Juni 2008; sonst `none`. Tag 0 ist der
+    Vertragsschluss, ‚w‘ die Wertung zur Notifikation des Karfreitags. -/
+def ruecktrittPruefenAm (w : Wertung) (vertragsschluss : Datum) (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) :
     Option BTVG.Ruecktritt.Ergebnis :=
-  if regime vertragsschluss = .fassung2008 then some (BTVG.Ruecktritt.pruefen vorlaufTage infoTag tag) else none
+  if regime vertragsschluss = .fassung2008 then
+    some (BTVG.Ruecktritt.pruefen w vertragsschluss.toTag vorlaufTage infoTag tag) else none
 
 /-- Ein Vertrag bis 30. Juni 2008 bekommt kein Ergebnis nach heutigem Recht, ab 1. Juli 2008 schon. -/
 theorem alte_vertraege_ohne_heutiges_recht :
     ratenplanPruefenAm ⟨2008, 6, 30⟩ (BTVG.Ratenplan.muster .b 1) = none ∧
     ratenplanPruefenAm ⟨2008, 7, 1⟩ (BTVG.Ratenplan.muster .b 1) = some .eingehalten ∧
-    ruecktrittPruefenAm ⟨2008, 6, 30⟩ (some 4) none 0 = none ∧
-    ruecktrittPruefenAm ⟨2008, 7, 1⟩ (some 4) none 0 = some .rechtzeitig := by decide
+    ruecktrittPruefenAm .offen ⟨2008, 6, 30⟩ (some 4) none 0 = none ∧
+    ruecktrittPruefenAm .offen ⟨2008, 7, 1⟩ (some 4) none 0 = some .rechtzeitig := by decide
 
 /-! ## Vorfassung des § 5 (Verträge bis 30. Juni 2008) -/
 
@@ -283,7 +285,7 @@ def ruecktrittEndeAlt (abgabe : Datum) (erhalten : Option Datum) : Nat :=
 
 /-- § 5 Abs 1 und 2 alt: Ist der Rücktritt am Tag `erklaert` rechtzeitig? Ein Recht entsteht nur, wenn die Mitteilung nicht „eine Woche vor
     deren Abgabe“ schriftlich vorlag (`vorlaufTage`, wie bei `BTVG.Ruecktritt.rechtEntsteht`; `none`: gar nicht). Das Ende rückt wie bei
-    § 5 neu (`BTVG.Ruecktritt.pruefenKalender`). -/
+    § 5 neu (`BTVG.Ruecktritt.pruefen`). -/
 def ruecktrittRechtzeitigAlt (vorlaufTage : Option Nat) (w : Wertung) (abgabe : Datum) (erhalten : Option Datum) (erklaert : Datum) :
     BTVG.Ruecktritt.Ergebnis :=
   if !BTVG.Ruecktritt.rechtEntsteht vorlaufTage then .keinRecht else
