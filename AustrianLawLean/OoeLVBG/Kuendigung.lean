@@ -52,12 +52,13 @@ verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` li
   Modell nicht; die Eingabe `aufProbe` ist Pflicht.
 * **Schutzfrist.** § 53 Abs 1 nennt nur ein Jahr (keine Verlängerung auf zwei Jahre wie im NÖ Gesetz). Die Schutzfrist ist ein Jahr.
 * **Befristung.** § 53 Abs 1 gilt für Dienstverhältnisse „auf unbestimmte Zeit“; § 53 Abs 4 regelt befristete nur bei vereinbarten
-  Gründen. Ist das Dienstverhältnis befristet, gibt das Modell `offen` (nach der Form- und Grundprüfung, siehe Reihenfolge im Code).
+  Gründen. Ist das Dienstverhältnis befristet, gibt das Modell `offen`, vor allen anderen Prüfungen (§ 51 Abs 1 Z 7 bleibt ungeprüft).
 * **Wirksamkeit bis zur Feststellung (§ 51 Abs 3).** Eine Kündigung ohne Schriftform, ohne Grundangabe oder ohne Grund ist nach dem Wortlaut
-  rechtsunwirksam, aber bis zum Gerichtsbeschluss wirksam. Das Modell nennt das Ergebnis `wirksamBisFeststellung`, nicht `unwirksam`.
+  rechtsunwirksam, aber bis zur gerichtlichen Feststellung wirksam. Das Modell nennt das Ergebnis `wirksamBisFeststellung`, nicht `unwirksam`.
   Ob eine Kündigung ohne Grund in diesem Sinn „entgegen § 53“ ausgesprochen ist, folgt aus § 53 Abs 1 und 2 (Lesart).
 * **Grund.** Die Ziffern 1 bis 8 sind Beispiele („insbesondere“); ob ein sonst nicht genannter Umstand ein Grund ist, ist eine Wertung.
-* **Entlassung ohne Frist.** Das Oberösterreichische Gesetz kennt keine Fünf-Werktage-Regel. Schweigen über die Zeit ist kein Ausschluss:
+* **Entlassung ohne Frist.** Das Oberösterreichische Gesetz kennt keine Fünf-Werktage-Regel. Schweigen über die Zeit ist kein Ausschluss;
+  das Modell gibt für die Entlassung nur den Grund als Wertung aus (kein eigenes Ergebnis):
   das Modell nimmt keine Frist an.
 
 ## Rechtsprechung
@@ -70,13 +71,12 @@ die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung und die 
 
 * **Probe und Kündigung sind verschieden geregelt.** In der Probe braucht die Auflösung weder Schriftform noch Grund (§ 51 Abs 2), das
   Modell gibt dort `wirksam` aus (`probe_jederzeit`).
-* **Rechtsunwirksam heißt nicht sofort unwirksam.** Fehlt die Schriftform, ist die Kündigung bis zum Gerichtsbeschluss wirksam (`formfehler_bis_feststellung`).
+* **Rechtsunwirksam heißt nicht sofort unwirksam.** Fehlt die Schriftform, ist die Kündigung bis zur gerichtlichen Feststellung wirksam (`formfehler_bis_feststellung`).
   Das unterscheidet das Oberösterreichische Gesetz vom NÖ LVBG, wo § 60 Abs 4 „rechtsunwirksam“ ohne diesen Zusatz sagt.
 * **Lebensmonate.** Das Dienstverhältnis endet mit dem 780. Lebensmonat: das Modell rechnet ihn aus dem Geburtsdatum (Monatsende nach
   `Datum.plusMonate`, Lesart), mit Grenzbeispielen am Tag vor und am Tag des Monats (`endet_780_lebensmonate`).
 * **Die Staffel der Kündigungsfrist ist wie in Niederösterreich** (`frist_grenzen`, `frist_monoton`).
-* **Entlassung ohne Fünf-Werktage-Regel** (ausgewiesen, `entlassung_ohne_frist`): Das Gesetz setzt keine Zeitgrenze, die Entlassung wirkt
-  unabhängig von der Zeit nach Kenntnis; das ist ein Schweigen, kein Ausschluss.
+* **Keine Fünf-Werktage-Regel.** Das Gesetz setzt für die Entlassung keine Zeitgrenze; ein Schweigen ist kein Ausschluss.
 
 ## Nicht modelliert
 
@@ -88,7 +88,8 @@ die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung und die 
 * § 54 Abs 1a (Karenzfall mit eigener Frist) und Abs 2 bis 4 (Freistellung zur Stellensuche).
 * § 25a Abs 9 (Kündigungsschutz bei Teilzeit für Eltern, Verweis auf das MSchG, acht Wochen bei weiterer Erwerbstätigkeit): ein eigenes Vorhaben.
 * § 59 (Ersatz der Ausbildungskosten), § 56 (Abfertigung bei Dienstverhältnissen vor dem 1. 9. 2003).
-* Anfechtungsfristen (§ 51 Abs 6 und § 53 Abs 3) und das Kalenderende der Kündigungsfrist: Fristen mit dem Kalender, nicht in diesem Modul.
+* § 51 Abs 6 (Ausschlussfrist für Ansprüche aus der Beendigung) und das Kalenderende der Kündigungsfrist: Fristen mit dem Kalender, nicht in diesem Modul.
+* § 53 Abs 3 (Kündigungsbeschränkungen bei Mutterschaft gelten nach den allgemeinen gesetzlichen Vorschriften): nicht modelliert.
 
 -/
 
@@ -118,22 +119,23 @@ def kuendigungsfrist (monate : Nat) : Frist :=
   else .monate 5
 
 /-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart, siehe Kopf): ein Monat ist voll, wenn `beginn` um so viele Monate
-(Monatsende nach `Datum.plusMonate`) verschoben nicht nach `ende` liegt. Die Suche reicht bis 400 Monate. -/
+(Monatsende nach `Datum.plusMonate`) verschoben am Tag davor (`Datum.vortag`) nicht nach `ende` liegt; so endet der
+Monat, der am 15. Jänner beginnt, am 14. Juli (Lesart, Kopf). Die Suche reicht bis 400 Monate. -/
 def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
-  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)) ende)).length
+  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.vortag (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1))) ende)).length
 
 /-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1 bzw. Parallele). -/
 def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
   kuendigungsfrist (vollendeteMonate beginn ende)
 
-/-- Grenzen der Monatszählung mit Datum: am 14. Juli ist die Frist vom 15. Jänner noch fünf Monate alt, am 15. Juli sechs. -/
+/-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet am 14. Juli; am 13. Juli sind es fünf, am 14. Juli sechs volle Monate. -/
 theorem monate_grenze_datum :
-    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
+    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 6 := by
   decide
 
-/-- Monatsende: vom 31. Jänner ist am 29. Februar 2020 ein voller Monat (Klemmregel von `Datum.plusMonate`, Lesart). -/
+/-- Monatsende (Lesart, Klemmregel von `Datum.plusMonate`): der Monat vom 31. Jänner 2020 endet am 28. Februar 2020. -/
 theorem monatsende_datum :
-    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 := by
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 27⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 1 := by
   decide
 
 /-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
@@ -174,12 +176,12 @@ structure Kuendigung where
   /-- Ob der Kündigungsgrund vorliegt (§ 53 Abs 2, nicht erschöpfend): eine Wertung. -/
   grundVorliegend : Wertung
 
-/-- Kündigung des Dienstgebers. Reihenfolge: Schutzfrist, dann Form und Angabe (feststehend, vor der Wertung), dann die
-Befristung (`offen`), dann der Grund. -/
+/-- Kündigung des Dienstgebers. Reihenfolge: die Befristung (`offen`, § 53 Abs 1 gilt für unbestimmte Zeit), dann die Schutzfrist, dann Form und Angabe
+(feststehend, vor der Wertung), dann der Grund. -/
 def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
-  if k.dauerMonate < schutzfristMonate then .nichtGeregelt
+  if k.befristet then .offen
+  else if k.dauerMonate < schutzfristMonate then .nichtGeregelt
   else if !k.schriftlich || !k.grundAngegeben then .wirksamBisFeststellung
-  else if k.befristet then .offen
   else match k.grundVorliegend with
     | .ja => .wirksam
     | .nein => .wirksamBisFeststellung
@@ -192,15 +194,13 @@ def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
 /-- § 51 Abs 5: Das Dienstverhältnis endet mit Vollendung des 780. Lebensmonats, das heißt mit dem Tag, an dem die Person
 780 Monate nach ihrer Geburt erreicht (Monatsende nach `Datum.plusMonate`, Lesart), außer eine Fortsetzung wurde rechtzeitig
 vereinbart. -/
-def endetMitLebensmonat (geburt stichtag : AustrianLawLean.Grundlagen.Datum) (fortsetzungRechtzeitig : Bool) : Bool :=
-  AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate geburt 780) stichtag && !fortsetzungRechtzeitig
+def endetOhneFortsetzung (geburt stichtag : AustrianLawLean.Grundlagen.Datum) : Bool :=
+  AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate geburt 780) stichtag
 
-/-- Entlassung (§ 55 Abs 2): die Wirkung hängt nur am wichtigen Grund (Wertung); der Text setzt keine Zeitgrenze. -/
-def entlassungsErgebnis (grund : Wertung) : Wertung := grund
 
 /-- Austritt (§ 55 Abs 5): Dienstunfähigkeit ist ein ausdrücklich genannter Fall; ohne ihn bleibt es `offen`. -/
-def austrittBegruendet (dienstunfaehig : Bool) : Wertung :=
-  if dienstunfaehig then .ja else .offen
+def austrittBegruendet (dienstunfaehig gesundheitUnmoeglich : Bool) : Wertung :=
+  if dienstunfaehig || gesundheitUnmoeglich then .ja else .offen
 
 /-- Der Stichtag `JJJJMMTT`, bis zu dem die Fassungen verglichen sind (Geltungsbeginn im Kopf). -/
 def geprueftAb : Nat := 20210801
@@ -254,18 +254,19 @@ theorem beispiel_offen :
 theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
   decide
 
-/-- Lebensmonate: am Tag vor dem 780. Monat nach der Geburt noch nicht, am Tag selbst schon; eine rechtzeitig vereinbarte
-Fortsetzung hebt das Ende auf (§ 51 Abs 5). Die Geburt am 31. März 1960 (Monatsende) gibt den 31. März 2025. -/
+/-- Lebensmonate ohne Fortsetzung: am Tag vor dem 780. Monat nach der Geburt noch nicht, am Tag selbst schon (§ 51 Abs 5 Satz 1).
+Die Fortsetzung nach Satz 1 und die Verlängerungen bis zum 840. Lebensmonat sind nicht modelliert. Die Geburt am 31. März 1960 (Monatsende) gibt den 31. März 2025. -/
 theorem endet_780_lebensmonate :
-    endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 30⟩ false = false ∧ endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ false = true ∧
-    endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ true = false := by
+    endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 30⟩ = false ∧ endetOhneFortsetzung ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ = true := by
   decide
 
-/-- Entlassung ohne Zeitgrenze: die Wirkung hängt nur am Grund; der Text enthält keine Frist (ausgewiesen). -/
-theorem entlassung_ohne_frist (g : Wertung) : entlassungsErgebnis g = g := rfl
 
-/-- Austritt ohne den genannten Fall bleibt `offen`, nicht `nein`. -/
-theorem austritt_ohne_beispiel_offen : austrittBegruendet false = .offen := by
+/-- Zweiter Fall des § 55 Abs 5: die Dienstleistung ohne Schaden für die Gesundheit nicht mehr fortsetzen: `ja`. -/
+theorem austritt_gesundheit : austrittBegruendet false true = .ja := by
+  decide
+
+/-- Ohne einen der beiden genannten Fälle bleibt der Austritt `offen`, nicht `nein`. -/
+theorem austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
   decide
 
 /-- Vor dem geprüften Zeitraum sagt das Modell nichts (`none`). -/

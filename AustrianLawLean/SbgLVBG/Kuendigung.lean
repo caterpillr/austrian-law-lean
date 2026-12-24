@@ -75,7 +75,7 @@ anderes Gesetz, siehe `NOeLVBG/Kuendigung.lean`). Offen: die Auslegung der Schut
 ## Befunde
 
 * **Die Schutzfrist hängt an der Betriebszugehörigkeit** (`schutz_sieben_zwei`): sieben Jahre in Betrieben, zwei Jahre sonst (und bei Z 4a).
-* **Ärzte im ersten Jahr** haben eine Frist von einem Monat (`arzt_erstes_jahr_ein_monat`); die übrige Staffel bleibt unverändert (`frist_monoton`).
+* **Ärzte im ersten Jahr** haben eine Frist von einem Monat, solange weniger als zwölf volle Monate gelaufen sind (`arzt_erstes_jahr_ein_monat`); danach gilt die Staffel (`frist_monoton`).
 * **Probe ist jederzeit lösbar** (`probe_jederzeit`), wie in Oberösterreich; die Probe ist höchstens einen Monat (§ 11 Abs 1a), was das Modell
   nicht rechnet (Eingabe).
 * **Formfehler sind rechtsunwirksam** (`formfehler_unwirksam`): anders als in Oberösterreich, nicht bis zur Feststellung wirksam.
@@ -83,9 +83,12 @@ anderes Gesetz, siehe `NOeLVBG/Kuendigung.lean`). Offen: die Auslegung der Schut
 ## Nicht modelliert
 
 * § 66 Abs 2 Ziffern 1 bis 9 (Gründe): nur der allgemeine Grund als Wertung; Z 4a und Abs 2a (ein Jahr ab Diplom).
+* § 66 Abs 3 (Kündigungsbeschränkungen bei Mutterschaft nach den gesetzlichen Vorschriften).
+* Befristung (§ 11, § 64 Abs 1 Z 7): nur `offen`; keine Prüfung, ob eine Kündigungsmöglichkeit vereinbart ist.
+* Geltung ab 1. 7. 2027: das Modell sagt nichts (`kuendigungsErgebnisAm` liefert `none`).
 * § 66 Abs 2b (Kündigung weiblicher Vertragsbediensteter bei Pensionsanfall: wirksam erst mit dem Anfall).
 * § 66 Abs 4 (Anfechtung nach dem LPVG binnen sechs Monaten: Fristberechnung mit dem Kalender).
-* § 67 Abs 1 Staffel: das Modell nutzt die Staffel wie im NÖ Modul; die Wortlautvergleiche sind im ABGLEICH festgehalten.
+* § 67 Abs 1 Satz 1: die Staffel ist wörtlich gleich der des NÖ-Gesetzes; sie ist hier erneut formalisiert (Abweichungen: keine).
 * § 69 Abs 3 und 4 (strafgerichtliches Urteil, Staatsbürgerschaft), § 64 Abs 1 (andere Enden) und Abs 4 (Entgeltfortzahlung).
 * § 70 (Abfertigung bei Dienstverhältnissen vor dem 1. 1. 2003 oder Übergangsregeln): eigene Vorschriften.
 * Die Befristung (§ 11) und die Verlängerung: nicht hier.
@@ -117,27 +120,28 @@ def kuendigungsfrist (monate : Nat) : Frist :=
   else .monate 5
 
 /-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart, siehe Kopf): ein Monat ist voll, wenn `beginn` um so viele Monate
-(Monatsende nach `Datum.plusMonate`) verschoben nicht nach `ende` liegt. Die Suche reicht bis 400 Monate. -/
+(Monatsende nach `Datum.plusMonate`) verschoben am Tag davor (`Datum.vortag`) nicht nach `ende` liegt; so endet der
+Monat, der am 15. Jänner beginnt, am 14. Juli (Lesart, Kopf). Die Suche reicht bis 400 Monate. -/
 def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
-  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)) ende)).length
+  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.vortag (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1))) ende)).length
 
 /-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1 bzw. Parallele). -/
 def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
   kuendigungsfrist (vollendeteMonate beginn ende)
 
-/-- Grenzen der Monatszählung mit Datum: am 14. Juli ist die Frist vom 15. Jänner noch fünf Monate alt, am 15. Juli sechs. -/
+/-- Grenzen der Monatszählung mit Datum: der Monat vom 15. Jänner endet am 14. Juli; am 13. Juli sind es fünf, am 14. Juli sechs volle Monate. -/
 theorem monate_grenze_datum :
-    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
+    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 13⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 6 := by
   decide
 
-/-- Monatsende: vom 31. Jänner ist am 29. Februar 2020 ein voller Monat (Klemmregel von `Datum.plusMonate`, Lesart). -/
+/-- Monatsende (Lesart, Klemmregel von `Datum.plusMonate`): der Monat vom 31. Jänner 2020 endet am 28. Februar 2020. -/
 theorem monatsende_datum :
-    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 := by
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 27⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 1 := by
   decide
 
 /-- § 67 Abs 2: Ärzte in Basisausbildung oder Ausbildung zum Arzt für Allgemeinmedizin im ersten Jahr: ein Monat. -/
 def fristMitArzt (monate : Nat) (arztErstesJahr : Bool) : Frist :=
-  if arztErstesJahr then .monate 1 else kuendigungsfrist monate
+  if arztErstesJahr && decide (monate < 12) then .monate 1 else kuendigungsfrist monate
 
 /-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
 def Frist.rang : Frist → Nat
@@ -182,6 +186,9 @@ structure Kuendigung where
   schriftlich : Bool
   /-- Mit Angabe eines Grundes. -/
   grundAngegeben : Bool
+  /-- Das Dienstverhältnis ist befristet: § 64 Abs 1 Z 7 lässt es mit Zeitablauf enden; für die Kündigung befristeter Verhältnisse
+  sagt der Text nur, dass eine Kündigungsmöglichkeit vereinbart sein muss (Lesart: `offen`). -/
+  befristet : Bool
   /-- Die Kündigung stützt sich allein auf eine Bildungskarenz (§ 66 Abs 3a). -/
   nurBildungskarenz : Bool
   /-- Ob der Grund vorliegt (§ 66 Abs 2, nicht erschöpfend): eine Wertung. -/
@@ -204,10 +211,11 @@ inductive Ergebnis where
 instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
   AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
 
-/-- Kündigung des Dienstgebers (§ 66 Abs 1 und 2, § 64 Abs 3). Reihenfolge: Schutzfrist, dann Form und Angabe (feststehend), dann
-die Bildungskarenz (§ 66 Abs 3a, feststehend), dann der Grund. -/
+/-- Kündigung des Dienstgebers (§ 66 Abs 1 und 2, § 64 Abs 3). Reihenfolge: die Befristung (`offen`), dann die Schutzfrist, dann Form
+und Angabe (feststehend), dann die Bildungskarenz (§ 66 Abs 3a, feststehend), dann der Grund. -/
 def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
-  if k.dauerMonate < schutzfristMonate k.inBetrieb k.ausbildungZ4a then .nichtGeregelt
+  if k.befristet then .offen
+  else if k.dauerMonate < schutzfristMonate k.inBetrieb k.ausbildungZ4a then .nichtGeregelt
   else if !k.schriftlich || !k.grundAngegeben then .unwirksam
   else if k.nurBildungskarenz then .unwirksam
   else match k.grundVorliegend with
@@ -219,12 +227,10 @@ def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
 def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
   if aufProbe then some .wirksam else none
 
-/-- Entlassung (§ 69 Abs 2): die Wirkung hängt am wichtigen Grund (Wertung); der Text setzt keine Zeitgrenze. -/
-def entlassungsErgebnis (grund : Wertung) : Wertung := grund
 
 /-- Austritt (§ 69 Abs 5): Dienstunfähigkeit ist ein ausdrücklich genannter Fall; ohne ihn bleibt es `offen`. -/
-def austrittBegruendet (dienstunfaehig : Bool) : Wertung :=
-  if dienstunfaehig then .ja else .offen
+def austrittBegruendet (dienstunfaehig gesundheitUnmoeglich : Bool) : Wertung :=
+  if dienstunfaehig || gesundheitUnmoeglich then .ja else .offen
 
 /-- Der Stichtag `JJJJMMTT`: Beginn der geprüften Fassung (1. 8. 2022). -/
 def geprueftAb : Nat := 20220801
@@ -256,8 +262,9 @@ theorem frist_monoton (a b : Nat) (h : a ≤ b) :
   all_goals simp only [Frist.rang]
   all_goals omega
 
-/-- Ärzte im ersten Jahr: ein Monat, auch bei zwei Monaten Dienstzeit; danach die Staffel (§ 67 Abs 2). -/
-theorem arzt_erstes_jahr_ein_monat : fristMitArzt 11 true = .monate 1 ∧ fristMitArzt 11 false = .wochen 2 := by
+/-- Ärzte im ersten Jahr (weniger als zwölf volle Monate): ein Monat (§ 67 Abs 2); ab dem zwölften Monat gilt wieder die Staffel. -/
+theorem arzt_erstes_jahr_ein_monat : fristMitArzt 11 true = .monate 1 ∧ fristMitArzt 11 false = .wochen 2 ∧
+    fristMitArzt 30 true = kuendigungsfrist 30 := by
   decide
 
 /-- Schutzfrist: sieben Jahre in Betrieben (84 Monate), zwei Jahre sonst und bei Z 4a (24 Monate). -/
@@ -267,27 +274,27 @@ theorem schutz_sieben_zwei :
 
 /-- Vor der Schutzfrist schweigt § 66 Abs 1 (`nichtGeregelt`), auch bei Formfehlern. -/
 theorem nichtGeregelt_vor_schutzfrist :
-    kuendigungsErgebnis { dauerMonate := 83, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
+    kuendigungsErgebnis { dauerMonate := 83, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := false, nurBildungskarenz := false, grundVorliegend := .nein } = .nichtGeregelt := by
   decide
 
 /-- Formfehler: rechtsunwirksam, nicht bis zur Feststellung wirksam (§ 64 Abs 3), auch wenn der Grund feststeht. -/
 theorem formfehler_unwirksam :
-    kuendigungsErgebnis { dauerMonate := 90, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := false, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .unwirksam := by
   decide
 
 /-- Bildungskarenz allein ist kein Grund (§ 66 Abs 3a): `unwirksam`, auch wenn die übrigen Angaben stimmen. -/
 theorem bildungskarenz_kein_grund :
-    kuendigungsErgebnis { dauerMonate := 90, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := true, grundVorliegend := .ja } = .unwirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := true, grundVorliegend := .ja } = .unwirksam := by
   decide
 
 /-- Beispiel, das alle Annahmen erfüllt: 90 Monate in Betrieben, schriftlich mit Grund, Grund liegt vor: wirksam. -/
 theorem beispiel_wirksam :
-    kuendigungsErgebnis { dauerMonate := 90, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .wirksam := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .ja } = .wirksam := by
   decide
 
 /-- Der Grund ist eine offene Wertung: `offen`, nicht `nein`. -/
 theorem beispiel_offen :
-    kuendigungsErgebnis { dauerMonate := 90, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .offen } = .offen := by
+    kuendigungsErgebnis { dauerMonate := 90, befristet := false, inBetrieb := true, ausbildungZ4a := false, schriftlich := true, grundAngegeben := true, nurBildungskarenz := false, grundVorliegend := .offen } = .offen := by
   decide
 
 /-- Anrechnung: eine anrechenbare frühere Dienstzeit zählt zur eigenen (§ 60 Abs 10 über § 67 Abs 1). -/
@@ -306,11 +313,12 @@ theorem anrechnung_luecke_43 :
 theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
   decide
 
-/-- Entlassung ohne Zeitgrenze: die Wirkung hängt nur am Grund; der Text enthält keine Frist (ausgewiesen). -/
-theorem entlassung_ohne_frist (g : Wertung) : entlassungsErgebnis g = g := rfl
 
-/-- Austritt ohne den genannten Fall bleibt `offen`, nicht `nein`. -/
-theorem austritt_ohne_beispiel_offen : austrittBegruendet false = .offen := by
+/-- Zweiter Fall des § 69 Abs 5: Dienstleistung ohne Schaden für die Gesundheit nicht mehr möglich: `ja`. -/
+theorem austritt_gesundheit : austrittBegruendet false true = .ja := by
+  decide
+
+theorem austritt_ohne_beispiel_offen : austrittBegruendet false false = .offen := by
   decide
 
 /-- Nach dem Ende der Geltung (1. 7. 2027) sagt das Modell nichts: `none`. -/
