@@ -65,10 +65,11 @@ Zitate (Wortlaut RIS):
   zur Erschließung einer gleichsam dauernden Einnahmequelle nutzen (Tarif, der je angefangenen Monat bemaß, als gesetzwidrig aufgehoben). **Zahlen** zu heutigen Tarifposten liefert der Rechtssatz nicht.
 * Die Suche im RIS (VfGH, VwGH) nach „Verwaltungsabgabe Tarif“ ergab sonst keinen Rechtssatz zu den Landes-Verwaltungsabgabengesetzen. Die Aussagen des Moduls (Höchstbetrag, Tarifposten, Befreiungen) beruhen ausschließlich auf dem Wortlaut.
   Der **Fall** (`Faelle.Landesabgaben2`) ist erfunden und kein Praxisfall.
-* Zur Befreiung bei Geburt (Suche im RIS am 24. 12. 2026, Rechtssätze und Texte): VwGH „Verwaltungsabgabe Geburt“ drei Treffer
-  (2013/01/0048 bis 0050, Staatsbürgerschaft, die Abgabe nur am Rande), VwGH „unmittelbar durch die Geburt“ und „Verwaltungsabgabe
-  Staatsbürgerschaftsnachweis Kind“ keine, VfGH „Verwaltungsabgabe Geburt“ keine, LVwG „Verwaltungsabgabe Geburt“ drei Treffer ohne
-  Bezug zur Befreiung. Zum Zusammenhang und zur Unmittelbarkeit wurde keine Entscheidung gefunden.
+* Zur Befreiung bei Geburt (Suche im RIS am 24. 12. 2026, Rechtssätze und Texte): VwGH ‚Verwaltungsabgabe Geburt‘ drei Treffer
+  (2013/01/0048 bis 0050, Staatsbürgerschaft, die Abgabe nur am Rande), VwGH ‚unmittelbar durch die Geburt‘ und ‚Verwaltungsabgabe
+  Staatsbürgerschaftsnachweis Kind‘ keine, VfGH ‚Verwaltungsabgabe Geburt‘ keine, LVwG ‚Verwaltungsabgabe Geburt‘ drei Treffer ohne
+  Bezug zur Befreiung. Nach den Normen wurde nur für Oberösterreich beim LVwG gesucht (keine Treffer, Schreibweise der Norm nicht
+  bestätigt); von 13 LVwG-Treffern zum Gesetzesnamen wurde nur die Trefferliste gelesen. Zum Zusammenhang und zur Unmittelbarkeit wurde keine Entscheidung gefunden.
 
 ## Geltungsbeginn
 
@@ -91,7 +92,7 @@ nicht festgestellt.
 * **Salzburg: kein Höchstbetrag im Gesetz.** Das Gesetz ermächtigt die Landesregierung zum Tarif mit festen Beträgen und lässt nur „allenfalls den Betrag, der in diesem Fall für den einzelnen abgabepflichtigen Tatbestand nicht überschritten werden darf“, im Tarif festlegen (§ 3 Abs 1 Z 2 lit b);
   eine gesetzliche Obergrenze gibt es nicht (`sbg_kein_hoechstbetrag`). Die Tarifpost für Bescheide im Privatinteresse beträgt 46 Euro, für Bescheinigungen 24 Euro (die Tarifposten 1 und 2 der Anlage; so seit der Valorisierung 2024, LGBl. Nr. 89/2023).
   **Die Beträge sind wertgesichert:** Nach § 3 Abs 6 verändern sich die Tarifbeträge mit Wirkung ab 1. Jänner eines Jahres, wenn der Verbraucherpreisindex 2005 (Juni des Vorjahres) gegenüber dem Basisjahr um mehr als 5 % gestiegen ist; die neuen Beträge sind im Landesgesetzblatt kundzumachen. Eine Kundmachung für 1. 1. 2027 wurde bis 7. 12. 2026 nicht gefunden; ob die Schwelle erreicht ist, wurde nicht gerechnet. Das Modell antwortet für 2027 daher `geltenderWertNichtGelesen`, nicht „unverändert“.
-* **Befreiung bei Geburt: fünf Länder, fünf Reichweiten.** Burgenland und Steiermark befreien nur die **Landes**verwaltungsabgaben (Staatsbürgerschaftsnachweis, Burgenland auch Schriften); Kärnten und Oberösterreich alle Amtshandlungen, die unmittelbar durch die Geburt veranlasst sind,
+* **Befreiung bei Geburt: fünf Länder, vier Reichweiten** (Kärnten und Oberösterreich gleich). Burgenland und Steiermark befreien nur die **Landes**verwaltungsabgaben (Staatsbürgerschaftsnachweis, Burgenland auch Schriften); Kärnten und Oberösterreich alle Amtshandlungen, die unmittelbar durch die Geburt veranlasst sind,
   ausgenommen (in beiden Ländern mit gleichem Wortlaut) die Verleihung der Staatsbürgerschaft, die Erstreckung der Verleihung und ein damit im Zusammenhang stehender Staatsbürgerschaftsnachweis (`geburt_verleihung_ausgenommen`);
   Salzburg nur Bestätigungen (`geburt_reichweiten`). Die Steiermark befreit auch die mit dem Nachweis im Zusammenhang stehenden Amtshandlungen, das Burgenland nennt sie als Beispiel der befreiten Schriften (`geburt_zusammenhang_nachweis`). In Niederösterreich, Tirol, Vorarlberg und Wien wurde im gelesenen Gesetz keine Befreiung gefunden (nicht „gibt es nicht“, der Tarif könnte sie enthalten).
 * **Zusammentreffen mehrerer Tarifposten.** Das Burgenland nimmt bei **einer** Amtshandlung nur den höchsten Satz (Verordnung § 1 Abs 3); Salzburg verlangt bei mehreren Amtshandlungen eines Geschäftsfalls alle Abgaben nebeneinander (§ 5 Abs 2). Das sind verschiedene Fälle
@@ -107,7 +108,8 @@ nicht festgestellt.
 * Die Besonderen Teile der Tarife (Bauwesen, Staatsbürgerschaft, Gewerbe u. a.), Tarifposten nach Fläche oder Baumasse, Mindest- und Höchstabgaben je Tarifpost, Sonderhöchstbeträge, Zusammentreffen im Übrigen.
 * Befreiungen außer der bei Geburt (Rechtsträger der Vollziehung, Gebietskörperschaften, Katastrophenschäden, Berufsvertretungen, Wien § 3 Abs 3 Fahrrad, Salzburg § 2 Abs 1 Z 7, Bescheide über den Erwerb der Staatsbürgerschaft durch Anzeige nach Kärnten § 1 Abs 5 Z 3 und Steiermark § 1 Abs 5a Z 2).
 * Befreiungen bei Geburt in den Verordnungen über die Gemeindeverwaltungsabgaben. Die Burgenländische Gemeinde-Verwaltungsabgabenverordnung 2014
-  samt Tarif enthält keine (gelesen am 24. 12. 2026); die steirische Gemeinde-Verwaltungsabgaben-Verordnung 2026 wurde im RIS nicht gefunden.
+  samt Tarif enthält keine (gelesen am 24. 12. 2026); den Text der steirischen Gemeinde-Verwaltungsabgaben-Verordnung 2026 hat die Titelsuche der Landesnormen nicht geliefert, er ist für diese Frage nicht geprüft.
+* Amtshandlungen im Zusammenhang mit einem Nachweis nach Verleihung oder Erstreckung (kein eigener `Gegenstand`).
 * Ob ein Zusammenhang mit einer Verleihung oder mit dem Nachweis besteht (mit der Wahl des `Gegenstand` vorausgesetzt), Nachsicht, Zahlungsarten, Vorauszahlung, Eintritt der Abgabepflicht, Erstattung (Salzburg § 4).
 * Die Verwaltungsabgaben des Bundes (Bundesverwaltungsabgabenverordnung, `BVwAbgV.Tarif`) und die Gebühren des Bundes.
 * Die Höhe der Tarifposten im Besonderen Teil, Kommissionsgebühren (Wien, Salzburg) und die Wertsicherung in Wien (Schwelle 3 vH, Stichtag 30. Juni, erste Valorisierung nach dem 30. 6. 2027).
@@ -115,7 +117,7 @@ nicht festgestellt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Landes- und Gemeindeverwaltungsabgaben der neun Länder: Höchstbetrag im Einzelfall (Grundbetrag des Gesetzes und geltender Wert getrennt: Kärnten 872 und 1.567 Euro, Niederösterreich 1.000 und 1.417 Euro, Salzburg ohne Höchstbetrag), zwei allgemeine Tarifposten je Ebene und Land (Wien, Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark mit Kundmachungen 2026, Tirol, Vorarlberg), Befreiung bei Geburt (fünf Reichweiten), Zusammentreffen mehrerer Ansätze (Burgenland höchster Satz, Salzburg nebeneinander); VfGH V77/86 | `hoechstbetrag_grund_und_geltend`, `ktn_posten_ueber_grundbetrag`, `noe_ab_2027_nicht_gelesen`, `stmk_drei_werte`, `sbg_kein_hoechstbetrag`, `bgld_zwei_tarife`, `ein_tarif`, `tarifposten_im_rahmen`, `geburt_reichweiten`, `geburt_frist`, `geburt_nicht_gefunden`, `bgld_hoechster_satz`, `sbg_nebeneinander`
+-- Modultabelle: Landes- und Gemeindeverwaltungsabgaben der neun Länder: Höchstbetrag im Einzelfall (Grundbetrag des Gesetzes und geltender Wert getrennt: Kärnten 872 und 1.567 Euro, Niederösterreich 1.000 und 1.417 Euro, Salzburg ohne Höchstbetrag), zwei allgemeine Tarifposten je Ebene und Land (Wien, Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark mit Kundmachungen 2026, Tirol, Vorarlberg), Befreiung bei Geburt (vier Reichweiten in fünf Ländern), Zusammentreffen mehrerer Ansätze (Burgenland höchster Satz, Salzburg nebeneinander); VfGH V77/86 | `hoechstbetrag_grund_und_geltend`, `ktn_posten_ueber_grundbetrag`, `noe_ab_2027_nicht_gelesen`, `stmk_drei_werte`, `sbg_kein_hoechstbetrag`, `bgld_zwei_tarife`, `ein_tarif`, `tarifposten_im_rahmen`, `geburt_reichweiten`, `geburt_frist`, `geburt_nicht_gefunden`, `bgld_hoechster_satz`, `sbg_nebeneinander`
 
 namespace AustrianLawLean.LandesAbg.Verwaltungsabgaben
 
@@ -204,9 +206,11 @@ inductive Gegenstand where
   /-- Staatsbürgerschaftsnachweis für das Kind, der **nicht** mit einer Verleihung oder Erstreckung der Verleihung zusammenhängt
       (sonst `nachweisZurVerleihung`). -/
   | nachweis
-  /-- Sonstige Bestätigung, die unmittelbar durch die Geburt veranlasst ist. -/
+  /-- Sonstige Bestätigung, die unmittelbar durch die Geburt veranlasst ist und nicht mit dem Nachweis zusammenhängt
+      (außerhalb Salzburgs sonst `veranlassteAmtshandlungZumNachweis`). -/
   | bestaetigung
-  /-- Sonstige Amtshandlung, unmittelbar durch die Geburt veranlasst. -/
+  /-- Sonstige Amtshandlung, unmittelbar durch die Geburt veranlasst, ohne Zusammenhang mit dem Nachweis (sonst
+      `veranlassteAmtshandlungZumNachweis`). -/
   | sonstigeAmtshandlung
   /-- Verleihung der Staatsbürgerschaft. -/
   | verleihung
@@ -214,11 +218,13 @@ inductive Gegenstand where
   | erstreckungVerleihung
   /-- Staatsbürgerschaftsnachweis, der mit einer Verleihung oder Erstreckung der Verleihung im Zusammenhang steht. -/
   | nachweisZurVerleihung
-  /-- Amtshandlung im Zusammenhang mit der Ausstellung des Nachweises des Kindes, von der nicht schon feststeht, dass sie
-      unmittelbar durch die Geburt veranlasst ist (sonst `sonstigeAmtshandlung`). Ob der Zusammenhang besteht, beurteilt wer den
+  /-- Amtshandlung im Zusammenhang mit der Ausstellung des Nachweises (`nachweis`) des Kindes, von der nicht feststeht, dass sie
+      unmittelbar durch die Geburt veranlasst ist (sonst `veranlassteAmtshandlungZumNachweis`). Ob der Zusammenhang besteht, beurteilt wer den
       Fall einordnet; das Modell prüft ihn nicht. `monate` zählt hier bis zur Ausstellung des Nachweises und der Amtshandlung;
       fallen die beiden auseinander, entscheidet das Modell nicht. -/
   | amtshandlungZumNachweis
+  /-- Wie `amtshandlungZumNachweis`, aber unmittelbar durch die Geburt veranlasst (beides zugleich). -/
+  | veranlassteAmtshandlungZumNachweis
   deriving DecidableEq, Repr
 
 /-- Das Ergebnis der Befreiungsprüfung. -/
@@ -234,7 +240,7 @@ inductive Befreiung where
 /-- Befreiung von der Verwaltungsabgabe bei Geburt eines Kindes, `monate` nach der Geburt (bis einschließlich 24 Monate).
 Kärnten § 1 Abs 5 Z 1 und Oberösterreich § 1 Abs 2 lit e: Verleihung, Erstreckung und der damit zusammenhängende Nachweis
 sind ausgenommen; ob eine bloß mit dem Nachweis zusammenhängende Amtshandlung „unmittelbar durch die Geburt“ veranlasst ist,
-sagt der Wortlaut nicht (`nichtGeregelt`). Burgenland § 2 Abs 4 nennt neben dem Nachweis „in diesem Zusammenhang stehende
+sagt der Wortlaut nicht (bis 24 Monate `nichtGeregelt`, danach `nichtBefreit`). Burgenland § 2 Abs 4 nennt neben dem Nachweis „in diesem Zusammenhang stehende
 Amtshandlungen“ als Beispiel der befreiten Schriften; zum Nachweis nach einer Verleihung sagt er nichts (`nichtGeregelt`, Lesart:
 offen, ob er unmittelbar durch die Geburt veranlasst ist). Steiermark § 1 Abs 5a Z 1 befreit „die Ausstellung des
 Staatsbürgerschaftsnachweises für Kinder“ innerhalb der zwei Jahre ohne Ausnahme für die Art des Erwerbs (Lesart: auch nach
@@ -245,8 +251,8 @@ def geburtBefreit (l : Land) (e : Ebene) (g : Gegenstand) (monate : Nat) : Befre
   | .kaernten | .oberoesterreich =>
       match g with
       | .verleihung | .erstreckungVerleihung | .nachweisZurVerleihung => .nichtBefreit
-      | .amtshandlungZumNachweis => .nichtGeregelt
-      | .nachweis | .bestaetigung | .sonstigeAmtshandlung => if frist then .befreit else .nichtBefreit
+      | .amtshandlungZumNachweis => if frist then .nichtGeregelt else .nichtBefreit
+      | .nachweis | .bestaetigung | .sonstigeAmtshandlung | .veranlassteAmtshandlungZumNachweis => if frist then .befreit else .nichtBefreit
   | .salzburg =>
       match g with
       | .bestaetigung => if frist then .befreit else .nichtBefreit
@@ -256,12 +262,15 @@ def geburtBefreit (l : Land) (e : Ebene) (g : Gegenstand) (monate : Nat) : Befre
       | .land, .nachweis => if frist then .befreit else .nichtBefreit
       | .land, .bestaetigung => if frist then .befreit else .nichtBefreit
       | .land, .amtshandlungZumNachweis => if frist then .befreit else .nichtBefreit
+      | .land, .veranlassteAmtshandlungZumNachweis => if frist then .befreit else .nichtBefreit
+      | .land, .nachweisZurVerleihung => if frist then .nichtGeregelt else .nichtBefreit
       | _, _ => .nichtGeregelt
   | .steiermark =>
       match e, g with
       | .land, .nachweis => if frist then .befreit else .nichtBefreit
       | .land, .nachweisZurVerleihung => if frist then .befreit else .nichtBefreit
       | .land, .amtshandlungZumNachweis => if frist then .befreit else .nichtBefreit
+      | .land, .veranlassteAmtshandlungZumNachweis => if frist then .befreit else .nichtBefreit
       | _, _ => .nichtGeregelt
   | _ => .nichtGefunden
 
@@ -359,8 +368,9 @@ example : geburtBefreit .kaernten .land .nachweis 6 = .befreit ∧
   ⟨by decide, (geburt_verleihung_ausgenommen .land 6 .kaernten (.inl rfl)).2.2⟩
 
 /-- Amtshandlungen im Zusammenhang mit dem Nachweis: Burgenland und Steiermark befreien sie bei den Landesverwaltungsabgaben
-    bis 24 Monate und danach nicht; bei den Gemeindeverwaltungsabgaben, in Kärnten, Oberösterreich und Salzburg sagt der gelesene
-    Wortlaut zu ihnen nichts. -/
+    bis 24 Monate und danach nicht. Sind sie zugleich unmittelbar durch die Geburt veranlasst, befreien auch Kärnten und
+    Oberösterreich; steht das nicht fest, nennt ihr Wortlaut den bloßen Zusammenhang nicht. Bei den Gemeindeverwaltungsabgaben
+    (Burgenland, Steiermark) und in Salzburg sagt der gelesene Wortlaut zum Zusammenhang nichts. -/
 theorem geburt_zusammenhang_nachweis :
     geburtBefreit .burgenland .land .amtshandlungZumNachweis 24 = .befreit ∧
     geburtBefreit .burgenland .land .amtshandlungZumNachweis 25 = .nichtBefreit ∧
@@ -370,7 +380,14 @@ theorem geburt_zusammenhang_nachweis :
     geburtBefreit .burgenland .gemeinde .amtshandlungZumNachweis 6 = .nichtGeregelt ∧
     geburtBefreit .kaernten .land .amtshandlungZumNachweis 6 = .nichtGeregelt ∧
     geburtBefreit .oberoesterreich .land .amtshandlungZumNachweis 6 = .nichtGeregelt ∧
-    geburtBefreit .salzburg .land .amtshandlungZumNachweis 6 = .nichtGeregelt := by decide
+    geburtBefreit .salzburg .land .amtshandlungZumNachweis 6 = .nichtGeregelt ∧
+    geburtBefreit .kaernten .land .amtshandlungZumNachweis 25 = .nichtBefreit ∧
+    geburtBefreit .burgenland .land .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
+    geburtBefreit .steiermark .land .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
+    geburtBefreit .kaernten .gemeinde .veranlassteAmtshandlungZumNachweis 24 = .befreit ∧
+    geburtBefreit .oberoesterreich .land .veranlassteAmtshandlungZumNachweis 25 = .nichtBefreit ∧
+    geburtBefreit .burgenland .land .nachweisZurVerleihung 25 = .nichtBefreit ∧
+    geburtBefreit .burgenland .land .nachweisZurVerleihung 6 = .nichtGeregelt := by decide
 
 /-- Nach Ablauf der zwei Jahre ist die Amtshandlung nicht mehr befreit (30 Monate nach der Geburt). -/
 theorem geburt_frist :
