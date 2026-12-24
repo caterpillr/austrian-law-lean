@@ -32,6 +32,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],

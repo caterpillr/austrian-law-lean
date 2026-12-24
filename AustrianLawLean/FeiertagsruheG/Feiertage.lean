@@ -26,8 +26,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Zu diesem Modul nicht abgefragt; die Rechtsprechung zu den Feiertagen des ARG steht in `AustrianLawLean.ARG.Feiertage`.
 
+## Geltungszeit
+
+§ 7a ARG gilt in dieser Fassung seit dem 22. März 2019 (BGBl. I Nr. 22/2019); davor geben `giltFuer`, `bekanntgabe` und `folge` keine
+Antwort. Eine frühere Bestimmung § 7a ist 1995 außer Kraft getreten und nicht modelliert.
+
 ## Befunde
 
+* **Verspätet (`folge_verspaetet`):** Wer den Tag nicht rechtzeitig und schriftlich bekannt gibt, kann ihn nach § 7a nicht einseitig
+  antreten; dann gelten die allgemeinen Urlaubsregeln.
 * **Gleiche Tage (`feiertageFrg_wie_arg`, `istFeiertag_wie_arg`):** Die Liste des Feiertagsruhegesetzes und die des § 7 Abs 2 ARG nennen in
   jedem Jahr dieselben dreizehn Tage. Der Karfreitag, der 24. und der 31. Dezember fehlen in beiden.
 * **Persönlicher Feiertag (`persoenlicherFeiertag_beispiele`, `folge_arbeit_doppelt`):** Er ist kein zusätzlicher freier Tag, sondern ein
@@ -36,6 +43,8 @@ Zu diesem Modul nicht abgefragt; die Rechtsprechung zu den Feiertagen des ARG st
 
 **Annahmen:**
 
+* `folge` setzt voraus, dass man den Tag überhaupt noch bestimmen kann (`bestimmbar`): einmal pro Urlaubsjahr und nur solange Urlaub zusteht.
+* Mit dem Antritt oder der Arbeit auf Ersuchen ist das Recht für dieses Urlaubsjahr verbraucht (Abs 2).
 * „Drei Monate im Vorhinein“: derselbe Monatstag drei Monate vor dem Urlaubstag, fehlt er, der letzte Tag jenes Monats (wie § 902 Abs 2 ABGB).
 * Fällt dieser letzte Tag auf einen Sonn- oder Feiertag, ist offen, ob die Erklärung schon am Werktag davor zugehen muss
   (zurückberechnete Frist, `Grundlagen.Fristende`).
@@ -43,12 +52,12 @@ Zu diesem Modul nicht abgefragt; die Rechtsprechung zu den Feiertagen des ARG st
 ## Nicht modelliert
 
 * Die §§ 2 bis 7 des Feiertagsruhegesetzes (Ruhe und Entgelt, soweit nicht das ARG gilt, Bergbau, Außerkrafttreten, Vollziehung).
-* Was gilt, wenn jemand ohne Ersuchen des Arbeitgebers arbeitet, und Regeln des Landesrechts für Bedienstete der Länder und Gemeinden.
+* Was gilt, wenn die Bekanntgabe verspätet oder mündlich ist (nur das allgemeine Urlaubsrecht), was gilt, wenn jemand ohne Ersuchen des Arbeitgebers arbeitet, und Regeln des Landesrechts für Bedienstete der Länder und Gemeinden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 1 § 1 Feiertagsruhegesetz 1957, § 7a ARG | `feiertageFrg_wie_arg`, `persoenlicherFeiertag_beispiele`, `folge_arbeit_doppelt`
+-- Modultabelle: Art 1 § 1 Feiertagsruhegesetz 1957, § 7a ARG | `feiertageFrg_wie_arg`, `persoenlicherFeiertag_beispiele`, `folge_arbeit_doppelt`, `folge_verspaetet`
 
 namespace AustrianLawLean.FeiertagsruheG.Feiertage
 
@@ -81,33 +90,56 @@ theorem feiertage_2026_beispiele :
     istFeiertag ⟨2026, 12, 8⟩ = true ∧ istFeiertag ⟨2026, 4, 3⟩ = false ∧
     istFeiertag ⟨2026, 12, 24⟩ = false ∧ istFeiertag ⟨2026, 12, 31⟩ = false := by decide +kernel
 
+/-- 2027: die dreizehn Tage als Daten; Ostersonntag ist der 28. März. -/
+theorem feiertage_2027 :
+    feiertage 2027 =
+      [tagNr 2027 1 1, tagNr 2027 1 6, tagNr 2027 3 29, tagNr 2027 5 1, tagNr 2027 5 6,
+       tagNr 2027 5 17, tagNr 2027 5 27, tagNr 2027 8 15, tagNr 2027 10 26, tagNr 2027 11 1,
+       tagNr 2027 12 8, tagNr 2027 12 25, tagNr 2027 12 26] := by decide +kernel
+
 /-! ## Der persönliche Feiertag (§ 7a ARG) -/
 
-/-- Für wen § 7a gilt. -/
+/-- Für wen § 7a gilt. Die Gruppen schließen einander aus. -/
 inductive Gruppe where
-  /-- Arbeitnehmer im Geltungsbereich des ARG. -/
+  /-- Arbeitnehmer im Geltungsbereich des ARG (auch Bedienstete von Ländern und Gemeinden in Betrieben). -/
   | arbeitnehmerArg
   /-- Personen nach § 1 Abs 2 Z 2 bis 9 ARG, die sonst vom ARG ausgenommen sind. -/
   | ausgenommenZ2bis9
-  /-- Öffentlich Bedienstete mit bundesgesetzlich geregeltem Dienstverhältnis. -/
+  /-- Öffentlich Bedienstete, deren Dienstverhältnis bundesgesetzlich geregelt ist (auch Landeslehrpersonen nach dem LDG). -/
   | bundesDienstrecht
   /-- Ausbildungsverhältnisse im Bundesdienst. -/
   | ausbildungBund
-  /-- Bedienstete eines Landes oder einer Gemeinde außerhalb der Betriebe (§ 1 Abs 2 Z 1 ARG). -/
-  | landOderGemeinde
+  /-- Bedienstete eines Landes oder einer Gemeinde außerhalb der Betriebe, deren Dienstverhältnis landesgesetzlich geregelt ist. -/
+  | landesDienstrecht
   deriving DecidableEq, Repr
 
-/-- Gilt der persönliche Feiertag für die Gruppe? Für Bedienstete der Länder und Gemeinden sagen die beiden Bestimmungen nichts (`none`):
-    dort gilt deren eigenes Recht.
+/-- Die Antwort, ob § 7a für jemanden gilt. -/
+inductive Anwendung where
+  /-- § 7a gilt, unmittelbar oder sinngemäß. -/
+  | gilt
+  /-- Die beiden Bestimmungen sagen nichts; es kommt auf das Dienstrecht des Landes an. -/
+  | eigenesRecht
+  /-- Vor dem 22. März 2019: die Fassung gibt es noch nicht. -/
+  | nichtInGeltung
+  deriving DecidableEq, Repr
+
+/-- Galt § 7a am Tag `am` (seit dem 22. März 2019)?
+    * @key 10008541/p7a/abs1/satz1 -/
+def inGeltung (am : Datum) : Bool := decide (tagNr 2019 3 22 ≤ am.toTag)
+
+/-- Gilt der persönliche Feiertag am Tag `am` für die Gruppe? Für landesrechtlich Bedienstete sagen die beiden Bestimmungen nichts.
     * @key 10008541/p7a/abs3
     * @key 10008168/art1p1/abs2
     * @key 10008168/art1p1/abs3 -/
-def giltFuer : Gruppe → Option Bool
-  | .arbeitnehmerArg => some true
-  | .ausgenommenZ2bis9 => some true
-  | .bundesDienstrecht => some true
-  | .ausbildungBund => some true
-  | .landOderGemeinde => none
+def giltFuer (am : Datum) (g : Gruppe) : Anwendung :=
+  if inGeltung am then
+    match g with
+    | .arbeitnehmerArg => .gilt
+    | .ausgenommenZ2bis9 => .gilt
+    | .bundesDienstrecht => .gilt
+    | .ausbildungBund => .gilt
+    | .landesDienstrecht => .eigenesRecht
+  else .nichtInGeltung
 
 /-- § 7a Abs 1 Satz 1: Man kann den Tag bestimmen, wenn man das Recht in diesem Urlaubsjahr noch nicht ausgeübt hat und noch Urlaub zusteht.
     * @key 10008541/p7a/abs1/satz1 -/
@@ -121,13 +153,16 @@ def spaetestens (urlaubstag : Datum) : Datum :=
   let monat := if urlaubstag.monat ≤ 3 then urlaubstag.monat + 9 else urlaubstag.monat - 3
   ⟨jahr, monat, min urlaubstag.tag (Datum.tageImMonat jahr monat)⟩
 
-/-- § 7a Abs 1 Satz 2: Ist die am Tag `am` zugegangene Bekanntgabe in Ordnung? Ohne Schriftform nein; sonst zurückberechnete Frist
-    (`offen`, wenn der letzte Tag auf einen Sonn- oder Feiertag fällt und die Erklärung genau dazwischen liegt).
+/-- § 7a Abs 1 Satz 2: Ist die am Tag `am` zugegangene Bekanntgabe für den Urlaubstag in Ordnung? Ohne Schriftform nein; sonst
+    zurückberechnete Frist (`offen`, wenn der letzte Tag auf einen Sonn- oder Feiertag fällt und die Erklärung genau dazwischen liegt).
+    Für einen Urlaubstag vor dem 22. März 2019 keine Antwort (`none`).
     * @key 10008541/p7a/abs1/satz2 -/
-def bekanntgabe (urlaubstag : Datum) (schriftlich : Bool) (am : Datum) : Wertung :=
-  if schriftlich then
-    (Fristfunktion.rueckwaerts.ende (argKalender .offen) (spaetestens urlaubstag).toTag).rechtzeitig am.toTag
-  else .nein
+def bekanntgabe (urlaubstag : Datum) (schriftlich : Bool) (am : Datum) : Option Wertung :=
+  if inGeltung urlaubstag then
+    some (if schriftlich then
+      (Fristfunktion.rueckwaerts.ende (argKalender .offen) (spaetestens urlaubstag).toTag).rechtzeitig am.toTag
+    else .nein)
+  else none
 
 /-- Was aus dem bestimmten Tag wird. -/
 structure Folge where
@@ -139,33 +174,73 @@ structure Folge where
   rechtVerbraucht : Bool
   deriving DecidableEq, Repr
 
-/-- § 7a Abs 2: Wer nicht arbeitet, hat den Urlaubstag verbraucht und bekommt das Urlaubsentgelt; wer auf Ersuchen arbeitet, behält den
-    Urlaubstag und bekommt beide Entgelte. Arbeit ohne Ersuchen regelt die Bestimmung nicht (`none`).
+/-- Das Ergebnis des § 7a für den bestimmten Tag. -/
+inductive Ergebnis where
+  /-- Die Bekanntgabe war zu spät oder nicht schriftlich: § 7a greift nicht. -/
+  | nichtWirksam
+  /-- Ob die Bekanntgabe rechtzeitig war, ist offen. -/
+  | offen
+  /-- § 7a greift mit dieser Folge. -/
+  | wirkt (f : Folge)
+  /-- Arbeit ohne Ersuchen: nicht geregelt. -/
+  | nichtGeregelt
+  /-- Urlaubstag vor dem 22. März 2019. -/
+  | nichtInGeltung
+  deriving DecidableEq, Repr
+
+/-- § 7a Abs 1 und 2: Zuerst die Bekanntgabe, dann die Folge: Wer nicht arbeitet, hat den Urlaubstag verbraucht und bekommt das
+    Urlaubsentgelt; wer auf Ersuchen arbeitet, behält den Urlaubstag und bekommt beide Entgelte.
+    * @key 10008541/p7a/abs1/satz2
     * @key 10008541/p7a/abs2 -/
-def folge (urlaubsentgelt arbeitsentgelt : Nat) (ersucht gearbeitet : Bool) : Option Folge :=
-  match ersucht, gearbeitet with
-  | _, false => some ⟨urlaubsentgelt, false, true⟩
-  | true, true => some ⟨urlaubsentgelt + arbeitsentgelt, true, true⟩
-  | false, true => none
+def folge (urlaubstag : Datum) (schriftlich : Bool) (am : Datum) (urlaubsentgelt arbeitsentgelt : Nat) (ersucht gearbeitet : Bool) :
+    Ergebnis :=
+  match bekanntgabe urlaubstag schriftlich am with
+  | none => .nichtInGeltung
+  | some .nein => .nichtWirksam
+  | some .offen => .offen
+  | some .ja =>
+    match ersucht, gearbeitet with
+    | _, false => .wirkt ⟨urlaubsentgelt, false, true⟩
+    | true, true => .wirkt ⟨urlaubsentgelt + arbeitsentgelt, true, true⟩
+    | false, true => .nichtGeregelt
 
-/-- Bei gleich hohem Urlaubs- und Arbeitsentgelt ist es das Doppelte, und der Urlaubstag bleibt. -/
-theorem folge_arbeit_doppelt (e : Nat) : folge e e true true = some ⟨2 * e, true, true⟩ := by
-  simp only [folge, Nat.two_mul]
+/-- Rechtzeitig bekannt gegeben, auf Ersuchen gearbeitet, bei gleich hohem Urlaubs- und Arbeitsentgelt: das Doppelte, und der Urlaubstag bleibt. -/
+theorem folge_arbeit_doppelt (u am : Datum) (e : Nat) (h : bekanntgabe u true am = some .ja) :
+    folge u true am e e true true = .wirkt ⟨2 * e, true, true⟩ := by
+  simp only [folge, h, Nat.two_mul]
 
-/-- Ohne Arbeit gibt es das einfache Entgelt und der Urlaubstag ist weg, ob nun gefragt wurde oder nicht. -/
-theorem folge_ohne_arbeit (u a : Nat) (ersucht : Bool) : folge u a ersucht false = some ⟨u, false, true⟩ := by
-  cases ersucht <;> rfl
+/-- Rechtzeitig und ohne Arbeit: das einfache Entgelt und der Urlaubstag ist weg, ob nun gefragt wurde oder nicht. -/
+theorem folge_ohne_arbeit (u am : Datum) (e a : Nat) (ersucht : Bool) (h : bekanntgabe u true am = some .ja) :
+    folge u true am e a ersucht false = .wirkt ⟨e, false, true⟩ := by
+  cases ersucht <;> simp only [folge, h]
 
 /-- Arbeit ohne Ersuchen ist nicht geregelt. -/
-theorem folge_ohne_ersuchen (u a : Nat) : folge u a false true = none := rfl
+theorem folge_ohne_ersuchen (u am : Datum) (e a : Nat) (h : bekanntgabe u true am = some .ja) :
+    folge u true am e a false true = .nichtGeregelt := by
+  simp only [folge, h]
+
+/-- Verspätet oder mündlich: § 7a greift nicht. Für den 4. September 2026 ist der 5. Juni zu spät, der 3. Juni mit mündlicher Erklärung ebenso. -/
+theorem folge_verspaetet :
+    folge ⟨2026, 9, 4⟩ true ⟨2026, 6, 5⟩ 10000 10000 true true = .nichtWirksam ∧
+    folge ⟨2026, 9, 4⟩ false ⟨2026, 6, 3⟩ 10000 10000 false false = .nichtWirksam ∧
+    folge ⟨2026, 9, 4⟩ true ⟨2026, 6, 4⟩ 10000 10000 false false = .offen ∧
+    folge ⟨2026, 9, 4⟩ true ⟨2026, 6, 3⟩ 10000 10000 true true = .wirkt ⟨20000, true, true⟩ := by decide +kernel
+
+/-- Vor dem 22. März 2019 gibt es keine Antwort, ab diesem Tag schon. -/
+theorem vor_geltung_keine_antwort :
+    bekanntgabe ⟨2019, 3, 21⟩ true ⟨2018, 12, 1⟩ = none ∧
+    bekanntgabe ⟨2019, 3, 22⟩ true ⟨2018, 12, 1⟩ = some .ja ∧
+    folge ⟨2019, 3, 21⟩ true ⟨2018, 12, 1⟩ 1 1 false false = .nichtInGeltung ∧
+    giltFuer ⟨2019, 3, 21⟩ .arbeitnehmerArg = .nichtInGeltung ∧
+    giltFuer ⟨2019, 3, 22⟩ .arbeitnehmerArg = .gilt := by decide +kernel
 
 /-- Grenztage: Für den Urlaubstag 4. September 2026 ist der 4. Juni 2026 (Fronleichnam) der rechnerisch letzte Tag: bis 3. Juni rechtzeitig,
     am 4. Juni offen, am 5. Juni verspätet. Mündlich genügt nie. -/
 theorem persoenlicherFeiertag_beispiele :
-    bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 3⟩ = .ja ∧
-    bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 4⟩ = .offen ∧
-    bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 5⟩ = .nein ∧
-    bekanntgabe ⟨2026, 9, 4⟩ false ⟨2026, 6, 3⟩ = .nein := by decide +kernel
+    bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 3⟩ = some .ja ∧
+    bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 4⟩ = some .offen ∧
+    bekanntgabe ⟨2026, 9, 4⟩ true ⟨2026, 6, 5⟩ = some .nein ∧
+    bekanntgabe ⟨2026, 9, 4⟩ false ⟨2026, 6, 3⟩ = some .nein := by decide +kernel
 
 /-- Monatsende und Jahreswechsel: zum 31. Mai 2027 ist es der 28. Februar, zum 15. Februar 2027 der 15. November 2026, zum 31. März 2028
     der 31. Dezember 2027, zum 1. April 2027 der 1. Jänner 2027. -/
@@ -179,12 +254,14 @@ theorem spaetestens_beispiele :
 theorem bestimmbar_iff (s : Bool) (n : Nat) : bestimmbar s n = true ↔ s = false ∧ 0 < n := by
   cases s <;> simp [bestimmbar]
 
-/-- Nur für Bedienstete der Länder und Gemeinden sagen die Bestimmungen nichts. -/
-theorem giltFuer_none_iff (g : Gruppe) : giltFuer g = none ↔ g = .landOderGemeinde := by
-  cases g <;> simp [giltFuer]
+/-- Nur beim landesrechtlichen Dienstverhältnis sagen die Bestimmungen nichts. -/
+theorem giltFuer_eigenesRecht_iff (am : Datum) (g : Gruppe) (h : inGeltung am = true) :
+    giltFuer am g = .eigenesRecht ↔ g = .landesDienstrecht := by
+  cases g <;> simp [giltFuer, h]
 
 /-- Jede andere Gruppe hat das Recht. -/
-theorem giltFuer_sonst (g : Gruppe) (h : g ≠ .landOderGemeinde) : giltFuer g = some true := by
-  cases g <;> first | rfl | exact absurd rfl h
+theorem giltFuer_sonst (am : Datum) (g : Gruppe) (h : inGeltung am = true) (hg : g ≠ .landesDienstrecht) :
+    giltFuer am g = .gilt := by
+  cases g <;> first | exact absurd rfl hg | simp [giltFuer, h]
 
 end AustrianLawLean.FeiertagsruheG.Feiertage
