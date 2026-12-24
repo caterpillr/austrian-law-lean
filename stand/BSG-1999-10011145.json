@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "10011145",
+  "indizes": [
+    "82/07 Sonstiges Gesundheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40066050",
+      "hash": "sha256:1fabf2877754a5434a44133b6151c921fc66896a52e98954b77b129f27573900",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BSG/Spende.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40068881",
+      "hash": "sha256:d32ded25736652ffc033cf5978108410d1ed7d3696a34b445d801ab82e227424",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BSG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40111102",
+      "hash": "sha256:62d23dfe98a7c637e574efd26f6585283a5fe9b8b84e7bd92c0f4d40df4ba776",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BSG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40217469",
+      "hash": "sha256:d8c6a67213fd8955ff101f3b793986fdc811da1ba326ff8186a9c3657e59914b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BSG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "BSG 1999",
+      "gesetzesnummer": "10011145",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40061663",
+      "hash": "sha256:723ee2459fdc7fae68f345406b547edb9f4667e62b6fd5a061d83f2b10d58236",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BSG/Spende.lean"
+      ]
+    }
+  ]
+}

@@ -682,6 +682,8 @@ import AustrianLawLean.BRPG.WiederholungAllaussagen
 import AustrianLawLean.BRPG.Zugang
 import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.BSchEG.Hoehe
+import AustrianLawLean.BSG.Spende
+import AustrianLawLean.BSG.Strafen
 import AustrianLawLean.BSpG.Begriffe
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Zinsen
@@ -1702,6 +1704,7 @@ import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.KleingartenRueckforderung
+import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
@@ -2166,6 +2169,7 @@ import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
 import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.Grundlagen.Sammlungsrecht
+import AustrianLawLean.Grundlagen.Strafenfenster
 import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Grundlagen.Uhrzeit
@@ -2213,6 +2217,8 @@ import AustrianLawLean.Gruppen.VfghKundmachungenDaten
 import AustrianLawLean.Gruppen.VfghKundmachungenPruefung
 import AustrianLawLean.GSchG.Berufung
 import AustrianLawLean.GSchG.Listen
+import AustrianLawLean.GSG.Spende
+import AustrianLawLean.GSG.Strafen
 import AustrianLawLean.GSpG.Abgabenschuld
 import AustrianLawLean.GSpG.Begriffe
 import AustrianLawLean.GSpG.Gluecksspielabgabe
