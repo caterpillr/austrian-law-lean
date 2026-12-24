@@ -82,7 +82,7 @@ theorem frage_einzelpacht_rueckstand :
 /-- **Frage:** Ich streite mit dem Generalpächter vor Gericht über die Höhe des Pachtzinses. Läuft inzwischen die Verjährung
     meiner Rückforderung?
     **Antwort:** Nein. Die Verjährung ist gehemmt, solange das Verfahren anhängig ist (§ 11 Abs 6 KlGG): Beginnt es innerhalb
-    der drei Jahre und dauert es an, ist der Anspruch an keinem Tag verjährt. -/
+    der drei Jahre und dauert es an, ist der Anspruch an keinem Tag verjährt (gerechnet für Leistungen und Verfahren ab 2000). -/
 theorem frage_hemmung (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Hemmung.Verfahren)
     (hl : 2000 ≤ l.jahr) (hb : 2000 ≤ v.beginn.jahr) (h1 : v.beginn.toTag ≤ Hemmung.rechnerischesEnde l)
     (h2 : Hemmung.rechnerischesEnde l ≤ (r.ende k (Hemmung.rechnerischesEnde l)).spaet) (h3 : v.ende = none) :

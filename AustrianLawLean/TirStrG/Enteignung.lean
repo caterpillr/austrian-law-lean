@@ -108,7 +108,9 @@ inductive Ersatz where
     Enteignungsantrags; sonst 1,5 vH der festgesetzten Vergütung, mindestens 500 und höchstens 7 500 Euro. `none`: ob die
     Zurückziehung geringfügig ist, ist offen. Beträge in Cent, die Pauschale in Tausendstel Cent (damit 1,5 vH ohne Rundung bleibt).
     **Lesart:** „soweit“ teilt bei teilweiser Abweisung den Ersatz; das Modell rechnet nur den Fall, dass der Antrag insgesamt
-    betroffen ist (`abgewiesenOderZurueckgewiesen`), Teilfälle nicht.
+    betroffen ist (`abgewiesenOderZurueckgewiesen`), Teilfälle nicht. **Lesart:** Satz 1 spricht von den Kosten der
+    ‚rechtsfreundlichen Vertretung und sachverständigen Beratung‘; das Modell gibt die Pauschale des Satzes 3, ohne zu prüfen, ob
+    solche Kosten entstanden sind (Gegenlesart: ohne Vertretung oder Beratung kein Ersatz).
     @key 20000250/p74 -/
 def ersatz (abgewiesenOderZurueckgewiesen : Bool) (zurueckgezogenErheblich : Wertung) (verguetungCent : Nat) : Option Ersatz :=
   if abgewiesenOderZurueckgewiesen then some .voll

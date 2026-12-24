@@ -68,7 +68,8 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
   `NOR40088463`, § 37a Abs 8). Die Fassung davor (`NOR40026731`, ab 1. Juli 2002) sah eine Bescheinigung bei Beendigung des
   Vertrags ohne Frist vor. `bescheinigungRechtzeitig` ist für frühere Anträge `offen` (`bescheinigung_vor_2007_offen`).
 * **§ 14a Abs 1** (Kündigung bei Prämienerhöhung): Der Wortlaut der Fassung bis 30. September 2004 (`NOR12156059`, ab 12. April
-  1995) ist in diesen Sätzen gleich dem geltenden; die Funktionen haben darum keine zeitliche Schranke.
+  1995) ist in diesen Sätzen gleich dem geltenden. Die Funktionen haben keine zeitliche Schranke und prüfen den Tag der
+  Mitteilung nicht: Alle Daten sind ab dem Jahr 2000 vorausgesetzt.
 
 **Annahmen:** (1) Zeitpunkte als Datum, Fristen kalendermonatsweise wie `AVG.Fristen.plusMonate`.
 (2) **Lesart zu „spätestens einen Monat vor Ablauf“ (Issue 77, Entscheidung des Maintainers am 10. 12. 2026):**
@@ -102,7 +103,8 @@ Abgefragt (Issue 77, Stand 10. 12. 2026): Justiz, Norm „KHVG 1994 §14“, „
 RS0028133), „MRG §30 Abs1“ (nichts zur Rückrechnung), Volltext „spätestens einen Monat vor Ablauf“.
 (3) **Lesart zu § 14a Abs 1 Satz 3:** „Ablauf eines Monats“ wird als Ablauf der Monatsfrist ab
 Mitteilung gelesen (nicht ab der Kündigungserklärung); dazu keine Rechtsprechung gefunden, offen.
-(4) Dass der Versicherer ein Recht zur einseitigen Erhöhung hat, ist Parameter (nicht modelliert).
+(4) Dass der Versicherer ein Recht zur einseitigen Erhöhung hat, ist Parameter (nicht modelliert). Ebenso ist vorausgesetzt,
+dass nicht § 17 Abs 2 KHVG gilt, der ein eigenes Kündigungsrecht zum Ende der Versicherungsperiode gibt und § 14a ausschließt.
 (5) **Freie Tage (Issue #932):** Für die vorwärts laufenden Fristen der §§ 14a Abs 1 (Kündigung) und 16 Abs 1 (Bescheinigung)
 rechnet das Modell mit `Regel.zivilrecht` (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, Belege im Kopf von `Grundlagen.Fristende`) und dem
 Kalender des § 7 Abs 2 ARG; am Karfreitag bleibt das Ergebnis offen. Anwendung der allgemeinen Regel, keine Entscheidung zum
@@ -118,7 +120,8 @@ wenn die Erklärung nach dem letzten Werktag der Frist an einem freien Tag zugeh
   `KHVG/Direktanspruch.lean`, § 24 Abs 2), Anzeigepflicht nach § 61 Abs 4 KFG.
 * Der Verbraucherpreisindex als Maßstab (§ 14b Abs 1), die Pflicht zur Begründung der Erhöhung und zum
   Hinweis auf das Kündigungsrecht (§ 14a Abs 2), Prämienänderung bei Vertragsänderung (§ 15), die
-  Gleichbehandlung ausländischer Bescheinigungen (§ 16 Abs 2 bis 4).
+  Gleichbehandlung ausländischer Bescheinigungen (§ 16 Abs 2 bis 4). Die Kündigung nach § 17 Abs 2, bei der § 14a nicht
+  anzuwenden ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/

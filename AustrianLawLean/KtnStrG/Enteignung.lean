@@ -81,6 +81,8 @@ def pauschalMilliCent (vertretenOderBeraten abgewiesen : Bool) (entschaedigungCe
 def baubeginnFristRegelJahre (verlaengert : Bool) : Nat := if verlaengert then 5 else 3
 
 /-- **§ 38 Abs 6**: Feststellung der Entschädigung beim Landesgericht binnen drei Monaten nach Zustellung des Enteignungsbescheides.
+    **Lesart:** Für das Ende an einem freien Tag rechnet das Modell wie bei den anderen Fristen des Moduls (`bisEnde`); beim
+    Antrag an das Landesgericht ist § 33 AVG nicht ohne Weiteres der Rahmen.
     @key 20000303/p38/abs6 -/
 def gerichtlicheFestsetzungRechtzeitig (k : Fristkalender) (zustellung tag : Datum) : Option Wertung :=
   if zustellung.lt giltAb38 then none else some (bisEnde k (zustellung.plusMonate 3) tag)

@@ -30,6 +30,8 @@ VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026 (`LStVwG Stmk 1964 §56`): 6 T
 
 ## Nicht modelliert
 
+* Der Vorrang der Gerichte (§ 22 Abs 1 VStG): Vorausgesetzt ist, dass die Tat keine gerichtlich strafbare Handlung bildet; eine
+  vorsätzliche Sachbeschädigung kann nach dem StGB strafbar sein, was die Funktionen nicht prüfen.
 * Die Öffentlichkeit der Straße als Voraussetzung jeder Übertretung (siehe Rechtsprechung).
 * § 25a liegt im Bereich „24 bis 26“ der geltenden Fassung, hat aber keine eigene Nummer in `erfassterParagraph`: Für eine Übertretung
   des § 25a ist 25 einzugeben.

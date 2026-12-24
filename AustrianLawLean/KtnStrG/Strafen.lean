@@ -23,11 +23,13 @@ steht unter dem früheren Straßengesetz.
 
 ## Befunde
 
-* **Anders als in den anderen drei Ländern gibt es keine Ersatzfreiheitsstrafe (`keine_ersatzfreiheitsstrafe`).**
+* **Anders als in den anderen drei Ländern gibt es keine Ersatzfreiheitsstrafe.** (Ausgewiesen: `ersatzfreiheitsstrafeTage` ist diese Zahl.)
 * **Die Strafbestimmung tritt hinter eine strengere zurück (`strengere_strafe_geht_vor`).**
 
 ## Nicht modelliert
 
+* Der Vorrang der Gerichte (§ 22 Abs 1 VStG): Vorausgesetzt ist, dass die Tat keine gerichtlich strafbare Handlung bildet; eine
+  vorsätzliche Sachbeschädigung kann nach dem StGB strafbar sein, was die Funktionen nicht prüfen.
 * @nicht-modelliert 20000303/p72/abs3: Entscheidung über privatrechtliche Ansprüche, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * § 72 Abs 3 (Entscheidung über privatrechtliche Ansprüche im Straferkenntnis); Verschulden nach § 5 VStG, Verjährung nach § 31 VStG; die Verweise auf §§ 1 Abs 2, 31 Abs 1, 34 Abs 3 und 45 sind als Paragraphennummern übernommen, ihr Inhalt ist nicht modelliert.
 -/

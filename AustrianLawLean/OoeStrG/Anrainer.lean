@@ -134,7 +134,8 @@ inductive Anschluss where
     sind; dort wertet das Modell die Voraussetzungen des Abs 2 zuerst (feststehend schlägt offen). Weil Abs 2 „zusätzlich zur dort genannten
     Voraussetzung“ verlangt, ist außerhalb auch bei feststehender Beeinträchtigung „darf nicht erteilt werden“ das Ergebnis.
     Für Anschlüsse nichtöffentlicher Straßen an Verkehrsflächen der Gemeinde gilt Abs 1 sinngemäß (Abs 3): Dort ist „im Ortsgebiet“ einzugeben,
-    weil Abs 2 nicht verwiesen ist.
+    weil Abs 2 nicht verwiesen ist. Sind außerhalb alle Voraussetzungen erfüllt, ist das Ergebnis `offen`: Die Pflicht „ist zu
+    erteilen“ steht in Abs 1 nur für das Ortsgebiet, Abs 2 sagt nur, wann erteilt werden darf.
     @key 10000313/p20/abs3
     @key 10000313/p20/abs1/satz2
     @key 10000313/p20/abs2/satz1 -/
@@ -143,7 +144,7 @@ def anschlussZustimmung (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesfla
   if !ortsgebiet && (bedingung == .nein || beeintraechtigung == .ja) then .darfNichtErteiltWerden
   else match beeintraechtigung, (if ortsgebiet then Wertung.ja else bedingung) with
     | .ja, _ => .keinePflicht
-    | .nein, .ja => .zuErteilen
+    | .nein, .ja => if ortsgebiet then .zuErteilen else .offen
     | _, _ => .offen
 
 /-- **§ 20 Abs 1 Satz 3**: Befristet oder auf Widerruf darf die Zustimmung nur für nichtöffentliche Straßen (einschließlich
@@ -190,7 +191,7 @@ example : waldAnordnung true true 400 .ja = .ja ∧ waldAnordnung true true 401 
     waldAnordnung false true 300 .ja = .nein ∧ waldAnordnung true false 300 .ja = .nein ∧
     waldAnordnung true true 300 .offen = .offen := by decide
 example : anschlussZustimmung true .nein .offen .offen = .zuErteilen ∧ anschlussZustimmung true .ja .ja .nein = .keinePflicht ∧
-    anschlussZustimmung true .offen .ja .nein = .offen ∧ anschlussZustimmung false .nein .ja .nein = .zuErteilen ∧
+    anschlussZustimmung true .offen .ja .nein = .offen ∧ anschlussZustimmung false .nein .ja .nein = .offen ∧
     anschlussZustimmung false .nein .ja .ja = .darfNichtErteiltWerden ∧ anschlussZustimmung false .nein .offen .nein = .offen ∧
     anschlussZustimmung false .ja .ja .nein = .darfNichtErteiltWerden := by decide
 example : befristungZulaessig true true = true ∧ befristungZulaessig false true = false ∧ befristungZulaessig true false = false ∧

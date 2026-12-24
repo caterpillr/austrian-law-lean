@@ -27,6 +27,8 @@ und 1. 2. 2013); für sie gilt das Modell nicht.
 
 ## Nicht modelliert
 
+* Der Vorrang der Gerichte (§ 22 Abs 1 VStG): Vorausgesetzt ist, dass die Tat keine gerichtlich strafbare Handlung bildet; eine
+  vorsätzliche Sachbeschädigung kann nach dem StGB strafbar sein, was die Funktionen nicht prüfen.
 * @nicht-modelliert 10000313/p39/abs3: Widmung der Strafgelder ohne Rechtsfolge für den Beschuldigten
 * § 39 Abs 3 (Verwendung der Strafgelder); der Verwaltungsstraftatbestand als solcher (Verschulden nach § 5 VStG, Verjährung nach §§ 31 VStG) und der Schadenersatz.
 -/

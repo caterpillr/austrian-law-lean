@@ -103,6 +103,7 @@ inductive Ausfuehrungsfrist where
     dem Stand einer nach Abs 3 gesetzten Ausführungsfrist (`frist`; solange sie läuft, ist das Verfahren auszusetzen). `none`, wenn die Rechtskraft vor dem Geltungsbeginn der Fassung liegt
     (siehe `## Geltungsbeginn`). Feststehend schlägt offen: Verwendung, Ausführungsfrist, sechs und zehn Jahre werden vor der
     Jahresfrist ausgewertet.
+    **Lesart:** Eine laufende Ausführungsfrist gibt `ausgesetzt` auch dann, wenn die sechs Jahre noch nicht abgelaufen sind.
     @key 10000313/p38/abs1
     @key 10000313/p38/abs3/satz1
     @key 10000313/p38/abs3/satz2

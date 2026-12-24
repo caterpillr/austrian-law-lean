@@ -27,6 +27,8 @@ des Benützungsentgeltes, § 57) und haben keinen Abs 2 (Haftung des Zulassungsb
 
 ## Nicht modelliert
 
+* Der Vorrang der Gerichte (§ 22 Abs 1 VStG): Vorausgesetzt ist, dass die Tat keine gerichtlich strafbare Handlung bildet; eine
+  vorsätzliche Sachbeschädigung kann nach dem StGB strafbar sein, was die Funktionen nicht prüfen.
 * Verschulden, Verjährung und die Vollstreckung; die §§ 42 Abs 5 und 68 Abs 3 (Kennzeichnungen) selbst.
 -/
 

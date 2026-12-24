@@ -107,7 +107,7 @@ open KHVG.Laufzeit in
 /-- **Frage:** Meine Versicherung hat die Prämie erhöht, mitgeteilt am 10. Jänner 2027. Kann ich am
     10. Februar noch kündigen, und am 11. Februar?
     **Antwort:** Ja, im Modell für den 10. Februar (einen Mittwoch): Du kannst binnen eines Monats ab Mitteilung kündigen
-    (§ 14a Abs 1 KHVG). Am 11. Februar wäre die Monatsfrist vorbei, dann bleibt nur die Kündigung zum
+    (§ 14a Abs 1 KHVG; vorausgesetzt ist, dass nicht der Sonderfall des § 17 Abs 2 KHVG gilt). Am 11. Februar wäre die Monatsfrist vorbei, dann bleibt nur die Kündigung zum
     Ablauf des Vertragsjahres (§ 14 Abs 2 KHVG), spätestens einen Monat vorher; das Modell liest das streng
     (bei Ablauf am 1. April 2027 spätestens am 28. Februar, siehe `KHVG/Laufzeit.lean`, Annahme 2; das ist ein Sonntag, sicher ist Samstag, der 27.). -/
 theorem frage_kuendigung_praemienerhoehung :

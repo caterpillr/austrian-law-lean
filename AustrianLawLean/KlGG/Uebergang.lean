@@ -37,6 +37,8 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §20‘, 1 Treffer, 24. 12. 2026), Wortlaut
 
 * Ob ein Vertrag, der genau am 10. Jänner 1959 geschlossen oder beendet wurde, „bei Inkrafttreten“ bestand: `offen`.
 * Spätere Verlängerungen oder Änderungen eines Altvertrags.
+* § 20 Abs 1 auch für § 3: Modelliert ist der Satz nur für § 2; die Funktionen zu § 3 in `KlGG/Begriff.lean` unterscheiden
+  Altverträge nicht.
 * Die Übergangsbestimmungen der Novellen (Art II BGBl. Nr. 158/1990 für anhängige Verfahren, Art IX BGBl. I Nr. 147/1999).
 -/
 

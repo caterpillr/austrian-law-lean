@@ -1,4 +1,4 @@
-import AustrianLawLean.KlGG.Pachtzins
+import AustrianLawLean.KlGG.Hemmung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
@@ -80,7 +80,9 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §9‘ 4 Treffer, ‚KlGG §16‘ 6, ‚KlG
 
 ## Nicht modelliert
 
-* Die Zurechnung mehrerer Aufwendungen, die Fälligkeit des Ersatzanspruchs und eine Hemmung oder Unterbrechung der Frist; dass nach § 9 Abs 1 auch
+* Die Zurechnung mehrerer Aufwendungen, die Fälligkeit des Ersatzanspruchs und eine Hemmung oder Unterbrechung der Frist (außer der COVID-Frage); die
+  ziffernmäßige Festsetzung der Entschädigung schon im Kündigungsurteil (§ 7 Abs 4 über § 12 Abs 5 und § 18), bei der die
+  Sechsmonatsfrist keine eigene Klage verlangen dürfte (nicht geprüft; `gerichtlich` setzt eine eigene Forderung voraus); dass nach § 9 Abs 1 auch
   Aufwendungen der Unterpächter zählen, ist Sache der Eingabe.
 * Wie der gegenwärtige Wert ermittelt wird, und was „notwendig oder nützlich“ ist (Wertung).
 * § 16 Abs 3 (abweichende Regelung im Unterpachtvertrag) ist wie § 9 Abs 3 in `abweichendeRegelung` erfasst.
@@ -307,16 +309,9 @@ theorem abweichung_beispiele :
 
 /-! ## Die Sechsmonatsfrist (RS0063741, § 1097 ABGB) -/
 
-/-- Lief die Frist zwischen dem 22. März und dem 30. April 2020 (zurückgestellt bis 30. April 2020 und letzter Tag `ende` ab
-    22. März 2020)? Dann kann sie sich nach § 2 1. COVID-19-JuBG um höchstens 40 Tage verlängert haben (vgl.
-    `ABGB/VerjaehrungKurzeFristen.lean`); ob das für die Frist des § 1097 ABGB gilt und um wie viel genau, prüft dieses Modul
-    nicht. -/
-def imCovidZeitraum (zurueckstellung : Datum) (ende : Nat) : Bool :=
-  2000 ≤ zurueckstellung.jahr && Datum.le zurueckstellung ⟨2020, 4, 30⟩ && (⟨2020, 3, 22⟩ : Datum).toTag ≤ ende
-
 /-- Ist die gerichtliche Forderung am Tag `klage` rechtzeitig: längstens sechs Monate nach der Zurückstellung? Das Ende auf
     einem freien Tag rückt nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`). Eine Klage vor der Zurückstellung ist
-    `offen` (RS0038466: Der Anspruch hängt von der Zurückstellung ab). Ein `nein` wird im Zeitraum `imCovidZeitraum` zu
+    `offen` (RS0038466: Der Anspruch hängt von der Zurückstellung ab). Ein `nein` wird im Zeitraum `Hemmung.imCovidZeitraum` zu
     `offen`, aber nur, solange auch 40 zusätzliche Tage noch reichen könnten. Für eine Zurückstellung vor 2000 rechnet das
     Modell nicht (`offen`): Die Tageszählung beginnt 2000. -/
 def klageRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (zurueckstellung klage : Datum) : Wertung :=
@@ -325,7 +320,7 @@ def klageRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (zuruec
     let ende := r.ende k (Datum.plusMonate zurueckstellung 6).toTag
     match ende.rechtzeitig klage.toTag with
     | .nein =>
-      if imCovidZeitraum zurueckstellung ende.spaet && klage.toTag ≤ (r.ende k (ende.spaet + 40)).spaet then .offen else .nein
+      if Hemmung.imCovidZeitraum zurueckstellung ende.spaet && klage.toTag ≤ (r.ende k (ende.spaet + 40)).spaet then .offen else .nein
     | w => w
 
 /-- Was aus einem Anspruch `e` wird, wenn er am Tag `klage` gerichtlich gefordert wird (§ 1097 ABGB, RS0063741). -/
@@ -367,7 +362,8 @@ theorem frist_grenzen :
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2019, 9, 21⟩ ⟨2021, 1, 1⟩ = .nein ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ = .offen ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ = .nein ∧
-    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 4, 30⟩ ⟨2020, 11, 15⟩ = .offen ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 4, 30⟩ ⟨2020, 11, 15⟩ = .nein ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 4, 29⟩ ⟨2020, 11, 15⟩ = .offen ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 5, 1⟩ ⟨2020, 11, 15⟩ = .nein ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨1999, 12, 31⟩ ⟨2027, 1, 4⟩ = .offen := by
   decide +kernel
@@ -414,12 +410,13 @@ def ueberschussCent (abloeseCent entschaedigungCent : Nat) : Nat := abloeseCent 
 
 /-- § 11 Abs 5 Satz 2: Zurückzufordern ist der Überschuss, innerhalb eines Jahres ab der Leistung
     (`KlGG.Pachtzins.abloeseRueckforderbar`; Verschiebung nach der Regel `r`). Für Leistungen vor 2000 rechnet das Modell die
-    Frist nicht (`offen`). -/
+    Frist nicht (`offen`); reichte die Frist in die COVID-Zeit, wird aus `nein` ein `offen` (`Hemmung.covidOffen`). -/
 def abloeseRueckforderung (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (abloeseCent entschaedigungCent : Nat) : Ersatz :=
   if ueberschussCent abloeseCent entschaedigungCent = 0 then .keiner
   else if leistung.jahr < 2000 then .offen
-  else match Pachtzins.abloeseRueckforderbar r k leistung stichtag with
+  else match Hemmung.covidOffen r k leistung (r.ende k (Datum.plusJahre leistung 1).toTag).spaet stichtag
+      (Pachtzins.abloeseRueckforderbar r k leistung stichtag) with
     | .ja => .betrag (ueberschussCent abloeseCent entschaedigungCent)
     | .nein => .keiner
     | .offen => .offen
@@ -448,6 +445,15 @@ theorem abloese_beispiel :
       = .betrag 50000 ∧
     abloeseRueckforderung .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ 150000 100000 = .keiner ∧
     abloeseRueckforderung .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ 100000 100000 = .keiner := by
+  decide +kernel
+
+/-- Sperre vor 2000 und COVID-Zeit: Ablöse vom 31. Dezember 1999 ist nicht gerechnet, vom 1. Jänner 2000 schon; das Jahr ab
+    dem 10. Mai 2019 lief im Frühjahr 2020. -/
+example :
+    abloeseRueckforderung .zivilrecht Pachtzins.beispielKalender ⟨1999, 12, 31⟩ ⟨2027, 1, 4⟩ 150000 100000 = .offen ∧
+    abloeseRueckforderung .zivilrecht Pachtzins.beispielKalender ⟨2000, 1, 1⟩ ⟨2027, 1, 4⟩ 150000 100000 = .keiner ∧
+    abloeseRueckforderung .zivilrecht Pachtzins.beispielKalender ⟨2019, 5, 10⟩ ⟨2020, 6, 1⟩ 150000 100000 = .offen ∧
+    abloeseRueckforderung .zivilrecht Pachtzins.beispielKalender ⟨2019, 5, 10⟩ ⟨2021, 1, 1⟩ 150000 100000 = .keiner := by
   decide +kernel
 
 end AustrianLawLean.KlGG.Aufwendungen

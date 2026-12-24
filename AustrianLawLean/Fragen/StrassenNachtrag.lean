@@ -40,7 +40,8 @@ open AustrianLawLean.OoeStrG.Enteignung in
     Antrag ab dem 11. März 2031 möglich und nach zehn Jahren erloschen. -/
 theorem frage_ooe_rueckuebereignung_frueh :
     antrag {} ⟨2025, 3, 10⟩ ⟨2029, 4, 1⟩ none true .keine = some .verfrueht ∧
-      antrag {} ⟨2025, 3, 10⟩ ⟨2031, 3, 11⟩ none true .keine = some .zulaessig := by decide +kernel
+      antrag {} ⟨2025, 3, 10⟩ ⟨2031, 3, 11⟩ none true .keine = some .zulaessig ∧
+      antrag {} ⟨2025, 3, 10⟩ ⟨2035, 3, 13⟩ none true .keine = some .erloschen := by decide +kernel
 
 open AustrianLawLean.OoeStrG.Strafen in
 /-- **Frage:** Ich habe in Oberösterreich beim Einparken fahrlässig einen Straßenbestandteil beschädigt und es sofort mit meinem Namen

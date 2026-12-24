@@ -22,6 +22,10 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §5‘ 5 Treffer, ‚KlGG §11‘ 3, 24. 12
 
 ## Lesarten
 
+* COVID-Zeit: Reichte die Frist in die Zeit vom 22. März bis 30. April 2020 (§ 2 1. COVID-19-JuBG), wird aus `nein` ein
+  `offen`, soweit 40 zusätzliche Tage reichen könnten (`covidOffen`). Ob und um wie viel sich die Frist verlängert, prüft das
+  Modell nicht.
+
 * Die Hemmung ist eine Fortlaufshemmung: Die noch offene Zeit läuft nach dem Verfahren weiter, das Ende rückt um die Tage, an
   denen das Verfahren innerhalb der Frist anhängig war.
 * Ob der erste und der letzte Tag der Anhängigkeit mitzählen, sagt der Text nicht: Das Modell rechnet beide Enden und gibt
@@ -57,40 +61,64 @@ structure Verfahren where
 /-- Das rechnerische Ende der drei Jahre als Tag. -/
 def rechnerischesEnde (leistung : Datum) : Nat := (Datum.plusJahre leistung 3).toTag
 
-/-- Tage, an denen das Verfahren innerhalb der Frist anhängig war, ohne (`mitErstemUndLetztem = false`) oder mit dem ersten
+/-- Tage der ganzen Anhängigkeit des Verfahrens (um sie rückt das Ende, auch wenn es erst nach dem rechnerischen Ende endet), ohne (`mitErstemUndLetztem = false`) oder mit dem ersten
     und letzten Tag. Ein vor der Leistung begonnenes Verfahren zählt erst ab der Leistung. -/
 def hemmungsTage (leistung beginn ende : Datum) (mitErstemUndLetztem : Bool) : Nat :=
   ende.toTag - (max beginn.toTag leistung.toTag) + (if mitErstemUndLetztem then 1 else 0)
 
+/-- Lief eine Frist zwischen dem 22. März und dem 30. April 2020 (Beginn `beginn` vor dem 30. April 2020 und letzter Tag
+    `ende` ab 22. März 2020)? Dann kann sie sich nach § 2 1. COVID-19-JuBG um höchstens 40 Tage verlängert haben (vgl.
+    `ABGB/VerjaehrungKurzeFristen.lean`); ob das für die Fristen des KlGG und des § 1097 ABGB gilt und um wie viel genau,
+    prüft das Modell nicht. Für Daten vor 2000 sagt die Funktion nichts (`false`). -/
+def imCovidZeitraum (beginn : Datum) (ende : Nat) : Bool :=
+  2000 ≤ beginn.jahr && Datum.lt beginn ⟨2020, 4, 30⟩ && (⟨2020, 3, 22⟩ : Datum).toTag ≤ ende
+
+/-- Macht aus einem `nein` ein `offen`, wenn die Frist in die COVID-Zeit reichte und auch 40 zusätzliche Tage den `stichtag`
+    noch erfassen könnten. -/
+def covidOffen (r : Fristende.Regel) (k : Fristende.Fristkalender) (beginn : Datum) (ende : Nat) (stichtag : Datum) :
+    Wertung → Wertung
+  | .nein => if imCovidZeitraum beginn ende && stichtag.toTag ≤ (r.ende k (ende + 40)).spaet then .offen else .nein
+  | w => w
+
 /-- § 5 Abs 4 Satz 1 und 2, § 11 Abs 6 Satz 1 und 2: Kann am `stichtag` noch zurückgefordert werden? `verfahren = none`: es
     gab kein Verfahren, dann wie `KlGG.Pachtzins.pachtzinsRueckforderbar`. Für Leistungen oder Verfahrensbeginn vor 2000
-    rechnet das Modell nicht (`offen`): Die Tageszählung beginnt 2000.
+    rechnet das Modell nicht (`offen`): Die Tageszählung beginnt 2000. Reichte die Frist in die COVID-Zeit (`covidOffen`),
+    wird aus `nein` ein `offen`. Lag der Verfahrensbeginn nach dem rechnerischen, aber noch vor dem verschobenen Ende, ist die
+    Antwort `offen` nur bis zum um die Verfahrenstage verlängerten Ende.
     @key 10011324/p5/abs4/satz2, 10011324/p11/abs6/satz2 -/
 def rueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (verfahren : Option Verfahren) : Wertung :=
   let ohne := Pachtzins.pachtzinsRueckforderbar r k leistung stichtag
   let e0 := rechnerischesEnde leistung
+  let covid := fun (ende : Nat) => covidOffen r k leistung ende stichtag
   if leistung.jahr < 2000 then .offen
   else match verfahren with
-  | none => ohne
+  | none => covid (r.ende k e0).spaet ohne
   | some v =>
     if v.beginn.jahr < 2000 then .offen
-    else if (r.ende k e0).spaet < v.beginn.toTag then ohne
-    else if e0 < v.beginn.toTag then (if ohne = .ja then .ja else .offen)
+    else if (r.ende k e0).spaet < v.beginn.toTag then covid (r.ende k e0).spaet ohne
+    else if e0 < v.beginn.toTag then
+      if ohne = .ja then .ja else match v.ende with
+        | none => .offen
+        | some e =>
+          let bis := (r.ende k (e0 + hemmungsTage leistung v.beginn e true)).spaet
+          if stichtag.toTag ≤ bis then .offen else covid bis .nein
     else match v.ende with
       | none => .ja
       | some e =>
         if e.toTag < v.beginn.toTag then .offen  -- unmögliche Eingabe
-        else if e.toTag < leistung.toTag then ohne
+        else if e.toTag < leistung.toTag then covid (r.ende k e0).spaet ohne
         else
           let frueh := (r.ende k (e0 + hemmungsTage leistung v.beginn e false)).frueh
           let spaet := (r.ende k (e0 + hemmungsTage leistung v.beginn e true)).spaet
-          if stichtag.toTag ≤ frueh then .ja else if spaet < stichtag.toTag then .nein else .offen
+          if stichtag.toTag ≤ frueh then .ja else if spaet < stichtag.toTag then covid spaet .nein else .offen
 
 /-- Ohne Verfahren gilt die Frist ohne Hemmung. -/
-theorem ohne_verfahren (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (h : 2000 ≤ l.jahr) :
+theorem ohne_verfahren (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (h : 2000 ≤ l.jahr)
+    (hc : imCovidZeitraum l (r.ende k (rechnerischesEnde l)).spaet = false) :
     rueckforderbar r k l s none = Pachtzins.pachtzinsRueckforderbar r k l s := by
-  simp [rueckforderbar, Nat.not_lt.mpr h]
+  cases hw : Pachtzins.pachtzinsRueckforderbar r k l s <;>
+    simp [rueckforderbar, covidOffen, Nat.not_lt.mpr h, hc, hw]
 
 /-- **§ 5 Abs 4 Satz 2:** Ist ein innerhalb der Frist begonnenes Verfahren noch anhängig, ist die Verjährung an keinem Tag
     eingetreten. -/
@@ -103,9 +131,11 @@ theorem anhaengig_nie_verjaehrt (r : Fristende.Regel) (k : Fristende.Fristkalend
 
 /-- Ein erst nach dem verschobenen Ende begonnenes Verfahren ändert nichts. -/
 theorem spaetes_verfahren_wirkungslos (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Verfahren)
-    (hl : 2000 ≤ l.jahr) (hb : 2000 ≤ v.beginn.jahr) (h : (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag) :
+    (hl : 2000 ≤ l.jahr) (hb : 2000 ≤ v.beginn.jahr) (h : (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag)
+    (hc : imCovidZeitraum l (r.ende k (rechnerischesEnde l)).spaet = false) :
     rueckforderbar r k l s (some v) = Pachtzins.pachtzinsRueckforderbar r k l s := by
-  simp [rueckforderbar, Nat.not_lt.mpr hl, Nat.not_lt.mpr hb, h]
+  cases hw : Pachtzins.pachtzinsRueckforderbar r k l s <;>
+    simp [rueckforderbar, covidOffen, Nat.not_lt.mpr hl, Nat.not_lt.mpr hb, h, hc, hw]
 
 /-- Leistung am 10. Mai 2027, rechnerisches Ende 10. Mai 2030 (Freitag). Verfahren vom 1. März bis 30. März 2028 (29 oder 30
     Tage): Ende zwischen Samstag, 8. Juni 2030, das auf Dienstag, 11. Juni rückt (Pfingstmontag 10. Juni), und Sonntag,
@@ -120,6 +150,19 @@ theorem hemmung_beispiel :
       (some { beginn := ⟨2029, 1, 1⟩, ende := none }) = .ja ∧
     rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2035, 1, 1⟩
       (some { beginn := ⟨2030, 6, 1⟩, ende := none }) = .nein := by
+  decide +kernel
+
+/-- COVID-Zeit, Sperre vor 2000 und Verfahrensbeginn nach dem rechnerischen Ende: Leistung am 10. Mai 2017, die drei Jahre
+    liefen im Frühjahr 2020, am 1. Juni 2020 ist die Antwort `offen`, 2021 `nein`. Eine Leistung am 31. Dezember 1999 rechnet
+    das Modell nicht, eine am 1. Jänner 2000 schon. Ein Verfahren vom 11. bis 14. Mai 2030, das am Tag
+    nach dem rechnerischen Ende beginnt, hilft 2035 nicht mehr. -/
+example :
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2017, 5, 10⟩ ⟨2020, 6, 1⟩ none = .offen ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2017, 5, 10⟩ ⟨2021, 1, 1⟩ none = .nein ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨1999, 12, 31⟩ ⟨2027, 1, 4⟩ none = .offen ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2000, 1, 1⟩ ⟨2027, 1, 4⟩ none = .nein ∧
+    rueckforderbar .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 10⟩ ⟨2035, 1, 1⟩
+      (some { beginn := ⟨2030, 5, 11⟩, ende := some ⟨2030, 5, 14⟩ }) = .nein := by
   decide +kernel
 
 /-- Verfahren, das schon vor der Leistung endete: keine Wirkung. -/

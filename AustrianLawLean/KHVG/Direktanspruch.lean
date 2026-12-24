@@ -292,7 +292,11 @@ theorem regress_hoechstens_deckel (g : Nat) (einzeln : List Nat) (h : Bool) :
 /-- Lief die Zehnjahresfrist in der Zeit vom 22. März bis 30. April 2020, in der § 2 1. COVID-19-JuBG den Fortlauf von Fristen
     zur Anrufung eines Gerichts hemmte? -/
 def covidLaeuft (schadenereignis : Datum) : Bool :=
-  decide (schadenereignis.toTag ≤ tagNr 2020 4 30 ∧ tagNr 2020 3 22 ≤ (plusJahre schadenereignis 10).toTag)
+  decide (schadenereignis.toTag < tagNr 2020 4 30 ∧ tagNr 2020 3 21 ≤ (plusJahre schadenereignis 10).toTag)
+
+/-- § 2 1. COVID-19-JuBG: Tage, um die eine seit dem Schadenereignis laufende Frist höchstens länger wird: die Tage vom 22. März
+    bis 30. April 2020, die nach dem Schadenereignis liegen (also höchstens 40). -/
+def covidHoechstTage (schadenereignis : Datum) : Nat := tagNr 2020 4 30 - max schadenereignis.toTag (tagNr 2020 3 21)
 
 /-- § 27 Abs 1: Ende der Verjährung des Anspruchs gegen den Versicherer: wie gegen den Versicherten (`gegenVersicherten`,
     das schon gerechnete Ende dort), spätestens zehn Jahre nach dem Schadenereignis. Fällt der zehnte Jahrestag auf einen
@@ -300,14 +304,15 @@ def covidLaeuft (schadenereignis : Datum) : Bool :=
     `Regel.zivilrecht`; OGH RS0017550 wendet § 903 Satz 3 auf Verjährungsfristen an; **Anwendung** auf die Höchstfrist des § 27,
     keine Entscheidung zum KHVG). Am Karfreitag bleiben zwei Enden. Lief die Frist im Frühjahr 2020 (`covidLaeuft`), ist offen,
     ob die COVID-Hemmung auch diese Höchstfrist verlängert (OGH 4 Ob 199/22a verneint das für § 13 PHG, zu § 27 KHVG ist nichts
-    gefunden): Dann reicht das Ende bis zu 40 Tage weiter. Die Hemmung nach § 27 Abs 2 ist nicht eingerechnet. -/
+    gefunden): Dann reicht das Ende um `covidHoechstTage` weiter. Ein Jahrestag am Samstag, dem 21. März 2020, zählt mit: die
+    verschobene Frist lief am 22. März noch (Lesart). Die Hemmung nach § 27 Abs 2 ist nicht eingerechnet. -/
 def verjaehrungEnde (gegenVersicherten : Tag) (schadenereignis : Datum) (k : Fristkalender := argKalender) : Ende :=
   let zehn := (plusJahre schadenereignis 10).toTag
   let ohne := k.auswerten fun karfreitagFrei =>
     min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei zehn)
   if covidLaeuft schadenereignis then
     Ende.aus ohne.frueh (k.auswerten fun karfreitagFrei =>
-      min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei (zehn + 40))).spaet
+      min gegenVersicherten (Regel.zivilrecht.verschiebe k karfreitagFrei (zehn + covidHoechstTage schadenereignis))).spaet
   else ohne
 
 /-- Befund (§ 27 Abs 1): Die Verjährung gegen den Versicherer endet nie nach der Verjährung gegen den Versicherten. -/
@@ -333,7 +338,7 @@ theorem verjaehrung_wie_gegen_versicherten (g : Tag) (s : Datum) (k : Fristkalen
   have hm : ∀ kf t, (plusJahre s 10).toTag ≤ t → min g (Regel.zivilrecht.verschiebe k kf t) = g := fun kf t ht =>
     Nat.min_eq_left (Nat.le_trans (Nat.le_trans h ht) (Grundlagen.Fristende.verschiebe_nie_frueher _ _ _ _))
   have h0 : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf (plusJahre s 10).toTag) = g := fun kf => hm kf _ (Nat.le_refl _)
-  have h40 : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf ((plusJahre s 10).toTag + 40)) = g := fun kf =>
+  have h40 : ∀ kf, min g (Regel.zivilrecht.verschiebe k kf ((plusJahre s 10).toTag + covidHoechstTage s)) = g := fun kf =>
     hm kf _ (Nat.le_add_right _ _)
   unfold verjaehrungEnde Grundlagen.Fristende.Fristkalender.auswerten
   cases covidLaeuft s <;> cases k.karfreitagNotifiziert <;>
@@ -439,6 +444,11 @@ theorem verjaehrung_samstag_am_montag :
     2022. Ob die COVID-Hemmung die Höchstfrist verlängert, ist offen; mit 40 Tagen wäre es Montag, der 21. Februar. -/
 theorem verjaehrung_covid_offen :
     verjaehrungEnde (tagNr 2050 1 1) ⟨2012, 1, 10⟩ = .offen (tagNr 2022 1 10) (tagNr 2022 2 21) := by decide +kernel
+
+/-- Schadenereignis im Zeitraum selbst: nur die Tage danach zählen. Am 30. April 2020 ist es keiner, am 29. April einer. -/
+example : covidHoechstTage ⟨2020, 4, 29⟩ = 1 ∧ covidLaeuft ⟨2020, 4, 30⟩ = false ∧
+    covidHoechstTage ⟨2012, 1, 10⟩ = 40 ∧ covidLaeuft ⟨2010, 3, 21⟩ = true ∧
+    covidLaeuft ⟨2010, 3, 20⟩ = false := by decide +kernel
 
 /-- **Anzeige des Geschädigten:** Kenntnis am 30. Jänner 2027, die vier Wochen enden am Samstag, dem 27. Februar: der Montag,
     1. März, genügt, der Dienstag nicht. Kenntnis am 26. Februar 2027: Ende am Karfreitag, 26. März; über Ostern `offen`. -/

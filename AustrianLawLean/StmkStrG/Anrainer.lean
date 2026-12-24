@@ -82,6 +82,8 @@ inductive Pflug where
   | unzulaessig
   /-- Im Winkel ausnahmsweise nur mit genügendem Wenderaum; der Wenderaum ist eine Wertung. -/
   | offen
+  /-- Jenseits der 4 m und ohne erzwungenen Winkel: § 25 Abs 8 sagt dazu nichts. -/
+  | nichtErfasst
   deriving DecidableEq, Repr
 
 /-- **§ 25 Abs 8**: Innerhalb von 400 cm von der Straßengrenze nur gleichlaufend; die Straßenverwaltung kann Ausnahmen bewilligen.
@@ -95,7 +97,7 @@ def pfluegen (tag : Datum) (abstandCm : Nat) (gleichlaufend ausnahmeBewilligt oe
   if tag.lt giltAb25 then none
   else some <|
     if gleichlaufend || ausnahmeBewilligt then .zulaessig
-    else if !oertlicheNotwendigkeit then (if 400 < abstandCm then .zulaessig else .unzulaessig)
+    else if !oertlicheNotwendigkeit then (if 400 < abstandCm then .nichtErfasst else .unzulaessig)
     else match wenderaum with
       | .ja => .zulaessig
       | .nein => if 400 < abstandCm then .offen else .unzulaessig
@@ -169,7 +171,7 @@ def heckeZuAendernAm (tag : Datum) (h : Hecke) (verlangen : Bool) : Option Bool 
   if tag.lt giltAb then none else some (heckeZuAendern h verlangen)
 
 example : pfluegen ⟨2008, 7, 4⟩ 300 false false false .ja = none ∧ pfluegen ⟨2025, 1, 1⟩ 400 false false false .ja = some .unzulaessig ∧
-    pfluegen ⟨2025, 1, 1⟩ 401 false false false .nein = some .zulaessig ∧
+    pfluegen ⟨2025, 1, 1⟩ 401 false false false .nein = some .nichtErfasst ∧
     pfluegen ⟨2025, 1, 1⟩ 401 false false true .nein = some .offen ∧ pfluegen ⟨2025, 1, 1⟩ 100 true false false .nein = some .zulaessig ∧
     pfluegen ⟨2025, 1, 1⟩ 100 false true false .nein = some .zulaessig ∧ pfluegen ⟨2025, 1, 1⟩ 100 false false true .ja = some .zulaessig ∧
     pfluegen ⟨2025, 1, 1⟩ 100 false false true .nein = some .unzulaessig ∧ pfluegen ⟨2025, 1, 1⟩ 100 false false true .offen = some .offen := by decide
