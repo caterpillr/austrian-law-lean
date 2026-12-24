@@ -175,7 +175,7 @@ def unerfahrenOhneInteresse (u : Umstaende) : Wertung := Wertung.und u.unerfahre
 def nachVoraussetzung (u : Umstaende) : Wertung := Wertung.und (unerfahrenOhneInteresse u) (nachElementen u)
 
 /-- Die Antwort des Modells nach dieser Fallgruppe: was beide Lesarten sagen, sonst `offen`. `nein` heißt nur: nicht sittenwidrig nach
-    dieser Fallgruppe, nicht wirksam; Wucher und andere Gründe bleiben möglich. -/
+    dieser Fallgruppe. Wirksam ist die Haftung damit noch nicht; Wucher und andere Gründe bleiben möglich. -/
 def sittenwidrigNachFallgruppe (u : Umstaende) : Wertung :=
   if nachElementen u = nachVoraussetzung u then nachElementen u else .offen
 
