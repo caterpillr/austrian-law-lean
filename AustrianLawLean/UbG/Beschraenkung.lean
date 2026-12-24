@@ -31,6 +31,7 @@ Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (die ersten zehn
   zulässig; eine Beschränkung auf einen Raum oder innerhalb eines Raumes (der Wortlaut nennt Fixierung nicht; sie ist eine Beschränkung innerhalb eines Raumes, Lesart) braucht die besondere Anordnung des behandelnden Arztes, die Dokumentation mit Grund und die unverzügliche Mitteilung an den Vertreter
   (das ist auch der Patientenanwalt, § 2 Abs 3 Z 12). Fehlt eine dieser Pflichten, ist sie nicht erfüllt (`Pruefung.pflichtNichtErfuellt`); ob die Beschränkung dann unzulässig ist, sagt § 33 nicht ausdrücklich.
 * **Unerlässlichkeit geht vor (`unerlaesslichkeit_geht_vor`):** Ist die Beschränkung nicht unerlässlich, ist sie nicht zulässig, auch wenn sie ordnungsgemäß angeordnet, dokumentiert und mitgeteilt wurde.
+* **Minderjährige (`minderjaehrig_bereich_nicht_gerechnet`):** § 40e nimmt alterstypische Maßnahmen, die nicht auf einen Raum oder innerhalb eines Raumes beschränken, aus den Beschränkungen aus; für sie gibt das Modell keine Antwort.
 * **Gerichtliche Entscheidung nur bei Beschränkung auf einen Raum oder innerhalb eines Raumes (`gerichtskontrolle_nur_im_raum`):** Nur für diese weitergehenden Beschränkungen hat das Gericht auf Verlangen des Patienten, seines Vertreters oder des Abteilungsleiters unverzüglich zu entscheiden (§ 33 Abs 3 Satz 2, RS0105728).
 
 **Annahmen und Lesarten:** Die Voraussetzungen („unerlässlich“, „nicht außer Verhältnis“, Anordnung, Dokumentation, Mitteilung) sind Parameter, jeweils Ja oder Nein: ob eine Beschränkung unerlässlich oder verhältnismäßig ist, beurteilt der Arzt und im Streit das Gericht (RS0102782). Das Modell prüft Unerlässlichkeit vor
@@ -38,13 +39,13 @@ Verhältnismäßigkeit vor den Pflichten des Abs 3; die Reihenfolge ist keine Re
 
 ## Nicht modelliert
 
-* Die Dauer („Art, Umfang und Dauer“, Abs 1), Einschränkung der Kontakte zur Außenwelt (§ 34), Beschränkung sonstiger Rechte (§ 34a), die medizinische Behandlung und die Einwilligung (§§ 35 bis 37a), das Verfahren des Gerichts (§ 38: Tagsatzung an Ort und Stelle, Rekurs) und die nachträgliche Überprüfung (§ 38a).
+* Minderjährige bei alterstypischen Maßnahmen (§ 40e), die Dauer („Art, Umfang und Dauer“, Abs 1), Einschränkung der Kontakte zur Außenwelt (§ 34), Beschränkung sonstiger Rechte (§ 34a), die medizinische Behandlung und die Einwilligung (§§ 35 bis 37a), das Verfahren des Gerichts (§ 38: Tagsatzung an Ort und Stelle, Rekurs) und die nachträgliche Überprüfung (§ 38a).
 * Bewegungsbeschränkung durch Sicherheitsdienste (OGH RS0129749, zu § 33 und HeimAufG § 5 Abs 1), die Rechtsfolge einer Verletzung der Pflichten des Abs 3, Schadenersatz und Amtshaftung (`AHG.Haftung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 33, § 2 Abs 3 Z 12 UbG (Beschränkung der Bewegungsfreiheit, Gerichtskontrolle), OGH RS0075790, RS0075954 | `unerlaesslichkeit_geht_vor`, `bereich_ohne_abs3_pflichten`, `raum_ohne_anordnung_nicht_zulaessig`, `raum_zulaessig_iff`, `gerichtskontrolle_nur_im_raum`
+-- Modultabelle: § 33, § 2 Abs 3 Z 12 UbG (Beschränkung der Bewegungsfreiheit, Gerichtskontrolle), OGH RS0075790, RS0075954 | `unerlaesslichkeit_geht_vor`, `bereich_ohne_abs3_pflichten`, `raum_ohne_anordnung_nicht_zulaessig`, `raum_zulaessig_iff`, `minderjaehrig_bereich_nicht_gerechnet`, `gerichtskontrolle_nur_im_raum`
 
 namespace AustrianLawLean.UbG.Beschraenkung
 
@@ -72,6 +73,8 @@ structure Beschraenkung where
   begruendetDokumentiert : Bool
   /-- Sie ist dem Vertreter des Patienten unverzüglich mitgeteilt worden (Abs 3 Satz 1; Vertreter sind der Patientenanwalt, der gewählte und der gesetzliche Vertreter, § 2 Abs 3 Z 12). -/
   vertreterVerstaendigt : Bool
+  /-- Die Person ist volljährig (§ 40e: bei Minderjährigen sind alterstypische Maßnahmen außerhalb eines Raumes keine Beschränkung). -/
+  volljaehrig : Bool
   deriving DecidableEq, Repr
 
 /-- Die Pflichten des Abs 3 bei einer Beschränkung auf einen Raum oder innerhalb eines Raumes. -/
@@ -94,6 +97,8 @@ inductive Pruefung where
   | ausserVerhaeltnis
   /-- Abs 3: Eine Pflicht ist nicht erfüllt. Ob die Beschränkung deshalb unzulässig ist, sagt der Paragraph nicht ausdrücklich. -/
   | pflichtNichtErfuellt (pflicht : Pflicht)
+  /-- Minderjährige, Beschränkung auf mehrere Räume oder Bereiche: § 40e, hier nicht gerechnet. -/
+  | paragraf40ff
   deriving DecidableEq, Repr
 
 /-- Ob die Pflichten des Abs 3 gelten: nur bei einer Beschränkung auf einen Raum oder innerhalb eines Raumes. -/
@@ -102,9 +107,11 @@ def abs3Gilt : Umfang → Bool
   | .einRaum => true
   | .imRaum => true
 
-/-- § 33 Abs 1 bis 3 UbG: Prüfung einer Beschränkung. -/
+/-- § 33 Abs 1 bis 3 UbG: Prüfung einer Beschränkung. Bei Minderjährigen nimmt § 40e alterstypische Maßnahmen aus, die nicht auf einen Raum
+    oder innerhalb eines Raumes beschränken; ob eine Maßnahme alterstypisch ist, wird nicht gerechnet. -/
 def pruefe (b : Beschraenkung) : Pruefung :=
-  if b.unerlaesslich = false then .nichtUnerlaesslich
+  if b.volljaehrig = false ∧ abs3Gilt b.umfang = false then .paragraf40ff
+  else if b.unerlaesslich = false then .nichtUnerlaesslich
   else if b.verhaeltnismaessig = false then .ausserVerhaeltnis
   else if abs3Gilt b.umfang = true then
     if b.aerztlichAngeordnet = false then .pflichtNichtErfuellt .anordnung
@@ -113,24 +120,34 @@ def pruefe (b : Beschraenkung) : Pruefung :=
     else .zulaessig
   else .zulaessig
 
-/-- § 33 Abs 1: Ist die Beschränkung nicht unerlässlich, ist sie nie zulässig, auch bei Anordnung, Dokumentation und Mitteilung (ausgewiesen: entfaltet `pruefe`). -/
-theorem unerlaesslichkeit_geht_vor (b : Beschraenkung) (h : b.unerlaesslich = false) : pruefe b = .nichtUnerlaesslich := by
-  simp [pruefe, h]
+/-- § 33 Abs 1: Ist die Beschränkung einer volljährigen Person nicht unerlässlich, ist sie nie zulässig, auch bei Anordnung, Dokumentation und
+    Mitteilung (ausgewiesen: entfaltet `pruefe`). -/
+theorem unerlaesslichkeit_geht_vor (b : Beschraenkung) (h : b.unerlaesslich = false) (hv : b.volljaehrig = true) :
+    pruefe b = .nichtUnerlaesslich := by
+  simp [pruefe, h, hv]
 
 /-- § 33 Abs 2 mit OGH RS0105729: Eine unerlässliche und verhältnismäßige Beschränkung auf mehrere Räume oder bestimmte Bereiche ist zulässig, gleichgültig, ob angeordnet, dokumentiert und mitgeteilt wurde (ausgewiesen: entfaltet `pruefe`). -/
 theorem bereich_ohne_abs3_pflichten (a d m : Bool) :
-    pruefe ⟨.mehrereRaeume, true, true, a, d, m⟩ = .zulaessig := by
+    pruefe ⟨.mehrereRaeume, true, true, a, d, m, true⟩ = .zulaessig := by
   simp [pruefe, abs3Gilt]
 
 /-- § 33 Abs 3: Eine unerlässliche und verhältnismäßige Beschränkung auf einen Raum oder innerhalb eines Raumes ohne ärztliche Anordnung hat die Pflicht zur Anordnung nicht erfüllt (ausgewiesen: entfaltet `pruefe`). -/
-theorem raum_ohne_anordnung_nicht_zulaessig (u : Umfang) (hu : u ≠ .mehrereRaeume) (d m : Bool) :
-    pruefe ⟨u, true, true, false, d, m⟩ = .pflichtNichtErfuellt .anordnung := by
-  cases u <;> simp_all [pruefe, abs3Gilt]
+theorem raum_ohne_anordnung_nicht_zulaessig (u : Umfang) (hu : u ≠ .mehrereRaeume) (d m v : Bool) :
+    pruefe ⟨u, true, true, false, d, m, v⟩ = .pflichtNichtErfuellt .anordnung := by
+  cases u <;> cases v <;> simp_all [pruefe, abs3Gilt]
 
 /-- § 33 Abs 3: Eine Beschränkung auf einen Raum oder innerhalb eines Raumes ist genau dann zulässig, wenn sie unerlässlich und verhältnismäßig ist und angeordnet, dokumentiert und mitgeteilt wurde (ausgewiesen: entfaltet `pruefe`). -/
-theorem raum_zulaessig_iff (u : Umfang) (hu : u ≠ .mehrereRaeume) (un v a d m : Bool) :
-    pruefe ⟨u, un, v, a, d, m⟩ = .zulaessig ↔ un = true ∧ v = true ∧ a = true ∧ d = true ∧ m = true := by
-  cases u <;> cases un <;> cases v <;> cases a <;> cases d <;> cases m <;> simp_all [pruefe, abs3Gilt]
+theorem raum_zulaessig_iff (u : Umfang) (hu : u ≠ .mehrereRaeume) (un v a d m j : Bool) :
+    pruefe ⟨u, un, v, a, d, m, j⟩ = .zulaessig ↔ un = true ∧ v = true ∧ a = true ∧ d = true ∧ m = true := by
+  cases u <;> cases un <;> cases v <;> cases a <;> cases d <;> cases m <;> cases j <;> simp_all [pruefe, abs3Gilt]
+
+/-- § 40e: Bei Minderjährigen gibt das Modell für die Beschränkung auf mehrere Räume oder Bereiche keine Antwort; für Räume gilt § 33 wie bei
+    Volljährigen. -/
+theorem minderjaehrig_bereich_nicht_gerechnet (un v a d m : Bool) :
+    pruefe ⟨.mehrereRaeume, un, v, a, d, m, false⟩ = .paragraf40ff ∧
+    pruefe ⟨.imRaum, un, v, a, d, m, false⟩ = pruefe ⟨.imRaum, un, v, a, d, m, true⟩ ∧
+    pruefe ⟨.einRaum, un, v, a, d, m, false⟩ = pruefe ⟨.einRaum, un, v, a, d, m, true⟩ := by
+  refine ⟨rfl, ?_, ?_⟩ <;> simp [pruefe, abs3Gilt]
 
 /-- Ob das Gericht auf Verlangen unverzüglich über die Zulässigkeit zu entscheiden hat. -/
 inductive Gerichtskontrolle where
@@ -153,15 +170,18 @@ theorem gerichtskontrolle_nur_im_raum (u : Umfang) :
 
 /-! ## Beispiele (jeder Ausgang) -/
 
-/-- Alle Ausgänge von § 33: zulässig (Bereich ohne Formalien, Raum mit allen Pflichten), nicht unerlässlich, außer Verhältnis, und jede Pflicht fehlt. -/
+/-- Alle Ausgänge von § 33: zulässig (Bereich ohne Formalien, Raum mit allen Pflichten), nicht unerlässlich, außer Verhältnis, jede Pflicht
+    fehlt, und die Grenze bei Minderjährigen. -/
 theorem pruefe_beispiele :
-    pruefe ⟨.mehrereRaeume, true, true, false, false, false⟩ = .zulaessig ∧
-    pruefe ⟨.imRaum, true, true, true, true, true⟩ = .zulaessig ∧
-    pruefe ⟨.einRaum, false, true, true, true, true⟩ = .nichtUnerlaesslich ∧
-    pruefe ⟨.einRaum, true, false, true, true, true⟩ = .ausserVerhaeltnis ∧
-    pruefe ⟨.imRaum, true, true, false, true, true⟩ = .pflichtNichtErfuellt .anordnung ∧
-    pruefe ⟨.imRaum, true, true, true, false, true⟩ = .pflichtNichtErfuellt .dokumentation ∧
-    pruefe ⟨.imRaum, true, true, true, true, false⟩ = .pflichtNichtErfuellt .mitteilung := by
+    pruefe ⟨.mehrereRaeume, true, true, false, false, false, true⟩ = .zulaessig ∧
+    pruefe ⟨.imRaum, true, true, true, true, true, true⟩ = .zulaessig ∧
+    pruefe ⟨.einRaum, false, true, true, true, true, true⟩ = .nichtUnerlaesslich ∧
+    pruefe ⟨.einRaum, true, false, true, true, true, true⟩ = .ausserVerhaeltnis ∧
+    pruefe ⟨.imRaum, true, true, false, true, true, true⟩ = .pflichtNichtErfuellt .anordnung ∧
+    pruefe ⟨.imRaum, true, true, true, false, true, true⟩ = .pflichtNichtErfuellt .dokumentation ∧
+    pruefe ⟨.imRaum, true, true, true, true, false, true⟩ = .pflichtNichtErfuellt .mitteilung ∧
+    pruefe ⟨.mehrereRaeume, true, true, true, true, true, false⟩ = .paragraf40ff ∧
+    pruefe ⟨.imRaum, true, true, true, true, true, false⟩ = .zulaessig := by
   decide
 
 /-- Beide Ausgänge der gerichtlichen Überprüfung. -/

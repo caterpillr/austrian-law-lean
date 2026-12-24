@@ -24,12 +24,14 @@ Abgefragt am 24. Dezember 2026, Justiz (OGH), zu § 6: 0 Treffer. Nicht abgefrag
 
 ## Spannungen
 
-### Kein Widerspruch bei der Verständigung
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-`verstaendigung`: § 6 Abs 4 kennt, anders als § 9 Abs 5 Satz 1 und § 32b Abs 4 Satz 3, keinen
-Widerspruch des Patienten. Ein Widerspruch ist hier keine Eingabe; ob er nach anderen Vorschriften (etwa Datenschutz) zählt, ist nicht geregelt.
+* **Kein Widerspruch bei der Verständigung.** `verstaendigung`: § 6 Abs 4 kennt, anders als § 9 Abs 5 Satz 1 und § 32b Abs 4 Satz 3, keinen
+  Widerspruch des Patienten. Ein Widerspruch ist hier keine Eingabe; ob er nach anderen Vorschriften (etwa Datenschutz) zählt, ist nicht geregelt.
 
 ## Befunde
+
+* **Ohne bejahendes Zeugnis keine Aufnahme** (`ubgAufnahme_ohne_zeugnis_nicht`): Ein gültiges Verlangen genügt allein nicht.
 
 **Annahmen:**
 

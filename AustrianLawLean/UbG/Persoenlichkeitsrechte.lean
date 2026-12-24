@@ -18,9 +18,10 @@ ab 1. Juli 2023; der Wortlaut des § 1 ist gleich geblieben.
 * **RS0131240** (`ECLI:AT:OGH0002:2017:RS0131240`, 7Ob146/16w; 2017-01-25): »Es besteht kein generelles Gebot, psychiatrisch untergebrachte Jugendliche von in Vollziehung strafrechtlicher Bestimmungen untergebrachten Jugendlichen zu trennen. Ob eine solche Trennung im Einzelfall erforderlich ist, bestimmt sich nach dem Schutzgebot (§ 1 Abs 1 UbG) und der Notwendigkeit der Gefahrenabwehr (§ 3 Z 1 UbG).«
 * **RS0107537** (`ECLI:AT:OGH0002:1997:RS0107537`, 2Ob25/97h; 4Ob17/98y; 1Ob235/06z; 7Ob119/14x; 7Ob82/25x; 2025-08-07): »Das Gericht ist auch berufen, die Zulässigkeit der Unterbringung bereits für die Zeit zwischen Einlieferung in die Krankenanstalt und dem Abschluß der fachärztlichen Untersuchungen (§ 10 UbG) zu prüfen.«
 
-## Spannungen
-
 ## Befunde
+
+* **Ohne ausdrückliche Grundlage keine Beschränkung** (`ubgPersoenlichkeit_ohne_grundlage_ausgeschlossen`); eine Grundlage allein macht sie aber noch
+  nicht zulässig.
 
 **Annahmen:**
 

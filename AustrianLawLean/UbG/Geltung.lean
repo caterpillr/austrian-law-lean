@@ -20,38 +20,41 @@ Nicht abgefragt.
 
 ## Spannungen
 
-### Zwei Anknüpfungen für die §§ 13 bis 16 und 36a
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Die §§ 13 bis 16 und § 36a stehen sowohl in § 42 Abs 5 Z 2 (Unterbringungen, Beschränkungen und Behandlungen, die nach dem 30. Juni 2023 begonnen
-werden) als auch in Z 3 (Verfahren, die nach dem 30. Juni 2023 anhängig werden). Beginnt die Unterbringung vor dem Stichtag und wird ein
-Verfahren danach anhängig (oder umgekehrt), sagt der Wortlaut nicht, welche Anknüpfung im Ganzen gilt. `regime` gibt in
-diesem Fall `.offen`.
-
-### § 16a nur beim Verfahren
-
-`regime`: Z 2 nennt „§§ 13 bis 16“, Z 3 dagegen „§§ 12 bis 16a“. Das Recht auf eine Vertrauensperson (§ 16a) steht also nach dem Wortlaut
-nur in Z 3, obwohl es nicht von einem Verfahren abhängt.
+* **Zwei Anknüpfungen für die §§ 13 bis 16 und 36a.** Sie stehen in § 42 Abs 5 Z 2 (Unterbringungen, Beschränkungen und Behandlungen, die nach dem
+  30. Juni 2023 begonnen werden) und in Z 3 (Verfahren, die nach dem 30. Juni 2023 anhängig werden). Gelesen wird: Jede der beiden Anordnungen
+  genügt für sich (`regime .beides`, in beiden Richtungen gleich). Die Gegenlesart, dass jede Anordnung nur ihren eigenen Gegenstand erfasst, ließe
+  den gemischten Fall offen (`ubgGeltung_vertretung_gemischt`).
+* **§ 16a nur beim Verfahren.** Z 2 nennt „§§ 13 bis 16“, Z 3 dagegen „§§ 12 bis 16a“. Das Recht auf eine Vertrauensperson steht also nach dem
+  Wortlaut nur in Z 3, obwohl es nicht von einem Verfahren abhängt.
 
 ## Befunde
 
+* **Beginn vor dem Stichtag, Verfahren danach: die neue Fassung gilt** (`ubgGeltung_vertretung_gemischt`), ebenso im umgekehrten Fall. Das betrifft
+  die Vertretung durch den Verein und die Entscheidung des Gerichts über eine Behandlung.
+
 **Annahmen:**
 
-* **§§ 6, 9, 11, 32a, 32b, 34, 34a, 35 und 36** knüpfen allein an den Beginn der Unterbringung, Beschränkung oder Behandlung an (Z 2),
-  die **§§ 16a, 18, 22 bis 31** allein an das Anhängigwerden des Verfahrens (Z 3); die §§ 13 bis 16 und § 36a an beides (siehe Spannungen).
-* **§ 1, § 17 und § 29a** hat die Novelle nicht geändert (§ 17 und § 29a stehen nicht in Z 2 und Z 3); für sie gibt dieses Modul keine Antwort.
-  Ihre älteren Übergangsregeln prüfen die Module, die sie rechnen.
+* **§§ 6, 9, 11, 32b, 34, 34a, 35 und 36** knüpfen allein an den Beginn der Unterbringung, Beschränkung oder Behandlung an (Z 2),
+  die **§§ 16a, 18, 22 bis 24, § 25 Abs 1 und 2, 27, 29 und 31** allein an das Anhängigwerden des Verfahrens (Z 3); die §§ 13 bis 16 und
+  § 36a an beides.
+* **§ 1 und § 17** stehen nicht in Z 2 und Z 3. **§ 29a** liegt im Bereich „22 bis 31“ der Z 3, hat aber seit 2010 denselben Text; seine
+  Zeitgrenzen rechnet `UbG.Entscheidung` nach § 42 Abs 3.
+* **§ 32a** hatte schon seit 1. Juli 2010 denselben Inhalt; `UbG.Entlassungsgespraech.abwaegung` rechnet ihn ab diesem Tag.
+* **§ 25 Abs 3** (und § 29 Abs 2 Satz 3) stammt aus BGBl. I Nr. 77/2023; maßgeblich ist allein § 42 Abs 6 (`UbG.Verfahren.videoverhandlung`).
+* **Minderjährige** (§§ 40 ff): Wo diese Bestimmungen eine Antwort ändern, gibt es `.paragraf40ff` statt einer Antwort.
 * Der Stichtag ist der 30. Juni 2023: „nach dem 30. Juni 2023“ heißt ab dem 1. Juli 2023.
-* Die alte Fassung wird nicht modelliert: Vor der Novelle gibt keine Funktion eine Antwort.
+* Die alte Fassung wird sonst nicht modelliert: Vor der Novelle gibt keine Funktion eine Antwort.
 
 ## Nicht modelliert
 
-* Die übrigen Absätze und Ziffern des § 42; die alte Fassung; § 25 Abs 3 und § 29 Abs 2 Satz 3 haben nach Abs 6 einen eigenen Beginn
-  (14. Juli 2023), der in `UbG.Verfahren` geprüft wird.
+* Die übrigen Absätze und Ziffern des § 42; die alte Fassung; die §§ 40 ff selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 42 Abs 5 Z 2 und Z 3 UbG (Übergang der Novelle 2022) | `ubgGeltung_grenztage`, `ubgGeltung_vertretung_gemischt`, `ubgGeltung_unbekannt_offen`, `ubgGeltung_nichtAnwendbar_keine_antwort`, `ubgGeltung_weiche_beispiele`
+-- Modultabelle: § 42 Abs 5 Z 2 und Z 3 UbG (Übergang der Novelle 2022) | `ubgGeltung_grenztage`, `ubgGeltung_vertretung_gemischt`, `ubgGeltung_unbekannt_offen`, `ubgGeltung_nichtAnwendbar_keine_antwort`, `ubgGeltung_minderjaehrig_keine_antwort`, `ubgGeltung_weiche_beispiele`
 
 namespace AustrianLawLean.UbG.Geltung
 
@@ -89,11 +92,7 @@ def nachStichtag : Option Datum → Wertung
 def regime : Anknuepfung → Lage → Wertung
   | .ereignis, l => nachStichtag l.beginn
   | .verfahren, l => nachStichtag l.anhaengig
-  | .beides, l =>
-    match nachStichtag l.beginn, nachStichtag l.anhaengig with
-    | .ja, _ => .ja
-    | .nein, .nein => .nein
-    | _, _ => .offen
+  | .beides, l => Wertung.oder (nachStichtag l.beginn) (nachStichtag l.anhaengig)
 
 /-- Ergebnis einer Funktion, die nur die neue Fassung rechnet. -/
 inductive Zeitlich (α : Type) where
@@ -103,12 +102,22 @@ inductive Zeitlich (α : Type) where
   | nichtNeueFassung
   /-- Ob die neue Fassung anzuwenden ist, ist offen. -/
   | uebergangOffen
+  /-- Die Person ist minderjährig und die §§ 40 ff ändern die Antwort: hier nicht gerechnet. -/
+  | paragraf40ff
   deriving DecidableEq, Repr
 
 /-- Die eine Weiche: Die Antwort `x` gibt es nur, wenn die neue Fassung anzuwenden ist. -/
 def anwenden {α : Type} (a : Anknuepfung) (l : Lage) (x : α) : Zeitlich α :=
   match regime a l with
   | .ja => .geprueft x
+  | .nein => .nichtNeueFassung
+  | .offen => .uebergangOffen
+
+/-- Wie `anwenden`, aber für Stellen, an denen die §§ 40 ff bei Minderjährigen eine andere Antwort verlangen: Ist die neue Fassung
+    anzuwenden und die Person nicht volljährig, gibt es `.paragraf40ff`. -/
+def anwendenVolljaehrig {α : Type} (a : Anknuepfung) (l : Lage) (volljaehrig : Bool) (x : α) : Zeitlich α :=
+  match regime a l with
+  | .ja => if volljaehrig = true then .geprueft x else .paragraf40ff
   | .nein => .nichtNeueFassung
   | .offen => .uebergangOffen
 
@@ -121,11 +130,12 @@ theorem ubgGeltung_grenztage :
     regime .verfahren ⟨none, some ⟨2023, 6, 30⟩⟩ = .nein ∧ regime .verfahren ⟨none, some ⟨2023, 7, 1⟩⟩ = .ja := by
   decide
 
-/-- § 42 Abs 5 Z 2 und Z 3: Für die §§ 13 bis 16 und 36a ist eine vor dem Stichtag begonnene Unterbringung mit späterem Verfahren offen; eine danach
-    begonnene ist neu. -/
+/-- § 42 Abs 5 Z 2 und Z 3: Für die §§ 13 bis 16 und 36a genügt jede der beiden Anknüpfungen, in beiden Richtungen; liegen beide vor dem
+    Stichtag, gilt die alte Fassung; fehlt ein Datum und ist das andere vor dem Stichtag, ist es offen. -/
 theorem ubgGeltung_vertretung_gemischt :
-    regime .beides ⟨some ⟨2023, 6, 20⟩, some ⟨2023, 7, 3⟩⟩ = .offen ∧ regime .beides ⟨some ⟨2023, 7, 3⟩, none⟩ = .ja ∧
-    regime .beides ⟨some ⟨2023, 6, 20⟩, some ⟨2023, 6, 21⟩⟩ = .nein := by
+    regime .beides ⟨some ⟨2023, 6, 20⟩, some ⟨2023, 7, 3⟩⟩ = .ja ∧ regime .beides ⟨some ⟨2023, 7, 3⟩, some ⟨2023, 6, 20⟩⟩ = .ja ∧
+    regime .beides ⟨some ⟨2023, 7, 3⟩, none⟩ = .ja ∧ regime .beides ⟨none, some ⟨2023, 7, 3⟩⟩ = .ja ∧
+    regime .beides ⟨some ⟨2023, 6, 20⟩, some ⟨2023, 6, 21⟩⟩ = .nein ∧ regime .beides ⟨some ⟨2023, 6, 20⟩, none⟩ = .offen := by
   decide
 
 /-- Ohne bekanntes Datum gibt es keine Antwort, weder ja noch nein. -/
@@ -137,11 +147,20 @@ theorem ubgGeltung_nichtAnwendbar_keine_antwort {α : Type} (a : Anknuepfung) (l
     anwenden a l x ≠ .geprueft x := by
   cases hr : regime a l <;> simp_all [anwenden]
 
+/-- §§ 40 ff: Bei Minderjährigen gibt es an diesen Stellen nie die Antwort für Volljährige. -/
+theorem ubgGeltung_minderjaehrig_keine_antwort {α : Type} (a : Anknuepfung) (l : Lage) (x y : α) :
+    anwendenVolljaehrig a l false x ≠ .geprueft y := by
+  cases hr : regime a l <;> simp [anwendenVolljaehrig, hr]
+
 /-- Die drei Ergebnisse der Weiche, je nach Lage. -/
 theorem ubgGeltung_weiche_beispiele :
     anwenden .ereignis ⟨some ⟨2023, 7, 1⟩, none⟩ true = .geprueft true ∧
     anwenden .ereignis ⟨some ⟨2023, 6, 30⟩, none⟩ true = .nichtNeueFassung ∧
-    anwenden .ereignis ⟨none, none⟩ true = .uebergangOffen := by
+    anwenden .ereignis ⟨none, none⟩ true = .uebergangOffen ∧
+    anwendenVolljaehrig .ereignis neu true true = .geprueft true ∧
+    anwendenVolljaehrig .ereignis neu false true = .paragraf40ff ∧
+    anwendenVolljaehrig .ereignis ⟨some ⟨2023, 6, 30⟩, none⟩ false true = .nichtNeueFassung ∧
+    anwendenVolljaehrig .ereignis ⟨none, none⟩ false true = .uebergangOffen := by
   decide
 
 end AustrianLawLean.UbG.Geltung

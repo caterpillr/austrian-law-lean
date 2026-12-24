@@ -3,6 +3,7 @@ import AustrianLawLean.UbG.Kontrolle
 import AustrianLawLean.UbG.Polizei
 import AustrianLawLean.UbG.Rechte
 import AustrianLawLean.UbG.Voraussetzungen
+import AustrianLawLean.VwGVG.Beschwerde
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 
 /-!
@@ -29,7 +30,7 @@ open UbG.Voraussetzungen in
 open AustrianLawLean.AVG.Fristen (tagNr) in
 /-- **Frage:** Ich bin am Montag, 11. Jänner 2027, auf eigenes Verlangen in die psychiatrische Abteilung aufgenommen worden. Darf ich am 23. Februar 2027 ohne ein erneutes Verlangen noch auf mein Verlangen dort untergebracht sein?
     **Antwort:** Nein, die Unterbringung auf Verlangen darf höchstens sechs Wochen dauern, und das Modell rechnet den letzten Tag mit dem 22. Februar 2027 (Beginn plus 42 Tage); darüber hinaus geht es nur mit einem erneuten Verlangen
-    und höchstens bis zu zehn Wochen (§ 7 UbG). Am 23. Februar wäre die Unterbringung mit erneutem Verlangen noch zulässig, am 22. Februar auch ohne. Bleiben die Voraussetzungen der Unterbringung nach den sechs Wochen bestehen, kann die Person nach § 11 Z 2 UbG ohne Verlangen weiter untergebracht werden (Aufnahme nach § 10 UbG, das Modell rechnet das nicht). -/
+    und höchstens bis zu zehn Wochen (§ 7 UbG). Am 23. Februar wäre die Unterbringung mit erneutem Verlangen noch zulässig, am 22. Februar auch ohne. Bleiben die Voraussetzungen der Unterbringung nach den sechs Wochen bestehen, kann die Person nach § 11 Z 2 UbG ohne Verlangen weiter untergebracht werden (Aufnahme nach § 10 UbG; ob § 11 Z 2 den Fall erfasst, rechnet `UbG.NachtraeglicheAufnahme`). -/
 theorem frage_auf_verlangen_sechs_wochen :
     pruefeDauer (tagNr 2027 1 11) (tagNr 2027 2 23) false = .ueberschritten ∧
     pruefeDauer (tagNr 2027 1 11) (tagNr 2027 2 23) true = .innerhalbZehnWochenMitErneutemVerlangen ∧
@@ -50,42 +51,51 @@ theorem frage_anhoerung_montag :
 
 /-! ## Unterbringung: Polizei, Handy, Medikamente (§§ 9, 34, 36 UbG) -/
 
-open UbG.Polizei UbG.Geltung in
+open UbG.Polizei UbG.Geltung VwGVG.Beschwerde in
 /-- **Frage:** Die Polizei hat meinen Bruder ohne Arzt in die Psychiatrie gebracht. Durfte sie das? **Antwort:** Nur ausnahmsweise. Grundsätzlich
     muss die Polizei ihn zuerst zu einem Arzt bringen oder einen Arzt holen; nur wenn dieser die Voraussetzungen bescheinigt, darf er in die
-    Psychiatrie (§ 9 Abs 1 und 2 UbG). Ohne Untersuchung geht es nur in einem der Fälle des § 9 Abs 3: etwa wenn ein Arzt nicht zumutbar zu
-    bekommen ist, ein behandelnder Facharzt oder Notarzt die Gefahr sieht oder Gefahr im Verzug vorliegt. Liegt keiner dieser Fälle vor, war es
-    ohne Bescheinigung nicht erlaubt. Ob ein Fall vorlag, hängt an den Umständen; das sehen Sie im Polizeibericht. Praktisch: Sprechen Sie mit
-    der Patientenanwaltschaft in der Abteilung. Die Unterbringung selbst prüft ohnehin das Gericht. Wenn jemand in einer akuten Krise ist:
-    Rettung 144 oder Telefonseelsorge 142. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+    Psychiatrie (§ 9 Abs 1 und 2 UbG). Ohne Untersuchung geht es nur in den Fällen des § 9 Abs 3: etwa wenn die Polizei aus besonderen Gründen
+    eine psychische Krankheit mit ernstlicher und erheblicher Gefahr annimmt und ein Arzt nicht zumutbar zu bekommen ist oder Gefahr im Verzug
+    vorliegt, wenn ein beigezogener behandelnder Facharzt oder Notarzt die Voraussetzungen nachvollziehbar bejaht, oder wenn er ohne Verlangen
+    untergebracht war und höchstens sieben Tage weg ist. Liegt kein Fall vor, war es ohne Bescheinigung nicht erlaubt. Die Vorführung bekämpft
+    man mit einer Maßnahmenbeschwerde beim Landesverwaltungsgericht, binnen sechs Wochen ab Kenntnis (§ 7 Abs 4 VwGVG); daneben prüft das
+    Gericht die Unterbringung selbst. Praktisch: Sprechen Sie mit der Patientenanwaltschaft in der Abteilung. Wenn jemand in einer akuten Krise
+    ist: Rettung 144 oder Telefonseelsorge 142. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
 theorem frage_polizei_ohne_arzt :
-    abs3 neu keinFall = .geprueft .ausgeschlossen ∧ abs3 neu { keinFall with notarztBehandlung := true } = .geprueft .darf := by
+    abs3 neu keinFall = .geprueft .ausgeschlossen ∧ abs3 neu { keinFall with notarztBehandlung := .ja } = .geprueft .darf ∧
+    abs3 neu { keinFall with gefahrImVerzug := .ja } = .geprueft .ausgeschlossen ∧
+    beschwerdefristWochen .zwangsgewalt = 6 := by
   decide
 
 open UbG.Rechte UbG.Geltung in
 /-- **Frage:** In der Psychiatrie wurde mir das Handy abgenommen. Dürfen die das? **Antwort:** Nur, wenn es unbedingt nötig ist, um eine
-    ernstliche Gefahr für Leben oder Gesundheit abzuwehren oder die Rechte anderer Patientinnen und Patienten zu schützen, und wenn es nicht außer
-    Verhältnis steht (§ 34 Abs 2 UbG). Ein bloßer Verstoß gegen die Hausordnung reicht nicht (dazu OGH RS0125675 zum früheren Recht). Briefe und
-    der Kontakt mit der Patientenanwaltschaft dürfen nie eingeschränkt werden (§ 34 Abs 1). Die Ärztin oder der Arzt muss die Einschränkung
-    besonders anordnen, begründet in der Krankengeschichte festhalten und Ihnen mitteilen. Sie können verlangen, dass das Gericht sofort darüber
-    entscheidet. Praktisch: Sagen Sie das der Patientenanwältin oder dem Patientenanwalt. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+    krankheitsbedingte, ernstliche und erhebliche Gefahr für Leben oder Gesundheit abzuwehren (§ 3 Z 1 UbG) oder die Rechte anderer
+    Patientinnen und Patienten zu schützen, und wenn es nicht außer Verhältnis steht (§ 34 Abs 2 UbG). Ein bloßer Verstoß gegen die Hausordnung
+    reicht nicht (dazu OGH RS0125675 zum früheren Recht). Briefe und der Kontakt mit der Patientenanwaltschaft dürfen nie eingeschränkt werden
+    (§ 34 Abs 1). Die Ärztin oder der Arzt muss die Einschränkung besonders anordnen, begründet in der Krankengeschichte festhalten und Ihnen
+    mitteilen. Sie können verlangen, dass das Gericht sofort darüber entscheidet. Das gilt für Volljährige; für Minderjährige gelten zusätzliche
+    Regeln. Praktisch: Sagen Sie das der Patientenanwältin oder dem Patientenanwalt. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
 theorem frage_handy_abgenommen :
-    kontaktArt neu .sonstigerKontakt ⟨.nein, .nein, .ja⟩ = .geprueft .nichtZulaessig ∧
-    kontaktArt neu .vertreter ⟨.ja, .ja, .ja⟩ = .geprueft .nichtZulaessig ∧
-    gerichtlicheKontrolle neu .patient true = .geprueft true := by
+    kontaktArt neu true .sonstigerKontakt ⟨.nein, .nein, .ja⟩ = .geprueft .nichtZulaessig ∧
+    kontaktArt neu true .vertreter ⟨.ja, .ja, .ja⟩ = .geprueft .nichtZulaessig ∧
+    gerichtlicheKontrolle neu true .patient true = .geprueft true := by
   decide
 
 open UbG.Behandlung UbG.Geltung in
-/-- **Frage:** Ich bin untergebracht. Muss ich Medikamente nehmen? **Antwort:** Wenn Sie entscheidungsfähig sind, also verstehen, worum es geht,
-    und danach entscheiden können, darf man Sie nur mit Ihrer Einwilligung behandeln, bei schweren Eingriffen nur mit schriftlicher (§ 36 Abs 1
-    UbG). Eine Ausnahme gibt es für unaufschiebbare Fälle (§ 37). Wenn Sie nicht entscheidungsfähig sind, entscheidet Ihre Vertretung, bei schweren
-    Eingriffen muss zusätzlich vorher das Gericht entscheiden (§ 36a). Die Ärztinnen und Ärzte müssen Grund und Bedeutung erklären, soweit das
-    möglich ist und Ihnen nicht schadet (§ 35 Abs 2). Praktisch: Sagen Sie, wenn Sie nicht einverstanden sind, und wenden Sie sich an die
-    Patientenanwaltschaft. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+/-- **Frage:** Ich bin untergebracht. Muss ich Medikamente nehmen? **Antwort:** Wenn Sie volljährig und entscheidungsfähig sind, darf man Sie
+    nur mit Ihrer Einwilligung behandeln, bei schweren Eingriffen nur mit schriftlicher (§ 36 Abs 1 UbG); eine Ausnahme gibt es für
+    unaufschiebbare Fälle (§ 37). Wenn Sie nicht entscheidungsfähig sind, braucht es die Zustimmung Ihrer gewählten oder gesetzlichen Vertretung;
+    haben Sie keine, darf ohne Zustimmung behandelt werden, und die Patientenanwaltschaft wird verständigt (§ 36 Abs 3), sie ist aber nicht diese
+    Vertretung. Sie können nach Belehrung verlangen, dass das Gericht vor der Behandlung entscheidet (§ 36a Abs 1 Z 3). Gerechnet ist der Fall ohne
+    Patientenverfügung: Eine verbindliche Ablehnung darin geht grundsätzlich vor. Für Minderjährige gelten eigene Regeln (§ 40d), hier nicht
+    gerechnet. Praktisch: Sagen Sie, wenn Sie nicht einverstanden sind, und wenden Sie sich an die Patientenanwaltschaft. Keine Rechtsauskunft.
+    Stand: 24. Dezember 2026. -/
 theorem frage_medikamente_nehmen :
-    zustimmung neu ⟨false, true, false, false⟩ = .geprueft (.einwilligung false) ∧
-    zustimmung neu ⟨false, false, false, true⟩ = .geprueft (.vertreterZustimmung false) ∧
-    gericht neu ⟨false, false, true, true⟩ ⟨false, .offen, false, false⟩ = .geprueft .ja := by
+    zustimmung neu (fall .ja .nein false) = .geprueft (.einwilligung .nein) ∧
+    zustimmung neu (fall .nein .nein true) = .geprueft (.vertreterZustimmung .nein) ∧
+    zustimmung neu (fall .nein .nein false) = .geprueft .ohneMitVerstaendigung ∧
+    gericht neu (fall .ja .nein false) ⟨false, .offen, true, false⟩ = .geprueft .ja ∧
+    gericht neu (fall .nein .ja true) ⟨false, .offen, false, false⟩ = .geprueft .ja := by
   decide
 
 /-! ## Heimaufenthalt: Freiheitsbeschränkung -/

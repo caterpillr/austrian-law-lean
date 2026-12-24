@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UbG.Entlassung
 import AustrianLawLean.UbG.Geltung
@@ -29,9 +30,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026, Justiz (OGH) zu §§ 32a und 32b: 0 Treffer (auch die Volltextsuche nach „§ 32a UbG“: 0); VwGH zu § 32a: 0;
 VfGH: 0. Nicht abgefragt: LVwG.
 
-## Spannungen
-
 ## Befunde
+
+* **Die Abwägung ist nicht neu** (`ubgEntlassungsgespraech_abwaegung_seit_2010`): § 32a gilt mit demselben Inhalt seit 1. Juli 2010; die Novelle 2022
+  hat nur „Kranke“ durch „Patient“ ersetzt. Vor diesem Tag gibt das Modell keine Antwort.
+* **Ein Behandlungsplan nur auf Wunsch** (`ubgEntlassungsgespraech_plan_nur_auf_verlangen`).
 
 **Annahmen:**
 
@@ -42,7 +45,8 @@ VfGH: 0. Nicht abgefragt: LVwG.
 * **§ 32b Abs 4 Satz 2:** Gelesen als ‚auch außerhalb seines Wirkungsbereichs, außer die Person ist schon umfassend betreut‘; ist sie es, wird
   der Erwachsenenvertreter nur verständigt, wenn er nach allgemeiner Regel (Satz 1, „Vertreter“) zuständig ist, also sein Wirkungsbereich die
   Sache erfasst. Ob Wirkungsbereich und Betreuung vorliegen, ist Eingabe.
-* **Nur die neue Fassung** (§ 42 Abs 5 Z 2); §§ 32a und 32b sind neu seit 1. Juli 2023.
+* **§ 32b** ist neu seit 1. Juli 2023 (§ 42 Abs 5 Z 2). **Minderjährige:** § 40f Abs 2 verlangt bei der Betreuung zusätzlich die Anhörung des
+  Kinder- und Jugendhilfeträgers; die Antworten hier ändert das nicht.
 
 ## Nicht modelliert
 
@@ -53,13 +57,14 @@ VfGH: 0. Nicht abgefragt: LVwG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 32a, 32b UbG (Abwägung, Entlassungsgespräch, Behandlungsplan, Verständigung) | `ubgEntlassungsgespraech_ohne_voraussetzungen`, `ubgEntlassungsgespraech_abwaegung_offen`, `ubgEntlassungsgespraech_plan_nur_auf_verlangen`, `ubgEntlassungsgespraech_beispiele`
+-- Modultabelle: §§ 32a, 32b UbG (Abwägung, Entlassungsgespräch, Behandlungsplan, Verständigung) | `ubgEntlassungsgespraech_ohne_voraussetzungen`, `ubgEntlassungsgespraech_abwaegung_offen`, `ubgEntlassungsgespraech_abwaegung_seit_2010`, `ubgEntlassungsgespraech_plan_nur_auf_verlangen`, `ubgEntlassungsgespraech_beispiele`
 
 namespace AustrianLawLean.UbG.Entlassungsgespraech
 
 open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden)
 open AustrianLawLean.UbG.Voraussetzungen (Sachverhalt)
 open AustrianLawLean.UbG.Entlassung (Aufhebung aufhebungNachAbs2)
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ob die Unterbringung nach § 32a fortzusetzen ist. -/
@@ -74,16 +79,18 @@ inductive Fortsetzung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 32a Satz 1 UbG, nach § 32 Abs 2.
+/-- § 32a Satz 1 UbG, nach § 32 Abs 2, für eine Prüfung am Tag `pruefung`. Seit 1. Juli 2010 (§ 42 Abs 3) mit demselben Inhalt in Kraft, davor
+    keine Antwort (`none`).
 
     @key 10002936/p32a/t1/satz1 -/
-def abwaegung (l : Lage) (s : Sachverhalt) (angemessen : Wertung) : Zeitlich Fortsetzung :=
-  anwenden .ereignis l
-    (if aufhebungNachAbs2 s = .mussAufheben then .aufheben
+def abwaegung (pruefung : Datum) (s : Sachverhalt) (angemessen : Wertung) : Option Fortsetzung :=
+  if Datum.lt ⟨2010, 6, 30⟩ pruefung = true then
+    some (if aufhebungNachAbs2 s = .mussAufheben then .aufheben
     else match angemessen with
       | .ja => .angemessen
       | .nein => .unangemessen
       | .offen => .offen)
+  else none
 
 /-- § 32b Abs 1: Das Gespräch und das Angebot der Begleitung. -/
 structure Gespraech where
@@ -116,11 +123,22 @@ structure Plan where
 def behandlungsplan (l : Lage) (verlangt : Bool) : Zeitlich Plan :=
   anwenden .ereignis l ⟨verlangt, verlangt, verlangt⟩
 
-/-- § 32b Abs 3 UbG: Die nachweisliche Bemühung, wenn der Abteilungsleiter Betreuung für erforderlich hält.
+/-- § 32b Abs 3: Ob die Bemühung um Betreuung erfüllt ist. -/
+inductive Bemuehung where
+  /-- Der Abteilungsleiter hält Betreuung nicht für erforderlich: nach Abs 3 nichts geboten. -/
+  | nichtGeboten
+  /-- Nachweislich bemüht. -/
+  | erfuellt
+  /-- Nicht erfüllt. -/
+  | nichtErfuellt
+  deriving DecidableEq, Repr
+
+/-- § 32b Abs 3 UbG: Die nachweisliche Bemühung, soweit der Abteilungsleiter Betreuung für erforderlich hält.
 
     @key 10002936/p32b/abs3 -/
-def betreuungBemuehen (l : Lage) (haeltFuerErforderlich : Bool) : Zeitlich Bool :=
-  anwenden .ereignis l haeltFuerErforderlich
+def betreuungBemuehen (l : Lage) (haeltFuerErforderlich bemueht nachgewiesen : Bool) : Zeitlich Bemuehung :=
+  anwenden .ereignis l (if haeltFuerErforderlich = false then .nichtGeboten
+    else if bemueht = true ∧ nachgewiesen = true then .erfuellt else .nichtErfuellt)
 
 /-- Die Verständigungen bei der Aufhebung. -/
 structure Verstaendigung where
@@ -173,14 +191,21 @@ def verstaendigung (l : Lage) (a : Aufhebungslage) : Zeitlich Verstaendigung :=
 
 /-- § 32 Abs 2 vor § 32a: Fehlt § 3, hilft keine Abwägung. -/
 theorem ubgEntlassungsgespraech_ohne_voraussetzungen (w : Wertung) :
-    abwaegung Geltung.neu ⟨false, true, false⟩ w = .geprueft .aufheben := by
+    abwaegung ⟨2024, 3, 4⟩ ⟨false, true, false⟩ w = some .aufheben := by
   cases w <;> decide
 
 /-- § 32a Satz 1: Eine offene Abwägung bleibt offen. -/
 theorem ubgEntlassungsgespraech_abwaegung_offen :
-    abwaegung Geltung.neu Voraussetzungen.voll .offen = .geprueft .offen ∧
-    abwaegung Geltung.neu Voraussetzungen.voll .ja = .geprueft .angemessen ∧
-    abwaegung Geltung.neu Voraussetzungen.voll .nein = .geprueft .unangemessen := by
+    abwaegung ⟨2024, 3, 4⟩ Voraussetzungen.voll .offen = some .offen ∧
+    abwaegung ⟨2024, 3, 4⟩ Voraussetzungen.voll .ja = some .angemessen ∧
+    abwaegung ⟨2024, 3, 4⟩ Voraussetzungen.voll .nein = some .unangemessen := by
+  decide
+
+/-- § 42 Abs 3: § 32a gilt seit 1. Juli 2010, auch vor der Novelle 2022. -/
+theorem ubgEntlassungsgespraech_abwaegung_seit_2010 :
+    abwaegung ⟨2010, 6, 30⟩ Voraussetzungen.voll .ja = none ∧
+    abwaegung ⟨2010, 7, 1⟩ Voraussetzungen.voll .ja = some .angemessen ∧
+    abwaegung ⟨2023, 6, 30⟩ Voraussetzungen.voll .nein = some .unangemessen := by
   decide
 
 /-- § 32b Abs 2: Ohne Verlangen kein Behandlungsplan. -/
@@ -195,7 +220,9 @@ theorem ubgEntlassungsgespraech_beispiele :
     verstaendigung Geltung.neu ⟨true, false, true, true, false, true, true, true, true⟩ = .geprueft ⟨true, false, true, false, false⟩ ∧
     verstaendigung Geltung.neu ⟨true, true, false, true, true, true, true, false, false⟩ = .geprueft ⟨true, true, false, true, false⟩ ∧
     verstaendigung Geltung.neu ⟨false, true, true, true, true, false, true, true, false⟩ = .geprueft ⟨false, false, false, false, false⟩ ∧
-    gespraech Geltung.neu true = .geprueft ⟨true, true⟩ ∧ betreuungBemuehen Geltung.neu false = .geprueft false := by
+    gespraech Geltung.neu true = .geprueft ⟨true, true⟩ ∧ betreuungBemuehen Geltung.neu false false false = .geprueft .nichtGeboten ∧
+    betreuungBemuehen Geltung.neu true true true = .geprueft .erfuellt ∧ betreuungBemuehen Geltung.neu true true false = .geprueft .nichtErfuellt ∧
+    betreuungBemuehen Geltung.neu true false true = .geprueft .nichtErfuellt := by
   decide
 
 end AustrianLawLean.UbG.Entlassungsgespraech

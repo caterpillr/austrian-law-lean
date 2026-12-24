@@ -31,12 +31,16 @@ alten Fassung.
 
 ## Spannungen
 
-### Gericht und Vertrauensperson sind nicht als Vertreter genannt
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-`kontaktArt`: § 34 Abs 1 nennt nur den Briefverkehr allgemein und die Kontakte mit dem Vertreter (Patientenanwalt, gewählter und gesetzlicher
-Vertreter, § 2 Abs 3 Z 12). Kontakte mit dem Gericht oder der Vertrauensperson außerhalb der Briefform fallen nach dem Wortlaut unter Abs 2.
+* **Gericht und Vertrauensperson sind nicht als Vertreter genannt.** `kontaktArt`: § 34 Abs 1 nennt nur den Briefverkehr allgemein und die Kontakte
+  mit dem Vertreter (§ 2 Abs 3 Z 12). Kontakte mit dem Gericht oder der Vertrauensperson außerhalb der Briefform fallen nach dem Wortlaut unter Abs 2.
 
 ## Befunde
+
+* **Briefe und der Kontakt mit der Vertretung dürfen nie eingeschränkt werden** (`ubgRechte_brief_und_vertreter_nie`).
+* **Bei Minderjährigen rechnet das Modell hier nichts** (`ubgRechte_minderjaehrig`): § 40e nimmt Maßnahmen, die Minderjährige in Krankenanstalten
+  ihrem Alter nach typischerweise treffen, aus den Beschränkungen aus.
 
 **Annahmen:**
 
@@ -46,20 +50,21 @@ Vertreter, § 2 Abs 3 Z 12). Kontakte mit dem Gericht oder der Vertrauensperson 
 * **§ 34a „soweit nicht besondere Vorschriften bestehen“:** Besteht eine besondere Vorschrift, entscheidet diese (Ergebnis „besondere
   Vorschrift“); den Maßstab bestimmt dann nicht § 34a Satz 1 (vgl. RS0126975).
 * **Folge eines Verstoßes gegen die Dokumentationspflicht** nennt das Gesetz nicht; sie ist nicht modelliert.
+* **Minderjährige:** § 40e; es gibt `.paragraf40ff`.
 * **Nur die neue Fassung** (§ 42 Abs 5 Z 2).
 
 ## Nicht modelliert
 
-* Besondere Vorschriften (etwa § 33 über Beschränkungen der Bewegungsfreiheit, `UbG.Beschraenkung`); die alten Fassungen.
+* Besondere Vorschriften (etwa § 33 über Beschränkungen der Bewegungsfreiheit, `UbG.Beschraenkung`); §§ 40 ff; die alten Fassungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 34, 34a UbG (Briefe, Besuche, Telefon, sonstige Rechte) | `ubgRechte_brief_und_vertreter_nie`, `ubgRechte_gefahr_oder_rechte_anderer`, `ubgRechte_besondere_vorschrift`, `ubgRechte_beispiele`
+-- Modultabelle: §§ 34, 34a UbG (Briefe, Besuche, Telefon, sonstige Rechte) | `ubgRechte_brief_und_vertreter_nie`, `ubgRechte_gefahr_oder_rechte_anderer`, `ubgRechte_besondere_vorschrift`, `ubgRechte_minderjaehrig`, `ubgRechte_beispiele`
 
 namespace AustrianLawLean.UbG.Rechte
 
-open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden)
+open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwendenVolljaehrig)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Was eingeschränkt werden soll. -/
@@ -105,8 +110,8 @@ def massstab (g : Grund) : Zulaessigkeit :=
 
     @key 10002936/p34/abs1
     @key 10002936/p34/abs2/satz1 -/
-def kontaktArt (l : Lage) (k : Kontakt) (g : Grund) : Zeitlich Zulaessigkeit :=
-  anwenden .ereignis l (match k with
+def kontaktArt (l : Lage) (volljaehrig : Bool) (k : Kontakt) (g : Grund) : Zeitlich Zulaessigkeit :=
+  anwendenVolljaehrig .ereignis l volljaehrig (match k with
     | .brief => .nichtZulaessig
     | .vertreter => .nichtZulaessig
     | .sonstigerKontakt => massstab g)
@@ -124,8 +129,8 @@ structure Foermlichkeit where
 /-- § 34 Abs 2 Satz 2 UbG.
 
     @key 10002936/p34/abs2/satz2 -/
-def foermlichkeitKontakt (l : Lage) (eingeschraenkt : Bool) : Zeitlich Foermlichkeit :=
-  anwenden .ereignis l ⟨eingeschraenkt, eingeschraenkt, eingeschraenkt⟩
+def foermlichkeitKontakt (l : Lage) (volljaehrig eingeschraenkt : Bool) : Zeitlich Foermlichkeit :=
+  anwendenVolljaehrig .ereignis l volljaehrig ⟨eingeschraenkt, eingeschraenkt, eingeschraenkt⟩
 
 /-- Wer die gerichtliche Entscheidung verlangen kann. -/
 inductive Antragsteller where
@@ -143,25 +148,25 @@ inductive Antragsteller where
 
     @key 10002936/p34/abs2/satz3
     @key 10002936/p34a/t1/satz3 -/
-def gerichtlicheKontrolle (l : Lage) (wer : Antragsteller) (eingeschraenkt : Bool) : Zeitlich Bool :=
-  anwenden .ereignis l (eingeschraenkt && decide (wer ≠ .sonstige))
+def gerichtlicheKontrolle (l : Lage) (volljaehrig : Bool) (wer : Antragsteller) (eingeschraenkt : Bool) : Zeitlich Bool :=
+  anwendenVolljaehrig .ereignis l volljaehrig (eingeschraenkt && decide (wer ≠ .sonstige))
 
 /-- § 34a Satz 1 UbG: Sonstige Rechte (etwa persönliche Gegenstände, Ausgang ins Freie).
 
     @key 10002936/p34a/t1/satz1 -/
-def sonstigesRecht (l : Lage) (besondereVorschriftBesteht : Bool) (g : Grund) : Zeitlich Zulaessigkeit :=
-  anwenden .ereignis l (if besondereVorschriftBesteht = true then .besondereVorschrift else massstab g)
+def sonstigesRecht (l : Lage) (volljaehrig besondereVorschriftBesteht : Bool) (g : Grund) : Zeitlich Zulaessigkeit :=
+  anwendenVolljaehrig .ereignis l volljaehrig (if besondereVorschriftBesteht = true then .besondereVorschrift else massstab g)
 
 /-- § 34a Satz 2 UbG: Dokumentation und Mitteilung; eine besondere Anordnung verlangt § 34a nicht.
 
     @key 10002936/p34a/t1/satz2 -/
-def foermlichkeitSonstige (l : Lage) (eingeschraenkt : Bool) : Zeitlich Foermlichkeit :=
-  anwenden .ereignis l ⟨false, eingeschraenkt, eingeschraenkt⟩
+def foermlichkeitSonstige (l : Lage) (volljaehrig eingeschraenkt : Bool) : Zeitlich Foermlichkeit :=
+  anwendenVolljaehrig .ereignis l volljaehrig ⟨false, eingeschraenkt, eingeschraenkt⟩
 
 /-- § 34 Abs 1: Briefe und Vertreterkontakte sind auch bei Gefahr nicht einschränkbar. -/
 theorem ubgRechte_brief_und_vertreter_nie (g : Grund) :
-    kontaktArt Geltung.neu .brief g = .geprueft .nichtZulaessig ∧
-    kontaktArt Geltung.neu .vertreter g = .geprueft .nichtZulaessig := by
+    kontaktArt Geltung.neu true .brief g = .geprueft .nichtZulaessig ∧
+    kontaktArt Geltung.neu true .vertreter g = .geprueft .nichtZulaessig := by
   exact ⟨rfl, rfl⟩
 
 /-- §§ 34 Abs 2 und 34a: Einer der beiden Zwecke genügt, ohne keinen ist es nicht zulässig; außer Verhältnis ebenso. -/
@@ -173,16 +178,23 @@ theorem ubgRechte_gefahr_oder_rechte_anderer :
 
 /-- § 34a Satz 1: Eine besondere Vorschrift geht vor, gleichgültig, was der allgemeine Maßstab ergäbe. -/
 theorem ubgRechte_besondere_vorschrift (g : Grund) :
-    sonstigesRecht Geltung.neu true g = .geprueft .besondereVorschrift := rfl
+    sonstigesRecht Geltung.neu true true g = .geprueft .besondereVorschrift := rfl
+
+/-- § 40e: Bei Minderjährigen gibt keine der Funktionen die Antwort für Volljährige. -/
+theorem ubgRechte_minderjaehrig (k : Kontakt) (g : Grund) (w : Antragsteller) (b e : Bool) :
+    kontaktArt Geltung.neu false k g = .paragraf40ff ∧ sonstigesRecht Geltung.neu false b g = .paragraf40ff ∧
+    foermlichkeitKontakt Geltung.neu false e = .paragraf40ff ∧ foermlichkeitSonstige Geltung.neu false e = .paragraf40ff ∧
+    gerichtlicheKontrolle Geltung.neu false w e = .paragraf40ff := by
+  exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- §§ 34, 34a: Förmlichkeiten und Kontrolle. -/
 theorem ubgRechte_beispiele :
-    foermlichkeitKontakt Geltung.neu true = .geprueft ⟨true, true, true⟩ ∧
-    foermlichkeitSonstige Geltung.neu true = .geprueft ⟨false, true, true⟩ ∧
-    gerichtlicheKontrolle Geltung.neu .abteilungsleiter true = .geprueft true ∧
-    gerichtlicheKontrolle Geltung.neu .sonstige true = .geprueft false ∧
-    gerichtlicheKontrolle Geltung.neu .patient false = .geprueft false ∧
-    sonstigesRecht Geltung.neu false ⟨.nein, .nein, .nein⟩ = .geprueft .nichtZulaessig := by
+    foermlichkeitKontakt Geltung.neu true true = .geprueft ⟨true, true, true⟩ ∧
+    foermlichkeitSonstige Geltung.neu true true = .geprueft ⟨false, true, true⟩ ∧
+    gerichtlicheKontrolle Geltung.neu true .abteilungsleiter true = .geprueft true ∧
+    gerichtlicheKontrolle Geltung.neu true .sonstige true = .geprueft false ∧
+    gerichtlicheKontrolle Geltung.neu true .patient false = .geprueft false ∧
+    sonstigesRecht Geltung.neu true false ⟨.nein, .nein, .nein⟩ = .geprueft .nichtZulaessig := by
   decide
 
 end AustrianLawLean.UbG.Rechte

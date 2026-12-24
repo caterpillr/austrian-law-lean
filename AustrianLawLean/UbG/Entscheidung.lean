@@ -36,42 +36,53 @@ Die Sätze sind zur alten Fassung.
 
 ## Spannungen
 
-### Frist in Tagen nach der allgemeinen Regel
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-`ausfertigungsFrist` und `rekursEntscheidungsFrist` rechnen die Tagesfristen mit `UbG.Fristen.fristendeTage` (§ 23 AußStrG, Verschiebung auf
-den nächsten Werktag). Ob diese Verschiebung für eine Frist des Gerichts gilt, ist nicht entschieden; diese Lesart ist offen.
+* **Wochenende bei Fristen des Gerichts.** `ausfertigungsFrist` und `rekursEntscheidungsFrist` verschieben ein Ende am freien Tag wie
+  `UbG.Fristen` auf den nächsten Werktag (§ 23 AußStrG, § 126 ZPO: ‚gesetzliche und richterliche Fristen‘). Diese Lesart ist gewählt; die Gegenlesart
+  lässt das Ende am rechnerischen Tag (`ubgEntscheidung_frist_wochenende`).
 
 ## Befunde
+
+* **Ein Wochenende verlängert die Frist der Ausfertigung** (`ubgEntscheidung_frist_wochenende`): Nach der gewählten Lesart endet eine am Samstag
+  ablaufende Frist am Montag.
+* **Revisionsrekurs: zwei Zeitpunkte** (`ubgEntscheidung_revision_zwei_zeitpunkte`): Die Beantwortung hängt am Tag des angefochtenen Beschlusses,
+  die Aufhebung nach Unzulässigerklärung am Tag dieser Erklärung.
 
 **Annahmen:**
 
 * **„Noch andauert“** und **„noch untergebracht“** sind Eingaben. Ohne Fortdauer gibt es nach § 27 Satz 1 und § 29 Abs 1 keine Frist; ob eine
   Ausfertigung sonst nötig ist, regelt diese Stelle nicht.
-* **§§ 27 und 29:** neue Fassung nur bei Verfahren, die nach dem 30. Juni 2023 anhängig werden (§ 42 Abs 5 Z 3); § 29 Abs 2 Satz 3 erst für
-  Verhandlungen ab dem 14. Juli 2023.
-* **§ 29a** gilt, wenn der angefochtene Beschluss nach dem 30. Juni 2010 gefasst wurde (§ 42 Abs 3); die Novelle 2022 hat ihn nicht geändert.
-  Seine Verweisung auf § 28 Abs 3 ist die Rekursbeantwortung (`UbG.Kontrolle.beantwortung`).
+* **§§ 27 und 29:** neue Fassung nur bei Verfahren, die nach dem 30. Juni 2023 anhängig werden (§ 42 Abs 5 Z 3); § 29 Abs 2 Satz 3 allein nach
+  § 42 Abs 6 für Verhandlungen ab dem 14. Juli 2023.
+* **§ 29a** hat zwei Fälle mit eigenem Zeitpunkt (§ 42 Abs 3): § 28 Abs 3, wenn der angefochtene Beschluss nach dem 30. Juni 2010 ergangen ist;
+  § 29 Abs 3, wenn das Gericht die Unterbringung nach dem 30. Juni 2010 für unzulässig erklärt. Die Verweisung auf § 28 Abs 3 ist die
+  Rekursbeantwortung (`UbG.Kontrolle.beantwortung`).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p29/abs2/satz1: Ergänzen oder neu durchführen, „soweit es dies für erforderlich hält“: reine Wertung des Gerichts ohne weitere
+  Voraussetzung.
+* @nicht-modelliert p29/abs2/satz2: Befugnis, den persönlichen Eindruck durch ein Mitglied des Senats zu verschaffen, ohne Voraussetzung.
 * Rekursrecht und Rekursfrist nach § 28 (`UbG.Kontrolle`); die alten Fassungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27, 29, 29a UbG (Ausfertigung, Rekursgericht, Revisionsrekurs) | `ubgEntscheidung_ausfertigung_nur_bei_fortdauer`, `ubgEntscheidung_unzulaessig_aufheben`, `ubgEntscheidung_beispiele`
+-- Modultabelle: §§ 27, 29, 29a UbG (Ausfertigung, Rekursgericht, Revisionsrekurs) | `ubgEntscheidung_ausfertigung_nur_bei_fortdauer`, `ubgEntscheidung_unzulaessig_aufheben`, `ubgEntscheidung_frist_wochenende`, `ubgEntscheidung_revision_zwei_zeitpunkte`, `ubgEntscheidung_beispiele`
 
 namespace AustrianLawLean.UbG.Entscheidung
 
 open AustrianLawLean.AVG.Fristen (tagNr)
 open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden)
-open AustrianLawLean.UbG.Fristen (fristendeTage)
+open AustrianLawLean.UbG.Fristen (fristendeTage rohEnde)
 open AustrianLawLean.UbG.Kontrolle (Beteiligter Recht beantwortung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UbG.Verfahren (Krise Video videoverhandlung)
 
-/-- § 27 Satz 1 UbG: Der letzte Tag der Frist für die schriftliche Ausfertigung, nur solange die Unterbringung andauert.
+/-- § 27 Satz 1 UbG: Der letzte Tag der Frist für die schriftliche Ausfertigung, nur solange die Unterbringung andauert. Lesart wie
+    `UbG.Fristen`: Ein Ende am freien Tag verschiebt sich auf den nächsten Werktag, auch für diese Frist des Gerichts.
 
     @key 10002936/p27/t1/satz1 -/
 def ausfertigungsFrist (l : Lage) (dauertAn : Bool) (verkuendet : Nat) : Zeitlich (Option Nat) :=
@@ -93,32 +104,18 @@ inductive Empfaenger where
 def zustellEmpfaenger (l : Lage) (ausgefertigt : Bool) : Zeitlich (List Empfaenger) :=
   anwenden .verfahren l (if ausgefertigt = true then [.patient, .vertreter, .abteilungsleiter] else [])
 
-/-- § 29 Abs 1 UbG: Der letzte Tag für die Entscheidung der zweiten Instanz, nur solange noch untergebracht.
+/-- § 29 Abs 1 UbG: Der letzte Tag für die Entscheidung der zweiten Instanz, nur solange noch untergebracht. Lesart zum Wochenende wie bei
+    `ausfertigungsFrist`.
 
     @key 10002936/p29/abs1 -/
 def rekursEntscheidungsFrist (l : Lage) (nochUntergebracht : Bool) (aktenEingelangt : Nat) : Zeitlich (Option Nat) :=
   anwenden .verfahren l (if nochUntergebracht = true then some (fristendeTage aktenEingelangt 14) else none)
 
-/-- Ob das Verfahren vor der zweiten Instanz zu ergänzen ist. -/
-structure Ergaenzung where
-  /-- Selbst ergänzen oder neu durchführen, soweit erforderlich. -/
-  pflicht : Wertung
-  /-- Den persönlichen Eindruck darf auch ein Mitglied des Senats verschaffen. -/
-  eindruckDurchMitglied : Bool
-  deriving DecidableEq, Repr
-
-/-- § 29 Abs 2 Satz 1 und 2 UbG.
-
-    @key 10002936/p29/abs2/satz1
-    @key 10002936/p29/abs2/satz2 -/
-def ergaenzung (l : Lage) (erforderlich : Wertung) : Zeitlich Ergaenzung :=
-  anwenden .verfahren l ⟨erforderlich, true⟩
-
-/-- § 29 Abs 2 Satz 3 UbG: § 25 Abs 3 sinngemäß, ab dem 14. Juli 2023.
+/-- § 29 Abs 2 Satz 3 UbG: § 25 Abs 3 sinngemäß, ab dem 14. Juli 2023 (§ 42 Abs 6).
 
     @key 10002936/p29/abs2/satz3 -/
-def rekursVideo (l : Lage) (verhandlung : Datum) (k : Krise) : Zeitlich (Option Video) :=
-  videoverhandlung l verhandlung k
+def rekursVideo (verhandlung : Datum) (k : Krise) : Option Video :=
+  videoverhandlung verhandlung k
 
 /-- Was die zweite Instanz nach einer Unzulässigerklärung tun muss. -/
 structure Unzulaessig where
@@ -135,22 +132,25 @@ structure Unzulaessig where
 def abs3 (l : Lage) (unzulaessigBeschlossen aufrecht : Bool) : Zeitlich Unzulaessig :=
   anwenden .verfahren l ⟨unzulaessigBeschlossen && aufrecht, unzulaessigBeschlossen && aufrecht⟩
 
-/-- § 29a: Die Teile, die im Revisionsrekursverfahren sinngemäß gelten. -/
+/-- § 29a: Die Teile, die im Revisionsrekursverfahren sinngemäß gelten. `none` heißt: Der Fall des § 42 Abs 3 liegt vor dem Stichtag. -/
 structure Revisionsrekurs where
   /-- § 28 Abs 3 sinngemäß: Beantwortung. -/
-  beantwortung : Recht
+  beantwortung : Option Recht
   /-- § 29 Abs 3 sinngemäß. -/
-  unzulaessig : Unzulaessig
+  unzulaessig : Option Unzulaessig
   deriving DecidableEq, Repr
 
-/-- § 29a UbG: nur, wenn der angefochtene Beschluss nach dem 30. Juni 2010 gefasst wurde (§ 42 Abs 3).
+/-- § 29a UbG mit § 42 Abs 3: § 28 Abs 3 sinngemäß, wenn der angefochtene Beschluss (`angefochten`) nach dem 30. Juni 2010 ergangen ist; § 29 Abs 3
+    sinngemäß, wenn das Gericht die Unterbringung nach dem 30. Juni 2010 für unzulässig erklärt (`unzulaessigErklaertAm`, `none`: nicht erklärt) und
+    sie noch aufrecht ist.
 
     @key 10002936/p29a/t1 -/
-def revisionsrekurs (beschluss : Datum) (wer : Beteiligter) (zustellungDesRekurses : Nat) (unzulaessigBeschlossen aufrecht : Bool) :
-    Option Revisionsrekurs :=
-  if Datum.lt ⟨2010, 6, 30⟩ beschluss = true then
-    some ⟨beantwortung wer zustellungDesRekurses, ⟨unzulaessigBeschlossen && aufrecht, unzulaessigBeschlossen && aufrecht⟩⟩
-  else none
+def revisionsrekurs (angefochten : Datum) (unzulaessigErklaertAm : Option Datum) (wer : Beteiligter) (zustellungDesRekurses : Nat)
+    (aufrecht : Bool) : Revisionsrekurs :=
+  ⟨if Datum.lt ⟨2010, 6, 30⟩ angefochten = true then some (beantwortung wer zustellungDesRekurses) else none,
+    match unzulaessigErklaertAm with
+    | none => some ⟨false, false⟩
+    | some d => if Datum.lt ⟨2010, 6, 30⟩ d = true then some ⟨aufrecht, aufrecht⟩ else none⟩
 
 /-- § 27 Satz 1 und § 29 Abs 1: Ohne Fortdauer keine Frist. -/
 theorem ubgEntscheidung_ausfertigung_nur_bei_fortdauer (n : Nat) :
@@ -161,17 +161,32 @@ theorem ubgEntscheidung_ausfertigung_nur_bei_fortdauer (n : Nat) :
 theorem ubgEntscheidung_unzulaessig_aufheben (b a : Bool) :
     abs3 Geltung.neu b a = .geprueft ⟨b && a, b && a⟩ := rfl
 
+/-- § 27 Satz 1 und § 29 Abs 1 in der gewählten Lesart: Endet die Frist rechnerisch am Samstag, 9. März 2024, ist der letzte Tag Montag,
+    11. März; ohne Verschiebung wäre es der 9. März. -/
+theorem ubgEntscheidung_frist_wochenende :
+    ausfertigungsFrist Geltung.neu true (tagNr 2024 3 2) = .geprueft (some (tagNr 2024 3 11)) ∧
+    rohEnde (tagNr 2024 3 2) 7 = tagNr 2024 3 9 ∧
+    rekursEntscheidungsFrist Geltung.neu true (tagNr 2024 3 2) = .geprueft (some (tagNr 2024 3 18)) ∧
+    rohEnde (tagNr 2024 3 2) 14 = tagNr 2024 3 16 := by
+  decide
+
+/-- § 29a mit § 42 Abs 3: Jeder der zwei Fälle hängt an seinem eigenen Zeitpunkt, beide Grenztage. -/
+theorem ubgEntscheidung_revision_zwei_zeitpunkte :
+    (revisionsrekurs ⟨2010, 6, 30⟩ (some ⟨2010, 7, 1⟩) .vertreter 100 true).beantwortung = none ∧
+    (revisionsrekurs ⟨2010, 6, 30⟩ (some ⟨2010, 7, 1⟩) .vertreter 100 true).unzulaessig = some ⟨true, true⟩ ∧
+    (revisionsrekurs ⟨2010, 7, 1⟩ (some ⟨2010, 6, 30⟩) .abteilungsleiter 100 true).beantwortung = some .keinRecht ∧
+    (revisionsrekurs ⟨2010, 7, 1⟩ (some ⟨2010, 6, 30⟩) .abteilungsleiter 100 true).unzulaessig = none := by
+  decide
+
 /-- Beispiele: 7 und 14 Tage (ab Dienstag, 5. März 2024); § 29a an der Grenze 30. Juni/1. Juli 2010 und nur bei beiden Voraussetzungen. -/
 theorem ubgEntscheidung_beispiele :
     ausfertigungsFrist Geltung.neu true (tagNr 2024 3 5) = .geprueft (some (tagNr 2024 3 12)) ∧
     rekursEntscheidungsFrist Geltung.neu true (tagNr 2024 3 5) = .geprueft (some (tagNr 2024 3 19)) ∧
     zustellEmpfaenger Geltung.neu true = .geprueft [.patient, .vertreter, .abteilungsleiter] ∧
-    ergaenzung Geltung.neu .offen = .geprueft ⟨.offen, true⟩ ∧
-    revisionsrekurs ⟨2010, 6, 30⟩ .vertreter 100 true true = none ∧
-    (revisionsrekurs ⟨2010, 7, 1⟩ .abteilungsleiter 100 true true).map (·.unzulaessig) = some ⟨true, true⟩ ∧
-    (revisionsrekurs ⟨2024, 1, 2⟩ .abteilungsleiter 100 true false).map (·.unzulaessig) = some ⟨false, false⟩ ∧
-    (revisionsrekurs ⟨2024, 1, 2⟩ .abteilungsleiter 100 false true).map (·.unzulaessig) = some ⟨false, false⟩ ∧
-    (revisionsrekurs ⟨2024, 1, 2⟩ .abteilungsleiter 100 true true).map (·.beantwortung) = some .keinRecht := by
+    (revisionsrekurs ⟨2024, 1, 2⟩ (some ⟨2024, 1, 5⟩) .abteilungsleiter 100 true).unzulaessig = some ⟨true, true⟩ ∧
+    (revisionsrekurs ⟨2024, 1, 2⟩ (some ⟨2024, 1, 5⟩) .abteilungsleiter 100 false).unzulaessig = some ⟨false, false⟩ ∧
+    (revisionsrekurs ⟨2024, 1, 2⟩ none .abteilungsleiter 100 true).unzulaessig = some ⟨false, false⟩ ∧
+    (revisionsrekurs ⟨2024, 1, 2⟩ none .abteilungsleiter 100 true).beantwortung = some .keinRecht := by
   decide
 
 end AustrianLawLean.UbG.Entscheidung

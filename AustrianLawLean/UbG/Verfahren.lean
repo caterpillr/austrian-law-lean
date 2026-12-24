@@ -56,28 +56,39 @@ Abgefragt am 24. Dezember 2026, Justiz (OGH): § 17: 2 Treffer, § 18: 3, § 22:
 
 ### Öffentlichkeit ist jetzt die Ausnahme
 
+**Art:** Novelle
+
 `oeffentlichkeit`: Nach § 25 Abs 1 Satz 1 ist die mündliche Verhandlung nicht öffentlich. Der Satz RS0075972 (oben) zur alten Fassung geht
 von öffentlichen Verhandlungen aus und ist nicht übertragbar.
 
-### Videoverhandlung nur in einer Krisensituation
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-`videoverhandlung`: § 25 Abs 3 Satz 1 nennt die Krisensituation, die ernstliche Gefährdung der Gesundheit und die fehlende andere Abwehr.
-Außerhalb dieser Voraussetzungen ist die Videoverhandlung nicht nach Abs 3 gedeckt; ob sie nach anderen Vorschriften zulässig wäre, ist nicht
-geregelt.
+* **Videoverhandlung nur in einer Krisensituation.** § 25 Abs 3 Satz 1 nennt die Krisensituation, die ernstliche Gefährdung der Gesundheit und die
+  fehlende andere Abwehr. Ob eine Videoverhandlung sonst nach anderen Vorschriften zulässig wäre, ist nicht geregelt.
 
 ## Befunde
+
+* **Nur eine allgemeine Krise trägt die Videoverhandlung** (`ubgVerfahren_video_alle_voraussetzungen`): Fehlt eine der drei Voraussetzungen, ist sie
+  nach § 25 Abs 3 nicht gedeckt.
+* **Auf Verlangen ein zweiter Sachverständiger** (`ubgVerfahren_zweiter_sachverstaendiger`).
 
 **Annahmen:**
 
 * **§ 17** gilt, wenn das Aufnahmeverfahren nach dem 30. Juni 2010 begonnen hat (§ 42 Abs 3); die Funktion prüft das am Datum. Die Novelle
   2022 hat § 17 nicht geändert.
 * **§ 22 Abs 1:** Der zweite Sachverständige ist auf Verlangen zwingend; „einen oder mehrere“ ist sonst Ermessen und wird nicht gerechnet.
-* **§ 23 Abs 1 Satz 2** ist eine Befugnis („kann“).
-* **§§ 18, 22 bis 25, 31:** neue Fassung nur bei Verfahren, die nach dem 30. Juni 2023 anhängig werden (§ 42 Abs 5 Z 3); § 25 Abs 3 zusätzlich
-  erst für Verhandlungen ab dem 14. Juli 2023 (§ 42 Abs 6).
+* **§ 18, 22, 24, 25 Abs 1 und 2, 31:** neue Fassung nur bei Verfahren, die nach dem 30. Juni 2023 anhängig werden (§ 42 Abs 5 Z 3).
+* **§ 25 Abs 3** in der Fassung BGBl. I Nr. 77/2023 gilt für Verhandlungen ab dem 14. Juli 2023; maßgeblich ist allein § 42 Abs 6.
+* **Minderjährige:** § 40c Abs 4 ändert die Bestellung des zweiten Sachverständigen (auch auf Verlangen des Abteilungsleiters, tunlichst
+  Kinder- und Jugendpsychiatrie); es gibt `.paragraf40ff`.
+* **‚Allgemein vorherrschende Krisensituation‘**, die ernstliche Gefährdung und die fehlende Abwendbarkeit sind Wertungen.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p23/abs1/satz1: Weitere Ermittlungen „erforderlichenfalls“: reine Wertung des Gerichts ohne weitere Voraussetzung.
+* @nicht-modelliert p23/abs1/satz2: Befugnis des Gerichts, nahestehende und behandelnde Personen und Stellen zu hören, ohne Voraussetzung.
+* @nicht-modelliert p23/abs2: Die Sicherheitsbehörden ermitteln auf Ersuchen des Gerichts; außer dem Ersuchen keine Voraussetzung.
+* @nicht-modelliert p25/abs2/satz1: Erschienene Auskunftspersonen sind zu vernehmen; außer dem Erscheinen keine Voraussetzung.
 * @nicht-modelliert p25/abs1/satz3: § 140 Abs 2 und 3 AußStrG, berechnet in `AussStrG.PflegschaftsVerfahrensschutz`.
 * @nicht-modelliert p31/abs2: sinngemäße Anwendung der §§ 22 bis 29, ohne eigene Voraussetzung.
 * Die Fristen der §§ 19 und 20 (`UbG.Kontrolle`) und die alten Fassungen.
@@ -89,7 +100,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UbG.Verfahren
 
-open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden)
+open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden anwendenVolljaehrig)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UbG.Voraussetzungen (Sachverhalt pruefe Aufnahmeart)
@@ -133,9 +144,9 @@ inductive Gegenstand where
 def gegenstand (l : Lage) (aufnahmeNachParagraf10oder11 : Bool) : Zeitlich Gegenstand :=
   anwenden .verfahren l (if aufnahmeNachParagraf10oder11 = true then .zulaessigkeitEntscheiden else .nichtNachParagraf18)
 
-/-- Die Bestellung von Sachverständigen nach § 22 Abs 1 Satz 1. -/
-def mindestzahlSachverstaendige (l : Lage) (verlangtPatient verlangtVertreter : Bool) : Zeitlich Nat :=
-  anwenden .verfahren l (if verlangtPatient = true ∨ verlangtVertreter = true then 2 else 1)
+/-- Die Bestellung von Sachverständigen nach § 22 Abs 1 Satz 1, für Volljährige (Minderjährige: § 40c Abs 4). -/
+def mindestzahlSachverstaendige (l : Lage) (volljaehrig verlangtPatient verlangtVertreter : Bool) : Zeitlich Nat :=
+  anwendenVolljaehrig .verfahren l volljaehrig (if verlangtPatient = true ∨ verlangtVertreter = true then 2 else 1)
 
 /-- Die Pflichten des Sachverständigen (§ 22 Abs 1 Satz 2 und 3). -/
 inductive Sachverstaendigenpflicht where
@@ -190,24 +201,6 @@ def gutachtenEmpfaenger (l : Lage) (patientVerlangtVertrauensperson : Bool) : Ze
     ([.gericht, .patient, .vertreter, .abteilungsleiter] ++
       (if patientVerlangtVertrauensperson = true then [.vertrauensperson] else []))
 
-/-- Weitere Ermittlungen nach § 23. -/
-structure Ermittlungen where
-  /-- Abs 1 Satz 1: Das Gericht muss weiter ermitteln. -/
-  pflicht : Wertung
-  /-- Abs 1 Satz 2: Es darf nahestehende und behandelnde Personen und Stellen hören. -/
-  darfHoeren : Bool
-  /-- Abs 2: Die Sicherheitsbehörden müssen auf Ersuchen ermitteln. -/
-  sicherheitsbehoerdenPflicht : Bool
-  deriving DecidableEq, Repr
-
-/-- § 23 UbG.
-
-    @key 10002936/p23/abs1/satz1
-    @key 10002936/p23/abs1/satz2
-    @key 10002936/p23/abs2 -/
-def ermittlungen (l : Lage) (erforderlich : Wertung) (gerichtErsuchtSicherheitsbehoerde : Bool) : Zeitlich Ermittlungen :=
-  anwenden .verfahren l ⟨erforderlich, true, gerichtErsuchtSicherheitsbehoerde⟩
-
 /-- Die Pflichten des Abteilungsleiters vor der Verhandlung (§ 24). -/
 structure VorVerhandlung where
   /-- Dem Gericht die Krankengeschichte zugänglich machen. -/
@@ -252,12 +245,6 @@ inductive Beteiligter where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 2 Satz 1 UbG: Erschienene Auskunftspersonen sind zu vernehmen.
-
-    @key 10002936/p25/abs2/satz1 -/
-def auskunftspersonVernehmen (l : Lage) (erschienen : Bool) : Zeitlich Bool :=
-  anwenden .verfahren l erschienen
-
 /-- § 25 Abs 2 Satz 2 UbG.
 
     @key 10002936/p25/abs2/satz2 -/
@@ -277,25 +264,25 @@ inductive Video where
 /-- Die Voraussetzungen des § 25 Abs 3 Satz 1. -/
 structure Krise where
   /-- Eine allgemein vorherrschende Krisensituation. -/
-  krisensituation : Bool
+  krisensituation : Wertung
   /-- Persönliche Teilnahme würde die Gesundheit einer beteiligten Person ernstlich gefährden. -/
   ernstlichGefaehrdet : Wertung
   /-- Die Gefährdung kann nicht anders abgewendet werden. -/
   nichtAndersAbwendbar : Wertung
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 3 UbG, ab dem 14. Juli 2023 (§ 42 Abs 6). `verhandlung` ist der Tag der Verhandlung.
+/-- § 25 Abs 3 UbG in der Fassung BGBl. I Nr. 77/2023, ab dem 14. Juli 2023 (§ 42 Abs 6). `verhandlung` ist der Tag der Verhandlung; davor
+    gibt es keine Antwort (`none`).
 
     @key 10002936/p25/abs3/satz1
     @key 10002936/p25/abs3/satz2 -/
-def videoverhandlung (l : Lage) (verhandlung : Datum) (k : Krise) : Zeitlich (Option Video) :=
-  anwenden .verfahren l
-    (if Datum.lt ⟨2023, 7, 13⟩ verhandlung = true then
-      some (match Wertung.und (Wertung.ofBool k.krisensituation) (Wertung.und k.ernstlichGefaehrdet k.nichtAndersAbwendbar) with
-        | .ja => .gedeckt
-        | .nein => .nichtNachAbs3
-        | .offen => .offen)
-    else none)
+def videoverhandlung (verhandlung : Datum) (k : Krise) : Option Video :=
+  if Datum.lt ⟨2023, 7, 13⟩ verhandlung = true then
+    some (match Wertung.und k.krisensituation (Wertung.und k.ernstlichGefaehrdet k.nichtAndersAbwendbar) with
+      | .ja => .gedeckt
+      | .nein => .nichtNachAbs3
+      | .offen => .offen)
+  else none
 
 /-- § 31 Abs 1: Ob vor Fristablauf zu entscheiden ist. -/
 inductive NeueEntscheidung where
@@ -317,9 +304,9 @@ def vorFristablauf (l : Lage) (antragPatient antragVertreter : Bool) (begruendet
       | .nein => .keinAnlass
       | .offen => .offen)
 
-/-- § 22 Abs 1: Auf Verlangen des Patienten oder Vertreters mindestens zwei Sachverständige, sonst mindestens einer. -/
+/-- § 22 Abs 1: Bei Volljährigen auf Verlangen des Patienten oder Vertreters mindestens zwei Sachverständige, sonst mindestens einer. -/
 theorem ubgVerfahren_zweiter_sachverstaendiger (p v : Bool) :
-    mindestzahlSachverstaendige Geltung.neu p v = .geprueft (if p = true ∨ v = true then 2 else 1) := rfl
+    mindestzahlSachverstaendige Geltung.neu true p v = .geprueft (if p = true ∨ v = true then 2 else 1) := rfl
 
 /-- § 25 Abs 1: Ohne Verlangen nicht öffentlich; jedes der beiden Verlangen stellt die Öffentlichkeit her. -/
 theorem ubgVerfahren_nicht_oeffentlich :
@@ -330,17 +317,18 @@ theorem ubgVerfahren_nicht_oeffentlich :
 
 /-- § 25 Abs 3: Fehlt eine der drei Voraussetzungen, ist die Videoverhandlung nicht gedeckt. -/
 theorem ubgVerfahren_video_alle_voraussetzungen :
-    videoverhandlung Geltung.neu ⟨2024, 5, 2⟩ ⟨true, .ja, .ja⟩ = .geprueft (some .gedeckt) ∧
-    videoverhandlung Geltung.neu ⟨2024, 5, 2⟩ ⟨false, .ja, .ja⟩ = .geprueft (some .nichtNachAbs3) ∧
-    videoverhandlung Geltung.neu ⟨2024, 5, 2⟩ ⟨true, .nein, .ja⟩ = .geprueft (some .nichtNachAbs3) ∧
-    videoverhandlung Geltung.neu ⟨2024, 5, 2⟩ ⟨true, .ja, .nein⟩ = .geprueft (some .nichtNachAbs3) ∧
-    videoverhandlung Geltung.neu ⟨2024, 5, 2⟩ ⟨true, .ja, .offen⟩ = .geprueft (some .offen) := by
+    videoverhandlung ⟨2024, 5, 2⟩ ⟨.ja, .ja, .ja⟩ = some .gedeckt ∧
+    videoverhandlung ⟨2024, 5, 2⟩ ⟨.nein, .ja, .ja⟩ = some .nichtNachAbs3 ∧
+    videoverhandlung ⟨2024, 5, 2⟩ ⟨.ja, .nein, .ja⟩ = some .nichtNachAbs3 ∧
+    videoverhandlung ⟨2024, 5, 2⟩ ⟨.ja, .ja, .nein⟩ = some .nichtNachAbs3 ∧
+    videoverhandlung ⟨2024, 5, 2⟩ ⟨.ja, .ja, .offen⟩ = some .offen ∧
+    videoverhandlung ⟨2024, 5, 2⟩ ⟨.offen, .ja, .ja⟩ = some .offen := by
   decide
 
 /-- § 42 Abs 6: § 25 Abs 3 gilt erst ab dem 14. Juli 2023. -/
 theorem ubgVerfahren_video_beginn :
-    videoverhandlung ⟨none, some ⟨2023, 7, 1⟩⟩ ⟨2023, 7, 13⟩ ⟨true, .ja, .ja⟩ = .geprueft none ∧
-    videoverhandlung ⟨none, some ⟨2023, 7, 1⟩⟩ ⟨2023, 7, 14⟩ ⟨true, .ja, .ja⟩ = .geprueft (some .gedeckt) := by
+    videoverhandlung ⟨2023, 7, 13⟩ ⟨.ja, .ja, .ja⟩ = none ∧
+    videoverhandlung ⟨2023, 7, 14⟩ ⟨.ja, .ja, .ja⟩ = some .gedeckt := by
   decide
 
 /-- § 31 Abs 1: Ein Antrag genügt; ohne Antrag entscheidet das Bedenken. -/
@@ -361,8 +349,8 @@ theorem ubgVerfahren_beispiele :
     gegenstand Geltung.neu true = .geprueft .zulaessigkeitEntscheiden ∧ gegenstand Geltung.neu false = .geprueft .nichtNachParagraf18 ∧
     ladungEmpfaenger Geltung.neu false = .geprueft [.patient, .vertreter, .sachverstaendiger, .abteilungsleiter] ∧
     gutachtenEmpfaenger Geltung.neu true = .geprueft [.gericht, .patient, .vertreter, .abteilungsleiter, .vertrauensperson] ∧
-    ermittlungen Geltung.neu .offen true = .geprueft ⟨.offen, true, true⟩ ∧ vorVerhandlung Geltung.neu true = .geprueft ⟨true, true, true⟩ ∧
-    auskunftspersonVernehmen Geltung.neu true = .geprueft true ∧ stellungnahmeGelegenheit Geltung.neu .sonstige = .geprueft false ∧
+    mindestzahlSachverstaendige Geltung.neu false true true = .paragraf40ff ∧ vorVerhandlung Geltung.neu true = .geprueft ⟨true, true, true⟩ ∧
+    stellungnahmeGelegenheit Geltung.neu .sonstige = .geprueft false ∧
     sachverstaendigenpflichten Geltung.neu true = .geprueft [.untersuchen, .krankengeschichteEinsehen, .gutachtenSchriftlich,
       .verstaendlichBegruenden] := by
   decide

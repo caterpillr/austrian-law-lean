@@ -1,5 +1,4 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.UbG.Aufnahme
 import AustrianLawLean.UbG.Geltung
 
 /-!
@@ -37,12 +36,16 @@ davon ist 7 Ob 136/17a (vor der Novelle) gelesen, ohne Aussage zu § 16a. Nicht 
 
 ## Spannungen
 
-### Welche Anknüpfung gilt
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-`Geltung.regime .beides`: Für die §§ 13 bis 16 nennt § 42 Abs 5 sowohl den Beginn (Z 2) als auch das Verfahren (Z 3); § 16a steht nur in
-Z 3 (`vertrauensperson`, `information`), siehe `UbG.Geltung`.
+* **Welche Anknüpfung gilt.** Für die §§ 13 bis 16 nennt § 42 Abs 5 sowohl den Beginn (Z 2) als auch das Verfahren (Z 3); gelesen wird, dass jede
+  für sich genügt. § 16a steht nur in Z 3 (`vertrauensperson`, `information`), siehe `UbG.Geltung`.
 
 ## Befunde
+
+* **Wer namhaft gemacht ist, vertritt** (`ubgVertretung_namhaft_gemacht_vertritt`): Die Ausbildung und Schulung ist eine Pflicht des Vereins
+  beim Namhaftmachen, keine Voraussetzung dafür, dass die namhaft gemachte Person vertreten darf.
+* **Die Vertrauensperson unterstützt, vertritt aber nie** (`ubgVertretung_vertrauensperson_nicht`).
 
 **Annahmen:**
 
@@ -50,23 +53,24 @@ Z 3 (`vertrauensperson`, `information`), siehe `UbG.Geltung`.
 * **§ 16a Abs 1 Satz 2:** Die Vertrauensperson ist keine „Vertreterin“ im Sinn des § 2 Abs 3 Z 12 (dort: Patientenanwalt, gewählter und
   gesetzlicher Vertreter).
 * **Informationsrecht und Recht auf Auskunft** bestehen nur auf Ersuchen (§ 15 Abs 2).
+* **Minderjährige:** Die §§ 40 ff ändern diese Paragraphen nicht (§ 40b regelt nur ihre Verfahrensfähigkeit vor Gericht).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p13/abs1/satz1: Vertretung durch den Verein, `UbG.Aufnahme.vereinsVertretung`.
+* @nicht-modelliert p16/abs2: Die Vollmacht für einen gewählten Vertreter lässt die Befugnis des Vereins unberührt; die Befugnis rechnet
+  `UbG.Aufnahme.vereinsVertretung`, ohne diesen Umstand zu fragen.
 * @nicht-modelliert p13/abs3: Zustelladresse des Vereins ist die bekanntgegebene Büroadresse; eine reine Anordnung des Zustellorts.
 * Vertretung durch gesetzliche Vertreter (§ 14) und die alte Fassung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 15, 16, 16a UbG (Patientenanwalt, gewählter Vertreter, Vertrauensperson) | `ubgVertretung_verein_bleibt`, `ubgVertretung_vertrauensperson_nicht`, `ubgVertretung_wunsch_grenzen`, `ubgVertretung_beispiele`
+-- Modultabelle: §§ 13, 15, 16, 16a UbG (Patientenanwalt, gewählter Vertreter, Vertrauensperson) | `ubgVertretung_namhaft_gemacht_vertritt`, `ubgVertretung_vertrauensperson_nicht`, `ubgVertretung_wunsch_grenzen`, `ubgVertretung_beispiele`
 
 namespace AustrianLawLean.UbG.Vertretung
 
 open AustrianLawLean.UbG.Geltung (Lage Zeitlich anwenden)
-open AustrianLawLean.UbG.Aufnahme (Vertretungsbefugnis vereinsVertretung)
-open AustrianLawLean.UbG.Voraussetzungen (Aufnahmeart)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Pflichten des Vereins beim Namhaftmachen (§ 13 Abs 1 Satz 2 und 3). -/
@@ -77,12 +81,13 @@ structure Namhaftmachung where
   uebtVertretungAus : Bool
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 1 Satz 2 und 3 UbG: Patientenanwälte sind vom Verein ausgebildet und geschult.
+/-- § 13 Abs 1 Satz 2 und 3 UbG: Der Verein darf nur Ausgebildete und Geschulte namhaft machen (Satz 2); den namhaft Gemachten kommt die
+    Ausübung der Befugnisse zu (Satz 3).
 
     @key 10002936/p13/abs1/satz2
     @key 10002936/p13/abs1/satz3 -/
 def namhaftmachung (l : Lage) (ausgebildet geschult namhaftGemacht : Bool) : Zeitlich Namhaftmachung :=
-  anwenden .beides l ⟨ausgebildet && geschult, ausgebildet && geschult && namhaftGemacht⟩
+  anwenden .beides l ⟨ausgebildet && geschult, namhaftGemacht⟩
 
 /-- Was der Vorsteher des Bezirksgerichts in der Ediktsdatei tut. -/
 inductive Kundmachung where
@@ -157,14 +162,6 @@ structure Verstaendigung where
 def vollmachtVerstaendigung (l : Lage) (begruendetOderBeendet : Bool) : Zeitlich Verstaendigung :=
   anwenden .beides l ⟨begruendetOderBeendet, begruendetOderBeendet⟩
 
-/-- § 16 Abs 2 UbG: Die Vertretungsbefugnis des Vereins bleibt trotz Vollmacht; sie bemisst sich weiter nach § 14
-    (`UbG.Aufnahme.vereinsVertretung`). `gewaehlterVertreter` ändert das Ergebnis nicht.
-
-    @key 10002936/p16/abs2 -/
-def vereinNebenVertreter (l : Lage) (art : Aufnahmeart) (zustimmung : Bool) (gewaehlterVertreter : Bool) :
-    Zeitlich (Vertretungsbefugnis × Bool) :=
-  anwenden .beides l (vereinsVertretung art zustimmung, gewaehlterVertreter)
-
 /-- § 16a Abs 1: Die Rolle einer namhaft gemachten Person. -/
 structure Rolle where
   /-- Sie unterstützt in der Meinungsbildung. -/
@@ -199,11 +196,10 @@ def information (l : Lage) (informiert nachweislich : Bool) (moeglichstFruehzeit
     | .nein => .nichtErfuellt
     | .offen => .offen)
 
-/-- § 16 Abs 2: Ein gewählter Vertreter nimmt dem Verein nichts. -/
-theorem ubgVertretung_verein_bleibt (art : Aufnahmeart) (z : Bool) :
-    vereinNebenVertreter Geltung.neu art z true = .geprueft (vereinsVertretung art z, true) ∧
-    vereinNebenVertreter Geltung.neu art z false = .geprueft (vereinsVertretung art z, false) := by
-  refine ⟨rfl, rfl⟩
+/-- § 13 Abs 1 Satz 3: Die Ausübung hängt allein an der Namhaftmachung, nicht an Ausbildung oder Schulung. -/
+theorem ubgVertretung_namhaft_gemacht_vertritt (a g n : Bool) :
+    namhaftmachung Geltung.neu a g n = .geprueft ⟨a && g, n⟩ := by
+  cases a <;> cases g <;> cases n <;> decide
 
 /-- § 16a Abs 1 Satz 2: Die Vertrauensperson vertritt nie. -/
 theorem ubgVertretung_vertrauensperson_nicht (b : Bool) : vertrauensperson Geltung.neu b = .geprueft ⟨b, false⟩ := rfl
@@ -218,14 +214,16 @@ theorem ubgVertretung_wunsch_grenzen :
 /-- §§ 13, 15, 16a: Beispiele, auch für die offene Übergangslage. -/
 theorem ubgVertretung_beispiele :
     namhaftmachung Geltung.neu true true true = .geprueft ⟨true, true⟩ ∧
-    namhaftmachung Geltung.neu true false true = .geprueft ⟨false, false⟩ ∧
+    namhaftmachung Geltung.neu true false true = .geprueft ⟨false, true⟩ ∧
+    namhaftmachung Geltung.neu true true false = .geprueft ⟨true, false⟩ ∧
     kundmachung Geltung.neu true = .geprueft .berichtigen ∧ kundmachung Geltung.neu false = .geprueft .kundmachen ∧
     unterrichten Geltung.neu false true = .geprueft true ∧ unterrichten Geltung.neu true false = .geprueft true ∧
     unterrichten Geltung.neu false false = .geprueft false ∧
     auskunft Geltung.neu .angehoeriger true = .geprueft true ∧ auskunft Geltung.neu .sonstige true = .geprueft false ∧
     auskunft Geltung.neu .patient false = .geprueft false ∧ vollmachtVerstaendigung Geltung.neu true = .geprueft ⟨true, true⟩ ∧
     information Geltung.neu true true .ja = .geprueft .erfuellt ∧ information Geltung.neu true false .ja = .geprueft .nichtErfuellt ∧
-    wunsch ⟨some ⟨2023, 6, 20⟩, some ⟨2023, 7, 3⟩⟩ .nein .ja = .uebergangOffen := by
+    wunsch ⟨some ⟨2023, 6, 20⟩, some ⟨2023, 7, 3⟩⟩ .nein .ja = .geprueft .entsprechen ∧
+    wunsch ⟨some ⟨2023, 6, 20⟩, none⟩ .nein .ja = .uebergangOffen := by
   decide
 
 end AustrianLawLean.UbG.Vertretung
