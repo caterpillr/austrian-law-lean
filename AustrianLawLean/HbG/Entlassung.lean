@@ -196,8 +196,8 @@ def entlassungsgrund (vorfaelle : List Vorfall) : Wertung :=
 
 /-- § 20 zu einem Tag: die Fassung BGBl. Nr. 422/1974 gilt seit dem 1. Jänner 1975; die davor liegt im RIS nicht vor, für
     frühere Tage daher `none`. -/
-def entlassungsgrundAm (tag : Datum) (vorfaelle : List Vorfall) : Option Wertung :=
-  if Datum.lt tag ⟨1975, 1, 1⟩ then none else some (entlassungsgrund vorfaelle)
+def entlassungsgrundAm (stichtag : Datum) (vorfaelle : List Vorfall) : Option Wertung :=
+  if Datum.lt stichtag ⟨1975, 1, 1⟩ then none else some (entlassungsgrund vorfaelle)
 
 /-- **Beispiele (Grenztage):** Am 31. Dezember 1974 nicht beurteilt, am 1. Jänner 1975 schon. -/
 theorem entlassung_stichtag :
@@ -315,20 +315,25 @@ theorem sittlichkeit_ohne_strafbarkeit_offen :
     austrittZ1 .hauseigentuemer .sittlichkeit .hausbesorger false .nein .nein = .offen ∧
     austrittZ1 .hauseigentuemer .sittlichkeit .hausbesorger false .ja .nein = .ja := by decide
 
+/-- Liegt der Tag im Zeitraum, für den die Tageszählung rechnet (ab 2000, `Datum.toTag`)? -/
+def zaehlbar (d : Datum) : Bool := Datum.le ⟨2000, 1, 1⟩ d
+
 /-- § 21 Z 2, Beispiel: Ende der Frist von acht Tagen nach der Aufforderung (Art 5 EuFrÜb, **Lesart**). -/
-def zahlungsfrist (aufforderung : Datum) : Ende :=
-  Regel.zivilrecht.ende argKalender (Datum.toTag aufforderung + 8)
+def zahlungsfrist (aufforderung : Datum) : Option Ende :=
+  if !zaehlbar aufforderung then none
+  else some (Regel.zivilrecht.ende argKalender (Datum.toTag aufforderung + 8))
 
 /-- § 21 Z 2: Ist der Hauseigentümer mit einer fälligen, angeforderten Forderung im Verzug? `zahlung`: Tag der Zahlung,
-    `none`: nicht bezahlt. `ja`, wenn die Zahlung nach dem Ende der acht Tage liegt oder (unbezahlt) das Ende am Stichtag vorbei
+    `none`: nicht bezahlt. Vor 2000 `offen` (Tageszählung). `ja`, wenn die Zahlung nach dem Ende der acht Tage liegt oder (unbezahlt) das Ende am Stichtag vorbei
     ist; `nein`, wenn bezahlt bis zum Ende oder die Frist noch läuft; `offen`, wenn es vom Karfreitag abhängt. -/
 def verzug (faellig : Bool) (aufforderung : Datum) (zahlung : Option Datum) (heute : Datum) : Wertung :=
   if !faellig then .nein
   else
-    let e := zahlungsfrist aufforderung
-    match zahlung with
-    | some z => (e.rechtzeitig (Datum.toTag z)).nicht
-    | none => (e.rechtzeitig (Datum.toTag heute)).nicht
+    match zahlungsfrist aufforderung with
+    | none => .offen
+    | some e =>
+      let tag := zahlung.getD heute
+      if zaehlbar tag then (e.rechtzeitig (Datum.toTag tag)).nicht else .offen
 
 /-- Ein Vorfall nach § 21. -/
 inductive AustrittsVorfall where
@@ -376,7 +381,8 @@ theorem verzug_beispiele :
     verzug true ⟨2026, 3, 2⟩ none ⟨2026, 3, 10⟩ = .nein ∧ verzug true ⟨2026, 3, 2⟩ none ⟨2026, 3, 11⟩ = .ja ∧
     verzug false ⟨2026, 3, 2⟩ none ⟨2026, 3, 30⟩ = .nein ∧
     verzug true ⟨2026, 4, 10⟩ (some ⟨2026, 4, 20⟩) ⟨2026, 5, 1⟩ = .nein ∧
-    verzug true ⟨2026, 4, 10⟩ (some ⟨2026, 4, 21⟩) ⟨2026, 5, 1⟩ = .ja := by decide
+    verzug true ⟨2026, 4, 10⟩ (some ⟨2026, 4, 21⟩) ⟨2026, 5, 1⟩ = .ja ∧
+    verzug true ⟨1999, 12, 31⟩ none ⟨2026, 5, 1⟩ = .offen := by decide
 
 /-- **Beispiele (§ 21):** Ehrverletzung des Eigentümers gegen einen Angehörigen des Hausbesorgers; Handlung eines Bewohners nur
     bei verweigertem Schutz; geringfügige zählt nicht; Schmälerung der Wohnung genügt; ohne Vorfall offen. -/

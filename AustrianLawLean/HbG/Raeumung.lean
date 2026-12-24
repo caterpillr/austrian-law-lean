@@ -44,8 +44,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). §§ 19 und 22 bis 24 haben nur
 die ursprüngliche Fassung (seit 1. 7. 1970). Die Fristen rechnen mit dem Kalender `Grundlagen.Fristende.argKalender`;
-`einwendungsfrist` und `raeumungsfristNachTod` geben für Zustellungen bzw. Todestage vor dem 1. Juli 1970 `none`, die übrigen
-Fristfunktionen prüfen den Tag nicht.
+die Tageszählung rechnet ab dem 1. Jänner 2000: Für
+frühere Tage geben die Fristfunktionen `none` bzw. `offen`, obwohl das Gesetz seit 1970 gilt.
 
 ## Befunde
 
@@ -78,6 +78,12 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende)
 open AustrianLawLean.HbG.Beendigung (Aufloesung Kuendiger antragRechtzeitig)
 
+/-- Erster Tag, für den die Tageszählung des Kalenders rechnet (`Datum.toTag` zählt ab 2000). -/
+def erfasstAb : Datum := ⟨2000, 1, 1⟩
+
+/-- Liegt der Tag im gezählten Zeitraum? Für frühere Tage rechnen die Fristfunktionen nicht. -/
+def zaehlbar (d : Datum) : Bool := Datum.le erfasstAb d
+
 /-! ## Gerichtliche Kündigung und Einwendungen (§ 22) -/
 
 /-- § 22 Abs 1 Satz 1: Muss die Kündigung gerichtlich erfolgen? `some true`, wenn der Hauseigentümer kündigt und dem
@@ -91,32 +97,34 @@ theorem kuendigungsform_beispiele :
     gerichtlicheKuendigung .hausbesorger true = none := by decide
 
 /-- § 22 Abs 2: Ende der Frist für Einwendungen: 14 Tage ab Zustellung (der Zustellungstag zählt nicht mit), verschoben nach
-    § 126 Abs 2 ZPO. Vor dem 1. Juli 1970 `none`. -/
+    § 126 Abs 2 ZPO. Für Zustellungen vor dem 1. Jänner 2000 `none` (Tageszählung). -/
 def einwendungsfrist (zustellung : Datum) : Option Ende :=
-  if Datum.lt zustellung ⟨1970, 7, 1⟩ then none
+  if !zaehlbar zustellung then none
   else some (Regel.zpo126.ende argKalender (Datum.toTag zustellung + 14))
 
 /-- Sind die Einwendungen am Tag `erhoben` rechtzeitig? -/
 def einwendungenRechtzeitig (zustellung erhoben : Datum) : Option Wertung :=
-  (einwendungsfrist zustellung).map (fun e => e.rechtzeitig (Datum.toTag erhoben))
+  if !zaehlbar erhoben then none
+  else (einwendungsfrist zustellung).map (fun e => e.rechtzeitig (Datum.toTag erhoben))
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (Grenzen):** Zustellung am Montag, 2. März 2026: letzter Tag 16. März, der 17. ist zu spät. Zustellung am
     Freitag, 20. März 2026: der 14. Tag ist Karfreitag, 3. April, die Frist endet am Dienstag, 7. April (Ostermontag am 6.).
-    Zustellung vor 1970: nicht beurteilt. -/
+    Zustellung vor 2000: nicht gerechnet. -/
 theorem einwendungen_beispiele :
     einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
     einwendungenRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = some .ja ∧
     einwendungenRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 8⟩ = some .nein ∧
-    einwendungsfrist ⟨1970, 6, 30⟩ = none := by decide
+    einwendungsfrist ⟨1999, 12, 31⟩ = none ∧ (einwendungsfrist ⟨2000, 1, 1⟩).isSome = true := by decide
 
 /-! ## Räumung nach vorzeitiger Auflösung (§ 19 Abs 2) -/
 
 /-- § 19 Abs 2: Ende der Räumungsfrist nach vorzeitiger Auflösung: 14 Tage ab der Auflösung, verschoben nach Art 5 EuFrÜb
-    (**Lesart** zum Leistungsende, § 903 ABGB). Nur für Entlassung und Austritt; bei Kündigung `none`. -/
+    (**Lesart** zum Leistungsende, § 903 ABGB). Nur für Entlassung und Austritt; bei Kündigung und vor 2000 `none`. -/
 def raeumungsfristEnde (a : Aufloesung) (aufgeloestAm : Datum) : Option Ende :=
-  (HbG.Beendigung.raeumungsfristTage a).map (fun n => Regel.zivilrecht.ende argKalender (Datum.toTag aufgeloestAm + n))
+  if !zaehlbar aufgeloestAm then none
+  else (HbG.Beendigung.raeumungsfristTage a).map (fun n => Regel.zivilrecht.ende argKalender (Datum.toTag aufgeloestAm + n))
 
 set_option maxRecDepth 20000 in
 /-- **Beispiel:** Entlassung am Montag, 2. März 2026: Räumung bis Montag, 16. März; nach Kündigung nennt das Gesetz keine Frist. -/
@@ -126,46 +134,68 @@ theorem raeumungsfrist_beispiele :
 
 /-! ## Verlängerung der Räumungsfrist (§ 23 Abs 1 bis 3) -/
 
+/-- § 23 Abs 2 Satz 1: Ist der Antrag rechtzeitig? `ja`, wenn er die Vorlaufzeit ohne Verschiebung wahrt
+    (`HbG.Beendigung.antragRechtzeitig`). Ob der letzte Tag einer rückwärts gerechneten Frist von einem freien Tag auf den
+    nächsten Werktag rückt, sagt der Text nicht: Liegt der Antrag nur dann rechtzeitig, `offen`; ebenso vor 2000. -/
+def antragsfristGewahrt (art : Aufloesung) (antrag ablauf : Datum) : Wertung :=
+  if !(zaehlbar antrag && zaehlbar ablauf) then .offen
+  else if antragRechtzeitig art antrag ablauf then .ja
+  else if (Regel.zivilrecht.ende argKalender
+      (Datum.toTag ablauf - HbG.Beendigung.antragVorlaufTage art)).rechtzeitig (Datum.toTag antrag) = .nein then .nein
+  else .offen
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (Antragsfrist):** Ablauf Sonntag, 14. Juni 2026: der 14. Tag davor ist Sonntag, 31. Mai; Antrag an diesem Tag
+    rechtzeitig, am Montag, 1. Juni, offen, am 2. Juni verspätet. -/
+theorem antragsfrist_beispiele :
+    antragsfristGewahrt .kuendigung ⟨2026, 5, 31⟩ ⟨2026, 6, 14⟩ = .ja ∧
+    antragsfristGewahrt .kuendigung ⟨2026, 6, 1⟩ ⟨2026, 6, 14⟩ = .offen ∧
+    antragsfristGewahrt .kuendigung ⟨2026, 6, 2⟩ ⟨2026, 6, 14⟩ = .nein ∧
+    antragsfristGewahrt .kuendigung ⟨1999, 1, 1⟩ ⟨1999, 6, 1⟩ = .offen := by decide
+
 /-- § 23 Abs 1 und 2: Muss das Bezirksgericht die Verlängerung bewilligen? Rechtzeitiger Antrag, kein oder nur offenbar
     unzulänglicher Ersatz und Umstände, die die Verzögerung ohne unverhältnismäßige Nachteile zulassen. -/
 def verlaengerungZuBewilligen (art : Aufloesung) (antrag ablauf : Datum) (ersatzFehltOderUnzulaenglich : Wertung)
     (umstaendeLassenZu : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (antragRechtzeitig art antrag ablauf))
+  Wertung.und (antragsfristGewahrt art antrag ablauf)
     (Wertung.und ersatzFehltOderUnzulaenglich umstaendeLassenZu)
 
 /-- **Satz (Feststehender Mangel):** Steht eine der drei Voraussetzungen als fehlend fest, ist die Verlängerung nicht zu
     bewilligen, auch wenn die anderen offen sind. -/
 theorem verlaengerung_nie_bei_feststehendem_mangel (art : Aufloesung) (antrag ablauf : Datum) (e u : Wertung)
-    (h : antragRechtzeitig art antrag ablauf = false ∨ e = .nein ∨ u = .nein) :
+    (h : antragsfristGewahrt art antrag ablauf = .nein ∨ e = .nein ∨ u = .nein) :
     verlaengerungZuBewilligen art antrag ablauf e u = .nein := by
   unfold verlaengerungZuBewilligen
   rcases h with h | h | h
-  · simp [h, Wertung.ofBool, Wertung.und]
+  · rw [h]
+    cases e <;> cases u <;> rfl
   · subst h
-    cases antragRechtzeitig art antrag ablauf <;> cases u <;> rfl
+    cases antragsfristGewahrt art antrag ablauf <;> cases u <;> rfl
   · subst h
-    cases antragRechtzeitig art antrag ablauf <;> cases e <;> rfl
+    cases antragsfristGewahrt art antrag ablauf <;> cases e <;> rfl
 
 /-- § 23 Abs 3: Spätester Termin, bis zu dem verlängert werden darf: fünf Monate (Kündigung und Austritt) bzw. vier Wochen
-    (Entlassung) nach dem Ablauf der ursprünglichen Räumungsfrist. -/
-def hoechstTermin : Aufloesung → Datum → Datum
-  | .kuendigung, a | .austritt, a => Datum.plusMonate a 5
-  | .entlassung, a => Datum.plusTage a 28
+    (Entlassung) nach dem Ablauf der ursprünglichen Räumungsfrist; für Abläufe vor 2000 `none`. -/
+def hoechstTermin (art : Aufloesung) (ablauf : Datum) : Option Datum :=
+  if !zaehlbar ablauf then none
+  else some (match art with
+    | .kuendigung | .austritt => Datum.plusMonate ablauf 5
+    | .entlassung => Datum.plusTage ablauf 28)
 
 /-- § 23 Abs 3: Ist der kalendermäßig bestimmte Termin zulässig? Nach dem Ablauf und nicht nach dem Höchsttermin. -/
-def terminZulaessig (art : Aufloesung) (ablauf termin : Datum) : Bool :=
-  Datum.lt ablauf termin && Datum.le termin (hoechstTermin art ablauf)
+def terminZulaessig (art : Aufloesung) (ablauf termin : Datum) : Option Bool :=
+  (hoechstTermin art ablauf).map (fun h => Datum.lt ablauf termin && Datum.le termin h)
 
 set_option maxRecDepth 20000 in
 /-- **Beispiele (Grenzen):** Ablauf der Räumungsfrist am 30. April 2026: nach Kündigung bis 30. September, nicht bis 1. Oktober;
     nach Entlassung bis 28. Mai, nicht bis 29. Mai. Ein Termin am Ablauftag verlängert nichts. -/
-theorem termin_grenzen :
-    terminZulaessig .kuendigung ⟨2026, 4, 30⟩ ⟨2026, 9, 30⟩ = true ∧
-    terminZulaessig .kuendigung ⟨2026, 4, 30⟩ ⟨2026, 10, 1⟩ = false ∧
-    terminZulaessig .austritt ⟨2026, 4, 30⟩ ⟨2026, 9, 30⟩ = true ∧
-    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 28⟩ = true ∧
-    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 29⟩ = false ∧
-    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 4, 30⟩ = false := by decide
+theorem raeumungstermin_grenzen :
+    terminZulaessig .kuendigung ⟨2026, 4, 30⟩ ⟨2026, 9, 30⟩ = some true ∧
+    terminZulaessig .kuendigung ⟨2026, 4, 30⟩ ⟨2026, 10, 1⟩ = some false ∧
+    terminZulaessig .austritt ⟨2026, 4, 30⟩ ⟨2026, 9, 30⟩ = some true ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 28⟩ = some true ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 29⟩ = some false ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 4, 30⟩ = some false := by decide
 
 /-! ## Teilbeschränkung und Widerruf (§ 23 Abs 4 und 5) -/
 
@@ -201,15 +231,12 @@ theorem widerruf_beispiele :
 
 /-! ## Rechtsmittel, Kosten und Exekutionstitel (§ 23 Abs 6 bis 9) -/
 
-/-- Fällt die Zeit von der Zustellung bis zum rechnerischen Ende in eine der Zeiten des § 222 Abs 1 ZPO? -/
-def beruehrtZeitraum222 (zustellung : Datum) (tage : Nat) : Bool :=
-  let b := Datum.toTag zustellung
-  (ZPO.Fristberechnung125.zeitraeume zustellung.jahr).any (fun z => decide (z.1 ≤ b + tage ∧ b ≤ z.2))
-
 /-- § 23 Abs 6: Ende der Frist für ein Rechtsmittel gegen Beschlüsse nach Abs 1 bis 5: 14 Tage ab Zustellung (§ 126 Abs 2 ZPO).
-    Berührt die Frist eine Zeit des § 222 ZPO, `none` (Hemmung nicht geprüft). -/
+    Fällt die Zeit bis zum rechnerischen Ende in eine der Zeiten des § 222 Abs 1 ZPO, `none` (Hemmung nicht geprüft); ebenso
+    vor 2000. -/
 def rekursfrist (zustellung : Datum) : Option Ende :=
-  if beruehrtZeitraum222 zustellung 14 then none
+  if !zaehlbar zustellung || (ZPO.Fristberechnung125.zeitraeume zustellung.jahr).any
+      (fun z => decide (z.1 ≤ Datum.toTag zustellung + 14 ∧ Datum.toTag zustellung ≤ z.2)) then none
   else some (Regel.zpo126.ende argKalender (Datum.toTag zustellung + 14))
 
 /-- § 23 Abs 7: Gibt es gegen die Entscheidung des Gerichtes zweiter Instanz über Verlängerung oder Widerruf ein Rechtsmittel?
@@ -232,9 +259,9 @@ theorem verfahren_beispiele :
 /-! ## Räumung nach dem Tod des Hausbesorgers (§ 24) -/
 
 /-- § 24 Abs 2 bis 4: Ende der Räumungsfrist der Hinterbliebenen: die Monate des `HbG.Beendigung.raeumungsfristTodMonate` ab dem
-    Todestag, verschoben nach Art 5 EuFrÜb (**Lesart** zum Leistungsende). Vor dem 1. Juli 1970 `none`. -/
+    Todestag, verschoben nach Art 5 EuFrÜb (**Lesart** zum Leistungsende). Für Todestage vor 2000 `none`. -/
 def raeumungsfristNachTod (tod : Datum) (dienstjahre : Nat) (hinterbliebeneDienen : Bool) : Option Ende :=
-  if Datum.lt tod ⟨1970, 7, 1⟩ then none
+  if !zaehlbar tod then none
   else some (Regel.zivilrecht.ende argKalender
     (Datum.toTag (Datum.plusMonate tod (HbG.Beendigung.raeumungsfristTodMonate dienstjahre hinterbliebeneDienen))))
 
@@ -258,8 +285,8 @@ theorem tod_beispiele :
     (raeumungsfristNachTod ⟨2026, 1, 15⟩ 12 false).map (·.spaet) = some (Datum.toTag ⟨2026, 4, 15⟩) ∧
     (raeumungsfristNachTod ⟨2026, 1, 15⟩ 12 true).map (·.spaet) = some (Datum.toTag ⟨2026, 6, 15⟩) ∧
     raeumungsfristNachTod ⟨1970, 6, 30⟩ 12 false = none ∧
-    antragRechtzeitig verlaengerungNachTod ⟨2026, 4, 1⟩ ⟨2026, 4, 15⟩ = true ∧
-    antragRechtzeitig verlaengerungNachTod ⟨2026, 4, 2⟩ ⟨2026, 4, 15⟩ = false ∧
+    antragsfristGewahrt verlaengerungNachTod ⟨2026, 4, 1⟩ ⟨2026, 4, 15⟩ = .ja ∧
+    antragsfristGewahrt verlaengerungNachTod ⟨2026, 4, 2⟩ ⟨2026, 4, 15⟩ = .nein ∧
     teilraeumungNachTod .ja false = .ja ∧ teilraeumungNachTod .offen false = .offen := by decide
 
 end AustrianLawLean.HbG.Raeumung
