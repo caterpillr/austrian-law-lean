@@ -18,6 +18,9 @@ solche Regeln in [Lean 4](https://lean-lang.org) auf, einer Programmiersprache, 
 Beweise führen kann. Dann werden **Sätze über die Regeln bewiesen**, und Lean prüft jeden Beweis Schritt für
 Schritt. Ein falscher Beweis wird nicht angenommen.
 
+Die Adresse lean-hat-recht.at ist ein Wortspiel: Lean hat hier Recht *bekommen*, das österreichische. Dass es immer recht
+hat, [behauptet niemand](impressum.html#der-name-lean-hat-recht).
+
 Ein kleines Beispiel. Art 44 Abs 1 B-VG verlangt für ein Verfassungsgesetz „eine Mehrheit von zwei Dritteln der
 abgegebenen Stimmen“. In Lean:
 
