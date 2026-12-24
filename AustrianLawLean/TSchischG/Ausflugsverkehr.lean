@@ -80,7 +80,7 @@ def Einsatz.vorpraxisErfuellt (e : Einsatz) : Wertung :=
 
 /-- § 4a Abs 1 und 2: ob der Ausflugsverkehr zulässig ist. Alle Voraussetzungen treten zusammen; eine feststehende Verneinung geht einer
     offenen Wertung vor. Die Meldung (§ 4a Abs 4) ist eine eigene Pflicht und steht in `meldungRechtzeitig`; der Text macht die Zulässigkeit
-    nicht ausdrücklich von ihr abhängig (**Lesart**). -/
+    nicht ausdrücklich von ihr abhängig (**Lesart**); ohne sie ist die Tätigkeit nach § 57 Abs 1 lit i strafbar (`Pflichten.tatbestandLitI`). -/
 def Einsatz.zulaessig (e : Einsatz) : Wertung :=
   Wertung.und (Wertung.ofBool (e.versichert && e.aufnahme.zulaessig))
     (Wertung.und e.voruebergehendUndGelegentlich
@@ -270,5 +270,54 @@ example : massnahme51a false none = .aufforderung := by decide
 example : massnahme51a false (some false) = .untersagungsbescheid := by decide
 example : massnahme51a false (some true) = .keine := by decide
 example : massnahme51a true (some false) = .keine := by decide
+
+/-! ## Strafbestimmung (§ 57 Abs 1 lit i, Abs 2) -/
+
+/-- § 57 Abs 1 lit i: die Merkmale, an die die Strafdrohung für den Ausflugsverkehr anknüpft. -/
+structure Pflichten where
+  /-- Die Voraussetzungen nach § 4a Abs 1 oder 2 liegen vor (etwa `Einsatz.zulaessig`). -/
+  voraussetzungen : Wertung := .offen
+  /-- Eine fristgerechte vollständige Meldung nach § 4a Abs 4. -/
+  meldungFristgerechtVollstaendig : Wertung := .offen
+  /-- § 4a Abs 4 vierter Satz: Gäste werden in Tirol nur im angegebenen Schischulgebiet aufgenommen. -/
+  nurImGemeldetenGebiet : Bool
+  /-- Die Meldungen nach § 4b Abs 1, 1b und 2 sind erstattet, soweit sie fällig waren. -/
+  folgemeldungen : Bool
+  /-- Die Berufsbezeichnung ist nach § 4b Abs 3 zulässig. -/
+  bezeichnungZulaessig : Wertung := .offen
+  /-- Die nach § 4b Abs 4 erforderliche Aufsicht besteht (ist keine erforderlich, `ja`). -/
+  aufsicht : Wertung := .offen
+  /-- Die Gruppen sind nicht größer als nach § 8 Abs 4 zulässig. -/
+  gruppenZulaessig : Wertung := .offen
+  deriving Repr
+
+/-- § 57 Abs 1 lit i: der Tatbestand ist erfüllt, wenn eines der Merkmale fehlt; `nein` nur, wenn alle vorliegen. -/
+def Pflichten.tatbestandLitI (p : Pflichten) : Wertung :=
+  Wertung.nicht (Wertung.und p.voraussetzungen (Wertung.und p.meldungFristgerechtVollstaendig
+    (Wertung.und (Wertung.ofBool (p.nurImGemeldetenGebiet && p.folgemeldungen))
+      (Wertung.und p.bezeichnungZulaessig (Wertung.und p.aufsicht p.gruppenZulaessig)))))
+
+/-- Eine verspätete Meldung genügt für den Tatbestand, auch wenn die übrigen Merkmale offen sind. -/
+theorem verspaetete_meldung_erfuellt (p : Pflichten) (h : p.meldungFristgerechtVollstaendig = .nein) : p.tatbestandLitI = .ja := by
+  unfold Pflichten.tatbestandLitI
+  rw [h]
+  cases p.voraussetzungen <;> rfl
+
+/-- § 57 Abs 1: die Geldstrafe beträgt bis zu 3 000 Euro (in Cent). -/
+def strafrahmenZulaessig (cent : Nat) : Bool := decide (cent ≤ 300000)
+
+/-- Muster: alle Pflichten erfüllt. -/
+def musterPflichten : Pflichten :=
+  { voraussetzungen := .ja, meldungFristgerechtVollstaendig := .ja, nurImGemeldetenGebiet := true, folgemeldungen := true,
+    bezeichnungZulaessig := .ja, aufsicht := .ja, gruppenZulaessig := .ja }
+
+example : musterPflichten.tatbestandLitI = .nein := by decide
+example : ({ musterPflichten with meldungFristgerechtVollstaendig := .nein, voraussetzungen := .offen }).tatbestandLitI = .ja :=
+  verspaetete_meldung_erfuellt _ rfl
+example : ({ musterPflichten with folgemeldungen := false }).tatbestandLitI = .ja := by decide
+example : ({ musterPflichten with meldungFristgerechtVollstaendig := meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 21⟩ }).tatbestandLitI = .offen := by
+  decide +kernel
+example : strafrahmenZulaessig 300000 = true := by decide
+example : strafrahmenZulaessig 300001 = false := by decide
 
 end AustrianLawLean.TSchischG.Ausflugsverkehr
