@@ -1703,6 +1703,7 @@ import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
+import AustrianLawLean.Fragen.KleingartenNachtrag
 import AustrianLawLean.Fragen.KleingartenRueckforderung
 import AustrianLawLean.Fragen.Koerpermaterial
 import AustrianLawLean.Fragen.Koerperverletzung
@@ -2458,11 +2459,16 @@ import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KKJHG.JungeErwachsene
+import AustrianLawLean.KlGG.Aufwendungen
 import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.Einzelpacht
 import AustrianLawLean.KlGG.FristenAllaussagen
+import AustrianLawLean.KlGG.Hemmung
 import AustrianLawLean.KlGG.Kuendigung
 import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KlGG.PachtzinsAllaussagen
+import AustrianLawLean.KlGG.Uebergang
+import AustrianLawLean.KlGG.Uebertragung
 import AustrianLawLean.KliBG.Anspruch
 import AustrianLawLean.KliBG.Hoehe
 import AustrianLawLean.KMG.Prospektpflicht
