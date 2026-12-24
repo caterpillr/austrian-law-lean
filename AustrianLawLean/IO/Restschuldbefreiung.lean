@@ -59,7 +59,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 213 17/13, § 214 0/1
 ## Zeitlicher Bereich
 
 * § 213 gilt so, wenn der Antrag auf Einleitung nach dem 16. Juli 2021 einlangte (§ 283 Abs 6, `NOR40237003`). Bei Anträgen seit 1. November 2017 gibt es die Befreiung ohne Mindestquote, aber nicht früher, wenn alle befriedigt sind (§ 279 Abs 3, `NOR40214130`; `NOR40194020`).
-* Ältere Verfahren beurteilen sich nach § 280 (`NOR40194077`) und dem alten § 213 (`NOR40118533`); das Modell antwortet dort `none`.
+* Ältere Verfahren beurteilen sich nach § 280 (`NOR40194077`) und dem alten § 213 (`NOR40118533`); das Modell antwortet dort `none`, § 280 steht in `IO.InsolvenzUebergang`.
 * Der Widerruf wegen einer Verurteilung betrifft nur Tilgungspläne, die es seit 17. Juli 2021 gibt (davor § 216 `NOR40118535`). § 215 gilt seit 1995 unverändert.
 
 ## Nicht modelliert

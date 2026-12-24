@@ -36,7 +36,7 @@ theorem frage_post_im_konkurs :
     **Antwort:** Bis 15. März 2027. Die 14 Tage für den Rekurs laufen ab der Bekanntmachung in der Ediktsdatei, nicht ab dem Brief (§§ 257, 260 Insolvenzordnung). Warten Sie also nicht auf die Post, und holen Sie sofort Rat bei einer Anwältin oder einem Anwalt.
     Das Verfahren läuft trotz des Rekurses weiter. Erst wenn der Antrag rechtskräftig abgewiesen ist, wird das bekannt gemacht, und die Einträge werden gelöscht (§ 79). -/
 theorem frage_rekurs_gegen_konkurs :
-    let r := Bekanntmachung.rekursRechtzeitig (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩)
+    let r := Bekanntmachung.rekursRechtzeitig true (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩)
     r ⟨2027, 3, 15⟩ = true ∧ r ⟨2027, 3, 16⟩ = false ∧ Bekanntmachung.wirkungenBeenden (.abgewiesen false) = .nichtGeregelt ∧ Bekanntmachung.wirkungenBeenden (.abgewiesen true) = .besteht := by
   decide +kernel
 

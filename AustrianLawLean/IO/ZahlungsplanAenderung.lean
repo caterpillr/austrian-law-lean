@@ -81,7 +81,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 197 5/19, § 198 1/5;
 
 ## Nicht modelliert
 
-* Verfahren nach § 156b (Erlag, Nachzahlung), siehe `IO.SanierungsplanVerzug`; Klagen gegen den vorläufigen Beschluss (RS0121656); Umstieg nach § 281 für Pläne, die am 1. November 2017 liefen.
+* Verfahren nach § 156b (Erlag, Nachzahlung), siehe `IO.SanierungsplanVerzug`; Klagen gegen den vorläufigen Beschluss (RS0121656); Umstieg nach § 281 für Pläne, die am 1. November 2017 liefen, siehe `IO.InsolvenzUebergang`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

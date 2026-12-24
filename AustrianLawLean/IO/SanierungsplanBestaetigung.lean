@@ -296,7 +296,7 @@ inductive Angriff where
 /-- § 152 Abs 3 mit § 260 Abs 1: Kann jemand, der nach § 155 Rekurs erheben darf, die am genannten Tag öffentlich bekannt gemachte Bestätigung so noch bekämpfen?
     * @key p152/abs3/satz2 -/
 def angreifbar (bekanntmachung : Datum) : Angriff → Bool
-  | .rekurs tag => rekursRechtzeitig (some bekanntmachung) none tag
+  | .rekurs tag => rekursRechtzeitig true (some bekanntmachung) none tag
   | .klage => false
 
 /-- 14 Tage ab der Bekanntmachung, danach nichts mehr. -/

@@ -20,9 +20,10 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 252 (`NOR4
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 74 0/2, § 75 0/3, § 76 0/10, § 77 0/10, § 77a 1/7, § 79 1/15; VwGH: § 74 2/2, § 77 0/5 (nicht ausgewertet). Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. 6 Ob 60/17t, 6 Ob 31/01d, 6 Ob 187/04z und 8 Ob 60/18h sind im Volltext gelesen.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 74 0/2, § 75 0/3, § 76 0/10, § 77 0/10, § 77a 1/7, § 79 1/15; VwGH: § 74 2/2, § 77 0/5 (nicht ausgewertet). Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. 6 Ob 60/17t, 6 Ob 31/01d, 6 Ob 187/04z, 8 Ob 60/18h, 8 Ob 100/20v und 8 Ob 57/13k sind im Volltext gelesen.
 
 * **OGH RS0065237** (zuletzt 2026; auch 8 Ob 60/18h): Die Rechtsmittelfrist beginnt »für alle Beteiligten mit dessen öffentlicher Bekanntmachung zu laufen, unabhängig davon, ob und wann die Zustellung an die Beteiligten selbst erfolgt ist«.
+* **OGH 8 Ob 100/20v, RS0133822** (2021): Das gilt auch, wenn jemand den Beschluss schon vor der Bekanntmachung bekommen hat; die Frist läuft auch dann erst ab der Bekanntmachung. **8 Ob 57/13k** (2013): Ist die vorgeschriebene Bekanntmachung unterblieben, wirkt der Beschluss nicht als zugestellt, und der Rekurs ist nicht verspätet.
 * **OGH RS0034769** (zuletzt 2026): Das Grundbuch ist ab der Eröffnung gesperrt, »unabhängig davon, ob dieses Ereignis angemerkt wurde«. Die Anmerkung nach § 77 schafft die Sperre also nicht.
 * **OGH 6 Ob 60/17t, RS0131620** (2017): Die Liste des § 77a ist »taxativ«; sie gilt nicht, wenn nur ein Gesellschafter insolvent ist.
 * **OGH 6 Ob 31/01d, RS0114853** (zur KO, zuletzt 2004): Die Löschung nach fünf Jahren gilt auch für alte Verfahren.
@@ -205,16 +206,20 @@ theorem io_edikt_zustellen :
     zustellen .bezirksgericht false .nationalbank = .nichtGeregelt ∧ zustellen .bezirksgericht false .interessenvertretung = .nichtGeregelt ∧ zustellen .landesgericht true .interessenvertretung = .besteht := by
   decide
 
-/-- § 257 Abs 2 mit § 260 Abs 1, RS0065237: Ist der Rekurs gegen die Eröffnung rechtzeitig? `zugestellt`: Tag, an dem der Beschluss dieser Person zugestellt wurde, `none` wenn nie. Er zählt nur, wenn es keine Bekanntmachung gab; ohne beides läuft keine Frist. -/
-def rekursRechtzeitig (bekanntmachung zugestellt : Option Datum) (rekurs : Datum) : Bool :=
-  match bekanntmachung, zugestellt with
-  | some b, _ | none, some b => decide (rekurs.toTag ≤ tagesfristEnde (argKalender .offen) b.toTag 14)
-  | none, none => true
+/-- § 257 Abs 2 mit RS0065237, RS0133822 und 8 Ob 57/13k: Ab welchem Tag gilt der Beschluss einer Person als zugestellt? `none`: noch nicht. `bekanntVorgeschrieben`: Der Beschluss ist öffentlich bekannt zu machen, wie die Eröffnung; dann zählt nur die Bekanntmachung, sonst nur die Zustellung an diese Person. `bekanntmachung`: Tag der Aufnahme in die Insolvenzdatei. `zugestellt`: Tag, an dem diese Person den Beschluss bekam.
+    * @key p257/abs2 -/
+def zugestelltAm (bekanntVorgeschrieben : Bool) (bekanntmachung zugestellt : Option Datum) : Option Datum := if bekanntVorgeschrieben then bekanntmachung else zugestellt
 
-/-- Bekannt gemacht am 1. März 2027: Der letzte Tag ist der 15. März, auch wenn der Brief erst am 10. März kam oder nie. Bekannt gemacht am 12. März: Die Frist endet am Karfreitag, 26. März, also am Dienstag, 30. März. -/
+/-- § 260 Abs 1 mit § 257 Abs 2: Ist der Rekurs rechtzeitig? Solange nichts als zugestellt gilt, läuft keine Frist. Eingaben wie bei `zugestelltAm`.
+    * @key p260/abs1 -/
+def rekursRechtzeitig (bekanntVorgeschrieben : Bool) (bekanntmachung zugestellt : Option Datum) (rekurs : Datum) : Bool :=
+  (zugestelltAm bekanntVorgeschrieben bekanntmachung zugestellt).all fun b => decide (rekurs.toTag ≤ tagesfristEnde (argKalender .offen) b.toTag 14)
+
+/-- Bekannt gemacht am 1. März 2027: Der letzte Tag ist der 15. März, auch wenn der Brief erst am 10. März kam, schon am 20. Februar oder nie. Bekannt gemacht am 12. März: Die Frist endet am Karfreitag, 26. März, also am Dienstag, 30. März. Wurde die Bekanntmachung vergessen, läuft trotz des Briefs keine Frist. Ist keine vorgeschrieben, zählt der Brief. -/
 theorem io_rekursfrist_ab_bekanntmachung :
-    rekursRechtzeitig (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 15⟩ = true ∧ rekursRechtzeitig (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 16⟩ = false ∧ rekursRechtzeitig (some ⟨2027, 3, 12⟩) none ⟨2027, 3, 30⟩ = true ∧ rekursRechtzeitig (some ⟨2027, 3, 12⟩) none ⟨2027, 3, 31⟩ = false ∧
-    rekursRechtzeitig none (some ⟨2027, 3, 10⟩) ⟨2027, 3, 24⟩ = true ∧ rekursRechtzeitig none (some ⟨2027, 3, 10⟩) ⟨2027, 3, 25⟩ = false ∧ rekursRechtzeitig none none ⟨2027, 6, 1⟩ = true := by
+    let r := rekursRechtzeitig true
+    r (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 15⟩ = true ∧ r (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 16⟩ = false ∧ r (some ⟨2027, 3, 1⟩) (some ⟨2027, 2, 20⟩) ⟨2027, 3, 15⟩ = true ∧ r (some ⟨2027, 3, 12⟩) none ⟨2027, 3, 30⟩ = true ∧ r (some ⟨2027, 3, 12⟩) none ⟨2027, 3, 31⟩ = false ∧
+    r none (some ⟨2027, 3, 10⟩) ⟨2027, 3, 25⟩ = true ∧ r none none ⟨2027, 6, 1⟩ = true ∧ rekursRechtzeitig false none (some ⟨2027, 3, 10⟩) ⟨2027, 3, 24⟩ = true ∧ rekursRechtzeitig false none (some ⟨2027, 3, 10⟩) ⟨2027, 3, 25⟩ = false ∧ rekursRechtzeitig false (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 10⟩) ⟨2027, 3, 24⟩ = true := by
   decide +kernel
 
 /-- § 76 Satz 1: Kam die Äußerung innerhalb von drei Wochen? `beginn`: Tag, ab dem die Frist läuft (siehe Kopf).
