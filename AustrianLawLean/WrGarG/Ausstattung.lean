@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # Wiener Garagengesetz 2008: Behindertenstellplätze, Aufstiegshilfe, Ladepunkte und Bäume (§§ 3, 4, 6, 7, 8 Wiener Garagengesetz 2008)
 
@@ -20,7 +21,9 @@ Modelliert sind die Zahlen- und Grenzregeln, die sich aus dem Wortlaut ohne Ausl
 Anlage Stellplätze, wird die Anzahl als Eingabe in ganzen Stück übergeben. Ob eine Anlage eine Garage,
 ein Nicht-Wohngebäude oder ein Bürogebäude ist, ist eine Eingabe (Tatsache); das Modell entscheidet es nicht.
 
-**Geltungsbeginn:** §§ 2, 3 und 6 in der Fassung LGBl. Nr. 25/2026 seit 15. Juli 2026, § 4 seit 14. Dezember 2023, § 7 seit
+## Geltungsbeginn
+
+§§ 2, 3 und 6 in der Fassung LGBl. Nr. 25/2026 seit 15. Juli 2026, § 4 seit 14. Dezember 2023, § 7 seit
 1. Jänner 2014, § 8 seit 14. Oktober 2020; für Sachverhalte davor ist nicht modelliert.
 
 **Übergang 2026:** Art. V LGBl. Nr. 25/2026: ‚Für alle zur Zeit des Inkrafttretens dieses Gesetzes anhängigen Verfahren gelten die
@@ -54,17 +57,12 @@ Entscheidungstexte sind nicht durchsucht.
 
 ## Nicht modelliert
 
-* **Renovierungen** nach § 6 Abs 3a und 3d (Kostenschwelle von zehn vH der Renovierungskosten, Stellplätze im oder am Gebäude): nicht modelliert; das Modell gilt nur für den Neubau.
-* **§ 6 Abs 3b und 3c** (Wohngebäude mit mehr als drei Stellplätzen: Vorverkabelung; Nicht-Wohngebäude mit mehr als 20
-  Stellplätzen: Ladepunkt je zehn oder Leitung für 50 vH bis zum 1. Jänner 2027, also in der laufenden Frist): nicht
-  modelliert, auch wegen der Wahl zwischen zwei Pflichten. **§ 6 Abs 3e** (öffentliche Einrichtungen bis 1. Jänner 2033),
-  **§ 6 Abs 3f** (intelligentes Laden, bidirektional) und **§ 61a** (Umsetzung der Richtlinie (EU) 2024/1275): nicht modelliert.
-* **§ 6 Abs 3a, übrige Pflichten** (Vorverkabelung für mindestens 50 vH der Stellplätze, Leitungsinfrastruktur für die übrigen).
-* **§ 6 Abs 3b letzter Satz** (Wohngebäude mit mehr als drei Stellplätzen: mindestens ein Ladepunkt), **§ 5**, **§ 4 Abs 1, 2
-  und 10** und **§ 62 Abs 8**.
+* Die Renovierungen, § 6 Abs 3a (Vorverkabelung, Leitungen), Abs 3b, 3c, 3e und 3f sowie § 3 Abs 1 Z 4 stehen in
+  `WrGarG.Ladeinfrastruktur`. **§ 61a** (Umsetzung der Richtlinie (EU) 2024/1275): nicht modelliert.
+* **§ 5**, **§ 4 Abs 1, 2 und 10** und **§ 62 Abs 8**.
 * **§ 6 Abs 1** (Gefährdung, Zumutbarkeit der Belästigungen): unbestimmte Begriffe (Wertungen). **§ 6 Abs 3** (Leerverrohrung).
-* **§ 8 Abs 1a** (Ladepunkt auf einem Behindertenstellplatz) und die Anforderungen an den Aufzug in **§ 8 Abs 2**
-  (barrierefrei erreichbar, Verbindungsgang): in der Eingabe `vorhanden` enthalten, nicht geprüft.
+* Die Anforderungen an den Aufzug in **§ 8 Abs 2** (barrierefrei erreichbar, Verbindungsgang): in der Eingabe `vorhanden`
+  enthalten, nicht geprüft. **§ 8 Abs 1a** steht in `WrGarG.Ladeinfrastruktur`.
 * **§ 4 Abs 3 bis 6, 8 und 9** (Lage auf Liegenschaften, Versickerung, Flugdächer mit Fotovoltaik): nicht modelliert.
 * **§ 3 Abs 1 bis 4 und Abs 5** (Bewilligungspflicht, Planverfasser-Darlegung): nur die Schwelle von 1600 m² in
   `darlegungPflicht`; die Darlegung selbst ist ein Inhalt, den das Modell nicht prüft.
@@ -115,6 +113,13 @@ def darlegungPflicht (anhaengig : Bool) (nutzflaecheM2 : Nat) : Option Bool :=
 /-- § 7 Abs 1: Abnahmeprüfung kraftbetriebener Türen und Tore bei mehr als 250 m² Nutzfläche (ganze m², Bruchteile
 aufgerundet, wie bei `darlegungPflicht`). Nur kraftbetriebene Türen und Tore. -/
 def tuerPruefpflicht (kraftbetrieben : Bool) (nutzflaecheM2 : Nat) : Bool := kraftbetrieben && decide (250 < nutzflaecheM2)
+
+/-- § 8 Abs 1 am Stichtag: Die Fassung gilt seit 14. Oktober 2020; davor `none`. -/
+def behindertenStellplaetzeAm (stichtag : AustrianLawLean.Grundlagen.Datum) (n : Nat) : Option Nat :=
+  if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2020, 10, 14⟩ then none else some (behindertenStellplaetze n)
+
+example : behindertenStellplaetzeAm ⟨2020, 10, 13⟩ 31 = none ∧ behindertenStellplaetzeAm ⟨2020, 10, 14⟩ 31 = some 1 := by
+  decide
 
 /-! ## Sätze -/
 
