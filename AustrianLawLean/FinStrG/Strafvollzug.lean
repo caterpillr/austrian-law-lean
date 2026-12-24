@@ -125,7 +125,7 @@ theorem finstrg_leistungsstand_beispiele :
     let e : Datum := ⟨2026, 12, 15⟩
     s e none ⟨2027, 1, 15⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 18⟩ = .aufgeschoben ∧ s e (some ⟨2027, 1, 18⟩) ⟨2027, 1, 18⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ s e none ⟨2027, 1, 16⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧
     s ⟨2027, 1, 1⟩ none ⟨2027, 1, 1⟩ = .einvernehmenBis ⟨2027, 2, 1⟩ ∧ s ⟨2027, 1, 4⟩ none ⟨2027, 1, 4⟩ = .offen ∧ s ⟨2027, 1, 5⟩ none ⟨2027, 1, 5⟩ = .verspaetet ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ (some ⟨2027, 2, 1⟩) ⟨2027, 2, 1⟩ = .offen ∧ s ⟨2026, 12, 31⟩ none ⟨2027, 2, 2⟩ = .antrittBis ⟨2027, 2, 1⟩ ∧ leistungsstand false ⟨2026, 12, 1⟩ e none e = .nichtVorgesehen ∧
-    s ⟨2026, 11, 30⟩ none ⟨2026, 12, 2⟩ = .offen ∧ s ⟨2026, 12, 1⟩ none ⟨2026, 12, 2⟩ = .einvernehmenBis ⟨2027, 1, 1⟩ ∧ s e none ⟨2026, 12, 14⟩ = .offen ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 14⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ := by
+    s ⟨2026, 11, 30⟩ none ⟨2026, 12, 2⟩ = .offen ∧ s ⟨2026, 12, 1⟩ none ⟨2026, 12, 2⟩ = .einvernehmenBis ⟨2027, 1, 1⟩ ∧ s e none ⟨2026, 12, 14⟩ = .offen ∧ s e (some ⟨2027, 1, 15⟩) ⟨2027, 1, 14⟩ = .einvernehmenBis ⟨2027, 1, 15⟩ ∧ s e (some ⟨2027, 1, 14⟩) ⟨2027, 1, 14⟩ = .aufgeschoben := by
   decide +kernel
 
 /-- Das Angebot, gemeinnützige Leistungen zu erbringen (Tage wie bei `leistungsstand`). -/
