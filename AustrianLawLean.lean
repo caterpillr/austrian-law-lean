@@ -2780,7 +2780,14 @@ import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.RAO.Haftpflicht
 import AustrianLawLean.RAO.Honorar
 import AustrianLawLean.RAO.Verschwiegenheit
+import AustrianLawLean.RATG.Bemessungsgrundlage
+import AustrianLawLean.RATG.BewertungBemaengeln
+import AustrianLawLean.RATG.Einheitssatz
+import AustrianLawLean.RATG.Entlohnung
+import AustrianLawLean.RATG.Geltung
+import AustrianLawLean.RATG.MehrereAnsprueche
 import AustrianLawLean.RATG.Tarif
+import AustrianLawLean.RATG.Zuschlaege
 import AustrianLawLean.Raumordnung.Befristung
 import AustrianLawLean.Raumordnung.Mobilisierung
 import AustrianLawLean.Raumordnung.Plan
