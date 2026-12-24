@@ -25,8 +25,9 @@ Das Bundesstraßen-Mautgesetz ist öffentliches Recht. Ein Rechtssatz zum BStMG 
 öffentlichen Recht nach „jenen grundlegenden Regeln des Rechtsverständnisses“ vor, „die im ABGB für den Bereich der Privatrechtsordnung normiert sind“
 (seit 98/06/0240 vom 23. 2. 2001, ECLI:AT:VWGH:2001:1998060240.X01, 6 Entscheidungen), und nach „der grundlegenden Auslegungsregel des § 6 ABGB“
 (ECLI:AT:VWGH:2017:RA2014080056.L02, 2); für § 7 nennt der VfGH B54/72 (1 Entscheidung, 1972) die „auch für den Bereich des öffentlichen Rechtes
-geltende allgemeine Auslegungsregel“ des § 7 ABGB. Das Modell nimmt § 6 mit der Schwelle 6 als belegt (`geltung_paragraph6_schwelle`), § 7 mit der Schwelle 1
-(`geltung_belegt`). **Ausgewiesen:** Das sind Untergrenzen des Lesestands; für § 7 stehen nur VfGH-Sätze von 1950 bis 1972 und ein VwGH-Satz zur Analogie.
+geltende allgemeine Auslegungsregel“ des § 7 ABGB. Das Modell nimmt § 6 mit der Schwelle 6 als belegt (`geltung_paragraph6_schwelle`), § 7 mit der Schwelle 4
+(`geltung_belegt`). **Ausgewiesen:** Das sind Untergrenzen des Lesestands; für § 7 stehen die VfGH-Sätze von 1950 bis 1972, ein VwGH-Satz zur Analogie und
+vier weitere VwGH-Sätze (Analogie, Verjährung, Lückenfüllung), keiner zum BStMG.
 
 ## Die Argumente (`argumente`)
 
@@ -142,9 +143,9 @@ def argumente : List (Argument LesartAb) :=
   [argWortsinnBerechtigung, argWortsinnFahrttag, argZusammenhangBerechtigung, argZusammenhangPreisformel, argZweckRueckwirkung,
    argMaterialienVignettenjahr]
 
-/-- Die Rechtssätze, die die Geltung des § 7 ABGB im öffentlichen Recht belegen (`Auslegung.geltungParagraph7Oeffentlich`): Schwelle 1 ja, 2 nein; die
+/-- Die Rechtssätze, die die Geltung des § 7 ABGB im öffentlichen Recht belegen (`Auslegung.geltungParagraph7Oeffentlich`): Schwelle 4 ja, 5 nein; die
     Rechtssätze zu § 6 trägt `Auslegung.geltung_paragraph6_schwelle`. -/
-theorem geltung_belegt : belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by decide
+theorem geltung_belegt : belegt 4 geltungParagraph7Oeffentlich = true ∧ belegt 5 geltungParagraph7Oeffentlich = false := by decide
 
 /-- **Satz (Rangfolge entscheidet):** Mit Wortsinn-Vorrang gewinnt die wörtliche Lesart, mit Zweck-Vorrang die Beginn-Lesart, mit dem VwGH-Muster
     (Wortsinn und Zusammenhang gleichrangig) bleibt die Frage offen. -/
