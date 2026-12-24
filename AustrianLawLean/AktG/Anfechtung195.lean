@@ -82,7 +82,7 @@ Die Anfechtungsklage beseitigt einen Beschluss der Hauptversammlung, der gegen G
 * **Wer darf (`nichtteilnehmer_nur_drei_faelle196`):** Wer teilgenommen hat, braucht einen Widerspruch zur Niederschrift. Wer nicht teilgenommen hat, darf nur in bestimmten Fällen, etwa wenn er zu Unrecht nicht zugelassen wurde oder die Einberufung oder Ankündigung fehlerhaft war. Wird ein Sondervorteil gerügt, darf jeder Aktionär.
 * **Fünf Prozent (`ueberreservierung_quorum196`):** Rügt ein Aktionär zu hohe Abschreibungen oder Rücklagen, müssen die Kläger zusammen fünf Prozent des Grundkapitals halten.
 * **Informationsmängel (`information_nur_wesentlich195`):** Fehlende Auskünfte zählen nur, wenn ein objektiv urteilender Aktionär sie für wesentlich gehalten hätte.
-* **Urteil für alle (`urteil_wirkt_gegen_alle198`):** Soweit ein Urteil den Beschluss für nichtig erklärt, wirkt für und gegen alle Aktionäre und die Organmitglieder, auch wenn sie nicht am Prozess teilgenommen haben.
+* **Urteil für alle (`urteil_wirkt_gegen_alle198`):** Soweit ein Urteil den Beschluss für nichtig erklärt, wirkt es für und gegen alle Aktionäre und die Organmitglieder, auch wenn sie nicht am Prozess teilgenommen haben.
 * **Unbegründete Klage kann teuer werden:** Wer vorsätzlich oder grob fahrlässig unbegründet anficht, haftet für den Schaden der Gesellschaft, mehrere Kläger gemeinsam.
 
 * **Sondervorteil (`sondervorteil_schutzwuerdig195`):** Dient der erlangte Vorteil schutzwürdigen Interessen, lässt sich die Anfechtung nicht auf ihn stützen.
