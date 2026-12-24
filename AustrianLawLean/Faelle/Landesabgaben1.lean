@@ -26,8 +26,8 @@ Was verlangen Gemeinde und Land, und was ändert sich, wenn sie die Wohnung län
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 7. Dezember 2026 (die gelesenen Gesetze sind ab 1. Jänner 2027 gleich). Der Wortlaut steht in den importierten Modulen `LandesAbg.Wohnsitzabgaben` (Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §§ 3, 4, Verordnung LGBl. Nr. 85/2025)
-und `LandesAbg.Naturabgaben` (Tiroler Naturschutzgesetz 2005 § 19, Verordnung LGBl. Nr. 84/2025).
+RIS, geltende Fassung am 7. Dezember 2026 (die gelesenen Gesetze sind ab 1. Jänner 2027 gleich); die Tiroler Verordnung für 2027 (LGBl. Nr. 106/2026) gelesen am 24. Dezember 2026. Der Wortlaut steht in den importierten Modulen `LandesAbg.Wohnsitzabgaben` (Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §§ 3, 4, Verordnung LGBl. Nr. 85/2025)
+und `LandesAbg.Naturabgaben` (Tiroler Naturschutzgesetz 2005 § 19, Verordnungen LGBl. Nr. 84/2025 und 106/2026).
 
 ## Nicht modelliert
 
@@ -65,9 +65,9 @@ theorem fall_naturschutz :
     Naturabgaben.betrag .tirol .stichtag2026 .grundbetrag .lockergestein 20000 = .cent 550000 ∧
     Naturabgaben.betrag .tirol .stichtag2026 .geltend .lockergestein 12000 = .cent 348000 := by decide
 
-/-- **Frage:** Gilt der Satz 2026 auch für einen Anspruch, der 2027 entsteht? **Antwort:** Das Modell weiß es nicht: Die Verordnung für 2026 tritt am 31. 12. 2026 außer Kraft, eine für 2027 ist nicht kundgemacht. -/
+/-- **Frage:** Gilt der Satz 2026 auch für einen Anspruch, der 2027 entsteht? **Antwort:** Nein. Die Verordnung für 2026 tritt mit Ablauf des 31. 12. 2026 außer Kraft; für 2027 setzt die Verordnung LGBl. Nr. 106/2026 30 Cent fest, das sind 6.000 Euro. -/
 theorem fall_2027 :
-    Naturabgaben.betrag .tirol .ab2027 .geltend .lockergestein 20000 = .geltenderWertNichtGelesen := by decide
+    Naturabgaben.betrag .tirol .ab2027 .geltend .lockergestein 20000 = .cent 600000 := by decide
 
 /-- **Frage:** Was zahlt die Person insgesamt? **Antwort:** 800 Euro im Jahr an die Gemeinde und einmalig 5.800 Euro an das Land, zusammen 6.600 Euro im Jahr der Fälligkeit der Naturschutzabgabe. -/
 theorem fall_summe :

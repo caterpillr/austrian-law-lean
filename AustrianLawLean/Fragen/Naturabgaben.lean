@@ -1,3 +1,4 @@
+import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 
 /-!
@@ -12,6 +13,8 @@ namespace AustrianLawLean.Fragen.Naturabgaben
 
 open LandesAbg.Naturabgaben
 open LandesAbg.NaturabgabenAllaussagen
+open AustrianLawLean.LandesAbg
+open AustrianLawLean.Grundlagen
 
 /-! ## Schottergrube in Niederösterreich: mehrere Vorschreibungen -/
 
@@ -58,5 +61,32 @@ theorem frage_bagatelle :
     faelltAn .oberoesterreich 11999 = false ∧ faelltAn .oberoesterreich 12000 = true ∧
     faelltAn .salzburg 3600 = false ∧ faelltAn .salzburg 3601 = true := by
   decide
+
+/-! ## Indexanpassung in Tirol und Vorarlberg -/
+
+/-- **Frage:** Steigt die Tiroler Naturschutzabgabe je Kubikmeter Abbau mit jeder Teuerung?
+    **Antwort:** Nein. Bei 30 Cent (2027) bewirkt ein Indexanstieg von 1,6 v.H. nach der Rundung auf volle Cent keine Änderung, 1,7 v.H.
+    ergeben 31 Cent (§ 19 Abs 5a TNSchG 2005; im Modell, Faktor in Promille). -/
+theorem frage_tirol_jede_teuerung :
+    NaturabgabenIndex.valorisiert 3000 1016 1000 = some 3000 ∧ NaturabgabenIndex.valorisiert 3000 1017 1000 = some 3100 :=
+  ⟨NaturabgabenIndex.abbau_grenzen.1, NaturabgabenIndex.abbau_grenzen.2.1⟩
+
+/-- **Frage:** Kann ein Tiroler Betrag trotz der Grenze von 5 v.H. um mehr als 5 v.H. steigen?
+    **Antwort:** Ja, durch die Rundung, wenn zuerst die Grenze angewendet und dann gerundet wird (**Lesart**): Aus 27,50 Cent würden 29 Cent. -/
+theorem frage_tirol_ueber_fuenf :
+    NaturabgabenIndex.valorisiert 2750 110 100 = some 2900 ∧ 105 * 2750 < 100 * 2900 :=
+  NaturabgabenIndex.ueber_fuenf_prozent
+
+/-- **Frage:** Gilt für den Abbau in Tirol im Jahr 2027 noch der Satz von 2026?
+    **Antwort:** Nein, die Verordnung LGBl. Nr. 106/2026 setzt für 2027 30 Cent je Kubikmeter fest (2026: 29 Cent). -/
+theorem frage_tirol_2027 :
+    NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
+    NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide
+
+/-- **Frage:** Zahlt man in Vorarlberg für Steine auch nach der Indexanpassung die Hälfte des Satzes für Sand und Kies?
+    **Antwort:** Ja, nach § 13 Abs 4 ist der neue Satz für Steine die Hälfte des abgerundeten Satzes für Sand, Kies und Schutt. -/
+theorem frage_vbg_haelfte (t : Datum) (basis aktuell : Nat) (s : NaturabgabenIndex.Saetze)
+    (h : NaturabgabenIndex.vbgSaetze t basis aktuell = some s) : 2 * s.steine = s.sand :=
+  NaturabgabenIndex.vbg_haelfte t basis aktuell s h
 
 end AustrianLawLean.Fragen.Naturabgaben
