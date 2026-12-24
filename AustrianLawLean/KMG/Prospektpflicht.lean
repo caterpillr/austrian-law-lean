@@ -62,7 +62,7 @@ gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der
   Mindestbetrag je Anleger (lit. d) von 100 000 Euro hat; sonst das, was der Aufrufer über die übrigen Tatbestände des Art 1 Abs 4 sagt (`weitere`, Voreinstellung `offen`; `KMG.ProspektVO` rechnet sie aus den Tatsachen). `nein` gibt es also nur,
   wenn die übrigen Tatbestände ausdrücklich verneint sind (`tatfrage_nein_gdw`). Die Rechtsfrage, ob eine solche Befreiung die Pflicht des § 12 Abs 3 beseitigt, ist `beseitigtPflicht` (Voreinstellung `offen`). Ergebnis nach Kleene-„und“ beider: `ja` gibt `befreitNachVO` (Lesart, keine Pflicht), `nein` gibt
   `prospektAnlageD`, `offen` gibt `anlageDVorbehaltlichVO`, nie „ist zu erstellen“ (`mitVO_offen_nie_pflicht`, solange eine Befreiung in Betracht kommt). **Ein feststehender Mangel schlägt Offen:** Steht keine Befreiung fest
-  oder verneint der Aufrufer die Rechtsfrage, ist das Ergebnis `prospektAnlageD`, auch wenn der andere Teil offen ist (`vo_nein_schlaegt_offen`, `mitVO_kein_tatbestand_schlaegt_offen`). Verfeinern von `offen` zu `ja` oder `nein` ändert ein
+  (Tatfrage `nein`, dazu müssen auch die übrigen Tatbestände verneint sein) oder verneint der Aufrufer die Rechtsfrage, ist das Ergebnis `prospektAnlageD`, auch wenn der andere Teil offen ist (`vo_nein_schlaegt_offen`, `mitVO_kein_tatbestand_schlaegt_offen`). Verfeinern von `offen` zu `ja` oder `nein` ändert ein
   bestimmtes Ergebnis nie (`vo_bestimmt_bleibt`, `mitVO_bestimmt_bleibt`). Alle anderen Ausgänge bleiben gleich (`mitVO_sonst_wie_bisher`); `prospektpflicht` und `prospektpflichtWertpapier` sind unverändert.
   **Verhaltensänderung (Issues #794 und #795):** Ein Angebot nur mit Mindestbetrag oder Mindeststückelung hat jetzt die Tatfrage `ja` (bisher `offen`); mit bejahter Rechtsfrage ist das Ergebnis dort `befreitNachVO` (bisher `anlageDVorbehaltlichVO`). Ohne Tatbestand der lit. a bis d ist die Tatfrage jetzt `offen` (bisher `nein`), und bei
   offener oder bejahter Rechtsfrage ist das Ergebnis `anlageDVorbehaltlichVO` (bisher `prospektAnlageD`); `prospektAnlageD` wie bisher braucht `weitere := .nein` (oder `beseitigtPflicht := .nein`).
@@ -231,7 +231,7 @@ def prospektpflichtWertpapierVO (a : Angebot) (tatfrage rechtsfrage : Grundlagen
     Anleger oder an weniger als 150 Personen je Mitgliedstaat) die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 beseitigt (Issue #144). Die **Tatfrage**, ob eine Befreiung vorliegt, leitet `befreiungNachVOTatfrage` aus `Angebot` ab;
     die **Rechtsfrage**, ob sie die Pflicht beseitigt, ist die Wertung `beseitigtPflicht` (Voreinstellung `offen`): `ja` heißt, sie beseitigt die Pflicht (Lesart des Aufrufers, Ergebnis `befreitNachVO`), `nein` heißt, die Pflicht des Abs 3 besteht
     nach dem Wortlaut (`prospektAnlageD`), `offen` heißt, das Modell entscheidet nicht (`anlageDVorbehaltlichVO`, solange eine Befreiung in Betracht kommt). `weitere` ist die Antwort für die Tatbestände des Art 1 Abs 4 außerhalb der lit. a bis d
-    (Voreinstellung `offen`). Steht keine Befreiung fest (Tatfrage `nein`), ist das Ergebnis `prospektAnlageD`, gleichgültig, was `beseitigtPflicht` sagt. -/
+    (Voreinstellung `offen`). Steht fest, dass keine Befreiung vorliegt (Tatfrage `nein`), ist das Ergebnis `prospektAnlageD`, gleichgültig, was `beseitigtPflicht` sagt. -/
 def prospektpflichtWertpapierMitVO (a : Angebot) (beseitigtPflicht : Grundlagen.Wertung.Wertung := .offen)
     (weitere : Grundlagen.Wertung.Wertung := .offen) : Prospektpflicht :=
   prospektpflichtWertpapierVO a (befreiungNachVOTatfrage a weitere) beseitigtPflicht
@@ -355,14 +355,13 @@ theorem vo_nein_schlaegt_offen (a : Angebot) (t w : Grundlagen.Wertung.Wertung) 
   · cases w <;> cases hp : prospektpflichtWertpapier a <;> simp [Grundlagen.Wertung.Wertung.und]
   · cases t <;> cases hp : prospektpflichtWertpapier a <;> simp [Grundlagen.Wertung.Wertung.und]
 
-/-- **Kein Befreiungstatbestand im Angebot, kein Vorbehalt (Issue #780):** Steht nach den Feldern von `Angebot` keine Befreiung nach der Verordnung fest (Tatfrage `nein`), ist das Ergebnis bei jeder Rechtsfrage das des Wortlauts
+/-- **Kein Befreiungstatbestand, kein Vorbehalt (Issue #780):** Scheiden lit. a bis d nach den Feldern von `Angebot` aus und sind die übrigen Tatbestände verneint (Tatfrage `nein`), ist das Ergebnis bei jeder Rechtsfrage das des Wortlauts
     (`prospektpflichtWertpapier`), nie `anlageDVorbehaltlichVO`. -/
 theorem mitVO_kein_tatbestand_schlaegt_offen (a : Angebot) (w x : Grundlagen.Wertung.Wertung) (h : befreiungNachVOTatfrage a x = .nein) :
     prospektpflichtWertpapierMitVO a w x = prospektpflichtWertpapier a :=
   vo_nein_schlaegt_offen a _ _ (Or.inl h)
 
-/-- **Offen ist nie „Pflicht“:** Kommt eine Befreiung nach der Verordnung in Betracht (Tatfrage nicht `nein`) und ist die Rechtsfrage offen, ist das Ergebnis weder `prospektAnlageD` („ist zu erstellen“) noch `befreitNachVO`; es ist
-    `anlageDVorbehaltlichVO`, wenn das KMG nach dem Wortlaut einen vereinfachten Prospekt verlangt. -/
+/-- **Offen ist nie „Pflicht“:** Kommt eine Befreiung nach der Verordnung in Betracht (Tatfrage nicht `nein`) und ist die Rechtsfrage offen, ist das Ergebnis weder `prospektAnlageD` („ist zu erstellen“) noch `befreitNachVO`. -/
 theorem mitVO_offen_nie_pflicht (a : Angebot) (x : Grundlagen.Wertung.Wertung) (h : befreiungNachVOTatfrage a x ≠ .nein) :
     prospektpflichtWertpapierMitVO a .offen x ≠ .prospektAnlageD ∧ prospektpflichtWertpapierMitVO a .offen x ≠ .befreitNachVO := by
   obtain ⟨h1, h2⟩ := wertpapier_nie_vorbehalt a

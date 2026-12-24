@@ -53,12 +53,14 @@ natürliche oder juristische Personen pro EWR-Staat richten, bei denen es sich n
 
 ## Befunde
 
-* **Ein einziger verneinter Buchstabe reicht nicht (`weitere_nein_gdw`):** Die übrigen Tatbestände sind erst verneint, wenn jeder der neun Werte `nein` ist; ein bejahter genügt für `ja` (`weitere_ja_gdw`).
-* **Die Zahlengrenzen sind „weniger als“ und „mindestens“:** Genau 30 % (lit. da) und genau 150 000 000 Euro (lit. j) befreien nicht (`litDa_genau_30_nein`, `litJ_genau_150_mio_nein`); unter 18 Monaten Zulassung gilt lit. db nicht (`litDb_grenze`), ab 18 Monaten bei sonst erfüllten Voraussetzungen schon (`litDb_ab_18`).
-* **lit. f und g gelten nie für Nichtdividendenwerte (`litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`, Abs 6a und 6b).**
+* **Ein einziger verneinter Buchstabe reicht nicht (`weitere_nein_gdw`):** Die übrigen Tatbestände sind erst verneint, wenn jeder der neun Tatbestände und auch die Kombination nach Abs 6 `nein` ist; ein bejahter Wert genügt für `ja` (`weitere_ja_gdw`).
+* **Weniger neue Wertpapiere schaden nie (`litDa_weniger_bleibt`):** Ist lit. da bei einer Zahl erfüllt, ist sie es auch bei jeder kleineren.
+* **Grenzen (ausgewiesen, entfalten die Definition):** 30 % (lit. da) und 150 000 000 Euro (lit. j) sind „weniger als“, die 18 Monate (lit. db) „mindestens“; lit. f und g erfassen nur Dividendenwerte (Abs 6a und 6b).
 
 ## Lesarten
 
+* **Ganzes Angebot und Kombination (Abs 6):** Jeder Buchstabe ist erst `ja`, wenn er allein das ganze Angebot deckt; der Aufrufer gibt die Tatsachen für das ganze Angebot an. Decken mehrere Ausnahmen es nur zusammen (etwa lit. i für die Beschäftigten, lit. b für
+  die übrigen), sagt er das im Wert `kombination`; das Modell rechnet die Aufteilung der Angesprochenen nicht selbst.
 * **Mängel der Form des Dokuments (lit. da und db):** Die Verordnung verlangt höchstens elf Seiten, leichte Lesbarkeit und bestimmte Sprachen, nennt aber keine Folge eines Verstoßes. Ist alles andere erfüllt und eines davon verletzt, ist das Ergebnis `offen`, weder `ja` noch `nein`.
 * **lit. da, Zählung:** Die 30 % rechnet das Modell mit der Anzahl der Wertpapiere „über einen Zeitraum von 12 Monaten“ (der Aufrufer zählt sie, dieses Angebot eingeschlossen) gegen die Anzahl der bereits zugelassenen.
 * **lit. g, Buchstaben a und b:** Das Modell verlangt nicht, dass a zur Verschmelzung und b zur Spaltung passt; der Aufrufer beantwortet die beiden Fragen.
@@ -72,7 +74,7 @@ natürliche oder juristische Personen pro EWR-Staat richten, bei denen es sich n
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6a und 6b der Verordnung (EU) 2017/1129 | `weitere_nein_gdw`, `litDa_genau_30_nein`, `litDb_grenze`, `litDb_ab_18`, `litJ_genau_150_mio_nein`, `litF_nur_dividendenwerte`, `litG_nur_dividendenwerte`
+-- Modultabelle: Art 1 Abs 4 lit. da bis k, Abs 6, 6a und 6b der Verordnung (EU) 2017/1129 | `weitere_nein_gdw`, `weitere_ja_gdw`, `litDa_weniger_bleibt`
 
 namespace AustrianLawLean.KMG.ProspektVO
 
@@ -207,7 +209,7 @@ def litJ (a : AngabenJ) : Wertung :=
 def litK (zugelassenerDienstleister ueberSchwellenwert : Bool) : Wertung :=
   Wertung.ofBool (zugelassenerDienstleister && !ueberSchwellenwert)
 
-/-- Die neun Tatbestände des Art 1 Abs 4 außerhalb der lit. a bis d, je als Wertung (Voreinstellung `offen`: nicht geprüft). Die Werte liefern `litDa` bis `litK`. -/
+/-- Die neun Tatbestände des Art 1 Abs 4 außerhalb der lit. a bis d, je als Wertung dazu, ob der Tatbestand das **ganze** Angebot deckt (die Werte liefern `litDa` bis `litK`), und die Kombination nach Abs 6 (Voreinstellung `offen`: nicht geprüft). -/
 structure Weitere where
   da : Wertung := .offen
   db : Wertung := .offen
@@ -218,22 +220,24 @@ structure Weitere where
   i : Wertung := .offen
   j : Wertung := .offen
   k : Wertung := .offen
+  /-- Abs 6: Mehrere Ausnahmen (auch lit. a bis d) decken zusammen das ganze Angebot, ohne dass eine allein es deckt. -/
+  kombination : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Die Werte der neun Tatbestände als Liste. -/
-def Weitere.werte (w : Weitere) : List Wertung := [w.da, w.db, w.e, w.f, w.g, w.h, w.i, w.j, w.k]
+/-- Die zehn Werte als Liste. -/
+def Weitere.werte (w : Weitere) : List Wertung := [w.da, w.db, w.e, w.f, w.g, w.h, w.i, w.j, w.k, w.kombination]
 
 /-- Tag, ab dem der hier gelesene Wortlaut des Abs 4 gilt (Inkrafttreten der Verordnung (EU) 2024/2809). -/
 def fassungAb : Datum := ⟨2024, 12, 4⟩
 
-/-- Die Tatfrage für die übrigen Tatbestände am Tag des Angebots: Kleene-„oder“ der neun Werte (Abs 6: die Ausnahmen können kombiniert werden, eine genügt); vor der gelesenen Fassung `offen`. -/
+/-- Die Tatfrage für die übrigen Tatbestände am Tag des Angebots: Kleene-„oder“ der zehn Werte (ein Tatbestand für das ganze Angebot genügt, oder die Kombination nach Abs 6); vor der gelesenen Fassung `offen`. -/
 def Weitere.tatfrage (w : Weitere) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassungAb then .offen
   else w.werte.foldl Wertung.oder .nein
 
-/-- Alle neun verneint. -/
+/-- Alle zehn verneint. -/
 def Weitere.keine : Weitere :=
-  { da := .nein, db := .nein, e := .nein, f := .nein, g := .nein, h := .nein, i := .nein, j := .nein, k := .nein }
+  { da := .nein, db := .nein, e := .nein, f := .nein, g := .nein, h := .nein, i := .nein, j := .nein, k := .nein, kombination := .nein }
 
 /-! ## Sätze -/
 
@@ -241,10 +245,10 @@ def Weitere.keine : Weitere :=
 theorem weitere_vor_fassung_offen (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = true) : w.tatfrage t = .offen := by
   simp [Weitere.tatfrage, h]
 
-/-- **Verneint ist erst, wer jeden Tatbestand verneint:** ab dem 4. 12. 2024 ist die Tatfrage genau dann `nein`, wenn alle neun Werte `nein` sind. -/
+/-- **Verneint ist erst, wer jeden Tatbestand verneint:** ab dem 4. 12. 2024 ist die Tatfrage genau dann `nein`, wenn alle zehn Werte `nein` sind. -/
 theorem weitere_nein_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = false) :
     w.tatfrage t = .nein ↔ w = Weitere.keine := by
-  obtain ⟨da, db, e, f, g, h', i, j, k⟩ := w
+  obtain ⟨da, db, e, f, g, h', i, j, k, m⟩ := w
   unfold Weitere.tatfrage Weitere.werte Weitere.keine
   simp only [h, List.foldl, Bool.false_eq_true, ite_false, Weitere.mk.injEq]
   have hz : ∀ x y : Wertung, Wertung.oder x y = .nein ↔ x = .nein ∧ y = .nein := by
@@ -264,7 +268,7 @@ theorem weitere_ja_gdw (w : Weitere) (t : Datum) (h : Datum.lt t fassungAb = fal
       cases x <;> cases y <;> simp [Wertung.oder]
   simp [Weitere.tatfrage, h, hz]
 
-/-- lit. da: Genau 30 % sind nicht „weniger als 30 %“, gleichgültig, was sonst gilt. -/
+/-- lit. da: Genau 30 % sind nicht „weniger als 30 %“, gleichgültig, was sonst gilt. Ausgewiesen: entfaltet die Definition. -/
 theorem litDa_genau_30_nein (a : AngabenDa) (h : 10 * a.anzahl12Monate = 3 * a.bereitsZugelassen) : litDa a = .nein := by
   have : ¬ (10 * a.anzahl12Monate < 3 * a.bereitsZugelassen) := by omega
   simp [litDa, this]
@@ -281,26 +285,26 @@ theorem litDa_weniger_bleibt (a : AngabenDa) (n : Nat) (hn : n ≤ a.anzahl12Mon
     simp_all
   · simp at h
 
-/-- lit. db: Unter 18 Monaten Zulassung gilt sie nicht. -/
+/-- lit. db: Unter 18 Monaten Zulassung gilt sie nicht. Ausgewiesen: entfaltet die Definition. -/
 theorem litDb_grenze (a : AngabenDb) (h : a.monateZugelassen < 18) : litDb a = .nein := by
   have : ¬ (18 ≤ a.monateZugelassen) := by omega
   simp [litDb, this]
 
-/-- lit. db: Ab 18 Monaten Zulassung befreit sie, wenn alle übrigen Voraussetzungen erfüllt sind. -/
+/-- lit. db: Ab 18 Monaten Zulassung befreit sie, wenn alle übrigen Voraussetzungen erfüllt sind. Ausgewiesen: entfaltet die Definition. -/
 theorem litDb_ab_18 (a : AngabenDb) (h : 18 ≤ a.monateZugelassen) (h1 : a.fungibel = true) (h2 : a.uebernahmeVerschmelzungSpaltung = false)
     (h3 : a.restrukturierungOderInsolvenz = false) (h4 : a.dokumentHinterlegtUndVeroeffentlicht = true) (h5 : a.seiten ≤ 11) (h6 : a.formUndSprache = true) :
     litDb a = .ja := by
   simp [litDb, h, h1, h2, h3, h4, h5, h6]
 
-/-- lit. f: Nie für Nichtdividendenwerte (Abs 6a). -/
+/-- lit. f: Nie für Nichtdividendenwerte (Abs 6a). Ausgewiesen: entfaltet die Definition. -/
 theorem litF_nur_dividendenwerte (a : AngabenF) (h : a.dividendenwert = false) : litF a = .nein := by
   simp [litF, h, Wertung.ofBool, Wertung.und]
 
-/-- lit. g: Nie für Nichtdividendenwerte (Abs 6b). -/
+/-- lit. g: Nie für Nichtdividendenwerte (Abs 6b). Ausgewiesen: entfaltet die Definition. -/
 theorem litG_nur_dividendenwerte (a : AngabenG) (h : a.dividendenwert = false) : litG a = .nein := by
   simp [litG, h, Wertung.ofBool, Wertung.und]
 
-/-- lit. j: Genau 150 000 000 Euro (und mehr) befreien nicht. -/
+/-- lit. j: Genau 150 000 000 Euro (und mehr) befreien nicht. Ausgewiesen: entfaltet die Definition. -/
 theorem litJ_genau_150_mio_nein (a : AngabenJ) (h : 15000000000 ≤ a.gesamt12MonateCent) : litJ a = .nein := by
   have : ¬ (a.gesamt12MonateCent < 15000000000) := by omega
   simp [litJ, this, Wertung.ofBool]
@@ -369,6 +373,9 @@ example : Weitere.keine.tatfrage ⟨2024, 12, 3⟩ = .offen := weitere_vor_fassu
 example : Weitere.keine.tatfrage ⟨2026, 12, 24⟩ = .nein := (weitere_nein_gdw _ _ (by decide)).2 rfl
 
 example : ({ i := .ja } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja := (weitere_ja_gdw _ _ (by decide)).2 (by decide)
+
+/-- Kombination nach Abs 6: Alle Buchstaben einzeln verneint, die Kombination bejaht, ergibt `ja`. -/
+example : ({ Weitere.keine with kombination := .ja } : Weitere).tatfrage ⟨2026, 12, 24⟩ = .ja := by decide
 
 /-- Anschluss an das KMG: Acht Millionen Euro, 300 Personen, alle übrigen Tatbestände verneint ergibt die Pflicht nach dem Wortlaut; mit einem Mitarbeiterangebot (lit. i) und offener Rechtsfrage den Vorbehalt. -/
 example :
