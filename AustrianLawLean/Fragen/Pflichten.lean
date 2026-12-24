@@ -39,7 +39,7 @@ theorem frage_fristablauf_ohne_hinderungsangabe :
 /-- **Frage:** Die Frist lief bis zum 31. März 2027. Ich zahle erst am 15. April 2027. Wird die Pflicht dadurch nachträglich rechtzeitig erfüllt?
     **Antwort:** Nein. Eine verspätete Handlung macht die Pflicht nicht rückwirkend rechtzeitig: Ist sie am 1. April verletzt (kein Hinderungsgrund), bleibt sie es auch
     am 30. April, nachdem die verspätete Zahlung eingegangen ist (`Pflicht.verletzt_bleibt`). Was die verspätete Zahlung rechtlich bewirkt, entscheidet das Modul der
-    jeweiligen Rechtsgrundlage (§ 918 ABGB: sie wirkt nur, wenn sie in einer gesetzten Nachfrist erfolgt). -/
+    jeweiligen Rechtsgrundlage (bei § 918 ABGB kommt es etwa darauf an, ob eine Nachfrist gesetzt war und ob sie angemessen war). -/
 theorem frage_verspaetet_bleibt_verletzt :
     ({ beispiel with hinderung := .nein } : Pflicht String String).zustand [] ⟨2027, 4, 1⟩ = .nein ∧
     ({ beispiel with hinderung := .nein } : Pflicht String String).zustand [⟨⟨2027, 4, 15⟩, .handlung "Zahlung"⟩] ⟨2027, 4, 30⟩ = .nein := by
@@ -78,12 +78,8 @@ theorem frage_haustuer_ohne_urkunde :
 /-! ## § 918 ABGB: Verweigerung der Erfüllung -/
 
 open ABGB.Verzug in
-/-- **Frage:** Der Handwerker soll bis zum 31. März 2027 liefern. Schon am 10. März erklärt er ernsthaft und endgültig, er werde nicht liefern. Muss ich
-    den Termin abwarten und eine Nachfrist setzen, bevor die Voraussetzungen des Rücktritts nach § 918 ABGB erfüllt sind?
-    **Antwort:** Nein. Nach der Rechtsprechung des OGH (RS0018416, RS0024465) kann bei ernsthafter Verweigerung auch schon vor Fälligkeit ohne Nachfrist
-    zurückgetreten werden; der Wortlaut des § 918 Abs 1 ABGB nennt diese Ausnahme nicht. Angenommen sind ein entgeltlicher Vertrag, dass ich selbst
-    vertragstreu bin, dass noch nichts geliefert ist, und dass die Weigerung wirklich ernsthaft und endgültig ist (eine Wertung des Einzelfalls; steht sie nicht fest, ist das Ergebnis offen).
-    Der Rücktritt selbst muss noch erklärt werden; das rechnet das Modell nicht. -/
+/-- **Frage:** Ein Handwerker soll bis zum 31. März 2027 liefern. Schon am 10. März sagt er klar, dass er nicht liefern wird. Muss ich trotzdem den Termin abwarten und eine Nachfrist setzen?
+    **Antwort:** Nein, wenn er ernsthaft und endgültig ablehnt, nichts geliefert ist und Sie sich selbst an den Vertrag halten (RS0018416, RS0024465). Ob seine Ablehnung wirklich endgültig war, kann später strittig sein. Sicherer ist: Setzen Sie ihm nach dem 31. März schriftlich eine angemessene Nachfrist und schreiben Sie dazu, dass Sie bei Fristablauf zurücktreten. Heben Sie einen Beleg auf, dass er das Schreiben bekommen hat. Sind Sie Verbraucher, hat § 7c KSchG zusätzlich eigene Regeln. -/
 theorem frage_verweigerung_vor_faelligkeit :
     ({ ABGB.Verzug.beispiel with erfuellungVerweigert := .ja } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .ja ∧
     ({ ABGB.Verzug.beispiel with erfuellungVerweigert := .offen } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .offen := by
