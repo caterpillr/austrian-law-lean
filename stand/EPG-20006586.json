@@ -162,7 +162,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EPG/Aufloesung.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40112715"
+      ],
+      "notiz": "Willensmängel; Fassung bis 30. 6. 2018 (NOR40112715) zum Vergleich der Zählung"
     },
     {
       "kurz": "EPG",
@@ -401,6 +405,270 @@
         "AustrianLawLean/PKG/Abfindung.lean"
       ],
       "notiz": "nur Abs 1 Z 27 zitiert (Issue #165), für § 438 EO auch Z 1 und Z 8; NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut; für das PKG nur die Aufzählung in Abs 1 durchsucht (PKG nicht genannt; Issue #326)"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40199480",
+      "hash": "sha256:ffaae24465466f5e5d1e4267ee154c596d22196f9f55335ad8317cfbba6f3d20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Geltung.lean"
+      ],
+      "historisch": [
+        "NOR40112702"
+      ],
+      "notiz": "Geltungsbereich; bis 31. 12. 2018 nur gleichgeschlechtliche Paare (NOR40112702)"
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40112704",
+      "hash": "sha256:9a93186dbe4cf5a1ebb50ff56ae69c438da5f05b0d4b2cc8d4c684ee8d36b214",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40112745",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40112747",
+      "hash": "sha256:42352a83f65b37f19db8bb116724ca631410b03ab0f29b1612c5bfd5cfec9fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40112748",
+      "hash": "sha256:869f620a88d8b0d7cdbde66ff74488a0b33af135606959a28c0be7f6cbfa47ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40112711",
+      "hash": "sha256:ff774dcfda0a088493942fcb81b46eca46d0502f5d50b88eb6f5c053e73631a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Vertretungsmacht.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40112719",
+      "hash": "sha256:fdc7263b0d5de53c1904cb992dbfc4e25b8338ce7619f1464a7d365e3709a891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/SchuldausspruchAndereGruende.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40112727",
+      "hash": "sha256:9fd2c4694671bb28c6783aabdea8aca30c82e68d385e97933004bf8646e2d363",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilungsgrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40112728",
+      "hash": "sha256:6018e352cb31a74726e690aebfa806144240d91c03f869eb5b831a1a9badafc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilungsgrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40112729",
+      "hash": "sha256:ab898b5728a628ce408667c3c706d113e0c5aed8dbb998618478eda17075bf3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilungsgrundsaetze.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40112730",
+      "hash": "sha256:9b17350ff95a386c424cba630eee4a84cedca71008e83f5a1395015817310a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40112731",
+      "hash": "sha256:5b3dca064053f44e5b55583c997d40bc25d0035f7e1371ceeac8fa2a7f3155e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40112732",
+      "hash": "sha256:ba039b72e5eed71038e116d684cef5567ac21d5554af4f2f7bd0fd0581f42417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40112733",
+      "hash": "sha256:92c7f255ec1e5ee3558a35e92c05474d3aa4a4e994aae1f9db21d204a89a94cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40112734",
+      "hash": "sha256:3466ea4ade51fe46dbf47f7df368c7e799378a086f73f2b80a1e60cf261a9737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40112736",
+      "hash": "sha256:a2129db471972dc4d5db58531a7653aa515dfa1e9319f5f1603971ad62647806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40112737",
+      "hash": "sha256:ae91e8db817f9790bcf6128971ef5f4bb2944113f237fe699ca0e391a6b4f1a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/GerichtlicheAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40112740",
+      "hash": "sha256:bf7df280c44077ea9d06ee617103266fd8fcd9ef52490801a776065bf17494af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilungsanspruch.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40112741",
+      "hash": "sha256:428063261e346b671003de996d7c9cb3e76e45abb22be223179371a07d562632",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Vereinbarungen.lean"
+      ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40112742",
+      "hash": "sha256:f4e89b72147698b4f0cc74ae58a9c6818833741efab3f0e7583d14eba61f49d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EPG/Kredithaftung.lean"
+      ]
     }
   ],
   "judikatur": [

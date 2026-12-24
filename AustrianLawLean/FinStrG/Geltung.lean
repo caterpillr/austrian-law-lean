@@ -16,7 +16,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 4 FinStrG `NO
   anzuwenden.“ In Kraft getreten ist es am 1. Jänner 2011.
 * **§ 265 Abs 1w:** „§ 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 65/2014 ist auf Selbstanzeigen, die nach dem 30. September 2014 erstattet werden, anzuwenden.“
 
-Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 170, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
+Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 194e, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
 
 ## Rechtsprechung
 
@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 171 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 195 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -54,9 +54,9 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGuenstigkeit)
 
-/-! ## Fassungstage der §§ 1 bis 170 -/
+/-! ## Fassungstage der §§ 1 bis 194e -/
 
-/-- Novellen, die §§ 1 bis 170 geändert haben und deren Tag die Module brauchen. -/
+/-- Novellen, die §§ 1 bis 194e geändert haben und deren Tag die Module brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -152,7 +152,7 @@ inductive Novelle where
   | bfgVerhandlung2014
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 170. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 194e. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩

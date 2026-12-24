@@ -96,8 +96,8 @@ Verwandtschaftsverbot. Rechtsprechung dazu gibt es im RIS nicht (Justiz, VwGH, V
   31. Juli 2025 das Verbot der Doppelbindung; wie der Absatz zu lesen ist, ist eine offene Auslegungsfrage
   (Normgeschichte und Materialien unter „Spannungen“, Issue #167).
 * Was „Lebensgemeinschaft auf Dauer“ ist (§ 2 Satz 2), die Zuständigkeit der Behörde nach dem
-  Personenstandsgesetz, die Beurkundung im Einzelnen, das Verfahren; das Versprechen, eine Partnerschaft zu
-  begründen, ist nicht einklagbar (§ 3, nicht modelliert).
+  Personenstandsgesetz, die Beurkundung im Einzelnen, das Verfahren. Das Versprechen, eine Partnerschaft zu
+  begründen (§ 3), steht in `EPG.Geltung`.
 * Die Folgen eines Mangels (Nichtigkeit): siehe `EPG.Nichtigkeit`.
 
 Keine Rechtsauskunft. Siehe README.

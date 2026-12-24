@@ -198,9 +198,201 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean"
+        "AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.lean",
+        "AustrianLawLean/HeimAufG/Geltung.lean"
       ],
       "notiz": "Abs 2: Inkrafttreten der Fassung BGBl. I Nr. 18/2010 (Spannung 24 gegen 48 Stunden)"
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40050334",
+      "hash": "sha256:42352a83f65b37f19db8bb116724ca631410b03ab0f29b1612c5bfd5cfec9fb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40050335",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40050337",
+      "hash": "sha256:2a83d39862b59451dd2abc66c8a3978e323f52c1678be1fa47ebf4122703bf6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40050339",
+      "hash": "sha256:a02c09a5fb56bb7d4612b4315b898d95935036f09318500b43d63c7c4bbdb8be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40192837",
+      "hash": "sha256:1d4c7fca32ecc6d6a4764e4c114568dc52910e823204cc28903c946a9a4ec0a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Vertretung.lean"
+      ],
+      "historisch": [
+        "NOR40050322",
+        "NOR40116530"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40192838",
+      "hash": "sha256:40867c01a8d70079df70cfa03bab35181fbfbea471dacb7b72f5f8c066647ca2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Vertretung.lean"
+      ],
+      "historisch": [
+        "NOR40050323",
+        "NOR40116531"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40050324",
+      "hash": "sha256:264abc0e60814b7bdd10be43f498e7266c0015d6bdbc12bfc698bcb4ed8f40b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Vertretung.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40116540",
+      "hash": "sha256:f46cf0d85d71d02ef6d76d035eaaf917b9e9f73e632dead9542a29c3e85d05d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40254166",
+      "hash": "sha256:e245423beb0e6d30a8943d0089e1b76a105b1261587db8f9868b568255c1d397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Verhandlung.lean"
+      ],
+      "historisch": [
+        "NOR40050328",
+        "NOR40116534"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40254167",
+      "hash": "sha256:b266c5088c01162c5680e266deb0dbabfb472de3473e347bbea8c3a82c6386e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Rechtsmittel.lean"
+      ],
+      "historisch": [
+        "NOR40050331",
+        "NOR40116537"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40050332",
+      "hash": "sha256:8af81f3306b6ba754ba63712f5f97abc30dd92fad7b991f133b8df892018b72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Aufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40254168",
+      "hash": "sha256:9485418b91ecd0951a69eee2ae2088e61562aa35efdf1ead6a3547528ab2696d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Nachpruefung.lean"
+      ],
+      "historisch": [
+        "NOR40116541"
+      ]
+    },
+    {
+      "kurz": "HeimAufG",
+      "gesetzesnummer": "20003231",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40192841",
+      "hash": "sha256:030bd2b502171f347f71958b0cf6803db61dce0b112dcce932e7686fdc9f3ed3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Haftung.lean"
+      ],
+      "historisch": [
+        "NOR40050338"
+      ]
     }
   ],
   "judikatur": [
@@ -234,6 +426,86 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/HeimAufG/Gericht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Vertretung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Vertretung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Vertretung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Verhandlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §17a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Aufhebung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §19a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Nachpruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Haftung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimAufG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimAufG/Geltung.lean"
       ]
     }
   ]

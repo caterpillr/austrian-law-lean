@@ -58,7 +58,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 134 (4/0/0), § 1
 ## Nicht modelliert
 
 * Freiheitsstrafen in Wochen oder Tagen bei der Haftdauer (`haftDauertNoch` rechnet mit ganzen Monaten).
-* Bemessung der Strafe (`Bemessung`), Kosten (§ 185), Fälligkeit und Vollzug, Mitteilung an andere Stellen (§ 141 Abs 2), elektronische Ausfertigung mit Amtssignatur (§ 137 lit f), ob eine Begründung inhaltlich genügt.
+* Bemessung der Strafe (`Bemessung`), Kosten (`Kosten`), Fälligkeit und Vollzug (`Geldstrafenvollzug`, `Strafvollzug`), Mitteilung an andere Stellen (§ 141 Abs 2), elektronische Ausfertigung mit Amtssignatur (§ 137 lit f), ob eine Begründung inhaltlich genügt.
 * Inhalt der Rechtsmittelbelehrung im Einzelnen (§ 140 Abs 1, auch der Hinweis, „daß dieses begründet werden muß“) und der Zahlungsaufforderung (§ 140 Abs 5): Eine Folge knüpft das Gesetz nur an die Fälle der Abs 2 bis 4, und die sind modelliert. Die Belehrung über die Anmeldung (§ 134 letzter Satz) hat keine Folge für die Frist (VwGH Ra 2021/16/0057).
 * Enthaftungsanträge (§ 87 Abs 5) und wer sonst über die Haft entscheidet.
 * Wer Beschwerde erheben darf und was das Bundesfinanzgericht entscheidet (§§ 151 ff), Wiedereinsetzung (§ 167).
