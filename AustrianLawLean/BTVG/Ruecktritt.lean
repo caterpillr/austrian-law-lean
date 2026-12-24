@@ -82,6 +82,8 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
   Satz 3 ABGB: Sie nennt Sonntag und Feiertag, nicht den Samstag, und käme bei einem Ende am Samstag zu „verspätet“. Dass § 903 Satz 3
   ABGB auch für Verjährungsfristen gilt, sagt RS0017550 (die ältere Linie RS0017546 ist nach den RIS-Angaben überholt, siehe die
   Spannung in `GlBG/Fristen.lean` und `Grundlagen.Fristende`); dass das auch für die Ausschlussfrist und das Erlöschen nach sechs Wochen gilt, ist eine Folgerung, eine Entscheidung dazu fand sich nicht. Art 5 braucht diese Frage nicht, wenn das Übereinkommen anwendbar ist.
+  Zweite Gegenlesart: „erlischt spätestens sechs Wochen“ ist eine Höchstfrist, die nicht verschoben wird; dann wäre schon nach dem
+  rechnerischen Tag 42 nichts mehr rechtzeitig (`hoechstfrist_gegenlesart`). Das Modell verschiebt auch dieses Ende.
 * **„eine Woche vor Abgabe“ (Abs 1):** Eine Information, die genau sieben Tage vor der Vertragserklärung einlangt, gilt als
   rechtzeitig (`vorlauf_grenze`).
 * **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß: Der Tag `tag` ist der Tag der Absendung (`erklaerung`).
@@ -91,7 +93,8 @@ Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rech
 * **Spätestens nach sechs Wochen ist Schluss** (`nie_nach_sechs_wochen`): Für jede Lage der Information und jedes Datum des
   Vertragsschlusses ist ein Rücktritt nach Abs 1 und 2 nur rechtzeitig, wenn er es auch gegenüber dem Fristende von Tag 42 wäre
   (nach Art 5 verschoben); liegt er nach dessen spätestem Ende, ist er verspätet, wenn das Recht überhaupt bestand
-  (`nach_dem_ende_verspaetet`). Ein Ende am Samstag verlängert auf den Montag (`grenze_samstag`).
+  (`nach_dem_ende_verspaetet`). Ein Ende am Samstag verlängert auf den Montag, auch das von Tag 42 (`ohne_info_sechs_wochen`,
+  Lesart; die Gegenlesart zeigt `hoechstfrist_gegenlesart`).
 * **Die 14 Tage laufen frühestens ab Vertragsschluss** (`info_vor_vertrag_wie_bei_vertrag`): Ist die Information zwar vor dem
   Vertrag, aber zu spät (weniger als eine Woche vor der Erklärung) gekommen, endet die Frist rechnerisch an Tag 14, wie bei
   einer Information am Tag des Vertragsschlusses (`grenze_samstag`).
@@ -137,8 +140,8 @@ inductive Ergebnis where
   | rechtzeitig
   /-- Das Rücktrittsrecht bestand, ist aber erloschen oder die Frist ist abgelaufen. -/
   | verspaetet
-  /-- Das Modell entscheidet nicht: eine Wertung ist offen (bei § 5 Abs 3 die Voraussetzungen, sonst nur die Notifikation
-      des Karfreitags, wenn das Fristende von ihr abhängt). -/
+  /-- Das Modell entscheidet nicht: eine Wertung ist offen, nämlich die Notifikation des Karfreitags, wenn das Fristende von ihr
+      abhängt, bei § 5 Abs 3 auch eine der beiden Voraussetzungen. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -243,7 +246,7 @@ example : letzterTag (some 40) ≤ 42 := letzterTag_le_42 (some 40)
 
 /-- **Befund:** § 5 Abs 2 Satz 3: Ein Rücktritt nach Abs 1 und 2 ist nur rechtzeitig, wenn er es auch gegenüber dem (nach Art 5
     verschobenen) Ende von Tag 42 ist: für jedes Datum des Vertragsschlusses, jede Lage der Information und jede Wertung zum
-    Karfreitag. Eine frühere Information verlängert nie über dieses Ende hinaus. -/
+    Karfreitag. Keine Information, auch keine späte oder fehlende, verlängert über dieses Ende hinaus. -/
 theorem nie_nach_sechs_wochen (w : Wertung) (schluss : Nat) (v : Option Nat) (i : Option Int) (t : Int)
     (h : pruefen w schluss v i t = .rechtzeitig) :
     (Grundlagen.Fristende.Regel.zivilrecht.ende (Grundlagen.Fristende.argKalender w) (schluss + 42)).rechtzeitig
@@ -331,6 +334,14 @@ theorem spaetere_info_nie_kuerzer (i i' : Int) (h : i ≤ i') : letzterTag (some
 
 /-- Beispiel zu `spaetere_info_nie_kuerzer`: Information an Tag 20 (Ende Tag 34) und an Tag 35 (Ende Tag 42). -/
 example : letzterTag (some 20) ≤ letzterTag (some 35) := spaetere_info_nie_kuerzer 20 35 (by decide)
+
+/-- **Gegenlesart zur Höchstfrist:** Vertragsschluss am Samstag, 10. Juli 2027, keine Information: Das Modell (Art 5) sieht Tag 44
+    noch als rechtzeitig; bliebe das Erlöschen am rechnerischen Tag 42 stehen (`Grundlagen.Fristende.Regel.keine`), wäre Tag 44
+    verspätet. -/
+theorem hoechstfrist_gegenlesart :
+    pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) none none 44 = .rechtzeitig ∧
+    (Grundlagen.Fristende.Regel.keine.ende (Grundlagen.Fristende.argKalender .offen) (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩ + 42)).rechtzeitig
+      (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩ + 44) = .nein := by decide
 
 /-! ## § 5 Abs 3: Wohnbauförderung bleibt aus -/
 
