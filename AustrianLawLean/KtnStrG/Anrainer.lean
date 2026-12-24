@@ -19,6 +19,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026: `LStG Krnt 2017` § 50, § 53, § 54 und § 56, je 0 Treffer; ebenso `K-StrG 2017` §§ 50 und 56. OGH, VfGH und Entscheidungstexte nicht abgefragt. Für § 52 ebenfalls 0 Treffer.
+Im Entscheidungstext (keine Rechtssatzsuche) VwGH Ra 2026/06/0065, ECLI:AT:VWGH:2026:RA2026060065.L00, findet ein Auftrag zur Beseitigung eines teilweise auf
+Straßengrund stehenden Bauzauns sowohl in § 49 als auch in § 56 K-StrG 2017 Deckung; § 56 Abs 3 ist hier nicht modelliert.
 
 ## Geltungsbeginn
 
@@ -33,7 +35,7 @@ ohne frühere Fassung), für § 56 vor dem 1. 7. 2023 (frühere Fassung ab 10. 3
 ## Befunde
 
 * **Stacheldraht ist innerhalb von zwei Metern vom Straßenrand erst ab zwei Metern Höhe erlaubt, und nur gefährdungsfrei (`stacheldraht_niedrig_unzulaessig`).**
-* **Außerhalb der vier Meter darf in jeder Richtung gepflügt werden (`ausserhalb_vier_meter_frei`).**
+* **Außerhalb der vier Meter regelt § 53 Abs 1 die Pflugrichtung nicht (`ausserhalb_vier_meter_nicht_erfasst`).**
 
 ## Nicht modelliert
 
@@ -46,7 +48,7 @@ ohne frühere Fassung), für § 56 vor dem 1. 7. 2023 (frühere Fassung ab 10. 3
 * § 54 Abs 2 (Abstand bei Materiallagerung als Wertung der Beeinträchtigung), § 56 Abs 2a (Behinderung des Gemeingebrauchs; nur Tatsache der Tat) und Abs 3 (Beseitigung).
 -/
 
--- Modultabelle: §§ 50, 52, 53, 54, 56 Kärntner Straßengesetz 2017 (Stacheldraht, Weiden, Pflügen, Zustimmung zu Arbeiten, Lagerplatz) | `stacheldraht_niedrig_unzulaessig`, `ausserhalb_vier_meter_frei`, `lagerausnahme_beides`
+-- Modultabelle: §§ 50, 52, 53, 54, 56 Kärntner Straßengesetz 2017 (Stacheldraht, Weiden, Pflügen, Zustimmung zu Arbeiten, Lagerplatz) | `stacheldraht_niedrig_unzulaessig`, `ausserhalb_vier_meter_nicht_erfasst`, `lagerausnahme_beides`
 
 namespace AustrianLawLean.KtnStrG.Anrainer
 
@@ -98,21 +100,22 @@ def viehweide (strasse : Strasse) (aufBankettBoeschungGraben : Bool) : Ergebnis 
   else if aufBankettBoeschungGraben then .verboten else .nichtErfasst
 
 /-- **§ 53 Abs 1**: Auf gegen die Straße nicht eingefriedeten Grundstücken darf innerhalb von 400 cm vom Straßenrand nur gleichlaufend
-    gepflügt werden; Radverkehrswege (beide Arten) sind ausgenommen. „innerhalb einer Entfernung von vier Metern“ schließt 400 cm ein
+    gepflügt werden (weiter entfernt sagt Abs 1 nichts: `nichtErfasst`); Radverkehrswege (beide Arten) sind ausgenommen. „innerhalb einer Entfernung von vier Metern“ schließt 400 cm ein
     (**Lesart**).
     @key 20000303/p53/abs1 -/
 def pfluegen (strasse : Strasse) (eingefriedet gleichlaufend : Bool) (abstandCm : Nat) : Ergebnis :=
   if strasse != .sonstige || eingefriedet then .nichtErfasst
-  else if 400 < abstandCm || gleichlaufend then .zulaessig else .verboten
+  else if 400 < abstandCm then .nichtErfasst
+  else if gleichlaufend then .zulaessig else .verboten
 
 /-- **§ 53 Abs 2**: Das Einackern der Straßengräben ist verboten.
     @key 20000303/p53/abs2 -/
 def einackern (graben : Bool) : Ergebnis := if graben then .verboten else .nichtErfasst
 
 /-- **§ 54 Abs 1**: Arbeiten auf Nachbargrundstücken brauchen die Zustimmung der Straßenverwaltung, wenn sie Verkehr, Bestand oder
-    Erhaltungszustand gefährden können (eine Wertung des Aufrufers: `kannGefaehrden`).
+    Erhaltungszustand gefährden können (je eine Wertung des Aufrufers).
     @key 20000303/p54/abs1 -/
-def zustimmungNoetig (kannGefaehrden : Wertung) : Wertung := kannGefaehrden
+def zustimmungNoetig (verkehr bestand erhaltung : Wertung) : Wertung := Wertung.oder verkehr (Wertung.oder bestand erhaltung)
 
 /-- **§ 56 Abs 2 Satz 2**: Eine Ausnahme vom Lagerverbot kann nur die Straßenverwaltung gestatten, „bei Bauten an der Straße und im
     Notfall“. Beide Voraussetzungen erfüllt: möglich; keine: nicht; genau eine: offen (siehe `## Spannungen`).
@@ -135,8 +138,8 @@ theorem stacheldraht_niedrig_unzulaessig (a h : Nat) (ha : a ≤ 200) (hh : h < 
   unfold stacheldraht
   rw [ite_eq_right (by omega), ite_eq_right (by simp; omega)]
 
-/-- **Außerhalb der vier Meter ist die Pflugrichtung frei.** -/
-theorem ausserhalb_vier_meter_frei (a : Nat) (h : 400 < a) (g : Bool) : pfluegen .sonstige false g a = .zulaessig := by
+/-- **Außerhalb der vier Meter sagt § 53 Abs 1 nichts über die Pflugrichtung.** -/
+theorem ausserhalb_vier_meter_nicht_erfasst (a : Nat) (h : 400 < a) (g : Bool) : pfluegen .sonstige false g a = .nichtErfasst := by
   simp [pfluegen, h]
 
 /-- **Die Ausnahme ist nur bei beiden Voraussetzungen sicher möglich.** -/
@@ -147,10 +150,10 @@ example : stacheldraht 200 200 true = .zulaessig ∧ stacheldraht 200 199 true =
     stacheldraht 201 0 false = .nichtErfasst := by decide
 example : viehweide .sonstige true = .verboten ∧ viehweide .radverkehrsweg true = .verboten ∧
     viehweide .ueberregionalerRadweg true = .nichtErfasst ∧ viehweide .sonstige false = .nichtErfasst := by decide
-example : pfluegen .sonstige false false 400 = .verboten ∧ pfluegen .sonstige false false 401 = .zulaessig ∧
+example : pfluegen .sonstige false false 400 = .verboten ∧ pfluegen .sonstige false false 401 = .nichtErfasst ∧
     pfluegen .sonstige false true 0 = .zulaessig ∧ pfluegen .sonstige true false 0 = .nichtErfasst ∧
     pfluegen .radverkehrsweg false false 0 = .nichtErfasst ∧ einackern true = .verboten ∧ einackern false = .nichtErfasst := by decide
-example : zustimmungNoetig .ja = .ja ∧ zustimmungNoetig .nein = .nein ∧ zustimmungNoetig .offen = .offen ∧
+example : zustimmungNoetig .ja .nein .nein = .ja ∧ zustimmungNoetig .nein .nein .nein = .nein ∧ zustimmungNoetig .nein .offen .nein = .offen ∧
     lagerAusnahmeMoeglich true true = .ja ∧ lagerAusnahmeMoeglich false false = .nein ∧ lagerAusnahmeMoeglich true false = .offen ∧
     lagernAufStrasse true .ja = .zulaessig ∧ lagernAufStrasse true .offen = .offen ∧
     lagernAufStrasse true .nein = .verboten ∧ lagernAufStrasse false .ja = .verboten := by decide
@@ -175,6 +178,6 @@ example : stacheldrahtAm ⟨2017, 3, 9⟩ 100 300 true = none ∧ stacheldrahtAm
     viehweideAm ⟨2020, 1, 1⟩ .sonstige true = some .verboten ∧ pfluegenAm ⟨2020, 1, 1⟩ .sonstige false false 400 = some .verboten ∧
     lagernAufStrasseAm ⟨2023, 6, 30⟩ true .ja = none ∧ lagernAufStrasseAm ⟨2023, 7, 1⟩ true .ja = some .zulaessig := by decide
 example : stacheldraht 150 199 true = .verboten := stacheldraht_niedrig_unzulaessig 150 199 (by decide) (by decide) true
-example : pfluegen .sonstige false false 500 = .zulaessig := ausserhalb_vier_meter_frei 500 (by decide) false
+example : pfluegen .sonstige false false 500 = .nichtErfasst := ausserhalb_vier_meter_nicht_erfasst 500 (by decide) false
 
 end AustrianLawLean.KtnStrG.Anrainer

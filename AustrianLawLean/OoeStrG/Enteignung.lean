@@ -35,12 +35,11 @@ geltende Fassung für Enteignungen davor gilt, ist nicht geprüft. § 40 Abs 7 e
 
 ## Befunde
 
-* **Eine frühe Aufforderung kann den Anspruch vor dem ersten Antragstag erlöschen lassen (`fruehe_aufforderung_laeuft_vor_antragsrecht_ab`):** Liegt die Aufforderung weniger als fünf Jahre nach der Rechtskraft, liegt das Ende ihrer Jahresfrist nicht nach dem Ende der Sechsjahresfrist; das Modell antwortet dort `offen`, nie „erloschen“.
+* **Eine frühe Aufforderung kann den Anspruch vor dem ersten Antragstag erlöschen lassen (`fruehe_aufforderung_laeuft_vor_antragsrecht_ab`):** Liegt die Aufforderung höchstens fünf Jahre nach der Rechtskraft, liegt das Ende ihrer Jahresfrist nicht nach dem Ende der Sechsjahresfrist; zwischen dem sechsten und dem zehnten Jahr antwortet das Modell dort `offen`.
 * **Zehn Jahre sind die äußerste Grenze (`nach_zehn_jahren_erloschen`).**
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10000313/p38/abs3/satz1: Setzung der Ausführungsfrist: Ermessen der Behörde, die Einhaltung ist Eingabe
 * @nicht-modelliert 10000313/p38/abs4: Rechte der Nebenberechtigten (drei Monate), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * @nicht-modelliert 10000313/p38/abs7: Wirkung der Rechtskraft und Grundbuch, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * § 38 Abs 4 (Nebenberechtigte, drei Monate), Abs 6 Satz 1, 3, 4 und 6 (Inhalt des Bescheides, Nebenberechtigte, Raten), Abs 7 (Wirkung der Rechtskraft).
@@ -81,24 +80,40 @@ inductive Antrag where
   | keinAnspruch
   /-- Der Antrag ist abzuweisen: Die Ausführungsfrist des Abs 3 wurde eingehalten. -/
   | abzuweisen
+  /-- Das Verfahren ist einstweilen ausgesetzt: Die Ausführungsfrist läuft (Abs 3 Satz 1). -/
+  | ausgesetzt
   /-- Das Ergebnis steht nicht fest. -/
   | offen
   deriving DecidableEq, Repr
 
+/-- Der Stand einer nach § 38 Abs 3 gesetzten Ausführungsfrist. -/
+inductive Ausfuehrungsfrist where
+  /-- Keine Frist gesetzt. -/
+  | keine
+  /-- Die Frist läuft; das Verfahren ist ausgesetzt. -/
+  | laeuft
+  /-- Die Frist wurde eingehalten. -/
+  | eingehalten
+  /-- Die Frist wurde versäumt. -/
+  | versaeumt
+  deriving DecidableEq, Repr
+
 /-- **§ 38 Abs 1 bis 3**: Antrag am Tag `tag` bei Rechtskraft `rechtskraft`, mit dem Tag einer nachweislichen Aufforderung
-    (`aufforderung`, `none`: keine), der Tatsache, ob der Gegenstand (ganz oder zum Teil) nicht zweckgemäß verwendet wird, und der
-    Einhaltung einer nach Abs 3 gesetzten Ausführungsfrist. `none`, wenn die Rechtskraft vor dem Geltungsbeginn der Fassung liegt
+    (`aufforderung`, `none`: keine), der Tatsache, ob der Gegenstand (ganz oder zum Teil) nicht zweckgemäß verwendet wird, und und
+    dem Stand einer nach Abs 3 gesetzten Ausführungsfrist (`frist`; solange sie läuft, ist das Verfahren auszusetzen). `none`, wenn die Rechtskraft vor dem Geltungsbeginn der Fassung liegt
     (siehe `## Geltungsbeginn`). Feststehend schlägt offen: Verwendung, Ausführungsfrist, sechs und zehn Jahre werden vor der
     Jahresfrist ausgewertet.
     @key 10000313/p38/abs1
+    @key 10000313/p38/abs3/satz1
     @key 10000313/p38/abs3/satz2
     @key 10000313/p38/abs2 -/
-def antrag (k : Fristkalender) (rechtskraft tag : Datum) (aufforderung : Option Datum) (nichtZweckgemaess ausfuehrungsfristEingehalten : Bool) :
+def antrag (k : Fristkalender) (rechtskraft tag : Datum) (aufforderung : Option Datum) (nichtZweckgemaess : Bool) (frist : Ausfuehrungsfrist) :
     Option Antrag :=
   if rechtskraft.lt giltAb then none
   else some <|
     if !nichtZweckgemaess then .keinAnspruch
-    else if ausfuehrungsfristEingehalten then .abzuweisen
+    else if frist == .eingehalten then .abzuweisen
+    else if frist == .laeuft then .ausgesetzt
     else if bisEnde k (rechtskraft.plusJahre 10) tag == .nein then .erloschen
     else if !sechsJahreAbgelaufen rechtskraft tag then .verfrueht
     else match aufforderung with
@@ -121,19 +136,19 @@ def veraeusserungWirksam (anspruchErloschen schriftlicherVerzicht : Bool) : Bool
     @key 10000313/p38/abs6/satz2 -/
 def rueckersatzCent (entschaedigungCent bereinigtCent : Nat) : Nat := min bereinigtCent entschaedigungCent
 
-/-- **Frühe Aufforderung:** Wird weniger als fünf Jahre nach der Rechtskraft aufgefordert, ist ein Antrag nach Ablauf der sechs
+/-- **Frühe Aufforderung:** Wird höchstens fünf Jahre nach der Rechtskraft aufgefordert, ist ein Antrag nach Ablauf der sechs
     Jahre nicht mehr als `zulaessig` und auch nicht als `erloschen` beurteilbar (vorausgesetzt, die anderen Ausschlüsse liegen nicht vor). -/
 theorem fruehe_aufforderung_laeuft_vor_antragsrecht_ab (k : Fristkalender) (rk tag a : Datum) (h0 : rk.lt giltAb = false)
     (h1 : (a.plusJahre 1).le (rk.plusJahre 6) = true) (h2 : sechsJahreAbgelaufen rk tag = true)
-    (h3 : bisEnde k (rk.plusJahre 10) tag ≠ .nein) : antrag k rk tag (some a) true false = some .offen := by
+    (h3 : bisEnde k (rk.plusJahre 10) tag ≠ .nein) : antrag k rk tag (some a) true .keine = some .offen := by
   simp [antrag, h0, h1, h2, h3]
 
 /-- **Nach zehn Jahren ist der Anspruch erloschen**, mit oder ohne Aufforderung (ab dem Tag nach dem spätesten möglichen Ende). -/
 theorem nach_zehn_jahren_erloschen (k : Fristkalender) (rk tag : Datum) (auf : Option Datum) (h0 : rk.lt giltAb = false)
-    (h : bisEnde k (rk.plusJahre 10) tag = .nein) : antrag k rk tag auf true false = some .erloschen := by
+    (h : bisEnde k (rk.plusJahre 10) tag = .nein) : antrag k rk tag auf true .keine = some .erloschen := by
   simp [antrag, h0, h]
 
-/-- **Veräußert die Straßenverwaltung vor dem Erlöschen ohne Verzicht, ist das unwirksam.** -/
+/-- **Veräußert die Straßenverwaltung vor dem Erlöschen ohne Verzicht, ist das unwirksam** (Entfaltung der Definition). -/
 theorem veraeusserung_ohne_verzicht_unwirksam : veraeusserungWirksam false false = false := rfl
 
 /-- **Der Rückersatz übersteigt die Entschädigung nie.** -/
@@ -142,16 +157,18 @@ theorem rueckersatz_le (e b : Nat) : rueckersatzCent e b ≤ e := by simp [rueck
 /-- Kalender ohne Feiertage für die Beispiele. -/
 def beispielKalender : Fristkalender := {}
 
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2031, 3, 10⟩ none true false = some .verfrueht := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2031, 3, 11⟩ none true false = some .zulaessig := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2035, 3, 13⟩ none true false = some .erloschen := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2031, 4, 1⟩ (some ⟨2026, 1, 1⟩) true false = some .offen := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 6, 1⟩ (some ⟨2031, 6, 1⟩) true false = some .zulaessig := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2033, 6, 1⟩ (some ⟨2031, 6, 1⟩) true false = some .erloschen := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none false false = some .keinAnspruch ∧
-    antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true true = some .abzuweisen ∧
-    antrag beispielKalender ⟨2024, 1, 31⟩ ⟨2032, 1, 1⟩ none true false = none := by decide +kernel
-example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2035, 3, 12⟩ none true false = some .offen := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2031, 3, 10⟩ none true .keine = some .verfrueht := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2031, 3, 11⟩ none true .keine = some .zulaessig := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2035, 3, 13⟩ none true .keine = some .erloschen := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2031, 4, 1⟩ (some ⟨2026, 1, 1⟩) true .keine = some .offen := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 6, 1⟩ (some ⟨2031, 6, 1⟩) true .keine = some .zulaessig := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2033, 6, 1⟩ (some ⟨2031, 6, 1⟩) true .keine = some .erloschen := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none false .keine = some .keinAnspruch ∧
+    antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true .eingehalten = some .abzuweisen ∧
+    antrag beispielKalender ⟨2024, 1, 31⟩ ⟨2032, 1, 1⟩ none true .keine = none := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2035, 3, 12⟩ none true .keine = some .offen := by decide +kernel
+example : antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true .laeuft = some .ausgesetzt ∧
+    antrag beispielKalender ⟨2025, 3, 10⟩ ⟨2032, 1, 1⟩ none true .versaeumt = some .zulaessig := by decide +kernel
 example : veraeusserungWirksam true false = true ∧ veraeusserungWirksam false true = true ∧
     rueckersatzCent 1000 1500 = 1000 ∧ rueckersatzCent 1000 700 = 700 := by decide
 

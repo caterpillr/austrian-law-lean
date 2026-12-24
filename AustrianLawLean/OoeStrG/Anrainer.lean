@@ -36,7 +36,9 @@ Novelle LGBl. Nr. 82/1997) nennen §§ 19 und 20 nicht.
 
 * @nicht-modelliert 10000313/p20/abs4: in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit): Bescheid bei verweigerter Zustimmung und Beseitigung
 * @nicht-modelliert 10000313/p20/abs5: Kostentragung, in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
-* § 20 Abs 3 (sinngemäße Geltung des Abs 1 an Gemeindestraßen), Abs 4 (Entscheidung der Behörde mit Auflagen und Befristungen, Beseitigungsauftrag) und Abs 5 (Kosten).
+* § 18 Abs 1: Lebende Zäune und Hecken brauchen innerhalb von 8 m vom Straßenrand die Zustimmung der Straßenverwaltung (soweit der
+  Bebauungsplan nichts anderes festlegt); `pflanzen` prüft nur § 19, für § 18 siehe `OoeStrG/Bauabstand.lean`.
+* § 20 Abs 4 (Entscheidung der Behörde mit Auflagen und Befristungen, Beseitigungsauftrag) und Abs 5 (Kosten).
 * § 40a Abs 3 Z 5: Zustimmungen der Bundesstraßenverwaltung nach dem Bundesstraßengesetz 1971 gelten an übertragenen Straßen als Zustimmung nach § 20;
   bestehende Zustimmungen sind keine Eingabe.
 * § 19: Messpunkt am Straßenrand (§ 2) und das Ermessen der Behörde.
@@ -129,7 +131,8 @@ inductive Anschluss where
 /-- **§ 20 Abs 1 und 2**: Innerhalb des Ortsgebiets ist die Zustimmung zu erteilen, wenn keine Beeinträchtigungen für die
     Benützbarkeit zu erwarten sind. Außerhalb darf sie zusätzlich nur erteilt werden, wenn die Aufschließung in wirtschaftlich
     vertretbarer Weise nur über die Verkehrsfläche des Landes möglich ist und für deren Leistungsfähigkeit keine Nachteile zu erwarten
-    sind; dort wertet das Modell die Voraussetzungen des Abs 2 zuerst (feststehend schlägt offen).
+    sind; dort wertet das Modell die Voraussetzungen des Abs 2 zuerst (feststehend schlägt offen). Weil Abs 2 „zusätzlich zur dort genannten
+    Voraussetzung“ verlangt, ist außerhalb auch bei feststehender Beeinträchtigung „darf nicht erteilt werden“ das Ergebnis.
     Für Anschlüsse nichtöffentlicher Straßen an Verkehrsflächen der Gemeinde gilt Abs 1 sinngemäß (Abs 3): Dort ist „im Ortsgebiet“ einzugeben,
     weil Abs 2 nicht verwiesen ist.
     @key 10000313/p20/abs3
@@ -137,7 +140,7 @@ inductive Anschluss where
     @key 10000313/p20/abs2/satz1 -/
 def anschlussZustimmung (ortsgebiet : Bool) (beeintraechtigung nurUeberLandesflaeche leistungsNachteil : Wertung) : Anschluss :=
   let bedingung : Wertung := Wertung.und nurUeberLandesflaeche leistungsNachteil.nicht
-  if !ortsgebiet && bedingung == .nein then .darfNichtErteiltWerden
+  if !ortsgebiet && (bedingung == .nein || beeintraechtigung == .ja) then .darfNichtErteiltWerden
   else match beeintraechtigung, (if ortsgebiet then Wertung.ja else bedingung) with
     | .ja, _ => .keinePflicht
     | .nein, .ja => .zuErteilen
@@ -189,7 +192,7 @@ example : waldAnordnung true true 400 .ja = .ja ∧ waldAnordnung true true 401 
 example : anschlussZustimmung true .nein .offen .offen = .zuErteilen ∧ anschlussZustimmung true .ja .ja .nein = .keinePflicht ∧
     anschlussZustimmung true .offen .ja .nein = .offen ∧ anschlussZustimmung false .nein .ja .nein = .zuErteilen ∧
     anschlussZustimmung false .nein .ja .ja = .darfNichtErteiltWerden ∧ anschlussZustimmung false .nein .offen .nein = .offen ∧
-    anschlussZustimmung false .ja .ja .nein = .keinePflicht := by decide
+    anschlussZustimmung false .ja .ja .nein = .darfNichtErteiltWerden := by decide
 example : befristungZulaessig true true = true ∧ befristungZulaessig false true = false ∧ befristungZulaessig true false = false ∧
     zuWiderrufen false true = true ∧ zuWiderrufen true true = false ∧ zuWiderrufen false false = false := by decide
 

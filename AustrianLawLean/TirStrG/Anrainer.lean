@@ -28,8 +28,8 @@ Die Fristrechnung (`anzeigeRechtzeitig`) zählt Tage ab dem Jahr 2000.
 
 ## Befunde
 
-* **Die Anzeige muss zwei Wochen vor Arbeitsbeginn da sein (`anzeige_zu_spaet`); fällt der letzte Tag auf einen freien Tag, ist der Werktag davor die strengere Lesart, dazwischen antwortet das Modell `offen`.**
-* **Ohne straßenpolizeiliche Bewilligung und ohne Anzeige kann die Fortsetzung untersagt werden (`ohne_bewilligung_und_anzeige`).**
+* **Die Anzeige muss zwei Wochen vor Arbeitsbeginn da sein (`anzeige_zu_spaet`); fällt der letzte Tag auf einen Sonntag oder Feiertag, ist der Werktag davor die strengere Lesart, dazwischen antwortet das Modell `offen`.**
+* **Fehlt bei möglicher Beeinträchtigung die erforderliche Bewilligung oder die ordnungsgemäße Anzeige, ist die Fortsetzung auf Antrag zu untersagen (`ohne_bewilligung_und_anzeige`).**
 
 ## Nicht modelliert
 
@@ -69,7 +69,7 @@ def anzeigePflichtig (bedarfStvoBewilligung : Bool) (kannBeeintraechtigen : Wert
   if bedarfStvoBewilligung then .nein else kannBeeintraechtigen
 
 /-- **§ 51 Abs 1, Frist**: Rechtzeitig ist die schriftliche Anzeige, die mindestens 14 Tage vor dem Beginn (`beginn`) beim
-    Straßenverwalter ist. Der späteste rechnerische Tag ist `beginn - 14`; ist er ein freier Tag, ist offen, ob die Anzeige schon am
+    Straßenverwalter ist. Der späteste rechnerische Tag ist `beginn - 14`; ist er ein Sonntag oder Feiertag (der Samstag zählt nicht dazu), ist offen, ob die Anzeige schon am
     vorangehenden Werktag vorliegen muss (Rückwärtsfrist, § 903 Satz 3 ABGB spiegelbildlich, **Lesart**). `nein` bei mündlicher
     Anzeige. `none` für einen Beginn vor dem Geltungsbeginn der Fassung und für Tage vor 2000 (die Tageszählung beginnt dort).
     @key 20000250/p51/abs1 -/
@@ -85,10 +85,11 @@ def anzeigeRechtzeitig (k : Fristkalender) (schriftlich : Bool) (anzeige beginn 
 def untersagung (antrag : Bool) (vereinbar : Wertung) : Wertung := if antrag then vereinbar.nicht else .nein
 
 /-- **§ 51 Abs 3 Satz 1**: Die Fortsetzung ist zu untersagen, wenn die Arbeiten die Schutzinteressen beeinträchtigen können und ohne
-    rechtskräftige Bewilligung laufen oder, falls sie keine brauchen, nicht angezeigt wurden; auf Antrag des Straßenverwalters.
+    rechtskräftige Bewilligung laufen oder, falls sie keine brauchen, nicht nach Abs 1 angezeigt wurden; auf Antrag des Straßenverwalters. `ordnungsgemaessAngezeigt` heißt:
+    schriftlich und rechtzeitig nach Abs 1 (`anzeigeRechtzeitig`); eine mündliche oder verspätete Anzeige ist keine.
     @key 20000250/p51/abs3 -/
-def fortsetzungUntersagen (antrag bedarfStvoBewilligung bewilligungVorhanden angezeigt : Bool) (kannBeeintraechtigen : Wertung) : Wertung :=
-  if !antrag || (if bedarfStvoBewilligung then bewilligungVorhanden else angezeigt) then .nein else kannBeeintraechtigen
+def fortsetzungUntersagen (antrag bedarfStvoBewilligung bewilligungVorhanden ordnungsgemaessAngezeigt : Bool) (kannBeeintraechtigen : Wertung) : Wertung :=
+  if !antrag || (if bedarfStvoBewilligung then bewilligungVorhanden else ordnungsgemaessAngezeigt) then .nein else kannBeeintraechtigen
 
 /-- **Außerhalb der fünf Meter kein Auftrag nach § 50**, so sehr die Schutzinteressen es verlangen mögen. -/
 theorem ausserhalb_fuenf_meter (a : Bool) (c : Nat) (h : 500 < c) (w : Wertung) :
@@ -107,10 +108,12 @@ theorem anzeige_zu_spaet (k : Fristkalender) (a b : Datum) (h : b.lt giltAb = fa
   · simp [h, ha', hb', he, h2, Ende.rechtzeitig, Wertung.ofBool]
   · simp [h, ha', hb', he, h1, hs, Ende.rechtzeitig]
 
-/-- **Ohne Bewilligung bzw. Anzeige und bei möglicher Beeinträchtigung wird die Fortsetzung untersagt**; mit ihr nicht. -/
+/-- **Ohne Bewilligung bzw. ordnungsgemäße Anzeige entscheidet die mögliche Beeinträchtigung**; mit der erforderlichen Bewilligung bzw.
+    Anzeige wird nicht untersagt. -/
 theorem ohne_bewilligung_und_anzeige (b : Bool) (w : Wertung) :
-    fortsetzungUntersagen true b false false w = w ∧ fortsetzungUntersagen true true true false w = .nein := by
-  cases b <;> exact ⟨rfl, rfl⟩
+    fortsetzungUntersagen true b false false w = w ∧ fortsetzungUntersagen true true true false w = .nein ∧
+      fortsetzungUntersagen true false false true w = .nein := by
+  cases b <;> exact ⟨rfl, rfl, rfl⟩
 
 /-- `ablagerungAuftrag` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
 def ablagerungAuftragAm (tag : Datum) (antrag : Bool) (abstandCm : Nat) (erfordertSchutz : Wertung) : Option Wertung :=
@@ -121,8 +124,8 @@ def pflanzenAuftragAm (tag : Datum) (antrag : Bool) (abstandCm : Nat) (erfordert
   if tag.lt giltAb then none else some (pflanzenAuftrag antrag abstandCm erfordertSchutz)
 
 /-- `fortsetzungUntersagen` mit Stichtag: `none` vor dem Geltungsbeginn der Fassung (`giltAb`). -/
-def fortsetzungUntersagenAm (tag : Datum) (antrag bedarfStvoBewilligung bewilligungVorhanden angezeigt : Bool) (kannBeeintraechtigen : Wertung) : Option Wertung :=
-  if tag.lt giltAb then none else some (fortsetzungUntersagen antrag bedarfStvoBewilligung bewilligungVorhanden angezeigt kannBeeintraechtigen)
+def fortsetzungUntersagenAm (tag : Datum) (antrag bedarfStvoBewilligung bewilligungVorhanden ordnungsgemaessAngezeigt : Bool) (kannBeeintraechtigen : Wertung) : Option Wertung :=
+  if tag.lt giltAb then none else some (fortsetzungUntersagen antrag bedarfStvoBewilligung bewilligungVorhanden ordnungsgemaessAngezeigt kannBeeintraechtigen)
 
 /-- Kalender ohne Feiertage für die Beispiele. -/
 def beispielKalender : Fristkalender := {}

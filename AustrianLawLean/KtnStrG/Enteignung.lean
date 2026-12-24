@@ -18,7 +18,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026: `LStG Krnt 2017` § 39, je 0 Treffer; ebenso `K-StrG 2017` § 39. OGH, VfGH und Entscheidungstexte nicht abgefragt. Ebenso `LStG Krnt 1991` § 39, 0 Treffer. Für § 38 ebenfalls 0 Treffer.
+VwGH-Rechtssätze, RIS-Normsuche vom 24. 12. 2026: `LStG Krnt 2017` § 39 und `K-StrG 2017` § 39, je 0 Treffer. OGH, VfGH und Entscheidungstexte nicht abgefragt. Auch `LStG Krnt 1991` § 39: 0 Treffer. Für § 38 ebenfalls 0 Treffer.
 
 ## Geltungsbeginn
 
@@ -74,10 +74,11 @@ def pauschalMilliCent (vertretenOderBeraten abgewiesen : Bool) (entschaedigungCe
     some (max (36500 * 1000) ((if abgewiesen then antragCent else entschaedigungCent) * 15))
   else none
 
-/-- **§ 38 Abs 5 Satz 2**: Höchste zulässige Baubeginnfrist in Jahren ab Rechtskraft: drei, mit Verlängerung aus wichtigen Gründen auf
-    Ansuchen um höchstens zwei. Das „soll“ gibt für die Grundfrist eine Regel, kein Ausschluss einer längeren.
+/-- **§ 38 Abs 5 Satz 2**: Regel für die Baubeginnfrist in Jahren ab Rechtskraft: Sie „soll“ drei Jahre nicht überschreiten; eine
+    Verlängerung aus wichtigen Gründen auf Ansuchen ist um höchstens zwei Jahre möglich (dann Regel fünf). Das „soll“ schließt eine
+    längere Grundfrist nicht sicher aus.
     @key 20000303/p38/abs5/satz2 -/
-def baubeginnFristHoechstJahre (verlaengert : Bool) : Nat := if verlaengert then 5 else 3
+def baubeginnFristRegelJahre (verlaengert : Bool) : Nat := if verlaengert then 5 else 3
 
 /-- **§ 38 Abs 6**: Feststellung der Entschädigung beim Landesgericht binnen drei Monaten nach Zustellung des Enteignungsbescheides.
     @key 20000303/p38/abs6 -/
@@ -85,29 +86,30 @@ def gerichtlicheFestsetzungRechtzeitig (k : Fristkalender) (zustellung tag : Dat
   if zustellung.lt giltAb38 then none else some (bisEnde k (zustellung.plusMonate 3) tag)
 
 /-- **COVID-Unterbrechung als offene Frage:** Lief die Frist (`beginn` bis `ende`) über den Zeitraum 22. 3. bis 30. 4. 2020, dann wird
-    ein „verspätet“ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`: Ob das Verwaltungsrechtliche
+    ein ‚verspätet‘ für die 44 Tage nach `ende` (40 Tage und Verschiebung am Ende) zu `offen`: Ob das Verwaltungsrechtliche
     COVID-19-Begleitgesetz diese Frist erfasst (Text hier nicht gelesen), entscheidet das Modell nicht. -/
 def mitHemmung (beginn ende tag : Datum) (w : Wertung) : Wertung :=
   if w == .nein && beginn.le ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && decide (2000 ≤ tag.jahr ∧ tag.toTag ≤ ende.toTag + 44) then .offen else w
 
-/-- **§ 39 Abs 1 und 2**: Rückübereignung begehrt am `tag`. Fünf Jahre laufen ab dem Ablauf der (verlängerten) Baubeginnfrist
+/-- **§ 39 Abs 1 und 2**: Rückübereignung begehrt am `tag`. `fristgerechtBegonnen`: Mit den Arbeiten wurde **in** der (verlängerten) Baubeginnfrist
+    begonnen; ein späterer Beginn zählt nicht. Fünf Jahre laufen ab dem Ablauf der (verlängerten) Baubeginnfrist
     (`fristEnde`); bei nur teilweiser Verwendung ab der Fertigstellung der Arbeiten (`fertigstellung`). `none`, wenn der Fristbeginn
     vor dem Geltungsbeginn der Fassung liegt (`## Geltungsbeginn`). `ja` heißt: nach dem Wortlaut besteht das Recht und die Frist ist
     gewahrt; die Rückerstattung der Entschädigung ist Voraussetzung der Rückübereignung, nicht des Begehrens.
     @key 20000303/p39/abs1/satz1
     @key 20000303/p39/abs2 -/
-def rueckuebereignung (k : Fristkalender) (begonnen teilverwendet : Bool) (fristEnde : Datum) (fertigstellung : Option Datum)
+def rueckuebereignung (k : Fristkalender) (fristgerechtBegonnen teilverwendet : Bool) (fristEnde : Datum) (fertigstellung : Option Datum)
     (tag : Datum) : Option Wertung :=
   let beginn : Option Datum := if teilverwendet then fertigstellung else some fristEnde
   match beginn with
   | none => some .offen
   | some b =>
     if b.lt giltAb then none
-    else if begonnen && !teilverwendet then some .nein
-    else if tag.le b then some .nein
+    else if fristgerechtBegonnen && !teilverwendet then some .nein
+    else if tag.le b then some (if teilverwendet then .offen else .nein)
     else some (mitHemmung b (b.plusJahre 5) tag (bisEnde k (b.plusJahre 5) tag))
 
-/-- **Wurde mit den Arbeiten begonnen und nichts nur teilweise verwendet, besteht kein Anspruch.** -/
+/-- **Wurde fristgerecht mit den Arbeiten begonnen und nichts nur teilweise verwendet, besteht kein Anspruch.** -/
 theorem begonnen_kein_anspruch (k : Fristkalender) (f tag : Datum) (h : f.lt giltAb = false) :
     rueckuebereignung k true false f none tag = some .nein := by
   simp [rueckuebereignung, h]
@@ -138,7 +140,7 @@ example : pauschalMilliCent true false 3000000 0 = some 45000000 ∧ pauschalMil
     pauschalMilliCent true true 1000000 4000000 = some 60000000 ∧ pauschalMilliCent false false 3000000 0 = none ∧
     pauschalAm ⟨2023, 6, 30⟩ true false 3000000 0 = none ∧ pauschalAm ⟨2023, 7, 1⟩ false false 3000000 0 = some none := by decide
 example : pauschalMilliCent true false 3000000 0 = some (3000000 * 15) := pauschal_ohne_hoechstbetrag 3000000 (by decide)
-example : baubeginnFristHoechstJahre false = 3 ∧ baubeginnFristHoechstJahre true = 5 := by decide
+example : baubeginnFristRegelJahre false = 3 ∧ baubeginnFristRegelJahre true = 5 := by decide
 example : gerichtlicheFestsetzungRechtzeitig beispielKalender ⟨2025, 1, 15⟩ ⟨2025, 4, 15⟩ = some .ja ∧
     gerichtlicheFestsetzungRechtzeitig beispielKalender ⟨2025, 1, 15⟩ ⟨2025, 4, 16⟩ = some .nein ∧
     gerichtlicheFestsetzungRechtzeitig beispielKalender ⟨2023, 6, 30⟩ ⟨2023, 7, 3⟩ = none := by decide +kernel
