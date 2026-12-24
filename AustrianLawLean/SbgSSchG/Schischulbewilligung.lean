@@ -1,16 +1,21 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Salzburger Schischul- und Snowboardschulgesetz: Schischulbewilligung (§§ 6, 7 Abs 1 und 5, 8)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 24. Dezember 2026 (Abruf der Gesamtfassung), Gesetzesnummer 10001085,
-zuletzt geändert durch LGBl Nr 76/2018 (§ 37 Abs 9: in Kraft 1. Dezember 2018). Dokumentnummer von § 8: `LSB40015416`.
+zuletzt geändert durch LGBl Nr 76/2018 (§ 37 Abs 9: in Kraft 1. Dezember 2018). Dokumentnummer von § 8 (geltend seit 19. November 2015, LGBl Nr 95/2015): `LSB40017780`. Für §§ 6 und 7 ist die Dokumentnummer nicht festgestellt (nur die Gesamtfassung gelesen).
 
 * **§ 6 Abs 1 SSchG:** „Die Bewilligung zur Führung (Leitung) einer Schischule (Schischulbewilligung) ist von der Schischulbehörde zu erteilen, wenn die Voraussetzungen gemäß den §§ 7 und 8 erfüllt sind.“
 * **§ 7 Abs 1 lit a bis e SSchG:** Eine Schischulbewilligung darf nur einer natürlichen Person erteilt werden, die (a) die österreichische Staatsbürgerschaft besitzt oder ein anderer begünstigter Staatsangehöriger im Sinn des § 1 Abs 2 des Salzburger Berufsqualifikationen-Anerkennungsgesetzes ist, (b) ihren Hauptwohnsitz in einem unter lit a fallenden Staat hat, (c) die erforderliche Verläßlichkeit und gesundheitliche Eignung besitzt, (d) die fachliche Befähigung und eine ausreichende Berufspraxis aufweist, (e) nicht bereits über eine Schischulbewilligung verfügt.
 * **§ 7 Abs 5 SSchG (Satz 1):** „Als ausreichende Berufspraxis hat der Bewilligungswerber nach Ablegung der staatlichen Schilehrerprüfung oder der Diplom-Snowboardlehrerprüfung eine mindestens 25-wöchige Tätigkeit als Schilehrer nachzuweisen, wobei mindestens zwei Drittel dieser Berufspraxis in einem Gebiet mit alpinem Charakter zurückgelegt worden sein müssen.“ Satz 2 verteilt sie auf mindestens drei Wintersaisonen.
 * **§ 8 Abs 1 lit b SSchG:** Die Erteilung setzt voraus, daß der Bewilligungswerber ausreichend haftpflichtversichert ist. Lit a verlangt ein geeignetes Schischulbüro, einen geeigneten Sammelplatz und ein geeignetes Anfängerübungsgelände; lit c verlangt bei einem Standort in einer anderen Gemeinde einen Stellvertreter gemäß § 11 Abs 2.
 * **§ 8 Abs 5 SSchG (Satz 1):** „Eine unbeschränkte Schischulbewilligung darf für einen Standort in einer Gemeinde, in der bereits eine oder mehrere solche Schischulen ihren Standort haben, nicht erteilt werden, wenn zu erwarten ist, daß zufolge der Erteilung der beantragten weiteren Schischulbewilligung das öffentliche Interesse an der Aufrechterhaltung eines geordneten Schischulwesens in der betreffenden Gemeinde grob beeinträchtigt werden würde.“
+
+## Geltungsbeginn
+
+Modelliert ist der Wortlaut der Gesamtfassung vom 24. Dezember 2026; für § 8 gilt die Fassung ab 19. November 2015 (LGBl Nr 95/2015, vorher `LSB40009586`, 1. 7. 2008 bis 18. 11. 2015, nicht modelliert). `erteilungGeltend` gibt für einen Stichtag davor `offen` aus, statt die heutige Regel auf alte Fälle anzuwenden. Die Übergangsbestimmungen des § 35 (Bewilligungen nach dem Schischulgesetz 1955 oder 1976) und § 34 (Inkrafttreten des Gesetzes, Außerkrafttreten des Gesetzes 1976) sind nicht modelliert.
 
 ## Rechtsprechung
 
@@ -94,6 +99,13 @@ def erteilung (b : Bewerber) : Wertung :=
 def unbeschraenktZulaessig (vorhandeneSchulen : Bool) (beeintraechtigt : Wertung) : Wertung :=
   if vorhandeneSchulen then nicht beeintraechtigt else ja
 
+/-- Geltungsbeginn der Fassung des § 8 (LGBl Nr 95/2015, in Kraft 19. November 2015). -/
+def fassungSeit : AustrianLawLean.Grundlagen.Datum := ⟨2015, 11, 19⟩
+
+/-- Erteilung zum Stichtag: vor Geltungsbeginn der heutigen Fassung ist das Ergebnis `offen`, nicht die heutige Regel. -/
+def erteilungGeltend (b : Bewerber) (stichtag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.lt stichtag fassungSeit then offen else erteilung b
+
 /-- Beispiel: ein Bewerber, der alle Voraussetzungen erfüllt (25 Wochen, zwei Drittel alpin, drei Saisonen). -/
 def beispielBewerber : Bewerber :=
   { staatsangehoerigkeit := true, hauptwohnsitz := true, verlaesslichUndGesund := ja,
@@ -135,5 +147,10 @@ theorem unbeschraenkt_besetzt_nie_ja :
 
 /-- Eine Beispielrechnung für die Art der Bewilligung: in einer Gemeinde mit Schulen und ohne Beeinträchtigung ist die unbeschränkte Bewilligung zulässig. -/
 example : unbeschraenktZulaessig true nein = ja := by decide
+
+/-- Geltungsbeginn (§ 8 Fassung LGBl 95/2015): am Tag vor dem 19. November 2015 `offen`, am 19. November 2015 die heutige Regel. -/
+theorem geltung_grenze :
+    erteilungGeltend beispielBewerber ⟨2015, 11, 18⟩ = offen ∧ erteilungGeltend beispielBewerber ⟨2015, 11, 19⟩ = ja := by
+  decide
 
 end AustrianLawLean.SbgSSchG.Schischulbewilligung
