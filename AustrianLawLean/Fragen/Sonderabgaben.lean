@@ -3,7 +3,7 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 /-!
 # Fragen: Landes-Sonderabgaben für alle Eingaben (ORF-Zuschlag, Motorbootabgabe, Seuchenvorsorge, Bauabgabe)
 
-Beispielfragen zu `LandesAbg.SonderabgabenAllaussagen`. Die Antworten gelten im Modell von `LandesAbg.Sonderabgaben` (Stand 7. 12. 2026; Rundungen und die Werte ab 2027 als dort beschriebene Lesart).
+Beispielfragen zu `LandesAbg.SonderabgabenAllaussagen`. Die Antworten gelten im Modell von `LandesAbg.Sonderabgaben` (Stand 7. 12. 2026, die Vorschreibung der Bauabgabe 24. 12. 2026; Rundungen und die Werte ab 2027 als dort beschriebene Lesart).
 Jede Frage fragt nach allen Fällen und nennt ein Zahlenbeispiel. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -51,5 +51,22 @@ theorem frage_bau_erdgeschoss :
     (∀ s e u x, bauabgabe s e (u + x) ≤ bauabgabe s (e + x) u) ∧
     bauabgabe .geltend 0 100 = 65200 ∧ bauabgabe .geltend 100 0 = 130400 := by
   exact ⟨fun s e u x => bauabgabe_erdgeschoss_teurer s e u x, by decide⟩
+
+/-- **Frage:** Ich reiße mein altes Haus in der Steiermark ab und baue 2026 ein gleich großes. Für das alte Haus wurde nie eine Bauabgabe oder ein
+    Aufschließungsbeitrag vorgeschrieben. Muss ich die Bauabgabe zahlen?
+    **Antwort:** Ja, nach der Rechtsprechung des VwGH: Der Wortlaut des § 15 Abs 8 Z 1 Stmk. BauG („Wiedererrichtung von Gebäuden für dasselbe
+    Ausmaß“) ließe die Abgabe entfallen, der VwGH wendet ihn aber nur an, wenn für das alte Gebäude schon eine Abgabe entrichtet wurde
+    (2005/17/0005). Beispiel: je 100 m² Erdgeschoss und Obergeschoss, Bewilligung am 2. 3. 2026: 1.956 Euro. -/
+theorem frage_bau_wiedererrichtung :
+    let f : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
+    bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.wiedererrichtung f f .keinBeitrag) 0 = .betrag 195600 0 ∧
+    bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.wiedererrichtung f f .entrichtet) 0 = .entfaellt := by decide
+
+/-- **Frage:** Ich habe eine steirische Baubewilligung nicht genützt und die vorgeschriebene Bauabgabe schon bezahlt. Bekomme ich sie zurück, wenn ich
+    später auf demselben Grundstück kleiner baue?
+    **Antwort:** Nein: Sie wird nicht erstattet, sondern bei der späteren Bewilligung angerechnet (§ 15 Abs 1 Satz 3; VwGH 2007/17/0084). Im Modell bleibt
+    ein nicht verbrauchter Rest anrechenbar (Lesart). Beispiel: 2.000 Euro Guthaben, neue Abgabe 1.956 Euro: nichts zu zahlen, 44 Euro bleiben. -/
+theorem frage_bau_anrechnung :
+    bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.neubau ⟨⟨100, 100⟩, ⟨0, 0⟩⟩) 200000 = .betrag 0 4400 := by decide
 
 end AustrianLawLean.Fragen.Sonderabgaben

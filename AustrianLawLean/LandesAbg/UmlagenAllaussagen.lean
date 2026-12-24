@@ -17,27 +17,26 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 ## Was bewiesen ist (Aussagen mit `∀`)
 
 * **Jeder gelesene Satz liegt für jedes Jahr im Rahmen des § 7 FAG 2024** (`satz_hoechstens`, `satz_im_rahmen_jedes_jahr`), nicht nur
-  2026 und 2027. Vorbehalt: § 7 FAG 2024 gilt nach dem RIS nur vom 1. 1. 2024 bis zum 31. 12. 2028 (`NOR40258535`); die Befristung ist nicht modelliert, und für Oberösterreich (Gesetz ab 2017), Salzburg, die Steiermark und
-  Tirol hat das Modell keine Jahresgrenze, auch nicht nach unten. „Jedes Jahr“ heißt hier: jede natürliche Zahl, bei der `landesumlageSatz` einen Satz liefert, nicht: jedes Jahr, in dem das Gesetz so galt oder gilt. Die Sätze prüfen
+  2026 und 2027. § 7 FAG 2024 gilt nur vom 1. 1. 2024 bis zum 31. 12. 2028 (`NOR40258535`): außerhalb davon ist die Antwort `none`
+  (`rahmen_ausserhalb_fag`); „jedes Jahr“ heißt: nie „über dem Höchstsatz“, in den Jahren 2024 bis 2028 sogar „im Rahmen“ (`satz_im_rahmen_2024_2028`). Die Sätze prüfen
   die Tabelle des Modells (Konstanten, auch die Kärntner Staffel) gegen 7,66 %; für die Gesetzeslage sagen sie nur so viel, wie die Tabelle stimmt. Was `Umlagen` im Docstring von `ohne_festbetrag_im_rahmen` (»für alle Beträge folgt das aus Satz höchstens 7,66 %«, `satz_im_fag_rahmen`) nur nennt, ist hier bewiesen:
   ohne Festbetrag liegt die Umlage für jedes Land außer Oberösterreich, für das ein Satz gelesen ist, für jedes Jahr und jeden Ertragsanteil im Rahmen
-  (`umlage_ohne_festbetrag_im_rahmen`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
+  (`umlage_ohne_festbetrag_im_rahmen`; „im Rahmen“ nur 2024 bis 2028, sonst `none`). Wo kein Satz gelesen ist, gibt es für keinen Betrag eine Umlage im Modell
   (`ohne_satz_keine_umlage`), nie „im Rahmen“.
 * **Die Umlage ist in den Ertragsanteilen nicht fallend** (`landesumlage_mono`); ob ein Satz gelesen ist, hängt nicht vom Betrag ab
   (`landesumlage_gelesen_unabhaengig`).
 * **Kärnten:** der Satz nach Abschlag fällt mit dem Abschlag (`ktnSatz_anti`) und liegt nie über 7,0 % (`ktnSatz_hoechstens`); die
   Sätze fallen ab 2025 von Jahr zu Jahr nie (strenges Steigen zeigt nur das Beispiel zu `ktnSatz`) und bleiben 2025 bis 2028 unter 7,0 %, ab 2029 gilt 7,0 % (`kaernten_satz_nicht_fallend`,
   `kaernten_staffel_unter_gesetz`, `kaernten_ab_2029`).
-* **Oberösterreich, Festbetrag:** ab 2044 gibt es keinen Festbetrag, die Umlage liegt für jeden Betrag im Rahmen
-  (`ooe_ab_2044_im_rahmen`). Bis 2043 hat die Rechnung ohne Rundung die Schwelle 3 Mio. Euro geteilt durch 0,73 Prozentpunkte
+* **Oberösterreich, Festbetrag:** ab 2044 gibt es keinen Festbetrag, die Umlage ist dann höchstens 7,66 % (`ooe_ab_2044_ohne_festbetrag`; ein
+  Höchstsatz für diese Jahre ist nicht gelesen). 2024 bis 2028 hat die Rechnung ohne Rundung die Schwelle 3 Mio. Euro geteilt durch 0,73 Prozentpunkte
   (410 958 904,11 Euro; in Cent 73 mal Betrag mindestens 3 · 10¹²): ab ihr ist der Rahmen eingehalten (`ooe_ab_schwelle_im_rahmen`); mit 73 mal Betrag + 9999 unter 3 · 10¹² (höchstens 41 095 890 273 Cent, 138 Cent unter der Schwelle) ist der Rahmen
   überschritten (`ooe_unter_schwelle_ueber_rahmen`). Dazwischen (`ooe_rundung_nicht_monoton`) hängt das Ergebnis an der
   **Abrundung auf ganze Cent** (Annahme 1 in `Umlagen`, Lesart): Der Rahmen kann bei einem Cent mehr Ertragsanteilen wieder
   überschritten sein.
-* **Bezirksumlage:** nicht fallend in Grundlage und Hebesatz (`bezirksumlage_mono_grundlage`, `bezirksumlage_mono_hebesatz`); ein Hebesatz
-  ohne Verordnung ist genau einer bis 25 v. H. (`hebesatz_ohne_verordnung_gdw`) und dann ist die Umlage höchstens ein Viertel der
-  Berechnungsgrundlage (`bezirksumlage_ohne_verordnung_hoechstens_viertel`); mit einer Verordnung ist jeder Hebesatz zulässig
-  (`hebesatz_mit_verordnung`, Lesart: Das Modell setzt dem „höheren Hebesatz“ keine Grenze, der Wortlaut nennt keine Zahl).
+* **Bezirksumlage:** nicht fallend in Grundlage und Hebesatz (`bezirksumlage_mono_grundlage`, `bezirksumlage_mono_hebesatz`); ohne Verordnung
+  steht ein Hebesatz genau bis 25 v. H. im Rahmen (`hebesatz_ohne_verordnung_gdw`) und dann ist die Umlage höchstens ein Viertel der
+  Berechnungsgrundlage (`bezirksumlage_ohne_verordnung_hoechstens_viertel`).
 * **Aufteilung nach Finanzkraft** (Lesart: Die Gesetze von Oberösterreich und Kärnten sagen nur „richtet sich nach“ (Oö. § 2, K-LUG § 2 Abs 1), das Burgenländische § 3 Abs 1 und das Salzburger § 36 Abs 2 ALHG 2018 „im Verhältnis ihrer Finanzkraft“ (aufgeteilt); die Abrundung je Gemeinde und der Bruchteil der Summe aller Finanzkräfte sind die Annahme des Modells, so rechnet `anteil`): jeder Anteil
   ist in der Finanzkraft nicht fallend (`anteil_mono`), eine einzelne Gemeinde bekommt alles (`anteil_einzige_gemeinde`), und für **beliebig
   viele** Gemeinden verteilt die Rechnung nie mehr als den Gesamtbetrag (`anteile_summe_hoechstens`) und lässt höchstens
@@ -59,16 +58,16 @@ Dort sind die Gemeinden nach § 1 Abs 1 Oö. Bezirksumlagegesetz 1960 „zur Bes
   `Umlagen`); der Wortlaut des § 7 FAG 2024 und des § 1 Abs 2 Oö. Landesumlagegesetz 2008 regelt die Rundung nicht. Ohne Rundung
   (reine Rechnung) wäre der Rahmen genau ab 73 · Betrag ≥ 3 · 10¹² (Cent) eingehalten.
 * **Kein Land außer Oberösterreich kann den Rahmen mit dem gelesenen Satz verfehlen**, in keinem Jahr und bei keinem Betrag
-  (`umlage_ohne_festbetrag_im_rahmen`). Das gilt für die **gelesenen** Sätze; die Befristung des FAG 2024 (ab 2029) ist wie in `Umlagen`
-  nicht modelliert.
+  (`umlage_ohne_festbetrag_im_rahmen`; „im Rahmen“ sagt das Modell nur für 2024 bis 2028, sonst `none`). Das gilt für die **gelesenen**
+  Sätze.
 * **Das Modell verteilt nie zu viel, aber evtl. etwas weniger** (`anteile_summe_hoechstens`, `anteile_rest_hoechstens`): Wo `Umlagen`
   in Annahme 5 sagt, die Summe könne unter dem Gesamtbetrag liegen, ist hier die Schranke: höchstens ein Cent je Gemeinde ohne eine.
 
 ## Nicht modelliert
 
-Alles, was `Umlagen` unter „Nicht modelliert“ nennt (Befristung des FAG 2024, Einbehaltung in Teilbeträgen, Berechnungsgrundlage der
-Bezirksumlage als Eingabe), dazu: der Hebesatz der Bezirksumlage in ganzen v. H. (ein Hebesatz wie 24,5 v. H. ist im Modell nicht darstellbar), dass die Bezirksumlage nur die Gemeinden ohne die Städte mit eigenem Statut trifft (§ 1 Abs 1 Oö. Bezirksumlagegesetz 1960; die Landesumlage trifft sie), dass der Hebesatz im Kalenderjahr nur einmal geändert werden kann (§ 3 Abs 3), der „unbedingt notwendige Bedarf“ als Voraussetzung der Verordnung nach § 3 Abs 4 und der Bedarf der Bezirksgemeindeverbände überhaupt (§ 1 Abs 1, § 3 Abs 2 Satz 2), wie eine Landesregierung den Hebesatz nach § 3 Abs 4 Bezirksumlagegesetz festsetzt, und ob Rundungsreste
-verteilt werden (das Gesetz sagt es nicht). Der Zusammenhang von `finanzkraft` (Vorjahr) und `anteil` ist nicht bewiesen: `anteil` bekommt die Finanzkräfte als Eingabe. Die Berechnungsgrundlage der Bezirksumlage ist eine Eingabe in Cent.
+Alles, was `Umlagen` unter „Nicht modelliert“ nennt, dazu: wie eine Landesregierung den Hebesatz nach § 3 Abs 4 Bezirksumlagegesetz festsetzt und
+ob Rundungsreste verteilt werden (das Gesetz sagt es nicht). Der Zusammenhang von `finanzkraft` (Vorjahr) und `anteil` ist nicht bewiesen:
+`anteil` bekommt die Finanzkräfte als Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -94,12 +93,27 @@ theorem satz_hoechstens (l : Land) (j n : Nat) (h : landesumlageSatz l j = .hund
     `Umlagen.satz_im_fag_rahmen` zeigt das nur für 2026 und 2027. -/
 theorem satz_im_rahmen_jedes_jahr (l : Land) (j : Nat) : satzImRahmen l j ≠ some false := by
   unfold satzImRahmen
-  cases h : landesumlageSatz l j with
-  | hundertstelProzent n =>
-    have := satz_hoechstens l j n h
-    simp [this]
-  | geltenderWertNichtGelesen => simp
-  | nichtGefunden => simp
+  split
+  · cases h : landesumlageSatz l j with
+    | hundertstelProzent n =>
+      have := satz_hoechstens l j n h
+      simp [this]
+    | geltenderWertNichtGelesen => simp
+    | nichtGefunden => simp
+  · simp
+
+/-- In den Jahren 2024 bis 2028 liegt jeder gelesene Satz im Rahmen (nicht nur „nicht darüber“). -/
+theorem satz_im_rahmen_2024_2028 (l : Land) (j n : Nat) (h1 : 2024 ≤ j) (h2 : j ≤ 2028)
+    (h : landesumlageSatz l j = .hundertstelProzent n) : satzImRahmen l j = some true := by
+  have hg : fagGilt j = true := by simp [fagGilt]; omega
+  have := satz_hoechstens l j n h
+  simp [satzImRahmen, hg, h, this]
+
+/-- Vor 2024 und ab 2029 gibt das Modell für kein Land eine Antwort auf die Frage nach dem Rahmen (§ 33 Abs 1 Z 1 FAG 2024). -/
+theorem rahmen_ausserhalb_fag (l : Land) (j ea : Nat) (h : j < 2024 ∨ 2028 < j) :
+    satzImRahmen l j = none ∧ imFagRahmen l j ea = none := by
+  have hg : fagGilt j = false := by simp [fagGilt]; omega
+  simp [satzImRahmen, imFagRahmen, hg]
 
 /-- Wo im Modell kein Satz gelesen oder gefunden ist, gibt es für keinen Betrag eine Umlage und keine Antwort auf die Frage nach dem
     Rahmen (`none`, nicht „im Rahmen“). -/
@@ -112,8 +126,7 @@ theorem ohne_satz_keine_umlage (l : Land) (j ea : Nat) (h : ∀ n, landesumlageS
     | geltenderWertNichtGelesen => rfl
     | nichtGefunden => rfl
   refine ⟨h1, ?_⟩
-  unfold imFagRahmen
-  rw [h1]
+  simp [imFagRahmen, h1]
 
 /-- Außer in Oberösterreich (Festbetrag) ist die Umlage Ertragsanteile mal Satz, abgerundet. -/
 theorem landesumlage_ohne_festbetrag (l : Land) (j ea n : Nat) (hl : l ≠ .oberoesterreich)
@@ -127,22 +140,20 @@ theorem landesumlage_ohne_festbetrag (l : Land) (j ea n : Nat) (hl : l ≠ .ober
 theorem umlage_ohne_festbetrag_im_rahmen (l : Land) (j ea : Nat) (hl : l ≠ .oberoesterreich) :
     imFagRahmen l j ea ≠ some false := by
   unfold imFagRahmen
-  cases hs : landesumlageSatz l j with
-  | hundertstelProzent n =>
-    have hn := satz_hoechstens l j n hs
-    rw [landesumlage_ohne_festbetrag l j ea n hl hs]
-    simp only [fagHoechstsatz] at hn ⊢
-    have h1 : ea * n / 10000 * 10000 ≤ ea * n := Nat.div_mul_le_self _ _
-    have h2 : ea * n ≤ ea * 766 := Nat.mul_le_mul_left _ hn
-    intro hc
-    have hc := of_decide_eq_false (Option.some.inj hc)
-    omega
-  | geltenderWertNichtGelesen =>
-    have := (ohne_satz_keine_umlage l j ea (by intro m hm; rw [hs] at hm; cases hm)).2
-    unfold imFagRahmen at this
-    simp [landesumlage, hs] at this ⊢
-  | nichtGefunden =>
-    simp [landesumlage, hs]
+  split
+  · cases hs : landesumlageSatz l j with
+    | hundertstelProzent n =>
+      have hn := satz_hoechstens l j n hs
+      rw [landesumlage_ohne_festbetrag l j ea n hl hs]
+      simp only [fagHoechstsatz] at hn ⊢
+      have h1 : ea * n / 10000 * 10000 ≤ ea * n := Nat.div_mul_le_self _ _
+      have h2 : ea * n ≤ ea * 766 := Nat.mul_le_mul_left _ hn
+      intro hc
+      have hc := of_decide_eq_false (Option.some.inj hc)
+      omega
+    | geltenderWertNichtGelesen => simp [landesumlage, hs]
+    | nichtGefunden => simp [landesumlage, hs]
+  · simp
 
 /-- Die Landesumlage ist in den Ertragsanteilen nicht fallend: für dasselbe Land und Jahr ist sie bei mehr Ertragsanteilen nie kleiner. -/
 theorem landesumlage_mono (l : Land) (j ea ea' a b : Nat) (h : ea ≤ ea') (ha : landesumlage l j ea = some a)
@@ -201,23 +212,26 @@ theorem kaernten_ab_2029 (j : Nat) (h : 2029 ≤ j) : landesumlageSatz .kaernten
 
 /-! ## Oberösterreich: der Festbetrag und der Rahmen -/
 
-/-- Ab 2044 gibt es in Oberösterreich keinen Festbetrag mehr; die Umlage liegt für jeden Betrag der Ertragsanteile im Rahmen (6,93 % ≤ 7,66 %). Vorbehalt:
-    Der Rahmen von 7,66 % ist der des § 7 FAG 2024, das bis 31. 12. 2028 gilt; dass er später fortgilt, nimmt das Modell an (Befristung nicht modelliert). -/
-theorem ooe_ab_2044_im_rahmen (j ea : Nat) (h : 2044 ≤ j) : imFagRahmen .oberoesterreich j ea = some true := by
+/-- Ab 2044 gibt es in Oberösterreich keinen Festbetrag mehr; die Umlage ist dann für jeden Betrag der Ertragsanteile höchstens 7,66 % davon
+    (6,93 %). Ob dann noch ein bundesgesetzlicher Höchstsatz gilt, sagt das Modell nicht (`imFagRahmen` ist `none`). -/
+theorem ooe_ab_2044_ohne_festbetrag (j ea : Nat) (h : 2044 ≤ j) :
+    ∃ b, landesumlage .oberoesterreich j ea = some b ∧ b * 10000 ≤ ea * fagHoechstsatz ∧ imFagRahmen .oberoesterreich j ea = none := by
   have hf : ooeFestbetrag j = 0 := by simp [ooeFestbetrag]; omega
-  simp only [imFagRahmen, landesumlage, landesumlageSatz, hf]
-  have h1 : ea * 693 / 10000 * 10000 ≤ ea * 693 := Nat.div_mul_le_self _ _
-  refine congrArg some (decide_eq_true ?_)
-  unfold fagHoechstsatz
-  rw [Nat.add_zero]
-  exact Nat.le_trans h1 (Nat.mul_le_mul_left _ (by decide))
+  have hs : landesumlageSatz .oberoesterreich j = .hundertstelProzent 693 := by
+    simp [landesumlageSatz]; omega
+  refine ⟨ea * 693 / 10000, ?_, ?_, (rahmen_ausserhalb_fag _ _ _ (Or.inr (by omega))).2⟩
+  · simp [landesumlage, hs, hf]
+  · have h1 : ea * 693 / 10000 * 10000 ≤ ea * 693 := Nat.div_mul_le_self _ _
+    exact Nat.le_trans h1 (Nat.mul_le_mul_left _ (by decide))
 
-/-- Oberösterreich, bis 2043: Von Ertragsanteilen an, bei denen 73 mal Betrag (in Cent) mindestens 3 · 10¹² ist (ab 410 958 904,11 Euro),
+/-- Oberösterreich, 2024 bis 2028: Von Ertragsanteilen an, bei denen 73 mal Betrag (in Cent) mindestens 3 · 10¹² ist (ab 410 958 904,11 Euro),
     liegt die Umlage mit Festbetrag im Rahmen des § 7 FAG 2024 (Lesart: Höchstsatz auch für den Festbetrag, siehe `Umlagen`). -/
-theorem ooe_ab_schwelle_im_rahmen (j ea : Nat) (hj : j ≤ 2043) (h : 3000000000000 ≤ 73 * ea) :
+theorem ooe_ab_schwelle_im_rahmen (j ea : Nat) (hj0 : 2024 ≤ j) (hj : j ≤ 2028) (h : 3000000000000 ≤ 73 * ea) :
     imFagRahmen .oberoesterreich j ea = some true := by
   have hf : ooeFestbetrag j = 300000000 := by simp [ooeFestbetrag]; omega
-  simp only [imFagRahmen, landesumlage, landesumlageSatz, hf]
+  have hg : fagGilt j = true := by simp [fagGilt]; omega
+  have h17 : 2017 ≤ j := by omega
+  simp only [imFagRahmen, landesumlage, landesumlageSatz, hf, hg, h17, ite_true, Option.map_some]
   have h1 : ea * 693 / 10000 * 10000 ≤ ea * 693 := Nat.div_mul_le_self _ _
   refine congrArg some (decide_eq_true ?_)
   unfold fagHoechstsatz
@@ -228,12 +242,14 @@ theorem ooe_ab_schwelle_im_rahmen (j ea : Nat) (hj : j ≤ 2043) (h : 3000000000
   rw [h3]
   exact Nat.add_le_add h1 h2
 
-/-- Oberösterreich, bis 2043: Solange 73 mal Betrag (in Cent) um mehr als 9 999 unter 3 · 10¹² liegt (bis 410 958 902,73 Euro), überschreitet die
+/-- Oberösterreich, 2024 bis 2028: Solange 73 mal Betrag (in Cent) um mehr als 9 999 unter 3 · 10¹² liegt (bis 410 958 902,73 Euro), überschreitet die
     Umlage mit Festbetrag den Rahmen des § 7 FAG 2024 (gleiche Lesart). -/
-theorem ooe_unter_schwelle_ueber_rahmen (j ea : Nat) (hj : j ≤ 2043) (h : 73 * ea + 9999 < 3000000000000) :
+theorem ooe_unter_schwelle_ueber_rahmen (j ea : Nat) (hj0 : 2024 ≤ j) (hj : j ≤ 2028) (h : 73 * ea + 9999 < 3000000000000) :
     imFagRahmen .oberoesterreich j ea = some false := by
   have hf : ooeFestbetrag j = 300000000 := by simp [ooeFestbetrag]; omega
-  simp only [imFagRahmen, landesumlage, landesumlageSatz, hf]
+  have hg : fagGilt j = true := by simp [fagGilt]; omega
+  have h17 : 2017 ≤ j := by omega
+  simp only [imFagRahmen, landesumlage, landesumlageSatz, hf, hg, h17, ite_true, Option.map_some]
   have h1 := Nat.div_add_mod (ea * 693) 10000
   have h2 := Nat.mod_lt (ea * 693) (show 10000 > 0 by omega)
   refine congrArg some (decide_eq_false ?_)
@@ -262,22 +278,18 @@ theorem bezirksumlage_mono_hebesatz (g h h' : Nat) (hh : h ≤ h') : bezirksumla
   unfold bezirksumlage
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ hh)
 
-/-- Ohne Verordnung ist ein Hebesatz genau dann zulässig, wenn er höchstens 25 v. H. beträgt (§ 3 Abs 2 Bezirksumlagegesetz; Definitionssatz, ausgewiesen: entfaltet `bezirksHebesatzZulaessig`). -/
-theorem hebesatz_ohne_verordnung_gdw (h : Nat) : bezirksHebesatzZulaessig h false = true ↔ h ≤ 25 := by
-  simp [bezirksHebesatzZulaessig]
-
-/-- Mit einer Verordnung nach § 3 Abs 4 ist im Modell jeder Hebesatz zulässig (Definitionssatz, ausgewiesen; Lesart: Der Wortlaut nennt keine Zahl für den „höheren
-    Hebesatz“, das Modell setzt keine Grenze; es sagt nicht, welcher Hebesatz dem unbedingt notwendigen Bedarf entspricht). -/
-theorem hebesatz_mit_verordnung (h : Nat) : bezirksHebesatzZulaessig h true = true := by
-  simp [bezirksHebesatzZulaessig]
+/-- Ohne Verordnung steht „vom Gesetz gedeckt“ genau dann fest, wenn der Hebesatz höchstens 25 v. H. (2500 Hundertstel Prozent) beträgt. -/
+theorem hebesatz_ohne_verordnung_gdw (h : Nat) (b e : Grundlagen.Wertung.Wertung) :
+    hebesatzImRahmen h false b e = .ja ↔ h ≤ 2500 := by
+  rw [hebesatz_ja_gdw]; simp
 
 /-- Bei einem Hebesatz ohne Verordnung ist die Bezirksumlage höchstens ein Viertel der Berechnungsgrundlage. -/
-theorem bezirksumlage_ohne_verordnung_hoechstens_viertel (g h : Nat) (hz : bezirksHebesatzZulaessig h false = true) :
-    bezirksumlage g h * 4 ≤ g := by
-  have h25 := (hebesatz_ohne_verordnung_gdw h).1 hz
+theorem bezirksumlage_ohne_verordnung_hoechstens_viertel (g h : Nat) (b e : Grundlagen.Wertung.Wertung)
+    (hz : hebesatzImRahmen h false b e = .ja) : bezirksumlage g h * 4 ≤ g := by
+  have h25 := (hebesatz_ohne_verordnung_gdw h b e).1 hz
   unfold bezirksumlage
-  have h1 : g * h / 100 * 100 ≤ g * h := Nat.div_mul_le_self _ _
-  have h2 : g * h ≤ g * 25 := Nat.mul_le_mul_left _ h25
+  have h1 : g * h / 10000 * 10000 ≤ g * h := Nat.div_mul_le_self _ _
+  have h2 : g * h ≤ g * 2500 := Nat.mul_le_mul_left _ h25
   omega
 
 /-! ## Aufteilung nach Finanzkraft -/
@@ -364,13 +376,15 @@ theorem anteile_rest_beispiel :
 
 /-! ## Beispiele zu den allgemeinen Sätzen (konkrete Jahre und Beträge, erfundene Zahlen) -/
 
-/-- Zu `satz_im_rahmen_jedes_jahr` und `kaernten_ab_2029`: Kärnten 2040 und Tirol 2100 haben einen gelesenen Satz im Rahmen, Wien nie einen. -/
-example : satzImRahmen .kaernten 2040 = some true ∧ satzImRahmen .tirol 2100 = some true ∧ satzImRahmen .wien 2040 = none := by decide
+/-- Zu `satz_im_rahmen_2024_2028`, `rahmen_ausserhalb_fag` und `kaernten_ab_2029`: Kärnten und Tirol liegen 2028 im Rahmen, 2029 sagt das Modell
+    nichts, obwohl der Satz gelesen ist; Wien hat nie einen. -/
+example : satzImRahmen .kaernten 2028 = some true ∧ satzImRahmen .tirol 2028 = some true ∧ satzImRahmen .kaernten 2029 = none ∧
+    landesumlageSatz .tirol 2029 = .hundertstelProzent 746 ∧ satzImRahmen .wien 2026 = none := by decide
 
-/-- Zu `umlage_ohne_festbetrag_im_rahmen`: Salzburg schöpft den Höchstsatz aus; bei 1 234 567,89 Euro Ertragsanteilen im Jahr 2035 liegt die
-    Umlage trotzdem im Rahmen (Gleichheit zählt: „nicht übersteigen“), ebenso Tirol und Kärnten 2029. -/
-example : imFagRahmen .salzburg 2035 123456789 = some true ∧ imFagRahmen .tirol 2035 123456789 = some true ∧
-    imFagRahmen .kaernten 2029 123456789 = some true := by decide
+/-- Zu `umlage_ohne_festbetrag_im_rahmen`: Salzburg schöpft den Höchstsatz aus; bei 1 234 567,89 Euro Ertragsanteilen im Jahr 2028 liegt die
+    Umlage trotzdem im Rahmen (Gleichheit zählt: „nicht übersteigen“), ebenso Tirol und Kärnten. -/
+example : imFagRahmen .salzburg 2028 123456789 = some true ∧ imFagRahmen .tirol 2028 123456789 = some true ∧
+    imFagRahmen .kaernten 2028 123456789 = some true := by decide
 
 /-- Zu `landesumlage_ohne_festbetrag` und `landesumlage_gelesen_unabhaengig`: Steiermark 2030, 1 234 567,89 Euro Ertragsanteile, 7,66 %: abgerundet
     94 567,90 Euro (9 456 790 Cent, genau 9 456 790,0374 Cent); für Wien (Landesumlage nicht gefunden) rechnet das Modell bei keinem Betrag eine Umlage, für die Steiermark bei jedem. -/
@@ -397,9 +411,8 @@ example : landesumlageSatz .burgenland 2024 = .hundertstelProzent 760 ∧ landes
     landesumlageSatz .burgenland 2023 = .geltenderWertNichtGelesen ∧ landesumlageSatz .burgenland 2029 = .geltenderWertNichtGelesen ∧
     satzImRahmen .burgenland 2029 = none := by decide
 
-/-- Zu `ooe_ab_2044_im_rahmen`: Ab 2044 ist selbst bei null Ertragsanteilen nichts zu überschreiten; bis 2043 bleibt bei null Ertragsanteilen der
-    Festbetrag von 3 Mio. Euro, und der überschreitet den Rahmen (der Rahmen ist dann 0, Lesart in `Umlagen`). -/
-example : imFagRahmen .oberoesterreich 2044 0 = some true ∧ imFagRahmen .oberoesterreich 2043 0 = some false := by decide
+/-- Zu `ooe_ab_2044_ohne_festbetrag`: 2044 ist die Umlage bei null Ertragsanteilen null, 2043 sind es noch die 3 Mio. Euro Festbetrag. -/
+example : landesumlage .oberoesterreich 2044 0 = some 0 ∧ landesumlage .oberoesterreich 2043 0 = some 300000000 := by decide
 
 /-- Zu `ooe_ab_schwelle_im_rahmen` und `ooe_unter_schwelle_ueber_rahmen`: 41 095 890 411 Cent (410 958 904,11 Euro) ist die kleinste Zahl mit
     73 mal Betrag ≥ 3 · 10¹²; dort ist der Rahmen eingehalten, bei 41 095 890 273 Cent nicht. -/
@@ -407,9 +420,9 @@ example : 3000000000000 ≤ 73 * 41095890411 ∧ 73 * 41095890410 < 300000000000
     imFagRahmen .oberoesterreich 2026 41095890411 = some true ∧ imFagRahmen .oberoesterreich 2026 41095890273 = some false := by decide
 
 /-- Zu `bezirksumlage_mono_grundlage`, `bezirksumlage_mono_hebesatz` und `bezirksumlage_ohne_verordnung_hoechstens_viertel`: Grundlage 40 Mio.
-    Euro: 25 v. H. sind 10 Mio. Euro, genau ein Viertel; 26 v. H. (nur mit Verordnung) sind mehr als ein Viertel. -/
-example : bezirksumlage 4000000000 25 = 1000000000 ∧ bezirksumlage 4000000000 26 > 1000000000 ∧
-    bezirksHebesatzZulaessig 25 false = true ∧ bezirksHebesatzZulaessig 26 false = false ∧ bezirksHebesatzZulaessig 26 true = true := by decide
+    Euro: 25 v. H. sind 10 Mio. Euro, genau ein Viertel; 25,01 v. H. sind mehr als ein Viertel. -/
+example : bezirksumlage 4000000000 2500 = 1000000000 ∧ bezirksumlage 4000000000 2501 > 1000000000 ∧
+    hebesatzImRahmen 2500 false .offen .offen = .ja ∧ hebesatzImRahmen 2501 false .offen .offen = .nein := by decide
 
 /-- Zu `anteil_mono` und `anteil_einzige_gemeinde`: Umlage 100 000 Euro, Finanzkraft 3, 7 und 10 von 20: 15 000, 35 000 und 50 000 Euro (zusammen
     ganz verteilt); eine einzelne Gemeinde bekommt alles. -/

@@ -1,6 +1,7 @@
 import AustrianLawLean.LandesAbg.Naturabgaben
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Weitere Landes- und Gemeindeabgaben: ORF-Beitrag-Abgaben, Sportförderung, Umweltabgabe, Motorboot, Seuchenvorsorge, Kur, Bauabgabe
@@ -23,7 +24,7 @@ Kärnten Motorbootabgabe (Betrag im Gesetz, LGBl. Nr. 40/2026) und Niederösterr
 | Kärnten | Motorbootabgabe, K-MBAG 1992 §§ 1, 3, 6; Verordnung LGBl. Nr. 93/2024 (Landesgesetzblatt-Suche, `LGBLA_KA_20241211_93`) | `LKT40009760`, `LKT40010567` (§ 3 bis 31. 12. 2026), `LKT40021124` (§ 3 ab 1. 1. 2027), `LKT40010568` (§ 6 bis 31. 12. 2026), `LKT40021125` (§ 6 ab 1. 1. 2027), `LKT40019993` |
 | Niederösterreich | Seuchenvorsorgeabgabe, NÖ Seuchenvorsorgeabgabegesetz §§ 1 bis 5; Kundmachung LGBl. Nr. 53/2026 | `LNO40004029`, `LNO40021092`, `LNO40063387`, `LNO40004033` |
 | Steiermark | Kurabgabe, Kurabgabegesetz 1980 §§ 1 bis 4; Landes-Kurabgabeverordnung 2024 | `LST40010270`, `LST40022624`, `LST40010272`, `LST40010273`, `LST40033238` |
-| Steiermark | Bauabgabe, Stmk. Baugesetz § 15; Verordnung LGBl. Nr. 23/2025 | `LST40031259`, `LST40034248` |
+| Steiermark | Bauabgabe, Stmk. Baugesetz § 15; Verordnungen LGBl. Nr. 23/2022 (bis 31. 12. 2024) und LGBl. Nr. 23/2025 | `LST40031259`, `LST40028985`, `LST40034248` |
 
 ## Die Abgaben im Überblick
 
@@ -38,7 +39,7 @@ Kärnten Motorbootabgabe (Betrag im Gesetz, LGBl. Nr. 40/2026) und Niederösterr
 | Kärnten, Motorbootabgabe | zugelassene Motorfahrzeuge und Schwimmkörper mit Maschinenantrieb auf öffentlichen Gewässern | je Monat 1,25 Euro (nur E-Antrieb) oder 1,90 Euro je kW (Gesetz bis 31. 12. 2026), geltend seit 1. 1. 2025 1,64 Euro und 2,49 Euro je kW (Verordnung LGBl. Nr. 93/2024); ab 1. 1. 2027 2,46 Euro und 3,74 Euro je kW (Gesetz) | im gelesenen Wortlaut nicht untersucht | Gebietskörperschaften, Feuerwehr, Rettung, unter 1 kW, E-Antrieb unter 4,4 kW, ausschließlich gewerbsmäßige Verwendung (jährliche Einnahmen über 5.000 Euro, geltend 6.540 Euro nach der Verordnung, ab 1. 1. 2027 über 7.000 Euro, und über 70 Betriebsstunden) u. a. (§ 3) |
 | Niederösterreich, Seuchenvorsorgeabgabe | zugeteiltes Restmüllbehältervolumen eines Grundstücks im Pflichtbereich | 15,00 Euro für angefangene 3.500 Liter, 4,40 Euro je weitere angefangene 1.000 Liter (Gesetz und 2026); ab 1. 1. 2027 16,90 Euro und 5,00 Euro (Kundmachung) | Grundstückseigentümer (§ 5) | – |
 | Steiermark, Kurabgabe | Übernachtung im Kurort | höchstens 1 Euro (Gesetz); Verordnung je Kurort 0,40 bis 1,00 Euro | der Kurgast (§ 2) | Hauptwohnsitz im Kurort, Kinder bis zur Vollendung des 15. Lebensjahres, Aufenthalt über ein Jahr u. a. (§ 2 Abs 2) |
-| Steiermark, Bauabgabe | Baubewilligung | Einheitssatz mal Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte): 11,40 Euro je m² (Gesetz), 13,04 Euro (Verordnung LGBl. Nr. 23/2025) | Bauwerber (§ 15 Abs 1) | Wiedererrichtung, Nebengebäude (Abs 8); landwirtschaftliche Betriebsobjekte nur 25 % (Abs 7) |
+| Steiermark, Bauabgabe | Baubewilligung | Einheitssatz mal Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte): 11,40 Euro je m² (Verordnung LGBl. Nr. 23/2022, ab 1. 1. 2022), 13,04 Euro (Verordnung LGBl. Nr. 23/2025, ab 1. 1. 2025) | Bauwerber (§ 15 Abs 1) | Wiedererrichtung (nur nach schon entrichteter Abgabe), Nebengebäude (Abs 8); landwirtschaftliche Betriebsobjekte nur 25 % (Abs 7); Anrechnung (Abs 1) |
 
 Zitate (Wortlaut RIS):
 * **Kärnten, K-LMFG 2024, § 3 (`LKT40018503`):** „Die Abgabe beträgt 30 vH der Bemessungsgrundlage.“ und „Die Abgabenbeträge sind auf volle zehn Cent auf- oder abzurunden“.
@@ -53,8 +54,19 @@ Zitate (Wortlaut RIS):
 * **Steiermark, Kurabgabegesetz 1980, § 3 Abs 1 (`LST40010272`):** „Die Kurabgabe darf den Höchstbetrag von 1 Euro für die Übernachtung nicht überschreiten.“
 * **Steiermark, Baugesetz § 15 (`LST40031259`):** „Die Bauabgabe errechnet sich aus dem Produkt von Einheitssatz je Quadratmeter und der Bruttogeschoßfläche.“ „Dabei sind Erdgeschosse zur Gänze, die übrigen Geschosse (Tiefgaragengeschosse, Keller, Obergeschosse, Dachgeschosse u. dgl.) zur Hälfte zu berechnen.“
 
+* **Steiermark, Baugesetz § 15 Abs 1 Satz 3, Abs 2, 7 und 8 (`LST40031259`):** „Wird von der Baubewilligung nicht Gebrauch gemacht, so ist die vorgeschriebene Bauabgabe bei späteren Baubewilligungen auf demselben Grundstück anzurechnen.“; „Bei Zu- und Umbauten ist die Bauabgabe entsprechend der neugewonnenen Bruttogeschoßfläche zu berechnen.“; „Bei der Errichtung von Betriebsobjekten für die land- und forstwirtschaftliche Nutzung sind für Geschoßflächen, die nicht dem Wohnen dienen, von der errechneten Bauabgabe nur 25 Prozent vorzuschreiben.“; „Die Vorschreibung der Bauabgabe entfällt: 1. bei der Wiedererrichtung von Gebäuden für dasselbe Ausmaß; 2. bei Nebengebäuden.“
+* **Steiermark, Baugesetz § 4 Z 64 (`LST40035829`) und § 119 Abs 8 (`LST40011034`):** „Zubau: die Vergrößerung einer bestehenden baulichen Anlage der Höhe, Länge oder Breite nach bis zur Verdoppelung der bisherigen Geschoßflächen“ und „Bisher vorgeschriebene Aufschließungsbeiträge sind bei der Vorschreibung der Bauabgabe anzurechnen.“
+  Die Fassung vor dem 1. 1. 2022 (`LST40025377`) lautete in diesen Sätzen gleich, der Einheitssatz war 10 Euro.
+
 ## Rechtsprechung
 
+* VwGH 28. 8. 2007, 2007/17/0084 (ECLI:AT:VWGH:2007:2007170084.X01): Abgabentatbestand ist die Erteilung der Baubewilligung; wird von ihr nicht Gebrauch gemacht, wird die Abgabe nicht zurückgezahlt, sondern bei späteren Baubewilligungen angerechnet.
+* VwGH 26. 2. 2026, Ro 2023/13/0022 (ECLI:AT:VWGH:2026:RO2023130022.J02): Die Anrechnung gilt auch, wenn die Baubewilligung nur zum Teil genützt wird. J03: Bei einer Teilung des Grundstücks geht der Anrechnungsanspruch anteilig auf die neuen Grundstücke über.
+* VwGH 26. 4. 1999, 99/17/0142 (ECLI:AT:VWGH:1999:1999170142.X02): »Die Abgabenpflicht gem § 15 Stmk BauG 1995 tritt nur für die zusätzlich gewonnene Fläche ein.«
+* VwGH 8. 9. 2005, 2005/17/0005 (ECLI:AT:VWGH:2005:2005170005.X01): § 15 Abs 8 Z 1 kommt nur zum Tragen, wenn für das Gebäude, an dessen Stelle wiedererrichtet wird, bereits eine Abgabe entrichtet wurde (ebenso 20. 11. 2002, 97/17/0499, und 29. 5. 2006, 2002/17/0005).
+* VwGH 5. 7. 2004, 2004/17/0034 (ECLI:AT:VWGH:2004:2004170034.X02): kein Entfall, wenn für den Altbestand weder eine Bauabgabe entrichtet noch ein Aufschließungsbeitrag auch nur vorgeschrieben wurde. X01: Abbruch und Neubau sind kein Zubau.
+* VwGH 18. 6. 2001, 2001/17/0079 (ECLI:AT:VWGH:2001:2001170079.X03): „dem Wohnen dienen“ in Abs 7 ist weit zu verstehen, auch Flächen, die dem Wohnen nur mittelbar zugutekommen.
+* Stand der Suche (24. 12. 2026): `ris.py judikatur "BauG Stmk 1995 §15"` bei VwGH (45 Rechtssätze) und LVwG (14, nur überflogen); zum Oö. Bezirksumlagegesetz beim VwGH ein Rechtssatz ohne Bezug zur Umlage selbst, beim VfGH keiner.
 * VwGH 26. 9. 2024, Ra 2022/13/0106 (NÖ Seuchenvorsorgeabgabegesetz § 3, § 4, § 5): Rechtssatz: Der Abgabenanspruch entsteht, sobald einem Grundstück ein jährliches Restmüllbehältervolumen zugeteilt
   (oder für ein Grundstück vereinbart) wurde (so auch VwGH 10. 8. 2010, 2007/17/0012); die Vorschreibung muss nicht an alle Miteigentümer ergehen, die Abgabe ist im Verhältnis der zugeteilten Volumina aufzuteilen.
 * VwGH 14. 10. 2015, 2013/17/0137 (Kärnten, K-MBAG § 3 Abs 3): Rechtssatz: Die Einnahmen aus ausschließlich gewerbsmäßiger Verwendung sind fortlaufend aufzuzeichnen und bis längstens 31. Dezember des folgenden Jahres vorzulegen,
@@ -73,16 +85,30 @@ Zitate (Wortlaut RIS):
   steht nur der Titel, der Wortlaut in der Landesgesetzblatt-Suche); ab 1. 1. 2027 nennt das Gesetz selbst 2,46 Euro und 3,74 Euro je kW, das Modell nimmt das auch als geltenden Wert 2027 (keine spätere Verordnung gefunden; die Verordnung LGBl. Nr. 93/2024 steht im RIS am 1. 1. 2027 noch ohne Außerkrafttreten, Lesart: das Gesetz nennt die Beträge selbst und geht vor; `motorboot_drei_werte`).
 * **Niederösterreich, Seuchenvorsorgeabgabe: Die Kundmachung LGBl. Nr. 53/2026 setzt die Beträge ab 1. 1. 2027 auf 16,90 und 5,00 Euro** (bisher 15,00 und 4,40 Euro, `noe_seuche_stufen`); das bestehende Verzeichnis nannte keinen Betrag.
 * **Steiermark, Bauabgabe: Grundbetrag 11,40 Euro, geltend 13,04 Euro je m²** (Verordnung LGBl. Nr. 23/2025, `stmk_bau_einheitssatz`); der Betrag richtet sich nach der Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte).
+* **Steiermark, Bauabgabe: Der Wortlaut befreit mehr als der VwGH.** Die Wiedererrichtung im selben Ausmaß ist nur befreit, wenn für das alte Gebäude schon gezahlt wurde (siehe „Spannungen“).
 * **Steiermark, Kurabgabe:** Im Modul `TourismusAbg.Naechtigungsabgabe` war sie ausdrücklich nicht modelliert; hier ist der Rahmen (höchstens 1 Euro) und die Befreiung der unter 15-Jährigen abgebildet. Die Sätze je Kurort stehen in der Verordnung (z. B. 0,40 Euro Die Krakau, 1,00 Euro Altaussee), das Modell nimmt den Satz als Eingabe.
 
 **Annahmen:** (1) Beträge in Cent. (2) ORF-Beitrag-Abgaben: `anzahl` ist die Zahl der ORF-Beiträge (ein Haushalt: 1); Deckelung und Aufteilung auf Länder nach Arbeitslöhnen (Kärnten § 3 Abs 3, Tirol § 2 Abs 2) sind nicht modelliert.
 Der Beitrag je ORF-Beitrag ist `ORFBeitrG.Beitragspflicht.beitragMonat` (15,30 Euro). (3) Wiener Sportförderungsbeitrag: Der Beitrag wird auf das Entgelt ohne Umsatzsteuer berechnet (§ 5 Abs 2) und abgerundet (Rundung nicht geregelt); der Bruttonutzen aus Speisen und Getränken
 zählt zu sieben Zehnteln (§ 5 Abs 3, ohne Bedienungsentgelt). (4) Motorbootabgabe: `kwZehntel` ist die Antriebsleistung in Zehntel kW; die Abgabe je kW wird auf ganze Cent abgerundet (Rundung nicht geregelt); der Satz für E-Antrieb ist ein fester Monatsbetrag. Die Rundung der Abschläge des Kärntner Zweitwohnungsabgabegesetzes 2027 steht in `LandesAbg.Wohnsitzabgaben`.
 (5) Seuchenvorsorgeabgabe: Das Volumen ist in Litern; bei einem Volumen über 3.500 Liter kommt je weitere angefangene 1.000 Liter der Steigerungsbetrag hinzu; bei Volumen null fällt nichts an. (6) Bauabgabe: ganze m², der Betrag wird abgerundet;
-die Verringerung auf 25 % für Betriebsobjekte (Abs 7) und die Entfall-Fälle (Abs 8) sind Eingaben. (7) Kurabgabe: Alter in vollendeten Jahren; „bis zur Vollendung des 15. Lebensjahres“ gilt für Alter unter 15 (Lesart).
+die Funktion `bauabgabe` rechnet nur die Formel des Abs 3; Abs 1 Satz 3, Abs 2, 7 und 8 bildet `bauabgabeVorschreibung` ab. (6a) `bauabgabeVorschreibung`: Maßgeblich ist der Tag der Baubewilligung (2007/17/0084). Beim Zu- und Umbau sind die neu gewonnenen Flächen die Zunahme je Geschoßart; wachsen die einen und schrumpfen die anderen, ist das Ergebnis offen. Die 25 % des Abs 7 werden auf die nach Abs 3 gewichtete Fläche angewandt, gerundet wird einmal nach unten (Rundung nicht geregelt). Bei der Wiedererrichtung wird „dasselbe Ausmaß“ je Geschoßart und Flächenart verglichen; die Anwendung von 99/17/0142 auf die Mehrfläche ist eine Lesart. Ein Anrechnungsrest bleibt für spätere Bewilligungen (Lesart). Nach § 4 Z 64 Stmk. BauG (Zubau nur „bis zur Verdoppelung der bisherigen Geschoßflächen“, gemessen an der ungewichteten Gesamtfläche, Lesart) ist eine größere Erweiterung offen. Ob etwas ein Nebengebäude ist (§ 4 Z 47: eingeschoßig, ebenerdig, unbewohnbar, untergeordnet, höchstens 3,0 m Geschoßhöhe, 5,0 m Firsthöhe und 40 m² bebaute Fläche), ist eine Eingabe. (7) Kurabgabe: Alter in vollendeten Jahren; „bis zur Vollendung des 15. Lebensjahres“ gilt für Alter unter 15 (Lesart).
+
+## Spannungen
+
+### Die Bauabgabe entfällt bei der Wiedererrichtung nur, wenn für das alte Gebäude schon gezahlt wurde
+
+**Art:** Einschränkung
+
+**Wortlaut:** § 15 Abs 8 Z 1 Stmk. BauG: „Die Vorschreibung der Bauabgabe entfällt: 1. bei der Wiedererrichtung von Gebäuden für dasselbe Ausmaß“ (`LST40031259`)
+
+**Rechtsprechung:** VwGH 8. 9. 2005, 2005/17/0005: »§ 15 Abs. 8 Z 1 Stmk BauG 1995 ist in verfassungskonformer Interpretation dahingehend zu verstehen, dass er nur zum Tragen kommt, wenn für das Gebäude, an dessen Stelle das neue Gebäude wieder errichtet wurde, bereits eine Aufschließungsabgabe entrichtet wurde«
+
+**Modell:** folgt der Rechtsprechung: `bauabgabeVorschreibung` mit `Altbestand.keinBeitrag` schreibt die volle Abgabe vor (`wiedererrichtung_ohne_beitrag_wie_neubau`); der Wortlaut ließe sie entfallen.
 
 ## Nicht modelliert
 
+* Bauabgabe: Baubewilligungen vor dem 1. 1. 2022, die Änderung oder Aufhebung des Bewilligungsbescheids (VwGH Ra 2018/16/0068), die Haftung und das Pfandrecht (Abs 1 Satz 2), die Zweckbindung (Abs 6), die Aufteilung des Anrechnungsanspruchs bei Grundstücksteilung (Eingabe ist der Anteil), der Zu- oder Umbaubegriff im Übrigen, die Nebengebäude-Merkmale und „dem Wohnen dienend“ (Eingaben).
 * Die Anrechnung von Gebühren und die Herabsetzung bei der Wiener Umweltabgabe, die Abgaben auf Abwasser und Müll im Einzelnen (Satz, Menge, Pauschalen).
 * Die Deckelung der Unternehmer (100 ORF-Beiträge), die Aufteilung nach Arbeitslöhnen, die Vergütung der ORF-Beitrags Service GmbH (Kärnten 2,2 vH, Tirol 2,2 v. H., Salzburg 3,25 %).
 * Die weiteren Ausnahmen der Motorbootabgabe (modelliert ist nur die Einnahmengrenze der Gewerbsmäßigkeit, `gewerbsmaessigAnzunehmen`; als geltender Wert 2026 der Mindestbetrag der Verordnung LGBl. Nr. 93/2024 von 6.540 Euro), die Frist zur Geltendmachung der Gewerbsmäßigkeit.
@@ -93,7 +119,7 @@ die Verringerung auf 25 % für Betriebsobjekte (Abs 7) und die Entfall-Fälle (A
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Weitere Landes- und Gemeindeabgaben: ORF-Beitrag-Abgaben (Kärnten Musikschulförderbeitrag 30 vH, Steiermark Kultur- und Sportförderungsabgabe 4,70 Euro, Tirol Kulturförderungsabgabe 20 vH), Salzburger Landes-Rundfunkabgabe, Wiener Sportförderungsbeitrag (10 vH bis 28. 2. 2026, 12,5 vH ab 1. 3. 2026), Rahmen der Wiener Umweltabgabe, Kärntner Motorbootabgabe (Gesetz beider Fassungen und Verordnung LGBl. Nr. 93/2024 mit 1,64 und 2,49 Euro, Einnahmengrenze der Gewerbsmäßigkeit 5.000, geltend 6.540 und ab 2027 7.000 Euro), NÖ Seuchenvorsorgeabgabe (Gesetz, 2026 und ab 2027), Steiermärkische Kurabgabe (Rahmen und Befreiung) und Bauabgabe (Einheitssatz 11,40 und 13,04 Euro); Burgenland Windkraft-/PV-Abgabe nicht modelliert; VwGH Ra 2022/13/0106, 2007/17/0012, 2013/17/0137 | `orf_haushalt`, `ohne_beitrag_keine_abgabe`, `kaernten_wie_burgenland`, `stmk_je_beitrag`, `salzburg_rundfunk_gesetz`, `wien_sport_stand`, `wien_sport_bruttonutzen`, `wien_umwelt_rahmen`, `motorboot_drei_werte`, `motorboot_befreiung`, `motorboot_gewerbe_grenze`, `noe_seuche_stufen`, `noe_seuche_geltend_ab_2027`, `kurabgabe_befreiung`, `stmk_bau_einheitssatz`, `bau_einheitssatz_ausgewiesen`
+-- Modultabelle: Weitere Landes- und Gemeindeabgaben: ORF-Beitrag-Abgaben (Kärnten Musikschulförderbeitrag 30 vH, Steiermark Kultur- und Sportförderungsabgabe 4,70 Euro, Tirol Kulturförderungsabgabe 20 vH), Salzburger Landes-Rundfunkabgabe, Wiener Sportförderungsbeitrag (10 vH bis 28. 2. 2026, 12,5 vH ab 1. 3. 2026), Rahmen der Wiener Umweltabgabe, Kärntner Motorbootabgabe (Gesetz beider Fassungen und Verordnung LGBl. Nr. 93/2024 mit 1,64 und 2,49 Euro, Einnahmengrenze der Gewerbsmäßigkeit 5.000, geltend 6.540 und ab 2027 7.000 Euro), NÖ Seuchenvorsorgeabgabe (Gesetz, 2026 und ab 2027), Steiermärkische Kurabgabe (Rahmen und Befreiung) und Bauabgabe (Einheitssatz 11,40 und 13,04 Euro); Burgenland Windkraft-/PV-Abgabe nicht modelliert; VwGH Ra 2022/13/0106, 2007/17/0012, 2013/17/0137, zur Bauabgabe 99/17/0142, 2005/17/0005, 2007/17/0084, Ro 2023/13/0022 | `orf_haushalt`, `ohne_beitrag_keine_abgabe`, `kaernten_wie_burgenland`, `stmk_je_beitrag`, `salzburg_rundfunk_gesetz`, `wien_sport_stand`, `wien_sport_bruttonutzen`, `wien_umwelt_rahmen`, `motorboot_drei_werte`, `motorboot_befreiung`, `motorboot_gewerbe_grenze`, `noe_seuche_stufen`, `noe_seuche_geltend_ab_2027`, `kurabgabe_befreiung`, `stmk_bau_einheitssatz`, `bau_einheitssatz_ausgewiesen`
 
 namespace AustrianLawLean.LandesAbg.Sonderabgaben
 
@@ -228,6 +254,110 @@ def bauEinheitssatz (s : Stufe) : Nat :=
 /-- Die Bauabgabe in Cent: Einheitssatz mal Bruttogeschoßfläche (Erdgeschoss ganz, übrige Geschosse zur Hälfte), abgerundet. -/
 def bauabgabe (s : Stufe) (erdgeschoss uebrige : Nat) : Nat :=
   bauEinheitssatz s * (2 * erdgeschoss + uebrige) / 2
+
+/-! ### Steiermark: die Vorschreibung der Bauabgabe (§ 15 Abs 1, 2, 7 und 8 Stmk. BauG) -/
+
+/-- Bruttogeschoßflächen in m²: Erdgeschoss und übrige Geschosse (Abs 3). -/
+structure Flaeche where
+  erdgeschoss : Nat
+  uebrige : Nat
+  deriving DecidableEq, Repr
+
+/-- Die nach Abs 3 gewichtete Fläche in halben m²: Erdgeschoss ganz, übrige Geschosse zur Hälfte. -/
+def Flaeche.gewichtet (f : Flaeche) : Nat := 2 * f.erdgeschoss + f.uebrige
+
+/-- Die Flächen eines Vorhabens: `voll` zählt ganz, `wirtschaft` sind die nicht dem Wohnen dienenden Flächen land- und forstwirtschaftlicher
+Betriebsobjekte (Abs 7, nur 25 %). -/
+structure BauFlaechen where
+  voll : Flaeche
+  wirtschaft : Flaeche
+  deriving DecidableEq, Repr
+
+/-- Die errechnete Bauabgabe in Cent (Abs 3 und 7), einmal abgerundet. -/
+def errechnet (einheitssatz : Nat) (f : BauFlaechen) : Nat :=
+  einheitssatz * (4 * f.voll.gewichtet + f.wirtschaft.gewichtet) / 8
+
+/-- Jede der vier Flächen von `a` ist höchstens die von `b`. -/
+def BauFlaechen.le (a b : BauFlaechen) : Bool :=
+  decide (a.voll.erdgeschoss ≤ b.voll.erdgeschoss ∧ a.voll.uebrige ≤ b.voll.uebrige ∧
+    a.wirtschaft.erdgeschoss ≤ b.wirtschaft.erdgeschoss ∧ a.wirtschaft.uebrige ≤ b.wirtschaft.uebrige)
+
+/-- Die Geschoßflächen insgesamt, ungewichtet. -/
+def BauFlaechen.gesamt (a : BauFlaechen) : Nat :=
+  a.voll.erdgeschoss + a.voll.uebrige + a.wirtschaft.erdgeschoss + a.wirtschaft.uebrige
+
+/-- Die Zunahme je Fläche (für `a.le b`). -/
+def BauFlaechen.zuwachs (a b : BauFlaechen) : BauFlaechen :=
+  ⟨⟨b.voll.erdgeschoss - a.voll.erdgeschoss, b.voll.uebrige - a.voll.uebrige⟩,
+   ⟨b.wirtschaft.erdgeschoss - a.wirtschaft.erdgeschoss, b.wirtschaft.uebrige - a.wirtschaft.uebrige⟩⟩
+
+/-- Was für den Altbestand an Bauabgabe oder Aufschließungsbeitrag geschehen ist. -/
+inductive Altbestand where
+  | entrichtet
+  /-- Vorgeschrieben, aber nicht entrichtet: die Rechtssätze entscheiden das nicht. -/
+  | nurVorgeschrieben
+  /-- Weder entrichtet noch vorgeschrieben. -/
+  | keinBeitrag
+  deriving DecidableEq, Repr
+
+/-- Die Art des bewilligten Vorhabens. -/
+inductive Vorhaben where
+  | neubau (flaechen : BauFlaechen)
+  /-- Zu- oder Umbau (Abs 2): Bestand vorher und nachher. -/
+  | zuOderUmbau (vorher nachher : BauFlaechen)
+  /-- Wiedererrichtung eines Gebäudes (Abs 8 Z 1). -/
+  | wiedererrichtung (alt neu : BauFlaechen) (altbestand : Altbestand)
+  /-- Nebengebäude (Abs 8 Z 2). -/
+  | nebengebaeude
+  deriving DecidableEq, Repr
+
+/-- Das Ergebnis der Vorschreibung. -/
+inductive BauVorschreibung where
+  /-- Vorzuschreiben sind `cent`; `rest` bleibt für spätere Bewilligungen anrechenbar. -/
+  | betrag (cent rest : Nat)
+  /-- Die Vorschreibung entfällt (Abs 8). -/
+  | entfaellt
+  /-- Gesetz und Rechtssätze entscheiden den Fall nicht. -/
+  | offen
+  /-- Baubewilligung vor dem 1. 1. 2022: Fassung nicht modelliert. -/
+  | vorDemFassungsstand
+  deriving DecidableEq, Repr
+
+/-- Der Einheitssatz am Tag der Baubewilligung in Cent je m²: 11,40 Euro ab 1. 1. 2022 (LGBl. Nr. 23/2022), 13,04 Euro ab 1. 1. 2025
+(LGBl. Nr. 23/2025, am 7. 4. 2025 kundgemacht und rückwirkend in Kraft). `none` davor. -/
+def bauEinheitssatzAm (bewilligung : Grundlagen.Datum) : Option Nat :=
+  if Grundlagen.Datum.lt bewilligung ⟨2022, 1, 1⟩ then none
+  else if Grundlagen.Datum.lt bewilligung ⟨2025, 1, 1⟩ then some 1140
+  else some 1304
+
+/-- Die Fläche, für die abzurechnen ist, mit der Anrechnung eines Guthabens (Abs 1 Satz 3): nie unter null, keine Erstattung. -/
+def mitAnrechnung (einheitssatz guthaben : Nat) (f : BauFlaechen) : BauVorschreibung :=
+  .betrag (errechnet einheitssatz f - guthaben) (guthaben - errechnet einheitssatz f)
+
+/-- Die Vorschreibung der Bauabgabe. `bewilligung`: Tag der Baubewilligung; `guthaben`: anrechenbare, für nicht oder nur teilweise genützte
+frühere Bewilligungen auf demselben Grundstück vorgeschriebene und entrichtete Bauabgabe (bei Teilung der Anteil) und nach § 119 Abs 8 die bisher
+vorgeschriebenen Aufschließungsbeiträge, in Cent. Ein Zubau reicht nur „bis zur Verdoppelung der bisherigen Geschoßflächen“ (§ 4 Z 64); eine größere
+Erweiterung ist kein Zubau, dann ist das Ergebnis offen. -/
+def bauabgabeVorschreibung (bewilligung : Grundlagen.Datum) (v : Vorhaben) (guthaben : Nat) : BauVorschreibung :=
+  match bauEinheitssatzAm bewilligung with
+  | none => .vorDemFassungsstand
+  | some es =>
+    match v with
+    | .neubau f => mitAnrechnung es guthaben f
+    | .zuOderUmbau vorher nachher =>
+        if 2 * vorher.gesamt < nachher.gesamt then .offen
+        else if vorher.le nachher then mitAnrechnung es guthaben (vorher.zuwachs nachher)
+        else if nachher.le vorher then mitAnrechnung es guthaben (vorher.zuwachs vorher)
+        else .offen
+    | .wiedererrichtung alt neu a =>
+        match a with
+        | .keinBeitrag => mitAnrechnung es guthaben neu
+        | .nurVorgeschrieben => .offen
+        | .entrichtet =>
+            if neu.le alt then .entfaellt
+            else if alt.le neu then mitAnrechnung es guthaben (alt.zuwachs neu)
+            else .offen
+    | .nebengebaeude => .entfaellt
 
 /-- Kärnten und Burgenland nehmen 30 %, Tirol 20 %; ein Haushalt mit einem ORF-Beitrag von 15,30 Euro zahlt 4,60, 3,10 bzw. (Steiermark) 4,70 Euro. -/
 theorem orf_haushalt :
