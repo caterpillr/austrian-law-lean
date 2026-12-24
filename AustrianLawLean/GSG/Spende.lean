@@ -1,0 +1,187 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Gewebesicherheit: Geltungsbereich (autologe Verwendung) und Gewinnverbot bei Spenden (§§ 1 Abs 3 Z 1, 4 Abs 6 und 7 GSG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Gewebesicherheitsgesetz (GSG), Gesetzesnummer 20005698,
+StF BGBl. I Nr. 49/2008. Die Titelliste (Abruf `P4`) nennt das Datum 20. März 2008 für den Beginn (§ 0), 29. April 2017 für die Änderung
+von § 1 Abs 3 Z 1 (§ 37a Abs 1, BGBl. I Nr. 105/2016) und 25. Mai 2018 für § 4. Frühere Fassungen dieser Paragraphen sind nicht gelesen; die Regeln gelten deshalb ab dem
+jeweiligen Datum, davor gibt `…ZurZeit` `none`. Die Kundmachung im Jahr 2008 macht ein früheres Inkrafttreten ausgeschlossen,
+soweit der Wortlaut nichts Rückwirkendes sagt. Dokumentnummer (NOR): im Abruf nicht eindeutig den Paragraphen zugeordnet;
+vor der Integration nachzutragen.
+
+Zitate (RIS, geltende Fassung):
+* **§ 1 Abs 3 Z 1 GSG:** Dieses Bundesgesetz gilt nicht für (Z 1) „Zellen und Gewebe, die innerhalb ein und desselben
+  medizinischen Eingriffs als autologes Transplantat verwendet werden,“
+* **§ 2 Z 17 GSG:** „autologe Verwendung: die Entnahme von Zellen oder Geweben und ihre Rückübertragung auf ein und dieselbe
+  Person;“
+* **§ 4 Abs 6 GSG:** „Es ist verboten, Spendern von Zellen oder Geweben oder dritten Personen für eine Spende einen finanziellen
+  Gewinn oder vergleichbaren Vorteil zukommen zu lassen oder zu versprechen. Rechtsgeschäfte die gegen dieses Verbot verstoßen
+  sind nichtig.“
+* **§ 4 Abs 7 GSG:** „Abs. 6 steht der Gewährung einer angemessenen Entschädigung lebender Spender für Verdienstentgang und
+  andere angemessene Ausgaben, die durch die Entnahme und die damit verbundenen medizinischen Maßnahmen verursacht werden, und
+  der Gewährung von Schadenersatz im Falle des Eintritts eines Schadens in Folge der Entnahme und der sonstigen damit in
+  Zusammenhang stehenden medizinischen Maßnahmen nicht entgegen.“
+
+## Rechtsprechung
+
+OGH 6 Ob 230/23a (6. November 2024, Dokumentnummer `JJT_20241106_OGH0002_0060OB00230_23A0000_000`), Entscheidungstext, Rn 32
+(Abschnitt 3.2.3): »Daran hat auch das Gewebesicherheitsgesetz, das – von der hier nicht relevanten Ausnahme des § 1 Abs 3
+Z 1 GSG abgesehen – auch auf die autologe Verwendung, also die Entnahme von Zellen oder Geweben und ihre (spätere)
+Rückübertragung auf ein und dieselbe Person (§ 2 Z 17 GSG), anzuwenden ist …«. Der Satz ist ausdrücklich nicht tragend
+(„hier nicht relevant“); er ist Quelle für die Lesart in `erfasst`, kein Rechtssatz.
+Der OGH stellt in Rn 33 außerdem fest, dass das Eigentum an den Stammzellen beim Kläger verblieben ist (Vertragsauslegung im
+Einzelfall, kein Rechtssatz zum GSG). Die Entscheidung stellt zudem fest, dass das GSG 2004 noch nicht in Kraft war (Rn 31).
+Abfrage am 24. Dezember 2026 (`Justiz`, Suchworte „Gewebesicherheitsgesetz“): ein Treffer, dieser; `Vwgh` und `Vfgh`: keine
+Treffer.
+
+## Geltungsbeginn
+
+Gelesen: § 37 (Übergang: Meldung oder Antrag binnen sechs Monaten nach Inkrafttreten für Betriebe, die zum Inkrafttreten
+schon Zellen gewinnen oder Gewebebanken betreiben), § 37a Abs 1 (die Änderung von § 1 Abs 3 Z 1 zusammen mit anderen
+Bestimmungen durch BGBl. I Nr. 105/2016 tritt am 29. April 2017 in Kraft). Das Datum des Inkrafttretens des GSG selbst steht
+nicht im Abruf; die Titelliste (`P4`) nennt den 20. März 2008 für § 0. Die Funktion `erfasstZurZeit` nimmt den Stichtag und
+gibt vor dem 29. April 2017 `none`; `zahlungZurZeit` vor dem 25. Mai 2018.
+
+## Befunde
+
+* Eine autologe Verwendung innerhalb desselben Eingriffs fällt nicht unter das Gesetz, eine autologe Verwendung außerhalb
+  desselben Eingriffs (etwa eingelagerte Stammzellen für später) fällt darunter (`eingriff_ausnahme_eng`). Der Wortlaut ist
+  hier eindeutig; der OGH bestätigt die Lesart nur als Nebensatz.
+* Ein finanzieller Gewinn für eine Spende ist nichtig, unabhängig von der Entschädigung (`gewinn_nichtig`).
+* Der Verdienstentgang und die Auslagen eines lebenden Spenders sind nicht verboten, wenn sie angemessen sind (§ 4 Abs 7).
+  Schadenersatz für einen Schaden aus der Entnahme ist nach § 4 Abs 7 Satz 2 nicht an die Angemessenheit gebunden.
+  Angemessen ist eine Wertung, die das Modell nicht festlegt: Ist sie nicht festgestellt, bleibt das Ergebnis offen
+  (`angemessen_offen`).
+
+## Nicht modelliert
+
+* Die Einwilligung des Lebendspenders (§ 4 Abs 3) und die Aufklärung (Schriftform, Datum): Tatsachen, die sonst eingegeben
+  werden müssen, hier nicht modelliert.
+* Die Entnahme bei Verstorbenen (§ 4 Abs 5 und 5a, Widerspruchsregister nach dem Organtransplantationsgesetz): siehe
+  `OTPG/Verstorbene.lean`.
+* Schadenersatz im Sinne von § 4 Abs 7 Satz 2 (Haftung): nur als Zweck geführt, nicht berechnet.
+* § 1 Abs 1 Satz 2 (Ausnahme für Arzneimittel, Prüfpräparate und Medizinprodukte), § 1 Abs 3 Z 2 (Blut nach § 3 BSG,
+  siehe `BSG/Spende.lean`) und Z 3 (Organe): nicht modelliert; für Organe gilt das OTPG.
+* Die Zahlung an Dritte (etwa eine Gewebebank) nach § 4 Abs 6: nur als Empfänger erwähnt, nicht getrennt geführt.
+* Die Fassungen der Paragraphen vor 2017 und 2018 (nicht gelesen): `…ZurZeit` gibt `none`.
+* Der Begriff des „vergleichbaren Vorteils“: eine Wertung, die der Wortlaut nicht festlegt.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.GSG.Spende
+
+open AustrianLawLean.Grundlagen
+
+/-- Verwendung von Zellen oder Geweben, nach § 1 Abs 3 Z 1 und § 2 Z 17 GSG. -/
+inductive Verwendung where
+  /-- Autolog, innerhalb desselben medizinischen Eingriffs: nicht erfasst (§ 1 Abs 3 Z 1). -/
+  | autologInEingriff
+  /-- Autolog, aber außerhalb desselben Eingriffs (eingelagerte Zellen, spätere Rückübertragung): erfasst. -/
+  | autologAusserhalb
+  /-- Allogen (für andere Personen): erfasst. -/
+  | allogen
+  deriving DecidableEq, Repr
+
+/-- Zweck einer Zahlung im Zusammenhang mit einer Spende (Tatsache, wie sie der Vertrag ausweist). -/
+inductive Zweck where
+  | verdienstentgang
+  | auslagen
+  | schaden
+  | gewinn
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- Ergebnis für eine Zahlung nach § 4 Abs 6 und 7. `offen` ist keine Antwort „zulässig“ oder „verboten“. -/
+inductive Ergebnis where
+  /-- Finanzieller Gewinn oder vergleichbarer Vorteil: verboten und nichtig (§ 4 Abs 6 Satz 2). -/
+  | nichtig
+  /-- Angemessene Entschädigung eines lebenden Spenders (§ 4 Abs 7). -/
+  | erlaubt
+  /-- Die Wertung (Angemessenheit) oder der Zweck ist nicht festgestellt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Ist die Verwendung nach dem Gesetz erfasst? § 1 Abs 3 Z 1: nur die autologe Verwendung innerhalb desselben Eingriffs fällt
+heraus. -/
+def erfasst : Verwendung → Bool
+  | .autologInEingriff => false
+  | .autologAusserhalb => true
+  | .allogen => true
+
+/-- Die Ausnahme des § 1 Abs 3 Z 1 in der Fassung ab dem 29. April 2017 (§ 37a Abs 1). Davor ist sie nicht gelesen: `none`. -/
+def erfasstZurZeit (stichtag : Datum) (v : Verwendung) : Option Bool :=
+  if Datum.le { jahr := 2017, monat := 4, tag := 29 } stichtag then some (erfasst v) else none
+
+/-- Das Ergebnis nach § 4 Abs 6 und 7 für eine Zahlung. `lebend` ist Pflicht: Abs 7 spricht nur von „lebender Spender“.
+`angemessen` ist die Wertung der Angemessenheit (`ja`, `nein`, `offen`). Ein Gewinn ist immer nichtig, auch wenn der Zweck
+sonst erlaubt wäre (Abs 6 vor Abs 7). Bei einem Zweck außer Entschädigung oder bei Verstorbenen gibt es keine Antwort. -/
+def zahlung (lebend : Bool) (zweck : Zweck) (angemessen : Wertung.Wertung) : Ergebnis :=
+  match zweck with
+  | .gewinn => .nichtig
+  | .sonst => .offen
+  | .schaden => if lebend then .erlaubt else .offen
+  | _ =>
+    if lebend then
+      (match angemessen with
+        | .ja => .erlaubt
+        | .nein => .offen
+        | .offen => .offen)
+    else .offen
+
+/-- Die Zahlung nach § 4 Abs 6 und 7 ab dem 25. Mai 2018 (Titelliste `P4`). Vorher: `none`. -/
+def zahlungZurZeit (stichtag : Datum) (lebend : Bool) (zweck : Zweck) (angemessen : Wertung.Wertung) : Option Ergebnis :=
+  if Datum.le { jahr := 2018, monat := 5, tag := 25 } stichtag then some (zahlung lebend zweck angemessen) else none
+
+/-! ## Sätze -/
+
+/-- Die Ausnahme des § 1 Abs 3 Z 1 ist eng: nur die autologe Verwendung innerhalb desselben Eingriffs fällt heraus. -/
+theorem eingriff_ausnahme_eng :
+    erfasst .autologInEingriff = false ∧ erfasst .autologAusserhalb = true ∧ erfasst .allogen = true := by
+  decide
+
+/-- Ein finanzieller Gewinn ist nichtig, gleichgültig ob der Spender lebt und wie die Angemessenheit steht (§ 4 Abs 6). -/
+theorem gewinn_nichtig (lebend : Bool) (angemessen : Wertung.Wertung) :
+    zahlung lebend .gewinn angemessen = .nichtig := by
+  simp [zahlung]
+
+/-- Angemessene Entschädigung eines lebenden Spenders für Verdienstentgang ist erlaubt (§ 4 Abs 7). -/
+theorem angemessen_erlaubt :
+    zahlung true .verdienstentgang .ja = .erlaubt := by
+  decide
+
+/-- Ist die Angemessenheit nicht festgestellt, bleibt das Ergebnis offen (keine Ausgabe als „erlaubt“). -/
+theorem angemessen_offen :
+    zahlung true .auslagen .offen = .offen := by
+  decide
+
+/-- Grenze: eine Zahlung an einen Verstorbenen ist nicht durch Abs 7 gedeckt (Abs 7 spricht nur von lebenden Spendern). -/
+theorem verstorben_nicht_erlaubt :
+    zahlung false .verdienstentgang .ja = .offen := by
+  decide
+
+/-- Nicht-Leerheit: beide Ausgänge „erlaubt“ und „nichtig“ treten auf, jeweils mit demselben Zweck außer Gewinn. -/
+example : zahlung true .auslagen .ja = .erlaubt ∧ zahlung true .gewinn .ja = .nichtig := by
+  decide
+
+/-- Die Zeitgrenze des § 1 Abs 3 Z 1: am 28. April 2017 ist die Fassung nicht gelesen, am 29. April 2017 gilt sie. -/
+theorem erfasst_zeitgrenze :
+    erfasstZurZeit { jahr := 2017, monat := 4, tag := 28 } .autologInEingriff = none ∧
+    erfasstZurZeit { jahr := 2017, monat := 4, tag := 29 } .autologInEingriff = some false := by
+  decide
+
+/-- Schadenersatz eines lebenden Spenders ist nicht an die Angemessenheit gebunden (§ 4 Abs 7 Satz 2). -/
+theorem schaden_erlaubt :
+    zahlung true .schaden .offen = .erlaubt := by
+  decide
+
+/-- Beispiel aus dem OGH-Verfahren 6 Ob 230/23a: autologe Stammzellen, eingelagert und später außerhalb des Eingriffs
+rückübertragen, fallen unter das Gesetz (Lesart aus dem Entscheidungstext, nicht tragend). -/
+example : erfasst .autologAusserhalb = true := by
+  decide
+
+end AustrianLawLean.GSG.Spende
