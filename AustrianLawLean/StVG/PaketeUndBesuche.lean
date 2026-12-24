@@ -57,7 +57,7 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: 0), VwGH (n
 
 **Wortlautfragen:**
 * § 91 Abs 2 Satz 2: ‚bis zum Ausmaß von 50 vH des Höchstmaßes‘: das Höchstmaß hat eine Rundungsspanne, die hier weitergegeben wird.
-* § 96 Abs 1 lässt Besuche öffentlicher Stellen, Betreuungsstellen und Rechtsbeistände ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu; ob sie auch außerhalb der Besuchszeiten des § 94 stattfinden, sagt § 94 Abs 1 Satz 1 nicht; `besuchAusserhalbDerZeiten` rechnet § 96 nicht (Paket 4).
+* § 96 Abs 1 lässt Besuche öffentlicher Stellen, Betreuungsstellen und Rechtsbeistände ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu; ob sie auch außerhalb der Besuchszeiten des § 94 stattfinden, sagt § 94 Abs 1 Satz 1 nicht; `besuchAusserhalbDerZeiten` rechnet § 96 nicht; das Modul `StVG.BesuchsueberwachungTelefonie` rechnet dazu beide Lesarten (`besuchGeschuetzterStelleZurZeit`, außerhalb der Besuchszeiten ‚offen‘).
 * § 93 Abs 1 Satz 2: ‚wenigstens einmal innerhalb von sechs Wochen‘ wird als laufender Zeitraum gelesen: nach fünf Wochen ohne einstündigen Besuch ist die sechste eine Stunde.
 
 ## Befunde

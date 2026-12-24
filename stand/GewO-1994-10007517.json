@@ -94,21 +94,6 @@
       "kurz": "GewO 1994",
       "gesetzesnummer": "10007517",
       "art": "§",
-      "nummer": "339",
-      "dokumentnummer": "NOR40263417",
-      "hash": "sha256:3369ffbef4e246efe183d67e715e3e45069b45fce96a79691f3508251db48fc5",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
-      "dateien": [
-        "AustrianLawLean/GewO/Gewerbe.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean"
-      ],
-      "notiz": "nur Abs 1"
-    },
-    {
-      "kurz": "GewO 1994",
-      "gesetzesnummer": "10007517",
-      "art": "§",
       "nummer": "160",
       "dokumentnummer": "NOR40172630",
       "hash": "sha256:c0e349714a5342a922f5410a88509d119e69bbde80c96c7af29f7fd3124583f1",
@@ -124,18 +109,33 @@
       "kurz": "GewO 1994",
       "gesetzesnummer": "10007517",
       "art": "§",
+      "nummer": "339",
+      "dokumentnummer": "NOR40263417",
+      "hash": "sha256:3369ffbef4e246efe183d67e715e3e45069b45fce96a79691f3508251db48fc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-13",
+      "dateien": [
+        "AustrianLawLean/GewO/Gewerbe.lean",
+        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
       "nummer": "368",
       "dokumentnummer": "NOR40096375",
       "hash": "sha256:cf2aaae2c094e7cf1aac1dfaebd8940e41e2877ab42205cb733a29195eb633ed",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
+      "notiz": "Geldstrafe bis zu 1 090 Euro; frühere Gliederung mit Z 14 in NOR12082641",
       "historisch": [
         "NOR12082641"
-      ],
-      "notiz": "Altfassung NOR12082641 (Fassung vom 1. 1. 1996) als Normgeschichte zu § 376 Z 39 zitiert; im RIS nur mit --datum 1996-01-01 abrufbar."
+      ]
     },
     {
       "kurz": "GewO 1994",
@@ -145,11 +145,11 @@
       "dokumentnummer": "NOR40281316",
       "hash": "sha256:d83a57750a26e5e0b23a43035b13152f37e219851534f571fe22544a58c00455",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
+      "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
-      "notiz": "nur Z 39 zitiert"
+      "notiz": "Z 39: Verweise auf die Strafbestimmungen der Gewerbeordnung"
     }
   ],
   "judikatur": [

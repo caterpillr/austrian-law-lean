@@ -89,15 +89,15 @@ Samstag der Bäckereien; sie belegen nur die Strafnorm (siehe Befund). Sonst set
   Stunden (6 bis 21 Uhr) und Samstag 12 Stunden (6 bis 18 Uhr) sind 87 Stunden. Die Grenze des § 4 Abs 3 (72
   Stunden) bindet also immer; `zwoelf_stunden_sechs_tage` zeigt eine Aufteilung (sechs Tage zu zwölf
   Stunden), die genau 72 Stunden ausschöpft.
-* **Strafrahmen nach § 11 Satz 1 (`strafrahmenGewO`):** § 376 Z 39 GewO (`NOR40281316`, „Wenn Rechtsvorschriften auf die
+* **Strafrahmen nach § 11 Satz 1 (`strafrahmenGewO`):** § 376 Z 39 GewO („Wenn Rechtsvorschriften auf die
   Strafbestimmungen der Gewerbeordnung verweisen, sind für Übertretungen dieser Rechtsvorschriften, sofern
   keine Übertretung gemäß §§ 366 bis 368 dieses Bundesgesetzes vorliegt, die im § 368 Z 14 vorgesehenen Strafen
-  zu verhängen.“) macht daraus die Strafe des § 368 GewO (`NOR40096375`): „Geldstrafe bis zu 1 090 Euro“. Die Verweisung auf
-  „§ 368 Z 14“ ist die alte Gliederung; § 368 Z 14 in der Fassung vom 1. 1. 1996 (`NOR12082641`, „andere als im § 366, § 367 und
+  zu verhängen.“, NOR40281316) macht daraus die Strafe des § 368 GewO: „Geldstrafe bis zu 1 090 Euro“ (NOR40096375). Die Verweisung auf
+  „§ 368 Z 14“ ist die alte Gliederung; § 368 Z 14 in der Fassung vom 1. 1. 1996 (NOR12082641; „andere als im § 366, § 367 und
   in Z 1 bis 13 genannte Gebote oder Verbote dieses Bundesgesetzes […]“) entspricht dem heutigen Wortlaut des
   ganzen § 368 („andere als in den §§ 366, 367 und 367a genannte Gebote oder Verbote dieses Bundesgesetzes
   […]“). Die Verwaltungsbehörden strafen so: VwGH 5. 10. 2021, Ra 2020/11/0077 (Straferkenntnis wegen § 11
-  ÖZG »gemäß § 368 GewO 1994«, 175 Euro) und VwGH 17. 10. 2013, 2013/11/0189 (UVS-Bescheid: »§ 368 GewO 1994
+  ÖZG „gemäß § 368 GewO 1994“, 175 Euro) und VwGH 17. 10. 2013, 2013/11/0189 (UVS-Bescheid: »§ 368 GewO 1994
   (zu ergänzen: in Verbindung mit § 376 Z. 39 leg. cit.)«, 105 Euro); der VwGH hat den Strafrahmen dort nicht
   zu prüfen gehabt (Sachverhaltswiedergabe, kein Spruch dazu).
 * **Verordnungszeiten zählen nicht mit (`anrechenbar`, `verordnungszeit_zaehlt_nicht`):** Auf die 72 Stunden

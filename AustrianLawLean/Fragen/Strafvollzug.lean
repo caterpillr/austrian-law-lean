@@ -11,11 +11,22 @@ import AustrianLawLean.StVG.Verwahrnisse
 import AustrianLawLean.StVG.Briefverkehr
 import AustrianLawLean.StVG.SchwangerschaftUndKind
 import AustrianLawLean.StVG.Unfallrente
+import AustrianLawLean.StVG.Unterbringungsformen
+import AustrianLawLean.StVG.Anhoerung
+import AustrianLawLean.StVG.Entlassung
+import AustrianLawLean.StVG.Beschwerde
+import AustrianLawLean.StVG.BesuchsueberwachungTelefonie
+import AustrianLawLean.StVG.Ordnungsstrafen
+import AustrianLawLean.StVG.Sicherheitsmassnahmen
+import AustrianLawLean.StVG.Nachbetreuung
+import AustrianLawLean.StVG.UnerlaubterVerkehr
+import AustrianLawLean.StVG.MassnahmenVerweisung
+import AustrianLawLean.StGB.VorbeugendeMassnahmen
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 und 3 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 bis 6 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -202,6 +213,123 @@ theorem frage_unfallrente_nach_haft :
       ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .ja) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen
       ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ false true = .ausgeschlossen
       ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 15 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen := by
+  decide +kernel
+
+/-! ## Beschwerde: wie lange Zeit -/
+
+open AustrianLawLean.StVG.Beschwerde AustrianLawLean.Grundlagen in
+/-- **Frage:** Ich bin in Österreich in Strafhaft. Am 4. Jänner 2027 wurde mir eine Entscheidung mündlich verkündet, mit der ich nicht einverstanden bin. Wie lange habe ich für die Beschwerde? **Antwort:** Vierzehn Tage, hier bis
+    18. Jänner 2027 (§ 120 Abs 2 StVG). Verlange ich bis spätestens am dritten Tag nach der Verkündung (7. Jänner) eine schriftliche Ausfertigung, beginnt die Frist erst, wenn sie mir zugestellt wird: bei Zustellung am 20. Jänner bis 3. Februar.
+    Verlange ich sie erst am 8. Jänner, bleibt es beim 18. Jänner. Praktisch: Ich schreibe die Beschwerde oder sage sie zur festgesetzten Tageszeit dem zuständigen Bediensteten, nenne, was ich anfechte, und warum. Nicht verzichten, wenn ich noch überlege. Stand: 23. Dezember 2026. -/
+theorem frage_beschwerdefrist :
+    let t := fun (j m d : Nat) => Datum.toTag ⟨j, m, d⟩
+    beschwerdefristEnde Fristende.argKalender (.verkuendet (t 2027 1 4) none none) = some (.letzterTag (t 2027 1 18))
+      ∧ beschwerdefristEnde Fristende.argKalender (.verkuendet (t 2027 1 4) (some (t 2027 1 7)) (some (t 2027 1 20))) = some (.letzterTag (t 2027 2 3))
+      ∧ beschwerdefristEnde Fristende.argKalender (.verkuendet (t 2027 1 4) (some (t 2027 1 8)) none) = some (.letzterTag (t 2027 1 18)) := by
+  decide +kernel
+
+/-! ## Telefonat mit dem Anwalt -/
+
+open AustrianLawLean.StVG.BesuchsueberwachungTelefonie AustrianLawLean.StVG.Briefverkehr in
+/-- **Frage:** Ich bin in Österreich in Strafhaft. Darf die Anstalt mithören, wenn ich mit meiner Anwältin oder meinem Anwalt telefoniere? **Antwort:** Nein, den Inhalt von Gesprächen mit dem Rechtsbeistand darf sie nicht überwachen (§ 96a StVG), ebenso bei Gesprächen mit den dort genannten Behörden und Betreuungsstellen.
+    Bei anderen Gesprächen kann sie auf die Überwachung verzichten, wenn keine Bedenken bestehen. Seit 1. November 2026 sind mir Sprach- und Videotelefonate zu ermöglichen; ein Verbot im Einzelfall (§ 86 Abs 2) bleibt möglich. Außer diesem Verbot gibt es Grenzen: In der besonders gesicherten Zelle oder bei Fesselung oder Fixierung bin ich grundsätzlich von Sprach- und Videotelefonie ausgeschlossen, der Anstaltsleiter kann sie im Einzelfall gewähren (§ 103 Abs 3); im Hausarrest entfällt das Recht darauf, soweit es nicht im Straferkenntnis aufrechterhalten wird (§ 114 Abs 2; ob das auch für die Anwältin oder den Anwalt gilt, ist offen). Praktisch: Werde ich trotzdem abgehört, kann ich mich binnen vierzehn Tagen ab dem Tag, an dem ich davon erfahre, beschweren, außer bei Gefahr im Verzug aber frühestens am Tag danach (§ 120 Abs 2 StVG). Stand: 23. Dezember 2026. -/
+theorem frage_telefon_anwalt :
+    telefonInhaltUeberwachungVerboten ⟨2026, 12, 23⟩ .rechtsbeistand = some .besteht
+      ∧ telefonInhaltUeberwachungVerboten ⟨2026, 12, 23⟩ .sonstige = some .nichtGeregelt
+      ∧ telefonieZuErmoeglichen ⟨2026, 12, 23⟩ true .nein = some .besteht
+      ∧ telefonVerzichtAufUeberwachung ⟨2026, 12, 23⟩ .sonstige .nein = some .besteht
+      ∧ telefonVerzichtAufUeberwachung ⟨2026, 12, 23⟩ .sonstige .ja = some .ausgeschlossen
+      ∧ StVG.Sicherheitsmassnahmen.vomVerkehrAusgeschlossen ⟨2026, 12, 23⟩ .gesicherteZelle true = some .besteht
+      ∧ StVG.Ordnungsstrafen.rechtEntfaelltImHausarrest ⟨2026, 12, 23⟩ false false = some .besteht
+      ∧ StVG.Ordnungsstrafen.bleibtUnberuehrtImHausarrest ⟨2026, 12, 23⟩ .telefonieSprachOderVideo .rechtsbeistand = some .offen
+      ∧ StVG.Beschwerde.beschwerdeOhneEntscheidungRechtzeitig Grundlagen.Fristende.argKalender (Grundlagen.Datum.toTag ⟨2027, 1, 11⟩) (Grundlagen.Datum.toTag ⟨2027, 1, 11⟩) .nein = some .nein
+      ∧ StVG.Beschwerde.beschwerdeOhneEntscheidungRechtzeitig Grundlagen.Fristende.argKalender (Grundlagen.Datum.toTag ⟨2027, 1, 11⟩) (Grundlagen.Datum.toTag ⟨2027, 1, 25⟩) .nein = some .ja := by
+  decide +kernel
+
+/-! ## Verstoß gegen die Anstaltsordnung: Strafen -/
+
+open AustrianLawLean.StVG.Ordnungsstrafen in
+/-- **Frage:** Ich habe in Strafhaft gegen eine Regel verstoßen. Welche Strafen gibt es? **Antwort:** Das Gesetz kennt nur den Verweis, die Beschränkung oder Entziehung von Vergünstigungen, die Beschränkung oder Entziehung bestimmter Rechte (etwa Hausgeld, Fernsehen, Briefe, Telefon, Besuch), die Geldbuße bis 200 Euro und den Hausarrest (§ 109 StVG). Brief, Telefon und Besuch dürfen nur wegen eines Missbrauchs gerade dieses Rechtes beschränkt werden,
+    und der Verkehr mit Anwalt, Behörden und Betreuungsstellen bleibt von solchen Strafen unberührt (§ 112 Abs 1 und 4). Vorbehalt Hausarrest: Während des Hausarrests entfallen die Rechte, soweit sie nicht im Straferkenntnis aufrechterhalten werden (§ 114 Abs 2); ob der Schutz für Anwalt, Behörden und Betreuungsstellen auch dann gilt, lässt das Gesetz offen. Hausarrest nur, wenn erschwerende Umstände überwiegen, seit 1. November 2026 höchstens zwei Wochen (§ 114). Praktisch: Im Ordnungsstrafverfahren werde ich gehört (§ 116); gegen das Straferkenntnis kann ich mich beschweren, gegen eine Ordnungsstrafverfügung ohne Verfahren Einspruch erheben (§ 116a), beides binnen vierzehn Tagen (§ 120 Abs 2). Stand: 23. Dezember 2026. -/
+theorem frage_ordnungsstrafen :
+    geldbusseZulaessig ⟨2026, 12, 23⟩ 20000 = some .nichtAusgeschlossen ∧ geldbusseZulaessig ⟨2026, 12, 23⟩ 20001 = some .ausgeschlossen
+      ∧ strafeImKatalog ⟨2026, 12, 23⟩ .andere = some .ausgeschlossen
+      ∧ bleibtUnberuehrt ⟨2026, 12, 23⟩ .telefonieSprachOderVideo .rechtsbeistand = some .besteht
+      ∧ bleibtUnberuehrtImHausarrest ⟨2026, 12, 23⟩ .telefonieSprachOderVideo .rechtsbeistand = some .offen
+      ∧ entzugNurBeiMissbrauch ⟨2026, 12, 23⟩ .videotelefonie .nein = some .ausgeschlossen
+      ∧ entzugNurBeiMissbrauch ⟨2026, 12, 23⟩ .besuchsempfang .nein = some .ausgeschlossen
+      ∧ entzugNurBeiMissbrauch ⟨2026, 12, 23⟩ .briefverkehr .nein = some .ausgeschlossen
+      ∧ hausarrestHoechstmass ⟨2026, 12, 1⟩ ⟨2026, 12, 23⟩ .offen = some (.tage 14)
+      ∧ StVG.Beschwerde.beschwerdefristEnde Grundlagen.Fristende.argKalender (.zugestellt (Grundlagen.Datum.toTag ⟨2027, 1, 4⟩)) = some (.letzterTag (Grundlagen.Datum.toTag ⟨2027, 1, 18⟩))
+      ∧ StVG.Beschwerde.einspruchNachFrist Grundlagen.Fristende.argKalender ⟨2027, 1, 18⟩ .ja (Grundlagen.Datum.toTag ⟨2027, 1, 4⟩) (Grundlagen.Datum.toTag ⟨2027, 1, 18⟩) false = some .ordnungsstrafverfahrenEinleiten
+      ∧ StVG.Beschwerde.einspruchNachFrist Grundlagen.Fristende.argKalender ⟨2027, 1, 19⟩ .ja (Grundlagen.Datum.toTag ⟨2027, 1, 4⟩) (Grundlagen.Datum.toTag ⟨2027, 1, 19⟩) false = some .verfuegungVollziehen := by
+  decide +kernel
+
+/-! ## Einzelhaft -/
+
+open AustrianLawLean.StVG.Unterbringungsformen in
+/-- **Frage:** Ich bin in Strafhaft und seit 1. September 2026 allein, bei Tag und in der Nacht. Wie lange darf man mich gegen meinen Willen so halten? **Antwort:** Ohne Gericht höchstens vier Wochen, gleich, aus welchem Grund man allein untergebracht ist.
+    Länger nur, wenn das Vollzugsgericht es auf Antrag der Anstaltsleitung anordnet und dabei auch die Dauer festlegt (§ 125 Abs 2 StVG). Mehr als sechs Monate gehen nur, wenn ich es selbst verlange und der Anstaltsarzt zustimmt.
+    Besucht mich niemand, muss mindestens einmal am Tag jemand nach mir sehen. Praktisch: Den Beginn aufschreiben. Gegen die Anhaltung kann ich mich beschweren (§ 120 StVG), schriftlich oder zur festgesetzten Zeit mündlich bei dem zuständigen Vollzugsbediensteten; dabei kann eine Rechtsberatung helfen. -/
+theorem frage_einzelhaft_dauer :
+    fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 21⟩ true false false none = some .nichtAusgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false none = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false (some ⟨2026, 11, 1⟩) = some .nichtAusgeschlossen := by
+  decide
+
+/-! ## Anhörung vor der bedingten Entlassung -/
+
+open AustrianLawLean.StVG.Anhoerung in
+/-- **Frage:** Ich habe zum ersten Mal selbst verlangt, angehört zu werden, bevor über meine bedingte Entlassung entschieden wird. Darf das Gericht ohne Anhörung ablehnen? **Antwort:** Nein. Ohne Anhörung darf es dann nur entscheiden, wenn es mich entlässt (§ 152a Abs 1 StVG).
+    Wer nur die Entlassung beantragt und keine Anhörung verlangt, hat diesen Schutz nicht: Dann darf sie auch bei einer Ablehnung unterbleiben, wenn sie nach den Umständen nicht nötig erscheint. Praktisch: Die Anhörung ausdrücklich verlangen, am besten schriftlich gemeinsam mit dem Antrag auf bedingte Entlassung; entschieden wird vom Vollzugsgericht (§ 152 Abs 1 StVG).
+    Bei einer Strafe bis 18 Monate gilt das seit 1. Jänner 2026 sinngemäß auch (§ 153 StVG). Wird die Entscheidung mündlich verkündet und will ich mich wehren, muss ich die Beschwerde **innerhalb von drei Tagen** anmelden. -/
+theorem frage_anhoerung_bedingte_entlassung :
+    anhoerungPflicht true .ja .nein = .besteht ∧ anhoerungPflicht true .ja .ja = .nichtGeregelt ∧ anhoerungPflicht true .nein .ja = .besteht
+      ∧ anhoerungPflicht false .ja .nein = .nichtGeregelt := by
+  decide
+
+/-! ## Opfer: Entlassung erfahren -/
+
+open AustrianLawLean.StVG.Entlassung in
+/-- **Frage:** Ich bin Opfer einer Straftat. Erfahre ich, wann der Täter entlassen wird oder die Anstalt unbewacht verlassen darf? **Antwort:** Ja, wenn ich es beantragt habe (§ 149 Abs 5 StVG); das gilt auch bei Hausarrest (§ 156b Abs 4) und im Maßnahmenvollzug (§ 167 Abs 1).
+    Dann muss man mich sofort verständigen, wenn der Täter die Anstalt erstmals unbewacht verlassen darf oder verlässt und wenn er entlassen wird oder die Entlassung bevorsteht, samt Weisungen zu meinem Schutz. Praktisch: Früh und schriftlich beantragen, mit aktueller Adresse.
+    Bei wem man den Antrag stellt, sagt diese Regel nicht; die Verständigung veranlasst die Anstaltsleitung, daher liegt das Schreiben an sie nahe. Eine Opferschutzeinrichtung kann dabei helfen. -/
+theorem frage_opfer_verstaendigung :
+    opferVerstaendigen ⟨2026, 12, 23⟩ true true .erfolgteEntlassung = some .besteht
+      ∧ opferVerstaendigen ⟨2026, 12, 23⟩ true false .erfolgteEntlassung = some .nichtGeregelt := by
+  decide +kernel
+
+/-! ## Therapie nach der bedingten Entlassung -/
+
+open AustrianLawLean.StVG.Nachbetreuung in
+/-- **Frage:** Ich werde bedingt entlassen und muss eine Therapie machen, die ich nicht bezahlen kann. Wer zahlt? **Antwort:** Das Gericht kann die Therapie so anordnen, dass sie nichts kostet, wenn sie jemand durchführt, der sich dem
+    Justizministerium dazu verpflichtet hat. Sonst muss der Bund die Kosten ganz oder teilweise übernehmen, wenn ich keinen Anspruch aus der Krankenversicherung habe und das Zahlen mein Fortkommen erschweren würde (§ 179a Abs 1 und 2 StVG).
+    Dabei zählt auch mein Vermögen, und mehr als die Versicherung für öffentlich Bedienstete zahlen würde, gibt es grundsätzlich nicht. Praktisch: Schon bei der Entscheidung über die Entlassung beim Gericht die Kostenübernahme beantragen und
+    Einkommen und Vermögen belegen. -/
+theorem frage_therapie_kosten :
+    bundUebernimmt ⟨2026, 12, 23⟩ true true .nein .ja = some .besteht ∧ bundUebernimmt ⟨2026, 12, 23⟩ true true .ja .ja = some .ausgeschlossen
+      ∧ unentgeltlicheWeisung ⟨2026, 12, 23⟩ true .psychotherapeut true = some .besteht := by
+  decide
+
+/-! ## Jemandem in Haft etwas zukommen lassen -/
+
+open AustrianLawLean.StVG.UnerlaubterVerkehr in
+/-- **Frage:** Darf ich einem Freund in Haft heimlich Geld oder Sachen zustecken? **Antwort:** Nein. Wer das vorsätzlich und in ungesetzlicher Weise tut, begeht mindestens eine Verwaltungsübertretung mit Geldstrafe bis 1.000 Euro, im Wiederholungsfall bis
+    2.000 Euro; schon der Versuch ist strafbar. Ist die Tat zugleich eine gerichtlich strafbare Handlung (etwa bei Suchtmitteln), gilt das Strafgesetz (§ 180a StVG). Das gilt auch für heimliche Nachrichten. Praktisch: Geld, Pakete und Briefe
+    nur auf den von der Anstalt vorgesehenen Wegen schicken. -/
+theorem frage_zustecken_in_haft :
+    uebertretung ⟨2026, 12, 23⟩ .nein .ja .ja .nein .ja .ja .strafgefangener = some .besteht
+      ∧ geldstrafeHoechstCent ⟨2026, 12, 23⟩ false = some 100000 ∧ geldstrafeHoechstCent ⟨2026, 12, 23⟩ true = some 200000 := by
+  decide
+
+/-! ## Wie oft wird die Unterbringung geprüft? -/
+
+open AustrianLawLean.StGB.VorbeugendeMassnahmen AustrianLawLean.StVG.MassnahmenVerweisung in
+/-- **Frage:** Ich bin in einer vorbeugenden Maßnahme. Wie oft prüft das Gericht, ob sie noch nötig ist? **Antwort:** Mindestens einmal im Jahr, in der Entwöhnungsanstalt mindestens alle sechs Monate (§ 25 StGB). Persönlich angehört werden muss ich
+    vor der Entscheidung über die bedingte Entlassung mindestens einmal innerhalb von zwei Jahren (§§ 167, 170 und 178 StVG). Praktisch: Ich kann selbst um die Entlassung oder eine Anhörung ansuchen und mich dabei anwaltlich beraten lassen. -/
+theorem frage_pruefung_der_unterbringung :
+    pruefungsabstandMonate .forensisch = 12 ∧ pruefungsabstandMonate .entwoehnung = 6 ∧ pruefungsabstandMonate .rueckfall = 12
+      ∧ anhoerungNoetig AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ = some .besteht := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug

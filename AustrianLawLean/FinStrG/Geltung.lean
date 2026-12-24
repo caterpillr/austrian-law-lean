@@ -16,7 +16,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 4 FinStrG `NO
   anzuwenden.“ In Kraft getreten ist es am 1. Jänner 2011.
 * **§ 265 Abs 1w:** „§ 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 65/2014 ist auf Selbstanzeigen, die nach dem 30. September 2014 erstattet werden, anzuwenden.“
 
-Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 97, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
+Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 170, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
 
 ## Rechtsprechung
 
@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 98 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 171 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -54,9 +54,9 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGuenstigkeit)
 
-/-! ## Fassungstage der §§ 1 bis 97 -/
+/-! ## Fassungstage der §§ 1 bis 170 -/
 
-/-- Novellen, die §§ 1 bis 97 geändert haben und deren Tag die Module brauchen. -/
+/-- Novellen, die §§ 1 bis 170 geändert haben und deren Tag die Module brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -130,9 +130,29 @@ inductive Novelle where
   | geheimhaltung2025
   /-- BGBl. I Nr. 34/2024: Verzicht auf den Verteidiger nur nach Hinweis auf die Folgen, Zuwarten bei Festgenommenen (§§ 77, 84, 85). -/
   | verteidiger2024
+  /-- BGBl. Nr. 571/1985: Verwertungsverbot (§ 98 Abs 4). -/
+  | verwertungsverbot1986
+  /-- BGBl. I Nr. 161/2005: Auskünfte über Postsendungen (§ 99 Abs 4). -/
+  | postauskunft2006
+  /-- BGBl. I Nr. 85/2008: Verweis auf § 84 Abs 4 im Verwertungsverbot (§ 98 Abs 4). -/
+  | verweis2008
+  /-- BGBl. I Nr. 118/2015: Daten aus dem Strafverfahren nach der StPO (§ 98 Abs 5). -/
+  | datenAusStpo2015
+  /-- BGBl. I Nr. 43/2026: Vorsitzender eines Spruchsenates bei Auskünften (§ 99 Abs 3a und 6). -/
+  | auskunft2026
+  /-- BGBl. I Nr. 118/2015: neue Fassung der Amtshilfe (§ 120 Abs 1 und 2), Einsicht in Daten der Sicherheitsbehörden (Abs 3). Derselbe Tag wie `grobeFahrlaessigkeit2016`. -/
+  | amtshilfe2016
+  /-- § 125 Abs 2: Obergrenze 10 000 Euro nach einer Unzuständigkeit des Spruchsenates (`NOR40224329`). -/
+  | senatsgrenze2020
+  /-- § 127 Abs 1: Dolmetscher auch bei hochgradiger Sprachbehinderung statt „stumm“ (`NOR40267249`). -/
+  | sprachbehindert2025
+  /-- § 127 Abs 1: Dolmetscher auch für Gehörlose und hochgradig Hörbehinderte (`NOR12057323`). -/
+  | gehoerlos1999
+  /-- BGBl. I Nr. 13/2014: neue Fassung der mündlichen Verhandlung vor dem Bundesfinanzgericht (§ 160). -/
+  | bfgVerhandlung2014
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 97. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 170. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩
@@ -170,6 +190,16 @@ def Novelle.inkraft : Novelle → Datum
   | .aufnahme2022 => ⟨2022, 7, 20⟩
   | .geheimhaltung2025 => ⟨2025, 9, 1⟩
   | .verteidiger2024 => ⟨2024, 4, 18⟩
+  | .verwertungsverbot1986 => ⟨1986, 1, 1⟩
+  | .postauskunft2006 => ⟨2006, 1, 1⟩
+  | .verweis2008 => ⟨2008, 6, 27⟩
+  | .datenAusStpo2015 => ⟨2015, 8, 15⟩
+  | .auskunft2026 => ⟨2026, 7, 1⟩
+  | .amtshilfe2016 => ⟨2016, 1, 1⟩
+  | .senatsgrenze2020 => ⟨2020, 8, 7⟩
+  | .sprachbehindert2025 => ⟨2025, 1, 1⟩
+  | .gehoerlos1999 => ⟨1999, 8, 18⟩
+  | .bfgVerhandlung2014 => ⟨2014, 3, 1⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -216,6 +246,27 @@ theorem novellen_grenztage_verfahren :
     seit .aufnahme2022 ⟨2022, 7, 20⟩ = true ∧ seit .aufnahme2022 ⟨2022, 7, 19⟩ = false ∧
     seit .geheimhaltung2025 ⟨2025, 9, 1⟩ = true ∧ seit .geheimhaltung2025 ⟨2025, 8, 31⟩ = false ∧
     seit .verteidiger2024 ⟨2024, 4, 18⟩ = true ∧ seit .verteidiger2024 ⟨2024, 4, 17⟩ = false := by
+  decide +kernel
+
+/-- Grenztage der Novellen, die nur §§ 98 bis 114 betreffen. -/
+theorem novellen_grenztage_beweise :
+    seit .verwertungsverbot1986 ⟨1986, 1, 1⟩ = true ∧ seit .verwertungsverbot1986 ⟨1985, 12, 31⟩ = false ∧
+    seit .postauskunft2006 ⟨2006, 1, 1⟩ = true ∧ seit .postauskunft2006 ⟨2005, 12, 31⟩ = false ∧
+    seit .verweis2008 ⟨2008, 6, 27⟩ = true ∧ seit .verweis2008 ⟨2008, 6, 26⟩ = false ∧
+    seit .datenAusStpo2015 ⟨2015, 8, 15⟩ = true ∧ seit .datenAusStpo2015 ⟨2015, 8, 14⟩ = false ∧
+    seit .auskunft2026 ⟨2026, 7, 1⟩ = true ∧ seit .auskunft2026 ⟨2026, 6, 30⟩ = false := by
+  decide +kernel
+
+/-- Grenztage der Novellen, die nur §§ 115 bis 142 betreffen. -/
+theorem novellen_grenztage_erkenntnis :
+    seit .amtshilfe2016 ⟨2016, 1, 1⟩ = true ∧ seit .amtshilfe2016 ⟨2015, 12, 31⟩ = false ∧
+    seit .senatsgrenze2020 ⟨2020, 8, 7⟩ = true ∧ seit .senatsgrenze2020 ⟨2020, 8, 6⟩ = false ∧
+    seit .sprachbehindert2025 ⟨2025, 1, 1⟩ = true ∧ seit .sprachbehindert2025 ⟨2024, 12, 31⟩ = false ∧
+    seit .gehoerlos1999 ⟨1999, 8, 18⟩ = true ∧ seit .gehoerlos1999 ⟨1999, 8, 17⟩ = false := by
+  decide +kernel
+
+/-- Grenztag für das Beschwerdeverfahren (§ 160). -/
+theorem novellen_grenztag_bfg : seit .bfgVerhandlung2014 ⟨2014, 3, 1⟩ = true ∧ seit .bfgVerhandlung2014 ⟨2014, 2, 28⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/

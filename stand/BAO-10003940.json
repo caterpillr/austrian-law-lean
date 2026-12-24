@@ -48,9 +48,11 @@
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
-        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean",
+        "AustrianLawLean/FinStrG/Verhandlung.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
@@ -663,6 +665,74 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/BAO/Zahlungsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40246287",
+      "hash": "sha256:73ce3fcf75a9cb8b8f444c3d5498008e7c19da9625c7090162738dbecd6efc44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zeugen.lean"
+      ],
+      "notiz": "Vorladung, Androhung der Zwangsstrafe (Abs 2, 3)"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40263544",
+      "hash": "sha256:1531854bcb3eb798085f8aa68e7eb2e99f80eee3ab6064aae7ae153db6e595a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zeugen.lean"
+      ],
+      "notiz": "Höchstbetrag der Zwangsstrafe (Abs 3)"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR40093316",
+      "hash": "sha256:15877f7510f89fed89f4b1dab1bb16df2690f117134537a22d78619df1997cf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zeugen.lean"
+      ],
+      "notiz": "Ordnungsstrafe (Abs 2, 5)"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12043866",
+      "hash": "sha256:c005d3a22e523205903cf861a35f7d4620c066bda514ea618fd226bc6267e701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Erkenntnis.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "289",
+      "dokumentnummer": "NOR40145123",
+      "hash": "sha256:d2808072aa7fac643f56535810147cd2c2a109f23ccb82f92bd85bcbac31342b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
       ]
     }
   ],

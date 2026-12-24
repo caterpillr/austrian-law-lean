@@ -126,7 +126,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/SchBG/Hoehe.lean"
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Verminderung.lean"
       ]
     },
     {

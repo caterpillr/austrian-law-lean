@@ -1,0 +1,128 @@
+{
+  "gesetzesnummer": "20008142",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40224543",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ],
+      "notiz": "Gesetzeskopf, Fassung 23. 12. 2026"
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40145497",
+      "hash": "sha256:7ff308945a2a1b98ddebe6eb6bb410d4d93aa57e49b39adc1ad84caa714291fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40145541",
+      "hash": "sha256:a7e237ac06c04fc322c344f59b86f5a0e749120688fb7ba9e33feeaa4427d8f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40145547",
+      "hash": "sha256:68a6b6939417dd354ae3904999a66469e43bfbc3489ae29a7c881f2c98ac8e2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40224548",
+      "hash": "sha256:568852c48feafc1117d830dd4e7125f742d6bfa903505bef3cd0a3ed59e65a51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR40145520"
+      ],
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40145524",
+      "hash": "sha256:b687f98194276446bce7ee2a6046d8a6cf3b54c816647d772db381fa3c19f9e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40145533",
+      "hash": "sha256:0223842a22290796380fa30d0d4276ada52399e9961242a877cb37f809142473",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40145542",
+      "hash": "sha256:c48056dba7b3f32d933ee11c98d47bf6c8769805f0727590eff8fb9df1e61b34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ],
+      "notiz": "nur Abs 10 modelliert (§ 4 Z 10 erst ab 11. Juli 2013)"
+    },
+    {
+      "kurz": "TVG 2012",
+      "gesetzesnummer": "20008142",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40271213",
+      "hash": "sha256:b03f2507d3533407e279b76cb2b11f6cf6198e288ecea217982cb8a8e3b4fc17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TVG/Genehmigung.lean"
+      ]
+    }
+  ]
+}
