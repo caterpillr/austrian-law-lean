@@ -1,0 +1,26 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20001084",
+  "indizes": [
+    "5500 Baumschutz, Landschaftsschutz, Naturschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Tiroler Naturschutzabgabe 2027",
+      "gesetzesnummer": "20001084",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40056582",
+      "hash": "sha256:5d473a25b8093a0504e3c62a4820c30a3af7b6ff3004e84265c383242ff68c23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Naturabgaben.lean",
+        "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
+      ],
+      "land": "Tirol",
+      "befristet": "2027-12-31",
+      "notiz": "Naturschutzabgabe, Höhe für das Jahr 2027 (LGBl. Nr. 106/2026): tritt mit Ablauf des 31. 12. 2027 außer Kraft."
+    }
+  ]
+}

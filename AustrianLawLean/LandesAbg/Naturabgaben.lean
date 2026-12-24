@@ -8,7 +8,8 @@ Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.
 1. Jänner 2027 (Abruf mit `--datum 2027-01-01`) ist bei allen gelesenen Gesetzen gleich (gleiche Dokumente, gleiche Inkrafttretensdaten);
 **Änderungen der Beträge liegen in Kundmachungen und Verordnungen**: Niederösterreich ab 1. 1. 2027 (Verordnung LGBl. Nr. 62/2026, im konsolidierten
 Landesrecht des RIS noch nicht eingearbeitet), Oberösterreich ab 1. 1. 2027 (Kundmachung LGBl. Nr. 54/2026),
-Tirol (die Verordnung für 2026, LGBl. Nr. 84/2025, tritt am 31. 12. 2026 außer Kraft; eine für 2027 ist nicht kundgemacht).
+Tirol ab 1. 1. 2027 (Verordnung LGBl. Nr. 106/2026, kundgemacht am 22. 12. 2026, gelesen in der Landesgesetzblatt-Suche des RIS am 24. 12. 2026;
+die Verordnung für 2026, LGBl. Nr. 84/2025, tritt mit Ablauf des 31. 12. 2026 außer Kraft).
 
 Alle sieben Abgaben sind **ausschließliche oder gemeinschaftliche Landesabgaben** (Abgabenerfindungsrecht der Länder, § 8 Abs 3 F-VG 1948); die Länder setzen die Sätze selbst.
 Das Modell führt je Land den **Grundbetrag** (Wortlaut des Gesetzes) und den **geltenden Wert** (Verordnung oder Kundmachung) getrennt und rechnet aus einer Menge den Betrag.
@@ -20,7 +21,7 @@ Das Modell führt je Land den **Grundbetrag** (Wortlaut des Gesetzes) und den **
 | Niederösterreich | Landschaftsabgabe, NÖ Landschaftsabgabegesetz 2007 §§ 1 bis 6; Landschaftsabgabeverordnung 2024; Verordnung LGBl. Nr. 62/2026 (ab 1. 1. 2027) | je Tonne gewonnenen Materials | `LNO40004058`, `LNO40004060`, `LNO40004061`, `LNO40004062`, `LNO40004063`, `LNO40070470` |
 | Oberösterreich | Landschaftsabgabe, Oö. Landschaftsabgabegesetz §§ 1 bis 6; Kundmachungen LGBl. Nr. 36/2025 und 54/2026 | je Tonne gewonnenen und verwerteten Rohstoffs | `LOO40024441`, `LOO40018275`, `LOO40018276`, `LOO40024442`, `LOO40018278` |
 | Salzburg | Naturschutzabgabe, Sbg. Naturschutzgesetz 1999 §§ 59 und 60; Verordnung LGBl. Nr. 86/2024 | je Tonne (Lockergestein, Festgestein), je m³ Torf | `LSB40023990`, `LSB40028669`, `LSB40028672` |
-| Tirol | Naturschutzabgabe, Tiroler Naturschutzgesetz 2005 §§ 19 und 20; Verordnung LGBl. Nr. 84/2025 | je m³ (Abbau), je Meter Trasse, je m² u. a. | `LTI40053222`, `LTI40053223`, `LTI40053568` |
+| Tirol | Naturschutzabgabe, Tiroler Naturschutzgesetz 2005 §§ 19 und 20; Verordnungen LGBl. Nr. 84/2025 und 106/2026 | je m³ (Abbau), je Meter Trasse, je m² u. a. | `LTI40053222`, `LTI40053223`, `LTI40053568`, `LTI40056582` |
 | Vorarlberg | Naturschutzabgabe, Gesetz über Naturschutz und Landschaftsentwicklung §§ 12 bis 14 | je Tonne (Steine, Sand, Kies, Schutt) | `LVB40006403`, `LVB40038792`, `LVB40006428` |
 | Steiermark, Wien | **nicht gefunden** (siehe Befunde) | – | – |
 
@@ -64,7 +65,8 @@ Zitate (Wortlaut RIS):
 * **Oberösterreich: drei Werte.** Gesetz 15,95 Cent je Tonne, geltend 2026 nach Kundmachung LGBl. Nr. 36/2025 (so die RIS-Anmerkung zu § 5) 20,74 Cent, ab 1. 1. 2027 nach Kundmachung LGBl. Nr. 54/2026 21,46 Cent
   (`ooe_drei_werte`). Die RIS-Anmerkung zu § 5 nennt den Wert 2027 noch nicht.
 * **Salzburg: 14,6 Cent im Gesetz, 23,40 Cent nach der Verordnung LGBl. Nr. 86/2024.** Torf je m³: 29,1 und 46,80 Cent. Die Verordnung nennt keine Befristung.
-* **Tirol: Grundbetrag 27,50 Cent je m³, 2026 geltend 29 Cent (Verordnung LGBl. Nr. 84/2025),** für 2027 ist keine Verordnung kundgemacht (`tirol_2027_nicht_gelesen`). Sportanlagen: 1,10 Euro je m², höchstens 44.000 Euro im Gesetz, 2026 1,17 Euro und 46.815,56 Euro.
+* **Tirol: Grundbetrag 27,50 Cent je m³, 2026 geltend 29 Cent (Verordnung LGBl. Nr. 84/2025),** 2027 30 Cent (Verordnung LGBl. Nr. 106/2026, `tirol_drei_jahre`). Sportanlagen: 1,10 Euro je m², höchstens 44.000 Euro im Gesetz, 2026 1,17 Euro und 46.815,56 Euro, 2027 1,21 Euro und 48.313,66 Euro.
+  Wie sich die Beträge nach § 19 Abs 5a fortschreiben, steht in `AustrianLawLean.LandesAbg.NaturabgabenIndex`.
 * **Vorarlberg: nur die Beträge des Gesetzes,** die sich jährlich mit dem Baukostenindex ändern (§ 13 Abs 4) und im Amtsblatt für das Land Vorarlberg verlautbart werden. Der Gesetzestext nennt zudem „Steine“ mit der Hälfte des Satzes für Sand, Kies und Schutt (§ 13 Abs 4 zweiter Satz).
   Der verlautbarte Wert steht nicht im RIS-Landesrecht: Das Modell antwortet `geltenderWertNichtGelesen`.
 * **Kärnten: Gesetzesbeträge 11, 40 und 21 Cent je Tonne, geltend seit 1. 1. 2026 15, 54 und 29 Cent.** § 50c Abs 2 verlangt eine Neufestsetzung durch Verordnung, wenn der VPI seit der letzten Festsetzung um mindestens 10 v. H. gestiegen ist;
@@ -86,13 +88,14 @@ zum „maschinellen Abbau von mineralischen Rohstoffen“ (Lesart); die Menge is
 
 * Anzeige-, Aufzeichnungs- und Erklärungspflichten, Fälligkeiten und Strafen, die Aufteilung auf Gewinnungsstätten und Gemeinden, Teilbeträge (Tirol § 19 Abs 7), nachträgliche Vorschreibung (Tirol Abs 6).
 * Die Abgrenzung von Abraum, Seitenentnahmen und bundeseigenen Rohstoffen (NÖ § 3 Abs 2, OÖ § 1 Abs 2), das Bergbaurecht des Bundes (MinroG).
-* Die Indexanpassungen, soweit sie nicht in der Verordnung oder Kundmachung als Betrag stehen (Kärnten, Vorarlberg, Burgenland § 75c Abs 5, Niederösterreich § 6 Abs 3, Salzburg § 59 Abs 3).
+* Die Indexanpassungen, soweit sie nicht in der Verordnung oder Kundmachung als Betrag stehen (Kärnten, Burgenland § 75c Abs 5, Niederösterreich § 6 Abs 3, Salzburg § 59 Abs 3). Die Rechenregeln von Tirol und Vorarlberg stehen in
+  `AustrianLawLean.LandesAbg.NaturabgabenIndex` (ohne die Indexwerte selbst).
 * Die Höchstgrenze für Sportanlagen in Tirol gilt nur in `tirolVorhaben`; weitere Vorhaben (Wasserkraft nach UVP) nur als Satz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Naturschutz- und Landschaftsabgaben (Abbau von Bodenmaterial) von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Tirol und Vorarlberg: Satz je Menge in Hundertstel Cent, Grundbetrag des Gesetzes und geltender Wert getrennt (NÖ Verordnung 0,246 und 0,067 Euro, ab 2027 0,262 und 0,071 Euro nach LGBl. Nr. 62/2026, Kärntner Verordnung LGBl. Nr. 74/2025, Oö. Kundmachungen 2026 und 2027, Salzburger und Tiroler Verordnungen, Burgenland Neufestsetzung), Bagatellgrenzen, Gemeindeanteile; Tirol 2027 und Vorarlberg verlautbarter Wert nicht gelesen; Steiermark und Wien nicht gefunden; VwGH Ra 2023/13/0005, 2011/17/0259, 2001/17/0146 | `bgld_grund_und_geltend`, `noe_geltend_hoeher`, `ooe_drei_werte`, `sbg_grund_und_geltend`, `tirol_2027_nicht_gelesen`, `tirol_vorhaben_2026`, `vbg_steine_halb`, `ktn_grundbetrag_und_geltend`, `stmk_wien_nicht_gefunden`, `bagatellgrenzen`, `kaernten_bagatelle`, `gemeindeanteile`, `betrag_ausgewiesen`
+-- Modultabelle: Naturschutz- und Landschaftsabgaben (Abbau von Bodenmaterial) von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Tirol und Vorarlberg: Satz je Menge in Hundertstel Cent, Grundbetrag des Gesetzes und geltender Wert getrennt (NÖ Verordnung 0,246 und 0,067 Euro, ab 2027 0,262 und 0,071 Euro nach LGBl. Nr. 62/2026, Kärntner Verordnung LGBl. Nr. 74/2025, Oö. Kundmachungen 2026 und 2027, Salzburger und Tiroler Verordnungen, Burgenland Neufestsetzung), Bagatellgrenzen, Gemeindeanteile; Tiroler Verordnung 2027 (LGBl. Nr. 106/2026); Vorarlberg verlautbarter Wert nicht gelesen; Steiermark und Wien nicht gefunden; VwGH Ra 2023/13/0005, 2011/17/0259, 2001/17/0146 | `bgld_grund_und_geltend`, `noe_geltend_hoeher`, `ooe_drei_werte`, `sbg_grund_und_geltend`, `tirol_drei_jahre`, `tirol_vorhaben_2026`, `vbg_steine_halb`, `ktn_grundbetrag_und_geltend`, `stmk_wien_nicht_gefunden`, `bagatellgrenzen`, `kaernten_bagatelle`, `gemeindeanteile`, `betrag_ausgewiesen`
 
 namespace AustrianLawLean.LandesAbg.Naturabgaben
 
@@ -128,7 +131,8 @@ inductive Satz where
   | nichtGefunden
   deriving DecidableEq, Repr
 
-/-- Der Satz nach Land, Fassung, Stufe (Grundbetrag oder geltender Wert) und Stoff. -/
+/-- Der Satz nach Land, Fassung, Stufe (Grundbetrag oder geltender Wert) und Stoff. `ab2027` heißt: am 1. Jänner 2027 bekannter Stand. Die Tiroler
+    Verordnung dafür tritt mit Ablauf des 31. 12. 2027 außer Kraft; nach Tagen fragt `LandesAbg.NaturabgabenIndex.verlautbart` (ab 2028 `none`). -/
 def satz (l : Land) (f : Fassung) (s : Stufe) (st : Stoff) : Satz :=
   match l with
   | .burgenland =>
@@ -199,7 +203,7 @@ def satz (l : Land) (f : Fassung) (s : Stufe) (st : Stoff) : Satz :=
           match s, f with
           | .grundbetrag, _ => .satz 2750
           | .geltend, .stichtag2026 => .satz 2900
-          | .geltend, .ab2027 => .geltenderWertNichtGelesen
+          | .geltend, .ab2027 => .satz 3000
       | _ => .nichtGeregelt
   | .steiermark | .wien => .nichtGefunden
 
@@ -266,7 +270,7 @@ inductive Vorhaben where
   | strom
   deriving DecidableEq, Repr
 
-/-- Die Tiroler Abgabe für ein Vorhaben in Cent (`menge` in Metern, m², tausend m³ bzw. Sekundenlitern). 2027: Verordnung nicht kundgemacht. -/
+/-- Die Tiroler Abgabe für ein Vorhaben in Cent (`menge` in Metern, m², tausend m³ bzw. Sekundenlitern). `ab2027`: Verordnung LGBl. Nr. 106/2026, die mit Ablauf des 31. 12. 2027 außer Kraft tritt. -/
 def tirolVorhaben (f : Fassung) (s : Stufe) (v : Vorhaben) (menge : Nat) : Betrag :=
   match s, f with
   | .grundbetrag, _ =>
@@ -281,7 +285,12 @@ def tirolVorhaben (f : Fassung) (s : Stufe) (v : Vorhaben) (menge : Nat) : Betra
       | .sportanlage => .cent (min (menge * 117) 4681556)
       | .schnee => .cent (menge * 3511)
       | .strom => .cent (menge * 117)
-  | .geltend, .ab2027 => .geltenderWertNichtGelesen
+  | .geltend, .ab2027 =>
+      match v with
+      | .seilbahn => .cent (menge * 241)
+      | .sportanlage => .cent (min (menge * 121) 4831366)
+      | .schnee => .cent (menge * 3623)
+      | .strom => .cent (menge * 121)
 
 /-- Burgenland: 1000 m³ verwertetes Material: Grundbetrag 430 Euro, geltend 520 Euro. -/
 theorem bgld_grund_und_geltend :
@@ -314,11 +323,11 @@ theorem sbg_grund_und_geltend :
     betrag .salzburg .stichtag2026 .grundbetrag .torf 1000 = .cent 29100 ∧
     betrag .salzburg .stichtag2026 .geltend .torf 1000 = .cent 46800 := by decide
 
-/-- Tirol: 1000 m³ bewilligte Abbaumenge: Gesetz 275 Euro, 2026 geltend 290 Euro; für 2027 ist keine Verordnung kundgemacht. -/
-theorem tirol_2027_nicht_gelesen :
+/-- Tirol: 1000 m³ bewilligte Abbaumenge: Gesetz 275 Euro, 2026 geltend 290 Euro, 2027 300 Euro. -/
+theorem tirol_drei_jahre :
     betrag .tirol .stichtag2026 .grundbetrag .lockergestein 1000 = .cent 27500 ∧
     betrag .tirol .stichtag2026 .geltend .lockergestein 1000 = .cent 29000 ∧
-    betrag .tirol .ab2027 .geltend .lockergestein 1000 = .geltenderWertNichtGelesen := by decide
+    betrag .tirol .ab2027 .geltend .lockergestein 1000 = .cent 30000 := by decide
 
 /-- Tirol: Sportanlage 40.000 m²: 1,17 Euro je m² ergeben 46.800 Euro, unter dem Höchstbetrag von 46.815,56 Euro; 50.000 m² werden auf den Höchstbetrag begrenzt;
     Seilbahn 1000 m: 2.340 Euro. -/
@@ -327,7 +336,7 @@ theorem tirol_vorhaben_2026 :
     tirolVorhaben .stichtag2026 .geltend .sportanlage 50000 = .cent 4681556 ∧
     tirolVorhaben .stichtag2026 .grundbetrag .sportanlage 50000 = .cent 4400000 ∧
     tirolVorhaben .stichtag2026 .geltend .seilbahn 1000 = .cent 234000 ∧
-    tirolVorhaben .ab2027 .geltend .schnee 1 = .geltenderWertNichtGelesen := by decide
+    tirolVorhaben .ab2027 .geltend .schnee 1 = .cent 3623 := by decide
 
 /-- Vorarlberg: 1000 t Sand: 414 Euro, 1000 t Steine 207 Euro (die Hälfte); der geltende Wert (Baukostenindex, Amtsblatt) ist nicht gelesen. -/
 theorem vbg_steine_halb :

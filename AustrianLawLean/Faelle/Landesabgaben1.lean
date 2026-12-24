@@ -21,13 +21,13 @@ Was verlangen Gemeinde und Land, und was ändert sich, wenn sie die Wohnung län
 * **Wer schuldet die Abgabe (§ 3):** Der Eigentümer. Vermietet die Person die Wohnung für mehr als ein Jahr (13 Monate), ist der Inhaber der Schuldner und der Eigentümer haftet neben ihm als Gesamtschuldner; bei zwölf Monaten bleibt es beim Eigentümer (`fall_schuldner`).
 * **Naturschutzabgabe (Tiroler Naturschutzgesetz 2005 § 19):** Maßgeblich ist die **bewilligte** Menge, nicht die bisher abgebaute: Die Abgabenbehörde ist an den Bewilligungsbescheid und die dort festgesetzte Abbaumenge gebunden
   (VwGH 19. 4. 2023, Ra 2023/13/0005). 20.000 m³ zu 29 Cent (Verordnung LGBl. Nr. 84/2025 für 2026) sind 5.800 Euro; nach dem Grundbetrag des Gesetzes (27,50 Cent) wären es 5.500 Euro (`fall_naturschutz`).
-  Der Anspruch entsteht mit der Rechtskraft der Bewilligung und wird mit dem Beginn der Ausführung fällig (§ 19 Abs 4): einmalig, nicht jährlich. Der Fall nimmt die Rechtskraft im Jahr 2026 an und rechnet daher mit der Verordnung für 2026 (Lesart: für den Satz zählt das Jahr der Anspruchsentstehung, nicht das des Abbaus oder der Fälligkeit). Für Anspruchsentstehung im Jahr 2027 ist keine Verordnung kundgemacht (`fall_2027`).
+  Der Anspruch entsteht mit der Rechtskraft der Bewilligung und wird mit dem Beginn der Ausführung fällig (§ 19 Abs 4): einmalig, nicht jährlich. Der Fall nimmt die Rechtskraft im Jahr 2026 an und rechnet daher mit der Verordnung für 2026 (Lesart: für den Satz zählt das Jahr der Anspruchsentstehung, nicht das des Abbaus oder der Fälligkeit). Entsteht der Anspruch im Jahr 2027, gelten nach derselben Lesart 30 Cent (Verordnung LGBl. Nr. 106/2026), das sind 6.000 Euro (`fall_2027`).
 * **Zusammen:** 800 Euro jährlich an die Gemeinde und 5.800 Euro einmalig an das Land (`fall_summe`).
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 7. Dezember 2026 (die gelesenen Gesetze sind ab 1. Jänner 2027 gleich). Der Wortlaut steht in den importierten Modulen `LandesAbg.Wohnsitzabgaben` (Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §§ 3, 4, Verordnung LGBl. Nr. 85/2025)
-und `LandesAbg.Naturabgaben` (Tiroler Naturschutzgesetz 2005 § 19, Verordnung LGBl. Nr. 84/2025).
+RIS, geltende Fassung am 7. Dezember 2026 (die gelesenen Gesetze sind ab 1. Jänner 2027 gleich); die Tiroler Verordnung für 2027 (LGBl. Nr. 106/2026) gelesen am 24. Dezember 2026. Der Wortlaut steht in den importierten Modulen `LandesAbg.Wohnsitzabgaben` (Tiroler Freizeitwohnsitz- und Leerstandsabgabegesetz §§ 3, 4, Verordnung LGBl. Nr. 85/2025)
+und `LandesAbg.Naturabgaben` (Tiroler Naturschutzgesetz 2005 § 19, Verordnungen LGBl. Nr. 84/2025 und 106/2026).
 
 ## Nicht modelliert
 
@@ -65,9 +65,9 @@ theorem fall_naturschutz :
     Naturabgaben.betrag .tirol .stichtag2026 .grundbetrag .lockergestein 20000 = .cent 550000 ∧
     Naturabgaben.betrag .tirol .stichtag2026 .geltend .lockergestein 12000 = .cent 348000 := by decide
 
-/-- **Frage:** Gilt der Satz 2026 auch für einen Anspruch, der 2027 entsteht? **Antwort:** Das Modell weiß es nicht: Die Verordnung für 2026 tritt am 31. 12. 2026 außer Kraft, eine für 2027 ist nicht kundgemacht. -/
+/-- **Frage:** Gilt der Satz 2026 auch für einen Anspruch, der 2027 entsteht? **Antwort:** Nein. Die Verordnung für 2026 tritt mit Ablauf des 31. 12. 2026 außer Kraft; für 2027 setzt die Verordnung LGBl. Nr. 106/2026 30 Cent fest, das sind 6.000 Euro. Gezählt wird das Jahr, in dem der Anspruch entsteht, nicht das des Abbaus (**Lesart**). -/
 theorem fall_2027 :
-    Naturabgaben.betrag .tirol .ab2027 .geltend .lockergestein 20000 = .geltenderWertNichtGelesen := by decide
+    Naturabgaben.betrag .tirol .ab2027 .geltend .lockergestein 20000 = .cent 600000 := by decide
 
 /-- **Frage:** Was zahlt die Person insgesamt? **Antwort:** 800 Euro im Jahr an die Gemeinde und einmalig 5.800 Euro an das Land, zusammen 6.600 Euro im Jahr der Fälligkeit der Naturschutzabgabe. -/
 theorem fall_summe :

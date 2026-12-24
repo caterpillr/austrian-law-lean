@@ -1,10 +1,11 @@
+import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 
 /-!
 # Fragen: Naturschutz- und Landschaftsabgaben der Länder (Aussagen für alle Eingaben)
 
 Beispielfragen an `AustrianLawLean.LandesAbg.NaturabgabenAllaussagen` (Ergänzung zu `AustrianLawLean.Fragen.Landesabgaben1`). Die Antworten gelten im
-Modell (siehe Dateikopf von `AustrianLawLean.LandesAbg.Naturabgaben`; Stand 7. 12. 2026, Rechenregel: Menge mal Satz, auf ganze Cent abgerundet).
+Modell (siehe Dateikopf von `AustrianLawLean.LandesAbg.Naturabgaben`; Stand 7. 12. 2026, Tiroler Verordnung für 2027 und Indexregeln 24. 12. 2026; Rechenregel: Menge mal Satz, auf ganze Cent abgerundet).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -12,6 +13,8 @@ namespace AustrianLawLean.Fragen.Naturabgaben
 
 open LandesAbg.Naturabgaben
 open LandesAbg.NaturabgabenAllaussagen
+open AustrianLawLean.LandesAbg
+open AustrianLawLean.Grundlagen
 
 /-! ## Schottergrube in Niederösterreich: mehrere Vorschreibungen -/
 
@@ -58,5 +61,31 @@ theorem frage_bagatelle :
     faelltAn .oberoesterreich 11999 = false ∧ faelltAn .oberoesterreich 12000 = true ∧
     faelltAn .salzburg 3600 = false ∧ faelltAn .salzburg 3601 = true := by
   decide
+
+/-! ## Indexanpassung in Tirol und Vorarlberg -/
+
+/-- **Frage:** Zahlen Sie in Tirol für den Abbau nach jeder Teuerung mehr?
+    **Antwort:** Nein. Die 30 Cent je Kubikmeter bleiben, wenn die Preise um 1,6 Prozent steigen. Bei 1,7 Prozent werden es 31 Cent. -/
+theorem frage_tirol_jede_teuerung :
+    NaturabgabenIndex.valorisiert 3000 1016 = some 3000 ∧ NaturabgabenIndex.valorisiert 3000 1017 = some 3100 :=
+  ⟨NaturabgabenIndex.abbau_grenzen.1, NaturabgabenIndex.abbau_grenzen.2.1⟩
+
+/-- **Frage:** Kann ein Betrag in Tirol um mehr als 5 Prozent steigen, obwohl das Gesetz die Erhöhung damit begrenzt?
+    **Antwort:** Ja, durch das Runden auf volle Cent. Steigen die Preise um 10 Prozent, werden aus 27,50 Cent 29 Cent. Das gilt, wenn zuerst begrenzt und dann gerundet wird (**Lesart**). -/
+theorem frage_tirol_ueber_fuenf :
+    NaturabgabenIndex.valorisiert 2750 1100 = some 2900 ∧ 105 * 2750 < 100 * 2900 :=
+  NaturabgabenIndex.ueber_fuenf_prozent
+
+/-- **Frage:** Ihr Anspruch entsteht 2027: Gilt in Tirol für den Abbau noch der Satz von 2026?
+    **Antwort:** Nein. Für 2027 sind es 30 Cent je Kubikmeter, 2026 waren es 29 Cent. Der Anspruch entsteht mit der Rechtskraft Ihrer Bewilligung (§ 19 Abs 4). Dieses Jahr zählt hier, nicht das Jahr des Abbaus (**Lesart**). -/
+theorem frage_tirol_2027 :
+    NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
+    NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide
+
+/-- **Frage:** Zahlt man in Vorarlberg für Steine auch nach der Indexanpassung die Hälfte des Satzes für Sand und Kies?
+    **Antwort:** Ja, nach § 13 Abs 4 ist der neue Satz für Steine die Hälfte des abgerundeten Satzes für Sand, Kies und Schutt. -/
+theorem frage_vbg_haelfte (t : Datum) (basis aktuell : Nat) (s : NaturabgabenIndex.Saetze)
+    (h : NaturabgabenIndex.vbgSaetze t basis aktuell = some s) : 2 * s.steine = s.sand :=
+  NaturabgabenIndex.vbg_haelfte t basis aktuell s h
 
 end AustrianLawLean.Fragen.Naturabgaben

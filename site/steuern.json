@@ -5624,17 +5624,23 @@
    },
    {
     "kurz": "Tir. NaturschutzG 2005",
-    "norm": "Verordnung § 1",
+    "norm": "Verordnung 2026 § 1",
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40053568/LTI40053568.html"
+   },
+   {
+    "kurz": "Tir. NaturschutzG 2005",
+    "norm": "Verordnung 2027 § 1",
+    "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40056582/LTI40056582.html"
    }
   ],
-  "satz": "Gesetz (§ 19 Abs 3): 27,50 Cent je m³ für den maschinellen Abbau mineralischer Rohstoffe, 2,20 Euro je Meter Trasse für Seilbahnen, 1,10 Euro je m² (höchstens 44.000 Euro) für Sportanlagen, 33 Euro je tausend m³ jährlicher Wasserentnahme für Schneeanlagen, 1,10 Euro je Sekundenliter für Stromerzeugungsanlagen; geltend 2026: 29 Cent, 2,34 Euro, 1,17 Euro (höchstens 46.815,56 Euro), 35,11 Euro, 1,17 Euro (Verordnung LGBl. Nr. 84/2025, § 1); eine Verordnung für 2027 ist nicht kundgemacht – Stand RIS 7. 12. 2026",
+  "satz": "Gesetz (§ 19 Abs 3): 27,50 Cent je m³ für den maschinellen Abbau mineralischer Rohstoffe, 2,20 Euro je Meter Trasse für Seilbahnen, 1,10 Euro je m² (höchstens 44.000 Euro) für Sportanlagen, 33 Euro je tausend m³ jährlicher Wasserentnahme für Schneeanlagen, 1,10 Euro je Sekundenliter für Stromerzeugungsanlagen; geltend 2026: 29 Cent, 2,34 Euro, 1,17 Euro (höchstens 46.815,56 Euro), 35,11 Euro, 1,17 Euro (Verordnung LGBl. Nr. 84/2025, § 1); für 2027: 30 Cent, 2,41 Euro, 1,21 Euro (höchstens 48.313,66 Euro), 36,23 Euro, 1,21 Euro (Verordnung LGBl. Nr. 106/2026, § 1) – Stand RIS 24. 12. 2026",
   "module": [
-   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean",
+   "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
   ],
   "satzname": "betrag",
   "anmerkung": "Für die Inanspruchnahme der Natur durch bestimmte Vorhaben, für die eine naturschutzrechtliche Bewilligung oder eine Bewilligung nach dem UVP-G 2000 erteilt wurde, ist eine Naturschutzabgabe zu entrichten (§ 19 Abs 1); die Vorhaben zählt Abs 3 auf, die Höhe die jährliche Verordnung. Maßgeblich ist die in der Bewilligung festgesetzte Menge (VwGH 19. 4. 2023, Ra 2023/13/0005). Welches Jahr für den Satz zählt (Jahr der Anspruchsentstehung mit der Rechtskraft der Bewilligung, § 19 Abs 4, oder ein anderes), ist eine Lesart des Modells.",
-  "quelle": "Tir. NaturschutzG 2005 § 19 (RIS LTI40053222); Naturschutzabgabe, Höhe für das Jahr 2026 § 1 (RIS LTI40053568)"
+  "quelle": "Tir. NaturschutzG 2005 § 19 (RIS LTI40053222); Naturschutzabgabe, Höhe für das Jahr 2026 § 1 (RIS LTI40053568); Höhe für das Jahr 2027 § 1 (RIS LTI40056582, LGBl. Nr. 106/2026)"
  },
  {
   "name": "Kulturförderungsabgabe (Tirol)",
@@ -6060,7 +6066,8 @@
   ],
   "satz": "20,70 Cent je Tonne Steine, 41,40 Cent je Tonne Sand, Kies und Schuttmaterial im Gesetz (§ 13 Abs 2); die Sätze ändern sich jährlich mit dem Baukostenindex und werden im Amtsblatt für das Land Vorarlberg verlautbart (§ 13 Abs 4), der verlautbarte Wert steht nicht im RIS-Landesrecht – Stand RIS 7. 12. 2026",
   "module": [
-   "AustrianLawLean/LandesAbg/Naturabgaben.lean"
+   "AustrianLawLean/LandesAbg/Naturabgaben.lean",
+   "AustrianLawLean/LandesAbg/NaturabgabenIndex.lean"
   ],
   "satzname": "betrag",
   "anmerkung": "Zur Entrichtung ist verpflichtet, wer Steine, Sand, Kies sowie Schuttmaterial aller Art in einer Bodenabbauanlage abbaut oder aus Gewässern entnimmt (§ 13 Abs 1); 35 v.H. des Ertrags fallen der Gemeinde des Abbaus zu, der Rest dem Naturschutzfonds (§ 12 Abs 2).",

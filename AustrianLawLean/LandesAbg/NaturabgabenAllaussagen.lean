@@ -16,10 +16,10 @@ Aussagen für **alle** Eingaben:
   einen Cent weniger, nie mehr, als bei einer Vorschreibung), `betrag_mono` (mehr Menge ist nie billiger).
 * **Grundbetrag und geltender Wert:** `geltend_nicht_unter_grundbetrag` (in jedem Land, jeder Fassung und für jeden Stoff, für den
   beide Sätze gelesen sind, liegt der geltende Satz nicht unter dem Gesetzesbetrag), `betrag_geltend_nicht_unter_grundbetrag`
-  (dasselbe für jeden Betrag), `geltend_2027_nicht_unter_2026` (der Satz ab 2027 liegt im Modell nicht unter dem von 2026; gelesene 2027-Werte gibt es nur in Niederösterreich und Oberösterreich, sonst ist der Wert 2026 fortgeschrieben).
+  (dasselbe für jeden Betrag), `geltend_2027_nicht_unter_2026` (der Satz ab 2027 liegt im Modell nicht unter dem von 2026; gelesene 2027-Werte gibt es in Niederösterreich, Oberösterreich und Tirol, sonst ist der Wert 2026 fortgeschrieben).
 * **Niederösterreich:** `noe_z1_z2_gleich`, `noe_z3_z4_gleich`, `noe_kalkzement_billiger` (die Ziffern 3 und 4 sind in jeder
   Fassung und Stufe niedriger als die Ziffern 1 und 2, jeweils mit gleichem Satz innerhalb des Paares).
-* **Vorarlberg:** `vbg_steine_halb_allgemein` (Steine zahlen für jede Menge die Hälfte von Sand und Kies, bis auf die Abrundung, beidseitig; nur für die Gesetzesbeträge nach § 13 Abs 2, nicht für die jährlich nach Abs 4 angepassten Sätze, die das Modell nicht kennt).
+* **Vorarlberg:** `vbg_steine_halb_allgemein` (Steine zahlen für jede Menge die Hälfte von Sand und Kies, bis auf die Abrundung, beidseitig; nur für die Gesetzesbeträge nach § 13 Abs 2, nicht für die jährlich nach Abs 4 angepassten Sätze; deren Rechenregel steht in `AustrianLawLean.LandesAbg.NaturabgabenIndex`).
 * **Tirol (Sportanlage):** `tirol_sport_grenze_geltend`, `tirol_sport_grenze_grund` (ab welcher Fläche die Höchstbeträge greifen,
   beidseitig), `tirol_sport_geltend_nicht_unter_grund`, `tirol_sport_mono`.
 * **Bagatellgrenzen:** `faelltAn_mono` (eine höhere Schuld lässt die Pflicht nie entfallen), `faelltAn_noe_gdw`,
@@ -39,12 +39,12 @@ regelt die Rundung des Betrags nicht; was hier über Cent gesagt wird, gilt für
   gelesen ist, liegt der Betrag für `a + b` Einheiten um null oder einen Cent über der Summe der Beträge für `a` und für `b`. Wer
   seine Menge in mehreren Vorschreibungen abrechnet, zahlt also nie mehr, aber bis zu einen Cent weniger je Teilung.
 * **Der geltende Satz liegt in den gelesenen Quellen nie unter dem Gesetzesbetrag (`geltend_nicht_unter_grundbetrag`):** In allen gelesenen Ländern, Fassungen und
-  für alle Stoffe, bei denen beide Sätze gelesen sind (Vorarlberg und Tirol ab 2027 haben keinen geltenden Wert, Steiermark und Wien
+  für alle Stoffe, bei denen beide Sätze gelesen sind (Vorarlberg hat keinen gelesenen geltenden Wert, Steiermark und Wien
   keinen Satz), ist der Satz der Verordnung oder Kundmachung mindestens so hoch wie der Grundbetrag im Gesetz.
 * **Niederösterreich: Kalkstein für Zement und bergfreie Rohstoffe zahlen weniger als Kies und Steine
   (`noe_kalkzement_billiger`):** in jeder Fassung und Stufe (Aussage über die Sätze; für die Beträge folgt daraus bei gleicher Menge, dass sie nicht höher sind, wegen der Monotonie der Division; kein eigener Satz).
 * **Vorarlberg: Steine zahlen die Hälfte (`vbg_steine_halb_allgemein`):** Beim Gesetzesbetrag (§ 13 Abs 2: 20,70 und 41,40 Cent je Tonne, Grundbetrag) liegt der Betrag für Sand, Kies und Schutt für jede Menge zwischen dem
-  Doppelten des Betrags für Steine und diesem Wert plus einem Cent (Abrundung). Der geltende Satz ändert sich nach Abs 4 jährlich mit dem Baukostenindex; dort ist der Satz für Steine „die Hälfte dieses abgerundeten Abgabensatzes“ für Sand, Kies und Schutt, der verlautbarte Wert steht nicht im gelesenen Landesrecht (`geltenderWertNichtGelesen`), der Satz gilt also für ihn nicht bewiesen.
+  Doppelten des Betrags für Steine und diesem Wert plus einem Cent (Abrundung). Der geltende Satz ändert sich nach Abs 4 jährlich mit dem Baukostenindex; dort ist der Satz für Steine „die Hälfte dieses abgerundeten Abgabensatzes“ für Sand, Kies und Schutt, der verlautbarte Wert steht nicht im gelesenen Landesrecht (`geltenderWertNichtGelesen`). Die Hälfte für die nach Abs 4 gerechneten Sätze zeigt `LandesAbg.NaturabgabenIndex.vbg_haelfte`.
 * **Tirol, Sportanlage (Fläche in ganzen m², wie im Modell): Höchstbetrag ab 40 000 m² (Gesetz) bzw. 40 014 m² (Verordnung 2026):** `tirol_sport_grenze_grund` und
   `tirol_sport_grenze_geltend`: unter der Grenze gilt Fläche mal Satz, ab der Grenze der Höchstbetrag.
 * **Die Bagatellgrenzen sind für jede Summe genau (`faelltAn_noe_gdw`, `faelltAn_ooe_gdw`, `faelltAn_sbg_gdw`):** Niederösterreich ab 30 Euro, Oberösterreich
@@ -52,7 +52,7 @@ regelt die Rundung des Betrags nicht; was hier über Cent gesagt wird, gilt für
 
 ## Nicht modelliert
 
-Wie im Ausgangsmodul (Fälligkeit, Aufteilung auf Gewinnungsstätten, Indexanpassung, Abgrenzung von Abraum und Seitenentnahmen).
+Wie im Ausgangsmodul (Fälligkeit, Aufteilung auf Gewinnungsstätten, Indexanpassung in diesem Modul, Abgrenzung von Abraum und Seitenentnahmen).
 Nicht modelliert ist außerdem, ob die Länder die Rundung des Betrags wie das Modell vornehmen (Annahme 2 des Ausgangsmoduls); dasselbe gilt für die Rundung des Gemeindeanteils (`anteilGemeinde`, im Ausgangsmodul nur im Docstring als „abgerundet“ gesetzt). Mengen und Flächen sind im Modell natürliche Zahlen; bei Bruchteilen von m² oder Tonnen beginnt eine Kappung früher (Tirol 2026 bei rund 40 013,3 m²). Die Aufteilung einer Menge auf mehrere Vorschreibungen ist nicht modelliert (`betrag_zerlegt` zeigt nur die Rundungswirkung für zwei Teile).
 
 Keine Rechtsauskunft. Siehe README.
@@ -114,20 +114,20 @@ theorem betrag_geltend_nicht_unter_grundbetrag (l : Land) (f : Fassung) (st : St
   exact Nat.div_le_div_right (Nat.mul_le_mul_left m (geltend_nicht_unter_grundbetrag l f st a b h1 h2))
 
 /-- Wo der geltende Satz für 2026 und der ab 2027 im Modell stehen, liegt der zweite nicht unter dem ersten. Gelesene 2027-Werte aus einer
-    Kundmachung gibt es nur für Niederösterreich und Oberösterreich; in den übrigen Ländern trägt das Modell den Wert 2026 fort
+    Kundmachung oder Verordnung gibt es für Niederösterreich, Oberösterreich und Tirol; in den übrigen Ländern trägt das Modell den Wert 2026 fort
     (dort ist die Aussage eine Folge der Fortschreibung, kein Befund über Rechtsquellen). -/
 theorem geltend_2027_nicht_unter_2026 (l : Land) (st : Stoff) (v w : Nat)
     (h26 : satz l .stichtag2026 .geltend st = .satz v) (h27 : satz l .ab2027 .geltend st = .satz w) : v ≤ w := by
   cases l <;> cases st <;> simp [satz] at h26 h27 <;> omega
 
-/-- Beispiele für beide Sätze: Oberösterreich Gesetz 15,95, 2026 geltend 20,74, ab 2027 21,46 Cent (je Tonne); in Vorarlberg
-    und in Tirol ab 2027 gibt es keinen gelesenen geltenden Wert, der Satz sagt das und nennt keine Zahl. -/
+/-- Beispiele für beide Sätze: Oberösterreich Gesetz 15,95, 2026 geltend 20,74, ab 2027 21,46 Cent (je Tonne), Tirol ab 2027
+    30 Cent je m³; in Vorarlberg gibt es keinen gelesenen geltenden Wert, der Satz sagt das und nennt keine Zahl. -/
 theorem geltend_beispiele :
     satz .oberoesterreich .stichtag2026 .grundbetrag .lockergestein = .satz 1595 ∧
     satz .oberoesterreich .stichtag2026 .geltend .lockergestein = .satz 2074 ∧
     satz .oberoesterreich .ab2027 .geltend .lockergestein = .satz 2146 ∧
     satz .vorarlberg .stichtag2026 .geltend .lockergestein = .geltenderWertNichtGelesen ∧
-    satz .tirol .ab2027 .geltend .lockergestein = .geltenderWertNichtGelesen := by decide
+    satz .tirol .ab2027 .geltend .lockergestein = .satz 3000 := by decide
 
 /-! ## Niederösterreich -/
 
