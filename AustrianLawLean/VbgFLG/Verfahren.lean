@@ -122,17 +122,20 @@ theorem einzelteilung_grenze :
 
 /-- Ende der Frist des § 16b Abs 2 Satz 1 Vbg. (sechs Wochen ab Zustellung): der früheste Tag ist der rechnerische (gleicher
 Wochentag sechs Wochen später), der späteste der nach § 33 Abs 2 AVG verschobene. Ob das AVG hier gilt, ist nicht geprüft; fallen die
-beiden Tage auseinander, ist das Ende offen (Lesart, siehe Dateikopf). -/
-def antragsfristEnde (zustellung : Datum) : Ende :=
-  Ende.aus (zustellung.toTag + 42)
-    ((Fristfunktion.handlung Regel.avg33).ende argKalender (zustellung.toTag + 42)).spaet
+beiden Tage auseinander, ist das Ende offen (Lesart, siehe Dateikopf). `none` für eine Zustellung vor 2000 (der Kalender zählt
+sie nicht). -/
+def antragsfristEnde (zustellung : Datum) : Option Ende :=
+  if zustellung.jahr < 2000 then none
+  else some (Ende.aus (zustellung.toTag + 42)
+    ((Fristfunktion.handlung Regel.avg33).ende argKalender (zustellung.toTag + 42)).spaet)
 
 /-- Rechtzeitigkeit des Antrags des Naturschutzanwalts (§ 16b Abs 2 Satz 1 Vbg.) für einen Stichtag (Fassung ab 16. Juli 2025,
 davor `offen`; ebenso für Daten vor 2000, die der Kalender nicht zählt): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
 def antragInFristAm (stichtag : Nat) (zustellung antrag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
-  if zustellung.jahr < 2000 ∨ antrag.jahr < 2000 then .offen
-  else AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag
-    ((antragsfristEnde zustellung).rechtzeitig antrag.toTag)
+  if antrag.jahr < 2000 then .offen
+  else match antragsfristEnde zustellung with
+    | none => .offen
+    | some e => AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag (e.rechtzeitig antrag.toTag)
 
 /-- Stichtag vor dem 16. Juli 2025: die Frist ist offen, auch am Tag nach der Zustellung. -/
 theorem antrag_frist_vor_2025 :
