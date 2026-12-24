@@ -101,7 +101,7 @@ und die Hundertsatzgebühr auf den nächsthöheren Eurobetrag aufgerundet (`grun
 ## Nicht modelliert
 
 * Tarifpost 2 und 3 (Berufung, Revision), Tarifpost 1 Z II (Dolmetscher), Anmerkung 5 (Abwehr von
-  Störungen durch Kraftfahrzeuge; sie tritt mit Ablauf des 31. Dezember 2033 außer Kraft, in der Fassung
+  Störungen durch Kraftfahrzeuge, siehe `GGG.TarifZivilprozess`; sie tritt mit Ablauf des 31. Dezember 2033 außer Kraft, in der Fassung
   ab 1. Jänner 2034, `NOR40280380`, fehlt sie, sonst ist der Tarif dort unverändert), Anmerkung 7, Verfahren über einstweilige Verfügungen, Mahnklagen im
   Einzelnen, Europäischer Zahlungsbefehl.
 * Die Bemessungsgrundlage im Einzelnen (§§ 14 bis 17 GGG, etwa § 16: 750 Euro für nicht in Geld
@@ -162,7 +162,9 @@ inductive Ende where
   | vergleichErsteTagsatzung
   deriving DecidableEq, Repr
 
-/-- Volle Gebühr vor Ermäßigungen: Anmerkung 8 (gebührenfrei), Anmerkung 9 (410 Euro) oder Tarif. -/
+/-- Volle Gebühr vor Ermäßigungen: Anmerkung 8 (gebührenfrei), Anmerkung 9 (410 Euro) oder Tarif. Die 410 Euro gelten für
+    Ansprüche, die nach dem 30. September 2026 entstehen (BGBl. I Nr. 62/2026); für den 1. August bis 30. September 2026 waren es
+    433 Euro (BGBl. II Nr. 227/2026). Die nach Tagen rechnende Darstellung ist `GGG.TarifZivilprozess.tp1`. -/
 def vollgebuehr (art : Art) (streitwert : Nat) : Nat :=
   match art with
   | .streitig => grundgebuehr streitwert
