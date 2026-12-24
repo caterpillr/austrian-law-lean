@@ -30,7 +30,9 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `Verwaltungsabgab
 * **Befreiung bei Geburt, jedes Land, jede Ebene, jeder Gegenstand, jede Monatszahl:** befreit ist nur, wer innerhalb von 24 Monaten ist
   (`geburt_befreit_hoechstens_24_monate`); wer mit `m` Monaten befreit ist, ist es mit jeder kleineren Zahl (`geburt_befreit_monoton`);
   die Grenze ist scharf (`geburt_grenze_scharf`: ist eine Amtshandlung mit 24 Monaten befreit, ist sie es mit 25 nicht mehr; je Land ein Beispiel in `geburt_grenze_je_land`). Die Verleihung der Staatsbürgerschaft ist im
-  Modell in keinem Land `befreit` (`verleihung_nie_befreit`). Befreiungen kennen im gelesenen Wortlaut nur Burgenland, Kärnten, Oberösterreich,
+  Modell in keinem Land `befreit` (`verleihung_nie_befreit`), ebenso wenig die Erstreckung der Verleihung (`erstreckung_nie_befreit`); ein
+  Staatsbürgerschaftsnachweis im Zusammenhang mit Verleihung oder Erstreckung ist im Modell nur in der Steiermark bei den
+  Landesverwaltungsabgaben befreit (`nachweis_zur_verleihung_nur_steiermark_land`, Lesart). Befreiungen kennen im gelesenen Wortlaut nur Burgenland, Kärnten, Oberösterreich,
   Salzburg und Steiermark (`geburt_befreit_nur_fuenf_laender`), die Gemeindeverwaltungsabgabe nur Kärnten, Oberösterreich und Salzburg
   (`geburt_gemeinde_befreit_nur_drei_laender`, obere Schranke; in Burgenland und Steiermark liefert das Modell auf Gemeindeebene `nichtGeregelt`). In den vier übrigen Ländern liefert das Modell für **jede** Eingabe „nicht gefunden“
   (`geburt_nicht_gefunden_genau_vier_laender`), das ist nicht „nicht befreit“.
@@ -56,7 +58,7 @@ kein Rechtssatz zu den Landes-Verwaltungsabgabengesetzen). Die Sätze dieses Mod
 
 ## Nicht modelliert
 
-* Alles, was in `LandesAbg/Verwaltungsabgaben.lean` unter „Nicht modelliert“ steht, dazu in Oberösterreich die Erstreckung der Verleihung der Staatsbürgerschaft und ein damit im Zusammenhang stehender Staatsbürgerschaftsnachweis (nach § 1 Abs 2 lit e nicht befreit; gegenüber `Gegenstand.verleihung` hat das Modell dafür keinen eigenen Fall).
+* Alles, was in `LandesAbg/Verwaltungsabgaben.lean` unter „Nicht modelliert“ steht, dazu die Prüfung, ob ein Zusammenhang mit der Verleihung oder dem Nachweis besteht (Eingabe über `Gegenstand`).
 * Eine Aussage über die Tarifposten des Besonderen Teils, Sonderhöchstbeträge und die Valorisierung für 2027 (Wert nicht gelesen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -203,6 +205,24 @@ theorem geburt_grenze_scharf (l : Land) (e : Ebene) (g : Gegenstand)
     befreit (Kärnten nimmt sie ausdrücklich aus; Oberösterreich nimmt sie ebenso ausdrücklich aus; sonst steht sie nicht im Wortlaut). -/
 theorem verleihung_nie_befreit (l : Land) (e : Ebene) (m : Nat) : geburtBefreit l e .verleihung m ≠ .befreit := by
   cases l <;> cases e <;> simp [geburtBefreit]
+
+/-- Die Erstreckung der Verleihung ist im Modell ebenso nirgends `befreit` (Kärnten und Oberösterreich nehmen sie ausdrücklich
+    aus; sonst nennt sie der gelesene Wortlaut nicht). -/
+theorem erstreckung_nie_befreit (l : Land) (e : Ebene) (m : Nat) : geburtBefreit l e .erstreckungVerleihung m ≠ .befreit := by
+  cases l <;> cases e <;> simp [geburtBefreit]
+
+example : geburtBefreit .oberoesterreich .gemeinde .erstreckungVerleihung 1 ≠ .befreit :=
+  erstreckung_nie_befreit _ _ _
+
+/-- Ein Nachweis, der mit einer Verleihung oder Erstreckung zusammenhängt, kann im Modell nur in der Steiermark und nur bei den
+    Landesverwaltungsabgaben befreit sein (Lesart: § 1 Abs 5a Z 1 kennt keine Ausnahme nach der Art des Erwerbs). -/
+theorem nachweis_zur_verleihung_nur_steiermark_land (l : Land) (e : Ebene) (m : Nat)
+    (h : geburtBefreit l e .nachweisZurVerleihung m = .befreit) : l = .steiermark ∧ e = .land := by
+  cases l <;> cases e <;> simp_all [geburtBefreit]
+
+example : geburtBefreit .steiermark .land .nachweisZurVerleihung 3 = .befreit := by decide
+example : geburtBefreit .burgenland .land .nachweisZurVerleihung 3 ≠ .befreit := fun h =>
+  absurd (nachweis_zur_verleihung_nur_steiermark_land _ _ _ h).1 (by decide)
 
 /-- Befreit sein kann nur ein Land der fünf, deren gelesener Wortlaut eine Befreiung bei Geburt nennt. -/
 theorem geburt_befreit_nur_fuenf_laender (l : Land) (e : Ebene) (g : Gegenstand) (m : Nat)

@@ -43,6 +43,24 @@ theorem frage_verleihung_nie_befreit :
     geburtBefreit .salzburg .land .verleihung 6 = .nichtGeregelt := by
   decide
 
+/-- **Frage:** Ist der Staatsbürgerschaftsnachweis, der nach der Verleihung der Staatsbürgerschaft an ein sechs Monate altes Kind
+    ausgestellt wird, in Kärnten und in Oberösterreich von der Verwaltungsabgabe befreit?
+    **Antwort:** Nein: Beide Gesetze nehmen „eine damit im Zusammenhang stehende Ausstellung eines Staatsbürgerschaftsnachweises“
+    ausdrücklich aus. Angenommen ist, dass der Zusammenhang besteht. -/
+theorem frage_nachweis_nach_verleihung :
+    geburtBefreit .kaernten .land .nachweisZurVerleihung 6 = .nichtBefreit ∧
+    geburtBefreit .oberoesterreich .land .nachweisZurVerleihung 6 = .nichtBefreit := by
+  decide
+
+/-- **Frage:** Ist in der Steiermark eine Amtshandlung, die mit der Ausstellung des Staatsbürgerschaftsnachweises für ein drei Monate
+    altes Kind zusammenhängt, von der Verwaltungsabgabe befreit?
+    **Antwort:** Ja bei den Landesverwaltungsabgaben (§ 1 Abs 5a Z 1: „und alle damit im Zusammenhang stehenden Amtshandlungen“);
+    bei den Gemeindeverwaltungsabgaben Offen, denn die Bestimmung nennt sie nicht. Angenommen ist, dass der Zusammenhang besteht. -/
+theorem frage_stmk_zusammenhang :
+    geburtBefreit .steiermark .land .amtshandlungZumNachweis 3 = .befreit ∧
+    geburtBefreit .steiermark .gemeinde .amtshandlungZumNachweis 3 = .nichtGeregelt := by
+  decide
+
 /-- **Frage:** Zahlt man im Burgenland für eine Amtshandlung, bei der mehrere Ansätze des Tarifs zutreffen (hier 4,40 und 8,90 Euro),
     beide Beträge?
     **Antwort:** Nein: Nur der höchste Satz wird einmal eingehoben (8,90 Euro; Verordnung § 1 Abs 3; die zwei Beträge sind ein Rechenbeispiel,
