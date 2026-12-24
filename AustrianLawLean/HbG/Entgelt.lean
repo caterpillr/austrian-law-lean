@@ -15,7 +15,7 @@ Zitate:
   Urlaubes, spätestens jedoch bis zum 30. Juni, die Weihnachtsremuneration spätestens bis zum 30. November eines jeden Jahres
   auszuzahlen. Beginnt oder endet das Dienstverhältnis während des Kalenderjahres, so gebühren dem Hausbesorger Urlaubszuschuß und
   Weihnachtsremuneration, entsprechend der in diesem Kalenderjahr zurückgelegten Dienstzeit, anteilsmäßig.“
-* **§ 14 Abs 1 HbG:** „Ist der Hausbesorger nach Antritt des Dienstes durch Krankheit (Unglücksfall) an der Leistung seiner Dienste
+* **§ 14 Abs 1 HbG** (Staffel für Arbeitsjahre ab 2001, § 31 Abs 1c; davor `HbG.Dienstverhinderung`): „Ist der Hausbesorger nach Antritt des Dienstes durch Krankheit (Unglücksfall) an der Leistung seiner Dienste
   verhindert, ohne dass er die Verhinderung vorsätzlich oder durch grobe Fahrlässigkeit herbeigeführt hat, so behält er seinen
   Anspruch auf das gesamte Entgelt (§§ 7, 12 und 13) bis zur Dauer von sechs Wochen. Der Anspruch auf Entgelt erhöht sich auf die
   Dauer von acht Wochen, wenn das Arbeitsverhältnis fünf Jahre, von zehn Wochen, wenn es fünfzehn Jahre und von zwölf Wochen, wenn es
@@ -70,11 +70,12 @@ Maßeinheit noch Rundung; ein Verhältnis in Monaten wäre ebenso lesbar). (4) D
 
 ## Nicht modelliert
 
-* Die Höhe des Entgelts selbst (§ 7 Abs 1, 4 bis 6, § 8, § 12: Mindestlohntarif des Bundeseinigungsamtes, Ortsgebrauch), der
-  Stromkostenpauschbetrag (§ 13 Abs 3), der Entgeltentfall bei Mutterschutz und Karenz (§ 14b).
-* Kur- und Erholungsaufenthalte (§ 14 Abs 2, § 14 Abs 5), die Anrechnung der Tage nach Abs 3 neben Abs 1 und 2 und das Zusammentreffen
-  mehrerer Krankenstände in einem Dienstjahr; die Verweisung des § 14a auf das EFZG.
-* Der Urlaubsverbrauch und die Vertretung (§ 15 Abs 2, § 17), das Verhältnis zum Urlaubsentgelt nach § 6 UrlG.
+* Die Höhe des Entgelts selbst (§ 7 Abs 1, 4 bis 6, § 8, § 12: Mindestlohntarif des Bundeseinigungsamtes, Ortsgebrauch).
+* Die Anrechnung der Tage nach § 14 Abs 3 neben Abs 1 und 2 und das Zusammentreffen mehrerer Krankenstände in einem Dienstjahr;
+  die Verweisung des § 14a auf das EFZG.
+* Der Urlaubsverbrauch, das Verhältnis zum Urlaubsentgelt nach § 6 UrlG.
+* Verschulden, Aufenthalte, Vertretung, Mutterschutz und Karenz (§§ 14 Abs 2 und 5, 14b, 17) und die Fassung des § 14 bis 2000:
+  `HbG.Dienstverhinderung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

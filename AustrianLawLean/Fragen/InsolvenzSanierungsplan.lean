@@ -32,7 +32,7 @@ theorem frage_selbst_hingehen :
 /-- **Frage:** Ich habe gegen den Sanierungsplan meines Kunden gestimmt. Bekomme ich trotzdem nur 20 Prozent?
     **Antwort:** Ja, wenn die anderen den Plan angenommen haben und das Gericht ihn rechtskräftig bestätigt hat (§ 156 Insolvenzordnung). Wer dagegen gestimmt oder geschwiegen hat, kann die Bestätigung mit Rekurs bekämpfen, meist binnen 14 Tagen ab der Veröffentlichung in der Insolvenzdatei (§ 155). Dafür brauchen Sie einen Grund, etwa einen schweren Fehler im Verfahren oder heimliche Vorteile für einen anderen Gläubiger. Einen Bürgen können Sie weiter auf den ganzen Rest in Anspruch nehmen (§ 151). -/
 theorem frage_dagegen_gestimmt :
-    SanierungsplanWirkung.schuldetCent 1000000 200 .insolvenzforderung = 200000 ∧ SanierungsplanBestaetigung.rekursGegenBestaetigung (.insolvenzglaeubiger .widersprochen) = .besteht ∧ SanierungsplanBestaetigung.rekursGegenBestaetigung (.insolvenzglaeubiger .geschwiegen) = .besteht ∧ SanierungsplanBestaetigung.angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 15⟩) = true ∧
+    SanierungsplanWirkung.schuldetCent 1000000 200 .insolvenzforderung = 200000 ∧ SanierungsplanBestaetigung.rekursGegenBestaetigung (.insolvenzglaeubiger .widersprochen) = .besteht ∧ SanierungsplanBestaetigung.rekursGegenBestaetigung (.insolvenzglaeubiger .geschwiegen) = .besteht ∧ SanierungsplanBestaetigung.angreifbar ⟨2027, 6, 1⟩ (.rekurs ⟨2027, 6, 15⟩) = .ja ∧
     SanierungsplanBestaetigung.zuVersagen .nein [⟨.nein, .ja⟩] .nein = .ja ∧ SanierungsplanBestaetigung.zuVersagen .nein [] .ja = .ja ∧ SanierungsplanInhalt.vomMithaftendenCent 1000000 200 200000 (.buerge none) = 800000 := by
   decide +kernel
 
