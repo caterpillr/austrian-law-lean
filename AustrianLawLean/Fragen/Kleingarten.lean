@@ -23,9 +23,17 @@ theorem frage_viertel :
 
 open WKlG.Bebauung in
 /-- **Frage:** Der Balkon meines Kleingartenhauses soll 1,30 m auskragen und 4 m lang sein. Zählt er zur bebauten Fläche?
-    **Antwort:** Ja, aber nur der Teil über 1,20 m: 10 cm mal 4 m, also 0,4 m² (§ 12 Abs 5: „im Ausmaß der Überschreitung“). Bei 1,20 m Ausladung zählt er gar nicht. Annahme (Lesart): Das Ausmaß ist die überschießende Ausladung mal der Länge. -/
+    **Antwort:** Ja, aber nur der Teil über 1,20 m: 10 cm mal 4 m, also 0,4 m² (§ 12 Abs 5: „im Ausmaß der Überschreitung“). Bei 1,20 m Ausladung zählt er gar nicht. Annahme (Lesart): Das Ausmaß ist die überschießende Ausladung mal der Länge. Nach der Gegenlesart zählte der ganze Balkon (`frage_balkon_lesart`). -/
 theorem frage_balkon :
     Bauteil.zugerechnet ⟨.balkon, 130, 400⟩ = 4000 ∧ Bauteil.zugerechnet ⟨.balkon, 120, 400⟩ = 0 := by decide
+
+open WKlG.Bebauung in
+/-- **Frage:** Kann ich mich darauf verlassen, dass von diesem Balkon (1,30 m, 4 m lang) nur 0,4 m² zählen?
+    **Antwort:** Offen. Nach der einen Lesart von „im Ausmaß der Überschreitung“ (§ 12 Abs 5) zählt nur der Streifen über 1,20 m
+    (0,4 m²), nach der anderen der ganze Balkon (5,2 m²). Das Modell entscheidet die Frage nicht (Issue #1058). -/
+theorem frage_balkon_lesart :
+    Bauteil.zugerechnetNach .streifen ⟨.balkon, 130, 400⟩ = 4000 ∧
+    Bauteil.zugerechnetNach .ganzerBauteil ⟨.balkon, 130, 400⟩ = 52000 := by decide
 
 open WKlG.Bebauung WKlG.Verfahren in
 /-- **Frage:** Ich stelle in meinen Kleingarten einen Holzschuppen ohne Aufenthaltsraum, 3 m mal 3,60 m (10,80 m²), 2,50 m hoch. Er braucht keine Baubewilligung. Ist er deshalb erlaubt?
