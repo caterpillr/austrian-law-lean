@@ -8,6 +8,74 @@
       "kurz": "SeeBergungUebk",
       "gesetzesnummer": "10011193",
       "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40057629",
+      "hash": "sha256:1ac59ca666eccd7d9fb7a3506cb3cd8584e1ee5e21f9df0e2c00eeb57c8ea853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean",
+        "AustrianLawLean/UGB/BergelohnVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40057630",
+      "hash": "sha256:c09cabff4c020d34f73bb1263ab9b1ac746c4f75c95170cbe691d2842f06d6a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40057631",
+      "hash": "sha256:f77fee632b7bb36e919a2240727a7301b0a290c5c5603c63a5667d85998d9351",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40057632",
+      "hash": "sha256:02e29f62690368a0910cdca1876045b8b679fa8e27194d7cc507ba90b9ae4fa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnVerteilung.lean",
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "15",
+      "dokumentnummer": "NOR40057638",
+      "hash": "sha256:26207d825cdf8dc938f012b6fdf89fd64673cf4bf8e23e84a52387002620f87f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergelohnBemessung.lean",
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
       "nummer": "1",
       "dokumentnummer": "NOR40057624",
       "hash": "sha256:1c6b6eb9aa01ea59898e6a411fcbdd8b54106733d0ad541b2ccd3a75b4753b1a",
@@ -63,32 +131,6 @@
       "nummer": "5",
       "dokumentnummer": "NOR40057628",
       "hash": "sha256:b07d04d0e3a4a03e8fc09862060b4ae06166634878b71259719a538748716739",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
-      "dateien": [
-        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
-      ]
-    },
-    {
-      "kurz": "SeeBergungUebk",
-      "gesetzesnummer": "10011193",
-      "art": "Art.",
-      "nummer": "9",
-      "dokumentnummer": "NOR40057632",
-      "hash": "sha256:02e29f62690368a0910cdca1876045b8b679fa8e27194d7cc507ba90b9ae4fa4",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-24",
-      "dateien": [
-        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
-      ]
-    },
-    {
-      "kurz": "SeeBergungUebk",
-      "gesetzesnummer": "10011193",
-      "art": "Art.",
-      "nummer": "15",
-      "dokumentnummer": "NOR40057638",
-      "hash": "sha256:26207d825cdf8dc938f012b6fdf89fd64673cf4bf8e23e84a52387002620f87f",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [

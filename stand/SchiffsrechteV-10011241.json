@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "10011241",
+  "indizes": [
+    "94/02 Schiffsregister, Zivilrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "SchiffsrechteV",
+      "gesetzesnummer": "10011241",
+      "art": "Art. 22 §",
+      "nummer": "21",
+      "dokumentnummer": "NOR12144905",
+      "hash": "sha256:1d4f689b47d49d104b6d7fab0cad53ee60bdd27a2851c76071856f631c3e2bad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    },
+    {
+      "kurz": "SchiffsrechteV",
+      "gesetzesnummer": "10011241",
+      "art": "Art. 22 §",
+      "nummer": "29",
+      "dokumentnummer": "NOR12144913",
+      "hash": "sha256:f438b10be5fe43b8cfc3035dce6751382b2a4f321eaf08e28e2ca3784503de1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/SchiffsglaeubigerRang.lean"
+      ]
+    }
+  ]
+}
