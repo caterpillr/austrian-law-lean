@@ -58,7 +58,11 @@ Abgefragt: `ris.py judikatur "K-FLG"` (Justiz, Rechtssätze): zwei Treffer, RS00
 ECLI:AT:OGH0002:1992:RS0058985) und RS0045671 (OGH 8 Ob 525/90 u. a., ECLI:AT:OGH0002:1990:RS0045671), beide zu § 51 Abs 2 und
 § 98 Abs 1 K-FLG (Agrargemeinschaften, Zuständigkeit), nicht zu den modellierten Stellen. Abgefragt auch
 `judikatur "Flurverfassungs-Landesgesetz" --gericht Lvwg` (32 Treffer, gezeigt die ersten zehn, alle aus
-Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20b oder § 115 K-FLG. Zu den modellierten Stellen: keine Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
+Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20b oder § 115 K-FLG. Am 24. Dezember 2026
+zusätzlich auf der RIS-Webseite beim Verwaltungsgerichtshof nach der Norm ‚FlVfLG Krnt 1979‘ gesucht: zu § 11, § 20a und § 20b
+keine Treffer; zu § 115 drei Rechtssätze aus 1987, die zu den Kosten nach §§ 114 und 116 und zur Einzelnutzung
+agrargemeinschaftlicher Flächen ergingen, keiner zur Aufteilung nach § 115 Abs 2. Zu den modellierten Stellen: keine
+einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 

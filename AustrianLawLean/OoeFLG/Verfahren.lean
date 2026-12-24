@@ -47,8 +47,10 @@ wann er so lautete.
 
 Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen. Am 24. Dezember 2026 auf der
 RIS-Webseite gesucht: Die Norm-Suche beim Landesverwaltungsgericht (§§ 9, 22) ergab keinen Treffer; von den Wortsuchen wurden
-nur die drei oberösterreichischen Treffer des Landesverwaltungsgerichts gelesen (zu §§ 15, 30, 102). Die Rechtsprechung des
-Verwaltungsgerichtshofs zu diesen Paragraphen ist noch nicht durchsucht. Die im Modell bekannten Rechtssätze
+nur die drei oberösterreichischen Treffer des Landesverwaltungsgerichts gelesen (zu §§ 15, 30, 102). Beim
+Verwaltungsgerichtshof (Norm ‚FlVfLG OÖ 1979‘) gibt es zu § 9 zwei Rechtssätze aus 1994 zu den Aufgaben und der Stellung des
+Ausschusses, nicht zu Abs 3 oder Abs 5, und zu § 22 dreizehn Rechtssätze aus 1982 bis 1999; davon sind die zehn neuesten
+gelesen, keiner betrifft die Zustimmung nach Abs 1 Z 6, die drei ältesten sind nicht gelesen. Die im Modell bekannten Rechtssätze
 zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen andere Stellen. Das Modell folgt dem Wortlaut.
 
 ## Befunde

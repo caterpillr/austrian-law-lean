@@ -61,7 +61,9 @@ Burgenland): LVwG Burgenland E 215/03/2019.002/003 (Rechtssatz zu § 51, § 56 u
 E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (§ 9 Abs 4/5, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2,
 § 26 Abs 1 lit e) sind darin keine Rechtssätze gezeigt; die übrigen 22 Treffer sind nicht gesichtet. Am 24. Dezember 2026
 zusätzlich auf der RIS-Webseite: In den Texten von acht nicht zitierten Entscheidungen des LVwG Burgenland (2016 und 2017) wurde nach
-§§ 9, 50, 62 und 81 gesucht (kein Treffer); eines (E 215/03/2015.004/020) betrifft § 26 Abs 5 und 6 (Wertausgleich), nicht Abs 1. Die
+§§ 9, 50, 62 und 81 gesucht (kein Treffer); eines (E 215/03/2015.004/020) betrifft § 26 Abs 5 und 6 (Wertausgleich), nicht Abs 1. Beim
+Verwaltungsgerichtshof nach der Norm ‚FlVfLG Bgld 1970‘ gesucht: zu §§ 9, 50, 62 und 81 keine Treffer; zu § 26 elf
+Rechtssätze aus 1981 bis 2011, davon zehn gelesen, keiner zum Quorum nach Abs 1 lit e, der älteste nicht gelesen. Die
 Wortsuche beim Verwaltungsgerichtshof ist nicht durchgesehen. Das Modell folgt dem Wortlaut.
 
 ## Befunde

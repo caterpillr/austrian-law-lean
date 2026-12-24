@@ -51,7 +51,9 @@ von § 16a sind nicht gelesen; zu § 40 zeigt das RIS keine frühere Fassung.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer) und `judikatur "Flurverfassungs-Landesgesetz" --gericht Vwgh` (0 Treffer). Zu § 16b Abs 2, § 22 Abs 1 lit d und § 40 Abs 3 gibt es also keine Entscheidung unter diesen Abfragen. Die Wortsuche ‚Flurverfassung‘ beim Verwaltungsgerichtshof
-(RIS-Webseite, 24. Dezember 2026) ist nicht durchgesehen. Das Modell folgt dem Wortlaut.
+(RIS-Webseite, 24. Dezember 2026) ist nicht durchgesehen. Nach der Norm ‚FlVfLG Vlbg 1979‘
+gesucht: zu § 16b und § 22 keine Treffer; zu § 40 zwei Rechtssätze (1990, 1996) zur Parteistellung eines Proponentenkomitees,
+keiner zum Quorum nach Abs 3. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 

@@ -28,7 +28,7 @@ Die Funktion mit Stichtag (`umlageAb`) gibt für einen Stichtag vor dem übergeb
 
 ## Rechtsprechung
 
-Keine Entscheidung zur Umlage im Modell gefunden (Abfragen zu Kärnten: `KtnFLG/Verfahren.lean`; zum Oö. FLG ist keine eigene gemacht). Das Modell folgt dem Wortlaut.
+Keine Entscheidung zur Umlage im Modell gefunden (Abfragen zu Kärnten: `KtnFLG/Verfahren.lean`; zum Oö. FLG ist keine eigene zu § 16 gemacht). Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
