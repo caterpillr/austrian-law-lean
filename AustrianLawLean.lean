@@ -3627,6 +3627,7 @@ import AustrianLawLean.UGB.AnnahmeZahlungsStattFrachtVerlust
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 import AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierteAllaussagen
 import AustrianLawLean.UGB.AnwendungsbereichBuecher
+import AustrianLawLean.UGB.AufenthaltAusbesserungKosten
 import AustrianLawLean.UGB.AuseinandersetzungAusscheidendenGesellschafter
 import AustrianLawLean.UGB.BesatzungSegelfertigkeitHaefen
 import AustrianLawLean.UGB.BesichtigungAnzeigeFrachtzahlung
@@ -3634,6 +3635,7 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
@@ -3647,6 +3649,7 @@ import AustrianLawLean.UGB.FirmenbuchJuristischePersonenEhepakte
 import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
+import AustrianLawLean.UGB.FrachtvertragZufall
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UGB.Gesetzeskopf
@@ -3664,6 +3667,8 @@ import AustrianLawLean.UGB.KommissionHaftungForderungen
 import AustrianLawLean.UGB.KommissionProvisionPfandrecht
 import AustrianLawLean.UGB.KommissionSelbsteintritt
 import AustrianLawLean.UGB.Kommissionsgeschaeft
+import AustrianLawLean.UGB.KonnossementAuslieferung
+import AustrianLawLean.UGB.KonnossementAusstellung
 import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
@@ -3703,6 +3708,7 @@ import AustrianLawLean.UGB.RechnungslegungBausteine
 import AustrianLawLean.UGB.RechnungslegungBegriffe
 import AustrianLawLean.UGB.RechnungslegungFristen
 import AustrianLawLean.UGB.ReederReederei
+import AustrianLawLean.UGB.RueckgriffBefrachter
 import AustrianLawLean.UGB.RuecknahmeGutes
 import AustrianLawLean.UGB.RuegeAliudAufbewahrung
 import AustrianLawLean.UGB.SchadenersatzWegenNichterfuellung
@@ -3735,6 +3741,7 @@ import AustrianLawLean.UGB.WartezeitRuecktrittFautfracht
 import AustrianLawLean.UGB.WertpapierePfandrecht
 import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
 import AustrianLawLean.UGB.Zahlungsverzug
+import AustrianLawLean.UGB.ZeitfrachtPfandrechtVerfrachter
 import AustrianLawLean.UGB.ZeitlicheBegrenzungHaftung
 import AustrianLawLean.UGB.Zurueckbehaltungsrecht
 import AustrianLawLean.UIG.Begriff
