@@ -46,7 +46,8 @@ Rücktrittsrecht besteht, entscheiden die `Bool`-Felder des bestehenden Moduls (
   nicht größer ist als `Ruecktritt.fristendeAbDatum` (für gültige Daten ab 2000). Damit stimmt die Schablone mit der bestehenden Rechnung überein; sie fügt
   Zustand, Monotonie und Diagramm hinzu.
 * **Grenzen beidseitig für jede Urkundenlage (`grenzen_beidseitig`):** Am letzten Tag der rechnerischen Frist (ohne Verschiebung an freien Tagen), ob mit oder ohne Urkunde, ist die Absendung rechtzeitig; am Tag danach
-  ist die Frist (ohne Hinderungsgrund) versäumt. Für jedes gültige Datum ab 2000 als Anker. Das Fristende liegt nie vor dem 14. Tag nach dem Anker (`frist_mindestens_14_tage`).
+  ist die rechnerische Frist abgelaufen (fällt das Ende auf einen freien Tag, kann der Tag danach noch rechtzeitig sein, siehe
+  `KSchG.RuecktrittFristende.rechtzeitig`). Für jedes gültige Datum ab 2000 als Anker. Das Fristende liegt nie vor dem 14. Tag nach dem Anker (`frist_mindestens_14_tage`).
 * **Ohne Recht keine Ausübung (`kein_recht_nie_ausgeuebt`, `ausgeuebt_ja_iff`):** Besteht nach den Ausnahmen des Abs 3 kein Rücktrittsrecht, ist `ausgeuebt` `nein`, auch wenn die Erklärung
   rechtzeitig abgesendet wurde.
 * **Beispiel:** Ein Vertrag am 10. März 2027 ohne Urkunde: Letzter Tag der Frist ist der 24. März 2028 (`beispiel_ohne_urkunde`); mit Urkunde am 10. März 2027 der 24. März 2027
@@ -54,7 +55,7 @@ Rücktrittsrecht besteht, entscheiden die `Bool`-Felder des bestehenden Moduls (
 
 ## Nicht modelliert
 
-* Alles, was `KSchG/Ruecktritt.lean` nicht modelliert (siehe dort): Fristenhemmung, Ablauf an Sonn- und Feiertagen (dafür `KSchG.RuecktrittFristende`; wer unten `hinderung := nein` setzt, nimmt auch an, dass kein Ende rückt), Inhalt der Urkunde, Rückabwicklung (§ 4 KSchG), § 3a.
+* Alles, was `KSchG/Ruecktritt.lean` nicht modelliert (siehe dort): Fristenhemmung, die Verschiebung eines Endes an freien Tagen (die Schablone hier rechnet das rechnerische Ende; dafür `KSchG.RuecktrittFristende`), Hemmung, Inhalt der Urkunde, Rückabwicklung (§ 4 KSchG), § 3a.
 * Die Form der Erklärung (nach Abs 4 an keine Form gebunden) und der Zugang: Das Modell nimmt den Tag der Absendung als Ereignis.
 * Die Lesart der Reihenfolge „zwölf Monate und 14 Tage“ (siehe `Ruecktritt.LesartReihenfolge`): Das Modell folgt `fristendeAbDatum` (zuerst die Monate).
 

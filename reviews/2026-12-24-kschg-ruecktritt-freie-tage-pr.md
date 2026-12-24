@@ -1,5 +1,8 @@
 # Review KSchG §§ 3, 3a: Rücktrittsfristen an freien Tagen (Beitrag)
 
+**Nachtrag:** Nach dem Review der Maintainer gilt anderes als unten beschrieben: Die Monatsgrenze des § 3a rückt an freien Tagen, und
+die Funktionen mit 30 Tagen sind entfernt. Maßgeblich ist `reviews/2026-12-24-pr-1338-maintainer.md`.
+
 Geprüft wurden `KSchG/RuecktrittFristende.lean`, `Fragen/RuecktrittFreieTage.lean` und die Änderungen in `KSchG/Ruecktritt.lean`,
 `KSchG/RuecktrittAblauf.lean` und `Fragen/Konsumentenschutz.lean`, gegen § 3 (`NOR40204682`), § 3a (`NOR40204683`) und § 41a
 (`NOR40280301`) KSchG sowie `Grundlagen/Fristende.lean`. Antworten und Grenztage wurden vor dem Lesen des Diffs notiert. Keine

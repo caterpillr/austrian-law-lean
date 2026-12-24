@@ -80,17 +80,15 @@ theorem frage_wiener_gerichtsstand :
   decide
 
 open KSchG.Ruecktritt KSchG.Reihenfolge in
-/-- **Frage:** Ich habe an der Haustür am 17. Februar 2023 einen Vertrag geschlossen, eine Urkunde mit Rücktrittsbelehrung
+/-- **Frage:** Ich habe an der Haustür am 15. Februar 2023 einen Vertrag geschlossen, eine Urkunde mit Rücktrittsbelehrung
     gab es nie. Das Gesetz gibt „zwölf Monate und 14 Tage“. Endet die Frist an einem festen Tag, egal ob man erst die
     Monate und dann die Tage zählt oder umgekehrt?
-    **Antwort:** Nein, in diesem Fall nicht: Erst die Monate gerechnet endet die Frist am 2. März 2024, erst die Tage
-    gerechnet am 3. März 2024 (ein Tag Unterschied, weil 2024 ein Schaltjahr ist). Welche Reihenfolge das Gesetz meint,
-    ist nicht entschieden (Lesart, Issue #400). Beide Daten sind rechnerische Enden und fallen auf ein Wochenende: Zum Absenden
-    genügt in beiden Lesarten Montag, der 4. März (`KSchG.RuecktrittFristende.lesarten_im_wochenende_gleich`, Anwendung von Art 5
-    EuFrÜb). -/
+    **Antwort:** Nein, in diesem Fall nicht: Erst die Monate gezählt endet die Frist am Donnerstag, 29. Februar 2024, erst die
+    Tage gezählt am Freitag, 1. März 2024. Beides sind Werktage. Welche Reihenfolge das Gesetz meint, ist nicht entschieden
+    (Issue #400). Am sichersten senden Sie bis 29. Februar ab (`KSchG.RuecktrittFristende.lesarten_bleiben_verschieden`). -/
 theorem frage_reihenfolge_schaltjahr :
-    langesEnde .monateZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 2 ∧
-    langesEnde .tageZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 3 := by
+    langesEnde .monateZuerst ⟨2023, 2, 15⟩ = AVG.Fristen.tagNr 2024 2 29 ∧
+    langesEnde .tageZuerst ⟨2023, 2, 15⟩ = AVG.Fristen.tagNr 2024 3 1 := by
   decide
 
 open KSchG.Ruecktritt KSchG.Reihenfolge in
