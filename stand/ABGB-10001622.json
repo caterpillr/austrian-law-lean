@@ -214,6 +214,7 @@
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
         "AustrianLawLean/LiegTeilG/Aufforderung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",

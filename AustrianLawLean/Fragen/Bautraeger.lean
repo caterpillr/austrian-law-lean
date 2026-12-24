@@ -37,7 +37,11 @@ theorem frage_ratenplan_b_rohinstallationen :
 
 open BTVG.Ruecktritt in
 /-- **Frage (Vertrag nach dem 30. Juni 2008):** Unser Vertrag kam am Samstag, 10. Juli 2027 zustande. Den Vertragsentwurf mit allen Angaben und die Belehrung über den Rücktritt haben wir erst 30 Tage danach schriftlich bekommen. Kann ich am 24. August 2027 noch zurücktreten?
-    **Antwort:** Nein. Die Rücktrittsfrist von 14 Tagen beginnt zwar erst mit dem Erhalt, aber das Recht erlischt spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Der 42. Tag ist Samstag, 21. August; nach Art 5 des Fristenübereinkommens rückt das Ende auf Montag, 23. August (Lesart, siehe `BTVG.Ruecktritt`). Die Erklärung muss bis dahin abgesendet sein. Das „Nein“ gilt für § 5 Abs 1 und 2; der Rücktritt wegen ausbleibender Wohnbauförderung (Abs 3) und Rechte nach anderen Bestimmungen (Abs 4 Satz 3) bleiben. -/
+    **Antwort:** Nein. Sicher ist nur die Absendung bis Samstag, 21. August 2027, dem 42. Tag. Die Frist von 14 Tagen beginnt zwar erst
+    mit dem Erhalt, das Recht erlischt aber spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Ob auch
+    Montag, 23. August, noch reicht, folgt aus Art 5 des Fristenübereinkommens; eine Entscheidung dazu fand sich nicht. Am
+    24. August ist es jedenfalls zu spät. Das gilt für § 5 Abs 1 und 2; der Rücktritt wegen ausbleibender Wohnbauförderung (Abs 3)
+    und Rechte nach anderen Bestimmungen (Abs 4 Satz 3) bleiben. -/
 theorem frage_ruecktritt_sechs_wochen :
     pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) none (some 30) 45 = .verspaetet ∧
     pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) none (some 30) 44 = .rechtzeitig := by decide

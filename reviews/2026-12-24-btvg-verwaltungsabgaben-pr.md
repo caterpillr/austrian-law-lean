@@ -32,10 +32,10 @@ Verschiebung nach Art 5. Vorschlag: entweder diesen Grund samt der allgemeinen B
 schreiben und sagen, dass darin die Anordnung gesehen wird, oder zwischen Tag 42 und dem verschobenen Ende `offen` geben
 (`rechtzeitigMitOderOhneVerschiebung` in `Grundlagen.Fristende` tut das).
 
-**Vergleich mit dem KSchG.** `KSchG/Ruecktritt.lean` behandelt ‚erlischt jedoch spätestens einen Monat‘ (§ 3a Abs 3, `erloeschenTag`,
-`kannErklaeren`) anders: keine Verschiebung, sicheres `false` am Tag danach, Monat als 30 Tage; unter ‚Nicht modelliert‘ steht nur allgemein
-der Ablauf an Sonn- und Feiertagen. Die beiden Module sind also nicht einheitlich. Das ist im KSchG vorbestehend und nicht Teil dieser
-Änderung; es sollte als eigene Aufgabe festgehalten werden.
+**Vergleich mit dem KSchG** (berichtigt nach dem Review zu PR #1341). Auch die Fristen des § 3a KSchG werden verschoben:
+`KSchG/RuecktrittFristende.lean` rechnet die Höchstfrist von einem Monat mit Kalender (`monatsgrenze_am_wochenende`: Endet der
+Monat am Sonntag, 28. Februar 2027, genügt der Montag). `offen` ist dort nur die Nachholung ‚innerhalb von zwölf Monaten‘.
+`KSchG/Ruecktritt.lean` allein rechnet ohne Kalender. Zwischen den Modulen zu BTVG und KSchG besteht kein Widerspruch.
 
 ## Klasse 4 (kleinere Unschärfen)
 
@@ -71,7 +71,7 @@ Keine Rechtsauskunft. Siehe README.
 | --- | --- |
 | 2.1 | Sachverhalt in `Faelle/Neubauwohnung.lean` auf 2027 gestellt, passend zum angenommenen Vertragsschluss. |
 | 3.1 | Kopf von `BTVG/Ruecktritt.lean` nennt jetzt die Anordnung: Wortlaut des Art 5 (Frist, vor deren Ablauf eine Handlung vorzunehmen ist) und OGH 1 Ob 55/13i; die Gegenlesart bleibt mit `hoechstfrist_gegenlesart` gezeigt. Das entspricht der bisherigen Kalenderfassung, auf die #933 umstellen will. |
-| 3.1 (KSchG § 3a Abs 3) | Nicht Teil dieses Beitrags (eigener Beitrag zu den Rücktrittsfristen des KSchG). |
+| 3.1 (KSchG § 3a Abs 3) | Kein Widerspruch: `KSchG/RuecktrittFristende.lean` verschiebt auch diese Frist (siehe den berichtigten Absatz oben). |
 | 4.1 | Konjunkt für Oberösterreich bei 24 Monaten ergänzt. |
-| 4.2 | Bestehende Lesart (ganze Monate), im Modul als Annahme geführt; nicht geändert. |
+| 4.2 | Damals nicht geändert; im Review zu PR #1341 auf den Tag genau umgestellt (`reviews/2026-12-24-pr-1341-maintainer.md`). |
 | 4.3 | Nachweise im Lesebericht vom 24. 12. 2026 (RIS-Fassungen); Grenzen der Suche im Modulkopf. |

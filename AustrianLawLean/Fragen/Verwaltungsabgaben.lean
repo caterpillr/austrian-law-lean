@@ -12,23 +12,24 @@ namespace AustrianLawLean.Fragen.Verwaltungsabgaben
 
 open LandesAbg.Verwaltungsabgaben LandesAbg.VerwaltungsabgabenAllaussagen
 
-/-- **Frage:** Ist der Staatsbürgerschaftsnachweis für ein Kind in Kärnten (Landesverwaltungsabgabe) noch befreit, wenn er 24 Monate nach der Geburt ausgestellt
-    wird, und wenn er 25 Monate nach der Geburt ausgestellt wird?
-    **Antwort:** Ja bei 24 Monaten, Nein bei 25 Monaten (im Modell: „innerhalb von zwei Jahren ab der Geburt“ als bis einschließlich 24 ganze Monate, die Tagesgrenze ist nicht modelliert;
-    Annahme 5 in `Verwaltungsabgaben`). Für jedes Land, in dem das Modell eine Befreiung kennt, endet sie bei 24 Monaten
-    (`geburt_grenze_scharf`). -/
+/-- **Frage:** Unser Kind ist am 10. März 2027 geboren. Ist der Staatsbürgerschaftsnachweis in Kärnten noch von der
+    Landesverwaltungsabgabe befreit, wenn er am Montag, 12. März 2029, ausgestellt wird?
+    **Antwort:** Offen. Sicher befreit ist er, wenn er bis Samstag, 10. März 2029, ausgestellt wird („innerhalb von zwei Jahren ab
+    der Geburt“). Weil das ein freier Tag ist, ist für Sonntag und Montag offen, ob die Befreiung noch gilt. Ab Dienstag, 13. März,
+    gilt sie nicht mehr. Angenommen ist, dass der Nachweis nicht mit einer Verleihung zusammenhängt. -/
 theorem frage_kaernten_nachweis_zwei_jahre :
-    geburtBefreit .kaernten .land .nachweis 24 = .befreit ∧
-    geburtBefreit .kaernten .land .nachweis 25 = .nichtBefreit := by
-  decide
+    geburtBefreit .kaernten .land .nachweis ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ = .befreit ∧
+    geburtBefreit .kaernten .land .nachweis ⟨2027, 3, 10⟩ ⟨2029, 3, 12⟩ = .offen ∧
+    geburtBefreit .kaernten .land .nachweis ⟨2027, 3, 10⟩ ⟨2029, 3, 13⟩ = .nichtBefreit := by
+  decide +kernel
 
 /-- **Frage:** Ist in Tirol die Ausstellung einer Bestätigung, die durch die Geburt eines Kindes veranlasst ist, von der Verwaltungsabgabe befreit?
     **Antwort:** Offen: Im gelesenen Wortlaut des Tiroler Verwaltungsabgabengesetzes 2019 wurde keine Befreiung gefunden; das heißt nicht, dass es
     keine gibt (der Tarif könnte sie enthalten). Das Modell antwortet für Tirol, Niederösterreich, Vorarlberg und Wien bei jeder Eingabe
     „nicht gefunden“ (`geburt_nicht_gefunden_genau_vier_laender`). -/
 theorem frage_tirol_geburt_offen :
-    geburtBefreit .tirol .land .bestaetigung 6 = .nichtGefunden ∧
-    geburtBefreit .tirol .gemeinde .nachweis 1 = .nichtGefunden := by
+    geburtBefreit .tirol .land .bestaetigung beispielGeburt beispielHalbesJahr = .nichtGefunden ∧
+    geburtBefreit .tirol .gemeinde .nachweis beispielGeburt beispielHalbesJahr = .nichtGefunden := by
   decide
 
 /-- **Frage:** Ist die Verleihung der Staatsbürgerschaft an ein Kind innerhalb von zwei Jahren nach der Geburt in irgendeinem Land von der
@@ -37,29 +38,32 @@ theorem frage_tirol_geburt_offen :
     Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (`nichtGeregelt`, das ist kein „nicht befreit“); in den übrigen
     Ländern wurde keine Befreiung gefunden. -/
 theorem frage_verleihung_nie_befreit :
-    geburtBefreit .kaernten .land .verleihung 6 = .nichtBefreit ∧
-    geburtBefreit .burgenland .land .verleihung 6 = .nichtGeregelt ∧
-    geburtBefreit .steiermark .land .verleihung 6 = .nichtGeregelt ∧
-    geburtBefreit .salzburg .land .verleihung 6 = .nichtGeregelt := by
+    geburtBefreit .kaernten .land .verleihung beispielGeburt beispielHalbesJahr = .nichtBefreit ∧
+    geburtBefreit .burgenland .land .verleihung beispielGeburt beispielHalbesJahr = .nichtGeregelt ∧
+    geburtBefreit .steiermark .land .verleihung beispielGeburt beispielHalbesJahr = .nichtGeregelt ∧
+    geburtBefreit .salzburg .land .verleihung beispielGeburt beispielHalbesJahr = .nichtGeregelt := by
   decide
 
-/-- **Frage:** Ist der Staatsbürgerschaftsnachweis, der nach der Verleihung der Staatsbürgerschaft an ein sechs Monate altes Kind
-    ausgestellt wird, in Kärnten und in Oberösterreich von der Verwaltungsabgabe befreit?
+/-- **Frage:** Unser sechs Monate altes Kind hat die Staatsbürgerschaft verliehen bekommen. Ist der Staatsbürgerschaftsnachweis
+    danach in Kärnten oder Oberösterreich von der Verwaltungsabgabe befreit?
     **Antwort:** Nein: Beide Gesetze nehmen „eine damit im Zusammenhang stehende Ausstellung eines Staatsbürgerschaftsnachweises“
-    ausdrücklich aus. Angenommen ist, dass der Zusammenhang besteht. -/
+    ausdrücklich aus. Angenommen ist, dass der Zusammenhang besteht. Die Antwort betrifft nur die Verwaltungsabgabe nach Landesrecht,
+    nicht die Gebühren und Abgaben des Bundes. -/
 theorem frage_nachweis_nach_verleihung :
-    geburtBefreit .kaernten .land .nachweisZurVerleihung 6 = .nichtBefreit ∧
-    geburtBefreit .oberoesterreich .land .nachweisZurVerleihung 6 = .nichtBefreit := by
-  decide
+    geburtBefreit .kaernten .land .nachweisZurVerleihung beispielGeburt beispielHalbesJahr = .nichtBefreit ∧
+    geburtBefreit .oberoesterreich .land .nachweisZurVerleihung beispielGeburt beispielHalbesJahr = .nichtBefreit := by
+  decide +kernel
 
-/-- **Frage:** Ist in der Steiermark eine Amtshandlung, die mit der Ausstellung des Staatsbürgerschaftsnachweises für ein drei Monate
-    altes Kind zusammenhängt, von der Verwaltungsabgabe befreit?
-    **Antwort:** Ja bei den Landesverwaltungsabgaben (§ 1 Abs 5a Z 1: „und alle damit im Zusammenhang stehenden Amtshandlungen“);
-    bei den Gemeindeverwaltungsabgaben Offen, denn die Bestimmung nennt sie nicht. Angenommen ist, dass der Zusammenhang besteht. -/
+/-- **Frage:** Für den Staatsbürgerschaftsnachweis unseres drei Monate alten Kindes ist in der Steiermark noch eine weitere
+    Amtshandlung nötig. Ist sie von der Verwaltungsabgabe befreit?
+    **Antwort:** Ja bei den Abgaben des Landes, denn § 1 Abs 5a Z 1 des steirischen Landes- und Gemeinde-Verwaltungsabgabengesetzes
+    1968 befreit „alle damit im Zusammenhang stehenden Amtshandlungen“. Bei den Abgaben der Gemeinde ist das offen, weil die
+    Bestimmung sie nicht nennt. Die Antwort betrifft nur die Verwaltungsabgaben nach Landesrecht, nicht die Gebühren und Abgaben
+    des Bundes. -/
 theorem frage_stmk_zusammenhang :
-    geburtBefreit .steiermark .land .amtshandlungZumNachweis 3 = .befreit ∧
-    geburtBefreit .steiermark .gemeinde .amtshandlungZumNachweis 3 = .nichtGeregelt := by
-  decide
+    geburtBefreit .steiermark .land .amtshandlungZumNachweis beispielGeburt ⟨2027, 9, 15⟩ = .befreit ∧
+    geburtBefreit .steiermark .gemeinde .amtshandlungZumNachweis beispielGeburt ⟨2027, 9, 15⟩ = .nichtGeregelt := by
+  decide +kernel
 
 /-- **Frage:** Zahlt man im Burgenland für eine Amtshandlung, bei der mehrere Ansätze des Tarifs zutreffen (hier 4,40 und 8,90 Euro),
     beide Beträge?

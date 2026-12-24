@@ -59,9 +59,9 @@ Ra 2018/04/0175 zu § 2; die übrigen nicht gelesen).
 
 Zu § 903 Satz 3 ABGB (Fristende an einem freien Tag, siehe Lesarten): **OGH RS0017537** (4 Ob 546/92 u. a.,
 ECLI:AT:OGH0002:1992:RS0017537): »§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich
-gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).« Beisatz T1 (9 ObA 44/08y): „Nach
+gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).« Beisatz T1 (9 ObA 44/08y): »Nach
 einhelliger Rechtsprechung gilt § 903 dritter Satz ABGB, soferne gesetzlich nicht anderes bestimmt ist, für alle
-materiellrechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“
+materiellrechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.«
 Dass das auch für die gesetzliche Frist des § 5 Abs 2 und 3 gilt, ist eine Anwendung; eine Entscheidung zum BTVG fand sich nicht.
 Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte »nur für rechtsgeschäftliche Fristen oder Termine«) ist nach den RIS-Angaben überholt
 (das RIS führt die Entscheidungen seit 2 Ob 15/65 als ‚gegenteilig‘, siehe `Grundlagen.Fristende`) und schließt eine gesetzliche Rücktrittsfrist nicht aus.
