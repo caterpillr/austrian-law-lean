@@ -312,14 +312,15 @@ theorem abweichung_beispiele :
     `ABGB/VerjaehrungKurzeFristen.lean`); ob das für die Frist des § 1097 ABGB gilt und um wie viel genau, prüft dieses Modul
     nicht. -/
 def imCovidZeitraum (zurueckstellung : Datum) (ende : Nat) : Bool :=
-  Datum.le zurueckstellung ⟨2020, 4, 30⟩ && (⟨2020, 3, 22⟩ : Datum).toTag ≤ ende
+  2000 ≤ zurueckstellung.jahr && Datum.le zurueckstellung ⟨2020, 4, 30⟩ && (⟨2020, 3, 22⟩ : Datum).toTag ≤ ende
 
 /-- Ist die gerichtliche Forderung am Tag `klage` rechtzeitig: längstens sechs Monate nach der Zurückstellung? Das Ende auf
     einem freien Tag rückt nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`). Eine Klage vor der Zurückstellung ist
     `offen` (RS0038466: Der Anspruch hängt von der Zurückstellung ab). Ein `nein` wird im Zeitraum `imCovidZeitraum` zu
-    `offen`, aber nur, solange auch 40 zusätzliche Tage noch reichen könnten. -/
+    `offen`, aber nur, solange auch 40 zusätzliche Tage noch reichen könnten. Für eine Zurückstellung vor 2000 rechnet das
+    Modell nicht (`offen`): Die Tageszählung beginnt 2000. -/
 def klageRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (zurueckstellung klage : Datum) : Wertung :=
-  if Datum.lt klage zurueckstellung then .offen
+  if zurueckstellung.jahr < 2000 || Datum.lt klage zurueckstellung then .offen
   else
     let ende := r.ende k (Datum.plusMonate zurueckstellung 6).toTag
     match ende.rechtzeitig klage.toTag with
@@ -367,7 +368,8 @@ theorem frist_grenzen :
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ = .offen ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ = .nein ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 4, 30⟩ ⟨2020, 11, 15⟩ = .offen ∧
-    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 5, 1⟩ ⟨2020, 11, 15⟩ = .nein := by
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 5, 1⟩ ⟨2020, 11, 15⟩ = .nein ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨1999, 12, 31⟩ ⟨2027, 1, 4⟩ = .offen := by
   decide +kernel
 
 /-! ## § 15 Abs 2: Schuld der eintretenden Person gegenüber der Verlassenschaft -/
@@ -411,10 +413,12 @@ theorem nachlass_lesarten :
 def ueberschussCent (abloeseCent entschaedigungCent : Nat) : Nat := abloeseCent - entschaedigungCent
 
 /-- § 11 Abs 5 Satz 2: Zurückzufordern ist der Überschuss, innerhalb eines Jahres ab der Leistung
-    (`KlGG.Pachtzins.abloeseRueckforderbar`; Verschiebung nach der Regel `r`). -/
+    (`KlGG.Pachtzins.abloeseRueckforderbar`; Verschiebung nach der Regel `r`). Für Leistungen vor 2000 rechnet das Modell die
+    Frist nicht (`offen`). -/
 def abloeseRueckforderung (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (abloeseCent entschaedigungCent : Nat) : Ersatz :=
   if ueberschussCent abloeseCent entschaedigungCent = 0 then .keiner
+  else if leistung.jahr < 2000 then .offen
   else match Pachtzins.abloeseRueckforderbar r k leistung stichtag with
     | .ja => .betrag (ueberschussCent abloeseCent entschaedigungCent)
     | .nein => .keiner
@@ -432,8 +436,10 @@ theorem rueckforderung_hoechstens_ueberschuss (r : Fristende.Regel) (k : Fristen
   unfold abloeseRueckforderung ueberschussCent at h
   split at h
   · simp at h
-  · split at h <;> simp at h
-    omega
+  · split at h
+    · simp at h
+    · split at h <;> simp at h
+      omega
 
 /-- Entschädigung 1 000 Euro, Ablöse 1 500 Euro, gezahlt am 10. Mai 2027: am 10. Mai 2028 500 Euro zurückzufordern, am
     11. Mai nicht mehr. -/

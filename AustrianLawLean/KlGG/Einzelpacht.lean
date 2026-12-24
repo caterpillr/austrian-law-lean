@@ -137,7 +137,7 @@ theorem einzelpacht_rueckstand_frueher :
 /-- §§ 8 und 13: Auf eine Klage auf Aufhebung und Räumung, die auf den Zahlungsverzug nach Mahnung gegründet ist (§ 1118 ABGB),
     gilt § 7 Abs 5 bzw. § 12 Abs 6 sinngemäß (`KlGG.Kuendigung.aufhebungNachAbs5Abs6`: `ja` heißt, die Klage wird wegen der
     Nachzahlung abgewehrt). Auf andere Klagen sagen die Paragraphen nichts (`none`).
-    @key 10011324/p8/t1, 10011324/p13/t1 -/
+    @key 10011324/p8/t1, 10011324/p13/abs1 -/
 def raeumungsklage (gestuetztAufMahnverzug bezahltVorSchluss : Bool) (grobesVerschulden : Wertung) : Option Wertung :=
   if gestuetztAufMahnverzug then some (aufhebungNachAbs5Abs6 true bezahltVorSchluss grobesVerschulden) else none
 

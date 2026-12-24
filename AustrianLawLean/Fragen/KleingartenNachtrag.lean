@@ -84,10 +84,10 @@ theorem frage_einzelpacht_rueckstand :
     **Antwort:** Nein. Die Verjährung ist gehemmt, solange das Verfahren anhängig ist (§ 11 Abs 6 KlGG): Beginnt es innerhalb
     der drei Jahre und dauert es an, ist der Anspruch an keinem Tag verjährt. -/
 theorem frage_hemmung (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Hemmung.Verfahren)
-    (h1 : v.beginn.toTag ≤ Hemmung.rechnerischesEnde l)
+    (hl : 2000 ≤ l.jahr) (hb : 2000 ≤ v.beginn.jahr) (h1 : v.beginn.toTag ≤ Hemmung.rechnerischesEnde l)
     (h2 : Hemmung.rechnerischesEnde l ≤ (r.ende k (Hemmung.rechnerischesEnde l)).spaet) (h3 : v.ende = none) :
     Hemmung.rueckforderbar r k l s (some v) = .ja :=
-  Hemmung.anhaengig_nie_verjaehrt r k l s v h1 h2 h3
+  Hemmung.anhaengig_nie_verjaehrt r k l s v hl hb h1 h2 h3
 
 /-- **Frage:** Mein Vertrag stammt von 1958 und läuft auf fünf Jahre. Gilt er als auf zehn Jahre geschlossen?
     **Antwort:** Nein. § 2 berührt Verträge nicht, die bei Inkrafttreten (10. Jänner 1959) schon bestanden (§ 20 Abs 1 KlGG);

@@ -63,16 +63,19 @@ def hemmungsTage (leistung beginn ende : Datum) (mitErstemUndLetztem : Bool) : N
   ende.toTag - (max beginn.toTag leistung.toTag) + (if mitErstemUndLetztem then 1 else 0)
 
 /-- § 5 Abs 4 Satz 1 und 2, § 11 Abs 6 Satz 1 und 2: Kann am `stichtag` noch zurückgefordert werden? `verfahren = none`: es
-    gab kein Verfahren, dann wie `KlGG.Pachtzins.pachtzinsRueckforderbar`.
+    gab kein Verfahren, dann wie `KlGG.Pachtzins.pachtzinsRueckforderbar`. Für Leistungen oder Verfahrensbeginn vor 2000
+    rechnet das Modell nicht (`offen`): Die Tageszählung beginnt 2000.
     @key 10011324/p5/abs4/satz2, 10011324/p11/abs6/satz2 -/
 def rueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (verfahren : Option Verfahren) : Wertung :=
   let ohne := Pachtzins.pachtzinsRueckforderbar r k leistung stichtag
   let e0 := rechnerischesEnde leistung
-  match verfahren with
+  if leistung.jahr < 2000 then .offen
+  else match verfahren with
   | none => ohne
   | some v =>
-    if (r.ende k e0).spaet < v.beginn.toTag then ohne
+    if v.beginn.jahr < 2000 then .offen
+    else if (r.ende k e0).spaet < v.beginn.toTag then ohne
     else if e0 < v.beginn.toTag then (if ohne = .ja then .ja else .offen)
     else match v.ende with
       | none => .ja
@@ -85,23 +88,24 @@ def rueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung
           if stichtag.toTag ≤ frueh then .ja else if spaet < stichtag.toTag then .nein else .offen
 
 /-- Ohne Verfahren gilt die Frist ohne Hemmung. -/
-theorem ohne_verfahren (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) :
-    rueckforderbar r k l s none = Pachtzins.pachtzinsRueckforderbar r k l s := rfl
+theorem ohne_verfahren (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (h : 2000 ≤ l.jahr) :
+    rueckforderbar r k l s none = Pachtzins.pachtzinsRueckforderbar r k l s := by
+  simp [rueckforderbar, Nat.not_lt.mpr h]
 
 /-- **§ 5 Abs 4 Satz 2:** Ist ein innerhalb der Frist begonnenes Verfahren noch anhängig, ist die Verjährung an keinem Tag
     eingetreten. -/
 theorem anhaengig_nie_verjaehrt (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Verfahren)
-    (h1 : v.beginn.toTag ≤ rechnerischesEnde l) (h2 : rechnerischesEnde l ≤ (r.ende k (rechnerischesEnde l)).spaet)
+    (hl : 2000 ≤ l.jahr) (hb : 2000 ≤ v.beginn.jahr) (h1 : v.beginn.toTag ≤ rechnerischesEnde l) (h2 : rechnerischesEnde l ≤ (r.ende k (rechnerischesEnde l)).spaet)
     (h3 : v.ende = none) : rueckforderbar r k l s (some v) = .ja := by
   have n1 : ¬ (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag := Nat.not_lt.mpr (Nat.le_trans h1 h2)
   have n2 : ¬ rechnerischesEnde l < v.beginn.toTag := Nat.not_lt.mpr h1
-  simp [rueckforderbar, n1, n2, h3]
+  simp [rueckforderbar, Nat.not_lt.mpr hl, Nat.not_lt.mpr hb, n1, n2, h3]
 
 /-- Ein erst nach dem verschobenen Ende begonnenes Verfahren ändert nichts. -/
 theorem spaetes_verfahren_wirkungslos (r : Fristende.Regel) (k : Fristende.Fristkalender) (l s : Datum) (v : Verfahren)
-    (h : (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag) :
+    (hl : 2000 ≤ l.jahr) (hb : 2000 ≤ v.beginn.jahr) (h : (r.ende k (rechnerischesEnde l)).spaet < v.beginn.toTag) :
     rueckforderbar r k l s (some v) = Pachtzins.pachtzinsRueckforderbar r k l s := by
-  simp [rueckforderbar, h]
+  simp [rueckforderbar, Nat.not_lt.mpr hl, Nat.not_lt.mpr hb, h]
 
 /-- Leistung am 10. Mai 2027, rechnerisches Ende 10. Mai 2030 (Freitag). Verfahren vom 1. März bis 30. März 2028 (29 oder 30
     Tage): Ende zwischen Samstag, 8. Juni 2030, das auf Dienstag, 11. Juni rückt (Pfingstmontag 10. Juni), und Sonntag,
