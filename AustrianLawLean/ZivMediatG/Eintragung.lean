@@ -55,7 +55,7 @@ Zitate:
 * **Antragsfenster der Aufrechterhaltung:** „frühestens ein Jahr und spätestens drei Monate vor Ablauf“ ist eine
   Rückwärtsrechnung. Das Modell rechnet vorwärts vom Antragstag: Der Antrag ist rechtzeitig, wenn `Antragstag + 1 Jahr ≥ Ende`
   und `Antragstag + 3 Monate ≤ Ende` (`plusJahre`, `plusMonate` mit Klemmregel; **Lesart**; sie weicht von der Rückrechnung nur
-  an Monatsenden ab). Ein Hinausschieben des letzten Tages auf den **nächsten** Werktag gibt es bei dieser Rückwärtsfrist nie: Art 1 Abs 1
+  an Monatsenden ab). Ein Hinausschieben des letzten Tages auf den **nächsten** Werktag gibt es nach der Lesart des Modells bei dieser Rückwärtsfrist nicht: Art 1 Abs 1
   letzter Satz EuFrÜb nimmt zurückberechnete Fristen aus (Wortlaut in `Grundlagen/Fristende.lean`), und der Zweck der Frist spricht
   dagegen: VwGH Ra 2020/03/0048 (`ECLI:AT:VWGH:2020:RA2020030048.L01`): »Der Behörde soll demnach ein Zeitraum von zumindest drei
   Monaten zur Verfügung stehen«; ein späterer letzter Tag würde ihn verkürzen. Der Antrag geht an eine Verwaltungsbehörde (§ 13 Abs 1: Bundesminister für Justiz), darum stehen
@@ -382,7 +382,8 @@ theorem fenster_grenzen :
   decide
 
 /-- **Zulässigkeit (beidseitig):** Der Antrag am letzten Tag des Fensters (15. 3. 2031) ist zulässig, der am nächsten Tag unzulässig; der
-    Antrag am ersten Tag des Fensters (15. 6. 2030) ist zulässig, der am Tag davor unzulässig (ausgewiesen: wie `fenster_grenzen`). -/
+    Antrag am ersten Tag des Fensters (15. 6. 2030) ist zulässig, der am Tag davor unzulässig (ausgewiesen: wie `fenster_grenzen`; Lesart
+    ‚keine Wirkung‘ des freien Tags, mit beiden Lesarten ist der Samstag, 15. 3. 2031, `offen`). -/
 theorem antrag_zulaessig_grenzen :
     antragZulaessig ⟨2031, 6, 15⟩ ⟨2031, 3, 15⟩ = true ∧ antragZulaessig ⟨2031, 6, 15⟩ ⟨2031, 3, 16⟩ = false ∧
     antragZulaessig ⟨2031, 6, 15⟩ ⟨2030, 6, 15⟩ = true ∧ antragZulaessig ⟨2031, 6, 15⟩ ⟨2030, 6, 14⟩ = false := by
