@@ -108,14 +108,16 @@ theorem frage_zwei_mal_50 :
 
 open UGB.UebergangSchillingKapital Grundlagen.Wertung ZPO.UebergangRegel in
 /-- **Frage:** Das Stammkapital unserer GmbH lautet noch auf Schilling. Müssen wir umstellen?
-    **Antwort:** Eine Pflicht zur Umstellung gibt es nicht, wenn die GmbH vor 1999 angemeldet oder bis Ende 2001 eingetragen wurde
-    (Art 10 §§ 5, 6 UGB). Wurde sie vor 1999 angemeldet, trägt das Gericht Erhöhungen und Herabsetzungen des Stammkapitals seit 2002
-    nur mit angepasstem Gesellschaftsvertrag ein. Wurde sie später angemeldet, trägt es seit 2002 keine Vertragsänderung ein,
-    solange im Vertrag Schillingbeträge stehen. -/
+    **Antwort:** Nein, Ihr Stammkapital darf weiter auf Schilling lauten.
+    Wurde Ihre GmbH vor 1999 eingetragen oder angemeldet, trägt das Gericht eine Kapitalerhöhung oder -herabsetzung erst ein, wenn Sie den Gesellschaftsvertrag vorher oder zugleich auf Euro umstellen (Art 10 § 5 UGB).
+    Wurde sie 1999 bis 2001 gegründet, gilt das bei jeder Änderung des Vertrags (Art 10 § 6 UGB).
+    Bis dahin lesen Sie die Schillingbeträge zum festen Kurs als Euro (OGH 6Ob240/99h). -/
 theorem frage_stammkapital_schilling :
     schilling .p5 = .besteht ∧ schilling .p6 = .besteht ∧
     eintragung .p5 .kapitalbeschluss (kt 2026 12 24) .nein = .ausgeschlossen ∧
+    eintragung .p5 .kapitalbeschluss (kt 2026 12 24) .ja = .nichtGeregelt ∧
     eintragung .p5 .vertragsaenderung (kt 2026 12 24) .nein = .nichtGeregelt ∧
-    eintragung .p6 .vertragsaenderung (kt 2026 12 24) .nein = .ausgeschlossen := by decide
+    eintragung .p6 .vertragsaenderung (kt 2026 12 24) .nein = .ausgeschlossen ∧
+    eintragung .p6 .vertragsaenderung (kt 2026 12 24) .ja = .nichtGeregelt := by decide
 
 end AustrianLawLean.Fragen.GmbH

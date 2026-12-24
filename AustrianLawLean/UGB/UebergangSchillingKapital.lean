@@ -7,6 +7,8 @@ import AustrianLawLean.GmbHG.Uebergang1998
 
 Vor der Einführung des Euro lauteten Grundkapital (AG) und Stammkapital (GmbH) auf Schilling. Art. 10 §§ 3 bis 6 des 1. Euro-Justiz-Begleitgesetzes (BGBl. I Nr. 125/1998) unterscheiden vier Gruppen nach Gesellschaftsform und Tag der Anmeldung und Eintragung. Das Modul rechnet, welche Gruppe gilt, ob Schilling weiter zulässig ist, welche Beträge bis zur Anpassung gelten und welche Eintragung das Firmenbuchgericht wann nur nach der Anpassung vornimmt. Die Regeln für die GmbH (§§ 5 und 6) stehen wortgleich beim GmbHG; gerechnet werden sie dort (`GmbHG.Uebergang1998`), hier werden sie benützt. Gilt ab dem 1. Jänner 1999.
 
+Heute wirkt noch: Altes Kapital darf auf Schilling lauten, und die Eintragungssperren gelten für jede spätere Änderung; erledigt sind die Übergangsfristen für den Aufsichtsrat (bis Ende 2001) und die Anpassung nach § 4 (bis Ende 2002).
+
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): Art. 10 § 3 (`NOR40161189`), Art. 10 § 4 (`NOR40161194`), Art. 10 § 5 (`NOR40161195`), Art. 10 § 6 (`NOR40161198`).
 
 Zitate:
@@ -42,10 +44,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz. Norm ‚1. Euro-JuBeG‘: 7 Rechtssätze, ‚1. Euro-JuBeG §12‘: 3, ‚1. Euro-JuBeG §13‘: 4 (alle gelesen; die folgenden betreffen die Kapitalumstellung). Unter ‚UGB Art10‘, ‚HGB Art10‘, ‚1. Euro-JuBeG Art10‘ und zu den Suchworten ‚1. Euro-JuBeG Übergangsbestimmung Stammkapital Schilling‘ 0 Treffer. Die Volltextsuche ‚1. Euro-JuBeG‘ in Entscheidungstexten ergab 60 Treffer (gelesen nur 6Ob240/99h), ‚Grundkapital Schilling Umstellung Firmenbuch‘ 1 Treffer (dieser Beschluss). VfGH zu ‚1. Euro-JuBeG Stammkapital‘: 0; VwGH zu ‚Euro-JuBeG‘: 2 Rechtssätze zur Kapitalverkehrsteuer bei Stückaktien (2000/16/0761), nicht zu diesen Regeln.
+Abgefragt am 24. Dezember 2026, Justiz. Norm ‚1. Euro-JuBeG‘: 7 Rechtssätze, ‚1. Euro-JuBeG §12‘: 3, ‚1. Euro-JuBeG §13‘: 4 (alle gelesen; die folgenden betreffen die Kapitalumstellung). Unter ‚UGB Art10‘, ‚HGB Art10‘, ‚1. Euro-JuBeG Art10‘ und zu den Suchworten ‚1. Euro-JuBeG Übergangsbestimmung Stammkapital Schilling‘ 0 Treffer. Die Volltextsuche ‚1. Euro-JuBeG‘ in Entscheidungstexten ergab 60 Treffer (gelesen 6Ob240/99h und, aus den Rechtssätzen, 6Ob17/06b), ‚Grundkapital Schilling Umstellung Firmenbuch‘ 1 Treffer (dieser Beschluss). VfGH zu ‚1. Euro-JuBeG Stammkapital‘: 0; VwGH zu ‚Euro-JuBeG‘: 2 Rechtssätze zur Kapitalverkehrsteuer bei Stückaktien (2000/16/0761), nicht zu diesen Regeln.
 
 * RS0112730 (OGH 6Ob240/99h, 6Ob250/00h, 6Ob17/06b; ECLI:AT:OGH0002:1999:RS0112730): »Für vor dem 1.1.1999 gegründete Kapitalgesellschaft besteht kein direkter Zwang zur Umstellung ihres Grundkapitals oder Stammkapitals auf den Euro. Es gelten die bisherigen Bestimmungen.« Für Kapitalmaßnahmen ab 1. Jänner 2002 verlangt derselbe Rechtssatz die Umstellung auf Euro (bezieht sich auf §§ 3 und 5).
 * RS0112795 (OGH 6Ob240/99h; ECLI:AT:OGH0002:1999:RS0112795): »Die §§ 12 und 13 1. Euro-JuBeG derogieren nicht die zwingenden, zum Zwecke des Gläubigerschutzes getroffenen Regelungen der §§ 54 ff GmbHG.« Eine über eine bloße Rundungsdifferenz hinausgehende Herabsetzung braucht das Aufgebotsverfahren.
+* OGH 25. 11. 1999, 6Ob240/99h (Beschluss): Schillingbeträge in Gesetzen und Gesellschaftsverträgen sind nach dem Ende des Übergangszeitraums »als zum festgelegten Umrechnungskurs umgerechnete Euro-Beträge zu lesen«. Das fließt in keine Rechnung.
+* OGH 6Ob17/06b (Beschluss): Ein 1995 beschlossener, erst 2005 angemeldeter Erhöhungsbeschluss einer GmbH scheiterte an § 5 Z 3, weil der Gesellschaftsvertrag nicht wirksam angepasst war. Das stützt, dass der Tag der Eintragung zählt und nicht der des Beschlusses.
 * RS0121387 (OGH 6Ob244/06k; ECLI:AT:OGH0002:2006:RS0121387): »Aus dem Fehlen einer Umstellungspflicht für unveränderte alte Eintragungen sind keine Rückschlüsse auf die Zulässigkeit der Weiterverwendung einer früheren Währungseinheit nach Einführung des Euro als gesetzlichen Zahlungsmittels bei Neueintragungen zu ziehen.« Er betrifft Eintragungen bei Personenhandelsgesellschaften (§ 175 HGB), nicht das Kapital einer AG oder GmbH.
 
 ## Spannungen
@@ -59,12 +63,8 @@ Abgefragt am 24. Dezember 2026, Justiz. Norm ‚1. Euro-JuBeG‘: 7 Rechtssätze
 
 ## Befunde
 
-* **Vier Gruppen (`fall_grenzen`):** AG vor dem 1. Jänner 1999 angemeldet oder eingetragen: § 3; GmbH: § 5. Danach angemeldet und bis 31. Dezember 2001 eingetragen: AG mit Nennbetragsaktien § 4, GmbH § 6. Sonst sagen §§ 3 bis 6 nichts.
-* **Schilling (`schilling_faelle`):** Alle vier Gruppen dürfen weiter auf Schilling lauten, ohne Endtag.
-* **Beträge (`betraegeAG_grenzen`, `betraegeGmbH_grenzen`):** Bis zur Anpassung gelten für §§ 3 bis 5 die bisherigen Beträge; für § 6 die neuen Eurobeträge in Schilling umgerechnet.
-* **Eintragungssperre (`eintragung_p3_p5`, `eintragung_p4_p6`):** Maßgebend ist der Tag der Eintragung, nicht der des Beschlusses. Kapitalbeschlüsse ab 1. Jänner 2002 nur mit Anpassung; § 4 sperrt ab 1. Jänner 2003 jede Eintragung auf Anmeldung; § 6 jede Änderung des Gesellschaftsvertrags ab 2002, aber keine sonstige Anmeldung.
-* **Aufsichtsrat (`aufsichtsrat_grenzen`):** Nur für § 3 und nur bei Umstellung bis Ende 2000; die alte Zahl kann bis längstens 31. Dezember 2001 bleiben.
-* **Verhältnis zum GmbHG (`eintragung_wie_gmbhg`):** Die Regeln zu §§ 5 und 6 sind dieselben wie beim GmbHG.
+* **Befund:** Ein vor 2002 eingetragenes Stamm- oder Grundkapital darf weiter auf Schilling lauten; ein Endtag fehlt (`schilling_faelle`).
+* **Befund:** Erst wer das Kapital erhöhen oder herabsetzen will, braucht seit 2002 eine angepasste Satzung; bei einer 1999 bis 2001 angemeldeten GmbH gilt das für jede Änderung des Gesellschaftsvertrags, bei einer solchen AG ab 2003 für jede Eintragung auf Anmeldung (`eintragung_p3_p5`, `eintragung_p4_p6`).
 
 **Annahmen:**
 
@@ -79,12 +79,12 @@ Die Umstellung nach Art. I §§ 12 und 13 des 1. Euro-Justiz-Begleitgesetzes (Um
 
 ## Mutationstest
 
-104 gültige Mutanten, 103 getötet. Der Überlebende (`schillingA10 .p5` durch `.p6`) ist gleichwertig, beide Fälle liefern dasselbe. Die Arme von `schilling` sind zusätzlich von Hand verändert worden (zwei Mutanten, getötet).
+117 Mutanten, 106 gültig, 99 getötet, 7 überlebt: 6 lagen in einem unerreichbaren Zweig von `anpassungsfrist`, der entfernt ist (Nachlauf für diese Definition: 23 gültige Mutanten, alle getötet); der siebte (`schillingA10 .p5` durch `.p6`) ist gleichwertig. Die Arme von `schilling` erfasst das Werkzeug nicht; sie sind von Hand verändert worden (zwei Mutanten, getötet).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 10 §§ 3 bis 6 UGB (Kapital in Schilling), OGH 6Ob240/99h | `fall_grenzen`, `eintragung_p3_p5`, `eintragung_p4_p6`, `anpassungsfrist_grenzen`, `eintragung_wie_gmbhg`
+-- Modultabelle: Art. 10 §§ 3 bis 6 UGB (Kapital in Schilling), OGH 6Ob240/99h | `fall_grenzen`, `eintragung_p3_p5`, `eintragung_p4_p6`, `anpassungsfrist_grenzen`
 
 namespace AustrianLawLean.UGB.UebergangSchillingKapital
 
@@ -234,13 +234,12 @@ inductive Anpassungsfrist where
   | keinePflicht
   deriving DecidableEq, Repr
 
-/-- **Art 10 § 4 Z 3 Satz 1:** ‚Die Satzung ist bis spätestens 31. Dezember 2002 … anzupassen.‘ Nur für den Fall § 4. `anpassung`: Tag, an dem die Satzung angepasst war (`none`: nicht angepasst); der letzte Tag der Frist zählt mit, die Frist ist ein fester Kalendertag (Dienstag).
+/-- **Art 10 § 4 Z 3 Satz 1:** ‚Die Satzung ist bis spätestens 31. Dezember 2002 … anzupassen.‘ Nur für den Fall § 4. `anpassung`: Tag, an dem die Satzung angepasst war (`none`: nicht angepasst); eine Anpassung nach dem Betrachtungstag `tag` ist an ihm noch nicht geschehen; der letzte Tag der Frist zählt mit, die Frist ist ein fester Kalendertag (Dienstag).
     * @key art10p4/z3/satz1 -/
 def anpassungsfrist (f : Fall) (anpassung : Option KalenderTag) (tag : KalenderTag) : Anpassungsfrist :=
   if f ≠ .p4 then .keinePflicht
-  else match anpassung with
-    | some a => if Datum.lt ⟨2002, 12, 31⟩ a.val = false then .erfuellt
-                else if Datum.lt ⟨2002, 12, 31⟩ tag.val then .versaeumt else .laeuft
+  else match anpassung.filter (fun a => !Datum.lt tag.val a.val) with
+    | some a => if Datum.lt ⟨2002, 12, 31⟩ a.val = false then .erfuellt else .versaeumt
     | none => if Datum.lt ⟨2002, 12, 31⟩ tag.val then .versaeumt else .laeuft
 
 /-! ## Aufsichtsrat nach § 3 Z 4 -/
@@ -329,10 +328,13 @@ theorem anpassungsfrist_grenzen :
     anpassungsfrist .p4 none (kt 2002 12 31) = .laeuft ∧
     anpassungsfrist .p4 none (kt 2003 1 1) = .versaeumt ∧
     anpassungsfrist .p4 (some (kt 2003 2 1)) (kt 2003 1 1) = .versaeumt ∧
-    anpassungsfrist .p3 none (kt 2003 1 1) = .keinePflicht := by decide
+    anpassungsfrist .p3 none (kt 2003 1 1) = .keinePflicht ∧
+    anpassungsfrist .p4 (some (kt 2002 6 1)) (kt 2002 5 31) = .laeuft ∧
+    anpassungsfrist .p4 (some (kt 2002 6 1)) (kt 2002 6 1) = .erfuellt ∧
+    anpassungsfrist .p4 (some (kt 2002 6 1)) (kt 2002 6 2) = .erfuellt := by decide
 
 /-- **Aufsichtsrat, § 3 Z 4:** Umstellung bis 31. Dezember 2000: beibehalten bis 31. Dezember 2001; ab 1. Jänner 2001 umgestellt oder ohne Änderung der zulässigen Zahl oder ohne Umstellung: nicht geregelt. -/
-theorem aufsichtsrat_grenzen :
+theorem aufsichtsratBeibehalten_grenzen :
     aufsichtsratBeibehalten .p3 (some (kt 2000 12 31)) true (kt 2001 12 31) = .besteht ∧
     aufsichtsratBeibehalten .p3 (some (kt 2000 12 31)) true (kt 2002 1 1) = .ausgeschlossen ∧
     aufsichtsratBeibehalten .p3 (some (kt 2001 1 1)) true (kt 2001 6 1) = .nichtGeregelt ∧
@@ -341,12 +343,5 @@ theorem aufsichtsrat_grenzen :
     aufsichtsratBeibehalten .p3 (some (kt 2000 6 1)) true (kt 2000 6 1) = .besteht ∧
     aufsichtsratBeibehalten .p3 none true (kt 2001 6 1) = .nichtGeregelt ∧
     aufsichtsratBeibehalten .p4 (some (kt 2000 6 1)) true (kt 2001 6 1) = .nichtGeregelt := by decide
-
-/-- **Verhältnis zu `GmbHG.Uebergang1998`:** Für die GmbH-Fälle rechnet `eintragung` wie die Module zum GmbHG, weil die Art 10 §§ 5 und 6 dort wortgleich stehen; die Sätze widersprechen einander nicht. -/
-theorem eintragung_wie_gmbhg (tag : KalenderTag) (angepasst : Wertung) :
-    eintragung .p5 .kapitalbeschluss tag angepasst =
-      GmbHG.Uebergang1998.eintragungA10p5 .p5 .erhoehung tag angepasst ∧
-    eintragung .p6 .vertragsaenderung tag angepasst = GmbHG.Uebergang1998.eintragungA10p6 .p6 tag angepasst := by
-  exact ⟨rfl, rfl⟩
 
 end AustrianLawLean.UGB.UebergangSchillingKapital

@@ -1,10 +1,11 @@
-import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.GmbHG.Uebergang1990
 
 /-!
-# Übergang zum Rechnungslegungsgesetz 1990 (Art. 10 UGB): Rückstellungen und Größenmerkmale
+# Übergang zum Rechnungslegungsgesetz 1990 (Art. 10 UGB): Rückstellungen
 
-Art. 10 des Rechnungslegungsgesetzes (BGBl. Nr. 475/1990) regelte den Übergang zum neuen Bilanzrecht. Er steht wortgleich beim GmbHG; die meisten Regeln rechnet `GmbHG.Uebergang1990`. Dieses Modul ergänzt, was dort fehlt: den Plan der Jahresbeträge in Cent, mit dem Fehlbeträge bei Abfertigungs- und Pensionsrückstellungen nachgeholt werden, und die Prüfung der Größenmerkmale in beiden Vorjahren. Die Regeln betrafen Abschlüsse der Übergangszeit ab 1992; längstens zwanzig Jahre.
+Art. 10 des Rechnungslegungsgesetzes (BGBl. Nr. 475/1990) regelte den Übergang zum neuen Bilanzrecht. Er steht wortgleich beim GmbHG; die meisten Regeln rechnet `GmbHG.Uebergang1990`. Dieses Modul ergänzt, was dort fehlt: den Plan der Jahresbeträge in Cent, mit dem Fehlbeträge bei Abfertigungs- und Pensionsrückstellungen nachgeholt werden. Die Größenmerkmale der Abs 8 und 9 rechnet `GmbHG.Uebergang1990`.
+
+Das ist heute verbrauchtes Übergangsrecht: Die Regeln betrafen Abschlüsse der Übergangszeit ab 1992, längstens zwanzig Jahre.
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): Art. 10 (`NOR12160159`).
 
@@ -41,31 +42,35 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026, Justiz und VwGH: ‚UGB Art10‘ und ‚HGB Art10‘ (Rechtssätze) 0 Treffer; die Suchworte ‚RLG Art X‘ und ‚Rechnungslegungsgesetz Übergangsbestimmung Pensionsrückstellung § 211 HGB‘ (Justiz) 0; ‚Pensionsrückstellung Übergang § 211 HGB‘ in Entscheidungstexten (Justiz) und in Rechtssätzen (VwGH) 0; ‚Rechnungslegungsgesetz Übergangsbestimmungen Abfertigungsrückstellung‘ (VwGH) 0. Das heißt nur, dass unter diesen Abfragen nichts verzeichnet ist.
+Abgefragt am 24. Dezember 2026, Justiz und VwGH: ‚UGB Art10‘ und ‚HGB Art10‘ (Rechtssätze) 0 Treffer; die Suchworte ‚RLG Art X‘ und ‚Rechnungslegungsgesetz Übergangsbestimmung Pensionsrückstellung § 211 HGB‘ (Justiz) 0; ‚Pensionsrückstellung Übergang § 211 HGB‘ in Entscheidungstexten (Justiz) und in Rechtssätzen (VwGH) 0; ‚Rechnungslegungsgesetz Übergangsbestimmungen Abfertigungsrückstellung‘ (VwGH) 0. Das heißt nur, dass unter diesen Abfragen nichts verzeichnet ist. Die Volltextsuche nach der Geschäftszahl (VwGH) ergab 2001/14/0081:
+
+* VwGH 27. 11. 2001, 2001/14/0081 (Steuerrecht): Die Verteilung einer Rückstellung für den Ausgleichsanspruch eines Handelsvertreters auf fünf Jahre stützte die Beschwerdeführerin auf Art. X Abs 1 RLG (Art 10 Abs 1 UGB, sinngemäß für ähnliche Verpflichtungen). Der VwGH: »Auf Art. X Abs. 1 des Rechnungslegungsgesetzes, BGBl. 475/1990, kann sich die Beschwerdeführerin jedenfalls nicht stützen.« Die Rechnung ändert das nicht.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚gleichmäßig verteilt‘ (Abs 1 und 3):** Eine Rundung nennt der Text nicht; das Modell liest jeden Betrag als den abgerundeten oder aufgerundeten Teil.
-* **‚Merkmale enthalten‘ (Abs 8 und 9):** Ob das ‚nicht überschreiten‘ oder ‚überschreiten‘ heißt, sagt der Text nicht; beide Lesarten werden gerechnet.
-* **‚gemäß Z 1500 Millionen‘ und ‚gemäß Z 2420 Millionen‘ (Abs 8):** Das RIS hat die Ziffer und den Betrag zusammengezogen. Gelesen wird ‚gemäß Z 1: 500 Millionen‘ und ‚gemäß Z 2: 420 Millionen‘ (die Ziffern des § 246 Abs 1 HGB, wie `GmbHG.Uebergang1990.z1_8_10_90`). Ein Beleg dafür ist die Fassung des § 246 HGB vom 1. Juni 1994 (`NOR12021966`) mit 300 Millionen Bilanzsumme und 500 Millionen Umsatz in Z 1 sowie 210 und 420 Millionen in Z 2: Das Verhältnis passt zur gelesenen Lesart.
+* **‚gemäß Z 1500 Millionen‘ und ‚gemäß Z 2420 Millionen‘ (Abs 8):** Das RIS hat die Ziffer und den Betrag zusammengezogen. Gelesen wird ‚gemäß Z 1: 500 Millionen‘ und ‚gemäß Z 2: 420 Millionen‘ (wie `GmbHG.Uebergang1990.z1_8_10_90`); das BGBl. Nr. 475/1990, S. 3204, druckt so (am PDF gelesen).
 
 ## Befunde
 
-* **Plan in Cent (`plan_summe`, `plan_anteile`, `mindestensNach_beispiele`):** Die Jahresbeträge ergeben genau den Fehlbetrag; jeder ist der abgerundete oder aufgerundete Teil. Pensionen über höchstens zwanzig Jahre.
-* **Vorzeitige Anpassung:** zulässig (Abs 1 Satz 1 und Abs 4 Satz 1); der Plan ist nur der gleichmäßige Weg.
-* **Größenmerkmale (`beideVorjahre_grenzen`):** Beide Vorjahre müssen zwei der drei Merkmale haben; ist eine Lesart von ‚enthalten‘ erfüllt, bleibt das Ergebnis offen (die andere ist es dann nicht, `lesarten_schliessen_aus`); ist keine erfüllt, `nein`.
+* **Befund:** Fehlte bei Abfertigungen Geld in der Rückstellung, durfte das Unternehmen es gleichmäßig auf fünf Jahre verteilt nachholen; bei Pensionen auf längstens zwanzig Jahre, und schneller ging immer (`plan_anteile`, `mindestensNach_beispiele`).
+* **Befund:** Die Jahresbeträge ergeben zusammen genau den Fehlbetrag (`plan_summe`).
 
 **Annahmen:**
 
-* Beträge in ganzen Cent (Rückstellungen) bzw. Schilling und Köpfen (Größenmerkmale). Keine Umrechnung.
+* Beträge in ganzen Cent. Keine Umrechnung.
 * Das Jahr `k` des Plans wird bei Abfertigungen ab Inkrafttreten gezählt (`GmbHG.Uebergang1990.jahre10_90`), bei Pensionen in Jahresabschlüssen ab der ersten Anwendung.
 
 ## Nicht modelliert
 
 Die übrigen Absätze sind wortgleich mit Art. 10 GmbHG und werden nicht wiederholt.
 
+* @nicht-modelliert art10/abs8/satz1: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.groessen8_10_90`); betrifft Abschlüsse der Übergangszeit und wird hier nicht wiederholt.
+* @nicht-modelliert art10/abs8/z1: Wortgleich mit Art. 10 GmbHG und dort gerechnet (`GmbHG.Uebergang1990.z1_8_10_90`, `GmbHG.Uebergang1990.zutreffen8_10_90`); wird hier nicht wiederholt.
+* @nicht-modelliert art10/abs8/z2: Wortgleich mit Art. 10 GmbHG und dort gerechnet (`GmbHG.Uebergang1990.z2_8_10_90`, `GmbHG.Uebergang1990.zutreffen8_10_90`); wird hier nicht wiederholt.
+* @nicht-modelliert art10/abs9: Wortgleich mit Art. 10 GmbHG und dort gerechnet (`GmbHG.Uebergang1990.kennzahlen9_10_90`); wird hier nicht wiederholt.
 * @nicht-modelliert art10/abs1/satz2: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.fuenfJahre10_90`); betrifft Abschlüsse der Übergangszeit ab 1992 und wird hier nicht wiederholt.
 * @nicht-modelliert art10/abs2/satz1: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.ermittlung10_90`); betrifft Abschlüsse der Übergangszeit ab 1992 und wird hier nicht wiederholt.
 * @nicht-modelliert art10/abs2/satz2: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.schaetzung10_90`); betrifft Abschlüsse der Übergangszeit ab 1992 und wird hier nicht wiederholt.
@@ -89,19 +94,14 @@ Die übrigen Absätze sind wortgleich mit Art. 10 GmbHG und werden nicht wiederh
 
 ## Mutationstest
 
-46 gültige Mutanten, alle getötet. `plan` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant (ein Jahr weniger) wird von den Sätzen getötet.
+24 Mutanten, 19 gültig, alle getötet. `plan` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant (ein Jahr weniger) wird von den Sätzen getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 10 UGB (Rechnungslegungsgesetz 1990) | `plan_summe`, `plan_anteile`, `beideVorjahre_grenzen`
+-- Modultabelle: Art. 10 UGB (Rechnungslegungsgesetz 1990) | `plan_summe`, `plan_anteile`
 
 namespace AustrianLawLean.UGB.UebergangRechnungslegung1990
-
-open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
-open AustrianLawLean.GmbHG.Uebergang1990 (Groessen10_90 zutreffen8_10_90)
 
 /-! ## Nachzuholende Rückstellungen (Art 10 Abs 1 und 3) -/
 
@@ -140,49 +140,10 @@ def mindestensNach (r : Rueckstellung) (fehlbetragCent k : Nat) : Option Nat :=
   | none => none
   | some n => (GmbHG.Uebergang1990.teil10_90 fehlbetragCent n k).map Prod.fst
 
-/-! ## Größenmerkmale (Abs 8 und 9) -/
-
-/-- Die Merkmale eines Jahresabschlusses in ganzen Schilling und Köpfen. -/
-structure Jahr where
-  bilanzsumme : Nat
-  umsatz : Nat
-  arbeitnehmer : Nat
-  deriving DecidableEq, Repr
-
-/-- Was ‚enthalten‘ in Abs 8 und 9 meint. Der Text sagt es nicht. -/
-inductive Lesart where
-  /-- Die Größenordnung wird nicht überschritten (wie bei den Befreiungen des § 246 HGB). -/
-  | nichtUeberschritten
-  /-- Die Größenordnung wird überschritten. -/
-  | ueberschritten
-  deriving DecidableEq, Repr
-
-/-- **Art 10 Abs 8 und 9 (eine Lesart):** ‚zumindest zwei der drei … Merkmale‘ im Jahresabschluss eines Jahres, gemessen an `g`: zählt die nicht überschrittenen (`GmbHG.Uebergang1990.zutreffen8_10_90`) oder die überschrittenen.
-    * @key art10/abs8/satz1
-    * @key art10/abs8/z1
-    * @key art10/abs8/z2
-    * @key art10/abs9 -/
-def zweiVonDrei (l : Lesart) (g : Groessen10_90) (j : Jahr) : Bool :=
-  match l with
-  | .nichtUeberschritten => zutreffen8_10_90 g j.bilanzsumme j.umsatz j.arbeitnehmer
-  | .ueberschritten =>
-    decide (2 ≤ (if g.bilanzsumme < j.bilanzsumme then 1 else 0) + (if g.umsatz < j.umsatz then 1 else 0) +
-      (if g.arbeitnehmer < j.arbeitnehmer then 1 else 0))
-
-/-- **Art 10 Abs 8 und 9:** ‚wenn die für die beiden vorhergehenden Jahre erstellten Jahresabschlüsse zumindest zwei der drei … Merkmale enthalten‘: beide Jahre müssen zwei der drei Merkmale haben. Keine Lesart erfüllt: `nein`; sonst `offen`. Ein `ja` gibt es nicht, weil beide Lesarten einander ausschließen (ein Jahr kann nicht zwei Merkmale einhalten und zwei überschreiten, `lesarten_schliessen_aus`): wo die eine erfüllt ist, ist es die andere nicht. `g` sind für Abs 8 die Größenordnungen des Textes (`GmbHG.Uebergang1990.z1_8_10_90` für Z 1, `z2_8_10_90` für Z 2), für Abs 9 die Kennzahlen des § 246 Abs 1 HGB (Eingabe, der Text nennt sie nicht).
-    * @key art10/abs8/satz1
-    * @key art10/abs8/z1
-    * @key art10/abs8/z2
-    * @key art10/abs9 -/
-def beideVorjahre (g : Groessen10_90) (vorletztes letztes : Jahr) : Wertung :=
-  let a := zweiVonDrei .nichtUeberschritten g vorletztes && zweiVonDrei .nichtUeberschritten g letztes
-  let b := zweiVonDrei .ueberschritten g vorletztes && zweiVonDrei .ueberschritten g letztes
-  if a || b then .offen else .nein
-
 /-! ## Sätze -/
 
 /-- Die Summe der ersten `m` Beträge ist der abgerundete Teil nach `m` Jahren. -/
-theorem anteile_summe (f n m : Nat) : (anteile f n m).sum = f * m / n := by
+theorem jahresbetraege_summe (f n m : Nat) : (anteile f n m).sum = f * m / n := by
   induction m with
   | zero => simp [anteile]
   | succ k ih =>
@@ -208,7 +169,7 @@ theorem plan_summe (r : Rueckstellung) (f n : Nat) (hn : jahre r = some n) (l : 
   have hl : l = anteile f n n := by
     simp only [plan, hn, Option.map_some] at h
     exact (Option.some.inj h).symm
-  rw [hl, anteile_summe, Nat.mul_div_cancel _ hpos]
+  rw [hl, jahresbetraege_summe, Nat.mul_div_cancel _ hpos]
 
 /-- **Gleichmäßig in Cent:** 100 000,01 Euro Abfertigungsfehlbetrag sind fünf Beträge zu 20 000,00 bzw. 20 000,01 Euro; 100 Cent Pensionsfehlbetrag über drei Jahre 33, 33 und 34 Cent; über 21 Jahre oder null Jahre gibt es keinen Plan. -/
 theorem plan_anteile :
@@ -223,35 +184,5 @@ theorem mindestensNach_beispiele :
     mindestensNach .abfertigung 30000000 5 = some 30000000 ∧ mindestensNach .abfertigung 30000000 6 = some 30000000 ∧
     mindestensNach (.pension 20) 2000000 19 = some 1900000 ∧ mindestensNach (.pension 3) 100 2 = some 66 ∧
     mindestensNach (.pension 25) 100 2 = none := by decide
-
-/-- Muster: ein Jahresabschluss mit 500 Millionen Schilling Bilanzsumme, 1 Milliarde Schilling Umsatz und 1 000 Arbeitnehmern (genau die Größenordnungen der Z 1). -/
-def musterJahrGrenze : Jahr := ⟨500000000, 1000000000, 1000⟩
-
-/-- **Jede Lesart zählt jedes Merkmal einmal:** Nur die Bilanzsumme über dem Wert und Umsatz und Arbeitnehmer darunter ist ‚nicht überschritten‘ erfüllt; je nur ein überschrittenes Merkmal genügt für ‚überschritten‘ nicht. -/
-theorem zweiVonDrei_zaehlung :
-    zweiVonDrei .nichtUeberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨600000000, 500000000, 500⟩ = true ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨1, 1000000001, 1⟩ = false ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1, 1⟩ = false ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨1, 1, 1001⟩ = false ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000000, 1000000001, 1⟩ = false ∧
-    beideVorjahre GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1000000001, 1001⟩ ⟨1, 1, 1⟩ = .nein := by decide
-
-/-- **Die Lesarten schließen einander aus:** Kein Jahresabschluss hält zwei der drei Merkmale ein und überschreitet zugleich zwei. Deshalb ergibt `beideVorjahre` nie `ja`: wo die eine Lesart erfüllt ist, ist es die andere nicht. -/
-theorem lesarten_schliessen_aus (g : Groessen10_90) (j : Jahr) :
-    ¬(zweiVonDrei .nichtUeberschritten g j = true ∧ zweiVonDrei .ueberschritten g j = true) := by
-  simp only [zweiVonDrei, zutreffen8_10_90, decide_eq_true_eq]
-  split <;> split <;> split <;> split <;> split <;> split <;> omega
-
-/-- **Abs 8, Grenzwerte und Lesarten:** Liegen beide Jahre genau auf den Werten der Z 1, sind sie unter der Lesart ‚nicht überschritten‘ erfüllt, unter ‚überschritten‘ nicht: `offen`. Ein Jahr, das alle drei um eins übersteigt, und ein zweites dazu: ebenfalls `offen`; liegt nur ein Jahr unter und eines darüber, ist keine Lesart erfüllt: `nein`. -/
-theorem beideVorjahre_grenzen :
-    zweiVonDrei .nichtUeberschritten GmbHG.Uebergang1990.z1_8_10_90 musterJahrGrenze = true ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 musterJahrGrenze = false ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1000000001, 1000⟩ = true ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1000000000, 1000⟩ = false ∧
-    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1000000000, 1001⟩ = true ∧
-    beideVorjahre GmbHG.Uebergang1990.z1_8_10_90 musterJahrGrenze musterJahrGrenze = .offen ∧
-    beideVorjahre GmbHG.Uebergang1990.z1_8_10_90 ⟨1, 1, 1⟩ ⟨500000001, 1000000001, 1001⟩ = .nein ∧
-    beideVorjahre GmbHG.Uebergang1990.z2_8_10_90 ⟨420000000, 840000000, 1000⟩ ⟨420000000, 840000001, 1000⟩ = .offen := by
-  decide
 
 end AustrianLawLean.UGB.UebergangRechnungslegung1990

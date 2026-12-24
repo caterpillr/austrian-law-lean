@@ -6,7 +6,9 @@ import AustrianLawLean.GmbHG.Uebergang2001
 /-!
 # Ab wann gelten die Änderungen? (Art. 6 § 1, Art. 8, Art. 10 § 2, Art. 17, Art. 96 UGB)
 
-Mehrere Novellen des UGB (früher HGB) sagen nur, ab wann ihre Änderungen gelten: ab einem Tag, für Geschäftsjahre, die nach einem Stichtag beginnen oder enden, für Handlungen oder für Verfahren nach einem Stichtag. Das Modul sammelt diese Anordnungen in einer Datentabelle mit einer Funktion, dazu die Schilling-Regeln für Jahresabschlüsse beim Euro-Übergang und die Sonderregel für Kreditinstitute. Die übrigen Regeln von Art. 17 aus BGBl. Nr. 304/1996 stehen in `UGB.UebergangRechnungslegung1996`.
+Mehrere Novellen des UGB (früher HGB) sagen nur, ab wann ihre Änderungen gelten: ab einem Tag, für Geschäftsjahre, die nach einem Stichtag beginnen oder enden, für Handlungen oder für Verfahren nach einem Stichtag. Das Modul führt diese Anordnungen als Zeilen mit einer Funktion, dazu die Schilling-Regeln für Jahresabschlüsse beim Euro-Übergang und die Sonderregel für Kreditinstitute. Die übrigen Regeln von Art. 17 aus BGBl. Nr. 304/1996 stehen in `UGB.UebergangRechnungslegung1996`.
+
+Das ist heute weitgehend verbrauchtes Übergangsrecht: Die Stichtage liegen alle mehr als zwanzig Jahre zurück, und nur noch bei alten Fällen kommt es auf sie an.
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): Art. 5 (`NOR40216776`), Art. 8 (`NOR40248511`), Art. 15 (`NOR40181542`), Art. 6 § 1 (`NOR12160376`), Art. 8 (`NOR12160297`), Art. 10 § 2 (`NOR40161187`), Art. 17 (`NOR12160289`), Art. 17 (`NOR12160318`), Art. 96 (`NOR40021748`).
 
@@ -53,22 +55,20 @@ Abgefragt am 24. Dezember 2026, Justiz: je ‚UGB Art5‘, ‚Art6‘, ‚Art8�
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚erstmals‘ und das Schweigen über Früheres:** Wo der Text ‚erstmals‘ oder ein Inkrafttreten nennt, schließt das Modell Früheres aus. Bei Verfahren (Art. 8 Abs 3 und 7) und Handlungen (Art. 96 Z 4) sagt der Text das nicht; dort ‚nicht geregelt‘.
+* **‚erstmals‘ und das Schweigen über Früheres:** Wo der Text ‚erstmals‘ oder ein Inkrafttreten nennt, schließt das Modell Früheres aus. Bei Verfahren (Art. 8 Abs 3 und 7) und Handlungen (Art. 96 Z 4) sagt der Text das nicht; ob Früheres ausgeschlossen ist, hängt an der Lesart (`GmbHG.Uebergang1994.Lesart8_94`, `GmbHG.Uebergang2001.LesartFruehereA96`): offen.
 * **Art. 96 Z 2:** Vom Satz steht im RIS nur ‚und 3.‘ und eine Anmerkung zu anderen Rechtsvorschriften; er ist nicht ausgewertet.
 * **Art. 10 § 2 Abs 2:** Eine Rundung nennt der Text nicht.
 
 ## Befunde
 
-* **Grenztage (`tabelle_grenzen`, `greift_grenzen`):** Jede Zeile greift ab dem Tag nach dem Stichtag.
-* **Erlaubnis statt Pflicht (`zeilen_merkmale`):** Art. 6 § 1 gibt nur die Möglichkeit zur erstmaligen Anwendung.
-* **Kreditinstitute (`konzernKreditinstitut_grenzen`):** Die §§ 244 bis 267 gelten für sie erst ab 1. Jänner 1995.
-* **Schilling (`schillingAbschluss_grenzen`, `vorjahrInEuroCent_beispiele`):** Abschlüsse von Geschäftsjahren, die vor 2002 enden, durften noch in Schilling aufgestellt werden; in Euro sind die Vorjahresbeträge umgerechnet anzugeben.
-* **Verhältnis zum GmbHG (`wie_gmbhg`):** Die Zeilen zu Art. 8 Abs 5 und Art. 96 Z 4 stimmen mit den Modulen zum GmbHG überein.
+* **Befund:** Ein Geschäftsjahr, das vor dem 1. Juli 1996 begann, durfte freiwillig schon nach den neuen Bilanzregeln von 1996 abgeschlossen werden, aber nur insgesamt und nicht in einzelnen Teilen (`greift_grenzen`).
+* **Befund:** Für Banken begann die Pflicht zum Konzernabschluss am 1. Jänner 1995, für Versicherungen nach der Ergänzung von 1994 ebenfalls (`konzernInkrafttreten_grenzen`).
 
 **Annahmen:**
 
 * Der Kurs 13,7603 S je Euro ist die Annahme von `GmbHG.Uebergang1998.kursA10p6`; der Text verweist auf den Rat der Europäischen Union.
 * Tage als gültige Kalendertage (`GmbHG`-Bauart), verglichen nur kalendarisch.
+* BGBl. Nr. 652/1994 Art. II hat im Art. XI Abs 2 RLG nach ‚Kreditinstitut‘ die Worte ‚oder ein Versicherungsunternehmen‘ eingefügt (BGBl. vom 19. August 1994, am PDF gelesen). Der Artikel nennt keinen eigenen Tag des Inkrafttretens; das Modell nimmt den Tag nach der Kundmachung, den 20. August 1994, an. Davor sagt die Bestimmung über Versicherungen nichts.
 
 ## Nicht modelliert
 
@@ -87,12 +87,12 @@ Der Inhalt der geänderten Bestimmungen selbst (AktG, KO, GGG, ZPO u. a.) ist ni
 
 ## Mutationstest
 
-131 gültige Mutanten, alle getötet.
+133 Mutanten, 128 gültig, 97 getötet, 31 überlebt, alle gleichwertig: 25 ändern nur die beschreibenden Felder Anknüpfung oder Art einer Zeile (`greift` liest davon nur die Anknüpfung der Zeilen mit zwei Lesarten), 4 verschieben den Stichtag zu Art 8 Abs 3 und 7 (nach ihm antworten die Lesarten ohnehin gleich), 2 ändern die Wertung im Aufruf für `art17abs93`, die dort nicht zählt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 6 § 1, Art. 8, Art. 10 § 2, Art. 17, Art. 96 UGB (Anwendungsbeginn) | `tabelle_grenzen`, `greift_grenzen`, `schillingAbschluss_grenzen`, `wie_gmbhg`
+-- Modultabelle: Art. 6 § 1, Art. 8, Art. 10 § 2, Art. 17, Art. 96 UGB (Anwendungsbeginn) | `greift_grenzen`, `konzernInkrafttreten_grenzen`, `schillingAbschluss_grenzen`, `wie_gmbhg`
 
 namespace AustrianLawLean.UGB.UebergangAnwendungsbeginn
 
@@ -101,7 +101,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 
-/-! ## Die Datentabelle -/
+/-! ## Die Zeilen -/
 
 /-- Woran eine Zeile anknüpft. -/
 inductive Anknuepfung where
@@ -127,8 +127,10 @@ inductive Art where
 inductive Davor where
   /-- ‚erstmals‘, ‚erstmalig‘ oder Inkrafttreten: früher nicht anzuwenden. -/
   | nichtVorher
-  /-- ‚anzuwenden, die nach …‘ ohne ‚erstmals‘: über Früheres sagt der Text nichts. -/
-  | schweigt
+  /-- Früher erlaubt, aber nur insgesamt (Art 17 Abs 2 Satz 2 von 1996). -/
+  | nurInsgesamt
+  /-- ‚anzuwenden, die nach …‘ ohne ‚erstmals‘ und ohne ‚nur‘: Was früher gilt, hängt an der Lesart; die Module zum GmbHG rechnen beide. -/
+  | zweiLesarten
   deriving DecidableEq, Repr
 
 /-- Eine Zeile der Übergangsbestimmungen: welche Vorschriften ab wann gelten. Die Angaben stammen aus dem Wortlaut; `stichtag` ist der Tag, nach dem (‚nach dem‘) bzw. bis zu dessen Ende (Inkrafttreten am Folgetag) die Zeile noch nicht greift. -/
@@ -153,7 +155,7 @@ def art8abs2 : Zeile := ⟨"Art 8 Abs 2 (1994)", "Art. I Z 3 lit. b und Z 6", .i
 
 /-- **Art 8 Abs 3 Satz 1:** Art. I Z 1, 2, 3 lit. a, Z 4 und 5 und Art. II auf Verfahren, die nach dem 28. Februar 1994 eingeleitet werden.
     * @key art8@NOR12160297/abs3/satz1 -/
-def art8abs3 : Zeile := ⟨"Art 8 Abs 3 (1994)", "Art. I Z 1, 2, 3 lit. a, Z 4 und 5, Art. II (Konkursordnung)", .verfahrenseinleitung, .pflicht, .schweigt, ⟨1994, 2, 28⟩⟩
+def art8abs3 : Zeile := ⟨"Art 8 Abs 3 (1994)", "Art. I Z 1, 2, 3 lit. a, Z 4 und 5 (Konkursordnung), Art. II (Ausgleichsordnung)", .verfahrenseinleitung, .pflicht, .zweiLesarten, ⟨1994, 2, 28⟩⟩
 
 /-- **Art 8 Abs 5:** § 277 HGB, §§ 104, 125, 126, 127, 188, 195, 211, 258 AktG, §§ 22 und 35 GmbHG erstmals auf Geschäftsjahre, die nach dem 31. Dezember 1993 beginnen.
     * @key art8@NOR12160297/abs5 -/
@@ -161,7 +163,7 @@ def art8abs5 : Zeile := ⟨"Art 8 Abs 5 (1994)", "§ 277 HGB, §§ 104, 125, 126
 
 /-- **Art 8 Abs 7:** Art. VII auf Verfahren, die nach dem 28. Februar 1994 eingeleitet werden.
     * @key art8@NOR12160297/abs7 -/
-def art8abs7 : Zeile := ⟨"Art 8 Abs 7 (1994)", "Art. VII", .verfahrenseinleitung, .pflicht, .schweigt, ⟨1994, 2, 28⟩⟩
+def art8abs7 : Zeile := ⟨"Art 8 Abs 7 (1994)", "Art. VII", .verfahrenseinleitung, .pflicht, .zweiLesarten, ⟨1994, 2, 28⟩⟩
 
 /-- **Art 6 § 1 (BGBl. I Nr. 49/1999):** Das Gesetz kann erstmalig auf Geschäftsjahre angewendet werden, die nach dem 31. Dezember 1997 beginnen (Erlaubnis).
     * @key art6p1/t1 -/
@@ -175,17 +177,18 @@ def art10p2abs1 : Zeile := ⟨"Art 10 § 2 Abs 1 (1998)", "§§ 193, 223, 237, 2
     * @key art10p2/abs4 -/
 def art10p2abs4 : Zeile := ⟨"Art 10 § 2 Abs 4 (1998)", "Art. I § 7 des 1. Euro-Justiz-Begleitgesetzes", .ende, .pflicht, .nichtVorher, ⟨1997, 12, 31⟩⟩
 
-/-- **Art 17 Abs 2 Satz 1 (BGBl. Nr. 304/1996):** Art. I erstmalig auf das nach dem 30. Juni 1996 beginnende Geschäftsjahr, soweit nichts anderes angeordnet ist (Abs 3 ff, `UGB.UebergangRechnungslegung1996`).
-    * @key art17@NOR12160318/abs2/satz1 -/
-def art17abs2 : Zeile := ⟨"Art 17 Abs 2 (1996)", "Art. I (HGB), soweit nichts anderes angeordnet ist", .beginn, .pflicht, .nichtVorher, ⟨1996, 6, 30⟩⟩
+/-- **Art 17 Abs 2 Satz 1 (BGBl. Nr. 304/1996):** Art. I erstmalig auf das nach dem 30. Juni 1996 beginnende Geschäftsjahr, soweit nichts anderes angeordnet ist (Abs 3 ff, `UGB.UebergangRechnungslegung1996`). Satz 2 erlaubt die frühere Anwendung, nur insgesamt.
+    * @key art17@NOR12160318/abs2/satz1
+    * @key art17@NOR12160318/abs2/satz2 -/
+def art17abs2 : Zeile := ⟨"Art 17 Abs 2 (1996)", "Art. I (HGB), soweit nichts anderes angeordnet ist", .beginn, .pflicht, .nurInsgesamt, ⟨1996, 6, 30⟩⟩
 
 /-- **Art 17 Abs 6 Satz 1:** § 198 Abs 7 HGB erstmalig mit 1. Jänner 1998.
     * @key art17@NOR12160318/abs6/satz1 -/
 def art17abs6 : Zeile := ⟨"Art 17 Abs 6 (1996)", "§ 198 Abs. 7 HGB", .inkrafttreten, .pflicht, .nichtVorher, ⟨1997, 12, 31⟩⟩
 
-/-- **Art 17 (BGBl. Nr. 532/1993):** ändert Art XI Abs 2 RLG: §§ 244 bis 267 treten mit 1. Jänner 1995 in Kraft, sofern das Mutterunternehmen ein Kreditinstitut ist (`konzernKreditinstitut`).
+/-- **Art 17 (BGBl. Nr. 532/1993):** ändert Art XI Abs 2 RLG: §§ 244 bis 267 treten mit 1. Jänner 1995 in Kraft, sofern das Mutterunternehmen ein Kreditinstitut ist; BGBl. Nr. 652/1994 Art. II ergänzt ‚oder ein Versicherungsunternehmen‘ (`konzernInkrafttreten`).
     * @key art17@NOR12160289/t1 -/
-def art17abs93 : Zeile := ⟨"Art 17 (1993)", "§§ 244 bis 267 (Konzernabschluss), Mutterunternehmen ist Kreditinstitut", .inkrafttreten, .pflicht, .nichtVorher, ⟨1994, 12, 31⟩⟩
+def art17abs93 : Zeile := ⟨"Art 17 (1993)", "§§ 244 bis 267 (Konzernabschluss), Mutterunternehmen ist Kreditinstitut oder Versicherungsunternehmen", .inkrafttreten, .pflicht, .nichtVorher, ⟨1994, 12, 31⟩⟩
 
 /-- **Art 96 Z 1 (BGBl. I Nr. 98/2001):** Die Bestimmungen des Abschnitts treten, soweit nichts anderes bestimmt ist, mit 1. Jänner 2002 in Kraft.
     * @key art96/z1 -/
@@ -193,16 +196,11 @@ def art96z1 : Zeile := ⟨"Art 96 Z 1 (2001)", "die Bestimmungen des Abschnitts"
 
 /-- **Art 96 Z 4:** u. a. Art. 58 (HGB) auf Handlungen, die nach dem 31. Dezember 2001 gesetzt worden sind. Die weiteren Artikel der Ziffer rechnet `GmbHG.Uebergang2001.genanntA96`.
     * @key art96/z4 -/
-def art96z4 : Zeile := ⟨"Art 96 Z 4 (2001)", "Art. 58 (HGB) und die übrigen in Z 4 genannten Stellen", .handlung, .pflicht, .schweigt, ⟨2001, 12, 31⟩⟩
-
-/-- Die Zeilen der Tabelle. -/
-def tabelle : List Zeile :=
-  [art8abs1, art8abs2, art8abs3, art8abs5, art8abs7, art6p1, art10p2abs1, art10p2abs4, art17abs2, art17abs6,
-   art17abs93, art96z1, art96z4]
+def art96z4 : Zeile := ⟨"Art 96 Z 4 (2001)", "Art. 58 (HGB) und die übrigen in Z 4 genannten Stellen", .handlung, .pflicht, .zweiLesarten, ⟨2001, 12, 31⟩⟩
 
 /-! ## Die Funktion -/
 
-/-- **Art 6 § 1, Art 8 (1994), Art 10 § 2, Art 17 (1993 und 1996), Art 96:** Greift die Zeile für den maßgeblichen Tag `tag` (Tag, Beginn oder Ende des Geschäftsjahrs, Tag der Handlung oder der Verfahrenseinleitung, je nach Anknüpfung)? Nach dem Stichtag `besteht` die Pflicht bzw. Erlaubnis; davor `ausgeschlossen`, wenn der Text ‚erstmals‘ sagt oder ein Inkrafttreten nennt, sonst ‚nicht geregelt‘.
+/-- **Art 6 § 1, Art 8 (1994), Art 10 § 2, Art 17 (1993 und 1996), Art 96:** Greift die Zeile für den maßgeblichen Tag `tag` (Tag, Beginn oder Ende des Geschäftsjahrs, Tag der Handlung oder der Verfahrenseinleitung, je nach Anknüpfung)? Nach dem Stichtag `besteht` die Pflicht bzw. Erlaubnis. Davor: `ausgeschlossen`, wenn der Text ‚erstmals‘ sagt oder ein Inkrafttreten nennt; bei Art 17 Abs 2 nach `insgesamt` (werden die neuen Vorschriften insgesamt angewendet? nur dann erlaubt); bei Verfahren und Handlungen ohne ‚erstmals‘ aus beiden Lesarten der Module zum GmbHG (`GmbHG.Uebergang1994.nachStichtag8_94`, `GmbHG.Uebergang2001.anzuwendenA96`), also offen. `insgesamt` zählt nur für die Zeile zu Art 17 Abs 2.
     * @key art6p1/t1
     * @key art8@NOR12160297/abs3/satz1
     * @key art8@NOR12160297/abs5
@@ -210,17 +208,39 @@ def tabelle : List Zeile :=
     * @key art10p2/abs1/satz1
     * @key art10p2/abs4
     * @key art17@NOR12160318/abs2/satz1
+    * @key art17@NOR12160318/abs2/satz2
     * @key art96/z4 -/
-def greift (z : Zeile) (tag : KalenderTag) : Ausgang :=
+def greift (z : Zeile) (tag : KalenderTag) (insgesamt : Wertung) : Ausgang :=
   if Datum.lt z.stichtag tag.val then .besteht
   else match z.davor with
     | .nichtVorher => .ausgeschlossen
-    | .schweigt => .nichtGeregelt
+    | .nurInsgesamt =>
+      match insgesamt with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
+    | .zweiLesarten =>
+      match z.anknuepfung with
+      | .handlung => GmbHG.Uebergang2001.anzuwendenA96 ⟨58, none⟩ tag
+      | _ =>
+        let a := GmbHG.Uebergang1994.nachStichtag8_94 .wortlaut tag
+        let b := GmbHG.Uebergang1994.nachStichtag8_94 .nurSpaetere tag
+        if a = b then a else .offen
 
-/-- **Art 17 (BGBl. Nr. 532/1993):** Treten die §§ 244 bis 267 für dieses Mutterunternehmen am Tag `tag` nach dieser Bestimmung in Kraft? Für ein Kreditinstitut nach `art17abs93` (ab 1. Jänner 1995, davor nicht); für andere Mutterunternehmen sagt Art 17 nichts.
+/-- Was das Mutterunternehmen ist. -/
+inductive Mutterunternehmen where
+  | kreditinstitut
+  | versicherung
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- **Art 17 (BGBl. Nr. 532/1993), ergänzt durch BGBl. Nr. 652/1994 Art. II:** Treten die §§ 244 bis 267 für dieses Mutterunternehmen am Tag `tag` nach dieser Bestimmung in Kraft? Für Kreditinstitute nach `art17abs93` (ab 1. Jänner 1995, davor nicht), für Versicherungsunternehmen ebenso, aber erst seit die Ergänzung gilt (angenommen ab 20. August 1994, davor ‚nicht geregelt‘); für andere Mutterunternehmen sagt Art 17 nichts.
     * @key art17@NOR12160289/t1 -/
-def konzernKreditinstitut (kreditinstitut : Bool) (tag : KalenderTag) : Ausgang :=
-  if kreditinstitut then greift art17abs93 tag else .nichtGeregelt
+def konzernInkrafttreten (m : Mutterunternehmen) (tag : KalenderTag) : Ausgang :=
+  match m with
+  | .kreditinstitut => greift art17abs93 tag .offen
+  | .versicherung => if Datum.lt tag.val ⟨1994, 8, 20⟩ then .nichtGeregelt else greift art17abs93 tag .offen
+  | .sonstiges => .nichtGeregelt
 
 /-! ## Schilling und Euro im Jahresabschluss (Art 10 § 2) -/
 
@@ -252,53 +272,32 @@ def vorjahrInEuroCent (groschen : Nat) : Nat × Nat :=
 
 /-! ## Sätze -/
 
-/-- **Grenztage aller Zeilen:** Am Stichtag greift keine, am Folgetag jede. -/
-theorem tabelle_grenzen :
-    tabelle.all (fun z => decide (Datum.lt z.stichtag z.stichtag = false) &&
-      decide (Datum.lt z.stichtag z.stichtag.folgetag = true)) = true := by decide
-
-/-- **Grenztage, Zeile für Zeile:** Stichtag und Folgetag. Zeilen mit ‚erstmals‘ oder Inkrafttreten schließen früher aus, die Verfahrens- und Handlungszeilen sagen nichts. -/
+/-- **Grenztage, Zeile für Zeile:** Stichtag und Folgetag. Zeilen mit ‚erstmals‘ oder Inkrafttreten schließen früher aus; Art 17 Abs 2 erlaubt früher nur insgesamt; Verfahrens- und Handlungszeilen bleiben davor offen. -/
 theorem greift_grenzen :
-    greift art8abs1 (kt 1994 2 28) = .ausgeschlossen ∧ greift art8abs1 (kt 1994 3 1) = .besteht ∧
-    greift art8abs2 (kt 1994 12 31) = .ausgeschlossen ∧ greift art8abs2 (kt 1995 1 1) = .besteht ∧
-    greift art8abs3 (kt 1994 2 28) = .nichtGeregelt ∧ greift art8abs3 (kt 1994 3 1) = .besteht ∧
-    greift art8abs5 (kt 1993 12 31) = .ausgeschlossen ∧ greift art8abs5 (kt 1994 1 1) = .besteht ∧
-    greift art8abs7 (kt 1994 2 28) = .nichtGeregelt ∧ greift art8abs7 (kt 1994 3 1) = .besteht ∧
-    greift art6p1 (kt 1997 12 31) = .ausgeschlossen ∧ greift art6p1 (kt 1998 1 1) = .besteht ∧
-    greift art10p2abs1 (kt 1998 12 31) = .ausgeschlossen ∧ greift art10p2abs1 (kt 1999 1 1) = .besteht ∧
-    greift art10p2abs4 (kt 1997 12 31) = .ausgeschlossen ∧ greift art10p2abs4 (kt 1998 1 1) = .besteht ∧
-    greift art17abs2 (kt 1996 6 30) = .ausgeschlossen ∧ greift art17abs2 (kt 1996 7 1) = .besteht ∧
-    greift art17abs6 (kt 1997 12 31) = .ausgeschlossen ∧ greift art17abs6 (kt 1998 1 1) = .besteht ∧
-    greift art96z1 (kt 2001 12 31) = .ausgeschlossen ∧ greift art96z1 (kt 2002 1 1) = .besteht ∧
-    greift art96z4 (kt 2001 12 31) = .nichtGeregelt ∧ greift art96z4 (kt 2002 1 1) = .besteht := by decide
+    greift art8abs1 (kt 1994 2 28) .offen = .ausgeschlossen ∧ greift art8abs1 (kt 1994 3 1) .offen = .besteht ∧
+    greift art8abs2 (kt 1994 12 31) .offen = .ausgeschlossen ∧ greift art8abs2 (kt 1995 1 1) .offen = .besteht ∧
+    greift art8abs3 (kt 1994 2 28) .offen = .offen ∧ greift art8abs3 (kt 1994 3 1) .nein = .besteht ∧
+    greift art8abs5 (kt 1993 12 31) .ja = .ausgeschlossen ∧ greift art8abs5 (kt 1994 1 1) .offen = .besteht ∧
+    greift art8abs7 (kt 1994 2 28) .ja = .offen ∧ greift art8abs7 (kt 1994 3 1) .offen = .besteht ∧
+    greift art6p1 (kt 1997 12 31) .ja = .ausgeschlossen ∧ greift art6p1 (kt 1998 1 1) .offen = .besteht ∧
+    greift art10p2abs1 (kt 1998 12 31) .ja = .ausgeschlossen ∧ greift art10p2abs1 (kt 1999 1 1) .offen = .besteht ∧
+    greift art10p2abs4 (kt 1997 12 31) .ja = .ausgeschlossen ∧ greift art10p2abs4 (kt 1998 1 1) .offen = .besteht ∧
+    greift art17abs2 (kt 1996 6 30) .ja = .besteht ∧ greift art17abs2 (kt 1996 6 30) .nein = .ausgeschlossen ∧
+    greift art17abs2 (kt 1996 6 30) .offen = .offen ∧ greift art17abs2 (kt 1996 7 1) .nein = .besteht ∧
+    greift art17abs6 (kt 1997 12 31) .ja = .ausgeschlossen ∧ greift art17abs6 (kt 1998 1 1) .offen = .besteht ∧
+    greift art96z1 (kt 2001 12 31) .ja = .ausgeschlossen ∧ greift art96z1 (kt 2002 1 1) .offen = .besteht ∧
+    greift art96z4 (kt 2001 12 31) .ja = .offen ∧ greift art96z4 (kt 2002 1 1) .nein = .besteht := by decide
 
-/-- **Verwendungszweck der Zeilen:** Art 6 § 1 ist eine Erlaubnis, die übrigen Zeilen sind Pflichten oder Inkrafttreten; die Anknüpfungen sind die des Textes. -/
-theorem zeilen_merkmale :
-    art6p1.art = .erlaubnis ∧ tabelle.all (fun z => z.fundstelle == art6p1.fundstelle || decide (z.art = .pflicht)) = true ∧
-    art10p2abs1.anknuepfung = .ende ∧ art8abs5.anknuepfung = .beginn ∧ art8abs3.anknuepfung = .verfahrenseinleitung ∧
-    art96z4.anknuepfung = .handlung ∧ art96z1.anknuepfung = .inkrafttreten := by decide
-
-/-- **Die Tabelle, Zeile für Zeile:** Fundstelle, Anknüpfung, Pflicht oder Erlaubnis und was der Text zu Früherem sagt. -/
-theorem tabelle_zeilen :
-    tabelle.map (fun z => (z.fundstelle, z.anknuepfung, z.art, z.davor)) =
-      [("Art 8 Abs 1 (1994)", .inkrafttreten, .pflicht, .nichtVorher),
-       ("Art 8 Abs 2 (1994)", .inkrafttreten, .pflicht, .nichtVorher),
-       ("Art 8 Abs 3 (1994)", .verfahrenseinleitung, .pflicht, .schweigt),
-       ("Art 8 Abs 5 (1994)", .beginn, .pflicht, .nichtVorher),
-       ("Art 8 Abs 7 (1994)", .verfahrenseinleitung, .pflicht, .schweigt),
-       ("Art 6 § 1 (1999)", .beginn, .erlaubnis, .nichtVorher),
-       ("Art 10 § 2 Abs 1 (1998)", .ende, .pflicht, .nichtVorher),
-       ("Art 10 § 2 Abs 4 (1998)", .ende, .pflicht, .nichtVorher),
-       ("Art 17 Abs 2 (1996)", .beginn, .pflicht, .nichtVorher),
-       ("Art 17 Abs 6 (1996)", .inkrafttreten, .pflicht, .nichtVorher),
-       ("Art 17 (1993)", .inkrafttreten, .pflicht, .nichtVorher),
-       ("Art 96 Z 1 (2001)", .inkrafttreten, .pflicht, .nichtVorher),
-       ("Art 96 Z 4 (2001)", .handlung, .pflicht, .schweigt)] := by decide
-
-/-- **Konzernabschluss bei Kreditinstituten:** Ab 1. Jänner 1995, davor nicht; andere Mutterunternehmen nennt die Bestimmung nicht. -/
-theorem konzernKreditinstitut_grenzen :
-    konzernKreditinstitut true (kt 1994 12 31) = .ausgeschlossen ∧ konzernKreditinstitut true (kt 1995 1 1) = .besteht ∧
-    konzernKreditinstitut false (kt 1995 1 1) = .nichtGeregelt := by decide
+/-- **Konzernabschluss:** Banken und Versicherungen ab 1. Jänner 1995, davor nicht; Versicherungen erst seit der Ergänzung von 1994; andere Mutterunternehmen nennt die Bestimmung nicht. -/
+theorem konzernInkrafttreten_grenzen :
+    konzernInkrafttreten .kreditinstitut (kt 1994 12 31) = .ausgeschlossen ∧
+    konzernInkrafttreten .kreditinstitut (kt 1995 1 1) = .besteht ∧
+    konzernInkrafttreten .kreditinstitut (kt 1994 1 1) = .ausgeschlossen ∧
+    konzernInkrafttreten .versicherung (kt 1994 8 19) = .nichtGeregelt ∧
+    konzernInkrafttreten .versicherung (kt 1994 8 20) = .ausgeschlossen ∧
+    konzernInkrafttreten .versicherung (kt 1994 12 31) = .ausgeschlossen ∧
+    konzernInkrafttreten .versicherung (kt 1995 1 1) = .besteht ∧
+    konzernInkrafttreten .sonstiges (kt 1995 1 1) = .nichtGeregelt := by decide
 
 /-- **Schilling im Abschluss:** Ende am 31. Dezember 2001 noch in Schilling, Ende am 1. Jänner 2002 nicht geregelt; die Angaben folgen nur, wenn wirklich in Schilling aufgestellt wird. -/
 theorem schillingAbschluss_grenzen :
@@ -311,12 +310,24 @@ theorem vorjahrInEuroCent_beispiele :
     vorjahrInEuroCent 1376030 = (100000, 100000) ∧ vorjahrInEuroCent 10000 = (726, 727) ∧
     vorjahrInEuroCent 0 = (0, 0) ∧ vorjahrInEuroCent 133929 = (9733, 9734) := by decide
 
-/-- **Verhältnis zu `GmbHG.Uebergang1994`, `GmbHG.Uebergang2001`:** Die Zeile zu Art 8 Abs 5 sagt für das Geschäftsjahr ab 1. Jänner 1994 und ab 31. Dezember 1993 dasselbe wie `GmbHG.Uebergang1994.geschaeftsjahr8_94` für § 277 HGB; die Zeile zu Art 96 Z 4 dasselbe wie die wörtliche Lesart in `GmbHG.Uebergang2001.anzuwendenNachA96` für Art. 58. -/
+/-- **Verhältnis zu `GmbHG.Uebergang1994`, `GmbHG.Uebergang2001`:** Die Zeile zu Art 8 Abs 5 sagt am 1. Jänner 1994 und am 31. Dezember 1993 dasselbe wie `GmbHG.Uebergang1994.geschaeftsjahr8_94` für § 277 HGB. Die Zeile zu Art 96 Z 4 sagt für jeden Tag dasselbe wie `GmbHG.Uebergang2001.anzuwendenA96` für Art. 58; die Zeile zu Art 8 Abs 3 dasselbe wie beide Lesarten von `GmbHG.Uebergang1994.verfahren8_94` am 28. Februar und 1. März 1994 (verglichen für Art. II). -/
 theorem wie_gmbhg :
-    greift art8abs5 (kt 1994 1 1) = GmbHG.Uebergang1994.geschaeftsjahr8_94 .hgb277 (kt 1994 1 1) ∧
-    greift art8abs5 (kt 1993 12 31) = GmbHG.Uebergang1994.geschaeftsjahr8_94 .hgb277 (kt 1993 12 31) ∧
-    greift art96z4 (kt 2002 1 1) = GmbHG.Uebergang2001.anzuwendenNachA96 .wortlaut ⟨58, none⟩ (kt 2002 1 1) ∧
-    greift art96z4 (kt 2001 12 31) = GmbHG.Uebergang2001.anzuwendenNachA96 .wortlaut ⟨58, none⟩ (kt 2001 12 31) := by
-  decide
+    greift art8abs5 (kt 1994 1 1) .offen = GmbHG.Uebergang1994.geschaeftsjahr8_94 .hgb277 (kt 1994 1 1) ∧
+    greift art8abs5 (kt 1993 12 31) .offen = GmbHG.Uebergang1994.geschaeftsjahr8_94 .hgb277 (kt 1993 12 31) ∧
+    (∀ t w, greift art96z4 t w = GmbHG.Uebergang2001.anzuwendenA96 ⟨58, none⟩ t) ∧
+    some (greift art8abs3 (kt 1994 3 1) .offen) =
+      GmbHG.Uebergang1994.verfahren8_94 .wortlaut .art2 (kt 1994 3 1) none ∧
+    some (greift art8abs3 (kt 1994 3 1) .offen) =
+      GmbHG.Uebergang1994.verfahren8_94 .nurSpaetere .art2 (kt 1994 3 1) none ∧
+    GmbHG.Uebergang1994.verfahren8_94 .wortlaut .art2 (kt 1994 2 28) none = some .nichtGeregelt ∧
+    GmbHG.Uebergang1994.verfahren8_94 .nurSpaetere .art2 (kt 1994 2 28) none = some .ausgeschlossen ∧
+    greift art8abs3 (kt 1994 2 28) .offen = .offen := by
+  refine ⟨by decide, by decide, ?_, by decide, by decide, by decide, by decide, by decide⟩
+  intro t w
+  have h58 : GmbHG.Uebergang2001.genanntA96 ⟨58, none⟩ = true := by decide
+  by_cases h : Datum.lt ⟨2001, 12, 31⟩ t.val = true
+  · simp [greift, art96z4, GmbHG.Uebergang2001.anzuwendenA96, GmbHG.Uebergang2001.anzuwendenNachA96,
+      GmbHG.Uebergang2001.stichtagA96, h58, h]
+  · simp [greift, art96z4, h]
 
 end AustrianLawLean.UGB.UebergangAnwendungsbeginn

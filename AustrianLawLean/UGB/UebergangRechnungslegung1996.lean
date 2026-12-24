@@ -1,10 +1,13 @@
 import AustrianLawLean.ZPO.UebergangRegel
 import AustrianLawLean.GmbHG.Uebergang1990
+import AustrianLawLean.UGB.UebergangAnwendungsbeginn
 
 /-!
 # Übergang zur Rechnungslegungsnovelle 1996 (Art. 17 UGB, BGBl. Nr. 304/1996)
 
 Art. 17 der Sammelnovelle BGBl. Nr. 304/1996 regelt den Übergang der Änderungen am Handelsgesetzbuch (heute UGB): frühere Anwendung, Ausnahmen für alte Unterschiedsbeträge und Umgründungsrücklagen, Größenmerkmale, bestehende Bilanzansätze, Rücklagen für eigene Anteile und eine Nachholfrist für inländische Zweigniederlassungen ausländischer Rechtsträger. Der allgemeine Anwendungsbeginn (Abs 2 Satz 1, Abs 6 Satz 1) steht in `UGB.UebergangAnwendungsbeginn`.
+
+Das ist heute verbrauchtes Übergangsrecht; nur die Regeln für bestehende Bilanzansätze (Abs 5, Abs 6 Satz 2) wirken noch, solange deren Abschreibungszeitraum läuft.
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): Art. 17 (`NOR12160318`).
 
@@ -39,15 +42,13 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚UGB Art17‘ und ‚HGB Art17‘ (Rec
 
 ## Befunde
 
-* **Frühere Anwendung (`frueherAnwenden_grenzen`):** nur insgesamt.
-* **Alte Umgründungsrücklagen (`p235z3_grenzen`):** Kapitalrücklagen aus Umgründungen, gebildet in Geschäftsjahren mit Ende vor 1992, sind von der neuen Fassung des § 235 Z 3 ausgenommen.
-* **Größenmerkmale (`groessenmerkmale_grenzen`):** beide Stichtage vor dem 31. Dezember 1996.
-* **Eigene Anteile (`eigeneAnteile_beispiele`):** Rücklagen gleichmäßig über drei Geschäftsjahre; schneller geht auch.
-* **Zweigniederlassungen (`nachholung_grenzen`):** Nachholen mit der nächsten Anmeldung, spätestens am 1. Juli 1999.
+* **Befund:** Eine alte inländische Zweigniederlassung eines ausländischen Unternehmens musste die neuen Angaben mit ihrer nächsten Anmeldung zum Firmenbuch nachholen, spätestens aber am 1. Juli 1999 (`nachholfrist17_grenzen`).
+* **Befund:** Für eigene Anteile, die schon vor dem 1. Juli 1996 erworben waren, durfte die neue Rücklage auf drei Jahre verteilt werden; für später erworbene gilt diese Schonfrist nicht (`eigeneAnteile_beispiele`).
 
 **Annahmen:**
 
 * Gleichmäßiger Teil als abgerundeter Betrag (Lesart wie beim RLG, `GmbHG.Uebergang1990.teil10_90`).
+* Inkrafttreten der Novelle ist der 1. Juli 1996 (Metadaten des RIS).
 * Alle Tage vor 2000 werden nur kalendarisch verglichen; das Fristende 1. Juli 1999 ist ein Donnerstag und wird nicht verschoben.
 
 ## Nicht modelliert
@@ -65,12 +66,12 @@ Die geänderten Bilanzbestimmungen selbst (§§ 198, 210, 225, 226, 231, 235 HGB
 
 ## Mutationstest
 
-75 gültige Mutanten, alle getötet.
+85 Mutanten, 79 gültig, alle getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 17 UGB (BGBl. Nr. 304/1996) | `p235z3_grenzen`, `groessenmerkmale_grenzen`, `nachholung_grenzen`
+-- Modultabelle: Art. 17 UGB (BGBl. Nr. 304/1996) | `p235z3_grenzen`, `groessenmerkmale_grenzen`, `nachholfrist17_grenzen`
 
 namespace AustrianLawLean.UGB.UebergangRechnungslegung1996
 
@@ -78,17 +79,15 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
+open AustrianLawLean.UGB.UebergangAnwendungsbeginn (greift art17abs2)
 
 /-! ## Frühere Anwendung (Art 17 Abs 2 Satz 2) -/
 
-/-- **Art 17 Abs 2 Satz 2:** Dürfen die neuen Vorschriften schon auf das Geschäftsjahr angewendet werden, das am Tag `beginn` beginnt (bis 30. Juni 1996)? Nur insgesamt (`insgesamt`); für spätere Geschäftsjahre gilt Satz 1, Satz 2 sagt nichts.
+/-- **Art 17 Abs 2 Satz 2:** Dürfen die neuen Vorschriften schon auf das Geschäftsjahr angewendet werden, das am Tag `beginn` beginnt (bis 30. Juni 1996)? Nur insgesamt (`insgesamt`); für spätere Geschäftsjahre gilt Satz 1, Satz 2 sagt nichts. Die Antwort für frühere Jahre ist die der Zeile `UGB.UebergangAnwendungsbeginn.art17abs2` (`greift`).
     * @key art17@NOR12160318/abs2/satz2 -/
 def frueherAnwenden (beginn : KalenderTag) (insgesamt : Wertung) : Ausgang :=
-  if Datum.lt ⟨1996, 6, 30⟩ beginn.val then .nichtGeregelt
-  else match insgesamt with
-    | .ja => .besteht
-    | .nein => .ausgeschlossen
-    | .offen => .offen
+  if Datum.lt art17abs2.stichtag beginn.val then .nichtGeregelt
+  else greift art17abs2 beginn insgesamt
 
 /-! ## Unterschiedsbeträge und Rücklagen (Abs 3) -/
 
@@ -128,10 +127,11 @@ def geldbeschaffungBeibehalten (bestehtAm1Jaenner98 : Bool) (abschreibungsende t
 
 /-! ## Rücklagen für eigene Anteile (Abs 10) -/
 
-/-- **Art 17 Abs 10:** Wie viel der Rücklage nach § 225 Abs 5 HGB (in Cent) muss für Anteile, die vor dem Inkrafttreten erworben wurden, nach dem `k`-ten der drei folgenden Geschäftsjahre mindestens gebildet sein? Der abgerundete gleichmäßige Teil von drei (`GmbHG.Uebergang1990.teil10_90`), ab dem dritten voll; eine schnellere Bildung ist zulässig (‚vorzeitige Anpassung‘).
+/-- **Art 17 Abs 10:** Wie viel der Rücklage nach § 225 Abs 5 HGB (in Cent) muss für Anteile, die am Tag `erworben` erworben wurden, nach dem `k`-ten der drei folgenden Geschäftsjahre mindestens gebildet sein? Nur für Anteile, die vor dem Inkrafttreten (1. Juli 1996) erworben wurden: der abgerundete gleichmäßige Teil von drei (`GmbHG.Uebergang1990.teil10_90`), ab dem dritten voll; eine schnellere Bildung ist zulässig (‚vorzeitige Anpassung‘). Für später erworbene sagt Abs 10 nichts (`none`).
     * @key art17@NOR12160318/abs10 -/
-def eigeneAnteileMindest (betragCent k : Nat) : Option Nat :=
-  (GmbHG.Uebergang1990.teil10_90 betragCent 3 k).map Prod.fst
+def eigeneAnteileMindest (betragCent : Nat) (erworben : KalenderTag) (k : Nat) : Option Nat :=
+  if Datum.lt erworben.val ⟨1996, 7, 1⟩ then (GmbHG.Uebergang1990.teil10_90 betragCent 3 k).map Prod.fst
+  else none
 
 /-! ## Zweigniederlassungen ausländischer Rechtsträger (Abs 12) -/
 
@@ -153,11 +153,11 @@ inductive Nachholung where
   | nichtErfasst
   deriving DecidableEq, Repr
 
-/-- **Art 17 Abs 12:** Haben die gesetzlichen Vertreter einer bestehenden inländischen Zweigniederlassung eines ausländischen Rechtsträgers (`bestandBeimInkrafttreten`) die Angaben nachgeholt? `anmeldung` ist der Tag, an dem sie angemeldet wurden (`none`: nicht), `naechste` ob das die nächste Anmeldung bei Gericht war, `tag` der Tag der Betrachtung.
+/-- **Art 17 Abs 12:** Haben die gesetzlichen Vertreter einer bestehenden inländischen Zweigniederlassung eines ausländischen Rechtsträgers (`bestandBeimInkrafttreten`) die Angaben nachgeholt? `anmeldung` ist der Tag, an dem sie angemeldet wurden (`none`: nicht), `naechste` ob das die nächste Anmeldung bei Gericht war, `tag` der Tag der Betrachtung. Eine Anmeldung nach `tag` ist an diesem Tag noch nicht geschehen und zählt nicht.
     * @key art17@NOR12160318/abs12 -/
 def nachholung (bestandBeimInkrafttreten : Bool) (anmeldung : Option KalenderTag) (naechste : Bool) (tag : KalenderTag) : Nachholung :=
   if !bestandBeimInkrafttreten then .nichtErfasst
-  else match anmeldung with
+  else match anmeldung.filter (fun a => !Datum.lt tag.val a.val) with
     | some a => if Datum.lt nachholfristEnde a.val then .zuSpaet else if naechste then .rechtzeitig else .nichtMitNaechster
     | none => if Datum.lt nachholfristEnde tag.val then .zuSpaet else .laeuft
 
@@ -167,6 +167,11 @@ def nachholung (bestandBeimInkrafttreten : Bool) (anmeldung : Option KalenderTag
 theorem frueherAnwenden_grenzen :
     frueherAnwenden (kt 1996 6 30) .ja = .besteht ∧ frueherAnwenden (kt 1996 6 30) .nein = .ausgeschlossen ∧
     frueherAnwenden (kt 1996 6 30) .offen = .offen ∧ frueherAnwenden (kt 1996 7 1) .nein = .nichtGeregelt := by decide
+
+/-- **Eine Quelle:** Am 30. Juni 1996 antworten `frueherAnwenden` und `UGB.UebergangAnwendungsbeginn.greift` zur Zeile `art17abs2` gleich, für jede Wertung. -/
+theorem frueherAnwenden_wie_greift (w : Wertung) :
+    greift art17abs2 (kt 1996 6 30) w = frueherAnwenden (kt 1996 6 30) w := by
+  cases w <;> decide
 
 /-- **Unterschiedsbeträge:** Ende am 30. Juni 1996: keine Pflicht; am 1. Juli 1996: nicht geregelt. -/
 theorem unterschiedsbetrag_grenzen :
@@ -197,18 +202,24 @@ theorem ansaetze_grenzen :
     geldbeschaffungBeibehalten true (kt 2002 12 31) (kt 2003 1 1) = .nichtGeregelt ∧
     geldbeschaffungBeibehalten false (kt 2002 12 31) (kt 1998 1 1) = .nichtGeregelt := by decide
 
-/-- **Eigene Anteile:** 1 000,00 Euro: nach einem Jahr mindestens 333,33, nach zwei 666,66, nach drei und später voll. -/
+/-- **Eigene Anteile:** 1 000,00 Euro (als Muster): nach einem Jahr mindestens 333,33, nach zwei 666,66, nach drei und später voll; erworben am 1. Juli 1996 erfasst Abs 10 nichts. -/
 theorem eigeneAnteile_beispiele :
-    eigeneAnteileMindest 100000 1 = some 33333 ∧ eigeneAnteileMindest 100000 2 = some 66666 ∧
-    eigeneAnteileMindest 100000 3 = some 100000 ∧ eigeneAnteileMindest 100000 4 = some 100000 := by decide
+    eigeneAnteileMindest 100000 (kt 1996 6 30) 1 = some 33333 ∧ eigeneAnteileMindest 100000 (kt 1996 6 30) 2 = some 66666 ∧
+    eigeneAnteileMindest 100000 (kt 1996 6 30) 3 = some 100000 ∧ eigeneAnteileMindest 100000 (kt 1990 1 1) 4 = some 100000 ∧
+    eigeneAnteileMindest 100000 (kt 1996 7 1) 1 = none := by decide
 
 /-- **Nachholung:** Fristende 1. Juli 1999. An diesem Tag angemeldet rechtzeitig, am 2. Juli zu spät; nicht mit der nächsten Anmeldung; ohne Anmeldung am 2. Juli 1999 versäumt; neue Zweigniederlassungen erfasst der Satz nicht. -/
-theorem nachholung_grenzen :
+theorem nachholfrist17_grenzen :
     nachholfristEnde = ⟨1999, 7, 1⟩ ∧
     nachholung true (some (kt 1999 7 1)) true (kt 2026 1 1) = .rechtzeitig ∧
     nachholung true (some (kt 1999 7 2)) true (kt 2026 1 1) = .zuSpaet ∧
     nachholung true (some (kt 1997 3 1)) false (kt 2026 1 1) = .nichtMitNaechster ∧
     nachholung true none false (kt 1999 7 1) = .laeuft ∧ nachholung true none false (kt 1999 7 2) = .zuSpaet ∧
-    nachholung false none false (kt 1999 7 2) = .nichtErfasst := by decide
+    nachholung false none false (kt 1999 7 2) = .nichtErfasst ∧
+    nachholung true (some (kt 1997 3 1)) true (kt 1997 2 28) = .laeuft ∧
+    nachholung true (some (kt 1997 3 1)) true (kt 1997 3 1) = .rechtzeitig ∧
+    nachholung true (some (kt 1997 3 1)) true (kt 1997 3 2) = .rechtzeitig ∧
+    nachholung true (some (kt 1999 7 1)) true (kt 1999 6 30) = .laeuft ∧
+    nachholung true (some (kt 2000 1 1)) true (kt 1999 7 2) = .zuSpaet := by decide
 
 end AustrianLawLean.UGB.UebergangRechnungslegung1996

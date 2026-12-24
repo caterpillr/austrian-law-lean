@@ -157,3 +157,33 @@ Klasse 1: 2. Klasse 2: 5. Klasse 3: 1. Klasse 4: 6.
 14. K3: nachsprechende Sätze, fehlende Grenztests.
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+Stand 24. Dezember 2026. Alle 14 Befunde tragen und sind erledigt.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | Neuer Wert `Davor.nurInsgesamt`; `greift` nimmt die Wertung `insgesamt`, `frueherAnwenden` ruft `greift` auf (`frueherAnwenden_wie_greift`). |
+| 2 | `zweiVonDrei`, `beideVorjahre`, die Lesarten und ihre Sätze gestrichen; Abs 8 und 9 als `@nicht-modelliert` mit Verweis auf `GmbHG.Uebergang1990`; Kopf berichtigt. |
+| 3 | `greift` leitet Art. 96 Z 4 aus `GmbHG.Uebergang2001.anzuwendenA96` und Art. 8 Abs 3 und 7 aus beiden Lesarten von `GmbHG.Uebergang1994.nachStichtag8_94` ab: vor dem Stichtag offen (`wie_gmbhg`). |
+| 4 | `anpassungsfrist` und `nachholung` behandeln Späteres als noch nicht geschehen; Tests vor, am und nach dem Tag. Der damit unerreichbare Zweig in `anpassungsfrist` ist entfernt. |
+| 5 | Neues Ergebnis `vorInkrafttreten` für Geschäftsjahre mit Ende vor dem 1. März 1939, mit Grenztest. |
+| 6 | `eigeneAnteileMindest` nimmt den Erwerbstag; ab 1. Juli 1996 erworben: `none`. |
+| 7 | BGBl. Nr. 652/1994 Art. II am PDF gelesen. `konzernInkrafttreten` mit Kreditinstitut, Versicherungsunternehmen, sonstiges. Der Artikel nennt keinen eigenen Tag des Inkrafttretens; der 20. August 1994 (Tag nach der Kundmachung) ist eine ausgewiesene Annahme. |
+| 8 | Antwort neu in vier Sätzen in ‚Sie‘-Form, mit ‚vorher oder zugleich‘ und der Lesung in Euro nach OGH 6Ob240/99h; der Satz prüft auch den Fall mit Anpassung. |
+| 9 | ‚Art. I … (Konkursordnung), Art. II (Ausgleichsordnung)‘. |
+| 10 | Beleg ist BGBl. Nr. 475/1990, S. 3204 (am PDF gelesen). |
+| 11 | VwGH 2001/14/0081 im Kopf von `UebergangRechnungslegung1990`, wörtlich am Entscheidungstext. |
+| 12 | Notizen bei §§ 121 und 246 im Stand; die nicht mehr zitierte Altfassung des § 246 aus `historisch` entfernt. |
+| 13 | Jeder Kopf sagt, was heute noch wirkt und was verbraucht ist; die Befunde in Alltagssprache. |
+| 14 | `tabelle`, `tabelle_grenzen`, `tabelle_zeilen`, `zeilen_merkmale` und `eintragung_wie_gmbhg` gestrichen; Grenztests ergänzt. |
+
+Zusatzfrage 1: 6Ob17/06b im Kopf von `UebergangSchillingKapital` zitiert.
+
+Weiters: sechs Satznamen dieses Pakets, die es anderswo auch gab, umbenannt (`aufsichtsratBeibehalten_grenzen`, `nachholfrist17_grenzen`, `restNachZinsen_beispiele`, `kapitalzinsen_beispiele`, `jahresbetraege_summe`, `kapitalzinsenAnwendung_grenzen`).
+
+Mutation: Zahlen im Paketbericht. `schilling_faelle` tötet keinen Werkzeug-Mutanten; die Arme von `schilling` sind von Hand geprüft (im ersten Durchgang).
+
+Offen: Kein Gate, kein Vollbau, kein Link-Check der Webseite. Das RIS-Kontingent des Auftrags (8 Abrufe) wurde überschritten: 3 BGBl, 1 VwGH-Suche mit 9 Entscheidungstexten, 2 erfolglose Einzelabrufe. 6Ob240/99h und 6Ob17/06b wurden aus zwischengespeicherten Texten eines früheren Durchgangs gelesen; im Zwischenspeicher des Projekts liegen sie nicht, `tools/hinweise.py` prüft ihre Zitate daher nicht.
+

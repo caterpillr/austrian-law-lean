@@ -6,6 +6,8 @@ import AustrianLawLean.ZPO.UebergangRegel
 
 Die Vierte Einführungsverordnung zum Handelsgesetzbuch (dRGBl. I S 1999/1938, in Kraft seit 1. März 1939) ließ alte Firmen weiterführen (Art. 25) und behielt für alte OHG und KG die feste Verzinsung der Kapitalanteile mit vier Prozent bei (Art. 26 Abs 1). Das Modul rechnet, wer erfasst ist, die Zinsen in Cent, Entnahmen und den verbleibenden Gewinn oder Verlust. Die Verordnung ist seit 2007 aufgehoben, gilt aber nach den Metadaten des RIS (Gesetzesnummer 10001869) für Sachverhalte vor 2007 weiter, sofern §§ 906, 907 UGB nichts anderes bestimmen.
 
+Das ist heute weitgehend Geschichte: Eingetragene Firmen müssen nach § 907 Abs 4 UGB heute einen Rechtsformzusatz führen; die Zinsen nach Art. 26 betreffen nur vor dem 1. März 1939 eingetragene OHG und KG, sicher nur für Geschäftsjahre bis 2006.
+
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): Art. 25 (`NOR12160157`), Art. 26 (`NOR12160158`).
 
 Zitate:
@@ -37,11 +39,8 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚UGB Art25‘, ‚UGB Art26‘, ‚HGB
 
 ## Befunde
 
-* **Wer (`anwendung_grenzen`):** nur OHG und KG, die vor dem 1. März 1939 eingetragen wurden; der Gesellschaftsvertrag kann abweichen.
-* **Zinsen (`zinsen_beispiele`):** vier Prozent je Geschäftsjahr, Gutschrift auf den Kapitalanteil, Belastung für Entnahmen; in Cent wird ab- und aufgerundet angegeben.
-* **Vermehrung und Auszahlung (`vermehrung_grenzen`):** Ein positiver Zinssaldo vermehrt den Kapitalanteil und ist auf Verlangen auszuzahlen.
-* **Rest (`rest_beispiele`):** Reicht der Gewinn für die Zinsen nicht, entsteht oder wächst ein Verlust, der nach §§ 120 bis 122 HGB zu verteilen ist.
-* **Firmen (`firmaWeiterfuehren_grenzen`):** Am 1. März 1939 eingetragene Firmen durften weitergeführt werden, soweit sie bisher zulässig waren.
+* **Befund:** Bei einer vor dem 1. März 1939 eingetragenen OHG oder KG bekam jeder Gesellschafter jährlich vier Prozent Zinsen auf seinen Kapitalanteil gutgeschrieben und musste für Entnahmen vier Prozent zahlen, wenn der Vertrag nichts anderes sagt (`kapitalzinsenAnwendung_grenzen`, `kapitalzinsen_beispiele`).
+* **Befund:** Reicht der Gewinn nicht für die Zinsen, entsteht ein Verlust, den die Gesellschafter nach den allgemeinen Regeln tragen (`restNachZinsen_beispiele`).
 
 **Annahmen:**
 
@@ -57,12 +56,12 @@ Die Gewinnverteilung nach §§ 120 bis 122 HGB ist nicht Gegenstand dieses Modul
 
 ## Mutationstest
 
-65 gültige Mutanten, 63 getötet. Die zwei Überlebenden (Aufrundung mit 98 statt 99 bzw. n − 2 statt n − 1) sind gleichwertig: Zähler und Nenner sind durch 4 teilbar, der Rest 1 kommt nicht vor.
+76 Mutanten, 68 gültig, 66 getötet. Die zwei Überlebenden (Aufrundung mit 98 statt 99 bzw. n − 2 statt n − 1) sind gleichwertig: Zähler und Nenner sind durch 4 teilbar, der Rest 1 kommt nicht vor.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 25 und 26 UGB (Einführungsverordnung 1938) | `anwendung_grenzen`, `zinsen_beispiele`, `rest_beispiele`
+-- Modultabelle: Art. 25 und 26 UGB (Einführungsverordnung 1938) | `kapitalzinsenAnwendung_grenzen`, `kapitalzinsen_beispiele`, `restNachZinsen_beispiele`
 
 namespace AustrianLawLean.UGB.UebergangOHGKapitalzinsen
 
@@ -94,16 +93,19 @@ inductive Anwendung where
   | gilt
   /-- Die Gesellschaft wurde erst ab dem Inkrafttreten eingetragen: Art 26 sagt nichts. -/
   | nichtErfasst
+  /-- Das Geschäftsjahr endete vor dem Inkrafttreten am 1. März 1939. -/
+  | vorInkrafttreten
   /-- Der Gesellschaftsvertrag bestimmt anderes. -/
   | abbedungen
   /-- Ob die Regel weiter anzuwenden ist, lässt sich aus den gelesenen Texten nicht sagen. -/
   | offen
   deriving DecidableEq, Repr
 
-/-- **Art 26 Abs 1 Satz 1:** Für welche Geschäftsjahre gilt die Regel? Nur für offene Handelsgesellschaften und Kommanditgesellschaften, die vor dem Tag des Inkrafttretens eingetragen waren, soweit der Gesellschaftsvertrag nichts anderes bestimmt. Die Verordnung ist mit Ablauf des 31. Dezember 2006 aufgehoben (BGBl. I Nr. 120/2005), nach den Metadaten aber auf Sachverhalte vor dem 1. Jänner 2007 weiter anzuwenden, sofern §§ 906, 907 UGB nichts anderes bestimmen: Für Geschäftsjahre mit Ende vor 2007 `gilt` sie; für spätere `offen` (§ 907 Abs 9 UGB lässt für vor 2007 errichtete Personengesellschaften die bisherigen §§ 120 ff weiter gelten, nennt Art 26 aber nicht).
+/-- **Art 26 Abs 1 Satz 1:** Für welche Geschäftsjahre gilt die Regel? Nur für offene Handelsgesellschaften und Kommanditgesellschaften, die vor dem Tag des Inkrafttretens eingetragen waren, soweit der Gesellschaftsvertrag nichts anderes bestimmt. Ein Geschäftsjahr, das vor dem 1. März 1939 endet, erfasst die Regel nicht (`vorInkrafttreten`). Die Verordnung ist mit Ablauf des 31. Dezember 2006 aufgehoben (BGBl. I Nr. 120/2005), nach den Metadaten aber auf Sachverhalte vor dem 1. Jänner 2007 weiter anzuwenden, sofern §§ 906, 907 UGB nichts anderes bestimmen: Für Geschäftsjahre mit Ende vor 2007 `gilt` sie; für spätere `offen` (§ 907 Abs 9 UGB lässt für vor 2007 errichtete Personengesellschaften die bisherigen §§ 120 ff weiter gelten, nennt Art 26 aber nicht).
     * @key art26/abs1/satz1 -/
 def anwendung (eintragung : KalenderTag) (vertragAbweichend : Bool) (geschaeftsjahrEnde : KalenderTag) : Anwendung :=
   if Datum.lt eintragung.val inkrafttreten = false then .nichtErfasst
+  else if Datum.lt geschaeftsjahrEnde.val inkrafttreten then .vorInkrafttreten
   else if vertragAbweichend then .abbedungen
   else if Datum.lt geschaeftsjahrEnde.val ⟨2007, 1, 1⟩ then .gilt else .offen
 
@@ -169,14 +171,18 @@ theorem firmaWeiterfuehren_grenzen :
     firmaWeiterfuehren (kt 1939 3 1) .ja = .besteht ∧ firmaWeiterfuehren (kt 1939 3 2) .ja = .nichtGeregelt ∧
     firmaWeiterfuehren (kt 1920 1 1) .nein = .nichtGeregelt ∧ firmaWeiterfuehren (kt 1920 1 1) .offen = .offen := by decide
 
-/-- **Wer erfasst ist:** Eingetragen am 28. Februar 1939 ja, am 1. März 1939 nicht; abbedungen geht vor; Geschäftsjahre bis Ende 2006 gelten, ab 2007 offen. -/
-theorem anwendung_grenzen :
+/-- **Wer erfasst ist:** Eingetragen am 28. Februar 1939 ja, am 1. März 1939 nicht; ein Geschäftsjahr mit Ende am 28. Februar 1939 ist nicht erfasst, eines mit Ende am 1. März 1939 schon; abbedungen geht vor; Geschäftsjahre bis Ende 2006 gelten, ab 2007 offen. -/
+theorem kapitalzinsenAnwendung_grenzen :
     anwendung (kt 1939 2 28) false (kt 2006 12 31) = .gilt ∧ anwendung (kt 1939 3 1) false (kt 2006 12 31) = .nichtErfasst ∧
     anwendung (kt 1939 2 28) true (kt 2006 12 31) = .abbedungen ∧ anwendung (kt 1939 2 28) false (kt 2007 1 1) = .offen ∧
-    anwendung (kt 1939 2 28) true (kt 2026 12 24) = .abbedungen := by decide
+    anwendung (kt 1939 2 28) true (kt 2026 12 24) = .abbedungen ∧
+    anwendung (kt 1920 1 1) false (kt 1930 12 31) = .vorInkrafttreten ∧
+    anwendung (kt 1920 1 1) false (kt 1939 2 28) = .vorInkrafttreten ∧
+    anwendung (kt 1920 1 1) true (kt 1939 2 28) = .vorInkrafttreten ∧
+    anwendung (kt 1920 1 1) false (kt 1939 3 1) = .gilt := by decide
 
 /-- **Zinsen:** 4 Prozent von 100 000,00 Euro sind 4 000,00 Euro; von 0,99 Euro zwischen 3 und 4 Cent. Entnahme von 10 000,00 Euro, 73 von 365 Tagen vor Schluss: zeitanteilig 80,00 Euro, für das ganze Jahr 400,00 Euro. Unmöglich: kein Jahr, Entnahme länger vor Schluss als das Jahr. -/
-theorem zinsen_beispiele :
+theorem kapitalzinsen_beispiele :
     gutschrift 10000000 = (400000, 400000) ∧ gutschrift 99 = (3, 4) ∧ gutschrift 0 = (0, 0) ∧
     lastschrift .zeitanteilig 365 [⟨1000000, 73⟩] = some (8000, 8000) ∧
     lastschrift .ganzesJahr 365 [⟨1000000, 73⟩] = some (40000, 40000) ∧
@@ -193,7 +199,7 @@ theorem vermehrung_grenzen :
     vermehrung 10000000 0 = none ∧ vermehrung 10000000 (-1) = none := by decide
 
 /-- **Rest nach den Zinsen:** Gewinn 10 000,00 Euro, Zinsen 4 000,00 und 4 000,00 Euro: Gewinn 2 000,00 Euro; Gewinn 5 000,00 Euro: die Zinsen bilden den Verlust von 3 000,00 Euro; Verlust wird vermehrt; genau gedeckt: nichts; ein negativer Saldo vermehrt den Rest. -/
-theorem rest_beispiele :
+theorem restNachZinsen_beispiele :
     rest 1000000 [400000, 400000] = .gewinn 200000 ∧ rest 500000 [400000, 400000] = .verlust 300000 ∧
     rest (-100000) [400000] = .verlust 500000 ∧ rest 400000 [400000] = .null ∧
     rest 0 [-1000] = .gewinn 1000 ∧ rest 1 [] = .gewinn 1 := by decide

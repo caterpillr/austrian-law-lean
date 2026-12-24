@@ -1117,6 +1117,7 @@
         "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean",
         "AustrianLawLean/UGB/UebergangOHGKapitalzinsen.lean"
       ],
+      "notiz": "UebergangOHGKapitalzinsen: nur Altfassung (NOR12021655) als Beleg",
       "historisch": [
         "NOR12021655"
       ]
@@ -2998,9 +2999,7 @@
         "AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean",
         "AustrianLawLean/UGB/UebergangRechnungslegung1990.lean"
       ],
-      "historisch": [
-        "NOR12021966"
-      ]
+      "notiz": "UebergangRechnungslegung1990: § 246 Abs 1 HGB nur im Gesetzeszitat genannt, nicht modelliert"
     },
     {
       "kurz": "UGB",
