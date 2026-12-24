@@ -56,7 +56,7 @@ Quoren Ktn § 11 (Drittel, Hälfte), Oö. § 9 Abs 3, Bgld § 9 Abs 4; Schweigen
 | F1 | Wahl in Oberösterreich und Kärnten gleich dargestellt (Stichwahl, dann Los). |
 | F2 | Behaupteter Unterschied Köpfe/Parteien aus Befunden und Köpfen gestrichen. |
 | F3, F4 | Umlage-Baustein nur für Kärnten § 115 Abs 2 und den Grund nach Oö. § 16 Abs 2; Befund eingeschränkt. |
-| F5 | Frist nach § 16b Abs 2 Vbg. über `Grundlagen/Fristende`; zwischen rechnerischem und verschobenem Ende offen. |
+| F5 | Frist nach § 16b Abs 2 Vbg. über `Grundlagen/Fristende`; das Ende ist nach § 33 Abs 2 AVG verschoben (anwendbar nach § 1 Agrarverfahrensgesetz; berichtigt nach dem Review zum PR). |
 | F6 bis F9 | Unter „Nicht modelliert“ ergänzt. |
 | F10, F11 | Fragen auf das Quorum eingeschränkt. |
 | F12 | Fassung des § 50 Abs 2 ab 1. Jänner 2021 (§ 109 Abs 5). |

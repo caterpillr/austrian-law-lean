@@ -70,6 +70,10 @@ theorem uvpPflichtAb_vor (a b : Bool) (c d : Wertung) :
     uvpPflichtAb 20140101 20131231 a b c d = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
+/-- Am Datum der Fassung gelten die Schwellen. -/
+theorem uvpPflichtAb_am : uvpPflichtAb 20140101 20140101 true false .nein .nein = .ja := by
+  decide
+
 theorem uvp_grenze_30ha :
     uvpEntwaesserung 3000 = false ∧ uvpEntwaesserung 3001 = true := by
   decide
@@ -80,5 +84,10 @@ theorem uvp_gelaende_grenze :
 
 theorem uvp_offen : uvpPflicht false false .offen .nein = .offen := by
   rfl
+
+/-- Die Geländeschwelle allein genügt am Datum der Fassung. -/
+theorem uvpPflichtAb_lit_b :
+    uvpPflichtAb 20140101 20140101 false true .nein .nein = .ja := by
+  decide
 
 end AustrianLawLean.Flurverfassung.UVP

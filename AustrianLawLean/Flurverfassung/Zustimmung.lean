@@ -50,6 +50,10 @@ def zustimmungAb (ab stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundl
 theorem zustimmungAb_vor : zustimmungAb 20140101 20131231 1 0 2 = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
+/-- Am Datum der Fassung gilt das Quorum. -/
+theorem zustimmungAb_am : zustimmungAb 20140101 20140101 1 0 2 = .ja := by
+  decide
+
 /-- Zustimmung durch Schweigen (Wortlaut): drei Parteien, eine ausdrücklich zustimmend und zwei schweigend, genügen; eine
 zustimmend und zwei ablehnend genügen nicht. Grenze bei drei: ein Ja, ein Nein und ein Schweigen genügen; ein Ja und ein Nein
 genügen nicht. -/
@@ -74,5 +78,14 @@ theorem zustimmung_schweigen_monoton (ja nein s : Nat)
 /-- Beispiel zu `zustimmung_schweigen_monoton`: aus eins zu eins zu eins wird eins zu eins zu zwei, ebenfalls erfüllt. -/
 example : zweiDrittelZustimmung 1 1 2 = true :=
   zustimmung_schweigen_monoton 1 1 1 (by decide)
+
+/-- Ränder: eine Partei genügt allein; ein Nein und ein Schweigen genügen nicht, ein Nein und zwei Schweigende schon. -/
+theorem zustimmung_raender :
+    zweiDrittelZustimmung 1 0 0 = true ∧
+    zweiDrittelZustimmung 3 0 0 = true ∧
+    zweiDrittelZustimmung 0 1 1 = false ∧
+    zweiDrittelZustimmung 0 1 2 = true ∧
+    zustimmungAb 20140101 20140101 3 0 0 = .ja := by
+  decide
 
 end AustrianLawLean.Flurverfassung.Zustimmung

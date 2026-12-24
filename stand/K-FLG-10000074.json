@@ -62,6 +62,20 @@
         "AustrianLawLean/KtnFLG/Verfahren.lean",
         "AustrianLawLean/Flurverfassung/Umlage.lean"
       ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LKT40010336",
+      "hash": "sha256:26c40970b9a44d6524155ef9e54693eb2a4edd6726512d29cfbec47dad2b287b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Verfahren.lean"
+      ]
     }
   ]
 }

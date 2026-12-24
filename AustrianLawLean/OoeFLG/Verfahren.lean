@@ -8,7 +8,7 @@ import AustrianLawLean.Flurverfassung.Fassung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Oö. Flurverfassungs-Landesgesetz 1979 (Gesetzesnummer 10000163), Gesamtfassung abgerufen am 24. Dezember 2026,
-Stammfassung LGBl. Nr. 73/1979. Dokumentnummern: § 9 `LOO12001976`, § 22 `LOO40014277`.
+Stammfassung LGBl. Nr. 73/1979. Dokumentnummern: § 9 `LOO12001976`, § 22 `LOO40014277`; § 82 (Satzungen) `LOO12002050`.
 
 Wortlaut (Auszug):
 
@@ -19,7 +19,8 @@ Wortlaut (Auszug):
 * § 22 Abs 1 Z 6: „mindestens zwei Drittel der Parteien, die Grundabfindungen übernehmen sollen, der vorläufigen Übernahme
   zugestimmt haben; wer keine Erklärung abgibt, gilt als zustimmend.“
 
-Modelliert werden drei Stellen: die Beschlussfähigkeit des Ausschusses (§ 9 Abs 3), die Mehrheit im Ausschuss mit der
+Modelliert werden drei Stellen: die Beschlussfähigkeit des Ausschusses der Zusammenlegungsgemeinschaft (§ 9 Abs 3; für eine
+Agrargemeinschaft zählt ihre Satzung, § 82 Abs 3 lit e), die Mehrheit im Ausschuss mit der
 Stichstimme (§ 9 Abs 5) und das Zustimmungsquorum zur vorläufigen Übernahme (§ 22 Abs 1 Z 6; Rechnung im gemeinsamen Baustein). Die Umlage nach dem Wert der
 Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Flurverfassung/Umlage.lean`.
 
@@ -53,7 +54,7 @@ nur die drei oberösterreichischen Treffer des Landesverwaltungsgerichts gelesen
 Verwaltungsgerichtshof (Norm ‚FlVfLG OÖ 1979‘) gibt es zu § 9 zwei Rechtssätze aus 1994 zu den Aufgaben und der Stellung des
 Ausschusses, nicht zu Abs 3 oder Abs 5, und zu § 22 dreizehn Rechtssätze aus 1982 bis 1999; davon sind die zehn neuesten
 gelesen, keiner betrifft die Zustimmung nach Abs 1 Z 6, drei ältere (1982 und 1984) sind nicht gelesen. Die im Modell bekannten Rechtssätze
-zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen andere Stellen. Das Modell folgt dem Wortlaut.
+zum Oö. FLG (etwa § 102 Abs 2 zur Zuständigkeit der Agrarbehörde, RS0058985) betreffen andere Stellen. Das Modell folgt dem Wortlaut.
 
 ## Befunde
 
@@ -61,7 +62,8 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
   neun Mitgliedern genügen fünf, vier nicht. Die Kärntner Regel „mindestens die Hälfte“ (K-FLG § 11 Abs 4) verlangt bei zehn
   Mitgliedern dagegen fünf. Bei zehn unterscheiden sich die beiden Regeln;
   bei ungerader Zahl (neun) verlangen beide fünf.
-* **Obmann und Einladung zwingend (`ausschuss_obmann_pflicht`):** Fehlt der Obmann oder eine nachweisbare Einladung, ist der
+* **Obmann oder Stellvertreter und Einladung zwingend (`ausschuss_obmann_pflicht`):** Fehlen Obmann und Stellvertreter oder
+  die nachweisbare Einladung, ist der
   Ausschuss nicht beschlussfähig, zum Beispiel auch bei neun von zehn Anwesenden.
 * **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt_ooe`):** Bei drei Parteien genügen eine ausdrückliche Zustimmung
   und zwei Schweigende für die vorläufige Übernahme; eine ausdrückliche Zustimmung und zwei Ablehnungen genügen nicht.
@@ -93,11 +95,11 @@ namespace AustrianLawLean.OoeFLG.Verfahren
 
 open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
 
-/-- § 9 Abs 3 Satz 1 Oö. FLG 1979: Beschlussfähigkeit des Ausschusses, wenn alle Mitglieder nachweisbar eingeladen sind,
-der Obmann (Obmann-Stellvertreter) anwesend ist und mehr als die Hälfte der Mitglieder anwesend ist
-(`2 · anwesend > mitglieder`). `eingeladen` und `obmannAnwesend` sind Tatsachen. -/
-def ausschussBeschlussfaehig (eingeladen obmannAnwesend : Bool) (mitglieder anwesend : Nat) : Bool :=
-  eingeladen && obmannAnwesend && decide (anwesend ≤ mitglieder ∧ mitglieder < 2 * anwesend)
+/-- § 9 Abs 3 Satz 1 Oö. FLG 1979: Beschlussfähigkeit des Ausschusses der Zusammenlegungsgemeinschaft, wenn alle Mitglieder nachweisbar eingeladen sind,
+der Obmann oder Obmann-Stellvertreter anwesend ist und mehr als die Hälfte der Mitglieder anwesend ist
+(`2 · anwesend > mitglieder`). `eingeladen` und `obmannOderStellvertreterAnwesend` sind Tatsachen. -/
+def ausschussBeschlussfaehig (eingeladen obmannOderStellvertreterAnwesend : Bool) (mitglieder anwesend : Nat) : Bool :=
+  eingeladen && obmannOderStellvertreterAnwesend && decide (anwesend ≤ mitglieder ∧ mitglieder < 2 * anwesend)
 
 /-- § 9 Abs 5 Satz 1 und 2 Oö. FLG 1979 (Lesart, siehe Dateikopf): einfache Stimmenmehrheit; bei Gleichstand entscheidet
 die Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. `none`: Gleichstand
@@ -114,6 +116,10 @@ def zustimmungAm (stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlage
 theorem zustimmung_oe_vor_2014 : zustimmungAm 20131231 1 0 2 = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
+/-- Am 1. Jänner 2014 gilt das Quorum: eine Zustimmung und zwei Schweigende genügen. -/
+theorem zustimmung_ooe_ab_2014 : zustimmungAm 20140101 1 0 2 = .ja := by
+  decide
+
 /-- Grenze bei mehr als der Hälfte (§ 9 Abs 3): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun Mitgliedern
 vier nein, fünf ja (Obmann und Einladung vorhanden). -/
 theorem ausschuss_haelfte_grenze_ooe :
@@ -121,8 +127,8 @@ theorem ausschuss_haelfte_grenze_ooe :
     ausschussBeschlussfaehig true true 9 4 = false ∧ ausschussBeschlussfaehig true true 9 5 = true := by
   decide
 
-/-- Obmann und Einladung sind zwingend (§ 9 Abs 3): auch mit genügend Anwesenden nicht beschlussfähig ohne Obmann oder ohne
-nachweisbare Einladung. -/
+/-- Obmann oder Stellvertreter und Einladung sind zwingend (§ 9 Abs 3): auch mit genügend Anwesenden nicht beschlussfähig, wenn
+beide fehlen oder die nachweisbare Einladung fehlt. -/
 theorem ausschuss_obmann_pflicht :
     ausschussBeschlussfaehig true false 10 9 = false ∧ ausschussBeschlussfaehig false true 10 9 = false ∧
     ausschussBeschlussfaehig true true 10 9 = true := by
@@ -143,6 +149,21 @@ theorem enthaltung_unterschied_ooe :
 zustimmend und zwei schweigend: erfüllt; eine zustimmend und zwei ablehnend: nicht erfüllt. -/
 theorem zustimmung_schweigen_zaehlt_ooe :
     zweiDrittelZustimmung 1 0 2 = true ∧ zweiDrittelZustimmung 1 2 0 = false := by
+  decide
+
+/-- Ränder: alle anwesend genügt; ohne Stimme keine Antwort, bei eins zu eins entscheidet der Obmann, bei unbekannter Stimme offen. -/
+theorem ooe_ausschuss_raender :
+    ausschussBeschlussfaehig true true 10 10 = true ∧
+    ausschussBeschlossen 0 0 (some true) = none ∧
+    ausschussBeschlossen 3 3 none = none ∧
+    ausschussBeschlossen 1 1 (some true) = some true ∧
+    ausschussBeschlossen 3 4 (some true) = some false := by
+  decide
+
+/-- Am Stichtag ab 2014 auch die Gegenfälle: drei Zustimmungen ja, eine gegen zwei Ablehnungen nein. -/
+theorem ooe_zustimmung_stichtag_faelle :
+    zustimmungAm 20140101 3 0 0 = .ja ∧
+    zustimmungAm 20140101 1 2 0 = .nein := by
   decide
 
 end AustrianLawLean.OoeFLG.Verfahren

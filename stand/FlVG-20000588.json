@@ -30,8 +30,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/Flurverfassung/UVP.lean"
-      ]
+        "AustrianLawLean/Flurverfassung/UVP.lean",
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LVB40042417"
+      ],
+      "notiz": "Vorfassung LVB40042417 (am 15. Juli 2025 geltend) mit dem Antragsrecht des Naturschutzanwalts in Abs 4, zitiert in VbgFLG/Verfahren.lean; im RIS mit --datum 2025-07-15 abrufbar."
     },
     {
       "kurz": "FlVG",

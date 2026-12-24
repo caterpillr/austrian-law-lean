@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Kärntner Flurverfassungs-Landesgesetz 1979 - K-FLG (Gesetzesnummer 10000074), Gesamtfassung abgerufen am
 24. Dezember 2026, zuletzt geändert durch LGBl. Nr. 106/2020, CC BY 4.0. Dokumentnummern: § 11 `LKT12000559`, § 20a `LKT40009031`,
-§ 20b `LKT40009032`, § 115 `LKT12000664`.
+§ 20b `LKT40009032`, § 115 `LKT12000664`, § 93 (Satzungen) `LKT40010336`.
 
 Wortlaut (Auszug):
 
@@ -24,8 +24,10 @@ Wortlaut (Auszug):
   Flurbereinigungs- und Agrargemeinschaften auf die Parteien nach dem Verhältnis der Werte ihrer Grundabfindungen
   umzulegen.“
 
-Modelliert werden fünf Stellen: die Anwesenheitsquoren der Wahl (§ 11 Abs 1) und des Vorstandsbeschlusses (§ 11 Abs 4),
-die Entscheidung bei Stimmengleichheit (§ 11 Abs 4), die Schwellen der UVP-Pflicht (§ 20a Abs 2) sowie die Mindestlänge der Auflagefrist (§ 20b Abs 4).
+Modelliert werden fünf Stellen: die Anwesenheitsquoren der Wahl (§ 11 Abs 1) und des Vorstandsbeschlusses (§ 11 Abs 4) der Zusammenlegungsgemeinschaft (für
+eine Agrargemeinschaft zählt ihre Satzung, § 93 Abs 2),
+die Entscheidung bei Stimmengleichheit (§ 11 Abs 4), die Schwellen der UVP-Pflicht (§ 20a Abs 2) sowie die Mindestlänge der Auflagefrist für die Umweltverträglichkeitserklärung
+und den Planentwurf (§ 20b Abs 4).
 
 ## Geltungsbeginn
 
@@ -78,7 +80,8 @@ einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 * **Grenze 30 ha (`uvp_grenze_30ha_ktn`):** 3 000 Ar lösen die Pflicht nach lit a nicht aus, 3 001 Ar schon.
 * **Offene Wertung bleibt offen (ausgewiesen, `uvp_offen_ktn`):** Sind lit a, lit b und lit d nicht erfüllt und ist die Lage nach
   lit c offen, ist die UVP-Pflicht offen und nicht „nein“.
-* **Auflagefrist (`auflage_grenze`):** 42 Tage genügen, 41 Tage nicht (sechs Wochen).
+* **Auflagefrist (`auflage_grenze`):** Für die Umweltverträglichkeitserklärung und den Planentwurf genügen 42 Tage, 41 nicht
+  (sechs Wochen). Den fertigen Plan regelt § 20b Abs 7 (mindestens zwei Wochen), er ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -90,7 +93,7 @@ einschlägigen Rechtssätze gefunden. Das Modell folgt dem Wortlaut.
 * § 20a Abs 2 lit c und lit d (Schutzgebiete und naturnahe Strukturelemente): nur als Wertungsparameter, keine Auswertung der
   Schutzgebiete.
 * § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung binnen sechs Wochen ab Zustellung, Entscheidung binnen drei Monaten): nicht modelliert.
-* § 20b Abs 3 und Abs 4 Satz 3 (Stellungnahmefristen): nicht modelliert.
+* § 20b Abs 3 und Abs 4 Satz 3 (Stellungnahmefristen) und § 20b Abs 7 (Auflage des fertigen Plans, zwei Wochen): nicht modelliert.
 * § 22 Abs 1 (Kosten je nach Wert der Grundabfindungen und anderen Vorteilen, neben § 115 Abs 2) und § 115 Abs 2 soweit „nicht anderes vereinbart“ ist: nicht modelliert; die Vereinbarung hat hier keine Eingabe.
 * § 31 Abs 1 Z 5 (vorläufige Übernahme: zwei Drittel der übernehmenden Parteien, Schweigen gilt als Zustimmung): nicht modelliert;
   der Baustein `Flurverfassung/Zustimmung.lean` ist für Kärnten nicht verdrahtet.
@@ -112,12 +115,12 @@ namespace AustrianLawLean.KtnFLG.Verfahren
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Flurverfassung.UVP (uvpEntwaesserung uvpGelaende uvpPflicht uvpPflichtAb uvpPflichtAb_vor)
 
-/-- § 11 Abs 1 Satz 2 K-FLG: Bei der Wahl des Vorstandes ist die Anwesenheit von mindestens einem Drittel der
+/-- § 11 Abs 1 Satz 2 K-FLG: Bei der Wahl des Vorstandes der Zusammenlegungsgemeinschaft ist die Anwesenheit von mindestens einem Drittel der
 Grundeigentümer erforderlich. Mit `eigentuemer` als Anzahl und `anwesend` als Anzahl der Anwesenden: `3 · anwesend ≥ eigentuemer`. -/
 def wahlBeschlussfaehig (eigentuemer anwesend : Nat) : Bool :=
   decide (0 < eigentuemer ∧ anwesend ≤ eigentuemer ∧ eigentuemer ≤ 3 * anwesend)
 
-/-- § 11 Abs 4 Satz 1 K-FLG: Der Vorstand beschließt bei Anwesenheit von mindestens der Hälfte der Mitglieder.
+/-- § 11 Abs 4 Satz 1 K-FLG: Der Vorstand der Zusammenlegungsgemeinschaft beschließt bei Anwesenheit von mindestens der Hälfte der Mitglieder.
 `2 · anwesend ≥ mitglieder`. -/
 def vorstandBeschlussfaehig (mitglieder anwesend : Nat) : Bool :=
   decide (0 < mitglieder ∧ anwesend ≤ mitglieder ∧ mitglieder ≤ 2 * anwesend)
@@ -133,7 +136,8 @@ def vorstandBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :
 def uvpPflichtKtnAm (stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
   uvpPflichtAb 20140101 stichtag a b c d
 
-/-- § 20b Abs 4 Satz 2 K-FLG: Auflagefrist mindestens sechs Wochen, das sind 42 Tage. -/
+/-- § 20b Abs 4 Satz 2 K-FLG: Umweltverträglichkeitserklärung und Planentwurf liegen mindestens sechs Wochen auf, das sind
+42 Tage. Für den fertigen Plan (§ 20b Abs 7) gilt das nicht. -/
 def auflageFristGenuegt (tage : Nat) : Bool :=
   decide (42 ≤ tage)
 
@@ -186,7 +190,11 @@ theorem uvp_ja_bei_lit_a : uvpPflicht true false .offen .offen = .ja := by
 theorem ktn_uvp_vor_2014 : uvpPflichtKtnAm 20131231 true false .nein .nein = .offen := by
   exact uvpPflichtAb_vor _ _ _ _
 
-/-- Auflagefrist für einen Stichtag (§ 20b Abs 4, Fassung ab 1. Jänner 2014): davor `offen`. -/
+/-- Am 1. Jänner 2014 gelten die Schwellen: eine erfüllte Schwelle ergibt `ja`. -/
+theorem ktn_uvp_ab_2014 : uvpPflichtKtnAm 20140101 true false .nein .nein = .ja := by
+  decide
+
+/-- Auflagefrist der Umweltverträglichkeitserklärung und des Planentwurfs für einen Stichtag (§ 20b Abs 4, Fassung ab 1. Jänner 2014): davor `offen`. -/
 def auflageFristKtnAm (stichtag tage : Nat) : Wertung :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
     (Wertung.ofBool (auflageFristGenuegt tage))
@@ -195,9 +203,34 @@ def auflageFristKtnAm (stichtag tage : Nat) : Wertung :=
 theorem auflage_ktn_vor_2014 : auflageFristKtnAm 20131231 42 = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
+/-- Am 1. Jänner 2014 gilt die Frist: 42 Tage genügen. -/
+theorem auflage_ktn_ab_2014 : auflageFristKtnAm 20140101 42 = .ja := by
+  decide
+
 /-- Grenze der Auflagefrist (§ 20b Abs 4 Satz 2): 41 Tage genügen nicht, 42 Tage genügen. -/
 theorem auflage_grenze :
     auflageFristGenuegt 41 = false ∧ auflageFristGenuegt 42 = true := by
+  decide
+
+/-- Ränder der Quoren: alle anwesend und genau ein Drittel genügen, ohne Personen nichts. -/
+theorem ktn_quoren_raender :
+    wahlBeschlussfaehig 1 1 = true ∧
+    wahlBeschlussfaehig 9 3 = true ∧
+    wahlBeschlussfaehig 0 0 = false ∧
+    vorstandBeschlussfaehig 1 1 = true ∧
+    vorstandBeschlussfaehig 0 0 = false := by
+  decide
+
+/-- Ränder der Abstimmung: ohne Stimme und ohne bekannte Stimme des Obmannes keine Antwort; bei eins zu eins entscheidet der Obmann. -/
+theorem ktn_abstimmung_raender :
+    vorstandBeschlossen 0 0 (some true) = none ∧
+    vorstandBeschlossen 3 3 none = none ∧
+    vorstandBeschlossen 1 1 (some true) = some true := by
+  decide
+
+/-- Die Geländeschwelle allein genügt am Stichtag. -/
+theorem ktn_uvp_lit_b :
+    uvpPflichtKtnAm 20140101 false true .nein .nein = .ja := by
   decide
 
 end AustrianLawLean.KtnFLG.Verfahren

@@ -16,58 +16,50 @@ namespace AustrianLawLean.Fragen.Flurverfassung
 /-! ## Flurverfassung: Zusammenlegung, Ausschuss und Übernahme -/
 
 open AustrianLawLean.KtnFLG.Verfahren in
-/-- **Frage:** In einer Kärntner Zusammenlegungsgemeinschaft mit zehn Grundeigentümern sind bei der Wahl des Vorstandes drei
-Eigentümer anwesend. Ist die Wahl beschlussfähig?
-    **Antwort:** Nein, drei von zehn sind weniger als ein Drittel; das Gesetz verlangt mindestens vier. -/
+/-- **Frage:** Ihre Zusammenlegungsgemeinschaft (Gemeinschaft der Grundeigentümer) in Kärnten hat zehn Eigentümer. Zur Vorstandswahl kommen drei. Darf gewählt werden?
+    **Antwort:** Nein, es braucht mindestens ein Drittel, also vier (§ 11 Abs 1). -/
 theorem frage_ktn_wahl_drittel : wahlBeschlussfaehig 10 3 = false := by
   decide
 
 open AustrianLawLean.KtnFLG.Verfahren in
-/-- **Frage:** Der Kärntner Vorstand hat zehn Mitglieder, fünf sind bei der Sitzung anwesend. Kann er einen Beschluss fassen?
-    **Antwort:** Ja, die Hälfte der Mitglieder genügt („mindestens der Hälfte“, § 11 Abs 4); vier wären zu wenig. -/
+/-- **Frage:** Sie sind im Vorstand Ihrer Zusammenlegungsgemeinschaft (Gemeinschaft der Grundeigentümer) in Kärnten. Von zehn Mitgliedern sind fünf da. Kann der Vorstand beschließen?
+    **Antwort:** Ja, die Hälfte genügt (§ 11 Abs 4). In einer Agrargemeinschaft (gemeinsamer Grundbesitz) zählt dagegen deren Satzung (§ 93 Abs 2). -/
 theorem frage_ktn_vorstand_haelfte : vorstandBeschlussfaehig 10 5 = true := by
   decide
 
 open AustrianLawLean.OoeFLG.Verfahren in
-/-- **Frage:** Der Oberösterreichische Ausschuss hat zehn Mitglieder. Alle sind nachweisbar eingeladen, fünf sind anwesend, darunter der Obmann. Ist der Ausschuss
-beschlussfähig?
-    **Antwort:** Nein, die Zahl muss mehr als die Hälfte sein, also mindestens sechs (§ 9 Abs 3). Anders als in Kärnten genügt
-    hier die Hälfte nicht. -/
+/-- **Frage:** Sie sitzen im Ausschuss Ihrer Zusammenlegungsgemeinschaft (Gemeinschaft der Grundeigentümer) in Oberösterreich. Alle zehn Mitglieder sind nachweisbar eingeladen, fünf sind da, auch der Obmann. Kann der Ausschuss beschließen?
+    **Antwort:** Nein, es braucht mehr als die Hälfte, also sechs (§ 9 Abs 3). In einer Agrargemeinschaft (gemeinsamer Grundbesitz) zählt dagegen deren Satzung (§ 82 Abs 3). -/
 theorem frage_ooe_ausschuss_haelfte : ausschussBeschlussfaehig true true 10 5 = false := by
   decide
 
 open AustrianLawLean.Flurverfassung.Zustimmung in
-/-- **Frage:** Bei der vorläufigen Übernahme von Grundabfindungen in Oberösterreich (heutige Fassung) stimmt eine von drei übernehmenden Parteien zu, zwei geben
-keine Erklärung ab. Ist das Zustimmungsquorum von zwei Dritteln erfüllt?
-    **Antwort:** Ja, wer keine Erklärung abgibt, gilt als zustimmend (§ 22 Abs 1 Z 6); es sind dann alle drei zustimmend. -/
+/-- **Frage:** In Oberösterreich sollen Sie und zwei andere Parteien neue Grundstücke vorläufig übernehmen. Sie sagen Ja, die beiden anderen melden sich nicht. Reicht das an Zustimmung?
+    **Antwort:** Ja, wer sich nicht äußert, gilt als zustimmend (§ 22 Abs 1 Z 6). -/
 theorem frage_ooe_uebernahme_schweigen : zweiDrittelZustimmung 1 0 2 = true := by
   decide
 
 open AustrianLawLean.BgldFLG.Verfahren in
-/-- **Frage:** Im Burgenland soll ein Teilungsverfahren nach § 60 lit a oder c für eine Agrargemeinschaft mit sechs Anteilseinheiten eingeleitet werden.
-Reichen Anträge von vier Einheiten?
-    **Antwort:** Ja, für das Quorum: zwei Drittel der Anteile (§ 62 Abs 1); drei Einheiten wären zu wenig. Die übrigen Voraussetzungen des § 61 sind nicht geprüft. -/
+/-- **Frage:** Ihre Agrargemeinschaft (gemeinsamer Grundbesitz) im Burgenland hat sechs gleiche Anteile. Der Grund soll aufgeteilt und die Gemeinschaft aufgelöst werden. Reichen Anträge für vier Anteile, damit die Agrarbehörde (zuständige Landesbehörde) das Verfahren einleitet?
+    **Antwort:** Ja, zwei Drittel der Anteile genügen (§ 62 Abs 1). Ob die Teilung wirtschaftlich zulässig ist, wird eigens geprüft (§ 61). -/
 theorem frage_bgld_teilung_zwei_drittel : teilungsantragZweiDrittel 4 6 = true := by
   decide
 
 open AustrianLawLean.VbgFLG.Verfahren in
-/-- **Frage:** In Vorarlberg hat eine von drei Parteien Abfindungsgrundstücke mit 70 Ar, die beiden anderen zusammen 30 Ar. Stimmt nur der Eigentümer mit 70 Ar zu und lehnen die anderen ab: genügt das für das Zustimmungserfordernis der vorläufigen Übernahme?
-    **Antwort:** Ja, nach Fläche genügen 70 von 100 Ar (§ 22 Abs 1 lit d). Die übrigen Voraussetzungen der vorläufigen Übernahme (§ 22 Abs 1 lit a bis c) sind damit nicht geprüft. -/
+/-- **Frage:** Sie haben in Vorarlberg 70 von 100 Ar (1 Ar = 100 m²), zwei andere Parteien den Rest. Sie stimmen der vorläufigen Übernahme der neuen Grundstücke zu, die anderen nicht. Reicht das an Zustimmung?
+    **Antwort:** Ja, gezählt wird nach der Fläche, und Sie haben mehr als zwei Drittel (§ 22 Abs 1 lit d). Für die Übernahme gelten noch weitere Voraussetzungen. -/
 theorem frage_vbg_flaeche_allein : zweiDrittelFlaeche 70 100 = true := by
   decide
 
 open AustrianLawLean.BgldFLG.Verfahren in
-/-- **Frage:** Genügen im Burgenland fünf Mitglieder im Verwaltungsausschuss, wenn die Agrargemeinschaft 51 Mitglieder hat
-(Stichtag 1. Jänner 2027)?
-    **Antwort:** Nein, bei 51 bis 100 Mitgliedern besteht der Ausschuss aus sieben (§ 50 Abs 2). -/
+/-- **Frage:** Ihre Agrargemeinschaft (gemeinsamer Grundbesitz) im Burgenland hat 51 Mitglieder. Reichen am 1. Jänner 2027 fünf Personen im Verwaltungsausschuss (Leitungsgremium)?
+    **Antwort:** Nein, bei 51 bis 100 Mitgliedern sind es sieben (§ 50 Abs 2). -/
 theorem frage_bgld_ausschuss_51 : verwaltungsausschussAm 20270101 51 = some 7 := by
   decide
 
 open AustrianLawLean.VbgFLG.Verfahren in
-/-- **Frage:** Sechs Teilgenossen einer Vorarlberger Agrargemeinschaft sind bekannt, einer erklärt sich für die Auflösung im Weg der
-Einzelteilung eines Grundstücks, das kein Wald ist. Genügt das?
-    **Antwort:** Nein, es braucht mindestens ein Drittel, hier zwei (§ 40 Abs 3). Die beantragte Ausscheidung einzelner Mitglieder
-    ist ein anderer Fall und nicht modelliert. -/
+/-- **Frage:** Ihre Agrargemeinschaft (gemeinsamer Grundbesitz) in Vorarlberg hat sechs bekannte Mitglieder, ihr Grund ist kein Wald. Nur Sie wollen die Gemeinschaft auflösen und den Grund aufteilen. Leitet die Agrarbehörde (zuständige Landesbehörde) das Verfahren ein?
+    **Antwort:** Nein, mindestens ein Drittel, also zwei Mitglieder, muss dafür sein (§ 40 Abs 3). Wollen Sie nur selbst ausscheiden, gilt das nicht. -/
 theorem frage_vbg_einzelteilung_einer : einzelteilungZustimmung 1 6 false = false := by
   decide
 

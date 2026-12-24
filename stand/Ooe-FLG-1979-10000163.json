@@ -47,6 +47,20 @@
         "AustrianLawLean/OoeFLG/Verfahren.lean",
         "AustrianLawLean/Flurverfassung/Zustimmung.lean"
       ]
+    },
+    {
+      "kurz": "Oö. FLG 1979",
+      "gesetzesnummer": "10000163",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LOO12002050",
+      "hash": "sha256:195368ae50afb364267b39ec66944b69c8b0d519661c8e270dac1a7ff9ca1811",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeFLG/Verfahren.lean"
+      ]
     }
   ]
 }

@@ -116,15 +116,16 @@ def ausschussBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool 
   if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- § 50 Abs 2 Bgld. FLG: Zahl der Mitglieder des Verwaltungsausschusses einer Agrargemeinschaft nach der Zahl der
-Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. Bei weniger als 15 Mitgliedern kann nach § 50 Abs 4 von der Wahl abgesehen werden; das ist nicht modelliert. -/
-def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
-  if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
+Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. `none` bei null Mitgliedern (eine Agrargemeinschaft ohne Mitglieder gibt es nicht). Bei weniger als 15 Mitgliedern kann nach § 50 Abs 4 von der Wahl abgesehen werden; das ist nicht modelliert. -/
+def verwaltungsausschussGroesse (mitglieder : Nat) : Option Nat :=
+  if mitglieder = 0 then none
+  else some (if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11)
 
 /-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): diese Fassung gilt ab dem 1. Jänner 2021 (§ 109 Abs 5 Bgld. FLG, Fassung LGBl. Nr. 83/2020);
 davor `none` (die früheren Fassungen sind nicht im Ganzen modelliert, also unbekannt). -/
 def verwaltungsausschussAm (stichtag mitglieder : Nat) : Option Nat :=
   if AustrianLawLean.Flurverfassung.Fassung.fassungGilt 20210101 stichtag then
-    some (verwaltungsausschussGroesse mitglieder)
+    verwaltungsausschussGroesse mitglieder
   else none
 
 /-- Zustimmungsquorum nach § 26 Abs 1 lit e für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“); davor `offen`. -/
@@ -153,22 +154,30 @@ theorem ausschuss_einladung_pflicht : ausschussBeschlussfaehig false 10 10 = fal
 
 /-- Verwaltungsausschuss (§ 50 Abs 2): die Stufen 5, 7, 9, 11 mit den Sprüngen zwischen 50 und 51, 100 und 101, 150 und 151. -/
 theorem verwaltungsausschuss_grenzen :
-    verwaltungsausschussGroesse 50 = 5 ∧ verwaltungsausschussGroesse 51 = 7 ∧
-    verwaltungsausschussGroesse 100 = 7 ∧ verwaltungsausschussGroesse 101 = 9 ∧
-    verwaltungsausschussGroesse 150 = 9 ∧ verwaltungsausschussGroesse 151 = 11 := by
+    verwaltungsausschussGroesse 0 = none ∧ verwaltungsausschussGroesse 1 = some 5 ∧
+    verwaltungsausschussGroesse 50 = some 5 ∧ verwaltungsausschussGroesse 51 = some 7 ∧
+    verwaltungsausschussGroesse 100 = some 7 ∧ verwaltungsausschussGroesse 101 = some 9 ∧
+    verwaltungsausschussGroesse 150 = some 9 ∧ verwaltungsausschussGroesse 151 = some 11 := by
   decide
 
 /-- Die Größe des Verwaltungsausschusses wird mit mehr Mitgliedern der Agrargemeinschaft nie kleiner: für alle Zahlen
-`m ≤ m'` gilt `groesse m ≤ groesse m'`. -/
-theorem verwaltungsausschuss_monoton (m m' : Nat) (h : m ≤ m') :
-    verwaltungsausschussGroesse m ≤ verwaltungsausschussGroesse m' := by
-  unfold verwaltungsausschussGroesse
+`m ≤ m'`, zu denen es eine Größe gibt, ist die erste höchstens so groß wie die zweite. -/
+theorem verwaltungsausschuss_monoton (m m' a b : Nat) (h : m ≤ m') (ha : verwaltungsausschussGroesse m = some a)
+    (hb : verwaltungsausschussGroesse m' = some b) : a ≤ b := by
+  unfold verwaltungsausschussGroesse at ha hb
+  split at ha
+  · cases ha
+  split at hb
+  · cases hb
+  injection ha with ha
+  injection hb with hb
+  subst ha hb
   repeat' split
   all_goals omega
 
-/-- Beispiel zu `verwaltungsausschuss_monoton`: 50 Mitglieder ergeben 5, 151 ergeben 11, und die Größe steigt zwischen beiden. -/
-example : verwaltungsausschussGroesse 50 ≤ verwaltungsausschussGroesse 151 :=
-  verwaltungsausschuss_monoton 50 151 (by decide)
+/-- Beispiel zu `verwaltungsausschuss_monoton`: 50 Mitglieder ergeben 5, 151 ergeben 11. -/
+example : (5 : Nat) ≤ 11 :=
+  verwaltungsausschuss_monoton 50 151 5 11 (by decide) (by decide) (by decide)
 
 /-- Teilungsantrag (§ 62 Abs 1): sechs Einheiten gesamt, vier genügen (zwei Drittel), drei genügen nicht. -/
 theorem teilung_grenze :
@@ -198,9 +207,37 @@ theorem verwaltungsausschuss_ab_2021 : verwaltungsausschussAm 20210101 51 = some
 theorem zustimmung_bgld_vor_2014 : zustimmungAm 20131231 1 0 2 = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
+/-- Am 1. Jänner 2014 gilt das Quorum: eine Zustimmung und zwei Schweigende genügen. -/
+theorem zustimmung_bgld_ab_2014 : zustimmungAm 20140101 1 0 2 = .ja := by
+  decide
+
 /-- Zustimmung nach Köpfen (§ 26 Abs 1 lit e, Baustein): vier von sechs Köpfen genügen, drei von sechs nicht. -/
 theorem zustimmung_koepfe :
     zweiDrittelZustimmung 4 2 0 = true ∧ zweiDrittelZustimmung 3 3 0 = false := by
+  decide
+
+/-- Ränder des Ausschusses: alle anwesend genügt; ohne Stimme keine Antwort, bei eins zu eins entscheidet der Obmann. -/
+theorem bgld_ausschuss_raender :
+    ausschussBeschlussfaehig true 10 10 = true ∧
+    ausschussBeschlossen 0 0 (some true) = none ∧
+    ausschussBeschlossen 3 3 none = none ∧
+    ausschussBeschlossen 1 1 (some true) = some true ∧
+    ausschussBeschlossen 3 4 (some true) = some false := by
+  decide
+
+/-- Ränder der Antragsquoren: alle Anteile genügen, ohne Anteile nichts; ein Fünftel reicht nicht für ein Viertel. -/
+theorem bgld_antrag_raender :
+    teilungsantragZweiDrittel 1 1 = true ∧
+    teilungsantragZweiDrittel 0 0 = false ∧
+    regelungsantragViertel 1 1 = true ∧
+    regelungsantragViertel 0 0 = false ∧
+    regelungsantragViertel 1 5 = false := by
+  decide
+
+/-- Am Stichtag ab 2014 auch die Gegenfälle: drei Zustimmungen ja, eine gegen zwei Ablehnungen nein. -/
+theorem bgld_zustimmung_stichtag_faelle :
+    zustimmungAm 20140101 3 0 0 = .ja ∧
+    zustimmungAm 20140101 1 2 0 = .nein := by
   decide
 
 end AustrianLawLean.BgldFLG.Verfahren
