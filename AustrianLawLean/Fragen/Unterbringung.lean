@@ -1,5 +1,8 @@
-import AustrianLawLean.UbG.Voraussetzungen
+import AustrianLawLean.UbG.Behandlung
 import AustrianLawLean.UbG.Kontrolle
+import AustrianLawLean.UbG.Polizei
+import AustrianLawLean.UbG.Rechte
+import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 
 /-!
@@ -43,6 +46,46 @@ open AustrianLawLean.AVG.Fristen (tagNr) in
 theorem frage_anhoerung_montag :
     anhoerungSpaetestens (kenntnisTag (tagNr 2027 1 11) true) = tagNr 2027 1 18 ∧
     anhoerungSpaetestens (kenntnisTag (tagNr 2027 1 11) false) = tagNr 2027 1 15 := by
+  decide
+
+/-! ## Unterbringung: Polizei, Handy, Medikamente (§§ 9, 34, 36 UbG) -/
+
+open UbG.Polizei UbG.Geltung in
+/-- **Frage:** Die Polizei hat meinen Bruder ohne Arzt in die Psychiatrie gebracht. Durfte sie das? **Antwort:** Nur ausnahmsweise. Grundsätzlich
+    muss die Polizei ihn zuerst zu einem Arzt bringen oder einen Arzt holen; nur wenn dieser die Voraussetzungen bescheinigt, darf er in die
+    Psychiatrie (§ 9 Abs 1 und 2 UbG). Ohne Untersuchung geht es nur in einem der Fälle des § 9 Abs 3: etwa wenn ein Arzt nicht zumutbar zu
+    bekommen ist, ein behandelnder Facharzt oder Notarzt die Gefahr sieht oder Gefahr im Verzug vorliegt. Liegt keiner dieser Fälle vor, war es
+    ohne Bescheinigung nicht erlaubt. Ob ein Fall vorlag, hängt an den Umständen; das sehen Sie im Polizeibericht. Praktisch: Sprechen Sie mit
+    der Patientenanwaltschaft in der Abteilung. Die Unterbringung selbst prüft ohnehin das Gericht. Wenn jemand in einer akuten Krise ist:
+    Rettung 144 oder Telefonseelsorge 142. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+theorem frage_polizei_ohne_arzt :
+    abs3 neu keinFall = .geprueft .ausgeschlossen ∧ abs3 neu { keinFall with notarztBehandlung := true } = .geprueft .darf := by
+  decide
+
+open UbG.Rechte UbG.Geltung in
+/-- **Frage:** In der Psychiatrie wurde mir das Handy abgenommen. Dürfen die das? **Antwort:** Nur, wenn es unbedingt nötig ist, um eine
+    ernstliche Gefahr für Leben oder Gesundheit abzuwehren oder die Rechte anderer Patientinnen und Patienten zu schützen, und wenn es nicht außer
+    Verhältnis steht (§ 34 Abs 2 UbG). Ein bloßer Verstoß gegen die Hausordnung reicht nicht (dazu OGH RS0125675 zum früheren Recht). Briefe und
+    der Kontakt mit der Patientenanwaltschaft dürfen nie eingeschränkt werden (§ 34 Abs 1). Die Ärztin oder der Arzt muss die Einschränkung
+    besonders anordnen, begründet in der Krankengeschichte festhalten und Ihnen mitteilen. Sie können verlangen, dass das Gericht sofort darüber
+    entscheidet. Praktisch: Sagen Sie das der Patientenanwältin oder dem Patientenanwalt. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+theorem frage_handy_abgenommen :
+    kontaktArt neu .sonstigerKontakt ⟨.nein, .nein, .ja⟩ = .geprueft .nichtZulaessig ∧
+    kontaktArt neu .vertreter ⟨.ja, .ja, .ja⟩ = .geprueft .nichtZulaessig ∧
+    gerichtlicheKontrolle neu .patient true = .geprueft true := by
+  decide
+
+open UbG.Behandlung UbG.Geltung in
+/-- **Frage:** Ich bin untergebracht. Muss ich Medikamente nehmen? **Antwort:** Wenn Sie entscheidungsfähig sind, also verstehen, worum es geht,
+    und danach entscheiden können, darf man Sie nur mit Ihrer Einwilligung behandeln, bei schweren Eingriffen nur mit schriftlicher (§ 36 Abs 1
+    UbG). Eine Ausnahme gibt es für unaufschiebbare Fälle (§ 37). Wenn Sie nicht entscheidungsfähig sind, entscheidet Ihre Vertretung, bei schweren
+    Eingriffen muss zusätzlich vorher das Gericht entscheiden (§ 36a). Die Ärztinnen und Ärzte müssen Grund und Bedeutung erklären, soweit das
+    möglich ist und Ihnen nicht schadet (§ 35 Abs 2). Praktisch: Sagen Sie, wenn Sie nicht einverstanden sind, und wenden Sie sich an die
+    Patientenanwaltschaft. Keine Rechtsauskunft. Stand: 24. Dezember 2026. -/
+theorem frage_medikamente_nehmen :
+    zustimmung neu ⟨false, true, false, false⟩ = .geprueft (.einwilligung false) ∧
+    zustimmung neu ⟨false, false, false, true⟩ = .geprueft (.vertreterZustimmung false) ∧
+    gericht neu ⟨false, false, true, true⟩ ⟨false, .offen, false, false⟩ = .geprueft .ja := by
   decide
 
 /-! ## Heimaufenthalt: Freiheitsbeschränkung -/
