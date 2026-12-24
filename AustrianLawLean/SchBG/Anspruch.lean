@@ -237,7 +237,7 @@ Einkünfte ausnimmt (`einkuenfteNachSchuelerAufgabe`), gibt im Beispiel ein ande
 `andere_lesart_und_vwgh_verschieden`.
 
 ### Steuerfreie eigene Bezüge: Der Satz verlangt keine Berufsaufgabe, das BVwG liest § 3 Abs 6 im Ganzen so
-**Art:** Gerichte
+**Art:** Einschränkung
 
 **Wortlaut:** § 3 Abs 6 Satz 2 SchBG (`NOR40173383`) nimmt steuerfreie Einkünfte gemäß § 5 Z 1 und 3 aus, „wenn ab der Zuerkennung von Schul- oder Heimbeihilfe (einschließlich Fahrtkostenbeihilfe)
 mindestens ein Jahr kein Einkommen mehr bezogen wird“; eine Berufsaufgabe nennt er nicht.

@@ -91,7 +91,9 @@ den Unterschied an einem Beispiel zeigt `zerstoerung_wortlaut_zu_weit`.
 * Eine Vernichtung durch einen Dritten mit eigenem Ermessen, aber mit Wissen und Willen des Verfügenden, ist nach 2 Ob 111/26a kein Widerruf, nach RS0012801
   aber auch nicht zufällig. Ob die Verfügung dann nach § 722 weiter gilt, lässt das Modell offen (`Folge.offen`).
 * Ist nicht geklärt, wer die einzige Urkunde vernichtet hat, ist der Zufall nicht bewiesen; wer sich auf sie beruft, trägt die Beweislast (RS0012797):
-  `beweisFehlt`, ohne Rücksicht auf Willen und Irrtum.
+  `beweisFehlt`, ohne Rücksicht auf Willen und Irrtum. Steht trotz ungeklärter Hand fest, dass die Vernichtung nicht auf den
+  Willen des Verfügenden zurückgeht (etwa weil er seither durchgehend testierunfähig war, RS0099181), ist der Zufall im Sinn
+  von RS0012801 bewiesen; dann ist `Hand.ohneWillen` einzugeben, nicht `Hand.ungeklaert`.
 * „Im Zweifel“ nach § 721 Satz 2: Neben dem Fall RS0120603 steht die Wertung `weitereUmstaende` für andere Umstände, die den Zweifel beseitigen.
 * § 572 spricht vom angegebenen Beweggrund; verlangt wird die Angabe nicht (2 Ob 111/26a, siehe die Spannung in `ABGB.LetzterWilleIrrtum`).
 
@@ -124,7 +126,8 @@ inductive Hand where
   | ohneWillen
   /-- Ein Dritter mit eigenem Ermessen, aber mit Wissen und Willen des Verfügenden. -/
   | dritterMitErmessen
-  /-- Nicht geklärt. -/
+  /-- Nicht geklärt, weder wer vernichtet hat noch ob es auf den Willen des Verfügenden zurückgeht. Steht fest, dass es
+      nicht darauf zurückgeht, ist `ohneWillen` anzugeben. -/
   | ungeklaert
   deriving DecidableEq, Repr
 

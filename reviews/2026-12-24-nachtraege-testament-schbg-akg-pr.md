@@ -96,8 +96,18 @@ Sätze stimmen mit der Wiedergabe in W128 überein). Die alte Fassung des § 721
 
 | Fund | Was geschah |
 |---|---|
-| 1 (Klasse 2, BVwG W128 2344811-2) | `steuerfreieZaehlen` hat die Eingabe `aufgegeben`; ohne feststehende Berufsaufgabe `offen`. Spannung „Gerichte“ mit Zitat, `wortlaut_und_modell_verschieden`, Frage, Befund und `site/befunde.md` angepasst; „Rechtsprechung dazu wurde nicht gefunden“ entfernt. |
+| 1 (Klasse 2, BVwG W128 2344811-2) | `steuerfreieZaehlen` hat die Eingabe `aufgegeben`; ohne feststehende Berufsaufgabe `offen`. Spannung (Art: Einschränkung) mit Zitat, `wortlaut_und_modell_verschieden`, Frage, Befund und `site/befunde.md` angepasst; „Rechtsprechung dazu wurde nicht gefunden“ entfernt. |
 | 2 (Klasse 4, `Folge.offen`) | Docstring ergänzt: kann auch nur den Grund offen lassen. `folge` unverändert. |
 | 3 (Klasse 4, RS0012793) | Unter Rechtsprechung aufgenommen; „Kenntnis vom Verlust“ unter Nicht modelliert. |
 | 4 (Klasse 4, `CORRECTIONS.md`) | „Jede Zerstörung aller Urkunden …“. |
 | 5 (Klasse 4, Fassung davor) | „Die frühere Fassung“ statt „davor“. |
+
+## Schlussdurchsicht
+
+Zwei Textpunkte, beide behoben; keine Definition und kein Satz geändert.
+
+* `Hand.ungeklaert` ergibt `beweisFehlt` auch dann, wenn als Eingabe feststeht, dass der Verfügende nicht testierfähig war oder
+  nicht aufheben wollte. Dann ist aber bewiesen, dass die Vernichtung nicht auf seinen Willen zurückgeht (RS0012801, RS0099181,
+  2 Ob 111/26a, Rz 26). Docstring und Annahmen sagen jetzt, dass dafür `Hand.ohneWillen` einzugeben ist.
+* Die neue Spannung zum SchBG hatte die Art ‚Gerichte‘. Es weicht aber kein Gericht von einem anderen ab, das BVwG liest den
+  Wortlaut enger: jetzt ‚Einschränkung‘.
