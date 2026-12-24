@@ -13,7 +13,8 @@
       "nummer": "10",
       "dokumentnummer": "LKT40020077",
       "dateien": [
-        "AustrianLawLean/KKBBG/Gruppen.lean"
+        "AustrianLawLean/KKBBG/Gruppen.lean",
+        "AustrianLawLean/KKBBG/GruppenAusnahmen.lean"
       ],
       "notiz": "Fassung 01.01.2025 bis 31.12.2026; Nachfolgefassung ab 01.01.2027 mit gleichem Staffel-Wortlaut in lit a, c, d (RIS-Abruf des Readers); Dokumentnummer der Fassung ab 01.01.2027: LKT40020078 (RIS-Website, 16.12.2026)",
       "hash": "sha256:8cecb5e31d5a88ce7cfc547bf2ea7ddd836edb71303e95944580a5237bec2f24",
@@ -21,6 +22,9 @@
       "hash_stand": "2026-12-16",
       "bekannt": [
         "LKT40020078"
+      ],
+      "historisch": [
+        "LKT40017872"
       ]
     },
     {
@@ -31,6 +35,7 @@
       "nummer": "21",
       "dokumentnummer": "LKT40017880",
       "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean",
         "AustrianLawLean/KKBBG/Besuchspflicht.lean"
       ],
       "hash": "sha256:24d59bc321b585087151e2514a56675841796016ef74090cebd0bf2a1895cf68",
@@ -45,11 +50,113 @@
       "nummer": "23",
       "dokumentnummer": "LKT40015033",
       "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean",
         "AustrianLawLean/KKBBG/Besuchspflicht.lean"
       ],
       "hash": "sha256:9495bc3c76a30ea8a716153e3d1ad237efbec31b0e1507438a517c46f5c49942",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT40021367",
+      "hash": "sha256:6bcca1380d4a2d70df95b461a04439d0833aeddfbe60e0f4404d02bb80c1b871",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/GruppenAusnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LKT40017870",
+      "hash": "sha256:012ad054499dd4feb3d9a6104a96f64770d6b1a650484e8af5c62e835e450e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40021368",
+      "hash": "sha256:e6f3fa3b741d4f9cc509fba33f70611579a46876321b674fc41f73810933f0a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/GruppenAusnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LKT40014631",
+      "hash": "sha256:94c8d2857178065a7f055922afbfa8ef77cf741006aa0c855fe37f928454dd35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40013115",
+      "hash": "sha256:1cc8b0d69d69df740b2ee36e537a73621f58253a07a9dbc12ddec0d358d56f0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40021379",
+      "hash": "sha256:05f362999d5d65322b281764a8e4942b375136f0fa87e30ec1924ae4eb233e62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ],
+      "historisch": [
+        "LKT40017042",
+        "LKT40019751"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40017881",
+      "ohne_normtext": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchsausnahmen.lean"
+      ],
+      "notiz": "entfallen; in lit i des § 57 noch genannt"
     }
   ]
 }
