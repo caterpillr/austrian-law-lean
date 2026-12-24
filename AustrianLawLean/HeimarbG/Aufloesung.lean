@@ -81,6 +81,7 @@ Abgefragt am 24. 12. 2026 (Justiz): Norm ‚HeimarbG §27a‘: 0 Treffer; ‚Hei
 
 * § 23 Abs 2 AngG (Minderung oder Entfall bei wirtschaftlicher Lage des Auftraggebers), § 23a AngG (Ausnahmen bei Selbstkündigung, etwa nach
   Geburt oder Alterspension): das Ergebnis `vorbehalt23a` sagt nur, dass § 23a zu prüfen ist.
+* § 23 Abs 3 AngG (nicht geprüft).
 * § 23 Abs 4 AngG (Fälligkeit in Raten) und die Anrechnung einer Abfertigung aus einem Arbeitsverhältnis auf die Staffel.
 * § 18 Abs 4 Satz 2 (gemeinsame Abrechnung mit Urlaubszuschuss und Weihnachtsremuneration: Befugnis).
 
@@ -138,10 +139,10 @@ inductive Ende where
   deriving DecidableEq, Repr
 
 /-- § 27a Abs 8 HeimarbG: Verliert der Heimarbeiter die aliquoten Teile von Urlaubszuschuss und Weihnachtsremuneration? Bei grundloser
-    Nichteinhaltung der Wochenfrist seiner eigenen Auflösungserklärung (`fristGrundlosVerletzt`) und bei Beendigung nach Abs 1 Z 3. -/
+    Nichteinhaltung der Wochenfrist seiner eigenen Auflösungserklärung (`fristGrundlosVerletzt`; mit wichtigem Grund ist sie nicht grundlos) und bei Beendigung nach Abs 1 Z 3. -/
 def verliertSonderzahlungen (e : Ende) (fristGrundlosVerletzt : Wertung) : Wertung :=
   match e with
-  | .erklaerungHeimarbeiter _ => fristGrundlosVerletzt
+  | .erklaerungHeimarbeiter wichtigerGrund => und (nicht wichtigerGrund) fristGrundlosVerletzt
   | .grundloseWeigerung => .ja
   | _ => .nein
 
@@ -151,6 +152,7 @@ theorem sonderzahlungen_verlust :
     verliertSonderzahlungen .grundloseWeigerung .nein = .ja ∧ verliertSonderzahlungen (.erklaerungHeimarbeiter .nein) .ja = .ja ∧
     verliertSonderzahlungen (.erklaerungHeimarbeiter .nein) .nein = .nein ∧
     verliertSonderzahlungen (.erklaerungHeimarbeiter .nein) .offen = .offen ∧
+    verliertSonderzahlungen (.erklaerungHeimarbeiter .ja) .ja = .nein ∧
     verliertSonderzahlungen (.erklaerungAuftraggeber .nein) .ja = .nein ∧ verliertSonderzahlungen .keinWeitererAuftrag .ja = .nein := by decide
 
 /-! ## Abfertigung: Zeiten (§ 27b Abs 2, 4 und 5, § 75 Abs 2) -/

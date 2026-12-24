@@ -63,7 +63,8 @@ Regeln dieses Moduls gefunden**; sie stützen sich auf den Wortlaut.
   (`krankheit_drei_tage_grenze`). Steht fest, dass der Nachweis fehlt, ist das Ergebnis „angerechnet“, auch wenn das
   Verschulden offen ist (`pflichtverletzung_schlaegt_offen`).
 * Die Klage des Auftraggebers gegen den Urlaubstermin wirkt nur, wenn sie zwischen acht und sechs Wochen vor dem Antritt eingebracht wird;
-  eine frühere oder spätere Klage hindert den Antritt nach § 21 Abs 4 nicht (`klagefenster`).
+  eine frühere oder spätere Klage hindert den Antritt nach § 21 Abs 4 nicht; fällt das Ende auf einen Sonn- oder Feiertag, ist der Tag nach
+  dem vorangehenden Werktag offen (`klagefenster`).
 
 ## Nicht modelliert
 
@@ -160,25 +161,38 @@ structure Wunsch where
 
 /-- § 21 Abs 4 Satz 2 HeimarbG: Liegt die Klage in dem Zeitraum, der nicht mehr als acht und nicht weniger als sechs Wochen vor dem Antritt liegt?
     **Lesart:** Die Wochen sind 56 und 42 Tage vor dem Antrittstag, beide Ränder eingeschlossen. Ist der letzte Tag des Zeitraums ein Samstag,
-    Sonntag oder Feiertag, ist offen, ob und in welche Richtung er sich verschiebt (§ 903 ABGB, Art 5 EuFrÜb; rückwärts gezählte Frist): Eine
-    Klage nach dem vorangehenden Werktag bis zum nächsten Werktag gibt `offen`. Für Antrittstage vor 2000 rechnet das Modell nicht (`offen`). -/
+    Sonntag oder Feiertag, ist bei dieser zurückgerechneten Frist offen, ob der vorangehende Werktag gilt (`Fristfunktion.rueckwaerts`): Eine
+    Klage nach dem vorangehenden Werktag bis zum rechnerischen Ende gibt `offen`, nie verschiebt sich das Ende auf den nächsten Werktag. Für Antrittstage vor 2000 rechnet das Modell nicht (`offen`). -/
 def klageImFenster (antritt klage : Datum) : Wertung :=
   if antritt.jahr < 2000 then .offen
   else if antritt.toTag ≤ klage.toTag + 56 then
     if klage.toTag ≤ Fristende.vorangehenderWerktag (Fristende.argKalender .offen) (antritt.toTag - 42) then .ja
-    else if klage.toTag ≤ (Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (antritt.toTag - 42)).spaet then .offen
+    else if klage.toTag ≤ antritt.toTag - 42 then .offen
     else .nein
   else .nein
 
+/-- § 21 Abs 4 HeimarbG: Ist die Bekanntgabe „mindestens drei Monate“ vor dem Antritt erfolgt? Zwei Zählweisen: vorwärts (Bekanntgabe plus drei
+    Monate nicht später als der Antritt) und zurückgerechnet (Antritt minus drei Monate, mit Klemmung am Monatsende). `ja`, wenn beide
+    erfüllt sind und die Bekanntgabe nicht nach dem vorangehenden Werktag des zurückgerechneten Tages liegt; `nein`, wenn beide verfehlt sind;
+    sonst `offen` (Monatsende, oder der zurückgerechnete Tag ist ein Sonn- oder Feiertag). -/
+def bekanntgabeRechtzeitig (bekanntgabe antritt : Datum) : Wertung :=
+  let j := if antritt.monat ≤ 3 then antritt.jahr - 1 else antritt.jahr
+  let m := (antritt.monat + 8) % 12 + 1
+  let zurueck : Datum := ⟨j, m, min antritt.tag (Datum.tageImMonat j m)⟩
+  let vorwaerts := Datum.le (bekanntgabe.plusMonate 3) antritt
+  if vorwaerts && decide (bekanntgabe.toTag ≤ Fristende.vorangehenderWerktag (Fristende.argKalender .offen) zurueck.toTag) then .ja
+  else if vorwaerts || Datum.le bekanntgabe zurueck then .offen
+  else .nein
+
 /-- § 21 Abs 4 HeimarbG: Darf der Heimarbeiter den Urlaub ohne Einigung zum vorgeschlagenen Zeitpunkt antreten? Voraussetzungen: Betriebsrat,
-    mindestens zwölf Werktage, Bekanntgabe mindestens drei Monate vorher (**Lesart:** drei Monate nach der Bekanntgabe nicht später als der
-    Antritt), keine Einigung und keine Klage im Zeitfenster. `nein` heißt nur, dass Abs 4 kein einseitiges Recht gibt; dann gilt Abs 1
+    mindestens zwölf Werktage, Bekanntgabe mindestens drei Monate vorher (`bekanntgabeRechtzeitig`), keine Einigung und keine Klage im Zeitfenster. `nein` heißt nur, dass Abs 4 kein einseitiges Recht gibt; dann gilt Abs 1
     (Vereinbarung). -/
 def antrittOhneEinigung (w : Wunsch) : Wertung :=
-  if w.betriebsrat && decide (12 ≤ w.werktage) && Datum.le (w.bekanntgabe.plusMonate 3) w.antritt && !w.einigung then
-    match w.klage with
-    | some k => nicht (klageImFenster w.antritt k)
-    | none => .ja
+  if w.betriebsrat && decide (12 ≤ w.werktage) && !w.einigung then
+    und (bekanntgabeRechtzeitig w.bekanntgabe w.antritt)
+      (match w.klage with
+      | some k => nicht (klageImFenster w.antritt k)
+      | none => .ja)
   else .nein
 
 /-- Muster: Betriebsrat, zwölf Werktage, Bekanntgabe am 1. 3. 2027, Antritt am 1. 8. 2027, keine Einigung, keine Klage. -/
@@ -191,20 +205,23 @@ theorem antritt_voraussetzungen :
     antrittOhneEinigung { musterWunsch with betriebsrat := false } = .nein ∧
     antrittOhneEinigung { musterWunsch with einigung := true } = .nein := by decide +kernel
 
-/-- § 21 Abs 4: Bekanntgabe genau drei Monate vorher (1. 5. 2027) genügt, einen Tag später nicht. -/
+/-- § 21 Abs 4: Zum Antritt am 1. 8. 2027 ist der zurückgerechnete Tag der 1. 5. 2027, ein Samstag und Feiertag. Eine Bekanntgabe am 30. 4.
+    genügt, am 1. 5. ist es offen, am 2. 5. ist es zu spät. Beim Antritt am 28. 2. 2027 gehen die Zählweisen für den 30. 11. 2026 auseinander. -/
 theorem bekanntgabe_grenze :
-    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 1⟩ } = .ja ∧
-    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 2⟩ } = .nein := by decide +kernel
+    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 4, 30⟩ } = .ja ∧
+    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 1⟩ } = .offen ∧
+    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 2⟩ } = .nein ∧
+    antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2026, 11, 30⟩, antritt := ⟨2027, 2, 28⟩ } = .offen := by decide +kernel
 
 /-- § 21 Abs 4: Zum Antritt am 1. 8. 2027 liegt das Fenster vom 6. 6. (56 Tage vorher) bis zum 20. 6. (42 Tage vorher, ein Sonntag). Eine Klage
-    vom 6. 6. bis Samstag, 19. 6., hindert den Antritt; am 20. und 21. 6. ist es offen; am 5. 6. und am 22. 6. hindert sie nicht. -/
+    vom 6. 6. bis Samstag, 19. 6., hindert den Antritt; am 20. 6. ist es offen; am 5. 6. und ab dem 21. 6. hindert sie nicht. -/
 theorem klagefenster :
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 5⟩ } = .ja ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 6⟩ } = .nein ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 18⟩ } = .nein ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 19⟩ } = .nein ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 20⟩ } = .offen ∧
-    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 21⟩ } = .offen ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 21⟩ } = .ja ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 22⟩ } = .ja := by decide +kernel
 
 /-! ## Erkrankung während des Urlaubs (§ 21a) -/
@@ -277,7 +294,8 @@ def nichtAnrechnung (k : Krankheit) : Wertung :=
 
 /-- § 21a Abs 1: Zahl der nicht angerechneten Werktage (`none`: offen). -/
 def nichtAngerechneteWerktage (k : Krankheit) : Option Nat :=
-  match nichtAnrechnung k with
+  if k.kalendertage < k.werktageArbeitsunfaehig then none  -- unmögliche Eingabe: mehr Werktage als Kalendertage
+  else match nichtAnrechnung k with
   | .ja => some k.werktageArbeitsunfaehig
   | .nein => some 0
   | .offen => none
@@ -289,7 +307,7 @@ def musterKrankheit : Krankheit :=
 
 /-- § 21a Abs 1: Drei Kalendertage genügen nicht, vier genügen. -/
 theorem krankheit_drei_tage_grenze :
-    nichtAngerechneteWerktage { musterKrankheit with kalendertage := 3 } = some 0 ∧
+    nichtAngerechneteWerktage { musterKrankheit with kalendertage := 3, werktageArbeitsunfaehig := 3 } = some 0 ∧
     nichtAngerechneteWerktage { musterKrankheit with kalendertage := 4 } = some 4 := by decide
 
 /-- § 21a Abs 1 bis 3: Jede Ausnahme nimmt die Tage zurück; offenes Verschulden gibt „offen“; die Entschuldigung ersetzt die unverzügliche
@@ -305,7 +323,8 @@ theorem krankheit_ausnahmen :
     nichtAngerechneteWerktage { musterKrankheit with imAusland := true } = some 0 := by decide
 
 /-- § 21a Abs 3 letzter Satz: Fehlt der Nachweis fest, ist die Antwort „angerechnet“, auch wenn alle Wertungen offen sind. -/
-theorem pflichtverletzung_schlaegt_offen (k : Krankheit) (h : k.nachweis = .keiner) : nichtAngerechneteWerktage k = some 0 := by
+theorem pflichtverletzung_schlaegt_offen (k : Krankheit) (h : k.nachweis = .keiner)
+    (hm : k.werktageArbeitsunfaehig ≤ k.kalendertage) : nichtAngerechneteWerktage k = some 0 := by
   have hp : pflichtenErfuellt k = .nein := by
     unfold pflichtenErfuellt
     rw [h]
@@ -317,11 +336,11 @@ theorem pflichtverletzung_schlaegt_offen (k : Krankheit) (h : k.nachweis = .kein
     cases ofBool (decide (3 < k.kalendertage)) <;> cases nicht k.verschuldet <;>
       cases nicht (und k.erwerbGegenErholung k.ursaechlich) <;> rfl
   unfold nichtAngerechneteWerktage
-  rw [hn]
+  rw [ite_eq_right (by omega), hn]
 
 /-- Beispiel zu `pflichtverletzung_schlaegt_offen`: nur die Dauer und der fehlende Nachweis stehen fest. -/
 example : nichtAngerechneteWerktage { kalendertage := 10, werktageArbeitsunfaehig := 8, imAusland := false, nachweis := .keiner } = some 0 :=
-  pflichtverletzung_schlaegt_offen _ rfl
+  pflichtverletzung_schlaegt_offen _ rfl (by decide)
 
 /-! ## Urlaubsentgelt bei Teilurlaub (§ 22 Abs 6) -/
 
