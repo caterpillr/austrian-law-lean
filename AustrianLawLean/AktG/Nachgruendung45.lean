@@ -305,7 +305,10 @@ theorem bericht_und_pruefer_wie_bei_gruendung_ag45 :
     pruefer45Bestellbar ⟨2021, 6, 30⟩ true false false .nein .nein = none ∧
     pruefpunkte45 ⟨2026, 1, 1⟩ = some [.angaben, .wert] ∧
     fehlendeBerichtspunkte45 ⟨2021, 6, 30⟩ false ⟨true, true, true, true, true, true⟩ = none ∧
-    pruefpunkte45 ⟨2021, 6, 30⟩ = none := by
+    pruefpunkte45 ⟨2021, 6, 30⟩ = none ∧
+    (fehlendeBerichtspunkte45 ⟨2021, 7, 1⟩ false ⟨true, true, true, true, true, true⟩).isSome = true ∧
+    (pruefer45Bestellbar ⟨2021, 7, 1⟩ true false false .nein .nein).isSome = true ∧
+    (pruefpunkte45 ⟨2021, 7, 1⟩).isSome = true := by
   decide
 
 theorem gruenderabrede_schadet_nicht_ag46 :
@@ -313,7 +316,8 @@ theorem gruenderabrede_schadet_nicht_ag46 :
     abredeSchliesstAus46 ⟨2026, 1, 1⟩ .besteht = some .ausgeschlossen ∧
     abredeSchliesstAus46 ⟨2026, 1, 1⟩ .nichtGeregelt = some .nichtGeregelt ∧
     abredeSchliesstAus46 ⟨2026, 1, 1⟩ .offen = some .offen ∧
-    abredeSchliesstAus46 ⟨2009, 7, 31⟩ .besteht = none := by
+    abredeSchliesstAus46 ⟨2009, 7, 31⟩ .besteht = none ∧
+    (abredeSchliesstAus46 ⟨2009, 8, 1⟩ .besteht).isSome = true := by
   decide
 
 

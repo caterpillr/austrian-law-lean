@@ -470,6 +470,9 @@ theorem abschlag_alle_grenzen_ag54a :
     hindernisse54a { l with geschaeftsjahrEnde := ⟨2026, 9, 30⟩, tag := ⟨2026, 5, 18⟩ } 300 = some [] ∧
     hindernisse54a { l with geschaeftsjahrEnde := ⟨2026, 9, 30⟩, tag := ⟨2026, 5, 17⟩ } 300 = some [.halbzeitNochNichtVorbei] ∧
     hindernisse54a { l with geschaeftsjahrEnde := ⟨2025, 12, 31⟩ } 300 = none ∧
+    hindernisse54a { l with geschaeftsjahrEnde := ⟨2026, 9, 29⟩, tag := ⟨2026, 5, 17⟩ } 300 = some [] ∧
+    hindernisse54a { l with geschaeftsjahrEnde := ⟨2026, 9, 29⟩, tag := ⟨2026, 5, 16⟩ } 300 = some [.halbzeitNochNichtVorbei] ∧
+    (hindernisse54a { l with geschaeftsjahrEnde := ⟨2026, 1, 1⟩ } 300).isSome = true ∧
     hindernisse54a { l with tag := ⟨1996, 6, 30⟩ } 1 = none := by
   decide
 
@@ -501,6 +504,7 @@ theorem glaeubiger_hoechstens_empfangen_ag56 :
     glaeubigerHaftung56 ⟨2026, 1, 1⟩ { betrag := 500, alsGewinnanteil := false, gutglaeubig := .nein } 800 450 = some 50 ∧
     glaeubigerHaftung56 ⟨2026, 1, 1⟩ { betrag := 500, alsGewinnanteil := true, gutglaeubig := .offen } 800 0 = none ∧
     glaeubigerHaftung56 ⟨2026, 1, 1⟩ { betrag := 500, alsGewinnanteil := true, gutglaeubig := .offen } 800 500 = some 0 ∧
+    glaeubigerHaftung56 ⟨2010, 7, 31⟩ { betrag := 500, alsGewinnanteil := true, gutglaeubig := .offen } 800 500 = none ∧
     klagebefugt56 ⟨2026, 1, 1⟩ true .masseOderSanierungsverwalter = some .besteht ∧
     klagebefugt56 ⟨2026, 1, 1⟩ true .glaeubiger = some .ausgeschlossen ∧
     klagebefugt56 ⟨2026, 1, 1⟩ false .glaeubiger = some .besteht ∧

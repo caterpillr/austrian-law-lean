@@ -206,3 +206,49 @@ Klasse 1: 5 · Klasse 2: 13 · Klasse 3: 3 · Klasse 4: 6 · zusammen 27.
 | 27 | § 41: Lesart nicht genannt |
 
 **Urteil: nicht reif.** Die Korrekturen sind einzeln klein, aber Nr. 1 bis 4 geben falsche Antworten (Nr. 1 durch einen Satz festgeschrieben), und § 65 fehlt noch.
+
+## Erledigung
+
+Stand 24. Dezember 2026, Claude Sonnet 5.6. Jeden Befund am Normtext nachgelesen; alle 27 tragen.
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | `veraeusserungRechtzeitig65a` und `einzuziehen65a` nehmen Grundkapital und Anteile; ist nichts zu veräußern, gibt es weder Frist noch Einziehung. RS0133131 als Satz `behalten_auf_dauer_ag65a`. |
+| 2 | `dividendeVerfallen61` nimmt den Tag des Gewinnverwendungsbeschlusses; vor dem 1. Oktober 2014 `none` (§ 262 Abs 32). |
+| 3 | Zeichnung durch die Gesellschaft ist auch als Gründer und über ein Bezugsrecht ausgeschlossen. |
+| 4 | RS0080295 nach dem Volltext 1Ob586/94 zitiert; die vier Prozent werden im Rumpfjahr zeitanteilig gerechnet. Das überträgt eine Entscheidung zu Prozentsätzen der Satzung auf den gesetzlichen Satz und steht als Lesart unter den Spannungen. |
+| 5 | Neun Monate rückwärts von der Errichtung, Grenztest am Monatsende. |
+| 6 | Gehen ‚nach den Summen‘ und ‚nach der Zeit‘ auseinander, ist das Ergebnis `offen`; die Rechenproben stehen als Sätze. |
+| 7 | Gefragt ist die Eintragung bis zum Ablauf des Geschäftsjahres. |
+| 8 | Guter Glaube ist eine `Wertung`. |
+| 9 | Unzulässiger Aktienerwerb ohne Rückgewähr nach dem Fremdvergleich: `offen`, mit Spannung. |
+| 10 | Zwei Mengen: verbotswidrig erworben (ein Jahr) und zulässig, aber über zehn Prozent (drei Jahre). |
+| 11 | `hintermannHaftung39` rechnet alle Fälle des § 39; dazu `hintermannSchuld39`. |
+| 12 | `gruenderSchuld39` hängt an Haftungsgrund und Befreiung. |
+| 13 | Ohne Ausschluss `none` statt null. |
+| 14 | Die drei Umkehrschlüsse ergeben ‚nicht geregelt‘. |
+| 15 | `erwerberEintragbar62` verlangt bei vinkulierten Aktien Zustimmung oder Gestattung. |
+| 16 | Weiterer Schaden ist `offen`, nicht `besteht`. |
+| 17 | `haelfteVorbei54a` rechnet mit dem Ende des Geschäftsjahres. |
+| 18 | §§ 45 Abs 2 Satz 2 und Abs 3 Satz 2 an `Satzung` und `PruefungAnmeldung` angeschlossen; § 46 Abs 5 gerechnet; § 179 Abs 3 Satz 2 bis 6 als `versteigerung59`. |
+| 19 | §§ 57 Abs 1, 59 Abs 1 Satz 2 und 66 Abs 2 Satz 3 werden gerechnet; § 62 Abs 1 Satz 1 ist als nicht modelliert geführt. |
+| 20 | `sorgfaltsmassstab47`, `anmeldungDurchVorstand35`, `neueUrkundeVollstaendig58`, `nebenpflichtAngegeben50`, `pruefpflicht62` gestrichen; `aufforderungRichtig57` und `ausgeuebtVon56` durch `zahlungGeschuldet57` und `klagebefugt56` ersetzt; `giltAlsAktionaer61` und `giltAlsInhaber64` haben eine Bedingung; das feste Feld zur Stimmabgabe ist durch ein gerechnetes ersetzt. `anteilEigen66` bleibt: Es zählt die drei Quellen des § 66 Abs 1 Satz 3 ab dem Geltungsbeginn. |
+| 21 | Grenztests ergänzt (Bezugsrecht, Monatsende, alter Beschluss, Vinkulierung, Rumpfjahr, beide Mengen). |
+| 22 bis 24 | Die drei Antworten beginnen mit Ja oder Nein und nennen die fehlenden Punkte. Neue Frage zur nicht gezahlten Einlage. |
+| 25 | Doppelte Einträge entfernt, Modultabelle ergänzt. |
+| 26 | Annahme gestrichen. |
+| 27 | Lesart steht bei Annahmen und Spannungen. |
+
+**§ 65:** neues Modul `AktG/ErwerbEigenerAktien65` nach Zusatzfrage 6, angeschlossen an §§ 52, 65a, 65b, 66 und für die
+Rücklage an `GmbHG/Teilung79`.
+
+**Offen:** § 65 Abs 3 und die Befugnis zur Einziehung nach Ermächtigung sind nicht gerechnet. Von den 12 Rechtssätzen zu
+§ 65 sind nicht alle gelesen. VwGH und VfGH sind zu § 65 nicht abgefragt. Die Lesarten zu § 53 und § 65 (Handel und Z 7,
+‚soweit‘) haben keinen Beleg. Beim Nachprüfen waren es 21 Abrufe im RIS statt höchstens 20, davon eine Entscheidung im
+Volltext.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, geänderte und neue Definitionen): 453 Mutanten, 368 gültig, 360 getötet, 8
+überlebt. Alle 8 sind gleichwertig: vertauschte Argumente einer symmetrischen Verknüpfung (`geschuetzt56`,
+`hintermannHaftung39`, `hintermannSchuld39`, `versteigerung59`, Gleichbehandlung in § 65), `<` gegen `≤` an der
+Vier-Prozent-Schwelle, wo beide Zweige denselben Betrag geben, und in § 65 zwei Zweige, die das Ergebnis nicht erreicht
+(Gleichbehandlung vor 1996, Überschreitung eines fehlenden Anteils).

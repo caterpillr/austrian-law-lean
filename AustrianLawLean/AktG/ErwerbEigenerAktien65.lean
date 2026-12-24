@@ -73,7 +73,7 @@ Abgefragt am 24. Dezember 2026, Justiz, nur Rechtssätze: ‚AktG §65‘ (12 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 65 AktG, OGH RS0133131, RS0126930 | `erwerb_je_grund_ag65`, `grenze_zehn_prozent_ag65`, `wirksam_aber_unwirksames_geschaeft_ag65`, `keine_rechte_aus_eigenen_ag65`, `anschluss_ag65`
+-- Modultabelle: § 65 AktG, OGH RS0133131, RS0126930 | `erwerb_je_grund_ag65`, `grenze_zehn_prozent_ag65`, `wirksam_aber_unwirksames_geschaeft_ag65`, `keine_rechte_aus_eigenen_ag65`, `anschluss_ag65`, `schranken_je_ziffer_ag65`
 
 namespace AustrianLawLean.AktG.ErwerbEigenerAktien65
 
@@ -490,6 +490,7 @@ theorem anschluss_ag65 :
     pfandnahmeNach65 beispiel65 false false = some .ja ∧
     pfandnahmeNach65 { beispiel65 with vollGeleistet := false } false false = some .nein ∧
     pfandnahmeNach65 { beispiel65 with vollGeleistet := false } true true = some .ja ∧
+    pfandnahmeNach65 { beispiel65 with vollGeleistet := false, andereEigene := 150000 } true true = some .offen ∧
     verstossNach65 beispiel65 .erwerbAufRechnung = some .nichtGeregelt ∧
     verstossNach65 { beispiel65 with vollGeleistet := false } .erwerbAufRechnung = some .besteht ∧
     erwerbDurchDrittenNach65 beispiel65 .tochterunternehmen = some .besteht ∧
@@ -499,6 +500,34 @@ theorem anschluss_ag65 :
     pfandnahmeNach65 { beispiel65 with tag := ⟨2016, 12, 31⟩ } false false = none ∧
     verstossNach65 { beispiel65 with tag := ⟨2016, 12, 31⟩ } .sonstiges = none ∧
     erwerbDurchDrittenNach65 { beispiel65 with tag := ⟨2016, 12, 31⟩ } .anderer = none := by
+  decide +kernel
+
+/-- Welche Schranke welche Ziffer trifft: die Einkaufskommission braucht volle Leistung, aber weder Rücklage noch die
+    zehn Prozent; Z 4, 7 und 8 unterliegen Rücklage und zehn Prozent, Z 4 und 8 der Veröffentlichung. Ohne Gegenwert in
+    der Ermächtigung ist nichts zulässig; ohne Bilanzantwort bleibt die Rücklage offen. -/
+theorem schranken_je_ziffer_ag65 :
+    let k : Grund65 := .einkaufskommission true
+    let z4 : Grund65 := .angebotAnMitarbeiter beispielErmaechtigung65 true
+    let z7 : Grund65 := .wertpapierhandel true beispielErmaechtigung65 true 50000
+    let z8 : Grund65 := .boersenotierteAktien beispielErmaechtigung65 true
+    zulaessig65 { beispiel65 with grund := k, vollGeleistet := false } = some .nein ∧
+    zulaessig65 { beispiel65 with grund := k, ruecklageBildbar := .nein, andereEigene := 500000 } = some .ja ∧
+    zulaessig65 { beispiel65 with grund := z4, ruecklageBildbar := .nein } = some .nein ∧
+    zulaessig65 { beispiel65 with grund := z7, ruecklageBildbar := .nein } = some .nein ∧
+    zulaessig65 { beispiel65 with grund := z8, ruecklageBildbar := .nein } = some .nein ∧
+    unwirksamerAnteil65 { beispiel65 with grund := z4, andereEigene := 50001 } = some 1 ∧
+    unwirksamerAnteil65 { beispiel65 with grund := z7, andereEigene := 50001 } = some 1 ∧
+    unwirksamerAnteil65 { beispiel65 with grund := z8, andereEigene := 50001 } = some 1 ∧
+    zulaessig65 { beispiel65 with grund := z4, boersennotiert := true } = some .nein ∧
+    zulaessig65 { beispiel65 with grund := z4, boersennotiert := true, veroeffentlicht := true } = some .ja ∧
+    zulaessig65 { beispiel65 with grund := .boersenotierteAktien { beispielErmaechtigung65 with gegenwert := none } true } =
+      some .nein ∧
+    ruecklageAus65 { GmbHG.Teilung79.musterErwerb81 .entschaedigungVonMinderheitsgesellschaftern with
+      nettoaktivvermoegen := 1500000 } = .ja ∧
+    ruecklageAus65 { GmbHG.Teilung79.musterErwerb81 .entschaedigungVonMinderheitsgesellschaftern with
+      nettoaktivvermoegen := 1499999 } = .nein ∧
+    ruecklageAus65 { GmbHG.Teilung79.musterErwerb81 .entschaedigungVonMinderheitsgesellschaftern with
+      anteile := ⟨1000001, 1000001, 0⟩ } = .offen := by
   decide +kernel
 
 end AustrianLawLean.AktG.ErwerbEigenerAktien65
