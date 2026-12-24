@@ -55,7 +55,7 @@ entsprechend nachzuweisen.“ Abs 2: „Die Erziehungsberechtigten haben die Erf
 Verbindung mit § 21 Abs. 1 der Landesregierung bis 1. Mai vor Beginn des verpflichtenden Kindergartenjahres schriftlich
 anzuzeigen.“
 
-§ 57 Abs 1 lit i und j (LKT40019751): „i) entgegen § 21 nicht dafür Sorge trägt, dass sein Kind einen Kindergarten besucht, obwohl
+§ 57 Abs 1 lit i und j (LKT40021379; lit j gleichlautend seit 1. September 2024, LKT40019751): „i) entgegen § 21 nicht dafür Sorge trägt, dass sein Kind einen Kindergarten besucht, obwohl
 ein Kindergartenplatz nach § 22 zur Verfügung gestellt wird. j) nicht dafür Sorge trägt, dass sein Kind der Besuchspflicht gemäß
 § 21 in dem in § 23 vorgesehenen Ausmaß nachkommt.“ Abs 2: „Verwaltungsübertretungen nach Abs. 1 lit. h sind mit einer Geldstrafe
 bis zu 300 Euro und Verwaltungsübertretungen nach Abs. 1 lit. i mit einer Geldstrafe von 110 bis 440 Euro zu bestrafen.
@@ -64,15 +64,18 @@ Ersatzfreiheitsstrafen werden nicht verhängt.“
 ## Befunde
 
 * **Keine Strafhöhe für lit j.** § 57 Abs 1 lit j erklärt das Unterschreiten des Besuchsausmaßes zur Verwaltungsübertretung, Abs 2
-  nennt aber nur Strafen für lit a bis i. Das Modell gibt dafür keinen Rahmen (`strafrahmen .ausmass = none`).
-* **Verweis auf den entfallenen § 22.** Lit i setzt einen „nach § 22 zur Verfügung gestellten“ Kindergartenplatz voraus; § 22 ist
+  nennt aber nur Strafen für lit a bis i. Lit j lautete bis 31. August 2024 ‚(entfällt)‘ und kam mit der Fassung LKT40019751
+  dazu, ohne dass Abs 2 ergänzt wurde. Das Modell gibt dafür keinen Rahmen (`strafrahmen` ist `none`).
+* **Verweis auf den entfallenen § 22.** Lit i setzt voraus, dass ein Kindergartenplatz „nach § 22 zur Verfügung gestellt wird“; § 22 ist
   in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht; das Modell nimmt die
   Bereitstellung als Eingabe.
 
 ## Geltungsbeginn
 
-Die Funktion mit `stichtag` rechnet ab dem 24. Dezember 2026 (Tag des Modells); die früheren Fassungen der §§ 21 und 23 sind
-nicht modelliert.
+§ 3a in der Fassung LKT40017870 und § 21 Abs 4 in der Fassung LKT40017880 gelten seit 1. September 2023 (§ 3a lautete davor
+„(entfällt)“). § 23 (LKT40015033), § 24 (LKT40013115), § 20a (LKT40014631) und § 21 Abs 1 bis 3 lauten seit 1. Jänner 2023
+unverändert. § 57 Abs 1 lit j gilt seit 1. September 2024. Die Funktionen mit `stichtag` geben für frühere Tage `offen`,
+`nichtGeregelt` oder `none`.
 
 ## Lesart
 
@@ -92,10 +95,14 @@ nicht modelliert.
 
 ## Rechtsprechung
 
-Siehe `KKBBG.Besuchspflicht`.
+Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH mit den Suchworten ‚K-KBBG‘ ohne Treffer. Die Suche
+‚Kindergarten UND Besuchspflicht‘ (LVwG, 20 Treffer) wurde nach Kärntner Entscheidungen zu §§ 3a, 20a bis 24 und 57
+durchsucht. Keine Rechtssätze zu diesen Bestimmungen gefunden.
 
 ## Nicht modelliert
 
+* § 14a Abs 3 und 4: befristeter Ausschluss im Pflichtjahr (höchstens im Ausmaß des zulässigen Fernbleibens nach § 23) und das
+  Antragsrecht der Gemeinde nach § 21 Abs 3.
 * § 23 Abs 1 Satz 2 (Aushang der Zeiten) und Abs 3 Satz 2 (Benachrichtigung der Leiterin): Ordnungsvorschriften ohne
   genannte Rechtsfolge.
 * Wann eine Behinderung, medizinische Gründe oder eine Entfernung den Besuch ausschließen: Wertungen, Eingaben.
@@ -111,8 +118,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende
 
-/-- Ab diesem Tag rechnet das Modell. -/
-def modellBeginn : Datum := ⟨2026, 12, 24⟩
+/-- Ab diesem Tag ist der Wortlaut der §§ 20a bis 24 gelesen. -/
+def modellBeginn : Datum := ⟨2023, 1, 1⟩
 
 /-! ## Abs 1: Zeitraum -/
 
@@ -156,9 +163,14 @@ inductive Platz where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 4: freie Wahl, außer die Bereitstellung wurde nach § 19a Abs 1 geltend gemacht. -/
-def platzwahl (geltendGemacht zugewiesen : Bool) : Platz :=
-  if !geltendGemacht then .freieWahl else if zugewiesen then .zugewiesen else .nichtGeregelt
+/-- Erster Tag der Fassung LKT40017880 des § 21. -/
+def beginnAbs4 : Datum := ⟨2023, 9, 1⟩
+
+/-- § 21 Abs 4 in der Fassung LKT40017880: freie Wahl, außer die Bereitstellung wurde nach § 19a Abs 1 geltend gemacht. Vor dem
+1. September 2023 galt ein anderer Wortlaut (Antragsrecht nach § 22 Abs 1): `nichtGeregelt`. -/
+def platzwahl (stichtag : Datum) (geltendGemacht zugewiesen : Bool) : Platz :=
+  if Datum.lt stichtag beginnAbs4 then .nichtGeregelt
+  else if !geltendGemacht then .freieWahl else if zugewiesen then .zugewiesen else .nichtGeregelt
 
 /-! ## § 23 Abs 2 und 3 -/
 
@@ -223,9 +235,11 @@ theorem ausnahme_beispiele :
 theorem bescheid_bis_klemmung : bescheidBis ⟨2027, 1, 31⟩ = ⟨2027, 2, 28⟩ ∧ bescheidBis ⟨2027, 3, 15⟩ = ⟨2027, 4, 15⟩ := by
   decide
 
-/-- § 21 Abs 4: freie Wahl ohne Geltendmachung; nach Zuweisung der zugewiesene Platz. -/
+/-- § 21 Abs 4: freie Wahl ohne Geltendmachung; nach Zuweisung der zugewiesene Platz; vor dem 1. September 2023 nicht
+modelliert. -/
 theorem platzwahl_faelle :
-    platzwahl false false = .freieWahl ∧ platzwahl true true = .zugewiesen ∧ platzwahl true false = .nichtGeregelt := by
+    platzwahl ⟨2023, 9, 1⟩ false false = .freieWahl ∧ platzwahl ⟨2026, 12, 24⟩ true true = .zugewiesen ∧
+    platzwahl ⟨2026, 12, 24⟩ true false = .nichtGeregelt ∧ platzwahl ⟨2023, 8, 31⟩ false false = .nichtGeregelt := by
   decide
 
 /-- § 23 Abs 2: Die Pflicht gilt nicht an schulfreien Tagen und nicht bei unbenützbarem Gebäude, Katastrophe oder zwingendem
@@ -233,7 +247,7 @@ Grund. -/
 theorem pflichtAmTag_faelle :
     pflichtAmTag modellBeginn false false false false = some true ∧ pflichtAmTag modellBeginn true false false false = some false ∧
     pflichtAmTag modellBeginn false true false false = some false ∧ pflichtAmTag modellBeginn false false true false = some false ∧
-    pflichtAmTag modellBeginn false false false true = some false ∧ pflichtAmTag ⟨2026, 12, 23⟩ false false false false = none := by
+    pflichtAmTag modellBeginn false false false true = some false ∧ pflichtAmTag ⟨2022, 12, 31⟩ false false false false = none := by
   decide
 
 /-- § 23 Abs 3: bis 35 Urlaubstage gerechtfertigt, darüber offen; Erkrankung, außergewöhnliches Ereignis und Epidemiemaßnahmen
@@ -258,13 +272,16 @@ def geburtstagInFolgemonaten (aufnahme geburtstag : Datum) (monate : Nat) : Wert
       !(geburtstag.jahr == aufnahme.jahr && geburtstag.monat == aufnahme.monat)
     if frist && kalender then .ja else if frist || kalender then .offen else .nein
 
-/-- § 3a Abs 1: Aufnahme in die Kindertagesstätte vor dem ersten Geburtstag. -/
+/-- § 3a Abs 1: Aufnahme in die Kindertagesstätte vor dem ersten Geburtstag. Vor dem 1. September 2023 gab es § 3a nicht:
+`offen`. -/
 def vorzeitigKindertagesstaette (aufnahme ersterGeburtstag : Datum) (paedagogischSinnvoll : Wertung) : Wertung :=
-  (geburtstagInFolgemonaten aufnahme ersterGeburtstag 1).und paedagogischSinnvoll
+  if Datum.lt aufnahme beginnAbs4 then .offen
+  else (geburtstagInFolgemonaten aufnahme ersterGeburtstag 1).und paedagogischSinnvoll
 
-/-- § 3a Abs 2: Aufnahme in den Kindergarten vor dem dritten Geburtstag. -/
+/-- § 3a Abs 2: Aufnahme in den Kindergarten vor dem dritten Geburtstag; vor dem 1. September 2023 `offen`. -/
 def vorzeitigKindergarten (aufnahme dritterGeburtstag : Datum) (paedagogischSinnvoll : Wertung) : Wertung :=
-  (geburtstagInFolgemonaten aufnahme dritterGeburtstag 3).und paedagogischSinnvoll
+  if Datum.lt aufnahme beginnAbs4 then .offen
+  else (geburtstagInFolgemonaten aufnahme dritterGeburtstag 3).und paedagogischSinnvoll
 
 /-- Stand der Anzeige nach § 3a Abs 6. -/
 inductive Untersagungsstand where
@@ -328,10 +345,14 @@ inductive Uebertretung where
   | ausmass
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 2: der Strafrahmen in Cent `(Mindeststrafe, Höchststrafe)`; für lit j nennt Abs 2 keinen. -/
-def strafrahmen : Uebertretung → Option (Nat × Nat)
-  | .keinBesuch => some (11000, 44000)
+/-- § 57 Abs 2: der Strafrahmen in Cent `(Mindeststrafe, Höchststrafe)` für eine Tat am `tattag`; für lit j nennt Abs 2
+keinen, vor dem 1. Jänner 2023 ist der Wortlaut nicht gelesen. -/
+def strafrahmen (tattag : Datum) : Uebertretung → Option (Nat × Nat)
+  | .keinBesuch => if Datum.lt tattag modellBeginn then none else some (11000, 44000)
   | .ausmass => none
+
+/-- § 57 Abs 1 lit j: Ist das Unterschreiten des Besuchsausmaßes am `tattag` eine Übertretung? Erst seit 1. September 2024. -/
+def ausmassStrafbar (tattag : Datum) : Bool := Datum.le ⟨2024, 9, 1⟩ tattag
 
 /-! ### Sätze zu §§ 3a, 20a, 24, 57 -/
 
@@ -342,15 +363,18 @@ theorem vorzeitig_grenzen :
     vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 12, 1⟩ .ja = .ja ∧
     vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 12, 2⟩ .ja = .offen ∧
     vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2028, 1, 1⟩ .ja = .nein ∧
-    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ .ja = .nein := by
+    vorzeitigKindergarten ⟨2027, 9, 1⟩ ⟨2027, 9, 1⟩ .ja = .nein ∧
+    vorzeitigKindergarten ⟨2023, 8, 31⟩ ⟨2023, 10, 1⟩ .ja = .offen := by
   decide
 
-/-- § 3a Abs 1: ohne pädagogischen Sinn keine Aufnahme. -/
-theorem vorzeitig_ohne_sinn (a g : Datum) : vorzeitigKindertagesstaette a g .nein = .nein := by
+/-- § 3a Abs 1: ohne pädagogischen Sinn keine Aufnahme (seit dem 1. September 2023). -/
+theorem vorzeitig_ohne_sinn (a g : Datum) (h : Datum.lt a beginnAbs4 = false) :
+    vorzeitigKindertagesstaette a g .nein = .nein := by
   unfold vorzeitigKindertagesstaette
+  simp only [h]
   cases geburtstagInFolgemonaten a g 1 <;> rfl
 
-example : vorzeitigKindertagesstaette ⟨2027, 1, 10⟩ ⟨2027, 2, 5⟩ .nein = .nein := vorzeitig_ohne_sinn _ _
+example : vorzeitigKindertagesstaette ⟨2027, 1, 10⟩ ⟨2027, 2, 5⟩ .nein = .nein := vorzeitig_ohne_sinn _ _ (by decide)
 
 /-- § 3a Abs 6: Anzeige am 1. März 2027, vier Wochen enden am 29. März 2027 (Ostermontag): Am 29. März schwebt die Anzeige, am
 30. März ist offen, ob die Frist abgelaufen ist, am 31. März gilt die Aufnahme als genehmigt. Während des Schwebens ist sie
@@ -379,8 +403,11 @@ theorem anzeige24_grenzen :
     anzeige24Rechtzeitig 2027 ⟨2027, 5, 4⟩ = .nein := by
   decide +kernel
 
-/-- § 57 Abs 2: lit i hat einen Rahmen von 110 bis 440 Euro, lit j keinen. -/
+/-- § 57 Abs 1 und 2: lit i hat einen Rahmen von 110 bis 440 Euro, lit j keinen und ist erst seit September 2024 Übertretung. -/
 theorem strafrahmen_faelle :
-    strafrahmen .keinBesuch = some (11000, 44000) ∧ strafrahmen .ausmass = none := ⟨rfl, rfl⟩
+    strafrahmen ⟨2026, 12, 24⟩ .keinBesuch = some (11000, 44000) ∧ strafrahmen ⟨2026, 12, 24⟩ .ausmass = none ∧
+    strafrahmen ⟨2022, 12, 31⟩ .keinBesuch = none ∧ ausmassStrafbar ⟨2024, 8, 31⟩ = false ∧
+    ausmassStrafbar ⟨2024, 9, 1⟩ = true := by
+  decide
 
 end AustrianLawLean.KKBBG.Besuchsausnahmen

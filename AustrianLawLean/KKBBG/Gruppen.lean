@@ -52,6 +52,8 @@ Kindergartenjahres“). Abs 4 hat in der Nachfolgefassung einen geänderten Wort
 
 ## Nicht modelliert
 
+* Eine in der Bewilligung verringerte Höchstzahl (§ 6 Abs 5; sie ist Eingabe in `KKBBG.GruppenAusnahmen`) und Sonderformen
+  (§ 17a).
 * § 10 Abs 2 lit d (neun schulpflichtige Kinder), Abs 3 bis 6 (Doppelzählung bei Behinderung, Erhöhung, 27 Kinder,
   Hauptferien): in `KKBBG.GruppenAusnahmen`.
 * Abs 2 lit c: Mindestalter „ab Vollendung des ersten Lebensjahres“ (vorzeitige Aufnahme nach § 3a siehe

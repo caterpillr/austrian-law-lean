@@ -46,7 +46,9 @@ erster und dritter Satz oder Abs. 5 erster Satz“, zu bestrafen „mit einer Ge
 ## Geltungsbeginn
 
 Fassungen LVB40043028 und LVB40043029. Das Gesetz trat am 1. Jänner 2023 in Kraft (§ 47 Abs 1); die Funktionen mit `stichtag`
-rechnen ab diesem Tag. Ob die §§ 26, 27 seither geändert wurden, steht im Bericht zum Paket.
+rechnen ab diesem Tag. §§ 26 und 27 lauten am 1. Jänner 2023 und am 2. September 2027 gleich. § 29 in der Fassung LVB40043648
+(LGBl. Nr. 47/2023) unterscheidet sich von LVB40043031 nur in einem Satz zur Erkrankung des Kindes. § 46 erhält 2027 eine neue
+Fassung (LVB40045914, LGBl. Nr. 52/2026); lit c und die 440 Euro bleiben, lit e zu Tageseltern kommt dazu.
 
 ## Lesart
 
@@ -60,10 +62,13 @@ rechnen ab diesem Tag. Ob die §§ 26, 27 seither geändert wurden, steht im Ber
 
 ## Rechtsprechung
 
-Siehe `VbgKBBG.Besuchspflicht`.
+Abgefragt am 24.12.2026 (LVwG, Suchworte ‚Kindergartenpflicht UND Vorarlberg‘): ohne Treffer. Keine Rechtssätze zu §§ 26, 27,
+29 und 46 gefunden.
 
 ## Nicht modelliert
 
+* § 30 Abs 1: Bewilligte Modellversuche dürfen von den Bestimmungen des 2. bis 4. Abschnitts abweichen, also auch von §§ 26
+  und 27.
 * § 26 Abs 4 Satz 2 bis 3 und letzter Satz (Information durch das Aufsichtsorgan, Bescheid auf Verlangen, Kenntnis der
   Gemeinde), § 26 Abs 5 (Auskunftspflichten).
 * § 26 Abs 2 Halbsatz 2 (Näheres bestimmt der Rechtsträger) und § 27 Abs 2 (soziale Staffelung der Tarife: keine Höhe).

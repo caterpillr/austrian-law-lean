@@ -38,6 +38,11 @@ rechtfertigt. Die Genehmigung hat befristet für höchstens drei Jahre zu erfolg
 Maßgabe, dass weitere Kinder befristet für die Dauer der Hauptferien oder eines Teiles davon in eine Gruppe aufgenommen
 werden dürfen, wenn die Zahl der gleichzeitig anwesenden Kinder die Höchstzahl gemäß Abs. 2 oder 5 nicht überschreitet.“
 
+§ 6 Abs 5 (LKT40017871), erster Halbsatz: „Die Landesregierung darf unter Bedachtnahme auf § 5 sowie einer auf dieser
+Grundlage erlassenen Verordnung in der Bewilligung die Höchstzahl der Kinder, die in die Kinderbildungs- und
+-betreuungseinrichtung aufgenommen werden dürfen, abweichend von § 10 verringern, wenn die Größe des Gebäudes und der
+Liegenschaften eine Einschränkung erforderlich macht“.
+
 ## Geltungsbeginn
 
 Die Funktionen mit `stichtag` rechnen ab dem 1. September 2023 (Beginn der Fassung LKT40017872), ab dem 1. Jänner 2027 nach
@@ -51,6 +56,9 @@ sie galt (2023/24 und 2024/25, je 24), stimmt sie mit `KKBBG.Gruppen.hoechstzahl
   Behinderung auch bei den Teilgrenzen (sieben Kinder unter drei Jahren nach lit c, neun schulpflichtige Kinder nach lit d)
   doppelt zählt, sagt der Wortlaut nicht: Liegt die Teilgrenze nach Köpfen ein und nach Doppelzählung nicht, ist das Ergebnis
   `offen`.
+* **Niedrigere Höchstzahl aus der Bewilligung** (§ 6 Abs 5): `belegungZulaessig` nimmt sie als Eingabe. Das Gesetz spricht von
+  der Höchstzahl der Kinder der Einrichtung; das Modell nimmt die auf die Gruppe entfallende Zahl und zählt Kinder mit
+  Behinderung auch gegen sie doppelt (Lesart).
 * **Kein Antrag, keine Genehmigung.** Abs 4 und 5 sagen „darf … genehmigen“. `ja` heißt nur: die Voraussetzungen des Textes
   liegen vor, die Landesregierung darf genehmigen; ein Anspruch folgt daraus nicht.
 * **„von diesen“** (Abs 4) sind die höchstens zwei zusätzlichen Kinder.
@@ -67,12 +75,14 @@ sie galt (2023/24 und 2024/25, je 24), stimmt sie mit `KKBBG.Gruppen.hoechstzahl
 
 ## Rechtsprechung
 
-Siehe `KKBBG.Gruppen`.
+Abgefragt am 24.12.2026: Landesverwaltungsgericht und VwGH mit den Suchworten ‚K-KBBG‘ ohne Treffer. Keine Rechtssätze zu § 10
+gefunden.
 
 ## Nicht modelliert
 
 * § 10 Abs 1 (Gruppenbildung) und die Frage, wer ein Kind mit Behinderung ist (§ 1 Abs 2, § 3).
 * Fassungen von § 10 vor dem 1. September 2023.
+* Sonderformen mit Bewilligung (§ 17a), die von §§ 5, 10 und 11 Abs 2 abweichen dürfen.
 * Die weiteren Bestimmungen zum Personaleinsatz (Gruppenpersonal) und zu Inklusionsgruppen (§ 1 Abs 2 lit j) außer dem
   Verbot der Überschreitung.
 
@@ -146,10 +156,11 @@ def teilgrenzeEingehalten (b : Belegung) : Wertung :=
     else .offen
 
 /-- § 10 Abs 2 und 3 (ohne Abs 4 bis 6): Ist die Belegung im Kindergartenjahr `jahr` zulässig? Höchstzahl mit Doppelzählung,
-höchstens fünf Kinder mit Behinderung in lit a, c, d, e, Teilgrenze nach lit c oder d. `none` für Jahre vor 2023/24. -/
-def belegungZulaessig (jahr : Nat) (b : Belegung) : Option Wertung :=
+höchstens fünf Kinder mit Behinderung in lit a, c, d, e, Teilgrenze nach lit c oder d. `bewilligt` ist die in der Bewilligung
+nach § 6 Abs 5 verringerte Höchstzahl (`none`: nicht verringert). `none` als Ergebnis für Jahre vor 2023/24. -/
+def belegungZulaessig (jahr : Nat) (bewilligt : Option Nat) (b : Belegung) : Option Wertung :=
   (hoechstzahl jahr b.art).map fun h =>
-    if h < gesamtzahlMitBehinderung b.art b.kinder b.mitBehinderung then .nein
+    if (match bewilligt with | some n => min h n | none => h) < gesamtzahlMitBehinderung b.art b.kinder b.mitBehinderung then .nein
     else if behinderungsregelGilt b.art && decide (5 < b.mitBehinderung) then .nein
     else teilgrenzeEingehalten b
 
@@ -259,37 +270,43 @@ example : gesamtzahlMitBehinderung .allgemeinerKindergarten 20 3 = 23 ∧
 
 /-- § 10 Abs 3, höchstens fünf: In lit a, c, d, e ist jede Belegung mit mehr als fünf Kindern mit Behinderung nach der Grundregel
 unzulässig, in jedem Kindergartenjahr ab 2023/24. -/
-theorem mehr_als_fuenf_nein (jahr : Nat) (b : Belegung) (hg : behinderungsregelGilt b.art = true)
-    (h : 5 < b.mitBehinderung) (w : Wertung) (hw : belegungZulaessig jahr b = some w) : w = .nein := by
+theorem mehr_als_fuenf_nein (jahr : Nat) (bew : Option Nat) (b : Belegung) (hg : behinderungsregelGilt b.art = true)
+    (h : 5 < b.mitBehinderung) (w : Wertung) (hw : belegungZulaessig jahr bew b = some w) : w = .nein := by
   unfold belegungZulaessig at hw
   obtain ⟨x, _, hx⟩ := Option.map_eq_some_iff.mp hw
   subst hx
-  split
-  · rfl
-  · simp [hg, h]
+  simp [hg, h]
 
 /-- Kindergartengruppe 2026/27 mit Doppelzählung: 19 Kinder, davon fünf mit Behinderung, zählen 24 (zulässig); 20 Kinder, davon
 fünf, zählen 25 (nicht). Sechs Kinder mit Behinderung sind auch bei kleiner Gruppe nicht zulässig. -/
 theorem doppelzaehlung_grenzen :
-    belegungZulaessig 2026 ⟨.allgemeinerKindergarten, 19, 5, 0, 0, 0, 0⟩ = some .ja ∧
-    belegungZulaessig 2026 ⟨.allgemeinerKindergarten, 20, 5, 0, 0, 0, 0⟩ = some .nein ∧
-    belegungZulaessig 2026 ⟨.allgemeinerKindergarten, 6, 6, 0, 0, 0, 0⟩ = some .nein ∧
-    belegungZulaessig 2022 ⟨.allgemeinerKindergarten, 6, 0, 0, 0, 0, 0⟩ = none := by
+    belegungZulaessig 2026 none ⟨.allgemeinerKindergarten, 19, 5, 0, 0, 0, 0⟩ = some .ja ∧
+    belegungZulaessig 2026 none ⟨.allgemeinerKindergarten, 20, 5, 0, 0, 0, 0⟩ = some .nein ∧
+    belegungZulaessig 2026 none ⟨.allgemeinerKindergarten, 6, 6, 0, 0, 0, 0⟩ = some .nein ∧
+    belegungZulaessig 2022 none ⟨.allgemeinerKindergarten, 6, 0, 0, 0, 0, 0⟩ = none := by
+  decide
+
+/-- § 6 Abs 5: Mit einer auf 20 verringerten Höchstzahl sind 21 Kinder nicht zulässig, obwohl § 10 Abs 2 für 2026/27 24
+erlaubt; 20 sind zulässig. Eine höhere Zahl in der Eingabe hebt die gesetzliche Grenze nicht. -/
+theorem bewilligung_senkt :
+    belegungZulaessig 2026 (some 20) ⟨.allgemeinerKindergarten, 20, 0, 0, 0, 0, 0⟩ = some .ja ∧
+    belegungZulaessig 2026 (some 20) ⟨.allgemeinerKindergarten, 21, 0, 0, 0, 0, 0⟩ = some .nein ∧
+    belegungZulaessig 2026 (some 30) ⟨.allgemeinerKindergarten, 25, 0, 0, 0, 0, 0⟩ = some .nein := by
   decide
 
 /-- § 10 Abs 2 lit d: höchstens neun schulpflichtige Kinder; die zehnte Schülerin ist nicht zulässig; neun mit einem
 schulpflichtigen Kind mit Behinderung ist offen (ob die Doppelzählung auch die Teilgrenze trifft). -/
 theorem neun_schulpflichtige :
-    belegungZulaessig 2026 ⟨.alterserweitertKinder, 20, 0, 0, 0, 9, 0⟩ = some .ja ∧
-    belegungZulaessig 2026 ⟨.alterserweitertKinder, 20, 0, 0, 0, 10, 0⟩ = some .nein ∧
-    belegungZulaessig 2026 ⟨.alterserweitertKinder, 20, 1, 0, 0, 9, 1⟩ = some .offen := by
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 20, 0, 0, 0, 9, 0⟩ = some .ja ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 20, 0, 0, 0, 10, 0⟩ = some .nein ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKinder, 20, 1, 0, 0, 9, 1⟩ = some .offen := by
   decide
 
 /-- § 10 Abs 2 lit c: die siebte Grenze mit Doppelzählung. -/
 theorem sieben_unter_drei :
-    belegungZulaessig 2026 ⟨.alterserweitertKleinkinder, 18, 0, 7, 0, 0, 0⟩ = some .ja ∧
-    belegungZulaessig 2026 ⟨.alterserweitertKleinkinder, 18, 0, 8, 0, 0, 0⟩ = some .nein ∧
-    belegungZulaessig 2026 ⟨.alterserweitertKleinkinder, 18, 1, 7, 1, 0, 0⟩ = some .offen := by
+    belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 18, 0, 7, 0, 0, 0⟩ = some .ja ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 18, 0, 8, 0, 0, 0⟩ = some .nein ∧
+    belegungZulaessig 2026 none ⟨.alterserweitertKleinkinder, 18, 1, 7, 1, 0, 0⟩ = some .offen := by
   decide
 
 /-- § 10 Abs 4 Satz 2: In Inklusionsgruppen ist eine Erhöhung nie genehmigungsfähig (ab 1. September 2023). -/

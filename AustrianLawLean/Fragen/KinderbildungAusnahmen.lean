@@ -22,7 +22,7 @@ open AustrianLawLean.KKBBG.GruppenAusnahmen in
     **Antwort:** Nein, nach der Grundregel: Ein Kind mit Behinderung zählt doppelt, das sind 25, die Höchstzahl ist 24
     (§ 10 Abs 2 und 3). Eine Genehmigung nach Abs 4 bleibt möglich. -/
 theorem frage_kaernten_doppelt :
-    belegungZulaessig 2026 ⟨.allgemeinerKindergarten, 20, 5, 0, 0, 0, 0⟩ = some .nein := by
+    belegungZulaessig 2026 none ⟨.allgemeinerKindergarten, 20, 5, 0, 0, 0, 0⟩ = some .nein := by
   decide
 
 open AustrianLawLean.KKBBG.GruppenAusnahmen in
@@ -48,16 +48,18 @@ theorem frage_kaernten_urlaub : fernbleibenGerechtfertigt (.urlaub 40) = .offen 
 
 open AustrianLawLean.TKBG.GruppenAusnahmen AustrianLawLean.TKBG.Gruppen in
 /-- **Frage:** Darf eine Tiroler Kinderkrippengruppe vorübergehend um zwei Kinder überbelegt werden?
-    **Antwort:** Nein: § 10 Abs 4 erlaubt in Kinderkrippengruppen höchstens ein Kind mehr. -/
+    **Antwort:** Nein: § 10 Abs 4 erlaubt in Kinderkrippengruppen höchstens ein Kind mehr. In alterserweiterten Gruppen und
+    Waldkindergartengruppen ist gar keine Überschreitung zulässig (§§ 21, 21a). -/
 theorem frage_tirol_krippe_zwei_mehr :
-    ueberschreitungZulaessig modellBeginn .krippe 2 ⟨true, .ja, .ja⟩ = some .nein := by
+    ueberschreitungZulaessig modellBeginn .krippe regelgruppe 2 ⟨true, .ja, .ja⟩ = some .nein := by
   decide
 
 open AustrianLawLean.TKBG.GruppenAusnahmen in
 /-- **Frage:** Ist eine Überschreitung in Tirol genehmigt, wenn die Landesregierung auf die Anzeige nicht antwortet?
-    **Antwort:** Ja, nach Ablauf von zwei Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6). Beispiel: Anzeige
+    **Antwort:** Ja, in einer Gruppe, die weder alterserweitert noch Waldkindergartengruppe ist, nach Ablauf von zwei
+    Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6). Beispiel: Anzeige
     vollständig am 2. März 2027, genehmigt ab 4. Mai 2027. -/
-theorem frage_tirol_schweigen : anzeigeStand ⟨⟨2027, 3, 2⟩, none, false⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
+theorem frage_tirol_schweigen : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
   decide +kernel
 
 open AustrianLawLean.TKBG.Besuchsausnahmen in
