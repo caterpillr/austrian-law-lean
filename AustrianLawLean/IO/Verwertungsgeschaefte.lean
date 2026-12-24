@@ -48,6 +48,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 114 2/12, § 116 2/25
 
 ## Nicht modelliert
 
+* Rekurs eines überstimmten Ausschussmitglieds gegen Beschlüsse nach § 117 (RS0065186, zur KO; in `IO.AusschussBeschluesse`). Es muss in der Regel eine bessere Verwertung aufzeigen (RS0107284, zur KO).
 * Welche Anlage „sicher und bestmöglich fruchtbringend“ ist, wann ein Teil des Vermögens „für den Betrieb notwendig“ ist, Verkauf an Mitglieder des Ausschusses (in `IO.AusschussBeschluesse`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -205,15 +206,17 @@ structure Anhoerung where
   wesentlichePunkte : Wertung
   /-- Er hat ihn aufgefordert, sich bis zu einer Frist zu äußern. -/
   aufgefordertMitFrist : Bool
+  /-- Er wurde zur Sitzung des Gläubigerausschusses verständigt, mit dem Hinweis, dass er teilnehmen kann (§ 89 Abs 3); `none`: Es gibt keinen Ausschuss. -/
+  zurSitzung : Option Bool
   /-- Eine Äußerung war nicht möglich, etwa weil der Aufenthalt unbekannt ist. -/
   hindernis : Wertung
   /-- Er hat das Ergebnis oder das Hindernis dem Ausschuss und dem Gericht mitgeteilt. -/
   gemeldet : Bool
   deriving DecidableEq, Repr
 
-/-- § 118 Abs 1 mit 8 Ob 6/25b: Hat der Verwalter den Schuldner richtig einbezogen?
+/-- § 118 Abs 1 mit § 89 Abs 3 und 8 Ob 6/25b: Hat der Verwalter den Schuldner bei einem Geschäft nach § 117 richtig einbezogen? Zur Sitzung des Ausschusses ist er auch dann zu verständigen, wenn er sich schon geäußert hat (Rz 17).
     * @key p118/abs1 -/
-def Anhoerung.richtig (a : Anhoerung) : Wertung := (Wertung.ofBool a.gemeldet).und (a.hindernis.oder (a.wesentlichePunkte.und (Wertung.ofBool a.aufgefordertMitFrist)))
+def Anhoerung.richtig (a : Anhoerung) : Wertung := (Wertung.ofBool a.gemeldet).und (a.hindernis.oder (a.wesentlichePunkte.und (Wertung.ofBool (a.aufgefordertMitFrist && a.zurSitzung.getD true))))
 
 /-- § 118 Abs 2: Muss das Gericht dem Schuldner selbst Gelegenheit zur Äußerung geben, oder den Verwalter dazu anweisen? `rechtzeitigMoeglich`: Es geht noch rechtzeitig. Auch nach richtiger Anhörung kann das Gericht es noch für geboten halten: `sonstGeboten`.
     * @key p118/abs2 -/
@@ -221,8 +224,8 @@ def gerichtHoertSchuldner (a : Anhoerung) (rechtzeitigMoeglich sonstGeboten : We
 
 /-- Nur eine Kopie des Antrags zu schicken genügt nicht. -/
 theorem io_schuldner_gehoer :
-    let a : Anhoerung := ⟨.ja, true, .nein, true⟩
-    a.richtig = .ja ∧ { a with aufgefordertMitFrist := false }.richtig = .nein ∧ { a with wesentlichePunkte := .nein }.richtig = .nein ∧ { a with wesentlichePunkte := .offen }.richtig = .offen ∧ { a with gemeldet := false }.richtig = .nein ∧ ({ wesentlichePunkte := .nein, aufgefordertMitFrist := false, hindernis := .ja, gemeldet := true } : Anhoerung).richtig = .ja ∧
+    let a : Anhoerung := ⟨.ja, true, some true, .nein, true⟩
+    a.richtig = .ja ∧ { a with zurSitzung := none }.richtig = .ja ∧ { a with zurSitzung := some false }.richtig = .nein ∧ { a with aufgefordertMitFrist := false }.richtig = .nein ∧ { a with wesentlichePunkte := .nein }.richtig = .nein ∧ { a with wesentlichePunkte := .offen }.richtig = .offen ∧ { a with gemeldet := false }.richtig = .nein ∧ ({ wesentlichePunkte := .nein, aufgefordertMitFrist := false, zurSitzung := none, hindernis := .ja, gemeldet := true } : Anhoerung).richtig = .ja ∧
     gerichtHoertSchuldner { a with aufgefordertMitFrist := false } .ja .nein = .besteht ∧ gerichtHoertSchuldner { a with aufgefordertMitFrist := false } .nein .nein = .nichtGeregelt ∧ gerichtHoertSchuldner a .ja .nein = .nichtGeregelt ∧ gerichtHoertSchuldner a .ja .ja = .besteht := by
   decide
 

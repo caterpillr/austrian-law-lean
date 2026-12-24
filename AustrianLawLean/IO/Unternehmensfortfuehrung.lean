@@ -20,11 +20,11 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 91a (`NOR4
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 114a 0/3, § 115 2/26, zu §§ 114b und 114c kein Treffer; VwGH und VfGH zur IO: je 0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 1 Ob 2050/96v, 8 ObA 36/06m, 8 Ob 110/02p, OLG Wien 6 R 13/26i, OLG Wien 6 R 94/26a.
 
-* **OGH 1 Ob 2050/96v, RS0106331** (zur KO, 1996): Dass die Schließung nötig ist, muss »entgegen dem Wortlaut des § 115 Abs 1 KO nicht "feststehen", sondern es genügt bereits eine hohe Wahrscheinlichkeit«. **RS0106330:** Haftungserklärungen Dritter sind »keine conditio sine qua non«. **RS0106332:** Keine Schließung, solange eine Tilgung der neuen Masseverbindlichkeiten aus den Erlösen »überwiegend wahrscheinlich bleibt«.
+* **OGH 1 Ob 2050/96v, RS0106331** (zur KO, 1996): Dass die Schließung nötig ist, muss »entgegen dem Wortlaut des § 115 Abs 1 KO nicht "feststehen", sondern es genügt bereits eine hohe Wahrscheinlichkeit«. **RS0106330:** Haftungserklärungen Dritter sind »keine conditio sine qua non«. **RS0106332:** Keine Schließung, solange eine Tilgung der neuen Masseverbindlichkeiten aus den Erlösen »überwiegend wahrscheinlich bleibt«. **RS0106339:** § 115 Abs 1 »erlaubt keine Unternehmensfortführung, die aufgrund wahrscheinlicher und vorhersehbarer Umstände die Vermögensinteressen der mit dem Masseverwalter dann kontrahierenden Massegläubiger verletzen würden«.
 * **OGH 8 Ob 110/02p, RS0116700** (zur KO, 2002): Die Vorschrift schützt auch den Schuldner. Der Verwalter haftet ihm, wenn er das Unternehmen pflichtwidrig schließt. **RS0116699:** und zwar »mit oder ohne konkursgerichtlicher Genehmigung«.
 * **OGH 8 ObA 36/06m, RS0120899** (zur KO, 2006): Fasst das Gericht in der Berichtstagsatzung keinen Beschluss über die Fortführung, beginnt für die Arbeitnehmer die Monatsfrist des § 25 mit dem Abschluss dieser Tagsatzung.
 * **OGH 8 Ob 17/97a, RS0107280** (zur KO, 1997): Über die Art der Verwertung (heute § 114a Abs 4) »ist eine Abstimmung des Gläubigerausschusses erforderlich«.
-* **OLG Wien 6 R 13/26i und 6 R 94/26a** (2026): Vor der Schließung ist der Schuldner zu hören; eine schriftliche Äußerung mit Frist genügt. Fehlt die Anhörung, ist das ein Verfahrensmangel, aber keine Nichtigkeit. Geschlossen werden kann auch, wenn der Betrieb aus anderen Gründen nicht weitergehen kann, etwa ohne Gewerbeberechtigung oder ohne benutzbares Konto.
+* **OLG Wien 6 R 13/26i und 6 R 94/26a** (2026): Vor der Schließung ist der Schuldner zu hören, wenn das rechtzeitig möglich ist; eine schriftliche Äußerung mit Frist genügt. Fehlt die Anhörung, ist das ein Verfahrensmangel, aber keine Nichtigkeit. Beide geben auch die Lehre wieder, dass zu schließen ist, wenn der Betrieb rechtlich oder tatsächlich nicht weitergehen kann, etwa ohne Gewerbeberechtigung. Getragen hat die Schließung aber die angezeigte Masseunzulänglichkeit. Eine Haftungserklärung gab es in keinem der Fälle.
 
 **Materialien** (Auslegungshilfe): ErläutRV 734 BlgNR XX. GP: ‚Nur dann, wenn es offenkundig ist, daß die Fortführung des Unternehmens zu einer Schädigung der Konkursgläubiger führen wird, ist das Unternehmen sofort zu schließen.‘ ErläutRV 612 BlgNR XXIV. GP: Die 90 Tage beginnen ‚mit der Vorlage des Vorschlags‘, im Sanierungsverfahren mit der Eröffnung; mit den Erstreckungen ist das Unternehmen ‚jedenfalls nach drei Jahren zu schließen‘.
 
@@ -39,9 +39,40 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 114a 0/3, § 115 2/26
 
 * **Verkauf nur als Ganzes** (§ 114a Abs 1 Satz 2): gerechnet für die Zeit bis zur Berichtstagsatzung; die Materialien sprechen von der ‚Prüfphase‘. Danach kann das Unternehmen auch in Teilen verkauft werden.
 * **Haftungserklärung unter dem Maß des § 115 Abs 2 Satz 2:** Sie kann nach Satz 1 trotzdem ausreichen; das Ergebnis ist `offen`.
-* **Anteiliger Betrag** (§ 115 Abs 2 Satz 2): der Verlust der letzten zwölf Monate, nach Monaten auf den Zeitraum der Fortführung umgelegt. Wie angebrochene Monate zählen, sagt das Gesetz nicht; die Zahl der Monate ist Eingabe.
+* **Anteiliger Betrag** (§ 115 Abs 2 Satz 2): der Verlust der letzten zwölf Monate, nach Monaten auf den Zeitraum der Fortführung umgelegt, von der Eröffnung bis zum Ende der Haftung. Wie angebrochene Monate zählen, sagt das Gesetz nicht. Das Modell zählt sie voll; wer mit weniger haftet, bekommt `offen`.
 * **Tag der Eröffnung:** Die Wirkungen beginnen am Tag nach der Bekanntmachung (§ 2). Ob Fristen „ab Eröffnung“ von diesem oder vom Tag der Bekanntmachung laufen, ist nicht geklärt; wo es darauf ankommt, ist das Ergebnis `offen`. Alle Fristen hier laufen bloß ab, sie verschieben sich nicht wegen eines Wochenendes.
 * **Ablehnende Beschlüsse** nach § 114b Abs 2: Das Rechtsmittel ist gegen „diese Beschlüsse“ ausgeschlossen, also gegen Fortführung und Fristeinräumung. Für die Ablehnung ist es `offen`.
+
+* **Schließung trotz Haftungserklärung:** § 115 Abs 2 spricht nur vom Ausfall der Insolvenzgläubiger. Sind die neuen Masseforderungen nicht gedeckt oder kann der Betrieb gar nicht weitergehen, ist nicht geklärt, ob eine genügende Haftungserklärung die Schließung trotzdem verhindert: `offen`.
+
+## Spannungen
+
+### Für die Schließung genügt hohe Wahrscheinlichkeit
+**Art:** Höchstgericht
+
+**Wortlaut:** § 115 Abs 1 (`NOR40117951`): „nur anordnen oder bewilligen“, „wenn auf Grund der Erhebungen feststeht, daß anders eine Erhöhung des Ausfalls, den die Insolvenzgläubiger erleiden, nicht vermeidbar ist“.
+
+**Rechtsprechung:** OGH RS0106331 (1 Ob 2050/96v, 1996), zur KO: »Das muß entgegen dem Wortlaut des § 115 Abs 1 KO nicht "feststehen", sondern es genügt bereits eine hohe Wahrscheinlichkeit, daß sich die Verluste der Konkursgläubiger durch eine allfällige Unternehmensfortführung mehren würden.«
+
+**Modell:** folgt dem Rechtssatz; die Eingabe `nurSoVermeidbar` von `schliessungErlaubt` ist `ja`, wenn es zumindest sehr wahrscheinlich ist.
+
+### Schließung zum Schutz neuer Massegläubiger
+**Art:** Ergänzung
+
+**Wortlaut:** § 115 Abs 1 (`NOR40117951`) nennt als Grund nur „eine Erhöhung des Ausfalls, den die Insolvenzgläubiger erleiden“.
+
+**Rechtsprechung:** OGH RS0106339 (1 Ob 2050/96v, 1996), zur KO: »§ 115 Abs 1 KO erlaubt keine Unternehmensfortführung, die aufgrund wahrscheinlicher und vorhersehbarer Umstände die Vermögensinteressen der mit dem Masseverwalter dann kontrahierenden Massegläubiger verletzen würden.«
+
+**Modell:** folgt dem Rechtssatz mit der eigenen Eingabe `neueUngedeckt`; mit einer genügenden Haftungserklärung ist das Ergebnis offen (`io_schliessung_faelle`).
+
+### Schließung, weil der Betrieb nicht weitergehen kann
+**Art:** Gerichte
+
+**Wortlaut:** § 115 Abs 1 (`NOR40117951`) erlaubt die Schließung „nur“ wegen einer sonst nicht vermeidbaren „Erhöhung des Ausfalls“.
+
+**Rechtsprechung:** OLG Wien 6 R 13/26i und 6 R 94/26a (2026), als Wiedergabe der Lehre: »So ist das Unternehmen zu schließen, wenn rechtliche« »oder faktische Hindernisse« bestehen.
+
+**Modell:** folgt den Entscheidungen, wenn es keine genügende Haftungserklärung gibt (Eingabe `hindernis`); mit einer solchen ist das Ergebnis offen. Eine Entscheidung des OGH ist nicht gefunden.
 
 ## Zeitlicher Bereich
 
@@ -218,8 +249,6 @@ structure Haftungserklaerung where
   formRichtig : Bool
   /-- Letzter Tag des Zeitraums, für den sie gilt. -/
   bis : Datum
-  /-- Länge dieses Zeitraums in Monaten. -/
-  monate : Nat
   /-- Höchstbetrag der Haftung. -/
   betrag : Nat
   /-- Verlust aus dem ordentlichen Betrieb in den letzten zwölf Monaten vor der Eröffnung; bei Gewinn 0. -/
@@ -231,25 +260,32 @@ structure Haftungserklaerung where
 /-- Letzter Tag des dritten Monats, der auf den Monat des Tages folgt. -/
 def endeDrittesFolgemonat (d : Datum) : Datum := Datum.ofTag ((Datum.plusMonate ⟨d.jahr, d.monat, 1⟩ 4).toTag - 1)
 
+/-- Monate von der Eröffnung bis zu einem späteren Tag; ein angebrochener Monat zählt voll. -/
+def angefangeneMonate (eroeffnung bis : Datum) : Nat :=
+  let m := bis.jahr * 12 + bis.monat - (eroeffnung.jahr * 12 + eroeffnung.monat)
+  if Datum.lt bis (eroeffnung.plusMonate m) then m else m + 1
+
 /-- § 115 Abs 2: Genügt die Erklärung, um die Schließung zu verhindern? Erreicht sie Mindestdauer und Mindestbetrag des Satzes 2, ja; bleibt sie darunter, ist es `offen`.
     * @key p115/abs2/satz1
     * @key p115/abs2/satz2 -/
 def Haftungserklaerung.genuegt (bekanntmachung : Datum) (h : Haftungserklaerung) : Wertung :=
   if !h.formRichtig then .nein
-  else h.bedenken.nicht.und (if beideTage bekanntmachung (fun d => Datum.le (endeDrittesFolgemonat d) h.bis) = .ja ∧ h.jahresverlust * h.monate ≤ h.betrag * 12 then .ja else .offen)
+  else h.bedenken.nicht.und (if beideTage bekanntmachung (fun d => Datum.le (endeDrittesFolgemonat d) h.bis && decide (h.jahresverlust * angefangeneMonate d h.bis ≤ h.betrag * 12)) = .ja then .ja else .offen)
 
-/-- Bekanntmachung am 10. März 2027, Jahresverlust 120.000 Euro: Haftung bis 30. Juni für vier Monate mit 40.000 Euro genügt. Ein Tag oder ein Cent weniger, und es ist offen. Am 31. März bekannt gemacht, ist offen, ob bis Juni oder Juli. -/
+/-- Bekanntmachung am 10. März 2027, Jahresverlust 120.000 Euro: Haftung bis 30. Juni, das sind vier angefangene Monate, mit 40.000 Euro genügt. Ein Tag oder ein Cent weniger, und es ist offen. Am 31. März bekannt gemacht, ist offen, ob bis Juni oder Juli. -/
 theorem io_haftungserklaerung :
-    let h : Haftungserklaerung := ⟨true, ⟨2027, 6, 30⟩, 4, 4000000, 12000000, .nein⟩
+    let h : Haftungserklaerung := ⟨true, ⟨2027, 6, 30⟩, 4000000, 12000000, .nein⟩
     let g := Haftungserklaerung.genuegt ⟨2027, 3, 10⟩
     g h = .ja ∧ g { h with bis := ⟨2027, 6, 29⟩ } = .offen ∧ g { h with betrag := 3999999 } = .offen ∧ g { h with formRichtig := false } = .nein ∧ g { h with bedenken := .ja } = .nein ∧ g { h with bedenken := .offen } = .offen ∧ g { h with jahresverlust := 0, betrag := 0 } = .ja ∧
-    h.genuegt ⟨2027, 3, 31⟩ = .offen ∧ { h with bis := ⟨2027, 7, 31⟩ }.genuegt ⟨2027, 3, 31⟩ = .ja ∧ endeDrittesFolgemonat ⟨2026, 11, 12⟩ = ⟨2027, 2, 28⟩ := by
+    h.genuegt ⟨2027, 3, 31⟩ = .offen ∧ { h with bis := ⟨2027, 7, 31⟩, betrag := 5000000 }.genuegt ⟨2027, 3, 31⟩ = .ja ∧ { h with bis := ⟨2027, 7, 31⟩, betrag := 4999999 }.genuegt ⟨2027, 3, 31⟩ = .offen ∧ g { h with bis := ⟨2027, 9, 30⟩ } = .offen ∧ g { h with betrag := 0 } = .offen ∧
+    angefangeneMonate ⟨2027, 3, 10⟩ ⟨2027, 7, 9⟩ = 4 ∧ angefangeneMonate ⟨2027, 3, 10⟩ ⟨2027, 7, 10⟩ = 5 ∧ angefangeneMonate ⟨2026, 11, 12⟩ ⟨2027, 2, 28⟩ = 4 ∧ endeDrittesFolgemonat ⟨2026, 11, 12⟩ = ⟨2027, 2, 28⟩ := by
   decide +kernel
 
-/-- § 115 Abs 1 Satz 1 mit RS0106331: Darf das Gericht das Unternehmen schließen? `nurSoVermeidbar`: Es ist zumindest sehr wahrscheinlich, dass der Ausfall der Gläubiger nur durch die Schließung nicht größer wird. `hindernis`: Der Betrieb kann aus rechtlichen oder tatsächlichen Gründen gar nicht weitergehen (OLG Wien 6 R 94/26a). `haftung`: Es gibt eine genügende Haftungserklärung; ohne Erklärung `nein`.
+/-- § 115 Abs 1 Satz 1 mit RS0106331 und RS0106339: Darf das Gericht das Unternehmen schließen? `nurSoVermeidbar`: Es ist zumindest sehr wahrscheinlich, dass der Ausfall der Insolvenzgläubiger nur durch die Schließung nicht größer wird. `neueUngedeckt`: Die Masseforderungen, die bei der Fortführung neu entstehen, sind voraussichtlich nicht gedeckt. `hindernis`: Der Betrieb kann aus rechtlichen oder tatsächlichen Gründen gar nicht weitergehen. `haftung`: Es gibt eine genügende Haftungserklärung; ohne Erklärung `nein`. Gegen die beiden mittleren Gründe ist ihre Wirkung nicht geklärt.
     * @key p115/abs1/satz1
     * @key p115/abs2/satz1 -/
-def schliessungErlaubt (nurSoVermeidbar haftung hindernis : Wertung) : Ausgang := befugnis ((nurSoVermeidbar.und haftung.nicht).oder hindernis)
+def schliessungErlaubt (nurSoVermeidbar neueUngedeckt hindernis haftung : Wertung) : Ausgang :=
+  befugnis ((nurSoVermeidbar.und haftung.nicht).oder ((neueUngedeckt.oder hindernis).und (if haftung = .nein then .ja else .offen)))
 
 /-- § 115 Abs 1 Satz 2: Muss das Gericht mit dem Beschluss noch warten? `glaubhaft`: Jemand hat bei der Vernehmung glaubhaft gemacht, dass der Nachteil abgewendet wird, etwa durch eine Haftungserklärung. `tage`: in wie vielen Tagen.
     * @key p115/abs1/satz2 -/
@@ -259,9 +295,10 @@ def beschlussAussetzen (glaubhaft : Wertung) (tage : Nat) : Ausgang := folgeWenn
     * @key p115/abs3 -/
 def wiedereroeffnungErlaubt (vermeidbar haftung : Wertung) : Ausgang := befugnis (vermeidbar.oder haftung)
 
-/-- Eine genügende Haftung schließt die Schließung aus und erlaubt die Wiedereröffnung. -/
+/-- Eine genügende Haftung verhindert die Schließung wegen des Ausfalls der Insolvenzgläubiger und erlaubt die Wiedereröffnung. Bei den anderen Gründen macht sie das Ergebnis offen. -/
 theorem io_schliessung_faelle :
-    schliessungErlaubt .ja .nein .nein = .besteht ∧ schliessungErlaubt .ja .ja .nein = .ausgeschlossen ∧ schliessungErlaubt .ja .offen .nein = .offen ∧ schliessungErlaubt .nein .nein .nein = .ausgeschlossen ∧ schliessungErlaubt .offen .nein .nein = .offen ∧ schliessungErlaubt .nein .ja .ja = .besteht ∧ beschlussAussetzen .ja 14 = .besteht ∧ beschlussAussetzen .ja 15 = .nichtGeregelt ∧ beschlussAussetzen .nein 3 = .nichtGeregelt ∧ beschlussAussetzen .offen 3 = .offen ∧
+    schliessungErlaubt .ja .nein .nein .nein = .besteht ∧ schliessungErlaubt .ja .nein .nein .ja = .ausgeschlossen ∧ schliessungErlaubt .ja .nein .nein .offen = .offen ∧ schliessungErlaubt .nein .nein .nein .nein = .ausgeschlossen ∧ schliessungErlaubt .offen .nein .nein .nein = .offen ∧
+    schliessungErlaubt .nein .ja .nein .nein = .besteht ∧ schliessungErlaubt .nein .ja .nein .ja = .offen ∧ schliessungErlaubt .nein .nein .ja .nein = .besteht ∧ schliessungErlaubt .nein .nein .ja .ja = .offen ∧ schliessungErlaubt .nein .offen .nein .nein = .offen ∧ beschlussAussetzen .ja 14 = .besteht ∧ beschlussAussetzen .ja 15 = .nichtGeregelt ∧ beschlussAussetzen .nein 3 = .nichtGeregelt ∧ beschlussAussetzen .offen 3 = .offen ∧
     wiedereroeffnungErlaubt .ja .nein = .besteht ∧ wiedereroeffnungErlaubt .nein .ja = .besteht ∧ wiedereroeffnungErlaubt .nein .nein = .ausgeschlossen ∧ wiedereroeffnungErlaubt .offen .nein = .offen := by
   decide
 

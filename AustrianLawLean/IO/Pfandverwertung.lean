@@ -17,9 +17,9 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: § 90 in `IO.
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 119 5/92, § 120 6/36, § 120a 0/2; VwGH und VfGH zur IO: je 0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 2114/96g, 8 Ob 60/13a, 8 Ob 36/15z, 3 Ob 171/03y, 8 Ob 131/12s, 8 Ob 75/26a, 17 Ob 2/26g, LG Linz 4 R 360/06z.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 119 5/92, § 120 6/36, § 120a 0/2; VwGH und VfGH zur IO: je 0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 2114/96g, 8 Ob 60/13a, 8 Ob 36/15z, 3 Ob 171/03y, 8 Ob 131/12s, 8 Ob 75/26a, 17 Ob 2/26g, LG für ZRS Graz 4 R 360/06z.
 
-* **OGH 8 Ob 2114/96g, RS0106142** (zur KO, zuletzt 2012): Der Pfandgläubiger, der widerspricht, muss behaupten und bescheinigen, dass die gerichtliche Veräußerung für ihn günstiger ist (so auch 8 Ob 131/12s). Bekäme er auch dort nichts, kann er den freien Verkauf nicht verhindern.
+* **OGH 8 Ob 2114/96g** (zur KO, 1996): Der Pfandgläubiger, der widerspricht, muss behaupten und bescheinigen, dass die gerichtliche Veräußerung für ihn günstiger ist (so auch 8 Ob 131/12s). **RS0106142** (zuletzt 2012) nennt die Absicht des Gesetzgebers: Wer auch bei einer gerichtlichen Veräußerung nichts bekäme, soll einen günstigeren freien Verkauf nicht verhindern können.
 * **OGH RS0065307** (zur KO, zuletzt 1998): Bestrittene Pfandrechte stehen, »solange sie nicht rechtskräftig festgestellt sind«, dem freihändigen Verkauf nicht entgegen.
 * **OGH 8 Ob 45/07m, RS0122108** (zur KO, 2007): Gegen die Genehmigung des Kaufvertrags hat der Pfandgläubiger kein Rechtsmittel.
 * **OGH 8 Ob 131/12s, RS0128526** (2012): Anordnungen nach § 120 Abs 3 »können nur vom Insolvenzgericht getroffen werden«; klagen kann der Verwalter nicht. Ist die Forderung nicht fällig, bleibt ihm nur die Einlösung nach Abs 1. Die Herausgabe lässt das Pfandrecht bestehen.
@@ -28,7 +28,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 119 5/92, § 120 6/36
 * **OGH 8 Ob 75/26a, RS0102114** (2026): Ein einzelner Insolvenzgläubiger kann die Freigabe »nur anregen«, auch wenn es keinen Ausschuss gibt. Rechte haben nur der Verwalter, der Schuldner und die einzelnen Mitglieder des Ausschusses.
 * **OGH 8 Ob 36/15z, RS0130117** (2015): Einzelne Insolvenzgläubiger können sie auch dann nicht bekämpfen, wenn der Schuldner sich selbst verwaltet. **RS0065271** (zuletzt 2019): Auch der Vermieter kann es nicht, wenn Mietrechte freigegeben werden.
 * **OGH 17 Ob 2/26g** (2026): Den Erlös des freihändigen Verkaufs verteilt das Insolvenzgericht nach den Regeln der Exekutionsordnung. Als Tag des Zuschlags gilt der Tag, an dem es den Vertrag genehmigt (RS0115420).
-* **LG Linz 4 R 360/06z, RGZ0000021** (zur KO, 2006): Nach 90 Tagen ist »keine neuerliche Interessenabwägung anzustellen«.
+* **LG für ZRS Graz 4 R 360/06z, RGZ0000021** (zur KO, 2006): Nach 90 Tagen ist »keine neuerliche Interessenabwägung anzustellen«.
 
 **Materialien** (Auslegungshilfe): ErläutRV 988 BlgNR XXI. GP zu § 119: Freiwillige Veräußerungen erzielen ‚in aller Regel einen höheren Erlös‘; die gerichtliche soll die Ausnahme sein, etwa wenn der freie Verkauf schon erfolglos versucht wurde.
 
@@ -50,6 +50,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 119 5/92, § 120 6/36
 
 ## Nicht modelliert
 
+* Die Sperre nach § 11 Abs 2 und 3 (`IO.Absonderung`): Gefährdet die Verwertung des Pfandes die Fortführung des Unternehmens, kann der Pfandgläubiger bis zu sechs Monate warten müssen. § 120a ist also nicht der einzige Aufschub.
 * Die einzelnen Abweichungen von der Exekutionsordnung (§ 119 Abs 2) und die Verlängerung des Pfandrechts nach § 256 Abs 2 EO (§ 120a Abs 1 Satz 3).
 
 Keine Rechtsauskunft. Siehe README.

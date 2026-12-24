@@ -1,4 +1,4 @@
-import AustrianLawLean.ZPO.FristenFestsetzung
+import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 
 /-!
@@ -54,8 +54,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.IO.Rechnungslegung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Wer was vorlegen muss (§ 121 Abs 1) -/
 
@@ -116,16 +116,16 @@ def laden : Beteiligter → Ausgang
   | .masseglaeubiger _ => .nichtGeregelt
   | _ => .besteht
 
-/-- § 121 Abs 3 mit 8 Ob 37/13v: Kann er die Rechnung bemängeln, in der Tagsatzung oder vorher schriftlich?
+/-- § 121 Abs 3 mit 8 Ob 37/13v: Kann er die Rechnung bemängeln, in der Tagsatzung oder vorher schriftlich? Massegläubiger nennt § 121 nicht; zu nicht betroffenen gibt es daher keine Regel.
     * @key p121/abs3 -/
 def bemaengeln : Beteiligter → Ausgang
-  | .masseglaeubiger betroffen => befugnis betroffen
+  | .masseglaeubiger betroffen => folgeWenn betroffen
   | _ => .besteht
 
 /-- Ein Lieferant mit offener Masseforderung wird nicht geladen, darf die Rechnung aber bemängeln. -/
 theorem io_rechnung_beteiligte :
     laden .verwalter = .besteht ∧ laden .ausschussmitglied = .besteht ∧ laden .schuldner = .besteht ∧ laden .insolvenzglaeubiger = .besteht ∧ laden (.masseglaeubiger .ja) = .nichtGeregelt ∧
-    bemaengeln .schuldner = .besteht ∧ bemaengeln .insolvenzglaeubiger = .besteht ∧ bemaengeln (.masseglaeubiger .ja) = .besteht ∧ bemaengeln (.masseglaeubiger .nein) = .ausgeschlossen ∧ bemaengeln (.masseglaeubiger .offen) = .offen := by
+    bemaengeln .schuldner = .besteht ∧ bemaengeln .insolvenzglaeubiger = .besteht ∧ bemaengeln (.masseglaeubiger .ja) = .besteht ∧ bemaengeln (.masseglaeubiger .nein) = .nichtGeregelt ∧ bemaengeln (.masseglaeubiger .offen) = .offen := by
   decide
 
 /-! ## Entscheidung (§ 122) -/

@@ -19,7 +19,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Folgen der Au
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 123 0/0, § 123a 1/0, § 123b 1/0, § 139 1/25; VwGH zur IO: je 0; VfGH zur IO: § 123b 4, sonst je 0. Je Norm sind höchstens die 20 jüngsten Rechtssätze gelesen; dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 17 Ob 2/26g, 8 Ob 84/18p, 8 Ob 288/98f, 8 Ob 334/98w, OLG Innsbruck 1 R 144/26z, OLG Wien 3 R 29/26w.
 
-* **OGH 17 Ob 2/26g, RS0143817** (2026): Befriedigung und Sicherstellung »stehen nicht wahlweise zur Verfügung«. Wer nicht zustimmt, ist so zu stellen, als ergäbe das Verfahren 100 %. Eine unstrittige, fällige und unbedingte Forderung ist deshalb zu bezahlen; sicherstellen genügt etwa bei einer bedingten. Zinsen ab der Eröffnung zählen dabei nicht mit, der Gläubiger kann sie aber nach der Aufhebung verlangen.
+* **OGH 17 Ob 2/26g, RS0143817** (2026): Befriedigung und Sicherstellung »stehen nicht wahlweise zur Verfügung«. Wer nicht zustimmt, ist so zu stellen, als ergäbe das Verfahren 100 %. Eine unstrittige, fällige und unbedingte Forderung ist deshalb zu bezahlen; sicherstellen genügt etwa bei einer bedingten. Das ist eine Nebenbemerkung (obiter): Die Aufhebung war dort trotz bloßer Sicherstellung schon rechtskräftig (Rz 21). Getragen hat das Ergebnis, was die Sicherheit abdeckt. Zinsen ab der Eröffnung zählen dabei nicht mit, der Gläubiger kann sie aber nach der Aufhebung verlangen.
 * **OGH RS0065224** (zur KO, zuletzt 2018): Der Verwalter kann die Aufhebung nur bekämpfen, soweit es um sein eigenes Honorar geht.
 * **OGH RS0043768** (zur KO, zuletzt 1998): Der Schuldner ist durch die Aufhebung nach der Schlussverteilung nicht beschwert, auch wenn noch nicht alle Forderungen geprüft sind.
 * **OGH 8 Ob 84/18p** (2018): Fehler des Verteilungsentwurfs sind gegen diesen geltend zu machen, nicht mehr gegen die Aufhebung.
@@ -41,6 +41,17 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 123 0/0, § 123a 1/0,
 * **Massegläubiger** (§ 123b Abs 1): Auch ihre Zustimmung kann nach Abs 2 ersetzt werden, weil dort allgemein von „eines Gläubigers“ die Rede ist.
 * **Tag des Antrags** (§ 123b): Beide Fristen, für die Anmeldung und für die Klage, müssen im Modell vor dem Tag des Antrags abgelaufen sein. Läuft eine erst danach ab, ist nach dem Ablauf neu zu prüfen.
 * **Sicherstellung einer bestrittenen Forderung**, deren Klage läuft: Sie wird bei 100 % Quote auch nur sichergestellt (§ 133 Abs 1); das Modell lässt die Sicherstellung daher genügen.
+
+## Spannungen
+
+### Sicherstellung genügt bei klaren Forderungen nicht
+**Art:** Einschränkung
+
+**Wortlaut:** § 123b Abs 2 (`NOR40118030`): „Der ausdrücklichen Zustimmung eines Gläubigers bedarf es nicht, wenn seine Forderung befriedigt oder beim Insolvenzverwalter sichergestellt worden ist“.
+
+**Rechtsprechung:** OGH 17 Ob 2/26g (2026), Rz 18, als Nebenbemerkung: Befriedigung und Sicherstellung »stehen nicht wahlweise zur Verfügung«. »Ist eine Insolvenzforderung unstrittig, fällig und unbedingt, muss sie voll befriedigt werden«.
+
+**Modell:** `Glaeubiger.keinHindernis` folgt der Entscheidung (`io_zustimmung_ersetzt`).
 
 ## Zeitlicher Bereich
 
@@ -102,7 +113,7 @@ structure Glaeubiger where
   stand : Forderungsstand
   deriving DecidableEq, Repr
 
-/-- § 123b Abs 2 mit 17 Ob 2/26g: Steht der Gläubiger der Aufhebung nicht entgegen? `antrag`: Tag, an dem die Aufhebung beantragt wird.
+/-- § 123b Abs 2 mit 17 Ob 2/26g (dort obiter): Steht der Gläubiger der Aufhebung nicht entgegen? `antrag`: Tag, an dem die Aufhebung beantragt wird.
     * @key p123b/abs2 -/
 def Glaeubiger.keinHindernis (g : Glaeubiger) (antrag : Datum) : Bool :=
   g.stimmtZu || g.bezahlt || (g.sichergestellt && g.stand ≠ .klar) || match g.stand with

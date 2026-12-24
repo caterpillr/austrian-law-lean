@@ -21,7 +21,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 125 2/23, § 125a 0/0
 
 * **OGH RS0121164** (zur KO, zuletzt 2007): Gegen die Höhe der Entlohnung gibt es keinen Revisionsrekurs an den OGH.
 * **OLG Graz 3 R 10/24a** (2024, unter Berufung auf OGH 8 Ob 64/16v): Einzelne Insolvenz- und Massegläubiger können die Entlohnung nicht bekämpfen.
-* **OGH 5 Ob 304/87, RS0064738** (zur KO, 1987): Bewilligte Vorschüsse sind zurückzuzahlen, soweit die rechtskräftig bestimmten Ansprüche sie nicht erreichen. **RS0064656**: Die Ansprüche werden »erst mit der feststellenden Entscheidung« fällig.
+* **OGH 5 Ob 304/87, RS0064738** (zur KO, 1987): Hat der Verwalter bewilligte Vorschüsse im Rahmen der vorhandenen Mittel entnommen, kommt eine Rückforderung nur in Betracht, wenn die rechtskräftig bestimmten Ansprüche sie nicht erreichen. **RS0064656**: Die Ansprüche werden »erst mit der feststellenden Entscheidung« fällig.
 * **OLG Wien 6 R 318/25s** (2026): Gegen einen Vorschuss gibt es »kein Rekursrecht«, weil er bei der endgültigen Bestimmung verrechnet wird. **OGH RS0065177** (zur KO, zuletzt 2007) geht dagegen davon aus, dass für die Anfechtung § 125 Abs 2 gilt, also ein Rekurs an die zweite Instanz möglich ist. Auch ein Teil der Lehre lässt ihn zu.
 * **OGH 8 Ob 120/24s** (2024): Auch eine Stundung der Entlohnung, die Verwalter und Schuldner vereinbaren, ist unwirksam. Dass ein Verzicht als zulässig angesehen wird, erwähnt der OGH; darauf kam es nicht an.
 
@@ -135,7 +135,7 @@ theorem io_entlohnung_rekursantwort :
 
 /-! ## Vorschüsse und Abreden (§ 125 Abs 3 und 5) -/
 
-/-- § 125 Abs 3 und RS0064738: Was bei der endgültigen Bestimmung noch zu zahlen und was zurückzuzahlen ist, in Cent.
+/-- § 125 Abs 3 und RS0064738: Was bei der endgültigen Bestimmung noch zu zahlen ist und bis zu welchem Betrag eine Rückforderung in Betracht kommt, in Cent.
     * @key p125/abs3 -/
 def abrechnung (bestimmt vorschuss : Nat) : Nat × Nat := (bestimmt - vorschuss, vorschuss - bestimmt)
 

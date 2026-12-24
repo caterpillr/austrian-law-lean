@@ -21,14 +21,15 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 132 1/3, § 136 0/5, 
 
 * **OGH 8 Ob 21/90, RS0064168** (zur KO, 1990): Seit der Eröffnung laufende Zinsen dürfen im Ausfall »nicht enthalten sein«; das steht heute in § 132 Abs 6.
 * **OGH 17 Ob 2/26g, RS0143816** (2026): § 132 Abs 3 (Gesellschaft und haftender Gesellschafter beide insolvent) »bezieht sich nur auf Abschlagsverteilungen«.
-* **OGH 5 Ob 172/72** (zur KO, 1972): Bestrittene Forderungen, die mangels Klage nicht zu berücksichtigen sind, halten die Schlussverteilung nicht auf. **8 Ob 84/18p, RS0112866** (zuletzt 2018): Läuft die Klagefrist noch, kann sofort verteilt werden; der Anteil wird sichergestellt und nach Ablauf der Frist nach § 138 verteilt.
+* **OGH 5 Ob 172/72** (zur KO, 1972): Bestrittene Forderungen, die mangels Klage nicht zu berücksichtigen sind, halten die Schlussverteilung nicht auf. **8 Ob 84/18p, RS0112866** (zuletzt 2018): Läuft die Klagefrist noch, kann sofort verteilt werden; der Anteil wird sichergestellt und nach Ablauf der Frist nach § 138 verteilt. Beide betreffen verspätet angemeldete Forderungen; wird rechtzeitig geklagt, ist auch dann nur sicherzustellen (siehe Spannungen).
 * **OGH 8 Ob 288/98f** (zur KO, 1998): Voraussetzung ist auch, dass alle fälligen Masseforderungen bezahlt sind und für die anderen das Geld da ist.
 * **OGH 8 Ob 232/00a, RS0114344** (zuletzt 2020): Eine Nachtragsverteilung gibt es auch nach einem Zahlungsplan. **8 Ob 65/16s, RS0131368** (zuletzt 2018): auch wenn es vorher keine Schlussverteilung gab, weil man kein Vermögen kannte.
 * **LG für ZRS Wien 46 R 216/14a, RWZ0000194** (zur KO, 2014): Dasselbe gilt nach der Restschuldbefreiung im Abschöpfungsverfahren.
 * **OGH 8 Ob 240/02f** (zur KO, 2003): Ein »reiner Quotenzwangsausgleich« (heute Sanierungsplan) kann »niemals zu einer Nachtragsverteilung führen«. Den Antrag können auch der frühere Verwalter und ein Gläubiger stellen; das Gericht kann nach 8 Ob 232/00a auch ohne Antrag vorgehen.
-* **OGH 8 Ob 132/12p** (2013): Nach einer Aufhebung mangels Vermögens (§ 123a) fehlt die Grundlage, nämlich der Schlussverteilungsentwurf; abschließend entschieden ist das nicht.
+* **OGH 8 Ob 132/12p** (2013): Das Gericht darf ein Verfahren nicht nach § 123a aufheben und zugleich eine bekannte, einbringliche Forderung weiter verwerten lassen; für die Nachtragsverteilung fehlte dann auch der Schlussverteilungsentwurf. Zu Vermögen, das erst nach einer solchen Aufhebung auftaucht, sagt die Entscheidung nichts.
 * **OGH 8 Ob 146/19g** (2020): Erfasst ist, was der Schuldner bis zur Annahme des Zahlungsplans erworben hat, auch wenn es erst später Geld bringt. Nur eine rechtskräftige Freigabe nach § 119 Abs 5 nimmt es aus.
-* **OGH 8 Ob 48/26f, RS0065354** (zuletzt 2026): Bis das Gericht die Nachtragsverteilung anordnet, kann der Schuldner frei verfügen. Eine »„fortwirkende“ Exekutionssperre gibt es nämlich nicht«.
+* **OGH RS0065354** (zuletzt 2026): Bis das Gericht die Nachtragsverteilung anordnet, kann der Schuldner frei verfügen.
+* **OGH 8 Ob 48/26f** (2026, Rz 11): Eine »„fortwirkende“ Exekutionssperre gibt es nämlich nicht«.
 * **OGH 8 Ob 80/06g, RS0121180, RS0114343** (zur KO, zuletzt 2006 und 2007): Der frühere Verwalter kommt wieder ins Amt; der Beschluss ist öffentlich bekannt zu machen. **RS0114699** (zur KO, 2001): Das Gericht kann einen Kostenvorschuss verlangen.
 * **OGH 8 Ob 112/25s** (2025): Sind noch Masseforderungen offen, gehen sie vor; für die Insolvenzgläubiger bleibt nur der Rest.
 * **OLG Innsbruck 1 R 134/25b** (2025): Der Schuldner muss sich äußern können, eine mündliche Verhandlung ist nicht nötig.
@@ -45,9 +46,21 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 132 1/3, § 136 0/5, 
 ## Auslegung
 
 * **Ausfall:** Forderung mit Zinsen bis zur Eröffnung minus Erlös, soweit er auf diese Forderung angerechnet wird. Was das Pfand an späteren Zinsen und Kosten deckt, gehört nicht in den eingegebenen Erlös.
-* **Klage vor Gericht anhängig** (§ 136 Abs 1): Über die Forderung ist nicht endgültig entschieden, die Schlussverteilung muss warten.
+* **Klage vor Gericht anhängig** (§ 136 Abs 1): Bei einer verspätet angemeldeten Forderung hält sie nach RS0112866 nicht auf, der Anteil wird sichergestellt. Für rechtzeitig angemeldete Forderungen ist das Ergebnis offen (siehe Spannungen).
 * **10 Euro** (§ 138 Abs 4): Das Modell scheidet einmal aus und verteilt dann neu. Die Bestimmung steht bei der Nachtragsverteilung und wird nur dort angewendet. Bekäme niemand 10 Euro, gibt es keine Verteilung; dann liegt der Verzicht nach Abs 3 nahe.
-* **Aufhebung ohne Verteilung** (§§ 123a, 123b): Ob eine Nachtragsverteilung möglich ist, gibt das Modell als offen aus.
+* **Höchstens die Forderung** (§ 138): Mehr als seine offene Forderung bekommt niemand. Wem ein Rest zusteht, sagt § 138 nicht; das Modell weist ihn nur aus.
+* **Aufhebung ohne Verteilung** (§§ 123a, 123b): Ob eine Nachtragsverteilung möglich ist, gibt das Modell als offen aus. § 138 Abs 2 spricht allgemein von der „Aufhebung des Insolvenzverfahrens“, Abs 1 verlangt aber einen Schlussverteilungsentwurf, und den gibt es dann nicht. Eine Entscheidung zu später entdecktem Vermögen ist nicht gefunden.
+
+## Spannungen
+
+### Die Schlussverteilung wartet nicht auf das Ende eines Prozesses über eine verspätet angemeldete Forderung
+**Art:** Höchstgericht
+
+**Wortlaut:** § 136 Abs 1 (`NOR40236975`): „Ist die Masse vollständig verwertet und über sämtliche bestrittenen Forderungen endgültig entschieden, so ist nach Feststellung der Ansprüche des Insolvenzverwalters und Genehmigung der Schlußrechnung die Schlußverteilung vorzunehmen.“
+
+**Rechtsprechung:** OGH RS0112866 (zuletzt 8 Ob 84/18p, 2018), zu verspätet angemeldeten Forderungen: »muss abgewartet werden, ob der Konkursgläubiger die Klage innerhalb der Frist einbringt. Ist dies der Fall, ist die Forderung in der Schlussverteilung gemäß § 131 Abs 1 KO sicherzustellen.«
+
+**Modell:** Bei verspäteter Anmeldung folgt `haeltAuf` dem Rechtssatz, bei rechtzeitiger ist das Ergebnis offen (`io_schlussverteilung`).
 
 ## Zeitlicher Bereich
 
@@ -121,8 +134,8 @@ theorem io_ausfall_ausgleich :
 inductive Streitstand where
   /-- Endgültig entschieden. -/
   | entschieden
-  /-- Die Klage ist anhängig. -/
-  | klageAnhaengig
+  /-- Die Klage ist anhängig. `verspaetet`: Die Forderung wurde verspätet angemeldet und erst in einer besonderen Prüfungstagsatzung bestritten. -/
+  | klageAnhaengig (verspaetet : Bool)
   /-- Die Klagefrist läuft noch. -/
   | klagefristOffen
   /-- Die Klagefrist ist ohne Klage abgelaufen. -/
@@ -131,9 +144,11 @@ inductive Streitstand where
   | sichergestellt
   deriving DecidableEq, Repr
 
-/-- § 136 Abs 1 und § 137 Abs 1: Hält diese Forderung die Schlussverteilung auf?
+/-- § 136 Abs 1 und § 137 Abs 1: Hält diese Forderung die Schlussverteilung auf? Bei verspäteter Anmeldung nicht (RS0112866), ihr Anteil wird sichergestellt.
     * @key p137/abs1 -/
-def haeltAuf (s : Streitstand) : Bool := s = .klageAnhaengig
+def haeltAuf : Streitstand → Wertung
+  | .klageAnhaengig false => .offen
+  | _ => .nein
 
 /-- Was vor der Schlussverteilung erledigt sein muss. -/
 structure Stand where
@@ -153,12 +168,12 @@ structure Stand where
     * @key p136/abs1
     * @nicht-modelliert p136/abs2: Verteilungsentwurf, siehe `IO.Verteilung` (`weg`).
     * @nicht-modelliert p136/abs3: Verweis auf §§ 130 bis 135. -/
-def schlussverteilung (s : Stand) : Ausgang := befugnis (Wertung.ofBool (s.verwertet && s.entlohnungFestgestellt && s.rechnungGenehmigt && s.masseforderungenGedeckt && !s.forderungen.any haeltAuf))
+def schlussverteilung (s : Stand) : Ausgang := befugnis (Wertung.ofBool (s.verwertet && s.entlohnungFestgestellt && s.rechnungGenehmigt && s.masseforderungenGedeckt) |>.und ((s.forderungen.map haeltAuf).foldr Wertung.oder .nein).nicht)
 
-/-- Nur ein laufender Prozess über eine Forderung hält auf. -/
+/-- Ein laufender Prozess über eine rechtzeitig angemeldete Forderung macht das Ergebnis offen, alles andere hält nicht auf. -/
 theorem io_schlussverteilung :
-    let s : Stand := ⟨true, true, true, true, [.entschieden, .klagefristOffen, .keineKlage, .sichergestellt]⟩
-    schlussverteilung s = .besteht ∧ schlussverteilung { s with forderungen := [.entschieden, .klageAnhaengig] } = .ausgeschlossen ∧ schlussverteilung { s with verwertet := false } = .ausgeschlossen ∧ schlussverteilung { s with entlohnungFestgestellt := false } = .ausgeschlossen ∧ schlussverteilung { s with rechnungGenehmigt := false } = .ausgeschlossen ∧ schlussverteilung { s with masseforderungenGedeckt := false } = .ausgeschlossen := by
+    let s : Stand := ⟨true, true, true, true, [.entschieden, .klagefristOffen, .keineKlage, .sichergestellt, .klageAnhaengig true]⟩
+    schlussverteilung s = .besteht ∧ schlussverteilung { s with forderungen := [.klageAnhaengig false, .entschieden] } = .offen ∧ schlussverteilung { s with verwertet := false, forderungen := [.klageAnhaengig false] } = .ausgeschlossen ∧ schlussverteilung { s with verwertet := false } = .ausgeschlossen ∧ schlussverteilung { s with entlohnungFestgestellt := false } = .ausgeschlossen ∧ schlussverteilung { s with rechnungGenehmigt := false } = .ausgeschlossen ∧ schlussverteilung { s with masseforderungenGedeckt := false } = .ausgeschlossen := by
   decide
 
 /-- § 137 Abs 2: Muss der Betrag bei der Schlussverteilung bei Gericht erlegt werden? `wertlos`: Die Bedingung tritt so unwahrscheinlich ein, dass die Forderung jetzt nichts wert ist.
@@ -225,20 +240,21 @@ theorem io_nachtrag_vermoegen :
     * @key p138/abs3 -/
 def demSchuldnerLassen (geringfuegig : Wertung) : Ausgang := befugnis geringfuegig
 
-/-- Jede Forderung bekommt ihren Anteil, auf Cent abgerundet. -/
-def anteile (masse : Nat) (l : List Nat) : List Nat := l.map fun f => masse * f / l.sum
+/-- Jede offene Forderung bekommt ihren Anteil, auf Cent abgerundet und höchstens den ganzen Betrag. -/
+def anteile (masse : Nat) (l : List Nat) : List Nat := l.map fun f => min f (masse * f / l.sum)
 
-/-- § 138 Abs 4: Nachträgliche Verteilung in Cent. Wer weniger als 10 Euro bekäme, fällt weg; sein Teil geht an die anderen.
+/-- § 138 Abs 4: Nachträgliche Verteilung in Cent: (was jeder bekommt, was übrig bleibt). `l`: die noch offenen Forderungen. Wer weniger als 10 Euro bekäme, fällt weg; sein Teil geht an die anderen, aber höchstens bis zu ihrer Forderung. Übrig bleiben Rundungscent, alles, wenn niemand 10 Euro bekäme, oder ein Überschuss. Wem er zusteht, regelt § 138 nicht.
     * @key p138/abs4/satz1
     * @key p138/abs4/satz2 -/
-def nachtraeglichVerteilen (masse : Nat) (l : List Nat) : List Nat :=
-  let bleibt := fun f => decide (1000 ≤ masse * f / l.sum)
+def nachtraeglichVerteilen (masse : Nat) (l : List Nat) : List Nat × Nat :=
+  let bleibt := fun f => decide (1000 ≤ min f (masse * f / l.sum))
   let rest := l.filter bleibt
-  l.map fun f => if bleibt f then masse * f / rest.sum else 0
+  let bekommt := l.map fun f => if bleibt f then min f (masse * f / rest.sum) else 0
+  (bekommt, masse - bekommt.sum)
 
-/-- 1.000 Euro für Forderungen von 60.000, 39.500 und 500 Euro: Der dritte bekäme 5 Euro und fällt weg. Auch 9,99 Euro sind zu wenig, 10 Euro genügen. -/
+/-- 1.000 Euro für Forderungen von 60.000, 39.500 und 500 Euro: Der dritte bekäme 5 Euro und fällt weg. Auch 9,99 Euro sind zu wenig, 10 Euro genügen. Sind 10.000 Euro da und nur 1.000 Euro offen, bleiben 9.000 Euro übrig. -/
 theorem io_kleinbetraege :
-    anteile 100000 [6000000, 3950000, 50000] = [60000, 39500, 500] ∧ nachtraeglichVerteilen 100000 [6000000, 3950000, 50000] = [60301, 39698, 0] ∧ nachtraeglichVerteilen 100000 [9900000, 100000] = [99000, 1000] ∧ nachtraeglichVerteilen 100000 [99001, 999] = [100000, 0] ∧ nachtraeglichVerteilen 900 [100000, 200000] = [0, 0] ∧ demSchuldnerLassen .ja = .besteht ∧ demSchuldnerLassen .nein = .ausgeschlossen ∧ demSchuldnerLassen .offen = .offen := by
+    anteile 100000 [6000000, 3950000, 50000] = [60000, 39500, 500] ∧ nachtraeglichVerteilen 100000 [6000000, 3950000, 50000] = ([60301, 39698, 0], 1) ∧ nachtraeglichVerteilen 100000 [9900000, 100000] = ([99000, 1000], 0) ∧ nachtraeglichVerteilen 100000 [99001, 999] = ([99001, 0], 999) ∧ nachtraeglichVerteilen 900 [100000, 200000] = ([0, 0], 900) ∧ nachtraeglichVerteilen 1000000 [100000] = ([100000], 900000) ∧ nachtraeglichVerteilen 100000 [100000] = ([100000], 0) ∧ nachtraeglichVerteilen 200000 [99001, 999] = ([99001, 0], 100999) ∧ anteile 200000 [99001, 999] = [99001, 999] ∧ demSchuldnerLassen .ja = .besteht ∧ demSchuldnerLassen .nein = .ausgeschlossen ∧ demSchuldnerLassen .offen = .offen := by
   decide
 
 end AustrianLawLean.IO.Schlussverteilung

@@ -45,6 +45,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 128 0/0, § 129 0/2, 
 
 * **14 Tage** (§ 130 Abs 1): ab der Verständigung, mit der Verschiebung nach § 126 Abs 2 ZPO (§ 252 IO). Ohne Verständigung läuft die Frist gegen den Schuldner nicht.
 * **Auslandsquote:** Das Modell rechnet die gemeinsame Quote aus, die mit dem Geld im Inland erreichbar ist. Wer im Ausland schon mehr hat, bekommt nichts, muss nach § 128 Abs 2a aber auch nichts zurückzahlen. Beträge sind auf Cent abgerundet.
+* **Insolvenzverfahren in einem anderen Mitgliedstaat der EU:** Dort gilt Art 23 Abs 2 EuInsVO 2015 unmittelbar. Er vergleicht nur Gläubiger desselben Ranges oder derselben Gruppe. Das Ergebnis ist dasselbe, wenn die Liste nur Gläubiger eines Ranges enthält; davon geht `mitVorherigerQuote` aus.
 * **Nachrangige Forderungen** (§ 131 Abs 2): Sie kommen erst dran, wenn der volle Betrag der bestrittenen vorrangigen Forderung erlegt ist.
 
 ## Zeitlicher Bereich
@@ -94,7 +95,7 @@ structure Teilnehmer where
   erhalten : Nat
   deriving DecidableEq, Repr
 
-/-- Die gemeinsame Quote als Bruch (Zähler, Nenner), wenn `masse` und alles bisher Erhaltene auf diese Gläubiger verteilt würde. -/
+/-- Die gemeinsame Quote als Bruch (Zähler, Nenner), wenn `masse` und alles bisher Erhaltene auf diese Gläubiger verteilt würde. Alle haben denselben Rang. -/
 def gemeinsameQuote (masse : Nat) (l : List Teilnehmer) : Nat × Nat := (masse + (l.map (·.erhalten)).sum, (l.map (·.forderung)).sum)
 
 /-- Lässt weg, wer schon mehr hat als die gemeinsame Quote. -/
