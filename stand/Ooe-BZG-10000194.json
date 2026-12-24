@@ -1,0 +1,51 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000194",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö BZG",
+      "gesetzesnummer": "10000194",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO12002425",
+      "hash": "sha256:1865c33eb61a23a37ad1c7bec1c9a641730fd223b12e52970a67f69dac2a729c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "gesetzesnummer": "10000194",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO12002430",
+      "hash": "sha256:5e8f0197562d02e8e8d5812fee9f1fa7f7a83b923de139f1fe5224591e9b155a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Oö BZG",
+      "gesetzesnummer": "10000194",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO12002431",
+      "hash": "sha256:37b3be7368f838c208b50673416c1bb060c3c3eefd71fd441d1cae80c2b5ac34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/OoeBZG/Bienenstand.lean"
+      ]
+    }
+  ]
+}

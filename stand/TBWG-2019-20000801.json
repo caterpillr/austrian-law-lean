@@ -1,0 +1,54 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000801",
+  "indizes": [
+    "6320 Bienenzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "TBWG 2019",
+      "gesetzesnummer": "20000801",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40043517",
+      "hash": "sha256:09f881604df0af315410cd71c3caa8a58562c2fb5dab7c52dc3e6fb0852346b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "gesetzesnummer": "20000801",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40053553",
+      "hash": "sha256:f08cc3eca2d5766c8ef56aaa9e4eb5326e6530c7c965aa9ec2e3a6e5260b0e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Bienenstand.lean"
+      ],
+      "historisch": [
+        "LTI40043518"
+      ]
+    },
+    {
+      "kurz": "TBWG 2019",
+      "gesetzesnummer": "20000801",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40053557",
+      "hash": "sha256:e38e4d7abe8d453e0385dd8f0498867a94e0a8afab2ccdb840674ed3342e86f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TirBWG/Bienenstand.lean"
+      ]
+    }
+  ]
+}
