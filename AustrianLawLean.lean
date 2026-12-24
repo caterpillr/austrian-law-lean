@@ -1918,6 +1918,7 @@ import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.Fragen.VersicherungBeendigung
 import AustrianLawLean.Fragen.VersicherungReise
+import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
@@ -2879,6 +2880,7 @@ import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
+import AustrianLawLean.NOeLVBG.Kuendigung
 import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOeProstG.Querschnitt
@@ -2924,6 +2926,7 @@ import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
+import AustrianLawLean.OoeLVBG.Kuendigung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeProstG.Querschnitt
@@ -3083,6 +3086,7 @@ import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
+import AustrianLawLean.SbgLVBG.Kuendigung
 import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten

@@ -1757,6 +1757,7 @@ FRAGEN_GRUPPE = {
     "SchischulVerband": 2,  # AustrianLawLean/Fragen/SchischulVerband.lean
     "Koerpermaterial": 1,  # AustrianLawLean/Fragen/Koerpermaterial.lean (wie Organspende)
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
+    "Vertragsbedienstete": 2,  # AustrianLawLean/Fragen/Vertragsbedienstete.lean (Landesrecht: Landes-Vertragsbedienstete)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
     "Angehoerigenbuergschaft": 4,  # AustrianLawLean/Fragen/Angehoerigenbuergschaft.lean (wie Konsumentenschutz)
