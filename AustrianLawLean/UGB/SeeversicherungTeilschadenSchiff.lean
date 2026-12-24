@@ -43,11 +43,11 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 
 * **Befund:** Beim Teilschaden am Schiff zählen die Ausbesserungskosten, soweit die Schäden den Versicherer treffen, mit Abzug ‚neu für alt‘ (`schaden_872`).
 * **Befund:** Ist das Schiff als nicht reparierbar oder nicht reparaturwürdig festgestellt, darf der Versicherte es öffentlich verkaufen; der Schaden ist dann Versicherungswert weniger Erlös, und der Versicherer haftet auch dafür, dass der Kaufpreis eingeht (`verkauf_873`).
-* **Befund:** Wer schon zu reparieren begonnen hat, kann bei später entdeckten erheblichen Schäden noch verkaufen; die Reparaturkosten ersetzt der Versicherer nur, soweit sie den Erlös erhöht haben (`nachtraeglich_874`).
+* **Befund:** Wer schon zu reparieren begonnen hat, kann noch verkaufen, wenn erst später erhebliche Schäden entdeckt werden, die ihm ohne sein Verschulden unbekannt geblieben waren; die Reparaturkosten ersetzt der Versicherer nur, soweit sie den Erlös erhöht haben (`nachtraeglich_874`).
 
 ## Nicht modelliert
 
-* Ob eine Beschädigung dem Versicherer zur Last fällt, ist Eingabe (§§ 815 ff, andere Pakete).
+* Ob eine Beschädigung dem Versicherer zur Last fällt, ist Eingabe (siehe `SeeversicherungGefahren`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,20 +98,23 @@ def schaden872 (waehrendDerReise : Bool) (schadenstag : Datum) (posten : List Po
 def verkaufsrecht873 (unfaehigkeitFestgestellt unwuerdigkeitFestgestellt : Wertung) : Wertung :=
   Wertung.oder unfaehigkeitFestgestellt unwuerdigkeitFestgestellt
 
-/-- § 873 Abs 1 zweiter Halbsatz: Im Fall des Verkaufs ist der Schaden der Versicherungswert weniger den Reinerlös, nie negativ. ‚none‘: nicht verkauft (oder offen).
+/-- § 873 Abs 1 zweiter Halbsatz: Im Fall des Verkaufs ist der Schaden der Versicherungswert weniger den Reinerlös, nie negativ. Gemeint ist der Verkauf nach dem ersten Halbsatz: mit Verkaufsrecht (`verkaufsrecht873`, Feststellung auf dem Weg des § 530) und öffentlich. ‚none‘: eine dieser Voraussetzungen fehlt oder ist offen; dann gilt diese Rechnung nicht.
 
 @key 10001702/p873/abs1 -/
-def schaden873 (verkauft : Wertung) (reinerloesCent versicherungswertCent : Nat) : Option Nat :=
-  if verkauft = .ja then some (versicherungswertCent - reinerloesCent) else none
+def schaden873 (verkaufsrecht oeffentlich verkauft : Wertung) (reinerloesCent versicherungswertCent : Nat) : Option Nat :=
+  if Wertung.und verkaufsrecht (Wertung.und oeffentlich verkauft) = .ja
+  then some (versicherungswertCent - reinerloesCent) else none
 
-/-- § 873 Abs 2 erster Halbsatz (ebenso § 877 Abs 2 für Güter): Die Gefahr endet erst mit dem Verkauf; am Tag des Verkaufs ohne Uhrzeit offen. ‚ja‘: die Gefahr läuft noch.
+/-- § 873 Abs 2 erster Halbsatz (ebenso § 877 Abs 2 für Güter): Die Gefahr endet erst mit dem Verkauf; am Tag des Verkaufs ohne Uhrzeit offen. ‚ja‘: die Gefahr läuft noch. `verkaufsfall`: Es liegt der Fall des § 873 (festgestellt, Verkauf nach diesem Recht betrieben) oder des § 877 (Verkauf der Güter infolge eines Unfalls) vor. Sonst ‚offen‘: Dann richtet sich das Ende der Gefahr nach anderen Vorschriften (§§ 823 ff), nicht nach diesem Absatz.
 
 @key 10001702/p873/abs2
 @key 10001702/p877/abs2 -/
-def gefahrLaeuft873 (verkauf : Option Datum) (tag : Datum) : Wertung :=
-  match verkauf with
-  | none => .ja
-  | some v => if Datum.lt tag v then .ja else if Datum.lt v tag then .nein else .offen
+def gefahrLaeuft873 (verkaufsfall : Wertung) (verkauf : Option Datum) (tag : Datum) : Wertung :=
+  if verkaufsfall = .ja then
+    match verkauf with
+    | none => .ja
+    | some v => if Datum.lt tag v then .ja else if Datum.lt v tag then .nein else .offen
+  else .offen
 
 /-- § 873 Abs 2 zweiter Halbsatz (ebenso § 877 Abs 2): Der Versicherer haftet für den Eingang des Kaufpreises: was davon nicht eingeht.
 
@@ -158,13 +161,17 @@ theorem schaden_872 :
 /-- **Befund (§ 873 Abs 1, 2):** Nur festgestellt darf verkauft werden; Schaden ist Wert weniger Reinerlös; Gefahr bis zum Verkauf; Kaufpreisausfall. -/
 theorem verkauf_873 :
     verkaufsrecht873 .ja .nein = .ja ∧ verkaufsrecht873 .nein .ja = .ja ∧ verkaufsrecht873 .nein .nein = .nein ∧
-      verkaufsrecht873 .offen .nein = .offen ∧ schaden873 .ja 3000 10000 = some 7000 ∧ schaden873 .ja 12000 10000 = some 0 ∧
-      schaden873 .nein 3000 10000 = none ∧ gefahrLaeuft873 none ⟨2026, 3, 1⟩ = .ja ∧
-      gefahrLaeuft873 (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ = .ja ∧ gefahrLaeuft873 (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = .offen ∧
-      gefahrLaeuft873 (some ⟨2026, 2, 28⟩) ⟨2026, 3, 1⟩ = .nein ∧ ausfallKaufpreis873Cent 3000 2000 = 1000 := by decide
+      verkaufsrecht873 .offen .nein = .offen ∧ schaden873 .ja .ja .ja 3000 10000 = some 7000 ∧
+      schaden873 .ja .ja .ja 12000 10000 = some 0 ∧ schaden873 .ja .ja .nein 3000 10000 = none ∧
+      schaden873 .nein .ja .ja 3000 10000 = none ∧ schaden873 .ja .nein .ja 3000 10000 = none ∧
+      schaden873 .offen .ja .ja 3000 10000 = none ∧ gefahrLaeuft873 .ja none ⟨2026, 3, 1⟩ = .ja ∧
+      gefahrLaeuft873 .nein none ⟨2026, 3, 1⟩ = .offen ∧ gefahrLaeuft873 .offen none ⟨2026, 3, 1⟩ = .offen ∧
+      gefahrLaeuft873 .nein (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ = .offen ∧
+      gefahrLaeuft873 .ja (some ⟨2026, 3, 2⟩) ⟨2026, 3, 1⟩ = .ja ∧ gefahrLaeuft873 .ja (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = .offen ∧
+      gefahrLaeuft873 .ja (some ⟨2026, 2, 28⟩) ⟨2026, 3, 1⟩ = .nein ∧ ausfallKaufpreis873Cent 3000 2000 = 1000 := by decide
 
 /-- **Befund (§ 873 Abs 1):** Der Schaden ist nie höher als der Versicherungswert. -/
-theorem schaden_873_deckel (v : Wertung) (r w s : Nat) (h : schaden873 v r w = some s) : s ≤ w := by
+theorem schaden_873_deckel (a b v : Wertung) (r w s : Nat) (h : schaden873 a b v r w = some s) : s ≤ w := by
   unfold schaden873 at h
   split at h
   · cases h; omega

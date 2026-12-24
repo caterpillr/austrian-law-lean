@@ -1,15 +1,17 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.UGB.SeeversicherungAbrechnung
+import AustrianLawLean.UGB.SeeversicherungHavereiLast
 
 /-!
 # Seeversicherung: Die Klauseln ‚für behaltene Ankunft‘ und ‚außer im Strandungsfall‘ (§§ 850 bis 853 UGB)
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 850 (`NOR12022387`), § 851 (`NOR12022388`), § 852 (`NOR12022389`), § 853 (`NOR12022390`).
 
-Weiter zitiert: § 834 (`NOR12022371`), § 845 (`NOR12022382`), § 186 VersVG (`NOR12037726`).
+Weiter zitiert: § 834 (`NOR12022371`), § 845 (`NOR12022382`), § 847 (`NOR12022384`), § 186 VersVG (`NOR12037726`).
 
 Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Vierter Titel ‚Umfang der Gefahr‘. Laut RIS in Kraft seit 1. März 1939; je eine gespeicherte Fassung. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG).
 
-**Schnittstellen.** Die vier Posten des § 834 und die drei Prozent des § 845 rechnet das Modul zum Umfang der Gefahr; hier sind die Posten nur benannt (`Posten834`), die Grenze von drei Prozent ist nachgerechnet (`ueberDreiProzent`). § 852 benützt dieselbe Funktion wie § 851: Eingabe ist dann, ob der Schaden aus Bruch entsteht.
+**Schnittstellen.** Die Posten des § 834 sind die des Moduls zur Haverei (`SeeversicherungHavereiLast.Posten834`), die Grenze von drei Prozent rechnet `SeeversicherungAbrechnung.ueberschreitetFranchise`. § 852 benützt dieselbe Funktion wie § 851: Eingabe ist dann, ob der Schaden aus Bruch entsteht.
 
 Zitate:
 * **§ 850 UGB:**
@@ -45,13 +47,14 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 850 Abs 1 nennt nur das frühere Ende der Gefahr; ob sie in anderen Fällen noch früher endet, sagt er nicht.
 * § 853 ist eine Definition: Fehlt ein Merkmal, rechnet das Modell keine Strandung im Sinne der §§ 851, 852.
-* § 851 Abs 2 sagt ‚jede‘ Beschädigung über drei Prozent; das Modell prüft jede Beschädigung für sich und nimmt den Versicherungswert als Bezugsgröße (§ 845 Abs 1), ohne die Ermittlungskosten.
+* § 851 Abs 2 sagt ‚jede‘ Beschädigung über drei Prozent, die infolge eines solchen Seeunfalls entstanden ist. Das Modell misst je Unfall: Der Aufrufer gibt den Schaden des ganzen Unfalls zusammen ein, nicht je beschädigtem Stück (Lesart; Gegenlesart: jede Beschädigung für sich). Bezugsgröße ist der Versicherungswert (§ 845 Abs 1), ohne die Ermittlungskosten.
+* § 847 (vereinbarte Prozente) ändert nach seinem Wortlaut die §§ 845 und 846; ob eine Abrede auch auf die drei Prozent des § 851 wirkt, sagt das Gesetz nicht, das Modell bleibt bei drei.
 * Ob die Vermutung des § 851 Abs 2 Satz 2 widerlegt ist, ist eine Eingabe.
 
 ## Befunde
 
-* **Befund:** Mit ‚für behaltene Ankunft‘ haftet der Versicherer nur, wenn das Schiff total verloren, abandonniert (gegen die volle Summe dem Versicherer überlassen) oder vor dem Ziel nach einem Unfall als irreparabel verkauft wird; bei Gütern nur, wenn sie infolge eines Unfalls nicht ankommen. Angekommene Güter sind nicht gedeckt (`schiff_850`, `gueter_850`). Die Beiträge zur großen Haverei (gemeinsam getragene Schäden) und die Rettungskosten zahlt er dabei nie.
-* **Befund:** ‚Frei von Beschädigung (oder Bruch) außer im Strandungsfall‘: Schäden durch Beschädigung zahlt der Versicherer nur nach Strandung (auf Grund gelaufen) oder gleichgestelltem Unfall, nur für dessen Folgen und nur über drei Prozent. Was ohne Beschädigung entsteht oder durch Feuer oder Beschuss, bleibt gedeckt (`strandungsfall_851`, `sonstiger_und_feuer_851`).
+* **Befund:** Mit ‚für behaltene Ankunft‘ haftet der Versicherer nur, wenn das Schiff total verloren, abandonniert (gegen die volle Summe dem Versicherer überlassen) oder vor dem Ziel nach einem Unfall verkauft wird, weil es nicht reparierbar oder nicht reparaturwürdig ist; bei Gütern nur, wenn sie infolge eines Unfalls nicht ankommen. Angekommene Güter sind nicht gedeckt (`schiff_850`, `gueter_850`). Die Beiträge zur großen Haverei (gemeinsam getragene Schäden) und die Rettungskosten zahlt er dabei nie.
+* **Befund:** ‚Frei von Beschädigung (oder Bruch) außer im Strandungsfall‘: Schäden durch Beschädigung zahlt der Versicherer nur nach Strandung (auf Grund gelaufen) oder gleichgestelltem Unfall, nur für dessen Folgen und nur über drei Prozent. Was ohne Beschädigung entsteht ebenso Schäden durch Beschuss, durch Feuer ohne Selbstentzündung und durch dessen Löschung, bleibt gedeckt (`strandungsfall_851`, `sonstiger_und_feuer_851`).
 * **Befund:** Nach der Definition ist es keine Strandung, wenn das Schiff bloß mit gewöhnlichen Manövern wieder flott wird und keinen erheblichen Schaden erlitten hat (`strandung_853_beispiele`).
 
 ## Nicht modelliert
@@ -67,6 +70,8 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UGB.SeeversicherungKlauseln
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.UGB.SeeversicherungAbrechnung (ueberschreitetFranchise)
+open AustrianLawLean.UGB.SeeversicherungHavereiLast (Posten834)
 
 /-- Wirkung einer Vertragsklausel auf die Haftung des Versicherers. -/
 inductive Deckung where
@@ -124,18 +129,6 @@ def beschaedigungAngekommener850 (gueterErreichenHafen : Wertung) : Deckung :=
 
 /-! ## Die in § 834 genannten Beiträge, Aufopferungen und Kosten -/
 
-/-- Die vier Posten des § 834, auf den §§ 850 Abs 3 und 851 Abs 3 verweisen (§ 834 selbst rechnet das Modul zum Umfang der Gefahr). -/
-inductive Posten834 where
-  /-- Nr. 1: Beiträge zur großen Haverei. -/
-  | beitragGrosseHaverei
-  /-- Nr. 2: Aufopferungen, die zur großen Haverei gehören würden. -/
-  | aufopferung
-  /-- Nr. 3: sonstige Rettungs- und Abwendungskosten. `zurAbwendungEigenenVerlustes`: aufgewendet zur Abwendung eines dem Versicherer zur Last fallenden Verlustes. -/
-  | rettungskosten (zurAbwendungEigenenVerlustes : Wertung)
-  /-- Nr. 4: Kosten der Ermittlung und Feststellung des Schadens. -/
-  | ermittlungskosten
-  deriving DecidableEq, Repr
-
 /-- Die Klauseln dieses Moduls. -/
 inductive Klausel where
   | behalteneAnkunft
@@ -143,16 +136,16 @@ inductive Klausel where
   | freiVonBruchAusserStrandung
   deriving DecidableEq, Repr
 
-/-- § 850 Abs 3: Bei ‚für behaltene Ankunft‘ trägt der Versicherer die Posten in keinem Fall. §§ 851 Abs 3 Satz 2, 852: Bei den beiden anderen Klauseln bleiben Nr. 1, 2 und 4 immer, Nr. 3 nur, wenn zur Abwendung eines ihm zur Last fallenden Verlustes verausgabt.
+/-- § 850 Abs 3: Bei ‚für behaltene Ankunft‘ trägt der Versicherer die Posten des § 834 in keinem Fall. §§ 851 Abs 3 Satz 2, 852: Bei den beiden anderen Klauseln bleiben Nr. 1, 2 und 4 immer, Nr. 3 nur, wenn zur Abwendung eines ihm zur Last fallenden Verlustes verausgabt (`zurAbwendungEigenenVerlustes`, nur für Nr. 3 von Bedeutung). ‚nichtBefreit‘ heißt nur, dass die Klausel nicht befreit; ob der Posten überhaupt zur Last fällt, sagt § 834 (`SeeversicherungHavereiLast.traegt834`).
 
 @key 10001702/p850/abs3
 @key 10001702/p851/abs3/satz2 -/
-def posten834Frei (k : Klausel) (p : Posten834) : Deckung :=
+def posten834Frei (k : Klausel) (p : Posten834) (zurAbwendungEigenenVerlustes : Wertung) : Deckung :=
   match k with
   | .behalteneAnkunft => .befreit
   | _ =>
     match p with
-    | .rettungskosten zurAbwendung => Deckung.ausBefreiung zurAbwendung.nicht
+    | .rettungskosten _ _ _ => Deckung.ausBefreiung zurAbwendungEigenenVerlustes.nicht
     | _ => .nichtBefreit
 
 /-! ## Strandungsfall (§§ 851 Abs 1 Satz 2 und 853) -/
@@ -225,10 +218,6 @@ def feuerOderBeschiessen : Ursache → Wertung
 def folgeDesUnfalls (moeglicherweiseFolge gegenteilBewiesen : Wertung) : Wertung :=
   Wertung.und moeglicherweiseFolge gegenteilBewiesen.nicht
 
-/-- § 851 Abs 2 Satz 1: ‚jede drei Prozent (§ 845) übersteigende Beschädigung‘, genau drei Prozent nicht. Bezugsgröße ist der Versicherungswert (§ 845 Abs 1); die Schadensermittlungskosten zählen dabei nicht mit, `beschaedigungCent` ist also ohne sie zu messen. -/
-def ueberDreiProzent (beschaedigungCent versicherungswertCent : Nat) : Bool :=
-  decide (3 * versicherungswertCent < 100 * beschaedigungCent)
-
 /-- Ein Schaden unter der Klausel. `schadenDerArt`: Er entsteht aus einer Beschädigung (§ 851) oder, bei der Bruchklausel (§ 852), aus Bruch, gleich ob Wertverringerung oder gänzlicher oder teilweiser Verlust. -/
 structure Schaden851 where
   schadenDerArt : Wertung
@@ -237,11 +226,12 @@ structure Schaden851 where
   strandungsfall : Wertung
   moeglicherweiseFolge : Wertung
   gegenteilBewiesen : Wertung
+  /-- Die Beschädigung durch diesen Unfall insgesamt, ohne die Ermittlungskosten. -/
   beschaedigungCent : Nat
   versicherungswertCent : Nat
   deriving DecidableEq, Repr
 
-/-- §§ 851, 852: Der Versicherer ist frei, wenn der Schaden aus einer Beschädigung (bzw. Bruch) entsteht, die nicht durch Feuer oder Beschießen verursacht ist, und nicht zugleich ein Strandungsfall eingetreten, die Beschädigung seine Folge und höher als drei Prozent ist. Für sonstigen Schaden haftet er wie ohne Klausel (Abs 3 Satz 1); bei der Bruchklausel nach § 852 ebenso.
+/-- §§ 851, 852: Der Versicherer ist frei, wenn der Schaden aus einer Beschädigung (bzw. Bruch) entsteht, die nicht durch Feuer oder Beschießen verursacht ist, und nicht zugleich ein Strandungsfall eingetreten, die Beschädigung seine Folge und höher als drei Prozent ist. Für sonstigen Schaden haftet er wie ohne Klausel (Abs 3 Satz 1); bei der Bruchklausel nach § 852 ebenso. Die drei Prozent (`ueberschreitetFranchise` ohne Abrede; genau drei nicht) werden am Schaden des ganzen Unfalls gemessen, der zusammen einzugeben ist (Lesart); ob eine Abrede nach § 847 hier gilt, ist offengelassen.
 
 @key 10001702/p851/abs1/satz1
 @key 10001702/p851/abs2/satz1
@@ -250,7 +240,7 @@ structure Schaden851 where
 def klauselBeschaedigung (s : Schaden851) : Deckung :=
   Deckung.ausBefreiung (Wertung.und s.schadenDerArt (Wertung.und (feuerOderBeschiessen s.ursache).nicht
     (Wertung.und s.strandungsfall (Wertung.und (folgeDesUnfalls s.moeglicherweiseFolge s.gegenteilBewiesen)
-      (Wertung.ofBool (ueberDreiProzent s.beschaedigungCent s.versicherungswertCent)))).nicht))
+      (Wertung.ofBool (ueberschreitetFranchise none s.versicherungswertCent s.beschaedigungCent)))).nicht))
 
 /-! ## Sätze -/
 
@@ -281,19 +271,19 @@ theorem gueter_850 :
       gueter850 .offen .nein .ja = .nichtBefreit ∧ gueter850 .offen .ja .nein = .offen ∧
       beschaedigungAngekommener850 .ja = .befreit ∧ beschaedigungAngekommener850 .nein = .offen := by decide
 
-/-- **Befund (§ 850 Abs 2 Z 2):** Zu angekommenen Gütern widersprechen sich die beiden Sätze nie: Satz 1 befreit dann auch von allem anderen. -/
-theorem angekommene_850_ohne_widerspruch (i v : Wertung) (hv : v = .nein) :
+/-- **Befund (§ 850 Abs 2 Z 2):** Sind die Güter angekommen und nicht vorher verkauft worden, sagen beide Sätze dasselbe: befreit. -/
+theorem angekommene_850_ohne_verkauf (i v : Wertung) (hv : v = .nein) :
     gueter850 .ja i v = beschaedigungAngekommener850 .ja := by
   subst hv; cases i <;> decide
 
 /-- **Befund (§§ 850 Abs 3, 851 Abs 3):** Unter ‚behaltene Ankunft‘ nie; unter den anderen Klauseln Nr. 1, 2, 4 immer, Nr. 3 nur zur Abwendung eines eigenen Verlusts. -/
-theorem posten_834 (p : Posten834) : posten834Frei .behalteneAnkunft p = .befreit ∧
-    posten834Frei .freiVonBeschaedigungAusserStrandung .beitragGrosseHaverei = .nichtBefreit ∧
-    posten834Frei .freiVonBruchAusserStrandung .aufopferung = .nichtBefreit ∧
-    posten834Frei .freiVonBeschaedigungAusserStrandung .ermittlungskosten = .nichtBefreit ∧
-    posten834Frei .freiVonBeschaedigungAusserStrandung (.rettungskosten .ja) = .nichtBefreit ∧
-    posten834Frei .freiVonBeschaedigungAusserStrandung (.rettungskosten .nein) = .befreit ∧
-    posten834Frei .freiVonBruchAusserStrandung (.rettungskosten .offen) = .offen := by
+theorem posten_834 (p : Posten834) (z : Wertung) : posten834Frei .behalteneAnkunft p z = .befreit ∧
+    posten834Frei .freiVonBeschaedigungAusserStrandung (.beitragGrosseHaverei false) .nein = .nichtBefreit ∧
+    posten834Frei .freiVonBruchAusserStrandung (.aufopferungOhneLadung .ja) .nein = .nichtBefreit ∧
+    posten834Frei .freiVonBeschaedigungAusserStrandung (.ermittlungskosten .ja) .nein = .nichtBefreit ∧
+    posten834Frei .freiVonBeschaedigungAusserStrandung (.rettungskosten .ja .ja true) .ja = .nichtBefreit ∧
+    posten834Frei .freiVonBeschaedigungAusserStrandung (.rettungskosten .ja .ja true) .nein = .befreit ∧
+    posten834Frei .freiVonBruchAusserStrandung (.rettungskosten .ja .ja true) .offen = .offen := by
   refine ⟨rfl, ?_⟩; decide
 
 /-- Muster: eine Beschädigung von 5 % ohne Unfall. -/
