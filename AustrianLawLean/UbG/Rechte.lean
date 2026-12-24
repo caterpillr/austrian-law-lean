@@ -40,7 +40,7 @@ alten Fassung.
 
 * **Briefe und der Kontakt mit der Vertretung dürfen nie eingeschränkt werden** (`ubgRechte_brief_und_vertreter_nie`).
 * **Bei Minderjährigen rechnet das Modell hier nichts** (`ubgRechte_minderjaehrig`): § 40e nimmt Maßnahmen, die Minderjährige in Krankenanstalten
-  ihrem Alter nach typischerweise treffen, aus den Beschränkungen aus.
+  ihrem Alter nach typischerweise treffen, aus den Beschränkungen aus; diese Fälle rechnet `UbG.MinderjaehrigeBehandlung` (`kontakteMj`, `sonstigesRechtMj`).
 
 **Annahmen:**
 
