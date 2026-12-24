@@ -2335,6 +2335,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AusschussBeschluesse.lean"
+      ],
+      "historisch": [
+        "NOR12039501"
       ]
     },
     {
