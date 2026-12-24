@@ -14,7 +14,7 @@ Die hier gerechnete Fassung der §§ 36 und 42 gilt seit 1. 12. 2019 (§ 60 Abs 
 „Einkommensentgang“ statt „Verdienstentgang“). § 37 Abs 1 wurde zum 1. 9. 2024 neu gefasst (§ 60 Abs 2x:
 „durchschnittliche monatliche Einkommen“ statt ‚ein Drittel des durchschnittlichen Einkommens‘); `grundbetrag` rechnet den
 Durchschnitt, so wie auch die alte Formulierung gemeint sein dürfte (**Lesart**). §§ 40, 41 und 43 gelten seit 2006 bzw.
-2014. Für Tage vor dem 1. 12. 2019 gibt `entschaedigung` `none`.
+2014. Für Tage vor dem 1. 12. 2019 gibt `entschaedigung` `.fruehereFassung`.
 
 Zitate:
 * **§ 36 Abs 1 (Schluss) und Abs 2 (Satz 2):** „leisten, gebührt für die Dauer eines solchen Wehrdienstes eine
@@ -67,7 +67,7 @@ dieselbe wie § 36), § 43 (0 Treffer).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 36, 37, 39 bis 43 HGG 2001 | `zusatz_hoechstens`, `gemischt_lesarten_beispiel`, `antragsfrist_beispiele`
+-- Modultabelle: §§ 36, 37, 39 bis 43 HGG 2001 | `zusatz_hoechstens`, `gemischt_lesarten_beispiel`, `entschaedigung_antragsfristen`
 
 namespace AustrianLawLean.HGG.Entschaedigung
 
@@ -76,32 +76,45 @@ open GehG.Bezuege (rundeKaufm)
 open HGG.Bezuege (betrag anteil)
 
 /-- § 36 Abs 1: Pauschalentschädigung eines Kalendermonats, 48 vH des Bezugsansatzes `r`.
-    @key 10001214/p36/abs1 -/
+    @key 20001214/p36/abs1
+    @nicht-modelliert 20001214/p37/abs7: der Bund übernimmt die Kammerumlagen; sie ändern keinen der hier gerechneten Ansprüche des Wehrpflichtigen.
+    @nicht-modelliert 20001214/p43/abs4: weitere Antragsberechtigte im Einsatzpräsenzdienst; das Modell prüft nur den Antrag selbst, nicht wer ihn stellt.
+    @nicht-modelliert 20001214/p43/abs5: Pflicht des Arbeitgebers zu Bestätigungen, ohne gerechnete Rechtsfolge.
+    @nicht-modelliert 20001214/p43/abs6: keine aufschiebende Wirkung von Beschwerden; Verfahrensrecht außerhalb der Ansprüche. -/
 def pauschal (r : Nat) : Nat := betrag 4800 r
 
 /-- § 36 Abs 2 Satz 2: Höchstbetrag, 360 vH des Bezugsansatzes.
-    @key 10001214/p36/abs2 -/
+    @key 20001214/p36/abs2 -/
 def hoechstbetrag (r : Nat) : Nat := betrag 36000 r
 
 /-- § 36 Abs 2 Satz 1 und 2: zusätzliche Entschädigung bei einem Einkommensentgang `entgang` eines Monats (auf Antrag).
-    @key 10001214/p36/abs2 -/
+    @key 20001214/p36/abs2 -/
 def zusatz (entgang r : Nat) : Nat := min entgang (hoechstbetrag r) - pauschal r
 
 /-- § 36 Abs 2 Satz 3: Der Entschädigungsanspruch entfällt, wenn die Entschädigung nach Abzug der Lohnsteuer (`netto`) ein
     Viertel des Kleinbetrages nach § 242 BAO nicht übersteigt (Lesart 2).
-    @key 10001214/p36/abs2 -/
+    @key 20001214/p36/abs2 -/
 def kleinbetragUeberschritten (netto kleinbetrag : Nat) : Bool := decide (kleinbetrag < 4 * netto)
 
 /-- Der erste Tag, für den `entschaedigung` rechnet (§ 60 Abs 2t). -/
 def beginnEntschaedigung : Datum := ⟨2019, 12, 1⟩
 
-/-- § 36 Abs 1 und 2: Pauschalentschädigung und Zusatz eines Monats, `none` vor der modellierten Fassung.
-    @key 10001214/p36/abs1
-    @key 10001214/p36/abs2 -/
-def entschaedigung (stichtag : Datum) (antragGestellt : Bool) (entgang netto kleinbetrag r : Nat) : Option Nat :=
-  if lt stichtag beginnEntschaedigung then none
+/-- Ergebnis: ein Betrag eines Monats, kein Anspruch nach § 36, oder ein Tag vor der gerechneten Fassung. -/
+inductive Ergebnis where
+  | betrag (cent : Nat)
+  | kein
+  | fruehereFassung
+  deriving DecidableEq, Repr
+
+/-- § 36 Abs 1 und 2: Pauschalentschädigung und Zusatz eines Monats. `dienstNachAbs1`: Milizübung, freiwillige Waffenübung oder
+    Funktionsdienst, außerordentliche Übung oder Einsatzpräsenzdienst (§ 36 Abs 1 Z 1 bis 4).
+    @key 20001214/p36/abs1
+    @key 20001214/p36/abs2 -/
+def entschaedigung (stichtag : Datum) (dienstNachAbs1 antragGestellt : Bool) (entgang netto kleinbetrag r : Nat) : Ergebnis :=
+  if lt stichtag beginnEntschaedigung then .fruehereFassung
+  else if !dienstNachAbs1 then .kein
   else
-    some (pauschal r +
+    .betrag (pauschal r +
       if antragGestellt && kleinbetragUeberschritten netto kleinbetrag then zusatz entgang r else 0)
 
 /-- Der Zusatz ist nie mehr als 360 vH minus 48 vH des Bezugsansatzes. -/
@@ -123,12 +136,13 @@ theorem zusatz_null_wenn_gedeckt (e r : Nat) (h : e ≤ pauschal r) : zusatz e r
     Kleinbetragsviertel (Kleinbetrag 1 € als Beispiel). -/
 theorem entschaedigung_grenzen :
     pauschal 352235 = 169073 ∧ hoechstbetrag 352235 = 1268046 ∧
-    entschaedigung ⟨2026, 7, 1⟩ true 169073 26 100 352235 = some 169073 ∧
-    entschaedigung ⟨2026, 7, 1⟩ true 169074 26 100 352235 = some 169074 ∧
-    entschaedigung ⟨2026, 7, 1⟩ true 2000000 500000 100 352235 = some 1268046 ∧
-    entschaedigung ⟨2026, 7, 1⟩ true 200000 25 100 352235 = some 169073 ∧
-    entschaedigung ⟨2026, 7, 1⟩ false 200000 26 100 352235 = some 169073 ∧
-    entschaedigung ⟨2019, 11, 30⟩ true 200000 26 100 352235 = none := by decide
+    entschaedigung ⟨2026, 7, 1⟩ true true 169073 26 100 352235 = .betrag 169073 ∧
+    entschaedigung ⟨2026, 7, 1⟩ true true 169074 26 100 352235 = .betrag 169074 ∧
+    entschaedigung ⟨2026, 7, 1⟩ true true 2000000 500000 100 352235 = .betrag 1268046 ∧
+    entschaedigung ⟨2026, 7, 1⟩ true true 200000 25 100 352235 = .betrag 169073 ∧
+    entschaedigung ⟨2026, 7, 1⟩ true false 200000 26 100 352235 = .betrag 169073 ∧
+    entschaedigung ⟨2019, 11, 30⟩ true true 200000 26 100 352235 = .fruehereFassung ∧
+    entschaedigung ⟨2026, 7, 1⟩ false true 200000 26 100 352235 = .kein := by decide
 
 /-- Ohne Einkommensentgang kein Zusatz, nur die Pauschale (VwGH 2003/11/0303). -/
 theorem ohne_entgang_kein_zusatz (r : Nat) : zusatz 0 r = 0 := by
@@ -138,28 +152,28 @@ theorem ohne_entgang_kein_zusatz (r : Nat) : zusatz 0 r = 0 := by
 
 /-- § 37 Abs 1 Satz 2 und 3: Grundbetrag eines Monats. `monate` sind die monatlichen Einkommen (drei, auf Antrag zwölf, nach
     Abs 2 ersetzt).
-    @key 10001214/p37/abs1
-    @key 10001214/p37/abs2 -/
+    @key 20001214/p37/abs1
+    @key 20001214/p37/abs2 -/
 def grundbetrag (monate : List Nat) : Nat := HGG.Familienunterhalt.grundbetrag monate
 
 /-- § 37 Abs 1 Satz 4: Rechtsverhältnis unter drei Kalendermonaten: das bezogene Einkommen `einkommen` aus `tage` Tagen auf die
     `tageDreiMonate` Tage umgerechnet, je Monat (Lesart 4).
-    @key 10001214/p37/abs1 -/
+    @key 20001214/p37/abs1 -/
 def grundbetragKurz (einkommen tage tageDreiMonate : Nat) : Nat := rundeKaufm (einkommen * tageDreiMonate) (3 * tage)
 
 /-- § 37 Abs 5: Grundbetrag mit Zuschlag für die sonstigen Bezüge; die Stufen sind dieselben wie in § 26 Abs 5.
-    @key 10001214/p37/abs5 -/
+    @key 20001214/p37/abs5 -/
 def bemessung (grund sonstige monatsbezug : Nat) : Nat :=
   HGG.Familienunterhalt.bemessungsgrundlageUnselbstaendig grund (HGG.Familienunterhalt.zuschlagSatz sonstige monatsbezug)
 
-/-- § 37 Abs 1 und 5 an Zahlen: ein Bezug von 30 Tagen (je 30.000 ct) ergibt bei 92 Tagen 92.000 ct je Monat; 4,25 vH
+/-- § 37 Abs 1 und 5 an Zahlen: ein Bezug von 30 Tagen (je 30.000 ct) ergibt bei 92 Tagen 306 667 ct je Monat; 4,25 vH
     Zuschlag. -/
 theorem bemessung_beispiele :
     grundbetragKurz 900000 30 90 = 900000 ∧ grundbetragKurz 300000 30 92 = 306667 ∧
     bemessung 200000 0 200000 = 200000 ∧ bemessung 200000 100000 200000 = 208500 := by decide
 
 /-- § 37 Abs 4: Familienbetrieb ohne Dienstnehmereigenschaft: ohne vergleichbaren Kollektivvertrag nur die Pauschale.
-    @key 10001214/p37/abs4 -/
+    @key 20001214/p37/abs4 -/
 def familienbetriebZusatz (kvBezuege : Option Nat) (r : Nat) : Nat :=
   match kvBezuege with
   | none => 0
@@ -168,7 +182,7 @@ def familienbetriebZusatz (kvBezuege : Option Nat) (r : Nat) : Nat :=
 /-- § 37 Abs 3 Z 1: Zum Einkommen zählen alle steuerpflichtigen und steuerfreien Bezüge außer Familienbeihilfe und den sonstigen
     Bezügen (§ 67 EStG 1988), vermindert um die Beiträge des § 16 Abs 1 Z 3 lit a, Z 4 und 5 EStG 1988, soweit sie nicht
     weiter zu entrichten sind.
-    @key 10001214/p37/abs3 -/
+    @key 20001214/p37/abs3 -/
 def einkommen (laufend familienbeihilfe sonstigeBezuege beitraege : Nat) (beitraegeWeiter : Bool) : Nat :=
   laufend - familienbeihilfe - sonstigeBezuege - (if beitraegeWeiter then 0 else beitraege)
 
@@ -178,7 +192,7 @@ theorem einkommen_beispiel :
 
 /-- § 37 Abs 6 Satz 1: Für Unselbständige mit Einkommensteuerveranlagung gelten die Regeln der Selbständigen, wenn sie die
     Arbeitgeberbestätigungen ohne Verschulden nicht vorlegen können.
-    @key 10001214/p37/abs6 -/
+    @key 20001214/p37/abs6 -/
 def wieSelbstaendig (veranlagt bestaetigungNichtVorlegbar : Bool) (verschuldet : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (veranlagt && bestaetigungNichtVorlegbar)) verschuldet.nicht
 
@@ -191,7 +205,7 @@ structure Gemischt where
   einmal : Nat
   deriving DecidableEq, Repr
 
-/-- @key 10001214/p39 -/
+/-- @key 20001214/p39 -/
 def entschaedigungGemischt (unselbstaendig selbstaendig r : Nat) : Gemischt :=
   { jeArt := min ((unselbstaendig - pauschal r) + (selbstaendig - pauschal r)) (hoechstbetrag r - pauschal r)
     einmal := zusatz (unselbstaendig + selbstaendig) r }
@@ -209,8 +223,8 @@ theorem gemischt_lesarten_beispiel :
 
 /-- § 40 Abs 1: Bedienstete des Bundes (und Landeslehrer) erhalten statt der Entschädigung die Fortzahlung der um Beiträge und
     Lohnsteuer verminderten Bezüge, soweit sie die Pauschale übersteigen, höchstens bis 360 vH mit ihr zusammen.
-    @key 10001214/p40/abs1
-    @key 10001214/p40/abs2 -/
+    @key 20001214/p40/abs1
+    @key 20001214/p40/abs2 -/
 def fortzahlung (verbleibend r : Nat) : Nat := zusatz verbleibend r
 
 /-- § 40 Abs 1 und § 36 Abs 2 rechnen denselben Betrag (ausgewiesen: gleiche Definition); der Unterschied ist, was als
@@ -219,7 +233,7 @@ theorem fortzahlung_wie_zusatz (v r : Nat) : fortzahlung v r = zusatz v r := rfl
 
 /-- § 40 Abs 2: Bezüge sind Monatsbezüge und regelmäßige Nebengebühren (Z 1) und der Durchschnitt der übrigen (Z 2); Belohnungen,
     Jubiläumszuwendungen und Reisegebühren nicht. `uebrige`: die übrigen der letzten drei oder zwölf Monate.
-    @key 10001214/p40/abs2 -/
+    @key 20001214/p40/abs2 -/
 def bundesbezug (monatsbezug regelmaessig : Nat) (uebrige : List Nat) : Nat := monatsbezug + regelmaessig + grundbetrag uebrige
 
 /-- § 40 Abs 2 Z 2: Durchschnitt über die übergebenen Monate. -/
@@ -232,7 +246,7 @@ inductive Wegfall where
   deriving DecidableEq, Repr
 
 /-- § 41 Abs 1: Der Anspruch entfällt nur, wenn mindestens die Höhe der Entschädigung fortgezahlt wird.
-    @key 10001214/p41/abs1 -/
+    @key 20001214/p41/abs1 -/
 def anderArbeitgeber (fortgezahlt entschaedigungsHoehe : Nat) : Wegfall :=
   if entschaedigungsHoehe ≤ fortgezahlt then .entfaellt else .hoeheNichtGeregelt
 
@@ -241,8 +255,8 @@ theorem anderer_arbeitgeber :
 
 /-- § 41 Abs 2 und 3: Kostenersatz an den Arbeitgeber auf Antrag, höchstens die Entschädigung und höchstens bis 360 vH mit
     der Pauschale, nicht unterhalb der Kleinbetragsgrenze. `nettoFortgezahlt` sind die Bezüge nach Lohnsteuer.
-    @key 10001214/p41/abs2
-    @key 10001214/p41/abs3 -/
+    @key 20001214/p41/abs2
+    @key 20001214/p41/abs3 -/
 def kostenersatz (antragGestellt : Bool) (fortgezahlt entschaedigungsHoehe nettoFortgezahlt kleinbetrag r : Nat) : Nat :=
   if antragGestellt && kleinbetragUeberschritten nettoFortgezahlt kleinbetrag then
     min (min fortgezahlt entschaedigungsHoehe) (hoechstbetrag r - pauschal r)
@@ -270,20 +284,25 @@ structure Aufwand where
 def Aufwand.summe (a : Aufwand) : Nat := a.pauschale + a.entschaedigung + a.fortzahlung + a.kostenersatz
 
 /-- § 42 Abs 4: Was über 360 vH hinausgeht, ist Übergenuss aus dem Dienstverhältnis.
-    @key 10001214/p42/abs1
-    @key 10001214/p42/abs4 -/
+    @key 20001214/p42/abs1
+    @key 20001214/p42/abs4 -/
 def uebergenussSumme (a : Aufwand) (r : Nat) : Nat := a.summe - hoechstbetrag r
+
+/-- § 42 Abs 4 Satz 2: Nicht ersetzte Aufwendungen eines anderen Arbeitgebers aus der Fortzahlung sind Übergenuss des
+    Anspruchsberechtigten aus dem Dienstverhältnis.
+    @key 20001214/p42/abs4 -/
+def uebergenussNichtErsetzt (aufwendungen ersetzt : Nat) : Nat := aufwendungen - ersetzt
 
 /-- § 42 Abs 2: Wer Bezüge fortgezahlt bekommt und daneben Einkommen verliert, erhält Entschädigung, soweit die Summe der
     Leistungen 360 vH nicht erreicht; die Pauschale wird dabei nicht vom Entgang abgezogen.
-    @key 10001214/p42/abs2 -/
+    @key 20001214/p42/abs2 -/
 def zusatzNebenFortzahlung (a : Aufwand) (entgang r : Nat) : Nat := min entgang (hoechstbetrag r - a.summe)
 
 /-- § 42 Abs 3: Bei Fortzahlungen von mehr als einem Arbeitgeber in einem um die Pauschale verminderten Ausmaß eine
     Entschädigung in Höhe des `n`-Fachen der Pauschale, vermindert um die ausbezahlte Pauschale, in Summe höchstens 360 vH.
-    @key 10001214/p42/abs3 -/
-def mehrereArbeitgeber (n : Nat) (a : Aufwand) (r : Nat) : Nat :=
-  if n < 2 then 0 else min (n * pauschal r - a.pauschale) (hoechstbetrag r - a.summe)
+    @key 20001214/p42/abs3 -/
+def mehrereArbeitgeber (antragGestellt : Bool) (n : Nat) (a : Aufwand) (r : Nat) : Nat :=
+  if !antragGestellt || n < 2 then 0 else min (n * pauschal r - a.pauschale) (hoechstbetrag r - a.summe)
 
 /-- § 42: Summe nach dem Zusatz nie über dem Höchstbetrag, wenn sie vorher darunter lag. -/
 theorem zusatz_neben_fortzahlung_gedeckelt (a : Aufwand) (e r : Nat) (h : a.summe ≤ hoechstbetrag r) :
@@ -293,22 +312,22 @@ theorem zusatz_neben_fortzahlung_gedeckelt (a : Aufwand) (e r : Nat) (h : a.summ
 theorem zusammenrechnung_beispiele :
     uebergenussSumme ⟨169073, 600000, 500000, 0⟩ 352235 = 1027 ∧ uebergenussSumme ⟨169073, 0, 500000, 0⟩ 352235 = 0 ∧
     zusatzNebenFortzahlung ⟨169073, 0, 500000, 0⟩ 900000 352235 = 598973 ∧
-    mehrereArbeitgeber 1 ⟨169073, 0, 0, 0⟩ 352235 = 0 ∧ mehrereArbeitgeber 3 ⟨169073, 0, 0, 0⟩ 352235 = 338146 := by decide
+    mehrereArbeitgeber true 1 ⟨169073, 0, 0, 0⟩ 352235 = 0 ∧ mehrereArbeitgeber true 3 ⟨169073, 0, 0, 0⟩ 352235 = 338146 := by decide
 
 /-! ## § 43: Antragsfristen -/
 
 /-- § 43 Abs 1: letzter Tag für den Antrag auf Entschädigung, sechs Monate nach der Entlassung. Ob die Verschiebung nach
     § 33 Abs 2 AVG oder nach Art 5 EuFrÜb läuft, ist nicht entschieden.
-    @key 10001214/p43/abs1 -/
+    @key 20001214/p43/abs1 -/
 def antragsEnde (entlassung : Datum) : Ende := endeAvgOderArt5 (plusMonate entlassung 6)
 
 /-- § 43 Abs 2 Satz 1: letzter Tag für den Kostenersatzantrag des Arbeitgebers, der 30. Juni des Folgejahres.
-    @key 10001214/p43/abs2 -/
+    @key 20001214/p43/abs2 -/
 def arbeitgeberEnde (entlassung : Datum) : Ende := endeAvgOderArt5 ⟨entlassung.jahr + 1, 6, 30⟩
 
 /-- § 43 Abs 3: Gegen die Versäumung beider Fristen ist die Wiedereinsetzung nach § 71 AVG zulässig; ein verspäteter Antrag
-    ist damit nicht endgültig verloren.
-    @key 10001214/p43/abs3 -/
+    ist damit nicht endgültig verloren, wenn die Voraussetzungen des § 71 AVG vorliegen (nicht modelliert).
+    @key 20001214/p43/abs3 -/
 inductive AntragLage where
   | rechtzeitig
   | unklar
@@ -316,6 +335,7 @@ inductive AntragLage where
   deriving DecidableEq, Repr
 
 def lage (e : Ende) (antrag : Datum) : AntragLage :=
+  if lt antrag ⟨2000, 1, 1⟩ then .unklar else
   match e.rechtzeitig antrag.toTag with
   | .ja => .rechtzeitig
   | .nein => .versaeumtWiedereinsetzungZulaessig
@@ -323,7 +343,7 @@ def lage (e : Ende) (antrag : Datum) : AntragLage :=
 
 /-- Entlassung 30. 4. 2027: sechs Monate enden am Samstag 30. 10. 2027, verschoben auf Dienstag 2. 11. 2027 (1. 11. Feiertag).
     Arbeitgeberantrag nach Entlassung in 2027: 30. 6. 2028. -/
-theorem antragsfrist_beispiele :
+theorem entschaedigung_antragsfristen :
     lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 2⟩ = .rechtzeitig ∧
     lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ = .versaeumtWiedereinsetzungZulaessig ∧
     lage (arbeitgeberEnde ⟨2027, 4, 30⟩) ⟨2028, 6, 30⟩ = .rechtzeitig ∧

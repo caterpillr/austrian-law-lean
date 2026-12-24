@@ -41,10 +41,10 @@ sechs davon gelesen), § 56a (0 Treffer).
 
 ## Befunde
 
-* Vor dem 1. 12. 2019 verjährte nach dem HGG nur die Rückforderung, nicht der Anspruch auf Leistungen
-  (`anspruch_vor_2019_offen`, `rueckforderung_vor_2019`).
-* Ein Härteausgleich kommt für Übergenüsse nicht in Betracht und hebt nie über das vorgesehene Ausmaß hinaus
-  (`haerte_hoechstens_ausmass`).
+* Vor dem 1. 12. 2019 regelte das HGG nur die Verjährung der Rückforderung (`rueckforderung_vor_2019`); ob ein früher
+  entstandener Anspruch auf Leistungen verjährt ist, lässt das Modell offen (`anspruch_vor_2019_offen`).
+* Ein Härteausgleich kommt für Übergenüsse nicht in Betracht (`haerte_beispiele`) und hebt nie über das vorgesehene
+  Ausmaß hinaus (`haerte_hoechstens_ausmass`).
 
 ## Nicht modelliert
 
@@ -65,15 +65,18 @@ open Grundlagen Grundlagen.Datum Grundlagen.Wertung Grundlagen.Fristende
 /-! ## § 55: Übergenuss -/
 
 /-- § 55 Abs 1: Ersatzpflicht für zu Unrecht empfangene Beträge, soweit sie nicht in gutem Glauben empfangen wurden.
-    @key 10001214/p55/abs1 -/
+    @key 20001214/p55/abs1 -/
 def ersatzpflichtig (zuUnrecht : Bool) (guterGlaube : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool zuUnrecht) guterGlaube.nicht
 
-/-- § 55 Abs 2 und 3: Die Hereinbringung erfolgt durch Abzug; ein Verzicht oder eine Stundung steht im Ermessen und setzt eine
-    besondere Härte oder unverhältnismäßige Kosten (Verzicht) bzw. berücksichtigungswürdige Gründe (Stundung) voraus.
-    @key 10001214/p55/abs2
-    @key 10001214/p55/abs3 -/
+/-- § 55 Abs 3 Satz 2: Ein Verzicht setzt eine besondere Härte oder unverhältnismäßige Kosten voraus und steht im Ermessen.
+    @key 20001214/p55/abs3
+    @nicht-modelliert 20001214/p55/abs2: Hereinbringung durch Abzug, Raten, Vollstreckung nach dem VVG sind Vollzug ohne eigene Rechnung. -/
 def verzichtMoeglich (haerte unverhaeltnismaessigeKosten : Wertung) : Wertung := Wertung.oder haerte unverhaeltnismaessigeKosten
+
+/-- § 55 Abs 3 Satz 1: Eine Stundung kommt aus berücksichtigungswürdigen Gründen in Betracht.
+    @key 20001214/p55/abs3 -/
+def stundungMoeglich (gruende : Wertung) : Wertung := gruende
 
 /-- Wer in gutem Glauben empfangen hat, ersetzt nie; wer nicht zu Unrecht empfangen hat, auch nicht. -/
 theorem guter_glaube_schuetzt (z : Bool) (g : Wertung) :
@@ -83,20 +86,20 @@ theorem guter_glaube_schuetzt (z : Bool) (g : Wertung) :
 /-! ## § 56: Härteausgleich -/
 
 /-- § 56 Abs 3: höchstmöglicher Ausgleich: das vorgesehene Ausmaß abzüglich des Gebührenden.
-    @key 10001214/p56/abs3 -/
+    @key 20001214/p56/abs3 -/
 def ausgleichHoechstens (vorgesehenesAusmass gebuehrend : Nat) : Nat := vorgesehenesAusmass - gebuehrend
 
 /-- § 56 Abs 1 und 2: Ein Ausgleich kommt in Betracht bei einer besonderen Härte, nie bei Übergenüssen; er ist Ermessen, kein
     Rechtsanspruch.
-    @key 10001214/p56/abs1
-    @key 10001214/p56/abs2 -/
+    @key 20001214/p56/abs1
+    @key 20001214/p56/abs2 -/
 def ausgleichMoeglich (uebergenuss : Bool) (besondereHaerte : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (!uebergenuss)) besondereHaerte
 
 /-- § 56 Abs 4 und 5: Ausgleich für Härten beim Kinderbetreuungsgeld oder Familienzeitbonus, wenn die Zeit des Präsenz- oder
     Ausbildungsdienstes nicht zählt; `nurDeshalb` ist glaubhaft zu machen; seit 1. 9. 2024.
-    @key 10001214/p56/abs4
-    @key 10001214/p56/abs5 -/
+    @key 20001214/p56/abs4
+    @key 20001214/p56/abs5 -/
 def ausgleichFamilie (antragstag : Datum) (nurWegenWehrdienst : Wertung) : Wertung :=
   if lt antragstag ⟨2024, 9, 1⟩ then .nein else nurWegenWehrdienst
 
@@ -115,28 +118,28 @@ def beginn56a : Datum := ⟨2019, 12, 1⟩
 
 /-- § 56a Abs 1, 2 und 4: letzter Tag der Geltendmachung, drei Jahre nach dem Beginn, um `gehemmt` Tage verlängert
     (Lesart 2).
-    @key 10001214/p56a/abs1
-    @key 10001214/p56a/abs2
-    @key 10001214/p56a/abs4 -/
+    @key 20001214/p56a/abs1
+    @key 20001214/p56a/abs2
+    @key 20001214/p56a/abs4 -/
 def fristEnde (beginn : Datum) (gehemmt : Nat) : Ende := endeAvgOderArt5 (plusTage (plusJahre beginn 3) gehemmt)
 
-/-- § 56a Abs 1: Ist der Anspruch auf eine Leistung am Tag `geltend` noch nicht verjährt? `beginn`: Tag der Leistung oder des
+/-- § 56a Abs 1: Ist der Anspruch auf eine Leistung am Tag `geltend` noch nicht verjährt? `stichtag`: Tag der Leistung oder des
     Entstehens. Vor dem 1. 12. 2019 `offen` (Lesart 3).
-    @key 10001214/p56a/abs1 -/
-def anspruchRechtzeitig (beginn geltend : Datum) (gehemmt : Nat) : Wertung :=
-  if lt beginn beginn56a then .offen else (fristEnde beginn gehemmt).rechtzeitig geltend.toTag
+    @key 20001214/p56a/abs1 -/
+def anspruchRechtzeitig (stichtag geltend : Datum) (gehemmt : Nat) : Wertung :=
+  if lt stichtag beginn56a then .offen else (fristEnde stichtag gehemmt).rechtzeitig geltend.toTag
 
 /-- § 56a Abs 2 (früher § 55 Abs 4): Rückforderung eines Übergenusses drei Jahre ab Auszahlung; derselbe Wortlaut galt vorher,
     daher ohne Stichtag.
-    @key 10001214/p56a/abs2 -/
+    @key 20001214/p56a/abs2 -/
 def rueckforderungRechtzeitig (auszahlung geltend : Datum) (gehemmt : Nat) : Wertung :=
-  (fristEnde auszahlung gehemmt).rechtzeitig geltend.toTag
+  if lt auszahlung ⟨2000, 1, 1⟩ then .offen else (fristEnde auszahlung gehemmt).rechtzeitig geltend.toTag
 
-/-- § 56a Abs 3: Was trotz Verjährung geleistet wurde, ist nicht zurückzufordern.
-    @key 10001214/p56a/abs3 -/
-def zurueckforderbar (geleistet verjaehrt : Bool) : Bool := geleistet && !verjaehrt
+/-- § 56a Abs 3: Was trotz Verjährung geleistet wurde, ist nicht zurückzufordern (`some false`). Sonst sagt Abs 3 nichts.
+    @key 20001214/p56a/abs3 -/
+def zurueckforderbar (geleistet verjaehrt : Bool) : Option Bool := if geleistet && verjaehrt then some false else none
 
-theorem verjaehrt_geleistet (g : Bool) : zurueckforderbar g true = false := by cases g <;> rfl
+theorem verjaehrt_geleistet : zurueckforderbar true true = some false ∧ zurueckforderbar true false = none := by decide
 
 theorem anspruch_vor_2019_offen : anspruchRechtzeitig ⟨2019, 11, 30⟩ ⟨2019, 12, 1⟩ 0 = .offen := by decide
 

@@ -85,7 +85,7 @@ open HGG.Entschaedigung in
 /-- **Frage:** Ich verliere durch eine Milizübung im August 2026 in einem Monat 2.000 Euro. Bekomme ich auf Antrag nur 1.690,73 Euro?
     **Antwort:** Nein, 2.000 Euro: die Pauschalentschädigung von 1.690,73 Euro (§ 36 Abs 1) und den Rest als Entschädigung (Abs 2), sofern diese nach Lohnsteuer ein Viertel des Kleinbetrages übersteigt (hier mit 1 Euro angenommen). -/
 theorem frage_entschaedigung :
-    entschaedigung ⟨2026, 8, 1⟩ true 200000 30000 100 352235 = some 200000 := by decide
+    entschaedigung ⟨2026, 8, 1⟩ true true 200000 30000 100 352235 = .betrag 200000 := by decide
 
 open HGG.Entschaedigung in
 /-- **Frage:** Ich wurde am 30. April 2027 entlassen. Ist mein Antrag auf Entschädigung am 3. November 2027 rechtzeitig?
@@ -97,12 +97,12 @@ open HGG.Einkommen in
 /-- **Frage:** Ich bin selbständig, erstmals im Jahr vor der Einberufung veranlagt, und habe weder Bescheid noch Steuererklärung. Bekomme ich Entschädigung sofort?
     **Antwort:** Nein. Über den Antrag auf Entschädigung wird erst nach Vorlage der Steuererklärung entschieden (§ 38 Abs 3 HGG 2001); für den Familienunterhalt wird dagegen zunächst die Mindestbemessungsgrundlage herangezogen (§ 27 Abs 3). -/
 theorem frage_selbstaendig :
-    basis .entschaedigung .erstmalsVorjahr true ⟨none, none, none, none⟩ = .wartenAufErklaerung ∧
-    basis .familienunterhalt .erstmalsVorjahr true ⟨none, none, none, none⟩ = .vorlaeufigMindestbemessung := by decide
+    basis ⟨2026, 9, 1⟩ .entschaedigung .erstmalsVorjahr true ⟨none, none, none, none⟩ = .wartenAufErklaerung ∧
+    basis ⟨2026, 9, 1⟩ .familienunterhalt .erstmalsVorjahr true ⟨none, none, none, none⟩ = .mindestbemessung := by decide
 
 open HGG.Verjaehrung in
 /-- **Frage:** Ich habe am 1. März 2018 zu viel Geld bekommen und gutgläubig war ich nicht. Kann der Bund es im Juni 2021 noch zurückverlangen?
-    **Antwort:** Nein, im Modell: Die Rückforderung verjährt drei Jahre ab Auszahlung (damals § 55 Abs 4, heute § 56a Abs 2 HGG 2001); ohne Hemmung oder Unterbrechung war sie mit 1. März 2021 verjährt. -/
+    **Antwort:** Nein, im Modell: Die Rückforderung verjährt drei Jahre ab Auszahlung (damals § 55 Abs 4, heute § 56a Abs 2 HGG 2001); ohne Hemmung oder Unterbrechung war sie nach Ablauf des 1. März 2021 verjährt. -/
 theorem frage_uebergenuss_verjaehrt :
     rueckforderungRechtzeitig ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ 0 = .nein := by decide
 
