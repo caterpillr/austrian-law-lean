@@ -329,10 +329,11 @@ def fehlendeInfos (p : Praktik) : List Info :=
     alleInfos.filter fun i => !(p.angegeben.contains i) && !(p.entbehrlich.contains i)
   else []
 
-/-- § 2 Abs 4: wesentliche Informationen werden vorenthalten (§ 2 Abs 6 oder sonst). Die Auslassung nach Abs 6 ist eine Tatsache,
-    das sonstige Fehlen wesentlicher Informationen eine Wertung (Kleene-`oder`): Fehlt nach Abs 6 etwas, steht das Ergebnis fest. -/
-def informationenVorenthaltenW (p : Praktik) : Wertung :=
-  Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) p.sonstWesentlichesFehlt
+/-- § 2 Abs 4: wesentliche Informationen werden vorenthalten (§ 2 Abs 6 oder sonst), mit `w` anstelle der Wertung
+    `sonstWesentlichesFehlt`. Die Auslassung nach Abs 6 ist eine Tatsache, das sonstige Fehlen wesentlicher Informationen eine
+    Wertung (Kleene-`oder`): Fehlt nach Abs 6 etwas, steht das Ergebnis fest. -/
+def informationenVorenthaltenG (p : Praktik) (w : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) w
 
 /-- § 2: irreführend im Sinn von Abs 1 (unrichtige oder täuschende Angabe, die zu einer Entscheidung
     veranlasst) oder Abs 4 (wesentliche Informationen vorenthalten, die zu einer Entscheidung
@@ -340,7 +341,7 @@ def informationenVorenthaltenW (p : Praktik) : Wertung :=
 def irrefuehrendG (p : Praktik) (w : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool p.veranlasstEntscheidung)
     (Wertung.oder (Wertung.ofBool (p.unrichtigeAngabe || p.taeuscht))
-      (Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) w))
+      (informationenVorenthaltenG p w))
 
 /-- § 2: irreführend im Sinn von Abs 1 oder 4 (`irrefuehrendG` mit der Wertung der Praktik). `offen`, wenn es an
     `sonstWesentlichesFehlt` hängt. -/
@@ -578,7 +579,7 @@ theorem irrefuehrend_wie_bisher (p : Praktik) (h : p.sonstWesentlichesFehlt ≠ 
     irrefuehrendNachAbs1Oder4W p =
       Wertung.ofBool (p.veranlasstEntscheidung &&
         (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) := by
-  unfold irrefuehrendNachAbs1Oder4W irrefuehrendG
+  unfold irrefuehrendNachAbs1Oder4W irrefuehrendG informationenVorenthaltenG
   revert h
   generalize p.sonstWesentlichesFehlt = w
   cases w <;> cases p.veranlasstEntscheidung <;> cases p.unrichtigeAngabe <;> cases p.taeuscht <;>
@@ -668,7 +669,7 @@ theorem unlauter_feststehend_schlaegt_offen (p : Praktik)
   · exact hc (by simp [h])
   · exact hc (by simp [h])
   · have hi : irrefuehrendG p p.sonstWesentlichesFehlt = .ja := by
-      unfold irrefuehrendG
+      unfold irrefuehrendG informationenVorenthaltenG
       rcases h with h | h | h
       · simp [hv, h, Wertung.und, Wertung.oder, Wertung.ofBool]
       · simp [hv, h, Wertung.und, Wertung.oder, Wertung.ofBool]
