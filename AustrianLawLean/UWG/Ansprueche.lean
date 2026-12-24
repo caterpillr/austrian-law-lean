@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 # Ansprüche nach dem UWG (§§ 7, 7a, 9, 14, 15, 16 UWG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Wortlaut § 14 erneut geprüft am 11. Dezember 2026).
-UWG § 7 (`NOR40245450`), § 7a (`NOR40279753`), § 9 (`NOR40245451`), § 14 (`NOR40245453`), § 15
+UWG (Gesetzesnummer `10002665`): § 7 (`NOR40245450`), § 7a (`NOR40279753`), § 9 (`NOR40245451`), § 14 (`NOR40245453`), § 15
 (`NOR12033588`), § 16 (`NOR40245455`).
 
 Zitate:
@@ -177,7 +177,7 @@ der Mitteilende diesen Beweis, gibt nur der Wortlaut Schadenersatz (`herabsetzun
   `verbraucherersatz_faelle`):** § 16 Abs 1 nennt die Ziffern 1 bis 31 des Anhangs sowie die sonst nach
   § 1 Abs 1 Z 2, § 1a Abs 1 bis 3, § 2 oder § 2a unlauteren Praktiken. Die Z 32 (Preisparität der
   Buchungsplattform) allein begründet im Modell keinen Verbraucherschadenersatz, wohl aber, wenn die
-  Praktik zugleich aggressiv nach § 1a Abs 1 oder irreführend nach § 2 ist. § 2a ist nicht modelliert. Das Ergebnis
+  Praktik zugleich aggressiv nach § 1a Abs 1 oder irreführend nach § 2 ist. § 2a rechnet `UWG.VergleichUndMedien`. Das Ergebnis
   `verbraucherersatzW` ist eine Wertung, weil die Irreführung an `sonstWesentlichesFehlt` und die Sorgfaltswidrigkeit an
   `sorgfaltswidrig` hängen können (`verbraucherersatz_wie_bisher`, `verbraucherersatzW_monoton_exakt_vollstaendig`).
 * **Herabsetzung: Schadenersatz bei nicht erweislich wahren Tatsachen (`herabsetzung_unbewiesen_alles`,
@@ -237,10 +237,11 @@ Klagebefugnis bereits wegen der Vorschrift oder wegen `ursprungInOesterreich = f
 
 ## Nicht modelliert
 
-* Die Anspruchsberechtigten nach § 7a Abs 4 (Verbände), die Unterlassung nach § 7a Abs 1 im Einzelnen,
-  § 9 Abs 3 bis 5 (Geschäftsabzeichen, Verweisungen auf PatG, Verjährung nach § 1489 ABGB).
+* § 7a Abs 1 und 4 (Klage gegen missbräuchliche Abmahnungen), § 9 Abs 3 bis 5 (Geschäftsabzeichen, Entgelt, Verwirkung), Verjährung,
+  Haftung des Inhabers und mehrerer Personen: siehe `UWG.HaftungUndFristen`.
+* @nicht-modelliert p14/abs3: Nachweis der Veröffentlichung mit der Klage, eine Verfahrensvorschrift.
 * Der Umfang des Schadens (positiver Schaden, entgangener Gewinn), das Verfahren, die Fassung des
-  Unterlassungsgebots, Urteilsveröffentlichung, Verjährung, Ausland (§ 14 Abs 3).
+  Unterlassungsgebots, Urteilsveröffentlichung.
 * Wer „Mitbewerber“ ist, ist der Wertungsparameter `gleichartig` (Waren oder Leistungen gleicher oder
   verwandter Art).
 
@@ -351,7 +352,9 @@ def p14Regelt : Vorschrift → Bool
     die Vorschrift selbst gibt den Anspruch); sonst `some` einer `Grundlagen.Wertung.Wertung` nach Kleene
     (`some .offen` heißt: § 14 regelt die Vorschrift, aber die Klagebefugnis hängt an einer offenen
     Wertung im `KlContext`). Für `.auslaendischeStelle` wirkt die Tatsachen-Voreinstellung
-    `ursprungInOesterreich := true` mit. -/
+    `ursprungInOesterreich := true` mit.
+    * @key p14/abs1
+    * @key p14/abs2 -/
 def darfKlagen (k : KlContext) (wer : Kl) (v : Vorschrift) : Option Grundlagen.Wertung.Wertung :=
   if p14Regelt v then
     some (match wer with
@@ -493,7 +496,8 @@ theorem verbraucherersatz_nicht_z32 :
     Verhalten des Durchschnittsverbrauchers wesentlich zu beeinflussen). Die Z 32 allein genügt nicht,
     und eine Ziffer, die es im Anhang nicht gibt, zählt nicht als Anhang (wie in `einordnung`). Das Ergebnis ist eine Wertung:
     Die Irreführung hängt an `sonstWesentlichesFehlt` und die Sorgfaltswidrigkeit der Gruppe (c) an `sorgfaltswidrig`; steht
-    eine der Gruppen aus Tatsachen fest, ist das Ergebnis `ja`, auch wenn die andere offen ist. -/
+    eine der Gruppen aus Tatsachen fest, ist das Ergebnis `ja`, auch wenn die andere offen ist.
+    * @key p16/abs1 -/
 def verbraucherersatzW (p : Praktik) (verbraucherEntschieden : Bool) : Wertung :=
   Wertung.und (Wertung.ofBool verbraucherEntschieden)
     (match p.anhangZiffer.bind anhangArt with
@@ -650,7 +654,8 @@ example :
   exact ⟨h, (verbraucherersatzW_monoton_exakt_vollstaendig true).2.2 _ h⟩
 
 /-- § 16 Abs 2: Welche Zuwiderhandlungen einen Unternehmer berechtigen, Schadenersatz und den
-    entgangenen Gewinn zu verlangen: §§ 1 bis 2a, 7, 9, 13 (§§ 21 Abs 3, 34 Abs 3 nicht modelliert). -/
+    entgangenen Gewinn zu verlangen: §§ 1 bis 2a, 7, 9, 13 (§§ 21 Abs 3, 34 Abs 3 nicht modelliert).
+    * @key p16/abs2 -/
 def unternehmerersatz : Vorschrift → Bool
   | .p1Wettbewerb | .p1Verbraucher | .p1a | .p2 | .p2a | .p7 | .p9 | .p13 => true
   | .p3 | .p10 => false
@@ -691,7 +696,9 @@ structure Herabsetzung where
     verbreitet, die geeignet sind, den Betrieb oder den Kredit zu schädigen (Parameter).
     `vertraulich`: vertrauliche Mitteilung, an der der Mitteilende oder der Empfänger ein berechtigtes
     Interesse hat (Abs 2). `kannteOderMusste`: der Mitteilende kannte die Unrichtigkeit oder musste
-    sie kennen (Abs 2 Satz 2). -/
+    sie kennen (Abs 2 Satz 2).
+    * @key p7/abs1
+    * @key p7/abs2 -/
 def herabsetzung (tatbestand : Bool) (w : Wahrheit) (vertraulich kannteOderMusste : Bool) :
     Herabsetzung :=
   if !tatbestand || w == .erweislichWahr then ⟨false, false, false⟩
@@ -796,7 +803,9 @@ theorem herabsetzung_wortlaut_ne_rechtsprechung :
   decide
 
 /-- § 7a Abs 2 und 5: Rechtsmissbräuchliche Abmahnung. Alle drei Merkmale müssen zusammentreffen, und
-    eine klageberechtigte Einrichtung mahnt nie rechtsmissbräuchlich ab. -/
+    eine klageberechtigte Einrichtung mahnt nie rechtsmissbräuchlich ab.
+    * @key p7a/abs2
+    * @key p7a/abs5 -/
 def missbraeuchlicheAbmahnung (vieleAehnliche wenigKlagenBeiAblehnung vorwiegendEinnahmen
     klageberechtigteEinrichtung : Bool) : Bool :=
   vieleAehnliche && wenigKlagenBeiAblehnung && vorwiegendEinnahmen && !klageberechtigteEinrichtung
@@ -809,7 +818,8 @@ inductive Abmahnkosten where
   | hierNichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 7a Abs 3. -/
+/-- § 7a Abs 3.
+    * @key p7a/abs3 -/
 def abmahnkosten (missbraeuchlich : Bool) : Abmahnkosten :=
   if missbraeuchlich then .keinErsatz else .hierNichtGeregelt
 
@@ -840,7 +850,9 @@ structure Kennzeichenfolgen where
     Marke in einer Weise, die geeignet ist, Verwechslungen hervorzurufen (`verwechslungseignung`,
     Parameter), mit dem Kennzeichen eines anderen, dessen er sich befugterweise bedient
     (`andererBefugt`). Schadenersatz zusätzlich, wenn der Benützende wusste oder wissen musste, dass
-    die Art der Benützung geeignet war, Verwechslungen hervorzurufen (`wussteOderMusste`). -/
+    die Art der Benützung geeignet war, Verwechslungen hervorzurufen (`wussteOderMusste`).
+    * @key p9/abs1
+    * @key p9/abs2 -/
 def kennzeichenmissbrauch (geschaeftlicherVerkehr verwechslungseignung andererBefugt
     wussteOderMusste : Bool) : Kennzeichenfolgen :=
   let tb := geschaeftlicherVerkehr && verwechslungseignung && andererBefugt
@@ -860,7 +872,8 @@ example :
   decide
 
 /-- § 15: Der Unterlassungsanspruch umfasst die Beseitigung, soweit dem Verpflichteten die Verfügung
-    über den Zustand zusteht (`verfuegungsgewalt`, Parameter). -/
+    über den Zustand zusteht (`verfuegungsgewalt`, Parameter).
+    * @key p15 -/
 def beseitigung (unterlassungsanspruch verfuegungsgewalt : Bool) : Bool :=
   unterlassungsanspruch && verfuegungsgewalt
 
