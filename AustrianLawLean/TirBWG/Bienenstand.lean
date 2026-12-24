@@ -43,6 +43,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 3, 4, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_stand_mono`, `tirol_altbestand_sechzig`
 
 namespace AustrianLawLean.TirBWG.Bienenstand
 

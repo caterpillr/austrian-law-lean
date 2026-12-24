@@ -42,6 +42,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 4, 19 K-BiWG | `ktn_reduktion_nur_mit_wertung`, `ktn_stichtag`
 
 namespace AustrianLawLean.KtnBiWG.Bienenstand
 

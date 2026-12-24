@@ -48,6 +48,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 2, 3, 10 Vbg. Bienenzuchtgesetz | `vbg_sensibel_sieben`, `vbg_wander_vierhundert_genuegt_nicht`
 
 namespace AustrianLawLean.VbgBZG.Bienenstand
 
