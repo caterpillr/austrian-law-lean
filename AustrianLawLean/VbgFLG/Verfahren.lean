@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Flurverfassung.Zustimmung
 import AustrianLawLean.Flurverfassung.Fassung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Vorarlberger Flurverfassungsgesetz: Zustimmung nach Fläche, Einzelteilung, Antragsfrist des Naturschutzanwalts
@@ -38,8 +39,9 @@ und § 16b (vor 2025) sind nicht gelesen.
   Fläche ihrer Abfindungsgrundstücke zählt (in Ar), nicht mit einer Stimme.
 * **Teilgenossen gezählt nach Köpfen (Lesart):** „der bekannten Teilgenossen“ wird als Zahl der Personen gelesen, die bekannt sind;
   das Gesetz sagt nicht, ob Miteigentümer einzeln zählen.
-* **Sechs Wochen in Tagen (Lesart):** Das Modell rechnet sechs Wochen als 42 Tage ab der Zustellung. Der Wortlaut sagt nicht, ob der
-  Tag der Zustellung mitzählt; das Modell nimmt die Zahl der Tage als Eingabe und rechnet keinen Kalendertag.
+* **Ende der sechs Wochen (Lesart):** Das rechnerische Ende ist der gleiche Wochentag sechs Wochen nach der Zustellung. Ob sich ein
+  Ende an einem Samstag, Sonntag oder Feiertag nach § 33 Abs 2 AVG verschiebt, hängt davon ab, ob das AVG gilt; das ist nicht
+  geprüft, also liegt das Ende offen zwischen beiden Tagen.
 
 ## Rechtsprechung
 
@@ -51,9 +53,8 @@ Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer)
   allein; nach Köpfen (eins von drei) wäre es verfehlt. Die Zählweise entscheidet.
 * **Einzelteilung mit einem Drittel (`einzelteilung_grenze`):** Bei sechs bekannten Teilgenossen genügen zwei Erklärungen, eine nicht;
   im Wald genügen vier, drei nicht (zwei Drittel).
-* **Antragsfrist 42 Tage (`antrag_frist_grenze`):** Ein Antrag am 42. Tag nach Zustellung ist rechtzeitig, am 43. nicht mehr. Gerechnet
-  werden nur Tage: fällt der 42. Tag auf einen Samstag, Sonntag oder Feiertag, verschiebt § 33 Abs 2 AVG das Ende, falls das AVG
-  gilt. Das ist nicht geprüft und nicht gerechnet (offen).
+* **Antragsfrist mit offenem Ende (`antrag_frist_samstag`):** Fällt das Ende der sechs Wochen auf einen Samstag, ist ein Antrag am
+  folgenden Montag weder sicher rechtzeitig noch sicher verspätet.
 
 ## Nicht modelliert
 
@@ -68,11 +69,13 @@ Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer)
 * Die Fassungen des Gesetzes und die Übergangsbestimmungen: nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
 -/
 
--- Modultabelle: § 22 Abs 1 lit d, § 40 Abs 3, § 16b Abs 2 Vbg. FlurverfassungsG (Zustimmung nach Fläche, Einzelteilung, Antragsfrist) | `flaeche_nicht_koepfe`, `einzelteilung_grenze`, `antrag_frist_grenze`
+-- Modultabelle: § 22 Abs 1 lit d, § 40 Abs 3, § 16b Abs 2 Vbg. FlurverfassungsG (Zustimmung nach Fläche, Einzelteilung, Antragsfrist) | `flaeche_nicht_koepfe`, `einzelteilung_grenze`, `antrag_frist_samstag`
 
 namespace AustrianLawLean.VbgFLG.Verfahren
 
 open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel Fristfunktion argKalender)
 
 /-- § 22 Abs 1 lit d Vbg.: mindestens zwei Drittel, gewichtet nach der Fläche der Abfindungsgrundstücke (Lesart: Fläche in Ar).
 `flaecheZustimmend` ist die Fläche der zustimmenden und schweigenden Parteien, `flaecheGesamt` die aller Übernehmenden. -/
@@ -89,11 +92,6 @@ def zustimmungFlaecheAm (stichtag flaecheZustimmend flaecheGesamt : Nat) : Austr
 (`3 · erklaert ≥ bekannt`). Bei Waldgrundstücken zwei Drittel (`waldZweiDrittel`). -/
 def einzelteilungZustimmung (erklaert bekannt : Nat) (wald : Bool) : Bool :=
   if wald then decide (2 * bekannt ≤ 3 * erklaert) else decide (bekannt ≤ 3 * erklaert)
-
-/-- § 16b Abs 2 Satz 1 Vbg.: Antrag des Naturschutzanwalts innerhalb von sechs Wochen (42 Tage) ab Zustellung (Lesart, siehe
-Dateikopf): `tage ≤ 42`. -/
-def antragInFrist (tageNachZustellung : Nat) : Bool :=
-  decide (tageNachZustellung ≤ 42)
 
 /-- Stichtag vor 2014: die Gewichtung nach Fläche ist offen, auch wenn 70 von 100 Ar genügen würden. -/
 theorem zustimmung_flaeche_vor_2014 : zustimmungFlaecheAm 20131231 70 100 = .offen :=
@@ -115,17 +113,37 @@ theorem einzelteilung_grenze :
     einzelteilungZustimmung 4 6 true = true ∧ einzelteilungZustimmung 3 6 true = false := by
   decide
 
-/-- Frist des Naturschutzanwalts für einen Stichtag (§ 16b Abs 2, Fassung ab 16. Juli 2025): davor `offen`. -/
-def antragInFristAm (stichtag tage : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
-  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag
-    (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (antragInFrist tage))
+/-- Ende der Frist des § 16b Abs 2 Satz 1 Vbg. (sechs Wochen ab Zustellung): der früheste Tag ist der rechnerische (gleicher
+Wochentag sechs Wochen später), der späteste der nach § 33 Abs 2 AVG verschobene. Ob das AVG hier gilt, ist nicht geprüft; fallen die
+beiden Tage auseinander, ist das Ende offen (Lesart, siehe Dateikopf). -/
+def antragsfristEnde (zustellung : Datum) : Ende :=
+  Ende.aus (zustellung.toTag + 42)
+    ((Fristfunktion.handlung Regel.avg33).ende argKalender (zustellung.toTag + 42)).spaet
 
-/-- Stichtag vor dem 16. Juli 2025: die Frist ist offen, auch am 42. Tag. -/
-theorem antrag_frist_vor_2025 : antragInFristAm 20250715 42 = .offen :=
+/-- Rechtzeitigkeit des Antrags des Naturschutzanwalts (§ 16b Abs 2 Satz 1 Vbg.) für einen Stichtag (Fassung ab 16. Juli 2025,
+davor `offen`): `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+def antragInFristAm (stichtag : Nat) (zustellung antrag : Datum) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20250716 stichtag
+    ((antragsfristEnde zustellung).rechtzeitig antrag.toTag)
+
+/-- Stichtag vor dem 16. Juli 2025: die Frist ist offen, auch am Tag nach der Zustellung. -/
+theorem antrag_frist_vor_2025 :
+    antragInFristAm 20250715 ⟨2025, 7, 1⟩ ⟨2025, 7, 2⟩ = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
-/-- Frist des Naturschutzanwalts (§ 16b Abs 2): am 42. Tag rechtzeitig, am 43. nicht mehr. -/
-theorem antrag_frist_grenze : antragInFrist 42 = true ∧ antragInFrist 43 = false := by
+/-- Frist des Naturschutzanwalts, Ende an einem Werktag: Zustellung am Montag, 2. März 2026, Ende am Montag, 13. April 2026;
+an diesem Tag rechtzeitig, am 14. April nicht mehr. -/
+theorem antrag_frist_grenze :
+    antragInFristAm 20260302 ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = .ja ∧
+    antragInFristAm 20260302 ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = .nein := by
+  decide
+
+/-- Ende an einem freien Tag: Zustellung am Samstag, 7. März 2026, rechnerisches Ende am Samstag, 18. April 2026. Am 18. April
+rechtzeitig, am Montag, 20. April, offen (§ 33 Abs 2 AVG, falls anwendbar), am 21. April nicht mehr. -/
+theorem antrag_frist_samstag :
+    antragInFristAm 20260307 ⟨2026, 3, 7⟩ ⟨2026, 4, 18⟩ = .ja ∧
+    antragInFristAm 20260307 ⟨2026, 3, 7⟩ ⟨2026, 4, 20⟩ = .offen ∧
+    antragInFristAm 20260307 ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ = .nein := by
   decide
 
 end AustrianLawLean.VbgFLG.Verfahren

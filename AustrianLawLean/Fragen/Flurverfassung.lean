@@ -46,7 +46,7 @@ theorem frage_ooe_uebernahme_schweigen : zweiDrittelZustimmung 1 0 2 = true := b
 open AustrianLawLean.BgldFLG.Verfahren in
 /-- **Frage:** Im Burgenland soll ein Teilungsverfahren nach § 60 lit a oder c für eine Agrargemeinschaft mit sechs Anteilseinheiten eingeleitet werden.
 Reichen Anträge von vier Einheiten?
-    **Antwort:** Das Quorum genügt: zwei Drittel der Anteile (§ 62 Abs 1); drei Einheiten wären zu wenig. Die übrigen Voraussetzungen des § 61 sind nicht geprüft. -/
+    **Antwort:** Ja, für das Quorum: zwei Drittel der Anteile (§ 62 Abs 1); drei Einheiten wären zu wenig. Die übrigen Voraussetzungen des § 61 sind nicht geprüft. -/
 theorem frage_bgld_teilung_zwei_drittel : teilungsantragZweiDrittel 4 6 = true := by
   decide
 
@@ -54,6 +54,21 @@ open AustrianLawLean.VbgFLG.Verfahren in
 /-- **Frage:** In Vorarlberg hat ein Grundstück 70 Ar Fläche unter den Abfindungsgrundstücken eines Verfahrens, die anderen beiden Parteien zusammen 30 Ar. Genügt der Eigentümer mit 70 Ar allein für das Zustimmungserfordernis der vorläufigen Übernahme?
     **Antwort:** Ja, nach Fläche genügen 70 von 100 Ar (§ 22 Abs 1 lit d). Die übrigen Voraussetzungen der vorläufigen Übernahme (§ 22 Abs 1 lit a bis c) sind damit nicht geprüft. -/
 theorem frage_vbg_flaeche_allein : zweiDrittelFlaeche 70 100 = true := by
+  decide
+
+open AustrianLawLean.BgldFLG.Verfahren in
+/-- **Frage:** Genügen im Burgenland fünf Mitglieder im Verwaltungsausschuss, wenn die Agrargemeinschaft 51 Mitglieder hat
+(Stichtag 1. Jänner 2027)?
+    **Antwort:** Nein, bei 51 bis 100 Mitgliedern besteht der Ausschuss aus sieben (§ 50 Abs 2). -/
+theorem frage_bgld_ausschuss_51 : verwaltungsausschussAm 20270101 51 = some 7 := by
+  decide
+
+open AustrianLawLean.VbgFLG.Verfahren in
+/-- **Frage:** Sechs Teilgenossen einer Vorarlberger Agrargemeinschaft sind bekannt, einer erklärt sich für die Auflösung im Weg der
+Einzelteilung eines Grundstücks, das kein Wald ist. Genügt das?
+    **Antwort:** Nein, es braucht mindestens ein Drittel, hier zwei (§ 40 Abs 3). Die beantragte Ausscheidung einzelner Mitglieder
+    ist ein anderer Fall und nicht modelliert. -/
+theorem frage_vbg_einzelteilung_einer : einzelteilungZustimmung 1 6 false = false := by
   decide
 
 end AustrianLawLean.Fragen.Flurverfassung

@@ -86,9 +86,10 @@ def ausschussBeschlussfaehig (eingeladen obmannAnwesend : Bool) (mitglieder anwe
   eingeladen && obmannAnwesend && decide (mitglieder < 2 * anwesend)
 
 /-- § 9 Abs 5 Satz 1 und 2 Oö. FLG 1979 (Lesart, siehe Dateikopf): einfache Stimmenmehrheit; bei Gleichstand entscheidet
-die Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. -/
-def ausschussBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
-  decide (nein < ja) || (decide (ja = nein) && obmannJa)
+die Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. `none`: Gleichstand
+ohne bekannte Stimme des Obmannes oder ohne abgegebene Stimme (der Text schweigt). -/
+def ausschussBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :=
+  if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- Zustimmungsquorum nach § 22 Abs 1 Z 6 für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“); davor `offen`. -/
 def zustimmungAm (stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
@@ -115,7 +116,7 @@ theorem ausschuss_obmann_pflicht :
 
 /-- Stichstimme (§ 9 Abs 5, Lesart): bei drei zu drei entscheidet allein die Stimme des Obmannes. -/
 theorem ausschuss_gleichstand :
-    ausschussBeschlossen 3 3 true = true ∧ ausschussBeschlossen 3 3 false = false := by
+    ausschussBeschlossen 3 3 (some true) = some true ∧ ausschussBeschlossen 3 3 (some false) = some false := by
   decide
 
 /-- Zustimmung durch Schweigen (§ 22 Abs 1 Z 6): der Baustein `Flurverfassung.Zustimmung` ergibt für drei Parteien, eine

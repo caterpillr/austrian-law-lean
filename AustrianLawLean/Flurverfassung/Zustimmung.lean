@@ -9,8 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 Gemeinsamer Baustein für das Zustimmungsquorum zur vorläufigen Übernahme von Grundabfindungen. Der Wortlaut ist je Gesetz
 eigens: Oö. FLG § 22 Abs 1 Z 6 („mindestens zwei Drittel der Parteien, die Grundabfindungen übernehmen sollen, … zugestimmt
 haben; wer keine Erklärung abgibt, gilt als zustimmend.“, `LOO40014277`); Bgld. FLG § 26 Abs 1 lit e („mindestens zwei Drittel
-der nach Köpfen gerechneten Parteien …; wer keine Erklärung abgibt, hat als zustimmend zu gelten.“, `LBG40015841`). Der
-Unterschied liegt in der Zählung: Oö. Parteien, Bgld. Köpfe.
+der nach Köpfen gerechneten Parteien …; wer keine Erklärung abgibt, hat als zustimmend zu gelten.“, `LBG40015841`). Welche Zahl
+als Partei bzw. Kopf zählt, bestimmt der Aufrufer.
 
 ## Geltungsbeginn
 

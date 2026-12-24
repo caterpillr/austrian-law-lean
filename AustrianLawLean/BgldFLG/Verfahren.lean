@@ -70,8 +70,6 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
   Verwaltungsausschuss.
 * **Teilung mit zwei Dritteln der Anteile (`teilung_grenze`):** Bei sechs Anteilseinheiten genügen vier, drei nicht.
 * **Regelung mit einem Viertel (`regelung_grenze`):** Bei acht Stimmeinheiten genügen zwei, eine nicht.
-* **Zählgröße (Wortlaut):** Das Zustimmungsquorum zählt in Burgenland „nach Köpfen gerechnete Parteien“, in Oberösterreich
-  Parteien. Welche Zahl eingesetzt wird, entscheidet der Aufrufer; das Modell rechnet mit der gegebenen Zahl.
 
 ## Nicht modelliert
 
@@ -100,9 +98,10 @@ def ausschussBeschlussfaehig (eingeladen : Bool) (mitglieder anwesend : Nat) : B
 
 /-- § 9 Abs 5 Bgld. FLG: einfache Stimmenmehrheit; Stimmenthaltung gilt als Ablehnung (also in `nein` zu zählen); bei
 Gleichstand entscheidet die Stimme des Obmannes (`obmannJa`). Enthaltungen zählt der Aufrufer in `nein`; die Stichstimme
-setzt voraus, dass `ja + nein` mindestens eins ist (eine leere Abstimmung ist kein Gleichstand im Sinne des Gesetzes). -/
-def ausschussBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
-  decide (nein < ja) || (decide (ja = nein) && obmannJa)
+setzt voraus, dass `ja + nein` mindestens eins ist (eine leere Abstimmung ist kein Gleichstand im Sinne des Gesetzes). `none`: Gleichstand
+ohne bekannte Stimme des Obmannes oder ohne abgegebene Stimme (der Text schweigt). -/
+def ausschussBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :=
+  if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- § 50 Abs 2 Bgld. FLG: Zahl der Mitglieder des Verwaltungsausschusses einer Agrargemeinschaft nach der Zahl der
 Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. -/
@@ -171,8 +170,8 @@ theorem regelung_grenze :
 
 /-- Beschluss im Ausschuss (§ 9 Abs 5, Stimmengleichheit mit Stichstimme): drei zu drei entscheidet allein der Obmann. -/
 theorem ausschuss_gleichstand_bgld :
-    ausschussBeschlossen 3 3 true = true ∧ ausschussBeschlossen 3 3 false = false ∧
-    ausschussBeschlossen 4 3 false = true := by
+    ausschussBeschlossen 3 3 (some true) = some true ∧ ausschussBeschlossen 3 3 (some false) = some false ∧
+    ausschussBeschlossen 4 3 (some false) = some true := by
   decide
 
 /-- Stichtag vor dem 1. Jänner 2021: keine Größe bekannt (`none`), nicht „fünf“ und nicht „elf“. -/

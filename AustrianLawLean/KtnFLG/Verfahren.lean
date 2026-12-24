@@ -40,7 +40,8 @@ hinterlegt; ob § 11 Abs 4 oder § 20b vor 2014 anders lauteten, ist nicht gepr�
   damit die Grenze „mehr als 30 ha“ exakt bei 3 000 Ar liegt.
 * **Stichstimme (Lesart):** Bei Stimmengleichheit entscheidet die Stimme des Obmannes. Das Modell nimmt sie als Eingabe
   (`obmannJa`); sie zählt schon in `ja` oder `nein` mit. Bei Gleichstand beschließt der Vorstand, wenn der Obmann ja
-  gestimmt hat, sonst nicht. Der Wortlaut sagt nicht ausdrücklich, ob die Stimme doppelt zählt; das bleibt Lesart.
+  gestimmt hat, sonst nicht. Ist die Stimme des Obmannes nicht bekannt oder hat niemand mit ja oder nein gestimmt, sagt das
+  Modell nichts (`none`). Der Wortlaut sagt nicht ausdrücklich, ob die Stimme doppelt zählt; das bleibt Lesart.
 * **Umlage ganzzahlig (Lesart):** § 115 Abs 2 sagt nichts über die Rundung. Das Modell rechnet in ganzen Cent und
   schneidet ab. Der Rest geht in den Beträgen verloren; der Text sagt nicht, wer ihn trägt.
 * **Summe null (Lesart):** Haben alle Parteien den Wert null, ergibt die Umlage null (keine Abfindung, keine Umlage).
@@ -106,9 +107,10 @@ def vorstandBeschlussfaehig (mitglieder anwesend : Nat) : Bool :=
   decide (mitglieder ≤ 2 * anwesend)
 
 /-- § 11 Abs 4 Satz 1 und 2 K-FLG (Lesart, siehe Dateikopf): einfache Stimmenmehrheit; bei Gleichstand entscheidet die
-Stimme des Obmannes (`obmannJa`). Die Stimme des Obmannes zählt schon in `ja` oder `nein`. -/
-def vorstandBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
-  decide (nein < ja) || (decide (ja = nein) && obmannJa)
+Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. `none`: Gleichstand ohne bekannte Stimme des Obmannes oder
+ohne abgegebene Stimme. -/
+def vorstandBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :=
+  if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- UVP-Pflicht nach § 20a Abs 2 K-FLG für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“ von
 § 20a und § 20b); davor `offen`, weil die frühere Fassung nicht hinterlegt ist. -/
@@ -132,12 +134,12 @@ theorem vorstand_haelfte_grenze :
 
 /-- Stimmengleichheit (§ 11 Abs 4 Satz 2, Lesart): bei drei zu drei entscheidet allein die Stimme des Obmannes. -/
 theorem vorstand_gleichstand :
-    vorstandBeschlossen 3 3 true = true ∧ vorstandBeschlossen 3 3 false = false := by
+    vorstandBeschlossen 3 3 (some true) = some true ∧ vorstandBeschlossen 3 3 (some false) = some false := by
   decide
 
 /-- Einfache Mehrheit (§ 11 Abs 4 Satz 1): vier zu drei beschließt, drei zu vier nicht, auch mit Stimme des Obmannes. -/
 theorem vorstand_mehrheit :
-    vorstandBeschlossen 4 3 false = true ∧ vorstandBeschlossen 3 4 true = false := by
+    vorstandBeschlossen 4 3 (some false) = some true ∧ vorstandBeschlossen 3 4 (some true) = some false := by
   decide
 
 /-- Grenze 30 ha (§ 20a Abs 2 lit a): 3 000 Ar lösen die Pflicht nicht aus, 3 001 Ar schon. -/
