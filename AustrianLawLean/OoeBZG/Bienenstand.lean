@@ -24,8 +24,8 @@ Abgefragt am 24. Dezember 2026 im RIS: ‚Bienenzuchtgesetz‘ bei Vwgh, Lvwg un
 
 ## Befunde
 
-* **Zehn Meter zur Grenze, auch mit einem Nachbarn ohne Blick auf die Flugöffnungen (`ooe_heim_zehn`):** Die Regel verlangt keine Richtung, sondern gilt für jede Nachbargrenze der Flugfront. Neun Meter genügen nicht.
-* **Der Abstand unter zehn Metern nennt nach Vereinbarung oder Hindernis keine Zahl, nach Bescheid eine Untergrenze von drei Metern (`ooe_unter_zehn`):** Der Bürgermeister muss einen geringeren Abstand bewilligen; die Untergrenze 3 m (§ 3 Abs 3 Satz 2) ist eine Schranke, kein fester Wert. Das Modell sagt deshalb `none`, mit `ooe_bescheid_untergrenze` als Schranke.
+* **Zehn Meter zur Grenze gegenüber der Flugfront (`ooe_heim_zehn`):** Die Regel knüpft an die Nachbargrundgrenzen gegenüber der Flugfront (§ 3 Abs 1); neun Meter genügen nicht.
+* **Der Abstand unter zehn Metern nennt nach Vereinbarung oder Hindernis keine Zahl, nach Bescheid eine Untergrenze von drei Metern (`ooe_unter_zehn`):** Der Bürgermeister kann auf Antrag einen geringeren Abstand bewilligen, nur wenn die Nachbarn geschützt sind und keine öffentlichen Interessen entgegenstehen (§ 3 Abs 3); die bewilligte Untergrenze 3 m ist eine Schranke, kein fester Wert. Das Modell sagt deshalb `none`, mit `ooe_bescheid_untergrenze` als Schranke.
 * **Sensible Nachbarn verlangen 50 m (`ooe_sensibel_fuenfzig`):** Nach Abs 4 gilt von den Flugöffnungen aus 50 m; nur die Vereinbarung und der Bescheid (als Schranke) lassen weniger zu.
 * **Wanderstände 1000 m bei mehr als 30 Völkern, sonst 500 m (`ooe_wander_1000_500`):** Abstand zu Heimbienenständen und zu anderen rechtmäßig aufgestellten Wanderbienenständen; eine Vereinbarung nach § 8 Abs 3 macht die Zahl offen.
 * **Wanderstände zur Nachbargrenze: 10 m, bei Berührung der Grundstücke nach § 3 Abs 4 aber 50 m (`ooe_wander_grenze_50`).**

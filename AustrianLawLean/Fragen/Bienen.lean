@@ -46,8 +46,7 @@ theorem frage_bgld_neun_meter :
 
 open AustrianLawLean.BgldBZG.Bienenstand in
 /-- **Frage:** Ich will einen Wanderbienenstand 550 m vom nächsten besiedelten Hausbienenstand aufstellen. Ist das zulässig?
-**Antwort:** Nein, es sind mindestens 600 m Luftlinie nötig (§ 9 Abs 2). Annahme: Der Wanderplatz ist nicht im Fünfjahres-Anspruch
-des Satzes 2. -/
+**Antwort:** Nein, es sind mindestens 600 m Luftlinie nötig (§ 9 Abs 2). Annahmen: keine Vereinbarung mit den Ortsimkern (§ 9 Abs 3), keine Zulassung durch den Bürgermeister (§ 9 Abs 4), und der Wanderplatz ist nicht im Fünfjahres-Anspruch des Satzes 2. -/
 theorem frage_bgld_wander_550 :
     wanderAbstandHaus false = some 600 ∧ decide (600 ≤ 550) = false := by
   decide
@@ -56,8 +55,8 @@ theorem frage_bgld_wander_550 :
 
 open AustrianLawLean.KtnBiWG.Bienenstand in
 /-- **Frage:** In Kärnten steht mein Bienenstand 15 m vor einer Schule. Ist das genug?
-**Antwort:** Nein, vor Schulen sind 20 m nötig (§ 4 Abs 1 lit a). Die Verringerung nach Abs 2 gilt nur, wenn Belästigungen nicht zu
-befürchten sind; das ist hier nicht die Frage. -/
+**Antwort:** Nein, vor Schulen sind 20 m nötig (§ 4 Abs 1 lit a). Annahme: kein Flughindernis und keine Höhe nach Abs 2; mit einem
+2,5 m hohen Hindernis und Belästigungsfreiheit wären 15 m genug. -/
 theorem frage_ktn_schule_zwanzig :
     heimMindestabstand .sensibel false false false .nein = some 20 ∧ decide (20 ≤ 15) = false := by
   decide
@@ -77,7 +76,7 @@ open AustrianLawLean.StmkBZG.Bienenstand in
 /-- **Frage:** In der Steiermark steht mein Bienenstand 5 m vom Verkehrsweg, dessen Flugöffnungen dorthin zeigen. Davor steht eine
 2 m hohe Mauer in 4 m Abstand, die beidseitig 2 m länger ist als der Stand. Ist das zulässig?
 **Antwort:** Offen. Das Gesetz lässt mit Scheidemittel einen geringeren Abstand als 7 m zu (§ 4 Abs 2 lit a), nennt aber keine
-Zahl. Das Modell sagt `none`. -/
+Untergrenze. Ob 5 m genügen, sagt das Modell nicht; es sagt `none`. -/
 theorem frage_stmk_scheidemittel_offen :
     heimMindestabstand true true false true false false = none := by
   decide
@@ -113,8 +112,8 @@ theorem frage_tirol_45_stoecke :
 open AustrianLawLean.OoeBZG.Bienenstand in
 /-- **Frage:** In Oberösterreich stelle ich einen Heimbienenstand 8 m von der Grenze auf, mit schriftlicher Vereinbarung mit dem
 Nachbarn. Ist das zulässig?
-**Antwort:** Offen. Eine Vereinbarung lässt einen geringeren Abstand als 10 m zu (§ 3 Abs 2 lit a), nennt aber keine Zahl. Das Modell
-sagt `none`. -/
+**Antwort:** Ja, eine schriftliche Vereinbarung mit dem Nachbarn lässt einen geringeren Abstand als 10 m zu (§ 3 Abs 2 lit a); welcher
+Abstand genau, nennt das Gesetz nicht. Das Modell sagt deshalb `none`. -/
 theorem frage_ooe_vereinbarung_offen :
     heimMindestabstand false true false false false = none := by
   decide

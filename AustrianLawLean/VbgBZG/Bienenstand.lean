@@ -25,11 +25,11 @@ Abgefragt am 24. Dezember 2026 im RIS: ‚Bienenzuchtgesetz‘ und ‚Bienenstan
 
 ## Befunde
 
-* **Auf der Flugseite zählt 7 m, nicht 2 m (`vbg_flugseite_sieben`):** Ein Stand 6 m vor der Grenze mit der Flugöffnung zum Nachbarn ist zu nah, 7 m genügt. Auf den übrigen Seiten reichen 2 m.
+* **Auf der Flugseite zählen 7 m, nicht 2 m (`vbg_flugseite_sieben`):** Ein Stand 6 m vor der Grenze mit der Flugöffnung zum Nachbarn ist zu nah, 7 m genügt. Auf den übrigen Seiten reichen 2 m.
 * **Ein Flughindernis senkt nur die Flugseite auf 5 m (`vbg_hindernis_fuenf`):** Die Reduktion gilt nach dem Wortlaut nur für den gegenüberliegenden Nachbarn der Flugseite, nicht für die übrigen Seiten.
 * **Sensible Nachbarn bleiben bei 7 m (`vbg_sensibel_sieben`):** Auf jeder Seite, auch mit Hindernis und mit Zustimmung nach Abs 4, weil Abs 4 nur die Abstände aus Abs 1 und 2 nennt.
-* **Wanderbienenstände: 400 m zum Heimbienenstand, 100 m zum nächsten Wanderbienenstand (`vbg_wander_heim_400`, `vbg_wander_100_200`):** Hat der Wanderplatz schon vor dem Heimbienenstand gedient (Eingabe `altplatz`, § 3 Abs 2), gilt die 400-m-Regel nicht (`vbg_altplatz_ohne_regel`).
-* **Ab 30 Bienenstöcken auf einem Wanderbienenstand verdoppelt sich der Abstand zu den betroffenen Wanderständen (`vbg_wander_200`).** Die Zahl ist die Anzahl der Bienenstöcke des besetzten Standes.
+* **Wanderbienenstände: 400 m zum Heimbienenstand, 100 m zum nächsten Wanderbienenstand (`vbg_wander_heim_400`, `vbg_wander_100_200`):** Hat der Wanderplatz schon vor dem Heimbienenstand gedient (Eingabe `altplatz`, § 3 Abs 2), gilt die 400-m-Regel nicht; das Modell sagt dafür `0` (`vbg_altplatz_ohne_regel`), was „keine Mindestentfernung“ heißt.
+* **Mit mehr als 30 Bienenstöcken auf einem Wanderbienenstand gilt 200 m statt 100 m zu den betroffenen Wanderständen (`vbg_wander_100_200`).** Gemeint ist die Anzahl der Bienenstöcke des besetzten Standes.
 
 **Annahmen (Lesarten):** (1) Die Abstände werden in ganzen Metern gerechnet; die Grenze gilt inklusive (‚mindestens‘). (2) ‚Zustimmung‘ nach Abs 4 setzt keine feste Zahl; das Modell gibt dann `none` aus (‚nicht festgelegt‘), nie 0. (3) Die Eingaben (Flugseite, Hindernis, sensibler Nachbar, Zustimmung, Altplatz, Stockzahl) werden vom Aufrufer festgestellt; das Modell prüft sie nicht. (4) Ob ein Nachbargrundstück ‚sensibel‘ im Sinn von Abs 3 ist, ist eine Tatsachenfrage des Aufrufers.
 

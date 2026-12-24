@@ -31,7 +31,7 @@ Abgefragt am 24. Dezember 2026 im RIS: ‚Bienenwirtschaftsgesetz‘ und ‚Bien
 
 ## Geltungsbeginn
 
-Die Abstände gelten in der Fassung vom 24. Dezember 2026. Nach § 14 Abs 2 bis 4 gilt für Bienenstände, die am 1. Februar 2020 rechtmäßig nach dem Vorgängergesetz aufgestellt und im Veterinärregister eingetragen waren, § 4 erst bei Verlegung oder Erweiterung über 20 beziehungsweise 40 Stöcke. Diese Übergangsregel ist eine Eingabe des Aufrufers und nicht als Zahl gerechnet; betroffen sind nur Stände, die vor dem 1. Februar 2020 bestanden.
+Die Abstände gelten in der Fassung vom 24. Dezember 2026; § 3 gilt seit dem 1. Februar 2020, § 4 seit dem 22. November 2025 (Stichtage in den Funktionen `heimMindestabstandAm` und `standAbstandAm`). Die Übergangsregel des § 14 Abs 2 bis 4 (Bestandsstände, die am 1. Februar 2020 im Veterinärregister standen, bis zu einer Verlegung oder Erweiterung über 20 beziehungsweise 40 Stöcke) ist nicht als Eingabe modelliert. Für solche Stände gibt `standAbstand` trotzdem eine Zahl aus; das Ergebnis ist dann nicht anwendbar, bis die Übergangsregel eingebaut ist. § 14 Abs 6 (alte Fassung ab 60 Stöcken) ist ebenso nicht modelliert.
 
 ## Nicht modelliert
 
@@ -53,6 +53,7 @@ def heimMindestabstand (sensibel flugseite zustimmung reduziert aussenorts : Boo
     (belaestigung : AustrianLawLean.Grundlagen.Wertung.Wertung) : Option Nat :=
   if sensibel then some 7
   else if zustimmung then none
+  else if reduziert then (if flugseite then some 4 else some 0)
   else
     let reduziertA : Option Bool :=
       if aussenorts then
@@ -64,7 +65,7 @@ def heimMindestabstand (sensibel flugseite zustimmung reduziert aussenorts : Boo
     match reduziertA with
     | none => none
     | some r =>
-      if r || reduziert then (if flugseite then some 4 else some 0)
+      if r then (if flugseite then some 4 else some 0)
       else (if flugseite then some 7 else some 4)
 
 /-- § 3 Abs 1: Auf der Flugseite 7 m, auf den übrigen Seiten 4 m, ohne Reduktion und ohne Zustimmung. -/
