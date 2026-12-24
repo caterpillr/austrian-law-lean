@@ -64,22 +64,20 @@ theorem frage_bagatelle :
 
 /-! ## Indexanpassung in Tirol und Vorarlberg -/
 
-/-- **Frage:** Steigt die Tiroler Naturschutzabgabe je Kubikmeter Abbau mit jeder Teuerung?
-    **Antwort:** Nein. Bei 30 Cent (2027) bewirkt ein Indexanstieg von 1,6 v.H. nach der Rundung auf volle Cent keine Änderung, 1,7 v.H.
-    ergeben 31 Cent (§ 19 Abs 5a TNSchG 2005; im Modell, Faktor in Promille). -/
+/-- **Frage:** Zahlen Sie in Tirol für den Abbau nach jeder Teuerung mehr?
+    **Antwort:** Nein. Die 30 Cent je Kubikmeter bleiben, wenn die Preise um 1,6 Prozent steigen. Bei 1,7 Prozent werden es 31 Cent. -/
 theorem frage_tirol_jede_teuerung :
-    NaturabgabenIndex.valorisiert 3000 1016 1000 = some 3000 ∧ NaturabgabenIndex.valorisiert 3000 1017 1000 = some 3100 :=
+    NaturabgabenIndex.valorisiert 3000 1016 = some 3000 ∧ NaturabgabenIndex.valorisiert 3000 1017 = some 3100 :=
   ⟨NaturabgabenIndex.abbau_grenzen.1, NaturabgabenIndex.abbau_grenzen.2.1⟩
 
-/-- **Frage:** Kann ein Tiroler Betrag trotz der Grenze von 5 v.H. um mehr als 5 v.H. steigen?
-    **Antwort:** Ja, durch die Rundung, wenn zuerst die Grenze angewendet und dann gerundet wird (**Lesart**): Aus 27,50 Cent würden bei einem Indexanstieg von 10 v.H. 29 Cent. -/
+/-- **Frage:** Kann ein Betrag in Tirol um mehr als 5 Prozent steigen, obwohl das Gesetz die Erhöhung damit begrenzt?
+    **Antwort:** Ja, durch das Runden auf volle Cent. Steigen die Preise um 10 Prozent, werden aus 27,50 Cent 29 Cent. Das gilt, wenn zuerst begrenzt und dann gerundet wird (**Lesart**). -/
 theorem frage_tirol_ueber_fuenf :
-    NaturabgabenIndex.valorisiert 2750 110 100 = some 2900 ∧ 105 * 2750 < 100 * 2900 :=
+    NaturabgabenIndex.valorisiert 2750 1100 = some 2900 ∧ 105 * 2750 < 100 * 2900 :=
   NaturabgabenIndex.ueber_fuenf_prozent
 
-/-- **Frage:** Gilt in Tirol für einen Abgabenanspruch, der 2027 entsteht, noch der Satz von 2026 für den Abbau?
-    **Antwort:** Nein, die Verordnung LGBl. Nr. 106/2026 setzt für 2027 30 Cent je Kubikmeter fest (2026: 29 Cent). Maßgebend ist hier das Jahr, in dem der Anspruch
-    mit der Rechtskraft der Bewilligung entsteht (§ 19 Abs 4; **Lesart**), nicht das Jahr des Abbaus. -/
+/-- **Frage:** Ihr Anspruch entsteht 2027: Gilt in Tirol für den Abbau noch der Satz von 2026?
+    **Antwort:** Nein. Für 2027 sind es 30 Cent je Kubikmeter, 2026 waren es 29 Cent. Der Anspruch entsteht mit der Rechtskraft Ihrer Bewilligung (§ 19 Abs 4). Dieses Jahr zählt hier, nicht das Jahr des Abbaus (**Lesart**). -/
 theorem frage_tirol_2027 :
     NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
     NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide

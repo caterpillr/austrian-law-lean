@@ -83,7 +83,7 @@ wurden (Stand 7. Dezember 2026).
 * **Seilbahnen, Sportanlagen und Schneeanlagen (Tirol).** Die Naturschutzabgabe knüpft in Tirol nicht nur an den Abbau an: Für die
   Errichtung oder den Ausbau von Seilbahnen sind 2026 2,34 Euro je Meter Trasse zu zahlen, für Sportanlagen 1,17 Euro je Quadratmeter
   (höchstens 46.815,56 Euro), für Anlagen zur Erzeugung von Schnee 35,11 Euro je tausend Kubikmeter jährlicher Wasserentnahmemenge.
-  Ab 1. Jänner 2027 sind es 2,41 Euro, 1,21 Euro (höchstens 48.313,66 Euro) und 36,23 Euro (LGBl. Nr. 106/2026).
+  Für 2027 sind es 2,41 Euro, 1,21 Euro (höchstens 48.313,66 Euro) und 36,23 Euro (LGBl. Nr. 106/2026). Stand dieser Beträge: 24. Dezember 2026.
   In den anderen Ländern gibt es Naturschutz- und Landschaftsabgaben auf den Abbau von Schotter, Sand und Kies.
 * **Motorboote (Kärnten).** Die Motorbootabgabe nennt das Gesetz (Fassung bis 31. Dezember 2026) mit monatlich 1,90 Euro je kW Antriebsleistung, für rein elektrisch betriebene
   Boote mit 1,25 Euro; die aktuelle Höhe setzt eine Verordnung fest (LGBl. Nr. 93/2024, im RIS nicht lesbar), und ab 1. Jänner 2027 nennt das Gesetz 3,74 Euro je kW und 2,46 Euro.

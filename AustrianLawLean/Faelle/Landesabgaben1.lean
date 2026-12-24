@@ -65,7 +65,7 @@ theorem fall_naturschutz :
     Naturabgaben.betrag .tirol .stichtag2026 .grundbetrag .lockergestein 20000 = .cent 550000 ∧
     Naturabgaben.betrag .tirol .stichtag2026 .geltend .lockergestein 12000 = .cent 348000 := by decide
 
-/-- **Frage:** Gilt der Satz 2026 auch für einen Anspruch, der 2027 entsteht? **Antwort:** Nein. Die Verordnung für 2026 tritt mit Ablauf des 31. 12. 2026 außer Kraft; für 2027 setzt die Verordnung LGBl. Nr. 106/2026 30 Cent fest, das sind 6.000 Euro. -/
+/-- **Frage:** Gilt der Satz 2026 auch für einen Anspruch, der 2027 entsteht? **Antwort:** Nein. Die Verordnung für 2026 tritt mit Ablauf des 31. 12. 2026 außer Kraft; für 2027 setzt die Verordnung LGBl. Nr. 106/2026 30 Cent fest, das sind 6.000 Euro. Gezählt wird das Jahr, in dem der Anspruch entsteht, nicht das des Abbaus (**Lesart**). -/
 theorem fall_2027 :
     Naturabgaben.betrag .tirol .ab2027 .geltend .lockergestein 20000 = .cent 600000 := by decide
 

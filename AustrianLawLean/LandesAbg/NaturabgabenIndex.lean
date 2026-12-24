@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.LandesAbg.Naturabgaben
 
 /-!
@@ -30,7 +31,8 @@ abzurunden; der neue Abgabensatz nach Abs. 2 lit. a hat die Hälfte dieses abger
   Übergangsbestimmung zu § 19). Für 2024 keine Valorisierung (Abs 5a letzter Satz). Die Verordnungen gelten je für ein Kalenderjahr (§ 2).
   `verlautbart` gibt für frühere Tage und ab 2028 `none`.
 * **Vorarlberg:** § 13 in der Fassung ab 4. 9. 2019 (LGBl. Nr. 67/2019; nur Verweis und Name des Amtsblatts geändert). `vbgSaetze` gibt für
-  frühere Tage `none`; die Fassung seit LGBl. Nr. 58/2001 und ihr Beginn sind nicht gelesen.
+  frühere Tage `none`. Die Fassung davor (LGBl. Nr. 58/2001, gelesen mit Stichtag 1. 1. 2019) rechnet in Abs 2 und 4 gleich; `vbgSaetze` deckt sie
+  trotzdem nicht ab.
 
 ## Rechtsprechung
 
@@ -50,9 +52,15 @@ der Indexrechnung enthalten die Stellen zum Baukostenindex nicht.
 ## Befunde
 
 * **Die Tiroler Verordnungen passen zur Kette aus den gerundeten Beträgen.** Mit den Faktoren 1,030 (2025), 1,033 (2026) und 1,032 (2027) und der
-  Rundung auf volle Cent ergibt jeder der sechs Beträge jedes Jahres aus dem Vorjahresbetrag genau den verordneten (`tirol_kette`). Die Faktoren sind
-  **aus den Verordnungen zurückgerechnet**, die Indexwerte sind nicht gelesen. Unter den Faktoren in ganzen Promille legt der Höchstbetrag für
-  Sportanlagen jeden der drei eindeutig fest (`tirol_faktor_eindeutig`).
+  Rundung auf volle Cent ergibt jeder der sechs Beträge jedes Jahres aus dem Vorjahresbetrag genau den verordneten (`tirol_kette`). Unter den
+  Faktoren in ganzen Promille legt der Höchstbetrag für Sportanlagen jeden der drei eindeutig fest (`tirol_faktor_eindeutig`).
+* **Gerechnet wird mit der verlautbarten Jahresveränderung (Lesart).** Das ‚Ausmaß‘ der Änderung ist hier die von der Statistik Austria auf eine
+  Nachkommastelle verlautbarte Veränderung gegenüber dem Juni davor: plus 3,0 Prozent im Juni 2024 und plus 3,3 Prozent im Juni 2025 (VPI 2020:
+  Juni 2023 120,4, Juni 2024 124,0, Juni 2025 128,1; offene Daten, data.statistik.gv.at, Datensatz `OGD_vpi20_VPI_2020_1`, abgerufen am
+  24. 12. 2026). Darauf stützen sich LGBl. Nr. 4/2025 und 84/2025. Die Gegenlesart, der ungerundete Quotient der Indexwerte, passt zu ihnen nicht:
+  Höchstbetrag 2025 45.315,61 statt 45.320,00 Euro, Seilbahnen 2026 2,35 statt 2,34 Euro, Höchstbetrag 2026 46.818,48 statt 46.815,56 Euro
+  (`gegenlesart_indexquotient_passt_nicht`). Der Faktor 1,032 für 2027 ist **aus der Verordnung zurückgerechnet**; der Wert für Juni 2026 ist nicht
+  gelesen.
 * **Ohne die Zwischenrundung käme ein anderer Betrag heraus:** Bei den Seilbahnen ergäben die drei Faktoren, auf den Gesetzesbetrag von 2,20 Euro
   auf einmal angewendet, 2,42 statt 2,41 Euro (`kette_statt_gesetzesbetrag`).
 * **Der gerundete Betrag kann um mehr als 5 v.H. steigen.** Die Grenze wird hier auf die Änderung des Index angewendet und erst danach gerundet
@@ -73,6 +81,7 @@ der Indexrechnung enthalten die Stellen zum Baukostenindex nicht.
   nach ‚Naturschutzabgabe‘ fand nur die drei Verordnungen nach Abs 5a.
 * Die früheren Fassungen (Tirol vor dem 15. 11. 2024; Vorarlberg vor dem 4. 9. 2019) und LGBl. Nr. 72/2025, die letzte Änderung des § 19 (nicht gelesen).
 * Welche Verordnung für einen Abgabenanspruch gilt (§ 19 Abs 4, siehe Annahmen in `AustrianLawLean.LandesAbg.Naturabgaben`).
+* Die Verlautbarung der Statistik Austria selbst: Die Veränderung ist Eingabe.
 * Die Vorarlberger Indexwerte und die Verlautbarungen im Amtsblatt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -89,24 +98,27 @@ open AustrianLawLean.Grundlagen
 Beträge in **Hundertstel Cent** (27,50 Cent = 2750). -/
 
 /-- Kaufmännisch auf volle Cent gerundet (§ 19 Abs 5a zweiter Satz): `b` mal `z` durch `n`, Ergebnis wieder in Hundertstel Cent. -/
-def runden (b z n : Nat) : Nat := (2 * b * z + 100 * n) / (200 * n) * 100
+def runden (b z n : Nat) : Nat := rundeKaufmaennisch (b * z) n 100
 
-/-- Der neue Betrag aus dem zuletzt kundgemachten `b` und den Indexwerten für Juni des vorangegangenen (`juniVor`) und des
-    zweitvorangegangenen Jahres (`juniVorvor`): Ändert sich der Index nicht, ändert sich der Betrag nicht (gerundet werden nur
-    „Die sich ändernden Beträge“); eine Erhöhung ist mit 5 v.H. begrenzt, eine Senkung nicht. `none` ohne Indexwerte.
+/-- Der neue Betrag aus dem zuletzt kundgemachten `b` und der Jahresveränderung des Index als `faktor` in Promille (1030 = plus 3,0 Prozent,
+    fallende Preise unter 1000): Ändert sich der Index nicht, ändert sich der Betrag nicht (gerundet werden nur „Die sich ändernden Beträge“);
+    eine Erhöhung ist mit 5 v.H. begrenzt, eine Senkung nicht. `none` beim unmöglichen Faktor 0.
+    **Lesart:** `faktor` ist die von der Statistik Austria verlautbarte, auf eine Nachkommastelle gerundete Veränderung für den Juni des
+    vorangegangenen gegenüber dem Juni des zweitvorangegangenen Jahres, nicht der ungerundete Quotient der Indexwerte
+    (`gegenlesart_indexquotient_passt_nicht`).
     **Lesart:** zuerst die Grenze, dann die Rundung.
     **Lesart:** Ohne Indexänderung bleibt auch ein Betrag mit halbem Cent ungerundet (`ohne_aenderung`).
     @key 20000252/p19/abs5a/satz1
     @key 20000252/p19/abs5a/satz2
     @key 20000252/p19/abs5a/satz4 -/
-def valorisiert (b juniVor juniVorvor : Nat) : Option Nat :=
-  if juniVor = 0 ∨ juniVorvor = 0 then none
-  else if juniVor = juniVorvor then some b
-  else if 105 * juniVorvor < 100 * juniVor then some (runden b 105 100)
-  else some (runden b juniVor juniVorvor)
+def valorisiert (b faktor : Nat) : Option Nat :=
+  if faktor = 0 then none
+  else if faktor = 1000 then some b
+  else some (runden b (min faktor 1050) 1000)
 
-/-- Bei unverändertem Index bleiben 27,50 Cent; schon ein Rückgang um 0,1 v.H. ändert den Betrag, der dann auf 27 Cent gerundet wird. -/
-theorem ohne_aenderung : valorisiert 2750 100 100 = some 2750 ∧ valorisiert 2750 999 1000 = some 2700 := by decide
+/-- Ohne Veränderung bleiben 27,50 Cent; schon ein Rückgang um 0,1 v.H. ändert den Betrag, der dann auf 27 Cent gerundet wird. Zum unmöglichen
+    Faktor 0 gibt es keinen Betrag. -/
+theorem ohne_aenderung : valorisiert 2750 1000 = some 2750 ∧ valorisiert 2750 999 = some 2700 ∧ valorisiert 2750 0 = none := by decide
 
 /-- Die Beträge des § 19 Abs 3 und der Verordnungen: fünf Vorhaben und der Höchstbetrag für Sportanlagen. -/
 inductive Posten where
@@ -197,24 +209,31 @@ theorem verlautbart_grenzen :
     verlautbart .abbau ⟨2027, 12, 31⟩ = some 3000 ∧ verlautbart .abbau ⟨2028, 1, 1⟩ = none := by decide
 
 /-- Die Verordnungen passen zur Regel: Jeder Betrag jedes Jahres entsteht aus dem Betrag des Vorjahres mit dem Faktor 1,030, 1,033 bzw. 1,032
-    (aus den Verordnungen zurückgerechnet, nicht aus dem Index gelesen). -/
+    (1,030 und 1,033 wie verlautbart, 1,032 aus der Verordnung zurückgerechnet). -/
 theorem tirol_kette (p : Posten) :
-    valorisiert (gesetz p) 1030 1000 = some (vo2025 p) ∧
-    valorisiert (vo2025 p) 1033 1000 = some (vo2026 p) ∧
-    valorisiert (vo2026 p) 1032 1000 = some (vo2027 p) := by
+    valorisiert (gesetz p) 1030 = some (vo2025 p) ∧
+    valorisiert (vo2025 p) 1033 = some (vo2026 p) ∧
+    valorisiert (vo2026 p) 1032 = some (vo2027 p) := by
   cases p <;> decide
 
 /-- Anwendung: die Abbauabgabe von 27,50 Cent über 28 und 29 auf 30 Cent. -/
-example : valorisiert 2750 1030 1000 = some 2800 ∧ valorisiert 2800 1033 1000 = some 2900 ∧
-    valorisiert 2900 1032 1000 = some 3000 := tirol_kette .abbau
+example : valorisiert 2750 1030 = some 2800 ∧ valorisiert 2800 1033 = some 2900 ∧
+    valorisiert 2900 1032 = some 3000 := tirol_kette .abbau
 
 /-- Unter den Faktoren in ganzen Promille passt zum Höchstbetrag jedes Jahres nur der eine. -/
 theorem tirol_faktor_eindeutig (f : Nat) :
-    (runden (gesetz .sportHoechst) f 1000 = vo2025 .sportHoechst ↔ f = 1030) ∧
-    (runden (vo2025 .sportHoechst) f 1000 = vo2026 .sportHoechst ↔ f = 1033) ∧
-    (runden (vo2026 .sportHoechst) f 1000 = vo2027 .sportHoechst ↔ f = 1032) := by
-  simp only [runden, gesetz, vo2025, vo2026, vo2027]
-  omega
+    (valorisiert (gesetz .sportHoechst) f = some (vo2025 .sportHoechst) ↔ f = 1030) ∧
+    (valorisiert (vo2025 .sportHoechst) f = some (vo2026 .sportHoechst) ↔ f = 1033) ∧
+    (valorisiert (vo2026 .sportHoechst) f = some (vo2027 .sportHoechst) ↔ f = 1032) := by
+  simp only [valorisiert, runden, rundeKaufmaennisch, gesetz, vo2025, vo2026, vo2027]
+  refine ⟨?_, ?_, ?_⟩ <;> split <;> (try split) <;> simp <;> omega
+
+/-- **Gegenlesart:** Mit dem ungerundeten Quotienten der Indexwerte (in Zehnteln: 120,4, 124,0, 128,1) kämen drei Beträge anders heraus als
+    verordnet: der Höchstbetrag 2025, der Betrag für Seilbahnen 2026 und der Höchstbetrag 2026. -/
+theorem gegenlesart_indexquotient_passt_nicht :
+    runden (gesetz .sportHoechst) 1240 1204 = 453156100 ∧ vo2025 .sportHoechst = 453200000 ∧
+    runden (vo2025 .seilbahn) 1281 1240 = 23500 ∧ vo2026 .seilbahn = 23400 ∧
+    runden (vo2025 .sportHoechst) 1281 1240 = 468184800 ∧ vo2026 .sportHoechst = 468155600 := by decide
 
 /-- Die drei Faktoren auf einmal auf den Gesetzesbetrag für Seilbahnen angewendet ergäben 2,42 Euro; kundgemacht sind 2,41 Euro, wie es der
     Kette aus den gerundeten Beträgen entspricht. -/
@@ -224,64 +243,44 @@ theorem kette_statt_gesetzesbetrag :
 /-! ## Tirol: Grenzen der Regel -/
 
 /-- Auch bei beliebig starkem Indexanstieg liegt der neue Betrag höchstens einen halben Cent (50) über 105 v.H. des alten. -/
-theorem erhoehung_hoechstens (b vor vorvor r : Nat) (h : valorisiert b vor vorvor = some r) :
+theorem erhoehung_hoechstens (b faktor r : Nat) (h : valorisiert b faktor = some r) :
     100 * r ≤ 105 * b + 5000 := by
   unfold valorisiert at h
   split at h
   · cases h
-  rename_i h0
   split at h
   · cases h; omega
-  split at h
-  · cases h; unfold runden; omega
-  rename_i h1 h2
   cases h
-  unfold runden
-  have hv : 0 < vorvor := by omega
-  have key : (2 * b * vor + 100 * vorvor) / (200 * vorvor) ≤ (2 * b * 105 + 100 * 100) / (200 * 100) := by
-    have hle : 2 * b * vor * 100 ≤ 2 * b * 105 * vorvor := by
-      have := Nat.mul_le_mul_left (2 * b) (show 100 * vor ≤ 105 * vorvor by omega)
-      simpa [Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc] using this
-    rw [Nat.le_div_iff_mul_le (by omega)]
-    have h3 := Nat.div_mul_le_self (2 * b * vor + 100 * vorvor) (200 * vorvor)
-    refine Nat.le_of_mul_le_mul_right (c := vorvor) ?_ hv
-    generalize (2 * b * vor + 100 * vorvor) / (200 * vorvor) = q at h3 ⊢
-    have e1 : q * (200 * 100) * vorvor = q * (200 * vorvor) * 100 := by
-      simp [Nat.mul_comm, Nat.mul_left_comm]
-    have e2 : (2 * b * 105 + 100 * 100) * vorvor = 2 * b * 105 * vorvor + 100 * vorvor * 100 := by
-      rw [Nat.add_mul]; simp [Nat.mul_comm, Nat.mul_left_comm]
-    have h4 := Nat.mul_le_mul_right 100 h3
-    rw [Nat.add_mul] at h4
-    omega
+  unfold runden rundeKaufmaennisch
+  have hm : b * min faktor 1050 ≤ b * 1050 := Nat.mul_le_mul_left b (Nat.min_le_right ..)
+  generalize b * min faktor 1050 = x at hm ⊢
   omega
 
 /-- Der gerundete Betrag kann über 105 v.H. liegen: Aus 27,50 Cent werden bei 10 v.H. Indexanstieg 29 Cent (5,45 v.H.). -/
 theorem ueber_fuenf_prozent :
-    valorisiert (gesetz .abbau) 110 100 = some 2900 ∧ 105 * gesetz .abbau < 100 * 2900 := by decide
+    valorisiert (gesetz .abbau) 1100 = some 2900 ∧ 105 * gesetz .abbau < 100 * 2900 := by decide
 
 /-- Anwendung der Schranke auf dieses Beispiel. -/
-example : 100 * 2900 ≤ 105 * gesetz .abbau + 5000 := erhoehung_hoechstens _ 110 100 2900 ueber_fuenf_prozent.1
+example : 100 * 2900 ≤ 105 * gesetz .abbau + 5000 := erhoehung_hoechstens _ 1100 2900 ueber_fuenf_prozent.1
 
-/-- Die Kappung gilt nur nach oben: Bei 2 v.H. Indexrückgang fällt die Abbauabgabe unter den Gesetzesbetrag; nach 10 v.H. Rückgang holt ein
-    gleich großer Wiederanstieg (100/90) den alten Betrag wegen der Grenze nicht zurück. -/
+/-- Die Kappung gilt nur nach oben: Bei 2 v.H. Indexrückgang fällt die Abbauabgabe unter den Gesetzesbetrag; steigt der Index nach 10 v.H. Rückgang
+    wieder auf den alten Stand (plus 11,1 v.H.), kommt der alte Betrag wegen der Grenze nicht zurück. -/
 theorem senkung_unter_gesetz :
-    valorisiert (gesetz .abbau) 98 100 = some 2700 ∧ 2700 < gesetz .abbau ∧
-    valorisiert 10000 90 100 = some 9000 ∧ valorisiert 9000 100 90 = some 9500 := by decide
+    valorisiert (gesetz .abbau) 980 = some 2700 ∧ 2700 < gesetz .abbau ∧
+    valorisiert 10000 900 = some 9000 ∧ valorisiert 9000 1111 = some 9500 := by decide
 
 /-- Ein Betrag in ganzen Cent (`c` Cent) bleibt genau dann gleich, wenn der Faktor in Promille weniger als einen halben Cent ausmacht. -/
 theorem bleibt_stehen_gdw (c f : Nat) :
     runden (100 * c) f 1000 = 100 * c ↔ 1000 * c ≤ c * f + 500 ∧ c * f < 1000 * c + 500 := by
-  have e : 2 * (100 * c) * f = 200 * (c * f) := by
-    rw [show 2 * (100 * c) = 200 * c by omega, Nat.mul_assoc]
-  unfold runden
-  rw [e]
+  unfold runden rundeKaufmaennisch
+  rw [Nat.mul_assoc 100 c f]
   generalize c * f = x
   omega
 
 /-- Anwendung: 30 Cent bleiben beim Faktor 1,016 und steigen beim Faktor 1,017; sie bleiben bei 0,984 und sinken bei 0,983. -/
 theorem abbau_grenzen :
-    valorisiert 3000 1016 1000 = some 3000 ∧ valorisiert 3000 1017 1000 = some 3100 ∧
-    valorisiert 3000 984 1000 = some 3000 ∧ valorisiert 3000 983 1000 = some 2900 := by decide
+    valorisiert 3000 1016 = some 3000 ∧ valorisiert 3000 1017 = some 3100 ∧
+    valorisiert 3000 984 = some 3000 ∧ valorisiert 3000 983 = some 2900 := by decide
 
 /-- 30 Cent je m³ bleiben über beliebig viele Jahre 30 Cent, solange jeder Jahresfaktor in Promille zwischen 984 und 1016 liegt. -/
 theorem abbau_bleibt_stehen (faktoren : List Nat) (h : ∀ f ∈ faktoren, 984 ≤ f ∧ f ≤ 1016) :
@@ -314,6 +313,7 @@ structure Saetze where
     @key 20000466/p13/abs4/satz1
     @key 20000466/p13/abs4/satz2
     @nicht-modelliert 20000466/p13/abs4/satz3: Pflicht zur Verlautbarung; die Werte im Amtsblatt sind nicht gelesen.
+    @nicht-modelliert 20000466/p13/abs4/satz4: Fassungsvermerk des RIS.
     @nicht-modelliert 20000466/p13/abs1: Schuldner, im Ausgangsmodul.
     @nicht-modelliert 20000466/p13/abs2: Sätze, im Ausgangsmodul; hier als Werte ohne Indexänderung.
     @nicht-modelliert 20000466/p13/abs3: Ausnahme bei drohender Gefahr, ohne Wirkung auf den Satz. -/

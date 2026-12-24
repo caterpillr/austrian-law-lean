@@ -21,7 +21,7 @@ Das Modell führt je Land den **Grundbetrag** (Wortlaut des Gesetzes) und den **
 | Niederösterreich | Landschaftsabgabe, NÖ Landschaftsabgabegesetz 2007 §§ 1 bis 6; Landschaftsabgabeverordnung 2024; Verordnung LGBl. Nr. 62/2026 (ab 1. 1. 2027) | je Tonne gewonnenen Materials | `LNO40004058`, `LNO40004060`, `LNO40004061`, `LNO40004062`, `LNO40004063`, `LNO40070470` |
 | Oberösterreich | Landschaftsabgabe, Oö. Landschaftsabgabegesetz §§ 1 bis 6; Kundmachungen LGBl. Nr. 36/2025 und 54/2026 | je Tonne gewonnenen und verwerteten Rohstoffs | `LOO40024441`, `LOO40018275`, `LOO40018276`, `LOO40024442`, `LOO40018278` |
 | Salzburg | Naturschutzabgabe, Sbg. Naturschutzgesetz 1999 §§ 59 und 60; Verordnung LGBl. Nr. 86/2024 | je Tonne (Lockergestein, Festgestein), je m³ Torf | `LSB40023990`, `LSB40028669`, `LSB40028672` |
-| Tirol | Naturschutzabgabe, Tiroler Naturschutzgesetz 2005 §§ 19 und 20; Verordnungen LGBl. Nr. 84/2025 und 106/2026 | je m³ (Abbau), je Meter Trasse, je m² u. a. | `LTI40053222`, `LTI40053223`, `LTI40053568` |
+| Tirol | Naturschutzabgabe, Tiroler Naturschutzgesetz 2005 §§ 19 und 20; Verordnungen LGBl. Nr. 84/2025 und 106/2026 | je m³ (Abbau), je Meter Trasse, je m² u. a. | `LTI40053222`, `LTI40053223`, `LTI40053568`, `LTI40056582` |
 | Vorarlberg | Naturschutzabgabe, Gesetz über Naturschutz und Landschaftsentwicklung §§ 12 bis 14 | je Tonne (Steine, Sand, Kies, Schutt) | `LVB40006403`, `LVB40038792`, `LVB40006428` |
 | Steiermark, Wien | **nicht gefunden** (siehe Befunde) | – | – |
 
