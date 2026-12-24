@@ -1,0 +1,81 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000074",
+  "indizes": [
+    "73 Bodenreform"
+  ],
+  "normen": [
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT12000559",
+      "hash": "sha256:a7c65cadd276302ba6cd462ee7e25e5aa6d2d36c3756180e42aca70b06616a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LKT40009031",
+      "hash": "sha256:995da6c6f6b4dbdd037ae6290ec69fd864cd96496fc173d9366c1365479c9589",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Verfahren.lean",
+        "AustrianLawLean/Flurverfassung/UVP.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "LKT40009032",
+      "hash": "sha256:da8bf0deefce0126078fa6ab8fd7a59ac20f36e5831ce4d4a646ef02fc8f6726",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "LKT12000664",
+      "hash": "sha256:1097d6af115a28907331e94292354d0d6a61cee73161b4d4dfbfea5849c27aa8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Verfahren.lean",
+        "AustrianLawLean/Flurverfassung/Umlage.lean"
+      ]
+    },
+    {
+      "kurz": "K-FLG",
+      "gesetzesnummer": "10000074",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "LKT40010336",
+      "hash": "sha256:26c40970b9a44d6524155ef9e54693eb2a4edd6726512d29cfbec47dad2b287b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnFLG/Verfahren.lean"
+      ]
+    }
+  ]
+}
