@@ -1,0 +1,262 @@
+import AustrianLawLean.HbG.Beendigung
+import AustrianLawLean.ZPO.Fristberechnung125
+
+/-!
+# Hausbesorgergesetz: Einwendungen, Verlängerung der Räumungsfrist und Räumung nach dem Tod (§§ 19 Abs 2, 22 bis 24 HbG)
+
+Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970 (Gesetzesnummer
+`10008251`): § 19 (`NOR12096157`), § 22 (`NOR12096160`), § 23 (`NOR12096161`), § 24 (`NOR12096162`); §§ 22 und 23 gelten in der
+ursprünglichen Fassung seit 1. 7. 1970. ZPO §§ 125 und 126: `ZPO.Fristberechnung125`.
+
+Zitate:
+* **§ 19 Abs 2 HbG:** „In einem solchen Fall hat der Hausbesorger die Dienstwohnung binnen 14 Tagen zu räumen.“
+* **§ 22 Abs 1 Satz 1 HbG:** „Ist dem Hausbesorger eine Dienstwohnung gemäß § 13 Abs. 1 eingeräumt, so hat die Kündigung (§ 18)
+  des Dienstverhältnisses durch den Hauseigentümer gerichtlich zu erfolgen.“
+* **§ 22 Abs 2 HbG:** „Die Frist zur Erhebung von Einwendungen beträgt 14 Tage von der Zustellung an gerechnet.“
+* **§ 23 Abs 1 HbG:** „Kann ein Hausbesorger in den Fällen der §§ 18 bis 21 für die von ihm zu räumende Dienstwohnung keinen oder
+  nur einen offenbar unzulänglichen Ersatz finden, so hat ihm das Bezirksgericht, in dessen Sprengel das Haus liegt, auf Antrag
+  eine Verlängerung der Räumungsfrist zu bewilligen, wenn die besonderen Umstände des Falles eine solche Verzögerung der Räumung
+  ohne unverhältnismäßige Nachteile für das Haus, den Hauseigentümer oder die Hausbewohner zulassen.“
+* **§ 23 Abs 3 HbG:** „Die Verlängerung der Räumungsfrist ist bis zu einem kalendermäßig bestimmten Termin, und zwar in den Fällen
+  der §§ 18 und 21 um höchstens fünf Monate, in den Fällen des § 20 um höchstens vier Wochen zu bewilligen.“
+* **§ 23 Abs 4 HbG:** „Die Verlängerung ist auf Antrag des Hauseigentümers auf einen Teil der Wohnung zu beschränken, wenn es zur
+  Unterbringung des nachfolgenden Hausbesorgers und seiner Einrichtung notwendig ist.“
+* **§ 23 Abs 5 HbG:** „Während der Dauer der Verlängerung der Räumungsfrist steht es dem Hauseigentümer frei, die Weiterleistung
+  der Hausbesorgerdienste gegen Fortleistung des Entgeltes vom Hausbesorger zu verlangen. In diesem Falle ist Abs. 4 nicht
+  anzuwenden. Verweigert der Hausbesorger während der Dauer der Verlängerung die Dienste oder tritt ein Grund ein, der den
+  Hauseigentümer gemäß § 20 zur Entlassung berechtigt, so ist auf dessen Antrag nach Einvernehmung des Hausbesorgers (§ 56 EO)
+  die Verlängerung zu widerrufen und, wenn die ursprüngliche Räumungsfrist bereits abgelaufen ist, eine neue Räumungsfrist zu
+  bestimmen, die auf das zur freiwilligen Räumung unbedingt erforderliche Ausmaß zu beschränken ist.“
+* **§ 23 Abs 6 bis 9 HbG:** „Die Rechtsmittelfrist gegen Beschlüsse nach Abs. 1 bis 5 beträgt 14 Tage.“ „Gegen die Entscheidung
+  des Gerichtes zweiter Instanz über einen Antrag auf Verlängerung der Räumungsfrist oder auf Widerruf der Verlängerung findet
+  kein Rechtsmittel statt.“ „In diesem Verfahren findet kein Kostenersatz zwischen den Parteien statt.“ „Die Frist, mit deren
+  Ablauf gemäß § 575 letzter Absatz ZPO Exekutionstitel auf Räumung außer Kraft treten, beträgt für die Dienstwohnung des
+  Hausbesorgers sechs Monate.“
+* **§ 24 Abs 4 Satz 2 und 3 HbG:** „Die Räumungsfrist kann gerichtlich verlängert werden. Hiebei finden die Bestimmungen, die im
+  § 23 für die Verlängerung der Räumungsfrist im Falle der Kündigung (§ 18) vorgesehen sind, sinngemäß Anwendung.“
+* **§ 24 Abs 5 HbG:** „Der Hauseigentümer kann die sofortige Räumung eines Teiles der Wohnung verlangen, soweit es zur
+  Unterbringung des nachfolgenden Hausbesorgers und seiner Einrichtung erforderlich ist. Dieses Recht steht jedoch dem
+  Hauseigentümer so lange nicht zu, als die Hinterbliebenen die Hausbesorgerdienste gegen Fortleistung des Entgeltes verrichten.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). §§ 19 und 22 bis 24 haben nur
+die ursprüngliche Fassung (seit 1. 7. 1970). Die Fristen rechnen mit dem Kalender `Grundlagen.Fristende.argKalender`; die
+Fristfunktionen geben für Zustellungen oder Todestage vor dem 1. Juli 1970 `none`.
+
+## Befunde
+
+* **14 statt vier Wochen** (`einwendungen_beispiele`): § 22 Abs 2 HbG gibt dem Hausbesorger 14 Tage für Einwendungen (ab
+  Zustellung), endet das auf einen Samstag, Sonntag, Feiertag oder Karfreitag, am nächsten Werktag (§ 126 Abs 2 ZPO).
+* **Weiterdienst schließt die Teilung aus** (`teilraeumung_nie_bei_weiterdienst`, `tod_teilraeumung_nie_bei_weiterdienst`): Während
+  der Hauseigentümer die Dienste weiter verlangt (Kündigung) oder die Hinterbliebenen sie verrichten (Tod), kann er nicht auf einen
+  Teil der Wohnung beschränken.
+* **Widerruf** (`widerruf_beispiele`): Er braucht den Antrag des Hauseigentümers und die laufende Verlängerung; die
+  Dienstverweigerung zählt, wenn die Dienste verlangt waren (**Lesart**), ein Entlassungsgrund nach § 20 in jedem Fall.
+
+## Nicht modelliert
+
+* Ob eine Wohnung Ersatz und „offenbar unzulänglich“ ist, ob die Umstände die Verzögerung zulassen: Wertungen (Eingaben).
+* § 22 Abs 3 (Exekutionstitel nach § 1 Z 4 EO) und die Anwendung der §§ 562 bis 564 und 567 bis 575 ZPO.
+* Die Rekursfrist nach § 23 Abs 6, wenn sie in eine Zeit des § 222 ZPO fällt: Ob die Hemmung in diesem Verfahren gilt, ist nicht
+  geprüft (`rekursfrist` gibt dort `none`).
+* Der Beginn der Sechsmonatsfrist des § 23 Abs 9 ist der in § 575 ZPO bestimmte Zeitpunkt (Eingabe).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 19 Abs 2, 22 bis 24 HbG | `teilraeumung_nie_bei_weiterdienst`, `verlaengerung_nie_bei_feststehendem_mangel`, `einwendungen_beispiele`
+
+namespace AustrianLawLean.HbG.Raeumung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender Ende)
+open AustrianLawLean.HbG.Beendigung (Aufloesung Kuendiger antragRechtzeitig)
+
+/-! ## Gerichtliche Kündigung und Einwendungen (§ 22) -/
+
+/-- § 22 Abs 1 Satz 1: Muss die Kündigung gerichtlich erfolgen? `some true`, wenn der Hauseigentümer kündigt und dem
+    Hausbesorger eine Dienstwohnung nach § 13 Abs 1 eingeräumt ist; sonst sagt die Bestimmung nichts (`none`). -/
+def gerichtlicheKuendigung (wer : Kuendiger) (dienstwohnung13Abs1 : Bool) : Option Bool :=
+  if wer = .hauseigentuemer && dienstwohnung13Abs1 then some true else none
+
+/-- **Beispiel:** Nur die Kündigung durch den Hauseigentümer bei eingeräumter Dienstwohnung. -/
+theorem kuendigungsform_beispiele :
+    gerichtlicheKuendigung .hauseigentuemer true = some true ∧ gerichtlicheKuendigung .hauseigentuemer false = none ∧
+    gerichtlicheKuendigung .hausbesorger true = none := by decide
+
+/-- § 22 Abs 2: Ende der Frist für Einwendungen: 14 Tage ab Zustellung (der Zustellungstag zählt nicht mit), verschoben nach
+    § 126 Abs 2 ZPO. Vor dem 1. Juli 1970 `none`. -/
+def einwendungsfrist (zustellung : Datum) : Option Ende :=
+  if Datum.lt zustellung ⟨1970, 7, 1⟩ then none
+  else some (Regel.zpo126.ende argKalender (Datum.toTag zustellung + 14))
+
+/-- Sind die Einwendungen am Tag `erhoben` rechtzeitig? -/
+def einwendungenRechtzeitig (zustellung erhoben : Datum) : Option Wertung :=
+  (einwendungsfrist zustellung).map (fun e => e.rechtzeitig (Datum.toTag erhoben))
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (Grenzen):** Zustellung am Montag, 2. März 2026: letzter Tag 16. März, der 17. ist zu spät. Zustellung am
+    Freitag, 20. März 2026: der 14. Tag ist Karfreitag, 3. April, die Frist endet am Dienstag, 7. April (Ostermontag am 6.).
+    Zustellung vor 1970: nicht beurteilt. -/
+theorem einwendungen_beispiele :
+    einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧
+    einwendungenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+    einwendungenRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = some .ja ∧
+    einwendungenRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 4, 8⟩ = some .nein ∧
+    einwendungsfrist ⟨1970, 6, 30⟩ = none := by decide
+
+/-! ## Räumung nach vorzeitiger Auflösung (§ 19 Abs 2) -/
+
+/-- § 19 Abs 2: Ende der Räumungsfrist nach vorzeitiger Auflösung: 14 Tage ab der Auflösung, verschoben nach Art 5 EuFrÜb
+    (**Lesart** zum Leistungsende, § 903 ABGB). Nur für Entlassung und Austritt; bei Kündigung `none`. -/
+def raeumungsfristEnde (a : Aufloesung) (aufgeloestAm : Datum) : Option Ende :=
+  (HbG.Beendigung.raeumungsfristTage a).map (fun n => Regel.zivilrecht.ende argKalender (Datum.toTag aufgeloestAm + n))
+
+set_option maxRecDepth 20000 in
+/-- **Beispiel:** Entlassung am Montag, 2. März 2026: Räumung bis Montag, 16. März; nach Kündigung nennt das Gesetz keine Frist. -/
+theorem raeumungsfrist_beispiele :
+    (raeumungsfristEnde .entlassung ⟨2026, 3, 2⟩).map (·.spaet) = some (Datum.toTag ⟨2026, 3, 16⟩) ∧
+    raeumungsfristEnde .kuendigung ⟨2026, 3, 2⟩ = none := by decide
+
+/-! ## Verlängerung der Räumungsfrist (§ 23 Abs 1 bis 3) -/
+
+/-- § 23 Abs 1 und 2: Muss das Bezirksgericht die Verlängerung bewilligen? Rechtzeitiger Antrag, kein oder nur offenbar
+    unzulänglicher Ersatz und Umstände, die die Verzögerung ohne unverhältnismäßige Nachteile zulassen. -/
+def verlaengerungZuBewilligen (art : Aufloesung) (antrag ablauf : Datum) (ersatzFehltOderUnzulaenglich : Wertung)
+    (umstaendeLassenZu : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (antragRechtzeitig art antrag ablauf))
+    (Wertung.und ersatzFehltOderUnzulaenglich umstaendeLassenZu)
+
+/-- **Satz (Feststehender Mangel):** Steht eine der drei Voraussetzungen als fehlend fest, ist die Verlängerung nicht zu
+    bewilligen, auch wenn die anderen offen sind. -/
+theorem verlaengerung_nie_bei_feststehendem_mangel (art : Aufloesung) (antrag ablauf : Datum) (e u : Wertung)
+    (h : antragRechtzeitig art antrag ablauf = false ∨ e = .nein ∨ u = .nein) :
+    verlaengerungZuBewilligen art antrag ablauf e u = .nein := by
+  unfold verlaengerungZuBewilligen
+  rcases h with h | h | h
+  · simp [h, Wertung.ofBool, Wertung.und]
+  · subst h
+    cases antragRechtzeitig art antrag ablauf <;> cases u <;> rfl
+  · subst h
+    cases antragRechtzeitig art antrag ablauf <;> cases e <;> rfl
+
+/-- § 23 Abs 3: Spätester Termin, bis zu dem verlängert werden darf: fünf Monate (Kündigung und Austritt) bzw. vier Wochen
+    (Entlassung) nach dem Ablauf der ursprünglichen Räumungsfrist. -/
+def hoechstTermin : Aufloesung → Datum → Datum
+  | .kuendigung, a | .austritt, a => Datum.plusMonate a 5
+  | .entlassung, a => Datum.plusTage a 28
+
+/-- § 23 Abs 3: Ist der kalendermäßig bestimmte Termin zulässig? Nach dem Ablauf und nicht nach dem Höchsttermin. -/
+def terminZulaessig (art : Aufloesung) (ablauf termin : Datum) : Bool :=
+  Datum.lt ablauf termin && Datum.le termin (hoechstTermin art ablauf)
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (Grenzen):** Ablauf der Räumungsfrist am 30. April 2026: nach Kündigung bis 30. September, nicht bis 1. Oktober;
+    nach Entlassung bis 28. Mai, nicht bis 29. Mai. Ein Termin am Ablauftag verlängert nichts. -/
+theorem termin_grenzen :
+    terminZulaessig .kuendigung ⟨2026, 4, 30⟩ ⟨2026, 9, 30⟩ = true ∧
+    terminZulaessig .kuendigung ⟨2026, 4, 30⟩ ⟨2026, 10, 1⟩ = false ∧
+    terminZulaessig .austritt ⟨2026, 4, 30⟩ ⟨2026, 9, 30⟩ = true ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 28⟩ = true ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 5, 29⟩ = false ∧
+    terminZulaessig .entlassung ⟨2026, 4, 30⟩ ⟨2026, 4, 30⟩ = false := by decide
+
+/-! ## Teilbeschränkung und Widerruf (§ 23 Abs 4 und 5) -/
+
+/-- § 23 Abs 4 und 5 Satz 2: Ist die Verlängerung auf einen Teil der Wohnung zu beschränken? Auf Antrag des Hauseigentümers, wenn
+    es für den Nachfolger notwendig ist; nicht, wenn der Hauseigentümer die Weiterleistung der Dienste verlangt. -/
+def teilbeschraenkung (antragEigentuemer weiterleistungVerlangt : Bool) (notwendig : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (antragEigentuemer && !weiterleistungVerlangt)) notwendig
+
+/-- **Satz (Weiterleistung sperrt die Teilung):** Verlangt der Hauseigentümer die Weiterleistung, ist nie zu beschränken. -/
+theorem teilraeumung_nie_bei_weiterdienst (a : Bool) (n : Wertung) : teilbeschraenkung a true n = .nein := by
+  unfold teilbeschraenkung
+  cases a <;> cases n <;> rfl
+
+/-- § 23 Abs 5 Satz 3: Ist die Verlängerung zu widerrufen? Antrag des Hauseigentümers während laufender Verlängerung, und
+    Dienstverweigerung nach verlangter Weiterleistung oder ein Entlassungsgrund nach § 20 (`entlassungsgrund`, etwa aus
+    `HbG.Entlassung.entlassungsgrund`). -/
+def widerruf (antragEigentuemer laeuft weiterleistungVerlangt dienstVerweigert : Bool) (entlassungsgrund : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (antragEigentuemer && laeuft))
+    (Wertung.oder (Wertung.ofBool (weiterleistungVerlangt && dienstVerweigert)) entlassungsgrund)
+
+/-- § 23 Abs 5 Satz 3 letzter Halbsatz: Ist eine neue (auf das Unerlässliche beschränkte) Räumungsfrist zu bestimmen? Nur beim
+    Widerruf, wenn die ursprüngliche Frist schon abgelaufen ist. -/
+def neueFristNoetig (widerrufen ursprueglicheFristAbgelaufen : Bool) : Bool := widerrufen && ursprueglicheFristAbgelaufen
+
+/-- **Beispiele (Widerruf):** Verweigerung nach verlangter Weiterleistung; ohne Verlangen nicht (**Lesart**); Entlassungsgrund
+    genügt; offener Grund bleibt offen; ohne Antrag oder nach Ende der Verlängerung nie. -/
+theorem widerruf_beispiele :
+    widerruf true true true true .nein = .ja ∧ widerruf true true false true .nein = .nein ∧
+    widerruf true true false false .ja = .ja ∧ widerruf true true false false .offen = .offen ∧
+    widerruf false true true true .ja = .nein ∧ widerruf true false true true .ja = .nein ∧
+    neueFristNoetig true true = true ∧ neueFristNoetig true false = false ∧ neueFristNoetig false true = false := by decide
+
+/-! ## Rechtsmittel, Kosten und Exekutionstitel (§ 23 Abs 6 bis 9) -/
+
+/-- Fällt die Zeit von der Zustellung bis zum rechnerischen Ende in eine der Zeiten des § 222 Abs 1 ZPO? -/
+def beruehrtZeitraum222 (zustellung : Datum) (tage : Nat) : Bool :=
+  let b := Datum.toTag zustellung
+  (ZPO.Fristberechnung125.zeitraeume zustellung.jahr).any (fun z => decide (z.1 ≤ b + tage ∧ b ≤ z.2))
+
+/-- § 23 Abs 6: Ende der Frist für ein Rechtsmittel gegen Beschlüsse nach Abs 1 bis 5: 14 Tage ab Zustellung (§ 126 Abs 2 ZPO).
+    Berührt die Frist eine Zeit des § 222 ZPO, `none` (Hemmung nicht geprüft). -/
+def rekursfrist (zustellung : Datum) : Option Ende :=
+  if beruehrtZeitraum222 zustellung 14 then none
+  else some (Regel.zpo126.ende argKalender (Datum.toTag zustellung + 14))
+
+/-- § 23 Abs 7: Gibt es gegen die Entscheidung des Gerichtes zweiter Instanz über Verlängerung oder Widerruf ein Rechtsmittel?
+    `some false`; über andere Entscheidungen sagt Abs 7 nichts (`none`). -/
+def weiteresRechtsmittel (zweiteInstanz ueberVerlaengerungOderWiderruf : Bool) : Option Bool :=
+  if zweiteInstanz && ueberVerlaengerungOderWiderruf then some false else none
+
+/-- § 23 Abs 9: Ende der Frist, nach der der Exekutionstitel auf Räumung außer Kraft tritt: sechs Monate nach dem in § 575 ZPO
+    bestimmten Zeitpunkt (Eingabe). -/
+def titelAusserKraft (beginn : Datum) : Datum := Datum.plusMonate beginn 6
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (§ 23 Abs 6, 7 und 9):** Zustellung am 2. März 2026: letzter Tag für den Rekurs 16. März; im Juli nicht beurteilt
+    (§ 222 ZPO). Kein Rechtsmittel gegen den zweitinstanzlichen Beschluss. Sechs Monate ab 30. April: 30. Oktober. -/
+theorem verfahren_beispiele :
+    (rekursfrist ⟨2026, 3, 2⟩).map (·.spaet) = some (Datum.toTag ⟨2026, 3, 16⟩) ∧ rekursfrist ⟨2026, 7, 10⟩ = none ∧
+    rekursfrist ⟨2026, 12, 15⟩ = none ∧ weiteresRechtsmittel true true = some false ∧
+    weiteresRechtsmittel false true = none ∧ titelAusserKraft ⟨2026, 4, 30⟩ = ⟨2026, 10, 30⟩ := by decide
+
+/-! ## Räumung nach dem Tod des Hausbesorgers (§ 24) -/
+
+/-- § 24 Abs 2 bis 4: Ende der Räumungsfrist der Hinterbliebenen: die Monate des `HbG.Beendigung.raeumungsfristTodMonate` ab dem
+    Todestag, verschoben nach Art 5 EuFrÜb (**Lesart** zum Leistungsende). Vor dem 1. Juli 1970 `none`. -/
+def raeumungsfristNachTod (tod : Datum) (dienstjahre : Nat) (hinterbliebeneDienen : Bool) : Option Ende :=
+  if Datum.lt tod ⟨1970, 7, 1⟩ then none
+  else some (Regel.zivilrecht.ende argKalender
+    (Datum.toTag (Datum.plusMonate tod (HbG.Beendigung.raeumungsfristTodMonate dienstjahre hinterbliebeneDienen))))
+
+/-- § 24 Abs 4 Satz 3: Für die Verlängerung gelten die Bestimmungen des § 23 für die Kündigung sinngemäß: Antrag spätestens 14
+    Tage vor dem Ablauf, höchstens fünf Monate. -/
+def verlaengerungNachTod : Aufloesung := .kuendigung
+
+/-- § 24 Abs 5: Kann der Hauseigentümer die sofortige Räumung eines Teiles verlangen? Soweit für den Nachfolger erforderlich,
+    nicht solange die Hinterbliebenen die Dienste gegen Fortleistung des Entgeltes verrichten. -/
+def teilraeumungNachTod (erforderlich : Wertung) (hinterbliebeneDienen : Bool) : Wertung :=
+  Wertung.und erforderlich (Wertung.ofBool (!hinterbliebeneDienen))
+
+/-- **Satz (Weiterdienst sperrt die Teilräumung nach dem Tod):** Solange die Hinterbliebenen dienen, besteht das Recht nicht. -/
+theorem tod_teilraeumung_nie_bei_weiterdienst (e : Wertung) : teilraeumungNachTod e true = .nein := by
+  cases e <;> rfl
+
+set_option maxRecDepth 20000 in
+/-- **Beispiele (§ 24):** Tod am 15. Jänner 2026, 12 Dienstjahre, ohne Weiterarbeit drei Monate: 15. April; mit Weiterarbeit fünf
+    Monate: der 15. Juni. Antrag auf Verlängerung bis 1. April (14 Tage vorher) rechtzeitig, am 2. April nicht. -/
+theorem tod_beispiele :
+    (raeumungsfristNachTod ⟨2026, 1, 15⟩ 12 false).map (·.spaet) = some (Datum.toTag ⟨2026, 4, 15⟩) ∧
+    (raeumungsfristNachTod ⟨2026, 1, 15⟩ 12 true).map (·.spaet) = some (Datum.toTag ⟨2026, 6, 15⟩) ∧
+    raeumungsfristNachTod ⟨1970, 6, 30⟩ 12 false = none ∧
+    antragRechtzeitig verlaengerungNachTod ⟨2026, 4, 1⟩ ⟨2026, 4, 15⟩ = true ∧
+    antragRechtzeitig verlaengerungNachTod ⟨2026, 4, 2⟩ ⟨2026, 4, 15⟩ = false ∧
+    teilraeumungNachTod .ja false = .ja ∧ teilraeumungNachTod .offen false = .offen := by decide
+
+end AustrianLawLean.HbG.Raeumung
