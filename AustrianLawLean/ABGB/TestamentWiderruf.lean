@@ -57,13 +57,16 @@ Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
 Zum Widerruf durch Zerstören (Abfrage `ris.py judikatur "ABGB §721" --gericht Justiz --text` am 13. Dezember 2026 (12 Treffer);
 sinngemäß wiedergegeben, die Rechtssätze sind nicht im Modell):
 * **OGH RS0012774** (ECLI:AT:OGH0002:1981:RS0012774): Ein stillschweigender (konkludenter) Widerruf liegt nur vor, wenn die Handlung des Erblassers den
-  unzweideutigen Schluss zulässt, dass er die frühere Anordnung außer Kraft setzen will. Das Modell kennt den Widerrufswillen nicht: Zerstört der
+  unzweideutigen Schluss zulässt, dass er die frühere Anordnung außer Kraft setzen will. Die Definitionen dieses Moduls kennen den Widerrufswillen nicht: Zerstört der
   Verfügende die Urkunde (ohne dass nur eine von mehreren zerstört wurde), gilt sie als widerrufen.
 * **OGH RS0153228** (2 Ob 111/26a, 15. 9. 2026, ECLI:AT:OGH0002:2026:RS0153228): Die Irrtumsregeln der §§ 570 bis 572 ABGB gelten auch für den Widerruf einer
-  letztwilligen Verfügung. Ein Widerruf im Irrtum ist im Modell nicht abgebildet.
+  letztwilligen Verfügung. Ein Widerruf im Irrtum ist in diesem Modul nicht abgebildet.
 * **OGH RS0120603** (4 Ob 17/06p, 14. 3. 2006, ECLI:AT:OGH0002:2006:RS0120603): Trotz Vernichtung nur eines von zwei Originalen ist auf einen Widerruf zu
   schließen, wenn der Wille des Erblassers klar auf die Vernichtung des Testaments gerichtet war und die Vernichtung des zweiten Originals nur aus einem
-  Irrtum unterblieben ist. Das ist der Ausnahmefall zu § 721 Satz 2 („im Zweifel“); das Modell nimmt den Regelfall an (siehe Annahmen).
+  Irrtum unterblieben ist. Das ist der Ausnahmefall zu § 721 Satz 2 („im Zweifel“); dieses Modul nimmt den Regelfall an (siehe Annahmen).
+
+Willen, Irrtum und fremde Hand liegen als eigene Schicht in `ABGB.TestamentZerstoerung`; die Definitionen hier folgen weiter
+dem Wortlaut.
 
 ## Befunde
 
@@ -93,7 +96,7 @@ sinngemäß wiedergegeben, die Rechtssätze sind nicht im Modell):
   das Modell aufhebt, widerrufen sieht oder wieder aufleben lässt. Sie sagen nur etwas über das Modell
   (Lesart der Normen), nicht über Rechtsprechung.
 
-**Annahmen:** „Im Zweifel“ ist als Regelfall modelliert (es gibt keinen Parameter `zweifel`), kein Beweisregelmodell. Der Widerrufswille und ein Irrtum beim Widerruf (RS0012774, RS0153228, RS0120603 oben) sind nicht modelliert: Die Sätze des Abschnitts „Allaussagen“ sagen, was das Modell ohne sie ausgibt, nicht, dass jede Zerstörung durch den Verfügenden ein wirksamer Widerruf ist. Ist erkennbar, dass das
+**Annahmen:** „Im Zweifel“ ist als Regelfall modelliert (es gibt keinen Parameter `zweifel`), kein Beweisregelmodell. Der Widerrufswille und ein Irrtum beim Widerruf (RS0012774, RS0153228, RS0120603 oben) sind hier nicht modelliert (siehe `ABGB.TestamentZerstoerung`): Die Sätze des Abschnitts „Allaussagen“ sagen, was das Modell ohne sie ausgibt, nicht, dass jede Zerstörung durch den Verfügenden ein wirksamer Widerruf ist. Ist erkennbar, dass das
 frühere Testament „zum Teil“ weiter bestehen soll (§ 713 Abs 1), gibt `aufhebung` bei `fortbestandErkennbar`
 nur `.keine` aus; die Teilaufhebung ist nicht ausdifferenziert. „Testament“ heißt
 Verfügung mit Erbeinsetzung, „Kodizill“ ohne (§ 552 Abs 2). Wer das spätere Testament und den
@@ -106,7 +109,8 @@ Fortbestand erkennbar lässt, ist der Parameter `fortbestandErkennbar`.
   §§ 716, 720 (weitere Einzelfälle des Widerrufs).
 * Die Voraussetzung, dass das spätere Testament gültig ist: Der Aufrufer übergibt das Ergebnis von
   `TestamentForm.wirksam`.
-* Auslegung des Parteiwillens (Wille zur Aufhebung eines Kodizills, RS0012768), Beweislast, Widerrufswille und Irrtum beim Widerruf durch Zerstören (RS0012774, RS0153228, RS0120603).
+* Auslegung des Parteiwillens (Wille zur Aufhebung eines Kodizills, RS0012768), Beweislast. Widerrufswille und Irrtum beim
+  Widerruf durch Zerstören (RS0012774, RS0153228, RS0120603) stehen in `ABGB.TestamentZerstoerung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
