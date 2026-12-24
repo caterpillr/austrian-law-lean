@@ -1,0 +1,51 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000562",
+  "indizes": [
+    "70 Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg BZG",
+      "gesetzesnummer": "20000562",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40042999",
+      "hash": "sha256:0fef0c62ddc8fef2d19f82ddc08f2bb8aba1a0461c9700cef58526d922c71bc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "gesetzesnummer": "20000562",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40035283",
+      "hash": "sha256:b41f4cfdbaa6bdb339d8b9b332b9737063fb74abfe741ad70466e2f9097ac63a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg BZG",
+      "gesetzesnummer": "20000562",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40043000",
+      "hash": "sha256:3ecc5fc4b85036c382f3c35107911724da87648582c5a8d2dd894330416a1be7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgBZG/Bienenstand.lean"
+      ]
+    }
+  ]
+}

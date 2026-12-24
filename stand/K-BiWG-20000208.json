@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000208",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BiWG",
+      "gesetzesnummer": "20000208",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40005217",
+      "hash": "sha256:c1e5f6fb0cbf01118587d73bf5868b0e6cbbabc6d7588a2ced361f5408f2dc14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnBiWG/Bienenstand.lean"
+      ]
+    }
+  ]
+}
