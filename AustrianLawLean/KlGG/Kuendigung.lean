@@ -192,7 +192,7 @@ angemessenes Ersatzgrundstück, zwingender Grund, geringfügige Fälle) sind Par
 * @nicht-modelliert 10011324/p15/abs4: Eintrittsrecht bei Eisenbahngrundstücken, beschränkt auf Bedienstete oder Versorgungsgenussbezieher des Eisenbahnunternehmens: Das Modell führt kein Eisenbahnunternehmen.
 
 Weiter nicht modelliert, ohne eigene Stelle: die Kündigung durch den Unterpächter selbst, die Höhe
-der Entschädigung (§ 9) und die Einzelpacht (§ 18) stehen in `KlGG/Aufwendungen.lean` und `KlGG/Einzelpacht.lean`. Zu den Voraussetzungen der Mahnung („nach Eintritt der Fälligkeit“, „mittels eingeschriebenen Briefes“) ist nur der
+der Entschädigung (§ 9). Die Entschädigung und die Einzelpacht (§ 18) stehen in `KlGG/Aufwendungen.lean` und `KlGG/Einzelpacht.lean`. Zu den Voraussetzungen der Mahnung („nach Eintritt der Fälligkeit“, „mittels eingeschriebenen Briefes“) ist nur der
 Beginn der Frist gerechnet (Lesarten ab Mahnung oder ab Fälligkeit: `rueckstandUeberFristW`), nicht, ob der Brief zugegangen oder nur abgesendet ist. In § 15
 ist die Eigenschaft als „Kinder“ bei Wahlkindern als Lesart ausgewiesen (Parameter `wahlkindAlsKind` von `Bewerber.rangMit`; der Wortlaut nennt Wahlkinder in Satz 1
 gesondert, beim Vorzug in Satz 3 nur „die Kinder“; unter den sieben Rechtssätzen zu § 15 KlGG keiner dazu; der Unterschied in `wahlkind_lesarten`).

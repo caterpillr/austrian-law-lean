@@ -35,7 +35,7 @@ Entschädigungsanspruch gemäß § 16 Abs. 1 erster Satz gegeben wäre, Schuldne
 
 § 11 Abs 5 steht im Kopf von `KlGG/Pachtzins.lean`.
 
-**§ 1097 ABGB** (letzter Satz, auf den RS0063741 verweist): „er muß aber den Ersatz längstens binnen sechs Monaten nach
+**§ 1097 ABGB** (NOR12018826; letzter Satz, auf den RS0063741 verweist): „er muß aber den Ersatz längstens binnen sechs Monaten nach
 Zurückstellung des Bestandstückes gerichtlich fordern, sonst ist die Klage erloschen“.
 
 ## Geltungsbeginn
@@ -44,7 +44,7 @@ Die Sechsmonatsfrist: Für Fristen, die zwischen dem 22. März und dem 30. April
 dem rechnerischen Ende `offen` statt `nein`.
 
 §§ 9 und 16 sind, soweit die gelesenen Fassungen reichen, seit 10. Jänner 1959 unverändert; § 15 Abs 2 gilt in der Fassung seit
-1. September 1999. Die Geldbeträge haben keinen Stichtag; Abweichungen älterer Fassungen sind im Review genannt.
+1. September 1999. Die Geldbeträge haben keinen Stichtag; § 11 Abs 5 stand bis 21. März 1990 inhaltsgleich als Abs 6.
 
 ## Rechtsprechung
 
@@ -125,7 +125,8 @@ def Ersatz.vonCent (c : Nat) : Ersatz := if c = 0 then .keiner else .betrag c
 /-- Baulichkeit, die nicht den Bauvorschriften entsprechend errichtet ist: vom Ersatz ausgeschlossen. -/
 def bauwidrig (a : Aufwand) : Bool := a.baulichkeit && !a.bauvorschriftsgemaess
 
-/-- § 9 Abs 1 und § 16 Abs 1: Ersatz nach dem gegenwärtigen Wert, höchstens in Höhe des wirklichen Aufwands. Feststehende
+/-- § 9 Abs 1 und § 16 Abs 1: Ersatz nach dem gegenwärtigen Wert, höchstens in Höhe des wirklichen Aufwands. **Vorausgesetzt:**
+    Die Aufwendung hat der Anspruchsteller gemacht (§ 16: „von ihm“; § 9: der Generalpächter oder die Unterpächter). Feststehende
     Ausschlüsse (bauwidrige Baulichkeit, nicht notwendig oder nützlich, kein Wert oder Aufwand) gehen der offenen Wertung vor.
     @key 10011324/p9/abs1/satz1, 10011324/p9/abs1/satz2
     @key 10011324/p16/abs1/satz1, 10011324/p16/abs1/satz2 -/
@@ -306,19 +307,24 @@ theorem abweichung_beispiele :
 
 /-! ## Die Sechsmonatsfrist (RS0063741, § 1097 ABGB) -/
 
-/-- Lief die Frist zwischen dem 22. März und dem 30. April 2020 (zurückgestellt bis 30. April 2020 und rechnerisches Ende ab
-    22. März 2020)? Dann kann sie sich nach § 2 1. COVID-19-JuBG verlängert haben (vgl. `ABGB/VerjaehrungKurzeFristen.lean`); ob
-    das für die Frist des § 1097 ABGB gilt und um wie viel, prüft dieses Modul nicht. -/
-def imCovidZeitraum (zurueckstellung : Datum) : Bool :=
-  Datum.le zurueckstellung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusMonate zurueckstellung 6)
+/-- Lief die Frist zwischen dem 22. März und dem 30. April 2020 (zurückgestellt bis 30. April 2020 und letzter Tag `ende` ab
+    22. März 2020)? Dann kann sie sich nach § 2 1. COVID-19-JuBG um höchstens 40 Tage verlängert haben (vgl.
+    `ABGB/VerjaehrungKurzeFristen.lean`); ob das für die Frist des § 1097 ABGB gilt und um wie viel genau, prüft dieses Modul
+    nicht. -/
+def imCovidZeitraum (zurueckstellung : Datum) (ende : Nat) : Bool :=
+  Datum.le zurueckstellung ⟨2020, 4, 30⟩ && (⟨2020, 3, 22⟩ : Datum).toTag ≤ ende
 
 /-- Ist die gerichtliche Forderung am Tag `klage` rechtzeitig: längstens sechs Monate nach der Zurückstellung? Das Ende auf
     einem freien Tag rückt nach der Regel `r` (im Zivilrecht `Regel.zivilrecht`). Eine Klage vor der Zurückstellung ist
-    `offen` (RS0038466: Der Anspruch hängt von der Zurückstellung ab). Ein `nein` wird im Zeitraum `imCovidZeitraum` zu `offen`. -/
+    `offen` (RS0038466: Der Anspruch hängt von der Zurückstellung ab). Ein `nein` wird im Zeitraum `imCovidZeitraum` zu
+    `offen`, aber nur, solange auch 40 zusätzliche Tage noch reichen könnten. -/
 def klageRechtzeitig (r : Fristende.Regel) (k : Fristende.Fristkalender) (zurueckstellung klage : Datum) : Wertung :=
   if Datum.lt klage zurueckstellung then .offen
-  else match (r.ende k (Datum.plusMonate zurueckstellung 6).toTag).rechtzeitig klage.toTag with
-    | .nein => if imCovidZeitraum zurueckstellung then .offen else .nein
+  else
+    let ende := r.ende k (Datum.plusMonate zurueckstellung 6).toTag
+    match ende.rechtzeitig klage.toTag with
+    | .nein =>
+      if imCovidZeitraum zurueckstellung ende.spaet && klage.toTag ≤ (r.ende k (ende.spaet + 40)).spaet then .offen else .nein
     | w => w
 
 /-- Was aus einem Anspruch `e` wird, wenn er am Tag `klage` gerichtlich gefordert wird (§ 1097 ABGB, RS0063741). -/
@@ -355,10 +361,13 @@ theorem frist_grenzen :
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ = .ja ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ = .nein ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2027, 5, 15⟩ ⟨2027, 5, 14⟩ = .offen ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2019, 9, 20⟩ ⟨2020, 4, 1⟩ = .nein ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2019, 9, 21⟩ ⟨2020, 4, 1⟩ = .offen ∧
     klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2019, 9, 21⟩ ⟨2021, 1, 1⟩ = .nein ∧
-    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2019, 9, 22⟩ ⟨2021, 1, 1⟩ = .offen ∧
-    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 4, 30⟩ ⟨2021, 1, 1⟩ = .offen ∧
-    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 5, 1⟩ ⟨2021, 1, 1⟩ = .nein := by
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 3, 1⟩ ⟨2020, 10, 1⟩ = .offen ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 3, 1⟩ ⟨2021, 1, 1⟩ = .nein ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 4, 30⟩ ⟨2020, 11, 15⟩ = .offen ∧
+    klageRechtzeitig .zivilrecht Pachtzins.beispielKalender ⟨2020, 5, 1⟩ ⟨2020, 11, 15⟩ = .nein := by
   decide +kernel
 
 /-! ## § 15 Abs 2: Schuld der eintretenden Person gegenüber der Verlassenschaft -/
@@ -396,8 +405,8 @@ theorem nachlass_lesarten :
 
 /-! ## § 11 Abs 5: Ablöse -/
 
-/-- § 11 Abs 5 Satz 1: Was der neue Unterpächter als Ablöse höchstens leisten muss: die dem bisherigen Unterpächter nach
-    § 16 Abs 1 geleistete Entschädigung.
+/-- § 11 Abs 5 Satz 1 und 2: Der Teil der Ablöse, der die dem bisherigen Unterpächter nach § 16 Abs 1 geleistete
+    Entschädigung übersteigt (mehr als diese darf der Generalpächter nicht verlangen).
     @key 10011324/p11/abs5/satz1 -/
 def ueberschussCent (abloeseCent entschaedigungCent : Nat) : Nat := abloeseCent - entschaedigungCent
 

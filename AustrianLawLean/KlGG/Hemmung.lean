@@ -77,7 +77,8 @@ def rueckforderbar (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung
     else match v.ende with
       | none => .ja
       | some e =>
-        if e.toTag < leistung.toTag then ohne
+        if e.toTag < v.beginn.toTag then .offen  -- unmögliche Eingabe
+        else if e.toTag < leistung.toTag then ohne
         else
           let frueh := (r.ende k (e0 + hemmungsTage leistung v.beginn e false)).frueh
           let spaet := (r.ende k (e0 + hemmungsTage leistung v.beginn e true)).spaet

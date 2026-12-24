@@ -57,8 +57,10 @@ Rechtssatz gefunden.
 * @nicht-modelliert 10011324/p19/abs2: Satzungen und Gartenordnungen können Rechte der Kleingärtner weder aufheben noch beschränken:
   eine Unwirksamkeit ohne Zahl oder Frist.
 * @nicht-modelliert 10011324/p19/abs1: Begriff der Kleingärtnervereine (Statutenzweck).
-* Was „sinngemäß“ im Einzelnen ändert (etwa bei den Terminen: § 6 Abs 1 nennt § 18 nicht), ob § 6 Abs 2 auch auf
-  befristete Einzelpachtverträge angewendet wird (Abs 3 nennt § 18 nicht), und die Anwendung von § 7 auf Einzelpacht.
+* Was „sinngemäß“ im Einzelnen ändert (etwa bei den Terminen: § 6 Abs 1 nennt § 18 nicht) und ob § 6 Abs 2 auch auf
+  befristete Einzelpachtverträge angewendet wird (Abs 3 nennt § 18 nicht).
+* § 12 Abs 5 überträgt § 6 Abs 4 und § 7 Abs 1 und 4 (nur gerichtliche Kündigung, Zug um Zug) auf die Unterpacht und damit
+  über § 18 auf die Einzelpacht; hier nicht gerechnet.
 * Die Rechtsfolgen der Verfahrensregeln (Unterbrechung, Kostenersatz) in §§ 8 und 13.
 -/
 
@@ -116,15 +118,16 @@ theorem einzelpacht_auswahl :
     beiEinzelpachtAnwendbar .pachtzins5 = true := by
   decide
 
-/-- Zinsrückstand beim Einzelpachtvertrag: § 12 Abs 2 lit a (länger als ein Monat ab der Mahnung; Lesart wie in
-    `KlGG.Kuendigung`), nicht § 6 Abs 2 lit d (§ 18 nennt ihn nicht). -/
-def einzelpachtRueckstand (r : Fristende.Regel) (k : Fristende.Fristkalender) (mahnung stichtag : Datum) : Wertung :=
-  unterpaechterRueckstandUeberFrist r k mahnung stichtag
+/-- Zinsrückstand beim Einzelpachtvertrag: § 12 Abs 2 lit a (länger als ein Monat), nicht § 6 Abs 2 lit d (§ 18 nennt ihn nicht).
+    Beginn der Frist nach beiden Lesarten (ab Mahnung oder ab Fälligkeit, `KlGG.Kuendigung.rueckstandUeberFristW`). -/
+def einzelpachtRueckstand (r : Fristende.Regel) (k : Fristende.Fristkalender) (faelligkeit mahnung stichtag : Datum) : Wertung :=
+  rueckstandUeberFristW r k faelligkeit mahnung stichtag 1
 
-/-- Mahnung am 10. März 2027: Zum 20. Mai liegt der Einzelpächter schon länger als einen Monat zurück, ein Generalpächter
+/-- Fällig am 1. März, Mahnung am 10. März 2027: Zum 20. Mai liegt der Einzelpächter schon länger als einen Monat zurück, ein Generalpächter
     noch nicht länger als drei Monate. -/
 theorem einzelpacht_rueckstand_frueher :
-    einzelpachtRueckstand .zivilrecht Kuendigung.beispielKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 20⟩ = .ja ∧
+    einzelpachtRueckstand .zivilrecht Kuendigung.beispielKalender ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 5, 20⟩ = .ja ∧
+    einzelpachtRueckstand .zivilrecht Kuendigung.beispielKalender ⟨2027, 1, 1⟩ ⟨2027, 1, 15⟩ ⟨2027, 2, 5⟩ = .offen ∧
     generalpaechterRueckstandUeberFrist .zivilrecht Kuendigung.beispielKalender ⟨2027, 3, 10⟩ ⟨2027, 5, 20⟩ = .nein ∧
     beiEinzelpachtAnwendbar (.grund6Abs2 .d) = false := by
   decide +kernel
