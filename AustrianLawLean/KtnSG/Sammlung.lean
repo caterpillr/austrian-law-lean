@@ -74,8 +74,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
   Eingabefeld mit Voreinstellung `offen` (`ktn_verein_offen_nicht_nein`).
 * `ktn_ohne_bewilligung_nein`: Eine Sammlung im Sinne des Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
 * `ktn_antrag_vier_wochen_grenze`: „spätestens vier Wochen vor“ Beginn, gezählt als 28 Tage (Lesart), zurückberechnet: fällt der
-  28. Tag vor Beginn auf einen Sonntag oder Feiertag, ist offen, ob an diesem Tag noch angesucht werden darf; bis zum vorangehenden
-  Werktag ist es sicher rechtzeitig, danach nicht mehr.
+  28. Tag vor Beginn auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist zwischen ihm und dem letzten nicht
+  freien Tag davor offen; bis zu diesem Tag ist es sicher rechtzeitig, nach dem 28. Tag nicht mehr (§ 33 Abs 2 AVG spiegelbildlich
+  als Lesart, Issue #1312).
 * `ktn_fehlender_zweck_versagen`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen; fehlt eine,
   ist sie nach § 3 Abs 5 zu versagen, sobald die Voraussetzung feststeht. Solange eine Wertung offen ist, bleibt der Ausgang offen.
 * `ktn_rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss (Lesart: acht Wochen sind 56
@@ -194,17 +195,20 @@ example : verbotFrei ⟨2014, 1, 1⟩ beispielOhne = some .nein ∧ verbotFrei �
     zurückberechnet. `eingang` ist der Tag der Einbringung. -/
 def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
   abGeltung geltungsbeginn eingang
-    ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (beginn.toTag - 28)).rechtzeitig eingang.toTag)
+    ((Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (beginn.toTag - 28)).rechtzeitig eingang.toTag)
 
 /-- Befund `ktn_antrag_vier_wochen_grenze`: Beginn Montag, 28. 6. 2027: 31. 5. rechtzeitig, 1. 6. nicht. Beginn Sonntag, 27. 6.:
-    der 28. Tag davor ist Sonntag, 30. 5.: Samstag sicher, Sonntag offen, Montag zu spät. Karfreitag (26. 3.) und 24. Dezember
-    verschieben rückwärts nicht. -/
+    der 28. Tag davor ist Sonntag, 30. 5.: Freitag, 28. 5., sicher, Samstag und Sonntag offen, Montag zu spät. Ist der 28. Tag
+    Karfreitag (26. 3.) oder der 24. Dezember, ist auch an ihm offen. -/
 theorem ktn_antrag_vier_wochen_grenze :
     antragRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 5, 31⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 6, 1⟩ = some .nein ∧
-    antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 29⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 30⟩ = some .offen ∧
+    antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 28⟩ = some .ja ∧
+    antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 29⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 30⟩ = some .offen ∧
     antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 31⟩ = some .nein ∧
-    antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 26⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 27⟩ = some .nein ∧
-    antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 24⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 25⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 25⟩ = some .ja ∧
+    antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 26⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 27⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 23⟩ = some .ja ∧
+    antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 24⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 25⟩ = some .nein ∧
     antragRechtzeitig ⟨2014, 2, 1⟩ ⟨2013, 12, 31⟩ = none := by
   decide
 

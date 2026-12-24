@@ -66,8 +66,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
 ## Befunde
 
 * `sbg_anzeige_grenze_vierzehn`: § 3 Abs 2 verlangt die Anzeige zwei Wochen vor Beginn. Gezählt werden vierzehn Tage (Lesart),
-  zurückberechnet: fällt der 14. Tag vor Beginn auf einen Sonntag oder Feiertag, ist offen, ob an diesem Tag noch angezeigt
-  werden darf; bis zum vorangehenden Werktag ist es sicher rechtzeitig, danach nicht mehr (`Fristfunktion.rueckwaerts`).
+  zurückberechnet: fällt der 14. Tag vor Beginn auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist
+  zwischen ihm und dem letzten nicht freien Tag davor offen; bis zu diesem Tag ist die Anzeige sicher rechtzeitig, nach dem
+  14. Tag nicht mehr (`Fristfunktion.rueckwaertsBehoerde`, § 33 Abs 2 AVG spiegelbildlich als Lesart, Issue #1312).
 * `sbg_bewilligung_ohne_glaubhaftmachung_versagen`: Ist das Erfordernis des § 1 nicht glaubhaft gemacht (§ 4 Abs 2), ist zu
   versagen. Lesart: der Text ordnet keine Versagung an, erlaubt die Sammlung aber nur bei diesem Erfordernis (§ 1).
 * `sbg_sperre_versagt_bewilligung`: Während einer Sperre nach § 7 darf nicht bewilligt werden. Sonst folgt der Ausgang dem freien
@@ -206,17 +207,21 @@ example : zustaendigkeit ⟨1969, 12, 20⟩ true true true = some .buergermeiste
     erste Tag der Sammlung, `anzeige` der Tag der Anzeige. Antwort erst bei einem Beginn ab 2001 (`abGeltungFrist`). -/
 def anzeigeRechtzeitig (beginn anzeige : Datum) : Option Wertung :=
   abGeltungFrist (geltungsbeginn .anzeige) beginn anzeige
-    ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (beginn.toTag - 14)).rechtzeitig anzeige.toTag)
+    ((Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (beginn.toTag - 14)).rechtzeitig anzeige.toTag)
 
 /-- Befund `sbg_anzeige_grenze_vierzehn`: Beginn Montag, 14. 6. 2027: der 14. Tag davor (31. 5., Montag) ist rechtzeitig, der
-    13. nicht. Beginn Sonntag, 13. 6. 2027: der 14. Tag (Sonntag, 30. 5.) ist offen, der Samstag rechtzeitig, der Montag zu
-    spät. Karfreitag (26. 3. 2027, Beginn 9. 4.) und 24. Dezember (Beginn 7. 1. 2027) verschieben rückwärts nicht. -/
+    13. nicht. Beginn Sonntag, 13. 6. 2027: der 14. Tag ist Sonntag, 30. 5.: Freitag, 28. 5., sicher, Samstag und Sonntag offen,
+    Montag zu spät. Ist der 14. Tag Karfreitag (26. 3. 2027, Beginn 9. 4.) oder der 24. Dezember (Beginn 7. 1. 2027), ist auch an
+    ihm offen. -/
 theorem sbg_anzeige_grenze_vierzehn :
     anzeigeRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 5, 31⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 6, 14⟩ ⟨2027, 6, 1⟩ = some .nein ∧
-    anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 29⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 30⟩ = some .offen ∧
+    anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 28⟩ = some .ja ∧
+    anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 29⟩ = some .offen ∧ anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 30⟩ = some .offen ∧
     anzeigeRechtzeitig ⟨2027, 6, 13⟩ ⟨2027, 5, 31⟩ = some .nein ∧
-    anzeigeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 3, 26⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 3, 27⟩ = some .nein ∧
-    anzeigeRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 24⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 25⟩ = some .nein ∧
+    anzeigeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 3, 25⟩ = some .ja ∧
+    anzeigeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 3, 26⟩ = some .offen ∧ anzeigeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 3, 27⟩ = some .nein ∧
+    anzeigeRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 23⟩ = some .ja ∧
+    anzeigeRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 24⟩ = some .offen ∧ anzeigeRechtzeitig ⟨2027, 1, 7⟩ ⟨2026, 12, 25⟩ = some .nein ∧
     anzeigeRechtzeitig ⟨1999, 3, 20⟩ ⟨1999, 2, 26⟩ = none := by
   decide
 
