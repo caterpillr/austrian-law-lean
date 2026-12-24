@@ -20,12 +20,17 @@ verbindlichen Vorvertrag erhält, sofern dieser nach dem in Z 1 genannten Zeitpu
   der erst später erfolgten Übergabe des Vertragsdokuments.‘ Bei einem ‚Störfall‘ richtet sich der Lauf nach § 9.
 * Zu § 9: Bei einem Mangel der Informationen oder des Formblatts besteht die Rechtsfolge darin, ‚dass die
   Rücktrittsfrist nicht zu laufen beginnt‘; die Obergrenzen zählen ‚jeweils ab dem gemäß § 8 Abs. 2 maßgeblichen
-  Zeitpunkt für den Beginn des Fristenlaufs‘.
+  Zeitpunkt für den Beginn des Fristenlaufs‘. Die Obergrenze ist eine, ‚ab der das Rücktrittsrecht dann trotz
+  Vorliegens des jeweiligen Mangels erlischt‘; die Frist wird ‚um maximal drei Monate und bei einem Mangel hinsichtlich
+  des Rücktrittsformblatts um maximal ein Jahr verlängert‘. Das spricht für eine Obergrenze ab einem festen Tag, sagt
+  aber nicht, welcher Tag das ohne Dokument ist.
 
 **Richtlinie 2008/122/EG, Art 6** (CELEX 32008L0122, über CELLAR gelesen am 24. Dezember 2026), die §§ 8 und 9 nach den
 Erläuterungen umsetzen. Abs 2: Die Widerrufsfrist wird berechnet ‚ab dem Tag des Abschlusses des Vertrags oder
 verbindlichen Vorvertrags oder‘ ‚ab dem Tag, an dem der Verbraucher den Vertrag oder verbindlichen Vorvertrag erhält,
-sofern dieser nach dem unter Buchstabe a genannten Zeitpunkt liegt‘.
+sofern dieser nach dem unter Buchstabe a genannten Zeitpunkt liegt‘. Nach Abs 3 Buchstabe a endet die Widerrufsfrist
+ohne ausgefülltes Widerrufsformblatt ein Jahr und 14 Kalendertage nach dem in Abs 2 genannten Tag (Inhalt
+wiedergegeben).
 
 ## Was daraus folgt und was offen bleibt
 
@@ -39,11 +44,19 @@ die Obergrenze zählt, solange das Dokument fehlt. Das Modell führt zwei **Lesa
   eine Obergrenze.
 
 `standOhneDokument` antwortet nur dann `laeuft`, wenn beide Lesarten so antworten, sonst `offen`, nie `abgelaufen`.
-In beiden Lesarten gilt: Wird das Dokument später ausgehändigt, ist nach § 8 Abs 2 Z 2 der Tag des Erhalts maßgeblich,
-und die Frist endet frühestens 14 Tage danach (`spaetere_aushaendigung_oeffnet`, Anwendung des Wortlauts). Ein in der
-Lesart `abschluss` schon erreichtes Ende ist daher nur endgültig, wenn das Dokument nie kommt. Die Gegenlesart, dass das
-nach § 9 erloschene Recht nicht wieder auflebt („kann das Rücktrittsrecht jedoch nicht mehr ausgeübt werden“), ist nicht
-modelliert; sie ist eine offene Frage.
+Wird das Dokument später ausgehändigt, ist nach dem Wortlaut von § 8 Abs 2 Z 2 der Tag des Erhalts maßgeblich. Die
+Rechnung des § 9 ab diesem Tag endet frühestens 14 Tage danach (`spaetere_aushaendigung_wortlaut`). **Gegenlesart:**
+Ein nach § 9 erloschenes Recht lebt nicht wieder auf („kann das Rücktrittsrecht jedoch nicht mehr ausgeübt werden“).
+Welche gilt, ist offen; `standOhneDokument` rechnet die spätere Aushändigung nicht.
+
+In der Lesart `wartetAufDokument` gilt eine Erklärung vor Fristbeginn als rechtzeitig (`laeuft`). Das ist die
+unbelegte Lesart zum Absenden vor dem Fristbeginn aus `TNG/Ruecktritt.lean`.
+
+## Tauschsystemvertrag
+
+§ 8 Abs 3: Für einen gleichzeitig angebotenen Tauschsystemvertrag gilt die Frist des Teilzeitnutzungsvertrags
+(„für deren Berechnung allein der Teilzeitnutzungsvertrag maßgeblich ist“). Dafür gibt `standOhneDokument` `none` aus;
+der Stand ist mit der Lage des Teilzeitnutzungsvertrags zu rechnen.
 
 ## Rechtsprechung
 
@@ -53,26 +66,28 @@ siehe `TNG/Ruecktritt.lean`). Unionsgerichtliche Entscheidungen zu Art 6 der Ric
 ## Geltungsbeginn
 
 § 19 TNG 2011: Das Gesetz gilt für Verträge ab dem 23. Februar 2011 (`TNG.Begriffe.fassung`); für frühere Verträge gibt
-`standOhneDokument` `none` aus.
+`standOhneDokument` `none` aus. § 8 gilt in dieser Fassung seit diesem Tag.
 
 ## Befunde
 
 * **Vierzehn Tage sind sicher (`ohneDokument_laeuft_bis_14`):** Bis zum 14. Tag nach dem Abschluss läuft die Frist in
   beiden Lesarten.
-* **Danach nie ein festes „abgelaufen“ (`ohneDokument_nie_abgelaufen`, `ohneDokument_beispiel`):** Ohne Dokument gibt das
-  Modell nach dem Ende der Lesart `abschluss` `offen`, weil die Lesart `wartetAufDokument` keine Obergrenze kennt.
+* **Danach offen (`ohneDokument_beispiel`):** Ohne Dokument gibt das Modell nach dem Ende der Lesart `abschluss`
+  `offen`, weil die Lesart `wartetAufDokument` keine Obergrenze kennt. Dass nie `abgelaufen` herauskommt
+  (`ohneDokument_nie_abgelaufen`), folgt unmittelbar aus der Definition (ausgewiesen), ebenso `ohneDokument_laeuft_gdw`.
 * **Lesart `abschluss` begrenzt auf 380 Tage (`abschluss_hoechstens_380`)**, gerechnet vor jeder Verschiebung über freie
   Tage.
 
 ## Nicht modelliert
 
 * Ob eine Aushändigung nach Ablauf einer Obergrenze das Rücktrittsrecht wieder eröffnet (siehe oben).
+* Die Frist eines gleichzeitig angebotenen Tauschsystemvertrags (§ 8 Abs 3, siehe oben).
 * Ein Rückgriff auf § 3 Abs 1 KSchG oder auf die Nichtigkeit wegen Formmangels nach § 6 Abs 1 TNG 2011.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 8 Abs 2 TNG 2011 ohne Vertragsdokument, ErläutRV 1028 BlgNR XXIV. GP, Art 6 RL 2008/122/EG (Issue #833) | `ohneDokument_laeuft_bis_14`, `ohneDokument_nie_abgelaufen`, `abschluss_hoechstens_380`, `spaetere_aushaendigung_oeffnet`
+-- Modultabelle: § 8 Abs 2 TNG 2011 ohne Vertragsdokument, ErläutRV 1028 BlgNR XXIV. GP, Art 6 RL 2008/122/EG (Issue #833) | `ohneDokument_laeuft_bis_14`, `abschluss_hoechstens_380`, `ohneDokument_beispiel`
 
 namespace AustrianLawLean.TNG.OhneDokument
 
@@ -88,6 +103,9 @@ structure Lage833 where
   informationen : Option Datum
   /-- § 9 Abs 2: Tag des Erhalts des ausgefüllten Rücktrittsformulars (`none`: nie). -/
   ruecktrittsformular : Option Datum
+  /-- § 8 Abs 3: Der Vertrag ist ein Tauschsystemvertrag, der gleichzeitig mit dem Teilzeitnutzungsvertrag angeboten
+      wurde (bei anderen Vertragsarten ohne Wirkung). -/
+  gleichzeitigAngeboten : Bool
   deriving DecidableEq, Repr
 
 /-- Ab welchem Tag die Obergrenzen des § 9 zählen, solange das Dokument fehlt (offene Lesart, siehe Kopf). -/
@@ -110,19 +128,21 @@ def standNach (a : DokumentLesart) (l : Lage833) (tag : Nat) : Stand :=
   | .wartetAufDokument => .laeuft
 
 /-- § 8 Abs 2, § 9 TNG 2011: Stand der Rücktrittsfrist am Tag `tag`, wenn bis dahin kein Vertragsdokument ausgehändigt
-    wurde. `none` für Verträge, die nicht unter das TNG 2011 fallen (§ 19). `laeuft` nur, wenn beide Lesarten so
+    wurde. `none` für Verträge, die nicht unter das TNG 2011 fallen (§ 19), und für gleichzeitig angebotene
+    Tauschsystemverträge (§ 8 Abs 3: maßgeblich ist der Teilzeitnutzungsvertrag). `laeuft` nur, wenn beide Lesarten so
     antworten, sonst `offen`. -/
 def standOhneDokument (art : Vertragsart) (l : Lage833) (tag : Nat) : Option Stand :=
-  if fassung art l.abschluss = some .tng2011 then
+  if art = .tauschsystem ∧ l.gleichzeitigAngeboten = true then none
+  else if fassung art l.abschluss = some .tng2011 then
     some (if standNach .abschluss l tag = .laeuft then .laeuft else .offen)
   else none
 
-/-- `laeuft` steht genau dann fest, wenn beide Lesarten so antworten (für Verträge unter dem TNG 2011). -/
+/-- `laeuft` steht genau dann fest, wenn beide Lesarten so antworten (für Verträge unter dem TNG 2011 außerhalb von § 8 Abs 3; ausgewiesen, folgt aus der Definition). -/
 theorem ohneDokument_laeuft_gdw (art : Vertragsart) (l : Lage833) (tag : Nat)
-    (h : fassung art l.abschluss = some .tng2011) :
+    (h : fassung art l.abschluss = some .tng2011) (h3 : ¬ (art = .tauschsystem ∧ l.gleichzeitigAngeboten = true)) :
     standOhneDokument art l tag = some .laeuft ↔ ∀ a, standNach a l tag = .laeuft := by
   unfold standOhneDokument
-  simp only [h, ite_true]
+  simp only [h3, h, ite_true, ite_false]
   constructor
   · intro hs a
     cases a
@@ -133,13 +153,15 @@ theorem ohneDokument_laeuft_gdw (art : Vertragsart) (l : Lage833) (tag : Nat)
   · intro ha
     simp [ha .abschluss]
 
-/-- Ohne Vertragsdokument gibt das Modell nie ein festes „abgelaufen“ aus. -/
+/-- Ohne Vertragsdokument gibt das Modell nie ein festes „abgelaufen“ aus (ausgewiesen, folgt aus der Definition). -/
 theorem ohneDokument_nie_abgelaufen (art : Vertragsart) (l : Lage833) (tag : Nat) :
     standOhneDokument art l tag ≠ some .abgelaufen := by
   unfold standOhneDokument
   split
-  · split <;> simp
   · simp
+  · split
+    · split <;> simp
+    · simp
 
 /-- In der Lesart `abschluss` ist der Zeitpunkt nach § 8 Abs 2 der Abschluss. -/
 theorem fristlage_beginn (l : Lage833) : l.fristlage.beginnDatum = l.abschluss := by
@@ -148,7 +170,8 @@ theorem fristlage_beginn (l : Lage833) : l.fristlage.beginnDatum = l.abschluss :
 /-- **Befund:** Bis zum 14. Tag nach dem Abschluss läuft die Frist in beiden Lesarten, gleich welche Unterlagen fehlen.
     Für jeden Vertrag unter dem TNG 2011 mit gültigem Abschlussdatum ab 2000. -/
 theorem ohneDokument_laeuft_bis_14 (art : Vertragsart) (l : Lage833) (tag : Nat)
-    (h : fassung art l.abschluss = some .tng2011) (hd : l.abschluss.gueltig = true) (h2000 : 2000 ≤ l.abschluss.jahr)
+    (h : fassung art l.abschluss = some .tng2011) (h3 : ¬ (art = .tauschsystem ∧ l.gleichzeitigAngeboten = true))
+    (hd : l.abschluss.gueltig = true) (h2000 : 2000 ≤ l.abschluss.jahr)
     (ht : tag ≤ l.abschluss.toTag + 14) :
     standOhneDokument art l tag = some .laeuft := by
   have hg := Fristlage.frist_grenzen l.fristlage (by rw [fristlage_beginn]; exact hd)
@@ -185,7 +208,7 @@ theorem ohneDokument_laeuft_bis_14 (art : Vertragsart) (l : Lage833) (tag : Nat)
         rw [Fristende.ende_offen _ _ _ rfl, Fristende.aus_frueh]
         exact Nat.le_trans h3 h4
       simp [h5]
-  simp [standOhneDokument, h, standNach, hl]
+  simp only [standOhneDokument, h3, h, standNach, hl, ite_true, ite_false]
 
 /-- **Befund (Lesart `abschluss`):** Die Frist endet in beiden Lesarten des § 9 spätestens 380 Tage nach dem Abschluss,
     vor jeder Verschiebung über freie Tage. -/
@@ -197,9 +220,10 @@ theorem abschluss_hoechstens_380 (l : Lage833) (hd : l.abschluss.gueltig = true)
     simp [Fristlage.lage, fristlage_beginn]
   omega
 
-/-- **Anwendung (§ 8 Abs 2 Z 2):** Wird das Dokument an einem späteren Tag `d` ausgehändigt, endet die Frist in beiden
-    Lesarten des § 9 frühestens 14 Tage nach `d`, gleich wie viel Zeit seit dem Abschluss vergangen ist. -/
-theorem spaetere_aushaendigung_oeffnet (l : Lage833) (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+/-- **Rechnung nach dem Wortlaut von § 8 Abs 2 Z 2:** Wird das Dokument an einem späteren Tag `d` ausgehändigt und
+    rechnet man § 9 ab `d`, endet die Frist in beiden Lesarten des § 9 frühestens 14 Tage nach `d`. Ob ein vorher
+    erloschenes Recht wieder auflebt, ist offen (Gegenlesart im Kopf). -/
+theorem spaetere_aushaendigung_wortlaut (l : Lage833) (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
     (h : l.abschluss.toTag < d.toTag) :
     d.toTag + 14 ≤ endeKumulativ { l.fristlage with dokument := d }.lage ∧
     d.toTag + 14 ≤ endeGetrennt { l.fristlage with dokument := d }.lage := by
@@ -213,7 +237,8 @@ theorem spaetere_aushaendigung_oeffnet (l : Lage833) (d : Datum) (hd : d.gueltig
 
 /-- Beispiel: Vertrag am 10. Juli 2027, Informationen sofort, weder Vertragsdokument noch Rücktrittsformular. -/
 def nieErhalten : Lage833 :=
-  { abschluss := ⟨2027, 7, 10⟩, informationen := some ⟨2027, 7, 10⟩, ruecktrittsformular := none }
+  { abschluss := ⟨2027, 7, 10⟩, informationen := some ⟨2027, 7, 10⟩, ruecktrittsformular := none,
+    gleichzeitigAngeboten := false }
 
 /-- Beispiel zu `ohneDokument_laeuft_bis_14`, `ohneDokument_nie_abgelaufen` und `ohneDokument_laeuft_gdw`: am 24. Juli
     2027 läuft die Frist; auch im Juli 2028 noch (Lesart `abschluss` bis 24. Juli 2028); am 25. Juli 2028 ist sie offen,
@@ -223,16 +248,17 @@ theorem ohneDokument_beispiel :
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2028 7 24) = some .laeuft ∧
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2028 7 25) = some .offen ∧
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2030 1 15) = some .offen ∧
-    standOhneDokument .teilzeitnutzung { nieErhalten with abschluss := ⟨2011, 2, 22⟩ } (tag 2011 3 1) = none := by
+    standOhneDokument .teilzeitnutzung { nieErhalten with abschluss := ⟨2011, 2, 22⟩ } (tag 2011 3 1) = none ∧
+    standOhneDokument .tauschsystem { nieErhalten with gleichzeitigAngeboten := true } (tag 2027 7 20) = none := by
   decide +kernel
 
 /-- Beispiel zu `abschluss_hoechstens_380`: Der Abschluss am 10. Juli 2027 erreicht die Grenze (das Jahr enthält den
     29. Februar 2028). -/
 example : endeGetrennt nieErhalten.fristlage.lage = tag 2027 7 10 + 380 := by decide +kernel
 
-/-- Beispiel zu `spaetere_aushaendigung_oeffnet`: Kommt das Dokument erst am 1. September 2029, mehr als zwei Jahre nach
+/-- Beispiel zu `spaetere_aushaendigung_wortlaut`: Kommt das Dokument erst am 1. September 2029, mehr als zwei Jahre nach
     dem Abschluss, endet die Frist frühestens am 15. September 2029. -/
 example : tag 2029 9 1 + 14 ≤ endeGetrennt { nieErhalten.fristlage with dokument := ⟨2029, 9, 1⟩ }.lage :=
-  (spaetere_aushaendigung_oeffnet nieErhalten ⟨2029, 9, 1⟩ (by decide) (by decide) (by decide +kernel)).2
+  (spaetere_aushaendigung_wortlaut nieErhalten ⟨2029, 9, 1⟩ (by decide) (by decide) (by decide +kernel)).2
 
 end AustrianLawLean.TNG.OhneDokument

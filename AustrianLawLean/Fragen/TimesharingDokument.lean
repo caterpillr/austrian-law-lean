@@ -21,8 +21,10 @@ theorem frage_ohne_dokument_frisch :
 /-- **Frage:** Ich habe am 10. Juli 2027 unterschrieben, die Informationen bekommen, aber nie das Vertragsdokument und nie
     das Rücktrittsformular. Kann ich im Jänner 2030 noch zurücktreten?
     **Antwort:** Offen. Zählt die Höchstfrist von einem Jahr und 14 Tagen (§ 9 Abs 2) ab dem Abschluss, ist sie seit Juli
-    2028 vorbei; steht der Zeitpunkt des § 8 Abs 2 erst mit dem Erhalt des Dokuments fest, läuft sie noch gar nicht.
-    Gericht oder Materialien, die das ausdrücklich entscheiden, sind nicht bekannt. -/
+    2028 vorbei; steht der Zeitpunkt des § 8 Abs 2 erst mit dem Erhalt des Dokuments fest, hat noch keine Höchstfrist
+    begonnen; das Modell wertet eine Erklärung dann als rechtzeitig (Lesart). Eine Entscheidung österreichischer Gerichte
+    dazu wurde nicht gefunden (Rechtsprechung der Unionsgerichte nicht gesucht), und die Erläuterungen nennen den Fall
+    nicht ausdrücklich. -/
 theorem frage_ohne_dokument_spaet :
     standOhneDokument .teilzeitnutzung nieErhalten (tag 2030 1 15) = some .offen ∧
     standNach .abschluss nieErhalten (tag 2030 1 15) = .abgelaufen ∧
