@@ -82,18 +82,35 @@ theorem frage_gleichstand_stichwahl :
     engereWahl 2000000 2000000 = .wiederholen ∧ engereWahl 2000001 2000000 = .ersterGewaehlt := by
   decide
 
-/-! ## Briefwahl -/
+/-! ## Briefwahl
+
+Die Antworten dieses Abschnitts gelten für Wahltage ab dem 1. Jänner 2024 (§ 28 Abs 16 BPräsWG). -/
 
 open BPraesWG.Briefwahl in
 /-- **Frage:** Die Wahl ist am Sonntag, 23. April 2028. Zählt meine Wahlkarte, wenn sie am Montag danach mit der
     Post bei der Bezirkswahlbehörde ankommt?
-    **Antwort:** Nein, per Brief abgegeben muss sie spätestens am Wahltag um 17.00 Uhr dort eingelangt (oder bis
-    dahin in einem Wahllokal abgegeben) sein, sonst ist die Stimme nichtig (§ 10 Abs 5 Z 5 BPräsWG). Das gilt
-    nicht für Karten, die bis zum zweiten Tag vor der Wahl um 17.00 Uhr bei der Gemeinde hinterlegt wurden (§ 5a
-    Abs 17). -/
+    **Antwort:** Nein. Per Brief geschickt muss sie spätestens am Wahltag um 17.00 Uhr bei der
+    Bezirkswahlbehörde sein, sonst ist die Stimme nichtig (§ 10 Abs 5 Z 5 BPräsWG). Stattdessen können Sie sie am
+    Wahltag in einem Wahllokal abgeben, solange es offen ist, oder bis 17.00 Uhr bei einer Bezirkswahlbehörde
+    (§ 10 Abs 3). Das gilt nicht für Karten, die bis zum zweiten Tag vor der Wahl um 17.00 Uhr bei der Gemeinde
+    hinterlegt wurden (§ 5a Abs 17). Für Wahltage ab 2024. -/
 theorem frage_wahlkarte_nach_wahltag :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.bezirk (AVG.Fristen.tagNr 2028 4 24) 480) .nein
       = some .ja := by
+  decide
+
+open BPraesWG.Briefwahl in
+/-- **Frage:** Die Wahlkarte liegt am Wahltag noch zu Hause. Ist es zu spät?
+    **Antwort:** Nein, wenn Sie noch rechtzeitig sind: Geben Sie die ausgefüllte, unterschriebene und zugeklebte
+    Wahlkarte in einem Wahllokal ab, solange es offen ist, oder bis 17.00 Uhr bei einer Bezirkswahlbehörde. Die
+    Wahllokale können schon vor 17.00 Uhr schließen. Das darf auch jemand anderer für Sie tun (§ 10 Abs 3
+    BPräsWG). Verlassen Sie sich nicht mehr auf die Post. Für Wahltage ab 2024. -/
+theorem frage_wahlkarte_zu_hause :
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 600 .ja) .nein = some .nein ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.bezirk (AVG.Fristen.tagNr 2028 4 23) 1020) .nein
+      = some .nein ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 990 .nein) .nein = some .offen ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster .nie .nein = some .ja := by
   decide
 
 open BPraesWG.Briefwahl in
@@ -103,7 +120,7 @@ open BPraesWG.Briefwahl in
     Übernahme erfasst (§ 5a Abs 16; diese Wertung ist eine Lesart): § 10 Abs 5 Z 6 BPräsWG macht Wahlkarten
     nichtig, die offenkundig vor dem neunten Tag zur Stimmabgabe verwendet worden sind. Ohne diese Wertung bliebe
     es offen, weil der Text nicht sagt, ob die Hinterlegung ein Einlangen ist. Wahltag 23. April 2028, zweiter
-    Wahlgang 21. Mai 2028. -/
+    Wahlgang 21. Mai 2028. Für Wahltage ab 2024. -/
 theorem frage_frueh_hinterlegt :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
       (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .ja = some .ja ∧
@@ -116,11 +133,12 @@ open BPraesWG.Briefwahl in
     Vertretung ab. Muss die Vertretung sie weiterschicken?
     **Antwort:** Nein, außerhalb von EWR und Schweiz besteht die Pflicht nur bis zum neunten Tag vor dem Wahltag
     (§ 10 Abs 3 Satz 6 BPräsWG, Lesart ‚außerhalb beider‘). Sie darf sie aber weiterleiten, wenn das rechtzeitige
-    Einlangen gewährleistet erscheint oder Sie auf die Gefahr hingewiesen werden (Satz 7). -/
+    Einlangen gewährleistet erscheint oder Sie auf die Gefahr hingewiesen werden (Satz 7). Für Wahltage ab
+    2024. -/
 theorem frage_weiterleitung_usa :
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung false false) .nein false
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung .sonst) .nein false
       = some .ohneGrundlage ∧
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung false false) .nein true
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung .sonst) .nein true
       = some .zulaessig := by
   decide
 

@@ -61,6 +61,34 @@
       "dateien": [
         "AustrianLawLean/StKJHG/JungeErwachsene.lean"
       ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40014790",
+      "hash": "sha256:6ed38705a5ec7416a71139cc2fccc8bdc0ded86864175504b123c7546d291470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40022780",
+      "hash": "sha256:f60e320825f3be6e81c694eb65357bfe3119126673efcb1c3dd90a436e522a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
     }
   ],
   "judikatur": [

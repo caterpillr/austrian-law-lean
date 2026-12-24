@@ -47,6 +47,20 @@
         "AustrianLawLean/TKJHG/JungeErwachsene.lean"
       ],
       "notiz": "Fassung ab 1. 1. 2026; frühere Fassungen nicht modelliert"
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40055373",
+      "hash": "sha256:5d033fbb98c1472e2d1a93c5276c40224848ff2ae965f8cdc6d7924d4a709fcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/TKJHG/JungeErwachsene.lean"
+      ]
     }
   ]
 }

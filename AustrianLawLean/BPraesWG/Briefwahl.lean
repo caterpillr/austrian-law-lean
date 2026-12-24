@@ -74,7 +74,12 @@ geltenden Fassung fand die Abfrage keinen Rechtssatz.
 * § 10 Abs 3 Satz 6 sagt „außerhalb des Europäischen Wirtschaftsraums oder außerhalb der Schweiz“. Wörtlich
   liegt jeder Ort außerhalb des einen oder des anderen, sofern er nicht in beiden zugleich liegt
   (`woertlich_immer_ausserhalb`); die Neun-Tage-Regel gälte dann auch in Deutschland. Das Modell liest
-  ‚außerhalb beider‘ (Lesart).
+  ‚außerhalb beider‘ (Lesart). Dafür sprechen die Materialien zur gleich lautenden Änderung des § 60 Abs 2 NRWO
+  im selben Gesetz (Wahlrechtsänderungsgesetz 2011; Ausschussbericht 1257 BlgNR XXIV. GP, zu Z 12 des
+  Abänderungsantrags, gelesen am 24. Dezember 2026): Unterschieden werde, ‚ob eine Vertretungsbehörde einerseits
+  innerhalb des Europäischen Wirtschaftsraumes (EWR) oder der Schweiz oder andererseits außerhalb dieses Bereichs
+  liegt‘, mit dem 6. Tag innerhalb und dem 9. Tag außerhalb. Die Übertragung auf das BPräsWG ist eine
+  **Analogie**.
 * § 5a Abs 16 Satz 2 erlaubt die sofortige Stimmabgabe im zweiten Wahlgang „erst ab dem der Kundmachung […]
   folgenden Tag“; § 10 Abs 4 und Abs 5 Z 6 nennen den neunten Tag nach dem ersten Wahlgang. Das Modell liest
   beide als notwendige Bedingungen nebeneinander (bei rechtzeitiger Anordnung liegt jeder Tag ab dem neunten
@@ -86,7 +91,9 @@ geltenden Fassung fand die Abfrage keinen Rechtssatz.
 
 * § 10 Abs 5 Z 1 bis 4 und 7 bis 12 (Erklärung, Verschluss, Beschädigung, Daten, Wahlkuverts): Das Ergebnis
   `.nein` heißt nur, dass Z 5 und Z 6 nicht erfüllt sind, nicht dass die Stimme gültig ist.
-* Die Öffnungszeiten der Wahllokale (§ 10 Abs 3 Satz 4; Z 5 nennt nur 17.00 Uhr).
+* Die Öffnungszeiten der Wahllokale selbst: Ob das Wahllokal offen war, ist eine Eingabe (`Eingang.wahllokal`).
+  Ob eine außerhalb der Öffnungszeiten bis 17.00 Uhr angenommene Karte nach Z 5 nichtig ist, bleibt offen.
+* Die Abgabe durch einen Überbringer (§ 10 Abs 3 Satz 5): Sie ist zulässig und ändert am Ergebnis nichts.
 * Eine nach der Feststellung des § 5a Abs 17 bei der Gemeinde hinterlegte Karte: `.offen`, wenn bis zum
   Wahltag 17.00 Uhr hinterlegt (ihr weiterer Weg ist nicht geregelt).
 * Die Zustellvereinbarung mit dem Universaldienstbetreiber (Abs 6), die Behandlung bei den Wahlbehörden
@@ -115,8 +122,10 @@ inductive Eingang where
   /-- Bei der Bezirkswahlbehörde eingelangt oder dort abgegeben; auch wenn sie die Karte danach an die
       Gemeindewahlbehörde übermittelt (§ 10 Abs 6, § 60 Abs 4 NRWO): Der Tag des Einlangens bleibt maßgeblich. -/
   | bezirk (tag minute : Nat)
-  /-- Am Wahltag in einem Wahllokal abgegeben. -/
-  | wahllokal (minute : Nat)
+  /-- Am Wahltag um `minute` in einem Wahllokal abgegeben. `geoeffnet`: ob das Wahllokal zu diesem Zeitpunkt
+      offen war (§ 10 Abs 3 Satz 4 „während der Öffnungszeiten“); die Öffnungszeiten setzt das Gesetz nicht
+      selbst fest, deshalb eine Eingabe. -/
+  | wahllokal (minute : Nat) (geoeffnet : Wertung)
   /-- Bei der Gemeinde nach Stimmabgabe hinterlegt (§ 5a Abs 16), ohne zuvor bei der Bezirkswahlbehörde
       eingelangt zu sein. -/
   | gemeinde (tag minute : Nat)
@@ -132,10 +141,15 @@ inductive Wahlgang where
 
 /-- § 10 Abs 5 Z 5: nicht spätestens am Wahltag um 17.00 Uhr eingelangt oder im Wahllokal abgegeben, außer im
     Fall des § 5a Abs 17. Die Ausnahme erfasst, was bis zur Feststellung am zweiten Tag vor dem Wahltag um
-    17.00 Uhr bei der Gemeinde ist (Lesart); eine spätere Hinterlegung bis zum Wahltag um 17.00 Uhr ist `.offen`. -/
+    17.00 Uhr bei der Gemeinde ist (Lesart); eine spätere Hinterlegung bis zum Wahltag um 17.00 Uhr ist `.offen`.
+    Im Wahllokal ist die Abgabe bis 17.00 Uhr nur dann sicher nicht nichtig, wenn das Wahllokal offen war; war es
+    geschlossen oder ist das offen, ist das Ergebnis `.offen` (Z 5 nennt nur 17.00 Uhr, Abs 3 Satz 4 die
+    Öffnungszeiten). Nach 17.00 Uhr ist sie nichtig. -/
 def z5 (wahltag : Nat) : Eingang → Wertung
   | .bezirk tag minute => ofBool (!bisSiebzehn wahltag tag minute)
-  | .wahllokal minute => ofBool (!decide (minute ≤ siebzehnUhr))
+  | .wahllokal minute geoeffnet =>
+      if minute ≤ siebzehnUhr then (if geoeffnet = .ja then .nein else .offen)
+      else .ja
   | .gemeinde tag minute =>
       if bisSiebzehn (wahltag - 2) tag minute then .nein
       else if bisSiebzehn wahltag tag minute then .offen
@@ -154,7 +168,7 @@ def z6 (gang : Wahlgang) (eingang : Eingang) (offenkundigVorher : Wertung) : Wer
         match eingang with
         | .bezirk tag _ => ofBool (decide (tag < erster + 9))
         | .gemeinde tag _ => if tag < erster + 9 then .offen else .nein
-        | .wahllokal _ => .nein
+        | .wahllokal _ _ => .nein
         | .nie => .nein
       eingelangtVorher.oder offenkundigVorher
 
@@ -192,10 +206,13 @@ example :
     zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.bezirk (AVG.Fristen.tagNr 2028 4 24) 480) .nein
       = some .ja := by decide
 
-/-- Wahllokal: bis 17.00 Uhr am Wahltag; danach nichtig. -/
+/-- Wahllokal: bis 17.00 Uhr am Wahltag und bei offenem Lokal nicht nichtig; bei geschlossenem oder ungeklärtem
+    Lokal offen; nach 17.00 Uhr nichtig. -/
 example :
-    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 1020) .nein = some .nein ∧
-    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 1021) .nein = some .ja := by decide
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 1020 .ja) .nein = some .nein ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 990 .nein) .nein = some .offen ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 990 .offen) .nein = some .offen ∧
+    zeitlichNichtig (AVG.Fristen.tagNr 2028 4 23) .erster (.wahllokal 1021 .ja) .nein = some .ja := by decide
 
 /-- § 5a Abs 17: Die bis zum zweiten Tag vor dem Wahltag um 17.00 Uhr bei der Gemeinde hinterlegte Karte muss
     nicht bei der Bezirkswahlbehörde einlangen; eine Minute später ist das Ergebnis offen, nach dem Wahltag um
@@ -275,34 +292,40 @@ example : zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.t
 
 /-! ## Weiterleitung aus dem Ausland (§ 10 Abs 3 Sätze 6 und 7) -/
 
+/-- Wo eine österreichische Vertretungsbehörde liegt. Die Schweiz gehört nicht zum Europäischen Wirtschaftsraum,
+    beides zugleich gibt es also nicht. -/
+inductive Ort where
+  | ewr
+  | schweiz
+  | sonst
+  deriving DecidableEq, Repr
+
 /-- Die Stelle im Ausland, bei der die Wahlkarte einlangt. -/
 inductive Auslandsstelle where
-  /-- Österreichische Vertretungsbehörde; ob sie im Europäischen Wirtschaftsraum oder in der Schweiz liegt
-      (beides zugleich gibt es nicht; die Schweiz gehört nicht zum EWR). -/
-  | vertretung (imEWR inDerSchweiz : Bool)
+  /-- Österreichische Vertretungsbehörde an diesem Ort. -/
+  | vertretung (ort : Ort)
   /-- Österreichische Einheit. -/
   | einheit
   deriving DecidableEq, Repr
 
 /-- „außerhalb des Europäischen Wirtschaftsraums oder außerhalb der Schweiz“, gelesen als außerhalb beider
     (Lesart). -/
-def ausserhalb (imEWR inDerSchweiz : Bool) : Bool := !imEWR && !inDerSchweiz
+def ausserhalb (ort : Ort) : Bool := ort == .sonst
 
 /-- Wörtlich gelesen: außerhalb des einen oder außerhalb des anderen. -/
-def ausserhalbWoertlich (imEWR inDerSchweiz : Bool) : Bool := !imEWR || !inDerSchweiz
+def ausserhalbWoertlich (ort : Ort) : Bool := ort != .ewr || ort != .schweiz
 
-/-- Wörtlich läge jeder Ort „außerhalb“, der nicht zugleich im EWR und in der Schweiz liegt. -/
-theorem woertlich_immer_ausserhalb (e s : Bool) (h : ¬ (e = true ∧ s = true)) :
-    ausserhalbWoertlich e s = true := by
-  revert h; cases e <;> cases s <;> decide
+/-- Wörtlich läge jeder Ort ‚außerhalb‘. -/
+theorem woertlich_immer_ausserhalb (ort : Ort) : ausserhalbWoertlich ort = true := by
+  cases ort <;> decide
 
 /-- Deutschland (im EWR, nicht in der Schweiz): wörtlich außerhalb, nach der Lesart nicht. -/
-example : ausserhalbWoertlich true false = true ∧ ausserhalb true false = false := by decide
+example : ausserhalbWoertlich .ewr = true ∧ ausserhalb .ewr = false := by decide
 
 /-- § 10 Abs 3 Satz 6: die Zahl der Tage vor dem Wahltag, bis zu denen die Karte weiterzuleiten ist. Die
     Neun-Tage-Regel nennt nur Vertretungsbehörden. -/
 def vorlauf : Auslandsstelle → Nat
-  | .vertretung e s => if ausserhalb e s then 9 else 6
+  | .vertretung o => if ausserhalb o then 9 else 6
   | .einheit => 6
 
 /-- Was die Stelle mit der Karte zu tun hat. `ohneGrundlage`: keine der beiden Bedingungen des Satzes 7 liegt
@@ -351,22 +374,24 @@ theorem in_kenntnis_genuegt (w tag : Nat) (s : Auslandsstelle) (g : Wertung) (hw
 /-- Wahl am 23. April 2028: In Berlin ist eine am 17. April (sechster Tag) eingelangte Karte weiterzuleiten, in
     Washington muss sie dafür bis 14. April (neunter Tag) einlangen. -/
 example :
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 17) (.vertretung true false) .nein false
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 17) (.vertretung .ewr) .nein false
       = some .pflicht ∧
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung true false) .nein false
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) (.vertretung .ewr) .nein false
       = some .ohneGrundlage ∧
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 14) (.vertretung false false) .nein false
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 14) (.vertretung .sonst) .nein false
       = some .pflicht ∧
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 15) (.vertretung false false) .offen false
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 15) (.vertretung .sonst) .offen false
       = some .offen ∧
-    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 15) (.vertretung false false) .ja false
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 15) (.vertretung .sonst) .ja false
       = some .zulaessig ∧
     weiterleitung (AVG.Fristen.tagNr 2023 12 31) (AVG.Fristen.tagNr 2023 12 1) .einheit .ja true = none ∧
     weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 17) .einheit .nein false
       = some .pflicht ∧
+    weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 18) .einheit .nein false
+      = some .ohneGrundlage ∧
     weiterleitung (AVG.Fristen.tagNr 2022 10 9) (AVG.Fristen.tagNr 2022 9 1) .einheit .ja true = none := by decide
 
-example : weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 20) (.vertretung false false)
+example : weiterleitung (AVG.Fristen.tagNr 2028 4 23) (AVG.Fristen.tagNr 2028 4 20) (.vertretung .sonst)
     .nein true = some .zulaessig :=
   in_kenntnis_genuegt _ _ _ _ (by decide) (by decide)
 

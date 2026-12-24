@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.TKJHG.JungeErwachsene
 
 /-!
@@ -8,7 +9,8 @@ import AustrianLawLean.TKJHG.JungeErwachsene
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026. Gesetzesnummer 20001012 (Kinder- und Jugendhilfegesetz, Steiermark).
-Dokumentnummern: § 3 `LST40014789`, § 31 `LST40014817`, § 42 `LST40031540`, § 44 `LST40014830`. Der RIS-Kopf nennt die Änderungen
+Dokumentnummern: § 3 `LST40014789`, § 31 `LST40014817`, § 42 `LST40031540`, § 44 `LST40014830`; zur Zuständigkeit § 4
+`LST40014790` und § 5 `LST40022780`. Kostenersatzverfahren: § 43 B-KJHG 2013 (`NOR40149678`, Gesetzesnummer 20008375). Der RIS-Kopf nennt die Änderungen
 LGBl. Nr. 12/2018, 63/2018, 88/2023, 110/2023, 68/2025, 19/2026 und 43/2026 (Stammfassung LGBl. Nr. 138/2013). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Modelliert ist die Fassung, wie das RIS sie am 24. 12. 2026 ausgibt; seit wann sie gilt, steht unter `## Geltungsbeginn`.
 
@@ -28,7 +30,8 @@ sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.�
 
 ## Rechtsprechung
 
-* VwGH Ra 2024/11/0149 (22. 10. 2025), ECLI:AT:VWGH:2025:RA2024110149.L00, Entscheidungstext Rz 24, zu § 31: »Voraussetzung dafür ist, dass zum Zeitpunkt der Vollendung des 18. Lebensjahres bereits Erziehungshilfen gewährt wurden und solche Hilfen zur Erreichung der im Hilfeplan«. Der Satz setzt fort: die definierten Ziele müssen die Hilfen dringend notwendig machen. Rz 30: die Gewährung ist eine Ermessensentscheidung. Die Entscheidung erging zu einem Antrag nach § 34; die Aussage zu § 31 steht in ihrer Begründung.
+* VwGH Ra 2024/11/0149 (22. 10. 2025), ECLI:AT:VWGH:2025:RA2024110149.L00, Entscheidungstext Rz 24, zu § 31: »Voraussetzung dafür ist, dass zum Zeitpunkt der Vollendung des 18. Lebensjahres bereits Erziehungshilfen gewährt wurden und solche Hilfen zur Erreichung der im Hilfeplan (vgl. § 26 StKJHG) definierten Ziele dringend notwendig sind.« Rz 24 gibt das Gesetz wieder und entscheidet nicht tragend: Gegenstand war ein Sonderbedarf nach § 34. Rz 30: die Gewährung ist eine Ermessensentscheidung.
+* Die Erläuterungen zur Stammfassung (XVI. GPStLT RV EZ 2050/1), wiedergegeben in VwGH Ra 2024/11/0149 Rz 17 und Rz 30, nennen als Voraussetzung ‚die Gewährung von Erziehungshilfen zum Zeitpunkt der Vollendung des 18. Lebensjahres und die dringende Notwendigkeit zur Erreichung der im Hilfeplan definierten Ziele‘ und verneinen einen Rechtsanspruch auf die Hilfen.
 * RS0135490, OGH 8 Ob 147/24m (12. 8. 2025), ECLI:AT:OGH0002:2025:RS0135490, nennt StKJHG § 44: »Leistungen, die für erbrachte Arbeitstätigkeiten im Rahmen einer Tageswerkstätte erbracht werden, sind selbst dann in die Unterhaltsbemessungsgrundlage einzubeziehen, wenn auf diese Leistungen kein Rechtsanspruch des Unterhaltspflichtigen besteht.« Der Satz betrifft die Unterhaltsbemessung und nicht die Leistungsfähigkeit nach § 44 selbst; er ist deshalb hier nicht modelliert.
 * RS0134319, OGH 1 Ob 263/22s (28. 2. 2023), ECLI:AT:OGH0002:2023:RS0134319, nennt StKJHG § 44 neben § 43 B-KJHG: »Das Verfahren über den Ersatz von Kosten der vollen Erziehung und der Betreuung von jungen Erwachsenen nach § 43 B-KJHG fällt als Unterhaltsverfahren in die Zuständigkeit der Rechtspfleger.« Der Satz betrifft das Verfahren (Zuständigkeit) und nicht den Inhalt von § 44; nicht modelliert.
 * OGH 5 Ob 187/23w (27. 6. 2024), ECLI:AT:OGH0002:2024:0050OB00187.23W.0627.000 (Entscheidungstext, Rz 15), gibt § 44 Abs 1 so
@@ -38,6 +41,11 @@ sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.�
   Entscheidung des VwGH.
 
 ## Lesarten
+
+* **Rückwirkung des Kostenersatzes (§ 44 Abs 2).** „Die Geltendmachung von Kostenersatz kann für drei Jahre rückwirkend
+  erfolgen.“ `kostenersatzStmkRueckwirkend` verbindet die Ersatzpflicht für die Kosten eines Leistungstages mit dem
+  Zeitfenster `WKJHG.rueckwirkendMoeglich` (dort die drei Lesarten der Zählung; dass höchstens drei Jahre gemeint sind, ist
+  eine **Lesart**). Die Fassung wird nach dem Leistungstag gewählt (**Lesart**).
 
 * **Voraussetzungen des § 31 Abs 1.** Beide Bedingungen sind notwendig; fehlt eine, ist die Antwort ‚nein‘. So liest es der
   VwGH (siehe Rechtsprechung). ‚ja‘ heißt nur, dass die Hilfe gewährt werden kann: Die Gewährung ist Ermessen.
@@ -59,8 +67,11 @@ Erziehungshilfen weiterzuführen; sie zählen daher zu `erziehungshilfeBei18`. �
 
 * § 3 Z 1, 3 bis 7 (Begriffe „Kinder und Jugendliche“, „Eltern“ usw.): nur Z 2 als Altersspanne.
 * § 31: die Art der Hilfe (mobil, ambulant, Betreuung) und die Hilfeplanung: nicht modelliert.
-* § 44 Abs 2 (drei Jahre rückwirkend) und Abs 3 (Forderungsübergang): nicht modelliert; die Dreijahresfrist ist kein Fristende
-  (`Grundlagen.Fristende` wird hier nicht angewandt).
+* § 44 Abs 3 (Forderungsübergang): nicht modelliert.
+* Zuständigkeit (§ 5 Abs 5: die Bezirksverwaltungsbehörden für alle übrigen Aufgaben): nicht modelliert.
+* Verfahren über den Kostenersatz: Kommt keine Vereinbarung zustande, entscheidet auf Antrag des Kinder- und
+  Jugendhilfeträgers das Pflegschaftsgericht (§ 43 B-KJHG 2013; OGH 1 Ob 263/22s, 28. 2. 2023, Rz 13): nicht modelliert.
+* Die Vereinbarung von Bund und Ländern nach Art 15a B-VG zur Kinder- und Jugendhilfe: nicht gelesen und nicht modelliert.
 * § 42 Abs 2: § 44 Abs 1 spricht von „vorläufig gemäß § 42 Abs. 2 übernommenen Kosten“. § 42 Abs 2 in der heutigen Fassung
   nennt keine vorläufige Übernahme, sondern ordnet an, dass „zu den Kosten der vollen Erziehung (§ 28) und der Betreuung von
   jungen Erwachsenen (§ 31)“ die Unterhaltspflichtigen „einen Kostenrückersatz nach den Bestimmungen des § 44 zu leisten“ haben.
@@ -125,6 +136,20 @@ def kostenersatzStmk (k : KostenLage) : Wertung.Wertung :=
   if !k.unterhaltspflichtig || !k.vorlaeufigUebernommen || !k.volleErziehungOderBetreuung || !k.unterhaltGeleistet then .nein
   else Wertung.Wertung.oder k.jetztImstande k.damalsImstande
 
+/-- Stichtag-Fassung: vor dem 1. Jänner 2024 `offen` (§ 42 Abs 2 in der heutigen Fassung, § 51a Abs 5). -/
+def kostenersatzStmkAm (stichtag : Datum) (k : KostenLage) : Wertung.Wertung :=
+  if Datum.lt stichtag { jahr := 2024, monat := 1, tag := 1 } then .offen else kostenersatzStmk k
+
+/-- § 44 Abs 1 und 2 StKJHG: Darf der Ersatz der Kosten eines Leistungstages `leistung` am Tag `geltendmachung` noch geltend
+gemacht werden? Ersatzpflicht dem Grunde nach (`kostenersatzStmkAm` zum Leistungstag) und Zeitfenster von drei Jahren
+(`WKJHG.rueckwirkendMoeglich` mit Kalender `kal` und Verschiebungsregel `r`), nach Kleene. Vor dem 31. 12. 2013 geltend
+gemacht: `offen`. -/
+def kostenersatzStmkRueckwirkend (kal : Fristende.Fristkalender) (r : Fristende.Regel) (leistung geltendmachung : Datum)
+    (k : KostenLage) : Wertung.Wertung :=
+  if Datum.lt geltendmachung { jahr := 2013, monat := 12, tag := 31 } then .offen
+  else Wertung.Wertung.und (kostenersatzStmkAm leistung k)
+    (AustrianLawLean.WKJHG.JungeErwachsene.rueckwirkendMoeglich kal r leistung geltendmachung)
+
 /-! ## Beispiele und Sätze -/
 
 /-- Beispiel: eine 19-Jährige mit Zustimmung, vorheriger Erziehungshilfe und notwendigen Hilfen: ‚ja‘. -/
@@ -183,10 +208,6 @@ theorem stmk_tirol_grosseltern_unterschied :
 def hilfeMoeglichAm (stichtag : Datum) (l : HilfeLage) : Option Wertung.Wertung :=
   if Datum.lt stichtag { jahr := 2013, monat := 12, tag := 31 } then some .offen else hilfeMoeglich l
 
-/-- Stichtag-Fassung: vor dem 1. Jänner 2024 `offen` (§ 42 Abs 2 in der heutigen Fassung, § 51a Abs 5). -/
-def kostenersatzStmkAm (stichtag : Datum) (k : KostenLage) : Wertung.Wertung :=
-  if Datum.lt stichtag { jahr := 2024, monat := 1, tag := 1 } then .offen else kostenersatzStmk k
-
 /-- Grenztage: am 30. 12. 2013 keine Aussage zu § 31, am 31. 12. 2013 die Regel. -/
 example :
     hilfeMoeglichAm { jahr := 2013, monat := 12, tag := 30 }
@@ -202,5 +223,18 @@ example :
     kostenersatzStmk { unterhaltspflichtig := true, vorlaeufigUebernommen := false, volleErziehungOderBetreuung := true, unterhaltGeleistet := true, jetztImstande := .ja, damalsImstande := .ja } = .nein ∧
     kostenersatzStmk { unterhaltspflichtig := true, vorlaeufigUebernommen := true, volleErziehungOderBetreuung := false, unterhaltGeleistet := true, jetztImstande := .ja, damalsImstande := .ja } = .nein ∧
     kostenersatzStmk { unterhaltspflichtig := true, vorlaeufigUebernommen := true, volleErziehungOderBetreuung := true, unterhaltGeleistet := false, jetztImstande := .ja, damalsImstande := .ja } = .nein := by decide
+
+/-- **Ausgewiesen (Rückwirkung, § 44 Abs 2):** Kosten vom 3. März 2024 sind am 3. März 2027 noch geltend zu machen, einen Tag
+später nicht mehr; Leistungen vor 2024 sind innerhalb der drei Jahre offen, danach ‚nein‘. -/
+theorem stmk_rueckwirkung_drei_jahre :
+    let k : KostenLage := { unterhaltspflichtig := true, vorlaeufigUebernommen := true, volleErziehungOderBetreuung := true, unterhaltGeleistet := true, jetztImstande := .ja, damalsImstande := .nein }
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2024, 3, 3⟩ ⟨2027, 3, 3⟩ k = .ja ∧
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2024, 3, 3⟩ ⟨2027, 3, 4⟩ k = .nein ∧
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2023, 3, 3⟩ ⟨2026, 3, 3⟩ k = .offen ∧
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2012, 3, 3⟩ ⟨2013, 12, 30⟩ k = .offen ∧
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2020, 3, 3⟩ ⟨2026, 3, 3⟩ k = .nein ∧
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2010, 3, 3⟩ ⟨2013, 12, 30⟩ k = .offen ∧
+    kostenersatzStmkRueckwirkend Fristende.argKalender .keine ⟨2010, 3, 3⟩ ⟨2013, 12, 31⟩ k = .nein := by
+  decide +kernel
 
 end AustrianLawLean.StKJHG.JungeErwachsene
