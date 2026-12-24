@@ -43,8 +43,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). §§ 19 und 22 bis 24 haben nur
-die ursprüngliche Fassung (seit 1. 7. 1970). Die Fristen rechnen mit dem Kalender `Grundlagen.Fristende.argKalender`; die
-Fristfunktionen geben für Zustellungen oder Todestage vor dem 1. Juli 1970 `none`.
+die ursprüngliche Fassung (seit 1. 7. 1970). Die Fristen rechnen mit dem Kalender `Grundlagen.Fristende.argKalender`;
+`einwendungsfrist` und `raeumungsfristNachTod` geben für Zustellungen bzw. Todestage vor dem 1. Juli 1970 `none`, die übrigen
+Fristfunktionen prüfen den Tag nicht.
 
 ## Befunde
 
@@ -54,7 +55,8 @@ Fristfunktionen geben für Zustellungen oder Todestage vor dem 1. Juli 1970 `non
   der Hauseigentümer die Dienste weiter verlangt (Kündigung) oder die Hinterbliebenen sie verrichten (Tod), kann er nicht auf einen
   Teil der Wohnung beschränken.
 * **Widerruf** (`widerruf_beispiele`): Er braucht den Antrag des Hauseigentümers und die laufende Verlängerung; die
-  Dienstverweigerung zählt, wenn die Dienste verlangt waren (**Lesart**), ein Entlassungsgrund nach § 20 in jedem Fall.
+  Dienstverweigerung zählt, wenn die Dienste verlangt waren (**Lesart**), ein während der Verlängerung eingetretener
+  Entlassungsgrund nach § 20 auch ohne dieses Verlangen.
 
 ## Nicht modelliert
 
@@ -178,11 +180,12 @@ theorem teilraeumung_nie_bei_weiterdienst (a : Bool) (n : Wertung) : teilbeschra
   cases a <;> cases n <;> rfl
 
 /-- § 23 Abs 5 Satz 3: Ist die Verlängerung zu widerrufen? Antrag des Hauseigentümers während laufender Verlängerung, und
-    Dienstverweigerung nach verlangter Weiterleistung oder ein Entlassungsgrund nach § 20 (`entlassungsgrund`, etwa aus
-    `HbG.Entlassung.entlassungsgrund`). -/
-def widerruf (antragEigentuemer laeuft weiterleistungVerlangt dienstVerweigert : Bool) (entlassungsgrund : Wertung) : Wertung :=
+    Dienstverweigerung nach verlangter Weiterleistung, oder es tritt während der Verlängerung ein Grund ein, der nach § 20 zur
+    Entlassung berechtigt (`neuerEntlassungsgrund`; der Grund, aus dem schon entlassen wurde, zählt nicht). -/
+def widerruf (antragEigentuemer laeuft weiterleistungVerlangt dienstVerweigert : Bool) (neuerEntlassungsgrund : Wertung) :
+    Wertung :=
   Wertung.und (Wertung.ofBool (antragEigentuemer && laeuft))
-    (Wertung.oder (Wertung.ofBool (weiterleistungVerlangt && dienstVerweigert)) entlassungsgrund)
+    (Wertung.oder (Wertung.ofBool (weiterleistungVerlangt && dienstVerweigert)) neuerEntlassungsgrund)
 
 /-- § 23 Abs 5 Satz 3 letzter Halbsatz: Ist eine neue (auf das Unerlässliche beschränkte) Räumungsfrist zu bestimmen? Nur beim
     Widerruf, wenn die ursprüngliche Frist schon abgelaufen ist. -/

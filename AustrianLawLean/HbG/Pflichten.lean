@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Hausbesorgergesetz: Pflichten, Dienstwohnung, Verbote und Übergang (§§ 4, 6, 13, 16, 26 bis 28, 30 HbG)
+# Hausbesorgergesetz: Pflichten, Dienstwohnung, Verbote und Übergang (§§ 4, 6, 13, 16, 25 bis 28, 30 HbG)
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970 (Gesetzesnummer
 `10008251`), zitiert nach der Gesamtfassung des RIS.
@@ -42,6 +42,8 @@ Zitate:
   Einverständnis über die Belassung erzielt wird.“
 * **§ 16 HbG:** „Dem Hausbesorger ist es gestattet, wenn nichts anderes schriftlich vereinbart worden ist, einen anderen Beruf
   auszuüben.“
+* **§ 25 HbG:** „Der Hauseigentümer ist verpflichtet, dem Hausbesorger bei Beendigung des Dienstverhältnisses ein schriftliches
+  Zeugnis über die Dauer und Art der Dienstleistung auszustellen. Andere Angaben darf das Zeugnis nicht enthalten.“
 * **§ 26 HbG:** „(1) Dem Hauseigentümer ist es verboten, Sicherstellungen vom Hausbesorger zu verlangen oder entgegenzunehmen, es
   sei denn, daß der Hausbesorger vom Hauseigentümer auf Grund einer Vereinbarung mit der Einhebung des Mietzinses betraut ist. In
   diesem Falle kann der Hauseigentümer zur Sicherstellung des Mietzinses eine dem anvertrauten Betrage entsprechende
@@ -101,7 +103,7 @@ in Kraft (§ 31 Abs 1). Die Mindestausstattung der Dienstwohnung hängt nach § 
   (Entlassungsgründe), § 16, § 22 oder § 6. Ob eine Vereinbarung über diese Bestimmungen wirksam ist, sagt § 28 nicht.
 * **Stiegen und Höfe nur, wenn allen zugänglich** (`reinigung_lit_a_alle`): Der Einleitungssatz der Z 1 nennt Räume, die ‚alle
   oder wenigstens mehrere‘ Hausbewohner nutzen, lit a verlangt ‚allen‘ (Wortlaut; ein nur von mehreren genutzter Hof fällt nach
-  lit a nicht darunter).
+  lit a nicht darunter; die Gegenlesart aus dem Einleitungssatz zeigt `reinigung_lesarten`).
 * **Fensterputzen nur bei allen Sicherungen** (`fenster_nur_bei_allen_sicherungen`): Fehlt eine der sechs Voraussetzungen, besteht
   keine Pflicht.
 * **Am Stichtag selbst offen** (`ausstattung_grenzen`): § 30 sagt „nach“ dem 1. April 1957 und „nach Inkrafttreten“; am
@@ -109,16 +111,21 @@ in Kraft (§ 31 Abs 1). Die Mindestausstattung der Dienstwohnung hängt nach § 
 
 ## Nicht modelliert
 
+* § 3 (Anzeige von Gebrechen, Hausordnung: Pflichten; Folgen allenfalls nach § 20 Z 4).
+* § 4 Abs 1 Z 1 lit e (Gehsteige), Abs 1 Z 2 (Beleuchtung, Wasserleitung, Haustor, Dienstgänge), Abs 4 (Anwesenheit) und
+  Abs 5 (Arbeitsausmaß).
+* § 13 Abs 2 (Instandhaltung), Abs 5 (Verzicht, nur als Eingabe) und Abs 6 (Entgelt statt Dienstwohnung).
+
 * Welche Räume „zugänglich“ sind, ob eine Verschmutzung aus der regelmäßigen und üblichen Benützung stammt und was die Pflichten
   des Hauseigentümers zur Gehsteigreinigung verlangen: Eingaben.
-* § 5 (Schlüssel), § 10 (Sperrgeld), § 25 (Zeugnis), § 7 Abs 3 bis 7, §§ 8, 9, 11, 12 (Entgelt),
+* § 5 (Schlüssel), § 10 (Sperrgeld), § 7 Abs 3 bis 7, §§ 8, 9, 11, 12 (Entgelt),
   § 29 (günstigere Ansprüche).
 * Die Verweisung von § 14a auf das EFZG; das Verhältnis zu anderen Gesetzen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 6, 13, 16, 26 bis 28, 30 HbG | `zwingend_grenzen`, `zusatzdienst_schluessig`, `reinigung_lit_a_alle`, `fenster_nur_bei_allen_sicherungen`, `ausstattung_grenzen`
+-- Modultabelle: §§ 4, 6, 13, 16, 25 bis 28, 30 HbG | `zwingend_grenzen`, `zusatzdienst_schluessig`, `reinigung_lit_a_alle`, `fenster_nur_bei_allen_sicherungen`, `ausstattung_grenzen`
 
 namespace AustrianLawLean.HbG.Pflichten
 
@@ -155,12 +162,26 @@ inductive Zugang where
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1 Z 1 lit a bis c: Wie oft ist die Fläche zu kehren, zu reinigen (lit a und b) bzw. zu kehren (lit c)? `none`: keine
-    Pflicht nach § 4 Abs 1 Z 1. lit a verlangt Zugänglichkeit für **alle**, lit b und c mindestens mehrere Bewohner. -/
+    Pflicht nach § 4 Abs 1 Z 1. lit a verlangt Zugänglichkeit für **alle**, lit b und c mindestens mehrere Bewohner (**Lesart**
+    nach dem Wortlaut der lit a; Gegenlesart `reinigungstaktGegenlesart`, Unterschied `reinigung_lesarten`). -/
 def reinigungstakt : Flaeche → Zugang → Option Takt
   | .stiege, .alle | .gang, .alle | .hof, .alle | .wasserleitungsmuschel, .alle => some .woechentlich
   | .waschkueche, .alle | .waschkueche, .mehrere | .trockenraum, .alle | .trockenraum, .mehrere | .keller, .alle
   | .keller, .mehrere => some .monatlich
   | _, _ => none
+
+/-- Gegenlesart zu lit a: Nach dem Einleitungssatz der Z 1 genügt Zugänglichkeit für mehrere Bewohner; ‚allen‘ in lit a meint
+    dann alle, die auf die Fläche angewiesen sind (etwa bei zwei getrennten Stiegen). -/
+def reinigungstaktGegenlesart (f : Flaeche) (z : Zugang) : Option Takt :=
+  match f, z with
+  | .stiege, .mehrere | .gang, .mehrere | .hof, .mehrere | .wasserleitungsmuschel, .mehrere => some .woechentlich
+  | _, _ => reinigungstakt f z
+
+/-- **Satz (die Lesarten trennen sich):** bei einer nur mehreren Bewohnern zugänglichen Stiege. -/
+theorem reinigung_lesarten :
+    reinigungstakt .stiege .mehrere = none ∧ reinigungstaktGegenlesart .stiege .mehrere = some .woechentlich ∧
+    reinigungstaktGegenlesart .stiege .alle = reinigungstakt .stiege .alle ∧
+    reinigungstaktGegenlesart .keller .mehrere = reinigungstakt .keller .mehrere := by decide
 
 /-- § 4 Abs 1 Z 1 lit a: Stiegen und Gänge sind wöchentlich auch zu waschen (nach dem Kehren). -/
 def auchZuWaschen (f : Flaeche) : Bool := f == .stiege || f == .gang
@@ -305,6 +326,26 @@ def abloeseWirksam (leistungFuerUeberlassung : Bool) : Option Bool :=
 /-- **Beispiel:** Die Ablöse ist unwirksam; andere Vereinbarungen regelt § 27 nicht. -/
 theorem abloese_beispiele : abloeseWirksam true = some false ∧ abloeseWirksam false = none := by decide
 
+/-! ## Zeugnis (§ 25) -/
+
+/-- Angaben, die in ein Zeugnis aufgenommen werden könnten. -/
+inductive Zeugnisangabe where
+  | dauerDerDienstleistung
+  | artDerDienstleistung
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 25: Darf das Zeugnis die Angabe enthalten? Nur Dauer und Art der Dienstleistung („Andere Angaben darf das Zeugnis nicht
+    enthalten.“). -/
+def zeugnisAngabeErlaubt : Zeugnisangabe → Bool
+  | .dauerDerDienstleistung | .artDerDienstleistung => true
+  | .sonstige => false
+
+/-- **Beispiele (§ 25):** Dauer und Art ja, anderes nicht. -/
+theorem zeugnis_beispiele :
+    zeugnisAngabeErlaubt .dauerDerDienstleistung = true ∧ zeugnisAngabeErlaubt .artDerDienstleistung = true ∧
+    zeugnisAngabeErlaubt .sonstige = false := by decide
+
 /-! ## Zwingende Vorschriften (§ 28) -/
 
 /-- Die Bestimmungen, nach denen § 28 gefragt werden kann. -/
@@ -336,7 +377,8 @@ inductive Ausstattung where
   | nachParagraph13
   /-- § 30 Abs 3: mindestens ein Wohn- und ein Kochraum. -/
   | wohnUndKochraum
-  /-- Am Stichtag selbst: der Text sagt „nach“. -/
+  /-- Am Stichtag selbst: der Text sagt „nach“. Am 1. Juli 1970 ist offen, ob über Wohn- und Kochraum hinaus § 13 Abs 1 gilt
+      (§ 30 Abs 3 greift jedenfalls); am 1. April 1957, ob § 30 Abs 3 greift. -/
   | offen
   /-- § 30 Abs 2 und 3 greifen nicht. -/
   | nichtGeregelt

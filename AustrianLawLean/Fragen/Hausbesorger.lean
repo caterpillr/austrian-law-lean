@@ -82,7 +82,8 @@ theorem frage_tod :
 
 open HbG.Dienstverhinderung in
 /-- **Frage:** Ich bin als Hausbesorger seit mehr als 25 Jahren im Dienst und seit fünf Wochen krank (Vertrag vor dem
-    1. Juli 2000, Arbeitsjahr ab 2026); die Verletzung habe ich mir selbst grob fahrlässig zugezogen. Bekomme ich trotzdem das
+    1. Juli 2000, Arbeitsjahr ab 2026); die Verletzung habe ich mir in der Freizeit (kein
+    Arbeitsunfall) selbst grob fahrlässig zugezogen. Bekomme ich trotzdem das
     volle Entgelt? **Antwort:** Nein: Bei vorsätzlich oder grob fahrlässig herbeigeführter Krankheit behält der
     Hausbesorger nach § 14 Abs 1 HbG den Anspruch nicht. Ohne grobe Fahrlässigkeit wären es in der fünften Woche 100 %. -/
 theorem frage_grobe_fahrlaessigkeit :
@@ -104,14 +105,14 @@ theorem frage_karenz :
     entfaellt14b ⟨2026, 3, 1⟩ .karenz .entgelt = some .entfaellt := by decide
 
 open HbG.Entlassung in
-/-- **Frage:** Der Sohn, der in meiner Dienstwohnung wohnt, hat im Stiegenhaus Sachen eines Mieters beschädigt. Ist das ohne
+/-- **Frage:** Der Sohn, der in meiner Dienstwohnung wohnt, hat im Stiegenhaus Sachen eines Mieters mutwillig beschädigt (strafbar, nicht geringfügig). Ist das ohne
     Weiteres mein Entlassungsgrund? **Antwort:** Nein: Das Verhalten von Personen in der Wohnung steht meinem nur gleich, soweit ich
     nach Aufforderung des Hauseigentümers die mir mögliche Abhilfe unterließ (§ 20 Z 2 HbG). Ein anderer wichtiger Grund bleibt
     möglich; die Entlassung ist also nicht ausgeschlossen. -/
 theorem frage_mitbewohner :
-    z2 (.mitbewohner false false) .eigentum .hausbewohner .nein = .nein ∧
-    z2 (.mitbewohner true true) .eigentum .hausbewohner .nein = .ja ∧
-    entlassungsgrund [.angriff (.mitbewohner false false) .eigentum .hausbewohner .nein] = .offen := by decide
+    z2 (.mitbewohner false false) .eigentum .hausbewohner .ja .nein = .nein ∧
+    z2 (.mitbewohner true true) .eigentum .hausbewohner .ja .nein = .ja ∧
+    entlassungsgrund [.angriff (.mitbewohner false false) .eigentum .hausbewohner .ja .nein] = .offen := by decide
 
 open HbG.Entlassung in
 /-- **Frage:** Ich habe den Hauseigentümer am 2. März 2026 zur Zahlung eines fälligen Entgelts aufgefordert; er zahlt erst am
