@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
 /-!
 # Wiener Garagengesetz 2008: Umfang der Stellplatzverpflichtung (§§ 50, 50a, 50b Wiener Garagengesetz 2008)
@@ -18,7 +19,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Modelliert wird der Regelfall eines Wohngebäudes (§ 50 Abs 1 Z 1) und die Umrechnung nach der Zone
 (§ 50a) und der Kompensation (§ 50b) für eine Anlage mit ganzen Quadratmetern. Die Gebäudearten der
-Z 2 bis 4, 6 und 7 sowie der Zu- und Umbau nach § 50 Abs 1 Z 1 und Abs 5 sind nicht modelliert (siehe unten).
+Z 2 bis 7 stehen in `WrGarG.Gebaeudearten`, der Zu- und Umbau nach § 50 Abs 1 Z 1 und Abs 5 in `WrGarG.Aenderung`.
 Der Umfang je Zone ist eine **Spanne** (`Spanne`): Der Text sagt nicht, wie ein Bruchteil eines
 Stellplatzes nach dem Prozentsatz des § 50a Abs 2 zu runden ist. Das Modell führt beide Enden
 (abgerundet und aufgerundet) und entscheidet nicht zwischen ihnen. Der Deckel des § 50b ist dagegen
@@ -27,7 +28,9 @@ ganzzahlig exakt (siehe `kompensationsDeckel`).
 `GemeindeAbg.Ausgleichsabgaben.wienStellplaetze` rechnet für die Ausgleichsabgabe dieselbe Zahl und gibt bei einem Bruchteil
 keine Antwort (`wienStellplaetze_gdw_exakt`).
 
-**Geltungsbeginn:** §§ 50, 50a und 50b in der Fassung LGBl. Nr. 37/2023 gelten seit 14. Dezember 2023; für Verfahren davor ist
+## Geltungsbeginn
+
+§§ 50, 50a und 50b in der Fassung LGBl. Nr. 37/2023 gelten seit 14. Dezember 2023; für Verfahren davor ist
 nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
@@ -64,25 +67,18 @@ nicht angewandt.
 
 ## Nicht modelliert
 
-* **§ 50 Abs 1 Z 2 bis 4 und Z 6, 7** (Beherbergung, Heime, Veranstaltungen, Bäder) sowie **Z 5** nur als
-  Aufenthaltsraum: die Aufenthaltsfläche und die Ausnahme für Unterrichts- und Betreuungsräume sind Eingaben, im Modell
-  nicht ausgerechnet.
-* **§ 50 Abs 1 Z 1 Satz 2 und Abs 5** (Zu- und Umbau, Änderung der Raumwidmung: Gegenüberstellung mit den bestehenden
-  Wohnungen zu je 100 m²) und **§ 50 Abs 6** (Aufrechnung von Guthaben): nicht modelliert, siehe Rechtsprechung.
-* **§ 50 Abs 2** (Kleingärten, Trennstücke, Stundung).
-* **§ 50 Abs 4 Z 2** (unmittelbar kultische oder der Bestattung dienende Anlagen).
+* Die übrigen Gebäudearten (§ 50 Abs 1 Z 2 bis 7), die Kleingärten (Abs 2) und die Befreiung nach Abs 4 Z 2 stehen in
+  `WrGarG.Gebaeudearten`; Zu- und Umbau, Raumwidmung und Aufrechnung (Abs 1 Z 1 Satz 2, Abs 5 und 6) in `WrGarG.Aenderung`.
 * **§ 50a Abs 1 und Anlage 1** (Zuordnung der Liegenschaften zu den Zonen): die Zone ist eine Eingabe, die Liste der
-  Liegenschaften mit Rechtsfolge ist nicht formalisiert. **§ 50a Abs 3** (Stellplatzregulativ im Bebauungsplan geht
-  den Prozentsätzen vor, § 48 Abs 2) und **§ 50a Abs 4** (Liegenschaft in mehreren Zonen: Mittelwert): nicht modelliert.
+  Liegenschaften mit Rechtsfolge ist nicht formalisiert. **§ 50a Abs 3 und 4** (Regulativ, mehrere Zonen) und § 48 stehen in
+  `WrGarG.Aenderung`, **§§ 49, 51 bis 54** in `WrGarG.Erfuellung`.
 * **§ 50b Abs 2** (Nachweis des Car-Sharing-Stellplatzes durch Vereinbarung und Grundbuch): Eingabe, nicht geprüft.
-* **§ 48** (Stellplatzregulativ, Reduktion auf unter 50 vH, Ausgleichsabgabe) und **§ 51** (Stellplätze außerhalb des
-  Bauplatzes, Umkreis zirka 500 m) sowie **§ 52** (Nichterfüllung, Ausgleichsabgabe): nicht modelliert.
 * **Fassung und Übergang:** Gerechnet wird nur das geltende Recht. Art. V Abs 1 der Bauordnungsnovelle 2023 (LGBl. Nr.
   37/2023): ‚Für alle zur Zeit des Inkrafttretens dieses Gesetzes anhängigen Verfahren gelten die bisherigen Bestimmungen.‘
   (nicht in der konsolidierten Fassung im RIS; Wortlaut nach dem Landesgesetzblatt, auch wiedergegeben in LVwG Wien
   VGW-111/107/11567/2024); für solche Verfahren gilt das Modell nicht. § 62 Abs 1 bis 5
   Wiener Garagengesetz (ältere Übergänge, bestehende Bewilligungen) sind gelesen, nicht modelliert.
-* **§ 49 und §§ 53 bis 55**: nicht modelliert.
+* **§§ 55 bis 59** (Bemessung, Fälligkeit, Verfahren): nicht modelliert.
 -/
 -- Modultabelle: §§ 50, 50a, 50b Wiener Garagengesetz 2008 | `spanne_exakt_gdw`, `kompensation_hoechstens_zehn_prozent`, `bedarf_monoton`
 
@@ -146,7 +142,7 @@ structure Wohnbau where
   zusaetzlicheLadepunkte : Nat
   /-- Stellplätze mit Car-Sharing-Angebot, nachgewiesen nach § 50b Abs 2. -/
   carSharingStellplaetze : Nat
-  /-- Neubau. Beim Zu- und Umbau gilt die Gegenüberstellung nach § 50 Abs 1 Z 1 Satz 2 (nicht modelliert). -/
+  /-- Neubau. Beim Zu- und Umbau gilt die Gegenüberstellung nach § 50 Abs 1 Z 1 Satz 2 (`WrGarG.Aenderung.wohnUmbau`). -/
   neubau : Bool
 
 /-- Der Umfang der Stellplatzverpflichtung eines Wohnbaus. Der Befreiung des § 50 Abs 4 Z 1
@@ -161,9 +157,19 @@ def Wohnbau.umfang (w : Wohnbau) : Spanne :=
     { unten := u.unten - verringerung u.unten w.zusaetzlicheLadepunkte w.carSharingStellplaetze,
       oben := u.oben - verringerung u.oben w.zusaetzlicheLadepunkte w.carSharingStellplaetze }
 
-/-- Die Stellplatzverpflichtung eines Wohnbaus ohne Stellplatzregulativ (§ 50a Abs 3, nicht modelliert). `none` beim Zu- und
+/-- Die Stellplatzverpflichtung eines Wohnbaus ohne Stellplatzregulativ (§ 50a Abs 3: `WrGarG.Aenderung.massgeblich`). `none` beim Zu- und
 Umbau. -/
 def Wohnbau.bedarf (w : Wohnbau) : Option Spanne := if w.neubau then some w.umfang else none
+
+/-- `Wohnbau.bedarf` am Stichtag: §§ 50 bis 50b gelten in dieser Fassung seit 14. Dezember 2023, anhängige Verfahren
+(`anhaengig`) nach Art. V Abs 1 LGBl. Nr. 37/2023 nach altem Recht; dann `none`. -/
+def Wohnbau.bedarfAm (stichtag : AustrianLawLean.Grundlagen.Datum) (anhaengig : Bool) (w : Wohnbau) : Option Spanne :=
+  if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2023, 12, 14⟩ || anhaengig then none else w.bedarf
+
+example : Wohnbau.bedarfAm ⟨2023, 12, 13⟩ false ⟨300, .zwei, false, 0, 0, true⟩ = none ∧
+    Wohnbau.bedarfAm ⟨2023, 12, 14⟩ false ⟨300, .zwei, false, 0, 0, true⟩ = some { unten := 2, oben := 3 } ∧
+    Wohnbau.bedarfAm ⟨2026, 12, 24⟩ true ⟨300, .zwei, false, 0, 0, true⟩ = none := by
+  decide
 
 /-! ## Sätze zu den Zonen -/
 

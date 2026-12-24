@@ -1114,7 +1114,12 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/OGGewinnVertretung.lean",
-        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean",
+        "AustrianLawLean/UGB/UebergangOHGKapitalzinsen.lean"
+      ],
+      "notiz": "UebergangOHGKapitalzinsen: nur Altfassung (NOR12021655) als Beleg",
+      "historisch": [
+        "NOR12021655"
       ]
     },
     {
@@ -2991,8 +2996,10 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/KonzernabschlussPflicht.lean",
-        "AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean"
-      ]
+        "AustrianLawLean/UGB/KonzernabschlussPflichtAllaussagen.lean",
+        "AustrianLawLean/UGB/UebergangRechnungslegung1990.lean"
+      ],
+      "notiz": "UebergangRechnungslegung1990: § 246 Abs 1 HGB nur im Gesetzeszitat genannt, nicht modelliert"
     },
     {
       "kurz": "UGB",
@@ -9589,6 +9596,215 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/UGB/SeeversicherungZeit.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 10 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40161189",
+      "hash": "sha256:9d40a1e8f23dcf538c235db5acd21ec608f8c2cb6b0e22e155f337f48c9d3393",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangSchillingKapital.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 10 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40161194",
+      "hash": "sha256:27c0bf69b66a2c9a94c1094e9da2ca3efa62ef62fb8f42f0227f666d9277b4d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangSchillingKapital.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 10 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40161195",
+      "hash": "sha256:7ac00df4f3f05ce5810833e2b700b7d78fa96badf50652a0760e0ba52e35be2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangSchillingKapital.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 10 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40161198",
+      "hash": "sha256:6e818f2812677f90b888d376197f343b0eb0e92ba1fea285242a8da086cf80f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangSchillingKapital.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "10",
+      "dokumentnummer": "NOR12160159",
+      "hash": "sha256:a3fa07e4122c1db815ada58e7217bd2a6523a0088c8dc90f59740d3e21e48620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangRechnungslegung1990.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40216776",
+      "hash": "sha256:89ca099597372b239320c4fdf4a32d9ee96676873be3206802ee3f4deaf4a625",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "15",
+      "dokumentnummer": "NOR40181542",
+      "hash": "sha256:0ad37cd09b2d0a6d906a3e1b603e190e7d2afe4fa29aa37f0a897f0b12c5e03d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 6 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12160376",
+      "hash": "sha256:0fedbf5f2ee1991a599ed5d418b2d7c1a59e03c7a7f12586331024bdb74b1013",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40161187",
+      "hash": "sha256:8f59586cec88eb51482b16c4557a782b354d842731805616a7bcef504a983653",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40021748",
+      "hash": "sha256:593b04a493952a4422a46fb686a4b31a0a13d4bcc91bb90b2a260eceede073d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "17",
+      "dokumentnummer": "NOR12160318",
+      "hash": "sha256:92d346c5dcd99e7626b9c1122fc025569643d4ef5edebf3acf6ec3ee655a9225",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean",
+        "AustrianLawLean/UGB/UebergangRechnungslegung1996.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "25",
+      "dokumentnummer": "NOR12160157",
+      "hash": "sha256:568f6a00e12fc5e5be844f51b01aa4d6f4ae458be1dbbe9247a843fc74383e09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangOHGKapitalzinsen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "26",
+      "dokumentnummer": "NOR12160158",
+      "hash": "sha256:5666d02f83b48c38b6451a9ccfd2afbd5fb43d50deea84adcda7f8f7b129abe7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangOHGKapitalzinsen.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR40248511",
+      "hash": "sha256:93cb4900db6454af7a128c381062be5fbbbc38806ecdd0c14df71b6d9b68a31e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR12160297",
+      "hash": "sha256:c4101299ab4cb485934e5948d5d63c91f4706cd301f51c6cbad3d6a7c3cec3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "Art.",
+      "nummer": "17",
+      "dokumentnummer": "NOR12160289",
+      "hash": "sha256:259d02c15a155bfc11ebf8e02a063fa265b73d32fd797bbbaca55e0f6c374e09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/UebergangAnwendungsbeginn.lean"
       ]
     }
   ],

@@ -1,415 +1,522 @@
 import AustrianLawLean.IO.Schuldenregulierung
-import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
-# Abschöpfungsverfahren mit Restschuldbefreiung (§§ 199 bis 203, 210, 211, 213, 283 IO)
+# Abschöpfungsverfahren: Antrag, Hindernisse, Einleitung (§§ 199 bis 202 IO)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. IO § 199 (`NOR40236984`), § 200 (`NOR40118521`),
-§ 201 (`NOR40236985`), § 202 (`NOR40236986`), § 203 (`NOR40236987`), § 210 (`NOR40236991`), § 211
-(`NOR40118531`), § 213 (`NOR40236994`), § 283 (`NOR40237003`).
+Fassung: RIS, Insolvenzordnung (Gesetzesnummer `10001736`), geltende Fassung am 24. Dezember 2026, CC BY 4.0. § 199 (`NOR40236984`), § 200 (`NOR40118521`), § 201 (`NOR40236985`), § 202 (`NOR40236986`).
 
-Zitate:
-* **§ 199 Abs 1 IO:** „Der Schuldner kann im Lauf des Insolvenzverfahrens, spätestens mit dem Antrag auf
-  Annahme eines Zahlungsplans, die Durchführung eines Abschöpfungsverfahrens mit Tilgungsplan oder mit
-  Abschöpfungsplan beantragen.“
-* **§ 199 Abs 2 IO:** „Der Schuldner hat in den Tilgungsplan die Erklärung aufzunehmen, dass er den
-  pfändbaren Teil seiner Forderungen auf Einkünfte aus einem Arbeitsverhältnis oder auf sonstige
-  wiederkehrende Leistungen mit Einkommensersatzfunktion für die Zeit von drei Jahren nach Eintritt der
-  Rechtskraft des Beschlusses, mit dem das Abschöpfungsverfahren eingeleitet wird, an einen vom Gericht
-  zu bestellenden Treuhänder abtritt. Bei einem Abschöpfungsplan hat der Schuldner die Erklärung nach dem
-  ersten Satz mit einer Frist von fünf Jahren aufzunehmen.“
-* **§ 200 Abs 1 Satz 1 IO:** „Über den Antrag auf Durchführung des Abschöpfungsverfahrens ist erst zu
-  entscheiden, wenn einem Zahlungsplan, obwohl er zulässig gewesen ist und die für das Verfahren
-  geltenden Vorschriften beachtet worden sind, die Bestätigung versagt wurde.“
-* **§ 200 Abs 4 Satz 1 IO:** „Das Insolvenzverfahren ist mit Eintritt der Rechtskraft des Beschlusses,
-  mit dem das Abschöpfungsverfahren eingeleitet wird, aufgehoben.“
-* **§ 201 Abs 1 IO** (Auszug): „Der Antrag auf Durchführung des Abschöpfungsverfahrens ist nur
-  abzuweisen, wenn 1. der Schuldner wegen einer Straftat nach den §§ 156, 158, 162 oder 292a StGB
-  rechtskräftig verurteilt wurde und diese Verurteilung weder getilgt ist noch der beschränkten Auskunft
-  aus dem Strafregister unterliegt oder 2. der Schuldner während des Insolvenzverfahrens Auskunfts- oder
-  Mitwirkungspflichten nach diesem Gesetz vorsätzlich oder grob fahrlässig verletzt hat oder 2a. der
-  Schuldner während des Insolvenzverfahrens nicht eine angemessene Erwerbstätigkeit ausgeübt oder, wenn
-  er ohne Beschäftigung war, sich nicht um eine solche bemüht oder eine zumutbare Tätigkeit abgelehnt hat
-  oder“ […] „5. dem Zahlungsplan nach § 195 Z 3 die Bestätigung versagt wurde oder 6. vor weniger als 20
-  Jahren vor dem Antrag auf Durchführung eines Abschöpfungsverfahrens bereits ein Abschöpfungsverfahren
-  eingeleitet wurde.“
-* **§ 201 Abs 4 IO:** „Das Gericht hat die Einleitung des Abschöpfungsverfahrens nur auf Antrag eines
-  Insolvenzgläubigers abzuweisen. Der Insolvenzgläubiger hat den Abweisungsgrund glaubhaft zu machen.“
-* **§ 202 Abs 1 IO:** „Liegen keine Einleitungshindernisse vor und sind die Kosten des
-  Abschöpfungsverfahrens durch die dem Treuhänder zukommenden Beträge voraussichtlich gedeckt, so leitet
-  das Gericht das Abschöpfungsverfahren ein.“
-* **§ 203 Abs 1 IO** (Auszug): „Er hat die Beträge, die er durch die Abtretung erlangt, und sonstige
-  Leistungen des Schuldners oder Dritter von seinem Vermögen getrennt zu halten, fruchtbringend
-  anzulegen und nach Ablauf der Abtretungserklärung binnen acht Wochen an die Gläubiger zu verteilen.
-  Hiebei sind 1. die Masseforderungen, 2. die Kosten des Abschöpfungsverfahrens und hierauf 3. die
-  Forderungen der Insolvenzgläubiger nach den für das Insolvenzverfahren geltenden Bestimmungen zu
-  befriedigen. Verteilungen haben bereits vorher stattzufinden, wenn hinreichendes zu verteilendes
-  Vermögen vorhanden ist, jedenfalls wenn eine Quote von zumindest 10% verteilt werden kann.“
-* **§ 210 Abs 1 Z 1 und Z 8 IO:** „Dem Schuldner obliegt es, während der Rechtswirksamkeit der
-  Abtretungserklärung 1. eine angemessene Erwerbstätigkeit auszuüben oder, wenn er ohne Beschäftigung
-  ist, sich um eine solche zu bemühen und keine zumutbare Tätigkeit abzulehnen“ […] „8. keine neuen
-  Schulden einzugehen, die er bei Fälligkeit nicht bezahlen kann.“
-* **§ 211 Abs 1 IO** (Auszug): „Das Gericht hat auf Antrag eines Insolvenzgläubigers das
-  Abschöpfungsverfahren vorzeitig einzustellen, wenn der Schuldner 1. wegen einer Straftat nach den
-  §§ 156, 158, 162 oder 292a StGB rechtskräftig verurteilt wurde und diese Verurteilung weder getilgt ist
-  noch der beschränkten Auskunft aus dem Strafregister unterliegt oder die Obliegenheit nach § 210 Abs. 1
-  Z 8 verletzt oder 2. eine seiner Obliegenheiten verletzt und dadurch die Befriedigung der
-  Insolvenzgläubiger beeinträchtigt; dies gilt nicht, wenn den Schuldner kein Verschulden trifft.“
-* **§ 213 Abs 1 Satz 1 IO:** „Nach Ende der Laufzeit der Abtretungserklärung oder wenn die
-  Insolvenzforderungen aller Gläubiger, die ihre Forderungen angemeldet haben, befriedigt wurden, hat das
-  Gericht das Abschöpfungsverfahren, das nicht eingestellt wurde, für beendet zu erklären und
-  gleichzeitig auszusprechen, dass der Schuldner von den im Verfahren nicht erfüllten Verbindlichkeiten
-  gegenüber den Insolvenzgläubigern befreit ist (Restschuldbefreiung).“
+Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Zahlungsplan und Versagung (§§ 194, 195) in `IO.Schuldenregulierung`, freie Verfügung nach der Aufhebung (§ 59) in `IO.AufhebungWirkungen`, Verbesserung eines Antrags und Amtsgelder (§§ 183, 184) in `IO.PrivatinsolvenzKosten`.
 
-* **§ 283 Abs 9 IO:** „Die Bestimmungen über den Tilgungsplan (§§ 199, 201 Abs. 2, § 216 Abs. 1) treten,
-  soweit davon Verbraucher erfasst sind, mit Ablauf des 16. Juli 2026 außer Kraft; diese Bestimmungen
-  bleiben anwendbar, wenn der Antrag auf Durchführung des Abschöpfungsverfahrens mit Restschuldbefreiung
-  mit Tilgungsplan vor dem 17. Juli 2026 bei Gericht eingelangt ist.“
-
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Der Text des § 199 selbst nennt
-den Tilgungsplan unverändert; die Einschränkung für Verbraucher steht nur in § 283 Abs 9.
+* **§ 199:** Der Schuldner kann das Verfahren „spätestens mit dem Antrag auf Annahme eines Zahlungsplans“ beantragen. Er tritt den pfändbaren Teil seines Einkommens an einen Treuhänder ab, beim Tilgungsplan „für die Zeit von drei Jahren“, beim Abschöpfungsplan „mit einer Frist von fünf Jahren“. Auf eine frühere Abtretung oder Verpfändung „ist in der Erklärung“ „hinzuweisen“.
+* **§ 200 Abs 1:** Entschieden wird „erst“, wenn einem zulässigen Zahlungsplan „die Bestätigung versagt wurde“. Wird der Plan bestätigt, gilt der Antrag „als nicht gestellt“.
+* **§ 200 Abs 2:** Davor gibt es eine Tagsatzung, „die öffentlich bekanntzumachen ist“. Das Gericht berichtet dort über die Hindernisse „nach § 201 Abs. 1 Z 1, 5 und 6“.
+* **§ 201:** Abzuweisen ist der Antrag nur in den aufgezählten Fällen und „nur auf Antrag eines Insolvenzgläubigers“, der den Grund „glaubhaft zu machen“ hat. Für den Tilgungsplan kommen zwei Fälle dazu.
+* **§ 202:** Ohne Hindernis leitet das Gericht ein, wenn die Kosten „voraussichtlich gedeckt“ sind, und bestellt einen Treuhänder.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel;
-`"IO §211"`, Gericht `Justiz`: drei Rechtssätze, davon einer hier eingearbeitet. Zum Unterhalt im
-Abschöpfungsverfahren siehe **OGH RS0125930** (`EO/Freibetrag291a.lean`) und **RS0128751**
-(`EO/Unterhaltsexekution.lean`). Zur Frage, ob § 210 Abs 1 Z 8 unter § 211 Abs 1 Z 1 fällt, gibt es keinen
-Rechtssatz; das steht im Gesetzeswortlaut.
-* **OGH RS0135278** (ECLI:AT:OGH0002:2024:RS0135278, IO § 211, § 213 Abs 1), im Wortlaut: »Nur wenn bei
-  Ende der Laufzeit der Abtretungserklärung bereits ein (offener) Antrag eines Insolvenzgläubigers auf
-  vorzeitige Einstellung des Abschöpfungsverfahrens nach § 211 IO vorliegt, ist über diesen gemäß § 213
-  Abs 1 Satz 2 IO vorrangig zu entscheiden. Anderenfalls ist ohne weiteres nach § 213 Abs 1 Satz 1 IO
-  Beschluss zu fassen.« (Nicht modelliert: Das Modell kennt den offenen Antrag am Laufzeitende nur als
-  Parameter `eingestellt` der `restschuldbefreiung`.)
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 199 0/6, § 200 1/7, § 201 4/7, § 202 1/1; VwGH zur KO: § 199 3, § 200 1, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 135/12d, 8 Ob 82/16s, 8 Ob 63/19a, LG für ZRS Wien 46 R 627/11p.
+
+* **OGH RS0112277** (zur KO, 1999): Aus § 200 Abs 1 folgt der »Grundsatz der Subsidiarität des Abschöpfungsverfahrens«: Zuerst kommt der Zahlungsplan. **RS0114757** (zur KO, 2001): Es genügt, dass die Gläubiger ihn nicht annehmen; ein eigener Beschluss über die Versagung ist nicht nötig.
+* **LG für ZRS Wien 46 R 627/11p, RWZ0000172** (2012): Hat kein Gläubiger etwas angemeldet, steht das der Einleitung nicht entgegen.
+* **OGH RS0111423** (zur KO, 1999): Wird die vorgeschriebene Tagsatzung missachtet, »liegt eine von Amtswegen wahrzunehmende Nichtigkeit vor«.
+* **OGH RS0115313** (zur KO, 2001): Was in der Tagsatzung vorzubringen war, können ordnungsgemäß Geladene später nicht nachholen. Für fehlende Belege kann das Gericht noch eine Frist geben.
+* **LG Salzburg 53 R 62/97t, RSA0000011** (zur KO, 1997): Ob eine Restschuldbefreiung zu erwarten ist, spielt keine Rolle. »Eine amtswegige Abweisung findet nicht statt.«
+* **LG Eisenstadt 13 R 205/05b, RES0000080** (zur KO, 2005): Das Verfahren ist »zweistufig«: Zuerst muss der Gläubiger das Hindernis bescheinigen, dann prüft das Gericht von sich aus, ob es wirklich vorliegt.
+* **OGH 8 Ob 135/12d, RS0128490** (2012): Zu Z 1 zählt die aktuelle Strafregisterauskunft. Weitere Verurteilungen zählen mit, weil sie die Tilgung hinausschieben können.
+* **OGH 8 Ob 82/16s, RS0131029, RS0131030, RS0131031** (2016): Verschwiegenes Vermögen ist ein Hindernis nach Z 2, auch wenn es nicht verwertbar war, später richtiggestellt wird oder schon im Verzeichnis zum Eröffnungsantrag fehlte.
+* **OGH RS0110968** (zur KO, 1998): Unverhältnismäßig (Z 3) sind Ausgaben, »die in keinem vernünftigen Verhältnis zu seiner Einkommenssituation stehen«.
+* **LG Feldkirch 2 R 303/03d, RFE0000071** (zur KO, 2003): Eine Verurteilung nach § 156 StGB hindert nur das Abschöpfungsverfahren, nicht den Zahlungsplan.
+* **OGH RS0119717** (zur KO, 2005): Abgetreten sind auch künftige Forderungen, soweit sie das Existenzminimum übersteigen.
+* **OGH 8 Ob 63/19a** (2019): § 202 Abs 1 begnügt sich »mit der lediglich voraussichtlichen Kostendeckung«.
+* **OGH RS0115407** (zur KO, 2001): Einen Treuhänder bestellt das Gericht auch dann, wenn es bisher keinen Verwalter gab. **LG für ZRS Wien 46 R 499/06g, RWZ0000133** (zur KO, 2006): Ein Rechtspfleger desselben Gerichts darf es nicht sein.
+
+**Materialien** (Auslegungshilfe): ErläutRV 950 BlgNR XXVII. GP: Der Schuldner kann das Verfahren mit Abschöpfungsplan auch für den Fall beantragen, dass der Tilgungsplan scheitert. Zu § 201 Abs 3: Ein Verbraucher kann sich etwa bei einer Schuldenberatung anmelden, muss aber auch ‚aktiv an einer Lösung‘ mitwirken. Auch der Versuch einer außergerichtlichen Einigung ‚kann eine ausreichende Maßnahme sein‘. Zusätzlich kann es nötig sein, sich ernsthaft um Arbeit zu bemühen. Neue Verpflichtungen ‚zur Deckung des notwendigen Lebensbedarfs‘ schaden nicht. ErläutRV 988 BlgNR XXI. GP: Die Kosten prüft das Gericht von Amts wegen.
 
 ## Befunde
 
-* **Drei oder fünf Jahre (`laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan`):** Die Abtretung des
-  pfändbaren Einkommens läuft beim Tilgungsplan drei Jahre, beim Abschöpfungsplan fünf Jahre, jeweils ab
-  Rechtskraft des Einleitungsbeschlusses; danach folgt die Restschuldbefreiung (`restschuldbefreiung`).
-  Das ist die Laufzeit der Abtretungserklärung; die Dauer des Insolvenzverfahrens davor kommt dazu und
-  ist nicht modelliert.
-* **Tilgungsplan nicht mehr für Verbraucher (`verbraucher_nach_stichtag_nur_abschoepfungsplan`,
-  `unternehmer_immer_tilgungsplan`, `verbraucher_vor_stichtag_tilgungsplan`):** Nach § 283 Abs 9 IO ist
-  der dreijährige Tilgungsplan für Verbraucher mit Ablauf des 16. Juli 2026 außer Kraft getreten; er
-  bleibt nur für Anträge, die vor dem 17. Juli 2026 bei Gericht eingelangt sind. Ein Verbraucher, der
-  heute (Rechtsstand 4. Dezember 2026) den Antrag stellt, hat nur den fünfjährigen Abschöpfungsplan
-  (`verbraucher_heute_fuenf_jahre`). Für Unternehmer bleibt der Tilgungsplan. „Verbraucher“ ist ein
-  Parameter des Modells; wer es ist, steht nicht in § 283 Abs 9 und wird hier nicht geprüft.
-* **Nach 20 Jahren wieder (`abschoepfung_sperre_laenger_als_zahlungsplan_sperre`):** Ein neues
-  Abschöpfungsverfahren ist erst 20 Jahre nach der Einleitung des früheren möglich (§ 201 Abs 1 Z 6), ein
-  Zahlungsplan schon nach zehn (§ 194 Abs 2 Z 4).
-* **Abweisung nur auf Antrag eines Gläubigers (`ohne_glaeubigerantrag_keine_abweisung`):** Auch bei einem
-  Einleitungshindernis weist das Gericht nur auf Antrag eines Insolvenzgläubigers ab (§ 201 Abs 4); ohne
-  Hindernis und bei gedeckten Kosten wird eingeleitet.
-* **Reihenfolge der Verteilung (`verteilung_summe_hoechstens_betrag`, `verteilung_vorrang`):** Der
-  Treuhänder verteilt erst an die Masseforderungen, dann die Kosten, dann die Insolvenzgläubiger
-  (§ 203 Abs 1); verteilt wird nie mehr als eingegangen ist, und die Kosten bekommen erst etwas, wenn die
-  Masseforderungen voll gedeckt sind, die Insolvenzgläubiger erst, wenn auch die Kosten voll gedeckt sind.
-  Ab 10 % Quote wird schon vorher verteilt.
-* **Vorzeitiges Ende, zwei Wege (`einstellung_z2_braucht_verschulden`,
-  `einstellung_z1_ohne_verschulden`):** Bei einer sonstigen Obliegenheitsverletzung (§ 211 Abs 1 Z 2)
-  wird nicht eingestellt, wenn den Schuldner kein Verschulden trifft; sie muss zudem die Befriedigung der
-  Gläubiger beeinträchtigen. Eine Verurteilung nach §§ 156, 158, 162, 292a StGB und neue Schulden, die der
-  Schuldner bei Fälligkeit nicht bezahlen kann (Verletzung des § 210 Abs 1 Z 8), stehen dagegen in Z 1:
-  Sie führen auf Antrag eines Insolvenzgläubigers ohne Beeinträchtigungs- und Verschuldensprüfung der Z 2
-  zur Einstellung. Der Antrag eines Insolvenzgläubigers ist immer Voraussetzung (nur Abs 3, Tod des
-  Schuldners, geschieht von Amts wegen, und ist nicht modelliert).
+* **Tilgungsplan nicht mehr für Verbraucher** (`verbraucher_nach_stichtag_nur_abschoepfungsplan`, `verbraucher_heute_fuenf_jahre`, `unternehmer_immer_tilgungsplan`, `verbraucher_vor_stichtag_tilgungsplan`): Seit 17. Juli 2026 dauert die Abtretung für sie immer fünf Jahre (§ 283 Abs 9). Unternehmer können weiter drei Jahre wählen.
+* **Ohne Antrag eines Gläubigers keine Abweisung** (`ohne_glaeubigerantrag_keine_abweisung`): Selbst eine Verurteilung wegen betrügerischer Krida hindert die Einleitung dann nicht.
+* **Wer zu spät beantragt, verliert den zweiten Weg** (`io_abschoepfung_frist`): Der Antrag muss spätestens mit dem Zahlungsplan kommen.
+* **Verschweigen lässt sich nicht reparieren** (`io_abschoepfung_pflichten`).
+* **Zwanzig Jahre Pause** (`abschoepfung_sperre_laenger_als_zahlungsplan_sperre`): doppelt so lang wie beim Zahlungsplan, aber nur nach einer Restschuldbefreiung oder vorzeitigen Einstellung.
 
-**Annahmen:** (1) Laufzeit in ganzen Jahren, Monate = 12 mal Jahre. (2) Die Hindernisse sind als
-Wahrheitswerte vom Aufrufer zu liefern (Verurteilungen, Verletzung von Mitwirkungspflichten und
-Erwerbsobliegenheit sind Tatfragen).
+## Auslegung
+
+* **Mehrere Anträge auf einen Zahlungsplan:** Ob „spätestens mit dem Antrag“ den ersten oder den letzten meint, ist nicht entschieden; dazwischen antwortet das Modell `offen`. Anträge vom selben Tag gelten als gleichzeitig.
+* **Berechnung zurück:** Der Zeitraum von drei, fünf oder zwanzig Jahren endet am Tag des Antrags. Genau zwanzig Jahre sind nicht mehr „weniger als 20 Jahre“; eine Handlung genau drei Jahre vor dem Antrag liegt noch „innerhalb von drei Jahren“.
+* **Ein früheres Abschöpfungsverfahren, das noch läuft,** macht die Antwort `offen` (§ 279 Abs 3 Satz 2, siehe `Schuldenregulierung.FrueheresEnde`).
+* **Sperre von 20 Jahren:** Dass sie nur nach einer Restschuldbefreiung oder vorzeitigen Einstellung gilt, steht in § 279 Abs 3 (`NOR40214130`). Das Modell wendet das auch auf die Z 6 an, die 2021 neu gefasst wurde (Zählung bis zum Antrag auf das Abschöpfungsverfahren). Man kann auch sagen, dass die Einschränkung nur zur alten Fassung gehörte; dann sperrt jedes frühere Verfahren.
+* **30 Tage** (§ 201 Abs 2 und 3): Sie zählen ab dem Tag nach der Bekanntmachung. Für den Antrag bei Gericht verschiebt ein freier Tag am Ende nach § 126 ZPO. Für eine Maßnahme außerhalb des Gerichts, etwa die Anmeldung bei der Schuldenberatung, sagt das Gesetz dazu nichts; dort antwortet das Modell `offen`. Der Antrag eines Gläubigers ersetzt den eigenen nicht.
+* **Verfahren, die vor dem 1. Juli 2021 eröffnet wurden:** Nach § 282 Abs 2 zählten die drei Jahre der Z 3 vom Eröffnungsantrag, nach § 283 Abs 6 gilt die neue Fassung für spätere Anträge. Das Modell folgt § 283 Abs 6.
+* **Nach dem Antrag:** Was der Schuldner erst nach dem Tag des Antrags verschleudert, liegt nicht „vor dem Antrag“ und zählt nicht (Abs 1 Z 3); am Tag selbst zählt es. Wurde erst nach dem Antrag ein anderes Abschöpfungsverfahren eingeleitet, bleibt die Antwort `offen` (Z 6).
+* **Kosten nicht gedeckt:** § 202 sagt nur, wann eingeleitet wird. Das Modell nimmt an, dass sonst nicht eingeleitet wird.
+
+## Spannungen
+
+### Ohne Zahlungsplan ins Abschöpfungsverfahren
+**Art:** Materialien
+
+**Wortlaut:** § 200 Abs 1 (`NOR40118521`): „erst zu entscheiden, wenn einem Zahlungsplan“ „die Bestätigung versagt wurde“.
+
+**Materialien:** ErläutRV 1588 BlgNR XXV. GP zu Schuldnern ohne pfändbares Einkommen: ‚Um auch diesen Schuldnern eine Restschuldbefreiung zu ermöglichen, brauchen sie einen Zahlungsplan nicht anzubieten.‘ ErläutRV 950 BlgNR XXVII. GP widerspricht: Der Vorrang des Zahlungsplans gelte ‚ausnahmslos‘.
+
+**Modell:** `Stand.schritt` antwortet bei Schuldnern ohne pfändbares Einkommen `offen`, sonst wartet das Gericht (`io_abschoepfung_nach_zahlungsplan`).
+
+## Zeitlicher Bereich
+
+* Die Funktionen gelten für Anträge auf Durchführung, die nach dem 16. Juli 2021 einlangten (§ 283 Abs 6, `NOR40237003`); davor geben `entscheide` `none` und `offenePlaene` keine Pläne. Tilgungsplan und Abschöpfungsplan gab es davor nicht: Die Abtretung dauerte fünf Jahre, bei Anträgen bis 31. Oktober 2017 sieben (`laufzeiten`; § 279 Abs 3, `NOR40214130`; `NOR40194016`, `NOR40118520`).
+* § 201 davor: `NOR40118522`, `NOR40194017`, `NOR40233190` (§ 282 Abs 2, `NOR40233199`). § 202 ohne Berichtspflicht: `NOR40030221`.
 
 ## Nicht modelliert
 
-* Die Hindernisse nach § 201 Abs 1 Z 3 und 4 und Abs 2 (nur summarisch im Parameter
-  `sonstigesHindernis`), § 201 Abs 3 (Fristen bei Nichtunternehmern), Abtretung an Dritte.
-* Wer „Verbraucher“ im Sinn des § 283 Abs 9 ist (Parameter), Übergangsrecht darüber hinaus (§ 283
-  Abs 6), die Antragsfrist von einem Jahr (§ 211 Abs 1 Satz 2), Einstellung nach § 211 Abs 2 und Abs 3.
-* Die Obliegenheiten des § 210 im Einzelnen (hier ein Parameter), selbständige Tätigkeit (§ 210 Abs 2),
-  Rechnungslegung, Treuhänderkosten, Widerruf der Restschuldbefreiung (§ 216), Wirkung der
-  Restschuldbefreiung (§ 214) und Ausnahmen (Unterhalt, Strafen: nicht geprüft).
-* Die Höhe der Beträge, die dem Treuhänder zukommen: dafür `EO/Existenzminimum.lean`.
+* Zustellung und Rechtskraft im Einzelnen, Anmerkung in der Insolvenzdatei, Rekurs, Pauschalgebühr (siehe `GGG.Insolvenz`), Tilgung von Verurteilungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 199 bis 203, 210, 211, 213, 283 Abs 9 IO, OGH RS0135278 | `laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan`, `abschoepfung_sperre_laenger_als_zahlungsplan_sperre`, `ohne_glaeubigerantrag_keine_abweisung`, `verteilung_summe_hoechstens_betrag`, `verteilung_vorrang`, `verbraucher_nach_stichtag_nur_abschoepfungsplan`, `einstellung_z1_ohne_verschulden`
+-- Modultabelle: §§ 199, 200, 201, 202 IO (Abschöpfungsverfahren: Tilgungsplan und Abschöpfungsplan, Antragsfrist, Einleitungshindernisse, Einleitung), § 283 Abs 9 IO, OGH 8 Ob 135/12d, 8 Ob 82/16s, 8 Ob 63/19a, LG für ZRS Wien 46 R 627/11p | `laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan`, `verbraucher_nach_stichtag_nur_abschoepfungsplan`, `unternehmer_immer_tilgungsplan`, `verbraucher_vor_stichtag_tilgungsplan`, `verbraucher_heute_fuenf_jahre`, `io_abschoepfung_frist`, `io_abschoepfung_erklaerung`, `io_abschoepfung_nach_zahlungsplan`, `io_abschoepfung_tagsatzung`, `io_abschoepfung_verurteilung`, `io_abschoepfung_pflichten`, `io_abschoepfung_verschwendung`, `io_abschoepfung_dreissig_tage`, `abschoepfung_sperre_laenger_als_zahlungsplan_sperre`, `io_abschoepfung_einleitung`, `io_abschoepfung_zweiter_plan`, `ohne_glaeubigerantrag_keine_abweisung`, `io_abschoepfung_berichte`, `io_abschoepfung_treuhaender`
 
 namespace AustrianLawLean.IO.Abschoepfung
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.IO.Schuldenregulierung (FrueheresEnde)
+open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+
+/-! ## Der Antrag (§ 199) -/
+
 /-- Plan des Abschöpfungsverfahrens (§ 199 Abs 1). -/
 inductive Plan where
-  /-- Tilgungsplan: Abtretung für drei Jahre (§ 199 Abs 2 Satz 1). -/
+  /-- Tilgungsplan: Abtretung für drei Jahre. -/
   | tilgungsplan
-  /-- Abschöpfungsplan: Abtretung für fünf Jahre (§ 199 Abs 2 Satz 2). -/
+  /-- Abschöpfungsplan: Abtretung für fünf Jahre. -/
   | abschoepfungsplan
   deriving DecidableEq, Repr
 
-/-- Laufzeit der Abtretungserklärung in Jahren (§ 199 Abs 2). -/
+/-- § 199 Abs 2: Laufzeit der Abtretungserklärung in Jahren.
+    * @key p199/abs2/satz1
+    * @key p199/abs2/satz2 -/
 def Plan.laufzeitJahre : Plan → Nat
   | .tilgungsplan => 3
   | .abschoepfungsplan => 5
 
-/-- Erster Tag ohne Tilgungsplan für Verbraucher: 17. Juli 2026 (§ 283 Abs 9: außer Kraft mit Ablauf des
-    16. Juli 2026). -/
-def stichtagTilgungsplan : Grundlagen.Datum := { jahr := 2026, monat := 7, tag := 17 }
-
-/-- Steht der Tilgungsplan offen? Für Verbraucher nur, wenn der Antrag auf Durchführung des
-    Abschöpfungsverfahrens vor dem 17. Juli 2026 bei Gericht eingelangt ist; für andere Schuldner
-    (Unternehmer) unverändert (§ 283 Abs 9 IO). -/
-def tilgungsplanOffen (verbraucher : Bool) (antragEingelangt : Grundlagen.Datum) : Bool :=
-  !verbraucher || Grundlagen.Datum.lt antragEingelangt stichtagTilgungsplan
-
-/-- Die Pläne, die dem Schuldner offenstehen: der Abschöpfungsplan immer, der Tilgungsplan nur nach
-    `tilgungsplanOffen` (§ 199 Abs 1 mit § 283 Abs 9 IO). -/
-def offenePlaene (verbraucher : Bool) (antragEingelangt : Grundlagen.Datum) : List Plan :=
-  if tilgungsplanOffen verbraucher antragEingelangt then [.tilgungsplan, .abschoepfungsplan]
-  else [.abschoepfungsplan]
-
-/-- Sperre für ein neues Abschöpfungsverfahren in Jahren (§ 201 Abs 1 Z 6). -/
-def sperreJahre : Nat := 20
-
-/-- Einleitungshindernisse nach § 201 Abs 1. -/
-structure Hindernisse where
-  /-- Z 1: rechtskräftig verurteilt nach §§ 156, 158, 162 oder 292a StGB, nicht getilgt. -/
-  verurteilung : Bool := false
-  /-- Z 2: Auskunfts- oder Mitwirkungspflichten vorsätzlich oder grob fahrlässig verletzt. -/
-  mitwirkungVerletzt : Bool := false
-  /-- Z 2a: keine angemessene Erwerbstätigkeit oder kein Bemühen darum. -/
-  erwerbsobliegenheitVerletzt : Bool := false
-  /-- Z 5: Dem Zahlungsplan wurde die Bestätigung nach § 195 Z 3 versagt. -/
-  zahlungsplanNachParagraf150a : Bool := false
-  /-- Z 6: Vor wie vielen Jahren wurde ein Abschöpfungsverfahren eingeleitet (`none`: noch nie). -/
-  jahreSeitAbschoepfung : Option Nat := none
-  /-- Übrige Hindernisse (Z 2b, Z 3, Z 4, Abs 2), im Modell zusammengefasst. -/
-  sonstigesHindernis : Bool := false
-  deriving DecidableEq, Repr
-
-/-- Z 6: vor weniger als 20 Jahren wurde schon ein Abschöpfungsverfahren eingeleitet. -/
-def innerhalbSperre (h : Hindernisse) : Bool :=
-  match h.jahreSeitAbschoepfung with
-  | none => false
-  | some j => decide (j < sperreJahre)
-
-/-- Es liegt ein Einleitungshindernis nach § 201 vor. -/
-def hindernis (h : Hindernisse) : Bool :=
-  h.verurteilung || h.mitwirkungVerletzt || h.erwerbsobliegenheitVerletzt ||
-    h.zahlungsplanNachParagraf150a || innerhalbSperre h || h.sonstigesHindernis
-
-/-- Entscheidung über den Antrag auf Durchführung des Abschöpfungsverfahrens. -/
-inductive Entscheidung where
-  /-- Eingeleitet (§ 202 Abs 1). -/
-  | eingeleitet
-  /-- Abgewiesen wegen eines Einleitungshindernisses auf Antrag eines Gläubigers (§ 201 Abs 4). -/
-  | abgewiesen
-  /-- Nicht eingeleitet, weil die Kosten voraussichtlich nicht gedeckt sind (§ 202 Abs 1). -/
-  | kostenNichtGedeckt
-  deriving DecidableEq, Repr
-
-/-- Entscheidung: Ein Hindernis führt nur dann zur Abweisung, wenn ein Insolvenzgläubiger es beantragt
-    und glaubhaft macht (§ 201 Abs 4); die Einleitung setzt gedeckte Kosten voraus (§ 202 Abs 1). -/
-def entscheide (h : Hindernisse) (glaeubigerantragGlaubhaft kostenGedeckt : Bool) : Entscheidung :=
-  if hindernis h && glaeubigerantragGlaubhaft then .abgewiesen
-  else if kostenGedeckt then .eingeleitet
-  else .kostenNichtGedeckt
-
-/-- Restschuldbefreiung nach § 213 Abs 1: Nach Ende der Laufzeit (`jahreSeitEinleitung` ganze Jahre seit
-    Rechtskraft des Einleitungsbeschlusses) oder wenn alle angemeldeten Forderungen befriedigt sind,
-    sofern das Verfahren nicht eingestellt wurde. -/
-def restschuldbefreiung (p : Plan) (jahreSeitEinleitung : Nat) (alleBefriedigt eingestellt : Bool) :
-    Bool :=
-  !eingestellt && (decide (p.laufzeitJahre ≤ jahreSeitEinleitung) || alleBefriedigt)
-
-/-- Vorzeitige Einstellung wegen sonstiger Obliegenheitsverletzung (§ 211 Abs 1 Z 2): Verletzung und
-    Beeinträchtigung der Gläubigerbefriedigung, außer den Schuldner trifft kein Verschulden. Voraussetzung
-    ist ein Antrag eines Insolvenzgläubigers. Verurteilung und neue Schulden (Z 1) siehe `einstellung`. -/
-def einstellungNachObliegenheit (antrag verletzt beeintraechtigt verschuldet : Bool) : Bool :=
-  antrag && verletzt && beeintraechtigt && verschuldet
-
-/-- Vorzeitige Einstellung nach § 211 Abs 1 auf Antrag eines Insolvenzgläubigers: Z 1 (`z1`: rechtskräftige
-    Verurteilung nach §§ 156, 158, 162, 292a StGB, nicht getilgt, oder Verletzung des § 210 Abs 1 Z 8:
-    neue Schulden, die bei Fälligkeit nicht bezahlt werden können) genügt allein; sonst gilt Z 2
-    (`einstellungNachObliegenheit`). -/
-def einstellung (antrag z1 verletzt beeintraechtigt verschuldet : Bool) : Bool :=
-  antrag && (z1 || (verletzt && beeintraechtigt && verschuldet))
-
-/-- Ergebnis der Verteilung durch den Treuhänder (§ 203 Abs 1). -/
-structure Verteilt where
-  masse : Nat
-  kosten : Nat
-  glaeubiger : Nat
-  deriving DecidableEq, Repr
-
-/-- Verteilung des Eingegangenen `betrag` in der Reihenfolge des § 203 Abs 1: erst Masseforderungen
-    (`m`), dann Kosten des Abschöpfungsverfahrens (`k`), dann die Insolvenzgläubiger. -/
-def verteile (betrag m k : Nat) : Verteilt :=
-  { masse := min betrag m,
-    kosten := min (betrag - min betrag m) k,
-    glaeubiger := betrag - min betrag m - min (betrag - min betrag m) k }
-
-/-- Vorzeitige Verteilung (§ 203 Abs 1 Satz 4): Eine Quote von zumindest 10 % kann verteilt werden,
-    das heißt `verteilbar` ist mindestens ein Zehntel der Forderungen. -/
-def vorzeitigVerteilen (verteilbar forderungen : Nat) : Bool :=
-  decide (forderungen ≤ 10 * verteilbar)
-
-/-- Beispiele: Tilgungsplan drei Jahre, Abschöpfungsplan fünf Jahre. Nach zwei Jahren keine
-    Restschuldbefreiung, nach drei (Tilgungsplan) ja, nach drei im Abschöpfungsplan noch nicht; bei
-    Einstellung nie; wenn alle befriedigt sind, schon früher. -/
-example :
-    Plan.laufzeitJahre .tilgungsplan = 3 ∧ Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
-    restschuldbefreiung .tilgungsplan 2 false false = false ∧
-    restschuldbefreiung .tilgungsplan 3 false false = true ∧
-    restschuldbefreiung .abschoepfungsplan 3 false false = false ∧
-    restschuldbefreiung .abschoepfungsplan 5 false false = true ∧
-    restschuldbefreiung .abschoepfungsplan 5 false true = false ∧
-    restschuldbefreiung .abschoepfungsplan 1 true false = true := by
-  decide
-
-/-- Beispiele für die Entscheidung über die Einleitung: ohne Hindernis eingeleitet; mit Hindernis, aber
-    ohne Gläubigerantrag eingeleitet; mit Hindernis (Abschöpfungsverfahren vor 19 Jahren) und Antrag
-    abgewiesen; vor 20 Jahren ist kein Hindernis mehr; Kosten nicht gedeckt. -/
-example :
-    entscheide {} true true = .eingeleitet ∧
-    entscheide { verurteilung := true } false true = .eingeleitet ∧
-    entscheide { jahreSeitAbschoepfung := some 19 } true true = .abgewiesen ∧
-    entscheide { jahreSeitAbschoepfung := some 20 } true true = .eingeleitet ∧
-    entscheide {} false false = .kostenNichtGedeckt ∧
-    einstellungNachObliegenheit true true true true = true ∧
-    einstellungNachObliegenheit true true true false = false ∧
-    vorzeitigVerteilen 10 100 = true ∧ vorzeitigVerteilen 9 100 = false ∧
-    verteile 1000 100 200 = { masse := 100, kosten := 200, glaeubiger := 700 } ∧
-    verteile 250 100 200 = { masse := 100, kosten := 150, glaeubiger := 0 } := by
-  decide
-
-/-- Beispiele für die vorzeitige Einstellung: Neue Schulden (Z 1) führen auf Antrag auch ohne Verschulden
-    und ohne Beeinträchtigung zur Einstellung; die sonstige Obliegenheitsverletzung (Z 2) nicht; ohne
-    Antrag nie. -/
-example :
-    einstellung true true false false false = true ∧
-    einstellung true false true true false = false ∧
-    einstellung true false true true true = true ∧
-    einstellung false true true true true = false := by
-  decide
-
-/-- Beispiele zu § 283 Abs 9: Ein Verbraucher mit Antrag am 4. Dezember 2026 hat nur den
-    Abschöpfungsplan; mit Antrag am 16. Juli 2026 noch den Tilgungsplan; am 17. Juli 2026 nicht mehr;
-    ein Unternehmer hat ihn auch nach dem Stichtag. -/
-example :
-    offenePlaene true { jahr := 2026, monat := 12, tag := 4 } = [.abschoepfungsplan] ∧
-    offenePlaene true { jahr := 2026, monat := 7, tag := 16 } = [.tilgungsplan, .abschoepfungsplan] ∧
-    offenePlaene true { jahr := 2026, monat := 7, tag := 17 } = [.abschoepfungsplan] ∧
-    offenePlaene false { jahr := 2026, monat := 12, tag := 4 } = [.tilgungsplan, .abschoepfungsplan] := by
-  decide
-
-/-- Befund (§ 199 Abs 2): Laufzeit drei Jahre beim Tilgungsplan, fünf Jahre beim Abschöpfungsplan;
-    der Tilgungsplan ist also zwei Jahre kürzer. -/
+/-- Zwei Jahre Unterschied. -/
 theorem laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan :
-    Plan.laufzeitJahre .tilgungsplan = 3 ∧ Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
-    Plan.laufzeitJahre .tilgungsplan < Plan.laufzeitJahre .abschoepfungsplan := by
+    Plan.laufzeitJahre .tilgungsplan = 3 ∧ Plan.laufzeitJahre .abschoepfungsplan = 5 := by
   decide
 
-/-- Befund (§ 283 Abs 9): Ein Verbraucher, dessen Antrag am oder nach dem 17. Juli 2026 eingelangt ist,
-    hat nur den Abschöpfungsplan. -/
-theorem verbraucher_nach_stichtag_nur_abschoepfungsplan (d : Grundlagen.Datum)
-    (h : Grundlagen.Datum.lt d stichtagTilgungsplan = false) :
+/-- § 283 Abs 9: Erster Tag ohne Tilgungsplan für Verbraucher. -/
+def stichtagTilgungsplan : Datum := ⟨2026, 7, 17⟩
+
+/-- § 199 Abs 1 mit § 283 Abs 6 und 9: Welche Pläne stehen offen? `antrag`: Tag, an dem der Antrag auf Durchführung bei Gericht eingelangt ist. Bei Anträgen bis 16. Juli 2021 keiner, siehe `laufzeiten`. -/
+def offenePlaene (verbraucher : Bool) (antrag : Datum) : List Plan :=
+  if Datum.lt antrag ⟨2021, 7, 17⟩ then []
+  else if verbraucher && Datum.le stichtagTilgungsplan antrag then [.abschoepfungsplan]
+  else [.tilgungsplan, .abschoepfungsplan]
+
+/-- Für Verbraucher, deren Antrag ab 17. Juli 2026 einlangt, gibt es nur den Abschöpfungsplan. -/
+theorem verbraucher_nach_stichtag_nur_abschoepfungsplan (d : Datum) (h : Datum.lt d ⟨2021, 7, 17⟩ = false) (h' : Datum.le stichtagTilgungsplan d = true) :
     offenePlaene true d = [.abschoepfungsplan] := by
-  simp [offenePlaene, tilgungsplanOffen, h]
+  simp [offenePlaene, h, h']
 
-/-- Befund (§ 283 Abs 9): Für Unternehmer bleibt der Tilgungsplan, ganz gleich, wann der Antrag eingelangt
-    ist. -/
-theorem unternehmer_immer_tilgungsplan (d : Grundlagen.Datum) :
-    Plan.tilgungsplan ∈ offenePlaene false d := by
-  simp [offenePlaene, tilgungsplanOffen]
+/-- Wer kein Verbraucher ist, kann den Tilgungsplan wählen, seit es ihn gibt. -/
+theorem unternehmer_immer_tilgungsplan (d : Datum) (h : Datum.lt d ⟨2021, 7, 17⟩ = false) : Plan.tilgungsplan ∈ offenePlaene false d := by
+  simp [offenePlaene, h]
 
-/-- Befund (§ 283 Abs 9): Für einen Verbraucher mit Antrag vor dem 17. Juli 2026 bleibt der Tilgungsplan
-    anwendbar. -/
-theorem verbraucher_vor_stichtag_tilgungsplan (d : Grundlagen.Datum)
-    (h : Grundlagen.Datum.lt d stichtagTilgungsplan = true) :
+/-- Bei Anträgen vor dem 17. Juli 2026 bleibt der Tilgungsplan auch Verbrauchern. -/
+theorem verbraucher_vor_stichtag_tilgungsplan (d : Datum) (h : Datum.lt d ⟨2021, 7, 17⟩ = false) (h' : Datum.le stichtagTilgungsplan d = false) :
     Plan.tilgungsplan ∈ offenePlaene true d := by
-  simp [offenePlaene, tilgungsplanOffen, h]
+  simp [offenePlaene, h, h']
 
-/-- Befund: Ein Verbraucher, der am 4. Dezember 2026 den Antrag stellt, hat nur den fünfjährigen
-    Abschöpfungsplan: jede offene Laufzeit beträgt fünf Jahre. -/
+/-- § 199 Abs 2 in allen Fassungen: Wie viele Jahre kann die Abtretung laufen, je nach Tag des Antrags? -/
+def laufzeiten (verbraucher : Bool) (antrag : Datum) : List Nat :=
+  if Datum.lt antrag ⟨2017, 11, 1⟩ then [7]
+  else if Datum.lt antrag ⟨2021, 7, 17⟩ then [5]
+  else (offenePlaene verbraucher antrag).map Plan.laufzeitJahre
+
+/-- Verbraucher heute: fünf Jahre. Am 16. Juli 2026 waren es noch wahlweise drei, vor November 2017 sieben. -/
 theorem verbraucher_heute_fuenf_jahre :
-    ∀ p ∈ offenePlaene true { jahr := 2026, monat := 12, tag := 4 }, p.laufzeitJahre = 5 := by
+    laufzeiten true ⟨2026, 12, 24⟩ = [5] ∧ laufzeiten true ⟨2026, 7, 17⟩ = [5] ∧ laufzeiten true ⟨2026, 7, 16⟩ = [3, 5] ∧ laufzeiten false ⟨2026, 12, 24⟩ = [3, 5] ∧ laufzeiten true ⟨2021, 7, 17⟩ = [3, 5] ∧ laufzeiten false ⟨2021, 7, 16⟩ = [5] ∧ laufzeiten false ⟨2017, 11, 1⟩ = [5] ∧ laufzeiten false ⟨2017, 10, 31⟩ = [7] ∧ offenePlaene false ⟨2021, 7, 16⟩ = [] := by
   decide
 
-/-- Befund: Die Sperre für ein neues Abschöpfungsverfahren (20 Jahre, § 201 Abs 1 Z 6) ist länger als
-    die Sperre für einen Zahlungsplan (10 Jahre, § 194 Abs 2 Z 4). Eingeleitet am 1. März 2015, neuer
-    Antrag am 4. Jänner 2027, also nach elf Jahren: Der Zahlungsplan ist wieder zulässig, ein neues
-    Abschöpfungsverfahren noch nicht. Nach neun Jahren ist beides gesperrt. -/
+/-- § 199 Abs 1: Kann der Schuldner das Abschöpfungsverfahren an diesem Tag noch beantragen? `zahlungsplaene`: Tage, an denen er die Annahme eines Zahlungsplans beantragt hat. `aufgehoben`: Tag, an dem das Insolvenzverfahren aufgehoben war.
+    * @key p199/abs1 -/
+def rechtzeitig (zahlungsplaene : List Datum) (aufgehoben : Option Datum) (antrag : Datum) : Ausgang :=
+  if aufgehoben.any (Datum.le · antrag) then .ausgeschlossen
+  else if zahlungsplaene.all (Datum.le antrag ·) then .besteht
+  else if zahlungsplaene.any (Datum.le antrag ·) then .offen
+  else .ausgeschlossen
+
+/-- Zahlungsplan beantragt am 1. März 2027: Der Antrag geht bis zu diesem Tag. Kommt später ein zweiter Zahlungsplan, ist es dazwischen nicht geklärt. -/
+theorem io_abschoepfung_frist :
+    let r := rechtzeitig [⟨2027, 3, 1⟩] none
+    r ⟨2027, 3, 1⟩ = .besteht ∧ r ⟨2027, 3, 2⟩ = .ausgeschlossen ∧ rechtzeitig [] none ⟨2027, 3, 2⟩ = .besteht ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 2, 1⟩ = .besteht ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 5, 1⟩ = .offen ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 6, 1⟩ = .offen ∧ rechtzeitig [⟨2027, 3, 1⟩, ⟨2027, 6, 1⟩] none ⟨2027, 6, 2⟩ = .ausgeschlossen ∧
+    rechtzeitig [] (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .ausgeschlossen ∧ rechtzeitig [] (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .besteht := by
+  decide
+
+/-- Was in der Abtretungserklärung steht. -/
+structure Erklaerung where
+  /-- Für so viele Jahre ab Rechtskraft der Einleitung tritt der Schuldner ab. -/
+  jahre : Nat
+  /-- Er hat dieselben Bezüge schon früher abgetreten oder verpfändet. -/
+  fruehereAbtretung : Bool
+  /-- Die Erklärung weist darauf hin. -/
+  hinweis : Bool
+  deriving DecidableEq, Repr
+
+/-- § 199 Abs 2: Entspricht die Erklärung dem Plan?
+    * @key p199/abs2/satz3 -/
+def Erklaerung.passt (e : Erklaerung) (p : Plan) : Bool := decide (e.jahre = p.laufzeitJahre) && (!e.fruehereAbtretung || e.hinweis)
+
+/-- Drei Jahre reichen beim Abschöpfungsplan nicht. Wer seinen Lohn schon der Bank verpfändet hat, muss das sagen. -/
+theorem io_abschoepfung_erklaerung :
+    (⟨5, false, false⟩ : Erklaerung).passt .abschoepfungsplan = true ∧ (⟨3, false, false⟩ : Erklaerung).passt .abschoepfungsplan = false ∧ (⟨3, false, false⟩ : Erklaerung).passt .tilgungsplan = true ∧ (⟨5, true, false⟩ : Erklaerung).passt .abschoepfungsplan = false ∧ (⟨5, true, true⟩ : Erklaerung).passt .abschoepfungsplan = true := by
+  decide
+
+/-! ## Wann entschieden wird (§ 200) -/
+
+/-- Wie es um den Zahlungsplan steht. -/
+inductive Stand where
+  /-- Der Schuldner hat keinen angeboten. `ohneEinkommen`: Er hat voraussichtlich kein oder nur geringfügig pfändbares Einkommen (§ 194 Abs 1 Satz 3). -/
+  | keiner (ohneEinkommen : Wertung)
+  /-- Darüber ist noch nicht entschieden. -/
+  | anhaengig
+  /-- Er ist bestätigt. -/
+  | bestaetigt (rechtskraeftig : Bool)
+  /-- Er ist nicht angenommen oder nicht bestätigt. `zulaessig`: Er war zulässig. `vorschriften`: Die Verfahrensvorschriften sind beachtet worden. -/
+  | gescheitert (zulaessig vorschriften : Wertung)
+  /-- Kein Gläubiger hat eine Forderung angemeldet. -/
+  | ohneAnmeldung
+  deriving DecidableEq, Repr
+
+/-- Was mit dem Antrag auf das Abschöpfungsverfahren geschieht. -/
+inductive Schritt where
+  /-- Das Gericht entscheidet darüber. -/
+  | entscheiden
+  /-- Es darf noch nicht entscheiden. -/
+  | warten
+  /-- Der Antrag gilt als nicht gestellt. -/
+  | nichtGestellt
+  /-- Nicht geklärt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 200 Abs 1 mit RS0114757 und 46 R 627/11p.
+    * @key p200/abs1/satz1
+    * @key p200/abs1/satz2 -/
+def Stand.schritt : Stand → Schritt
+  | .keiner .nein | .anhaengig | .bestaetigt false => .warten
+  | .keiner _ => .offen
+  | .bestaetigt true => .nichtGestellt
+  | .ohneAnmeldung => .entscheiden
+  | .gescheitert zulaessig vorschriften => match zulaessig.und vorschriften with
+    | .ja => .entscheiden
+    | .nein => .warten
+    | .offen => .offen
+
+/-- Erst muss ein zulässiger Zahlungsplan scheitern. Ist er bestätigt, braucht es das Abschöpfungsverfahren nicht mehr. -/
+theorem io_abschoepfung_nach_zahlungsplan :
+    (Stand.gescheitert .ja .ja).schritt = .entscheiden ∧ (Stand.gescheitert .nein .ja).schritt = .warten ∧ (Stand.gescheitert .ja .nein).schritt = .warten ∧ (Stand.gescheitert .offen .ja).schritt = .offen ∧ Stand.anhaengig.schritt = .warten ∧ (Stand.bestaetigt false).schritt = .warten ∧ (Stand.bestaetigt true).schritt = .nichtGestellt ∧ Stand.ohneAnmeldung.schritt = .entscheiden ∧ (Stand.keiner .nein).schritt = .warten ∧ (Stand.keiner .ja).schritt = .offen ∧ (Stand.keiner .offen).schritt = .offen := by
+  decide
+
+/-- RS0115313: Kann ein ordnungsgemäß Geladener das nach der Tagsatzung noch bringen? `vorgebracht`: Er hat den Grund schon in der Tagsatzung genannt. Dann kann das Gericht für Belege noch eine Frist geben. -/
+def nachreichen (geladen vorgebracht : Bool) : Ausgang :=
+  if vorgebracht then .besteht else if geladen then .ausgeschlossen else .offen
+
+/-- Wer in der Tagsatzung schweigt, kann ein Hindernis nicht nachträglich geltend machen. Mit der Rechtskraft der Einleitung, hier am 15. Juli 2027, ist das Insolvenzverfahren aufgehoben; der Schuldner verfügt wieder, aber nur eingeschränkt.
+    * @key p200/abs4/satz1
+    * @key p200/abs4/satz3
+    * @nicht-modelliert p200/abs2/satz1: Ladung und Bekanntmachung der Tagsatzung.
+    * @nicht-modelliert p200/abs2/satz3: Verbindung mit der Tagsatzung über den Zahlungsplan.
+    * @nicht-modelliert p200/abs3: Bekanntmachung und Zustellung des Beschlusses.
+    * @nicht-modelliert p200/abs4/satz2: Anmerkung in der Insolvenzdatei. -/
+theorem io_abschoepfung_tagsatzung :
+    nachreichen true false = .ausgeschlossen ∧ nachreichen true true = .besteht ∧ nachreichen false false = .offen ∧
+    AufhebungWirkungen.verfuegung (some ⟨2027, 7, 15⟩) ⟨2027, 7, 14⟩ true = .nochNicht ∧ AufhebungWirkungen.verfuegung (some ⟨2027, 7, 15⟩) ⟨2027, 7, 15⟩ true = .eingeschraenkt := by
+  decide
+
+/-! ## Hindernisse (§ 201) -/
+
+/-- Weshalb der Schuldner verurteilt wurde. -/
+inductive Delikt where
+  /-- Betrügerische Krida (§ 156 StGB). -/
+  | betruegerischeKrida
+  /-- Begünstigung eines Gläubigers (§ 158 StGB). -/
+  | beguenstigung
+  /-- Vollstreckungsvereitelung (§ 162 StGB). -/
+  | vollstreckungsvereitelung
+  /-- Falsches Vermögensverzeichnis (§ 292a StGB). -/
+  | falschesVerzeichnis
+  /-- Eine andere Straftat, etwa Diebstahl. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Eine Verurteilung, wie sie sich aus dem Strafregister ergibt. -/
+structure Verurteilung where
+  /-- Die Straftat. -/
+  delikt : Delikt
+  /-- Das Urteil ist rechtskräftig. -/
+  rechtskraeftig : Bool
+  /-- Sie ist getilgt. Andere Verurteilungen können die Tilgung hinausschieben. -/
+  getilgt : Bool
+  /-- Sie unterliegt der beschränkten Auskunft aus dem Strafregister. -/
+  beschraenkt : Bool
+  deriving DecidableEq, Repr
+
+/-- § 201 Abs 1 Z 1, ebenso § 211 Abs 1 Z 1 und § 216: Schadet diese Verurteilung?
+    * @key p201/abs1/z1 -/
+def Verurteilung.schadet (v : Verurteilung) : Bool := v.delikt ≠ .andere && v.rechtskraeftig && !v.getilgt && !v.beschraenkt
+
+/-- Es schadet nur eine der vier Straftaten, und nur, solange sie im Strafregister voll aufscheint. -/
+theorem io_abschoepfung_verurteilung :
+    let v : Verurteilung := ⟨.betruegerischeKrida, true, false, false⟩
+    v.schadet = true ∧ ({ v with delikt := .beguenstigung }).schadet = true ∧ ({ v with delikt := .vollstreckungsvereitelung }).schadet = true ∧ ({ v with delikt := .falschesVerzeichnis }).schadet = true ∧ ({ v with delikt := .andere }).schadet = false ∧ ({ v with rechtskraeftig := false }).schadet = false ∧ ({ v with getilgt := true }).schadet = false ∧ ({ v with beschraenkt := true }).schadet = false := by
+  decide
+
+/-- Wie der Schuldner arbeitet (§ 201 Abs 1 Z 2a, § 210 Abs 1 Z 1). -/
+inductive Erwerb where
+  /-- Er arbeitet. `angemessen`: Die Arbeit entspricht dem, was von ihm zu erwarten ist. -/
+  | arbeitet (angemessen : Wertung)
+  /-- Er ist ohne Beschäftigung. `bemueht`: Er sucht Arbeit. `abgelehnt`: Er hat eine zumutbare Tätigkeit abgelehnt. -/
+  | ohne (bemueht abgelehnt : Wertung)
+  deriving DecidableEq, Repr
+
+/-- Verletzt er damit seine Pflicht? -/
+def Erwerb.verletzt : Erwerb → Wertung
+  | .arbeitet angemessen => angemessen.nicht
+  | .ohne bemueht abgelehnt => bemueht.nicht.oder abgelehnt
+
+/-- Tage, von denen aus gerechnet wird. -/
+structure Tage where
+  /-- Eröffnung des Insolvenzverfahrens. -/
+  eroeffnung : Datum
+  /-- Antrag auf Durchführung des Abschöpfungsverfahrens, eingelangt bei Gericht. -/
+  antrag : Datum
+  deriving DecidableEq, Repr
+
+/-- Was ein Gläubiger gegen die Einleitung vorbringt. `schuld`: Vorsatz oder grobe Fahrlässigkeit. -/
+inductive Hindernis where
+  /-- Verurteilungen (Abs 1 Z 1). -/
+  | verurteilt (l : List Verurteilung)
+  /-- Der Schuldner hat im Insolvenzverfahren Auskunfts- oder Mitwirkungspflichten verletzt, etwa Vermögen verschwiegen (Z 2). Später richtigstellen hilft nicht. -/
+  | pflichten (verletzt schuld : Wertung)
+  /-- Er hat während des Insolvenzverfahrens nicht angemessen gearbeitet oder gesucht (Z 2a). -/
+  | erwerb (e : Erwerb)
+  /-- Er war Organ einer Gesellschaft und hat in deren Insolvenz Pflichten verletzt (Z 2b). `bis`: Ende der Funktion; `none`, wenn er sie noch hat. -/
+  | organ (bis : Option Datum) (verletzt schuld : Wertung)
+  /-- Er hat an diesem Tag unverhältnismäßige Schulden gemacht oder Vermögen verschleudert (Z 3; Abs 2 Z 2). `geschmaelert`: Dadurch bekommen die Gläubiger weniger. -/
+  | verschwendet (tag : Datum) (geschmaelert schuld : Wertung)
+  /-- Er hat schriftlich falsche oder unvollständige Angaben über seine Lage gemacht, um die Leistung zu bekommen (Z 4). `glaeubigerWirkteMit`: Der Gläubiger hat vorsätzlich mitgewirkt. -/
+  | falscheAngaben (schuld glaeubigerWirkteMit : Wertung)
+  /-- Dem Zahlungsplan wurde die Bestätigung wegen einer Sonderabsprache versagt (Z 5; § 195 Z 3). -/
+  | sonderabsprache
+  /-- An diesem Tag wurde schon einmal ein Abschöpfungsverfahren eingeleitet (Z 6). -/
+  | frueher (eingeleitet : Datum) (ende : FrueheresEnde)
+  /-- Die offenkundige Zahlungsunfähigkeit wurde an diesem Tag bekannt gemacht (Abs 2 Z 1, Abs 3). `eigenerAntrag`: Tag, an dem der Schuldner selbst die Eröffnung beantragt hat. `unternehmen`: Er betrieb beim Vollzug davor ein Unternehmen. `massnahme`: Tag, an dem er etwas gegen die Zahlungsunfähigkeit oder zur Vorbereitung des Verfahrens unternommen hat. `neueSchulden`: Er hat bis zur Eröffnung neue Schulden gemacht, die er bei Fälligkeit nicht zahlen kann. -/
+  | offenkundig (bekannt : Datum) (eigenerAntrag : Option Datum) (unternehmen : Wertung) (massnahme : Option Datum) (neueSchulden : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 201 Abs 2 Z 1: Letzter der 30 Tage für den Antrag bei Gericht, am freien Tag verschoben. -/
+def dreissigTage (bekannt : Datum) : Nat := tagesfristEnde (argKalender .offen) bekannt.toTag 30
+
+/-- § 201 Abs 1 bis 3 mit § 279 Abs 3: Liegt das Hindernis bei diesem Plan vor?
+    * @key p201/abs1
+    * @key p201/abs1/z2
+    * @key p201/abs1/z2a
+    * @key p201/abs1/z2b
+    * @key p201/abs1/z3
+    * @key p201/abs1/z4
+    * @key p201/abs1/z5
+    * @key p201/abs1/z6
+    * @key p201/abs2
+    * @key p201/abs2/z1
+    * @key p201/abs2/z2
+    * @key p201/abs3 -/
+def Hindernis.liegtVor (p : Plan) (t : Tage) : Hindernis → Wertung
+  | .verurteilt l => Wertung.ofBool (l.any Verurteilung.schadet)
+  | .pflichten verletzt schuld => verletzt.und schuld
+  | .erwerb e => e.verletzt
+  | .organ bis verletzt schuld => (Wertung.ofBool (bis.all fun b => Datum.le t.eroeffnung (b.plusJahre 5))).und (verletzt.und schuld)
+  | .verschwendet tag geschmaelert schuld =>
+    (Wertung.ofBool (Datum.le tag t.antrag && Datum.le t.antrag (tag.plusJahre (if p = .tilgungsplan then 5 else 3)))).und (geschmaelert.und schuld)
+  | .falscheAngaben schuld glaeubigerWirkteMit => schuld.und glaeubigerWirkteMit.nicht
+  | .sonderabsprache => .ja
+  | .frueher eingeleitet ende => if Datum.lt t.antrag eingeleitet then .offen else (Wertung.ofBool (Datum.lt t.antrag (eingeleitet.plusJahre 20))).und ende.zaehlt
+  | .offenkundig bekannt eigenerAntrag unternehmen massnahme neueSchulden =>
+    let beantragt := Wertung.ofBool (eigenerAntrag.any fun x => x.toTag ≤ dreissigTage bekannt)
+    let ergriffen : Wertung := match massnahme with
+      | none => .nein
+      | some x => if x.toTag ≤ bekannt.toTag + 30 then .ja else if x.toTag ≤ dreissigTage bekannt then .offen else .nein
+    if p = .tilgungsplan then beantragt.nicht.und (unternehmen.nicht.und (ergriffen.und neueSchulden.nicht)).nicht else .nein
+
+/-- Eröffnet am 1. März 2027, Antrag am selben Tag. -/
+def tage : Tage := ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩⟩
+
+/-- Verschwiegenes Vermögen schadet bei Vorsatz und grober Fahrlässigkeit. Wer arbeitslos ist und sucht, hat nichts zu befürchten. Als früherer Geschäftsführer zählen die fünf Jahre vor der Eröffnung. -/
+theorem io_abschoepfung_pflichten :
+    let h := Hindernis.liegtVor .abschoepfungsplan tage
+    h (.pflichten .ja .ja) = .ja ∧ h (.pflichten .ja .nein) = .nein ∧ h (.pflichten .nein .ja) = .nein ∧ h (.erwerb (.arbeitet .ja)) = .nein ∧ h (.erwerb (.arbeitet .nein)) = .ja ∧ h (.erwerb (.ohne .ja .nein)) = .nein ∧ h (.erwerb (.ohne .nein .nein)) = .ja ∧ h (.erwerb (.ohne .ja .ja)) = .ja ∧
+    h (.organ none .ja .ja) = .ja ∧ h (.organ (some ⟨2022, 3, 1⟩) .ja .ja) = .ja ∧ h (.organ (some ⟨2022, 2, 28⟩) .ja .ja) = .nein ∧ h (.organ none .ja .nein) = .nein ∧ h (.organ none .nein .ja) = .nein ∧
+    h (.falscheAngaben .ja .nein) = .ja ∧ h (.falscheAngaben .ja .ja) = .nein ∧ h (.falscheAngaben .nein .nein) = .nein ∧ h .sonderabsprache = .ja ∧ h (.verurteilt [⟨.andere, true, false, false⟩, ⟨.falschesVerzeichnis, true, false, false⟩]) = .ja ∧ h (.verurteilt [⟨.andere, true, false, false⟩]) = .nein ∧ h (.verurteilt []) = .nein := by
+  decide
+
+/-- Luxuskauf am 1. März 2024: Beim Abschöpfungsplan zählt er noch genau bis zum Antrag am 1. März 2027. Beim Tilgungsplan zählen fünf Jahre. Ein Kauf am Tag nach dem Antrag zählt nicht. -/
+theorem io_abschoepfung_verschwendung :
+    let a := Hindernis.liegtVor .abschoepfungsplan tage
+    let t := Hindernis.liegtVor .tilgungsplan tage
+    a (.verschwendet ⟨2024, 3, 1⟩ .ja .ja) = .ja ∧ a (.verschwendet ⟨2024, 2, 29⟩ .ja .ja) = .nein ∧ t (.verschwendet ⟨2024, 2, 29⟩ .ja .ja) = .ja ∧ t (.verschwendet ⟨2022, 3, 1⟩ .ja .ja) = .ja ∧ t (.verschwendet ⟨2022, 2, 28⟩ .ja .ja) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .nein .ja) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .ja .nein) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .ja .offen) = .offen ∧ a (.verschwendet ⟨2027, 3, 1⟩ .ja .ja) = .ja ∧ a (.verschwendet ⟨2027, 3, 2⟩ .ja .ja) = .nein ∧ t (.verschwendet ⟨2027, 3, 2⟩ .ja .ja) = .nein := by
+  decide
+
+/-- Bekannt gemacht am 28. Jänner 2027: Der 30. Tag ist ein Samstag, also ist für den Antrag bis Montag, 1. März, Zeit. Wer kein Unternehmen hat, dem genügt eine Beratung in dieser Zeit, wenn er keine neuen Schulden macht; ob sie noch am Montag genügt, ist nicht geklärt. Beim Abschöpfungsplan spielt das alles keine Rolle. -/
+theorem io_abschoepfung_dreissig_tage :
+    let h := Hindernis.liegtVor .tilgungsplan tage
+    let b : Datum := ⟨2027, 1, 28⟩
+    h (.offenkundig b (some ⟨2027, 3, 1⟩) .ja none .nein) = .nein ∧ h (.offenkundig b (some ⟨2027, 3, 2⟩) .ja none .nein) = .ja ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 17⟩) .ja none .nein) = .nein ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 18⟩) .ja none .nein) = .ja ∧ h (.offenkundig b none .ja (some ⟨2027, 2, 5⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 27⟩) .nein) = .nein ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 1⟩) .nein) = .offen ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 2⟩) .nein) = .ja ∧ h (.offenkundig ⟨2027, 1, 18⟩ none .nein (some ⟨2027, 2, 17⟩) .nein) = .nein ∧ h (.offenkundig ⟨2027, 1, 18⟩ none .nein (some ⟨2027, 2, 18⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 5⟩) .ja) = .ja ∧ h (.offenkundig b none .nein none .nein) = .ja ∧ h (.offenkundig b none .offen (some ⟨2027, 2, 5⟩) .nein) = .offen ∧
+    Hindernis.liegtVor .abschoepfungsplan tage (.offenkundig b none .ja none .ja) = .nein := by
+  decide +kernel
+
+/-- Eingeleitet am 1. März 2007, neuer Antrag am 1. März 2027: Die zwanzig Jahre sind vorbei, einen Tag früher noch nicht. Beim Zahlungsplan sind es zehn. Endete das alte Verfahren ohne Restschuldbefreiung, weil die frühere Quote nicht erreicht war, gibt es keine Sperre. -/
 theorem abschoepfung_sperre_laenger_als_zahlungsplan_sperre :
-    Schuldenregulierung.inZehnJahren (some (⟨2015, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein ∧
-    innerhalbSperre { jahreSeitAbschoepfung := some 11 } = true ∧
-    Schuldenregulierung.inZehnJahren (some (⟨2017, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
-    innerhalbSperre { jahreSeitAbschoepfung := some 9 } = true ∧
-    innerhalbSperre { jahreSeitAbschoepfung := some 20 } = false := by
+    let h := Hindernis.liegtVor .abschoepfungsplan tage
+    h (.frueher ⟨2007, 3, 1⟩ .restschuldbefreiung) = .nein ∧ h (.frueher ⟨2007, 3, 2⟩ .restschuldbefreiung) = .ja ∧ h (.frueher ⟨2015, 3, 1⟩ .eingestellt) = .ja ∧ h (.frueher ⟨2015, 3, 1⟩ .ohneBefreiung) = .nein ∧ h (.frueher ⟨2025, 3, 1⟩ .laeuft) = .offen ∧ h (.frueher ⟨2027, 3, 1⟩ .eingestellt) = .ja ∧ h (.frueher ⟨2027, 3, 2⟩ .eingestellt) = .offen ∧
+    Schuldenregulierung.inZehnJahren (some (⟨2015, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
   decide
 
-/-- Befund (§ 201 Abs 4): Ohne glaubhaft gemachten Antrag eines Insolvenzgläubigers wird nie abgewiesen,
-    auch nicht bei einem Einleitungshindernis. -/
-theorem ohne_glaeubigerantrag_keine_abweisung (h : Hindernisse) (k : Bool) :
-    entscheide h false k ≠ .abgewiesen := by
+/-- § 200 Abs 2 Satz 2: Muss das Gericht in der Tagsatzung von sich aus über dieses Hindernis berichten?
+    * @key p200/abs2/satz2 -/
+def Hindernis.berichtet : Hindernis → Bool
+  | .verurteilt _ | .sonderabsprache | .frueher _ _ => true
+  | _ => false
+
+/-! ## Einleitung (§ 201 Abs 4, § 202) -/
+
+/-- Ein Hindernis, das jemand geltend macht. -/
+structure Einwand where
+  /-- Worum es geht. -/
+  hindernis : Hindernis
+  /-- Ein Insolvenzgläubiger beantragt deshalb die Abweisung. -/
+  vonInsolvenzglaeubiger : Bool
+  /-- Er hat es glaubhaft gemacht. -/
+  glaubhaft : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 201 Abs 4 mit 13 R 205/05b: Führt der Einwand zur Abweisung? Das Gericht prüft nach der Bescheinigung selbst, ob das Hindernis vorliegt.
+    * @key p201/abs4/satz1
+    * @key p201/abs4/satz2 -/
+def Einwand.greift (p : Plan) (t : Tage) (e : Einwand) : Wertung :=
+  if e.vonInsolvenzglaeubiger then e.glaubhaft.und (e.hindernis.liegtVor p t) else .nein
+
+/-- Was das Gericht über den Antrag entscheidet. -/
+inductive Entscheidung where
+  /-- Es leitet das Abschöpfungsverfahren ein. -/
+  | eingeleitet
+  /-- Es weist den Antrag wegen eines Hindernisses ab. -/
+  | abgewiesen
+  /-- Es leitet nicht ein, weil die Kosten voraussichtlich nicht gedeckt sind. -/
+  | kostenNichtGedeckt
+  /-- Diesen Plan gibt es für den Schuldner nicht (§ 283 Abs 9). -/
+  | planNichtMoeglich
+  /-- Nicht geklärt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 202 Abs 1 mit § 201: Entscheidung über einen Plan. `kostenGedeckt`: Was der Treuhänder bekommen wird, deckt voraussichtlich die Kosten; das prüft das Gericht selbst. `none`: Der Antrag langte vor dem 17. Juli 2021 ein.
+    * @key p202/abs1 -/
+def entscheide (verbraucher : Bool) (t : Tage) (p : Plan) (einwaende : List Einwand) (kostenGedeckt : Wertung) : Option Entscheidung :=
+  if Datum.lt t.antrag ⟨2021, 7, 17⟩ then none
+  else some (if p ∉ offenePlaene verbraucher t.antrag then .planNichtMoeglich
+    else match einwaende.foldr (fun e w => (e.greift p t).oder w) .nein, kostenGedeckt with
+      | .ja, _ => .abgewiesen
+      | .nein, .ja => .eingeleitet
+      | .nein, .nein => .kostenNichtGedeckt
+      | _, _ => .offen)
+
+/-- Vor zwölf Jahren gab es schon ein Verfahren: Abgewiesen wird nur, wenn ein Insolvenzgläubiger das beantragt und glaubhaft macht. -/
+theorem io_abschoepfung_einleitung :
+    let e := entscheide true tage .abschoepfungsplan
+    let h : Einwand := ⟨.frueher ⟨2015, 3, 1⟩ .restschuldbefreiung, true, .ja⟩
+    e [] .ja = some .eingeleitet ∧ e [h] .ja = some .abgewiesen ∧ e [{ h with vonInsolvenzglaeubiger := false }] .ja = some .eingeleitet ∧ e [{ h with glaubhaft := .nein }] .ja = some .eingeleitet ∧ e [{ h with glaubhaft := .offen }] .ja = some .offen ∧ e [{ h with glaubhaft := .nein }, h] .ja = some .abgewiesen ∧ e [] .nein = some .kostenNichtGedeckt ∧ e [] .offen = some .offen ∧ e [h] .nein = some .abgewiesen ∧
+    entscheide true tage .tilgungsplan [] .ja = some .planNichtMoeglich ∧ entscheide false tage .tilgungsplan [] .ja = some .eingeleitet ∧ entscheide true ⟨⟨2021, 6, 1⟩, ⟨2021, 7, 16⟩⟩ .abschoepfungsplan [] .ja = none ∧ entscheide true ⟨⟨2021, 6, 1⟩, ⟨2021, 7, 17⟩⟩ .abschoepfungsplan [] .ja = some .eingeleitet ∧
+    [Hindernis.verurteilt [], .sonderabsprache, .frueher ⟨2015, 3, 1⟩ .eingestellt, .pflichten .ja .ja].map Hindernis.berichtet = [true, true, true, false] := by
+  decide
+
+/-- Wer nie einen Antrag eines Insolvenzgläubigers gegen sich hat, wird nicht abgewiesen, welche Hindernisse es auch gibt. -/
+theorem ohne_glaeubigerantrag_keine_abweisung (b : Bool) (t : Tage) (p : Plan) (l : List Einwand) (k : Wertung) (h : ∀ e ∈ l, e.vonInsolvenzglaeubiger = false) :
+    entscheide b t p l k ≠ some .abgewiesen := by
+  have hf : l.foldr (fun e w => (e.greift p t).oder w) .nein = .nein := by
+    induction l with
+    | nil => rfl
+    | cons a l ih =>
+      have ha : a.greift p t = .nein := by simp [Einwand.greift, h a (by simp)]
+      rw [List.foldr_cons, ih fun e he => h e (by simp [he]), ha]; rfl
   unfold entscheide
-  cases k <;> simp
+  rw [hf]
+  split
+  · simp
+  · split
+    · simp
+    · cases k <;> simp
 
-/-- Befund (§ 213 Abs 1): Ein eingestelltes Verfahren führt nie zur Restschuldbefreiung. -/
-theorem eingestellt_keine_restschuldbefreiung (p : Plan) (j : Nat) (b : Bool) :
-    restschuldbefreiung p j b true = false := by
-  simp [restschuldbefreiung]
+/-- Der Schuldner nennt mehrere Pläne der Reihe nach, etwa zuerst den Tilgungsplan und für den Fall, dass er scheitert, den Abschöpfungsplan (ErläutRV 950 BlgNR XXVII. GP). Welcher wird eingeleitet, und wie endet es sonst? -/
+def entscheideDerReihe (verbraucher : Bool) (t : Tage) (einwaende : List Einwand) (kostenGedeckt : Plan → Wertung) : List Plan → Option (Plan × Entscheidung)
+  | [] => none
+  | p :: rest => match entscheide verbraucher t p einwaende (kostenGedeckt p) with
+    | none => none
+    | some .eingeleitet => some (p, .eingeleitet)
+    | some .offen => some (p, .offen)
+    | some e => if rest = [] then some (p, e) else entscheideDerReihe verbraucher t einwaende kostenGedeckt rest
 
-/-- Befund: Nach Ablauf der Laufzeit (ohne Einstellung) folgt die Restschuldbefreiung, und zwar
-    unabhängig davon, ob alle Gläubiger befriedigt wurden. -/
-theorem nach_laufzeit_restschuldbefreiung (p : Plan) (j : Nat) (b : Bool) (h : p.laufzeitJahre ≤ j) :
-    restschuldbefreiung p j b false = true := by
-  simp [restschuldbefreiung, h]
+/-- Eine Unternehmerin hat vor vier Jahren Vermögen verschleudert: Der Tilgungsplan scheitert, der Abschöpfungsplan geht. Hat sie nur den Tilgungsplan beantragt, ist sie abgewiesen. -/
+theorem io_abschoepfung_zweiter_plan :
+    let h : Einwand := ⟨.verschwendet ⟨2023, 3, 1⟩ .ja .ja, true, .ja⟩
+    let d := fun l => entscheideDerReihe false tage l (fun _ => .ja)
+    d [h] [.tilgungsplan, .abschoepfungsplan] = some (.abschoepfungsplan, .eingeleitet) ∧ d [h] [.tilgungsplan] = some (.tilgungsplan, .abgewiesen) ∧ d [] [.tilgungsplan, .abschoepfungsplan] = some (.tilgungsplan, .eingeleitet) ∧ d [{ h with glaubhaft := .offen }] [.tilgungsplan, .abschoepfungsplan] = some (.tilgungsplan, .offen) ∧ d [] [] = none ∧
+    entscheideDerReihe true tage [] (fun p => Wertung.ofBool (p = .tilgungsplan)) [.abschoepfungsplan, .tilgungsplan] = some (.tilgungsplan, .planNichtMoeglich) ∧
+    entscheideDerReihe true tage [] (fun _ => .ja) [.tilgungsplan, .abschoepfungsplan] = some (.abschoepfungsplan, .eingeleitet) ∧ entscheideDerReihe true ⟨⟨2021, 6, 1⟩, ⟨2021, 7, 16⟩⟩ [] (fun _ => .ja) [.abschoepfungsplan] = none := by
+  decide
 
-/-- Befund (§ 211 Abs 1 Z 2): Ohne Verschulden keine Einstellung wegen der sonstigen
-    Obliegenheitsverletzung. -/
-theorem einstellung_z2_braucht_verschulden (a v b : Bool) :
-    einstellungNachObliegenheit a v b false = false := by
-  simp [einstellungNachObliegenheit]
+/-- Was der Schuldner bei der Einleitung verdient. -/
+inductive Bezug where
+  /-- Nichts, einen unpfändbaren Bezug oder einen, der den Freibetrag nicht übersteigt. -/
+  | nichtsPfaendbares
+  /-- Einen Bezug mit pfändbarem Teil. -/
+  | pfaendbar
+  deriving DecidableEq, Repr
 
-/-- Befund (§ 211 Abs 1 Z 1): Fällt der Fall unter Z 1 (Verurteilung oder neue Schulden nach § 210 Abs 1
-    Z 8), wird auf Antrag eingestellt, auch ohne Verschulden und ohne Beeinträchtigung. -/
-theorem einstellung_z1_ohne_verschulden (v b s : Bool) :
-    einstellung true true v b s = true := by
-  simp [einstellung]
+/-- § 202 Abs 2 Satz 2: Muss das Gericht dem Schuldner Berichte über seine Arbeitssuche auftragen? `kannVerletzung`: Dass er nichts Pfändbares hat, kann daran liegen, dass er sich nicht genug um Arbeit bemüht.
+    * @key p202/abs2/satz2 -/
+def berichtspflicht (b : Bezug) (kannVerletzung : Wertung) : Wertung :=
+  match b with
+  | .nichtsPfaendbares => kannVerletzung
+  | .pfaendbar => .nein
 
-/-- Befund (§ 211 Abs 1): Ohne Antrag eines Insolvenzgläubigers keine Einstellung nach Abs 1, auch nicht
-    nach Z 1. -/
-theorem einstellung_braucht_antrag (z v b s : Bool) :
-    einstellung false z v b s = false := by
-  simp [einstellung]
+/-- Bei einer Mindestpensionistin gibt es nichts zu berichten, bei einem Arbeitslosen mit 40 schon. -/
+theorem io_abschoepfung_berichte : berichtspflicht .nichtsPfaendbares .ja = .ja ∧ berichtspflicht .nichtsPfaendbares .nein = .nein ∧ berichtspflicht .pfaendbar .ja = .nein := by
+  decide
 
-/-- Befund (§ 203 Abs 1): Es wird genau das Eingegangene verteilt (Masse, Kosten und Insolvenzgläubiger
-    zusammen sind der Betrag), und Masse und Kosten bekommen nie mehr als ihre Forderung. -/
-theorem verteilung_summe_hoechstens_betrag (betrag m k : Nat) :
-    (verteile betrag m k).masse + (verteile betrag m k).kosten + (verteile betrag m k).glaeubiger
-      = betrag ∧
-    (verteile betrag m k).masse ≤ m ∧ (verteile betrag m k).kosten ≤ k := by
-  unfold verteile
-  simp
-  omega
+/-- Wer Treuhänder werden soll. -/
+inductive Kandidat where
+  /-- Ein bevorrechteter Gläubigerschutzverband. -/
+  | glaeubigerschutzverband
+  /-- Ein Rechtspfleger desselben Gerichts. -/
+  | rechtspflegerDesGerichts
+  /-- Jemand anderer. `geeignet`: verlässlich und unabhängig. -/
+  | andere (geeignet : Wertung)
+  deriving DecidableEq, Repr
 
-/-- Befund (§ 203 Abs 1, Vorrang): Die Kosten bekommen erst etwas, wenn die Masseforderungen voll gedeckt
-    sind; die Insolvenzgläubiger erst, wenn auch die Kosten voll gedeckt sind. -/
-theorem verteilung_vorrang (betrag m k : Nat) :
-    (0 < (verteile betrag m k).kosten → (verteile betrag m k).masse = m) ∧
-    (0 < (verteile betrag m k).glaeubiger →
-      (verteile betrag m k).masse = m ∧ (verteile betrag m k).kosten = k) := by
-  unfold verteile
-  simp
-  omega
+/-- § 202 Abs 2 und 3 mit 46 R 499/06g: Kann das Gericht ihn bestellen?
+    * @key p202/abs2/satz1
+    * @key p202/abs3 -/
+def Kandidat.bestellbar : Kandidat → Ausgang
+  | .glaeubigerschutzverband | .andere .ja => .besteht
+  | .rechtspflegerDesGerichts | .andere .nein => .ausgeschlossen
+  | .andere .offen => .offen
 
-/-- Befund: Je mehr eingeht, desto mehr bekommen die Insolvenzgläubiger (nie weniger), wenn Masse
-    und Kosten gleich bleiben. -/
-theorem glaeubiger_bekommen_nie_weniger (b1 b2 m k : Nat) (h : b1 ≤ b2) :
-    (verteile b1 m k).glaeubiger ≤ (verteile b2 m k).glaeubiger := by
-  unfold verteile
-  simp
-  omega
+/-- Meist wird es ein Gläubigerschutzverband. -/
+theorem io_abschoepfung_treuhaender : Kandidat.glaeubigerschutzverband.bestellbar = .besteht ∧ Kandidat.rechtspflegerDesGerichts.bestellbar = .ausgeschlossen ∧ (Kandidat.andere .ja).bestellbar = .besteht ∧ (Kandidat.andere .nein).bestellbar = .ausgeschlossen ∧ (Kandidat.andere .offen).bestellbar = .offen := by
+  decide
 
 end AustrianLawLean.IO.Abschoepfung

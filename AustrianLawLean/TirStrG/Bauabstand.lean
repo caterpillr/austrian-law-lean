@@ -98,7 +98,7 @@ Zu den modellierten Abständen nach Abs 2 bis 4 wurde keine Entscheidung gefunde
 * **Abs 4 Satz 3 und 4 (schriftlich, Beschränkungen):** nicht modelliert.
 * **Ob die Schutzinteressen beeinträchtigt werden:** Die fünf Wertungen sind Eingaben, das Modell prüft sie nicht; das Ermessen („kann … zustimmen“) steckt in der Tatsache ‚zustimmungErteilt‘.
 * **Abs 6 (Beseitigung) und Abs 7 (Einfriedung):** nicht modelliert; das Modell beschreibt die Folge nicht. Dass Abs 6 Abs 2 Satz 1 nicht nennt, ist eine Wortlautfrage (siehe Befund zu Landesstraßen B).
-* **§ 50 (Ablagerungen und Bäume an Straßen):** eigener Abstand von 5 m, nicht modelliert.
+* **§ 50 (Ablagerungen und Bäume an Straßen):** eigener Abstand von 5 m, in `TirStrG.Anrainer`.
 -/
 
 -- Modultabelle: §§ 2, 49 Tiroler Straßengesetz, VwGH Ra 2016/06/0113 | `mindest_tabelle`, `zustimmung_untergrenze_gebaeude`, `zustimmung_ohne_untergrenze_lesart`, `einfriedung_landes_l_einzelfall`, `einfriedung_landes_b_lesart`, `einfriedung_uebrige_lesart`, `pruefe_monoton_exakt`

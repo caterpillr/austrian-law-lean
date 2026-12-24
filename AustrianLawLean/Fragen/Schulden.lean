@@ -1,7 +1,7 @@
 import AustrianLawLean.EO.Existenzminimum
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.IO.Schuldenregulierung
-import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.Restschuldbefreiung
 import AustrianLawLean.VKrG.Verbraucherkredit
 
 /-!
@@ -58,7 +58,7 @@ open IO.Abschoepfung in
 theorem frage_privatkonkurs_dauer :
     offenePlaene true { jahr := 2026, monat := 12, tag := 4 } = [.abschoepfungsplan] ∧
     Plan.laufzeitJahre .abschoepfungsplan = 5 ∧
-    restschuldbefreiung .abschoepfungsplan 5 false false = true := by
+    IO.Restschuldbefreiung.laufzeitEnde ⟨2027, 3, 1⟩ .abschoepfungsplan = ⟨2032, 3, 1⟩ := by
   decide
 
 /-! ## Verbraucherkredit -/

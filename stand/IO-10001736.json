@@ -116,8 +116,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ],
+      "historisch": [
+        "NOR40118520",
+        "NOR40194016"
       ]
     },
     {
@@ -143,8 +147,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ],
+      "historisch": [
+        "NOR40118522",
+        "NOR40194017",
+        "NOR40233190"
       ]
     },
     {
@@ -157,8 +166,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ],
+      "historisch": [
+        "NOR40030221"
       ]
     },
     {
@@ -171,8 +183,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
         "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ],
+      "historisch": [
+        "NOR40118523",
+        "NOR40194018"
       ]
     },
     {
@@ -185,7 +202,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/IO/Abschoepfung.lean"
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ],
+      "historisch": [
+        "NOR40118530",
+        "NOR40194019"
       ]
     },
     {
@@ -198,7 +220,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/IO/Abschoepfung.lean"
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
       ]
     },
     {
@@ -211,8 +234,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Lohnpfaendung.lean",
         "AustrianLawLean/IO/Abschoepfung.lean",
-        "AustrianLawLean/Faelle/Lohnpfaendung.lean"
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ],
+      "historisch": [
+        "NOR40118533",
+        "NOR40194020"
       ]
     },
     {
@@ -227,8 +255,12 @@
       "dateien": [
         "AustrianLawLean/Faelle/Lohnpfaendung.lean",
         "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean",
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean",
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean",
         "AustrianLawLean/IO/Insolvenzforderungen.lean",
         "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean",
+        "AustrianLawLean/IO/Restschuldbefreiung.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean",
         "AustrianLawLean/IO/Verwalterbestellung.lean",
         "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
@@ -1191,6 +1223,7 @@
         "AustrianLawLean/IO/Entlohnungsverfahren.lean",
         "AustrianLawLean/IO/Eroeffnungsantrag.lean",
         "AustrianLawLean/IO/Forderungsanmeldung.lean",
+        "AustrianLawLean/IO/InsolvenzInternational.lean",
         "AustrianLawLean/IO/Insolvenzgericht.lean",
         "AustrianLawLean/IO/Insolvenzkonzern.lean",
         "AustrianLawLean/IO/Sicherung.lean"
@@ -1694,7 +1727,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean",
         "AustrianLawLean/IO/AufhebungWirkungen.lean"
+      ],
+      "historisch": [
+        "NOR40118526"
       ]
     },
     {
@@ -1707,6 +1744,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean",
         "AustrianLawLean/IO/Kostendeckung.lean",
         "AustrianLawLean/IO/PrivatinsolvenzEigenverwaltung.lean",
         "AustrianLawLean/IO/PrivatinsolvenzEinkommen.lean",
@@ -4115,7 +4154,338 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean",
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean",
+        "AustrianLawLean/IO/Restschuldbefreiung.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "209",
+      "dokumentnummer": "NOR40118529",
+      "hash": "sha256:14662d45e76dbd4bc64aa5df1ca9908584b4ec2626d54e95d6fa9698ceac863d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40236988",
+      "hash": "sha256:5b226f4184d07e4041a85e4a2a2fd72950989e9cb992106176ff5accb6b2e006",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ],
+      "historisch": [
+        "NOR40118524"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40236990",
+      "hash": "sha256:83bbeb5037b79357b5fe7ccb828e99600ab42560b010cde3506cb5c851d750c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ],
+      "historisch": [
+        "NOR40118527"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40118532",
+      "hash": "sha256:67dc201c4621a9621a31162568c11f659ff57de0720365c8f7815adc3a4eaae1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "210a",
+      "dokumentnummer": "NOR40236992",
+      "hash": "sha256:26928a0138d607b6586b2f98f2cf372dec284f959a7d0c8f473f6a29b084978a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ],
+      "historisch": [
+        "NOR40214127"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "208",
+      "dokumentnummer": "NOR40118528",
+      "hash": "sha256:14506056abd51907c6cc0503a2465900de61abdb4c637bac2862a4079c1f5aaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40233191",
+      "hash": "sha256:581419a347efdb9237920fae0d2fe7ac770d1ec385b58ea01aecaf74fa1eaf07",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ],
+      "historisch": [
+        "NOR40118525"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "215",
+      "dokumentnummer": "NOR12037296",
+      "hash": "sha256:f4d9d7b6361e40de10d5d86714b90996a0aa5a4cce17f7d8c1e4d9adf60430c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "214",
+      "dokumentnummer": "NOR40118534",
+      "hash": "sha256:c115c51befbc1f92ed963e392adce158e10d4e2263af36475e73088c29233d8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40194077",
+      "hash": "sha256:9ac31a9ee35b3b111526d86bc0f020bf288326a71b9b3bd39e078df6544a6d52",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "216",
+      "dokumentnummer": "NOR40236995",
+      "hash": "sha256:0022ee63f154eed0902be214a9b8881490c75a1031e8ce47ce9ff0689ad214bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ],
+      "historisch": [
+        "NOR40118535"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "217",
+      "dokumentnummer": "NOR40194023",
+      "hash": "sha256:6beac8ae58b61af2296e3aee5654b28407e2afc260f5d4f7d353d95c0cfafcb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "218",
+      "dokumentnummer": "NOR40194024",
+      "hash": "sha256:0fe52e5716684aa8b98b97b56c1df45a2a99e67f8296ae05efac483da0c596be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "219",
+      "dokumentnummer": "NOR40194025",
+      "hash": "sha256:28127b290b993d25237654140beeb8315e368d53ed8407f4c66051d32160f756",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220",
+      "dokumentnummer": "NOR40194026",
+      "hash": "sha256:61a68721b01fc1510359b2626205b65b985af15bb33223f4bc3b1cd6467c849b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220a",
+      "dokumentnummer": "NOR40194028",
+      "hash": "sha256:3ca407f3fc84baf061463a919533e508c2336912f7057cf5a81a0494dd7ed2a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220b",
+      "dokumentnummer": "NOR40194029",
+      "hash": "sha256:49c875f0469e9b56d2c8b512c18f08ec94cbebb5fe20e6481b6521f2a664b866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220c",
+      "dokumentnummer": "NOR40194030",
+      "hash": "sha256:dc785a9b6e47ccb417e181ed02c9a98e10b18c3ccc4a5fe4fccc825ead22124f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220d",
+      "dokumentnummer": "NOR40194031",
+      "hash": "sha256:4efeb249808da5206ab9f4645967adea1a0dc46172abbb7d1ddcf5ddc0ac0d34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220e",
+      "dokumentnummer": "NOR40194032",
+      "hash": "sha256:5455ce1d8010be471fc96db05fd4f27d2db1372455f1199c195ef2a631e08905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220f",
+      "dokumentnummer": "NOR40194033",
+      "hash": "sha256:5b957790785fa9dbd6dfb3791907271dae9a6c07de92c841c66c2663fd949782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220g",
+      "dokumentnummer": "NOR40194034",
+      "hash": "sha256:3f77e28c051d0bde53b2e51cd7d2296a80477e9ec9b9379dee9ee82fe08a17fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220h",
+      "dokumentnummer": "NOR40194035",
+      "hash": "sha256:bcf5c1ce13972ed8ab6adc175af5d601d9136c111b9de2d970f318c2039df9ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "220i",
+      "dokumentnummer": "NOR40194036",
+      "hash": "sha256:f3c8b7bcda416abf262f4083ffb3ebc313beca0d8acd2cea26956309f4924c97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
       ]
     }
   ],
@@ -4125,8 +4495,8 @@
       "norm": "IO §199",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/IO/Schuldenregulierung.lean",
-        "AustrianLawLean/IO/Abschoepfung.lean"
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/Schuldenregulierung.lean"
       ]
     },
     {
@@ -4142,7 +4512,8 @@
       "norm": "IO §211",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/IO/Abschoepfung.lean"
+        "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
       ]
     },
     {
@@ -9300,6 +9671,758 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/IO/ZahlungsplanAenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §199",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §199",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §200",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §200",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §200",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §201",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §201",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §201",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §202",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §202",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §202",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Abschoepfung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §203",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §203",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §203",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §204",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §204",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §204",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §207",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §207",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §207",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §209",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §209",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §209",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungTreuhaender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §210",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §210",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §210",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §210a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §210a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §210a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §211",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §211",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §212",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §212",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §212",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §205",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §205",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §205",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §206",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §206",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §206",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §208",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §208",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §208",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/AbschoepfungGlaeubiger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §213",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §213",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §213",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §214",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §214",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §214",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §215",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §215",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §215",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §216",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §216",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §216",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/Restschuldbefreiung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §217",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §217",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §217",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §218",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §218",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §218",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §219",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §219",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §219",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220c",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220c",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220d",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220d",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220d",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220e",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220e",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220e",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220f",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220f",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220g",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220g",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220h",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220h",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220h",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220i",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220i",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IO §220i",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/IO/InsolvenzInternational.lean"
       ]
     }
   ]

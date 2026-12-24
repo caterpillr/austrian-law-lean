@@ -61,6 +61,7 @@
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
+        "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean"
       ]
@@ -93,6 +94,19 @@
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
       ],
       "notiz": "nur Abs 1 (Auszug) zitiert"
+    },
+    {
+      "kurz": "ARG",
+      "gesetzesnummer": "10008541",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40213425",
+      "hash": "sha256:00f124a2b7ecff551e3598b42f72fa2799ce426d3a562c273eef6d5c996e47be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FeiertagsruheG/Feiertage.lean"
+      ]
     }
   ],
   "judikatur": [
