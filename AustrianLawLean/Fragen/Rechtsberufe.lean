@@ -11,6 +11,8 @@ import AustrianLawLean.NO.Bekanntmachung
 import AustrianLawLean.NO.NotariatsaktOnline
 import AustrianLawLean.NO.NotariatsaktSprache
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.Herausgabe
+import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
@@ -18,11 +20,11 @@ import AustrianLawLean.WTBG.Disziplinar
 /-!
 # Fragen: Rechtsanwälte, Notare und Wirtschaftstreuhänder
 
-Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den acht Notariatsfragen am Ende der 24. Dezember 2026.
+Beispielfragen an die Module von AP 157 (Rechtsanwaltsordnung, Notariatsordnung, Wirtschaftstreuhandberufsgesetz 2017). Die Antworten gelten im Modell (siehe Dateikopf der Module); der Stand ist der 9. Dezember 2026, bei den elf Notariatsfragen am Ende der 24. Dezember 2026.
 Eine Frage betrifft die zum 1. Jänner 2028 kundgemachte Fassung der RAO und stellt beide Fassungen gegenüber. Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Dreizehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`
+-- Modultabelle: Sechzehn Fragen: Quota litis, Mindestsumme der Rechtsanwalts-GmbH, Fassung 2028, Ersatzuntersagung bei 25 000 Euro, Notar und 3 600 Euro, Exekution aus dem Notariatsakt, Vertretung durch den Notar, Verwandtschaft mit dem Notar, Ablehnung eines Auftrags, Ausweis und Herkunft des Geldes, Notariatsakt per Video, Notar bei wenig Deutsch, Zugang einer Erklärung beweisen, Testament beim Notar zu Lebzeiten, zweite Ausfertigung, Geld beim Notar | `frage_quota_litis`, `frage_gmbh_summe`, `frage_mitteilung_2028`, `frage_ersatzuntersagung_25000`, `frage_notar_3600`, `frage_exekution_notariatsakt`, `frage_notar_vor_gericht`, `frage_notar_verwandt`, `frage_notar_ablehnen`, `frage_notar_ausweis`, `frage_notar_video`, `frage_notar_deutsch`, `frage_notar_zugang`, `frage_notar_testament_einsicht`, `frage_notar_zweite_ausfertigung`, `frage_notar_geld`
 
 namespace AustrianLawLean.Fragen.Rechtsberufe
 
@@ -184,6 +186,49 @@ theorem frage_notar_zugang :
     ersatzweg85 ⟨2026, 12, 24⟩ .nichtAnzutreffen false = some ⟨true, .besteht, .besteht⟩ ∧
     antwortAufnehmen83 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen ∧
     offeneAufgaben835 ⟨2026, 12, 24⟩ ⟨true, true, true⟩ [.hinweisMitVermerk, .identitaetAngeben] = some [.fortsetzungNachFristablauf] := by
+  decide
+
+/-! ## Notare: Testament, Ausfertigungen, Geld -/
+
+open NO.Herausgabe in
+/-- **Frage:** Ich habe mein Testament beim Notar als Notariatsakt gemacht. Kann meine Schwester zu meinen Lebzeiten hineinschauen oder eine Kopie bekommen?
+    **Antwort:** Eine Kopie nicht (§ 96 Notariatsordnung): Solange Sie leben, bekommen Ausfertigungen und Abschriften nur Sie selbst oder jemand mit einer beglaubigten, auf dieses Geschäft lautenden Vollmacht von Ihnen. Auch Einsicht bekommt sie ohne Ihre Zustimmung und ohne eigenes rechtliches Interesse nicht.
+    Hat sie ein rechtliches Interesse, sagt das Gesetz zur Einsicht nichts Eindeutiges. Nach Ihrem Tod gibt es Kopien erst, wenn der Gerichtskommissär das Testament übernommen hat. Angenommen ist: ein Notariatsakt, kein eigenhändiges Testament, und Ihre Schwester ist selbst nicht daran beteiligt. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Sagen Sie dem Notar, wem Sie Zugang geben wollen. Zu Ihren Lebzeiten bekommt ohne Ihre Vollmacht niemand eine Kopie. -/
+theorem frage_notar_testament_einsicht :
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einfacheAbschrift ⟨false, false, false, false, false⟩
+      ⟨false, false, false, false, false, false, false, .ja, .nein⟩ = some .ausgeschlossen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einsicht ⟨false, false, false, false, false⟩
+      ⟨false, false, false, false, false, false, false, .nein, .nein⟩ = some .ausgeschlossen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .einsicht ⟨false, false, false, false, false⟩
+      ⟨false, false, false, false, false, false, false, .ja, .nein⟩ = some .offen ∧
+    herausgabe ⟨2026, 12, 24⟩ .notariatsaktLetztwillig .ausfertigung ⟨false, false, false, false, false⟩
+      ⟨false, false, false, false, true, false, false, .offen, .offen⟩ = some .besteht := by
+  decide
+
+open NO.Herausgabe in
+/-- **Frage:** Ich habe beim Notar einen Vertrag unterschrieben und brauche noch eine Ausfertigung. Muss er sie mir geben?
+    **Antwort:** Als Vertragspartei können Sie Ausfertigungen auch wiederholt bekommen (§ 93 Notariatsordnung), wenn im Vertrag nichts anderes steht. Ist die Zahl der Ausfertigungen im Vertrag beschränkt, gibt es eine weitere nur mit Zustimmung der Beteiligten, gegen Rückgabe einer beschädigten oder nach Kraftloserklärung einer verlorenen Ausfertigung oder auf gerichtlichen Auftrag.
+    Beglaubigte und einfache Abschriften bekommen Sie ebenfalls, wenn bei der Aufnahme nichts anderes vereinbart wurde (§ 95). Angenommen ist: ein Vertrag ohne letztwillige Anordnung, keine fehlende Vollmacht. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Verlangen Sie die Ausfertigung in der Kanzlei. Kleine Stücke bis drei Bogen muss der Notar ohne Verzug und längstens binnen drei Tagen besorgen (§ 103); bei Verzögerung können Sie sich an die Notariatskammer wenden. -/
+theorem frage_notar_zweite_ausfertigung :
+    herausgabe ⟨2026, 12, 24⟩ .notariatsakt .ausfertigung ⟨false, false, false, false, false⟩
+      ⟨true, false, true, false, false, false, false, .offen, .offen⟩ = some .besteht ∧
+    weitereAusfertigung93 ⟨2026, 12, 24⟩ false ⟨false, false, false⟩ = some .besteht ∧
+    weitereAusfertigung93 ⟨2026, 12, 24⟩ true ⟨false, false, false⟩ = some .ausgeschlossen ∧
+    weitereAusfertigung93 ⟨2026, 12, 24⟩ true ⟨false, false, true⟩ = some .besteht := by
+  decide
+
+open NO.Uebernahme in
+/-- **Frage:** Ich habe dem Notar beim Vertrag Geld für die Verkäuferin gegeben. Wie lange darf er es behalten?
+    **Antwort:** Höchstens 14 Tage, wenn Sie keine andere Frist bestimmt haben (§ 108 Notariatsordnung). Kann er nicht auszahlen, muss er das Geld nach Ablauf der Frist sofort an Sie zurückschicken oder bei Gericht hinterlegen. Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, sagt das Gesetz nicht klar, ob die Frist sich verschiebt.
+    Angenommen ist: eine Verwahrung nach § 107 aus Anlass einer Notariatsurkunde. Haben Sie stattdessen eine Treuhandschaft vereinbart, richtet sich die Auszahlung nach dem schriftlichen Treuhandauftrag (§ 109a). Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Bewahren Sie den Empfangsschein auf und lassen Sie sich die Auszahlung mitteilen; bleibt sie aus, wenden Sie sich an die Notariatskammer. -/
+theorem frage_notar_geld :
+    ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = some .ja ∧
+    ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = some .nein ∧
+    ausfolgungRechtzeitig108 ⟨2026, 11, 28⟩ none ⟨2026, 12, 14⟩ = some .offen ∧
+    ruecksendungOderErlag108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ false = some .besteht := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe
