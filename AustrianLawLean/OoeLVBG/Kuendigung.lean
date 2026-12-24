@@ -1,0 +1,275 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
+/-!
+# OÖ Landes-Vertragsbedienstetengesetz (OÖ LVBG): Probe, Kündigung, Kündigungsfrist, Entlassung, Austritt, Enden
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer 10000420, Abruf vom 24. Dezember 2026 (Fassung vom 2026-12-24).
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern in Klammern.
+
+Zitate:
+* **§ 4 Abs 2** (`LOO40024128`): „Das Dienstverhältnis wird für die Dauer eines Monats auf Probe eingegangen, wenn nicht ein Absehen
+  von der Probezeit schriftlich vereinbart wird. Im Fall der Verlängerung des Dienstverhältnisses für dieselbe Verwendung ist die
+  Vereinbarung einer weiteren Probezeit unzulässig.“
+* **§ 51 Abs 2** (`LOO40022570`): „Ein Dienstverhältnis auf Probe kann von jedem Vertragsteil jederzeit aufgelöst werden.“
+* **§ 51 Abs 3** (`LOO40022570`), Sätze 1 und 3: „Eine entgegen § 53 ausgesprochene Kündigung ist rechtsunwirksam. […] Bis zur Feststellung
+  der Rechtsunwirksamkeit durch das Gericht ist die ausgesprochene Kündigung oder Entlassung jedenfalls rechtswirksam.“
+* **§ 51 Abs 5** (`LOO40022570`), Satz 1: „Das Dienstverhältnis der oder des Vertragsbediensteten endet mit Vollendung ihres oder seines
+  780. Lebensmonats, es sei denn, dass spätestens sechs Monate vor diesem Zeitpunkt eine Fortsetzung aus wichtigem dienstlichem Interesse
+  auf eine bestimmte, zwölf Monate nicht übersteigende Zeit vereinbart wurde.“
+* **§ 53 Abs 1** (`LOO40022571`): „Der Dienstgeber kann ein auf unbestimmte Zeit abgeschlossenes Dienstverhältnis, das ununterbrochen ein
+  Jahr gedauert hat, nur schriftlich und mit Angabe des Grundes kündigen.“ (Satz 2: die elektronische Kündigung mit Amtssignatur erfüllt
+  das Schriftlichkeitsgebot.)
+* **§ 53 Abs 2** (`LOO40022571`), Eingang: „Ein Grund, der den Dienstgeber nach Ablauf der im Abs. 1 genannten Frist zur Kündigung berechtigt,
+  liegt insbesondere vor, wenn […]“ (Ziffern 1 bis 8; die Aufzählung ist nicht erschöpfend).
+* **§ 54 Abs 1** (`LOO40015981`): „Die Kündigungsfrist beträgt für beide Teile nach einer Dauer des Dienstverhältnisses von weniger als 6
+  Monaten 1 Woche, 6 Monaten 2 Wochen, 1 Jahr 1 Monat, 2 Jahren 2 Monate, 5 Jahren 3 Monate, 10 Jahren 4 Monate, 15 Jahren 5 Monate. Die
+  Kündigungsfrist endet, wenn sie nach Wochen bemessen ist, mit dem Ablauf einer Woche, wenn sie nach Monaten bemessen ist, mit dem Ablauf
+  eines Kalendermonats.“
+* **§ 55 Abs 2** (`LOO40015982`), Eingang: „Ein wichtiger Grund, der den Dienstgeber zur vorzeitigen Auflösung des Dienstverhältnisses
+  (Entlassung) berechtigt, liegt insbesondere vor, wenn […]“ (Ziffern 1 bis 6).
+* **§ 55 Abs 5** (`LOO40015982`): „Ein wichtiger Grund, der den Vertragsbediensteten zur vorzeitigen Auflösung des Dienstverhältnisses
+  (Austritt) berechtigt, liegt insbesondere vor, wenn der Vertragsbedienstete zur Dienstleistung unfähig wird oder die Dienstleistung ohne
+  Schaden für seine Gesundheit nicht mehr fortsetzen kann.“
+
+Gelesen, nicht im Wortlaut zitiert: § 53 Abs 4 (befristete Dienstverhältnisse: Kündigungsgründe können vereinbart werden, dann auch
+ohne Angabe von Gründen kündigen), § 55 Abs 3 und 4 (strafgerichtliches Urteil, Staatsbürgerschaft), § 25a Abs 9 (Teilzeit und
+Kündigungsschutz für Eltern, verweist auf das MSchG), § 55 Abs 1 (Entlassung bei bestimmter Zeit).
+
+## Geltungsbeginn
+
+Die Fassungen (RIS-Angaben „ab“ in der Liste der Bestimmungen, Abruf 24. 12. 2026): § 4 seit 1. 8. 2022, § 51 und § 53 seit 1. 8. 2021,
+§ 54 und § 55 seit 1. 1. 2015, § 59 seit 1. 10. 2024. Verglichen wurde § 53 Abs 1 bis 3 mit der Fassung vom 1. 1. 2021: gleich. Abs 4
+ist später hinzugekommen (Anmerkung LGBl. Nr. 76/2021) und hier nicht modelliert. § 51, § 54 und § 55 sind nicht mit früheren Fassungen
+verglichen; für Fälle davor sagt das Modell nichts (`kuendigungsErgebnisAm` liefert `none`).
+
+## Lesarten
+
+* **Probe.** § 4 Abs 2 gibt die Probezeit als einen Monat an („für die Dauer eines Monats“). Ob ein Tag noch in der Probe liegt, rechnet das
+  Modell nicht; die Eingabe `aufProbe` ist Pflicht.
+* **Schutzfrist.** § 53 Abs 1 nennt nur ein Jahr (keine Verlängerung auf zwei Jahre wie im NÖ Gesetz). Die Schutzfrist ist ein Jahr.
+* **Befristung.** § 53 Abs 1 gilt für Dienstverhältnisse „auf unbestimmte Zeit“; § 53 Abs 4 regelt befristete nur bei vereinbarten
+  Gründen. Ist das Dienstverhältnis befristet, gibt das Modell `offen` (nach der Form- und Grundprüfung, siehe Reihenfolge im Code).
+* **Wirksamkeit bis zur Feststellung (§ 51 Abs 3).** Eine Kündigung ohne Schriftform, ohne Grundangabe oder ohne Grund ist nach dem Wortlaut
+  rechtsunwirksam, aber bis zum Gerichtsbeschluss wirksam. Das Modell nennt das Ergebnis `wirksamBisFeststellung`, nicht `unwirksam`.
+  Ob eine Kündigung ohne Grund in diesem Sinn „entgegen § 53“ ausgesprochen ist, folgt aus § 53 Abs 1 und 2 (Lesart).
+* **Grund.** Die Ziffern 1 bis 8 sind Beispiele („insbesondere“); ob ein sonst nicht genannter Umstand ein Grund ist, ist eine Wertung.
+* **Entlassung ohne Frist.** Das Oberösterreichische Gesetz kennt keine Fünf-Werktage-Regel. Schweigen über die Zeit ist kein Ausschluss:
+  das Modell nimmt keine Frist an.
+
+## Rechtsprechung
+
+Die Suche nach dem Landesgesetz (Vwgh, Vfgh, Justiz) ist für dieses Modul nicht eigens durchgeführt; die Abfrage des Vertragsbedienstetengesetzes
+in den Entscheidungstexten (siehe `NOeLVBG/Kuendigung.lean`, Abschnitt Rechtsprechung) betraf das Bundesgesetz von 1948. Offen:
+die Wirkung des § 51 Abs 3 Satz 3 vor einer gerichtlichen Feststellung und die Probe (`nicht abgefragt`).
+
+## Befunde
+
+* **Probe und Kündigung sind verschieden geregelt.** In der Probe braucht die Auflösung weder Schriftform noch Grund (§ 51 Abs 2), das
+  Modell gibt dort `wirksam` aus (`probe_jederzeit`).
+* **Rechtsunwirksam heißt nicht sofort unwirksam.** Fehlt die Schriftform, ist die Kündigung bis zum Gerichtsbeschluss wirksam (`formfehler_bis_feststellung`).
+  Das unterscheidet das Oberösterreichische Gesetz vom NÖ LVBG, wo § 60 Abs 4 „rechtsunwirksam“ ohne diesen Zusatz sagt.
+* **Lebensmonate.** Das Dienstverhältnis endet mit dem 780. Lebensmonat: das Modell rechnet ihn aus dem Geburtsdatum (Monatsende nach
+  `Datum.plusMonate`, Lesart), mit Grenzbeispielen am Tag vor und am Tag des Monats (`endet_780_lebensmonate`).
+* **Die Staffel der Kündigungsfrist ist wie in Niederösterreich** (`frist_grenzen`, `frist_monoton`).
+* **Entlassung ohne Fünf-Werktage-Regel** (ausgewiesen, `entlassung_ohne_frist`): Das Gesetz setzt keine Zeitgrenze, die Entlassung wirkt
+  unabhängig von der Zeit nach Kenntnis; das ist ein Schweigen, kein Ausschluss.
+
+## Nicht modelliert
+
+* § 53 Abs 2 Ziffern 1 bis 8 (Kündigungsgründe): nur der allgemeine Grund als Wertung.
+* § 53 Abs 4 (befristete Dienstverhältnisse, vereinbarte Kündigungsgründe) und § 55 Abs 1 (befristete Dienstverhältnisse).
+* § 55 Abs 3 und 4 (strafgerichtliches Urteil, Verlust der Staatsbürgerschaft): Ereignisse mit eigener Feststellung.
+* § 51 Abs 3 Satz 2 (Umdeutung einer unwirksamen Entlassung in eine Kündigung, wenn ein Kündigungsgrund vorliegt): eigene Verweisungsfrage.
+* § 51 Abs 5 Satz 2 und 3 (wiederholte Verlängerungen bis zum 840. Lebensmonat) und § 51 Abs 6 (Ausschlussfrist für Ansprüche aus der Beendigung).
+* § 54 Abs 1a (Karenzfall mit eigener Frist) und Abs 2 bis 4 (Freistellung zur Stellensuche).
+* § 25a Abs 9 (Kündigungsschutz bei Teilzeit für Eltern, Verweis auf das MSchG, acht Wochen bei weiterer Erwerbstätigkeit): ein eigenes Vorhaben.
+* § 59 (Ersatz der Ausbildungskosten), § 56 (Abfertigung bei Dienstverhältnissen vor dem 1. 9. 2003).
+* Anfechtungsfristen (§ 51 Abs 6 und § 53 Abs 3) und das Kalenderende der Kündigungsfrist: Fristen mit dem Kalender, nicht in diesem Modul.
+
+-/
+
+-- Modultabelle: §§ 4 Abs 2, 51, 53, 54, 55 Oö. LVBG (Probe, Kündigung, Frist, Enden, Austritt) | `frist_grenzen`, `formfehler_bis_feststellung`, `probe_jederzeit`, `endet_780_lebensmonate`
+
+namespace AustrianLawLean.OoeLVBG.Kuendigung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Kündigungsfrist nach § 54 Abs 1: in Wochen (endet mit dem Ablauf einer Woche) oder in Monaten (endet mit dem Ablauf eines
+Kalendermonats). -/
+inductive Frist where
+  /-- Frist in Wochen. -/
+  | wochen (n : Nat)
+  /-- Frist in Monaten. -/
+  | monate (n : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 54 Abs 1 Satz 1: Kündigungsfrist nach der Dauer des Dienstverhältnisses in vollen Monaten (Lesart, siehe Kopf). -/
+def kuendigungsfrist (monate : Nat) : Frist :=
+  if monate < 6 then .wochen 1
+  else if monate < 12 then .wochen 2
+  else if monate < 24 then .monate 1
+  else if monate < 60 then .monate 2
+  else if monate < 120 then .monate 3
+  else if monate < 180 then .monate 4
+  else .monate 5
+
+/-- Volle Kalendermonate vom `beginn` bis zum `ende` (Lesart, siehe Kopf): ein Monat ist voll, wenn `beginn` um so viele Monate
+(Monatsende nach `Datum.plusMonate`) verschoben nicht nach `ende` liegt. Die Suche reicht bis 400 Monate. -/
+def vollendeteMonate (beginn ende : AustrianLawLean.Grundlagen.Datum) : Nat :=
+  ((List.range 400).filter (fun n => AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate beginn (n + 1)) ende)).length
+
+/-- Kündigungsfrist zum Tag des Ausspruchs: die vollen Monate vom Beginn bis zu diesem Tag, dann die Staffel (§ 62 Abs 1 bzw. Parallele). -/
+def kuendigungsfristZum (beginn ende : AustrianLawLean.Grundlagen.Datum) : Frist :=
+  kuendigungsfrist (vollendeteMonate beginn ende)
+
+/-- Grenzen der Monatszählung mit Datum: am 14. Juli ist die Frist vom 15. Jänner noch fünf Monate alt, am 15. Juli sechs. -/
+theorem monate_grenze_datum :
+    vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 14⟩ = 5 ∧ vollendeteMonate ⟨2020, 1, 15⟩ ⟨2020, 7, 15⟩ = 6 := by
+  decide
+
+/-- Monatsende: vom 31. Jänner ist am 29. Februar 2020 ein voller Monat (Klemmregel von `Datum.plusMonate`, Lesart). -/
+theorem monatsende_datum :
+    vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 28⟩ = 0 ∧ vollendeteMonate ⟨2020, 1, 31⟩ ⟨2020, 2, 29⟩ = 1 := by
+  decide
+
+/-- Rangzahl zur Ordnung der Fristen: jede Wochenfrist liegt unter jeder Monatsfrist (ausgewiesen). -/
+def Frist.rang : Frist → Nat
+  | .wochen n => n
+  | .monate m => 100 + m
+
+/-- Ergebnis für eine Kündigung des Dienstgebers. `nichtGeregelt`: § 53 Abs 1 erfasst die Kündigung noch nicht (kein Jahr).
+`wirksamBisFeststellung`: rechtsunwirksam nach § 51 Abs 3, aber bis zur gerichtlichen Feststellung wirksam. -/
+inductive Ergebnis where
+  /-- § 53 Abs 1 erfasst den Fall nicht (Dauer unter einem Jahr). -/
+  | nichtGeregelt
+  /-- Rechtsunwirksam nach § 51 Abs 3, bis zur gerichtlichen Feststellung wirksam. -/
+  | wirksamBisFeststellung
+  /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen. -/
+  | wirksam
+  /-- Der Grund oder die Befristung ist eine offene Frage. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die Schnittstelle: `offen` ist der einzige nicht entschiedene Ausgang. -/
+instance : AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  AustrianLawLean.Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
+
+/-- Schutzfrist des § 53 Abs 1: ein Jahr (keine Verlängerung wie im NÖ Gesetz). -/
+def schutzfristMonate : Nat := 12
+
+/-- Eine Kündigung des Dienstgebers. Ohne Voreinstellung: jede Angabe ist Pflicht. -/
+structure Kuendigung where
+  /-- Ununterbrochene Dauer des Dienstverhältnisses in vollen Monaten. -/
+  dauerMonate : Nat
+  /-- Das Dienstverhältnis ist befristet (§ 4 Abs 3). -/
+  befristet : Bool
+  /-- Schriftlich; die elektronische Kündigung mit Amtssignatur zählt dazu (§ 53 Abs 1 Satz 2). -/
+  schriftlich : Bool
+  /-- Mit Angabe des Grundes. -/
+  grundAngegeben : Bool
+  /-- Ob der Kündigungsgrund vorliegt (§ 53 Abs 2, nicht erschöpfend): eine Wertung. -/
+  grundVorliegend : Wertung
+
+/-- Kündigung des Dienstgebers. Reihenfolge: Schutzfrist, dann Form und Angabe (feststehend, vor der Wertung), dann die
+Befristung (`offen`), dann der Grund. -/
+def kuendigungsErgebnis (k : Kuendigung) : Ergebnis :=
+  if k.dauerMonate < schutzfristMonate then .nichtGeregelt
+  else if !k.schriftlich || !k.grundAngegeben then .wirksamBisFeststellung
+  else if k.befristet then .offen
+  else match k.grundVorliegend with
+    | .ja => .wirksam
+    | .nein => .wirksamBisFeststellung
+    | .offen => .offen
+
+/-- Probe (§ 4 Abs 2, § 51 Abs 2): Im Probemonat kann jeder Teil jederzeit auflösen; ohne Probe (`none`) gilt der übrige Wortlaut. -/
+def probeAufloesung (aufProbe : Bool) : Option Ergebnis :=
+  if aufProbe then some .wirksam else none
+
+/-- § 51 Abs 5: Das Dienstverhältnis endet mit Vollendung des 780. Lebensmonats, das heißt mit dem Tag, an dem die Person
+780 Monate nach ihrer Geburt erreicht (Monatsende nach `Datum.plusMonate`, Lesart), außer eine Fortsetzung wurde rechtzeitig
+vereinbart. -/
+def endetMitLebensmonat (geburt stichtag : AustrianLawLean.Grundlagen.Datum) (fortsetzungRechtzeitig : Bool) : Bool :=
+  AustrianLawLean.Grundlagen.Datum.le (AustrianLawLean.Grundlagen.Datum.plusMonate geburt 780) stichtag && !fortsetzungRechtzeitig
+
+/-- Entlassung (§ 55 Abs 2): die Wirkung hängt nur am wichtigen Grund (Wertung); der Text setzt keine Zeitgrenze. -/
+def entlassungsErgebnis (grund : Wertung) : Wertung := grund
+
+/-- Austritt (§ 55 Abs 5): Dienstunfähigkeit ist ein ausdrücklich genannter Fall; ohne ihn bleibt es `offen`. -/
+def austrittBegruendet (dienstunfaehig : Bool) : Wertung :=
+  if dienstunfaehig then .ja else .offen
+
+/-- Der Stichtag `JJJJMMTT`, bis zu dem die Fassungen verglichen sind (Geltungsbeginn im Kopf). -/
+def geprueftAb : Nat := 20210801
+
+/-- Ergebnis zu einem Stichtag: vor dem geprüften Zeitraum `none`, sonst das Ergebnis des Wortlauts. -/
+def kuendigungsErgebnisAm (stichtag : Nat) (k : Kuendigung) : Option Ergebnis :=
+  if stichtag < geprueftAb then none else some (kuendigungsErgebnis k)
+
+/-! ## Sätze -/
+
+/-- Die Grenzen der Staffel beidseitig (§ 54 Abs 1). -/
+theorem frist_grenzen :
+    kuendigungsfrist 5 = .wochen 1 ∧ kuendigungsfrist 6 = .wochen 2 ∧
+    kuendigungsfrist 11 = .wochen 2 ∧ kuendigungsfrist 12 = .monate 1 ∧
+    kuendigungsfrist 23 = .monate 1 ∧ kuendigungsfrist 24 = .monate 2 ∧
+    kuendigungsfrist 59 = .monate 2 ∧ kuendigungsfrist 60 = .monate 3 ∧
+    kuendigungsfrist 119 = .monate 3 ∧ kuendigungsfrist 120 = .monate 4 ∧
+    kuendigungsfrist 179 = .monate 4 ∧ kuendigungsfrist 180 = .monate 5 := by
+  decide
+
+/-- Monotonie: eine längere Dauer verkürzt die Kündigungsfrist nie (Rangordnung `Frist.rang`). -/
+theorem frist_monoton (a b : Nat) (h : a ≤ b) :
+    (kuendigungsfrist a).rang ≤ (kuendigungsfrist b).rang := by
+  unfold kuendigungsfrist
+  repeat' split
+  all_goals simp only [Frist.rang]
+  all_goals omega
+
+/-- Schutzfrist: vor einem Jahr schweigt § 53 Abs 1 (`nichtGeregelt`), nie `wirksam`. -/
+theorem schutzfrist_grenze :
+    kuendigungsErgebnis { dauerMonate := 11, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = .nichtGeregelt ∧
+    kuendigungsErgebnis { dauerMonate := 12, befristet := false, schriftlich := false, grundAngegeben := false, grundVorliegend := .nein } = .wirksamBisFeststellung := by
+  decide
+
+/-- Formfehler: die Kündigung ist rechtsunwirksam, aber bis zur Feststellung wirksam (§ 51 Abs 3), auch wenn der Grund feststeht. -/
+theorem formfehler_bis_feststellung :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := false, grundAngegeben := true, grundVorliegend := .ja } = .wirksamBisFeststellung := by
+  decide
+
+/-- Beispiel, das alle Annahmen erfüllt: 14 Monate, unbefristet, schriftlich mit Grund, Grund liegt vor: wirksam. -/
+theorem beispiel_wirksam :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .ja } = .wirksam := by
+  decide
+
+/-- Der Grund ist eine offene Wertung: `offen`, nicht `nein`. -/
+theorem beispiel_offen :
+    kuendigungsErgebnis { dauerMonate := 14, befristet := false, schriftlich := true, grundAngegeben := true, grundVorliegend := .offen } = .offen := by
+  decide
+
+/-- Probe: jederzeit auflösbar, ohne Schriftform und ohne Grund (§ 51 Abs 2). -/
+theorem probe_jederzeit : probeAufloesung true = some .wirksam ∧ probeAufloesung false = none := by
+  decide
+
+/-- Lebensmonate: am Tag vor dem 780. Monat nach der Geburt noch nicht, am Tag selbst schon; eine rechtzeitig vereinbarte
+Fortsetzung hebt das Ende auf (§ 51 Abs 5). Die Geburt am 31. März 1960 (Monatsende) gibt den 31. März 2025. -/
+theorem endet_780_lebensmonate :
+    endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 30⟩ false = false ∧ endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ false = true ∧
+    endetMitLebensmonat ⟨1960, 3, 31⟩ ⟨2025, 3, 31⟩ true = false := by
+  decide
+
+/-- Entlassung ohne Zeitgrenze: die Wirkung hängt nur am Grund; der Text enthält keine Frist (ausgewiesen). -/
+theorem entlassung_ohne_frist (g : Wertung) : entlassungsErgebnis g = g := rfl
+
+/-- Austritt ohne den genannten Fall bleibt `offen`, nicht `nein`. -/
+theorem austritt_ohne_beispiel_offen : austrittBegruendet false = .offen := by
+  decide
+
+/-- Vor dem geprüften Zeitraum sagt das Modell nichts (`none`). -/
+theorem vor_pruefzeitraum_none (k : Kuendigung) : kuendigungsErgebnisAm 20200101 k = none := by
+  simp [kuendigungsErgebnisAm, geprueftAb]
+
+end AustrianLawLean.OoeLVBG.Kuendigung
