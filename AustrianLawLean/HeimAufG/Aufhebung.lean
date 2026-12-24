@@ -1,4 +1,4 @@
-import AustrianLawLean.HeimAufG.Gericht
+import AustrianLawLean.HeimAufG.Rechtsmittel
 
 /-!
 # Neue Entscheidung und Aufhebung der Freiheitsbeschränkung (§ 18 HeimAufG)
@@ -18,6 +18,7 @@ Abfrage `HeimAufG §18` (Justiz): 0 Treffer; Volltextsuche der Entscheidungen na
 ## Befunde
 
 * **Antrag nur durch drei Personen (`heimaufg_neuentscheidung_drei`):** Die Leitung der Einrichtung ist hier nicht genannt; für die länger dauernde Beschränkung regelt § 19 ihr Vorgehen.
+* **Die drei Wege zur Aufhebung widersprechen einander nicht: Aufschub gibt es nur in erster Instanz (`heimaufg_aufhebungsfolgen_vertraeglich`).**
 * **Die gerichtliche Erlaubnis schützt nicht über den Wegfall der Voraussetzungen hinaus (`heimaufg_wegfall_sofort_aufheben`).**
 
 **Annahmen und Lesarten:** Ein Antrag am letzten Tag der Frist liegt noch ‚vor Ablauf‘. Ob die Voraussetzungen vorliegen, beurteilt `Freiheitsbeschraenkung.zulaessigkeit` (§ 4). Das Gesetz sagt nicht, binnen welcher Zeit das Gericht entscheidet; das Modell rechnet keine Frist.
@@ -25,11 +26,15 @@ Abfrage `HeimAufG §18` (Justiz): 0 Treffer; Volltextsuche der Entscheidungen na
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 HeimAufG (neue Entscheidung auf Antrag, sofortige Aufhebung, Verständigung) | `heimaufg_neuentscheidung_drei`, `heimaufg_wegfall_sofort_aufheben`
+-- Modultabelle: § 18 HeimAufG (neue Entscheidung auf Antrag, sofortige Aufhebung, Verständigung) | `heimaufg_neuentscheidung_drei`, `heimaufg_wegfall_sofort_aufheben`, `heimaufg_aufhebungsfolgen_vertraeglich`
 
 namespace AustrianLawLean.HeimAufG.Aufhebung
 
-open AustrianLawLean.HeimAufG.Gericht (Beteiligter)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.HeimAufG.Gericht (Beteiligter ersteEntscheidung)
+open AustrianLawLean.HeimAufG.Rechtsmittel (folgenUnzulaessig Folge17)
+open AustrianLawLean.HeimAufG.Geltung (inkrafttreten)
+open AustrianLawLean.UbG.Kontrolle (folgeUnzulaessig)
 open AustrianLawLean.HeimAufG.Freiheitsbeschraenkung (Sachverhalt zulaessigkeit zuVerstaendigen Empfaenger)
 
 /-- Ergebnis eines Antrags auf neue Entscheidung. -/
@@ -86,6 +91,18 @@ theorem heimaufg_neuentscheidung_drei (t e : Nat) (h : t ≤ e) :
 theorem heimaufg_wegfall_sofort_aufheben (s : Sachverhalt) (h : zulaessigkeit s ≠ .zulaessig) :
     nachZulaessigerklaerung s = .sofortAufheben := by
   simp [nachZulaessigerklaerung, h]
+
+/-- §§ 13, 17 Abs 3 und 18 Abs 2 bei fehlenden Voraussetzungen: Die erste Instanz erklärt für unzulässig (Aufschub nur mit Rekursanmeldung und aufschiebender Wirkung), das Rekursgericht lässt bei aufrechter Beschränkung nur Aufheben zu, und § 18 Abs 2 verlangt ebenfalls das sofortige Aufheben. Keine der drei Folgen ordnet die Fortsetzung an. -/
+theorem heimaufg_aufhebungsfolgen_vertraeglich (s : Sachverhalt) (h : zulaessigkeit s ≠ .zulaessig) (a : Nat) (r b : Bool)
+    (d : Datum) (hd : d.lt inkrafttreten = false) :
+    ersteEntscheidung a s r b = .unzulaessig (folgeUnzulaessig r b) ∧
+    (folgeUnzulaessig r b = .bleibtBisRekursentscheidung → r = true ∧ b = true) ∧
+    nachZulaessigerklaerung s = .sofortAufheben ∧
+    ∃ l, folgenUnzulaessig .rekursgericht d true = some l ∧ Folge17.aufheben ∈ l := by
+  refine ⟨?_, ?_, heimaufg_wegfall_sofort_aufheben s h, ?_⟩
+  · simp [ersteEntscheidung, h]
+  · exact (UbG.Kontrolle.aufschub_nur_mit_beiden r b).1
+  · exact Rechtsmittel.heimaufg_rekurs_unzulaessig_sofort d hd
 
 /-- Alle Ausgänge: Grenztag des Fristablaufs, fehlende Gefahr, Verständigungen. -/
 theorem heimaufg_aufhebung_beispiele :

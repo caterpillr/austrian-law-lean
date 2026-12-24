@@ -29,30 +29,49 @@ Abfrage `HeimAufG §8` (Justiz, mit Text, 4 Treffer, alle gelesen), `HeimAufG §
 * **OGH RS0121743** (9 Ob 148/06i, `ECLI:AT:OGH0002:2007:RS0121743`, im Volltext gelesen): »Dieses Vertretungsrecht erlischt mit dem Tod des Vertretenen, sodass ein nach dem Todeszeitpunkt erhobener Revisionsrekurs des Bewohnervertreters unzulässig ist.« Für den Verein durch RS0130202 überholt; für den bevollmächtigten Vertreter nach Abs 1 sagt keine der beiden Entscheidungen etwas.
 * **OGH RS0127660** (7 Ob 235/11a, `ECLI:AT:OGH0002:2012:RS0127660`): »Aus § 9 HeimAufG ergibt sich nur das Recht des Vertreters auf Einsicht in die Pflegedokumentation, nicht jedoch die Pflicht, allenfalls festgestellte Mängel zu rügen.«
 * **OGH RS0133780** (7 Ob 161/21h) betrifft die Bestimmtheit eines Antrags nach § 11 (kein Satz zu § 9) und ist hier nicht eingeordnet.
-* **OGH RS0127366** (7 Ob 173/11h) betrifft die Kosten des Verfahrens: Das Gericht sieht im HeimAufG keine Kostenersatzpflicht; nicht Teil dieses Moduls.
+* **OGH RS0127366** (7 Ob 173/11h, `ECLI:AT:OGH0002:2011:RS0127366`): »Im Verfahren nach dem HeimAufG besteht keine Kostenersatzpflicht.« Nach demselben Rechtssatz zählen die Kosten eines nach § 8 Abs 1 bestellten Vertreters nicht zu den Verfahrenskosten, die der Bund trägt (`zaehltZuVerfahrenskosten`).
 
 ## Befunde
 
+* **Wer selbst jemanden bevollmächtigt, braucht Schriftform, ausdrücklichen Bezug und keine enge Beziehung zum Heim (`heimaufg_vollmacht_alle_drei`).**
+* **Die Schulung ist eine Pflicht des Vereins; wer namhaft gemacht ist, vertritt auch ohne sie (`heimaufg_schulung_beruehrt_befugnis_nicht`).**
 * **Schriftform, ausdrücklicher Bezug und keine Abhängigkeit, alle drei (`heimaufg_vollmacht_alle_drei`).** Vor dem 1. Juli 2010 konnte nur ein naher Angehöriger, Rechtsanwalt oder Notar bestellt werden (`NOR40050322`); eine Regel zur Abhängigkeit enthielt diese Fassung nicht.
 * **Der Verein tritt neben, nicht an die Stelle (`heimaufg_verein_beruehrt_andere_nicht`).** Seine Vertretung entsteht kraft Gesetzes, sobald eine Beschränkung vorgenommen oder in Aussicht gestellt wird.
 * **Rechte nach § 9 sind nicht abschließend (`heimaufg_recht_nicht_genannt_offen`).** „insbesondere“: Ein nicht aufgezähltes Recht bleibt `offen`.
 * **Wünsche mit zwei Schranken (`heimaufg_wunsch_beide_schranken`).** „soweit diese dessen Wohl nicht offenbar abträglich und dem Bewohnervertreter zumutbar sind“: nicht offenbar abträglich und zumutbar.
 * **Verschwiegenheit braucht beide Voraussetzungen und kennt fünf Ausnahmen (`heimaufg_ausnahmen_ohne_geheimnis`).**
 
+Wortlautfragen:
+* § 8 Abs 3 Satz 1: Der Verein hat ‚ausgebildete und geschulte‘ Personen namhaft zu machen; eine Unwirksamkeit ordnet der Text für eine Namhaftmachung ohne Schulung nicht an. Das Modell knüpft die Befugnis allein an die Namhaftmachung (wie bei den Patientenanwälten nach § 13 UbG), Lesart; die Gegenlesart läse ‚denen die Ausübung zukommt‘ nur auf Geschulte.
+* § 9 Abs 3 Satz 1: Zu anderen Stellen als Aufsichts- und Beschwerdebehörden sagt der Satz nichts (`Recht.nichtGeregelt`).
+
 **Annahmen und Lesarten:** Die Vertretungsbefugnis eines Verstorbenen gilt nach RS0130202 für den Verein weiter; für andere Rechte als Antrag und Rechtsmittel nach dem Tod gibt das Modell keine Antwort. Das Wort diesen in § 10 Abs 2 Satz 1 wird auf den Bewohner bezogen (das letzte genannte männliche Wort); dann entfällt die Verschwiegenheit, soweit den Bewohner selbst eine Auskunftspflicht trifft.
 Ein Widerruf der Namhaftmachung beendet die Befugnis des Bewohnervertreters (Lesart, der Text ordnet nur die Berichtigung der Kundmachung an). Die Befugnisse nach § 9 Abs 1 folgen der Fassungsregel `HeimAufG.Geltung.fassung2018`. Die Voraussetzungen der Vollmacht nach § 8 Abs 1 sind in den Fassungen 2010 und 2018 inhaltlich gleich (gelesen: `NOR40116530`, `NOR40192837`) und werden nach dem Tag beurteilt. Vor dem 1. Juli 2005 gibt es keine Antwort.
 
+## Spannungen
+
+### Tod der Bewohnerin oder des Bewohners: Vertretung des Vereins
+**Art:** Gerichte
+
+**Wortlaut:** § 8 Abs 2 HeimAufG „wird auch der für die Namhaftmachung von Bewohnervertretern nach der Lage der Einrichtung örtlich zuständige Verein (§ 1 ErwSchVG) kraft Gesetzes Vertreter des Bewohners“; zum Tod sagt die Bestimmung nichts.
+
+**Rechtsprechung:** OGH 9 Ob 148/06i (`ECLI:AT:OGH0002:2007:RS0121743`): »Dieses Vertretungsrecht erlischt mit dem Tod des Vertretenen«. Dagegen OGH 7 Ob 20/15i (`ECLI:AT:OGH0002:2015:RS0130202`): »Das Vertretungsrecht (Antrags- und Rechtsmittelbefugnis) des Vereins nach § 8 Abs 2 HeimAufG erlischt nicht mit dem Tod des Bewohners.« Die jüngere Entscheidung setzt sich mit der älteren auseinander und weicht ab.
+
+**Modell:** `antragsbefugnisNachTod` folgt für den Verein der jüngeren Entscheidung; für andere Vertreter bleibt die Antwort offen.
+
 ## Nicht modelliert
 
+* @nicht-modelliert 20003231/p9/abs2: Sorgepflicht der Leitung (‚hat dafür zu sorgen‘) ohne genannte Rechtsfolge
 * @nicht-modelliert 20003231/p9/abs1/satz3: Verhaltensgebot der Rücksicht auf die Betriebserfordernisse ohne genannte Rechtsfolge
 * @nicht-modelliert 20003231/p10/abs2/satz3: Strafdrohung nach § 121 StGB; die Voraussetzungen dieser Strafnorm sind hier nicht gerechnet (siehe `StGB/Berufsgeheimnisse.lean`)
 
+Der Umfang der Einsicht nach § 9 Abs 1 Satz 1 (‚in dem erforderlichen Umfang‘) ist eine Wertung im Einzelfall ohne weitere Voraussetzung und wird nicht eigens gerechnet.
 Die Geschäftsfähigkeit der Bewohnerin ist in § 8 Abs 2 Satz 2 nur als unberührt genannt und wird nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8 bis 10 HeimAufG (Vollmacht, Vereinsvertretung, Bewohnervertreter, Befugnisse, Verschwiegenheit), OGH RS0121804, RS0130202, RS0121743, RS0127660 | `heimaufg_vollmacht_alle_drei`, `heimaufg_verein_beruehrt_andere_nicht`, `heimaufg_edikt_ohne_wirkung`, `heimaufg_wunsch_beide_schranken`, `heimaufg_ausnahmen_ohne_geheimnis`
+-- Modultabelle: §§ 8 bis 10 HeimAufG (Vollmacht, Vereinsvertretung, Bewohnervertreter, Befugnisse, Verschwiegenheit), OGH RS0121804, RS0130202, RS0121743, RS0127660 | `heimaufg_vollmacht_alle_drei`, `heimaufg_verein_beruehrt_andere_nicht`, `heimaufg_edikt_ohne_wirkung`, `heimaufg_schulung_beruehrt_befugnis_nicht`, `heimaufg_wunsch_beide_schranken`, `heimaufg_ausnahmen_ohne_geheimnis`
 
 namespace AustrianLawLean.HeimAufG.Vertretung
 
@@ -76,7 +95,7 @@ structure Vollmacht where
   person : Bevollmaechtigter
   /-- Schriftlich erteilt. -/
   schriftlich : Bool
-  /-- Ausdrücklich auf die Wahrnehmung des Rechtes auf persönliche Freiheit bezogen (vor 2010: darauf lautend). -/
+  /-- Ausdrücklich auf die Wahrnehmung des Rechtes auf persönliche Freiheit bezogen (bis 30. Juni 2018 hieß es ‚darauf lautend‘). -/
   ausdruecklichFreiheit : Bool
   /-- Die Person steht in einem Abhängigkeitsverhältnis oder einer anderen engen Beziehung zur Einrichtung. -/
   abhaengigOderEng : Wertung
@@ -139,10 +158,14 @@ structure Namhaftmachung where
   /-- Die Person steht in der Ediktsdatei. -/
   imEdikt : Bool
 
-/-- **§ 8 Abs 3 Satz 1:** Übt die Person die Befugnisse als Bewohnervertreterin oder Bewohnervertreter aus? Die Ediktsdatei spielt keine Rolle (RS0121804); ein Widerruf beendet die Befugnis (Lesart).
+/-- **§ 8 Abs 3 Satz 1:** Übt die Person die Befugnisse als Bewohnervertreterin oder Bewohnervertreter aus? Das hängt an der Namhaftmachung (Lesart: die Schulung ist eine Pflicht des Vereins, kein Wirksamkeitserfordernis); die Ediktsdatei spielt keine Rolle (RS0121804); ein Widerruf beendet die Befugnis (Lesart).
     * @key 20003231/p8/abs3/satz1 -/
 def istBewohnervertreter (n : Namhaftmachung) : Bool :=
-  n.namhaftGemacht && n.ausgebildet && n.geschult && !n.widerrufen
+  n.namhaftGemacht && !n.widerrufen
+
+/-- **§ 8 Abs 3 Satz 1:** Darf der Verein die Person namhaft machen? Nur ausgebildete und für den Pflegebereich geschulte Personen. -/
+def namhaftmachungZulaessig (n : Namhaftmachung) : Bool :=
+  n.ausgebildet && n.geschult
 
 /-- Eine Aufgabe des Vorstehers des Bezirksgerichts. -/
 inductive Kundmachung where
@@ -208,12 +231,12 @@ inductive Befugnis where
 inductive Ausuebender where
   /-- Ein für diese Einrichtung namhaft gemachter Bewohnervertreter. -/
   | bewohnervertreter
-  /-- Der sonstige Vertreter, mit der Frage, ob die Angelegenheit in seinen Wirkungsbereich fällt. -/
-  | sonstigerVertreter (inWirkungsbereich : Bool)
-  /-- Der gesetzliche Vertreter einer minderjährigen Person, mit der Frage, ob im Bereich Pflege und Erziehung. -/
-  | gesetzlicherVertreterMinderjaehrig (pflegeUndErziehung : Bool)
-  /-- Der bevollmächtigte Vertreter nach Abs 1 (für die Fassung vor 2018). -/
-  | bevollmaechtigtVor2018
+  /-- Ein sonstiger Vertreter, der nicht nach § 8 Abs 1 bevollmächtigt ist (etwa ein Erwachsenenvertreter), mit der Wertung, ob die Angelegenheit in seinen Wirkungsbereich fällt. -/
+  | sonstigerVertreter (inWirkungsbereich : Wertung)
+  /-- Der gesetzliche Vertreter einer minderjährigen Person, mit der Wertung, ob es um den Bereich Pflege und Erziehung geht. -/
+  | gesetzlicherVertreterMinderjaehrig (pflegeUndErziehung : Wertung)
+  /-- Der nach § 8 Abs 1 bevollmächtigte Vertreter; ab der Fassung 2018 ist er sonstiger Vertreter, daher die Wertung zum Wirkungsbereich. -/
+  | bevollmaechtigt (inWirkungsbereich : Wertung)
   deriving DecidableEq, Repr
 
 /-- Antwort zur Befugnis. -/
@@ -222,30 +245,28 @@ inductive Recht where
   | besteht
   /-- Die Befugnis ist dieser Person nicht zugewiesen. -/
   | nichtZugewiesen
-  /-- „insbesondere“: nicht aufgezählt, offen. -/
+  /-- Offen: nicht aufgezählt („insbesondere“) oder der Wirkungsbereich ist offen. -/
   | offen
+  /-- Die Bestimmung sagt dazu nichts. -/
+  | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 9 Abs 1:** Steht die Befugnis zu, bei einer Beschränkung ab `vorgenommen` (beendet `beendet`)? Die Fassung 2018 kennt neben dem Bewohnervertreter den sonstigen Vertreter (im Wirkungsbereich) und bei Minderjährigen den gesetzlichen Vertreter im Bereich Pflege und Erziehung;
+/-- **§ 9 Abs 1:** Steht die Befugnis zu, bei einer Beschränkung ab `vorgenommen` (beendet `beendet`)? Die Fassung 2018 kennt neben dem Bewohnervertreter den sonstigen Vertreter (im Wirkungsbereich; dazu gehört der nach § 8 Abs 1 Bevollmächtigte) und bei Minderjährigen den gesetzlichen Vertreter im Bereich Pflege und Erziehung;
     die Fassung davor den vom Bewohner bestellten Vertreter. Ohne Beschränkung im Anwendungszeitraum `none`.
     * @key 20003231/p9/abs1/satz1
     * @key 20003231/p9/abs1/satz2 -/
 def befugnis (vorgenommen : Datum) (beendet : Option Datum) (wer : Ausuebender) (b : Befugnis) : Option Recht :=
   if Geltung.nach23 vorgenommen beendet = .nichtAnwendbar then none else
-  let zugewiesen : Bool :=
+  let zugewiesen : Wertung :=
     match wer with
-    | .bewohnervertreter => true
-    | .sonstigerVertreter w => fassung2018 vorgenommen beendet && w
-    | .gesetzlicherVertreterMinderjaehrig p => fassung2018 vorgenommen beendet && p
-    | .bevollmaechtigtVor2018 => !fassung2018 vorgenommen beendet
-  some (if zugewiesen then (match b with | .weitere => .offen | _ => .besteht) else .nichtZugewiesen)
-
-/-- **§ 9 Abs 1 Satz 1:** Der Umfang der Einsicht: nur soweit zur Wahrnehmung der Aufgaben erforderlich; `erforderlich` ist die Zahl der erforderlichen unter den verlangten Unterlagen. -/
-def einsichtUmfang (verlangt erforderlich : Nat) : Nat := min verlangt erforderlich
-
-/-- **§ 9 Abs 2:** Hat die Leitung ihre Pflicht erfüllt? Geeignete Auskunft über den Bewohnervertreter und ungestörte Besprechung mit diesem oder dem sonstigen Vertreter.
-    * @key 20003231/p9/abs2 -/
-def leitungErfuelltAbs2 (auskunftGeeignet ungestoertBesprechbar : Bool) : Bool := auskunftGeeignet && ungestoertBesprechbar
+    | .bewohnervertreter => .ja
+    | .sonstigerVertreter w => if fassung2018 vorgenommen beendet then w else .nein
+    | .gesetzlicherVertreterMinderjaehrig p => if fassung2018 vorgenommen beendet then p else .nein
+    | .bevollmaechtigt w => if fassung2018 vorgenommen beendet then w else .ja
+  some (match zugewiesen with
+    | .ja => (match b with | .weitere => .offen | _ => .besteht)
+    | .nein => .nichtZugewiesen
+    | .offen => .offen)
 
 /-! ## Behörden (§ 9 Abs 3) -/
 
@@ -264,21 +285,36 @@ inductive Stelle9 where
 def mitteilungsbefugnis : Stelle9 → Recht
   | .aufsicht => .besteht
   | .beschwerde => .besteht
-  | .andere => .nichtZugewiesen
+  | .andere => .nichtGeregelt
 
-/-- **§ 9 Abs 3 Satz 2:** Auskunftspflicht gegenüber diesen Behörden, „insoweit“ als sie für deren Aufgaben erforderlich ist: die Zahl der erforderlichen unter den erfragten Punkten. Zu anderen Stellen sagt dieser Satz nichts (`none`).
+/-- Antwort zur Auskunftspflicht gegenüber einer Stelle. -/
+inductive Auskunft where
+  /-- Auskunft zu erteilen. -/
+  | geschuldet
+  /-- Nach diesem Satz nicht: für die Aufgaben der Behörde nicht erforderlich. -/
+  | nichtGeschuldet
+  /-- Zu dieser Stelle sagt der Satz nichts. -/
+  | nichtGeregelt
+  /-- Die Erforderlichkeit ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 9 Abs 3 Satz 2:** Muss der Bewohnervertreter diesen Behörden Auskunft erteilen? „insoweit“ als sie für deren Aufgaben erforderlich ist: die Erforderlichkeit ist eine Wertung je Auskunft. Zu anderen Stellen sagt dieser Satz nichts.
     * @key 20003231/p9/abs3/satz2 -/
-def auskunftUmfang (stelle : Stelle9) (erfragt erforderlich : Nat) : Option Nat :=
+def auskunftspflicht (stelle : Stelle9) (erforderlich : Wertung) : Auskunft :=
   match stelle with
-  | .andere => none
-  | _ => some (min erfragt erforderlich)
+  | .andere => .nichtGeregelt
+  | _ => match erforderlich with
+    | .ja => .geschuldet
+    | .nein => .nichtGeschuldet
+    | .offen => .offen
 
 /-! ## Pflichten gegenüber der vertretenen Person (§ 10) -/
 
-/-- **§ 10 Abs 1 Satz 1:** Besteht eine Aufklärungspflicht? Über beabsichtigte Vertretungshandlungen und sonstige wichtige Angelegenheiten.
+/-- **§ 10 Abs 1 Satz 1:** Besteht eine Aufklärungspflicht? Über beabsichtigte Vertretungshandlungen immer, über sonstige Angelegenheiten, wenn sie wichtig sind (Wertung).
     * @key 20003231/p10/abs1/satz1 -/
-def aufklaerungGeschuldet (beabsichtigteVertretungshandlung wichtigeAngelegenheit : Bool) : Bool :=
-  beabsichtigteVertretungshandlung || wichtigeAngelegenheit
+def aufklaerungGeschuldet (beabsichtigteVertretungshandlung : Bool) (wichtigeAngelegenheit : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool beabsichtigteVertretungshandlung) wichtigeAngelegenheit
 
 /-- **§ 10 Abs 1 Satz 2:** Muss dem Wunsch entsprochen werden? Nur, wenn er dem Wohl nicht offenbar abträglich und dem Bewohnervertreter zumutbar ist. Verneint das Modell, gilt das Gebot nicht; verboten wird dem Vertreter damit nichts.
     * @key 20003231/p10/abs1/satz2 -/
@@ -314,15 +350,22 @@ inductive Geheimhaltung where
 /-- **§ 10 Abs 2 Satz 1 und 2:** Verschwiegenheit über Wahrnehmungen aus der Tätigkeit, wenn die Geheimhaltung im Interesse der Bewohnerin oder des Bewohners erforderlich ist und diese Person keine Auskunftspflicht trifft; fünf Stellen sind ausgenommen (die feststehende Ausnahme geht der offenen Wertung vor).
     * @key 20003231/p10/abs2/satz1
     * @key 20003231/p10/abs2/satz2 -/
-def verschwiegenheit (wer : Gegenueber) (interesseErfordert : Wertung) (bewohnerAuskunftspflichtig : Bool) : Geheimhaltung :=
+def verschwiegenheit (wer : Gegenueber) (interesseErfordert bewohnerAuskunftspflichtig : Wertung) : Geheimhaltung :=
   match wer with
   | .sonst =>
-    if bewohnerAuskunftspflichtig then .keine
-    else match interesseErfordert with
-      | .ja => .geschuldet
-      | .nein => .keine
-      | .offen => .offen
+    match Wertung.und interesseErfordert (Wertung.nicht bewohnerAuskunftspflichtig) with
+    | .ja => .geschuldet
+    | .nein => .keine
+    | .offen => .offen
   | _ => .keine
+
+/-! ## Kosten einer Vertretung -/
+
+/-- **§ 11 Abs 4 mit OGH RS0127366:** Gehören die Kosten dieser Vertretung zu den Kosten des gerichtlichen Verfahrens, die der Bund trägt? Für den nach § 8 Abs 1 bevollmächtigten Vertreter nein (der Rechtssatz sagt es so); für den Verein und für andere Vertreter entscheidet er es nicht (er nennt den Sachwalter, nicht jeden anderen Vertreter): offen. -/
+def zaehltZuVerfahrenskosten : Vertreter → Wertung
+  | .bevollmaechtigt => .nein
+  | .verein => .offen
+  | .andererVertreter => .offen
 
 /-! ## Sätze und Beispiele -/
 
@@ -345,6 +388,14 @@ theorem heimaufg_verein_erst_mit_beschraenkung (b a : Bool) : Vertreter.verein �
 theorem heimaufg_edikt_ohne_wirkung (a b c d : Bool) :
     istBewohnervertreter ⟨a, b, c, d, true⟩ = istBewohnervertreter ⟨a, b, c, d, false⟩ := by rfl
 
+/-- Ob die Person ausgebildet und geschult ist, ändert an ihrer Befugnis nichts (Lesart); ob der Verein sie namhaft machen darf, hängt daran. -/
+theorem heimaufg_schulung_beruehrt_befugnis_nicht (a b c d e f g : Bool) :
+    istBewohnervertreter ⟨a, b, c, f, g⟩ = istBewohnervertreter ⟨a, d, e, f, g⟩ ∧
+    namhaftmachungZulaessig ⟨a, false, c, f, g⟩ = false ∧ namhaftmachungZulaessig ⟨a, b, false, f, g⟩ = false := by
+  refine ⟨rfl, ?_, ?_⟩
+  · simp [namhaftmachungZulaessig]
+  · simp [namhaftmachungZulaessig]
+
 /-- Ein nicht aufgezähltes Recht ist offen, nicht ausgeschlossen. -/
 theorem heimaufg_recht_nicht_genannt_offen (t : Datum) (b : Option Datum) (h : Geltung.nach23 t b = .anwendbar) :
     befugnis t b .bewohnervertreter .weitere = some .offen := by
@@ -356,13 +407,13 @@ theorem heimaufg_wunsch_beide_schranken (a z : Wertung) :
   cases a <;> cases z <;> decide
 
 /-- Gegenüber den fünf genannten Stellen gibt es keine Verschwiegenheit, auch bei offenem Interesse. -/
-theorem heimaufg_ausnahmen_ohne_geheimnis (w : Wertung) (p : Bool) :
+theorem heimaufg_ausnahmen_ohne_geheimnis (w p : Wertung) :
     verschwiegenheit .gericht w p = .keine ∧ verschwiegenheit .verein w p = .keine ∧ verschwiegenheit .vertreter w p = .keine ∧
     verschwiegenheit .vertrauensperson w p = .keine ∧ verschwiegenheit .behoerde9Abs3 w p = .keine := by
   simp [verschwiegenheit]
 
 /-- Was die Behörde nach § 9 Abs 3 befugt erfahren darf, ist auch kein Geheimnisbruch: Mitteilungsbefugnis und Ausnahme stimmen zusammen. -/
-theorem heimaufg_mitteilung_und_ausnahme (w : Wertung) (p : Bool) (s : Stelle9) (h : mitteilungsbefugnis s = .besteht) :
+theorem heimaufg_mitteilung_und_ausnahme (w p : Wertung) (s : Stelle9) (h : mitteilungsbefugnis s = .besteht) :
     verschwiegenheit .behoerde9Abs3 w p = .keine ∧ s ≠ .andere := by
   cases s <;> simp_all [mitteilungsbefugnis, verschwiegenheit]
 
@@ -379,34 +430,45 @@ theorem heimaufg_vollmacht_beispiele :
     vollmacht ⟨2005, 6, 30⟩ ⟨.angehoerigerAnwaltNotar, true, true, .nein⟩ = none ∧
     vollmacht ⟨2005, 7, 1⟩ ⟨.angehoerigerAnwaltNotar, true, true, .nein⟩ = some .wirksam := by decide
 
-/-- Befugnisse vor und nach der Novelle 2018 (Grenztage), Wirkungsbereich und Pflege und Erziehung. -/
+/-- Befugnisse vor und nach der Novelle 2018 (Grenztage), Wirkungsbereich und Pflege und Erziehung: Der Bevollmächtigte hat die Rechte vor 2018 jedenfalls, danach im Wirkungsbereich. -/
 theorem heimaufg_befugnis_beispiele :
-    befugnis ⟨2026, 3, 2⟩ none (.sonstigerVertreter true) .einsicht = some .besteht ∧
-    befugnis ⟨2026, 3, 2⟩ none (.sonstigerVertreter false) .einsicht = some .nichtZugewiesen ∧
-    befugnis ⟨2026, 3, 2⟩ none (.gesetzlicherVertreterMinderjaehrig true) .besuch = some .besteht ∧
-    befugnis ⟨2026, 3, 2⟩ none (.gesetzlicherVertreterMinderjaehrig false) .besuch = some .nichtZugewiesen ∧
-    befugnis ⟨2026, 3, 2⟩ none .bevollmaechtigtVor2018 .besuch = some .nichtZugewiesen ∧
-    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 6, 30⟩) .bevollmaechtigtVor2018 .besuch = some .besteht ∧
-    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 6, 30⟩) (.sonstigerVertreter true) .besuch = some .nichtZugewiesen ∧
+    befugnis ⟨2026, 3, 2⟩ none (.sonstigerVertreter .ja) .einsicht = some .besteht ∧
+    befugnis ⟨2026, 3, 2⟩ none (.sonstigerVertreter .nein) .einsicht = some .nichtZugewiesen ∧
+    befugnis ⟨2026, 3, 2⟩ none (.sonstigerVertreter .offen) .einsicht = some .offen ∧
+    befugnis ⟨2026, 3, 2⟩ none (.gesetzlicherVertreterMinderjaehrig .ja) .besuch = some .besteht ∧
+    befugnis ⟨2026, 3, 2⟩ none (.gesetzlicherVertreterMinderjaehrig .nein) .besuch = some .nichtZugewiesen ∧
+    befugnis ⟨2026, 3, 2⟩ none (.gesetzlicherVertreterMinderjaehrig .offen) .besuch = some .offen ∧
+    befugnis ⟨2026, 3, 2⟩ none (.bevollmaechtigt .ja) .besuch = some .besteht ∧
+    befugnis ⟨2026, 3, 2⟩ none (.bevollmaechtigt .nein) .besuch = some .nichtZugewiesen ∧
+    befugnis ⟨2026, 3, 2⟩ none (.bevollmaechtigt .offen) .besuch = some .offen ∧
+    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 6, 30⟩) (.bevollmaechtigt .nein) .besuch = some .besteht ∧
+    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 7, 1⟩) (.bevollmaechtigt .nein) .besuch = some .nichtZugewiesen ∧
+    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 6, 30⟩) (.sonstigerVertreter .ja) .besuch = some .nichtZugewiesen ∧
+    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 6, 30⟩) (.gesetzlicherVertreterMinderjaehrig .ja) .besuch = some .nichtZugewiesen ∧
+    befugnis ⟨2018, 6, 30⟩ (some ⟨2018, 6, 30⟩) (.bevollmaechtigt .nein) .weitere = some .offen ∧
     befugnis ⟨2004, 1, 5⟩ (some ⟨2004, 2, 2⟩) .bewohnervertreter .besuch = none := by decide
 
-/-- Vertreterliste, Bestellung, Verständigung, Umfang und Behörden: je Ausgang. -/
+/-- Vertreterliste, Bestellung, Verständigung, Behörden, Aufklärung, Verschwiegenheit und Kosten: je Ausgang. -/
 theorem heimaufg_vertretung_beispiele :
     vertreter true false true true = [.verein, .bevollmaechtigt, .andererVertreter] ∧
     vertreter false true false false = [.verein] ∧ vertreter false false true false = [.bevollmaechtigt] ∧
     istBewohnervertreter ⟨true, true, true, false, false⟩ = true ∧ istBewohnervertreter ⟨true, true, true, true, true⟩ = false ∧
-    istBewohnervertreter ⟨true, true, false, false, true⟩ = false ∧ istBewohnervertreter ⟨true, false, true, false, true⟩ = false ∧
-    istBewohnervertreter ⟨false, true, true, false, true⟩ = false ∧
+    istBewohnervertreter ⟨true, true, false, false, true⟩ = true ∧ istBewohnervertreter ⟨false, true, true, false, true⟩ = false ∧
+    namhaftmachungZulaessig ⟨false, true, true, false, false⟩ = true ∧ namhaftmachungZulaessig ⟨true, false, true, false, true⟩ = false ∧
+    namhaftmachungZulaessig ⟨true, true, false, false, true⟩ = false ∧
     vorsteherAufgabe true false = [.kundmachen] ∧ vorsteherAufgabe true true = [.berichtigen] ∧ vorsteherAufgabe false false = [] ∧
     zuVerstaendigen8 true = [.leiter, .gericht] ∧ zuVerstaendigen8 false = [.leiter] ∧
     antragsbefugnisNachTod .verein = .besteht ∧ antragsbefugnisNachTod .bevollmaechtigt = .offen ∧
-    einsichtUmfang 5 3 = 3 ∧ einsichtUmfang 2 3 = 2 ∧
-    auskunftUmfang .aufsicht 5 2 = some 2 ∧ auskunftUmfang .beschwerde 1 2 = some 1 ∧ auskunftUmfang .andere 5 5 = none ∧
-    mitteilungsbefugnis .aufsicht = .besteht ∧ mitteilungsbefugnis .beschwerde = .besteht ∧ mitteilungsbefugnis .andere = .nichtZugewiesen ∧
-    leitungErfuelltAbs2 true true = true ∧ leitungErfuelltAbs2 true false = false ∧ leitungErfuelltAbs2 false true = false ∧
-    aufklaerungGeschuldet true false = true ∧ aufklaerungGeschuldet false true = true ∧ aufklaerungGeschuldet false false = false ∧
+    auskunftspflicht .aufsicht .ja = .geschuldet ∧ auskunftspflicht .beschwerde .nein = .nichtGeschuldet ∧
+    auskunftspflicht .aufsicht .offen = .offen ∧ auskunftspflicht .andere .ja = .nichtGeregelt ∧
+    mitteilungsbefugnis .aufsicht = .besteht ∧ mitteilungsbefugnis .beschwerde = .besteht ∧ mitteilungsbefugnis .andere = .nichtGeregelt ∧
+    aufklaerungGeschuldet true .nein = .ja ∧ aufklaerungGeschuldet false .ja = .ja ∧ aufklaerungGeschuldet false .nein = .nein ∧
+    aufklaerungGeschuldet false .offen = .offen ∧
     wunschZuEntsprechen .nein .ja = .ja ∧ wunschZuEntsprechen .offen .ja = .offen ∧ wunschZuEntsprechen .nein .offen = .offen ∧
-    verschwiegenheit .sonst .ja false = .geschuldet ∧ verschwiegenheit .sonst .ja true = .keine ∧
-    verschwiegenheit .sonst .nein false = .keine ∧ verschwiegenheit .sonst .offen false = .offen := by decide
+    verschwiegenheit .sonst .ja .nein = .geschuldet ∧ verschwiegenheit .sonst .ja .ja = .keine ∧
+    verschwiegenheit .sonst .nein .nein = .keine ∧ verschwiegenheit .sonst .offen .nein = .offen ∧
+    verschwiegenheit .sonst .ja .offen = .offen ∧ verschwiegenheit .sonst .nein .offen = .keine ∧
+    zaehltZuVerfahrenskosten .bevollmaechtigt = .nein ∧ zaehltZuVerfahrenskosten .verein = .offen ∧
+    zaehltZuVerfahrenskosten .andererVertreter = .offen := by decide
 
 end AustrianLawLean.HeimAufG.Vertretung

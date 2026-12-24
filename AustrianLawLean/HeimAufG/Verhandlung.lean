@@ -34,7 +34,7 @@ Abfrage `HeimAufG §14` (Justiz, mit Text): 2 Treffer, beide zum Rekursverfahren
 * @nicht-modelliert 20003231/p14/abs2/satz2: Verhaltensgebot der möglichsten Schonung ohne genannte Rechtsfolge
 * @nicht-modelliert 20003231/p14/abs3/satz2: Verfahrensrecht der Parteien, Fragen zu stellen, ohne Voraussetzung; zur Wiederholung im Rekursverfahren siehe das Modul Rechtsmittel
 
-Die Ladungsliste und die Fassung vor dem 1. Juli 2010 werden nicht gerechnet.
+Die Fassung vor dem 1. Juli 2010 (andere Ladungsliste, ohne die Sätze zur Öffentlichkeit) wird nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/

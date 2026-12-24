@@ -87,17 +87,21 @@ theorem frage_gurt_nachtraeglich :
   decide
 
 open HeimAufG.Vertretung in
-/-- **Frage:** Im Heim ist meine Zimmertür nachts abgesperrt. Wer vertritt mich, und was kostet das? **Antwort:** Sobald die Freiheitsbeschränkung vorgenommen oder in Aussicht gestellt wird, vertritt Sie kraft Gesetzes auch der örtlich zuständige Verein mit seinen Bewohnervertreterinnen und Bewohnervertretern (§ 8 Abs 2 HeimAufG);
-    Sie müssen dafür nichts unterschreiben, und andere Vertretungen bleiben bestehen. Sie können zusätzlich jemanden schriftlich und ausdrücklich für diese Frage bevollmächtigen, nur niemanden mit Abhängigkeit oder enger Beziehung zum Heim (§ 8 Abs 1). Die Kosten des Gerichtsverfahrens trägt der Bund (§ 11 Abs 4);
-    zu einem Entgelt für die Bewohnervertretung sagt das Heimaufenthaltsgesetz nichts. Praktisch: Bewohnervertretung des Vereins anrufen (die Namen stehen in der Ediktsdatei) oder selbst beim Bezirksgericht die Überprüfung beantragen (§ 11). Angenommen: Sie haben der versperrten Tür nicht zugestimmt. Stand: 24. Dezember 2026. -/
+/-- **Frage:** Im Heim ist meine Zimmertür nachts abgesperrt. Wer vertritt mich, und was kostet das? **Antwort:** Haben Sie dem nicht zugestimmt, vertritt Sie kraft Gesetzes auch der örtlich zuständige Verein mit seinen Bewohnervertreterinnen und Bewohnervertretern (§ 8 Abs 2 HeimAufG); dafür müssen Sie nichts unterschreiben.
+    Sie können außerdem jemanden schriftlich dafür bevollmächtigen, aber niemanden, der vom Heim abhängig ist oder ihm nahesteht (§ 8 Abs 1). Die Kosten des Gerichtsverfahrens trägt der Bund (§ 11 Abs 4). Eine selbst beauftragte Vertretung müssen Sie unter Umständen selbst bezahlen: Sie gehört nicht zu diesen Verfahrenskosten (OGH 7 Ob 173/11h).
+    Praktisch: die Bewohnervertretung des Vereins anrufen oder selbst beim Bezirksgericht die Überprüfung beantragen (§ 11). Stand: 24. Dezember 2026. -/
 theorem frage_tuer_versperrt :
-    vertreter true false false false = [.verein] ∧ vertreter false false true false = [.bevollmaechtigt] := by
+    vertreter true false false false = [.verein] ∧ vertreter false false true false = [.bevollmaechtigt] ∧
+    zaehltZuVerfahrenskosten .bevollmaechtigt = .nein := by
   decide
 
 open HeimAufG.Haftung in
-/-- **Frage:** Eine unzulässige Fixierung hat jemanden im Heim verletzt. Wer haftet? **Antwort:** Wurde in Vollziehung des Heimaufenthaltsgesetzes rechtswidrig und schuldhaft gehandelt, haftet der Bund nach dem Amtshaftungsgesetz, für Schäden am Körper und am Vermögen (§ 24 Abs 1 HeimAufG). Die Pflegeperson selbst haftet der verletzten Person nicht.
-    Bei Vorsatz oder grober Fahrlässigkeit kann sich der Bund beim Träger des Heims schadlos halten, der Träger beim Personal. Ob eine gewöhnliche Pflegehandlung, etwa beim Sturz, darunter fällt, hat nach unserer Suche kein Gericht entschieden. Praktisch: Den Schaden zuerst schriftlich beim Bund geltend machen (§ 8 AHG); die Ansprüche verjähren grundsätzlich in drei Jahren (§ 6 AHG). Stand: 24. Dezember 2026. -/
+/-- **Frage:** Eine unzulässige Fixierung hat jemanden im Heim verletzt. Wer haftet? **Antwort:** Wurde in Vollziehung des Heimaufenthaltsgesetzes rechtswidrig und schuldhaft gehandelt, haftet der Bund nach dem Amtshaftungsgesetz für Schäden an der Person und am Vermögen (§ 24 Abs 1 HeimAufG). Dann haftet die Pflegeperson der verletzten Person nicht.
+    Ob eine gewöhnliche Pflegehandlung, etwa beim Sturz, darunter fällt, hat nach unserer Suche kein Gericht entschieden. Bei Vorsatz oder grober Fahrlässigkeit kann sich der Bund beim Träger des Heims schadlos halten, der Träger beim Personal.
+    Ob daneben eine Entschädigung ohne Verschulden wegen rechtswidriger Freiheitsentziehung zusteht (Art 7 PersFrBVG, Art 5 Abs 5 EMRK), ist offen.
+    Praktisch: den Schaden zuerst schriftlich beim Bund geltend machen (§ 8 AHG); die Ansprüche verjähren grundsätzlich in drei Jahren (§ 6 AHG). Stand: 24. Dezember 2026. -/
 theorem frage_haftung_fixierung :
+    bundeshaftung ⟨2026, 3, 2⟩ .ja AHG.Haftung.grundfall = some (.nachAhg (AHG.Haftung.pruefe AHG.Haftung.grundfall)) ∧
     bediensteteHaftung .ja = .keine ∧ rueckersatz .leicht 500 = .keiner ∧ rueckersatz .grob 500 = .ersatz 500 := by
   decide
 

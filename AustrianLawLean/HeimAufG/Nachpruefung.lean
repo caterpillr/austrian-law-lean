@@ -25,12 +25,16 @@ Abfrage `HeimAufG §19a` (Justiz): 2 Rechtssätze; Volltextsuche der Entscheidun
 
 ## Befunde
 
+* **Auch nach dem Ende einer Fixierung kann das Gericht noch prüfen, wenn davor niemand die Überprüfung beantragt hat (`heimaufg_nachpruefung_nur_vor_antrag`).**
+* **Gegen ein Rechtsmittel der Heimleitung können Bewohner und Vertretung, gegen ihres die Leitung binnen 14 Tagen eine Antwort einbringen (`beantwortung19a`).**
 * **Vor der Antragstellung aufgehoben ist Voraussetzung (`heimaufg_nachpruefung_nur_vor_antrag`).** Endet die Beschränkung erst nach einem Antrag nach § 11, bleibt es beim Verfahren nach §§ 11 ff.
 * **Wer den Antrag stellen darf, sind zwei (`heimaufg_nachpruefung_antragsteller`):** Die Vertrauensperson ist hier nicht genannt, anders als in § 11 Abs 1.
 * **Rekurs: auf beiden Seiten 14 Tage (`heimaufg_nachpruefung_rekurs_beide_14`).** Im regulären Verfahren hat die Leitung nur sieben Tage (§ 16 Abs 2).
 * **Eine Frist für den Antrag nennt der Text nicht.** Das Modell rechnet keine und behauptet nicht, dass es keine gebe.
 
 **Annahmen und Lesarten:** Am selben Tag aufgehoben und beantragt: Die Reihenfolge entscheidet, sie ist im Modell nicht erfasst (`offen`). Für vor dem 1. Juli 2010 aufgehobene Beschränkungen ordnet § 22 Abs 2 nichts an (`offen`). Die Verlängerung des Rekurses bei freien Tagen folgt den Regeln in `HeimAufG.Gericht`.
+
+**Beantwortung:** In § 19a gilt das allgemeine Außerstreitverfahren (§ 11 Abs 3 HeimAufG). § 48 Abs 1 und 2 AußStrG gibt jeder anderen aktenkundigen Partei binnen vierzehn Tagen ab Zustellung die Rekursbeantwortung, § 68 Abs 1 die Revisionsrekursbeantwortung (RS0131392 für die Leitung, gestützt auf § 48 Abs 1 AußStrG). Ob die Vertrauensperson Partei ist, sagt das Modell nicht (`none`).
 
 ## Nicht modelliert
 
@@ -41,7 +45,7 @@ Die Vorlagepflicht und die entsprechende Anwendung des § 14 Abs 2 sind als List
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 19a HeimAufG (Nachprüfung aufgehobener Beschränkungen: Voraussetzung, Ladung, Sachverständiger, Vorlage, Rekurs), OGH RS0129050, RS0131392, 7 Ob 131/26d | `heimaufg_nachpruefung_nur_vor_antrag`, `heimaufg_nachpruefung_antragsteller`, `heimaufg_nachpruefung_rekurs_beide_14`
+-- Modultabelle: § 19a HeimAufG (Nachprüfung aufgehobener Beschränkungen: Voraussetzung, Ladung, Sachverständiger, Vorlage, Rekurs), OGH RS0129050, RS0131392, 7 Ob 131/26d | `heimaufg_nachpruefung_nur_vor_antrag`, `heimaufg_nachpruefung_antragsteller`, `heimaufg_nachpruefung_rekurs_beide_14`, `heimaufg_nachpruefung_beantwortung_beide`
 
 namespace AustrianLawLean.HeimAufG.Nachpruefung
 
@@ -101,15 +105,17 @@ def nachtraeglich (wer : Beteiligter) (aufgehoben antrag11 : Option Datum) : Ant
 
 /-! ## Verfahren (§ 19a Abs 2) -/
 
-/-- **§ 19a Abs 2 Satz 2:** Wen das Gericht zur Tagsatzung lädt; andere sind nicht genannt.
+/-- **§ 19a Abs 2 Satz 2:** Wen das Gericht zur Tagsatzung am Tag `tag` lädt; andere sind nicht genannt. Vor dem 1. Juli 2010 gab es die Bestimmung nicht (`none`).
     * @key 20003231/p19a/abs2/satz2 -/
-def zuLaden19a : Verhandlung.Person → Verhandlung.Ladung
-  | .bewohner => .zuLaden
-  | .vertreter => .zuLaden
-  | .vertrauensperson => .zuLaden
-  | .leiter => .zuLaden
-  | .anordnende => .zuLaden
-  | _ => .nichtGenannt
+def zuLaden19a (tag : Datum) (wer : Verhandlung.Person) : Option Verhandlung.Ladung :=
+  if ab2010 tag = false then none else
+  some (match wer with
+    | .bewohner => .zuLaden
+    | .vertreter => .zuLaden
+    | .vertrauensperson => .zuLaden
+    | .leiter => .zuLaden
+    | .anordnende => .zuLaden
+    | _ => .nichtGenannt)
 
 /-- **§ 19a Abs 2 Satz 3:** Sachverständiger: Ermessen (‚kann‘). Wird er beigezogen, gelten die Anforderungen des § 14 Abs 3; die Antwort ist, ob die Person taugt.
     * @key 20003231/p19a/abs2/satz3 -/
@@ -153,12 +159,42 @@ def rekurs19a (wer : Beteiligter) (inhalt : Inhalt) (zustellung : Nat) : Recht :
   | .unzulaessig, .leiter => .bis (fristendeTage zustellung 14)
   | _, _ => .keinRecht
 
+/-! ## Beantwortung von Rechtsmitteln (§§ 48, 68 AußStrG) -/
+
+/-- **§ 11 Abs 3 HeimAufG mit §§ 48, 68 AußStrG, RS0131392:** Darf `wer` das Rechtsmittel (Rekurs oder Revisionsrekurs) von `von` beantworten, und bis wann? `zustellung` ist der Tag, ab dem die Frist läuft (Zustellung der Gleichschrift, beim Revisionsrekurs nach § 68 Abs 3 auch die Freistellung); vierzehn Tage. Vor dem 1. Juli 2010 und bei Personen, deren Parteistellung das Modell nicht kennt, `none`. -/
+def beantwortung19a (tag : Datum) (wer von_ : Beteiligter) (zustellung : Nat) : Option Recht :=
+  if ab2010 tag = false then none else
+  match von_, wer with
+  | .bewohner, .leiter => some (.bis (fristendeTage zustellung 14))
+  | .vertreter, .leiter => some (.bis (fristendeTage zustellung 14))
+  | .leiter, .bewohner => some (.bis (fristendeTage zustellung 14))
+  | .leiter, .vertreter => some (.bis (fristendeTage zustellung 14))
+  | .bewohner, .bewohner => some .keinRecht
+  | .vertreter, .vertreter => some .keinRecht
+  | .leiter, .leiter => some .keinRecht
+  | _, _ => none
+
 /-! ## Sätze und Beispiele -/
 
-/-- Nachträglich wird nur entschieden, wenn die Beschränkung aufgehoben ist. -/
-theorem heimaufg_nachpruefung_nur_vor_antrag (a : Option Datum) (wer : Beteiligter)
-    (h : nachtraeglich wer none a = .zuEntscheiden) : False := by
-  cases wer <;> simp [nachtraeglich, verfahren] at h
+/-- Nachträglich wird nie entschieden, wenn die Beschränkung andauert oder erst nach dem Antrag nach § 11 aufgehoben wurde. -/
+theorem heimaufg_nachpruefung_nur_vor_antrag (a b : Datum) (x : Option Datum) (wer : Beteiligter) (h : b.lt a = true) :
+    nachtraeglich wer (some a) (some b) ≠ .zuEntscheiden ∧ nachtraeglich wer none x ≠ .zuEntscheiden := by
+  have hab : a.lt b = false := by
+    simp only [Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+    cases hl : a.lt b with
+    | false => rfl
+    | true =>
+      simp only [Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hl
+      omega
+  constructor
+  · cases wer <;> cases hn : a.lt Geltung.novelle2010 <;> simp [nachtraeglich, verfahren, h, hab, hn]
+  · cases wer <;> simp [nachtraeglich, verfahren]
+
+/-- Die Leitung darf ein Rechtsmittel der Bewohnerseite beantworten und umgekehrt; beide Male vierzehn Tage. -/
+theorem heimaufg_nachpruefung_beantwortung_beide (t : Datum) (h : ab2010 t = true) (z : Nat) :
+    beantwortung19a t .leiter .bewohner z = beantwortung19a t .bewohner .leiter z ∧
+    beantwortung19a t .leiter .vertreter z = some (.bis (fristendeTage z 14)) := by
+  simp [beantwortung19a, h]
 
 /-- Nur Bewohner und Vertreter sind genannt. -/
 theorem heimaufg_nachpruefung_antragsteller (x y : Option Datum) (wer : Beteiligter)
@@ -190,12 +226,28 @@ theorem heimaufg_nachpruefung_verfahren_beispiele :
     rekurs19a .leiter .unzulaessig (tagNr 2027 2 3) = .bis (tagNr 2027 2 17) ∧
     rekurs19a .vertrauensperson .zulaessig (tagNr 2027 2 3) = .keinRecht ∧
     rekurs19a .leiter .zulaessig (tagNr 2027 2 3) = .keinRecht ∧ rekurs19a .bewohner .unzulaessig (tagNr 2027 2 3) = .keinRecht ∧
-    zuLaden19a .bewohner = .zuLaden ∧ zuLaden19a .anordnende = .zuLaden ∧ zuLaden19a .arzt = .nichtGenannt ∧
+    zuLaden19a ⟨2026, 3, 2⟩ .bewohner = some .zuLaden ∧ zuLaden19a ⟨2026, 3, 2⟩ .anordnende = some .zuLaden ∧
+    zuLaden19a ⟨2026, 3, 2⟩ .arzt = some .nichtGenannt ∧ zuLaden19a ⟨2010, 6, 30⟩ .bewohner = none ∧
+    zuLaden19a ⟨2010, 7, 1⟩ .vertreter = some .zuLaden ∧
     sachverstaendigerTauglich19a true .ja = .nein ∧ sachverstaendigerTauglich19a false .ja = .ja ∧
     fehlendeUnterlagen [.krankengeschichte, .pflegedokumentation] = [.aerztlichesDokument, .sonstigeAufzeichnungen] ∧
     fehlendeUnterlagen [.aerztlichesDokument, .krankengeschichte, .pflegedokumentation, .sonstigeAufzeichnungen] = [] ∧
     fehlendeUnterlagen [] = [.aerztlichesDokument, .krankengeschichte, .pflegedokumentation, .sonstigeAufzeichnungen] ∧
     videoNachpruefung ⟨2023, 7, 13⟩ ⟨.ja, .ja, .ja, .ja⟩ = none ∧ videoNachpruefung ⟨2026, 3, 2⟩ ⟨.ja, .ja, .ja, .ja⟩ = some .besteht ∧
     oeffentlichkeitNachpruefung ⟨2026, 3, 2⟩ true .nichtGeregelt .nichtGeregelt .nein = some .auszuschliessen := by decide
+
+/-- Beantwortung: alle Ausgänge, Grenztag 1. Juli 2010. Zustellung Mittwoch, 3. Februar 2027: Ende Mittwoch, 17. Februar. -/
+theorem heimaufg_nachpruefung_beantwortung_beispiele :
+    beantwortung19a ⟨2027, 2, 3⟩ .leiter .bewohner (tagNr 2027 2 3) = some (.bis (tagNr 2027 2 17)) ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .leiter .vertreter (tagNr 2027 2 3) = some (.bis (tagNr 2027 2 17)) ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .bewohner .leiter (tagNr 2027 2 3) = some (.bis (tagNr 2027 2 17)) ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .vertreter .leiter (tagNr 2027 2 3) = some (.bis (tagNr 2027 2 17)) ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .bewohner .bewohner (tagNr 2027 2 3) = some .keinRecht ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .vertreter .vertreter (tagNr 2027 2 3) = some .keinRecht ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .leiter .leiter (tagNr 2027 2 3) = some .keinRecht ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .vertrauensperson .leiter (tagNr 2027 2 3) = none ∧
+    beantwortung19a ⟨2027, 2, 3⟩ .bewohner .vertreter (tagNr 2027 2 3) = none ∧
+    beantwortung19a ⟨2010, 6, 30⟩ .leiter .bewohner (tagNr 2027 2 3) = none ∧
+    beantwortung19a ⟨2010, 7, 1⟩ .leiter .bewohner (tagNr 2027 2 3) = some (.bis (tagNr 2027 2 17)) := by decide
 
 end AustrianLawLean.HeimAufG.Nachpruefung

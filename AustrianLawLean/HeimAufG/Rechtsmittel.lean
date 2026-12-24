@@ -28,6 +28,8 @@ Abfragen `HeimAufG §17` (4 Treffer), `HeimAufG §17a` (1 Treffer), mit Text; Re
 
 ## Befunde
 
+* **Sagt der OGH in dritter Instanz ‚unzulässig‘, wird ebenso sofort aufgehoben und verständigt (`heimaufg_revisionsrekurs_unzulaessig_sofort`).**
+* **Weicht das Ergänzungsgutachten wesentlich ab, nennt der OGH den Fall, in dem die Parteien den Sachverständigen noch einmal fragen dürfen (`nochmaligesFragerecht`).**
 * **14 Tage nur bei andauernder Beschränkung (`heimaufg_rekursfrist_nur_andauernd`).**
 * **In der zweiten Instanz kein Aufschub (`heimaufg_rekurs_unzulaessig_sofort`):** Die erste Instanz kann den Rekurs der Leitung mit aufschiebender Wirkung versehen (`Gericht.ersteEntscheidung`, `Gericht.beschluss`); erklärt das Rekursgericht die Beschränkung für unzulässig, ist sie sogleich aufzuheben.
 * **Die Rekursbeantwortung gilt sinngemäß (`heimaufg_revisionsrekursbeantwortung_wie_rekurs`).** Sie folgt `Gericht.beantwortung`: Bewohner, Vertretung und Vertrauensperson, sieben Tage.
@@ -36,13 +38,12 @@ Abfragen `HeimAufG §17` (4 Treffer), `HeimAufG §17a` (1 Treffer), mit Text; Re
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20003231/p17/abs2/satz1: Ermessen des Rekursgerichts, ob es das Verfahren ergänzt oder neu durchführt (‚soweit es dies für erforderlich hält‘)
 * @nicht-modelliert 20003231/p17/abs2/satz2: Befugnis des Senats ohne Voraussetzung, sich durch ein Mitglied einen Eindruck zu verschaffen
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 17a HeimAufG (Entscheidungsfrist, Verfahrensergänzung, Aufhebung, Revisionsrekurs), OGH RS0123868 bis RS0123871, RS0128572 | `heimaufg_rekursfrist_nur_andauernd`, `heimaufg_rekurs_unzulaessig_sofort`, `heimaufg_revisionsrekursbeantwortung_wie_rekurs`
+-- Modultabelle: §§ 17, 17a HeimAufG (Entscheidungsfrist, Verfahrensergänzung, Aufhebung, Revisionsrekurs), OGH RS0123868 bis RS0123871, RS0128572 | `heimaufg_rekursfrist_nur_andauernd`, `heimaufg_rekurs_unzulaessig_sofort`, `heimaufg_revisionsrekurs_unzulaessig_sofort`, `heimaufg_revisionsrekursbeantwortung_wie_rekurs`
 
 namespace AustrianLawLean.HeimAufG.Rechtsmittel
 
@@ -51,7 +52,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UbG.Fristen (fristendeTage)
 open AustrianLawLean.UbG.Kontrolle (Inhalt Recht)
-open AustrianLawLean.HeimAufG.Geltung (ab2010 neuerUnzulaessigBeschluss)
+open AustrianLawLean.HeimAufG.Geltung (ab2010 neuerUnzulaessigBeschluss inkrafttreten)
 
 /-! ## Entscheidungsfrist (§ 17 Abs 1) -/
 
@@ -68,6 +69,8 @@ inductive Wiederholung where
   | nichtErforderlich
   /-- Von den Rechtssätzen nicht entschieden. -/
   | nichtGeregelt
+  /-- Der Rechtssatz sieht die Notwendigkeit eines Fragerechts nur in diesem Fall: er ist gegeben. -/
+  | kommtInBetracht
   /-- Offen. -/
   | offen
   deriving DecidableEq, Repr
@@ -79,13 +82,34 @@ def verhandlungWiederholen (nurVerdeutlichendOderErlaeuternd : Wertung) : Wieder
   | .nein => .nichtGeregelt
   | .offen => .offen
 
-/-- **RS0123870:** Muss ein nochmaliges Fragerecht zum schriftlichen Ergänzungsgutachten gewährt werden? Grundsätzlich nicht, wenn es in erster Instanz gewahrt war und das Gutachten in nichts Wesentlichem abweicht und nichts Neues enthält; die Einschränkung ‚grundsätzlich‘ rechnet das Modell nicht weiter. -/
-def nochmaligesFragerecht (inErsterInstanzGewahrt : Bool) (weichtAbOderNeueAspekte : Wertung) : Wiederholung :=
-  if inErsterInstanzGewahrt = false then .nichtGeregelt
-  else match weichtAbOderNeueAspekte with
+/-- **RS0123870:** Muss ein nochmaliges Fragerecht zum schriftlichen Ergänzungsgutachten gewährt werden? Grundsätzlich nicht, wenn es in erster Instanz ausreichend gewahrt war (Wertung). ‚Die Notwendigkeit dazu würde sich nur dann ergeben‘, wenn das Ergänzungsgutachten zu entscheidungswesentlichen Umständen abweicht oder neue Aspekte enthält (Wertung): Dann ist die Bedingung erfüllt (`kommtInBetracht`); dass das Fragerecht dann stets zu gewähren ist, sagt der Wortlaut nicht ausdrücklich. War das Recht nicht gewahrt, sagt der Rechtssatz nichts. -/
+def nochmaligesFragerecht (inErsterInstanzGewahrt weichtAbOderNeueAspekte : Wertung) : Wiederholung :=
+  match inErsterInstanzGewahrt with
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+  | .ja => match weichtAbOderNeueAspekte with
     | .nein => .nichtErforderlich
-    | .ja => .nichtGeregelt
+    | .ja => .kommtInBetracht
     | .offen => .offen
+
+/-- Ergebnis zur Ergänzung des Verfahrens durch das Rekursgericht. -/
+inductive Ergaenzung where
+  /-- Das Rekursgericht hat das Verfahren selbst zu ergänzen oder neu durchzuführen. -/
+  | selbstVornehmen
+  /-- Die Bestimmung verlangt keine Ergänzung. -/
+  | nichtGeboten
+  /-- Offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 17 Abs 2 Satz 1:** Muss das Rekursgericht, das am Tag `tag` entscheidet, das Verfahren selbst ergänzen oder neu durchführen? Soweit es dies für erforderlich hält (Wertung), hat es das selbst zu tun. Vor dem 1. Juli 2005 `none`.
+    * @key 20003231/p17/abs2/satz1 -/
+def verfahrensergaenzung (tag : Datum) (haeltFuerErforderlich : Wertung) : Option Ergaenzung :=
+  if tag.lt inkrafttreten then none else
+  some (match haeltFuerErforderlich with
+    | .ja => .selbstVornehmen
+    | .nein => .nichtGeboten
+    | .offen => .offen)
 
 /-- **RS0123871:** Können die Parteien sich noch vor der Sachentscheidung zum ergänzenden Gutachten äußern, wenn ihnen der Inhalt am Tag `kenntnis` verschafft wurde und am Tag `entscheidung` entschieden wird? Nach dem Rechtssatz muss Zeit für eine schriftliche Äußerung bleiben (Wertung); nach der Entscheidung bleibt keine. -/
 def gehoerGewahrt (kenntnis entscheidung : Nat) (zeitAusreichend : Wertung) : Wertung :=
@@ -103,13 +127,24 @@ inductive Folge17 where
   | aufheben
   deriving DecidableEq, Repr
 
-/-- **§ 17 Abs 3:** Was folgt, wenn das Rekursgericht die Beschränkung für unzulässig erklärt? Ab einem Beschluss nach dem 30. Juni 2010: ist sie noch aufrecht, Leitung und Bewohnervertreter unverzüglich verständigen und aufheben. Davor (alte Fassung): sofort aufheben, ohne Verständigungsregel. Ohne aufrechte Beschränkung nichts.
+/-- Welche Instanz die Beschränkung für unzulässig erklärt. -/
+inductive Instanz where
+  /-- Das Rekursgericht (§ 17 Abs 3). -/
+  | rekursgericht
+  /-- Der Oberste Gerichtshof im Revisionsrekursverfahren (§ 17a zweiter Fall). -/
+  | revisionsrekursgericht
+  deriving DecidableEq, Repr
+
+/-- **§ 17 Abs 3 und § 17a zweiter Fall:** Was folgt, wenn die Instanz am Tag `beschluss` die Beschränkung für unzulässig erklärt? Ab einem Beschluss nach dem 30. Juni 2010 (§ 22 Abs 2 Satz 3): ist sie noch aufrecht, Leitung und Bewohnervertreter unverzüglich verständigen und aufheben. Davor gilt für das Rekursgericht die alte Fassung (sofort aufheben, ohne Verständigungsregel), § 17a gab es noch nicht (`none`). Vor dem 1. Juli 2005 `none`. Ohne aufrechte Beschränkung nichts.
     * @key 20003231/p17/abs3/satz1
-    * @key 20003231/p17/abs3/satz2 -/
-def folgenUnzulaessig (beschluss : Datum) (nochAufrecht : Bool) : List Folge17 :=
-  if nochAufrecht = false then []
-  else if neuerUnzulaessigBeschluss beschluss then [.leiterVerstaendigen, .bewohnervertreterVerstaendigen, .aufheben]
-  else [.aufheben]
+    * @key 20003231/p17/abs3/satz2
+    * @key 20003231/p17a/t1 -/
+def folgenUnzulaessig (instanz : Instanz) (beschluss : Datum) (nochAufrecht : Bool) : Option (List Folge17) :=
+  if beschluss.lt inkrafttreten then none
+  else if instanz = .revisionsrekursgericht ∧ neuerUnzulaessigBeschluss beschluss = false then none
+  else some (if nochAufrecht = false then []
+    else if neuerUnzulaessigBeschluss beschluss then [.leiterVerstaendigen, .bewohnervertreterVerstaendigen, .aufheben]
+    else [.aufheben])
 
 /-- **§ 17 Abs 2 Satz 3:** § 14 Abs 4 (Videoverhandlung) gilt entsprechend: Die Antwort ist die des § 14 Abs 4 zum Tag der Verhandlung.
     * @key 20003231/p17/abs2/satz3 -/
@@ -117,7 +152,7 @@ def videoImRekurs (tag : Datum) (v : Verhandlung.Video) : Option ZPO.Prozessfaeh
 
 /-! ## Revisionsrekurs (§ 17a) -/
 
-/-- **§ 17a mit § 16 Abs 3:** Rekursbeantwortung im Revisionsrekursverfahren, sinngemäß: Bewohner, Vertreter, Vertrauensperson gegen ein Rechtsmittel der Leitung, sieben Tage ab Zustellung. Vor dem 1. Juli 2010 `none`; für die nachträgliche Überprüfung (§ 19a) gilt nicht § 17a.
+/-- **§ 17a erster Fall mit § 16 Abs 3:** Rekursbeantwortung im Revisionsrekursverfahren, sinngemäß: Bewohner, Vertreter, Vertrauensperson gegen ein Rechtsmittel der Leitung, sieben Tage ab Zustellung. Vor dem 1. Juli 2010 `none`; für die nachträgliche Überprüfung (§ 19a) gilt nicht § 17a, dort rechnet `HeimAufG.Nachpruefung.beantwortung19a`.
     * @key 20003231/p17a/t1 -/
 def revisionsrekursBeantwortung (tag : Datum) (nachtraeglichePruefung : Bool) (wer : Gericht.Beteiligter) (zustellung : Nat) : Option Recht :=
   if ab2010 tag = false ∨ nachtraeglichePruefung = true then none else some (Gericht.beantwortung wer zustellung)
@@ -141,10 +176,16 @@ def leiterBeschwer : Inhalt → Beschwer
 theorem heimaufg_rekursfrist_nur_andauernd (e : Nat) : entscheidungSpaetestens false e = none := by
   simp [entscheidungSpaetestens]
 
-/-- Ist die Beschränkung noch aufrecht, steht am Ende jeder Unzulässigerklärung die Aufhebung; ein Aufschub kommt nicht vor. -/
-theorem heimaufg_rekurs_unzulaessig_sofort (d : Datum) : Folge17.aufheben ∈ folgenUnzulaessig d true := by
-  unfold folgenUnzulaessig
+/-- Ist die Beschränkung noch aufrecht, steht am Ende jeder Unzulässigerklärung des Rekursgerichts die Aufhebung; ein Aufschub kommt nicht vor. -/
+theorem heimaufg_rekurs_unzulaessig_sofort (d : Datum) (h : d.lt inkrafttreten = false) :
+    ∃ l, folgenUnzulaessig .rekursgericht d true = some l ∧ Folge17.aufheben ∈ l := by
+  simp only [folgenUnzulaessig, h]
   cases neuerUnzulaessigBeschluss d <;> simp
+
+/-- Ab einem Beschluss nach dem 30. Juni 2010 folgt in dritter Instanz dasselbe wie in zweiter (§ 17a zweiter Fall). -/
+theorem heimaufg_revisionsrekurs_unzulaessig_sofort (d : Datum) (h : neuerUnzulaessigBeschluss d = true) (a : Bool) :
+    folgenUnzulaessig .revisionsrekursgericht d a = folgenUnzulaessig .rekursgericht d a := by
+  simp [folgenUnzulaessig, h]
 
 /-- Die Revisionsrekursbeantwortung hat denselben Inhalt wie die Rekursbeantwortung. -/
 theorem heimaufg_revisionsrekursbeantwortung_wie_rekurs (t : Datum) (h : ab2010 t = true) (w : Gericht.Beteiligter) (z : Nat) :
@@ -157,17 +198,23 @@ theorem heimaufg_rekursfrist_beispiele :
     entscheidungSpaetestens true (tagNr 2026 12 11) = some (tagNr 2026 12 28) ∧
     entscheidungSpaetestens false (tagNr 2027 1 4) = none := by decide
 
-/-- Alle Ausgänge der Folgen, mit den Grenztagen des Beschlusses. -/
+/-- Alle Ausgänge der Folgen, mit den Grenztagen 1. Juli 2005 und 1. Juli 2010, je Instanz. -/
 theorem heimaufg_rekursfolgen_beispiele :
-    folgenUnzulaessig ⟨2010, 6, 30⟩ true = [.aufheben] ∧
-    folgenUnzulaessig ⟨2010, 7, 1⟩ true = [.leiterVerstaendigen, .bewohnervertreterVerstaendigen, .aufheben] ∧
-    folgenUnzulaessig ⟨2026, 1, 5⟩ false = [] := by decide
+    folgenUnzulaessig .rekursgericht ⟨2005, 6, 30⟩ true = none ∧ folgenUnzulaessig .rekursgericht ⟨2005, 7, 1⟩ true = some [.aufheben] ∧
+    folgenUnzulaessig .rekursgericht ⟨2010, 6, 30⟩ true = some [.aufheben] ∧
+    folgenUnzulaessig .rekursgericht ⟨2010, 7, 1⟩ true = some [.leiterVerstaendigen, .bewohnervertreterVerstaendigen, .aufheben] ∧
+    folgenUnzulaessig .revisionsrekursgericht ⟨2010, 6, 30⟩ true = none ∧
+    folgenUnzulaessig .revisionsrekursgericht ⟨2010, 7, 1⟩ true = some [.leiterVerstaendigen, .bewohnervertreterVerstaendigen, .aufheben] ∧
+    folgenUnzulaessig .rekursgericht ⟨2026, 1, 5⟩ false = some [] ∧ folgenUnzulaessig .revisionsrekursgericht ⟨2026, 1, 5⟩ false = some [] := by decide
 
-/-- Wiederholung, Fragerecht, Gehör: je Ausgang. -/
+/-- Wiederholung, Fragerecht, Ergänzung, Gehör: je Ausgang; Grenztag 1. Juli 2005. -/
 theorem heimaufg_rekursverfahren_beispiele :
     verhandlungWiederholen .ja = .nichtErforderlich ∧ verhandlungWiederholen .nein = .nichtGeregelt ∧ verhandlungWiederholen .offen = .offen ∧
-    nochmaligesFragerecht true .nein = .nichtErforderlich ∧ nochmaligesFragerecht true .ja = .nichtGeregelt ∧
-    nochmaligesFragerecht false .nein = .nichtGeregelt ∧ nochmaligesFragerecht true .offen = .offen ∧
+    nochmaligesFragerecht .ja .nein = .nichtErforderlich ∧ nochmaligesFragerecht .ja .ja = .kommtInBetracht ∧
+    nochmaligesFragerecht .nein .nein = .nichtGeregelt ∧ nochmaligesFragerecht .nein .ja = .nichtGeregelt ∧
+    nochmaligesFragerecht .ja .offen = .offen ∧ nochmaligesFragerecht .offen .nein = .offen ∧
+    verfahrensergaenzung ⟨2005, 6, 30⟩ .ja = none ∧ verfahrensergaenzung ⟨2005, 7, 1⟩ .ja = some .selbstVornehmen ∧
+    verfahrensergaenzung ⟨2026, 3, 2⟩ .nein = some .nichtGeboten ∧ verfahrensergaenzung ⟨2026, 3, 2⟩ .offen = some .offen ∧
     gehoerGewahrt 10 9 .ja = .nein ∧ gehoerGewahrt 10 10 .ja = .ja ∧ gehoerGewahrt 10 20 .offen = .offen ∧ gehoerGewahrt 10 20 .nein = .nein ∧
     videoImRekurs ⟨2023, 7, 13⟩ ⟨.ja, .ja, .ja, .ja⟩ = none ∧ videoImRekurs ⟨2023, 7, 14⟩ ⟨.ja, .ja, .ja, .ja⟩ = some .besteht := by decide
 

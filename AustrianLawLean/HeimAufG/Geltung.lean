@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Geltung, Übergangsrecht, Notbestellung der Bewohnervertreter und Vollziehung (§§ 20 bis 23, 25 HeimAufG)
@@ -26,7 +27,7 @@ Abfrage `HeimAufG` (Justiz, nur Rechtssätze) am 24. Dezember 2026: 61 Treffer, 
 
 ## Befunde
 
-* **Ein Gesetz, fünf Stichtage (`heimaufg_nach23_grenzen`, `heimaufg_fassung2018_grenzen`):** 1. Juli 2005 (Inkrafttreten), 1. Juli 2010, 26. April 2017 (§ 24 Abs 2 Satz 2), 1. Juli 2018 und 14. Juli 2023. Sie knüpfen an Verschiedenes an: an das Andauern der Beschränkung (§ 23 Abs 1, § 22 Abs 3), an den Tag des Beschlusses (§ 22 Abs 2 Satz 3) oder an den Tag der Handlung (§ 22 Abs 4).
+* **Ein Gesetz, fünf Stichtage (`heimaufg_nach23_grenzen`, `heimaufg_fassung2018_grenzen`):** 1. Juli 2005 (Inkrafttreten), 1. Juli 2010, 26. April 2017 (§ 24 Abs 2 Satz 2), 1. Juli 2018 und 14. Juli 2023. Sie knüpfen an Verschiedenes an: an das Andauern der Beschränkung (§ 23 Abs 1, § 22 Abs 3), an den Tag, an dem sie vorgenommen wird (§ 22 Abs 2 Satz 2), an den Tag des Beschlusses (§ 22 Abs 2 Satz 3), an den Tag, an dem das Verfahren bei Gericht anhängig wird (§ 22 Abs 3 Satz 3), oder an den Tag der Handlung (§ 22 Abs 4).
 * **§ 24 gilt in der heutigen Fassung seit dem 26. April 2017, nicht erst seit dem 1. Juli 2018:** Das RIS nennt für `NOR40192841` (§ 24 in der Fassung BGBl. I Nr. 59/2017) dieses Inkrafttreten; § 22 Abs 3 nennt § 24 nicht.
 
 **Annahmen und Lesarten:** „weiterhin andauern“ wird so gelesen, dass die Beschränkung am Tag des Inkrafttretens noch besteht (endet sie an diesem Tag, ist sie erfasst). Für § 22 Abs 4 (Videoverhandlung) nennt das Gesetz keine Übergangsregel: das Modell stellt auf den Tag der Verhandlung ab (Lesart, weil es Verfahrenshandlungen regelt).
@@ -48,6 +49,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.HeimAufG.Geltung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Inkrafttreten des HeimAufG (§ 22 Abs 1). -/
 def inkrafttreten : Datum := ⟨2005, 7, 1⟩
@@ -148,20 +150,32 @@ inductive Notbestellung where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 23 Abs 2 Satz 1:** Macht der Verein keinen Bewohnervertreter namhaft, hat der Vorsteher geeignete und dazu bereite Personen zu bestellen. `geeignet` ist `none`, solange nicht beurteilt.
+/-- **§ 23 Abs 2 Satz 1:** Macht der Verein keinen Bewohnervertreter namhaft, hat der Vorsteher geeignete und dazu bereite Personen zu bestellen. `geeignet` ist eine Wertung.
     * @key 20003231/p23/abs2/satz1 -/
-def notbestellung (vereinMachtNamhaft bereit : Bool) (geeignet : Option Bool) : Notbestellung :=
+def notbestellung (vereinMachtNamhaft bereit : Bool) (geeignet : Wertung) : Notbestellung :=
   if vereinMachtNamhaft = true then .nicht
   else if bereit = false then .nicht
   else match geeignet with
-    | some true => .zuBestellen
-    | some false => .nicht
-    | none => .offen
+    | .ja => .zuBestellen
+    | .nein => .nicht
+    | .offen => .offen
 
-/-- **§ 23 Abs 3 Satz 1:** Der Anspruch des nach Abs 2 bestellten Bewohnervertreters in Cent: Reise- und Aufenthaltskosten, notwendige Barauslagen und Zeitaufwand (in der Höhe des § 18 Abs 1 GebAG, die der Text nicht nennt). Die Notwendigkeit der Barauslagen ist mit der Eingabe schon beurteilt. Ohne Bestellung nach Abs 2 gibt diese Bestimmung nichts (`none`).
+/-- Der Anspruch auf Ersatz und Abgeltung. -/
+inductive Gebuehr where
+  /-- Anspruch in Cent. -/
+  | anspruch (cent : Nat)
+  /-- Ob die Barauslagen notwendig waren, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- **§ 23 Abs 3 Satz 1:** Der Anspruch des nach Abs 2 bestellten Bewohnervertreters in Cent: Reise- und Aufenthaltskosten, die Barauslagen, soweit notwendig (Wertung), und der Zeitaufwand (in der Höhe des § 18 Abs 1 GebAG, die der Text nicht nennt). Ohne Bestellung nach Abs 2 gibt diese Bestimmung nichts (`none`).
     * @key 20003231/p23/abs3/satz1 -/
-def gebuehr (bestelltNachAbs2 : Bool) (reiseUndAufenthalt notwendigeBarauslagen zeitaufwand : Nat) : Option Nat :=
-  if bestelltNachAbs2 then some (reiseUndAufenthalt + notwendigeBarauslagen + zeitaufwand) else none
+def gebuehr (bestelltNachAbs2 : Bool) (reiseUndAufenthalt barauslagen : Nat) (barauslagenNotwendig : Wertung) (zeitaufwand : Nat) : Option Gebuehr :=
+  if bestelltNachAbs2 = false then none else
+  some (match barauslagenNotwendig with
+    | .ja => .anspruch (reiseUndAufenthalt + barauslagen + zeitaufwand)
+    | .nein => .anspruch (reiseUndAufenthalt + zeitaufwand)
+    | .offen => if barauslagen = 0 then .anspruch (reiseUndAufenthalt + zeitaufwand) else .offen)
 
 /-- **§ 23 Abs 3 Satz 3:** Der letzte Tag des Kalendervierteljahres, an dessen Ende die Beträge auszuzahlen sind. Keine Verschiebung bei freiem Tag (Lesart: das Ende des Vierteljahres ist kein Fristende für eine Handlung des Berechtigten).
     * @key 20003231/p23/abs3/satz3 -/
@@ -173,13 +187,15 @@ def quartalsende (tag : Datum) : Datum :=
 
 /-- Die Notbestellung braucht alle drei Voraussetzungen (ausgewiesen: entfaltet `notbestellung`). -/
 theorem heimaufg_notbestellung_beispiele :
-    notbestellung false true (some true) = .zuBestellen ∧ notbestellung true true (some true) = .nicht ∧
-    notbestellung false false (some true) = .nicht ∧ notbestellung false true (some false) = .nicht ∧
-    notbestellung false true none = .offen ∧ notbestellung true false none = .nicht := by decide
+    notbestellung false true .ja = .zuBestellen ∧ notbestellung true true .ja = .nicht ∧
+    notbestellung false false .ja = .nicht ∧ notbestellung false true .nein = .nicht ∧
+    notbestellung false true .offen = .offen ∧ notbestellung true false .offen = .nicht := by decide
 
-/-- Gebühren: die Summe der drei Posten, ohne Bestellung nichts. -/
+/-- Gebühren: Barauslagen nur, soweit notwendig; ohne Bestellung nichts. -/
 theorem heimaufg_gebuehr_beispiele :
-    gebuehr true 1200 300 5000 = some 6500 ∧ gebuehr false 1200 300 5000 = none := by decide
+    gebuehr true 1200 300 .ja 5000 = some (.anspruch 6500) ∧ gebuehr true 1200 300 .nein 5000 = some (.anspruch 6200) ∧
+    gebuehr true 1200 300 .offen 5000 = some .offen ∧ gebuehr true 1200 0 .offen 5000 = some (.anspruch 6200) ∧
+    gebuehr false 1200 300 .ja 5000 = none := by decide
 
 /-- Vierteljahresgrenzen beidseitig. -/
 theorem heimaufg_quartalsende_grenzen :
