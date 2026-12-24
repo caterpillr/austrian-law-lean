@@ -76,7 +76,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 
 * **Schicksal des Vertrags (`schicksal_628_gdw`, `schicksal_beispiele`):** Vor dem Antritt tritt er bei Verlust des Schiffes oder der speziell bezeichneten Güter außer Kraft, bei anderen Gütern nur nach Einladung oder Übernahme und ohne Ersatzlieferung; nach dem Antritt endet er bei Schiffsverlust mit Distanzfracht, soweit Güter geborgen oder gerettet werden, bei Güterverlust ohne Fracht, sofern § 618 nichts anderes bestimmt.
 * **Verfügung von hoher Hand und Krieg (`hoheHand_beispiele`):** Bei Vertrag über das ganze Schiff vor dem Antritt Rücktritt nur bei nicht nur unerheblichem Hindernis; nach dem Antritt erst nach der Wartefrist, und bei unerheblichem oder unsicherem Hindernis bleibt es offen; bei Vertrag über Teil, Raum oder Stückgüter sogleich ohne Rücksicht auf die Dauer. Bei Krieg (Güter oder Schiff nicht mehr frei) ohne Wartefrist.
-* **Nur ein Teil der Ladung (`teilladung_beispiele`, `kein_ruecktritt_keine_halbe_fracht`):** Vor dem Antritt hat der Befrachter die Wahl zwischen Ersatzgütern und Rücktritt gegen halbe Fracht, beim Stückgut-, Raum- und Teilvertrag nur Ersatzgüter und auch keine halbe Fracht aus Rücktritt; nach dem Antritt volle Fracht (§§ 617, 618 bleiben unberührt).
+* **Nur ein Teil der Ladung (`zufall_teilladung_beispiele`, `kein_ruecktritt_keine_halbe_fracht`):** Vor dem Antritt hat der Befrachter die Wahl zwischen Ersatzgütern und Rücktritt gegen halbe Fracht, beim Stückgut-, Raum- und Teilvertrag nur Ersatzgüter und auch keine halbe Fracht aus Rücktritt; nach dem Antritt volle Fracht (§§ 617, 618 bleiben unberührt).
 * **Wartefrist (`wartefrist_634_beispiele`):** Drei Monate in europäischen, fünf in außereuropäischen Häfen; Rücktritt erst nach Ablauf und nur, solange das Hindernis noch besteht (ist es weg, bleibt es offen).
 
 **Annahmen:**
@@ -91,7 +91,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung belegt (keine Rechtssätze).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 628, 629, 630 Abs 1, 633, 634 Abs 1 bis 4, 636, 641 UGB (Seehandel: Frachtvertrag bei Verlust, hoheitlicher Verfügung und Krieg, vor und nach Antritt, ganz oder Teil der Ladung; Wartefrist, Ersatzgüter, halbe Fracht) | `schicksal_628_gdw`, `schicksal_beispiele`, `hoheHand_beispiele`, `teilladung_beispiele`, `wartefrist_634_beispiele`, `fracht_633_beispiele`
+-- Modultabelle: §§ 628, 629, 630 Abs 1, 633, 634 Abs 1 bis 4, 636, 641 UGB (Seehandel: Frachtvertrag bei Verlust, hoheitlicher Verfügung und Krieg, vor und nach Antritt, ganz oder Teil der Ladung; Wartefrist, Ersatzgüter, halbe Fracht) | `schicksal_628_gdw`, `schicksal_beispiele`, `hoheHand_beispiele`, `zufall_teilladung_beispiele`, `wartefrist_634_beispiele`, `fracht_633_beispiele`
 
 namespace AustrianLawLean.UGB.FrachtvertragZufall
 
@@ -313,7 +313,7 @@ theorem hoheHand_beispiele :
     schicksal (.krieg .ja) false false .schiffImGanzen .offen = .ruecktrittBeider ∧ schicksal (.krieg .ja) true false .schiffImGanzen .offen = .ruecktrittBeider ∧
     schicksal (.krieg .nein) true false .stueckgueter .ja = .keinRuecktritt ∧ schicksal (.krieg .offen) false false .stueckgueter .ja = .offen := by decide
 
-theorem teilladung_beispiele :
+theorem zufall_teilladung_beispiele :
     schicksal .gueterVerlorenSpeziell false true .schiffImGanzen .ja = .befrachterWahlErsatzOderHalbeFracht ∧
     schicksal .gueterVerlorenSpeziell false true .stueckgueter .ja = .befrachterNurErsatzgueter ∧
     schicksal (.gueterVerlorenNichtSpeziell .ja .ja) false true .schiffImGanzen .ja = .befrachterWahlErsatzOderHalbeFracht ∧
