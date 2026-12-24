@@ -178,7 +178,9 @@ bebauten Fläche des Kleingartens zuzurechnen.“ (`LWI40016494`)
 **Rechtsprechung:** LVwG Wien 27. 3. 2025, VGW-112/067/2255/2025, zu einem Poolhaus mit 5,36 m² und einem Dachvorsprung mit
 etwa 3 m Ausladung, `ECLI:AT:LVWGWI:2025:VGW.112.067.2255.2025`: »der, weil mehr als 70 cm lang, bei der Ermittlung der bebauten Fläche entsprechend § 12 Abs. 5 BO für Wien ebenso zu berücksichtigen ist«. (Die Entscheidung nennt dabei die BO für Wien; die Regel steht in § 12 Abs 5 WKlG.) Das
 Gericht kommt so auf etwa 13 m². Nur der Überschuss über 70 cm ergäbe bei 2,40 m Breite etwa 10,9 m² (Rechnung dieses
-Moduls, nicht des Gerichts). Eine Begründung für die volle Ausladung gibt die Entscheidung nicht. Für das Ergebnis kam es
+Moduls, nicht des Gerichts). Eine Begründung für die volle Ausladung gibt die Entscheidung nicht. Die Zahl von etwa 13 m²
+steht schon im Ortsaugenschein der Behörde; deren wiedergegebene Begründung führt die Regel selbst mit ‚im Ausmaß der
+Überschreitung‘ an. Für das Ergebnis kam es
 darauf nicht an: Wohnhaus (49,96 m²) und Poolhaus (5,36 m²) überschreiten die 50 m² schon ohne den Vorsprung.
 
 **Modell:** `Bebauung.bebauteFlaeche`, `maengel` und `zulaessigkeit` rechnen nur den Streifen über der Grenze zu (Lesart; dafür
@@ -668,7 +670,8 @@ def grenzenFestgestellt (k : Kleingarten) (v : Vorhaben) : Bool := (maengel k v)
     und befestigte Flächen nur im unbedingt erforderlichen Ausmaß vorliegen (§ 16 Abs 2 erster Satz) und was unter „Nicht
     modelliert“ steht (etwa § 14 Abs 1 und 2, § 15 Abs 2 bis 9). Die ersten beiden sind Rechtsfragen (VwGH 27. 8. 2014,
     2013/05/0043, `ECLI:AT:VWGH:2014:2013050043.X05`: »stellen Rechtsfragen dar, die nicht mit Sachverständigenbeweis zu
-    klären sind«). `ja` heißt also nur: im Modell zulässig, wenn der Aufrufer die übrigen Anforderungen bejaht. -/
+    klären sind«). `ja` heißt also nur: im Modell und nach der Streifen-Lesart zu § 12 Abs 5 zulässig, wenn der Aufrufer die übrigen
+    Anforderungen bejaht (beide Lesarten: `flaecheBeideLesarten`). -/
 def zulaessigkeit (k : Kleingarten) (v : Vorhaben) (uebrige : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (grenzenFestgestellt k v)) uebrige
 

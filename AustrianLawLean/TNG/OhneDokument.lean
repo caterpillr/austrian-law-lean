@@ -83,6 +83,7 @@ siehe `TNG/Ruecktritt.lean`). Unionsgerichtliche Entscheidungen zu Art 6 der Ric
 * Ob eine Aushändigung nach Ablauf einer Obergrenze das Rücktrittsrecht wieder eröffnet (siehe oben).
 * Die Frist eines gleichzeitig angebotenen Tauschsystemvertrags (§ 8 Abs 3, siehe oben).
 * Ein Rückgriff auf § 3 Abs 1 KSchG oder auf die Nichtigkeit wegen Formmangels nach § 6 Abs 1 TNG 2011.
+* Ob österreichisches Recht anwendbar ist oder § 17 TNG 2011 greift (vorausgesetzt).
 
 Keine Rechtsauskunft. Siehe README.
 -/
