@@ -19,7 +19,7 @@ diesen Fällen beginnt der Einsichtszeitraum am vierundzwanzigsten Tag nach dem 
 dürfen „– ausgenommen an Samstagen, Sonntagen und an gesetzlichen Feiertagen – nicht unter vier Stunden bemessen
 sein“.
 
-§ 14 EuWO (`NORP14`): „(1) In Gemeinden mit mehr als 10 000 Einwohnern ist vor dem Beginn des Einsichtszeitraums
+§ 14 EuWO (`NOR40250908`): „(1) In Gemeinden mit mehr als 10 000 Einwohnern ist vor dem Beginn des Einsichtszeitraums
 in jedem Haus“ eine Kundmachung anzuschlagen. „(2) Solche Kundmachungen können auch in anderen Gemeinden
 angeschlagen werden.“
 
@@ -50,7 +50,7 @@ Entscheidung Betroffene binnen vier Tagen nach Zustellung der Entscheidung bei d
 Beschwerde einbringen.“ „(2) Über die Beschwerde hat binnen sechs Tagen nach ihrem Einlangen bei der Gemeinde das
 Bundesverwaltungsgericht zu entscheiden.“
 
-§ 21 EuWO (`NORP21`): „Auf die zu Beginn des Einsichtszeitraumes nach den Vorschriften des
+§ 21 EuWO (`NOR40250912`): „Auf die zu Beginn des Einsichtszeitraumes nach den Vorschriften des
 Europa-Wählerevidenzgesetzes (§§ 7 bis 10) noch nicht entschiedenen Berichtigungsanträge und Beschwerden gegen
 die Europa-Wählerevidenz sind die §§ 16 bis 20 anzuwenden.“
 
@@ -58,7 +58,7 @@ die Europa-Wählerevidenz sind die §§ 16 bis 20 anzuwenden.“
 wahlberechtigten Personen“ zu veröffentlichen. „(2) Desgleichen hat die Bundeswahlbehörde nach Abschluss der
 Wählerverzeichnisse sowie am zweiten Tag vor dem Wahltag vorzugehen.“
 
-§ 24 EuWO (`NOR24`): „(1) An der Wahl nehmen nur Wahlberechtigte teil, deren Namen im abgeschlossenen
+§ 24 EuWO (`NOR40250915`): „(1) An der Wahl nehmen nur Wahlberechtigte teil, deren Namen im abgeschlossenen
 Wählerverzeichnis enthalten sind.“
 
 § 84 EuWO (`NOR40137016`): „(1) Der Beginn und Lauf einer in diesem Bundesgesetz vorgesehenen Frist wird durch

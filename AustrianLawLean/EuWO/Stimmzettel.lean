@@ -12,7 +12,7 @@ Wille des Wählers auf andere Weise, zum Beispiel durch Anhaken, Unterstreichen,
 einer wahlwerbenden Partei, durch Durchstreichen der übrigen wahlwerbenden Parteien oder durch Bezeichnung
 mindestens eines Bewerbers einer Parteiliste eindeutig zu erkennen ist.“
 
-§ 63 EuWO (`NOR40152900`): „(1) Der Wähler kann eine Vorzugsstimme für einen Bewerber der Parteiliste der von ihm
+§ 63 EuWO (`NOR40190983`): „(1) Der Wähler kann eine Vorzugsstimme für einen Bewerber der Parteiliste der von ihm
 gewählten Partei vergeben.“ „(2) […] Die Eintragung ist gültig, wenn aus ihr eindeutig hervorgeht, welchen
 Bewerber der gewählten Partei der Wähler bezeichnen wollte. Dies ist insbesondere dann der Fall, wenn die
 Eintragung mindestens den Familiennamen des Bewerbers oder die Reihungsnummer der jeweiligen Parteiliste oder bei
