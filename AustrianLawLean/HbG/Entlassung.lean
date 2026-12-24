@@ -72,8 +72,8 @@ Abgefragt am 24. Dezember 2026 (RIS-Webseite, Justiz): Norm „HbG §20“ (zehn
 ## Geltungsbeginn
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`). Die §§ 18 bis 21 gelten in der
-ursprünglichen Fassung (§ 20 seit 1. Jänner 1975). Die Funktionen dieses Moduls führen keinen Stichtag und prüfen nicht, ob
-ein Vorfall in die Zeit dieser Fassung fällt.
+einzigen Fassung des RIS (seit 1. Juli 1970; § 20 idF BGBl. Nr. 422/1974 seit 1. Jänner 1975, der Wortlaut davor liegt dort
+nicht vor). `entlassungsgrundAm` gibt für frühere Tage `none`; die übrigen Funktionen führen keinen Stichtag.
 
 ## Nicht modelliert
 
@@ -193,6 +193,16 @@ def benannt : Vorfall → Wertung
     keiner zutrifft, weil § 20 „insbesondere“ sagt). -/
 def entlassungsgrund (vorfaelle : List Vorfall) : Wertung :=
   if vorfaelle.any (fun v => decide (benannt v = .ja)) then .ja else .offen
+
+/-- § 20 zu einem Tag: die Fassung BGBl. Nr. 422/1974 gilt seit dem 1. Jänner 1975; die davor liegt im RIS nicht vor, für
+    frühere Tage daher `none`. -/
+def entlassungsgrundAm (tag : Datum) (vorfaelle : List Vorfall) : Option Wertung :=
+  if Datum.lt tag ⟨1975, 1, 1⟩ then none else some (entlassungsgrund vorfaelle)
+
+/-- **Beispiele (Grenztage):** Am 31. Dezember 1974 nicht beurteilt, am 1. Jänner 1975 schon. -/
+theorem entlassung_stichtag :
+    entlassungsgrundAm ⟨1974, 12, 31⟩ [.wohnungsfuersorge true .ja] = none ∧
+    entlassungsgrundAm ⟨1975, 1, 1⟩ [.wohnungsfuersorge true .ja] = some .ja := by decide
 
 /-- Ist unter den Vorfällen ein benannter Tatbestand noch offen (Wertung nicht entschieden)? Sonst ist keiner erfüllt. -/
 def benannterOffen (vorfaelle : List Vorfall) : Bool :=

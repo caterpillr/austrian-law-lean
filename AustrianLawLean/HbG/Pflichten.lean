@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Hausbesorgergesetz: Pflichten, Dienstwohnung, Verbote und Übergang (§§ 4, 6, 13, 16, 25 bis 28, 30 HbG)
 
 Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Hausbesorgergesetz – HbG, BGBl. Nr. 16/1970 (Gesetzesnummer
-`10008251`), zitiert nach der Gesamtfassung des RIS.
+`10008251`): § 4 (`NOR12096140`), § 6 (`NOR12096142`), § 13 (`NOR12096149`), § 16 (`NOR12096154`), § 25 (`NOR12096163`),
+§ 26 (`NOR12096164`), § 27 (`NOR12096165`), § 28 (`NOR12096166`), § 30 (`NOR12096168`).
 
 Zitate:
 * **§ 4 Abs 1 Z 1 lit a HbG:** „das Reinigen der Stiegen, Gänge und Wasserleitungsmuscheln und der auf Stiegen, Gängen und
@@ -95,7 +96,8 @@ Unterschied (nur für den Entgeltanspruch für schon erbrachte Dienste).
 ## Geltungsbeginn
 
 Nur Dienstverhältnisse, die vor dem 1. Juli 2000 abgeschlossen wurden (§ 31 Abs 5, `HbG.Geltung`); das Gesetz trat am 1. Juli 1970
-in Kraft (§ 31 Abs 1). Die Mindestausstattung der Dienstwohnung hängt nach § 30 vom Tag der Baubewilligung ab (`mindestausstattung`).
+in Kraft (§ 31 Abs 1). Die hier zitierten Paragraphen haben im RIS nur eine Fassung; § 13 wurde 1971 geändert (BGBl. Nr.
+314/1971), der Wortlaut davor liegt dort nicht vor. Die Funktionen führen keinen Stichtag. Die Mindestausstattung der Dienstwohnung hängt nach § 30 vom Tag der Baubewilligung ab (`mindestausstattung`).
 
 ## Befunde
 
