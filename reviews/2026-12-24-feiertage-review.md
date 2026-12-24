@@ -150,3 +150,44 @@ Wichtig fehlt § 222 ZPO (K1.1). Das Nationalfeiertagsgesetz ist geprüft (K4.1)
 - Fragen: ‚Sie‘-Form und kurz. 24. 12. 2026 ist ein Donnerstag; 25. und 26. Feiertage, 27. Sonntag, also Montag, 28. 12. für AVG: richtig. Der Zivilprozess-Satz ist K1.1. Der 15. August 2027 (Sonntag) stimmt.
 - `offen`, `none`, ‚nein‘: K3.10, K2.1. Die `@key` an `feiertage`, `istFeiertag`, `giltFuer`, `bestimmbar`, `spaetestens`, `bekanntgabe`, `folge` stehen an rechnenden Funktionen; `Vergleich.lean` hat keine. Stand-Einträge: `stellen.py` ohne Befund; Hashes nicht geprüft.
 - `site/build.py` und `check_sources.sh`: Änderungen beim Lesen in Ordnung. Alle Lean-Verweise der Seite zeigen auf vorhandene Dateien.
+
+## Erledigung
+
+Alle Befunde am Normtext geprüft; keiner trägt nicht.
+
+| Befund | Erledigung |
+|---|---|
+| K1.1 | Seite, Frage und Modul nennen die Hemmung nach § 222 Abs 1 ZPO; `rechtsmittelfrist_weihnachten` rechnet Berufung und gerichtliche Frist zum 24. und 31. Dezember über `notfristEndeTag`. Außerstreitverfahren ohne Hemmung (§ 23 AußStrG); Verwaltungsgerichte nicht untersucht. |
+| K1.2 | Seite sagt, dass der Karfreitag im Europäischen Übereinkommen offen ist. |
+| K1.3 | Eigene Zeile Steiermark (§ 11 Musiklehrergesetz); die übrigen Länder neu gesucht, ‚Wir haben keine … gefunden‘. |
+| K2.1 | Seite und `Gruppe` mit Gesetzeswortlaut; `landesDienstrecht` nur landesrechtlich geregelte Verhältnisse außerhalb der Betriebe. |
+| K2.2 | Satz zur NÖ Landesverfassung und zur Bedeutung eines Landesfeiertags. |
+| K2.3 | Abschnitt ‚Wie bestimmt das Gesetz die Tage?‘ mit Tabelle 2027, durch den Test an `feiertage_2027` und die Liste gebunden. |
+| K2.4 | Satz zu § 7 Abs 7 ARG im neuen Abschnitt. |
+| K2.5 | NÖ um die älteren Dienstrechte, Allerseelen und Gemeinden ergänzt; Burgenland auf das Landesbedienstetengesetz 2020 eingeschränkt. |
+| K2.6 | Beschäftigung (§ 13a ARG) und Offenhalten (§§ 3, 5 ÖZG) getrennt; Tabelle ‚nur mit Verordnung‘. Das Modul zum Öffnungszeitengesetz widerspricht dem Text nicht; § 13a ARG setzt aber ein Offenhalten voraus, das das Gesetz selbst nicht allgemein erlaubt (offen). |
+| K2.7 | Spalte ‚Vertrag‘ (`Zweck.vertrag`, `vertrag_2026`). |
+| K2.8 | Kopf nennt die Geltung ab 22. 3. 2019; `giltFuer`, `bekanntgabe`, `folge` geben davor keine Antwort (`vor_geltung_keine_antwort`). |
+| K3.1 | Einleitung: Karfreitag nicht mehr bei den Geschäften. |
+| K3.2 | § 10 Abs 3 Israelitengesetz richtig wiedergegeben. |
+| K3.3 | Ferien ergänzt (§ 2 Abs 2, 4 SchZG). |
+| K3.4 | ‚in manchen Bundesländern‘. |
+| K3.5 | ‚Nationalratswahl‘. |
+| K3.6 | § 903 mit Erklärung oder Leistung und Vorbehalt der Vereinbarung. |
+| K3.7 | Frage zum Karfreitag nennt die Ausnahmen und ‚Geben Sie den Tag bekannt‘. |
+| K3.8 | Vorgeschichte mit C-193/17 (nur als Quelle verlinkt); Betriebsvereinbarungen genannt. |
+| K3.9 | `folge` führt die Bekanntgabe mit; eigene Ergebnisse `nichtWirksam` und `offen`; Seite nennt die Folge verspäteter Bekanntgabe. |
+| K3.10 | `zaehlt` mit eigenem Typ `Antwort`; `jeNachSchulart`, `jeNachGrundlage`, `nichtGenannt`, `offen` sind verschieden. |
+| K3.11 | ‚bekommt zusätzlich das Entgelt für die Arbeit‘. |
+| K4.1 | Satz zum Nationalfeiertagsgesetz (ohne RIS-Verweis). |
+| K4.2 | Eigene Wörter in ‚…‘. |
+| K4.3 | Test um Vertragsspalte, bewegliche Tage, Landarbeit, Hemmung und Uhrzeiten erweitert. Prozentsätze bleiben ungebunden. |
+| K4.4 | Im Kopf von `Vergleich.lean` und `Feiertage.lean`. |
+
+**Nebenfunde:** Die Seite ist wegen der neuen Tabelle und Spalte rund ein Viertel länger. Die Zeile zum Landesfeiertag und die neuen
+Seitenverweise zum RIS sind nicht alle in `stand/` (wie schon bisher bei reinen Seitenverweisen).
+
+**Mutation** (nur Geändertes): Feiertagsmodul 33 Mutanten, 27 getötet, 5 ungültig, 1 überlebt: `argKalender .offen` gegen `.ja` in
+`bekanntgabe` ist gleichwertig, weil die Karfreitagswertung rückwärts nicht wirkt. Vergleichsmodul 33 Mutanten, alle getötet (nach
+Bindung der Vertragsspalte in `vertrag_2026`; davor 3 Überlebende).
+
