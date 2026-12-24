@@ -28,10 +28,10 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 199 0/6, § 200 1/7, 
 * **OGH RS0110968** (zur KO, 1998): Unverhältnismäßig (Z 3) sind Ausgaben, »die in keinem vernünftigen Verhältnis zu seiner Einkommenssituation stehen«.
 * **LG Feldkirch 2 R 303/03d, RFE0000071** (zur KO, 2003): Eine Verurteilung nach § 156 StGB hindert nur das Abschöpfungsverfahren, nicht den Zahlungsplan.
 * **OGH RS0119717** (zur KO, 2005): Abgetreten sind auch künftige Forderungen, soweit sie das Existenzminimum übersteigen.
-* **OGH 8 Ob 63/19a, RS0132930** (2019): Die Kosten müssen nur »voraussichtlich« gedeckt sein.
+* **OGH 8 Ob 63/19a** (2019): § 202 Abs 1 begnügt sich »mit der lediglich voraussichtlichen Kostendeckung«.
 * **OGH RS0115407** (zur KO, 2001): Einen Treuhänder bestellt das Gericht auch dann, wenn es bisher keinen Verwalter gab. **LG für ZRS Wien 46 R 499/06g, RWZ0000133** (zur KO, 2006): Ein Rechtspfleger desselben Gerichts darf es nicht sein.
 
-**Materialien** (Auslegungshilfe): ErläutRV 950 BlgNR XXVII. GP: Der Schuldner kann das Verfahren mit Abschöpfungsplan auch für den Fall beantragen, dass der Tilgungsplan scheitert. Zu § 201 Abs 3 genügt etwa die Anmeldung bei einer Schuldenberatung oder der Versuch einer außergerichtlichen Einigung; neue Verpflichtungen ‚zur Deckung des notwendigen Lebensbedarfs‘ schaden nicht. ErläutRV 988 BlgNR XXI. GP: Die Kosten prüft das Gericht von Amts wegen.
+**Materialien** (Auslegungshilfe): ErläutRV 950 BlgNR XXVII. GP: Der Schuldner kann das Verfahren mit Abschöpfungsplan auch für den Fall beantragen, dass der Tilgungsplan scheitert. Zu § 201 Abs 3: Ein Verbraucher kann sich etwa bei einer Schuldenberatung anmelden, muss aber auch ‚aktiv an einer Lösung‘ mitwirken. Auch der Versuch einer außergerichtlichen Einigung ‚kann eine ausreichende Maßnahme sein‘. Zusätzlich kann es nötig sein, sich ernsthaft um Arbeit zu bemühen. Neue Verpflichtungen ‚zur Deckung des notwendigen Lebensbedarfs‘ schaden nicht. ErläutRV 988 BlgNR XXI. GP: Die Kosten prüft das Gericht von Amts wegen.
 
 ## Befunde
 
@@ -46,8 +46,10 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 199 0/6, § 200 1/7, 
 * **Mehrere Anträge auf einen Zahlungsplan:** Ob „spätestens mit dem Antrag“ den ersten oder den letzten meint, ist nicht entschieden; dazwischen antwortet das Modell `offen`. Anträge vom selben Tag gelten als gleichzeitig.
 * **Berechnung zurück:** Der Zeitraum von drei, fünf oder zwanzig Jahren endet am Tag des Antrags. Genau zwanzig Jahre sind nicht mehr „weniger als 20 Jahre“; eine Handlung genau drei Jahre vor dem Antrag liegt noch „innerhalb von drei Jahren“.
 * **Ein früheres Abschöpfungsverfahren, das noch läuft,** macht die Antwort `offen` (§ 279 Abs 3 Satz 2, siehe `Schuldenregulierung.FrueheresEnde`).
-* **30 Tage** (§ 201 Abs 2 und 3): Sie zählen ab dem Tag nach der Bekanntmachung; ein freier Tag am Ende verschiebt nach § 126 ZPO. Der Antrag eines Gläubigers ersetzt den eigenen nicht.
+* **Sperre von 20 Jahren:** Dass sie nur nach einer Restschuldbefreiung oder vorzeitigen Einstellung gilt, steht in § 279 Abs 3 (`NOR40214130`). Das Modell wendet das auch auf die Z 6 an, die 2021 neu gefasst wurde (Zählung bis zum Antrag auf das Abschöpfungsverfahren). Man kann auch sagen, dass die Einschränkung nur zur alten Fassung gehörte; dann sperrt jedes frühere Verfahren.
+* **30 Tage** (§ 201 Abs 2 und 3): Sie zählen ab dem Tag nach der Bekanntmachung. Für den Antrag bei Gericht verschiebt ein freier Tag am Ende nach § 126 ZPO. Für eine Maßnahme außerhalb des Gerichts, etwa die Anmeldung bei der Schuldenberatung, sagt das Gesetz dazu nichts; dort antwortet das Modell `offen`. Der Antrag eines Gläubigers ersetzt den eigenen nicht.
 * **Verfahren, die vor dem 1. Juli 2021 eröffnet wurden:** Nach § 282 Abs 2 zählten die drei Jahre der Z 3 vom Eröffnungsantrag, nach § 283 Abs 6 gilt die neue Fassung für spätere Anträge. Das Modell folgt § 283 Abs 6.
+* **Nach dem Antrag:** Was der Schuldner erst nach dem Tag des Antrags verschleudert, liegt nicht „vor dem Antrag“ und zählt nicht (Abs 1 Z 3); am Tag selbst zählt es. Wurde erst nach dem Antrag ein anderes Abschöpfungsverfahren eingeleitet, bleibt die Antwort `offen` (Z 6).
 * **Kosten nicht gedeckt:** § 202 sagt nur, wann eingeleitet wird. Das Modell nimmt an, dass sonst nicht eingeleitet wird.
 
 ## Spannungen
@@ -317,7 +319,7 @@ inductive Hindernis where
   | offenkundig (bekannt : Datum) (eigenerAntrag : Option Datum) (unternehmen : Wertung) (massnahme : Option Datum) (neueSchulden : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 201 Abs 2 Z 1 und Abs 3: Letzter der 30 Tage. -/
+/-- § 201 Abs 2 Z 1: Letzter der 30 Tage für den Antrag bei Gericht, am freien Tag verschoben. -/
 def dreissigTage (bekannt : Datum) : Nat := tagesfristEnde (argKalender .offen) bekannt.toTag 30
 
 /-- § 201 Abs 1 bis 3 mit § 279 Abs 3: Liegt das Hindernis bei diesem Plan vor?
@@ -339,13 +341,16 @@ def Hindernis.liegtVor (p : Plan) (t : Tage) : Hindernis → Wertung
   | .erwerb e => e.verletzt
   | .organ bis verletzt schuld => (Wertung.ofBool (bis.all fun b => Datum.le t.eroeffnung (b.plusJahre 5))).und (verletzt.und schuld)
   | .verschwendet tag geschmaelert schuld =>
-    (Wertung.ofBool (Datum.le t.antrag (tag.plusJahre (if p = .tilgungsplan then 5 else 3)))).und (geschmaelert.und schuld)
+    (Wertung.ofBool (Datum.le tag t.antrag && Datum.le t.antrag (tag.plusJahre (if p = .tilgungsplan then 5 else 3)))).und (geschmaelert.und schuld)
   | .falscheAngaben schuld glaeubigerWirkteMit => schuld.und glaeubigerWirkteMit.nicht
   | .sonderabsprache => .ja
-  | .frueher eingeleitet ende => (Wertung.ofBool (Datum.lt t.antrag (eingeleitet.plusJahre 20))).und ende.zaehlt
+  | .frueher eingeleitet ende => if Datum.lt t.antrag eingeleitet then .offen else (Wertung.ofBool (Datum.lt t.antrag (eingeleitet.plusJahre 20))).und ende.zaehlt
   | .offenkundig bekannt eigenerAntrag unternehmen massnahme neueSchulden =>
-    let inFrist := fun d : Option Datum => Wertung.ofBool (d.any fun x => x.toTag ≤ dreissigTage bekannt)
-    if p = .tilgungsplan then (inFrist eigenerAntrag).nicht.und (unternehmen.nicht.und ((inFrist massnahme).und neueSchulden.nicht)).nicht else .nein
+    let beantragt := Wertung.ofBool (eigenerAntrag.any fun x => x.toTag ≤ dreissigTage bekannt)
+    let ergriffen : Wertung := match massnahme with
+      | none => .nein
+      | some x => if x.toTag ≤ bekannt.toTag + 30 then .ja else if x.toTag ≤ dreissigTage bekannt then .offen else .nein
+    if p = .tilgungsplan then beantragt.nicht.und (unternehmen.nicht.und (ergriffen.und neueSchulden.nicht)).nicht else .nein
 
 /-- Eröffnet am 1. März 2027, Antrag am selben Tag. -/
 def tage : Tage := ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩⟩
@@ -358,25 +363,25 @@ theorem io_abschoepfung_pflichten :
     h (.falscheAngaben .ja .nein) = .ja ∧ h (.falscheAngaben .ja .ja) = .nein ∧ h (.falscheAngaben .nein .nein) = .nein ∧ h .sonderabsprache = .ja ∧ h (.verurteilt [⟨.andere, true, false, false⟩, ⟨.falschesVerzeichnis, true, false, false⟩]) = .ja ∧ h (.verurteilt [⟨.andere, true, false, false⟩]) = .nein ∧ h (.verurteilt []) = .nein := by
   decide
 
-/-- Luxuskauf am 1. März 2024: Beim Abschöpfungsplan zählt er noch genau bis zum Antrag am 1. März 2027. Beim Tilgungsplan zählen fünf Jahre. -/
+/-- Luxuskauf am 1. März 2024: Beim Abschöpfungsplan zählt er noch genau bis zum Antrag am 1. März 2027. Beim Tilgungsplan zählen fünf Jahre. Ein Kauf am Tag nach dem Antrag zählt nicht. -/
 theorem io_abschoepfung_verschwendung :
     let a := Hindernis.liegtVor .abschoepfungsplan tage
     let t := Hindernis.liegtVor .tilgungsplan tage
-    a (.verschwendet ⟨2024, 3, 1⟩ .ja .ja) = .ja ∧ a (.verschwendet ⟨2024, 2, 29⟩ .ja .ja) = .nein ∧ t (.verschwendet ⟨2024, 2, 29⟩ .ja .ja) = .ja ∧ t (.verschwendet ⟨2022, 3, 1⟩ .ja .ja) = .ja ∧ t (.verschwendet ⟨2022, 2, 28⟩ .ja .ja) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .nein .ja) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .ja .nein) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .ja .offen) = .offen := by
+    a (.verschwendet ⟨2024, 3, 1⟩ .ja .ja) = .ja ∧ a (.verschwendet ⟨2024, 2, 29⟩ .ja .ja) = .nein ∧ t (.verschwendet ⟨2024, 2, 29⟩ .ja .ja) = .ja ∧ t (.verschwendet ⟨2022, 3, 1⟩ .ja .ja) = .ja ∧ t (.verschwendet ⟨2022, 2, 28⟩ .ja .ja) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .nein .ja) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .ja .nein) = .nein ∧ a (.verschwendet ⟨2026, 1, 1⟩ .ja .offen) = .offen ∧ a (.verschwendet ⟨2027, 3, 1⟩ .ja .ja) = .ja ∧ a (.verschwendet ⟨2027, 3, 2⟩ .ja .ja) = .nein ∧ t (.verschwendet ⟨2027, 3, 2⟩ .ja .ja) = .nein := by
   decide
 
-/-- Bekannt gemacht am 28. Jänner 2027: Der 30. Tag ist ein Samstag, also ist bis Montag, 1. März, Zeit. Wer kein Unternehmen hat, dem genügt eine Beratung in dieser Zeit, wenn er keine neuen Schulden macht. Beim Abschöpfungsplan spielt das alles keine Rolle. -/
+/-- Bekannt gemacht am 28. Jänner 2027: Der 30. Tag ist ein Samstag, also ist für den Antrag bis Montag, 1. März, Zeit. Wer kein Unternehmen hat, dem genügt eine Beratung in dieser Zeit, wenn er keine neuen Schulden macht; ob sie noch am Montag genügt, ist nicht geklärt. Beim Abschöpfungsplan spielt das alles keine Rolle. -/
 theorem io_abschoepfung_dreissig_tage :
     let h := Hindernis.liegtVor .tilgungsplan tage
     let b : Datum := ⟨2027, 1, 28⟩
-    h (.offenkundig b (some ⟨2027, 3, 1⟩) .ja none .nein) = .nein ∧ h (.offenkundig b (some ⟨2027, 3, 2⟩) .ja none .nein) = .ja ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 17⟩) .ja none .nein) = .nein ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 18⟩) .ja none .nein) = .ja ∧ h (.offenkundig b none .ja (some ⟨2027, 2, 5⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 1⟩) .nein) = .nein ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 2⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 5⟩) .ja) = .ja ∧ h (.offenkundig b none .nein none .nein) = .ja ∧ h (.offenkundig b none .offen (some ⟨2027, 2, 5⟩) .nein) = .offen ∧
+    h (.offenkundig b (some ⟨2027, 3, 1⟩) .ja none .nein) = .nein ∧ h (.offenkundig b (some ⟨2027, 3, 2⟩) .ja none .nein) = .ja ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 17⟩) .ja none .nein) = .nein ∧ h (.offenkundig ⟨2027, 1, 18⟩ (some ⟨2027, 2, 18⟩) .ja none .nein) = .ja ∧ h (.offenkundig b none .ja (some ⟨2027, 2, 5⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 27⟩) .nein) = .nein ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 1⟩) .nein) = .offen ∧ h (.offenkundig b none .nein (some ⟨2027, 3, 2⟩) .nein) = .ja ∧ h (.offenkundig ⟨2027, 1, 18⟩ none .nein (some ⟨2027, 2, 17⟩) .nein) = .nein ∧ h (.offenkundig ⟨2027, 1, 18⟩ none .nein (some ⟨2027, 2, 18⟩) .nein) = .ja ∧ h (.offenkundig b none .nein (some ⟨2027, 2, 5⟩) .ja) = .ja ∧ h (.offenkundig b none .nein none .nein) = .ja ∧ h (.offenkundig b none .offen (some ⟨2027, 2, 5⟩) .nein) = .offen ∧
     Hindernis.liegtVor .abschoepfungsplan tage (.offenkundig b none .ja none .ja) = .nein := by
   decide +kernel
 
 /-- Eingeleitet am 1. März 2007, neuer Antrag am 1. März 2027: Die zwanzig Jahre sind vorbei, einen Tag früher noch nicht. Beim Zahlungsplan sind es zehn. Endete das alte Verfahren ohne Restschuldbefreiung, weil die frühere Quote nicht erreicht war, gibt es keine Sperre. -/
 theorem abschoepfung_sperre_laenger_als_zahlungsplan_sperre :
     let h := Hindernis.liegtVor .abschoepfungsplan tage
-    h (.frueher ⟨2007, 3, 1⟩ .restschuldbefreiung) = .nein ∧ h (.frueher ⟨2007, 3, 2⟩ .restschuldbefreiung) = .ja ∧ h (.frueher ⟨2015, 3, 1⟩ .eingestellt) = .ja ∧ h (.frueher ⟨2015, 3, 1⟩ .ohneBefreiung) = .nein ∧ h (.frueher ⟨2025, 3, 1⟩ .laeuft) = .offen ∧
+    h (.frueher ⟨2007, 3, 1⟩ .restschuldbefreiung) = .nein ∧ h (.frueher ⟨2007, 3, 2⟩ .restschuldbefreiung) = .ja ∧ h (.frueher ⟨2015, 3, 1⟩ .eingestellt) = .ja ∧ h (.frueher ⟨2015, 3, 1⟩ .ohneBefreiung) = .nein ∧ h (.frueher ⟨2025, 3, 1⟩ .laeuft) = .offen ∧ h (.frueher ⟨2027, 3, 1⟩ .eingestellt) = .ja ∧ h (.frueher ⟨2027, 3, 2⟩ .eingestellt) = .offen ∧
     Schuldenregulierung.inZehnJahren (some (⟨2015, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
   decide
 

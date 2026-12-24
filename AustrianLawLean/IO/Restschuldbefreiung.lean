@@ -180,7 +180,7 @@ structure Herkunft where
   glaeubigerAuch : Wertung
   deriving DecidableEq, Repr
 
-/-- § 214 Abs 1 und § 215 mit RS0129958: Ist der Schuldner vom unbezahlten Rest befreit? `abschoepfung`: durch das Abschöpfungsverfahren; sonst durch einen erfüllten Zahlungsplan (§§ 193, 156). Masseforderungen, Geldstrafen und Geschenkversprechen berührt die Befreiung nicht.
+/-- § 214 Abs 1 und § 215 mit RS0129958: Ist der Schuldner vom unbezahlten Rest befreit? `abschoepfung`: durch das Abschöpfungsverfahren; sonst durch einen erfüllten Zahlungsplan (§§ 193, 156). Geldstrafen und Geschenkversprechen bleiben: § 214 Abs 1 nennt nur die Insolvenzgläubiger und die Forderungen nach § 58 Z 1, nicht die nach Z 2 und 3 (zu Geldstrafen VwGH 2002/15/0014). Masseforderungen regelt § 214 nicht.
     * @key p214/abs1/satz1
     * @key p214/abs1/satz2
     * @key p215/t1/satz1
@@ -189,13 +189,14 @@ structure Herkunft where
     * @key p215/s1 -/
 def befreit (abschoepfung : Bool) (a : Anspruch) (h : Herkunft) : Ausgang := match a with
   | .insolvenzforderung | .zinsenOderKosten => befugnis ((((Wertung.ofBool abschoepfung).und h.vorsatz).oder (h.schuldnerVergass.und h.glaeubigerAuch.nicht)).nicht)
-  | .masseforderung | .strafeOderSchenkung => .nichtGeregelt
+  | .strafeOderSchenkung => .ausgeschlossen
+  | .masseforderung => .nichtGeregelt
 
 /-- Ein Kredit ist weg, samt Zinsen. Schadenersatz für eine vorsätzliche Tat bleibt, nach einem Zahlungsplan nicht. Geldstrafen bleiben immer. -/
 theorem io_befreiung_schulden :
     let kredit : Herkunft := ⟨.nein, .nein, .nein⟩
     let tat : Herkunft := { kredit with vorsatz := .ja }
-    befreit true .insolvenzforderung kredit = .besteht ∧ befreit true .zinsenOderKosten kredit = .besteht ∧ befreit true .insolvenzforderung tat = .ausgeschlossen ∧ befreit true .zinsenOderKosten tat = .ausgeschlossen ∧ befreit false .insolvenzforderung tat = .besteht ∧ befreit true .insolvenzforderung { kredit with vorsatz := .offen } = .offen ∧ befreit true .strafeOderSchenkung kredit = .nichtGeregelt ∧ befreit true .masseforderung kredit = .nichtGeregelt := by
+    befreit true .insolvenzforderung kredit = .besteht ∧ befreit true .zinsenOderKosten kredit = .besteht ∧ befreit true .insolvenzforderung tat = .ausgeschlossen ∧ befreit true .zinsenOderKosten tat = .ausgeschlossen ∧ befreit false .insolvenzforderung tat = .besteht ∧ befreit true .insolvenzforderung { kredit with vorsatz := .offen } = .offen ∧ befreit true .strafeOderSchenkung kredit = .ausgeschlossen ∧ befreit true .masseforderung kredit = .nichtGeregelt := by
   decide
 
 /-- Hat der Schuldner einen Gläubiger verschwiegen, bleibt dessen Forderung. Wusste der Gläubiger vom Verfahren, nicht. -/
@@ -249,7 +250,7 @@ def Widerrufsgrund.reicht (p : Plan) : Widerrufsgrund → Wertung
 theorem io_widerruf_grund :
     let g := fun v e => (Widerrufsgrund.verstoss (.behalten .vonTodesWegen) v e).reicht .abschoepfungsplan
     g .ja .ja = .ja ∧ g .nein .ja = .nein ∧ g .ja .nein = .nein ∧ g .offen .ja = .offen ∧ g .ja .offen = .offen ∧ (Widerrufsgrund.verstoss (.behalten .anderes) .ja .ja).reicht .abschoepfungsplan = .nein ∧ Widerrufsgrund.kostenOffen.reicht .abschoepfungsplan = .nein ∧
-    (Widerrufsgrund.verstoss (.neueSchulden true .nein) .ja .nein).reicht .abschoepfungsplan = .nein ∧ (AbschoepfungObliegenheiten.Grund.verstoss (.neueSchulden true .nein) .nein .nein).reicht = .ja := by
+    (Widerrufsgrund.verstoss (.neueSchulden true .nein) .ja .nein).reicht .abschoepfungsplan = .nein ∧ (AbschoepfungObliegenheiten.Grund.verstoss (.neueSchulden true .nein) .nein .nein false).reicht = .ja := by
   decide
 
 /-- Eine Verurteilung schadet nur beim Tilgungsplan, und nur, solange sie nicht getilgt ist. -/
@@ -264,6 +265,8 @@ structure Widerrufsantrag where
   vonInsolvenzglaeubiger : Bool
   /-- Worauf er sich stützt. -/
   grund : Widerrufsgrund
+  /-- Er hat sich „nachträglich“ herausgestellt: Bei der Entscheidung über die Befreiung konnte er nicht mehr berücksichtigt werden (8 Ob 103/24s). -/
+  nachtraeglich : Wertung
   /-- Der Grund ist glaubhaft gemacht. -/
   glaubhaft : Wertung
   /-- Glaubhaft gemacht ist auch, dass der Gläubiger bis zum Ende der Laufzeit nichts davon wusste. -/
@@ -282,10 +285,10 @@ def Widerrufsantrag.rechtzeitig (a : Widerrufsantrag) (rechtskraft : Datum) : We
     * @nicht-modelliert p216/abs3: Vernehmung des Treuhänders und des Schuldners.
     * @nicht-modelliert p216/abs4: Bekanntmachung. -/
 def Widerrufsantrag.erfolgreich (a : Widerrufsantrag) (p : Plan) (rechtskraft : Datum) : Wertung :=
-  if a.vonInsolvenzglaeubiger then (a.rechtzeitig rechtskraft).und (a.glaubhaft.und (a.unkenntnis.und (a.grund.reicht p))) else .nein
+  if a.vonInsolvenzglaeubiger then (a.rechtzeitig rechtskraft).und (a.glaubhaft.und (a.unkenntnis.und (a.nachtraeglich.und (a.grund.reicht p)))) else .nein
 
 /-- Ein Beispiel: Der Schuldner hat eine große Erbschaft vorsätzlich verschwiegen. -/
-def widerruf : Widerrufsantrag := ⟨true, .verstoss (.behalten .vonTodesWegen) .ja .ja, .ja, .ja, ⟨2033, 5, 2⟩⟩
+def widerruf : Widerrufsantrag := ⟨true, .verstoss (.behalten .vonTodesWegen) .ja .ja, .ja, .ja, .ja, ⟨2033, 5, 2⟩⟩
 
 /-- Rechtskraft am 1. April 2032: Der Antrag geht bis 1. April 2034, einem Samstag. Ob er am Montag danach noch geht, ist offen, am Dienstag nicht mehr. -/
 theorem io_widerruf_frist :
@@ -293,10 +296,10 @@ theorem io_widerruf_frist :
     r ⟨2034, 4, 1⟩ = .ja ∧ r ⟨2034, 4, 3⟩ = .offen ∧ r ⟨2034, 4, 4⟩ = .nein ∧ r ⟨2032, 4, 1⟩ = .ja ∧ r ⟨2032, 3, 31⟩ = .offen := by
   decide +kernel
 
-/-- Der Antrag scheitert, wenn der Gläubiger schon vor dem Ende davon wusste, nichts glaubhaft macht oder gar kein Insolvenzgläubiger ist. -/
+/-- Der Antrag scheitert, wenn der Gläubiger schon vor dem Ende davon wusste, nichts glaubhaft macht, das Gericht die Sache schon vor der Befreiung geprüft hat oder er gar kein Insolvenzgläubiger ist. -/
 theorem io_widerruf_antrag :
     let e := fun (a : Widerrufsantrag) => a.erfolgreich .abschoepfungsplan ⟨2032, 4, 1⟩
-    e widerruf = .ja ∧ e { widerruf with unkenntnis := .nein } = .nein ∧ e { widerruf with glaubhaft := .nein } = .nein ∧ e { widerruf with vonInsolvenzglaeubiger := false } = .nein ∧ e { widerruf with tag := ⟨2034, 5, 2⟩ } = .nein ∧ e { widerruf with unkenntnis := .offen } = .offen := by
+    e widerruf = .ja ∧ e { widerruf with unkenntnis := .nein } = .nein ∧ e { widerruf with glaubhaft := .nein } = .nein ∧ e { widerruf with vonInsolvenzglaeubiger := false } = .nein ∧ e { widerruf with tag := ⟨2034, 5, 2⟩ } = .nein ∧ e { widerruf with unkenntnis := .offen } = .offen ∧ e { widerruf with nachtraeglich := .nein } = .nein := by
   decide +kernel
 
 end AustrianLawLean.IO.Restschuldbefreiung

@@ -26,7 +26,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 203 2/1, § 207 1/1, 
 * **LG Eisenstadt 13 R 212/04f, RES0000043** (zur KO, 2004): Hält der Treuhänder eine vollstreckbare Forderung für erloschen, »so ist darüber im Zivilprozess zu entscheiden«, nicht vom Insolvenzgericht.
 * **LG Feldkirch 2 R 9/09b, RFE0000181** (zur KO, 2009): Eine Steuergutschrift für Jahre vor der Konkurseröffnung bekommt nicht der Treuhänder. Ist sie pfändbar, wird sie nach § 138 nachträglich verteilt.
 
-**Materialien** (Auslegungshilfe): ErläutRV 950 BlgNR XXVII. GP: Der Mindestbetrag von 15 Euro gilt auch dann, wenn nichts eingeht. ‚Bei seltenen oder keinen Eingängen auf dem Treuhandkonto‘ sei der Aufwand sogar höher. ErläutRV 988 BlgNR XXI. GP: ‚Feststehen bedeutet hiebei nicht‘, dass es über die Forderung schon ein Urteil gibt; das prüft der Treuhänder. ErläutRV 1588 BlgNR XXV. GP: Statt jährlich wird erst am Ende verteilt, weil oft ‚nur kleine oder gar keine Beträge‘ da sind.
+**Materialien** (Auslegungshilfe): ErläutRV 950 BlgNR XXVII. GP: Der Mindestbetrag von 15 Euro gilt auch dann, wenn nichts eingeht. ‚Bei seltenen oder keinen Eingängen auf dem Treuhandkonto‘ sei der Aufwand sogar höher. ErläutRV 988 BlgNR XXI. GP: ‚Feststehen bedeutet hiebei nicht‘, dass es schon einen Exekutionstitel gibt, etwa ein vollstreckbares Urteil; ob sie feststeht, prüft im Einzelfall auch der Treuhänder. ErläutRV 1588 BlgNR XXV. GP: Statt jährlich wird erst am Ende verteilt, weil oft ‚nur kleine oder gar keine Beträge‘ da sind.
 
 ## Befunde
 

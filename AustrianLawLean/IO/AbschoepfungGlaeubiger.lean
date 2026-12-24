@@ -151,8 +151,8 @@ theorem io_abschoepfung_exekution_antrag : bewilligen .neu .sonstiges false true
   decide
 
 /-- § 208 Satz 2 und 3: Wird die bewilligte Exekution eingestellt? `antragSchuldner`: Der Schuldner beantragt es. `zustimmung`: Er stimmt zu, dass der Treuhänder die Sache bekommt.
-    * @key p208/t1/satz2
-    * @key p208/t1/satz3 -/
+    * @key p208/t1/satz3
+    * @nicht-modelliert p208/t1/satz2: Das Vermögen ist der Exekution so weit entzogen, wie es der Schuldner dem Treuhänder herausgibt. -/
 def einstellen (z : Zugriff) (antragSchuldner zustimmung : Bool) : Ausgang :=
   if z = .fuerTreuhaender && antragSchuldner && zustimmung then .besteht else .nichtGeregelt
 
@@ -178,17 +178,18 @@ def Vereinbarung.gilt (v : Vereinbarung) : Ausgang := if v.mitInsolvenzglaeubige
 theorem io_abschoepfung_vorteil : (⟨true, .ja⟩ : Vereinbarung).gilt = .ausgeschlossen ∧ (⟨true, .nein⟩ : Vereinbarung).gilt = .nichtGeregelt ∧ (⟨true, .offen⟩ : Vereinbarung).gilt = .offen ∧ (⟨false, .ja⟩ : Vereinbarung).gilt = .nichtGeregelt := by
   decide
 
-/-- § 206 Abs 2 Satz 2: Kann an diesem Tag zurückgefordert werden, was für die ungültige Vereinbarung gezahlt wurde? `ende`: Tag, an dem das Abschöpfungsverfahren beendet oder eingestellt war.
+/-- § 206 Abs 2 Satz 2: Kann an diesem Tag zurückgefordert werden, was für die ungültige Vereinbarung gezahlt wurde? `ende`: Tag, an dem das Abschöpfungsverfahren beendet oder eingestellt war. Ohne ungültige Vereinbarung sagt § 206 nichts dazu.
     * @key p206/abs2/satz2 -/
-def Vereinbarung.rueckforderbar (v : Vereinbarung) (ende : Option Datum) (tag : Datum) : Wertung :=
-  (Wertung.ofBool v.mitInsolvenzglaeubiger).und (v.vorteil.und (match ende with
-    | none => .ja
-    | some e => inFrist (argKalender .offen) (e.plusJahre 3) tag))
+def Vereinbarung.rueckforderbar (v : Vereinbarung) (ende : Option Datum) (tag : Datum) : Ausgang :=
+  match v.gilt, ende with
+  | .ausgeschlossen, none => .besteht
+  | .ausgeschlossen, some e => befugnis (inFrist (argKalender .offen) (e.plusJahre 3) tag)
+  | a, _ => a
 
-/-- Ende am 1. März 2032: Zurückgefordert werden kann bis 1. März 2035. Fällt der letzte Tag auf einen Samstag, wie der 1. März 2036, geht es noch am Montag. Fällt er auf den Karfreitag, wie der 23. März 2035, ist es danach nicht geklärt. -/
+/-- Ende am 1. März 2032: Zurückgefordert werden kann bis 1. März 2035. Fällt der letzte Tag auf einen Samstag, wie der 1. März 2036, geht es noch am Montag. Fällt er auf den Karfreitag, wie der 23. März 2035, ist es danach nicht geklärt. Bei einem neuen Gläubiger sagt § 206 nichts dazu. -/
 theorem io_abschoepfung_rueckforderung :
     let v : Vereinbarung := ⟨true, .ja⟩
-    v.rueckforderbar none ⟨2028, 1, 1⟩ = .ja ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 1⟩ = .ja ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 2⟩ = .nein ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 3⟩ = .ja ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 4⟩ = .nein ∧ v.rueckforderbar (some ⟨2032, 3, 23⟩) ⟨2035, 3, 24⟩ = .offen ∧ (⟨true, .nein⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nein ∧ (⟨false, .ja⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nein := by
+    v.rueckforderbar none ⟨2028, 1, 1⟩ = .besteht ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 1⟩ = .besteht ∧ v.rueckforderbar (some ⟨2032, 3, 1⟩) ⟨2035, 3, 2⟩ = .ausgeschlossen ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 3⟩ = .besteht ∧ v.rueckforderbar (some ⟨2033, 3, 1⟩) ⟨2036, 3, 4⟩ = .ausgeschlossen ∧ v.rueckforderbar (some ⟨2032, 3, 23⟩) ⟨2035, 3, 24⟩ = .offen ∧ (⟨true, .nein⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nichtGeregelt ∧ (⟨true, .offen⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .offen ∧ (⟨false, .ja⟩ : Vereinbarung).rueckforderbar none ⟨2028, 1, 1⟩ = .nichtGeregelt := by
   decide +kernel
 
 /-! ## Aufrechnung und neue Insolvenz (§ 206 Abs 3, § 208) -/

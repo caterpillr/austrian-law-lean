@@ -4155,6 +4155,7 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/Abschoepfung.lean",
+        "AustrianLawLean/IO/AbschoepfungObliegenheiten.lean",
         "AustrianLawLean/IO/AbschoepfungTreuhaender.lean",
         "AustrianLawLean/IO/Restschuldbefreiung.lean",
         "AustrianLawLean/IO/Schuldenregulierung.lean"

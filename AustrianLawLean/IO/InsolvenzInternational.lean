@@ -41,6 +41,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO: § 220 1, sonst je 0; VwGH 
 ## Auslegung
 
 * **Welche Art von Verfahren,** ergibt sich aus Art 3 EuInsVO. Liegt der Mittelpunkt der Interessen außerhalb der EU oder in Dänemark, gilt die Verordnung nicht und § 220 verlangt keinen Ausspruch.
+* **Ohne Bezug zum Ausland** verlangt § 220 im Modell keinen Ausspruch. Abs 1 gilt nur „Im Anwendungsbereich der EuInsVO“, und nach den Materialien fällt ein Verfahren auch dann hinein, ‚wenn nachträglich ein grenzüberschreitender Bezug hervorkommt‘, also nicht ohne einen solchen. Man kann Abs 1 auch so lesen, dass das Gericht die Art bei jedem Schuldner mit Mittelpunkt in der EU nennt, weil er den Bezug zum Ausland nicht erwähnt.
+* **Abstimmung und Einhaltung einer Zusicherung** gibt es nur, wo ein Sekundärverfahren möglich wäre, also mit einer Niederlassung in Österreich (Art 3 Abs 2 EuInsVO). Ein Unternehmen, das der Schuldner hier betreibt, zählt als solche. Vermögen oder eine Wohnung allein genügen nicht. Welches Gericht es ist, sagt dann § 63.
 * **Bestreitung durch den ausländischen Verwalter,** wenn ein besonderer Verwalter prüft: Sie wird angemerkt (§ 220f Abs 5), für die Abstimmung zählt aber, was der besondere Verwalter anerkennt (Abs 6).
 * **Nur eine der beiden Mehrheiten:** Nach § 220g Abs 2 wäre abzuweisen, beim Sanierungsplan könnte man noch einmal abstimmen lassen (§ 147 Abs 2). Das Modell antwortet `offen`.
 * **Haftung des ausländischen Verwalters:** § 220a Abs 3 nennt kein Verschulden. Ob es nötig ist, lässt das Modell als Eingabe offen.
@@ -100,27 +102,29 @@ inductive Aufgabe where
   | einhaltung
   deriving DecidableEq, Repr
 
-/-- §§ 219, 220d Abs 2, 220i: Welche Sprengel sind zuständig? `hgWien` steht für das Handelsgericht Wien. Leere Liste: Es gibt keines.
+/-- §§ 219, 220d Abs 2, 220i: Welche Sprengel sind zuständig? `hgWien` steht für das Handelsgericht Wien. Leere Liste: Es gibt keines, weil in Österreich kein Sekundärverfahren möglich wäre.
     * @key p219/abs1
     * @key p219/abs2
     * @key p220d/abs2
     * @key p220i/t1 -/
 def zustaendig {σ : Type} (hgWien : σ) (o : Orte σ) (a : Aufgabe) : List σ :=
   match Insolvenzgericht.zustaendig o, a with
-  | some (_, l), _ => l
+  | some (_, l), .sicherung => l
   | none, .sicherung => [hgWien]
+  | some (_, l), _ => if o.unternehmen.isEmpty && o.niederlassung.isEmpty then [] else l
   | none, _ => []
 
-/-- Lager in Graz: Graz. Gibt es in Österreich nichts, sichert Wien, aber abgestimmt wird nicht. -/
+/-- Niederlassung in Graz: Graz. Gibt es nur ein Grundstück in Linz, kann das Gericht dort sichern, aber abgestimmt wird nicht. Gibt es in Österreich nichts, sichert Wien. Lebt der Schuldner in Linz und hat seine Niederlassung in Graz, ist es nach § 63 Linz. -/
 theorem io_international_gericht :
-    zustaendig "Wien" ⟨[], [], ["Graz"], ["Linz"]⟩ .sicherung = ["Graz"] ∧ zustaendig "Wien" ⟨[], [], ["Graz"], ["Linz"]⟩ .abstimmung = ["Graz"] ∧ zustaendig "Wien" ⟨[], [], ["Graz"], ["Linz"]⟩ .einhaltung = ["Graz"] ∧ zustaendig "Wien" ⟨[], [], [], []⟩ .sicherung = ["Wien"] ∧ zustaendig "Wien" ⟨[], [], [], []⟩ .abstimmung = [] ∧ zustaendig "Wien" ⟨[], [], [], []⟩ .einhaltung = [] := by
+    zustaendig "Wien" ⟨[], [], ["Graz"], ["Linz"]⟩ .sicherung = ["Graz"] ∧ zustaendig "Wien" ⟨[], [], ["Graz"], ["Linz"]⟩ .abstimmung = ["Graz"] ∧ zustaendig "Wien" ⟨[], [], ["Graz"], ["Linz"]⟩ .einhaltung = ["Graz"] ∧ zustaendig "Wien" ⟨[], [], [], []⟩ .sicherung = ["Wien"] ∧ zustaendig "Wien" ⟨[], [], [], []⟩ .abstimmung = [] ∧ zustaendig "Wien" ⟨[], [], [], []⟩ .einhaltung = [] ∧
+    zustaendig "Wien" ⟨[], [], [], ["Linz"]⟩ .sicherung = ["Linz"] ∧ zustaendig "Wien" ⟨[], [], [], ["Linz"]⟩ .abstimmung = [] ∧ zustaendig "Wien" ⟨[], [], [], ["Linz"]⟩ .einhaltung = [] ∧ zustaendig "Wien" ⟨[], ["Linz"], [], []⟩ .abstimmung = [] ∧ zustaendig "Wien" ⟨["Wels"], ["Linz"], [], []⟩ .abstimmung = ["Wels"] ∧ zustaendig "Wien" ⟨[], ["Linz"], ["Graz"], []⟩ .abstimmung = ["Linz"] := by
   decide
 
 /-- Für Sicherungsmaßnahmen findet sich immer ein Gericht. -/
 theorem sicherung_immer_ein_gericht {σ : Type} (w : σ) (o : Orte σ) : zustaendig w o .sicherung ≠ [] := by
   unfold zustaendig Insolvenzgericht.zustaendig
   split
-  · rename_i h
+  · rename_i h _
     split at h
     · simp_all
     · split at h
@@ -128,8 +132,7 @@ theorem sicherung_immer_ein_gericht {σ : Type} (w : σ) (o : Orte σ) : zustaen
       · split at h
         · simp_all
         · split at h <;> simp_all
-  · simp
-  · rename_i h _; simp_all
+  all_goals simp_all
 
 /-! ## Art des Verfahrens (§ 220) -/
 
@@ -163,7 +166,7 @@ inductive Ausspruch where
   | keiner
   deriving DecidableEq, Repr
 
-/-- § 220 mit Art 3 EuInsVO: Was spricht das Gericht aus? Es ist egal, ob der Bezug zum Ausland schon bei der Eröffnung bekannt ist oder erst später. `auslandsbezug`: Es gibt einen. `niederlassung`: Der Schuldner hat eine in Österreich. `hauptverfahren`: In dem anderen Mitgliedstaat läuft schon eines. `vorherMoeglich`: Ein Verfahren vor dem Hauptverfahren ist erlaubt (Art 3 Abs 4), etwa weil es ein Gläubiger der Niederlassung beantragt.
+/-- § 220 mit Art 3 EuInsVO: Was spricht das Gericht aus? Es ist egal, ob der Bezug zum Ausland schon bei der Eröffnung bekannt ist oder erst später. `auslandsbezug`: Es gibt einen; sonst verlangt § 220 keinen Ausspruch (Lesart, siehe Kopf). `niederlassung`: Der Schuldner hat eine in Österreich. `hauptverfahren`: In dem anderen Mitgliedstaat läuft schon eines. `vorherMoeglich`: Ein Verfahren vor dem Hauptverfahren ist erlaubt (Art 3 Abs 4), etwa weil es ein Gläubiger der Niederlassung beantragt.
     * @key p220/abs1/satz1
     * @key p220/abs2/satz1
     * @nicht-modelliert p220/abs1/satz2: Bekanntmachung.
@@ -323,7 +326,7 @@ structure Stimme where
   gerichtLaesstZu : Option Nat
   /-- Er stimmt für die Zusicherung. -/
   dafuer : Bool
-  /-- Er ist ein naher Angehöriger des Schuldners (§ 148). -/
+  /-- Er zählt nach § 148 nur, wenn er dagegen ist: Er ist ein naher Angehöriger des Schuldners oder hat dessen Forderung frühestens sechs Monate vor der Eröffnung erworben. Das gilt nicht, wenn die Forderung nach Eintritt der Zahlungsunfähigkeit von jemandem kam, der kein naher Angehöriger ist (§ 148 Satz 2). -/
   naherAngehoeriger : Bool
   deriving DecidableEq, Repr
 

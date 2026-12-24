@@ -25,8 +25,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 210 4/14, § 210a 2/3
 * **OGH RS0128506** (2013): Eine angefallene Erbschaft muss der Schuldner schon vor der Einantwortung melden. **8 Ob 104/23m** (2023): Ein geerbtes Haus muss er auch dann herausgeben, wenn er darin wohnt. Wäre das für ihn gesundheitlich gefährlich, könnte das Verschulden fehlen (nebenbei gesagt).
 * **OGH RS0122105** (zur KO, 2007): Überweist der Arbeitgeber irrtümlich zu viel, muss der Schuldner es weitergeben, »wenn dies dem Schuldner auffallen musste«.
 * **OGH 8 Ob 83/23y** (2023): Ein Darlehen, das der Schuldner nur nach Möglichkeit und Tunlichkeit zurückzahlen muss, ist keine Schuld, die er bei Fälligkeit nicht zahlen kann.
-* **OGH RS0114731** (zur KO, 2001; auch 8 Ob 136/12a): Der Gläubiger muss nur die Verletzung und den Schaden glaubhaft machen; leichte Fahrlässigkeit genügt. Solange regelmäßig gezahlt wird, muss er nicht nachforschen.
-* **OLG Wien 6 R 245/26g** (2026): »Die Obliegenheitsverletzung indiziert ein Verschulden.« Bleibt es unklar, geht das zulasten des Schuldners. Wer auf die Aufforderung des Gerichts nicht antwortet, verweigert die Auskunft; dann wird eingestellt, ohne dass es auf die Verletzung noch ankommt.
+* **OGH RS0114731** (zur KO, 2001, zuletzt 2023): Bescheinigen muss der Gläubiger die Verletzung; solange regelmäßig gezahlt wird, muss er nicht nachforschen. Ob den Schuldner kein Verschulden trifft, erhebt das Gericht von sich aus. In Beisätzen: Es »reicht auch leichte Fahrlässigkeit« (8 Ob 43/07t), und zu bescheinigen ist auch, dass die Gläubiger weniger bekommen (8 Ob 136/12a).
+* **OLG Wien 6 R 245/26g** (2026): Wer auf die Aufforderung des Gerichts nicht antwortet, verweigert die Auskunft; dann wird eingestellt, ohne dass es auf die Verletzung noch ankommt. Nebenbei gesagt: »Die Obliegenheitsverletzung indiziert ein Verschulden.« Bleibt es unklar, geht das zulasten des Schuldners.
 * **OGH 8 Ob 83/19t** (2019): Bei einer Verurteilung (Z 1) muss der Schuldner nicht vorher vernommen werden. Die Straftat braucht nichts mit der Insolvenz zu tun zu haben.
 * **OGH 8 Ob 41/12f, RS0128175** (2012); **8 Ob 7/26a** (2026): Auch die Einstellung nach § 210a wird in der Insolvenzdatei bekannt gemacht. Ab da läuft die Rekursfrist, egal wann der Brief kommt. Anders noch LG Feldkirch RFE0000139 (zur KO, 2005).
 * **OGH 8 Ob 34/23t, RS0134593** (2023), zum Verkauf einer Erbschaft: siehe `IO.AbschoepfungTreuhaender`.
@@ -43,8 +43,11 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 210 4/14, § 210a 2/3
 ## Auslegung
 
 * **Neue Schulden, Z 1 oder Z 2:** Das Modell prüft sie nur nach Z 1. Für die Glaubhaftmachung nennt das Gesetz nur die Z 2.
-* **Unklares Verschulden** zählt gegen den Schuldner (6 R 245/26g). Ist unklar, ob überhaupt eine Verletzung oder ein Schaden vorliegt, bleibt die Antwort `offen`.
+* **Unklares Verschulden** zählt gegen den Schuldner. Das folgt aus dem Aufbau der Z 2: Die Verletzung genügt, und „dies gilt nicht, wenn den Schuldner kein Verschulden trifft“ ist die Ausnahme. Das OLG Wien sagt es ebenso, aber nur nebenbei (6 R 245/26g). Ist unklar, ob überhaupt eine Verletzung oder ein Schaden vorliegt, bleibt die Antwort `offen`.
 * **Jahresfrist:** Ob sie an einem freien Tag am Ende rückt, ist nicht entschieden; das Modell antwortet dort `offen`.
+* **Zahlungen an Gläubiger** (Abs 1 Z 6): Gemeint sind im Modell nur die Insolvenzgläubiger. Wörtlich steht dort „der Gläubiger“; dann dürfte der Schuldner aber nicht einmal seine laufende Miete selbst zahlen.
+* **Verletzungen, die andauern:** Der OGH lässt das Jahr nur beiseite, wenn jemand nicht arbeitet und nicht sucht (RS0119115). Ob das auch für andere gilt, etwa für neue Schulden oder eine behaltene Erbschaft, ist nicht entschieden; nach dem Jahr antwortet das Modell dort `offen`. Eine Verurteilung dauert nicht an.
+* **Nach dem Ende der Abtretung** stellt das Gericht auch nach § 210a nicht mehr ein: Die Pflichten gelten nur „während der Rechtswirksamkeit der Abtretungserklärung“. Es zählt der Tag, an dem der Schuldner ausbleibt oder schweigt.
 * **Zwei Wochen Nachfrist** (Abs 1 Z 5a): Das Gericht setzt sie, daher gilt § 126 ZPO.
 * **Selbständige:** Herauszugeben ist der höhere von zwei Beträgen: der pfändbare Teil des angemessenen Lohns oder der pfändbare Teil eines Lohns in Höhe des Gewinns.
 * **Fehlt der Hinweis in der Ladung,** folgt aus dem Ausbleiben nichts.
@@ -67,7 +70,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 210 4/14, § 210a 2/3
 
 **Rechtsprechung:** OGH RS0119115 (zur KO, 2004): Wer weder arbeitet noch Arbeit sucht, »verwirklicht« »einen Dauertatbestand«, bis zu dessen Ende ein Gläubiger den Antrag jederzeit stellen kann, »ohne Rücksicht auf die Jahresfrist«.
 
-**Modell:** Dauert die Verletzung an (`Antrag.dauertAn`), zählt das Jahr nicht (`io_obliegenheit_jahresfrist`).
+**Modell:** Dauert es an, dass der Schuldner nicht arbeitet, zählt das Jahr nicht (`Antrag.rechtzeitig`, `io_obliegenheit_jahresfrist`).
 
 ### Steuerschulden sind keine neuen Schulden
 **Art:** Einschränkung
@@ -81,7 +84,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 210 4/14, § 210a 2/3
 ## Zeitlicher Bereich
 
 * §§ 210 und 210a: Anträge auf Einleitung nach dem 16. Juli 2021 (§ 283 Abs 6, `NOR40237003`). Davor gab es keinen vorläufigen Betrag und keine Pflicht, die Gläubiger zu informieren (`NOR40194019`, `NOR40214127`). Die Pflicht zu Berichten (Z 5a) und zur Herausgabe von Glücksspielgewinnen gibt es seit 1. November 2017 (`NOR40118530`); das Modell rechnet nicht, für welche älteren Verfahren.
-* §§ 211 und 212 gelten seit 1. Juli 2010 unverändert.
+* §§ 211 und 212 gelten seit 1. Juli 2010 unverändert. Dass ein Antrag nach dem Ende der Laufzeit zu spät ist, gilt für die Restschuldbefreiung ohne Mindestquote, also für Anträge auf Einleitung seit 1. November 2017 (§ 279 Abs 3, `NOR40214130`). Davor waren spätere Anträge möglich, wenn nach Billigkeit zu entscheiden war (8 Ob 118/14g); das rechnet das Modell nicht.
 
 ## Nicht modelliert
 
@@ -133,8 +136,8 @@ inductive Verstoss where
   | auskunft (verlangt : Bool)
   /-- Er berichtet nicht zum festgesetzten Termin (Z 5a). `nachfrist`: Tag, an dem ihm die Nachfrist zugestellt wurde. `bericht`: Tag, an dem er doch berichtet hat. `heute`: Tag der Beurteilung. -/
   | bericht (nachfrist bericht : Option Datum) (heute : Datum)
-  /-- Er zahlt an einen Gläubiger statt an den Treuhänder (Z 6). -/
-  | zahlung
+  /-- Er zahlt selbst an einen Gläubiger statt an den Treuhänder (Z 6). `anInsolvenzglaeubiger`: Der Gläubiger ist Insolvenzgläubiger, nicht etwa der Vermieter mit der laufenden Miete. -/
+  | zahlung (anInsolvenzglaeubiger : Bool)
   /-- Er räumt einem Insolvenzgläubiger einen besonderen Vorteil ein (Z 7). -/
   | vorteil
   /-- Er macht neue Schulden (Z 8). `vertrag`: Sie kommen aus einem Vertrag, den er geschlossen hat. `zahlbar`: Er kann sie bei Fälligkeit zahlen. -/
@@ -167,7 +170,8 @@ def Verstoss.verletzt : Verstoss → Wertung
   | .bericht (some z) b heute => Wertung.ofBool (match b with
     | some d => nachfristEnde z < d.toTag
     | none => nachfristEnde z < heute.toTag)
-  | .zahlung | .vorteil => .ja
+  | .zahlung anInsolvenzglaeubiger => Wertung.ofBool anInsolvenzglaeubiger
+  | .vorteil => .ja
   | .neueSchulden vertrag zahlbar => (Wertung.ofBool vertrag).und zahlbar.nicht
   | .selbstaendig abgefuehrt geschuldet => Wertung.ofBool (decide (abgefuehrt < geschuldet))
 
@@ -179,8 +183,8 @@ theorem io_obliegenheit_arbeit : (Verstoss.arbeit (.ohne .ja .nein)).verletzt = 
 theorem io_obliegenheit_vermoegen : ([Erworben.vonTodesWegen, .kuenftigesErbrecht, .geschenk, .gluecksspiel].all fun w => (Verstoss.behalten w).verletzt = .ja) = true ∧ (Verstoss.behalten .anderes).verletzt = .nein ∧ (Verstoss.verheimlicht .ja).verletzt = .ja ∧ (Verstoss.verheimlicht .nein).verletzt = .nein := by
   decide
 
-/-- Auskunft schuldet er nur auf Verlangen, Umzug und neuen Arbeitgeber muss er von sich aus melden. -/
-theorem io_obliegenheit_auskunft : (Verstoss.auskunft true).verletzt = .ja ∧ (Verstoss.auskunft false).verletzt = .nein ∧ (Verstoss.wechsel .nein).verletzt = .ja ∧ (Verstoss.wechsel .ja).verletzt = .nein ∧ (Verstoss.wechsel .offen).verletzt = .offen ∧ Verstoss.zahlung.verletzt = .ja ∧ Verstoss.vorteil.verletzt = .ja := by
+/-- Auskunft schuldet er nur auf Verlangen, Umzug und neuen Arbeitgeber muss er von sich aus melden. Die alte Bank darf er nicht selbst bezahlen, die laufende Miete schon. -/
+theorem io_obliegenheit_auskunft : (Verstoss.auskunft true).verletzt = .ja ∧ (Verstoss.auskunft false).verletzt = .nein ∧ (Verstoss.wechsel .nein).verletzt = .ja ∧ (Verstoss.wechsel .ja).verletzt = .nein ∧ (Verstoss.wechsel .offen).verletzt = .offen ∧ (Verstoss.zahlung true).verletzt = .ja ∧ (Verstoss.zahlung false).verletzt = .nein ∧ Verstoss.vorteil.verletzt = .ja := by
   decide
 
 /-- Nachfrist zugestellt am 3. März 2027: Bis 17. März kann er den Bericht nachholen. Ohne Nachfrist ist noch nichts verletzt. Endet sie am Ostermontag, 29. März, geht es noch am Dienstag. -/
@@ -218,31 +222,31 @@ theorem io_obliegenheit_information : glaeubigerInformieren ⟨2027, 1, 1⟩ tru
 inductive Grund where
   /-- Auf Verurteilungen (Z 1). -/
   | verurteilt (l : List Verurteilung)
-  /-- Auf eine Verletzung der Pflichten. `beeintraechtigt`: Die Insolvenzgläubiger bekommen dadurch weniger. `keinVerschulden`: Den Schuldner trifft kein Verschulden. -/
-  | verstoss (v : Verstoss) (beeintraechtigt keinVerschulden : Wertung)
+  /-- Auf eine Verletzung der Pflichten. `beeintraechtigt`: Die Insolvenzgläubiger bekommen dadurch weniger. `keinVerschulden`: Den Schuldner trifft kein Verschulden. `dauertAn`: Sie dauert beim Antrag noch an, etwa weil der Schuldner weiter keine Arbeit sucht. -/
+  | verstoss (v : Verstoss) (beeintraechtigt keinVerschulden : Wertung) (dauertAn : Bool)
   deriving DecidableEq, Repr
 
 /-- Fällt der Grund unter Z 2? Neue Schulden stehen in Z 1. -/
 def Grund.nachZ2 : Grund → Bool
-  | .verurteilt _ | .verstoss (.neueSchulden _ _) _ _ => false
-  | .verstoss _ _ _ => true
+  | .verurteilt _ | .verstoss (.neueSchulden _ _) _ _ _ => false
+  | .verstoss _ _ _ _ => true
 
-/-- § 211 Abs 1 Z 1 und 2 mit 6 R 245/26g: Reicht der Grund für die Einstellung? Unklares Verschulden zählt gegen den Schuldner.
+/-- § 211 Abs 1 Z 1 und 2: Reicht der Grund für die Einstellung? Unklares Verschulden zählt gegen den Schuldner.
     * @key p211/abs1/z1
     * @key p211/abs1/z2 -/
 def Grund.reicht (g : Grund) : Wertung := match g with
   | .verurteilt l => Wertung.ofBool (l.any Verurteilung.schadet)
-  | .verstoss v beeintraechtigt keinVerschulden =>
+  | .verstoss v beeintraechtigt keinVerschulden _ =>
     if g.nachZ2 then v.verletzt.und (beeintraechtigt.und (Wertung.ofBool (keinVerschulden ≠ .ja))) else v.verletzt
 
 /-- Ohne Verschulden oder ohne Schaden für die Gläubiger wird nicht eingestellt. Lässt sich das Verschulden nicht klären, schon. -/
 theorem io_obliegenheit_verschulden :
-    let g := fun b k => (Grund.verstoss (.behalten .vonTodesWegen) b k).reicht
-    g .ja .nein = .ja ∧ g .ja .offen = .ja ∧ g .ja .ja = .nein ∧ g .nein .nein = .nein ∧ g .offen .nein = .offen ∧ (Grund.verstoss (.behalten .anderes) .ja .nein).reicht = .nein ∧ (Grund.verurteilt [⟨.betruegerischeKrida, true, false, false⟩]).reicht = .ja ∧ (Grund.verurteilt [⟨.andere, true, false, false⟩]).reicht = .nein := by
+    let g := fun b k => (Grund.verstoss (.behalten .vonTodesWegen) b k false).reicht
+    g .ja .nein = .ja ∧ g .ja .offen = .ja ∧ g .ja .ja = .nein ∧ g .nein .nein = .nein ∧ g .offen .nein = .offen ∧ (Grund.verstoss (.behalten .anderes) .ja .nein false).reicht = .nein ∧ (Grund.verurteilt [⟨.betruegerischeKrida, true, false, false⟩]).reicht = .ja ∧ (Grund.verurteilt [⟨.andere, true, false, false⟩]).reicht = .nein := by
   decide
 
 /-- Bei neuen Schulden spielt es keine Rolle, ob jemand geschädigt ist oder den Schuldner ein Verschulden trifft. -/
-theorem neue_schulden_ohne_verschulden (beeintraechtigt keinVerschulden : Wertung) : (Grund.verstoss (.neueSchulden true .nein) beeintraechtigt keinVerschulden).reicht = .ja := by
+theorem neue_schulden_ohne_verschulden (beeintraechtigt keinVerschulden : Wertung) (dauertAn : Bool) : (Grund.verstoss (.neueSchulden true .nein) beeintraechtigt keinVerschulden dauertAn).reicht = .ja := by
   simp [Grund.reicht, Grund.nachZ2, Verstoss.verletzt, Wertung.ofBool, Wertung.nicht, Wertung.und]
 
 /-- Ein Antrag auf vorzeitige Einstellung. -/
@@ -255,26 +259,28 @@ structure Antrag where
   glaubhaft : Wertung
   /-- Seit diesem Tag weiß der Gläubiger davon. -/
   bekannt : Datum
-  /-- Die Verletzung dauert noch an, etwa weil der Schuldner weiter keine Arbeit sucht. -/
-  dauertAn : Bool
   /-- An diesem Tag ist der Antrag bei Gericht. -/
   tag : Datum
   deriving DecidableEq, Repr
 
-/-- § 211 Abs 1 vorletzter Satz mit 8 Ob 103/24s und RS0119115: Kommt der Antrag rechtzeitig? `ende`: letzter Tag der Abtretungserklärung.
+/-- § 211 Abs 1 vorletzter Satz mit 8 Ob 103/24s und RS0119115: Kommt der Antrag rechtzeitig? `ende`: letzter Tag der Abtretungserklärung. Dauert eine andere Verletzung als fehlende Arbeit an, ist es nach dem Jahr `offen`.
     * @key p211/abs1/s1/satz1 -/
 def Antrag.rechtzeitig (a : Antrag) (ende : Datum) : Wertung :=
   if Datum.lt ende a.tag then .nein
-  else if a.dauertAn then .ja
-  else inFristVerschiebungOffen (argKalender .offen) (a.bekannt.plusJahre 1) a.tag
+  else match a.grund, inFristVerschiebungOffen (argKalender .offen) (a.bekannt.plusJahre 1) a.tag with
+    | .verstoss (.arbeit _) _ _ true, _ => .ja
+    | .verstoss _ _ _ true, .nein => .offen
+    | _, w => w
 
 /-- Ein Beispiel: Der Schuldner behält eine Erbschaft. Der Gläubiger weiß das seit 2. März 2028. -/
-def beispiel : Antrag := ⟨true, .verstoss (.behalten .vonTodesWegen) .ja .nein, .ja, ⟨2028, 3, 2⟩, false, ⟨2028, 6, 1⟩⟩
+def beispiel : Antrag := ⟨true, .verstoss (.behalten .vonTodesWegen) .ja .nein false, .ja, ⟨2028, 3, 2⟩, ⟨2028, 6, 1⟩⟩
 
-/-- Der Gläubiger hat bis 2. März 2029 Zeit. Läuft die Abtretung schon am 31. Dezember 2028 ab, muss der Antrag bis dahin da sein. Sucht jemand dauernd keine Arbeit, zählt das Jahr nicht. Wäre der letzte Tag ein Samstag, ist der Montag danach offen. -/
+/-- Der Gläubiger hat bis 2. März 2029 Zeit. Läuft die Abtretung schon am 31. Dezember 2028 ab, muss der Antrag bis dahin da sein. Sucht jemand dauernd keine Arbeit, zählt das Jahr nicht. Behält er dauernd eine Erbschaft, ist das nicht geklärt. Wäre der letzte Tag ein Samstag, ist der Montag danach offen. -/
 theorem io_obliegenheit_jahresfrist :
     let r := fun t e => ({ beispiel with tag := t }).rechtzeitig e
-    r ⟨2029, 3, 2⟩ ⟨2032, 1, 1⟩ = .ja ∧ r ⟨2029, 3, 3⟩ ⟨2032, 1, 1⟩ = .nein ∧ r ⟨2028, 12, 31⟩ ⟨2028, 12, 31⟩ = .ja ∧ r ⟨2029, 1, 1⟩ ⟨2028, 12, 31⟩ = .nein ∧ ({ beispiel with tag := ⟨2031, 1, 1⟩, dauertAn := true }).rechtzeitig ⟨2032, 1, 1⟩ = .ja ∧ ({ beispiel with tag := ⟨2032, 1, 2⟩, dauertAn := true }).rechtzeitig ⟨2032, 1, 1⟩ = .nein ∧ ({ beispiel with bekannt := ⟨2028, 3, 3⟩, tag := ⟨2029, 3, 5⟩ }).rechtzeitig ⟨2032, 1, 1⟩ = .offen := by
+    let d := fun v t => ({ beispiel with grund := .verstoss v .ja .nein true, tag := t }).rechtzeitig ⟨2032, 1, 1⟩
+    let arbeitslos : Verstoss := .arbeit (.ohne .nein .nein)
+    r ⟨2029, 3, 2⟩ ⟨2032, 1, 1⟩ = .ja ∧ r ⟨2029, 3, 3⟩ ⟨2032, 1, 1⟩ = .nein ∧ r ⟨2028, 12, 31⟩ ⟨2028, 12, 31⟩ = .ja ∧ r ⟨2029, 1, 1⟩ ⟨2028, 12, 31⟩ = .nein ∧ d arbeitslos ⟨2031, 1, 1⟩ = .ja ∧ d arbeitslos ⟨2032, 1, 2⟩ = .nein ∧ d (.behalten .vonTodesWegen) ⟨2029, 3, 2⟩ = .ja ∧ d (.behalten .vonTodesWegen) ⟨2029, 3, 3⟩ = .offen ∧ d (.behalten .vonTodesWegen) ⟨2032, 1, 2⟩ = .nein ∧ ({ beispiel with grund := .verstoss arbeitslos .ja .nein false, tag := ⟨2031, 1, 1⟩ }).rechtzeitig ⟨2032, 1, 1⟩ = .nein ∧ ({ beispiel with bekannt := ⟨2028, 3, 3⟩, tag := ⟨2029, 3, 5⟩ }).rechtzeitig ⟨2032, 1, 1⟩ = .offen := by
   decide +kernel
 
 /-- § 211 Abs 1: Stellt das Gericht auf diesen Antrag hin ein?
@@ -315,39 +321,40 @@ def Einvernahme.verweigert (e : Einvernahme) : Wertung :=
 inductive Anlass where
   /-- Ein Antrag. `einvernahme`: Verlauf der Einvernahme dazu, wenn es eine gab. -/
   | antrag (a : Antrag) (einvernahme : Option Einvernahme)
-  /-- Die Mitteilung des Treuhänders, dass der Schuldner ihm eine verlangte Auskunft oder einen Bericht nicht gegeben hat (§ 210a Abs 2). -/
-  | mitteilung (einvernahme : Einvernahme)
+  /-- Die Mitteilung des Treuhänders, dass der Schuldner ihm eine verlangte Auskunft oder einen Bericht nicht gegeben hat (§ 210a Abs 2). `tag`: Tag, an dem er danach einvernommen wurde, ausblieb oder schwieg. -/
+  | mitteilung (tag : Datum) (einvernahme : Einvernahme)
   /-- Der Schuldner ist gestorben. -/
   | tod
   /-- Das Gericht bemerkt selbst eine Verletzung oder jemand anderer regt die Einstellung an. -/
   | sonst
   deriving DecidableEq, Repr
 
-/-- §§ 210a, 211: Ist das Abschöpfungsverfahren vorzeitig einzustellen? Die Einvernahme nach § 211 Abs 2 gibt es nur bei einem zulässigen und glaubhaft gemachten Antrag nach Z 2.
-    * @key p210a/abs2/satz1
+/-- §§ 210a, 211: Ist das Abschöpfungsverfahren vorzeitig einzustellen? Die Einvernahme nach § 211 Abs 2 gibt es nur bei einem zulässigen und glaubhaft gemachten Antrag nach Z 2. Auf eine Mitteilung hin geht es nur, solange die Abtretung läuft.
     * @key p211/abs3
+    * @nicht-modelliert p210a/abs2/satz1: Mitteilung des Treuhänders und Pflicht des Gerichts, den Schuldner einzuvernehmen.
     * @nicht-modelliert p210a/abs1: Der Treuhänder verlangt einen Bericht, wenn deutlich weniger eingeht. -/
 def einstellen (ende : Datum) : Anlass → Wertung
   | .tod => .ja
   | .sonst => .nein
-  | .mitteilung e => e.verweigert
+  | .mitteilung tag e => if Datum.lt ende tag then .nein else e.verweigert
   | .antrag a none => a.erfolgreich ende
   | .antrag a (some e) =>
     if a.vonInsolvenzglaeubiger && a.grund.nachZ2 then ((a.rechtzeitig ende).und (a.glaubhaft.und e.verweigert)).oder (a.erfolgreich ende)
     else a.erfolgreich ende
 
-/-- Wer unentschuldigt nicht kommt oder schweigt, verliert das Verfahren, auch ohne jede Verletzung. Mit Entschuldigung oder ohne Hinweis in der Ladung nicht. -/
+/-- Wer unentschuldigt nicht kommt oder schweigt, verliert das Verfahren, auch ohne jede Verletzung. Mit Entschuldigung, ohne Hinweis in der Ladung oder nach dem Ende der Abtretung nicht. -/
 theorem io_obliegenheit_einvernahme :
     let ende : Datum := ⟨2032, 1, 1⟩
-    let harmlos : Antrag := { beispiel with grund := .verstoss (.behalten .anderes) .ja .nein }
-    einstellen ende (.mitteilung ⟨true, false, .nein, false⟩) = .ja ∧ einstellen ende (.mitteilung ⟨true, true, .nein, false⟩) = .ja ∧ einstellen ende (.mitteilung ⟨true, true, .nein, true⟩) = .nein ∧ einstellen ende (.mitteilung ⟨true, false, .ja, false⟩) = .nein ∧ einstellen ende (.mitteilung ⟨true, false, .offen, false⟩) = .offen ∧ einstellen ende (.mitteilung ⟨false, false, .nein, false⟩) = .nein ∧
+    let t : Datum := ⟨2028, 6, 1⟩
+    let harmlos : Antrag := { beispiel with grund := .verstoss (.behalten .anderes) .ja .nein false }
+    einstellen ende (.mitteilung t ⟨true, false, .nein, false⟩) = .ja ∧ einstellen ende (.mitteilung t ⟨true, true, .nein, false⟩) = .ja ∧ einstellen ende (.mitteilung t ⟨true, true, .nein, true⟩) = .nein ∧ einstellen ende (.mitteilung t ⟨true, false, .ja, false⟩) = .nein ∧ einstellen ende (.mitteilung t ⟨true, false, .offen, false⟩) = .offen ∧ einstellen ende (.mitteilung t ⟨false, false, .nein, false⟩) = .nein ∧ einstellen ende (.mitteilung ⟨2032, 1, 1⟩ ⟨true, false, .nein, false⟩) = .ja ∧ einstellen ende (.mitteilung ⟨2032, 1, 2⟩ ⟨true, false, .nein, false⟩) = .nein ∧
     einstellen ende (.antrag harmlos (some ⟨true, false, .nein, false⟩)) = .ja ∧ einstellen ende (.antrag harmlos (some ⟨true, true, .nein, true⟩)) = .nein ∧ einstellen ende (.antrag { harmlos with glaubhaft := .nein } (some ⟨true, false, .nein, false⟩)) = .nein ∧ einstellen ende (.antrag beispiel (some ⟨true, true, .nein, true⟩)) = .ja := by
   decide +kernel
 
 /-- Mit einem begründeten Antrag wird eingestellt. Ist er nicht glaubhaft gemacht, zu spät oder kommt er nicht von einem Insolvenzgläubiger, nicht. Von sich aus greift das Gericht eine Verletzung nicht auf. -/
 theorem ohne_antrag_keine_einstellung :
     let ende : Datum := ⟨2032, 1, 1⟩
-    let neu : Antrag := { beispiel with grund := .verstoss (.neueSchulden true .nein) .nein .ja }
+    let neu : Antrag := { beispiel with grund := .verstoss (.neueSchulden true .nein) .nein .ja false }
     einstellen ende (.antrag beispiel none) = .ja ∧ einstellen ende (.antrag { beispiel with glaubhaft := .nein } none) = .nein ∧ einstellen ende (.antrag { beispiel with vonInsolvenzglaeubiger := false } none) = .nein ∧ einstellen ende (.antrag { beispiel with vonInsolvenzglaeubiger := false } (some ⟨true, false, .nein, false⟩)) = .nein ∧ einstellen ⟨2028, 5, 31⟩ (.antrag beispiel none) = .nein ∧ einstellen ende (.antrag neu none) = .ja ∧ einstellen ende (.antrag { neu with glaubhaft := .nein } none) = .ja ∧ einstellen ende (.antrag { neu with grund := .verurteilt [] } (some ⟨true, false, .nein, false⟩)) = .nein ∧ einstellen ende .sonst = .nein := by
   decide +kernel
 
@@ -357,7 +364,7 @@ theorem io_obliegenheit_tod (ende : Datum) : einstellen ende .tod = .ja := rfl
 /-! ## Folgen (§ 211 Abs 4 und 5, § 212) -/
 
 /-- Wie in 8 Ob 7/26a: bekannt gemacht am 7. August 2025. Der Rekurs vom 5. September ist zu spät, obwohl der Brief erst am 25. August kam. Letzter Tag war der 21. August.
-    * @key p211/abs4 -/
+    * @nicht-modelliert p211/abs4: Pflicht zur Bekanntmachung. -/
 theorem io_obliegenheit_rekurs :
     let r := Bekanntmachung.rekursRechtzeitig (some ⟨2025, 8, 7⟩) (some ⟨2025, 8, 25⟩)
     r ⟨2025, 8, 21⟩ = true ∧ r ⟨2025, 8, 22⟩ = false ∧ r ⟨2025, 9, 5⟩ = false := by
