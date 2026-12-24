@@ -39,7 +39,7 @@ theorem frage_fristablauf_ohne_hinderungsangabe :
 /-- **Frage:** Die Frist lief bis zum 31. März 2027. Ich zahle erst am 15. April 2027. Wird die Pflicht dadurch nachträglich rechtzeitig erfüllt?
     **Antwort:** Nein. Eine verspätete Handlung macht die Pflicht nicht rückwirkend rechtzeitig: Ist sie am 1. April verletzt (kein Hinderungsgrund), bleibt sie es auch
     am 30. April, nachdem die verspätete Zahlung eingegangen ist (`Pflicht.verletzt_bleibt`). Was die verspätete Zahlung rechtlich bewirkt, entscheidet das Modul der
-    jeweiligen Rechtsgrundlage (§ 918 ABGB: sie wirkt nur, wenn sie in einer gesetzten Nachfrist erfolgt). -/
+    jeweiligen Rechtsgrundlage (bei § 918 ABGB kommt es etwa darauf an, ob eine Nachfrist gesetzt war und ob sie angemessen war). -/
 theorem frage_verspaetet_bleibt_verletzt :
     ({ beispiel with hinderung := .nein } : Pflicht String String).zustand [] ⟨2027, 4, 1⟩ = .nein ∧
     ({ beispiel with hinderung := .nein } : Pflicht String String).zustand [⟨⟨2027, 4, 15⟩, .handlung "Zahlung"⟩] ⟨2027, 4, 30⟩ = .nein := by
@@ -53,7 +53,8 @@ open ABGB.Verzug in
     § 918 Abs 1 ABGB vor?
     **Antwort:** Nein. Er hat in der Nachfrist geleistet; im Modell sind dann die Voraussetzungen nicht erfüllt (`nachholung_in_nachfrist_vermeidet_ruecktritt`). Leistet er
     erst am 21. April, ist die Nachfrist fruchtlos abgelaufen und die Voraussetzungen sind erfüllt (im Modell): Eine zu späte Leistung heilt nicht. Ob die Nachfrist
-    „angemessen“ war und ob der Rücktritt angedroht wurde, sind in diesem Beispiel angenommene Wertungen. Die Nachfrist wurde nach dem Ende der Leistungszeit gesetzt; eine
+    „angemessen“ war und ob der Rücktritt angedroht wurde, sind in diesem Beispiel angenommene Wertungen; ebenso, dass er die Erfüllung nicht verweigert hat und
+    die Nachholung nicht aussichtslos war und der Gläubiger selbst vertragstreu ist (bei Verweigerung oder Aussichtslosigkeit entfiele nach der Rechtsprechung die Nachfrist, `ABGB.Verzug.ruecktritt_bei_verweigerung`). Die Nachfrist wurde nach dem Ende der Leistungszeit gesetzt; eine
     früher gesetzte zählt im Modell nicht (Ergebnis `offen`, `vorzeitige_nachfrist_nie_ja`). -/
 theorem frage_nachholung_in_nachfrist :
     beispiel.ruecktrittsvoraussetzungen [nachfristEreignis, ⟨⟨2027, 4, 20⟩, .handlung .erfuellung⟩] ⟨2027, 4, 21⟩ = .nein ∧
@@ -72,6 +73,16 @@ theorem frage_haustuer_ohne_urkunde :
     (ruecktrittsfrist vertrag none).ende = ⟨2028, 3, 24⟩ ∧
     ausgeuebt KSchG.Ruecktritt.haustuer vertrag none [⟨⟨2028, 3, 24⟩, .handlung .ruecktrittAbsenden⟩] ⟨2028, 3, 24⟩ = .ja ∧
     ausgeuebt KSchG.Ruecktritt.haustuer vertrag none [⟨⟨2028, 3, 25⟩, .handlung .ruecktrittAbsenden⟩] ⟨2028, 3, 25⟩ = .offen := by
+  decide +kernel
+
+/-! ## § 918 ABGB: Verweigerung der Erfüllung -/
+
+open ABGB.Verzug in
+/-- **Frage:** Ein Handwerker soll bis zum 31. März 2027 liefern. Schon am 10. März sagt er klar, dass er nicht liefern wird. Muss ich trotzdem den Termin abwarten und eine Nachfrist setzen?
+    **Antwort:** Nein, wenn er ernsthaft und endgültig ablehnt, nichts geliefert ist und Sie sich selbst an den Vertrag halten (RS0018416, RS0024465). Ob seine Ablehnung wirklich endgültig war, kann später strittig sein. Sicherer ist: Setzen Sie ihm nach dem 31. März schriftlich eine angemessene Nachfrist und schreiben Sie dazu, dass Sie bei Fristablauf zurücktreten. Heben Sie einen Beleg auf, dass er das Schreiben bekommen hat. Sind Sie Verbraucher, hat § 7c KSchG zusätzlich eigene Regeln. -/
+theorem frage_verweigerung_vor_faelligkeit :
+    ({ ABGB.Verzug.beispiel with erfuellungVerweigert := .ja } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .ja ∧
+    ({ ABGB.Verzug.beispiel with erfuellungVerweigert := .offen } : Lage).ruecktrittsvoraussetzungen [] ⟨2027, 3, 10⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Pflichten
