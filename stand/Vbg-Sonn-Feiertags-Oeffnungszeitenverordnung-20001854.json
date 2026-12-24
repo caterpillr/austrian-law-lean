@@ -1,0 +1,23 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001854",
+  "indizes": [
+    "85 Gewerbe"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg. Sonn- und Feiertags-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20001854",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045776",
+      "hash": "sha256:120febddb901ab662ff85e79993aac213fd3df42ea5b2f22e81ea6aaace30143",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    }
+  ]
+}

@@ -16,10 +16,106 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
-        "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+        "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean",
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
       ],
       "notiz": "Abs 1 (ab 5 Uhr Montag bis Freitag) und Abs 6 (Einrechnung) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40009149",
+      "hash": "sha256:9fcebd2e9ac92579f80b1725bbf654935e60f540a7d584dd8ad1637888020a3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40070488",
+      "hash": "sha256:a9ec2d5fee4bf1e9d30ea3094b264929576e2d38d7d83141e2ecabb491748db3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40009152",
+      "hash": "sha256:1ed4b56dd09e972750c4f0cc9d66586f90160e4cc52e96e871c47547124d5100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40009153",
+      "hash": "sha256:86e94aa5763f60aea0a9244093d8aacc227264d221dd13edc1aff0006e46a00f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40009154",
+      "hash": "sha256:f21cb9882e30e242ac4df13c9dd0318bd71de0933b3525e48dae294322f6acbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40053732",
+      "hash": "sha256:d9d0764fec0d83e97e39713a2e3a1bea8ec84577769b1f9f8c36952870820d7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Öffnungszeitenverordnung 2003",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000919",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LNO40088348",
+      "dateien": [
+        "AustrianLawLean/NOeOeffnV/Offenhaltezeiten.lean"
+      ]
     }
   ]
 }

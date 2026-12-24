@@ -1,0 +1,26 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000771",
+  "indizes": [
+    "52 Musikschulen"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ MSchG 2000",
+      "gesetzesnummer": "20000771",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40052019",
+      "hash": "sha256:4f68ccb0aca3a6c32ee585a9ed273c90d3e4a7eeae8ae9be4814e0fd2c8d20fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "LNO40007245"
+      ],
+      "dateien": [
+        "AustrianLawLean/NOeMSchG/Schulgeld.lean"
+      ]
+    }
+  ]
+}
