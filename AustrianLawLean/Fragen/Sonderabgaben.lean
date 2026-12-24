@@ -56,7 +56,7 @@ theorem frage_bau_erdgeschoss :
     Aufschließungsbeitrag vorgeschrieben. Muss ich die Bauabgabe zahlen?
     **Antwort:** Ja, nach der Rechtsprechung des VwGH: Der Wortlaut des § 15 Abs 8 Z 1 Stmk. BauG („Wiedererrichtung von Gebäuden für dasselbe
     Ausmaß“) ließe die Abgabe entfallen, der VwGH wendet ihn aber nur an, wenn für das alte Gebäude schon eine Abgabe entrichtet wurde
-    (2005/17/0005). Beispiel: je 100 m² Erdgeschoss und Obergeschoss, Bewilligung am 2. 3. 2026: 1.956 Euro. -/
+    (2005/17/0005). Beispiel: je 100 m² Erdgeschoss und Obergeschoss, Zustellung der Bewilligung am 2. 3. 2026: 1.956 Euro. -/
 theorem frage_bau_wiedererrichtung :
     let f : BauFlaechen := ⟨⟨100, 100⟩, ⟨0, 0⟩⟩
     bauabgabeVorschreibung ⟨2026, 3, 2⟩ (.wiedererrichtung f f .keinBeitrag) 0 = .betrag 195600 0 ∧

@@ -61,12 +61,13 @@ Zitate (Wortlaut RIS):
 ## Rechtsprechung
 
 * VwGH 28. 8. 2007, 2007/17/0084 (ECLI:AT:VWGH:2007:2007170084.X01): Abgabentatbestand ist die Erteilung der Baubewilligung; wird von ihr nicht Gebrauch gemacht, wird die Abgabe nicht zurückgezahlt, sondern bei späteren Baubewilligungen angerechnet.
+* VwGH 26. 6. 2018, Ra 2018/16/0068 (ECLI:AT:VWGH:2018:RA2018160068.L01): Der Abgabentatbestand ist mit der Zustellung der Baubewilligung erfüllt; dieser Zeitpunkt ist für die Vorschreibung maßgeblich.
 * VwGH 26. 2. 2026, Ro 2023/13/0022 (ECLI:AT:VWGH:2026:RO2023130022.J02): Die Anrechnung gilt auch, wenn die Baubewilligung nur zum Teil genützt wird. J03: Bei einer Teilung des Grundstücks geht der Anrechnungsanspruch anteilig auf die neuen Grundstücke über.
 * VwGH 26. 4. 1999, 99/17/0142 (ECLI:AT:VWGH:1999:1999170142.X02): »Die Abgabenpflicht gem § 15 Stmk BauG 1995 tritt nur für die zusätzlich gewonnene Fläche ein.«
 * VwGH 8. 9. 2005, 2005/17/0005 (ECLI:AT:VWGH:2005:2005170005.X01): § 15 Abs 8 Z 1 kommt nur zum Tragen, wenn für das Gebäude, an dessen Stelle wiedererrichtet wird, bereits eine Abgabe entrichtet wurde (ebenso 20. 11. 2002, 97/17/0499, und 29. 5. 2006, 2002/17/0005).
 * VwGH 5. 7. 2004, 2004/17/0034 (ECLI:AT:VWGH:2004:2004170034.X02): kein Entfall, wenn für den Altbestand weder eine Bauabgabe entrichtet noch ein Aufschließungsbeitrag auch nur vorgeschrieben wurde. X01: Abbruch und Neubau sind kein Zubau.
 * VwGH 18. 6. 2001, 2001/17/0079 (ECLI:AT:VWGH:2001:2001170079.X03): „dem Wohnen dienen“ in Abs 7 ist weit zu verstehen, auch Flächen, die dem Wohnen nur mittelbar zugutekommen.
-* Stand der Suche (24. 12. 2026): `ris.py judikatur "BauG Stmk 1995 §15"` bei VwGH (45 Rechtssätze) und LVwG (14, nur überflogen); zum Oö. Bezirksumlagegesetz beim VwGH ein Rechtssatz ohne Bezug zur Umlage selbst, beim VfGH keiner.
+* Stand der Suche (24. 12. 2026): `ris.py judikatur "BauG Stmk 1995 §15"` bei VwGH (45 Rechtssätze) und LVwG (14, nur überflogen).
 * VwGH 26. 9. 2024, Ra 2022/13/0106 (NÖ Seuchenvorsorgeabgabegesetz § 3, § 4, § 5): Rechtssatz: Der Abgabenanspruch entsteht, sobald einem Grundstück ein jährliches Restmüllbehältervolumen zugeteilt
   (oder für ein Grundstück vereinbart) wurde (so auch VwGH 10. 8. 2010, 2007/17/0012); die Vorschreibung muss nicht an alle Miteigentümer ergehen, die Abgabe ist im Verhältnis der zugeteilten Volumina aufzuteilen.
 * VwGH 14. 10. 2015, 2013/17/0137 (Kärnten, K-MBAG § 3 Abs 3): Rechtssatz: Die Einnahmen aus ausschließlich gewerbsmäßiger Verwendung sind fortlaufend aufzuzeichnen und bis längstens 31. Dezember des folgenden Jahres vorzulegen,
@@ -92,7 +93,7 @@ Zitate (Wortlaut RIS):
 Der Beitrag je ORF-Beitrag ist `ORFBeitrG.Beitragspflicht.beitragMonat` (15,30 Euro). (3) Wiener Sportförderungsbeitrag: Der Beitrag wird auf das Entgelt ohne Umsatzsteuer berechnet (§ 5 Abs 2) und abgerundet (Rundung nicht geregelt); der Bruttonutzen aus Speisen und Getränken
 zählt zu sieben Zehnteln (§ 5 Abs 3, ohne Bedienungsentgelt). (4) Motorbootabgabe: `kwZehntel` ist die Antriebsleistung in Zehntel kW; die Abgabe je kW wird auf ganze Cent abgerundet (Rundung nicht geregelt); der Satz für E-Antrieb ist ein fester Monatsbetrag. Die Rundung der Abschläge des Kärntner Zweitwohnungsabgabegesetzes 2027 steht in `LandesAbg.Wohnsitzabgaben`.
 (5) Seuchenvorsorgeabgabe: Das Volumen ist in Litern; bei einem Volumen über 3.500 Liter kommt je weitere angefangene 1.000 Liter der Steigerungsbetrag hinzu; bei Volumen null fällt nichts an. (6) Bauabgabe: ganze m², der Betrag wird abgerundet;
-die Funktion `bauabgabe` rechnet nur die Formel des Abs 3; Abs 1 Satz 3, Abs 2, 7 und 8 bildet `bauabgabeVorschreibung` ab. (6a) `bauabgabeVorschreibung`: Maßgeblich ist der Tag der Baubewilligung (2007/17/0084). Beim Zu- und Umbau sind die neu gewonnenen Flächen die Zunahme je Geschoßart; wachsen die einen und schrumpfen die anderen, ist das Ergebnis offen. Die 25 % des Abs 7 werden auf die nach Abs 3 gewichtete Fläche angewandt, gerundet wird einmal nach unten (Rundung nicht geregelt). Bei der Wiedererrichtung wird „dasselbe Ausmaß“ je Geschoßart und Flächenart verglichen; die Anwendung von 99/17/0142 auf die Mehrfläche ist eine Lesart. Ein Anrechnungsrest bleibt für spätere Bewilligungen (Lesart). Nach § 4 Z 64 Stmk. BauG (Zubau nur „bis zur Verdoppelung der bisherigen Geschoßflächen“, gemessen an der ungewichteten Gesamtfläche, Lesart) ist eine größere Erweiterung offen. Ob etwas ein Nebengebäude ist (§ 4 Z 47: eingeschoßig, ebenerdig, unbewohnbar, untergeordnet, höchstens 3,0 m Geschoßhöhe, 5,0 m Firsthöhe und 40 m² bebaute Fläche), ist eine Eingabe. (7) Kurabgabe: Alter in vollendeten Jahren; „bis zur Vollendung des 15. Lebensjahres“ gilt für Alter unter 15 (Lesart).
+die Funktion `bauabgabe` rechnet nur die Formel des Abs 3; Abs 1 Satz 3, Abs 2, 7 und 8 bildet `bauabgabeVorschreibung` ab. (6a) `bauabgabeVorschreibung`: Maßgeblich ist der Tag der Zustellung der Baubewilligung (Ra 2018/16/0068). Beim Zu- und Umbau sind die neu gewonnenen Flächen die Zunahme je Geschoßart; wachsen die einen und schrumpfen die anderen, ist das Ergebnis offen. Die 25 % des Abs 7 werden auf die nach Abs 3 gewichtete Fläche angewandt, auch bei Zu- und Umbau und Wiedererrichtung (Lesart; Abs 7 spricht von der „Errichtung“), gerundet wird einmal nach unten (Rundung nicht geregelt). Bei der Wiedererrichtung wird „dasselbe Ausmaß“ je Geschoßart und Flächenart verglichen; die Anwendung von 99/17/0142 auf die Mehrfläche ist eine Lesart. Ein Anrechnungsrest bleibt für spätere Bewilligungen (Lesart). Ins Guthaben gehört bei der Bauabgabe nur die auch entrichtete (Lesart nach Ro 2023/13/0022, J02; der Wortlaut des Abs 1 sagt nur ‚vorgeschrieben‘); ein Beitrag, der schon zum Entfall bei der Wiedererrichtung führt, wird nicht noch einmal als Guthaben angesetzt (Lesart). Nach § 4 Z 64 Stmk. BauG (Zubau nur „bis zur Verdoppelung der bisherigen Geschoßflächen“, gemessen an der ungewichteten Gesamtfläche, Lesart) ist eine größere Erweiterung offen. Ob etwas ein Nebengebäude ist (§ 4 Z 47: eingeschoßig, ebenerdig, unbewohnbar, untergeordnet, höchstens 3,0 m Geschoßhöhe, 5,0 m Firsthöhe und 40 m² bebaute Fläche), ist eine Eingabe. (7) Kurabgabe: Alter in vollendeten Jahren; „bis zur Vollendung des 15. Lebensjahres“ gilt für Alter unter 15 (Lesart).
 
 ## Spannungen
 
@@ -294,7 +295,8 @@ def BauFlaechen.zuwachs (a b : BauFlaechen) : BauFlaechen :=
 /-- Was für den Altbestand an Bauabgabe oder Aufschließungsbeitrag geschehen ist. -/
 inductive Altbestand where
   | entrichtet
-  /-- Vorgeschrieben, aber nicht entrichtet: die Rechtssätze entscheiden das nicht. -/
+  /-- Vorgeschrieben, aber nicht entrichtet. 2005/17/0005 verlangt Entrichtung, 2004/17/0034 (X02) lässt mit »auch nur vorgeschrieben« offen,
+  ob die Vorschreibung genügt; das Modell entscheidet das nicht. -/
   | nurVorgeschrieben
   /-- Weder entrichtet noch vorgeschrieben. -/
   | keinBeitrag
@@ -303,8 +305,10 @@ inductive Altbestand where
 /-- Die Art des bewilligten Vorhabens. -/
 inductive Vorhaben where
   | neubau (flaechen : BauFlaechen)
-  /-- Zu- oder Umbau (Abs 2): Bestand vorher und nachher. -/
-  | zuOderUmbau (vorher nachher : BauFlaechen)
+  /-- Zubau (Abs 2, § 4 Z 64: Vergrößerung nach außen): Bestand vorher und nachher. -/
+  | zubau (vorher nachher : BauFlaechen)
+  /-- Umbau (Abs 2, § 4 Z 58: ohne Vergrößerung der äußeren Abmessungen): Bestand vorher und nachher. -/
+  | umbau (vorher nachher : BauFlaechen)
   /-- Wiedererrichtung eines Gebäudes (Abs 8 Z 1). -/
   | wiedererrichtung (alt neu : BauFlaechen) (altbestand : Altbestand)
   /-- Nebengebäude (Abs 8 Z 2). -/
@@ -324,7 +328,7 @@ inductive BauVorschreibung where
   deriving DecidableEq, Repr
 
 /-- Der Einheitssatz am Tag der Baubewilligung in Cent je m²: 11,40 Euro ab 1. 1. 2022 (LGBl. Nr. 23/2022), 13,04 Euro ab 1. 1. 2025
-(LGBl. Nr. 23/2025, am 7. 4. 2025 kundgemacht und rückwirkend in Kraft). `none` davor. -/
+(LGBl. Nr. 23/2025, am 7. 4. 2025 kundgemacht und rückwirkend in Kraft). `none` davor. `bewilligung`: Tag der Zustellung der Baubewilligung. -/
 def bauEinheitssatzAm (bewilligung : Grundlagen.Datum) : Option Nat :=
   if Grundlagen.Datum.lt bewilligung ⟨2022, 1, 1⟩ then none
   else if Grundlagen.Datum.lt bewilligung ⟨2025, 1, 1⟩ then some 1140
@@ -334,21 +338,25 @@ def bauEinheitssatzAm (bewilligung : Grundlagen.Datum) : Option Nat :=
 def mitAnrechnung (einheitssatz guthaben : Nat) (f : BauFlaechen) : BauVorschreibung :=
   .betrag (errechnet einheitssatz f - guthaben) (guthaben - errechnet einheitssatz f)
 
-/-- Die Vorschreibung der Bauabgabe. `bewilligung`: Tag der Baubewilligung; `guthaben`: anrechenbare, für nicht oder nur teilweise genützte
+/-- Abs 2: Abgerechnet wird die neu gewonnene Fläche je Geschoßart; wächst die eine und schrumpft die andere, ist das Ergebnis offen. -/
+def neugewonnen (einheitssatz guthaben : Nat) (vorher nachher : BauFlaechen) : BauVorschreibung :=
+  if vorher.le nachher then mitAnrechnung einheitssatz guthaben (vorher.zuwachs nachher)
+  else if nachher.le vorher then mitAnrechnung einheitssatz guthaben (vorher.zuwachs vorher)
+  else .offen
+
+/-- Die Vorschreibung der Bauabgabe. `bewilligung`: Tag der Zustellung der Baubewilligung; `guthaben`: anrechenbare, für nicht oder nur teilweise genützte
 frühere Bewilligungen auf demselben Grundstück vorgeschriebene und entrichtete Bauabgabe (bei Teilung der Anteil) und nach § 119 Abs 8 die bisher
 vorgeschriebenen Aufschließungsbeiträge, in Cent. Ein Zubau reicht nur „bis zur Verdoppelung der bisherigen Geschoßflächen“ (§ 4 Z 64); eine größere
-Erweiterung ist kein Zubau, dann ist das Ergebnis offen. -/
+Erweiterung ist kein Zubau, dann ist das Ergebnis offen. Für den Umbau gilt diese Grenze nicht. -/
 def bauabgabeVorschreibung (bewilligung : Grundlagen.Datum) (v : Vorhaben) (guthaben : Nat) : BauVorschreibung :=
   match bauEinheitssatzAm bewilligung with
   | none => .vorDemFassungsstand
   | some es =>
     match v with
     | .neubau f => mitAnrechnung es guthaben f
-    | .zuOderUmbau vorher nachher =>
-        if 2 * vorher.gesamt < nachher.gesamt then .offen
-        else if vorher.le nachher then mitAnrechnung es guthaben (vorher.zuwachs nachher)
-        else if nachher.le vorher then mitAnrechnung es guthaben (vorher.zuwachs vorher)
-        else .offen
+    | .zubau vorher nachher =>
+        if 2 * vorher.gesamt < nachher.gesamt then .offen else neugewonnen es guthaben vorher nachher
+    | .umbau vorher nachher => neugewonnen es guthaben vorher nachher
     | .wiedererrichtung alt neu a =>
         match a with
         | .keinBeitrag => mitAnrechnung es guthaben neu
