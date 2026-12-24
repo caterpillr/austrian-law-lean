@@ -31,8 +31,10 @@ Inkrafttreten der Fassung rechnet das Modell nicht.
 
 ## Rechtsprechung
 
-Keine Rechtssätze zu § 2 Abs 2 und 3 WEviG gefunden (Abfrage der Eintragung-Datei vom 12. 12. 2026, siehe
-`WEviG/Eintragung.lean`). Eine Abfrage speziell zu Verlegung und Auslandsführung ist ausständig.
+Zu § 2 Abs 1 Satz 2, Abs 2 und 3 WEviG wurde keine Entscheidung gefunden: Die Normabfrage zu § 2 vom 12. 12. 2026
+(VfGH, VwGH, BVwG, LVwG; siehe `WEviG/Eintragung.lean`) ergab nur VfGH WIV90/2020 zur Auskunftssperre. Eine
+Volltextsuche nach Verlegung und Auslandsführung und eine Abfrage zum Wählerevidenzgesetz 1973 wurden nicht
+durchgeführt.
 
 ## Befunde
 
@@ -58,7 +60,7 @@ Keine Rechtssätze zu § 2 Abs 2 und 3 WEviG gefunden (Abfrage der Eintragung-Da
 * **Annahme (Abs 2 und 3):** „Erfasste Personen“ sind Personen, die vor der Verlegung in der Wählerevidenz der alten
   Gemeinde eingetragen waren; das ist eine Tatsache der Eingabe. Die Verlegung ist eine Tatsache der Eingabe (`verlegt`). Ob die Person „tatsächlich“ umzieht,
   ist keine Rechtsfrage des Modells.
-* **Annahme (Abs 1 Satz 2):** Der „zuletzt begründete Hauptwohnsitz außerhalb des Haftortes“ ist Eingabe. Ist ein
+* **Annahme (Abs 1 Satz 2):** Der ‚zuletzt begründete Hauptwohnsitz außerhalb des Haftortes‘ ist Eingabe. Ist ein
   solcher nicht vorhanden, gibt das Modell `none` aus.
 
 ## Nicht modelliert
@@ -96,7 +98,7 @@ structure Wohnsitzlage where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1 Satz 2 WEviG: Während der Anhaltung gilt der vor ihr zuletzt begründete Hauptwohnsitz als
-    Hauptwohnsitz; sonst der aktuelle. Das Ergebnis `none` heißt „kein Hauptwohnsitz feststellbar“. -/
+    Hauptwohnsitz; sonst der aktuelle. Das Ergebnis `none` heißt ‚kein Hauptwohnsitz feststellbar‘. -/
 def wahlrechtsWohnsitz (w : Wohnsitzlage) : Option Nat :=
   if w.angehalten then w.vorAnhaltung else w.aktuell
 
