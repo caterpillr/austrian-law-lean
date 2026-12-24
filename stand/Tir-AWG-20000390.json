@@ -1,0 +1,37 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000390",
+  "indizes": [
+    "8240 Abfall, Müll"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40049191",
+      "hash": "sha256:105cc7150a6eb3290fdc0d6f5cb5497a251778f3bb1d3b458293097be5f50407",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Feststellung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. AWG",
+      "gesetzesnummer": "20000390",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40043374",
+      "hash": "sha256:047d0c2e7ab747d75f902f209d7f3769b8e8e3c019d8a84733bcf0705d02fb13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirAWG/Strafen.lean"
+      ]
+    }
+  ]
+}
