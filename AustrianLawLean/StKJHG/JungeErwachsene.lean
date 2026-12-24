@@ -30,6 +30,9 @@ sind oder zum Zeitpunkt der Gewährung der Erziehungshilfe dazu imstande waren.�
 
 * RS0135490, OGH 8 Ob 147/24m (12. 8. 2025), ECLI:AT:OGH0002:2025:RS0135490, nennt StKJHG § 44: »Leistungen, die für erbrachte Arbeitstätigkeiten im Rahmen einer Tageswerkstätte erbracht werden, sind selbst dann in die Unterhaltsbemessungsgrundlage einzubeziehen, wenn auf diese Leistungen kein Rechtsanspruch des Unterhaltspflichtigen besteht.« Der Satz betrifft die Unterhaltsbemessung und nicht die Leistungsfähigkeit nach § 44 selbst; er ist deshalb hier nicht modelliert.
 * RS0134319, OGH 1 Ob 263/22s (28. 2. 2023), ECLI:AT:OGH0002:2023:RS0134319, nennt StKJHG § 44 neben § 43 B-KJHG: »Das Verfahren über den Ersatz von Kosten der vollen Erziehung und der Betreuung von jungen Erwachsenen nach § 43 B-KJHG fällt als Unterhaltsverfahren in die Zuständigkeit der Rechtspfleger.« Der Satz betrifft das Verfahren (Zuständigkeit) und nicht den Inhalt von § 44; nicht modelliert.
+* OGH 5 Ob 187/23w (27. 6. 2024), ECLI:AT:OGH0002:2024:0050OB00187.23W.0627.000 (Entscheidungstext, Rz 15), gibt § 44 Abs 1 so
+  wieder: Zu ersetzen sind die nach § 42 Abs 2 zunächst vom Sozialhilfeträger übernommenen Kosten der vollen Erziehung (§ 28) und
+  der Betreuung von jungen Erwachsenen (§ 31). Das stützt die Annahme `volleErziehungOderBetreuung`.
 * Abfrage `StKJHG §31` (Justiz; Lvwg): 0 Treffer. Die Lesarten zu § 31 stützen sich deshalb nur auf den Wortlaut.
 
 ## Lesarten
