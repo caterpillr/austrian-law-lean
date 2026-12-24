@@ -58,7 +58,7 @@ Abgefragt am 24. Dezember 2026 (RIS-Judikatur, Justiz, Rechtssätze): je ‚UGB 
 
 * **Niemand bekommt mehr als seine Forderung, und alle zusammen nicht mehr als den Erlös (`summe_zahlungen_le_erloes`, `anteil_le_betrag`); wer vorgeht, wird voll bedient, bevor der Nachgehende etwas erhält (`vorrang`).**
 * **Die Kosten der Bewachung zuerst (`nummer1_vor`), dann die neueste Reise (`spaetere_reise_vor`):** Zwei Reisen, vier Forderungen, 1 000 Euro: Ladungsschaden 500, Havereibeitrag 400, Heuer der ersten Reise 100, Bergungskosten 0 (`beispiel_zwei_reisen`).
-* **Die alte Heuer kann nach vorn rücken (`beispiel_selber_vertrag`, `beispiel_abs3_lesarten`):** Fällt sie unter denselben Vertrag wie eine spätere Reise, zählt sie wie diese; ob dafür noch etwas aus der späteren Reise offen sein muss, ist umstritten lesbar.
+* **Die alte Heuer kann nach vorn rücken (`beispiel_selber_vertrag`, `beispiel_abs3_lesarten`):** Fällt sie unter denselben Vertrag wie eine spätere Reise, zählt sie wie diese; ob dafür noch etwas aus der späteren Reise offen sein muss, sagt der Text nicht.
 * **Ablösungskredite stehen dort, wo die alte Forderung stand (`beispiel_abloesung_und_bodmerei`, `ziffern_und_abloesung`).**
 * **Wenn der Text zwei Antworten zulässt, sagt das Ergebnis das auch (`beispiel_sozialversicherung`, `beispiel_notfall`).**
 
