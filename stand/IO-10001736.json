@@ -4934,7 +4934,8 @@
         "AustrianLawLean/IO/Auslandsvermoegen.lean",
         "AustrianLawLean/IO/InsolvenzAnerkennung.lean",
         "AustrianLawLean/IO/InsolvenzAnwendbaresRecht.lean",
-        "AustrianLawLean/IO/InsolvenzBanken.lean"
+        "AustrianLawLean/IO/InsolvenzBanken.lean",
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
       ],
       "notiz": "Art VI § 1 BGBl I 36/2003 (Übergangsrecht zu den §§ 221 bis 251)"
     },
@@ -5240,6 +5241,367 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/InsolvenzUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40237147",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 6 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40041897",
+      "hash": "sha256:b0e021ae9f82cf3ba5595a1f9193bccccf64a39c8c9c1b754fff200c4434726e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40194650",
+      "hash": "sha256:0e21ad11d3319cd4b2516657c9da5b16a082d75be741dcb83d9e988c769b6b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "15",
+      "dokumentnummer": "NOR40181498",
+      "hash": "sha256:0ad37cd09b2d0a6d906a3e1b603e190e7d2afe4fa29aa37f0a897f0b12c5e03d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40166919",
+      "hash": "sha256:018618f025ebcca1baaec8344f8a569580d09ce9caf15350ada2512599246bdb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40168782",
+      "hash": "sha256:5f0cf490cecee279fcc1b0a90cdea926d5ded6290b2d64a7b956d93c2270c024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160292",
+      "hash": "sha256:0f9e67ef922568044383c14b2a0a80113854bc8df7cc7fcb9c5c3ca3483a1992",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160380",
+      "hash": "sha256:de2e368966df51719fd35bc1e385792bc6fe96d9846ede6c6d555095b0ea57b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40030244",
+      "hash": "sha256:c26ef9ab5cff06492e3deeded82e1fe51de5d5c0590d9876633d67591cdc4d87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40045690",
+      "hash": "sha256:8a66abc8a0729c9d7989df71160712ed41d6fa602375105f282533a4244445ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40059873",
+      "hash": "sha256:b84cbc6bc9d8807921e7ec39e5213b4f47bcdf2394b97d53ce84986d775532e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "8",
+      "dokumentnummer": "NOR12160295",
+      "hash": "sha256:c4101299ab4cb485934e5948d5d63c91f4706cd301f51c6cbad3d6a7c3cec3b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160305",
+      "hash": "sha256:8d6af5b6202d6e5eb476cdbf7b73d955c8a0ca14fcd7055e05a1e5e19618e1b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40073792",
+      "hash": "sha256:438ca25af8012a0d6369438e359ec83c580fcbd17514c5a833469c1699d8c709",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40073793",
+      "hash": "sha256:b8b0e3575bbaa563c0d0fe8b613afa8c56915d9f78ba6bbc7d11dd9c13f771b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40073795",
+      "hash": "sha256:087965e5bba1bfb66d78a8f0cd2df27d8caaa0d32f3e90d189e7f138239bb37c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40073796",
+      "hash": "sha256:0e97fc2b3f3a802a0fe1d3cc1af1b2da0229af68dd2ee7a2a1baeb3288fc6674",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40073797",
+      "hash": "sha256:483da42d2ca60ea287e07ed8e8fa6b33e8c29e151d8a371fd2ba9cfe8838bf6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "7",
+      "dokumentnummer": "NOR40073798",
+      "hash": "sha256:4ef582de036a0be3c041b3289f7ce71d4fafd2c5cfaed9b4c11f0fa6700a7f8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR12160180",
+      "hash": "sha256:8010a44e6b6bbfd288f7f9f76ca725baff920b6e1102e898a043cf2b7b76e1ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40073799",
+      "hash": "sha256:34a13ca1d50329294c323abcb356d5a3f32e89f51cd83725f2ece58d74b3f908",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 11 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40073800",
+      "hash": "sha256:23f26e5133a996c06fd4e38c639037e05336ef7e9666212c8bac41f743d7d1ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "NOR12160333",
+      "hash": "sha256:93ae1819624a2036148684c7cc5d2e4253a884a930bb3a54b03bfd059726b75e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 18 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109635",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art. 18 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109636",
+      "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "34",
+      "dokumentnummer": "NOR12160182",
+      "hash": "sha256:c2df236c87a56b0aec05365645aab275b7871b11d6ba3932b315c42d9457b998",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "41",
+      "dokumentnummer": "NOR12160181",
+      "hash": "sha256:17b70b3bb0194709a376a040841f12de86a083eae19185de66e36220036cc836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40021816",
+      "hash": "sha256:bbbbd803ade9e241485a462f61767ef3c35f299f7cac7efaf11e4d0fb6b069dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/KonkursordnungUebergang.lean"
       ]
     }
   ],
