@@ -1105,6 +1105,7 @@
       "notiz": "Abs 29 (BGBl. I Nr. 75/2025: Übergangsregel zu § 1159 Abs 6 ABGB) und Abs 30 (BGBl. I Nr. 111/2025: Bestandsschutz für zwischen 1.1.2018 und 30.6.2025 kundgemachte Saisonbranchen-KV-Regelungen).",
       "dateien": [
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean",
         "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
@@ -2554,7 +2555,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean",
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
       ]
     },
     {
@@ -2580,7 +2582,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean",
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
       ]
     },
     {
@@ -2593,7 +2596,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/TestamentWiderruf.lean"
+        "AustrianLawLean/ABGB/TestamentWiderruf.lean",
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
       ]
     },
     {
@@ -15345,7 +15349,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean",
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
       ]
     },
     {
@@ -15371,7 +15376,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean"
+        "AustrianLawLean/ABGB/LetzterWilleIrrtum.lean",
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
       ]
     },
     {
@@ -24610,6 +24616,30 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/VermaechtnisFremdeSacheSchuld.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §717",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §721",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §722",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/TestamentZerstoerung.lean"
       ]
     }
   ]
