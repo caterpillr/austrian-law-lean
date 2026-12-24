@@ -125,7 +125,10 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
-      "land": "Niederösterreich"
+      "land": "Niederösterreich",
+      "historisch": [
+        "LNO40003922"
+      ]
     }
   ],
   "judikatur": [

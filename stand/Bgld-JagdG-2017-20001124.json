@@ -17,7 +17,10 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/JagdFischerei.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40018956"
+      ]
     },
     {
       "kurz": "Bgld. JagdG 2017",
