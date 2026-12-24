@@ -1,10 +1,15 @@
 import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.HGG.Besoldung
+import AustrianLawLean.HGG.Entschaedigung
+import AustrianLawLean.HGG.Einkommen
+import AustrianLawLean.HGG.Verjaehrung
 
 /-!
 # Fragen: Heeresgebühren
 
-Beispielfragen an die Module zum Heeresgebührengesetz 2001 (`HGG/Bezuege.lean`, `HGG/Familienunterhalt.lean`). Beträge ab
+Beispielfragen an die Module zum Heeresgebührengesetz 2001 (`HGG/Bezuege.lean`, `HGG/Familienunterhalt.lean`, `HGG/Besoldung.lean`,
+`HGG/Entschaedigung.lean`, `HGG/Einkommen.lean`, `HGG/Verjaehrung.lean`). Beträge ab
 1. Juli 2026 (Verordnung BGBl. II Nr. 220/2026). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine
 Rechtsauskunft. Siehe README.
 -/
@@ -55,5 +60,55 @@ theorem frage_wohngemeinschaft :
       { musterWohnung with titel := .untermiete, wohnungMit14 := true, abgeschlosseneEinheit := .nein } =
       .nein .wohnungMit14 ∧
     eigeneWohnungBis2019 false true = false := by decide
+
+open HGG.Besoldung in
+/-- **Frage:** Ich bin seit 1. März 2027 im Ausbildungsdienst und höre am 15. November 2027 auf, ohne eine Ausnahme nach § 6 Abs 5. Muss ich Geld zurückzahlen?
+    **Antwort:** Ja, 3.442,88 Euro beim Bezugsansatz 2026: Das Ende liegt nach dem Ablauf des achten und bis zum Ablauf des neunten Monats, also 57 vH von sechs Monatsprämien zu je 28,58 vH (§ 6 Abs 4 Z 2 HGG 2001). Der Bezugsansatz für 2027 steht noch nicht fest; ich rechne mit dem von Juli 2026. -/
+theorem frage_erstattung :
+    erstattung ⟨2027, 3, 1⟩ ⟨2027, 11, 15⟩ .sonstig 6 0 30 352235 = .betrag 344288 := by decide
+
+open HGG.Besoldung in
+/-- **Frage:** Ich leiste eine Milizübung und bin Unteroffizier. Bekomme ich während eines Einsatzes nach § 2 Abs 1 lit. a WG 2001 die Milizprämie?
+    **Antwort:** Nein. Während des Einsatzes und seiner unmittelbaren Vorbereitung gebührt keine Milizprämie (§ 9a HGG 2001); außerhalb sind es für einen vollen Monat 646,70 Euro. -/
+theorem frage_milizpraemie :
+    milizpraemie ⟨2026, 9, 1⟩ .unteroffiziere true 30 30 352235 = .kein ∧
+    milizpraemie ⟨2026, 9, 1⟩ .unteroffiziere false 30 30 352235 = .betrag 64670 := by decide
+
+open HGG.Besoldung in
+/-- **Frage:** Ich habe 2021 zwölf Tage Milizübung geleistet und seit September 2024 nur vier Tage. Bekomme ich eine Milizausbildungsvergütung?
+    **Antwort:** Nein. Nötig sind Milizübungen von mindestens fünf Tagen nach dem Inkrafttreten der Novelle, hier gelesen als ab 1. September 2024 (§ 61 Abs 20 HGG 2001); mit fünf Tagen zählten alle 17 Tage. -/
+theorem frage_milizausbildung :
+    anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 0 ∧
+    anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] = 17 := by decide
+
+open HGG.Entschaedigung in
+/-- **Frage:** Ich verliere durch eine Milizübung im August 2026 in einem Monat 2.000 Euro. Bekomme ich auf Antrag nur 1.690,73 Euro?
+    **Antwort:** Nein, 2.000 Euro: die Pauschalentschädigung von 1.690,73 Euro (§ 36 Abs 1) und den Rest als Entschädigung (Abs 2), sofern diese nach Lohnsteuer ein Viertel des Kleinbetrages übersteigt (hier mit 1 Euro angenommen). -/
+theorem frage_entschaedigung :
+    entschaedigung ⟨2026, 8, 1⟩ true 200000 30000 100 352235 = some 200000 := by decide
+
+open HGG.Entschaedigung in
+/-- **Frage:** Ich wurde am 30. April 2027 entlassen. Ist mein Antrag auf Entschädigung am 3. November 2027 rechtzeitig?
+    **Antwort:** Nein. Die sechs Monate enden am Samstag, 30. Oktober, verschoben auf Dienstag, 2. November 2027 (§ 43 Abs 1 HGG 2001; der 1. November ist Feiertag). Die Wiedereinsetzung nach § 71 AVG ist aber zulässig (§ 43 Abs 3). -/
+theorem frage_antragsfrist :
+    lage (antragsEnde ⟨2027, 4, 30⟩) ⟨2027, 11, 3⟩ = .versaeumtWiedereinsetzungZulaessig := by decide
+
+open HGG.Einkommen in
+/-- **Frage:** Ich bin selbständig, erstmals im Jahr vor der Einberufung veranlagt, und habe weder Bescheid noch Steuererklärung. Bekomme ich Entschädigung sofort?
+    **Antwort:** Nein. Über den Antrag auf Entschädigung wird erst nach Vorlage der Steuererklärung entschieden (§ 38 Abs 3 HGG 2001); für den Familienunterhalt wird dagegen zunächst die Mindestbemessungsgrundlage herangezogen (§ 27 Abs 3). -/
+theorem frage_selbstaendig :
+    basis .entschaedigung .erstmalsVorjahr true ⟨none, none, none, none⟩ = .wartenAufErklaerung ∧
+    basis .familienunterhalt .erstmalsVorjahr true ⟨none, none, none, none⟩ = .vorlaeufigMindestbemessung := by decide
+
+open HGG.Verjaehrung in
+/-- **Frage:** Ich habe am 1. März 2018 zu viel Geld bekommen und gutgläubig war ich nicht. Kann der Bund es im Juni 2021 noch zurückverlangen?
+    **Antwort:** Nein, im Modell: Die Rückforderung verjährt drei Jahre ab Auszahlung (damals § 55 Abs 4, heute § 56a Abs 2 HGG 2001); ohne Hemmung oder Unterbrechung war sie mit 1. März 2021 verjährt. -/
+theorem frage_uebergenuss_verjaehrt :
+    rueckforderungRechtzeitig ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ 0 = .nein := by decide
+
+open Grundlagen.Wertung HGG.Verjaehrung in
+/-- **Frage:** Muss ich einen Betrag zurückzahlen, den ich zu Unrecht, aber in gutem Glauben bekommen habe?
+    **Antwort:** Nein (§ 55 Abs 1 HGG 2001). Ob man in gutem Glauben war, ist eine Wertung, die das Modell nicht trifft. -/
+theorem frage_guter_glaube : ersatzpflichtig true Wertung.ja = Wertung.nein := by decide
 
 end AustrianLawLean.Fragen.Heeresgebuehren
