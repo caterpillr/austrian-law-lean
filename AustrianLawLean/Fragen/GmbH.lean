@@ -3,6 +3,7 @@ import AustrianLawLean.GmbHG.Gesellschafter
 import AustrianLawLean.GmbHG.GesellschafterGeschaeftsfuehrer
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.WiEReG.Eigentuemer
+import AustrianLawLean.UGB.UebergangSchillingKapital
 
 /-!
 # Fragen: GmbH und FlexCo
@@ -104,5 +105,17 @@ theorem frage_zwei_mal_50 :
     (folgen 2501 { dienstverhaeltnisMerkmale := .ja }).einkunftsart = .sonstigeSelbstaendig ∧
     (folgen 2501 {}).versicherung = .asvgDienstnehmerin := by
   decide
+
+open UGB.UebergangSchillingKapital Grundlagen.Wertung ZPO.UebergangRegel in
+/-- **Frage:** Das Stammkapital unserer GmbH lautet noch auf Schilling. Müssen wir umstellen?
+    **Antwort:** Eine Pflicht zur Umstellung gibt es nicht, wenn die GmbH vor 1999 angemeldet oder bis Ende 2001 eingetragen wurde
+    (Art 10 §§ 5, 6 UGB). Wurde sie vor 1999 angemeldet, trägt das Gericht Erhöhungen und Herabsetzungen des Stammkapitals seit 2002
+    nur mit angepasstem Gesellschaftsvertrag ein. Wurde sie später angemeldet, trägt es seit 2002 keine Vertragsänderung ein,
+    solange im Vertrag Schillingbeträge stehen. -/
+theorem frage_stammkapital_schilling :
+    schilling .p5 = .besteht ∧ schilling .p6 = .besteht ∧
+    eintragung .p5 .kapitalbeschluss (kt 2026 12 24) .nein = .ausgeschlossen ∧
+    eintragung .p5 .vertragsaenderung (kt 2026 12 24) .nein = .nichtGeregelt ∧
+    eintragung .p6 .vertragsaenderung (kt 2026 12 24) .nein = .ausgeschlossen := by decide
 
 end AustrianLawLean.Fragen.GmbH

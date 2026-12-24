@@ -3796,6 +3796,11 @@ import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
 import AustrianLawLean.UGB.UeberfahrtsgeldRuecktritt
 import AustrianLawLean.UGB.UeberfahrtUnterkunftReisegut
+import AustrianLawLean.UGB.UebergangAnwendungsbeginn
+import AustrianLawLean.UGB.UebergangOHGKapitalzinsen
+import AustrianLawLean.UGB.UebergangRechnungslegung1990
+import AustrianLawLean.UGB.UebergangRechnungslegung1996
+import AustrianLawLean.UGB.UebergangSchillingKapital
 import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
 import AustrianLawLean.UGB.UmladungVerdeckLadezeit
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
