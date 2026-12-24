@@ -1759,7 +1759,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean",
+        "AustrianLawLean/FinStrG/Jugendverfahren.lean"
       ],
       "historisch": [
         "NOR40047383",
@@ -3061,6 +3062,411 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Wiederaufnahme.lean"
       ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40144947",
+      "hash": "sha256:1b18284005b2c5108fd210fded3fe00c9859356548e61507c70fd712e2e13adc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ],
+      "historisch": [
+        "NOR12043201"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40144948",
+      "hash": "sha256:da95ef033f15ea530d8253a0530bb76a48a1ddc37c9935304b751e93b22dcbe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40143696"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR12043203",
+      "hash": "sha256:0e4ff65f8598fcbab18360296825c5936476c72b3be3b7ec43a19763ac9e2a78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40218786",
+      "hash": "sha256:499e7a2261e72b189c5aad4774943d0e0e003c6a0ba1386d960e58c169666c3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40161308",
+      "hash": "sha256:374a4d43d375f1ba62b8fad924890ba9cff15a9bb162a09e96130aaf5985492a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40154161"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40144950",
+      "hash": "sha256:d178b6ac28a644dc5d3e6a9850bedbe04e83dd7e428b52dbc065c5b2a44fc97c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40144951",
+      "hash": "sha256:14590be94bbde1e9526127553e69e69d39334fdfecef8a599174f33ef438c539",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40161309",
+      "hash": "sha256:8dbeed2fba1e79b54878fecb9a3aeb64e29069016cb03dbbf97ef686c1d849b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40144952"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40154158",
+      "hash": "sha256:5861c0dec85cb3f171e5f7a2f650ac74a391e012239d07962caab0222dd19833",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40271142",
+      "hash": "sha256:89a76a60a61140118d00a67041a0c869b9187ef3859c33b8889d34d4b6196b8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Jugendverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40144953",
+        "NOR40216022",
+        "NOR40246350"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40261208",
+      "hash": "sha256:9e399c1ea1df60dac94e9b58c449343f783fa7919a0bda672549b139e22c84a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Jugendverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40216024",
+        "NOR40246352"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40246353",
+      "hash": "sha256:2269bf397199d3dac61960450883056d04dcfc4eab7196e531b91f738fdfc969",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Jugendverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40032084",
+      "hash": "sha256:c1eb58656e690d2a9e7f8a5ddf05ae69dd9acbd24db6d4a3ca7c1787a6adb9f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Jugendverfahren.lean"
+      ],
+      "historisch": [
+        "NOR12049673"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40246354",
+      "hash": "sha256:46bccfc7b6280de4c9f60d63fde280e913898cfc50cd186cb18ec0dbdb1ef8bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Kosten.lean"
+      ],
+      "historisch": [
+        "NOR40024972",
+        "NOR40123259",
+        "NOR40166773"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40161310",
+      "hash": "sha256:63b373da241403c384235c8c24da26d2b2b4b8f4ed3ae38a4381933a245101e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ],
+      "historisch": [
+        "NOR12043216"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40144955",
+      "hash": "sha256:d8daed1edc64cd15944f5cc0f3a1ed6078787dd558434766c97ba11b77ad0549",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ],
+      "historisch": [
+        "NOR12043217"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "194a",
+      "dokumentnummer": "NOR40218787",
+      "hash": "sha256:2fe8de19a0cf6b38a1c8cbf3e72f5889d7e967c493caf4740cde6a1d1d557de6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "194b",
+      "dokumentnummer": "NOR40123261",
+      "hash": "sha256:3547972f7a9cad77c6857d7d1f8f24f884b564f8321ae1f5c6196273c98ec45a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "194c",
+      "dokumentnummer": "NOR40202641",
+      "hash": "sha256:92c9929999fefd50622adab5e2760ad29232fe3bb90bca6128cd6a581493561e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "194d",
+      "dokumentnummer": "NOR40202642",
+      "hash": "sha256:9b4857fdf6c31fb10068a7b069580ca405a601f806fe5386d7e26e1c28f88c6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ],
+      "historisch": [
+        "NOR40161311"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "194e",
+      "dokumentnummer": "NOR40202643",
+      "hash": "sha256:ccab373c53a5142cf1087f8f2bb7492d8b93afb2eb2e17b1702679fb7088d18d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40123260",
+      "hash": "sha256:71b9bf772d10c9a8550f1468bdce00b30acd6839335bb7fdbf7f2d2a9db3deb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ],
+      "historisch": [
+        "NOR12043218"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR12043219",
+      "hash": "sha256:e5931b8de7ccf49b0a468e88beed6751872e48408a8a87fd0b0159a8f65fba75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "190",
+      "dokumentnummer": "NOR12050402",
+      "hash": "sha256:1be5f44d9fbd84ebc117296f4ab0bbc7254a0c70329a864d643fbbf2cd663fa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "191",
+      "dokumentnummer": "NOR12043221",
+      "hash": "sha256:9d2f5de31852813d3df41ebc1340852de309fd9f76734cb0b8f929ceea56bf04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR12052228",
+      "hash": "sha256:cc0e1dbf19e14dffc338dfde6df23c0cfafdc4ee314f4ba2a4285cde12b092e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR12043223",
+      "hash": "sha256:678a80993db980ab704012a9e596b480e89d0fa81100e55449d982d16d05b5ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR12043224",
+      "hash": "sha256:9c7f266450d7a18cf3d421fb1a5c32823f17f83de11e20c7a3efa21b8b328f7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Entschaedigung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -4235,6 +4641,118 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Beschwerdeverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §172",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §172",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §173",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §173",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geldstrafenvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §175",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §175",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §176",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §177",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §177",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §179",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §185",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Kosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §185",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Kosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §186",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §187",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Tilgung.lean"
       ]
     }
   ]

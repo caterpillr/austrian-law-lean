@@ -35,7 +35,7 @@ Abfrage am 23. Dezember 2026 nach Norm § 32: Justiz 4, VwGH 5 Treffer; in den R
 ## Nicht modelliert
 
 * Ob der Vollzug der Ersatzfreiheitsstrafe die Verjährung der Geldstrafe unterbricht (Abs 4 spricht nur vom „Vollzug der Freiheitsstrafe“).
-* Die Vollziehung selbst (§§ 171 bis 179), der Verfall, die Löschung aus dem Strafregister. Die Verjährung der Strafbarkeit steht in `Verjaehrung`.
+* Die Vollziehung selbst (`Geldstrafenvollzug`, `Strafvollzug`), der Verfall (`Verfall`), die Löschung aus dem Strafregister (`Tilgung`). Die Verjährung der Strafbarkeit steht in `Verjaehrung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
