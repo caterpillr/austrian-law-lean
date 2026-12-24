@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Vorarlberger Bergführergesetz: Fortbildung, Ruhen, Erlöschen, Widerruf, Anwärter, Entscheidungsfrist, Strafen, Altrechte
 
-Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer 20000436 (Abruf 24. Dezember 2026). Dokumentnummern und Beginn der verwendeten
+Fassung: RIS, Landesrecht Vorarlberg, Gesetzesnummer `20000436` (Abruf 24. Dezember 2026). Dokumentnummern und Beginn der verwendeten
 Fassung: §§ 17 und 19 `LVB40011829` und `LVB40011831` (13. 5. 2016), §§ 18, 20, 46, 48 `LVB40039722`, `LVB40039723`, `LVB40039738`,
 `LVB40039739` (1. 3. 2020), § 44 `LVB40042310` (1. 7. 2022), § 47 `LVB40011865` (13. 5. 2016).
 

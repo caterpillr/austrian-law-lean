@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Kärntner Berg- und Schiführergesetz: Nachweise, Ende, Aussetzen, Fortbildung, Bergsteigerschule, Strafen
 
-Fassung: RIS, Landesrecht Kärnten, K-BSFG, Gesetzesnummer 10000263 (Abruf 24. Dezember 2026). Dokumentnummern und Beginn der
+Fassung: RIS, Landesrecht Kärnten, K-BSFG, Gesetzesnummer `10000263` (Abruf 24. Dezember 2026). Dokumentnummern und Beginn der
 verwendeten Fassung: § 5 `LKT40016769` (9. 8. 2022), § 6 `LKT40005330` (9. 3. 2010), § 10 `LKT40016772` (9. 8. 2022), § 11 `LKT40020834`
 (23. 12. 2025), § 17 `LKT40016777` (9. 8. 2022), § 35 `LKT12004823` (9. 3. 2010), § 40 `LKT12004828` (9. 3. 2010), § 41 `LKT40019653`
 (5. 7. 2024).
