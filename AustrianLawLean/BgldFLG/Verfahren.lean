@@ -69,7 +69,7 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
 * § 9 Abs 1 (Wahl des Obmannes; bei Stimmengleichheit entscheidet das Los) und § 9 Abs 3 (Einberufung, Frist von acht Tagen,
   drei Tage Vorlauf): nicht modelliert; das Los ist keine Wertung im Modell.
 * § 8 Abs 3 (Einberufung der Vollversammlung auf Verlangen eines Zehntels): nicht modelliert.
-* § 41 Abs 1 (Grund und Kosten gemeinsamer Anlagen „im Verhältnis der Vorteile“, nicht der Werte): nicht modelliert; der Vorteil
+* § 41 Abs 1 (Grund und Kosten gemeinsamer Anlagen nach dem Vorteil, nicht nach dem Wert): nicht modelliert; der Vorteil
   ist eine Wertung. Der Unterschied zum Wertmaßstab des § 104 Abs 1 ist im Wortlaut belegt.
 * § 50 Abs 3 bis 7 (Beschlussfassung im Umlaufweg, Genehmigung, Neuwahl) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
 * § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
