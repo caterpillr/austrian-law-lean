@@ -44,15 +44,15 @@ theorem frage_ooe_uebernahme_schweigen : zweiDrittelZustimmung 1 0 2 = true := b
   decide
 
 open AustrianLawLean.BgldFLG.Verfahren in
-/-- **Frage:** Im Burgenland soll ein Teilungsverfahren für eine Agrargemeinschaft mit sechs Anteilseinheiten eingeleitet werden.
+/-- **Frage:** Im Burgenland soll ein Teilungsverfahren nach § 60 lit a oder c für eine Agrargemeinschaft mit sechs Anteilseinheiten eingeleitet werden.
 Reichen Anträge von vier Einheiten?
-    **Antwort:** Ja, zwei Drittel der Anteile genügen (§ 62 Abs 1); drei Einheiten wären zu wenig. -/
+    **Antwort:** Das Quorum genügt: zwei Drittel der Anteile (§ 62 Abs 1); drei Einheiten wären zu wenig. Die übrigen Voraussetzungen des § 61 sind nicht geprüft. -/
 theorem frage_bgld_teilung_zwei_drittel : teilungsantragZweiDrittel 4 6 = true := by
   decide
 
 open AustrianLawLean.VbgFLG.Verfahren in
-/-- **Frage:** In Vorarlberg hat ein Grundstück 70 Ar Fläche unter den Abfindungsgrundstücken eines Verfahrens, die anderen beiden Parteien zusammen 30 Ar. Genügt der Eigentümer mit 70 Ar allein für die vorläufige Übernahme?
-    **Antwort:** Ja, nach Fläche genügen 70 von 100 Ar (§ 22 Abs 1 lit d); nach Köpfen wäre er allein eine von drei Parteien. -/
+/-- **Frage:** In Vorarlberg hat ein Grundstück 70 Ar Fläche unter den Abfindungsgrundstücken eines Verfahrens, die anderen beiden Parteien zusammen 30 Ar. Genügt der Eigentümer mit 70 Ar allein für das Zustimmungserfordernis der vorläufigen Übernahme?
+    **Antwort:** Ja, nach Fläche genügen 70 von 100 Ar (§ 22 Abs 1 lit d). Die übrigen Voraussetzungen der vorläufigen Übernahme (§ 22 Abs 1 lit a bis c) sind damit nicht geprüft. -/
 theorem frage_vbg_flaeche_allein : zweiDrittelFlaeche 70 100 = true := by
   decide
 

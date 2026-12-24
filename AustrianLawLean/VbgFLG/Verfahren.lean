@@ -51,14 +51,19 @@ Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer)
   allein; nach Köpfen (eins von drei) wäre es verfehlt. Die Zählweise entscheidet.
 * **Einzelteilung mit einem Drittel (`einzelteilung_grenze`):** Bei sechs bekannten Teilgenossen genügen zwei Erklärungen, eine nicht;
   im Wald genügen vier, drei nicht (zwei Drittel).
-* **Antragsfrist 42 Tage (`antrag_frist_grenze`):** Ein Antrag am 42. Tag nach Zustellung ist rechtzeitig, am 43. nicht mehr.
+* **Antragsfrist 42 Tage (`antrag_frist_grenze`):** Ein Antrag am 42. Tag nach Zustellung ist rechtzeitig, am 43. nicht mehr. Gerechnet
+  werden nur Tage: fällt der 42. Tag auf einen Samstag, Sonntag oder Feiertag, verschiebt § 33 Abs 2 AVG das Ende, falls das AVG
+  gilt. Das ist nicht geprüft und nicht gerechnet (offen).
 
 ## Nicht modelliert
 
+* § 16a Abs 2 letzter Satz (UVP auch bei Änderung oder Erweiterung eines Plans): nicht modelliert.
 * § 16b Abs 2 Satz 2 (die Behörde entscheidet binnen drei Monaten) und § 16b Abs 1 (Information der Behörden): nicht modelliert.
   Die drei Monate sind eine Monatsfrist ohne Fristende-Baustein im Modell.
 * § 22 Abs 1 lit a bis c und § 22 Abs 2 (Abstecken, Erläuterung der Abfindungen): nicht modelliert.
 * § 40 Abs 1 und 2 (Verweis auf § 36 Abs 3, die wirtschaftlichen Voraussetzungen der Einzelteilung): nicht modelliert.
+* § 40 Abs 3 Satz 2 (Ausscheidung einzelner Mitglieder: der Antrag der Ausscheidenden genügt): nicht modelliert; die Funktion
+  `einzelteilungZustimmung` gilt nur für die Auflösung.
 * § 62 (Ausgleichung nicht berücksichtigter Verhältnisse) und § 73 (Satzungen der Agrargemeinschaften): nicht modelliert.
 * Die Fassungen des Gesetzes und die Übergangsbestimmungen: nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
 -/

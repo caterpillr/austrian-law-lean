@@ -36,8 +36,8 @@ Baustein `Flurverfassung/Umlage.lean`; die UVP-Schwellen (§ 16a Abs 2) im Baust
 ## Geltungsbeginn
 
 Nach RIS „ab“: § 9 seit 8. September 1979; § 26 seit 1. Jänner 2014 (§ 109 Abs 1 Bgld. FLG: die Fassung des Gesetzes LGBl. Nr. 79/2013
-tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 seit 2. März 2022; § 62 und § 81 seit der Stammfassung
-(22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2022 `none`) prüfen
+tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 Abs 2 seit 1. Jänner 2021 (§ 109 Abs 5, Fassung LGBl. Nr. 83/2020); § 62 und § 81 seit der Stammfassung
+(22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2021 `none`) prüfen
 den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1. § 109 Abs 2 ff. ist nicht gelesen.
 Frühere Wortlaute sind nicht hinterlegt.
 
@@ -70,8 +70,8 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
   Verwaltungsausschuss.
 * **Teilung mit zwei Dritteln der Anteile (`teilung_grenze`):** Bei sechs Anteilseinheiten genügen vier, drei nicht.
 * **Regelung mit einem Viertel (`regelung_grenze`):** Bei acht Stimmeinheiten genügen zwei, eine nicht.
-* **Köpfe statt Parteien (Befund):** Das Zustimmungsquorum zur vorläufigen Übernahme zählt in Burgenland Köpfe, in Oberösterreich
-  Parteien. Ein Miteigentümer mit drei Köpfen zählt hier als drei, im Oö. Gesetz als eine Partei.
+* **Zählgröße (Wortlaut):** Das Zustimmungsquorum zählt in Burgenland „nach Köpfen gerechnete Parteien“, in Oberösterreich
+  Parteien. Welche Zahl eingesetzt wird, entscheidet der Aufrufer; das Modell rechnet mit der gegebenen Zahl.
 
 ## Nicht modelliert
 
@@ -80,7 +80,8 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
 * § 8 Abs 3 (Einberufung der Vollversammlung auf Verlangen eines Zehntels): nicht modelliert.
 * § 41 Abs 1 (Grund und Kosten gemeinsamer Anlagen nach dem Vorteil, nicht nach dem Wert): nicht modelliert; der Vorteil
   ist eine Wertung. Der Unterschied zum Wertmaßstab des § 104 Abs 1 ist im Wortlaut belegt.
-* § 50 Abs 3 bis 7 (Beschlussfassung im Umlaufweg, Genehmigung, Neuwahl) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
+* § 50 Abs 4 (unter 15 Mitgliedern kein Ausschuss; der Obmann nimmt dessen Aufgabe wahr): nicht modelliert; `verwaltungsausschussAm` gibt dort trotzdem eine Größe aus.
+* § 50 Abs 3, 5 bis 7 (Beschlussfassung im Umlaufweg, Genehmigung, Neuwahl) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
 * § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
 * § 26 Abs 1 lit a bis d und § 26 Abs 3 (Geldabfindungen): nicht modelliert.
 * Übergangsbestimmungen und Fassungen vor dem 24. Dezember 2026: nicht untersucht; das Modell gilt für diese Fassung.
@@ -98,7 +99,8 @@ def ausschussBeschlussfaehig (eingeladen : Bool) (mitglieder anwesend : Nat) : B
   eingeladen && decide (mitglieder < 2 * anwesend)
 
 /-- § 9 Abs 5 Bgld. FLG: einfache Stimmenmehrheit; Stimmenthaltung gilt als Ablehnung (also in `nein` zu zählen); bei
-Gleichstand entscheidet die Stimme des Obmannes (`obmannJa`). -/
+Gleichstand entscheidet die Stimme des Obmannes (`obmannJa`). Enthaltungen zählt der Aufrufer in `nein`; die Stichstimme
+setzt voraus, dass `ja + nein` mindestens eins ist (eine leere Abstimmung ist kein Gleichstand im Sinne des Gesetzes). -/
 def ausschussBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
   decide (nein < ja) || (decide (ja = nein) && obmannJa)
 
@@ -107,10 +109,10 @@ Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 n
 def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
   if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
 
-/-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): die Stufen gelten ab dem 2. März 2022 (RIS „ab“ von § 50);
+/-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): die Stufen gelten ab dem 1. Jänner 2021 (§ 109 Abs 5 Bgld. FLG, Fassung LGBl. Nr. 83/2020);
 davor `none` (die frühere Fassung ist nicht hinterlegt, also nicht „nein“, sondern unbekannt). -/
 def verwaltungsausschussAm (stichtag mitglieder : Nat) : Option Nat :=
-  if AustrianLawLean.Flurverfassung.Fassung.fassungGilt 20220302 stichtag then
+  if AustrianLawLean.Flurverfassung.Fassung.fassungGilt 20210101 stichtag then
     some (verwaltungsausschussGroesse mitglieder)
   else none
 
@@ -173,12 +175,12 @@ theorem ausschuss_gleichstand_bgld :
     ausschussBeschlossen 4 3 false = true := by
   decide
 
-/-- Stichtag vor dem 2. März 2022: keine Größe bekannt (`none`), nicht „fünf“ und nicht „elf“. -/
-theorem verwaltungsausschuss_vor_2022 : verwaltungsausschussAm 20220301 51 = none := by
+/-- Stichtag vor dem 1. Jänner 2021: keine Größe bekannt (`none`), nicht „fünf“ und nicht „elf“. -/
+theorem verwaltungsausschuss_vor_2021 : verwaltungsausschussAm 20201231 51 = none := by
   decide
 
-/-- Stichtag ab dem 2. März 2022: 51 Mitglieder ergeben sieben. -/
-theorem verwaltungsausschuss_ab_2022 : verwaltungsausschussAm 20220302 51 = some 7 := by
+/-- Stichtag ab dem 1. Jänner 2021: 51 Mitglieder ergeben sieben. -/
+theorem verwaltungsausschuss_ab_2021 : verwaltungsausschussAm 20210101 51 = some 7 := by
   decide
 
 /-- Stichtag vor 2014: das Zustimmungsquorum ist offen. -/

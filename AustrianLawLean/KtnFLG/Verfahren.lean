@@ -79,6 +79,8 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
   Schutzgebiete.
 * § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung, drei Monate): nicht modelliert.
 * § 20b Abs 3 und Abs 4 Satz 2 (Stellungnahmefristen): nicht modelliert.
+* § 22 Abs 1 (Kosten je nach Wert der Grundabfindungen und anderen Vorteilen, neben § 115 Abs 2) und § 115 Abs 2 soweit „nicht anderes vereinbart“ ist: nicht modelliert; die Vereinbarung hat hier keine Eingabe.
+* § 31 Abs 1 Z 5 (vorläufige Übernahme, Zustimmungsquorum): nicht modelliert; das Quorum des Oö. Gesetzes hat kein Ktn-Gegenstück hier.
 * § 115 Abs 3 (Befreiung von der Kostentragung zur Vermeidung unbilliger Härten) und § 22 Abs 2 (Beitrag nicht einbezogener
   Grundstücke): nicht modelliert; beide sind Wertungen, die das Modell nicht trifft.
 * § 20 Abs 2 (Grundaufbringung für gemeinsame Anlagen, Befreiung bei geringem Vorteil): nicht modelliert.
