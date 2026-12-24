@@ -17,7 +17,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Verteilungsen
 
 ## Rechtsprechung
 
-Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 132 1/3, § 136 0/5, § 137 0/1, § 138 3/12; VwGH und VfGH zur IO: je 0. Alle diese Rechtssätze sind gelesen; dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 5 Ob 172/72, 8 Ob 21/90, 3 Ob 94/95, 8 Ob 288/98f, 8 Ob 232/00a, 8 Ob 240/02f, 8 Ob 80/06g, 8 Ob 132/12p, 8 Ob 65/16s, 8 Ob 84/18p, 8 Ob 93/18m, 8 Ob 104/18d, 8 Ob 146/19g, 8 Ob 112/25s, 8 Ob 48/26f, 17 Ob 2/26g, OLG Innsbruck 1 R 134/25b, LG für ZRS Wien 46 R 216/14a.
+Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 132 1/3, § 136 0/5, § 137 0/1, § 138 3/12; VwGH und VfGH zur IO: je 0. Alle diese Rechtssätze sind gelesen; dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze zur KO sind so gekennzeichnet. Im Volltext gelesen: 5 Ob 172/72, 8 Ob 21/90, 3 Ob 94/95, 8 Ob 288/98f, 8 Ob 232/00a, 8 Ob 240/02f, 8 Ob 80/06g, 8 Ob 132/12p, 8 Ob 65/16s, 8 Ob 84/18p, 8 Ob 93/18m, 8 Ob 104/18d, 8 Ob 146/19g, 8 Ob 112/25s, 8 Ob 131/25k, 8 Ob 48/26f, 17 Ob 2/26g, OLG Innsbruck 1 R 134/25b, LG für ZRS Wien 46 R 216/14a.
 
 * **OGH 8 Ob 21/90, RS0064168** (zur KO, 1990): Seit der Eröffnung laufende Zinsen dürfen im Ausfall »nicht enthalten sein«; das steht heute in § 132 Abs 6.
 * **OGH 17 Ob 2/26g, RS0143816** (2026): § 132 Abs 3 (Gesellschaft und haftender Gesellschafter beide insolvent) »bezieht sich nur auf Abschlagsverteilungen«.
@@ -32,6 +32,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 132 1/3, § 136 0/5, 
 * **OGH 8 Ob 80/06g, RS0121180, RS0114343** (zur KO, zuletzt 2006 und 2007): Der frühere Verwalter kommt wieder ins Amt; der Beschluss ist öffentlich bekannt zu machen. **RS0114699** (zur KO, 2001): Das Gericht kann einen Kostenvorschuss verlangen.
 * **OGH 8 Ob 112/25s** (2025): Sind noch Masseforderungen offen, gehen sie vor; für die Insolvenzgläubiger bleibt nur der Rest.
 * **OLG Innsbruck 1 R 134/25b** (2025): Der Schuldner muss sich äußern können, eine mündliche Verhandlung ist nicht nötig.
+* **OGH 8 Ob 131/25k** (2025, in derselben Sache; das Rechtsmittel war unzulässig): Im Beschluss über die Nachtragsverteilung sind die »erfassten Vermögensbestandteile genau zu bezeichnen«. Ob etwas dazugehört, ist für jeden Vermögenswert gesondert zu beurteilen.
 
 **Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP zu § 132 Abs 6: Durch Zinsen und Kosten kann ‚kein Ausfall entstehen‘, wenn der Pfandgläubiger bei der Eröffnung voll besichert ist. ErläutRV 734 BlgNR XX. GP zu § 138 Abs 4: Bei sehr kleinen Beträgen steht der Aufwand ‚in keinem Verhältnis zu der erhaltenen Zahlung‘.
 
