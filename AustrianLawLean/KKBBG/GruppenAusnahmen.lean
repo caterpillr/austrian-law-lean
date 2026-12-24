@@ -144,7 +144,8 @@ structure Belegung where
 /-- Mehr Kinder einer Teilgruppe als insgesamt: eine unmögliche Eingabe. -/
 def Belegung.widerspruechlich (b : Belegung) : Bool :=
   decide (b.kinder < b.mitBehinderung ∨ b.kinder < b.unterDrei ∨ b.kinder < b.schulpflichtig ∨
-    b.unterDrei < b.unterDreiMitBehinderung ∨ b.schulpflichtig < b.schulpflichtigMitBehinderung)
+    b.unterDrei < b.unterDreiMitBehinderung ∨ b.schulpflichtig < b.schulpflichtigMitBehinderung ∨
+    b.mitBehinderung < b.unterDreiMitBehinderung ∨ b.mitBehinderung < b.schulpflichtigMitBehinderung)
 
 /-- § 10 Abs 2 lit c und d: die Teilgrenze der Gruppenart als `(Grenze, Kinder nach Köpfen, davon mit Behinderung)`;
 `none`, wenn die Art keine Teilgrenze hat. -/
@@ -255,17 +256,19 @@ def gruppe27Genehmigungsfaehig (stichtag : Datum) (g : Gruppenart) (a : Antrag5)
   else some (a.keineSteigerung.und a.keineWeitereGruppe)
 
 /-- § 10 Abs 5 Satz 3 mit Abs 3: Unter einer Genehmigung nach Abs 5 gelten 27 Plätze, Kinder mit Behinderung doppelt, höchstens
-fünf. -/
-def mit27Zulaessig (kinder mitBehinderung : Nat) : Bool :=
-  decide (gesamtzahlMitBehinderung .allgemeinerKindergarten kinder mitBehinderung ≤ 27 ∧ mitBehinderung ≤ 5)
+fünf. `none` bei unmöglichen Zahlen. -/
+def mit27Zulaessig (kinder mitBehinderung : Nat) : Option Bool :=
+  if kinder < mitBehinderung then none else some <| decide (gesamtzahlMitBehinderung .allgemeinerKindergarten kinder mitBehinderung ≤ 27 ∧ mitBehinderung ≤ 5)
 
 /-! ## Abs 6: Hauptferien -/
 
 /-- § 10 Abs 6: In den Hauptferien dürfen weitere Kinder aufgenommen werden, wenn die gleichzeitig anwesenden die Höchstzahl
-`hoechstzahlAbs2oder5` nicht übersteigen. -/
-def hauptferienZulaessig (inHauptferien : Bool) (hoechstzahlAbs2oder5 aufgenommen gleichzeitigAnwesend : Nat) : Bool :=
-  if inHauptferien then decide (gleichzeitigAnwesend ≤ hoechstzahlAbs2oder5 ∧ gleichzeitigAnwesend ≤ aufgenommen)
-  else decide (aufgenommen ≤ hoechstzahlAbs2oder5 ∧ gleichzeitigAnwesend ≤ aufgenommen)
+`hoechstzahlAbs2oder5` nicht übersteigen. `none`, wenn mehr Kinder anwesend als aufgenommen sind (unmöglich). -/
+def hauptferienZulaessig (inHauptferien : Bool) (hoechstzahlAbs2oder5 aufgenommen gleichzeitigAnwesend : Nat) :
+    Option Bool :=
+  if aufgenommen < gleichzeitigAnwesend then none
+  else some (if inHauptferien then decide (gleichzeitigAnwesend ≤ hoechstzahlAbs2oder5)
+    else decide (aufgenommen ≤ hoechstzahlAbs2oder5))
 
 /-! ## Sätze -/
 
@@ -387,15 +390,15 @@ theorem gruppe27_grenzen :
 
 /-- § 10 Abs 5 mit Abs 3: 27 Plätze, mit fünf Kindern mit Behinderung also 22 Köpfe; 23 Köpfe nicht. -/
 theorem mit27_grenzen :
-    mit27Zulaessig 27 0 = true ∧ mit27Zulaessig 28 0 = false ∧ mit27Zulaessig 22 5 = true ∧
-    mit27Zulaessig 23 5 = false ∧ mit27Zulaessig 10 6 = false := by
+    mit27Zulaessig 27 0 = some true ∧ mit27Zulaessig 28 0 = some false ∧ mit27Zulaessig 22 5 = some true ∧
+    mit27Zulaessig 23 5 = some false ∧ mit27Zulaessig 10 6 = some false ∧ mit27Zulaessig 3 5 = none := by
   decide
 
 /-- § 10 Abs 6: In den Hauptferien dürfen 30 Kinder aufgenommen sein, wenn höchstens 24 gleichzeitig anwesend sind; außerhalb
 nicht. -/
 theorem hauptferien_grenzen :
-    hauptferienZulaessig true 24 30 24 = true ∧ hauptferienZulaessig true 24 30 25 = false ∧
-    hauptferienZulaessig false 24 30 20 = false ∧ hauptferienZulaessig false 24 24 24 = true := by
+    hauptferienZulaessig true 24 30 24 = some true ∧ hauptferienZulaessig true 24 30 25 = some false ∧
+    hauptferienZulaessig false 24 30 20 = some false ∧ hauptferienZulaessig false 24 24 24 = some true ∧ hauptferienZulaessig true 24 10 11 = none := by
   decide
 
 end AustrianLawLean.KKBBG.GruppenAusnahmen

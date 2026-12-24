@@ -179,16 +179,22 @@ structure Anzeige where
   untersagungErlassen : Option Datum
   /-- Die Landesregierung hat schriftlich ausdrücklich zugestimmt. -/
   schriftlichZugestimmt : Bool
+  /-- Die Gruppenart. -/
+  art : Gruppenart
+  /-- Um wie viele Kinder überschritten werden soll. -/
+  ueber : Nat
 
 /-- Ab dem ersten Tag des Modells wird gerechnet. -/
 def zaehlbar (d : Datum) : Bool := !Datum.lt d modellBeginn
 
 /-- § 10 Abs 5 und 6: der Stand der Anzeige am Tag `heute`. Die zwei Monate ab dem vollständigen Vorliegen enden als Spanne zwischen
-dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag (offene Lesart). Anzeigen vor dem 1. Jänner 2023: `offen`. -/
+dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag (offene Lesart). Mehr Kinder, als Abs 4 erlaubt: `offen` (das
+Gesetz sagt nicht, was das Schweigen dann bewirkt; materiell unzulässig nach `ueberschreitungZulaessig`). Anzeigen vor dem 1. Jänner 2023: `offen`. -/
 def anzeigeStand (a : Anzeige) (heute : Datum) : AnzeigeStand :=
   if !zaehlbar a.vollstaendig then .offen
   else if a.form.ausgeschlossen then .unzulaessig
   else if a.form.kleingruppe then .offen
+  else if hoechstUeberschreitung a.art < a.ueber then .offen
   else
     let r := a.vollstaendig.plusMonate 2
     let e := Ende.aus r.toTag (fristendeAvg33 r).toTag
@@ -265,28 +271,28 @@ example : ueberschreitungZulaessig modellBeginn .krippe regelgruppe 1 ⟨false, 
 
 /-- § 10 Abs 6: Mit schriftlicher Zustimmung und ohne Untersagung gilt die Überschreitung an jedem Tag als genehmigt; nach einer
 rechtzeitigen Untersagung ist es offen. -/
-theorem zustimmung_genehmigt (v heute : Datum) (hv : zaehlbar v = true) :
-    anzeigeStand ⟨regelgruppe, v, none, true⟩ heute = .genehmigt := by
-  simp [anzeigeStand, hv, regelgruppe, Gruppenform.ausgeschlossen]
+theorem zustimmung_genehmigt (v heute : Datum) (g : Gruppenart) (n : Nat) (hv : zaehlbar v = true)
+    (hn : ¬hoechstUeberschreitung g < n) : anzeigeStand ⟨regelgruppe, v, none, true, g, n⟩ heute = .genehmigt := by
+  simp [anzeigeStand, hv, hn, regelgruppe, Gruppenform.ausgeschlossen]
 
-example : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, some ⟨2027, 4, 1⟩, true⟩ ⟨2027, 6, 1⟩ = .offen := by decide +kernel
+example : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, some ⟨2027, 4, 1⟩, true, .krippe, 1⟩ ⟨2027, 6, 1⟩ = .offen := by decide +kernel
 
 /-- §§ 21, 21a: In alterserweiterten Gruppen und Waldkindergartengruppen ist keine Überschreitung zulässig, auch nicht um ein
 Kind und auch nicht durch Zustimmung oder Schweigen. -/
 theorem besondere_form_keine_ueberschreitung (s heute v : Datum) (g : Gruppenart) (n : Nat) (m : Mehrbedarf)
     (u : Option Datum) (z : Bool) (f : Gruppenform) (hf : f.ausgeschlossen = true) (hs : Datum.lt s modellBeginn = false)
     (hv : zaehlbar v = true) :
-    ueberschreitungZulaessig s g f n m = .nein ∧ anzeigeStand ⟨f, v, u, z⟩ heute = .unzulaessig :=
+    ueberschreitungZulaessig s g f n m = .nein ∧ anzeigeStand ⟨f, v, u, z, g, n⟩ heute = .unzulaessig :=
   ⟨by simp [ueberschreitungZulaessig, hs, hf], by simp [anzeigeStand, hv, hf]⟩
 
 example : ueberschreitungZulaessig modellBeginn .kindergarten ⟨false, true, false⟩ 1 ⟨true, .ja, .ja⟩ = .nein ∧
-    anzeigeStand ⟨⟨true, false, false⟩, ⟨2027, 3, 2⟩, none, true⟩ ⟨2027, 6, 1⟩ = .unzulaessig := by decide
+    anzeigeStand ⟨⟨true, false, false⟩, ⟨2027, 3, 2⟩, none, true, .kindergarten, 1⟩ ⟨2027, 6, 1⟩ = .unzulaessig := by decide
 
 /-- § 10 Abs 5 und 6: Anzeige vollständig am 2. März 2027 (Frist bis 2. Mai 2027, einem Sonntag, verschoben bis Montag,
 3. Mai): Am 2. Mai läuft die Frist noch, am 3. Mai ist offen, ob sie abgelaufen ist, am 4. Mai gilt die Überschreitung als
 genehmigt. Ein Untersagungsbescheid am 2. Mai wirkt, am 3. Mai ist es offen, am 4. Mai gilt die Fiktion. -/
 theorem anzeige_grenzen :
-    let a : Anzeige := ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false⟩
+    let a : Anzeige := ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false, .krippe, 1⟩
     anzeigeStand a ⟨2027, 5, 2⟩ = .schwebend ∧ anzeigeStand a ⟨2027, 5, 3⟩ = .offen ∧
     anzeigeStand a ⟨2027, 5, 4⟩ = .genehmigt ∧
     anzeigeStand { a with untersagungErlassen := some ⟨2027, 5, 2⟩ } ⟨2027, 6, 1⟩ = .untersagt ∧

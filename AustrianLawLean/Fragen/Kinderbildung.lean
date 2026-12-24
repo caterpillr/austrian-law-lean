@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Kinderbildung
 
 open AustrianLawLean.TKBG.Gruppen in
 /-- **Frage:** Darf eine Kindergartengruppe in Tirol mit 21 Kindern geführt werden?
-    **Antwort:** Nach der Grundregel Nein: die Obergrenze des § 10 Abs 1 lit b ist 20. Ausnahmen können das ändern: Abs 4
+    **Antwort:** Nein, nach der Grundregel: die Obergrenze des § 10 Abs 1 lit b ist 20. Ausnahmen können das ändern: Abs 4
     erlaubt eine vorübergehende Überschreitung um bis zu zwei Kinder, Abs 5 und 6 regeln Anzeige, Fristen und Genehmigungsfiktion
     dazu; siehe `TKBG.GruppenAusnahmen`. -/
 theorem frage_tirol_kindergarten_21 : grundregelZulaessig .kindergarten 21 = false := by
@@ -58,7 +58,7 @@ theorem frage_tirol_entgelt_drei_jahre : entgeltfreiImAusmass 3 = false := by
 open AustrianLawLean.KKBBG.Gruppen in
 /-- **Frage:** Darf in Kärnten eine allgemeine Kindergartengruppe im Kindergartenjahr 2029/30 mit 22 Kindern geführt
     werden?
-    **Antwort:** Nach der Grundregel Nein: Nach § 10 Abs 2 lit a Z 4 in der Fassung ab 1. Januar 2027 (LKT40020078; in der Fassung bis 31. Dezember 2026 steht dieselbe Staffel) ist die Obergrenze für 2029/30 21;
+    **Antwort:** Nein, nach der Grundregel: Nach § 10 Abs 2 lit a Z 4 in der Fassung ab 1. Januar 2027 (LKT40020078; in der Fassung bis 31. Dezember 2026 steht dieselbe Staffel) ist die Obergrenze für 2029/30 21;
     im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Ausnahmen können das ändern (siehe `KKBBG.GruppenAusnahmen`): Abs 4
     (Erhöhung um höchstens zwei Kinder auf Antrag, könnte 22 Kinder zulassen), Abs 5 (Genehmigung einer Gruppengröße von 27
     Kindern im Einzelfall) und Abs 6 (weitere Kinder während der Hauptferien). Die Staffel steht in beiden Fassungen (LKT40020077 bis 31. Dezember 2026, Nachfolgefassung ab 1. Januar 2027) (siehe Kopf des

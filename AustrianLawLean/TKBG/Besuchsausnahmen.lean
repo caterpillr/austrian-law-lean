@@ -124,7 +124,8 @@ def ausnahmegrund (l : Lage) : Wertung :=
 def endeFebruar (jahr : Nat) : Datum := ⟨jahr, 2, Datum.tageImMonat jahr 2⟩
 
 /-- § 26 Abs 5: Ist die Anzeige für das Kindergartenjahr, das im September `jahr` beginnt, rechtzeitig? Bis zum letzten Februartag
-`ja`; fällt er auf einen freien Tag, bis zum nächsten Werktag `offen`; danach `nein`. -/
+`ja`; fällt er auf einen freien Tag, bis zum nächsten Werktag `offen`; danach `nein`. Da das Landesverwaltungsgericht die Frist als materiell-rechtlich sieht, ist fraglich, ob § 33 Abs 2 AVG oder Art 5
+EuFrÜb die Verschiebung trägt; auch deshalb `offen`. -/
 def anzeigeRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (endeFebruar jahr) eingebracht
 
@@ -175,16 +176,25 @@ def standAbVollstaendig (einlangen : Datum) (versagung : Option Datum) (heute : 
     else if heute.toTag ≤ e.frueh then .schwebend
     else .offen
 
+/-- Ist die Rechtzeitigkeit offen, so gibt es doch keine Ausnahme, wenn innerhalb der Frist versagt wurde: Verspätet wie
+rechtzeitig ist dann nichts genehmigt. Sonst `offen`. -/
+def nurVersagt (vollstaendig versagung : Option Datum) (heute : Datum) : Stand :=
+  match vollstaendig with
+  | some v => if standAbVollstaendig v versagung heute = .versagt then .versagt else .offen
+  | none => .offen
+
 /-- § 26 Abs 5 und 6: der Stand am Tag `heute`; `versagung` ist der Tag, an dem der Versagungsbescheid erlassen wurde. -/
 def ausnahmeStand (a : Anzeige) (versagung : Option Datum) (heute : Datum) : Stand :=
   if Datum.lt a.eingebracht modellBeginn then .offen
   else match anzeigeRechtzeitig a.jahr a.eingebracht with
   | .nein => .verspaetet
-  | .offen => .offen
+  | .offen => nurVersagt a.vollstaendig versagung heute
   | .ja =>
     match a.vollstaendig with
     | none => .unvollstaendig
-    | some v => if anzeigeRechtzeitig a.jahr v = .ja then standAbVollstaendig v versagung heute else .offen
+    | some v =>
+      if anzeigeRechtzeitig a.jahr v = .ja then standAbVollstaendig v versagung heute
+      else nurVersagt a.vollstaendig versagung heute
 
 /-! ## Abs 3: Information, Abs 2: Zeiten ohne Pflicht -/
 
@@ -287,6 +297,7 @@ example : ausnahmeStand ⟨2027, ⟨2027, 9, 6⟩, some ⟨2027, 9, 6⟩⟩ none
 theorem unvollstaendig_keine_fiktion :
     ausnahmeStand ⟨2027, ⟨2027, 2, 1⟩, none⟩ none ⟨2028, 1, 1⟩ = .unvollstaendig ∧
     ausnahmeStand ⟨2027, ⟨2027, 2, 1⟩, some ⟨2027, 3, 15⟩⟩ none ⟨2028, 1, 1⟩ = .offen ∧
+    ausnahmeStand ⟨2027, ⟨2027, 2, 1⟩, some ⟨2027, 3, 15⟩⟩ (some ⟨2027, 4, 1⟩) ⟨2028, 1, 1⟩ = .versagt ∧
     ausnahmeStand ⟨2022, ⟨2022, 2, 1⟩, some ⟨2022, 2, 1⟩⟩ none ⟨2023, 1, 1⟩ = .offen := by
   decide +kernel
 

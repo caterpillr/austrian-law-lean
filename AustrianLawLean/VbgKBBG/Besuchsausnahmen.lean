@@ -109,7 +109,8 @@ def ausnahmegrund (l : Lage) : Wertung :=
 
 /-! ## Abs 4: Antrag und Widerruf -/
 
-/-- § 26 Abs 4: Ist der Antrag für das Betreuungsjahr, das im September `jahr` beginnt, rechtzeitig? -/
+/-- § 26 Abs 4: Ist der Antrag für das Betreuungsjahr, das im September `jahr` beginnt, rechtzeitig? Gerechnet wird mit dem Tag des Einlangens (Lesart); ob der Postlauf nach § 33 Abs 3 AVG nicht zählt, prüft das Modell
+nicht. -/
 def antragRechtzeitig (jahr : Nat) (eingebracht : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung ⟨jahr, 5, 31⟩ eingebracht
 
@@ -255,15 +256,20 @@ inductive Pflichtverstoss where
   | betreuungNichtWieAusnahme
   deriving DecidableEq, Repr
 
-/-- § 46 Abs 1 lit c und Abs 2: Höchststrafe in Cent; `none`, wenn der Satz in lit c nicht genannt ist (Satz 2). -/
-def hoechststrafe : Pflichtverstoss → Option Nat
-  | .anmeldungOderBesuch => some 44000
-  | .verhinderungNichtBekanntGegeben => none
-  | .betreuungNichtWieAusnahme => some 44000
+/-- § 46 Abs 1 lit c und Abs 2: Höchststrafe in Cent für eine Tat am `tattag`. Außen `none` vor dem 1. Jänner 2023
+(nicht modelliert), innen `none`, wenn der Satz in lit c nicht genannt ist (Satz 2). -/
+def hoechststrafe (tattag : Datum) (v : Pflichtverstoss) : Option (Option Nat) :=
+  if Datum.lt tattag ⟨2023, 1, 1⟩ then none
+  else some (match v with
+    | .anmeldungOderBesuch => some 44000
+    | .verhinderungNichtBekanntGegeben => none
+    | .betreuungNichtWieAusnahme => some 44000)
 
 /-- § 46 Abs 1 lit c nennt Abs 4 nur mit erstem und drittem Satz: Die unterlassene Meldung der Verhinderung ist nicht strafbar. -/
 theorem meldung_nicht_strafbar :
-    hoechststrafe .verhinderungNichtBekanntGegeben = none ∧ hoechststrafe .anmeldungOderBesuch = some 44000 ∧
-    hoechststrafe .betreuungNichtWieAusnahme = some 44000 := ⟨rfl, rfl, rfl⟩
+    hoechststrafe ⟨2023, 1, 1⟩ .verhinderungNichtBekanntGegeben = some none ∧
+    hoechststrafe ⟨2023, 1, 1⟩ .anmeldungOderBesuch = some (some 44000) ∧
+    hoechststrafe ⟨2023, 1, 1⟩ .betreuungNichtWieAusnahme = some (some 44000) ∧
+    hoechststrafe ⟨2022, 12, 31⟩ .anmeldungOderBesuch = none := by decide
 
 end AustrianLawLean.VbgKBBG.Besuchsausnahmen

@@ -20,7 +20,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KKBBG.GruppenAusnahmen in
 /-- **Frage:** Darf eine Kindergartengruppe in Kärnten 2026/27 20 Kinder haben, wenn fünf davon eine Behinderung haben?
     **Antwort:** Nein, nach der Grundregel: Ein Kind mit Behinderung zählt doppelt, das sind 25, die Höchstzahl ist 24
-    (§ 10 Abs 2 und 3). Eine Genehmigung nach Abs 4 bleibt möglich. -/
+    (§ 10 Abs 2 und 3). Eine Erhöhung nach Abs 4 scheidet aus: Mit fünf Kindern mit Behinderung ist es eine
+    Inklusionsgruppe (§ 1 Abs 2 lit j), in der die Kinderzahl nicht überschritten werden darf. Möglich bleiben 27 Plätze
+    nach Abs 5 unter dessen eigenen Voraussetzungen. -/
 theorem frage_kaernten_doppelt :
     belegungZulaessig 2026 none ⟨.allgemeinerKindergarten, 20, 5, 0, 0, 0, 0⟩ = some .nein := by
   decide
@@ -57,9 +59,9 @@ theorem frage_tirol_krippe_zwei_mehr :
 open AustrianLawLean.TKBG.GruppenAusnahmen in
 /-- **Frage:** Ist eine Überschreitung in Tirol genehmigt, wenn die Landesregierung auf die Anzeige nicht antwortet?
     **Antwort:** Ja, in einer Gruppe, die weder alterserweitert noch Waldkindergartengruppe ist, nach Ablauf von zwei
-    Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6); Kleingruppen nach Abs 7 ausgenommen. Beispiel: Anzeige
+    Monaten ab der vollständigen Anzeige (§ 10 Abs 5 und 6); Kleingruppen nach Abs 7 ausgenommen und nur bis zu der in Abs 4 erlaubten Zahl. Beispiel: Anzeige
     vollständig am 2. März 2027, genehmigt ab 4. Mai 2027. -/
-theorem frage_tirol_schweigen : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
+theorem frage_tirol_schweigen : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, none, false, .kindergarten, 2⟩ ⟨2027, 5, 4⟩ = .genehmigt := by
   decide +kernel
 
 open AustrianLawLean.TKBG.Besuchsausnahmen in

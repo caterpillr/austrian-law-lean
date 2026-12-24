@@ -196,14 +196,14 @@ def wohnanteil (aufwand : Nat) (alle : List Nat) (eigen : Nat) : Option (Nat × 
   | _, _ => none
 
 /-- § 5c Abs 6: die Leistung für Hausrat, Heizung, Strom, Betriebskosten und Abgaben in Millicent. Pauschal 150 Promille der
-    Bemessungsgrundlage; ein höherer nachgewiesener Aufwand (Cent) gebührt, soweit er den Höchstanspruch (Millicent) nicht
-    übersteigt. Liegt der Höchstanspruch unter dem Pauschale, bleibt nach dem Wortlaut das Pauschale (Lesart; nur
-    theoretisch, weil 150 Promille unter den Höchstsätzen liegen, aber nicht unter jedem Verordnungsbetrag). Nichts, wenn kein Aufwand anfällt oder gesonderte bedarfsdeckende Leistungen erbracht werden. -/
+    Bemessungsgrundlage; ein höherer nachgewiesener Aufwand (Cent) gebührt. Beides höchstens bis zum Höchstanspruch
+    `hoechst`, denn § 5c Abs 2 und 3 begrenzen die Leistungen „unter Einbeziehung des Pauschales“. Nichts, wenn kein Aufwand
+    anfällt oder gesonderte bedarfsdeckende Leistungen erbracht werden. -/
 def pauschale (bemessung : Nat) (nachgewiesen : Option Nat) (hoechst : Nat) (faelltAn gesondert : Bool) : Nat :=
   if !faelltAn || gesondert then 0
   else match nachgewiesen with
-    | none => bemessung * 150 / 1000
-    | some n => max (bemessung * 150 / 1000) (min (n * 1000) hoechst)
+    | none => min (bemessung * 150 / 1000) hoechst
+    | some n => min (max (bemessung * 150 / 1000) (n * 1000)) hoechst
 
 /-- § 5d Abs 1 lit a: Zuschlag für die `i`-te minderjährige Person (ab 1) in Promille des Ausgangsbetrages. -/
 def zuschlagKind : Nat → Nat
@@ -230,9 +230,11 @@ def zuschlagAlleinerziehende (a : Alleinerziehung) : Nat :=
   else 0
 
 /-- § 5d Abs 1 lit b: Zuschlag je Person mit Behinderung (Behindertenpass oder erhöhte Familienbeihilfe, § 2 Abs 8), 180
-    Promille, sofern nicht besondere landesgesetzliche Bestimmungen höhere Leistungen vorsehen. -/
-def zuschlagBehinderung (behindert hoehereLandesleistung : Bool) : Nat :=
-  if behindert && !hoehereLandesleistung then 180 else 0
+    Promille, sofern nicht besondere landesgesetzliche Bestimmungen höhere Leistungen vorsehen. Nur für „bezugsberechtigte“
+    Personen (`bezugsberechtigt`, Eingabe). Wie dieser Begriff auszulegen ist, hält LVwG Tirol, 3. 11. 2026,
+    LVwG-2026/21/2427-9 (ECLI:AT:LVWGTI:2026:LVwG.2026.21.2427.9) für höchstgerichtlich ungeklärt (Revision zugelassen). -/
+def zuschlagBehinderung (bezugsberechtigt behindert hoehereLandesleistung : Bool) : Nat :=
+  if bezugsberechtigt && behindert && !hoehereLandesleistung then 180 else 0
 
 /-- § 5e: die Grenze für die Summe der Bemessungsgrundlagen der Volljährigen, in Promille. -/
 def deckel : Nat := 1750
@@ -252,10 +254,13 @@ def zuschlaegeUnterDeckel (summeErwachsene summeMinderjaehrige zuschlag : Nat) :
 def mindestbelassung : Nat := 200
 
 /-- § 5e: die Unterstützung des Lebensunterhaltes je volljähriger Person bei `n` Personen in Haushaltsgemeinschaft, als
-    `10 n`-Faches in Promille: 60 v.H. des Anteils an der gedeckelten Summe, bei anteiliger Kürzung mindestens 20 v.H. -/
-def unterhaltJeVolljaehrige (n : Nat) : Nat :=
-  if summeVolljaehrige n ≤ deckel then 6 * summeGedeckelt n
-  else max (6 * summeGedeckelt n) (10 * n * mindestbelassung)
+    `10 n`-Faches in Promille: 60 v.H. des Anteils an der gedeckelten Summe, bei anteiliger Kürzung mindestens 20 v.H.
+    `none`, wenn die Mindestbelassung aller zusammen den Deckel übersteigt (ab neun Volljährigen): Dann lassen sich die
+    beiden Sätze des § 5e nicht zugleich erfüllen. -/
+def unterhaltJeVolljaehrige (n : Nat) : Option Nat :=
+  if deckel < n * mindestbelassung then none
+  else if summeVolljaehrige n ≤ deckel then some (6 * summeGedeckelt n)
+  else some (max (6 * summeGedeckelt n) (10 * n * mindestbelassung))
 
 /-- Ausgewiesen: § 5a Abs 1 lit a und b für eins bis vier bezugsberechtigte Volljährige. -/
 theorem summen_bis_vier :
@@ -306,7 +311,8 @@ theorem mindestbelassung_ab_sechs (n : Nat) (h : 3 ≤ n) :
   unfold summeGedeckelt deckel summeVolljaehrige mindestbelassung; omega
 
 /-- § 5e Satz 3: Fünf Volljährige behalten 21 v.H., sechs bekommen die Mindestbelassung (je als `10 n`-Faches). -/
-theorem unterhalt_fuenf_sechs : unterhaltJeVolljaehrige 5 = 10500 ∧ unterhaltJeVolljaehrige 6 = 12000 := by decide
+theorem unterhalt_fuenf_sechs : unterhaltJeVolljaehrige 5 = some 10500 ∧ unterhaltJeVolljaehrige 6 = some 12000 ∧
+    unterhaltJeVolljaehrige 9 = none := by decide
 
 /-- § 5e Satz 2 und 3: Ab neun Volljährigen übersteigt allein die Mindestbelassung die 175 v.H., auf die gekürzt werden soll. -/
 theorem mindestbelassung_ueber_deckel (n : Nat) (h : 9 ≤ n) : deckel < n * mindestbelassung := by
@@ -361,14 +367,16 @@ theorem verhaeltnis_summe (aufwand : Nat) (alle : List Nat) (h : aufwand < alle.
 theorem pauschale_beispiel :
     pauschale 100000 none 70000 true false = 15000 ∧ pauschale 100000 (some 20) 70000 true false = 20000 ∧
     pauschale 100000 (some 90) 70000 true false = 70000 ∧ pauschale 100000 (some 10) 70000 true false = 15000 ∧
-    pauschale 100000 (some 90) 70000 false false = 0 ∧ pauschale 100000 none 70000 true true = 0 := by
+    pauschale 100000 (some 90) 70000 false false = 0 ∧ pauschale 100000 none 70000 true true = 0 ∧
+    pauschale 100000 none 10000 true false = 10000 := by
   decide
 
 /-- § 5d Abs 1 lit a: Zuschläge für ein bis fünf Kinder; ohne minderjähriges Kind in der Wohnung keine. -/
 theorem zuschlag_beispiel :
     (List.range 6).map (fun k => zuschlagAlleinerziehende ⟨true, true, k⟩) = [0, 100, 175, 225, 255, 285] ∧
     zuschlagAlleinerziehende ⟨true, false, 2⟩ = 0 ∧ zuschlagAlleinerziehende ⟨false, true, 2⟩ = 0 ∧
-    zuschlagBehinderung true false = 180 ∧ zuschlagBehinderung true true = 0 ∧ zuschlagBehinderung false false = 0 := by
+    zuschlagBehinderung true true false = 180 ∧ zuschlagBehinderung true true true = 0 ∧
+    zuschlagBehinderung true false false = 0 ∧ zuschlagBehinderung false true false = 0 := by
   decide
 
 /-- § 5d Abs 2 und § 5e: Ohne Überschreitung steht der Zuschlag fest; führt nur die Summe mit Minderjährigen über den Deckel,

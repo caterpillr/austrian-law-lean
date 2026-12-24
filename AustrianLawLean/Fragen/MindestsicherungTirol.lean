@@ -54,7 +54,7 @@ open AustrianLawLean.TMSG.Kuerzung in
     **Antwort:** Ja. Ab dem 15. Tag ruht der Anspruch auf Grundleistungen (§ 19a Abs 1 und 2). Erloschen ist er nicht.
     Mit Erstreckung aus besonders berücksichtigungswürdigen Gründen wären bis zu sechs Wochen frei. -/
 theorem frage_auslandsaufenthalt :
-    ruht ⟨2027, 1, 1⟩ 20 none = some true ∧ erloschen ⟨2027, 1, 1⟩ 20 0 none = some nein ∧
+    ruht ⟨2027, 1, 1⟩ 20 none = some true ∧ erloschen ⟨2027, 1, 1⟩ 20 0 none 0 = some nein ∧
     ruht ⟨2027, 1, 1⟩ 20 (some 42) = some false := by
   decide +kernel
 

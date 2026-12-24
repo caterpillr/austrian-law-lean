@@ -45,7 +45,7 @@ Fassungen) und beim `Lvwg` (136 Treffer, nicht durchgesehen).
 
 * **Ob die Unterhaltspflichten vor oder nach dem Vergleich mit der Bemessungsgrundlage abgezogen werden, ist gleich
   (`anrechnung_reihenfolge`):** Beide Lesarten des § 18 Abs 2 ergeben für jedes Einkommen dasselbe.
-* **Unbewegliches Wohnvermögen wird nach sechs Monaten nicht verwertet, aber ersatzpflichtig (`liegenschaft_grenze`):** Nach
+* **Unbewegliches Wohnvermögen wird nach sechs Monaten nicht verwertet, aber nur gegen Ersatzverpflichtung und Sicherstellung (`liegenschaft_grenze`):** Nach
   dem sechsten Monat muss sich der Bezieher zum Ersatz verpflichten und eine Sicherstellung anbieten; vorherige Bezugszeiten
   ab zwei Monaten zählen mit, wenn sie in die letzten zwei Jahre fallen (`vorbezug_grenze`).
 
@@ -114,7 +114,9 @@ structure Aufnahmefreibetrag where
 
 /-- § 15 Abs 3 lit b: Steht der Freibetrag am Tag `tag` offen? Ja bei nicht ausgeschöpften Monaten (unter zwölf); sonst erst
     nach dem Ablauf von drei Jahren nach dem erstmaligen Abzug, also nach dem dritten Jahrestag. Lesart: Danach steht er
-    offen, gleich wie viele Monate seit dem ersten Abzug verbraucht sind (eine zweite Runde verfolgt das Modell nicht). -/
+    offen, gleich wie viele Monate seit dem ersten Abzug verbraucht sind (eine zweite Runde verfolgt das Modell nicht). Ob
+    Abzüge nach der Fassung vor dem 1. Juli 2026 als „erstmaliger Abzug“ zählen, regelt das Gesetz nicht; die Eingabe
+    entscheidet das nicht. -/
 def aufnahmeOffen (a : Aufnahmefreibetrag) (tag : Datum) : Bool :=
   match a.erstmals with
   | none => true
@@ -145,10 +147,12 @@ structure Vorbezug where
   monate : Nat
 
 /-- § 15 Abs 8: Zählt die frühere Bezugszeit? Mindestens zwei Monate; liegt sie ganz in den zwei Jahren vor dem neuen Beginn:
-    `ja`; endete sie vorher: `nein`; reicht sie über die Grenze: `offen`. -/
+    `ja`; endete sie vorher: `nein`; reicht sie über die Grenze oder sind die Angaben unmöglich (Ende vor Beginn oder nach
+    dem neuen Beginn): `offen`. -/
 def Vorbezug.zaehlt (v : Vorbezug) (neuerBeginn : Datum) : Wertung :=
   let grenze := DatumZurueck.monateZurueck neuerBeginn 24
-  if v.monate < 2 then nein
+  if Datum.lt v.ende v.beginn || Datum.lt neuerBeginn v.ende then offen
+  else if v.monate < 2 then nein
   else if Datum.le grenze v.beginn then ja
   else if Datum.lt v.ende grenze then nein
   else offen
@@ -173,7 +177,9 @@ def ueberSechsMonate (laufend : Nat) (neuerBeginn : Datum) (frueher : List Vorbe
 /-- § 15 Abs 5 und 6: Muss bewegliches Vermögen (Wert in Cent) eingesetzt werden? `nein` bei Gegenständen nach lit a bis d
     (`notwendig`) und bei Ersparnissen bis zum Freibetrag; der übersteigende Wert ist einzusetzen. Sonstiges bewegliches
     Vermögen bis zum Freibetrag: vorerst nicht, solange nicht länger als sechs Monate bezogen wird. `ja` heißt: einzusetzen
-    (ganz oder, bei Ersparnissen, der übersteigende Teil). -/
+    (ganz oder, bei Ersparnissen, der übersteigende Teil). Lesart: Ersparnisse bis zum Freibetrag bleiben auch nach sechs
+    Monaten frei, weil Abs 5 sie „jedenfalls“ ausnimmt; nach dem Wortlaut erfasst Abs 6 („vorerst“) auch anderes bewegliches
+    Vermögen und damit möglicherweise auch sie. -/
 def beweglichEinsetzen (stichtag : Datum) (notwendig ersparnis : Bool) (wert ausgangsbetrag monate : Nat)
     (zusatzleistung : Bool) : Option Bool :=
   if !fassungGilt stichtag then none
@@ -248,7 +254,8 @@ theorem vorbezug_grenze :
     (Vorbezug.zaehlt ⟨⟨2026, 8, 1⟩, ⟨2026, 9, 30⟩, 1⟩ ⟨2028, 1, 1⟩) = nein ∧
     (Vorbezug.zaehlt ⟨⟨2026, 8, 1⟩, ⟨2026, 9, 30⟩, 2⟩ ⟨2028, 8, 1⟩) = ja ∧
     (Vorbezug.zaehlt ⟨⟨2026, 8, 1⟩, ⟨2026, 9, 30⟩, 2⟩ ⟨2028, 8, 2⟩) = offen ∧
-    (Vorbezug.zaehlt ⟨⟨2026, 8, 1⟩, ⟨2026, 9, 30⟩, 2⟩ ⟨2028, 10, 2⟩) = nein := by
+    (Vorbezug.zaehlt ⟨⟨2026, 8, 1⟩, ⟨2026, 9, 30⟩, 2⟩ ⟨2028, 10, 2⟩) = nein ∧
+    (Vorbezug.zaehlt ⟨⟨2030, 1, 1⟩, ⟨2029, 1, 1⟩, 5⟩ ⟨2028, 1, 1⟩) = offen := by
   decide +kernel
 
 /-- § 15 Abs 6 und 8: Drei laufende Monate und vier frühere ergeben sieben; liegt die frühere Zeit zu weit zurück, drei; reicht

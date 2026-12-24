@@ -165,16 +165,25 @@ def verjaehrt (grundbuecherlich hemmungOderUnterbrechung : Bool) (leistungsjahr 
       | .nein => if hemmungOderUnterbrechung then offen else ja
       | .offen => offen)
 
-/-- § 26 Abs 2: Fallen Kosten vom Tag `kosten` innerhalb der sechs Monate vor der Geltendmachung am Tag `antrag`? Der Tag
-    sechs Monate vor dem Antrag zählt mit (Lesart der Fristrechnung nach § 902 ABGB). -/
-def inSechsMonaten (stichtag : Datum) (kosten antrag : Datum) : Option Bool :=
+/-- § 26 Abs 2: Fallen Kosten vom Tag `kosten` innerhalb der sechs Monate vor der Geltendmachung am Tag `antrag`? Der Text
+    sagt weder, ob rückwärts vom Antrag oder vorwärts von den Kosten gezählt wird, noch, was an einem freien Tag gilt. `ja`,
+    wenn beide Zählungen ohne Verschiebung es bejahen; `nein`, wenn die Kosten nach dem Antrag liegen oder beide es auch mit
+    der Verschiebung des vorwärts gerechneten Endes auf den nächsten Werktag verneinen; sonst `offen` (Lesarten). -/
+def inSechsMonaten (stichtag : Datum) (kosten antrag : Datum) : Option Wertung :=
   if !Datum.le stammfassung stichtag then none
-  else some (Datum.le (DatumZurueck.monateZurueck antrag 6) kosten && Datum.le kosten antrag)
+  else if !Datum.le kosten antrag then some nein
+  else
+    let rueck := Datum.le (DatumZurueck.monateZurueck antrag 6) kosten
+    let letzter := (Datum.plusMonate kosten 6).toTag
+    let ende := (Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) letzter).spaet
+    some (if rueck && decide (antrag.toTag ≤ letzter) then ja
+      else if !rueck && decide (ende < antrag.toTag) then nein
+      else offen)
 
-/-- § 26 Abs 1 und 3: Ersatz nur, wenn die Hilfe so dringend war, dass das Organ nicht vorher benachrichtigt werden konnte; dann in Cent
-    höchstens der Betrag `grenze` (bei Ärzten und privaten Krankenanstalten die Kassenkosten, bei öffentlichen die Gebühren,
-    sonst, Lesart ‚Im Übrigen‘, was bei vorheriger Gewährung angefallen wäre). die tatsächlichen Kosten, begrenzt durch den Vergleichsbetrag (`grenze`), der je nach
-    Helfer Kassenbetrag, Gebühr oder fiktive Mindestsicherungsleistung ist. -/
+/-- § 26 Abs 1 und 3: Ersatz nur, wenn die Hilfe so dringend war, dass das Organ nicht vorher benachrichtigt werden konnte;
+    dann die tatsächlichen Kosten in Cent, höchstens der Vergleichsbetrag `grenze`: bei Ärzten und privaten
+    Krankenanstalten die Kassenkosten, bei öffentlichen die Gebühren, sonst (Lesart ‚Im Übrigen‘) was bei vorheriger
+    Gewährung angefallen wäre. -/
 def helferErsatz (stichtag : Datum) (dringend : Bool) (kosten grenze : Nat) : Option Nat :=
   if !Datum.le stammfassung stichtag then none else some (if dringend then min kosten grenze else 0)
 
@@ -233,9 +242,11 @@ theorem verjaehrung_sonntag :
 
 /-- § 26 Abs 2: die Grenze sechs Monate vor dem Antrag. -/
 theorem sechs_monate_grenze :
-    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ = some true ∧
-    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = some false ∧
-    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some false := by
+    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ = some ja ∧
+    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = some offen ∧
+    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2026, 8, 1⟩ ⟨2027, 3, 1⟩ = some nein ∧
+    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2027, 2, 28⟩ ⟨2027, 8, 31⟩ = some offen ∧
+    inSechsMonaten ⟨2027, 1, 1⟩ ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = some nein := by
   decide +kernel
 
 /-- § 26 Abs 3: Der Ersatz ist nie höher als die Kosten und nie höher als die Grenze. -/

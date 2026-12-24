@@ -64,7 +64,8 @@ Ersatzfreiheitsstrafen werden nicht verhängt.“
 ## Befunde
 
 * **Keine Strafhöhe für lit j.** § 57 Abs 1 lit j erklärt das Unterschreiten des Besuchsausmaßes zur Verwaltungsübertretung, Abs 2
-  nennt aber nur Strafen für lit a bis i. Lit j lautete bis 31. August 2024 ‚(entfällt)‘ und kam mit der Fassung LKT40019751
+  nennt aber nur Strafen für lit a bis i. Lit j lautete bis 31. August 2024 ‚(entfällt)‘ (LKT40017042, Fassung vom 1. Jänner 2023,
+  mit demselben Rahmen für lit i; abgefragt am 24. 12. 2026) und kam mit der Fassung LKT40019751
   dazu, ohne dass Abs 2 ergänzt wurde. Das Modell gibt dafür keinen Rahmen (`strafrahmen` ist `none`).
 * **Verweis auf den entfallenen § 22.** Lit i setzt voraus, dass ein Kindergartenplatz „nach § 22 zur Verfügung gestellt wird“; § 22 ist
   in der Fassung LKT40017881 „(entfällt)“. Ob der Platz nach § 19a gemeint ist, sagt der Text nicht. Das Modell gibt nur den
@@ -338,7 +339,8 @@ def informationRechtzeitig (jahr : Nat) (informiert : Datum) : Wertung :=
 def erfuellbarAnderswo (aufgabenGleichwertig deutschfoerderungNoetig : Wertung) (nachgewiesen verpflichtet : Bool) : Wertung :=
   (aufgabenGleichwertig.und deutschfoerderungNoetig.nicht).und (Wertung.ofBool (nachgewiesen && !verpflichtet))
 
-/-- § 24 Abs 2 Satz 1: Anzeige bis 1. Mai vor dem Kindergartenjahr, das im September `jahr` beginnt. -/
+/-- § 24 Abs 2 Satz 1: Anzeige bis 1. Mai vor dem Kindergartenjahr, das im September `jahr` beginnt. Gerechnet wird mit dem Tag des Einlangens (Lesart); ob der Postlauf nach § 33 Abs 3 AVG nicht zählt, prüft das Modell
+nicht. -/
 def anzeige24Rechtzeitig (jahr : Nat) (angezeigt : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung ⟨jahr, 5, 1⟩ angezeigt
 

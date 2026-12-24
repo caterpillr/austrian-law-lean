@@ -97,13 +97,15 @@ def verlangt (stichtag : Datum) (arbeitsfaehig : Bool) (l : Lage16) (sonstige : 
   if !Datum.le ⟨2017, 7, 1⟩ stichtag then none
   else some (if !arbeitsfaehig || l.ausgenommen then nein else Wertung.nicht sonstige)
 
-/-- § 16a Abs 1 und 2: Sind einer asylberechtigten Person Deutsch (A2) und Werte- und Orientierungskurs vorzuschreiben?
-    Nicht, wenn beides schon erfüllt ist, nach Bundesrecht vorgeschrieben wurde oder der Integrationsstandard schon
-    besteht. -/
+/-- § 16a Abs 1 und 2: Was ist einer asylberechtigten Person vorzuschreiben, das Paar (Deutsch A2, Werte- und
+    Orientierungskurs)? Jeweils nur, „soweit“ es nicht schon erfüllt ist; nichts, wenn nach Bundesrecht vorgeschrieben wurde
+    oder der Integrationsstandard schon besteht. -/
 def massnahmenVorschreiben (stichtag : Datum) (asylberechtigt spracheA2 werteKurs bundesrechtlich standard : Bool) :
-    Option Bool :=
+    Option (Bool × Bool) :=
   if !fassungGilt stichtag then none
-  else some (asylberechtigt && !(spracheA2 && werteKurs) && !bundesrechtlich && !standard)
+  else
+    let pflicht := asylberechtigt && !bundesrechtlich && !standard
+    some (pflicht && !spracheA2, pflicht && !werteKurs)
 
 /-- § 19 Abs 1 lit a bis i: die Kürzungsgründe. -/
 inductive Grund where
@@ -118,8 +120,9 @@ inductive Grund where
   | zweckwidrig
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 1 lit a bis i: Liegt ein Kürzungsgrund vor? `vorwarnung` ist die bei lit b und d verlangte Belehrung oder
-    schriftliche Ermahnung; `erfolgsnachweisUnzumutbar` sperrt nach dem letzten Satz die Kürzung wegen eines fehlenden
+/-- § 19 Abs 1 lit a bis i: Liegt ein Kürzungsgrund vor? `vorwarnung` steht bei lit b für die verlangte „Belehrung und
+    Ermahnung“, bei lit d für die dort verlangte Vorwarnung; lit i (`zweckwidrig`) gilt erst seit 1. Juli 2026, die Funktion
+    prüft keinen Tag; `erfolgsnachweisUnzumutbar` sperrt nach dem letzten Satz die Kürzung wegen eines fehlenden
     Erfolgsnachweises (lit f, g). -/
 def grundGreift (g : Grund) (vorwarnung erfolgsnachweisUnzumutbar nurErfolgsnachweis : Bool) : Bool :=
   match g with
@@ -165,12 +168,20 @@ def meldepflichtig (aufenthaltTage : Nat) : Bool := decide (7 < aufenthaltTage)
     Jahresfrist schon `verbraucht` Tage aufgebraucht sind? Das Ruhen beginnt am Tag nach den freien Tagen und endet mit dem Tag
     nach der Rückkehr, dauert also `tage - frei + 1` Tage, wenn dieser Tag mitzählt (Lesart), sonst `tage - frei`. Erloschen ist,
     wenn es mehr als 42 Tage sind; hängt das an der Lesart, `offen`. -/
-def erloschen (stichtag : Datum) (tage verbraucht : Nat) (erstreckt : Option Nat) : Option Wertung :=
+def erloschenEinzeln (tage frei ueber : Nat) : Wertung :=
+  if 42 < ueber then ja else if ueber + 1 ≤ 42 || tage ≤ frei then nein else offen
+
+/-- § 19a Abs 4: wie `erloschenEinzeln`. `frueherRuhend` sind Ruhenstage früherer Aufenthalte derselben Jahresfrist. Ob
+    „die Dauer des Ruhens“ je Ruhenszeitraum oder zusammengezählt (Abs 2) zu nehmen ist, sagt der Wortlaut nicht: Weichen
+    beide Lesarten ab, `offen`. -/
+def erloschen (stichtag : Datum) (tage verbraucht : Nat) (erstreckt : Option Nat) (frueherRuhend : Nat) : Option Wertung :=
   if !fassungGilt stichtag then none
   else
     let frei := freieTage erstreckt - verbraucht
     let ueber := tage - frei
-    some (if 42 < ueber then ja else if ueber + 1 ≤ 42 || tage ≤ frei then nein else offen)
+    let einzeln := erloschenEinzeln tage frei ueber
+    let zusammen := erloschenEinzeln tage frei (if ueber = 0 then 0 else ueber + frueherRuhend)
+    some (if einzeln = zusammen then einzeln else offen)
 
 /-- § 16 Abs 3: Ausgenommene und Arbeitsunfähige trifft die Pflicht nie, gleich wie die sonstige Rücksicht gewertet wird. -/
 theorem ausgenommen_nie (s : Datum) (hs : Datum.le ⟨2017, 7, 1⟩ s = true) (l : Lage16) (w : Wertung) (h : l.ausgenommen = true)
@@ -188,11 +199,11 @@ theorem verlangt_beispiel :
 
 /-- § 16a: Vorschreibung nur, wenn keine der Ausnahmen greift. -/
 theorem massnahmen_beispiel :
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false false false = some true ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false false = some true ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true true false false = some false ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false true false = some false ∧
-    massnahmenVorschreiben ⟨2027, 1, 1⟩ false false false false false = some false := by
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false false false = some (true, true) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true false false false = some (false, true) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true true true false false = some (false, false) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ true false false true false = some (false, false) ∧
+    massnahmenVorschreiben ⟨2027, 1, 1⟩ false false false false false = some (false, false) := by
   decide +kernel
 
 /-- § 19 Abs 1: Vorwarnung bei lit b und d; Sperre beim Erfolgsnachweis. -/
@@ -231,16 +242,17 @@ theorem ruhen_grenze :
 /-- § 19a Abs 4: Mit allen 14 freien Tagen 55 Tage nicht, 56 offen, 57 erloschen; sind die freien Tage schon verbraucht,
     42 nein, 43 offen (mit dem Tag nach der Rückkehr 43 Ruhenstage) und ab 43 ja. -/
 theorem erloeschen_grenze :
-    erloschen ⟨2027, 1, 1⟩ 55 0 none = some nein ∧ erloschen ⟨2027, 1, 1⟩ 56 0 none = some offen ∧
-    erloschen ⟨2027, 1, 1⟩ 57 0 none = some ja ∧ erloschen ⟨2027, 1, 1⟩ 10 0 none = some nein ∧
-    erloschen ⟨2027, 1, 1⟩ 41 14 none = some nein ∧ erloschen ⟨2027, 1, 1⟩ 42 14 none = some offen ∧
-    erloschen ⟨2027, 1, 1⟩ 43 14 none = some ja ∧
-    erloschen ⟨2027, 1, 1⟩ 84 0 (some 42) = some offen ∧ erloschen ⟨2027, 1, 1⟩ 83 0 (some 42) = some nein ∧
-    erloschen ⟨2026, 6, 30⟩ 57 0 none = none := by
+    erloschen ⟨2027, 1, 1⟩ 55 0 none 0 = some nein ∧ erloschen ⟨2027, 1, 1⟩ 56 0 none 0 = some offen ∧
+    erloschen ⟨2027, 1, 1⟩ 57 0 none 0 = some ja ∧ erloschen ⟨2027, 1, 1⟩ 10 0 none 0 = some nein ∧
+    erloschen ⟨2027, 1, 1⟩ 41 14 none 0 = some nein ∧ erloschen ⟨2027, 1, 1⟩ 42 14 none 0 = some offen ∧
+    erloschen ⟨2027, 1, 1⟩ 43 14 none 0 = some ja ∧
+    erloschen ⟨2027, 1, 1⟩ 84 0 (some 42) 0 = some offen ∧ erloschen ⟨2027, 1, 1⟩ 83 0 (some 42) 0 = some nein ∧
+    erloschen ⟨2026, 6, 30⟩ 57 0 none 0 = none ∧
+    erloschen ⟨2027, 1, 1⟩ 30 14 none 100 = some offen := by
   decide +kernel
 
 /-- § 19a Abs 1 und 4: Wer ohne verbrauchte Tage erloschen ist, ruhte auch. -/
-theorem erloschen_ruht (s : Datum) (t : Nat) (e : Option Nat) (h : erloschen s t 0 e = some ja) : ruht s t e = some true := by
+theorem erloschen_ruht (s : Datum) (t : Nat) (e : Option Nat) (h : erloschen s t 0 e 0 = some ja) : ruht s t e = some true := by
   unfold erloschen at h
   unfold ruht
   split at h
@@ -248,6 +260,10 @@ theorem erloschen_ruht (s : Datum) (t : Nat) (e : Option Nat) (h : erloschen s t
   · rename_i hs
     rw [ite_eq_right hs]
     dsimp only at h
+    have gleich : (if t - (freieTage e - 0) = 0 then 0 else t - (freieTage e - 0) + 0) = t - (freieTage e - 0) := by
+      split <;> omega
+    rw [gleich] at h
+    simp only [↓reduceIte, erloschenEinzeln, Option.some.injEq] at h
     split at h
     · simp only [Option.some.injEq, decide_eq_true_eq]
       omega
