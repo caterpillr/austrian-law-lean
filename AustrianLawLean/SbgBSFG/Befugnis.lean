@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Salzburger Bergsportführergesetz: Antrag, Genehmigungsfiktion, Erlöschen, Ruhendstellung, Strafen, Altrechte
 
-Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000715 (Abruf 24. Dezember 2026). Dokumentnummern (alle seit 1. April 2011):
+Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer `20000715` (Abruf 24. Dezember 2026). Dokumentnummern (alle seit 1. April 2011):
 § 12 `LSB40012271`, § 14 `LSB40012273`, § 15 `LSB40012274`, § 30 `LSB40012289`, § 32 `LSB40012291`.
 
 ## Geltungsbeginn
