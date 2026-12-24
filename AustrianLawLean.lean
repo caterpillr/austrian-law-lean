@@ -1366,6 +1366,7 @@ import AustrianLawLean.Faelle.WidmungUndEigentum
 import AustrianLawLean.Faelle.Wirtshausautomat
 import AustrianLawLean.Faelle.WMGZeitreihe
 import AustrianLawLean.Faelle.Wochenbett
+import AustrianLawLean.Faelle.WohnbauLeerstand
 import AustrianLawLean.Faelle.WohnungLokalBelaestigung
 import AustrianLawLean.Faelle.Zeugenladung
 import AustrianLawLean.Faelle.Zinshaus
@@ -1929,6 +1930,7 @@ import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.Fragen.WMGZeitreihe
+import AustrianLawLean.Fragen.WohnbauBestand
 import AustrianLawLean.Fragen.Wohnbaufoerderung
 import AustrianLawLean.Fragen.WohnbaufoerderungLaender
 import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
@@ -2607,6 +2609,8 @@ import AustrianLawLean.KtnVAG.Anzeige
 import AustrianLawLean.KtnVbegG.Volksbegehren
 import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
+import AustrianLawLean.KtnWBFG.Kuendigung
+import AustrianLawLean.KtnWBFG.Rueckzahlung
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
@@ -3621,7 +3625,10 @@ import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirVAG.Anmeldung
+import AustrianLawLean.TirWFG.Beihilfe
+import AustrianLawLean.TirWFG.Eigentum
 import AustrianLawLean.TirWFG.Foerderungswerber
+import AustrianLawLean.TirWFG.Kuendigung
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchspflicht
 import AustrianLawLean.TKBG.Gruppen
@@ -3961,6 +3968,7 @@ import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
+import AustrianLawLean.VbgWBFG.Rueckforderung
 import AustrianLawLean.VbVG.AllgemeineStrafgesetze
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Geltung
