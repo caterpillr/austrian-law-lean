@@ -1,5 +1,6 @@
 import AustrianLawLean.SMG.Geltung
 import AustrianLawLean.SMG.Gesundheit
+import AustrianLawLean.StPO.Fristberechnung84
 
 /-!
 # Wer zahlt die verlangte Therapie (§ 41 SMG)
@@ -36,9 +37,9 @@ RS0087064 erging zum Suchtgiftgesetz (Tarife der Versicherungsanstalt) und ist n
 
 ## Spannungen
 
-* Abs 2 Satz 3 lässt § 381 Abs 3 StPO „sinngemäß“ gelten; § 381 Abs 3 nennt Betragsgrenzen für den Pauschalkostenbeitrag im
-  Strafverfahren. Ob diese Grenzen auch für den Beitrag zur Therapie gelten, sagt § 41 nicht. Das Modell rechnet keinen
-  Betrag daraus.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Betragsgrenzen (§ 41 Abs 2 Satz 3):** § 381 Abs 3 StPO gilt „sinngemäß“ und nennt Betragsgrenzen für den Kostenbeitrag im Strafverfahren; ob diese Grenzen auch für den Beitrag zur Therapie gelten, sagt § 41 nicht. Das Modell rechnet keinen Betrag daraus.
 
 ## Befunde
 
@@ -50,28 +51,33 @@ RS0087064 erging zum Suchtgiftgesetz (Tarife der Versicherungsanstalt) und ist n
 * **Der Bund zahlt nur bis zur Höhe, die die Versicherungsanstalt zahlen würde (`smg41Deckelung`).**
 
 **Annahmen:** (1) Die Fälle des ersten Weges sind Eingabewert (§§ 35 bis 37, 39 SMG, § 173 Abs 5 Z 9 StPO). (2) Der
-angemessene Beitrag und das ohne Gefährdung des Unterhalts Tragbare sind Eingabewerte.
+angemessene Beitrag und das ohne Gefährdung des Unterhalts Tragbare sind Eingabewerte. (3) Ob eine entsprechende Leistung
+anderswo zusteht und ob das Fortkommen erschwert würde, sind Wertungen. (4) Das Fristende der Beschwerde rechnet wie bei
+§ 40 Abs 2 mit § 84 StPO (§ 45: Verweise in der jeweils geltenden Fassung).
 
 ## Nicht modelliert
 
-* Abs 3 (Verträge, Verordnung) und Abs 4 (Beschlussverfahren). Die Gesundheitsleistungen der Sozialversicherung.
+* Abs 3 (Verträge, Verordnung) und die Zuständigkeit für den Beschluss (Abs 4 Satz 1). Die Gesundheitsleistungen der Sozialversicherung.
 * @nicht-modelliert p41/abs2/satz3: Bemessung nach § 381 Abs 3 und 5 StPO mit Maßgaben, Ermessensausübung
 * @nicht-modelliert p41/abs3/satz1: Ermächtigung zu Verträgen
 * @nicht-modelliert p41/abs3/satz2: Ermächtigung zu Pauschalbeträgen
 * @nicht-modelliert p41/abs3/satz3: Verordnungsermächtigung
 * @nicht-modelliert p41/abs3/satz4: Vorgabe für die Verordnung
 * @nicht-modelliert p41/abs4/satz1: Zuständigkeit und Beschluss
-* @nicht-modelliert p41/abs4/satz2: Beschwerderecht (14 Tage), Verfahren
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 41 SMG | `smg41DreiVoraussetzungen`, `smg41Deckelung`
+-- Modultabelle: § 41 SMG | `smg41DreiVoraussetzungen`, `smg41Deckelung`, `smg41Beschwerdefrist`
 
 namespace AustrianLawLean.SMG.Therapiekosten
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.SMG.Gesundheit (Massnahme)
+open AustrianLawLean.StPO.Fristberechnung84 (tagesfristRechtzeitig)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 
 /-- Woher die Pflicht zur Maßnahme kommt. -/
 inductive Anlass where
@@ -91,13 +97,13 @@ def erfasst : Anlass → Bool
   | .weisungNachVerurteilung => true
   | .sonstiger => false
 
-/-- § 41 Abs 1: Hat der Bund die Kosten zu übernehmen? `false` heißt: nicht nach § 41.
+/-- § 41 Abs 1: Hat der Bund die Kosten zu übernehmen? `nein` heißt: nicht nach § 41.
 
     * @key p41/abs1/z1
     * @key p41/abs1/z2
     * @key p41/abs1/z3 -/
-def bundTraegt (a : Anlass) (einrichtungNach15 anspruchAnderswo fortkommenErschwert : Bool) : Bool :=
-  erfasst a && einrichtungNach15 && !anspruchAnderswo && fortkommenErschwert
+def bundTraegt (a : Anlass) (einrichtungNach15 : Bool) (anspruchAnderswo fortkommenErschwert : Wertung) : Wertung :=
+  if erfasst a && einrichtungNach15 then anspruchAnderswo.nicht.und fortkommenErschwert else .nein
 
 /-- § 41 Abs 2 erster Satz: Der Bund trägt die Kosten nur bis zu dem Betrag, den die Versicherungsanstalt zahlen würde.
 
@@ -111,20 +117,58 @@ def pauschalbeitragCent (angemessenCent ohneGefaehrdungTragbarCent : Nat) : Nat 
   min angemessenCent ohneGefaehrdungTragbarCent
 
 /-- § 41 am Tag; vor dem 1. Jänner 2020 keine Antwort. -/
-def ergebnis (tag : Datum) (a : Anlass) (e an f : Bool) : Option Bool :=
+def ergebnis (tag : Datum) (a : Anlass) (e : Bool) (an f : Wertung) : Option Wertung :=
   Geltung.ab Geltung.ab2020 tag (bundTraegt a e an f)
+
+/-- Wer gegen den Kostenbeschluss Beschwerde führen will. -/
+inductive Beschwerdefuehrer where
+  | beschuldigterOderVerurteilter
+  | staatsanwaltschaft
+  /-- Die Einrichtung oder Vereinigung. -/
+  | einrichtung
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 41 Abs 4 Satz 2: Wem steht die Beschwerde zu? `false` heißt: nicht nach § 41.
+
+    * @key p41/abs4/satz2 -/
+def beschwerdeBerechtigt : Beschwerdefuehrer → Bool
+  | .sonstiger => false
+  | _ => true
+
+/-- § 41 Abs 4 Satz 2: Ist die Beschwerde binnen 14 Tagen rechtzeitig und steht sie der Person zu?
+
+    * @key p41/abs4/satz2 -/
+def beschwerdeNach41 (wer : Beschwerdefuehrer) (k : Fristkalender) (zustellung einbringung : Tag) : Bool :=
+  beschwerdeBerechtigt wer && tagesfristRechtzeitig k zustellung 14 einbringung
+
+/-- Die Beschwerde am Tag des Beschlusses; vor dem 1. Jänner 2020 keine Antwort. -/
+def beschwerdeAm (tag : Datum) (wer : Beschwerdefuehrer) (k : Fristkalender) (zustellung einbringung : Tag) : Option Bool :=
+  Geltung.ab Geltung.ab2020 tag (beschwerdeNach41 wer k zustellung einbringung)
 
 /-! ## Sätze -/
 
-/-- Fehlt eine der drei Voraussetzungen, zahlt der Bund nicht nach § 41. -/
+/-- Fehlt eine der drei Voraussetzungen, zahlt der Bund nicht nach § 41; eine offene Wertung bleibt offen. -/
 theorem smg41DreiVoraussetzungen :
-    bundTraegt .weisungNachVerurteilung true false true = true ∧
-    bundTraegt .weisungNachVerurteilung false false true = false ∧
-    bundTraegt .weisungNachVerurteilung true true true = false ∧
-    bundTraegt .weisungNachVerurteilung true false false = false ∧
-    bundTraegt .sonstiger true false true = false ∧
-    ergebnis ⟨2019, 12, 31⟩ .weisungNachVerurteilung true false true = none ∧
-    ergebnis ⟨2020, 1, 1⟩ (.verfahren .psychotherapie) true false true = some true := by decide
+    bundTraegt .weisungNachVerurteilung true .nein .ja = .ja ∧
+    bundTraegt .weisungNachVerurteilung false .nein .ja = .nein ∧
+    bundTraegt .weisungNachVerurteilung true .ja .ja = .nein ∧
+    bundTraegt .weisungNachVerurteilung true .nein .nein = .nein ∧
+    bundTraegt .weisungNachVerurteilung true .nein .offen = .offen ∧
+    bundTraegt .weisungNachVerurteilung true .offen .nein = .nein ∧
+    bundTraegt .sonstiger true .nein .ja = .nein ∧
+    ergebnis ⟨2019, 12, 31⟩ .weisungNachVerurteilung true .nein .ja = none ∧
+    ergebnis ⟨2020, 1, 1⟩ (.verfahren .psychotherapie) true .nein .ja = some .ja := by decide
+
+/-- Der 14. Tag ist rechtzeitig, der nächste nicht; fällt er auf einen Sonntag, verschiebt er sich; wer nicht genannt ist,
+    hat keine Beschwerde nach § 41. -/
+theorem smg41Beschwerdefrist :
+    beschwerdeNach41 .einrichtung (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 16) = true ∧
+    beschwerdeNach41 .staatsanwaltschaft (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 17) = false ∧
+    beschwerdeNach41 .beschuldigterOderVerurteilter (argKalender .offen) (tagNr 2026 3 1) (tagNr 2026 3 16) = true ∧
+    beschwerdeNach41 .sonstiger (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 16) = false ∧
+    beschwerdeAm ⟨2019, 12, 31⟩ .einrichtung (argKalender .offen) (tagNr 2019 12 2) (tagNr 2019 12 16) = none := by
+  decide
 
 /-- Im Verfahrensweg fehlt die psychosoziale Beratung. -/
 theorem smg41Psychosozial :

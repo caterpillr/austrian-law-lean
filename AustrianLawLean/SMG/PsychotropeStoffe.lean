@@ -43,6 +43,12 @@ VfGH nicht abgefragt.
 * § 31a, OGH **RS0130720** (`ECLI:AT:OGH0002:2016:RS0130720`, 15Os100/15t; 15Os146/19p; 13Os24/24i; 2024-09-11): »Vorschriftswidriges Überlassen von Suchtmitteln (im Sinn einer Übertragung der Verfügungsgewalt an eine Person, die vorher noch keinen Gewahrsam an der Substanz hatte) ist unabhängig davon strafbar, ob eine konkrete Gefahr des Missbrauchs der übergebenen Substanz durch den Übernehmer oder Dritte und ein darauf gerichteter Vorsatz des Täters bestehen.«
 * § 31a, OGH **RS0130721** (`ECLI:AT:OGH0002:2016:RS0130721`, 15Os100/15t; 2016-03-14): »Auch betreffend vor dem 1. Jänner 2008 gesetzte Taten ist die Qualifikationsnorm des § 31a Abs 2 SMG idF BGBl I 2007/110 anzuwenden, war doch die vormalige Bestimmung des § 31 Abs 2 SMG idF BGBl I 1997/112 (bis zu fünf Jahre Freiheitsstrafe) für den Angeklagten nicht günstiger.«
 
+* OGH **RS0124621** (`ECLI:AT:OGH0002:2008:RS0124621`, 12Os102/08d und weitere; 2025-04-01): Gewöhnung (§§ 31 Abs 4, 31a Abs 4
+  SMG) ist der regelmäßige Konsum ohne besonderen Anlass oder der Missbrauch, der nur unter äußerster Anstrengung
+  unterlassen werden kann; krankheitswertige Sucht ist nicht nötig. Teil der Eingabe `gewoehntBeschaffung`.
+* OGH **RS0129963** (`ECLI:AT:OGH0002:2015:RS0129963`, 15Os21/15z; 11Os75/17i): Der psychotrope Stoff Cathin ist mit dem Abernten
+  erzeugt (§§ 30 Abs 1, 31a Abs 1 SMG); Teil der Eingabe `handlung`.
+
 Eingearbeitet: Menge und Grenzmenge sind Reinsubstanz (RS0128204, die Zahl der Tabletten genügt nicht); Überlassen ist ohne
 Missbrauchsgefahr strafbar (RS0130720). RS0113820 (straflose Nachtat, Subsidiarität bei Versuch) betrifft die alte Fassung
 des § 28 und die Konkurrenz, die nicht modelliert ist.

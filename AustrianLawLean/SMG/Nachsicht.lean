@@ -19,8 +19,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026, Justiz: Rechtssätze zu § 40 (5 Treffer); Volltextsuche »"§ 40 Abs 1 SMG" nachsehen bedingt
-Höhe Freiheitsstrafe gesundheitsbezogene Maßnahme« (0 Treffer); im Volltext gelesen OLG Wien 17Bs299/26h (2026). VwGH und
-VfGH nicht abgefragt.
+Höhe Freiheitsstrafe gesundheitsbezogene Maßnahme« (0 Treffer); im Volltext gelesen OLG Wien 17Bs299/26h (2026) und OGH
+12Os34/21y (22. April 2021). VwGH und VfGH nicht abgefragt.
+* § 40, OGH 12Os34/21y (`ECLI:AT:OGH0002:2021:E131660`): »Da eine bedingte Strafnachsicht begrifflich nur in Ansehung einer noch (hier) zu vollziehenden Freiheitsstrafe in Betracht kommt«, verletzte die Nachsicht einer zur Gänze verbüßten Freiheitsstrafe § 40 Abs 1.
+* § 40, OGH **RS0112525** (`ECLI:AT:OGH0002:1999:RS0112525`, 14Os129/99 und weitere; 2025-07-29): Zuständig ist das Gericht, das die Strafe ursprünglich verhängt hat, auch nach einem Widerruf durch ein anderes (Zuständigkeit, nicht modelliert).
 * § 40, OGH **RS0122912** (`ECLI:AT:OGH0002:2007:RS0122912`, 14Os144/07v (14Os145/07s); 12Os173/08w; 11Os14/11k; 2011-04-14): »Der Verfahrensablauf setzt grundsätzlich einen Beschluss nach § 39 Abs 1 SMG voraus. Nach Prüfung des Erfolgs der vom Verurteilten freiwillig akzeptierten ambulanten oder stationären Maßnahmen kommt es zu einem Beschluss nach § 40 SMG. Nur in besonderen Ausnahmefällen, insbesondere dann, wenn der gerichtliche Sachverständige nach Rechtskraft des Urteils zum Ergebnis kommt, dass der Verurteilte bereits alles für einen optimalen Entzug getan hat, also keinerlei weitere Maßnahmen notwendig sind, um den Antragsteller von Drogen fernzuhalten, ist bedingte Strafnachsicht nach § 40 Abs 1 SMG ohne vorherigen Strafaufschub gemäß § 39 Abs 1 SMG möglich.«
 * § 40, OGH **RS0119761** (`ECLI:AT:OGH0002:2005:RS0119761`, 12Os8/05a; 2005-02-17): »Die Anwendung der Bestimmung des § 40 Abs 1 SMG ist zwar grundsätzlich von einer Aufschubsgewährung nach § 39 SMG unabhängig, kann aber ebenso wie diese nur dann stattfinden, wenn ein Kausalzusammenhang zwischen der Tatbegehung und der Gewöhnung an ein Suchtmittel besteht.«
 * § 40, OGH **RS0122911** (`ECLI:AT:OGH0002:2007:RS0122911`, 14Os144/07v (14Os145/07s); 2007-12-04): »Was als ‚Erfolg‘ im Sinn des § 40 Abs 1 SMG zu werten ist, lässt sich nicht allgemeingültig definieren. Es handelt sich um einen Rechtsbegriff, dessen juristischer Gehalt nicht in allen Fällen mit ärztlichem, psychologischem oder psychotherapeutischem Begriffsverständnis zur Deckung gebracht werden kann. Der Erfolg der gesundheitsbezogenen Maßnahme hängt letztlich davon ab, welches Ziel die jeweilige Maßnahme verfolgt, das für den Einzelfall festgelegt werden kann. Er ist somit anzunehmen, wenn das im konkreten Fall aus der Sicht der jeweiligen Wissenschaft mögliche Ziel dieser Behandlung erreicht ist.«
@@ -28,13 +30,20 @@ VfGH nicht abgefragt.
 
 Eingearbeitet: Auch ohne Aufschub setzt Abs 1 den Zusammenhang zwischen Tat und Gewöhnung voraus (RS0119761). Regelfall ist der
 vorherige Aufschub; die Nachsicht ohne Aufschub ist nur in besonderen Ausnahmefällen möglich (RS0122912), das ist hier die
-Wertung „besonderer Ausnahmefall“. Erfolg ist das Erreichen des fachlich möglichen Behandlungsziels (RS0122911, RS0088765).
+Wertung ‚besonderer Ausnahmefall‘. Nachgesehen wird nur eine noch (ganz oder teilweise) zu vollziehende Strafe
+(12Os34/21y). Erfolg ist das Erreichen des fachlich möglichen Behandlungsziels (RS0122911, RS0088765).
 
 ## Spannungen
 
-* RS0122912 verlangt für die Nachsicht ohne Aufschub einen besonderen Ausnahmefall; der Wortlaut (seit 2011: „oder hat
-  sich … sonst mit Erfolg … unterzogen“) nennt diese Einschränkung nicht. Das Modell folgt dem Wortlaut und führt die
-  Einschränkung als eigene Funktion (`nachsichtOhneAufschubNachRs0122912`).
+### Nachsicht ohne Aufschub nur in besonderen Ausnahmefällen
+
+**Art:** Einschränkung
+
+**Wortlaut:** § 40 Abs 1 SMG: „oder hat sich ein an ein Suchtmittel gewöhnter Verurteilter sonst mit Erfolg einer gesundheitsbezogenen Maßnahme unterzogen“ (NOR40124591)
+
+**Rechtsprechung:** OGH RS0122912 (14Os144/07v und weitere, 2011-04-14): »Nur in besonderen Ausnahmefällen«
+
+**Modell:** Das Modell folgt dem Wortlaut und führt die Einschränkung als eigene Funktion (`nachsichtOhneAufschubNachRs0122912`; `smg40Nachsicht`).
 
 ## Befunde
 
@@ -44,7 +53,7 @@ Wertung „besonderer Ausnahmefall“. Erfolg ist das Erreichen des fachlich mö
 * **Abs 3 ist Ermessen (`smg40AbsehenKann`):** „kann“, kein Anspruch.
 
 **Annahmen:** (1) Das Fristende der Beschwerde rechnet mit § 84 StPO (§ 45: Verweise in der jeweils geltenden Fassung).
-(2) „Erfolg“, „sonst“ und „erheblich beschränkt“ sind Wertungen.
+(2) ‚Erfolg‘ und ‚erheblich beschränkt‘ sind Wertungen; ob die Strafe noch zu vollziehen ist, ist Eingabe.
 
 ## Nicht modelliert
 
@@ -54,7 +63,7 @@ Wertung „besonderer Ausnahmefall“. Erfolg ist das Erreichen des fachlich mö
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 40 SMG, OGH RS0119761, RS0122912 | `smg40Nachsicht`, `smg40Beschwerdefrist`
+-- Modultabelle: § 40 SMG, OGH RS0119761, RS0122912 | `smg40Nachsicht`, `smg40Verbuesst`, `smg40Beschwerdefrist`
 
 namespace AustrianLawLean.SMG.Nachsicht
 
@@ -75,13 +84,16 @@ structure Lage where
   mitursaechlich : Wertung
   /-- Sonst mit Erfolg einer gesundheitsbezogenen Maßnahme unterzogen. -/
   erfolgSonst : Wertung
+  /-- Die Strafe ist noch (ganz oder teilweise) zu vollziehen (12Os34/21y). -/
+  nochZuVollziehen : Bool
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 1: Ist die Strafe bedingt nachzusehen?
 
     * @key p40/abs1/satz1 -/
 def nachzusehen (l : Lage) : Wertung :=
-  (if l.aufschubGewaehrt then l.zuWiderrufen.nicht else Wertung.nein).oder
+  if !l.nochZuVollziehen then .nein
+  else (if l.aufschubGewaehrt then l.zuWiderrufen.nicht else Wertung.nein).oder
     (l.gewoehnt.und (l.mitursaechlich.und l.erfolgSonst))
 
 /-- RS0122912: Die Nachsicht ohne vorherigen Aufschub kommt nur in besonderen Ausnahmefällen in Betracht.
@@ -114,22 +126,27 @@ def absehenVomWiderrufMoeglich (unterzogen : Bool) (erheblichBeschraenkt : Wertu
 
 /-- Beide Wege und ihre Grenzen. -/
 theorem smg40Nachsicht :
-    nachzusehen ⟨true, .nein, .nein, .nein, .nein⟩ = .ja ∧
-    nachzusehen ⟨true, .ja, .nein, .nein, .nein⟩ = .nein ∧
-    nachzusehen ⟨false, .nein, .ja, .ja, .ja⟩ = .ja ∧
-    nachzusehen ⟨false, .nein, .ja, .nein, .ja⟩ = .nein ∧
-    nachzusehen ⟨false, .nein, .nein, .ja, .ja⟩ = .nein ∧
-    nachzusehen ⟨false, .nein, .ja, .ja, .offen⟩ = .offen ∧
-    nachsichtOhneAufschubNachRs0122912 .nein ⟨false, .nein, .ja, .ja, .ja⟩ = .nein ∧
-    nachsichtOhneAufschubNachRs0122912 .nein ⟨true, .nein, .ja, .ja, .ja⟩ = .ja ∧
-    nachsichtOhneAufschubNachRs0122912 .ja ⟨false, .nein, .ja, .ja, .ja⟩ = .ja ∧
+    nachzusehen ⟨true, .nein, .nein, .nein, .nein, true⟩ = .ja ∧
+    nachzusehen ⟨true, .ja, .nein, .nein, .nein, true⟩ = .nein ∧
+    nachzusehen ⟨false, .nein, .ja, .ja, .ja, true⟩ = .ja ∧
+    nachzusehen ⟨false, .nein, .ja, .nein, .ja, true⟩ = .nein ∧
+    nachzusehen ⟨false, .nein, .nein, .ja, .ja, true⟩ = .nein ∧
+    nachzusehen ⟨false, .nein, .ja, .ja, .offen, true⟩ = .offen ∧
+    nachsichtOhneAufschubNachRs0122912 .nein ⟨false, .nein, .ja, .ja, .ja, true⟩ = .nein ∧
+    nachsichtOhneAufschubNachRs0122912 .nein ⟨true, .nein, .ja, .ja, .ja, true⟩ = .ja ∧
+    nachsichtOhneAufschubNachRs0122912 .ja ⟨false, .nein, .ja, .ja, .ja, true⟩ = .ja ∧
     [0, 1, 3, 4].map probezeitZulaessig = [false, true, true, false] := by decide
 
+/-- Eine verbüßte Strafe wird nicht nachgesehen, auf keinem der beiden Wege (12Os34/21y). -/
+theorem smg40Verbuesst :
+    nachzusehen ⟨true, .nein, .ja, .ja, .ja, false⟩ = .nein ∧ nachzusehen ⟨false, .nein, .ja, .ja, .ja, false⟩ = .nein ∧
+    nachsichtOhneAufschubNachRs0122912 .ja ⟨false, .nein, .ja, .ja, .ja, false⟩ = .nein := by decide
+
 /-- Auch ohne Höchstgrenze im Wortlaut: Die Funktion fragt nach keiner Strafhöhe. -/
-theorem smg40KeineStrafgrenze (l : Lage) (h : l.aufschubGewaehrt = true) (hz : l.zuWiderrufen = .nein) :
-    nachzusehen l = .ja := by
+theorem smg40KeineStrafgrenze (l : Lage) (h : l.aufschubGewaehrt = true) (hz : l.zuWiderrufen = .nein)
+    (hn : l.nochZuVollziehen = true) : nachzusehen l = .ja := by
   unfold nachzusehen
-  rw [h, hz]
+  rw [h, hz, hn]
   cases l.gewoehnt.und (l.mitursaechlich.und l.erfolgSonst) <;> rfl
 
 /-- Der 14. Tag ist rechtzeitig, der nächste nicht; ein Sonntag als letzter Tag verschiebt. -/
@@ -149,7 +166,7 @@ def ergebnis (tag : Datum) (l : Lage) : Option Wertung := Geltung.ab Geltung.ab2
 
 /-- Stichtag des § 40. -/
 theorem smg40Stichtag :
-    ergebnis ⟨2010, 12, 31⟩ ⟨true, .nein, .nein, .nein, .nein⟩ = none ∧
-    ergebnis ⟨2011, 1, 1⟩ ⟨true, .nein, .nein, .nein, .nein⟩ = some .ja := by decide
+    ergebnis ⟨2010, 12, 31⟩ ⟨true, .nein, .nein, .nein, .nein, true⟩ = none ∧
+    ergebnis ⟨2011, 1, 1⟩ ⟨true, .nein, .nein, .nein, .nein, true⟩ = some .ja := by decide
 
 end AustrianLawLean.SMG.Nachsicht

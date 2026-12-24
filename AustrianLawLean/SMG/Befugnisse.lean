@@ -40,7 +40,7 @@ Keine.
 * **Abs 1 verlangt Tatsachen für Ein- oder Ausfuhr entgegen §§ 28a oder 31a am Ort der Grenzkontrolle
   (`smg43Grenzdurchsuchung`).**
 
-**Annahmen:** (1) „Auf Grund bestimmter Tatsachen anzunehmen“ ist eine Wertung. (2) Die Verweise auf §§ 170 bis 172 und
+**Annahmen:** (1) „Auf Grund bestimmter Tatsachen anzunehmen“ und ‚unverzüglich‘ sind Wertungen. (2) Die Verweise auf §§ 170 bis 172 und
 § 121 Abs 3 StPO und § 12 Abs 4 GrekoG sind nach § 45 in der jeweils geltenden Fassung zu lesen.
 
 ## Nicht modelliert
@@ -48,7 +48,6 @@ Keine.
 * Die Vorführung zum Arzt und der Umfang der Untersuchung; die Pflichten der Zollorgane nach den Maßnahmen.
 * @nicht-modelliert p43/abs1/satz2: Verweis auf § 12 Abs 4 Grenzkontrollgesetz
 * @nicht-modelliert p43/abs3/satz1: Verhältnismäßigkeit der Durchführung (geringstmögliches Maß), keine prüfbare Schwelle
-* @nicht-modelliert p43/abs3/satz2: Verfahrensschritt (unverzügliche Vorführung zum Arzt)
 * @nicht-modelliert p43/abs4: Verweis auf § 121 Abs 3 StPO
 * @nicht-modelliert p43/abs5/satz2: Verweis auf die Befugnisse der Organe des öffentlichen Sicherheitsdienstes
 * @nicht-modelliert p43/abs5/satz3: Verständigungs- und Übergabepflicht (Verfahrensschritt)
@@ -79,14 +78,15 @@ def rechtAufUntersuchung (festgenommenWegenVerdachtImKoerper suchtgift : Bool) :
 /-- § 43 Abs 2: Pflichten der Behörde gegenüber der Person, die das Recht hat.
 
     * @key p43/abs2/satz2 -/
-def belehrungsPflicht (rechtBesteht : Bool) (muendlich schriftlich unverzueglich : Bool) : Bool :=
-  !rechtBesteht || (muendlich && schriftlich && unverzueglich)
+def belehrungsPflicht (rechtBesteht : Bool) (muendlich schriftlich : Bool) (unverzueglich : Wertung) : Wertung :=
+  if !rechtBesteht then .ja else if muendlich && schriftlich then unverzueglich else .nein
 
 /-- § 43 Abs 2 dritter Satz und Abs 3: Folgen nach dem Verlangen: Protokoll, unverzügliche Vorführung zum Arzt.
 
-    * @key p43/abs2/satz3 -/
-def nachVerlangenErfuellt (rechtBesteht verlangt protokolliert unverzueglichZumArzt : Bool) : Bool :=
-  !(rechtBesteht && verlangt) || (protokolliert && unverzueglichZumArzt)
+    * @key p43/abs2/satz3
+    * @key p43/abs3/satz2 -/
+def nachVerlangenErfuellt (rechtBesteht verlangt protokolliert : Bool) (unverzueglichZumArzt : Wertung) : Wertung :=
+  if !(rechtBesteht && verlangt) then .ja else if protokolliert then unverzueglichZumArzt else .nein
 
 /-- § 43 Abs 5: Sind die Zollorgane zu Festnahme, Veranlassung der Untersuchung und Sicherstellung ermächtigt?
 
@@ -109,12 +109,12 @@ theorem smg43Grenzdurchsuchung :
 theorem smg43Recht :
     rechtAufUntersuchung true true = true ∧ rechtAufUntersuchung true false = false ∧
     rechtAufUntersuchung false true = false ∧
-    belehrungsPflicht true true true true = true ∧ belehrungsPflicht true true false true = false ∧
-    belehrungsPflicht true false true true = false ∧ belehrungsPflicht true true true false = false ∧
-    belehrungsPflicht false false false false = true ∧
-    nachVerlangenErfuellt true true true true = true ∧ nachVerlangenErfuellt true true false true = false ∧
-    nachVerlangenErfuellt true true true false = false ∧ nachVerlangenErfuellt true false false false = true ∧
-    nachVerlangenErfuellt false true false false = true := by decide
+    belehrungsPflicht true true true .ja = .ja ∧ belehrungsPflicht true true false .ja = .nein ∧
+    belehrungsPflicht true false true .ja = .nein ∧ belehrungsPflicht true true true .nein = .nein ∧
+    belehrungsPflicht true true true .offen = .offen ∧ belehrungsPflicht false false false .nein = .ja ∧
+    nachVerlangenErfuellt true true true .ja = .ja ∧ nachVerlangenErfuellt true true false .ja = .nein ∧
+    nachVerlangenErfuellt true true true .nein = .nein ∧ nachVerlangenErfuellt true true true .offen = .offen ∧
+    nachVerlangenErfuellt true false false .nein = .ja ∧ nachVerlangenErfuellt false true false .nein = .ja := by decide
 
 /-- Die Zollorgane: nur bei Mitwirkung, Verdacht und wenn die Maßnahme keinen Aufschub duldet. -/
 theorem smg43Zoll :

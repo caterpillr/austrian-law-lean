@@ -73,8 +73,8 @@ Landesverwaltungsgerichte nicht abgefragt.
 
 ## Spannungen
 
-* § 21 Abs 1 nennt Ziffern des § 44 Abs 2 in alter Zählung (siehe die Fehlerseite zu § 21 Abs 1). Dieses Modul modelliert
-  § 44 nach dem heutigen Wortlaut.
+Keine. § 21 Abs 1 nennt Ziffern des § 44 Abs 2 in alter Zählung; das ist ein Verweisfehler im Text (Fehlerseite zu § 21
+Abs 1), keine Spannung zur Rechtsprechung. Dieses Modul modelliert § 44 nach dem heutigen Wortlaut.
 
 ## Befunde
 

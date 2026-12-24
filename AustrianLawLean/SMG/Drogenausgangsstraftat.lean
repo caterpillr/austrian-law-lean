@@ -26,8 +26,9 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze je Paragraph: § 32 (3 Tref
 * OGH **RS0135483** (15Os20/25t): »Beim Verbrechen des unerlaubten Umgangs mit Drogenausgangsstoffen nach § 32 Abs 3 zweiter Fall SMG, welches den deliktspezifischen Vorsatz auf vorschriftswidrige Erzeugung von Suchtmitteln in einer die Grenzmenge (§§ 28b, 31b SMG) übersteigenden Menge voraussetzt, handelt es sich im Verhältnis zum Verbrechen des Suchtgifthandels nach § 28a Abs 1 erster Fall SMG um ein Vorbereitungsdelikt im technischen Sinn. Dieses wird durch ein in Bezug auf dieselben Drogenausgangsstoffe begangenes Verbrechen nach § 28a Abs 1 erster Fall SMG als stillschweigend subsidiär verdrängt, wenn letzteres zumindest ins Stadium des Versuchs gelangt.«
 * § 30, OGH **RS0110752** (`ECLI:AT:OGH0002:1998:RS0110752`, 14Os83/98; 13Os105/03; 14Os28/06h; 15Os45/25v; 2025-07-16): »Einfuhr und Ausfuhr von Suchtmitteln und Vorläuferstoffen bedeutet deren Verbringung über eine Staatsgrenze und ist daher auch von einem Mitgliedsstaat der Europäischen Union in einen anderen Mitgliedsstaat möglich.«
 
-Beide Verdrängungssätze sind als eigene Funktion (`verdraengtDurch28a`) modelliert; sie betreffen nur Besitz (Abs 2) und
-Abs 3 mit dem Vorsatz auf eine übersteigende Menge, nicht Abs 1. RS0110752 (Einfuhr und Ausfuhr heißt: über eine
+Beide Verdrängungssätze sind als eigene Funktion (`verdraengtDurch28a`) modelliert. Sie nennen nur den Besitz (Abs 2
+zweiter Fall) und das Einführen (Abs 3 zweiter Fall), jeweils mit dem Vorsatz auf eine übersteigende Menge; für alle
+anderen Handlungen bleibt die Verdrängung offen. RS0110752 (Einfuhr und Ausfuhr heißt: über eine
 Staatsgrenze) betrifft auch Vorläuferstoffe und ist Teil der Wertung, welche Handlung vorliegt.
 
 ## Spannungen
@@ -46,7 +47,7 @@ Keine zwischen Gesetz und Rechtsprechung gefunden.
 
 **Annahmen:** (1) Der Vorsatz ist ein Eingabewert mit drei Stufen. Vorsatz auf eine übersteigende Menge enthält den
 allgemeinen Erzeugungsvorsatz, daher erfüllt er auch Abs 1; bei mehreren Absätzen gilt die höchste Drohung. (2) Ob dieselbe
-Tat vorliegt, ist ein Eingabewert.
+Tat vorliegt und ob das Verbrechen nach § 28a ins Versuchsstadium gelangt ist, sind Wertungen.
 
 ## Nicht modelliert
 
@@ -55,7 +56,7 @@ Tat vorliegt, ist ein Eingabewert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 32, 33 SMG, OGH RS0135482, RS0135483 | `smg32Tabelle`, `smg33Nur27bis31a`
+-- Modultabelle: §§ 32, 33 SMG, OGH RS0135482, RS0135483 | `smg32Tabelle`, `smg32Verdraengung`, `smg33Nur27bis31a`
 
 namespace AustrianLawLean.SMG.Drogenausgangsstraftat
 
@@ -106,12 +107,14 @@ def ergebnis (tag : Datum) (h : Handlung) (v : Vorsatz) : Option (Option Strafdr
   Geltung.ab Geltung.abStraf2008 tag ((absatz h v).map fun n => .freiheitsstrafeMonate 0 (drohungAbs n))
 
 /-- RS0135482, RS0135483: Ein zumindest versuchtes Verbrechen nach § 28a Abs 1 erster Fall (Erzeugen) mit denselben
-    Stoffen verdrängt den Besitz nach Abs 2 und das Vorbereiten nach Abs 3.
+    Stoffen verdrängt den Besitz nach Abs 2 und das Einführen nach Abs 3. Für die übrigen Handlungen sagen die
+    Rechtssätze nichts (`offen`); ohne erfüllten Tatbestand des § 32 gibt es nichts zu verdrängen.
 
     * Rechtsprechung zu § 32. -/
-def verdraengtDurch28a (h : Handlung) (v : Vorsatz) (erzeugung28aMindestensVersucht : Bool) : Bool :=
-  erzeugung28aMindestensVersucht && (v == .erzeugungUeberGrenzmenge) &&
-    (absatz h v == some 3 || (h == .besitzen && absatz h v == some 2))
+def verdraengtDurch28a (h : Handlung) (v : Vorsatz) (erzeugung28aMindestensVersucht : Wertung) : Wertung :=
+  if (absatz h v).isNone then .nein
+  else erzeugung28aMindestensVersucht.und
+    (if v == .erzeugungUeberGrenzmenge && (h == .einfuehren || h == .besitzen) then .ja else .offen)
 
 /-! ## § 33 -/
 
@@ -136,15 +139,15 @@ inductive Schritt where
 /-- § 33: Entfällt die Strafbarkeit wegen des Finanzvergehens? `nein` heißt: nicht durch § 33.
 
     * @key p33/t1 -/
-def finanzstrafbarkeitEntfaellt (straftat : Straftat) (dieselbeTat : Bool) (schritt : Schritt) : Wertung :=
-  if straftat == .andere || !dieselbeTat then .nein
-  else match schritt with
+def finanzstrafbarkeitEntfaellt (straftat : Straftat) (dieselbeTat : Wertung) (schritt : Schritt) : Wertung :=
+  if straftat == .andere then .nein
+  else dieselbeTat.und (match schritt with
     | .schuldspruch | .vorlaeufigerRuecktritt | .vorlaeufigeEinstellung => .ja
     | .sonst => .nein
-    | .fortgesetzt => .offen
+    | .fortgesetzt => .offen)
 
 /-- § 33 am Tag der Tat. -/
-def finanzfolge (tag : Datum) (straftat : Straftat) (dieselbeTat : Bool) (schritt : Schritt) : Option Wertung :=
+def finanzfolge (tag : Datum) (straftat : Straftat) (dieselbeTat : Wertung) (schritt : Schritt) : Option Wertung :=
   Geltung.ab Geltung.abStraf2008 tag (finanzstrafbarkeitEntfaellt straftat dieselbeTat schritt)
 
 /-! ## Sätze -/
@@ -163,27 +166,37 @@ theorem smg32Beispiele :
     ergebnis ⟨2008, 1, 1⟩ .erzeugen .erzeugung = some (some (.freiheitsstrafeMonate 0 12)) ∧
     ergebnis ⟨2026, 1, 1⟩ .besitzen .erzeugungUeberGrenzmenge = some (some (.freiheitsstrafeMonate 0 24)) ∧
     ergebnis ⟨2026, 1, 1⟩ .einfuehren .erzeugungUeberGrenzmenge = some (some (.freiheitsstrafeMonate 0 60)) ∧
-    ergebnis ⟨2026, 1, 1⟩ .einfuehren .erzeugung = some none ∧
-    verdraengtDurch28a .besitzen .erzeugungUeberGrenzmenge true = true ∧
-    verdraengtDurch28a .besitzen .erzeugungUeberGrenzmenge false = false ∧
-    verdraengtDurch28a .einfuehren .erzeugungUeberGrenzmenge true = true ∧
-    verdraengtDurch28a .erwerben .erzeugungUeberGrenzmenge true = false ∧
-    verdraengtDurch28a .befoerdern .erzeugungUeberGrenzmenge true = false := by decide
+    ergebnis ⟨2026, 1, 1⟩ .einfuehren .erzeugung = some none := by decide
+
+/-- Verdrängt nur, was die Rechtssätze nennen: Besitz und Einführen mit dem Vorsatz auf eine übersteigende Menge; bei
+    anderen Handlungen offen. -/
+theorem smg32Verdraengung :
+    verdraengtDurch28a .besitzen .erzeugungUeberGrenzmenge .ja = .ja ∧
+    verdraengtDurch28a .besitzen .erzeugungUeberGrenzmenge .nein = .nein ∧
+    verdraengtDurch28a .besitzen .erzeugungUeberGrenzmenge .offen = .offen ∧
+    verdraengtDurch28a .einfuehren .erzeugungUeberGrenzmenge .ja = .ja ∧
+    verdraengtDurch28a .erwerben .erzeugungUeberGrenzmenge .ja = .offen ∧
+    verdraengtDurch28a .ausfuehren .erzeugungUeberGrenzmenge .ja = .offen ∧
+    verdraengtDurch28a .befoerdern .erzeugungUeberGrenzmenge .ja = .offen ∧
+    verdraengtDurch28a .erzeugen .erzeugung .ja = .offen ∧
+    verdraengtDurch28a .einfuehren .erzeugung .ja = .nein := by decide
 
 /-- § 33 nennt §§ 27 bis 31a; für andere Normen entfällt nichts. -/
-theorem smg33Nur27bis31a (s : Schritt) (d : Bool) : finanzstrafbarkeitEntfaellt .andere d s = .nein := rfl
+theorem smg33Nur27bis31a (s : Schritt) (d : Wertung) : finanzstrafbarkeitEntfaellt .andere d s = .nein := rfl
 
 /-- Die drei Auslöser, sonst nicht; ohne Tatidentität nie. -/
 theorem smg33Ausloeser :
-    finanzstrafbarkeitEntfaellt .s27 true .schuldspruch = .ja ∧
-    finanzstrafbarkeitEntfaellt .s28a true .vorlaeufigerRuecktritt = .ja ∧
-    finanzstrafbarkeitEntfaellt .s31a true .vorlaeufigeEinstellung = .ja ∧
-    finanzstrafbarkeitEntfaellt .s30 true .sonst = .nein ∧
-    finanzstrafbarkeitEntfaellt .s28 false .schuldspruch = .nein ∧
-    finanzfolge ⟨2007, 12, 31⟩ .s27 true .schuldspruch = none ∧
-    finanzfolge ⟨2008, 1, 1⟩ .s31 true .schuldspruch = some .ja := by decide
+    finanzstrafbarkeitEntfaellt .s27 .ja .schuldspruch = .ja ∧
+    finanzstrafbarkeitEntfaellt .s28a .ja .vorlaeufigerRuecktritt = .ja ∧
+    finanzstrafbarkeitEntfaellt .s31a .ja .vorlaeufigeEinstellung = .ja ∧
+    finanzstrafbarkeitEntfaellt .s30 .ja .sonst = .nein ∧
+    finanzstrafbarkeitEntfaellt .s28 .nein .schuldspruch = .nein ∧
+    finanzstrafbarkeitEntfaellt .s28 .offen .schuldspruch = .offen ∧
+    finanzstrafbarkeitEntfaellt .s28 .offen .sonst = .nein ∧
+    finanzfolge ⟨2007, 12, 31⟩ .s27 .ja .schuldspruch = none ∧
+    finanzfolge ⟨2008, 1, 1⟩ .s31 .ja .schuldspruch = some .ja := by decide
 
 /-- Nach einer Fortsetzung bleibt es offen. -/
-theorem smg33Fortsetzung : finanzstrafbarkeitEntfaellt .s27 true .fortgesetzt = .offen := by decide
+theorem smg33Fortsetzung : finanzstrafbarkeitEntfaellt .s27 .ja .fortgesetzt = .offen := by decide
 
 end AustrianLawLean.SMG.Drogenausgangsstraftat

@@ -49,7 +49,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.SMG.Gesundheit (Massnahme)
 
 /-- § 36 Abs 1 Satz 1: Wer stellt fest, ob die Bedingung eingehalten wird? Nur bei der ärztlichen Überwachung
-    (§ 11 Abs 2 Z 1); sonst `none`.
+    (§ 11 Abs 2 Z 1); sonst `false`.
 
     * @key p36/abs1/satz1 -/
 def bezirksverwaltungsbehoerdeStelltFest (bedingung : Massnahme) : Bool := bedingung == .aerztlicheUeberwachung

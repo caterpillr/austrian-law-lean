@@ -131,24 +131,32 @@ open Grundlagen.Wertung in
     Suchtmittel gewöhnt bist, das mit der Tat zusammenhängt, du zu einer passenden, zumutbaren und nicht aussichtslosen
     Maßnahme bereit bist und die Strafe drei Jahre nicht übersteigt. Nicht bei § 28a Abs 2 (ohne die Milderung des
     Abs 3), 4 oder 5. Gelingt es, wird die Strafe bedingt nachgesehen (§ 40 SMG). Stell den Antrag beim Gericht, bevor
-    du die Strafe antrittst, am besten gleich mit deiner Verteidigung und einer Suchtberatungsstelle. Brichst du die
+    du ins Gefängnis kommst. Bist du schon in Haft (etwa in Untersuchungshaft), dann stell ihn sofort, wenn das Urteil
+    rechtskräftig ist, bevor du in den Strafvollzug übernommen wirst; die Entscheidung darf später kommen. Hilfe geben dir
+    deine Verteidigung oder eine Suchtberatungsstelle, auch in der Haft. Brichst du die
     Therapie ab, kann der Aufschub widerrufen werden. -/
 theorem frage_therapie_statt_haft :
-    ergebnis ⟨2026, 12, 24⟩ .smg (.freiheitsstrafe 12 12) bereit .nein musterStand = some .ja ∧
-    nachzusehen ⟨true, .nein, .ja, .ja, .nein⟩ = .ja ∧
+    ergebnis ⟨2026, 12, 24⟩ nurSmg (.freiheitsstrafe 12 12) bereit .nein musterStand = some .ja ∧
+    ergebnis ⟨2026, 12, 24⟩ nurSmg (.freiheitsstrafe 12 12) bereit .nein
+      ⟨some ⟨2026, 12, 23⟩, some ⟨2026, 12, 22⟩, false⟩ = some .nein ∧
+    nachzusehen ⟨true, .nein, .ja, .ja, .nein, true⟩ = .ja ∧
     zuWiderrufen ⟨true, false⟩ .ja = .ja := by
   decide
 
 open SMG.Therapiekosten in
-/-- **Frage:** Das Gericht in Österreich hat mir eine Psychotherapie auferlegt, und ich kann sie mir nicht leisten. Wer
-    zahlt?
-    **Antwort:** Der Bund, wenn du die Therapie in einer dafür anerkannten Einrichtung (§ 15 SMG) machst, weder eine
+/-- **Frage:** Die Justiz in Österreich verlangt von mir wegen Suchtmitteln eine Psychotherapie (etwa beim vorläufigen
+    Rücktritt, beim Strafaufschub oder als Weisung), und ich kann sie mir nicht leisten. Wer zahlt?
+    **Antwort:** § 41 SMG gilt nur in diesen Fällen: bei einem vorläufigen Rücktritt oder einer Einstellung nach den §§ 35 bis
+    37 SMG, beim Aufschub nach § 39 SMG, bei gelinderen Mitteln nach § 173 Abs 5 Z 9 StPO oder bei einer Weisung wegen einer
+    Verurteilung, die mit deiner Gewöhnung an Suchtmittel zusammenhängt. Eine Therapie, die ein Gericht aus anderem Anlass
+    verlangt, fällt nicht darunter. Dann zahlt der Bund, wenn du die Therapie in einer dafür anerkannten Einrichtung (§ 15 SMG) machst, weder eine
     Versicherung noch ein Landesgesetz dafür aufkommt und die Zahlung dein Fortkommen erschweren würde (§ 41 Abs 1
     SMG). Er zahlt höchstens, was die Versicherung der öffentlich Bediensteten zahlen würde; du kannst einen
     Pauschalbeitrag leisten müssen, soweit das deinen Unterhalt nicht gefährdet. Frag die Einrichtung vor Beginn
     nach der Kostenübernahme. -/
 theorem frage_therapiekosten :
-    ergebnis ⟨2026, 12, 24⟩ (.verfahren .psychotherapie) true false true = some true ∧
+    ergebnis ⟨2026, 12, 24⟩ (.verfahren .psychotherapie) true .nein .ja = some .ja ∧
+    ergebnis ⟨2026, 12, 24⟩ .sonstiger true .nein .ja = some .nein ∧
     bundAnteilCent 100000 80000 = 80000 := by
   decide
 

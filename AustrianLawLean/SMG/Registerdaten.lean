@@ -88,7 +88,9 @@ Bundesverwaltungsgericht nicht abgefragt.
 
 ## Spannungen
 
-Keine gefunden.
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Weitergabe von Suchtmittelregister-Daten an eine andere Bezirksverwaltungsbehörde (§ 26 Abs 5):** Verboten ist die Übermittlung „an Dritte“; ob eine andere Behörde, die selbst Empfängerin nach Abs 1 sein kann, Dritte ist, sagt § 26 nicht. Das Modell gibt `offen` (`smg26Weitergabe`). Die Ausnahme in Abs 4 Satz 3 steht bei den Substitutionsdaten.
 
 ## Befunde
 
@@ -99,10 +101,13 @@ Keine gefunden.
   (`smg25AusnahmeNurPseudonym`).**
 * **Übermittlung nur an Bezirksverwaltungsbehörden (`smg26NurBvb`):** Gesundheitsbehörden bekommen die Daten nach § 24a
   Abs 2 und 3, Strafbehörden die nach Abs 2a; nie die Angaben nach § 24a Abs 3 Z 5 und 6. Die Weitergabe an Dritte ist
-  unzulässig, außer das SMG sagt etwas anderes (nur die Weitergabe durch Gesundheitsbehörden gegen Mehrfachbehandlung).
+  unzulässig, außer das SMG sagt etwas anderes: Gegen Mehrfachbehandlung dürfen die Gesundheitsbehörden die Daten aus dem
+  Substitutionsregister an andere Gesundheitsbehörden, Ärzte oder Apotheker geben, nicht die aus dem Suchtmittelregister
+  (`smg26Weitergabe`).
 
 **Annahmen:** (1) Fristende nach Jahren und Monaten mit `Datum.plusJahre`/`plusMonate` (Monatsende abgeschnitten); § 25
-sagt nichts über Wochenenden. (2) ‚Im Einzelfall wesentliche Voraussetzung‘ und ‚erforderlich‘ sind Wertungen.
+sagt nichts über Wochenenden. (2) ‚Im Einzelfall wesentliche Voraussetzung‘, ‚erforderlich‘ und die Garantien nach Art 89
+Abs 1 DSGVO sind Wertungen.
 
 ## Nicht modelliert
 
@@ -112,6 +117,7 @@ sagt nichts über Wochenenden. (2) ‚Im Einzelfall wesentliche Voraussetzung‘
 * @nicht-modelliert p25/abs1/satz1: Einrichtungspflicht und Verantwortlichkeit
 * @nicht-modelliert p25/abs2/satz1: Ermächtigung zur gemeinsamen Verantwortung (Ermessen)
 * @nicht-modelliert p25/abs2/s1: Pflichten aller Verantwortlichen nach der DSGVO
+* @nicht-modelliert p25/abs10/s1: Verweis „Die Absätze 5 bis 8 sind anzuwenden“; die Abs 5 bis 8 rechnet `onlineZugriffErlaubt` nur für den Online-Zugriff
 * @nicht-modelliert p25/abs3/satz1: Ermessen, die Online-Übermittlung zu bestimmen
 * @nicht-modelliert p25/abs3/z1: Teil des Ermessens nach Abs 3
 * @nicht-modelliert p25/abs3/z2: Teil des Ermessens nach Abs 3
@@ -133,7 +139,7 @@ sagt nichts über Wochenenden. (2) ‚Im Einzelfall wesentliche Voraussetzung‘
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24d, 25, 26, 26a SMG | `smg25LoeschfristGrenze`, `smg25AusnahmeNurPseudonym`, `smg26NurBvb`
+-- Modultabelle: §§ 24d, 25, 26, 26a SMG | `smg25LoeschfristGrenze`, `smg25AusnahmeNurPseudonym`, `smg26NurBvb`, `smg26Weitergabe`
 
 namespace AustrianLawLean.SMG.Registerdaten
 
@@ -180,7 +186,8 @@ inductive Rolle where
   | verwaltungsstrafbehoerde
   deriving DecidableEq, Repr
 
-/-- Wer außer dem Ministerium Verantwortlicher bei gemeinsamer Verantwortung ist: nach Daten und Rolle.
+/-- Wer außer dem Ministerium Verantwortlicher bei gemeinsamer Verantwortung ist: Behörden, die dem Register Daten
+    online übermitteln oder daraus online abfragen (`onlineZugriff`), nach Daten und Rolle.
 
     * @key p25/abs2/satz2
     * @key p25/abs2/satz3
@@ -188,8 +195,8 @@ inductive Rolle where
     * @key p25/abs2/z1/lita
     * @key p25/abs2/z1/litb
     * @key p25/abs2/z2 -/
-def mitverantwortlich (r : Rolle) (d : Daten) : Bool :=
-  match r, d with
+def mitverantwortlich (r : Rolle) (d : Daten) (onlineZugriff : Bool) : Bool :=
+  onlineZugriff && match r, d with
   | .verwaltungsstrafbehoerde, .paragraf24aAbs2a => true
   | .gesundheitsbehoerde, .paragraf24aAbs2 => true
   | .gesundheitsbehoerde, .paragraf24aAbs3 _ => true
@@ -219,8 +226,7 @@ inductive Zugriffszweck where
     * @key p25/abs10/satz1
     * @key p25/abs10/z1
     * @key p25/abs10/z2
-    * @key p25/abs10/z3
-    * @key p25/abs10/s1 -/
+    * @key p25/abs10/z3 -/
 def ministeriumZugriff (z : Zugriffszweck) (erforderlich : Wertung) : Wertung :=
   match z with
   | .dsgvoPflichten | .ersuchenDerGesundheitsbehoerde => erforderlich
@@ -233,25 +239,33 @@ def ministeriumZugriff (z : Zugriffszweck) (erforderlich : Wertung) : Wertung :=
 def loeschenBis (einlangen : Datum) : Datum := Datum.plusJahre einlangen 5
 
 /-- § 25 Abs 14: Entfällt die Löschpflicht, weil die Daten für die Auswertung nach § 24d erforderlich sind und
-    ausschließlich pseudonymisiert verarbeitet werden?
+    ausschließlich pseudonymisiert verarbeitet werden? Gilt für die Fristen nach Abs 11 und 13.
 
     * @key p25/abs14/satz1 -/
-def loeschAusnahme (fuerAuswertungErforderlich nurPseudonymisiert : Bool) : Bool :=
-  fuerAuswertungErforderlich && nurPseudonymisiert
+def loeschAusnahme (fuerAuswertungErforderlich : Wertung) (nurPseudonymisiert : Bool) : Wertung :=
+  if nurPseudonymisiert then fuerAuswertungErforderlich else .nein
 
-/-- Muss am Tag `heute` gelöscht sein (Suchtmittelregister)? -/
-def suchtmittelLoeschungFaellig (einlangen heute : Datum) (auswertung pseudonym : Bool) : Bool :=
-  !loeschAusnahme auswertung pseudonym && Datum.lt (loeschenBis einlangen) heute
+/-- Muss am Tag `heute` gelöscht sein (Suchtmittelregister, Abs 11 mit Abs 14)? -/
+def suchtmittelLoeschungFaellig (einlangen heute : Datum) (auswertung : Wertung) (pseudonym : Bool) : Wertung :=
+  if Datum.lt (loeschenBis einlangen) heute then (loeschAusnahme auswertung pseudonym).nicht else .nein
 
 /-- Anlass zum Löschen im Substitutionsregister. -/
 inductive Loeschanlass where
   /-- Meldung des Behandlungsendes, mit dem Tag des Einlangens. -/
   | behandlungsEnde (einlangen : Datum) (fortsetzungGemeldet : Option Datum)
-  | tod
+  /-- Tod, mit dem Tag des Bekanntwerdens. -/
+  | tod (bekannt : Datum)
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 13: der letzte Tag für die Löschung; `none`: keine Löschung aus diesem Anlass (andere Stelle führt
-    weiter). Beim Tod ist unverzüglich zu löschen (Tag `bekannt`).
+/-- Die Löschpflicht im Substitutionsregister: ob sie besteht (Abs 13 mit der Ausnahme des Abs 14) und bis wann. -/
+structure Loeschpflicht where
+  besteht : Wertung
+  /-- Letzter Tag der Löschung; `none`: keine Löschung. -/
+  bisSpaetestens : Option Datum
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 13 ohne die Ausnahme: der letzte Tag für die Löschung; `none`: keine Löschung aus diesem Anlass (ein anderer
+    Arzt führt weiter). Beim Tod ist unverzüglich zu löschen (Tag des Bekanntwerdens).
 
     * @key p25/abs13/satz1
     * @key p25/abs13/z1
@@ -259,14 +273,23 @@ inductive Loeschanlass where
     * @key p25/abs13/s1/satz1
     * @key p25/abs13/s1/satz2
     * @key p25/abs13/s1/satz3 -/
-def substitutionLoeschenBis (a : Loeschanlass) (bekannt : Datum) : Option Datum :=
-  match a with
+def substitutionFrist : Loeschanlass → Option Datum
   | .behandlungsEnde e f =>
     let bis := Datum.plusMonate e 6
     match f with
     | some t => if Datum.le t bis then none else some bis
     | none => some bis
-  | .tod => some bekannt
+  | .tod bekannt => some bekannt
+
+/-- § 25 Abs 13 mit Abs 14: Löschpflicht und Frist im Substitutionsregister.
+
+    * @key p25/abs14/satz1 -/
+def substitutionLoeschpflicht (a : Loeschanlass) (auswertung : Wertung) (pseudonym : Bool) : Loeschpflicht :=
+  match substitutionFrist a with
+  | none => ⟨.nein, none⟩
+  | some d =>
+    let b := (loeschAusnahme auswertung pseudonym).nicht
+    ⟨b, if b == .nein then none else some d⟩
 
 /-- Merkmale, die nicht pseudonymisiert werden. -/
 inductive Merkmal where
@@ -304,11 +327,11 @@ def ausgeschlossenAbs12 : Recht → Bool
 /-- § 24d Abs 3: bei Forschung und Statistik (mit den Garantien nach Art 89 Abs 1) Art 15, 16, 18 und 21.
 
     * @key p24d/abs3 -/
-def ausgeschlossen24d (forschungOderStatistik garantienNachArt89 : Bool) (r : Recht) : Bool :=
-  forschungOderStatistik && garantienNachArt89 &&
-    (match r with
+def ausgeschlossen24d (forschungOderStatistik : Bool) (garantienNachArt89 : Wertung) (r : Recht) : Wertung :=
+  if forschungOderStatistik && (match r with
      | .art15 | .art16 | .art18 | .art21 => true
      | _ => false)
+  then garantienNachArt89 else .nein
 
 /-- § 24d Abs 1: Darf das Ministerium die gemeldeten Daten für Analysen verarbeiten? Zweck und keine
     personenbezogenen Ergebnisse.
@@ -357,15 +380,26 @@ inductive Empfaenger where
   | dritter
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 4 Satz 3 und Abs 5: Weitergabe durch die Gesundheitsbehörde, nur zur Hintanhaltung der
-    Mehrfachbehandlung eines Suchtkranken. `nein` heißt: nach § 26 unzulässig (andere Bestimmungen des SMG bleiben).
+/-- Aus welchem Register die Behörde die Daten erhalten hat. -/
+inductive Herkunft where
+  | suchtmittelregister
+  | substitutionsregister
+  deriving DecidableEq, Repr
+
+/-- § 26 Abs 4 Satz 3 und Abs 5: Weitergabe durch die Gesundheitsbehörde. Satz 3 erlaubt sie nur für die Daten aus dem
+    Substitutionsregister, nur an Gesundheitsbehörden, Ärzte oder Apotheker und nur zur Hintanhaltung der
+    Mehrfachbehandlung eines Suchtkranken. Sonst gilt das Verbot der Übermittlung an Dritte (Abs 5); bei Daten aus dem
+    Suchtmittelregister und einer anderen Gesundheitsbehörde bleibt offen, ob sie Dritte ist. `nein` heißt: nach § 26
+    unzulässig (andere Bestimmungen des SMG bleiben).
 
     * @key p26/abs4/satz3
     * @key p26/abs5 -/
-def weitergabe (e : Empfaenger) (gegenMehrfachbehandlung : Wertung) : Wertung :=
-  match e with
-  | .dritter => .nein
-  | _ => gegenMehrfachbehandlung
+def weitergabe (h : Herkunft) (e : Empfaenger) (gegenMehrfachbehandlung : Wertung) : Wertung :=
+  match h, e with
+  | _, .dritter => .nein
+  | .substitutionsregister, _ => gegenMehrfachbehandlung
+  | .suchtmittelregister, .gesundheitsbehoerde => .offen
+  | .suchtmittelregister, _ => .nein
 
 /-- Der heutige Wortlaut am Tag `tag` (§§ 24d, 25: seit 25. 5. 2018); davor keine Antwort. -/
 def eintragungAm (tag : Datum) (d : Daten) : Option Ziel := Geltung.ab Geltung.ab2018 tag (eintragung d)
@@ -375,18 +409,23 @@ def eintragungAm (tag : Datum) (d : Daten) : Option Ziel := Geltung.ab Geltung.a
 /-- Fünf Jahre ab Einlangen; am letzten Tag noch nicht fällig. -/
 theorem smg25LoeschfristGrenze :
     loeschenBis ⟨2020, 3, 1⟩ = ⟨2025, 3, 1⟩ ∧
-    suchtmittelLoeschungFaellig ⟨2020, 3, 1⟩ ⟨2025, 3, 1⟩ false false = false ∧
-    suchtmittelLoeschungFaellig ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ false false = true ∧
-    substitutionLoeschenBis (.behandlungsEnde ⟨2026, 1, 15⟩ none) ⟨2026, 1, 15⟩ = some ⟨2026, 7, 15⟩ ∧
-    substitutionLoeschenBis (.behandlungsEnde ⟨2026, 1, 15⟩ (some ⟨2026, 7, 15⟩)) ⟨2026, 1, 15⟩ = none ∧
-    substitutionLoeschenBis (.behandlungsEnde ⟨2026, 1, 15⟩ (some ⟨2026, 7, 16⟩)) ⟨2026, 1, 15⟩ = some ⟨2026, 7, 15⟩ ∧
-    substitutionLoeschenBis .tod ⟨2026, 3, 3⟩ = some ⟨2026, 3, 3⟩ := by decide
+    suchtmittelLoeschungFaellig ⟨2020, 3, 1⟩ ⟨2025, 3, 1⟩ .nein false = .nein ∧
+    suchtmittelLoeschungFaellig ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ .nein false = .ja ∧
+    substitutionFrist (.behandlungsEnde ⟨2026, 1, 15⟩ none) = some ⟨2026, 7, 15⟩ ∧
+    substitutionFrist (.behandlungsEnde ⟨2026, 1, 15⟩ (some ⟨2026, 7, 15⟩)) = none ∧
+    substitutionFrist (.behandlungsEnde ⟨2026, 1, 15⟩ (some ⟨2026, 7, 16⟩)) = some ⟨2026, 7, 15⟩ ∧
+    substitutionFrist (.tod ⟨2026, 3, 3⟩) = some ⟨2026, 3, 3⟩ := by decide
 
-/-- Die Ausnahme verlangt Erforderlichkeit und Pseudonymisierung zugleich. -/
+/-- Die Ausnahme verlangt Erforderlichkeit und Pseudonymisierung zugleich, in beiden Registern. -/
 theorem smg25AusnahmeNurPseudonym :
-    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ true true = false ∧
-    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ true false = true ∧
-    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false true = true ∧
+    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .ja true = .nein ∧
+    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .ja false = .ja ∧
+    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .nein true = .ja ∧
+    suchtmittelLoeschungFaellig ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ .offen true = .offen ∧
+    substitutionLoeschpflicht (.tod ⟨2026, 3, 3⟩) .ja true = ⟨.nein, none⟩ ∧
+    substitutionLoeschpflicht (.tod ⟨2026, 3, 3⟩) .ja false = ⟨.ja, some ⟨2026, 3, 3⟩⟩ ∧
+    substitutionLoeschpflicht (.tod ⟨2026, 3, 3⟩) .offen true = ⟨.offen, some ⟨2026, 3, 3⟩⟩ ∧
+    substitutionLoeschpflicht (.behandlungsEnde ⟨2026, 1, 15⟩ (some ⟨2026, 2, 1⟩)) .nein false = ⟨.nein, none⟩ ∧
     [Merkmal.geschlecht, .geburtsjahr, .geburtsstaat, .staatsbuergerschaft, .meldebezirk, .name, .anschrift,
       .geburtsdatum].map bleibtKlar = [true, true, true, true, true, false, false, false] ∧
     auftragsverarbeiterDarf false true = true ∧ auftragsverarbeiterDarf true true = false ∧
@@ -399,24 +438,27 @@ theorem smg25Eintragung :
     = [.suchtmittelregister, .suchtmittelregister, .suchtmittelregister, .statistikRegister, .suchtmittelregister,
        .suchtmittelregister, .nichtGenannt, .substitutionsregister, .statistikRegister] ∧
     eintragung (.paragraf24aAbs3 0) = .nichtGenannt ∧ eintragung (.paragraf24aAbs3 1) = .suchtmittelregister ∧
-    mitverantwortlich .gesundheitsbehoerde .paragraf24aAbs2 = true ∧
-    mitverantwortlich .gesundheitsbehoerde (.paragraf24aAbs3 1) = true ∧
-    mitverantwortlich .gesundheitsbehoerde .paragraf24bAbs1 = true ∧
-    mitverantwortlich .gesundheitsbehoerde .paragraf24bAbs2 = true ∧
+    mitverantwortlich .gesundheitsbehoerde .paragraf24aAbs2 true = true ∧
+    mitverantwortlich .gesundheitsbehoerde .paragraf24aAbs2 false = false ∧
+    mitverantwortlich .gesundheitsbehoerde (.paragraf24aAbs3 1) true = true ∧
+    mitverantwortlich .gesundheitsbehoerde .paragraf24bAbs1 true = true ∧
+    mitverantwortlich .gesundheitsbehoerde .paragraf24bAbs2 true = true ∧
     eintragungAm ⟨2018, 5, 24⟩ .paragraf24bAbs1 = none ∧
     eintragungAm ⟨2018, 5, 25⟩ .paragraf24bAbs1 = some .substitutionsregister ∧
-    mitverantwortlich .verwaltungsstrafbehoerde .paragraf24aAbs2a = true ∧
-    mitverantwortlich .verwaltungsstrafbehoerde .paragraf24bAbs1 = false ∧
-    mitverantwortlich .gesundheitsbehoerde .paragraf24aAbs2a = false ∧
+    mitverantwortlich .verwaltungsstrafbehoerde .paragraf24aAbs2a true = true ∧
+    mitverantwortlich .verwaltungsstrafbehoerde .paragraf24aAbs2a false = false ∧
+    mitverantwortlich .verwaltungsstrafbehoerde .paragraf24bAbs1 true = false ∧
+    mitverantwortlich .gesundheitsbehoerde .paragraf24aAbs2a true = false ∧
     onlineZugriffErlaubt true true true = true ∧ onlineZugriffErlaubt false true true = false ∧
     onlineZugriffErlaubt true false true = false ∧ onlineZugriffErlaubt true true false = false := by decide
 
 /-- Rechte und Zwecke. -/
 theorem smg25Rechte :
     [Recht.art13, .art14, .art15, .art16, .art18, .art21].map ausgeschlossenAbs12 = [true, true, false, false, true, true] ∧
-    [Recht.art13, .art14, .art15, .art16, .art18, .art21].map (ausgeschlossen24d true true)
-      = [false, false, true, true, true, true] ∧
-    ausgeschlossen24d true false .art15 = false ∧ ausgeschlossen24d false true .art15 = false ∧
+    [Recht.art13, .art14, .art15, .art16, .art18, .art21].map (ausgeschlossen24d true .ja)
+      = [.nein, .nein, .ja, .ja, .ja, .ja] ∧
+    ausgeschlossen24d true .nein .art15 = .nein ∧ ausgeschlossen24d false .ja .art15 = .nein ∧
+    ausgeschlossen24d true .offen .art15 = .offen ∧ ausgeschlossen24d true .offen .art13 = .nein ∧
     ministeriumZugriff .dsgvoPflichten .ja = .ja ∧ ministeriumZugriff .sonstiger .ja = .nein ∧
     ministeriumZugriff (.vollzugDerVerkehrsvorschriften false) .ja = .nein ∧
     ministeriumZugriff (.vollzugDerVerkehrsvorschriften true) .ja = .ja ∧
@@ -439,8 +481,17 @@ theorem smg26NurBvb :
     uebermittlungSubstitution true .gesundheitsbehoerde .paragraf24bAbs2 .ja = .nein ∧
     uebermittlungSubstitution true .verwaltungsstrafbehoerde .paragraf24bAbs1 .ja = .nein ∧
     uebermittlungSubstitution false .gesundheitsbehoerde .paragraf24bAbs1 .ja = .nein ∧
-    weitergabe .arzt .ja = .ja ∧ weitergabe .apotheker .nein = .nein ∧ weitergabe .gesundheitsbehoerde .offen = .offen ∧
-    weitergabe .dritter .ja = .nein := by decide
+    uebermittlungSubstitution true .gesundheitsbehoerde .paragraf24bAbs1 .offen = .offen := by decide
+
+/-- Weitergabe nach Herkunft: Substitutionsdaten gegen Mehrfachbehandlung an Behörden, Ärzte und Apotheker;
+    Suchtmittelregister-Daten nicht an Ärzte oder Apotheker. -/
+theorem smg26Weitergabe :
+    weitergabe .substitutionsregister .arzt .ja = .ja ∧ weitergabe .substitutionsregister .apotheker .nein = .nein ∧
+    weitergabe .substitutionsregister .gesundheitsbehoerde .offen = .offen ∧
+    weitergabe .substitutionsregister .dritter .ja = .nein ∧
+    weitergabe .suchtmittelregister .arzt .ja = .nein ∧ weitergabe .suchtmittelregister .apotheker .ja = .nein ∧
+    weitergabe .suchtmittelregister .dritter .ja = .nein ∧
+    weitergabe .suchtmittelregister .gesundheitsbehoerde .ja = .offen := by decide
 
 /-- § 26 Abs 1 bis 3 am Tag der Übermittlung; vor dem 1. August 2017 keine Antwort. -/
 def uebermittlungSuchtmittelAm (tag : Datum) (anBvb : Bool) (r : Rolle) (d : Daten) (wesentlich : Wertung) :
@@ -453,16 +504,17 @@ def uebermittlungSubstitutionAm (tag : Datum) (anBvb : Bool) (r : Rolle) (d : Da
   Geltung.ab Geltung.ab2017 tag (uebermittlungSubstitution anBvb r d wesentlich)
 
 /-- § 26 Abs 4 Satz 3 und Abs 5 am Tag der Weitergabe. -/
-def weitergabeAm (tag : Datum) (e : Empfaenger) (gegenMehrfachbehandlung : Wertung) : Option Wertung :=
-  Geltung.ab Geltung.ab2017 tag (weitergabe e gegenMehrfachbehandlung)
+def weitergabeAm (tag : Datum) (h : Herkunft) (e : Empfaenger) (gegenMehrfachbehandlung : Wertung) : Option Wertung :=
+  Geltung.ab Geltung.ab2017 tag (weitergabe h e gegenMehrfachbehandlung)
 
 /-- § 25 Abs 11 und 14 am Tag der Prüfung; vor dem 25. Mai 2018 keine Antwort. -/
-def suchtmittelLoeschungAm (einlangen heute : Datum) (auswertung pseudonym : Bool) : Option Bool :=
+def suchtmittelLoeschungAm (einlangen heute : Datum) (auswertung : Wertung) (pseudonym : Bool) : Option Wertung :=
   Geltung.ab Geltung.ab2018 heute (suchtmittelLoeschungFaellig einlangen heute auswertung pseudonym)
 
-/-- § 25 Abs 13 für ein Bekanntwerden am Tag `bekannt`. -/
-def substitutionLoeschungAm (a : Loeschanlass) (bekannt : Datum) : Option (Option Datum) :=
-  Geltung.ab Geltung.ab2018 bekannt (substitutionLoeschenBis a bekannt)
+/-- § 25 Abs 13 und 14 am Tag der Prüfung `heute`; vor dem 25. Mai 2018 keine Antwort. -/
+def substitutionLoeschungAm (heute : Datum) (a : Loeschanlass) (auswertung : Wertung) (pseudonym : Bool) :
+    Option Loeschpflicht :=
+  Geltung.ab Geltung.ab2018 heute (substitutionLoeschpflicht a auswertung pseudonym)
 
 /-- Die Stichtage der Übermittlung und der Löschung. -/
 theorem smg26Stichtage :
@@ -470,11 +522,13 @@ theorem smg26Stichtage :
     uebermittlungSuchtmittelAm ⟨2017, 8, 1⟩ true .gesundheitsbehoerde .paragraf24aAbs2 .ja = some .ja ∧
     uebermittlungSubstitutionAm ⟨2017, 7, 31⟩ true .gesundheitsbehoerde .paragraf24bAbs1 .ja = none ∧
     uebermittlungSubstitutionAm ⟨2017, 8, 1⟩ true .gesundheitsbehoerde .paragraf24bAbs1 .ja = some .ja ∧
-    suchtmittelLoeschungAm ⟨2012, 1, 1⟩ ⟨2018, 5, 25⟩ true true = some false ∧
-    weitergabeAm ⟨2017, 7, 31⟩ .arzt .ja = none ∧ weitergabeAm ⟨2017, 8, 1⟩ .arzt .ja = some .ja ∧
-    suchtmittelLoeschungAm ⟨2012, 1, 1⟩ ⟨2018, 5, 24⟩ false false = none ∧
-    suchtmittelLoeschungAm ⟨2012, 1, 1⟩ ⟨2018, 5, 25⟩ false false = some true ∧
-    substitutionLoeschungAm .tod ⟨2018, 5, 24⟩ = none ∧
-    substitutionLoeschungAm .tod ⟨2018, 5, 25⟩ = some (some ⟨2018, 5, 25⟩) := by decide
+    suchtmittelLoeschungAm ⟨2012, 1, 1⟩ ⟨2018, 5, 25⟩ .ja true = some .nein ∧
+    weitergabeAm ⟨2017, 7, 31⟩ .substitutionsregister .arzt .ja = none ∧
+    weitergabeAm ⟨2017, 8, 1⟩ .substitutionsregister .arzt .ja = some .ja ∧
+    suchtmittelLoeschungAm ⟨2012, 1, 1⟩ ⟨2018, 5, 24⟩ .nein false = none ∧
+    suchtmittelLoeschungAm ⟨2012, 1, 1⟩ ⟨2018, 5, 25⟩ .nein false = some .ja ∧
+    substitutionLoeschungAm ⟨2018, 5, 24⟩ (.tod ⟨2018, 5, 24⟩) .nein false = none ∧
+    substitutionLoeschungAm ⟨2018, 5, 25⟩ (.tod ⟨2018, 5, 25⟩) .nein false
+      = some ⟨.ja, some ⟨2018, 5, 25⟩⟩ := by decide
 
 end AustrianLawLean.SMG.Registerdaten

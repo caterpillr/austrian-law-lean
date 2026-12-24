@@ -81,8 +81,11 @@ neu abgefragt; `StPO.UebergangStrafbestimmungen2001Bis2009` hat dazu (»BGBl. I 
 RS0118097 eingearbeitet. VwGH und VfGH nicht abgefragt.
 * § 48, OGH **RS0124408** (`ECLI:AT:OGH0002:2008:RS0124408`, 12Os94/08b; 12Os102/08d; 15Os71/09v; 2009-08-19): »Die Übergangsbestimmung des § 48 SMG, der durch die SMG-Novelle 2007 (BGBl I 2007/110) unberührt blieb, ist auf diese Novelle anzuwenden. Unter den in § 48 erster Satz SMG erwähnten ‚Strafbestimmungen dieses Bundesgesetzes‘ sind auch die gerichtlichen Verfahrensbestimmungen des SMG (§§ 35 ff SMG) zu zählen. Darauf deutet auch die Überschrift des 4. Abschnitts (das sind die §§ 33 bis 42 SMG) im 5. Hauptstück (‚Weitere strafrechtliche Bestimmungen‘) hin.«
 
-RS0124408: § 48 gilt auch für die SMG-Novelle 2007, und „Strafbestimmungen“ umfasst die §§ 35 ff. Ob es für jede spätere
-Novelle ebenso ist, sagt der Rechtssatz nicht.
+RS0124408: § 48 gilt auch für die SMG-Novelle 2007 (in Kraft seit 1. Jänner 2008), und „Strafbestimmungen“ umfasst die
+§§ 35 ff; gerechnet als `rechtNach48Novelle2007`. Ob es für jede spätere Novelle ebenso ist, sagt der Rechtssatz nicht.
+* § 48, OGH **RS0124177** (`ECLI:AT:OGH0002:2008:RS0124177`, 15Os102/08a und weitere; 2011-10-18): § 27 Abs 2 iVm Abs 1 SMG
+  idF BGBl I 2007/110 als günstigere Bestimmung (nach § 48 SMG mit § 61 StGB); das Ergebnis eines Günstigkeitsvergleichs ist
+  im Modell Eingabewert.
 
 ## Spannungen
 
@@ -179,6 +182,13 @@ def rechtNach48 (urteil : Option Datum) (erfolg : Option Rechtsmittelerfolg) (ve
     Option Recht :=
   rechtNachArt10 inkraft1998 urteil erfolg vergleich
 
+/-- RS0124408: § 48 ist auch auf die SMG-Novelle 2007 (in Kraft 1. Jänner 2008) anzuwenden, samt den §§ 35 ff.
+
+    * Rechtsprechung zu § 48. -/
+def rechtNach48Novelle2007 (urteil : Option Datum) (erfolg : Option Rechtsmittelerfolg) (vergleich : Option Guenstigkeit) :
+    Option Recht :=
+  rechtNachArt10 Geltung.abStraf2008 urteil erfolg vergleich
+
 /-- Art. 10 der SMG-Novelle 2002.
 
     * @key art10/t1/satz1
@@ -194,6 +204,9 @@ theorem smg48UrteilVorInkrafttreten :
     rechtNach48 (some ⟨1998, 1, 1⟩) none none = none ∧
     rechtNach48 (some ⟨1997, 12, 31⟩) (some .wiederaufnahme) none = none ∧
     rechtNachArt10Smg (some ⟨2002, 9, 30⟩) none none = some .altes ∧
-    rechtNachArt10Smg (some ⟨2002, 10, 1⟩) none none = none := by decide
+    rechtNachArt10Smg (some ⟨2002, 10, 1⟩) none none = none ∧
+    rechtNach48Novelle2007 (some ⟨2007, 12, 31⟩) none none = some .altes ∧
+    rechtNach48Novelle2007 (some ⟨2008, 1, 1⟩) none none = none ∧
+    rechtNach48Novelle2007 (some ⟨2007, 12, 31⟩) (some .wiederaufnahme) none = none := by decide
 
 end AustrianLawLean.SMG.Uebergang
