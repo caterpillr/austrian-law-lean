@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Vollendung
 # Notariatskandidaten: Verwendung, Vertretung des Notars und Streichung (§§ 118, 118a NO)
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 118 (`NOR40097925`) seit 1. Juli 2008, § 118a (`NOR40156007`) seit 1. Jänner 2014.
-Die Funktionen zu § 118 antworten ab 1. Juli 2008, die zu § 118a für Umstände ab 1. Jänner 2014 (davor führte die Berufung über § 138); davor `none`.
+Die Funktionen zu § 118 antworten ab 1. Juli 2008, die zu § 118a für Stichtage ab 1. Jänner 2014 (davor führte die Berufung über § 138); davor `none`.
 
 Zitate:
 * **§ 118 NO:**
@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026: `NO §118` (Justiz, 4 Rechtssätze), `NO §118a` (Justiz 1, VwGH 4, Rechtssätze). Volltextsuche Justiz ‚Notariatskandidat UND Streichung‘: 0 Treffer.
-* **RS0070846** (`ECLI:AT:OGH0002:1974:RS0070846`): »Auf Streichung aus der Verzeichnis der Notariatskandidaten wegen eines Disziplinardeliktes kann nur dann erkannt werden, wenn dieses annähernd so schwer wiegt«. Betrifft die Disziplinarstrafe (lit h); wird nicht gerechnet.
+* **RS0070846** (`ECLI:AT:OGH0002:1974:RS0070846`): »Auf Streichung aus der Verzeichnis der Notariatskandidaten wegen eines Disziplinardeliktes kann nur dann erkannt werden, wenn dieses annähernd so schwer wiegt, wie eine strafgerichtliche Verurteilung im Sinne des § 118 a Abs 1 lit f NO oder ein Sachverhalt, der das Dienstgericht zu einem Beschluß im Sinne der §§ 118 a Abs 1 lit h, 169 Abs 2, 170 a NO veranlassen müßte.« Betrifft die Disziplinarstrafe (lit h); wird nicht gerechnet.
 * VwGH 99/10/0024 (`ECLI:AT:VWGH:1999:1999100024.X01`): eine Wiederaufnahme der praktischen Verwendung »beseitigt den Streichungsgrund des § 118a Abs 1 lit a NO nicht rückwirkend«, sondern begründet bei Vorliegen der sonstigen Voraussetzungen die neuerliche Eintragung. Dazu `streichung118a` (lit a: die Anzeige genügt).
 * VwGH 99/10/0024 (`ECLI:AT:VWGH:1999:1999100024.X02`): maßgeblich für ‚praktische Verwendung‘ ist die tatsächliche Tätigkeit in Eingliederung in die Kanzlei.
 * VwGH 0457/67 (`ECLI:AT:VWGH:1967:1967000457.X02`): wer sich nur die Möglichkeit eines Berufswechsels vorbehält, aber tatsächlich und ausschließlich im Notariat arbeitet, ist nicht wegen Scheinpraxis zu streichen. Ergangen zur früheren Fassung.
@@ -61,6 +61,7 @@ Abgefragt am 24. Dezember 2026: `NO §118` (Justiz, 4 Rechtssätze), `NO §118a`
 ## Annahmen
 
 * Zeiten der praktischen Verwendung werden in vollen Monaten gezählt; 18, 60 und 120 Monate.
+* **Lesart:** Bei lit a ist der für die Streichung maßgebende Umstand (Abs 2) der Tag, an dem Austritt oder Unterbrechung angezeigt wird.
 * Die ‚fünfjährige praktische Verwendung‘ der lit i ist erreicht, wenn 60 Monate zurückgelegt sind; eine Prüfung, die bis zum Ablauf bestanden war, zählt.
 
 ## Nicht modelliert
@@ -128,12 +129,12 @@ def vertretung118 (stichtag : Datum) (v : Vertretung118) : Option Befugnis118 :=
 
 /-- § 118 Abs 2 lit b NO: Die Urkunde aus einem solchen Geschäft ist ohne Unterschrift des Notars nicht rechtswirksam; vorausgesetzt ist die Befugnis nach Abs 2.
     Mit ihr sagt die Stelle nichts über die
-    Wirksamkeit (`offen`); für andere Geschäfte gibt es keine Antwort (`none`).
+    Wirksamkeit (`offen`); ebenso für andere Geschäfte (`offen`).
     @key 10001677/p118/abs2/litb -/
-def urkundeWirksam118 (g : Geschaeft118) (unterschriftNotar : Bool) : Option Wertung :=
+def urkundeWirksam118 (g : Geschaeft118) (unterschriftNotar : Bool) : Wertung :=
   match g with
-  | .wie56gog => some (if unterschriftNotar then .offen else .nein)
-  | _ => none
+  | .wie56gog => if unterschriftNotar then .offen else .nein
+  | _ => .offen
 
 /-- Eine Nebentätigkeit des Kandidaten. -/
 inductive Nebentaetigkeit118 where
@@ -243,7 +244,7 @@ theorem vertretung_grenze_118 :
 
 /-- Urkunden nach lit b ohne Unterschrift des Notars sind nicht wirksam; für andere Geschäfte sagt die Stelle nichts. Rechtsanwalts- und Gerichtspraxis sind daneben untersagt. -/
 theorem urkunde_und_nebentaetigkeit_118 :
-    urkundeWirksam118 .wie56gog false = some .nein ∧ urkundeWirksam118 .wie56gog true = some .offen ∧ urkundeWirksam118 .nach5 false = none ∧
+    urkundeWirksam118 .wie56gog false = .nein ∧ urkundeWirksam118 .wie56gog true = .offen ∧ urkundeWirksam118 .nach5 false = .offen ∧
     untersagt118 .rechtsanwaltspraxis = .ja ∧ untersagt118 .gerichtspraxis = .ja ∧ untersagt118 (.dienst .nein) = .nein ∧ untersagt118 (.dienst .offen) = .offen := by
   decide
 

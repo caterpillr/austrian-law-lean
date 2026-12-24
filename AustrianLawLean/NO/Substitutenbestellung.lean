@@ -65,7 +65,7 @@ Abgefragt am 24. Dezember 2026: `NO §119` (Justiz, 2 Rechtssätze), `NO §120` 
 ## Befunde
 
 * Ob ein Notar- oder Notariatssubstitut bestellt wird, folgt aus der Lage: Verhinderung (Urlaub, Krankheit, Abwesenheit) oder Verwaisung (`art_nach_lage_119`).
-* Ohne alle Erfordernisse zur Notarstelle kann nur ein Notar substituieren; mit vier Jahren praktischer Verwendung, davon zwei als Kandidat, auch ein Kandidat oder eine andere Person, mit zwei Jahren als Kandidat nur im Ausnahmefall mit Zustimmung des Justizministers (`eignung_119`).
+* Wer als ungeeignet feststeht, ist ausgeschlossen. Ohne alle Erfordernisse zur Notarstelle kann nur ein Notar substituieren; mit vier Jahren praktischer Verwendung, davon zwei als Kandidat, auch ein Kandidat oder eine andere Person, mit zwei Jahren als Kandidat nur im Ausnahmefall mit Zustimmung des Justizministers (`eignung_119`).
 
 ## Annahmen
 
@@ -74,7 +74,6 @@ Abgefragt am 24. Dezember 2026: `NO §119` (Justiz, 2 Rechtssätze), `NO §120` 
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10001677/p120/abs2/satz1: Anzeige an Gerichtspräsidenten und Kammer ist Inhalt von `anzeigePflicht120`; die Empfängerliste wird nicht gerechnet.
 * @nicht-modelliert 10001677/p119/abs1/satz4: Verweis (§§ 13, 17 Abs 1, 32 Abs 3, 41 Abs 3 bis 5 sinngemäß für die Signaturen).
 * @nicht-modelliert 10001677/p122/abs2/satz3: Aushändigung des Bestellungsdekrets ohne Voraussetzung.
 
@@ -173,14 +172,17 @@ inductive Eignung119 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 119 Abs 3 NO: Darf diese Person zum Substituten bestellt werden?
+/-- § 119 Abs 2 und 3 NO: Darf diese Person zum Substituten bestellt werden? Vorzuschlagen ist ein ‚geeigneter Substitut‘ (Abs 2): wer als ungeeignet
+    feststeht, ist ausgeschlossen, auch als Notar.
+    @key 10001677/p119/abs2
     @key 10001677/p119/abs3/satz1
     @key 10001677/p119/abs3/satz2 -/
 def eignung119 (stichtag : Datum) (k : Kandidatur119) : Option Eignung119 :=
   if !ab119 stichtag then none
   else some (
     if !k.selberKammersprengel then .ausgeschlossen
-    else if k.istNotar then .zulaessig
+    else if k.geeignet = .nein then .ausgeschlossen
+    else if k.istNotar then (if k.geeignet = .ja then .zulaessig else .offen)
     else match Wertung.und k.geeignet k.uebrigeErfordernisse with
       | .nein => .ausgeschlossen
       | w =>
@@ -224,6 +226,36 @@ def dauersubstitutZulaessig120 (stichtag : Datum) (a : Dauerantrag120) : Option 
     @key 10001677/p120/abs2/satz4 -/
 def anzeigePflicht120 (stichtag : Datum) (partner kandidatDiesesNotars : Bool) : Option Bool :=
   if !ab119 stichtag then none else some (!(partner || kandidatDiesesNotars))
+
+/-- Wer anzeigt. -/
+inductive Anzeigender120 where
+  | dauersubstitut
+  | notar
+  deriving DecidableEq, Repr
+
+/-- Eine Anzeige des § 120 Abs 2 Satz 1. -/
+structure Anzeige120 where
+  von : Anzeigender120
+  inhalt : List String
+  unverzueglich : Bool
+  schriftlich : Bool
+  empfaenger : List String
+  deriving DecidableEq, Repr
+
+/-- Die drei Empfänger. -/
+def empfaenger120 : List String :=
+  ["Präsident des Gerichtshofs erster Instanz am Sitz der Kammer", "Präsident des Gerichtshofs erster Instanz im Sprengel des Amtssitzes des Notars",
+    "Notariatskammer"]
+
+/-- § 120 Abs 2 Satz 1 und 4 NO: Welche Anzeigen sind zu machen? Beginn und Grund durch den Dauersubstituten, Wiederaufnahme durch den Notar, unverzüglich
+    und schriftlich an drei Stellen; keine, wenn der Dauersubstitut Partner oder Kandidat dieses Notars ist.
+    @key 10001677/p120/abs2/satz1 -/
+def anzeigen120 (stichtag : Datum) (partner kandidatDiesesNotars : Bool) : Option (List Anzeige120) :=
+  (anzeigePflicht120 stichtag partner kandidatDiesesNotars).map (fun p =>
+    if p then
+      [⟨.dauersubstitut, ["Zeitpunkt des Beginns der Amtstätigkeit", "Grund der Substitution"], true, true, empfaenger120⟩,
+       ⟨.notar, ["Zeitpunkt der Wiederaufnahme der Amtstätigkeit"], true, true, empfaenger120⟩]
+    else [])
 
 /-- § 120 Abs 2 Satz 2 und 3 NO: Verständigt der Präsident (den anderen Teil), weil die Mitunterschrift fehlt? Nur, wo anzuzeigen ist; die Unterschrift ist
     ‚sofern es möglich ist‘ zu leisten.
@@ -282,15 +314,24 @@ def vertretungOhneFall121 (stichtag : Datum) (kandidatNachAbs1 angestelltOderPar
 def nichtAnzuwenden121 (stichtag : Datum) (nachAbs2 : Bool) : Option (List String) :=
   if Datum.lt stichtag ⟨2024, 8, 1⟩ then none else some (if nachAbs2 then ["§ 120 Abs 2", "§ 123 Abs 5"] else [])
 
+/-- Wer die Tätigkeit fortsetzt. -/
+inductive Fortfuehrung121a where
+  /-- Der Substitut nach § 119 Abs 1 hat das Amt angetreten. -/
+  | nichtNoetig
+  | erster
+  | zweiter
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
 /-- § 121a NO: Wer führt nach Erlöschen des Amtes die Tätigkeit fort, bis der Substitut nach § 119 Abs 1 das Amt antritt? Bei zweien der mit der längeren
-    praktischen Verwendung; Gleichstand ist nicht geregelt. Ergebnis: Nummer (0 oder 1).
+    praktischen Verwendung; Gleichstand ist nicht geregelt.
     @key 10001677/p121a/t1 -/
-def fortfuehrung121a (stichtag : Datum) (substitutGekommen : Bool) (erster : Nat) (zweiter : Option Nat) : Option (Option Nat) :=
+def fortfuehrung121a (stichtag : Datum) (substitutGekommen : Bool) (erster : Nat) (zweiter : Option Nat) : Option Fortfuehrung121a :=
   if !ab119 stichtag then none
-  else if substitutGekommen then some none
+  else if substitutGekommen then some .nichtNoetig
   else match zweiter with
-    | none => some (some 0)
-    | some z => if z < erster then some (some 0) else if erster < z then some (some 1) else none
+    | none => some .erster
+    | some z => if z < erster then some .erster else if erster < z then some .zweiter else some .nichtGeregelt
 
 /-- § 121b NO: Muss die Kammer den Widerruf der Dauerbestellung beantragen? Jedenfalls, wenn Notar oder Dauersubstitut es verlangt (Satz 2); sonst sagt Satz 2
     nichts. Der Widerruf selbst obliegt auf Antrag dem Präsidenten.
@@ -306,14 +347,22 @@ inductive Antrittspflicht122 where
   | versicherungsnachweis
   deriving DecidableEq, Repr
 
+/-- Ergebnis zu den Pflichten vor Antritt. -/
+inductive Antritt122 where
+  | pflichten (liste : List Antrittspflicht122)
+  /-- Der Substitut ist selbst Notar: dazu sagt Abs 1 nichts. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
 /-- § 122 Abs 1 NO: Pflichten eines Substituten, der nicht Notar ist, vor Antritt: Angelobung und Unterschriften entfallen nach früherer Angelobung; der
     Versicherungsnachweis ist jedes Mal fällig, beim Dauersubstituten nur vor der Bestellung. Zum Notar als Substitut sagt Satz 1 nichts.
     @key 10001677/p122/abs1/satz1
     @key 10001677/p122/abs1/satz2 -/
-def pflichtenVorAntritt122 (stichtag : Datum) (istNotar schonAngelobt dauersubstitut schonBestellt : Bool) : Option (List Antrittspflicht122) :=
-  if !ab119 stichtag || istNotar then none
-  else some ((if schonAngelobt then [] else [.angelobung, .unterschriftsproben]) ++
-    (if dauersubstitut && schonBestellt then [] else [.versicherungsnachweis]))
+def pflichtenVorAntritt122 (stichtag : Datum) (istNotar schonAngelobt dauersubstitut schonBestellt : Bool) : Option Antritt122 :=
+  if !ab119 stichtag then none
+  else if istNotar then some .nichtGeregelt
+  else some (.pflichten ((if schonAngelobt then [] else [.angelobung, .unterschriftsproben]) ++
+    (if dauersubstitut && schonBestellt then [] else [.versicherungsnachweis])))
 
 /-- § 122 Abs 2 NO: Der Präsident bestimmt den Antrittstag oder, beim Dauersubstituten, das Kalenderjahr; der Verständigung ist eine Unterschrift anzuschließen,
     wenn der Substitut nicht Notar ist.
@@ -333,7 +382,8 @@ theorem art_nach_lage_119 :
     vorschlagendeStelle119 ⟨2026, 1, 1⟩ .abwesenheit = some "Notariatskammer" ∧ vorschlagendeStelle119 ⟨2026, 1, 1⟩ .tod = some "Notariatskammer" := by
   decide
 
-/-- Kandidat mit vier Jahren, davon zwei als Kandidat: zulässig; nur zwei Jahre: nur im Ausnahmefall mit Zustimmung; Notar des Sprengels immer. -/
+/-- Kandidat mit vier Jahren, davon zwei als Kandidat: zulässig; nur zwei Jahre: nur im Ausnahmefall mit Zustimmung; ein geeigneter Notar des
+    Sprengels immer, ein ungeeigneter nie. -/
 theorem eignung_119 :
     eignung119 ⟨2026, 1, 1⟩ ⟨false, true, .ja, .ja, 48, 24, .nein⟩ = some .zulaessig ∧
     eignung119 ⟨2026, 1, 1⟩ ⟨false, true, .ja, .ja, 47, 24, .ja⟩ = some .zulaessigNurMitZustimmung ∧
@@ -342,7 +392,9 @@ theorem eignung_119 :
     eignung119 ⟨2026, 1, 1⟩ ⟨false, true, .ja, .ja, 23, 23, .ja⟩ = some .ausgeschlossen ∧
     eignung119 ⟨2026, 1, 1⟩ ⟨false, true, .offen, .ja, 48, 24, .nein⟩ = some .offen ∧
     eignung119 ⟨2026, 1, 1⟩ ⟨false, true, .ja, .nein, 60, 30, .ja⟩ = some .ausgeschlossen ∧
-    eignung119 ⟨2026, 1, 1⟩ ⟨true, true, .nein, .nein, 0, 0, .nein⟩ = some .zulaessig ∧
+    eignung119 ⟨2026, 1, 1⟩ ⟨true, true, .nein, .nein, 0, 0, .nein⟩ = some .ausgeschlossen ∧
+    eignung119 ⟨2026, 1, 1⟩ ⟨true, true, .ja, .nein, 0, 0, .nein⟩ = some .zulaessig ∧
+    eignung119 ⟨2026, 1, 1⟩ ⟨true, true, .offen, .ja, 48, 24, .nein⟩ = some .offen ∧
     eignung119 ⟨2026, 1, 1⟩ ⟨true, false, .ja, .ja, 100, 100, .ja⟩ = some .ausgeschlossen ∧
     eignung119 ⟨2022, 6, 30⟩ ⟨true, true, .ja, .ja, 100, 100, .ja⟩ = none := by
   decide
@@ -374,7 +426,10 @@ theorem anzeige_120 :
     anzeigePflicht120 ⟨2026, 1, 1⟩ false true = some false ∧
     verstaendigungDurchPraesident120 ⟨2026, 1, 1⟩ false false false = some true ∧ verstaendigungDurchPraesident120 ⟨2026, 1, 1⟩ false false true = some false ∧
     verstaendigungDurchPraesident120 ⟨2026, 1, 1⟩ true false false = some false ∧ zusaetzlichZuVerstaendigen120 ⟨2026, 1, 1⟩ true = some ["Dauersubstitut"] ∧
-    zusaetzlichZuVerstaendigen120 ⟨2026, 1, 1⟩ false = some [] := by
+    zusaetzlichZuVerstaendigen120 ⟨2026, 1, 1⟩ false = some [] ∧
+    (anzeigen120 ⟨2026, 1, 1⟩ false false).map (fun l => l.map (fun a => (a.von, a.inhalt.length, a.unverzueglich, a.schriftlich, a.empfaenger.length)))
+      = some [(.dauersubstitut, 2, true, true, 3), (.notar, 1, true, true, 3)] ∧
+    anzeigen120 ⟨2026, 1, 1⟩ true false = some [] ∧ anzeigen120 ⟨2026, 1, 1⟩ false true = some [] ∧ anzeigen120 ⟨2022, 6, 30⟩ false false = none := by
   decide
 
 /-- Ein anderer Substitut sperrt den Dauersubstituten bis auf den Notfall; zwei Dauersubstituten dürfen nie gleichzeitig. -/
@@ -395,18 +450,18 @@ theorem vertretung_ohne_fall_121 :
 
 /-- Fortführung durch den mit der längeren Verwendung; ohne Dauersubstituten-Ende, Widerruf auf Verlangen. -/
 theorem fortfuehrung_121a :
-    fortfuehrung121a ⟨2026, 1, 1⟩ false 40 none = some (some 0) ∧ fortfuehrung121a ⟨2026, 1, 1⟩ false 40 (some 30) = some (some 0) ∧
-    fortfuehrung121a ⟨2026, 1, 1⟩ false 30 (some 40) = some (some 1) ∧ fortfuehrung121a ⟨2026, 1, 1⟩ false 30 (some 30) = none ∧
-    fortfuehrung121a ⟨2026, 1, 1⟩ true 30 none = some none ∧
+    fortfuehrung121a ⟨2026, 1, 1⟩ false 40 none = some .erster ∧ fortfuehrung121a ⟨2026, 1, 1⟩ false 40 (some 30) = some .erster ∧
+    fortfuehrung121a ⟨2026, 1, 1⟩ false 30 (some 40) = some .zweiter ∧ fortfuehrung121a ⟨2026, 1, 1⟩ false 30 (some 30) = some .nichtGeregelt ∧
+    fortfuehrung121a ⟨2026, 1, 1⟩ true 30 none = some .nichtNoetig ∧ fortfuehrung121a ⟨2022, 6, 30⟩ true 30 none = none ∧
     antragPflicht121b ⟨2026, 1, 1⟩ true false = some .ja ∧ antragPflicht121b ⟨2026, 1, 1⟩ false true = some .ja ∧ antragPflicht121b ⟨2026, 1, 1⟩ false false = some .offen := by
   decide
 
 /-- Vor Antritt: beim ersten Mal Angelobung, Unterschriften und Nachweis; der bereits bestellte Dauersubstitut braucht keinen neuen Nachweis. -/
 theorem antritt_122 :
-    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false false false false = some [.angelobung, .unterschriftsproben, .versicherungsnachweis] ∧
-    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false true false false = some [.versicherungsnachweis] ∧
-    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false true true true = some [] ∧ pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false true true false = some [.versicherungsnachweis] ∧
-    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ true false false false = none ∧
+    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false false false false = some (.pflichten [.angelobung, .unterschriftsproben, .versicherungsnachweis]) ∧
+    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false true false false = some (.pflichten [.versicherungsnachweis]) ∧
+    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false true true true = some (.pflichten []) ∧ pflichtenVorAntritt122 ⟨2026, 1, 1⟩ false true true false = some (.pflichten [.versicherungsnachweis]) ∧
+    pflichtenVorAntritt122 ⟨2026, 1, 1⟩ true false false false = some .nichtGeregelt ∧ pflichtenVorAntritt122 ⟨2022, 6, 30⟩ false false false false = none ∧
     bestellung122 ⟨2026, 1, 1⟩ true false = some ("Kalenderjahr", true) ∧ bestellung122 ⟨2026, 1, 1⟩ false true = some ("Antrittstag", false) := by
   decide
 

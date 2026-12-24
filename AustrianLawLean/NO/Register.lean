@@ -201,7 +201,8 @@ def angaben140d (stichtag : Datum) : Option (List String) :=
 def auskunftTreugeber140d (stichtag : Datum) (treugeber dieTreuhandschaftBetrifftIhn : Bool) : Option Wertung :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then none else some (if treugeber && dieTreuhandschaftBetrifftIhn then .ja else .offen)
 
-/-- § 140e Abs 1 Satz 2 NO: Muss der Notar auf Antrag der Parteien auch eine sonstige Urkunde speichern?
+/-- § 140e Abs 1 Satz 2 NO: Muss der Notar auf Antrag der Parteien auch eine sonstige Urkunde speichern? Geprüft wird nur der Antrag; die Art der
+    speicherbaren Privaturkunde (Abs 3, Richtlinien) nicht.
     @key 10001677/p140e/abs1/satz2 -/
 def speichernAufAntrag140e (stichtag : Datum) (antragDerParteien : Bool) : Option Wertung :=
   if !abRegister stichtag then none else some (if antragDerParteien then .ja else .offen)

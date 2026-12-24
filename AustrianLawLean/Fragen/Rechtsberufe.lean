@@ -17,6 +17,7 @@ import AustrianLawLean.NO.SubstitutWirkung
 import AustrianLawLean.NO.Kammeraufgaben
 import AustrianLawLean.NO.Herausgabe
 import AustrianLawLean.NO.Uebernahme
+import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
@@ -239,7 +240,7 @@ theorem frage_notar_geld :
 open NO.Register in
 /-- **Frage:** Muss mein Testament ins Testamentsregister, und gilt es auch ohne Eintrag?
     **Antwort:** Sie selbst müssen nichts melden. Liegt Ihr Testament bei einem Gericht oder Notar, muss dieses es an das Österreichische Zentrale Testamentsregister melden; ein Rechtsanwalt darf es melden, muss aber nicht (§ 140c Abs 2 Notariatsordnung). Ein Testament, das zu Hause liegt, ist damit nicht erfasst.
-    Ob ein Testament gültig ist, hängt an seiner Form (§§ 577 ff ABGB); die dort gelesenen Formvorschriften verlangen keine Registrierung. Die Registrierung macht umgekehrt ein formwidriges Testament nicht gültig. Auskunft aus dem Register bekommen nach dem Gesetz das Verlassenschaftsgericht und der Notar als Gerichtskommissär in Ihrer Verlassenschaft, Ihre Erben nicht direkt. Stand: 24. Dezember 2026.
+    Ob ein Testament gültig ist, hängt an seiner Form (§§ 577 ff ABGB); die dort gelesenen Formvorschriften verlangen keine Registrierung. Die Registrierung macht umgekehrt ein formwidriges Testament nicht gültig. Auskunft aus dem Register bekommen nach dem Gesetz das Verlassenschaftsgericht und der Notar als Gerichtskommissär in Ihrer Verlassenschaft, Ihre Erben nicht direkt; über Registrierungen, die Sie selbst betreffen, bekommen Sie nach den Richtlinien des Registers Auskunft, wenn Sie Ihre Identität nachweisen (OGH 6 Ob 147/24x). Stand: 24. Dezember 2026.
     **Was Sie tun können:** Lassen Sie das Testament bei einem Notar oder Rechtsanwalt verwahren und fragen Sie, ob er es registriert; dann wird es nach Ihrem Tod eher gefunden. -/
 theorem frage_testament_register :
     meldepflicht140c ⟨2026, 12, 24⟩ .notar = some true ∧ meldepflicht140c ⟨2026, 12, 24⟩ .gericht = some true ∧
@@ -257,13 +258,14 @@ theorem frage_notar_ausfall :
     vollmachtGilt123 ⟨2026, 12, 24⟩ .derNotar = some .ja ∧ auftrag123 ⟨2026, 12, 24⟩ true = some .erloschen ∧ auftrag123 ⟨2026, 12, 24⟩ false = some .bleibt := by
   decide
 
-open NO.Kammeraufgaben in
+open NO.Kammeraufgaben AussStrG.Rekurs Grundlagen Grundlagen.Fristende in
 /-- **Frage:** Ich halte die Rechnung des Notars für zu hoch. An wen wende ich mich?
-    **Antwort:** An die Notariatskammer: Sie vermittelt, wenn Sie und der Notar über die verlangten Gebühren streiten (§ 134 Abs 2 Z 4 Notariatsordnung). Ein vor der Kammer beurkundeter Vergleich über die Gebühren kann vollstreckt werden. Die Vermittlung ist keine Entscheidung; was vor Gericht gilt, sagt diese Stelle nicht. Angenommen ist: Der Notar gehört zum Sprengel der Kammer. Stand: 24. Dezember 2026.
-    **Was Sie tun können:** Lassen Sie sich die Rechnung aufschlüsseln, legen Sie Ihre Einwände schriftlich dar und schicken Sie beides an die Notariatskammer Ihres Bundeslandes. -/
+    **Antwort:** War der Notar als Gerichtskommissär tätig (Verlassenschaft), setzt das Gericht die Gebühr mit Beschluss fest (§ 10 Abs 2 GKTG). Dagegen gibt es den Rekurs, in der Regel binnen 14 Tagen ab Zustellung (§ 46 Abs 1 AußStrG), und die Kammer wahrt diese Frist nicht. Sonst vermittelt die Notariatskammer, wenn Sie und der Notar über die verlangten Gebühren streiten (§ 134 Abs 2 Z 4 Notariatsordnung). Ein vor ihr beurkundeter Vergleich kann vollstreckt werden. Angenommen ist: Der Notar gehört zum Sprengel der Kammer. Stand: 24. Dezember 2026.
+    **Was Sie tun können:** Ist ein Gerichtsbeschluss gekommen, achten Sie sofort auf die Frist. Sonst lassen Sie sich die Rechnung aufschlüsseln und schicken Ihre Einwände schriftlich an die Notariatskammer Ihres Bundeslandes. -/
 theorem frage_notar_rechnung :
     vermittelt134 ⟨2026, 12, 24⟩ .notarUndPartei = some .notariatskammer ∧
-    exekutionstitel134 ⟨2026, 12, 24⟩ .vergleichGebuehrenBeurkundetVonKammer = some .ja := by
+    exekutionstitel134 ⟨2026, 12, 24⟩ .vergleichGebuehrenBeurkundetVonKammer = some .ja ∧
+    rekursfristEnde46 kalender2026 (⟨2026, 3, 2⟩ : Datum).toTag = (⟨2026, 3, 16⟩ : Datum).toTag := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe

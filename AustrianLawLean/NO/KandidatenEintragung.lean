@@ -8,6 +8,8 @@ import AustrianLawLean.Grundlagen.Vollendung
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 117a (`NOR40277142`, in Kraft seit 24. April 2026).
 Die Funktionen antworten für Eintragungen, die ab dem 1. Jänner 2017 wirksam werden; davor `none`. Gelesene Vorfassungen: ab 1. Jänner 2017 (sieben Monate Gerichtspraxis, Grenze 35),
 ab 1. Juli 2025 (fünf Monate, Grenze 35), ab 24. April 2026 (fünf Monate, Grenze 50), dazu die Fassung 2014 bis 2016 für die Übergangsregel (fünf Monate).
+Die Fassung vor dem 1. August 2024 (`NOR40180961`) nennt in Abs 3 die soziale Eignung nicht als Beispiel (‚besonders‘ mangelnde Vertrauenswürdigkeit, Lebenswandel,
+Vermögen, Ausbildungsmöglichkeit).
 
 Zitate:
 * **§ 117a NO:**
@@ -22,7 +24,7 @@ Zitate:
   * § 117a Abs 4 Satz 1: „Über die Eintragung hat die Notariatskammer zu entscheiden.“
   * § 117a Abs 4 Satz 2: „Soll die Eintragung verweigert werden, so hat die Notariatskammer den Bewerber und den Notar zu hören.“
   * § 117a Abs 4 Satz 3: „Gegen die Entscheidung über die Eintragung steht sowohl dem Bewerber als auch dem anzeigenden Notar die Berufung an das Oberlandesgericht als Dienstgericht (§ 183 Abs. 3) zu.“
-* **§ 189 Abs 2, 19 und 21 NO** (sinngemäß, nicht wörtlich): Abs 2 lässt für Anträge auf Zulassung zur Gerichtspraxis bis 31. Dezember 2016 den ersten und letzten Satz des § 117a Abs 2 in der bis dahin geltenden Fassung weiter gelten; Abs 19 für Anträge bis 30. Juni 2025 den ganzen § 117a Abs 2 in der Fassung vor BGBl. I Nr. 25/2025; Abs 21 setzt die Grenze 50 (BGBl. I Nr. 23/2026) am Tag nach der Kundmachung in Kraft.
+* **§ 189 Abs 2, 19 und 21 NO** (sinngemäß, nicht wörtlich; **Lesart**: aus Abs 2 werden für Zulassungsanträge bis Ende 2016 fünf Monate gerechnet): Abs 2 lässt für Anträge auf Zulassung zur Gerichtspraxis bis 31. Dezember 2016 den ersten und letzten Satz des § 117a Abs 2 in der bis dahin geltenden Fassung weiter gelten; Abs 19 für Anträge bis 30. Juni 2025 den ganzen § 117a Abs 2 in der Fassung vor BGBl. I Nr. 25/2025; Abs 21 setzt die Grenze 50 (BGBl. I Nr. 23/2026) am Tag nach der Kundmachung in Kraft.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -58,6 +60,8 @@ Abgefragt am 24. Dezember 2026: `NO §117a` bei Justiz (1 Treffer, Rechtssätze)
 
 * @nicht-modelliert 10001677/p117a/abs2a: Befugnis der Notariatskammer zur Einholung eines Gutachtens auf Kosten des Bewerbers; kein Betrag, keine Frist, keine Rechtsfolge für die Eintragung.
 * @nicht-modelliert 10001677/p117a/abs1: Pflicht zur Führung eines Verzeichnisses ohne Tatbestand.
+* @nicht-modelliert 10001677/p117a/abs3/satz2: Befugnis der Kammer, anerkannte Methoden der Personalauswahl heranzuziehen; keine Voraussetzung, Frist oder Folge.
+* @nicht-modelliert 10001677/p117a/abs4/satz1: Zuständigkeit der Notariatskammer für die Entscheidung; keine Voraussetzung oder Folge.
 * Das Verfahren der Kammer und der Berufung (§ 117a Abs 4 Satz 3 steht in `NO.Rechtsmittel`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -155,12 +159,13 @@ structure Gruende117a where
   ausbildung : Wertung := .offen
   andererGrund : Wertung := .offen
 
-/-- § 117a Abs 3 Satz 1 NO: Liegt ein wichtiger Grund vor? Die mangelhafte persönliche Eignung ist seit 1. August 2024 als Beispiel genannt; davor zählt
-    sie hier nur als ‚anderer Grund‘.
+/-- § 117a Abs 3 Satz 1 NO: Liegt ein wichtiger Grund vor? Die mangelhafte persönliche Eignung ist seit 1. August 2024 als Beispiel genannt; davor ist
+    sie noch nicht als Beispiel, kann aber trotzdem ein wichtiger Grund sein: die Aufzählung ist eine Beispielsliste (‚besonders‘), Nicht-Genanntes ist
+    `offen`, nicht `nein`.
     @key 10001677/p117a/abs3/satz1 -/
 def wichtigerGrund117a (wirksam : Datum) (g : Gruende117a) : Wertung :=
   let basis := Wertung.oder (Wertung.oder (Wertung.oder (Wertung.oder g.vertrauen g.lebenswandel) g.vermoegen) g.ausbildung) g.andererGrund
-  if Datum.le ⟨2024, 8, 1⟩ wirksam then Wertung.oder basis g.soziale else basis
+  if Datum.le ⟨2024, 8, 1⟩ wirksam then Wertung.oder basis g.soziale else Wertung.oder basis (Wertung.und g.soziale .offen)
 
 /-- Ergebnis der Eintragungsprüfung. -/
 inductive Schritt117a where
@@ -173,8 +178,7 @@ inductive Schritt117a where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 117a Abs 2 und 3 NO zusammen (nur Voraussetzungen und Verweigerungsgrund).
-    @key 10001677/p117a/abs4/satz1 -/
+/-- § 117a Abs 2 und 3 NO zusammen (nur Voraussetzungen und Verweigerungsgrund). -/
 def eintragungSchritt117a (wirksam : Datum) (b : Bewerber) (g : Gruende117a) : Option Schritt117a :=
   (voraussetzungen117a wirksam b).map (fun v =>
     match v with
@@ -185,9 +189,8 @@ def eintragungSchritt117a (wirksam : Datum) (b : Bewerber) (g : Gruende117a) : O
       | .nein => .keinGrund
       | .offen => .offen)
 
-/-- § 117a Abs 3 Satz 2 und 3 NO: Verarbeitung von Gesundheitsdaten bei psychologischen Eignungsuntersuchungen. Erlaubt nur im Rahmen der
+/-- § 117a Abs 3 Satz 3 NO: Verarbeitung von Gesundheitsdaten bei psychologischen Eignungsuntersuchungen. Erlaubt nur im Rahmen der
     Eignungsbeurteilung und nur im unbedingt erforderlichen Ausmaß; für andere Zwecke unzulässig. Vor dem 1. August 2024 `none`.
-    @key 10001677/p117a/abs3/satz2
     @key 10001677/p117a/abs3/satz3 -/
 def gesundheitsdaten117a (stichtag : Datum) (zurEignungsbeurteilung : Bool) (unbedingtErforderlich : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2024, 8, 1⟩ then none
@@ -236,10 +239,12 @@ theorem neuerlich_ohne_praxis_117a :
     voraussetzungen117a ⟨2026, 6, 1⟩ { musterBewerber117a with art := .neuerlich 0, praxisMonate := 0 } = some .ja := by
   decide
 
-/-- Der wichtige Grund erlaubt die Verweigerung; die soziale Eignung zählt als eigenes Beispiel ab August 2024. -/
+/-- Der wichtige Grund erlaubt die Verweigerung; die soziale Eignung ist ab August 2024 eigenes Beispiel, davor offen. -/
 theorem verweigerung_117a :
     eintragungSchritt117a ⟨2026, 6, 1⟩ musterBewerber117a ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ = some .darfVerweigern ∧
-    eintragungSchritt117a ⟨2024, 7, 31⟩ { musterBewerber117a with praxisMonate := 7 } ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ = some .keinGrund ∧
+    eintragungSchritt117a ⟨2024, 7, 31⟩ { musterBewerber117a with praxisMonate := 7 } ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ = some .offen ∧
+    eintragungSchritt117a ⟨2024, 7, 31⟩ { musterBewerber117a with praxisMonate := 7 } ⟨.nein, .nein, .nein, .nein, .nein, .nein⟩ = some .keinGrund ∧
+    eintragungSchritt117a ⟨2024, 7, 31⟩ { musterBewerber117a with praxisMonate := 7 } ⟨.offen, .nein, .nein, .nein, .nein, .nein⟩ = some .offen ∧
     eintragungSchritt117a ⟨2024, 8, 1⟩ { musterBewerber117a with praxisMonate := 7 } ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ = some .darfVerweigern ∧
     eintragungSchritt117a ⟨2026, 6, 1⟩ musterBewerber117a ⟨.nein, .nein, .nein, .nein, .nein, .offen⟩ = some .offen ∧
     eintragungSchritt117a ⟨2026, 6, 1⟩ { musterBewerber117a with staatsangehoerig := false } {} = some .ausgeschlossen ∧

@@ -236,3 +236,37 @@ Nicht gemacht.
 21. K4 Lesarten ungekennzeichnet.
 
 **Urteil: ‚nach kleinem Fix‘.**
+
+## Erledigung
+
+Jeden Befund am Normtext geprüft (§ 117a in der Fassung `NOR40180961`, OGH 4 Ob 229/23i und 6 Ob 147/24x im Volltext, RS0070846 aus dem Zwischenspeicher). Keiner trug nicht.
+
+| Nr | Erledigung |
+|---|---|
+| 1 | `fehlen127` gibt `Fehlen127`: Strafe nur bei `nein`, bei `offen` `offen`; keine Pflicht und entschuldigt eigene Ergebnisse. |
+| 2 | `kammerStattKollegium125b` hat den Eingang ‚Kammerbeschluss angeordnet‘; Pflichten nur dann, bei `offen` als bedingt. |
+| 3 | `erstwahl131` rechnet Rang, vergebene Mandate, doppelte Zahl der offenen Mandate, Gleichstand (Los); Tests mit 1 und 2 Mandaten, auch mehr Mehrheiten als Mandate. Neuer Eingang `mitMehrheit`, Ausgang für unmögliche Angaben. |
+| 4 | Vor dem 1. August 2024 ist die soziale Eignung `offen` statt ohne Wirkung; Vorfassung in `stand/` (`historisch`). |
+| 5 | `eignung119`: ungeeignet ist `ausgeschlossen`, auch beim Notar; ungeklärt beim Notar `offen`. |
+| 6 | Deckel abgerundet (fünf Notare: höchstens zwei Kandidaten); abstimmende und teilnehmende Notare getrennt. |
+| 7 | `kammerBeschlussfaehig135` gibt `Wertung`: nur was beide Rundungslesarten gleich sehen. |
+| 8 | `ergaenzungJetzt133` rechnet wie `amtWieder130` (Ostermontag: `offen`). |
+| 9 | `amtsdauerEnde129` rechnet das Ende (Beginn als Eingabe, Lesart); Wahlorgan und geheime Wahl ohne Rechtsfolge, nicht gerechnet. |
+| 10 | `anzeigen120` gibt Anzeigende, Inhalt, unverzüglich, schriftlich und drei Empfänger. |
+| 11 | `engereWahlGroesse131`: `2 * (sitze - gewaehlt)`, als Lesart gekennzeichnet. |
+| 12 | `meldetag134a`: bei 29. Februar in Nichtschaltjahren 28. Februar und 1. März `offen`. |
+| 13 | `frage_notar_rechnung` trennt Gerichtskommissär (Beschluss, Rekurs, § 46 Abs 1 AußStrG) von der Vermittlung. Dass die Vierzehntagefrist auf den Gebührenbeschluss passt, ist eine Einordnung (‚in der Regel‘); das GKTG selbst nennt keine Frist. |
+| 14 | `none` nur noch für Stichtage: `fortfuehrung121a`, `fehlen127`, `bisKandidatenMitglied129`, `delegation137`, `pflichtenVorAntritt122`, `einberufenRechtzeitig126`, `sitz128` und `urkundeWirksam118` haben eigene Ergebnisse. |
+| 15 | Schlüssel entfernt bzw. als nicht modelliert mit Grund (§ 117a Abs 3 Satz 2, Abs 4 Satz 1, § 123 Abs 1 Satz 2, § 139 Abs 3 Satz 1); § 129 und § 131a Abs 2 Satz 1, 2 an rechnende Funktionen verschoben. |
+| 16 | `praesidentAllein137`: ‚laufend‘ als Merkmal (zwei Lesarten), Ermächtigung nach dem Schlussteil. |
+| 17 | `ausschlussMitErkenntnis139`, `abs5StehtNichtEntgegen123` umbenannt, Doc-Texte nach dem Geprüften (`speichernAufAntrag140e`, `kandidatenmitglieder136`). |
+| 18 | Begründung für 2010 ist die gelesene Fassung; Inkrafttreten 2008 und Rz 23 eingeordnet. |
+| 19 | ‚für Stichtage ab‘. |
+| 20 | RS0070846 vollständig zitiert. |
+| 21 | Drei Lesarten gekennzeichnet (lit a, ‚übermitteln‘, fünf Monate). |
+
+Zusatzfragen: `kammerSchriftlich135` ohne Anordnung `nein`; `frage_testament_register` nennt die eigene Auskunft; § 1022 ABGB als Lesart eingeordnet; die gelesenen §§ 212 bis 217 TKG 2021 ordnen keine Umdeutung des Verweises auf § 107 TKG an (§ 174 TKG 2021 ist der Sache nach Nachfolger).
+
+**Offen:** Paket 4 ist eingemischt und baut, aber noch mit keinem Modul von Paket 5 verknüpft (`NO.Notariatskandidaten`, `NO.NotarTreuhand`, `NO.Aktenverwahrung`). Gate und Vollbau nicht gelaufen.
+
+**Mutation** der geänderten Definitionen (`-j 1`): zwei Testlücken geschlossen (unmögliche Angaben in `erstwahl131`, Deckel bei fünf Notaren). Übrige Überlebende gleichwertig: vertauschte Argumente von `und` und `oder`, `lt` gegen `le` bzw. Monat 13 oder Tag 32 beim Jahresende, `drittelAuf` als strenge Schwelle unter der knappen, `giltAlsKandidat119` statt `anzeigePflicht120` (dieselbe Formel), `<` gegen `≤` bei gleich vielen Mehrheiten und Mandaten.

@@ -94,6 +94,8 @@ Abgefragt am 24. Dezember 2026: `NO §124`, `§125`, `§127`, `§128`, `§129`, 
 
 ## Nicht modelliert
 
+* § 129 Abs 1, 2: Wahlorgan (gemeinsame Versammlung bzw. Gruppenversammlung) und geheime Wahl mit Stimmzetteln sind Verfahrensvorschriften; die Stelle
+  nennt für einen Verstoß keine Rechtsfolge, daher nicht gerechnet (nur die Amtsdauer, `amtsdauerEnde129`).
 * @nicht-modelliert 10001677/p124/abs1/satz1: Wer das Kollegium bildet (Personenkreis), Inhalt von `kollegium124` mit den Ländern; keine Rechtsfolge.
 * @nicht-modelliert 10001677/p124/abs1/satz3: Jedes Kollegium hat zwei Gruppen.
 * @nicht-modelliert 10001677/p124/abs3/satz1: Körperschaft öffentlichen Rechtes, Statusaussage.
@@ -154,19 +156,25 @@ def kollegium124 (stichtag : Datum) (l : Bundesland) : Option Kollegium124 :=
 def kandidatenGruppe124 (stichtag : Datum) (eingetragen : Nat) : Option Bool :=
   if !abKollegium stichtag then none else some (decide (5 ≤ eingetragen))
 
+/-- Der Sitz; `keinKollegium`: dieses Land hat kein eigenes Kollegium (§ 124 Abs 1). -/
+inductive Sitz128 where
+  | ort (name : String)
+  | keinKollegium
+  deriving DecidableEq, Repr
+
 /-- § 128 Abs 2 NO: der Sitz der Kammer.
     @key 10001677/p128/abs2 -/
-def sitz128 (stichtag : Datum) (k : Kollegium124) : Option String :=
+def sitz128 (stichtag : Datum) (k : Kollegium124) : Option Sitz128 :=
   if !abKollegium stichtag then none
-  else match k with
-    | .wienNiederoesterreichBurgenland => some "Wien"
-    | .tirolVorarlberg => some "Innsbruck"
+  else some (match k with
+    | .wienNiederoesterreichBurgenland => .ort "Wien"
+    | .tirolVorarlberg => .ort "Innsbruck"
     | .einzeln l => match l with
-      | .kaernten => some "Klagenfurt"
-      | .oberoesterreich => some "Linz"
-      | .salzburg => some "Salzburg"
-      | .steiermark => some "Graz"
-      | _ => none
+      | .kaernten => .ort "Klagenfurt"
+      | .oberoesterreich => .ort "Linz"
+      | .salzburg => .ort "Salzburg"
+      | .steiermark => .ort "Graz"
+      | _ => .keinKollegium)
 
 /-- § 128 Abs 3 NO: (Notare samt Präsident, Kandidaten) der Kammer; ohne Kandidatengruppe entfallen deren Mitglieder.
     @key 10001677/p128/abs3/satz1
@@ -210,10 +218,27 @@ structure Ordnungsstrafe127 where
   geldbusseHoechstens : Nat
   deriving DecidableEq, Repr
 
-/-- § 127 Abs 2 NO: Ohne genügende Entschuldigung ausgeblieben: Standespflichtverletzung mit Ordnungsstrafe; Geldbuße höchstens 500 Euro.
+/-- Die Folge des Ausbleibens. -/
+inductive Fehlen127 where
+  /-- Keine Teilnahmepflicht. -/
+  | keinePflicht
+  /-- Genügend entschuldigt: keine Standespflichtverletzung, keine Strafe. -/
+  | keineVerletzung
+  | verletzung (strafe : Ordnungsstrafe127)
+  /-- Offen, ob genügend entschuldigt: offen, ob Verletzung und Strafe. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 127 Abs 2 NO: Ohne genügende Entschuldigung ausgeblieben: Standespflichtverletzung mit Ordnungsstrafe; Geldbuße höchstens 500 Euro. Die Strafe
+    hängt an der Verletzung.
     @key 10001677/p127/abs2 -/
-def fehlen127 (stichtag : Datum) (pflicht : Bool) (genuegendEntschuldigt : Wertung) : Option (Wertung × Ordnungsstrafe127) :=
-  if !abKollegium stichtag || !pflicht then none else some (genuegendEntschuldigt.nicht, ⟨true, 500⟩)
+def fehlen127 (stichtag : Datum) (pflicht : Bool) (genuegendEntschuldigt : Wertung) : Option Fehlen127 :=
+  if !abKollegium stichtag then none
+  else if !pflicht then some .keinePflicht
+  else some (match genuegendEntschuldigt with
+    | .ja => .keineVerletzung
+    | .nein => .verletzung ⟨true, 500⟩
+    | .offen => .offen)
 
 /-- Die Beziehung des Gegenstands zum Mitglied. -/
 structure Betroffenheit127 where
@@ -237,20 +262,33 @@ def ausgeschlossen127 (stichtag : Datum) (b : Betroffenheit127) : Option Bool :=
     @key 10001677/p127/abs4 -/
 def anzeigepflicht127 (stichtag : Datum) (b : Betroffenheit127) : Option Bool := ausgeschlossen127 stichtag b
 
-/-- § 129 Abs 1 bis 3 Satz 1 NO: Amtsdauer drei Jahre; danach Fortsetzung bis zur Neuwahl; Wiederwahl zulässig.
+/-- § 129 Abs 1 und 2 NO: Ende der Amtsdauer von drei Jahren. **Lesart:** Der Text nennt den Beginn nicht (Wahl oder Amtsantritt); er ist Eingabe. Das
+    Ende ist der gleich bezeichnete Tag drei Jahre später, ein bloßer Zeitablauf, ohne Verschiebung an freien Tagen.
     @key 10001677/p129/abs1
-    @key 10001677/p129/abs2
+    @key 10001677/p129/abs2 -/
+def amtsdauerEnde129 (stichtag beginn : Datum) : Option Datum :=
+  if !abKollegium stichtag then none else some (beginn.plusJahre 3)
+
+/-- § 129 Abs 3 Satz 1 NO: Nach Ablauf der Amtsdauer wird bis zur Neuwahl weiter amtiert; Wiederwahl ist zulässig.
     @key 10001677/p129/abs3/satz1 -/
 def imAmt129 (stichtag : Datum) (gewaehltAm heute : Datum) (neuGewaehlt : Bool) : Option Bool :=
   if !abKollegium stichtag then none
   else some (Datum.le gewaehltAm heute && !neuGewaehlt)
 
+/-- Bis wann ein Kandidatenmitglied im Amt bleibt. -/
+inductive KandidatenEnde129 where
+  | bis (tag : Datum)
+  /-- Fünf Kandidaten oder mehr: Satz 2 greift nicht. -/
+  | regelGreiftNicht
+  deriving DecidableEq, Repr
+
 /-- § 129 Abs 3 Satz 2 NO: Sinkt die Zahl der Kandidaten unter fünf, bleiben die Kandidatenmitglieder bis Jahresende, sofern die Amtsdauer nicht früher abläuft.
     Ergebnis: das letzte Datum im Amt.
     @key 10001677/p129/abs3/satz2 -/
-def bisKandidatenMitglied129 (stichtag : Datum) (kandidaten : Nat) (jahr : Nat) (amtsdauerEnde : Datum) : Option Datum :=
-  if !abKollegium stichtag || 5 ≤ kandidaten then none
-  else some (if Datum.lt amtsdauerEnde ⟨jahr, 12, 31⟩ then amtsdauerEnde else ⟨jahr, 12, 31⟩)
+def bisKandidatenMitglied129 (stichtag : Datum) (kandidaten : Nat) (jahr : Nat) (amtsdauerEnde : Datum) : Option KandidatenEnde129 :=
+  if !abKollegium stichtag then none
+  else if 5 ≤ kandidaten then some .regelGreiftNicht
+  else some (.bis (if Datum.lt amtsdauerEnde ⟨jahr, 12, 31⟩ then amtsdauerEnde else ⟨jahr, 12, 31⟩))
 
 /-- § 129 Abs 4 NO: Präsident und mindestens die Hälfte der Mitglieder müssen den Kammerort leicht und kurz erreichen.
     @key 10001677/p129/abs4 -/
@@ -345,22 +383,24 @@ def ergaenzungswahl133 (stichtag : Datum) (mitglieder beschlussfaehigAb kandidat
   else some (if mitglieder ≤ beschlussfaehigAb || 2 * kandidaten < kandidatenSoll then .muss else .kann)
 
 /-- § 133 Abs 4 NO: Kandidatenmitglied, das durch Unterbrechung der Praxis ausscheidet: Ergänzungswahl ist vorzunehmen; vor Ablauf der sechs Wochen (§ 130 Abs 3)
-    nur, wenn sich das Mitglied einem anderen Beruf zuwendet. Ergebnis: darf sie jetzt vorgenommen werden?
+    nur, wenn sich das Mitglied einem anderen Beruf zuwendet. Ergebnis: darf sie jetzt vorgenommen werden? Dieselbe Fristrechnung wie `amtWieder130`:
+    Fällt das Fristende auf einen freien Tag, ist es offen.
     @key 10001677/p133/abs4/satz1
     @key 10001677/p133/abs4/satz2 -/
-def ergaenzungJetzt133 (stichtag : Datum) (streichung heute : Datum) (andererBeruf : Bool) : Option Bool :=
+def ergaenzungJetzt133 (k : Fristende.Fristkalender) (stichtag streichung heute : Datum) (andererBeruf : Bool) : Option Wertung :=
   if !abKollegium stichtag then none
-  else some (andererBeruf || Datum.lt (streichung.plusTage 42) heute)
+  else some (if andererBeruf then .ja else (MaterielleFrist.inFristVerschiebungOffen k (streichung.plusTage 42) heute).nicht)
 
 /-- Die gemeinsamen Kollegien und die Sitze. -/
 theorem kollegium_124 :
     kollegium124 ⟨2026, 1, 1⟩ .burgenland = some .wienNiederoesterreichBurgenland ∧ kollegium124 ⟨2026, 1, 1⟩ .wien = some .wienNiederoesterreichBurgenland ∧
     kollegium124 ⟨2026, 1, 1⟩ .niederoesterreich = some .wienNiederoesterreichBurgenland ∧ kollegium124 ⟨2026, 1, 1⟩ .vorarlberg = some .tirolVorarlberg ∧
     kollegium124 ⟨2026, 1, 1⟩ .tirol = some .tirolVorarlberg ∧ kollegium124 ⟨2026, 1, 1⟩ .salzburg = some (.einzeln .salzburg) ∧
-    sitz128 ⟨2026, 1, 1⟩ .wienNiederoesterreichBurgenland = some "Wien" ∧ sitz128 ⟨2026, 1, 1⟩ .tirolVorarlberg = some "Innsbruck" ∧
-    sitz128 ⟨2026, 1, 1⟩ (.einzeln .kaernten) = some "Klagenfurt" ∧ sitz128 ⟨2026, 1, 1⟩ (.einzeln .oberoesterreich) = some "Linz" ∧
-    sitz128 ⟨2026, 1, 1⟩ (.einzeln .salzburg) = some "Salzburg" ∧ sitz128 ⟨2026, 1, 1⟩ (.einzeln .steiermark) = some "Graz" ∧
-    sitz128 ⟨2026, 1, 1⟩ (.einzeln .wien) = none ∧ kollegium124 ⟨2013, 12, 31⟩ .wien = none := by
+    sitz128 ⟨2026, 1, 1⟩ .wienNiederoesterreichBurgenland = some (.ort "Wien") ∧ sitz128 ⟨2026, 1, 1⟩ .tirolVorarlberg = some (.ort "Innsbruck") ∧
+    sitz128 ⟨2026, 1, 1⟩ (.einzeln .kaernten) = some (.ort "Klagenfurt") ∧ sitz128 ⟨2026, 1, 1⟩ (.einzeln .oberoesterreich) = some (.ort "Linz") ∧
+    sitz128 ⟨2026, 1, 1⟩ (.einzeln .salzburg) = some (.ort "Salzburg") ∧ sitz128 ⟨2026, 1, 1⟩ (.einzeln .steiermark) = some (.ort "Graz") ∧
+    sitz128 ⟨2026, 1, 1⟩ (.einzeln .wien) = some .keinKollegium ∧ sitz128 ⟨2013, 12, 31⟩ (.einzeln .salzburg) = none ∧
+    kollegium124 ⟨2013, 12, 31⟩ .wien = none := by
   decide
 
 /-- Kandidaten ab fünf; Größe der Kammer; zwei Rechnungsprüfer ab 101 Notaren. -/
@@ -389,16 +429,18 @@ theorem befangen_127 :
 theorem fehlen_127 :
     teilnahmepflicht127 ⟨2026, 1, 1⟩ false false = some true ∧ teilnahmepflicht127 ⟨2026, 1, 1⟩ true false = some false ∧
     teilnahmepflicht127 ⟨2026, 1, 1⟩ false true = some false ∧
-    fehlen127 ⟨2026, 1, 1⟩ true .nein = some (.ja, ⟨true, 500⟩) ∧ fehlen127 ⟨2026, 1, 1⟩ true .ja = some (.nein, ⟨true, 500⟩) ∧
-    fehlen127 ⟨2026, 1, 1⟩ false .nein = none := by
+    fehlen127 ⟨2026, 1, 1⟩ true .nein = some (.verletzung ⟨true, 500⟩) ∧ fehlen127 ⟨2026, 1, 1⟩ true .ja = some .keineVerletzung ∧
+    fehlen127 ⟨2026, 1, 1⟩ true .offen = some .offen ∧ fehlen127 ⟨2026, 1, 1⟩ false .nein = some .keinePflicht ∧
+    fehlen127 ⟨2013, 12, 31⟩ true .nein = none := by
   decide
 
 /-- Amtsdauer, Jahresende bei zu wenigen Kandidaten, Nähe zum Kammerort, Anzeige der Wahl. -/
 theorem amt_129 :
     imAmt129 ⟨2026, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ false = some true ∧ imAmt129 ⟨2026, 1, 1⟩ ⟨2023, 1, 1⟩ ⟨2026, 1, 1⟩ true = some false ∧
     imAmt129 ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2026, 1, 1⟩ false = some false ∧
-    bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 4 2026 ⟨2028, 1, 1⟩ = some ⟨2026, 12, 31⟩ ∧ bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 4 2026 ⟨2026, 6, 30⟩ = some ⟨2026, 6, 30⟩ ∧
-    bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 5 2026 ⟨2028, 1, 1⟩ = none ∧
+    bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 4 2026 ⟨2028, 1, 1⟩ = some (.bis ⟨2026, 12, 31⟩) ∧ bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 4 2026 ⟨2026, 6, 30⟩ = some (.bis ⟨2026, 6, 30⟩) ∧
+    bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 5 2026 ⟨2028, 1, 1⟩ = some .regelGreiftNicht ∧
+    amtsdauerEnde129 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ = some ⟨2029, 3, 2⟩ ∧ amtsdauerEnde129 ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ = some ⟨2027, 2, 28⟩ ∧
     naehe129 ⟨2026, 1, 1⟩ true 5 10 = some true ∧ naehe129 ⟨2026, 1, 1⟩ true 4 10 = some false ∧ naehe129 ⟨2026, 1, 1⟩ false 10 10 = some false ∧
     (anzeigeEmpfaenger129 ⟨2026, 1, 1⟩ .praesidentOderNotarmitglieder).map List.length = some 3 ∧
     (anzeigeEmpfaenger129 ⟨2026, 1, 1⟩ .kandidatenmitglieder).map List.length = some 4 := by
@@ -431,8 +473,11 @@ theorem ergaenzung_133 :
     neuerPraesident133 ⟨2026, 1, 1⟩ true = some .ja ∧ neuerPraesident133 ⟨2026, 1, 1⟩ false = some .offen ∧
     ergaenzungswahl133 ⟨2026, 1, 1⟩ 8 5 3 3 = some .kann ∧ ergaenzungswahl133 ⟨2026, 1, 1⟩ 5 5 3 3 = some .muss ∧
     ergaenzungswahl133 ⟨2026, 1, 1⟩ 8 5 1 3 = some .muss ∧ ergaenzungswahl133 ⟨2026, 1, 1⟩ 8 5 2 3 = some .kann ∧
-    ergaenzungJetzt133 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ false = some false ∧ ergaenzungJetzt133 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ false = some true ∧
-    ergaenzungJetzt133 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = some true := by
+    ergaenzungJetzt133 Fristende.kalender2026 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ false = some .nein ∧
+    ergaenzungJetzt133 Fristende.kalender2026 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ false = some .ja ∧
+    ergaenzungJetzt133 Fristende.kalender2026 ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ true = some .ja ∧
+    amtWieder130 Fristende.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 2, 23⟩ ⟨2026, 4, 7⟩ false = some .offen ∧
+    ergaenzungJetzt133 Fristende.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 2, 23⟩ ⟨2026, 4, 7⟩ false = some .offen := by
   decide
 
 /-- Die Stichtage: vor 2014 keine Antwort. -/
@@ -441,13 +486,14 @@ theorem stichtage_kollegium :
     kandidatenGruppe124 ⟨2013, 12, 31⟩ 7 = none ∧ teilnahmepflicht127 ⟨2013, 12, 31⟩ false false = none ∧
     ausgeschlossen127 ⟨2013, 12, 31⟩ ⟨true, false, false, false, false⟩ = none ∧ imAmt129 ⟨2013, 12, 31⟩ ⟨2012, 1, 1⟩ ⟨2013, 1, 1⟩ false = none ∧
     naehe129 ⟨2013, 12, 31⟩ true 5 5 = none ∧ waehlbar130 ⟨2013, 12, 31⟩ true false false = none ∧
-    amtErlischt130 ⟨2013, 12, 31⟩ true = none ∧ ergaenzungJetzt133 ⟨2013, 12, 31⟩ ⟨2013, 1, 1⟩ ⟨2013, 3, 1⟩ false = none := by
+    amtErlischt130 ⟨2013, 12, 31⟩ true = none ∧
+    ergaenzungJetzt133 Fristende.kalender2026 ⟨2013, 12, 31⟩ ⟨2013, 1, 1⟩ ⟨2013, 3, 1⟩ false = none ∧ amtsdauerEnde129 ⟨2013, 12, 31⟩ ⟨2012, 1, 1⟩ = none := by
   decide
 
 /-- Randfälle: Wahltag zählt als Amtsbeginn; Jahresende; genau die Hälfte der Kandidaten erzwingt keine Ergänzungswahl. -/
 theorem raender_129_133 :
     imAmt129 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ false = some true ∧
-    bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 4 2026 ⟨2026, 12, 30⟩ = some ⟨2026, 12, 30⟩ ∧
+    bisKandidatenMitglied129 ⟨2026, 1, 1⟩ 4 2026 ⟨2026, 12, 30⟩ = some (.bis ⟨2026, 12, 30⟩) ∧
     ergaenzungswahl133 ⟨2026, 1, 1⟩ 8 5 3 6 = some .kann := by
   decide
 

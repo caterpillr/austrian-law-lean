@@ -45,14 +45,14 @@ Abgefragt am 24. Dezember 2026: `NO §131`, `§131a` (Justiz, nur Rechtssätze):
 
 ## Befunde
 
-* Gewählt ist, wer mehr als die Hälfte der gültigen Stimmen hat und in die Zahl der Mandate passt; Gleichstand am letzten Mandat führt zur engeren Wahl, dort entscheidet bei Gleichstand das Los (`mehrheit_131`, `engereWahl_131`).
+* Gewählt ist, wer mehr als die Hälfte der gültigen Stimmen hat und in die Zahl der Mandate passt; in die engere Wahl kommen nur so viele, wie dem Doppelten der offenen Mandate entspricht, bei Gleichstand entscheidet das Los (`engere_wahl_nach_rang_131`, `zwei_mandate_131`).
 * Wer per Brief wählt, muss das bis drei Wochen vor der Wahl melden; der Rückbrief muss spätestens einen Tag vor der Wahl da sein (`briefwahlfristen_131a`).
 
 ## Annahmen
 
 * Die Fristen sind rückwärts gerechnet; fällt der Grenztag auf einen freien Tag, ist zwischen dem vorangehenden Werktag und dem verschobenen späteren Ende `offen`.
 * ‚Stimmen‘ sind die gültigen Stimmzettel.
-* Die engere Wahl, wenn schon Mandate vergeben sind, ist nicht geregelt (`engereWahlGroesse131`).
+* **Lesart:** Für die engere Wahl zählen die noch offenen Mandate (`engereWahlGroesse131`, `erstwahl131`).
 
 ## Nicht modelliert
 
@@ -65,7 +65,7 @@ Abgefragt am 24. Dezember 2026: `NO §131`, `§131a` (Justiz, nur Rechtssätze):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 131, 131a NO (absolute Mehrheit, engere Wahl, Los, Briefwahl mit Fristen, nichtige Stimmabgabe) | `mehrheit_131`, `briefwahlfristen_131a`, `nichtig_131a`
+-- Modultabelle: §§ 131, 131a NO (absolute Mehrheit, engere Wahl, Los, Briefwahl mit Fristen, nichtige Stimmabgabe) | `mehrheit_131`, `engere_wahl_nach_rang_131`, `briefwahlfristen_131a`, `nichtig_131a`
 
 namespace AustrianLawLean.NO.Kammerwahl
 
@@ -79,19 +79,28 @@ def abWahl (stichtag : Datum) : Bool := Datum.le ⟨2022, 7, 1⟩ stichtag
 inductive Wahlergebnis131 where
   | gewaehlt
   | engereWahl
+  /-- Gleich viele Stimmen am Rand der engeren Wahl: Das Los entscheidet, wer hineinkommt. -/
+  | losUmEngereWahl
   | nichtGewaehlt
+  /-- Die Zahlen passen nicht zusammen. -/
+  | unmoeglicheAngaben
   deriving DecidableEq, Repr
 
-/-- Eine Person im ersten Wahlgang: eigene Stimmen, gültige Stimmzettel, Personen mit Mehrheit und mehr Stimmen, weitere mit Mehrheit und gleich vielen. -/
+/-- Eine Person im ersten Wahlgang: eigene Stimmen, gültige Stimmzettel, andere Personen mit mehr bzw. gleich vielen Stimmen, alle Personen mit
+    absoluter Mehrheit, zu vergebende Mandate. -/
 structure Stimmen131 where
   eigene : Nat
   gueltige : Nat
   mehr : Nat
   gleiche : Nat
+  mitMehrheit : Nat
   sitze : Nat
 
-/-- § 131 Abs 1 und 3 NO: erster Wahlgang. Mehrheit über die Hälfte nötig; wer mit Mehrheit nicht mehr in die Mandate passt, ist nicht gewählt; Gleichstand am
-    letzten Mandat führt zur engeren Wahl; ohne Mehrheit kommt man nach Abs 3 und 4 allenfalls in die engere Wahl.
+/-- § 131 Abs 1, 3 und 4 NO: erster Wahlgang, im Ganzen gerechnet. Gewählt ist, wer mehr als die Hälfte hat und in die Mandate passt (bei Gleichstand am
+    letzten Mandat engere Wahl der Gleichen, Satz 4). Wer keine Mehrheit hat: Sind alle Mandate vergeben (so viele Personen mit Mehrheit wie Mandate oder
+    mehr), ist er nicht gewählt; sonst sind die offenen Mandate die Mandate weniger die Personen mit Mehrheit, und in die engere Wahl kommen doppelt so
+    viele (Abs 4 Satz 1) nach Rang unter den nicht Gewählten; am Rand mit Gleichstand entscheidet das Los (Abs 4 Satz 2).
+    **Lesart:** Bei mehr Personen mit Mehrheit als Mandaten nimmt nach Satz 4 nur die gleichstehende Gruppe am letzten Mandat an der engeren Wahl teil.
     @key 10001677/p131/abs1/satz2
     @key 10001677/p131/abs1/satz3
     @key 10001677/p131/abs1/satz4
@@ -99,20 +108,30 @@ structure Stimmen131 where
 def erstwahl131 (stichtag : Datum) (s : Stimmen131) : Option Wahlergebnis131 :=
   if !abWahl stichtag then none
   else some (
-    if 2 * s.eigene ≤ s.gueltige then .engereWahl
-    else if s.mehr + s.gleiche < s.sitze then .gewaehlt
-    else if s.sitze ≤ s.mehr then .nichtGewaehlt
-    else .engereWahl)
+    if s.gueltige < 2 * s.eigene then
+      if s.mitMehrheit < s.mehr + s.gleiche + 1 then .unmoeglicheAngaben
+      else if s.mehr + s.gleiche < s.sitze then .gewaehlt
+      else if s.sitze ≤ s.mehr then .nichtGewaehlt
+      else .engereWahl
+    else if s.mehr < s.mitMehrheit then .unmoeglicheAngaben
+    else if s.sitze ≤ s.mitMehrheit then .nichtGewaehlt
+    else
+      let plaetze := 2 * (s.sitze - s.mitMehrheit)
+      let davor := s.mehr - s.mitMehrheit
+      if davor + s.gleiche < plaetze then .engereWahl
+      else if plaetze ≤ davor then .nichtGewaehlt
+      else .losUmEngereWahl)
 
 /-- § 131 Abs 1 Satz 5 NO: Zählt der Stimmzettel mit?
     @key 10001677/p131/abs1/satz5 -/
 def stimmzettelZaehlt131 (stichtag : Datum) (ungueltig : Bool) : Option Bool :=
   if !abWahl stichtag then none else some (!ungueltig)
 
-/-- § 131 Abs 4 Satz 1 NO: Wie viele kommen in die engere Wahl? Doppelt so viele, als zu wählen sind; sind schon Mandate vergeben, ist es nicht geregelt.
+/-- § 131 Abs 4 Satz 1 NO: Wie viele kommen in die engere Wahl? Doppelt so viele, als zu wählen sind. **Lesart:** ‚zu wählen‘ sind die noch offenen
+    Mandate; der Text sagt nicht ausdrücklich, ob schon vergebene abzuziehen sind.
     @key 10001677/p131/abs4/satz1 -/
-def engereWahlGroesse131 (stichtag : Datum) (sitze gewaehlt : Nat) : Option (Option Nat) :=
-  if !abWahl stichtag then none else some (if gewaehlt = 0 then some (2 * sitze) else none)
+def engereWahlGroesse131 (stichtag : Datum) (sitze gewaehlt : Nat) : Option Nat :=
+  if !abWahl stichtag then none else some (2 * (sitze - gewaehlt))
 
 /-- Der Weg in die engere Wahl. -/
 inductive Zulassung131 where
@@ -162,13 +181,12 @@ def ausschliesslichBriefwahl131a (stichtag : Datum) (angeordnet : Bool) (ausserg
   if !abWahl stichtag then none else some (if angeordnet then aussergewoehnlich else .nein)
 
 /-- § 131a Abs 1 Satz 2 NO: Hat die Kammer die Unterlagen rechtzeitig (zehn Tage) geschickt?
+    **Lesart:** ‚übermitteln‘ wird als Versand gerechnet; der Text sagt nicht, ob es auf den Eingang ankommt.
     @key 10001677/p131a/abs1/satz2 -/
 def unterlagenRechtzeitig131a (k : Fristende.Fristkalender) (stichtag wahltag versendet : Datum) : Option Wertung :=
   if !abWahl stichtag then none else some (rueckwaertsFrist k wahltag 10 versendet)
 
-/-- § 131a Abs 2 NO: Ist der Rückbrief rechtzeitig (spätestens am Vortag) eingelangt?
-    @key 10001677/p131a/abs2/satz1
-    @key 10001677/p131a/abs2/satz2
+/-- § 131a Abs 2 Satz 3 NO: Ist der Rückbrief rechtzeitig (spätestens am Vortag) eingelangt?
     @key 10001677/p131a/abs2/satz3 -/
 def rueckbriefRechtzeitig131a (k : Fristende.Fristkalender) (stichtag wahltag eingelangt : Datum) : Option Wertung :=
   if !abWahl stichtag then none else some (rueckwaertsFrist k wahltag 1 eingelangt)
@@ -180,7 +198,9 @@ structure Rueckbrief131a where
   kuvertOhneZeichen : Bool
   zettelImWahlkuvert : Bool
 
-/-- § 131a Abs 4 NO: Ist die Stimmabgabe nichtig?
+/-- § 131a Abs 2 Satz 1 und 2 und Abs 4 NO: Ist die Stimmabgabe nichtig? (Zettel im Wahlkuvert, Erklärung durch Unterschrift.)
+    @key 10001677/p131a/abs2/satz1
+    @key 10001677/p131a/abs2/satz2
     @key 10001677/p131a/abs4/satz1
     @key 10001677/p131a/abs4/satz2
     @key 10001677/p131a/abs4/satz3 -/
@@ -188,18 +208,41 @@ def stimmabgabeNichtig131a (stichtag : Datum) (r : Rueckbrief131a) : Option Bool
   if !abWahl stichtag then none
   else some (!(r.erklaerungUnterschrieben && r.amtlichesWahlkuvert && r.kuvertOhneZeichen && r.zettelImWahlkuvert))
 
-/-- Mehrheit über die Hälfte; Gleichstand am letzten Mandat führt in die engere Wahl. -/
+/-- Mehrheit über die Hälfte; Gleichstand am letzten Mandat führt in die engere Wahl; ohne Mehrheit zählt der Rang gegen das Doppelte der offenen
+    Mandate. -/
 theorem mehrheit_131 :
-    erstwahl131 ⟨2026, 1, 1⟩ ⟨11, 20, 0, 0, 3⟩ = some .gewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨10, 20, 0, 0, 3⟩ = some .engereWahl ∧
-    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 2, 0, 3⟩ = some .gewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 3, 0, 3⟩ = some .nichtGewaehlt ∧
-    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 2, 1, 3⟩ = some .engereWahl ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 1, 1, 3⟩ = some .gewaehlt ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨11, 20, 0, 0, 1, 3⟩ = some .gewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨10, 20, 0, 0, 0, 3⟩ = some .engereWahl ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 2, 0, 3, 3⟩ = some .gewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 3, 0, 4, 3⟩ = some .nichtGewaehlt ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 2, 1, 4, 3⟩ = some .engereWahl ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 1, 1, 3, 3⟩ = some .gewaehlt ∧
     stimmzettelZaehlt131 ⟨2026, 1, 1⟩ true = some false ∧ stimmzettelZaehlt131 ⟨2026, 1, 1⟩ false = some true ∧
-    erstwahl131 ⟨2022, 6, 30⟩ ⟨11, 20, 0, 0, 3⟩ = none := by
+    erstwahl131 ⟨2022, 6, 30⟩ ⟨11, 20, 0, 0, 1, 3⟩ = none := by
   decide
 
-/-- Doppelt so viele in die engere Wahl; am Rand entscheidet das Los. -/
+/-- Ein Mandat, Stimmen 8, 7, 3, 2 von 20: Nur die beiden Ersten kommen in die engere Wahl. -/
+theorem engere_wahl_nach_rang_131 :
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨8, 20, 0, 0, 0, 1⟩ = some .engereWahl ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨7, 20, 1, 0, 0, 1⟩ = some .engereWahl ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨3, 20, 2, 0, 0, 1⟩ = some .nichtGewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨2, 20, 3, 0, 0, 1⟩ = some .nichtGewaehlt ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨7, 20, 1, 1, 0, 1⟩ = some .losUmEngereWahl := by
+  decide
+
+/-- Zwei Mandate: 15, 14, 12 (alle mit Mehrheit, mehr als Mandate): 15 und 14 gewählt, 12 nicht. 15, 12, 12: die beiden Gleichen kommen in die engere
+    Wahl. 15, 14, 3: beide Mandate vergeben, der Dritte ist nicht gewählt. -/
+theorem zwei_mandate_131 :
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 0, 0, 3, 2⟩ = some .gewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨14, 20, 1, 0, 3, 2⟩ = some .gewaehlt ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨12, 20, 2, 0, 3, 2⟩ = some .nichtGewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨12, 20, 1, 1, 3, 2⟩ = some .engereWahl ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨3, 20, 2, 0, 2, 2⟩ = some .nichtGewaehlt ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨9, 20, 1, 0, 1, 2⟩ = some .engereWahl ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨8, 20, 2, 0, 1, 2⟩ = some .engereWahl ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨7, 20, 3, 0, 1, 2⟩ = some .nichtGewaehlt := by
+  decide
+
+/-- Unmögliche Angaben werden als solche gemeldet. -/
+theorem unmoeglich_131 :
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 2, 0, 2, 3⟩ = some .unmoeglicheAngaben ∧ erstwahl131 ⟨2026, 1, 1⟩ ⟨5, 20, 0, 0, 1, 3⟩ = some .unmoeglicheAngaben ∧
+    erstwahl131 ⟨2026, 1, 1⟩ ⟨15, 20, 1, 1, 2, 3⟩ = some .unmoeglicheAngaben := by
+  decide
+
+/-- Doppelt so viele als offene Mandate in die engere Wahl; am Rand entscheidet das Los. -/
 theorem engereWahl_131 :
-    engereWahlGroesse131 ⟨2026, 1, 1⟩ 3 0 = some (some 6) ∧ engereWahlGroesse131 ⟨2026, 1, 1⟩ 3 1 = some none ∧
+    engereWahlGroesse131 ⟨2026, 1, 1⟩ 3 0 = some 6 ∧ engereWahlGroesse131 ⟨2026, 1, 1⟩ 3 1 = some 4 ∧ engereWahlGroesse131 ⟨2026, 1, 1⟩ 2 3 = some 0 ∧
     inEngereWahl131 ⟨2026, 1, 1⟩ 4 0 6 = some .ja ∧ inEngereWahl131 ⟨2026, 1, 1⟩ 6 0 6 = some .nein ∧
     inEngereWahl131 ⟨2026, 1, 1⟩ 4 2 6 = some .losEntscheidet ∧ inEngereWahl131 ⟨2026, 1, 1⟩ 4 1 6 = some .ja ∧
     engereWahlStimme131 ⟨2026, 1, 1⟩ false true = some .ungueltig ∧ engereWahlStimme131 ⟨2026, 1, 1⟩ true false = some .zaehlt ∧

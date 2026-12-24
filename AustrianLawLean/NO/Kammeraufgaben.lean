@@ -126,6 +126,7 @@ Abgefragt am 24. Dezember 2026: `NO §134` (Justiz, 5 Rechtssätze), `§134a`, `
 * @nicht-modelliert 10001677/p134/abs3/satz2: Richtlinienvorbehalt (‚§ 140a Z 12‘ meint wohl Abs 2 Z 12).
 * @nicht-modelliert 10001677/p134/abs4: Ermächtigung zur Datenverarbeitung.
 * @nicht-modelliert 10001677/p134a/abs2: Veröffentlichung der Listen.
+* @nicht-modelliert 10001677/p139/abs3/satz1: Geschäftsbesorgung durch den bestellten Notar ist eine Zuständigkeit ohne Frist oder eigene Folge.
 * @nicht-modelliert 10001677/p140/abs1/satz1: Zusammensetzung der Österreichischen Notariatskammer.
 * @nicht-modelliert 10001677/p140/abs1/satz2: Status und Sitz.
 * @nicht-modelliert 10001677/p140/abs1/satz3: Wirkungsbereich Bundesgebiet.
@@ -229,14 +230,21 @@ def eintragbar134a (stichtag : Datum) (l : Liste134a) : Option Wertung :=
   else some (Wertung.und l.erfahrung (Wertung.und l.organisation (Wertung.und l.wahrnehmung (Wertung.und l.kontakt (Wertung.und l.schulung l.mitarbeiterschulung)))))
 
 /-- § 134a Abs 3 NO: Muss der Notar die Zahlen an diesem Tag melden? Jährlich am Stichtag der ersten Eintragung (gleicher Tag und Monat, ab dem Folgejahr).
+    War die erste Eintragung am 29. Februar, ist in Nichtschaltjahren offen, ob der 28. Februar oder der 1. März gilt.
     @key 10001677/p134a/abs3 -/
-def meldetag134a (stichtag ersteEintragung tag : Datum) : Option Bool :=
+def meldetag134a (stichtag ersteEintragung tag : Datum) : Option Wertung :=
   if !abAufgaben stichtag then none
-  else some (decide (ersteEintragung.jahr < tag.jahr) && decide (tag.monat = ersteEintragung.monat) && decide (tag.tag = ersteEintragung.tag))
+  else some (
+    if tag.jahr ≤ ersteEintragung.jahr then .nein
+    else if tag.monat = ersteEintragung.monat && tag.tag = ersteEintragung.tag then .ja
+    else if ersteEintragung.monat = 2 && ersteEintragung.tag = 29 && !Datum.schaltjahr tag.jahr
+        && ((tag.monat = 2 && tag.tag = 28) || (tag.monat = 3 && tag.tag = 1)) then .offen
+    else .nein)
 
-/-- § 139 Abs 1 NO: Kann das Kammermitglied ausgeschlossen werden? Nur durch Erkenntnis des Disziplinargerichts bei Pflichtvernachlässigung.
+/-- § 139 Abs 1 NO: Ist ein Ausschluss durch Erkenntnis des Disziplinargerichts wirksam möglich? Ohne Erkenntnis `nein`; mit Erkenntnis hängt er an der
+    Pflichtvernachlässigung. Ob ein solches Erkenntnis erst gefällt werden *kann*, ist damit nicht gesagt.
     @key 10001677/p139/abs1 -/
-def ausschluss139 (stichtag : Datum) (pflichtenVernachlaessigt : Wertung) (erkenntnisDisziplinargericht : Bool) : Option Wertung :=
+def ausschlussMitErkenntnis139 (stichtag : Datum) (pflichtenVernachlaessigt : Wertung) (erkenntnisDisziplinargericht : Bool) : Option Wertung :=
   if !abAufgaben stichtag then none else some (if erkenntnisDisziplinargericht then pflichtenVernachlaessigt else .nein)
 
 /-- § 139 Abs 2 NO: Kann das Ministerium die Kammer auflösen? Aus wichtigem Grund, insbesondere wenn die Besetzung der Notarenstellen undurchführbar ist;
@@ -249,7 +257,6 @@ def aufloesung139 (stichtag : Datum) (besetzungUndurchfuehrbar : Bool) (andererW
 
 /-- § 139 Abs 3 NO: Bis wann ordnet der vom Ministerium bestellte Notar die Neuwahl an? Binnen zwei Monaten nach der Bestellung; ob sie an diesem Tag
     rechtzeitig angeordnet ist (Verschiebung bei freiem Tag offen).
-    @key 10001677/p139/abs3/satz1
     @key 10001677/p139/abs3/satz2 -/
 def neuwahlRechtzeitig139 (k : Fristende.Fristkalender) (stichtag bestellung anordnung : Datum) : Option Wertung :=
   if !abAufgaben stichtag then none else some (MaterielleFrist.inFristVerschiebungOffen k (bestellung.plusMonate 2) anordnung)
@@ -288,13 +295,17 @@ theorem liste_134a :
     eintragbar134a ⟨2026, 1, 1⟩ ⟨.ja, .nein, .ja, .ja, .ja, .ja⟩ = some .nein ∧ eintragbar134a ⟨2026, 1, 1⟩ ⟨.ja, .ja, .nein, .ja, .ja, .ja⟩ = some .nein ∧
     eintragbar134a ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .nein, .ja, .ja⟩ = some .nein ∧ eintragbar134a ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja, .nein, .ja⟩ = some .nein ∧
     eintragbar134a ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja, .ja, .nein⟩ = some .nein ∧ eintragbar134a ⟨2026, 1, 1⟩ ⟨.ja, .ja, .ja, .ja, .ja, .offen⟩ = some .offen ∧
-    meldetag134a ⟨2026, 1, 1⟩ ⟨2020, 3, 5⟩ ⟨2026, 3, 5⟩ = some true ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2020, 3, 5⟩ ⟨2026, 3, 6⟩ = some false ∧
-    meldetag134a ⟨2026, 1, 1⟩ ⟨2020, 3, 5⟩ ⟨2026, 4, 5⟩ = some false ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ = some false := by
+    meldetag134a ⟨2026, 1, 1⟩ ⟨2020, 3, 5⟩ ⟨2026, 3, 5⟩ = some .ja ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2020, 3, 5⟩ ⟨2026, 3, 6⟩ = some .nein ∧
+    meldetag134a ⟨2026, 1, 1⟩ ⟨2020, 3, 5⟩ ⟨2026, 4, 5⟩ = some .nein ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 5⟩ = some .nein ∧
+    meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ ⟨2028, 2, 29⟩ = some .ja ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ = some .offen ∧
+    meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ = some .offen ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ ⟨2028, 2, 28⟩ = some .nein ∧
+    meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ ⟨2027, 2, 27⟩ = some .nein ∧ meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 29⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    meldetag134a ⟨2026, 1, 1⟩ ⟨2024, 2, 28⟩ ⟨2027, 3, 1⟩ = some .nein := by
   decide
 
 /-- Ausschluss nur durch Erkenntnis; Auflösung aus wichtigem Grund; Neuwahl in zwei Monaten. -/
 theorem aufloesung_139 :
-    ausschluss139 ⟨2026, 1, 1⟩ .ja true = some .ja ∧ ausschluss139 ⟨2026, 1, 1⟩ .ja false = some .nein ∧ ausschluss139 ⟨2026, 1, 1⟩ .offen true = some .offen ∧
+    ausschlussMitErkenntnis139 ⟨2026, 1, 1⟩ .ja true = some .ja ∧ ausschlussMitErkenntnis139 ⟨2026, 1, 1⟩ .ja false = some .nein ∧ ausschlussMitErkenntnis139 ⟨2026, 1, 1⟩ .offen true = some .offen ∧
     aufloesung139 ⟨2026, 1, 1⟩ true .nein true = some (.ja, .ja) ∧ aufloesung139 ⟨2026, 1, 1⟩ false .nein false = some (.nein, .offen) ∧
     aufloesung139 ⟨2026, 1, 1⟩ false .ja false = some (.ja, .offen) ∧
     neuwahlRechtzeitig139 Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .offen ∧

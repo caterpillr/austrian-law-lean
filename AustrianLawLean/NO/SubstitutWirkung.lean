@@ -30,14 +30,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026: `NO §123` (Justiz, 3 Rechtssätze), Suchwörter ‚Notariatssubstitut‘ (3 Rechtssätze) und ‚Notarsubstitut‘ (Volltext, 67 Treffer, die ersten 50 gezeigt, drei gelesen).
 * **RS0127715** (`ECLI:AT:OGH0002:2012:RS0127715`): »Die Ausgeschlossenheit eines Notars erstreckt sich auch auf dessen Dauersubstituten.« Zur Befangenheit (`NO.Befangenheit`), hier nicht gerechnet.
 * **RS0029470** (`ECLI:AT:OGH0002:1993:RS0029470`): »Eine während eines Zeitraumes von rund einem Jahr vorgenommene Betreuung eines Geschäftsfalles durch die zu Dauersubstituten bestellten angestellten Notariatskandidaten des Notars, während dessen der Notar aber nicht verhindert ist, ist haftungsrechtlich nicht anders zu beurteilen als eine solche Tätigkeit von nicht zu Notarsubstituten bestellten Notariatskanditaten. Für diese aber haftet der Notar seinem Auftraggeber gemäß § 1313a ABGB.« Gerechnet in `haftungNotar123` für eine solche Betreuung; ob es auch für die seit § 121 Abs 2 erlaubte Vertretung gilt, ist offen.
-* OGH 4 Ob 229/23i (`ECLI:AT:OGH0002:2024:0040OB00229.23I.0319.000`), im Volltext gelesen: Der mit dem BRÄG 2008 eingefügte Haftungssatz wirkt nicht zurück; auf einen Vorgang von 1999 ist die damalige Rechtslage anzuwenden. Das Modell rechnet deshalb erst ab 2010 (gelesene Fassung).
+* OGH 4 Ob 229/23i (`ECLI:AT:OGH0002:2024:0040OB00229.23I.0319.000`), im Volltext gelesen: Der mit dem BRÄG 2008 eingefügte Haftungssatz trat am 1. Jänner 2008 in Kraft (Rz 17) und wirkt nicht zurück; auf einen Vorgang von 1999 ist die damalige Rechtslage anzuwenden. Rz 23 unterscheidet für die alte Rechtslage drei Fälle: Substitutionsfall (§ 119 Abs 1), Beauftragung im Einzelfall (§ 121 Abs 2) und keiner von beiden (dann Haftung des Notars nach § 1313a ABGB); was bei einer Beauftragung nach § 121 Abs 2 gilt, sagt Rz 23 nicht. Das Modell rechnet erst ab 2010, weil es nur diese Fassung gelesen hat.
 * RFE0000182 (LG Feldkirch 2 R 273/08z, `ECLI:AT:LG00929:2008:RFE0000182`): Entgelt eines Notariatssubstituten als einstweiliger Sachwalter; nicht gerechnet.
 * RS0070841 (OGH, Ds3/66; 1967): »Abgrenzung zwischen vorbereitender Tätigkeit und selbständiger Durchführung.« Sagt ohne Sachverhalt nichts zur Frage.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Abs 5 nennt den ‚substituierenden Notar‘, dem eigene Amtshandlungen verboten sind, solange die Substitution dauert. Wörtlich wäre das der Vertreter; gemeint kann nur der vertretene Notar sein (§ 121 Abs 3 nimmt Abs 5 für den Fall ohne Substitutionsfall aus, in dem sonst der Notar gesperrt wäre). Das Modell liest so und prüft mit `notarDarfHandeln123` den vertretenen Notar.
+* Abs 5 nennt den ‚substituierenden Notar‘, dem eigene Amtshandlungen verboten sind, solange die Substitution dauert. Wörtlich wäre das der Vertreter; gemeint kann nur der vertretene Notar sein (§ 121 Abs 3 nimmt Abs 5 für den Fall ohne Substitutionsfall aus, in dem sonst der Notar gesperrt wäre). Das Modell liest so und prüft mit `abs5StehtNichtEntgegen123` den vertretenen Notar.
 
 ## Befunde
 
@@ -47,10 +47,13 @@ Abgefragt am 24. Dezember 2026: `NO §123` (Justiz, 3 Rechtssätze), Suchwörter
 ## Annahmen
 
 * ‚Substitution dauert‘ und ‚dringend notwendig‘ sind Eingaben.
+* **Lesart:** Zu § 1022 ABGB (die Vollmacht wird in der Regel durch den Tod des Gewalthabers aufgehoben) verhält sich § 123 Abs 1 als Sonderregel: Vollmachten an den
+  Notar gelten für den Substituten weiter, Aufträge erlöschen mit der Verwaisung. § 1022 ist nicht gerechnet.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10001677/p123/t1/satz1: Paragraphenzeichen allein (Zerlegung des RIS-Texts, kein Satz).
+* @nicht-modelliert 10001677/p123/t1/satz2: Aufgabe des Substituten (alle Geschäfte, Register weiterführen) ohne Voraussetzung oder Folge.
 * @nicht-modelliert 10001677/p123/t1/satz5: Die Bestellung ist kein Unternehmensübergang; eine reine Negativfeststellung ohne Tatbestand.
 * @nicht-modelliert 10001677/p123/t1/satz6: Pflicht der Österreichischen Notariatskammer, Zugang zum Urkundenarchiv zu ermöglichen; einzige Voraussetzung ist die Bestellung.
 * @nicht-modelliert 10001677/p123/abs4: Verweis, die Vorschriften für Notare gelten auch für den Substituten; keine eigene Rechtsfolge.
@@ -76,8 +79,7 @@ inductive Bevollmaechtigter123 where
   | jemandAnderer
   deriving DecidableEq, Repr
 
-/-- § 123 Abs 1 Satz 2 und 3 NO: Gilt eine Vollmacht auch für den Substituten? Das ordnet der Text für die dem Notar erteilten an; zu anderen sagt er nichts.
-    @key 10001677/p123/t1/satz2
+/-- § 123 Abs 1 Satz 3 NO: Gilt eine Vollmacht auch für den Substituten? Das ordnet der Text für die dem Notar erteilten an; zu anderen sagt er nichts.
     @key 10001677/p123/t1/satz3 -/
 def vollmachtGilt123 (stichtag : Datum) (an : Bevollmaechtigter123) : Option Wertung :=
   if !ab123 stichtag then none else some (match an with | .derNotar => .ja | .jemandAnderer => .offen)
@@ -139,10 +141,10 @@ def offenlegungBeiBeginn123 (stichtag : Datum) (art : Substitutsart) : Option We
 def amtssiegelNotar123 (stichtag : Datum) (istNotar haendisch : Bool) : Option Bool :=
   if !ab123 stichtag then none else some (!istNotar && haendisch)
 
-/-- § 123 Abs 5 NO: Darf der vertretene Notar während der Substitution selbst amtieren? Nur zur Abwendung eines Schadens der Partei; ohne Substitution (oder im
-    Fall des § 121 Abs 2) steht Abs 5 nicht entgegen.
+/-- § 123 Abs 5 NO: Steht Abs 5 einer eigenen Amtshandlung des vertretenen Notars während der Substitution nicht entgegen? Dann `ja`: nur zur Abwendung eines
+    Schadens der Partei; ohne Substitution (oder im Fall des § 121 Abs 2) sperrt Abs 5 nicht. Andere Hindernisse (etwa Suspension) sind nicht geprüft.
     @key 10001677/p123/abs5 -/
-def notarDarfHandeln123 (stichtag : Datum) (substitutionDauert ausnahme121Abs2 : Bool) (dringend : Wertung) : Option Wertung :=
+def abs5StehtNichtEntgegen123 (stichtag : Datum) (substitutionDauert ausnahme121Abs2 : Bool) (dringend : Wertung) : Option Wertung :=
   if !ab123 stichtag then none
   else some (if substitutionDauert && !ausnahme121Abs2 then dringend else .ja)
 
@@ -185,9 +187,9 @@ theorem angaben_123 :
 
 /-- Während der Substitution darf der vertretene Notar nur im Notfall handeln. -/
 theorem notar_gesperrt_123 :
-    notarDarfHandeln123 ⟨2026, 1, 1⟩ true false .nein = some .nein ∧ notarDarfHandeln123 ⟨2026, 1, 1⟩ true false .ja = some .ja ∧
-    notarDarfHandeln123 ⟨2026, 1, 1⟩ true true .nein = some .ja ∧ notarDarfHandeln123 ⟨2026, 1, 1⟩ false false .nein = some .ja ∧
-    notarDarfHandeln123 ⟨2026, 1, 1⟩ true false .offen = some .offen := by
+    abs5StehtNichtEntgegen123 ⟨2026, 1, 1⟩ true false .nein = some .nein ∧ abs5StehtNichtEntgegen123 ⟨2026, 1, 1⟩ true false .ja = some .ja ∧
+    abs5StehtNichtEntgegen123 ⟨2026, 1, 1⟩ true true .nein = some .ja ∧ abs5StehtNichtEntgegen123 ⟨2026, 1, 1⟩ false false .nein = some .ja ∧
+    abs5StehtNichtEntgegen123 ⟨2026, 1, 1⟩ true false .offen = some .offen := by
   decide
 
 /-- Die in Abs 6 genannten Verstöße lassen die Urkundenkraft bestehen, andere sind nicht geregelt. -/

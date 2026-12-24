@@ -75,8 +75,10 @@ Abgefragt am 24. Dezember 2026: `NO §125b`, `§126`, `§135`, `§136`, `§137` 
 
 ## Annahmen
 
-* Bei ungerader Zahl der Notare ist die Grenze ‚Hälfte‘ (§ 126 Abs 5) offen: die Kandidaten im Zwischenbereich (abgerundet bis aufgerundet) sind `offen`.
+* § 126 Abs 5: ‚nie mehr‘ als die Hälfte heißt bei ungerader Zahl der abstimmenden Notare abgerundet (bei fünf Notaren höchstens zwei Kandidaten).
 * § 135 Abs 5: ob der Präsident zu den ‚Kammermitgliedern‘ zählt, ist offen; beantwortet wird nur, was beide Lesarten gleich sehen.
+* § 135 Abs 2 Satz 2 und § 137 Abs 1 Satz 2 haben je zwei Lesarten (Rundung; Verbindung von ‚dringend‘, ‚minder wichtig‘, ‚laufend‘); ausgegeben wird nur, was
+  beide gleich sehen (`kammerBeschlussfaehig135`, `praesidentAllein137`).
 * Die Zahlen sind Kopfzahlen; die Voraussetzungen der Stimmberechtigung sonst sind Eingaben.
 
 ## Nicht modelliert
@@ -111,6 +113,8 @@ def abBeschluesse (stichtag : Datum) : Bool := Datum.le ⟨2022, 7, 1⟩ stichta
 def haelfteAuf (n : Nat) : Nat := (n + 1) / 2
 def drittelAuf (n : Nat) : Nat := (n + 2) / 3
 def zweiDrittelAuf (n : Nat) : Nat := (2 * n + 2) / 3
+/-- Wortlautlesart des § 135 Abs 2 Satz 2: die Mitgliederzahl auf die nächst höhere durch drei teilbare erhöhen, davon zwei Drittel. -/
+def zweiDrittelErhoeht (n : Nat) : Nat := 2 * drittelAuf n
 
 /-- Einfache Mehrheit der abgegebenen Stimmen; bei Gleichstand entscheidet die Stimme des Vorsitzenden. -/
 def mehrheitMitStichentscheid (ja abgegeben : Nat) (vorsitzDafuer : Bool) : Bool :=
@@ -139,21 +143,45 @@ def schriftlichZulaessig125b (stichtag : Datum) (g : Gegenstand125b) (dringlich 
 def schriftlichAngenommen125b (stichtag : Datum) (stimmberechtigte beteiligt gueltig ja : Nat) : Option Bool :=
   if !abBeschluesse stichtag then none else some (decide (stimmberechtigte ≤ 2 * beteiligt) && decide (gueltig < 2 * ja))
 
-/-- § 125b Abs 2 NO: Darf der Präsident die Kammer beschließen lassen (und muss das Kollegium informiert werden)? Wenn auch schriftlich keine Beschlussfassung in
-    angemessener Zeit möglich ist.
+/-- Die Informationspflichten des § 125b Abs 2 Satz 2. -/
+inductive Pflichten125b where
+  | keine
+  | informieren (pflichten : List String)
+  /-- Nur, wenn die Kammer überhaupt beschließen durfte (offen). -/
+  | wennZulaessig (pflichten : List String)
+  deriving DecidableEq, Repr
+
+/-- § 125b Abs 2 NO: Darf der Präsident die Kammer beschließen lassen, und wen muss er informieren? Darf: wenn auch schriftlich keine Beschlussfassung in
+    angemessener Zeit möglich ist. Die Informationspflicht knüpft an die angeordnete Beschlussfassung an.
     @key 10001677/p125b/abs2/satz1
     @key 10001677/p125b/abs2/satz2 -/
-def kammerStattKollegium125b (stichtag : Datum) (schriftlichInAngemessenerZeitUnmoeglich : Wertung) : Option (Wertung × List String) :=
+def kammerStattKollegium125b (stichtag : Datum) (schriftlichInAngemessenerZeitUnmoeglich : Wertung) (kammerBeschlussAngeordnet : Bool) :
+    Option (Wertung × Pflichten125b) :=
   if !abBeschluesse stichtag then none
-  else some (schriftlichInAngemessenerZeitUnmoeglich, ["Mitglieder des Kollegiums informieren", "Ergebnis mitteilen"])
+  else
+    let p := ["Mitglieder des Kollegiums informieren", "Ergebnis mitteilen"]
+    some (schriftlichInAngemessenerZeitUnmoeglich,
+      if !kammerBeschlussAngeordnet then .keine
+      else match schriftlichInAngemessenerZeitUnmoeglich with
+        | .ja => .informieren p
+        | .offen => .wennZulaessig p
+        | .nein => .keine)
+
+/-- Ergebnis zur Monatsfrist. -/
+inductive Einberufung126 where
+  /-- Weder ein Drittel noch ein Kammerbeschluss: keine Monatsfrist (Satz 1: nach Bedarf). -/
+  | keinFristAnlass
+  | frist (rechtzeitig : Wertung)
+  deriving DecidableEq, Repr
 
 /-- § 126 Abs 3 Satz 2 NO: Muss die Versammlung bis zu diesem Tag einberufen sein? Ein Drittel der Mitglieder verlangt sie oder die Kammer beschließt sie;
     Frist ein Monat. Fällt das Ende auf einen freien Tag, ist die Verschiebung offen. `ja`: rechtzeitig.
     @key 10001677/p126/abs3/satz2 -/
 def einberufenRechtzeitig126 (k : Fristende.Fristkalender) (stichtag : Datum) (mitglieder verlangen : Nat) (kammerBeschluss : Bool)
-    (verlangtAm einberufenAm : Datum) : Option Wertung :=
-  if !abBeschluesse stichtag || !(decide (mitglieder ≤ 3 * verlangen) || kammerBeschluss) then none
-  else some (MaterielleFrist.inFristVerschiebungOffen k (verlangtAm.plusMonate 1) einberufenAm)
+    (verlangtAm einberufenAm : Datum) : Option Einberufung126 :=
+  if !abBeschluesse stichtag then none
+  else if !(decide (mitglieder ≤ 3 * verlangen) || kammerBeschluss) then some .keinFristAnlass
+  else some (.frist (MaterielleFrist.inFristVerschiebungOffen k (verlangtAm.plusMonate 1) einberufenAm))
 
 /-- § 126 Abs 3 Satz 3 NO: Beschlussfähigkeit: wenigstens ein Drittel der Mitglieder anwesend.
     @key 10001677/p126/abs3/satz3 -/
@@ -178,11 +206,14 @@ structure KandidatStimme126 where
   laengere : Nat
   /-- Weitere mit genau gleicher Praxis. -/
   gleiche : Nat
-  /-- Abstimmende Notare. -/
-  notare : Nat
+  /-- Abstimmende Notare (Abs 5 Satz 2). -/
+  abstimmendeNotare : Nat
+  /-- An der Versammlung teilnehmende Notare (Abs 6). -/
+  teilnehmendeNotare : Nat
 
-/-- § 126 Abs 5 und 6 NO: Ist dieser Kandidat stimmberechtigt? Ohne Notariatsprüfung nie; nimmt höchstens ein Notar teil, gilt die Deckelung nicht; sonst zählen
-    die mit der längsten Praxis bis zur Hälfte der Notare. Gleiche Praxis an der Grenze und der Rundungsbereich sind `offen`.
+/-- § 126 Abs 5 und 6 NO: Ist dieser Kandidat stimmberechtigt? Ohne Notariatsprüfung nie; nimmt höchstens ein Notar teil (Abs 6), gilt die Deckelung nicht;
+    sonst zählen die mit der längsten Praxis bis zur Hälfte der abstimmenden Notare (‚nie mehr‘: abgerundet). Gleiche Praxis an der Grenze und unmögliche
+    Angaben (mehr Abstimmende als Teilnehmende) sind `offen`.
     @key 10001677/p126/abs5/satz1
     @key 10001677/p126/abs5/satz2
     @key 10001677/p126/abs6/satz1 -/
@@ -190,9 +221,10 @@ def kandidatStimmberechtigt126 (stichtag : Datum) (k : KandidatStimme126) : Opti
   if !abBeschluesse stichtag then none
   else some (
     if !k.notariatspruefung then .nein
-    else if k.notare ≤ 1 then .ja
-    else if k.laengere + k.gleiche < k.notare / 2 then .ja
-    else if haelfteAuf k.notare ≤ k.laengere then .nein
+    else if k.teilnehmendeNotare < k.abstimmendeNotare then .offen
+    else if k.teilnehmendeNotare ≤ 1 then .ja
+    else if k.laengere + k.gleiche < k.abstimmendeNotare / 2 then .ja
+    else if k.abstimmendeNotare / 2 ≤ k.laengere then .nein
     else .offen)
 
 /-- § 126 Abs 5 Satz 3 NO: Wer entscheidet endgültig über das Stimmrecht?
@@ -202,8 +234,8 @@ def entscheidetStimmrecht126 (stichtag : Datum) : Option String :=
 
 /-- § 126 Abs 6 Satz 2 NO: Wer führt den Vorsitz? Nimmt höchstens ein Notar teil, der Vorsitzende der Kandidatengruppe, sonst der Präsident (Abs 1).
     @key 10001677/p126/abs6/satz2 -/
-def vorsitz126 (stichtag : Datum) (notare : Nat) : Option String :=
-  if !abBeschluesse stichtag then none else some (if notare ≤ 1 then "Vorsitzender der Kandidatengruppe" else "Präsident")
+def vorsitz126 (stichtag : Datum) (teilnehmendeNotare : Nat) : Option String :=
+  if !abBeschluesse stichtag then none else some (if teilnehmendeNotare ≤ 1 then "Vorsitzender der Kandidatengruppe" else "Präsident")
 
 /-- Die Art des Kammerbeschlusses für das Anwesenheitsquorum. -/
 inductive Beschlussart135 where
@@ -212,17 +244,20 @@ inductive Beschlussart135 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 135 Abs 2 NO: Sind genug Mitglieder anwesend? Der Vorsitzende muss anwesend sein, dazu zwei Drittel bzw. die Hälfte der übrigen Kammermitglieder,
-    aufgerundet.
+/-- § 135 Abs 2 NO: Sind genug Mitglieder anwesend? Der Vorsitzende muss anwesend sein, dazu zwei Drittel bzw. die Hälfte der übrigen Kammermitglieder.
+    Zur Rundung bei nicht teilbarer Zahl (Satz 2) gibt es zwei **Lesarten**: das Ergebnis aufrunden, oder die Mitgliederzahl auf die nächst höhere
+    teilbare erhöhen und davon rechnen (10 Mitglieder, zwei Drittel: 7 oder 8). Ausgegeben wird nur, was beide gleich sehen.
     @key 10001677/p135/abs2/satz1
     @key 10001677/p135/abs2/satz2 -/
-def kammerBeschlussfaehig135 (stichtag : Datum) (a : Beschlussart135) (vorsitzAnwesend : Bool) (mitgliederOhneVorsitz anwesendOhneVorsitz : Nat) : Option Bool :=
+def kammerBeschlussfaehig135 (stichtag : Datum) (a : Beschlussart135) (vorsitzAnwesend : Bool) (mitgliederOhneVorsitz anwesendOhneVorsitz : Nat) : Option Wertung :=
   if !abBeschluesse stichtag then none
   else
-    let noetig := match a with
-      | .gesetzgebungOrganisationRichterwahl => zweiDrittelAuf mitgliederOhneVorsitz
-      | .anderer => haelfteAuf mitgliederOhneVorsitz
-    some (vorsitzAnwesend && decide (noetig ≤ anwesendOhneVorsitz))
+    let (knapp, streng) := match a with
+      | .gesetzgebungOrganisationRichterwahl => (zweiDrittelAuf mitgliederOhneVorsitz, zweiDrittelErhoeht mitgliederOhneVorsitz)
+      | .anderer => (haelfteAuf mitgliederOhneVorsitz, haelfteAuf mitgliederOhneVorsitz)
+    some (if !vorsitzAnwesend || anwesendOhneVorsitz < knapp then .nein
+      else if streng ≤ anwesendOhneVorsitz then .ja
+      else .offen)
 
 /-- § 135 Abs 3 Satz 1 und 2 NO: Ist der Antrag in der Kammer angenommen?
     @key 10001677/p135/abs3/satz1
@@ -247,7 +282,7 @@ def videoZulaessig135 (stichtag : Datum) (angeordnet alleHabenZweiwegVerbindung 
 def kammerSchriftlich135 (stichtag : Datum) (angeordnet : Bool) (mitgliederOhneVorsitz ja : Nat) : Option Wertung :=
   if !abBeschluesse stichtag then none
   else some (
-    if !angeordnet then .offen
+    if !angeordnet then .nein
     else if mitgliederOhneVorsitz + 1 < 2 * ja then .ja
     else if 2 * ja ≤ mitgliederOhneVorsitz then .nein
     else .offen)
@@ -258,6 +293,7 @@ def faehigDisziplin136 (stichtag : Datum) (vorsitzAnwesend : Bool) (notarMitglie
   if !abBeschluesse stichtag then none else some (vorsitzAnwesend && decide (haelfteAuf notarMitglieder ≤ anwesend))
 
 /-- § 136 Satz 2 NO: Kandidatenmitglieder: keine Teilnahme an Beratung und Beschluss; anwesend sein dürfen sie; war keiner da, erfährt es, wer es verlangt.
+    Die ersten beiden Werte sind feste Aussagen des Satzes, nur der dritte hängt an den Eingaben.
     Ergebnis: (darf mitstimmen, darf anwesend sein, Mitteilung auf Verlangen).
     @key 10001677/p136/t1/satz2 -/
 def kandidatenmitglieder136 (stichtag : Datum) (keinerAnwesend verlangt : Bool) : Option (Bool × Bool × Bool) :=
@@ -267,24 +303,30 @@ def kandidatenmitglieder136 (stichtag : Datum) (keinerAnwesend verlangt : Bool) 
 inductive Angelegenheit137 where
   | disziplinarsache
   /-- § 137 Abs 2 Z 2 (u.a. §§ 6 Abs 4, 13, 132 Abs 3, § 134 Abs 2 Z 7, 11, 12, 13, 15). -/
-  | vorbehaltenZ2 (bescheidfoermig : Bool)
+  | vorbehaltenZ2 (bescheidfoermig ermaechtigt : Bool)
   | stellenbesetzung
   | gutachten
-  | andere (dringend minderWichtig : Wertung)
+  | andere (dringend minderWichtig laufend : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 137 Abs 1 und 2 NO: Darf der Präsident allein erledigen? Vorbehaltene Angelegenheiten nicht; sonst dringende und minder wichtige. Trifft nur eines der
-    beiden zu, ist es offen.
+/-- § 137 Abs 1 und 2 NO: Darf der Präsident allein erledigen? Vorbehaltene Angelegenheiten nicht, außer in einem Bescheidverfahren der Z 2, wenn die Kammer
+    ihn ermächtigt hat (Schlussteil: er entscheidet in ihrem Namen). Sonst ‚dringende und minder wichtige laufende‘ Angelegenheiten. Zwei **Lesarten**:
+    alle drei Merkmale zusammen, oder dringend, oder minder wichtig und laufend. Ausgegeben wird nur, was beide gleich sehen.
     @key 10001677/p137/abs1/satz2
     @key 10001677/p137/abs2/satz1
     @key 10001677/p137/abs2/z1
     @key 10001677/p137/abs2/z2
     @key 10001677/p137/abs2/z3
-    @key 10001677/p137/abs2/z4 -/
+    @key 10001677/p137/abs2/z4
+    @key 10001677/p137/abs2/s1 -/
 def praesidentAllein137 (stichtag : Datum) (a : Angelegenheit137) : Option Wertung :=
   if !abBeschluesse stichtag then none
   else some (match a with
-    | .andere d m => if d = m then d else .offen
+    | .andere d m l =>
+      let zusammen := Wertung.und d (Wertung.und m l)
+      let getrennt := Wertung.oder d (Wertung.und m l)
+      if zusammen = getrennt then zusammen else .offen
+    | .vorbehaltenZ2 bescheid ermaechtigt => .ofBool (bescheid && ermaechtigt)
     | _ => .nein)
 
 /-- § 137 Abs 1 Satz 3 NO: Muss der Präsident nachträglich berichten? Für die allein erledigten Geschäfte.
@@ -292,17 +334,29 @@ def praesidentAllein137 (stichtag : Datum) (a : Angelegenheit137) : Option Wertu
 def berichtspflicht137 (stichtag : Datum) (alleinErledigt : Bool) : Option (List String) :=
   if !abBeschluesse stichtag then none else some (if alleinErledigt then ["Bericht an die Kammer"] else [])
 
+/-- Ermächtigung des Präsidenten nach dem Schlussteil des § 137 Abs 2. -/
+inductive Delegation137 where
+  /-- Fall der Z 2: `moeglich` bei bescheidförmiger Erledigung; die Beschwerdevorentscheidung bleibt bei `bvE`. -/
+  | z2 (moeglich : Bool) (bvE : String)
+  /-- Andere vorbehaltene Angelegenheit: keine Ermächtigung (‚in den Fällen der Z 2‘). -/
+  | keine
+  /-- Keine vorbehaltene Angelegenheit: der Schlussteil betrifft sie nicht. -/
+  | nichtErfasst
+  deriving DecidableEq, Repr
+
 /-- § 137 Abs 2 Schlussteil NO: Kann die Kammer den Präsidenten zur Entscheidung ermächtigen (und wer entscheidet die Beschwerdevorentscheidung)? Nur in den Fällen
     der Z 2 mit Bescheid; die Beschwerdevorentscheidung bleibt bei der Kammer.
     @key 10001677/p137/abs2/s1 -/
-def delegation137 (stichtag : Datum) (a : Angelegenheit137) : Option (Bool × String) :=
+def delegation137 (stichtag : Datum) (a : Angelegenheit137) : Option Delegation137 :=
   if !abBeschluesse stichtag then none
-  else match a with
-    | .vorbehaltenZ2 bescheid => some (bescheid, "Notariatskammer")
-    | _ => none
+  else some (match a with
+    | .vorbehaltenZ2 bescheid _ => .z2 bescheid "Notariatskammer"
+    | .disziplinarsache | .stellenbesetzung | .gutachten => .keine
+    | .andere _ _ _ => .nichtErfasst)
 
 /-- § 137 Abs 4 Satz 2 NO: Braucht eine Massensendung der Kammer eine Einwilligung nach § 107 TKG? Nein, wenn sie der Aufgabenerfüllung dient; sonst sagt die
-    Stelle nichts.
+    Stelle nichts. Verweis: Die gelesenen §§ 212 bis 217 TKG 2021 ordnen nicht an, dass ‚§ 107 TKG‘ nun § 174 TKG 2021 (‚Unerbetene Nachrichten‘) meint
+    (§ 213 gilt nur für Verweise im TKG 2021 selbst); § 174 ist der Sache nach der Nachfolger. Gerechnet wird nur die Ausnahme.
     @key 10001677/p137/abs4/satz2 -/
 def einwilligungEntbehrlich137 (stichtag : Datum) (massensendungAnMitglieder dientAufgaben : Bool) : Option Wertung :=
   if !abBeschluesse stichtag then none else some (if massensendungAnMitglieder && dientAufgaben then .ja else .offen)
@@ -313,7 +367,10 @@ theorem schriftlich_125b :
     schriftlichZulaessig125b ⟨2026, 1, 1⟩ .beitragsordnung .nein = some .nein ∧
     schriftlichAngenommen125b ⟨2026, 1, 1⟩ 100 50 40 21 = some true ∧ schriftlichAngenommen125b ⟨2026, 1, 1⟩ 100 49 40 30 = some false ∧
     schriftlichAngenommen125b ⟨2026, 1, 1⟩ 100 50 40 20 = some false ∧ schriftlichAngenommen125b ⟨2022, 6, 30⟩ 100 50 40 21 = none ∧
-    (kammerStattKollegium125b ⟨2026, 1, 1⟩ .ja).map Prod.fst = some .ja ∧ (kammerStattKollegium125b ⟨2026, 1, 1⟩ .nein).map Prod.fst = some .nein := by
+    kammerStattKollegium125b ⟨2026, 1, 1⟩ .ja true = some (.ja, .informieren ["Mitglieder des Kollegiums informieren", "Ergebnis mitteilen"]) ∧
+    kammerStattKollegium125b ⟨2026, 1, 1⟩ .ja false = some (.ja, .keine) ∧ kammerStattKollegium125b ⟨2026, 1, 1⟩ .nein true = some (.nein, .keine) ∧
+    kammerStattKollegium125b ⟨2026, 1, 1⟩ .offen true = some (.offen, .wennZulaessig ["Mitglieder des Kollegiums informieren", "Ergebnis mitteilen"]) ∧
+    kammerStattKollegium125b ⟨2022, 6, 30⟩ .ja true = none := by
   decide
 
 /-- Versammlung: Drittel, Mehrheit mit Stichentscheid, Abberufung mit zwei Dritteln, Monatsfrist. -/
@@ -324,30 +381,34 @@ theorem versammlung_126 :
     versammlungAngenommen126 ⟨2026, 1, 1⟩ 5 10 false = some false ∧ versammlungAngenommen126 ⟨2026, 1, 1⟩ 4 10 true = some false ∧
     praesidentAbberufen126 ⟨2026, 1, 1⟩ 6 9 true = some true ∧ praesidentAbberufen126 ⟨2026, 1, 1⟩ 5 9 true = some false ∧
     praesidentAbberufen126 ⟨2026, 1, 1⟩ 9 9 false = some false ∧ praesidentAbberufen126 ⟨2026, 1, 1⟩ 0 0 true = some false ∧
-    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 3 false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
-    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 3 false ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
-    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 2 false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = none ∧
-    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 0 true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja := by
+    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 3 false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some (.frist .ja) ∧
+    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 3 false ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some (.frist .nein) ∧
+    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 2 false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .keinFristAnlass ∧
+    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 9 0 true ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some (.frist .ja) := by
   decide
 
 /-- Kandidatenstimmrecht in der gemeinsamen Versammlung: Prüfung, Deckelung auf die Hälfte, Ausnahme bei höchstens einem Notar. -/
 theorem kandidaten_126 :
-    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨false, 0, 0, 0⟩ = some .nein ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 5, 0, 1⟩ = some .ja ∧
-    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 1, 0, 4⟩ = some .ja ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 2, 0, 4⟩ = some .nein ∧
-    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 1, 0, 5⟩ = some .ja ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 2, 0, 5⟩ = some .offen ∧
-    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 3, 0, 5⟩ = some .nein ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 0, 3, 4⟩ = some .offen ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨false, 0, 0, 0, 0⟩ = some .nein ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 5, 0, 1, 1⟩ = some .ja ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 1, 0, 4, 4⟩ = some .ja ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 2, 0, 4, 4⟩ = some .nein ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 1, 0, 5, 5⟩ = some .ja ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 2, 0, 5, 5⟩ = some .nein ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 0, 3, 4, 4⟩ = some .offen ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 0, 0, 1, 3⟩ = some .nein ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 0, 0, 0, 1⟩ = some .ja ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 0, 0, 3, 2⟩ = some .offen ∧
+    kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 1, 1, 5, 5⟩ = some .offen ∧
     vorsitz126 ⟨2026, 1, 1⟩ 1 = some "Vorsitzender der Kandidatengruppe" ∧ vorsitz126 ⟨2026, 1, 1⟩ 2 = some "Präsident" ∧
     entscheidetStimmrecht126 ⟨2026, 1, 1⟩ = some "Vorsitzender" := by
   decide
 
 /-- Zwei Drittel für Gesetzgebung und Richterwahl, sonst die Hälfte, jeweils aufgerundet, mit Vorsitzendem. -/
 theorem quorum_135 :
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 9 6 = some true ∧
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 9 5 = some false ∧
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 10 7 = some true ∧
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 10 6 = some false ∧
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .anderer true 9 5 = some true ∧ kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .anderer true 9 4 = some false ∧
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .anderer false 9 9 = some false ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 9 6 = some .ja ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 9 5 = some .nein ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 10 8 = some .ja ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 10 7 = some .offen ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 10 6 = some .nein ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .anderer true 9 5 = some .ja ∧ kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .anderer true 9 4 = some .nein ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .anderer false 9 9 = some .nein ∧
     kammerAngenommen135 ⟨2026, 1, 1⟩ 3 6 true = some true ∧ kammerAngenommen135 ⟨2026, 1, 1⟩ 3 6 false = some false ∧
     vertretungZulaessig135 ⟨2026, 1, 1⟩ true 0 = some true ∧ vertretungZulaessig135 ⟨2026, 1, 1⟩ false 0 = some false ∧
     vertretungZulaessig135 ⟨2026, 1, 1⟩ true 1 = some false ∧ videoZulaessig135 ⟨2026, 1, 1⟩ true true = some true ∧
@@ -357,7 +418,7 @@ theorem quorum_135 :
 /-- Schriftlich braucht es die Mehrheit der Mitglieder; ob der Präsident mitzählt, bleibt offen. -/
 theorem kammerSchriftlich_135 :
     kammerSchriftlich135 ⟨2026, 1, 1⟩ true 9 6 = some .ja ∧ kammerSchriftlich135 ⟨2026, 1, 1⟩ true 9 5 = some .offen ∧
-    kammerSchriftlich135 ⟨2026, 1, 1⟩ true 9 4 = some .nein ∧ kammerSchriftlich135 ⟨2026, 1, 1⟩ false 9 9 = some .offen := by
+    kammerSchriftlich135 ⟨2026, 1, 1⟩ true 9 4 = some .nein ∧ kammerSchriftlich135 ⟨2026, 1, 1⟩ false 9 9 = some .nein := by
   decide
 
 /-- Disziplinarsachen: Hälfte der Notarmitglieder; Kandidaten stimmen nicht mit. -/
@@ -370,13 +431,17 @@ theorem disziplinsachen_136 :
 
 /-- Der Präsident allein nur bei dringend und minder wichtig und nicht bei Vorbehalten; danach Bericht. -/
 theorem praesident_137 :
-    praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .ja .ja) = some .ja ∧ praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .nein .nein) = some .nein ∧
-    praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .ja .nein) = some .offen ∧ praesidentAllein137 ⟨2026, 1, 1⟩ .disziplinarsache = some .nein ∧
-    praesidentAllein137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 true) = some .nein ∧ praesidentAllein137 ⟨2026, 1, 1⟩ .stellenbesetzung = some .nein ∧
+    praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .ja .ja .ja) = some .ja ∧ praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .nein .nein .ja) = some .nein ∧
+    praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .ja .nein .ja) = some .offen ∧ praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .ja .ja .nein) = some .offen ∧
+    praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .nein .ja .nein) = some .nein ∧ praesidentAllein137 ⟨2026, 1, 1⟩ (.andere .nein .ja .ja) = some .offen ∧
+    praesidentAllein137 ⟨2026, 1, 1⟩ .disziplinarsache = some .nein ∧
+    praesidentAllein137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 true false) = some .nein ∧ praesidentAllein137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 true true) = some .ja ∧
+    praesidentAllein137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 false true) = some .nein ∧ praesidentAllein137 ⟨2026, 1, 1⟩ .stellenbesetzung = some .nein ∧
     praesidentAllein137 ⟨2026, 1, 1⟩ .gutachten = some .nein ∧
     berichtspflicht137 ⟨2026, 1, 1⟩ true = some ["Bericht an die Kammer"] ∧ berichtspflicht137 ⟨2026, 1, 1⟩ false = some [] ∧
-    delegation137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 true) = some (true, "Notariatskammer") ∧ delegation137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 false) = some (false, "Notariatskammer") ∧
-    delegation137 ⟨2026, 1, 1⟩ .disziplinarsache = none ∧
+    delegation137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 true false) = some (.z2 true "Notariatskammer") ∧ delegation137 ⟨2026, 1, 1⟩ (.vorbehaltenZ2 false false) = some (.z2 false "Notariatskammer") ∧
+    delegation137 ⟨2026, 1, 1⟩ .disziplinarsache = some .keine ∧ delegation137 ⟨2026, 1, 1⟩ (.andere .ja .ja .ja) = some .nichtErfasst ∧
+    delegation137 ⟨2022, 6, 30⟩ .gutachten = none ∧
     einwilligungEntbehrlich137 ⟨2026, 1, 1⟩ true true = some .ja ∧ einwilligungEntbehrlich137 ⟨2026, 1, 1⟩ true false = some .offen ∧
     einwilligungEntbehrlich137 ⟨2026, 1, 1⟩ false true = some .offen := by
   decide
@@ -392,11 +457,11 @@ theorem stichtage_beschluesse :
 
 /-- Randwerte der Zahlen: Rundung, Drittel, eine Stimme, zwei Notare, schriftliche Mehrheit. -/
 theorem randwerte_beschluesse :
-    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 5 3 = some false ∧
-    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 12 3 false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = none ∧
-    praesidentAbberufen126 ⟨2026, 1, 1⟩ 1 1 true = some true ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 5, 0, 2⟩ = some .nein ∧
-    kammerSchriftlich135 ⟨2026, 1, 1⟩ true 8 5 = some .ja ∧ kammerSchriftlich135 ⟨2026, 1, 1⟩ true 8 4 = some .nein ∧
-    (kammerStattKollegium125b ⟨2026, 1, 1⟩ .ja).map Prod.snd = some ["Mitglieder des Kollegiums informieren", "Ergebnis mitteilen"] := by
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 5 3 = some .nein ∧
+    kammerBeschlussfaehig135 ⟨2026, 1, 1⟩ .gesetzgebungOrganisationRichterwahl true 7 5 = some .offen ∧
+    einberufenRechtzeitig126 Fristende.kalender2026 ⟨2026, 3, 2⟩ 12 3 false ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .keinFristAnlass ∧
+    praesidentAbberufen126 ⟨2026, 1, 1⟩ 1 1 true = some true ∧ kandidatStimmberechtigt126 ⟨2026, 1, 1⟩ ⟨true, 5, 0, 2, 2⟩ = some .nein ∧
+    kammerSchriftlich135 ⟨2026, 1, 1⟩ true 8 5 = some .ja ∧ kammerSchriftlich135 ⟨2026, 1, 1⟩ true 8 4 = some .nein := by
   decide
 
 end AustrianLawLean.NO.Beschluesse
