@@ -87,7 +87,7 @@ Die gleich gebaute oberösterreichische Regel (`OoeStrG.Bauabstand`) kennt den E
 * **Bedingungen und Auflagen (Abs 1 Satz 3, Abs 2 Satz 3) und Abs 3 (größere Entfernung):** nicht modelliert.
 * **Straßenart und Ortsgebiet als Voraussetzung (Annahme):** Abs 1 gilt nur für Landes- und Eisenbahnzufahrtsstraßen außerhalb des Ortsgebiets, Abs 2 nur für andere öffentliche Straßen außerhalb
   des Ortsgebiets; das Modell nimmt Straßenart und Lage als Tatsache an (`abs1Pruefe` und `abs2Pruefe` haben keine Eingabe dafür). Das Ortsgebiet ist das ‚verbaute Gebiet‘ (§ 7 Abs 2), geprüft wird es nicht.
-* **§ 49 Abs 2 bis 4 (Beseitigung, Schneeräumung):** nicht modelliert.
+* **§ 49 Abs 2 bis 4 (Beseitigung, Schneeräumung):** nicht modelliert. §§ 50, 52 bis 54 und 56 stehen in `KtnStrG.Anrainer`.
 * **§ 51 (Bäume, Sträucher und Hecken an Straßen):** eine eigene Entfernung von 4 m, nicht modelliert.
 -/
 

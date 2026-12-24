@@ -114,7 +114,7 @@ unter öffentlichen Straßen) und die Auflagen in Satz 5 fehlten. Die Rechtssät
 * **§ 18 Abs 1 Satz 4 und 5 (Vertrag, Frist von sechs Wochen, Bescheid):** Wird die Zustimmung nicht oder nicht binnen sechs Wochen
   erteilt, entscheidet die Behörde über die Zulässigkeit; das Modell sagt darüber nichts.
 * **§ 18 Abs 3 (Bestand):** Bauwerke, die nach früherem Recht rechtmäßig errichtet wurden, bleiben unberührt; nicht prüfbar ohne Baugeschichte (VwGH 2006/05/0060 zur Neuerrichtung).
-* **§ 19 (Bäume und benachbarte Waldungen) und § 21 (sonstige Anrainerverpflichtungen):** weitere Pflichten neben Straßen, nicht modelliert.
+* **§ 19 (Bäume und Wald) und § 20 (Anschlüsse)** stehen in `OoeStrG.Anrainer`; **§ 21 (sonstige Anrainerverpflichtungen)** ist nicht modelliert.
 * **Bauordnung und Baurecht des Landes:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
 
