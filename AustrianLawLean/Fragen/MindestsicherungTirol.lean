@@ -50,11 +50,11 @@ theorem frage_ersparnisse :
   decide +kernel
 
 open AustrianLawLean.TMSG.Kuerzung in
-/-- **Frage:** Ich war heuer 20 Tage bei meiner Familie im Ausland, ohne besonderen Grund. Ruht meine Mindestsicherung?
+/-- **Frage:** Ich war innerhalb eines Jahres seit der Gewährung 20 Tage bei meiner Familie im Ausland, ohne besonderen Grund. Ruht meine Mindestsicherung?
     **Antwort:** Ja. Ab dem 15. Tag ruht der Anspruch auf Grundleistungen (§ 19a Abs 1 und 2). Erloschen ist er nicht.
     Mit Erstreckung aus besonders berücksichtigungswürdigen Gründen wären bis zu sechs Wochen frei. -/
 theorem frage_auslandsaufenthalt :
-    ruht ⟨2027, 1, 1⟩ 20 none = some true ∧ erloschen ⟨2027, 1, 1⟩ 20 none = some nein ∧
+    ruht ⟨2027, 1, 1⟩ 20 none = some true ∧ erloschen ⟨2027, 1, 1⟩ 20 0 none = some nein ∧
     ruht ⟨2027, 1, 1⟩ 20 (some 42) = some false := by
   decide +kernel
 
@@ -75,9 +75,11 @@ theorem frage_verjaehrung :
   decide +kernel
 
 open AustrianLawLean.TMSG.Ersatz in
-/-- **Frage:** Meine Tochter hat jetzt ein gutes Einkommen. Muss sie meine Mindestsicherung ersetzen?
-    **Antwort:** Nein. Kinder, Enkel und Großeltern sind nicht zum Kostenersatz verpflichtet (§ 23 Abs 3 lit a). Unterhalt, den ein Kind tatsächlich leistet, kann aber die Höhe der Leistung mindern (VwGH
-    2011/10/0201). -/
+/-- **Frage:** Meine Tochter hat jetzt ein gutes Einkommen. Muss sie dem Land meine Mindestsicherung ersetzen?
+    **Antwort:** Nein, als Dritte zum Kostenersatz verpflichtet ist sie nicht (§ 23 Abs 3 lit a). Das heißt nicht, dass ihr Geld
+    ohne Folgen bleibt: Unterhalt, den ein Kind tatsächlich leistet, kann die Höhe der Leistung mindern (VwGH 2011/10/0201),
+    lebt sie im Haushalt, kann ihr Einkommen nach § 18 Abs 2 zählen, und Ansprüche gegen Dritte können nach § 24 übergehen
+    (beides nicht geprüft). -/
 theorem frage_tochter :
     dritteErsatzpflicht ⟨2027, 1, 1⟩ true .kind false = some false := by
   decide

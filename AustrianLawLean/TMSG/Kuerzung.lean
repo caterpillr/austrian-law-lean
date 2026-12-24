@@ -22,6 +22,8 @@ Zitate (wörtlich, Auszüge):
 §§ 16a, 19 und 19a gelten in dieser Fassung seit 1. Juli 2026, § 16 seit 1. Juli 2017. Am 30. Juni 2026 galten §§ 19 und
 19a in den Fassungen `LTI40039851` und `LTI40039868`; § 19 kürzte damals die Hilfe nach § 5 in anderer Gliederung.
 
+Zum Übergang für laufende Bezüge siehe `TMSG.Bemessung`, Geltungsbeginn.
+
 ## Rechtsprechung
 
 Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §16"`, `§19` beim `Vwgh` (1 und 9 Rechtssätze) und beim `Lvwg` (42 und
@@ -35,10 +37,9 @@ Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §16"`, `§19` beim `Vwgh` 
 
 ## Befunde
 
-* **Ein Auslandsaufenthalt lässt den Anspruch erst nach mehr als acht Wochen erlöschen (`erloeschen_grenze`):** Die ersten
-  zwei Wochen ruhen nicht, und erloschen ist erst ein Ruhen von mehr als sechs Wochen. Ein durchgehender Aufenthalt von
-  55 Tagen lässt den Anspruch bestehen, von 57 Tagen nicht mehr; bei 56 Tagen hängt es davon ab, ob der Tag nach der
-  Rückkehr noch zum Ruhen zählt (Lesart).
+* **Erloschen ist erst ein Ruhen von mehr als sechs Wochen (`erloeschen_grenze`):** Bei unverbrauchten zwei freien Wochen
+  lässt ein durchgehender Aufenthalt von 55 Tagen den Anspruch bestehen, 57 Tage nicht mehr, 56 Tage hängen an der Lesart. Sind
+  die freien Tage schon verbraucht, genügen 43 Tage (42 hängen an der Lesart).
 * **Die vierte Kürzung ist die Einstellung (`kuerzung_stufen`):** 30, 50 und 75 v.H., dann 100 v.H.; die Stufen sinken nie
   (`kuerzung_monoton`).
 
@@ -51,6 +52,7 @@ Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §16"`, `§19` beim `Vwgh` 
 * § 19a Abs 5 (Angehörige bleiben unberührt) und § 19 Abs 2, soweit sie nicht in `gekuerzt` stehen.
 * Ältere Fassungen: §§ 16a, 19 und 19a gelten in der modellierten Fassung seit 1. Juli 2026, § 16 seit 1. Juli 2017; davor
   sagen die Funktionen `none`.
+* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -157,17 +159,19 @@ def freieTage (erstreckt : Option Nat) : Nat :=
 def ruht (stichtag : Datum) (auslandstage : Nat) (erstreckt : Option Nat) : Option Bool :=
   if !fassungGilt stichtag then none else some (decide (freieTage erstreckt < auslandstage))
 
-/-- § 19a Abs 1 Satz 2 nebenbei: mehr als eine Woche dauernde Aufenthalte sind im Vorhinein mitzuteilen (Abs 2 Satz 3). -/
+/-- § 19a Abs 2 Satz 3: Mehr als eine Woche dauernde Aufenthalte sind im Vorhinein mitzuteilen. -/
 def meldepflichtig (aufenthaltTage : Nat) : Bool := decide (7 < aufenthaltTage)
 
-/-- § 19a Abs 4: Erlischt der Anspruch bei einem durchgehenden Aufenthalt von `tage` Tagen? Das Ruhen beginnt am Tag nach den
-    freien Tagen und endet mit dem Tag nach der Rückkehr, dauert also `tage - frei + 1` Tage, wenn dieser Tag mitzählt
-    (Lesart), sonst `tage - frei`. Erloschen ist, wenn es mehr als 42 Tage sind; hängt das an der Lesart, `offen`. -/
-def erloschen (stichtag : Datum) (tage : Nat) (erstreckt : Option Nat) : Option Wertung :=
+/-- § 19a Abs 4: Erlischt der Anspruch bei einem durchgehenden Aufenthalt von `tage` Tagen, wenn von den freien Tagen der
+    Jahresfrist schon `verbraucht` Tage aufgebraucht sind? Das Ruhen beginnt am Tag nach den freien Tagen und endet mit dem Tag
+    nach der Rückkehr, dauert also `tage - frei + 1` Tage, wenn dieser Tag mitzählt (Lesart), sonst `tage - frei`. Erloschen ist,
+    wenn es mehr als 42 Tage sind; hängt das an der Lesart, `offen`. -/
+def erloschen (stichtag : Datum) (tage verbraucht : Nat) (erstreckt : Option Nat) : Option Wertung :=
   if !fassungGilt stichtag then none
   else
-    let ueber := tage - freieTage erstreckt
-    some (if 42 < ueber then ja else if ueber + 1 ≤ 42 || ueber = 0 then nein else offen)
+    let frei := freieTage erstreckt - verbraucht
+    let ueber := tage - frei
+    some (if 42 < ueber then ja else if ueber + 1 ≤ 42 || tage ≤ frei then nein else offen)
 
 /-- § 16 Abs 3: Ausgenommene und Arbeitsunfähige trifft die Pflicht nie, gleich wie die sonstige Rücksicht gewertet wird. -/
 theorem ausgenommen_nie (s : Datum) (hs : Datum.le ⟨2017, 7, 1⟩ s = true) (l : Lage16) (w : Wertung) (h : l.ausgenommen = true)
@@ -225,16 +229,19 @@ theorem ruhen_grenze :
     ruht ⟨2027, 1, 1⟩ 43 (some 100) = some true ∧ meldepflichtig 7 = false ∧ meldepflichtig 8 = true := by
   decide +kernel
 
-/-- § 19a Abs 4: ohne Erstreckung 55 Tage nicht, 56 offen, 57 erloschen. -/
+/-- § 19a Abs 4: Mit allen 14 freien Tagen 55 Tage nicht, 56 offen, 57 erloschen; sind die freien Tage schon verbraucht,
+    42 nein, 43 offen (mit dem Tag nach der Rückkehr 43 Ruhenstage) und ab 43 ja. -/
 theorem erloeschen_grenze :
-    erloschen ⟨2027, 1, 1⟩ 55 none = some nein ∧ erloschen ⟨2027, 1, 1⟩ 56 none = some offen ∧
-    erloschen ⟨2027, 1, 1⟩ 57 none = some ja ∧ erloschen ⟨2027, 1, 1⟩ 10 none = some nein ∧
-    erloschen ⟨2027, 1, 1⟩ 84 (some 42) = some offen ∧ erloschen ⟨2027, 1, 1⟩ 83 (some 42) = some nein ∧
-    erloschen ⟨2026, 6, 30⟩ 57 none = none := by
+    erloschen ⟨2027, 1, 1⟩ 55 0 none = some nein ∧ erloschen ⟨2027, 1, 1⟩ 56 0 none = some offen ∧
+    erloschen ⟨2027, 1, 1⟩ 57 0 none = some ja ∧ erloschen ⟨2027, 1, 1⟩ 10 0 none = some nein ∧
+    erloschen ⟨2027, 1, 1⟩ 41 14 none = some nein ∧ erloschen ⟨2027, 1, 1⟩ 42 14 none = some offen ∧
+    erloschen ⟨2027, 1, 1⟩ 43 14 none = some ja ∧
+    erloschen ⟨2027, 1, 1⟩ 84 0 (some 42) = some offen ∧ erloschen ⟨2027, 1, 1⟩ 83 0 (some 42) = some nein ∧
+    erloschen ⟨2026, 6, 30⟩ 57 0 none = none := by
   decide +kernel
 
-/-- § 19a Abs 1 und 4: Wer erloschen ist, ruhte auch. -/
-theorem erloschen_ruht (s : Datum) (t : Nat) (e : Option Nat) (h : erloschen s t e = some ja) : ruht s t e = some true := by
+/-- § 19a Abs 1 und 4: Wer ohne verbrauchte Tage erloschen ist, ruhte auch. -/
+theorem erloschen_ruht (s : Datum) (t : Nat) (e : Option Nat) (h : erloschen s t 0 e = some ja) : ruht s t e = some true := by
   unfold erloschen at h
   unfold ruht
   split at h

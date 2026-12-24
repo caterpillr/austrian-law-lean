@@ -22,6 +22,8 @@ Zitate (wörtlich, Auszüge):
 §§ 22, 25 und 26 gelten seit 1. Jänner 2011, § 23 seit 1. Jänner 2022, § 20 in dieser Fassung seit 1. Juli 2026 (davor
 `LTI40039852`).
 
+Zum Übergang für laufende Bezüge siehe `TMSG.Bemessung`, Geltungsbeginn.
+
 ## Rechtsprechung
 
 Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §20"`, `§22`, `§23`, `§25`, `§26` beim `Vwgh` (3, 0, 1, 0, 1 Rechtssätze)
@@ -29,6 +31,8 @@ und beim `Lvwg` (56, 25, 5, 3, 5 Treffer, nicht durchgesehen).
 
 * VwGH 29. 3. 2017, Ro 2016/10/0041: Die Verhaltensweisen der lit a bis c des § 20 Abs 1 müssen für die Gewährung kausal
   gewesen sein, und zurückzuerstatten ist nur, was zu Unrecht bezogen wurde (`rueckerstattung`).
+* VwGH 29. 9. 2022, Ra 2021/10/0170: Die Rückerstattung nach § 20 Abs 1 trifft den Mindestsicherungsbezieher; jedes
+  Mitglied der Bedarfsgemeinschaft hat seinen eigenen Anspruch (zur früheren Fassung).
 * VwGH 23. 10. 2012, 2011/10/0201: § 23 Abs 3 lit a, wonach Kinder nicht zum Kostenersatz verpflichtet sind, hindert nicht,
   Unterhaltsleistungen eines Kindes bei der Bemessung der Leistung eines Elternteils zu berücksichtigen.
 * VwGH 24. 6. 2015, 2012/10/0111: § 26 setzt voraus, dass die Hilfe so dringend war, dass das zuständige Organ nicht vorher
@@ -43,12 +47,14 @@ und beim `Lvwg` (56, 25, 5, 3, 5 Treffer, nicht durchgesehen).
 
 ## Nicht modelliert
 
-* Die Höhe der Raten und der Nachlass (§ 20 Abs 2, § 22 Abs 3 und 4), § 20 Abs 1 Satz 2 (Bemessung bei zugewiesener
+* Die Höhe der Raten, der Nachlass und die Grenze, dass der Erfolg der Mindestsicherung nicht gefährdet werden darf (§ 20 Abs 2,
+  § 22 Abs 3 und 4), § 20 Abs 1 Satz 2 (Bemessung bei zugewiesener
   Wohnung) und der Unterhaltsmaßstab der §§ 94, 231 ABGB und § 12 EPG (§ 23 Abs 2).
 * § 24 (Übergang der Ansprüche durch schriftliche Anzeige) und § 21 (Kostentragung zwischen Land und Gemeinden).
 * Hemmung und Unterbrechung nach bürgerlichem Recht (§ 25 Abs 2): Die Funktion gibt dann `offen`.
 * Ältere Fassungen: § 20 gilt in der modellierten Fassung seit 1. Juli 2026, § 23 seit 1. Jänner 2022, §§ 22, 25 und 26 seit
   1. Jänner 2011; davor sagen die Funktionen `none`.
+* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,12 +79,17 @@ structure Bezug where
   anzeigepflichtVerletzt : Bool
   /-- Grundleistungen trotz Ruhens oder Erlöschens gewährt. -/
   trotzRuhen : Bool
+  /-- Ein Umstand nach lit a bis c war für die Gewährung kausal („herbeigeführt“). -/
+  herbeigefuehrt : Bool
+  /-- Die Leistung wurde zu Unrecht bezogen. -/
+  zuUnrecht : Bool
 
-/-- § 20 Abs 1: Sind zu Unrecht bezogene Leistungen zurückzuerstatten? Bei Ruhen oder Erlöschen ohne Verschulden, sonst
-    nur, wenn einer der Gründe die Gewährung herbeigeführt hat. -/
+/-- § 20 Abs 1: Sind die Leistungen zurückzuerstatten? Nur, was zu Unrecht bezogen wurde: bei Ruhen oder Erlöschen ohne
+    Verschulden, bei lit a bis c nur, wenn der Umstand die Gewährung herbeigeführt hat (VwGH Ro 2016/10/0041). -/
 def rueckerstattung (stichtag : Datum) (b : Bezug) : Option Bool :=
   if !fassungGilt stichtag then none
-  else some (b.unwahreAngaben || b.verschwiegen || b.anzeigepflichtVerletzt || b.trotzRuhen)
+  else some (b.zuUnrecht && (b.trotzRuhen ||
+    (b.herbeigefuehrt && (b.unwahreAngaben || b.verschwiegen || b.anzeigepflichtVerletzt))))
 
 /-- § 22 Abs 1 lit a bis d: die Gründe für den Kostenersatz durch den Bezieher. -/
 structure Ersatzgrund where
@@ -109,7 +120,8 @@ inductive Leistungsart where
 def stammfassung : Datum := ⟨2011, 1, 1⟩
 
 /-- § 22 Abs 1 und 2: Ist der Bezieher zum Ersatz der Kosten dieser Leistung verpflichtet? Ein Grund nach Abs 1 und keine
-    Ausnahme nach Abs 2; lit e: vor der Volljährigkeit erbrachte Leistungen nicht. -/
+    Ausnahme nach Abs 2; lit e: vor der Volljährigkeit erbrachte Leistungen nicht. Nur die Pflicht dem Grunde nach: Nach Abs 3
+    darf ihre Erfüllung den Erfolg der Mindestsicherung nicht gefährden. -/
 def ersatzpflicht (stichtag : Datum) (g : Ersatzgrund) (art : Leistungsart) (vorVolljaehrigkeit : Bool) : Option Bool :=
   if !Datum.le stammfassung stichtag then none
   else some ((g.neuesVermoegen || g.damaligesVermoegen || g.verpflichtungLiegenschaft || g.vorlaeufigNichtZuerkannt)
@@ -139,12 +151,12 @@ def verjaehrtBis (jahr : Nat) : Datum := ⟨jahr + 3, 12, 31⟩
 
 /-- § 25 Abs 1 und 2: Ist der Ersatzanspruch am Tag `tag` verjährt? Bis zum 31. Dezember des dritten Folgejahres nein. Fällt
     dieser Tag auf einen freien Tag, ist bis zum nächsten Werktag `offen` (§ 903 ABGB ist nicht angeordnet, Lesart offen).
-    Ist der Anspruch grundbücherlich sichergestellt, gilt § 25 Abs 1 nicht, bei Hemmung oder Unterbrechung nach Abs 2 ist
+    Für grundbücherlich sichergestellte Ansprüche sagt § 25 nichts (`offen`), bei Hemmung oder Unterbrechung nach Abs 2 ist
     das Ergebnis `offen`. Für Leistungen vor 2011 (§ 25 gilt seit 1. Jänner 2011) `none`. -/
 def verjaehrt (grundbuecherlich hemmungOderUnterbrechung : Bool) (leistungsjahr : Nat) (tag : Datum) :
     Option Wertung :=
   if leistungsjahr < 2011 then none
-  else if grundbuecherlich then some nein
+  else if grundbuecherlich then some offen
   else
     let letzter := (verjaehrtBis leistungsjahr).toTag
     let ende := Fristende.Ende.aus letzter
@@ -160,26 +172,21 @@ def inSechsMonaten (stichtag : Datum) (kosten antrag : Datum) : Option Bool :=
   if !Datum.le stammfassung stichtag then none
   else some (Datum.le (DatumZurueck.monateZurueck antrag 6) kosten && Datum.le kosten antrag)
 
-/-- § 26 Abs 3: die Höhe des Ersatzes: für niedergelassene Ärzte und private Krankenanstalten höchstens der Kassenbetrag
-    (lit a), für öffentliche höchstens die Gebühren (lit b), für andere höchstens das, was bei vorheriger Gewährung
-    angefallen wäre (‚Im Übrigen‘, Lesart: nicht zusätzlich zu lit a und b). -/
-inductive Helfer where
-  | arztOderPrivatspital
-  | oeffentlichesSpital
-  | sonstiger
-  deriving DecidableEq, Repr
-
-/-- § 26 Abs 1 und 3: Ersatz nur, wenn die Hilfe so dringend war, dass das Organ nicht vorher benachrichtigt werden konnte; dann in Cent die tatsächlichen Kosten, begrenzt durch den Vergleichsbetrag (`grenze`), der je nach
+/-- § 26 Abs 1 und 3: Ersatz nur, wenn die Hilfe so dringend war, dass das Organ nicht vorher benachrichtigt werden konnte; dann in Cent
+    höchstens der Betrag `grenze` (bei Ärzten und privaten Krankenanstalten die Kassenkosten, bei öffentlichen die Gebühren,
+    sonst, Lesart ‚Im Übrigen‘, was bei vorheriger Gewährung angefallen wäre). die tatsächlichen Kosten, begrenzt durch den Vergleichsbetrag (`grenze`), der je nach
     Helfer Kassenbetrag, Gebühr oder fiktive Mindestsicherungsleistung ist. -/
 def helferErsatz (stichtag : Datum) (dringend : Bool) (kosten grenze : Nat) : Option Nat :=
   if !Datum.le stammfassung stichtag then none else some (if dringend then min kosten grenze else 0)
 
-/-- § 20 Abs 1: Bei Ruhen genügt der Bezug, sonst braucht es einen der Gründe. -/
+/-- § 20 Abs 1: Bei Ruhen genügt der unrechtmäßige Bezug, sonst braucht es einen kausalen Umstand. -/
 theorem rueckerstattung_beispiel :
-    rueckerstattung ⟨2027, 1, 1⟩ ⟨false, false, false, false⟩ = some false ∧
-    rueckerstattung ⟨2027, 1, 1⟩ ⟨false, false, false, true⟩ = some true ∧
-    rueckerstattung ⟨2027, 1, 1⟩ ⟨true, false, false, false⟩ = some true ∧
-    rueckerstattung ⟨2026, 6, 30⟩ ⟨true, false, false, false⟩ = none := by
+    rueckerstattung ⟨2027, 1, 1⟩ ⟨false, false, false, false, true, true⟩ = some false ∧
+    rueckerstattung ⟨2027, 1, 1⟩ ⟨false, false, false, true, false, true⟩ = some true ∧
+    rueckerstattung ⟨2027, 1, 1⟩ ⟨true, false, false, false, true, true⟩ = some true ∧
+    rueckerstattung ⟨2027, 1, 1⟩ ⟨true, false, false, false, false, true⟩ = some false ∧
+    rueckerstattung ⟨2027, 1, 1⟩ ⟨true, false, false, false, true, false⟩ = some false ∧
+    rueckerstattung ⟨2026, 6, 30⟩ ⟨true, false, false, false, true, true⟩ = none := by
   decide
 
 /-- § 22 Abs 1 und 2: Ohne Grund kein Ersatz; die Ausnahmen wirken gegen jeden Grund. -/
@@ -212,7 +219,7 @@ theorem verjaehrung_grenze :
     verjaehrt false false 2027 ⟨2030, 12, 31⟩ = some nein ∧
     verjaehrt false false 2027 ⟨2031, 1, 1⟩ = some ja ∧
     verjaehrt false false 2028 ⟨2031, 12, 31⟩ = some nein ∧
-    verjaehrt true false 2027 ⟨2040, 1, 1⟩ = some nein ∧
+    verjaehrt true false 2027 ⟨2040, 1, 1⟩ = some offen ∧
     verjaehrt false true 2027 ⟨2040, 1, 1⟩ = some offen ∧
     verjaehrt false false 2010 ⟨2014, 1, 1⟩ = none := by
   decide +kernel
