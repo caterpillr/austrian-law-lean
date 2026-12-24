@@ -1,4 +1,5 @@
 import AustrianLawLean.IO.Abschoepfung
+import AustrianLawLean.IO.Bekanntmachung
 import AustrianLawLean.IO.SanierungsplanNichtigkeit
 
 /-!
@@ -355,12 +356,11 @@ theorem io_obliegenheit_tod (ende : Datum) : einstellen ende .tod = .ja := rfl
 
 /-! ## Folgen (§ 211 Abs 4 und 5, § 212) -/
 
-/-- § 211 Abs 4 mit 8 Ob 41/12f und 8 Ob 7/26a: Kommt der Rekurs gegen die Einstellung rechtzeitig? Er hat 14 Tage ab der Bekanntmachung in der Insolvenzdatei Zeit, nicht ab dem Brief.
+/-- Wie in 8 Ob 7/26a: bekannt gemacht am 7. August 2025. Der Rekurs vom 5. September ist zu spät, obwohl der Brief erst am 25. August kam. Letzter Tag war der 21. August.
     * @key p211/abs4 -/
-def rekursRechtzeitig (bekanntgemacht rekurs : Datum) : Bool := decide (rekurs.toTag ≤ tagesfristEnde (argKalender .offen) bekanntgemacht.toTag 14)
-
-/-- Wie in 8 Ob 7/26a: bekannt gemacht am 7. August 2025. Der Rekurs vom 5. September ist zu spät, obwohl der Brief erst am 25. August kam. Letzter Tag war der 21. August. -/
-theorem io_obliegenheit_rekurs : rekursRechtzeitig ⟨2025, 8, 7⟩ ⟨2025, 8, 21⟩ = true ∧ rekursRechtzeitig ⟨2025, 8, 7⟩ ⟨2025, 8, 22⟩ = false ∧ rekursRechtzeitig ⟨2025, 8, 7⟩ ⟨2025, 9, 5⟩ = false := by
+theorem io_obliegenheit_rekurs :
+    let r := Bekanntmachung.rekursRechtzeitig (some ⟨2025, 8, 7⟩) (some ⟨2025, 8, 25⟩)
+    r ⟨2025, 8, 21⟩ = true ∧ r ⟨2025, 8, 22⟩ = false ∧ r ⟨2025, 9, 5⟩ = false := by
   decide +kernel
 
 /-- § 211 Abs 5: Gelten Abtretung, Amt des Treuhänders und Exekutionssperre an diesem Tag noch? `rechtskraft`: Tag, an dem die Einstellung rechtskräftig wurde.
