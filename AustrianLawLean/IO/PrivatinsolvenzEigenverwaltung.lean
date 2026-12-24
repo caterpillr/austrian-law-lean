@@ -22,7 +22,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Bestellung ei
 
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14, § 188 1/1, § 189 0/1, § 190 1/1, § 192 1/0; VwGH zur KO: § 186 2, sonst je 0; VfGH je 0. Dazu Suche in den Entscheidungstexten. Die Konkursordnung (KO) hieß bis 30. Juni 2010 so; Rechtssätze dazu sind gekennzeichnet. Im Volltext gelesen: 8 Ob 114/16x, 8 Ob 127/23v, 8 Ob 36/15z, 8 Ob 150/25d, 8 Ob 101/26z, OLG Innsbruck 2 R 190/25w.
 
-* **OGH 8 Ob 114/16x** (2016): Eigenverwaltung ist »den Regelfall und deren Entzug die Ausnahme«; »Im Zweifel soll somit dem Schuldner die Eigenverwaltung belassen werden«. Für drohende Nachteile braucht es »konkrete Hinweise« aus seinem bisherigen Verhalten.
+* **OGH 8 Ob 114/16x** (2016, in einer Hilfsbegründung; der Rekurs war schon unzulässig): Die Eigenverwaltung ist nach dem Gesetz »den Regelfall und deren Entzug die Ausnahme«; »Im Zweifel soll somit dem Schuldner die Eigenverwaltung belassen werden«. Für drohende Nachteile braucht es »konkrete Hinweise« aus seinem bisherigen Verhalten. Ebenso nebenbei: »Die Veräußerung einer Liegenschaft der Insolvenzmasse kommt nur durch das Insolvenzgericht in Betracht«.
 * **OGH 8 Ob 127/23v** (2023): Der Beschluss, mit dem die Eigenverwaltung später entzogen und ein Verwalter bestellt wird, ist öffentlich bekannt zu machen.
 * **OGH RS0111635** (5 Ob 63/99x, zur KO): Die Kündigung der eigenen Mietwohnung und ihre Aufgabe in einem Räumungsvergleich brauchen keine Genehmigung.
 * **OGH RS0115408, RS0111634** (zur KO): Zustimmung brauchen alle Verwertungsmaßnahmen und Prozesse über Gegenstände der Masse; der Schuldner darf keine Pfandrechte bestellen.
@@ -30,9 +30,9 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14,
 * **OGH RS0107925** (9 ObA 39/97v, zur KO): Seinen Lohn kann er einklagen, den pfändbaren Teil aber nur zur »Zahlung an das Konkursgericht«.
 * **OGH RS0110961** (4 Ob 276/98m, zur KO): Eine neue Schuld ist aus der Masse zu zahlen, wenn das Gericht zugestimmt hat oder das Darlehen »ganz oder auch nur teilweise der Konkursmasse zugekommen wäre«.
 * **OGH RS0113331, RS0113332** (8 Ob 235/99p, zur KO): Auch eine Schuld, die durch bloßes Nichtstun entsteht, etwa das Entgelt für eine Wohnung ohne Vertrag, trifft die Masse nur mit Zustimmung.
-* **OGH RS0107601** (4 Ob 99/97f, zur KO): Ist ein Verwalter bestellt, ficht er an. **8 Ob 36/15z** (2015): § 189 ist eine Sonderregelung, »die nicht verallgemeinerungsfähig ist«.
+* **OGH RS0107601** (4 Ob 99/97f, zur KO): Ist ein Verwalter bestellt, ficht er an. **8 Ob 36/15z** (2015, zum Rekurs gegen die Ausscheidung einer Sache aus der Masse): § 189 ist eine Sonderregelung, »die nicht verallgemeinerungsfähig ist«.
 * **OGH RS0142715** (8 Ob 150/25d, 2025): Ist der Schuldner ein ehemaliger Rechtsanwalt mit Kammerkommissär, »ist […] zwingend ein Insolvenzverwalter« für die Anderkonten und die beruflichen Konten zu bestellen.
-* **OGH 8 Ob 101/26z** (2026): Eine Revisionsrekursbeantwortung der Schuldenberatung braucht keine Unterschrift eines Anwalts.
+* **OGH 8 Ob 101/26z** (2026, vorweg gesagt, nicht tragend): Eine Revisionsrekursbeantwortung der Schuldenberatung braucht keine Unterschrift eines Anwalts.
 * **OLG Innsbruck 2 R 190/25w** (2026): Auch bei Eigenverwaltung werden anhängige Prozesse nach § 7 unterbrochen.
 
 **Materialien** (Auslegungshilfe): ErläutRV 770 BlgNR XXVII. GP zu § 188: Der Schuldner muss ‚neuerlich unentschuldigt‘ fehlen. ErläutRV 950 BlgNR XXVII. GP zu § 190: Ohne Verwalter soll es keine Postsperre geben.
@@ -50,6 +50,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14,
 * **Vorbehalt des Schuldners:** Er ist unzulässig (§ 188 Abs 1) und kein ausdrückliches Bestreiten; die Forderung gilt als anerkannt.
 * **Inventar:** Es steht nicht unter den Befugnissen des § 187; zuständig ist das Gericht, das ein Vollstreckungsorgan beauftragen kann.
 * **Schuldenberatung nach der ersten Instanz:** Satz 2 des § 192 sagt nur für den Antrag und die erste Instanz, wer für sie handeln darf. Für Mitarbeiter im Rekurs antwortet das Modell `offen`, für die Beantwortung eines Revisionsrekurses nach 8 Ob 101/26z ja.
+* **Verkauf einer Liegenschaft durch den Schuldner:** RS0115408 (zur KO) verlangt für die Verwertung beweglicher und unbeweglicher Sachen die Zustimmung des Gerichts, setzt sie also als möglich voraus. 8 Ob 114/16x sagt nebenbei, dass nur das Gericht verkauft. Das Modell antwortet `offen`.
 
 ## Spannungen
 
@@ -93,7 +94,6 @@ open AustrianLawLean.IO.Sicherung (Verwaltung postAn)
 open AustrianLawLean.IO.Verwalterbestellung (verwalterBestellen)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Eigenverwaltung und ihr Entzug (§ 186, § 190 Abs 1) -/
 
@@ -107,20 +107,18 @@ structure Lage where
   verzeichnisFehlt : Wertung
   deriving DecidableEq, Repr
 
-/-- § 186 Abs 2: Liegt ein Grund vor, die Eigenverwaltung zu entziehen? Einer genügt.
+/-- § 186: Muss das Gericht dem Schuldner die Eigenverwaltung entziehen? Ein Grund genügt; ohne Grund behält er sie.
+    * @key p186/abs1
+    * @key p186/abs2
     * @key p186/abs2/z1
     * @key p186/abs2/z2
     * @key p186/abs2/z3 -/
 def Lage.entziehungsgrund (l : Lage) : Wertung := l.unueberschaubar.oder (l.nachteile.oder l.verzeichnisFehlt)
 
-/-- § 186: Muss das Gericht die Eigenverwaltung entziehen? Sonst behält sie der Schuldner.
-    * @key p186/abs1
-    * @key p186/abs2 -/
-def entziehen (l : Lage) : Ausgang := folgeWenn l.entziehungsgrund
-
 /-- Ein Grund genügt. -/
 theorem io_privat_entzug :
-    entziehen ⟨.nein, .nein, .nein⟩ = .nichtGeregelt ∧ entziehen ⟨.ja, .nein, .nein⟩ = .besteht ∧ entziehen ⟨.nein, .ja, .nein⟩ = .besteht ∧ entziehen ⟨.nein, .nein, .ja⟩ = .besteht ∧ entziehen ⟨.offen, .nein, .nein⟩ = .offen ∧ entziehen ⟨.offen, .nein, .ja⟩ = .besteht := by
+    let e := fun u n v => (⟨u, n, v⟩ : Lage).entziehungsgrund
+    e .nein .nein .nein = .nein ∧ e .ja .nein .nein = .ja ∧ e .nein .ja .nein = .ja ∧ e .nein .nein .ja = .ja ∧ e .offen .nein .nein = .offen ∧ e .offen .nein .ja = .ja := by
   decide
 
 /-- § 190 Abs 1 mit § 186 Abs 2: Wer verwaltet die Masse? `entzogen`: Die Eigenverwaltung ist entzogen. `nachOffenkundigkeit`: Ein Gläubiger hat das Verfahren nach Bekanntmachung der offenkundigen Zahlungsunfähigkeit beantragt. `vorschussErlegt`: Er hat den Vorschuss für den Verwalter erlegt.
@@ -387,9 +385,8 @@ def kannVornehmen (eroeffnung : Datum) (eigenverwaltung : Bool) (a : Aufgabe) (s
     | .forderungenPruefen, .insolvenzgericht => if eigenverwaltung then .ausgeschlossen else .besteht
     | .inventar, .insolvenzgericht | .inventar, .gerichtsvollzieher => .besteht
     | .liegenschaft, .insolvenzgericht | .liegenschaft, .exekutionsgericht => .besteht
-    | .liegenschaft, .schuldner => if eigenverwaltung then .besteht else .ausgeschlossen
     | .beweglicheSachen, .gerichtsvollzieher | .forderungenEinziehen, .gerichtsvollzieher => .besteht
-    | .beweglicheSachen, .schuldner | .forderungenEinziehen, .schuldner => if eigenverwaltung then .offen else .ausgeschlossen
+    | .liegenschaft, .schuldner | .beweglicheSachen, .schuldner | .forderungenEinziehen, .schuldner => if eigenverwaltung then .offen else .ausgeschlossen
     | .sonstige, .insolvenzgericht => .besteht
     | _, _ => .ausgeschlossen)
 
@@ -397,7 +394,7 @@ def kannVornehmen (eroeffnung : Datum) (eigenverwaltung : Bool) (a : Aufgabe) (s
 theorem io_privat_aufgaben :
     let k := fun e a => [Stelle.schuldner, .insolvenzgericht, .exekutionsgericht, .gerichtsvollzieher].map fun s => (kannVornehmen ⟨2027, 3, 1⟩ e a s).getD .nichtGeregelt
     k true .forderungenPruefen = [.besteht, .ausgeschlossen, .ausgeschlossen, .ausgeschlossen] ∧ k false .forderungenPruefen = [.ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ k true .inventar = [.ausgeschlossen, .besteht, .ausgeschlossen, .besteht] ∧
-    k true .liegenschaft = [.besteht, .besteht, .besteht, .ausgeschlossen] ∧ k false .liegenschaft = [.ausgeschlossen, .besteht, .besteht, .ausgeschlossen] ∧ k true .beweglicheSachen = [.offen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k false .beweglicheSachen = [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧
+    k true .liegenschaft = [.offen, .besteht, .besteht, .ausgeschlossen] ∧ k false .liegenschaft = [.ausgeschlossen, .besteht, .besteht, .ausgeschlossen] ∧ k true .beweglicheSachen = [.offen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k false .beweglicheSachen = [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧
     k true .forderungenEinziehen = [.offen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k false .forderungenEinziehen = [.ausgeschlossen, .ausgeschlossen, .ausgeschlossen, .besteht] ∧ k true .sonstige = [.ausgeschlossen, .besteht, .ausgeschlossen, .ausgeschlossen] ∧ kannVornehmen ⟨2021, 6, 30⟩ true .sonstige .insolvenzgericht = none ∧ kannVornehmen ⟨2021, 7, 1⟩ true .sonstige .insolvenzgericht = some .besteht := by
   decide
 
