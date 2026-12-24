@@ -6,10 +6,10 @@ import AustrianLawLean.Flurverfassung.Fassung
 
 Keine Rechtsauskunft. Siehe README.
 
-Gemeinsamer Baustein der Schwellen in K-FLG § 20a Abs 2 lit a und lit b (Kärnten, `LKT40009031`) und Bgld. FLG § 16a Abs 2 Z 1
-und Z 2 (Burgenland, `LBG40007686`). Beide Gesetze: „mit einer neuen Entwässerung von Kulturland von mehr als 30 Hektar“ und
-„mit einer Veränderung des bisherigen Geländeniveaus im Ausmaß von mehr als einem Meter Höhe, sofern deren Flächensumme
-20 Hektar überschreitet“. Die Lagen nach Schutzgebiet (K-FLG lit c, d; Bgld. Z 3) sind Wertungen und kommen als Parameter.
+Gemeinsamer Baustein der Zahlenschwellen in K-FLG § 20a Abs 2 lit a und lit b (Kärnten, `LKT40009031`, Fläche in „30 ha“ und „20 ha“)
+und Bgld. FLG § 16a Abs 2 Z 1 und Z 2 (Burgenland, `LBG40007686`, „30 Hektar“ und „20 Hektar“). Die Lagen nach Schutzgebiet und
+naturnahen Strukturelementen (K-FLG lit c, d; Bgld. Z 3 und Z 4) sind Wertungen und kommen als Parameter. Nicht hier: die Änderung
+oder Erweiterung eines Plans (Vbg. § 16a Abs 2 letzter Satz, `LVB40045101`); das ist nicht modelliert.
 
 ## Geltungsbeginn
 

@@ -47,8 +47,9 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
 ## Befunde
 
 * **Mehr als die Hälfte (`ausschuss_haelfte_grenze`):** Bei zehn Mitgliedern genügen sechs Anwesende, fünf nicht; bei
-  neun Mitgliedern genügen fünf, vier nicht. Die Kärntner Regel „mindestens die Hälfte“ (K-FLG § 11 Abs 4) ist anders: dort
-  genügen bei zehn Mitgliedern fünf. Das Quorum der beiden Gesetze unterscheidet sich um ein Mitglied.
+  neun Mitgliedern genügen fünf, vier nicht. Die Kärntner Regel „mindestens die Hälfte“ (K-FLG § 11 Abs 4) verlangt bei zehn
+  Mitgliedern dagegen fünf. Bei gerader Zahl unterscheiden sich die beiden Regeln;
+  bei ungerader Zahl (neun) verlangen beide fünf.
 * **Obmann und Einladung zwingend (`ausschuss_obmann_pflicht`):** Fehlt der Obmann oder eine nachweisbare Einladung, ist der
   Ausschuss nicht beschlussfähig, auch wenn die Zahl stimmt.
 * **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt`):** Bei drei Parteien genügen eine ausdrückliche Zustimmung
@@ -60,8 +61,8 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
 
 * § 9 Abs 2 (Einberufung, Frist, Verständigung der Agrarbehörde) und § 9 Abs 3 Satz 2 und 3 (Ersatzmitglieder, Wahlgruppen):
   nicht modelliert; die Zahl `anwesend` nimmt die Ersatzmitglieder einfach auf.
-* § 8 Abs 2 bis 6 (Wahl des Ausschusses, Stichwahl bei Stimmengleichheit, Neuwahl): nicht modelliert. Anders als in Kärnten
-  entscheidet bei der Wahl eine Stichwahl, nicht das Los oder der Obmann.
+* § 8 Abs 2 bis 6 (Wahl des Ausschusses, Stichwahl bei Stimmengleichheit, dann Los, Neuwahl): nicht modelliert; das gleiche
+  Stufenverfahren wie in Kärnten (K-FLG § 11 Abs 2 lit d).
 * § 9 Abs 5 Satz 4 bis 6 (Genehmigung durch die Agrarbehörde, die als erteilt gilt, wenn nicht binnen zwei Monaten nach
   Einlangen der Mitteilung versagt wird): nicht modelliert; der Monat ist kein Frist-Baustein im Modell, und zwei Monate
   sind hier nicht gerechnet. Der Unterschied zu Kärnten (ein Monat) ist im Wortlaut belegt.
