@@ -8,7 +8,7 @@ Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 24. Dezember 
 
 * **Vergleichen ist erlaubt,** auch mit Namen des Mitbewerbers, solange der Vergleich nicht irreführt, herabsetzt oder sonst unlauter ist. Dass seine Tatsachen stimmen, muss der Werbende beweisen.
 * **Zeitungen haften kaum für Inserate.** Verboten werden kann ihnen nur eine irreführende Empfehlung, die wie ein Beitrag der Redaktion aussieht.
-* **Schadenersatz** schuldet ein Medium nur, wenn es die Anzeige prüfen musste. Bei klar erkennbaren bezahlten Anzeigen muss es das nicht.
+* **Schadenersatz** schuldet ein Medium nur, wenn es die Anzeige prüfen musste. Bei klar erkennbaren bezahlten Anzeigen muss es das nicht. Ob es andere immer prüfen muss, ist offen.
 
 ## Rechtsprechung
 
@@ -16,7 +16,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz): § 2a 9, § 3 11, § 4 2. VwGH 
 
 * **OGH RS0124071:** Vergleichende Werbung ‚ist gemäß §2a Abs 1 UWG idgF zulässig, wenn sie nicht gegen § 2 UWG idgF verstößt‘.
 * **OGH RS0116971 (zuletzt 4 Ob 223/22f):** Bei vergleichender Werbung trifft den Werbenden ‚in jedem Fall die Beweislast für die Richtigkeit von in der Werbung enthaltenen Tatsachenbehauptungen‘; sonst nur, wenn eine Interessenabwägung dafür spricht.
-* **OGH RS0129971 (4 Ob 209/14k):** Der Vergleich muss sich auf ‚wesentliche, relevante, nachprüfbare und typische Eigenschaften‘ beziehen; reine Werturteile genügen nicht (Art 4 lit c der Richtlinie 2006/114/EG). Volltext gelesen: Mit „gutem Journalismus“ darf eine Zeitung werben, aber nicht mit besserem als dem der Konkurrentin. Ob das anders ist, wenn die Werbung konkrete Gründe nennt, hat der OGH offengelassen.
+* **OGH RS0129971 (4 Ob 209/14k):** Der Vergleich muss sich auf ‚wesentliche, relevante, nachprüfbare und typische Eigenschaften‘ beziehen; reine Werturteile genügen nicht (Art 4 lit c der Richtlinie 2006/114/EG). Volltext gelesen: Mit „gutem Journalismus“ darf eine Zeitung werben, aber nicht mit besserem als dem der Konkurrentin. Ob das anders ist, wenn die Werbung konkrete Gründe nennt, hat der OGH offengelassen. »Ein anderer Maßstab« gilt, wenn ein Mitbewerber »an einer Debatte teilnimmt, die auch öffentliche Interessen betrifft« (mit Verweis auf 4 Ob 98/07a).
 * **OGH RS0126783:** Die Marke des anderen zu nennen ist nur gerechtfertigt, wenn es für die sachliche Information nötig ist. **RS0126782:** Einen zulässigen Vergleich kann der Inhaber der Marke nicht verbieten.
 * **OGH RS0078620 (zuletzt 4 Ob 117/21s):** § 3 schließt den Unterlassungsanspruch für Inserate aus, in denen ‚nicht die Zeitung, sondern der Inserent zum Publikum spricht‘, ob bezahlt oder nicht.
 * **OGH RS0078612:** Das gilt auch, wenn den Herausgeber ein Verschulden trifft. **RS0078616:** Auch dann, wenn ihm bekannt war, dass die Anzeige falsch ist.
@@ -31,8 +31,8 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz): § 2a 9, § 3 11, § 4 2. VwGH 
 ## Auslegung
 
 * **„erkennbar macht“** (§ 2a Abs 1): Lässt die Werbung keinen Mitbewerber erkennen, sagt § 2a nichts (`nichtGeregelt`); dann gelten nur die allgemeinen Regeln.
-* **Objektiver Vergleich:** Das Erfordernis steht nicht im Text des § 2a. Der OGH liest es aus der Richtlinie (RS0129971); das Modell folgt ihm.
-* **§ 2 Abs 7 verweist auf § 4 Abs 2.** Das Modell liest daraus: Ist eine Ankündigung nicht deutlich als bezahlt zu erkennen, muss das Medium prüfen, ob sie stimmt.
+* **Objektiver Vergleich:** Das Erfordernis steht nicht im Text des § 2a. Der OGH liest es aus der Richtlinie (RS0129971); das Modell folgt ihm. In einer Debatte, die auch öffentliche Interessen betrifft, gilt ein anderer Maßstab; dann ist `objektiv` nicht streng zu prüfen.
+* **§ 2 Abs 7 verweist auf § 4 Abs 2.** Dort steht nur, wann ein Medium **nicht** prüfen muss: wenn die Ankündigung deutlich als bezahlt zu erkennen ist. Ob es sonst immer prüfen muss, sagt der Text nicht. Das Modell antwortet dann `offen`.
 * **§ 3** nennt nur Zeitungen. Für andere Medien ist das Ergebnis `offen`.
 
 ## Zeitlicher Bereich
@@ -64,7 +64,7 @@ structure Vergleich where
   mitbewerberErkennbar : Wertung
   /-- Sie verstößt gegen §§ 1, 1a, 2, 7 oder 9 Abs 1 bis 3: Sie ist unlauter, aggressiv, irreführend, herabsetzend oder missbraucht ein Kennzeichen. -/
   verstoss : Wertung
-  /-- Sie vergleicht wesentliche und nachprüfbare Eigenschaften, nicht nur Werturteile (RS0129971). -/
+  /-- Sie vergleicht wesentliche und nachprüfbare Eigenschaften, nicht nur Werturteile (RS0129971). Milder ist der Maßstab, wenn der Mitbewerber an einer Debatte von öffentlichem Interesse teilnimmt (4 Ob 209/14k). -/
   objektiv : Wertung
   deriving DecidableEq, Repr
 
@@ -78,10 +78,10 @@ def Vergleich.zulaessig (v : Vergleich) : Ausgang :=
     | .nein => if erkennbar = .ja then .ausgeschlossen else .offen
     | .offen => .offen
 
-/-- „Unser Kaffee kostet 2 Euro weniger als der von Firma M“, und das stimmt. -/
+/-- ‚Unser Kaffee kostet 2 Euro weniger als der von Firma M‘, und das stimmt. -/
 def preisvergleich : Vergleich := ⟨.ja, .nein, .ja⟩
 
-/-- Der wahre Preisvergleich ist erlaubt. Ist er irreführend oder besteht er nur aus Werturteilen („schmeckt besser als M“), ist er es nicht. Ohne erkennbaren Mitbewerber sagt § 2a nichts. -/
+/-- Der wahre Preisvergleich ist erlaubt. Ist er irreführend oder besteht er nur aus Werturteilen (‚schmeckt besser als M‘), ist er es nicht. Ohne erkennbaren Mitbewerber sagt § 2a nichts. -/
 theorem uwg_vergleich_erlaubt :
     preisvergleich.zulaessig = .besteht ∧ { preisvergleich with verstoss := .ja }.zulaessig = .ausgeschlossen ∧ { preisvergleich with objektiv := .nein }.zulaessig = .ausgeschlossen ∧ { preisvergleich with mitbewerberErkennbar := .nein, verstoss := .ja }.zulaessig = .nichtGeregelt ∧
     { preisvergleich with verstoss := .offen }.zulaessig = .offen ∧ { preisvergleich with mitbewerberErkennbar := .offen }.zulaessig = .offen ∧ { preisvergleich with mitbewerberErkennbar := .offen, verstoss := .ja }.zulaessig = .offen := by
@@ -104,18 +104,18 @@ inductive Verlangen where
   | schadenersatz
   deriving DecidableEq, Repr
 
-/-- § 2a Abs 2 und 3: Besteht der Anspruch, weil Waren mit Ursprungsbezeichnung (etwa „Steirisches Kürbiskernöl“) mit Waren ohne dieselbe Bezeichnung verglichen werden?
+/-- § 2a Abs 2 und 3: Besteht der Anspruch, weil Waren mit Ursprungsbezeichnung (etwa ‚Steirisches Kürbiskernöl‘) mit Waren ohne dieselbe Bezeichnung verglichen werden? `imGeschaeftsverkehr`: im geschäftlichen Verkehr.
     * @key p2a/abs2
     * @key p2a/abs3 -/
-def ursprungsvergleich (mitUrsprungsbezeichnung gleicheBezeichnung verschulden schaden : Wertung) (v : Verlangen) : Ausgang :=
-  let verstoss := und mitUrsprungsbezeichnung (nicht gleicheBezeichnung)
+def ursprungsvergleich (imGeschaeftsverkehr mitUrsprungsbezeichnung gleicheBezeichnung verschulden schaden : Wertung) (v : Verlangen) : Ausgang :=
+  let verstoss := und imGeschaeftsverkehr (und mitUrsprungsbezeichnung (nicht gleicheBezeichnung))
   match v with
   | .unterlassung => folgeWenn verstoss
   | .schadenersatz => folgeWenn (und verstoss (und verschulden schaden))
 
 /-- Vergleicht jemand sein Kürbiskernöl mit dem geschützten steirischen, kann das verboten werden. Schadenersatz gibt es nur bei Verschulden. Werden zwei steirische Öle verglichen, ist das kein Verstoß. -/
 theorem uwg_ursprungsbezeichnung :
-    ursprungsvergleich .ja .nein .nein .ja .unterlassung = .besteht ∧ ursprungsvergleich .ja .nein .nein .ja .schadenersatz = .nichtGeregelt ∧ ursprungsvergleich .ja .nein .ja .ja .schadenersatz = .besteht ∧ ursprungsvergleich .ja .nein .ja .nein .schadenersatz = .nichtGeregelt ∧ ursprungsvergleich .ja .ja .ja .ja .unterlassung = .nichtGeregelt ∧ ursprungsvergleich .nein .nein .ja .ja .unterlassung = .nichtGeregelt := by
+    ursprungsvergleich .ja .ja .nein .nein .ja .unterlassung = .besteht ∧ ursprungsvergleich .ja .ja .nein .nein .ja .schadenersatz = .nichtGeregelt ∧ ursprungsvergleich .ja .ja .nein .ja .ja .schadenersatz = .besteht ∧ ursprungsvergleich .ja .ja .nein .ja .nein .schadenersatz = .nichtGeregelt ∧ ursprungsvergleich .ja .ja .ja .ja .ja .unterlassung = .nichtGeregelt ∧ ursprungsvergleich .ja .nein .nein .ja .ja .unterlassung = .nichtGeregelt ∧ ursprungsvergleich .nein .ja .nein .ja .ja .unterlassung = .nichtGeregelt := by
   decide
 
 /-! ## Zeitungen und andere Medien (§ 3, § 2 Abs 7, § 4 Abs 2) -/
@@ -175,7 +175,7 @@ theorem uwg_wer_klagt_bei_empfehlung :
 inductive Verbreiter where
   /-- Jemand, der gewerbsmäßig öffentliche Ankündigungen verbreitet, etwa ein Plakatunternehmen. `kannteUnrichtigkeit`: Er wusste, dass die Angaben falsch sind. -/
   | gewerbsmaessig (kannteUnrichtigkeit : Wertung)
-  /-- Ein Medienunternehmen. `alsBezahltErkennbar`: Die Ankündigung ist deutlich als bezahlt zu erkennen; dann muss es sie nicht prüfen (§ 4 Abs 2). -/
+  /-- Ein Medienunternehmen. `alsBezahltErkennbar`: Die Ankündigung ist deutlich als bezahlt zu erkennen; dann muss es sie nicht prüfen (§ 4 Abs 2). Sonst ist offen, ob es prüfen muss. -/
   | medium (alsBezahltErkennbar : Wertung)
   deriving DecidableEq, Repr
 
@@ -185,14 +185,14 @@ inductive Verbreiter where
 def Verbreiter.schadenersatz (b : Verbreiter) (sonstErfuellt : Wertung) : Ausgang :=
   let schwelle := match b with
     | .gewerbsmaessig kannte => kannte
-    | .medium erkennbar => nicht erkennbar
+    | .medium erkennbar => und (nicht erkennbar) .offen
   match schwelle with
   | .nein => .ausgeschlossen
   | s => folgeWenn (und s sonstErfuellt)
 
-/-- Ein Plakatunternehmen haftet nur, wenn es wusste, dass die Werbung falsch ist. Ein Medium haftet bei klar erkennbaren bezahlten Anzeigen nicht. -/
+/-- Ein Plakatunternehmen haftet nur, wenn es wusste, dass die Werbung falsch ist. Ein Medium haftet bei klar erkennbaren bezahlten Anzeigen nicht, bei anderen ist es offen. -/
 theorem uwg_schadenersatz_medium :
-    (Verbreiter.gewerbsmaessig .nein).schadenersatz .ja = .ausgeschlossen ∧ (Verbreiter.gewerbsmaessig .ja).schadenersatz .ja = .besteht ∧ (Verbreiter.medium .ja).schadenersatz .ja = .ausgeschlossen ∧ (Verbreiter.medium .nein).schadenersatz .ja = .besteht ∧ (Verbreiter.medium .nein).schadenersatz .nein = .nichtGeregelt ∧ (Verbreiter.medium .offen).schadenersatz .ja = .offen ∧ (Verbreiter.gewerbsmaessig .offen).schadenersatz .nein = .nichtGeregelt := by
+    (Verbreiter.gewerbsmaessig .nein).schadenersatz .ja = .ausgeschlossen ∧ (Verbreiter.gewerbsmaessig .ja).schadenersatz .ja = .besteht ∧ (Verbreiter.medium .ja).schadenersatz .ja = .ausgeschlossen ∧ (Verbreiter.medium .nein).schadenersatz .ja = .offen ∧ (Verbreiter.medium .nein).schadenersatz .nein = .nichtGeregelt ∧ (Verbreiter.medium .offen).schadenersatz .ja = .offen ∧ (Verbreiter.gewerbsmaessig .offen).schadenersatz .nein = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.UWG.VergleichUndMedien

@@ -18,7 +18,7 @@ Fassung: RIS, UWG (Gesetzesnummer `10002665`), geltende Fassung am 24. Dezember 
 Abfrage am 24. Dezember 2026 nach Norm: § 21 10, § 24 63, § 25 127, § 26 0 (Justiz); VwGH: je 0; VfGH: § 24 1, § 25 1. Gelesen sind die Rechtssätze zu §§ 21 und 24, 101 zu § 25 (neueste zuerst) und die beiden des VfGH.
 
 * **OGH RS0005170:** »Einstweilige Verfügungen zur Sicherung von Unterlassungsansprüchen nach dem UWG können auch ohne die Voraussetzungen des § 381 EO (Gefahrbescheinigung) bewilligt werden.«
-* **OGH RS0121554:** Sie setzen auch keine »besondere „Dringlichkeit" oder „Eilbedürftigkeit"« voraus.
+* **OGH RS0121554:** Dringend muss die Sache auch nicht sein.
 * **OGH RS0005172:** Stützt sich der Anspruch nur auf einen Vertrag, ist »Gefahrenbescheinigung notwendig.«
 * **OGH RS0079582:** »Keine Bescheinigung der Gefährdung des Beseitigungsanspruches gemäß § 15 UWG«. Für die Beseitigung genügt § 24 also nicht.
 * **OGH RS0005254:** Die Verfügung kann »den gesamten in der Klage erhobenen Unterlassungsanspruch umfassen, ohne daß dadurch in unzulässiger Weise das Urteil vorweggenommen würde.«
@@ -49,7 +49,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 21 10, § 24 63, § 25 127, § 26 0 (
 * **Ohne Gefahr, aber nicht ohne Grund** (`uwg_verfuegung_ohne_gefahr`): Bei einem Anspruch aus einem Vertrag braucht dieselbe Verfügung zusätzlich eine Gefahr nach § 381 EO.
 * **Ein Vergleich kostet die Veröffentlichung** (`uwg_urteil_veroeffentlichen`): Nur nach einem Urteil spricht das Gericht sie zu.
 * **Vier Wochen für einen verständlicheren Text** (`uwg_anderer_text`): So lange nach der Rechtskraft kann der Gewinner beantragen, statt des Spruchs einen anderen Text zu veröffentlichen.
-* **Wer die Kosten nicht vorstrecken kann, muss es nicht** (`uwg_kosten_vorauszahlen`). Der Antrag des Gewinners hält die Frist zur Veröffentlichung an (`uwg_frist_angehalten`).
+* **Zuerst zahlt der Gewinner** (`uwg_kosten_vorauszahlen`). Auf seinen Antrag kann das Gericht dem Verlierer auftragen, die Kosten vorauszuzahlen, außer dieser bescheinigt, dass er das derzeit nicht kann. Der Antrag des Gewinners hält die Frist zur Veröffentlichung an (`uwg_frist_angehalten`).
 
 ## Auslegung
 
@@ -88,12 +88,12 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Einstweilige Verfügung (§ 24) -/
 
-/-- § 24: Kann das Gericht eine einstweilige Verfügung erlassen? `nachUWG`: Es geht um Unterlassung nach dem UWG; sonst gilt § 381 EO (`EO.Verfuegung378.anderer381`). `bescheinigt`: Der Anspruch ist glaubhaft gemacht. `gefahr`: was für die Gefahr spricht. `endgueltig`: Die Verfügung würde schon alles endgültig regeln (OGH RS0080049).
+/-- § 24: Kann das Gericht eine einstweilige Verfügung erlassen? `nachUWG`: Es geht um Unterlassung nach dem UWG; sonst gilt § 381 EO (`EO.Verfuegung378.anderer381`). `bescheinigt`: Der Anspruch ist glaubhaft gemacht. `gefahr`: was für die Gefahr spricht. `unumkehrbar`: Was sie anordnet, lässt sich später nicht rückgängig machen, etwa die Löschung einer Firma (OGH RS0080049). Dass sie den ganzen Unterlassungsanspruch umfasst, schadet nicht (OGH RS0005254).
     * @key p24 -/
-def verfuegungMoeglich (nachUWG : Bool) (bescheinigt : Wertung) (gefahr : EO.Verfuegung378.Gefahr381) (endgueltig : Wertung) : Ausgang :=
+def verfuegungMoeglich (nachUWG : Bool) (bescheinigt : Wertung) (gefahr : EO.Verfuegung378.Gefahr381) (unumkehrbar : Wertung) : Ausgang :=
   let sonst : Ausgang :=
-    if nachUWG then (match endgueltig with | .ja => .ausgeschlossen | .nein => .besteht | .offen => .offen)
-    else EO.Verfuegung378.anderer381 .sonstiger gefahr endgueltig
+    if nachUWG then (match unumkehrbar with | .ja => .ausgeschlossen | .nein => .besteht | .offen => .offen)
+    else EO.Verfuegung378.anderer381 .sonstiger gefahr unumkehrbar
   match bescheinigt with
   | .ja => sonst
   | .nein => .nichtGeregelt
@@ -167,7 +167,7 @@ def vorauszahlung (antrag : Bool) (kannNichtZahlen : Wertung) : Ausgang :=
   | true, .nein => .besteht
   | true, .offen => .offen
 
-/-- Der Gewinner muss die Kosten nicht vorstrecken, außer der Verlierer weist nach, dass er derzeit nicht zahlen kann. -/
+/-- Auf Antrag des Gewinners kann das Gericht dem Verlierer die Vorauszahlung auftragen, außer dieser bescheinigt, dass er derzeit nicht zahlen kann. Ohne Antrag zahlt der Gewinner zuerst (OGH RS0081763). -/
 theorem uwg_kosten_vorauszahlen :
     vorauszahlung true .nein = .besteht ∧ vorauszahlung true .ja = .ausgeschlossen ∧ vorauszahlung true .offen = .offen ∧ vorauszahlung false .nein = .nichtGeregelt ∧ vorauszahlung false .ja = .nichtGeregelt := by
   decide
@@ -192,9 +192,9 @@ theorem uwg_frist_angehalten :
     rechtzeitigBeauftragt e (some (⟨2026, 7, 1⟩, ⟨2026, 7, 15⟩)) ⟨2026, 7, 14⟩ = none ∧ rechtzeitigBeauftragt e (some (⟨2026, 6, 30⟩, ⟨2026, 7, 2⟩)) ⟨2026, 7, 2⟩ = some .ja ∧ rechtzeitigBeauftragt e (some (⟨2026, 6, 15⟩, ⟨2026, 6, 1⟩)) ⟨2026, 6, 30⟩ = none := by
   decide
 
-/-- Wird der Antrag noch am selben Tag erledigt, kommt kein Tag dazu. Endet die Frist am Karfreitag, 3. April 2026, ist der Dienstag nach Ostern `offen`. -/
+/-- Wird der Antrag noch am selben Tag erledigt, ist für den Tag nach dem Fristende offen, ob er noch zählt. Endet die Frist am Karfreitag, 3. April 2026, ist der Dienstag nach Ostern `offen`. -/
 theorem uwg_frist_grenzfaelle :
-    rechtzeitigBeauftragt ⟨2026, 6, 30⟩ (some (⟨2026, 6, 15⟩, ⟨2026, 6, 15⟩)) ⟨2026, 6, 30⟩ = some .ja ∧
+    rechtzeitigBeauftragt ⟨2026, 6, 30⟩ (some (⟨2026, 6, 15⟩, ⟨2026, 6, 15⟩)) ⟨2026, 6, 30⟩ = some .ja ∧ rechtzeitigBeauftragt ⟨2026, 6, 30⟩ (some (⟨2026, 6, 15⟩, ⟨2026, 6, 15⟩)) ⟨2026, 7, 1⟩ = some .offen ∧ rechtzeitigBeauftragt ⟨2026, 6, 30⟩ (some (⟨2026, 6, 15⟩, ⟨2026, 6, 15⟩)) ⟨2026, 7, 2⟩ = some .nein ∧
     rechtzeitigBeauftragt ⟨2026, 4, 3⟩ none ⟨2026, 4, 3⟩ = some .ja ∧ rechtzeitigBeauftragt ⟨2026, 4, 3⟩ none ⟨2026, 4, 7⟩ = some .offen ∧ rechtzeitigBeauftragt ⟨2026, 4, 3⟩ none ⟨2026, 4, 8⟩ = some .nein ∧
     rechtzeitigBeauftragt ⟨2026, 3, 20⟩ (some (⟨2026, 3, 2⟩, ⟨2026, 3, 16⟩)) ⟨2026, 4, 3⟩ = some .ja ∧ rechtzeitigBeauftragt ⟨2026, 3, 20⟩ (some (⟨2026, 3, 2⟩, ⟨2026, 3, 16⟩)) ⟨2026, 4, 7⟩ = some .offen ∧
     andererText ⟨2026, 2, 10⟩ ⟨2026, 3, 6⟩ ⟨2026, 4, 3⟩ = some .beschlussErstgericht ∧ andererText ⟨2026, 2, 10⟩ ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = some .offen ∧ andererText ⟨2026, 2, 10⟩ ⟨2026, 3, 6⟩ ⟨2026, 4, 8⟩ = some .verspaetet := by
@@ -231,7 +231,7 @@ theorem uwg_medium_muss_drucken :
     [Vorlage.rechtskraeftigesUrteil, .nichtRechtskraeftigesUrteil, .andererTitel].map (·.mussVeroeffentlichen) = [.besteht, .nichtGeregelt, .besteht] := by
   decide
 
-/-! ## Gebot an ein fremdes Medium (§ 21) -/
+/-! ## Gebot an einen fremden Verlag (§ 21) -/
 
 /-- An wen das Gebot gehen soll. -/
 inductive Adressat where
@@ -251,7 +251,7 @@ inductive Weg where
   | einstweilig (titel : Bool) (bescheinigt : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 1 und 2: Kann das Gericht einem fremden Medium verbieten, die Mitteilung weiter zu bringen? `eigenesMedium`: Der Verpflichtete kann selbst über das Druckwerk verfügen; dann trifft ihn schon der Titel. `imInland`: Der Verlag ist im Inland (OGH RS0079985).
+/-- § 21 Abs 1 und 2: Kann das Gericht dem Unternehmen, das ein Druckwerk verlegt oder verbreitet, verbieten, die Mitteilung weiter zu bringen? Für Websites und Rundfunk sagt § 21 nichts. `eigenesMedium`: Der Verpflichtete kann selbst über das Druckwerk verfügen; dann trifft ihn schon der Titel. `imInland`: Der Verlag ist im Inland (OGH RS0079985).
     * @key p21/abs1
     * @key p21/abs2 -/
 def Weg.gebot (w : Weg) (a : Adressat) (eigenesMedium imInland : Bool) : Ausgang :=
