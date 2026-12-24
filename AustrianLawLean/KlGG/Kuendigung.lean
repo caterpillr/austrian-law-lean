@@ -187,14 +187,12 @@ angemessenes Ersatzgrundstück, zwingender Grund, geringfügige Fälle) sind Par
 * @nicht-modelliert 10011324/p12/abs6/satz3: Beschluss über die Höhe des geschuldeten Betrags (wie § 7 Abs 5 Satz 3).
 * @nicht-modelliert 10011324/p12/abs6/satz4: Unterbrechung des Kündigungsverfahrens bei anhängigem Verfahren nach § 11 Abs 4: Verfahrensregel.
 * @nicht-modelliert 10011324/p15/abs1/satz2: Anerkennung des Eintritts durch den Generalpächter „längstens binnen einem weiteren Monat“: Der Beginn der Frist ist nach dem Wortlaut nicht eindeutig.
-* @nicht-modelliert 10011324/p15/abs1a: Ehegatten oder Lebensgefährten als gemeinsame Unterpächter: Der Überlebende setzt den Vertrag allein fort; das Modell kennt nur einen einzelnen Unterpächter.
-* @nicht-modelliert 10011324/p15/abs2: Wert der Aufwendungen, für die im Todeszeitpunkt ein Entschädigungsanspruch bestünde: Rechtsfolge der Höhe nach.
 * @nicht-modelliert 10011324/p17/t1/satz1: Unternehmer als Verpächter an Betriebsangehörige: für den Pachtvertrag gelten während des Dienstverhältnisses die §§ 11 bis 14; ihre Anwendung auf diese Verträge ist nicht eigens modelliert; Beginn und Ende des Dienstverhältnisses ist Eingabe.
-* @nicht-modelliert 10011324/p17/t1/satz4: Bei Beendigung des Pachtverhältnisses ist § 16 (Entschädigung) anzuwenden: Verweis auf die Höhe der Entschädigung, nicht modelliert.
+* @nicht-modelliert 10011324/p17/t1/satz4: Bei Beendigung des Pachtverhältnisses ist § 16 (Entschädigung) anzuwenden: Verweis auf § 16; die Höhe rechnet `KlGG/Aufwendungen.lean` für die Unterpacht, die Anwendung auf diesen Vertrag nicht eigens.
 * @nicht-modelliert 10011324/p15/abs4: Eintrittsrecht bei Eisenbahngrundstücken, beschränkt auf Bedienstete oder Versorgungsgenussbezieher des Eisenbahnunternehmens: Das Modell führt kein Eisenbahnunternehmen.
 
-Weiter nicht modelliert, ohne eigene Stelle: die Kündigung durch den Unterpächter selbst, Kündigungsgründe des Einzelpächters (§ 18), die Höhe
-der Entschädigung (§ 9). Zu den Voraussetzungen der Mahnung („nach Eintritt der Fälligkeit“, „mittels eingeschriebenen Briefes“) ist nur der
+Weiter nicht modelliert, ohne eigene Stelle: die Kündigung durch den Unterpächter selbst, die Höhe
+der Entschädigung (§ 9) und die Einzelpacht (§ 18) stehen in `KlGG/Aufwendungen.lean` und `KlGG/Einzelpacht.lean`. Zu den Voraussetzungen der Mahnung („nach Eintritt der Fälligkeit“, „mittels eingeschriebenen Briefes“) ist nur der
 Beginn der Frist gerechnet (Lesarten ab Mahnung oder ab Fälligkeit: `rueckstandUeberFristW`), nicht, ob der Brief zugegangen oder nur abgesendet ist. In § 15
 ist die Eigenschaft als „Kinder“ bei Wahlkindern als Lesart ausgewiesen (Parameter `wahlkindAlsKind` von `Bewerber.rangMit`; der Wortlaut nennt Wahlkinder in Satz 1
 gesondert, beim Vorzug in Satz 3 nur „die Kinder“; unter den sieben Rechtssätzen zu § 15 KlGG keiner dazu; der Unterschied in `wahlkind_lesarten`).

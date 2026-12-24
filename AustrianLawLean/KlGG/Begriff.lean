@@ -85,7 +85,7 @@ widerspricht, ist ohne den Volltext offen.
 * @nicht-modelliert 10011324/p3/abs3: Die Weiterverpachtung des Kleingartens durch den Kleingärtner ist nicht gestattet: Verbot ohne Zahl oder Frist; der Verstoß ist ein Kündigungsgrund (§ 12 Abs 2 lit e, `KlGG/Kuendigung.lean`, dort nur als Aufzählung).
 * Der Rechtsbegriff „Eigengrund“ (§ 1 Abs 3) und die Folgen für einzelne Bestimmungen („soweit darin nichts anderes
   bestimmt wird“): Das Modell sagt nur, dass die Grundregel (`Anwendung.nurSoweitBestimmt`) nicht ohne Weiteres gilt.
-* Übergangsrecht (§ 20 Abs 1 bis 3: §§ 2 und 3 berühren bei Inkrafttreten bestehende Pachtverträge nicht, das Gesetz gilt auch bei abweichendem Ausmaß, bestehende Generalpachtverträge mit anderen Parteien bleiben aufrecht; Art. II BGBl. Nr. 158/1990: anhängige Verfahren; Art. IX Z 11 BGBl. I Nr. 147/1999: Anwendung auch auf frühere Verträge); Landesrecht zu Kleingärten (Raumordnung, Bauordnung).
+* Übergangsrecht: § 20 Abs 1 bis 3 steht in `KlGG/Uebergang.lean` und `KlGG/Uebertragung.lean` (§ 20 Abs 3), nicht in den Funktionen dieses Moduls; Art. II BGBl. Nr. 158/1990 (anhängige Verfahren) und Art. IX Z 11 BGBl. I Nr. 147/1999 (Anwendung auch auf frühere Verträge) sind nicht modelliert; Landesrecht zu Kleingärten (Raumordnung, Bauordnung).
 * Rechtsfolgen eines Verstoßes gegen § 3 (Unwirksamkeit, Kündigung nach § 12 Abs 2 lit e: siehe `KlGG/Kuendigung.lean`).
 * Wer „Lebensgefährte“ ist (§ 3 Abs 2): Tatsachenangabe des Aufrufers.
 * Ob nach § 3 Abs 1 auch das bloße Eigentum des Ehegatten an einem Kleingarten sperrt („dies gilt auch für den Eigentümer“): Die
@@ -159,7 +159,7 @@ def ausgenommen (g : Grundstueck) : Bool :=
 inductive Anwendung where
   /-- Kein Kleingarten nach § 1 Abs 1 und 2 (Größe oder Zweck), **nach dem Gesetzestext ohne Übergangsrecht**: Nach § 20 Abs 2 gilt das Gesetz
       für Verträge, die bei Inkrafttreten bestanden, auch bei abweichendem Ausmaß; für solche Altverträge ist `keinKleingarten` nicht endgültig
-      (nicht modelliert, siehe oben). -/
+      (siehe `KlGG/Uebergang.lean`). -/
   | keinKleingarten
   /-- Ein Kleingarten, aber nach § 1 Abs 4 von der Anwendung des Gesetzes ausgenommen. -/
   | ausgenommen
