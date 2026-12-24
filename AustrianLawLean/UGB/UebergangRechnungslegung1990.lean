@@ -55,7 +55,7 @@ Abgefragt am 24. Dezember 2026, Justiz und VwGH: ‚UGB Art10‘ und ‚HGB Art1
 
 * **Plan in Cent (`plan_summe`, `plan_anteile`, `mindestensNach_beispiele`):** Die Jahresbeträge ergeben genau den Fehlbetrag; jeder ist der abgerundete oder aufgerundete Teil. Pensionen über höchstens zwanzig Jahre.
 * **Vorzeitige Anpassung:** zulässig (Abs 1 Satz 1 und Abs 4 Satz 1); der Plan ist nur der gleichmäßige Weg.
-* **Größenmerkmale (`beideVorjahre_grenzen`):** Beide Vorjahre müssen zwei der drei Merkmale haben; wo die Lesarten von ‚enthalten‘ auseinandergehen, bleibt das Ergebnis offen.
+* **Größenmerkmale (`beideVorjahre_grenzen`):** Beide Vorjahre müssen zwei der drei Merkmale haben; ist eine Lesart von ‚enthalten‘ erfüllt, bleibt das Ergebnis offen (die andere ist es dann nicht, `lesarten_schliessen_aus`); ist keine erfüllt, `nein`.
 
 **Annahmen:**
 
@@ -86,6 +86,10 @@ Die übrigen Absätze sind wortgleich mit Art. 10 GmbHG und werden nicht wiederh
 * @nicht-modelliert art10/abs12/satz3: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.anhang12_10_90`); betrifft Abschlüsse der Übergangszeit ab 1992 und wird hier nicht wiederholt.
 * @nicht-modelliert art10/abs13: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.wertansatz10_90`); betrifft Abschlüsse der Übergangszeit ab 1992 und wird hier nicht wiederholt.
 * @nicht-modelliert art10/abs14: Wortgleich mit Art. 10 GmbHG (BGBl. Nr. 475/1990) und dort gerechnet (`GmbHG.Uebergang1990.satzung10_90`); betrifft Abschlüsse der Übergangszeit ab 1992 und wird hier nicht wiederholt.
+
+## Mutationstest
+
+46 gültige Mutanten, alle getötet. `plan` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant (ein Jahr weniger) wird von den Sätzen getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -165,7 +169,7 @@ def zweiVonDrei (l : Lesart) (g : Groessen10_90) (j : Jahr) : Bool :=
     decide (2 ≤ (if g.bilanzsumme < j.bilanzsumme then 1 else 0) + (if g.umsatz < j.umsatz then 1 else 0) +
       (if g.arbeitnehmer < j.arbeitnehmer then 1 else 0))
 
-/-- **Art 10 Abs 8 und 9:** ‚wenn die für die beiden vorhergehenden Jahre erstellten Jahresabschlüsse zumindest zwei der drei … Merkmale enthalten‘: beide Jahre müssen zwei der drei Merkmale haben. Weichen die Lesarten ab, `offen`. `g` sind für Abs 8 die Größenordnungen des Textes (`GmbHG.Uebergang1990.z1_8_10_90` für Z 1, `z2_8_10_90` für Z 2), für Abs 9 die Kennzahlen des § 246 Abs 1 HGB (Eingabe, der Text nennt sie nicht).
+/-- **Art 10 Abs 8 und 9:** ‚wenn die für die beiden vorhergehenden Jahre erstellten Jahresabschlüsse zumindest zwei der drei … Merkmale enthalten‘: beide Jahre müssen zwei der drei Merkmale haben. Keine Lesart erfüllt: `nein`; sonst `offen`. Ein `ja` gibt es nicht, weil beide Lesarten einander ausschließen (ein Jahr kann nicht zwei Merkmale einhalten und zwei überschreiten, `lesarten_schliessen_aus`): wo die eine erfüllt ist, ist es die andere nicht. `g` sind für Abs 8 die Größenordnungen des Textes (`GmbHG.Uebergang1990.z1_8_10_90` für Z 1, `z2_8_10_90` für Z 2), für Abs 9 die Kennzahlen des § 246 Abs 1 HGB (Eingabe, der Text nennt sie nicht).
     * @key art10/abs8/satz1
     * @key art10/abs8/z1
     * @key art10/abs8/z2
@@ -173,7 +177,7 @@ def zweiVonDrei (l : Lesart) (g : Groessen10_90) (j : Jahr) : Bool :=
 def beideVorjahre (g : Groessen10_90) (vorletztes letztes : Jahr) : Wertung :=
   let a := zweiVonDrei .nichtUeberschritten g vorletztes && zweiVonDrei .nichtUeberschritten g letztes
   let b := zweiVonDrei .ueberschritten g vorletztes && zweiVonDrei .ueberschritten g letztes
-  if a = b then (if a then .ja else .nein) else .offen
+  if a || b then .offen else .nein
 
 /-! ## Sätze -/
 
@@ -222,6 +226,21 @@ theorem mindestensNach_beispiele :
 
 /-- Muster: ein Jahresabschluss mit 500 Millionen Schilling Bilanzsumme, 1 Milliarde Schilling Umsatz und 1 000 Arbeitnehmern (genau die Größenordnungen der Z 1). -/
 def musterJahrGrenze : Jahr := ⟨500000000, 1000000000, 1000⟩
+
+/-- **Jede Lesart zählt jedes Merkmal einmal:** Nur die Bilanzsumme über dem Wert und Umsatz und Arbeitnehmer darunter ist ‚nicht überschritten‘ erfüllt; je nur ein überschrittenes Merkmal genügt für ‚überschritten‘ nicht. -/
+theorem zweiVonDrei_zaehlung :
+    zweiVonDrei .nichtUeberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨600000000, 500000000, 500⟩ = true ∧
+    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨1, 1000000001, 1⟩ = false ∧
+    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1, 1⟩ = false ∧
+    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨1, 1, 1001⟩ = false ∧
+    zweiVonDrei .ueberschritten GmbHG.Uebergang1990.z1_8_10_90 ⟨500000000, 1000000001, 1⟩ = false ∧
+    beideVorjahre GmbHG.Uebergang1990.z1_8_10_90 ⟨500000001, 1000000001, 1001⟩ ⟨1, 1, 1⟩ = .nein := by decide
+
+/-- **Die Lesarten schließen einander aus:** Kein Jahresabschluss hält zwei der drei Merkmale ein und überschreitet zugleich zwei. Deshalb ergibt `beideVorjahre` nie `ja`: wo die eine Lesart erfüllt ist, ist es die andere nicht. -/
+theorem lesarten_schliessen_aus (g : Groessen10_90) (j : Jahr) :
+    ¬(zweiVonDrei .nichtUeberschritten g j = true ∧ zweiVonDrei .ueberschritten g j = true) := by
+  simp only [zweiVonDrei, zutreffen8_10_90, decide_eq_true_eq]
+  split <;> split <;> split <;> split <;> split <;> split <;> omega
 
 /-- **Abs 8, Grenzwerte und Lesarten:** Liegen beide Jahre genau auf den Werten der Z 1, sind sie unter der Lesart ‚nicht überschritten‘ erfüllt, unter ‚überschritten‘ nicht: `offen`. Ein Jahr, das alle drei um eins übersteigt, und ein zweites dazu: ebenfalls `offen`; liegt nur ein Jahr unter und eines darüber, ist keine Lesart erfüllt: `nein`. -/
 theorem beideVorjahre_grenzen :

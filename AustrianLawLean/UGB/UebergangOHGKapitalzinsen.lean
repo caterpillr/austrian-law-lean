@@ -55,6 +55,10 @@ Die Gewinnverteilung nach §§ 120 bis 122 HGB ist nicht Gegenstand dieses Modul
 
 * @nicht-modelliert art26/abs2: Kostenverteilung in Rechtsstreiten, die am 1. März 1939 anhängig waren (‚angemessen‘); ohne Zahl, Frist oder Auswahl und lange erledigt.
 
+## Mutationstest
+
+65 gültige Mutanten, 63 getötet. Die zwei Überlebenden (Aufrundung mit 98 statt 99 bzw. n − 2 statt n − 1) sind gleichwertig: Zähler und Nenner sind durch 4 teilbar, der Rest 1 kommt nicht vor.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -180,6 +184,7 @@ theorem zinsen_beispiele :
     lastschrift .zeitanteilig 365 [⟨1000000, 365⟩] = some (40000, 40000) ∧
     lastschrift .zeitanteilig 365 [⟨1000000, 366⟩] = none ∧ lastschrift .zeitanteilig 0 [] = none ∧
     lastschrift .zeitanteilig 365 [] = some (0, 0) ∧
+    lastschrift .zeitanteilig 365 [⟨1000000, 73⟩, ⟨1000000, 73⟩] = some (16000, 16000) ∧
     lastschrift .zeitanteilig 365 [⟨1, 1⟩] = some (0, 1) := by decide
 
 /-- **Vermehrung des Kapitalanteils:** 100 000,00 Euro und 3 920,00 Euro Saldo geben 103 920,00 Euro; bei Saldo null oder negativ sagt der Satz nichts. -/
@@ -191,6 +196,6 @@ theorem vermehrung_grenzen :
 theorem rest_beispiele :
     rest 1000000 [400000, 400000] = .gewinn 200000 ∧ rest 500000 [400000, 400000] = .verlust 300000 ∧
     rest (-100000) [400000] = .verlust 500000 ∧ rest 400000 [400000] = .null ∧
-    rest 0 [-1000] = .gewinn 1000 := by decide
+    rest 0 [-1000] = .gewinn 1000 ∧ rest 1 [] = .gewinn 1 := by decide
 
 end AustrianLawLean.UGB.UebergangOHGKapitalzinsen

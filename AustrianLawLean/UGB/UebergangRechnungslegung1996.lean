@@ -63,6 +63,10 @@ Die geänderten Bilanzbestimmungen selbst (§§ 198, 210, 225, 226, 231, 235 HGB
 * @nicht-modelliert art17@NOR12160318/abs14: Nur Anmerkung des RIS (Übergangsrecht zu einem anderen Artikel), kein Normtext.
 * @nicht-modelliert art17@NOR12160318/abs15: Nur Anmerkung des RIS (Vollziehungsklausel), kein Normtext.
 
+## Mutationstest
+
+75 gültige Mutanten, alle getötet.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -180,6 +184,7 @@ theorem groessenmerkmale_grenzen :
     groessenmerkmale (kt 1994 12 31) (kt 1995 12 31) true true = some .besteht ∧
     groessenmerkmale (kt 1994 12 31) (kt 1995 12 31) true false = some .nichtGeregelt ∧
     groessenmerkmale (kt 1994 12 31) (kt 1995 12 31) false true = some .nichtGeregelt ∧
+    groessenmerkmale (kt 1995 12 31) (kt 1996 12 30) true true = some .besteht ∧
     groessenmerkmale (kt 1995 12 31) (kt 1996 12 31) true true = none ∧
     groessenmerkmale (kt 1995 12 31) (kt 1995 12 31) true true = none := by decide
 

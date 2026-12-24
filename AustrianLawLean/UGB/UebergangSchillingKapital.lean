@@ -77,6 +77,10 @@ Abgefragt am 24. Dezember 2026, Justiz. Norm ‚1. Euro-JuBeG‘: 7 Rechtssätze
 
 Die Umstellung nach Art. I §§ 12 und 13 des 1. Euro-Justiz-Begleitgesetzes (Umrechnung je Stammeinlage, gleichbleibende Verhältnisse) und die Verfahren der §§ 54 ff GmbHG sind nicht Gegenstand dieser Artikel.
 
+## Mutationstest
+
+104 gültige Mutanten, 103 getötet. Der Überlebende (`schillingA10 .p5` durch `.p6`) ist gleichwertig, beide Fälle liefern dasselbe. Die Arme von `schilling` sind zusätzlich von Hand verändert worden (zwei Mutanten, getötet).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -324,6 +328,7 @@ theorem anpassungsfrist_grenzen :
     anpassungsfrist .p4 (some (kt 2003 1 1)) (kt 2002 12 31) = .laeuft ∧
     anpassungsfrist .p4 none (kt 2002 12 31) = .laeuft ∧
     anpassungsfrist .p4 none (kt 2003 1 1) = .versaeumt ∧
+    anpassungsfrist .p4 (some (kt 2003 2 1)) (kt 2003 1 1) = .versaeumt ∧
     anpassungsfrist .p3 none (kt 2003 1 1) = .keinePflicht := by decide
 
 /-- **Aufsichtsrat, § 3 Z 4:** Umstellung bis 31. Dezember 2000: beibehalten bis 31. Dezember 2001; ab 1. Jänner 2001 umgestellt oder ohne Änderung der zulässigen Zahl oder ohne Umstellung: nicht geregelt. -/

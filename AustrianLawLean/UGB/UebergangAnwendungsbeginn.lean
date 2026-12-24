@@ -85,6 +85,10 @@ Der Inhalt der geänderten Bestimmungen selbst (AktG, KO, GGG, ZPO u. a.) ist ni
 * @nicht-modelliert art96/z2/satz2: Anmerkung des RIS ohne Normtext.
 * @nicht-modelliert art96/z5: Nur Anmerkung des RIS (betrifft andere Rechtsvorschriften), kein Normtext.
 
+## Mutationstest
+
+131 gültige Mutanten, alle getötet.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -274,6 +278,23 @@ theorem zeilen_merkmale :
     art10p2abs1.anknuepfung = .ende ∧ art8abs5.anknuepfung = .beginn ∧ art8abs3.anknuepfung = .verfahrenseinleitung ∧
     art96z4.anknuepfung = .handlung ∧ art96z1.anknuepfung = .inkrafttreten := by decide
 
+/-- **Die Tabelle, Zeile für Zeile:** Fundstelle, Anknüpfung, Pflicht oder Erlaubnis und was der Text zu Früherem sagt. -/
+theorem tabelle_zeilen :
+    tabelle.map (fun z => (z.fundstelle, z.anknuepfung, z.art, z.davor)) =
+      [("Art 8 Abs 1 (1994)", .inkrafttreten, .pflicht, .nichtVorher),
+       ("Art 8 Abs 2 (1994)", .inkrafttreten, .pflicht, .nichtVorher),
+       ("Art 8 Abs 3 (1994)", .verfahrenseinleitung, .pflicht, .schweigt),
+       ("Art 8 Abs 5 (1994)", .beginn, .pflicht, .nichtVorher),
+       ("Art 8 Abs 7 (1994)", .verfahrenseinleitung, .pflicht, .schweigt),
+       ("Art 6 § 1 (1999)", .beginn, .erlaubnis, .nichtVorher),
+       ("Art 10 § 2 Abs 1 (1998)", .ende, .pflicht, .nichtVorher),
+       ("Art 10 § 2 Abs 4 (1998)", .ende, .pflicht, .nichtVorher),
+       ("Art 17 Abs 2 (1996)", .beginn, .pflicht, .nichtVorher),
+       ("Art 17 Abs 6 (1996)", .inkrafttreten, .pflicht, .nichtVorher),
+       ("Art 17 (1993)", .inkrafttreten, .pflicht, .nichtVorher),
+       ("Art 96 Z 1 (2001)", .inkrafttreten, .pflicht, .nichtVorher),
+       ("Art 96 Z 4 (2001)", .handlung, .pflicht, .schweigt)] := by decide
+
 /-- **Konzernabschluss bei Kreditinstituten:** Ab 1. Jänner 1995, davor nicht; andere Mutterunternehmen nennt die Bestimmung nicht. -/
 theorem konzernKreditinstitut_grenzen :
     konzernKreditinstitut true (kt 1994 12 31) = .ausgeschlossen ∧ konzernKreditinstitut true (kt 1995 1 1) = .besteht ∧
@@ -288,7 +309,7 @@ theorem schillingAbschluss_grenzen :
 /-- **Vorjahresbeträge in Euro:** 13 760,30 S sind genau 1 000,00 Euro; 100,00 S sind zwischen 7,26 und 7,27 Euro. -/
 theorem vorjahrInEuroCent_beispiele :
     vorjahrInEuroCent 1376030 = (100000, 100000) ∧ vorjahrInEuroCent 10000 = (726, 727) ∧
-    vorjahrInEuroCent 0 = (0, 0) := by decide
+    vorjahrInEuroCent 0 = (0, 0) ∧ vorjahrInEuroCent 133929 = (9733, 9734) := by decide
 
 /-- **Verhältnis zu `GmbHG.Uebergang1994`, `GmbHG.Uebergang2001`:** Die Zeile zu Art 8 Abs 5 sagt für das Geschäftsjahr ab 1. Jänner 1994 und ab 31. Dezember 1993 dasselbe wie `GmbHG.Uebergang1994.geschaeftsjahr8_94` für § 277 HGB; die Zeile zu Art 96 Z 4 dasselbe wie die wörtliche Lesart in `GmbHG.Uebergang2001.anzuwendenNachA96` für Art. 58. -/
 theorem wie_gmbhg :
