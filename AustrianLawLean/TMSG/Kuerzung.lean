@@ -52,7 +52,6 @@ Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §16"`, `§19` beim `Vwgh` 
 * § 19a Abs 5 (Angehörige bleiben unberührt) und § 19 Abs 2, soweit sie nicht in `gekuerzt` stehen.
 * Ältere Fassungen: §§ 16a, 19 und 19a gelten in der modellierten Fassung seit 1. Juli 2026, § 16 seit 1. Juli 2017; davor
   sagen die Funktionen `none`.
-* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -54,7 +54,6 @@ und beim `Lvwg` (56, 25, 5, 3, 5 Treffer, nicht durchgesehen).
 * Hemmung und Unterbrechung nach bürgerlichem Recht (§ 25 Abs 2): Die Funktion gibt dann `offen`.
 * Ältere Fassungen: § 20 gilt in der modellierten Fassung seit 1. Juli 2026, § 23 seit 1. Jänner 2022, §§ 22, 25 und 26 seit
   1. Jänner 2011; davor sagen die Funktionen `none`.
-* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/

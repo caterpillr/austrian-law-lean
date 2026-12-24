@@ -39,6 +39,10 @@ Tirol, 27. 10. 2026, LVwG-2026/21/2215-10, wendet für Mai und Juni 2026 die bis
 die durch LGBl. Nr. 38/2026 geänderte, auch bei einem laufenden Bezug. Der `stichtag` der Funktionen ist daher der
 Leistungstag, nicht der Tag des Antrags.
 
+Die Novelle LGBl. Nr. 38/2026 (RIS `LGBLA_TI_20260522_38`, gelesen am 24. 12. 2026) enthält keine Übergangsbestimmung:
+Art II ordnet nur an, dass sie mit 1. Juli 2026 in Kraft tritt. Die Aussage zu laufenden Bezügen beruht daher allein auf
+dem genannten Erkenntnis.
+
 ## Rechtsprechung
 
 Abgefragt am 24. 12. 2026 (RIS): `judikatur "MSG Tir §5a"`, `§5c`, `§5e` beim `Vwgh` (je 0 Treffer) und beim `Lvwg` (10, 15
@@ -84,7 +88,6 @@ bei Übereinstimmung einen Wert (`wohnanteil_lesarten_verschieden`).
 
 * Die Höhe des Ausgangsbetrages und der Höchstbeträge (Verordnungen nach § 5a Abs 2 und § 5c Abs 4) und die Rundung der
   Ergebnisse.
-* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 * Die Anrechnung von Sachleistungen (§ 5 Abs 1 Satz 2), die Auszahlung an Dritte (§ 5c Abs 7) und die höheren Leistungen
   für Menschen mit Behinderungen nach anderen Landesgesetzen (§ 5d Abs 1 lit b, als Tatsache übergeben).
 * Die Fassungen vor dem 1. Juli 2026: Alle Funktionen mit `stichtag` sagen dort `none`.

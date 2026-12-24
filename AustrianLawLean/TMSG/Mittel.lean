@@ -70,7 +70,6 @@ Wohnbedarf (699,30 Euro) ab, nicht die Bemessungsgrundlage (860,92 Euro).
 
 ## Nicht modelliert
 
-* Der Text der Novelle LGBl. Nr. 38/2026 selbst (etwaige Übergangsbestimmungen) ist nicht gelesen; siehe Geltungsbeginn.
 * Die Verordnung nach § 15 Abs 2 (nicht zu berücksichtigende Leistungen) und die Aufteilung der Sonderzahlungen auf die
   Monate (§ 15 Abs 1 lit b).
 * Ob ein Gegenstand unter § 15 Abs 5 lit a bis d fällt oder ob die Verwertung eine Notlage auslöst (Eingabe `notwendig`), die
