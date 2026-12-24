@@ -363,3 +363,7 @@ Stand 24. Dezember 2026. Alle Befunde am Text geprüft. A = Teil A, B = Teil B. 
 
 13 Module: 2 505 Mutanten, 2 375 gültig, 2 361 getötet, 14 überlebt, alle gleichwertig zum Original (Einzelheiten im Paketbericht).
 Im ersten Lauf waren es 33; dafür sind Grenzfallbeispiele ergänzt.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `9378a4b8a`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
