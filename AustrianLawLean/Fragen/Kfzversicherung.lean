@@ -106,34 +106,37 @@ theorem frage_personenschaden_ueber_teil :
 open KHVG.Laufzeit in
 /-- **Frage:** Meine Versicherung hat die Prämie erhöht, mitgeteilt am 10. Jänner 2027. Kann ich am
     10. Februar noch kündigen, und am 11. Februar?
-    **Antwort:** Ja, im Modell für den 10. Februar: Du kannst binnen eines Monats ab Mitteilung kündigen
+    **Antwort:** Ja, im Modell für den 10. Februar (einen Mittwoch): Du kannst binnen eines Monats ab Mitteilung kündigen
     (§ 14a Abs 1 KHVG). Am 11. Februar wäre die Monatsfrist vorbei, dann bleibt nur die Kündigung zum
     Ablauf des Vertragsjahres (§ 14 Abs 2 KHVG), spätestens einen Monat vorher; das Modell liest das streng
     (bei Ablauf am 1. April 2027 spätestens am 28. Februar, siehe `KHVG/Laufzeit.lean`, Annahme 2; das ist ein Sonntag, sicher ist Samstag, der 27.). -/
 theorem frage_kuendigung_praemienerhoehung :
-    kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = true ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = false := by
-  decide
+    kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = .ja ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = .nein := by
+  decide +kernel
 
 open KHVG.Laufzeit in
 open KHVG.LaufzeitAllaussagen in
 /-- **Frage:** Mein Kfz-Haftpflichtvertrag hat am 15. März 2026 begonnen. Ist meine schriftliche Kündigung zum Vertragsende noch
-    rechtzeitig, wenn ich sie am 28. Februar 2027 erkläre? **Antwort:** Ja, nach beiden Lesarten des Modells, sicher ist aber Samstag, der 27. Februar (Issue #77, `KHVG/Laufzeit.lean`, Annahme 2). Das Vertragsende ist
-    der 1. April 2027, 0 Uhr (§ 14 Abs 1 Z 2 KHVG); der 28. Februar 2027 ist nach der strengeren Lesart des Modells der letzte rechtzeitige
-    Tag; für den 1. März 2027 siehe die nächste Frage. Allgemein (`kuendigung_zum_ablauf_gdw`): Beginnt der Vertrag nicht an einem Monatsersten,
+    rechtzeitig, wenn ich sie am 28. Februar 2027 erkläre? **Antwort:** Offen, weil das ein Sonntag ist; sicher ist Samstag, der 27. Februar (Issue #77, `KHVG/Laufzeit.lean`, Annahmen 2 und 5). Das Vertragsende ist
+    der 1. April 2027, 0 Uhr (§ 14 Abs 1 Z 2 KHVG); der 28. Februar 2027 ist, ohne Rücksicht auf freie Tage, nach der strengeren Lesart des
+    Modells der letzte rechtzeitige Tag; für den 1. März 2027 siehe die nächste Frage. Allgemein (`kuendigung_zum_ablauf_gdw`): Beginnt der Vertrag nicht an einem Monatsersten,
     ist der letzte Tag das Ende des elften Monats nach dem Beginnmonat (Beginn im März 2026: Ende Februar 2027; Beginn im Jänner 2026: Ende
-    Dezember 2026); beginnt er an einem Monatsersten, etwa am 1. März 2026, das Ende des zehnten Monats (31. Jänner 2027). Das Modell rechnet
-    ohne Werktagsverschiebung (Annahme 2 in `KHVG/Laufzeit.lean`); der 28. Februar 2027 ist ein Sonntag. Liest man die Frist als vom Ablauf zurückgerechnete, kann sie schon am vorangehenden Werktag enden, hier am 27. Februar; diese Lesart rechnet das Modul noch nicht (Issue #932). Vorausgesetzt ist, dass die Kündigung dem Versicherer an diesem Tag zugeht
+    Dezember 2026); beginnt er an einem Monatsersten, etwa am 1. März 2026, das Ende des zehnten Monats (31. Jänner 2027; auch ein Sonntag).
+    Weil die Frist vom Ablauf zurückgerechnet ist, kann sie schon am vorangehenden Werktag enden, hier am 27. Februar. Weder der Text noch
+    eine gefundene Entscheidung zum KHVG sagt das (`kuendigungZumAblaufW`). Vorausgesetzt ist, dass die Kündigung dem Versicherer an diesem Tag zugeht
     (das Modell setzt Erklärung und Zugang gleich) und keine kürzere Laufzeit als ein Jahr vereinbart ist (§ 14 Abs 1 am Ende). -/
 theorem frage_kuendigung_letzter_tag :
     ersteLaufzeitEnde ⟨2026, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧
+    kuendigungZumAblaufW (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 27⟩ true = .ja ∧
+    kuendigungZumAblaufW (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = .offen ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 27⟩ true = true ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = true ∧
     kuendigungRechtzeitigMilde (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = true ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 3, 1⟩ true = false ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 1⟩) ⟨2027, 1, 31⟩ true = true ∧
     kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 1⟩) ⟨2027, 2, 1⟩ true = false := by
-  decide
+  decide +kernel
 
 open KHVG.Laufzeit in
 open KHVG.LaufzeitAllaussagen in
@@ -153,14 +156,15 @@ open KHVG.LaufzeitAllaussagen in
 /-- **Frage:** Die Versicherung hat mir am 31. Jänner 2027 eine höhere Prämie mitgeteilt. Habe ich nach der Mitteilung immer mindestens
     vier Wochen Zeit zu kündigen? **Antwort:** Ja, im Modell: Die Monatsfrist des § 14a Abs 1 KHVG ist für jede Mitteilung rechnerisch mindestens
     28 Tage lang (`erhoehung_fenster_mind`) und höchstens 31 Tage (`erhoehung_fenster_hoechstens`); bei Mitteilung am 31. Jänner endet
-    sie rechnerisch am 28. Februar 2027, also nach 28 Tagen (ein Sonntag; nach § 903 ABGB dürfte noch Montag, der 1. März, genügen, diese Verschiebung rechnet das Modell hier nicht, Issue #932), bei Mitteilung am 16. Jänner am 16. Februar nach 31 Tagen. Vorausgesetzt ist, dass die Mitteilung die erhöhte Prämie und den Grund enthält und
+    sie rechnerisch am 28. Februar 2027, also nach 28 Tagen; das ist ein Sonntag, darum genügt noch Montag, der 1. März (§ 903 Satz 3
+    ABGB, Art 5 EuFrÜb, Lesart des Moduls), bei Mitteilung am 16. Jänner am 16. Februar nach 31 Tagen. Vorausgesetzt ist, dass die Mitteilung die erhöhte Prämie und den Grund enthält und
     zugegangen ist (§ 14a Abs 1 Satz 2); das Modell zählt den Mitteilungstag nicht mit. -/
 theorem frage_praemienerhoehung_vier_wochen :
-    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 28) = true ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 29) = false ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 31) = true ∧
-    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 32) = false := by
-  decide
+    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 29) = .ja ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 30) = .nein ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 31) = .ja ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 32) = .nein := by
+  decide +kernel
 
 open KHVG.Laufzeit in
 open KHVG.LaufzeitAllaussagen in
@@ -173,5 +177,27 @@ theorem frage_anpassung_schaltjahr :
     anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = true ∧
     anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 27⟩ = false := by
   decide
+
+open KHVG.Direktanspruch AVG.Fristen in
+/-- **Frage:** Ich habe am 30. Jänner 2027 erfahren, bei welcher Versicherung der Unfallgegner ist. Reicht meine schriftliche
+    Anzeige noch am Montag, dem 1. März 2027? **Antwort:** Ja, im Modell: Die vier Wochen des § 29 Abs 1 KHVG enden am Samstag,
+    dem 27. Februar, und rücken auf den nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb; Anwendung der allgemeinen Regel, keine
+    Entscheidung zum KHVG). Am 2. März ist es zu spät. Vorausgesetzt ist, dass die Anzeige an diesem Tag zugeht und dass du
+    nichts früher hättest erfahren müssen. Folge der Verspätung ist nicht der Verlust des Anspruchs, sondern die Beschränkung der
+    Haftung des Versicherers nach § 29 Abs 3. -/
+theorem frage_anzeige_montag :
+    anzeigeGeschaedigter (tagNr 2027 1 30) (tagNr 2027 3 1) = .ja ∧
+    anzeigeGeschaedigter (tagNr 2027 1 30) (tagNr 2027 3 2) = .nein := by
+  decide +kernel
+
+open KHVG.Direktanspruch AVG.Fristen in
+/-- **Frage:** Der Unfall war am 6. März 2028. Verjährt mein Anspruch gegen die Haftpflichtversicherung spätestens schon am
+    Samstag, dem 6. März 2038? **Antwort:** Nein, im Modell erst mit Montag, dem 8. März: § 27 Abs 1 KHVG begrenzt auf zehn Jahre,
+    und ein Ende an einem freien Tag rückt nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den Werktag (Anwendung von OGH RS0017550 auf
+    diese Höchstfrist). Vorausgesetzt ist, dass die Verjährung gegen den Versicherten später endet; endet sie früher, gilt das
+    frühere Datum. -/
+theorem frage_zehn_jahre_samstag :
+    verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ = .am (tagNr 2038 3 8) := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Kfzversicherung
