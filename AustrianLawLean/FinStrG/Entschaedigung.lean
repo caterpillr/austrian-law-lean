@@ -27,7 +27,7 @@ Abfragen am 24. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): §§ 188 bis 194 je 
 
 * **Anders als im StEG gibt es keinen festen Betrag je Tag:** § 5 Abs 2 StEG nennt 20 bis 50 Euro (`StEG.Hoehe`), § 188 Abs 1 nur eine „angemessene“ Entschädigung. Welcher Betrag angemessen ist, sagt das Gesetz nicht.
 * **§ 191 regelt keine Hemmung durch die Aufforderung,** anders als § 8 Abs 2 StEG. Die Aufforderung ist aber Voraussetzung der Klage, und der Bund hat sechs Monate Zeit. Wer erst im letzten halben Jahr auffordert, kann nach dem Wortlaut nicht mehr rechtzeitig klagen (`aufforderung_im_letzten_halbjahr`).
-* **Der Verweis in § 188 Abs 3 lit b geht ins Leere:** Die Anrechnung der Vorhaft steht heute in § 23 Abs 5 (`Bemessung.haftAnrechenbar`), nicht mehr in Abs 4.
+* **Der Verweis in § 188 Abs 3 lit b zeigt auf den falschen Absatz:** Die Anrechnung der Vorhaft steht seit 5. Juni 2004 in § 23 Abs 5 (`Bemessung.haftAnrechenbar`); Abs 4 regelt seither die Mindesthöhe der Geldstrafe.
 * **Bei einer Verletzung des Grundrechts auf persönliche Freiheit bleibt der Anspruch immer ungekürzt** (`grundrechtsverletzung_ungekuerzt`).
 
 ## Auslegung

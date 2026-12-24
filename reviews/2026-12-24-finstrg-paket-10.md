@@ -11,6 +11,7 @@ Branch `finstrg-paket-10`. Kein Mensch hat die rechtliche Richtigkeit geprüft.
 * `FinStrG/Tilgung.lean`: §§ 186, 187, 194a bis 194e (Tilgung, Gnade, Finanzstrafregister).
 * `FinStrG/Entschaedigung.lean`: §§ 188 bis 194.
 * `Fragen/FinanzstrafrechtVollzug.lean`: acht Fragen.
+* `site/fehler/finstrg-188-abs-3-lit-b-verweis-23-abs-4.md`: Verweis auf den falschen Absatz.
 * `FinStrG/Geltung.lean`: nur Überschriften, keine neue Novelle. In `Vollstreckungsverjaehrung` und `Erkenntnis` zeigen die Verweise jetzt auf die neuen Module.
 
 Wiederverwendet: `BAO.Fristen`, `StVG.Aufschub` (§ 176 Abs 2 entspricht § 5 Abs 2 StVG), `StVG.Strafzeit`, `StVG.Arbeitsverguetung`, `StEG.Hoehe`, `JGG.Geltung`, `Untersuchungshaft` (Fluchtgefahr, Sicherheit).
@@ -58,7 +59,7 @@ Jedes `nein` und `false` ist darauf durchgesehen, ob das Gesetz die Sache wirkli
 * **Pauschalkosten und Barauslagen ergeben zusammen den höheren der beiden Beträge, nie die Summe.**
 * **Eine neue Strafe hält alle noch nicht getilgten am Leben.**
 * **Entschädigung:** § 191 regelt keine Hemmung durch die Aufforderung. Wer erst im letzten halben Jahr auffordert, kann nach dem Wortlaut nicht mehr rechtzeitig klagen.
-* **Der Verweis in § 188 Abs 3 lit b auf § 23 Abs 4 geht ins Leere;** die Anrechnung der Vorhaft steht heute in § 23 Abs 5.
+* **Der Verweis in § 188 Abs 3 lit b auf § 23 Abs 4 zeigt auf den falschen Absatz;** die Anrechnung der Vorhaft steht seit 5. Juni 2004 in § 23 Abs 5.
 * **Vom 1. August 2013 bis 28. Februar 2014 verwies § 178 auf den falschen Satz des § 175 Abs 2.**
 
 ## Auslegungen, bitte prüfen
@@ -90,4 +91,10 @@ VwGH, OGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
-@@PRUEF@@
+* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren, nach dem Einmischen von main mit Paket 9: ohne Fehler und Warnung.
+* **Mutation,** getötete von gültigen Mutanten: Geldstrafenvollzug 37 von 37, Strafvollzug 91 von 94, Jugendverfahren 67 von 71, Kosten 43 von 44, Tilgung 63 von 65, Entschädigung 48 von 55. Vier der 17 Überlebenden zeigten fehlende Beispiele in `pauschale`, `laeuftNoch` und `klageMoeglich` (zwei); diese sind ergänzt, und die drei Funktionen haben beim zweiten Lauf keine Überlebenden. Die übrigen 13 sind gleichwertig: vertauschte Seiten von `Wertung.und` und `Wertung.oder` oder von zwei gleich behandelten Eingaben, in `loeschung` „vor“ statt „vor oder gleich“ bei gleichen Tagen.
+* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+* **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
+* **Nach den Lehren aus Paket 9 durchgesehen:** Fristen, die auf eine Lesart festgelegt waren, zu weite `nein`, Tage vor 2000 und Quellen der Materialien (Regierungsvorlage, nicht Ministerialentwurf).
+* **Doppelte Satznamen:** keine neuen.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
