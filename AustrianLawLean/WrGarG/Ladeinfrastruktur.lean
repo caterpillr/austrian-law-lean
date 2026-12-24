@@ -28,7 +28,9 @@ Leitungen für die übrigen und rechnet die Ladepunkte daneben.
 ## Geltungsbeginn
 
 §§ 2, 3 und 6 in dieser Fassung seit 15. Juli 2026. Für anhängige Verfahren gelten nach Art. V
-LGBl. Nr. 25/2026 die bisherigen Bestimmungen; die Funktionen geben dann und für frühere Stichtage `none`.
+LGBl. Nr. 25/2026 die bisherigen Bestimmungen; die Funktionen mit `stichtag` und `anhaengig` geben dann und für frühere
+Stichtage `none`. `abs3c` und `abs3e` (Pflichten für den Bestand, kein Verfahren) kennen nur den Stichtag, die Hilfsfunktionen
+ohne `stichtag` rechnen die geltende Regel.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -78,16 +80,18 @@ def istLadepunkt (watt : Nat) (hauptzweckLaden : Bool) : Bool := !(decide (watt 
 /-- § 2 Abs 27: größere Renovierung: mehr als 25 vH der Oberfläche der Gebäudehülle. Flächen in m². -/
 def groessereRenovierung (renoviertM2 huelleM2 : Nat) : Bool := decide (huelleM2 * 25 < renoviertM2 * 100)
 
-/-- § 3 Abs 1 Z 4: Bewilligungspflicht für Ladepunkte über 22 kW und Batteriewechselpunkte, jeweils auf Parkdecks, in
-Garagen und Garagengebäuden. -/
-def bewilligungspflichtLadenGeltend (aufParkdeckGarage : Bool) (watt : Nat) (batteriewechsel : Bool) : Bool :=
-  aufParkdeckGarage && (decide (22000 < watt) || batteriewechsel)
+/-- § 3 Abs 1 Z 4: Bewilligungspflicht für Ladepunkte über 22 kW und für Batteriewechselpunkte, soweit nicht § 62 oder
+§ 62a der Bauordnung für Wien zur Anwendung kommt (§ 3 Abs 1 erster Satz; Eingabe `ausnahmeBO`, diese Paragraphen sind
+nicht gelesen). **Lesart:** die Ortsangabe (Parkdecks, Garagen, Garagengebäude) wird auf beide bezogen. -/
+def bewilligungspflichtLadenGeltend (ausnahmeBO aufParkdeckGarage : Bool) (watt : Nat) (batteriewechsel : Bool) : Bool :=
+  !ausnahmeBO && aufParkdeckGarage && (decide (22000 < watt) || batteriewechsel)
 
 /-- § 3 Abs 1 Z 4 am Stichtag (Fassung seit 15. Juli 2026); anhängige Verfahren und frühere Tage: `none`. -/
-def bewilligungspflichtLaden (stichtag : Datum) (anhaengig aufParkdeckGarage : Bool) (watt : Nat) (batteriewechsel : Bool) :
+def bewilligungspflichtLaden (stichtag : Datum) (anhaengig ausnahmeBO aufParkdeckGarage : Bool) (watt : Nat)
+    (batteriewechsel : Bool) :
     Option Bool :=
   if Datum.lt stichtag ⟨2026, 7, 15⟩ || anhaengig then none
-  else some (bewilligungspflichtLadenGeltend aufParkdeckGarage watt batteriewechsel)
+  else some (bewilligungspflichtLadenGeltend ausnahmeBO aufParkdeckGarage watt batteriewechsel)
 
 /-! ## Vorverkabelung, Kosten, Renovierung -/
 
@@ -150,7 +154,8 @@ def pflichtWohnGeltend (v : Vorhaben) (n : Nat) : Pflicht :=
 def amStichtag (stichtag : Datum) (anhaengig : Bool) (p : Pflicht) : Option Pflicht :=
   if Datum.lt stichtag ⟨2026, 7, 15⟩ || anhaengig then none else some p
 
-/-- § 6 Abs 3a. -/
+/-- § 6 Abs 3a. Für Bürogebäude gilt für die Ladepunkte abweichend Abs 3d (`ladepunkteBueroVorhaben`); diese Funktion
+ist für die übrigen Nicht-Wohngebäude. -/
 def pflichtNichtWohn (stichtag : Datum) (anhaengig : Bool) (v : Vorhaben) (n : Nat) : Option Pflicht :=
   amStichtag stichtag anhaengig (pflichtNichtWohnGeltend v n)
 
@@ -160,7 +165,8 @@ def pflichtWohn (stichtag : Datum) (anhaengig : Bool) (v : Vorhaben) (n : Nat) :
 
 /-- § 6 Abs 3d: die Zahl der Ladepunkte eines Bürogebäudes mit mehr als fünf Stellplätzen: beim Neubau und bei der
 größeren Renovierung je zwei Stellplätze einer. Erfüllt die Renovierung die Kostenschwelle des Abs 3a nicht, ist die
-Antwort offen (`none`), siehe Befunde. -/
+Antwort offen (`none`), siehe Befunde; ebenso, wenn die Stellplätze weder im noch am Gebäude liegen oder die Maßnahmen
+sie nicht erfassen. -/
 def ladepunkteBueroGeltend (v : Vorhaben) (n : Nat) : Option Nat :=
   if n ≤ 5 then some 0 else
   match v with
@@ -241,13 +247,15 @@ theorem groessere_renovierung_grenze :
 
 /-- Bewilligung erst über 22 kW. -/
 theorem bewilligung_laden_grenze :
-    bewilligungspflichtLadenGeltend true 22000 false = false ∧ bewilligungspflichtLadenGeltend true 22001 false = true ∧
-      bewilligungspflichtLadenGeltend false 50000 true = false ∧ bewilligungspflichtLadenGeltend true 0 true = true := by
+    bewilligungspflichtLadenGeltend false true 22000 false = false ∧ bewilligungspflichtLadenGeltend false true 22001 false = true ∧
+      bewilligungspflichtLadenGeltend false false 50000 true = false ∧ bewilligungspflichtLadenGeltend false true 0 true = true := by
   decide
 
-example : bewilligungspflichtLaden ⟨2026, 7, 14⟩ false true 50000 false = none ∧
-    bewilligungspflichtLaden ⟨2026, 7, 15⟩ false true 50000 false = some true ∧
-    bewilligungspflichtLaden ⟨2026, 12, 24⟩ true true 50000 false = none := by decide
+example : bewilligungspflichtLadenGeltend true true 50000 false = false := by decide
+
+example : bewilligungspflichtLaden ⟨2026, 7, 14⟩ false false true 50000 false = none ∧
+    bewilligungspflichtLaden ⟨2026, 7, 15⟩ false false true 50000 false = some true ∧
+    bewilligungspflichtLaden ⟨2026, 12, 24⟩ true false true 50000 false = none := by decide
 
 example : ladepunkteBueroVorhaben ⟨2026, 7, 14⟩ false .neubau 10 = none ∧
     ladepunkteBueroVorhaben ⟨2026, 7, 15⟩ false .neubau 10 = some 5 ∧

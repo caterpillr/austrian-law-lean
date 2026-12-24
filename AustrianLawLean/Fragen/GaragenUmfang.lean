@@ -16,9 +16,10 @@ namespace AustrianLawLean.Fragen.GaragenUmfang
 
 open AustrianLawLean.WrGarG
 
-/-- **Frage:** Verlangt der Neubau einer Beherbergungsstätte mit 40 Zimmereinheiten acht Stellplätze für Personenkraftwagen?
-**Antwort:** Ja, vor Zone und Ausgleich. Je 5 Einheiten ist ein Stellplatz verlangt; an seine Stelle kann der Wortlaut auch
-einen Busstellplatz je 30 Einheiten setzen. -/
+/-- **Frage:** Verlangt der Neubau einer Beherbergungsstätte mit 40 Zimmereinheiten zwingend acht Stellplätze für
+Personenkraftwagen?
+**Antwort:** Nein, nicht zwingend. Der Wortlaut lässt statt je 5 Einheiten ein Stellplatz auch je 30 Einheiten einen
+Busstellplatz zu (hier einer); ob gemischt werden darf, ist offen. Vor Zone und Ausgleich. -/
 theorem frage_hotel :
     Gebaeudearten.bedarf ⟨2026, 12, 24⟩ false (.beherbergung 40) = some ⟨8, 8⟩ ∧
       Gebaeudearten.busstellplaetze 40 = 1 := by decide
@@ -35,7 +36,8 @@ theorem frage_kapelle : Gebaeudearten.zonenBedarf .drei .kultOderBestattung = �
 
 /-- **Frage:** Sind bei der Widmungsänderung eines Raums von 199 m² auf 201 m² Aufenthaltsfläche Stellplätze zu schaffen,
 obwohl er nur 2 m² größer wird?
-**Antwort:** Ja, einer: Bisherige und neue Widmung werden gesondert gerechnet und abgerundet (eins und zwei). -/
+**Antwort:** Ja, vor Zone und Ausgleich ist es einer: Bisherige und neue Widmung werden gesondert gerechnet und abgerundet
+(eins und zwei); nach einer Zone mit 70 vH kann der Zuwachs wegfallen. -/
 theorem frage_widmung_zwei_m2 :
     Aenderung.widmungsZusatzAm ⟨2026, 12, 24⟩ false (Stellplatzverpflichtung.regelbedarf 199)
       (Stellplatzverpflichtung.regelbedarf 201) = some 1 := by decide
@@ -55,8 +57,8 @@ theorem frage_sechshundert_meter : Erfuellung.ausserhalb true false 600 .offen =
 theorem frage_neunhundertfuenfzig_meter : Erfuellung.ausserhalb true false 950 .offen = .nein := by decide
 
 /-- **Frage:** Muss ein Stellplatz gebaut werden, der 16 320 Euro kostet, wenn das der Einheitssatz der Ausgleichsabgabe ist?
-**Antwort:** Ja, wenn er auf dem Bauplatz möglich und zulässig ist: Unwirtschaftlich ist er erst, wenn die Herstellung mehr
-kostet. -/
+**Antwort:** Ja, wenn er auf dem Bauplatz möglich und zulässig ist und nicht nach § 51 außerhalb erfüllt wird:
+Unwirtschaftlich ist er erst, wenn die Herstellung mehr kostet. -/
 theorem frage_gleiche_kosten : Erfuellung.jeStellplatz false false true 1632000 1632000 = .herstellen := by decide
 
 /-- **Frage:** Muss ein Wohnhaus mit vier Stellplätzen beim Neubau einen Ladepunkt haben?
