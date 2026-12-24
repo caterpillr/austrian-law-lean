@@ -7,8 +7,8 @@ import AustrianLawLean.Flurverfassung.Fassung
 Keine Rechtsauskunft. Siehe README.
 
 Gemeinsamer Baustein für die Umlage nach dem Wert der Grundabfindungen. Er ist nicht die ganze Kostenregel: Oö. § 17 Abs 1
-(Kostenregel) und Bgld. § 41 Abs 1 nehmen den Vorteil hinzu bzw. stellen darauf ab; Bgld. § 104 Abs 1 und Vbg. § 104 Abs 2 sind
-nicht gleich geprüft. Nur der Grund (Oö. § 16 Abs 2, Vbg. § 15 Abs 2) und Kärnten § 115 Abs 2 gehören hierher. Der Wortlaut ist in jedem Gesetz eigens: K-FLG § 115 Abs 2 Satz 1 (Kärnten, `LKT12000664`): „Die Kosten sind,
+(Kostenregel) und Bgld. § 41 Abs 1 nehmen den Vorteil hinzu bzw. stellen darauf ab; Burgenland und Vorarlberg sind nicht angeschlossen. Hierher gehören nur der Grund in Oberösterreich (§ 16 Abs 2)
+und die Kosten in Kärnten (§ 115 Abs 2); `umlageCent` ist nicht die Kostenregel Oberösterreichs. Der Wortlaut ist in jedem Gesetz eigens: K-FLG § 115 Abs 2 Satz 1 (Kärnten, `LKT12000664`): „Die Kosten sind,
 wenn nicht anderes vereinbart worden ist, … auf die Parteien nach dem Verhältnis der Werte ihrer Grundabfindungen
 umzulegen.“ Oö. FLG § 16 Abs 2 (`LOO12001983`): „Der Grund für gemeinsame Anlagen ist von den Parteien im Verhältnis der
 Werte ihrer Grundabfindungen aufzubringen, soweit er durch vorhandene gemeinsame Anlagen nicht gedeckt ist.“

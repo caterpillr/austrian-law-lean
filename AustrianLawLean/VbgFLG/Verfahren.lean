@@ -22,13 +22,12 @@ Wortlaut (Auszug):
 
 Modelliert werden drei Stellen: das Zustimmungsquorum zur vorläufigen Übernahme, gewichtet nach der Fläche (§ 22 Abs 1 lit d),
 das Quorum der Einzelteilung (§ 40 Abs 3) und die Frist des Naturschutzanwalts für den Antrag auf Feststellung der UVP-Pflicht
-(§ 16b Abs 2). Die Umlage nach dem Wert der Abfindungsansprüche (§ 15 Abs 2) steht im Baustein `Flurverfassung/Umlage.lean`,
-die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
+(§ 16b Abs 2). Die Umlage nach dem Wert der Abfindungsansprüche (§ 15 Abs 2) und die UVP-Schwellen (§ 16a Abs 2) sind nicht modelliert.
 
 ## Geltungsbeginn
 
 Nach RIS „ab“: § 15, § 40 seit der Stammfassung vom 6. Februar 1979; § 22 seit 1. Jänner 2014 (Gewichtung nach Fläche, davor
-`offen`, Funktion `zustimmungFlaecheAm`); § 16a und § 16b seit 16. Juli 2025 (Anmerkung: zuletzt geändert durch LGBl. Nr. 37/2025;
+`offen`, Funktion `zustimmungFlaecheAm`); § 16a und § 16b seit 16. Juli 2025 (Anmerkung bei § 16a: zuletzt geändert durch LGBl. Nr. 37/2025;
 davor `offen`, Funktion `antragInFristAm`). Gelesen: § 111 (Inkrafttreten, Übergang vom Gesetz von 1921), § 113 Abs 1 (Novelle
 LGBl. Nr. 4/2022, in Kraft 1. Juli 2022), § 109 Abs 1 (Übertretungen) und § 92 (Übergangsverfügungen). Die Vorfassungen von § 16a
 und § 16b (vor 2025) sind nicht gelesen.
@@ -42,6 +41,10 @@ und § 16b (vor 2025) sind nicht gelesen.
 * **Ende der sechs Wochen (Lesart):** Das rechnerische Ende ist der gleiche Wochentag sechs Wochen nach der Zustellung. Ob sich ein
   Ende an einem Samstag, Sonntag oder Feiertag nach § 33 Abs 2 AVG verschiebt, hängt davon ab, ob das AVG gilt; das ist nicht
   geprüft, also liegt das Ende offen zwischen beiden Tagen.
+* **Miteigentum und Teilübernahme (Lesart):** Wie Miteigentümer einer Abfindung zählen und ob bei einer teilweisen Übernahme nur
+  über die betroffene Fläche gezählt wird, ist offen; der Aufrufer gibt die Flächen an.
+* **Wald und anderes gemischt (Lesart):** § 40 Abs 3 regelt nicht, welches Quorum für ein Grundstück gilt, das nur teilweise Wald
+  ist; der Aufrufer entscheidet `wald`.
 
 ## Rechtsprechung
 
@@ -66,7 +69,10 @@ Abgefragt: `ris.py judikatur "Flurverfassungsgesetz" --gericht Lvwg` (0 Treffer)
 * § 40 Abs 3 Satz 2 (Ausscheidung einzelner Mitglieder: der Antrag der Ausscheidenden genügt): nicht modelliert; die Funktion
   `einzelteilungZustimmung` gilt nur für die Auflösung.
 * § 62 (Ausgleichung nicht berücksichtigter Verhältnisse) und § 73 (Satzungen der Agrargemeinschaften): nicht modelliert.
-* Die Fassungen des Gesetzes und die Übergangsbestimmungen: nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
+* Frühere Fassungen: außer den unter Geltungsbeginn genannten nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
+* § 15 Abs 2 (Aufbringung des Grundes nach den Abfindungsansprüchen) und § 16a Abs 2 (UVP-Schwellen): nicht modelliert.
+* § 16b Abs 2 Satz 3 (Feststellung von Amts wegen): nicht modelliert.
+* Sinngemäße Anwendung des § 22 in Flurbereinigung (§ 29) und Teilung (§ 50 Abs 1, § 67): nicht modelliert.
 -/
 
 -- Modultabelle: § 22 Abs 1 lit d, § 40 Abs 3, § 16b Abs 2 Vbg. FlurverfassungsG (Zustimmung nach Fläche, Einzelteilung, Antragsfrist) | `flaeche_nicht_koepfe`, `einzelteilung_grenze`, `antrag_frist_samstag`
@@ -80,7 +86,7 @@ open AustrianLawLean.Grundlagen.Fristende (Ende Regel Fristfunktion argKalender)
 /-- § 22 Abs 1 lit d Vbg.: mindestens zwei Drittel, gewichtet nach der Fläche der Abfindungsgrundstücke (Lesart: Fläche in Ar).
 `flaecheZustimmend` ist die Fläche der zustimmenden und schweigenden Parteien, `flaecheGesamt` die aller Übernehmenden. -/
 def zweiDrittelFlaeche (flaecheZustimmend flaecheGesamt : Nat) : Bool :=
-  decide (2 * flaecheGesamt ≤ 3 * flaecheZustimmend)
+  decide (0 < flaecheGesamt ∧ flaecheZustimmend ≤ flaecheGesamt ∧ 2 * flaecheGesamt ≤ 3 * flaecheZustimmend)
 
 /-- Zustimmung nach Fläche für einen Stichtag (§ 22 Abs 1 lit d): die Fassung mit der Gewichtung nach Fläche gilt ab dem
 1. Jänner 2014 (RIS „ab“ von § 22); davor `offen`. -/
@@ -88,10 +94,11 @@ def zustimmungFlaecheAm (stichtag flaecheZustimmend flaecheGesamt : Nat) : Austr
   AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
     (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelFlaeche flaecheZustimmend flaecheGesamt))
 
-/-- § 40 Abs 3 Vbg.: Einzelteilung, wenn mindestens ein Drittel der bekannten Teilgenossen die Auflösung erklärt
+/-- § 40 Abs 3 Vbg., nur das Quorum (die übrigen Voraussetzungen der §§ 40 und 41 sind nicht geprüft): mindestens ein Drittel der bekannten Teilgenossen die Auflösung erklärt
 (`3 · erklaert ≥ bekannt`). Bei Waldgrundstücken zwei Drittel (`waldZweiDrittel`). -/
 def einzelteilungZustimmung (erklaert bekannt : Nat) (wald : Bool) : Bool :=
-  if wald then decide (2 * bekannt ≤ 3 * erklaert) else decide (bekannt ≤ 3 * erklaert)
+  decide (0 < bekannt ∧ erklaert ≤ bekannt) &&
+    (if wald then decide (2 * bekannt ≤ 3 * erklaert) else decide (bekannt ≤ 3 * erklaert))
 
 /-- Stichtag vor 2014: die Gewichtung nach Fläche ist offen, auch wenn 70 von 100 Ar genügen würden. -/
 theorem zustimmung_flaeche_vor_2014 : zustimmungFlaecheAm 20131231 70 100 = .offen :=

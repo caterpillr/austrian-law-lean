@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Gemeinsamer Baustein der Zahlenschwellen in K-FLG § 20a Abs 2 lit a und lit b (Kärnten, `LKT40009031`, Fläche in „30 ha“ und „20 ha“)
 und Bgld. FLG § 16a Abs 2 Z 1 und Z 2 (Burgenland, `LBG40007686`, „30 Hektar“ und „20 Hektar“). Die Lagen nach Schutzgebiet und
-naturnahen Strukturelementen (K-FLG lit c, d; Bgld. Z 3 und Z 4) sind Wertungen und kommen als Parameter. Nicht hier: die Änderung
+naturnahen Strukturelementen (K-FLG lit c, d; Bgld. Z 3 und Z 4) sind Wertungen und kommen als Parameter. Vorarlberg und Oberösterreich sind nicht angeschlossen. Nicht hier: die Änderung
 oder Erweiterung eines Plans (Vbg. § 16a Abs 2 letzter Satz, `LVB40045101`); das ist nicht modelliert.
 
 ## Geltungsbeginn
@@ -61,7 +61,7 @@ def uvpPflicht (a b : Bool) (c d : Wertung) : Wertung :=
   Wertung.oder (Wertung.ofBool a) (Wertung.oder (Wertung.ofBool b) (Wertung.oder c d))
 
 /-- UVP-Pflicht für einen Stichtag: nur, wenn die Fassung mit den Schwellen (Datum `ab`, Zahl `JJJJMMTT`) gilt; davor `offen`
-(Baustein `Flurverfassung.Fassung`). Datum der Schwellen: Kärnten 20140101, Burgenland 20070403, Vorarlberg 20250716. -/
+(Baustein `Flurverfassung.Fassung`). Datum der Schwellen: Kärnten 20140101, Burgenland 20070403. -/
 def uvpPflichtAb (ab stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung ab stichtag (uvpPflicht a b c d)
 

@@ -30,15 +30,14 @@ Wortlaut (Auszug):
 Modelliert werden fünf Stellen: die Beschlussfähigkeit und die Mehrheit im Ausschuss der Zusammenlegungsgemeinschaft (§ 9
 Abs 4 und 5), die Größe des Verwaltungsausschusses einer Agrargemeinschaft (§ 50 Abs 2), das Quorum des Teilungsantrags
 (§ 62 Abs 1) und des Regelungsantrags (§ 81 Abs 2) sowie das Zustimmungsquorum zur vorläufigen Übernahme (§ 26 Abs 1 lit e,
-im gemeinsamen Baustein `Flurverfassung/Zustimmung.lean`). Die Umlage nach dem Wert der Grundabfindungen (§ 104 Abs 1) steht im
-Baustein `Flurverfassung/Umlage.lean`; die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
+im gemeinsamen Baustein `Flurverfassung/Zustimmung.lean`). Die Kostenregel des § 104 Abs 1 ist nicht modelliert; die UVP-Schwellen (§ 16a Abs 2) im Baustein `Flurverfassung/UVP.lean`.
 
 ## Geltungsbeginn
 
 Nach RIS „ab“: § 9 seit 8. September 1979; § 26 seit 1. Jänner 2014 (§ 109 Abs 1 Bgld. FLG: die Fassung des Gesetzes LGBl. Nr. 79/2013
 tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 Abs 2 seit 1. Jänner 2021 (§ 109 Abs 5, Fassung LGBl. Nr. 83/2020); § 62 und § 81 seit der Stammfassung
 (22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2021 `none`) prüfen
-den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1. § 109 Abs 2 ff. ist nicht gelesen.
+den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1. § 109 Abs 2 bis 6 sind gelesen.
 Frühere Wortlaute sind nicht hinterlegt.
 
 ## Lesarten
@@ -76,13 +75,15 @@ E 215/17/2025.008/014 (§ 1 Abs 1, § 43, § 45). Zu den modellierten Stellen (�
 * § 9 Abs 1 (Wahl des Obmannes; bei Stimmengleichheit entscheidet das Los) und § 9 Abs 3 (Einberufung, Frist von acht Tagen,
   drei Tage Vorlauf): nicht modelliert; das Los ist keine Wertung im Modell.
 * § 8 Abs 3 (Einberufung der Vollversammlung auf Verlangen eines Zehntels): nicht modelliert.
-* § 41 Abs 1 (Grund und Kosten gemeinsamer Anlagen nach dem Vorteil, nicht nach dem Wert): nicht modelliert; der Vorteil
-  ist eine Wertung. Der Unterschied zum Wertmaßstab des § 104 Abs 1 ist im Wortlaut belegt.
+* § 41 Abs 1 (Waldzusammenlegung: Aufbringung nach dem Verhältnis der Vorteile) und § 104 Abs 1 (Kosten): nicht modelliert.
 * § 50 Abs 4 (unter 15 Mitgliedern kein Ausschuss; der Obmann nimmt dessen Aufgabe wahr): nicht modelliert; `verwaltungsausschussAm` gibt dort trotzdem eine Größe aus.
-* § 50 Abs 3, 5 bis 7 (Beschlussfassung im Umlaufweg, Genehmigung, Neuwahl) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
+* § 50 Abs 2 (Wahl, Neuwahl) im Übrigen, § 50 Abs 3 (Beschlussfassung, Umlaufweg) und § 51 (Obmann der Agrargemeinschaft): nicht modelliert.
 * § 62 Abs 2 (Sonderteilung: Zweidrittelmehrheit der übrigen Mitglieder) und § 81 Abs 3 (Regelung von Amts wegen): nicht modelliert.
 * § 26 Abs 1 lit a bis d und § 26 Abs 3 (Geldabfindungen): nicht modelliert.
-* Übergangsbestimmungen und Fassungen vor dem 24. Dezember 2026: nicht untersucht; das Modell gilt für diese Fassung.
+* Frühere Fassungen: außer den unter Geltungsbeginn genannten nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
+* § 10 Abs 3 und 4 (Genehmigung von Ausschussbeschlüssen durch die Agrarbehörde): nicht modelliert; `ausschussBeschlossen` sagt
+  nichts über die Wirksamkeit.
+* § 44 Z 5 (Flurbereinigung ohne Ausschuss): § 9 gilt dort nicht; nicht modelliert.
 -/
 
 -- Modultabelle: § 9 Abs 4 und 5, § 26 Abs 1 lit e, § 50 Abs 2, § 62 Abs 1, § 81 Abs 2 Bgld. FLG (Ausschuss, Verwaltungsausschuss, Teilungs- und Regelungsantrag, Zustimmung nach Köpfen) | `ausschuss_haelfte_grenze`, `verwaltungsausschuss_grenzen`, `verwaltungsausschuss_monoton`, `teilung_grenze`, `regelung_grenze`
@@ -94,7 +95,7 @@ open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
 /-- § 9 Abs 4 Bgld. FLG: Beschlussfähigkeit des Ausschusses, wenn alle Mitglieder ordnungsgemäß eingeladen sind und mehr als
 die Hälfte der Mitglieder anwesend ist (`mitglieder < 2 · anwesend`, Lesart). `eingeladen` ist eine Tatsache. -/
 def ausschussBeschlussfaehig (eingeladen : Bool) (mitglieder anwesend : Nat) : Bool :=
-  eingeladen && decide (mitglieder < 2 * anwesend)
+  eingeladen && decide (anwesend ≤ mitglieder ∧ mitglieder < 2 * anwesend)
 
 /-- § 9 Abs 5 Bgld. FLG: einfache Stimmenmehrheit; Stimmenthaltung gilt als Ablehnung (also in `nein` zu zählen); bei
 Gleichstand entscheidet die Stimme des Obmannes (`obmannJa`). Enthaltungen zählt der Aufrufer in `nein`; die Stichstimme
@@ -104,11 +105,11 @@ def ausschussBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool 
   if nein < ja then some true else if ja < nein then some false else if ja = 0 then none else obmannJa
 
 /-- § 50 Abs 2 Bgld. FLG: Zahl der Mitglieder des Verwaltungsausschusses einer Agrargemeinschaft nach der Zahl der
-Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. -/
+Mitglieder der Agrargemeinschaft: bis 50 fünf, 51 bis 100 sieben, 101 bis 150 neun, mehr als 150 elf. Bei weniger als 15 Mitgliedern kann nach § 50 Abs 4 vom Ausschuss abgesehen werden; das ist nicht modelliert. -/
 def verwaltungsausschussGroesse (mitglieder : Nat) : Nat :=
   if mitglieder ≤ 50 then 5 else if mitglieder ≤ 100 then 7 else if mitglieder ≤ 150 then 9 else 11
 
-/-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): die Stufen gelten ab dem 1. Jänner 2021 (§ 109 Abs 5 Bgld. FLG, Fassung LGBl. Nr. 83/2020);
+/-- Größe des Verwaltungsausschusses für einen Stichtag (§ 50 Abs 2): diese Fassung gilt ab dem 1. Jänner 2021 (§ 109 Abs 5 Bgld. FLG, Fassung LGBl. Nr. 83/2020);
 davor `none` (die frühere Fassung ist nicht hinterlegt, also nicht „nein“, sondern unbekannt). -/
 def verwaltungsausschussAm (stichtag mitglieder : Nat) : Option Nat :=
   if AustrianLawLean.Flurverfassung.Fassung.fassungGilt 20210101 stichtag then
@@ -120,14 +121,14 @@ def zustimmungAm (stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlage
   AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
     (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelZustimmung ja nein schweigend))
 
-/-- § 62 Abs 1 Bgld. FLG: Teilungsverfahren auf Antrag von mindestens zwei Dritteln der Anteile (`3 · antrag ≥ 2 · gesamt`). -/
+/-- § 62 Abs 1 Bgld. FLG: Teilungsverfahren nach § 60 lit a und c auf Antrag von mindestens zwei Dritteln der Anteile (`3 · antrag ≥ 2 · gesamt`). -/
 def teilungsantragZweiDrittel (anteileAntrag anteileGesamt : Nat) : Bool :=
-  decide (2 * anteileGesamt ≤ 3 * anteileAntrag)
+  decide (0 < anteileGesamt ∧ anteileAntrag ≤ anteileGesamt ∧ 2 * anteileGesamt ≤ 3 * anteileAntrag)
 
 /-- § 81 Abs 2 Bgld. FLG: Regelungsverfahren auf Antrag, wenn sich mindestens ein Viertel der nach Anteilen berechneten Stimmen
 dafür erklärt (`4 · dafür ≥ gesamt`). -/
 def regelungsantragViertel (anteileDafuer anteileGesamt : Nat) : Bool :=
-  decide (anteileGesamt ≤ 4 * anteileDafuer)
+  decide (0 < anteileGesamt ∧ anteileDafuer ≤ anteileGesamt ∧ anteileGesamt ≤ 4 * anteileDafuer)
 
 /-- Grenze bei mehr als der Hälfte (§ 9 Abs 4): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun vier nein, fünf ja. -/
 theorem ausschuss_haelfte_grenze :
@@ -146,7 +147,7 @@ theorem verwaltungsausschuss_grenzen :
     verwaltungsausschussGroesse 150 = 9 ∧ verwaltungsausschussGroesse 151 = 11 := by
   decide
 
-/-- Die Größe des Verwaltungsausschusses wächst nie mit weniger Mitgliedern der Agrargemeinschaft: für alle Zahlen
+/-- Die Größe des Verwaltungsausschusses wird mit mehr Mitgliedern der Agrargemeinschaft nie kleiner: für alle Zahlen
 `m ≤ m'` gilt `groesse m ≤ groesse m'`. -/
 theorem verwaltungsausschuss_monoton (m m' : Nat) (h : m ≤ m') :
     verwaltungsausschussGroesse m ≤ verwaltungsausschussGroesse m' := by

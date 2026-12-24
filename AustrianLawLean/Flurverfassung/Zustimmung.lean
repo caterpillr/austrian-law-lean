@@ -39,7 +39,7 @@ namespace AustrianLawLean.Flurverfassung.Zustimmung
 /-- Zustimmungsquorum zur vorläufigen Übernahme (Lesart der Summe, siehe Dateikopf): mit `ja` zustimmend, `nein` ablehnend,
 `schweigend` ohne Erklärung (gilt als zustimmend). Erfüllt, wenn `2 · n ≤ 3 · (ja + schweigend)` mit `n = ja + nein + schweigend`. -/
 def zweiDrittelZustimmung (ja nein schweigend : Nat) : Bool :=
-  decide (2 * (ja + nein + schweigend) ≤ 3 * (ja + schweigend))
+  decide (0 < ja + nein + schweigend ∧ 2 * (ja + nein + schweigend) ≤ 3 * (ja + schweigend))
 
 /-- Zustimmungsquorum für einen Stichtag: das Ergebnis gilt nur für die Fassung ab dem Datum `ab`; davor `offen`. -/
 def zustimmungAb (ab stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
@@ -56,6 +56,10 @@ genügen nicht. -/
 theorem zustimmung_schweigen_zaehlt :
     zweiDrittelZustimmung 1 0 2 = true ∧ zweiDrittelZustimmung 1 2 0 = false ∧
     zweiDrittelZustimmung 1 1 1 = true ∧ zweiDrittelZustimmung 1 1 0 = false := by
+  decide
+
+/-- Ohne Parteien gibt es keine Zustimmung: 0 von 0 erfüllt das Quorum nicht. -/
+theorem zustimmung_leer : zweiDrittelZustimmung 0 0 0 = false := by
   decide
 
 /-- Eine schweigende Partei kippt das Quorum nicht: erfüllt bleibt erfüllt, wenn eine weitere schweigende Partei dazukommt.

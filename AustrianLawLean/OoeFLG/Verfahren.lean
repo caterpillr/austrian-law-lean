@@ -38,10 +38,12 @@ Wortlaute von § 9 Abs 3 und 5 sind nicht hinterlegt.
   gibt bei Gleichstand den Ausschlag. Der Wortlaut sagt nicht ausdrücklich, ob sie doppelt zählt.
 * **Parteien der vorläufigen Übernahme (Lesart):** Die Zahl `n` der Parteien, die Grundabfindungen übernehmen sollen, ist
   die Summe aus Zustimmenden, Ablehnenden und Schweigenden. Schweigen ist nach dem Wortlaut Zustimmung.
+* **Enthaltungen (Lesart):** Einfache Stimmenmehrheit heißt mehr Ja als Nein; Enthaltungen bleiben außer Betracht.
+* **Miteigentümer (Lesart):** Ob Miteigentümer als eine oder mehrere Parteien zählen, entscheidet der Aufrufer.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen; die Abfrage `judikatur "K-FLG"` (siehe Kärnten) betrifft andere Stellen. Die Rechtssätze
+Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen; eine eigene Abfrage zum Oö. FLG ist nicht gemacht. Die Rechtssätze
 zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen andere Stellen. Das Modell folgt dem Wortlaut.
 
 ## Befunde
@@ -53,9 +55,9 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
 * **Obmann und Einladung zwingend (`ausschuss_obmann_pflicht`):** Fehlt der Obmann oder eine nachweisbare Einladung, ist der
   Ausschuss nicht beschlussfähig, auch wenn die Zahl stimmt.
 * **Schweigen zählt als Zustimmung (`zustimmung_schweigen_zaehlt`):** Bei drei Parteien genügen eine ausdrückliche Zustimmung
-  und zwei Schweigende für die vorläufige Übernahme; eine ausdrückliche Zustimmung und eine Ablehnung genügen nicht.
+  und zwei Schweigende für die vorläufige Übernahme; eine ausdrückliche Zustimmung und zwei Ablehnungen genügen nicht.
 * **Schweigen kippt nichts (`zustimmung_schweigen_monoton`):** Kommt eine schweigende Partei hinzu, kippt ein erfülltes
-  Quorum nicht auf „nicht erfüllt“.
+  Quorum nicht auf ‚nicht erfüllt‘.
 
 ## Nicht modelliert
 
@@ -69,8 +71,11 @@ zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen and
 * § 22 Abs 1 Z 1 bis 5 (Voraussetzungen der vorläufigen Übernahme, Schlichtungstermin): nicht modelliert; Z 6 ist nur das Quorum.
 * § 16 Abs 2 Satz 2 (Befreiung von Parteien mit geringem Vorteil): Wertung, nicht modelliert.
 * § 105 Abs 2 (Geldstrafe bis zu 1.000 Euro): nicht modelliert.
-* Übergangsbestimmungen und die Anmerkungen zu den Änderungen (LGBl. Nr. 3/1995, 90/2013 und weitere): nicht untersucht;
-  das Modell gilt für die Fassung vom 24. Dezember 2026.
+* Übergangsbestimmungen und die Anmerkungen zu den Änderungen (LGBl. Nr. 3/1995, 90/2013 und weitere): über das unter Geltungsbeginn Genannte
+  hinaus nicht untersucht; das Modell gilt für die Fassung vom 24. Dezember 2026.
+* Sinngemäße Anwendung an anderen Stellen (§ 16 Abs 7, § 29, § 47 Abs 6, § 62, § 71 Abs 2, § 81 Abs 2): nicht modelliert; im
+  Flurbereinigungsverfahren entfällt bei weniger als zehn Parteien die Wahl des Ausschusses (§ 29 Z 4).
+* § 17 Abs 1 (Kosten nach Wert und sonstigem Vorteil) und § 102a (UVP, gleiche Zahlenschwellen wie in Kärnten): nicht modelliert.
 -/
 
 -- Modultabelle: § 9 Abs 3 und Abs 5, § 22 Abs 1 Z 6 Oö. FLG 1979 (Beschlussfähigkeit, Stichstimme, Zustimmung zur vorläufigen Übernahme) | `ausschuss_haelfte_grenze`, `ausschuss_obmann_pflicht`, `zustimmung_schweigen_zaehlt`
@@ -83,7 +88,7 @@ open AustrianLawLean.Flurverfassung.Zustimmung (zweiDrittelZustimmung)
 der Obmann (Obmann-Stellvertreter) anwesend ist und mehr als die Hälfte der Mitglieder anwesend ist
 (`2 · anwesend > mitglieder`). `eingeladen` und `obmannAnwesend` sind Tatsachen. -/
 def ausschussBeschlussfaehig (eingeladen obmannAnwesend : Bool) (mitglieder anwesend : Nat) : Bool :=
-  eingeladen && obmannAnwesend && decide (mitglieder < 2 * anwesend)
+  eingeladen && obmannAnwesend && decide (anwesend ≤ mitglieder ∧ mitglieder < 2 * anwesend)
 
 /-- § 9 Abs 5 Satz 1 und 2 Oö. FLG 1979 (Lesart, siehe Dateikopf): einfache Stimmenmehrheit; bei Gleichstand entscheidet
 die Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. `none`: Gleichstand

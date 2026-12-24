@@ -18,7 +18,7 @@ Wortlaut (Auszug):
   Stimmenmehrheit. Bei Stimmengleichheit entscheidet die Stimme des Obmannes.“
 * § 20a Abs 2 lit a: „mit einer neuen Entwässerung von Kulturland von mehr als 30 ha“; lit b: „mit einer Veränderung des
   bisherigen Geländeniveaus im Ausmaß von mehr als einem Meter Höhe, sofern deren Flächensumme 20 ha überschreitet“.
-* § 20b Abs 4 Satz 1: „Diese Unterlagen sind bei der Standortgemeinde mindestens sechs Wochen zur allgemeinen Einsicht
+* § 20b Abs 4 Satz 2: „Diese Unterlagen sind bei der Standortgemeinde mindestens sechs Wochen zur allgemeinen Einsicht
   aufzulegen.“
 * § 115 Abs 2 Satz 1: „Die Kosten sind, wenn nicht anderes vereinbart worden ist, von den Zusammenlegungs-,
   Flurbereinigungs- und Agrargemeinschaften auf die Parteien nach dem Verhältnis der Werte ihrer Grundabfindungen
@@ -47,6 +47,8 @@ hinterlegt; ob § 11 Abs 4 oder § 20b vor 2014 anders lauteten, ist nicht gepr�
 * **Summe null (Lesart):** Haben alle Parteien den Wert null, ergibt die Umlage null (keine Abfindung, keine Umlage).
 * **Schwelle „sofern“ (Lesart):** In § 20a Abs 2 lit b wird die Flächensumme der Geländeänderung von mehr als einem Meter
   gezählt; das Modell übernimmt diese Fläche als Eingabe.
+* **Grundeigentümer und Mehrheit (Lesart):** § 11 Abs 1 wird nach Personen gezählt; wie Miteigentümer oder Wahlkörper zählen, ist
+  nicht modelliert. Einfache Stimmenmehrheit heißt mehr Ja als Nein; Enthaltungen bleiben außer Betracht.
 
 ## Rechtsprechung
 
@@ -60,7 +62,7 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
 
 * **Wahl mit einem Drittel (`wahl_drittel_grenze`):** Bei zehn Grundeigentümern genügen vier Anwesende, drei nicht.
 * **Vorstandsbeschluss mit der Hälfte (`vorstand_haelfte_grenze`):** Bei zehn Mitgliedern genügen fünf Anwesende, bei neun
-  Mitgliedern genügen fünf, vier nicht. Das Quorum rundet nicht ab, sondern verlangt die Hälfte genau.
+  Mitgliedern genügen fünf, vier nicht. Bei ungerader Zahl wird aufgerundet.
 * **Stichstimme (`vorstand_gleichstand`):** Bei Gleichstand von drei zu drei entscheidet allein die Stimme des Obmannes.
 * **Umlage (§ 115 Abs 2):** Die Umlage nach dem Wert der Grundabfindungen steht im gemeinsamen Baustein
   `AustrianLawLean/Flurverfassung/Umlage.lean` (Rest von einem Cent, Monotonie); dieses Modul rechnet sie nicht selbst.
@@ -79,17 +81,22 @@ Burgenland; die übrigen 22 sind nicht gesichtet): nicht zu § 11, § 20a, § 20
 * § 20a Abs 2 lit c und lit d (Schutzgebiete und naturnahe Strukturelemente): nur als Wertungsparameter, keine Auswertung der
   Schutzgebiete.
 * § 20a Abs 4 (Antrag des Umweltanwalts auf Feststellung, drei Monate): nicht modelliert.
-* § 20b Abs 3 und Abs 4 Satz 2 (Stellungnahmefristen): nicht modelliert.
+* § 20b Abs 3 und Abs 4 Satz 3 (Stellungnahmefristen): nicht modelliert.
 * § 22 Abs 1 (Kosten je nach Wert der Grundabfindungen und anderen Vorteilen, neben § 115 Abs 2) und § 115 Abs 2 soweit „nicht anderes vereinbart“ ist: nicht modelliert; die Vereinbarung hat hier keine Eingabe.
-* § 31 Abs 1 Z 5 (vorläufige Übernahme, Zustimmungsquorum): nicht modelliert; das Quorum des Oö. Gesetzes hat kein Ktn-Gegenstück hier.
+* § 31 Abs 1 Z 5 (vorläufige Übernahme: zwei Drittel der übernehmenden Parteien, Schweigen gilt als Zustimmung): nicht modelliert;
+  der Baustein `Flurverfassung/Zustimmung.lean` ist für Kärnten nicht verdrahtet.
 * § 115 Abs 3 (Befreiung von der Kostentragung zur Vermeidung unbilliger Härten) und § 22 Abs 2 (Beitrag nicht einbezogener
   Grundstücke): nicht modelliert; beide sind Wertungen, die das Modell nicht trifft.
 * § 20 Abs 2 (Grundaufbringung für gemeinsame Anlagen, Befreiung bei geringem Vorteil): nicht modelliert.
-* Übergangsbestimmungen und die Fassungen vor dem 22. Jänner 2014 (LGBl. Nr. 60/2013 bis Nr. 106/2020): nicht untersucht;
+* Übergangsbestimmungen und die Fassungen vor dem 1. Jänner 2014: nicht untersucht;
   das Modell gilt für die Fassung vom 24. Dezember 2026.
+* Weitere Kostenschlüssel neben § 115 Abs 2: § 22 Abs 1 (gemeinsame Anlagen: Wert und andere Vorteile), § 42 (Waldzusammenlegung),
+  § 61 (Teilung), § 87 lit a (Regelung), § 115 Abs 1 (Sonderteilung): nicht modelliert.
+* § 45 (Flurbereinigung: sinngemäße Anwendung; statt der Zusammenlegungsgemeinschaft eine Flurbereinigungsgemeinschaft ohne
+  Vorstand): ob die Quoren des § 11 dort sinngemäß gelten, ist offen und nicht modelliert.
 -/
 
--- Modultabelle: § 11 Abs 1, Abs 4, § 20a Abs 2, § 20b Abs 4, § 115 Abs 2 K-FLG (Quoren, Stichstimme, UVP-Schwellen, Auflagefrist) | `wahl_drittel_grenze`, `vorstand_haelfte_grenze`, `vorstand_gleichstand`, `uvp_grenze_30ha`, `uvp_offen`, `auflage_grenze`
+-- Modultabelle: § 11 Abs 1, Abs 4, § 20a Abs 2, § 20b Abs 4 K-FLG (Quoren, Stichstimme, UVP-Schwellen, Auflagefrist) | `wahl_drittel_grenze`, `vorstand_haelfte_grenze`, `vorstand_gleichstand`, `uvp_grenze_30ha`, `uvp_offen`, `auflage_grenze`
 
 namespace AustrianLawLean.KtnFLG.Verfahren
 
@@ -99,12 +106,12 @@ open AustrianLawLean.Flurverfassung.UVP (uvpEntwaesserung uvpGelaende uvpPflicht
 /-- § 11 Abs 1 Satz 2 K-FLG: Bei der Wahl des Vorstandes ist die Anwesenheit von mindestens einem Drittel der
 Grundeigentümer erforderlich. Mit `eigentuemer` als Anzahl und `anwesend` als Anzahl der Anwesenden: `3 · anwesend ≥ eigentuemer`. -/
 def wahlBeschlussfaehig (eigentuemer anwesend : Nat) : Bool :=
-  decide (eigentuemer ≤ 3 * anwesend)
+  decide (0 < eigentuemer ∧ anwesend ≤ eigentuemer ∧ eigentuemer ≤ 3 * anwesend)
 
 /-- § 11 Abs 4 Satz 1 K-FLG: Der Vorstand beschließt bei Anwesenheit von mindestens der Hälfte der Mitglieder.
 `2 · anwesend ≥ mitglieder`. -/
 def vorstandBeschlussfaehig (mitglieder anwesend : Nat) : Bool :=
-  decide (mitglieder ≤ 2 * anwesend)
+  decide (0 < mitglieder ∧ anwesend ≤ mitglieder ∧ mitglieder ≤ 2 * anwesend)
 
 /-- § 11 Abs 4 Satz 1 und 2 K-FLG (Lesart, siehe Dateikopf): einfache Stimmenmehrheit; bei Gleichstand entscheidet die
 Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. `none`: Gleichstand ohne bekannte Stimme des Obmannes oder
@@ -117,7 +124,7 @@ def vorstandBeschlossen (ja nein : Nat) (obmannJa : Option Bool) : Option Bool :
 def uvpPflichtKtnAm (stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
   uvpPflichtAb 20140101 stichtag a b c d
 
-/-- § 20b Abs 4 Satz 1 K-FLG: Auflagefrist mindestens sechs Wochen, das sind 42 Tage. -/
+/-- § 20b Abs 4 Satz 2 K-FLG: Auflagefrist mindestens sechs Wochen, das sind 42 Tage. -/
 def auflageFristGenuegt (tage : Nat) : Bool :=
   decide (42 ≤ tage)
 
@@ -173,7 +180,7 @@ def auflageFristKtnAm (stichtag tage : Nat) : Wertung :=
 theorem auflage_ktn_vor_2014 : auflageFristKtnAm 20131231 42 = .offen :=
   AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
-/-- Grenze der Auflagefrist (§ 20b Abs 4 Satz 1): 41 Tage genügen nicht, 42 Tage genügen. -/
+/-- Grenze der Auflagefrist (§ 20b Abs 4 Satz 2): 41 Tage genügen nicht, 42 Tage genügen. -/
 theorem auflage_grenze :
     auflageFristGenuegt 41 = false ∧ auflageFristGenuegt 42 = true := by
   decide

@@ -51,7 +51,7 @@ theorem frage_bgld_teilung_zwei_drittel : teilungsantragZweiDrittel 4 6 = true :
   decide
 
 open AustrianLawLean.VbgFLG.Verfahren in
-/-- **Frage:** In Vorarlberg hat ein Grundstück 70 Ar Fläche unter den Abfindungsgrundstücken eines Verfahrens, die anderen beiden Parteien zusammen 30 Ar. Genügt der Eigentümer mit 70 Ar allein für das Zustimmungserfordernis der vorläufigen Übernahme?
+/-- **Frage:** In Vorarlberg hat ein Grundstück 70 Ar Fläche unter den Abfindungsgrundstücken eines Verfahrens, die anderen beiden Parteien zusammen 30 Ar. Stimmt nur der Eigentümer mit 70 Ar zu und lehnen die anderen ab: genügt das für das Zustimmungserfordernis der vorläufigen Übernahme?
     **Antwort:** Ja, nach Fläche genügen 70 von 100 Ar (§ 22 Abs 1 lit d). Die übrigen Voraussetzungen der vorläufigen Übernahme (§ 22 Abs 1 lit a bis c) sind damit nicht geprüft. -/
 theorem frage_vbg_flaeche_allein : zweiDrittelFlaeche 70 100 = true := by
   decide
