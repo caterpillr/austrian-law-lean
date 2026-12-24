@@ -155,7 +155,7 @@ open KHVG.Laufzeit in
 open KHVG.LaufzeitAllaussagen in
 /-- **Frage:** Die Versicherung hat mir am 31. Jänner 2027 eine höhere Prämie mitgeteilt. Habe ich nach der Mitteilung immer mindestens
     vier Wochen Zeit zu kündigen? **Antwort:** Ja, im Modell: Die Monatsfrist des § 14a Abs 1 KHVG ist für jede Mitteilung rechnerisch mindestens
-    28 Tage lang (`erhoehung_fenster_mind`) und höchstens 31 Tage (`erhoehung_fenster_hoechstens`); bei Mitteilung am 31. Jänner endet
+    28 Tage lang (`erhoehung_fenster_mind`) und höchstens 31 Tage (`Datum.monatsfrist_laenge`; ein freier Tag am Ende verlängert); bei Mitteilung am 31. Jänner endet
     sie rechnerisch am 28. Februar 2027, also nach 28 Tagen; das ist ein Sonntag, darum genügt noch Montag, der 1. März (§ 903 Satz 3
     ABGB, Art 5 EuFrÜb, Lesart des Moduls), bei Mitteilung am 16. Jänner am 16. Februar nach 31 Tagen. Vorausgesetzt ist, dass die Mitteilung die erhöhte Prämie und den Grund enthält und
     zugegangen ist (§ 14a Abs 1 Satz 2); das Modell zählt den Mitteilungstag nicht mit. -/
@@ -195,7 +195,8 @@ open KHVG.Direktanspruch AVG.Fristen in
     Samstag, dem 6. März 2038? **Antwort:** Nein, im Modell erst mit Montag, dem 8. März: § 27 Abs 1 KHVG begrenzt auf zehn Jahre,
     und ein Ende an einem freien Tag rückt nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den Werktag (Anwendung von OGH RS0017550 auf
     diese Höchstfrist). Vorausgesetzt ist, dass der Anspruch dem Versicherer nicht gemeldet wurde (sonst ist die Verjährung nach
-    § 27 Abs 2 gehemmt, was diese Rechnung nicht berücksichtigt) und dass die Verjährung gegen den Versicherten später endet; endet sie früher, gilt das
+    § 27 Abs 2 gehemmt, was diese Rechnung nicht berücksichtigt), dass gegenüber dem Versicherten nichts gehemmt oder
+    unterbrochen wurde, was auch gegen den Versicherer wirkt, und dass die Verjährung gegen den Versicherten später endet; endet sie früher, gilt das
     frühere Datum. -/
 theorem frage_zehn_jahre_samstag :
     verjaehrungEnde (tagNr 2050 1 1) ⟨2028, 3, 6⟩ = .am (tagNr 2038 3 8) := by

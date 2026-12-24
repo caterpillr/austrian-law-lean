@@ -46,7 +46,8 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
   Die Kündigung zum Ablauf muss schriftlich sein und einen Monat vorher erklärt werden, sonst verlängert sich
   der Vertrag um ein Jahr (`verlaengert_ohne_kuendigung`). Nach der strengeren Lesart, der das Modell folgt
   (Annahme 2), muss die Monatsfrist ab der Erklärung spätestens am letzten Vertragstag enden: Bei Ablauf am
-  1. April 2027 (0 Uhr) ist die Kündigung am 28. Februar rechtzeitig, am 1. März zu spät. Nach der milderen
+  1. April 2027 (0 Uhr) ist die Kündigung am 28. Februar (ein Sonntag) ohne Rücksicht auf freie Tage rechtzeitig, mit ihnen offen (`kuendigungZumAblaufW`), am
+  1. März zu spät. Nach der milderen
   Gegenlesart (`kuendigungRechtzeitigMilde`) wäre auch der 1. März noch rechtzeitig. Zu spät ist die
   Kündigung nach beiden Lesarten, sobald die Monatsfrist erst nach dem Ablauf endet
   (`kuendigung_zu_spaet_beide_lesarten`, etwa am 2. März). Kurze Verträge enden von selbst
@@ -373,7 +374,8 @@ theorem erhoehung_sonntag_am_montag :
     kuendigungWirksamAb ⟨2027, 1, 28⟩ 0 = .offen (tagNr 2027 2 28) (tagNr 2027 3 1) := by decide +kernel
 
 /-- **Ende am Karfreitag:** Mitteilung am 26. Februar 2027, Fristende rechnerisch am 26. März (Karfreitag). Zählt er als
-    Feiertag (Notifikation offen), läuft die Frist wegen des Ostermontags bis Dienstag, 30. März: bis dahin `offen`, danach nein. -/
+    Feiertag (Notifikation offen), läuft die Frist wegen des Ostermontags bis Dienstag, 30. März: bis 26. März `ja`, vom 27. bis
+    30. März `offen`, danach `nein`. -/
 theorem erhoehung_karfreitag_offen :
     kuendigungBeiErhoehung ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ = .ja ∧
     kuendigungBeiErhoehung ⟨2027, 2, 26⟩ ⟨2027, 3, 30⟩ = .offen ∧
