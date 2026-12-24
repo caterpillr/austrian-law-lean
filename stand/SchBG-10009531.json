@@ -57,9 +57,10 @@
         "AustrianLawLean/SchBG/Anspruch.lean"
       ],
       "historisch": [
+        "NOR12121086",
         "NOR12125568"
       ],
-      "notiz": "Abs 1 und Abs 6 Satz 1 zitiert; Altfassung NOR12125568 (BGBl. Nr. 640/1994) zum Vergleich mit VwGH 98/10/0380"
+      "notiz": "Abs 1 und Abs 6 zitiert; Altfassung NOR12125568 (BGBl. Nr. 640/1994) zum Vergleich mit VwGH 98/10/0380"
     },
     {
       "kurz": "SchBG",
@@ -157,6 +158,19 @@
         "AustrianLawLean/SchBG/Hoehe.lean"
       ],
       "notiz": "nur Abs 2 Satz 3 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12128491",
+      "hash": "sha256:fd8b057be2c64d97ec327c5a40ae8e51fb6bac33c3836f439192e6793f62ba86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
     }
   ]
 }

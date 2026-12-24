@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.SchBG.Hoehe
@@ -8,7 +9,9 @@ import AustrianLawLean.SchBG.Hoehe
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, Schülerbeihilfengesetz 1983, BGBl. Nr. 455/1983
 (Gesetzesnummer `10009531`). Art. II § 1 (`NOR12128485`), § 1a (`NOR40202727`), § 2 (`NOR40153546`), § 3
 (`NOR40173383`), § 9 (`NOR40247490`), § 11 (`NOR40247492`), § 11a (`NOR40247493`), § 14 (`NOR40153551`).
-Historisch zum Vergleich: § 3 in der Fassung BGBl. Nr. 640/1994 (`NOR12125568`, Fassung vom 1. Juni 1998).
+Historisch zum Vergleich: § 3 in der Fassung BGBl. Nr. 640/1994 (`NOR12125568`, Fassung vom 1. Juni 1998) und davor
+(`NOR12121086`, Fassung vom 1. Oktober 1993). § 3 Abs 6 in der Fassung BGBl. I Nr. 154/2013 gilt seit 1. September 2013
+(§ 26 Abs 17); § 5 (Hinzurechnungen, `NOR12128491`).
 
 Zitate:
 * **§ 1 Abs 1 SchBG:** „Schülerbeihilfen im Sinne dieses Bundesgesetzes sind: 1. die Schulbeihilfe (§ 9), 2. die
@@ -38,6 +41,9 @@ Zitate:
   Schülers sowie seines Ehegatten sind zur Beurteilung der Bedürftigkeit nicht heranzuziehen, wenn vor der ersten
   Zuerkennung von Schulbeihilfe die Berufstätigkeit zur Aufnahme oder Intensivierung des Schulbesuches für
   mindestens ein Jahr aufgegeben wurde.“
+* **§ 3 Abs 6 Satz 2 SchBG:** „Steuerfreie Einkünfte gemäß § 5 Z 1 und 3 sind zur Beurteilung der Bedürftigkeit
+  nicht heranzuziehen, wenn ab der Zuerkennung von Schul- oder Heimbeihilfe (einschließlich Fahrtkostenbeihilfe)
+  mindestens ein Jahr kein Einkommen mehr bezogen wird.“
 * **§ 9 Abs 1 SchBG:** „Schulbeihilfe gebührt nach Maßgabe dieses Bundesgesetzes für den Besuch einer mittleren
   oder höheren Schule ab der 10. Schulstufe oder von in Semester gegliederten Sonderformen als ordentlicher Schüler
   oder einer Schule für medizinische Assistenzberufe im Rahmen einer Ausbildung in der medizinischen
@@ -80,7 +86,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   § 3 Abs 6 Satz 1: Wer seit Oktober 2024 durchgehend einer geringfügigen Tätigkeit nachgeht, hat die Berufstätigkeit nicht
   aufgegeben: „Eine Einschränkung auf bloß geringfügige Einkommen ist damit ausgeschlossen.“ und „Damit wurde die
   Berufstätigkeit nicht im Sinne des § 3 Abs. 6 SchBeihG aufgegeben.“ Das Gericht verweist auf ErläutRV 1593 BlgNR 18. GP 6
-  (so zitiert in der Entscheidung, hier nicht selbst gelesen). Zu „für mindestens ein Jahr“ als Prognose oder Tatsache sagt die
+  (Wortlaut unten, Materialien). Zu „für mindestens ein Jahr“ als Prognose oder Tatsache sagt die
   Entscheidung nichts. Im Modell ist `aufgegeben` eine Tatsache (`ausserBetracht_ausgaenge`: `aufgegeben = false` heißt
   `nein`, gleich was Zweck und Dauer sind).
 * **BVwG 24. 3. 2026, W277 2316443-1** (ECLI:AT:BVWG:2026:W277.2316443.1.00, Verwaltungsgericht): „Entscheidendes
@@ -118,6 +124,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   sagt „Mittelpunkt der Lebensinteressen“ („zu dem sie die engeren persönlichen und wirtschaftlichen Beziehungen hat“). Beides
   steht nicht in § 1a SchBG und bindet dort nicht (Analogie); es stützt nur, dass der Mittelpunkt eine Gesamtbeurteilung ist,
   also eine `Wertung`.
+* **1593 d.B. XVIII. GP** (Regierungsvorlage zu BGBl. Nr. 640/1994, die § 3 Abs 6 schuf), Erläuterungen
+  ‚(§ 3 Abs. 4 bis 6)‘, S. 6: ‚Durch die Formulierung des Abs. 6 soll klarer zum Ausdruck gebracht werden, daß sämtliche
+  Einkommen, die jemand als berufstätiger Schüler bezogen hat, für die Beurteilung der sozialen Bedürftigkeit keine Rolle
+  spielen, sofern er die Berufstätigkeit aus schulischen Gründen aufgegeben hat. Neben Einkommen aus Berufstätigkeit kann
+  dies zB auch sein: Karenzgeld, Arbeitslosengeld, Notstandshilfe, Sonderunterstützungen.‘ Und: ‚Ferner ist auch
+  sicherzustellen, daß eine derartige Berücksichtigung nur dann stattfindet, wenn kein Einkommen während des Bezugs der
+  Schülerbeihilfe bezogen wird.‘ Der Ausschussbericht (1774 d.B.) sagt zu Abs 6 nichts. Quelle: parlament.gv.at, gelesen
+  am 24. 12. 2026.
+* **Stand der Suche (Issue #947, teilweise): „für mindestens ein Jahr“ als Prognose oder Tatsache.** Die frühere Fassung
+  (§ 3 Abs 4, `NOR12121086`) kannte keine Jahresfrist; die Erläuterungen ‚(§ 3 Abs. 4 bis 6)‘ erklären sie nicht. Eine
+  gleich gebaute Bestimmung stand in § 12 Abs 3 StudFG 1992 (Fassung vom 1. Oktober 1994, `NOR12125510`: „aus
+  Studiengründen für mindestens ein Jahr aufgegeben wurde“). Abfragen beim VwGH (24. 12. 2026): `"SchBeihG §3"`
+  (19 Treffer, außer 98/10/0380 zu Fassungen vor 1994), `"StudFG §12"` (10 Treffer in den Rechtssätzen, keiner zur
+  Jahresfrist des Abs 3), Entscheidungstexte ‚Studiengründen UND aufgegeben UND Berufstätigkeit‘ (1 Treffer) und
+  ‚Studienbeihilfe UND Berufstätigkeit UND aufgegeben‘ (3 Treffer, keiner zu § 12 Abs 3). Die Frage bleibt offen, die
+  Dauer bleibt eine `Wertung`.
 
 ## Befunde
 
@@ -132,6 +154,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   geltende Fassung Anwendung). Der Lean-Satz entfaltet nur die Umsetzung in `einkuenfteZaehlen` (ausgewiesen).
 * **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`, ausgewiesen):** ohne Heimbeihilfe
   keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
+* **Eigene Karenz- und Arbeitslosengelder ohne Berufsaufgabe (`wortlaut_und_modell_verschieden`):** § 3 Abs 6 Satz 2
+  nimmt die steuerfreien Bezüge des Schülers nach § 5 Z 1 und 3 aus, wenn ab der Zuerkennung mindestens ein Jahr kein
+  Einkommen mehr bezogen wird, ohne eine Berufsaufgabe zu nennen. Die Materialien nennen diese Bezüge im Zusammenhang mit
+  der Aufgabe, und BVwG W128 2344811-2 versteht Abs 6 danach (zu Erwerbseinkommen). Ohne Aufgabe bleibt das Ergebnis offen.
 * **§ 1a Z 3 fängt auf (`z3_faengt_auf`):** Wer nach Z 2 nicht berechtigt ist, kann es über einen Elternteil sein,
   der fünf Jahre in Österreich einkommensteuerpflichtig war und dort den Mittelpunkt seiner Lebensbeziehungen hatte. Die
   fünf Jahre sind eine Tatsache (`fuenfJahreSteuerpflichtig`), der Mittelpunkt eine Wertung
@@ -148,9 +174,10 @@ Alter bei Beginn des Schulbesuchs in vollendeten Monaten unter der Grenze liegt.
 b zusammen (Materialien oben). (2) „Bedürftig“ (§ 2 Z 1) ist eine `Wertung`; aus der Rechnung in
 `SchBG/Hoehe.lean` folgt sie mit `beduerftigNachRechnung`. Die Zumutbarkeit des Schulwegs (§ 11 Abs 1 Z 1) und der
 Zweck der Berufsaufgabe (§ 3 Abs 6) sind `Wertung`en, ebenso, ob die Berufstätigkeit „für mindestens ein Jahr“ aufgegeben
-wurde (Lesart: Der Wortlaut sagt nicht, ob das rückblickend oder vorausblickend gemeint ist; bei Antragstellung zu Beginn des
+wurde (Lesart: Der Wortlaut sagt nicht, ob das rückblickend oder vorausblickend gemeint ist, und auch die Erläuterungen
+1593 d.B. sagen es nicht; bei Antragstellung zu Beginn des
 Schulbesuchs kann das Jahr noch nicht vergangen sein, dann ist es eine Prognose, sonst eine Tatsache; zu dieser Frage keine
-Rechtsprechung gefunden). (3) § 11 Abs 1: „ab der 9. Schulstufe“ gilt für alle drei
+Rechtsprechung gefunden, Stand der Suche unter Materialien). (3) § 11 Abs 1: „ab der 9. Schulstufe“ gilt für alle drei
 Schularten des ersten Satzteils (auch die Sonderschule), und die Bedingung „wenn der Schulbesuch außerhalb des
 Wohnortes der Eltern erfolgt“ gilt für beide Satzteile. Der Satzbau lässt auch zu, sie nur auf die Schulen nach § 9
 Abs 1 zu beziehen; das Modell folgt (eigene Lesart; Materialien zur Novelle BGBl. I 54/1999 gibt es nach BVwG
@@ -181,8 +208,12 @@ das Modell nimmt die Angaben als gegeben.
   (§ 22), Strafbestimmung (§ 23), Schulversuche zur neuen Oberstufe (§ 23b), Schlussbestimmungen (§§ 24 bis 26),
   außerordentliche Unterstützung (§ 20a, Privatwirtschaftsverwaltung, kein Anspruch).
 * § 1 Abs 2 (die Beihilfe berührt den Unterhaltsanspruch nicht), § 3 Abs 2 (maßgeblich ist der Zeitpunkt der
-  Antragstellung: die Eingaben gelten für diesen Zeitpunkt), § 3 Abs 6 Satz 2 (steuerfreie Bezüge nach § 5 Z 1
-  und 3), § 12 Abs 2 letzter Satz (Präsenz-, Ausbildungs- und Zivildienst zählen zum Selbsterhalt: Eingabe).
+  Antragstellung: die Eingaben gelten für diesen Zeitpunkt), § 12 Abs 2 letzter Satz (Präsenz-, Ausbildungs- und Zivildienst zählen zum Selbsterhalt: Eingabe).
+
+* § 3 Abs 6 Satz 2: welche Bezüge unter § 5 Z 1 und 3 fallen (Eingabe: es geht um einen solchen Bezug); die Fassungen
+  vor dem 1. September 2013 (`none`), von denen jene ab 1994 noch Kapitalerträge bis zu einem Höchstbetrag ausnahmen;
+  ein Einkommen, das während des Bezugs der Beihilfe wieder begonnen wird, bei Satz 1 (BVwG W128 2344811-2 wendet den
+  zweiten Satz der oben zitierten Erläuterungen auch auf ihn an; das ist nicht modelliert).
 
 ## Spannungen
 
@@ -205,13 +236,29 @@ heranzuziehen, wenn (auch) der Ehegatte die Berufstätigkeit aufgegeben hat“.
 Einkünfte ausnimmt (`einkuenfteNachSchuelerAufgabe`), gibt im Beispiel ein anderes Ergebnis:
 `andere_lesart_und_vwgh_verschieden`.
 
+### Steuerfreie eigene Bezüge: Der Satz verlangt keine Berufsaufgabe, das BVwG liest § 3 Abs 6 im Ganzen so
+**Art:** Einschränkung
+
+**Wortlaut:** § 3 Abs 6 Satz 2 SchBG (`NOR40173383`) nimmt steuerfreie Einkünfte gemäß § 5 Z 1 und 3 aus, „wenn ab der Zuerkennung von Schul- oder Heimbeihilfe (einschließlich Fahrtkostenbeihilfe)
+mindestens ein Jahr kein Einkommen mehr bezogen wird“; eine Berufsaufgabe nennt er nicht.
+
+**Rechtsprechung:** BVwG 29. 6. 2026, W128 2344811-2 (ECLI:AT:BVWG:2026:W128.2344811.2.00, Punkt 3.1.3): »Nach den
+Gesetzesmaterialien wird durch § 3 Abs. 6 SchBeihG klar zum Ausdruck gebracht, dass sämtliche Einkommen, die jemand als
+berufstätiger Schüler bezogen hat, ausschließlich nur dann bei der Beurteilung der sozialen Bedürftigkeit keine Rolle
+spielen, wenn er die Berufstätigkeit aus schulischen Gründen aufgegeben hat.« Der Fall betraf ein geringfügiges
+Erwerbseinkommen, nicht steuerfreie Bezüge; für diese ist die Übertragung eine **Analogie**.
+
+**Modell:** ohne feststehende Berufsaufgabe offen (`steuerfreieZaehlen`); nach dem Wortlaut allein fielen die Bezüge weg:
+`wortlaut_und_modell_verschieden`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 1a, 2, 3, 9, 11, 11a, 14 SchBG; VwGH 98/10/0380 (Spannung zu § 3 Abs 6); Materialien 2411 d.B. XXIV. GP (Altersgrenze höchstens 40) | `schulstufe_grenzen`, `altersgrenze_hoechstens_vierzig`, `vwgh_ehegatte_muss_selbst_aufgeben`, `z3_faengt_auf`, `anspruchsberechtigt_ausgaenge`, `grund_einzelwerte`, `grund_monoton_exakt`, `ausserBetracht_monoton_exakt`, `beduerftigNachRechnung`
+-- Modultabelle: §§ 1, 1a, 2, 3, 9, 11, 11a, 14 SchBG; VwGH 98/10/0380 (Spannung zu § 3 Abs 6); Materialien 2411 d.B. XXIV. GP (Altersgrenze höchstens 40) | `schulstufe_grenzen`, `altersgrenze_hoechstens_vierzig`, `vwgh_ehegatte_muss_selbst_aufgeben`, `z3_faengt_auf`, `anspruchsberechtigt_ausgaenge`, `grund_einzelwerte`, `grund_monoton_exakt`, `ausserBetracht_monoton_exakt`, `beduerftigNachRechnung`, `ohne_jahr_zaehlt`, `fremde_nie_sicher_ausgenommen`
 
 namespace AustrianLawLean.SchBG.Anspruch
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Anspruchsberechtigte (§ 1a) -/
@@ -922,5 +969,86 @@ example :
 theorem grund_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton grund ∧ Grundlagen.WertungSchnittstelle.Exakt grund :=
   ⟨grund_monoton, grund_exakt⟩
+
+/-! ## Steuerfreie Bezüge (§ 3 Abs 6 Satz 2) -/
+
+/-- Wessen Bezüge geprüft werden; § 3 Abs 6 Satz 2 selbst nennt keine Person. -/
+inductive Bezieher where
+  /-- die Schülerin oder der Schüler -/
+  | schueler
+  /-- Ehegatte oder eingetragener Partner -/
+  | ehegatte
+  /-- ein Elternteil -/
+  | elternteil
+  deriving DecidableEq, Repr
+
+/-- Erfasst Satz 2 die Bezüge dieser Person? Für den Schüler `ja`. Für Ehegatten und Eltern sagt der Satz nichts; Satz 1
+    und die Erläuterungen (1593 d.B., S. 6) sprechen nur von Schüler und Ehegatten bzw. vom Schüler. Daher `offen`. -/
+def satz2Erfasst : Bezieher → Wertung
+  | .schueler => .ja
+  | .ehegatte => .offen
+  | .elternteil => .offen
+
+/-- Beginn der modellierten Fassung des § 3 Abs 6 (BGBl. I Nr. 154/2013, § 26 Abs 17). -/
+def satz2Beginn : Datum := ⟨2013, 9, 1⟩
+
+/-- § 3 Abs 6 Satz 2: Zählt ein steuerfreier Bezug nach § 5 Z 1 oder 3 bei der Bedürftigkeit? `stichtag` ist der Tag der
+    Antragstellung; vor dem 1. September 2013 `none` (andere Fassung, nicht modelliert). Lesart: § 3 Abs 2 bestimmt nur den
+    Zeitpunkt für Einkommen, Familienstand und Familiengröße, § 26 Abs 17 nur das Inkrafttreten; dass der Antragstag auch
+    die Fassung bestimmt, steht nicht im Text.
+    `einJahrOhneEinkommen`: „ab der Zuerkennung“ wird „mindestens ein Jahr kein Einkommen mehr bezogen“; bei der
+    Antragstellung ist das noch nicht vergangen (Wertung). `aufgegeben`: die Berufstätigkeit wurde aus schulischen Gründen
+    aufgegeben (Wertung). Der Satz verlangt das nicht; BVwG W128 2344811-2 liest es aus den Erläuterungen in Abs 6 hinein
+    (siehe Spannungen). Ohne feststehende Aufgabe ist eine Ausnahme deshalb nie sicher. `some .ja` heißt nur: Satz 2 nimmt
+    den Bezug nicht aus; die Schätzung nach § 3 Abs 4 und 5 ist hier nicht geprüft. -/
+def steuerfreieZaehlen (stichtag : Datum) (wer : Bezieher) (einJahrOhneEinkommen aufgegeben : Wertung) : Option Wertung :=
+  if Datum.lt stichtag satz2Beginn then none
+  else some (Wertung.nicht (Wertung.und (satz2Erfasst wer)
+    (Wertung.und einJahrOhneEinkommen (Wertung.oder aufgegeben .offen))))
+
+/-- Lesart allein nach dem Wortlaut des § 3 Abs 6 Satz 2: ohne das Merkmal der Berufsaufgabe. Zum Vergleich mit
+    `steuerfreieZaehlen`. -/
+def steuerfreieNachWortlaut (wer : Bezieher) (einJahrOhneEinkommen : Wertung) : Wertung :=
+  Wertung.nicht (Wertung.und (satz2Erfasst wer) einJahrOhneEinkommen)
+
+/-- **Satz:** Ohne Berufsaufgabe nimmt der Wortlaut den eigenen Bezug aus, das Modell lässt es offen. -/
+theorem wortlaut_und_modell_verschieden :
+    steuerfreieNachWortlaut .schueler .ja = .nein ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .schueler .ja .nein = some .offen := by decide
+
+/-- Grenze der Fassung (31. August und 1. September 2013) und jeder Ausgang: Beim Schüler zählt der Bezug sicher nicht nur,
+    wenn das Jahr ohne Einkommen und die Berufsaufgabe feststehen; fehlt das Jahr, zählt er; sonst ist es offen. -/
+theorem steuerfreie_ausgaenge :
+    steuerfreieZaehlen ⟨2013, 8, 31⟩ .schueler .ja .ja = none ∧
+    steuerfreieZaehlen ⟨2013, 9, 1⟩ .schueler .ja .ja = some .nein ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .schueler .nein .ja = some .ja ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .schueler .offen .ja = some .offen ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .schueler .ja .offen = some .offen ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .ehegatte .ja .ja = some .offen ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .ehegatte .nein .ja = some .ja ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .elternteil .ja .ja = some .offen ∧
+    steuerfreieZaehlen ⟨2026, 9, 7⟩ .elternteil .nein .ja = some .ja := by decide
+
+/-- **Satz:** Wird nicht mindestens ein Jahr ohne Einkommen erreicht, nimmt Satz 2 den Bezug nicht aus, gleich wessen
+    er ist, an jedem Stichtag ab dem 1. September 2013 (die Schätzung nach § 3 Abs 4 und 5 ist hier nicht geprüft). -/
+theorem ohne_jahr_zaehlt (stichtag : Datum) (h : Datum.lt stichtag satz2Beginn = false) (wer : Bezieher)
+    (aufgegeben : Wertung) : steuerfreieZaehlen stichtag wer .nein aufgegeben = some .ja := by
+  cases wer <;> cases aufgegeben <;>
+    simp [steuerfreieZaehlen, h, satz2Erfasst, Wertung.und, Wertung.nicht]
+
+example : steuerfreieZaehlen ⟨2026, 9, 7⟩ .elternteil .nein .ja = some .ja :=
+  ohne_jahr_zaehlt _ (by decide) _ _
+
+/-- **Satz:** Bezüge von Ehegatten und Eltern nimmt Satz 2 im Modell an keinem Stichtag und bei keiner Wertung sicher aus
+    (`some .nein` kommt nicht vor). -/
+theorem fremde_nie_sicher_ausgenommen (stichtag : Datum) (wer : Bezieher) (h : wer ≠ .schueler)
+    (jahr aufgegeben : Wertung) : steuerfreieZaehlen stichtag wer jahr aufgegeben ≠ some .nein := by
+  unfold steuerfreieZaehlen
+  split
+  · simp
+  · cases wer <;> cases jahr <;> cases aufgegeben <;> first | exact absurd rfl h | decide
+
+example : steuerfreieZaehlen ⟨2026, 9, 7⟩ .elternteil .ja .ja ≠ some .nein :=
+  fremde_nie_sicher_ausgenommen _ _ (by decide) _ _
 
 end AustrianLawLean.SchBG.Anspruch
