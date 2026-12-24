@@ -33,7 +33,7 @@ Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Fl
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen. Die Rechtssätze
+Keine Entscheidung zu § 9 Abs 3, § 9 Abs 5 oder § 22 Abs 1 Z 6 des Oö. FLG 1979 im Modell eingetragen; die Abfrage `judikatur "K-FLG"` (siehe Kärnten) betrifft andere Stellen. Die Rechtssätze
 zum Oö. FLG (etwa § 102 Abs 2 zu Agrargemeinschaften, RS0058985) betreffen andere Stellen. Das Modell folgt dem Wortlaut.
 
 ## Befunde
