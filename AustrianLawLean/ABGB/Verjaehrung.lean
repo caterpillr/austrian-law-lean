@@ -2,6 +2,7 @@ import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Verjährung: Fristen, Anerkenntnis, Klage, Hemmung (§§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB)
@@ -67,6 +68,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 1497 II (Anerkenntnis).
+Abgefragt am 24. Dezember 2026 (Suche im RIS nach Norm § 1497 mit „Anerkenntnis“, „Samstag“, „Sonntag“, „Feiertag“ und nach
+§ 903 mit „Verjährung“): Keiner der gefundenen Rechtssätze sagt, ob ein Anerkenntnis nach dem rechnerischen, aber vor dem
+verschobenen Ende die Verjährung unterbricht.
+
 * **OGH RS0034206** (Norm § 1486 Z 1): »Die Verjährung einer Forderung für den Werklohn in einem
   geschäftlichen Betrieb - wenn keine anderen Vereinbarungen vorliegen - beginnt grundsätzlich in dem
   Zeitpunkt zu laufen, in dem die Rechnungslegung objektiv möglich ist. Dieser Zeitpunkt fällt praktisch
@@ -104,6 +109,16 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
 
 ## Befunde
 
+* **Endet die Frist an einem freien Tag, reicht der nächste Werktag (`letzterTag_nie_vor_rechnerisch`,
+  `samstag_klage_am_montag`):** `ende` ist das rechnerische Ende nach § 902 Abs 2; `klageWirkt`, `stand` und `ausgang`
+  rechnen mit `letzterTag`: Samstag, Sonntag und Feiertag schieben ihn auf den nächsten Werktag (Art 5 EuFrÜb neben
+  § 903 Satz 3 ABGB, Belege im Kopf von `Grundlagen.Fristende`). Beginn am 5. Dezember 2023: Das Ende ist Samstag,
+  5. Dezember 2026, die Klage am Montag, 7. Dezember, ist noch rechtzeitig. Am Karfreitag bleiben zwei Enden
+  (`karfreitag_ende_offen`), dazwischen ist das Ergebnis offen (`Stand.fristendeOffen`).
+* **Anerkenntnis bis zum verschobenen Ende (`anerkenntnis_bis_zum_verschobenen_ende`):** Endet die Frist an einem
+  Samstag, unterbricht auch ein Anerkenntnis am Sonntag oder Montag danach, am Dienstag nicht mehr (Anwendung von
+  Art 5 EuFrÜb auf § 1497; eine Entscheidung dazu ist nicht belegt). Ebenso zählt ein Anerkenntnis während der
+  Ablaufhemmung nach § 1494 Abs 3 (`anerkenntnis_waehrend_ablaufhemmung`).
 * **AHG und PHG: gleiche Dreijahresfrist, nicht dieselbe Frist ohne Kenntnis
   (`ahg_ohne_hemmung_ist_1489`):** Ohne Aufforderung, ohne Rechtskraft, ohne strafbare Handlung, ab Kenntnis
   seit dem 30. April 2020 (davor verlängert § 2 1. COVID-19-JuBG) und solange die drei Jahre nicht nach den zehn enden, endet die Frist des § 6 AHG rechnerisch mit der des § 1489 Satz 1:
@@ -111,11 +126,11 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
   (auch bei später Kenntnis, RS0130160), § 1489 Satz 2 mit dreißig Jahren. Das PHG verweist über § 14 nur
   für die Verjährung auf § 1489 (zusätzlich erlischt der Anspruch nach zehn Jahren, § 13 PHG).
 * **Anerkenntnis verlängert, wenn rechtzeitig (`anerkenntnis_nach_ablauf_wirkungslos`,
-  `anerkenntnis_beispiele`):** Ein Anerkenntnis vor dem Ende der Frist lässt sie neu beginnen; ein
+  `anerkenntnis_beispiele`):** Ein Anerkenntnis, solange die Frist läuft (bis zum verschobenen Ende), lässt sie neu beginnen; ein
   späteres belebt die verjährte Forderung nach dem Modell nicht (es ist höchstens ein Verzicht auf die
   Einrede, `verzichtNachEintritt`).
 * **Klage hält die Verjährung nur rechtzeitig und gehörig fortgesetzt auf (`klage_wirkt_nur_rechtzeitig`):**
-  Eine Klage nach dem Fristende wirkt nicht, eine nicht gehörig fortgesetzte oder rechtskräftig als
+  Eine Klage nach dem letzten Tag der Frist (`letzterTag`) wirkt nicht, eine nicht gehörig fortgesetzte oder rechtskräftig als
   unstatthaft erklärte Klage hält nichts auf.
 * **Nur auf Einwendung (`ohne_einwendung_nie_abgewiesen`, § 1501):** Ohne Einwendung des Schuldners wird
   auch eine längst verjährte Forderung nicht abgewiesen.
@@ -129,11 +144,13 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
   einer kürzeren Frist ist vom Wortlaut des § 1502 nicht erfasst (Ergebnis `nichtErfasst`, nicht
   „erlaubt“).
 
-**Annahmen:** (1) Der Fristbeginn (`beginn`) ist ein Datum, das der Aufrufer nach § 1486 (Rechnungslegung
+**Annahmen:** (0) Der Rahmen der Verschiebung ist das Feld `Sachverhalt.regel` (Voreinstellung `Regel.zivilrecht`,
+also Art 5 EuFrÜb; eine abweichende Vereinbarung oder ein abweichendes Gesetz wählt der Aufrufer mit `.keine` oder
+`.abgb903`). Feiertage sind die des § 7 Abs 2 ARG (`argKalender`), der Karfreitag ist offen. Daten ab dem Jahr 2000. (1) Der Fristbeginn (`beginn`) ist ein Datum, das der Aufrufer nach § 1486 (Rechnungslegung
 möglich, RS0034206) oder § 1489 (Kenntnis) bestimmt. (2) Die Frist endet nach § 902 Abs 2 mit demselben
 Tag des Monats; dieselbe Regel steht in § 32 Abs 2 AVG, und die Datumsarithmetik `plusJahre` des
 Repos setzt sie um (Beispiele und Februar 29: `fristende_beispiele`). (3) Die Rechtsfolgen treten nach § 903
-Satz 2 mit Ablauf des letzten Tages ein: eine Klage am Endtag ist rechtzeitig. (4) Anerkenntnisse sind in
+Satz 2 mit Ablauf des letzten Tages ein: eine Klage am letzten Tag (`letzterTag`) ist rechtzeitig. (4) Anerkenntnisse sind in
 zeitlicher Reihenfolge angegeben. (5) § 1494 Abs 3 wird als Untergrenze für das Fristende
 (Wegfalltag plus zwei Jahre) modelliert; besteht das Hindernis noch (`Hindernis.dauertAn`), steht das Ende
 nicht fest (`ende = none`); der verschobene Beginn nach Abs 1 und 2 ist Sache des Aufrufers
@@ -149,17 +166,18 @@ gehörigen Fortsetzung) hat jetzt den Typ `Grundlagen.Wertung.Wertung` (`ja`, `n
 Voreinstellung `offen`.
 
 `klageWirkt` liefert `Grundlagen.Wertung.Wertung`: Ohne Klage (`klage = none`), nach Fristende
-(feststehendes Fristende `ende v = some e` mit `e < k`) oder bei rechtskräftiger Unstatthaftigkeit (`klageUnstatthaft = true`) steht `nein` auch bei
+(feststehendes Fristende `letzterTag v = some e` mit `e.spaet < k`) oder bei rechtskräftiger Unstatthaftigkeit (`klageUnstatthaft = true`) steht `nein` auch bei
 offenem `klageGehoerigFortgesetzt` fest; sonst entscheidet `klageGehoerigFortgesetzt` (Kleene-„und“).
 `Stand` und `Ausgang` tragen jeweils den eigenen Offen-Ausgang `klageFortsetzungOffen`: In `stand` liefert
 ein offenes `klageWirkt` stets `klageFortsetzungOffen` (da `durchKlageUnterbrochen` gegen `laeuft` bzw.
-`verjaehrt` steht); in `ausgang` steht bei noch laufender Frist (`heute` nicht nach dem Fristende bzw. bei `dauertAn` nicht
+`verjaehrt` steht); in `ausgang` steht bei noch laufender Frist (`heute` nicht nach dem frühen Ende `e.frueh` bzw. bei `dauertAn` nicht
 nach der Grundfrist) `nichtVerjaehrt` bereits fest, und nach einem feststehenden Fristende (`some e` mit
-`e < heute`) ergibt ein offenes `klageWirkt` `klageFortsetzungOffen`, nie
+`e.spaet < heute`) ergibt ein offenes `klageWirkt` `klageFortsetzungOffen`, nie
 `nichtVerjaehrt` und nie `verjaehrtUndEingewendet` (`klageWirkt_mono`, `klageWirkt_bestimmt_bleibt`,
 `klageWirkt_offen_nie_ja`, `stand_mono`, `stand_bestimmt_bleibt`, `stand_offen_nie_unterbrochen`,
 `ausgang_mono`, `ausgang_bestimmt_bleibt`). Nach der Grundfrist bei fortdauerndem Hindernis tragen beide den
-Ausgang `hindernisDauertAn` (`dauertAn_nie_verjaehrt`).
+Ausgang `hindernisDauertAn` (`dauertAn_nie_verjaehrt`). Liegt der Tag zwischen den beiden Enden
+von `letzterTag` (Karfreitag), tragen beide bei verneinter Klagewirkung den Ausgang `fristendeOffen`.
 
 **Verbleibende `Bool`-Parameter und ihre Einordnung:**
 * `Sachverhalt.klageUnstatthaft : Bool := false` (Verfahrensparameter zu § 1497 Satz 2: „durch einen
@@ -181,19 +199,21 @@ Ausgang `hindernisDauertAn` (`dauertAn_nie_verjaehrt`).
   (Kenntnis der Ursache und Erkundigung: `ABGB.VerjaehrungSchadenersatz`), Verjährung vollstreckbarer
   Forderungen (30 Jahre nach rechtskräftigem Urteil, § 1478: `ABGB.VerjaehrungHemmung`), Rückständige Annuitäten im Einzelnen (§ 1480: im
   Modell wie die kurzen Fristen).
-* Feiertagsverschiebung des Endtags (§ 903 Satz 3 nennt nur Sonntag und anerkannten Feiertag, nicht den
-  Samstag, und spricht von der Abgabe einer Erklärung oder einer Leistung; nach RS0017550 gilt er auch für
-  Verjährungsfristen, siehe `ABGB.VerjaehrungHemmung` (`endeMitFeiertag`; nach Art 5 des Fristenübereinkommens auch der Samstag, `endeZivil`); hier nicht angewendet), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
+* Die Verschiebung des Endtags bei den übrigen Funktionen, die mit `endeNach` rechnen (`ABGB.VerjaehrungHemmung`:
+  Hemmung, Judikatschuld, Gewährleistung), Zustellung und Einlangen der Klage (Rechtshängigkeit), Streitverkündung.
+* Fortlaufshemmung durch die COVID-19-Gesetze (§ 2 1. COVID-19-JuBG, 22. März bis 30. April 2020) für die Fristen dieses
+  Moduls (für § 6 AHG: `AHG.Haftung`).
 * Mehrere Schuldner, Solidarität, Bürgschaft; Verzicht nach Eintritt der Verjährung nur als Bool.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt`, `dauertAn_nie_verjaehrt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
+-- Modultabelle: §§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB, §§ 902, 903, Art 5 EuFrÜb, OGH RS0034206, RS0032394, RS0034477, RS0032401, RS0034849 | `ahg_ohne_hemmung_ist_1489`, `klage_wirkt_nur_rechtzeitig`, `ohne_einwendung_nie_abgewiesen`, `ABGB.Verjaehrung.hemmung_nie_verkuerzt`, `anerkenntnis_nach_ablauf_wirkungslos`, `letzterTag_nie_vor_rechnerisch`, `samstag_klage_am_montag`, `anerkenntnis_bis_zum_verschobenen_ende`, `verlaengerung_nie_wirksam`, `klageWirkt_bestimmt_bleibt`, `klageWirkt_offen_nie_ja`, `stand_bestimmt_bleibt`, `ABGB.Verjaehrung.ausgang_bestimmt_bleibt`, `dauertAn_nie_verjaehrt` (verbleibendes `Bool` mit Voreinstellung: Verfahrensparameter `ABGB.Verjaehrung.Sachverhalt.klageUnstatthaft` `false` = permissiv für die Unterbrechung)
 
 namespace AustrianLawLean.ABGB.Verjaehrung
 
 open AustrianLawLean.AVG.Fristen
+open AustrianLawLean.Grundlagen.Fristende (Regel Ende argKalender verschiebe_nie_frueher)
 
 /-! ## Fristen und Fristende -/
 
@@ -266,6 +286,8 @@ structure Sachverhalt where
   /-- § 1497 Satz 2: Die Klage wurde rechtskräftig für unstatthaft erklärt (Verfahrensparameter,
       Voreinstellung `false` = permissiv für die Unterbrechung). -/
   klageUnstatthaft : Bool := false
+  /-- Rahmen der Verschiebung eines Endes an einem freien Tag (`Grundlagen.Fristende.Regel`). -/
+  regel : Grundlagen.Fristende.Regel := .zivilrecht
   deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `Sachverhalt`: `v'` verfeinert `v`, wenn `klageGehoerigFortgesetzt`
@@ -277,25 +299,50 @@ def Sachverhalt.Verfeinert (v v' : Sachverhalt) : Prop :=
   v.hindernis = v'.hindernis ∧
   v.klage = v'.klage ∧
   Grundlagen.Wertung.Wertung.Verfeinert v.klageGehoerigFortgesetzt v'.klageGehoerigFortgesetzt ∧
-  v.klageUnstatthaft = v'.klageUnstatthaft
+  v.klageUnstatthaft = v'.klageUnstatthaft ∧
+  v.regel = v'.regel
 
-/-- Fristende nach den Anerkenntnissen: Ein Anerkenntnis vor dem Ende der gerade laufenden Frist
-    unterbricht sie (§ 1497 Satz 1): Es beginnt eine Frist derselben Länge neu (Anwendung von
-    RS0032394 für die dreijährigen Fristen). Ein Anerkenntnis nach dem Ende ändert nichts. -/
-def endeNachAnerkenntnis (v : Sachverhalt) : Tag :=
+/-- Der Tag `t`, nach der Regel des Sachverhalts auf einen Werktag verschoben; `karfreitagFrei` wählt die
+    Lesart zum Karfreitag. -/
+def verschoben (v : Sachverhalt) (karfreitagFrei : Bool) (t : Tag) : Tag :=
+  v.regel.verschiebe (argKalender .offen) karfreitagFrei t
+
+/-- Rechnerisches Fristende nach den Anerkenntnissen: Ein Anerkenntnis, solange die laufende Frist noch
+    nicht abgelaufen ist, unterbricht sie (§ 1497 Satz 1): Es beginnt eine Frist derselben Länge neu
+    (Anwendung von RS0032394 für die dreijährigen Fristen). Ein späteres ändert nichts. Nicht abgelaufen ist
+    die Frist bis zum verschobenen Ende (Anwendung von Art 5 EuFrÜb: die Frist wird so verlängert, dass sie
+    den nächsten Werktag einschließt), nach § 1494 Abs 3 jedenfalls bis zum Tag `mindestens`. -/
+def endeNachAnerkenntnisMit (v : Sachverhalt) (karfreitagFrei : Bool) (mindestens : Tag) : Tag :=
   v.anerkenntnisse.foldl
-    (fun e a => if a.toTag ≤ e then endeNach v.frist.jahre a else e)
+    (fun e a => if a.toTag ≤ verschoben v karfreitagFrei (max e mindestens) then endeNach v.frist.jahre a else e)
     (endeNach v.frist.jahre v.beginn)
 
-/-- Letzter Tag, an dem die Forderung noch nicht verjährt ist: das Fristende nach Anerkenntnissen,
-    nach § 1494 Abs 3 nie früher als zwei Jahre nach Wegfall des Hindernisses. Bei noch fortdauerndem
-    Hindernis (`Hindernis.dauertAn`) steht das Fristende nicht fest (`none`). Die Rechtsfolgen treten
-    erst mit Ablauf dieses Tages ein (§ 903 Satz 2). -/
-def ende (v : Sachverhalt) : Option Tag :=
+/-- `endeNachAnerkenntnisMit` ohne Hindernis und ohne den Karfreitag als freien Tag. -/
+def endeNachAnerkenntnis (v : Sachverhalt) : Tag := endeNachAnerkenntnisMit v false 0
+
+/-- Rechnerisches Ende in einer Lesart zum Karfreitag. Nach weggefallenem Hindernis zählen Anerkenntnisse
+    auch während der Ablaufhemmung, und das Ende liegt nie vor dem ohne Hindernis (§ 1494 Abs 3). -/
+def endeRechnerisch (v : Sachverhalt) (karfreitagFrei : Bool) : Option Tag :=
   match v.hindernis with
-  | .keines => some (endeNachAnerkenntnis v)
-  | .weggefallen w => some (max (endeNachAnerkenntnis v) (endeNach 2 w))
+  | .keines => some (endeNachAnerkenntnisMit v karfreitagFrei 0)
+  | .weggefallen w => some (max (endeNachAnerkenntnisMit v karfreitagFrei 0)
+      (max (endeNachAnerkenntnisMit v karfreitagFrei (endeNach 2 w)) (endeNach 2 w)))
   | .dauertAn => none
+
+/-- **Rechnerisches** Ende der Frist: nach den Anerkenntnissen, nach § 1494 Abs 3 nie früher als zwei Jahre
+    nach Wegfall des Hindernisses, selbst nicht an einen Werktag verschoben (dafür `letzterTag`). Bei noch
+    fortdauerndem Hindernis (`Hindernis.dauertAn`) steht es nicht fest (`none`). -/
+def ende (v : Sachverhalt) : Option Tag := endeRechnerisch v false
+
+/-- **§ 903 Satz 3 ABGB, Art 5 EuFrÜb:** Letzter Tag, an dem die Forderung noch nicht verjährt ist: das
+    rechnerische Ende, an einem freien Tag der nächste Werktag. Das frühe Ende rechnet ohne den Karfreitag
+    als freien Tag, das späte mit ihm. `none` wie `ende`. -/
+def letzterTag (v : Sachverhalt) : Option Ende :=
+  (endeRechnerisch v false).bind fun f =>
+    (endeRechnerisch v true).map fun s => Ende.aus (verschoben v false f) (verschoben v true s)
+
+/-- Bei fortdauerndem Hindernis: das verschobene Ende der Grundfrist, bis zu dem die Frist jedenfalls läuft. -/
+def grundEnde (v : Sachverhalt) : Tag := verschoben v false (endeNachAnerkenntnis v)
 
 /-- § 1497 Satz 1 zweiter Teil und Satz 2: Die Klage unterbricht die Verjährung, wenn sie vor dem
     Verlauf der Frist erhoben und gehörig fortgesetzt wird und nicht rechtskräftig für unstatthaft
@@ -308,14 +355,12 @@ def klageWirkt (v : Sachverhalt) : Grundlagen.Wertung.Wertung :=
   | some k =>
       if v.klageUnstatthaft then .nein
       else
-        match ende v with
+        match letzterTag v with
         | some e =>
-            Grundlagen.Wertung.Wertung.und
-              (Grundlagen.Wertung.Wertung.ofBool (decide (k ≤ e)))
-              v.klageGehoerigFortgesetzt
+            Grundlagen.Wertung.Wertung.und (e.rechtzeitig k) v.klageGehoerigFortgesetzt
         | none =>
             Grundlagen.Wertung.Wertung.und
-              (if k ≤ endeNachAnerkenntnis v then .ja else .offen)
+              (if k ≤ grundEnde v then .ja else .offen)
               v.klageGehoerigFortgesetzt
 
 /-- Stand der Verjährung am Tag `heute`. -/
@@ -328,12 +373,15 @@ inductive Stand where
       § 1501). -/
   | verjaehrt
   /-- § 1497 (OGH RS0034849): Rechtzeitige, nicht unstatthafte Klage liegt vor, aber die gehörige
-      Fortsetzung (`klageGehoerigFortgesetzt`) oder bei fortdauerndem Hindernis die Rechtzeitigkeit
-      der Klage ist offen; ob die Klage unterbricht, ist nicht entschieden (AP 177). -/
+      Fortsetzung (`klageGehoerigFortgesetzt`) oder die Rechtzeitigkeit der Klage (fortdauerndes
+      Hindernis, offenes Ende in `letzterTag`) ist offen; ob die Klage unterbricht, ist nicht entschieden (AP 177). -/
   | klageFortsetzungOffen
   /-- § 1494 Abs 3: Die Grundfrist ist abgelaufen, aber das Hindernis dauert noch an; der Wegfall
       steht nicht fest, die Verjährung ist daher offen (nie still `verjaehrt`). -/
   | hindernisDauertAn
+  /-- Der Tag liegt nach dem frühen und nicht nach dem späten Ende von `letzterTag` (Karfreitag): ob
+      verjährt ist, ist offen. -/
+  | fristendeOffen
   deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `Stand`: `klageFortsetzungOffen` liegt unterhalb jedes Standes. -/
@@ -346,9 +394,9 @@ def stand (v : Sachverhalt) (heute : Tag) : Stand :=
   | .ja => .durchKlageUnterbrochen
   | .offen => .klageFortsetzungOffen
   | .nein =>
-      match ende v with
-      | some e => if heute ≤ e then .laeuft else .verjaehrt
-      | none => if heute ≤ endeNachAnerkenntnis v then .laeuft else .hindernisDauertAn
+      match letzterTag v with
+      | some e => if heute ≤ e.frueh then .laeuft else if e.spaet < heute then .verjaehrt else .fristendeOffen
+      | none => if heute ≤ grundEnde v then .laeuft else .hindernisDauertAn
 
 /-- Ausgang eines Verfahrens über die Forderung. -/
 inductive Ausgang where
@@ -359,13 +407,16 @@ inductive Ausgang where
   /-- Verjährt, aber nicht eingewendet (oder auf die Einrede verzichtet): Das Gericht nimmt nach
       § 1501 keinen Bedacht darauf. -/
   | verjaehrtNichtEingewendet
-  /-- § 1497 (OGH RS0034849): Das Fristende ist überschritten, eine rechtzeitige, nicht unstatthafte
-      Klage wurde erhoben, aber die gehörige Fortsetzung (`klageGehoerigFortgesetzt`) ist offen; ob die
+  /-- § 1497 (OGH RS0034849): Die Frist ist überschritten, eine nicht unstatthafte Klage wurde erhoben,
+      aber die gehörige Fortsetzung (`klageGehoerigFortgesetzt`) oder die Rechtzeitigkeit der Klage
+      (fortdauerndes Hindernis, offenes Ende in `letzterTag`) ist offen; ob die
       Forderung verjährt ist oder durch Klage unterbrochen wurde, ist nicht entschieden (AP 177). -/
   | klageFortsetzungOffen
   /-- § 1494 Abs 3: Die Grundfrist ist überschritten, aber das Hindernis dauert noch an; die
       Verjährung steht nicht fest (offen, nie still verjährt). -/
   | hindernisDauertAn
+  /-- Wie `Stand.fristendeOffen`: ob die Frist am Tag `heute` abgelaufen ist, ist offen. -/
+  | fristendeOffen
   deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `Ausgang`: `klageFortsetzungOffen` liegt unterhalb jedes Ausgangs. -/
@@ -383,9 +434,10 @@ def ausgang (v : Sachverhalt) (heute : Tag) (eingewendet verzichtNachEintritt : 
                   else .verjaehrtNichtEingewendet
   | .hindernisDauertAn => .hindernisDauertAn
   | .klageFortsetzungOffen =>
-      match ende v with
-      | some e => if heute ≤ e then .nichtVerjaehrt else .klageFortsetzungOffen
-      | none => if heute ≤ endeNachAnerkenntnis v then .nichtVerjaehrt else .klageFortsetzungOffen
+      match letzterTag v with
+      | some e => if heute ≤ e.frueh then .nichtVerjaehrt else .klageFortsetzungOffen
+      | none => if heute ≤ grundEnde v then .nichtVerjaehrt else .klageFortsetzungOffen
+  | .fristendeOffen => .fristendeOffen
   | _ => .nichtVerjaehrt
 
 /-! ## § 1502: Verzicht im Voraus und längere Fristen -/
@@ -427,23 +479,32 @@ theorem ahg_ohne_hemmung_ist_1489 (v : AHG.Haftung.Verjaehrung) (d : Datum) (r :
   show min _ _ = (plusJahre d 3).toTag
   exact Nat.min_eq_left (Nat.le_trans h10 (Nat.le_trans (Nat.le_add_right _ _) h10'))
 
+/-- Hilfssatz: `letzterTag` und `grundEnde` lesen nur Frist, Beginn, Anerkenntnisse, Hindernis und Regel. -/
+theorem letzterTag_congr {v v' : Sachverhalt} (hf : v.frist = v'.frist) (hb : v.beginn = v'.beginn)
+    (ha : v.anerkenntnisse = v'.anerkenntnisse) (hw : v.hindernis = v'.hindernis) (hr : v.regel = v'.regel) :
+    letzterTag v = letzterTag v' ∧ grundEnde v = grundEnde v' := by
+  have hv : verschoben v = verschoben v' := by
+    funext kf t; simp [verschoben, hr]
+  have hm : endeNachAnerkenntnisMit v = endeNachAnerkenntnisMit v' := by
+    funext kf m; simp [endeNachAnerkenntnisMit, hv, hf, hb, ha]
+  have he : endeRechnerisch v = endeRechnerisch v' := by
+    funext kf; simp only [endeRechnerisch, hm, hw]
+  exact ⟨by simp only [letzterTag, he, hv], by simp only [grundEnde, endeNachAnerkenntnis, hv, hm]⟩
+
 /-- **Satz (Monotonie von `klageWirkt`, AP 177).** -/
 theorem klageWirkt_mono {v v' : Sachverhalt} (h : v.Verfeinert v') :
     Grundlagen.Wertung.Wertung.Verfeinert (klageWirkt v) (klageWirkt v') := by
-  obtain ⟨hf, hb, ha, hw, hk, hgf, hu⟩ := h
-  have hena : endeNachAnerkenntnis v = endeNachAnerkenntnis v' := by
-    simp [endeNachAnerkenntnis, hf, hb, ha]
-  have hende : ende v = ende v' := by
-    simp [ende, hena, hw]
+  obtain ⟨hf, hb, ha, hw, hk, hgf, hu, hr⟩ := h
+  have ⟨hl, hg⟩ := letzterTag_congr hf hb ha hw hr
   unfold klageWirkt
-  rw [← hk, ← hende, ← hena, ← hu]
+  rw [← hk, ← hl, ← hg, ← hu]
   cases v.klage with
   | none => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
   | some k =>
     cases v.klageUnstatthaft with
     | true => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
     | false =>
-      cases ende v with
+      cases letzterTag v with
       | some e =>
         exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hgf
       | none =>
@@ -466,25 +527,21 @@ theorem klageWirkt_offen_nie_ja (v : Sachverhalt) (ho : v.klageGehoerigFortgeset
     | true => simp
     | false =>
       rw [ho]
-      cases ende v with
+      cases letzterTag v with
       | some e =>
-        cases h : decide (k ≤ e) <;>
-          simp [h, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+        cases h : e.rechtzeitig k <;> simp [h, Grundlagen.Wertung.Wertung.und]
       | none =>
-        by_cases hle : k ≤ endeNachAnerkenntnis v <;>
+        by_cases hle : k ≤ grundEnde v <;>
           simp [hle, Grundlagen.Wertung.Wertung.und]
 
 /-- **Satz (Monotonie von `stand`, AP 177).** -/
 theorem stand_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag) :
     (stand v heute).Verfeinert (stand v' heute) := by
   have hkw := klageWirkt_mono h
-  obtain ⟨hf, hb, ha, hw, _, _, _⟩ := h
-  have hena : endeNachAnerkenntnis v = endeNachAnerkenntnis v' := by
-    simp [endeNachAnerkenntnis, hf, hb, ha]
-  have hende : ende v = ende v' := by
-    simp [ende, hena, hw]
+  obtain ⟨hf, hb, ha, hw, _, _, _, hr⟩ := h
+  have ⟨hl, hg⟩ := letzterTag_congr hf hb ha hw hr
   unfold stand Stand.Verfeinert
-  rw [← hende, ← hena]
+  rw [← hl, ← hg]
   rcases hkw with ho | heq
   · simp [ho]
   · simp [← heq]
@@ -507,7 +564,8 @@ theorem stand_offen_nie_unterbrochen (v : Sachverhalt) (heute : Tag)
   | offen => simp
   | nein =>
     dsimp only
-    cases ende v <;> dsimp only <;> split <;> simp
+    cases letzterTag v <;> dsimp only <;> repeat' split
+    all_goals simp
 
 /-- **Satz (Monotonie von `ausgang`, AP 177).** -/
 theorem ausgang_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
@@ -515,41 +573,30 @@ theorem ausgang_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
     (ausgang v heute eingewendet verzichtNachEintritt).Verfeinert
       (ausgang v' heute eingewendet verzichtNachEintritt) := by
   have hs := stand_mono h heute
-  obtain ⟨hf, hb, ha, hw, _, _, _⟩ := h
-  have hena : endeNachAnerkenntnis v = endeNachAnerkenntnis v' := by
-    simp [endeNachAnerkenntnis, hf, hb, ha]
-  have hende : ende v = ende v' := by
-    simp [ende, hena, hw]
+  obtain ⟨hf, hb, ha, hw, _, _, _, hr⟩ := h
+  have ⟨hl, hg⟩ := letzterTag_congr hf hb ha hw hr
   unfold ausgang Ausgang.Verfeinert
-  rw [← hende, ← hena]
+  rw [← hl, ← hg]
   rcases hs with ho | heq
   · simp only [ho]
-    cases he : ende v with
+    cases he : letzterTag v with
     | some e =>
-      by_cases hle : heute ≤ e
+      by_cases hle : heute ≤ e.frueh
       · simp only [hle, ↓reduceIte]
-        have hnv : stand v' heute ≠ .verjaehrt ∧ stand v' heute ≠ .hindernisDauertAn := by
+        have hnv : stand v' heute = .laeuft ∨ stand v' heute = .durchKlageUnterbrochen ∨
+            stand v' heute = .klageFortsetzungOffen := by
           unfold stand
-          cases klageWirkt v' <;> simp [← hende, he, hle]
-        cases hst' : stand v' heute with
-        | verjaehrt => exact absurd hst' hnv.1
-        | hindernisDauertAn => exact absurd hst' hnv.2
-        | klageFortsetzungOffen => simp
-        | laeuft => simp
-        | durchKlageUnterbrochen => simp
+          cases klageWirkt v' <;> simp [← hl, he, hle]
+        rcases hnv with hst | hst | hst <;> simp [hst]
       · simp [hle]
     | none =>
-      by_cases hle : heute ≤ endeNachAnerkenntnis v
+      by_cases hle : heute ≤ grundEnde v
       · simp only [hle, ↓reduceIte]
-        have hnv : stand v' heute ≠ .verjaehrt ∧ stand v' heute ≠ .hindernisDauertAn := by
+        have hnv : stand v' heute = .laeuft ∨ stand v' heute = .durchKlageUnterbrochen ∨
+            stand v' heute = .klageFortsetzungOffen := by
           unfold stand
-          cases klageWirkt v' <;> simp [← hende, ← hena, he, hle]
-        cases hst' : stand v' heute with
-        | verjaehrt => exact absurd hst' hnv.1
-        | hindernisDauertAn => exact absurd hst' hnv.2
-        | klageFortsetzungOffen => simp
-        | laeuft => simp
-        | durchKlageUnterbrochen => simp
+          cases klageWirkt v' <;> simp [← hl, ← hg, he, hle]
+        rcases hnv with hst | hst | hst <;> simp [hst]
       · simp [hle]
   · simp [← heq]
 
@@ -563,13 +610,13 @@ theorem ausgang_bestimmt_bleibt {v v' : Sachverhalt} (h : v.Verfeinert v') (heut
   · exact absurd ho hb
   · exact heq.symm
 
-/-- Befund (§ 1497): Eine Klage wirkt nur, wenn sie spätestens am feststehenden Fristende (oder bei
+/-- Befund (§ 1497): Eine Klage wirkt nur, wenn sie spätestens am frühen Ende von `letzterTag` (oder bei
     fortdauerndem Hindernis spätestens am Ende der Grundfrist) erhoben wurde. -/
 theorem klage_wirkt_nur_rechtzeitig (v : Sachverhalt) (h : klageWirkt v = .ja) :
     ∃ k, v.klage = some k ∧
-      match ende v with
-      | some e => k ≤ e
-      | none => k ≤ endeNachAnerkenntnis v := by
+      match letzterTag v with
+      | some e => k ≤ e.frueh
+      | none => k ≤ grundEnde v := by
   unfold klageWirkt at h
   cases hk : v.klage with
   | none => simp [hk] at h
@@ -579,46 +626,58 @@ theorem klage_wirkt_nur_rechtzeitig (v : Sachverhalt) (h : klageWirkt v = .ja) :
     | true => simp [hu] at h
     | false =>
       simp only [hu, Bool.false_eq_true, ↓reduceIte] at h
-      cases he : ende v with
+      cases he : letzterTag v with
       | some e =>
         simp only [he] at h
-        by_cases hle : k ≤ e
-        · exact ⟨k, rfl, hle⟩
-        · simp [hle, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und] at h
+        refine ⟨k, rfl, ?_⟩
+        show k ≤ e.frueh
+        cases e with
+        | am t =>
+          by_cases hle : k ≤ t
+          · exact hle
+          · simp [Ende.rechtzeitig, hle, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und] at h
+        | offen f s =>
+          by_cases hle : k ≤ f
+          · exact hle
+          · cases hgf : v.klageGehoerigFortgesetzt <;> by_cases hs : s < k <;>
+              simp [Ende.rechtzeitig, hle, hs, hgf, Grundlagen.Wertung.Wertung.und] at h
       | none =>
         simp only [he] at h
-        by_cases hle : k ≤ endeNachAnerkenntnis v
+        by_cases hle : k ≤ grundEnde v
         · exact ⟨k, rfl, hle⟩
         · cases hgf : v.klageGehoerigFortgesetzt <;>
             simp [hle, hgf, Grundlagen.Wertung.Wertung.und] at h
 
-/-- Befund (§ 1497 Satz 1): Verjährt ist nur, wenn keine wirksame Klage vorliegt (`klageWirkt v = .nein`),
-    das Fristende feststeht und überschritten ist. -/
+/-- Befund (§ 1497 Satz 1): Verjährt ist nur, wenn keine wirksame Klage vorliegt (`klageWirkt v = .nein`)
+    und auch das späte Ende von `letzterTag` überschritten ist. -/
 theorem verjaehrt_nur_ohne_klage (v : Sachverhalt) (heute : Tag) (h : stand v heute = .verjaehrt) :
-    klageWirkt v = .nein ∧ ∃ e, ende v = some e ∧ e < heute := by
+    klageWirkt v = .nein ∧ ∃ e, letzterTag v = some e ∧ e.frueh < heute ∧ e.spaet < heute := by
   unfold stand at h
   cases hkw : klageWirkt v with
   | ja => simp [hkw] at h
   | offen => simp [hkw] at h
   | nein =>
     simp only [hkw] at h
-    cases he : ende v with
+    cases he : letzterTag v with
     | none =>
       simp only [he] at h
       split at h <;> simp at h
     | some e =>
       simp only [he] at h
-      by_cases h2 : heute ≤ e
+      by_cases h2 : heute ≤ e.frueh
       · simp [h2] at h
-      · exact ⟨rfl, e, rfl, Nat.lt_of_not_le h2⟩
+      · by_cases h3 : e.spaet < heute
+        · exact ⟨rfl, e, rfl, Nat.lt_of_not_le h2, h3⟩
+        · simp [h2, h3] at h
 
 /-- Befund: Ist die Forderung am Tag `heute` verjährt, ist sie es an jedem späteren Tag (ohne dass sich
     der Sachverhalt ändert). -/
 theorem verjaehrt_bleibt (v : Sachverhalt) (heute heute' : Tag) (h : heute ≤ heute')
     (hv : stand v heute = .verjaehrt) : stand v heute' = .verjaehrt := by
-  obtain ⟨h1, e, he, h2⟩ := verjaehrt_nur_ohne_klage v heute hv
-  have h3 : ¬ heute' ≤ e := Nat.not_le.mpr (Nat.lt_of_lt_of_le h2 h)
-  simp [stand, h1, he, h3]
+  obtain ⟨h1, e, he, h2, h3⟩ := verjaehrt_nur_ohne_klage v heute hv
+  have h4 : ¬ heute' ≤ e.frueh := Nat.not_le.mpr (Nat.lt_of_lt_of_le h2 h)
+  have h5 : e.spaet < heute' := Nat.lt_of_lt_of_le h3 h
+  simp [stand, h1, he, h4, h5]
 
 /-- Befund (§ 1494 Abs 3): Solange ein Hindernis andauert (`Hindernis.dauertAn`), ist die Forderung nie
     verjährt (weder in `stand` noch in `ausgang`), auch nach Ablauf der Grundfrist. -/
@@ -626,7 +685,7 @@ theorem dauertAn_nie_verjaehrt (v : Sachverhalt) (heute : Tag) (hd : v.hindernis
     stand v heute ≠ .verjaehrt ∧
     ∀ e z, ausgang v heute e z ≠ .verjaehrtUndEingewendet ∧
       ausgang v heute e z ≠ .verjaehrtNichtEingewendet := by
-  have he : ende v = none := by simp [ende, hd]
+  have he : letzterTag v = none := by simp [letzterTag, endeRechnerisch, hd]
   have hs : stand v heute ≠ .verjaehrt := by
     unfold stand
     cases klageWirkt v <;> simp [he]
@@ -639,6 +698,7 @@ theorem dauertAn_nie_verjaehrt (v : Sachverhalt) (heute : Tag) (hd : v.hindernis
   | klageFortsetzungOffen =>
     simp only [he]
     split <;> simp
+  | fristendeOffen => simp
   | laeuft => simp
   | durchKlageUnterbrochen => simp
 
@@ -649,7 +709,8 @@ theorem ohne_einwendung_nie_abgewiesen (v : Sachverhalt) (heute : Tag) (verzicht
   split
   · simp
   · simp
-  · cases ende v <;> dsimp only <;> split <;> simp
+  · cases letzterTag v <;> dsimp only <;> split <;> simp
+  · simp
   · simp
 
 /-- Befund (§ 1501): Eine Abweisung wegen Verjährung setzt voraus, dass die Forderung verjährt ist und
@@ -665,36 +726,106 @@ theorem abweisung_braucht_einwendung (v : Sachverhalt) (heute : Tag) (e z : Bool
   · simp at h
   · split at h <;> split at h <;> simp at h
   · simp at h
+  · simp at h
 
 /-- Befund (§ 1494 Abs 3): Die Hemmung (Ablaufhemmung) verkürzt die Frist nie. -/
 theorem hemmung_nie_verkuerzt (v : Sachverhalt) (w : Datum) :
     ∃ e0 ew, ende { v with hindernis := .keines } = some e0 ∧
       ende { v with hindernis := .weggefallen w } = some ew ∧ e0 ≤ ew := by
-  refine ⟨endeNachAnerkenntnis v, max (endeNachAnerkenntnis v) (endeNach 2 w), rfl, rfl, ?_⟩
-  exact Nat.le_max_left _ _
+  exact ⟨_, _, rfl, rfl, Nat.le_max_left _ _⟩
 
 /-- Befund (§ 1494 Abs 3): Mit Hemmung endet die Frist nicht vor zwei Jahren nach Wegfall des
     Hindernisses. -/
 theorem hemmung_zwei_jahre (v : Sachverhalt) (w : Datum) :
     ∃ ew, ende { v with hindernis := .weggefallen w } = some ew ∧ endeNach 2 w ≤ ew := by
-  exact ⟨max (endeNachAnerkenntnis v) (endeNach 2 w), rfl, Nat.le_max_right _ _⟩
+  exact ⟨_, rfl, Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_right _ _)⟩
 
-/-- Befund (§ 1497): Ein Anerkenntnis nach dem Ende der Frist (ohne Hemmung) ändert das Fristende nicht:
-    es belebt die verjährte Forderung im Modell nicht. -/
+/-- Befund (§ 1497): Ein Anerkenntnis nach dem verschobenen Ende der Frist (ohne Hindernis) ändert das
+    Ende nicht: es belebt die verjährte Forderung im Modell nicht. -/
 theorem anerkenntnis_nach_ablauf_wirkungslos (v : Sachverhalt) (a : Datum)
     (h0 : v.anerkenntnisse = []) (hw : v.hindernis = .keines)
-    (h : endeNach v.frist.jahre v.beginn < a.toTag) :
+    (h : verschoben v false (endeNach v.frist.jahre v.beginn) < a.toTag) :
     ende { v with anerkenntnisse := [a] } = ende v := by
-  have : ¬ a.toTag ≤ endeNach v.frist.jahre v.beginn := Nat.not_le.mpr h
-  simp [ende, endeNachAnerkenntnis, hw, h0, this]
+  have : ¬ a.toTag ≤ verschoben { v with anerkenntnisse := [a] } false (endeNach v.frist.jahre v.beginn) :=
+    Nat.not_le.mpr h
+  simp only [verschoben] at this
+  simp [verschoben, ende, endeRechnerisch, endeNachAnerkenntnisMit, hw, h0, this]
 
-/-- Befund (§ 1497): Ein Anerkenntnis, das spätestens am Endtag abgegeben wird, lässt die Frist neu
-    beginnen: Das neue Ende ist `endeNach` ab dem Anerkenntnis. -/
+/-- Befund (§ 1497): Ein Anerkenntnis, das spätestens am rechnerischen Endtag abgegeben wird, lässt die
+    Frist neu beginnen: Das neue Ende ist `endeNach` ab dem Anerkenntnis. -/
 theorem anerkenntnis_rechtzeitig (v : Sachverhalt) (a : Datum)
     (hw : v.hindernis = .keines)
     (h : a.toTag ≤ endeNach v.frist.jahre v.beginn) :
     ende { v with anerkenntnisse := [a] } = some (endeNach v.frist.jahre a) := by
-  simp [ende, endeNachAnerkenntnis, hw, h]
+  have : a.toTag ≤ verschoben { v with anerkenntnisse := [a] } false (endeNach v.frist.jahre v.beginn) :=
+    Nat.le_trans h (verschiebe_nie_frueher _ _ _ _)
+  simp only [verschoben] at this
+  simp [verschoben, ende, endeRechnerisch, endeNachAnerkenntnisMit, hw, this]
+
+/-! ## Ende an einem freien Tag -/
+
+/-- Befund (§ 903 Satz 3, Art 5): Das frühe Ende von `letzterTag` liegt nie vor dem rechnerischen. -/
+theorem letzterTag_nie_vor_rechnerisch (v : Sachverhalt) (t : Tag) (e : Ende)
+    (ht : ende v = some t) (he : letzterTag v = some e) : t ≤ e.frueh := by
+  have hf : ∀ a b : Tag, (Ende.aus a b).frueh = a := by
+    intro a b; unfold Ende.aus; split <;> rfl
+  unfold ende at ht
+  simp only [letzterTag, ht, Option.bind_some, Option.map_eq_some_iff] at he
+  obtain ⟨_, _, rfl⟩ := he
+  rw [hf]; exact verschiebe_nie_frueher _ _ _ _
+
+example : tagNr 2026 12 5 ≤ (Ende.am (tagNr 2026 12 7)).frueh :=
+  letzterTag_nie_vor_rechnerisch
+    { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines }
+    (tagNr 2026 12 5) (.am (tagNr 2026 12 7)) (by decide) (by decide)
+
+/-- **Samstag:** Beginn am 5. Dezember 2023, drei Jahre enden rechnerisch am Samstag, 5. Dezember 2026. Die
+    Klage am Montag, 7. Dezember, wirkt noch (bei gehöriger Fortsetzung), die am Dienstag nicht (der 8. ist
+    ein Feiertag, aber das Ende war schon der Montag). Ohne Verschiebung (`regel := .keine`, etwa nach
+    abweichender Vereinbarung) wäre schon der Montag zu spät. -/
+theorem samstag_klage_am_montag :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines,
+                             klageGehoerigFortgesetzt := .ja }
+    ende v = some (tagNr 2026 12 5) ∧ letzterTag v = some (.am (tagNr 2026 12 7)) ∧
+    klageWirkt { v with klage := some (tagNr 2026 12 7) } = .ja ∧
+    klageWirkt { v with klage := some (tagNr 2026 12 8) } = .nein ∧
+    klageWirkt { v with klage := some (tagNr 2026 12 7), regel := .keine } = .nein ∧
+    stand v (tagNr 2026 12 7) = .laeuft ∧ stand v (tagNr 2026 12 8) = .verjaehrt := by
+  decide
+
+/-- **Karfreitag:** Drei Jahre ab dem 26. März 2024 enden am Karfreitag 2027. Ohne ihn ist das der letzte
+    Tag, mit ihm der Dienstag nach Ostern; dazwischen ist alles offen. -/
+theorem karfreitag_ende_offen :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2024, 3, 26⟩, hindernis := .keines,
+                             klageGehoerigFortgesetzt := .ja }
+    letzterTag v = some (.offen (tagNr 2027 3 26) (tagNr 2027 3 30)) ∧
+    stand v (tagNr 2027 3 26) = .laeuft ∧ stand v (tagNr 2027 3 30) = .fristendeOffen ∧
+    ausgang v (tagNr 2027 3 30) true false = .fristendeOffen ∧
+    stand v (tagNr 2027 3 31) = .verjaehrt ∧
+    klageWirkt { v with klage := some (tagNr 2027 3 30) } = .offen ∧
+    klageWirkt { v with klage := some (tagNr 2027 3 31) } = .nein := by
+  decide
+
+/-- **Anerkenntnis nach dem Samstag-Ende:** Am Sonntag oder Montag läuft die Frist noch, das Anerkenntnis
+    unterbricht; am Dienstag nicht mehr. Fällt das Ende auf den Karfreitag, ist ein Anerkenntnis am Dienstag
+    nach Ostern in seiner Wirkung offen. -/
+theorem anerkenntnis_bis_zum_verschobenen_ende :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩, hindernis := .keines }
+    ende { v with anerkenntnisse := [⟨2026, 12, 6⟩] } = some (tagNr 2029 12 6) ∧
+    ende { v with anerkenntnisse := [⟨2026, 12, 7⟩] } = some (tagNr 2029 12 7) ∧
+    ende { v with anerkenntnisse := [⟨2026, 12, 8⟩] } = some (tagNr 2026 12 5) ∧
+    stand { v with beginn := ⟨2024, 3, 26⟩, anerkenntnisse := [⟨2027, 3, 30⟩] } (tagNr 2027 3 31)
+      = .fristendeOffen := by
+  decide
+
+/-- **Anerkenntnis während der Ablaufhemmung** (§§ 1494 Abs 3, 1497): Hindernis am 1. Jänner 2026
+    weggefallen, die Frist läuft bis Jänner 2028; ein Anerkenntnis am 1. Juni 2027 lässt drei Jahre neu
+    beginnen. -/
+theorem anerkenntnis_waehrend_ablaufhemmung :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 12, 5⟩,
+                             hindernis := .weggefallen ⟨2026, 1, 1⟩, anerkenntnisse := [⟨2027, 6, 1⟩] }
+    ende v = some (tagNr 2030 6 1) ∧ stand v (tagNr 2028 6 1) = .laeuft := by
+  decide
 
 /-- Befund (§ 1502): Eine längere als die gesetzliche Frist ist nie wirksam vereinbar. -/
 theorem verlaengerung_nie_wirksam (g n : Nat) (z : Bool) (h : g < n) :
@@ -747,7 +878,7 @@ example :
     ausgang v' (tagNr 2026 12 5) true false = ausgang v (tagNr 2026 12 5) true false := by
   intro v v'
   have hv : v.Verfeinert v' :=
-    ⟨rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl⟩
+    ⟨rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl⟩
   exact ⟨klageWirkt_bestimmt_bleibt hv (by decide),
          stand_bestimmt_bleibt hv _ (by decide),
          ausgang_bestimmt_bleibt hv _ _ _ (by decide)⟩
@@ -763,7 +894,7 @@ example :
     20. November 2026, verlängert das Ende auf den 15. September 2029; ein Anerkenntnis am
     1. Dezember 2026 (nach dem Ende) nicht; zwei Anerkenntnisse nacheinander verlängern zweimal;
     das Recht eines Minderjährigen ohne Vertreter, der am 1. Jänner 2026 handlungsfähig wird, hält die
-    Frist bis 1. Jänner 2028 offen. -/
+    Frist rechnerisch bis 1. Jänner 2028 offen (letzter Tag: 3. Jänner). -/
 theorem anerkenntnis_beispiele :
     let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩, hindernis := .keines }
     ende { v with anerkenntnisse := [⟨2026, 9, 15⟩] } = some (tagNr 2029 9 15) ∧
