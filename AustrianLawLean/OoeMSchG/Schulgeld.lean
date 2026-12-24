@@ -37,15 +37,21 @@ gibt `ermaessigungNachStammfassung` `none` aus.
 
 ## Rechtsprechung
 
-Abfrage im RIS am 23. Dezember 2026 (Justiz, Vwgh, Vfgh, Lvwg; Norm „Oö. Musikschulgesetz“ und „Musikschulgesetz“, Land Oberösterreich,
-Lvwg mit Bundesland gesetzt): keine Treffer.
+Abfrage im RIS am 23. Dezember 2026 (Vwgh, Norm ‚OÖ MusikschulG §2‘ und Suchworte): Zur Ermäßigung oder zum Erlass ist
+in den Treffern nichts entschieden.
+
+* VwGH 21. 7. 1998, 97/14/0056 (Rechtssatz, `ECLI:AT:VWGH:1998:1997140056.X03`): »Daß die Landesmusikschule
+  Peuerbach als Betrieb gewerblicher Art einer Körperschaft öffentlichen Rechts anzusehen ist, ergibt sich daraus,
+  daß sie nach § 2 Abs 5 OÖ MusikschulG 1977 nachhaltig Einnahmen (Schulgeld) erzielt.« Er betrifft die
+  Kommunalsteuer, nicht die Ermäßigung.
+* Zwei weitere Rechtssätze zum Gesetz betreffen Gebühren (VwGH 97/16/0027, 86/16/0067).
 
 ## Befunde
 
 * **Ohne Antrag keine Ermäßigung nach § 2 Abs 5 (`ohne_antrag_nein`):** ausgewiesen; Lesart: Antrag als Voraussetzung.
 -/
 
--- Modultabelle: § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), Rechtsprechung: keine Treffer | ausgewiesene Sätze zum Antrag
+-- Modultabelle: § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag
 
 namespace AustrianLawLean.OoeMSchG.Schulgeld
 

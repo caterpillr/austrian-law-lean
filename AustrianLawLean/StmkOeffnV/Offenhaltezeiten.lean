@@ -1,6 +1,8 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.OeZG.Landesverbund
 
 /-!
 # Steiermark: Steiermärkische Öffnungszeitenverordnung 2008 (§§ 1 bis 9)
@@ -34,6 +36,9 @@ geänderte Regel (§ 3 Abs 1 Wallfahrtsorte, § 7 Veranstaltungen) `offen`. Die 
 * **§ 3 Abs 1 Stmk** (Auszug): „In den Wallfahrtsorten […] dürfen vom 1. Mai bis 30. September die Verkaufsstellen für
   Ansichtskarten, Reiseandenken, Devotionalien und dergleichen an Samstagen (werktags) bis 19.00 Uhr offen gehalten
   werden.“
+* **§ 3 Abs 2 Stmk** (Auszug): In den dort genannten Wallfahrtsorten ‚während der Wallfahrtszeit‘ der Handel mit
+  Reiseproviant, Erfrischungen, Spielzeug, Kerzen, religiösem Schmuck, Naturblumen, Ansichtskarten, Fotoartikeln und
+  Reiseandenken an Sonn- und Feiertagen innerhalb von 8 bis 18 Uhr, ‚begrenzt mit acht Stunden‘.
 * **§ 3 Abs 3 Stmk** (Auszug): „… 1. der Benediktinerabtei Seckau: […] an Sonn- und Feiertagen in der Zeit vom 1. November
   bis einschließlich Ostermontag von 9.30 bis 11 Uhr und in der übrigen Jahreszeit von 9.30 bis 11 Uhr und von 13 bis 16
   Uhr, 2. dem Stift Admont und dem Stift Vorau: […] an Sonn- und Feiertagen in der Zeit vom 1. April bis 30. September von
@@ -53,46 +58,57 @@ geänderte Regel (§ 3 Abs 1 Wallfahrtsorte, § 7 Veranstaltungen) `offen`. Die 
 
 ## Lesarten
 
-* **Ergänzen, nicht ersetzen:** Die Verordnung nennt Ausnahmen (§§ 1 bis 9). Das Modell gibt `ja` nur für Zeiten,
-  die sie erlaubt, und sonst `offen`. Ein `nein` gibt die Verordnung nicht aus.
-* **Werktag (Lesart):** „werktags“ und „Samstag (werktags)“ meinen Montag bis Samstag ohne Feiertag. Die Eingabe
-  `feiertag` trägt die Tatsache.
+* **Ergänzen, nicht ersetzen:** Die Verordnung nennt Ausnahmen (§§ 1 bis 9). Die Verordnung allein gibt `ja` oder
+  `offen`; ob eine Zeit sonst zulässig ist, sagt das ÖZG (`darfOffenSein`).
+* **Werktag:** ‚werktags‘ und ‚Samstag (werktags)‘ meinen Montag bis Samstag ohne Feiertag (§ 7 Abs 2 ARG, aus dem
+  Datum gerechnet).
 * **Bäckerei am Morgen:** § 1 Abs 1 erlaubt ab 5.30 Uhr; das Bundesrecht (§ 4 Abs 2 ÖZG) gibt dasselbe. Das Modell
-  nimmt den Zeitraum 5.30 bis 5.59 Uhr.
+  nimmt den Zeitraum 5.30 bis 5.59 Uhr. Am 24. und 31. Dezember sagt § 6 ÖZG ‚von 6 Uhr‘; dort gibt die verbundene
+  Funktion für diese halbe Stunde `offen`.
+* **Naturblumen am Samstag (§ 1 Abs 3):** Ob der Zusatz ‚im Gelände oder am Eingang von Krankenhäusern‘ auch die
+  Naturblumen erfasst, ist offen. Das Modell liest ihn so; für Naturblumen anderswo gibt die verbundene Funktion
+  zwischen 18.00 und 19.30 Uhr `offen`.
 * **Ortslisten:** Die Gemeinden und Orte der §§ 3, 4, 6, 7 sind Tatsachen der Eingabe (`ort` und `gebietsListe`),
-  nicht aus dem Gesetz gelesen. `gebietsListe` wird für Wallfahrtsorte, Sportorte, Piber und Veranstaltungen gelesen;
-  Stifte, Ausflugsziele und Kirchenfeste sind durch `ort` bestimmt. § 7 gilt nur in den dort genannten Gebieten.
-* **Waren:** §§ 2 bis 7 erlauben nur den Verkauf der dort genannten Waren. Ob die angebotene Ware dazu gehört, ist die
-  Eingabe `warenImKatalog`; die Warenlisten selbst sind nicht modelliert.
-* **24. und 31. Dezember:** Die Verordnung nennt diese Tage (außer den Sonntagen des § 1 Abs 4) nicht; an Werktagen
-  regelt sie das Öffnungszeitengesetz 2003 (§ 6). Das Modell gibt dort `offen`.
-* **„Begrenzt mit acht Stunden“:** Das Zeitfenster 8 bis 18 Uhr lässt jeden Zeitpunkt zu, aber die Öffnung ist auf acht
-  Stunden begrenzt. Das Modell prüft die Dauer des Tages (`dauerMinuten ≤ 480`); es prüft nicht, welche acht Stunden.
-* **§ 1 Abs 4 (Kerzen, Grablichter):** Der Zusatz „sofern diese Tage auf einen Sonntag fallen“ erfasst nach dem Satzbau
-  den 30. Oktober sowie den 23. und 24. Dezember; der 1. November steht für sich („eines jeden Jahres“).
-* **§ 9 (Kastanien):** Für Kastanien trägt „auch an Sonn- und Feiertagen“ nur die Sonntagsregel; Werktage sind
-  `offen` (Lesart, nicht entschieden).
+  nicht aus dem Gesetz gelesen. `gebietsListe` wird für Wallfahrtsorte, Sportorte, Piber, Fronleichnam und
+  Veranstaltungen gelesen; Stifte, Ausflugsziele und Kirchenfeste sind durch `ort` bestimmt.
+* **Waren:** §§ 2 bis 7 erlauben nur den Verkauf der dort genannten Waren (`warenImKatalog`); die Warenlisten selbst
+  sind nicht modelliert.
+* **Ostern (§ 3 Abs 3 Z 1, § 4 Z 2):** aus dem Datum gerechnet (`ARG.Feiertage.osterTag`); Ostermontag ist der Tag
+  nach dem Ostersonntag, der erste Sonntag nach Ostern sieben Tage nach ihm.
+* **Wallfahrtszeit (§ 3 Abs 2):** eine Tatsache der Eingabe (`wallfahrtszeit`); der Text bestimmt sie nicht näher.
+* **24. und 31. Dezember:** Die Verordnung nennt diese Tage nur für die Sonntage des § 1 Abs 4; an Werktagen
+  rechnet die verbundene Funktion das ÖZG (§ 6).
+* **Samstag, 24. oder 31. Dezember, Naturblumen:** § 1 Abs 3 nennt nur das Ende (19.30 Uhr). Liest man ihn auch für
+  diese Tage, erlaubt er jede frühere Zeit ab dem Öffnen; die verbundene Funktion gibt dort deshalb von 6 bis 19.30 Uhr
+  `offen`, soweit das ÖZG nicht ohnehin erlaubt.
+* **‚Begrenzt mit acht Stunden‘:** Das Zeitfenster 8 bis 18 Uhr lässt jeden Zeitpunkt zu, aber die Öffnung ist auf
+  acht Stunden begrenzt. Das Modell prüft die Dauer des Tages (`dauerMinuten ≤ 480`); es prüft nicht, welche acht
+  Stunden.
+* **§ 1 Abs 4 (Kerzen, Grablichter):** Der Zusatz ‚sofern diese Tage auf einen Sonntag fallen‘ erfasst nach dem
+  Satzbau den 30. Oktober sowie den 23. und 24. Dezember; der 1. November steht für sich (‚eines jeden Jahres‘).
+* **§ 9 (Kastanien):** ‚auch an Sonn- und Feiertagen‘ trägt sicher nur die Sonntage und Feiertage; ob das Fenster 8
+  bis 22 Uhr auch an Werktagen gilt, ist offen. Die verbundene Funktion gibt dort in den Stunden, die das ÖZG
+  nicht erlaubt, `offen`.
+
+## Rechtsprechung
+
+Abfrage im RIS am 23. Dezember 2026 (Vwgh, Vfgh, Justiz in Rechtssätzen und Entscheidungstexten, Lvwg; Suchworte
+‚Steiermärkische Öffnungszeitenverordnung‘): keine Treffer. Die Lesarten sind daher Lesarten.
 
 ## Nicht modelliert
 
-* Das Bundesrecht dazu (§§ 3 bis 6 ÖZG, auch der 24. und 31. Dezember) rechnet `OeZG.Offenhaltezeiten`; dieses Modul sagt nur, was die Landesverordnung erlaubt.
-* **§ 1 Abs 1 und Abs 2 (Wochen-Gesamtzeit 87,5 Stunden):** nicht modelliert; sie zählt nicht.
-* **§ 3 Abs 2 (Wallfahrtsorte an Sonn- und Feiertagen):** Die Wallfahrtszeit ist im Text nicht bestimmt; das Modell
-  gibt `offen`.
-* **§ 4 Z 2 zwischen 1. April und dem ersten Sonntag nach Ostern:** Ostern ist keine Eingabe; für April gibt das
-  Modell `offen`.
-* **§ 7 Z 1 (Fronleichnam):** Das Datum ist nicht berechnet; die Eingabe `veranstaltung` trägt es.
-* **§ 8 (Erzeugerverkauf):** Die sinngemäße Geltung der §§ 2 bis 6 für Erzeuger ist nicht modelliert.
-* **§ 10 (Beschäftigung):** nicht Offenhalten; nicht modelliert.
+* **§ 1 Abs 1 bis 3 (Wochen-Gesamtzeit 87,5 Stunden):** Wochensummen, kein Zeitpunkt.
+* **§ 8 (Erzeugerverkauf):** Die sinngemäße Geltung der §§ 2 bis 6 betrifft Erzeuger, die das ÖZG nicht als
+  Verkaufsstelle erfasst; kein eigenes Zeitfenster.
+* **§ 10 (Beschäftigung):** nicht Offenhalten.
 
 ## Befunde
 
-* Beim Offenhalten gibt das Modell nie `nein` aus (`nie_nein`).
-* Die Verordnung ist eine Sammlung von Ausnahmen an Sonn- und Feiertagen, Samstagen und an einzelnen Tagen. Für einen
-  allgemeinen Laden an einem gewöhnlichen Werktag sagt sie nichts; das Modell gibt dort `offen`.
+* Die Verordnung allein gibt nie `nein` aus (`stmk_verordnung_nie_nein`). Verboten ist eine Zeit erst nach dem ÖZG; das
+  entscheidet `darfOffenSein`.
 -/
 
--- Modultabelle: §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `nie_nein`
+-- Modultabelle: §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `stmk_verordnung_nie_nein`
 
 namespace AustrianLawLean.StmkOeffnV
 
@@ -141,24 +157,28 @@ inductive Ort where
   | kastanien
   /-- Handel mit Kerzen, Grablichtern oder Naturblumen (§ 1 Abs 4). -/
   | kerzen
+  /-- Naturblumen, die nicht am Krankenhaus verkauft werden (§ 1 Abs 3, Lesart). -/
+  | naturblumen
+  /-- Verkaufsstelle in Bad Aussee, Altaussee oder Grundlsee (§ 7 Z 1, Fronleichnam und folgender Sonntag). -/
+  | fronleichnamAusseerland
   deriving DecidableEq, Repr
 
 /-- Tatsachen, an die die Verordnung Zeiten knüpft. Keine Eingabe ist voreingestellt. -/
 structure Lage where
   /-- Art der Verkaufsstelle oder des Ortes. -/
   ort : Ort
-  /-- Gesetzlicher Feiertag (Werktag: nicht Feiertag). -/
-  feiertag : Bool
   /-- Der Ort steht in der Liste der jeweiligen Vorschrift (Wallfahrtsorte, Stifte, Sportorte, Ausflugsziele, Gebiete). -/
   gebietsListe : Bool
   /-- Sommerzeit nach dem Zeitzählungsgesetz (§ 6 Z 3). -/
   sommerzeit : Bool
-  /-- Eine Veranstaltung nach § 7 läuft am Tag (Fronleichnam, sportliche oder motorsportliche Veranstaltung). -/
+  /-- Eine sportliche oder motorsportliche Veranstaltung nach § 7 Z 2 läuft am Tag. -/
   veranstaltung : Bool
   /-- Öffnungsdauer des Tages in Minuten (für „begrenzt mit acht Stunden“). -/
   dauerMinuten : Nat
   /-- Die angebotene Ware gehört zu den Waren, für die die jeweilige Vorschrift (§§ 2 bis 7) den Verkauf erlaubt. -/
   warenImKatalog : Bool
+  /-- Die Wallfahrtszeit nach § 3 Abs 2 läuft. -/
+  wallfahrtszeit : Bool
 
 /-- Die Verordnung gilt seit 1. Jänner 2008 (§ 11). -/
 def gilt (stichtag : Datum) : Bool :=
@@ -181,7 +201,7 @@ def kerzenTag (d : Datum) : Bool :=
 
 /-- Werktag Montag bis Samstag, kein Feiertag: nur die Bäckerei (§ 1 Abs 1) ist hier geregelt. -/
 def werktagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
-  gilt stichtag && !l.feiertag && decide (stichtag.wochentag ≤ 5) && baeckereiFrueh l t
+  gilt stichtag && !(ARG.Feiertage.istFeiertag stichtag) && decide (stichtag.wochentag ≤ 5) && baeckereiFrueh l t
 
 /-- Monat und Tag als Zahl `MMTT` (1. Mai ist 501), damit Zeiträume über den Jahreswechsel einfach sind. -/
 def mmtt (d : Datum) : Nat := d.monat * 100 + d.tag
@@ -194,7 +214,7 @@ def imZeitraum (d : Datum) (von bis : Nat) : Bool :=
     1. Juni bis 30. September), § 3 Abs 1 (Wallfahrtsorte bis 19.00 Uhr, 1. Mai bis 30. September), sowie die
     Bäckerei. Die Zeit nach 18.00 Uhr ist die Erweiterung zum Bundesrecht. -/
 def samstagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
-  gilt stichtag && !l.feiertag &&
+  gilt stichtag && !(ARG.Feiertage.istFeiertag stichtag) &&
     ((baeckereiFrueh l t) ||
      (match l.ort with
       | .naturblumenKrankenhaus => Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) t
@@ -205,15 +225,36 @@ def samstagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
             && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) t
       | _ => false))
 
+/-- Ostersonntag des Jahres als Tageszahl, plus `n` Tage. -/
+def osterPlus (d : Datum) (n : Nat) : Nat := ARG.Feiertage.osterTag d.jahr + n
+
+/-- § 4 Z 2: Wintersaison vom 1. Dezember bis einschließlich dem ersten Sonntag nach Ostern. -/
+def winterSaison (d : Datum) : Bool :=
+  imZeitraum d 1201 1231 || decide (d.toTag ≤ osterPlus d 7)
+
+/-- § 3 Abs 3 Z 1: die Zeit vom 1. November bis einschließlich Ostermontag (Seckau: nur vormittags). -/
+def seckauWinter (d : Datum) : Bool :=
+  imZeitraum d 1101 1231 || decide (d.toTag ≤ osterPlus d 1)
+
+/-- § 7 Z 1: Fronleichnam (60 Tage nach Ostern) und der darauf folgende Sonntag (63 Tage). -/
+def fronleichnamOderSonntag (d : Datum) : Bool :=
+  d.toTag == osterPlus d 60 || d.toTag == osterPlus d 63
+
 /-- Sonn- und Feiertag: §§ 3, 4, 5, 6, 7, 9 (Orte, Saisonzeiten, Kirchenfeste, Ausflugsziele, Veranstaltungen,
-    Kastanien). Der Winterzeitraum von § 4 Z 2 endet mit dem ersten Sonntag nach Ostern, dessen Datum nicht berechnet
-    ist: im April gibt das Modell für ihn `offen`. Außer bei Kastanien muss die Ware zum Katalog der Vorschrift gehören. Spielfeld „bis 24 Uhr“ ist als 23.59 Uhr modelliert. -/
+    Kastanien). Außer bei Kastanien muss die Ware zum Katalog der Vorschrift gehören. Spielfeld „bis 24 Uhr“ ist als 23.59 Uhr modelliert. -/
 def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
-  gilt stichtag && (l.feiertag || stichtag.wochentag == 6) && (l.ort == .kastanien || l.warenImKatalog) &&
+  gilt stichtag && (ARG.Feiertage.istFeiertag stichtag || stichtag.wochentag == 6)
+    && (l.ort == .kastanien || l.warenImKatalog) &&
     (match l.ort with
      | .stiftSeckau =>
          Uhrzeit.zwischen (Uhrzeit.um 9 30) (Uhrzeit.um 11 0) t
-           || (imZeitraum stichtag 501 1031 && Uhrzeit.zwischen (Uhrzeit.um 13 0) (Uhrzeit.um 16 0) t)
+           || (!(seckauWinter stichtag) && Uhrzeit.zwischen (Uhrzeit.um 13 0) (Uhrzeit.um 16 0) t)
+     | .wallfahrtsort =>
+         l.gebietsListe && l.wallfahrtszeit && l.dauerMinuten ≤ 480
+           && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
+     | .fronleichnamAusseerland =>
+         l.gebietsListe && fronleichnamOderSonntag stichtag && l.dauerMinuten ≤ 480
+           && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .stiftAdmontVorau => imZeitraum stichtag 401 930 && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 12 0) t
      | .sportSommerA =>
          l.gebietsListe && imZeitraum stichtag 501 930 && l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
@@ -223,7 +264,7 @@ def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
          l.gebietsListe && imZeitraum stichtag 601 930 && l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .sportWinter =>
          l.gebietsListe && Datum.le ⟨2017, 11, 29⟩ stichtag
-           && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 331)
+           && winterSaison stichtag
            && l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .piber => l.gebietsListe && l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .kirchenfest => l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
@@ -243,16 +284,45 @@ def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
 def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
   if l.ort == .kerzen then
     ausgabe (gilt stichtag && kerzenTag stichtag && l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t)
-  else if l.feiertag || stichtag.wochentag == 6 then ausgabe (sonnFeiertagErlaubt l stichtag t)
+  else if ARG.Feiertage.istFeiertag stichtag || stichtag.wochentag == 6 then ausgabe (sonnFeiertagErlaubt l stichtag t)
   else if stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31) then Wertung.offen
   else if stichtag.wochentag == 5 then ausgabe (samstagErlaubt l stichtag t)
   else ausgabe (werktagErlaubt l stichtag t)
+
+/-! ## Verordnung und Bundesrecht -/
+
+/-- Zeiten, die eine andere Lesart oder ein nicht gelesener früherer Stand erlauben kann. -/
+def vielleichtErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
+  let feierSo := ARG.Feiertage.istFeiertag stichtag || stichtag.wochentag == 6
+  let werktagSamstag := !feierSo && stichtag.wochentag == 5
+  let zwischen (a b : Uhrzeit) := Uhrzeit.zwischen a b t
+  !(gilt stichtag)
+    || (werktagSamstag && l.ort == .naturblumen && zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 19 30))
+    || (werktagSamstag && stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31)
+          && l.ort == .naturblumenKrankenhaus && zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 19 30))
+    || (!feierSo && stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31)
+          && l.ort == .baeckerei && zwischen (Uhrzeit.um 5 30) (Uhrzeit.um 5 59))
+    || (!feierSo && l.ort == .kastanien && (imZeitraum stichtag 1001 1231 || imZeitraum stichtag 101 331)
+          && zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 22 0))
+    || (werktagSamstag && l.ort == .wallfahrtsort && !(Datum.le ⟨2012, 10, 31⟩ stichtag) && l.gebietsListe
+          && l.warenImKatalog && imZeitraum stichtag 501 930 && zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 0))
+    || (feierSo && l.ort == .sportWinter && !(Datum.le ⟨2017, 11, 29⟩ stichtag) && l.gebietsListe && l.warenImKatalog
+          && winterSaison stichtag && zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0))
+    || (feierSo && l.ort == .veranstaltung && !(Datum.le ⟨2012, 1, 1⟩ stichtag) && l.gebietsListe && l.warenImKatalog
+          && zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0))
+
+/-- Darf zu dieser Zeit offen sein? Verbindet die Verordnung mit dem ÖZG (`OeZG.Landesverbund`); `ware` ist die Ware
+    im Sinn des ÖZG (§ 6). -/
+def darfOffenSein (l : Lage) (ware : OeZG.Offenhaltezeiten.Ware) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
+  OeZG.Landesverbund.verbinde (offenhalten l stichtag t) (vielleichtErlaubt l stichtag t)
+    (OeZG.Landesverbund.bundesAntwort ware stichtag t)
 
 /-! ## Beispiele und Sätze -/
 
 /-- Ein allgemeiner Laden ohne besondere Lage. -/
 def beispielLaden : Lage :=
-  { ort := .allgemein, feiertag := false, gebietsListe := false, sommerzeit := false, veranstaltung := false, dauerMinuten := 0, warenImKatalog := true }
+  { ort := .allgemein, gebietsListe := false, sommerzeit := false, veranstaltung := false, dauerMinuten := 0,
+    warenImKatalog := true, wallfahrtszeit := false }
 
 /-- Montag, 21. Dezember 2026. -/
 def montag : Datum := ⟨2026, 12, 21⟩
@@ -264,106 +334,551 @@ def samstagJuni : Datum := ⟨2026, 6, 20⟩
 def sonntag : Datum := ⟨2026, 12, 20⟩
 
 /-- **Satz (Bäckerei am Morgen):** Montag um 5.30 Uhr ist erlaubt, 5.29 Uhr nicht. -/
-example : offenhalten { beispielLaden with ort := .baeckerei } montag (Uhrzeit.um 5 30) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .baeckerei } montag (Uhrzeit.um 5 30) = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .baeckerei } montag (Uhrzeit.um 5 29) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .baeckerei } montag (Uhrzeit.um 5 29) = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Allgemeiner Laden am Werktag):** Die Verordnung sagt nichts; `offen`. -/
-example : offenhalten beispielLaden montag (Uhrzeit.um 10 0) = Wertung.offen := by decide
+example : offenhalten beispielLaden montag (Uhrzeit.um 10 0) = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Camping am Samstag):** Im Juni bis 21.00 Uhr, im Dezember nicht. -/
 example : offenhalten { beispielLaden with ort := .campingBadeplatz } samstagJuni (Uhrzeit.um 21 0) = Wertung.ja := by
-  decide
+  decide +kernel
 
 example : offenhalten { beispielLaden with ort := .campingBadeplatz } samstagJuni (Uhrzeit.um 21 1) = Wertung.offen := by
-  decide
+  decide +kernel
 
 example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2026, 12, 19⟩ (Uhrzeit.um 19 0) = Wertung.offen := by
-  decide
+  decide +kernel
 
 /-- **Beispiel (Kerzen am 30. Oktober):** Am Freitag, dem 30. Oktober 2026, nicht erfasst (`offen`); am Sonntag, dem
     30. Oktober 2022, bis 18.00 Uhr erlaubt. -/
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.offen := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2022, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2022, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2022, 10, 30⟩ (Uhrzeit.um 18 1) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2022, 10, 30⟩ (Uhrzeit.um 18 1) = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Muttertag, 10. Mai 2026):** 8.00 Uhr erlaubt, 7.59 Uhr nicht. -/
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 5, 10⟩ (Uhrzeit.um 8 0) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 5, 10⟩ (Uhrzeit.um 8 0) = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 5, 10⟩ (Uhrzeit.um 7 59) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 5, 10⟩ (Uhrzeit.um 7 59) = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Ware):** Ein Campingplatzgeschäft mit anderer Ware ist nicht erfasst. -/
 example : offenhalten { beispielLaden with ort := .campingBadeplatz, warenImKatalog := false } samstagJuni
-    (Uhrzeit.um 21 0) = Wertung.offen := by decide
+    (Uhrzeit.um 21 0) = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Krankenhaus am Samstag):** 19.30 Uhr erlaubt, 19.31 Uhr nicht; am Samstag, dem 24. Dezember 2022, `offen`. -/
 example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } samstagJuni (Uhrzeit.um 19 30)
-    = Wertung.ja := by decide
+    = Wertung.ja := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } samstagJuni (Uhrzeit.um 19 31)
-    = Wertung.offen := by decide
+    = Wertung.offen := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } ⟨2022, 12, 24⟩ (Uhrzeit.um 19 0)
-    = Wertung.offen := by decide
+    = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Sportort im Winter):** Ab 29. November 2017, höchstens acht Stunden. -/
 example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 } sonntag
-    (Uhrzeit.um 8 0) = Wertung.ja := by decide
+    (Uhrzeit.um 8 0) = Wertung.ja := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 481 } sonntag
-    (Uhrzeit.um 8 0) = Wertung.offen := by decide
+    (Uhrzeit.um 8 0) = Wertung.offen := by decide +kernel
 
 /-- **Beispiel (Ausflugsziele, Kirchenfest, Piber, Veranstaltung):** je ein erlaubter Zeitpunkt. -/
-example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2026, 6, 14⟩ (Uhrzeit.um 17 0) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2026, 6, 14⟩ (Uhrzeit.um 17 0) = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .baernbach } sonntag (Uhrzeit.um 18 0) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .baernbach } sonntag (Uhrzeit.um 18 0) = Wertung.ja := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .riegersburg, sommerzeit := true } ⟨2026, 6, 14⟩ (Uhrzeit.um 8 0)
-    = Wertung.ja := by decide
+    = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .spielfeld } sonntag (Uhrzeit.um 5 0) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .spielfeld } sonntag (Uhrzeit.um 5 0) = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .kirchenfest } sonntag (Uhrzeit.um 8 0) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .kirchenfest } sonntag (Uhrzeit.um 8 0) = Wertung.ja := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .piber, gebietsListe := true } sonntag (Uhrzeit.um 8 0)
-    = Wertung.ja := by decide
+    = Wertung.ja := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .veranstaltung, veranstaltung := true, gebietsListe := true } sonntag
-    (Uhrzeit.um 8 0) = Wertung.ja := by decide
+    (Uhrzeit.um 8 0) = Wertung.ja := by decide +kernel
 
 /-- **Beispiel (Stift Vorau, Sonntag):** Im Juni bis 12.00 Uhr erlaubt, im Dezember nicht. -/
-example : offenhalten { beispielLaden with ort := .stiftAdmontVorau, feiertag := false } samstagJuni (Uhrzeit.um 10 0)
-    = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .stiftAdmontVorau } samstagJuni (Uhrzeit.um 10 0)
+    = Wertung.offen := by decide +kernel
 
 example : offenhalten { beispielLaden with ort := .stiftAdmontVorau } ⟨2026, 6, 21⟩ (Uhrzeit.um 11 0) = Wertung.ja := by
-  decide
+  decide +kernel
 
 example : offenhalten { beispielLaden with ort := .stiftAdmontVorau } sonntag (Uhrzeit.um 11 0) = Wertung.offen := by
-  decide
+  decide +kernel
 
-/-- **Beispiel (Seckau, April):** Nachmittag im April bleibt offen, weil Ostermontag nicht berechnet ist. -/
-example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 4, 12⟩ (Uhrzeit.um 14 0) = Wertung.offen := by
-  decide
+/-- **Beispiel (Seckau, nach Ostern 2026, Ostermontag 6. April):** Sonntag, 12. April, nachmittags erlaubt; am
+    Ostersonntag, 5. April, nur vormittags. -/
+example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 4, 12⟩ (Uhrzeit.um 14 0) = Wertung.ja := by
+  decide +kernel
+
+example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 4, 5⟩ (Uhrzeit.um 14 0) = Wertung.offen := by
+  decide +kernel
 
 example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 6, 14⟩ (Uhrzeit.um 14 0) = Wertung.ja := by
-  decide
+  decide +kernel
 
 /-- **Beispiel (Kastanien, Stichtag):** Am 1. Dezember bis 22.00 Uhr erlaubt; vor dem 1. Jänner 2008 sagt das Modell nichts. -/
-example : offenhalten { beispielLaden with ort := .kastanien, feiertag := true } ⟨2026, 12, 6⟩ (Uhrzeit.um 21 0)
-    = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .kastanien } ⟨2026, 12, 6⟩ (Uhrzeit.um 21 0)
+    = Wertung.ja := by decide +kernel
 
-example : offenhalten { beispielLaden with ort := .kastanien, feiertag := true } ⟨2007, 12, 6⟩ (Uhrzeit.um 21 0)
-    = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .kastanien } ⟨2007, 12, 6⟩ (Uhrzeit.um 21 0)
+    = Wertung.offen := by decide +kernel
 
 /-- `ausgabe` gibt nur `ja` oder `offen` (ausgewiesen). -/
-theorem ausgabe_ne_nein (b : Bool) : ausgabe b ≠ Wertung.nein := by cases b <;> decide
+theorem stmk_ausgabe_ne_nein (b : Bool) : ausgabe b ≠ Wertung.nein := by cases b <;> decide
 
 /-- **Satz (Schweigen ist nicht nein):** Beim Offenhalten gibt das Modell nie `nein` aus. -/
-theorem nie_nein (l : Lage) (s : Datum) (t : Uhrzeit) : offenhalten l s t ≠ Wertung.nein := by
+theorem stmk_verordnung_nie_nein (l : Lage) (s : Datum) (t : Uhrzeit) : offenhalten l s t ≠ Wertung.nein := by
   unfold offenhalten
   repeat' split
-  all_goals first | exact ausgabe_ne_nein _ | decide
+  all_goals first | exact stmk_ausgabe_ne_nein _ | decide
+
+/-- **Beispiele (§ 3 Abs 2, Wallfahrtszeit):** Sonntag, 20. Juni 2027. -/
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, wallfahrtszeit := true, dauerMinuten := 480 }
+    ⟨2027, 6, 20⟩ (Uhrzeit.um 18 0) = Wertung.ja := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2027, 6, 20⟩ (Uhrzeit.um 10 0) = Wertung.offen := by decide +kernel
+
+/-- **Beispiele (§ 4 Z 2, Ende der Wintersaison):** 2026 ist der erste Sonntag nach Ostern der 12. April. -/
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 4, 12⟩ (Uhrzeit.um 9 0) = Wertung.ja := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 4, 19⟩ (Uhrzeit.um 9 0) = Wertung.offen := by decide +kernel
+
+/-- **Beispiele (§ 7 Z 1):** Fronleichnam, 4. Juni 2026, und Sonntag, 7. Juni 2026; am 14. Juni nicht. -/
+example : offenhalten { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 6, 4⟩ (Uhrzeit.um 9 0) = Wertung.ja := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 6, 7⟩ (Uhrzeit.um 9 0) = Wertung.ja := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 9 0) = Wertung.offen := by decide +kernel
+
+/-- **Beispiele (Saisongrenzen § 2):** Samstag, 31. Mai 2025 nicht, 1. Juni 2019 ja, 30. September 2023 ja,
+    1. Oktober 2022 nicht. -/
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2025, 5, 31⟩ (Uhrzeit.um 19 0)
+    = Wertung.offen := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2019, 6, 1⟩ (Uhrzeit.um 19 0) = Wertung.ja := by
+  decide +kernel
+
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2023, 9, 30⟩ (Uhrzeit.um 19 0)
+    = Wertung.ja := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2022, 10, 1⟩ (Uhrzeit.um 19 0)
+    = Wertung.offen := by decide +kernel
+
+/-- **Beispiele (§ 3 Abs 1):** Samstag, 30. April 2022 nicht, 7. Mai 2022 ja. -/
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2022, 4, 30⟩
+    (Uhrzeit.um 19 0) = Wertung.offen := by decide +kernel
+
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2022, 5, 7⟩
+    (Uhrzeit.um 19 0) = Wertung.ja := by decide +kernel
+
+/-- **Beispiele (§ 6 Z 1 und § 9):** Sonntag, 31. Oktober 2027 in Eisenerz ja, 7. November nicht; Kastanien am
+    Sonntag, 31. März 2024 ja, am 7. April nicht. -/
+example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2027, 10, 31⟩ (Uhrzeit.um 9 0) = Wertung.ja := by
+  decide +kernel
+
+example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2027, 11, 7⟩ (Uhrzeit.um 9 0) = Wertung.offen := by
+  decide +kernel
+
+example : offenhalten { beispielLaden with ort := .kastanien } ⟨2024, 3, 31⟩ (Uhrzeit.um 9 0) = Wertung.ja := by
+  decide +kernel
+
+example : offenhalten { beispielLaden with ort := .kastanien } ⟨2024, 4, 7⟩ (Uhrzeit.um 9 0) = Wertung.offen := by
+  decide +kernel
+
+/-- **Beispiele (verbunden):** Montag 22.00 Uhr nein; Sonntag um 10.00 Uhr nein; Heiligabend 14.00 ja, 14.01 nein. -/
+example : darfOffenSein beispielLaden .allgemein montag (Uhrzeit.um 22 0) = Wertung.nein := by decide +kernel
+
+example : darfOffenSein beispielLaden .allgemein sonntag (Uhrzeit.um 10 0) = Wertung.nein := by decide +kernel
+
+example : darfOffenSein beispielLaden .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 14 0) = Wertung.ja := by decide +kernel
+
+example : darfOffenSein beispielLaden .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 14 1) = Wertung.nein := by
+  decide +kernel
+
+/-- **Beispiele (Lesarten):** Naturblumen am Samstag um 19.00 Uhr anderswo offen; Kastanien am Werktag um 21.30 Uhr
+    offen. -/
+example : darfOffenSein { beispielLaden with ort := .naturblumen } .naturblumen samstagJuni (Uhrzeit.um 19 0)
+    = Wertung.offen := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein montag (Uhrzeit.um 21 30)
+    = Wertung.offen := by decide +kernel
+
+/-! ## Grenztabellen
+
+Je Zeitfenster aus dem Wortlaut: erste und letzte Minute erlaubt, die Minute davor und danach nicht. Je Saison der
+erste und letzte Tag und der Tag daneben; je Voraussetzung ein Fall, in dem sie fehlt. -/
+
+/-- Grenzprobe eines Zeitfensters: `von` und `bis` sind erlaubt, `davor` und `danach` nicht. -/
+def musterFensterFestgestellt (l : Lage) (d : Datum) (davor von bis danach : Uhrzeit) : Bool :=
+  offenhalten l d von == Wertung.ja && offenhalten l d bis == Wertung.ja && offenhalten l d davor != Wertung.ja
+    && offenhalten l d danach != Wertung.ja
+
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 12, 21⟩ (Uhrzeit.um 5 30) = Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 12, 21⟩ (Uhrzeit.um 5 59) = Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 12, 21⟩ (Uhrzeit.um 5 29) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 6, 20⟩ (Uhrzeit.um 5 30) = Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 6, 20⟩ (Uhrzeit.um 5 59) = Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 6, 20⟩ (Uhrzeit.um 5 29) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .baeckerei } ⟨2026, 12, 21⟩ (Uhrzeit.um 6 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten beispielLaden ⟨2026, 12, 21⟩ (Uhrzeit.um 5 30) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .naturblumenKrankenhaus } ⟨2026, 6, 20⟩ (Uhrzeit.um 18 0)
+    (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) (Uhrzeit.um 19 31) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .campingBadeplatz } ⟨2024, 6, 1⟩ (Uhrzeit.um 18 0) (Uhrzeit.um
+    18 1) (Uhrzeit.um 21 0) (Uhrzeit.um 21 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .campingBadeplatz } ⟨2023, 9, 30⟩ (Uhrzeit.um 18 0) (Uhrzeit.um
+    18 1) (Uhrzeit.um 21 0) (Uhrzeit.um 21 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2025, 5, 31⟩ (Uhrzeit.um 19 0) ≠ Wertung.ja
+    := by decide +kernel
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2022, 10, 1⟩ (Uhrzeit.um 19 0) ≠ Wertung.ja
+    := by decide +kernel
+example : offenhalten { beispielLaden with ort := .campingBadeplatz, warenImKatalog := false } ⟨2024, 6, 1⟩
+    (Uhrzeit.um 19 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2020, 5, 2⟩ (Uhrzeit.um
+    18 0) (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) (Uhrzeit.um 19 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2023, 9, 30⟩ (Uhrzeit.um
+    18 0) (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) (Uhrzeit.um 19 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2013, 5, 4⟩ (Uhrzeit.um
+    18 0) (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) (Uhrzeit.um 19 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2022, 4, 30⟩ (Uhrzeit.um
+    18 30) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2022, 10, 1⟩ (Uhrzeit.um
+    18 30) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } ⟨2012, 5, 5⟩ (Uhrzeit.um 18
+    30) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort } ⟨2023, 9, 30⟩ (Uhrzeit.um 18 30) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, warenImKatalog := false }
+    ⟨2023, 9, 30⟩ (Uhrzeit.um 18 30) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2022, 10, 30⟩ (Uhrzeit.um 7 59)
+    (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2026, 11, 1⟩ (Uhrzeit.um 7 59)
+    (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2022, 5, 8⟩ (Uhrzeit.um 7 59)
+    (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2023, 5, 14⟩ (Uhrzeit.um 7 59)
+    (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2018, 12, 23⟩ (Uhrzeit.um 7 59)
+    (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2023, 12, 24⟩ (Uhrzeit.um 7 59)
+    (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2023, 10, 30⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2022, 5, 15⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2023, 5, 7⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2023, 12, 23⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2007, 11, 1⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2026, 10, 31⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2026, 11, 2⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 481 } ⟨2026, 11, 1⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftSeckau } ⟨2026, 11, 8⟩ (Uhrzeit.um 9 29) (Uhrzeit.um 9 30)
+    (Uhrzeit.um 11 0) (Uhrzeit.um 11 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 11, 8⟩ (Uhrzeit.um 14 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftSeckau } ⟨2026, 4, 12⟩ (Uhrzeit.um 9 29) (Uhrzeit.um 9 30)
+    (Uhrzeit.um 11 0) (Uhrzeit.um 11 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftSeckau } ⟨2026, 4, 12⟩ (Uhrzeit.um 12 59) (Uhrzeit.um 13
+    0) (Uhrzeit.um 16 0) (Uhrzeit.um 16 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftSeckau } ⟨2027, 10, 31⟩ (Uhrzeit.um 9 29) (Uhrzeit.um 9
+    30) (Uhrzeit.um 11 0) (Uhrzeit.um 11 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftSeckau } ⟨2027, 10, 31⟩ (Uhrzeit.um 12 59) (Uhrzeit.um 13
+    0) (Uhrzeit.um 16 0) (Uhrzeit.um 16 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 4, 6⟩ (Uhrzeit.um 13 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2026, 11, 1⟩ (Uhrzeit.um 13 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .stiftSeckau } ⟨2023, 12, 31⟩ (Uhrzeit.um 13 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftAdmontVorau } ⟨2018, 4, 1⟩ (Uhrzeit.um 8 59) (Uhrzeit.um 9
+    0) (Uhrzeit.um 12 0) (Uhrzeit.um 12 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .stiftAdmontVorau } ⟨2018, 9, 30⟩ (Uhrzeit.um 8 59) (Uhrzeit.um
+    9 0) (Uhrzeit.um 12 0) (Uhrzeit.um 12 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .stiftAdmontVorau } ⟨2019, 3, 31⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja
+    := by decide +kernel
+example : offenhalten { beispielLaden with ort := .stiftAdmontVorau } ⟨2017, 10, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja
+    := by decide +kernel
+example : musterFensterFestgestellt
+    { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, wallfahrtszeit := true, dauerMinuten := 480 }
+    ⟨2027, 6, 20⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2027, 6, 20⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .wallfahrtsort, wallfahrtszeit := true, dauerMinuten := 480 }
+    ⟨2027, 6, 20⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, wallfahrtszeit := true, dauerMinuten := 481 }
+    ⟨2027, 6, 20⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportSommerA, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 5, 1⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportSommerA, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2018, 9, 30⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerA, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2023, 4, 30⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerA, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2017, 10, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerA, dauerMinuten := 480 } ⟨2026, 5, 1⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerA, gebietsListe := true, dauerMinuten := 481 }
+    ⟨2026, 5, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .sportSommerA, gebietsListe := true, dauerMinuten := 480, warenImKatalog := false }
+    ⟨2026, 5, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportSommerB, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2022, 5, 15⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportSommerB, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 11, 15⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerB, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2023, 5, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerB, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2025, 11, 16⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerB, dauerMinuten := 480 } ⟨2022, 5, 15⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerB, gebietsListe := true, dauerMinuten := 481 }
+    ⟨2022, 5, 15⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .sportSommerB, gebietsListe := true, dauerMinuten := 480, warenImKatalog := false }
+    ⟨2022, 5, 15⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportSommerC, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2025, 6, 1⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportSommerC, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2018, 9, 30⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerC, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 5, 31⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerC, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2017, 10, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerC, dauerMinuten := 480 } ⟨2025, 6, 1⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportSommerC, gebietsListe := true, dauerMinuten := 481 }
+    ⟨2025, 6, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .sportSommerC, gebietsListe := true, dauerMinuten := 480, warenImKatalog := false }
+    ⟨2025, 6, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2024, 12, 1⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2023, 12, 31⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true :=
+    by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 4, 12⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2018, 1, 7⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2025, 11, 30⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 4, 19⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportWinter, dauerMinuten := 480 } ⟨2024, 12, 1⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 481 }
+    ⟨2024, 12, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480, warenImKatalog := false }
+    ⟨2024, 12, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .piber, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .piber, dauerMinuten := 480 } ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠
+    Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .piber, gebietsListe := true, dauerMinuten := 481 } ⟨2026, 6, 14⟩
+    (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .piber, gebietsListe := true, dauerMinuten := 480, warenImKatalog := false }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kirchenfest, dauerMinuten := 480 } ⟨2026, 6, 14⟩ (Uhrzeit.um 7
+    59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kirchenfest, dauerMinuten := 481 } ⟨2026, 6, 14⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kirchenfest, dauerMinuten := 480, warenImKatalog := false }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .eisenerz } ⟨2026, 5, 1⟩ (Uhrzeit.um 8 59) (Uhrzeit.um 9 0)
+    (Uhrzeit.um 17 0) (Uhrzeit.um 17 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .eisenerz } ⟨2027, 10, 31⟩ (Uhrzeit.um 8 59) (Uhrzeit.um 9 0)
+    (Uhrzeit.um 17 0) (Uhrzeit.um 17 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2023, 4, 30⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2026, 11, 1⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja :=
+    by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .baernbach } ⟨2026, 12, 20⟩ (Uhrzeit.um 8 59) (Uhrzeit.um 9 0)
+    (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .riegersburg, sommerzeit := true, dauerMinuten := 480 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .riegersburg, dauerMinuten := 480 } ⟨2026, 6, 14⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .riegersburg, sommerzeit := true, dauerMinuten := 481 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .spielfeld } ⟨2026, 12, 20⟩ (Uhrzeit.um 4 59) (Uhrzeit.um 5 0)
+    (Uhrzeit.um 23 59) (Uhrzeit.um 4 59) = true := by decide +kernel
+example : musterFensterFestgestellt
+    { beispielLaden with ort := .veranstaltung, gebietsListe := true, veranstaltung := true, dauerMinuten := 480 }
+    ⟨2012, 1, 1⟩ (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .veranstaltung, gebietsListe := true, veranstaltung := true, dauerMinuten := 480 }
+    ⟨2011, 12, 25⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .veranstaltung, gebietsListe := true, dauerMinuten := 480 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .veranstaltung, veranstaltung := true, dauerMinuten := 480 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .veranstaltung, gebietsListe := true, veranstaltung := true, dauerMinuten := 481 }
+    ⟨2026, 6, 14⟩ (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt
+    { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 480 } ⟨2026, 6, 4⟩
+    (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : musterFensterFestgestellt
+    { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 480 } ⟨2026, 6, 7⟩
+    (Uhrzeit.um 7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) (Uhrzeit.um 18 1) = true := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 480 } ⟨2026, 6, 14⟩
+    (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .fronleichnamAusseerland, dauerMinuten := 480 } ⟨2026, 6, 7⟩
+    (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten
+    { beispielLaden with ort := .fronleichnamAusseerland, gebietsListe := true, dauerMinuten := 481 } ⟨2026, 6, 7⟩
+    (Uhrzeit.um 10 0) ≠ Wertung.ja := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kastanien, warenImKatalog := false } ⟨2023, 10, 1⟩ (Uhrzeit.um
+    7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 22 0) (Uhrzeit.um 22 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kastanien, warenImKatalog := false } ⟨2023, 12, 31⟩ (Uhrzeit.um
+    7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 22 0) (Uhrzeit.um 22 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kastanien, warenImKatalog := false } ⟨2026, 1, 1⟩ (Uhrzeit.um 7
+    59) (Uhrzeit.um 8 0) (Uhrzeit.um 22 0) (Uhrzeit.um 22 1) = true := by decide +kernel
+example : musterFensterFestgestellt { beispielLaden with ort := .kastanien, warenImKatalog := false } ⟨2024, 3, 31⟩ (Uhrzeit.um
+    7 59) (Uhrzeit.um 8 0) (Uhrzeit.um 22 0) (Uhrzeit.um 22 1) = true := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kastanien, warenImKatalog := false } ⟨2018, 9, 30⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : offenhalten { beispielLaden with ort := .kastanien, warenImKatalog := false } ⟨2024, 4, 1⟩ (Uhrzeit.um 10
+    0) ≠ Wertung.ja := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .naturblumen } .allgemein ⟨2026, 6, 20⟩ (Uhrzeit.um 18 1) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .naturblumen } .allgemein ⟨2026, 6, 20⟩ (Uhrzeit.um 19 30) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .naturblumen } .allgemein ⟨2026, 6, 20⟩ (Uhrzeit.um 19 31) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .naturblumenKrankenhaus } .allgemein ⟨2022, 12, 24⟩ (Uhrzeit.um
+    18 1) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .naturblumenKrankenhaus } .allgemein ⟨2022, 12, 24⟩ (Uhrzeit.um
+    19 30) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .naturblumenKrankenhaus } .allgemein ⟨2022, 12, 24⟩ (Uhrzeit.um
+    19 31) = Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 5 30) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 5 59) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 5 29) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 31⟩ (Uhrzeit.um 5 30) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 31⟩ (Uhrzeit.um 5 59) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 31⟩ (Uhrzeit.um 5 29) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 12, 21⟩ (Uhrzeit.um 21 30) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 12, 21⟩ (Uhrzeit.um 22 1) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 3, 31⟩ (Uhrzeit.um 21 30) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 3, 31⟩ (Uhrzeit.um 22 1) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 10, 1⟩ (Uhrzeit.um 21 30) =
+    Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 10, 1⟩ (Uhrzeit.um 22 1) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 9, 30⟩ (Uhrzeit.um 21 30) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .kastanien } .allgemein ⟨2026, 4, 1⟩ (Uhrzeit.um 21 30) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } .allgemein ⟨2012, 5, 5⟩
+    (Uhrzeit.um 18 1) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } .allgemein ⟨2012, 5, 5⟩
+    (Uhrzeit.um 19 0) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } .allgemein ⟨2012, 5, 5⟩
+    (Uhrzeit.um 19 1) = Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .wallfahrtsort } .allgemein ⟨2012, 5, 5⟩ (Uhrzeit.um 18 30) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .wallfahrtsort, gebietsListe := true, warenImKatalog := false }
+    .allgemein ⟨2012, 5, 5⟩ (Uhrzeit.um 18 30) = Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .sportWinter, gebietsListe := true } .allgemein ⟨2017, 1, 8⟩
+    (Uhrzeit.um 8 0) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .sportWinter, gebietsListe := true } .allgemein ⟨2017, 1, 8⟩
+    (Uhrzeit.um 18 0) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .sportWinter, gebietsListe := true } .allgemein ⟨2017, 1, 8⟩
+    (Uhrzeit.um 18 1) = Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .sportWinter } .allgemein ⟨2017, 1, 8⟩ (Uhrzeit.um 10 0) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .sportWinter, gebietsListe := true, warenImKatalog := false }
+    .allgemein ⟨2017, 1, 8⟩ (Uhrzeit.um 10 0) = Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .veranstaltung, gebietsListe := true } .allgemein ⟨2011, 5, 8⟩
+    (Uhrzeit.um 8 0) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .veranstaltung, gebietsListe := true } .allgemein ⟨2011, 5, 8⟩
+    (Uhrzeit.um 18 0) = Wertung.offen := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .veranstaltung, gebietsListe := true } .allgemein ⟨2011, 5, 8⟩
+    (Uhrzeit.um 18 1) = Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .veranstaltung } .allgemein ⟨2011, 5, 8⟩ (Uhrzeit.um 10 0) =
+    Wertung.nein := by decide +kernel
+example : darfOffenSein { beispielLaden with ort := .veranstaltung, gebietsListe := true, warenImKatalog := false }
+    .allgemein ⟨2011, 5, 8⟩ (Uhrzeit.um 10 0) = Wertung.nein := by decide +kernel
+
+/-- Beispiele: Samstag, 24. und 31. Dezember 2022, Naturblumen am Krankenhaus und anderswo. -/
+example : darfOffenSein { beispielLaden with ort := .naturblumenKrankenhaus } .allgemein ⟨2022, 12, 24⟩
+    (Uhrzeit.um 15 0) = Wertung.offen := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .naturblumen } .allgemein ⟨2022, 12, 24⟩ (Uhrzeit.um 6 0)
+    ≠ Wertung.nein := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .naturblumenKrankenhaus } .allgemein ⟨2022, 12, 31⟩
+    (Uhrzeit.um 18 30) = Wertung.offen := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .naturblumen } .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 19 0)
+    = Wertung.nein := by decide +kernel
+
+/-- Beispiele zu den Rändern der verbundenen Funktion. -/
+example : darfOffenSein { beispielLaden with ort := .baeckerei } .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 4 0)
+    = Wertung.nein := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .sportWinter, gebietsListe := true } .allgemein ⟨2017, 1, 8⟩
+    (Uhrzeit.um 7 59) = Wertung.nein := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .sportWinter, gebietsListe := true } .allgemein ⟨2016, 11, 6⟩
+    (Uhrzeit.um 10 0) = Wertung.nein := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .veranstaltung, gebietsListe := true } .allgemein ⟨2012, 1, 1⟩
+    (Uhrzeit.um 10 0) = Wertung.nein := by decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .wallfahrtsort, gebietsListe := true } .allgemein ⟨2009, 5, 2⟩
+    (Uhrzeit.um 18 30) = Wertung.offen := by decide +kernel
+
+/-- Beispiel: Die Samstagszeiten gelten nicht am Montag. -/
+example : offenhalten { beispielLaden with ort := .campingBadeplatz } montag (Uhrzeit.um 19 0) ≠ Wertung.ja := by
+  decide +kernel
+
+example : darfOffenSein { beispielLaden with ort := .veranstaltung, gebietsListe := true } .allgemein ⟨2011, 5, 8⟩
+    (Uhrzeit.um 7 59) = Wertung.nein := by decide +kernel
 
 end AustrianLawLean.StmkOeffnV

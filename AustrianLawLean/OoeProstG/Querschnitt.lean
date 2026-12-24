@@ -41,13 +41,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* LVwG Oberösterreich, LVwG-850015/4/BMa/AK, 11. 3. 2014 (Rechtssatz, Schlagwort ‚Abgrenzung: konventionelle Massage – Sexualdienstleistung‘): »Die Ausübung von Prostitution im Rahmen der erteilten Gewerbeberechtigung gemäß § 94 Z 48 GewO 1994
+* LVwG Oberösterreich, LVwG-850015/4/BMa/AK, 11. 3. 2014 (Rechtssatz, `ECLI:AT:LVWGOB:2014:LVwG.850015.4.BMa.AK`, Schlagwort ‚Abgrenzung: konventionelle Massage –
+  Sexualdienstleistung‘): »Die Ausübung von Prostitution im Rahmen der erteilten Gewerbeberechtigung gemäß § 94 Z 48 GewO 1994
   ist als schwerwiegender Verstoß gegen die Wahrung des Ansehens des Berufsstandes der gewerblichen Masseure zu werten, ist doch
   Prostitution i.S. des Oö. Sexualdienstleistungsgesetzes nicht vom Umfang der erteilten Gewerbeberechtigung erfasst …«
   Der Satz betrifft die Gewerberechtsfolge und wird im Modell nicht angewandt.
-* VfGH und VwGH: Suche nach „Prostitution“ und „Sexualdienstleistung“ in der Judikatur des RIS ergab für dieses Gesetz keine
+* VfGH und VwGH: Suche nach ‚Prostitution‘ und ‚Sexualdienstleistung‘ in der Judikatur des RIS ergab für dieses Gesetz keine
   Entscheidung zu den hier modellierten Paragraphen (Suchstand 23. 12. 2026; Treffer mit Oberösterreich betreffen andere Fragen).
-  Eine Suche nach der Wortfolge „Umkreis von 150 m“ ist nicht durchgeführt; eine Entscheidung zur Grenze 150 Meter ist nicht bekannt.
+  Eine Suche nach der Wortfolge ‚Umkreis von 150 m‘ ist nicht durchgeführt; eine Entscheidung zur Grenze 150 Meter ist nicht bekannt.
 
 ## Geltungsbeginn
 
@@ -57,7 +58,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Die Funktionen mit Stichtag (`mindestalterVerbotAb`, `abstandAb`, `geldstrafeAb`, `verlaesslichkeitAb`) geben vor dem 30. März 2018
   `none`; die Funktionen ohne Stichtag rechnen die Fassung ab diesem Tag.
 * Die Übergangsbestimmungen des § 19 Abs 5 und 6 (Bordelle, die beim Inkrafttreten bestehen) sind nicht gerechnet, siehe
-  „Nicht modelliert“.
+  ‚Nicht modelliert‘.
 
 ## Befunde
 

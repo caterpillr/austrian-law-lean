@@ -32,14 +32,16 @@ Nicht modelliert: Aufnahme und Eignung (§ 4); Gemeindebeitrag zum Sachaufwand (
 nach § 9 Abs 3 letzter Satz (nicht beigetretene
 Gemeinden) für Schüler mit eigenen steuerpflichtigen Einkünften über dem Anfangsgehalt der Verwendungsgruppe C (eine Eingabe, die das
 Modell nicht festlegt), und nach § 9 Abs 7 ist von diesen Schülern und von Schülern aus anderen Bundesländern ein Beitrag einzuheben;
-für diesen Beitrag gilt § 12 Abs 3 sinngemäß (Ermäßigung und Rückerstattung auch dort; nicht modelliert). Ferner: slowenische
+für diesen Beitrag gilt § 12 Abs 3 sinngemäß (`beitragErmaessigung`; die sinngemäße Rückerstattung ist nicht
+gerechnet, weil der Beitrag keine Zahlung an die Landesregierung ist und der Satz dafür keine eigene Anordnung
+trifft). Ferner: slowenische
 Musikschule (§ 5a), Musikschulkonzept und Musikschulplan (§ 2).
 
 ## Geltungsbeginn
 
 § 12 gilt seit dem 1. September 2012 (Inkrafttreten nach § 16 Abs 1; das Gesetz LGBl Nr 44/1991 tritt mit diesem Tag außer Kraft). Gelesen:
 § 16 (Inkrafttreten, Übergang: alte Verträge nach Abs 5, Musikschulbeirat nach Abs 2) und Anlage 1. Vor dem 1. September 2012 gibt die
-Funktion `ermaessigungZumStichtag` `none` aus (nicht geprüft, nicht `nein`).
+Funktion `ermaessigungZumStichtag` und `rueckerstattungZumStichtag` `none` aus (nicht geprüft, nicht `nein`).
 
 ## Rechtsprechung
 
@@ -110,6 +112,31 @@ example : rueckerstattungPflicht true false .nein = .nein := rfl
 
 /-- Beispiel: Der Schüler konnte das Schuljahr beenden: ‚nein‘ nach dieser Norm. -/
 example : rueckerstattungPflicht false true .ja = .nein := rfl
+
+/-- Rückerstattung zum Stichtag: ab dem 1. September 2012 die Antwort aus `rueckerstattungPflicht`, davor `none`
+    (nicht geprüft). -/
+def rueckerstattungZumStichtag (stichtag : Datum) (nichtImStande vollstaendigGeleistet : Bool) (grund : Wertung) :
+    Option Wertung :=
+  if Datum.le ⟨2012, 9, 1⟩ stichtag then some (rueckerstattungPflicht nichtImStande vollstaendigGeleistet grund) else none
+
+example : rueckerstattungZumStichtag ⟨2012, 8, 31⟩ true true .ja = none := rfl
+
+example : rueckerstattungZumStichtag ⟨2012, 9, 1⟩ true true .ja = some .ja := rfl
+
+/-- § 9 Abs 7 mit § 12 Abs 3 sinngemäß: Ermäßigung oder Erlass des Beitrags zum Sachaufwand. Den Beitrag schulden
+    Schüler mit eigenen Einkünften über dem Anfangsgehalt der Verwendungsgruppe C (§ 9 Abs 6) und Schüler mit
+    Hauptwohnsitz in einem anderen Bundesland. Wer keinen Beitrag schuldet, für den ist nichts zu ermäßigen (`none`).
+    Lesart: Die Anhörung der Musikschule gilt sinngemäß auch hier. -/
+def beitragErmaessigung (einkuenfteUeberGrenze anderesBundesland anhoerungErfolgt : Bool)
+    (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
+  if einkuenfteUeberGrenze || anderesBundesland then some (ermaessigungNachGrund anhoerungErfolgt beruecksichtigungswuerdig)
+  else none
+
+example : beitragErmaessigung false false true .ja = none := rfl
+
+example : beitragErmaessigung true false true .ja = some .ja := rfl
+
+example : beitragErmaessigung false true false .ja = some .nein := rfl
 
 /-- Ermäßigung zum Stichtag: ab dem Inkrafttreten am 1. September 2012 die Antwort aus `ermaessigungNachGrund`; davor gilt das
     frühere Gesetz (nicht geprüft), also `none`. -/

@@ -2,15 +2,15 @@ import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
-import AustrianLawLean.OeZG.Offenhaltezeiten
 
 /-!
-# Fragen: Landes-Öffnungszeitenverordnungen (Vorarlberg, Niederösterreich, Steiermark, Salzburg)
+# Fragen: Darf mein Geschäft offen sein? (Vorarlberg, Niederösterreich, Steiermark, Salzburg)
 
-Beispielfragen an die vier Module `VbgOeffnV`, `NOeOeffnV`, `StmkOeffnV` und `SbgOeffnV`. Die Antworten gelten im Modell
-(siehe Dateikopf der Module, insbesondere die Lesarten zu „ergänzen oder ersetzen“). `offen` heißt: die Verordnung
-entscheidet es nicht, das Bundesrecht (Öffnungszeitengesetz 2003) oder eine Tatsache, die nicht eingegeben ist,
-entscheidet es. Keine Rechtsauskunft. Siehe README.
+Beispielfragen an die Module zu den vier Landesverordnungen. Die Antworten sagen, ob die Uhrzeit nach der
+Landesverordnung oder nach dem Öffnungszeitengesetz 2003 des Bundes zulässig ist; die Wochenhöchstzahl an Stunden
+ist nicht geprüft. Angenommen ist jeweils ein gewöhnliches Geschäft, das unter das Öffnungszeitengesetz fällt (kein
+Automat, kein Gasthaus, keine Tankstelle, kein Markt, kein Bahnhof). Im Zweifel fragen Sie bei der Gemeinde oder bei
+der Bezirksverwaltungsbehörde nach. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.LandesOeffnungszeiten
@@ -22,84 +22,119 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 open AustrianLawLean.VbgOeffnV in
 /-- **Frage:** Ich führe eine Bäckerei in Vorarlberg. Darf ich am Montag, dem 21. Dezember 2026, um 5.45 Uhr öffnen?
-    **Antwort:** Ja. Bäckereibetriebe dürfen nach § 2 Abs 2 Vbg ab 5.30 Uhr offen halten; der Montag ist kein Feiertag.
-    Annahme: Montag kein Feiertag, keine Besonderheit des Tages. -/
+    **Antwort:** Ja. Bäckereien dürfen ab 5.30 Uhr offen halten. -/
 theorem frage_vbg_baeckerei_545 :
-    offenhalten { beispielLaden with art := .baeckerei, feiertag := false, gemeindeListe := false, sommerzeit := false,       inBetrieb := false, wocheSchonGenutzt := false } ⟨2026, 12, 21⟩ (Uhrzeit.um 5 45)
+    darfOffenSein { beispielLaden with art := .baeckerei } .baeckerei .offen ⟨2026, 12, 21⟩ (Uhrzeit.um 5 45)
       = Wertung.ja := by
-  decide
+  decide +kernel
 
 open AustrianLawLean.VbgOeffnV in
-/-- **Frage:** Ich habe in dieser Kalenderwoche noch nicht länger offen gehalten. Darf mein Geschäft in Vorarlberg am
-    Montag, dem 21. Dezember 2026, um 20.15 Uhr noch offen sein? **Antwort:** Ja, einmal in der Kalenderwoche bis 21.00 Uhr
-    (§ 2 Abs 4 Vbg). Hat die Woche die Ausnahme schon verbraucht, ist die Antwort `offen`, nicht nein: dann entscheidet
-    das Bundesrecht. -/
+/-- **Frage:** Ich habe diese Woche noch nicht länger offen gehalten. Darf mein Geschäft in Vorarlberg am Montag, dem
+    21. Dezember 2026, um 20.15 Uhr noch offen sein? **Antwort:** Ja, einmal in der Woche ist bis 21 Uhr erlaubt. -/
 theorem frage_vbg_woche_frei_2015 :
-    offenhalten { beispielLaden with art := .allgemein, feiertag := false, gemeindeListe := false, sommerzeit := false,       inBetrieb := false, wocheSchonGenutzt := false } ⟨2026, 12, 21⟩ (Uhrzeit.um 20 15)
-      = Wertung.ja ∧
-    offenhalten { beispielLaden with art := .allgemein, feiertag := false, gemeindeListe := false, sommerzeit := false,       inBetrieb := false, wocheSchonGenutzt := true } ⟨2026, 12, 21⟩ (Uhrzeit.um 20 15) = Wertung.offen := by
-  decide
+    darfOffenSein { beispielLaden with wocheSchonGenutzt := false } .allgemein .offen ⟨2026, 12, 21⟩
+      (Uhrzeit.um 20 15) = Wertung.ja := by
+  decide +kernel
+
+open AustrianLawLean.VbgOeffnV in
+/-- **Frage:** Ich habe diese Woche schon einmal länger offen gehalten. Darf ich in Vorarlberg am Montag, dem
+    21. Dezember 2026, noch einmal bis 20.15 Uhr offen halten? **Antwort:** Offen. Die alte Landesverordnung erlaubt
+    nur bis 19.30 Uhr, das Bundesgesetz seit 2008 bis 21 Uhr; ob die engere Grenze noch gilt, ist nicht entschieden.
+    Gilt sie, ist um 19.30 Uhr Schluss, sonst um 21 Uhr. Die Bezirksverwaltungsbehörde kann sagen, wie sie das
+    handhabt. -/
+theorem frage_vbg_alte_grenze :
+    darfOffenSein beispielLaden .allgemein .offen ⟨2026, 12, 21⟩ (Uhrzeit.um 20 15) = Wertung.offen ∧
+    darfOffenSein beispielLaden .allgemein .ja ⟨2026, 12, 21⟩ (Uhrzeit.um 20 15) = Wertung.nein ∧
+    darfOffenSein beispielLaden .allgemein .nein ⟨2026, 12, 21⟩ (Uhrzeit.um 20 15) = Wertung.ja := by
+  decide +kernel
+
+open AustrianLawLean.VbgOeffnV in
+/-- **Frage:** Darf mein Geschäft in Vorarlberg am Montag, dem 21. Dezember 2026, um 22 Uhr offen sein?
+    **Antwort:** Nein. Nach beiden Lesarten ist spätestens um 21 Uhr Schluss. -/
+theorem frage_vbg_2200 :
+    darfOffenSein beispielLaden .allgemein .offen ⟨2026, 12, 21⟩ (Uhrzeit.um 22 0) = Wertung.nein := by
+  decide +kernel
 
 /-! ## Niederösterreich -/
 
 open AustrianLawLean.NOeOeffnV in
 /-- **Frage:** Mein Supermarkt in Niederösterreich ist am Dienstag, dem 8. Dezember 2026 (Mariä Empfängnis), von 8 bis
-    20 Uhr offen. Darf er das? **Antwort:** Ja, nach § 3 Abs 2 Z 7 NÖ dürfen am 8. Dezember alle Gemeinden von 8.00
-    bis 20.00 Uhr offen halten; das gilt auch ohne Eintrag in der Anlage 1. Annahme: der 8. Dezember ist Feiertag. -/
+    20 Uhr offen. Darf er das? **Antwort:** Ja. Am 8. Dezember dürfen alle Geschäfte von 8 bis 20 Uhr offen sein. -/
 theorem frage_noe_8_dezember :
-    offenhalten { beispielLaden with ort := .allgemein, feiertag := true, anlage1 := false, inBetriebszeit := false, festRahmen := false, flughafenWienSchwechat := false } ⟨2026, 12, 8⟩ (Uhrzeit.um 8 0) = Wertung.ja ∧
-    offenhalten { beispielLaden with ort := .allgemein, feiertag := true, anlage1 := false, inBetriebszeit := false, festRahmen := false, flughafenWienSchwechat := false } ⟨2026, 12, 8⟩ (Uhrzeit.um 20 0) = Wertung.ja := by
-  decide
+    darfOffenSein beispielLaden .allgemein ⟨2026, 12, 8⟩ (Uhrzeit.um 8 0) = Wertung.ja ∧
+    darfOffenSein beispielLaden .allgemein ⟨2026, 12, 8⟩ (Uhrzeit.um 20 0) = Wertung.ja := by
+  decide +kernel
 
 open AustrianLawLean.NOeOeffnV in
 /-- **Frage:** Darf ein Geschäft in Niederösterreich am Montag, dem 21. Dezember 2026, um 5.30 Uhr öffnen?
-    **Antwort:** Ja, § 2 Abs 1 NÖ erlaubt Verkaufsstellen ab 5.00 Uhr an Montagen bis Freitagen. Die Verordnung sagt nicht,
-    bis wann; das Modell nimmt die Zeit bis 5.59 Uhr als Erweiterung, danach gilt das Bundesrecht (`offen`). -/
+    **Antwort:** Ja. An Montagen bis Freitagen darf jedes Geschäft ab 5 Uhr öffnen. -/
 theorem frage_noe_frueh_530 :
-    offenhalten { beispielLaden with ort := .allgemein, feiertag := false, anlage1 := false, inBetriebszeit := false, festRahmen := false, flughafenWienSchwechat := false } ⟨2026, 12, 21⟩ (Uhrzeit.um 5 30) = Wertung.ja := by
-  decide
+    darfOffenSein beispielLaden .allgemein ⟨2026, 12, 21⟩ (Uhrzeit.um 5 30) = Wertung.ja := by
+  decide +kernel
+
+open AustrianLawLean.NOeOeffnV in
+/-- **Frage:** Darf mein Geschäft in Niederösterreich am Sonntag, dem 20. Dezember 2026, um 10 Uhr offen sein, wenn die
+    Gemeinde nicht in der Liste der Verordnung steht? **Antwort:** Nein. Ob Ihre Gemeinde in der Liste steht, sagt
+    die Gemeinde; dann wäre von 8 bis 20 Uhr erlaubt. -/
+theorem frage_noe_sonntag :
+    darfOffenSein beispielLaden .allgemein ⟨2026, 12, 20⟩ (Uhrzeit.um 10 0) = Wertung.nein ∧
+    darfOffenSein { beispielLaden with anlage1 := true } .allgemein ⟨2026, 12, 20⟩ (Uhrzeit.um 10 0)
+      = Wertung.ja := by
+  decide +kernel
 
 /-! ## Steiermark -/
 
 open AustrianLawLean.StmkOeffnV in
 /-- **Frage:** Mein Campingshop in der Steiermark ist am Samstag, dem 20. Juni 2026, bis 20.30 Uhr offen. Darf er das?
-    **Antwort:** Ja, nach § 2 Stmk dürfen Verkaufsstellen auf Camping- und Badeplätzen vom 1. Juni bis 30. September am Samstag
-    bis 21.00 Uhr offen halten. Annahmen: der Shop liegt im Gelände des Campingplatzes und verkauft
-    die in § 2 genannten Waren. -/
+    **Antwort:** Ja, vom 1. Juni bis 30. September bis 21 Uhr, wenn er am Campingplatz liegt und die dort erlaubten
+    Waren verkauft (Lebensmittel, Erfrischungen, Bade-, Sport- und Reisebedarf). -/
 theorem frage_stmk_camping_samstag :
-    offenhalten { beispielLaden with ort := .campingBadeplatz, feiertag := false, gebietsListe := false, sommerzeit := false, veranstaltung := false, warenImKatalog := true } ⟨2026, 6, 20⟩ (Uhrzeit.um 20 30) = Wertung.ja := by
-  decide
+    darfOffenSein { beispielLaden with ort := .campingBadeplatz } .allgemein ⟨2026, 6, 20⟩ (Uhrzeit.um 20 30)
+      = Wertung.ja := by
+  decide +kernel
 
 open AustrianLawLean.StmkOeffnV in
-/-- **Frage:** Dürfen in der Steiermark am Sonntag, dem 1. November 2026, um 17.30 Uhr Kerzen oder Grablichter verkauft werden?
-    **Antwort:** Ja, § 1 Abs 4 Stmk erlaubt den Handel mit Kerzen und Grablichtern am 1. November eines jeden Jahres von
-    8 bis 18 Uhr, auch an diesem Sonntag. Annahme: der Verkauf dauert höchstens acht Stunden. Der 30. Oktober zählt dagegen
-    nur, wenn er auf einen Sonntag fällt. -/
+/-- **Frage:** Dürfen in der Steiermark am Sonntag, dem 1. November 2026, um 17.30 Uhr Kerzen oder Grablichter verkauft
+    werden? **Antwort:** Ja, am 1. November von 8 bis 18 Uhr, höchstens acht Stunden. -/
 theorem frage_stmk_kerzen_1_november :
-    offenhalten { beispielLaden with ort := .kerzen, dauerMinuten := 480 } ⟨2026, 11, 1⟩ (Uhrzeit.um 17 30)
+    darfOffenSein { beispielLaden with ort := .kerzen, dauerMinuten := 480 } .allgemein ⟨2026, 11, 1⟩
+      (Uhrzeit.um 17 30) = Wertung.ja := by
+  decide +kernel
+
+open AustrianLawLean.StmkOeffnV in
+/-- **Frage:** Darf der Klosterladen der Abtei Seckau am Sonntag, dem 12. April 2026, um 14 Uhr Bücher und
+    Ansichtskarten verkaufen? **Antwort:** Ja. Nach Ostern gilt auch nachmittags von 13 bis 16 Uhr; bis Ostermontag
+    (6. April 2026) nur vormittags. -/
+theorem frage_stmk_seckau_april :
+    darfOffenSein { beispielLaden with ort := .stiftSeckau } .allgemein ⟨2026, 4, 12⟩ (Uhrzeit.um 14 0)
       = Wertung.ja := by
-  decide
+  decide +kernel
 
 /-! ## Salzburg -/
 
 open AustrianLawLean.SbgOeffnV in
-/-- **Frage:** Ich betreibe in Salzburg einen Skiverleih in einem Wintersportort der Liste des § 7 Abs 3. Darf ich am
-    Sonntag, dem 20. Dezember 2026, um 10.00 Uhr öffnen? **Antwort:** Ja, nach § 7 Abs 1 Z 1 dürfen Verkaufsstellen für
-    Sportartikel einschließlich des Verleihs an Sonn- und Feiertagen in der Wintersaison von 8.00 bis 18.00 Uhr offen
-    halten. Annahme: der Ort steht in der Liste. -/
+/-- **Frage:** Ich betreibe in einem Wintersportort der Salzburger Liste einen Skiverleih. Darf ich am Sonntag, dem
+    20. Dezember 2026, um 10 Uhr öffnen? **Antwort:** Ja, Sportartikel samt Verleih dürfen an Sonn- und Feiertagen der
+    Wintersaison von 8 bis 18 Uhr angeboten werden. -/
 theorem frage_sbg_skiverleih :
-    offenhalten { beispielLaden with ort := .wintersportSport, feiertag := false, winterListe := true, sommerListe := false, schutzzone := false, wocheGenutzt := false, veranstaltungRahmen := false, zeitlaufend := false, sommerzeit := false, dauerMinuten := 0 } ⟨2026, 12, 20⟩ (Uhrzeit.um 10 0) = Wertung.ja := by
-  decide
+    darfOffenSein { beispielLaden with ort := .wintersportSport, winterListe := true } .allgemein ⟨2026, 12, 20⟩
+      (Uhrzeit.um 10 0) = Wertung.ja := by
+  decide +kernel
 
 open AustrianLawLean.SbgOeffnV in
-/-- **Frage:** Mein Geschäft in Salzburg ist am 24. Dezember 2026 (Donnerstag) um 16.00 Uhr noch offen. Ist das erlaubt?
-    **Antwort:** Nein. § 5 Abs 1 Z 1 Sbg erlaubt an diesem Werktag nur 6.00 bis 14.00 Uhr; danach schweigt die Verordnung (`offen`),
-    und das Bundesrecht erlaubt ebenfalls nur 6 bis 14 Uhr (§ 6 Abs 1 ÖZG, `OeZG.Offenhaltezeiten`). Annahme: keine Süßwaren,
-    Naturblumen oder Christbäume, keine Ausnahme des § 4 Sbg. -/
+/-- **Frage:** Mein Geschäft in Salzburg ist am 24. Dezember 2026 (Donnerstag) um 16 Uhr noch offen. Ist das erlaubt?
+    **Antwort:** Nein, an diesem Tag ist um 14 Uhr Schluss. Ausnahmen gibt es etwa für Süßwaren, Naturblumen und
+    Christbäume. -/
 theorem frage_sbg_heiligabend_1600 :
-    offenhalten { beispielLaden with ort := .allgemein, feiertag := false, winterListe := false, sommerListe := false, schutzzone := false, wocheGenutzt := false, veranstaltungRahmen := false, zeitlaufend := false, sommerzeit := false, dauerMinuten := 0 } ⟨2026, 12, 24⟩ (Uhrzeit.um 16 0) = Wertung.offen ∧
-    AustrianLawLean.OeZG.Offenhaltezeiten.darfOffenHalten AustrianLawLean.OeZG.Offenhaltezeiten.keine
-      AustrianLawLean.OeZG.Offenhaltezeiten.mode ⟨2026, 12, 24⟩ (16 * 60) (16 * 60) = some false := by
+    darfOffenSein beispielLaden .allgemein ⟨2026, 12, 24⟩ (Uhrzeit.um 16 0) = Wertung.nein := by
+  decide +kernel
+
+open AustrianLawLean.SbgOeffnV in
+/-- **Frage:** Darf mein Geschäft in Salzburg am Sonntag, dem 20. Dezember 2026, um 10 Uhr offen sein?
+    **Antwort:** Nein, außer es gehört zu den Ausnahmen (etwa Wintersportort, Innenstadtgeschäft, Bahnhof). Ob Ihr
+    Standort dazugehört, sagt die Gemeinde oder die Bezirksverwaltungsbehörde. -/
+theorem frage_sbg_sonntag :
+    darfOffenSein beispielLaden .allgemein ⟨2026, 12, 20⟩ (Uhrzeit.um 10 0) = Wertung.nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.LandesOeffnungszeiten
