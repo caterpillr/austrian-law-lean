@@ -30,7 +30,8 @@ theorem frage_balkon :
 open WKlG.Bebauung in
 /-- **Frage:** Kann ich mich darauf verlassen, dass von diesem Balkon (1,30 m, 4 m lang) nur 0,4 m² zählen?
     **Antwort:** Offen. Nach der einen Lesart von „im Ausmaß der Überschreitung“ (§ 12 Abs 5) zählt nur der Streifen über 1,20 m
-    (0,4 m²), nach der anderen der ganze Balkon (5,2 m²). Das Modell entscheidet die Frage nicht (Issue #1058). -/
+    (0,4 m²), nach der anderen der ganze Balkon (5,2 m²). Der Wortlaut entscheidet das nicht ausdrücklich (Issue #1058). Die übrige Grenzprüfung des Modells
+    (`maengel`) rechnet mit der ersten Lesart. -/
 theorem frage_balkon_lesart :
     Bauteil.zugerechnetNach .streifen ⟨.balkon, 130, 400⟩ = 4000 ∧
     Bauteil.zugerechnetNach .ganzerBauteil ⟨.balkon, 130, 400⟩ = 52000 := by decide

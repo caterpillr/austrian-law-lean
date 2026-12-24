@@ -35,7 +35,8 @@ am 5. Juli 2027.
   des Gartens (120 m²) müssen gärtnerisch ausgestaltet sein. Neben 44 m² Haus bleiben dafür nur 16 m² Terrasse (Lesart: Haus
   und Terrasse sind nicht gärtnerisch ausgestaltet, der übrige Garten schon; der Balkon liegt über dem Garten und zählt hier
   nicht).
-* **Mit 44 m² Haus und 16 m² Terrasse ist keine modellierte Grenze verletzt (`variante_passt`):** Zulässig ist das Haus damit noch
+* **Mit 44 m² Haus und 16 m² Terrasse ist keine modellierte Grenze verletzt (`variante_passt`; Lesart: vom Balkon zählt nur
+  der Streifen):** Zulässig ist das Haus damit noch
   nicht „jedenfalls“: Ob das Äußere den Charakter des Gebiets wahrt (§ 15 Abs 1) und was das Modell sonst nicht prüft, ist
   eine Wertung; offen bleibt das Ergebnis offen, nach dem VwGH (3. 5. 2011, 2009/05/0012) ist der Bau bei einem Widerspruch zu
   § 15 unzulässig.
@@ -102,12 +103,29 @@ theorem variante_passt :
     zulaessigkeit garten (vorhaben (quadratmeter 44) (quadratmeter 16)) .ja = .ja := by
   decide
 
-/-- **Die Variante hängt an der Lesart zum Balkon** (§ 12 Abs 5, Issue #1058): Zählt der überschreitende Balkon ganz, sind es
-    mit 44 m² Haus 51 m² statt 45 m², und die Fläche ist zu groß. Unter beiden Lesarten passt ein Haus bis 38 m²; 1 cm² mehr,
-    und das Ergebnis ist bis einschließlich 44 m² offen; darüber passt es nach keiner. -/
-theorem variante_haengt_an_lesart :
+/-- **Die Variante hängt an der Lesart zum Balkon** (§ 12 Abs 5, Issue #1058), für jede Hausfläche `h` und Terrasse `t`:
+    Unter beiden Lesarten passt die Fläche genau bis 38 m²; darüber bis einschließlich 44 m² ist das Ergebnis offen; über
+    44 m² passt sie nach keiner. -/
+theorem variante_haengt_an_lesart (h t : Nat) :
+    (flaecheBeideLesarten garten (vorhaben h t) = .ja ↔ h ≤ quadratmeter 38) ∧
+    (flaecheBeideLesarten garten (vorhaben h t) = .offen ↔ quadratmeter 38 < h ∧ h ≤ quadratmeter 44) ∧
+    (flaecheBeideLesarten garten (vorhaben h t) = .nein ↔ quadratmeter 44 < h) := by
+  have hs : bebauteFlaecheNach .streifen (vorhaben h t) = h + 10000 := rfl
+  have hg : bebauteFlaecheNach .ganzerBauteil (vorhaben h t) = h + 70000 := rfl
+  have hz : zulaessigeFlaeche garten = 450000 := by decide
+  have e : ∀ b, flaecheEingehalten garten b = decide (b ≤ 450000) := fun b => by
+    rw [Bool.eq_iff_iff, flaeche_zulaessig_gdw, hz, decide_eq_true_eq]
+  simp only [flaecheBeideLesarten, hs, hg, e, quadratmeter, decide_eq_true_eq]
+  by_cases h1 : h + 70000 ≤ 450000
+  · simp only [ite_eq_left h1, reduceCtorEq, true_iff, false_iff]; omega
+  · by_cases h2 : h + 10000 ≤ 450000
+    · simp only [ite_eq_right h1, ite_eq_left h2, reduceCtorEq, true_iff, false_iff]; omega
+    · simp only [ite_eq_right h1, ite_eq_right h2, reduceCtorEq, true_iff, false_iff]; omega
+
+/-- **Beispiel** zum Satz: Mit 44 m² Haus sind es nach der Gegenlesart 51 m²; 38 m² passen, 1 cm² mehr ist offen,
+    44 m² und 1 cm² passt nicht. -/
+example :
     bebauteFlaecheNach .ganzerBauteil (vorhaben (quadratmeter 44) (quadratmeter 16)) = quadratmeter 51 ∧
-    flaecheBeideLesarten garten (vorhaben (quadratmeter 44) (quadratmeter 16)) = .offen ∧
     flaecheBeideLesarten garten (vorhaben (quadratmeter 38) (quadratmeter 16)) = .ja ∧
     flaecheBeideLesarten garten (vorhaben (quadratmeter 38 + 1) (quadratmeter 16)) = .offen ∧
     flaecheBeideLesarten garten (vorhaben (quadratmeter 44 + 1) (quadratmeter 16)) = .nein := by

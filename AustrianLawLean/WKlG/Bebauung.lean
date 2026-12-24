@@ -120,11 +120,12 @@ sind nur Rechtssätze, die über den Wortlaut hinausgehen (die Sätze stehen bei
   zulässig* steht in `WKlG.Verfahren`.
 
 **Stand der Suche zum „Ausmaß der Überschreitung“ (§ 12 Abs 5, Issue #1058, teilweise; RIS, 24. 12. 2026):** VwGH mit den
-Suchworten ‚Ausmaß der Überschreitung Kleingarten‘ 23 Treffer (die neuesten noch nicht zitierten gelesen: keiner zur Frage),
-mit Norm ‚KlGG Wr 1996 §12‘ und ‚Balkon Dachvorsprung‘ ein Treffer (2008/05/0133, hier nicht einschlägig); LVwG 34 Treffer
-(alle Länder; die neuesten gelesen oder gesichtet), zur Frage nur VGW-112/067/2255/2025 (siehe „Spannungen“). Der Satz steht
-in allen drei Fassungen des § 12 seit 1. 1. 2014 (`LWI40001409`, `LWI40013151`, `LWI40016494`), ebenso die Grenzen 70 cm und
-1,20 m. Materialien nicht gelesen.
+Suchworten ‚Ausmaß der Überschreitung Kleingarten‘ 23 Treffer; von den noch nicht zitierten wurden die zehn neuesten
+abgerufen und nach Stichwörtern durchsucht. Mit der Norm ‚KlGG Wr 1996 §12‘ und ‚Balkon Dachvorsprung‘ ein Treffer
+(2008/05/0133, in dieser Suche nicht erneut gelesen). LVwG 34 Treffer (alle Länder), zehn abgerufen. In den abgerufenen
+Texten fand sich zur Frage nur VGW-112/067/2255/2025 (siehe „Spannungen“); die übrigen Treffer sind nicht gelesen. Der Satz
+steht in allen drei Fassungen des § 12 seit 1. 1. 2014 (`LWI40001409`, `LWI40013151`, `LWI40016494`), ebenso die Grenzen
+70 cm und 1,20 m. Materialien nicht gelesen.
 
 ## Befunde
 
@@ -137,7 +138,7 @@ in allen drei Fassungen des § 12 seit 1. 1. 2014 (`LWI40001409`, `LWI40013151`,
   festsetzt, die zulässige bebaute Fläche bleibt höchstens 35, 50 bzw. 16 m²; das steckt schon im Minimum der Definition.
 * **Balkon mit Freibetrag, Gerätehütte mit Freigrenze (`balkon_freibetrag`, `huette_freigrenze`):** Ein Balkon, der 1 cm
   weiter ausladet als 1,20 m, bringt nur diesen Zentimeter mal seine Länge in die bebaute Fläche (§ 12 Abs 5: „im Ausmaß der
-  Überschreitung“). Die Gerätehütte nach § 12 Abs 4 dagegen ist mit 5 m² Bodenfläche ganz frei; mit 1 cm² mehr fällt sie
+  Überschreitung“; Lesart, nur der Streifen zählt). Die Gerätehütte nach § 12 Abs 4 dagegen ist mit 5 m² Bodenfläche ganz frei; mit 1 cm² mehr fällt sie
   ganz aus Abs 4 und ist auch kein Nebengebäude nach § 2 Abs 9 mehr: Ohne Aufenthaltsraum ist sie in einem Kleingarten dann
   keine der zulässigen Gebäudearten (`schuppen_1087`). Verfehlt eine Hütte bis 5 m² und 3 m Abs 4 nur wegen Fenster, Keller oder
   Höhe über 2,20 m, bleibt sie ein zulässiges Nebengebäude und zählt in die bebaute Fläche
@@ -169,20 +170,21 @@ in allen drei Fassungen des § 12 seit 1. 1. 2014 (`LWI40001409`, `LWI40013151`,
 ## Spannungen
 
 ### „Im Ausmaß der Überschreitung“: ein Dachvorsprung wurde im Ergebnis ganz zugerechnet
-**Art:** Gerichte
+**Art:** Einschränkung
 
 **Wortlaut:** § 12 Abs 5 Satz 2 WKlG: „Werden diese Maße überschritten, sind diese Bauteile im Ausmaß der Überschreitung der
 bebauten Fläche des Kleingartens zuzurechnen.“ (`LWI40016494`)
 
 **Rechtsprechung:** LVwG Wien 27. 3. 2025, VGW-112/067/2255/2025, zu einem Poolhaus mit 5,36 m² und einem Dachvorsprung mit
-etwa 3 m Ausladung, `ECLI:AT:LVWGWI:2025:VGW.112.067.2255.2025`: »der, weil mehr als 70 cm lang, bei der Ermittlung der bebauten Fläche entsprechend § 12 Abs. 5 BO für Wien ebenso zu berücksichtigen ist«. Das Gericht kommt so auf etwa 13 m² (der bloße Überschuss über 70 cm ergäbe nach eigener Rechnung etwa 10,9 m²). Eine Begründung für die volle Ausladung gibt es nicht; an anderer
-Stelle gibt es den Wortlaut wieder. Für das Ergebnis kam es darauf nicht an, weil das Wohnhaus mit 49,96 m² die 50 m² schon
-fast ausschöpfte.
+etwa 3 m Ausladung, `ECLI:AT:LVWGWI:2025:VGW.112.067.2255.2025`: »der, weil mehr als 70 cm lang, bei der Ermittlung der bebauten Fläche entsprechend § 12 Abs. 5 BO für Wien ebenso zu berücksichtigen ist«. (Die Entscheidung nennt dabei die BO für Wien; die Regel steht in § 12 Abs 5 WKlG.) Das
+Gericht kommt so auf etwa 13 m². Nur der Überschuss über 70 cm ergäbe bei 2,40 m Breite etwa 10,9 m² (Rechnung dieses
+Moduls, nicht des Gerichts). Eine Begründung für die volle Ausladung gibt die Entscheidung nicht. Für das Ergebnis kam es
+darauf nicht an: Wohnhaus (49,96 m²) und Poolhaus (5,36 m²) überschreiten die 50 m² schon ohne den Vorsprung.
 
 **Modell:** `bebauteFlaeche`, `maengel` und `zulaessigkeit` rechnen nur den Streifen über der Grenze zu (Lesart; dafür
 spricht, dass der folgende Satz anders formuliert: „Erker sind der bebauten Fläche zuzurechnen.“). `flaecheBeideLesarten`
 führt beide Lesarten und ist `offen`, wo sie verschieden ausgehen (`flaeche_lesart_offen_gdw`, Unterschied am Beispiel in
-`ausmass_sprung`).
+`Faelle.Kleingarten.variante_haengt_an_lesart`).
 
 ## Nicht modelliert
 
@@ -525,7 +527,8 @@ def Vorhaben.hausflaeche (g : Gebiet) (v : Vorhaben) : Nat :=
   | some x => if art g x == .kleingartenhaus || art g x == .kleingartenwohnhaus then x.flaeche else 0
 
 /-- **Satz (Balkon mit Freibetrag):** Jeder Zentimeter Ausladung mehr bringt höchstens die Länge des Bauteils in die bebaute
-    Fläche, an der Grenze nichts: Es gibt keinen Sprung. Für jeden Bauteil. -/
+    Fläche, an der Grenze nichts: Nach der Lesart `streifen` gibt es keinen Sprung (anders `ausmass_sprung`). Für jeden
+    Bauteil. -/
 theorem balkon_freibetrag (b : Bauteil) :
     Bauteil.zugerechnet { b with ausladung := b.ausladung + 1 } ≤ b.zugerechnet + b.laenge ∧
     Bauteil.zugerechnet { b with ausladung := b.art.grenze } = 0 := by
@@ -642,7 +645,8 @@ inductive Mangel
   deriving DecidableEq, Repr
 
 /-- Die Mängel eines Vorhabens nach den modellierten Grenzen der §§ 7, 12, 13, 14 Abs 3 und 16. Leere Liste heißt nur: Diese
-    Grenzen sind eingehalten (siehe `zulaessigkeit`). Die Abstände gelten nur für das Haus (§ 14 Abs 3 Satz 6). -/
+    Grenzen sind eingehalten (siehe `zulaessigkeit`). Die Abstände gelten nur für das Haus (§ 14 Abs 3 Satz 6). Die bebaute
+    Fläche rechnet mit der Lesart `streifen` zu § 12 Abs 5 (`flaecheBeideLesarten` führt beide). -/
 def maengel (k : Kleingarten) (v : Vorhaben) : List Mangel :=
   (if v.gebaeude.all (fun x => art k.gebiet x != .keineZulaessigeArt) then [] else [.artUnzulaessig])
   ++ (if v.gebaeude.all (fun x => art k.gebiet x == .keineZulaessigeArt || groesseEingehalten k.gebiet x) then []
