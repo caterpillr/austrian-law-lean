@@ -94,16 +94,18 @@ theorem partner_stirbt :
 open WEG.Minderheit in
 /-- **Frage:** Ein Beschluss unserer Eigentümergemeinschaft über den Umbau der Garage (außerordentliche
     Verwaltung) wurde am 31. Jänner 2027 im Haus angeschlagen, und ich wurde von der Beschlussfassung
-    verständigt. Kann ich am 1. März 2027 noch beantragen, dass der Beschluss gerichtlich aufgehoben wird?
+    verständigt. Kann ich am 2. März 2027 noch beantragen, dass der Beschluss gerichtlich aufgehoben wird?
     **Antwort:** Ja. Wegen formeller Mängel, Gesetzwidrigkeit oder fehlender Mehrheit gilt zwar nur ein
-    Monat ab Anschlag (§ 24 Abs 6 WEG), der am 28. Februar abgelaufen ist; die Aufhebung eines Beschlusses
-    der außerordentlichen Verwaltung kann aber binnen drei Monaten ab Anschlag beantragt werden (§ 29 Abs 1),
-    hier bis zum 30. April. -/
+    Monat ab Anschlag (§ 24 Abs 6 WEG); er endet rechnerisch am Sonntag, 28. Februar, also am Montag, 1. März
+    (§ 903 ABGB, Art 5 EuFrÜb) und ist am 2. März abgelaufen. Die Aufhebung eines Beschlusses der
+    außerordentlichen Verwaltung kann aber binnen drei Monaten ab Anschlag beantragt werden (§ 29 Abs 1); der
+    30. April 2027 ist ein Freitag und damit der letzte Tag. -/
 theorem anfechtung_garagenumbau :
-    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = false ∧
-    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = true ∧
-    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = true ∧
-    aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = false := by decide
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 1, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 1, 31⟩ ⟨2027, 3, 2⟩ = .ja ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = .ja ∧
+    aufhebungsantragRechtzeitig true ⟨2027, 1, 31⟩ ⟨2027, 5, 3⟩ = .nein := by decide +kernel
 
 /-! ## Kurzzeitvermietung in Wien -/
 

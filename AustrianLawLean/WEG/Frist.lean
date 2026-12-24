@@ -22,7 +22,9 @@ Vergleich liefert dasselbe, denn kein echter Tag liegt zwischen dem letzten Tag 
 ## Nicht modelliert
 
 * Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, endet die Frist erst am nächsten Werktag
-  (§ 903 ABGB; Art 5 des Fristenübereinkommens nennt auch den Samstag, siehe `Grundlagen/Fristende.lean`); das Modell kennt keinen Kalender.
+  (§ 903 ABGB; Art 5 des Fristenübereinkommens nennt auch den Samstag, siehe `Grundlagen/Fristende.lean`); die Funktionen
+  dieses Hilfsmoduls kennen keinen Kalender. Die Antragsfristen der §§ 24, 29 und 30 rechnet `WEG.Minderheit.antragsfristEnde`
+  mit Kalender.
 * Gültige Tage: Das Modell prüft nicht, ob ein Tag im Kalender existiert (31. April).
 
 Keine Rechtsauskunft. Siehe README.
