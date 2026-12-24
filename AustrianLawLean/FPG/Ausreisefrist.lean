@@ -218,4 +218,7 @@ example : durchsetzbarAb 100 .mitErlassung = 100 ∧ durchsetzbarAb 100 (.mitRec
 /-- Auch nach 2027 zählen die Feiertage: Durchsetzbar am 17. April 2028, der 14. Tag ist der 1. Mai (Feiertag); verschoben auf den 2. Mai. -/
 example : ausreiseRoh (tagNr 2028 4 17) 14 = tagNr 2028 5 1 ∧ ausreiseVerschoben (tagNr 2028 4 17) 14 = tagNr 2028 5 2 := by decide
 
+/-- Mit Verschiebung nach § 33 Abs 2 AVG ist auch der 24. Dezember frei: 14 Tage ab dem 10. Dezember 2029 enden am 27. Dezember. -/
+example : ausreiseVerschoben (tagNr 2029 12 10) 14 = tagNr 2029 12 27 := by decide
+
 end AustrianLawLean.FPG.Ausreisefrist

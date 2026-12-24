@@ -239,4 +239,7 @@ theorem wirkung_beispiele :
 /-- Auch nach 2027 zählen die Feiertage: Zustellung am 3. April 2028, vier Wochen; der 1. Mai 2028 ist ein Feiertag, das Ende ist der 2. Mai. -/
 example : fristende (.wochen 4) (tagNr 2028 4 3) = tagNr 2028 5 2 := by decide
 
+/-- Der 24. Dezember ist nach § 33 Abs 2 AVG frei, auch 2029: Zustellung am 14. Dezember 2029, zehn Tage, Ende am 27. Dezember. -/
+example : fristende (.tage 10) (tagNr 2029 12 14) = tagNr 2029 12 27 := by decide
+
 end AustrianLawLean.BFAVG.Beschwerde

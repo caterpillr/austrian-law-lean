@@ -13,7 +13,8 @@ StPO und wird hier dafür verwendet.
 
 * **2026 und 2027 ändert sich nichts** (`werktagAvg_wie_liste`, `werktagStPO_wie_liste`): Für jeden rechnerischen Endtag vom 1. Jänner 2026 bis zum
   31. Dezember 2027 liefern die Bausteine denselben Tag wie die Listenkalender.
-* **Ab 2028 fehlen mit der Liste die Feiertage** (`liste_kennt_2028_nicht`): Der 1. Mai 2028, ein Montag, bliebe mit der Liste das Fristende.
+* **Außerhalb dieser Jahre fehlen mit der Liste die Feiertage** (`liste_kennt_2028_nicht`): Der 1. Mai 2028, ein Montag, bliebe mit der Liste das
+  Fristende. Auch für Fristen vor 2026 kennt die Liste keinen Feiertag; die Bausteine rechnen ihn mit (25. Dezember 2025).
 
 ## Nicht modelliert
 
@@ -231,7 +232,9 @@ example : werktagStPO (tagNr 2026 12 24) = AVG.Fristen.verschiebe
 theorem liste_kennt_2028_nicht :
     AVG.Fristen.verschiebe AVG.Fristen.kalender2026 maxVerschiebung (tagNr 2028 5 1) = tagNr 2028 5 1 ∧
     werktagAvg (tagNr 2028 5 1) = tagNr 2028 5 2 ∧ werktagStPO (tagNr 2028 5 1) = tagNr 2028 5 2 ∧
-    werktagAvg (tagNr 2029 12 24) = tagNr 2029 12 27 ∧ werktagStPO (tagNr 2029 12 24) = tagNr 2029 12 24 := by
+    werktagAvg (tagNr 2029 12 24) = tagNr 2029 12 27 ∧ werktagStPO (tagNr 2029 12 24) = tagNr 2029 12 24 ∧
+    AVG.Fristen.verschiebe AVG.Fristen.kalender2026 maxVerschiebung (tagNr 2025 12 25) = tagNr 2025 12 25 ∧
+    werktagAvg (tagNr 2025 12 25) = tagNr 2025 12 29 := by
   decide
 
 end AustrianLawLean.Grundlagen.Fristende

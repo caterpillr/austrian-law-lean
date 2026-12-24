@@ -277,4 +277,7 @@ theorem auskunft_beispiele :
 /-- Auch nach 2027 zählen die Feiertage: Zustellung am 17. April 2028, zwei Wochen; der 1. Mai ist ein Feiertag. -/
 example : auskunftsfrist true (tagNr 2028 4 17) = .bis (tagNr 2028 5 2) := by decide
 
+/-- Der 24. Dezember ist nach § 33 Abs 2 AVG frei: Zustellung am 10. Dezember 2029, zwei Wochen, Ende am 27. Dezember. -/
+example : auskunftsfrist true (tagNr 2029 12 10) = .bis (tagNr 2029 12 27) := by decide
+
 end AustrianLawLean.LFG.Strafen
