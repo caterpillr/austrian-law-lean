@@ -58,6 +58,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §25‘ bis ‚§29‘: je 0 
 ## Nicht modelliert
 
 * Die Verweisziele §§ 119 ff (Ausübung außerhalb der Gesellschaft) sind Eingabe.
+* Die sinngemäße Geltung von §§ 23 und 24 Abs 2 für die Gesellschaft bürgerlichen Rechts (Antrag, Kanzleisitz) ist bei den Modulen zu §§ 22 bis 24 gerechnet und nicht eigens wiederholt.
 * Die Bezeichnung als Notar-Partner ist nur als Befugnis gerechnet; das Verbot für andere sagt § 25 Z 3 nicht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -162,7 +163,13 @@ def erteilbar25 : Vollmacht25 → Ausgang
     * @key p25/z6 -/
 def treuhandUebertragung25 (treuhaendig : Bool) : Ausgang := if treuhaendig then .ausgeschlossen else .nichtGeregelt
 
-/-- **§ 25:** Müssen die Erfordernisse jederzeit erfüllt sein, liegen sie alle vor? Z 1 und 3 je Gesellschafter, Z 2 über `partnerschaftMoeglich22`; `none` vor dem 1. August 2024.
+/-- **§ 22 Abs 1:** Die Anzahlen der Beteiligten aus der Gesellschafterliste: Notare, Kandidaten mit allen Erfordernissen zur Erlangung einer Notarstelle, sonstige (andere Personen und Kandidaten ohne diese Erfordernisse). -/
+def beteiligte25 (gs : List Gesellschafter25) : Beteiligte22 :=
+  ⟨(gs.filter (fun g => match g with | .notar .. => true | _ => false)).length,
+   (gs.filter (fun g => match g with | .kandidat q _ _ => q | _ => false)).length,
+   (gs.filter (fun g => match g with | .kandidat q _ _ => !q | .andere => true | _ => false)).length⟩
+
+/-- **§ 25:** Müssen die Erfordernisse jederzeit erfüllt sein, liegen sie alle vor? Z 1 und 3 je Gesellschafter, Z 2 über `partnerschaftMoeglich22` mit den aus der Liste gezählten Beteiligten; `none` vor dem 1. August 2024.
     * @key p25/t1/satz1
     * @key p25/z2
     * @key p25/z4
@@ -170,9 +177,9 @@ def treuhandUebertragung25 (treuhaendig : Bool) : Ausgang := if treuhaendig then
     * @key p25/z8/satz1
     * @key p25/z8/satz2
     * @key p25/z9 -/
-def erfordernisseErfuellt25 (stichtag : Datum) (b : Beteiligte22) (r : Rechtsform22) (gs : List Gesellschafter25) (p : Partnerschaft25) : Option Wertung :=
+def erfordernisseErfuellt25 (stichtag : Datum) (r : Rechtsform22) (gs : List Gesellschafter25) (p : Partnerschaft25) : Option Wertung :=
   if Datum.lt stichtag ⟨2024, 8, 1⟩ then none else
-  (partnerschaftMoeglich22 stichtag b p.dauersubstitutBestellt r).map fun moeglich =>
+  (partnerschaftMoeglich22 stichtag (beteiligte25 gs) p.dauersubstitutBestellt r).map fun moeglich =>
     let fest := gs.all gesellschafterZulaessig25 && p.keinNotarKommanditist && p.notareAlleinVertretungsbefugt && p.keineTreuhand && p.nurBerufUndVermoegen &&
       p.nurEineGesellschaft && p.ausserhalbNurSubstitution
     let m : Wertung := match moeglich with
@@ -181,23 +188,35 @@ def erfordernisseErfuellt25 (stichtag : Datum) (b : Beteiligte22) (r : Rechtsfor
       | _ => .nein
     Wertung.und (Wertung.und (Wertung.ofBool fest) m) p.bestimmenderEinflussNotare
 
+/-- **§ 29:** Für die Gesellschaft bürgerlichen Rechts zur Berufsausübung gelten §§ 22, 23, 24 Abs 2 und 25 bis 28 sinngemäß: Die Erfordernisse des § 25 werden geprüft, wobei die Gesellschaft bürgerlichen Rechts an die Stelle der in § 22 Abs 1
+    genannten Rechtsformen tritt (sinngemäß). Die Firma (§ 24 Abs 1) ist nicht genannt.
+    * @key p29/t1 -/
+def erfordernisseGesbr29 (stichtag : Datum) (gs : List Gesellschafter25) (p : Partnerschaft25) : Option Wertung := erfordernisseErfuellt25 stichtag .og gs p
+
 /-- Eine Partnerschaft, in der alles erfüllt ist. -/
 def musterPartnerschaft25 : Partnerschaft25 := ⟨.ja, true, true, true, true, true, true, .ja⟩
 
+/-- Zwei Notare in Kanzleigemeinschaft. -/
+def musterZweiNotare25 : List Gesellschafter25 := [.notar true false false, .notar true false false]
+
 theorem no_partnerschaft_erfordernisse_beispiele :
-    erfordernisseErfuellt25 ⟨2024, 8, 1⟩ ⟨2, 0, 0⟩ .og [.notar true false false, .notar true false false] musterPartnerschaft25 = some .ja ∧
-    erfordernisseErfuellt25 ⟨2024, 7, 31⟩ ⟨2, 0, 0⟩ .og [] musterPartnerschaft25 = none ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [.notar false true false] musterPartnerschaft25 = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .andere [] musterPartnerschaft25 = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨1, 1, 0⟩ .og [] { musterPartnerschaft25 with dauersubstitutBestellt := .offen } = some .offen ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with bestimmenderEinflussNotare := .offen } = some .offen ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with keinNotarKommanditist := false } = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with notareAlleinVertretungsbefugt := false } = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with keineTreuhand := false } = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with nurBerufUndVermoegen := false } = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with nurEineGesellschaft := false } = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with ausserhalbNurSubstitution := false } = some .nein ∧
-    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og [] { musterPartnerschaft25 with bestimmenderEinflussNotare := .nein } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2024, 8, 1⟩ .og musterZweiNotare25 musterPartnerschaft25 = some .ja ∧
+    erfordernisseErfuellt25 ⟨2024, 7, 31⟩ .og musterZweiNotare25 musterPartnerschaft25 = none ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og [.notar false true false, .notar true false false] musterPartnerschaft25 = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .andere musterZweiNotare25 musterPartnerschaft25 = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og [] musterPartnerschaft25 = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og [.notar true false false] musterPartnerschaft25 = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og [.notar true false false, .kandidat true true false] musterPartnerschaft25 = some .ja ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og [.notar true false false, .kandidat true true false] { musterPartnerschaft25 with dauersubstitutBestellt := .offen } = some .offen ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with bestimmenderEinflussNotare := .offen } = some .offen ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with keinNotarKommanditist := false } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with notareAlleinVertretungsbefugt := false } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with keineTreuhand := false } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with nurBerufUndVermoegen := false } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with nurEineGesellschaft := false } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with ausserhalbNurSubstitution := false } = some .nein ∧
+    erfordernisseErfuellt25 ⟨2026, 12, 24⟩ .og musterZweiNotare25 { musterPartnerschaft25 with bestimmenderEinflussNotare := .nein } = some .nein ∧
+    beteiligte25 [.notar true false false, .kandidat true true false, .kandidat false true false, .andere] = ⟨1, 1, 2⟩ ∧
     stellungZulaessig25 true true = false ∧ stellungZulaessig25 true false = true ∧ stellungZulaessig25 false true = true ∧
     notarPartnerBezeichnung25 true true true = .besteht ∧ notarPartnerBezeichnung25 false true true = .nichtGeregelt ∧ notarPartnerBezeichnung25 true false true = .nichtGeregelt ∧
     notarPartnerBezeichnung25 true true false = .nichtGeregelt ∧ erteilbar25 .prokura = .ausgeschlossen ∧ erteilbar25 .handlungsvollmacht = .ausgeschlossen ∧ erteilbar25 .andere = .nichtGeregelt ∧ treuhandUebertragung25 true = .ausgeschlossen ∧
@@ -231,27 +250,9 @@ def verantwortungEinschraenkbar27 : Einschraenkung27 → Ausgang
 def sorgfaltErfuellt28 (vertragEntsprechendGestaltet widersprechendeUebung : Wertung) : Wertung :=
   Wertung.und vertragEntsprechendGestaltet (Wertung.nicht widersprechendeUebung)
 
-/-- Die Bestimmungen, die § 29 nennt oder nicht nennt. -/
-inductive Regel29 where
-  | p22
-  | p23
-  | p24Abs1
-  | p24Abs2
-  | p25
-  | p26
-  | p27
-  | p28
-  deriving DecidableEq, Repr
-
-/-- **§ 29:** Für die Gesellschaft bürgerlichen Rechts zur Berufsausübung gelten §§ 22, 23, 24 Abs 2 und 25 bis 28 sinngemäß; die Firma (§ 24 Abs 1) ist nicht genannt.
-    * @key p29/t1 -/
-def sinngemaess29 : Regel29 → Ausgang
-  | .p24Abs1 => .nichtGeregelt
-  | _ => .besteht
-
 theorem no_gesbr_beispiele :
-    sinngemaess29 .p22 = .besteht ∧ sinngemaess29 .p23 = .besteht ∧ sinngemaess29 .p24Abs2 = .besteht ∧ sinngemaess29 .p25 = .besteht ∧ sinngemaess29 .p28 = .besteht ∧
-    sinngemaess29 .p24Abs1 = .nichtGeregelt ∧ substitutWieNotar26 false true false = .besteht ∧ substitutWieNotar26 false false true = .besteht ∧
+    erfordernisseGesbr29 ⟨2026, 12, 24⟩ musterZweiNotare25 musterPartnerschaft25 = some .ja ∧ erfordernisseGesbr29 ⟨2026, 12, 24⟩ [.notar true false false] musterPartnerschaft25 = some .nein ∧
+    erfordernisseGesbr29 ⟨2024, 7, 31⟩ musterZweiNotare25 musterPartnerschaft25 = none ∧ substitutWieNotar26 false true false = .besteht ∧ substitutWieNotar26 false false true = .besteht ∧
     substitutWieNotar26 false false false = .nichtGeregelt ∧ substitutWieNotar26 true true true = .nichtGeregelt ∧
     verantwortungEinschraenkbar27 .gesellschaftsvertrag = .ausgeschlossen ∧ verantwortungEinschraenkbar27 .gesellschafterbeschluss = .ausgeschlossen ∧
     verantwortungEinschraenkbar27 .geschaeftsfuehrung = .ausgeschlossen ∧ verantwortungEinschraenkbar27 .sonstige = .nichtGeregelt ∧

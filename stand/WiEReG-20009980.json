@@ -35,6 +35,21 @@
       ],
       "notiz": "Abs 1 (Meldepflicht und Fristen); RIS-Fassung ab 2026-11-05, bis 2027-07-09; Das RIS meldet „keine Folgefassung“, weil ab 2027-07-10 das neue Wirtschaftliche Eigentümer Registergesetz 2027 (Gesetzesnummer 20013323, BGBl. I Nr. 94/2026) gilt; dessen § 27 Abs 1 (NOR40281630) hebt das WiEReG (BGBl. I Nr. 136/2017) mit seinem Inkrafttreten auf",
       "befristet": "2027-07-09"
+    },
+    {
+      "kurz": "WiEReG",
+      "gesetzesnummer": "20009980",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40281502",
+      "hash": "sha256:1ab3c83a1b8f35e46ea8a42f36bd351366415c3bc1664b9e6833dd66be8fc73b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NO/GeldwaescheSorgfalt.lean"
+      ],
+      "notiz": "Sorgfaltspflichten der Verpflichteten: Register nur Feststellung, nicht Überprüfung; gilt wie das Gesetz bis 2027-07-09",
+      "befristet": "2027-07-09"
     }
   ]
 }

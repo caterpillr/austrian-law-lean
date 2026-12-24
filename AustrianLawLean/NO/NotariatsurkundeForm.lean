@@ -76,12 +76,13 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §44‘ bis ‚§51‘: § 47
 
 ## Befunde
 
-* **Mangelhafte Form:** Fehler bei Schrift, Abkürzungen, Lücken oder Änderungen machen die Urkunde nicht von selbst ungültig; das Gericht beurteilt die Glaubwürdigkeit (`no_maengel_beispiele`).
-* **Löschen nach fünf Jahren:** Die Aufbewahrungspflicht für Geldwäsche-Unterlagen endet nach fünf Jahren ab Ende des Auftrags, Daten sind nach zehn Jahren zu löschen, außer es läuft ein dem Notar bekanntes Verfahren (`no_loeschung_beispiele`).
+* **Mangelhafte Form:** Wie weit Fehler bei Schrift, Abkürzungen, Lücken oder Änderungen die Glaubwürdigkeit der Urkunde schwächen, beurteilt das Gericht; über die Gültigkeit sagt § 46 nichts (`no_maengel_beispiele`).
+* **Aufbewahren fünf, Löschen zehn Jahre:** Die Aufbewahrungspflicht für Geldwäsche-Unterlagen endet mit Ablauf von fünf Jahren ab Ende des Auftrags, Daten sind nach Ablauf von zehn Jahren zu löschen, außer es läuft ein dem Notar bekanntes Verfahren (`no_loeschung_beispiele`).
 
 ## Annahmen
 
 * Ob Beilagen sich zur Anheftung eignen (thunlich), ist Wertung.
+* Die Fristen des § 49 Abs 3 enden mit Ablauf des gleich bezeichneten Tages (§ 902 Abs 2 ABGB); beendet ist die Pflicht (bzw. zu löschen ist) ab dem Folgetag.
 
 ## Nicht modelliert
 
@@ -91,6 +92,8 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §44‘ bis ‚§51‘: § 47
 * @nicht-modelliert p50/abs3/satz1: Verweis auf die Vorschriften über Ausfertigungen (§§ 98, 99).
 * @nicht-modelliert p50/abs3/satz2: Klammerrest des Verweises.
 * @nicht-modelliert p50/abs3/satz3: Klammerrest des Verweises.
+* @nicht-modelliert p51/abs1: Verantwortung auch des zweiten Notars, ohne Rechenregel und eigene Folge.
+* @nicht-modelliert p51/abs2: Wer die Verhandlung leitet, wählen die Parteien; ohne Folge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -208,8 +211,14 @@ inductive Heftung48 where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 48 Abs 1 und 2:** Papier: Bogen und Beilagen, deren Inhalt Bestandteil der Erklärungen oder deren Beiheftung angeordnet ist, werden geheftet; andere Beilagen, wenn thunlich, ebenso; nicht geeignete oder verzichtete werden gekennzeichnet.
-    * @key p48/abs1/satz1
+/-- **§ 48 Abs 1 Satz 1:** Muss die Urkunde geheftet werden? Nur eine nicht elektronisch errichtete aus mehreren Bogen. -/
+def heftpflichtUrkunde48 (elektronisch : Bool) (bogen : Nat) : Ausgang := if !elektronisch && 2 ≤ bogen then .besteht else .nichtGeregelt
+
+/-- **§ 48 Abs 1 Satz 1:** Ist so geheftet: mit einer Schnur, die am Ende der Urkunde mit dem Amtssiegel des Notars befestigt ist?
+    * @key p48/abs1/satz1 -/
+def heftungUrkundeErfuellt48 (schnur amtssiegelAmEnde : Bool) : Bool := schnur && amtssiegelAmEnde
+
+/-- **§ 48 Abs 1 Satz 2 und Abs 2:** Papier: Beilagen, deren Inhalt Bestandteil der Erklärungen oder deren Beiheftung angeordnet ist, werden geheftet; andere Beilagen, wenn thunlich, ebenso; nicht geeignete oder verzichtete werden gekennzeichnet.
     * @key p48/abs1/satz2
     * @key p48/abs2/satz1
     * @key p48/abs2/satz2 -/
@@ -235,6 +244,8 @@ theorem no_heften_beispiele :
     erfuellt47 ⟨2026, 12, 24⟩ false { musterUnterzeichnung47 with notarGezeichnet := false } = some false ∧ erfuellt47 ⟨2026, 12, 24⟩ false { musterUnterzeichnung47 with amtssiegel := false } = some false ∧
     erfuellt47 ⟨2026, 12, 24⟩ true { musterUnterzeichnung47 with amtssiegel := false } = some true ∧ erfuellt47 ⟨2026, 12, 24⟩ false { musterUnterzeichnung47 with beteiligteGezeichnet := false } = some false ∧
     erfuellt47 ⟨2026, 12, 24⟩ false { musterUnterzeichnung47 with unterschriftsvermerk := false } = some false ∧
+    heftpflichtUrkunde48 false 2 = .besteht ∧ heftpflichtUrkunde48 false 1 = .nichtGeregelt ∧ heftpflichtUrkunde48 true 3 = .nichtGeregelt ∧
+    heftungUrkundeErfuellt48 true true = true ∧ heftungUrkundeErfuellt48 true false = false ∧ heftungUrkundeErfuellt48 false true = false ∧
     heftungPapier48 true false .nein = .verbinden ∧ heftungPapier48 false false .ja = .kennzeichnenUndAufbewahren ∧ heftungPapier48 false true .ja = .verbinden ∧
     heftungPapier48 false true .nein = .kennzeichnenUndAufbewahren ∧ heftungPapier48 false true .offen = .offen ∧ heftungElektronisch48 true = .verbinden ∧ heftungElektronisch48 false = .aufbewahren := by decide
 
@@ -244,20 +255,26 @@ theorem no_heften_beispiele :
     * @key p49/abs1/satz1 -/
 def urschriftBeimAufnehmenden49 (elektronisch : Bool) : Wertung := if elektronisch then .offen else .ja
 
+/-- Was die Parteien statt der Urschrift bekommen. -/
+inductive Parteienstueck49 where
+  | ausfertigung
+  | beglaubigterAusdruck
+  deriving DecidableEq, Repr
+
 /-- **§ 49 Abs 1 Satz 2 und 3:** Was bekommen die Parteien?
     * @key p49/abs1/satz2
     * @key p49/abs1/satz3 -/
-def parteienErhalten49 (elektronisch : Bool) : List Nat := if elektronisch then [2] else [1]
+def parteienErhalten49 (elektronisch : Bool) : Parteienstueck49 := if elektronisch then .beglaubigterAusdruck else .ausfertigung
 
 /-- **§ 49 Abs 2 Satz 2:** Wer darf auf die im Urkundenarchiv zu speichernden Urkunden zugreifen lassen? Außer den gesetzlichen Fällen nur das Gericht über gerichtlichen Auftrag oder die Kammer über ihren Auftrag.
     * @key p49/abs2/satz2 -/
 def zugriffErlaubt49 (gesetzlicherFall gerichtlicherAuftrag auftragDerKammer : Bool) : Bool := gesetzlicherFall || gerichtlicherAuftrag || auftragDerKammer
 
-/-- **§ 49 Abs 3 Satz 1 und 2:** Endet die Aufbewahrungspflicht für die Identitätsunterlagen (§ 36b Abs 5) und die Belege über Geschäfte des § 36a Abs 1? Nach fünf Jahren ab Ende des Auftragsverhältnisses. `none` vor dem 22. März 2020.
+/-- **§ 49 Abs 3 Satz 1 und 2:** Endet die Aufbewahrungspflicht für die Identitätsunterlagen (§ 36b Abs 5) und die Belege über Geschäfte des § 36a Abs 1? Nach fünf Jahren ab Ende des Auftragsverhältnisses; die Frist endet mit Ablauf des Jahrestags (§ 902 Abs 2 ABGB), beendet ist sie ab dem Folgetag. `none` vor dem 22. März 2020.
     * @key p49/abs3/satz1
     * @key p49/abs3/satz2 -/
 def aufbewahrungsPflichtBeendet49 (stichtag beendet heute : Datum) : Option Bool :=
-  abFassung ⟨2020, 3, 22⟩ stichtag (Datum.le (Datum.plusJahre beendet 5) heute)
+  abFassung ⟨2020, 3, 22⟩ stichtag (Datum.lt (Datum.plusJahre beendet 5) heute)
 
 /-- **§ 49 Abs 3 Satz 3 und 4:** Müssen die personenbezogenen Daten gelöscht werden? Spätestens nach zehn Jahren, außer eine längere Aufbewahrung ist gesetzlich oder vertraglich begründet; solange ein dem Notar bekanntes Verfahren wegen § 165 oder
     §§ 278a bis 278e StGB läuft, dürfen sie nicht gelöscht werden.
@@ -265,15 +282,17 @@ def aufbewahrungsPflichtBeendet49 (stichtag beendet heute : Datum) : Option Bool
     * @key p49/abs3/satz4 -/
 def loeschpflicht49 (beendet heute : Datum) (laengereAufbewahrung bekanntesVerfahren : Bool) : Ausgang :=
   if bekanntesVerfahren then .ausgeschlossen
-  else if Datum.lt heute (Datum.plusJahre beendet 10) || laengereAufbewahrung then .nichtGeregelt
+  else if Datum.le heute (Datum.plusJahre beendet 10) || laengereAufbewahrung then .nichtGeregelt
   else .besteht
 
 theorem no_loeschung_beispiele :
-    aufbewahrungsPflichtBeendet49 ⟨2026, 12, 24⟩ ⟨2021, 12, 24⟩ ⟨2026, 12, 24⟩ = some true ∧ aufbewahrungsPflichtBeendet49 ⟨2026, 12, 24⟩ ⟨2021, 12, 25⟩ ⟨2026, 12, 24⟩ = some false ∧
+    aufbewahrungsPflichtBeendet49 ⟨2026, 12, 24⟩ ⟨2021, 12, 23⟩ ⟨2026, 12, 24⟩ = some true ∧ aufbewahrungsPflichtBeendet49 ⟨2026, 12, 24⟩ ⟨2021, 12, 24⟩ ⟨2026, 12, 24⟩ = some false ∧
+    aufbewahrungsPflichtBeendet49 ⟨2029, 2, 28⟩ ⟨2024, 2, 29⟩ ⟨2029, 2, 28⟩ = some false ∧ aufbewahrungsPflichtBeendet49 ⟨2029, 3, 1⟩ ⟨2024, 2, 29⟩ ⟨2029, 3, 1⟩ = some true ∧
     aufbewahrungsPflichtBeendet49 ⟨2020, 3, 21⟩ ⟨2010, 1, 1⟩ ⟨2020, 3, 21⟩ = none ∧ aufbewahrungsPflichtBeendet49 ⟨2020, 3, 22⟩ ⟨2010, 1, 1⟩ ⟨2020, 3, 22⟩ = some true ∧
-    loeschpflicht49 ⟨2016, 12, 24⟩ ⟨2026, 12, 24⟩ false false = .besteht ∧ loeschpflicht49 ⟨2016, 12, 25⟩ ⟨2026, 12, 24⟩ false false = .nichtGeregelt ∧
-    loeschpflicht49 ⟨2016, 12, 24⟩ ⟨2026, 12, 24⟩ true false = .nichtGeregelt ∧ loeschpflicht49 ⟨2016, 12, 24⟩ ⟨2026, 12, 24⟩ false true = .ausgeschlossen ∧
-    urschriftBeimAufnehmenden49 false = .ja ∧ urschriftBeimAufnehmenden49 true = .offen ∧ parteienErhalten49 false = [1] ∧ parteienErhalten49 true = [2] ∧
+    loeschpflicht49 ⟨2016, 12, 23⟩ ⟨2026, 12, 24⟩ false false = .besteht ∧ loeschpflicht49 ⟨2016, 12, 24⟩ ⟨2026, 12, 24⟩ false false = .nichtGeregelt ∧
+    loeschpflicht49 ⟨2024, 2, 29⟩ ⟨2034, 2, 28⟩ false false = .nichtGeregelt ∧ loeschpflicht49 ⟨2024, 2, 29⟩ ⟨2034, 3, 1⟩ false false = .besteht ∧
+    loeschpflicht49 ⟨2016, 12, 23⟩ ⟨2026, 12, 24⟩ true false = .nichtGeregelt ∧ loeschpflicht49 ⟨2016, 12, 23⟩ ⟨2026, 12, 24⟩ false true = .ausgeschlossen ∧
+    urschriftBeimAufnehmenden49 false = .ja ∧ urschriftBeimAufnehmenden49 true = .offen ∧ parteienErhalten49 false = .ausfertigung ∧ parteienErhalten49 true = .beglaubigterAusdruck ∧
     zugriffErlaubt49 true false false = true ∧ zugriffErlaubt49 false true false = true ∧ zugriffErlaubt49 false false true = true ∧ zugriffErlaubt49 false false false = false := by decide
 
 /-! ## §§ 50, 51: Ausfolgen der Urschrift; zwei Notare -/
@@ -307,26 +326,15 @@ structure Ausfertigung50 where
 def ausfertigungAusAbschrift50 (untersagt erteilt : Bool) : Ausfertigung50 :=
   if untersagt then ⟨.ausgeschlossen, .nichtGeregelt⟩ else ⟨.besteht, if erteilt then .besteht else .nichtGeregelt⟩
 
-/-- **§ 51:** Zwei Notare: Auch der zweite ist für die Vorschriften verantwortlich; die Leitung hat der angegangene; die Vorschriften über Unterschrift und Siegel gelten für beide.
-    * @key p51/abs1
-    * @key p51/abs2
+/-- **§ 51 Abs 3:** Die Vorschriften über Unterzeichnung und Amtssiegel gelten für beide Notare: Sind beide Unterschriften und Siegel da?
     * @key p51/abs3 -/
-structure Zwei51 where
-  beideVerantwortlich : Bool
-  leitet : Nat
-  unterschriftUndSiegelBeide : Bool
-  deriving DecidableEq, Repr
-
-/-- **§ 51:** Die Regeln bei zwei Notaren; `angegangen` ist der Notar, den die Parteien darum angegangen haben.
-    * @key p51/abs1
-    * @key p51/abs2
-    * @key p51/abs3 -/
-def zweiNotare51 (angegangen : Nat) (ersterZeichnet zweiterZeichnet : Bool) : Zwei51 := ⟨true, angegangen, ersterZeichnet && zweiterZeichnet⟩
+def unterschriftUndSiegelBeider51 (erster zweiter : Bool × Bool) : Bool := erster.1 && erster.2 && zweiter.1 && zweiter.2
 
 theorem no_ausfolgen_beispiele :
     ausfolgenZulaessig50 .gerichtUeberGerichtlichenAuftrag = true ∧ ausfolgenZulaessig50 .kammerUeberIhrenAuftrag = true ∧ ausfolgenZulaessig50 .besondererGesetzlicherFall = true ∧
     ausfolgenZulaessig50 .sonstige = false ∧ abschriftEingelegt50 true true = true ∧ abschriftEingelegt50 true false = false ∧ abschriftEingelegt50 false true = false ∧
     ausfertigungAusAbschrift50 false true = ⟨.besteht, .besteht⟩ ∧ ausfertigungAusAbschrift50 false false = ⟨.besteht, .nichtGeregelt⟩ ∧ ausfertigungAusAbschrift50 true true = ⟨.ausgeschlossen, .nichtGeregelt⟩ ∧
-    zweiNotare51 7 true true = ⟨true, 7, true⟩ ∧ zweiNotare51 7 true false = ⟨true, 7, false⟩ ∧ zweiNotare51 8 false true = ⟨true, 8, false⟩ := by decide
+    unterschriftUndSiegelBeider51 (true, true) (true, true) = true ∧ unterschriftUndSiegelBeider51 (false, true) (true, true) = false ∧ unterschriftUndSiegelBeider51 (true, false) (true, true) = false ∧
+    unterschriftUndSiegelBeider51 (true, true) (false, true) = false ∧ unterschriftUndSiegelBeider51 (true, true) (true, false) = false := by decide
 
 end AustrianLawLean.NO.NotariatsurkundeForm

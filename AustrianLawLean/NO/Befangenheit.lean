@@ -43,7 +43,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §33‘ (2 Treffer), ‚§34‘ (2), ‚§35‘ (0), ‚§36‘ (2); alle Treffer gelesen. Nicht abgefragt: VwGH, VfGH. 1Ob14/14m im Volltext gelesen.
 
 * § 33, OGH **RS0129351** (`ECLI:AT:OGH0002:2014:RS0129351`, 1Ob14/14m): »Ein Notar ist auch dann in der Sache selbst beteiligt und von der Aufnahme einer Notariatsurkunde ausgeschlossen, wenn er Organ oder Mitglied des vertretungsbefugten Organs einer juristischen Person ist, welche das zu beurkundende Geschäft geschlossen hat. Das gilt aber nicht, wenn er nur Mitglied des Vorstands und vertretungsbefugten Organs jenes Vereins ist, der Alleingesellschafter einer am Rechtsgeschäft beteiligten GmbH ist.« Der Fall lag vor der Neufassung 2022; die Organstellung steht heute im Schlussteil Satz 2.
-* § 33, OGH **RS0127715** (`ECLI:AT:OGH0002:2012:RS0127715`, 4Ob157/11h): »Die Ausgeschlossenheit eines Notars erstreckt sich auch auf dessen Dauersubstituten.« Entschieden vor § 33 Abs 4 in der heutigen Fassung.
+* § 33, OGH **RS0127715** (`ECLI:AT:OGH0002:2012:RS0127715`, 4Ob157/11h): »Die Ausgeschlossenheit eines Notars erstreckt sich auch auf dessen Dauersubstituten.« Volltext gelesen: Der Substitut beurkundete für die Cousine-Notarin, der Notariatsakt war
+  ungültig (‚§ 33 Abs 2 iVm § 2 NO‘), der darin enthaltene Pflichtteilsverzicht unwirksam. Entschieden vor § 33 Abs 4 in der heutigen Fassung; das Modell rechnet die Erstreckung in `befangenheit33`.
 * § 34, OGH **RS0071096** (`ECLI:AT:OGH0002:1987:RS0071096`, 1Ob45/86): »Der bloße Verdacht der Gläubigerbenachteiligung reicht nicht aus, um das Geschäft als bedenklich anzusehen; eine Nachforschungspflicht des Notars in dieser Richtung besteht nicht.«
 * § 34, OGH **RS0071100** (`ECLI:AT:OGH0002:1974:RS0071100`, Ds1/74): »Abschluß eines Treuhandvertrages in eigener Sache zwecks Umgehung einer Standesvorschrift (hier: Anzeigepflicht einer Nebenbeschäftigung, von der der Beschuldigte wußte, die Kammer werde sie aus standesrechtlichen Gründen nicht bewilligen) ist disziplinär.« Disziplinarfall, nicht modelliert.
 * § 36, OGH **RS0029145** (`ECLI:AT:OGH0002:1974:RS0029145`, Ds1/74): »Zum Unterschied zwischen Scheingeschäft und Umgehungsgeschäft.« Kein Leitsatz mit Inhalt.
@@ -53,6 +54,8 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §33‘ (2 Treffer), ‚§34�
 
 **Wortlautfragen:**
 * § 33 Abs 1 Z 2 nennt ‚in gerader Linie verwandt, verschwägert oder durch Adoption verbunden‘. Ob die gerade Linie auch die Adoption begrenzt, ist nicht gesagt; eine Adoptionsbeziehung in der Seitenlinie bleibt offen.
+* § 33 Abs 2 spricht von der ‚Außerachtlassung dieser Bestimmung‘, Abs 3 Schlussteil Satz 3 nennt nur die unterlassene Offenlegung und den fehlenden Vermerk. Ob eine Urkunde, die trotz verweigerter Zustimmung mit Vermerk aufgenommen wird, die Kraft
+  verliert, ist nicht eindeutig (`urkundeOhneKraftNachOffenlegung33` gibt `offen`).
 * § 33 Abs 1 Schlussteil Satz 3 verbietet Notariatsakt und Beurkundungen mit unmittelbarer Beteiligung des Aufsichtsorgans; die Beteiligung steht nach dem Satzbau nur bei den Beurkundungen (Lesart).
 
 ## Befunde
@@ -60,6 +63,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §33‘ (2 Treffer), ‚§34�
 * **Verwandte Gegenseite:** In gerader Linie und beim Ehegatten, Partner oder Lebensgefährten darf der Notar nicht; bis zum dritten Grad der Seitenlinie (Schwägerschaft zweiter Grad) darf er nach Offenlegung mit Zustimmung (`no_befangenheit_beispiele`). Ein Cousin (vierter Grad) ist nicht erfasst.
 * **Nicht ablehnen:** Außerhalb der §§ 33 und 34 darf er die Amtshandlung nicht verweigern; bei Bedenken muss er sie aufnehmen, wenn die Partei darauf besteht, und die Bedenken anführen (`no_ablehnung_beispiele`).
 * **Unterlassene Offenlegung:** Nur wenn er das Naheverhältnis kannte, fällt die Kraft der öffentlichen Urkunde weg; ein fehlender Vermerk nimmt sie ohne Kenntnisfrage (`no_offenlegung_beispiele`).
+* **Vertreter des Notars:** Ist der Notar verwandt oder sonst ausgeschlossen, darf auch sein Kandidat als Vertreter die Urkunde nicht aufnehmen; es zählt das strengere der beiden Verhältnisse (`no_substitut_beispiele`).
 
 ## Annahmen
 
@@ -73,7 +77,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §33‘ (2 Treffer), ‚§34�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33 bis 36 NO (Befangenheit, Offenlegung, Ablehnung, Bedenken), OGH RS0129351, RS0071096 | `no_befangenheit_beispiele`, `no_offenlegung_beispiele`, `no_ablehnung_beispiele`, `no_beschwerde_beispiele`
+-- Modultabelle: §§ 33 bis 36 NO (Befangenheit, Offenlegung, Ablehnung, Bedenken), OGH RS0129351, RS0071096 | `no_befangenheit_beispiele`, `no_substitut_beispiele`, `no_offenlegung_beispiele`, `no_ablehnung_beispiele`, `no_beschwerde_beispiele`
 
 namespace AustrianLawLean.NO.Befangenheit
 
@@ -137,9 +141,12 @@ def folge33 : Naehe33 → Folge33
   | .adoption gerade => if gerade then .verbot else .offen
   | .keine => .nichtErfasst
 
-/-- **§ 33 Abs 1 Z 5:** Die Urkunde verfügt zum eigenen Vorteil des Notars oder zum Vorteil einer Person der Z 1 bis 4.
+/-- **§ 33 Abs 1 Z 5:** Die Urkunde verfügt zum eigenen Vorteil des Notars oder zum Vorteil einer Person der Z 1 bis 4. Bleibt die Folge für eine begünstigte Person offen, bleibt auch dieser Grund offen.
     * @key p33/abs1/z5 -/
-def vorteilVerbot33 (beguenstigte : List Naehe33) : Bool := beguenstigte.any (fun n => folge33 n == .verbot)
+def vorteilVerbot33 (beguenstigte : List Naehe33) : Wertung :=
+  if beguenstigte.any (fun n => folge33 n == .verbot) then .ja
+  else if beguenstigte.any (fun n => folge33 n == .offen) then .offen
+  else .nein
 
 /-- **§ 33 Abs 1 Schlussteil Satz 2:** Angelegenheiten einer juristischen Person zählen als Sache nach Z 1 bis 4, wenn der Notar oder eine der in Z 2 bis 4 genannten Personen die Mehrheit am Kapital oder an den Stimmen hält oder Mitglied
     ihres vertretungsbefugten Organs ist.
@@ -170,6 +177,40 @@ def frueheresVerhaeltnis33 (naehe : Naehe33) : Folge33 :=
   | .offen => .offen
   | _ => .nichtErfasst
 
+/-- Ein Naheverhältnis und ob es noch besteht. -/
+structure Verhaeltnis33 where
+  naehe : Naehe33
+  aktuell : Bool
+  deriving DecidableEq, Repr
+
+/-- **§ 33 Abs 1 und 3:** Die Folge dieses Verhältnisses: besteht es, nach Z 1 bis 4 und Abs 3 Z 1 und 2; besteht es nicht mehr, nach Abs 3 Z 3. -/
+def folgeVerhaeltnis33 (v : Verhaeltnis33) : Folge33 := if v.aktuell then folge33 v.naehe else frueheresVerhaeltnis33 v.naehe
+
+/-- Die Beteiligung einer Person an der juristischen Person, um deren Angelegenheit es geht. -/
+structure Beteiligung33 where
+  /-- Wie der Halter (Notar selbst oder ein Angehöriger) mit dem Notar oder Kandidaten verbunden ist. -/
+  halter : Verhaeltnis33
+  mehrheitKapital : Bool
+  mehrheitStimmen : Bool
+  mitgliedVertretungsorgan : Bool
+  deriving DecidableEq, Repr
+
+/-- **§ 33 Abs 1 Schlussteil Satz 2 und Abs 3 Z 3:** Die Folge aus der juristischen Person: Zählt die Angelegenheit nach Z 1 bis 4 (der Halter ist der Notar oder eine Person der Z 2 bis 4), gilt Abs 1, nach Ende des Verhältnisses Abs 3 Z 3. Halter
+    außerhalb der Z 2 bis 4 (nur Offenlegungsnähe des Abs 3 Z 1 und 2) erfasst Satz 2 nicht. -/
+def beteiligungFolge33 (b : Beteiligung33) : Folge33 :=
+  if !juristischePersonVerbot33 b.mehrheitKapital b.mehrheitStimmen b.mitgliedVertretungsorgan then .nichtErfasst
+  else match folge33 b.halter.naehe with
+    | .verbot => if b.halter.aktuell then .verbot else .offenlegung
+    | .offen => .offen
+    | _ => .nichtErfasst
+
+/-- Die strengere von zwei Folgen: Verbot vor offen vor Offenlegung vor nicht erfasst. -/
+def strengere33 : Folge33 → Folge33 → Folge33
+  | .verbot, _ | _, .verbot => .verbot
+  | .offen, _ | _, .offen => .offen
+  | .offenlegung, _ | _, .offenlegung => .offenlegung
+  | _, _ => .nichtErfasst
+
 /-- Wer handelt. -/
 inductive Handelnder33 where
   | notar
@@ -177,16 +218,19 @@ inductive Handelnder33 where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 33:** Die Folge für die Amtshandlung: Abs 1 und 3 gelten für den Notar und die bei ihm in Verwendung stehenden substitutionsberechtigten Kandidaten (Abs 4). `none` vor dem 1. Juli 2022.
+/-- **§ 33, RS0127715:** Die Folge für die Amtshandlung. Abs 1 und 3 gelten für den Notar und die bei ihm in Verwendung stehenden substitutionsberechtigten Kandidaten (Abs 4). Für den Kandidaten zählen **beide** Verhältnisse, das des Notars und sein
+    eigenes, die strengere Folge gilt: Die Ausgeschlossenheit des Notars erstreckt sich auf dessen Dauersubstituten (4 Ob 157/11h). Beim Notar selbst wird das Verhältnis des Kandidaten nicht gelesen. `beguenstigte` und `beteiligungen` sind gegenüber
+    Notar und (beim Kandidaten) Kandidat anzugeben. `none` vor dem 1. Juli 2022.
     * @key p33/abs1/satz1
     * @key p33/abs4 -/
-def befangenheit33 (stichtag : Datum) (h : Handelnder33) (aktuell : Bool) (naehe : Naehe33) (beguenstigte : List Naehe33) : Option Folge33 :=
+def befangenheit33 (stichtag : Datum) (h : Handelnder33) (notar kandidat : Verhaeltnis33) (beguenstigte : List Naehe33) (beteiligungen : List Beteiligung33) : Option Folge33 :=
   abFassung ⟨2022, 7, 1⟩ stichtag <|
     match h with
     | .sonstiger => .nichtErfasst
     | _ =>
-      if vorteilVerbot33 beguenstigte then .verbot
-      else if aktuell then folge33 naehe else frueheresVerhaeltnis33 naehe
+      let person := strengere33 (folgeVerhaeltnis33 notar) (if h == .substitutionsberechtigterKandidat then folgeVerhaeltnis33 kandidat else .nichtErfasst)
+      let vorteil : Folge33 := match vorteilVerbot33 beguenstigte with | .ja => .verbot | .offen => .offen | .nein => .nichtErfasst
+      beteiligungen.foldl (fun f b => strengere33 f (beteiligungFolge33 b)) (strengere33 person vorteil)
 
 /-- **§ 33 Abs 1 Schlussteil Satz 1 und Abs 2:** Eine entgegen Abs 1 aufgenommene Urkunde hat nicht die Kraft einer öffentlichen Urkunde.
     * @key p33/abs1/s1/satz1
@@ -211,11 +255,14 @@ structure Offenlegung33 where
 def handelnErlaubt33 (o : Offenlegung33) : Ausgang :=
   if o.offengelegt && o.zugestimmt then .nichtGeregelt else .ausgeschlossen
 
-/-- **§ 33 Abs 3 Schlussteil Satz 3:** Die Folge des Abs 2 tritt ein, wenn der Notar das Verhältnis kennt und nicht offenlegt, oder wenn Offenlegung und Zustimmung nicht vermerkt sind.
+/-- **§ 33 Abs 3 Schlussteil Satz 3 und Abs 2:** Die Folge des Abs 2 tritt ein, wenn der Notar das Verhältnis kennt und nicht offenlegt, oder wenn Offenlegung und Zustimmung nicht vermerkt sind (eine nicht erteilte Zustimmung kann nicht vermerkt
+    werden). Wird trotz verweigerter Zustimmung gehandelt und der Vermerk dennoch gesetzt, nennt Satz 3 den Fall nicht: Nach der einen Lesart erfasst ‚dieser Bestimmung‘ in Abs 2 den ganzen § 33 samt dem Unterlassungsgebot des Satz 2 (dann keine
+    Kraft), nach der anderen nur Abs 1, und Satz 3 zählt die Fälle des Abs 3 abschließend auf. Das Modell gibt `offen`.
     * @key p33/abs3/s1/satz3 -/
 def urkundeOhneKraftNachOffenlegung33 (o : Offenlegung33) : Ausgang :=
   if o.notarKenntVerhaeltnis && !o.offengelegt then .besteht
   else if o.offengelegt && !o.vermerkt then .besteht
+  else if o.offengelegt && !o.zugestimmt then .offen
   else .nichtGeregelt
 
 /-- Eine Offenlegung, die alles erfüllt. -/
@@ -226,22 +273,38 @@ theorem no_offenlegung_beispiele :
     handelnErlaubt33 { musterOffenlegung33 with offengelegt := false } = .ausgeschlossen ∧
     urkundeOhneKraftNachOffenlegung33 musterOffenlegung33 = .nichtGeregelt ∧ urkundeOhneKraftNachOffenlegung33 { musterOffenlegung33 with offengelegt := false } = .besteht ∧
     urkundeOhneKraftNachOffenlegung33 { musterOffenlegung33 with vermerkt := false } = .besteht ∧
-    urkundeOhneKraftNachOffenlegung33 ⟨false, false, false, false⟩ = .nichtGeregelt := by decide
+    urkundeOhneKraftNachOffenlegung33 ⟨false, false, false, false⟩ = .nichtGeregelt ∧
+    urkundeOhneKraftNachOffenlegung33 { musterOffenlegung33 with zugestimmt := false } = .offen ∧
+    urkundeOhneKraftNachOffenlegung33 { musterOffenlegung33 with zugestimmt := false, vermerkt := false } = .besteht := by decide
 
 theorem no_befangenheit_beispiele :
     folge33 .selbst = .verbot ∧ folge33 .partner = .verbot ∧ folge33 .vertretene = .verbot ∧ folge33 (.verwandt (1, 0)) = .verbot ∧ folge33 (.verwandt (1, 1)) = .offenlegung ∧
     folge33 (.verwandt (1, 2)) = .offenlegung ∧ folge33 (.verwandt (2, 2)) = .nichtErfasst ∧ folge33 (.verschwaegert (1, 0)) = .verbot ∧ folge33 (.verschwaegert (1, 1)) = .offenlegung ∧
     folge33 (.verschwaegert (1, 2)) = .nichtErfasst ∧ folge33 (.verwandtMitPartner (2, 0)) = .verbot ∧ folge33 (.verwandtMitPartner (1, 1)) = .offenlegung ∧
     folge33 (.verwandtMitPartner (1, 2)) = .nichtErfasst ∧ folge33 (.adoption true) = .verbot ∧ folge33 (.adoption false) = .offen ∧ folge33 .keine = .nichtErfasst ∧
-    vorteilVerbot33 [.keine, .verwandt (1, 0)] = true ∧ vorteilVerbot33 [.verwandt (1, 1)] = false ∧
+    vorteilVerbot33 [.keine, .verwandt (1, 0)] = .ja ∧ vorteilVerbot33 [.verwandt (1, 1)] = .nein ∧ vorteilVerbot33 [.adoption false] = .offen ∧ vorteilVerbot33 [.adoption false, .selbst] = .ja ∧ vorteilVerbot33 [] = .nein ∧
     juristischePersonVerbot33 true false false = true ∧ juristischePersonVerbot33 false true false = true ∧ juristischePersonVerbot33 false false true = true ∧
     juristischePersonVerbot33 false false false = false ∧ aufsichtsorgan33 .notariatsakt = .verbot ∧ aufsichtsorgan33 (.beurkundungVorgang true) = .verbot ∧
     aufsichtsorgan33 (.beurkundungVorgang false) = .offenlegung ∧ aufsichtsorgan33 .sonstige = .offenlegung ∧
-    befangenheit33 ⟨2022, 7, 1⟩ .notar true (.verwandt (1, 1)) [] = some .offenlegung ∧ befangenheit33 ⟨2022, 6, 30⟩ .notar true .selbst [] = none ∧
-    befangenheit33 ⟨2026, 12, 24⟩ .substitutionsberechtigterKandidat true .partner [] = some .verbot ∧ befangenheit33 ⟨2026, 12, 24⟩ .sonstiger true .selbst [] = some .nichtErfasst ∧
-    befangenheit33 ⟨2026, 12, 24⟩ .notar false .partner [] = some .offenlegung ∧ befangenheit33 ⟨2026, 12, 24⟩ .notar false (.verwandt (1, 1)) [] = some .nichtErfasst ∧
-    befangenheit33 ⟨2026, 12, 24⟩ .notar false (.adoption false) [] = some .offen ∧ befangenheit33 ⟨2026, 12, 24⟩ .notar false .keine [.verwandt (0, 1)] = some .verbot ∧
     urkundeOhneKraft33 .verbot = .besteht ∧ urkundeOhneKraft33 .offen = .offen ∧ urkundeOhneKraft33 .offenlegung = .nichtGeregelt := by decide
+
+theorem no_substitut_beispiele :
+    befangenheit33 ⟨2022, 7, 1⟩ .notar ⟨.verwandt (1, 1), true⟩ ⟨.keine, true⟩ [] [] = some .offenlegung ∧ befangenheit33 ⟨2022, 6, 30⟩ .notar ⟨.selbst, true⟩ ⟨.keine, true⟩ [] [] = none ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .substitutionsberechtigterKandidat ⟨.verwandt (1, 0), true⟩ ⟨.keine, true⟩ [] [] = some .verbot ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .substitutionsberechtigterKandidat ⟨.keine, true⟩ ⟨.partner, true⟩ [] [] = some .verbot ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .substitutionsberechtigterKandidat ⟨.verwandt (1, 1), true⟩ ⟨.keine, true⟩ [] [] = some .offenlegung ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .substitutionsberechtigterKandidat ⟨.verwandt (1, 1), true⟩ ⟨.adoption false, true⟩ [] [] = some .offen ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.partner, true⟩ [] [] = some .nichtErfasst ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .sonstiger ⟨.selbst, true⟩ ⟨.selbst, true⟩ [] [] = some .nichtErfasst ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.partner, false⟩ ⟨.keine, true⟩ [] [] = some .offenlegung ∧ befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.verwandt (1, 1), false⟩ ⟨.keine, true⟩ [] [] = some .nichtErfasst ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.adoption false, false⟩ ⟨.keine, true⟩ [] [] = some .offen ∧ befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, false⟩ ⟨.keine, true⟩ [.verwandt (0, 1)] [] = some .verbot ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.keine, true⟩ [.adoption false] [] = some .offen ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.keine, true⟩ [] [⟨⟨.verwandt (1, 0), true⟩, true, false, false⟩] = some .verbot ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.keine, true⟩ [] [⟨⟨.selbst, false⟩, false, false, true⟩] = some .offenlegung ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.keine, true⟩ [] [⟨⟨.adoption false, true⟩, false, true, false⟩] = some .offen ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.keine, true⟩ [] [⟨⟨.verwandt (1, 1), true⟩, true, true, true⟩] = some .nichtErfasst ∧
+    befangenheit33 ⟨2026, 12, 24⟩ .notar ⟨.keine, true⟩ ⟨.keine, true⟩ [] [⟨⟨.selbst, true⟩, false, false, false⟩] = some .nichtErfasst ∧
+    strengere33 .nichtErfasst .nichtErfasst = .nichtErfasst ∧ strengere33 .offenlegung .nichtErfasst = .offenlegung ∧ strengere33 .offen .offenlegung = .offen ∧ strengere33 .offen .verbot = .verbot := by decide
 
 /-! ## §§ 34 bis 36: Muss der Notar ablehnen, darf er nicht ablehnen? -/
 

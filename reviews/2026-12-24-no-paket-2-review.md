@@ -157,3 +157,52 @@ Build, Gate, Mutation, Webseite. Ältere Fassungen und die Inkrafttretensdaten d
 ## Ergebnis
 
 Klasse 1: 7. Klasse 2: 11. Klasse 3: 4. Klasse 4: 5. **Urteil: nicht reif.**
+
+## Erledigung
+
+Am Gesetzestext geprüft (RIS), `main` war vorher eingemischt. Alle 27 Befunde tragen; bei 2 reicht der Text nicht so weit wie der Vorschlag.
+
+1. Registereinsicht ist jetzt ein eigener Typ `Registereinsicht36b` (keine, Auszug, erweiterter Auszug); allein genügt sie nicht, die Erleichterung des § 11 Abs 2 WiEReG ist gesondert gerechnet. § 11 WiEReG (`NOR40281502`) im Modulkopf und in `stand/`. Weil der Kopf damit zwei Gesetzesnummern nennt, tragen die Schlüssel des Moduls die der NO.
+2. Offengelegt, nicht zugestimmt, vermerkt: `offen` (statt wie vorgeschlagen `.besteht`). Abs 2 spricht von ‚dieser Bestimmung‘; ob damit auch die Zustimmung aus Abs 3 Satz 2 gemeint ist, sagt der Schlussteil nicht eindeutig. Ohne Vermerk bleibt es `.besteht`. Beide Lesarten stehen am Code und unter den Spannungen.
+3. Die Urkunde mit Geburtsdatum genügt ohne Zeugen.
+4. Außerhalb von ‚Vorstand und Umsatz über 1 000 000 Euro‘ `offen`.
+5. Beide Fristen erst ab dem Folgetag; Tests am Jahrestag und danach, auch zum 29. Februar.
+6. Konstruktor `beiVerdachtOderZweifel`, Frage ohne Zeitpunkt.
+7. Kauf und Verkauf; beim Notariatsakt Identität unabhängig vom Betrag (§ 55).
+8. `befangenheit33` nimmt Notar und Kandidat als zwei Verhältnisse und die strengere Folge; Einordnung von RS0127715 berichtigt. Der Rechtssatz spricht vom Dauersubstituten, die Begründung vom beurkundenden Substituten.
+9. Offene Folgen bei begünstigten Personen werden weitergereicht; Beteiligungen an juristischen Personen (`Beteiligung33`) gehen in dieselbe Entscheidung ein.
+10. `pruefungErstWaehrendBegruendung36b` (`p36b/abs4a/satz2`); für inländische Parteien `offen`.
+11. Die oberste Führungsebene wird gerechnet (`Fuehrungsebene36d`).
+12. `heftpflichtUrkunde48` und `heftungUrkundeErfuellt48` für die Urkunde selbst.
+13. Karfreitag wie beim Samstag in beiden Lesarten, `offen` nur dazwischen; Tests zum Gründonnerstag und zum 6. März.
+14. Die Bezugsperson hat einen eigenen Stand (`Bezug36f`); bei früheren Amtsträgern `offen`.
+15. `erfuelltDrittenVoraussetzungen36b`; die Ausnahme des Abs 12 gilt nur für Hilfskräfte, die sie nicht erfüllen.
+16. §§ 38 und 39 ohne Verschulden gleich (`offen`). `drittHaftung52` mit RS0059802; OGH 4 Ob 631/88 im Volltext gelesen.
+17. Ohne Bedenken `nichtGeregelt`.
+18. Persönlich bekannt ohne Geburtsdatum: `.ausgeschlossen`.
+19. `wirksamkeit52` mit Rechtsfolge, `Parteienstueck49` statt Zahlen, `unterschriftUndSiegelBeider51`, `aufzeichnungenErfuellt36b`, Prüfwege mit ihren Voraussetzungen; `sinngemaess29` durch `erfordernisseGesbr29` ersetzt; § 51 Abs 1 und 2 `@nicht-modelliert`.
+20. Die Anzahlen werden aus der Gesellschafterliste abgeleitet; die Gesellschaft bürgerlichen Rechts ist prüfbar.
+21. Identitätszeugen sind eine Liste von `Zeuge55`, ausgeschlossene zählen nicht.
+22. Grenztests zu Karfreitag, § 49 und verweigerter Zustimmung ergänzt.
+23. Nur noch Glaubwürdigkeit; zur Gültigkeit sagt § 46 nichts.
+24. ‚Aufbewahren fünf, Löschen zehn Jahre‘.
+25. Überschrift ‚Meldepflicht‘.
+26. Schwiegereltern, Schwager, eingetragene Partner und die Folge für den Notariatsakt ergänzt.
+27. Kopf und ‚Nicht modelliert‘ verweisen auf `PartnerschaftErfordernisse`.
+
+Die Punkte aus Zusatzantwort 13 sind mit 1, 10, 12 und 19 erledigt; `verify/hash_bestand.json`: ‚ohne Grund‘ 15 auf 13.
+
+### Offen
+
+* `zuLoeschen36c` (§ 36c Abs 5) rechnet am fünften Jahrestag mit `Datum.le`, dasselbe Muster wie Befund 5. Kein Befund, nicht geändert.
+* Vor dem frühesten Ende des folgenden Werktags antwortet `durchfuehrung36c` wie bisher `offen`.
+* Befund 2 und 10 (inländische Partei) bleiben Wortlautfragen.
+
+### Mutation
+
+`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen: 300 Mutanten, 272 gültig, 261 getötet, 11 überlebt, 28 ungültig. Keine Definition ohne tötenden Satz. Ohne gültigen Mutanten: `erfordernisseGesbr29`. Die Angabe ‚Sätze ohne brechenden Mutanten‘ sagt bei dieser Auswahl nichts, weil ihre Definitionen nicht mutiert wurden.
+
+Die 11 Überlebenden ändern kein Ergebnis:
+
+* Vertauschte Argumente bei symmetrischen Verknüpfungen in `beteiligungFolge33`, `befangenheit33` (3), `pruefungErstWaehrendBegruendung36b`, `folge53`, `identitaetBestaetigt55` und `erfordernisseErfuellt25`.
+* `folgenderWerktag36c` (3): § 903 ABGB kennt den Karfreitag nicht, und die Wertung im Kalender wirkt beim Verschieben nicht.

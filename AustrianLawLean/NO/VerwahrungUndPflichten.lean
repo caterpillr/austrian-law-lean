@@ -56,7 +56,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §37a‘ bis ‚§43‘: § 3
 
 ## Befunde
 
-* **Haftung:** Wer als Partei durch eine Amtspflichtverletzung geschädigt wurde, hat einen Anspruch; die Zahlung des Ersatzes beseitigt die Strafbarkeit nicht (`no_haftung_beispiele`). Ob ein Dritter Ansprüche hat, sagt § 39 nicht (zu § 52 entschieden, siehe `NO/NotariatsaktAufnahme.lean`).
+* **Haftung:** Wer als Partei durch eine Amtspflichtverletzung geschädigt wurde, hat einen Anspruch; die Zahlung des Ersatzes beseitigt die Strafbarkeit nicht (`no_haftung_beispiele`). Ob ein Dritter Ansprüche hat, sagt § 39 nicht; zu § 52 hat der OGH entschieden, dass auch ein Dritter im Vertrauen auf die Gültigkeit Ansprüche hat (RS0059802, `NO/NotariatsaktAufnahme.lean`).
 * **Kein Prozessbevollmächtigter:** Wird seine eigene oder die Urkunde eines Partners als Beweis gebraucht, darf der Notar in diesem Zivilstreit nicht vertreten (`no_prozess_beispiele`).
 
 ## Annahmen
@@ -119,13 +119,13 @@ inductive Verschulden38 where
   | ohne
   deriving DecidableEq, Repr
 
-/-- **§ 38:** Haftet der Notar dafür, dass das als in seiner Gegenwart geschehen Angeführte so geschehen ist? Bei Unrichtigkeit auch aus Versehen; ohne jedes Verschulden sagt der Satz nichts.
+/-- **§ 38:** Haftet der Notar dafür, dass das als in seiner Gegenwart geschehen Angeführte so geschehen ist? Bei Unrichtigkeit auch aus Versehen; ohne jedes Verschulden offen (wie § 39).
     * @key p38/t1 -/
 def haftetFuerBeurkundung38 (inGegenwartAngefuehrt unrichtig : Bool) (v : Verschulden38) : Ausgang :=
   if !(inGegenwartAngefuehrt && unrichtig) then .nichtGeregelt
   else match v with
     | .vorsatz | .versehen => .besteht
-    | .ohne => .nichtGeregelt
+    | .ohne => .offen
 
 /-- Eine Amtspflichtverletzung. -/
 structure Verletzung39 where
@@ -153,7 +153,7 @@ def folge39 (v : Verletzung39) : Folge39 :=
 def vorherKlagen39 (durchsetzbarOhneSchwierigkeiten : Wertung) : Wertung := Wertung.und durchsetzbarOhneSchwierigkeiten .offen
 
 theorem no_haftung_beispiele :
-    haftetFuerBeurkundung38 true true .versehen = .besteht ∧ haftetFuerBeurkundung38 true true .vorsatz = .besteht ∧ haftetFuerBeurkundung38 true true .ohne = .nichtGeregelt ∧
+    haftetFuerBeurkundung38 true true .versehen = .besteht ∧ haftetFuerBeurkundung38 true true .vorsatz = .besteht ∧ haftetFuerBeurkundung38 true true .ohne = .offen ∧
     haftetFuerBeurkundung38 false true .versehen = .nichtGeregelt ∧ haftetFuerBeurkundung38 true false .versehen = .nichtGeregelt ∧
     folge39 ⟨true, true, true, .versehen, false⟩ = ⟨.besteht, .besteht⟩ ∧ folge39 ⟨true, true, true, .versehen, true⟩ = ⟨.besteht, .besteht⟩ ∧ folge39 ⟨true, false, true, .versehen, false⟩ = ⟨.besteht, .nichtGeregelt⟩ ∧
     folge39 ⟨true, true, false, .versehen, false⟩ = ⟨.besteht, .nichtGeregelt⟩ ∧ folge39 ⟨true, true, true, .ohne, false⟩ = ⟨.besteht, .offen⟩ ∧

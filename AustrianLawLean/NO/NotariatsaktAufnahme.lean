@@ -43,7 +43,8 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §52‘ bis ‚§55‘: § 52
 
 * § 52, OGH **RS0134012** (`ECLI:AT:OGH0002:2022:RS0134012`, 2Ob44/22t): »Nicht in anderen Bestimmungen der Notariatsordnung genannte und dort mit Solennitätsverlust sanktionierte Verstöße gegen § 52 NO berühren die Wirksamkeit des Notariatsakts nicht.«
 * § 52, OGH **RS0071167** (`ECLI:AT:OGH0002:1988:RS0071167`, 4Ob631/88): Der Notar trägt die Prüfung der Geschäftsfähigkeit in jedem Fall; »dazu gehört aber in jedem Fall ein kurzes Gespräch mit jeder Partei.«
-* § 52, OGH **RS0071158** (`ECLI:AT:OGH0002:1988:RS0071158`, 4Ob631/88): Der Schutz erfasst nur das Vertrauen Dritter auf die Rechtsgültigkeit; nicht gerechnet (Schadenersatz).
+* § 52, OGH **RS0071158** (`ECLI:AT:OGH0002:1988:RS0071158`, 4Ob631/88): Der Schutz erfasst nur das Vertrauen Dritter auf die Rechtsgültigkeit; als Bedingung in `drittHaftung52`.
+* § 52, OGH **RS0059802** (`ECLI:AT:OGH0002:1988:RS0059802`, 4Ob631/88; Volltext gelesen): »Aus dem Schutzzweck des § 52 NO in Verbindung mit jenen Vorschriften, die - wie insbesondere § 4 Abs 3 GmbHG - einen Notariatsakt vorsehen folgt, daß der Notar wegen Verletzung dieser Bestimmung nicht nur von den Vertragsparteien, sondern auch von jedem Dritten in Anspruch genommen werden kann, der im Vertrauen auf die Rechtsgültigkeit des Notariatsaktes gehandelt und dabei einen Schaden erlitten hat.« Der Senat rechnete mit schuldhaftem Verhalten; ohne Verschulden bleibt `drittHaftung52` offen.
 * § 53, OGH **RS0112237** (`ECLI:AT:OGH0002:1999:RS0112237`, Ds31/97): »Diesfalls ist der Notar jedoch verpflichtet, seine Bedenken im Notariatsakt zu vermerken.« Er muss vorher über Risken und Gestaltungsalternativen belehren.
 * § 53, OGH RS0071094 (Ds6/80): »§ 53 NO gilt auch bei der Abfassung von Privaturkunden.«
 * § 54, OGH **RS0070805** (`ECLI:AT:OGH0002:1969:RS0070805`, 5Ob346/68): »Die Solennisierung einer Privaturkunde ersetzt die Errichtung eines Notariatsaktes.«
@@ -59,6 +60,8 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §52‘ bis ‚§55‘: § 52
 ## Befunde
 
 * **Verstoß macht nicht ungültig:** Fehlt die Belehrung, bleibt der Notariatsakt wirksam, soweit nicht eine andere Bestimmung den Verlust der Form anordnet (RS0134012, `no_folge52_beispiele`).
+* **Haftung gegenüber Dritten:** Wer im Vertrauen auf einen gesetzlich vorgesehenen Notariatsakt Schaden erleidet, kann den Notar wegen verletzter Prüf- und Belehrungspflichten in Anspruch nehmen (RS0059802, `no_folge52_beispiele`).
+* **Geburtsdatum:** Dass der Notar die Person kennt, bestätigt ihr Geburtsdatum nicht; eine Urkunde mit Datum reicht auch ohne Zeugen (`no_identitaet_beispiele`).
 * **Bedenken:** Besteht die Partei auf einer zweideutigen oder übervorteilenden Bestimmung, muss der Notar den Akt trotzdem aufnehmen und seine Bedenken darin anführen (`no_bedenken_beispiele`).
 
 ## Annahmen
@@ -72,7 +75,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §52‘ bis ‚§55‘: § 52
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52 bis 55 NO (Pflichten bei der Aufnahme, Bedenken, Bekräftigung von Privaturkunden, Identität), OGH RS0134012, RS0112237, RS0070805 | `no_folge52_beispiele`, `no_bedenken_beispiele`, `no_bekraeftigung_beispiele`, `no_identitaet_beispiele`
+-- Modultabelle: §§ 52 bis 55 NO (Pflichten bei der Aufnahme, Bedenken, Bekräftigung von Privaturkunden, Identität), OGH RS0134012, RS0112237, RS0070805 | `no_folge52_beispiele`, `no_bedenken_beispiele`, `no_bekraeftigung_beispiele`, `no_zeugen_beispiele`, `no_identitaet_beispiele`
 
 namespace AustrianLawLean.NO.NotariatsaktAufnahme
 
@@ -101,9 +104,18 @@ def pflichtenErfuellt52 (stichtag : Datum) (p : Pflichten52) : Option Wertung :=
   abFassung ⟨2024, 8, 1⟩ stichtag
     (Wertung.und p.faehigkeitErforscht (Wertung.und p.belehrt (Wertung.und p.willeUeberzeugt (Wertung.und p.klarSchriftlich (Wertung.ofBool (p.vorgelesen && p.befragt))))))
 
-/-- **§ 52 Abs 1, RS0134012:** Berührt ein Verstoß die Wirksamkeit? Nur wenn eine andere Bestimmung der Notariatsordnung den Verstoß nennt und mit Verlust der Form sanktioniert.
-    * @key p52/abs1 -/
-def wirksamkeitBeruehrt52 (anderswoMitSolennitaetsverlustSanktioniert : Bool) : Bool := anderswoMitSolennitaetsverlustSanktioniert
+/-- **RS0134012:** Berührt ein Verstoß gegen § 52 die Wirksamkeit des Notariatsakts? Nicht, wenn keine andere Bestimmung der Notariatsordnung den Verstoß nennt und mit dem Verlust der Form sanktioniert; nennt ihn eine, so wirkt diese. Ohne Verstoß
+    sagt der Rechtssatz nichts. -/
+def wirksamkeit52 (verstossGegen52 anderswoMitSolennitaetsverlustSanktioniert : Bool) : Ausgang :=
+  if !verstossGegen52 then .nichtGeregelt else if anderswoMitSolennitaetsverlustSanktioniert then .besteht else .ausgeschlossen
+
+/-- **RS0059802, 4 Ob 631/88:** Haftet der Notar auch Dritten? Wer im Vertrauen auf die Rechtsgültigkeit eines gesetzlich vorgesehenen Notariatsakts gehandelt und dadurch Schaden erlitten hat, kann ihn wegen einer Verletzung des § 52 in Anspruch nehmen. Der Rechtssatz
+    nennt nur diesen hinreichenden Grund; ohne eine seiner Voraussetzungen sagt das Modell nichts. Ohne feststehendes Verschulden offen (wie §§ 38, 39). -/
+def drittHaftung52 (notariatsaktVorgesehen verstossGegen52 imVertrauenGehandelt schadenErlitten : Bool) (verschulden : Wertung) : Ausgang :=
+  if !(notariatsaktVorgesehen && verstossGegen52 && imVertrauenGehandelt && schadenErlitten) then .nichtGeregelt
+  else match verschulden with
+    | .ja => .besteht
+    | _ => .offen
 
 /-- Was bei Auslandsbezug nötig ist. -/
 structure Ausland52 where
@@ -129,7 +141,10 @@ theorem no_folge52_beispiele :
     pflichtenErfuellt52 ⟨2026, 12, 24⟩ { musterPflichten52 with belehrt := .nein } = some .nein ∧ pflichtenErfuellt52 ⟨2026, 12, 24⟩ { musterPflichten52 with faehigkeitErforscht := .offen } = some .offen ∧
     pflichtenErfuellt52 ⟨2026, 12, 24⟩ { musterPflichten52 with willeUeberzeugt := .nein } = some .nein ∧ pflichtenErfuellt52 ⟨2026, 12, 24⟩ { musterPflichten52 with klarSchriftlich := .nein } = some .nein ∧
     pflichtenErfuellt52 ⟨2026, 12, 24⟩ { musterPflichten52 with vorgelesen := false } = some .nein ∧ pflichtenErfuellt52 ⟨2026, 12, 24⟩ { musterPflichten52 with befragt := false } = some .nein ∧
-    wirksamkeitBeruehrt52 false = false ∧ wirksamkeitBeruehrt52 true = true ∧
+    wirksamkeit52 true false = .ausgeschlossen ∧ wirksamkeit52 true true = .besteht ∧ wirksamkeit52 false true = .nichtGeregelt ∧ wirksamkeit52 false false = .nichtGeregelt ∧
+    drittHaftung52 true true true true .ja = .besteht ∧ drittHaftung52 true true true true .nein = .offen ∧ drittHaftung52 true true true true .offen = .offen ∧
+    drittHaftung52 false true true true .ja = .nichtGeregelt ∧ drittHaftung52 true false true true .ja = .nichtGeregelt ∧ drittHaftung52 true true false true .ja = .nichtGeregelt ∧
+    drittHaftung52 true true true false .ja = .nichtGeregelt ∧
     ausland52 ⟨2026, 12, 24⟩ true .ja = some ⟨.besteht, .ausgeschlossen⟩ ∧ ausland52 ⟨2026, 12, 24⟩ true .nein = some ⟨.nichtGeregelt, .ausgeschlossen⟩ ∧
     ausland52 ⟨2026, 12, 24⟩ true .offen = some ⟨.offen, .ausgeschlossen⟩ ∧ ausland52 ⟨2026, 12, 24⟩ false .ja = some ⟨.nichtGeregelt, .ausgeschlossen⟩ ∧
     ausland52 ⟨2024, 7, 31⟩ true .ja = none ∧ ausland52 ⟨2024, 8, 1⟩ true .ja = some ⟨.besteht, .ausgeschlossen⟩ := by decide
@@ -152,16 +167,17 @@ structure Folge53 where
   bedenkenImAktAnfuehren : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 53:** Bei Bedenken trägt der Notar sie vor und belehrt; bestehen die Parteien darauf, nimmt er den Akt auf und führt die Vorstellung darin an.
+/-- **§ 53:** Bei Bedenken trägt der Notar sie vor und belehrt; bestehen die Parteien ‚dessen ungeachtet auf solchen Bestimmungen‘, nimmt er den Akt auf und führt die Vorstellung darin an. Ohne Bedenken regelt Satz 2 nichts.
     * @key p53/t1/satz1
     * @key p53/t1/satz2 -/
 def folge53 (b : Bedenken53) (parteienBestehen : Bool) : Folge53 :=
   let w := Wertung.oder b.dunkelOderZweideutig (Wertung.oder b.ohneRechtlicheWirkung b.uebervorteilung)
-  ⟨w, if parteienBestehen then .besteht else .nichtGeregelt, Wertung.und w (Wertung.ofBool parteienBestehen)⟩
+  let auf : Ausgang := if !parteienBestehen then .nichtGeregelt else match w with | .ja => .besteht | .offen => .offen | .nein => .nichtGeregelt
+  ⟨w, auf, Wertung.und w (Wertung.ofBool parteienBestehen)⟩
 
 theorem no_bedenken_beispiele :
     folge53 ⟨.ja, .nein, .nein⟩ true = ⟨.ja, .besteht, .ja⟩ ∧ folge53 ⟨.nein, .ja, .nein⟩ false = ⟨.ja, .nichtGeregelt, .nein⟩ ∧ folge53 ⟨.nein, .nein, .ja⟩ true = ⟨.ja, .besteht, .ja⟩ ∧
-    folge53 ⟨.nein, .nein, .nein⟩ true = ⟨.nein, .besteht, .nein⟩ ∧ folge53 ⟨.offen, .nein, .nein⟩ true = ⟨.offen, .besteht, .offen⟩ ∧ folge53 ⟨.offen, .nein, .nein⟩ false = ⟨.offen, .nichtGeregelt, .nein⟩ := by decide
+    folge53 ⟨.nein, .nein, .nein⟩ true = ⟨.nein, .nichtGeregelt, .nein⟩ ∧ folge53 ⟨.offen, .nein, .nein⟩ true = ⟨.offen, .offen, .offen⟩ ∧ folge53 ⟨.offen, .nein, .nein⟩ false = ⟨.offen, .nichtGeregelt, .nein⟩ := by decide
 
 /-! ## § 54: Bekräftigung einer Privaturkunde -/
 
@@ -212,16 +228,41 @@ theorem no_bekraeftigung_beispiele :
 
 /-! ## § 55: Identität und Geburtsdatum -/
 
+/-- Ein Identitätszeuge. -/
+structure Zeuge55 where
+  /-- Dem Notar persönlich und dem Namen nach bekannt oder mit amtlichem Lichtbildausweis ausgewiesen. -/
+  bekanntOderAusgewiesen : Bool
+  /-- Vollendete Lebensjahre. -/
+  alter : Nat
+  beteiligtOderBeguenstigt : Bool
+  /-- Nach Körper- oder Geistesbeschaffenheit unvermögend, ein Zeugnis abzulegen. -/
+  unvermoegend : Wertung
+  deriving DecidableEq, Repr
+
+/-- **§ 55 Abs 2:** Ausschlussgrund für einen Identitätszeugen (ohne Datum). -/
+def ausschluss55 (alter : Nat) (beteiligtOderBeguenstigt : Bool) (unvermoegend : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool (decide (alter < 18) || beteiligtOderBeguenstigt)) unvermoegend
+
+/-- **§ 55 Abs 1 Z 2 und Abs 2:** Taugt der Zeuge: bekannt oder ausgewiesen und nicht ausgeschlossen? -/
+def zeugeGeeignet55 (z : Zeuge55) : Wertung :=
+  Wertung.und (Wertung.ofBool z.bekanntOderAusgewiesen) (Wertung.nicht (ausschluss55 z.alter z.beteiligtOderBeguenstigt z.unvermoegend))
+
+/-- **§ 55 Abs 1 Z 2:** Liegen zwei taugliche Zeugen vor? -/
+def zweiZeugen55 (l : List Zeuge55) : Wertung :=
+  if 2 ≤ (l.filter (fun z => zeugeGeeignet55 z == .ja)).length then .ja
+  else if 2 ≤ (l.filter (fun z => zeugeGeeignet55 z != .nein)).length then .offen
+  else .nein
+
 /-- Wie die Identität bestätigt wird. -/
 inductive Nachweis55 where
   /-- Der Notar kennt die Partei persönlich und dem Namen nach. -/
   | persoenlichBekannt
   | lichtbildausweis
   | elektronischerAusweis
-  /-- Zeugen, die der Notar kennt oder die mit Lichtbildausweis ausgewiesen sind. -/
-  | zeugen (anzahl : Nat) (bekanntOderAusgewiesen : Bool)
-  /-- Ein solcher Zeuge und eine andere Urkunde. -/
-  | zeugeUndUrkunde (zeugeBekannt : Bool) (urkundeSpricht : Bool) (bedenken : Wertung) (enthaeltGeburtsdatum : Bool)
+  /-- Identitätszeugen (Z 2). -/
+  | zeugen (liste : List Zeuge55)
+  /-- Ein Zeuge und eine andere Urkunde (Z 3). -/
+  | zeugeUndUrkunde (zeuge : Zeuge55) (urkundeSpricht : Bool) (bedenken : Wertung) (enthaeltGeburtsdatum : Bool)
   | zweiterNotar
   deriving DecidableEq, Repr
 
@@ -238,8 +279,8 @@ def identitaetBestaetigt55 (stichtag : Datum) (n : Nachweis55) : Option Wertung 
      | .persoenlichBekannt => .ja
      | .lichtbildausweis => .ja
      | .elektronischerAusweis => .ja
-     | .zeugen k b => Wertung.ofBool (decide (2 ≤ k) && b)
-     | .zeugeUndUrkunde z u b _ => Wertung.und (Wertung.ofBool (z && u)) (Wertung.nicht b)
+     | .zeugen l => zweiZeugen55 l
+     | .zeugeUndUrkunde z u b _ => Wertung.und (zeugeGeeignet55 z) (Wertung.und (Wertung.ofBool u) (Wertung.nicht b))
      | .zweiterNotar => .ja)
 
 /-- **§ 55 Abs 2:** Ist eine Person als Identitätszeuge ausgeschlossen?
@@ -248,40 +289,55 @@ def identitaetBestaetigt55 (stichtag : Datum) (n : Nachweis55) : Option Wertung 
     * @key p55/abs2/z2
     * @key p55/abs2/z3 -/
 def zeugeAusgeschlossen55 (stichtag : Datum) (alter : Nat) (beteiligtOderBeguenstigt : Bool) (unvermoegend : Wertung) : Option Wertung :=
-  abFassung ⟨2024, 8, 1⟩ stichtag (Wertung.oder (Wertung.ofBool (decide (alter < 18) || beteiligtOderBeguenstigt)) unvermoegend)
+  abFassung ⟨2024, 8, 1⟩ stichtag (ausschluss55 alter beteiligtOderBeguenstigt unvermoegend)
 
-/-- **§ 55 Abs 3:** Ist das Geburtsdatum bestätigt, das der Notar beurkunden soll? Persönliche Kenntnis, Z 1, 2 und 4 oder eine Urkunde der Z 3, die das Datum enthält. Den elektronischen Ausweis der Z 1a nennt Abs 3 nicht.
+/-- **§ 55 Abs 3:** Ist das Geburtsdatum bestätigt, das der Notar beurkunden soll? Persönliche Kenntnis **des Datums**, die Arten der Z 1, 2 und 4 oder die Vorlage einer Urkunde der Z 3, die das Datum enthält und deren Besitz für die Identität spricht, ohne
+    Bedenken; ein Zeuge ist dabei nicht nötig. Die Person zu kennen bestätigt das Datum nicht. Den elektronischen Ausweis der Z 1a nennt Abs 3 nicht.
     * @key p55/abs3 -/
 def geburtsdatumBestaetigt55 (stichtag : Datum) (geburtsdatumBekannt : Bool) (n : Nachweis55) : Option Ausgang :=
   abFassung ⟨2024, 8, 1⟩ stichtag
     (if geburtsdatumBekannt then .besteht
      else match n with
-       | .persoenlichBekannt => .nichtGeregelt
+       | .persoenlichBekannt => .ausgeschlossen
        | .lichtbildausweis => .besteht
        | .elektronischerAusweis => .offen
-       | .zeugen k b => if 2 ≤ k && b then .besteht else .ausgeschlossen
-       | .zeugeUndUrkunde z u b g =>
-         if !(z && u && g) then .ausgeschlossen
+       | .zeugen l => match zweiZeugen55 l with | .ja => .besteht | .offen => .offen | .nein => .ausgeschlossen
+       | .zeugeUndUrkunde _ u b g =>
+         if !(u && g) then .ausgeschlossen
          else match b with
            | .ja => .ausgeschlossen
            | .nein => .besteht
            | .offen => .offen
        | .zweiterNotar => .besteht)
 
+/-- Ein tauglicher Zeuge. -/
+def musterZeuge55 : Zeuge55 := ⟨true, 40, false, .nein⟩
+
+theorem no_zeugen_beispiele :
+    zeugeGeeignet55 musterZeuge55 = .ja ∧ zeugeGeeignet55 { musterZeuge55 with bekanntOderAusgewiesen := false } = .nein ∧ zeugeGeeignet55 { musterZeuge55 with alter := 17 } = .nein ∧
+    zeugeGeeignet55 { musterZeuge55 with alter := 18 } = .ja ∧ zeugeGeeignet55 { musterZeuge55 with beteiligtOderBeguenstigt := true } = .nein ∧ zeugeGeeignet55 { musterZeuge55 with unvermoegend := .ja } = .nein ∧
+    zeugeGeeignet55 { musterZeuge55 with unvermoegend := .offen } = .offen ∧ zweiZeugen55 [musterZeuge55, musterZeuge55] = .ja ∧ zweiZeugen55 [musterZeuge55] = .nein ∧
+    zweiZeugen55 [musterZeuge55, { musterZeuge55 with unvermoegend := .offen }] = .offen ∧ zweiZeugen55 [musterZeuge55, { musterZeuge55 with alter := 17 }] = .nein ∧
+    zweiZeugen55 [musterZeuge55, musterZeuge55, { musterZeuge55 with alter := 17 }] = .ja ∧ zweiZeugen55 [] = .nein := by decide
+
 theorem no_identitaet_beispiele :
     identitaetBestaetigt55 ⟨2026, 12, 24⟩ .persoenlichBekannt = some .ja ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ .lichtbildausweis = some .ja ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ .elektronischerAusweis = some .ja ∧
-    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugen 2 true) = some .ja ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugen 1 true) = some .nein ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugen 2 false) = some .nein ∧
-    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde true true .nein false) = some .ja ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde false true .nein false) = some .nein ∧
-    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde true false .nein false) = some .nein ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde true true .ja false) = some .nein ∧
-    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde true true .offen false) = some .offen ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ .zweiterNotar = some .ja ∧
+    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugen [musterZeuge55, musterZeuge55]) = some .ja ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugen [musterZeuge55]) = some .nein ∧
+    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugen [musterZeuge55, { musterZeuge55 with beteiligtOderBeguenstigt := true }]) = some .nein ∧
+    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde musterZeuge55 true .nein false) = some .ja ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde { musterZeuge55 with bekanntOderAusgewiesen := false } true .nein false) = some .nein ∧
+    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde { musterZeuge55 with alter := 17 } true .nein false) = some .nein ∧
+    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde musterZeuge55 false .nein false) = some .nein ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde musterZeuge55 true .ja false) = some .nein ∧
+    identitaetBestaetigt55 ⟨2026, 12, 24⟩ (.zeugeUndUrkunde musterZeuge55 true .offen false) = some .offen ∧ identitaetBestaetigt55 ⟨2026, 12, 24⟩ .zweiterNotar = some .ja ∧
     identitaetBestaetigt55 ⟨2024, 7, 31⟩ .lichtbildausweis = none ∧ identitaetBestaetigt55 ⟨2024, 8, 1⟩ .lichtbildausweis = some .ja ∧
     zeugeAusgeschlossen55 ⟨2026, 12, 24⟩ 17 false .nein = some .ja ∧ zeugeAusgeschlossen55 ⟨2026, 12, 24⟩ 18 false .nein = some .nein ∧ zeugeAusgeschlossen55 ⟨2026, 12, 24⟩ 40 true .nein = some .ja ∧
     zeugeAusgeschlossen55 ⟨2026, 12, 24⟩ 40 false .ja = some .ja ∧ zeugeAusgeschlossen55 ⟨2026, 12, 24⟩ 40 false .offen = some .offen ∧ zeugeAusgeschlossen55 ⟨2024, 7, 31⟩ 40 false .nein = none ∧ zeugeAusgeschlossen55 ⟨2024, 8, 1⟩ 40 false .nein = some .nein ∧
-    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ true .persoenlichBekannt = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false .persoenlichBekannt = some .nichtGeregelt ∧
+    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ true .persoenlichBekannt = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false .persoenlichBekannt = some .ausgeschlossen ∧
     geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false .lichtbildausweis = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false .elektronischerAusweis = some .offen ∧
-    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugen 2 true) = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugen 1 true) = some .ausgeschlossen ∧
-    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde true true .nein true) = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde true true .nein false) = some .ausgeschlossen ∧
-    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde true true .ja true) = some .ausgeschlossen ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde true true .offen true) = some .offen ∧
+    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugen [musterZeuge55, musterZeuge55]) = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugen [musterZeuge55]) = some .ausgeschlossen ∧
+    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugen [musterZeuge55, { musterZeuge55 with unvermoegend := .offen }]) = some .offen ∧
+    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde musterZeuge55 true .nein true) = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde { musterZeuge55 with bekanntOderAusgewiesen := false } true .nein true) = some .besteht ∧
+    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde musterZeuge55 true .nein false) = some .ausgeschlossen ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde musterZeuge55 false .nein true) = some .ausgeschlossen ∧
+    geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde musterZeuge55 true .ja true) = some .ausgeschlossen ∧ geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false (.zeugeUndUrkunde musterZeuge55 true .offen true) = some .offen ∧
     geburtsdatumBestaetigt55 ⟨2026, 12, 24⟩ false .zweiterNotar = some .besteht ∧ geburtsdatumBestaetigt55 ⟨2024, 7, 31⟩ true .lichtbildausweis = none ∧ geburtsdatumBestaetigt55 ⟨2024, 8, 1⟩ true .lichtbildausweis = some .besteht := by decide
 
 end AustrianLawLean.NO.NotariatsaktAufnahme

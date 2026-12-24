@@ -42,13 +42,13 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §36c‘: 0 Treffer. Nicht ab
 ## Spannungen
 
 **Wortlautfragen:**
-* § 36c Abs 2 Satz 2 wartet ‚bis zum Ende des folgenden Werktags‘. Ob der Samstag Werktag ist, sagt die Stelle nicht; beide Lesarten werden gerechnet, dazwischen offen.
+* § 36c Abs 2 Satz 2 wartet ‚bis zum Ende des folgenden Werktags‘. Ob der Samstag und der Karfreitag Werktage sind, sagt die Stelle nicht; beide Lesarten werden gerechnet, dazwischen offen.
 * § 36c Abs 5 Satz 2: ‚längstens jedoch nach fünf Jahren‘ ohne Beginn; das Modell zählt ab der Ermittlung (Lesart).
 * § 36c Abs 4 Satz 2 Z 1 rechnet wie `FMGwG.Meldung.anordnungAusserKraftAb` ab der Erlassung.
 
 ## Befunde
 
-* **Warum die Herkunft des Geldes:** Ab Kenntnis, Verdacht oder berechtigtem Grund meldet der Notar unabhängig vom Betrag; außer bei Tatsachen aus der Rechtsberatung oder Vertretung, wenn die Beratung nicht offenkundig der Geldwäsche dient (`no_meldepflicht_beispiele`).
+* **Meldepflicht:** Ab Kenntnis, Verdacht oder berechtigtem Grund meldet der Notar unabhängig vom Betrag; außer bei Tatsachen aus der Rechtsberatung oder Vertretung, wenn die Beratung nicht offenkundig der Geldwäsche dient (`no_meldepflicht_beispiele`).
 * **Warten:** Nach einer Meldung mit Bitte um Entscheidung darf er nach dem Ende des folgenden Werktags durchführen (`no_durchfuehrung_beispiele`).
 
 ## Annahmen
@@ -164,10 +164,11 @@ theorem no_weitergabe_beispiele :
 
 /-! ## Abs 2: Durchführung des Geschäfts -/
 
-/-- **§ 36c Abs 2 Satz 2:** Das Ende des folgenden Werktags nach der Anfrage (beide Lesarten zum Samstag; Sonn- und Feiertage sind keine Werktage). -/
+/-- **§ 36c Abs 2 Satz 2:** Das Ende des folgenden Werktags nach der Anfrage, als frühestes und spätestes Ende: Samstag und Karfreitag sind nach der einen Lesart Werktage, nach der anderen nicht (der Karfreitag ist kein Feiertag nach dem ARG, aber nach Art 11
+    EuFrÜb notifiziert: wie in `Grundlagen.Fristende` offen). Sonn- und Feiertage sind keine Werktage. -/
 def folgenderWerktag36c (anfrage : Datum) : Ende :=
   let t := Datum.toTag anfrage + 1
-  Ende.aus (Regel.abgb903.verschiebe (argKalender .offen) false t) (Regel.art5.verschiebe (argKalender .offen) false t)
+  Ende.aus (Regel.abgb903.verschiebe (argKalender .offen) false t) (Regel.art5.verschiebe (argKalender .offen) true t)
 
 /-- Die Antwort der Meldestelle. -/
 inductive Antwort36c where
@@ -218,7 +219,9 @@ theorem no_durchfuehrung_beispiele :
     durchfuehrung36c ⟨true, some ⟨2026, 3, 3⟩, .keine, false⟩ ⟨2026, 3, 4⟩ = .offen ∧ durchfuehrung36c ⟨true, some ⟨2026, 3, 3⟩, .keine, false⟩ ⟨2026, 3, 5⟩ = .erlaubt ∧
     durchfuehrung36c ⟨true, some ⟨2026, 3, 6⟩, .keine, false⟩ ⟨2026, 3, 9⟩ = .offen ∧ durchfuehrung36c ⟨true, some ⟨2026, 3, 6⟩, .keine, false⟩ ⟨2026, 3, 10⟩ = .erlaubt ∧
     durchfuehrung36c ⟨true, some ⟨2026, 3, 6⟩, .bedenken, false⟩ ⟨2026, 3, 10⟩ = .keinVerbotAusAbsatz2 ∧ durchfuehrung36c ⟨true, some ⟨2026, 3, 6⟩, .keineBedenken, false⟩ ⟨2026, 3, 6⟩ = .erlaubt ∧
-    durchfuehrung36c ⟨true, some ⟨2026, 4, 2⟩, .keine, false⟩ ⟨2026, 4, 4⟩ = .erlaubt := by decide
+    durchfuehrung36c ⟨true, some ⟨2026, 4, 2⟩, .keine, false⟩ ⟨2026, 4, 3⟩ = .offen ∧ durchfuehrung36c ⟨true, some ⟨2026, 4, 2⟩, .keine, false⟩ ⟨2026, 4, 4⟩ = .offen ∧
+    durchfuehrung36c ⟨true, some ⟨2026, 4, 2⟩, .keine, false⟩ ⟨2026, 4, 7⟩ = .offen ∧ durchfuehrung36c ⟨true, some ⟨2026, 4, 2⟩, .keine, false⟩ ⟨2026, 4, 8⟩ = .erlaubt ∧
+    folgenderWerktag36c ⟨2026, 3, 6⟩ = .offen (Datum.toTag ⟨2026, 3, 7⟩) (Datum.toTag ⟨2026, 3, 9⟩) ∧ folgenderWerktag36c ⟨2026, 4, 2⟩ = .offen (Datum.toTag ⟨2026, 4, 3⟩) (Datum.toTag ⟨2026, 4, 7⟩) := by decide
 
 /-! ## Abs 3 und 4: Die Anordnung -/
 

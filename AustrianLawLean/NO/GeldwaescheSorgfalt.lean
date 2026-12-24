@@ -7,6 +7,8 @@ import AustrianLawLean.NO.Wirkungskreis
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 36a (`NOR40263738`), § 36b (`NOR40221779`), § 36d (`NOR40221780`), § 36e (`NOR40190351`)
 
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Wirtschaftliche Eigentümer Registergesetz (WiEReG, Gesetzesnummer `20009980`): § 11 (`NOR40281502`)
+
 Zitate:
 * **§ 36a NO:**
   * § 36a Abs 1 Satz 1: „Der Notar ist im Hinblick auf die hier besonders hohe Gefahr der Geldwäscherei (§ 165 StGB) oder Terrorismusfinanzierung (§ 278d StGB) verpflichtet, alle Geschäfte besonders sorgfältig zu prüfen, bei denen er im Namen und auf Rechnung seiner Partei Finanz- oder Immobilientransaktionen durchführt oder für seine Partei an deren Planung oder Durchführung mitwirkt und die Folgendes betreffen:“
@@ -104,6 +106,11 @@ Zitate:
   * § 36e Abs 2 Satz 2: „Ist dies nicht oder nicht hinreichend möglich, so dürfen die vereinfachten Sorgfaltspflichten nicht angewendet werden.“
   * § 36e Abs 3: „Auch in den Fällen, in denen berechtigterweise vereinfachte Sorgfaltspflichten angewendet wurden, hat der Notar die Transaktion und die Geschäftsbeziehung in ausreichendem Maß zu überwachen, um die Aufdeckung ungewöhnlicher oder verdächtiger Transaktionen zu ermöglichen.“
 
+* **§ 11 WiEReG:**
+  * § 11 Abs 1 Satz 1: „Verpflichtete dürfen sich bei der Anwendung ihrer Sorgfaltspflichten gegenüber Kunden nicht ausschließlich auf die im Register enthaltenen Angaben über die wirtschaftlichen Eigentümer eines Rechtsträgers verlassen, sondern haben bei der Erfüllung ihrer Sorgfaltspflichten nach einem risikobasierten Ansatz vorzugehen.“
+  * § 11 Abs 1 Satz 2: „Der Auszug aus dem Register gemäß § 9 Abs. 4 und gemäß § 10 kann zur Feststellung der wirtschaftlichen Eigentümer, nicht aber zur Überprüfung der wirtschaftlichen Eigentümer herangezogen werden.“
+  * § 11 Abs 2 Satz 1: „Die Überprüfung der Identität des wirtschaftlichen Eigentümers kann auf Basis eines vollständigen erweiterten Auszuges aus dem Register gemäß § 9 Abs. 5 erfolgen, sofern keine Faktoren für ein erhöhtes Risiko vorliegen und sich der Verpflichtete durch Rückfrage bei seinem Kunden vergewissert hat, dass keine von dem erweiterten Auszug abweichenden Kontrollverhältnisse oder Treuhandbeziehungen bestehen und er daher überzeugt ist zu wissen, wer der wirtschaftliche Eigentümer ist.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -133,30 +140,30 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §36a‘ (1 Treffer), ‚§36
 
 ## Nicht modelliert
 
-* @nicht-modelliert p36a/abs2/satz1: Strategien und Verfahren einzurichten, ohne Zahl, Frist oder Ausnahme.
-* @nicht-modelliert p36a/abs2/satz2: Umfang der Verfahren (Verhältnis zur Kanzlei), ohne Rechenregel.
-* @nicht-modelliert p36a/abs2/satz3: Überwachung der Verfahren, ohne Frist.
-* @nicht-modelliert p36a/abs3/satz1: Risikoanalyse ohne Ergebnisregel.
-* @nicht-modelliert p36a/abs3/satz2: Berücksichtigung von Risikofaktoren.
-* @nicht-modelliert p36a/abs3/satz3: Aufzeichnen und vorlegen, ohne Frist.
-* @nicht-modelliert p36a/abs4: Risikomanagementsystem für politisch exponierte Personen, ohne Rechenregel (die Prüfung selbst in `NO/PolitischExponiert.lean`).
-* @nicht-modelliert p36a/abs5/satz1: Beachtung von Sanktionsregelungen der Union (Verweis auf Rechtsakte, die nicht gelesen sind).
-* @nicht-modelliert p36a/abs5/satz2: Risikoanalyse und Verfahren dazu.
-* @nicht-modelliert p36a/abs5/satz3: sinngemäße Anwendung der Abs 2 und 3 auf diese Verfahren.
-* @nicht-modelliert p36a/abs5/satz4: Verweis auf § 49 Abs 3 (dort gerechnet, `NO/NotariatsurkundeForm.lean`).
-* @nicht-modelliert p36a/abs6/satz1: Verhältnismäßigkeit der Verfahren.
-* @nicht-modelliert p36a/abs6/satz2: Schulung der Mitarbeiter ohne Umfang oder Frist (§ 117 Abs 1).
-* @nicht-modelliert p36a/abs6/satz3: Überwachung.
-* @nicht-modelliert p36b/abs6/satz5: Verordnungsermächtigung.
-* @nicht-modelliert p36b/abs6/z1: Inhalt der Verordnungsermächtigung.
-* @nicht-modelliert p36b/abs6/z2: Inhalt der Verordnungsermächtigung.
-* @nicht-modelliert p36b/abs6/s1/satz1: Ermächtigungsschluss.
-* @nicht-modelliert p36b/abs6/s1/satz2: Unterrichtung der Kommission.
-* @nicht-modelliert p36b/abs8/satz1: Umfang der Pflichten risikobasiert, ohne Rechenregel.
-* @nicht-modelliert p36b/abs8/satz2: Darlegung auf Aufforderung.
-* @nicht-modelliert p36b/abs8/satz3: Ausnahme von der Darlegung nach Satz 2 für Tatsachen aus der Rechtsberatung und Vertretung (§ 36c Abs 1 Satz 3); die Darlegung ist nicht gerechnet.
-* @nicht-modelliert p36b/abs11/satz1: Einholen der Informationen beim Dritten, ohne Folge.
-* @nicht-modelliert p36b/abs11/satz2: angemessene Schritte zur Weiterleitung.
+* @nicht-modelliert 10001677/p36a/abs2/satz1: Strategien und Verfahren einzurichten, ohne Zahl, Frist oder Ausnahme.
+* @nicht-modelliert 10001677/p36a/abs2/satz2: Umfang der Verfahren (Verhältnis zur Kanzlei), ohne Rechenregel.
+* @nicht-modelliert 10001677/p36a/abs2/satz3: Überwachung der Verfahren, ohne Frist.
+* @nicht-modelliert 10001677/p36a/abs3/satz1: Risikoanalyse ohne Ergebnisregel.
+* @nicht-modelliert 10001677/p36a/abs3/satz2: Berücksichtigung von Risikofaktoren.
+* @nicht-modelliert 10001677/p36a/abs3/satz3: Aufzeichnen und vorlegen, ohne Frist.
+* @nicht-modelliert 10001677/p36a/abs4: Risikomanagementsystem für politisch exponierte Personen, ohne Rechenregel (die Prüfung selbst in `NO/PolitischExponiert.lean`).
+* @nicht-modelliert 10001677/p36a/abs5/satz1: Beachtung von Sanktionsregelungen der Union (Verweis auf Rechtsakte, die nicht gelesen sind).
+* @nicht-modelliert 10001677/p36a/abs5/satz2: Risikoanalyse und Verfahren dazu.
+* @nicht-modelliert 10001677/p36a/abs5/satz3: sinngemäße Anwendung der Abs 2 und 3 auf diese Verfahren.
+* @nicht-modelliert 10001677/p36a/abs5/satz4: Verweis auf § 49 Abs 3 (dort gerechnet, `NO/NotariatsurkundeForm.lean`).
+* @nicht-modelliert 10001677/p36a/abs6/satz1: Verhältnismäßigkeit der Verfahren.
+* @nicht-modelliert 10001677/p36a/abs6/satz2: Schulung der Mitarbeiter ohne Umfang oder Frist (§ 117 Abs 1).
+* @nicht-modelliert 10001677/p36a/abs6/satz3: Überwachung.
+* @nicht-modelliert 10001677/p36b/abs6/satz5: Verordnungsermächtigung.
+* @nicht-modelliert 10001677/p36b/abs6/z1: Inhalt der Verordnungsermächtigung.
+* @nicht-modelliert 10001677/p36b/abs6/z2: Inhalt der Verordnungsermächtigung.
+* @nicht-modelliert 10001677/p36b/abs6/s1/satz1: Ermächtigungsschluss.
+* @nicht-modelliert 10001677/p36b/abs6/s1/satz2: Unterrichtung der Kommission.
+* @nicht-modelliert 10001677/p36b/abs8/satz1: Umfang der Pflichten risikobasiert, ohne Rechenregel.
+* @nicht-modelliert 10001677/p36b/abs8/satz2: Darlegung auf Aufforderung.
+* @nicht-modelliert 10001677/p36b/abs8/satz3: Ausnahme von der Darlegung nach Satz 2 für Tatsachen aus der Rechtsberatung und Vertretung (§ 36c Abs 1 Satz 3); die Darlegung ist nicht gerechnet.
+* @nicht-modelliert 10001677/p36b/abs11/satz1: Einholen der Informationen beim Dritten, ohne Folge.
+* @nicht-modelliert 10001677/p36b/abs11/satz2: angemessene Schritte zur Weiterleitung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -190,15 +197,15 @@ structure Geschaeft36a where
   deriving DecidableEq, Repr
 
 /-- **§ 36a Abs 1:** Ist es ein Geschäft, das besonders sorgfältig zu prüfen ist? `none` vor dem 1. Jänner 2025.
-    * @key p36a/abs1/satz1
-    * @key p36a/abs1/z1
-    * @key p36a/abs1/z2
-    * @key p36a/abs1/z3 -/
+    * @key 10001677/p36a/abs1/satz1
+    * @key 10001677/p36a/abs1/z1
+    * @key 10001677/p36a/abs1/z2
+    * @key 10001677/p36a/abs1/z3 -/
 def erfasst36a (stichtag : Datum) (g : Geschaeft36a) : Option Bool :=
   abFassung ⟨2025, 1, 1⟩ stichtag ((g.fuehrtTransaktionDurch || g.wirktMit) && g.art != .sonstiges)
 
 /-- **§ 36a Abs 3 Satz 4:** Tatsachen aus der Rechtsberatung oder Vertretung im Sinn des § 36c Abs 1 Satz 3 müssen nicht in die schriftlichen Risikobewertungen.
-    * @key p36a/abs3/satz4 -/
+    * @key 10001677/p36a/abs3/satz4 -/
 def inRisikobewertung36a (ausRechtsberatungOderVertretung : Bool) : Ausgang := if ausRechtsberatungOderVertretung then .ausgeschlossen else .nichtGeregelt
 
 /-! ## § 36b Abs 1: Wann ist die Identität festzustellen? -/
@@ -209,8 +216,8 @@ inductive Anlass36b where
   | vorDurchfuehrung
   /-- Die Summe ist noch unbekannt: sobald feststeht oder absehbar ist, dass sie 15 000 Euro erreicht. -/
   | sobaldAbsehbar
-  /-- Verdacht oder Zweifel am Ausweis: auch unter der Schwelle. -/
-  | unverzueglichBeiVerdachtOderZweifel
+  /-- Verdacht oder Zweifel am Ausweis: auch unter der Schwelle. Z 3 und Z 4 nennen keinen Zeitpunkt. -/
+  | beiVerdachtOderZweifel
   deriving DecidableEq, Repr
 
 /-- Die Umstände eines Geschäfts des § 36a Abs 1. -/
@@ -227,18 +234,18 @@ structure Auftrag36b where
   deriving DecidableEq, Repr
 
 /-- **§ 36b Abs 1 Z 1 bis 4:** Alle Anlässe der Identitätsfeststellung. Leer heißt: Abs 1 verlangt sie (noch) nicht. Die Schwelle ist 15 000 Euro (mindestens). `none` vor dem 22. März 2020.
-    * @key p36b/abs1/satz1
-    * @key p36b/abs1/z1
-    * @key p36b/abs1/z2
-    * @key p36b/abs1/z3
-    * @key p36b/abs1/z4 -/
+    * @key 10001677/p36b/abs1/satz1
+    * @key 10001677/p36b/abs1/z1
+    * @key 10001677/p36b/abs1/z2
+    * @key 10001677/p36b/abs1/z3
+    * @key 10001677/p36b/abs1/z4 -/
 def anlaesse36b (stichtag : Datum) (a : Auftrag36b) : Option (List Anlass36b) :=
   abFassung ⟨2020, 3, 22⟩ stichtag <|
     (if a.geschaeftsbeziehung then [.vorAnnahmeDesAuftrags] else
       match a.vorgaengeCent with
       | some l => if FMGwG.Sorgfaltspflichten.schwelleCent ≤ FMGwG.Sorgfaltspflichten.verbundeneSummeCent l then [.vorDurchfuehrung] else []
       | none => if a.absehbarUeberSchwelle then [.sobaldAbsehbar] else []) ++
-    (if a.verdacht || a.zweifelAmAusweis then [.unverzueglichBeiVerdachtOderZweifel] else [])
+    (if a.verdacht || a.zweifelAmAusweis then [.beiVerdachtOderZweifel] else [])
 
 theorem no_anlass_beispiele :
     erfasst36a ⟨2025, 1, 1⟩ ⟨true, false, .immobilienOderUnternehmenKauf⟩ = some true ∧ erfasst36a ⟨2024, 12, 31⟩ ⟨true, false, .immobilienOderUnternehmenKauf⟩ = none ∧
@@ -249,26 +256,39 @@ theorem no_anlass_beispiele :
     anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1499999], false, false, false⟩ = some [] ∧
     anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1000000, 500000], false, false, false⟩ = some [.vorDurchfuehrung] ∧
     anlaesse36b ⟨2026, 12, 24⟩ ⟨false, none, true, false, false⟩ = some [.sobaldAbsehbar] ∧ anlaesse36b ⟨2026, 12, 24⟩ ⟨false, none, false, false, false⟩ = some [] ∧
-    anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1], false, true, false⟩ = some [.unverzueglichBeiVerdachtOderZweifel] ∧
-    anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1], false, false, true⟩ = some [.unverzueglichBeiVerdachtOderZweifel] ∧
+    anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1], false, true, false⟩ = some [.beiVerdachtOderZweifel] ∧
+    anlaesse36b ⟨2026, 12, 24⟩ ⟨false, some [1], false, false, true⟩ = some [.beiVerdachtOderZweifel] ∧
     anlaesse36b ⟨2020, 3, 21⟩ ⟨true, none, false, false, false⟩ = none ∧ anlaesse36b ⟨2020, 3, 22⟩ ⟨true, none, false, false, false⟩ = some [.vorAnnahmeDesAuftrags] ∧
     inRisikobewertung36a true = .ausgeschlossen ∧ inRisikobewertung36a false = .nichtGeregelt := by decide
 
 /-! ## § 36b Abs 2 bis 4b: Womit und wer? -/
+
+/-- **§ 36b Abs 4a Satz 2, zweiter Halbsatz:** Darf die Überprüfung des wirtschaftlichen Eigentümers erst während der Begründung der Geschäftsbeziehung abgeschlossen werden? Nur wenn das nötig ist, um den normalen Geschäftsablauf nicht zu unterbrechen, **und** ein
+    geringeres Risiko besteht. Der Halbsatz steht im Satz über ausländische Rechtsträger; ob er auch für inländische gilt, ist eine offene Lesart. Feststellung und Identität der Partei selbst bleiben bei ‚vor Annahme‘ (`anlaesse36b`).
+    * @key 10001677/p36b/abs4a/satz2 -/
+def pruefungErstWaehrendBegruendung36b (auslaendischerRechtstraeger : Bool) (notwendigFuerAblauf geringeresRisiko : Wertung) : Wertung :=
+  let v := Wertung.und notwendigFuerAblauf geringeresRisiko
+  if auslaendischerRechtstraeger then v else match v with | .nein => .nein | _ => .offen
 
 /-- Wie die Identität der Partei geprüft wird. -/
 inductive Pruefweg36b where
   | lichtbildausweisPersoenlich
   | amtlichDokumentierterVorgang
   | dokumenteAusUnabhaengigerQuelle
+  /-- Satz 2: gesetzlich vorgesehenes oder anerkanntes sicheres Verfahren auf elektronischem Weg oder aus der Ferne, nach Maßgabe der verfügbaren technischen Voraussetzungen. -/
+  | elektronischesVerfahren (gesetzlichVorgesehenOderAnerkannt technischVerfuegbar : Bool)
+  /-- Satz 2: elektronisches Identifizierungsmittel eines von einem Mitgliedstaat notifizierten Systems (eIDAS) auf Sicherheitsniveau ‚substanziell‘ oder ‚hoch‘. -/
+  | eidasMittel (notifiziert substanziellOderHoch technischVerfuegbar : Bool)
   | anderes
   deriving DecidableEq, Repr
 
 /-- **§ 36b Abs 2 Satz 1:** Genügt der Weg?
-    * @key p36b/abs2/satz1
-    * @key p36b/abs2/satz2 -/
+    * @key 10001677/p36b/abs2/satz1
+    * @key 10001677/p36b/abs2/satz2 -/
 def pruefwegZulaessig36b : Pruefweg36b → Bool
   | .anderes => false
+  | .elektronischesVerfahren g t => g && t
+  | .eidasMittel n s t => n && s && t
   | _ => true
 
 /-- Die Merkmale eines Dokuments. -/
@@ -284,17 +304,17 @@ structure Ausweis36b where
   deriving DecidableEq, Repr
 
 /-- **§ 36b Abs 2 Satz 3:** Ist es ein amtlicher Lichtbildausweis?
-    * @key p36b/abs2/satz3 -/
+    * @key 10001677/p36b/abs2/satz3 -/
 def lichtbildausweis36b (a : Ausweis36b) : Bool :=
   a.vonStaatlicherBehoerde && a.nichtAustauschbaresKopfbild && a.name && a.unterschrift && (!a.geburtsdatumNachAusstellerrechtVorgesehen || a.geburtsdatum) && a.ausstellendeBehoerde
 
 /-- **§ 36b Abs 2 Satz 4 und 5:** Handelt ein Vertreter, ist auch er zu identifizieren und die Vertretungsbefugnis zu prüfen.
-    * @key p36b/abs2/satz4
-    * @key p36b/abs2/satz5 -/
+    * @key 10001677/p36b/abs2/satz4
+    * @key 10001677/p36b/abs2/satz5 -/
 def vertreterPflichten36b (vertreterSchreitetEin : Bool) : Ausgang := if vertreterSchreitetEin then .besteht else .nichtGeregelt
 
 /-- **§ 36b Abs 3:** Beim Ferngeschäft ist der Umstand zu berücksichtigen; zusätzliche Maßnahmen nur ‚erforderlichenfalls‘.
-    * @key p36b/abs3 -/
+    * @key 10001677/p36b/abs3 -/
 def zusatzmassnahmenFern36b (nichtPhysischAnwesend : Bool) (erforderlich : Wertung) : Wertung := Wertung.und (Wertung.ofBool nichtPhysischAnwesend) erforderlich
 
 /-- Die Art des Auftraggebers beim Nachweis. -/
@@ -304,57 +324,64 @@ inductive Auftraggeber36b where
   deriving DecidableEq, Repr
 
 /-- **§ 36b Abs 4 Satz 5:** Ist der Nachweis der Identität des Auftraggebers erbracht?
-    * @key p36b/abs4/satz5 -/
+    * @key 10001677/p36b/abs4/satz5 -/
 def auftraggeberNachgewiesen36b : Auftraggeber36b → Bool
   | .natuerlichePerson a => a
   | .juristischePerson u => u
 
 /-- **§ 36b Abs 4 Satz 1 bis 3, Abs 4a:** Muss ein Registerauszug eingeholt werden? Bei einer neuen Geschäftsbeziehung zu einem Rechtsträger des § 1 Abs 2 WiEReG ja; ein ausländischer mit eingerichtetem Register: Nachweis oder Auszug
     ‚gegebenenfalls‘ (Wertung).
-    * @key p36b/abs4a/satz1
-    * @key p36b/abs4a/satz2 -/
+    * @key 10001677/p36b/abs4a/satz1
+    * @key 10001677/p36b/abs4a/satz2 -/
 def registerauszug36b (neueGeschaeftsbeziehung : Bool) (inlandsrechtstraeger auslandMitRegister : Bool) (auslandsNachweisGeboten : Wertung) : Wertung :=
   if neueGeschaeftsbeziehung && inlandsrechtstraeger then .ja
   else if neueGeschaeftsbeziehung && auslandMitRegister then auslandsNachweisGeboten
   else .nein
 
-/-- **§ 36b Abs 4 Satz 1 bis 3:** Maßnahmen zum wirtschaftlichen Eigentümer: angemessene Maßnahmen, bei Strukturen auch zur Eigentums- und Kontrollstruktur; die Einsicht ins Register ist eine angemessene Maßnahme (§ 11 WiEReG).
-    * @key p36b/abs4/satz1
-    * @key p36b/abs4/satz2
-    * @key p36b/abs4/satz3 -/
-def eigentuemerMassnahmenErfuellt36b (juristischeStruktur massnahmenGesetzt registereinsicht strukturVerstanden : Bool) : Ausgang :=
-  if !(massnahmenGesetzt || registereinsicht) then .ausgeschlossen
+/-- Wie weit der Notar das Register der wirtschaftlichen Eigentümer nutzt. -/
+inductive Registereinsicht36b where
+  | keine
+  /-- Auszug nach § 9 Abs 4 oder § 10 WiEReG: nur zur Feststellung, nicht zur Überprüfung. -/
+  | auszug
+  /-- Vollständiger erweiterter Auszug nach § 9 Abs 5 WiEReG (§ 11 Abs 2): ohne Faktoren für ein erhöhtes Risiko und mit Rückfrage beim Kunden, dass keine abweichenden Kontroll- oder Treuhandverhältnisse bestehen. -/
+  | erweiterterAuszug (keineErhoehtenRisiken rueckfrageOhneAbweichung : Bool)
+  deriving DecidableEq, Repr
+
+/-- **§ 36b Abs 4 Satz 1 bis 3, § 11 Abs 1 und 2 WiEReG:** Maßnahmen zum wirtschaftlichen Eigentümer: Die Überprüfung braucht angemessene Maßnahmen (Satz 1); die Einsicht ins Register ist nur ‚nach Maßgabe des § 11 WiEReG‘ eine solche (Satz 3): Ein Auszug dient der
+    Feststellung, nicht der Überprüfung (§ 11 Abs 1), und allein genügt er nie. Ohne weitere Maßnahmen reicht nur der erweiterte Auszug des § 11 Abs 2. `weitereMassnahmen`: Maßnahmen neben dem Register (dazu zählen Dokumente eines Compliance-Packages,
+    § 11 Abs 2a). Bei juristischen Personen und Strukturen kommt das Verstehen der Eigentums- und Kontrollstruktur dazu (Satz 2).
+    * @key 10001677/p36b/abs4/satz1
+    * @key 10001677/p36b/abs4/satz2
+    * @key 10001677/p36b/abs4/satz3 -/
+def eigentuemerMassnahmenErfuellt36b (juristischeStruktur weitereMassnahmen : Bool) (register : Registereinsicht36b) (strukturVerstanden : Bool) : Ausgang :=
+  let ueberprueft := weitereMassnahmen || match register with | .erweiterterAuszug r k => r && k | _ => false
+  if !ueberprueft then .ausgeschlossen
   else if juristischeStruktur && !strukturVerstanden then .ausgeschlossen
   else .besteht
 
 /-- **§ 36b Abs 4 Satz 4:** Bei Begünstigten nach Merkmalen oder Kategorie: genügen die Informationen, um zum Zeitpunkt der Auszahlung oder der Rechteausübung die Identität festzustellen?
-    * @key p36b/abs4/satz4 -/
+    * @key 10001677/p36b/abs4/satz4 -/
 def beguenstigteInformationen36b (begueKategorie informationenReichen : Bool) : Ausgang :=
   if !begueKategorie then .nichtGeregelt else if informationenReichen then .besteht else .ausgeschlossen
 
-/-- Aufzeichnungs- und Aufbewahrungspflichten. -/
-inductive Aufzeichnung36b where
-  /-- Abs 4 Satz 6: Maßnahmen zur Ermittlung nach § 2 Z 1 lit a und b WiEReG. -/
-  | ermittlungWirtschaftlicherEigentuemer
-  /-- Abs 4b: oberste Führungsebene als wirtschaftlicher Eigentümer. -/
-  | fuehrungsebene
-  deriving DecidableEq, Repr
-
-/-- **§ 36b Abs 4 Satz 6 und Abs 4b:** Was aufzuzeichnen ist, wenn die Führungsebene als Eigentümer gilt.
-    * @key p36b/abs4/satz6
-    * @key p36b/abs4b -/
-def aufzeichnungen36b (ermittelt fuehrungsebene : Bool) : List Aufzeichnung36b :=
-  (if ermittelt then [.ermittlungWirtschaftlicherEigentuemer] else []) ++ (if fuehrungsebene then [.fuehrungsebene] else [])
+/-- **§ 36b Abs 4 Satz 6 und Abs 4b:** Sind die Aufzeichnungen geführt? Die Maßnahmen zur Ermittlung sind aufzuzeichnen; ist die oberste Führungsebene Eigentümerin, kommen die Maßnahmen zur Überprüfung der Person und die dabei aufgetretenen Schwierigkeiten dazu
+    (Schwierigkeiten nur, wenn welche auftraten). Aufbewahren ist eine Zustandsfrage und steht hier nicht.
+    * @key 10001677/p36b/abs4/satz6
+    * @key 10001677/p36b/abs4b -/
+def aufzeichnungenErfuellt36b (ermittlungAufgezeichnet fuehrungsebene ueberpruefungAufgezeichnet schwierigkeitenAufgetreten schwierigkeitenAufgezeichnet : Bool) : Bool :=
+  ermittlungAufgezeichnet && (!fuehrungsebene || (ueberpruefungAufgezeichnet && (!schwierigkeitenAufgetreten || schwierigkeitenAufgezeichnet)))
 
 /-- **§ 36b Abs 5:** Unterlagen soweit möglich im Original; wo das (auch bei amtlichen Lichtbildausweisen) nicht möglich oder nicht tunlich ist, Kopien. Informationen aus elektronischen Verfahren soweit verfügbar.
-    * @key p36b/abs5/satz1
-    * @key p36b/abs5/satz2
-    * @key p36b/abs5/satz3 -/
+    * @key 10001677/p36b/abs5/satz1
+    * @key 10001677/p36b/abs5/satz2
+    * @key 10001677/p36b/abs5/satz3 -/
 def kopieStattOriginal36b (originalMoeglich originalTunlich : Bool) : Bool := !originalMoeglich || !originalTunlich
 
 theorem no_identifizierung_beispiele :
     pruefwegZulaessig36b .lichtbildausweisPersoenlich = true ∧ pruefwegZulaessig36b .amtlichDokumentierterVorgang = true ∧ pruefwegZulaessig36b .dokumenteAusUnabhaengigerQuelle = true ∧
-    pruefwegZulaessig36b .anderes = false ∧
+    pruefwegZulaessig36b .anderes = false ∧ pruefwegZulaessig36b (.elektronischesVerfahren true true) = true ∧ pruefwegZulaessig36b (.elektronischesVerfahren false true) = false ∧
+    pruefwegZulaessig36b (.elektronischesVerfahren true false) = false ∧ pruefwegZulaessig36b (.eidasMittel true true true) = true ∧ pruefwegZulaessig36b (.eidasMittel false true true) = false ∧
+    pruefwegZulaessig36b (.eidasMittel true false true) = false ∧ pruefwegZulaessig36b (.eidasMittel true true false) = false ∧
     lichtbildausweis36b ⟨true, true, true, true, true, true, true⟩ = true ∧ lichtbildausweis36b ⟨true, true, true, true, false, false, true⟩ = true ∧
     lichtbildausweis36b ⟨true, true, true, true, false, true, true⟩ = false ∧ lichtbildausweis36b ⟨false, true, true, true, true, true, true⟩ = false ∧
     lichtbildausweis36b ⟨true, false, true, true, true, true, true⟩ = false ∧ lichtbildausweis36b ⟨true, true, false, true, true, true, true⟩ = false ∧
@@ -364,36 +391,41 @@ theorem no_identifizierung_beispiele :
     auftraggeberNachgewiesen36b (.juristischePerson true) = true ∧ auftraggeberNachgewiesen36b (.juristischePerson false) = false ∧
     registerauszug36b true true false .nein = .ja ∧ registerauszug36b true false true .offen = .offen ∧ registerauszug36b true false true .ja = .ja ∧ registerauszug36b false true true .ja = .nein ∧
     registerauszug36b true false false .ja = .nein ∧
-    eigentuemerMassnahmenErfuellt36b false true false false = .besteht ∧ eigentuemerMassnahmenErfuellt36b false false true false = .besteht ∧
-    eigentuemerMassnahmenErfuellt36b false false false true = .ausgeschlossen ∧ eigentuemerMassnahmenErfuellt36b true true false false = .ausgeschlossen ∧
-    eigentuemerMassnahmenErfuellt36b true true false true = .besteht ∧ beguenstigteInformationen36b false false = .nichtGeregelt ∧ beguenstigteInformationen36b true true = .besteht ∧
-    beguenstigteInformationen36b true false = .ausgeschlossen ∧ aufzeichnungen36b true false = [.ermittlungWirtschaftlicherEigentuemer] ∧ aufzeichnungen36b false true = [.fuehrungsebene] ∧
-    aufzeichnungen36b false false = [] ∧ kopieStattOriginal36b true true = false ∧ kopieStattOriginal36b false true = true ∧ kopieStattOriginal36b true false = true ∧ kopieStattOriginal36b false false = true := by decide
+    eigentuemerMassnahmenErfuellt36b false true .keine false = .besteht ∧ eigentuemerMassnahmenErfuellt36b false false .auszug true = .ausgeschlossen ∧
+    eigentuemerMassnahmenErfuellt36b false false (.erweiterterAuszug true true) false = .besteht ∧ eigentuemerMassnahmenErfuellt36b false false (.erweiterterAuszug false true) false = .ausgeschlossen ∧
+    eigentuemerMassnahmenErfuellt36b false false (.erweiterterAuszug true false) false = .ausgeschlossen ∧ eigentuemerMassnahmenErfuellt36b false true .auszug false = .besteht ∧
+    eigentuemerMassnahmenErfuellt36b false false .keine true = .ausgeschlossen ∧ eigentuemerMassnahmenErfuellt36b true true .keine false = .ausgeschlossen ∧
+    eigentuemerMassnahmenErfuellt36b true true .keine true = .besteht ∧
+    pruefungErstWaehrendBegruendung36b true .ja .ja = .ja ∧ pruefungErstWaehrendBegruendung36b true .nein .ja = .nein ∧ pruefungErstWaehrendBegruendung36b true .ja .nein = .nein ∧
+    pruefungErstWaehrendBegruendung36b true .offen .ja = .offen ∧ pruefungErstWaehrendBegruendung36b false .ja .ja = .offen ∧ pruefungErstWaehrendBegruendung36b false .ja .nein = .nein ∧ beguenstigteInformationen36b false false = .nichtGeregelt ∧ beguenstigteInformationen36b true true = .besteht ∧
+    beguenstigteInformationen36b true false = .ausgeschlossen ∧ aufzeichnungenErfuellt36b true false false false false = true ∧ aufzeichnungenErfuellt36b false false true true true = false ∧
+    aufzeichnungenErfuellt36b true true true false false = true ∧ aufzeichnungenErfuellt36b true true false false false = false ∧ aufzeichnungenErfuellt36b true true true true false = false ∧
+    aufzeichnungenErfuellt36b true true true true true = true ∧ kopieStattOriginal36b true true = false ∧ kopieStattOriginal36b false true = true ∧ kopieStattOriginal36b true false = true ∧ kopieStattOriginal36b false false = true := by decide
 
 /-! ## § 36b Abs 6 bis 10: Überwachung, Abbruch, Dritte -/
 
 /-- **§ 36b Abs 6 Satz 1:** Zweck und Art sind zu bewerten, die Geschäftsbeziehung laufend zu überwachen und die Informationen aufzubewahren; die Pflichten gelten auch für bestehende Beziehungen (Schlussteil Satz 5); Daten sind aktuell zu halten
     (Satz 4) und die Überwachung prüft die Transaktionen (Satz 3).
-    * @key p36b/abs6/satz1
-    * @key p36b/abs6/s1/satz3
-    * @key p36b/abs6/s1/satz4
-    * @key p36b/abs6/s1/satz5 -/
+    * @key 10001677/p36b/abs6/satz1
+    * @key 10001677/p36b/abs6/s1/satz3
+    * @key 10001677/p36b/abs6/s1/satz4
+    * @key 10001677/p36b/abs6/s1/satz5 -/
 def ueberwachungErfuellt36b (zweckBewertet ueberwacht transaktionenGeprueft datenAktuell : Wertung) : Wertung :=
   Wertung.und (Wertung.und zweckBewertet ueberwacht) (Wertung.und transaktionenGeprueft datenAktuell)
 
 /-- **§ 36b Abs 6 Satz 2:** Hintergrund und Zweck sind zu untersuchen, wenn das Geschäft komplex ist, ungewöhnlich große oder ungewöhnlich gebaute Transaktionen betrifft oder keinen offensichtlichen Zweck hat.
-    * @key p36b/abs6/satz2 -/
+    * @key 10001677/p36b/abs6/satz2 -/
 def untersuchungspflicht36b (komplex ungewoehnlich ohneOffensichtlichenZweck : Wertung) : Wertung := Wertung.oder (Wertung.oder komplex ungewoehnlich) ohneOffensichtlichenZweck
 
 /-- **§ 36b Abs 6 Satz 3 und 4:** Ist ein Drittland mit hohem Risiko beteiligt, besteht die erhöhte Aufmerksamkeit jedenfalls und die Maßnahmen des § 9a Abs 1 FM-GwG gelten sinngemäß; sonst sagt Satz 3 nichts.
-    * @key p36b/abs6/satz3
-    * @key p36b/abs6/satz4 -/
+    * @key 10001677/p36b/abs6/satz3
+    * @key 10001677/p36b/abs6/satz4 -/
 def verstaerkteSorgfalt36b (drittlandHohesRisiko : Bool) : Ausgang := if drittlandHohesRisiko then .besteht else .nichtGeregelt
 
 /-- **§ 36b Abs 6a:** Eine risikobasierte Anwendung auf bestehende Beziehungen ‚insbesondere‘ bei Änderung maßgeblicher Umstände oder wenn der Notar aus anderen Vorschriften im Jahr zur Kontaktaufnahme verpflichtet ist; sonst offen.
-    * @key p36b/abs6a/satz1
-    * @key p36b/abs6a/z1
-    * @key p36b/abs6a/z2 -/
+    * @key 10001677/p36b/abs6a/satz1
+    * @key 10001677/p36b/abs6a/z1
+    * @key 10001677/p36b/abs6a/z2 -/
 def anwendungBestehende36b (aenderungBekannt kontaktPflicht : Bool) : Wertung := if aenderungBekannt || kontaktPflicht then .ja else .offen
 
 /-- Die Folgen, wenn die Identifizierung nicht möglich ist. -/
@@ -406,10 +438,10 @@ structure Abbruch36b where
 
 /-- **§ 36b Abs 7:** Ist die Identität oder der Zweck nicht feststellbar oder verweigert die Partei mutwillig die Auskunft, darf der Auftrag nicht begründet, die Transaktion nicht durchgeführt werden; eine bestehende Beziehung ist zu beenden und eine
     Meldung zu erwägen. Aus der Rechtsberatung oder Vertretung erfahrene Tatsachen nimmt § 36c Abs 1 Satz 3 davon aus (Satz 4).
-    * @key p36b/abs7/satz1
-    * @key p36b/abs7/satz2
-    * @key p36b/abs7/satz3
-    * @key p36b/abs7/satz4 -/
+    * @key 10001677/p36b/abs7/satz1
+    * @key 10001677/p36b/abs7/satz2
+    * @key 10001677/p36b/abs7/satz3
+    * @key 10001677/p36b/abs7/satz4 -/
 def abbruch36b (nichtFeststellbar mutwilligeVerweigerung ausnahmeRechtsberatung bestehendeBeziehung : Bool) : Abbruch36b :=
   if nichtFeststellbar || mutwilligeVerweigerung then
     ⟨.besteht, .besteht, if bestehendeBeziehung then .besteht else .nichtGeregelt, if ausnahmeRechtsberatung then .ausgeschlossen else .besteht⟩
@@ -423,8 +455,8 @@ structure Unterbrechung36b where
   deriving DecidableEq, Repr
 
 /-- **§ 36b Abs 9:** Bei Verdacht und der Sorge, die Partei würde durch die Schritte den Verdacht bemerken, muss der Notar sie nicht fortsetzen; er muss aber unverzüglich melden, außer die Ausnahme des § 36c Abs 1 Satz 3 greift.
-    * @key p36b/abs9/satz1
-    * @key p36b/abs9/satz2 -/
+    * @key 10001677/p36b/abs9/satz1
+    * @key 10001677/p36b/abs9/satz2 -/
 def unterbrechung36b (verdacht parteiWuerdeVerdachtBemerken ausnahmeRechtsberatung : Bool) : Unterbrechung36b :=
   if verdacht && parteiWuerdeVerdachtBemerken then ⟨.besteht, if ausnahmeRechtsberatung then .ausgeschlossen else .besteht⟩ else ⟨.nichtGeregelt, .nichtGeregelt⟩
 
@@ -437,27 +469,30 @@ inductive Dritter36b where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- **§ 36b Abs 10 und 12:** Darf der Notar auf den Dritten zurückgreifen? Nicht für die laufende Überwachung, nicht bei Zweifeln an gleichwertiger Pflichterfüllung, nicht in Drittländern mit hohem Risiko. Die Abs 10 und 11 gelten nicht für die in die Organisation
-    eingebundene externe Hilfskraft (dann ist Abs 10 nicht der Maßstab: nicht geregelt).
-    * @key p36b/abs10/satz1
-    * @key p36b/abs10/satz3
-    * @key p36b/abs10/z1
-    * @key p36b/abs10/z2/satz1
-    * @key p36b/abs10/z2/lita
-    * @key p36b/abs10/z2/litb
-    * @key p36b/abs10/s1/satz1
-    * @key p36b/abs10/s1/satz2
-    * @key p36b/abs12 -/
+/-- **§ 36b Abs 10 Satz 3:** Erfüllt der Dritte selbst die Voraussetzungen (Art, Sitz, Pflichten und Aufsicht, kein Drittland mit hohem Risiko)?
+    * @key 10001677/p36b/abs10/z1
+    * @key 10001677/p36b/abs10/z2/satz1
+    * @key 10001677/p36b/abs10/z2/lita
+    * @key 10001677/p36b/abs10/z2/litb
+    * @key 10001677/p36b/abs10/s1/satz1 -/
+def erfuelltDrittenVoraussetzungen36b : Dritter36b → Bool
+  | .inland b w => b && !w
+  | .ausland b w p a r => b && !w && p && a && !r
+  | .sonstiger => false
+
+/-- **§ 36b Abs 10 und 12:** Darf der Notar auf den Dritten zurückgreifen? Nicht für die laufende Überwachung, nicht bei Zweifeln an gleichwertiger Pflichterfüllung, nicht in Drittländern mit hohem Risiko. Die Abs 10 und 11 gelten nicht (nicht geregelt) für eine
+    externe Hilfskraft, die **die Voraussetzungen an Dritte nicht erfüllt** und vertraglich unmittelbar in die Organisation der Kanzlei eingebunden ist; erfüllt sie die Voraussetzungen, gilt Abs 10.
+    * @key 10001677/p36b/abs10/satz1
+    * @key 10001677/p36b/abs10/satz3
+    * @key 10001677/p36b/abs10/s1/satz2
+    * @key 10001677/p36b/abs12 -/
 def rueckgriff36b (eingebundeneHilfskraft laufendeUeberwachung zweifelGleichwertigkeit : Bool) (d : Dritter36b) : Ausgang :=
-  if eingebundeneHilfskraft then .nichtGeregelt
+  if eingebundeneHilfskraft && !erfuelltDrittenVoraussetzungen36b d then .nichtGeregelt
   else if laufendeUeberwachung || zweifelGleichwertigkeit then .ausgeschlossen
-  else match d with
-    | .inland b w => if b && !w then .besteht else .ausgeschlossen
-    | .ausland b w p a r => if b && !w && p && a && !r then .besteht else .ausgeschlossen
-    | .sonstiger => .ausgeschlossen
+  else if erfuelltDrittenVoraussetzungen36b d then .besteht else .ausgeschlossen
 
 /-- **§ 36b Abs 10 Satz 2:** Die endgültige Verantwortung bleibt beim Notar, auch wenn er auf Dritte zurückgreift.
-    * @key p36b/abs10/satz2 -/
+    * @key 10001677/p36b/abs10/satz2 -/
 def verantwortungBeimNotar36b (zurueckgegriffen : Bool) : Ausgang := if zurueckgegriffen then .besteht else .nichtGeregelt
 
 theorem no_dritte_beispiele :
@@ -467,7 +502,9 @@ theorem no_dritte_beispiele :
     rueckgriff36b false false false (.ausland true false false true false) = .ausgeschlossen ∧ rueckgriff36b false false false (.ausland true false true false false) = .ausgeschlossen ∧
     rueckgriff36b false false false (.ausland true false true true true) = .ausgeschlossen ∧ rueckgriff36b false false false .sonstiger = .ausgeschlossen ∧
     rueckgriff36b false true false (.inland true false) = .ausgeschlossen ∧ rueckgriff36b false false true (.inland true false) = .ausgeschlossen ∧
-    rueckgriff36b true true true .sonstiger = .nichtGeregelt ∧ verantwortungBeimNotar36b true = .besteht ∧ verantwortungBeimNotar36b false = .nichtGeregelt ∧
+    rueckgriff36b true true true .sonstiger = .nichtGeregelt ∧ rueckgriff36b true false false (.inland false false) = .nichtGeregelt ∧
+    rueckgriff36b true false false (.inland true false) = .besteht ∧ rueckgriff36b true true false (.inland true false) = .ausgeschlossen ∧
+    erfuelltDrittenVoraussetzungen36b (.inland true false) = true ∧ erfuelltDrittenVoraussetzungen36b .sonstiger = false ∧ verantwortungBeimNotar36b true = .besteht ∧ verantwortungBeimNotar36b false = .nichtGeregelt ∧
     abbruch36b true false false true = ⟨.besteht, .besteht, .besteht, .besteht⟩ ∧ abbruch36b false true true false = ⟨.besteht, .besteht, .nichtGeregelt, .ausgeschlossen⟩ ∧
     abbruch36b false false false true = ⟨.nichtGeregelt, .nichtGeregelt, .nichtGeregelt, .nichtGeregelt⟩ ∧
     unterbrechung36b true true false = ⟨.besteht, .besteht⟩ ∧ unterbrechung36b true true true = ⟨.besteht, .ausgeschlossen⟩ ∧ unterbrechung36b false true false = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
@@ -480,10 +517,20 @@ theorem no_dritte_beispiele :
 
 /-! ## §§ 36d, 36e -/
 
-/-- **§ 36d:** Ist die natürliche Person `p` wirtschaftliche Eigentümerin der Partei? Zumindest, wer es nach § 2 Z 1 WiEReG ist; auch wer unter den Z 2 und 3 fällt oder in wessen Auftrag die Partei handelt. Sonst offen (‚zumindest‘).
-    * @key p36d/t1 -/
-def wirtschaftlicherEigentuemer36d (gesamt : Nat) (es : List WiEReG.Eigentuemer.Eigner) (andereKontrolle : List Nat) (andereBeteiligung : Bool) (inAuftrag : Bool) (p : Nat) : Wertung :=
-  if WiEReG.Eigentuemer.istWirtschaftlicherEigentuemer gesamt es andereKontrolle p || andereBeteiligung || inAuftrag then .ja else .offen
+/-- Die Angaben zu § 2 Z 1 lit b WiEReG: die oberste Führungsebene gilt als Eigentümer, wenn nach lit a niemand ermittelt werden kann. -/
+structure Fuehrungsebene36d where
+  gehoertZurFuehrungsebene : Bool
+  moeglichkeitenAusgeschoepft : Bool
+  verdachtsmomente : Bool
+  deriving DecidableEq, Repr
+
+/-- **§ 36d:** Ist die natürliche Person `p` wirtschaftliche Eigentümerin der Partei? Zumindest, wer es nach § 2 Z 1 bis 3 WiEReG ist: nach lit a (Anteile, Kontrolle), nach lit b (oberste Führungsebene, wenn die Ermittlung nach lit a niemanden ergibt, die
+    Möglichkeiten ausgeschöpft sind und keine Verdachtsmomente vorliegen), nach den Z 2 und 3 (Eingabe `andereBeteiligung`) oder in wessen Auftrag die Partei handelt. Sonst offen (‚zumindest‘).
+    * @key 10001677/p36d/t1 -/
+def wirtschaftlicherEigentuemer36d (gesamt : Nat) (es : List WiEReG.Eigentuemer.Eigner) (andereKontrolle : List Nat) (andereBeteiligung : Bool) (inAuftrag : Bool) (f : Fuehrungsebene36d) (p : Nat) : Wertung :=
+  if WiEReG.Eigentuemer.istWirtschaftlicherEigentuemer gesamt es andereKontrolle p || andereBeteiligung || inAuftrag then .ja
+  else if f.gehoertZurFuehrungsebene && f.moeglichkeitenAusgeschoepft && !f.verdachtsmomente && WiEReG.Eigentuemer.feststellung gesamt es andereKontrolle == .obersteFuehrungsebene then .ja
+  else .offen
 
 /-- Die Partei nach den Beispielen des § 36e Abs 1 Satz 2. -/
 inductive Partei36e where
@@ -497,14 +544,14 @@ inductive Partei36e where
   deriving DecidableEq, Repr
 
 /-- **§ 36e Abs 1 Satz 2:** Beispiele, in denen ein geringeres Risiko vorliegen kann; für andere sagt ‚insbesondere‘ nichts.
-    * @key p36e/abs1/satz2
-    * @key p36e/abs1/z1
-    * @key p36e/abs1/z2
-    * @key p36e/abs1/z3/satz1
-    * @key p36e/abs1/z3/lita
-    * @key p36e/abs1/z3/litb
-    * @key p36e/abs1/z3/litc
-    * @key p36e/abs1/z3/litd -/
+    * @key 10001677/p36e/abs1/satz2
+    * @key 10001677/p36e/abs1/z1
+    * @key 10001677/p36e/abs1/z2
+    * @key 10001677/p36e/abs1/z3/satz1
+    * @key 10001677/p36e/abs1/z3/lita
+    * @key 10001677/p36e/abs1/z3/litb
+    * @key 10001677/p36e/abs1/z3/litc
+    * @key 10001677/p36e/abs1/z3/litd -/
 def beispielGeringesRisiko36e : Partei36e → Ausgang
   | .kreditOderFinanzinstitut g => if g then .besteht else .nichtGeregelt
   | .inlaendischeBehoerde => .besteht
@@ -526,15 +573,15 @@ structure Vereinfachung36e where
   deriving DecidableEq, Repr
 
 /-- **§ 36e Abs 1 Satz 1, Abs 2 und 3:** Entfallen die Pflichten des § 36b? Nie bei Verdacht, ungewöhnlichem Geschäft oder Drittland mit hohem Risiko; sonst nur bei festgestelltem geringem Risiko und Vergewisserung. Die Überwachung bleibt.
-    * @key p36e/abs1/satz1
-    * @key p36e/abs2/satz1
-    * @key p36e/abs2/satz2 -/
+    * @key 10001677/p36e/abs1/satz1
+    * @key 10001677/p36e/abs2/satz1
+    * @key 10001677/p36e/abs2/satz2 -/
 def pflichtenEntfallen36e (stichtag : Datum) (v : Vereinfachung36e) : Option Wertung :=
   abFassung ⟨2017, 6, 26⟩ stichtag <|
     if v.verdacht || v.ungewoehnlich || v.drittlandHohesRisiko then .nein else Wertung.und v.geringesRisiko v.vergewissert
 
 /-- **§ 36e Abs 3:** Auch bei Vereinfachung ist zu überwachen.
-    * @key p36e/abs3 -/
+    * @key 10001677/p36e/abs3 -/
 def ueberwachungBleibt36e (vereinfacht : Bool) : Ausgang := if vereinfacht then .besteht else .nichtGeregelt
 
 theorem no_vereinfachung_beispiele :
@@ -547,7 +594,12 @@ theorem no_vereinfachung_beispiele :
     beispielGeringesRisiko36e (.sonstigeBehoerde true true true true) = .besteht ∧ beispielGeringesRisiko36e (.sonstigeBehoerde false true true true) = .nichtGeregelt ∧
     beispielGeringesRisiko36e (.sonstigeBehoerde true false true true) = .nichtGeregelt ∧ beispielGeringesRisiko36e (.sonstigeBehoerde true true false true) = .nichtGeregelt ∧
     beispielGeringesRisiko36e (.sonstigeBehoerde true true true false) = .nichtGeregelt ∧ beispielGeringesRisiko36e .sonstige = .nichtGeregelt ∧
-    wirtschaftlicherEigentuemer36d 100 [.person 1 26] [] false false 1 = .ja ∧ wirtschaftlicherEigentuemer36d 100 [.person 1 25] [] false false 1 = .offen ∧
-    wirtschaftlicherEigentuemer36d 100 [] [] true false 1 = .ja ∧ wirtschaftlicherEigentuemer36d 100 [] [] false true 1 = .ja ∧ wirtschaftlicherEigentuemer36d 100 [] [2] false false 2 = .ja := by decide
+    wirtschaftlicherEigentuemer36d 100 [.person 1 26] [] false false ⟨false, false, false⟩ 1 = .ja ∧ wirtschaftlicherEigentuemer36d 100 [.person 1 25] [] false false ⟨false, false, false⟩ 1 = .offen ∧
+    wirtschaftlicherEigentuemer36d 100 [] [] true false ⟨false, false, false⟩ 1 = .ja ∧ wirtschaftlicherEigentuemer36d 100 [] [] false true ⟨false, false, false⟩ 1 = .ja ∧ wirtschaftlicherEigentuemer36d 100 [] [2] false false ⟨false, false, false⟩ 2 = .ja ∧
+    wirtschaftlicherEigentuemer36d 100 [.person 1 25, .person 2 25, .person 3 25, .person 4 25] [] false false ⟨true, true, false⟩ 9 = .ja ∧
+    wirtschaftlicherEigentuemer36d 100 [.person 1 25, .person 2 25, .person 3 25, .person 4 25] [] false false ⟨true, false, false⟩ 9 = .offen ∧
+    wirtschaftlicherEigentuemer36d 100 [.person 1 25, .person 2 25, .person 3 25, .person 4 25] [] false false ⟨true, true, true⟩ 9 = .offen ∧
+    wirtschaftlicherEigentuemer36d 100 [.person 1 25, .person 2 25, .person 3 25, .person 4 25] [] false false ⟨false, true, false⟩ 9 = .offen ∧
+    wirtschaftlicherEigentuemer36d 100 [.person 1 26] [] false false ⟨true, true, false⟩ 9 = .offen := by decide
 
 end AustrianLawLean.NO.GeldwaescheSorgfalt

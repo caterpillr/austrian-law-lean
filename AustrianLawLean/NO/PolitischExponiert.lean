@@ -47,7 +47,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §36f‘: 0 Treffer. Nicht ab
 
 ## Befunde
 
-* **Ausweis- und Herkunftsfragen:** Bei einer politisch exponierten Person, ihrer Familie oder nahestehenden Personen braucht der Auftrag die Zustimmung eines Notars und die Prüfung, woher die Mittel stammen (`no_pep_pflichten_beispiele`).
+* **Ausweis- und Herkunftsfragen:** Bei einer amtierenden politisch exponierten Person, ihrer Familie oder nahestehenden Personen braucht der Auftrag die Zustimmung eines Notars und die Prüfung, woher die Mittel stammen (`no_pep_pflichten_beispiele`).
 
 ## Annahmen
 
@@ -97,7 +97,7 @@ inductive Amt36f where
   deriving DecidableEq, Repr
 
 /-- **§ 36f Abs 2:** Ist dies ein wichtiges öffentliches Amt? Mittlere und niedrigere Ränge nie; außer der Aufzählung offen (‚insbesondere‘). Ein Offizier im Inland ist es jedenfalls ab Generalleutnant, sonst bei hohem Rang offen. Ein Unternehmen des Bundes: Verwaltungs-,
-    Leitungs- und Aufsichtsorgane; eines Landes nur Vorstand oder Geschäftsführung und nur über 1 000 000 Euro Umsatz.
+    Leitungs- und Aufsichtsorgane. Bei einem Landesunternehmen über 1 000 000 Euro Umsatz nennt Z 7 im Inland den Vorstand oder die Geschäftsführung; ‚insbesondere‘ (Satz 1 und Z 7) schließt andere Organe und kleinere Unternehmen nicht aus, dort offen.
     * @key p36f/abs2/satz1
     * @key p36f/abs2/z1
     * @key p36f/abs2/z2
@@ -115,7 +115,7 @@ def wichtigesAmt36f (mittlererOderNiedrigerRang : Bool) : Amt36f → Wertung
     | .regierung | .parlament | .parteifuehrung | .hoechstgericht | .rechnungshofZentralbank | .diplomat | .internationaleOrganisation => .ja
     | .offizier inland hoch gl => if inland && gl then .ja else if hoch then (if inland then .offen else .ja) else .offen
     | .staatsunternehmen bund land vorstand umsatz =>
-      if bund then .ja else if land then (if 1000000 < umsatz && vorstand then .ja else .nein) else .offen
+      if bund then .ja else if land && 1000000 < umsatz && vorstand then .ja else .offen
     | .sonstiges => .offen
 
 theorem no_pep_amt_beispiele :
@@ -124,7 +124,7 @@ theorem no_pep_amt_beispiele :
     wichtigesAmt36f false (.offizier true true true) = .ja ∧ wichtigesAmt36f false (.offizier true true false) = .offen ∧ wichtigesAmt36f false (.offizier false true false) = .ja ∧
     wichtigesAmt36f false (.offizier true false false) = .offen ∧ wichtigesAmt36f false (.offizier false false true) = .offen ∧
     wichtigesAmt36f false (.staatsunternehmen true false false 0) = .ja ∧ wichtigesAmt36f false (.staatsunternehmen false true true 1000001) = .ja ∧
-    wichtigesAmt36f false (.staatsunternehmen false true true 1000000) = .nein ∧ wichtigesAmt36f false (.staatsunternehmen false true false 2000000) = .nein ∧
+    wichtigesAmt36f false (.staatsunternehmen false true true 1000000) = .offen ∧ wichtigesAmt36f false (.staatsunternehmen false true false 2000000) = .offen ∧
     wichtigesAmt36f false (.staatsunternehmen false false true 2000000) = .offen ∧ wichtigesAmt36f false .sonstiges = .offen := by decide
 
 /-! ## § 36f Abs 3 und 4: Familie und Nahestehende -/
@@ -169,12 +169,20 @@ theorem no_pep_familie_beispiele :
 
 /-! ## § 36f Abs 1, 5 und 6: Pflichten -/
 
+/-- Wie die Bezugsperson (die exponierte Person, zu der die Partei gehört) zum Amt steht. -/
+inductive Bezug36f where
+  | amtsinhaber
+  /-- Hat das Amt nicht mehr. -/
+  | frueher
+  deriving DecidableEq, Repr
+
 /-- Wer die Partei oder der wirtschaftliche Eigentümer ist. -/
 inductive Status36f where
   | amtsinhaber
   /-- Hat das Amt nicht mehr; Tag des Amtsendes. -/
   | frueher (amtsende : Datum)
-  | familieOderNahestehend
+  /-- Familienmitglied oder nahestehende Person; `bezug`: der Stand der Person, zu der der Bezug besteht. -/
+  | familieOderNahestehend (bezug : Bezug36f)
   | keinBezug
   deriving DecidableEq, Repr
 
@@ -186,7 +194,7 @@ structure Pflichten36f where
   herkunftUndUeberwachung : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 36f Abs 5 und 6:** Welche Pflichten löst die Person aus? Amtsinhaber und Familie/Nahestehende: beide. Ehemalige innerhalb von zwölf Monaten vor der Anknüpfung: Mittelherkunft und Überwachung; die Zustimmung und ein längeres Zurückliegen lässt
+/-- **§ 36f Abs 5 und 6:** Welche Pflichten löst die Person aus? Amtsinhaber und Familie/Nahestehende eines Amtsinhabers: beide. Familie/Nahestehende eines Ehemaligen: offen (Abs 6 erstreckt nur Abs 5 Satz 1 und 2 und sagt zur früheren Funktion der Bezugsperson nichts). Ehemalige innerhalb von zwölf Monaten vor der Anknüpfung: Mittelherkunft und Überwachung; die Zustimmung und ein längeres Zurückliegen lässt
     der Text offen. `none` vor dem 16. September 2017.
     * @key p36f/abs5/satz1
     * @key p36f/abs5/satz2
@@ -195,7 +203,8 @@ structure Pflichten36f where
 def pflichten36f (stichtag : Datum) (s : Status36f) (anknuepfung : Datum) : Option Pflichten36f :=
   abFassung ⟨2017, 9, 16⟩ stichtag <|
     match s with
-    | .amtsinhaber | .familieOderNahestehend => ⟨.ja, .ja⟩
+    | .amtsinhaber | .familieOderNahestehend .amtsinhaber => ⟨.ja, .ja⟩
+    | .familieOderNahestehend .frueher => ⟨.offen, .offen⟩
     | .frueher e => ⟨.offen, if Datum.le anknuepfung (Datum.plusMonate e 12) then .ja else .offen⟩
     | .keinBezug => ⟨.nein, .nein⟩
 
@@ -204,7 +213,8 @@ def pflichten36f (stichtag : Datum) (s : Status36f) (anknuepfung : Datum) : Opti
 def pruefungNoetig36f (geschaeft36a : Bool) : Ausgang := if geschaeft36a then .besteht else .nichtGeregelt
 
 theorem no_pep_pflichten_beispiele :
-    pflichten36f ⟨2026, 12, 24⟩ .amtsinhaber ⟨2026, 12, 24⟩ = some ⟨.ja, .ja⟩ ∧ pflichten36f ⟨2026, 12, 24⟩ .familieOderNahestehend ⟨2026, 12, 24⟩ = some ⟨.ja, .ja⟩ ∧
+    pflichten36f ⟨2026, 12, 24⟩ .amtsinhaber ⟨2026, 12, 24⟩ = some ⟨.ja, .ja⟩ ∧ pflichten36f ⟨2026, 12, 24⟩ (.familieOderNahestehend .amtsinhaber) ⟨2026, 12, 24⟩ = some ⟨.ja, .ja⟩ ∧
+    pflichten36f ⟨2026, 12, 24⟩ (.familieOderNahestehend .frueher) ⟨2026, 12, 24⟩ = some ⟨.offen, .offen⟩ ∧
     pflichten36f ⟨2026, 12, 24⟩ (.frueher ⟨2025, 12, 24⟩) ⟨2026, 12, 24⟩ = some ⟨.offen, .ja⟩ ∧ pflichten36f ⟨2026, 12, 24⟩ (.frueher ⟨2025, 12, 23⟩) ⟨2026, 12, 24⟩ = some ⟨.offen, .offen⟩ ∧
     pflichten36f ⟨2026, 12, 24⟩ .keinBezug ⟨2026, 12, 24⟩ = some ⟨.nein, .nein⟩ ∧ pflichten36f ⟨2017, 9, 15⟩ .amtsinhaber ⟨2017, 9, 15⟩ = none ∧
     pflichten36f ⟨2017, 9, 16⟩ .amtsinhaber ⟨2017, 9, 16⟩ = some ⟨.ja, .ja⟩ ∧ pruefungNoetig36f true = .besteht ∧ pruefungNoetig36f false = .nichtGeregelt := by decide
