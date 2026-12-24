@@ -2,13 +2,71 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.TSchischG.Vorbehalt
 
 /-!
-# Tiroler Schischulgesetz 1995: Ausflugsverkehr aus anderen Ländern und Staaten (§§ 4a, 4b, 51a)
+# Tiroler Schischulgesetz 1995: Ausflugsverkehr aus anderen Ländern und Staaten (§§ 4a, 4b, 51a, § 57 Abs 1 lit i)
 
-KOPF-PLATZHALTER
+Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 24. Dezember 2026, Gesetz LGBl. Nr. 15/1995, zuletzt geändert durch LGBl. Nr. 22/2026
+(Gesetzesnummer 10000183).
+Dokumentnummern: § 4a `LTI40039191`, § 4b `LTI40041908`, § 51a `LTI40032346`, § 57 `LTI40043251`.
+
+* **§ 4a Abs 1 TSchischG:** „Die Ausübung der Tätigkeit als Schilehrer im Rahmen des Ausflugsverkehrs von Schischulen und Schilehrern aus einem
+  anderen Land oder anderen Staat ist zulässig, wenn a) der Ausflugsverkehr vorübergehend und gelegentlich erfolgt,“ die Haftpflicht- und die
+  Aufnahmebedingung der lit b und c erfüllt sind. „Der Ausflugsverkehr von Schischulen und Schilehrern aus einem Land oder Staat, nach dessen Recht
+  die entsprechende Tätigkeit auch ohne eine bestimmte fachliche Befähigung ausgeübt werden darf, ist nur zulässig, wenn diese Tätigkeit während der
+  letzten zehn Jahre zumindest ein Jahr lang ausgeübt wurde.“
+* **§ 4a Abs 2 und 3 TSchischG:** „Im Rahmen des Ausflugsverkehrs dürfen nur Schilehrer tätig bzw. eingesetzt werden, die a) fachlich befähigt im
+  Sinn des Abs. 3 sind und b) über die im Interesse der Sicherheit der Gäste unbedingt erforderlichen Kenntnisse der deutschen Sprache verfügen.“
+* **§ 4a Abs 4 TSchischG:** die Meldung ist „dem Tiroler Schilehrerverband spätestens drei Wochen vor der erstmaligen Aufnahme der Tätigkeit
+  schriftlich zu melden.“ „Gäste dürfen in Tirol jedenfalls nur im angegebenen Schischulgebiet aufgenommen werden.“
+* **§ 4b Abs 1, 1a, 1b TSchischG:** „Die Meldung nach § 4a Abs. 4 ist jährlich zu wiederholen“, mit Europäischem Berufsausweis „alle 18 Monate“;
+  eine Änderung des Schischulgebietes ist „mindestens zwei Wochen im Vorhinein“ mitzuteilen.
+* **§ 4b Abs 2 TSchischG:** „Dem Tiroler Schilehrerverband sind bis zum 31. Mai jeden Jahres hinsichtlich des Zeitraumes vom 1. Mai des Vorjahres
+  bis zum 30. April des betreffenden Jahres schriftlich zu melden:“ Gemeinden, Zeiten, Anzahl der Gruppen und Gäste.
+* **§ 4b Abs 4 TSchischG:** ohne Kenntnisse auf Diplomniveau nur, wenn „sich ein solcherart qualifizierter Schilehrer vor Ort befindet und“ dieser die
+  Aufsicht wahrnimmt.
+* **§ 51a TSchischG:** wer eine Schischule ohne Bewilligung betreibt oder sonst unbefugt unterrichtet, ist aufzufordern, den Betrieb „unverzüglich
+  einzustellen.“ „Wird einer solchen Aufforderung nicht entsprochen, so hat die Bezirksverwaltungsbehörde die Erteilung von Schiunterricht mit
+  schriftlichem Bescheid zu untersagen.“
+* **§ 57 Abs 1 lit i und Abs 2 TSchischG:** Geldstrafe „bis zu 3.000,– Euro“; „(2) Der Versuch ist strafbar.“
+
+## Geltungsbeginn
+
+§ 4a gilt seit dem 26. November 2016 (LGBl. Nr. 126/2016), § 4b seit dem 1. Jänner 2019, § 57 seit dem 1. Jänner 2020, § 51a seit dem
+2. Dezember 2011 (Paragraphenseiten im RIS, 24. Dezember 2026). `fassungAb` ist der 1. Jänner 2020; `Einsatz.zulaessigAm` und
+`Pflichten.tatbestandLitIAm` geben für frühere Tage `offen`. Vor dem 1. Jänner 2016 verlangte § 4a Abs 1 „zumindest zwei Jahre“ statt eines Jahres,
+und § 4a Abs 4 kannte den Europäischen Berufsausweis noch nicht. Übergangsbestimmungen zu §§ 4a und 4b stehen in § 58 nicht.
+
+## Rechtsprechung
+
+VwGH und LVwG Tirol nach „SchischulG Tir 1995 §4a“ (24. 12. 2026): VwGH 1 Treffer (AW 2012/10/0054, Aufschiebungsbeschluss, nicht gelesen), LVwG
+Tirol 5 Treffer. § 4b: 0 Treffer. Gelesen sind drei LVwG-Entscheidungen; sie ergingen zu Fassungen vor LGBl. Nr. 126/2016 mit Anerkennungsverfahren
+(damals § 4a Abs 5 bis 11), das die geltende Fassung nicht mehr enthält:
+
+* **LVwG Tirol LVwG-2015/40/0666-1, 2. 4. 2015 (`ECLI:AT:LVWGTI:2015:LVwG.2015.40.0666.1`):** Die bloße Zurückweisung einer Meldung hatte keine
+  Rechtsgrundlage; der Bescheid wurde aufgehoben und die Sache zurückverwiesen. Nicht in das Modell übernommen (altes Verfahrensrecht).
+* **LVwG Tirol LVwG-2016/14/0664-1, 7. 9. 2016** (Hilfsschilehrer aus Bayern; Abweisung) und **LVwG-2016/18/0180-1, 16. 2. 2016** (Aufhebung einer
+  Zurückweisung): ebenfalls altes Recht.
+
+## Befunde
+
+* **Die Meldung ist keine Voraussetzung der Zulässigkeit, aber strafbewehrt** (`Pflichten.tatbestandLitI`, `verspaetete_meldung_erfuellt`): § 4a Abs 1
+  und 2 nennen sie nicht, § 57 Abs 1 lit i bestraft die Tätigkeit „ohne fristgerechte vollständige Meldung nach § 4a Abs. 4“.
+* **Drei Wochen rückwärts auf ein Wochenende** (`meldungRechtzeitig`): Fällt der 21. Tag vor der Aufnahme auf einen Samstag oder Feiertag, sagt der
+  Text nicht, ob die Meldung schon am Werktag davor vorliegen muss; dazwischen gibt das Modell `offen`, nie einen späteren Tag als den 21.
+
+## Nicht modelliert
+
+* Inhalt der Meldung im Einzelnen (Name, Niederlassung, Angaben zum Versicherer, Arten des Schilaufens) als Feld; er geht in
+  `Pflichten.meldungFristgerechtVollstaendig` ein. Der Hinweis des Verbandes bei unvollständiger Meldung (keine Frist).
+* Die Berufsbezeichnung nach § 4b Abs 3 (Wertung `Pflichten.bezeichnungZulaessig`), die Gruppengrößen (§ 8 Abs 4, `TSchischG.Betrieb`) und die
+  Pflichten nach § 9 Abs 5 und 6.
+* § 57 Abs 1 lit b bis h und j, Verjährung und Strafzumessung (VStG).
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 4a, 4b, 51a, § 57 Abs 1 lit i Tiroler Schischulgesetz 1995, Ausflugsverkehr | `ohne_versicherung_unzulaessig`, `dauerNachweis_gdw`, `verspaetete_meldung_erfuellt`, `taetigkeit_vor_bericht`
 namespace AustrianLawLean.TSchischG.Ausflugsverkehr
 
 open AustrianLawLean.Grundlagen
@@ -123,29 +181,31 @@ example : ({ musterEinsatz with haftpflichtMitLehrkraeften := false }).versicher
 example : ({ musterEinsatz with haftpflichtMitLehrkraeften := false, alsSchischule := false }).versichert = true := by decide
 example : ({ musterEinsatz with fachlichBefaehigt := .offen }).zulaessig = .offen := by decide
 
-/-- § 3 Abs 1 und § 4a zusammen: die Zulässigkeit nach § 4a wird als Wertung „Ausflugsverkehr nach dem 2. Abschnitt“ in die Prüfung des
+/-- § 3 Abs 1 und § 4a zusammen: die Zulässigkeit nach § 4a wird als Wertung ‚Ausflugsverkehr nach dem 2. Abschnitt‘ in die Prüfung des
     Schischulvorbehalts eingesetzt. -/
 def inVorbehalt (e : Einsatz) (p : TSchischG.Vorbehalt.Eingabe) : TSchischG.Vorbehalt.Eingabe :=
   { p with ausflugsverkehr := e.zulaessig }
 
 /-! ## Die Meldung (§ 4a Abs 4, § 4b Abs 1 bis 1b) -/
 
-/-- § 4a Abs 4 Satz 1: „spätestens drei Wochen vor der erstmaligen Aufnahme der Tätigkeit“: der 21. Tag vor der Aufnahme. -/
-def meldeStichtag (aufnahme : Datum) : Nat := aufnahme.toTag - 21
+/-- Eine Anzeige „spätestens“ bzw. „mindestens“ `tage` Tage vor einem Ereignis (zurückberechnete Frist an eine Körperschaft im übertragenen
+    Wirkungsbereich bzw. an eine Behörde, `Fristfunktion.rueckwaertsBehoerde`): bis zum vorangehenden freien Tag davor ja, nach dem rechnerischen Tag
+    nein, dazwischen offen (**Lesart**). Vor dem Jahr 2000 rechnet das Modell keine Tage (`offen`). -/
+def vorherRechtzeitig (ereignis : Datum) (tage : Nat) (anzeige : Datum) : Wertung :=
+  if ereignis.jahr < 2000 ∨ anzeige.jahr < 2000 then .offen
+  else (Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (ereignis.toTag - tage)).rechtzeitig anzeige.toTag
 
-/-- § 4a Abs 4 Satz 1: ob die Meldung rechtzeitig ist. Bis zum 21. Tag vor der Aufnahme ja. Fällt dieser Tag auf einen Samstag, Sonntag oder
-    Feiertag, ist offen, ob eine Meldung bis zum nächsten Werktag noch genügt (rückwärts berechnete Frist, **Lesart**); später nein. -/
-def meldungRechtzeitig (aufnahme meldung : Datum) : Wertung :=
-  (Ende.aus (meldeStichtag aufnahme)
-    (fristendeAvg33 (Datum.ofTag (meldeStichtag aufnahme))).toTag).rechtzeitig meldung.toTag
+/-- § 4a Abs 4 Satz 1: „spätestens drei Wochen vor der erstmaligen Aufnahme der Tätigkeit“: 21 Tage zurück. -/
+def meldungRechtzeitig (aufnahme meldung : Datum) : Wertung := vorherRechtzeitig aufnahme 21 meldung
 
-/- Aufnahme am Samstag, dem 9. Jänner 2027: der 21. Tag davor ist Samstag, der 19. Dezember 2026. -/
-example : meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 19⟩ = .ja := by decide +kernel
-example : meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 21⟩ = .offen := by decide +kernel
-example : meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 22⟩ = .nein := by decide +kernel
+/- Aufnahme am Samstag, dem 9. Jänner 2027: der 21. Tag davor ist Samstag, der 19. Dezember 2026, der Werktag davor Freitag, der 18. -/
+example : meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 18⟩ = .ja := by decide +kernel
+example : meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 19⟩ = .offen := by decide +kernel
+example : meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 20⟩ = .nein := by decide +kernel
 /- Aufnahme am Montag, dem 11. Jänner 2027: der 21. Tag davor ist Montag, der 21. Dezember 2026. -/
 example : meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2026, 12, 21⟩ = .ja := by decide +kernel
 example : meldungRechtzeitig ⟨2027, 1, 11⟩ ⟨2026, 12, 22⟩ = .nein := by decide +kernel
+example : meldungRechtzeitig ⟨1999, 1, 11⟩ ⟨1998, 1, 1⟩ = .offen := by decide
 
 /-- § 4b Abs 1 und 1a: wie oft die Meldung zu wiederholen ist, in Monaten: jährlich, mit einem Europäischen Berufsausweis alle 18 Monate. -/
 def wiederholungMonate (europaeischerBerufsausweis : Bool) : Nat :=
@@ -158,12 +218,13 @@ def naechsteMeldung (letzte : Datum) (eba : Bool) : Datum := letzte.plusMonate (
 example : naechsteMeldung ⟨2026, 12, 1⟩ false = ⟨2027, 12, 1⟩ := by decide +kernel
 example : naechsteMeldung ⟨2026, 12, 1⟩ true = ⟨2028, 6, 1⟩ := by decide +kernel
 
-/-- § 4b Abs 1b: eine beabsichtigte Änderung des Schischulgebiets ist „mindestens zwei Wochen im Vorhinein“ mitzuteilen (14 Tage). -/
-def gebietswechselRechtzeitig (wechsel mitteilung : Datum) : Bool :=
-  decide (mitteilung.toTag + 14 ≤ wechsel.toTag)
+/-- § 4b Abs 1b: eine beabsichtigte Änderung des Schischulgebiets ist „mindestens zwei Wochen im Vorhinein“ mitzuteilen (14 Tage zurück). -/
+def gebietswechselRechtzeitig (wechsel mitteilung : Datum) : Wertung := vorherRechtzeitig wechsel 14 mitteilung
 
-example : gebietswechselRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = true := by decide +kernel
-example : gebietswechselRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 2⟩ = false := by decide +kernel
+/- Wechsel am Freitag, dem 15. Jänner 2027: 14 Tage davor ist der 1. Jänner (Feiertag), der Werktag davor der 31. Dezember 2026. -/
+example : gebietswechselRechtzeitig ⟨2027, 1, 15⟩ ⟨2026, 12, 31⟩ = .ja := by decide +kernel
+example : gebietswechselRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
+example : gebietswechselRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 1, 2⟩ = .nein := by decide +kernel
 
 /-! ## Nachweise zur Meldung (§ 4a Abs 4) -/
 
@@ -315,9 +376,28 @@ example : musterPflichten.tatbestandLitI = .nein := by decide
 example : ({ musterPflichten with meldungFristgerechtVollstaendig := .nein, voraussetzungen := .offen }).tatbestandLitI = .ja :=
   verspaetete_meldung_erfuellt _ rfl
 example : ({ musterPflichten with folgemeldungen := false }).tatbestandLitI = .ja := by decide
-example : ({ musterPflichten with meldungFristgerechtVollstaendig := meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 21⟩ }).tatbestandLitI = .offen := by
+example : ({ musterPflichten with meldungFristgerechtVollstaendig := meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 19⟩ }).tatbestandLitI = .offen := by
   decide +kernel
 example : strafrahmenZulaessig 300000 = true := by decide
 example : strafrahmenZulaessig 300001 = false := by decide
+
+/-! ## Stand der Fassung -/
+
+/-- Die modellierten Fassungen gelten seit dem 1. Jänner 2020: § 4a seit 26. November 2016, § 4b seit 1. Jänner 2019, § 57 seit 1. Jänner 2020.
+    Für frühere Tage sagt das Modell nichts; vor dem 1. Jänner 2016 verlangte § 4a Abs 1 etwa zwei Jahre statt eines Jahres Vorpraxis. -/
+def fassungAb : Datum := ⟨2020, 1, 1⟩
+
+/-- § 4a Abs 1 und 2 für einen Einsatz am Tag `stichtag`: vor `fassungAb` offen (ältere Fassung, nicht modelliert). -/
+def Einsatz.zulaessigAm (e : Einsatz) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungAb then .offen else e.zulaessig
+
+/-- § 57 Abs 1 lit i für eine Tat am Tag `stichtag`: vor `fassungAb` offen. -/
+def Pflichten.tatbestandLitIAm (p : Pflichten) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag fassungAb then .offen else p.tatbestandLitI
+
+example : musterEinsatz.zulaessigAm ⟨2020, 1, 1⟩ = .ja := by decide
+example : musterEinsatz.zulaessigAm ⟨2019, 12, 31⟩ = .offen := by decide
+example : musterPflichten.tatbestandLitIAm ⟨2026, 12, 24⟩ = .nein := by decide
+example : musterPflichten.tatbestandLitIAm ⟨2015, 2, 1⟩ = .offen := by decide
 
 end AustrianLawLean.TSchischG.Ausflugsverkehr

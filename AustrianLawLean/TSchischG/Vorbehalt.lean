@@ -80,8 +80,8 @@ nicht zulässig:
   ausgeübt werden; sonst liefe der Vorbehalt des § 3 Abs 2 für das Führen außerhalb von Schischulen leer. Ebenso ist es Lesart, dass das Führen
   eine „Tätigkeit als Schilehrer“ im Sinn des § 57 Abs 1 lit a ist (§ 9 Abs 1 lit d zählt die Führer zu den Lehrkräften einer Schischule).
   Rechtsprechung dazu wurde nicht gefunden.
-* Der Ausflugsverkehr aus anderen Ländern und Staaten (§§ 4a, 4b): `Eingabe.ausflugsverkehr` ist eine Wertung des Aufrufers; welche Meldungen
-  und Voraussetzungen dazugehören, steht nicht im Modell. Dass § 3 Abs 2 (Führen im freien Schiraum) den Ausflugsverkehr nicht nennt, wird
+* Der Ausflugsverkehr aus anderen Ländern und Staaten (§§ 4a, 4b): `Eingabe.ausflugsverkehr` ist eine Wertung des Aufrufers; die
+  Voraussetzungen und Meldungen stehen in `TSchischG.Ausflugsverkehr`. Dass § 3 Abs 2 (Führen im freien Schiraum) den Ausflugsverkehr nicht nennt, wird
   wörtlich genommen (Lesart): Er befreit im Modell nur den Unterricht; ein Führer im Ausflugsverkehr kommt daher auf „Tatbestand erfüllt“, was ein
   Gericht anders sehen könnte (keine Rechtsprechung). Der Umfang der Befugnis der Berg- und Schiführer zum Unterrichten (§ 3 Abs 3) ist nicht
   modelliert (Ergebnis `offen`).

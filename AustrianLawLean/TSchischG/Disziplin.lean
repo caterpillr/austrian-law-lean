@@ -4,11 +4,50 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Tiroler Schischulgesetz 1995: Disziplinarausschuss und Disziplinarstrafen (§ 50, § 58 Abs 3)
 
-KOPF-PLATZHALTER
+Fassung: RIS, Landesrecht Tirol, geltende Fassung vom 24. Dezember 2026, Gesetz LGBl. Nr. 15/1995, zuletzt geändert durch LGBl. Nr. 22/2026
+(Gesetzesnummer 10000183).
+Dokumentnummer: § 50 `LTI40053636`. § 58 Abs 3 steht in der Gesamtfassung; LGBl. Nr. 3/2026, Art 2 und 3.
+
+* **§ 50 Abs 2 TSchischG:** „Der Disziplinarausschuss besteht aus einem Vorsitzenden und zwei weiteren Mitgliedern. Sie sind von der
+  Landesversammlung auf die Dauer von fünf Jahren zu wählen. Sie dürfen nicht dem Landesausschuss angehören.“
+* **§ 50 Abs 5 TSchischG:** „Stimmenthaltung ist nicht zulässig.“
+* **§ 50 Abs 6 und 7 TSchischG:** Verweis, „Geldstrafen bis zu 1.000.– Euro“, Ausschluss; dieser „kann befristet bis zu fünf Jahren oder auf Dauer
+  verhängt werden.“
+* **§ 50 Abs 9 TSchischG:** „Wenn seit der Begehung der Tat mehr als drei Jahre verstrichen sind, darf eine Disziplinarstrafe nicht mehr verhängt
+  oder eine verhängte Disziplinarstrafe nicht mehr vollstreckt werden.“
+* **§ 58 Abs 3 TSchischG:** die Wahl der neuen Mitglieder und die Bestellung des Disziplinaranwalts sind innerhalb eines Jahres ab dem Inkrafttreten
+  der Novelle durchzuführen; bis dahin bleiben die bestellten Mitglieder im Amt.
+
+## Geltungsbeginn
+
+§ 50 in dieser Fassung gilt seit dem 3. Jänner 2026 (LGBl. Nr. 3/2026, Art 3: mit Ablauf des Tages der Kundmachung; Kundmachung 2. Jänner 2026).
+`strafeVerhaengbarAm` gibt für frühere Tage `none`. Bis dahin bestand der Ausschuss beim Amt der Landesregierung unter einem rechtskundigen Beamten
+als Vorsitzendem; Abs 5 bis 9 (außer dem Verweis auf das AVG) sind in der Fassung vom 31. Dezember 2025 gleich. Die Übergangsregel zur Besetzung
+steht in § 58 Abs 3 (`altesMitgliedImAmt`, `neuwahlRechtzeitig`).
+
+## Rechtsprechung
+
+VwGH und LVwG Tirol nach „SchischulG Tir 1995 §50“: jeweils 0 Treffer (24. 12. 2026).
+
+## Befunde
+
+* **Die Verjährung läuft ab der Tat und erfasst auch die Vollstreckung** (`verjaehrt_keine_strafe`, `vollstreckbar`). Am dritten Jahrestag ist noch
+  nicht „mehr als drei Jahre“ verstrichen.
+* **Die Jahresfrist des § 58 Abs 3 endet rechnerisch an einem Sonntag** (3. Jänner 2027, `neuwahlRechtzeitig`); ob der folgende Montag noch
+  genügt, ist `offen`.
+
+## Nicht modelliert
+
+* Die Entscheidung über die Einleitung (Abs 8), Zustellung und Anhörung, das AVG im Übrigen, die Verwaltungsvollstreckung, die Auskunft an die
+  Landesregierung (Abs 11) und die Enthebung bei dauernder Unfähigkeit (Abs 10 letzter Satz).
+* Ob das Ansehen oder Pflichten verletzt sind (Wertung `Verfahren.pflichtverletzung`); ob § 50 Abs 9 für Taten vor dem 3. Jänner 2026 gilt.
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 50, § 58 Abs 3 Tiroler Schischulgesetz 1995, Disziplinarrecht des Schilehrerverbandes | `verjaehrt_keine_strafe`, `uebersenden_gdw_ausschluss`, `altes_mitglied_bleibt`
 namespace AustrianLawLean.TSchischG.Disziplin
 
 open AustrianLawLean.Grundlagen
@@ -148,5 +187,39 @@ def verzichtWirksam (einlangen : Datum) (angegeben : Option Datum) : Datum :=
 example : verzichtWirksam ⟨2027, 1, 5⟩ none = ⟨2027, 1, 12⟩ := by decide +kernel
 example : verzichtWirksam ⟨2027, 1, 5⟩ (some ⟨2027, 3, 1⟩) = ⟨2027, 3, 1⟩ := by decide +kernel
 example : verzichtWirksam ⟨2027, 1, 5⟩ (some ⟨2027, 1, 8⟩) = ⟨2027, 1, 12⟩ := by decide +kernel
+
+/-! ## Stand der Fassung und Übergang (§ 58 Abs 3) -/
+
+/-- § 50 in der Fassung LGBl. Nr. 3/2026 ist mit Ablauf des 2. Jänner 2026 in Kraft getreten (Art 3 der Novelle; Kundmachung am 2. Jänner). -/
+def fassungAb : Datum := ⟨2026, 1, 3⟩
+
+/-- Ob am Tag `stichtag` eine Strafe nach § 50 in der geltenden Fassung verhängt werden darf; vor `fassungAb` `none` (ältere Fassung: der
+    Ausschuss bestand beim Amt der Landesregierung). -/
+def Verfahren.strafeVerhaengbarAm (v : Verfahren) (s : Strafe) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag fassungAb then none else some (v.strafeVerhaengbar s stichtag)
+
+example : musterVerfahren.strafeVerhaengbarAm .verweis ⟨2026, 1, 2⟩ = none := by decide +kernel
+example : musterVerfahren.strafeVerhaengbarAm .verweis ⟨2026, 1, 3⟩ = some .ja := by decide +kernel
+
+/-- § 58 Abs 3: die neuen Mitglieder und der Disziplinaranwalt sind innerhalb eines Jahres ab dem Inkrafttreten zu wählen. Der rechnerisch letzte
+    Tag, der 3. Jänner 2027, ist ein Sonntag; ob die Wahl auch am Montag, dem 4. Jänner, noch innerhalb der Frist liegt, ist offen (**Lesart**). -/
+def neuwahlRechtzeitig (wahl : Datum) : Wertung :=
+  if Datum.le wahl ⟨2027, 1, 3⟩ then .ja else if Datum.le wahl ⟨2027, 1, 4⟩ then .offen else .nein
+
+example : neuwahlRechtzeitig ⟨2027, 1, 3⟩ = .ja := by decide
+example : neuwahlRechtzeitig ⟨2027, 1, 4⟩ = .offen := by decide
+example : neuwahlRechtzeitig ⟨2027, 1, 5⟩ = .nein := by decide
+
+/-- § 58 Abs 3 Satz 1: die beim Inkrafttreten bestellten Mitglieder, Ersatzmitglieder und der Disziplinaranwalt bleiben im Amt, bis die neuen
+    gewählt bzw. bestellt sind, auch nach Ablauf der Jahresfrist. -/
+def altesMitgliedImAmt (stichtag : Datum) (nachfolgerGewaehlt : Bool) : Option Bool :=
+  if Datum.lt stichtag fassungAb then none else some (!nachfolgerGewaehlt)
+
+/-- Solange nicht neu gewählt ist, bleiben die alten Mitglieder im Amt. -/
+theorem altes_mitglied_bleibt (t : Datum) (h : Datum.lt t fassungAb = false) : altesMitgliedImAmt t false = some true := by
+  simp [altesMitgliedImAmt, h]
+
+example : altesMitgliedImAmt ⟨2027, 6, 1⟩ false = some true := altes_mitglied_bleibt _ (by decide)
+example : altesMitgliedImAmt ⟨2027, 6, 1⟩ true = some false := by decide
 
 end AustrianLawLean.TSchischG.Disziplin

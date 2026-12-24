@@ -22,13 +22,13 @@ theorem frage_versicherung_ohne_lehrkraefte :
     ({ musterEinsatz with haftpflichtMitLehrkraeften := false }).zulaessig = .nein := by decide
 
 open TSchischG.Ausflugsverkehr in
-/-- **Frage:** Ich will mit einer Gruppe am 9. Jänner 2027 erstmals in Tirol unterrichten. Reicht es, die Meldung am 21. Dezember 2026 an den
-    Tiroler Schilehrerverband zu schicken? **Antwort:** Offen. Drei Wochen vorher ist Samstag, der 19. Dezember 2026; ob eine Frist, die man
-    rückwärts rechnet, bis zum folgenden Montag genügt, sagt das Gesetz nicht (§ 4a Abs 4). Am 19. Dezember wäre es sicher rechtzeitig,
-    am 22. Dezember sicher zu spät. -/
+/-- **Frage:** Ich will mit einer Gruppe am 9. Jänner 2027 erstmals in Tirol unterrichten. Reicht es, wenn die Meldung am 19. Dezember 2026 beim
+    Tiroler Schilehrerverband einlangt? **Antwort:** Offen. Drei Wochen vorher ist Samstag, der 19. Dezember 2026; ob eine zurückgerechnete
+    Frist dann schon am Freitag davor endet, sagt das Gesetz nicht (§ 4a Abs 4). Am 18. Dezember wäre es sicher rechtzeitig, am
+    20. Dezember sicher zu spät. -/
 theorem frage_meldung_vor_wochenende :
-    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 21⟩ = .offen ∧ meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 19⟩ = .ja ∧
-    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 22⟩ = .nein := by decide +kernel
+    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 19⟩ = .offen ∧ meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 18⟩ = .ja ∧
+    meldungRechtzeitig ⟨2027, 1, 9⟩ ⟨2026, 12, 20⟩ = .nein := by decide +kernel
 
 open TSchischG.Ausflugsverkehr in
 /-- **Frage:** Ich habe im Jänner 2027 einmal Gäste in Tirol unterrichtet. Bis wann muss ich die Jahresmeldung über Gemeinden, Zeiten und
