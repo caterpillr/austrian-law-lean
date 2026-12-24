@@ -79,7 +79,7 @@ OGH, VwGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
-* **Build:** BUILD
+* **Build:** `lake build --wfail` der fünf Module und der Fragen nach dem Einmischen von main (200 Schritte): ohne Fehler und Warnung. Der Zweig ändert kein bestehendes Modul, daher gibt es keine anderen Importeure.
 * **Mutation,** getötete von gültigen Mutanten: GerichtWiederaufnahme 47 von 49, GerichtKostenVollzug 46 von 47, GerichtFluechtige 16 von 18, GerichtNebenbeteiligte 55 von 56, Artikel2 12 von 12. Die sechs Überlebenden sind gleichwertig: vertauschte Seiten von `Wertung.und`, einer Summe oder eines Minimums, in `zugestelltAm` „vor“ statt „vor oder am selben Tag“, und in `allein` zwei Eingaben von `Zustaendigkeit.organ`, auf die es bei einem einzelnen Vergehen und der Frage „Gericht oder nicht“ nicht ankommt.
 * **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`, `zitate.py` nur ein Zitat in `FinStrG/Schenkungsmeldung.lean`; beide Dateien ändert der Zweig nicht.
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, Zitate mit Auslassung Teil für Teil.
