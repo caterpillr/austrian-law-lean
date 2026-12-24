@@ -160,11 +160,12 @@ structure Wunsch where
 
 /-- § 21 Abs 4 Satz 2 HeimarbG: Liegt die Klage in dem Zeitraum, der nicht mehr als acht und nicht weniger als sechs Wochen vor dem Antritt liegt?
     **Lesart:** Die Wochen sind 56 und 42 Tage vor dem Antrittstag, beide Ränder eingeschlossen. Ist der letzte Tag des Zeitraums ein Samstag,
-    Sonntag oder Feiertag, ist offen, ob er sich verschiebt (§ 903 ABGB, Art 5 EuFrÜb): Eine Klage nach ihm bis zum nächsten Werktag gibt
-    `offen`. -/
+    Sonntag oder Feiertag, ist offen, ob und in welche Richtung er sich verschiebt (§ 903 ABGB, Art 5 EuFrÜb; rückwärts gezählte Frist): Eine
+    Klage nach dem vorangehenden Werktag bis zum nächsten Werktag gibt `offen`. Für Antrittstage vor 2000 rechnet das Modell nicht (`offen`). -/
 def klageImFenster (antritt klage : Datum) : Wertung :=
-  if antritt.toTag ≤ klage.toTag + 56 then
-    if klage.toTag + 42 ≤ antritt.toTag then .ja
+  if antritt.jahr < 2000 then .offen
+  else if antritt.toTag ≤ klage.toTag + 56 then
+    if klage.toTag ≤ Fristende.vorangehenderWerktag (Fristende.argKalender .offen) (antritt.toTag - 42) then .ja
     else if klage.toTag ≤ (Fristende.Regel.zivilrecht.ende (Fristende.argKalender .offen) (antritt.toTag - 42)).spaet then .offen
     else .nein
   else .nein
@@ -195,12 +196,14 @@ theorem bekanntgabe_grenze :
     antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 1⟩ } = .ja ∧
     antrittOhneEinigung { musterWunsch with bekanntgabe := ⟨2027, 5, 2⟩ } = .nein := by decide +kernel
 
-/-- § 21 Abs 4: Zum Antritt am 1. 8. 2027 wirkt eine Klage vom 6. 6. (56 Tage vorher) bis zum 20. 6. (42 Tage vorher, ein Sonntag). Am 5. 6.
-    eingebracht hindert sie nicht; am Montag, dem 21. 6., ist es offen, am 22. 6. hindert sie nicht. -/
+/-- § 21 Abs 4: Zum Antritt am 1. 8. 2027 liegt das Fenster vom 6. 6. (56 Tage vorher) bis zum 20. 6. (42 Tage vorher, ein Sonntag). Eine Klage
+    vom 6. 6. bis Samstag, 19. 6., hindert den Antritt; am 20. und 21. 6. ist es offen; am 5. 6. und am 22. 6. hindert sie nicht. -/
 theorem klagefenster :
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 5⟩ } = .ja ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 6⟩ } = .nein ∧
-    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 20⟩ } = .nein ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 18⟩ } = .nein ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 19⟩ } = .nein ∧
+    antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 20⟩ } = .offen ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 21⟩ } = .offen ∧
     antrittOhneEinigung { musterWunsch with klage := some ⟨2027, 6, 22⟩ } = .ja := by decide +kernel
 
