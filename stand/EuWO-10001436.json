@@ -183,7 +183,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean",
+        "AustrianLawLean/EuWO/Stimmzettel.lean"
       ]
     },
     {
@@ -209,7 +210,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean",
+        "AustrianLawLean/EuWO/Nachruecken.lean"
       ]
     },
     {
@@ -235,6 +237,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean",
+        "AustrianLawLean/EuWO/Wahlkarte.lean",
         "AustrianLawLean/EuWO/Wahlvorschlag.lean"
       ]
     },
@@ -248,7 +252,281 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/EuWO/Nachruecken.lean",
         "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40250906",
+      "hash": "sha256:11b71d9caf2d5866dd4b76c278febcd793599eb7a9a8d845ebcfea2b65a4c13a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40250907",
+      "hash": "sha256:f539f8376a8f8cb405006cf39c17bcf089040de8db779adce3f97c923b13c950",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40250908",
+      "hash": "sha256:1bd55eabc45d6d6ff52c6036c8f18fc7db0616f5c15f8ae2dc0293c36364c883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40250909",
+      "hash": "sha256:91e434a8aabbb0c1c7c80d8d780a3497189473e2caaded4b848feb536810531b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40152888",
+      "hash": "sha256:0dae0c450aeda402c973094ac393283a8c43f32097a694fb12fe65f62b96ff7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40271267",
+      "hash": "sha256:82fd7389974c084f5b61d3ee0619fee045e16b8ff21b0a9479c78019d4df952c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40250910",
+      "hash": "sha256:adf1ea9d9c67ca828dc94188d873027b1e67120906fe36f482d8e9223b10f4bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40152891",
+      "hash": "sha256:186a188261a8f765a1cf71510ee4d6545b0b1dc1669cfea60222fb1fb9169799",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40250912",
+      "hash": "sha256:f7e112a0b0944f3049f32b09afa797e9da74a8425d327834e8acb9bb32cdf3c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40250914",
+      "hash": "sha256:9fdb1badd555580435d27d4cee0020a85ad96615cd5643ec0b4f37f45cc189c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40250915",
+      "hash": "sha256:f1d6780eb666bff1b00da55dcc60a14b9b9adff8b646b2d29ff1c028417ce14c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40250916",
+      "hash": "sha256:78bc6cdd7f1d4659b18dbb8b25e7dfc331faf13b3c193f18940b9527d45b7f37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40250917",
+      "hash": "sha256:b9e5f3f22ea58379255c69d18bdef7255f458f36aaf43a7ae44b3a4867fb2799",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40250918",
+      "hash": "sha256:0f839abc288caf8b56685a07ae4cb33d59881c680f336ea8e565ee585d66ef3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40250925",
+      "hash": "sha256:9b48ba43c7fce3cbb61a5eeb7604177f7721843aaad813fd6839f4fcdc191e7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlkarte.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12015716",
+      "hash": "sha256:8e03844856ab86900bd58a8004464c1572dfdabd937f3a749a0b44d4cf6e46e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12015718",
+      "hash": "sha256:5de17ad93780db8b5216a366b22a92596901483478dd77237a1d66d393d1b820",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40256586",
+      "hash": "sha256:79b9d08e11f992df4badbced883e16f832247bc1b7bcc2938506aa4b25842e71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40116113",
+      "hash": "sha256:9f24d4c31533e283f8d53e37a17a3678d59695ee182279fe8f1e2a1f4f32a0ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/EuWO/Nachruecken.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "EuWO §24",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuWO §46",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlkarte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuWO §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Nachruecken.lean"
       ]
     }
   ]
