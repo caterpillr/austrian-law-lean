@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Flurverfassung.Zustimmung
+import AustrianLawLean.Flurverfassung.Fassung
 
 /-!
 # Oö. Flurverfassungs-Landesgesetz 1979: Beschlussfähigkeit des Ausschusses, Stimmenmehrheit, Zustimmung zur vorläufigen Übernahme
@@ -21,6 +22,13 @@ Wortlaut (Auszug):
 Modelliert werden drei Stellen: die Beschlussfähigkeit des Ausschusses (§ 9 Abs 3), die Mehrheit im Ausschuss mit der
 Stichstimme (§ 9 Abs 5) und das Zustimmungsquorum zur vorläufigen Übernahme (§ 22 Abs 1 Z 6; Rechnung im gemeinsamen Baustein). Die Umlage nach dem Wert der
 Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Flurverfassung/Umlage.lean`.
+
+## Geltungsbeginn
+
+Nach RIS „ab“: § 9 seit der Stammfassung vom 13. September 1979; § 22 seit 1. Jänner 2014 (Anmerkung LGBl. Nr. 3/1995 und
+90/2013 an Z 6). Die Zustimmungsfunktion `zustimmungAm` ist für Stichtage vor 2014 `offen`. Gelesen: § 107 Abs 1 (Inkrafttreten
+am Tag nach der Kundmachung; Aufhebung älterer Gesetze in Abs 2, Übergangsbestimmungen in Abs 3 bis 7 nur überflogen). Frühere
+Wortlaute von § 9 Abs 3 und 5 sind nicht hinterlegt.
 
 ## Lesarten
 
@@ -80,6 +88,15 @@ def ausschussBeschlussfaehig (eingeladen obmannAnwesend : Bool) (mitglieder anwe
 die Stimme des Obmannes (`obmannJa`), die schon in `ja` oder `nein` zählt. -/
 def ausschussBeschlossen (ja nein : Nat) (obmannJa : Bool) : Bool :=
   decide (nein < ja) || (decide (ja = nein) && obmannJa)
+
+/-- Zustimmungsquorum nach § 22 Abs 1 Z 6 für einen Stichtag: die Fassung gilt ab dem 1. Jänner 2014 (RIS „ab“); davor `offen`. -/
+def zustimmungAm (stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung 20140101 stichtag
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelZustimmung ja nein schweigend))
+
+/-- Vor dem 1. Jänner 2014 ist das Quorum offen, auch wenn es erfüllt wäre. -/
+theorem zustimmung_oe_vor_2014 : zustimmungAm 20131231 1 0 2 = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 /-- Grenze bei mehr als der Hälfte (§ 9 Abs 3): bei zehn Mitgliedern fünf anwesend nein, sechs ja; bei neun Mitgliedern
 vier nein, fünf ja (Obmann und Einladung vorhanden). -/

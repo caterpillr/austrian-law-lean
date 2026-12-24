@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.Fassung
 
 /-!
 # Flurverfassung: Zustimmungsquorum zur vorläufigen Übernahme (gemeinsamer Baustein)
@@ -10,6 +11,11 @@ eigens: Oö. FLG § 22 Abs 1 Z 6 („mindestens zwei Drittel der Parteien, die G
 haben; wer keine Erklärung abgibt, gilt als zustimmend.“, `LOO40014277`); Bgld. FLG § 26 Abs 1 lit e („mindestens zwei Drittel
 der nach Köpfen gerechneten Parteien …; wer keine Erklärung abgibt, hat als zustimmend zu gelten.“, `LBG40015841`). Der
 Unterschied liegt in der Zählung: Oö. Parteien, Bgld. Köpfe.
+
+## Geltungsbeginn
+
+Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
+Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
 
 ## Lesarten
 
@@ -34,6 +40,15 @@ namespace AustrianLawLean.Flurverfassung.Zustimmung
 `schweigend` ohne Erklärung (gilt als zustimmend). Erfüllt, wenn `2 · n ≤ 3 · (ja + schweigend)` mit `n = ja + nein + schweigend`. -/
 def zweiDrittelZustimmung (ja nein schweigend : Nat) : Bool :=
   decide (2 * (ja + nein + schweigend) ≤ 3 * (ja + schweigend))
+
+/-- Zustimmungsquorum für einen Stichtag: das Ergebnis gilt nur für die Fassung ab dem Datum `ab`; davor `offen`. -/
+def zustimmungAb (ab stichtag ja nein schweigend : Nat) : AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung ab stichtag
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool (zweiDrittelZustimmung ja nein schweigend))
+
+/-- Vor dem Datum der Fassung ist das Quorum offen, auch wenn es erfüllt wäre. -/
+theorem zustimmungAb_vor : zustimmungAb 20140101 20131231 1 0 2 = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 /-- Zustimmung durch Schweigen (Wortlaut): drei Parteien, eine ausdrücklich zustimmend und zwei schweigend, genügen; eine
 zustimmend und zwei ablehnend genügen nicht. Grenze bei drei: ein Ja, ein Nein und ein Schweigen genügen; ein Ja und ein Nein

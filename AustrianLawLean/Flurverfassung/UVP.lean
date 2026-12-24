@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Flurverfassung.Fassung
 
 /-!
 # Flurverfassung: UVP-Pflicht eines Plans der gemeinsamen Maßnahmen und Anlagen (gemeinsamer Baustein)
@@ -9,6 +10,11 @@ Gemeinsamer Baustein der Schwellen in K-FLG § 20a Abs 2 lit a und lit b (Kärnt
 und Z 2 (Burgenland, `LBG40007686`). Beide Gesetze: „mit einer neuen Entwässerung von Kulturland von mehr als 30 Hektar“ und
 „mit einer Veränderung des bisherigen Geländeniveaus im Ausmaß von mehr als einem Meter Höhe, sofern deren Flächensumme
 20 Hektar überschreitet“. Die Lagen nach Schutzgebiet (K-FLG lit c, d; Bgld. Z 3) sind Wertungen und kommen als Parameter.
+
+## Geltungsbeginn
+
+Dieser Baustein hat keinen eigenen Geltungsbeginn; die Fassungsdaten (RIS „ab“) stehen in den Gesetzesmodulen, die ihn nutzen.
+Die Funktionen mit Stichtag (`umlageAb`, `zustimmungAb`) geben für einen Stichtag vor dem übergebenen Datum `none` bzw. `offen`.
 
 ## Lesarten
 
@@ -53,6 +59,16 @@ def uvpGelaende (hoeheMehrAlsEinMeter : Bool) (flaecheAr : Nat) : Bool :=
 erfüllter Tatbestand ergibt `ja`, sonst bleibt eine offene Wertung `offen`. -/
 def uvpPflicht (a b : Bool) (c d : Wertung) : Wertung :=
   Wertung.oder (Wertung.ofBool a) (Wertung.oder (Wertung.ofBool b) (Wertung.oder c d))
+
+/-- UVP-Pflicht für einen Stichtag: nur, wenn die Fassung mit den Schwellen (Datum `ab`, Zahl `JJJJMMTT`) gilt; davor `offen`
+(Baustein `Flurverfassung.Fassung`). Datum der Schwellen: Kärnten 20140101, Burgenland 20070403, Vorarlberg 20250716. -/
+def uvpPflichtAb (ab stichtag : Nat) (a b : Bool) (c d : Wertung) : Wertung :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung ab stichtag (uvpPflicht a b c d)
+
+/-- Vor dem Datum der Fassung ist die UVP-Pflicht offen, auch wenn eine Schwelle erfüllt wäre. -/
+theorem uvpPflichtAb_vor (a b : Bool) (c d : Wertung) :
+    uvpPflichtAb 20140101 20131231 a b c d = .offen :=
+  AustrianLawLean.Flurverfassung.Fassung.ausFassung_vor _
 
 theorem uvp_grenze_30ha :
     uvpEntwaesserung 3000 = false ∧ uvpEntwaesserung 3001 = true := by
