@@ -199,7 +199,8 @@ def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
 
 /-- Befund `ktn_antrag_vier_wochen_grenze`: Beginn Montag, 28. 6. 2027: 31. 5. rechtzeitig, 1. 6. nicht. Beginn Sonntag, 27. 6.:
     der 28. Tag davor ist Sonntag, 30. 5.: Freitag, 28. 5., sicher, Samstag und Sonntag offen, Montag zu spät. Ist der 28. Tag
-    Karfreitag (26. 3.) oder der 24. Dezember, ist auch an ihm offen. -/
+    Karfreitag (26. 3.) oder der 24. Dezember, ist auch an ihm offen, ebenso am Samstag (Beginn 26. 6.: 28. 5. sicher, 29. 5.
+    offen, 30. 5. zu spät). -/
 theorem ktn_antrag_vier_wochen_grenze :
     antragRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 5, 31⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 6, 1⟩ = some .nein ∧
     antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 28⟩ = some .ja ∧
@@ -209,6 +210,8 @@ theorem ktn_antrag_vier_wochen_grenze :
     antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 26⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 27⟩ = some .nein ∧
     antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 23⟩ = some .ja ∧
     antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 24⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 25⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 6, 26⟩ ⟨2027, 5, 28⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 26⟩ ⟨2027, 5, 29⟩ = some .offen ∧
+    antragRechtzeitig ⟨2027, 6, 26⟩ ⟨2027, 5, 30⟩ = some .nein ∧
     antragRechtzeitig ⟨2014, 2, 1⟩ ⟨2013, 12, 31⟩ = none := by
   decide
 

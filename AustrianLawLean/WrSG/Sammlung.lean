@@ -81,7 +81,7 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
   `zuErteilen`. Bei einem Versagungsgrund nach Abs 3 ist zu versagen oder mit Bedingungen zu erteilen; welches von beiden, bleibt
   offen.
 * `wr_antrag_zwei_monate` und `wr_rechnung_drei_monate`: Um die Bewilligung ist spätestens zwei Monate vor dem Sammlungszeitpunkt
-  anzusuchen (zurückberechnet; an und kurz vor einem freien Tag als rechnerischem Tag offen, Lesart zu § 33 Abs 2 AVG,
+  anzusuchen (zurückberechnet; ist der rechnerische Tag frei, so ist nach dem letzten nicht freien Tag bis zu ihm offen; Lesart zu § 33 Abs 2 AVG,
   Issue #1312), die Rechnung spätestens drei Monate nach Abschluss zu legen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb: nur
   übereinstimmende Ergebnisse). Für ein verspätetes Ansuchen ordnet der Text keine Rechtsfolge an.
 * `wr_ankuendigung_vor_bewilligung_verboten`: Vor Erteilung der Bewilligung darf eine bewilligungspflichtige Sammlung nicht
@@ -245,10 +245,13 @@ def antragRechtzeitig (beginn ansuchen : Datum) : Option Wertung :=
   abGeltungFrist (geltungsbeginn .antrag) beginn ansuchen ((monatsfristRueckwaerts beginn 2).rechtzeitig ansuchen.toTag)
 
 /-- Befund `wr_antrag_zwei_monate`: Sammlung am 15. 6. 2027: 15. 4. rechtzeitig, 16. 4. nicht. Sammlung am 29. 4. 2027: Sonntag,
-    28. 2.: Freitag, 26. 2., sicher, Samstag und Sonntag offen, Montag zu spät. Sammlung am 28. 2. 2027 (Monatsletzter): 28. 12. sicher, 29. bis 31.
+    28. 2.: Freitag, 26. 2., sicher, Samstag und Sonntag offen, Montag zu spät. Sammlung am 29. 7. 2027
+    (rechnerisch Samstag, 29. 5.): an diesem Tag offen. Sammlung am 28. 2. 2027 (Monatsletzter): 28. 12. sicher, 29. bis 31.
     Dezember offen. -/
 theorem wr_antrag_zwei_monate :
     antragRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 4, 15⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 15⟩ ⟨2027, 4, 16⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 7, 29⟩ ⟨2027, 5, 28⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 7, 29⟩ ⟨2027, 5, 29⟩ = some .offen ∧
+    antragRechtzeitig ⟨2027, 7, 29⟩ ⟨2027, 5, 30⟩ = some .nein ∧
     antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 26⟩ = some .ja ∧
     antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 27⟩ = some .offen ∧ antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 2, 28⟩ = some .offen ∧
     antragRechtzeitig ⟨2027, 4, 29⟩ ⟨2027, 3, 1⟩ = some .nein ∧ antragRechtzeitig ⟨2027, 2, 28⟩ ⟨2026, 12, 28⟩ = some .ja ∧
