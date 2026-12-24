@@ -3449,6 +3449,7 @@ import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
 import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
+import AustrianLawLean.StudHG.Ausnahmen
 import AustrianLawLean.StudHG.Heimbetrieb
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Vertrag
