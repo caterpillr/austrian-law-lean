@@ -388,6 +388,9 @@
         "AustrianLawLean/EO/Anfechtungsgruende439.lean",
         "AustrianLawLean/EO/Rechtshandlung438.lean",
         "AustrianLawLean/IO/Anfechtungsgruende.lean"
+      ],
+      "historisch": [
+        "NOR40118424"
       ]
     },
     {
@@ -458,6 +461,10 @@
       "dateien": [
         "AustrianLawLean/IO/BestandArbeitsvertrag.lean",
         "AustrianLawLean/JournG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "NOR12039479",
+        "NOR40117917"
       ]
     },
     {
@@ -885,6 +892,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/BestandArbeitsvertrag.lean"
+      ],
+      "historisch": [
+        "NOR12023264"
       ]
     },
     {
@@ -976,6 +986,9 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ],
+      "historisch": [
+        "NOR12023272"
       ]
     },
     {
@@ -1076,6 +1089,35 @@
       "nummer": "43",
       "dokumentnummer": "NOR40236915",
       "hash": "sha256:edae73380b8c0ac920764a45f7add3f0879865eb48804f1d066d3cfde29d419c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/Anfechtungsanspruch.lean"
+      ],
+      "historisch": [
+        "NOR40118434"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "273",
+      "dokumentnummer": "NOR40118062",
+      "hash": "sha256:a8b545bd7954411d20f5382deac7e036c5035062be531375ae7650e24788ecb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/IO/AnfechtungKrise.lean"
+      ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR40194075",
+      "hash": "sha256:72df797088ee6731145699b11cf25443d328a6cde1794484ceae56331f24358f",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
