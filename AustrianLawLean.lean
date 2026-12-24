@@ -2239,9 +2239,11 @@ import AustrianLawLean.HbG.Beendigung
 import AustrianLawLean.HbG.Entgelt
 import AustrianLawLean.HbG.Geltung
 import AustrianLawLean.HebG.Berechtigung
+import AustrianLawLean.HeimarbG.Aufloesung
 import AustrianLawLean.HeimarbG.Entgelt
 import AustrianLawLean.HeimarbG.Pflichten
 import AustrianLawLean.HeimarbG.Urlaub
+import AustrianLawLean.HeimarbG.UrlaubEnde
 import AustrianLawLean.HeimAufG.Aufhebung
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 import AustrianLawLean.HeimAufG.Geltung
