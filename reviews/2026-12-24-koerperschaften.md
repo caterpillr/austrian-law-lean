@@ -118,9 +118,13 @@ Landarbeiterkammertag anführt, wurde im RIS keine Grundlage gefunden.
 
 ## Nicht geprüft
 
-- Kein Bau der Webseite mit Astro, keine Link- und Seitengrößenprüfung, keine Sichtprüfung; das macht der Auftraggeber.
+- Bau der Webseite, Link- und Seitengrößenprüfung und Sichtprüfung: siehe Abschnitt „Gate“.
   Geprüft: Erzeugen der Seitendaten (`site/build.py --daten`), `verify/check_sources.sh --ohne-tests`, die Prüfung der
   Seite und die Selbsttests.
 - Landesrecht ist sicher unvollständig. Ob ältere Gesetze, die noch im RIS stehen, durch neuere überholt sind, wurde nur
   dort geprüft, wo es auffiel.
 - Bestand einzelner Einrichtungen wurde am Gesetzestext geprüft, nicht im Firmenbuch.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `effad696c`: alle Spalten 0, auch die Negativkontrollen. Sichtprüfung im Browser am Rechner und in Handybreite.
