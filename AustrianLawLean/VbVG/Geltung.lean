@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.StGB.UebergangUrteilsregel
+import AustrianLawLean.StGB.Geltungsbereich
 
 /-!
 # Inkrafttreten, Fassungen und Übergang (§§ 28 bis 31, Art. 24 VbVG)
@@ -21,6 +22,8 @@ Zitate:
 * **§ 31 VbVG:** „Dieses Bundesgesetz dient der Umsetzung von folgenden Bestimmungen des Unionsrechts:“ (es folgen zwölf Richtlinien).
 * **Art. 24 (BGBl I Nr. 112/2007) Satz 1:** „Die durch dieses Bundesgesetz geänderten Strafbestimmungen sind in Strafsachen nicht anzuwenden, in denen vor ihrem Inkrafttreten das Urteil in erster Instanz gefällt worden ist.“
 * **Art. 24 Satz 2:** „Nach Aufhebung eines Urteils infolge Nichtigkeitsbeschwerde, Berufung, Wiederaufnahme oder Erneuerung des Strafverfahrens oder infolge eines Einspruchs ist jedoch im Sinne der §§ 1, 61 StGB vorzugehen.“
+* **§ 1 Abs 1 StGB** (`NOR12029542`): „Eine Strafe oder eine vorbeugende Maßnahme darf nur wegen einer Tat verhängt werden, die unter eine ausdrückliche gesetzliche Strafdrohung fällt und schon zur Zeit ihrer Begehung mit Strafe bedroht war.“
+* **§ 61 StGB** (`NOR12029604`): „Die Strafgesetze sind auf Taten anzuwenden, die nach dem Inkrafttreten begangen worden sind. Auf früher begangene Taten sind sie dann anzuwenden, wenn die Gesetze, die zur Zeit der Tat gegolten haben, für den Täter in ihrer Gesamtauswirkung nicht günstiger waren.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -28,18 +31,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026 (Rechtssätze zur Norm): § 28 0 Treffer, § 29 0, § 30 0, § 31 0.
 
+## Befunde
+
+* **Befund:** Für Taten vor dem 1. Jänner 2006 gibt es keine Verbandsgeldbuße, auch wenn das Verfahren heute geführt wird
+  (`vbvgTatErfasst_stichtag`).
+* **Befund:** Viele Regeln dieses Gesetzes rechnet das Modell ohne Datum; sie gelten für den heutigen Fall. Ob das Gesetz die Tat
+  überhaupt erfasst, ist vorher zu prüfen (`vbvgTatErfasst`).
+
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Art. 24 spricht von „Strafbestimmungen“.** BGBl I 112/2007 hat vor allem Verfahrensvorschriften des VbVG geändert. Ob sie
   „Strafbestimmungen“ sind, sagt der Artikel nicht; `vbvgArt24` gibt die Regel nur für Bestimmungen an, die als
   Strafbestimmung angenommen werden.
 
 **Annahmen:** Die Fassungsgrenzen folgen § 28: Stammgesetz seit 1. Jänner 2006, die Änderungen nach Abs 2 seit 1. Jänner 2008,
-§ 27 Abs 1 seit 1. August 2016, § 4 Abs 4 seit 1. September 2023. Vor 2006 gibt es das Gesetz nicht.
+§ 27 Abs 1 seit 1. August 2016, § 4 Abs 4 seit 1. September 2023. Vor 2006 gibt es das Gesetz nicht; für eine frühere Tat ist es
+nach § 12 Abs 1 VbVG mit §§ 1, 61 StGB nicht günstiger als das frühere Recht und gilt daher nicht.
 
 ## Nicht modelliert
 
-§ 29 (Verweisungen und Bezeichnungen), § 30 (Vollziehung), § 31 (Umsetzungshinweis).
+§ 29 (Verweisungen und Bezeichnungen), § 30 (Vollziehung), § 31 (Umsetzungshinweis); der Zeitpunkt der Tat bei Unterlassungen und
+Dauerdelikten ist Eingabe (§ 67 Abs 1 StGB).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,6 +92,15 @@ theorem vbvg_fassungsgrenzen :
     gilt .bgbl112_2007 ⟨2007, 12, 31⟩ = false ∧ gilt .bgbl112_2007 ⟨2008, 1, 1⟩ = true ∧
     gilt .bgbl26_2016 ⟨2016, 7, 31⟩ = false ∧ gilt .bgbl26_2016 ⟨2016, 8, 1⟩ = true ∧
     gilt .bgbl100_2023 ⟨2023, 8, 31⟩ = false ∧ gilt .bgbl100_2023 ⟨2023, 9, 1⟩ = true := by
+  decide
+
+/-- § 12 Abs 1 VbVG mit §§ 1 und 61 StGB: Kann der Verband wegen dieser Tat nach dem VbVG belangt werden? Vor dem 1. Jänner 2006
+    gab es keine Verbandsgeldbuße. `letzterHandlungstag`: der Tag des Handelns (§ 67 Abs 1 StGB, `StGB.Geltungsbereich.tatzeit`). -/
+def vbvgTatErfasst (letzterHandlungstag : Datum) : Bool := gilt .stamm (StGB.Geltungsbereich.tatzeit letzterHandlungstag none)
+
+/-- **Satz (§§ 1, 61 StGB):** Der Stichtag ist der 1. Jänner 2006. -/
+theorem vbvgTatErfasst_stichtag :
+    vbvgTatErfasst ⟨2005, 12, 31⟩ = false ∧ vbvgTatErfasst ⟨2006, 1, 1⟩ = true ∧ vbvgTatErfasst ⟨2026, 1, 1⟩ = true := by
   decide
 
 /-- Art. 24: Wie ist in einer Strafsache vorzugehen, wenn das Urteil erster Instanz vor dem 1. Jänner 2008 ergangen ist?

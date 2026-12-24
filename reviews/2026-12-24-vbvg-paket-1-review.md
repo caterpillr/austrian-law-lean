@@ -145,3 +145,47 @@ Klasse 1: 2 · Klasse 2: 6 · Klasse 3: 3 · Klasse 4: 6
 17. (4) Vertragssatz in `frage_rueckgriff` ist beiläufig.
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+Alle 17 Befunde am Normtext geprüft; alle tragen. Gelesen für die Prüfung: §§ 25, 36 StPO, die Fassungen der §§ 21, 26 VbVG vor 2008, §§ 1, 61 StGB,
+§ 4 VbVG (Fassung bis 31. August 2023), RV 994 BlgNR 22. GP (zu §§ 8, 9, 11, 12, 15, 20, 22), die zwölf Rechtssätze, 1Ob200/23b und 15Os67/22z.
+
+1. `vbvgZustaendigkeit` rechnet über `StPO.ermittlungszustaendigkeit` und `StPO.ortHauptverfahren`: Tatort, Erfolgsort, dann Sitz bzw. Betrieb statt Wohnsitz, sonst Wien; Zuvorkommen (§ 25 Abs 3 StPO) gegen Wien ist `offen`.
+2. `vbvgEinbringung` nimmt den `Zahlungsstand` (ohne Aufschub, Aufschub, Raten); eine Rate im Verzug ist `offen`, zwei führen über `vbvgTerminsverlust` zur Einbringung. § 409a StPO: Behauptung gestrichen, `vbvgAufschubNachP409a` gibt `offen` mit zwei Lesarten.
+3. `vbvgNachUrteil` rechnet je Tat über die Aussprüche aller Angeklagten; die Frage nimmt an, dass niemand sonst wegen dieser Tat schuldig gesprochen wurde.
+4. `vbvgRueckgriff` nimmt den `Anspruchsgegenstand`; Weisungs-, Diversions- und Verteidigungskosten sind mit Fundstelle ausgeschlossen (Doc und Frage).
+5. § 20: Parameter `erwarteterUnbedingterTeil`, Spannung mit Art Materialien.
+6. § 18 Abs 1 Satz 2: `aufwandUnverhaeltnis` ist `Wertung`.
+7. Neu `vbvgZustaendigkeitGemeinsam` (§ 15 Abs 1 Satz 1, RS0133396).
+8. Neu `vbvgTatErfasst` in `VbVG.Geltung` (§ 12 Abs 1 VbVG, §§ 1, 61, 67 StGB).
+9. § 13 Abs 2: als Stichtagsfunktion gekennzeichnet, `@nicht-modelliert` statt `@key`. § 26 Abs 2: rechnet Stelle, zuständige Behörde und Gegenstand. § 27 Abs 1 Satz 3: rechnet offene Buße und Annahme über `StPO.kontenauskunftZulaessig`.
+10. `vbvgVollstreckbarBis_80` als Ausrollen gekennzeichnet.
+11. § 8 Abs 2: die Gutmachung ist nur zulässig, soweit ein Rest offen ist.
+12. Spannung zu § 22 Abs 3 im vorgeschriebenen Format (Art Gerichte), mit dem Hinweis, dass 15Os67/22z Rz 112 beiläufig ist.
+13. Alle zehn Köpfe haben `## Befunde` und die Spannungen in der vorgeschriebenen Form.
+14. Alle genannten Rechtssätze aufgenommen und eingeordnet; RS0143782 und RS0130506 stehen jetzt bei den §§ 21 bis 26.
+15. § 9 Abs 4: ‚von den nachgesehenen Tagessätzen‘.
+16. § 21 Abs 2 und 3 und § 26 Abs 2 rechnen ab 2006.
+17. `frage_rueckgriff`: der Vertragssatz als beiläufig gekennzeichnet, dazu der Satz zur Rechtsberatung.
+
+Zusatzfragen: Materialien zu § 8 und die verdrängten StGB-Bestimmungen in den Köpfen; `frage_neue_gesellschaft` um den praktischen Weg ergänzt; `VbVG.Geldbusse` und `VbVG.Ruecktritt` nennen im Kopf, dass nur die heutige Rechtslage gerechnet ist.
+
+### Geänderte Signaturen (nur Funktionen dieses, noch unveröffentlichten Pakets)
+
+`vbvgZustaendigkeit`, `vbvgAmtsverteidiger` (`List Wertung`), `vbvgNachUrteil`, `vbvgUeberwachungsersuchen`, `vbvgEinbringung`, `vbvgKontenauskunft`, `vbvgRueckgriff`, `vbvgVerzichtbar` und `vbvgAbsehenZulaessig`, `Weisungen.Inhalt.schadensgutmachung`. Veröffentlichte Ergebnisse sind nicht geändert, daher keine Zeile in CORRECTIONS.md.
+
+### Wertende `Bool` im Paket
+
+Umgestellt: `aufwandUnverhaeltnis`, der Verdacht in `vbvgAmtsverteidiger`. Als Eingaben `Bool` geblieben, obwohl ihnen eine rechtliche Einordnung vorausgeht: `imVbVGGeregelt` (§ 12 Abs 1), `gesetzKnuepftAnPerson` (§ 12 Abs 2), `abweichend` (§ 14 Abs 1), `wirksamZugestellt` (§ 16 Abs 3), `ladungWirksam` (§ 23), `nichtBefolgt` (§ 9 Abs 2). `verify/bool_defaults.json` ist unverändert.
+
+### Offen
+
+* Zuvorkommen nach § 25 Abs 3 StPO gegen § 15 Abs 2 Satz 3; § 37 StPO bei mehreren natürlichen Personen und Sonderzuständigkeiten sind nicht gerechnet.
+* § 409a StPO neben § 27; Einbringung bei genau einer Rate im Verzug.
+* OLG Linz 9Bs100/26h (Zusatzfrage 10) ist nicht aufgenommen.
+* Kein Gate, kein Vollbau, keine Webseite (Auftrag).
+
+### Mutation
+
+`tools/mutiere.py -j 1` über die zehn Module des Pakets. Ein Überlebender in `vbvgEinbringung` (Tag des Aufschubendes) und zwei in `vbvgZustaendigkeitGemeinsam` wurden durch Beispiele geschlossen und die zwei Funktionen neu geprüft (keine Überlebenden). Es bleiben elf gleichwertige Mutanten: vertauschte Argumente von `Wertung.und`/`Wertung.oder` bzw. einer Summe (`vbvgTrifftNachfolger`, `vbvgVerfolgungspflicht`, `vbvgBekanntgabeAnNachfolger`, `vbvgAlsBeschuldigter`, `vbvgVerzichtbar`, `vbvgGeboten`, `vbvgAbsehenZulaessig`, `vbvgBeschlagnahme`, `vbvgZahlungsfristEnde`, `vbvgAufschub`) und in `vbvgZustaendigkeit` der Platzhalter für den Sitz der Staatsanwaltschaft, der nie im Ergebnis steht. Für `vbvgVollstreckbarBis` und `vbvgVerbandsAnknuepfung` gibt es keinen gültigen Mutanten.

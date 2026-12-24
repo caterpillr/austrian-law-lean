@@ -22,7 +22,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026: Rechtssätze zu § 9 VbVG: 0 Treffer.
 
+## Befunde
+
+* **Befund:** Eine neue Verurteilung in der Probezeit führt nicht automatisch zum Widerruf; er muss zusätzlich geboten erscheinen
+  (`vbvgWiderruf_faelle`).
+* **Befund:** Anders als beim Menschen kann das Gericht bei einer Zusatzgeldbuße auch nur einen Teil der Nachsicht widerrufen
+  (`vbvgZusatz_faelle`).
+
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Ab wann zählen die fünf Jahre (Abs 4 Satz 2)?** Der Satz nennt „höchstens fünf Jahre“, aber nicht den Beginn.
   `vbvgProbezeitZusammentreffend` übernimmt die Lesart von `StGB.Widerruf.endeZusammentreffend`: ab Beginn der jeweiligen
@@ -90,8 +99,9 @@ def vbvgProbezeitVerlaengerung (anlass : Anlass) (widerrufen : Bool) (altMonate 
 def vbvgNeueWeisungen (anlass : Anlass) (widerrufen : Bool) : Bool := vbvgWiderrufFall anlass && !widerrufen
 
 /-- Abs 4 Satz 1: Bis zu wie vielen Tagessätzen darf das Gericht nach nachträglicher Verurteilung zu einer Zusatzgeldbuße (§ 31 StGB)
-    widerrufen? `nachgesehen`: bedingt nachgesehene Tagessätze; `beiGemeinsamerNichtNachgesehen`: wie viele bei gemeinsamer Aburteilung
-    nicht bedingt nachgesehen worden wären (Wertung des Gerichts, hypothetisch). `0`: kein Widerruf nach Abs 4.
+    widerrufen? `nachgesehen`: bedingt nachgesehene Tagessätze; `beiGemeinsamerNichtNachgesehen`: wie viele von den nachgesehenen
+    Tagessätzen bei gemeinsamer Aburteilung nicht bedingt nachgesehen worden wären (Wertung des Gerichts, hypothetisch; der schon
+    unbedingte Teil zählt nicht mit). `0`: kein Widerruf nach Abs 4.
     @key 20004425/p9/abs4/satz1 -/
 def vbvgWiderrufZusatz (zusatzverurteilt : Bool) (nachgesehen beiGemeinsamerNichtNachgesehen : Nat) : Nat :=
   if zusatzverurteilt then min nachgesehen beiGemeinsamerNichtNachgesehen else 0

@@ -22,13 +22,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 24. Dezember 2026: Rechtssätze zu § 18 VbVG: 0 Treffer.
 
+## Befunde
+
+* **Befund:** Auch ein unverhältnismäßiger Ermittlungsaufwand erlaubt kein Absehen, wenn die Verfolgung aus einem der drei Gründe des
+  Abs 2 geboten ist (`vbvgAbsehen_verbot`).
+* **Befund:** Ob der Aufwand unverhältnismäßig ist, ist selbst eine Bewertung; ist sie offen, bleibt das Ergebnis offen
+  (`vbvgAbsehen_faelle`).
+
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Verhältnis zu § 19.** § 19 (Rücktritt nach Leistung oder Auflagen) ist eine andere Erledigung (`VbVG.Ruecktritt`); § 18 verlangt keine
   Leistung. Keine Funktion beantwortet beides.
 * **Abs 2 Schlussteil.** „geboten erscheint“ gilt für alle drei Ziffern.
 
-**Annahmen:** Die Abwägung nach Abs 1 und die drei Gründe nach Abs 2 sind Wertungen.
+**Annahmen:** Die Abwägung nach Abs 1, der unverhältnismäßige Aufwand und die drei Gründe nach Abs 2 sind Wertungen.
 
 ## Nicht modelliert
 
@@ -55,29 +64,30 @@ structure Gruende where
 
 /-- Abs 1: Erscheint die Verfolgung und Sanktionierung verzichtbar? `abwaegung`: Ergebnis der Abwägung nach Satz 1; `aufwandUnverhaeltnis`:
     Ermittlungen oder Verfolgungsanträge wären mit beträchtlichem Aufwand verbunden, der offenkundig außer Verhältnis steht (Satz 2:
-    „insbesondere“).
+    „insbesondere“; Wertung).
     @key 20004425/p18/abs1/satz1, 20004425/p18/abs1/satz2 -/
-def vbvgVerzichtbar (abwaegung : Wertung) (aufwandUnverhaeltnis : Bool) : Wertung :=
-  Wertung.oder (Wertung.ofBool aufwandUnverhaeltnis) abwaegung
+def vbvgVerzichtbar (abwaegung aufwandUnverhaeltnis : Wertung) : Wertung :=
+  Wertung.oder aufwandUnverhaeltnis abwaegung
 
 /-- Abs 2: Ist die Verfolgung wegen eines der Gründe geboten?
     @key 20004425/p18/abs2/satz1, 20004425/p18/abs2/z1, 20004425/p18/abs2/z2, 20004425/p18/abs2/z3, 20004425/p18/abs2/s1 -/
 def vbvgGeboten (g : Gruende) : Wertung := Wertung.oder g.gefahr (Wertung.oder g.andereVerbaende g.oeffentlichesInteresse)
 
 /-- § 18: Darf die Staatsanwaltschaft von der Verfolgung absehen oder zurücktreten (Ermessen)? -/
-def vbvgAbsehenZulaessig (abwaegung : Wertung) (aufwandUnverhaeltnis : Bool) (g : Gruende) : Wertung :=
+def vbvgAbsehenZulaessig (abwaegung aufwandUnverhaeltnis : Wertung) (g : Gruende) : Wertung :=
   Wertung.und (vbvgVerzichtbar abwaegung aufwandUnverhaeltnis) (Wertung.nicht (vbvgGeboten g))
 
 /-- **Satz (Abs 2):** Ein gebotener Grund sperrt das Absehen auch dann, wenn der Aufwand außer Verhältnis steht. -/
-theorem vbvgAbsehen_verbot (abwaegung w₂ w₃ : Wertung) (aufwand : Bool) :
+theorem vbvgAbsehen_verbot (abwaegung w₂ w₃ aufwand : Wertung) :
     vbvgAbsehenZulaessig abwaegung aufwand ⟨.ja, w₂, w₃⟩ = .nein := by
   cases abwaegung <;> cases w₂ <;> cases w₃ <;> cases aufwand <;> decide
 
-/-- **Satz:** Ohne Gründe entscheidet die Abwägung oder der Aufwand; offene Gründe halten das Ergebnis offen. -/
+/-- **Satz:** Ohne Gründe entscheidet die Abwägung oder der Aufwand; offene Gründe und offener Aufwand halten das Ergebnis offen. -/
 theorem vbvgAbsehen_faelle :
-    vbvgAbsehenZulaessig .ja false ⟨.nein, .nein, .nein⟩ = .ja ∧ vbvgAbsehenZulaessig .nein false ⟨.nein, .nein, .nein⟩ = .nein ∧
-    vbvgAbsehenZulaessig .nein true ⟨.nein, .nein, .nein⟩ = .ja ∧ vbvgAbsehenZulaessig .offen false ⟨.nein, .nein, .nein⟩ = .offen ∧
-    vbvgAbsehenZulaessig .ja false ⟨.nein, .offen, .nein⟩ = .offen ∧ vbvgAbsehenZulaessig .ja false ⟨.nein, .nein, .ja⟩ = .nein := by
+    vbvgAbsehenZulaessig .ja .nein ⟨.nein, .nein, .nein⟩ = .ja ∧ vbvgAbsehenZulaessig .nein .nein ⟨.nein, .nein, .nein⟩ = .nein ∧
+    vbvgAbsehenZulaessig .nein .ja ⟨.nein, .nein, .nein⟩ = .ja ∧ vbvgAbsehenZulaessig .offen .nein ⟨.nein, .nein, .nein⟩ = .offen ∧
+    vbvgAbsehenZulaessig .nein .offen ⟨.nein, .nein, .nein⟩ = .offen ∧ vbvgAbsehenZulaessig .ja .nein ⟨.nein, .offen, .nein⟩ = .offen ∧
+    vbvgAbsehenZulaessig .ja .nein ⟨.nein, .nein, .ja⟩ = .nein := by
   decide
 
 end AustrianLawLean.VbVG.Verfolgungsermessen

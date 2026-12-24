@@ -6,6 +6,10 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 24. Dezember 2026. Verbandsverantwortlichkeitsgesetz (Gesetzesnummer `20004425`): § 10
 (`NOR40071341`), § 11 (`NOR40071342`).
 
+Materialien: RV 994 BlgNR 22. GP, S 30 (gelesen am 24. Dezember 2026): Unzulässig ist der Rückgriff ‚zunächst für Geldbußen; er
+soll aber auch für alle anderen Rechtsfolgen aus diesem Bundesgesetz ausgeschlossen sein: also etwa für die Kosten von Weisungen
+oder von im Rahmen der Diversion erbrachte Leistungen oder für Verteidigungskosten‘.
+
 Zitate:
 * **§ 10 VbVG:**
   * § 10 Abs 1 Satz 1 VbVG: „Werden die Rechte und Verbindlichkeiten des Verbandes im Wege der Gesamtrechtsnachfolge auf einen anderen Verband übertragen, so treffen die in diesem Bundesgesetz vorgesehenen Rechtsfolgen den Rechtsnachfolger.“
@@ -23,14 +27,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026: Rechtssätze zu §§ 10 und 11 VbVG: 0 Treffer. Volltextsuche „§ 11 VbVG“ 168 Treffer, gelesen die
 folgenden Entscheidungen:
 * **OGH 1Ob200/23b** (`ECLI:AT:OGH0002:2024:0010OB00200.23B.0408.000`, 8. April 2024): Sanktionen soll der Verband endgültig selbst
-  tragen; ausgeschlossen ist jeder Rückgriff auf Entscheidungsträger und Mitarbeiter, gleich aus welchem Rechtsgrund, auch
-  vertraglich. Ansprüche gegen Dritte (dort: Rechtsanwalt) werden gesondert beurteilt.
+  tragen. Der Fall betraf einen Anspruch gegen die vertretende Rechtsanwaltskanzlei; dass jeder Rückgriff auf Entscheidungsträger
+  und Mitarbeiter aus welchem Rechtsgrund immer ausgeschlossen ist, auch vertraglich, ist dort beiläufig und aus der Literatur
+  übernommen. Gegen die Rechtsberatung: kein Ersatz der Geldbuße wegen Beratung zur Tat, möglich aber bei unterlassenem Hinweis auf
+  tätige Reue oder die Kronzeugenregelung (§ 209a StPO).
 * **OGH 12Os67/25g** (17. September 2025): „Gemäß § 11 VbVG“ ist ein Rückgriff auf den Entscheidungsträger ausgeschlossen; dieser ist
   deshalb nicht als Haftungsbeteiligter rechtsmittellegitimiert.
 * **OLG Wien 30Bs389/25p** (19. Jänner 2026) und **18Bs1/25s** (22. April 2025): Das Verfahren endet nur, wenn der Verband ohne
   Gesamt- oder Einzelrechtsnachfolger aufhört zu bestehen; Insolvenz oder Löschung allein genügen nicht. Nicht berechnet.
 
+## Befunde
+
+* **Befund:** Die Firma kann Geldbuße, Kosten von Weisungen, Diversionsleistungen und Verteidigungskosten nicht von der Geschäftsführung
+  oder von Mitarbeitern zurückholen (`vbvgRueckgriff_faelle`).
+* **Befund:** Wird der Betrieb durch Kauf oder Pacht übertragen, trifft die Geldbuße den neuen Verband nur, wenn im Wesentlichen
+  dieselben Eigentümer dahinterstehen und der Betrieb weitergeführt wird (`vbvgNachfolge_kriterien`).
+
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **„gegen jeden Rechtsnachfolger vollstreckt“ (Abs 3 Satz 1).** Ob die Geldbuße insgesamt nur einmal einbringlich ist, sagt der
   Wortlaut nicht; auch in den Erläuterungen ist nichts dazu gefunden worden. Das Modell rechnet keine Summe.
@@ -96,13 +111,28 @@ inductive Rueckgriff where
   | nichtNachParagraph11
   deriving DecidableEq, Repr
 
-/-- § 11: Ausgeschlossen ist der Rückgriff auf Entscheidungsträger oder Mitarbeiter für Sanktionen und Rechtsfolgen, die den Verband
-    auf Grund dieses Gesetzes treffen. `sanktionOderFolge`: der Anspruch betrifft eine solche (nicht einen anderen Schaden).
+/-- Worum es beim Anspruch der Firma geht. -/
+inductive Anspruchsgegenstand where
+  | verbandsgeldbusse
+  /-- Kosten der Befolgung von Weisungen. -/
+  | weisungskosten
+  /-- Im Rahmen der Diversion erbrachte Leistungen. -/
+  | diversionsleistung
+  | verteidigungskosten
+  /-- Eine andere Rechtsfolge, die die Firma auf Grund dieses Gesetzes trifft. -/
+  | andereRechtsfolge
+  /-- Etwa Schadenersatz an Geschädigte oder Steuern: keine Folge nach dem VbVG. -/
+  | andererSchaden
+  deriving DecidableEq, Repr
+
+/-- § 11 (mit den Materialien zu den Beispielen): Ausgeschlossen ist der Rückgriff auf Entscheidungsträger oder Mitarbeiter für
+    Sanktionen und Rechtsfolgen, die den Verband auf Grund dieses Gesetzes treffen, etwa auch Weisungskosten, Diversionsleistungen und
+    Verteidigungskosten (RV 994 BlgNR 22. GP S 30).
     @key 20004425/p11/t1 -/
-def vbvgRueckgriff (gegen : Gegner) (sanktionOderFolge : Bool) : Rueckgriff :=
+def vbvgRueckgriff (gegen : Gegner) (was : Anspruchsgegenstand) : Rueckgriff :=
   match gegen with
   | .sonstige => .nichtNachParagraph11
-  | _ => if sanktionOderFolge then .ausgeschlossen else .nichtNachParagraph11
+  | _ => if was = .andererSchaden then .nichtNachParagraph11 else .ausgeschlossen
 
 /-- **Satz (§ 10 Abs 2):** Beide Merkmale sind nötig; der bloße Betriebsübergang ohne gleiche Eigentümer genügt nicht. -/
 theorem vbvgNachfolge_kriterien :
@@ -118,10 +148,14 @@ theorem vbvgMehrere_nachfolger :
     vbvgFolgeZuordenbar 2 .offen = .offen := by
   decide
 
-/-- **Satz (§ 11):** Gegen Entscheidungsträger und Mitarbeiter kein Rückgriff für Sanktionen; für andere Schäden sagt § 11 nichts. -/
+/-- **Satz (§ 11):** Gegen Entscheidungsträger und Mitarbeiter kein Rückgriff für Buße, Weisungs-, Diversions- und Verteidigungskosten
+    und andere Folgen; für andere Schäden sagt § 11 nichts. -/
 theorem vbvgRueckgriff_faelle :
-    vbvgRueckgriff .entscheidungstraeger true = .ausgeschlossen ∧ vbvgRueckgriff .mitarbeiter true = .ausgeschlossen ∧
-    vbvgRueckgriff .mitarbeiter false = .nichtNachParagraph11 ∧ vbvgRueckgriff .sonstige true = .nichtNachParagraph11 := by
+    vbvgRueckgriff .entscheidungstraeger .verbandsgeldbusse = .ausgeschlossen ∧
+    vbvgRueckgriff .mitarbeiter .weisungskosten = .ausgeschlossen ∧ vbvgRueckgriff .mitarbeiter .diversionsleistung = .ausgeschlossen ∧
+    vbvgRueckgriff .mitarbeiter .verteidigungskosten = .ausgeschlossen ∧ vbvgRueckgriff .mitarbeiter .andereRechtsfolge = .ausgeschlossen ∧
+    vbvgRueckgriff .mitarbeiter .andererSchaden = .nichtNachParagraph11 ∧ vbvgRueckgriff .entscheidungstraeger .andererSchaden = .nichtNachParagraph11 ∧
+    vbvgRueckgriff .sonstige .verbandsgeldbusse = .nichtNachParagraph11 := by
   decide
 
 end AustrianLawLean.VbVG.Rechtsnachfolge

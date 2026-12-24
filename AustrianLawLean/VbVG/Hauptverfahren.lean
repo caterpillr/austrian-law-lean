@@ -8,6 +8,10 @@ import AustrianLawLean.VbVG.Geltung
 Fassung: RIS, geltende Fassung am 24. Dezember 2026. Verbandsverantwortlichkeitsgesetz (Gesetzesnummer `20004425`): § 21
 (`NOR40095485`), § 22 (`NOR40095486`), § 23 (`NOR40095489`), § 24 (`NOR40071355`), § 25 (`NOR40095492`), § 26 (`NOR40095495`).
 
+Für § 21 und § 26 sind die Fassungen vor 2008 gelesen (historisch `NOR40071352`, `NOR40071357`): § 21 Abs 2 und 3 inhaltlich gleich
+(‚Anklage‘ statt ‚Anklageschrift‘); nach § 26 Abs 2 konnte schon damals das Gericht ersuchen, die Staatsanwaltschaft nur bei
+beabsichtigtem Rücktritt nach § 19 Abs 1 Z 2 (Abs 3).
+
 Für § 23 und § 25 ist auch die Stammfassung gelesen (historisch `NOR40071354`, `NOR40071356`): Voraussetzungen und Grenzen gleich.
 
 Zitate:
@@ -45,20 +49,52 @@ Abgefragt am 24. Dezember 2026, Rechtssätze zur Norm: § 21 3 Treffer, § 22 12
 * OGH **RS0133396** (`ECLI:AT:OGH0002:2020:RS0133396`, 13Ns94/20g; 11Ns92/23b; 2023-11-29): »Wird der Antrag auf Verhängung einer Verbandsgeldbuße – gesetzmäßig (vgl § 21 Abs 2 VbVG) – gemeinsam mit der Anklage gegen eine natürliche Person (wegen jener Straftat, für die der Verband verantwortlich sein soll) eingebracht, richtet sich die Zuständigkeit für das Verbandsverfahren nach jener (§§ 36, 37 StPO) für das Verfahren gegen die natürliche Person (§ 15 Abs 1 erster Satz VbVG).«
 * OGH **RS0133645** (`ECLI:AT:OGH0002:2021:RS0133645`, 13Os3/21x (13Os4/21v); 13Os122/22y (13Os123/22w); 15Os67/22z (15Os68/22x); 13Os40/26w; 2026-07-22): »Ist das im gemeinsam geführten Hauptverfahren (§§ 15 Abs 1, 22 Abs 1 VbVG) ergangene Urteil über die natürliche Person (§ 22 Abs 1 VbVG) ein Freispruch, wird die Verbundenheit der Verfahren gerade dadurch gelöst (§ 22 Abs 3 VbVG).«
 * OGH **RS0133646** (`ECLI:AT:OGH0002:2021:RS0133646`, 13Os3/21x (13Os4/21v); 13Os9/21d; 13Os122/22y (13Os123/22w); 13Os40/26w; 2026-07-22): »Sind Gegenstand des verbundenen Hauptverfahrens (§§ 15 Abs 1, 22 Abs 1 VbVG) mehrere Taten, die ein Angeklagter begangen haben und für die der belangte Verband verantwortlich sein soll, kann das Urteil nach § 22 Abs 1 VbVG teils Schuldspruch, teils Freispruch sein. Dann hat das Urteil nach § 22 Abs 2 VbVG über die Verantwortlichkeit des belangten Verbands allein für die vom Schuldspruch umfasste(n) Tat(en) abzusprechen. In Bezug auf den Vorwurf der Verbandsverantwortlichkeit für die vom Freispruch umfasste(n) Tat(en) hingegen kommt nur noch ein selbstständiges Verfahren nach § 22 Abs 3 VbVG in Betracht.«
-  (`vbvgNachUrteil` trennt nach Schuld- und Freispruch.)
+  (`vbvgNachUrteil` rechnet je Tat.)
 * OGH **RS0143783** (`ECLI:AT:OGH0002:2026:RS0143783`, 13Os40/26w; 2026-07-22): »Beantragt der Ankläger nicht fristgerecht gemäß § 22 Abs 3 VbVG, treten die Rechtsfolgen (sogenannter) Verschweigung ein, sodass eine urteilsförmige Abweisung des Antrags auf Verhängung einer Verbandsgeldbuße (gegebenenfalls in einem "selbstständigen" Verfahren) - oder auch nur eine beschlussförmige Einstellung des Verbandsverfahrens - nicht geboten ist.«
 * OGH **RS0133675** (`ECLI:AT:OGH0002:2021:RS0133675`, 13Os128/20b; 13Os9/21d; 13Os24/21k; 13Os128/23g; 13Os10/25g; 13Os131/25a; 13Os10/26h; 2026-07-22): »Bei Kompatibilität des (angefochtenen) Verbandsurteils mit dem rechtskräftigen Schuldspruch des präsumtiven Entscheidungsträgers oder Mitarbeiters (§ 2 VbVG), also der natürlichen Person, bedeutet die Bindungswirkung dieses Schuldspruchs (RIS-Justiz RS0112232) eine Einschränkung der Anfechtungslegitimation (und der amtswegigen Überprüfbarkeit) in Bezug auf das Verbandsurteil dahin, dass die Begehung der (konkreten) mit Strafe bedrohten Handlung(en) durch die natürliche Person nicht mehr Gegenstand der Anfechtung (und der amtswegigen Prüfung) des Ausspruchs über die Verbandsverantwortlichkeit ist.«
 * OGH **RS0133674** (`ECLI:AT:OGH0002:2021:RS0133674`, 13Os128/20b; 13Os9/21d; 13Os24/21k; 11Os136/21s; 13Os45/22z; 13Os128/23g; 11Os94/25w; 13Os131/25a; 13Os10/26h; 2026-07-22): »Die Feststellungswirkung eines Schuldspruchs einer natürlichen Person erstreckt sich dann auf einen Verband, wenn dieser im Verfahren gegen die natürliche Person Parteistellung gem § 15 Abs 1 zweiter Satz VbVG, somit die Möglichkeit hatte, zu den Vorwürfen, für die er verantwortlich erklärt werden könnte, Stellung zu nehmen und das Urteil über seinen Entscheidungsträger oder Mitarbeiter – im Umfang des betreffenden Schuldspruchs – auf gleiche Weise wie dieser zu bekämpfen, und der Schuldspruch sowohl gegenüber dem Verband als auch gegenüber allen weiteren Anfechtungsberechtigten in Rechtskraft erwachsen ist.«
 * OGH **RS0135271** (`ECLI:AT:OGH0002:2024:RS0135271`, 13Os76/24m; 14Os72/24f; 2025-05-13): »Wird der Entscheidungsträger (§ 2 Abs 1 VbVG) von der wider ihn erhobenen Anklage freigesprochen und - entgegen § 22 Abs 1 (bis 3) VbVG - zugleich der Antrag auf Verhängung einer Verbandsgeldbuße (§ 21 VbVG) über den betreffenden Verband (§ 1 VbVG) abgewiesen, so ist - anders als bei Freispruch des Entscheidungsträgers in einem Urteil und nachfolgender Fällung eines Verbandsurteils (in einem "selbständigen" Verfahren) gemäß § 22 Abs 3 VbVG - bloß ein einziges Urteil entstanden.«
 * OGH **RS0135512** (`ECLI:AT:OGH0002:2025:RS0135512`, 12Os67/25g; 2025-09-17): »Einem faktischen Geschäftsführer kommt keine Außenvertretungsbefugnis für den Verband zu; er kann demnach auch keine wirksamen Prozesserklärungen für den Verband abgeben.«
 * **OGH 13Os40/26w** (22. Juli 2026) und **OGH 15Os67/22z** (29. Juni 2023) zur unterbliebenen Erklärung: siehe Spannungen.
+* OGH **RS0143782** (`ECLI:AT:OGH0002:2026:RS0143782`, 13Os40/26w; 2026-07-22): »Bei Verneinung der strafrechtlichen Verbandsverantwortlichkeit lautet das Urteil nicht auf Freispruch, sondern auf Abweisung des Antrags auf Verhängung einer Verbandsgeldbuße.«
+  (Form des Urteils über den Verband; das Modell rechnet den Ablauf, nicht den Ausspruch.)
+* OGH **RS0130506** (`ECLI:AT:OGH0002:2015:RS0130506`, 13Os1/15v, 13Os139/15p; 2015-12-18): »Der Insolvenzverwalter des belangten Verbands ist zur Ergreifung der Nichtigkeitsbeschwerde und der Berufung nicht legitimiert.«
+  (Zu § 24; die Rechtsmittelbefugnis ist nicht berechnet.)
+* OGH **RS0134214** (`ECLI:AT:OGH0002:2022:RS0134214`, 13Os45/22z u. a.; 2026-07-22): Die Subsumtion im Verbandsurteil unterstellt den haftungsbegründenden Sachverhalt unter § 3 VbVG und sagt, welche mit Strafe bedrohte Handlung die Anknüpfungstat begründet.
+  (Zu § 22 Abs 4; `vbvgNichtigNachAbs4` prüft nur, ob Straftat und Umstände genannt sind.)
+* OGH **RS0133814** (`ECLI:AT:OGH0002:2021:RS0133814`, 13Os9/21d; 2021-09-29): »Unter dem Aspekt der Verbandsverantwortlichkeit ist nicht von Bedeutung, welche (individuell bestimmte) natürliche Person, sondern, dass ein Entscheidungsträger (§ 3 Abs 2 VbVG) oder Mitarbeiter (§ 3 Abs 3 VbVG) des belangten Verbandes die Anknüpfungstat (§ 3 Abs 1 VbVG) begangen hat.«
+  (Zu § 22 Abs 4 und § 3: keine Namensnennung als Voraussetzung.)
+* OGH **RS0131120** (`ECLI:AT:OGH0002:2015:RS0131120`, 13Os139/15p u. a.; 2026-01-07): Ist ein Schuldspruch über den Entscheidungsträger oder Mitarbeiter nicht auch gegenüber dem Verband rechtskräftig, ist die Anknüpfungstat im Verfahren über das Verbandsurteil von Amts wegen zu prüfen (§ 290 StPO).
+  (Rechtsmittelprüfung, nicht berechnet.)
+* OGH **RS0130765** (`ECLI:AT:OGH0002:2016:RS0130765`, 13Os42/16z u. a.; 2025-10-07): Die Urteile gegen die natürliche Person und den Verband sind auch bei gemeinsamer Verfahrensführung getrennt auszufertigen.
+  (Zu § 22 Abs 1 und 2; die Ausfertigung ist nicht berechnet.)
+* OGH **RS0131921** (`ECLI:AT:OGH0002:2017:RS0131921`, 13Os109/17d, 12Os67/25g; 2025-09-17): »§ 270 Abs 4 StPO (Ausfertigung des Urteils in gekürzter Form) ist im Verbandsverantwortlichkeitsverfahren anwendbar.«
+  (Zu § 22 Abs 5 und § 14 Abs 1: ein Beispiel für eine geltende allgemeine Vorschrift.)
+* OGH **RS0134461** (`ECLI:AT:OGH0002:2023:RS0134461`, 13Os111/22f; 2023-06-28): Tragen die Feststellungen den Ausspruch nur für einen Teil der Anknüpfungstaten nicht, ist er insoweit materiell nichtig (§ 281 Abs 1 Z 9 oder 10 StPO iVm § 24 VbVG).
+  (Rechtsmittel, nicht berechnet.)
+
+## Befunde
+
+* **Befund:** Wird von mehreren Angeklagten wegen derselben Tat auch nur einer schuldig gesprochen, geht das Verfahren gegen die Firma ohne
+  weitere Erklärung der Anklage weiter; nur bei Freispruch aller muss die Anklage erklären (`vbvgNachUrteil_je_tat`).
+* **Befund:** Nach Freisprüchen hat die Anklage nur drei Tage Zeit; fällt der letzte Tag auf ein Wochenende, zählt der nächste Werktag
+  (`vbvgErklaerungsfrist_wochenende`).
 
 ## Spannungen
 
-* **Folge der unterbliebenen Erklärung (§ 22 Abs 3 Satz 1).** Nach RS0143783 (13Os40/26w) tritt Verschweigung ein, eine Abweisung oder
-  Einstellung ist nicht geboten. 15Os67/22z (Rz 112 ff) sah eine Abweisung des Antrags und Einstellung vor; die Erläuterungen
-  nehmen eine Rücknahme an, das Gericht spricht frei. Die Funktion `vbvgErklaerungRechtzeitig` berechnet nur den Verlust des
-  Verfolgungsrechts, nicht die Form der Folge.
+### Folge der unterbliebenen Erklärung des Anklägers
+**Art:** Gerichte
+
+**Wortlaut:** § 22 Abs 3 Satz 1 VbVG: „Im Fall des Freispruchs muss der Ankläger binnen drei Tagen bei Verlust des Verfolgungsrechts erklären, ob in einem selbstständigen Verfahren über die Verhängung einer Verbandsgeldbuße entschieden werden soll.“ (`NOR40095486`)
+
+**Rechtsprechung:** OGH RS0143783 (13Os40/26w, 22. Juli 2026): »Beantragt der Ankläger nicht fristgerecht gemäß § 22 Abs 3 VbVG, treten die Rechtsfolgen (sogenannter) Verschweigung ein, sodass eine urteilsförmige Abweisung des Antrags auf Verhängung einer Verbandsgeldbuße (gegebenenfalls in einem "selbstständigen" Verfahren) - oder auch nur eine beschlussförmige Einstellung des Verbandsverfahrens - nicht geboten ist.«
+Dagegen OGH 15Os67/22z (29. Juni 2023) Rz 112: »Gibt der Ankläger binnen dieser Frist die Erklärung nicht ab, ist der Antrag auf Verhängung einer Verbandsgeldbuße abzuweisen und das Verfahren einzustellen«.
+Die Stelle ist beiläufig: In diesem Fall lag nach Rz 113 ein Antrag der Staatsanwaltschaft vor. **Materialien:** ErläutRV 994 BlgNR 22. GP S 37 f: ‚kommt dies einer Zurückziehung der Anklage gleich, und das Gericht wird auch den Verband freizusprechen haben‘.
+
+**Modell:** `vbvgErklaerungRechtzeitig` rechnet nur den Verlust des Verfolgungsrechts, nicht die Form der Folge; dafür gibt es keinen Satz, der die Lesarten trennt.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * **Widerruf nach § 9 Abs 2 und 4 (§ 25).** § 25 nennt nur den Widerruf nach § 9 Abs 1; die Zuständigkeitsgrenzen für andere Widerrufe
   regelt er nicht.
 
@@ -103,11 +139,11 @@ inductive Antragsweg where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 2 und Abs 3 Satz 1 (seit 2008): `gemeinsamFuehrbar`: die Verfahren können nach § 15 Abs 1 gemeinsam geführt werden
-    (Wertung). `none`: vor 2008.
+/-- § 21 Abs 2 und Abs 3 Satz 1 (inhaltlich seit 2006 gleich): `gemeinsamFuehrbar`: die Verfahren können nach § 15 Abs 1 gemeinsam
+    geführt werden (Wertung). `none`: vor 2006.
     @key 20004425/p21/abs2, 20004425/p21/abs3/satz1 -/
 def vbvgAntragsweg (tag : Datum) (gemeinsamFuehrbar : Wertung) : Option Antragsweg :=
-  if !gilt .bgbl112_2007 tag then none
+  if !gilt .stamm tag then none
   else some (match gemeinsamFuehrbar with
     | .ja => .mitAnklageVerbinden
     | .nein => .selbststaendig
@@ -121,11 +157,20 @@ inductive Fortgang where
   | erklaerungAnklaeger
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 2 und 3: nach Schuld- und Freisprüchen im Urteil über die natürliche Person (bei mehreren Taten beides,
-    RS0133646).
+/-- Der Ausspruch über eine angeklagte Person zu einer Tat. -/
+inductive Ausspruch where
+  | schuldspruch
+  | freispruch
+  deriving DecidableEq, Repr
+
+/-- § 22 Abs 2 und 3, je Tat: die Aussprüche über alle angeklagten natürlichen Personen zu derselben Tat. Ein Schuldspruch, auch nur
+    einer Person, führt zum Verbandsteil (Abs 2); nur Freisprüche (ErläutRV 994 BlgNR 22. GP: ‚Freisprüchen (aller) natürlichen
+    Personen‘) verlangen die Erklärung des Anklägers (Abs 3). Mehrere Taten werden einzeln gerechnet (RS0133646). `none`: kein Ausspruch.
     @key 20004425/p22/abs2/satz1, 20004425/p22/abs2/satz2 -/
-def vbvgNachUrteil (hatSchuldspruch hatFreispruch : Bool) : List Fortgang :=
-  (if hatSchuldspruch then [.verbandsteil] else []) ++ (if hatFreispruch then [.erklaerungAnklaeger] else [])
+def vbvgNachUrteil (aussprueche : List Ausspruch) : Option Fortgang :=
+  if aussprueche.isEmpty then none
+  else if aussprueche.contains .schuldspruch then some .verbandsteil
+  else some .erklaerungAnklaeger
 
 /-- § 22 Abs 3 Satz 1: Ist die Erklärung des Anklägers rechtzeitig (drei Tage ab dem Freispruch, § 84 StPO)? Bei `false` ist das
     Verfolgungsrecht verloren.
@@ -200,11 +245,27 @@ def vbvgVerstaendigungspflicht (tag : Datum) (anlass : Anlass) : Option Stelle :
     | .ermittlungsverfahren | .einstellungDurchStaatsanwaltschaft | .ruecktrittVonVerfolgung => .staatsanwaltschaft
     | .sonstigeBeendigung => .gericht)
 
-/-- § 26 Abs 2 Satz 1 (seit 2008): Darf die Behörde um Mitwirkung an der Überwachung ersucht werden? `weisungOderMassnahme`: es geht um
-    eine Weisung oder eine Maßnahme nach § 19 Abs 1 Z 2. `none`: vor 2008.
+/-- Worum die Behörde bei der Überwachung ersucht werden soll. -/
+inductive Ueberwachungsgegenstand where
+  | weisung
+  | massnahmeParagraph19
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 26 Abs 2 Satz 1 (seit 2006): Darf diese Stelle die Behörde um Mitwirkung an der Überwachung ersuchen? `behoerdeZustaendig`: die
+    Verwaltungs- oder Aufsichtsbehörde nach Abs 1 (für den betroffenen Tätigkeitsbereich zuständig). Seit 2008 Staatsanwaltschaft oder
+    Gericht; davor das Gericht, die Staatsanwaltschaft nur, wenn sie nach § 19 Abs 1 Z 2 zurücktreten will (Abs 3 alt, `ruecktrittBeabsichtigt`),
+    für die Maßnahme. `some false`: nicht nach diesem Satz. `none`: vor 2006 oder von der alten Fassung nicht geregelt.
     @key 20004425/p26/abs2/satz1 -/
-def vbvgUeberwachungsersuchen (tag : Datum) (weisungOderMassnahme : Bool) : Option Bool :=
-  if !gilt .bgbl112_2007 tag then none else some weisungOderMassnahme
+def vbvgUeberwachungsersuchen (tag : Datum) (wer : Stelle) (behoerdeZustaendig : Bool) (gegenstand : Ueberwachungsgegenstand)
+    (ruecktrittBeabsichtigt : Bool) : Option Bool :=
+  let gedeckt := behoerdeZustaendig && decide (gegenstand ≠ .anderes)
+  if !gilt .stamm tag then none
+  else if gilt .bgbl112_2007 tag then some gedeckt
+  else match wer with
+    | .gericht => some gedeckt
+    | .staatsanwaltschaft =>
+      if ruecktrittBeabsichtigt && decide (gegenstand = .massnahmeParagraph19) then some behoerdeZustaendig else none
 
 /- @nicht-modelliert 20004425/p21/abs1/satz2: Inhalt des Antrags (Sachverhalt zusammenfassen und beurteilen), ohne eigene Rechenregel. -/
 /- @nicht-modelliert 20004425/p21/abs3/satz2: Entscheidung durch Urteil nach öffentlicher mündlicher Verhandlung; Verfahrensablauf ohne eigene Regel. -/
@@ -213,19 +274,27 @@ def vbvgUeberwachungsersuchen (tag : Datum) (weisungOderMassnahme : Bool) : Opti
 /- @nicht-modelliert 20004425/p24/t1: Verweisung auf die Rechtsmittel der StPO, auch im selbstständigen Verfahren. -/
 /- @nicht-modelliert 20004425/p26/abs2/satz2: Bloße Anmerkung im RIS (Aufhebung eines Absatzes). -/
 
-/-- **Satz (§ 21):** Vor dem Schöffen- oder Geschworenengericht Anklageschrift, sonst Strafantrag; gemeinsam Führbares wird verbunden. -/
+/-- **Satz (§ 21):** Vor dem Schöffen- oder Geschworenengericht Anklageschrift, sonst Strafantrag; gemeinsam Führbares wird verbunden,
+    schon seit 2006. -/
 theorem vbvgAntrag_faelle :
     vbvgAntragsform .landesgerichtGeschworeneOderSchoeffen = .anklageschrift ∧ vbvgAntragsform .bezirksgericht = .strafantrag ∧
     vbvgAntragsweg ⟨2024, 1, 1⟩ .ja = some .mitAnklageVerbinden ∧ vbvgAntragsweg ⟨2024, 1, 1⟩ .nein = some .selbststaendig ∧
-    vbvgAntragsweg ⟨2007, 12, 31⟩ .ja = none := by
+    vbvgAntragsweg ⟨2007, 12, 31⟩ .ja = some .mitAnklageVerbinden ∧ vbvgAntragsweg ⟨2005, 12, 31⟩ .ja = none := by
   decide
 
-/-- **Satz (§ 22):** Freispruch löst die Erklärungspflicht aus; teils Schuld-, teils Freispruch beides. -/
-theorem vbvgNachUrteil_faelle :
-    vbvgNachUrteil true false = [.verbandsteil] ∧ vbvgNachUrteil false true = [.erklaerungAnklaeger] ∧
-    vbvgNachUrteil true true = [.verbandsteil, .erklaerungAnklaeger] ∧ vbvgNachUrteil false false = [] ∧
-    vbvgNichtigNachAbs4 true true false = true ∧ vbvgNichtigNachAbs4 true true true = false ∧
-    vbvgNichtigNachAbs4 false false false = false := by
+/-- **Satz (§ 22 Abs 2, 3):** Je Tat: ein Schuldspruch genügt, nur Freisprüche verlangen die Erklärung; teils Schuld-, teils Freispruch
+    in verschiedenen Taten führt zu beidem. -/
+theorem vbvgNachUrteil_je_tat :
+    vbvgNachUrteil [.schuldspruch] = some .verbandsteil ∧ vbvgNachUrteil [.freispruch] = some .erklaerungAnklaeger ∧
+    vbvgNachUrteil [.freispruch, .schuldspruch] = some .verbandsteil ∧ vbvgNachUrteil [.freispruch, .freispruch] = some .erklaerungAnklaeger ∧
+    vbvgNachUrteil [] = none ∧
+    [[.schuldspruch], [.freispruch]].map vbvgNachUrteil = [some .verbandsteil, some .erklaerungAnklaeger] := by
+  decide
+
+/-- **Satz (§ 22 Abs 4):** Nichtig nur bei Verurteilung, der Straftat oder Umstände fehlen. -/
+theorem vbvgNichtig_faelle :
+    vbvgNichtigNachAbs4 true true false = true ∧ vbvgNichtigNachAbs4 true false true = true ∧
+    vbvgNichtigNachAbs4 true true true = false ∧ vbvgNichtigNachAbs4 false false false = false := by
   decide
 
 /-- **Satz (§ 22 Abs 3, § 84 StPO):** Freispruch am Donnerstag, 3. Dezember 2026: Die drei Tage enden am Sonntag und verschieben sich
@@ -264,7 +333,16 @@ theorem vbvgVerstaendigung_faelle :
     vbvgVerstaendigungspflicht ⟨2024, 1, 1⟩ .ermittlungsverfahren = some .staatsanwaltschaft ∧
     vbvgVerstaendigungspflicht ⟨2024, 1, 1⟩ .sonstigeBeendigung = some .gericht ∧
     vbvgVerstaendigungspflicht ⟨2007, 12, 31⟩ .sonstigeBeendigung = none ∧
-    vbvgUeberwachungsersuchen ⟨2024, 1, 1⟩ true = some true ∧ vbvgUeberwachungsersuchen ⟨2007, 12, 31⟩ true = none := by
+    vbvgUeberwachungsersuchen ⟨2024, 1, 1⟩ .staatsanwaltschaft true .weisung false = some true ∧
+    vbvgUeberwachungsersuchen ⟨2024, 1, 1⟩ .gericht true .massnahmeParagraph19 false = some true ∧
+    vbvgUeberwachungsersuchen ⟨2024, 1, 1⟩ .gericht false .weisung false = some false ∧
+    vbvgUeberwachungsersuchen ⟨2024, 1, 1⟩ .gericht true .anderes false = some false ∧
+    vbvgUeberwachungsersuchen ⟨2007, 12, 31⟩ .gericht true .weisung false = some true ∧
+    vbvgUeberwachungsersuchen ⟨2007, 12, 31⟩ .staatsanwaltschaft true .massnahmeParagraph19 true = some true ∧
+    vbvgUeberwachungsersuchen ⟨2007, 12, 31⟩ .staatsanwaltschaft true .massnahmeParagraph19 false = none ∧
+    vbvgUeberwachungsersuchen ⟨2007, 12, 31⟩ .staatsanwaltschaft true .weisung true = none ∧
+    vbvgUeberwachungsersuchen ⟨2007, 12, 31⟩ .staatsanwaltschaft false .massnahmeParagraph19 true = some false ∧
+    vbvgUeberwachungsersuchen ⟨2005, 12, 31⟩ .gericht true .weisung false = none := by
   decide
 
 end AustrianLawLean.VbVG.Hauptverfahren

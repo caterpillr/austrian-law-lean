@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.VbVG.Geltung
+import AustrianLawLean.StPO.OertlicheZustaendigkeit
 
 /-!
 # Verfahren gegen Verbände (§§ 13 bis 17 VbVG)
@@ -43,8 +44,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026, Rechtssätze zur Norm: § 13 0 Treffer, § 14 5, § 15 10, § 16 1, § 17 0.
-* OGH **RS0143782** (`ECLI:AT:OGH0002:2026:RS0143782`, 13Os40/26w; 2026-07-22): »Bei Verneinung der strafrechtlichen Verbandsverantwortlichkeit lautet das Urteil nicht auf Freispruch, sondern auf Abweisung des Antrags auf Verhängung einer Verbandsgeldbuße.«
-* OGH **RS0130506** (`ECLI:AT:OGH0002:2015:RS0130506`, 13Os1/15v; 13Os139/15p; 2015-12-18): »Der Insolvenzverwalter des belangten Verbands ist zur Ergreifung der Nichtigkeitsbeschwerde und der Berufung nicht legitimiert.«
+* OGH **RS0133395** (`ECLI:AT:OGH0002:2020:RS0133395`, 13Ns94/20g u. a.; 2026-07-22): »Das – grundsätzliche (vgl § 15 Abs 2 erster Satz VbVG) – Gebot, „die Hauptverfahren“ „gemeinsam zu führen“ (§ 15 Abs 1 erster Satz VbVG), besteht dann, wenn der Antrag auf Verhängung einer Verbandsgeldbuße gemäß § 21 Abs 2 VbVG mit der Anklage einer natürlichen Person wegen jener Straftat verbunden ist, für die der Verband verantwortlich (§ 3 VbVG) sein soll.«
+  (Trägt `vbvgFuehrung`: im Hauptverfahren setzt die gemeinsame Führung den verbundenen Antrag voraus.)
+* OGH **RS0133393** (`ECLI:AT:OGH0002:2020:RS0133393`, 13Ns94/20g, 11Ns92/23b; 2023-11-29): »In gemäß § 15 Abs 1 erster Satz VbVG gemeinsam geführten Verfahren kommt das Recht, Einspruch gegen die Anklageschrift zu erheben, nach §§ 15 Abs 1 zweiter Satz, 14 Abs 1 VbVG iVm §§ 212, 213 Abs 2 erster Satz StPO auch dem belangten Verband zu.«
+  (Parteirecht nach § 15 Abs 1 Satz 2; die einzelnen Rechte sind nicht berechnet.)
 * OGH **RS0133815** (`ECLI:AT:OGH0002:2021:RS0133815`, 13Os9/21d; 13Ns47/22y; 13Ns23/24x; 2024-05-22): »Zulässige Trennung gemeinsam geführter Hauptverfahren erfolgt 1. soweit Konnexität im Sinn des § 37 StPO besteht analog § 27 StPO und 2. soweit Konnexität im Sinn des § 15 Abs 1 VbVG besteht gemäß § 15 Abs 2 erster Satz VbVG.«
 * OGH **RS0133157** (`ECLI:AT:OGH0002:2020:RS0133157`, 15Os92/19x (15Os17/20v, 15Os18/20s, 15Os19/20p); 13Ns94/20g; 2020-12-09): »Die Anordnung des § 21 Abs 2 VbVG und die entsprechenden Zuständigkeitsnormen des § 15 VbVG greifen nur, wenn Anklage gegen eine natürliche Person und ein entsprechender Antrag gegen einen Verband tatsächlich eingebracht werden. Eine zwingende Verbindung des Antrags auf Verhängung einer Verbandsgeldbuße mit einer Anklage gegen eine natürliche Person findet weder im Wortlaut noch im Gesetzeszweck eine Grundlage.«
   (`vbvgFuehrung` setzt voraus, dass gegen beide ein Verfahren geführt wird; im Hauptverfahren erst mit beiden Einbringungen.)
@@ -53,20 +56,36 @@ Abgefragt am 24. Dezember 2026, Rechtssätze zur Norm: § 13 0 Treffer, § 14 5,
 * **OGH 12Os67/25g** (17. September 2025): Eine faktische Entscheidungsträgerin oder ein faktischer Entscheidungsträger ist nach § 17
   als Beschuldigte zu laden und zu vernehmen; der Verband handelt durch seine zur Vertretung nach außen berufenen Personen.
 
+## Befunde
+
+* **Befund:** Wird gegen eine Firma allein verhandelt, kommt es zuerst darauf an, wo die Tat begangen wurde, nicht wo die Firma ihren Sitz
+  hat; der Sitz zählt erst, wenn kein Tat- oder Erfolgsort im Inland feststeht (`vbvgTatort_vor_sitz`).
+* **Befund:** Stehen Firma und Verdächtiger gemeinsam vor derselben Stelle, bestimmt sich die Zuständigkeit nur nach der verdächtigen Person
+  (`vbvgZustaendigkeit_gemeinsam_wie_person`).
+
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Verdacht in § 17 Abs 1.** „Die Entscheidungsträger des Verbandes sowie jene Mitarbeiter, die im Verdacht stehen, …“: Grammatisch
   bezieht sich der Relativsatz auf die Mitarbeiter. Die Erläuterungen (RV 994 BlgNR 22. GP) nennen als Beschuldigte sämtliche
   Entscheidungsträger und die verdächtigen oder verurteilten Mitarbeiter. `vbvgAlsBeschuldigter` folgt dem.
 * **§ 16 Abs 1 nennt § 201 Abs 1 und § 203 Abs 1 StPO.** § 201 Abs 1 regelt den Rücktritt selbst und nennt keine Mitteilung; § 203 Abs 1
   erwähnt eine Verständigung über den vorläufigen Rücktritt. Die Aufzählung wird wie geschrieben übernommen.
+* **§ 15 Abs 2 Satz 3 gegen § 25 Abs 3 StPO.** Ergibt sich aus Tat-, Erfolgsort, Sitz und Betrieb keine Zuständigkeit, nennt Satz 3 die
+  Staatsanwaltschaft Wien; § 25 Abs 3 StPO lässt die zuerst unterrichtete Staatsanwaltschaft vorläufig führen. Ob Satz 3 auch diese
+  Zwischenlösung verdrängt, sagt der Wortlaut nicht; `vbvgZustaendigkeit` gibt dann `offen`.
 
 **Annahmen:** Die Wertungen (Verdacht auf Grund bestimmter Tatsachen, Voraussetzungen des § 27 StPO) sind Eingaben. Bei § 12 Abs 1 und
-§ 14 Abs 1 entscheidet die Wertung, ob eine Vorschrift ausschließlich auf natürliche Personen anwendbar ist.
+§ 14 Abs 1 entscheidet die Wertung, ob eine Vorschrift ausschließlich auf natürliche Personen anwendbar ist. Beim getrennt geführten
+Verfahren tritt der Sitz, sonst der Betrieb oder die Niederlassung, an die Stelle von Wohnsitz oder Aufenthalt (Erläuterungen RV 994
+BlgNR 22. GP S 32: eine Änderung ist ‚nur insofern erforderlich‘, als daran angeknüpft wird); ein Betretungsort eines Verbandes kommt
+nicht in Betracht. Sonderzuständigkeiten (§ 36 Abs 3 letzter Satz StPO) sind nicht berechnet; ebenso nicht § 37 StPO bei mehreren
+natürlichen Personen (`StPO.OertlicheZustaendigkeit.fuehrendeGerichte`).
 
 ## Nicht modelliert
 
-Der Inhalt der StPO-Vorschriften, auf die verwiesen wird (§ 71, §§ 25 bis 27, 36, 37, 455 StPO); Rechte des Beschuldigten im
+Der Inhalt der StPO-Vorschriften, auf die verwiesen wird (§ 71, §§ 26, 27, 37, 455 StPO); Rechte des Beschuldigten im
 Einzelnen; die Einordnung als Strafsache für GOG, StAG und Geschäftsordnung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -76,7 +95,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.VbVG.Verfahren
 
-open Grundlagen Grundlagen.Wertung Geltung
+open Grundlagen Grundlagen.Wertung Geltung StPO.ZustaendigkeitStaatsanwaltschaft StPO.OertlicheZustaendigkeit
 
 /-- § 13 Abs 1 Satz 1: Muss die Staatsanwaltschaft ermitteln oder einen Antrag auf Geldbuße einbringen? `verdacht`: auf Grund
     bestimmter Tatsachen ergibt sich der Verdacht der Verantwortlichkeit (Wertung); `vonAmtsWegen`: die Straftat ist von Amts wegen
@@ -85,9 +104,8 @@ open Grundlagen Grundlagen.Wertung Geltung
 def vbvgVerfolgungspflicht (verdacht : Wertung) (vonAmtsWegen : Bool) : Wertung :=
   Wertung.und (Wertung.ofBool vonAmtsWegen) verdacht
 
-/-- § 13 Abs 2 (seit 1. Jänner 2008): Ist die Straftat nur auf Verlangen des Opfers zu verfolgen, ist § 71 StPO anzuwenden.
-    `false`: keine solche Straftat. `none`: vor 2008 (andere Fassung).
-    @key 20004425/p13/abs2 -/
+/-- **Stichtagsfunktion** zu § 13 Abs 2 (seit 1. Jänner 2008): Der Satz verweist nur auf § 71 StPO und nennt außer dem Antragsdelikt keine
+    Voraussetzung. `false`: kein solches Delikt. `none`: vor 2008 (andere Fassung). -/
 def vbvgPrivatanklage (tag : Datum) (nurAufVerlangen : Bool) : Option Bool :=
   if gilt .bgbl112_2007 tag then some nurAufVerlangen else none
 
@@ -151,25 +169,70 @@ def vbvgFuehrung (tag : Datum) (beideAnhaengig : Bool) (voraussetzungenP27 : Wer
       | .nein => .gemeinsam
       | .offen => .offen)
 
-/-- Die Anknüpfung der Zuständigkeit für das getrennt geführte Verfahren gegen den Verband. -/
-inductive Anknuepfung where
-  | sitz
-  | betriebOderNiederlassung
+/-- Die Zuständigkeit für das Verfahren gegen den Verband bei getrennter Führung. Die Zahl ist der Sprengel. -/
+inductive Zustaendigkeit where
+  | tatort (sprengel : Nat)
+  | erfolgsort (sprengel : Nat)
+  | sitz (sprengel : Nat)
+  | betriebOderNiederlassung (sprengel : Nat)
   /-- Staatsanwaltschaft Wien (Ermittlung). -/
   | staWien
   /-- Landesgericht für Strafsachen Wien oder Bezirksgericht Innere Stadt Wien (Hauptverfahren). -/
   | gerichtWien
+  /-- Vorläufige Führung nach § 25 Abs 3 StPO oder Staatsanwaltschaft Wien. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 Satz 2 und 3 (seit 2008), bei getrennter Führung: Sitz, sonst Betrieb oder Niederlassung im Inland, sonst Wien.
-    `none`: vor 2008.
+/-- Der Verband an der Stelle von Wohnsitz oder Aufenthalt: Sitz im Inland, sonst Betrieb oder Niederlassung; ein Betretungsort
+    kommt bei ihm nicht in Betracht. -/
+def vbvgVerbandsAnknuepfung (ausfuehrungsort erfolgsort sitz betriebOderNiederlassung : Ort) : Anknuepfung :=
+  { ausfuehrungsort := ausfuehrungsort, erfolgsort := erfolgsort,
+    wohnsitzOderAufenthalt := match sitz with
+      | .imSprengel s => .imSprengel s
+      | _ => betriebOderNiederlassung,
+    betretungsort := .nichtFeststellbar }
+
+/-- Der Anknüpfungsgrund der StPO, übersetzt für den Verband. -/
+def vbvgNachGrund (sitz : Ort) (sprengel : Nat) : Grund → Zustaendigkeit
+  | .ausfuehrungsort => .tatort sprengel
+  | .erfolgsort => .erfolgsort sprengel
+  | .wohnsitzOderAufenthalt => match sitz with
+    | .imSprengel _ => .sitz sprengel
+    | _ => .betriebOderNiederlassung sprengel
+  | .betretungsort | .zuvorkommen | .generalprokuratur => .offen
+
+/-- § 15 Abs 2 Satz 2 und 3 (seit 2008), bei getrennter Führung: §§ 25 und 36 Abs 3 StPO, wobei Sitz, sonst Betrieb oder
+    Niederlassung, an die Stelle von Wohnsitz oder Aufenthalt tritt. Tat- und Erfolgsort gehen also vor. Ergibt sich keine inländische
+    Zuständigkeit, ist es Wien. Im Ermittlungsverfahren bleibt neben Wien die vorläufige Führung nach § 25 Abs 3 StPO
+    (`offen`, siehe Spannungen). `erfolgsdelikt`: der Erfolgsort zählt im Hauptverfahren nur dann (`StPO` RS0127317). `none`: vor 2008.
     @key 20004425/p15/abs2/satz2, 20004425/p15/abs2/satz3 -/
-def vbvgZustaendigkeit (tag : Datum) (sitzInland betriebOderNiederlassungInland : Bool) (stufe : Stufe) : Option Anknuepfung :=
+def vbvgZustaendigkeit (tag : Datum) (stufe : Stufe) (erfolgsdelikt : Bool) (ausfuehrungsort erfolgsort sitz betriebOderNiederlassung : Ort)
+    (inlaendischeGerichtsbarkeit : Bool) (zuerstKenntnis : Option Nat) : Option Zustaendigkeit :=
   if !gilt .bgbl112_2007 tag then none
-  else some (if sitzInland then .sitz else if betriebOderNiederlassungInland then .betriebOderNiederlassung
-    else match stufe with
-      | .ermittlung => .staWien
-      | .haupt => .gerichtWien)
+  else
+    let a := vbvgVerbandsAnknuepfung ausfuehrungsort erfolgsort sitz betriebOderNiederlassung
+    some (match stufe with
+      | .ermittlung =>
+        let z := ermittlungszustaendigkeit a inlaendischeGerichtsbarkeit zuerstKenntnis
+        match z.staatsanwaltschaft, z.grund with
+        | some s, g => vbvgNachGrund sitz s g
+        | none, _ => .staWien
+      | .haupt =>
+        let o := ortHauptverfahren erfolgsdelikt a 0
+        match o.grund with
+        | some g => vbvgNachGrund sitz o.gericht g
+        | none => .gerichtWien)
+
+/-- § 15 Abs 1 Satz 1 (seit 2008), RS0133396: Werden die Verfahren gemeinsam geführt, begründet die Zuständigkeit für die natürliche
+    Person auch die für den Verband. Gerechnet nach §§ 25 und 36 Abs 3 StPO mit den Orten der Person. `some none`: Ermittlungsverfahren,
+    die Generalprokuratur bestimmt die Staatsanwaltschaft. `none`: vor 2008.
+    @key 20004425/p15/abs1/satz1 -/
+def vbvgZustaendigkeitGemeinsam (tag : Datum) (stufe : Stufe) (erfolgsdelikt : Bool) (person : Anknuepfung)
+    (inlaendischeGerichtsbarkeit : Bool) (zuerstKenntnis : Option Nat) (sitzAnklagendeStaatsanwaltschaft : Nat) : Option (Option Nat) :=
+  if !gilt .bgbl112_2007 tag then none
+  else some (match stufe with
+    | .ermittlung => (ermittlungszustaendigkeit person inlaendischeGerichtsbarkeit zuerstKenntnis).staatsanwaltschaft
+    | .haupt => some (ortHauptverfahren erfolgsdelikt person sitzAnklagendeStaatsanwaltschaft).gericht)
 
 /-- Die Schriftstücke, die § 16 Abs 1 nennt, und andere. -/
 inductive Schriftstueck where
@@ -192,10 +255,11 @@ def vbvgEigeneHaendeOrgan (tag : Datum) : Schriftstueck → Option Bool
   | _ => if gilt .stamm tag then some true else none
 
 /-- § 16 Abs 2 Satz 1: Hat das Gericht dem Verband von Amts wegen einen Verteidiger beizugeben? `verdacht`: je Mitglied des zur
-    Vertretung nach außen befugten Organs, ob es selbst im Verdacht steht. Bei leerer Liste (kein Organ) offen.
+    Vertretung nach außen befugten Organs, ob es selbst im Verdacht steht (Wertung). Bei leerer Liste (kein Organ) offen.
     @key 20004425/p16/abs2/satz1 -/
-def vbvgAmtsverteidiger (verdacht : List Bool) : Wertung :=
-  if verdacht.isEmpty then .offen else Wertung.ofBool (verdacht.all id)
+def vbvgAmtsverteidiger : List Wertung → Wertung
+  | [] => .offen
+  | w :: ws => ws.foldl Wertung.und w
 
 /-- § 16 Abs 2 Satz 3: Die Bestellung endet mit dem Einschreiten eines Vertreters oder eines gewählten Verteidigers.
     @key 20004425/p16/abs2/satz3 -/
@@ -239,6 +303,7 @@ inductive Belehrung where
 def vbvgFehlendeBelehrungen (erteilt : List Belehrung) : List Belehrung :=
   [.tatvorwurf, .schweigerecht, .verteidiger, .verwendung].filter (fun b => !erteilt.contains b)
 
+/- @nicht-modelliert 20004425/p13/abs2: Reine Verweisung auf § 71 StPO ohne weitere Voraussetzung; `vbvgPrivatanklage` rechnet nur den Stichtag. -/
 /- @nicht-modelliert 20004425/p13/abs1/satz2: Stellt den Verband einem Beschuldigten gleich; die einzelnen Rechte stehen in der StPO. -/
 /- @nicht-modelliert 20004425/p14/abs2/satz1: Einordnung als Strafsachen für Gerichtsorganisation, ohne eigene Regel. -/
 /- @nicht-modelliert 20004425/p14/abs2/satz2: Fortsetzung desselben Satzes (I. und II. Instanz), ohne eigene Regel. -/
@@ -263,13 +328,45 @@ theorem vbvgBegriffe_stichtage :
     vbvgVerfahrensvorschriftGilt false .nein = .ja ∧ vbvgVerfahrensvorschriftGilt false .ja = .nein := by
   decide
 
-/-- **Satz (§ 15):** Die Kette Sitz, Betrieb oder Niederlassung, Wien; getrennte Führung nur bei § 27 StPO. -/
+/-- **Satz (§ 15):** Die Kette Tatort, Erfolgsort, Sitz, Betrieb oder Niederlassung, Wien; getrennte Führung nur bei § 27 StPO; gemeinsam
+    geführt folgt die Zuständigkeit der natürlichen Person. -/
 theorem vbvgZustaendigkeit_kette :
-    vbvgZustaendigkeit ⟨2024, 1, 1⟩ true true .haupt = some .sitz ∧
-    vbvgZustaendigkeit ⟨2024, 1, 1⟩ false true .haupt = some .betriebOderNiederlassung ∧
-    vbvgZustaendigkeit ⟨2024, 1, 1⟩ false false .ermittlung = some .staWien ∧
-    vbvgZustaendigkeit ⟨2024, 1, 1⟩ false false .haupt = some .gerichtWien ∧
-    vbvgZustaendigkeit ⟨2007, 12, 31⟩ true true .haupt = none ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .haupt true (.imSprengel 1) (.imSprengel 2) (.imSprengel 3) (.imSprengel 4) true none = some (.tatort 1) ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .haupt true .imAusland (.imSprengel 2) (.imSprengel 3) (.imSprengel 4) true none = some (.erfolgsort 2) ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .haupt false .imAusland (.imSprengel 2) (.imSprengel 3) (.imSprengel 4) true none = some (.sitz 3) ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .ermittlung false .imAusland (.imSprengel 2) (.imSprengel 3) (.imSprengel 4) true none = some (.erfolgsort 2) ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .haupt true .imAusland .imAusland .imAusland (.imSprengel 4) true none = some (.betriebOderNiederlassung 4) ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .ermittlung true .nichtFeststellbar .nichtFeststellbar (.imSprengel 3) .nichtFeststellbar true (some 7) = some (.sitz 3) ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .ermittlung true .imAusland .imAusland .imAusland .nichtFeststellbar true none = some .staWien ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .ermittlung true .imAusland .imAusland .imAusland .nichtFeststellbar true (some 7) = some .offen ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .ermittlung true .imAusland .imAusland .imAusland .nichtFeststellbar false (some 7) = some .staWien ∧
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ .haupt true .imAusland .imAusland .imAusland .nichtFeststellbar true (some 7) = some .gerichtWien ∧
+    vbvgZustaendigkeit ⟨2007, 12, 31⟩ .haupt true (.imSprengel 1) .imAusland .imAusland .imAusland true none = none := by
+  decide
+
+/-- **Satz (§ 15 Abs 1):** Gemeinsam geführt: Die Zuständigkeit ist die nach den Orten der natürlichen Person, hier Tatort bzw. Wohnsitz,
+    und ohne jeden Ort bestimmt im Ermittlungsverfahren die Generalprokuratur. -/
+theorem vbvgZustaendigkeit_gemeinsam_wie_person :
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .ermittlung true ⟨.imSprengel 1, .imSprengel 2, .imSprengel 3, .imSprengel 4⟩ true none 9 = some (some 1) ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .haupt true ⟨.imAusland, .imAusland, .imSprengel 3, .imSprengel 4⟩ true none 9 = some (some 3) ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .ermittlung true ⟨.imAusland, .imAusland, .imAusland, .nichtFeststellbar⟩ true none 9 = some none ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .haupt true ⟨.imAusland, .imAusland, .imAusland, .nichtFeststellbar⟩ true none 9 = some (some 9) ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .ermittlung true ⟨.imAusland, .imAusland, .imAusland, .nichtFeststellbar⟩ true (some 7) 9 = some (some 7) ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .ermittlung true ⟨.imAusland, .imAusland, .imAusland, .nichtFeststellbar⟩ false (some 7) 9 = some none ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .haupt true ⟨.imAusland, .imSprengel 2, .imSprengel 3, .imSprengel 4⟩ true none 9 = some (some 2) ∧
+    vbvgZustaendigkeitGemeinsam ⟨2024, 1, 1⟩ .haupt false ⟨.imAusland, .imSprengel 2, .imSprengel 3, .imSprengel 4⟩ true none 9 = some (some 3) ∧
+    vbvgZustaendigkeitGemeinsam ⟨2007, 12, 31⟩ .haupt true ⟨.imSprengel 1, .imAusland, .imAusland, .imAusland⟩ true none 9 = none := by
+  decide
+
+/-- **Satz (§ 15 Abs 2 Satz 2):** Steht ein Tatort im Inland fest, ist er maßgebend, gleich wo Sitz und Betrieb liegen. -/
+theorem vbvgTatort_vor_sitz (stufe : Stufe) (e : Bool) (s : Nat) (erfolg sitz betrieb : Ort) (g : Bool) (z : Option Nat) :
+    vbvgZustaendigkeit ⟨2024, 1, 1⟩ stufe e (.imSprengel s) erfolg sitz betrieb g z = some (.tatort s) := by
+  have h : gilt .bgbl112_2007 ⟨2024, 1, 1⟩ = true := by decide
+  cases stufe <;> cases e <;>
+    simp [vbvgZustaendigkeit, h, vbvgVerbandsAnknuepfung, ermittlungszustaendigkeit, ortNachAbs1, ortHauptverfahren, anknuepfungDerTat, vbvgNachGrund]
+
+/-- **Satz (§ 15 Abs 2 Satz 1):** Getrennte Führung ist nur zulässig, nicht vorgeschrieben. -/
+theorem vbvgFuehrung_faelle :
     vbvgFuehrung ⟨2024, 1, 1⟩ true .nein = some .gemeinsam ∧ vbvgFuehrung ⟨2024, 1, 1⟩ true .ja = some .getrenntZulaessig ∧
     vbvgFuehrung ⟨2024, 1, 1⟩ false .nein = some .nichtNachParagraph15 ∧ vbvgFuehrung ⟨2024, 1, 1⟩ true .offen = some .offen := by
   decide
@@ -281,7 +378,8 @@ theorem vbvgZustellung_faelle :
     vbvgEigeneHaendeOrgan ⟨2007, 12, 31⟩ .diversionsmitteilung = some false ∧
     vbvgEigeneHaendeOrgan ⟨2008, 1, 1⟩ .diversionsmitteilung = some true ∧ vbvgEigeneHaendeOrgan ⟨2005, 1, 1⟩ .antragGeldbusse = none ∧
     vbvgEigeneHaendeOrgan ⟨2005, 1, 1⟩ .anderes = none ∧ vbvgEigeneHaendeOrgan ⟨2005, 1, 1⟩ .diversionsmitteilung = none ∧
-    vbvgAmtsverteidiger [true, true] = .ja ∧ vbvgAmtsverteidiger [true, false] = .nein ∧ vbvgAmtsverteidiger [] = .offen ∧
+    vbvgAmtsverteidiger [.ja, .ja] = .ja ∧ vbvgAmtsverteidiger [.ja, .nein] = .nein ∧ vbvgAmtsverteidiger [.offen, .nein] = .nein ∧
+    vbvgAmtsverteidiger [.ja, .offen] = .offen ∧ vbvgAmtsverteidiger [] = .offen ∧
     vbvgBestellungEndet false true = true ∧ vbvgBestellungEndet false false = false ∧
     vbvgBekanntgabeAnNachfolger true .ja = .ja ∧ vbvgBekanntgabeAnNachfolger false .ja = .nein := by
   decide

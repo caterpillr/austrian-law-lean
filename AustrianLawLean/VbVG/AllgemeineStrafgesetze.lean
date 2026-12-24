@@ -7,6 +7,9 @@ import AustrianLawLean.StGB.Verjaehrungsablauf
 Fassung: RIS, geltende Fassung am 24. Dezember 2026. Verbandsverantwortlichkeitsgesetz (Gesetzesnummer `20004425`): § 12
 (`NOR40071343`).
 
+Materialien: RV 994 BlgNR 22. GP, S 30 (gelesen am 24. Dezember 2026): §§ 3 bis 9 VbVG verdrängen die entsprechenden Bestimmungen des
+Allgemeinen Teils, ‚namentlich die §§ 4, 12 bis 16, 19, 43, 43a, 50, 51, 53 und 55 StGB‘.
+
 Zitate:
 * **§ 12 Abs 1 VbVG:** „Im Übrigen gelten die allgemeinen Strafgesetze auch für Verbände, soweit sie nicht ausschließlich auf natürliche Personen anwendbar sind.“
 * **§ 12 Abs 2 VbVG:** „Macht das Gesetz die Geltung österreichischer Strafgesetze für im Ausland begangene Taten vom Wohnsitz oder Aufenthalt des Täters im Inland oder von dessen österreichischer Staatsbürgerschaft abhängig, so ist für Verbände der Sitz des Verbandes oder der Ort des Betriebes oder der Niederlassung maßgebend.“
@@ -21,7 +24,16 @@ Abgefragt am 24. Dezember 2026, Rechtssätze zu § 12 VbVG:
   Die Verjährung des Verbandes und der natürlichen Person läuft also getrennt; die Fristberechnung hier betrifft die
   Vollstreckbarkeit der Geldbuße.
 
+## Befunde
+
+* **Befund:** Eine Geldbuße bis 50 Tagessätze verjährt nach fünf, ab 51 nach zehn und ab 101 nach fünfzehn Jahren
+  (`vbvgVollstreckungsfrist_grenzen`).
+* **Befund:** Stellt ein Gesetz bei Taten im Ausland auf den Wohnsitz ab, genügt beim Verband Sitz, Betrieb oder Niederlassung im
+  Inland (`vbvgGeltung_faelle`).
+
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Sitz, Betrieb oder Niederlassung (Abs 2).** Das Gesetz nennt sie mit „oder“, ohne Rangfolge; § 15 Abs 2 stellt dagegen auf den Sitz
   ab und nur ohne inländischen Sitz auf Betrieb oder Niederlassung. `vbvgInlandsbezug` lässt jeden der drei Orte im Inland genügen.
@@ -31,8 +43,9 @@ Abgefragt am 24. Dezember 2026, Rechtssätze zu § 12 VbVG:
 
 ## Nicht modelliert
 
-Welche einzelnen Vorschriften des StGB ausschließlich auf natürliche Personen anwendbar sind; nach den Erläuterungen verdrängen §§ 3 bis 9
-VbVG mehrere Vorschriften, das Modell entscheidet das nicht im Einzelnen. Die Verjährung der Strafbarkeit (§ 57 StGB).
+Welche einzelnen Vorschriften des StGB ausschließlich auf natürliche Personen anwendbar sind; die nach den Erläuterungen durch §§ 3
+bis 9 VbVG verdrängten Bestimmungen (§§ 4, 12 bis 16, 19, 43, 43a, 50, 51, 53, 55 StGB) entscheidet das Modell nicht im Einzelnen
+(`imVbVGGeregelt` ist Eingabe). Die Verjährung der Strafbarkeit (§ 57 StGB).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,7 +86,7 @@ theorem vbvgVollstreckungsfrist_grenzen :
   decide
 
 /-- **Satz (Abs 3, §§ 59, 60 StGB):** Bei 80 Tagessätzen ist es zehn Jahre ab der Rechtskraft (oder dem Ende der Unterbrechung), dazu
-    die nicht eingerechneten Tage. -/
+    die nicht eingerechneten Tage. Ausgewiesen: bloßes Ausrollen der Definition (`rfl`), kein Schlüsselsatz. -/
 theorem vbvgVollstreckbarBis_80 (rechtskraft : Datum) (tage : Nat) :
     vbvgVollstreckbarBis 80 rechtskraft none tage = some (Datum.plusTage (Datum.plusJahre rechtskraft 10) tage) := rfl
 
