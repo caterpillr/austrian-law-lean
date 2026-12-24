@@ -79,10 +79,10 @@ theorem frage_kostenvorschuss_glaeubiger :
   decide +kernel
 
 /-- **Frage:** Ich habe als Angestellte zu viele Schulden und will in Privatkonkurs. Zu welchem Gericht muss ich, und was kostet das?
-    **Antwort:** Ohne Unternehmen ist das Bezirksgericht an Ihrem gewöhnlichen Aufenthalt zuständig, also meist an Ihrem Wohnort (§§ 63, 182 Insolvenzordnung). Es zählt der Tag, an dem Ihr Antrag bei Gericht einlangt; ein späterer Umzug ändert nichts.
-    Fehlt Ihnen das Geld für die Kosten, ist das meist kein Hindernis: Sie legen ein Vermögensverzeichnis und einen Zahlungsplan vor und zeigen, dass Ihr Einkommen die Kosten voraussichtlich deckt (§ 183). Gehen Sie zuerst zur staatlich anerkannten Schuldenberatung. Sie hilft kostenlos beim Antrag und kann Sie vor Gericht vertreten. -/
+    **Antwort:** Zuständig ist ohne Unternehmen das Bezirksgericht an Ihrem gewöhnlichen Aufenthalt, also meist an Ihrem Wohnort (§§ 63, 182 Insolvenzordnung). Es zählt der Tag, an dem Ihr Antrag bei Gericht einlangt; ein späterer Umzug ändert nichts.
+    Fehlt Ihnen das Geld für die Kosten, ist das meist kein Hindernis: Legen Sie ein genaues Vermögensverzeichnis vor, sind Ihre Verhältnisse überschaubar und drohen den Gläubigern keine Nachteile, wenn Sie Ihr Vermögen selbst verwalten, kommt es auf die Kosten nicht an (§ 183b). Sonst brauchen Sie auch einen Zahlungsplan und müssen zeigen, dass Ihr Einkommen die Kosten voraussichtlich deckt (§ 183). Gehen Sie zuerst zur staatlich anerkannten Schuldenberatung; sie hilft kostenlos und kann Sie vor Gericht vertreten. -/
 theorem frage_privatkonkurs_welches_gericht :
-    Insolvenzgericht.gericht .natuerlichePerson false false false = some .bezirksgericht ∧ Kostendeckung.naechsterSchritt false (.mensch ⟨.ja, .ja, .ja, false, false⟩) .nichtAngeordnet = .eroeffnen ∧ Insolvenzgericht.zustaendig ⟨[], ["Linz"], [], []⟩ = some (.aufenthalt, ["Linz"]) ∧ Insolvenzgericht.massgeblicherTag ⟨2026, 11, 2⟩ = some ⟨2026, 11, 2⟩ := by
+    Insolvenzgericht.gericht .natuerlichePerson false false false = some .bezirksgericht ∧ Kostendeckung.naechsterSchritt false (.mensch ⟨.ja, .nein, .nein, false, .ja⟩) .nichtAngeordnet = .eroeffnen ∧ Kostendeckung.naechsterSchritt false (.mensch ⟨.ja, .ja, .ja, false, .nein⟩) .nichtAngeordnet = .eroeffnen ∧ Insolvenzgericht.zustaendig ⟨[], ["Linz"], [], []⟩ = some (.aufenthalt, ["Linz"]) ∧ Insolvenzgericht.massgeblicherTag ⟨2026, 11, 2⟩ = some ⟨2026, 11, 2⟩ := by
   decide
 
 end AustrianLawLean.Fragen.InsolvenzForderungenAntrag

@@ -21,8 +21,8 @@ Wie viel darf die Bank pfänden, wie viel Lena, und wie ist es bei den Sonderzah
 zahlungsunfähig und beantragt am 4. Dezember 2026 (Rechtsstand dieses Falls; die Exekutionsanträge sind
 nach dem 30. Juni 2021 bei Gericht eingelangt, § 502 Abs 1 Satz 2 EO) die Schuldenregulierung: Er
 bietet einen Zahlungsplan über sieben Jahre an. Die Gesamtschulden betragen 80 000 Euro (Bank 60 000
-Euro, übrige Gläubiger 20 000 Euro); alle Gläubiger sind bei der Tagsatzung anwesend. Die Bank stimmt
-nicht zu. Was folgt, und welche Dauer steht ihm als Verbraucher offen? Wäre alles anders, wenn er vor
+Euro, übrige Gläubiger 20 000 Euro); alle vier Gläubiger sind bei der Tagsatzung anwesend. Die Bank und
+eine zweite Gläubigerin mit 5 000 Euro stimmen nicht zu. Was folgt, und welche Dauer steht ihm als Verbraucher offen? Wäre alles anders, wenn er vor
 zwölf Jahren schon einmal ein Abschöpfungsverfahren hatte?
 
 ## Was der Fall zeigt
@@ -41,8 +41,8 @@ zwölf Jahren schon einmal ein Abschöpfungsverfahren hatte?
 * **Schuldenregulierung (`jonas_zahlungsplan`):** Der Zahlungsplan über sieben Jahre ist zulässig. Als
   Mindestquote setzt das Modell die pfändbaren Beträge von drei Jahren an, einschließlich der sechs
   Sonderzahlungen: 36 mal 285 Euro plus 6 mal 85 Euro = 10 770 Euro, das sind 13,4 % der Gesamtschulden
-  von 80 000 Euro (eine Anwendung, kein Gesetzeswortlaut). Die Bank hält mehr als die Hälfte der Summe der
-  Anwesenden (60 000 von 80 000 Euro); der Plan ist nicht angenommen, weiter geht es mit dem
+  von 80 000 Euro (eine Anwendung, kein Gesetzeswortlaut). Dagegen stimmen zwei von vier Gläubigern mit
+  65 000 von 80 000 Euro; beide Mehrheiten fehlen, der Plan ist nicht angenommen, weiter geht es mit dem
   Abschöpfungsverfahren.
 * **Was Jonas als Verbraucher heute offensteht (`jonas_abschoepfung`):** Der Tilgungsplan mit drei Jahren
   ist für Verbraucher mit Ablauf des 16. Juli 2026 außer Kraft getreten und bleibt nur für Anträge, die
@@ -133,8 +133,20 @@ theorem jonas_beide_kinder :
     pfaendbar291b .monat richtsatz2026 true 2 1 240000 ≤ pfaendbar291b .monat richtsatz2026 true 2 2 240000 := by
   decide
 
-/-- Der Zahlungsplan: sieben Jahre Zahlungsfrist, kein Hindernis. -/
-def zahlungsplan : Schuldenregulierung.Antrag := { fristJahre := 7 }
+/-- Der Zahlungsplan: Jonas bietet 10 770 Euro an, die letzte Rate am 1. März 2034. Abgestimmt wird am
+    1. März 2027. `abschoepfung`: Tag, an dem früher ein Abschöpfungsverfahren eingeleitet wurde, das mit einer Restschuldbefreiung endete. -/
+def zahlungsplan (abschoepfung : Option Grundlagen.Datum) : Schuldenregulierung.Antrag where
+  fluechtig := false
+  verzeichnisFehlt := false
+  verbotenerInhalt := .nein
+  quoteGenuegt := (⟨1077000, Schuldenregulierung.mindestbetrag ⟨2026, 12, 4⟩ 28500 17000, .nein⟩ : Schuldenregulierung.Angebot).genuegt
+  fristEingehalten := Schuldenregulierung.inSiebenJahren ⟨2027, 3, 1⟩ ⟨2034, 3, 1⟩
+  abschoepfungZuNahe := Schuldenregulierung.inZehnJahren (abschoepfung.map fun d => (d, .restschuldbefreiung)) ⟨2026, 12, 4⟩ ⟨2027, 3, 1⟩
+
+/-- Die Abstimmung: Die Bank mit 60 000 Euro und eine zweite Gläubigerin mit 5 000 Euro sind dagegen, zwei
+    Gläubiger mit zusammen 15 000 Euro dafür. -/
+def abstimmung : Sanierung.Abstimmung :=
+  Sanierung.abstimmung [⟨6000000, true, false, false⟩, ⟨500000, true, false, false⟩, ⟨1000000, true, true, false⟩, ⟨500000, true, true, false⟩]
 
 /-- Jonas' Antrag auf Durchführung des Abschöpfungsverfahrens: 4. Dezember 2026. -/
 def antragsdatum : Grundlagen.Datum := { jahr := 2026, monat := 12, tag := 4 }
@@ -142,20 +154,19 @@ def antragsdatum : Grundlagen.Datum := { jahr := 2026, monat := 12, tag := 4 }
 /-- Gesamtschulden: Bank 60 000 Euro plus übrige Gläubiger 20 000 Euro, in Cent. -/
 def gesamtschulden : Nat := 8000000
 
-/-- Teil 4: Der Zahlungsplan ist zulässig (sieben Jahre, § 194 Abs 1). Mindestquote nach der
-    Anwendung drei Jahre pfändbares Einkommen: 36 mal 285 Euro plus sechs Sonderzahlungen zu 85 Euro
-    = 10 770 Euro, das sind 134 Promille (13,4 %) der Gesamtschulden von 80 000 Euro. Köpfe und Summen:
-    Die Bank mit 60 000 von 80 000 Euro der anwesenden Forderungen lehnt ab (zustimmend: 2 von 4
-    Gläubigern, 20 000 von 80 000 Euro); weder die Kopf- noch die Summenmehrheit ist erreicht, nicht
-    angenommen. Weg: Abschöpfungsverfahren. -/
+/-- Teil 4: Der Zahlungsplan ist zulässig (sieben Jahre, § 194 Abs 1). Drei Jahre pfändbares Einkommen
+    sind 36 mal 285 Euro plus dreimal 170 Euro aus den Sonderzahlungen = 10 770 Euro, das sind
+    134 Promille (13,4 %) der Gesamtschulden von 80 000 Euro; einen Cent weniger dürfte Jonas nicht
+    bieten. Die Bank lehnt ab, zwei von vier Gläubigern stimmen zu: weder die Kopf- noch die
+    Summenmehrheit ist erreicht. Weg: Abschöpfungsverfahren. -/
 theorem jonas_zahlungsplan :
-    Schuldenregulierung.zahlungsplanZulaessig zahlungsplan = true ∧
-    Schuldenregulierung.mindestquote 28500 + 6 * 8500 = 1077000 ∧
-    (Schuldenregulierung.mindestquote 28500 + 6 * 8500) * 1000 / gesamtschulden = 134 ∧
-    Schuldenregulierung.angenommen 2 4 2000000 gesamtschulden = false ∧
-    Schuldenregulierung.angenommen 2 4 8000000 8000000 = false ∧
-    Schuldenregulierung.weg zahlungsplan false = .abschoepfungPruefen := by
-  decide
+    Schuldenregulierung.mindestbetrag antragsdatum 28500 (2 * 8500) = 1077000 ∧
+    1077000 * 1000 / gesamtschulden = 134 ∧
+    (⟨1076999, 1077000, .nein⟩ : Schuldenregulierung.Angebot).genuegt = .nein ∧
+    (zahlungsplan none).unzulaessig = .nein ∧
+    abstimmung = .abgelehnt ∧
+    Schuldenregulierung.weg (zahlungsplan none) .ja [] .nein .nein abstimmung = .abschoepfungPruefen := by
+  decide +kernel
 
 /-- Teil 5: Was Jonas als Verbraucher am 4. Dezember 2026 offensteht (§ 283 Abs 9 IO): nur der
     Abschöpfungsplan mit fünf Jahren; der Tilgungsplan ist für Verbraucher seit dem 17. Juli 2026 nicht
@@ -189,12 +200,13 @@ theorem jonas_altfall_tilgungsplan :
   decide
 
 /-- Variante: Vor zwölf Jahren wurde ein Abschöpfungsverfahren eingeleitet. Der Zahlungsplan ist
-    zulässig (mehr als zehn Jahre), ein neues Abschöpfungsverfahren wird aber auf Antrag eines
+    zulässig (mehr als zehn Jahre; nach acht Jahren wäre er es nicht), ein neues Abschöpfungsverfahren wird aber auf Antrag eines
     Gläubigers abgewiesen (weniger als 20 Jahre). -/
 theorem jonas_variante_sperre :
-    Schuldenregulierung.zahlungsplanZulaessig { fristJahre := 7, jahreSeitAbschoepfung := some 12 } = true ∧
+    (zahlungsplan (some ⟨2014, 12, 4⟩)).unzulaessig = .nein ∧
+    (zahlungsplan (some ⟨2018, 12, 4⟩)).unzulaessig = .ja ∧
     Abschoepfung.entscheide { jahreSeitAbschoepfung := some 12 } true true = .abgewiesen ∧
     Abschoepfung.entscheide { jahreSeitAbschoepfung := some 12 } false true = .eingeleitet := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.Faelle.Lohnpfaendung

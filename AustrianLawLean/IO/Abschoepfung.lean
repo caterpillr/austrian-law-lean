@@ -73,7 +73,7 @@ den Tilgungsplan unverändert; die Einschränkung für Verbraucher steht nur in 
 
 Abgefragt: `ris.py judikatur "IO §199"`, Gericht `Justiz`: keine Treffer unter diesem Normkürzel;
 `"IO §211"`, Gericht `Justiz`: drei Rechtssätze, davon einer hier eingearbeitet. Zum Unterhalt im
-Abschöpfungsverfahren siehe **OGH RS0125930** (`IO/Schuldenregulierung.lean`) und **RS0128751**
+Abschöpfungsverfahren siehe **OGH RS0125930** (`EO/Freibetrag291a.lean`) und **RS0128751**
 (`EO/Unterhaltsexekution.lean`). Zur Frage, ob § 210 Abs 1 Z 8 unter § 211 Abs 1 Z 1 fällt, gibt es keinen
 Rechtssatz; das steht im Gesetzeswortlaut.
 * **OGH RS0135278** (ECLI:AT:OGH0002:2024:RS0135278, IO § 211, § 213 Abs 1), im Wortlaut: »Nur wenn bei
@@ -138,8 +138,6 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 199 bis 203, 210, 211, 213, 283 Abs 9 IO, OGH RS0135278 | `laufzeit_jahre_tilgungsplan_fuenf_abschoepfungsplan`, `abschoepfung_sperre_laenger_als_zahlungsplan_sperre`, `ohne_glaeubigerantrag_keine_abweisung`, `verteilung_summe_hoechstens_betrag`, `verteilung_vorrang`, `verbraucher_nach_stichtag_nur_abschoepfungsplan`, `einstellung_z1_ohne_verschulden`
 
 namespace AustrianLawLean.IO.Abschoepfung
-
-open AustrianLawLean.IO.Schuldenregulierung
 
 /-- Plan des Abschöpfungsverfahrens (§ 199 Abs 1). -/
 inductive Plan where
@@ -339,20 +337,16 @@ theorem verbraucher_heute_fuenf_jahre :
   decide
 
 /-- Befund: Die Sperre für ein neues Abschöpfungsverfahren (20 Jahre, § 201 Abs 1 Z 6) ist länger als
-    die Sperre für einen Zahlungsplan nach einem Abschöpfungsverfahren (10 Jahre, § 194 Abs 2 Z 4):
-    Liegt die Einleitung mindestens zehn und weniger als 20 Jahre zurück (jedes solche `j`), ist ein
-    Zahlungsplan wieder zulässig, ein neues Abschöpfungsverfahren aber noch nicht. -/
+    die Sperre für einen Zahlungsplan (10 Jahre, § 194 Abs 2 Z 4). Eingeleitet am 1. März 2015, neuer
+    Antrag am 4. Jänner 2027, also nach elf Jahren: Der Zahlungsplan ist wieder zulässig, ein neues
+    Abschöpfungsverfahren noch nicht. Nach neun Jahren ist beides gesperrt. -/
 theorem abschoepfung_sperre_laenger_als_zahlungsplan_sperre :
-    Schuldenregulierung.sperreNachAbschoepfungJahre < sperreJahre ∧
-    ∀ j : Nat, 10 ≤ j → j < 20 →
-      Schuldenregulierung.zahlungsplanZulaessig { fristJahre := 5, jahreSeitAbschoepfung := some j } = true ∧
-      innerhalbSperre { jahreSeitAbschoepfung := some j } = true := by
-  refine ⟨by decide, fun j h1 h2 => ⟨?_, ?_⟩⟩
-  · have h3 : ¬ j < 10 := by omega
-    simp [Schuldenregulierung.zahlungsplanZulaessig, Schuldenregulierung.unzulaessig,
-      Schuldenregulierung.abschoepfungInSperre, Schuldenregulierung.sperreNachAbschoepfungJahre,
-      Schuldenregulierung.hoechstFristJahre, h3]
-  · simp [innerhalbSperre, sperreJahre, h2]
+    Schuldenregulierung.inZehnJahren (some (⟨2015, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .nein ∧
+    innerhalbSperre { jahreSeitAbschoepfung := some 11 } = true ∧
+    Schuldenregulierung.inZehnJahren (some (⟨2017, 3, 1⟩, .restschuldbefreiung)) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    innerhalbSperre { jahreSeitAbschoepfung := some 9 } = true ∧
+    innerhalbSperre { jahreSeitAbschoepfung := some 20 } = false := by
+  decide
 
 /-- Befund (§ 201 Abs 4): Ohne glaubhaft gemachten Antrag eines Insolvenzgläubigers wird nie abgewiesen,
     auch nicht bei einem Einleitungshindernis. -/
