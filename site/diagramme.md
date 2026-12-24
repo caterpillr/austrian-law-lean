@@ -20,6 +20,10 @@ Abläufe und Zusammenhänge als Bild. Die Diagramme zeigen, was das Modell rechn
     <b>Strafprozess (StPO)</b>
     <span>Gang eines Strafverfahrens mit Fristen, zuständiges Gericht, Untersuchungshaft, Rechtsmittel und die Verweise zwischen den Hauptstücken.</span>
   </a>
+  <a class="entry-card" href="pflichtexemplare.html">
+    <b>Pflichtexemplare</b>
+    <span>Wer muss ein Buch oder eine Zeitschrift abliefern, und wohin wie viele Stücke je Bundesland?</span>
+  </a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
     <b>Kurzzeitvermietung der Eigentumswohnung</b>
     <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>

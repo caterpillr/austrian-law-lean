@@ -42,6 +42,15 @@ class Seite(unittest.TestCase):
             self.assertEqual((onb, onb_p, onb_s), ("nationalbibliothek", 2, 2), land)
             self.assertEqual(zellen, [LAND[land], BIB[lb], str(lb_s), str(lb_p), BIB[ub], str(ub_s), str(ub_p)], land)
 
+    def test_bild_je_land(self):
+        dot = (ROOT / "site/dot/pflichtexemplare-stellen.dot").read_text(encoding="utf-8")
+        for land, stellen in daten().items():
+            zeile = next(z for z in dot.splitlines() if z.strip().startswith(f'"{LAND[land]}" [label='))
+            label = zeile.split('label="', 1)[1].split('"', 1)[0].split("\\n")
+            self.assertEqual(label[0], LAND[land])
+            zahlen = [tuple(int(x) for x in re.findall(r"(?:Buch|Zeitschrift) (\d+)", z)) for z in label[1:]]
+            self.assertEqual(zahlen, [(s, p) for _, p, s in stellen], land)
+
     def test_nationalbibliothek_zeile(self):
         zeile = next(z for z in SEITE.splitlines() if z.startswith("| [Österreichische Nationalbibliothek]"))
         self.assertEqual([c.strip() for c in zeile.strip("|").split("|")][2:5], ["2", "2", "1"])

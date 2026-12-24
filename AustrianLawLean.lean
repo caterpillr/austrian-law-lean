@@ -2598,6 +2598,7 @@ import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Verletzung
 import AustrianLawLean.MedienG.Bibliotheksstuecke
 import AustrianLawLean.MedienG.BibliotheksstueckeOnline
+import AustrianLawLean.MedienG.DiagrammPflichtexemplare
 import AustrianLawLean.MedienG.Entschaedigung
 import AustrianLawLean.MedienG.Gegendarstellung
 import AustrianLawLean.MedienG.Impressum

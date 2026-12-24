@@ -72,15 +72,17 @@ Abfragen am 24. Dezember 2026 (`ris.py judikatur "MedienG §43"`, `§43a`, `§44
 * **Kleine Werke gehen nur an die Nationalbibliothek** (`kleinwerk_nur_nationalbibliothek`): Für Schülerzeitungen, Vereins- und
   Amtsblätter als Hilfsmittel und ähnliches gelten die §§ 1 bis 4 der Verordnung nicht.
 * **Bücher nur bei hohem Preis vergütet** (`keine_verguetung_bis_grenze`): Bis 145 Euro (sonstige Medienwerke: 72 Euro) gibt es für das
-  abgelieferte Stück nichts, außer beim Datenträger der nachgewiesene Lizenzaufwand.
+  abgelieferte Stück nichts, außer beim Datenträger der nachgewiesene Lizenzaufwand. Für kleine Werke nach § 50 Z 4 gilt § 44 nicht.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * § 50 MedienG wendet auf kleine Werke der Z 4 nur § 43 Abs 4 an, nicht die §§ 44 und 45; die Verordnung ordnet für einige davon
-  dennoch die Ablieferung an die Nationalbibliothek an, ohne eine eigene Frist zu nennen. Ob dafür die Monatsfrist oder eine Strafe
-  gilt, lässt das Modell offen (`frist_kleinwerk_offen`, `strafe`).
+  dennoch die Ablieferung an die Nationalbibliothek an, ohne eine eigene Frist zu nennen. Das Modell rechnet: keine Vergütung nach § 44,
+  keine Strafe nach § 45 (beide Bestimmungen sind nicht anzuwenden); die Frist bleibt offen (`frist_kleinwerk_offen`).
+  Gegenlesart zur Strafe: Die Ablieferung werde über § 43 Abs 4 Satz 2 doch zu einer Pflicht »nach § 43«, die § 45 Abs 2 erfasst. Das
+  Modell folgt ihr nicht, weil § 50 die Strafbestimmung selbst nicht anwendet und eine Strafe eine anwendbare Strafnorm braucht.
 * § 43 Abs 2 verpflichtet den Hersteller bei Verlag im Ausland; § 50 Z 1 nimmt Medien ausländischer Medienunternehmen aus, außer sie
   werden fast nur im Inland verbreitet. Bei einem ausländischen Medienunternehmen ohne diese Ausnahme antwortet das Modell mit ‚keine
   Pflicht‘ (§ 50 wendet die §§ 43 bis 45 dann nicht an); bei unentschiedener Verbreitung offen.
@@ -195,7 +197,7 @@ inductive Datentraeger where
   | lernspiel
   /-- Nur Anwendungs- und Betriebsprogramme. -/
   | nurProgramme
-  /-- Vor allem Unterhaltung ohne Mitteilung gedanklicher Inhalte. -/
+  /-- Primär reine Unterhaltung, ohne gedankliche Inhalte mitzuteilen (§ 7 der Verordnung). -/
   | unterhaltungOhneMitteilung
   /-- Reiner Schallträger oder Träger von Laufbildern. -/
   | tonOderFilm
@@ -245,8 +247,11 @@ inductive Kleinwerk where
   | vereinsOderKulturHilfsmittel
   /-- Hilfsmittel im Wirtschaftsleben außer Werbeprospekten und Beilagen (nur Druckwerke, § 5 Z 5). -/
   | wirtschaftHilfsmittel
-  /-- Werbeprospekte, Preislisten und Kataloge des Buch-, Kunst-, Musikalien- und Antiquitätenhandels und ähnliche. -/
+  /-- Werbeprospekte, Preislisten, Preis- und Auktionskataloge zum Buch-, Kunst-, Landkarten-, Musikalien-, Antiquitäten- und
+      Briefmarkenhandel und zum Handel mit Ton- und Bildträgern (§ 5 Z 6, § 12 Z 4). -/
   | handelskatalog
+  /-- Werbematerial, Preisinformationen und Auktionskataloge zum Tourismus (§ 12 Z 4; nur als sonstiges Medienwerk). -/
+  | tourismusWerbung
   /-- Hilfsmittel eines Amtes oder einer Interessenvertretung, nicht zum inneren Dienstgebrauch gekennzeichnet. -/
   | amtlichesHilfsmittel
   /-- Anderes Hilfsmittel des § 50 Z 4 (etwa häusliches oder geselliges Leben, Verkehr, Fahrscheine). -/
@@ -254,11 +259,12 @@ inductive Kleinwerk where
   deriving DecidableEq, Repr
 
 /-- §§ 5 und 12 der Verordnung: Geht das kleine Werk trotzdem an die Nationalbibliothek? Aushänge und Wirtschaftshilfsmittel nennt nur
-    § 5 (Druckwerke).
+    § 5 (Druckwerke), den Tourismus nur § 12 (sonstige Medienwerke).
 @key 20006424/p5, 20006424/p12 -/
 def kleinwerkAnNationalbibliothek (druckwerk : Bool) : Kleinwerk → Bool
   | .schuelerzeitung | .kursbuchOderFahrplan | .vereinsOderKulturHilfsmittel | .handelskatalog | .amtlichesHilfsmittel => true
   | .aushang | .wirtschaftHilfsmittel => druckwerk
+  | .tourismusWerbung => !druckwerk
   | .sonstigesHilfsmittel => false
 
 /-- Die Angaben zu einem Werk, das veröffentlicht wird. -/
@@ -271,7 +277,8 @@ structure Werk where
   inlandVerlegtOderErscheint : Bool
   /-- Wird es im Inland hergestellt? -/
   inlandHergestellt : Bool
-  /-- Bundesland des ersten inländischen Verlags-, Erscheinungs- oder Herstellungsorts (§§ 3, 10 der Verordnung). -/
+  /-- Bundesland des ersten inländischen Verlags- oder Erscheinungsorts, beim Hersteller des Herstellungsorts (§§ 1, 3, 8, 10 der
+      Verordnung). -/
   land : Bundesland
 
 /-- Wer verpflichtet ist. -/
@@ -315,15 +322,15 @@ def pflicht (w : Werk) : Umfang :=
   match w.art with
   | .tonOderFilmtraeger => .keine
   | _ =>
-    match w.herkunft with
-    | .fremderStaatOderOrganisation => .keine
-    | .amtlich => .keine
-    | .auslaendischesMedienunternehmen .nein => .keine
-    | .auslaendischesMedienunternehmen .offen => .offen
-    | _ =>
-      match pflichtiger w.inlandVerlegtOderErscheint w.inlandHergestellt with
-      | none => .keine
-      | some wer =>
+    match pflichtiger w.inlandVerlegtOderErscheint w.inlandHergestellt with
+    | none => .keine
+    | some wer =>
+      match w.herkunft with
+      | .fremderStaatOderOrganisation => .keine
+      | .amtlich => .keine
+      | .auslaendischesMedienunternehmen .nein => .keine
+      | .auslaendischesMedienunternehmen .offen => .offen
+      | _ =>
         match w.klein with
         | none => .pflicht wer (abzuliefern w.art w.land) angebote
         | some k =>
@@ -391,12 +398,12 @@ theorem kleinwerk_nur_nationalbibliothek (w : Werk) (k : Kleinwerk) (h : w.klein
     (a b : List (Bibliothek × Nat)) (p : pflicht w = .pflicht wer a b) :
     b = [] ∧ ∀ x ∈ a, x.1 = .nationalbibliothek := by
   unfold pflicht at p
+  rw [h] at p
+  split at p
+  · cases p
   split at p
   · cases p
   split at p <;> try (cases p; done)
-  split at p
-  · cases p
-  rw [h] at p
   simp only at p
   split at p
   · cases p
@@ -407,11 +414,11 @@ theorem kleinwerk_nur_nationalbibliothek (w : Werk) (k : Kleinwerk) (h : w.klein
 
 /-- Ohne Verlag, Erscheinen und Herstellung im Inland besteht keine Pflicht. -/
 theorem ohne_inland_keine (w : Werk) (h1 : w.inlandVerlegtOderErscheint = false) (h2 : w.inlandHergestellt = false)
-    (hk : w.herkunft = .gewoehnlich) : pflicht w = .keine := by
+    : pflicht w = .keine := by
   unfold pflicht
   split
   · rfl
-  simp [hk, pflichtiger, h1, h2]
+  simp [pflichtiger, h1, h2]
 
 /-- Ein im Ausland verlegtes, hier hergestelltes Werk trifft den Hersteller. -/
 theorem auslandsverlag_hersteller (w : Werk) (h1 : w.inlandVerlegtOderErscheint = false) (h2 : w.inlandHergestellt = true)
@@ -439,6 +446,10 @@ example :
     pflicht { musterBuch with art := .periodischesDruckwerk, klein := some .vereinsOderKulturHilfsmittel } =
       .pflicht .medieninhaber [(.nationalbibliothek, 2)] [] ∧
     pflicht { musterBuch with klein := some .sonstigesHilfsmittel } = .keine ∧
+    pflicht { musterBuch with klein := some .tourismusWerbung } = .keine ∧
+    (pflicht { musterBuch with art := .sonstigesMedienwerk, klein := some .tourismusWerbung }) =
+      .pflicht .medieninhaber [(.nationalbibliothek, 1)] [] ∧
+    pflicht (Werk.mk .druckwerk (.auslaendischesMedienunternehmen .offen) none false false .wien) = .keine ∧
     pflicht { musterBuch with art := .sonstigesMedienwerk, klein := some .wirtschaftHilfsmittel } = .keine ∧
     (pflicht { musterBuch with klein := some .wirtschaftHilfsmittel }) =
       .pflicht .medieninhaber [(.nationalbibliothek, 2)] [] := by
@@ -493,15 +504,37 @@ def uebermittlungsfristEnde (einlangen : Datum) : Option Ende := monatsfristEnde
 def rechtzeitig (frist : Option Ende) (tag : Datum) : Option Wertung :=
   frist.map fun e => e.rechtzeitig tag.toTag
 
-/-- § 5 der Verordnung nennt für kleine Werke keine Frist, § 50 schließt § 44 aus: ihre Frist ist offen. -/
-def fristFuer (w : Werk) (beginnVerbreitung herstellung : Datum) : Option Ende :=
-  match w.klein, pflicht w with
-  | none, .pflicht wer _ _ => ablieferungsfristEnde wer beginnVerbreitung herstellung
-  | _, _ => none
+/-- Was das Modell zur Frist eines Werks sagt: die drei Lagen ohne Ende bleiben auseinander. -/
+inductive Fristlage where
+  /-- Nach den §§ 43 bis 45 und der Verordnung ist nichts abzuliefern. -/
+  | keinePflicht
+  /-- Schon die Pflicht ist offen (§ 50 Z 1). -/
+  | pflichtOffen
+  /-- Kleines Werk: § 5 der Verordnung nennt keine Frist, § 50 wendet § 44 nicht an. -/
+  | kleinwerkFristOffen
+  /-- Beginn vor der heutigen Fassung. -/
+  | vorFassung
+  | ende (e : Ende)
+  deriving DecidableEq, Repr
 
-/-- Kleine Werke bekommen vom Modell keine Frist. -/
-theorem frist_kleinwerk_offen (w : Werk) (k : Kleinwerk) (h : w.klein = some k) (a b : Datum) : fristFuer w a b = none := by
-  simp [fristFuer, h]
+/-- Die Frist eines Werks nach § 44 Abs 1, soweit das Modell eine kennt. -/
+def fristFuer (w : Werk) (beginnVerbreitung herstellung : Datum) : Fristlage :=
+  match pflicht w with
+  | .keine => .keinePflicht
+  | .offen => .pflichtOffen
+  | .pflicht wer _ _ =>
+    match w.klein with
+    | some _ => .kleinwerkFristOffen
+    | none =>
+      match ablieferungsfristEnde wer beginnVerbreitung herstellung with
+      | none => .vorFassung
+      | some e => .ende e
+
+/-- Für kleine Werke gibt das Modell nie ein Fristende. -/
+theorem frist_kleinwerk_offen (w : Werk) (k : Kleinwerk) (h : w.klein = some k) (a b : Datum) (e : Ende) :
+    fristFuer w a b ≠ .ende e := by
+  unfold fristFuer
+  split <;> simp [h]
 
 /-- Beispiele: Verbreitung ab 15. Jänner 2027 (Montag, 15. Februar), ab 26. November 2026 (Ende am Samstag, 26. Dezember: nächster
     Werktag Montag, 28. Dezember) und ab 31. Jänner 2027 (Ende 28. Februar ist Sonntag, also 1. März); Hersteller ab Herstellung. -/
@@ -517,7 +550,11 @@ example :
     rechtzeitig (ablieferungsfristEnde .medieninhaber ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩) ⟨2027, 2, 15⟩ = some .ja ∧
     rechtzeitig (ablieferungsfristEnde .medieninhaber ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩) ⟨2027, 2, 16⟩ = some .nein ∧
     uebermittlungsfristEnde ⟨2027, 3, 1⟩ = some (.am (Datum.toTag ⟨2027, 4, 1⟩)) ∧
-    fristFuer musterBuch ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = some (.am (Datum.toTag ⟨2027, 2, 15⟩)) := by
+    fristFuer musterBuch ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = .ende (.am (Datum.toTag ⟨2027, 2, 15⟩)) ∧
+    fristFuer musterBuch ⟨2010, 3, 26⟩ ⟨2010, 3, 1⟩ = .vorFassung ∧
+    fristFuer { musterBuch with klein := some .schuelerzeitung } ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = .kleinwerkFristOffen ∧
+    fristFuer { musterBuch with klein := some .sonstigesHilfsmittel } ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = .keinePflicht ∧
+    fristFuer { musterBuch with herkunft := .auslaendischesMedienunternehmen .offen } ⟨2027, 1, 15⟩ ⟨2027, 1, 1⟩ = .pflichtOffen := by
   decide
 
 /-! ## Vergütung -/
@@ -536,40 +573,42 @@ inductive Verguetung where
   | lizenzaufwand (cent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 44 Abs 3 und 4 für ein Werk oder einen einzeln verkäuflichen Teil (Abs 3 Satz 2, Abs 4 Satz 2). `zurueckgestellt`: binnen sechs
-    Wochen zurückgestellt. `lizenzCent`: nachgewiesene Lizenzvergütung an Dritte, sonst 0.
+/-- § 44 Abs 3 und 4 für ein Werk oder einen einzeln verkäuflichen Teil (Abs 3 Satz 2, Abs 4 Satz 2). `klein`: kleines Werk nach
+    § 50 Z 4 (§ 44 ist dann nicht anzuwenden). `zurueckgestellt`: binnen sechs Wochen zurückgestellt. `lizenzCent`: nachgewiesene Lizenzvergütung an Dritte, sonst 0.
 @key 10000719/p44/abs3, 10000719/p44/abs4 -/
-def verguetung (art : Werkart) (ladenpreisCent lizenzCent : Nat) (zurueckgestellt : Bool) : Verguetung :=
-  if art = .tonOderFilmtraeger then .keine
+def verguetung (art : Werkart) (klein : Bool) (ladenpreisCent lizenzCent : Nat) (zurueckgestellt : Bool) : Verguetung :=
+  if klein then .keine
+  else if art = .tonOderFilmtraeger then .keine
   else if zurueckgestellt then .keine
   else if grenzeCent art < ladenpreisCent then .haelfte ladenpreisCent
   else if art = .sonstigesMedienwerk ∧ 0 < lizenzCent then .lizenzaufwand lizenzCent
   else .keine
 
 /-- Bis zur Grenze gibt es bei Druckwerken nichts. -/
-theorem keine_verguetung_bis_grenze (art : Werkart) (preis lizenz : Nat) (zurueck : Bool) (h : preis ≤ grenzeCent art)
-    (ha : art ≠ .sonstigesMedienwerk) : verguetung art preis lizenz zurueck = .keine := by
+theorem keine_verguetung_bis_grenze (art : Werkart) (klein : Bool) (preis lizenz : Nat) (zurueck : Bool) (h : preis ≤ grenzeCent art)
+    (ha : art ≠ .sonstigesMedienwerk) : verguetung art klein preis lizenz zurueck = .keine := by
   simp [verguetung, ha]
   omega
 
 /-- Wird das Stück rechtzeitig zurückgestellt, ist nie etwas zu zahlen. -/
-theorem zurueckgestellt_keine (art : Werkart) (preis lizenz : Nat) : verguetung art preis lizenz true = .keine := by
-  unfold verguetung
-  split <;> simp
+theorem zurueckgestellt_keine (art : Werkart) (klein : Bool) (preis lizenz : Nat) :
+    verguetung art klein preis lizenz true = .keine := by
+  cases klein <;> cases art <;> simp [verguetung]
 
 /-- **VwGH 98/01/0290** (zur früheren Verordnung): Außer im Vergütungsfall trägt der Ablieferer die Kosten selbst. Bei einem Buch bis
     145 Euro, das nicht zurückkommt, zahlt die Stelle nichts. -/
-theorem vwgh_eigene_kosten (preis lizenz : Nat) (h : preis ≤ 14500) : verguetung .druckwerk preis lizenz false = .keine :=
-  keine_verguetung_bis_grenze .druckwerk preis lizenz false h (by decide)
+theorem vwgh_eigene_kosten (preis lizenz : Nat) (h : preis ≤ 14500) : verguetung .druckwerk false preis lizenz false = .keine :=
+  keine_verguetung_bis_grenze .druckwerk false preis lizenz false h (by decide)
 
-/-- Grenzfälle beidseitig: 145,00 gegen 145,01 Euro; 72,00 gegen 72,01 Euro; Lizenzaufwand nur bei Datenträgern. -/
+/-- Grenzfälle beidseitig: 145,00 gegen 145,01 Euro; 72,00 gegen 72,01 Euro; Lizenzaufwand nur bei Datenträgern; kleine Werke nichts. -/
 example :
-    verguetung .druckwerk 14500 0 false = .keine ∧ verguetung .druckwerk 14501 0 false = .haelfte 14501 ∧
-    verguetung .periodischesDruckwerk 14501 0 false = .haelfte 14501 ∧
-    verguetung .sonstigesMedienwerk 7200 0 false = .keine ∧ verguetung .sonstigesMedienwerk 7201 0 false = .haelfte 7201 ∧
-    verguetung .sonstigesMedienwerk 7200 500 false = .lizenzaufwand 500 ∧
-    verguetung .sonstigesMedienwerk 7200 1 false = .lizenzaufwand 1 ∧ verguetung .druckwerk 7200 500 false = .keine ∧
-    verguetung .tonOderFilmtraeger 50000 0 false = .keine := by
+    verguetung .druckwerk false 14500 0 false = .keine ∧ verguetung .druckwerk false 14501 0 false = .haelfte 14501 ∧
+    verguetung .periodischesDruckwerk false 14501 0 false = .haelfte 14501 ∧
+    verguetung .sonstigesMedienwerk false 7200 0 false = .keine ∧ verguetung .sonstigesMedienwerk false 7201 0 false = .haelfte 7201 ∧
+    verguetung .sonstigesMedienwerk false 7200 500 false = .lizenzaufwand 500 ∧
+    verguetung .sonstigesMedienwerk false 7200 1 false = .lizenzaufwand 1 ∧ verguetung .druckwerk false 7200 500 false = .keine ∧
+    verguetung .tonOderFilmtraeger false 50000 0 false = .keine ∧ verguetung .druckwerk true 20000 0 false = .keine ∧
+    verguetung .sonstigesMedienwerk true 20000 500 false = .keine := by
   decide
 
 /-! ## Strafe -/
@@ -582,16 +621,15 @@ inductive Pflichtgrund where
   | bescheid
   /-- Nur § 43b, ohne Bescheid (§ 45 Abs 2 nennt § 43b nicht). -/
   | onlineOhneBescheid
-  /-- Kleines Werk: § 50 schließt § 45 aus, die Verordnung ordnet dennoch ab; nicht entschieden. -/
+  /-- Kleines Werk, das nur die Verordnung zur Ablieferung nennt: § 50 wendet § 45 nicht an (Gegenlesart im Kopf). -/
   | kleinesWerk
   deriving DecidableEq, Repr
 
 /-- Ergebnis zur Strafbarkeit nach § 45 Abs 2. -/
 inductive Strafe where
   | geldstrafeBis (euro : Nat)
-  /-- § 45 Abs 2 oder 4: keine Verwaltungsübertretung nach § 45. -/
+  /-- § 45 Abs 2 oder 4, § 50: keine Verwaltungsübertretung nach § 45. -/
   | keine
-  | offen
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 2 und 4: Wer die Pflicht nicht erfüllt, begeht eine Verwaltungsübertretung mit bis zu 2 180 Euro, außer die Tat ist gerichtlich
@@ -603,8 +641,7 @@ def strafe (grund : Pflichtgrund) (nichtErfuellt gerichtlichStrafbar : Bool) : S
   else
     match grund with
     | .gesetz | .bescheid => .geldstrafeBis 2180
-    | .onlineOhneBescheid => .keine
-    | .kleinesWerk => .offen
+    | .onlineOhneBescheid | .kleinesWerk => .keine
 
 /-- Die Strafe wegen Pflichtexemplaren beträgt nie mehr als 2 180 Euro. -/
 theorem strafe_hoechstens_pflichtexemplar (g : Pflichtgrund) (n s : Bool) (e : Nat) (h : strafe g n s = .geldstrafeBis e) :
@@ -619,7 +656,7 @@ theorem strafe_hoechstens_pflichtexemplar (g : Pflichtgrund) (n s : Bool) (e : N
 example :
     strafe .gesetz true false = .geldstrafeBis 2180 ∧ strafe .bescheid true false = .geldstrafeBis 2180 ∧
     strafe .gesetz false false = .keine ∧ strafe .gesetz true true = .keine ∧
-    strafe .onlineOhneBescheid true false = .keine ∧ strafe .kleinesWerk true false = .offen := by
+    strafe .onlineOhneBescheid true false = .keine ∧ strafe .kleinesWerk true false = .keine := by
   decide
 
 end AustrianLawLean.MedienG.Bibliotheksstuecke
