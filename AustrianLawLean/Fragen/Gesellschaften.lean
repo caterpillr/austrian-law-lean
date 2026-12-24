@@ -7,6 +7,9 @@ import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.AufsichtsratAufgaben
 import AustrianLawLean.AktG.AufsichtsratWahl
 import AustrianLawLean.AktG.VorstandPflichten
+import AustrianLawLean.AktG.TeilnahmeVertretung
+import AustrianLawLean.AktG.Aktionaersantraege
+import AustrianLawLean.AktG.AblaufStimmrecht
 import AustrianLawLean.AktG.Nachgruendung45
 import AustrianLawLean.AktG.Stimmrecht
 import AustrianLawLean.GenG.Genossenschaft
@@ -116,6 +119,46 @@ theorem frage_vorstand_konkurrenz :
     verstoss79 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .unternehmenBetreiben .nein .ja = some .ausgeschlossen ∧
     anspruch79 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .besteht .unternehmenBetreiben .schadenersatz = some .besteht ∧
     anspruch79 ⟨2026, 12, 24⟩ ⟨2026, 1, 1⟩ .besteht .geschaefteEigeneRechnung .eintritt = some .besteht := by
+  decide
+
+open AktG.TeilnahmeVertretung in
+/-- **Frage:** Sie haben Ihre Aktien eine Woche vor der Hauptversammlung verkauft. Dürfen Sie noch teilnehmen und abstimmen?
+    **Antwort:** Bei einer börsennotierten Gesellschaft ja, wenn Sie die Aktien am Ende des zehnten Tages vor der Versammlung noch hatten (§ 111 Abs 1 AktG).
+    Sie müssen das bei Inhaberaktien rechtzeitig mit einer Depotbestätigung nachweisen (Abs 2). Wer die Aktien erst danach gekauft hat, darf nicht. Ohne
+    Börsennotierung zählt dagegen das Aktienbuch zu Beginn der Versammlung, wenn die Satzung nichts anderes bestimmt (§ 112). -/
+theorem frage_aktienverkauf_vor_hauptversammlung :
+    berechtigt111 fassung111 100 false false 1 (some 93) = some true ∧ berechtigt111 fassung111 100 false false 93 none = some false ∧
+    stand112 fassung112 100 false = some (.beginnDesTages 100) := by
+  decide
+
+open AktG.AblaufStimmrecht in
+/-- **Frage:** Der Vorstand beantwortet Ihre Frage in der Hauptversammlung nicht. Darf er das?
+    **Antwort:** Ja, aber nur aus gesetzlich genannten Gründen (§ 118 AktG). Er muss antworten, soweit Sie die Auskunft zur Beurteilung eines Tagesordnungspunkts
+    brauchen, auch zu verbundenen Unternehmen. Schweigen darf er, wenn die Antwort dem Unternehmen erheblich schaden könnte, strafbar wäre oder sieben Tage lang
+    als Frage und Antwort im Netz stand. Den Grund muss er nennen. -/
+theorem frage_auskunft_hauptversammlung :
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .beziehungZuVerbundenemUnternehmen false .ja .nein .nein none false 100 = some .besteht ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .ja .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .nein .nein .nein none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .ja none false 100 = some .ausgeschlossen ∧
+    auskunft118 fassung118 .angelegenheitDerGesellschaft false .ja .nein .nein (some 93) true 100 = some .ausgeschlossen ∧
+    grundHinweis118 fassung118 true = some .besteht := by
+  decide
+
+open AktG.Aktionaersantraege in
+open Grundlagen.Fristende (argKalender) in
+open Grundlagen (Datum) in
+/-- **Frage:** Sie wollen einen Punkt auf die Tagesordnung der Hauptversammlung bringen. Wie viele Aktien brauchen Sie, und bis wann?
+    **Antwort:** Allein oder zusammen mit anderen mindestens fünf Prozent des Grundkapitals, die Sie seit mindestens drei Monaten halten; die Satzung kann weniger
+    genügen lassen (§ 109 AktG). Ihr schriftliches Verlangen mit Vorschlag und Begründung muss bei einer ordentlichen Versammlung spätestens am 21. Tag davor
+    zugehen, sonst spätestens am 19. Tag. -/
+theorem frage_tagesordnungsantrag :
+    antragsrecht109 50000 1000000 3 none = true ∧ antragsrecht109 49999 1000000 3 none = false ∧ antragsrecht109 50000 1000000 2 none = false ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 3⟩) (Datum.toTag ⟨2027, 6, 24⟩) true = some .ja ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 4⟩) (Datum.toTag ⟨2027, 6, 24⟩) true = some .nein ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 5⟩) (Datum.toTag ⟨2027, 6, 24⟩) false = some .ja ∧
+    verlangenBeachtlich109 (argKalender .offen) fassung109 50000 1000000 3 none true true (Datum.toTag ⟨2027, 6, 6⟩) (Datum.toTag ⟨2027, 6, 24⟩) false = some .nein := by
   decide
 
 open AktG.Nachgruendung45 in
