@@ -1,11 +1,13 @@
 import AustrianLawLean.VbVG.Verantwortlichkeit
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt
+import AustrianLawLean.VbVG.Rechtsnachfolge
+import AustrianLawLean.VbVG.Hauptverfahren
 
 /-!
 # Fragen: Verbandsverantwortlichkeit
 
-Beispielfragen an die Module von AP 40. Die Antworten gelten im Modell (siehe Dateikopf der Module).
+Beispielfragen an die Module zum Verbandsverantwortlichkeitsgesetz. Die Antworten gelten im Modell (siehe Dateikopf der Module).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -86,6 +88,50 @@ theorem frage_diversion :
                unverzueglichNachgewiesen := true, massnahme := .geldbetrag 40 } = .ruecktrittGeboten ∧
     ergebnis { drohung := .freiheitsstrafeMonate 0 6, massnahme := .geldbetrag 40 }
       = .wiedergutmachungFehlt := by
+  decide
+
+/-! ## Nach dem Urteil -/
+
+open VbVG.Rechtsnachfolge in
+/-- **Frage:** Unsere GmbH wurde zu einer Verbandsgeldbuße verurteilt. Kann sie sich das Geld von mir als Mitarbeiterin oder Mitarbeiter
+    zurückholen?
+    **Antwort:** Nein. Für Strafen und andere Folgen, die die Firma nach diesem Gesetz treffen, ist ein Rückgriff auf Entscheidungsträger und
+    Mitarbeiter ausgeschlossen (§ 11 VbVG); nach den Erläuterungen (RV 994 BlgNR 22. GP S 30) etwa auch für Verteidigungskosten, die Kosten
+    von Weisungen und Leistungen in der Diversion. Nach dem OGH (1Ob200/23b) geht das auch durch Vertrag nicht; das sagt er dort nur
+    nebenbei und nach der Literatur, der Fall betraf eine Rechtsanwaltskanzlei. Gegen die Rechtsberatung kann die Firma die Buße nicht wegen
+    der Beratung zur Tat verlangen, wohl aber, wenn nicht auf tätige Reue oder die Kronzeugenregelung hingewiesen wurde. Angenommen: Es geht um
+    die Geldbuße oder eine andere Folge nach dem Gesetz. Für andere Schäden sagt § 11 nichts; ob dafür jemand haftet, entscheidet sich nach dem
+    allgemeinen Recht. Praktisch: Eine solche Forderung mit Hinweis auf § 11 zurückweisen und sich beraten lassen. -/
+theorem frage_rueckgriff :
+    vbvgRueckgriff .mitarbeiter .verbandsgeldbusse = .ausgeschlossen ∧ vbvgRueckgriff .entscheidungstraeger .verteidigungskosten = .ausgeschlossen ∧
+    vbvgRueckgriff .mitarbeiter .andererSchaden = .nichtNachParagraph11 := by
+  decide
+
+open VbVG.Hauptverfahren in
+/-- **Frage:** Der Geschäftsführer wurde freigesprochen. Ist die Firma damit aus dem Schneider?
+    **Antwort:** Nicht automatisch. Bei einem Freispruch muss die Anklage binnen drei Tagen erklären, ob gegen die Firma ein eigenes Verfahren
+    geführt werden soll (§ 22 Abs 3 VbVG). Tut sie das rechtzeitig, kann das Gericht noch über die Firma entscheiden; tut sie es nicht, darf sie
+    die Firma dafür nicht mehr verfolgen. Angenommen: Firma und Geschäftsführer standen gemeinsam vor Gericht, niemand sonst wurde wegen
+    derselben Tat schuldig gesprochen (sonst läuft das Verfahren gegen die Firma ohne Erklärung weiter), und der Freispruch war am Donnerstag,
+    3. Dezember 2026, sodass die Frist am Montag, 7. Dezember endet. Praktisch: Den dritten Tag abwarten und prüfen, ob eine Erklärung
+    einlangt. -/
+theorem frage_freispruch_firma :
+    let tag := AVG.Fristen.tagNr 2026 12 3
+    vbvgNachUrteil [.freispruch] = some .erklaerungAnklaeger ∧ vbvgNachUrteil [.freispruch, .schuldspruch] = some .verbandsteil ∧
+    vbvgSelbststaendigNachFreispruch Grundlagen.Fristende.kalender2026 tag (tag + 4) true = true ∧
+    vbvgSelbststaendigNachFreispruch Grundlagen.Fristende.kalender2026 tag (tag + 5) true = false := by
+  decide
+
+open VbVG.Rechtsnachfolge Grundlagen.Wertung in
+/-- **Frage:** Unser Betrieb geht auf eine neue GmbH über. Trifft die neue Gesellschaft eine Geldbuße, die gegen die alte verhängt wurde?
+    **Antwort:** Das hängt davon ab, wie der Betrieb übergeht. Bei einer Gesamtrechtsnachfolge (etwa Verschmelzung) ja. Bei einer
+    Übertragung einzelner Sachen und Rechte nur dann, wenn im Wesentlichen dieselben Eigentümer dahinterstehen und der Betrieb im
+    Wesentlichen weitergeführt wird (§ 10 VbVG). Angenommen: Die neue Gesellschaft ist ein Verband im Sinn des Gesetzes. Ob die Voraussetzungen
+    vorliegen, entscheidet das Gericht. Praktisch: Vor der Übertragung klären, ob gegen den alten Verband ein Verfahren läuft oder eine
+    Geldbuße offen ist. -/
+theorem frage_neue_gesellschaft :
+    vbvgTrifftNachfolger .gesamt = .ja ∧ vbvgTrifftNachfolger (.einzel .ja .ja) = .ja ∧
+    vbvgTrifftNachfolger (.einzel .nein .ja) = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Verband
