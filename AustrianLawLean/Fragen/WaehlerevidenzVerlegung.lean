@@ -19,9 +19,10 @@ open AustrianLawLean.WEviG.Eintragung
     gestrichen?
     **Antwort:** Ja, beides: Die Verlegung in eine andere Gemeinde führt zur Eintragung in der neuen Gemeinde,
     wenn die übrigen Voraussetzungen vorliegen (§ 2 Abs 2 WEviG), und zur Streichung in der alten. Angenommen: die
-    Verlegung ist erfolgt, und Sie haben am Tag der Eintragung das 14. Lebensjahr vollendet (Lesart des Moduls). -/
+    Verlegung ist erfolgt, Sie sind nicht angehalten, und Sie haben das 14. Lebensjahr vor dem 1. Jänner 2025
+    vollendet (§ 2 Abs 1 Satz 1; Lesart des Moduls). -/
 theorem frage_umzug_wien :
-    verlegung ⟨⟨2010, 5, 20⟩, true, false, false, false⟩ ⟨2025, 2, 2⟩ true = ⟨true, true⟩ := by
+    verlegung ⟨⟨2010, 5, 20⟩, true, false, false, false⟩ ⟨2025, 2, 2⟩ true false = ⟨true, true⟩ := by
   decide
 
 /-- **Frage:** Ich habe einen Ausschluss vom Wahlrecht zum Nationalrat. Ziehe ich in eine andere Gemeinde, werde
@@ -29,7 +30,7 @@ theorem frage_umzug_wien :
     **Antwort:** Ja. Die Streichung in der alten Gemeinde folgt der Verlegung unabhängig vom Ausschluss; in der neuen
     Gemeinde werden Sie wegen des Ausschlusses nicht eingetragen (§ 2 Abs 2 WEviG). -/
 theorem frage_ausschluss_umzug :
-    verlegung ⟨⟨2010, 5, 20⟩, true, true, false, false⟩ ⟨2025, 2, 2⟩ true = ⟨false, true⟩ := by
+    verlegung ⟨⟨2010, 5, 20⟩, true, true, false, false⟩ ⟨2025, 2, 2⟩ true false = ⟨false, true⟩ := by
   decide
 
 /-! ## Auslandsaufenthalt -/
