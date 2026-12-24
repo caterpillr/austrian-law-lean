@@ -123,6 +123,7 @@ SEITEN = [
     ("site/praxisfaelle.md", "praxisfaelle.html"),
     ("site/steuern.md", "steuern.html"),
     ("site/koerperschaften.md", "koerperschaften.html"),
+    ("site/pflichtexemplare.md", "pflichtexemplare.html"),
     ("site/richtlinien.md", "richtlinien.html"),
     ("site/pruefungen.md", "pruefungen.html"),
     ("site/ausprobieren.md", "ausprobieren.html"),
@@ -164,6 +165,7 @@ MENUE = [
         ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
         ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
+        ("pflichtexemplare.html", "Pflichtexemplare", "Buch oder Zeitschrift herausgeben: wohin wie viele Stücke."),
     ]),
     ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
@@ -1751,6 +1753,7 @@ FRAGEN_GRUPPE = {
     "LandesVergaberechtsschutz": 5,  # AustrianLawLean/Fragen/LandesVergaberechtsschutz.lean (wie BVergG)
     "Tierrecht": 6,  # AustrianLawLean/Fragen/Tierrecht.lean
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
+    "Angehoerigenbuergschaft": 4,  # AustrianLawLean/Fragen/Angehoerigenbuergschaft.lean (wie Konsumentenschutz)
     "LandesVolksbegehren": 7,  # AustrianLawLean/Fragen/LandesVolksbegehren.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "Bergfuehrer": 2, "Ortsbild": 2, "Rettungsdienst3": 2, "Krankenanstalten": 1,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG

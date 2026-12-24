@@ -84,12 +84,13 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
 * **Mit 1. 9. 2026 steigen die Abgaben auf 40,50 Euro und 33,60 Euro, aber erst für 2027 (`abgabe_2026_2027`,
   `gastkarte_block_2027`; ausgewiesene Tabelle).** Wer im Kalenderjahr 2026 die Fischerkarte löst, zahlt nach der Lesart oben noch 29,00 Euro, obwohl der neue Betrag
   schon im Gesetzestext steht. Die Ermäßigung (50 %) der Fischerkartenabgabe ist für beide Höhen (29,00 und 40,50 Euro) genau die Hälfte (`ermaessigt_halbe_abgabe`); für die Gastkarten-Blöcke sieht § 9 Abs 5 keine Ermäßigung vor.
-* **Nur 2026 und später sind modelliert (`abgabe_vor_2026_nicht_modelliert`):** Für frühere Jahre antwortet das Modell mit
-  „nicht modelliert“, nie mit einem Betrag; ab 2027 ist der Betrag ein Gesetzesbetrag (`Abgabe.gesetzesbetrag`), weil die
+* **Ab 2013 sind die Beträge modelliert (`abgabe_vor_2013_nicht_modelliert`):** § 30 Abs 2 setzt § 9 Abs 4 und 5 mit 1. Jänner 2013
+  in Kraft; die gelesenen Fassungen bis 31. 8. 2026 nennen 29 und 24 Euro. Für frühere Jahre antwortet das Modell mit
+  ‚nicht modelliert‘, nie mit einem Betrag; ab 2027 ist der Betrag ein Gesetzesbetrag (`Abgabe.gesetzesbetrag`), weil die
   Landesregierung ihn nach § 9 Abs 5a durch Verordnung anpassen kann (im gelesenen Landesrecht, siehe `LandesAbg.JagdFischerei`, keine solche Verordnung gelesen).
 * **Übereinstimmung mit den Landesabgaben (`stimmt_mit_landesabgaben`):** Die Beträge der Fischerkartenabgabe stimmen mit
-  `LandesAbg.JagdFischerei.fischkartenabgabe` überein; dort fehlen die Ermäßigung und die Gastkarten-Blöcke, die dieses
-  Modul ergänzt.
+  `LandesAbg.JagdFischerei.fischkartenabgabe` überein und werden daraus abgeleitet (eine Quelle); dieses Modul ergänzt die
+  Ermäßigung.
 * **Unter 14 ohne Karte nur mit Aufsicht (`unter14_begleitet_ohne_karte`, `ohne_karte_und_begleitung_fehlt`).**
 * **Feststehend schlägt offen (`verweigern_unter14`):** Ein Kind unter 14 bekommt die Karte nicht, gleich wie die offenen
   Wertungen der Z 2 und Z 4 ausfallen. Sonst ist die Verweigerung monoton in den offenen Wertungen
@@ -109,7 +110,7 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
   Ausschließungsgründe nach Ausstellung), § 11 (Erlaubnisschein) und die Gastkarte im Verwaltungsbezirk (§ 9 Abs 2 Satz 3).
 * Wie die Behörde die Dauer nach § 10 Z 2 bemisst (Eingabe von `sperreZ2`) und die Berechnung der Tilgungsfrist nach § 10 Z 4 (sie ist Teil der
   Eingabe `z4`, die nur bis zu ihrem Ablauf `ja` sein darf).
-* Die Abgabenhöhen vor dem Jahr 2026.
+* Die Abgabenhöhen vor dem Jahr 2013.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -278,28 +279,28 @@ example :
 /-- Betrag der Abgabe in Cent. `betrag`: der Betrag gilt feststehend. `gesetzesbetrag`: der Betrag steht im Gesetz, die
     Landesregierung kann ihn aber durch Verordnung nach § 9 Abs 5a anpassen (Lesart: für 2026 nicht, wegen § 30 Abs 9); eine solche Verordnung ist im
     gelesenen Landesrecht nicht gelesen (siehe `LandesAbg.JagdFischerei`). `nichtModelliert`: Das Modell kennt den Betrag nicht
-    (Jahre vor 2026). -/
+    (Jahre vor 2013). -/
 inductive Abgabe where
   | betrag (cent : Nat)
   | gesetzesbetrag (cent : Nat)
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 5 Satz 1 und § 30 Abs 9: Abgabe für die Fischerkarte im Kalenderjahr `jahr`. Für das Jahr 2026 gilt der Betrag
-    von 29,00 Euro der bis 31. 8. 2026 geltenden Fassung (`LST40035343`), erstmals für 2027 der Betrag von 40,50 Euro, der
-    seit 1. 9. 2026 im Gesetz steht (`LST40036621`) und durch Verordnung nach Abs 5a angepasst werden kann. -/
+/-- § 9 Abs 5 Satz 1 und § 30 Abs 9: Abgabe für die Fischerkarte im Kalenderjahr `jahr`, aus der Tabelle
+    `LandesAbg.JagdFischerei.fischkartenabgabe` (Grundbetrag). Bis 2026 gelten 29,00 Euro (seit 2013, `LST40035343`), ab 2027 sind es
+    40,50 Euro, die seit 1. 9. 2026 im Gesetz stehen (`LST40036621`) und durch Verordnung nach Abs 5a angepasst werden können. -/
 def abgabeFischerkarte (jahr : Nat) : Abgabe :=
-  if jahr < 2026 then .nichtModelliert
-  else if jahr = 2026 then .betrag 2900
-  else .gesetzesbetrag 4050
+  match LandesAbg.JagdFischerei.fischkartenabgabe .steiermark jahr .grundbetrag .jahreskarte with
+  | .cent c => if jahr ≤ 2026 then .betrag c else .gesetzesbetrag c
+  | _ => .nichtModelliert
 
 /-- § 9 Abs 4 Satz 1 und § 30 Abs 9: Abgabe für einen Block zu 20 Fischergastkarten, ausgefolgt im Kalenderjahr
-    `jahr` (Lesart, siehe Dateikopf): 24,00 Euro im Jahr 2026, 33,60 Euro ab 2027 (Gesetzesbetrag, Anpassung nach
+    `jahr` (Lesart, siehe Dateikopf), aus derselben Tabelle: 24,00 Euro bis 2026, 33,60 Euro ab 2027 (Gesetzesbetrag, Anpassung nach
     Abs 5a möglich). -/
 def abgabeGastkartenBlock (jahr : Nat) : Abgabe :=
-  if jahr < 2026 then .nichtModelliert
-  else if jahr = 2026 then .betrag 2400
-  else .gesetzesbetrag 3360
+  match LandesAbg.JagdFischerei.fischkartenabgabe .steiermark jahr .grundbetrag .gastkarte with
+  | .blockabgabe c => if jahr ≤ 2026 then .betrag c else .gesetzesbetrag c
+  | _ => .nichtModelliert
 
 /-- **Ausgewiesen (Tabelle; Lesart zum Jahr 2026):** 2026 wird noch nach der alten Höhe abgerechnet, ab 2027 nach der neuen, obwohl die Fassung mit
     40,50 Euro seit 1. 9. 2026 im Gesetz steht. -/
@@ -315,18 +316,21 @@ theorem gastkarte_block_2027 :
     3360 / 20 = 168 ∧ 2400 / 20 = 120 := by
   decide
 
-/-- **Satz (Vorbehalt):** Für Jahre vor 2026 gibt das Modell nie einen Betrag aus. -/
-theorem abgabe_vor_2026_nicht_modelliert (j : Nat) (h : j < 2026) :
+/-- **Satz (Vorbehalt):** Für Jahre vor 2013 gibt das Modell nie einen Betrag aus. -/
+theorem abgabe_vor_2013_nicht_modelliert (j : Nat) (h : j < 2013) :
     abgabeFischerkarte j = .nichtModelliert ∧ abgabeGastkartenBlock j = .nichtModelliert := by
-  simp [abgabeFischerkarte, abgabeGastkartenBlock, h]
+  simp [abgabeFischerkarte, abgabeGastkartenBlock, LandesAbg.JagdFischerei.fischkartenabgabe, h]
 
-/-- **Satz (Übereinstimmung mit `LandesAbg.JagdFischerei`):** Der Betrag der Fischerkartenabgabe stimmt mit dem Modul der
-    Landesabgaben überein: 2026 der geltende Wert 29,00 Euro, 2027 der Grundbetrag des Gesetzes 40,50 Euro. -/
+/-- **Satz (Übereinstimmung mit `LandesAbg.JagdFischerei`):** Fischerkartenabgabe und Gastkartenblock stimmen mit dem Modul der
+    Landesabgaben überein, auch an den Grenzjahren 2012/2013 und 2026/2027. -/
 theorem stimmt_mit_landesabgaben :
+    abgabeFischerkarte 2012 = .nichtModelliert ∧ abgabeFischerkarte 2013 = .betrag 2900 ∧
     abgabeFischerkarte 2026 = .betrag 2900 ∧
     LandesAbg.JagdFischerei.fischkartenabgabe .steiermark 2026 .geltend .jahreskarte = .cent 2900 ∧
     abgabeFischerkarte 2027 = .gesetzesbetrag 4050 ∧
-    LandesAbg.JagdFischerei.fischkartenabgabe .steiermark 2027 .grundbetrag .jahreskarte = .cent 4050 := by
+    LandesAbg.JagdFischerei.fischkartenabgabe .steiermark 2027 .grundbetrag .jahreskarte = .cent 4050 ∧
+    abgabeGastkartenBlock 2013 = .betrag 2400 ∧
+    LandesAbg.JagdFischerei.fischkartenabgabe .steiermark 2026 .geltend .gastkarte = .blockabgabe 2400 := by
   decide
 
 /-- Wer nach § 9 Abs 5 Satz 2 die Ermäßigung beanspruchen will. Tatsachen sind Pflichtfelder; die Begriffe „Behinderte im
@@ -359,12 +363,15 @@ def ermaessigterBetrag (cent : Nat) : Nat := cent / 2
 theorem ermaessigt_halbe_abgabe (jahr : Nat) (c : Nat)
     (h : abgabeFischerkarte jahr = .betrag c ∨ abgabeFischerkarte jahr = .gesetzesbetrag c) :
     2 * ermaessigterBetrag c = c := by
-  unfold abgabeFischerkarte at h
-  split at h
-  · rcases h with h | h <;> cases h
-  · split at h
-    · rcases h with h | h <;> cases h; decide
-    · rcases h with h | h <;> cases h; decide
+  have hc : c = 2900 ∨ c = 4050 := by
+    by_cases h13 : jahr < 2013
+    · simp [abgabeFischerkarte, LandesAbg.JagdFischerei.fischkartenabgabe, h13] at h
+    · by_cases h26 : jahr ≤ 2026
+      · simp [abgabeFischerkarte, LandesAbg.JagdFischerei.fischkartenabgabe, h13, h26] at h
+        exact Or.inl h.symm
+      · simp [abgabeFischerkarte, LandesAbg.JagdFischerei.fischkartenabgabe, h13, h26] at h
+        exact Or.inr h.symm
+  rcases hc with rfl | rfl <;> decide
 
 /-- Beispiel zu `ermaessigt_halbe_abgabe`: 40,50 Euro werden 20,25 Euro, 29,00 Euro werden 14,50 Euro. -/
 example : ermaessigterBetrag 4050 = 2025 ∧ ermaessigterBetrag 2900 = 1450 := by decide
