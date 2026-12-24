@@ -1665,6 +1665,7 @@ import AustrianLawLean.Fragen.Informationsfreiheit
 import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.InsolvenzForderungAnmelden
 import AustrianLawLean.Fragen.InsolvenzForderungenAntrag
+import AustrianLawLean.Fragen.InsolvenzSanierungsplan
 import AustrianLawLean.Fragen.InsolvenzVerteilung
 import AustrianLawLean.Fragen.InsolvenzVertraegeAnfechtung
 import AustrianLawLean.Fragen.InsolvenzVerwalterKosten
@@ -2323,6 +2324,13 @@ import AustrianLawLean.IO.Pruefungsprozess
 import AustrianLawLean.IO.Rechnungslegung
 import AustrianLawLean.IO.RechtsstreitVerjaehrung
 import AustrianLawLean.IO.Sanierung
+import AustrianLawLean.IO.SanierungsplanAntrag
+import AustrianLawLean.IO.SanierungsplanBestaetigung
+import AustrianLawLean.IO.SanierungsplanInhalt
+import AustrianLawLean.IO.SanierungsplanTagsatzung
+import AustrianLawLean.IO.SanierungsplanUeberwachung
+import AustrianLawLean.IO.SanierungsplanVerzug
+import AustrianLawLean.IO.SanierungsplanWirkung
 import AustrianLawLean.IO.Schlussverteilung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IO.Sicherung
