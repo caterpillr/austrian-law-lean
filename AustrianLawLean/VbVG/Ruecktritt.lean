@@ -8,6 +8,8 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. Verbandsverantwortlichkeitsg
 (Gesetzesnummer 20004425): § 19 (`NOR40095482`). Die in Bezug genommenen §§ 198 bis 203 StPO stehen
 in `StPO/Diversion.lean`.
 
+Gerechnet ist nur die heutige Rechtslage ohne Datum; § 19 in dieser Fassung gilt seit 1. Jänner 2008 (BGBl I 112/2007).
+
 Zitate:
 * **§ 19 Abs 1 VbVG:** „Steht auf Grund hinreichend geklärten Sachverhalts fest, dass eine Einstellung
   des Verfahrens nach den §§ 190 bis 192 StPO oder ein Vorgehen nach § 18 nicht in Betracht kommt, und

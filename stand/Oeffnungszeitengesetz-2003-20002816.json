@@ -58,6 +58,9 @@
       "dateien": [
         "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean"
+      ],
+      "historisch": [
+        "NOR40042361"
       ]
     },
     {

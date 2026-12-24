@@ -1,0 +1,191 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000696",
+  "indizes": [
+    "20 Sicherheitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40012544",
+      "hash": "sha256:fc81c684b209c212e6f93e5972a8bf8f53cf4bcb7e5ebcd1dd90f23eab596e0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40018704",
+      "hash": "sha256:fa378f21eaf0b27ab27b97d6560d2d046af946957917d83e6b79b013b81c1ed9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40018705",
+      "hash": "sha256:ae8d118843ba5882e9a778c9adb83e8565f3867bb9867a591ed02a739fd5959d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40012547",
+      "hash": "sha256:af7a408a1e9edaa41d35150ec3178242825e9acbbe159f00381bfa484f96bbf0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40018706",
+      "hash": "sha256:aea042f98f6f0f04b98105373b8963eb710e550e3f0724bbecb5ddd0bc7c479e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40018707",
+      "hash": "sha256:9c30725d2843efc64bd7d708c24b81e137762b57c1003053d6bd30d2374db156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40018708",
+      "hash": "sha256:200ee8f1967fcb0f3a75b27c6c8708683dfccc3e63228f1f20ae7d23226b8032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40018709",
+      "hash": "sha256:c038bb25615b8cd4068260e302f452aa8569552e4e97e66838da26813b0d5994",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40018710",
+      "hash": "sha256:679f551b5bbecd5ddf221c54f15db87d94c3bba201c3f9ea99627c3a0a3becab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40012553",
+      "hash": "sha256:22477660ca65c78e434f8134f02bee5c3452b10cc8d6d27f660315fa579c24e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LOO40018711",
+      "hash": "sha256:c597469dd6459ae94641f2ce08f6c09076fb9fa09aa106d99494e31976c13929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40018712",
+      "hash": "sha256:db850ed939ff249715d8efd9d0a174b08b73252f84c3bf87f85b969dd14f01b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SDLG",
+      "gesetzesnummer": "20000696",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40012562",
+      "hash": "sha256:5cfd980a240fc5789af2efc1328b9cd21b0f13ce24a542b2309b55641afd4b20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeProstG/Querschnitt.lean"
+      ]
+    }
+  ]
+}
