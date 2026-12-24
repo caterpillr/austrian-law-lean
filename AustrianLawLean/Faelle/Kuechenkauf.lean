@@ -1,5 +1,5 @@
 import AustrianLawLean.KSchG.Geltungsbereich
-import AustrianLawLean.KSchG.Ruecktritt
+import AustrianLawLean.KSchG.RuecktrittFristende
 import AustrianLawLean.KSchG.Klauseln
 import AustrianLawLean.KSchG.Wiederkehrend
 import AustrianLawLean.KSchG.Gerichtsstand
@@ -10,10 +10,10 @@ import AustrianLawLean.KSchG.Gerichtsstand
 ## Sachverhalt
 
 Anna Huber, angestellte Lehrerin in Graz, fährt an einem Samstag mit einem kostenlosen Bus einer
-Werbefahrt in das Wiener Küchenstudio und kauft dort eine Küche um 12 000 Euro (Tag 0). Der Verkäufer
+Werbefahrt in das Wiener Küchenstudio und kauft dort eine Küche um 12 000 Euro (Samstag, 5. Dezember 2026, Tag 0). Der Verkäufer
 hat ihr gesagt, ihre Bank werde den Kredit dafür „sicher“ bewilligen. Eine Urkunde mit einer Belehrung über
-ein Rücktrittsrecht bekommt sie nicht. Am Tag 10 lehnt die Bank den Kredit ab; eine schriftliche
-Belehrung über ein Rücktrittsrecht hat Anna nie erhalten. Die Küche wird am Tag 60 geliefert und bezahlt.
+ein Rücktrittsrecht bekommt sie nicht. Am Tag 10 (15. Dezember 2026) lehnt die Bank den Kredit ab; eine schriftliche
+Belehrung über ein Rücktrittsrecht hat Anna nie erhalten. Die Küche wird am Tag 60 (Mittwoch, 3. Februar 2027) geliefert und bezahlt.
 Vorher hat das Studio ihre Wohnung ausgemessen und ihr dafür als Kostenvoranschlag 150 Euro verrechnet,
 ohne sie vorher auf diese Zahlungspflicht hinzuweisen. In den Allgemeinen Geschäftsbedingungen stehen
 Verzugszinsen von 14 Prozent bei einem Vertragszins von 8 Prozent, ein Ausschluss der Haftung auch für
@@ -36,7 +36,8 @@ Studio sie klagen? Muss sie das Entgelt für den Kostenvoranschlag zahlen? Wann 
   Studio die Urkunde am Tag 100 nachgeholt, wäre die Frist am Tag 114 abgelaufen
   (`nachholung_der_urkunde`). Zusätzlich: der ausgebliebene Kredit ist ein Umstand nach § 3a Abs 1 und 2 Z 4;
   weil Anna nie schriftlich belehrt wurde, läuft die Wochenfrist nicht, das Recht erlischt aber einen Monat nach
-  vollständiger Erfüllung, hier am Tag 90 (`ruecktritt_kredit_ausgeblieben`).
+  vollständiger Erfüllung, hier am Mittwoch, 3. März 2027 (Kalendermonat, § 902 Abs 2 ABGB;
+  `ruecktritt_kredit_ausgeblieben`).
 * **Die Klauseln:** Verzugszinsen über fünf Prozentpunkte über dem Vertragszins und der Haftungsausschluss für
   grobe Fahrlässigkeit sind für den Verbraucher jedenfalls nicht verbindlich (§ 6 Abs 1 Z 13 und Z 9); die
   Schiedsklausel nur, weil nicht ausgehandelt (§ 6 Abs 2 Z 7); der Gewährleistungsausschluss vor Kenntnis des
@@ -68,9 +69,10 @@ KSchG § 1 (`NOR12041200`), § 3 (`NOR40204682`), § 3a (`NOR40204683`), § 5 (`
   vorausgesetzt), und ob eine Fahrt als „Werbefahrt“ gilt.
 * Alle Ziffern des § 6 außer den hier genannten; das Verfahren, in dem Unverbindlichkeit geltend gemacht wird;
   Verbandsklagen (§ 28 KSchG).
-* Kalendertage: Tage sind Zahlen (Tag 0 = Vertragsabschluss), Monate 30 beziehungsweise (bei einem Jahr) 365 Tage
-  (im Kalender wäre die Frist bei einem dazwischenliegenden 29. Februar einen Tag länger, siehe
-  `KSchG/Ruecktritt.lean`, `fristendeAbDatum`).
+* Kalendertage beim Rücktritt nach § 3: Tage sind Zahlen (Tag 0 = Vertragsabschluss), ein Jahr hat 365 Tage, freie
+  Tage rücken nicht; die Zahlen sind das rechnerische Ende (im Kalender wäre die Frist bei einem dazwischenliegenden
+  29. Februar einen Tag länger, siehe `KSchG/Ruecktritt.lean`, `fristendeAbDatum`). Der Rücktritt nach § 3a rechnet mit
+  Datum (`KSchG/RuecktrittFristende.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -116,16 +118,17 @@ theorem nachholung_der_urkunde :
     Ruecktritt.rechtzeitig { vertragstag := 0, lieferTag := some 60, urkundeTag := some 100 } 200 = false := by
   decide
 
-/-- Teil 3: Rücktritt nach § 3a: Der Kredit ist ausgeblieben. Ohne Belehrung kann Anna bis einen Monat nach
-    vollständiger Erfüllung (Tag 60 + 30 = Tag 90) zurücktreten, danach nicht mehr. -/
+/-- Teil 3: Rücktritt nach § 3a: Der Kredit ist ausgeblieben. Ohne Belehrung kann Anna bis einen Monat nach vollständiger
+    Erfüllung zurücktreten: Geliefert und bezahlt wird am 3. Februar 2027, der Rücktritt ist bis Mittwoch, 3. März 2027
+    rechtzeitig, am 4. März nicht mehr. -/
 theorem ruecktritt_kredit_ausgeblieben :
     Ruecktritt.hatRecht3a
       { verbrauchergeschaeft := true, umstand := .kredit, alsWahrscheinlichDargestellt := true,
         ausgeblieben := true } = true ∧
-    Ruecktritt.kannErklaeren { vertragstag := 0, erkennbarTag := 10, erfuellungTag := some 60 } 20 = true ∧
-    Ruecktritt.kannErklaeren { vertragstag := 0, erkennbarTag := 10, erfuellungTag := some 60 } 90 = true ∧
-    Ruecktritt.kannErklaeren { vertragstag := 0, erkennbarTag := 10, erfuellungTag := some 60 } 91 = false := by
-  decide
+    RuecktrittFristende.rechtzeitig3a ⟨2026, 12, 5⟩ ⟨2026, 12, 15⟩ none (some ⟨2027, 2, 3⟩) ⟨2026, 12, 25⟩ = some .ja ∧
+    RuecktrittFristende.rechtzeitig3a ⟨2026, 12, 5⟩ ⟨2026, 12, 15⟩ none (some ⟨2027, 2, 3⟩) ⟨2027, 3, 3⟩ = some .ja ∧
+    RuecktrittFristende.rechtzeitig3a ⟨2026, 12, 5⟩ ⟨2026, 12, 15⟩ none (some ⟨2027, 2, 3⟩) ⟨2027, 3, 4⟩ = some .nein := by
+  decide +kernel
 
 /-- Teil 4: Die Klauseln: Verzugszinsen 14 statt höchstens 13 Prozent, Haftungsausschluss auch bei grober
     Fahrlässigkeit für sonstige Schäden, beides nach Abs 1 nicht verbindlich; die Schiedsklausel nach Abs 2, weil

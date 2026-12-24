@@ -82,9 +82,10 @@ Text gelesen).
 
 ## Befunde
 
-* **Die Fristen des § 3 sind nie länger als zwölf Monate und 14 Tage (`fristende_hoechstens_379`):** Mit
+* **Die Fristen des § 3 sind rechnerisch nie länger als zwölf Monate und 14 Tage (`fristende_hoechstens_379`):** Mit
   oder ohne Urkunde, mit oder ohne Nachholung endet die Rücktrittsfrist spätestens 365 + 14 Tage nach
-  Vertragsabschluss beziehungsweise Warenlieferung, und nie vor Ablauf von 14 Tagen
+  Vertragsabschluss beziehungsweise Warenlieferung (ohne die Verschiebung eines freien Endes, siehe
+  `KSchG.RuecktrittFristende`), und nie vor Ablauf von 14 Tagen
   (`fristende_mindestens_14`). Kalendermonate sind dabei vereinfacht als 365 Tage gerechnet. Im Kalender
   (Monatsende nach der Regel des § 32 Abs 2 AVG, `AVG.Fristen.plusMonate`) ist die Frist bei einem
   dazwischenliegenden 29. Februar einen Tag länger: 380 statt 379 Tage (`fristendeAbDatum`,
@@ -112,9 +113,8 @@ Text gelesen).
 * **Werbefahrt in die Geschäftsräume ist wie ein Haustürgeschäft zu behandeln
   (`werbefahrt_wie_ausserhalb`, § 3 Abs 2).**
 * **§ 3a: Ohne schriftliche Belehrung läuft die Wochenfrist nicht, das Recht erlischt aber spätestens einen
-  Monat nach beiderseits vollständiger Erfüllung (`ohne_belehrung_bis_erloeschen`,
-  `nach_erloeschen_kein_ruecktritt`);** mit Belehrung nie später als eine Woche nach dem späteren von
-  Erkennbarkeit und Belehrung (`nach_wochenfrist_kein_ruecktritt`). Ein Monat ist vereinfacht 30 Tage.
+  Monat nach beiderseits vollständiger Erfüllung.** Die Fristen des § 3a Abs 3 rechnet nur
+  `KSchG.RuecktrittFristende.rechtzeitig3a`, mit Datum und Kalendermonat.
 * **Kenntnis des Ausbleibens oder ausgehandelter Ausschluss nehmen das Recht aus § 3a**
   (`wissen_schliesst_3a_aus`).
 
@@ -124,8 +124,9 @@ Text gelesen).
   anzuwenden“): Das Modell liest Abs 5 so, dass das Recht auch bei Abgabe der Vertragserklärung in den
   Geschäftsräumen entsteht (Lesart; ob der Verweis auch den Ort aus Abs 1 Satz 1 umfasst, ist nicht
   entschieden).
-* Kalenderrechnung im Übrigen (Fristenhemmung, Ablauf an Sonn- und Feiertagen; Monate nur in
-  `fristendeAbDatum`), der Inhalt der Urkunde im
+* Kalenderrechnung im Übrigen (Fristenhemmung; Monate nur in `fristendeAbDatum`). Die Verschiebung eines Endes am
+  Wochenende oder Feiertag und die Fristen des § 3a Abs 3 rechnet `KSchG.RuecktrittFristende`; `rechtzeitig` dieses Moduls
+  kennt keine Wochentage, sein `false` kurz nach dem rechnerischen Ende heißt nur ‚nach dem rechnerischen Ende‘. Der Inhalt der Urkunde im
   Einzelnen (Parameter: Urkunde ausgefolgt ja oder nein) und die Zuordnung „Besitz an der Ware“.
 * Die Abgrenzung zum FAGG (§ 3 Abs 3 Z 4): ob ein Vertrag dem FAGG unterliegt, ist Parameter
   `unterFaggOderVersVG`; `FAGG/Verbraucherkauf.lean` regelt die Folgen dort.
@@ -138,7 +139,7 @@ Text gelesen).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 3a KSchG, OGH RS0119797, RS0079254 | `fristende_hoechstens_379`, `spaetere_urkunde_nie_frueheres_ende`, `gewo_verstoss_hebt_anbahnung_auf`, `nach_erloeschen_kein_ruecktritt`
+-- Modultabelle: §§ 3, 3a KSchG, OGH RS0119797, RS0079254 | `fristende_hoechstens_379`, `spaetere_urkunde_nie_frueheres_ende`, `gewo_verstoss_hebt_anbahnung_auf`, `wissen_schliesst_3a_aus`
 
 namespace AustrianLawLean.KSchG.Ruecktritt
 
@@ -311,7 +312,8 @@ theorem reihenfolge_maerz_gleich :
 /-- Fristende einer Fristlage (siehe `fristendeAb`). -/
 def fristende (f : Fristlage) : Nat := fristendeAb (anker f) f.urkundeTag
 
-/-- § 3 Abs 4: Die Frist ist gewahrt, wenn die Erklärung bis zum Fristende abgesendet wird. -/
+/-- § 3 Abs 4: Die Frist ist gewahrt, wenn die Erklärung bis zum Fristende abgesendet wird. Ohne Wochentage: Endet die Frist an
+    einem freien Tag, siehe `KSchG.RuecktrittFristende.rechtzeitig`. -/
 def rechtzeitig (f : Fristlage) (absendetag : Nat) : Bool := decide (absendetag ≤ fristende f)
 
 /-! ## Rücktritt bei Nichteintritt von Umständen (§ 3a KSchG) -/
@@ -360,45 +362,9 @@ def hatRecht3a (l : Lage3a) : Bool :=
   l.verbrauchergeschaeft && massgeblich l.umstand && l.alsWahrscheinlichDargestellt && l.ausgeblieben &&
     l.ohneVeranlassung && !(l.kannteOderMusste || l.ausgehandelt || l.anpassungAngeboten || l.versVG)
 
-/-- Ein Monat in Tagen: Vereinfachung für „einen Monat“ (§ 3a Abs 3). -/
-def monatTage : Nat := 30
-
-/-- Zeitliche Lage des Rücktritts nach § 3a Abs 3. -/
-structure Frist3a where
-  vertragstag : Nat
-  /-- Tag, an dem für den Verbraucher erkennbar ist, dass der Umstand ausbleibt. -/
-  erkennbarTag : Nat
-  /-- Tag, an dem er die schriftliche Belehrung erhält (`none`: noch nicht). -/
-  belehrungTag : Option Nat := none
-  /-- Tag der vollständigen Erfüllung des Vertrags durch beide (`none`: noch nicht erfüllt). -/
-  erfuellungTag : Option Nat := none
-  /-- Bankvertrag mit einer ein Jahr übersteigenden Vertragsdauer. -/
-  bankvertragUeberEinJahr : Bool := false
-  deriving DecidableEq, Repr
-
-/-- Letzter Tag der Wochenfrist: sie beginnt, sobald der Ausfall erkennbar ist und die schriftliche
-    Belehrung erhalten wurde; ohne Belehrung läuft sie nicht (`none`). -/
-def wochenfristEnde (f : Frist3a) : Option Nat :=
-  f.belehrungTag.map fun b => max f.erkennbarTag b + 7
-
-/-- Letzter Tag, an dem das Rücktrittsrecht noch besteht: einen Monat nach vollständiger Erfüllung, bei
-    Bankverträgen über ein Jahr einen Monat nach Zustandekommen (`none`: noch nicht erloschen). -/
-def erloeschenTag (f : Frist3a) : Option Nat :=
-  if f.bankvertragUeberEinJahr then some (f.vertragstag + monatTage)
-  else f.erfuellungTag.map (· + monatTage)
-
-/-- Kann der Rücktritt am `tag` noch erklärt werden? -/
-def kannErklaeren (f : Frist3a) (tag : Nat) : Bool :=
-  (match wochenfristEnde f with
-    | none => true
-    | some e => decide (tag ≤ e)) &&
-  (match erloeschenTag f with
-    | none => true
-    | some e => decide (tag ≤ e))
-
 /-! ## Sätze zu § 3 -/
 
-/-- Fristende nie später als zwölf Monate und 14 Tage ab Anker. -/
+/-- Rechnerisches Fristende nie später als zwölf Monate und 14 Tage ab Anker. -/
 theorem fristende_hoechstens_379 (f : Fristlage) : fristende f ≤ anker f + 379 := by
   unfold fristende
   generalize anker f = a
@@ -483,26 +449,6 @@ theorem wissen_schliesst_3a_aus (l : Lage3a) (h : l.kannteOderMusste = true ∨ 
     hatRecht3a l = false := by
   rcases h with h | h <;> simp [hatRecht3a, h]
 
-/-- Ohne schriftliche Belehrung und ohne beiderseitige Erfüllung (bei Nicht-Bankverträgen) kann der
-    Rücktritt jederzeit erklärt werden: die Wochenfrist läuft nicht. -/
-theorem ohne_belehrung_bis_erloeschen (f : Frist3a) (h : f.belehrungTag = none)
-    (he : f.erfuellungTag = none) (hb : f.bankvertragUeberEinJahr = false) (t : Nat) :
-    kannErklaeren f t = true := by
-  simp [kannErklaeren, wochenfristEnde, erloeschenTag, h, he, hb]
-
-/-- Einen Monat nach vollständiger Erfüllung (Bankvertrag über ein Jahr: nach Zustandekommen) erlischt das
-    Recht: danach kann der Rücktritt nie mehr wirksam erklärt werden. -/
-theorem nach_erloeschen_kein_ruecktritt (f : Frist3a) (e : Nat) (he : erloeschenTag f = some e)
-    (t : Nat) (ht : e < t) : kannErklaeren f t = false := by
-  simp [kannErklaeren, he]
-  intro _; omega
-
-/-- Mit Belehrung kann der Rücktritt nach der Wochenfrist nie mehr erklärt werden. -/
-theorem nach_wochenfrist_kein_ruecktritt (f : Frist3a) (b : Nat) (hb : f.belehrungTag = some b)
-    (t : Nat) (ht : max f.erkennbarTag b + 7 < t) : kannErklaeren f t = false := by
-  simp [kannErklaeren, wochenfristEnde, hb]
-  omega
-
 /-! ## Nicht-Leerheit: Beispiele -/
 
 /-- Ein Vertreter am Küchentisch: Haustürgeschäft über 800 Euro. -/
@@ -552,15 +498,5 @@ example : hatRecht3a { kreditAusgeblieben with kannteOderMusste := true } = fals
 example : hatRecht3a { kreditAusgeblieben with anpassungAngeboten := true } = false := by decide
 example : hatRecht3a { kreditAusgeblieben with ausgeblieben := false } = false := by decide
 example : hatRecht3a { kreditAusgeblieben with versVG := true } = false := by decide
-
-/-- Erkennbar am Tag 10, Belehrung am Tag 12: Woche bis Tag 19. -/
-example : kannErklaeren { vertragstag := 0, erkennbarTag := 10, belehrungTag := some 12 } 19 = true := by decide
-example : kannErklaeren { vertragstag := 0, erkennbarTag := 10, belehrungTag := some 12 } 20 = false := by decide
-/-- Ohne Belehrung, vollständig erfüllt am Tag 60: bis Tag 90. -/
-example : kannErklaeren { vertragstag := 0, erkennbarTag := 10, erfuellungTag := some 60 } 90 = true := by decide
-example : kannErklaeren { vertragstag := 0, erkennbarTag := 10, erfuellungTag := some 60 } 91 = false := by decide
-/-- Bankvertrag über ein Jahr: nach einem Monat erloschen. -/
-example : kannErklaeren { vertragstag := 0, erkennbarTag := 10, bankvertragUeberEinJahr := true } 31 = false := by
-  decide
 
 end AustrianLawLean.KSchG.Ruecktritt
