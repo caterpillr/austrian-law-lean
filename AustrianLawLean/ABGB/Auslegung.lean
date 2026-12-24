@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Rechtssatz
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Dokumentnummern: § 6 ABGB `NOR12017696`, § 7 ABGB `NOR12017697`.
 Rechtsprechung (RIS) am 10. Dezember 2026 abgefragt: `ris.py judikatur "ABGB §6"` und `"ABGB §7"` (Justiz, je 50 Rechtssätze von 182
-bzw. 217 Treffern gelesen), `"StGB §1"` (Justiz, alle 94), `"ABGB §6"` und `"ABGB §7"` beim VwGH (je 20 Treffer von 481 bzw. 333) und
+bzw. 217 Treffern gelesen), `"StGB §1"` (Justiz, alle 94), `"ABGB §6"` und `"ABGB §7"` beim VwGH (je 20 Treffer von 481 bzw. 333; zu § 7 im öffentlichen Recht am 24. Dezember 2026 nachgefragt, siehe unten) und
 beim VfGH (alle, 5 bzw. 7), dazu `ris.py judikatur "ABGB §6" --suchworte "öffentlichen Recht"` beim VwGH (alle 38 Treffer; Reviews vom
 10. Dezember 2026). **Nur** Normtext und Rechtssätze des RIS; keine Lehrbücher, Kommentare oder Methodenlehre. Was eine
 Methode ist und wann sie greift, steht im Modell nur so weit, wie § 6, § 7 oder ein zitierter Rechtssatz es sagt.
@@ -67,16 +67,23 @@ Zitate:
 * **Teleologische Reduktion:** RS0008979 (55): »Die (verdeckte) Lücke besteht im Fehlen einer nach der ratio notwendigen Ausnahme.« Vorausgesetzt sei „stets der Nachweis“ einer Fallgruppe, die vom Zweck nicht getroffen wird, und dass die Gleichbehandlung »sachlich
   ungerechtfertigt und willkürlich wäre«; zur Gänze entkleiden dürfe man die Vorschrift nicht. RS0106113 (42): Nachweis des Gesetzeszwecks.
 * **Im öffentlichen Recht:** OGH RS0008912 (4): »Analogie ist zwar grundsätzlich auch im Verwaltungsrecht erlaubt«, aber „im Zweifel“ dürfe »aus dem Fehlen einer ausdrücklichen Gesetzesregelung nicht auf eine Lücke geschlossen werden«. VwGH
-  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke »im Zweifel als beabsichtigt«.
+  Stammrechtssatz 2012/04/0145 (`vwghAnalogieStamm`, mindestens 6 gefundene Entscheidungen): Lücke »im Zweifel als beabsichtigt«.
 * **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** Zu § 6 sagt der VwGH es in ständiger Rechtsprechung seit 2001: Unter den 38 Treffern der Abfrage tragen
   16 Rechtssätze den Satz, der älteste Stammrechtssatz ECLI:AT:VWGH:2001:1998060240.X01 (98/06/0240) mit 6 Entscheidungen, ebenso
   ECLI:AT:VWGH:2018:RO2018080019.J01 (5): »Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
   vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind. § 6 ABGB verweist zunächst auf die Bedeutung des Wortlautes in
   seinem Zusammenhang.« ECLI:AT:VWGH:2017:RA2014080056.L02 (2): »Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im
   öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen«. Zu § 7: VfGH B54/72 (1) nennt die „auch für den Bereich
-  des öffentlichen Rechtes geltende allgemeine Auslegungsregel“ des § 7 ABGB (ebenso WI-3/49, 1950); der VwGH erkennt die Analogie im
-  öffentlichen Recht an (ECLI:AT:VWGH:2026:RO2026120001.J03, 1). Dass **beide** Paragrafen in dieser Form (und nicht nur „die im ABGB normierten
-  grundlegenden Regeln“) gelten, sagt kein VwGH-Rechtssatz; für § 7 stehen nur die VfGH-Sätze von 1950 und 1972 und der Analogie-Satz.
+  des öffentlichen Rechtes geltende allgemeine Auslegungsregel“ des § 7 ABGB (WI-3/49, 1950, füllt Lücken nach § 7); der VwGH erkennt die Analogie im
+  öffentlichen Recht an (Stammrechtssatz 2012/04/0145, mindestens 6 gefunden). Dass **beide** Paragrafen in dieser Form (und nicht nur „die im ABGB normierten
+  grundlegenden Regeln“) gelten, sagt kein gelesener VwGH-Rechtssatz in einem Satz. **§ 7 ABGB beim VwGH** (Issue #395, teilweise): Bei
+  der Verjährung nennt ihn der Stammrechtssatz 2011/08/0214 (`vwghVerjaehrungErgaenzung`): »Sind hingegen in Vorschriften des öffentlichen Rechts Verjährungsbestimmungen ausdrücklich aufgenommen, so darf bei Bedachtnahme auf § 7 ABGB ergänzungsweise auch auf die Verjährungsvorschriften des ABGB gegriffen werden«, ebenso Ra 2021/03/0309 (`vwghVerjaehrungEpidemie`); ohne anwendbare Bestimmung keine Analogie
+  (Ro 2020/12/0003, `vwghKeineAnalogieAzhg`). Zu Satz 2: VwGH 2000/16/0599 (`vwghLueckenfuellungGrundsaetze`): »Die
+  Lückenfüllung erfolgt mit Hilfe der Gesetzesanalogie, der Rechtsanalogie oder durch die Heranziehung der natürlichen Rechtsgrundsätze.« VwGH
+  1647/63 (`vwghGrundsaetzeGegenFrist`): Gegen eine klar ausgedrückte Frist dringen sie nicht durch. Eine Entscheidung, die einen Fall im
+  öffentlichen Recht **nach** den natürlichen Rechtsgrundsätzen löst, ist nicht gelesen; das bleibt offen (Abfragen am 24. Dezember 2026:
+  Suchworte ‚natürlichen Rechtsgrundsätze‘ ohne Norm 7 Treffer; mit Norm ‚ABGB §7‘ hatten die Formen ‚natürliche Rechtsgrundsätze‘ und
+  ‚natürlichen Rechtsgrundsätzen‘ keine Treffer).
 
 ## Befunde
 
@@ -115,8 +122,12 @@ Zitate:
   mit bis zu 40 Entscheidungen belegt, der Größenschluss nur mit je einer; mit der Schwelle 2 fällt er heraus.
 * **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** (`geltung_paragraph6_schwelle`, `geltung_paragraph7_schwelle`, `luecke_zweifel_oeffentlich_schwelle`): Für § 6
   ja, nach dem VwGH in ständiger Rechtsprechung (der stärkste Rechtssatz, 98/06/0240, hat 6 Entscheidungen, mit der Schwelle 7 fehlt er);
-  für § 7 stehen die VfGH-Sätze von 1950 bis 1972 und der VwGH-Satz zur Analogie, je mit einer Entscheidung. Der Zweifelssatz zur Lücke trägt RS0008912
-  mit 4 Entscheidungen, bei Schwelle 5 fehlt er. Die Zahlen sind Untergrenzen (Lesestand), keine Aussage über die Rechtslage.
+  für § 7 (Lücke und Analogie) stehen die VfGH-Sätze von 1950 bis 1972 (je eine Entscheidung), der Stammrechtssatz 2012/04/0145 zur
+  Analogie (mindestens 6 gefundene Entscheidungen; das RIS verschlagwortet ihn unter § 7 ABGB, der Text der Entscheidung nennt § 7 nicht) und zwei
+  VwGH-Sätze zur Verjährung (je 2); Satz 2 nennt ein VwGH-Rechtssatz mit einer Entscheidung
+  (`geltung_grundsaetze_schwelle`). Von den 31 Treffern der VwGH-Abfrage zu § 7 mit dem Suchwort „öffentlichen Recht“ ist nur ein Teil
+  gelesen. Den Zweifelssatz zur Lücke tragen der Stammrechtssatz 2012/04/0145 (mindestens 6
+  gefundene Entscheidungen) und OGH RS0008912 (4). Die Zahlen sind Untergrenzen (Lesestand), keine Aussage über die Rechtslage.
 
 ## Nicht modelliert
 
@@ -137,7 +148,7 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7 ABGB, OGH RS0008896, RS0016495, RS0008877, RS0008836, RS0098756, RS0008866, RS0008845, RS0008870, RS0008979, RS0008912, VwGH Ra 2023/04/0058, Ro 2026/12/0001, VfGH B54/72 | `echtEnger_halbordnung`, `enger_antisymm`, `analogie_nur_ausserhalb_wortsinn`, `ohne_erwiesene_luecke_keine_analogie`, `analogie_ueberschreitet_wortsinn`, `reduktion_echt_enger_gdw`, `reduktion_analogie_kette`, `rangfolgen_aendern_antwort`, `stufe1_geht_vor`, `offen_gdw`, `wortsinn_schwelle`
+-- Modultabelle: §§ 6, 7 ABGB, OGH RS0008896, RS0016495, RS0008877, RS0008836, RS0098756, RS0008866, RS0008845, RS0008870, RS0008979, RS0008912, VwGH Ra 2023/04/0058, 2012/04/0145, 2011/08/0214, VfGH B54/72 | `echtEnger_halbordnung`, `enger_antisymm`, `analogie_nur_ausserhalb_wortsinn`, `ohne_erwiesene_luecke_keine_analogie`, `analogie_ueberschreitet_wortsinn`, `reduktion_echt_enger_gdw`, `reduktion_analogie_kette`, `rangfolgen_aendern_antwort`, `stufe1_geht_vor`, `offen_gdw`, `wortsinn_schwelle`
 
 namespace AustrianLawLean.ABGB.Auslegung
 
@@ -385,11 +396,6 @@ def vwghReduktionZweifel : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2026:RO2023080011.J03", gericht := .vwgh, normen := ["ABGB §6", "ABGB §7", "VwRallg"], entscheidungen := 1,
     leitsatz := "Um zu einer einschränkenden Auslegung des Wortlautes einer Regelung zu gelangen, müsste sich eine teleologische Reduktion als zulässig erweisen. Die Rechtsfigur der \"teleologischen Reduktion\" verschafft der ratio legis nicht gegen einen zu engen, sondern gegen einen überschießend weiten Gesetzeswortlaut Durchsetzung. Diese setzt aber nach den im Sinn der Rechtsprechung des EuGH relevanten \"im nationalen Recht anerkannten Auslegungsmethoden\" voraus, dass eine Gesetzesauslegung nach zulässigen Interpretationsmethoden auf das Vorliegen einer planwidrig überschießenden Regelung hinweist, die der ratio legis nicht entspricht. Ebenso wie im Zweifel anzunehmen ist, dass das Unterbleiben einer gesetzlichen Regelung beabsichtigt war und insofern keine durch Analogie zu schließende Rechtslücke vorliegt (vgl. VwGH 9.3.1990, 88/17/0182), ist - jedenfalls im Zweifel - auch nicht davon auszugehen, dass die Anwendung einer ausdrücklich getroffenen Regelung vom Gesetzgeber nicht auf alle davon erfassten Fälle - objektiv (insbesondere durch den systematischen Zusammenhang mit der gesamten Regelung des betreffenden Sachbereiches) erkennbar - beabsichtigt war (vgl. VwGH 23.2.2007, 2006/12/0110)." }
 
-/-- VwGH Ro 2026/12/0001 (1 Entscheidung): Analogie im öffentlichen Recht, Lücke im Zweifel beabsichtigt. -/
-def vwghAnalogieOeffentlich : Rechtssatz :=
-  { nummer := "ECLI:AT:VWGH:2026:RO2026120001.J03", gericht := .vwgh, normen := ["ABGB §7", "B-VG Art7 Abs1", "VwRallg"], entscheidungen := 1,
-    leitsatz := "Die Rechtsprechung des Verwaltungsgerichtshofes hat die grundsätzliche Zulässigkeit der Analogie auch im öffentlichen Recht wiederholt anerkannt. Voraussetzung hiefür ist freilich das Bestehen einer echten (d.h. planwidrigen) Rechtslücke. Sie ist dort anzunehmen, wo das Gesetz, gemessen an seiner eigenen Absicht und immanenten Teleologie, unvollständig, also ergänzungsbedürftig, ist, und wo seine Ergänzung nicht etwa einer vom Gesetz gewollten Beschränkung widerspricht. Da das öffentliche Recht, im Besonderen das Verwaltungsrecht, schon von der Zielsetzung her nur einzelne Rechtsbeziehungen unter dem Gesichtspunkt des öffentlichen Interesses zu regeln bestimmt ist, muss eine auftretende Rechtslücke in diesem Rechtsbereich im Zweifel als beabsichtigt angesehen werden." }
-
 /-- VwGH Ra 2023/21/0160 (1 Entscheidung): echte Gesetzeslücke, im Zweifel im öffentlichen Recht Unterbleiben beabsichtigt. -/
 def vwghLueckeOeffentlich : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2025:RA2023210160.L02", gericht := .vwgh, normen := ["ABGB §7", "VwRallg"], entscheidungen := 1,
@@ -414,6 +420,49 @@ def vwghVStGWortsinn : Rechtssatz :=
 def vwghNullumCrimen : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2025:RA2024010068.L06", gericht := .vwgh, normen := ["ABGB §6", "VStG §1 Abs1", "VwRallg"], entscheidungen := 1,
     leitsatz := "Entsprechend dem im Strafrecht allgemein geltenden Grundsatz: Nullum crimen sine lege ist Voraussetzung für die Verhängung einer Strafe, dass die Tat zur Zeit ihrer Begehung ausdrücklich durch ein Gesetz für strafbar erklärt war. Strafrechtsquelle ist ausschließlich das geschriebene Gesetz. Eine Ergänzung dieses Gesetzes durch Analogie oder jede andere Art von Lückenschließung (etwa durch Größenschluss) zum Nachteil des Täters ist untersagt." }
+
+/-- VwGH 2011/08/0214 vom 13. 11. 2013, Stammrechtssatz (2 Entscheidungen, Untergrenze: 2011/08/0214, Ra 2017/10/0143): Verjährung im
+    öffentlichen Recht, ergänzender Rückgriff auf das ABGB bei Bedachtnahme auf § 7. Der § 7-Satz ist der Obersatz: Die bürgerlich-rechtliche
+    Verjährungsfrist wurde in diesem Fall gerade nicht angewandt, die Beschwerde wurde abgewiesen. -/
+def vwghVerjaehrungErgaenzung : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2013:2011080214.X01", gericht := .vwgh,
+    normen := ["ABGB §1478", "ABGB §1485", "ABGB §1486", "ABGB §7", "GSVG §40 Abs1", "GSVG §40 Abs2", "VwRallg"], entscheidungen := 2,
+    leitsatz := "Es entspricht der ständigen Rechtsprechung des Verwaltungsgerichtshofes, dass im Bereich des öffentlichen Rechts die Verjährungsbestimmungen des bürgerlichen Rechts weder unmittelbar noch analog anzuwenden sind. Bei Fehlen ausdrücklicher Verjährungsbestimmungen liegt eine planwidrige Lücke der gesetzlichen Regelungen in Ansehung von Verjährung nicht vor (vgl. das hg. Erkenntnis vom 20. Mai 2009, Zl. 2007/07/0119, mwN). Sind hingegen in Vorschriften des öffentlichen Rechts Verjährungsbestimmungen ausdrücklich aufgenommen, so darf bei Bedachtnahme auf § 7 ABGB ergänzungsweise auch auf die Verjährungsvorschriften des ABGB gegriffen werden" }
+
+/-- VwGH Ra 2021/03/0309 vom 13. 12. 2021 (2 Entscheidungen, Untergrenze: Ra 2021/03/0309, Ra 2023/09/0064; die Serienfälle sind nicht
+    mitgezählt): Ersatz des Verdienstentgangs nach §§ 33, 49 EpidemieG 1950. Auszug ein Satz; er beruft sich auf Ra 2017/10/0143. -/
+def vwghVerjaehrungEpidemie : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2021:RA2021030309.L01", gericht := .vwgh, normen := ["ABGB §1497", "ABGB §7", "EpidemieG 1950 §33", "EpidemieG 1950 §49", "VwRallg"], entscheidungen := 2,
+    leitsatz := "Wenn sich die Bestimmungen über die Verjährung auch nicht ohne Weiteres auf das öffentliche Recht übertragen lassen, kann dann, wenn in Vorschriften des öffentlichen Rechts Verjährungsbestimmungen ausdrücklich enthalten sind, unter Bedachtnahme auf § 7 ABGB doch ergänzend auf die Verjährungsvorschriften des ABGB zurückgegriffen werden" }
+
+/-- VwGH Ro 2020/12/0003 vom 9. 12. 2020 (1 Entscheidung): Rückerstattung von Bereitstellungsprämien nach § 29 Abs 1 AZHG 1999. Das Gesetz
+    hat in § 31a Verjährungsbestimmungen, aber keine für diesen Anspruch: keine analoge Anwendung des bürgerlichen Rechts. -/
+def vwghKeineAnalogieAzhg : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2020:RO2020120003.J02", gericht := .vwgh, normen := ["ABGB §7", "AZHG 1999 §29 Abs1", "AZHG 1999 §31a Abs1", "AZHG 1999 §31a Abs2", "VwGG §42 Abs1", "VwRallg"],
+    entscheidungen := 1,
+    leitsatz := "Da eine anwendbare Verjährungsbestimmung im öffentlichen Recht nicht aufzufinden ist, kommt eine analoge Anwendung der Verjährungsbestimmungen des bürgerlichen Rechtes nicht in Betracht." }
+
+/-- VwGH 2012/04/0145 vom 25. 3. 2014, Stammrechtssatz: Analogie im öffentlichen Recht, Lücke im Zweifel beabsichtigt. Mindestens 6
+    Entscheidungen gefunden (RIS-Abfrage der Rechtssätze am 24. Dezember 2026): 2012/04/0145, Ro 2015/07/0019, Ra 2020/11/0086, Ra 2019/11/0015,
+    Ro 2020/04/0032, Ro 2026/12/0001. Auszug: die ersten vier Sätze. Das RIS verschlagwortet den Rechtssatz unter § 7 ABGB; der Text der
+    Entscheidung nennt § 7 nicht. Die Aussage ist dort tragend (Lücke angenommen, Bescheid aufgehoben). -/
+def vwghAnalogieStamm : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2014:2012040145.X01", gericht := .vwgh, normen := ["ABGB §7", "BVergG 2006 §73", "B-VG Art7 Abs1", "VwRallg"],
+    entscheidungen := 6,
+    leitsatz := "Die Rechtsprechung des Verwaltungsgerichtshofes hat die grundsätzliche Zulässigkeit der Analogie auch im öffentlichen Recht wiederholt anerkannt. Voraussetzung hiefür ist freilich das Bestehen einer echten (d.h. planwidrigen) Rechtslücke. Sie ist dort anzunehmen, wo das Gesetz, gemessen an seiner eigenen Absicht und immanenten Teleologie, unvollständig, also ergänzungsbedürftig, ist, und wo seine Ergänzung nicht etwa einer vom Gesetz gewollten Beschränkung widerspricht. Da das öffentliche Recht, im Besonderen das Verwaltungsrecht, schon von der Zielsetzung her nur einzelne Rechtsbeziehungen unter dem Gesichtspunkt des öffentlichen Interesses zu regeln bestimmt ist, muss eine auftretende Rechtslücke in diesem Rechtsbereich im Zweifel als beabsichtigt angesehen werden." }
+
+/-- VwGH 2000/16/0599 vom 18. 9. 2003 (1 Entscheidung, Norm laut RIS ‚ABGB §7‘): Die Lückenfüllung nennt als drittes Mittel die natürlichen
+    Rechtsgrundsätze. Auszug aus dem Rechtssatz. Der Satz ist nebenbei, nicht tragend: eine allgemeine Prämisse (Zitat aus dem Schrifttum);
+    im Fall wurde keine Lücke angenommen, die Grundsätze wurden nicht angewandt, die Beschwerde wurde abgewiesen. -/
+def vwghLueckenfuellungGrundsaetze : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2003:2000160599.X01", gericht := .vwgh, normen := ["ABGB §7", "VwRallg"], entscheidungen := 1,
+    leitsatz := "Bei der Lücke handelt es sich um eine planwidrige Unvollständigkeit innerhalb des positiven Rechts, gemessen am Maßstab der gesamten geltenden Rechtsordnung (Koziol/Welser, Bürgerliches Recht12 I, 26). Die Lückenfüllung erfolgt mit Hilfe der Gesetzesanalogie, der Rechtsanalogie oder durch die Heranziehung der natürlichen Rechtsgrundsätze." }
+
+/-- VwGH 1647/63 vom 13. 12. 1963 (1 Entscheidung): Gegen eine klar ausgedrückte Frist helfen die natürlichen Rechtsgrundsätze des § 7
+    nicht. -/
+def vwghGrundsaetzeGegenFrist : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:1963:1963001647.X01", gericht := .vwgh, normen := ["BAO §308 Abs3"], entscheidungen := 1,
+    leitsatz := "Einer vom Gesetzgeber klar zum Ausdruck gebrachten Befristung eines Rechtsanspruches (hier: Frist für Wiedereinsetzungsantrag) können die \"natürlichen Rechtsgrundsätze\" des § 7 ABGB nicht mit Erfolg entgegengehalten werden." }
 
 /-- VfGH B54/72 (1 Entscheidung): § 7 ABGB als auch im öffentlichen Recht geltende Auslegungsregel; Eindeutigkeit schließt die
     Gesetzesanalogie aus. Das Verweismarkup des RIS ist im Auszug weggelassen. -/
@@ -459,8 +508,16 @@ def vwghParagraph6 : Rechtssatz :=
     nennen „die im ABGB normierten grundlegenden Regeln“, `vwghParagraph6` nennt § 6). -/
 def geltungParagraph6Oeffentlich : List Rechtssatz := [vwgh98060240, vwghGrundlegendeRegeln, vwghParagraph6, vwghAbgbOeffentlich]
 
-/-- Rechtssätze, die sagen, dass **§ 7 ABGB** im öffentlichen Recht gilt: VfGH (1950, 1958, 1972) und der VwGH-Satz zur Analogie im öffentlichen Recht. -/
-def geltungParagraph7Oeffentlich : List Rechtssatz := [vfghB54_72, vfghWI3_49, vfghB175_57, vwghAnalogieOeffentlich]
+/-- Rechtssätze zu **§ 7 ABGB** (oder zur Analogie) im öffentlichen Recht: VfGH (1950, 1958, 1972), ein VwGH-Stammrechtssatz zur Analogie, zwei
+    VwGH-Sätze, die bei der Verjährung § 7 nennen, und der VwGH-Satz zur Lückenfüllung (2000/16/0599; er führt § 7 als Norm und spricht selbst
+    nicht vom öffentlichen Recht). -/
+def geltungParagraph7Oeffentlich : List Rechtssatz :=
+  [vfghB54_72, vfghWI3_49, vfghB175_57, vwghAnalogieStamm, vwghVerjaehrungErgaenzung, vwghVerjaehrungEpidemie,
+   vwghLueckenfuellungGrundsaetze]
+
+/-- Rechtssätze des VwGH, die die „natürlichen Rechtsgrundsätze“ (§ 7 Satz 2) als Mittel der Lückenfüllung nennen. `vwghGrundsaetzeGegenFrist`
+    steht nicht darin: Er sagt nur, wogegen sie nicht durchdringen. -/
+def geltungGrundsaetzeOeffentlich : List Rechtssatz := [vwghLueckenfuellungGrundsaetze]
 
 /-- Rechtssätze, die sagen, dass §§ 6, 7 ABGB (Auslegungsregeln) auch im öffentlichen Recht gelten: die beiden Listen zusammen und der VfGH-Satz B174/48
     (gegenüber Gesetzen gelten die §§ 6 ff., nicht die Vertragsauslegung; er sagt nichts über Privatrecht und öffentliches Recht). Belege der Frage in
@@ -469,7 +526,7 @@ def geltungOeffentlichesRecht : List Rechtssatz := geltungParagraph6Oeffentlich 
 
 /-- Rechtssätze zur Regel „im öffentlichen Recht ist eine Lücke im Zweifel beabsichtigt“. -/
 def lueckeZweifelOeffentlich : List Rechtssatz :=
-  [rs0008912, vwghAnalogieOeffentlich, vwghLueckeOeffentlich, vwghLueckeOeffentlich2, vwghReduktionZweifel]
+  [rs0008912, vwghAnalogieStamm, vwghLueckeOeffentlich, vwghLueckeOeffentlich2, vwghReduktionZweifel]
 
 /-! ## Methoden mit Beleg -/
 
@@ -786,7 +843,7 @@ theorem beabsichtigte_luecke_bleibt {α : Type} (l : Lage α) (w : Lesart α) (x
   simp [Lage.mitAnalogie, hw, h1]
 
 /-- **Satz (öffentliches Recht: Zweifel geht gegen die Analogie; ausgewiesen: entfaltet `Lage.behandlung`, dessen Zweig die Rechtssätze zur Regel machen):** Ist im öffentlichen Recht die Planwidrigkeit zweifelhaft und der Fall
-    außerhalb des Wortsinns, ist die Lücke im Modell beabsichtigt, nie Analogie (RS0008912, VwGH Ro 2026/12/0001). -/
+    außerhalb des Wortsinns, ist die Lücke im Modell beabsichtigt, nie Analogie (RS0008912, VwGH 2012/04/0145). -/
 theorem oeffentlich_zweifel_keine_analogie {α : Type} (l : Lage α) (x : α) (hb : l.bereich = .oeffentlichesRecht)
     (hp : l.planwidrig x = none) (ha : l.rahmen.aeusserst.erfasst x = false) : l.behandlung x = .beabsichtigteLuecke := by
   simp [Lage.behandlung, ha, hp, hb]
@@ -1071,19 +1128,66 @@ example : ({ lageBsp .privatrecht with planwidrig := fun _ => none } : Lage (Fin
 theorem geltung_paragraph6_schwelle :
     belegt 6 geltungParagraph6Oeffentlich = true ∧ belegt 7 geltungParagraph6Oeffentlich = false := by decide
 
-/-- **Satz (§ 7 im öffentlichen Recht, Schwelle):** Die Rechtssätze zu § 7 tragen je eine Entscheidung (unter den gelesenen Treffern):
-    mit der Schwelle 1 belegt, mit 2 nicht. -/
+/-- **Satz (§ 7 im öffentlichen Recht, Schwelle):** Der stärkste Rechtssatz der Liste zu § 7 oder zur
+    Analogie (`vwghAnalogieStamm`) hat mindestens 6 gefundene Entscheidungen; sein Text nennt § 7 nicht, das RIS verschlagwortet ihn so (die Sätze, die
+    § 7 selbst nennen, haben höchstens 2): in der Liste mit der Schwelle 6 belegt, mit 7 nicht (Grenze der Liste; die Zahl ist eine Untergrenze). -/
 theorem geltung_paragraph7_schwelle :
-    belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by decide
+    belegt 6 geltungParagraph7Oeffentlich = true ∧ belegt 7 geltungParagraph7Oeffentlich = false := by decide
+
+/-- **Satz (§ 7 Satz 2 im öffentlichen Recht, Schwelle):** Die natürlichen Rechtsgrundsätze als Mittel der Lückenfüllung nennt im Lesestand
+    ein Rechtssatz mit einer Entscheidung: mit der Schwelle 1 belegt, mit 2 nicht. -/
+theorem geltung_grundsaetze_schwelle :
+    belegt 1 geltungGrundsaetzeOeffentlich = true ∧ belegt 2 geltungGrundsaetzeOeffentlich = false := by decide
 
 /-- **Satz (Geltung im öffentlichen Recht, Schwelle):** Alle Rechtssätze zusammen: mit der Schwelle 6 belegt, mit 7 nicht. Die Schwelle 6 trägt
     nur die Aussage zu § 6; für § 7 siehe `geltung_paragraph7_schwelle`. -/
 theorem geltung_oeffentliches_recht_schwelle :
     belegt 6 geltungOeffentlichesRecht = true ∧ belegt 7 geltungOeffentlichesRecht = false := by decide
 
-/-- **Satz (Zweifel zur Lücke im öffentlichen Recht, Schwelle):** Der Satz „Lücke im Zweifel beabsichtigt“ ist durch RS0008912 mit 4
-    Entscheidungen belegt: mit der Schwelle 4 belegt, mit 5 nicht (Grenze beidseitig). -/
+/-- **Satz (Zweifel zur Lücke im öffentlichen Recht, Schwelle):** Der Satz ‚Lücke im Zweifel beabsichtigt‘ ist durch den Stammrechtssatz
+    2012/04/0145 mit mindestens 6 Entscheidungen belegt (OGH RS0008912: 4): in der Liste mit der Schwelle 6 belegt, mit 7 nicht. -/
 theorem luecke_zweifel_oeffentlich_schwelle :
-    belegt 4 lueckeZweifelOeffentlich = true ∧ belegt 5 lueckeZweifelOeffentlich = false := by decide
+    belegt 6 lueckeZweifelOeffentlich = true ∧ belegt 7 lueckeZweifelOeffentlich = false := by decide
+
+/-! ## Verjährung im öffentlichen Recht: ergänzender Rückgriff auf das ABGB -/
+
+/-- Was das öffentliche Recht für den konkreten Anspruch an Verjährung regelt. -/
+inductive VerjaehrungsLage where
+  /-- Keine ausdrückliche Verjährungsbestimmung (`vwghVerjaehrungErgaenzung`). -/
+  | keineBestimmung
+  /-- Das Gesetz hat Verjährungsbestimmungen, aber keine für diesen Anspruch anwendbare (`vwghKeineAnalogieAzhg`, AZHG 1999). -/
+  | nurFuerAndereAnsprueche
+  /-- Eine ausdrückliche Verjährungsbestimmung ist auf den Anspruch anwendbar. -/
+  | fuerDenAnspruch
+  deriving DecidableEq, Repr
+
+/-- Was aus dem bürgerlichen Recht herangezogen werden darf. -/
+inductive AbgbRueckgriff where
+  /-- Die Verjährungsvorschriften des ABGB sind weder unmittelbar noch analog anzuwenden. -/
+  | keiner
+  /-- Ergänzungsweise darf auf sie gegriffen werden (bei Bedachtnahme auf § 7 ABGB). -/
+  | ergaenzend
+  deriving DecidableEq, Repr
+
+/-- § 7 ABGB nach `vwghVerjaehrungErgaenzung` (er nennt § 7), eingeschränkt nach `vwghKeineAnalogieAzhg` (er nennt § 7 nicht): ergänzender Rückgriff nur, wenn eine Verjährungsbestimmung des
+    öffentlichen Rechts auf den Anspruch anwendbar ist. **Lesart:** Der Stammrechtssatz spricht von Bestimmungen, die ‚in Vorschriften des
+    öffentlichen Rechts‘ aufgenommen sind; dass es auf die Anwendbarkeit für den Anspruch ankommt, folgt dem Satz zum AZHG 1999 (eine
+    Entscheidung). `ergaenzend` sagt nicht, dass eine bestimmte Vorschrift des ABGB passt oder der Anspruch verjährt ist. -/
+def abgbRueckgriff : VerjaehrungsLage → AbgbRueckgriff
+  | .keineBestimmung => .keiner
+  | .nurFuerAndereAnsprueche => .keiner
+  | .fuerDenAnspruch => .ergaenzend
+
+/-- **Satz (ausgewiesen, entfaltet die Definition):** Rückgriff genau dann, wenn eine Bestimmung auf den Anspruch anwendbar ist. -/
+theorem abgbRueckgriff_ergaenzend_gdw (l : VerjaehrungsLage) : abgbRueckgriff l = .ergaenzend ↔ l = .fuerDenAnspruch := by
+  cases l <;> decide
+
+/-- Die beiden Seiten an Beispielen: AZHG-Rückerstattung (nur Bestimmungen für anderes) und ein Anspruch mit eigener Frist. -/
+example : abgbRueckgriff .nurFuerAndereAnsprueche = .keiner ∧ abgbRueckgriff .keineBestimmung = .keiner ∧
+    abgbRueckgriff .fuerDenAnspruch = .ergaenzend := by decide
+
+/-- Anwendung des Satzes auf den Fall ohne jede Bestimmung: kein Rückgriff. -/
+example : abgbRueckgriff .keineBestimmung ≠ .ergaenzend := fun h =>
+  nomatch (abgbRueckgriff_ergaenzend_gdw _).1 h
 
 end AustrianLawLean.ABGB.Auslegung

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 882 (`NOR12022419`), § 883 (`NOR12022420`), § 884 (`NOR12022421`).
 
 
-Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Sechster Titel ‚Bezahlung des Schadens‘. Laut RIS in Kraft seit 1. März 1939; je eine gespeicherte Fassung. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG).
+Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Sechster Titel ‚Bezahlung des Schadens‘. Laut RIS in Kraft seit 1. März 1939; je eine gespeicherte Fassung. Das RIS merkt zu § 884 (`NOR12022421`) an: ‚Anstelle des deutschen nun der österreichische Konsul (letzter Halbsatz).‘ Der Wortlaut unten ist der gespeicherte Text; gerechnet wird mit dem österreichischen Konsul. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG).
 
 **Wörter.** Die Verklarung ist der beeidigte Bericht des Schiffers über einen Seeunfall; die Kondemnation die Einziehung als Beute durch ein Prisengericht.
 
@@ -39,7 +39,6 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 884 Z 3 nennt für Kondemnations- und Verschollenheitsfälle eigene Belege; ob sie Verklarung und Tagebuch ersetzen oder ergänzen, sagt er nicht: Das Modell nimmt je Fallart die dort genannten, fehlt einer, bleibt nur ‚offen‘.
 * § 884 Satz 1 sagt ‚im allgemeinen‘ und ‚insbesondere‘: außerhalb der Beispiele ist das Ergebnis nur bei unbeanstandeten Belegen ‚ja‘, sonst offen.
-* § 884 Z 4 nennt den ‚deutschen Konsul‘; eine RIS-Anmerkung dazu besteht beim Dokument nicht. Wessen Konsul bei österreichischem Recht gemeint ist, entscheidet das Modell nicht.
 
 ## Befunde
 
@@ -102,14 +101,15 @@ def forderbar882 (a : Anspruch882) : Wertung :=
 inductive Bestellung where
   | einFuerAllemalObrigkeitlich
   | ortsgericht
-  | deutscherKonsul
+  /-- Der österreichische Konsul (RIS-Anmerkung zu § 884; der Text nennt den deutschen). -/
+  | oesterreichischerKonsul
   /-- Eine andere Behörde; genügt nur, wenn Gericht und Konsul fehlen oder ihre Mitwirkung nicht zu erlangen war. -/
   | andereBehoerde (gerichtUndKonsulNichtErlangbar : Wertung)
   | sonstige
   deriving DecidableEq, Repr
 
 def bestellungGenuegt : Bestellung → Wertung
-  | .einFuerAllemalObrigkeitlich | .ortsgericht | .deutscherKonsul => .ja
+  | .einFuerAllemalObrigkeitlich | .ortsgericht | .oesterreichischerKonsul => .ja
   | .andereBehoerde n => n
   | .sonstige => .nein
 
@@ -164,7 +164,7 @@ def beispiel884 : Beleg → Wertung
   | .schadenQuittungen v => v
   | .anderer => .nein
 
-/-- § 884 Z 4 zweiter Halbsatz: Beim Teilschaden am Schiff genügen die Gutachten nur, wenn Schäden aus Abnutzung, Alter, Fäulnis oder Wurmfraß ausgeschieden sind **und**, soweit ausführbar, Sachverständige beigezogen wurden, die ein für allemal obrigkeitlich oder vom Ortsgericht oder deutschen Konsul, sonst (wenn das nicht geht) von einer anderen Behörde ernannt waren.
+/-- § 884 Z 4 zweiter Halbsatz: Beim Teilschaden am Schiff genügen die Gutachten nur, wenn Schäden aus Abnutzung, Alter, Fäulnis oder Wurmfraß ausgeschieden sind **und**, soweit ausführbar, Sachverständige beigezogen wurden, die ein für allemal obrigkeitlich oder vom Ortsgericht oder österreichischen Konsul (statt des im Text genannten deutschen, RIS-Anmerkung), sonst (wenn das nicht geht) von einer anderen Behörde ernannt waren.
 
 @key 10001702/p884/z4 -/
 def schiffsgutachtenBedingung884 (abnutzungAusgeschieden sachverstaendigeAusfuehrbar : Wertung) (b : Bestellung) : Wertung :=
@@ -224,6 +224,7 @@ theorem schiffsgutachten_884 :
       genuegend884 .ja (.schadenGutachten true .ja .nein .ja .ortsgericht) = .nein ∧
       genuegend884 .ja (.schadenGutachten true .ja .ja .ja .sonstige) = .nein ∧
       genuegend884 .nein (.schadenGutachten true .ja .ja .nein .sonstige) = .ja ∧
+      genuegend884 .nein (.schadenGutachten true .ja .ja .ja .oesterreichischerKonsul) = .ja ∧
       genuegend884 .nein (.schadenGutachten true .ja .ja .ja (.andereBehoerde .ja)) = .ja ∧
       genuegend884 .nein (.schadenGutachten true .ja .ja .ja (.andereBehoerde .nein)) = .nein ∧
       genuegend884 .nein (.schadenGutachten true .ja .ja .ja (.andereBehoerde .offen)) = .offen ∧

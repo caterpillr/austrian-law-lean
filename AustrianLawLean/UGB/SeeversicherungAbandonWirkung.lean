@@ -2,6 +2,8 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UGB.SeeversicherungEntschaedigung
 import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
+import AustrianLawLean.UGB.SeeversicherungAbrechnung
+import AustrianLawLean.UGB.SeeversicherungUnfall
 
 /-!
 # Seeversicherung: Abandonerklärung, Übergang der Rechte und Zahlung (§§ 866 bis 871 UGB)
@@ -51,18 +53,20 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 866 Abs 2 sagt nicht, wie bei Unterversicherung gerundet wird; zwischen den Grenzen bleibt die Gültigkeit offen.
 * § 868 Abs 3 sagt ‚soweit die Fracht erst nach der Abandonerklärung verdient ist‘; der Anteil der Reise danach ist Eingabe.
+* § 870 Abs 1 regelt nur die Zeit nach der Erklärung; davor gilt die Pflicht nach § 819 (`SeeversicherungUnfall.pflichten819`), die nicht davon abhängt, ob der Versicherer selbst handeln kann.
 * § 869 Abs 2 sagt nicht, was gilt, wenn der Versicherte zur Anzeige nicht imstande war; das Modell lässt dann die Verweigerung offen.
 
 ## Befunde
 
 * **Befund:** Die Überlassungserklärung (Abandonerklärung) gilt nur ohne Vorbehalt oder Bedingung und für den ganzen gefährdeten Gegenstand (bei Unterversicherung für den Anteil) und ist unwiderruflich. Ohne Wirkung ist sie, wenn die Tatsachen nicht stimmen oder bei der Mitteilung nicht mehr bestehen (`gueltigkeit_866`, `wirkung_867`).
 * **Befund:** Mit ihr gehen alle Rechte an dem Gegenstand auf den Versicherer über; beim Schiff auch die Nettofracht, soweit sie erst danach verdient wird (`uebergang_gewaehr_868`, `fracht_868`).
+* **Befund:** Um die Rettung muss sich der Versicherte beim Unfall immer kümmern; nach der Erklärung nur, bis der Versicherer es selbst kann (`pflichten_870_871`).
 * **Befund:** Die Summe ist erst fällig, wenn die Urkunden vorliegen und geprüft werden konnten; fehlt die Meldung anderer Versicherungen und Belastungen, darf der Versicherer zurückhalten (`zahlung_869`, `anzeige_869`).
 
 ## Nicht modelliert
 
 * Die Höhe einer angemessenen Prüffrist und eines angemessenen Vorschusses.
-* Die Rettungspflicht nach § 819 selbst.
+* Was der Versicherer der Fracht für den Verlust nach § 868 Abs 4 zahlt: Das richtet sich nach Versicherungssumme und Wert der Frachtversicherung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -73,7 +77,8 @@ namespace AustrianLawLean.UGB.SeeversicherungAbandonWirkung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.UGB.SeeversicherungEntschaedigung (entschaedigung)
+open AustrianLawLean.UGB.SeeversicherungAbrechnung (anteil843)
+open AustrianLawLean.UGB.SeeversicherungUnfall (pflichten819)
 open AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise (distanzfrachtCent)
 
 /-! ## Gültigkeit der Erklärung (§§ 866, 867) -/
@@ -88,12 +93,12 @@ structure Erklaerung866 where
   wertCent : Nat
   deriving DecidableEq, Repr
 
-/-- § 866 Abs 1 und 2: Die Erklärung gilt nur ohne Vorbehalt und Bedingung und muss den ganzen versicherten Gegenstand erfassen, soweit er ausgesetzt war; bei Unterversicherung genügt der verhältnismäßige Teil (Summe zu Wert). Zwischen den beiden Rundungsgrenzen ist offen, ob der Teil reicht.
+/-- § 866 Abs 1 und 2: Die Erklärung gilt nur ohne Vorbehalt und Bedingung und muss den ganzen versicherten Gegenstand erfassen, soweit er ausgesetzt war (auch wenn das mehr ist als der Versicherungswert, etwa bei zu niedriger Taxe); bei Unterversicherung genügt der verhältnismäßige Teil (Summe zu Wert). Zwischen den beiden Rundungsgrenzen ist offen, ob der Teil reicht.
 
 @key 10001702/p866/abs1
 @key 10001702/p866/abs2 -/
 def gueltig866 (e : Erklaerung866) : Wertung :=
-  let noetig := entschaedigung e.summeCent e.wertCent e.ausgesetztCent
+  let noetig := anteil843 e.summeCent e.wertCent e.ausgesetztCent
   let umfang : Wertung :=
     if noetig.obereCent ≤ e.abandonniertCent then .ja
     else if e.abandonniertCent < noetig.untereCent then .nein else .offen
@@ -114,10 +119,10 @@ def bindend (gueltig wirksam : Wertung) (_widerrufErklaert _spaetereUmstaende : 
 
 /-! ## Übergang der Rechte und Fracht (§ 868) -/
 
-/-- § 868 Abs 1: Durch die Abandonerklärung gehen alle Rechte des Versicherten am abandonnierten Gegenstand über. ‚offen‘: ohne wirksame Erklärung.
+/-- § 868 Abs 1: Durch die Abandonerklärung gehen alle Rechte des Versicherten am abandonnierten Gegenstand über. ‚nein‘: Die Erklärung ist ungültig oder ohne rechtliche Wirkung (§ 867), durch sie geht nichts über. ‚offen‘: Gültigkeit oder Wirkung steht nicht fest.
 
 @key 10001702/p868/abs1 -/
-def uebergang868 (gueltigUndWirksam : Wertung) : Wertung := if gueltigUndWirksam = .ja then .ja else .offen
+def uebergang868 (gueltigUndWirksam : Wertung) : Wertung := gueltigUndWirksam
 
 /-- § 868 Abs 2: Gewähr für dingliche Rechte, die zur Zeit der Erklärung auf dem Gegenstand haften, außer sie gründen sich auf Gefahren, für die der Versicherer aufzukommen hat.
 
@@ -125,15 +130,25 @@ def uebergang868 (gueltigUndWirksam : Wertung) : Wertung := if gueltigUndWirksam
 def gewaehr868 (haftetZurZeitDerErklaerung ausVersicherterGefahr : Wertung) : Wertung :=
   Wertung.und haftetZurZeitDerErklaerung ausVersicherterGefahr.nicht
 
+/-- Was der Versicherer der Fracht nach § 868 Abs 4 zu tragen hat. -/
+inductive Frachtlast868 where
+  /-- Die Fracht ist nicht selbständig versichert: Abs 4 trifft keinen Versicherer. -/
+  | nichtSelbstaendigVersichert
+  /-- Selbständig versichert, aber der Anteil der Reise nach der Erklärung steht nicht fest. -/
+  | anteilUnbekannt
+  /-- Der dem Versicherten entstehende Verlust, mit Rundungsspanne. -/
+  | verlust (untereCent obereCent : Nat)
+  deriving DecidableEq, Repr
+
 /-- Wer welchen Teil der Fracht erhält oder trägt (§ 868 Abs 3 und 4), mit Rundungsspanne. -/
 structure Frachtaufteilung868 where
   /-- Der Teil der Nettofracht, der an den Schiffsversicherer geht. -/
   schiffsversicherer : Option (Nat × Nat)
   /-- Der dem Versicherten entstehende Verlust, den der Frachtversicherer trägt. -/
-  frachtversicherer : Option (Nat × Nat)
+  frachtversicherer : Frachtlast868
   deriving DecidableEq, Repr
 
-/-- § 868 Abs 3 und 4: Wird das Schiff abandonniert, gebührt dem Schiffsversicherer die Nettofracht der Unfallreise, soweit sie erst nach der Erklärung verdient ist; berechnet nach den Regeln der Distanzfracht (`anteilNachErklaerung`: der nach § 631 bewertete Anteil der Reise nach der Erklärung). Ist die Fracht selbständig versichert, trägt ihr Versicherer den Verlust, der dem Versicherten dadurch entsteht.
+/-- § 868 Abs 3 und 4: Wird das Schiff abandonniert, gebührt dem Schiffsversicherer die Nettofracht der Unfallreise, soweit sie erst nach der Erklärung verdient ist; berechnet nach den Regeln der Distanzfracht (`anteilNachErklaerung`: der nach § 631 bewertete Anteil der Reise nach der Erklärung). Ist die Fracht selbständig versichert, trägt ihr Versicherer den Verlust, der dem Versicherten dadurch entsteht (was er nach Summe und Wert seiner Versicherung zahlt, ist hier nicht gerechnet).
 
 @key 10001702/p868/abs3/satz1
 @key 10001702/p868/abs3/satz2
@@ -141,7 +156,12 @@ structure Frachtaufteilung868 where
 def fracht868 (nettofrachtCent : Nat) (anteilNachErklaerung : Option (Nat × Nat)) (frachtSelbstaendigVersichert : Bool) :
     Frachtaufteilung868 :=
   let teil := distanzfrachtCent nettofrachtCent anteilNachErklaerung .ohne
-  ⟨teil, if frachtSelbstaendigVersichert then teil else none⟩
+  ⟨teil,
+    if frachtSelbstaendigVersichert then
+      match teil with
+      | some (u, o) => .verlust u o
+      | none => .anteilUnbekannt
+    else .nichtSelbstaendigVersichert⟩
 
 /-! ## Zahlung, Anzeigen und Kosten (§§ 869 bis 871) -/
 
@@ -182,11 +202,16 @@ def fristbeginn869 (anzeigeUnterblieben : Bool) (nachholung : Option Datum) : Fr
     | none => .nochNicht
   else .nichtNachAbs2
 
-/-- § 870 Abs 1: Nach der Erklärung sorgt der Versicherte weiter für Rettung und Abwendung größerer Nachteile (§ 819), bis der Versicherer selbst dazu imstande ist.
+/-- § 870 Abs 1: Nach der Erklärung sorgt der Versicherte weiter für Rettung und Abwendung größerer Nachteile (§ 819), bis der Versicherer selbst dazu imstande ist. Vor der Erklärung (`erklaert = .nein`) gilt die Pflicht nach § 819 (`pflichten819`; `unfall`: Es hat sich ein Unfall zugetragen). Ist offen, ob erklärt wurde, steht nur fest, was in beiden Fällen gleich ist.
 
 @key 10001702/p870/abs1 -/
-def rettungspflicht870 (erklaert versichererSelbstImstande : Wertung) : Wertung :=
-  Wertung.und erklaert versichererSelbstImstande.nicht
+def rettungspflicht870 (unfall : Bool) (erklaert versichererSelbstImstande : Wertung) : Wertung :=
+  let vorher := (pflichten819 unfall .offen .offen).rettung
+  let nachher := versichererSelbstImstande.nicht
+  match erklaert with
+  | .ja => nachher
+  | .nein => vorher
+  | .offen => if vorher = nachher then vorher else .offen
 
 /-- Die Pflichten, wenn ein für verloren gehaltener Gegenstand wieder auftaucht. -/
 structure Pflichten870 where
@@ -231,6 +256,12 @@ theorem gueltigkeit_866 :
       gueltig866 { musterErklaerung with summeCent := 8000, abandonniertCent := 7999 } = .nein ∧
       gueltig866 ⟨.nein, .nein, 0, 1, 2, 3⟩ = .offen ∧ gueltig866 { musterErklaerung with vorbehalt := .offen } = .offen := by decide
 
+/-- **Befund (§ 866 Abs 1, 2, ausgesetzt über dem Versicherungswert):** Wert und Summe 100, ausgesetzt 150: 150 sind zu überlassen, bei Summe 80 davon 120. -/
+theorem gueltigkeit_866_ueber_wert :
+    gueltig866 ⟨.nein, .nein, 150, 150, 100, 100⟩ = .ja ∧ gueltig866 ⟨.nein, .nein, 100, 150, 100, 100⟩ = .nein ∧
+      gueltig866 ⟨.nein, .nein, 149, 150, 100, 100⟩ = .nein ∧ gueltig866 ⟨.nein, .nein, 120, 150, 80, 100⟩ = .ja ∧
+      gueltig866 ⟨.nein, .nein, 119, 150, 80, 100⟩ = .nein := by decide
+
 /-- **Befund (§§ 866 Abs 3, 867):** Ohne Bestätigung oder Fortbestand keine Wirkung; sonst bindend, auch bei Widerruf und späteren Umständen. -/
 theorem wirkung_867 (g w : Wertung) (a b c d : Bool) :
     bindend g w a b = bindend g w c d ∧ wirkung867 .ja .ja = .ja ∧ wirkung867 .nein .ja = .nein ∧ wirkung867 .ja .nein = .nein ∧
@@ -239,13 +270,15 @@ theorem wirkung_867 (g w : Wertung) (a b c d : Bool) :
 
 /-- **Befund (§ 868 Abs 1, 2):** Übergang nur durch wirksame Erklärung; Gewähr für dingliche Rechte außer aus versicherten Gefahren. -/
 theorem uebergang_gewaehr_868 :
-    uebergang868 .ja = .ja ∧ uebergang868 .nein = .offen ∧ gewaehr868 .ja .nein = .ja ∧ gewaehr868 .ja .ja = .nein ∧
+    uebergang868 .ja = .ja ∧ uebergang868 .nein = .nein ∧ uebergang868 .offen = .offen ∧ gewaehr868 .ja .nein = .ja ∧ gewaehr868 .ja .ja = .nein ∧
       gewaehr868 .nein .nein = .nein := by decide
 
 /-- **Befund (§ 868 Abs 3, 4):** Drei Viertel der Reise nach der Erklärung: drei Viertel der Nettofracht. -/
 theorem fracht_868 :
-    fracht868 1000 (some (3, 4)) false = ⟨some (750, 750), none⟩ ∧ fracht868 1000 (some (3, 4)) true = ⟨some (750, 750), some (750, 750)⟩ ∧
-      fracht868 1000 (some (1, 3)) true = ⟨some (333, 334), some (333, 334)⟩ ∧ fracht868 1000 none true = ⟨none, none⟩ := by decide
+    fracht868 1000 (some (3, 4)) false = ⟨some (750, 750), .nichtSelbstaendigVersichert⟩ ∧
+      fracht868 1000 (some (3, 4)) true = ⟨some (750, 750), .verlust 750 750⟩ ∧
+      fracht868 1000 (some (1, 3)) true = ⟨some (333, 334), .verlust 333 334⟩ ∧ fracht868 1000 none true = ⟨none, .anteilUnbekannt⟩ ∧
+      fracht868 1000 none false = ⟨none, .nichtSelbstaendigVersichert⟩ := by decide
 
 /-- **Befund (§ 869 Abs 1):** Erst mit Urkunden und abgelaufener Prüffrist, bei Verschollenheit auch mit beiden Bescheinigungen. -/
 theorem zahlung_869 :
@@ -263,7 +296,10 @@ theorem anzeige_869 :
 
 /-- **Befund (§§ 870, 871):** Sorge bis zur eigenen Möglichkeit des Versicherers; Anzeige sofort, Hilfe auf Verlangen; Revers bei Anerkennung und Verlangen. -/
 theorem pflichten_870_871 :
-    rettungspflicht870 .ja .nein = .ja ∧ rettungspflicht870 .ja .ja = .nein ∧ rettungspflicht870 .nein .nein = .nein ∧
+    rettungspflicht870 true .ja .nein = .ja ∧ rettungspflicht870 true .ja .ja = .nein ∧ rettungspflicht870 true .nein .nein = .ja ∧
+      rettungspflicht870 true .nein .ja = .ja ∧ rettungspflicht870 false .nein .nein = .offen ∧
+      rettungspflicht870 true .offen .nein = .ja ∧ rettungspflicht870 true .offen .ja = .offen ∧
+      rettungspflicht870 false .offen .ja = .offen ∧
       wiedergefunden870 .ja .ja .nein = ⟨.ja, .nein⟩ ∧ wiedergefunden870 .ja .ja .ja = ⟨.ja, .ja⟩ ∧
       wiedergefunden870 .ja .nein .ja = ⟨.nein, .nein⟩ ∧ kosten870 500 false (some 100) = ⟨500, none⟩ ∧
       kosten870 500 true (some 100) = ⟨500, some 100⟩ ∧ revers871 .ja .ja = .ja ∧ revers871 .nein .ja = .nein ∧

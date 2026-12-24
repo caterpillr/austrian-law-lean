@@ -13,7 +13,7 @@ Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefah
 
 Die Bodmerei (§§ 679 bis 699) ist außer Kraft seit Ablauf des 31. Dezember 2006; der Verweis läuft insoweit leer, eine eigene Fehlerseite wird dazu nicht geführt.
 
-Fälle zu §§ 875, 879 Abs 1 und 860 vor 1940 beantwortet das Modul nicht. Die Versicherungssumme wirkt nur über die Funktion zu § 792 (§ 881).
+Fälle zu §§ 875, 879 Abs 1 und 860 vor 1940 beantwortet das Modul nicht. Die Versicherungssumme wirkt nur über die Funktion zu § 792 (§ 881). `ersatz881` wendet die Grenze von drei Prozent nicht an: Für besondere Havereien ist ein Schaden bis drei Prozent nach § 845 nicht zu ersetzen (`SeeversicherungAbrechnung.ueberschreitetFranchise`).
 
 Zitate:
 * **§ 875 UGB:**
@@ -59,7 +59,7 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 
 * **Befund:** Beschädigte Güter am Ziel: Man vergleicht den Wert heil und beschädigt; um so viele Prozent ist der Versicherungswert beschädigt. Verlorene Teile und Notverkäufe werden ebenso in Prozent gerechnet (`beschaedigung_875`, `verlust_verkauf_876_877`).
 * **Befund:** Fracht: der verlorene Teil, bei besonders vereinbarter Taxe (festgelegter Summe) derselbe Prozentsatz; erhoffter Gewinn und Provision leiden im selben Verhältnis wie die Güter (`fracht_878`, `gewinn_879`).
-* **Befund:** Der Versicherer zahlt den berechneten Schaden voll nur bei voller Versicherung, sonst anteilig; nie mehr als Schaden, Summe oder Wert (`anschluss_881`, `ersatz_881_deckel`).
+* **Befund:** Der Versicherer zahlt den berechneten Schaden voll nur bei voller Versicherung, sonst anteilig; nie mehr als Schaden, Summe oder Wert (`anschluss_881`, `ersatz_881_deckel`). Kleine Schäden bis drei Prozent sind nach § 845 nicht zu ersetzen; diese Grenze rechnet `ersatz881` nicht mit.
 
 ## Nicht modelliert
 
@@ -127,7 +127,8 @@ def wertUnbeschaedigt875 (stichtag : Datum) (entloescht : Wertung) (wertBeiLoesc
 /-- Der Ersatz nach § 875: Schaden und daneben die Kosten. -/
 structure Ersatz875 where
   schaden : Option Spanne
-  kostenCent : Nat
+  /-- ‚none‘: vor 1940, die damalige Fassung ist nicht gelesen. -/
+  kostenCent : Option Nat
   deriving DecidableEq, Repr
 
 /-- § 875 Abs 3: Außerdem trägt der Versicherer die Kosten der Besichtigung, der Abschätzung und des Verkaufs.
@@ -136,7 +137,7 @@ structure Ersatz875 where
 def ersatz875 (stichtag : Datum) (unbeschaedigtCent beschaedigtCent versicherungswertCent besichtigungCent abschaetzungCent
     verkaufCent : Nat) : Ersatz875 :=
   ⟨schaden875 stichtag unbeschaedigtCent beschaedigtCent versicherungswertCent,
-    if ab875 stichtag then besichtigungCent + abschaetzungCent + verkaufCent else 0⟩
+    if ab875 stichtag then some (besichtigungCent + abschaetzungCent + verkaufCent) else none⟩
 
 /-- § 876: Geht ein Teil der Güter auf der Reise verloren, ist der Schaden derselbe Prozentsatz des Versicherungswerts wie der verlorene Teil am Güterwert. ‚none‘: Güterwert null.
 
@@ -183,13 +184,14 @@ def gewinnSchadenBeschaedigt879 (stichtag : Datum) (gewinnCent unbeschaedigtCent
 def gewinnSchadenFehlend879 (gewinnCent gesamtWertCent fehlenderWertCent : Nat) : Option Spanne :=
   if gesamtWertCent = 0 then none else some (anteilig gewinnCent fehlenderWertCent gesamtWertCent)
 
-/-- § 879 Abs 3: Liegen beim nicht angekommenen Teil die Voraussetzungen des § 860 vor, wird dessen Überschuss vom Schaden abgezogen; nie unter null. Bei anderem Anlass bleibt der Schaden. Der Absatz spricht nur vom imaginären Gewinn; für die Provision ist die Funktion nicht aufzurufen.
+/-- § 879 Abs 3: Liegen beim nicht angekommenen Teil die Voraussetzungen des § 860 vor, wird dessen Überschuss vom Schaden abgezogen; nie unter null. Bei anderem Anlass bleibt der Schaden. `teilVersicherungswertCent` ist der Versicherungswert des nicht angelangten Teils (§ 860), nicht sein Wert nach § 879 Abs 2; der Erlös oder die Vergütung ist der für diesen Teil. Der Absatz spricht nur vom imaginären Gewinn; für die Provision ist die Funktion nicht aufzurufen.
 
 @key 10001702/p879/abs3 -/
-def nachAbzug860_879 (stichtag : Datum) (schaden : Spanne) (anlass : Anlass860) (erloesOderVerguetungCent teilWertCent : Nat) :
+def nachAbzug860_879 (stichtag : Datum) (schaden : Spanne) (anlass : Anlass860)
+    (erloesOderVerguetungCent teilVersicherungswertCent : Nat) :
     Option Spanne :=
   if ab860 stichtag then
-    let u := (ueberschuss860Cent stichtag anlass erloesOderVerguetungCent teilWertCent).getD 0
+    let u := (ueberschuss860Cent stichtag anlass erloesOderVerguetungCent teilVersicherungswertCent).getD 0
     some ⟨schaden.untereCent - u, schaden.obereCent - u⟩
   else none
 
@@ -203,7 +205,7 @@ def schaden880Cent (infolgeSpaetererUnfaelle : Wertung) (gelderCent deckungCent 
 
 /-! ## Anschluss an die Versicherungssumme (§ 881) -/
 
-/-- § 881: Der nach den §§ 872 bis 880 berechnete Schaden wird bei voller Versicherung ganz ersetzt, abzüglich dessen, was nach § 800 nicht ersetzt wird; bei Unterversicherung nur verhältnismäßig (§ 792). Lesart: Der Abzug nach § 800 mindert den Schaden, erst dann folgt der Anteil.
+/-- § 881: Der nach den §§ 872 bis 880 berechnete Schaden wird bei voller Versicherung ganz ersetzt, abzüglich dessen, was nach § 800 nicht ersetzt wird; bei Unterversicherung nur verhältnismäßig (§ 792). Lesart: Der Abzug nach § 800 mindert den Schaden, erst dann folgt der Anteil. Die Grenze von drei Prozent für besondere Havereien (§ 845) ist hier nicht angewendet; ein Schaden bis dahin wird nach § 845 nicht ersetzt.
 
 @key 10001702/p881/t1 -/
 def ersatz881 (summeCent wertCent schadenCent : Nat) (deckung : Deckung800) (mitversicherteKostenCent erspartCent : Nat) : Spanne :=
@@ -219,8 +221,8 @@ theorem beschaedigung_875 :
       schaden875 ⟨2026, 1, 1⟩ 0 0 8000 = none ∧
       schaden875 ⟨1940, 1, 1⟩ 10000 6000 8000 = some ⟨3200, 3200⟩ ∧
       schaden875 ⟨1939, 12, 31⟩ 10000 6000 8000 = none ∧
-      ersatz875 ⟨2026, 1, 1⟩ 10000 6000 8000 100 200 300 = ⟨some ⟨3200, 3200⟩, 600⟩ ∧
-      ersatz875 ⟨1939, 12, 31⟩ 10000 6000 8000 100 200 300 = ⟨none, 0⟩ := by decide
+      ersatz875 ⟨2026, 1, 1⟩ 10000 6000 8000 100 200 300 = ⟨some ⟨3200, 3200⟩, some 600⟩ ∧
+      ersatz875 ⟨1939, 12, 31⟩ 10000 6000 8000 100 200 300 = ⟨none, none⟩ := by decide
 
 /-- **Befund (§ 875 Abs 2):** Abschätzung nur mit Einwilligung; der unbeschädigte Wert zum Beginn der Löschung oder bei Ankunft. -/
 theorem ermittlung_875 :
@@ -279,6 +281,22 @@ theorem anschluss_881 :
     ersatz881 8000000 10000000 5000000 .ausruestungOderHeuer 1000000 1000000 = ⟨3200000, 3200000⟩ ∧
       ersatz881 10000000 10000000 5000000 .ausruestungOderHeuer 1000000 1000000 = ⟨4000000, 4000000⟩ ∧
       ersatz881 8000000 10000000 5000000 .sonstige 1000000 1000000 = ⟨4000000, 4000000⟩ := by decide
+
+/-- **Befund (§§ 858, 881):** Ist der Schaden so hoch wie der Versicherungswert, liegt `ersatz881` in der Spanne von `zahlung858Cent`, mit derselben oberen Grenze. -/
+theorem total_in_spanne_858_881 (s w k e : Nat) (d : Deckung800) :
+    (AustrianLawLean.UGB.SeeversicherungTotalverlust.zahlung858Cent s w d k e).untereCent ≤ (ersatz881 s w w d k e).untereCent ∧
+      (ersatz881 s w w d k e).obereCent =
+        (AustrianLawLean.UGB.SeeversicherungTotalverlust.zahlung858Cent s w d k e).obereCent := by
+  refine ⟨?_, rfl⟩
+  show min s w - abzug800Cent d k e ≤ min (w - abzug800Cent d k e) w * min s w / w
+  by_cases hw : w = 0
+  · subst hw; simp
+  generalize abzug800Cent d k e = a
+  rw [Nat.min_eq_left (Nat.sub_le w a)]
+  apply (Nat.le_div_iff_mul_le (Nat.pos_of_ne_zero hw)).2
+  rw [Nat.sub_mul, Nat.sub_mul, Nat.mul_comm w (min s w)]
+  have : a * min s w ≤ a * w := Nat.mul_le_mul_left _ (Nat.min_le_right _ _)
+  omega
 
 /-- **Befund (§ 881):** Nie mehr als Schaden, Versicherungssumme und Wert. -/
 theorem ersatz_881_deckel (s w d k e : Nat) (dk : Deckung800) :

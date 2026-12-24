@@ -11,7 +11,7 @@ Weiter zitiert: § 818 (`NOR12022355`).
 
 Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Fünfter Titel ‚Umfang des Schadens‘. Laut RIS in Kraft seit 1. März 1939; je eine gespeicherte Fassung. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG).
 
-**Fristen.** Die Anhaltungs- und die Verschollenheitsfrist sind bloßer Zeitablauf; ein freier Tag verschiebt nichts (Lesart, weil daran keine Handlung hängt). Am letzten Tag ist die Frist noch nicht abgelaufen. Die Abandonfrist ist eine Erklärungsfrist: Ein freier letzter Tag rückt auf den nächsten Werktag (`Regel.zivilrecht`, Art 5 EuFrÜb; vor 2000 mit dem Kalender ab 1980). Monatsfristen mit `Datum.plusMonate`.
+**Fristen.** Die Anhaltungs- und die Verschollenheitsfrist sind bloßer Zeitablauf; ein freier Tag verschiebt nichts (Lesart, weil daran keine Handlung hängt). Am letzten Tag ist die Frist noch nicht abgelaufen. Die Abandonfrist ist eine Erklärungsfrist: Ein freier letzter Tag rückt auf den nächsten Werktag (`Regel.zivilrecht`, Art 5 EuFrÜb; von 1980 bis 1999 mit dem Kalender ab 1980). Endet die Frist vor 1980, ist kein Feiertagskalender hinterlegt: Ein Zugang bis zum rechnerischen Ende ist rechtzeitig, ein späterer offen. Monatsfristen mit `Datum.plusMonate`.
 
 Zitate:
 * **§ 861 UGB:**
@@ -55,7 +55,7 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 * Die Häfen ‚einschließlich‘ des Mittelländischen, Schwarzen und Asowschen Meeres nennen nur § 861 und die Anhaltung in § 864 Abs 2; ob zum Beispiel ein nordafrikanischer Hafen am Mittelmeer auch für § 862 und den Bestimmungshafen in § 864 europäisch ist, sagt der Wortlaut nicht. Auch das gibt der Aufrufer an.
 * § 862 nennt Segel- und Dampfschiffe; für andere Antriebe sagt er nichts, das Modell kennt nur diese beiden.
 * § 862 Abs 3 gilt ‚im Zweifel‘: Das Modell nimmt die längste der bei den zweifelhaften Angaben möglichen Fristen.
-* § 864 Abs 3 sagt nur, wann die Frist bei der Rückversicherung beginnt; die Länge richtet sich nach Abs 2.
+* § 864 Abs 3 sagt nur, wann die Frist bei der Rückversicherung beginnt; die Länge richtet sich nach Abs 2. Die Frist beginnt erst mit dem Ablauf des Tages, an dem dem Rückversicherten der Abandon erklärt wurde; ein Zugang beim Rückversicherer noch an diesem Tag wahrt sie nach dieser Lesart nicht (`abandonfristGewahrt`).
 * § 865 Abs 2 verlangt ‚gegen Verzicht‘; das Modell nimmt den Verzicht als Voraussetzung der Erstattung.
 
 ## Befunde
@@ -82,9 +82,9 @@ open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-! ## Wo etwas geschah -/
 
-/-- Die drei Gebiete des § 861 Abs 1 Z 2 lit a bis c; § 862 nennt für die Häfen dieselbe Teilung. -/
+/-- Die drei Gebiete des § 861 Abs 1 Z 2 lit a bis c. § 862 teilt die Häfen in europäische und außereuropäische und diese nach den Vorgebirgen; ob dabei ein Hafen am Mittelmeer europäisch ist, sagt er nicht (der Aufrufer gibt es an). -/
 inductive Gewaesser where
-  /-- Europäischer Hafen oder europäisches Meer, mit allen Häfen und Teilen des Mittelländischen, Schwarzen und Asowschen Meeres. -/
+  /-- Europäischer Hafen oder europäisches Meer; nach § 861 (und § 864 Abs 2 bei Anhaltung) mit allen Häfen und Teilen des Mittelländischen, Schwarzen und Asowschen Meeres. -/
   | europaeisch
   /-- Anderes Gewässer, diesseits des Vorgebirgs der Guten Hoffnung und des Kap Horn. -/
   | diesseitsDerVorgebirge
@@ -176,12 +176,13 @@ def verschollenheitsEnde (reiseantritt : Datum) (letzteNachrichtBis : Option Dat
     (s : Option Antrieb) (dauer : Option (Nat × Nat)) : Datum :=
   Datum.plusMonate (fristBeginn reiseantritt letzteNachrichtBis) (verschollenheitsMonate abgangOderLetzterPunkt ziel s dauer)
 
-/-- § 862 Abs 1: Verschollen ist ein Schiff, das die Reise angetreten hat, innerhalb der Frist den Bestimmungshafen nicht erreicht hat und innerhalb der Frist keine Nachricht gegeben hat (eine Nachricht verlegt den Beginn nach § 863 Satz 2 und gehört in das Fristende). Vor Ablauf ‚nein‘.
+/-- § 862 Abs 1: Verschollen ist ein Schiff, das die Reise angetreten hat, innerhalb der Frist den Bestimmungshafen nicht erreicht hat und über das innerhalb der Frist den Beteiligten auch keine Nachrichten zugegangen sind. `nachrichtInDerFrist`: Ist in der nach § 863 berechneten Frist eine Nachricht über das Schiff zugegangen? (Eine Nachricht vom Schiff, die den Beginn nach § 863 Satz 2 verlegt hat, liegt vor der neu berechneten Frist und zählt hier nicht.) Vor Ablauf ‚nein‘.
 
 @key 10001702/p862/abs1 -/
-def verschollen862 (reiseAngetreten innerhalbDerFristAngekommen : Wertung) (fristEnde tag : Datum) : Wertung :=
+def verschollen862 (reiseAngetreten innerhalbDerFristAngekommen nachrichtInDerFrist : Wertung) (fristEnde tag : Datum) : Wertung :=
   Wertung.und reiseAngetreten
-    (Wertung.und (Wertung.ofBool (Datum.lt fristEnde tag)) innerhalbDerFristAngekommen.nicht)
+    (Wertung.und (Wertung.ofBool (Datum.lt fristEnde tag))
+      (Wertung.und innerhalbDerFristAngekommen.nicht nachrichtInDerFrist.nicht))
 
 /-! ## Die Abandonfrist (§ 864) -/
 
@@ -198,9 +199,11 @@ inductive AbandonFall where
 def abandonMonate : AbandonFall → Option Nat
   | .verschollenheit o | .anhaltung o => o.map fun g => if g = .europaeisch then 6 else 9
 
-/-- Ist eine Erklärung am Tag `tag` noch bis zum Ende `ende` rechtzeitig, wenn ein freier letzter Tag auf den nächsten Werktag verschoben wird (Erklärungsfrist, `Regel.zivilrecht`)? Vor 2000 mit dem Kalender `GmbHG.Uebergang1980.kalender1980`. -/
+/-- Ist eine Erklärung am Tag `tag` noch bis zum Ende `ende` rechtzeitig, wenn ein freier letzter Tag auf den nächsten Werktag verschoben wird (Erklärungsfrist, `Regel.zivilrecht`)? Von 1980 bis 1999 mit dem Kalender `GmbHG.Uebergang1980.kalender1980`. Vor 1980 ist kein Kalender hinterlegt: ‚ja‘ bis zum rechnerischen Ende (eine Verschiebung verlängert nur), danach ‚offen‘. -/
 def bisEnde (ende tag : Datum) (karfreitag : Wertung) : Wertung :=
-  if ende.jahr < 2000 then
+  if ende.jahr < 1980 then
+    if Datum.lt ende tag then .offen else .ja
+  else if ende.jahr < 2000 then
     (Regel.zivilrecht.ende AustrianLawLean.GmbHG.Uebergang1980.kalender1980
       (AustrianLawLean.GmbHG.Uebergang1980.tag1980 ende)).rechtzeitig (AustrianLawLean.GmbHG.Uebergang1980.tag1980 tag)
   else
@@ -291,8 +294,9 @@ theorem zweifel_862 :
 theorem beginn_863 :
     verschollenheitsEnde ⟨2026, 1, 10⟩ none (some .europaeisch) (some .europaeisch) (some .segel) none = ⟨2026, 7, 10⟩ ∧
       verschollenheitsEnde ⟨2026, 1, 10⟩ (some ⟨2026, 3, 31⟩) (some .europaeisch) (some .europaeisch) (some .segel) none = ⟨2026, 9, 30⟩ ∧
-      verschollen862 .ja .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 10⟩ = .nein ∧ verschollen862 .ja .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .ja ∧
-      verschollen862 .ja .ja ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .nein ∧ verschollen862 .nein .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .nein := by
+      verschollen862 .ja .nein .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 10⟩ = .nein ∧ verschollen862 .ja .nein .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .ja ∧
+      verschollen862 .ja .ja .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .nein ∧ verschollen862 .nein .nein .nein ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .nein ∧
+      verschollen862 .ja .nein .ja ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .nein ∧ verschollen862 .ja .nein .offen ⟨2026, 7, 10⟩ ⟨2026, 7, 11⟩ = .offen := by
   decide
 
 /-- **Befund (§ 864):** Sechs Monate nach Ablauf der Vorfrist (15. Juli 2026): Zugang am 15. Jänner 2027 rechtzeitig, am 16. nicht; Zugang am Tag des Ablaufs der Vorfrist oder davor nicht. -/
@@ -324,6 +328,13 @@ theorem abandonfrist_vor_2000 :
       abandonfristGewahrt (.anhaltung (some .europaeisch)) ⟨1996, 7, 15⟩ (some ⟨1997, 1, 16⟩) .ja = .nein ∧
       abandonfristGewahrt (.anhaltung (some .europaeisch)) ⟨1999, 1, 15⟩ (some ⟨1999, 7, 15⟩) .ja = .ja ∧
       abandonfristGewahrt (.anhaltung (some .europaeisch)) ⟨1999, 1, 15⟩ (some ⟨1999, 7, 16⟩) .ja = .nein := by decide
+
+/-- **Befund (§ 864 vor 1980):** Bis zum rechnerischen Ende rechtzeitig, danach offen. -/
+theorem abandonfrist_vor_1980 :
+    bisEnde ⟨1979, 12, 30⟩ ⟨1979, 12, 30⟩ .ja = .ja ∧ bisEnde ⟨1979, 12, 30⟩ ⟨1979, 12, 31⟩ .ja = .offen ∧
+      bisEnde ⟨1980, 1, 15⟩ ⟨1980, 1, 16⟩ .ja = .nein ∧
+      abandonfristGewahrt (.anhaltung (some .europaeisch)) ⟨1979, 1, 15⟩ (some ⟨1979, 7, 15⟩) .ja = .ja ∧
+      abandonfristGewahrt (.anhaltung (some .europaeisch)) ⟨1979, 1, 15⟩ (some ⟨1979, 7, 16⟩) .ja = .offen := by decide
 
 /-- **Befund (§ 865):** Nach Fristversäumnis kein Abandon; bei Verschollenheit dennoch Totalschaden. -/
 theorem versaeumnis_865 (w : Bool) :

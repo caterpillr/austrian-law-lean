@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.UGB.SeeversicherungEntschaedigung
+import AustrianLawLean.UGB.SeeversicherungAbrechnung
 import AustrianLawLean.UGB.SeeversicherungWert
 
 /-!
@@ -8,13 +9,13 @@ import AustrianLawLean.UGB.SeeversicherungWert
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 854 (`NOR12022391`), § 855 (`NOR12022392`), § 856 (`NOR12022393`), § 857 (`NOR12022394`), § 858 (`NOR12022395`), § 859 (`NOR12022396`), § 860 (`NOR12022397`).
 
-Weiter zitiert: § 541 (`NOR12022072`), § 658 (`NOR12022193`), § 800 (`NOR12022337`), § 786 (`NOR12022323`).
+Weiter zitiert: § 541 (`NOR12022072`), § 658 (`NOR12022193`), § 800 (`NOR12022337`), § 786 (`NOR12022323`), § 843 (`NOR12022380`).
 
 Fünftes Buch ‚Seehandel‘, Zehnter Abschnitt ‚Versicherung gegen die Gefahren der Seeschifffahrt‘, Fünfter Titel ‚Umfang des Schadens‘. Laut RIS in Kraft seit 1. März 1939 (§ 860 seit 1. Jänner 1940); je eine gespeicherte Fassung. **Geltung:** formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w (§§ 474 bis 480; nach der RIS-Anmerkung zu § 662 gibt es keine österreichischen Häfen). Das VersVG ist auf die Seeversicherung nicht anzuwenden (§ 186 VersVG).
 
 Die Bodmerei (§§ 679 bis 699) ist außer Kraft seit Ablauf des 31. Dezember 2006; der Verweis läuft insoweit leer, eine eigene Fehlerseite wird dazu nicht geführt.
 
-Fälle zu § 860 vor 1940 beantwortet das Modul nicht, weil die ältere Fassung nicht gelesen ist. Die Abzüge nach § 800 und die Grenze nach § 786 werden mit den vorhandenen Funktionen gerechnet, die Teilung bei Unterversicherung mit der Funktion zu § 792.
+Fälle zu § 860 vor 1940 beantwortet das Modul nicht, weil die ältere Fassung nicht gelesen ist. Die Abzüge nach § 800 und die Grenze nach § 786 werden mit den vorhandenen Funktionen gerechnet. Das Verhältnis bei Unterversicherung rechnet für das Gerettete die Funktion zu § 843 (`SeeversicherungAbrechnung.anteil843`), weil das Gerettete den Versicherungswert übersteigen kann und dann nicht bei ihm endet.
 
 Zitate:
 * **§ 854 UGB:**
@@ -48,12 +49,12 @@ Abgefragt am 24. Dezember 2026 (RIS, Justiz, Rechtssätze): ‚UGB §N‘ und �
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 859 Abs 1 und 3 unterscheiden ‚vor‘ und ‚nach‘ der Zahlung; liegt beides am selben Tag, entscheidet die Eingabe, ob die Rettung vor der Zahlung lag.
 * § 860 nennt als Anlässe den günstigen Verkauf, die Vergütung aus der großen Haverei und den Ersatz nach §§ 541, 658; dass dabei die Versicherungssumme des Gewinns nie unter null sinkt, folgt aus der Rechnung in Cent.
-* § 858 sagt nicht, ob ‚unbeschadet der nach § 800 etwa zu machenden Abzüge‘ die Summe oder den Wert meint: Abgezogen wird von der wirksamen Summe (höchstens Versicherungswert).
+* § 858 sagt nicht, ob bei Unterversicherung der ersparte Betrag voll von der Summe abgeht (‚unbeschadet der nach § 800 etwa zu machenden Abzüge‘) oder nur anteilig, weil § 800 für den ersparten Teil keinen Ersatz leistet und dieser Teil nur anteilig ersetzt worden wäre (so rechnet § 881). `zahlung858Cent` gibt beide Beträge als Spanne; bei voller Versicherung fallen sie zusammen.
 
 ## Befunde
 
 * **Befund:** Ein Totalverlust (alles weg) liegt vor, wenn Schiff oder Güter untergegangen oder ohne Aussicht entzogen sind, etwa für ‚gute Prise‘ erklärt (ein Prisengericht spricht die Sache als Beute zu). Gerettete Wrackteile ändern beim Schiff nichts (`totalverlust_854`). Bei Bodmerei- und Havereigeldern (Darlehen auf Schiff oder Ladung, Vorschüsse für gemeinsame Schäden) auch dann, wenn nichts mehr zur Deckung übrig ist (`totalverlust_857`).
-* **Befund:** Gezahlt wird die volle Versicherungssumme, weniger ersparte Kosten; der Erlös aus Gerettetem wird vor der Zahlung abgezogen (bei zu niedriger Versicherung nur anteilig), danach steht er dem Versicherer zu (`rettung_859`, `nachtraegliche_rettung_859`, `zahlung_858_deckel`).
+* **Befund:** Gezahlt wird die volle Versicherungssumme, weniger ersparte Kosten; bei zu niedriger Versicherung ist offen, ob die Ersparnis ganz oder anteilig abgeht (`zahlung_858`). Der Erlös aus Gerettetem wird vor der Zahlung abgezogen, danach steht er dem Versicherer zu, auch wenn er höher als der Versicherungswert ist, bei zu niedriger Versicherung nur anteilig (`rettung_859`, `nachtraegliche_rettung_859`, `zahlung_858_deckel`).
 * **Befund:** Beim erhofften Gewinn aus der Ankunft (‚imaginärer Gewinn‘) wird abgezogen, was die Güter über ihren Versicherungswert eingebracht haben (`ueberschuss_860`).
 
 ## Nicht modelliert
@@ -71,6 +72,7 @@ namespace AustrianLawLean.UGB.SeeversicherungTotalverlust
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UGB.SeeversicherungEntschaedigung (entschaedigung wirksameSumme Spanne)
+open AustrianLawLean.UGB.SeeversicherungAbrechnung (anteil843)
 open AustrianLawLean.UGB.SeeversicherungWert (Deckung800 ersatzOhneErsparnisCent)
 
 /-! ## Wann ein Totalverlust vorliegt (§§ 854 bis 857) -/
@@ -125,27 +127,29 @@ def abzug800Cent (deckung : Deckung800) (mitversicherteKostenCent erspartCent : 
   | some rest => mitversicherteKostenCent - rest
   | none => 0
 
-/-- § 858: Beim Totalverlust zahlt der Versicherer die Versicherungssumme zum vollen Betrag (nie mehr als den Versicherungswert, § 786), abzüglich der Abzüge nach § 800.
+/-- § 858: Beim Totalverlust zahlt der Versicherer die Versicherungssumme zum vollen Betrag (nie mehr als den Versicherungswert, § 786), abzüglich der Abzüge nach § 800. Bei voller Versicherung ist das eine Zahl. Bei Unterversicherung mit Ersparnis ist es eine Spanne (Wortlautfrage): unten die Summe weniger die ganze Ersparnis, oben nur der anteilige Abzug (Anteil am Wert weniger Ersparnis, aufgerundet, wie bei § 881).
 
 @key 10001702/p858/t1 -/
-def zahlung858Cent (summeCent wertCent : Nat) (deckung : Deckung800) (mitversicherteKostenCent erspartCent : Nat) : Nat :=
-  wirksameSumme summeCent wertCent - abzug800Cent deckung mitversicherteKostenCent erspartCent
+def zahlung858Cent (summeCent wertCent : Nat) (deckung : Deckung800) (mitversicherteKostenCent erspartCent : Nat) : Spanne :=
+  let abzug := abzug800Cent deckung mitversicherteKostenCent erspartCent
+  ⟨wirksameSumme summeCent wertCent - abzug, (entschaedigung summeCent wertCent (wertCent - abzug)).obereCent⟩
 
-/-- Der auf den Versicherer entfallende Teil des Geretteten: bei voller Versicherung alles (höchstens bis zum Wert), bei Unterversicherung nur verhältnismäßig (Summe zu Wert), mit Rundungsspanne. -/
-def anteil859Cent (summeCent wertCent erloesCent : Nat) : Spanne := entschaedigung summeCent wertCent erloesCent
+/-- Der auf den Versicherer entfallende Teil des Geretteten: bei voller Versicherung alles, auch wenn es den Versicherungswert übersteigt, bei Unterversicherung nur verhältnismäßig (Summe zu Wert), mit Rundungsspanne. -/
+def anteil859Cent (summeCent wertCent erloesCent : Nat) : Spanne := anteil843 summeCent wertCent erloesCent
 
-/-- § 859 Abs 1: Ist vor der Zahlung etwas gerettet, wird der Erlös von der Versicherungssumme abgezogen, bei Unterversicherung nur verhältnismäßig (Satz 2); nie unter null. `vorDerZahlung = .nein`: nachträgliche Rettung, dann volle Zahlung (Abs 3 regelt den Anspruch). `abzug800Cent`: Abzug nach § 800 aus `zahlung858Cent`. ‚none‘: offen, ob vor der Zahlung, und das Ergebnis hängt davon ab.
+/-- § 859 Abs 1: Ist vor der Zahlung etwas gerettet, wird der Erlös von der Versicherungssumme (nach § 858, samt Abzügen nach § 800) abgezogen, bei Unterversicherung nur verhältnismäßig (Satz 2); nie unter null. `vorDerZahlung = .nein`: nachträgliche Rettung, dann volle Zahlung (Abs 3 regelt den Anspruch). ‚none‘: offen, ob vor der Zahlung, und das Ergebnis hängt davon ab.
 
 @key 10001702/p859/abs1/satz1
 @key 10001702/p859/abs1/satz2 -/
-def zahlung859 (summeCent wertCent abzug erloesCent : Nat) (vorDerZahlung : Wertung) : Option Spanne :=
-  let voll := wirksameSumme summeCent wertCent - abzug
+def zahlung859 (summeCent wertCent : Nat) (deckung : Deckung800) (mitversicherteKostenCent erspartCent erloesCent : Nat)
+    (vorDerZahlung : Wertung) : Option Spanne :=
+  let voll := zahlung858Cent summeCent wertCent deckung mitversicherteKostenCent erspartCent
   let a := anteil859Cent summeCent wertCent erloesCent
-  let gekuerzt : Spanne := ⟨voll - a.obereCent, voll - a.untereCent⟩
+  let gekuerzt : Spanne := ⟨voll.untereCent - a.obereCent, voll.obereCent - a.untereCent⟩
   match vorDerZahlung with
   | .ja => some gekuerzt
-  | .nein => some ⟨voll, voll⟩
-  | .offen => if gekuerzt = ⟨voll, voll⟩ then some gekuerzt else none
+  | .nein => some voll
+  | .offen => if gekuerzt = voll then some gekuerzt else none
 
 /-- § 859 Abs 3: Wird erst nach der Zahlung gerettet, hat nur der Versicherer Anspruch auf das Gerettete, bei Unterversicherung nur auf den verhältnismäßigen Teil. ‚none‘: offen, ob nach der Zahlung.
 
@@ -188,13 +192,13 @@ def ueberschuss860Cent (stichtag : Datum) (anlass : Anlass860) (reinerloesOderVe
     | _ => some (reinerloesOderVerguetungCent - gueterVersicherungswertCent)
   else none
 
-/-- § 860: Beim Totalverlust des imaginären Gewinns (§ 856) wird der Überschuss von der Versicherungssumme des Gewinns abgezogen. ‚none‘: kein solcher Totalverlust, oder vor 1940.
+/-- § 860: Beim Totalverlust des imaginären Gewinns (§ 856) wird der Überschuss von der Versicherungssumme des Gewinns abgezogen; die Summe wirkt nur bis zum Versicherungswert des Gewinns (§ 786). ‚none‘: kein solcher Totalverlust, oder vor 1940.
 
 @key 10001702/p860/t1 -/
-def gewinnZahlung860Cent (stichtag : Datum) (totalverlust : Wertung) (gewinnSummeCent : Nat) (anlass : Anlass860)
+def gewinnZahlung860Cent (stichtag : Datum) (totalverlust : Wertung) (gewinnSummeCent gewinnWertCent : Nat) (anlass : Anlass860)
     (reinerloesOderVerguetungCent gueterVersicherungswertCent : Nat) : Option Nat :=
   if ab860 stichtag && totalverlust = .ja then
-    some (gewinnSummeCent - (ueberschuss860Cent stichtag anlass reinerloesOderVerguetungCent gueterVersicherungswertCent).getD 0)
+    some (wirksameSumme gewinnSummeCent gewinnWertCent - (ueberschuss860Cent stichtag anlass reinerloesOderVerguetungCent gueterVersicherungswertCent).getD 0)
   else none
 
 /-! ## Sätze -/
@@ -229,38 +233,50 @@ theorem totalverlust_857 :
       totalverlustBodmerei857 .nein .nein .ja (some 0) = .nein ∧
       totalverlustBodmerei857 .nein .ja .ja none = .offen := by decide
 
-/-- **Befund (§ 858):** Volle Summe (höchstens der Wert), abzüglich des ersparten Teils nach § 800. -/
+/-- **Befund (§ 858):** Volle Summe (höchstens der Wert), abzüglich des ersparten Teils nach § 800. Unterversichert mit Ersparnis (Wert 100 000, Summe 80 000, erspart 10 000): zwischen 70 000 und 72 000. -/
 theorem zahlung_858 :
-    zahlung858Cent 10000 10000 .sonstige 2000 500 = 10000 ∧ zahlung858Cent 10000 10000 .ausruestungOderHeuer 2000 500 = 9500 ∧
-      zahlung858Cent 12000 10000 .sonstige 0 0 = 10000 ∧ zahlung858Cent 8000 10000 .gueterFrachtOderReisekosten 2000 3000 = 6000 := by
-  decide
+    zahlung858Cent 10000 10000 .sonstige 2000 500 = ⟨10000, 10000⟩ ∧
+      zahlung858Cent 10000 10000 .ausruestungOderHeuer 2000 500 = ⟨9500, 9500⟩ ∧
+      zahlung858Cent 12000 10000 .sonstige 0 0 = ⟨10000, 10000⟩ ∧
+      zahlung858Cent 8000 10000 .gueterFrachtOderReisekosten 2000 3000 = ⟨6000, 6400⟩ ∧
+      zahlung858Cent 8000000 10000000 .ausruestungOderHeuer 1000000 1000000 = ⟨7000000, 7200000⟩ ∧
+      zahlung858Cent 2 3 .ausruestungOderHeuer 1 1 = ⟨1, 2⟩ := by decide
 
 /-- **Befund (§ 858):** Nie mehr als die Versicherungssumme und der Wert. -/
 theorem zahlung_858_deckel (s w k e : Nat) (d : Deckung800) :
-    zahlung858Cent s w d k e ≤ s ∧ zahlung858Cent s w d k e ≤ w := by
-  unfold zahlung858Cent wirksameSumme
-  omega
+    (zahlung858Cent s w d k e).untereCent ≤ s ∧ (zahlung858Cent s w d k e).untereCent ≤ w ∧
+      (zahlung858Cent s w d k e).obereCent ≤ s ∧ (zahlung858Cent s w d k e).obereCent ≤ w := by
+  have h := AustrianLawLean.UGB.SeeversicherungEntschaedigung.nie_mehr_als_schaden_summe_wert s w (w - abzug800Cent d k e)
+  refine ⟨?_, ?_, h.2.1, h.2.2⟩ <;> (unfold zahlung858Cent wirksameSumme; dsimp only; omega)
 
 /-- **Befund (§ 859 Abs 1):** Wert 100 000, Summe 80 000, gerettet 50 000: abgezogen werden 40 000. -/
 theorem rettung_859 :
-    zahlung859 8000000 10000000 0 5000000 .ja = some ⟨4000000, 4000000⟩ ∧
-      zahlung859 10000000 10000000 0 5000000 .ja = some ⟨5000000, 5000000⟩ ∧
-      zahlung859 8000000 10000000 0 20000000 .ja = some ⟨0, 0⟩ ∧
-      zahlung859 8000000 10000000 0 5000000 .nein = some ⟨8000000, 8000000⟩ ∧
-      zahlung859 8000000 10000000 0 5000000 .offen = none ∧ zahlung859 8000000 10000000 0 0 .offen = some ⟨8000000, 8000000⟩ ∧
-      zahlung859 10000000 10000000 1000000 0 .ja = some ⟨9000000, 9000000⟩ := by decide
+    zahlung859 8000000 10000000 .sonstige 0 0 5000000 .ja = some ⟨4000000, 4000000⟩ ∧
+      zahlung859 10000000 10000000 .sonstige 0 0 5000000 .ja = some ⟨5000000, 5000000⟩ ∧
+      zahlung859 8000000 10000000 .sonstige 0 0 20000000 .ja = some ⟨0, 0⟩ ∧
+      zahlung859 8000000 10000000 .sonstige 0 0 5000000 .nein = some ⟨8000000, 8000000⟩ ∧
+      zahlung859 8000000 10000000 .sonstige 0 0 5000000 .offen = none ∧
+      zahlung859 8000000 10000000 .sonstige 0 0 0 .offen = some ⟨8000000, 8000000⟩ ∧
+      zahlung859 10000000 10000000 .ausruestungOderHeuer 1000000 1000000 0 .ja = some ⟨9000000, 9000000⟩ ∧
+      zahlung859 8000000 10000000 .ausruestungOderHeuer 1000000 1000000 5000000 .ja = some ⟨3000000, 3200000⟩ ∧
+      zahlung859 8000000 10000000 .ausruestungOderHeuer 1000000 1000000 5000000 .nein = some ⟨7000000, 7200000⟩ ∧
+      zahlung859 2 3 .sonstige 0 0 1 .ja = some ⟨1, 2⟩ := by decide
 
-/-- **Befund (§ 859 Abs 3):** Nach der Zahlung Gerettetes gebührt dem Versicherer, bei Unterversicherung anteilig. -/
+/-- **Befund (§ 859 Abs 3):** Nach der Zahlung Gerettetes gebührt dem Versicherer, auch über dem Versicherungswert, bei Unterversicherung anteilig. -/
 theorem nachtraegliche_rettung_859 :
     anspruchNachZahlung859 8000000 10000000 5000000 .nein = some ⟨4000000, 4000000⟩ ∧
       anspruchNachZahlung859 10000000 10000000 5000000 .nein = some ⟨5000000, 5000000⟩ ∧
       anspruchNachZahlung859 8000000 10000000 5000000 .ja = some ⟨0, 0⟩ ∧
-      anspruchNachZahlung859 8000000 10000000 5000000 .offen = none := by decide
+      anspruchNachZahlung859 8000000 10000000 5000000 .offen = none ∧
+      anspruchNachZahlung859 10000 10000 15000 .nein = some ⟨15000, 15000⟩ ∧
+      anspruchNachZahlung859 8000 10000 15000 .nein = some ⟨12000, 12000⟩ ∧
+      anspruchNachZahlung859 15000 15000 20000 .nein = some ⟨20000, 20000⟩ ∧
+      anspruchNachZahlung859 2 3 1 .nein = some ⟨0, 1⟩ := by decide
 
 /-- **Befund (§ 859 Abs 1):** Die Zahlung ist nie höher als die volle Summe. -/
-theorem zahlung_859_deckel (s w a e : Nat) (v : Wertung) (z : Spanne) (h : zahlung859 s w a e v = some z) :
+theorem zahlung_859_deckel (s w k e r : Nat) (d : Deckung800) (v : Wertung) (z : Spanne) (h : zahlung859 s w d k e r v = some z) :
     z.untereCent ≤ s ∧ z.obereCent ≤ s := by
-  have hw : wirksameSumme s w ≤ s := Nat.min_le_left _ _
+  have hv := zahlung_858_deckel s w k e d
   have key : ∀ x y : Nat, x ≤ s → y ≤ s → some (⟨x, y⟩ : Spanne) = some z → z.untereCent ≤ s ∧ z.obereCent ≤ s := by
     intro x y hx hy e
     cases e
@@ -269,7 +285,7 @@ theorem zahlung_859_deckel (s w a e : Nat) (v : Wertung) (z : Spanne) (h : zahlu
   dsimp only at h
   cases v with
   | ja => exact key _ _ (by omega) (by omega) h
-  | nein => exact key _ _ (by omega) (by omega) h
+  | nein => exact key _ _ hv.1 hv.2.2.1 h
   | offen =>
     dsimp only at h
     split at h
@@ -281,23 +297,25 @@ theorem uebergang_859 :
     uebergang859 .ja .ja = .ja ∧ uebergang859 .ja .nein = .offen ∧ uebergang859 .nein .ja = .offen ∧
       uebergang859 .offen .ja = .offen := by decide
 
-/-- **Befund (§ 860):** Güterwert 10 000, Reinerlös 12 000, Gewinnsumme 3 000: gezahlt werden 1 000; ohne Überschuss die volle Gewinnsumme. Vor 1940 keine Antwort. -/
+/-- **Befund (§ 860):** Güterwert 10 000, Reinerlös 12 000, Gewinnsumme 3 000: gezahlt werden 1 000; ohne Überschuss die Gewinnsumme, höchstens bis zum Versicherungswert des Gewinns. Vor 1940 keine Antwort. -/
 theorem ueberschuss_860 :
-    gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 .guenstigVerkauft 12000 10000 = some 1000 ∧
-      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 .grosseHaverei 9000 10000 = some 3000 ∧
-      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 .ersatzNach541und658 20000 10000 = some 0 ∧
-      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 .sonstiger 20000 10000 = some 3000 ∧
-      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .offen 3000 .guenstigVerkauft 12000 10000 = none ∧
-      gewinnZahlung860Cent ⟨1940, 1, 1⟩ .ja 3000 .guenstigVerkauft 12000 10000 = some 1000 ∧
-      gewinnZahlung860Cent ⟨1939, 12, 31⟩ .ja 3000 .guenstigVerkauft 12000 10000 = none ∧
+    gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 3000 .guenstigVerkauft 12000 10000 = some 1000 ∧
+      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 3000 .grosseHaverei 9000 10000 = some 3000 ∧
+      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 2500 .grosseHaverei 9000 10000 = some 2500 ∧
+      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 5000 .grosseHaverei 9000 10000 = some 3000 ∧
+      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 3000 .ersatzNach541und658 20000 10000 = some 0 ∧
+      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .ja 3000 3000 .sonstiger 20000 10000 = some 3000 ∧
+      gewinnZahlung860Cent ⟨2026, 1, 1⟩ .offen 3000 3000 .guenstigVerkauft 12000 10000 = none ∧
+      gewinnZahlung860Cent ⟨1940, 1, 1⟩ .ja 3000 3000 .guenstigVerkauft 12000 10000 = some 1000 ∧
+      gewinnZahlung860Cent ⟨1939, 12, 31⟩ .ja 3000 3000 .guenstigVerkauft 12000 10000 = none ∧
       ueberschuss860Cent ⟨1939, 12, 31⟩ .guenstigVerkauft 12000 10000 = none ∧
       ueberschuss860Cent ⟨1940, 1, 1⟩ .guenstigVerkauft 12000 10000 = some 2000 ∧
       ueberschuss860Cent ⟨2026, 1, 1⟩ .sonstiger 12000 10000 = none := by decide
 
-/-- **Befund (§ 860):** Die Zahlung für den Gewinn ist nie höher als seine Versicherungssumme. -/
-theorem gewinn_860_deckel (d : Datum) (t : Wertung) (g r w : Nat) (an : Anlass860) (z : Nat)
-    (h : gewinnZahlung860Cent d t g an r w = some z) : z ≤ g := by
-  unfold gewinnZahlung860Cent at h
+/-- **Befund (§ 860):** Die Zahlung für den Gewinn ist nie höher als seine Versicherungssumme und sein Versicherungswert. -/
+theorem gewinn_860_deckel (d : Datum) (t : Wertung) (g gw r w : Nat) (an : Anlass860) (z : Nat)
+    (h : gewinnZahlung860Cent d t g gw an r w = some z) : z ≤ g ∧ z ≤ gw := by
+  unfold gewinnZahlung860Cent wirksameSumme at h
   split at h
   · cases h; omega
   · exact absurd h (by simp)
