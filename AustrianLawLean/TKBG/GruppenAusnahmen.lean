@@ -180,18 +180,18 @@ structure Anzeige where
   /-- Die Landesregierung hat schriftlich ausdrücklich zugestimmt. -/
   schriftlichZugestimmt : Bool
 
-/-- Das Ende der Zweimonatsfrist des Abs 5: rechnerisch zwei Monate ab dem vollständigen Vorliegen, als `Ende` zwischen dem
-rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag (offene Lesart). -/
-def fristEnde (vollstaendig : Datum) : Ende :=
-  let r := vollstaendig.plusMonate 2
-  Ende.aus r.toTag (fristendeAvg33 r).toTag
+/-- Ab dem ersten Tag des Modells wird gerechnet. -/
+def zaehlbar (d : Datum) : Bool := !Datum.lt d modellBeginn
 
-/-- § 10 Abs 5 und 6: der Stand der Anzeige am Tag `heute`. -/
+/-- § 10 Abs 5 und 6: der Stand der Anzeige am Tag `heute`. Die zwei Monate ab dem vollständigen Vorliegen enden als Spanne zwischen
+dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag (offene Lesart). Anzeigen vor dem 1. Jänner 2023: `offen`. -/
 def anzeigeStand (a : Anzeige) (heute : Datum) : AnzeigeStand :=
-  if a.form.ausgeschlossen then .unzulaessig
+  if !zaehlbar a.vollstaendig then .offen
+  else if a.form.ausgeschlossen then .unzulaessig
   else if a.form.kleingruppe then .offen
   else
-    let e := fristEnde a.vollstaendig
+    let r := a.vollstaendig.plusMonate 2
+    let e := Ende.aus r.toTag (fristendeAvg33 r).toTag
     match a.untersagungErlassen with
     | some u =>
       match e.rechtzeitig u.toTag with
@@ -265,18 +265,19 @@ example : ueberschreitungZulaessig modellBeginn .krippe regelgruppe 1 ⟨false, 
 
 /-- § 10 Abs 6: Mit schriftlicher Zustimmung und ohne Untersagung gilt die Überschreitung an jedem Tag als genehmigt; nach einer
 rechtzeitigen Untersagung ist es offen. -/
-theorem zustimmung_genehmigt (v heute : Datum) :
+theorem zustimmung_genehmigt (v heute : Datum) (hv : zaehlbar v = true) :
     anzeigeStand ⟨regelgruppe, v, none, true⟩ heute = .genehmigt := by
-  simp [anzeigeStand, regelgruppe, Gruppenform.ausgeschlossen]
+  simp [anzeigeStand, hv, regelgruppe, Gruppenform.ausgeschlossen]
 
 example : anzeigeStand ⟨regelgruppe, ⟨2027, 3, 2⟩, some ⟨2027, 4, 1⟩, true⟩ ⟨2027, 6, 1⟩ = .offen := by decide +kernel
 
 /-- §§ 21, 21a: In alterserweiterten Gruppen und Waldkindergartengruppen ist keine Überschreitung zulässig, auch nicht um ein
 Kind und auch nicht durch Zustimmung oder Schweigen. -/
 theorem besondere_form_keine_ueberschreitung (s heute v : Datum) (g : Gruppenart) (n : Nat) (m : Mehrbedarf)
-    (u : Option Datum) (z : Bool) (f : Gruppenform) (hf : f.ausgeschlossen = true) (hs : Datum.lt s modellBeginn = false) :
+    (u : Option Datum) (z : Bool) (f : Gruppenform) (hf : f.ausgeschlossen = true) (hs : Datum.lt s modellBeginn = false)
+    (hv : zaehlbar v = true) :
     ueberschreitungZulaessig s g f n m = .nein ∧ anzeigeStand ⟨f, v, u, z⟩ heute = .unzulaessig :=
-  ⟨by simp [ueberschreitungZulaessig, hs, hf], by simp [anzeigeStand, hf]⟩
+  ⟨by simp [ueberschreitungZulaessig, hs, hf], by simp [anzeigeStand, hv, hf]⟩
 
 example : ueberschreitungZulaessig modellBeginn .kindergarten ⟨false, true, false⟩ 1 ⟨true, .ja, .ja⟩ = .nein ∧
     anzeigeStand ⟨⟨true, false, false⟩, ⟨2027, 3, 2⟩, none, true⟩ ⟨2027, 6, 1⟩ = .unzulaessig := by decide
