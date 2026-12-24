@@ -76,6 +76,9 @@ Zitat: **§ 879 Abs 1 ABGB:** „Ein Vertrag, der gegen ein gesetzliches Verbot 
   (Lesart); beim Eigeninteresse folgt die Richtung dem Wortlaut von RS0048300 („ohne wesentliches Eigeninteresse“ als Voraussetzung der Bedeutung
   des Missverhältnisses): **Lesart des Wortlauts**. Dort sind zudem Geschäftsunerfahrenheit **und** fehlendes Eigeninteresse nicht bloß Umstände,
   sondern Voraussetzung dafür, dass das Missverhältnis „erst“ bedeutsam wird; das Modell führt beide als Faktoren (`Sittenwidrigkeit.Kriterium`).
+  Die Entscheidungstexte OGH 1 Ob 544/95 und 6 Ob 117/00z führen das Eigeninteresse gegen die Sittenwidrigkeit an;
+  ob es und die Unerfahrenheit Voraussetzung oder Umstand sind, behandelt
+  `ABGB.Angehoerigenbuergschaft` (Issue #397).
 * Die Kriterien der groben Fahrlässigkeit (RS0030331 und weitere): Sie nennen Anhaltspunkte ohne Richtung; eine Instanziierung wäre erfunden.
 * Der absolute Betrag der Haftung und weitere Umstände („unter anderem“), Teilnichtigkeit (RS0113490 Pkt 2), Beweislast (RS0048300).
 * Entscheidungstexte als Präjudizien: Die Fälle unten sind **erfunden** und stützen sich auf keine bestimmte Entscheidung.
