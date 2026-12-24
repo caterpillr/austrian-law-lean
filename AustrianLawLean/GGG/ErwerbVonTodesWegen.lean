@@ -205,10 +205,10 @@ theorem eingangs_immer (e : Erwerb) (hb : Eintragungsgebuehr.beguenstigt e.verha
   simp [behandlung, hb, hw, hg, rechtzeitig]
 
 /-- Befund (§ 26a Abs 1): Die Ermäßigung macht die Gebühr nie höher: Die Gebühr ist höchstens 1,1 vH des
-    vollen Werts (abgerundet). -/
+    vollen Werts (auf volle Euro aufgerundet, § 6 Abs 2). -/
 theorem ermaessigung_nie_teurer (e : Erwerb) :
     gebuehr e ≤ Eintragungsgebuehr.eigentum e.wertCent := by
-  unfold gebuehr Eintragungsgebuehr.eigentum
+  unfold gebuehr Eintragungsgebuehr.eigentum TarifBetraege.anteil
   have h := (Eintragungsgebuehr.beguenstigt_nie_teurer e.wertCent e.dreifacherEinheitswertCent
     (behandlung e == .ermaessigt)).1
   omega

@@ -25,6 +25,12 @@ Angaben nach § 25 Mediengesetz:
 Fehler im Modell oder im Text bitte als [Issue auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues)
 oder per E-Mail melden.
 
+## Der Name „Lean hat Recht“
+
+Die Adresse ist ein Wortspiel. Gemeint ist nicht, dass Lean immer recht hat. Gemeint ist: Lean hat Recht bekommen, nämlich
+das österreichische, und schaut sich jetzt an, was in den Gesetzen steht. Auch Lean kann danebenliegen, wenn ein Gesetz
+falsch übertragen wurde.
+
 ## Keine amtliche Seite, keine Rechtsauskunft
 
 Diese Website hat keine Verbindung zur Republik Österreich, zum Parlament, zum Bundeskanzleramt, zum RIS oder zu einer

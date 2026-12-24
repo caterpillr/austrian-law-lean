@@ -1616,8 +1616,21 @@
 | [`GGG/Gebuehrenpflicht.lean`](AustrianLawLean/GGG/Gebuehrenpflicht.lean) | §§ 1–3 und 30 GGG, VwGH Ra 2023/16/0066, Ra 2025/16/0073 | `ggg2_das_richtige_ereignis`, `ggg3_einmal_gleich_wie_viele`, `ggg30_abs1_folgt_abs4` |
 | [`GGG/Grundbuch.lean`](AustrianLawLean/GGG/Grundbuch.lean) | §§ 25, 26b GGG | `ggg25_loeschung`, `ggg26b_abfragen` |
 | [`GGG/Insolvenz.lean`](AustrianLawLean/GGG/Insolvenz.lean) | § 22 GGG | `ggg22_beschluss`, `ggg22_summe` |
+| [`GGG/Mehrbetrag.lean`](AustrianLawLean/GGG/Mehrbetrag.lean) | §§ Art. 1 31 GGG | `ggg31_fristgerechte_zahlung_befreit`, `ggg31_vor_zahlungsauftrag_bezahlt_befreit`, `ggg31_einziehung_ohne_ueberreichung`, `ggg31_verfahrenshilfeanwalt_haftet_nie` |
 | [`GGG/Pauschalgebuehr.lean`](AustrianLawLean/GGG/Pauschalgebuehr.lean) | Tarifpost 1, §§ 2, 6, 18 GGG | `gebuehr_monoton`, `ermaessigt_nie_teurer`, `erweiterung_zahlt_nur_differenz`, `arbeitsrecht_bis_2500_gratis` |
 | [`GGG/Streitgenossen.lean`](AustrianLawLean/GGG/Streitgenossen.lean) | § 19a GGG, VwGH 2010/16/0304 | `ggg19a_einseitig`, `ggg19a_beidseitig_offen` |
+| [`GGG/TarifAusserstreit.lean`](AustrianLawLean/GGG/TarifAusserstreit.lean) | §§ Art. 1 32 GGG, Tarifposten 12 und 12a | `ggg32_tp12_scheidung_mit_vereinbarung` |
+| [`GGG/TarifBeglaubigung.lean`](AustrianLawLean/GGG/TarifBeglaubigung.lean) | §§ Art. 1 32 GGG, Tarifpost 11 | `ggg32_tp11_mehrere_unterschriften_zusatz_einmal` |
+| [`GGG/TarifBetraege.lean`](AustrianLawLean/GGG/TarifBetraege.lean) | §§ Art. 1 32 GGG, Tarifbeträge | `ggg32_am_vor_beginn`, `ggg32_am_stufen` |
+| [`GGG/TarifExekution.lean`](AustrianLawLean/GGG/TarifExekution.lean) | §§ Art. 1 32 GGG, Tarifpost 4 | `ggg32_tp4_rueckzug_haelfte`, `ggg32_tp4_eintragung_zusaetzlich` |
+| [`GGG/TarifFirmenbuch.lean`](AustrianLawLean/GGG/TarifFirmenbuch.lean) | §§ Art. 1 32 GGG, Tarifpost 10 | `ggg32_tp10_eingabe_und_eintragung_gmbh`, `ggg32_tp10_verschmelzung_einmal` |
+| [`GGG/TarifGrundbuch.lean`](AustrianLawLean/GGG/TarifGrundbuch.lean) | §§ Art. 1 32 GGG, Tarifpost 9 | `ggg32_tp9_eigentuemer_abfrage_frei`, `ggg32_tp9_imrang_einmal` |
+| [`GGG/TarifInsolvenz.lean`](AustrianLawLean/GGG/TarifInsolvenz.lean) | §§ Art. 1 32 GGG, Tarifposten 5 und 6 | `ggg32_tp6_eigenverwaltung_frei` |
+| [`GGG/TarifPflegschaft.lean`](AustrianLawLean/GGG/TarifPflegschaft.lean) | §§ Art. 1 32 GGG, Tarifposten 7 und 8 | `ggg32_tp7_minderjaehrige_frei` |
+| [`GGG/TarifStrafUndBehoerden.lean`](AustrianLawLean/GGG/TarifStrafUndBehoerden.lean) | §§ Art. 1 32 GGG, Tarifposten 13 und 13a | `ggg32_tp13_anmeldung_statt_ausfuehrung` |
+| [`GGG/TarifVerwaltung.lean`](AustrianLawLean/GGG/TarifVerwaltung.lean) | §§ Art. 1 32 GGG, Tarifposten 14 und 15 | `ggg32_tp15_erste_seite_kopie`, `ggg32_tp14_zwischenbeglaubigung_je_urkunde`, `ggg32_tp15_befreiung_gebunden` |
+| [`GGG/TarifZivilprozess.lean`](AustrianLawLean/GGG/TarifZivilprozess.lean) | §§ Art. 1 32 GGG, Tarifposten 1 bis 3 | `ggg32_tp1_passt_zur_pauschalgebuehr`, `ggg32_ehesache_ab_oktober_niedriger`, `ggg32_par49_einstweilige_haelfte` |
+| [`GGG/Uebergangsrecht.lean`](AustrianLawLean/GGG/Uebergangsrecht.lean) | §§ Art. 5, Art. 41 GGG, Übergangsbestimmungen | `ggg_art41_anm2a_spaeter`, `ggg_art33_wie_zpo`, `ggg_art18p8_zwischenraum_offen` |
 | [`GGG/Zahlungspflicht.lean`](AustrianLawLean/GGG/Zahlungspflicht.lean) | §§ 7, 11, 20, 23, 27, 28 GGG | `ggg7_faelle`, `ggg20_zweifel_erst_ohne_verhaeltnis` |
 | [`GKTG/Amtshandlungen.lean`](AustrianLawLean/GKTG/Amtshandlungen.lean) | §§ 3 bis 6, 12, 14 bis 22 GKTG, § 167 AußStrG, § 24 GGG, VfGH G 27/2014, OGH RS0110031, RS0135467 | `unternehmen_grenze`, `teilakt_nie_teurer_als_verfahren`, `differenzmethode_beide_richtungen`, `kleine_verlassenschaft`, `erhoehungUmHaelfte_monoton_exakt` |
 | [`GKTG/Tarif.lean`](AustrianLawLean/GKTG/Tarif.lean) | §§ 7, 11, 12a, 13, 14, 23 GKTG, Zuschlagsverordnungen 2010 und 2023, RV 760 BlgNR XXI. GP | `gebuehr13_monoton`, `regel12a_beispiel`, `sprung_5090`, `landwirtschaft_nicht_monoton`, `zweimal_gerundet` |

@@ -7,6 +7,9 @@ import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.GGG.Pauschalgebuehr
 import AustrianLawLean.GGG.Gebuehrenfreiheit
 import AustrianLawLean.GGG.Streitgenossen
+import AustrianLawLean.GGG.TarifAusserstreit
+import AustrianLawLean.GGG.TarifGrundbuch
+import AustrianLawLean.GGG.TarifBeglaubigung
 import AustrianLawLean.GGG.Zahlungspflicht
 import AustrianLawLean.JN.Delegation
 import AustrianLawLean.JN.Zustaendigkeitsdauer
@@ -204,6 +207,39 @@ open GGG.Streitgenossen in
 theorem ggg_frage_drei_klaeger :
     zuschlag 1 43600 ⟨3, 1, true⟩ false ⟨2026, 12, 24⟩ = .betrag 6540 ∧ 43600 + 6540 = 50140 ∧
     GGG.Zahlungspflicht.ungeteilteHandBetrag 3 50140 = some 50140 := by
+  decide
+
+/-! ## Scheidung, Grundbuch und Beglaubigung bei Gericht -/
+
+open GGG.TarifAusserstreit in
+/-- **Frage:** Was kostet bei Gericht eine einvernehmliche Scheidung?
+    **Antwort:** Für beide zusammen 812 Euro: 406 Euro für den Antrag und 406 Euro für die Vereinbarung. Geht es darin auch um eine
+    Liegenschaft, sind es 1 015 Euro, und die Gebühr für die Eintragung im Grundbuch kommt dazu (Stand Dezember 2026). Wer
+    höchstens 6 430 Euro Vermögen und 19 293 Euro Einkünfte im Jahr hat, zahlt auf Antrag nichts. -/
+theorem ggg_frage_einvernehmliche_scheidung :
+    scheidung ⟨false, false⟩ true false ⟨2026, 12, 24⟩ = some 81200 ∧
+    scheidung ⟨false, false⟩ true true ⟨2026, 12, 24⟩ = some 101500 ∧
+    einkommensschwachFrei true 643000 1929300 ⟨2026, 12, 24⟩ = some true := by
+  decide
+
+open GGG.TarifGrundbuch in
+/-- **Frage:** Was kostet ein Grundbuchsauszug?
+    **Antwort:** Die Abfrage einer Einlage kostet 4,89 Euro, ein Anbieter kann einen Zuschlag verlangen; den Auszug bei Gericht
+    bekommen Sie für 19 Euro (Stand Dezember 2026). Seit 1. Oktober 2026 ist die Abfrage kostenlos, wenn Sie über JustizOnline
+    Ihre eigene Einlage abfragen. -/
+theorem ggg_frage_grundbuchsauszug :
+    abfrage .vollabfrage ⟨.uebermittlungsstelle, false⟩ 1 ⟨2026, 12, 24⟩ = some 489 ∧
+    abfrage .auszugHauptbuch ⟨.uebermittlungsstelle, false⟩ 1 ⟨2026, 12, 24⟩ = some 1900 ∧
+    abfrage .vollabfrage ⟨.justizOnline, true⟩ 1 ⟨2026, 12, 24⟩ = some 0 := by
+  decide
+
+open GGG.TarifBeglaubigung in
+/-- **Frage:** Ich lasse bei Gericht meine Unterschrift auf einer Urkunde über 1 000 Euro beglaubigen. Was kostet das?
+    **Antwort:** 43 Euro: 19 Euro nach dem Wert und 24 Euro Zusatzgebühr (Stand Dezember 2026). Beim Notar gelten andere
+    Tarife. -/
+theorem ggg_frage_beglaubigung :
+    jeUnterschrift (some 100000) ⟨2026, 12, 24⟩ = some 1900 ∧
+    unterschriften 1 false (some 100000) ⟨2026, 12, 24⟩ = some 4300 := by
   decide
 
 end AustrianLawLean.Fragen.Zivilprozess

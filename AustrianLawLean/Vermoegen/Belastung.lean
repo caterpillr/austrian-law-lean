@@ -400,10 +400,11 @@ theorem erben_nie_mehr_grest_als_kaufen (w g v : Nat) (vh : GGG.Eintragungsgebue
 theorem familie_nie_mehr_eintragung (wert ew : Nat) :
     GGG.Eintragungsgebuehr.eigentum (GGG.Eintragungsgebuehr.bemessung wert ew true) ≤
       GGG.Eintragungsgebuehr.eigentum (GGG.Eintragungsgebuehr.bemessung wert ew false) := by
-  have h := (GGG.Eintragungsgebuehr.beguenstigt_nie_teurer wert ew true).2
-  simp only [GGG.Eintragungsgebuehr.eigentum, GGG.Eintragungsgebuehr.bemessung] at h ⊢
-  simp
-  omega
+  have h : GGG.Eintragungsgebuehr.bemessung wert ew true ≤ GGG.Eintragungsgebuehr.bemessung wert ew false :=
+    (GGG.Eintragungsgebuehr.beguenstigt_nie_teurer wert ew true).1
+  unfold GGG.Eintragungsgebuehr.eigentum GGG.TarifBetraege.anteil
+  exact Nat.mul_le_mul_right _ (Nat.div_le_div_right (Nat.add_le_add_right
+    (Nat.mul_le_mul_right _ (Nat.div_le_div_right (Nat.add_le_add_right h _))) _))
 
 /-- Befund (§ 1 BWAG): Bei gleichem Einheitswert von mindestens 14 601 Euro und ohne Befreiungen ist die
     Bodenwertabgabe des unbebauten Grundstücks positiv und die des bebauten null; die Zeile der
