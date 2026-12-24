@@ -9,7 +9,7 @@ import AustrianLawLean.UGB.WirkungenUebergabeLadescheins
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 647 (`NOR12022182`), § 648 (`NOR12022183`), § 649 (`NOR12022184`), § 650 (`NOR12022185`), § 651 (`NOR12022186`), § 652 (`NOR12022187`), § 653 (`NOR12022188`), § 654 (`NOR12022189`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘; Gegenstück zum Ladeschein der Landfracht (§§ 444 bis 450). §§ 647 bis 654 stehen laut RIS seit 1. 1. 1940 in Kraft (zuletzt geändert durch dRGBl. I S 2501/1939); eine frühere Fassung ist nicht gespeichert. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, kaum ein praktischer Anwendungsfall. Wo der Text schweigt, ist das Ergebnis `offen`.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘; Gegenstück zum Ladeschein der Landfracht (§§ 444 bis 450). §§ 647 bis 654 stehen laut RIS seit 1. 1. 1940 in Kraft (zuletzt geändert durch dRGBl. I S 2501/1939); eine frühere Fassung ist nicht gespeichert. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w. Wo der Text schweigt, ist das Ergebnis `offen`.
 
 Zitate:
 * **§ 647 UGB:**

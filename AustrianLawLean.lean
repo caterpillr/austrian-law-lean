@@ -3665,6 +3665,7 @@ import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
 import AustrianLawLean.UGB.EntschaedigungBetreibungskosten
+import AustrianLawLean.UGB.ErsatzHoeheHoechstbetrag
 import AustrianLawLean.UGB.FautfrachtTeilladungStueckgueter
 import AustrianLawLean.UGB.FautfrachtZusammengesetzteReisen
 import AustrianLawLean.UGB.Firma
@@ -3676,6 +3677,7 @@ import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 import AustrianLawLean.UGB.FrachtvertragZufall
+import AustrianLawLean.UGB.FreizeichnungsverbotVerfrachter
 import AustrianLawLean.UGB.Geschaeftsbriefe
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UGB.Gesetzeskopf
@@ -3685,6 +3687,8 @@ import AustrianLawLean.UGB.GueterAngabenGefaehrlicheGueter
 import AustrianLawLean.UGB.HaftsummeTodKomplementaer
 import AustrianLawLean.UGB.HaftungGehilfenFolgefrachtfuehrer
 import AustrianLawLean.UGB.HandlungsvollmachtLaden
+import AustrianLawLean.UGB.HavereiEinordnung
+import AustrianLawLean.UGB.HavereiSchadensberechnung
 import AustrianLawLean.UGB.Investitionsersatz
 import AustrianLawLean.UGB.Jahresabschluss
 import AustrianLawLean.UGB.JahresabschlussGliederung
@@ -3695,6 +3699,7 @@ import AustrianLawLean.UGB.KommissionSelbsteintritt
 import AustrianLawLean.UGB.Kommissionsgeschaeft
 import AustrianLawLean.UGB.KonnossementAuslieferung
 import AustrianLawLean.UGB.KonnossementAusstellung
+import AustrianLawLean.UGB.KonnossementBeweisFrachtmenge
 import AustrianLawLean.UGB.KonsolidierteNachhaltigkeitsberichterstattung
 import AustrianLawLean.UGB.KonsolidierungZusammenfassung
 import AustrianLawLean.UGB.KonzernabschlussInhalt
@@ -3752,6 +3757,8 @@ import AustrianLawLean.UGB.Speditionsgeschaeft
 import AustrianLawLean.UGB.StilleGesellschaft
 import AustrianLawLean.UGB.StilleGesellschaftBeendigung
 import AustrianLawLean.UGB.StilleGesellschaftEinlageGewinn
+import AustrianLawLean.UGB.UeberfahrtsgeldRuecktritt
+import AustrianLawLean.UGB.UeberfahrtUnterkunftReisegut
 import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
 import AustrianLawLean.UGB.UmladungVerdeckLadezeit
 import AustrianLawLean.UGB.UmlaufvermoegenWertansaetze

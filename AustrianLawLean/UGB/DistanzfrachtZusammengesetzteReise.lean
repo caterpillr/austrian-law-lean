@@ -8,7 +8,7 @@ import AustrianLawLean.UGB.FrachtvertragZufall
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, UGB (Gesetzesnummer `10001702`): § 630 (`NOR12022164`), § 631 (`NOR12022165`), § 632 (`NOR12022166`), § 634 (`NOR12022168`), § 640 (`NOR12022175`).
 
-Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an das Ende des Frachtvertrags durch Zufall. Alle genannten Paragraphen stehen laut RIS seit 1. 3. 1939 in Kraft; eine frühere Fassung ist nicht gespeichert. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, kaum ein praktischer Anwendungsfall. Wo der Text schweigt, ist das Ergebnis `offen` oder es gibt keinen Betrag.
+Fünftes Buch ‚Seehandel‘, Vierter Abschnitt ‚Frachtgeschäft zur Beförderung von Gütern‘, im Anschluss an das Ende des Frachtvertrags durch Zufall. Alle genannten Paragraphen stehen laut RIS seit 1. 3. 1939 in Kraft; eine frühere Fassung ist nicht gespeichert. **Vorrang:** Die Hamburger Regeln (BGBl. Nr. 836/1993, für Österreich in Kraft seit 1. 8. 1994) gehen in ihrem Anwendungsbereich (Art. 2) vor. **Geltung:** Es gilt, was im Kopf des Moduls zu den Allgemeinen Vorschriften des Seehandels (Paket 10) belegt ist: formell geltendes Recht, selten angewendet, so in OGH 7Ob116/17k, 7Ob212/10t und 6Ob295/98w. Wo der Text schweigt, ist das Ergebnis `offen` oder es gibt keinen Betrag.
 
 Zitate:
 * **§ 630 UGB:**
