@@ -184,7 +184,7 @@ def richtigesFristende (e : UmlaufEntwurf) : Option Ende := e.anschlag.map (antr
 /-- § 24 Abs 5 Satz 4: Ist das genannte Ende der Frist richtig? `ja`, wenn es der feststehende letzte Tag ist;
     `offen`, wenn es der unverschobene Monatstag ist, den ein freier Tag verschiebt (ob das genügt, sagt das Gesetz
     nicht; **Lesart**), oder einer der beiden möglichen letzten Tage bei offenem Karfreitag; sonst `nein`, auch wenn
-    nichts genannt ist. Ohne Anschlag gibt es kein Ende zu nennen (`ja`; der Mangel ist `keinAnschlag`). -/
+    nichts oder ein Datum genannt ist, das es nicht gibt (etwa der 29. Februar 2027). Ohne Anschlag gibt es kein Ende zu nennen (`ja`; der Mangel ist `keinAnschlag`). -/
 def fristendeRichtig (e : UmlaufEntwurf) : Wertung :=
   match e.anschlag with
   | none => .ja
@@ -193,7 +193,8 @@ def fristendeRichtig (e : UmlaufEntwurf) : Wertung :=
     | none => .nein
     | some g =>
       let ende := antragsfristEnde argKalender a 1
-      if ende = .am (Datum.toTag g) then .ja
+      if Datum.ofTag (Datum.toTag g) ≠ g then .nein
+      else if ende = .am (Datum.toTag g) then .ja
       else if Datum.toTag g = Datum.toTag (a.fristende 1) ∨ Datum.toTag g = ende.frueh ∨ Datum.toTag g = ende.spaet then .offen
       else .nein
 
@@ -268,7 +269,7 @@ theorem gegenbeispiel_knapper_vorschlag :
       = .anfechtbar [.keineInformationMehrheitsregeln, .keinHinweisSchweigen] ∧
     pruefe { musterUmlaufbeschluss with hinweisSchweigenVerhindertNicht := false }
       = .anfechtbar [.keinHinweisSchweigen] := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Gegenbeispiel 2 (einer wurde vergessen): Ein Wohnungseigentümer hat den Stimmzettel nie
     erhalten; die übrigen 19 haben mit 620 Ja und 80 Nein abgestimmt. Ist der Beschluss gefasst?
@@ -279,7 +280,7 @@ theorem gegenbeispiel_knapper_vorschlag :
     Erklärung gebunden. -/
 theorem gegenbeispiel_einer_vergessen :
     pruefe { musterUmlaufbeschluss with alleHabenGelegenheit := false } = .nochNichtWirksam := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Gegenbeispiel 3 (Mehrheit fehlt): 300 Ja, 400 Nein, 300 Schweigen von 1000 Anteilen.
     Oder: 300 Ja, 100 Nein, 600 Schweigen. Sind die Beschlüsse gefasst?
@@ -292,7 +293,7 @@ theorem gegenbeispiel_mehrheit_fehlt :
     pruefe { musterUmlaufbeschluss with ja := 300, nein := 400 } = .anfechtbar [.mehrheitFehlt] ∧
     pruefe { musterUmlaufbeschluss with ja := 300, nein := 100 } = .anfechtbar [.mehrheitFehlt] ∧
     pruefe { musterUmlaufbeschluss with ja := 334, nein := 100 } = .ordnungsgemaess := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Gegenbeispiel 4 (nur per Post): Das Ergebnis wird allen Wohnungseigentümern übersandt, aber
     nicht im Haus angeschlagen. Ab wann läuft die Anfechtungsfrist?
@@ -303,37 +304,40 @@ theorem gegenbeispiel_nur_per_post :
     pruefe { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none }
       = .anfechtbar [.keinAnschlag] ∧
     anfechtungsfristEnde { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none } = none := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Gegenbeispiel 5 (Übersendung ohne Fristhinweis): Das übersendete Beschlussergebnis enthält
     keinen Hinweis, dass der Anschlag für den Fristbeginn maßgeblich ist, und nennt weder den Tag des
     Anschlags noch das Fristende. Welche Mängel gibt es?
     **Antwort:** Drei: `.hinweisAnschlagFehlt`, `.tagDesAnschlagsFehlt` und `.fristendeFehltOderFalsch`
     (§ 24 Abs 5 Satz 4 WEG). Den Lauf der Frist ändert das nach OGH 5 Ob 183/24h (RS0135296) nicht: Sie
-    beginnt mit dem tatsächlichen Anschlag, auf eine unrichtige Fristberechnung des Verwalters kommt es nicht an. -/
+    beginnt mit dem tatsächlichen Anschlag; eine unterlassene oder unrichtige Angabe des Tags des Anschlags ändert
+    den Fristenlauf nicht (Rn 37), auf eine unrichtige Fristberechnung des Verwalters kommt es nicht an. -/
 theorem gegenbeispiel_ohne_fristhinweis :
     pruefe { musterUmlaufbeschluss with hinweisAnschlagMassgeblich := false, tagDesAnschlagsGenannt := false, fristendeGenannt := none }
       = .anfechtbar [.hinweisAnschlagFehlt, .tagDesAnschlagsFehlt, .fristendeFehltOderFalsch] := by
-  decide
+  decide +kernel
 
 /-- **Frage:** Gegenbeispiel 6 (falsches Fristende): Bei Anschlag am 31. Jänner 2027 wird als Fristende der
     3. März genannt, oder bei Anschlag am 10. Februar der 10. April. Ist das richtig?
     **Antwort:** Nein. Die Frist beträgt einen Monat ab Anschlag (§ 24 Abs 6 WEG). Bei Anschlag am 10. Februar
     endet sie am 10. März, bei Anschlag am 31. Jänner rechnerisch am 28. Februar 2027; das ist ein Sonntag, das
-    Ende ist der Montag, 1. März (§ 903 ABGB, Art 5 EuFrÜb). Jedes andere genannte Datum ist der Mangel
-    `.fristendeFehltOderFalsch`. -/
+    Ende ist der Montag, 1. März (§ 903 ABGB, Art 5 EuFrÜb). Der 10. April, der 3. März und ein Datum, das es
+    nicht gibt, sind der Mangel `.fristendeFehltOderFalsch`; zum 28. Februar siehe `fristende_am_sonntag_offen`. -/
 theorem gegenbeispiel_falsches_fristende :
     pruefe { musterUmlaufbeschluss with fristendeGenannt := some ⟨2027, 4, 10⟩ }
       = .anfechtbar [.fristendeFehltOderFalsch] ∧
     pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 3, 3⟩ }
       = .anfechtbar [.fristendeFehltOderFalsch] ∧
     pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 3, 1⟩ }
-      = .ordnungsgemaess := by
+      = .ordnungsgemaess ∧
+    pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 2, 29⟩ }
+      = .anfechtbar [.fristendeFehltOderFalsch] := by
   decide +kernel
 
 /-- **Frage:** Am 31. Jänner 2027 wurde angeschlagen und in der Bekanntmachung steht „28. Februar 2027“ als Ende
     der Frist. Ist das ein Mangel?
-    **Antwort:** Offen. Der 28. Februar ist der Monatstag, aber ein Sonntag; die Klage ist noch am Montag, 1. März
+    **Antwort:** Offen. Der 28. Februar ist der Monatstag, aber ein Sonntag; der Antrag ist noch am Montag, 1. März
     rechtzeitig (§ 903 ABGB, Art 5 EuFrÜb). Ob § 24 Abs 5 Satz 4 WEG mit dem Wort ‚Ende‘ („das sich daraus
     ergebende Ende der Frist“)
     den verschobenen Tag verlangt, sagt das Gesetz nicht; eine Entscheidung dazu ist nicht bekannt. -/
@@ -364,7 +368,7 @@ theorem gegenbeispiel_vollmacht_und_eigene_sache :
     pruefe { musterUmlaufbeschluss with vertretungen := [{ vollmachtAlterMonate := 48, nachtraeglichGenehmigt := true }] }
       = .ordnungsgemaess ∧
     pruefe { musterUmlaufbeschluss with stimmrechtBeachtet := false } = .anfechtbar [.stimmrechtMissachtet] := by
-  decide
+  decide +kernel
 
 /-! ## Allgemeine Sätze -/
 
@@ -397,7 +401,7 @@ theorem befunde_erreichbar :
     pruefe musterUmlaufbeschluss = .ordnungsgemaess ∧
     pruefe { musterUmlaufbeschluss with alleHabenGelegenheit := false } = .nochNichtWirksam ∧
     pruefe { musterUmlaufbeschluss with uebersandt := false } = .anfechtbar [.keineUebersendung] := by
-  decide
+  decide +kernel
 
 /-! ## Der Prüfbericht als Text
 
@@ -469,7 +473,11 @@ def bericht (titel : String) (e : UmlaufEntwurf) : String :=
      s!"Anteile: {e.gesamt} insgesamt, {e.ja} Ja, {e.nein} Nein.",
      frist,
      s!"Ergebnis: {ergebnis}."]
-  String.intercalate "\n" (kopf ++ [""] ++ (ms.zipIdx.map fun (m, i) => mangelBlock (i + 1) m ++ "\n") ++
+  let hinweis :=
+    if !ms.isEmpty ∧ fristendeRichtig e = .offen then
+      ["Offen ist außerdem, ob das genannte Ende der Anfechtungsfrist genügt (§ 24 Abs 5 Satz 4 WEG).", ""]
+    else []
+  String.intercalate "\n" (kopf ++ [""] ++ hinweis ++ (ms.zipIdx.map fun (m, i) => mangelBlock (i + 1) m ++ "\n") ++
     ["Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet."])
 
 /-! ## Der erfundene Umlaufbeschluss mit Mängeln -/
@@ -492,7 +500,7 @@ theorem beispiel_entwurf_maengel :
     pruefe beispielEntwurf =
       .anfechtbar [.keineInformationMehrheitsregeln, .keinHinweisSchweigen, .vertretungUnwirksam, .mehrheitFehlt,
         .hinweisAnschlagFehlt, .fristendeFehltOderFalsch] := by
-  decide
+  decide +kernel
 
 /-- Ohne Anschlag ist das der einzige Mangel (`keinAnschlag`); mit Missachtung des Stimmrechtsausschlusses, ohne Übersendung
     und ohne Nennung des Tags des Anschlags sind es diese drei Mängel. Mit `beispiel_entwurf_maengel` kommt jede Art von Mangel
@@ -501,7 +509,7 @@ theorem beispiel_uebrige_maengel :
     pruefe { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none } = .anfechtbar [.keinAnschlag] ∧
     pruefe { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false, tagDesAnschlagsGenannt := false } =
       .anfechtbar [.stimmrechtMissachtet, .keineUebersendung, .tagDesAnschlagsFehlt] := by
-  decide
+  decide +kernel
 
 /-- Ein Tag mit ausgeschriebenem Monat, österreichisch „10. Februar 2027“ (der Bericht oben schreibt dagegen
     „10. 2. 2027“, `tagText`). Eine ungültige Monatsnummer bleibt eine Zahl. -/

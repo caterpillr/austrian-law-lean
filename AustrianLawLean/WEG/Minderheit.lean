@@ -239,17 +239,35 @@ theorem frist_verlaengert_sich :
     aufhebungsantragRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = .nein ∧
     aufhebungsantragRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja := by decide +kernel
 
-/-- Die Frist für Verständigte endet nie später als die für Nichtverständigte: Ist der Antrag bis zum rechnerischen
-    Tag der drei Monate gestellt, ist er auch unverständigt in der Frist. -/
-theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hv : a.hoechstens h = true)
-    (ht : Datum.toTag h ≤ Datum.toTag (a.fristende 3))
-    (hm : Datum.toTag (a.fristende 3) ≤ Datum.toTag (a.fristende 6)) :
-    aufhebungsantragRechtzeitig false a h k = .ja :=
-  antrag_bis_rechnerisch_rechtzeitig _ _ _ _ hv (Nat.le_trans ht hm)
+/-- Die Frist für Verständigte endet nie später als die für Nichtverständigte: Wer verständigt in der Frist ist, wäre es
+    auch unverständigt (für gültige Tage ab 2000, in jedem Kalender). -/
+theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.gueltig = true) (h2000 : 2000 ≤ a.jahr)
+    (hja : aufhebungsantragRechtzeitig true a h k = .ja) : aufhebungsantragRechtzeitig false a h k = .ja := by
+  unfold aufhebungsantragRechtzeitig antragInFrist at hja ⊢
+  cases hv : a.hoechstens h with
+  | false => simp [hv] at hja
+  | true =>
+    simp only [hv, ite_true] at hja ⊢
+    have hle : Datum.toTag h ≤ (antragsfristEnde k a (fristMonateP29 true)).frueh := by
+      revert hja
+      cases antragsfristEnde k a (fristMonateP29 true) with
+      | am t =>
+        simp only [Ende.rechtzeitig, Ende.frueh]
+        by_cases ht : Datum.toTag h ≤ t
+        · intro _; exact ht
+        · simp [Wertung.ofBool, ht]
+      | offen f s =>
+        simp only [Ende.rechtzeitig, Ende.frueh]
+        split
+        · intro _; assumption
+        · split <;> simp
+    have hm := (Grundlagen.Fristende.ende_mono Regel.zivilrecht k _ _
+      (Grundlagen.Datum.plusMonate_mono_monate a 3 6 hg h2000 (by omega))).1
+    exact Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans hle hm)
 
 /-- Anwendung: Anschlag am 15. März 2027, Antrag am 14. Juni. -/
 example : aufhebungsantragRechtzeitig false ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ = .ja :=
-  verstaendigt_hat_nie_mehr_zeit _ _ _ (by decide) (by decide +kernel) (by decide +kernel)
+  verstaendigt_hat_nie_mehr_zeit _ _ _ (by decide) (by decide) (by decide +kernel)
 
 /-! ## Aufhebung eines Beschlusses der außerordentlichen Verwaltung (§ 29 Abs 2 bis 4) -/
 
