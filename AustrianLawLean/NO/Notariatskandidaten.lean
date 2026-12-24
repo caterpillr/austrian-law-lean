@@ -53,6 +53,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §117‘: 2 Treffer, gelesen.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p117/abs2/satz2: Die Voraussetzungen der Eintragung stehen anderswo; gerechnet wird, ob eingetragen ist.
 * @nicht-modelliert p117/abs1/satz1: Möglichkeit der Heranbildung, ohne Voraussetzungen.
 * @nicht-modelliert p117/abs1/satz2: Geldwäsche-Schulung in angemessenem Verhältnis, ohne Rechenregel.
 * @nicht-modelliert p117/abs1/satz3: Inhalt der Schulung.
@@ -74,7 +75,6 @@ open AustrianLawLean.NO.Wirkungskreis (abFassung)
 /-- **§ 117 Abs 2 bis 3:** Ist der Angestellte Notariatskandidat? Nur wenn eingetragen, vom Tag des Einlangens der Anzeige,
     frühestens vom Tag des Beginns der Tätigkeit.
     * @key p117/abs2/satz1
-    * @key p117/abs2/satz2
     * @key p117/abs3 -/
 def kandidatAb117 (eingetragen : Bool) (anzeigeEingelangt taetigkeitsBeginn tag : Datum) : Option Ausgang :=
   abFassung ⟨2017, 1, 1⟩ tag

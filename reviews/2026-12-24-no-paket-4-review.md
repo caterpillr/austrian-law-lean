@@ -198,3 +198,49 @@ Kein Bau, kein Gate, keine Mutation; die Befunde sind am Code von Hand nachvollz
 ## Zahl je Klasse
 
 Klasse 1: 3. Klasse 2: 9. Klasse 3: 4. Klasse 4: 6.
+
+## Erledigung
+
+Alle 22 Befunde wurden am Normtext nachgeprüft; alle tragen und sind behoben.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `einsichtTestament`: Der Machthaber mit Spezialvollmacht hat zu Lebzeiten Einsicht (§ 95 Abs 2). |
+| 2 | Die Abreden zu Ausfertigungen (§ 93 Abs 1) und zu Abschriften (§ 95 Abs 1) sind getrennte Eingaben (`no_abreden_getrennt`). Die Tabelle Urkundenart × Form × Person steht in zwei Sätzen (zu Lebzeiten, nach der Übernahme). |
+| 3 | `dreiTage103` und `fristEnde108` rechnen nach Art 5 EuFrÜb (`Regel.zivilrecht`), Karfreitag offen; bei einer Frist des Übergebers § 903 ABGB samt abweichender Vereinbarung. Grenztests für Samstag, Sonntag, Feiertag, Karfreitag; Antwort zum Geld geändert. |
+| 4 | Zugriff der Notariatskammer außerhalb der Aufsicht: `ausgeschlossen`. |
+| 5 | Nach dem Tod: Dritte ohne Zustimmung und Interesse ausgeschlossen, Rechtsnachfolger bei Abschriften und Einsicht in den Notariatsakt nach der Übernahme berechtigt; Rechtsnachfolge ist dreiwertige Eingabe; § 152 Abs 2 AußStrG angeschlossen. Ausfertigungen, Protokolle und übergebene Anordnungen bleiben offen. |
+| 6 | Zeugenaussage `ausgeschlossen` (RS0040441), vor der Prüfung der Wirkungen. |
+| 7 | Die Bestätigung nach § 88 Abs 5 Satz 2 verlangt die Herstellung durch den Notar oder unter seiner Aufsicht auf seiner Anlage. |
+| 8 | Unterfertigung durch den Notar und Unterzeichnung nach § 82 Abs 2 (über `NO.Beglaubigungen.unterfertigung82`) bei §§ 88 und 106. |
+| 9 | `aenderungBekanntgegeben109a`. |
+| 10 | Beschwerde nach § 95 Abs 3, Rekursausschluss nach § 93 Abs 4 und die Verständigung sowie Übergabe nach § 110a Abs 4 werden gerechnet. |
+| 11 | Bereithalten für die nächste Revision ist Voraussetzung. |
+| 12 | `anbietenLandesarchiv110a` rechnet gemeinsam mit Abs 1; ‚abweichend‘ ändert nur den Empfänger. |
+| 13 | `no_register_ausnahmen_stimmen` erfasst auch § 82 Abs 5; der Kommentar ist auf das Verglichene eingeschränkt. |
+| 14 | `ortRichtig93` und `erledigungRichtig93` getrennt. |
+| 15 | Die reinen Weitergaben sind in gerechnete Regeln aufgenommen (`uebernahmeGehoerig105`, `erlagOrdentlich108`, `folgenDerBewilligung93`, `folgenDerVerfuegungsmacht110a`). |
+| 16 | Die drei @key ohne Rechnung sind `@nicht-modelliert`. |
+| 17 bis 19 | Die drei Antworten neu: nur Notariatsakt; Kopie, Vollmacht und Verlassenschaftsverfahren beim Testament; Treuhandschaft zuerst beim Geld. |
+| 20 | § 189 Abs 22 im Modulkopf und im Bestand unter `stand/`. |
+| 21 | ‚Wohnung oder Kanzlei‘ ist Eingabe. |
+| 22 | `wertAngabeGehoerig113` (ab 1. 1. 2025); § 116 Abs 1 als Führungspflichten begründet. |
+
+Treuhandrichtlinie: Punkt 1.7 der THR 1999 (Fassungen vom 23. April 2026 und 18. Oktober 2024) gelesen; der Mindestbetrag steht dort nicht.
+
+**Offen:** nach dem Tod der Empfänger von Ausfertigungen sowie von Beurkundungen und Abschriften aus Protokollen und übergebenen Anordnungen; zu Lebzeiten die Einsicht für den übrigen Kreis des § 95 Abs 2 und für Dritte mit Interesse; der Mindestbetrag der geringfügigen Treuhandschaft.
+
+**Mutation** (`tools/mutiere.py -j 1`, die geänderten Module; `Notariatskandidaten` nur in Kommentaren geändert):
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+|---|---|---|---|---|
+| `Herausgabe` | 307 | 275 | 263 | 12 |
+| `Ausfertigung` | 90 | 88 | 85 | 3 |
+| `TatsaechlicheVorgaenge` | 123 | 119 | 112 | 7 |
+| `Uebernahme` | 103 | 95 | 93 | 2 |
+| `Aktenverwahrung` | 149 | 145 | 141 | 4 |
+| `NotarTreuhand` | 103 | 101 | 101 | 0 |
+| `Geschaeftsregister` | 72 | 71 | 71 | 0 |
+| Summe | 947 | 894 | 866 | 28 |
+
+Die 28 Überlebenden: 4 vertauschte Argumente von `Wertung.und` oder `&&` (gleichwertig); 6 Abschrift-Schalter in `herausgabe` bei Protokollen und übergebenen Anordnungen (gleichwertig, weil er ohne Notariatsakt nichts bewirkt); 2 Karfreitag-Werte in `fristEnde108` (gleichwertig); 16 an Testdaten (`niemand`, `personen`, `zeile`, `selbstUnterschrieben`, `ordentlich`, `klein`, `gespeichert2015`), keine Rechtsregel. Kein gültiger Mutant für `urkundenkraft100`.

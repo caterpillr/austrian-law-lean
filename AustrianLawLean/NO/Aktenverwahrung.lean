@@ -40,11 +40,14 @@ Eine Entscheidung zur Auslegung der §§ 110 bis 110b wurde nicht gefunden.
 ## Spannungen
 
 **Wortlautfragen:**
-* § 110 Abs 3 Satz 4 bindet den Auftrag der Notariatskammer an die standesrechtliche Aufsicht; § 49 Abs 2 (`NotariatsurkundeForm.zugriffErlaubt49`) nennt diese Einschränkung nicht. Ein Auftrag außerhalb der Aufsicht ist hier offen.
+* § 110 Abs 3 Satz 4 bindet den Auftrag der Notariatskammer an die standesrechtliche Aufsicht; § 49 Abs 2 (`NotariatsurkundeForm.zugriffErlaubt49`) nennt diese Einschränkung nicht. Beide Sätze erlauben den Zugriff ‚nur‘ in den genannten Fällen; ein Auftrag außerhalb der Aufsicht ist darum ausgeschlossen (`Aktenverwahrung.zugriffErlaubt110`).
+* § 110a Abs 3 sagt ‚abweichend von Abs. 1‘. Das Modell liest das als anderen Empfänger (Landesarchiv statt Staatsarchiv), mit Stichtag, 30 Jahren und längerer Verwahrung aus Abs 1 (`Aktenverwahrung.anbietenLandesarchiv110a`).
 * § 110a Abs 5 setzt die Speicherung ‚gemäß § 110 Abs. 3‘ voraus; für Urkunden ohne Speicherung sagt Abs 5 nichts.
 
 ## Befunde
 
+* **Kein Zugriff außerhalb der Aufsicht:** Die Notariatskammer bekommt die gespeicherten Urkunden nur im Rahmen ihrer Aufsicht (`no_zugriff_beispiele`).
+* **Landesarchiv:** Auch dorthin geht nur, was der Notar dem Staatsarchiv anbieten dürfte (`no_archiv_beispiele`).
 * **Zwei Stichtage beim Archiv:** Nach 30 Jahren anbieten kann der Notar nur Urkunden vor dem 1. 7. 2007; nach zehn Jahren vernichten nur solche, die nach dem 31. 12. 1999 errichtet und gespeichert sind oder nachträglich gespeichert werden (`no_archiv_beispiele`, `no_vernichtung_beispiele`).
 
 ## Annahmen
@@ -52,16 +55,10 @@ Eine Entscheidung zur Auslegung der §§ 110 bis 110b wurde nicht gefunden.
 * Fristen nach Jahren laufen bis zum gleich bezeichneten Tag; ‚nach Ablauf‘ heißt ab dem Folgetag.
 * Ob besonderer Inhalt, Regelung oder Vereinbarung eine längere Verwahrung erfordern, ist Wertung.
 
-## Nicht modelliert
-
-* @nicht-modelliert p110a/abs4/satz1: Verständigung durch den Präsidenten des Landesgerichts, ohne Rechenregel.
-* @nicht-modelliert p110a/abs4/satz2: Abordnung eines Kollegiumsmitglieds und Protokoll bei der Übergabe.
-* @nicht-modelliert p110a/abs4/satz3: Überstellung an das Archiv durch die Kammer.
-
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 110 bis 110b NO (Aktenverwahrung, Zugriff, Staats- und Landesarchiv, Vernichtung, fehlende Urschrift) | `no_zugriff_beispiele`, `no_archiv_beispiele`, `no_vernichtung_beispiele`, `no_wiederherstellen_beispiele`, `no_aktenverwahrung_fassungen_beispiele`
+-- Modultabelle: §§ 110 bis 110b NO (Aktenverwahrung, Zugriff, Staats- und Landesarchiv, Vernichtung, fehlende Urschrift) | `no_zugriff_beispiele`, `no_archiv_beispiele`, `no_landesarchiv_beispiele`, `no_vernichtung_beispiele`, `no_wiederherstellen_beispiele`, `no_aktenverwahrung_fassungen_beispiele`
 
 namespace AustrianLawLean.NO.Aktenverwahrung
 
@@ -72,10 +69,10 @@ open AustrianLawLean.NO.Wirkungskreis (abFassung)
 
 /-! ## § 110 -/
 
-/-- **§ 110 Abs 1:** Geordnet nach Geschäftszahl, an sicherem und trockenem Ort unter Sperre.
+/-- **§ 110 Abs 1:** Geordnet nach Geschäftszahl, an einem sicheren und trockenen Ort seiner Wohnung oder Kanzlei unter Sperre.
     * @key p110/abs1 -/
-def verwahrungGehoerig110 (stichtag : Datum) (geordnetNachZahl sicherUndTrocken unterSperre : Bool) : Option Bool :=
-  abFassung ⟨2007, 7, 1⟩ stichtag (geordnetNachZahl && sicherUndTrocken && unterSperre)
+def verwahrungGehoerig110 (stichtag : Datum) (geordnetNachZahl sicherUndTrocken inWohnungOderKanzlei unterSperre : Bool) : Option Bool :=
+  abFassung ⟨2007, 7, 1⟩ stichtag (geordnetNachZahl && sicherUndTrocken && inWohnungOderKanzlei && unterSperre)
 
 /-- **§ 110 Abs 2:** Bei zwei Notaren verwahrt die Urschrift, wer die Verhandlung geleitet hat.
     * @key p110/abs2 -/
@@ -114,8 +111,7 @@ def zugriffErlaubt110 (stichtag : Datum) (z : Zugriff110) : Option Ausgang :=
   abFassung ⟨2007, 7, 1⟩ stichtag
     (match z with
      | .gesetzlicherFall | .gerichtlicherAuftragAnGericht | .kammerImRahmenDerAufsicht => .besteht
-     | .kammerAusserhalbDerAufsicht => .offen
-     | .sonstige => .ausgeschlossen)
+     | .kammerAusserhalbDerAufsicht | .sonstige => .ausgeschlossen)
 
 /-! ## § 110a: Archiv und Vernichtung -/
 
@@ -131,22 +127,47 @@ def anbietenStaatsarchiv110a (heute errichtet : Datum) (laengerErforderlich : We
        | .nein => .besteht
        | .offen => .offen)
 
-/-- **§ 110a Abs 2 Satz 1:** Archivgut des Bundes sind die Urkunden, sobald dem Präsidenten des Landesgerichts die Verfügungsmacht
-    eingeräumt ist.
-    * @key p110a/abs2/satz1 -/
-def archivgutDesBundes110a (stichtag : Datum) (verfuegungsmachtEingeraeumt : Bool) : Option Bool :=
-  abFassung ⟨2008, 7, 1⟩ stichtag verfuegungsmachtEingeraeumt
+/-- **§ 110a Abs 2 Satz 1 und Abs 4 Satz 1:** Sobald dem Präsidenten des Landesgerichts die Verfügungsmacht eingeräumt ist: Die
+    Urkunden sind Archivgut des Bundes (erstes Ergebnis), und Notar und Notariatskammer sind von der Übernahme zu verständigen (zweites).
+    * @key p110a/abs2/satz1
+    * @key p110a/abs4/satz1 -/
+def folgenDerVerfuegungsmacht110a (stichtag : Datum) (verfuegungsmachtEingeraeumt : Bool) : Option (Ausgang × Ausgang) :=
+  abFassung ⟨2008, 7, 1⟩ stichtag
+    (if verfuegungsmachtEingeraeumt then (.besteht, .besteht) else (.nichtGeregelt, .nichtGeregelt))
 
 /-- **§ 110a Abs 2 Satz 2:** Läuft die Schutzfrist von 50 Jahren ab der Anbietung noch?
     * @key p110a/abs2/satz2 -/
 def schutzfristLaeuft110a (heute angeboten : Datum) : Option Bool :=
   abFassung ⟨2008, 7, 1⟩ heute (!Datum.lt (angeboten.plusJahre 50) heute)
 
-/-- **§ 110a Abs 3:** Darf abweichend dem Landesarchiv angeboten werden? Bedeutung nicht über ein Bundesland hinaus und schriftliche
-    Verpflichtung zur dauernden Aufbewahrung.
+/-- **§ 110a Abs 3:** Darf dem Landesarchiv statt dem Staatsarchiv angeboten werden? Gelesen als anderer Empfänger: Die Voraussetzungen
+    des Abs 1 gelten mit (`anbietenStaatsarchiv110a`); dazu Bedeutung nicht über ein Bundesland hinaus und schriftliche Verpflichtung zur
+    dauernden Aufbewahrung.
     * @key p110a/abs3 -/
-def anbietenLandesarchiv110a (stichtag : Datum) (nurEinBundesland : Wertung) (schriftlichVerpflichtet : Bool) : Option Wertung :=
-  abFassung ⟨2008, 7, 1⟩ stichtag (Wertung.und nurEinBundesland (Wertung.ofBool schriftlichVerpflichtet))
+def anbietenLandesarchiv110a (heute errichtet : Datum) (laengerErforderlich nurEinBundesland : Wertung) (schriftlichVerpflichtet : Bool) :
+    Option Ausgang :=
+  (anbietenStaatsarchiv110a heute errichtet laengerErforderlich).map fun a =>
+    match a with
+    | .nichtGeregelt => .nichtGeregelt
+    | .ausgeschlossen => .ausgeschlossen
+    | _ =>
+      if !schriftlichVerpflichtet then .ausgeschlossen
+      else match nurEinBundesland with
+        | .nein => .ausgeschlossen
+        | .ja => a
+        | .offen => .offen
+
+/-- **§ 110a Abs 4 Satz 2:** Zur Übergabe ordnet die Kammer ein Kollegiumsmitglied ab, das die Vollständigkeit untersucht, ein Protokoll
+    aufnimmt und es mit den Akten der Kammer vorlegt.
+    * @key p110a/abs4/satz2 -/
+def uebergabeGehoerig110a (stichtag : Datum) (abgeordnet vollstaendigkeitUntersucht protokolliert mitAktenVorgelegt : Bool) : Option Bool :=
+  abFassung ⟨2008, 7, 1⟩ stichtag (abgeordnet && vollstaendigkeitUntersucht && protokolliert && mitAktenVorgelegt)
+
+/-- **§ 110a Abs 4 Satz 3:** Die Kammer überstellt die Akten an das Archiv, nachdem sie ein nötiges Verfahren zur Vervollständigung
+    (§ 110b) veranlasst hat.
+    * @key p110a/abs4/satz3 -/
+def ueberstellungGehoerig110a (stichtag : Datum) (vervollstaendigungNoetig vervollstaendigungVeranlasst ueberstellt : Bool) : Option Bool :=
+  abFassung ⟨2008, 7, 1⟩ stichtag (ueberstellt && (!vervollstaendigungNoetig || vervollstaendigungVeranlasst))
 
 /-- Die Angaben zur Vernichtung. -/
 structure Urkunde110a where
@@ -201,9 +222,11 @@ def protokollUeberVervollstaendigung110b (stichtag : Datum) (vervollstaendigt pr
 theorem no_zugriff_beispiele :
     zugriffErlaubt110 ⟨2026, 12, 24⟩ .gerichtlicherAuftragAnGericht = some .besteht
     ∧ zugriffErlaubt110 ⟨2026, 12, 24⟩ .kammerImRahmenDerAufsicht = some .besteht
-    ∧ zugriffErlaubt110 ⟨2026, 12, 24⟩ .kammerAusserhalbDerAufsicht = some .offen
+    ∧ zugriffErlaubt110 ⟨2026, 12, 24⟩ .kammerAusserhalbDerAufsicht = some .ausgeschlossen
+    ∧ zugriffErlaubt110 ⟨2026, 12, 24⟩ .gesetzlicherFall = some .besteht
     ∧ zugriffErlaubt110 ⟨2026, 12, 24⟩ .sonstige = some .ausgeschlossen
-    ∧ verwahrungGehoerig110 ⟨2026, 12, 24⟩ true true false = some false
+    ∧ verwahrungGehoerig110 ⟨2026, 12, 24⟩ true true true false = some false
+    ∧ verwahrungGehoerig110 ⟨2026, 12, 24⟩ true true false true = some false
     ∧ verwahrtUrschrift110 ⟨2026, 12, 24⟩ true false = some .ausgeschlossen
     ∧ verwahrtUrschrift110 ⟨2026, 12, 24⟩ false false = some .nichtGeregelt
     ∧ speichernPflicht110 ⟨2026, 12, 24⟩ true = some .besteht
@@ -215,11 +238,28 @@ theorem no_archiv_beispiele :
     ∧ anbietenStaatsarchiv110a ⟨2040, 1, 1⟩ ⟨2007, 6, 30⟩ .nein = some .besteht
     ∧ anbietenStaatsarchiv110a ⟨2040, 1, 1⟩ ⟨2007, 7, 1⟩ .nein = some .nichtGeregelt
     ∧ anbietenStaatsarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .offen = some .offen
-    ∧ archivgutDesBundes110a ⟨2026, 12, 24⟩ false = some false
+    ∧ anbietenStaatsarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .ja = some .ausgeschlossen
+    ∧ folgenDerVerfuegungsmacht110a ⟨2026, 12, 24⟩ false = some (.nichtGeregelt, .nichtGeregelt)
+    ∧ folgenDerVerfuegungsmacht110a ⟨2026, 12, 24⟩ true = some (.besteht, .besteht)
     ∧ schutzfristLaeuft110a ⟨2076, 12, 24⟩ ⟨2026, 12, 24⟩ = some true
-    ∧ schutzfristLaeuft110a ⟨2076, 12, 25⟩ ⟨2026, 12, 24⟩ = some false
-    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ .ja false = some .nein
-    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ .ja true = some .ja := by decide
+    ∧ schutzfristLaeuft110a ⟨2076, 12, 25⟩ ⟨2026, 12, 24⟩ = some false := by decide
+
+/-- § 110a Abs 3: nur, was auch dem Staatsarchiv angeboten werden dürfte; eine Urkunde von heute nicht. -/
+theorem no_landesarchiv_beispiele :
+    anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .nein .ja true = some .besteht
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .nein .ja false = some .ausgeschlossen
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .nein .nein true = some .ausgeschlossen
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .nein .offen true = some .offen
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .ja .ja true = some .ausgeschlossen
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1990, 1, 1⟩ .offen .ja true = some .offen
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨2026, 12, 24⟩ .nein .ja true = some .nichtGeregelt
+    ∧ anbietenLandesarchiv110a ⟨2026, 12, 24⟩ ⟨1996, 12, 24⟩ .nein .ja true = some .ausgeschlossen
+    ∧ uebergabeGehoerig110a ⟨2026, 12, 24⟩ true true true true = some true
+    ∧ uebergabeGehoerig110a ⟨2026, 12, 24⟩ true true true false = some false
+    ∧ ueberstellungGehoerig110a ⟨2026, 12, 24⟩ true false true = some false
+    ∧ ueberstellungGehoerig110a ⟨2026, 12, 24⟩ true true true = some true
+    ∧ ueberstellungGehoerig110a ⟨2026, 12, 24⟩ false false true = some true
+    ∧ ueberstellungGehoerig110a ⟨2026, 12, 24⟩ false false false = some false := by decide
 
 /-- Eine gespeicherte Urkunde, deren Geschäftsfall am 10. März 2015 beendet wurde. -/
 def gespeichert2015 : Urkunde110a := ⟨⟨2015, 3, 1⟩, true, false, ⟨2015, 3, 10⟩, .nein⟩
@@ -245,8 +285,8 @@ theorem no_wiederherstellen_beispiele :
 
 /-- Jede Regel rechnet erst ab dem Beginn der gelesenen Fassung; dazu Grenzfälle der Verknüpfungen. -/
 theorem no_aktenverwahrung_fassungen_beispiele :
-    verwahrungGehoerig110 ⟨2007, 6, 30⟩ true true true = none
-    ∧ (verwahrungGehoerig110 ⟨2007, 7, 1⟩ true true true).isSome
+    verwahrungGehoerig110 ⟨2007, 6, 30⟩ true true true true = none
+    ∧ (verwahrungGehoerig110 ⟨2007, 7, 1⟩ true true true true).isSome
     ∧ verwahrtUrschrift110 ⟨2007, 6, 30⟩ true true = none
     ∧ (verwahrtUrschrift110 ⟨2007, 7, 1⟩ true true).isSome
     ∧ speichernPflicht110 ⟨2007, 6, 30⟩ true = none
@@ -257,12 +297,16 @@ theorem no_aktenverwahrung_fassungen_beispiele :
     ∧ (zugriffErlaubt110 ⟨2007, 7, 1⟩ .gesetzlicherFall).isSome
     ∧ anbietenStaatsarchiv110a ⟨2008, 6, 30⟩ ⟨1970, 1, 1⟩ .nein = none
     ∧ (anbietenStaatsarchiv110a ⟨2008, 7, 1⟩ ⟨1970, 1, 1⟩ .nein).isSome
-    ∧ archivgutDesBundes110a ⟨2008, 6, 30⟩ true = none
-    ∧ (archivgutDesBundes110a ⟨2008, 7, 1⟩ true).isSome
+    ∧ folgenDerVerfuegungsmacht110a ⟨2008, 6, 30⟩ true = none
+    ∧ (folgenDerVerfuegungsmacht110a ⟨2008, 7, 1⟩ true).isSome
+    ∧ uebergabeGehoerig110a ⟨2008, 6, 30⟩ true true true true = none
+    ∧ (uebergabeGehoerig110a ⟨2008, 7, 1⟩ true true true true).isSome
+    ∧ ueberstellungGehoerig110a ⟨2008, 6, 30⟩ true true true = none
+    ∧ (ueberstellungGehoerig110a ⟨2008, 7, 1⟩ true true true).isSome
     ∧ schutzfristLaeuft110a ⟨2008, 6, 30⟩ ⟨2000, 1, 1⟩ = none
     ∧ (schutzfristLaeuft110a ⟨2008, 7, 1⟩ ⟨2000, 1, 1⟩).isSome
-    ∧ anbietenLandesarchiv110a ⟨2008, 6, 30⟩ .ja true = none
-    ∧ (anbietenLandesarchiv110a ⟨2008, 7, 1⟩ .ja true).isSome
+    ∧ anbietenLandesarchiv110a ⟨2008, 6, 30⟩ ⟨1970, 1, 1⟩ .nein .ja true = none
+    ∧ (anbietenLandesarchiv110a ⟨2008, 7, 1⟩ ⟨1970, 1, 1⟩ .nein .ja true).isSome
     ∧ vernichtbar110a ⟨2008, 6, 30⟩ gespeichert2015 = none
     ∧ (vernichtbar110a ⟨2008, 7, 1⟩ gespeichert2015).isSome
     ∧ wiederherstellenPflicht110b ⟨2008, 6, 30⟩ true true = none
@@ -273,7 +317,7 @@ theorem no_aktenverwahrung_fassungen_beispiele :
     ∧ (abschriftQuellen110b ⟨2008, 7, 1⟩ true true).isSome
     ∧ protokollUeberVervollstaendigung110b ⟨2008, 6, 30⟩ false false = none
     ∧ (protokollUeberVervollstaendigung110b ⟨2008, 7, 1⟩ false false).isSome
-    ∧ verwahrungGehoerig110 ⟨2026, 12, 24⟩ true true true = some true
+    ∧ verwahrungGehoerig110 ⟨2026, 12, 24⟩ true true true true = some true
     ∧ zugangEinraeumen110 ⟨2026, 12, 24⟩ true true = some .besteht
     ∧ protokollUeberVervollstaendigung110b ⟨2026, 12, 24⟩ false false = some true := by decide
 

@@ -42,16 +42,17 @@ Eine Entscheidung zur Auslegung der §§ 98 bis 103 wurde nicht gefunden.
 
 **Wortlautfragen:**
 * § 100 nimmt die Kraft einer öffentlichen Urkunde nur bei Verstoß gegen § 99; welche Folge ein Mangel nach § 98 hat, sagt der Abschnitt nicht.
-* § 103 Abs 1 verlangt ‚ohne Verzug und längstens binnen drei Tagen‘. Ob der Tag des Verlangens mitzählt und ob das Ende an einem freien Tag auf den nächsten Werktag rückt, sagt die Vorschrift nicht; das Modell lässt den freien Tag offen.
+* § 103 Abs 1 verlangt ‚ohne Verzug und längstens binnen drei Tagen‘. Die drei Tage sind nur die Höchstfrist: Ein Stück am dritten Tag ist nicht schon deshalb rechtzeitig, wenn es ohne Verzug früher hätte fertig sein können (`Ausfertigung.rechtzeitigBesorgt103`). Ob der Karfreitag nach dem Fristenübereinkommen noch als freier Tag gilt, ist offen.
 
 ## Befunde
 
+* **Fristende:** Fällt der dritte Tag auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag (`no_besorgung_beispiele`).
 * **Auszug ohne Exekution:** Ein Auszug aus einem vollstreckbaren Akt ist nach § 102 Abs 2 nicht exekutionsfähig (`no_auszug_beispiele`).
 * **Kein Verlust der Urkundenkraft durch § 98:** Auch eine Ausfertigung mit Fehlern nach § 98 bleibt nach § 100 öffentliche Urkunde, wenn § 99 eingehalten ist (`no_ausfertigung_inhalt_beispiele`).
 
 ## Annahmen
 
-* Bogen werden als Zahl eingegeben; die drei Tage sind Kalendertage ab dem Folgetag des Verlangens.
+* Bogen werden als Zahl eingegeben. Die drei Tage sind eine gesetzliche Frist nach dem Europäischen Übereinkommen über die Berechnung von Fristen (`Grundlagen/Fristende`): Der Tag des Verlangens zählt nicht, ein Ende an einem freien Tag rückt nach Art 5 auf den nächsten Werktag.
 * ‚Ohne Verzug‘ und ‚angemessene Frist‘ sind Wertungen.
 
 ## Nicht modelliert
@@ -165,10 +166,9 @@ structure Besorgung103 where
   angemessen : Wertung
   deriving DecidableEq, Repr
 
-/-- Die drei Tage nach dem Verlangen: der rechnerische Tag und, für den Fall eines freien Tags, der nächste Werktag. -/
+/-- Die drei Tage nach dem Verlangen; der Tag des Verlangens zählt nicht, ein freier letzter Tag rückt nach Art 5 EuFrÜb. -/
 def dreiTage103 (verlangt : Datum) : Ende :=
-  let r := verlangt.toTag + 3
-  Ende.aus r (Regel.zivilrecht.ende (argKalender .offen) r).spaet
+  Regel.zivilrecht.ende (argKalender .offen) (verlangt.toTag + 3)
 
 /-- **§ 103 Abs 1:** Wurde rechtzeitig besorgt? Bis drei Bogen ‚ohne Verzug‘ und längstens binnen drei Tagen, darüber in angemessener
     Frist. Vor dem 1. 9. 2013 nannte die Vorschrift die Beurkundungen nicht.
@@ -218,9 +218,19 @@ def klein : Besorgung103 := ⟨3, false, .ja, .offen⟩
 theorem no_besorgung_beispiele :
     rechtzeitigBesorgt103 ⟨2026, 12, 14⟩ ⟨2026, 12, 17⟩ klein = some .ja
     ∧ rechtzeitigBesorgt103 ⟨2026, 12, 14⟩ ⟨2026, 12, 18⟩ klein = some .nein
-    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 9⟩ ⟨2026, 12, 13⟩ klein = some .offen
-    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 9⟩ ⟨2026, 12, 14⟩ klein = some .offen
+    -- Mittwoch 9.12.: drei Tage enden am Samstag, 12.12., und rücken auf Montag, 14.12.
+    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 9⟩ ⟨2026, 12, 14⟩ klein = some .ja
     ∧ rechtzeitigBesorgt103 ⟨2026, 12, 9⟩ ⟨2026, 12, 15⟩ klein = some .nein
+    -- Donnerstag 10.12.: Sonntag, 13.12., rückt auf Montag, 14.12.
+    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 10⟩ ⟨2026, 12, 14⟩ klein = some .ja
+    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 10⟩ ⟨2026, 12, 15⟩ klein = some .nein
+    -- Samstag 5.12.: Feiertag Mariä Empfängnis, 8.12., rückt auf den 9.12.
+    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 5⟩ ⟨2026, 12, 9⟩ klein = some .ja
+    ∧ rechtzeitigBesorgt103 ⟨2026, 12, 5⟩ ⟨2026, 12, 10⟩ klein = some .nein
+    -- Dienstag 23.3.2027: Karfreitag, 26.3., offen bis Dienstag nach Ostern, 30.3.
+    ∧ rechtzeitigBesorgt103 ⟨2027, 3, 23⟩ ⟨2027, 3, 26⟩ klein = some .ja
+    ∧ rechtzeitigBesorgt103 ⟨2027, 3, 23⟩ ⟨2027, 3, 30⟩ klein = some .offen
+    ∧ rechtzeitigBesorgt103 ⟨2027, 3, 23⟩ ⟨2027, 3, 31⟩ klein = some .nein
     ∧ rechtzeitigBesorgt103 ⟨2026, 12, 14⟩ ⟨2026, 12, 15⟩ { klein with ohneVerzug := .nein } = some .nein
     ∧ rechtzeitigBesorgt103 ⟨2026, 12, 14⟩ ⟨2027, 1, 20⟩ { klein with bogen := 4, angemessen := .offen } = some .offen
     ∧ rechtzeitigBesorgt103 ⟨2013, 8, 31⟩ ⟨2013, 9, 2⟩ { klein with beurkundung := true } = none

@@ -1,9 +1,9 @@
-import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.Beglaubigungen
 
 /-!
 # Notare: Beurkundung tatsächlicher Vorgänge, Proteste, Baurecht bei der Feilbietung (§§ 87e, 88, 89 NO)
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 87e (`NOR40097920`), § 88 (`NOR40097910`), § 89 (`NOR40097911`)
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 87e (`NOR40097920`), § 88 (`NOR40097910`), § 89 (`NOR40097911`), § 82 Abs 2 (`NOR40263751`, gerechnet in `NO.Beglaubigungen.unterfertigung82`)
 
 Zitate:
 * **§ 87e NO:**
@@ -36,7 +36,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §87e‘, ‚§88‘ und ‚§89‘: § 88 (3 Treffer), die übrigen 0; alle Treffer gelesen. Nicht abgefragt: VwGH, VfGH, BVwG.
 
 * § 88, OGH **RS0122781** (5Ob229/07y): Ein Superädifikat ist nach §§ 76 Abs 1 lit l, 88 Abs 1 und 2 NO beurkundbar. Betrifft die Zuständigkeit, keine Rechenregel.
-* § 88, OGH **RS0040441** (Ds1/59, 1959, zum damals geltenden Text): ‚Andere tatsächliche Vorgänge‘ sind nur Erklärungen und Handlungen, die Rechtswirkungen erzeugen sollen; das Protokollieren einer Zeugenaussage als Beweismittel ist unzulässig. Das Modell lässt diesen Fall offen (`TatsaechlicheVorgaenge.beurkundung88`), weil die Entscheidung alt ist.
+* § 88, OGH **RS0040441** (Ds1/59, 1959, zum damals geltenden Text): ‚Andere tatsächliche Vorgänge‘ sind nur Erklärungen und Handlungen, die Rechtswirkungen erzeugen sollen; das Protokollieren einer Zeugenaussage als Beweismittel ist unzulässig. Die Wortfolge ‚andere tatsächliche Vorgänge‘ gilt unverändert; das Modell schließt die Zeugenaussage als Beweismittel darum aus (`TatsaechlicheVorgaenge.beurkundung88`).
 * § 88, OGH RS0070830: betrifft die Organvollmacht nach § 89b.
 
 ## Spannungen
@@ -48,6 +48,8 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §87e‘, ‚§88‘ und ‚�
 ## Befunde
 
 * **Gegenwart und Rechtswirkung:** Der Notar ist nur berufen, wenn beides vorliegt; sonst sagt § 88 Abs 1 nichts (`no_beurkundung88_beispiele`).
+* **Keine Zeugenaussage:** Der Notar protokolliert keine Aussage eines Zeugen, um sie vor Gericht als Beweis vorzulegen (`no_beurkundung88_beispiele`).
+* **Wer nicht schreiben kann:** setzt ein Handzeichen, zwei Zeugen sind dabei und einer setzt den Namen dazu (`no_protokoll88_beispiele`).
 
 ## Annahmen
 
@@ -55,8 +57,6 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §87e‘, ‚§88‘ und ‚�
 
 ## Nicht modelliert
 
-* @nicht-modelliert p88/abs3/satz2: Klammerrest des Verweises auf § 82 Abs 2.
-* @nicht-modelliert p88/abs3/satz3: Klammerrest des Verweises auf § 82 Abs 2.
 * @nicht-modelliert p89/abs1/satz1: Verweis auf das Wechselgesetz.
 
 Keine Rechtsauskunft. Siehe README.
@@ -70,6 +70,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.NO.Wirkungskreis (abFassung)
+open AustrianLawLean.NO.Beglaubigungen (unterfertigung82 Zeichner82)
 
 /-! ## § 87e -/
 
@@ -92,21 +93,49 @@ structure Vorgang88 where
   verdacht : Wertung
   deriving DecidableEq, Repr
 
-/-- **§ 88 Abs 1 und 1a:** Ist der Notar zur Beurkundung berufen? Ein Verdacht beim Gewinnspiel schließt sie aus; ohne Rechtswirkung
-    oder Gegenwart sagt Abs 1 nichts; eine Zeugenaussage als Beweis ist offen (RS0040441). Fassung ab 1. 7. 2008.
+/-- **§ 88 Abs 1 und 1a:** Ist der Notar zur Beurkundung berufen? Ein Verdacht beim Gewinnspiel schließt sie aus, ebenso die
+    Zeugenaussage als Beweismittel (RS0040441), auch wenn sie rechtlich wirken soll. Ohne Rechtswirkung oder Gegenwart sagt Abs 1
+    nichts. Fassung ab 1. 7. 2008.
     * @key p88/abs1/satz1
     * @key p88/abs1a -/
 def beurkundung88 (stichtag : Datum) (v : Vorgang88) : Option Ausgang :=
   abFassung ⟨2008, 7, 1⟩ stichtag
     (if v.gewinnspiel && v.verdacht == .ja then .ausgeschlossen
+     else if v.zeugenaussage then .ausgeschlossen
      else if !(v.rechtlicheWirkungen && v.inGegenwartDesNotars) then .nichtGeregelt
-     else if v.zeugenaussage || (v.gewinnspiel && v.verdacht == .offen) then .offen
+     else if v.gewinnspiel && v.verdacht == .offen then .offen
      else .besteht)
 
-/-- **§ 88 Abs 1 Satz 2:** Beurkundung und Protokoll auf Papier, auf Wunsch der Partei auch elektronisch.
+/-- **§ 88 Abs 1 Satz 2:** Beurkundung und Protokoll auf Papier, auf Wunsch der Partei auch elektronisch, und zu unterfertigen.
     * @key p88/abs1/satz2 -/
-def formGehoerig88 (stichtag : Datum) (elektronisch wunschDerPartei : Bool) : Option Bool :=
-  abFassung ⟨2008, 7, 1⟩ stichtag (!elektronisch || wunschDerPartei)
+def formGehoerig88 (stichtag : Datum) (elektronisch wunschDerPartei unterfertigt : Bool) : Option Bool :=
+  abFassung ⟨2008, 7, 1⟩ stichtag ((!elektronisch || wunschDerPartei) && unterfertigt)
+
+/-! ## § 82 Abs 2: Unterschrift oder Handzeichen -/
+
+/-- Wie eine Partei und die Zeugen unterzeichnet haben (§ 82 Abs 2, auf den §§ 88 Abs 3 und 106 Abs 1 verweisen). -/
+structure Unterzeichnung82 where
+  parteiKannSchreiben : Bool
+  parteiUnterschrieben : Bool
+  handzeichen : Bool
+  zweiZeugen : Bool
+  nameBeigesetzt : Bool
+  zeugenKoennenSchreiben : Bool
+  /-- Das Handzeichen eines schreibunkundigen Zeugen hat der zweite Zeuge bestätigt. -/
+  zeugenHandzeichenBestaetigt : Bool
+  deriving DecidableEq, Repr
+
+/-- Eine Partei, die selbst schreibt und unterschrieben hat. -/
+def selbstUnterschrieben : Unterzeichnung82 := ⟨true, true, false, false, false, true, false⟩
+
+/-- **§ 82 Abs 2:** Ist ordentlich unterzeichnet? Wer schreiben kann, unterschreibt; sonst Handzeichen, zwei Zeugen, einer setzt den
+    Namen bei, und ein schreibunkundiger Zeuge wird vom zweiten bestätigt. Für Schreibunkundige rechnet das Modell erst ab der gelesenen
+    Fassung des § 82 (`NO.Beglaubigungen.unterfertigung82`, ab 1. 1. 2025). -/
+def unterzeichnet82 (stichtag : Datum) (u : Unterzeichnung82) : Option Bool :=
+  if u.parteiKannSchreiben then some u.parteiUnterschrieben
+  else
+    (unterfertigung82 stichtag (.zeuge u.zeugenKoennenSchreiben)).map fun z =>
+      u.handzeichen && u.zweiZeugen && u.nameBeigesetzt && (z == .unterschreibtSelbst || u.zeugenHandzeichenBestaetigt)
 
 /-! ## § 88 Abs 2 bis 4: Protokoll und Beurkundung -/
 
@@ -118,7 +147,8 @@ structure Protokoll88 where
   namen : Bool
   /-- Angabe, ob der Notar die Personen kennt oder wie die Identität bestätigt wurde. -/
   identitaetAngegeben : Bool
-  vonDerParteiUnterzeichnet : Bool
+  /-- Unterschrift oder Handzeichen der ersuchenden Partei. -/
+  unterschrift : Unterzeichnung82
   deriving DecidableEq, Repr
 
 /-- Die Identitätsangabe wird nur unter den Voraussetzungen des § 55 und auf Verlangen geschuldet. -/
@@ -128,11 +158,14 @@ def identitaetGeschuldet88 (voraussetzungen55 verlangt : Bool) : Bool := vorauss
     * @key p88/abs2/satz1
     * @key p88/abs2/satz2
     * @key p88/abs2/satz3
-    * @key p88/abs3/satz1 -/
+    * @key p88/abs3/satz1
+    * @key p88/abs3/satz2
+    * @key p88/abs3/satz3 -/
 def protokollGehoerig88 (stichtag : Datum) (voraussetzungen55 verlangt : Bool) (p : Protokoll88) : Option Bool :=
-  abFassung ⟨2008, 7, 1⟩ stichtag
-    (p.beschreibungOrtZeit && p.namen && (!identitaetGeschuldet88 voraussetzungen55 verlangt || p.identitaetAngegeben) &&
-      p.vonDerParteiUnterzeichnet)
+  (unterzeichnet82 stichtag p.unterschrift).bind fun unterschrieben =>
+    abFassung ⟨2008, 7, 1⟩ stichtag
+      (p.beschreibungOrtZeit && p.namen && (!identitaetGeschuldet88 voraussetzungen55 verlangt || p.identitaetAngegeben) &&
+        unterschrieben)
 
 /-- **§ 88 Abs 2 Satz 4:** Haftet der Notar für die Identität? Außer im Fall des Satzes 3 nicht; ob dieser auch vorliegt, wenn die
     verlangte Angabe fehlt, ist offen.
@@ -156,10 +189,12 @@ def wiedergabeBeglaubigen88 (stichtag : Datum) (vomNotarBeurkundet verwahrt : Bo
   abFassung ⟨2008, 7, 1⟩ stichtag (if vomNotarBeurkundet && verwahrt then .besteht else .nichtGeregelt)
 
 /-- **§ 88 Abs 5 Satz 2:** Bestätigen, dass ein Ausdruck vom übergebenen Träger stammt oder der Inhalt kopiert wurde: Verwahrung
-    und Ersuchen der Partei.
+    und Ersuchen der Partei; der Ausdruck ist vom Notar, die Kopie unter seiner Aufsicht hergestellt, jeweils auf seiner Anlage.
     * @key p88/abs5/satz2 -/
-def ausdruckBestaetigen88 (stichtag : Datum) (vonParteiUebergeben verwahrt ersuchen : Bool) : Option Ausgang :=
-  abFassung ⟨2008, 7, 1⟩ stichtag (if vonParteiUebergeben && verwahrt && ersuchen then .besteht else .nichtGeregelt)
+def ausdruckBestaetigen88 (stichtag : Datum) (vonParteiUebergeben verwahrt ersuchen vomNotarOderUnterSeinerAufsicht aufSeinerAnlage : Bool) :
+    Option Ausgang :=
+  abFassung ⟨2008, 7, 1⟩ stichtag
+    (if vonParteiUebergeben && verwahrt && ersuchen && vomNotarOderUnterSeinerAufsicht && aufSeinerAnlage then .besteht else .nichtGeregelt)
 
 /-- **§ 88 Abs 6 Satz 1:** Vermerk über Tag und Uhrzeit des Einlangens auf der beglaubigten Abschrift oder Kopie einer Telekopie.
     * @key p88/abs6/satz1 -/
@@ -197,26 +232,41 @@ theorem no_beurkundung88_beispiele :
     ∧ beurkundung88 ⟨2026, 12, 24⟩ { auslosung with gewinnspiel := true, verdacht := .nein } = some .besteht
     ∧ beurkundung88 ⟨2026, 12, 24⟩ { auslosung with gewinnspiel := true, verdacht := .ja } = some .ausgeschlossen
     ∧ beurkundung88 ⟨2026, 12, 24⟩ { auslosung with gewinnspiel := true } = some .offen
-    ∧ beurkundung88 ⟨2026, 12, 24⟩ { auslosung with zeugenaussage := true } = some .offen
+    ∧ beurkundung88 ⟨2026, 12, 24⟩ { auslosung with zeugenaussage := true } = some .ausgeschlossen
+    ∧ beurkundung88 ⟨2026, 12, 24⟩ { auslosung with zeugenaussage := true, rechtlicheWirkungen := false } = some .ausgeschlossen
     ∧ beurkundung88 ⟨2008, 6, 30⟩ auslosung = none
-    ∧ formGehoerig88 ⟨2026, 12, 24⟩ true false = some false
-    ∧ formGehoerig88 ⟨2026, 12, 24⟩ true true = some true
+    ∧ formGehoerig88 ⟨2026, 12, 24⟩ true false true = some false
+    ∧ formGehoerig88 ⟨2026, 12, 24⟩ true true true = some true
+    ∧ formGehoerig88 ⟨2026, 12, 24⟩ false false false = some false
     ∧ feilbietungBaurecht87e ⟨2009, 1, 1⟩ true = some .besteht
     ∧ feilbietungBaurecht87e ⟨2008, 12, 31⟩ true = none := by decide
 
 theorem no_protokoll88_beispiele :
-    protokollGehoerig88 ⟨2026, 12, 24⟩ true true ⟨true, true, false, true⟩ = some false
-    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ true false ⟨true, true, false, true⟩ = some true
-    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ false true ⟨true, true, false, true⟩ = some true
-    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ false false ⟨true, true, false, false⟩ = some false
+    let ohneId : Protokoll88 := ⟨true, true, false, selbstUnterschrieben⟩
+    let handzeichen : Unterzeichnung82 := ⟨false, false, true, true, true, true, false⟩
+    protokollGehoerig88 ⟨2026, 12, 24⟩ true true ohneId = some false
+    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ true false ohneId = some true
+    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ false true ohneId = some true
+    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ false false { ohneId with unterschrift := { selbstUnterschrieben with parteiUnterschrieben := false } }
+      = some false
+    ∧ protokollGehoerig88 ⟨2026, 12, 24⟩ false false { ohneId with unterschrift := handzeichen } = some true
+    ∧ unterzeichnet82 ⟨2026, 12, 24⟩ { handzeichen with handzeichen := false } = some false
+    ∧ unterzeichnet82 ⟨2026, 12, 24⟩ { handzeichen with zweiZeugen := false } = some false
+    ∧ unterzeichnet82 ⟨2026, 12, 24⟩ { handzeichen with nameBeigesetzt := false } = some false
+    ∧ unterzeichnet82 ⟨2026, 12, 24⟩ { handzeichen with zeugenKoennenSchreiben := false } = some false
+    ∧ unterzeichnet82 ⟨2026, 12, 24⟩ { handzeichen with zeugenKoennenSchreiben := false, zeugenHandzeichenBestaetigt := true } = some true
+    ∧ unterzeichnet82 ⟨2024, 12, 31⟩ handzeichen = none
+    ∧ unterzeichnet82 ⟨2024, 12, 31⟩ selbstUnterschrieben = some true
     ∧ haftungIdentitaet88 ⟨2026, 12, 24⟩ true false false = some .ausgeschlossen
     ∧ haftungIdentitaet88 ⟨2026, 12, 24⟩ true true true = some .nichtGeregelt
     ∧ haftungIdentitaet88 ⟨2026, 12, 24⟩ true true false = some .offen
     ∧ beurkundungUmfasst88 ⟨2026, 12, 24⟩ true false = some false
     ∧ wiedergabeBeglaubigen88 ⟨2026, 12, 24⟩ true true = some .besteht
     ∧ wiedergabeBeglaubigen88 ⟨2026, 12, 24⟩ true false = some .nichtGeregelt
-    ∧ ausdruckBestaetigen88 ⟨2026, 12, 24⟩ true true true = some .besteht
-    ∧ ausdruckBestaetigen88 ⟨2026, 12, 24⟩ true true false = some .nichtGeregelt
+    ∧ ausdruckBestaetigen88 ⟨2026, 12, 24⟩ true true true true true = some .besteht
+    ∧ ausdruckBestaetigen88 ⟨2026, 12, 24⟩ true true false true true = some .nichtGeregelt
+    ∧ ausdruckBestaetigen88 ⟨2026, 12, 24⟩ true true true false true = some .nichtGeregelt
+    ∧ ausdruckBestaetigen88 ⟨2026, 12, 24⟩ true true true true false = some .nichtGeregelt
     ∧ telekopieVermerk88 ⟨2026, 12, 24⟩ true = some .besteht
     ∧ telekopieZeugenNoetig88 ⟨2026, 12, 24⟩ true = some .ausgeschlossen
     ∧ telekopieRegisterNoetig88 ⟨2026, 12, 24⟩ true = some .ausgeschlossen
@@ -232,18 +282,18 @@ theorem no_tatsaechlichevorgaenge_fassungen_beispiele :
     ∧ (feilbietungBaurecht87e ⟨2009, 1, 1⟩ true).isSome
     ∧ beurkundung88 ⟨2008, 6, 30⟩ auslosung = none
     ∧ (beurkundung88 ⟨2008, 7, 1⟩ auslosung).isSome
-    ∧ formGehoerig88 ⟨2008, 6, 30⟩ false false = none
-    ∧ (formGehoerig88 ⟨2008, 7, 1⟩ false false).isSome
-    ∧ protokollGehoerig88 ⟨2008, 6, 30⟩ false false ⟨true, true, false, true⟩ = none
-    ∧ (protokollGehoerig88 ⟨2008, 7, 1⟩ false false ⟨true, true, false, true⟩).isSome
+    ∧ formGehoerig88 ⟨2008, 6, 30⟩ false false true = none
+    ∧ (formGehoerig88 ⟨2008, 7, 1⟩ false false true).isSome
+    ∧ protokollGehoerig88 ⟨2008, 6, 30⟩ false false ⟨true, true, false, selbstUnterschrieben⟩ = none
+    ∧ (protokollGehoerig88 ⟨2008, 7, 1⟩ false false ⟨true, true, false, selbstUnterschrieben⟩).isSome
     ∧ haftungIdentitaet88 ⟨2008, 6, 30⟩ true true true = none
     ∧ (haftungIdentitaet88 ⟨2008, 7, 1⟩ true true true).isSome
     ∧ beurkundungUmfasst88 ⟨2008, 6, 30⟩ true true = none
     ∧ (beurkundungUmfasst88 ⟨2008, 7, 1⟩ true true).isSome
     ∧ wiedergabeBeglaubigen88 ⟨2008, 6, 30⟩ true true = none
     ∧ (wiedergabeBeglaubigen88 ⟨2008, 7, 1⟩ true true).isSome
-    ∧ ausdruckBestaetigen88 ⟨2008, 6, 30⟩ true true true = none
-    ∧ (ausdruckBestaetigen88 ⟨2008, 7, 1⟩ true true true).isSome
+    ∧ ausdruckBestaetigen88 ⟨2008, 6, 30⟩ true true true true true = none
+    ∧ (ausdruckBestaetigen88 ⟨2008, 7, 1⟩ true true true true true).isSome
     ∧ telekopieVermerk88 ⟨2008, 6, 30⟩ true = none
     ∧ (telekopieVermerk88 ⟨2008, 7, 1⟩ true).isSome
     ∧ telekopieZeugenNoetig88 ⟨2008, 6, 30⟩ true = none

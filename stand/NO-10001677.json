@@ -1478,7 +1478,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/NO/Beglaubigungen.lean"
+        "AustrianLawLean/NO/Beglaubigungen.lean",
+        "AustrianLawLean/NO/TatsaechlicheVorgaenge.lean",
+        "AustrianLawLean/NO/Uebernahme.lean"
       ]
     },
     {
@@ -1621,6 +1623,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/NO/Herausgabe.lean",
         "AustrianLawLean/NO/NotariellesTestament.lean"
       ]
     },

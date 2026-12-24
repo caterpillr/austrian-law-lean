@@ -39,12 +39,13 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §109a‘ 0 Rechtssätze. Suc
 ## Spannungen
 
 **Wortlautfragen:**
-* Ab wann eine Treuhandschaft ‚geringfügig‘ ist, sagt § 109a nicht; Abs 6 überlässt es den Richtlinien der Notariatskammer (Treuhandrichtlinie), deren Betrag hier nicht wiedergegeben ist. Die Geringfügigkeit ist Wertung.
+* Ab wann eine Treuhandschaft ‚geringfügig‘ ist, sagt § 109a nicht; Abs 6 überlässt es den Richtlinien der Notariatskammer. Die Treuhandrichtlinie (THR 1999, Fassung 23. 4. 2026, Punkt 1.7, ebenso Fassung 18. 10. 2024) nennt eine Treuhandschaft geringfügig, wenn der Treuhandrahmen den vom Delegiertentag jeweils festgesetzten Mindestbetrag unterschreitet; der Betrag steht dort nicht und wurde nicht gefunden. Die Geringfügigkeit ist darum Wertung (`Treuhandschaft`).
 * Abs 2 verlangt die Eintragung ‚spätestens vor der ersten Verfügung‘; bei Eintragung und Verfügung am selben Tag bleibt die Reihenfolge offen.
 
 ## Befunde
 
 * **Sicherheit für Käufer:** Bei eintragungspflichtiger Treuhandschaft ist eingetragen, das Geld liegt bei einem anerkannten Kreditinstitut, und der Versicherungsschutz muss den Treuhandrahmen decken, außer der Treugeber befreit schriftlich von der Erweiterung (`no_treuhand_versicherung_beispiele`, `no_treuhand_eintragung_beispiele`).
+* **Änderungen melden:** Ändern sich die gemeldeten Daten einer eingetragenen Treuhandschaft, gibt der Notar sie unverzüglich bekannt (`no_treuhand_eintragung_beispiele`).
 * **Kein Gerichtskommissär:** Verwahrungen des Gerichtskommissärs sind keine einzutragende Treuhandschaft (`no_treuhand_eintragung_beispiele`).
 
 ## Annahmen
@@ -121,6 +122,13 @@ def eintragungspflichtig109a (stichtag : Datum) (t : Treuhandschaft) : Option Au
 def eintragungRechtzeitig109a (stichtag : Datum) (eingetragen ersteVerfuegung : Datum) : Option Wertung :=
   abFassung ⟨2010, 1, 1⟩ stichtag
     (if Datum.lt eingetragen ersteVerfuegung then .ja else if Datum.lt ersteVerfuegung eingetragen then .nein else .offen)
+
+/-- **§ 109a Abs 2 Satz 1:** Sind die Veränderungen der gemeldeten Daten unverzüglich bekanntgegeben? Ohne Eintragung oder ohne
+    Veränderung ist nichts zu melden.
+    * @key p109a/abs2/satz1 -/
+def aenderungBekanntgegeben109a (stichtag : Datum) (eingetragen datenVeraendert : Bool) (unverzueglichBekanntgegeben : Wertung) :
+    Option Wertung :=
+  abFassung ⟨2010, 1, 1⟩ stichtag (if eingetragen && datenVeraendert then unverzueglichBekanntgegeben else .ja)
 
 /-! ## Abs 3: Versicherung -/
 
@@ -215,7 +223,14 @@ theorem no_treuhand_eintragung_beispiele :
     ∧ eintragungspflichtig109a ⟨2026, 12, 24⟩ { kaufpreis with alsGerichtskommissaer := true } = some .ausgeschlossen
     ∧ eintragungRechtzeitig109a ⟨2026, 12, 24⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some .ja
     ∧ eintragungRechtzeitig109a ⟨2026, 12, 24⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = some .nein
-    ∧ eintragungRechtzeitig109a ⟨2026, 12, 24⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen := by decide
+    ∧ eintragungRechtzeitig109a ⟨2026, 12, 24⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen
+    ∧ aenderungBekanntgegeben109a ⟨2026, 12, 24⟩ true true .nein = some .nein
+    ∧ aenderungBekanntgegeben109a ⟨2026, 12, 24⟩ true true .ja = some .ja
+    ∧ aenderungBekanntgegeben109a ⟨2026, 12, 24⟩ true true .offen = some .offen
+    ∧ aenderungBekanntgegeben109a ⟨2026, 12, 24⟩ false true .nein = some .ja
+    ∧ aenderungBekanntgegeben109a ⟨2026, 12, 24⟩ true false .nein = some .ja
+    ∧ aenderungBekanntgegeben109a ⟨2009, 12, 31⟩ true true .ja = none
+    ∧ (aenderungBekanntgegeben109a ⟨2010, 1, 1⟩ true true .ja).isSome := by decide
 
 theorem no_treuhand_versicherung_beispiele :
     erweiterungVeranlassen109a ⟨2026, 12, 24⟩ 400000 400000 false = some .nichtGeregelt

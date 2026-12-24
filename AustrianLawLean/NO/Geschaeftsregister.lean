@@ -84,20 +84,19 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §112‘ (1 Treffer) bis ‚�
 * @nicht-modelliert p113/z2: Rubrik Datum.
 * @nicht-modelliert p113/z3: Rubrik Parteien.
 * @nicht-modelliert p113/z4: Rubrik Gegenstand.
-* @nicht-modelliert p113/z5: Rubrik Wert.
 * @nicht-modelliert p113/z6: Rubrik Form der Errichtung.
 * @nicht-modelliert p113/z7: Rubrik Identitätsfeststellung.
 * @nicht-modelliert p113/z8: Rubrik Risikofaktoren.
 * @nicht-modelliert p113/z9: Rubrik Anmerkungen.
 * @nicht-modelliert p113/s1: Schluss des Katalogs.
 * @nicht-modelliert p115/t1/satz2: Prüfauftrag an das Kollegiumsmitglied, ohne Rechenregel.
-* @nicht-modelliert p116/abs1/satz1: Katalog weiterer Bücher und Verzeichnisse.
-* @nicht-modelliert p116/abs1/lita: Parteienverzeichnis.
-* @nicht-modelliert p116/abs1/litb: Beurkundungsregister und Sammlungen.
-* @nicht-modelliert p116/abs1/litc: Musterunterschriften.
-* @nicht-modelliert p116/abs1/litd: Protestvermerke.
-* @nicht-modelliert p116/abs1/lite: Tagebuch.
-* @nicht-modelliert p116/abs1/litf/satz1: Kassabuch.
+* @nicht-modelliert p116/abs1/satz1: Pflicht, weitere Bücher und Verzeichnisse zu führen; ob sie geführt werden, prüft das Modell nicht.
+* @nicht-modelliert p116/abs1/lita: Führungspflicht: Parteienverzeichnis mit allen Geschäftszahlen.
+* @nicht-modelliert p116/abs1/litb: Führungspflicht: Beurkundungsregister und Sammlungen.
+* @nicht-modelliert p116/abs1/litc: Führungspflicht: Sammlung der Musterunterschriften.
+* @nicht-modelliert p116/abs1/litd: Führungspflicht: Sammlung der Protestvermerke.
+* @nicht-modelliert p116/abs1/lite: Führungspflicht: Tagebuch über jeden Ein- und Ausgang.
+* @nicht-modelliert p116/abs1/litf/satz1: Führungspflicht: Kassabuch mit Namensverzeichnis.
 * @nicht-modelliert p116/abs1/litf/satz2: Karteiform.
 * @nicht-modelliert p116/abs2/satz2: Anmerkung zur Aufhebung von Abs 3.
 
@@ -151,11 +150,19 @@ def neuesRegisterZulaessig112 (stichtag : Datum) (vomNotariatskammer altesVollUn
 def elektronischFuehrbar112 (stichtag : Datum) (fortlaufendAufgezeichnet : Bool) : Option Ausgang :=
   abFassung ⟨2010, 1, 1⟩ stichtag (if fortlaufendAufgezeichnet then .besteht else .nichtGeregelt)
 
-/-- **§ 112 Abs 4 Satz 2:** Zum 31. Dezember jedes Jahres ein unterfertigter, gebundener und gesiegelter Ausdruck.
+/-- **§ 112 Abs 4 Satz 2:** Zum 31. Dezember jedes Jahres ein unterfertigter, gebundener und gesiegelter Ausdruck, für die nächste
+    Revision bereitgehalten.
     * @key p112/abs4/satz2 -/
-def jahresausdruckGehoerig112 (stichtag : Datum) (elektronisch zumJahresende unterfertigt gebundenUndGesiegelt : Bool) :
+def jahresausdruckGehoerig112 (stichtag : Datum) (elektronisch zumJahresende unterfertigt gebundenUndGesiegelt bereitgehalten : Bool) :
     Option Bool :=
-  abFassung ⟨2010, 1, 1⟩ stichtag (!elektronisch || (zumJahresende && unterfertigt && gebundenUndGesiegelt))
+  abFassung ⟨2010, 1, 1⟩ stichtag (!elektronisch || (zumJahresende && unterfertigt && gebundenUndGesiegelt && bereitgehalten))
+
+/-! ## § 113 Z 5: Wertangabe -/
+
+/-- **§ 113 Z 5:** Ist der Wert in der Urkunde bestimmt, gehört er ins Geschäftsregister.
+    * @key p113/z5 -/
+def wertAngabeGehoerig113 (stichtag : Datum) (wertInUrkundeBestimmt wertAngegeben : Bool) : Option Bool :=
+  abFassung ⟨2025, 1, 1⟩ stichtag (!wertInUrkundeBestimmt || wertAngegeben)
 
 /-- **§ 114:** Deutlich, ohne Radierung, keine leere Zeile zwischen Geschäftszahlen; die letzte Seite unterzeichnen und siegeln.
     * @key p114/abs1
@@ -200,9 +207,14 @@ theorem no_register_eintragung_beispiele :
     ∧ eintragungNoetig112 ⟨2026, 12, 24⟩ .registerOderUrkundenbeurkundung = some .ausgeschlossen
     ∧ eintragungNoetig112 ⟨2022, 6, 30⟩ .sonstige = none := by decide
 
-/-- Die Ausnahmen des § 112 Abs 2 sind genau die, die die jeweilige Vorschrift selbst von der Eintragung ausnimmt. -/
+/-- Die Ausnahmen, die das Modell für § 112 Abs 2 zählt, stimmen mit den Regeln der §§ 77 Abs 4 und 78 Abs 4 (eine Funktion), 82 Abs 5,
+    88 Abs 6 und 89a Abs 4 mit 89b Abs 2 überein. Proteste haben keine eigene Regel, und dass es keine weiteren Ausnahmen gibt, zeigt der
+    Satz nicht. -/
 theorem no_register_ausnahmen_stimmen :
     AustrianLawLean.NO.Beglaubigungen.geschaeftsregisterNoetig77 ⟨2026, 12, 24⟩ = eintragungNoetig112 ⟨2026, 12, 24⟩ .abschriftOderUebersetzung
+    ∧ (∀ z ∈ [AustrianLawLean.NO.Beglaubigungen.Zweck76.echtheitUnterschrift, .zeitpunktVorweisung, .lebenPerson],
+        (AustrianLawLean.NO.Beglaubigungen.inBeurkundungsregister82 ⟨2026, 12, 24⟩ z).map (·.geschaeftsregister)
+          = eintragungNoetig112 ⟨2026, 12, 24⟩ .unterschriftVorweisungOderLeben)
     ∧ AustrianLawLean.NO.RegisterBestaetigung.registerNoetig89a ⟨2026, 12, 24⟩
         = eintragungNoetig112 ⟨2026, 12, 24⟩ .registerOderUrkundenbeurkundung
     ∧ AustrianLawLean.NO.TatsaechlicheVorgaenge.telekopieRegisterNoetig88 ⟨2026, 12, 24⟩ true
@@ -213,8 +225,14 @@ theorem no_register_fuehrung_beispiele :
     ∧ neuesRegisterZulaessig112 ⟨2026, 12, 24⟩ false true = some .ausgeschlossen
     ∧ neuesRegisterZulaessig112 ⟨2026, 12, 24⟩ true true = some .besteht
     ∧ elektronischFuehrbar112 ⟨2026, 12, 24⟩ true = some .besteht
-    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ true true true false = some false
-    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ false false false false = some true
+    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ true true true false true = some false
+    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ true true true true false = some false
+    ∧ wertAngabeGehoerig113 ⟨2026, 12, 24⟩ true false = some false
+    ∧ wertAngabeGehoerig113 ⟨2026, 12, 24⟩ true true = some true
+    ∧ wertAngabeGehoerig113 ⟨2026, 12, 24⟩ false false = some true
+    ∧ wertAngabeGehoerig113 ⟨2024, 12, 31⟩ true true = none
+    ∧ (wertAngabeGehoerig113 ⟨2025, 1, 1⟩ true true).isSome
+    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ false false false false false = some true
     ∧ fuehrungGehoerig114 ⟨2026, 12, 24⟩ true true true true false = some false
     ∧ fuehrungGehoerig114 ⟨2026, 12, 24⟩ true true true false false = some true
     ∧ fuehrungGehoerig114 ⟨2026, 12, 24⟩ true false true false true = some false
@@ -234,8 +252,8 @@ theorem no_geschaeftsregister_fassungen_beispiele :
     ∧ (neuesRegisterZulaessig112 ⟨2010, 1, 1⟩ true true).isSome
     ∧ elektronischFuehrbar112 ⟨2009, 12, 31⟩ true = none
     ∧ (elektronischFuehrbar112 ⟨2010, 1, 1⟩ true).isSome
-    ∧ jahresausdruckGehoerig112 ⟨2009, 12, 31⟩ true true true true = none
-    ∧ (jahresausdruckGehoerig112 ⟨2010, 1, 1⟩ true true true true).isSome
+    ∧ jahresausdruckGehoerig112 ⟨2009, 12, 31⟩ true true true true true = none
+    ∧ (jahresausdruckGehoerig112 ⟨2010, 1, 1⟩ true true true true true).isSome
     ∧ fuehrungGehoerig114 ⟨1989, 7, 31⟩ true true true false false = none
     ∧ (fuehrungGehoerig114 ⟨1989, 8, 1⟩ true true true false false).isSome
     ∧ revisionGehoerig115 ⟨2009, 12, 31⟩ true true true = none
@@ -244,6 +262,6 @@ theorem no_geschaeftsregister_fassungen_beispiele :
     ∧ (eintragungNoetig112 ⟨2022, 7, 1⟩ .protest).isSome
     ∧ aufbewahren116 .vermerkblatt ⟨2008, 1, 1⟩ ⟨2008, 6, 30⟩ = none
     ∧ (aufbewahren116 .vermerkblatt ⟨2008, 1, 1⟩ ⟨2008, 7, 1⟩).isSome
-    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ true true true true = some true := by decide
+    ∧ jahresausdruckGehoerig112 ⟨2026, 12, 24⟩ true true true true true = some true := by decide
 
 end AustrianLawLean.NO.Geschaeftsregister

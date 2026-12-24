@@ -1,9 +1,9 @@
-import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.NO.TatsaechlicheVorgaenge
 
 /-!
 # Notare: Verwahrung von Urkunden, Geld und Wertpapieren (§§ 104 bis 109 NO)
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 104 (`NOR40072207`), § 105 (`NOR40045527`), § 106 (`NOR40015760`), § 106a (`NOR40015761`), § 107 (`NOR40072208`), § 108 (`NOR40015763`), § 109 (`NOR40015764`)
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 104 (`NOR40072207`), § 105 (`NOR40045527`), § 106 (`NOR40015760`), § 106a (`NOR40015761`), § 107 (`NOR40072208`), § 108 (`NOR40015763`), § 109 (`NOR40015764`), § 82 Abs 2 (`NOR40263751`, gerechnet in `NO.TatsaechlicheVorgaenge.unterzeichnet82`)
 
 Zitate:
 * **§ 104 NO:**
@@ -51,23 +51,22 @@ Eine Entscheidung zur Verwahrung von Geld nach den §§ 107 bis 109 wurde nicht 
 
 **Wortlautfragen:**
 * § 107 Abs 1 verneint eine Übernahme von Geld ‚kraft seines Amtes‘ außerhalb der Voraussetzungen; die Treuhandschaft nach § 109a ist eine andere Grundlage.
-* § 108 Abs 2 nennt 14 Tage, nicht wann die Frist endet, wenn der letzte Tag auf einen Samstag, Sonntag oder Feiertag fällt; das Modell lässt diesen Fall offen.
+* Bestimmt der Übergeber selbst einen letzten Tag, gilt § 903 Satz 3 ABGB: Sonntag und Feiertag rücken auf den nächsten Werktag, außer er hat das ausgeschlossen. Den Samstag nennt § 903 nicht; ob er nach Art 5 des Fristenübereinkommens auch dort rückt, bleibt offen (`Uebernahme.fristEnde108`).
 * § 108 Abs 2 Satz 2 regelt nur den Fall, dass die Ausfolgung nicht möglich ist.
 
 ## Befunde
 
 * **Geld kraft Amtes nur mit Anlass:** Ohne Notariatsurkunde, ohne Partei als Übergeber oder ohne Ausfolgung oder Erlag als Zweck ist der Notar nicht berufen (`no_uebernahme_beispiele`).
-* **Frist von 14 Tagen:** Kann der Notar nicht ausfolgen, muss er nach Fristablauf zurücksenden oder bei Gericht erlegen (`no_ausfolgung_beispiele`).
+* **Frist von 14 Tagen:** Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, endet die Frist am nächsten Werktag; kann der Notar nicht ausfolgen, muss er danach zurücksenden oder bei Gericht erlegen (`no_ausfolgung_beispiele`).
 
 ## Annahmen
 
-* Der Tag der Übergabe zählt bei den 14 Tagen nicht; gerechnet wird ab dem Jahr 2000.
+* Die 14 Tage sind eine gesetzliche Frist nach dem Europäischen Übereinkommen über die Berechnung von Fristen (`Grundlagen/Fristende`): Der Tag der Übergabe zählt nicht, ein freier letzter Tag rückt nach Art 5. Gerechnet wird ab dem Jahr 2000.
 * ‚Ohne allen Aufschub‘ ist Wertung.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p104/abs2/satz2: Klammerrest des Verweises auf die §§ 107 bis 109.
-* @nicht-modelliert p106/abs1/satz2: Klammerrest des Verweises auf § 82 Abs 2.
 * @nicht-modelliert p109/abs1/satz1: Verweis auf § 106.
 
 Keine Rechtsauskunft. Siehe README.
@@ -81,6 +80,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.NO.Wirkungskreis (abFassung)
+open AustrianLawLean.NO.TatsaechlicheVorgaenge (Unterzeichnung82 unterzeichnet82 selbstUnterschrieben)
 open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 
 /-! ## §§ 104 und 107 Abs 1: Was der Notar übernimmt -/
@@ -139,19 +139,22 @@ def protokollGehoerig105 (stichtag : Datum) (brieflich : Bool) (p : Protokoll105
       (p.ortUndZeit && p.uebergeberNameAnschrift && p.urkundenBezeichnet && p.empfaengerAngefuehrt &&
         p.vonParteiUndNotarUnterschrieben && p.amtssiegel))
 
-/-- **§ 105 Abs 3:** Der Partei ist ein Empfangsschein auszufertigen.
+/-- **§ 105:** Die Übernahme ist ordentlich, wenn Protokoll oder Brief in Ordnung sind und der Partei ein Empfangsschein ausgefertigt ist.
     * @key p105/abs3 -/
-def empfangsschein105 (stichtag : Datum) (ausgefertigt : Bool) : Option Bool :=
-  abFassung ⟨2003, 10, 29⟩ stichtag ausgefertigt
+def uebernahmeGehoerig105 (stichtag : Datum) (brieflich : Bool) (p : Protokoll105) (empfangsschein : Bool) : Option Bool :=
+  (protokollGehoerig105 stichtag brieflich p).map (fun protokoll => protokoll && empfangsschein)
 
-/-- **§ 106:** Hinausgabe: Empfang bestätigen lassen, Identität nach § 55 feststellen, bei besonderem Protokoll auf dem
-    Übernahmsprotokoll vermerken. Gilt auch für die Hinausgabe an den bezeichneten Empfänger nach § 109.
+/-- **§ 106:** Hinausgabe: Empfang unterschreiben lassen (mit Handzeichen und Zeugen nach § 82 Abs 2, wenn der Empfänger nicht schreiben
+    kann), Identität nach § 55 feststellen, bei besonderem Protokoll auf dem Übernahmsprotokoll vermerken. Gilt auch für die Hinausgabe
+    an den bezeichneten Empfänger nach § 109.
     * @key p106/abs1/satz1
+    * @key p106/abs1/satz2
     * @key p106/abs2
     * @key p106/abs3 -/
-def hinausgabeGehoerig106 (stichtag : Datum) (empfangBestaetigt identitaetFestgestellt besonderesProtokoll vermerkt : Bool) :
+def hinausgabeGehoerig106 (stichtag : Datum) (bestaetigung : Unterzeichnung82) (identitaetFestgestellt besonderesProtokoll vermerkt : Bool) :
     Option Bool :=
-  abFassung ⟨1989, 8, 1⟩ stichtag (empfangBestaetigt && identitaetFestgestellt && (!besonderesProtokoll || vermerkt))
+  (unterzeichnet82 stichtag bestaetigung).bind fun empfang =>
+    abFassung ⟨1989, 8, 1⟩ stichtag (empfang && identitaetFestgestellt && (!besonderesProtokoll || vermerkt))
 
 /-- **§ 106a:** Für Informationsträger, die nach § 88 Abs 5 in Verwahrung genommen wurden, gelten die §§ 104 bis 106 sinngemäß.
     * @key p106a/t1 -/
@@ -181,32 +184,46 @@ def verwahrungGehoerig107 (stichtag : Datum) (p : Protokoll107) (brieflich brief
 
 /-! ## § 108: Fristen -/
 
-/-- **§ 108 Abs 1:** Den Erlag bei Gericht oder Behörde hat der Notar ohne allen Aufschub zu bewirken.
+/-- **§ 108 Abs 1 mit § 109:** Der Erlag bei Gericht oder Behörde ist ‚ohne allen Aufschub‘ zu bewirken; der Empfangsschein der Behörde
+    ist beizuheften und der Übergeber zu verständigen.
     * @key p108/abs1 -/
-def erlagRechtzeitig108 (stichtag : Datum) (ohneAufschub : Wertung) : Option Wertung :=
-  abFassung ⟨1989, 8, 1⟩ stichtag ohneAufschub
+def erlagOrdentlich108 (stichtag : Datum) (ohneAufschub : Wertung) (scheinBeigeheftet uebergeberVerstaendigt : Bool) : Option Wertung :=
+  abFassung ⟨1989, 8, 1⟩ stichtag (Wertung.und ohneAufschub (Wertung.ofBool (scheinBeigeheftet && uebergeberVerstaendigt)))
 
-/-- Das Ende der Ausfolgungsfrist: 14 Tage nach der Übergabe oder der vom Übergeber bestimmte letzte Tag. Fällt er auf einen freien Tag,
-    ist offen, ob die Frist auf den nächsten Werktag rückt. -/
-def fristEnde108 (uebergeben : Datum) (andererLetzterTag : Option Datum) : Ende :=
-  let r := match andererLetzterTag with
-    | some d => d.toTag
-    | none => uebergeben.toTag + 14
-  Ende.aus r (Regel.zivilrecht.ende (argKalender .offen) r).spaet
+/-- Ein vom Übergeber bestimmter letzter Tag. -/
+structure Uebergeberfrist where
+  letzterTag : Datum
+  /-- Hat der Übergeber ausgeschlossen, dass sich dieser Tag verschiebt (§ 903 Satz 3 ABGB, ‚vorbehaltlich gegenteiliger
+      Vereinbarung‘)? -/
+  verschiebungAusgeschlossen : Wertung
+  deriving DecidableEq, Repr
+
+/-- Das Ende der Ausfolgungsfrist. Ohne Bestimmung des Übergebers die 14 Tage nach der Übergabe als gesetzliche Frist (Art 5 EuFrÜb).
+    Für einen bestimmten Tag § 903 Satz 3 ABGB (Sonntag, Feiertag); ein Samstag steht zwischen dem Wortlaut des § 903 und Art 5. -/
+def fristEnde108 (uebergeben : Datum) (andere : Option Uebergeberfrist) : Ende :=
+  match andere with
+  | none => Regel.zivilrecht.ende (argKalender .offen) (uebergeben.toTag + 14)
+  | some a =>
+    let r := a.letzterTag.toTag
+    let verschoben := Ende.aus (Regel.abgb903.ende (argKalender .offen) r).frueh (Regel.zivilrecht.ende (argKalender .offen) r).spaet
+    match a.verschiebungAusgeschlossen with
+    | .ja => .am r
+    | .nein => verschoben
+    | .offen => Ende.aus r verschoben.spaet
 
 /-- **§ 108 Abs 2 Satz 1:** Wurde rechtzeitig an die andere Person ausgefolgt?
     * @key p108/abs2/satz1 -/
-def ausfolgungRechtzeitig108 (uebergeben : Datum) (andererLetzterTag : Option Datum) (ausgefolgt : Datum) : Option Wertung :=
-  abFassung ⟨2000, 1, 1⟩ uebergeben ((fristEnde108 uebergeben andererLetzterTag).rechtzeitig ausgefolgt.toTag)
+def ausfolgungRechtzeitig108 (uebergeben : Datum) (andere : Option Uebergeberfrist) (ausgefolgt : Datum) : Option Wertung :=
+  abFassung ⟨2000, 1, 1⟩ uebergeben ((fristEnde108 uebergeben andere).rechtzeitig ausgefolgt.toTag)
 
 /-- **§ 108 Abs 2 Satz 2:** Muss der Notar jetzt zurücksenden oder bei Gericht erlegen? Nur, wenn die Ausfolgung nicht möglich ist und
     die Frist abgelaufen ist.
     * @key p108/abs2/satz2 -/
-def ruecksendungOderErlag108 (uebergeben : Datum) (andererLetzterTag : Option Datum) (heute : Datum) (ausfolgungMoeglich : Bool) :
+def ruecksendungOderErlag108 (uebergeben : Datum) (andere : Option Uebergeberfrist) (heute : Datum) (ausfolgungMoeglich : Bool) :
     Option Ausgang :=
   abFassung ⟨2000, 1, 1⟩ uebergeben
     (if ausfolgungMoeglich then .nichtGeregelt
-     else match (fristEnde108 uebergeben andererLetzterTag).rechtzeitig heute.toTag with
+     else match (fristEnde108 uebergeben andere).rechtzeitig heute.toTag with
        | .ja => .nichtGeregelt
        | .nein => .besteht
        | .offen => .offen)
@@ -240,26 +257,54 @@ theorem no_protokoll_verwahrung_beispiele :
     protokollGehoerig105 ⟨2026, 12, 24⟩ false ⟨true, true, true, true, true, false⟩ = some false
     ∧ protokollGehoerig105 ⟨2026, 12, 24⟩ true ⟨false, false, false, false, false, false⟩ = some true
     ∧ protokollGehoerig105 ⟨2026, 12, 24⟩ false ⟨true, true, true, true, true, true⟩ = some true
-    ∧ empfangsschein105 ⟨2026, 12, 24⟩ false = some false
-    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ true false false false = some false
-    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ true true true false = some false
-    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ true true false false = some true
+    ∧ uebernahmeGehoerig105 ⟨2026, 12, 24⟩ false ⟨true, true, true, true, true, true⟩ false = some false
+    ∧ uebernahmeGehoerig105 ⟨2026, 12, 24⟩ true ⟨false, false, false, false, false, false⟩ true = some true
+    ∧ uebernahmeGehoerig105 ⟨2026, 12, 24⟩ false ⟨true, true, true, true, true, false⟩ true = some false
+    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ selbstUnterschrieben false false false = some false
+    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ selbstUnterschrieben true true false = some false
+    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ selbstUnterschrieben true false false = some true
+    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ { selbstUnterschrieben with parteiUnterschrieben := false } true false false = some false
+    ∧ hinausgabeGehoerig106 ⟨2026, 12, 24⟩ ⟨false, false, true, false, true, true, false⟩ true false false = some false
     ∧ verwahrungGehoerig107 ⟨2026, 12, 24⟩ ⟨true, true, true, true⟩ true false true true = some false
     ∧ verwahrungGehoerig107 ⟨2026, 12, 24⟩ ⟨true, true, true, true⟩ false false true true = some true
     ∧ verwahrungGehoerig107 ⟨2026, 12, 24⟩ ⟨true, true, true, true⟩ false false true false = some false
     ∧ erlagsscheinBeiheften109 ⟨2026, 12, 24⟩ true false = some false
     ∧ uebergeberVerstaendigen109 ⟨2026, 12, 24⟩ true = some .besteht
-    ∧ erlagRechtzeitig108 ⟨2026, 12, 24⟩ .nein = some .nein := by decide
+    ∧ erlagOrdentlich108 ⟨2026, 12, 24⟩ .nein true true = some .nein
+    ∧ erlagOrdentlich108 ⟨2026, 12, 24⟩ .ja true true = some .ja
+    ∧ erlagOrdentlich108 ⟨2026, 12, 24⟩ .ja false true = some .nein
+    ∧ erlagOrdentlich108 ⟨2026, 12, 24⟩ .ja true false = some .nein := by decide
 
 theorem no_ausfolgung_beispiele :
     ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = some .ja
     ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = some .nein
-    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 28⟩ none ⟨2026, 12, 14⟩ = some .offen
-    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨2027, 1, 29⟩) ⟨2027, 1, 29⟩ = some .ja
+    -- Samstag, 12.12., und Sonntag, 13.12., rücken auf Montag, 14.12.
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 28⟩ none ⟨2026, 12, 14⟩ = some .ja
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 28⟩ none ⟨2026, 12, 15⟩ = some .nein
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 29⟩ none ⟨2026, 12, 14⟩ = some .ja
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 29⟩ none ⟨2026, 12, 15⟩ = some .nein
+    -- Feiertag 8.12. rückt auf den 9.12.
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 24⟩ none ⟨2026, 12, 9⟩ = some .ja
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 11, 24⟩ none ⟨2026, 12, 10⟩ = some .nein
+    -- Karfreitag, 26.3.2027: offen bis Dienstag, 30.3.
+    ∧ ausfolgungRechtzeitig108 ⟨2027, 3, 12⟩ none ⟨2027, 3, 26⟩ = some .ja
+    ∧ ausfolgungRechtzeitig108 ⟨2027, 3, 12⟩ none ⟨2027, 3, 30⟩ = some .offen
+    ∧ ausfolgungRechtzeitig108 ⟨2027, 3, 12⟩ none ⟨2027, 3, 31⟩ = some .nein
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2027, 1, 29⟩, .nein⟩) ⟨2027, 1, 29⟩ = some .ja
+    -- Bestimmter Tag: Sonntag rückt nach § 903, außer ausgeschlossen
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 13⟩, .nein⟩) ⟨2026, 12, 14⟩ = some .ja
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 13⟩, .ja⟩) ⟨2026, 12, 14⟩ = some .nein
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 13⟩, .offen⟩) ⟨2026, 12, 14⟩ = some .offen
+    -- Bestimmter Tag: Samstag bleibt offen
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 12⟩, .nein⟩) ⟨2026, 12, 12⟩ = some .ja
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 12⟩, .nein⟩) ⟨2026, 12, 14⟩ = some .offen
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 12⟩, .nein⟩) ⟨2026, 12, 15⟩ = some .nein
+    ∧ ausfolgungRechtzeitig108 ⟨2026, 12, 1⟩ (some ⟨⟨2026, 12, 12⟩, .ja⟩) ⟨2026, 12, 14⟩ = some .nein
     ∧ ausfolgungRechtzeitig108 ⟨1999, 12, 1⟩ none ⟨2000, 1, 15⟩ = none
     ∧ ruecksendungOderErlag108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ false = some .nichtGeregelt
     ∧ ruecksendungOderErlag108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ false = some .besteht
-    ∧ ruecksendungOderErlag108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ true = some .nichtGeregelt := by decide
+    ∧ ruecksendungOderErlag108 ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ true = some .nichtGeregelt
+    ∧ ruecksendungOderErlag108 ⟨2027, 3, 12⟩ none ⟨2027, 3, 29⟩ false = some .offen := by decide
 
 /-- Jede Regel rechnet erst ab dem Beginn der gelesenen Fassung; dazu Grenzfälle der Verknüpfungen. -/
 theorem no_uebernahme_fassungen_beispiele :
@@ -267,16 +312,16 @@ theorem no_uebernahme_fassungen_beispiele :
     ∧ (uebernahmeKraftAmtes ⟨2007, 7, 1⟩ .papierurkunde false false .sonstiger).isSome
     ∧ protokollGehoerig105 ⟨2003, 10, 28⟩ true ⟨false, false, false, false, false, false⟩ = none
     ∧ (protokollGehoerig105 ⟨2003, 10, 29⟩ true ⟨false, false, false, false, false, false⟩).isSome
-    ∧ empfangsschein105 ⟨2003, 10, 28⟩ true = none
-    ∧ (empfangsschein105 ⟨2003, 10, 29⟩ true).isSome
-    ∧ hinausgabeGehoerig106 ⟨1989, 7, 31⟩ true true false false = none
-    ∧ (hinausgabeGehoerig106 ⟨1989, 8, 1⟩ true true false false).isSome
+    ∧ uebernahmeGehoerig105 ⟨2003, 10, 28⟩ true ⟨false, false, false, false, false, false⟩ true = none
+    ∧ (uebernahmeGehoerig105 ⟨2003, 10, 29⟩ true ⟨false, false, false, false, false, false⟩ true).isSome
+    ∧ hinausgabeGehoerig106 ⟨1989, 7, 31⟩ selbstUnterschrieben true false false = none
+    ∧ (hinausgabeGehoerig106 ⟨1989, 8, 1⟩ selbstUnterschrieben true false false).isSome
     ∧ informationstraeger106a ⟨1977, 4, 30⟩ true = none
     ∧ (informationstraeger106a ⟨1977, 5, 1⟩ true).isSome
     ∧ verwahrungGehoerig107 ⟨2007, 6, 30⟩ ⟨true, true, true, true⟩ false false true true = none
     ∧ (verwahrungGehoerig107 ⟨2007, 7, 1⟩ ⟨true, true, true, true⟩ false false true true).isSome
-    ∧ erlagRechtzeitig108 ⟨1989, 7, 31⟩ .ja = none
-    ∧ (erlagRechtzeitig108 ⟨1989, 8, 1⟩ .ja).isSome
+    ∧ erlagOrdentlich108 ⟨1989, 7, 31⟩ .ja true true = none
+    ∧ (erlagOrdentlich108 ⟨1989, 8, 1⟩ .ja true true).isSome
     ∧ erlagsscheinBeiheften109 ⟨1989, 7, 31⟩ false false = none
     ∧ (erlagsscheinBeiheften109 ⟨1989, 8, 1⟩ false false).isSome
     ∧ uebergeberVerstaendigen109 ⟨1989, 7, 31⟩ true = none
