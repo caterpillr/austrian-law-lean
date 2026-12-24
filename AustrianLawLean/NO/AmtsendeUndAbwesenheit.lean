@@ -52,13 +52,14 @@ Abgefragt am 24. Dezember 2026. Justiz: § 19 1 Treffer (RS0071133, Ds5/79: nach
 
 **Wortlautfragen:**
 * lit a beginnt mit ‚der dem Bundesministerium für Justiz …‘, offenbar ein Schreibfehler im RIS; die Kundmachung BGBl. I Nr. 164/2005 liest ‚infolge der dem Bundesministerium für Justiz …‘.
-* lit b nennt seit der Fassung 2020 ‚§ 7 Abs. 1 Z 2 und 3‘; § 7 Abs 1 hat auch eine Z 1. Für ein Amt nach Z 1 sagt lit b nichts: `nichtGeregelt` (`no_uebertritt_beispiele`).
-* § 19 Abs 1 lit e knüpft an die Vollendung des 70. Lebensjahres im Kalenderjahr an; für am 1. Jänner Geborene gehen die Lesarten der Vollendung auseinander (kein Ergebnis, `no_alter_grenzen`).
+* lit b nennt seit der Novelle BGBl. I Nr. 19/2020 nur ‚§ 7 Abs. 1 Z 2 und 3‘; davor verwies sie auf den ganzen § 7 Abs 1. Die Erläuterungen (ErläutRV 19 BlgNR 27. GP, zu Art. 2 Z 2, 3 und 31) sagen: ‚Kein Erlöschen des Amts hat dagegen die Übernahme eines der in § 7 Abs. 1 Z 1 NO angeführten Ämter zur Folge.‘ Gerechnet als `ausgeschlossen`; nach § 119 Abs 1 ist ein Notariatssubstitut zu bestellen (`amtErloschen19`).
+* § 19 Abs 1 lit e knüpft an die Vollendung des 70. Lebensjahres im Kalenderjahr an; für am 1. Jänner Geborene gehen die Lesarten der Vollendung auseinander. Gerechnet werden beide Enden, dazwischen `offen` (`amtErloschen19`, `altersende19`).
 * § 19 lässt das Amt ‚erlöschen‘, § 32 Abs 2 lit. a bis c knüpfen an die Zustellung des Enthebungsbescheids oder die Rechtskraft an; wie beides zeitlich zusammenwirkt, rechnet dieses Modul nicht.
 * § 21 Abs 3: ob Sonn- und Feiertage in die 60 und 90 Tage zählen, sagt der Text nicht; die Jahressumme ist Eingabe.
 
 ## Befunde
 
+* **Ein Regierungsamt beendet das Notaramt nicht:** Wer etwa Minister wird, bleibt Notar; ein Vertreter führt die Kanzlei (`no_uebertritt_beispiele`).
 * **Erlöschen ohne Enthebung:** lit a, e und i; **mit Enthebung:** lit b bis d und f; lit g und h gehen in das X. Hauptstück (`no_enthebung_und_mitteilungen`).
 * **Verhinderung ist kein Wollen:** Wer krank ist, hat anzuzeigen (Abs 5); die zusätzliche Bewilligung ohne Substituten nach Abs 2 Satz 2 erfasst Abs 5 nicht (`no_nichtausuebung_beispiele`).
 
@@ -116,14 +117,17 @@ inductive Endgrund where
   | tod (verstorben : Bool)
   deriving DecidableEq, Repr
 
+/-- Das Ende nach § 19 Abs 1 lit e unter einer Lesart der Vollendung. -/
+def altersendeNach19 (l : Vollendung.Lesart) (geburt : Datum) : Datum := ⟨(Vollendung.tag l geburt 70).jahr + 1, 1, 31⟩
+
 /-- **§ 19 Abs 1 lit e:** Mit Ablauf welchen Tages das Amt wegen Alters erlischt: 31. Jänner nach dem Kalenderjahr der Vollendung des 70. Lebensjahres. `none`, wenn die Lesarten der Vollendung
     auseinandergehen (Geburt am 1. Jänner).
     * @key p19/abs1/lite -/
 def altersende19 (geburt : Datum) : Option Datum :=
-  (Vollendung.eindeutig (fun l => (Vollendung.tag l geburt 70).jahr)).map (fun j => ⟨j + 1, 1, 31⟩)
+  Vollendung.eindeutig (fun l => altersendeNach19 l geburt)
 
-/-- **§ 19 Abs 1 mit Abs 1a:** Erlischt das Amt aus diesem Sachverhalt, am `stichtag` betrachtet? `besteht`: erloschen; `ausgeschlossen`: nicht; `nichtGeregelt`: lit b nennt das Amt nach § 7 Abs 1 Z 1 nicht;
-    `offen`. `none` vor dem 1. April 2020.
+/-- **§ 19 Abs 1 mit Abs 1a:** Erlischt das Amt aus diesem Sachverhalt, am `stichtag` betrachtet? `besteht`: erloschen; `ausgeschlossen`: nicht; `offen`. Ein Amt nach § 7 Abs 1 Z 1 beendet das Notaramt nicht
+    (ErläutRV 19 BlgNR 27. GP). Beim Alter werden beide Lesarten der Vollendung gerechnet. `none` vor dem 1. April 2020.
     * @key p19/abs1/satz1
     * @key p19/abs1/lita
     * @key p19/abs1/litb
@@ -141,14 +145,14 @@ def amtErloschen19 (stichtag : Datum) (g : Endgrund) : Option Ausgang :=
     | .zuruecklegung bmj k unw unb z =>
       ja (bmj && k && unw && unb && (match z with | some d => Datum.le d stichtag | none => false))
     | .uebertrittRechtsanwalt => .besteht
-    | .uebertrittAmt .ziffer1 => .nichtGeregelt
+    | .uebertrittAmt .ziffer1 => .ausgeschlossen
     | .uebertrittAmt _ => .besteht
     | .staatsangehoerigkeit verloren bleibt => ja (verloren && !bleibt)
     | .insolvenz e n => ja (e || n)
     | .alter geburt =>
-      match altersende19 geburt with
-      | some ende => ja (Datum.lt ende stichtag)
-      | none => .offen
+      let frueh := Datum.lt (altersendeNach19 .ablaufVortag geburt) stichtag
+      let spaet := Datum.lt (altersendeNach19 .geburtstag geburt) stichtag
+      if frueh && spaet then .besteht else if !frueh && !spaet then .ausgeschlossen else .offen
     | .verurteilung i v m => ja (i && v && 12 < m)
     | .unfaehigkeit w =>
       match w with
@@ -159,7 +163,7 @@ def amtErloschen19 (stichtag : Datum) (g : Endgrund) : Option Ausgang :=
     | .tod t => ja t
 
 theorem no_uebertritt_beispiele :
-    amtErloschen19 ⟨2026, 12, 24⟩ (.uebertrittAmt .ziffer1) = some .nichtGeregelt ∧
+    amtErloschen19 ⟨2026, 12, 24⟩ (.uebertrittAmt .ziffer1) = some .ausgeschlossen ∧
     amtErloschen19 ⟨2026, 12, 24⟩ (.uebertrittAmt .ziffer2) = some .besteht ∧
     amtErloschen19 ⟨2026, 12, 24⟩ .uebertrittRechtsanwalt = some .besteht ∧
     amtErloschen19 ⟨2026, 12, 24⟩ (.staatsangehoerigkeit true true) = some .ausgeschlossen ∧
@@ -180,7 +184,9 @@ theorem no_uebertritt_beispiele :
 theorem no_alter_grenzen :
     altersende19 ⟨1956, 6, 15⟩ = some ⟨2027, 1, 31⟩ ∧ altersende19 ⟨1956, 1, 1⟩ = none ∧ altersende19 ⟨1956, 1, 2⟩ = some ⟨2027, 1, 31⟩ ∧
     amtErloschen19 ⟨2027, 1, 31⟩ (.alter ⟨1956, 6, 15⟩) = some .ausgeschlossen ∧ amtErloschen19 ⟨2027, 2, 1⟩ (.alter ⟨1956, 6, 15⟩) = some .besteht ∧
-    amtErloschen19 ⟨2027, 2, 1⟩ (.alter ⟨1956, 1, 1⟩) = some .offen := by decide
+    amtErloschen19 ⟨2026, 1, 30⟩ (.alter ⟨1956, 1, 1⟩) = some .ausgeschlossen ∧ amtErloschen19 ⟨2026, 1, 31⟩ (.alter ⟨1956, 1, 1⟩) = some .ausgeschlossen ∧
+    amtErloschen19 ⟨2026, 2, 1⟩ (.alter ⟨1956, 1, 1⟩) = some .offen ∧ amtErloschen19 ⟨2027, 1, 30⟩ (.alter ⟨1956, 1, 1⟩) = some .offen ∧
+    amtErloschen19 ⟨2027, 1, 31⟩ (.alter ⟨1956, 1, 1⟩) = some .offen ∧ amtErloschen19 ⟨2027, 2, 1⟩ (.alter ⟨1956, 1, 1⟩) = some .besteht := by decide
 
 /-- Die Fälle des Abs 1 als Buchstaben. -/
 inductive Buchstabe19 where

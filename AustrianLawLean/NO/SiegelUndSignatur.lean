@@ -44,6 +44,7 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §13‘: 0 Treffer. Nicht abg
 
 ## Befunde
 
+* **Das Zertifikat zeigt mehr als das Siegel:** Es braucht auch den Hinweis, dass der Notar als Urkundsperson tätig ist (`no_siegelinhalt`).
 * **Erlöschen und Suspension:** Beide beenden die Befugnis zur Verwendung beider Signaturen (`no_signaturbefugnis_beispiele`).
 
 ## Annahmen
@@ -85,18 +86,37 @@ inductive Siegelelement where
 def siegelinhalt13 : List Siegelelement :=
   [.laufendeNummer, .staatswappen, .vorUndFamilienname, .eigenschaftOeffentlicherNotar, .republikOesterreich, .land, .amtssitz]
 
-/-- **§ 13 Abs 2 Satz 2:** Was davon im Zertifikat der Beurkundungssignatur nachweisbar sein muss: alles außer laufender Nummer und Staatswappen.
-    * @key p13/abs2/satz2 -/
-def imZertifikatNachzuweisen13 : List Siegelelement :=
-  siegelinhalt13.filter (fun e => e != .laufendeNummer && e != .staatswappen)
+/-- Was im Zertifikat der Beurkundungssignatur stehen muss. -/
+inductive Zertifikatsangabe13 where
+  /-- Ein Element des Amtssiegels. -/
+  | ausSiegel (e : Siegelelement)
+  /-- Der Hinweis auf die Tätigkeit des Notars als Urkundsperson. -/
+  | hinweisUrkundsperson
+  deriving DecidableEq, Repr
 
-/-- **§ 13 Abs 1 Satz 1:** Fehlende Elemente eines Entwurfs; er ist der Kammer vor der Angelobung zur Genehmigung vorzulegen (die Genehmigung selbst ist Entscheidung der Kammer).
+/-- **§ 13 Abs 2 Satz 2:** Im Zertifikat der Beurkundungssignatur nachweisbar sein muss der Siegelinhalt außer laufender Nummer und Staatswappen; das Zertifikat hat auch auf die Tätigkeit
+    als Urkundsperson hinzuweisen.
+    * @key p13/abs2/satz2 -/
+def imZertifikatNachzuweisen13 : List Zertifikatsangabe13 :=
+  (siegelinhalt13.filter (fun e => e != .laufendeNummer && e != .staatswappen)).map .ausSiegel ++ [.hinweisUrkundsperson]
+
+/-- **§ 13 Abs 1 Satz 1:** Wurde der Siegelentwurf vor der Angelobung zur Genehmigung vorgelegt? Am Tag der Angelobung selbst ist es bei bloßen Tagesangaben offen. Die Genehmigung ist
+    Entscheidung der Kammer.
     * @key p13/abs1/satz1 -/
+def siegelvorlageRechtzeitig13 (vorgelegt angelobt : Datum) : Wertung :=
+  if Datum.lt vorgelegt angelobt then .ja else if vorgelegt = angelobt then .offen else .nein
+
+theorem no_siegelvorlage :
+    siegelvorlageRechtzeitig13 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .ja ∧ siegelvorlageRechtzeitig13 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    siegelvorlageRechtzeitig13 ⟨2026, 3, 3⟩ ⟨2026, 3, 2⟩ = .nein := by decide
+
+/-- **§ 13 Abs 2 Satz 1:** Die Elemente, die einem Entwurf fehlen. -/
 def fehlendeSiegelelemente13 (entwurf : List Siegelelement) : List Siegelelement :=
   siegelinhalt13.filter (fun e => !entwurf.contains e)
 
 theorem no_siegelinhalt :
-    imZertifikatNachzuweisen13 = [.vorUndFamilienname, .eigenschaftOeffentlicherNotar, .republikOesterreich, .land, .amtssitz] ∧
+    imZertifikatNachzuweisen13 = [.ausSiegel .vorUndFamilienname, .ausSiegel .eigenschaftOeffentlicherNotar, .ausSiegel .republikOesterreich, .ausSiegel .land, .ausSiegel .amtssitz,
+      .hinweisUrkundsperson] ∧
     fehlendeSiegelelemente13 siegelinhalt13 = [] ∧ fehlendeSiegelelemente13 [.staatswappen, .land] = [.laufendeNummer, .vorUndFamilienname, .eigenschaftOeffentlicherNotar, .republikOesterreich, .amtssitz] := by decide
 
 /-- Die Art der Signatur. -/

@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026. Justiz: § 1 (4 Treffer), § 1a (0), § 2 (2), § 4 (2), § 5 (35, alle geholt), § 5a (0). VwGH: § 1 (5 Treffer), § 5 (6); VfGH: § 1 (0), § 5 (1); BVwG: § 1 (1, nicht einschlägig: Gehaltsrecht), § 5 (0). Von den Treffern zu § 5 sind die unten genannten gelesen und eingeordnet; die übrigen betreffen die Haftung des Notars bei Vertragsverfassung und Treuhand (§§ 1299, 1300 ABGB) und sind nicht modelliert.
+Abgefragt am 24. Dezember 2026. Justiz: § 1 (4 Treffer), § 1a (0), § 2 (2), § 4 (2), § 5 (35, alle geholt), § 5a (0). VwGH: § 1 (5 Treffer), § 5 (6); VfGH: § 1 (0), § 5 (1); BVwG: § 1 (1, nicht einschlägig: Gehaltsrecht), § 5 (0). Von den Treffern zu § 5 sind die unten genannten eingeordnet. Die übrigen betreffen vor allem die Haftung des Notars bei Vertragsverfassung und Treuhand (§§ 1299, 1300 ABGB), daneben weitere Fälle zu Abs 3 (etwa RS0071103) und zu den Kosten von Eingaben nach Abs 4 (RS0071108, RS0045799); sie sind nicht modelliert.
 
 * § 1, OGH **RS0040707** (`ECLI:AT:OGH0002:1959:RS0040707`, Ds1/59): »Der öffentliche Notar ist zu einer Beweissicherung im Sinne der §§ 384 ff ZPO nicht zuständig.« Einordnung: Entscheidung von 1959; in `taetigkeit1` berücksichtigt.
 * § 1, VwGH 97/19/1666 (`ECLI:AT:VWGH:2000:1997191666.X04`): Tätigkeiten nach § 1 Abs 1 und 2 sind Ausübung öffentlicher Gewalt; Einordnung: nicht modelliert (Unionsrecht).
@@ -52,6 +52,8 @@ Abgefragt am 24. Dezember 2026. Justiz: § 1 (4 Treffer), § 1a (0), § 2 (2), �
 * § 2, OGH **RS0040449** (`ECLI:AT:OGH0002:1979:RS0040449`, 5Ob8/79): »es gehört aber nicht zu den Amtsbefugnissen eines öffentlichen Notars, in einem Notariatsakt das Verwandtschaftsverhältnis zwischen den Vertragsparteien zu beurkunden.« Einordnung: Eingabe `innerhalbAmtsbefugnis` in `urkundeNachRsp2` (Lesart zu 1979, § 292 ZPO, § 33 GBG).
 * § 4, OGH **RS0000895** (`ECLI:AT:OGH0002:1925:RS0000895`, zuletzt 3Ob53/06z, 2006): Klage auf Unzulässigkeit der Exekution wegen materieller Ungültigkeit; Einordnung: nicht modelliert (Klagsart).
 * § 4, OGH **RS0035208** (`ECLI:AT:OGH0002:1926:RS0035208`): Zuständigkeit nach Art XVII EGEO nur für Klagen über die Exekutionskraft; Einordnung: nicht modelliert.
+* § 5 Abs 3, OGH **RS0071096** (`ECLI:AT:OGH0002:1987:RS0071096`, 1Ob45/86): »Der bloße Verdacht der Gläubigerbenachteiligung reicht nicht aus, um das Geschäft als bedenklich anzusehen; eine Nachforschungspflicht des Notars in dieser Richtung besteht nicht.« Einordnung: bei der Wertung `verdaechtig` in `mitwirkungVersagen5` zu beachten.
+* § 5 Abs 3, OGH **RS0029145** (`ECLI:AT:OGH0002:1974:RS0029145`, Ds1/74): »Zum Unterschied zwischen Scheingeschäft und Umgehungsgeschäft.« Einordnung: bei der Wertung `zumSchein` in `mitwirkungVersagen5` zu beachten; die Abgrenzung selbst ist nicht modelliert.
 * § 5, OGH **RS0001919** (`ECLI:AT:OGH0002:1963:RS0001919`, 3Ob96/63): »Auch im Exekutionsverfahren ist ein Notar nicht befugt, namens der Parteien schriftliche Rekurse zu fertigen.« Einordnung: zu § 5 in alter Fassung (1968), nicht übertragen; die geltende Fassung nennt die Exekutionsverfahren.
 * § 5, OGH **RS0038775** (`ECLI:AT:OGH0002:1973:RS0038775`, 5Ob53/73; 3Ob233/97d): Ein Notar, der eine Privaturkunde verfasst, hat alle Parteien zu beraten; Einordnung: nicht modelliert. Ein Doppelvertretungsverbot für die Vertretung nach Abs 1 steht in § 5 nicht.
 * § 5, VwGH 2001/16/0060 (`ECLI:AT:VWGH:2001:2001160060.X01`): Die Berufung auf die Vollmacht ersetzt den Nachweis, auch nach § 5 Abs 4a NO; Einordnung: `vollmachtNachweisNoetig5`.
@@ -66,6 +68,7 @@ Abgefragt am 24. Dezember 2026. Justiz: § 1 (4 Treffer), § 1a (0), § 2 (2), �
 
 ## Befunde
 
+* **Amtshandlungen als Gerichtskommissär gehören zum Amt** (`no_gerichtskommissaer_amt`).
 * **Zivilprozess nur unter den Voraussetzungen des Abs 2.** Abs 1 nennt Zivilprozesse nicht; Abs 2 öffnet sie dem Notar am Amtssitz mit weniger als zwei Rechtsanwälten vor den Bezirksgerichten, die ihn als Gerichtskommissär heranziehen. Ohne das gibt § 5 keine Befugnis (`nichtNach5`); was die ZPO erlaubt, ist hier nicht geprüft.
 * **Abs 2 nennt Exekutionsverfahren nicht** (`no_abs2_nicht_exekution`).
 * **Im Rekursverfahren mit Gegnerantrag nach § 6 Abs 1 AußStrG ist nur ein Rechtsanwalt befugt**, § 5 Abs 1 hilft dem Notar dann nicht (`no_rekurs_streitig_ohne_notar`, Anschluss an `AussStrG.Vertretung.vertreterBefugt6`).
@@ -79,7 +82,7 @@ Abgefragt am 24. Dezember 2026. Justiz: § 1 (4 Treffer), § 1a (0), § 2 (2), �
 
 * Die Zurechnung von Haftung und Sorgfalt (§§ 1299, 1300 ABGB), die Beweiskraft öffentlicher Urkunden (§§ 292 ff ZPO) und die Verschwiegenheit (§ 37 NO, Paket 2).
 * Die Verfassung von Privaturkunden ist als Befugnis (Abs 1 Satz 1 erster Fall) ohne Voraussetzung; sie ist in `befugnisVertretung5` nicht eigens geführt.
-* @nicht-modelliert p1/abs2: Gerichtskommissär nach besonderen gesetzlichen Vorschriften (Gerichtskommissärsgesetz); die Norm selbst hat keine Voraussetzung.
+* Was der Gerichtskommissär im Einzelnen zu tun hat, steht in besonderen Gesetzen (Gerichtskommissärsgesetz); nicht modelliert.
 * @nicht-modelliert p1/abs3: Feststellung, dass Notare öffentliche Aufgaben besorgen (unbeschadet Art. 51 AEUV); keine Rechenregel.
 * @nicht-modelliert p1/abs4/satz1: Sprachregel zu männlichen Bezeichnungen.
 * @nicht-modelliert p1/abs4/satz2: Sprachregel zur Anwendung auf bestimmte Personen.
@@ -117,21 +120,28 @@ inductive Amtstaetigkeit where
   | geldOderWertpapiereUebernehmen
   /-- Beweissicherung nach §§ 384 ff ZPO. -/
   | beweissicherung
+  /-- Amtshandlungen als Gerichtskommissär nach besonderen gesetzlichen Vorschriften. -/
+  | gerichtskommissaer
   /-- Eine andere Tätigkeit. -/
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 1 Abs 1:** Ist das eine Amtstätigkeit des Notars? Die vier genannten ja; die Beweissicherung nicht (OGH RS0040707, 1959); sonst sagt Abs 1 nichts.
-    * @key p1/abs1 -/
+/-- **§ 1 Abs 1 und 2:** Ist das eine Amtstätigkeit des Notars? Die vier in Abs 1 genannten ja, ebenso die Amtshandlungen als Gerichtskommissär (Abs 2); die Beweissicherung nicht
+    (OGH RS0040707, 1959); sonst sagt § 1 nichts.
+    * @key p1/abs1
+    * @key p1/abs2 -/
 def taetigkeit1 (stichtag : Datum) (t : Amtstaetigkeit) : Option Ausgang :=
   abFassung ⟨2011, 11, 22⟩ stichtag
     (match t with
-     | .urkundeUeberRechtsgeschaeft | .urkundeUeberTatsache | .urkundenVerwahren | .geldOderWertpapiereUebernehmen => .besteht
+     | .urkundeUeberRechtsgeschaeft | .urkundeUeberTatsache | .urkundenVerwahren | .geldOderWertpapiereUebernehmen | .gerichtskommissaer => .besteht
      | .beweissicherung => .ausgeschlossen
      | .sonstige => .nichtGeregelt)
 
 /-- **OGH RS0040707:** Für die Beweissicherung ist der Notar nicht zuständig. -/
 theorem no_beweissicherung_nicht : taetigkeit1 ⟨2026, 12, 24⟩ .beweissicherung = some .ausgeschlossen := by decide
+
+/-- **§ 1 Abs 2:** Auch die Amtshandlung als Gerichtskommissär ist eine Amtstätigkeit. -/
+theorem no_gerichtskommissaer_amt : taetigkeit1 ⟨2026, 12, 24⟩ .gerichtskommissaer = some .besteht := by decide
 
 /-! ## § 1a: Schriftlichkeit elektronischer Signaturen -/
 
@@ -350,17 +360,18 @@ inductive Stelle5 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 5 Abs 4a:** Ist neben der Berufung auf die Bevollmächtigung ihr urkundlicher Nachweis nötig? Vor Gerichten und Verwaltungsbehörden nicht; für andere sagt Abs 4a nichts.
+/-- **§ 5 Abs 4a:** Ist neben der Berufung auf die Bevollmächtigung ihr urkundlicher Nachweis nötig? Vor Gerichten und Verwaltungsbehörden nicht (`ausgeschlossen`); ohne Berufung oder vor
+    anderen Stellen sagt Abs 4a nichts (`nichtGeregelt`).
     * @key p5/abs4a -/
-def vollmachtNachweisNoetig5 (stichtag : Datum) (s : Stelle5) (beruftSichAufVollmacht : Bool) : Option Wertung :=
+def vollmachtNachweisNoetig5 (stichtag : Datum) (s : Stelle5) (beruftSichAufVollmacht : Bool) : Option Ausgang :=
   abFassung ⟨2014, 1, 1⟩ stichtag
-    (if beruftSichAufVollmacht && s != .sonstige then .nein else .offen)
+    (if beruftSichAufVollmacht && s != .sonstige then .ausgeschlossen else .nichtGeregelt)
 
 theorem no_vollmacht_beispiele :
-    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .gericht true = some .nein ∧
-    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .verwaltungsbehoerde true = some .nein ∧
-    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .sonstige true = some .offen ∧
-    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .gericht false = some .offen ∧
+    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .gericht true = some .ausgeschlossen ∧
+    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .verwaltungsbehoerde true = some .ausgeschlossen ∧
+    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .sonstige true = some .nichtGeregelt ∧
+    vollmachtNachweisNoetig5 ⟨2026, 12, 24⟩ .gericht false = some .nichtGeregelt ∧
     eingabeUnterschriftFehlt5 true false = true ∧ eingabeUnterschriftFehlt5 true true = false ∧ eingabeUnterschriftFehlt5 false false = false := by decide
 
 /-! ## § 5a: Privaturkunde vor dem Notar -/

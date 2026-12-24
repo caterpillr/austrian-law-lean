@@ -7,7 +7,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 Bildung, Genehmigung, Widerruf, Firma und Kanzleisitz der Notar-Partnerschaft. Die §§ 25 ff. folgen in Paket 2 und sind hier nur verwiesen.
 
-Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 22 (`NOR40072130`), § 23 (`NOR40263735`), § 24 (`NOR40263736`).
+Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, Notariatsordnung (NO, Gesetzesnummer `10001677`): § 22 (`NOR40072130`), § 23 (`NOR40263735`), § 24 (`NOR40263736`); aus § 25 ist nur Z 2 zitiert (siehe unten).
 
 Zitate:
 * **§ 22 NO** (`NOR40072130`):
@@ -37,6 +37,8 @@ Zitate:
   * § 24 Abs 1 Satz 6: „Erlischt das Amt eines Notars, so ist die Firma spätestens mit Beendigung seiner Substitution zu ändern.“
   * § 24 Abs 2 Satz 1: „Die Notar-Partnerschaft darf nur einen Kanzleisitz haben.“
   * § 24 Abs 2 Satz 2: „Im Fall einer Notar-Partnerschaft zwischen nicht in Kanzleigemeinschaft stehenden Notaren gilt § 18 mit der Maßgabe, dass jeder der Notar-Partnerschaft angehörende Notar einen regulären Kanzleibetrieb an seinem Amtssitz zu gewährleisten hat.“
+* **§ 25 NO** (`NOR40263737`, nur Z 2; der Paragraph selbst folgt in Paket 2):
+  * § 25 Z 2: „Ist an der Partnerschaft nur ein Notar beteiligt, so muß zumindest ein der Partnerschaft angehörender Notariatskandidat zum Dauersubstituten des Notars bestellt sein.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,11 +49,12 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §22‘, ‚§23‘ und ‚§
 ## Spannungen
 
 **Wortlautfragen:**
-* § 22 Abs 1 lässt Partnerschaften mit ‚einem oder mehreren anderen Notaren sowie mit Notariatskandidaten‘ zu; ob ein Notar allein mit Kandidaten genügt, liest sich aus ‚sowie‘ nicht sicher: offen (`no_partner_beispiele`).
+* § 22 Abs 1 nennt ‚mit einem oder mehreren anderen Notaren sowie mit Notariatskandidaten‘; den Fall eines einzigen Notars regelt erst § 25 Z 2: möglich, wenn ein Kandidat der Partnerschaft zum Dauersubstituten bestellt ist (`partnerschaftMoeglich22`).
 * § 24 Abs 1 Satz 2 und 3 regeln persönlich haftende und kommanditierende Kandidaten; sind beide beteiligt, gilt der speziellere Satz 3 (Lesart).
 
 ## Befunde
 
+* **Ein Notar allein:** Mit Kandidaten geht es, wenn einer von ihnen als sein Dauervertreter (Dauersubstitut) bestellt ist (`no_partner_beispiele`).
 * **Firma:** Kandidaten ändern den Schluss der Firma, ihre Namen dürfen nicht hinein (`no_firma_beispiele`).
 
 ## Annahmen
@@ -94,13 +97,18 @@ structure Beteiligte22 where
   sonstige : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 22 Abs 1:** Kann aus diesen Beteiligten in dieser Rechtsform eine Notar-Partnerschaft gebildet werden (unter den §§ 24, 25, hier nicht geprüft)? Ein Notar allein mit Kandidaten: offen.
+/-- **§ 22 Abs 1:** Kann aus diesen Beteiligten in dieser Rechtsform eine Notar-Partnerschaft gebildet werden? Von den §§ 24, 25 ist nur § 25 Z 2 geprüft: Ist nur ein Notar beteiligt, muss
+    zumindest ein der Partnerschaft angehörender Kandidat zu seinem Dauersubstituten bestellt sein (`dauersubstitutBestellt`; `.offen`, wenn unbekannt).
     * @key p22/abs1 -/
-def partnerschaftMoeglich22 (stichtag : Datum) (b : Beteiligte22) (r : Rechtsform22) : Option Ausgang :=
+def partnerschaftMoeglich22 (stichtag : Datum) (b : Beteiligte22) (dauersubstitutBestellt : Wertung) (r : Rechtsform22) : Option Ausgang :=
   if Datum.lt stichtag ⟨2007, 1, 1⟩ then none else some <|
     if r = .andere || b.notare = 0 || 0 < b.sonstige then .ausgeschlossen
     else if 2 ≤ b.notare then .besteht
-    else if 1 ≤ b.qualifizierteKandidaten then .offen else .ausgeschlossen
+    else if b.qualifizierteKandidaten = 0 then .ausgeschlossen
+    else match dauersubstitutBestellt with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
 
 /-- **§ 22 Abs 2 Satz 1 und 3:** Die Genehmigung durch die Kammer des Kanzleisitzes ist zu erteilen, wenn der Vertrag weder gesetzlichen Bestimmungen noch Standespflichten widerspricht.
     * @key p22/abs2/satz1
@@ -109,10 +117,11 @@ def genehmigungZuErteilen22 (widersprichtGesetz widersprichtStandespflichten : W
   Wertung.und (Wertung.nicht widersprichtGesetz) (Wertung.nicht widersprichtStandespflichten)
 
 theorem no_partner_beispiele :
-    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .og = some .besteht ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 1, 0⟩ .kg = some .besteht ∧
-    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨1, 2, 0⟩ .og = some .offen ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨1, 0, 0⟩ .og = some .ausgeschlossen ∧
-    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨0, 3, 0⟩ .og = some .ausgeschlossen ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 0, 1⟩ .og = some .ausgeschlossen ∧
-    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .andere = some .ausgeschlossen ∧ partnerschaftMoeglich22 ⟨2006, 12, 31⟩ ⟨2, 0, 0⟩ .og = none ∧
+    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .offen .og = some .besteht ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 1, 0⟩ .nein .kg = some .besteht ∧
+    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨1, 2, 0⟩ .ja .og = some .besteht ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨1, 2, 0⟩ .nein .og = some .ausgeschlossen ∧
+    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨1, 2, 0⟩ .offen .og = some .offen ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨1, 0, 0⟩ .ja .og = some .ausgeschlossen ∧
+    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨0, 3, 0⟩ .ja .og = some .ausgeschlossen ∧ partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 0, 1⟩ .offen .og = some .ausgeschlossen ∧
+    partnerschaftMoeglich22 ⟨2026, 12, 24⟩ ⟨2, 0, 0⟩ .offen .andere = some .ausgeschlossen ∧ partnerschaftMoeglich22 ⟨2006, 12, 31⟩ ⟨2, 0, 0⟩ .offen .og = none ∧
     genehmigungZuErteilen22 .nein .nein = .ja ∧ genehmigungZuErteilen22 .ja .nein = .nein ∧ genehmigungZuErteilen22 .nein .offen = .offen := by decide
 
 /-! ## § 23: Antrag, Änderungen, Widerruf -/
@@ -214,8 +223,8 @@ theorem no_firma_beispiele :
     sitzZulaessig24 1 = true ∧ sitzZulaessig24 2 = false ∧
     kanzleibetriebGewaehrleistet24 true 2 2 = some true ∧ kanzleibetriebGewaehrleistet24 true 1 2 = some false ∧ kanzleibetriebGewaehrleistet24 false 0 2 = none := by decide
 
-/-- Ein Notar mit einem Kandidaten ist offen; die Fassung ab 1. Jänner 2007. -/
+/-- Ein Notar mit einem Kandidaten: ohne Angabe zum Dauersubstituten offen; die Fassung ab 1. Jänner 2007. -/
 theorem no_partner_grenzen :
-    partnerschaftMoeglich22 ⟨2007, 1, 1⟩ ⟨1, 1, 0⟩ .og = some .offen := by decide
+    partnerschaftMoeglich22 ⟨2007, 1, 1⟩ ⟨1, 1, 0⟩ .offen .og = some .offen ∧ partnerschaftMoeglich22 ⟨2007, 1, 1⟩ ⟨1, 1, 0⟩ .ja .kg = some .besteht := by decide
 
 end AustrianLawLean.NO.NotarPartnerschaft

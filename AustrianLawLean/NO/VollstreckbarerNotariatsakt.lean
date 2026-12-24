@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EO.Exekutionstitel1
+import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
 # Der vollstreckbare Notariatsakt (§§ 3, 3a, 3b NO)
@@ -36,10 +37,11 @@ Abgefragt am 24. Dezember 2026. Justiz: § 3 (32 Treffer, alle geholt), § 3a (9
 * § 3, OGH **RS0070879** (`ECLI:AT:OGH0002:1988:RS0070879`): »Die bloße Feststellung einer Verbindlichkeit genügt ebensowenig wie die Festsetzung einer Rechtslage oder die Regelung eines Rechtsverhältnisses, woraus sich erst die Verpflichtung zu einer Handlung oder Unterlassung ergibt.« Einordnung: zur alten Gliederung (§ 3 Abs 1 lit a); in die Eingabe `verpflichtungZurLeistung` zu übernehmen (Wertung).
 * § 3, OGH **RS0000487** (`ECLI:AT:OGH0002:1988:RS0000487`, zuletzt 3Ob178/24h, 2024): Bestimmtheit nach Art, Umfang und Zeit kann sich aus dem Zusammenhang ergeben; Einordnung: Eingaben zu lit b.
 * § 3, OGH **RS0000565** (`ECLI:AT:OGH0002:1979:RS0000565`, zuletzt 9Ob43/25a, 2025): »Bei Geldforderungen muss im Exekutionstitel eine bestimmte Geldsumme angegeben sein. Auch Nebengebühren sind im Exekutionstitel mit einem ziffernmäßig bestimmten Betrag anzugeben.« Einordnung: Eingabe `umfang` (Wertung).
+* § 3, OGH **RS0000567** (`ECLI:AT:OGH0002:1975:RS0000567`, 3Ob132/75): »Sind die Nebengebühren der Höhe nach im Notariatsakt nicht ziffernmäßig angegeben, so ist er als Exekutionstitel zugunsten dieser Ansprüche nicht materiell vollstreckbar.« Einordnung: ebenfalls Eingabe `umfang` (lit b).
 * § 3, OGH **RS0065266** (`ECLI:AT:OGH0002:1995:RS0065266`): Der Rechtstitel muss die Mindesterfordernisse der Entstehung des Anspruchs zeigen; Einordnung: Eingabe `rechtstitel`.
 * § 3, OGH **RS0129959** (`ECLI:AT:OGH0002:2015:RS0129959`, 3Ob197/14p): Ohne Angabe der Kreditzuzählung ist der Rechtsgrund nicht schlüssig dargestellt; Einordnung: Eingabe `rechtstitel`.
 * § 3, OGH **RS0001291** (`ECLI:AT:OGH0002:1974:RS0001291`): »Die Vorschriften des § 3 NO und des § 7 Abs 2 EO sind zwingendes Recht.« Einordnung: keine abweichende Vereinbarung im Modell.
-* § 3, OGH **RS0001344** (`ECLI:AT:OGH0002:1952:RS0001344`), **RS0000504** und **RS0000567**: Die Vereinbarung, der Gläubiger müsse Fälligkeit und Höhe nicht durch Urkunden nachweisen, hilft nicht; Einordnung: betrifft § 7 Abs 2 EO (Nachweis bei Exekutionsbewilligung), nicht modelliert.
+* § 3, OGH **RS0001344** (`ECLI:AT:OGH0002:1952:RS0001344`) und **RS0000504**: Die Vereinbarung, der Gläubiger müsse Fälligkeit und Höhe nicht durch Urkunden nachweisen, hilft nicht; Einordnung: betrifft § 7 Abs 2 EO (Nachweis bei Exekutionsbewilligung), nicht modelliert.
 * § 3, OGH **RS0001104** (`ECLI:AT:OGH0002:1987:RS0001104`), **RS0001111**, **RS0001422**, **RS0001332**: Fälligkeit, aufschiebende Bedingung, Terminsverlust und Vertragsstrafe sind durch Urkunden nachzuweisen; Einordnung: EO-Recht, nicht modelliert (`EO.Bewilligung7` rechnet § 7 EO).
 * § 3, OGH **RS0001541** (`ECLI:AT:OGH0002:1991:RS0001541`) und **RS0000893**: Klagen gegen die Exekution aus dem Notariatsakt (Art XVII EGEO, § 39 Abs 1 Z 1 EO, Oppositionsklage); Einordnung: nicht modelliert.
 * § 3, OGH **RS0000428** (`ECLI:AT:OGH0002:1987:RS0000428`): Exekution gegen den dritten Pfandbesteller ohne besondere Verpflichtungserklärung; Einordnung: nicht modelliert.
@@ -80,6 +82,7 @@ namespace AustrianLawLean.NO.VollstreckbarerNotariatsakt
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 3: Voraussetzungen -/
 
@@ -245,21 +248,28 @@ theorem no_drittwirkung_beispiele :
 /-! ## § 3b: Bestätigungen für die Vollstreckung im Ausland -/
 
 /-- **§ 3b Satz 1 und 2:** Muss der Notar die Bestätigung erteilen (eine öffentliche Urkunde)? Auf Antrag der Partei, bei einem exekutionsfähigen Notariatsakt, soweit die
-    Bestätigung für die Vollstreckung im Ausland erforderlich ist. Für Notariatsakte bis 20. Jänner 2005 nicht anzuwenden (Art VII § 1 Abs 2 BGBl I Nr 68/2005).
+    Bestätigung für die Vollstreckung im Ausland erforderlich ist. Ohne Antrag oder ohne Auslandsbedarf sagt Satz 1 nichts (`nichtGeregelt`). Für Notariatsakte bis 20. Jänner 2005
+    nicht anzuwenden (Art VII § 1 Abs 2 BGBl I Nr 68/2005).
     * @key p3b/t1/satz1
     * @key p3b/t1/satz2 -/
-def bestaetigungSchuldet3b (aufgenommenAm : Datum) (antragDerPartei fuerAuslandErforderlich : Bool) (exekutionsfaehig : Wertung) : Option Wertung :=
+def bestaetigungSchuldet3b (aufgenommenAm : Datum) (antragDerPartei fuerAuslandErforderlich : Bool) (exekutionsfaehig : Wertung) : Option Ausgang :=
   if Datum.le aufgenommenAm ⟨2005, 1, 20⟩ then none
-  else some (if antragDerPartei && fuerAuslandErforderlich then exekutionsfaehig else .offen)
+  else some (if antragDerPartei && fuerAuslandErforderlich then
+      match exekutionsfaehig with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
+    else .nichtGeregelt)
 
 /-- **§ 3b Satz 3:** Muss der Notar eine Bestätigung berichtigen? Wenn sie auf Grund eines Fehlers vom Notariatsakt abweicht.
     * @key p3b/t1/satz3 -/
 def berichtigungSchuldet3b (abweichungVomAkt aufgrundEinesFehlers : Bool) : Bool := abweichungVomAkt && aufgrundEinesFehlers
 
 theorem no_bestaetigung_beispiele :
-    bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true true .ja = some .ja ∧ bestaetigungSchuldet3b ⟨2020, 5, 5⟩ false true .ja = some .offen ∧
-    bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true false .ja = some .offen ∧ bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true true .nein = some .nein ∧
-    bestaetigungSchuldet3b ⟨2005, 1, 20⟩ true true .ja = none ∧ bestaetigungSchuldet3b ⟨2005, 1, 21⟩ true true .ja = some .ja ∧
+    bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true true .ja = some .besteht ∧ bestaetigungSchuldet3b ⟨2020, 5, 5⟩ false true .ja = some .nichtGeregelt ∧
+    bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true false .ja = some .nichtGeregelt ∧ bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true true .nein = some .ausgeschlossen ∧
+    bestaetigungSchuldet3b ⟨2020, 5, 5⟩ true true .offen = some .offen ∧
+    bestaetigungSchuldet3b ⟨2005, 1, 20⟩ true true .ja = none ∧ bestaetigungSchuldet3b ⟨2005, 1, 21⟩ true true .ja = some .besteht ∧
     berichtigungSchuldet3b true true = true ∧ berichtigungSchuldet3b true false = false ∧ berichtigungSchuldet3b false true = false := by decide
 
 /-- Die Merkmale des § 3 lit a bis d, jedes einmal. -/

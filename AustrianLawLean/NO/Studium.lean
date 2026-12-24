@@ -41,13 +41,14 @@ Abgefragt am 24. Dezember 2026, Justiz unter ‚NO §6a‘: 0 Treffer. Nicht abg
 
 ## Befunde
 
+* **Auch die Grundlagen, die Wirtschaft und sonstige Fächer mit Rechtsbezug müssen vorkommen** (`no_studium_schwellen`, `fehlendeGebiete`).
 * **Zwei Schwellen nebeneinander:** 240 ECTS für das Studium (Abs 1), 200 für die Wissensgebiete des Abs 2 und davon 150 rechtswissenschaftlich (`no_studium_schwellen`).
-* **Übergang:** Art. XVII § 6 BGBl. I Nr. 111/2007 wendet § 6a nur auf rechtswissenschaftliche Studien an, die nach dem 31. August 2009 begonnen werden; bei mehreren Studien zählt das abschließende. Früher begonnene Studien sind nicht gerechnet. Art. XVII § 7 wendet Abs 4 auf Anträge an, die nach dem 31. August 2009 eingebracht werden. Die Fassung BGBl. I Nr. 71/2022 (§ 189 Abs 16 NO) gilt ab 1. Juli 2022.
+* **Übergang:** Art. XVII § 6 BGBl. I Nr. 111/2007 wendet § 6a nur auf rechtswissenschaftliche Studien an, die nach dem 31. August 2009 begonnen werden; bei mehreren Studien zählt das abschließende. Früher begonnene Studien sind nicht gerechnet (`no_uebergang_studium`). Art. XVII § 7 wendet Abs 4 auf Anträge an, die nach dem 31. August 2009 eingebracht werden. Die Fassung BGBl. I Nr. 71/2022 (§ 189 Abs 16 NO) gilt ab 1. Juli 2022.
 
 ## Annahmen
 
 * ‚Mindestens vier Jahre‘ wird als zumindest 48 Monate gerechnet.
-* ‚Angemessene Kenntnisse‘ und der ‚angemessene Umfang‘ sind Wertungen. Die Summen der ECTS nach Gebieten sind Eingaben; die Gebiete Z 1 bis 5 müssen jeweils mit mehr als null ECTS vorkommen (ohne Nachweis keine Kenntnisse).
+* ‚Angemessene Kenntnisse‘ und der ‚angemessene Umfang‘ sind Wertungen. Die Summen der ECTS nach Gebieten sind Eingaben; die Gebiete Z 1 bis 5 und die drei Gebiete der Z 7 müssen jeweils mit mehr als null ECTS vorkommen (ohne Nachweis keine Kenntnisse). Z 6 (‚erforderlichenfalls‘) verlangt nichts. Innerhalb einer Ziffer werden die genannten Fächer (etwa Unternehmens- und Steuerrecht in Z 4) nicht einzeln gezählt; das fällt unter die Wertung ‚angemessen‘.
 
 ## Nicht modelliert
 
@@ -83,26 +84,42 @@ structure Ects where
   sonstigeRecht : Nat
   /-- Z 7: Grundlagen des Rechts. -/
   grundlagen : Nat
-  /-- Z 7: wirtschaftswissenschaftliche und sonstige Gebiete mit Bezug zum Recht. -/
-  nichtRechtlich : Nat
+  /-- Z 7: wirtschaftswissenschaftliche Gebiete. -/
+  wirtschaftswissenschaft : Nat
+  /-- Z 7: sonstige Gebiete mit Bezug zum Recht. -/
+  sonstigeMitRechtsbezug : Nat
   deriving DecidableEq, Repr
 
 /-- Die Summe aller Wissensgebiete des Abs 2 (Schlussteil Satz 2). -/
 def Ects.summe (e : Ects) : Nat :=
-  e.zivilrecht + e.strafrecht + e.oeffentlichesRecht + e.wirtschaftsrecht + e.europaUndVoelkerrecht + e.sonstigeRecht + e.grundlagen + e.nichtRechtlich
+  e.zivilrecht + e.strafrecht + e.oeffentlichesRecht + e.wirtschaftsrecht + e.europaUndVoelkerrecht + e.sonstigeRecht + e.grundlagen + e.wirtschaftswissenschaft + e.sonstigeMitRechtsbezug
 
 /-- Die rechtswissenschaftlichen Gebiete ohne die Grundlagen des Rechts. -/
 def Ects.rechtswissenschaftlich (e : Ects) : Nat :=
   e.zivilrecht + e.strafrecht + e.oeffentlichesRecht + e.wirtschaftsrecht + e.europaUndVoelkerrecht + e.sonstigeRecht
 
-/-- **Abs 2 Z 1 bis 5:** Gebiete ohne jeden ECTS-Punkt.
+/-- Die Gebiete des Abs 2, die vorkommen müssen (Z 6 nicht: ‚erforderlichenfalls‘). -/
+inductive Gebiet6a where
+  | z1
+  | z2
+  | z3
+  | z4
+  | z5
+  | grundlagen
+  | wirtschaftswissenschaft
+  | sonstigeMitRechtsbezug
+  deriving DecidableEq, Repr
+
+/-- **Abs 2 Z 1 bis 5 und Z 7:** Gebiete ohne jeden ECTS-Punkt.
     * @key p6a/abs2/z1
     * @key p6a/abs2/z2
     * @key p6a/abs2/z3
     * @key p6a/abs2/z4
-    * @key p6a/abs2/z5 -/
-def fehlendeGebiete (e : Ects) : List Nat :=
-  [(1, e.zivilrecht), (2, e.strafrecht), (3, e.oeffentlichesRecht), (4, e.wirtschaftsrecht), (5, e.europaUndVoelkerrecht)].filterMap
+    * @key p6a/abs2/z5
+    * @key p6a/abs2/z7 -/
+def fehlendeGebiete (e : Ects) : List Gebiet6a :=
+  [(Gebiet6a.z1, e.zivilrecht), (.z2, e.strafrecht), (.z3, e.oeffentlichesRecht), (.z4, e.wirtschaftsrecht), (.z5, e.europaUndVoelkerrecht),
+    (.grundlagen, e.grundlagen), (.wirtschaftswissenschaft, e.wirtschaftswissenschaft), (.sonstigeMitRechtsbezug, e.sonstigeMitRechtsbezug)].filterMap
     (fun p => if p.2 = 0 then some p.1 else none)
 
 /-- **Abs 2 Schlussteil Satz 2 (beide Lesarten der Z 7):** Zumindest 150 ECTS rechtswissenschaftlich? Ja, wenn auch ohne die Grundlagen; nein, wenn auch mit ihnen nicht; sonst offen.
@@ -153,18 +170,21 @@ def studiumGenuegt6a (stichtag : Datum) (s : Studiengang) : Option Wertung :=
 /-- Ein Studium an der Untergrenze. -/
 def grenzStudium : Studiengang :=
   { universitaet := true, rechtswissenschaftlicherGrad := true, dauerMonate := 48, ectsGesamt := 240,
-    gebiete := { zivilrecht := 50, strafrecht := 25, oeffentlichesRecht := 35, wirtschaftsrecht := 25, europaUndVoelkerrecht := 10, sonstigeRecht := 5, grundlagen := 0, nichtRechtlich := 50 },
+    gebiete := { zivilrecht := 50, strafrecht := 25, oeffentlichesRecht := 35, wirtschaftsrecht := 25, europaUndVoelkerrecht := 10, sonstigeRecht := 5, grundlagen := 5, wirtschaftswissenschaft := 25, sonstigeMitRechtsbezug := 20 },
     angemessen := .ja, nachgewiesen := true, arbeit := true, beginn := ⟨2019, 10, 1⟩ }
 
-/-- Die Schwellen beidseitig: 240 ECTS, 48 Monate, 200 und 150 ECTS, und die offene Lesart bei 149 Punkten mit Grundlagen. -/
+/-- Die Schwellen beidseitig: 240 ECTS, 48 Monate, 200 und 150 ECTS, die offene Lesart bei 149 Punkten mit Grundlagen; jedes Gebiet der Z 7 muss vorkommen. -/
 theorem no_studium_schwellen :
     studiumGenuegt6a ⟨2026, 12, 24⟩ grenzStudium = some .ja ∧
     studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with ectsGesamt := 239 } = some .nein ∧
     studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with dauerMonate := 47 } = some .nein ∧
-    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with nichtRechtlich := 49 } } = some .nein ∧
-    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with zivilrecht := 49, nichtRechtlich := 51 } } = some .nein ∧
-    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with zivilrecht := 49, grundlagen := 5, nichtRechtlich := 46 } } = some .offen ∧
+    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with sonstigeMitRechtsbezug := 19 } } = some .nein ∧
+    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with zivilrecht := 40, wirtschaftswissenschaft := 35 } } = some .nein ∧
+    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with zivilrecht := 49, wirtschaftswissenschaft := 26 } } = some .offen ∧
     studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with strafrecht := 0, zivilrecht := 75 } } = some .nein ∧
+    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with grundlagen := 0, wirtschaftswissenschaft := 30 } } = some .nein ∧
+    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with wirtschaftswissenschaft := 0, sonstigeMitRechtsbezug := 45 } } = some .nein ∧
+    studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with gebiete := { grenzStudium.gebiete with sonstigeMitRechtsbezug := 0, wirtschaftswissenschaft := 45 } } = some .nein ∧
     studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with angemessen := .offen } = some .offen ∧
     studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with arbeit := false } = some .nein ∧
     studiumGenuegt6a ⟨2026, 12, 24⟩ { grenzStudium with nachgewiesen := false } = some .nein ∧
@@ -202,12 +222,12 @@ theorem no_gleichwertigkeit_beispiele :
     anderesStudiumEntspricht6a ⟨2020, 1, 1⟩ .euEwrSchweiz false .ja = none ∧
     anderesStudiumEntspricht6a ⟨2009, 8, 31⟩ .euEwrSchweiz true .ja = none := by decide
 
-/-- Die Nummern der fehlenden Gebiete, die Schwelle mit Grundlagen genau bei 150 und die Untergrenzen des Beispielstudiums. -/
+/-- Die fehlenden Gebiete, die Schwelle mit Grundlagen genau bei 150 und die Untergrenzen des Beispielstudiums. -/
 theorem no_gebiete_und_schwellen_genau :
-    fehlendeGebiete ⟨0, 0, 0, 0, 0, 1, 1, 1⟩ = [1, 2, 3, 4, 5] ∧
-    fehlendeGebiete ⟨1, 1, 1, 1, 1, 0, 0, 0⟩ = [] ∧
-    rechtswissenschaftlich150 ⟨145, 0, 0, 0, 0, 0, 5, 0⟩ = .offen ∧
-    rechtswissenschaftlich150 ⟨144, 0, 0, 0, 0, 0, 5, 0⟩ = .nein ∧
+    fehlendeGebiete ⟨0, 0, 0, 0, 0, 1, 0, 0, 0⟩ = [.z1, .z2, .z3, .z4, .z5, .grundlagen, .wirtschaftswissenschaft, .sonstigeMitRechtsbezug] ∧
+    fehlendeGebiete ⟨1, 1, 1, 1, 1, 0, 1, 1, 1⟩ = [] ∧
+    rechtswissenschaftlich150 ⟨145, 0, 0, 0, 0, 0, 5, 0, 0⟩ = .offen ∧
+    rechtswissenschaftlich150 ⟨144, 0, 0, 0, 0, 0, 5, 0, 0⟩ = .nein ∧
     grenzStudium.dauerMonate = 48 ∧
     grenzStudium.ectsGesamt = 240 ∧
     grenzStudium.gebiete.summe = 200 ∧

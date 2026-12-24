@@ -49,11 +49,12 @@ Abgefragt am 24. Dezember 2026, Justiz: §§ 14 bis 17 0 Treffer; § 18 1 Treffe
 
 ## Befunde
 
-* **Verlust durch Fristablauf und Feststellung sind zwei Dinge:** Die Folge, als verzichtend angesehen zu werden, knüpft an das Verstreichen der Frist; das Bundesministerium stellt sie fest und spricht zugleich die Enthebung vom bisherigen Amt aus (`no_verzicht_und_feststellung`).
+* **Frist versäumt, Stelle weg:** Wer nicht binnen drei Monaten beginnt, gilt als auf die neue Stelle verzichtend; wer versetzt wurde, ist auch vom bisherigen Amt zu entheben (`no_verzicht_und_feststellung`).
+* **Wer versetzt wird, wird nicht neu angelobt** (`no_versetzung_schritte`).
 
 ## Annahmen
 
-* Die drei Monate laufen nach § 902 Abs 2 ABGB bis zum gleich bezeichneten Tag; fällt er auf einen Samstag, Sonntag oder Feiertag, ist das Ergebnis am verschobenen Tag offen (`Regel.zivilrecht`, Art 5 EuFrÜb als Lesart des Projekts).
+* Die drei Monate laufen nach § 902 Abs 2 ABGB bis zum gleich bezeichneten Tag; fällt er auf einen Samstag, Sonntag oder Feiertag, rückt das Ende auf den nächsten Werktag (`Regel.zivilrecht`, Art 5 EuFrÜb als Lesart des Projekts). Offen bleibt nur, wo das Ende vom Karfreitag abhängt.
 * Die Verlängerung durch den Oberlandesgerichtspräsidenten wird als neuer Endtag eingegeben.
 * Rechtzeitig ist, wer alle Vorschriften erfüllt und die Kanzlei bis zum Endtag eröffnet; das Datum, an dem beides erledigt ist, ist Eingabe.
 * § 14 gilt in der Fassung BGBl. I Nr. 141/2009 für Ernennungen nach dem 31. Dezember 2009 (Art. XI § 5 BGBl. I Nr. 141/2009).
@@ -157,29 +158,35 @@ theorem no_angelobungsstelle :
 
 /-! ## § 17: Versetzung -/
 
-/-- Die Schritte eines versetzten Notars. -/
+/-- Die Schritte bei Versetzung eines Notars. -/
 inductive Schritt17 where
   | neuesSiegelGenehmigen
   | neueKarteBeurkundung
   | neueKarteNotar
   | alteKartenZurueck
   | tageBeantragen
+  /-- Der Oberlandesgerichtspräsident macht die Tage nach § 16 bekannt. -/
+  | tageBekanntmachen
   | einvernehmenDerPraesidenten
   deriving DecidableEq, Repr
 
-/-- **§ 17:** Die Schritte bei Übersetzung: neues Siegel, neue Ausweiskarte der Beurkundungssignatur, die der Notarsignatur nur erforderlichenfalls, Rückgabe der bisherigen; Ansuchen um die Tage;
-    bei Wechsel in einen anderen Oberlandesgerichtssprengel das Einvernehmen der Präsidenten. Eine neue Angelobung ist nicht erforderlich.
-    * @key p17/abs1/satz1
+/-- **§ 17:** Die Schritte bei Übersetzung: neues Siegel, neue Ausweiskarte der Beurkundungssignatur, die der Notarsignatur nur erforderlichenfalls, Rückgabe der bisherigen; Ansuchen um die Tage und deren Bekanntmachung;
+    bei Wechsel in einen anderen Oberlandesgerichtssprengel das Einvernehmen der Präsidenten.
     * @key p17/abs1/satz2
     * @key p17/abs2/satz1
     * @key p17/abs2/satz2
     * @key p17/abs2/satz3 -/
 def schritte17 (notarsignaturNoetig andererOLGSprengel : Bool) : List Schritt17 :=
-  [.neuesSiegelGenehmigen, .neueKarteBeurkundung] ++ (if notarsignaturNoetig then [.neueKarteNotar] else []) ++ [.alteKartenZurueck, .tageBeantragen] ++
+  [.neuesSiegelGenehmigen, .neueKarteBeurkundung] ++ (if notarsignaturNoetig then [.neueKarteNotar] else []) ++ [.alteKartenZurueck, .tageBeantragen, .tageBekanntmachen] ++
     (if andererOLGSprengel then [.einvernehmenDerPraesidenten] else [])
 
+/-- **§ 17 Abs 1 Satz 1:** Bei Übersetzung an einen anderen Ort ist eine neue Angelobung nicht erforderlich; zu anderen Fällen sagt der Satz nichts (`none`).
+    * @key p17/abs1/satz1 -/
+def neueAngelobungNoetig17 (uebersetzt : Bool) : Option Bool := if uebersetzt then some false else none
+
 theorem no_versetzung_schritte :
-    schritte17 false false = [.neuesSiegelGenehmigen, .neueKarteBeurkundung, .alteKartenZurueck, .tageBeantragen] ∧
+    neueAngelobungNoetig17 true = some false ∧ neueAngelobungNoetig17 false = none ∧
+    schritte17 false false = [.neuesSiegelGenehmigen, .neueKarteBeurkundung, .alteKartenZurueck, .tageBeantragen, .tageBekanntmachen] ∧
     Schritt17.neueKarteNotar ∈ schritte17 true false ∧ Schritt17.einvernehmenDerPraesidenten ∈ schritte17 false true ∧
     Schritt17.einvernehmenDerPraesidenten ∉ schritte17 true false := by decide
 
@@ -188,7 +195,8 @@ theorem no_versetzung_schritte :
 /-- Der rechnerische letzte Tag: drei Monate ab Zustellung des Ernennungs- oder Versetzungsdekrets oder der erstreckte Tag. -/
 def letzterTag18 (zustellung : Datum) (erstrecktBis : Option Datum) : Datum := erstrecktBis.getD (zustellung.plusMonate 3)
 
-/-- **§ 18 Abs 1:** Wurde rechtzeitig alles erfüllt und die Kanzlei eröffnet? `none` vor 2000 (Tageszählung). Fällt der letzte Tag auf einen freien Tag, ist der verschobene Tag offen.
+/-- **§ 18 Abs 1:** Wurde rechtzeitig alles erfüllt und die Kanzlei eröffnet? `none` vor 2000 (Tageszählung). Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, rückt das Ende auf den nächsten Werktag;
+    offen nur, wenn das Ende vom Karfreitag abhängt.
     * @key p18/abs1 -/
 def rechtzeitig18 (zustellung : Datum) (erstrecktBis : Option Datum) (erledigt : Datum) : Option Wertung :=
   if Datum.lt zustellung ⟨2000, 1, 1⟩ then none
@@ -205,7 +213,7 @@ theorem no_frist18_grenzen :
 structure Folge18 where
   /-- Abs 1: gilt als auf die Stelle verzichtend. -/
   verzichtetAngesehen : Wertung
-  /-- Abs 2 Satz 1: Feststellung durch das Bundesministerium nach Anhörung der Kammer. -/
+  /-- Abs 2 Satz 1: Das Bundesministerium hat die Rechtsfolge nach Anhörung der Kammer festzustellen. -/
   feststellung : Wertung
   /-- Abs 2 Satz 2: Enthebung vom bisherigen Amt. -/
   enthebungBisherigesAmt : Wertung

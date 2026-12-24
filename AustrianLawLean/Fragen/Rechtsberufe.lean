@@ -4,6 +4,8 @@ import AustrianLawLean.RAO.Fassung2028
 import AustrianLawLean.NO.Disziplinar
 import AustrianLawLean.NO.VollstreckbarerNotariatsakt
 import AustrianLawLean.NO.Wirkungskreis
+import AustrianLawLean.EO.Bewilligung7
+import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WTBG.Disziplinar
 
 /-!
@@ -70,28 +72,32 @@ theorem frage_notar_3600 :
 
 /-! ## Notare: Exekution und Vertretung -/
 
-open NO.VollstreckbarerNotariatsakt in
+open NO.VollstreckbarerNotariatsakt EO.Bewilligung7 Grundlagen.Fristende ZPO.UebergangRegel in
 /-- **Frage:** In einem Notariatsakt steht, dass ich meiner Bekannten 10 000 Euro bis Ende Juni zahle. Kann sie ohne Klage auf meine Sachen greifen lassen (Exekution führen)?
-    **Antwort:** Nur, wenn im Akt auch steht, dass Sie sich der sofortigen Vollstreckung unterwerfen. Außerdem muss er sagen, wer zahlt und wer bekommt, warum (den Rechtsgrund), was, wie viel und bis wann, und über die Sache muss man sich vergleichen dürfen (§ 3 NO). Fehlt die Unterwerfung oder eine dieser Angaben, braucht sie ein Urteil oder einen anderen Titel.
-    Die Unterwerfung kann auch in einem eigenen Notariatsakt stehen. Sie gilt für Erklärungen ab 1. Jänner 2006; ob Ihre Bekannte zugestimmt hat, ist dafür egal. -/
+    **Antwort:** Ja, wenn der Notariatsakt alles Nötige enthält: wer wem warum was, wie viel und bis wann schuldet, und Ihre Erklärung, dass sofort vollstreckt werden darf. Diese Erklärung kann auch in einem eigenen Notariatsakt stehen;
+    ob Ihre Bekannte zustimmt, ist egal. Außerdem muss man sich über die Sache einigen dürfen (§ 3 NO). Fehlt etwas davon, braucht sie zuerst ein Urteil oder einen anderen Titel. Vor dem Ende Juni geht noch nichts, weil das Geld erst dann fällig ist (§ 7 Abs 2 EO).
+    Danach stellt Ihre Bekannte beim Gericht einen Antrag auf Exekution. Haben Sie schon bezahlt, wehren Sie sich mit einer Klage (§ 35 EO); ist der Notariatsakt selbst fehlerhaft, können Sie auch das einklagen (§ 4 NO). -/
 theorem frage_exekution_notariatsakt :
     exekutionsfaehig3 ⟨2026, 3, 1⟩ vollstaendigerAkt = some .ja ∧
     exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungErklaert := .nein } = some .nein ∧
     exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with zeit := .nein } = some .nein ∧
-    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungOrt := .gesondertemNotariatsakt } = some .ja := by
+    exekutionsfaehig3 ⟨2026, 3, 1⟩ { vollstaendigerAkt with unterwerfungOrt := .gesondertemNotariatsakt } = some .ja ∧
+    zeitpunkt7 kalender2026 (.faelligAm (kt 2026 6 30)) (kt 2026 6 15) = some .ausgeschlossen := by
   decide
 
-open NO.Wirkungskreis in
+open NO.Wirkungskreis ZPO.Verfahrensgang in
 /-- **Frage:** Kann mich ein Notar in Österreich vor Gericht vertreten?
-    **Antwort:** Teilweise. Vor Verwaltungsbehörden und Verwaltungsgerichten ja. In Verfahren außer Streitsachen (etwa beim Erbe oder im Grundbuch) und im Exekutionsverfahren ja, außer wenn das Gesetz dort nur einen Rechtsanwalt zulässt. In einem Zivilprozess (Sie klagen oder werden geklagt) gibt § 5 NO dem Notar diese Befugnis in der Regel nicht;
-    eine Ausnahme gilt, wenn es an seinem Amtssitz weniger als zwei Rechtsanwälte gibt und das Verfahren vor dem Bezirksgericht läuft, das ihn als Gerichtskommissär heranzieht. Im Strafverfahren darf er beim Bezirksgericht verteidigen. -/
+    **Antwort:** Teilweise. Bei Verwaltungsbehörden und Verwaltungsgerichten ja. In Verfahren ohne Kläger und Beklagten (etwa beim Nachlass oder im Grundbuch) und bei der Zwangsvollstreckung ebenfalls, außer das Gesetz lässt dort nur Rechtsanwälte zu.
+    Wenn Sie klagen oder verklagt werden, darf er das nach § 5 der Notariatsordnung in der Regel nicht. Ausnahme: An seinem Ort gibt es weniger als zwei Rechtsanwälte, und es geht vor dem Bezirksgericht, das ihn auch mit eigenen Aufgaben betraut (als Gerichtskommissär).
+    In Strafsachen darf er vor dem Bezirksgericht verteidigen. Bis 5 000 Euro Streitwert besteht vor dem Bezirksgericht in der Regel kein Zwang zum Anwalt (§ 27 der Zivilprozessordnung); ob der Notar Sie dort trotzdem vertreten darf, ist hier nicht geprüft. -/
 theorem frage_notar_vor_gericht :
     befugnisVertretung5 ⟨2026, 12, 24⟩ .verwaltungsgericht .nein beispielSitz = some .besteht ∧
     befugnisVertretung5 ⟨2026, 12, 24⟩ .ausserstreitGericht .nein beispielSitz = some .besteht ∧
     befugnisVertretung5 ⟨2026, 12, 24⟩ .exekutionGericht .ja beispielSitz = some .ausgeschlossen ∧
     befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein beispielSitz = some .nichtGeregelt ∧
     befugnisVertretung5 ⟨2026, 12, 24⟩ .zivilprozess .nein { beispielSitz with rechtsanwaelte := 1 } = some .besteht ∧
-    befugnisVertretung5 ⟨2026, 12, 24⟩ (.strafgericht true) .nein beispielSitz = some .besteht := by
+    befugnisVertretung5 ⟨2026, 12, 24⟩ (.strafgericht true) .nein beispielSitz = some .besteht ∧
+    absoluteAnwaltspflicht .bezirksgericht { streitwert := 500000 } = false := by
   decide
 
 end AustrianLawLean.Fragen.Rechtsberufe

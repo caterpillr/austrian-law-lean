@@ -646,6 +646,18 @@
       "dateien": [
         "AustrianLawLean/NO/NotarPartnerschaft.lean"
       ]
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40263737",
+      "hash": "sha256:2d7c5db9260e657ef4a0ce5d9c33188cc7905a2171263a2c1cb1f01a75d7c7f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [],
+      "notiz": "nur Z 2 in AustrianLawLean/NO/NotarPartnerschaft.lean zitiert und bei § 22 gerechnet; § 25 nicht erledigt (NO Paket 2)"
     }
   ],
   "judikatur": [

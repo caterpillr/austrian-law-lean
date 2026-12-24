@@ -57,7 +57,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 24. Dezember 2026. Justiz: § 8 1 Treffer (RS0071116, zur alten Fassung des § 8 Abs 1: Befugnisse im ganzen Gebiet, aber keine zweite Amtsstelle, § 31; dazu kein Modellsatz), § 10 und § 11 0, § 12 1 (RS0071125, betrifft Notarsgebühren, nicht § 12). VwGH zu § 11: 5 Treffer, davon gelesen Ra 2024/03/0007 (Fristen und Reihung; die Reihung nach § 11 Abs 3 richtet sich nicht allein nach der Praxisdauer), 99/10/0024 (Praxisdauer und die Kriterien des Abs 3), 95/19/1019 (die Notariatskammer ist Behörde beim Zurückweisen verspäteter Gesuche nach Abs 5). VfGH 0; BVwG 0 (ein Treffer der Suche ‚Notarstelle und Besetzungsvorschlag‘ betrifft das Informationsfreiheitsgesetz und wurde nicht gelesen).
+Abgefragt am 24. Dezember 2026. Justiz: § 8 1 Treffer (RS0071116, zur alten Fassung des § 8 Abs 1: Befugnisse im ganzen Gebiet, aber keine zweite Amtsstelle, § 31; dazu kein Modellsatz), § 10 und § 11 0, § 12 1 (RS0071125, betrifft Notarsgebühren, nicht § 12). VwGH zu § 11: 5 Treffer, davon gelesen Ra 2024/03/0007 (Fristen und Reihung; die Reihung nach § 11 Abs 3 richtet sich nicht allein nach der Praxisdauer), 99/10/0024 (Praxisdauer und die Kriterien des Abs 3), 95/19/1019 (die Notariatskammer ist Behörde beim Zurückweisen verspäteter Gesuche nach Abs 5). VfGH 0; BVwG 0 (ein Treffer der Suche ‚Notarstelle und Besetzungsvorschlag‘ betrifft das Informationsfreiheitsgesetz und wurde nicht gelesen). VfGH G146/08 (ECLI:AT:VFGH:2009:G146.2008, 25. September 2009): Ein Antrag gegen die Sechsjahresgrenze des § 10 Abs 4 wurde zurückgewiesen, weil der Antragsteller die sechs Jahre bis zur Entscheidung erreicht hatte; über die Verfassungsmäßigkeit ist nicht entschieden.
 
 ## Spannungen
 
@@ -68,7 +68,7 @@ Abgefragt am 24. Dezember 2026. Justiz: § 8 1 Treffer (RS0071116, zur alten Fas
 ## Befunde
 
 * **Verspätete Gesuche:** Zurückzuweisen ist bei drei rechtzeitigen Gesuchen geeigneter Bewerber und nach der Beschlussfassung jedenfalls; darunter schweigt Abs 5 (`no_verspaetetes_gesuch`).
-* **Vollendung des 64. Lebensjahres:** wie in `NO/Ernennung.lean` (Lesart dort) gilt der Geburtstag als Grenze.
+* **Vollendung des 64. Lebensjahres:** wie in `NO/Ernennung.lean` (Lesart dort) gilt der Geburtstag als Grenze (`no_wechsel_grenzen`).
 
 ## Annahmen
 
