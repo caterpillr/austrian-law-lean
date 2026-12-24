@@ -1,0 +1,84 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000588",
+  "indizes": [
+    "74 Bodenreform"
+  ],
+  "normen": [
+    {
+      "kurz": "FlVG",
+      "gesetzesnummer": "20000588",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40007694",
+      "hash": "sha256:6f69c4f17a04d49aa1d6976bf1465caa191bae6243ae183a810771b19da99e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "FlVG",
+      "gesetzesnummer": "20000588",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LVB40045101",
+      "hash": "sha256:4f948ef9b58a01f1dd8cbf1278cf0f36c9815d535409dab768f10442cce00315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/Flurverfassung/UVP.lean",
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LVB40042417"
+      ],
+      "notiz": "Vorfassung LVB40042417 (am 15. Juli 2025 geltend) mit dem Antragsrecht des Naturschutzanwalts in Abs 4, zitiert in VbgFLG/Verfahren.lean; im RIS mit --datum 2025-07-15 abrufbar."
+    },
+    {
+      "kurz": "FlVG",
+      "gesetzesnummer": "20000588",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "16b",
+      "dokumentnummer": "LVB40045093",
+      "hash": "sha256:d25fdb12b186f934470f73124db8807d7378e61f17dd9d36a1a3569ee6ec3d56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "FlVG",
+      "gesetzesnummer": "20000588",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40007761",
+      "hash": "sha256:388afff561bb599f4a3513fbedec6f53c184c8be6a7101122812880b99bea939",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "FlVG",
+      "gesetzesnummer": "20000588",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LVB40007708",
+      "hash": "sha256:bb024f692890a8e549a2ad0a86e694dcf2df19d611096052377cb3ff88ff1194",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/VbgFLG/Verfahren.lean"
+      ]
+    }
+  ]
+}
