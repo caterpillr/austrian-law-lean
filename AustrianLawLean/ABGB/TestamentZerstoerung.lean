@@ -414,6 +414,19 @@ theorem zerstoerungsfolge_ausgaenge :
     folge { v with aufhebungswille := .offen } = .offen := by
   decide
 
+/-- Die übrigen Ausgänge von `giltW`, und der Fall mehrerer, aber nicht aller Urkunden: Ohne andere Umstände ist der
+    Widerruf offen; steht fest, dass der Aufhebungswille fehlt, bleibt es bei keinem Widerruf. -/
+theorem gilt_und_mehrere_ausgaenge :
+    let v : Vernichtung := ⟨.selbst, .alle, .ja, .ja, .nein, .nein, .nein, .nein, .nein, .ja⟩
+    giltW v = .nein ∧
+    giltW { v with hand := .ohneWillen } = .ja ∧
+    giltW { v with urkunden := .nurEine } = .ja ∧
+    giltW { v with aufhebungswille := .offen } = .offen ∧
+    folge { v with urkunden := .mehrereNichtAlle } = .offen ∧
+    folge { v with urkunden := .mehrereNichtAlle, weitereUmstaende := .ja } = .widerrufen ∧
+    folge { v with urkunden := .mehrereNichtAlle, aufhebungswille := .nein } = .imZweifelKeinWiderruf := by
+  decide
+
 /-! ## Offene Wertungen -/
 
 /-- Verfeinern entscheidet offene Wertungen; die Tatsachen `hand` und `urkunden` bleiben. -/
