@@ -131,8 +131,8 @@ theorem frage_vereinsgruendung :
 /-- **Frage:** Kann ich einen gesetz- oder statutenwidrigen Beschluss meines Vereins noch anfechten, wenn er vor neun Monaten gefasst wurde?
     **Antwort:** Ja, innerhalb eines Jahres ab Beschlussfassung, wenn er nicht ohnehin nichtig ist: Andere gesetz- oder statutenwidrige Beschlüsse als die nach Inhalt und Zweck des
     Gesetzes oder den guten Sitten nichtigen bleiben gültig, sofern sie nicht binnen eines Jahres gerichtlich angefochten werden (§ 7 VerG); jedes betroffene Mitglied ist
-    berechtigt. Im Modell, tagesgenau: Beschluss am 15. 3. 2026: Klage bis 15. 3. 2027 rechtzeitig, am 16. 3. 2027 nicht mehr; ein nichtiger Beschluss ist ohne Frist nichtig. Ob das Fristende an einem Sonntag
-    oder Feiertag auf den nächsten Werktag fällt, ist nicht entschieden (keine Entscheidung gefunden). Eine bloße Statutenverletzung, die kein Recht aus dem
+    berechtigt. Im Modell, tagesgenau: Beschluss am 15. 3. 2026: Klage bis 15. 3. 2027 rechtzeitig, am 16. 3. 2027 nicht mehr; ein nichtiger Beschluss ist ohne Frist nichtig. Fällt das Fristende auf einen Samstag, Sonntag
+    oder Feiertag, genügt der nächste Werktag (§ 903 ABGB, Art 5 EuFrÜb; keine Entscheidung zu § 7 VerG selbst). Eine bloße Statutenverletzung, die kein Recht aus dem
     Vereinsverhältnis beeinträchtigt, begründet kein Rechtsschutzinteresse (RS0039040). -/
 theorem frage_beschluss_anfechten :
     VerG.Mitgliedschaft.wirkung .ja .nein ⟨2026, 3, 15⟩ (AVG.Fristen.tagNr 2026 12 11) = .wirksamAnfechtbar ∧
@@ -141,6 +141,15 @@ theorem frage_beschluss_anfechten :
     VerG.Mitgliedschaft.wirkung .ja .ja ⟨2026, 3, 15⟩ (AVG.Fristen.tagNr 2030 1 1) = .nichtig ∧
     VerG.Mitgliedschaft.wirkung .ja .offen ⟨2026, 3, 15⟩ (AVG.Fristen.tagNr 2026 12 11) = .offen ∧
     VerG.Mitgliedschaft.anfechtungsberechtigt true true = true := by
+  decide +kernel
+
+/-- **Frage:** Der Vereinsbeschluss wurde am 7. März 2026 gefasst; der Jahrestag 2027 ist ein Sonntag. Ist meine Anfechtungsklage zu spät,
+    wenn sie erst am Montag, 8. März 2027, bei Gericht einlangt?
+    **Antwort:** Nein, sie ist im Modell noch rechtzeitig: Das Fristende rückt auf den nächsten Werktag (§ 903 ABGB); am 9. März wäre sie zu spät. Angenommen ist, dass
+    diese allgemeine Regel für die Klage nach § 7 VerG gilt (keine Entscheidung dazu gefunden) und der Beschluss nicht nichtig ist. -/
+theorem frage_beschluss_anfechten_sonntag :
+    VerG.Mitgliedschaft.anfechtungRechtzeitig ⟨2026, 3, 7⟩ (AVG.Fristen.tagNr 2027 3 8) = .ja ∧
+    VerG.Mitgliedschaft.anfechtungRechtzeitig ⟨2026, 3, 7⟩ (AVG.Fristen.tagNr 2027 3 9) = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.VersammlungUndVerein
