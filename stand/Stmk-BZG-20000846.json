@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000846",
+  "indizes": [
+    "6320 Bienenzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk BZG",
+      "gesetzesnummer": "20000846",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40012011",
+      "hash": "sha256:45b09da6e85b79743142a946e2774a2278485dace26c7a0d9ea654b45f9c0365",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "gesetzesnummer": "20000846",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40012019",
+      "hash": "sha256:4f75917c8e82f12b3cbbcb4b757934c19a860337bebc1a7eb701383b444d7c49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BZG",
+      "gesetzesnummer": "20000846",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40012023",
+      "hash": "sha256:9617f7ccf3a0dcb0370587732840deb8f3e0e5ae5daa26e7f086fae33e601e1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkBZG/Bienenstand.lean"
+      ]
+    }
+  ]
+}
