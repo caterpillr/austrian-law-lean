@@ -154,3 +154,7 @@ Stand: 24. Dezember 2026. Alle 20 Befunde am Normtext (RIS), an den Rechtssätze
 | K4-6 bis K4-8 | Antworten ergänzt und die Empfehlung gestrichen; `offen` bei der Gnade nach Abweisung durch das Bundesfinanzgericht steht auch im Satz. |
 | K4-9 | Verjährungsverzicht in der Antwort. `klageMoeglich` prüft beim Anerkenntnis die Tage: davor wie bei Schweigen, innerhalb der sechs Monate `offen`, später möglich. |
 | K4-10 | Satz bei der Auslegung zum freien Tag. |
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `7fe8e9fd7`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
