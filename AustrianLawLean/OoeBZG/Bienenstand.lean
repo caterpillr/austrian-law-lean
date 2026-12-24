@@ -43,6 +43,7 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung`
 
 namespace AustrianLawLean.OoeBZG.Bienenstand
 

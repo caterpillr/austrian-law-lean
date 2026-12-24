@@ -8,6 +8,7 @@ Ergebnistyp für Vorschriften, die einen Mindestabstand in Metern anordnen und A
 `Option Nat` in einem Wert mischt: eine feste Zahl, eine Abweichung ohne Zahl, eine nicht anwendbare Regel, eine offene Frage und
 eine nicht gelesene frühere Fassung. Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: Mindestabstand als Rechtsfolge (feste Zahl, ohne Zahl, gilt nicht, offen) | `genuegt_mono`, `mitBeeintraechtigung_zu_nah`
 
 namespace AustrianLawLean.Grundlagen.Mindestabstand
 

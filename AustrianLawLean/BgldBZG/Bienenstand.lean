@@ -45,6 +45,7 @@ Wandervölker von besiedelten Hausbienenständen): Ob 600 m ihn immer erfüllen,
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 3, 9, 13 Bgld. Bienenzuchtgesetz | `bgld_verkehrsweg_trotz_zustimmung`, `bgld_heim_zahl`
 
 namespace AustrianLawLean.BgldBZG.Bienenstand
 

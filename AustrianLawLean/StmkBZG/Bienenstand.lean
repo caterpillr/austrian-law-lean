@@ -48,6 +48,7 @@ weiter Abstand‘ von den besiedelten Ortsbienenständen): `wanderOrtRegel` prü
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 4, 12, 16 Stmk. Bienenzuchtgesetz | `stmk_bescheid_offen`, `stmk_wander_mono`
 
 namespace AustrianLawLean.StmkBZG.Bienenstand
 
