@@ -49,7 +49,7 @@ wird; dass das auch für die Frist einer anderen Norm in der sinngemäßen Anwen
 
 § 28 Abs 16 BPräsWG (`NOR40256589`): § 5a Abs 16 bis 18 und § 10 Abs 3 und 5 bis 8 in der Fassung BGBl. I
 Nr. 7/2023 „treten mit 1. Jänner 2024 in Kraft.“ Für einen Wahltag vor dem 1. Jänner 2024 geben beide
-Funktionen `none` (`vor_2024`).
+Funktionen `none` (für `zeitlichNichtig`: `vor_2024`).
 
 ## Rechtsprechung
 
@@ -74,7 +74,7 @@ geltenden Fassung fand die Abfrage keinen Rechtssatz.
 * § 10 Abs 3 Satz 6 sagt „außerhalb des Europäischen Wirtschaftsraums oder außerhalb der Schweiz“. Wörtlich
   liegt jeder Ort außerhalb des einen oder des anderen, sofern er nicht in beiden zugleich liegt
   (`woertlich_immer_ausserhalb`); die Neun-Tage-Regel gälte dann auch in Deutschland. Das Modell liest
-  „außerhalb beider“ (Lesart).
+  ‚außerhalb beider‘ (Lesart).
 * § 5a Abs 16 Satz 2 erlaubt die sofortige Stimmabgabe im zweiten Wahlgang „erst ab dem der Kundmachung […]
   folgenden Tag“; § 10 Abs 4 und Abs 5 Z 6 nennen den neunten Tag nach dem ersten Wahlgang. Das Modell liest
   beide als notwendige Bedingungen nebeneinander (bei rechtzeitiger Anordnung liegt jeder Tag ab dem neunten
@@ -93,7 +93,7 @@ geltenden Fassung fand die Abfrage keinen Rechtssatz.
   (Abs 6 bis 8, § 14a).
 -/
 
--- Modultabelle: §§ 5a, 10 und 28 BPräsWG (Briefwahl: Einlangen, Weiterleitung aus dem Ausland, Nichtigkeit) | `bezirk_verspaetet`, `bezirk_zweiter_nein_gdw`, `vor_dem_neunten_tag`, `hinterlegt_vor_dem_neunten_tag`, `weiterleitung_pflicht_gdw`
+-- Modultabelle: §§ 5a, 10 und 28 BPräsWG (Briefwahl: Einlangen, Weiterleitung aus dem Ausland, Nichtigkeit) | `bezirk_verspaetet`, `bezirk_zweiter_nein_gdw`, `vor_dem_neunten_tag`, `hinterlegt_vor_dem_neunten_tag`, `in_kenntnis_genuegt`
 
 namespace AustrianLawLean.BPraesWG.Briefwahl
 
@@ -143,7 +143,8 @@ def z5 (wahltag : Nat) : Eingang → Wertung
   | .nie => .ja
 
 /-- § 10 Abs 5 Z 6: im zweiten Wahlgang vor dem neunten Tag nach dem ersten Wahltag eingelangt oder offenkundig
-    vor diesem Tag zur Stimmabgabe verwendet. `offenkundigVorher` ist die Wertung zur zweiten Alternative. Ob die
+    vor diesem Tag zur Stimmabgabe verwendet. `offenkundigVorher` ist die Wertung zur zweiten Alternative. Annahme: `erster` ist der Tag des
+    ersten Wahlgangs zu demselben `wahltag` (der zweite liegt nach § 18 später; die Eingaben werden nicht verknüpft). Ob die
     Hinterlegung bei der Gemeinde ein Einlangen ist, ist offen. -/
 def z6 (gang : Wahlgang) (eingang : Eingang) (offenkundigVorher : Wertung) : Wertung :=
   match gang with
@@ -163,7 +164,7 @@ def zeitlichNichtig (wahltag : Nat) (gang : Wahlgang) (eingang : Eingang) (offen
   if wahltag < inkrafttreten then none
   else some ((z5 wahltag eingang).oder (z6 gang eingang offenkundigVorher))
 
-/-- § 28 Abs 16: Vor dem 1. Jänner 2024 sagt das Modell nichts. -/
+/-- **Ausgewiesen.** § 28 Abs 16: Vor dem 1. Jänner 2024 sagt das Modell nichts. -/
 theorem vor_2024 (w : Nat) (h : w < inkrafttreten) (g : Wahlgang) (e : Eingang) (o : Wertung) :
     zeitlichNichtig w g e o = none := by
   simp [zeitlichNichtig, h]
@@ -268,11 +269,16 @@ example : zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.t
     (.gemeinde (AVG.Fristen.tagNr 2028 4 28) 600) .nein = some .offen :=
   hinterlegt_vor_dem_neunten_tag _ _ _ _ _ (by decide) (by decide) (by decide)
 
+/-- Bei der Gemeinde genau am neunten Tag (2. Mai 2028) hinterlegt: nach Z 6 nicht zu früh. -/
+example : zeitlichNichtig (AVG.Fristen.tagNr 2028 5 21) (.zweiter (AVG.Fristen.tagNr 2028 4 23))
+    (.gemeinde (AVG.Fristen.tagNr 2028 5 2) 600) .nein = some .nein := by decide
+
 /-! ## Weiterleitung aus dem Ausland (§ 10 Abs 3 Sätze 6 und 7) -/
 
 /-- Die Stelle im Ausland, bei der die Wahlkarte einlangt. -/
 inductive Auslandsstelle where
-  /-- Österreichische Vertretungsbehörde; ob sie im Europäischen Wirtschaftsraum oder in der Schweiz liegt. -/
+  /-- Österreichische Vertretungsbehörde; ob sie im Europäischen Wirtschaftsraum oder in der Schweiz liegt
+      (beides zugleich gibt es nicht; die Schweiz gehört nicht zum EWR). -/
   | vertretung (imEWR inDerSchweiz : Bool)
   /-- Österreichische Einheit. -/
   | einheit
@@ -309,7 +315,8 @@ inductive Weiterleitung where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 3 Sätze 6 und 7. `gewaehrleistet`: es erscheint gewährleistet, dass die Karte noch rechtzeitig
-    einlangen kann. `inKenntnisGesetzt`: der Wahlberechtigte wird auf die Gefahr hingewiesen. `none` für einen
+    einlangen kann. `inKenntnisGesetzt`: der Wahlberechtigte wird auf die Gefahr hingewiesen. Annahme: Die Karte langt vor
+    dem Wahltag bei der Stelle ein. `none` für einen
     Wahltag vor dem 1. Jänner 2024. -/
 def weiterleitung (wahltag einlangTag : Nat) (stelle : Auslandsstelle) (gewaehrleistet : Wertung)
     (inKenntnisGesetzt : Bool) : Option Weiterleitung :=
@@ -320,7 +327,7 @@ def weiterleitung (wahltag einlangTag : Nat) (stelle : Auslandsstelle) (gewaehrl
     | .offen => .offen
     | .nein => .ohneGrundlage)
 
-/-- Die Weiterleitung ist genau dann Pflicht, wenn die Karte spätestens am sechsten, außerhalb (Lesart) am
+/-- **Ausgewiesen:** Die Weiterleitung ist genau dann Pflicht, wenn die Karte spätestens am sechsten, außerhalb (Lesart) am
     neunten Tag vor dem Wahltag einlangt. -/
 theorem weiterleitung_pflicht_gdw (w tag : Nat) (s : Auslandsstelle) (g : Wertung) (k : Bool)
     (hw : inkrafttreten ≤ w) :

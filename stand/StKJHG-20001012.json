@@ -39,6 +39,20 @@
       "gesetzesnummer": "20001012",
       "land": "Steiermark",
       "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40031540",
+      "hash": "sha256:e90aef6684286be84fa052d221e86042d2a0d5451fb649a1f8321ac8df3e54cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "StKJHG",
+      "gesetzesnummer": "20001012",
+      "land": "Steiermark",
+      "art": "§",
       "nummer": "44",
       "dokumentnummer": "LST40014830",
       "hash": "sha256:f38bc0f6221a39d8f189da59615495cb734dc3cf0c3f77a2923a63554daabb10",
@@ -54,6 +68,14 @@
       "gesichtet": [],
       "norm": "StKJHG §44",
       "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StKJHG §31",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StKJHG/JungeErwachsene.lean"
       ]

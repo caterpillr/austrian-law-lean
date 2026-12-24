@@ -32,3 +32,5 @@ Gelesen: die drei Lean-Dateien, `Grundlagen/Wertung.lean` (Anfang), RIS-Volltext
 ## Nicht geprüft
 - Geltungsdaten je Paragraph („§ 2, § 5 ab 1. 2. 2021“, „§ 15 ab 1. 1. 2026“): Die Volltextdatei nennt je Paragraph nur die Dokumentnummer (sie stimmt), kein Inkrafttreten.
 - Die Angaben „0 Treffer“ bzw. „ohne Treffer“ zur Rechtsprechung (keine eigene Abfrage); kein Lean-Build und kein Gate.
+
+Nachtrag: Zu § 31 StKJHG gilt seit dem VwGH-Fund (Ra 2024/11/0149, 22. 10. 2025, Rz 24) für beide Voraussetzungen des Abs 1 ‚nein‘, wenn sie fehlen. § 42 Abs 2 StKJHG (heutige Fassung seit 1. 1. 2024) regelt den Rückersatz; er ist damit kein offener Punkt mehr.
