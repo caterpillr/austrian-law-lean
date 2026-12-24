@@ -13,6 +13,12 @@ StPO und wird hier dafür verwendet.
 
 * **2026 und 2027 ändert sich nichts** (`werktagAvg_wie_liste`, `werktagStPO_wie_liste`): Für jeden rechnerischen Endtag vom 1. Jänner 2026 bis zum
   31. Dezember 2027 liefern die Bausteine denselben Tag wie die Listenkalender.
+* **Der 24. Dezember ist nach dem AVG erst seit 1. März 2013 frei** (`heiligabendAvgFreiAb`, `werktagAvg_heiligabend_stichtag`): § 82 Abs 20 Z 1 AVG
+  setzt § 33 Abs 2 in der Fassung BGBl. I Nr. 33/2013 „mit Ablauf des Monats der Kundmachung“ in Kraft; das Bundesgesetzblatt erschien am
+  13. Februar 2013. Davor nannte § 33 Abs 2 (`NOR40095824`) „Samstag, Sonntag, gesetzlichen Feiertag oder den Karfreitag“. Ein Fristende am 24. Dezember
+  2012 bleibt dort, eines am 24. Dezember 2013 rückt. Maßgebend ist im Modell der Tag, der selbst geprüft wird (der rechnerische Endtag und jeder Tag, auf den
+  verschoben wird): Die Regel sagt, ob eine Frist an ihm enden kann, und § 82 Abs 20 AVG nennt keine eigene Übergangsregel für laufende Fristen (Lesart).
+* **Seit März 2013 wie `fristendeAvg33`** (`werktagAvg_wie_fristendeAvg33`).
 * **Außerhalb dieser Jahre fehlen mit der Liste die Feiertage** (`liste_kennt_2028_nicht`): Der 1. Mai 2028, ein Montag, bliebe mit der Liste das
   Fristende. Auch für Fristen vor 2026 kennt die Liste keinen Feiertag; die Bausteine rechnen ihn mit (25. Dezember 2025).
 
@@ -20,27 +26,36 @@ StPO und wird hier dafür verwendet.
 
 * Hemmungen und Unterbrechungen von Fristen durch Sondergesetze (etwa die COVID-19-Gesetze des Frühjahres 2020).
 * Änderungen des § 7 Abs 2 ARG über die Zeit: Der heutige Feiertagskatalog gilt für jedes Jahr.
-* Frühere Fassungen von § 33 Abs 2 AVG und § 84 Abs 1 Z 5 StPO: Der heutige Wortlaut gilt im Modell für jedes Jahr, auch für Fristen vor den
-  herangezogenen Fassungen.
+* Fassungen vor `NOR40095824` (§ 33 Abs 2 AVG) und frühere Fassungen von § 84 Abs 1 Z 5 StPO: Außer beim 24. Dezember im AVG gilt der heutige
+  Wortlaut im Modell für jedes Jahr, auch für Fristen vor den herangezogenen Fassungen.
 * Dass das Ergebnis in jedem Jahr wirklich ein Werktag ist (dass es also nie 14 freie Tage in Folge gibt), ist nicht allgemein bewiesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Nächster Werktag nach § 33 Abs 2 AVG und § 84 Abs 1 Z 5 StPO für jedes Jahr | `werktagAvg_wie_liste`, `werktagStPO_wie_liste`, `liste_kennt_2028_nicht`
+-- Modultabelle: Nächster Werktag nach § 33 Abs 2 AVG und § 84 Abs 1 Z 5 StPO für jedes Jahr | `werktagAvg_wie_liste`, `werktagStPO_wie_liste`, `werktagAvg_heiligabend_stichtag`, `liste_kennt_2028_nicht`
 
 namespace AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.AVG.Fristen (Tag wtNr maxVerschiebung tagNr)
 
-/-- § 33 Abs 2 AVG: der rechnerische Endtag `t` selbst, wenn er nicht frei ist, sonst der nächste Werktag. -/
-def werktagAvg (t : Tag) : Tag := Regel.avg33.verschiebe (argKalender .offen) true t
+/-- Ab diesem Tag ist der 24. Dezember nach § 33 Abs 2 AVG frei: Ablauf des Monats der Kundmachung von BGBl. I Nr. 33/2013 (13. 2. 2013),
+    § 82 Abs 20 Z 1 AVG. -/
+def heiligabendAvgFreiAb : Tag := tagNr 2013 3 1
+
+/-- Freie Tage nach § 33 Abs 2 AVG in der Fassung am Tag `u`: davor ohne den 24. Dezember (dieselben Tage wie § 126 Abs 2 ZPO). -/
+private def freiAvg (u : Tag) : Bool :=
+  (if u < heiligabendAvgFreiAb then Regel.zpo126 else Regel.avg33).frei (argKalender .offen) true u
+
+/-- § 33 Abs 2 AVG: der rechnerische Endtag `t` selbst, wenn er nicht frei ist, sonst der nächste Werktag; der 24. Dezember ist erst ab
+    `heiligabendAvgFreiAb` frei. -/
+def werktagAvg (t : Tag) : Tag := verschiebeP freiAvg maxVerschiebung t
 
 /-- § 84 Abs 1 Z 5 StPO: wie `werktagAvg`, aber der 24. Dezember ist kein freier Tag. -/
 def werktagStPO (t : Tag) : Tag := Regel.zpo126.verschiebe (argKalender .offen) true t
 
 /-- Das Ende liegt nie vor dem rechnerischen Endtag. -/
-theorem werktagAvg_nie_frueher (t : Tag) : t ≤ werktagAvg t := verschiebe_nie_frueher _ _ _ _
+theorem werktagAvg_nie_frueher (t : Tag) : t ≤ werktagAvg t := verschiebeP_nie_frueher _ _ _
 
 /-- Das Ende liegt nie vor dem rechnerischen Endtag. -/
 theorem werktagStPO_nie_frueher (t : Tag) : t ≤ werktagStPO t := verschiebe_nie_frueher _ _ _ _
@@ -53,6 +68,34 @@ theorem werktagStPO_mono (a b : Tag) (h : a ≤ b) : werktagStPO a ≤ werktagSt
 
 example : tagNr 2028 5 1 ≤ werktagAvg (tagNr 2028 5 1) ∧ werktagStPO (tagNr 2028 4 30) ≤ werktagStPO (tagNr 2028 5 1) :=
   ⟨werktagAvg_nie_frueher _, werktagStPO_mono _ _ (by decide)⟩
+
+/-! ## Gleichheit mit `fristendeAvg33` -/
+
+private theorem verschiebeP_gleich_ab (fr1 fr2 : Tag → Bool) (a : Nat) (h : ∀ t, a ≤ t → fr1 t = fr2 t) :
+    ∀ (n t : Nat), a ≤ t → verschiebeP fr1 n t = verschiebeP fr2 n t := by
+  intro n
+  induction n with
+  | zero => intro t _; rfl
+  | succ n ih => intro t ht; simp only [verschiebeP, h t ht, ih (t + 1) (by omega)]
+
+private theorem werktagAvg_ab_stichtag (t : Tag) (h : heiligabendAvgFreiAb ≤ t) :
+    werktagAvg t = Regel.avg33.verschiebe (argKalender .offen) true t :=
+  verschiebeP_gleich_ab freiAvg _ heiligabendAvgFreiAb
+    (fun u hu => by simp only [freiAvg, Nat.not_lt.mpr hu, ↓reduceIte]) _ t h
+
+/-- **Seit dem 1. März 2013 dieselbe Rechnung wie `fristendeAvg33`** (dort auf `Datum`, hier auf `Tag`). Für frühere Endtage kann `fristendeAvg33`
+    abweichen: Es zählt den 24. Dezember in jedem Jahr als frei. -/
+theorem werktagAvg_wie_fristendeAvg33 (d : Datum) (h : heiligabendAvgFreiAb ≤ d.toTag) :
+    werktagAvg d.toTag = (fristendeAvg33 d).toTag := by
+  rw [werktagAvg_ab_stichtag _ h, fristendeAvg33, Datum.toTag_ofTag]
+
+/-- **Der Stichtag des 24. Dezember:** 2012 bleibt ein Fristende am Montag, 24. Dezember, stehen, auch eines am Samstag, 22. Dezember, endet dort;
+    2013 rückt der Dienstag, 24. Dezember, auf Freitag, 27. Dezember. -/
+theorem werktagAvg_heiligabend_stichtag :
+    werktagAvg (tagNr 2012 12 24) = tagNr 2012 12 24 ∧ werktagAvg (tagNr 2012 12 22) = tagNr 2012 12 24 ∧
+    werktagAvg (tagNr 2013 12 24) = tagNr 2013 12 27 ∧
+    (fristendeAvg33 ⟨2012, 12, 24⟩).toTag = tagNr 2012 12 27 := by
+  decide
 
 /-! ## Gleichheit mit den Listenkalendern 2026 und 2027 -/
 
@@ -149,7 +192,8 @@ private theorem verschiebe_aus_ende (r : Regel) (t : Tag) (hr : ∀ k : Fristkal
 theorem werktagAvg_wie_liste (t : Tag) (h1 : tagNr 2026 1 1 ≤ t) (h2 : t ≤ tagNr 2027 12 31) :
     werktagAvg t = AVG.Fristen.verschiebe AVG.Fristen.kalender2026 maxVerschiebung t := by
   have hA := verschiebe_aus_ende .avg33 t (fun k => avg_ohne_wertung k t) h1 h2
-  rw [werktagAvg, ← hA, verschiebe_liste]
+  have hs : heiligabendAvgFreiAb ≤ t := Nat.le_trans (by decide : heiligabendAvgFreiAb ≤ tagNr 2026 1 1) h1
+  rw [werktagAvg_ab_stichtag t hs, ← hA, verschiebe_liste]
   exact (verschiebeP_gleich_bis _ _ (tagNr 2026 1 1) (tagNr 2027 12 31) (fun u a b => frei_liste_avg u a b)
     (by decide) _ t h1 h2).symm
 

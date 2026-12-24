@@ -81,8 +81,9 @@ ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitie
   `zuErteilen`. Bei einem Versagungsgrund nach Abs 3 ist zu versagen oder mit Bedingungen zu erteilen; welches von beiden, bleibt
   offen.
 * `wr_antrag_zwei_monate` und `wr_rechnung_drei_monate`: Um die Bewilligung ist spätestens zwei Monate vor dem Sammlungszeitpunkt
-  anzusuchen (zurückberechnet; ist der rechnerische Tag frei, so ist nach dem letzten nicht freien Tag bis zu ihm offen; Lesart zu § 33 Abs 2 AVG,
-  Issue #1312), die Rechnung spätestens drei Monate nach Abschluss zu legen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb: nur
+  anzusuchen (zurückberechnet. Ist der rechnerische Tag ein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist das Ansuchen bis zum
+  letzten Werktag davor sicher rechtzeitig; danach bis einschließlich des rechnerischen Tages ist es offen. Werktag heißt hier: keiner dieser Tage.
+  Lesart zu § 33 Abs 2 AVG, Issue #1312), die Rechnung spätestens drei Monate nach Abschluss zu legen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb: nur
   übereinstimmende Ergebnisse). Für ein verspätetes Ansuchen ordnet der Text keine Rechtsfolge an.
 * `wr_ankuendigung_vor_bewilligung_verboten`: Vor Erteilung der Bewilligung darf eine bewilligungspflichtige Sammlung nicht
   öffentlich angekündigt werden (§ 2 Abs 4).

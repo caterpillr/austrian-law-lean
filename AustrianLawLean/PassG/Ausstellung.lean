@@ -493,7 +493,7 @@ theorem oertliche_zustaendigkeit_beispiele :
 /-! ## Entscheidungsfrist (§ 17 Abs 1) -/
 
 /-- § 17 Abs 1: Entscheidungsfrist drei Monate. Ende nach § 32 Abs 2 AVG, bei freiem Endtag (Samstag,
-    Sonntag, Feiertag, Karfreitag, 24. Dezember) nach § 33 Abs 2 AVG am nächsten Werktag (Feiertage jedes Jahres, `Grundlagen.Fristende.werktagAvg`; die Verschiebung auf die
+    Sonntag, Feiertag, Karfreitag, seit 1. 3. 2013 auch 24. Dezember) nach § 33 Abs 2 AVG am nächsten Werktag (Feiertage jedes Jahres, `Grundlagen.Fristende.werktagAvg`; die Verschiebung auf die
     Entscheidungsfrist ist Analogie zu VwGH Fr 2025/20/0024, siehe `VwGVG.Beschwerde`). -/
 def fristEnde (antrag : Datum) : Tag := AustrianLawLean.Grundlagen.Fristende.werktagAvg (plusMonate antrag 3).toTag
 
@@ -513,6 +513,9 @@ theorem saeumig_erst_nach_fristende :
 
 /-- Auch nach 2027 zählen die Feiertage: Beantragt am 1. Februar 2028, wäre der rechnerische Endtag der 1. Mai 2028 (Feiertag). -/
 example : fristEnde ⟨2028, 2, 1⟩ = tagNr 2028 5 2 ∧ fristEnde ⟨2029, 9, 24⟩ = tagNr 2029 12 27 := by decide
+
+/-- Vor März 2013 war der 24. Dezember nicht frei: Antrag am 24. September 2012, Fristende am Montag, 24. Dezember 2012. -/
+example : fristEnde ⟨2012, 9, 24⟩ = tagNr 2012 12 24 := by decide
 
 /-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
 
