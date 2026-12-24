@@ -51,8 +51,26 @@ Keine aus Rechtsprechung oder Materialien belegt.
 **Annahmen:** (1) Beträge in Cent, der Satz in Basispunkten (0,5 Prozent sind 50), wie `ASVG.Beitragsgrundlage.beitrag`; auf Cent abgerundet (der Normtext regelt die Rundung nicht). (2) Lesart: Die allgemeine Beitragsgrundlage des § 61 Abs 2
 ist das laufende Entgelt bis zur Höchstbeitragsgrundlage (30 Tage mal der täglichen Höchstbeitragsgrundlage, `ASVG.Beitragsgrundlage.beitragsgrundlageMonat`); Sonderzahlungen sind nicht einbezogen (offen, ob und mit welcher Höchstgrenze die Umlage von
 Sonderzahlungen zu erheben ist; keine Rechtsprechung dazu gefunden; § 54 ASVG regelt Sonderbeiträge mit eigener Höchstgrenze, das AKG nennt nur die „allgemeine Beitragsgrundlage“). Der Verweis auf „§ 45 Abs. 1 lit. a“ ASVG
-geht ins Leere: § 45 Abs 1 ASVG hat heute keine Litera, die Höchstbeitragsgrundlage steht in § 45 Abs 1 in Verbindung mit § 108 ASVG; das Modell liest den Verweis so. (3) Kammerzugehörigkeit (§ 10), Lehrling und Arbeitslosigkeit sind Eingaben ohne Vorgabe; wer ohne Krankenversicherungspflicht (geringfügig beschäftigt) arbeitet, hat keine Grundlage nach
+geht ins Leere: § 45 Abs 1 ASVG hat heute keine Litera, die Höchstbeitragsgrundlage steht in § 45 Abs 1 in Verbindung mit § 108 ASVG; das Modell liest den Verweis so
+(zur Herkunft des Verweises siehe unten). (3) Kammerzugehörigkeit (§ 10), Lehrling und Arbeitslosigkeit sind Eingaben ohne Vorgabe; wer ohne Krankenversicherungspflicht (geringfügig beschäftigt) arbeitet, hat keine Grundlage nach
 § 61 Abs 2 und zahlt keine Umlage (Lesart: der Wortlaut knüpft an die „für die gesetzliche Krankenversicherung geltenden allgemeinen Beitragsgrundlage“ an). (4) Die Vergütung von 1,5 Prozent wird auf Cent abgerundet.
+
+## Herkunft des Verweises auf die „lit. a“ (Issue #895, teilweise)
+
+Gesucht am 24. Dezember 2026 in den Entscheidungstexten des RIS (VwGH und OGH). § 45 Abs 1 ASVG war früher gegliedert; die
+folgenden Stellen betreffen frühere Fassungen und entscheiden nichts über § 61 Abs 2 AKG:
+
+* **Zwei Höchstbeträge:** VwGH 2114/58 (10. Februar 1960, `ECLI:AT:VWGH:1960:1958002114.X00`) gibt § 45 Abs 1 ASVG so wieder: »in der Krankenversicherung höchstens 80,-- S und in der Unfall-und Pensionsversicherung höchstens 120,-- S«.
+* **Die lit. b war die Pensionsversicherung:** VwGH 2009/08/0106 (6. Juni 2012, `ECLI:AT:VWGH:2012:2009080106.X00`) zitiert einen älteren Verweis: »Höchstbeitragsgrundlage in der Pensionsversicherung (§ 45 Abs. 1 lit. b)«.
+* **Die lit. a in der Umlage:** OGH 2 Ob 543/90 (25. April 1990, `ECLI:AT:OGH0002:1990:0020OB00543.9.0425.000`) referiert zur Umlage nach dem Arbeiterkammergesetz 1954 die Begründung des Berufungsgerichts, »wobei die Höchstbeitragsgrundlage nach § 45 Abs 1 lit a ASVG nicht überschritten werden dürfe«.
+* **Die Gliederung fiel 1988 weg, vor dem AKG 1992:** OGH 9 ObS 26/89 (22. November 1989, `ECLI:AT:OGH0002:1989:009OBS00026.89.1122.000`) schreibt zu einem Verweis im IESG »§ 45 Abs 1 lit b ASVG (nunmehr § 45 Abs 1 ASVG)«.
+  Dieselbe Entscheidung nennt die Novelle: »dem entspricht nunmehr seit der 45. ASVG-Novelle BGBl 1988/283 die Vorschrift des § 45 Abs 1 ASVG« (`ECLI:AT:OGH0002:1989:009OBS00026.89.1122.000`). Nach
+  VwGH 98/08/0144 (22. Jänner 2003, `ECLI:AT:VWGH:2003:1998080144.X00`) ersetzte schon die Novelle BGBl. Nr. 283/1988 in § 314a Abs 5 ASVG den Ausdruck »(§ 45 Abs. 1 lit. b)« durch »(§ 45 Abs. 1)«.
+
+**Schluss daraus** (keine Aussage einer Entscheidung): Der Verweis in § 61 Abs 2 AKG 1992 (BGBl. Nr. 626/1991) nannte schon bei der Erlassung eine
+Litera, die es nicht mehr gab; die Formel stammt anscheinend aus dem früheren Arbeiterkammergesetz 1954. Die „lit. a“ meinte nach dem Zusammenhang den
+Höchstbetrag der Krankenversicherung. Die Novelle BGBl. Nr. 283/1988 selbst, die Texte des Arbeiterkammergesetzes 1954 und die Materialien zum
+AKG 1992 sind nicht gelesen.
 
 ## Nicht modelliert
 
