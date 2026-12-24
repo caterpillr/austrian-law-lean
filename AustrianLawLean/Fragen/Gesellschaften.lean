@@ -2,6 +2,8 @@ import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AktG.Aktienbuch61
+import AustrianLawLean.AktG.Anfechtung195
+import AustrianLawLean.AktG.Kapitalherabsetzung175
 import AustrianLawLean.AktG.Einzahlung57
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.AktG.Nachgruendung45
@@ -180,6 +182,31 @@ theorem frage_alte_depotbestaetigung :
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 14⟩ ⟨2026, 12, 24⟩ true (some 30) true = some .ausgeschlossen ∧
     alterDerDepotbestaetigung10a ⟨2026, 12, 24⟩ ⟨2026, 12, 17⟩ ⟨2026, 12, 24⟩ true none false = some .nichtGeregelt := by
   decide +kernel
+
+open AktG.Anfechtung195 in
+/-- **Frage:** Sie waren nicht bei der Hauptversammlung Ihrer AG. Können Sie einen Beschluss allein deshalb anfechten, weil er Ihnen
+    nicht passt?
+    **Antwort:** Nein, der Beschluss muss gegen Gesetz oder Satzung verstoßen. Außerdem dürfen Sie ohne Teilnahme nur in wenigen
+    Fällen klagen, etwa wenn Sie zu Unrecht nicht zugelassen wurden oder die Versammlung fehlerhaft einberufen war. Die Klage gegen
+    die Gesellschaft muss binnen eines Monats ab dem Beschluss bei Gericht einlangen (§§ 196, 197 AktG). -/
+theorem frage_nicht_teilgenommen_anfechten_ag196 :
+    befugt196 ⟨2026, 1, 2⟩ (.aktionaer false false false true false false false) false = some .nein ∧
+    befugt196 ⟨2026, 1, 2⟩ (.aktionaer false false false true true false false) false = some .ja ∧
+    klageRechtzeitig197 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 3⟩ = some .ja ∧
+    klageRechtzeitig197 Grundlagen.Fristende.kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 4, 8⟩ = some .nein := by
+  decide
+
+open AktG.Kapitalherabsetzung175 in
+/-- **Frage:** Eine österreichische AG setzt ihr Grundkapital herab, und sie schuldet Ihnen Geld, das noch nicht fällig ist. Bekommen
+    Sie Sicherheit?
+    **Antwort:** Ja, wenn Ihre Forderung vor der Eintragung der Herabsetzung entstanden ist und Sie sich binnen sechs Monaten danach
+    melden. Sie müssen nicht zeigen, dass Ihr Geld gefährdet ist. Zahlungen an die Aktionäre darf es erst danach und nach Ihrer
+    Sicherstellung geben (§ 178 AktG). -/
+theorem frage_sicherheit_bei_kapitalherabsetzung_ag178 :
+    (sicherheit178 Grundlagen.Fristende.kalender2026 ⟨2026, 1, 9⟩ ⟨2026, 3, 5⟩ ⟨2026, 3, 9⟩ 500000 0 false).map (·.anspruch)
+      = some .ja ∧
+    zahlungWirksam178 ⟨2026, 3, 5⟩ ⟨2026, 9, 6⟩ false = some .nein := by
+  decide
 
 /-! ## Genossenschaft -/
 
