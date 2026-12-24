@@ -1803,6 +1803,7 @@ import AustrianLawLean.Fragen.Reisepass
 import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Rettungsdienst3
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
+import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
@@ -2426,6 +2427,7 @@ import AustrianLawLean.KliBG.Anspruch
 import AustrianLawLean.KliBG.Hoehe
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
+import AustrianLawLean.KMG.ProspektVO
 import AustrianLawLean.KohleAbgG.Abgabe
 import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
@@ -2454,6 +2456,7 @@ import AustrianLawLean.KSchG.Reihenfolge
 import AustrianLawLean.KSchG.Reparaturinformation
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.KSchG.RuecktrittAblauf
+import AustrianLawLean.KSchG.RuecktrittFristende
 import AustrianLawLean.KSchG.Ruecktrittsfolgen
 import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Strafbestimmungen
