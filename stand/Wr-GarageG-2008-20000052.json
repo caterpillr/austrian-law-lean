@@ -214,6 +214,34 @@
       "dateien": [
         "AustrianLawLean/WrGarG/Erfuellung.lean"
       ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LWI40001319",
+      "hash": "sha256:137f47c3c5e7efe612f4ec8308f8a935ca993524125280da88f85209ee9a274e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LWI40016504",
+      "hash": "sha256:e37e7f2d4c255f872dbbfa723a61f1c3a6b55d08b0f2891beb91929edeb18ca9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
     }
   ],
   "judikatur": [
