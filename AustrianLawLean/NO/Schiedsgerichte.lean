@@ -25,6 +25,8 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze `NO §188`: 1 Treffer (RS00
 
 ## Befunde
 
+* Jede Kammer errichtet ein Schiedsgericht nur durch ihr eigenes Organ (`no188_errichtung_nur_vom_eigenen_organ`); mit Verbrauchern geht es nicht im
+  Voraus (`no188_verbraucher_vorab_ausgeschlossen`).
 * Die Errichtung ist eine Befugnis der Kollegiumsversammlung bzw. des Delegiertentags; die Schiedsgerichtsordnung zu erlassen ist dagegen eine Pflicht des Delegiertentags.
 * Ob eine Kammer ein Schiedsgericht errichtet hat oder die Schiedsgerichtsordnung besteht, sagt das Gesetz nicht; das steht in Beschlüssen der Kammern.
 
@@ -33,12 +35,13 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze `NO §188`: 1 Treffer (RS00
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10001677/p188/abs2: Auftrag an den Delegiertentag, eine Schiedsgerichtsordnung zu erlassen; ob sie erlassen ist, ergibt sich nicht aus dem Gesetz.
 * Das Schiedsverfahren selbst (§§ 577 ff ZPO, eigene Module) und die Schiedsgerichtsordnung der Notariatskammer.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 188 NO mit §§ 577 ff, 617 ZPO (Errichtung der Schiedsgerichte, Schiedsgerichtsordnung, Unabhängigkeit) | `no188_errichtung_nur_vom_eigenen_organ`, `no188_verbraucher_vorab_ausgeschlossen`
+-- Modultabelle: § 188 NO mit §§ 577 ff, 617 ZPO (Errichtung der Schiedsgerichte, Unabhängigkeit) | `no188_errichtung_nur_vom_eigenen_organ`, `no188_verbraucher_vorab_ausgeschlossen`
 
 namespace AustrianLawLean.NO.Schiedsgerichte
 
@@ -67,11 +70,6 @@ def errichtung188 : Kammer188 → Organ188 → Ausgang
   | .oesterreichischeNotariatskammer, .delegiertentag => .besteht
   | _, _ => .nichtGeregelt
 
-/-- § 188 Abs 2: Ist der Delegiertentag zum Erlass der einheitlichen Schiedsgerichtsordnung verpflichtet? Er hat sie zu erlassen; die Frage ist,
-    ob sie noch aussteht.
-    @key 10001677/p188/abs2 -/
-def schiedsgerichtsordnungAusstehend188 (erlassen : Bool) : Bool := !erlassen
-
 /-- § 188 Abs 3: Ist eine Weisung an ein Organ des Schiedsgerichts verbindlich? Bei der Ausübung der Funktion nicht.
     @key 10001677/p188/abs3 -/
 def weisungVerbindlich188 (betrifftAusuebungDerFunktion : Bool) : Ausgang :=
@@ -92,8 +90,7 @@ theorem no188_verbraucher_vorab_ausgeschlossen (ps : List Beteiligter617) (h : z
   rw [h]
   rfl
 
-example : schiedsgerichtsordnungAusstehend188 false = true ∧ schiedsgerichtsordnungAusstehend188 true = false ∧
-    weisungVerbindlich188 true = .ausgeschlossen ∧ weisungVerbindlich188 false = .nichtGeregelt := by
+example : weisungVerbindlich188 true = .ausgeschlossen ∧ weisungVerbindlich188 false = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.NO.Schiedsgerichte

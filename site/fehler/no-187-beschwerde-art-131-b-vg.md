@@ -19,6 +19,8 @@ Art. 133 Abs 8 B-VG (`NOR40201324`): „Wer in anderen als den in Abs. 6 genannt
 
 § 187 ist seit 1988 unverändert. Seit 1. Jänner 2014 führt der Weg zum Verwaltungsgerichtshof über die Revision (Art. 133 B-VG); Art. 131 B-VG regelt heute die Zuständigkeit der Verwaltungsgerichte. Die Anpassung der Notariatsordnung an die Verwaltungsgerichtsbarkeit (BGBl. I Nr. 190/2013, § 138) hat § 187 nicht geändert.
 
+Bei den Rechtsanwälten hat der Gesetzgeber denselben Satz 2013 angepasst, bei den Notaren nicht. § 58 RAO sprach wörtlich ebenso von der „Verwaltungsgerichtshofbeschwerde gemäß Art. 131 B-VG“ (`NOR40012499`); seit BGBl. I Nr. 190/2013 steht dort „einer Revision an den Verwaltungsgerichtshof gemäß Art. 133 Abs. 1 Z 1 B-VG“ (`NOR40155916`).
+
 ## Folge
 
 Offen: Ob der Satz heute die Revision der Notariatskammer trägt, sagt das Gesetz nicht ausdrücklich. Eine Entscheidung dazu ist nicht gefunden (abgefragt: VwGH zu § 187 NO, zwei Treffer aus 1993 und 1994, also vor der Umstellung).

@@ -5,7 +5,8 @@ import AustrianLawLean.NO.AmtsendeUndAbwesenheit
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, NO (Gesetzesnummer `10001677`): § 183 (`NOR40114749`), Art. 11 § 11 (`NOR40114758`); § 183 gilt so seit 1. Jänner 2010.
 Frühere Fassungen: `NOR40072236` (2006 bis 2009, ohne Abs 1a), `NOR40015862` (bis 2005). Nach Art. 11 § 11 NO sind Abs 1 und 1a auf Verfahren
-anzuwenden, die nach dem 31. Dezember 2009 eingeleitet werden; die Funktionen dazu fragen nach dem Tag der Einleitung.
+anzuwenden, die nach dem 31. Dezember 2009 eingeleitet werden; `auffordernder183`, `anregung183` und `gutachtenAuftrag183` fragen nach dem Tag
+der Einleitung. `verweigerung183` und `kostenNachParagraph184` (Abs 1a) fragen nicht danach.
 
 Zitate:
 * **§ 183 NO:**
@@ -37,6 +38,7 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze zu `NO §183`: 4 Treffer; V
 
 ## Befunde
 
+* Wer am Gutachten nicht mitwirkt, gilt damit nicht als unfähig; die Weigerung wird nur gewürdigt (`verweigerung_keine_fiktion`).
 * Vor dem Ausspruch steht die Aufforderung zur Zurücklegung; erst bei Nichtbefolgung folgt die Anzeige. Ausgesprochen wird das Erlöschen nach Abs 3 vom Oberlandesgericht als
   Dienstgericht, das sich dabei auf § 19 Abs 1 lit g stützt.
 
@@ -46,7 +48,7 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze zu `NO §183`: 4 Treffer; V
 
 ## Nicht modelliert
 
-* Keine Bestimmung des § 183; die Regeln der §§ 93 bis 98 RStDG selbst sind nicht Teil dieses Moduls.
+* Die Zusammensetzung des Dienstgerichts nach § 171 und die Regeln der §§ 93 bis 98 RStDG, die § 183 Abs 3 Satz 1 nennt, rechnet `ausspruch183` nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -104,6 +106,8 @@ def kostenNachParagraph184 : Stelle183 → Ausgang
 inductive Verweigerung183 where
   /-- Die Stelle beurteilt den Einfluss unter sorgfältiger Würdigung aller Umstände. -/
   | freieWuerdigung
+  /-- Ob die Mitwirkung zumutbar ist, steht offen. -/
+  | offen
   /-- Die Voraussetzungen des Satzes liegen nicht vor; er sagt dazu nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
@@ -111,8 +115,12 @@ inductive Verweigerung183 where
 /-- § 183 Abs 1a Satz 3: Verweigert der Notar trotz ausdrücklicher Aufforderung mit Hinweis auf die Folgen die zumutbare Mitwirkung, wird das
     gewürdigt; eine Vermutung der Unfähigkeit sieht das Gesetz nicht vor.
     @key 10001677/p183/abs1a/satz3 -/
-def verweigerung183 (aufgefordertMitHinweis zumutbar verweigert : Bool) : Verweigerung183 :=
-  if aufgefordertMitHinweis && zumutbar && verweigert then .freieWuerdigung else .nichtGeregelt
+def verweigerung183 (aufgefordertMitHinweis : Bool) (zumutbar : Wertung) (verweigert : Bool) : Verweigerung183 :=
+  if !(aufgefordertMitHinweis && verweigert) then .nichtGeregelt
+  else match zumutbar with
+    | .ja => .freieWuerdigung
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
 /-- § 183 Abs 2: Ist die Anzeige an das Oberlandesgericht fällig? Wenn die Frist zur Zurücklegung abgelaufen ist und der Notar der Aufforderung
     nicht entsprochen hat.
@@ -151,7 +159,9 @@ theorem anregung_nicht_fuer_praesidenten (b : Wertung) :
   cases b <;> decide
 
 /-- Auch die erklärte Weigerung führt nur zur Würdigung, nicht zu einem Ergebnis über die Unfähigkeit. -/
-theorem verweigerung_keine_fiktion : verweigerung183 true true true = .freieWuerdigung ∧ verweigerung183 false true true = .nichtGeregelt := by
+theorem verweigerung_keine_fiktion : verweigerung183 true .ja true = .freieWuerdigung ∧ verweigerung183 false .ja true = .nichtGeregelt ∧
+    verweigerung183 true .nein true = .nichtGeregelt ∧ verweigerung183 true .offen true = .offen ∧
+    verweigerung183 true .ja false = .nichtGeregelt := by
   decide
 
 /-- Bleibende Unfähigkeit führt zum Ausspruch, eine offene Wertung bleibt offen. -/

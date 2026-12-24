@@ -1,6 +1,8 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.NO.Haftpflicht
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.NO.EinleitungUndKundmachung
+import AustrianLawLean.NO.Kanzlei
 
 /-!
 # Notare: Suspension als mittlerweilige Vorkehrung, Beschwerde, Strafverfahren (§§ 180–182 NO)
@@ -8,7 +10,8 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, NO (Gesetzesnummer `10001677`): § 180 (`NOR40192900`),
 § 181 (`NOR40114748`), § 182 (`NOR40094870`); §§ 180 bis 182 in Kraft seit 1. Juli 2018, 1. Jänner 2010 und 1. Jänner 2008. Frühere Fassungen: § 180 `NOR40114747` (2010 bis
 30. Juni 2018, noch mit Sachwalter), `NOR40094869` (2008 bis 2009), `NOR40072235` (2006 bis 2007), `NOR40015859` (1999 bis 2005); § 181
-`NOR40015860` (bis 2009); § 182 `NOR40015861` (bis 2007). Die Funktionen antworten nur für die gelesene Fassung.
+`NOR40015860` (bis 2009); § 182 `NOR40015861` (bis 2007). `suspensionPflicht180`, `erkenntnisGesperrt182` und `vollzug181` fragen nach einem Tag;
+die übrigen Funktionen antworten ohne Datum für die gelesene Fassung.
 
 Zum Fristenlauf das Richter- und Staatsanwaltschaftsdienstgesetz (RStDG, Gesetzesnummer `10008187`): § 165 (`NOR40048468`).
 
@@ -45,7 +48,17 @@ Justiz im Volltext nach ‚Suspension Notar‘ (9 Treffer; im Volltext gelesen d
 
 ## Spannungen
 
-**Wortlautfragen:**
+### § 181 Abs 2 und § 32 Abs 2 lit c nennen verschiedene Zeitpunkte, ab denen die Suspension wirkt
+**Art:** Einschränkung
+
+**Wortlaut:** § 181 Abs 2 NO: „Solche Beschwerden sind binnen acht Tagen nach erfolgter Verständigung einzubringen und haben keine aufschiebende Wirkung.“ (`NOR40114748`); § 32 Abs 2 lit c NO: „in den Fällen des § 19 Abs. 1 lit. g sowie im Falle der Suspension oder der Entsetzung vom Amte (§§ 158, 180), sobald die gerichtliche Entscheidung darüber rechtskräftig wird.“ (`NOR40072133`)
+
+**Rechtsprechung:** keine zum Verhältnis der beiden Stellen gefunden (Abfragen zu `NO §32`, `NO §181`).
+
+**Modell:** Beide Stellen werden getrennt gerechnet. Lesart: Die Beschwerde hält die vorläufige Suspension nicht auf (`wirksamTrotzBeschwerde`), die Kraft der
+Urkunde nach § 32 hängt aber an der Rechtskraft (`NO.Kanzlei.fortsetzen32`); für die Zeit dazwischen ist sie nicht geregelt (`suspension_beschwerde_und_rechtskraft`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 180 Abs 1 nennt nur die ‚Suspension als mittlerweilige Vorkehrung‘, § 181 nur die ‚provisorische Suspension‘ des Disziplinargerichts. Gelesen wird beides als dieselbe
   Maßnahme (so im Ergebnis 3Ds1/26s: Beschwerde an den Obersten Gerichtshof gegen die vorläufige Suspension).
 * lit b fragt nur, ob die Fortsetzung bedenklich erscheint; lit d verlangt dafür schwere Nachteile für die rechtsuchende Bevölkerung oder das Ansehen des Standes. Die beiden
@@ -55,6 +68,7 @@ Justiz im Volltext nach ‚Suspension Notar‘ (9 Treffer; im Volltext gelesen d
 ## Befunde
 
 * § 180 Abs 1 ist eine Pflicht (‚ist … zu verhängen‘), Abs 2 eine Befugnis (‚kann … verfügen‘), und zwar nur bei Gefahr im Verzug (`suspension_vorlaeufig_ohne_gefahr`).
+* Eine Beschwerde hält die vorläufige Suspension nicht auf; die Urkunden verlieren ihre Kraft aber erst ab Rechtskraft (`suspension_beschwerde_und_rechtskraft`).
 * Fristen: Die Beschwerde hat acht Tage nach der Verständigung; Samstag, Sonntag, Feiertag und Karfreitag verschieben das Ende (§ 165 Abs 2 RStDG über § 170 Abs 1 NO),
   der 24. Dezember nicht, anders als bei der Berufung nach § 167 Abs 2 NO.
 
@@ -131,18 +145,9 @@ def provisorischDurchGerichtshof180 (stichtag : Datum) (l : Lage180) (gefahrImVe
 def endeAchtTage (verstaendigung : Datum) : Fristende.Ende :=
   Fristende.Regel.zpo126.ende Fristende.argKalender ((verstaendigung.plusTage 8).toTag)
 
-/-- Was der Gerichtshof erster Instanz mit der Suspension tut und bis wann das Disziplinargericht entscheidet. -/
-structure Bestaetigung180 where
-  /-- Die Anzeige an das Disziplinargericht ist gleichzeitig zu erstatten. -/
-  anzeigeAn : String
-  /-- Letzter Tag, an dem die Suspension zu bestätigen oder aufzuheben ist (außerdem unverzüglich). -/
-  spaetestens : Fristende.Ende
-  deriving DecidableEq, Repr
-
-/-- § 180 Abs 2 Halbsatz 2: die Anzeige und die Entscheidung des Disziplinargerichts binnen acht Tagen nach seiner Verständigung. Die Folge eines
-    Verstreichens nennt das Gesetz nicht. -/
-def bestaetigung180 (verstaendigung : Datum) : Bestaetigung180 :=
-  ⟨"Disziplinargericht", endeAchtTage verstaendigung⟩
+/-- § 180 Abs 2 Halbsatz 2: Letzter Tag, an dem das Disziplinargericht (dem der Gerichtshof gleichzeitig die Anzeige erstattet) die Suspension
+    bestätigt oder aufhebt, nach seiner Verständigung (außerdem unverzüglich). Die Folge eines Verstreichens nennt das Gesetz nicht. -/
+def bestaetigung180 (verstaendigung : Datum) : Fristende.Ende := endeAchtTage verstaendigung
 
 /-- Die beiden Beschlüsse des § 181 Abs 1. -/
 inductive Beschluss181 where
@@ -186,10 +191,14 @@ def wirksamTrotzBeschwerde : Beschluss181 → Wirksamkeit181
     @key 10001677/p181/abs4 -/
 def verbleibend181 (verhaengtTage provisorischTage : Nat) : Nat := verhaengtTage - provisorischTage
 
-/-- § 181 Abs 3: Vollzug und Kundmachung des Spruchs erfolgen wie nach § 178; die Angaben dazu stehen in `NO.EinleitungUndKundmachung`.
+/-- § 181 Abs 3: Vollzug und Kundmachung des Spruchs der provisorischen Suspension „auf die im §. 178 festgesetzte Art“: Abnahme des Amtssiegels
+    und Ort der Kundmachung an diesem Tag (`NO.EinleitungUndKundmachung`). Bei Verweigerung gibt es nichts zu vollziehen (`none`).
     @key 10001677/p181/abs3/satz1
     @key 10001677/p181/abs3/satz2 -/
-def artDesVollzugs181 : String := "§ 178"
+def vollzug181 (tag : Datum) : Beschluss181 → Option (Ausgang × Option NO.Amtsantritt.Kundmachungsort)
+  | .verhaengtProvisorisch => some (NO.EinleitungUndKundmachung.siegelAbzunehmen178 .suspension,
+      NO.EinleitungUndKundmachung.ort178 tag .suspension)
+  | .verweigert => none
 
 /-- § 182 Abs 1: Hat das Disziplinargericht Anzeige an die Staatsanwaltschaft zu erstatten? Verlangt den Verdacht einer gerichtlich strafbaren
     Handlung, die von Amts wegen zu verfolgen ist.
@@ -281,5 +290,20 @@ example : suspensionPflicht180 ⟨2026, 1, 1⟩ { ohneGrund with erwachsenenverf
   decide
 
 example : empfaenger182 .notar = ["Notariatskammer", "Oberlandesgericht"] := by decide
+
+/- Die Bestätigung nach § 180 Abs 2 läuft wie die Beschwerdefrist; die provisorische Suspension wird vollzogen wie nach § 178. -/
+example : bestaetigung180 ⟨2026, 6, 19⟩ = endeAchtTage ⟨2026, 6, 19⟩ ∧
+    vollzug181 ⟨2023, 7, 1⟩ .verhaengtProvisorisch = some (.besteht, some .evi) ∧
+    vollzug181 ⟨2023, 6, 30⟩ .verhaengtProvisorisch = some (.besteht, some .amtsblattZurWienerZeitung) ∧
+    vollzug181 ⟨2023, 7, 1⟩ .verweigert = none := by
+  decide
+
+/-- Eine Beschwerde hält die vorläufige Suspension nicht auf (§ 181 Abs 2); die Urkunde verliert ihre Kraft erst nach Rechtskraft (§ 32 Abs 2 lit c, Abs 3),
+    bis dahin ist nichts geregelt. -/
+theorem suspension_beschwerde_und_rechtskraft :
+    wirksamTrotzBeschwerde .verhaengtProvisorisch = .suspensionWirksam ∧
+    NO.Kanzlei.folge32 (NO.Kanzlei.fortsetzen32 ⟨2026, 12, 24⟩ none) true = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    NO.Kanzlei.folge32 (NO.Kanzlei.fortsetzen32 ⟨2026, 12, 24⟩ (some ⟨2026, 12, 1⟩)) true = ⟨.besteht, .besteht⟩ := by
+  decide
 
 end AustrianLawLean.NO.Suspension

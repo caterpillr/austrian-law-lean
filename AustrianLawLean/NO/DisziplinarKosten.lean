@@ -20,7 +20,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: `NO §184` 2 Treffer (RS0011532, RS0029450; beide zu Gebühren nach früherem Recht, nicht übernommen), `NO §185` 0 Treffer.
-In Disziplinarerkenntnissen des OLG Graz (Ds18/13, Ds9/13) ist der Pauschalkostenbeitrag nach § 184 Abs 2 bestimmt (Beispiele 500 und 1 000 Euro).
+In Disziplinarerkenntnissen des OLG Graz ist der Pauschalkostenbeitrag nach § 184 Abs 2 bestimmt: 500 Euro in Ds18/13, 1 000 Euro in 122Ds2/17y
+(31. August 2017).
 
 ## Spannungen
 
@@ -31,6 +32,7 @@ In Disziplinarerkenntnissen des OLG Graz (Ds18/13, Ds9/13) ist der Pauschalkoste
 
 ## Befunde
 
+* Wer seine Schuld nachgewiesen bekommt, muss die Kosten ersetzen; sonst sagt § 184 Abs 2 nichts (`ersatz_ohne_nachweis_nicht_geregelt`).
 * Der Höchstbetrag gilt für den Pauschalkostenbeitrag, nicht für die übrigen Kosten; diese richten sich sinngemäß nach der StPO (nicht modelliert).
 
 **Annahmen:**

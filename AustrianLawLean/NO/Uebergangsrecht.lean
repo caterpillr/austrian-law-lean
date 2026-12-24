@@ -1,15 +1,18 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.NO.Disziplinar
+import AustrianLawLean.NO.FreiwilligeFeilbietung
+import AustrianLawLean.NO.Amtsunfaehigkeit
+import AustrianLawLean.NO.Strafbestimmungen
 
 /-!
 # Notare: Wann gilt welche Bestimmung? Inkrafttreten und Übergangsrecht (§ 189 NO und die Artikel)
 
 Fassung: RIS, geltende Fassung vom 24. Dezember 2026, CC BY 4.0, NO (Gesetzesnummer `10001677`): § 189 (`NOR40280325`), Art. 6 (`NOR40045876`), Art. 16 (`NOR40094880`), Art. 1 (`NOR40196785`), Art. 6 (`NOR40216580`), Art. 8 (`NOR40221803`), Art. 9 (`NOR40190368`), Art. 25 (`NOR40182062`), Art. 115 (`NOR40203021`), Art. 11 § 12 (`NOR40154388`), Art. 17 § 6 (`NOR40156022`), Art. 5 (`NOR40015981`), Art. 7 § 1 (`NOR40066099`), Art. 10 (`NOR40030074`), Art. 10 § 2 (`NOR40079140`), Art. 10 § 4 (`NOR40079141`), Art. 11 § 5 (`NOR40114752`), Art. 11 § 5 (`NOR40154385`), Art. 11 § 6 (`NOR40114753`), Art. 11 § 6 (`NOR40154386`), Art. 11 § 7 (`NOR40114754`), Art. 11 § 7 (`NOR40154387`), Art. 11 § 8 (`NOR40114755`), Art. 11 § 9 (`NOR40114756`), Art. 11 § 10 (`NOR40114757`), Art. 11 § 11 (`NOR40114758`), Art. 11 § 15 (`NOR40115414`), Art. 12 § 1 (`NOR40097931`), Art. 13 § 4 (`NOR40072237`), Art. 13 § 5 (`NOR40072238`), Art. 13 § 6 (`NOR40072239`), Art. 13 § 7 (`NOR40072240`), Art. 13 § 8 (`NOR40072241`), Art. 13 § 9 (`NOR40072242`), Art. 13 § 10 (`NOR40072243`), Art. 13 § 11 (`NOR40072244`), Art. 13 § 15 (`NOR40073979`), Art. 13 § 18 (`NOR40079138`), Art. 13 § 19 (`NOR40079139`), Art. 17 § 3 (`NOR40156020`), Art. 17 § 4 (`NOR40156021`), Art. 17 § 6 (`NOR40114709`), Art. 17 § 7 (`NOR40094882`), Art. 17 § 8 (`NOR40094883`), Art. 17 § 9 (`NOR40094884`), Art. 17 § 11 (`NOR40094885`), Art. 17 § 12 (`NOR40094887`), Art. 18 § 1 (`NOR40109639`), Art. 18 § 4 (`NOR40109640`), Art. 31 (`NOR40046867`), Art. 32 § 2 (`NOR40047005`), Art. 96 (`NOR40021908`).
 
-Eine Tabelle: je Regel die Bestimmungen, der Tag des Inkrafttretens, der Tag, nach dem ein Ereignis das neue Recht trifft, der letzte Tag, bis zu
-dem das alte Recht weitergilt, der letzte Tag der Geltung (Außerkrafttreten) und woran die Regel anknüpft. Wo das Gesetz den Tag der Kundmachung
-nennt (‚mit Ablauf des Tages der Kundmachung‘, ‚der Kundmachung folgenden Tag‘), ist der Tag aus dem Fassungsbeginn der betroffenen Bestimmung im
-RIS übernommen: 136/2017 16. September 2017, 71/2018 26. Oktober 2018, 19/2020 22. März 2020, 24/2020 5. April 2020, 93/2024 19. Juli 2024,
-23/2026 24. April 2026.
+Die Tabelle enthält nur Sätze, die einen Anwendungsstichtag nennen (‚auf … anzuwenden, die nach dem …‘, ‚bis spätestens …‘, ‚mit Ablauf des …
+anhängig‘). Je Zeile stehen die Bestimmungen, der Stichtag, die Regelart (neues Recht für Ereignisse danach; altes Recht für Ereignisse bis
+dahin; anhängige Verfahren gehen über; Sonderregel für alte Fälle; Nachweisfrist), die Anknüpfung, der Satzschlüssel und wenn nötig eine
+Bedingung. Mit Bedingung antwortet die Tabelle nicht mit neuem oder altem Recht, sondern nennt die Bedingung. Reine Inkrafttretensregeln sind
+nicht modelliert; die Fassungen und ihre Geltungstage stehen im Stand des Gesetzes (stand/).
 
 Zitate:
 * **§ 189 NO und die Artikel:**
@@ -154,17 +157,22 @@ Abgefragt am 24. Dezember 2026: Justiz, Rechtssätze `NO §189`: 0 Treffer; VwGH
 ## Spannungen
 
 **Wortlautfragen:**
-* Abs 13 Satz 2 lässt § 90a mit Ablauf des 31. Dezember 2020 außer Kraft treten, Abs 14 setzt § 90a mit 1. Jänner 2021 wieder in Kraft.
 * Art. 32 § 2 Abs 1 knüpft an zwei Ereignisse (Anhängigmachen oder Datum der angefochtenen Entscheidung).
+* Art. 17 § 6 erweitert den Kreis der Studien: Bei mehreren Studien genügt, dass das abschließende nach dem 31. August 2009 begonnen wird.
+* Art. 18 § 4 nennt den Tag des Inkrafttretens nicht; als Tag ist der 1. Jänner 2010 angenommen.
 
 ## Befunde
 
-* Mehrere Regeln knüpfen an Ereignisse an, nicht an einen Stichtag der Betrachtung; ein Modul, das nur nach dem Betrachtungstag fragt, braucht dafür den Ereignistag
-  (etwa § 158: Art. 11 § 9 und Art. 96 Z 25 nach dem Tag der Pflichtverletzung).
+* Die Übergangsbestimmungen knüpfen an Ereignisse an, nicht an den Tag der Betrachtung; wer eine Regel anwendet, braucht den Ereignistag (etwa
+  die Begehung einer Pflichtverletzung nach Art. 11 § 9, `no_uebergang_158_nach_2009`).
+* Zwei Übergangsartikel (Art. 17 §§ 3 und 4) lassen anhängige Verfahren auf das Oberlandesgericht übergehen; das ist keine Fortgeltung alten Rechts
+  (`no_uebergang_verfahren_gehen_ueber`).
 
 **Annahmen:**
-* ‚Nach dem 31. Dezember‘ heißt: ab dem 1. Jänner; ‚bis zum‘ schließt den genannten Tag ein.
-* Eine Bestimmung ‚in der Fassung‘ eines Gesetzes ist hier mit ihrer Nummer angeführt; wie weit frühere Fassungen fortgelten, ist nicht modelliert, soweit die Regel nichts dazu sagt.
+* ‚Nach dem 31. Dezember‘ heißt: ab dem 1. Jänner; ‚bis zum‘ und ‚bis spätestens‘ schließen den genannten Tag ein.
+* Die Bestimmungen sind so bezeichnet, wie die Übergangsregel sie nennt. ‚§§ 143 bis 152a‘ ist als § 143 bis § 152a ausgeschrieben.
+* Die Daten dieser Tabelle und die Tagesgrenzen der Module zu §§ 87a, 158, 160, 183 und 186 stimmen überein (`no_uebergang_wie_fachmodule`).
+  § 180 hat keine Übergangsregel mit Anwendungsstichtag.
 
 ## Nicht modelliert
 
@@ -202,26 +210,85 @@ Abgefragt am 24. Dezember 2026: Justiz, Rechtssätze `NO §189`: 0 Treffer; VwGH
 * @nicht-modelliert art5@NOR40015981/z6/satz2: Verweisungsregel ohne eigene Rechtsfolge in einer Funktion.
 * @nicht-modelliert art12p1/abs2/satz3: Abgrenzung zu gerichtlichen und gesetzlichen Versteigerungen; die freiwillige Feilbietung durch den Notar ist in NO.FreiwilligeFeilbietung modelliert.
 * @nicht-modelliert art17p12/t1: Befugnisse der Personen in der Verteidigerliste bleiben unberührt; die Verteidigerliste ist nicht Teil dieses Moduls.
+* @nicht-modelliert p189/abs1/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs2/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs3: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs4/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs4/satz2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs6/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs7: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs8: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs9: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs10/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs10/satz2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs11: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs12/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs12/satz2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs13/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs13/satz2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs14: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs15: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs16/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs16/satz2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs17: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs18/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs18/z1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs18/z2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs18/z3: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs18/z4: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs19/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs20: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs21: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs22/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs23/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs23/z1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs23/s1/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert p189/abs23/z2: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert art12p1/abs1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert art96/z1/satz1: Reine Inkrafttretensregel ohne Anwendungsstichtag; die Fassungen und ihre Geltungstage stehen in stand/.
+* @nicht-modelliert art5@NOR40015981/z2/satz3: Anmerkung des RIS zu Inkrafttretensbestimmungen.
+* @nicht-modelliert art7p1/t1/satz1: Anmerkung des RIS zum Inkrafttreten.
+* @nicht-modelliert art10p4/t1/satz1: Anmerkung des RIS zu anderen Rechtsvorschriften.
+* @nicht-modelliert art12p1/abs4/satz2: Anmerkung des RIS zum EuRAG.
+* @nicht-modelliert art96/z1/satz2: Anmerkung des RIS zu anderen Rechtsvorschriften.
+* @nicht-modelliert art96/z4/satz2: Anmerkung des RIS zu anderen Rechtsvorschriften.
+* @nicht-modelliert art96/z25/satz2: Anmerkung des RIS zu anderen Rechtsvorschriften.
+* @nicht-modelliert art13p5/t1: Zeiten vor dem Inkrafttreten auf Antrag; der Satz nennt keinen Anwendungsstichtag.
+* @nicht-modelliert art13p8/t1/satz1: Erlöschensgründe nach § 19 Abs 1 lit a und d; der Satz nennt keinen Anwendungsstichtag (den nennt nur Satz 2).
+* @nicht-modelliert art13p9/t1: Verweist sinngemäß auf § 907 UGB, ohne eigenen Stichtag.
+* @nicht-modelliert art13p18/t1/satz2: Rechtsfolge zu Satz 1 (ein Link auf die gespeicherte Urkunde genügt); die Tabelle rechnet nur, ob Satz 1 gilt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 189 NO und Artikel mit Übergangsrecht (Inkrafttreten, Anwendung auf Ereignisse nach einem Stichtag, Fortgeltung alten Rechts) | `no_uebergang_70_ab_2017`, `no_uebergang_158_nach_2009`, `no_uebergang_90a_unterbrochen`
+-- Modultabelle: § 189 NO und die Übergangsartikel mit Anwendungsstichtag (neues Recht, altes Recht, Übergang anhängiger Verfahren, Sonderregeln, Nachweisfrist) | `no_uebergang_70_ab_2017`, `no_uebergang_158_nach_2009`, `no_uebergang_verfahren_gehen_ueber`, `no_uebergang_wie_fachmodule`
 
 namespace AustrianLawLean.NO.Uebergangsrecht
 
 open AustrianLawLean.Grundlagen
 
+/-- Was die Übergangsregel mit dem Stichtag tut. -/
+inductive Regelart where
+  /-- Neues Recht für Ereignisse nach dem Stichtag. -/
+  | neuesRechtAb
+  /-- Altes Recht gilt weiter für Ereignisse bis zum Stichtag. -/
+  | altesRechtBis
+  /-- Am Stichtag anhängige Verfahren gehen auf eine andere Stelle über. -/
+  | verfahrenGehenUeber
+  /-- Sonderregel für Fälle bis zum Stichtag. -/
+  | sonderregelAltfaelle
+  /-- Nachweis bis zum Stichtag. -/
+  | nachweisfrist
+  deriving DecidableEq, Repr
+
 /-- Woran eine Übergangsregel anknüpft. -/
 inductive Anknuepfung where
-  /-- Die Regel nennt nur ein In- oder Außerkrafttreten. -/
-  | keine
   /-- Errichtung einer Urkunde oder eines Rechtsakts. -/
   | errichtung
-  /-- Antrag auf Zulassung zur Gerichtspraxis mit erfüllten Voraussetzungen. -/
+  /-- Antrag auf Zulassung zur Gerichtspraxis. -/
   | antragGerichtspraxis
-  /-- Antrag des Notars oder Kandidaten zu beschäftigungslosen Zeiten. -/
-  | antragBeschaeftigungsloseZeiten
+  /-- Zeiten nach der bis dahin maßgeblichen Rechtslage. -/
+  | beschaeftigungsloseZeit
   /-- Zurücklegen einer Ausbildungs- oder Praxiszeit. -/
   | zurueckgelegteZeit
   /-- Eintragung in eine Liste oder ein Verzeichnis. -/
@@ -234,6 +301,8 @@ inductive Anknuepfung where
   | beurkundung
   /-- Ernennung zum Notar. -/
   | ernennung
+  /-- Nachweis der Versicherung. -/
+  | nachweis
   /-- Abgabe oder Einlangen einer Erklärung. -/
   | erklaerung
   /-- Bestellung. -/
@@ -252,19 +321,15 @@ inductive Anknuepfung where
   | antragFeilbietung
   /-- Verwaisen der Notarstelle. -/
   | verwaisung
-  /-- Antrag auf Anrechnung von Zeiten (auch frühere). -/
-  | antragAnrechnung
-  /-- Eintritt des Erlöschensgrunds. -/
-  | erloeschensgrund
-  /-- Übergang nach § 907 UGB. -/
-  | ugbParagraf907
+  /-- Vollendung des 70. Lebensjahres. -/
+  | lebensjahr70
   /-- Speicherung einer Urkunde im Urkundenarchiv. -/
   | urkundenarchivGespeichert
   /-- Einspeichern von Papierurkunden. -/
   | einspeicherung
   /-- Verwendung eines Amtssiegels. -/
   | amtssiegelInVerwendung
-  /-- Anhängigkeit eines Verfahrens an einem Stichtag. -/
+  /-- Anhängigkeit eines Verfahrens. -/
   | verfahrenAnhaengig
   /-- Beginn eines rechtswissenschaftlichen Studiums. -/
   | studium
@@ -274,161 +339,60 @@ inductive Anknuepfung where
   | verfahrenOderEntscheidung
   deriving DecidableEq, Repr
 
+/-- Eine Bedingung neben dem Stichtag. -/
+structure Bedingung where
+  /-- Was der Satz zusätzlich verlangt oder ausnimmt. -/
+  text : String
+  /-- Kann die Bedingung Fälle außerhalb des Stichtags erfassen? -/
+  auchAusserhalb : Bool
+  deriving DecidableEq, Repr
+
 /-- Eine Zeile der Übergangstabelle. -/
 structure Regel where
-  /-- Die Bestimmungen (Bezeichnung wie „§ 70“). -/
+  /-- Die Bestimmungen, die der Satz nennt. -/
   bestimmungen : List String
-  /-- Tag des Inkrafttretens. -/
-  inKraft : Option Datum
-  /-- Neues Recht gilt für Ereignisse nach diesem Tag. -/
-  nachTag : Option Datum
-  /-- Altes Recht gilt weiter für Ereignisse bis zu diesem Tag. -/
-  altBis : Option Datum
-  /-- Die Bestimmung tritt mit Ablauf dieses Tages außer Kraft. -/
-  ausserNach : Option Datum
+  /-- Der Anwendungsstichtag. -/
+  stichtag : Datum
+  art : Regelart
   anknuepfung : Anknuepfung
+  /-- Die Sätze, aus denen die Zeile stammt. -/
+  schluessel : List String
+  bedingung : Option Bedingung
   deriving Repr
 
-/-- § 189 Abs 1 bis 23.
-    @key 10001677/p189/abs1/satz1
+/-- Die Sätze des § 189 mit Anwendungsstichtag.
     @key 10001677/p189/abs1/satz2
-    @key 10001677/p189/abs2/satz1
     @key 10001677/p189/abs2/satz2
-    @key 10001677/p189/abs3
-    @key 10001677/p189/abs4/satz1
-    @key 10001677/p189/abs4/satz2
     @key 10001677/p189/abs5/satz1
     @key 10001677/p189/abs5/satz2
-    @key 10001677/p189/abs6/satz1
     @key 10001677/p189/abs6/satz2
     @key 10001677/p189/abs6/satz3
     @key 10001677/p189/abs6/satz4
-    @key 10001677/p189/abs7
-    @key 10001677/p189/abs8
-    @key 10001677/p189/abs9
-    @key 10001677/p189/abs10/satz1
-    @key 10001677/p189/abs10/satz2
-    @key 10001677/p189/abs11
-    @key 10001677/p189/abs12/satz1
-    @key 10001677/p189/abs12/satz2
-    @key 10001677/p189/abs13/satz1
-    @key 10001677/p189/abs13/satz2
-    @key 10001677/p189/abs14
-    @key 10001677/p189/abs15
-    @key 10001677/p189/abs16/satz1
-    @key 10001677/p189/abs16/satz2
-    @key 10001677/p189/abs17
-    @key 10001677/p189/abs18/satz1
-    @key 10001677/p189/abs18/z1
-    @key 10001677/p189/abs18/z2
-    @key 10001677/p189/abs18/z3
-    @key 10001677/p189/abs18/z4
-    @key 10001677/p189/abs19/satz1
     @key 10001677/p189/abs19/satz2
-    @key 10001677/p189/abs20
-    @key 10001677/p189/abs21
-    @key 10001677/p189/abs22/satz1
     @key 10001677/p189/abs22/satz2
-    @key 10001677/p189/abs23/satz1
-    @key 10001677/p189/abs23/z1
-    @key 10001677/p189/abs23/s1/satz1
-    @key 10001677/p189/abs23/z2
     @key 10001677/p189/abs23/s1/satz2 -/
 def regeln189 : List Regel := [
-  ⟨["§ 70", "§ 71", "§ 72", "§ 96", "§ 148"],
-    (some ⟨2017, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 70"],
-    none, (some ⟨2016, 12, 31⟩), none, none, .errichtung⟩,
-  ⟨["§ 117a Abs 2"],
-    (some ⟨2017, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 117a Abs 2"],
-    none, none, (some ⟨2016, 12, 31⟩), none, .antragGerichtspraxis⟩,
-  ⟨["§ 1a", "§ 13 Abs 1", "§ 13 Abs 2", "§ 13 Abs 5", "§ 41", "§ 68 Abs 1 lit g", "§ 79 Abs 3", "§ 119 Abs 1"],
-    (some ⟨2016, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 6 Abs 3", "§ 6 Abs 3a", "§ 36a Abs 1", "§ 36b Abs 3", "§ 36b Abs 6", "§ 36b Abs 9", "§ 36b Abs 10", "§ 36b Abs 11", "§ 36c Abs 1", "§ 36c Abs 1a", "§ 36c Abs 2", "§ 36c Abs 5", "§ 37a", "§ 49 Abs 3", "§ 62 Abs 1", "§ 63 Abs 2", "§ 78 Abs 1", "§ 117 Abs 1", "§ 117 Abs 4", "§ 117 Abs 5", "§ 141b Abs 1", "§ 141b Abs 2", "§ 162 Abs 1"],
-    (some ⟨2017, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 36a Abs 2", "§ 36a Abs 3", "§ 36a Abs 4", "§ 36b Abs 4", "§ 36b Abs 6", "§ 36b Abs 8", "§ 36d", "§ 36e", "§ 36f", "§ 49 Abs 3", "§ 154 Abs 1", "§ 158 Abs 1", "§ 159 Abs 3"],
-    (some ⟨2017, 6, 26⟩), none, none, none, .keine⟩,
-  ⟨["§ 6 Abs 3 Z 4"],
-    none, none, none, none, .antragBeschaeftigungsloseZeiten⟩,
-  ⟨["§ 6 Abs 3 Z 4", "§ 6 Abs 3a"],
-    none, (some ⟨2016, 12, 31⟩), none, none, .zurueckgelegteZeit⟩,
-  ⟨["§ 134", "§ 134a"],
-    (some ⟨2018, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 6 Abs 1", "§ 140h", "§ 154 Abs 1a", "§ 180"],
-    (some ⟨2018, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 134 Abs 2 Z 16"],
-    none, (some ⟨2017, 12, 31⟩), none, none, .eintragung⟩,
-  ⟨["§ 154 Abs 1a"],
-    none, (some ⟨2018, 6, 30⟩), none, none, .pruefung⟩,
-  ⟨["§ 140h"],
-    none, (some ⟨2018, 6, 30⟩), none, none, .eintragung⟩,
-  ⟨["§ 36b Abs 6", "§ 36f Abs 2 Z 7"],
-    (some ⟨2017, 9, 16⟩), none, none, none, .keine⟩,
-  ⟨["§ 37 Abs 3a", "§ 55 Abs 4", "§ 82 Abs 1", "§ 113 lit f", "§ 113 lit g", "§ 134 Abs 4", "§ 140a Abs 2 Z 11", "§ 140a Abs 3", "§ 140b Abs 1", "§ 140b Abs 7", "§ 140i", "§ 140j", "§ 140k", "§ 168"],
-    (some ⟨2018, 5, 25⟩), none, none, none, .keine⟩,
-  ⟨["§ 19 Abs 1 lit g", "§ 140h Abs 2 Z 5"],
-    (some ⟨2018, 8, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 36a Abs 3", "§ 36b Abs 7", "§ 36b Abs 8", "§ 36b Abs 9", "§ 36c Abs 5"],
-    (some ⟨2018, 10, 26⟩), none, none, none, .keine⟩,
-  ⟨["§ 69b", "§ 79 Abs 1", "§ 79 Abs 2", "§ 79 Abs 2a", "§ 79 Abs 5", "§ 79 Abs 6", "§ 79 Abs 9", "§ 140a Abs 2 Z 8"],
-    (some ⟨2019, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 36a Abs 2", "§ 36b Abs 12", "§ 36c Abs 1a", "§ 36c Abs 4 Z 2", "§ 37 Abs 3a", "§ 140a Abs 2 Z 12", "§ 140a Abs 2 Z 13", "§ 154 Abs 1", "§ 154 Abs 2", "§ 161 Abs 5"],
-    (some ⟨2019, 8, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 6 Abs 2", "§ 7 Abs 1", "§ 19 Abs 1", "§ 79 Abs 2", "§ 79 Abs 2a", "§ 79 Abs 5", "§ 119 Abs 1", "§ 125a Abs 2", "§ 140a Abs 2"],
-    (some ⟨2020, 4, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 36b Abs 2", "§ 36d", "§ 37 Abs 5", "§ 37 Abs 6", "§ 37 Abs 7", "§ 49 Abs 3", "§ 55 Abs 1", "§ 69b Abs 2", "§ 154 Abs 3"],
-    (some ⟨2020, 3, 22⟩), none, none, none, .keine⟩,
-  ⟨["§ 90a", "§ 125b", "§ 135 Abs 5"],
-    (some ⟨2020, 4, 5⟩), none, none, none, .keine⟩,
-  ⟨["§ 90a"],
-    none, none, none, (some ⟨2020, 12, 31⟩), .keine⟩,
-  ⟨["§ 69b Abs 1", "§ 79 Abs 9", "§ 90a"],
-    (some ⟨2021, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 87c Abs 3"],
-    (some ⟨2021, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 6 Abs 2", "§ 6a Abs 1", "§ 11 Abs 3", "§ 33", "§ 62 Abs 1", "§ 63 Abs 2", "§ 68 Abs 1", "§ 69b Abs 4a", "§ 78 Abs 1", "§ 79 Abs 9", "§ 79 Abs 10", "§ 82 Abs 3", "§ 82 Abs 4", "§ 119 Abs 3", "§ 125a Abs 3", "§ 125b Abs 1", "§ 131 Abs 2", "§ 131a", "§ 135 Abs 4a", "§ 141d Abs 3a", "§ 141f Abs 2a", "§ 154 Abs 1"],
-    (some ⟨2022, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 140h Abs 2"],
-    (some ⟨2023, 3, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 140h Abs 8"],
-    (some ⟨2023, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 7 Abs 1 Z 3", "§ 56 Abs 1", "§ 59 Abs 1", "§ 59 Abs 3", "§ 60", "§ 61 Abs 1", "§ 61 Abs 2", "§ 72", "§ 79 Abs 10", "§ 189 Abs 16", "§ 189 Abs 17"],
-    (some ⟨2024, 7, 19⟩), none, none, none, .keine⟩,
-  ⟨["§ 11 Abs 3 Z 4", "§ 23 Abs 1", "§ 24 Abs 2", "§ 25 Z 1", "§ 52", "§ 55 Abs 1 Z 1a", "§ 63 Abs 1a", "§ 68 Abs 1 lit f", "§ 117a Abs 3", "§ 121 Abs 2", "§ 140a Abs 2 Z 8"],
-    (some ⟨2024, 8, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 36a Abs 5", "§ 36a Abs 6", "§ 37 Abs 5", "§ 37 Abs 8", "§ 69b Abs 5", "§ 82 Abs 1", "§ 82 Abs 2", "§ 109a Abs 7", "§ 112 Abs 5", "§ 113", "§ 140a Abs 2 Z 13", "§ 140d Abs 1", "§ 154 Abs 1", "§ 154 Abs 3", "§ 154 Abs 4", "§ 154 Abs 6", "§ 158 Abs 1 Z 2", "§ 161 Abs 5"],
-    (some ⟨2025, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 140i Abs 1", "§ 140i Abs 3"],
-    (some ⟨2025, 1, 15⟩), none, none, none, .keine⟩,
-  ⟨["§ 117a Abs 2"],
-    (some ⟨2025, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 117a Abs 2"],
-    none, none, (some ⟨2025, 6, 30⟩), none, .antragGerichtspraxis⟩,
-  ⟨["§ 154 Abs 3", "§ 161 Abs 5"],
-    (some ⟨2025, 9, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 117a Abs 2"],
-    (some ⟨2026, 4, 24⟩), none, none, none, .keine⟩,
-  ⟨["§ 67 Abs 1", "§ 70", "§ 75 Abs 1", "§ 75 Abs 2", "§ 96 Abs 1", "§ 111 Abs 1"],
-    (some ⟨2026, 8, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 73 Abs 3", "§ 74", "§ 111 Abs 2"],
-    none, none, none, (some ⟨2026, 7, 31⟩), .keine⟩,
-  ⟨["§ 73 Abs 3", "§ 74", "§ 111 Abs 2"],
-    none, none, (some ⟨2026, 7, 31⟩), none, .errichtungUndHinterlegung⟩,
-  ⟨["§ 79 Abs 2b", "§ 140a Abs 2 Z 8"],
-    (some ⟨2026, 8, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 140h Abs 4 Z 4a"],
-    (some ⟨2026, 12, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 79 Abs 2b"],
-    none, (some ⟨2026, 7, 31⟩), none, none, .beurkundung⟩]
+  ⟨["§ 70"], ⟨2016, 12, 31⟩, .neuesRechtAb, .errichtung, ["p189/abs1/satz2"], none⟩,
+  ⟨["§ 117a Abs 2"], ⟨2016, 12, 31⟩, .altesRechtBis, .antragGerichtspraxis, ["p189/abs2/satz2"],
+    some ⟨"Antrag auf Zulassung zur Gerichtspraxis mit allen Zulassungsvoraussetzungen bei Antragstellung; nur erster und letzter Satz", false⟩⟩,
+  ⟨["§ 6 Abs 3 Z 4"], ⟨2016, 12, 31⟩, .sonderregelAltfaelle, .beschaeftigungsloseZeit, ["p189/abs5/satz1"],
+    some ⟨"auf Antrag des Notars oder Notariatskandidaten", false⟩⟩,
+  ⟨["§ 6 Abs 3 Z 4", "§ 6 Abs 3a"], ⟨2016, 12, 31⟩, .neuesRechtAb, .zurueckgelegteZeit, ["p189/abs5/satz2"],
+    some ⟨"nur Zeiten aufgrund einer Vereinbarung nach § 117 Abs 5 Z 6", false⟩⟩,
+  ⟨["§ 134 Abs 2 Z 16"], ⟨2017, 12, 31⟩, .neuesRechtAb, .eintragung, ["p189/abs6/satz2"], none⟩,
+  ⟨["§ 154 Abs 1a"], ⟨2018, 6, 30⟩, .neuesRechtAb, .pruefung, ["p189/abs6/satz3"], none⟩,
+  ⟨["§ 140h"], ⟨2018, 6, 30⟩, .neuesRechtAb, .eintragung, ["p189/abs6/satz4"], none⟩,
+  ⟨["§ 117a Abs 2"], ⟨2025, 6, 30⟩, .altesRechtBis, .antragGerichtspraxis, ["p189/abs19/satz2"],
+    some ⟨"Antrag auf Zulassung zur Gerichtspraxis mit allen Zulassungsvoraussetzungen bei Antragstellung", false⟩⟩,
+  ⟨["§ 67 Abs 1", "§ 70", "§ 73 Abs 3", "§ 74", "§ 75 Abs 1", "§ 75 Abs 2", "§ 96 Abs 1", "§ 111 Abs 1", "§ 111 Abs 2"], ⟨2026, 7, 31⟩,
+    .altesRechtBis, .errichtungUndHinterlegung, ["p189/abs22/satz2"],
+    some ⟨"nur die Gültigkeit errichteter und bei einem Notar hinterlegter letztwilliger Anordnungen", false⟩⟩,
+  ⟨["§ 79 Abs 2b"], ⟨2026, 7, 31⟩, .neuesRechtAb, .beurkundung, ["p189/abs23/s1/satz2"], none⟩]
 
-/-- Die Übergangsbestimmungen der Artikel.
+/-- Die Sätze der Übergangsartikel mit Anwendungsstichtag.
     @key 10001677/art5@NOR40015981/z2/satz1
     @key 10001677/art5@NOR40015981/z2/satz2
-    @key 10001677/art5@NOR40015981/z2/satz3
-    @key 10001677/art7p1/t1/satz1
     @key 10001677/art7p1/abs2
-    @key 10001677/art10p4/t1/satz1
     @key 10001677/art10p4/abs3
     @key 10001677/art11p5@NOR40114752/t1
     @key 10001677/art11p5@NOR40154385/t1
@@ -440,24 +404,18 @@ def regeln189 : List Regel := [
     @key 10001677/art11p9/t1
     @key 10001677/art11p10/t1
     @key 10001677/art11p11/t1
-    @key 10001677/art12p1/abs1
     @key 10001677/art12p1/abs2/satz1
     @key 10001677/art12p1/abs2/satz2
     @key 10001677/art12p1/abs3
     @key 10001677/art12p1/abs4/satz1
-    @key 10001677/art12p1/abs4/satz2
     @key 10001677/art13p4/t1
-    @key 10001677/art13p5/t1
     @key 10001677/art13p6/t1
     @key 10001677/art13p7/t1
-    @key 10001677/art13p8/t1/satz1
     @key 10001677/art13p8/t1/satz2
-    @key 10001677/art13p9/t1
     @key 10001677/art13p10/t1
     @key 10001677/art13p11/t1
     @key 10001677/art13p15/t1
     @key 10001677/art13p18/t1/satz1
-    @key 10001677/art13p18/t1/satz2
     @key 10001677/art13p19/t1
     @key 10001677/art17p3/t1
     @key 10001677/art17p4/t1
@@ -469,159 +427,303 @@ def regeln189 : List Regel := [
     @key 10001677/art18p4/t1
     @key 10001677/art32p2/abs1
     @key 10001677/art32p2/abs2
-    @key 10001677/art96/z1/satz1
-    @key 10001677/art96/z1/satz2
     @key 10001677/art96/z4/satz1
-    @key 10001677/art96/z4/satz2
-    @key 10001677/art96/z25/satz1
-    @key 10001677/art96/z25/satz2 -/
+    @key 10001677/art96/z25/satz1 -/
 def regelnArtikel : List Regel := [
-  ⟨["§ 30"],
-    none, (some ⟨1999, 5, 31⟩), none, none, .ernennung⟩,
-  ⟨["§ 30"],
-    none, none, (some ⟨1999, 12, 31⟩), none, .ernennung⟩,
-  ⟨["§ 3b"],
-    none, (some ⟨2005, 1, 20⟩), none, none, .errichtung⟩,
-  ⟨["Art VI BGBl I 92/2006"],
-    none, (some ⟨2007, 6, 30⟩), none, none, .erklaerung⟩,
-  ⟨["§ 14 Abs 1", "§ 14 Abs 2"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .ernennung⟩,
-  ⟨["§ 121 Abs 1"],
-    none, (some ⟨2013, 8, 31⟩), none, none, .bestellung⟩,
-  ⟨["§ 62a"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .errichtung⟩,
-  ⟨["§ 127 Abs 2", "§ 160 Abs 1", "§ 160 Abs 5"],
-    none, (some ⟨2013, 8, 31⟩), none, none, .verhalten⟩,
-  ⟨["§ 69 Abs 3"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .errichtung⟩,
-  ⟨["§ 171 Abs 2"],
-    none, (some ⟨2013, 8, 31⟩), none, none, .wahl⟩,
-  ⟨["§ 138 Abs 1", "§ 141f", "§ 167 Abs 1", "§ 168"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .bescheid⟩,
-  ⟨["§ 158"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .verhalten⟩,
-  ⟨["§ 164 Abs 1", "§ 164 Abs 2", "§ 164 Abs 3", "§ 169 Abs 1"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .verfahren⟩,
-  ⟨["§ 183 Abs 1", "§ 183 Abs 1a"],
-    none, (some ⟨2009, 12, 31⟩), none, none, .verfahren⟩,
-  ⟨["BGBl I 68/2008"],
-    (some ⟨2008, 7, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 87a", "§ 87b", "§ 87c", "§ 87d", "§ 87e"],
-    (some ⟨2009, 1, 1⟩), (some ⟨2008, 12, 31⟩), none, none, .auftrag⟩,
-  ⟨["§ 87a", "§ 87b", "§ 87c", "§ 87d", "§ 87e"],
-    none, none, (some ⟨2008, 12, 31⟩), none, .antragFeilbietung⟩,
-  ⟨["§ 143", "§ 152a", "§ 154 Abs 3"],
-    none, none, (some ⟨2008, 6, 30⟩), none, .verwaisung⟩,
-  ⟨["§ 146", "§ 147", "§ 148"],
-    none, (some ⟨2008, 6, 30⟩), none, none, .verwaisung⟩,
-  ⟨["§ 3 lit d", "§ 54 Abs 1"],
-    none, (some ⟨2005, 12, 31⟩), none, none, .erklaerung⟩,
-  ⟨["§ 6 Abs 3 Z 2"],
-    none, none, none, none, .antragAnrechnung⟩,
-  ⟨["§ 19 Abs 1 lit a"],
-    none, (some ⟨2005, 12, 31⟩), none, none, .erklaerung⟩,
-  ⟨["§ 19 Abs 1 lit d", "§ 19 Abs 1 lit g"],
-    none, (some ⟨2005, 12, 31⟩), none, none, .bescheid⟩,
-  ⟨["§ 19 Abs 2"],
-    none, (some ⟨2005, 12, 31⟩), none, none, .erloeschensgrund⟩,
-  ⟨["§ 22", "§ 23", "§ 25"],
-    none, none, none, none, .ugbParagraf907⟩,
-  ⟨["§ 44 Abs 2", "§ 44 Abs 3"],
-    none, (some ⟨2005, 12, 31⟩), none, none, .errichtung⟩,
-  ⟨["§ 65 Abs 3"],
-    none, (some ⟨2005, 12, 31⟩), none, none, .errichtung⟩,
-  ⟨["§ 140e"],
-    none, none, (some ⟨2006, 12, 31⟩), none, .urkundenarchivGespeichert⟩,
-  ⟨["Art 13 § 18 BGBl I 164/2005"],
-    none, none, (some ⟨2007, 6, 30⟩), none, .einspeicherung⟩,
-  ⟨["Amtssiegel"],
-    none, none, (some ⟨2007, 6, 30⟩), none, .amtssiegelInVerwendung⟩,
-  ⟨["§ 117a Abs 4", "§ 118a Abs 3"],
-    none, none, (some ⟨2013, 12, 31⟩), none, .verfahrenAnhaengig⟩,
-  ⟨["§ 168 Abs 1"],
-    none, none, (some ⟨2013, 12, 31⟩), none, .verfahrenAnhaengig⟩,
-  ⟨["§ 6 Abs 1", "§ 6a", "§ 11", "§ 117a"],
-    none, (some ⟨2009, 8, 31⟩), none, none, .studium⟩,
-  ⟨["§ 6a Abs 4"],
-    none, (some ⟨2009, 8, 31⟩), none, none, .antragStudienabschluss⟩,
-  ⟨["§ 6 Abs 3 Z 3"],
-    none, (some ⟨2009, 8, 31⟩), none, none, .studium⟩,
-  ⟨["§ 6 Abs 3 Z 4", "§ 6 Abs 3a"],
-    none, (some ⟨2007, 12, 31⟩), none, none, .zurueckgelegteZeit⟩,
-  ⟨["§ 186"],
-    none, (some ⟨2007, 12, 31⟩), none, none, .verhalten⟩,
-  ⟨["Ehepakte (BGBl I 75/2009)"],
-    (some ⟨2010, 1, 1⟩), none, (some ⟨2009, 12, 31⟩), none, .errichtung⟩,
-  ⟨["§ 5"],
-    none, (some ⟨2004, 12, 31⟩), none, none, .verfahrenOderEntscheidung⟩,
-  ⟨["§ 111"],
-    none, (some ⟨2004, 12, 31⟩), none, none, .verfahren⟩,
-  ⟨["Art 96 BGBl I 98/2001"],
-    (some ⟨2002, 1, 1⟩), none, none, none, .keine⟩,
-  ⟨["§ 186"],
-    none, (some ⟨2001, 12, 31⟩), none, none, .verhalten⟩,
-  ⟨["§ 127 Abs 2", "§ 156 Abs 1 Z 3", "§ 156 Abs 1 Z 4", "§ 158 Abs 1 Z 2", "§ 158 Abs 5 Z 3"],
-    none, (some ⟨2001, 12, 31⟩), none, none, .verhalten⟩]
+  ⟨["§ 30"], ⟨1999, 5, 31⟩, .neuesRechtAb, .ernennung, ["art5@NOR40015981/z2/satz1"], none⟩,
+  ⟨["§ 30"], ⟨1999, 12, 31⟩, .nachweisfrist, .nachweis, ["art5@NOR40015981/z2/satz2"],
+    some ⟨"für Notare, die beim Inkrafttreten bereits ernannt waren", false⟩⟩,
+  ⟨["§ 3b"], ⟨2005, 1, 20⟩, .neuesRechtAb, .errichtung, ["art7p1/abs2"], none⟩,
+  ⟨["Art VI BGBl I 92/2006"], ⟨2007, 6, 30⟩, .neuesRechtAb, .erklaerung, ["art10p4/abs3"], none⟩,
+  ⟨["§ 14 Abs 1", "§ 14 Abs 2"], ⟨2009, 12, 31⟩, .neuesRechtAb, .ernennung, ["art11p5@NOR40114752/t1"], none⟩,
+  ⟨["§ 121 Abs 1"], ⟨2013, 8, 31⟩, .neuesRechtAb, .bestellung, ["art11p5@NOR40154385/t1"], none⟩,
+  ⟨["§ 62a"], ⟨2009, 12, 31⟩, .neuesRechtAb, .errichtung, ["art11p6@NOR40114753/t1"], none⟩,
+  ⟨["§ 127 Abs 2", "§ 160 Abs 1 Z 1", "§ 160 Abs 1 Z 3", "§ 160 Abs 5"], ⟨2013, 8, 31⟩, .neuesRechtAb, .verhalten,
+    ["art11p6@NOR40154386/t1"], none⟩,
+  ⟨["§ 69 Abs 3"], ⟨2009, 12, 31⟩, .neuesRechtAb, .errichtung, ["art11p7@NOR40114754/t1"], none⟩,
+  ⟨["§ 171 Abs 2"], ⟨2013, 8, 31⟩, .neuesRechtAb, .wahl, ["art11p7@NOR40154387/t1"], none⟩,
+  ⟨["§ 138 Abs 1", "§ 141f Abs 1", "§ 141f Abs 2", "§ 141f Abs 3", "§ 167 Abs 1", "§ 168"], ⟨2009, 12, 31⟩, .neuesRechtAb, .bescheid,
+    ["art11p8/t1"], none⟩,
+  ⟨["§ 158"], ⟨2009, 12, 31⟩, .neuesRechtAb, .verhalten, ["art11p9/t1"], none⟩,
+  ⟨["§ 164 Abs 1", "§ 164 Abs 2", "§ 164 Abs 3", "§ 169 Abs 1"], ⟨2009, 12, 31⟩, .neuesRechtAb, .verfahren, ["art11p10/t1"], none⟩,
+  ⟨["§ 183 Abs 1", "§ 183 Abs 1a"], ⟨2009, 12, 31⟩, .neuesRechtAb, .verfahren, ["art11p11/t1"], none⟩,
+  ⟨["§ 87a", "§ 87b", "§ 87c", "§ 87d", "§ 87e"], ⟨2008, 12, 31⟩, .neuesRechtAb, .auftrag, ["art12p1/abs2/satz1"], none⟩,
+  ⟨["§ 87a", "§ 87b", "§ 87c", "§ 87d", "§ 87e"], ⟨2008, 12, 31⟩, .altesRechtBis, .antragFeilbietung, ["art12p1/abs2/satz2"], none⟩,
+  ⟨["§ 143", "§ 144", "§ 145", "§ 146", "§ 147", "§ 148", "§ 149", "§ 150", "§ 151", "§ 152", "§ 152a", "§ 154 Abs 3"], ⟨2008, 6, 30⟩,
+    .altesRechtBis, .verwaisung, ["art12p1/abs3"],
+    some ⟨"nur für die Präsidenten der Landesgerichte, die nach § 152 die Geschäfte der Archivsbeamten führen", false⟩⟩,
+  ⟨["§ 146", "§ 147", "§ 148"], ⟨2008, 6, 30⟩, .neuesRechtAb, .verwaisung, ["art12p1/abs4/satz1"], none⟩,
+  ⟨["§ 3 lit d", "§ 54 Abs 1"], ⟨2005, 12, 31⟩, .neuesRechtAb, .erklaerung, ["art13p4/t1"], none⟩,
+  ⟨["§ 19 Abs 1 lit a"], ⟨2005, 12, 31⟩, .neuesRechtAb, .erklaerung, ["art13p6/t1"], none⟩,
+  ⟨["§ 19 Abs 1 lit d", "§ 19 Abs 1 lit g"], ⟨2005, 12, 31⟩, .neuesRechtAb, .bescheid, ["art13p7/t1"], none⟩,
+  ⟨["§ 19 Abs 2"], ⟨2005, 12, 31⟩, .neuesRechtAb, .lebensjahr70, ["art13p8/t1/satz2"], none⟩,
+  ⟨["§ 44 Abs 2", "§ 44 Abs 3"], ⟨2005, 12, 31⟩, .neuesRechtAb, .errichtung, ["art13p10/t1"], none⟩,
+  ⟨["§ 65 Abs 3"], ⟨2005, 12, 31⟩, .neuesRechtAb, .errichtung, ["art13p11/t1"], none⟩,
+  ⟨["§ 140e"], ⟨2006, 12, 31⟩, .altesRechtBis, .urkundenarchivGespeichert, ["art13p15/t1"],
+    some ⟨"außer die Urkunde wurde in das Archiv des § 91c GOG eingestellt", false⟩⟩,
+  ⟨["Art 13 § 18 BGBl I 164/2005"], ⟨2007, 6, 30⟩, .sonderregelAltfaelle, .einspeicherung, ["art13p18/t1/satz1"], none⟩,
+  ⟨["Amtssiegel"], ⟨2007, 6, 30⟩, .sonderregelAltfaelle, .amtssiegelInVerwendung, ["art13p19/t1"],
+    some ⟨"nur wenn kein Grund für Neuanschaffung oder Änderung vorliegt", false⟩⟩,
+  ⟨["§ 117a Abs 4", "§ 118a Abs 3"], ⟨2013, 12, 31⟩, .verfahrenGehenUeber, .verfahrenAnhaengig, ["art17p3/t1"], none⟩,
+  ⟨["§ 168 Abs 1"], ⟨2013, 12, 31⟩, .verfahrenGehenUeber, .verfahrenAnhaengig, ["art17p4/t1"], none⟩,
+  ⟨["§ 6 Abs 1", "§ 6a", "§ 11", "§ 117a"], ⟨2009, 8, 31⟩, .neuesRechtAb, .studium, ["art17p6@NOR40114709/t1"],
+    some ⟨"bei mehreren Studien genügt, dass das abschließende nach dem 31. August 2009 begonnen wird", true⟩⟩,
+  ⟨["§ 6a Abs 4"], ⟨2009, 8, 31⟩, .neuesRechtAb, .antragStudienabschluss, ["art17p7/t1"], none⟩,
+  ⟨["§ 6 Abs 3 Z 3"], ⟨2009, 8, 31⟩, .neuesRechtAb, .studium, ["art17p8/t1"], none⟩,
+  ⟨["§ 6 Abs 3 Z 4", "§ 6 Abs 3a"], ⟨2007, 12, 31⟩, .neuesRechtAb, .zurueckgelegteZeit, ["art17p9/t1"], none⟩,
+  ⟨["§ 186"], ⟨2007, 12, 31⟩, .neuesRechtAb, .verhalten, ["art17p11/t1"], none⟩,
+  ⟨["Ehepakte (BGBl I 75/2009)"], ⟨2009, 12, 31⟩, .altesRechtBis, .errichtung, ["art18p4/t1"], none⟩,
+  ⟨["§ 5"], ⟨2004, 12, 31⟩, .neuesRechtAb, .verfahrenOderEntscheidung, ["art32p2/abs1"], none⟩,
+  ⟨["§ 111"], ⟨2004, 12, 31⟩, .neuesRechtAb, .verfahren, ["art32p2/abs2"],
+    some ⟨"nur wenn das Verfahren nicht früher hätte eingeleitet werden können", false⟩⟩,
+  ⟨["§ 186"], ⟨2001, 12, 31⟩, .neuesRechtAb, .verhalten, ["art96/z4/satz1"], none⟩,
+  ⟨["§ 127 Abs 2", "§ 156 Abs 1 Z 3", "§ 156 Abs 1 Z 4", "§ 158 Abs 1 Z 2", "§ 158 Abs 5 Z 3"], ⟨2001, 12, 31⟩, .neuesRechtAb, .verhalten,
+    ["art96/z25/satz1"], none⟩]
 
 /-- Die ganze Tabelle. -/
 def regeln : List Regel := regeln189 ++ regelnArtikel
 
-/-- Die Zeilen der Tabelle zu einer Bestimmung. -/
+/-- Die Zeilen der Tabelle zu einer Bestimmung (genaue Bezeichnung wie in der Tabelle). -/
 def regelnZu (bestimmung : String) : List Regel := regeln.filter (fun r => r.bestimmungen.contains bestimmung)
 
-/-- Trifft das neue Recht ein Ereignis am Tag `ereignis`? `none`, wenn die Zeile keinen Tag dafür nennt. Ein Stichtag der Anwendung geht dem Tag
-    des Inkrafttretens vor. -/
-def neuesRecht (r : Regel) (ereignis : Datum) : Option Bool :=
-  match r.nachTag, r.altBis, r.inKraft with
-  | some n, _, _ => some (Datum.lt n ereignis)
-  | none, some a, _ => some (Datum.lt a ereignis)
-  | none, none, some k => some (Datum.le k ereignis)
-  | none, none, none => none
+/-- Liegt der Tag des Ereignisses im Zeitraum, für den die Regel etwas sagt? -/
+def erfasst (r : Regel) (tag : Datum) : Bool :=
+  match r.art with
+  | .neuesRechtAb => Datum.lt r.stichtag tag
+  | _ => Datum.le tag r.stichtag
 
-/-- Gilt die Bestimmung der Zeile am Tag `tag` noch (nicht mit Ablauf eines früheren Tages außer Kraft)? -/
-def nochInKraft (r : Regel) (tag : Datum) : Bool :=
-  match r.ausserNach with
-  | some a => Datum.le tag a
-  | none => true
+/-- Was die Tabelle für ein Ereignis an einem Tag sagt. -/
+inductive Anwendung where
+  | neuesRecht
+  | altesRecht
+  | zustaendigkeitGehtUeber
+  | sonderregelFuerAltfall
+  | nachweisBisZumStichtag
+  /-- Der Satz verlangt oder nimmt etwas aus, das die Tabelle nicht rechnet. -/
+  | nurUnterBedingung (bedingung : String)
+  /-- Dieser Satz sagt über das Ereignis nichts. -/
+  | nichtErfasst
+  deriving DecidableEq, Repr
+
+/-- Die Anwendung der Zeile auf ein Ereignis am Tag `tag`. -/
+def anwendung (r : Regel) (tag : Datum) : Anwendung :=
+  match r.bedingung with
+  | some b => if erfasst r tag || b.auchAusserhalb then .nurUnterBedingung b.text else .nichtErfasst
+  | none =>
+    if erfasst r tag then
+      match r.art with
+      | .neuesRechtAb => .neuesRecht
+      | .altesRechtBis => .altesRecht
+      | .verfahrenGehenUeber => .zustaendigkeitGehtUeber
+      | .sonderregelAltfaelle => .sonderregelFuerAltfall
+      | .nachweisfrist => .nachweisBisZumStichtag
+    else .nichtErfasst
 
 /-- § 70 gilt für letztwillige Verfügungen, die nach 2016 errichtet werden (Abs 1 Satz 2). -/
 theorem no_uebergang_70_ab_2017 :
-    (regelnZu "§ 70").filterMap (fun r => if r.anknuepfung = .errichtung then neuesRecht r ⟨2016, 12, 31⟩ else none) = [false] ∧
-    (regelnZu "§ 70").filterMap (fun r => if r.anknuepfung = .errichtung then neuesRecht r ⟨2017, 1, 1⟩ else none) = [true] := by
+    (regelnZu "§ 70").map (fun r => anwendung r ⟨2016, 12, 31⟩) = [.nichtErfasst,
+      .nurUnterBedingung "nur die Gültigkeit errichteter und bei einem Notar hinterlegter letztwilliger Anordnungen"] ∧
+    (regelnZu "§ 70").map (fun r => anwendung r ⟨2017, 1, 1⟩) = [.neuesRecht,
+      .nurUnterBedingung "nur die Gültigkeit errichteter und bei einem Notar hinterlegter letztwilliger Anordnungen"] := by
   decide
 
 /-- Die Zeile zu § 158 (Art. 11 § 9) trifft nur Vergehen nach 2009. -/
 theorem no_uebergang_158_nach_2009 :
-    (regelnZu "§ 158").filterMap (fun r => neuesRecht r ⟨2009, 12, 31⟩) = [false] ∧
-    (regelnZu "§ 158").filterMap (fun r => neuesRecht r ⟨2010, 1, 1⟩) = [true] := by
+    (regelnZu "§ 158").map (fun r => anwendung r ⟨2009, 12, 31⟩) = [.nichtErfasst] ∧
+    (regelnZu "§ 158").map (fun r => anwendung r ⟨2010, 1, 1⟩) = [.neuesRecht] := by
   decide
 
-/-- § 90a tritt mit Ablauf 2020 außer Kraft und mit 2021 wieder in Kraft. -/
-theorem no_uebergang_90a_unterbrochen :
-    (regelnZu "§ 90a").map (fun r => nochInKraft r ⟨2021, 1, 1⟩) = [true, false, true] := by
+/-- Anhängige Verfahren gehen mit Ablauf des 31. Dezember 2013 über; das ist keine Fortgeltung alten Rechts. -/
+theorem no_uebergang_verfahren_gehen_ueber :
+    (regelnZu "§ 117a Abs 4").map (fun r => anwendung r ⟨2013, 12, 31⟩) = [.zustaendigkeitGehtUeber] ∧
+    (regelnZu "§ 168 Abs 1").map (fun r => anwendung r ⟨2014, 1, 1⟩) = [.nichtErfasst] := by
   decide
 
-example : (regelnZu "§ 186").filterMap (fun r => neuesRecht r ⟨2007, 12, 31⟩) = [false, true] := by decide
-
-example : (regelnZu "§ 79 Abs 2b").map (fun r => neuesRecht r ⟨2026, 8, 1⟩) = [some true, some true] ∧
-    (regelnZu "§ 79 Abs 2b").map (fun r => neuesRecht r ⟨2026, 7, 31⟩) = [some false, some false] := by
+/-- Die Stichtage der Tabelle stimmen an den Grenztagen mit den Fachmodulen überein (§§ 87a, 158, 160, 183, 186). -/
+theorem no_uebergang_wie_fachmodule :
+    (regelnZu "§ 158").map (fun r => anwendung r ⟨2009, 12, 31⟩) = [.nichtErfasst] ∧
+    NO.Disziplinar.geldbusseHoechstCent158 ⟨2009, 12, 31⟩ .keiner = some 3600000 ∧
+    (regelnZu "§ 158").map (fun r => anwendung r ⟨2010, 1, 1⟩) = [.neuesRecht] ∧
+    NO.Disziplinar.geldbusseHoechstCent158 ⟨2010, 1, 1⟩ .keiner = some 5000000 ∧
+    (regelnZu "§ 160 Abs 1 Z 1").map (fun r => anwendung r ⟨2013, 8, 31⟩) = [.nichtErfasst] ∧ NO.Disziplinar.neuesVerhalten160 ⟨2013, 8, 31⟩ = false ∧
+    (regelnZu "§ 160 Abs 1 Z 1").map (fun r => anwendung r ⟨2013, 9, 1⟩) = [.neuesRecht] ∧ NO.Disziplinar.neuesVerhalten160 ⟨2013, 9, 1⟩ = true ∧
+    (regelnZu "§ 183 Abs 1").map (fun r => anwendung r ⟨2009, 12, 31⟩) = [.nichtErfasst] ∧ NO.Amtsunfaehigkeit.neuesVerfahren ⟨2009, 12, 31⟩ = false ∧
+    (regelnZu "§ 183 Abs 1").map (fun r => anwendung r ⟨2010, 1, 1⟩) = [.neuesRecht] ∧ NO.Amtsunfaehigkeit.neuesVerfahren ⟨2010, 1, 1⟩ = true ∧
+    (regelnZu "§ 87a").map (fun r => anwendung r ⟨2008, 12, 31⟩) = [.nichtErfasst, .altesRecht] ∧
+    NO.FreiwilligeFeilbietung.rangordnungGenuegt87a ⟨2026, 4, 1⟩ ⟨2026, 2, 1⟩ none ⟨2008, 12, 31⟩ true true = none ∧
+    (regelnZu "§ 87a").map (fun r => anwendung r ⟨2009, 1, 1⟩) = [.neuesRecht, .nichtErfasst] ∧
+    NO.FreiwilligeFeilbietung.rangordnungGenuegt87a ⟨2026, 4, 1⟩ ⟨2026, 2, 1⟩ none ⟨2009, 1, 1⟩ true true ≠ none ∧
+    (regelnZu "§ 186").map (fun r => anwendung r ⟨2007, 12, 31⟩) = [.nichtErfasst, .neuesRecht] ∧
+    NO.Strafbestimmungen.hoechststrafeEuro186 ⟨2007, 12, 31⟩ = some 2180 ∧
+    (regelnZu "§ 186").map (fun r => anwendung r ⟨2008, 1, 1⟩) = [.neuesRecht, .neuesRecht] ∧
+    NO.Strafbestimmungen.hoechststrafeEuro186 ⟨2008, 1, 1⟩ = some 10000 ∧
+    (regelnZu "§ 186").map (fun r => anwendung r ⟨2001, 12, 31⟩) = [.nichtErfasst, .nichtErfasst] ∧
+    NO.Strafbestimmungen.hoechststrafeEuro186 ⟨2001, 12, 31⟩ = none := by
   decide
 
-/- Grenztage der Zeilen, an die andere Module anknüpfen können: letzter Tag alt, erster Tag neu. -/
-private def neu (p : String) (d : Datum) : List Bool := (regelnZu p).filterMap (fun r => neuesRecht r d)
+/- Jede Zeile am letzten Tag vor und am ersten Tag nach ihrem Stichtag; bei neuem Recht ist der erste Tag der spätere, sonst der frühere. -/
+set_option maxRecDepth 20000 in
+example : (regeln.zip [
+    (⟨2016, 12, 31⟩, ⟨2017, 1, 1⟩),
+    (⟨2016, 12, 31⟩, ⟨2017, 1, 1⟩),
+    (⟨2016, 12, 31⟩, ⟨2017, 1, 1⟩),
+    (⟨2016, 12, 31⟩, ⟨2017, 1, 1⟩),
+    (⟨2017, 12, 31⟩, ⟨2018, 1, 1⟩),
+    (⟨2018, 6, 30⟩, ⟨2018, 7, 1⟩),
+    (⟨2018, 6, 30⟩, ⟨2018, 7, 1⟩),
+    (⟨2025, 6, 30⟩, ⟨2025, 7, 1⟩),
+    (⟨2026, 7, 31⟩, ⟨2026, 8, 1⟩),
+    (⟨2026, 7, 31⟩, ⟨2026, 8, 1⟩),
+    (⟨1999, 5, 31⟩, ⟨1999, 6, 1⟩),
+    (⟨1999, 12, 31⟩, ⟨2000, 1, 1⟩),
+    (⟨2005, 1, 20⟩, ⟨2005, 1, 21⟩),
+    (⟨2007, 6, 30⟩, ⟨2007, 7, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2013, 8, 31⟩, ⟨2013, 9, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2013, 8, 31⟩, ⟨2013, 9, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2013, 8, 31⟩, ⟨2013, 9, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2008, 12, 31⟩, ⟨2009, 1, 1⟩),
+    (⟨2008, 12, 31⟩, ⟨2009, 1, 1⟩),
+    (⟨2008, 6, 30⟩, ⟨2008, 7, 1⟩),
+    (⟨2008, 6, 30⟩, ⟨2008, 7, 1⟩),
+    (⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
+    (⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
+    (⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
+    (⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
+    (⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
+    (⟨2005, 12, 31⟩, ⟨2006, 1, 1⟩),
+    (⟨2006, 12, 31⟩, ⟨2007, 1, 1⟩),
+    (⟨2007, 6, 30⟩, ⟨2007, 7, 1⟩),
+    (⟨2007, 6, 30⟩, ⟨2007, 7, 1⟩),
+    (⟨2013, 12, 31⟩, ⟨2014, 1, 1⟩),
+    (⟨2013, 12, 31⟩, ⟨2014, 1, 1⟩),
+    (⟨2009, 8, 31⟩, ⟨2009, 9, 1⟩),
+    (⟨2009, 8, 31⟩, ⟨2009, 9, 1⟩),
+    (⟨2009, 8, 31⟩, ⟨2009, 9, 1⟩),
+    (⟨2007, 12, 31⟩, ⟨2008, 1, 1⟩),
+    (⟨2007, 12, 31⟩, ⟨2008, 1, 1⟩),
+    (⟨2009, 12, 31⟩, ⟨2010, 1, 1⟩),
+    (⟨2004, 12, 31⟩, ⟨2005, 1, 1⟩),
+    (⟨2004, 12, 31⟩, ⟨2005, 1, 1⟩),
+    (⟨2001, 12, 31⟩, ⟨2002, 1, 1⟩),
+    (⟨2001, 12, 31⟩, ⟨2002, 1, 1⟩)]).map (fun p => (anwendung p.1 p.2.1, anwendung p.1 p.2.2)) =
+    [
+    (.nichtErfasst, .neuesRecht),
+    (.nurUnterBedingung "Antrag auf Zulassung zur Gerichtspraxis mit allen Zulassungsvoraussetzungen bei Antragstellung; nur erster und letzter Satz", .nichtErfasst),
+    (.nurUnterBedingung "auf Antrag des Notars oder Notariatskandidaten", .nichtErfasst),
+    (.nichtErfasst, .nurUnterBedingung "nur Zeiten aufgrund einer Vereinbarung nach § 117 Abs 5 Z 6"),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nurUnterBedingung "Antrag auf Zulassung zur Gerichtspraxis mit allen Zulassungsvoraussetzungen bei Antragstellung", .nichtErfasst),
+    (.nurUnterBedingung "nur die Gültigkeit errichteter und bei einem Notar hinterlegter letztwilliger Anordnungen", .nichtErfasst),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nurUnterBedingung "für Notare, die beim Inkrafttreten bereits ernannt waren", .nichtErfasst),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.altesRecht, .nichtErfasst),
+    (.nurUnterBedingung "nur für die Präsidenten der Landesgerichte, die nach § 152 die Geschäfte der Archivsbeamten führen", .nichtErfasst),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nurUnterBedingung "außer die Urkunde wurde in das Archiv des § 91c GOG eingestellt", .nichtErfasst),
+    (.sonderregelFuerAltfall, .nichtErfasst),
+    (.nurUnterBedingung "nur wenn kein Grund für Neuanschaffung oder Änderung vorliegt", .nichtErfasst),
+    (.zustaendigkeitGehtUeber, .nichtErfasst),
+    (.zustaendigkeitGehtUeber, .nichtErfasst),
+    (.nurUnterBedingung "bei mehreren Studien genügt, dass das abschließende nach dem 31. August 2009 begonnen wird", .nurUnterBedingung "bei mehreren Studien genügt, dass das abschließende nach dem 31. August 2009 begonnen wird"),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht),
+    (.altesRecht, .nichtErfasst),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .nurUnterBedingung "nur wenn das Verfahren nicht früher hätte eingeleitet werden können"),
+    (.nichtErfasst, .neuesRecht),
+    (.nichtErfasst, .neuesRecht)] := by decide +kernel
 
-example : neu "§ 134a" ⟨2017, 12, 31⟩ = [false] ∧ neu "§ 134a" ⟨2018, 1, 1⟩ = [true] ∧ neu "§ 180" ⟨2018, 6, 30⟩ = [false] ∧
-    neu "§ 180" ⟨2018, 7, 1⟩ = [true] ∧ neu "§ 140h Abs 4 Z 4a" ⟨2026, 11, 30⟩ = [false] ∧ neu "§ 140h Abs 4 Z 4a" ⟨2026, 12, 1⟩ = [true] := by
-  decide
+/- Bestimmungen, Regelart, Anknüpfung und Satzschlüssel jeder Zeile. -/
+set_option maxRecDepth 20000 in
+example : regeln.map (fun r => (r.bestimmungen, r.art, r.anknuepfung, r.schluessel)) =
+    [
+    (["§ 70"], .neuesRechtAb, .errichtung, ["p189/abs1/satz2"]),
+    (["§ 117a Abs 2"], .altesRechtBis, .antragGerichtspraxis, ["p189/abs2/satz2"]),
+    (["§ 6 Abs 3 Z 4"], .sonderregelAltfaelle, .beschaeftigungsloseZeit, ["p189/abs5/satz1"]),
+    (["§ 6 Abs 3 Z 4", "§ 6 Abs 3a"], .neuesRechtAb, .zurueckgelegteZeit, ["p189/abs5/satz2"]),
+    (["§ 134 Abs 2 Z 16"], .neuesRechtAb, .eintragung, ["p189/abs6/satz2"]),
+    (["§ 154 Abs 1a"], .neuesRechtAb, .pruefung, ["p189/abs6/satz3"]),
+    (["§ 140h"], .neuesRechtAb, .eintragung, ["p189/abs6/satz4"]),
+    (["§ 117a Abs 2"], .altesRechtBis, .antragGerichtspraxis, ["p189/abs19/satz2"]),
+    (["§ 67 Abs 1", "§ 70", "§ 73 Abs 3", "§ 74", "§ 75 Abs 1", "§ 75 Abs 2", "§ 96 Abs 1", "§ 111 Abs 1", "§ 111 Abs 2"], .altesRechtBis, .errichtungUndHinterlegung, ["p189/abs22/satz2"]),
+    (["§ 79 Abs 2b"], .neuesRechtAb, .beurkundung, ["p189/abs23/s1/satz2"]),
+    (["§ 30"], .neuesRechtAb, .ernennung, ["art5@NOR40015981/z2/satz1"]),
+    (["§ 30"], .nachweisfrist, .nachweis, ["art5@NOR40015981/z2/satz2"]),
+    (["§ 3b"], .neuesRechtAb, .errichtung, ["art7p1/abs2"]),
+    (["Art VI BGBl I 92/2006"], .neuesRechtAb, .erklaerung, ["art10p4/abs3"]),
+    (["§ 14 Abs 1", "§ 14 Abs 2"], .neuesRechtAb, .ernennung, ["art11p5@NOR40114752/t1"]),
+    (["§ 121 Abs 1"], .neuesRechtAb, .bestellung, ["art11p5@NOR40154385/t1"]),
+    (["§ 62a"], .neuesRechtAb, .errichtung, ["art11p6@NOR40114753/t1"]),
+    (["§ 127 Abs 2", "§ 160 Abs 1 Z 1", "§ 160 Abs 1 Z 3", "§ 160 Abs 5"], .neuesRechtAb, .verhalten, ["art11p6@NOR40154386/t1"]),
+    (["§ 69 Abs 3"], .neuesRechtAb, .errichtung, ["art11p7@NOR40114754/t1"]),
+    (["§ 171 Abs 2"], .neuesRechtAb, .wahl, ["art11p7@NOR40154387/t1"]),
+    (["§ 138 Abs 1", "§ 141f Abs 1", "§ 141f Abs 2", "§ 141f Abs 3", "§ 167 Abs 1", "§ 168"], .neuesRechtAb, .bescheid, ["art11p8/t1"]),
+    (["§ 158"], .neuesRechtAb, .verhalten, ["art11p9/t1"]),
+    (["§ 164 Abs 1", "§ 164 Abs 2", "§ 164 Abs 3", "§ 169 Abs 1"], .neuesRechtAb, .verfahren, ["art11p10/t1"]),
+    (["§ 183 Abs 1", "§ 183 Abs 1a"], .neuesRechtAb, .verfahren, ["art11p11/t1"]),
+    (["§ 87a", "§ 87b", "§ 87c", "§ 87d", "§ 87e"], .neuesRechtAb, .auftrag, ["art12p1/abs2/satz1"]),
+    (["§ 87a", "§ 87b", "§ 87c", "§ 87d", "§ 87e"], .altesRechtBis, .antragFeilbietung, ["art12p1/abs2/satz2"]),
+    (["§ 143", "§ 144", "§ 145", "§ 146", "§ 147", "§ 148", "§ 149", "§ 150", "§ 151", "§ 152", "§ 152a", "§ 154 Abs 3"], .altesRechtBis, .verwaisung, ["art12p1/abs3"]),
+    (["§ 146", "§ 147", "§ 148"], .neuesRechtAb, .verwaisung, ["art12p1/abs4/satz1"]),
+    (["§ 3 lit d", "§ 54 Abs 1"], .neuesRechtAb, .erklaerung, ["art13p4/t1"]),
+    (["§ 19 Abs 1 lit a"], .neuesRechtAb, .erklaerung, ["art13p6/t1"]),
+    (["§ 19 Abs 1 lit d", "§ 19 Abs 1 lit g"], .neuesRechtAb, .bescheid, ["art13p7/t1"]),
+    (["§ 19 Abs 2"], .neuesRechtAb, .lebensjahr70, ["art13p8/t1/satz2"]),
+    (["§ 44 Abs 2", "§ 44 Abs 3"], .neuesRechtAb, .errichtung, ["art13p10/t1"]),
+    (["§ 65 Abs 3"], .neuesRechtAb, .errichtung, ["art13p11/t1"]),
+    (["§ 140e"], .altesRechtBis, .urkundenarchivGespeichert, ["art13p15/t1"]),
+    (["Art 13 § 18 BGBl I 164/2005"], .sonderregelAltfaelle, .einspeicherung, ["art13p18/t1/satz1"]),
+    (["Amtssiegel"], .sonderregelAltfaelle, .amtssiegelInVerwendung, ["art13p19/t1"]),
+    (["§ 117a Abs 4", "§ 118a Abs 3"], .verfahrenGehenUeber, .verfahrenAnhaengig, ["art17p3/t1"]),
+    (["§ 168 Abs 1"], .verfahrenGehenUeber, .verfahrenAnhaengig, ["art17p4/t1"]),
+    (["§ 6 Abs 1", "§ 6a", "§ 11", "§ 117a"], .neuesRechtAb, .studium, ["art17p6@NOR40114709/t1"]),
+    (["§ 6a Abs 4"], .neuesRechtAb, .antragStudienabschluss, ["art17p7/t1"]),
+    (["§ 6 Abs 3 Z 3"], .neuesRechtAb, .studium, ["art17p8/t1"]),
+    (["§ 6 Abs 3 Z 4", "§ 6 Abs 3a"], .neuesRechtAb, .zurueckgelegteZeit, ["art17p9/t1"]),
+    (["§ 186"], .neuesRechtAb, .verhalten, ["art17p11/t1"]),
+    (["Ehepakte (BGBl I 75/2009)"], .altesRechtBis, .errichtung, ["art18p4/t1"]),
+    (["§ 5"], .neuesRechtAb, .verfahrenOderEntscheidung, ["art32p2/abs1"]),
+    (["§ 111"], .neuesRechtAb, .verfahren, ["art32p2/abs2"]),
+    (["§ 186"], .neuesRechtAb, .verhalten, ["art96/z4/satz1"]),
+    (["§ 127 Abs 2", "§ 156 Abs 1 Z 3", "§ 156 Abs 1 Z 4", "§ 158 Abs 1 Z 2", "§ 158 Abs 5 Z 3"], .neuesRechtAb, .verhalten, ["art96/z25/satz1"])] := by decide +kernel
 
-example : neu "§ 158 Abs 1 Z 2" ⟨2001, 12, 31⟩ = [false, false] ∧ neu "§ 158 Abs 1 Z 2" ⟨2025, 1, 1⟩ = [true, true] ∧
-    neu "§ 67 Abs 1" ⟨2026, 7, 31⟩ = [false] ∧ neu "§ 67 Abs 1" ⟨2026, 8, 1⟩ = [true] ∧ neu "§ 14 Abs 1" ⟨2009, 12, 31⟩ = [false] ∧
-    neu "§ 14 Abs 1" ⟨2010, 1, 1⟩ = [true] := by
-  decide
+/- Art. 17 § 6 gilt wegen der Ausnahme für mehrere Studien auf beiden Seiten nur unter Bedingung; seine Grenze prüft `erfasst`. Eine Nachweisfrist
+   ohne Bedingung sagt ‚bis zum Stichtag nachweisen‘. -/
+example : (regelnZu "§ 6a").map (fun r => (erfasst r ⟨2009, 8, 31⟩, erfasst r ⟨2009, 9, 1⟩)) = [(false, true)] ∧
+    anwendung ⟨["§ 30"], ⟨1999, 12, 31⟩, .nachweisfrist, .nachweis, [], none⟩ ⟨1999, 12, 31⟩ = .nachweisBisZumStichtag := by
+  decide +kernel
 
-example : neu "§ 87a" ⟨2008, 12, 31⟩ = [false, false] ∧ neu "§ 87a" ⟨2009, 1, 1⟩ = [true, true] ∧ neu "§ 146" ⟨2008, 6, 30⟩ = [false] ∧
-    neu "§ 146" ⟨2008, 7, 1⟩ = [true] ∧ neu "§ 44 Abs 2" ⟨2005, 12, 31⟩ = [false] ∧ neu "§ 44 Abs 2" ⟨2006, 1, 1⟩ = [true] ∧
-    neu "§ 69 Abs 3" ⟨2009, 12, 31⟩ = [false] ∧ neu "§ 69 Abs 3" ⟨2010, 1, 1⟩ = [true] := by
-  decide
+example : (regelnZu "§ 36b Abs 3").length = 0 ∧ (regelnZu "§ 144").length = 1 ∧ (regelnZu "§ 79 Abs 2b").length = 1 := by decide
 
 end AustrianLawLean.NO.Uebergangsrecht

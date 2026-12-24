@@ -157,6 +157,11 @@
       "dateien": [
         "AustrianLawLean/NO/Disziplinar.lean"
       ],
+      "historisch": [
+        "NOR40021905",
+        "NOR40114737",
+        "NOR40190361"
+      ],
       "notiz": "Disziplinarstrafen (Geldbuße bis 50 000 und 1 000 000 Euro, Suspension bis ein Jahr), Ordnungsstrafen bis 10 000 Euro"
     },
     {
@@ -170,6 +175,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/NO/Disziplinar.lean"
+      ],
+      "historisch": [
+        "NOR40015839",
+        "NOR40072233",
+        "NOR40094866"
       ],
       "notiz": "Verjährung der Verfolgung (ein, fünf, zehn Jahre; kumulative Lesart), Hemmung"
     },

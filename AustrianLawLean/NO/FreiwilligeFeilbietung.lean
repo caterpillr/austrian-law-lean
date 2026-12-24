@@ -83,7 +83,7 @@ Abgefragt am 24. Dezember 2026, Justiz: ‚NO §87a‘ bis ‚§87d‘ (0 Treffe
 
 ## Annahmen
 
-* Die §§ 87a bis 87e gelten für Aufträge, die dem Notar nach dem 31. Dezember 2008 erteilt werden (Art. 12 § 1 Abs 2, `NO.Uebergangsrecht`). Die Funktionen fragen nach dem Stichtag; wer für einen früheren Auftrag fragt, muss dessen Tag als Stichtag angeben.
+* Die §§ 87a bis 87e gelten für Aufträge, die dem Notar nach dem 31. Dezember 2008 erteilt werden (Art. 12 § 1 Abs 2, `NO.Uebergangsrecht`). Die Funktionen fragen nach dem Stichtag; wer für einen früheren Auftrag fragt, muss dessen Tag als Stichtag angeben. `rangordnungGenuegt87a` kennt den Auftragstag und antwortet für Aufträge bis 31. Dezember 2008 nicht.
 * Ob die Versicherung dem § 21a RAO entspricht und ob jemand in einem Naheverhältnis nach § 6a Abs 2 GKG steht, ist Eingabe (das GKG ist hier nicht gelesen). Die Funktionen gelten ab den Fassungen: §§ 87a, 87b und 87d ab 1. 1. 2009, § 87c ab 1. 7. 2021; davor `none`.
 
 ## Nicht modelliert
@@ -149,9 +149,11 @@ def fehlend87a (stichtag : Datum) (b : Bedingungen87a) : Option (List Nat) :=
 
 /-- **§ 87a Abs 3:** Ist der Rechtserwerb durch die Rangordnung gesichert? Die Rangordnung muss beim Auftrag noch mindestens zehn Monate wirksam sein (Ende nach § 55 GBG: ein Jahr ab der Bewilligung, ein genannter Tag geht vor),
     und die Ausfertigung des Beschlusses ist dem Notar treuhändig im Original zu übergeben. Soll der Erwerb nicht durch die Rangordnung gesichert werden, sagt der Absatz nichts.
+    `none` für Aufträge, die nicht nach dem 31. Dezember 2008 erteilt wurden (Art. 12 § 1 Abs 2), und für Stichtage vor 2009.
     * @key p87a/abs3/satz1
     * @key p87a/abs3/satz2 -/
 def rangordnungGenuegt87a (stichtag bewilligung : Datum) (imBeschlussGenannt : Option Datum) (auftrag : Datum) (durchRangordnungGesichert originalTreuhaendigUebergeben : Bool) : Option Ausgang :=
+  if Datum.le auftrag ⟨2008, 12, 31⟩ then none else
   abFassung ⟨2009, 1, 1⟩ stichtag
     (if !durchRangordnungGesichert then .nichtGeregelt
      else if Datum.lt (AustrianLawLean.GBG.RangordnungWirkung.fristEnde55 bewilligung imBeschlussGenannt) (auftrag.plusMonate 10) || !originalTreuhaendigUebergeben then .ausgeschlossen else .besteht)
@@ -334,6 +336,8 @@ theorem no_rangordnung_beispiele :
     rangordnungGenuegt87a ⟨2026, 4, 1⟩ ⟨2026, 2, 1⟩ none ⟨2026, 4, 1⟩ true true = some .besteht ∧ rangordnungGenuegt87a ⟨2026, 4, 2⟩ ⟨2026, 2, 1⟩ none ⟨2026, 4, 2⟩ true true = some .ausgeschlossen ∧
     rangordnungGenuegt87a ⟨2026, 4, 1⟩ ⟨2026, 2, 1⟩ (some ⟨2027, 1, 31⟩) ⟨2026, 4, 1⟩ true true = some .ausgeschlossen ∧ rangordnungGenuegt87a ⟨2026, 4, 1⟩ ⟨2026, 2, 1⟩ none ⟨2026, 4, 1⟩ false true = some .nichtGeregelt ∧
     rangordnungGenuegt87a ⟨2008, 12, 31⟩ ⟨2008, 1, 1⟩ none ⟨2008, 12, 31⟩ true true = none ∧
+    rangordnungGenuegt87a ⟨2009, 1, 5⟩ ⟨2008, 1, 1⟩ (some ⟨2011, 1, 1⟩) ⟨2008, 12, 31⟩ true true = none ∧
+    rangordnungGenuegt87a ⟨2009, 1, 5⟩ ⟨2008, 1, 1⟩ (some ⟨2011, 1, 1⟩) ⟨2009, 1, 1⟩ true true = some .besteht ∧
     rangordnungGenuegt87a ⟨2026, 4, 1⟩ ⟨2026, 2, 1⟩ none ⟨2026, 4, 1⟩ true false = some .ausgeschlossen ∧
     ediktsdauerGenuegt87b ⟨2026, 12, 24⟩ 21 = some true ∧ ediktsdauerGenuegt87b ⟨2026, 12, 24⟩ 20 = some false ∧ ediktsdauerGenuegt87b ⟨2008, 12, 31⟩ 30 = none ∧
     ediktVollstaendig87b ⟨2026, 12, 24⟩ ⟨true, true, true, true, true, true, false⟩ = some true ∧ ediktVollstaendig87b ⟨2026, 12, 24⟩ ⟨true, true, true, true, true, false, true⟩ = some true ∧ ediktVollstaendig87b ⟨2026, 12, 24⟩ ⟨true, true, true, true, true, false, false⟩ = some false ∧

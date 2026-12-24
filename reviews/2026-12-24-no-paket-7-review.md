@@ -158,3 +158,70 @@ Nicht gemacht.
 * Kundmachungstage der BGBl in der Tabelle; Stammfassung zu § 132; die Volltexte der BVwG-Entscheidungen nur nach Stichworten.
 * Die vom Autor verworfenen Rechtssätze zu früheren §§ 175, 179, 184, 188.
 * Zu den Abrufen: mit den Volltexten aus den Trefferlisten etwa 30 Entscheidungsdokumente, also etwas über der Grenze von 25; innerhalb eines Werkzeugaufrufs galt dessen eigene Pause, nicht 3 Sekunden.
+
+## Erledigung
+
+Stand: 24. Dezember 2026. Kein Gate und kein Vollbau (Auftrag). `main` (mit NO Paket 6) ist im Zweig eingemischt.
+
+### Je Befund
+
+1. Erledigt. Die Frage zum suspendierten Notar trennt die vorläufige Suspension (Beschwerde hält sie nicht auf) von der Suspension als Strafe (wirkt ab Rechtskraft).
+2. Erledigt. Antwort und Satz sagen: Der Auftrag erlischt, eine Vollmacht gilt auch für den Substituten (`auftrag123`, `vollmachtGilt123`).
+3. Erledigt. Art. 17 §§ 3 und 4 haben die Regelart `verfahrenGehenUeber`.
+4. Erledigt. Art. 13 § 18 Satz 1 ist eine Sonderregel für alte Fälle; Satz 2 ist `@nicht-modelliert`.
+5. Erledigt. Art. 5 Z 2 Satz 2 ist eine Nachweisfrist mit Bedingung (beim Inkrafttreten bereits ernannt).
+6. Erledigt. Die Aufzählungen sind vollständig. In der Tabelle stehen nur noch Sätze mit Anwendungsstichtag; die Sätze des § 189 Abs 11 und 12, die nur das Inkrafttreten regeln, sind `@nicht-modelliert`.
+7. Erledigt. § 189 Abs 5 Satz 2 trägt die Bedingung ‚nur Zeiten aufgrund einer Vereinbarung nach § 117 Abs 5 Z 6‘.
+8. Erledigt mit einer Abweichung. `imRahmen` und `ordnungsstrafeImRahmen` fragen nach dem Tag der Tat. Vor dem 26. 6. 2017 antwortet ein schwerer Geldwäscheverstoß nicht mit ‚nicht geregelt‘, sondern mit der allgemeinen Höchstbuße: Die damalige Fassung nennt eine Höchstbuße für alle Vergehen (50 000 bzw. 36 000 Euro).
+9. Erledigt. Bei Verhalten bis 31. 8. 2013 sechs Monate (Z 1) und keine Z 3.
+10. Erledigt. `rangordnungGenuegt87a` antwortet für Aufträge bis 31. 12. 2008 nicht.
+11. Erledigt. Spannung § 181 Abs 2 gegen § 32 Abs 2 lit c in `NO.Suspension` mit gekennzeichneter Lesart (`suspension_beschwerde_und_rechtskraft`); die Frage übernimmt die Wirkung auf Urkunden aus `NO.Kanzlei`.
+12. Erledigt. Zeilen mit Bedingung oder Ausnahme antworten `nurUnterBedingung`. Art. 13 § 8 Satz 1 ist `@nicht-modelliert`, der Stichtag steht nur bei Satz 2.
+13. Erledigt. Parameter heißen `systemisierteStellen…`, der Doc nennt die beteiligten Sprengel.
+14. Erledigt. ‚Zumutbar‘ ist eine `Wertung`, mit neuem Ergebnis `offen`.
+15. Erledigt. § 79 Abs 2b steht in `NO.Beurkundung` (`andererNotar79Abs2b`).
+16. Erledigt. `neuesRecht` und `nochInKraft` sind durch `anwendung` ersetzt; reine Inkrafttretensregeln und RIS-Anmerkungen sind `@nicht-modelliert`; der Satz zu § 90a entfällt.
+17. Erledigt. Je Zeile Grenztage, Bestimmungen, Regelart, Anknüpfung und Satzschlüssel getestet; Mutation unten.
+18. Erledigt. `amtskleid173`, `angelobungFaellig174`, `schiedsgerichtsordnungAusstehend188` und `artDesVollzugs181` gestrichen bzw. durch `vollzug181` ersetzt, `Bestaetigung180` entfällt; § 178 Abs 4 Satz 1 ist `@nicht-modelliert`; § 183 Abs 3 Satz 1 steht unter ‚Nicht modelliert‘.
+19. Erledigt. Die Antwort nennt Bezirksverwaltungsbehörde, Polizei, Kammer und Notarverzeichnis und sagt, dass Papiere nicht geprüft sind.
+20. Erledigt. Beide Köpfe nennen die Funktionen, die nach einem Tag fragen.
+21. Erledigt. Beide Befunde sagen ‚das Gesetz sagt dazu nichts‘.
+22. Erledigt. 1 000 Euro: OLG Graz 122Ds2/17y; Ds9/13 gestrichen.
+23. Erledigt. Die Fehlerseite nennt § 58 RAO alt und neu (`NOR40012499`, `NOR40155916`). Die Erläuterungen wurden nicht gelesen und nicht zitiert.
+24. Erledigt. Paketbericht berichtigt.
+
+Zusatzfrage 6 (§ 184 Abs 3 → § 132): keine Fehlerseite. § 132 handelt in den gelesenen Fassungen (1939, `NOR40015792`, und geltend, `NOR40156009`) nur von der Ablehnung der Wahl. Die Stammfassung (RGBl. Nr. 75/1871) war nicht lesbar; ein Übertragungsfehler oder ein früherer anderer Inhalt ist damit nicht ausgeschlossen.
+
+### Geänderte Signaturen
+
+* `NO.Disziplinar`: `imRahmen (tat) (a) (v : SchwererVerstoss) : … → Option Bool`, `ordnungsstrafeImRahmen (tat) : … → Option Bool`; neu `geldbusseHoechstCent158`, `ordnungsGeldbusseHoechstCent158`, `neuesVerhalten160`, `fristEndeZ1`.
+* `NO.Uebergangsrecht` (neu in diesem Zweig): `neuesRecht` und `nochInKraft` ersetzt durch `anwendung`.
+* `NO.Amtsunfaehigkeit.verweigerung183`: `zumutbar : Wertung`.
+* `NO.Suspension`: `vollzug181` statt `artDesVollzugs181`; `bestaetigung180` gibt `Fristende.Ende`.
+* `NO.Disziplinarsenat.anteilKammer175`: Parameternamen.
+
+Geänderte veröffentlichte Ergebnisse (§§ 87a, 158, 160) stehen in CORRECTIONS.md.
+
+### Mutation
+
+`tools/mutiere.py -j 1`, nur die geänderten und neuen Definitionen (bei `Uebergangsrecht` das ganze Modul). Ungültig heißt: Der Mutant übersetzt nicht.
+
+| Modul | gültig | getötet | überlebt | ungültig |
+|---|---|---|---|---|
+| Uebergangsrecht | 356 | 356 | 0 | 79 |
+| Disziplinar | 106 | 106 | 0 | 10 |
+| FreiwilligeFeilbietung | 18 | 16 | 2 | 2 |
+| Beurkundung | 11 | 11 | 0 | 2 |
+| Amtsunfaehigkeit | 7 | 7 | 0 | 1 |
+| Disziplinarsenat | 4 | 4 | 0 | 2 |
+| Suspension | 0 | 0 | 0 | 3 |
+
+* Ein erster Lauf der Übergangstabelle ließ 13 überleben (Regelart je Zeile, Grenze bei Art. 17 § 6, Zweig Nachweisfrist); danach Beispiele ergänzt.
+* FreiwilligeFeilbietung: Beide Überlebenden verschieben den Fassungsbeginn 1. 1. 2009 nach vorn. Sie unterscheiden sich nur für einen Stichtag vor 2009 bei einem Auftrag nach 2008, also einen Stichtag vor dem Auftrag.
+* Suspension: Die drei Mutanten von `bestaetigung180` und `vollzug181` sind nicht übersetzbar (selbstrekursiver Rumpf, falscher Typ); die Werte prüft ein Beispiel.
+
+### Offen
+
+* Stammfassung zu § 132.
+* Kundmachungstage der Tabelle nicht an den BGBl geprüft.
+* Ob eine Urkunde gilt, die ein vorläufig suspendierter Notar während der offenen Beschwerde aufnimmt, sagt das Gesetz nicht (Spannung).

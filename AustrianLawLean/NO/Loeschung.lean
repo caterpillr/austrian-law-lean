@@ -31,7 +31,7 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: `NO §179` 6 Treffer (RS00
 
 ## Befunde
 
-* Entsetzung und Streichung werden nicht gelöscht: lit b nimmt sie aus und lit a nennt sie nicht.
+* Entsetzung und Streichung werden nicht gelöscht: lit b nimmt sie aus und lit a nennt sie nicht (`entsetzung_nie_loeschbar`).
 * Die Löschung ist ein Antragsrecht; von Amts wegen wird nicht gelöscht.
 * Die Suspension (auch die verbüßte) ist eine andere Disziplinarstrafe und daher nach zehn Jahren löschbar.
 

@@ -38,7 +38,7 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: `NO §176` 6 Treffer, `NO 
 ## Befunde
 
 * Nach Rechtskraft geht die Sache in beiden Fällen an die Kammer; diese kann das Ordnungsstrafverfahren führen (§ 169 Abs 1 NO, anderes Modul).
-* Kundgemacht wird nur der Spruch von Erkenntnissen auf Suspension oder Entsetzung; Verweis und Geldbuße nicht (`nur_suspension_und_entsetzung`).
+* Für Suspension und Entsetzung ist die Kundmachung angeordnet; für Verweis und Geldbuße sagt § 178 Abs 2 nichts (`nur_suspension_und_entsetzung`).
 
 **Annahmen:**
 * Ob die Voraussetzung vorliegt, ist eine Wertung des Disziplinargerichts (Eingabe).
@@ -46,6 +46,7 @@ Abgefragt am 24. Dezember 2026, Justiz, Rechtssätze: `NO §176` 6 Treffer, `NO 
 ## Nicht modelliert
 
 * Die §§ 112 ff RStDG, auf die § 170 NO für das Verfahren vor dem Disziplinargericht verweist.
+* @nicht-modelliert 10001677/p178/abs4/satz1: Nennt nur den Zuständigen für Bewirkung und Überwachung des Vollzugs (Präsident des Gerichtshofs erster Instanz am Amtssitz).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -144,7 +145,6 @@ def ort178 (tag : Datum) (s : Spruch178) : Option Kundmachungsort :=
 
 /-- § 178 Abs 4: Ist das Amtssiegel abzunehmen und der Kammer zu übergeben (durch den Präsidenten des Gerichtshofs erster Instanz am Amtssitz
     oder den von ihm bestimmten Richter)? Bei Suspension oder Entsetzung.
-    @key 10001677/p178/abs4/satz1
     @key 10001677/p178/abs4/satz2
     @key 10001677/p178/abs4/satz3 -/
 def siegelAbzunehmen178 (s : Spruch178) : Ausgang := kundmachung178 s

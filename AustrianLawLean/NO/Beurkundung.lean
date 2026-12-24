@@ -1,7 +1,10 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Notare: Aktszeugen beim Notariatsakt und Beglaubigung von Unterschriften (§§ 56, 57, 79 NO)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Notariatsordnung (NO) § 56 (`NOR40263742`), § 57 (`NOR40015706`), § 79 (`NOR40280249`, in Kraft seit 1. August 2026).
+Fassung: RIS, geltende Fassung am 9. Dezember 2026 (§ 79 Abs 2b geprüft am 24. Dezember 2026), CC BY 4.0. Notariatsordnung (NO) § 56 (`NOR40263742`), § 57 (`NOR40015706`), § 79 (`NOR40280249`, in Kraft seit 1. August 2026), § 189 Abs 23 (`NOR40280325`).
 Keiner der drei Paragraphen hat eine kundgemachte spätere Fassung (abgefragt mit `--datum 2029-06-01`: dieselben Dokumentnummern).
 
 Zitate:
@@ -11,6 +14,10 @@ Zitate:
 * **§ 57 Abs 2 NO (Anfang):** „Die Actszeugen müssen außer dem im §. 65 bezeichneten Falle die Sprache verstehen, in welcher der Act aufgenommen wird, […]“
 * **§ 57 Abs 3 NO:** „Ausgeschlossen von der Mitwirkung als Actszeugen sind: a) Diejenigen, welche nach ihrer Körper- oder Geistesbeschaffenheit ein Zeugniß abzugeben unvermögend sind; b) diejenigen Personen, welchen entweder selbst ein Vortheil aus dem Acte zugedacht ist, oder die mit einer bei dem Acte betheiligten oder darin begünstigten Person oder mit dem Notare in einem der im §. 33 bezeichneten Verhältnisse stehen.“
 * **§ 79 Abs 1 NO:** „Der Notar kann die Echtheit einer händischen Unterschrift (firmenmäßigen Zeichnung) oder eines Handzeichens auf einer Papierurkunde beziehungsweise die Echtheit einer elektronischen Signatur (firmenmäßigen Zeichnung) auf einer elektronisch errichteten Urkunde beurkunden, wenn die Partei 1. ihre Identität und gegebenenfalls auch ihr Geburtsdatum durch eines der im § 55 genannten Mittel ausweist, 2. dem Notar gegenüber erklärt, dass sie den Inhalt der Urkunde kennt und deren Unterfertigung (Signierung) frei von Zwang erfolgt, 3. im Falle der Verwendung einer elektronischen Signatur auch nachweist, dass die elektronische Signatur ihr zugeordnet ist, und 4. sie die Unterschrift oder das Handzeichen beziehungsweise die Signatur vor dem Notar setzt oder ausdrücklich anerkennt, dass die Unterschrift oder das Handzeichen oder die Signatur von ihr stammt.“
+* **§ 79 Abs 2b NO:**
+  * § 79 Abs 2b Satz 1: „Unter der Voraussetzung, dass sowohl der Inhalt des Zertifikats nach Abs. 2a Z 2 als auch die Erklärung nach Abs. 2a Z 3 von dem die Beurkundung dieser Erklärung vornehmenden Notar im Urkundenarchiv des österreichischen Notariats nach § 140e gespeichert werden, können auf deren Grundlage auch andere Notare Beurkundungen nach Abs. 2a vornehmen, dies nach Maßgabe der technischen und organisatorischen Möglichkeiten.“
+  * § 79 Abs 2b Satz 2: „Abs. 2a zweiter Satz gilt mit der Maßgabe, dass die beglaubigte Vollmacht entweder bei dem die Beurkundung vornehmenden Notar aufliegt oder im Urkundenarchiv des österreichischen Notariats gespeichert ist.“
+* **§ 189 Abs 23 NO:** „§ 79 Abs. 2b ist auf Beurkundungen anzuwenden, die nach dem 31. Juli 2026 vorgenommen werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -26,22 +33,25 @@ Abgefragt: `ris.py judikatur "NO §56"` (3 Treffer) und `"NO §79"` (11 Treffer,
 * Bei einem **Erbvertrag oder einer anderen letztwilligen Anordnung** sind Aktszeugen (oder ein zweiter Notar) in jedem Fall notwendig (`letztwillig_immer_zeugen`); in den anderen Fällen ist die Beiziehung nicht notwendig, aber nach Abs 3 den Parteien unbenommen: das Modell sagt „nicht notwendig“, nicht „unzulässig“ (`beiziehung`).
 * Ein **Zeuge unter 18 Jahren** ist nie geeignet, auch wenn alles andere stimmt (`unter_18_nie_geeignet`); ein Zeuge, dem aus dem Akt ein Vorteil zugedacht ist, ebenso (`vorteil_schliesst_aus`).
 * Die **Beglaubigung** setzt bei Papierurkunden drei, bei elektronischen Urkunden vier Voraussetzungen voraus (`beglaubigung_papier_drei`, `beglaubigung_elektronisch_vier`).
+* Seit August 2026 kann ein anderer Notar die Echtheit auf Grund des im Urkundenarchiv gespeicherten Zertifikats und der Erklärung
+  beurkunden (`beurkundung_anderer_notar_beispiele`).
 * Sätze, die nur Definitionen entfalten (ausgewiesen): `unter_18_nie_geeignet`, `vorteil_schliesst_aus`, `beglaubigung_papier_drei`, `beglaubigung_elektronisch_vier`, `letztwillig_immer_zeugen`.
 
 ## Annahmen und Lesarten
 
 * **Zeugen:** „dem Notar persönlich bekannt“ oder Identität bestätigt nach § 55 Abs 1 werden zu einem Parameter zusammengefasst (`identitaetGesichert`). Die Verhältnisse des § 33 NO (Verwandtschaft usw.) sind ein Parameter (`verhaeltnisNachParagraph33`).
-* **Beglaubigung:** Das Modell prüft nur die vier Voraussetzungen des Abs 1; ob ein Mittel nach § 55 ausreicht, ist Parameter. Die Erleichterungen für Vertreter von Gebietskörperschaften (Abs 2 bis 2b) und das Beurkundungsregister sind nicht modelliert.
+* **Beglaubigung:** Das Modell prüft nur die vier Voraussetzungen des Abs 1; ob ein Mittel nach § 55 ausreicht, ist Parameter. Die Erleichterungen für Vertreter von Gebietskörperschaften (Abs 2 und 2a) und das Beurkundungsregister sind nicht modelliert; von Abs 2b nur
+  die Beurkundung durch andere Notare (Zertifikatsinhalt und Erklärung im Archiv).
 * Die Beiziehung der Zeugen ist nach § 56 Abs 1 „notwendig“; das ist eine Voraussetzung der Gültigkeit des Notariatsakts; welche Rechtsfolge das Fehlen der Zeugen hat, regelt § 56 nicht (Nichtigkeit oder Unwirksamkeit ist nicht modelliert).
 
 ## Nicht modelliert
 
-* Die Anforderung, dass einer der Zeugen lesen und schreiben können muss (§ 57 Abs 2), die Ausnahme des § 65, die Aufnahme des Notariatsakts im Übrigen (§§ 52 ff), die Beglaubigung nach Abs 2 bis 6 und die disziplinären Folgen (RS0056621 und andere).
+* Die Anforderung, dass einer der Zeugen lesen und schreiben können muss (§ 57 Abs 2), die Ausnahme des § 65, die Aufnahme des Notariatsakts im Übrigen (§§ 52 ff), die Beglaubigung nach Abs 2, 2a, 3 bis 6, die Pflicht der Österreichischen Notariatskammer, den Zugriff nach Abs 2b zu ermöglichen, und die disziplinären Folgen (RS0056621 und andere).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 56, 57, 79 NO (Aktszeugen, Ausschlussgründe, Beglaubigung von Unterschriften auf Papier und elektronisch) | `letztwillig_immer_zeugen`, `unter_18_nie_geeignet`, `beglaubigung_papier_drei`, `beglaubigung_elektronisch_vier`
+-- Modultabelle: §§ 56, 57, 79 NO (Aktszeugen, Ausschlussgründe, Beglaubigung von Unterschriften auf Papier und elektronisch) | `letztwillig_immer_zeugen`, `unter_18_nie_geeignet`, `beglaubigung_papier_drei`, `beglaubigung_elektronisch_vier`, `beurkundung_anderer_notar_beispiele`
 
 namespace AustrianLawLean.NO.Beurkundung
 
@@ -202,6 +212,41 @@ example :
 example :
     beglaubigung .papier ⟨true, true, false, true⟩ = .moeglich ∧ beglaubigung .elektronisch ⟨true, true, false, true⟩ = .nichtMoeglich [.signaturZuordnung] ∧
     beglaubigung .elektronisch ⟨true, true, true, true⟩ = .moeglich ∧ beglaubigung .papier ⟨false, true, false, false⟩ = .nichtMoeglich [.identitaet, .setztOderErkennt] := by
+  decide
+
+/-! ## Beurkundung durch andere Notare (§ 79 Abs 2b NO) -/
+
+/-- Was für die Beurkundung durch einen anderen Notar vorliegt. -/
+structure Grundlage2b where
+  /-- Inhalt des Zertifikats (Abs 2a Z 2) von dem Notar, der die Erklärung beurkundet hat, im Urkundenarchiv gespeichert. -/
+  zertifikatImArchiv : Bool
+  /-- Erklärung (Abs 2a Z 3) von diesem Notar im Urkundenarchiv gespeichert. -/
+  erklaerungImArchiv : Bool
+  /-- Nach Maßgabe der technischen und organisatorischen Möglichkeiten (Wertung). -/
+  technischMoeglich : AustrianLawLean.Grundlagen.Wertung.Wertung
+  /-- Handelt es sich um einen Handlungsbevollmächtigten (Abs 2a zweiter Satz)? -/
+  handlungsbevollmaechtigter : Bool
+  /-- Beglaubigte Vollmacht liegt beim beurkundenden Notar auf oder ist im Urkundenarchiv gespeichert. -/
+  vollmachtAufliegendOderGespeichert : Bool
+  deriving DecidableEq, Repr
+
+/-- § 79 Abs 2b mit § 189 Abs 23: Kann ein anderer Notar auf Grundlage des gespeicherten Zertifikats und der Erklärung nach Abs 2a beurkunden?
+    `none` für Beurkundungen bis 31. Juli 2026. `.nein` heißt nur, dass Abs 2b es nicht erlaubt. -/
+def andererNotar79Abs2b (tag : AustrianLawLean.Grundlagen.Datum) (g : Grundlage2b) : Option AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung in
+  if Datum.le tag ⟨2026, 7, 31⟩ then none
+  else some (Wertung.und (Wertung.ofBool (g.zertifikatImArchiv && g.erklaerungImArchiv &&
+    (!g.handlungsbevollmaechtigter || g.vollmachtAufliegendOderGespeichert))) g.technischMoeglich)
+
+theorem beurkundung_anderer_notar_beispiele :
+    andererNotar79Abs2b ⟨2026, 7, 31⟩ ⟨true, true, .ja, false, false⟩ = none ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨true, true, .ja, false, false⟩ = some .ja ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨false, true, .ja, false, false⟩ = some .nein ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨true, false, .ja, false, false⟩ = some .nein ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨true, true, .offen, false, false⟩ = some .offen ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨true, true, .nein, false, false⟩ = some .nein ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨true, true, .ja, true, false⟩ = some .nein ∧
+    andererNotar79Abs2b ⟨2026, 8, 1⟩ ⟨true, true, .ja, true, true⟩ = some .ja := by
   decide
 
 end AustrianLawLean.NO.Beurkundung

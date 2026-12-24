@@ -35,7 +35,8 @@ Trefferlisten einen früheren § 175 über Gebühren betreffen und hier nicht ü
 
 ## Befunde
 
-* Das Ehrenamt ist unentgeltlich; ersetzt werden nur Reise- und Aufenthaltskosten und nur für Notarenrichter, die nicht am Ort des Disziplinargerichts wohnen.
+* Reise- und Aufenthaltskosten werden Notarenrichtern vergütet, die nicht am Ort des Disziplinargerichts wohnen; für die anderen sagt § 175 nichts.
+  Bei zwei Notarenrichtern stimmt der ältere zuerst (`stimmenfolge_zwischen_den_notaren`).
 * Die Aufteilung der Auslagen auf die Kammern rechnet die Funktion in ganzen Cent mit Abrundung; wie gerundet wird, sagt das Gesetz nicht.
 
 **Annahmen:**
@@ -44,11 +45,13 @@ Trefferlisten einen früheren § 175 über Gebühren betreffen und hier nicht ü
 ## Nicht modelliert
 
 * Die Höhe der Reise- und Aufenthaltskosten (Reisegebührenvorschriften).
+* @nicht-modelliert 10001677/p173/abs2: Bekleidungsvorschrift (Amtskleid bei mündlichen Verhandlungen) ohne eigene Rechtsfolge.
+* @nicht-modelliert 10001677/p174/abs1: Angelobung vor dem ersten Amtswalten; keine Rechtsfolge geregelt, wenn sie unterbleibt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 173–175 NO (Berichterstattung, Stimmenfolge, Angelobung, Disziplinargewalt und Auslagen der Notarenrichter) | `stimmenfolge_zwischen_den_notaren`, `ohne_zwei_notarenrichter_keine_folge`
+-- Modultabelle: §§ 173–175 NO (Berichterstattung, Stimmenfolge, Disziplinargewalt und Auslagen der Notarenrichter) | `stimmenfolge_zwischen_den_notaren`, `ohne_zwei_notarenrichter_keine_folge`
 
 namespace AustrianLawLean.NO.Disziplinarsenat
 
@@ -73,14 +76,6 @@ def stimmenfolge173 (stichtag : Datum) (zweiNotarenrichter : Bool) : Option (Lis
   if Datum.lt stichtag ⟨2013, 9, 1⟩ || !zweiNotarenrichter then none
   else some [.aeltererNotar, .staatlicherRichter, .juengererNotar]
 
-/-- § 173 Abs 2: Trägt der Notarenrichter das Amtskleid der Richter des Disziplinarsenats? Bei mündlichen Verhandlungen.
-    @key 10001677/p173/abs2 -/
-def amtskleid173 (muendlicheVerhandlung : Bool) : Ausgang := if muendlicheVerhandlung then .besteht else .nichtGeregelt
-
-/-- § 174 Abs 1: Ist vor dem Amtswalten anzugeloben? Vor dem ersten Mal, in die Hände des Senatsvorsitzenden.
-    @key 10001677/p174/abs1 -/
-def angelobungFaellig174 (bereitsAngelobt : Bool) : Bool := !bereitsAngelobt
-
 /-- Wer über eine Pflichtverletzung des Notarenrichters urteilt. -/
 inductive Disziplinargewalt174 where
   | obersterGerichtshof
@@ -101,11 +96,15 @@ def disziplinargewalt174 (pflichtverletzungInAmtsausuebung : Bool) : Disziplinar
 def reisekosten175 (wohntAmOrt : Bool) : Ausgang := if wohntAmOrt then .nichtGeregelt else .besteht
 
 /-- § 175 Abs 2: Der Anteil einer Kammer an den Auslagen eines Jahres in Cent: Auslagen abzüglich der von den Beschuldigten ersetzten Beträge,
-    nach dem Verhältnis der Mitgliederzahl (abgerundet). `none` ohne Mitglieder.
+    nach dem Verhältnis der „Mitgliederzahl (der systemisierten Notarstellen)“, also der Stellen und nicht der Mitglieder mit Kandidaten
+    (abgerundet). Beteiligt sind die Kammern des betreffenden Oberlandesgerichtssprengels oder aller Sprengel, „je nachdem“ die Auslagen für
+    Mitglieder des Disziplinarsenats erster oder zweiter Instanz verwendet wurden; `systemisierteStellenBeteiligte` ist die Summe über diese.
+    `none` ohne Stellen.
     @key 10001677/p175/abs2/satz1
     @key 10001677/p175/abs2/satz2 -/
-def anteilKammer175 (auslagenCent ersetztCent mitgliederKammer mitgliederAlle : Nat) : Option Nat :=
-  if mitgliederAlle = 0 then none else some ((auslagenCent - ersetztCent) * mitgliederKammer / mitgliederAlle)
+def anteilKammer175 (auslagenCent ersetztCent systemisierteStellenKammer systemisierteStellenBeteiligte : Nat) : Option Nat :=
+  if systemisierteStellenBeteiligte = 0 then none
+  else some ((auslagenCent - ersetztCent) * systemisierteStellenKammer / systemisierteStellenBeteiligte)
 
 /-- Bei zwei Notarenrichtern stimmt der ältere zuerst, der jüngere zuletzt, dazwischen ein staatlicher Richter. -/
 theorem stimmenfolge_zwischen_den_notaren :
@@ -117,8 +116,7 @@ theorem stimmenfolge_zwischen_den_notaren :
 theorem ohne_zwei_notarenrichter_keine_folge (s : Datum) : stimmenfolge173 s false = none := by
   simp [stimmenfolge173]
 
-example : berichterstattung173 false = .ausgeschlossen ∧ amtskleid173 true = .besteht ∧ angelobungFaellig174 false = true ∧
-    angelobungFaellig174 true = false ∧ disziplinargewalt174 true = .obersterGerichtshof ∧ reisekosten175 true = .nichtGeregelt ∧
+example : berichterstattung173 false = .ausgeschlossen ∧ disziplinargewalt174 true = .obersterGerichtshof ∧ reisekosten175 true = .nichtGeregelt ∧
     reisekosten175 false = .besteht := by
   decide
 
