@@ -1,4 +1,5 @@
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Heeresgebühren: Einkommensbemessung Selbständiger und gemischter Einkommen, Kürzung und Vorrang beim Familienunterhalt (§§ 26, 27, 28, 30, 38 HGG 2001)
@@ -26,8 +27,8 @@ Zitate:
 Lesarten:
 1. §§ 27 und 38 nehmen die erste vorhandene Unterlage der Reihenfolge Bescheid des Vorjahres, Erklärung des Vorjahres,
    Bescheid des Vorvorjahres, Erklärung des Vorvorjahres; bei erstmaliger Veranlagung nur die Unterlagen des Jahres selbst.
-2. § 30 Abs 4: Die Kürzung ist je Anspruch verhältnismäßig und kaufmännisch gerundet; die Summe kann um Cent von 80 vH
-   abweichen.
+2. § 30 Abs 4: Die Kürzung ist je Anspruch verhältnismäßig und wird abgerundet, damit die Summe „in keinem Fall“ 80 vH
+   übersteigt (abweichend von der kaufmännischen Rundung des § 54 Abs 3).
 3. § 30 Abs 5 Satz 2: Der zweite Anspruchsberechtigte bekommt, was sein Anspruch über den des ersten hinausgeht.
 
 ## Rechtsprechung
@@ -57,12 +58,13 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 26 (4 Tref
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26 bis 28, 30 Abs 4 und 5, 38, 61 Abs 10 HGG 2001 | `ohne_erklaerung_unterschied`, `kuerzung_hoechstens`, `zweiter_hoechstens_eigener`
+-- Modultabelle: §§ 26 bis 28, 30 Abs 4 und 5, 38, 61 Abs 10 HGG 2001 | `ohne_erklaerung_unterschied`, `kuerzen_nie_ueber_grenze`, `zweiter_hoechstens_eigener`
 
 namespace AustrianLawLean.HGG.Einkommen
 
 open GehG.Bezuege (rundeKaufm)
 open HGG.Familienunterhalt (grundbetrag)
+open Grundlagen Grundlagen.Datum
 
 /-! ## § 26 Abs 2, 4 und 6: nicht selbständig Erwerbstätige -/
 
@@ -75,7 +77,10 @@ structure Monat where
 /-- § 26 Abs 2 (und § 37 Abs 2): die drei Monate für den Grundbetrag. `monate` steht vom letzten Monat vor der Einberufung
     rückwärts. Ohne Antrag zählen die ersten drei; auf Antrag die ersten drei mit vollem Lohn, `none` wenn nicht drei
     vorhanden sind.
-    @key 10001214/p26/abs2 -/
+    @key 20001214/p26/abs2
+    @nicht-modelliert 20001214/p26/abs1: Grundbetrag und Zuschläge stehen in `HGG.Familienunterhalt`.
+    @nicht-modelliert 20001214/p26/abs3: welche Bezüge und Abzüge zum Nettoeinkommen gehören, entscheidet der Aufrufer; die Monatsbeträge sind Eingaben.
+    @nicht-modelliert 20001214/p26/abs5: die Zuschläge für sonstige Bezüge stehen in `HGG.Familienunterhalt`. -/
 def dreiMonate (antrag : Bool) (monate : List Monat) : Option (List Nat) :=
   let auswahl := if antrag then monate.filter Monat.vollerLohn else monate
   if auswahl.length < 3 then none else some ((auswahl.take 3).map Monat.netto)
@@ -88,12 +93,12 @@ theorem ersatzmonat :
 
 /-- § 26 Abs 4: Familienbetrieb ohne Dienstnehmereigenschaft: Vergleichsbezüge aus einem Kollektivvertrag, ohne einen solchen
     die Mindestbemessungsgrundlage `mindest`.
-    @key 10001214/p26/abs4 -/
+    @key 20001214/p26/abs4 -/
 def familienbetrieb (kvBezug : Option Nat) (mindest : Nat) : Nat := kvBezug.getD mindest
 
 /-- § 26 Abs 6: Für veranlagte Unselbständige ohne eigenes Verschulden ohne Arbeitgeberbestätigung gelten die Regeln der
     Selbständigen.
-    @key 10001214/p26/abs6 -/
+    @key 20001214/p26/abs6 -/
 def selbstaendigenRegeln (veranlagt bestaetigungFehlt ohneVerschulden : Bool) : Bool :=
   veranlagt && bestaetigungFehlt && ohneVerschulden
 
@@ -108,8 +113,8 @@ structure Unterlagen where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1 und § 38 Abs 1: die erste vorhandene Unterlage (Lesart 1).
-    @key 10001214/p27/abs1
-    @key 10001214/p38/abs1 -/
+    @key 20001214/p27/abs1
+    @key 20001214/p38/abs1 -/
 def massgeblich (u : Unterlagen) : Option Nat :=
   u.bescheidVorjahr.or (u.erklaerungVorjahr.or (u.bescheidVorvorjahr.or u.erklaerungVorvorjahr))
 
@@ -117,9 +122,10 @@ def massgeblich (u : Unterlagen) : Option Nat :=
     Erklärung. -/
 inductive Basis where
   | jahreseinkommen (cent : Nat)
-  | vorlaeufigMindestbemessung
+  | mindestbemessung
   | wartenAufErklaerung
   | keineUnterlage
+  | fruehereFassung
   deriving DecidableEq, Repr
 
 /-- Welches Recht fragt: Familienunterhalt (§ 27) oder Entschädigung (§ 38). -/
@@ -136,19 +142,22 @@ inductive Veranlagung where
   deriving DecidableEq, Repr
 
 /-- §§ 27 Abs 1, 3, 4 und 38 Abs 1, 3, 4. Bei `erstmalsLaufendesJahr` sind die Felder `…Vorjahr` die Unterlagen des laufenden
-    Jahres. `vorWirksamkeitAufgenommen`: die Tätigkeit wurde vor dem Wehrdienst aufgenommen (Abs 4).
-    @key 10001214/p27/abs3
-    @key 10001214/p27/abs4
-    @key 10001214/p38/abs3
-    @key 10001214/p38/abs4 -/
-def basis (v : Verfahren) (a : Veranlagung) (vorWirksamkeitAufgenommen : Bool) (u : Unterlagen) : Basis :=
-  match a with
+    Jahres. Ohne jede Unterlage gilt beim Familienunterhalt die Mindestbemessungsgrundlage (§ 29 Abs 2). Vor dem 1. 12. 2019 ist
+    für die Entschädigung die frühere Fassung maßgeblich. `vorWirksamkeitAufgenommen`: die Tätigkeit wurde vor dem Wehrdienst aufgenommen (Abs 4).
+    @key 20001214/p27/abs3
+    @key 20001214/p27/abs4
+    @key 20001214/p38/abs3
+    @key 20001214/p38/abs4 -/
+def basis (stichtag : Datum) (v : Verfahren) (a : Veranlagung) (vorWirksamkeitAufgenommen : Bool) (u : Unterlagen) : Basis :=
+  let ohne : Basis := if v = .familienunterhalt then .mindestbemessung else .keineUnterlage
+  if v = .entschaedigung && lt stichtag ⟨2019, 12, 1⟩ then .fruehereFassung
+  else match a with
   | .fruehere =>
     match massgeblich u with
     | some e => .jahreseinkommen e
-    | none => .keineUnterlage
+    | none => ohne
   | _ =>
-    if a = .erstmalsLaufendesJahr && !vorWirksamkeitAufgenommen then .keineUnterlage
+    if a = .erstmalsLaufendesJahr && !vorWirksamkeitAufgenommen then ohne
     else
       match v, a, u.bescheidVorjahr.or u.erklaerungVorjahr with
       | .entschaedigung, .erstmalsLaufendesJahr, _ =>
@@ -156,50 +165,64 @@ def basis (v : Verfahren) (a : Veranlagung) (vorWirksamkeitAufgenommen : Bool) (
         | some e => .jahreseinkommen e
         | none => .wartenAufErklaerung
       | _, _, some e => .jahreseinkommen e
-      | .familienunterhalt, _, none => .vorlaeufigMindestbemessung
+      | .familienunterhalt, _, none => .mindestbemessung
       | .entschaedigung, _, none => .wartenAufErklaerung
 
 /-- Ohne Unterlage für das maßgebliche Jahr: Familienunterhalt vorläufig nach der Mindestbemessungsgrundlage, Entschädigung
     erst nach der Erklärung.
-    @key 10001214/p27/abs3
-    @key 10001214/p38/abs3 -/
+    @key 20001214/p27/abs3
+    @key 20001214/p38/abs3 -/
 theorem ohne_erklaerung_unterschied :
-    basis .familienunterhalt .erstmalsVorjahr true ⟨none, none, some 900000, none⟩ = .vorlaeufigMindestbemessung ∧
-    basis .entschaedigung .erstmalsVorjahr true ⟨none, none, some 900000, none⟩ = .wartenAufErklaerung ∧
-    basis .familienunterhalt .fruehere true ⟨none, none, some 900000, none⟩ = .jahreseinkommen 900000 ∧
-    basis .entschaedigung .erstmalsLaufendesJahr true ⟨some 500000, none, none, none⟩ = .wartenAufErklaerung ∧
-    basis .familienunterhalt .erstmalsLaufendesJahr true ⟨some 500000, none, none, none⟩ = .jahreseinkommen 500000 ∧
-    basis .familienunterhalt .erstmalsLaufendesJahr false ⟨some 500000, none, none, none⟩ = .keineUnterlage := by decide
+    basis ⟨2026, 9, 1⟩ .familienunterhalt .erstmalsVorjahr true ⟨none, none, some 900000, none⟩ = .mindestbemessung ∧
+    basis ⟨2026, 9, 1⟩ .entschaedigung .erstmalsVorjahr true ⟨none, none, some 900000, none⟩ = .wartenAufErklaerung ∧
+    basis ⟨2026, 9, 1⟩ .familienunterhalt .fruehere true ⟨none, none, some 900000, none⟩ = .jahreseinkommen 900000 ∧
+    basis ⟨2026, 9, 1⟩ .entschaedigung .erstmalsLaufendesJahr true ⟨some 500000, none, none, none⟩ = .wartenAufErklaerung ∧
+    basis ⟨2026, 9, 1⟩ .familienunterhalt .erstmalsLaufendesJahr true ⟨some 500000, none, none, none⟩ = .jahreseinkommen 500000 ∧
+    basis ⟨2026, 9, 1⟩ .familienunterhalt .erstmalsLaufendesJahr false ⟨some 500000, none, none, none⟩ = .mindestbemessung ∧
+    basis ⟨2026, 9, 1⟩ .entschaedigung .fruehere true ⟨none, none, none, none⟩ = .keineUnterlage ∧
+    basis ⟨2019, 11, 30⟩ .entschaedigung .fruehere true ⟨some 1, none, none, none⟩ = .fruehereFassung := by decide
 
 /-- § 27 Abs 2 und § 38 Abs 2: Hat die erstmalig veranlagte Tätigkeit nur `monate` Monate des Jahres gedauert, wird auf
-    das ganze Jahr umgerechnet. § 38 Abs 5: Zeiten eines Wehrdienstes zählen nicht zum Zeitraum.
-    @key 10001214/p27/abs2
-    @key 10001214/p38/abs2
-    @key 10001214/p38/abs5 -/
+    das ganze Jahr umgerechnet.
+    @key 20001214/p27/abs2
+    @key 20001214/p38/abs2 -/
 def aufJahr (einkommen monate : Nat) : Nat := if monate = 0 then 0 else rundeKaufm (einkommen * 12) monate
 
 /-- § 27 Abs 1: die Bemessungsgrundlage ist ein Zwölftel.
-    @key 10001214/p27/abs1 -/
+    @key 20001214/p27/abs1 -/
 def monatsgrundlage (jahr : Nat) : Nat := rundeKaufm jahr 12
 
-/-- § 27 Abs 5 und § 38 Abs 5 mit § 61 Abs 10: Nettoeinkommen: die drei Einkunftsarten, vermindert um die darauf entfallende
-    Einkommensteuer, um den Investitionsfreibetrag vermehrt, soweit er geltend gemacht werden kann.
-    @key 10001214/p27/abs5
-    @key 10001214/p61/abs10 -/
-def nettoeinkommen (landForst selbstArbeit gewerbe steuer freibetrag : Nat) (freibetragMoeglich : Bool) : Nat :=
-  landForst + selbstArbeit + gewerbe - steuer + (if freibetragMoeglich then freibetrag else 0)
+/-- § 27 Abs 5 und § 38 Abs 5 mit § 61 Abs 10: das Einkommen aus den drei Einkunftsarten, um den Investitionsfreibetrag
+    vermehrt, soweit er geltend gemacht werden kann. Nur beim Familienunterhalt (§ 27 Abs 5 Satz 2) wird die darauf
+    entfallende Einkommensteuer abgezogen; § 38 Abs 5 kennt keinen Abzug.
+    @key 20001214/p27/abs5
+    @key 20001214/p38/abs5
+    @key 20001214/p61/abs10 -/
+def nettoeinkommen (v : Verfahren) (landForst selbstArbeit gewerbe steuer freibetrag : Nat) (freibetragMoeglich : Bool) :
+    Nat :=
+  landForst + selbstArbeit + gewerbe - (if v = .familienunterhalt then steuer else 0) +
+    (if freibetragMoeglich then freibetrag else 0)
+
+/-- § 38 Abs 5 letzter Satz: Zeiten einer Wehrdienstleistung im maßgeblichen Jahr zählen nicht; das Jahreseinkommen wird auf
+    die übrigen Tage bezogen und daraus der Monatsdurchschnitt gebildet.
+    @key 20001214/p38/abs5 -/
+def monatsdurchschnitt (jahresEinkommen jahrTage wehrdienstTage : Nat) : Nat :=
+  if jahrTage ≤ wehrdienstTage then 0 else rundeKaufm (jahresEinkommen * jahrTage) ((jahrTage - wehrdienstTage) * 12)
+
+theorem monatsdurchschnitt_beispiel :
+    monatsdurchschnitt 1200000 365 0 = 100000 ∧ monatsdurchschnitt 1200000 365 73 = 125000 := by decide
 
 theorem selbstaendige_beispiel :
     aufJahr 900000 9 = 1200000 ∧ monatsgrundlage (aufJahr 900000 9) = 100000 ∧
-    nettoeinkommen 0 3000000 1000000 800000 50000 true = 3250000 ∧
-    nettoeinkommen 0 3000000 1000000 800000 50000 false = 3200000 := by decide
+    nettoeinkommen .familienunterhalt 0 3000000 1000000 800000 50000 true = 3250000 ∧
+    nettoeinkommen .entschaedigung 0 3000000 1000000 800000 50000 true = 4050000 := by decide
 
 /-! ## § 28: beide Einkommensarten -/
 
 /-- § 28 Abs 1 und 2: die Summe der getrennt ermittelten Grundlagen; ohne Unterlage für die selbständige Seite
     (`selbstaendig = none`) vorläufig nur die nicht selbständige.
-    @key 10001214/p28/abs1
-    @key 10001214/p28/abs2 -/
+    @key 20001214/p28/abs1
+    @key 20001214/p28/abs2 -/
 def gemischt (unselbstaendig : Nat) (selbstaendig : Option Nat) : Nat := unselbstaendig + selbstaendig.getD 0
 
 theorem gemischt_vorlaeufig : gemischt 200000 none = 200000 ∧ gemischt 200000 (some 100000) = 300000 := by decide
@@ -207,26 +230,49 @@ theorem gemischt_vorlaeufig : gemischt 200000 none = 200000 ∧ gemischt 200000 
 /-! ## § 30 Abs 4 und 5 -/
 
 /-- § 30 Abs 4: Kürzung der einzelnen Ansprüche, wenn ihre Summe 80 vH der Bemessungsgrundlage `bg` übersteigt (Lesart 2).
-    @key 10001214/p30/abs4 -/
+    @key 20001214/p30/abs4
+    @nicht-modelliert 20001214/p30/abs1: die Hundertsätze je Person stehen in `HGG.Familienunterhalt`.
+    @nicht-modelliert 20001214/p30/abs2: die Hundertsätze je Person stehen in `HGG.Familienunterhalt`.
+    @nicht-modelliert 20001214/p30/abs3: die Hundertsätze je Person stehen in `HGG.Familienunterhalt`. -/
 def kuerzen (bg : Nat) (ansprueche : List Nat) : List Nat :=
   let summe := ansprueche.sum
-  let grenze := rundeKaufm (8000 * bg) 10000
-  if summe ≤ grenze then ansprueche else ansprueche.map fun x => rundeKaufm (x * grenze) summe
+  let grenze := 8000 * bg / 10000
+  if summe ≤ grenze then ansprueche else ansprueche.map fun x => x * grenze / summe
 
 /-- Bis zur Grenze bleibt alles unverändert. -/
-theorem kuerzen_unter_grenze (bg : Nat) (l : List Nat) (h : l.sum ≤ rundeKaufm (8000 * bg) 10000) : kuerzen bg l = l := by
+theorem kuerzen_unter_grenze (bg : Nat) (l : List Nat) (h : l.sum ≤ 8000 * bg / 10000) : kuerzen bg l = l := by
   unfold kuerzen
   simp only [h, ↓reduceIte]
 
+/-- § 30 Abs 4: Die gekürzten Ansprüche übersteigen zusammen nie 80 vH der Bemessungsgrundlage.
+    @key 20001214/p30/abs4 -/
+theorem kuerzen_nie_ueber_grenze (bg : Nat) (l : List Nat) : (kuerzen bg l).sum ≤ 8000 * bg / 10000 := by
+  have h : ∀ (g s : Nat) (m : List Nat), (m.map fun x => x * g / s).sum * s ≤ m.sum * g := by
+    intro g s m
+    induction m with
+    | nil => simp
+    | cons x xs ih =>
+      simp only [List.map_cons, List.sum_cons, Nat.add_mul]
+      exact Nat.add_le_add (Nat.div_mul_le_self _ _) ih
+  unfold kuerzen
+  dsimp only
+  split
+  · assumption
+  · rename_i hn
+    have hs : 0 < l.sum := by omega
+    refine Nat.le_of_mul_le_mul_right ?_ hs
+    rw [Nat.mul_comm (8000 * bg / 10000)]
+    exact h _ _ l
+
 /-- Ehegatte 50 vH und vier weitere Personen zu je 10 vH sind 90 vH; gekürzt auf 80 vH. -/
 theorem kuerzung_hoechstens :
-    (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]) = [88889, 17778, 17778, 17778, 17778] ∧
-    (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]).sum = 160001 ∧
+    (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]) = [88888, 17777, 17777, 17777, 17777] ∧
+    (kuerzen 200000 [100000, 20000, 20000, 20000, 20000]).sum = 159996 ∧
     kuerzen 200000 [100000, 20000, 20000, 20000] = [100000, 20000, 20000, 20000] := by decide
 
 /-- § 30 Abs 5: Anspruch eines Anspruchsberechtigten, wenn mehrere für dieselbe Person beantragen. Der erste Antragsteller
     bekommt seinen Anspruch, der andere das, was über den des ersten hinausgeht (Lesart 3).
-    @key 10001214/p30/abs5 -/
+    @key 20001214/p30/abs5 -/
 def anteilMehrere (erster : Bool) (eigener andererErster : Nat) : Nat :=
   if erster then eigener else eigener - andererErster
 

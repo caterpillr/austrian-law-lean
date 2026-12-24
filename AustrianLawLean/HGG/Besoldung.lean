@@ -36,9 +36,11 @@ Lesarten:
 1. Beträge sind der Hundertsatz vom Bezugsansatz, kaufmännisch auf Cent gerundet (§ 54 Abs 3); bei der halben Höhe in der
    Vorbereitung wird der gerundete Einsatzbetrag halbiert und wieder gerundet.
 2. § 6 Abs 4 Z 1: „für jede vollständig angefallene Monatsprämie“ wird je Prämie gerundet; der „fiktive Betrag nach Z 1“ der
-   Z 2 sind die ersten sechs Monatsprämien zu je 28,58 vH.
+   Z 2 ist die Rechnung der Z 1 über die angefallenen Prämien der ersten sechs Monate.
 3. Der Ablauf des n-ten Monats ist der Tag vor dem gleichbezifferten Tag n Monate nach Dienstbeginn (§ 902 ABGB).
-4. § 9b: Die Vergütung ist der Tagessatz mal Tage, erst die Summe gerundet, höchstens die Kosten.
+4. § 9b: Der Tagessatz wird auf Cent gerundet, dann mit den Tagen vervielfacht, höchstens die Kosten.
+6. § 61 Abs 20: Die Tage einer Übung zählen einzeln nach ihrem Datum (Übungstage aufeinanderfolgend).
+7. Ein Monatsablauf, dessen Tag im Zielmonat fehlt, fällt auf dessen letzten Tag.
 5. § 61 Abs 20: „nach dem Inkrafttreten dieses Bundesgesetzes“ meint BGBl. I Nr. 77/2024, also ab 1. 9. 2024.
 
 ## Rechtsprechung
@@ -52,8 +54,7 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
 ## Befunde
 
 * Die Verordnung 2026 rechnet die neuen Hundertsätze exakt nach (`verordnung_2026_nachgerechnet`).
-* Wer im Ausbildungsdienst vorzeitig ausscheidet, erstattet nie mehr, als er an Monatsprämie bekommen hat
-  (`erstattung_kleiner_als_praemien`); wer mit Ablauf des zwölften Monats ausscheidet, erstattet nichts, einen Tag davor noch 14 vH
+* Je Monatsprämie wird nie mehr erstattet, als sie betrug (`erstattung_kleiner_als_praemien`); wer mit Ablauf des zwölften Monats ausscheidet, erstattet nichts, einen Tag davor noch 14 vH
   des fiktiven Betrags (`zwoelfter_monat_grenze`).
 * Einsatzmonatsgeld: Offiziere vor Unteroffizieren vor Rekruten und Chargen, lit. a nie weniger als lit. b und c
   (`einsatzsatz_ordnung`).
@@ -61,6 +62,11 @@ Abgefragt auf der RIS-Webseite (24. 12. 2026): VwGH, Norm HGG 2001 § 6 (11 Tref
 ## Nicht modelliert
 
 * Ob ein Einsatz unter lit. a, b oder c fällt, wann eine Truppe alarmiert wurde und welche Dienstgradgruppe jemand hat: Eingaben.
+* Ob bereits vergütete Übungstage (§ 9b) bei einer weiteren Maßnahme noch einmal zählen, sagt der Text nicht; die
+  Funktion rechnet eine Maßnahme.
+* § 6 Abs 4 setzt Wehrpflichtige voraus; ob jemand wehrpflichtig ist, prüft das Modell nicht.
+* Der Aufschubpräsenzdienst nach § 52 und was für ihn statt „Grundwehrdienst“ gilt: Die Eingabe `grundwehrdiener` des
+  Einsatzmonatsgeldes entscheidet der Aufrufer.
 * Die Fahrt-, Sach- und Gesundheitsleistungen (§§ 8a, 10, 12 bis 22).
 
 Keine Rechtsauskunft. Siehe README.
@@ -104,7 +110,13 @@ inductive Phase where
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 2: Hundertsätze (in Hundertstel vH).
-    @key 10001214/p3/abs2 -/
+    @key 20001214/p3/abs2
+    @nicht-modelliert 20001214/p3/abs1: das Monatsgeld für jeden Kalendermonat steht in `HGG.Bezuege`.
+    @nicht-modelliert 20001214/p61/t1: nur Anmerkungen über aufgehobene Absätze.
+    @nicht-modelliert 20001214/p61/abs5: ärztliche Behandlung durch Dentisten, eine Gesundheitsleistung; diese sind nicht Teil dieses Moduls.
+    @nicht-modelliert 20001214/p61/abs17: Weitergeltung alter Fassungen für ehemalige Zeitsoldaten; die frühere Fassung ist nicht gelesen.
+    @nicht-modelliert 20001214/p61/abs18: keine rückwirkende Freiwilligenprämie; die Prämie steht in `HGG.Bezuege`, dessen Beispiele nach dem 1. 1. 2023 liegen.
+    @nicht-modelliert 20001214/p61/abs19: zeitliche Anwendung zur Kaderausbildungsprämie; die Prämie steht in `HGG.Bezuege`, dessen Beispiele nach dem 1. 1. 2023 liegen. -/
 def einsatzSatz : Einsatzart → Gruppe → Nat
   | .litA, .rekrutenChargen => 7374
   | .litA, .unteroffiziere => 8924
@@ -118,7 +130,7 @@ def beginnEinsatzmonatsgeld : Datum := ⟨2021, 8, 1⟩
 
 /-- § 3 Abs 2: Einsatzmonatsgeld eines Kalendermonats an Stelle des Monatsgeldes; `r` ist der Bezugsansatz. Grundwehrdiener
     sind ausgenommen (für sie gilt § 5 Abs 1 Z 2).
-    @key 10001214/p3/abs2 -/
+    @key 20001214/p3/abs2 -/
 def einsatzmonatsgeld (stichtag : Datum) (grundwehrdiener : Bool) (a : Einsatzart) (g : Gruppe) (p : Phase) (r : Nat) :
     Leistung :=
   if lt stichtag beginnEinsatzmonatsgeld then .fruehereFassung
@@ -128,7 +140,7 @@ def einsatzmonatsgeld (stichtag : Datum) (grundwehrdiener : Bool) (a : Einsatzar
     | .vorbereitung => .betrag (rundeKaufm (betrag (einsatzSatz a g) r) 2)
 
 /-- Die Reihenfolge der Sätze: Offiziere vor Unteroffizieren vor Rekruten und Chargen, lit. a nie weniger als lit. b und c.
-    @key 10001214/p3/abs2 -/
+    @key 20001214/p3/abs2 -/
 theorem einsatzsatz_ordnung (a : Einsatzart) (g : Gruppe) :
     einsatzSatz a .rekrutenChargen < einsatzSatz a .unteroffiziere ∧
     einsatzSatz a .unteroffiziere < einsatzSatz a .offiziere ∧
@@ -151,7 +163,7 @@ inductive Status where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1: Hundertsatz der Monatsprämie.
-    @key 10001214/p6/abs1 -/
+    @key 20001214/p6/abs1 -/
 def praemienSatz : Status → Nat
   | .ausbildungsdienst m => if m ≤ 12 then 3299 else 4823
   | .zeitsoldat => 3299
@@ -160,7 +172,7 @@ def praemienSatz : Status → Nat
 def beginnPraemien : Datum := ⟨2011, 1, 1⟩
 
 /-- § 6 Abs 1: Monatsprämie.
-    @key 10001214/p6/abs1 -/
+    @key 20001214/p6/abs1 -/
 def monatspraemie (stichtag : Datum) (s : Status) (r : Nat) : Leistung :=
   if lt stichtag beginnPraemien then .fruehereFassung else .betrag (betrag (praemienSatz s) r)
 
@@ -172,7 +184,7 @@ inductive Ausbildung where
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1a: Ausbildungsprämie je Kalendermonat, nur im Ausbildungsdienst ab dem 13. Monat.
-    @key 10001214/p6/abs1a -/
+    @key 20001214/p6/abs1a -/
 def ausbildungspraemie (stichtag : Datum) (s : Status) (a : Ausbildung) (r : Nat) : Leistung :=
   if lt stichtag beginnPraemien then .fruehereFassung
   else match s, a with
@@ -189,7 +201,7 @@ def sonnOderFeiertag (d : Datum) : Bool := wochentag d == 6 || ARG.Feiertage.ist
 
 /-- § 6 Abs 1b: Journaldienstvergütung je Journaldienst, Beginn und Ende als Tage. Z 2 gilt, wenn er an einem Sonn- oder Feiertag
     beginnt oder endet, sonst Z 1.
-    @key 10001214/p6/abs1b -/
+    @key 20001214/p6/abs1b -/
 def journaldienstverguetung (s : Status) (beginn ende : Datum) (r : Nat) : Leistung :=
   if lt beginn beginnPraemien then .fruehereFassung
   else match s with
@@ -210,7 +222,9 @@ theorem journaldienst_beispiele :
 /-! ## § 6 Abs 4 und 5: Erstattung bei vorzeitigem Ende des Ausbildungsdienstes -/
 
 /-- Ablauf des `n`-ten Monats der Wehrdienstleistung (Lesart 3). -/
-def ablauf (beginn : Datum) (n : Nat) : Datum := vortag (plusMonate beginn n)
+def ablauf (beginn : Datum) (n : Nat) : Datum :=
+  let z := plusMonate beginn n
+  if z.tag < beginn.tag then z else vortag z
 
 /-- § 6 Abs 5: die Ausnahmen. -/
 inductive Grund where
@@ -222,7 +236,7 @@ inductive Grund where
 
 /-- § 6 Abs 4 Z 2: Faktor (in Hundertstel) nach dem Ende `ende`; `100` ist der Fall der Z 1 (vor Ablauf des sechsten Monats),
     `none` kein Fall des Abs 4 (nicht vor Ablauf des zwölften Monats).
-    @key 10001214/p6/abs4/z2 -/
+    @key 20001214/p6/abs4/z2 -/
 def faktor (beginn ende : Datum) : Option Nat :=
   if lt ende (ablauf beginn 6) then some 100
   else if le ende (ablauf beginn 7) then some 86
@@ -234,33 +248,36 @@ def faktor (beginn ende : Datum) : Option Nat :=
   else none
 
 /-- § 6 Abs 4 Z 1: eine vollständig angefallene Monatsprämie von 28,58 vH.
-    @key 10001214/p6/abs4/z1 -/
+    @key 20001214/p6/abs4/z1 -/
 def rueckSatzJePraemie (r : Nat) : Nat := betrag 2858 r
 
 /-- § 6 Abs 4 und 5: Erstattungsbetrag. Bei Ende vor Ablauf des sechsten Monats sind `volle` die vollständig angefallenen
     Monatsprämien und `teilTage` von `monatsTage` die angefallene Teilprämie; sonst zählt der fiktive Betrag aus sechs
     Prämien (Lesart 2). `.kein`: Ausnahme des Abs 5 oder kein Fall des Abs 4. Der Betrag ist wie ein Übergenuss
     hereinzubringen (§ 6 Abs 4 Z 3).
-    @key 10001214/p6/abs4
-    @key 10001214/p6/abs5 -/
+    @key 20001214/p6/abs4
+    @key 20001214/p6/abs5 -/
 def erstattung (beginn ende : Datum) (grund : Grund) (volle teilTage monatsTage r : Nat) : Leistung :=
   if lt beginn beginnPraemien then .fruehereFassung
   else if grund ≠ .sonstig then .kein
   else match faktor beginn ende with
     | none => .kein
     | some f =>
-      if f = 100 then
-        .betrag (min volle 6 * rueckSatzJePraemie r + if volle < 6 then anteil (rueckSatzJePraemie r) teilTage monatsTage else 0)
-      else .betrag (rundeKaufm (6 * rueckSatzJePraemie r * f) 100)
+      let nachZ1 := min volle 6 * rueckSatzJePraemie r +
+        if volle < 6 then anteil (rueckSatzJePraemie r) teilTage monatsTage else 0
+      .betrag (rundeKaufm (nachZ1 * f) 100)
 
 /-- § 6 Abs 4: Beginn 1. 3. 2027. Der sechste Monat läuft am 31. 8. 2027 ab: Ende am 30. 8. ist Z 1, Ende am 31. 8. fällt
     unter „bis zum Ablauf des 7. Monates“ (86 vH). Der zwölfte Monat läuft am 29. 2. 2028 ab: am 28. 2. noch 14 vH, am
     29. 2. kein Fall.
-    @key 10001214/p6/abs4 -/
+    @key 20001214/p6/abs4 -/
 theorem zwoelfter_monat_grenze :
     faktor ⟨2027, 3, 1⟩ ⟨2027, 8, 30⟩ = some 100 ∧ faktor ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = some 86 ∧
     faktor ⟨2027, 3, 1⟩ ⟨2027, 9, 30⟩ = some 86 ∧ faktor ⟨2027, 3, 1⟩ ⟨2027, 10, 1⟩ = some 71 ∧
     faktor ⟨2027, 3, 1⟩ ⟨2028, 2, 28⟩ = some 14 ∧ faktor ⟨2027, 3, 1⟩ ⟨2028, 2, 29⟩ = none := by decide
+
+/-- § 6 Abs 4: Beginn am 31. 8. 2027: der sechste Monat läuft am 29. 2. 2028 ab. -/
+theorem ablauf_monatsende : ablauf ⟨2027, 8, 31⟩ 6 = ⟨2028, 2, 29⟩ ∧ faktor ⟨2027, 8, 31⟩ ⟨2028, 2, 28⟩ = some 100 := by decide
 
 /-- § 6 Abs 4 und 5 an Zahlen (Bezugsansatz 2026): nach drei vollen Prämien und 15 von 30 Tagen; im neunten Monat 57 vH von
     sechs Prämien; bei Geburt nichts. -/
@@ -278,7 +295,7 @@ theorem erstattung_kleiner_als_praemien (r : Nat) :
 /-! ## § 9a: Milizprämie -/
 
 /-- § 9a: Hundertsatz der Milizprämie eines Kalendermonats.
-    @key 10001214/p9a -/
+    @key 20001214/p9a -/
 def milizSatz : Gruppe → Nat
   | .rekrutenChargen => 1434
   | .unteroffiziere => 1836
@@ -286,7 +303,7 @@ def milizSatz : Gruppe → Nat
 
 /-- § 9a: Milizprämie für `tage` von `monatsTage` eines Monats (§ 54 Abs 2). `imEinsatz`: Heranziehung zu einem Einsatz
     nach § 2 Abs 1 lit. a bis c WG 2001 oder dessen unmittelbare Vorbereitung.
-    @key 10001214/p9a -/
+    @key 20001214/p9a -/
 def milizpraemie (stichtag : Datum) (g : Gruppe) (imEinsatz : Bool) (tage monatsTage r : Nat) : Leistung :=
   if lt stichtag ⟨2021, 8, 1⟩ then .fruehereFassung
   else if imEinsatz then .kein
@@ -295,7 +312,7 @@ def milizpraemie (stichtag : Datum) (g : Gruppe) (imEinsatz : Bool) (tage monats
 /-- Verordnung BGBl. II Nr. 220/2026: Die Hundertsätze der §§ 3 Abs 2, 6, 9a ergeben die festgestellten Beträge
     (Einsatzmonatsgeld, Monats- und Ausbildungsprämie, Milizprämie). -/
 theorem verordnung_2026_nachgerechnet :
-    betrag (einsatzSatz .litA .rekrutenChargen) 352235 = 259738 ∧ betrag (einsatzSatz .litA .unteroffiziere) 352235 = 314335 ∧
+    betrag (einsatzSatz .litA .rekrutenChargen) 352235 = 259738 ∧ betrag (einsatzSatz .litA .offiziere) 352235 = 387177 ∧ betrag (einsatzSatz .litA .unteroffiziere) 352235 = 314335 ∧
     betrag (einsatzSatz .litBC .rekrutenChargen) 352235 = 239731 ∧ betrag (einsatzSatz .litBC .unteroffiziere) 352235 = 285240 ∧
     betrag (einsatzSatz .litBC .offiziere) 352235 = 350756 ∧
     betrag (praemienSatz .zeitsoldat) 352235 = 116202 ∧ betrag (praemienSatz (.ausbildungsdienst 13)) 352235 = 169883 ∧
@@ -311,27 +328,32 @@ structure Uebung where
   tage : Nat
   deriving DecidableEq, Repr
 
-/-- § 61 Abs 20: Tage der Übungen ab 1. 1. 2020, die für die Vergütung zählen; sie zählen nur, wenn ab 1. 9. 2024 Übungen von
-    zusammen mindestens fünf Tagen geleistet wurden (Lesart 5). Eine Übung zählt nach ihrem Beginn.
-    @key 10001214/p61/abs20 -/
+/-- Tage einer Übung, die am oder nach `ab` liegen (Übungstage aufeinanderfolgend, Lesart 6). -/
+def tageAb (ab : Datum) (u : Uebung) : Nat :=
+  if le ab u.beginn then u.tage
+  else if lt u.beginn ⟨2000, 1, 1⟩ then 0
+  else u.beginn.toTag + u.tage - ab.toTag |> min u.tage
+
+/-- § 61 Abs 20: Tage ab 1. 1. 2020, die für die Vergütung zählen; sie zählen nur, wenn ab 1. 9. 2024 Übungstage von
+    zusammen mindestens fünf geleistet wurden (Lesart 5).
+    @key 20001214/p61/abs20 -/
 def anrechenbareTage (uebungen : List Uebung) : Nat :=
-  let neu := (uebungen.filter fun u => le ⟨2024, 9, 1⟩ u.beginn).map Uebung.tage |>.sum
-  if neu < 5 then 0 else ((uebungen.filter fun u => le ⟨2020, 1, 1⟩ u.beginn).map Uebung.tage).sum
+  if (uebungen.map (tageAb ⟨2024, 9, 1⟩)).sum < 5 then 0 else (uebungen.map (tageAb ⟨2020, 1, 1⟩)).sum
 
 /-- § 9b Satz 2 und 3: 3,31 vH des Bezugsansatzes zum Antrag je anrechenbarem Tag, höchstens die Kosten der Maßnahme.
-    @key 10001214/p9b/satz2
-    @key 10001214/p9b/satz3 -/
+    @key 20001214/p9b/t1/satz2
+    @key 20001214/p9b/t1/satz3 -/
 def verguetung (uebungen : List Uebung) (kosten rBeiAntrag : Nat) : Nat :=
-  min kosten (rundeKaufm (331 * rBeiAntrag * anrechenbareTage uebungen) 10000)
+  min kosten (betrag 331 rBeiAntrag * anrechenbareTage uebungen)
 
 /-- § 9b Satz 4: letzter Tag der Antragsfrist, sechs Monate nach Abschluss der Maßnahme. Ob § 33 Abs 2 AVG oder Art 5 EuFrÜb
     verschiebt, ist nicht entschieden (`Grundlagen.Fristende.endeAvgOderArt5`).
-    @key 10001214/p9b/satz4 -/
+    @key 20001214/p9b/t1/satz4 -/
 def antragsEnde (abschluss : Datum) : Ende := endeAvgOderArt5 (plusMonate abschluss 6)
 
 /-- § 9b Satz 5: Ende des Anspruchs, „Ablauf des vierten Jahres nach dem letzten Tag“. Zwei Lesarten: vier Jahre ab dem Tag
     (`jahrestag`) oder das Ende des vierten folgenden Kalenderjahres (`kalenderjahr`).
-    @key 10001214/p9b/satz5 -/
+    @key 20001214/p9b/t1/satz5 -/
 structure AnspruchsEnde where
   jahrestag : Datum
   kalenderjahr : Datum
@@ -341,7 +363,7 @@ def anspruchsEnde (letzterTag : Datum) : AnspruchsEnde :=
   { jahrestag := plusJahre letzterTag 4, kalenderjahr := ⟨letzterTag.jahr + 4, 12, 31⟩ }
 
 /-- § 9b Satz 5: Ist ein Antrag am Tag `antrag` noch vom Anspruch erfasst? Offen zwischen den beiden Lesarten.
-    @key 10001214/p9b/satz5 -/
+    @key 20001214/p9b/t1/satz5 -/
 def anspruchOffen (letzterTag antrag : Datum) : Wertung :=
   if le antrag (anspruchsEnde letzterTag).jahrestag then .ja
   else if lt (anspruchsEnde letzterTag).kalenderjahr antrag then .nein
@@ -349,7 +371,7 @@ def anspruchOffen (letzterTag antrag : Datum) : Wertung :=
 
 /-- § 9b Satz 1: Anspruch auf Antrag für eine zivile Ausbildung, Fortbildung oder Umschulung, und Satz 4 und 5: die Fristen.
     `maszZivil`: die Maßnahme ist eine solche nach § 1 Abs 1 zweiter Satz MilBFG 2004 (Wertung).
-    @key 10001214/p9b/satz1 -/
+    @key 20001214/p9b/t1/satz1 -/
 def anspruch (antrag abschluss letzterTag : Datum) (maszZivil : Wertung) (uebungen : List Uebung) : Wertung :=
   if lt antrag ⟨2024, 9, 1⟩ then .nein
   else if anrechenbareTage uebungen = 0 then .nein
@@ -359,8 +381,8 @@ def anspruch (antrag abschluss letzterTag : Datum) (maszZivil : Wertung) (uebung
 theorem fuenf_tage_grenze :
     anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 4⟩] = 0 ∧
     anrechenbareTage [⟨⟨2021, 5, 3⟩, 12⟩, ⟨⟨2024, 10, 7⟩, 5⟩] = 17 ∧
-    anrechenbareTage [⟨⟨2019, 12, 30⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = 5 ∧
-    anrechenbareTage [⟨⟨2024, 8, 31⟩, 10⟩] = 0 := by decide
+    anrechenbareTage [⟨⟨2019, 12, 30⟩, 12⟩, ⟨⟨2024, 9, 1⟩, 5⟩] = 15 ∧
+    anrechenbareTage [⟨⟨2024, 8, 31⟩, 10⟩] = 10 ∧ anrechenbareTage [⟨⟨2024, 8, 27⟩, 9⟩] = 0 := by decide
 
 /-- § 9b Satz 3: nie mehr als die Kosten. -/
 theorem verguetung_hoechstens_kosten (u : List Uebung) (k r : Nat) : verguetung u k r ≤ k := Nat.min_le_left _ _
