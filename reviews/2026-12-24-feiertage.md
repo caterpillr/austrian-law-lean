@@ -71,3 +71,7 @@ Eigene Module samt Fragen mit `--wfail` gebaut, Quellenprüfungen grün. Mutatio
 Definitionen: Feiertagsmodul (`inGeltung`, `giltFuer`, `bekanntgabe`, `folge`) 33 Mutanten, 27 getötet, 1 überlebt, 5 ungültig;
 Vergleichsmodul (`Antwort.ofBool`, `zaehlt`) 33 Mutanten, alle getötet. Vor den Fixes: Feiertagsmodul 101 Mutanten (96 getötet, 3 gleichwertig,
 2 ungültig), Vergleichsmodul 88, alle getötet.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `3af4a9397`: alle Spalten 0, auch die Negativkontrollen liefen mit und sind grün.
