@@ -32,6 +32,20 @@ Geltungsbereich (siehe `GSG/Spende.lean`), nicht zu §§ 28 und 35. `Justiz` nac
 G 49/2016), die das Gesetz nur im Wortlaut des § 57b Arzneimittelgesetz nennen. Zu den Strafen gibt es
 damit keine Rechtsprechung im Abruf; die Anwendungen unten sind Anwendung des Wortlauts.
 
+Zu getilgten Verwaltungsstrafen bei einer Entziehung (für diese Frage abgefragt am 24. Dezember 2026, `Vwgh`: Norm ‚VStG § 55‘
+mit Suchwort ‚Entziehung‘, 4 Treffer; Suchworte ‚getilgte Verwaltungsstrafen Entziehung Gewerbeberechtigung‘, 9 Treffer; nicht
+alle Treffer gelesen):
+
+* VwGH 30. Juni 1999, 97/03/0374 (ECLI:AT:VWGH:1999:1997030374.X00), Taxikonzession, und VwGH 9. April 2013, 2012/04/0151
+  (ECLI:AT:VWGH:2013:2012040151.X00), § 87 Abs 1 Z 3 GewO 1994: Bei der Prüfung der Zuverlässigkeit dürfen auch getilgte
+  Strafen berücksichtigt werden. Nach der Entscheidung von 2013 ergibt sich die fehlende Zuverlässigkeit dann aber nicht
+  zwingend aus den Bestrafungen.
+* VwGH 21. Februar 2022, Ra 2022/03/0038 (ECLI:AT:VWGH:2022:RA2022030038.L00), Güterbeförderung: nennt die zwingende
+  Rechtsvermutung der Unzuverlässigkeit bei nicht getilgten schweren Verstößen; über getilgte Strafen wurde dort nicht entschieden.
+
+Alle drei betreffen eine Prüfung der Zuverlässigkeit, nicht § 28 Abs 1 Z 4 GSG, der eine Zahl von Bestrafungen nennt. Ob eine
+getilgte Strafe dort mitzählt, ist in den gelesenen Texten nicht entschieden. Das Modell bleibt bei `offen`.
+
 Lesart des Schlusssatzes von § 35 Abs 2: Der Satz steht am Ende des Abs 2, nennt aber eine Tat „gemäß Abs. 1“. Das Modell liest
 ihn wie in `BSG/Strafen.lean`: Eine Tat nach Abs 1 bekommt den höheren Rahmen bei schwerwiegender Gefahr oder bei zweiter
 Vorstrafe nach Abs 1.

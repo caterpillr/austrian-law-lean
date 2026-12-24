@@ -37,6 +37,12 @@ Abgefragt am 24. Dezember 2026: `Justiz` (Suchworte ‚Blutsicherheitsgesetz‘)
 ‚BSG 1999 § 8‘: keine Treffer. Zu §§ 20 bis 22 gibt
 es damit keine Rechtsprechung im Abruf. Die Anwendungen unten sind Anwendung des Wortlauts.
 
+Zu getilgten Verwaltungsstrafen bei einer Entziehung sind drei Entscheidungen des VwGH zur Zuverlässigkeit gelesen (Abfrage und
+Fundstellen im Dateikopf von `GSG/Strafen.lean`). Nach denen von 1999 und 2013 dürfen getilgte Strafen bei einer Prüfung der
+Zuverlässigkeit berücksichtigt werden; nach der von 2013 folgt die fehlende Zuverlässigkeit dann aber nicht zwingend. Für
+Entziehungsgründe wie § 20 Z 3 und 4, die eine Zahl von Bestrafungen nennen, entscheiden die gelesenen Texte die Frage nicht.
+Wo es wegen älterer Strafen darauf ankommen kann, bleibt das Modell bei `offen`.
+
 Lesart zu § 22 Abs 2 (Schluss): Der Satz steht am Ende des Abs 2, nennt aber ausdrücklich Taten „gemäß Abs. 1“. Das Modell
 liest ihn so, dass eine Tat nach Abs 1 bei schwerwiegender Gefahr oder bei zweiter Vorstrafe nach Abs 1 den höheren Rahmen
 des Abs 2 bekommt. Die Materialien sind nicht gelesen.
