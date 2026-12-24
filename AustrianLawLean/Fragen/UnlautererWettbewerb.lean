@@ -33,7 +33,7 @@ theorem frage_verkaeufer :
   decide
 
 open UWG.HaftungUndFristen in
-/-- **Frage:** Am 4. März 2026 erschien ein irreführendes Inserat eines Konkurrenten, am 12. März habe ich es gesehen. Kann ich im Oktober noch auf Unterlassung klagen? **Antwort:** Nein, nicht wegen dieses Inserats. Ab Kenntnis haben Sie sechs Monate, hier bis Montag, 14. September 2026 (§ 20 Abs 1 UWG). Steht die Werbung aber noch auf der Website, läuft die Frist nicht, solange der Konkurrent sie entfernen kann (§ 20 Abs 2). -/
+/-- **Frage:** Am 4. März 2026 erschien ein irreführendes Zeitungsinserat eines Konkurrenten, am 12. März habe ich es gesehen. Kann ich im Oktober noch auf Unterlassung klagen? **Antwort:** Nein, nicht wegen dieses Inserats in der Zeitung. Ab Kenntnis haben Sie sechs Monate, hier bis Montag, 14. September 2026 (§ 20 Abs 1 UWG). Steht die Werbung aber noch auf der Website, läuft die Frist nicht, solange der Konkurrent sie entfernen kann (§ 20 Abs 2). -/
 theorem frage_zu_spaet :
     let v : Grundlagen.Datum := ⟨2026, 3, 4⟩; let k := some (⟨2026, 3, 12⟩ : Grundlagen.Datum)
     unterlassungRechtzeitig v k .einmalig false ⟨2026, 9, 14⟩ = some .ja ∧ unterlassungRechtzeitig v k .einmalig false ⟨2026, 10, 1⟩ = some .nein ∧ unterlassungRechtzeitig v k (.dauertAn .ja) false ⟨2026, 10, 1⟩ = some .ja := by
@@ -52,9 +52,9 @@ theorem frage_urteil_in_der_zeitung :
   decide
 
 open UWG.Strafbestimmungen StGB.Korruption in
-/-- **Frage:** Ein Hersteller zahlt den Verkäufern im Elektromarkt heimlich Prämien, damit sie seine Geräte empfehlen. Ist das strafbar? **Antwort:** Ja, das ist im Modell Bestechung nach § 10 UWG, für den Hersteller und für die Verkäufer. Ein übliches kleines Trinkgeld ist es nicht. Geht es um eine pflichtwidrige Rechtshandlung, gilt statt § 10 UWG der strengere § 309 StGB. -/
+/-- **Frage:** Ein Hersteller zahlt den Verkäufern im Elektromarkt heimlich Prämien, damit sie seine Geräte empfehlen. Ist das strafbar? **Antwort:** Ja, wenn die Verkäufer die Kunden dafür unsachlich beraten sollen: Dann ist es Bestechung nach § 10 UWG, für den Hersteller und für die Verkäufer. Ein Verkaufswettbewerb, der nur zu mehr Einsatz anspornt, reicht nicht (OGH 4 Ob 252/18i), übliches Trinkgeld auch nicht. Geht es um eine pflichtwidrige Rechtshandlung, gilt statt § 10 UWG der strengere § 309 StGB. -/
 theorem frage_heimliche_praemie :
-    heimlichePraemie.strafbar = .ja ∧ { heimlichePraemie with sozialUeblich := .ja }.strafbar = .nein ∧ { heimlichePraemie with nach309 := muster309 }.strafbar = .nein := by
+    heimlichePraemie.strafbar = .ja ∧ { heimlichePraemie with unlautereBevorzugung := .nein }.strafbar = .nein ∧ { heimlichePraemie with sozialUeblich := .ja }.strafbar = .nein ∧ { heimlichePraemie with nach309 := muster309 }.strafbar = .nein := by
   decide
 
 end AustrianLawLean.Fragen.UnlautererWettbewerb

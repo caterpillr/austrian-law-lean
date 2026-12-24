@@ -24,6 +24,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz): § 4 2, § 5 0, § 6 8, § 8 17
 * **OGH RS0078671:** § 6 Abs 1 ‚bezieht sich nur auf solche Warenbezeichnungen, die äußerlich eine Herkunftsangabe enthalten‘. **RS0078420:** Eine Herkunftsangabe wird erst zur Gattungsangabe, wenn ‚nur noch ein ganz unbeträchtlicher Teil‘ in ihr einen Hinweis auf die Herkunft sieht; das muss der Verletzer beweisen.
 * **OGH RS0115352:** § 8 lässt nur den Wettbewerbszweck wegfallen; ‚Alle übrigen Tatbestandsmerkmale‘ bleiben nötig.
 * **OGH RS0132506:** ‚Übliche Vorteilsgewährungen geringen Umfangs‘ erfüllen § 10 nicht. **RS0132503:** Auch bei größeren Zuwendungen kommt es darauf an, ob eine unlautere Bevorzugung angestrebt ist. **RS0079551:** Sie muss nicht eintreten.
+* **OGH 4 Ob 252/18i** vom 29. Jänner 2019 (Volltext gelesen): Ein Verkaufswettbewerb mit Preisen für Mitarbeiter von Reisebüros, die ohnehin für den Veranstalter vermitteln, reicht für § 10 nicht. Aus dem Ansporn allein ‚lässt sich die für § 10 UWG erforderliche unlautere Bevorzugung aber noch nicht ableiten‘; der Kläger muss sie behaupten und beweisen. Unlauter wäre es, die Kunden deshalb unsachlich zu beraten.
 * **OGH RS0079570:** § 10 ist auch erfüllt, wenn der Chef des Bestochenen Bescheid weiß oder einverstanden ist.
 * **OGH RS0128236 (12 Os 38/12y):** Für den Zweck des Wettbewerbs genügt es, ‚nicht eigenen, sondern fremden Wettbewerb zu fördern‘.
 * **OGH RS0079600:** § 11 Abs 1 trifft nur Verrat während des Dienstverhältnisses. Danach kommt Abs 2 in Betracht, wenn der Beschäftigte die Kenntnis durch eine eigene rechts- oder sittenwidrige Handlung erlangt hat.
@@ -150,13 +151,13 @@ def Zuwendung.subsidiaer (z : Zuwendung) : Wertung :=
 def Zuwendung.strafbar (z : Zuwendung) : Wertung :=
   und z.wettbewerb (und z.bediensteter (und z.unlautereBevorzugung (und (nicht z.sozialUeblich) (nicht z.subsidiaer))))
 
-/-- Ein Hersteller zahlt Verkäufern eines Händlers heimlich Prämien, damit sie Kunden seine Ware empfehlen. Eine pflichtwidrige Rechtshandlung im Sinn des § 309 StGB ist das hier nicht. -/
+/-- Ein Hersteller zahlt Verkäufern eines Händlers heimlich Prämien, damit sie Kunden unsachlich zu seiner Ware raten. Eine pflichtwidrige Rechtshandlung im Sinn des § 309 StGB ist das hier nicht. -/
 def heimlichePraemie : Zuwendung := ⟨.ja, .ja, .ja, .nein, { muster309 with rechtshandlung := .nein }, .nein⟩
 
-/-- Die heimliche Prämie ist nach § 10 UWG strafbar. Lässt sich ein Einkäufer für einen pflichtwidrigen Vertrag bezahlen, gilt § 309 StGB und § 10 UWG tritt zurück. Trinkgeld ist nicht strafbar. -/
+/-- Die heimliche Prämie ist nach § 10 UWG strafbar. Lässt sich ein Einkäufer für einen pflichtwidrigen Vertrag bezahlen, gilt § 309 StGB und § 10 UWG tritt zurück. Trinkgeld ist nicht strafbar, ein Verkaufswettbewerb ohne unsachliche Beratung auch nicht. -/
 theorem uwg_bestechung_tritt_zurueck :
     heimlichePraemie.strafbar = .ja ∧ { heimlichePraemie with nach309 := muster309 }.strafbar = .nein ∧ { heimlichePraemie with nach309 := { muster309 with pflichtwidrig := .offen } }.strafbar = .offen ∧ { heimlichePraemie with andereStrafe := .ja }.strafbar = .nein ∧
-    { heimlichePraemie with sozialUeblich := .ja }.strafbar = .nein ∧ { heimlichePraemie with unlautereBevorzugung := .nein }.strafbar = .nein ∧ { heimlichePraemie with bediensteter := .nein }.strafbar = .nein ∧ { heimlichePraemie with wettbewerb := .nein }.strafbar = .nein := by
+    { heimlichePraemie with sozialUeblich := .ja }.strafbar = .nein ∧ { heimlichePraemie with unlautereBevorzugung := .nein }.strafbar = .nein ∧ { heimlichePraemie with unlautereBevorzugung := .offen }.strafbar = .offen ∧ { heimlichePraemie with bediensteter := .nein }.strafbar = .nein ∧ { heimlichePraemie with wettbewerb := .nein }.strafbar = .nein := by
   decide
 
 /-! ## Geheimnisverrat und Vorlagen (§§ 11 und 12) -/

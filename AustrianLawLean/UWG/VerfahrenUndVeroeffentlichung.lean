@@ -74,7 +74,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 21 10, § 24 63, § 25 127, § 26 0 (
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 21, 24, 25 Abs 3 bis 7, 26 UWG, OGH RS0005170, RS0005172, RS0080049, RS0079737, RS0079596, RS0079971, RS0079969, RS0079985, RS0079974, OLG Wien RW0001011 (einstweilige Verfügung ohne Gefahr, Urteilsveröffentlichung mit Fristen und Kosten, Gebot an Medien, Ausschluss der Öffentlichkeit) | `uwg_verfuegung_ohne_gefahr`, `uwg_urteil_veroeffentlichen`, `uwg_anderer_text`, `uwg_kosten_vorauszahlen`, `uwg_frist_angehalten`, `uwg_kosten_abrechnen`, `uwg_medium_muss_drucken`, `uwg_gebot_an_verlag`, `uwg_oeffentlichkeit`
+-- Modultabelle: §§ 21, 24, 25 Abs 3 bis 7, 26 UWG, OGH RS0005170, RS0005172, RS0080049, RS0079737, RS0079596, RS0079971, RS0079969, RS0079985, RS0079974, OLG Wien RW0001011 (einstweilige Verfügung ohne Gefahr, Urteilsveröffentlichung mit Fristen und Kosten, Gebot an Medien, Ausschluss der Öffentlichkeit) | `uwg_verfuegung_ohne_gefahr`, `uwg_urteil_veroeffentlichen`, `uwg_anderer_text`, `uwg_kosten_vorauszahlen`, `uwg_frist_angehalten`, `uwg_frist_grenzfaelle`, `uwg_kosten_abrechnen`, `uwg_medium_muss_drucken`, `uwg_gebot_an_verlag`, `uwg_oeffentlichkeit`
 
 namespace AustrianLawLean.UWG.VerfahrenUndVeroeffentlichung
 
@@ -190,6 +190,14 @@ theorem uwg_frist_angehalten :
     let e : Datum := ⟨2026, 6, 30⟩; let h : Option (Datum × Datum) := some (⟨2026, 6, 1⟩, ⟨2026, 6, 15⟩)
     rechtzeitigBeauftragt e none ⟨2026, 6, 30⟩ = some .ja ∧ rechtzeitigBeauftragt e none ⟨2026, 7, 1⟩ = some .nein ∧ rechtzeitigBeauftragt e h ⟨2026, 7, 14⟩ = some .ja ∧ rechtzeitigBeauftragt e h ⟨2026, 7, 15⟩ = some .offen ∧ rechtzeitigBeauftragt e h ⟨2026, 7, 16⟩ = some .nein ∧
     rechtzeitigBeauftragt e (some (⟨2026, 7, 1⟩, ⟨2026, 7, 15⟩)) ⟨2026, 7, 14⟩ = none ∧ rechtzeitigBeauftragt e (some (⟨2026, 6, 30⟩, ⟨2026, 7, 2⟩)) ⟨2026, 7, 2⟩ = some .ja ∧ rechtzeitigBeauftragt e (some (⟨2026, 6, 15⟩, ⟨2026, 6, 1⟩)) ⟨2026, 6, 30⟩ = none := by
+  decide
+
+/-- Wird der Antrag noch am selben Tag erledigt, kommt kein Tag dazu. Endet die Frist am Karfreitag, 3. April 2026, ist der Dienstag nach Ostern `offen`. -/
+theorem uwg_frist_grenzfaelle :
+    rechtzeitigBeauftragt ⟨2026, 6, 30⟩ (some (⟨2026, 6, 15⟩, ⟨2026, 6, 15⟩)) ⟨2026, 6, 30⟩ = some .ja ∧
+    rechtzeitigBeauftragt ⟨2026, 4, 3⟩ none ⟨2026, 4, 3⟩ = some .ja ∧ rechtzeitigBeauftragt ⟨2026, 4, 3⟩ none ⟨2026, 4, 7⟩ = some .offen ∧ rechtzeitigBeauftragt ⟨2026, 4, 3⟩ none ⟨2026, 4, 8⟩ = some .nein ∧
+    rechtzeitigBeauftragt ⟨2026, 3, 20⟩ (some (⟨2026, 3, 2⟩, ⟨2026, 3, 16⟩)) ⟨2026, 4, 3⟩ = some .ja ∧ rechtzeitigBeauftragt ⟨2026, 3, 20⟩ (some (⟨2026, 3, 2⟩, ⟨2026, 3, 16⟩)) ⟨2026, 4, 7⟩ = some .offen ∧
+    andererText ⟨2026, 2, 10⟩ ⟨2026, 3, 6⟩ ⟨2026, 4, 3⟩ = some .beschlussErstgericht ∧ andererText ⟨2026, 2, 10⟩ ⟨2026, 3, 6⟩ ⟨2026, 4, 7⟩ = some .offen ∧ andererText ⟨2026, 2, 10⟩ ⟨2026, 3, 6⟩ ⟨2026, 4, 8⟩ = some .verspaetet := by
   decide
 
 /-- § 25 Abs 6 Satz 1 und 5: Wie viel zahlt der Gewinner nach der Veröffentlichung zurück, und wie viel schuldet ihm der Gegner noch? Zinsen kommen dazu. Beträge in Cent.

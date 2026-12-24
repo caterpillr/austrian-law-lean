@@ -278,7 +278,7 @@ def verjaehrung (verletzung : Datum) (kenntnis : Option Datum) (dauertAn : Bool)
 theorem uwg_geheimnis_verjaehrung :
     let v : Datum := ⟨2021, 2, 1⟩
     verjaehrung v (some ⟨2023, 3, 10⟩) false ⟨2026, 3, 10⟩ = some .ja ∧ verjaehrung v (some ⟨2023, 3, 10⟩) false ⟨2026, 3, 11⟩ = some .nein ∧ verjaehrung v (some ⟨2023, 3, 10⟩) true ⟨2026, 3, 11⟩ = some .offen ∧ verjaehrung v none false ⟨2027, 2, 1⟩ = some .ja ∧ verjaehrung v none false ⟨2027, 2, 2⟩ = some .nein ∧ verjaehrung v (some ⟨2025, 1, 7⟩) false ⟨2027, 2, 2⟩ = some .nein ∧
-    verjaehrung v (some ⟨2023, 3, 14⟩) false ⟨2026, 3, 16⟩ = some .ja ∧ verjaehrung v (some ⟨2023, 3, 14⟩) false ⟨2026, 3, 17⟩ = some .nein ∧ verjaehrung v (some ⟨2023, 4, 3⟩) false ⟨2026, 4, 7⟩ = some .offen ∧
+    verjaehrung v (some ⟨2023, 3, 14⟩) false ⟨2026, 3, 16⟩ = some .ja ∧ verjaehrung v (some ⟨2023, 3, 14⟩) false ⟨2026, 3, 17⟩ = some .nein ∧ verjaehrung v (some ⟨2023, 4, 3⟩) false ⟨2026, 4, 7⟩ = some .offen ∧ verjaehrung ⟨2020, 4, 3⟩ none false ⟨2026, 4, 7⟩ = some .offen ∧
     verjaehrung ⟨2019, 1, 28⟩ none false ⟨2020, 1, 7⟩ = none ∧ verjaehrung ⟨2019, 1, 29⟩ none false ⟨2020, 1, 7⟩ = some .ja ∧ verjaehrung v (some ⟨2021, 1, 31⟩) false ⟨2022, 1, 10⟩ = none ∧ verjaehrung v (some v) false v = some .ja ∧ verjaehrung v none false ⟨2021, 1, 31⟩ = none := by
   decide
 
@@ -317,17 +317,23 @@ inductive Aktenteil where
   | geheimerTeil
   deriving DecidableEq, Repr
 
-/-- § 26h Abs 2 und 3: Darf der Gegner diesen Teil sehen? Den geheimen nur, wenn das Gericht auf seinen begründeten Antrag die Offenlegung aufträgt. Das kann es, wenn er die Kenntnis für seine Rechtsverfolgung oder Verteidigung braucht.
-    * @key p26h/abs2/satz3-6
-    * @key p26h/abs3/satz1-2 -/
-def Aktenteil.einsicht (t : Aktenteil) (antrag : Bool) (erforderlich : Wertung) (aufgetragen : Bool) : Ausgang :=
-  match t with
-  | .zusammenfassung => .besteht
-  | .geheimerTeil => if antrag && aufgetragen && erforderlich ≠ .nein then .besteht else .ausgeschlossen
+/-- § 26h Abs 2 Satz 3 bis 6: Darf der Gegner diesen Teil sehen? Den geheimen nur, wenn das Gericht die Offenlegung aufgetragen hat (Abs 3).
+    * @key p26h/abs2/satz3-6 -/
+def Aktenteil.einsicht (t : Aktenteil) (aufgetragen : Bool) : Ausgang :=
+  if t = .zusammenfassung || aufgetragen then .besteht else .ausgeschlossen
 
-/-- Die Zusammenfassung sieht der Gegner immer, den geheimen Teil nur nach einem Auftrag des Gerichts. -/
+/-- § 26h Abs 3: Kann das Gericht die Offenlegung auftragen? `antrag`: Eine Partei hat das mit Begründung beantragt. `erforderlich`: Sie braucht die Kenntnis für ihre Rechtsverfolgung oder Verteidigung, auch gemessen am möglichen Schaden. `besteht` heißt: Das Gericht darf, der Text sagt „kann“.
+    * @key p26h/abs3/satz1-2 -/
+def offenlegungAuftragbar (antrag : Bool) (erforderlich : Wertung) : Ausgang :=
+  match antrag, erforderlich with
+  | false, _ | _, .nein => .ausgeschlossen
+  | true, .ja => .besteht
+  | true, .offen => .offen
+
+/-- Die Zusammenfassung sieht der Gegner immer, den geheimen Teil nur nach einem Auftrag des Gerichts. Diesen gibt es nur auf Antrag und nur, wenn der Gegner die Kenntnis braucht. -/
 theorem uwg_akteneinsicht :
-    Aktenteil.zusammenfassung.einsicht false .nein false = .besteht ∧ Aktenteil.geheimerTeil.einsicht false .ja false = .ausgeschlossen ∧ Aktenteil.geheimerTeil.einsicht true .ja false = .ausgeschlossen ∧ Aktenteil.geheimerTeil.einsicht true .ja true = .besteht := by
+    Aktenteil.zusammenfassung.einsicht false = .besteht ∧ Aktenteil.geheimerTeil.einsicht false = .ausgeschlossen ∧ Aktenteil.geheimerTeil.einsicht true = .besteht ∧
+    offenlegungAuftragbar true .ja = .besteht ∧ offenlegungAuftragbar true .nein = .ausgeschlossen ∧ offenlegungAuftragbar true .offen = .offen ∧ offenlegungAuftragbar false .ja = .ausgeschlossen := by
   decide
 
 /-- § 26h Abs 4 und 5: Muss jemand das Geheimnis aus dem Prozess geheim halten? `nurAusVerfahren`: Er kennt es ausschließlich daher. `rechtskraeftigFestgestellt`: Ein rechtskräftiges Urteil sagt, dass es keines ist oder dass die Information inzwischen allgemein bekannt ist.

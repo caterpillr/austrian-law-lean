@@ -27,7 +27,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 * **OGH RS0079809:** Diese rechtliche Möglichkeit muss sich »aus dem Wesen des Rechtsverhältnisses zum Dritten« ergeben. Der Unternehmer muss seine Verträge nicht so gestalten, dass er Einfluss bekommt.
 * **OGH RS0115631:** Die Handlung muss »in den gewerblichen Tätigkeitsbereich des Unternehmensinhabers« fallen.
 * **OGH RS0079924:** Dass der Verstoß dem Unternehmen nützt, »reicht für sich allein in der Regel zur Begründung einer Haftung nach § 18 UWG nicht aus.«
-* **OGH RS0143750** (4 Ob 76/25t vom 26. März 2026): Eine Muttergesellschaft haftet nicht schon wegen der Beteiligung; es ist »auch zu fragen, ob „im Betrieb ihres Unternehmens“ gehandelt wurde.«
+* **OGH RS0143750** (4 Ob 76/25t vom 26. März 2026): Volltext gelesen. Eine Muttergesellschaft haftet nicht schon wegen der Beteiligung und auch nicht, weil sie Marken und Domains zur Verfügung stellt; es ist »auch zu fragen, ob „im Betrieb ihres Unternehmens“ gehandelt wurde.«
 * **OGH RS0143752** (4 Ob 76/25t): Inhaber ist, wer »das Unternehmen kraft eigenen Rechts und im eigenen Namen betreibt.«
 * **OGH RS0079752:** »Bei einer juristischen Person bleibt die Haftung nach § 18 UWG auf diese selbst beschränkt und kann nicht auf ihre Organe ausgedehnt werden.«
 * **OGH RS0079491:** Organe haften für eigene Beteiligung und auch, »wenn ihnen der Wettbewerbsverstoß bekannt geworden ist und sie diesen nicht verhindert haben, obwohl sie dazu infolge ihrer Organstellung in der Lage gewesen wären.«
@@ -35,13 +35,13 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 * **OGH RS0079591:** Mehrere Unterlassungspflichtige haften »nicht zur ungeteilten Hand«. § 17 gilt nur für den Schaden.
 * **OGH RS0079953** (zu § 20 Abs 2): »Die Verjährung einer Unterlassungsanspruches nach dem UWG beginnt erst, wenn der das Gesetz verletzende Zustand aufhört.«
 * **OGH RS0079954** (zur Regel, die früher Abs 3 war): Das gilt »sowohl für die dreijährige (objektive) Anspruchsverjährung als auch für die sechsmonatige (subjektive) Verjährung«.
-* **OGH RS0130385:** Ein Dauerzustand verlangt, »dass der Verletzer die Möglichkeit hat, den lauterkeitswidrigen Zustand abzustellen.«
+* **OGH RS0130385:** Ein Dauerzustand verlangt, »dass der Verletzer die Möglichkeit hat, den lauterkeitswidrigen Zustand abzustellen.« Entscheidung dazu 4 Ob 85/15a (Volltext gelesen): Eine Zeitungsannonce ist »eine klassische Einzelhandlung mit Fortwirkungen«, dieselbe Annonce auf der eigenen Website »ein typischer Dauerzustand«. Kann der Werbende sie auf einer fremden Website nicht ändern oder löschen, ist auch sie eine Einzelhandlung.
 * **OGH RS0079945:** Als bekannt gilt der Verletzer schon, wenn man ihn »in zumutbarer Weise ohne besondere Mühe« feststellen kann. Das Modell nimmt den Tag der Kenntnis als Angabe.
 * **OGH RS0104576:** Was erst mehr als sechs Monate nach Kenntnis zusätzlich eingeklagt wird, »ist […] bereits verjährt.«
 * **OGH RS0079947:** Die kurze Frist »gilt bloß für Unterlassungsansprüche aber nicht für Schadenersatzansprüche.«
 * **OGH RS0014254:** »Ablehnung der Verwirkungslehre auch im Wettbewerbsrecht.« Verwirken können Ansprüche nur nach § 9 Abs 5.
 
-**Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu § 7a: Klagen können ‚aktivlegitimierte juristische Personen im Sinne des § 14 Abs. 1‘.
+**Materialien** (Auslegungshilfe): ErläutRV 528 BlgNR XXVIII. GP zu § 7a: Auf Unterlassung klagen können die ‚aktivlegitimierten juristischen Personen im Sinne des § 14 Abs. 1‘.
 
 ## Befunde
 
@@ -58,6 +58,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 * **§ 13:** Er nennt das Verschulden nicht. Für Schadenersatz gilt die allgemeine Regel des § 1295 ABGB.
 * **§ 9 Abs 5 „sinngemäß“:** § 58 MSchG betrifft jüngere registrierte Marken. Ob auch die Duldung eines nicht registrierten jüngeren Zeichens schadet, ist `offen`.
 * **§ 9 Abs 4** nennt § 150 Abs 3 und 4 PatG (doppeltes Entgelt, immaterieller Schaden) nicht. Das Modell antwortet beim doppelten Entgelt `nichtGeregelt`.
+* **Missbrauch durch Mitarbeiter** (§ 9 Abs 4 mit § 152 Abs 2 PatG): Das Entgelt schuldet nur der Inhaber. Wusste er nichts und hatte er nichts davon, sagt der Text nicht, ob stattdessen der Mitarbeiter zahlt: `offen`.
 * **§ 152 Abs 2 PatG** nennt heute auch die Auskunft (§ 151a PatG); der Klammerausdruck in § 9 Abs 4 nennt nur die Unternehmerhaftung. Gerechnet ist nur das Entgelt.
 
 ## Zeitlicher Bereich
@@ -75,7 +76,7 @@ Abfrage am 24. Dezember 2026 nach Norm: § 13 1, § 18 73, § 20 17, §§ 7a, 14
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7a Abs 1 und 4, 9 Abs 3 bis 5, 13, 14a, 17, 18, 20 UWG, OGH RS0079818, RS0079839, RS0079628, RS0079491, RS0079953, RS0079954, RS0130385 (Haftung des Inhabers und der Organe, mehrere Schuldige, Verjährung, Auskunft, Klage gegen Abmahnmissbrauch, Entgelt bei Kennzeichen) | `uwg_inhaber_haftet`, `uwg_inhaber_liste`, `uwg_organ_haftet`, `uwg_mehrere_haften_ganz`, `uwg_sechs_monate`, `uwg_solange_es_dauert`, `uwg_auskunft`, `uwg_auskunft_daten`, `uwg_gegen_abmahner`, `uwg_unterlassung_und_ersatz`, `uwg_verpackung`, `uwg_entgelt_ohne_schuld`, `uwg_rechnungslegung_unterbricht`, `uwg_fuenf_jahre_geduldet`
+-- Modultabelle: §§ 7a Abs 1 und 4, 9 Abs 3 bis 5, 13, 14a, 17, 18, 20 UWG, OGH RS0079818, RS0079839, RS0079628, RS0079491, RS0079953, RS0079954, RS0130385 (Haftung des Inhabers und der Organe, mehrere Schuldige, Verjährung, Auskunft, Klage gegen Abmahnmissbrauch, Entgelt bei Kennzeichen) | `uwg_inhaber_haftet`, `uwg_inhaber_liste`, `uwg_organ_haftet`, `uwg_mehrere_haften_ganz`, `uwg_sechs_monate`, `uwg_solange_es_dauert`, `uwg_verjaehrung_grenzfaelle`, `uwg_auskunft`, `uwg_auskunft_daten`, `uwg_gegen_abmahner`, `uwg_unterlassung_und_ersatz`, `uwg_verpackung`, `uwg_entgelt_ohne_schuld`, `uwg_betrieb_zahlt_entgelt`, `uwg_rechnungslegung_unterbricht`, `uwg_geldklage_grenzfaelle`, `uwg_fuenf_jahre_geduldet`
 
 namespace AustrianLawLean.UWG.HaftungUndFristen
 
@@ -217,6 +218,14 @@ theorem uwg_solange_es_dauert :
     unterlassungRechtzeitig v k (.beendet weg .ja) false ⟨2026, 10, 1⟩ = some .ja ∧ unterlassungRechtzeitig v k (.beendet weg .ja) false ⟨2026, 10, 2⟩ = some .nein ∧ unterlassungRechtzeitig v k (.beendet weg .nein) false ⟨2026, 10, 1⟩ = some .nein ∧
     unterlassungRechtzeitig v none (.beendet weg .ja) false ⟨2029, 4, 3⟩ = some .ja ∧ unterlassungRechtzeitig v none (.beendet weg .ja) false ⟨2029, 4, 4⟩ = some .nein ∧
     unterlassungRechtzeitig v k (.beendet ⟨2020, 5, 3⟩ .ja) false ⟨2026, 9, 1⟩ = none ∧ unterlassungRechtzeitig v k (.beendet weg .ja) false ⟨2026, 3, 31⟩ = none := by
+  decide
+
+/-- Klagen kann man schon am Tag des Verstoßes. Endet eine Frist am Karfreitag, ist der Dienstag nach Ostern `offen`. War der Zustand nicht abstellbar, zählt der Verstoß und nicht das Ende. -/
+theorem uwg_verjaehrung_grenzfaelle :
+    let v : Datum := ⟨2026, 3, 30⟩
+    unterlassungRechtzeitig v (some v) .einmalig false v = some .ja ∧ unterlassungRechtzeitig v (some v) (.beendet v .ja) false v = some .ja ∧ unterlassungRechtzeitig v (some v) (.beendet ⟨2026, 3, 31⟩ .nein) false ⟨2026, 4, 1⟩ = some .ja ∧
+    unterlassungRechtzeitig v (some ⟨2026, 9, 26⟩) .einmalig false ⟨2027, 3, 26⟩ = some .ja ∧ unterlassungRechtzeitig v (some ⟨2026, 9, 26⟩) .einmalig false ⟨2027, 3, 30⟩ = some .offen ∧ unterlassungRechtzeitig v (some ⟨2026, 9, 26⟩) .einmalig false ⟨2027, 3, 31⟩ = some .nein ∧
+    unterlassungRechtzeitig v none .einmalig false ⟨2029, 3, 30⟩ = some .ja ∧ unterlassungRechtzeitig v none .einmalig false ⟨2029, 4, 3⟩ = some .offen ∧ unterlassungRechtzeitig v none .einmalig false ⟨2029, 4, 4⟩ = some .nein := by
   decide
 
 /-! ## Auskunft über den Inhaber eines Postfachs oder einer Nummer (§ 14a) -/
@@ -382,9 +391,28 @@ theorem uwg_entgelt_ohne_schuld :
     Geldanspruch.entgelt.besteht .nein .ja = .nichtGeregelt ∧ Geldanspruch.gewinn.besteht .ja .offen = .offen ∧ (MarkSchG.Verletzung.ansprueche true .grob).doppeltesEntgelt = true := by
   decide
 
-/-- § 9 Abs 4 Satz 1 mit § 152 Abs 2 PatG: Ein Mitarbeiter oder Beauftragter hat das Kennzeichen im Betrieb missbraucht. Schuldet das Entgelt nur der Inhaber des Unternehmens? `nein` heißt: Der Inhaber wusste nichts und hat nichts davon gehabt, er zahlt nicht.
+/-- Wer nach einem Missbrauch im Betrieb zahlen soll. -/
+inductive Schuldner where
+  | inhaberDesBetriebs
+  | mitarbeiterOderBeauftragter
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 4 Satz 1 mit § 152 Abs 2 PatG: Ein Mitarbeiter oder Beauftragter hat das Kennzeichen im Betrieb missbraucht. Schuldet `s` das Entgelt und die Rechnungslegung? Beides trifft »nur den Inhaber des Unternehmens, es sei denn, dass dieser von der Patentverletzung weder wusste noch daraus einen Vorteil erlangt hat«. Ob dann der Mitarbeiter selbst zahlt, sagt § 152 nicht: `offen`.
     * @key p9/abs4/satz1 -/
-def inhaberSchuldetEntgelt (wusste vorteil : Wertung) : Wertung := oder wusste vorteil
+def Schuldner.schuldetEntgelt (s : Schuldner) (missbrauch wusste vorteil : Wertung) : Ausgang :=
+  let trifftInhaber := oder wusste vorteil
+  match s with
+  | .inhaberDesBetriebs => folgeWenn (und missbrauch trifftInhaber)
+  | .mitarbeiterOderBeauftragter => match missbrauch, trifftInhaber with
+    | .nein, _ => .nichtGeregelt
+    | .ja, .ja => .ausgeschlossen
+    | _, _ => .offen
+
+/-- Missbraucht ein Mitarbeiter einen fremden Firmennamen, zahlt der Betrieb und nicht der Mitarbeiter. Hat der Inhaber nichts gewusst und nichts davon gehabt, zahlt er nicht. -/
+theorem uwg_betrieb_zahlt_entgelt :
+    Schuldner.inhaberDesBetriebs.schuldetEntgelt .ja .ja .nein = .besteht ∧ Schuldner.inhaberDesBetriebs.schuldetEntgelt .ja .nein .ja = .besteht ∧ Schuldner.inhaberDesBetriebs.schuldetEntgelt .ja .nein .nein = .nichtGeregelt ∧ Schuldner.inhaberDesBetriebs.schuldetEntgelt .ja .nein .offen = .offen ∧ Schuldner.inhaberDesBetriebs.schuldetEntgelt .nein .ja .ja = .nichtGeregelt ∧
+    Schuldner.mitarbeiterOderBeauftragter.schuldetEntgelt .ja .nein .ja = .ausgeschlossen ∧ Schuldner.mitarbeiterOderBeauftragter.schuldetEntgelt .ja .nein .nein = .offen ∧ Schuldner.mitarbeiterOderBeauftragter.schuldetEntgelt .offen .ja .ja = .offen ∧ Schuldner.mitarbeiterOderBeauftragter.schuldetEntgelt .nein .ja .ja = .nichtGeregelt := by
+  decide
 
 /-- § 9 Abs 4 Satz 2 und 3 mit § 1489 ABGB: Ist eine Klage auf Geld oder Rechnungslegung am Tag `klage` noch rechtzeitig? Drei Jahre ab Kenntnis (`ABGB.VerjaehrungSchadenersatz.klageRechtzeitig`). Eine frühere, rechtzeitige Klage auf Rechnungslegung unterbricht die Frist. `fortgesetzt`: Diese Klage wird gehörig fortgesetzt oder war erfolgreich (§ 1497 ABGB). `none`: Die Klage auf Rechnungslegung kam erst nach der Geldklage.
     * @key p9/abs4/satz2-3 -/
@@ -403,6 +431,14 @@ def namensmissbrauch : ABGB.VerjaehrungSchadenersatz.Fall :=
 theorem uwg_rechnungslegung_unterbricht :
     geldklageRechtzeitig namensmissbrauch none .nein ⟨2029, 3, 5⟩ = some .ja ∧ geldklageRechtzeitig namensmissbrauch none .ja ⟨2029, 3, 6⟩ = some .nein ∧
     geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .ja ⟨2030, 1, 8⟩ = some .ja ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 6⟩) .ja ⟨2030, 1, 8⟩ = some .nein ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .nein ⟨2030, 1, 8⟩ = some .nein ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .offen ⟨2030, 1, 8⟩ = some .offen ∧ geldklageRechtzeitig namensmissbrauch (some ⟨2028, 2, 2⟩) .ja ⟨2028, 2, 1⟩ = none := by
+  decide
+
+/-- Geld und Rechnungslegung kann man am selben Tag einklagen. Enden die drei Jahre am Karfreitag, ist der Dienstag nach Ostern `offen`. -/
+theorem uwg_geldklage_grenzfaelle :
+    let k : ABGB.VerjaehrungSchadenersatz.Wissen := { tatsaechlich := some ⟨2026, 3, 30⟩ }
+    let f := { namensmissbrauch with schaden := k, schaediger := k, ursache := k }
+    geldklageRechtzeitig namensmissbrauch (some ⟨2029, 3, 5⟩) .nein ⟨2029, 3, 5⟩ = some .ja ∧
+    geldklageRechtzeitig f none .nein ⟨2029, 3, 30⟩ = some .ja ∧ geldklageRechtzeitig f none .nein ⟨2029, 4, 3⟩ = some .offen ∧ geldklageRechtzeitig f none .nein ⟨2029, 4, 4⟩ = some .nein := by
   decide
 
 /-- § 9 Abs 5 mit § 58 Abs 1 MSchG: Kann sich der Inhaber eines älteren Namens oder Kennzeichens noch gegen das jüngere Zeichen wehren? `duldung`: So viele Monate hat er dessen Benutzung ohne Unterbrechung geduldet. `inKenntnis`: Er wusste davon. `boesglaeubig`: Die jüngere Marke wurde bösgläubig angemeldet. § 58 spricht nur von einer jüngeren registrierten Marke; ob das sinngemäß auch für andere jüngere Zeichen gilt, ist `offen`.

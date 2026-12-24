@@ -16,7 +16,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz): § 2a 9, § 3 11, § 4 2. VwGH 
 
 * **OGH RS0124071:** Vergleichende Werbung ‚ist gemäß §2a Abs 1 UWG idgF zulässig, wenn sie nicht gegen § 2 UWG idgF verstößt‘.
 * **OGH RS0116971 (zuletzt 4 Ob 223/22f):** Bei vergleichender Werbung trifft den Werbenden ‚in jedem Fall die Beweislast für die Richtigkeit von in der Werbung enthaltenen Tatsachenbehauptungen‘; sonst nur, wenn eine Interessenabwägung dafür spricht.
-* **OGH RS0129971 (4 Ob 209/14k):** Der Vergleich muss sich auf ‚wesentliche, relevante, nachprüfbare und typische Eigenschaften‘ beziehen; reine Werturteile genügen nicht (Art 4 lit c der Richtlinie 2006/114/EG).
+* **OGH RS0129971 (4 Ob 209/14k):** Der Vergleich muss sich auf ‚wesentliche, relevante, nachprüfbare und typische Eigenschaften‘ beziehen; reine Werturteile genügen nicht (Art 4 lit c der Richtlinie 2006/114/EG). Volltext gelesen: Mit „gutem Journalismus“ darf eine Zeitung werben, aber nicht mit besserem als dem der Konkurrentin. Ob das anders ist, wenn die Werbung konkrete Gründe nennt, hat der OGH offengelassen.
 * **OGH RS0126783:** Die Marke des anderen zu nennen ist nur gerechtfertigt, wenn es für die sachliche Information nötig ist. **RS0126782:** Einen zulässigen Vergleich kann der Inhaber der Marke nicht verbieten.
 * **OGH RS0078620 (zuletzt 4 Ob 117/21s):** § 3 schließt den Unterlassungsanspruch für Inserate aus, in denen ‚nicht die Zeitung, sondern der Inserent zum Publikum spricht‘, ob bezahlt oder nicht.
 * **OGH RS0078612:** Das gilt auch, wenn den Herausgeber ein Verschulden trifft. **RS0078616:** Auch dann, wenn ihm bekannt war, dass die Anzeige falsch ist.
