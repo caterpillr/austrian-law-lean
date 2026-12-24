@@ -10,7 +10,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Frist der Anf
 
 * **§ 158:** Wird der Schuldner wegen betrügerischer Krida verurteilt und wird das „innerhalb zweier Jahre nach der Bestätigung des Sanierungsplans rechtskräftig“, fällt der Nachlass für alle weg. Das Gericht stellt das „von Amts wegen oder auf Antrag eines Insolvenzgläubigers“ fest. Das Insolvenzverfahren geht nur auf Antrag weiter, und nur, wenn die Kosten gedeckt sind.
 * **§ 159:** Daran nehmen auch Gläubiger aus der Zwischenzeit teil, die alten „mit dem noch nicht getilgten Betrag ihrer ursprünglichen Forderungen“.
-* **§ 160:** Als Eintritt der Zahlungsunfähigkeit gilt „der Tag des ersten strafgerichtlichen Erkenntnisses“, wenn sie nicht schon früher eingetreten ist.
+* **§ 160:** Als Eintritt der Zahlungsunfähigkeit gilt „der Tag des ersten strafgerichtlichen Erkenntnisses“, „wenn nicht inzwischen Zahlungsunfähigkeit eingetreten ist“.
 * **§ 161:** Kam der Plan durch Betrug oder verbotene Vorteile zustande, kann ein unbeteiligter Gläubiger „innerhalb dreier Jahre nach Eintritt der Rechtskraft der Bestätigung“ den Ausfall einklagen.
 * **§ 162:** Dafür ist das Insolvenzgericht zuständig.
 * **§ 163:** Kommt es sonst zu einer neuen Insolvenz, bleibt gutgläubig Erhaltenes beim Gläubiger; die alte Forderung ist im Verhältnis der bezahlten Quote getilgt.
@@ -20,7 +20,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Frist der Anf
 Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 158 1/1, § 159 0/3, § 160 0/0, § 161 0/2, § 162 0/0, § 163 0/0; VwGH und VfGH zur IO: je 0. Dazu Suche in den Entscheidungstexten. Das Gesetz hieß bis 30. Juni 2010 Konkursordnung (KO); Rechtssätze dazu sind so gekennzeichnet. Im Volltext gelesen: 8 Ob 65/21y, 3 Ob 208/05t, 8 Ob 65/16s, 9 ObA 50/12m, 8 Ob 50/19i, 17 Ob 12/25a, OLG Wien 3 R 44/25z, OLG Wien 4 R 137/24g.
 
 * **OGH 8 Ob 65/21y, RS0133728** (2021): »§ 158 IO gilt auch im Zahlungsplanverfahren.« Die Lehre war gespalten.
-* **OGH 3 Ob 208/05t, RS0120437** (zur KO, 2005): Auch ein Zahlungsplan kann nach § 161 für unwirksam erklärt werden, wenn sich das Vermögensverzeichnis später als unrichtig herausstellt; das geht nicht im Exekutionsverfahren.
+* **OGH 3 Ob 208/05t, RS0120437** (zur KO, 2005): Auch ein Zahlungsplan kann nach § 161 für unwirksam erklärt werden, wenn sich das Vermögensverzeichnis später als unrichtig herausstellt (nebenbei gesagt); das geht nicht im Exekutionsverfahren.
 * **OGH 8 Ob 65/16s** (2017): Taucht nach einem Sanierungsplan Vermögen auf, gibt es keine Nachtragsverteilung; in Betracht kommt § 161 (Nebenbemerkung, der Fall betraf einen Zahlungsplan).
 * **OGH 17 Ob 12/25a** (2025), der **OLG Wien 3 R 44/25z** (2025) bestätigt: In einem neuen Insolvenzverfahren läuft für die Anfechtung eine neue Jahresfrist. Mit der Wiederaufnahme nach § 160 hat das nichts zu tun.
 * **OGH 9 ObA 50/12m** (2012) und **OLG Wien 4 R 137/24g** (2024): § 163 schützt vor der Rückzahlung; die Forderung aus dem alten Plan nimmt nach § 163 Abs 2 am neuen Verfahren teil (beides nur nebenbei). **OGH 8 Ob 50/19i** (2019): Wer seinen Zahlungsplan nicht erfüllen kann, darf ein neues Verfahren ohne Sperrfrist beantragen.
@@ -40,6 +40,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 158 1/1, § 159 0/3, 
 * **Verurteilung des Geschäftsführers** (§ 158 Abs 1): § 141 Abs 3 stellt für die Vorstrafe auf die Organe einer juristischen Person ab, § 158 nennt nur den Schuldner. Eine Entscheidung fand sich nicht; Antwort `offen`.
 * **Drei Jahre** (§ 161 Abs 1): eine Klagefrist; endet sie an einem Samstag, Sonntag oder Feiertag, zählt noch der nächste Werktag.
 * **Hemmung der Anfechtungsfrist** (§ 160 Abs 2): Sie läuft „von der Bestätigung“ bis zur Wiederaufnahme nicht. § 43 Abs 2 hemmt schon ab der Annahme des Plans, nennt als Ende aber die Versagung. Das Modell gibt den frühesten und den spätesten möglichen letzten Tag aus.
+* **Zahlungsunfähigkeit in der Zwischenzeit** (§ 160 Abs 1): Ist sie bis zur Wiederaufnahme wirklich eingetreten, gilt der wirkliche Tag, auch wenn er nach dem Strafurteil liegt. Das Urteil ersetzt nur einen Tag, den es sonst nicht gäbe.
 * **Getilgter Bruchteil** (§ 163 Abs 2): Das Modell rechnet mit derselben Formel wie bei § 156a Abs 3.
 
 ## Zeitlicher Bereich
@@ -65,7 +66,7 @@ open AustrianLawLean.IO.SanierungsplanInhalt (quoteCent)
 open AustrianLawLean.IO.SanierungsplanVerzug (restNachVerzugCent)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
 
 /-! ## Nichtigkeit nach einer Verurteilung (§ 158) -/
 
@@ -168,21 +169,19 @@ theorem io_nichtig_nie_weniger (forderung promille gezahlt : Nat) (h : promille 
 
 /-- § 159 Abs 3 Satz 2: Ist die Forderung noch einmal zu prüfen? `frueherGeprueft`: Sie wurde schon im ersten Verfahren geprüft.
     * @key p159/abs3/satz2
-    * @nicht-modelliert p159/abs3/satz1: Wiederholung, soweit nötig. -/
-def neuPruefen (frueherGeprueft : Bool) : Ausgang := if frueherGeprueft then .ausgeschlossen else .besteht
+    * @nicht-modelliert p159/abs3/satz1: Das Verfahren wird nur wiederholt, soweit es notwendig ist; davon hängt ab, ob eine noch nicht geprüfte Forderung zu prüfen ist. -/
+def neuPruefen (frueherGeprueft : Bool) : Ausgang := if frueherGeprueft then .ausgeschlossen else .nichtGeregelt
 
 /-- Geprüft bleibt geprüft. -/
-theorem io_nichtig_pruefung : neuPruefen true = .ausgeschlossen ∧ neuPruefen false = .besteht := by
+theorem io_nichtig_pruefung : neuPruefen true = .ausgeschlossen ∧ neuPruefen false = .nichtGeregelt := by
   decide
 
-/-- § 160 Abs 1: Welcher Tag gilt für die Anfechtung von Handlungen aus der Zwischenzeit als Eintritt der Zahlungsunfähigkeit? `erstesUrteil`: Tag des ersten Strafurteils, das den Schuldner verurteilt, auch wenn es noch nicht rechtskräftig war. `inzwischen`: Tag, an dem er nach der Aufhebung und vorher schon wirklich zahlungsunfähig wurde.
+/-- § 160 Abs 1: Welcher Tag gilt für die Anfechtung von Handlungen aus der Zwischenzeit als Eintritt der Zahlungsunfähigkeit? `erstesUrteil`: Tag des ersten Strafurteils, das den Schuldner verurteilt, auch wenn es noch nicht rechtskräftig war. `inzwischen`: Tag, an dem er zwischen der Aufhebung und der Wiederaufnahme wirklich zahlungsunfähig wurde, auch nach dem Urteil; `none`, wenn das nicht geschah.
     * @key p160/abs1 -/
-def zahlungsunfaehigAb (erstesUrteil : Datum) (inzwischen : Option Datum) : Datum := match inzwischen with
-  | some tag => if Datum.lt tag erstesUrteil then tag else erstesUrteil
-  | none => erstesUrteil
+def zahlungsunfaehigAb (erstesUrteil : Datum) (inzwischen : Option Datum) : Datum := inzwischen.getD erstesUrteil
 
-/-- Der frühere Tag zählt. -/
-theorem io_nichtig_zahlungsunfaehigkeit : zahlungsunfaehigAb ⟨2027, 3, 1⟩ none = ⟨2027, 3, 1⟩ ∧ zahlungsunfaehigAb ⟨2027, 3, 1⟩ (some ⟨2026, 12, 1⟩) = ⟨2026, 12, 1⟩ ∧ zahlungsunfaehigAb ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩) = ⟨2027, 3, 1⟩ := by
+/-- Der wirkliche Tag geht vor, ob er vor oder nach dem Urteil liegt. -/
+theorem io_nichtig_zahlungsunfaehigkeit : zahlungsunfaehigAb ⟨2027, 3, 1⟩ none = ⟨2027, 3, 1⟩ ∧ zahlungsunfaehigAb ⟨2027, 3, 1⟩ (some ⟨2026, 12, 1⟩) = ⟨2026, 12, 1⟩ ∧ zahlungsunfaehigAb ⟨2027, 3, 1⟩ (some ⟨2027, 5, 1⟩) = ⟨2027, 5, 1⟩ := by
   decide
 
 /-- § 160 Abs 2 mit § 43 Abs 2: Frühester und spätester letzter Tag der Jahresfrist für die Anfechtung, vor der Verschiebung auf einen Werktag. `ab`: Tag, ab dem das Jahr zählt. Gehemmt ist sie von der Bestätigung (so § 160) oder schon ab der Annahme (so § 43) bis zur Wiederaufnahme.
@@ -257,19 +256,13 @@ theorem io_plan_klage_zustaendigkeit : insolvenzgericht .rueckforderung = .beste
 
 /-! ## Neue Insolvenz vor der letzten Rate (§ 163) -/
 
-/-- § 163 Abs 1: Muss der frühere Insolvenzgläubiger zurückgeben, was er aus dem Plan bekommen hat? `gutglaeubig`: Er hat es im guten Glauben bezogen. Für bösgläubig Bezogenes sagt die Stelle nichts.
+/-- § 163 Abs 1: Muss der frühere Insolvenzgläubiger zurückgeben, was er aus dem Plan bekommen hat? `erfuellt`: Der Plan war bei der neuen Eröffnung schon vollständig erfüllt. `nichtig`: Es liegt ein Fall des § 158 vor. `gutglaeubig`: Er hat es im guten Glauben bezogen. Für einen erfüllten Plan, für § 158 und für bösgläubig Bezogenes sagt die Stelle nichts.
     * @key p163/abs1 -/
-def zurueckgeben (gutglaeubig : Wertung) : Ausgang := match gutglaeubig with
-  | .ja => .ausgeschlossen
-  | .nein => .nichtGeregelt
-  | .offen => .offen
+def zurueckgeben (erfuellt : Bool) (nichtig gutglaeubig : Wertung) : Ausgang := ausschlussWenn ((Wertung.ofBool !erfuellt).und (nichtig.nicht.und gutglaeubig))
 
-/-- § 163 Abs 2: Mit welchem Rest nimmt er am neuen Verfahren teil, in Cent? `gezahlt`: was er nach dem Plan bekommen hat.
+/-- § 163: Was der Gläubiger gutgläubig bekommen hat, behält er. Mit welchem Rest er am neuen Verfahren teilnimmt (Abs 2), rechnet `IO.SanierungsplanVerzug.restNachVerzugCent`: 10.000 Euro, Quote 3.000 Euro, davon 1.000 bezahlt: Ein Drittel ist getilgt, 6.666,67 Euro bleiben.
     * @key p163/abs2 -/
-def restNeuesVerfahrenCent (forderung promille gezahlt : Nat) : Nat := restNachVerzugCent forderung promille gezahlt
-
-/-- 10.000 Euro, Quote 3.000 Euro, davon 1.000 bezahlt: Ein Drittel ist getilgt, 6.666,67 Euro bleiben. Das Geld behält er. -/
-theorem io_plan_neue_insolvenz : zurueckgeben .ja = .ausgeschlossen ∧ zurueckgeben .nein = .nichtGeregelt ∧ zurueckgeben .offen = .offen ∧ restNeuesVerfahrenCent 1000000 300 100000 = 666667 ∧ restNeuesVerfahrenCent 1000000 300 300000 = 0 ∧ restNeuesVerfahrenCent 1000000 300 0 = 1000000 := by
+theorem io_plan_neue_insolvenz : zurueckgeben false .nein .ja = .ausgeschlossen ∧ zurueckgeben false .nein .nein = .nichtGeregelt ∧ zurueckgeben false .nein .offen = .offen ∧ zurueckgeben true .nein .ja = .nichtGeregelt ∧ zurueckgeben false .ja .ja = .nichtGeregelt ∧ restNachVerzugCent 1000000 300 100000 = 666667 ∧ restNachVerzugCent 1000000 300 300000 = 0 ∧ restNachVerzugCent 1000000 300 0 = 1000000 := by
   decide
 
 end AustrianLawLean.IO.SanierungsplanNichtigkeit

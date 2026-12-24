@@ -16,16 +16,17 @@ namespace AustrianLawLean.Fragen.InsolvenzEigenverwaltung
 open _root_.AustrianLawLean.IO
 
 /-- **Frage:** Meine GmbH ist zahlungsunfähig. Kann ich sie im Insolvenzverfahren selbst weiterführen?
-    **Antwort:** Ja, wenn Sie das vor der Eröffnung beantragen und den Gläubigern mindestens 30 Prozent in höchstens zwei Jahren anbieten (§ 169 Insolvenzordnung). Dazu brauchen Sie ein genaues Vermögensverzeichnis, eine Übersicht über Vermögen und Schulden, einen Finanzplan für 90 Tage, eine Liste der Gläubiger und anderer Beteiligter und die letzten Jahresabschlüsse. Fehlt etwas, gibt Ihnen das Gericht eine kurze Frist zum Nachbessern. Bereiten Sie alles vorher vor, aber warten Sie nicht zu lange: Bei Zahlungsunfähigkeit müssen Sie den Antrag ohne Zögern stellen, in der Regel spätestens nach 60 Tagen (§ 69). Ein Sanierungsverwalter beaufsichtigt Sie. -/
+    **Antwort:** Ja, wenn Sie das vor der Eröffnung beantragen und den Gläubigern mindestens 30 Prozent in höchstens zwei Jahren anbieten (§ 169 Insolvenzordnung). Beilegen müssen Sie ein genaues Vermögensverzeichnis, eigenhändig unterschrieben und mit der Erklärung, dass Sie es auch vor Gericht bestätigen, eine Übersicht über Vermögen und Schulden, einen Finanzplan für 90 Tage, eine Liste der Gläubiger und anderer Beteiligter und die letzten Jahresabschlüsse. Im Antrag muss stehen, woher das Geld für die Quote kommt, wie viele Beschäftigte Sie haben und wie Sie die Firma sanieren wollen. Fehlt etwas, gibt Ihnen das Gericht eine kurze Frist zum Nachbessern; warten Sie aber nicht zu lange, denn bei Zahlungsunfähigkeit müssen Sie den Antrag ohne Zögern stellen, in der Regel spätestens nach 60 Tagen (§ 69). Ein Sanierungsverwalter beaufsichtigt Sie. -/
 theorem frage_selbst_weiterfuehren :
-    let e := Eigenverwaltung.ueberAntrag .juristischePerson
-    e true Sanierung.antragVollstaendig false = .eigenverwaltung ∧ e false Sanierung.antragVollstaendig false = .keineEigenverwaltung ∧ e true { Sanierung.antragVollstaendig with quotePromille := 299 } false = .verbesserungAuftragen ∧ e true { Sanierung.antragVollstaendig with finanzplan := false } true = .keineEigenverwaltung ∧ Eigenverwaltung.abschluesseGenuegen true 10 3 = true := by
+    let e := fun vorher a => Eigenverwaltung.ueberAntrag .juristischePerson vorher a Eigenverwaltung.beilagenVollstaendig
+    e true Sanierung.antragVollstaendig false = .eigenverwaltung ∧ e false Sanierung.antragVollstaendig false = .keineEigenverwaltung ∧ e true { Sanierung.antragVollstaendig with quotePromille := 299 } false = .verbesserungAuftragen ∧ e true { Sanierung.antragVollstaendig with mittelaufbringung := false } false = .verbesserungAuftragen ∧ e true { Sanierung.antragVollstaendig with finanzplan := false } true = .keineEigenverwaltung ∧
+    Eigenverwaltung.ueberAntrag .juristischePerson true Sanierung.antragVollstaendig { Eigenverwaltung.beilagenVollstaendig with unterschrieben := false } false = .verbesserungAuftragen := by
   decide
 
 /-- **Frage:** Ich führe mein Unternehmen im Sanierungsverfahren selbst. Darf ich weiter Ware bestellen und einen Kredit aufnehmen?
     **Antwort:** Ja, Ware für den laufenden Betrieb dürfen Sie bestellen, solange der Sanierungsverwalter nicht vorher widerspricht (§ 171 Insolvenzordnung). Für einen Kredit brauchen Sie seine Genehmigung, ebenso wenn Sie nach den Sonderregeln der Insolvenz von Verträgen zurücktreten oder Miet- und Arbeitsverträge kündigen. Schließen dürfen Sie das Unternehmen nur mit Bewilligung des Gerichts. Halten Sie sich nicht daran, kann Ihnen das Gericht die Eigenverwaltung nehmen (§ 170). -/
 theorem frage_bestellen_und_kredit :
-    Eigenverwaltung.darf false false .gewoehnlich = .besteht ∧ Eigenverwaltung.darf false true .gewoehnlich = .ausgeschlossen ∧ Eigenverwaltung.darf false false .darueberHinaus = .ausgeschlossen ∧ Eigenverwaltung.darf false false (.vertragLoesen .ja) = .ausgeschlossen ∧ Eigenverwaltung.darfSchliessen false = .ausgeschlossen ∧ Eigenverwaltung.entziehen .ja .nein .nein false = .besteht := by
+    Eigenverwaltung.darf false false .gewoehnlich = .besteht ∧ Eigenverwaltung.darf false true .gewoehnlich = .ausgeschlossen ∧ Eigenverwaltung.darf false false .darueberHinaus = .ausgeschlossen ∧ Eigenverwaltung.darf false false (.vertragLoesen .ja) = .ausgeschlossen ∧ Unternehmensfortfuehrung.schliessenOderOeffnen false = .ausgeschlossen ∧ Eigenverwaltung.entziehen .ja .nein .nein false = .besteht := by
   decide
 
 /-- **Frage:** Ein Kunde ist im Sanierungsverfahren mit Eigenverwaltung und bestellt bei mir. Bekomme ich mein Geld?
@@ -47,9 +48,9 @@ theorem frage_glaeubigerantrag :
   decide
 
 /-- **Frage:** Ich bin Gesellschafter einer OG. Sie hat einen Sanierungsplan mit 20 Prozent. Hafte ich privat noch für den Rest?
-    **Antwort:** Nein, sobald das Gericht den Plan rechtskräftig bestätigt hat, haften auch Sie nur mehr für die 20 Prozent (§ 164 Insolvenzordnung). Das gilt nicht, wenn der Plan etwas anderes sagt oder wenn Sie sich eigens verpflichtet haben, etwa als Bürge bei der Bank. Bis zur Rechtskraft haften Sie für alles. Ohne die Zustimmung aller Gesellschafter, die unbeschränkt haften, kommt der Plan gar nicht zustande. -/
+    **Antwort:** Nein, sobald das Gericht den Plan rechtskräftig bestätigt hat, haften auch Sie nur mehr für die 20 Prozent, solange der Plan pünktlich erfüllt wird (§§ 164, 156a Insolvenzordnung). Das gilt nicht, wenn der Plan etwas anderes sagt oder wenn Sie sich eigens verpflichtet haben, etwa als Bürge bei der Bank. Bis zur Rechtskraft haften Sie für alles. Ohne die Zustimmung aller Gesellschafter, die unbeschränkt haften, kommt der Plan gar nicht zustande. -/
 theorem frage_og_gesellschafter :
-    SanierungsplanGesellschafter.haftungCent 5000000 200 0 true (SanierungsplanGesellschafter.planWirktFuer false .stellung) = some 1000000 ∧ SanierungsplanGesellschafter.haftungCent 5000000 200 0 false .ja = some 5000000 ∧ SanierungsplanGesellschafter.haftungCent 5000000 200 1000000 true (SanierungsplanGesellschafter.planWirktFuer false .eigenesVersprechen) = some 4000000 ∧ SanierungsplanGesellschafter.planWirktFuer true .stellung = .nein ∧ SanierungsplanGesellschafter.zustimmungLiegtVor .personengesellschaft [true, false] = .ausgeschlossen := by
+    SanierungsplanGesellschafter.haftungCent 5000000 200 0 true (SanierungsplanGesellschafter.planWirktFuer false false .stellung) = some 1000000 ∧ SanierungsplanGesellschafter.haftungCent 5000000 200 0 false .ja = some 5000000 ∧ SanierungsplanGesellschafter.haftungCent 5000000 200 1000000 true (SanierungsplanGesellschafter.planWirktFuer false false .eigenesVersprechen) = some 4000000 ∧ SanierungsplanGesellschafter.planWirktFuer true false .stellung = .nein ∧ SanierungsplanGesellschafter.zustimmungLiegtVor .personengesellschaft [true, false] = .ausgeschlossen := by
   decide
 
 /-- **Frage:** Mein Schuldner hat beim Sanierungsplan Vermögen verschwiegen. Kann ich den Rest meiner Forderung noch bekommen?
@@ -61,7 +62,7 @@ theorem frage_vermoegen_verschwiegen :
 /-- **Frage:** Eine Firma hat mir nach ihrem Sanierungsplan die halbe Quote gezahlt und ist jetzt wieder insolvent. Muss ich das Geld zurückgeben, und wie viel kann ich noch anmelden?
     **Antwort:** Nein, was Sie gutgläubig bekommen haben, behalten Sie (§ 163 Insolvenzordnung). Mit der halben Quote gilt die halbe ursprüngliche Schuld als bezahlt. Die andere Hälfte melden Sie im neuen Verfahren an, bei 10.000 Euro also 5.000. Melden Sie rechtzeitig an, die Frist steht in der Insolvenzdatei; die alte Anmeldung gilt nicht weiter. -/
 theorem frage_wieder_insolvent :
-    SanierungsplanNichtigkeit.zurueckgeben .ja = .ausgeschlossen ∧ SanierungsplanNichtigkeit.restNeuesVerfahrenCent 1000000 200 100000 = 500000 ∧ SanierungsplanNichtigkeit.restNeuesVerfahrenCent 1000000 200 200000 = 0 := by
+    SanierungsplanNichtigkeit.zurueckgeben false .nein .ja = .ausgeschlossen ∧ SanierungsplanVerzug.restNachVerzugCent 1000000 200 100000 = 500000 ∧ SanierungsplanVerzug.restNachVerzugCent 1000000 200 200000 = 0 := by
   decide
 
 /-- **Frage:** Ich habe mein ganzes Vermögen einem Treuhänder übergeben, damit er es für die Gläubiger verkauft. Was ist, wenn der Erlös nicht für die Quote reicht?

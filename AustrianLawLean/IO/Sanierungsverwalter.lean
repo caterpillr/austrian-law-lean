@@ -29,7 +29,8 @@ Abfrage am 24. Dezember 2026 nach Norm: §§ 172, 176, 177, 178 und 179 IO in Ju
 
 ## Auslegung
 
-* **Verwertung** (§ 172 Abs 3 Satz 2): Dazu zählt das Modell den Abschluss der Geschäfte nach § 117 und die Veräußerung nach §§ 119 und 120. Für die übrigen Vorbehalte braucht es keine Zustimmung.
+* **Verwertung** (§ 172 Abs 3 Satz 2): Dazu zählt das Modell den Abschluss der Geschäfte nach § 117 und die Veräußerung nach §§ 119 und 120. Für die übrigen Vorbehalte braucht es keine Zustimmung. Verbietet das Gericht dem Schuldner ein anderes Geschäft, handelt der Verwalter an seiner Stelle; ist es eine Verwertung, braucht er auch dann die Zustimmung.
+* **Auskunft trotz fehlender Zustimmung** (§ 178 Abs 4): Satz 2 sagt nur, wann das Gericht die Zustimmung nicht ersetzen darf („darf nur ersetzt werden, wenn“). Dass es sie sonst ersetzen kann, und nur „auf Antrag des Sanierungsverwalters“, folgt aus Satz 1. Ob es trotz glaubhaftem Interesse ablehnen darf, ist nicht gesagt.
 * **Drei Wochen** (§ 179 Abs 1): eine Vorgabe an das Gericht mit dem Zusatz „in der Regel“. Das Modell sagt nur, ob der Termin im üblichen Rahmen liegt, für beide möglichen Anfangstage.
 * **Bericht** (§ 178 Abs 2): Der Tag der Versammlung selbst zählt noch als rechtzeitig („bis zur“).
 
@@ -51,8 +52,9 @@ namespace AustrianLawLean.IO.Sanierungsverwalter
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.IO.Eigenverwaltung (Vertreter)
+open AustrianLawLean.IO.SanierungsplanUeberwachung (gegenueberDritten)
 open AustrianLawLean.IO.Unternehmensfortfuehrung (beideTage)
-open AustrianLawLean.IO.Verwalterpflichten (Geschaedigter haftung)
+open AustrianLawLean.IO.Verwalterpflichten (haftung)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
@@ -75,8 +77,8 @@ inductive Aufgabe where
   | pfandsache120
   /-- Z 7: Aufschiebung einer Exekution nach § 120a. -/
   | aufschiebung120a
-  /-- Alles andere. -/
-  | sonstige
+  /-- Alles andere. `verwertung`: Dabei wird Vermögen der Masse verwertet. -/
+  | sonstige (verwertung : Bool)
   deriving DecidableEq, Repr
 
 /-- § 172 Abs 1: Wer erledigt das?
@@ -89,22 +91,22 @@ inductive Aufgabe where
     * @key p172/abs1/z6
     * @key p172/abs1/z7 -/
 def zustaendig : Aufgabe → Vertreter
-  | .sonstige => .schuldner
+  | .sonstige _ => .schuldner
   | .anfechtung | .forderungspruefung | .mitteilung116 | .abschluss117 | .veraeusserung119 | .pfandsache120 | .aufschiebung120a => .verwalter
 
-/-- § 172 Abs 3: Darf der Sanierungsverwalter das für die Masse tun? `verboten`: Dem Schuldner ist diese Handlung nach Abs 2 verboten, dann handelt der Verwalter an seiner Stelle. `zustimmung`: Der Schuldner stimmt zu; das braucht es für die Verwertung. Genehmigungen von Gläubigerausschuss und Gericht (§ 117) kommen dazu.
+/-- § 172 Abs 3: Darf der Sanierungsverwalter das für die Masse tun? `verboten`: Dem Schuldner ist diese Handlung nach Abs 2 verboten, dann handelt der Verwalter an seiner Stelle. `zustimmung`: Der Schuldner stimmt zu; das braucht es für jede Verwertung, auch für eine, die dem Schuldner verboten ist. Genehmigungen von Gläubigerausschuss und Gericht (§ 117) kommen dazu.
     * @key p172/abs3/satz1
     * @key p172/abs3/satz2 -/
 def verwalterDarf (a : Aufgabe) (verboten zustimmung : Bool) : Ausgang := match a with
   | .abschluss117 | .veraeusserung119 | .pfandsache120 => befugnis (Wertung.ofBool zustimmung)
   | .anfechtung | .forderungspruefung | .mitteilung116 | .aufschiebung120a => .besteht
-  | .sonstige => befugnis (Wertung.ofBool verboten)
+  | .sonstige verwertung => befugnis (Wertung.ofBool (verboten && (!verwertung || zustimmung)))
 
 /-- Anfechten kann er allein, verkaufen nur mit Zustimmung; das Tagesgeschäft ist Sache des Schuldners. -/
 theorem io_sanierungsverwalter_vorbehalte :
-    zustaendig .sonstige = .schuldner ∧ ([Aufgabe.anfechtung, .forderungspruefung, .mitteilung116, .abschluss117, .veraeusserung119, .pfandsache120, .aufschiebung120a].all fun a => zustaendig a = .verwalter) = true ∧
+    zustaendig (.sonstige false) = .schuldner ∧ zustaendig (.sonstige true) = .schuldner ∧ ([Aufgabe.anfechtung, .forderungspruefung, .mitteilung116, .abschluss117, .veraeusserung119, .pfandsache120, .aufschiebung120a].all fun a => zustaendig a = .verwalter) = true ∧
     ([Aufgabe.abschluss117, .veraeusserung119, .pfandsache120].all fun a => verwalterDarf a true false = .ausgeschlossen && verwalterDarf a false true = .besteht) = true ∧ ([Aufgabe.anfechtung, .forderungspruefung, .mitteilung116, .aufschiebung120a].all fun a => verwalterDarf a false false = .besteht) = true ∧
-    verwalterDarf .sonstige false true = .ausgeschlossen ∧ verwalterDarf .sonstige true false = .besteht := by
+    verwalterDarf (.sonstige false) false true = .ausgeschlossen ∧ verwalterDarf (.sonstige false) true false = .besteht ∧ verwalterDarf (.sonstige true) true false = .ausgeschlossen ∧ verwalterDarf (.sonstige true) true true = .besteht ∧ verwalterDarf (.sonstige true) false true = .ausgeschlossen := by
   decide
 
 /-- Wer dem Schuldner etwas verbietet. -/
@@ -160,20 +162,14 @@ def rechnungLegen (selbst : Bool) : Ausgang := if selbst then .besteht else .aus
 theorem io_sanierungsverwalter_rechnung : rechnungLegen true = .besteht ∧ rechnungLegen false = .ausgeschlossen := by
   decide
 
-/-- § 177 Abs 1: Ist ein Geschäft des Sanierungsverwalters mit einem Dritten von seiner Befugnis gedeckt? Gleich geregelt wie beim Treuhänder (§ 157b Abs 2).
+/-- § 177 Abs 1: Geschäfte des Sanierungsverwalters mit Dritten sind gleich geregelt wie beim Treuhänder (§ 157b Abs 2); es rechnet `IO.SanierungsplanUeberwachung.gegenueberDritten`. Eine Beschränkung zählt nur, wenn sie dem Dritten bekanntgegeben wurde.
     * @key p177/abs1 -/
-def gegenueberDritten (gehoertZurAufgabe : Wertung) (beschraenkt bekanntgegeben : Bool) : Ausgang := SanierungsplanUeberwachung.gegenueberDritten gehoertZurAufgabe beschraenkt bekanntgegeben
-
-/-- Eine Beschränkung zählt nur, wenn der Dritte sie kennt. -/
 theorem io_sanierungsverwalter_dritte : gegenueberDritten .ja true true = .ausgeschlossen ∧ gegenueberDritten .ja true false = .besteht ∧ gegenueberDritten .nein false false = .ausgeschlossen := by
   decide
 
-/-- § 177 Abs 2 mit § 81 Abs 3: Haftet er für einen Vermögensnachteil? `pflichtverletzung`: Er hat eine Pflicht als Sanierungsverwalter verletzt, etwa die Überwachung.
+/-- § 177 Abs 2 mit § 81 Abs 3: Er haftet wie ein Masseverwalter (`IO.Verwalterpflichten.haftung`), wenn er eine Pflicht als Sanierungsverwalter verletzt, etwa die Überwachung.
     * @key p177/abs2 -/
-def haftet (pflichtverletzung verschulden nachteil : Wertung) (g : Geschaedigter) : Ausgang := haftung pflichtverletzung verschulden nachteil g
-
-/-- Er haftet wie ein Masseverwalter. -/
-theorem io_sanierungsverwalter_haftung : haftet .ja .ja .ja .glaeubiger = .besteht ∧ haftet .nein .ja .ja .glaeubiger = .nichtGeregelt ∧ haftet .ja .ja .ja (.prozessgegner true) = .ausgeschlossen := by
+theorem io_sanierungsverwalter_haftung : haftung .ja .ja .ja .glaeubiger = .besteht ∧ haftung .nein .ja .ja .glaeubiger = .nichtGeregelt ∧ haftung .ja .ja .ja (.prozessgegner true) = .ausgeschlossen := by
   decide
 
 /-- Tagsatzung, bis zu der die Entlohnung zu beantragen ist. -/
@@ -210,7 +206,7 @@ theorem io_sanierungsverwalter_bericht : berichtRechtzeitig ⟨2027, 3, 20⟩ no
     * @key p178/abs4/satz1 -/
 def verweigern (zugestimmt ersetzt : Bool) : Ausgang := if zugestimmt || ersetzt then .ausgeschlossen else .nichtGeregelt
 
-/-- § 178 Abs 4 Satz 2: Darf das Gericht die Zustimmung ersetzen? Dagegen gibt es kein Rechtsmittel. `antrag`: Der Sanierungsverwalter beantragt es. `interesse`: Er macht ein rechtliches Interesse glaubhaft.
+/-- § 178 Abs 4 Satz 2: Darf das Gericht die Zustimmung ersetzen? Dass es das auf Antrag kann, folgt aus Satz 1; Satz 2 nennt die Bedingung dafür. Dagegen gibt es kein Rechtsmittel. `antrag`: Der Sanierungsverwalter beantragt es. `interesse`: Er macht ein rechtliches Interesse glaubhaft.
     * @key p178/abs4/satz2
     * @nicht-modelliert p178/abs4/satz3: Kein Rechtsmittel gegen die Ersetzung. -/
 def ersetzen (antrag : Bool) (interesse : Wertung) : Ausgang := befugnis ((Wertung.ofBool antrag).und interesse)

@@ -20,11 +20,12 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Überwachung 
 
 Abfrage am 24. Dezember 2026 nach Norm: IO §§ 157g bis 157m in Justiz, VwGH und VfGH je 0; KO § 157g 3 (andere Themen). Dazu Suche in den Entscheidungstexten. Im Volltext gelesen: 8 Ob 109/13g, 8 Ob 137/25t, 3 Ob 30/14d, 6 Ob 207/20i, OLG Linz 2 R 179/25v, OLG Wien 6 R 176/24g mit OGH 8 Ob 120/24s.
 
-* **OLG Linz 2 R 179/25v** (2026): Der Treuhänder betreibt eine Forderung im Ausland. Das Gericht verlängert über die fünf Jahre hinaus; es folgt der »teleologischen Reduktion der Höchstzahlungsfrist«. Der Antrag kam drei Tage vor Ablauf, das genügt.
+* **OLG Linz 2 R 179/25v** (2026): Der Treuhänder betreibt eine Forderung im Ausland; im Plan hatte der Schuldner zugestimmt, einer Erstreckung nicht entgegenzutreten. Das Gericht verlängert über die fünf Jahre hinaus; es folgt der »teleologischen Reduktion der Höchstzahlungsfrist«. Der Antrag kam drei Tage vor Ablauf, das genügt.
 * **OLG Wien 6 R 176/24g** (2024): nennt im Vergleich mit dem Konkurs »eine gesetzliche Maximalfrist von fünf Jahren«; darüber zu entscheiden war nicht. Bei Übergabe des Vermögens haftet der Schuldner für die Mindestquote von 20 % und, wenn der Plan das nicht ausschließt, für die höhere zugesagte Quote. Der OGH bestätigte die Entscheidung (8 Ob 120/24s, 2024), ohne sich zu diesen Fragen zu äußern.
 * **OGH 8 Ob 109/13g** (2013): Wie der Treuhänder nach § 157i verwertet, freihändig oder gerichtlich, regelt das Gesetz nicht; der OGH ließ es offen. In einer Versteigerung behält der Schuldner seine eigenen Verfahrensrechte.
 * **OGH 8 Ob 137/25t** (2025): Das Rekursgericht wandte § 157l auch an, wenn nur einzelne Werte übergeben sind. Der OGH hat dazu nichts gesagt, weil er nicht mehr angerufen werden konnte.
-* **OGH 3 Ob 30/14d** (2014): Verliert der Treuhänder einen Prozess, muss der Schuldner und nicht er die Kosten zahlen, wenn der Plan nicht vorsorgt. Laut der Entscheidung hält es die »ganz herrschende Lehre« für möglich, ihm nur Anfechtungsansprüche zu übertragen; entschieden hat der OGH nach der bindenden Bestellung.
+* **OGH 3 Ob 30/14d** (2014): Verliert der Treuhänder einen Prozess, muss der Schuldner und nicht er die Kosten zahlen, wenn der Plan nicht vorsorgt (nebenbei gesagt). Laut der Entscheidung hält es die »ganz herrschende Lehre« für möglich, ihm nur Anfechtungsansprüche zu übertragen; entschieden hat der OGH nach der bindenden Bestellung.
+* **OGH 6 Ob 207/20i** (2021): Eine Treuhänderin nach § 157g klagt Ansprüche ein, die ihr der Schuldner im Plan übergeben hat. Was dazugehört, ergab sich hier aus Wortlaut und Zusammenhang des Plans. Ob er sonst wie ein Vertrag oder wie eine Entscheidung auszulegen ist, blieb offen; für das Zweite spreche die herrschende Ansicht (nebenbei).
 * **OGH RS0051564** (zur AO): Wer mit dem Schuldner abgeschlossen hat, kann sich auf die Unwirksamkeit gegenüber den Gläubigern nicht berufen.
 
 **Materialien** (Auslegungshilfe): ErläutRV 612 BlgNR XXIV. GP 27 f. Zu § 157g wird ‚nicht mehr auf den Dritten, sondern nur auf die Gläubiger abgestellt‘. Zu § 157j: ‚die Übergabe eines kleinen Teils davon reicht nicht aus‘.
@@ -38,6 +39,7 @@ Abfrage am 24. Dezember 2026 nach Norm: IO §§ 157g bis 157m in Justiz, VwGH un
 ## Auslegung
 
 * **Erstes Rechnungsjahr** (§ 157g Abs 4): Nach dem Wortlaut endet es schon mit dem Kalendermonat, in dem die Treuhandschaft beginnt. § 83 Abs 1 EO, die ähnliche Regel für den Zwangsverwalter, meint den Monat ein Jahr später („im Vorjahr“). Das Modell rechnet beide Tage; dazwischen ist die Antwort `offen`.
+* **Zeitpunkt der Rechnung nach dem Plan** (§ 157g Abs 4): Der Tag im Plan zählt wie ein Termin in einem Vertrag; fällt er auf einen Samstag, Sonntag oder Feiertag, gilt der nächste Werktag.
 * **Zwei Jahre** (§ 157i Abs 2): eine Zahlungsfrist; endet sie an einem Samstag, Sonntag oder Feiertag, gilt der nächste Werktag. Dasselbe gilt für den letzten Tag des Antrags auf Erstreckung.
 * **Sechs Monate** (§ 157h Abs 2 mit § 11 Abs 2): eine bloße Wartezeit, die an einem freien Tag nicht länger wird.
 * **Wesentliches, nicht gesamtes Vermögen** (§ 157m): Nach der herrschenden Lehre, die OLG Wien 6 R 176/24g nennt, genügt es; der Wortlaut verlangt alles. Antwort `offen`.
@@ -51,7 +53,7 @@ Abfrage am 24. Dezember 2026 nach Norm: IO §§ 157g bis 157m in Justiz, VwGH un
 
 **Wortlaut:** § 157i Abs 2 (`NOR40118037`): „Die Frist kann auch mehrmals, jedoch höchstens insgesamt um drei Jahre erstreckt werden.“
 
-**Rechtsprechung:** OLG Linz 2 R 179/25v (2026) billigt die Erstreckung um weitere zwei Jahre nach Ablauf der fünf; das ändere nichts »an der von der herrschenden Meinung argumentierten teleologischen Reduktion der Höchstzahlungsfrist«. Eine Entscheidung des OGH kann es dazu nicht geben, weil die zweite Instanz endgültig entscheidet.
+**Rechtsprechung:** OLG Linz 2 R 179/25v (2026) billigt die Erstreckung um weitere zwei Jahre nach Ablauf der fünf; das ändere nichts »an der von der herrschenden Meinung argumentierten teleologischen Reduktion der Höchstzahlungsfrist«. Der Schuldner hatte im Plan zugestimmt, einer Erstreckung nicht entgegenzutreten. Gegen den Beschluss über die Erstreckung ist der OGH nicht anrufbar (Satz 7); in einem anderen Verfahren, etwa einem Prozess des Treuhänders, könnte er sich dazu äußern.
 
 **Modell:** `erstrecken` rechnet beide Lesarten (`io_treuhand_erstreckung`).
 
@@ -78,7 +80,7 @@ open AustrianLawLean.IO.SanierungsplanUeberwachung (Einstellungsgrund einstellen
 open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
+open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Stellung des Treuhänders (§ 157g) -/
 
@@ -105,10 +107,11 @@ inductive Berufender where
     * @key p157g/abs3 -/
 def unwirksamFuer (betrifftVermoegen : Wertung) (ermaechtigt : Bool) : Berufender → Ausgang
   | .glaeubiger => folgeWenn (betrifftVermoegen.und (Wertung.ofBool !ermaechtigt))
-  | .vertragsseite | .dritter => .ausgeschlossen
+  | .vertragsseite => .ausgeschlossen
+  | .dritter => .nichtGeregelt
 
 /-- Der Schuldner verkauft eine übergebene Maschine: Die Gläubiger können sich wehren, der Käufer kommt damit nicht vom Vertrag los. -/
-theorem io_treuhand_unwirksam : unwirksamFuer .ja false .glaeubiger = .besteht ∧ unwirksamFuer .ja true .glaeubiger = .nichtGeregelt ∧ unwirksamFuer .nein false .glaeubiger = .nichtGeregelt ∧ unwirksamFuer .offen false .glaeubiger = .offen ∧ unwirksamFuer .ja false .vertragsseite = .ausgeschlossen ∧ unwirksamFuer .ja false .dritter = .ausgeschlossen := by
+theorem io_treuhand_unwirksam : unwirksamFuer .ja false .glaeubiger = .besteht ∧ unwirksamFuer .ja true .glaeubiger = .nichtGeregelt ∧ unwirksamFuer .nein false .glaeubiger = .nichtGeregelt ∧ unwirksamFuer .offen false .glaeubiger = .offen ∧ unwirksamFuer .ja false .vertragsseite = .ausgeschlossen ∧ unwirksamFuer .ja false .dritter = .nichtGeregelt := by
   decide
 
 /-- § 157g Abs 4 Satz 3: Letzter Tag des Rechnungsjahrs mit der Nummer `n` (null für das erste), nach dem Wortlaut und nach der Lesart des § 83 Abs 1 EO, die ein Jahr später endet. Jedes weitere dauert zwölf Monate.
@@ -121,18 +124,21 @@ def rechnungsjahrEnde (beginn : Datum) (n : Nat) : Datum × Datum :=
 theorem io_treuhand_rechnungsjahr : rechnungsjahrEnde ⟨2027, 6, 10⟩ 0 = (⟨2027, 6, 30⟩, ⟨2028, 6, 30⟩) ∧ rechnungsjahrEnde ⟨2027, 6, 10⟩ 1 = (⟨2028, 6, 30⟩, ⟨2029, 6, 30⟩) ∧ rechnungsjahrEnde ⟨2027, 12, 31⟩ 0 = (⟨2027, 12, 31⟩, ⟨2028, 12, 31⟩) ∧ rechnungsjahrEnde ⟨2028, 2, 1⟩ 0 = (⟨2028, 2, 29⟩, ⟨2029, 2, 28⟩) := by
   decide +kernel
 
-/-- § 157g Abs 4 Satz 2: Kommt die Rechnung über das Rechnungsjahr `n` an diesem Tag rechtzeitig? Nur, wenn der Plan keinen Zeitpunkt nennt; sonst gilt der Plan.
+/-- § 157g Abs 4 Satz 2: Kommt die Rechnung über das Rechnungsjahr `n` an diesem Tag rechtzeitig? `planZeitpunkt`: Tag, den der Plan dafür nennt; er geht vor. `none`: Der Plan nennt keinen, dann gelten 14 Tage.
     * @key p157g/abs4/satz2
-    * @nicht-modelliert p157g/abs4/satz1: Zeitpunkt nach dem Plan, Anordnung des Gerichts, Schlussrechnung, Prüfung nach §§ 121 und 122. -/
-def rechnungRechtzeitig (beginn : Datum) (n : Nat) (tag : Datum) : Wertung :=
+    * @nicht-modelliert p157g/abs4/satz1: Anordnung des Gerichts, Schlussrechnung, Prüfung nach §§ 121 und 122. -/
+def rechnungRechtzeitig (planZeitpunkt : Option Datum) (beginn : Datum) (n : Nat) (tag : Datum) : Wertung :=
   let letzter := fun d : Datum => tagesfristEnde (argKalender .offen) d.toTag 14
-  (Ende.aus (letzter (rechnungsjahrEnde beginn n).1) (letzter (rechnungsjahrEnde beginn n).2)).rechtzeitig tag.toTag
+  match planZeitpunkt with
+  | some d => (Fristfunktion.zivilrecht.ende (argKalender .offen) d.toTag).rechtzeitig tag.toTag
+  | none => (Ende.aus (letzter (rechnungsjahrEnde beginn n).1) (letzter (rechnungsjahrEnde beginn n).2)).rechtzeitig tag.toTag
 
-/-- Beginn am 10. Juni 2027: 14 Tage nach dem 30. Juni ist der 14. Juli; danach ist es offen, bis ein Jahr später auch die andere Lesart endet. Beginn im März 2027: Der 14. April zählt, der 15. ist offen; ein Jahr später endet die Frist am Karfreitag und damit am Dienstag nach Ostern, dem 18. April 2028. -/
+/-- Beginn am 10. Juni 2027: 14 Tage nach dem 30. Juni ist der 14. Juli; danach ist es offen, bis ein Jahr später auch die andere Lesart endet. Beginn im März 2027: Der 14. April zählt, der 15. ist offen; ein Jahr später endet die Frist am Karfreitag und damit am Dienstag nach Ostern, dem 18. April 2028. Nennt der Plan den 31. Juli 2027, einen Samstag, zählt noch Montag, der 2. August; nennt er den Karfreitag, ist es am Dienstag nach Ostern offen. -/
 theorem io_treuhand_rechnung :
-    let r := rechnungRechtzeitig ⟨2027, 6, 10⟩
+    let r := rechnungRechtzeitig none ⟨2027, 6, 10⟩
     r 0 ⟨2027, 7, 14⟩ = .ja ∧ r 0 ⟨2027, 7, 15⟩ = .offen ∧ r 0 ⟨2028, 7, 14⟩ = .offen ∧ r 0 ⟨2028, 7, 15⟩ = .nein ∧ r 1 ⟨2028, 7, 14⟩ = .ja ∧
-    rechnungRechtzeitig ⟨2027, 3, 1⟩ 0 ⟨2027, 4, 14⟩ = .ja ∧ rechnungRechtzeitig ⟨2027, 3, 1⟩ 0 ⟨2027, 4, 15⟩ = .offen ∧ rechnungRechtzeitig ⟨2027, 3, 1⟩ 0 ⟨2028, 4, 18⟩ = .offen ∧ rechnungRechtzeitig ⟨2027, 3, 1⟩ 0 ⟨2028, 4, 19⟩ = .nein := by
+    rechnungRechtzeitig none ⟨2027, 3, 1⟩ 0 ⟨2027, 4, 14⟩ = .ja ∧ rechnungRechtzeitig none ⟨2027, 3, 1⟩ 0 ⟨2027, 4, 15⟩ = .offen ∧ rechnungRechtzeitig none ⟨2027, 3, 1⟩ 0 ⟨2028, 4, 18⟩ = .offen ∧ rechnungRechtzeitig none ⟨2027, 3, 1⟩ 0 ⟨2028, 4, 19⟩ = .nein ∧
+    rechnungRechtzeitig (some ⟨2027, 7, 31⟩) ⟨2027, 6, 10⟩ 0 ⟨2027, 7, 15⟩ = .ja ∧ rechnungRechtzeitig (some ⟨2027, 7, 31⟩) ⟨2027, 6, 10⟩ 0 ⟨2027, 8, 2⟩ = .ja ∧ rechnungRechtzeitig (some ⟨2027, 7, 31⟩) ⟨2027, 6, 10⟩ 0 ⟨2027, 8, 3⟩ = .nein ∧ rechnungRechtzeitig (some ⟨2027, 3, 26⟩) ⟨2026, 3, 1⟩ 0 ⟨2027, 3, 30⟩ = .offen := by
   decide +kernel
 
 /-! ## Prozesse, neue Insolvenz, Hypothek (§ 157h) -/
@@ -250,13 +256,10 @@ theorem io_treuhand_abstimmung :
     g .ja .ja true = .besteht ∧ g .nein .ja true = .ausgeschlossen ∧ g .ja .nein true = .ausgeschlossen ∧ g .ja .ja false = .ausgeschlossen ∧ g .ja .offen true = .offen ∧ gleichAbstimmen true .ja .nein .nein false = .besteht ∧ gleichAbstimmen false .nein .nein .nein false = .besteht ∧ gleichAbstimmen false .offen .nein .nein false = .offen ∧ gleichAbstimmen false .offen .ja .ja true = .besteht := by
   decide
 
-/-- § 157k Abs 1 mit § 82 Abs 1: Regelentlohnung des Treuhänders in Cent, ohne Umsatzsteuer. `erloes`: was die Verwertung gebracht hat. Nach oben oder unten geht es wie in `IO.Entlohnung.abweichung`; dabei zählt auch, ob der Plan erfüllt wurde.
+/-- § 157k Abs 1 mit § 82 Abs 1: Die Regelentlohnung des Treuhänders rechnet `IO.Entlohnung.regelentlohnung`, ohne Umsatzsteuer, vom Erlös der Verwertung. 100.000 Euro Erlös: 3.000 Euro fest und 16.100 aus der Staffel. Wer nur überwacht, bekommt weit weniger (`io_plan_treuhaender_lohn`). Zuschläge und Abschläge sind hier nicht gerechnet.
     * @key p157k/abs1
-    * @nicht-modelliert p157k/abs2: Abweichungen und Verfahren (§§ 82b, 82c, 125). -/
-def entlohnungCent (antrag : Datum) (erloes : Nat) : Nat := Entlohnung.regelentlohnung antrag erloes
-
-/-- 100.000 Euro Erlös: 3.000 Euro fest und 16.100 aus der Staffel. Wer nur überwacht, bekommt weit weniger (`io_plan_treuhaender_lohn`). -/
-theorem io_treuhand_lohn : entlohnungCent ⟨2027, 6, 1⟩ 10000000 = 1910000 ∧ entlohnungCent ⟨2027, 6, 1⟩ 0 = 300000 := by
+    * @nicht-modelliert p157k/abs2: Abweichungen, auch danach, ob der Plan erfüllt wurde, und Verfahren (§§ 82b, 82c, 125). -/
+theorem io_treuhand_lohn : Entlohnung.regelentlohnung ⟨2027, 6, 1⟩ 10000000 = 1910000 ∧ Entlohnung.regelentlohnung ⟨2027, 6, 1⟩ 0 = 300000 := by
   decide
 
 /-! ## Einstellung und Verzug (§§ 157l, 157m) -/

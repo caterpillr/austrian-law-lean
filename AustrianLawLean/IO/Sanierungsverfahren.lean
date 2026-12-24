@@ -30,13 +30,14 @@ Abfrage am 24. Dezember 2026 nach Norm zur IO: Justiz § 167 3, §§ 166, 168, 1
 ## Befunde
 
 * **Den Namen Sanierungsverfahren gibt es nur auf eigenen Antrag** (`io_verfahren_bezeichnung`): Beantragt nur ein Gläubiger die Insolvenz, ist es ein Konkursverfahren.
-* **Der Name hat Folgen** (`io_verfahren_aenderung`): Mit dem Wechsel zum Konkursverfahren endet die Eigenverwaltung (§ 170 Abs 1 Z 2), und eine GmbH ist aufgelöst.
+* **Scheitert der Plan, muss das Gericht umbenennen** (`io_verfahren_aenderung`). Das hat Folgen, die der Satz nicht rechnet: Das Gericht muss die Eigenverwaltung entziehen (§ 170 Abs 1 Z 2; `IO.Eigenverwaltung.entziehen`), wirksam mit dem Tag nach der Bekanntmachung, und eine GmbH ist aufgelöst (8 Ob 9/22i).
 * **Ein Plan ist auch im Konkursverfahren noch möglich;** § 180 Abs 2 setzt das voraus.
 
 ## Auslegung
 
 * **60 bis 90 Tage** (§ 168 Abs 1): eine Vorgabe an das Gericht mit dem Zusatz „in der Regel“. Das Modell sagt nur, ob der Termin im üblichen Rahmen liegt. Es prüft beide möglichen Anfangstage, den Tag der Bekanntmachung und den Tag danach.
 * **90 Tage Schonfrist** (§ 168 Abs 2): Das Modell zählt wie `IO.Unternehmensfortfuehrung.verwertungGesperrt`. Am Tag, an dem beide Zählungen auseinandergehen, ist die Antwort `offen`.
+* **Geringfügiger Konkurs bei Privatpersonen** (§ 180a): Die Stelle spricht von der „Konkursmasse“. Ob sie über § 181 auch im Schuldenregulierungsverfahren gilt, ist nicht gesagt; Antwort `offen`.
 * **Reicht die Masse nicht** (§ 167 Abs 3 Z 1): Der Verwalter muss es angezeigt haben; dass es so ist, genügt nicht.
 
 ## Zeitlicher Bereich
@@ -205,13 +206,19 @@ theorem io_verfahren_schonfrist :
 
 /-! ## Geringfügiger Konkurs (§ 180a) -/
 
-/-- § 180a: Kann das Gericht in der Prüfungstagsatzung auch alles andere verhandeln lassen? `vermoegen`: voraussichtliches Vermögen der Konkursmasse in Cent. `verteilung`: Es soll auch um die Verteilung gehen, dann muss das `zweckmaessig` sein.
+/-- § 180a: Kann das Gericht in der Prüfungstagsatzung auch alles andere verhandeln lassen? `b`: Name des Verfahrens; im Sanierungsverfahren gilt die Stelle nicht, für Privatpersonen ist es `offen`. `vermoegen`: voraussichtliches Vermögen der Konkursmasse in Cent. `verteilung`: Es soll auch um die Verteilung gehen, dann muss das `zweckmaessig` sein.
     * @key p180a/t1 -/
-def zusammenVerhandeln (vermoegen : Nat) (verteilung : Bool) (zweckmaessig : Wertung) : Ausgang :=
-  folgeWenn ((Wertung.ofBool (decide (vermoegen ≤ 5000000))).und (if verteilung then zweckmaessig else .ja))
+def zusammenVerhandeln (b : Bezeichnung) (vermoegen : Nat) (verteilung : Bool) (zweckmaessig : Wertung) : Ausgang :=
+  let konkurs : Wertung := match b with
+    | .konkursverfahren => .ja
+    | .sanierungsverfahren => .nein
+    | .schuldenregulierungsverfahren => .offen
+  folgeWenn (konkurs.und ((Wertung.ofBool (decide (vermoegen ≤ 5000000))).und (if verteilung then zweckmaessig else .ja)))
 
 /-- Genau 50.000 Euro sind noch geringfügig. -/
-theorem io_verfahren_geringfuegig : zusammenVerhandeln 5000000 false .nein = .besteht ∧ zusammenVerhandeln 5000001 false .ja = .nichtGeregelt ∧ zusammenVerhandeln 4000000 true .ja = .besteht ∧ zusammenVerhandeln 4000000 true .nein = .nichtGeregelt ∧ zusammenVerhandeln 4000000 true .offen = .offen := by
+theorem io_verfahren_geringfuegig :
+    let z := zusammenVerhandeln .konkursverfahren
+    z 5000000 false .nein = .besteht ∧ z 5000001 false .ja = .nichtGeregelt ∧ z 4000000 true .ja = .besteht ∧ z 4000000 true .nein = .nichtGeregelt ∧ z 4000000 true .offen = .offen ∧ zusammenVerhandeln .sanierungsverfahren 4000000 false .ja = .nichtGeregelt ∧ zusammenVerhandeln .schuldenregulierungsverfahren 4000000 false .ja = .offen ∧ zusammenVerhandeln .schuldenregulierungsverfahren 5000001 false .ja = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.IO.Sanierungsverfahren

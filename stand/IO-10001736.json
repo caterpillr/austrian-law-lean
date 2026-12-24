@@ -381,8 +381,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Insolvenzantrag.lean",
-        "AustrianLawLean/IO/Eigenverwaltung.lean",
-        "AustrianLawLean/IO/Sanierung.lean"
+        "AustrianLawLean/IO/Eigenverwaltung.lean"
       ]
     },
     {

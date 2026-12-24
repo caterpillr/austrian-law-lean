@@ -62,8 +62,8 @@ open IO.Sanierung in
 /-- **Frage:** Reichen 15 % der Forderungen binnen zwei Jahren für einen Sanierungsplan?
     **Antwort:** Nein, der Sanierungsplan braucht nach § 141 Abs 1 IO mindestens 20 % in längstens zwei
     Jahren. Für die Eigenverwaltung nach § 169 Abs 1 IO müssen es mindestens 30 % sein (bei
-    vollständigen Urkunden). Mit 29,9 % stellt das Gericht den Antrag zuerst zur Verbesserung zurück;
-    wird er nicht rechtzeitig verbessert, gibt es keine Eigenverwaltung. -/
+    vollständigen Urkunden). Mit 29,9 % ist das nicht der vorgeschriebene Plan: Das Gericht stellt den Antrag
+    zuerst zur Verbesserung zurück (Abs 5); wird er nicht rechtzeitig verbessert, gibt es keine Eigenverwaltung. -/
 theorem frage_mindestquote :
     angebotZulaessig ⟨150, 24, false⟩ = false ∧
     angebotZulaessig ⟨200, 24, false⟩ = true ∧

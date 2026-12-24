@@ -29,7 +29,7 @@ Eine Übergangsregel, nach der der alte Abs 4 weitergilt, enthält der Antragste
 
 ## Aussage der Materialien
 
-Der Initiativantrag 403/A XXVII. GP (4. COVID-19-Gesetz) begründet die Aufhebung zu Art. 33: „Ebenso verhält es sich mit der Verständigung nach § 78 Abs. 4, weil die Kreditinstitute im Anlassfall ohnehin eine Abfrage in der Insolvenzdatei vornehmen.“ § 176 kommt im Antrag nicht vor. Dass die Anpassung übersehen wurde, ist daher ein Schluss, keine Aussage der Materialien.
+Der Initiativantrag 403/A XXVII. GP (4. COVID-19-Gesetz) begründet die Aufhebung zu Art. 33: ‚Ebenso verhält es sich mit der Verständigung nach § 78 Abs. 4, weil die Kreditinstitute im Anlassfall ohnehin eine Abfrage in der Insolvenzdatei vornehmen.‘ § 176 kommt im Antrag nicht vor. Dass die Anpassung übersehen wurde, ist daher ein Schluss, keine Aussage der Materialien.
 
 Rechtsprechung: keine gefunden (RIS Justiz, 24. 12. 2026: Rechtssätze zu § 176 IO 0 Treffer; Suche in den Entscheidungstexten nach „§ 176 Z 1 IO“ 0 Treffer).
 

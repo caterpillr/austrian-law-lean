@@ -18,7 +18,7 @@ Benachbarte Bestimmungen, hier nur als Eingabe oder Rechengröße: Quote, Urkund
 
 Abfrage am 24. Dezember 2026 nach Norm: Justiz zur IO § 169 2, § 171 1, §§ 170, 173, 174, 175 je 0; zur AO § 8 43, § 10 71 (nach dem Kurztext ausgewählt); VwGH zur IO je 0; VfGH § 169 2 (G 46/2022, Antrag unzulässig), sonst je 0. Dazu Suche in den Entscheidungstexten. Vorbild der Bestimmungen war die Ausgleichsordnung (AO), die bis 30. Juni 2010 galt; Rechtssätze dazu sind so gekennzeichnet. Im Volltext gelesen: 6 Ob 208/13a, 17 Ob 10/21a, 3 Ob 243/11y, 8 Ob 133/17t, 13 Os 118/22k, OLG Wien 6 R 142/24g, 6 R 56/25m, 3 R 179/25b, 6 R 221/26b.
 
-* **OLG Wien 6 R 142/24g, RW0001095** (2024): Zwei Tage zur Verbesserung waren »deutlich zu kurz«. Gibt es keinen Antrag eines Gläubigers, darf das Gericht auch Zeit geben, um Urkunden erst zu erstellen. Zu verbessern sind auch inhaltliche Mängel. Das Gericht prüft bei der Eröffnung nur formell.
+* **OLG Wien 6 R 142/24g, RW0001095** (2024): Zwei Tage zur Verbesserung waren »deutlich zu kurz«. Nebenbei gesagt: Ohne Antrag eines Gläubigers darf das Gericht auch Zeit geben, um Urkunden erst zu erstellen, und zu verbessern sind auch inhaltliche Mängel. Zur Eigenverwaltung kam es nicht mehr, weil der Konkurs schon eröffnet war. Das Gericht prüft bei der Eröffnung nur formell.
 * **OLG Wien 6 R 56/25m** (2025): Wer die Voraussetzungen erfüllt, hat einen »Rechtsanspruch auf die Eigenverwaltung«. Er muss sie vor der Eröffnung beantragen; nachträglich gibt es sie nicht.
 * **OGH 6 Ob 208/13a, RS0129727** (2014): Der Rücktritt von einem noch offenen Vertrag braucht die Genehmigung, der Eintritt nicht, wenn er zum gewöhnlichen Betrieb gehört. Erklären muss beides der Schuldner.
 * **OLG Wien 3 R 179/25b** (2026): Ein Darlehen aufzunehmen gehört nicht zum gewöhnlichen Betrieb. Fehlt die Genehmigung, ist es nur gegenüber den Gläubigern dieses Verfahrens unwirksam, und nur bis zur Aufhebung.
@@ -40,7 +40,10 @@ Abfrage am 24. Dezember 2026 nach Norm: Justiz zur IO § 169 2, § 171 1, §§ 1
 ## Auslegung
 
 * **90 Tage** (§ 170 Abs 1 Z 3): Das Gesetz sagt nicht, ob der Tag der Bekanntmachung mitzählt und ob ein freier Tag am Ende die Frist verschiebt. Das Modell nimmt als frühestes Ende 90 Tage nach der Bekanntmachung und als spätestes 90 Tage nach dem Folgetag samt Verschiebung; dazwischen `offen`.
-* **Rücktritt und Kündigung ohne Genehmigung** (§ 171 Abs 3): Der Absatz verlangt, dass der Dritte zweierlei wissen musste, darunter das Überschreiten des gewöhnlichen Betriebs. Gehört die Vertragsauflösung zum gewöhnlichen Betrieb, passt das nicht; dann `offen`.
+* **Was der Dritte wissen musste** (§ 171 Abs 3): zweierlei, nämlich dass die Handlung „über den gewöhnlichen Unternehmensbetrieb“ hinausgeht, und dazu, dass die Zustimmung fehlt oder Einspruch erhoben wurde.
+* **Gewöhnliches Geschäft gegen den Einspruch** (§ 171 Abs 3): Der Absatz nennt auch Handlungen „gegen Einspruch“, verlangt aber das Wissen um ein Überschreiten, das es hier nicht gibt. Kannte der Dritte den Einspruch, bleibt es `offen`; kannte er ihn nicht, ist er geschützt.
+* **Rücktritt und Kündigung ohne Genehmigung** (§ 171 Abs 3): Gehört die Vertragsauflösung zum gewöhnlichen Betrieb, passt die erste Bedingung ebenso wenig; dann `offen`.
+* **Fehlende Unterschrift** (§ 169 Abs 3): Ein Vermögensverzeichnis ohne eigenhändige Unterschrift oder ohne die Bereitschaft, es vor Gericht zu unterfertigen, ist nicht die vorgeschriebene Urkunde; der Antrag geht zur Verbesserung zurück. Dasselbe gilt für fehlende Jahresabschlüsse und für einen Plan mit weniger als 30 % (`IO.Sanierung.entscheidung`).
 * **Darlehen, Belastungsverbot:** nach OLG Wien 3 R 179/25b und RS0010812 (zur AO) nicht gewöhnlich. Was sonst gewöhnlich ist, bleibt eine Eingabe.
 
 ## Spannungen
@@ -52,9 +55,9 @@ Abfrage am 24. Dezember 2026 nach Norm: Justiz zur IO § 169 2, § 171 1, §§ 1
 
 **Materialien:** ErläutRV 612 BlgNR XXIV. GP 30: Die Frist ‚darf aber vom Insolvenzgericht nicht so lange bemessen werden, dass dem Schuldner noch Zeit gegeben wird, die erforderlichen Unterlagen überhaupt erst zu erstellen‘.
 
-**Rechtsprechung:** OLG Wien 6 R 142/24g, RW0001095 (2024): »Ohne konkurrierenden Gläubigerantrag kann« auch »eine Verbesserungsfrist für Urkunden gesetzt werden, die erst erstellt werden müssen«.
+**Rechtsprechung:** OLG Wien 6 R 142/24g, RW0001095 (2024), nebenbei: »Ohne konkurrierenden Gläubigerantrag kann« auch »eine Verbesserungsfrist für Urkunden gesetzt werden, die erst erstellt werden müssen«. Die Entscheidung nennt zwei frühere des OLG Wien (ZIK 2014/225, 2015/31), die den Materialien folgen.
 
-**Modell:** `zeitZumErstellen` folgt der Entscheidung; mit Antrag eines Gläubigers bleibt es `offen` (`io_eigenverwaltung_verbesserung`).
+**Modell:** legt sich nicht fest. `ueberAntrag` nimmt nur, ob die Frist abgelaufen ist; wie lang sie sein darf, bleibt offen, auch ohne Antrag eines Gläubigers.
 
 ## Zeitlicher Bereich
 
@@ -67,7 +70,7 @@ Abfrage am 24. Dezember 2026 nach Norm: Justiz zur IO § 169 2, § 171 1, §§ 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 169, 170, 171, 173, 174, 175 IO (Sanierungsverfahren mit Eigenverwaltung: Antrag, Entziehung, Geschäfte des Schuldners), OGH 6 Ob 208/13a, 3 Ob 243/11y, OLG Wien 6 R 142/24g, 3 R 179/25b | `io_eigenverwaltung_antrag`, `io_eigenverwaltung_abschluesse`, `io_eigenverwaltung_unterschrift`, `io_eigenverwaltung_verbesserung`, `io_eigenverwaltung_90_tage`, `io_eigenverwaltung_entziehung`, `io_eigenverwaltung_entzogen_ab`, `io_eigenverwaltung_handlung`, `io_eigenverwaltung_schliessung`, `io_eigenverwaltung_unwirksam`, `io_eigenverwaltung_prozess`, `io_eigenverwaltung_masseforderung`, `io_eigenverwaltung_unterhalt`
+-- Modultabelle: §§ 169, 170, 171, 173, 174, 175 IO (Sanierungsverfahren mit Eigenverwaltung: Antrag, Entziehung, Geschäfte des Schuldners), OGH 6 Ob 208/13a, 3 Ob 243/11y, OLG Wien 6 R 142/24g, 3 R 179/25b | `io_eigenverwaltung_antrag`, `io_eigenverwaltung_abschluesse`, `io_eigenverwaltung_unterschrift`, `io_eigenverwaltung_90_tage`, `io_eigenverwaltung_entziehung`, `io_eigenverwaltung_entzogen_ab`, `io_eigenverwaltung_handlung`, `io_eigenverwaltung_schliessung`, `io_eigenverwaltung_unwirksam`, `io_eigenverwaltung_prozess`, `io_eigenverwaltung_masseforderung`, `io_eigenverwaltung_unterhalt`
 
 namespace AustrianLawLean.IO.Eigenverwaltung
 
@@ -85,19 +88,6 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 
 /-! ## Antrag (§ 169) -/
 
-/-- § 169 Abs 1 und 5: Was geschieht mit dem Antrag auf Eigenverwaltung? `vorEroeffnung`: Er wurde vor der Eröffnung gestellt; später gibt es keine Eigenverwaltung mehr (OLG Wien 6 R 56/25m). `fristVorbei`: Die Frist zur Verbesserung ist abgelaufen. Quote, Urkunden und Angaben prüft `IO.Sanierung.entscheidung`.
-    * @key p169/abs1
-    * @key p169/abs5/satz1
-    * @key p169/abs5/satz2 -/
-def ueberAntrag (s : Schuldnerart) (vorEroeffnung : Bool) (a : Eigenverwaltungsantrag) (fristVorbei : Bool) : Entscheidung :=
-  if anwendbar s = .besteht && vorEroeffnung then entscheidung a fristVorbei else .keineEigenverwaltung
-
-/-- Mit 30 % und allen Unterlagen ja, mit 29,9 % zuerst zurück zur Verbesserung, nach der Eröffnung nicht mehr. -/
-theorem io_eigenverwaltung_antrag :
-    let e := ueberAntrag .juristischePerson
-    e true antragVollstaendig false = .eigenverwaltung ∧ e false antragVollstaendig false = .keineEigenverwaltung ∧ e true { antragVollstaendig with quotePromille := 299 } false = .verbesserungAuftragen ∧ e true { antragVollstaendig with status := false } true = .keineEigenverwaltung ∧ ueberAntrag (.mensch false) true antragVollstaendig false = .keineEigenverwaltung ∧ ueberAntrag (.mensch true) true antragVollstaendig false = .eigenverwaltung := by
-  decide
-
 /-- § 169 Abs 2: Hat der Schuldner genug Jahresabschlüsse vorgelegt? `pflicht`: Er muss nach Unternehmensrecht Jahresabschlüsse aufstellen. `jahre`: abgeschlossene Geschäftsjahre seit Beginn des Unternehmens. `vorgelegt`: für wie viele der letzten Jahre er sie vorlegt.
     * @key p169/abs2/satz1
     * @key p169/abs2/satz2 -/
@@ -107,20 +97,46 @@ def abschluesseGenuegen (pflicht : Bool) (jahre vorgelegt : Nat) : Bool := !pfli
 theorem io_eigenverwaltung_abschluesse : abschluesseGenuegen true 10 3 = true ∧ abschluesseGenuegen true 10 2 = false ∧ abschluesseGenuegen true 2 2 = true ∧ abschluesseGenuegen true 2 1 = false ∧ abschluesseGenuegen false 10 0 = true := by
   decide
 
-/-- § 169 Abs 3: Ist das Vermögensverzeichnis in Ordnung? `unterschrieben`: Der Schuldner hat es eigenhändig unterschrieben. `bereit`: Er hat zugleich erklärt, dessen Richtigkeit vor Gericht zu unterfertigen.
-    * @key p169/abs3
-    * @nicht-modelliert p169/abs4: Belege, soweit zumutbar. -/
-def verzeichnisInOrdnung (unterschrieben bereit : Bool) : Bool := unterschrieben && bereit
+/-- Was das Vermögensverzeichnis und die Jahresabschlüsse erfüllen müssen (§ 169 Abs 2 und 3). -/
+structure Beilagen where
+  /-- Abs 3: Der Schuldner hat das Vermögensverzeichnis eigenhändig unterschrieben. -/
+  unterschrieben : Bool
+  /-- Abs 3: Er hat sich zugleich bereit erklärt, dessen Richtigkeit vor Gericht zu unterfertigen. -/
+  bereit : Bool
+  /-- Abs 2: Er muss nach Unternehmensrecht Jahresabschlüsse aufstellen. -/
+  abschlusspflicht : Bool
+  /-- Abs 2: abgeschlossene Geschäftsjahre seit Beginn des Unternehmens. -/
+  jahre : Nat
+  /-- Abs 2: für wie viele der letzten Jahre er die Abschlüsse vorlegt. -/
+  vorgelegt : Nat
+  deriving DecidableEq, Repr
 
-/-- Beides ist nötig. -/
-theorem io_eigenverwaltung_unterschrift : verzeichnisInOrdnung true true = true ∧ verzeichnisInOrdnung true false = false ∧ verzeichnisInOrdnung false true = false := by
+/-- Eine Firma mit zehn Geschäftsjahren, die alles beilegt. -/
+def beilagenVollstaendig : Beilagen := ⟨true, true, true, 10, 3⟩
+
+/-- § 169: Was geschieht mit dem Antrag auf Eigenverwaltung? `vorEroeffnung`: Er wurde vor der Eröffnung gestellt; später gibt es keine Eigenverwaltung mehr (OLG Wien 6 R 56/25m). `fristVorbei`: Die Frist zur Verbesserung ist abgelaufen. Quote, Urkunden und Angaben prüft `IO.Sanierung.entscheidung`; das Vermögensverzeichnis zählt nur mit Unterschrift und Bereitschaft, und ob die Jahresabschlüsse genügen, ergibt sich allein aus `b`.
+    * @key p169/abs1
+    * @key p169/abs3
+    * @nicht-modelliert p169/abs4: Belege, soweit zumutbar.
+    * @key p169/abs5/satz1
+    * @key p169/abs5/satz2 -/
+def ueberAntrag (s : Schuldnerart) (vorEroeffnung : Bool) (a : Eigenverwaltungsantrag) (b : Beilagen) (fristVorbei : Bool) : Entscheidung :=
+  if anwendbar s = .besteht && vorEroeffnung then
+    entscheidung { a with
+      vermoegensverzeichnis := a.vermoegensverzeichnis && b.unterschrieben && b.bereit
+      jahresabschluesse := abschluesseGenuegen b.abschlusspflicht b.jahre b.vorgelegt } fristVorbei
+  else .keineEigenverwaltung
+
+/-- Mit 30 % und allen Unterlagen ja, mit 29,9 % zuerst zurück zur Verbesserung, nach der Eröffnung nicht mehr. -/
+theorem io_eigenverwaltung_antrag :
+    let e := fun s vorher a => ueberAntrag s vorher a beilagenVollstaendig
+    e .juristischePerson true antragVollstaendig false = .eigenverwaltung ∧ e .juristischePerson false antragVollstaendig false = .keineEigenverwaltung ∧ e .juristischePerson true { antragVollstaendig with quotePromille := 299 } false = .verbesserungAuftragen ∧ e .juristischePerson true { antragVollstaendig with status := false } true = .keineEigenverwaltung ∧ e (.mensch false) true antragVollstaendig false = .keineEigenverwaltung ∧ e (.mensch true) true antragVollstaendig false = .eigenverwaltung := by
   decide
 
-/-- § 169 Abs 5 mit OLG Wien 6 R 142/24g: Darf die Frist zur Verbesserung so lang sein, dass der Schuldner fehlende Urkunden erst erstellen kann? `glaeubigerantrag`: Auch ein Gläubiger hat die Eröffnung beantragt. -/
-def zeitZumErstellen (glaeubigerantrag : Bool) : Ausgang := if glaeubigerantrag then .offen else .besteht
-
-/-- Drängt kein Gläubiger, ist Zeit dafür. -/
-theorem io_eigenverwaltung_verbesserung : zeitZumErstellen false = .besteht ∧ zeitZumErstellen true = .offen := by
+/-- Fehlt die Unterschrift, die Bereitschaft oder ein Jahresabschluss, geht der Antrag zurück; nach Ablauf der Frist gibt es keine Eigenverwaltung. -/
+theorem io_eigenverwaltung_unterschrift :
+    let e := fun b => ueberAntrag .juristischePerson true antragVollstaendig b
+    e { beilagenVollstaendig with unterschrieben := false } false = .verbesserungAuftragen ∧ e { beilagenVollstaendig with bereit := false } false = .verbesserungAuftragen ∧ e { beilagenVollstaendig with vorgelegt := 2 } false = .verbesserungAuftragen ∧ e { beilagenVollstaendig with unterschrieben := false } true = .keineEigenverwaltung ∧ e { beilagenVollstaendig with abschlusspflicht := false, vorgelegt := 0 } false = .eigenverwaltung ∧ ueberAntrag .juristischePerson true { antragVollstaendig with vermoegensverzeichnis := false } beilagenVollstaendig false = .verbesserungAuftragen := by
   decide
 
 /-! ## Entziehung (§ 170) -/
@@ -186,12 +202,9 @@ def darf (genehmigt einspruchVorher : Bool) : Handlung → Ausgang
 theorem io_eigenverwaltung_handlung : darf false false .gewoehnlich = .besteht ∧ darf false true .gewoehnlich = .ausgeschlossen ∧ darf false false .darueberHinaus = .ausgeschlossen ∧ darf true false .darueberHinaus = .besteht ∧ darf false false (.vertragLoesen .ja) = .ausgeschlossen ∧ darf true false (.vertragLoesen .ja) = .besteht := by
   decide
 
-/-- § 171 Abs 2: Darf der Schuldner sein Unternehmen schließen oder wieder öffnen? Dafür genügt der Sanierungsverwalter nicht, es braucht das Gericht; § 115 gilt entsprechend.
+/-- § 171 Abs 2: Schließen oder wieder öffnen darf der Schuldner sein Unternehmen nur mit Bewilligung des Gerichts, der Sanierungsverwalter genügt nicht. Es rechnet dieselbe Funktion wie beim Masseverwalter (`IO.Unternehmensfortfuehrung.schliessenOderOeffnen`); § 115 gilt entsprechend.
     * @key p171/abs2 -/
-def darfSchliessen (gerichtBewilligt : Bool) : Ausgang := schliessenOderOeffnen gerichtBewilligt
-
-/-- Nur mit Bewilligung des Gerichts. -/
-theorem io_eigenverwaltung_schliessung : darfSchliessen true = .besteht ∧ darfSchliessen false = .ausgeschlossen := by
+theorem io_eigenverwaltung_schliessung : schliessenOderOeffnen true = .besteht ∧ schliessenOderOeffnen false = .ausgeschlossen := by
   decide
 
 /-- Was der Dritte zur Zeit des Geschäfts wusste oder wissen musste (RS0051572 zur AO). -/
@@ -209,14 +222,14 @@ structure Drittkenntnis where
 def unwirksam (genehmigt einspruchVorher : Bool) (h : Handlung) (k : Drittkenntnis) (aufgehoben : Bool) : Wertung :=
   if aufgehoben || darf genehmigt einspruchVorher h = .besteht then .nein
   else match h with
-  | .gewoehnlich => k.einspruch
-  | .darueberHinaus => k.ueberGewoehnlich.und k.ohneZustimmung
-  | .vertragLoesen gewoehnlich => k.ohneZustimmung.und (if gewoehnlich = .nein then k.ueberGewoehnlich else .offen)
+  | .gewoehnlich => k.einspruch.und .offen
+  | .darueberHinaus => k.ueberGewoehnlich.und (k.ohneZustimmung.oder k.einspruch)
+  | .vertragLoesen gewoehnlich => (k.ohneZustimmung.oder k.einspruch).und (if gewoehnlich = .nein then k.ueberGewoehnlich else .offen)
 
-/-- Der Kreditgeber weiß, dass der Verwalter nicht zugestimmt hat: unwirksam. Musste er es nicht wissen, ist er geschützt. -/
+/-- Der Kreditgeber weiß, dass der Verwalter nicht zugestimmt oder widersprochen hat: unwirksam. Musste er beides nicht wissen, ist er geschützt. -/
 theorem io_eigenverwaltung_unwirksam :
     let u := fun h k => unwirksam false true h k false
-    u .darueberHinaus ⟨.ja, .ja, .nein⟩ = .ja ∧ u .darueberHinaus ⟨.ja, .nein, .nein⟩ = .nein ∧ u .darueberHinaus ⟨.nein, .ja, .nein⟩ = .nein ∧ u .gewoehnlich ⟨.nein, .ja, .ja⟩ = .ja ∧ u .gewoehnlich ⟨.ja, .ja, .nein⟩ = .nein ∧ u (.vertragLoesen .nein) ⟨.ja, .ja, .nein⟩ = .ja ∧ u (.vertragLoesen .nein) ⟨.nein, .ja, .nein⟩ = .nein ∧ u (.vertragLoesen .ja) ⟨.nein, .ja, .nein⟩ = .offen ∧ u (.vertragLoesen .ja) ⟨.nein, .nein, .nein⟩ = .nein ∧
+    u .darueberHinaus ⟨.ja, .ja, .nein⟩ = .ja ∧ u .darueberHinaus ⟨.ja, .nein, .nein⟩ = .nein ∧ u .darueberHinaus ⟨.nein, .ja, .nein⟩ = .nein ∧ u .darueberHinaus ⟨.ja, .nein, .ja⟩ = .ja ∧ u .darueberHinaus ⟨.nein, .nein, .ja⟩ = .nein ∧ u (.vertragLoesen .nein) ⟨.ja, .nein, .ja⟩ = .ja ∧ u .gewoehnlich ⟨.nein, .ja, .ja⟩ = .offen ∧ u .gewoehnlich ⟨.ja, .ja, .nein⟩ = .nein ∧ u (.vertragLoesen .nein) ⟨.ja, .ja, .nein⟩ = .ja ∧ u (.vertragLoesen .nein) ⟨.nein, .ja, .nein⟩ = .nein ∧ u (.vertragLoesen .ja) ⟨.nein, .ja, .nein⟩ = .offen ∧ u (.vertragLoesen .ja) ⟨.nein, .nein, .nein⟩ = .nein ∧
     unwirksam false true .darueberHinaus ⟨.ja, .ja, .nein⟩ true = .nein ∧ unwirksam true false .darueberHinaus ⟨.ja, .ja, .nein⟩ false = .nein ∧ unwirksam false false .gewoehnlich ⟨.ja, .ja, .ja⟩ false = .nein := by
   decide
 

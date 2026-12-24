@@ -38,6 +38,7 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 164 0/8, § 164a 0/0,
 ## Auslegung
 
 * **Kommanditist** (§ 164): Er haftet beschränkt und muss nicht zustimmen; gezählt werden nur die unbeschränkt haftenden Gesellschafter.
+* **Niemand bekannt, der zustimmen müsste** (§ 164 Abs 1), etwa weil die Erben einer Verlassenschaft noch nicht feststehen: Das Gesetz sagt dazu nichts; Antwort `offen`.
 * **Ausgeschiedener Gesellschafter** (§ 164a): Begrenzt wird nur die Haftung, die „auf dem Gesetz“ beruht; für ein eigenes Versprechen gilt dasselbe wie bei § 164.
 * **Plan des Gesellschafters allein** (§ 165 Abs 1): Der Gesellschaftsgläubiger bekommt von ihm die Quote seines Plans von der ganzen Forderung; die Gesellschaft haftet weiter.
 
@@ -76,14 +77,14 @@ inductive Schuldner164 where
   | mensch
   deriving DecidableEq, Repr
 
-/-- § 164 Abs 1 und RS0113711: Kann der Plan geschlossen werden? `zustimmungen`: je unbeschränkt haftendem Gesellschafter oder Erben, ob er zustimmt. Die Mehrheit der Gläubiger braucht es immer dazu.
+/-- § 164 Abs 1 und RS0113711: Kann der Plan geschlossen werden? `zustimmungen`: je unbeschränkt haftendem Gesellschafter oder Erben, ob er zustimmt. Eine leere Liste heißt, dass niemand bekannt ist, der zustimmen müsste; dann `offen`. Die Mehrheit der Gläubiger braucht es immer dazu.
     * @key p164/abs1 -/
 def zustimmungLiegtVor (s : Schuldner164) (zustimmungen : List Bool) : Ausgang := match s with
-  | .personengesellschaft | .verlassenschaft => befugnis (Wertung.ofBool (zustimmungen.all id))
+  | .personengesellschaft | .verlassenschaft => if zustimmungen.isEmpty then .offen else befugnis (Wertung.ofBool (zustimmungen.all id))
   | .juristischePerson | .mensch => .nichtGeregelt
 
 /-- Bei einer OG mit drei Gesellschaftern müssen alle drei zustimmen, bei einer GmbH niemand. -/
-theorem io_plan_gesellschafter_zustimmung : zustimmungLiegtVor .personengesellschaft [true, true, true] = .besteht ∧ zustimmungLiegtVor .personengesellschaft [true, false, true] = .ausgeschlossen ∧ zustimmungLiegtVor .verlassenschaft [false] = .ausgeschlossen ∧ zustimmungLiegtVor .juristischePerson [false] = .nichtGeregelt ∧ zustimmungLiegtVor .mensch [] = .nichtGeregelt := by
+theorem io_plan_gesellschafter_zustimmung : zustimmungLiegtVor .personengesellschaft [true, true, true] = .besteht ∧ zustimmungLiegtVor .personengesellschaft [true, false, true] = .ausgeschlossen ∧ zustimmungLiegtVor .verlassenschaft [false] = .ausgeschlossen ∧ zustimmungLiegtVor .juristischePerson [false] = .nichtGeregelt ∧ zustimmungLiegtVor .mensch [] = .nichtGeregelt ∧ zustimmungLiegtVor .verlassenschaft [] = .offen ∧ zustimmungLiegtVor .personengesellschaft [] = .offen := by
   decide
 
 /-! ## Haftung nach dem Plan (§§ 164 Abs 2, 164a) -/
@@ -100,15 +101,17 @@ inductive Haftungsgrund where
   | geschaeftsfuehrung
   deriving DecidableEq, Repr
 
-/-- § 164 Abs 2: Wirkt der Plan der Gesellschaft auch für ihn? `planAnders`: Der Plan nimmt ihn aus.
-    * @key p164/abs2 -/
-def planWirktFuer (planAnders : Bool) : Haftungsgrund → Wertung
-  | .stellung => Wertung.ofBool !planAnders
+/-- §§ 164 Abs 2, 164a: Wirkt der Plan der Gesellschaft auch für ihn? `planAnders`: Der Plan nimmt ihn aus. `ausgeschieden`: Er war schon vorher aus der Gesellschaft ausgeschieden; dann zählt nicht, was der Plan zu seinem Nachteil anders bestimmt. Das gilt auch, wenn jemand das Unternehmen der Gesellschaft ohne Liquidation übernommen hat und jetzt selbst den Plan schließt.
+    * @key p164/abs2
+    * @key p164a/t1/satz1
+    * @key p164a/t1/satz2 -/
+def planWirktFuer (planAnders ausgeschieden : Bool) : Haftungsgrund → Wertung
+  | .stellung => Wertung.ofBool (ausgeschieden || !planAnders)
   | .eigenesVersprechen | .beitraege => .nein
   | .geschaeftsfuehrung => .offen
 
 /-- Nur die Haftung aus der Stellung als Gesellschafter fällt sicher unter den Plan. -/
-theorem io_plan_gesellschafter_grund : planWirktFuer false .stellung = .ja ∧ planWirktFuer true .stellung = .nein ∧ planWirktFuer false .eigenesVersprechen = .nein ∧ planWirktFuer false .beitraege = .nein ∧ planWirktFuer false .geschaeftsfuehrung = .offen := by
+theorem io_plan_gesellschafter_grund : planWirktFuer false false .stellung = .ja ∧ planWirktFuer true false .stellung = .nein ∧ planWirktFuer false false .eigenesVersprechen = .nein ∧ planWirktFuer false false .beitraege = .nein ∧ planWirktFuer false false .geschaeftsfuehrung = .offen := by
   decide
 
 /-- § 164 Abs 2 mit 3 Ob 32/09s: Was der Gläubiger vom Gesellschafter noch verlangen kann, in Cent, solange der Plan nicht in Verzug gerät. `rechtskraeftig`: Die Bestätigung ist rechtskräftig. `gezahlt`: was er von der Gesellschaft oder vom Gesellschafter schon bekommen hat. `wirkt`: Der Plan wirkt für ihn (`planWirktFuer`). `none`: offen.
@@ -124,23 +127,15 @@ theorem io_plan_gesellschafter_haftung :
     haftungCent 5000000 200 0 false .ja = some 5000000 ∧ haftungCent 5000000 200 0 true .ja = some 1000000 ∧ haftungCent 5000000 200 1000000 true .ja = some 0 ∧ haftungCent 5000000 200 1000000 true .nein = some 4000000 ∧ haftungCent 5000000 200 1000000 false .ja = some 4000000 ∧ haftungCent 5000000 200 0 true .offen = none ∧ haftungCent 5000000 200 0 false .offen = some 5000000 := by
   decide
 
-/-- § 164a: Wirkt der Plan für einen Gesellschafter, der schon ausgeschieden ist? Was der Plan zu seinem Nachteil anders bestimmt, zählt nicht. Das gilt auch, wenn jemand das Unternehmen der Gesellschaft ohne Liquidation übernommen hat und jetzt selbst den Plan schließt.
-    * @key p164a/t1/satz1
-    * @key p164a/t1/satz2 -/
-def planWirktFuerAusgeschiedenen (g : Haftungsgrund) : Wertung := planWirktFuer false g
-
 /-- Der Ausgeschiedene ist besser geschützt als der verbliebene Gesellschafter. -/
-theorem io_plan_gesellschafter_ausgeschieden : planWirktFuerAusgeschiedenen .stellung = .ja ∧ planWirktFuer true .stellung = .nein ∧ planWirktFuerAusgeschiedenen .eigenesVersprechen = .nein ∧ planWirktFuerAusgeschiedenen .geschaeftsfuehrung = .offen := by
+theorem io_plan_gesellschafter_ausgeschieden : planWirktFuer true true .stellung = .ja ∧ planWirktFuer true false .stellung = .nein ∧ planWirktFuer false true .stellung = .ja ∧ planWirktFuer true true .eigenesVersprechen = .nein ∧ planWirktFuer true true .geschaeftsfuehrung = .offen := by
   decide
 
 /-! ## Plan des Gesellschafters (§ 165) -/
 
-/-- § 165 Abs 1: Nur der Gesellschafter ist insolvent und hat einen Plan. Was der Gesellschaftsgläubiger von ihm bekommt, in Cent.
+/-- § 165 Abs 1: Nur der Gesellschafter ist insolvent und hat einen Plan. Der Gesellschaftsgläubiger bekommt von ihm die Quote dieses Plans. 50.000 Euro, sein Plan bietet 25 %: 12.500 Euro, für den Rest haftet nur noch die Gesellschaft.
     * @key p165/abs1 -/
-def nurGesellschafterCent (forderung promille : Nat) : Nat := quoteCent forderung promille
-
-/-- 50.000 Euro, sein Plan bietet 25 %: 12.500 Euro, für den Rest haftet nur noch die Gesellschaft. -/
-theorem io_plan_gesellschafter_privat : nurGesellschafterCent 5000000 250 = 1250000 := by
+theorem io_plan_gesellschafter_privat : quoteCent 5000000 250 = 1250000 := by
   decide
 
 /-- § 165 Abs 2 mit § 57: Beide sind insolvent, und der Gesellschafter hat einen Plan. Was der Gesellschaftsgläubiger aus seinem Plan bekommt, in Cent. `ausGesellschaft`: was er aus der Insolvenz der Gesellschaft bekommen hat. `planGesellschaft`: Quote eines Plans der Gesellschaft in Promille; dann kann er vom Gesellschafter höchstens den unbezahlten Teil dieser Quote verlangen (RS0065321). `none`: § 57 gilt nicht. Haftet der Gesellschafter aus einem eigenen Versprechen, ist § 18 anzuwenden (17 Ob 2/26g).

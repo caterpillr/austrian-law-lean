@@ -70,7 +70,7 @@ inductive Schritt where
   | teilnahmeOderNicht
   /-- Z 4: Stimme bei der Wahl des Gerichts (Art 66). -/
   | gerichtswahl
-  /-- Bloßer Austausch von Informationen. -/
+  /-- Bloßer Austausch von Informationen; dafür nennt § 180c Abs 1 keine Genehmigung. -/
   | informieren
   deriving DecidableEq, Repr
 
@@ -83,11 +83,11 @@ inductive Schritt where
     * @nicht-modelliert p180c/abs2: Verständigung des Koordinators.
     * @nicht-modelliert p180c/abs3: Berichte an das Gericht. -/
 def darfSchritt (s : Schritt) (ausschuss : Option Bool) (gericht : Bool) : Ausgang :=
-  if s = .informieren then .besteht else befugnis (Wertung.ofBool (gericht && ausschussOderGericht ausschuss gericht))
+  if s = .informieren then .nichtGeregelt else befugnis (Wertung.ofBool (gericht && ausschussOderGericht ausschuss gericht))
 
 /-- Beide müssen zustimmen. -/
 theorem io_konzern_genehmigung :
-    ([Schritt.vereinbarung, .koordinationsantrag, .teilnahmeOderNicht, .gerichtswahl].all fun s => darfSchritt s (some true) true = .besteht && darfSchritt s (some true) false = .ausgeschlossen && darfSchritt s (some false) true = .ausgeschlossen && darfSchritt s none true = .besteht && darfSchritt s none false = .ausgeschlossen) = true ∧ darfSchritt .informieren none false = .besteht := by
+    ([Schritt.vereinbarung, .koordinationsantrag, .teilnahmeOderNicht, .gerichtswahl].all fun s => darfSchritt s (some true) true = .besteht && darfSchritt s (some true) false = .ausgeschlossen && darfSchritt s (some false) true = .ausgeschlossen && darfSchritt s none true = .besteht && darfSchritt s none false = .ausgeschlossen) = true ∧ darfSchritt .informieren none false = .nichtGeregelt := by
   decide
 
 /-- § 180c Abs 4: Welchen Teil der Vergütung des Koordinators zahlt diese Masse vorweg, als Masseforderung, in Cent? `verguetung`: gesamte Vergütung. `promille`: Anteil dieses Verfahrens.
