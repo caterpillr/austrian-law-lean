@@ -41,8 +41,8 @@ Abgefragt am 21. Dezember 2026 über die RIS-Webseite: Norm ‚GdO Bgld 2003 §4
 ## Nicht modelliert
 
 * § 36 Abs 1, Abs 3a (elektronische Einberufung), Abs 4 (Hinterlegung bei nicht möglicher Zustellung) und die Zustellung an
-  Haushaltsangehörige (Abs 3). § 36 Abs 2 (Verlangen der Aufsichtsbehörde, Schriftform), § 41 Abs 2 Satz 2 (Pflicht zur Einberufung auf Verlangen eines Viertels) und § 42 Abs 1 Satz 3 bis 5 (Form der Abstimmung) sind nicht modelliert.
-* Die Frist „16 Tage“ wird nicht als Fristende gerechnet (Kalendertage oder Werktage, § 32 AVG ist nicht geprüft).
+  Haushaltsangehörige (Abs 3). § 41 Abs 2 Satz 2 (Pflicht zur Einberufung auf Verlangen eines Viertels) und § 42 Abs 1 Satz 3 bis 5 (Form der Abstimmung) sind nicht modelliert.
+* Die Frist des § 36 Abs 2 rechnet `BgldGO/Sitzung.lean`.
 * § 41 Abs 1 Satz 3 (unbesetzte Mandate ohne Ersatzmitglied) ist eine Eingabe: die Zahl der Mitglieder ist die der besetzten
   Mandate, das Modell rechnet sie nicht selbst aus.
 * § 42 Abs 1 Satz 9 und 10 (ein Bürgermeister nach § 17 Abs 4a hat kein Stimmrecht und lässt sich bei Bescheiden nach § 30 vertreten):
