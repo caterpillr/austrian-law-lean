@@ -3,7 +3,7 @@ import AustrianLawLean.StmkWFG.Eigentum
 /-!
 # Oö. Wohnbauförderungsgesetz 1993: Veräußerungsverbot, Kündigung, Einstellung und Fälligstellung (§§ 28 bis 30, 34)
 
-Fassung: RIS, Landesrecht Oberösterreich, Oö. Wohnbauförderungsgesetz 1993 (Gesetzesnummer 10000366), abgefragt am 25. Dezember 2026. § 28 in
+Fassung: RIS, Landesrecht Oberösterreich, Oö. Wohnbauförderungsgesetz 1993 (Gesetzesnummer `10000366`), abgefragt am 25. Dezember 2026. § 28 in
 der Fassung ab 8. September 2021 (`LOO40022913`), § 29 ab 8. September 2021 (`LOO40022914`), § 30 ab 5. Februar 1993 (`LOO12005040`), § 34
 ab 1. Jänner 2003 (`LOO40004023`).
 
@@ -64,6 +64,8 @@ Wohnbauförderungsgesetz Veräußerungsverbot‘ bei `Justiz` und `Vwgh`: keine 
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10000366/p34/abs1: Fortgeltung des alten Rechts, soweit Abs 2 und 3 nichts anderes bestimmen; die alten Gesetze sind nicht
+  modelliert, die Funktionen antworten für sie nur, soweit Abs 2 und 3 das anordnen.
 * @nicht-modelliert 10000366/p28/abs1: Verfügungs- und Pfändungsverbot über den Anspruch aus der Zusicherung.
 * @nicht-modelliert 10000366/p28/abs6: Löschung des Belastungsverbots nach § 7 Abs 3 Z 2 mit der Endabrechnung.
 * Die Frist der Kündigung: „angemessen“, vom Vertrag bestimmt.

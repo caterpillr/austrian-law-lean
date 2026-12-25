@@ -3,7 +3,7 @@ import AustrianLawLean.OoeWBFG.Kuendigung
 /-!
 # Burgenländisches Wohnbauförderungsgesetz 2018: Kündigung, Fälligstellung, Darlehenstilgung und Zinsenzuschüsse (§§ 6, 17, 19, 24)
 
-Fassung: RIS, Landesrecht Burgenland, Burgenländisches Wohnbauförderungsgesetz 2018 (Gesetzesnummer 20001187), abgefragt am 25. Dezember 2026.
+Fassung: RIS, Landesrecht Burgenland, Burgenländisches Wohnbauförderungsgesetz 2018 (Gesetzesnummer `20001187`), abgefragt am 25. Dezember 2026.
 §§ 6, 17 und 19 in der Stammfassung ab 1. September 2018 (`LBG40020308`, `LBG40020319`, `LBG40020321`), § 24 ab 24. November 2026
 (`LBG40029815`), § 23 ab 24. November 2026 (`LBG40029814`).
 
@@ -70,6 +70,9 @@ Wohnbauförderungsgesetz Kündigung‘ bei `Justiz` und `Vwgh`: keine Treffer. E
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20001187/p17/abs2-4: Konditionen, Aussetzung der Annuität und Änderung der Tilgungspläne; nicht Teil dieses Pakets.
+* @nicht-modelliert 20001187/p24/abs2-3: Übergang für Wohnbeihilfen und Weitergeltung der Höchstverzinsungsverordnung; nicht Teil dieses Pakets.
+* @nicht-modelliert 20001187/p24/abs6: Umsetzungshinweis auf Richtlinien der Union, ohne eigene Rechtsfolge.
 * @nicht-modelliert 20001187/p6/abs7: Verweis auf Richtlinien, Darlehensvertrag und Zusicherung.
 * @nicht-modelliert 20001187/p19/abs6: Verordnungsermächtigung.
 * @nicht-modelliert 20001187/p17/abs1: Darlehensbedingungen stehen in den Tilgungsplänen, Konditionen in den Richtlinien (Abs 2 bis 4: Aussetzung,
