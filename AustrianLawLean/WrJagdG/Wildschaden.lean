@@ -1,0 +1,338 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Wiener Jagdgesetz: Ersatz von Jagd- und Wildschäden (§§ 95 bis 97, 99 bis 101, 105 bis 107, 112)
+
+Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Wiener Jagdgesetz (Gesetzesnummer 20000437), alle
+Bestimmungen ab 1. Jänner 2014: § 95 (`LWI40008281`), § 96 (`LWI40008282`), § 97 (`LWI40008283`), § 99 (`LWI40008285`),
+§ 100 (`LWI40008286`), § 101 (`LWI40008287`), § 105 (`LWI40008291`), § 106 (`LWI40008292`), § 107 (`LWI40008293`),
+§ 112 (`LWI40008298`).
+
+Zitate:
+* **§ 96:** „Als Jagdschaden ist jeder bei Ausübung der Jagd von den Jagdausübenden, Treibern und Jagdhunden an Grund und
+  Boden oder an dessen noch nicht eingebrachten Erzeugnissen verursachte Schaden zu verstehen.“
+* **§ 99 Abs 1 Satz 2:** „sind aber nur insoweit zu ersetzen, als erwiesen ist, daß der Geschädigte vergeblich solche
+  Vorkehrungen getroffen hat“.
+* **§ 101 Abs 3:** „Wildschaden an erntereifen oder schon geernteten, aber noch nicht eingebrachten Erzeugnissen ist nicht zu
+  ersetzen, wenn zur Zeit, als der Schaden erfolgte, die Einbringung der Erzeugnisse bei ordentlicher Wirtschaftsführung
+  bereits hätte geschehen können oder sollen“.
+* **§ 106 Abs 1 Satz 2:** „Dieser hat sich hierüber binnen einer Woche nach Erhalt der Mitteilung zu erklären.“
+* **§ 106 Abs 2:** „Unterläßt der Geschädigte die rechtzeitige Anmeldung seines Anspruches beim Vorsitzenden der Kommission,
+  so erlischt sein Entschädigungsanspruch“.
+* **§ 107 Abs 1:** „Der Vorsitzende hat binnen zwei Wochen nach Anmeldung des Schadens die Verhandlung (§ 109) unter
+  nachweislicher Verständigung der Parteien (ihrer Vertreter) auszuschreiben.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Geltungsbeginn
+
+Die Fassung gilt seit 1. Jänner 2014 (Fassungsdatum im RIS; LGBl Nr 34/2013 und 46/2013). Die Funktionen mit Datum geben für
+frühere Schäden `none`.
+
+## Annahmen
+
+* Die Anmeldung beim Vorsitzenden der Kommission hat keine Frist in Tagen, sondern muss erfolgen, solange der Schaden noch
+  wahrgenommen und beurteilt werden kann. Ob das zutraf, gibt der Aufrufer als Wertung an.
+* § 97 Abs 2 erlaubt eine Verordnung, die das Verzeichnis der Wildarten ändert; das Modell nimmt das Verzeichnis des Gesetzes.
+
+## Rechtsprechung
+
+Abfrage der Rechtssätze (`ris.py judikatur "JagdG Wr §106"`: 1 LVwG-Treffer, Justiz und VwGH 0; `"JagdG Wr §99"`: 0),
+25. Dezember 2026. Keine zitiert.
+
+## Befunde
+
+* **Enger Kreis der Wildarten (`andere_arten_nie`):** Wildschaden ersetzt das Gesetz nur für die in § 97 Abs 1 genannten Arten.
+* **Kein fester Anmeldetag (`anmeldung_ohne_frist`):** Ob die Anmeldung beim Vorsitzenden rechtzeitig war, hängt nicht vom
+  Kalender ab.
+
+## Nicht modelliert
+
+* Wie viel Schaden nach § 101 Abs 1, 2, 4 und 5 zu ersetzen ist, die Vorkehrungen des Pächters (§ 100 Abs 1) und die
+  Befugnis zum Fernhalten (§ 99 Abs 3 bis 5).
+* Die Haftung mehrerer zur ungeteilten Hand und der Rückgriff (§ 95 Abs 4 und 5).
+* Das Verfahren vor der Kommission (§§ 102 bis 104, 109 bis 111, 113, 114), die Beschwerde an das Verwaltungsgericht Wien
+  (§ 115) und § 119.
+* Die Fristenhemmung des Jahres 2020 wegen COVID-19 (betrifft etwa die Wochenfrist des § 106 Abs 1 und die Vierwochenfrist
+  des § 105): nicht gelesen und nicht gerechnet.
+* Die Wirkung eines versäumten Vertreters (§ 105 Abs 2) und die Fristen der Wiedereinsetzung.
+* § 112 Abs 1 Satz 1 (Parteikosten: jede Partei selbst) und das Ermessen bei Abs 2 lit c (`amtskostenTraeger` gibt dort
+  `none`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 95 bis 97, 99 bis 101, 105 bis 107, 112 Wiener Jagdgesetz | `andere_arten_nie`
+
+namespace AustrianLawLean.WrJagdG.Wildschaden
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
+
+/-- Beginn der modellierten Fassung. -/
+def geltungsbeginn : Datum := ⟨2014, 1, 1⟩
+
+/-! ## Haftung (§§ 95 bis 101) -/
+
+/-- Wildarten: die in § 97 Abs 1 genannten und alle anderen. -/
+inductive Wildart where
+  | hochwild | damwild | sikawild | rehwild | muffelwild | schwarzwild | dachs | feldhase | wildkaninchen | fasan
+  | wildtruthuhn
+  /-- Ein anderes jagdbares Tier. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 97 Abs 1: Ist der Schaden dieser Art ein Wildschaden? -/
+def gelisteteArt : Wildart → Bool
+  | .andere => false
+  | _ => true
+
+/-- Wer den Schaden verursacht hat. -/
+inductive Verursacher where
+  /-- § 96: Jagdausübende, Treiber oder Jagdhunde. -/
+  | jagd
+  /-- Wild. -/
+  | wild (art : Wildart)
+  deriving DecidableEq, Repr
+
+/-- Was beschädigt wurde. -/
+inductive Gegenstand where
+  /-- Grund und Boden oder noch nicht eingebrachte Erzeugnisse, ohne die Fälle unten. -/
+  | grundOderErzeugnis
+  /-- § 99 Abs 1 Satz 2: Obst-, Gemüse-, Ziergärten, Baumschulen, gartenmäßig bewirtschaftete Grundstücke, einzelne Bäume. -/
+  | garten
+  /-- § 101 Abs 3: erntereife oder geerntete, noch nicht eingebrachte Erzeugnisse. -/
+  | erntereif
+  /-- Etwas anderes, etwa Haustiere. -/
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Art der Einfriedung bei Gartenpflanzen (§ 99 Abs 2). -/
+inductive Pflanzen where
+  /-- Einjährige Pflanzen: Zaun mindestens 80 cm. -/
+  | einjaehrig
+  /-- Mehrjährige Pflanzen: Zaun mindestens 120 cm. -/
+  | mehrjaehrig
+  deriving DecidableEq, Repr
+
+/-- § 99 Abs 2: Mindesthöhe des hasensicheren Zauns in Zentimetern. -/
+def mindestZaunCm : Pflanzen → Nat
+  | .einjaehrig => 80
+  | .mehrjaehrig => 120
+
+/-- Der Sachverhalt. -/
+structure Schaden where
+  /-- Wer ihn verursacht hat. -/
+  verursacher : Verursacher
+  /-- Beschädigter Gegenstand. -/
+  gegenstand : Gegenstand
+  /-- Grundstück, auf dem die Jagd ruht. -/
+  jagdRuht : Bool
+  /-- Ein- oder mehrjährige Pflanzen (nur bei Gärten). -/
+  pflanzen : Pflanzen
+  /-- Höhe des hasensicheren Zauns in Zentimetern, `0` ohne. -/
+  zaunCm : Nat
+  /-- Andere Vorkehrungen, wie sie ein ordentlicher Landwirt trifft (§ 99 Abs 1 und 2, etwa Baumkörbe). -/
+  sonstigeVorkehrung : Wertung := .offen
+  /-- § 101 Abs 3: Die Erzeugnisse hätten bei ordentlicher Wirtschaftsführung schon eingebracht sein können oder sollen. -/
+  einbringungFaellig : Wertung := .offen
+  /-- § 101 Abs 3: Die üblichen Vorkehrungen für im Freien aufbewahrte Erzeugnisse fehlten. -/
+  lagerungUngeschuetzt : Wertung := .offen
+  /-- § 100 Abs 2: Der Verpflichtete beweist, dass der Geschädigte den Zweck seiner Vorkehrungen schuldhaft vereitelt hat. -/
+  vereitelt : Wertung := .offen
+  deriving DecidableEq, Repr
+
+/-- § 99 Abs 1 und 2: Hat der Geschädigte Vorkehrungen getroffen? Ein hinreichend hoher hasensicherer Zaun genügt jedenfalls. -/
+def geschuetzt (s : Schaden) : Wertung := if mindestZaunCm s.pflanzen ≤ s.zaunCm then .ja else s.sonstigeVorkehrung
+
+/-- §§ 95 bis 101: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor 2014 und auf Grundstücken, auf denen die Jagd
+    ruht (§ 95 Abs 1 nimmt sie von der Ersatzpflicht nach diesem Abschnitt aus; was dann gilt, sagt er nicht). -/
+def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
+  if Datum.lt tag geltungsbeginn || s.jagdRuht then none
+  else if s.gegenstand == .sonstiges then some .nein
+  else
+    match s.verursacher with
+    | .jagd => some .ja
+    | .wild art =>
+      if !gelisteteArt art then some .nein
+      else some <| match s.gegenstand with
+        | .garten => (geschuetzt s).und s.vereitelt.nicht
+        | .erntereif => (s.einbringungFaellig.nicht).und s.lagerungUngeschuetzt.nicht
+        | _ => .ja
+
+/-- § 95 Abs 1 bis 3: Wer den Schaden an einem Jagdgebiet ersetzen muss. -/
+inductive Haftender where
+  /-- Der Pächter der Gemeindejagd. -/
+  | paechter
+  /-- Die Stadt (bestellte Gemeindejagdverwalter). -/
+  | stadt
+  /-- Eigenjagdberechtigter oder Pächter der Eigenjagd (Abrundung oder Jagdeinschluss). -/
+  | eigenjagd
+  deriving DecidableEq, Repr
+
+/-- § 95 Abs 2: Gemeindejagd. -/
+def gemeindejagd (jagdverwalter : Bool) : Haftender := if jagdverwalter then .stadt else .paechter
+
+/-- § 95 Abs 3: Bei Eigenjagdgrundstücken richtet sich die Ersatzpflicht nach den Rechtsverhältnissen (`none`, ordentlicher
+    Rechtsweg); für als Abrundung oder Jagdeinschluss angeschlossene Grundstücke gilt Abschnitt VI. -/
+def eigenjagd (angeschlossen : Bool) : Option Haftender := if angeschlossen then some .eigenjagd else none
+
+/-! ## Anmeldung (§§ 105 bis 107) -/
+
+/-- Liegt `tag` in der Frist mit dem rechnerischen Ende `ende` (mit Verschiebung nach § 903 ABGB, **Lesart**)? -/
+def bis (ende tag : Datum) : Wertung :=
+  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
+  else (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
+
+/-- § 106 Abs 1 Satz 2: Erklärung des Jagdausübungsberechtigten binnen einer Woche nach Erhalt der Mitteilung. -/
+def erklaerungRechtzeitig (mitgeteilt erklaert : Datum) : Wertung := bis (mitgeteilt.plusTage 7) erklaert
+
+/-- Voraussetzungen, unter denen die Kommission angerufen werden kann (§ 106 Abs 1). -/
+structure Anmeldung where
+  /-- Dem Jagdausübungsberechtigten wurde der Anspruch mitgeteilt. -/
+  mitgeteilt : Bool
+  /-- Die Woche ist ohne Erklärung verstrichen oder eine gültige Vereinbarung kam nicht zustande. -/
+  keineEinigung : Bool
+  /-- Die Wahrnehmung oder Beurteilung des Schadens wäre bei Zuwarten gefährdet. -/
+  gefaehrdet : Wertung := .offen
+  /-- Der Schadenersatzanspruch ist genau beziffert. -/
+  beziffert : Bool
+  /-- Bei der Anmeldung konnte der Schaden noch wahrgenommen und beurteilt werden. -/
+  wahrnehmbar : Wertung := .offen
+  deriving DecidableEq, Repr
+
+/-- § 106 Abs 1: Darf die Kommission angerufen werden und ist der Anspruch rechtzeitig angemeldet? -/
+def anmeldungZulaessig (a : Anmeldung) : Wertung :=
+  if !a.mitgeteilt || !a.beziffert then .nein
+  else a.wahrnehmbar.und ((Wertung.ofBool a.keineEinigung).oder a.gefaehrdet)
+
+/-- § 106 Abs 2: Ist der Anspruch erloschen? Nein, wenn er rechtzeitig angemeldet ist oder ein unverschuldetes
+    unvorhergesehenes oder unabwendbares Ereignis hinderte (vom Geschädigten nachzuweisen). -/
+def gewahrt (a : Anmeldung) (entschuldigt : Wertung := .offen) : Wertung := (anmeldungZulaessig a).oder entschuldigt
+
+/-- § 107 Abs 1: Der Vorsitzende schreibt die Verhandlung binnen zwei Wochen nach der Anmeldung aus. -/
+def ausschreibungRechtzeitig (angemeldet ausgeschrieben : Datum) : Wertung := bis (angemeldet.plusTage 14) ausgeschrieben
+
+/-- § 105 Abs 1: Wer nicht in Wien wohnt, bestellt binnen vier Wochen nach Erlangung der Berechtigung einen Vertreter. -/
+def vertreterRechtzeitig (wohnsitzInWien : Bool) (erlangt bestellt : Datum) : Wertung :=
+  if wohnsitzInWien then .ja else bis (erlangt.plusTage 28) bestellt
+
+/-! ## Kosten (§ 112) -/
+
+/-- Ausgang vor der Kommission. -/
+structure Ausgang where
+  /-- Der Versuch einer gütlichen Vereinbarung wurde unterlassen (§ 106 Abs 1). -/
+  keinEinigungsversuch : Bool
+  /-- Das Begehren wurde gänzlich abgewiesen. -/
+  abgewiesen : Bool
+  /-- Zuerkannter Betrag in Cent. -/
+  zuerkannt : Nat
+  /-- Vergeblich angebotener Betrag in Cent. -/
+  angeboten : Option Nat
+  deriving DecidableEq, Repr
+
+/-- § 112 Abs 2 lit a und b: Wer die Amtskosten trägt (`some true`: der den Anspruch Erhebende). `none`: nach lit c hängt es
+    vom Verlangen des Gegners und vom Ermessen ab, oder nach lit b von der Zustimmung des Gegners zu anderem. -/
+def amtskostenTraeger (a : Ausgang) : Option Bool :=
+  if a.keinEinigungsversuch || a.abgewiesen then some true
+  else match a.angeboten with
+    | some angebot => if a.zuerkannt ≤ angebot then none else some false
+    | none => some false
+
+/-! ## Sätze -/
+
+/-- § 97 Abs 1: Für nicht genannte Arten besteht nie ein Ersatzanspruch nach diesem Gesetz. -/
+theorem andere_arten_nie (tag : Datum) (s : Schaden) (h : s.verursacher = .wild .andere) (w : Wertung)
+    (hw : ersatz tag s = some w) : w = .nein := by
+  unfold ersatz at hw
+  split at hw
+  · cases hw
+  · split at hw
+    · exact (Option.some.inj hw).symm
+    · rw [h] at hw
+      exact (Option.some.inj hw).symm
+
+/-- § 106 Abs 1: Ohne genaue Bezifferung ist die Anmeldung nie zulässig. -/
+theorem ohne_betrag_nie (a : Anmeldung) (h : a.beziffert = false) : anmeldungZulaessig a = .nein := by
+  unfold anmeldungZulaessig
+  rw [h]
+  cases a.mitgeteilt <;> rfl
+
+/-! ## Beispiele -/
+
+/-- Verbiss an einem Acker durch Rehwild. -/
+def musterSchaden : Schaden :=
+  { verursacher := .wild .rehwild, gegenstand := .grundOderErzeugnis, jagdRuht := false, pflanzen := .einjaehrig,
+    zaunCm := 0 }
+
+/-- Gartenschaden hinter einem Zaun von `cm` Zentimetern. -/
+def musterGarten (p : Pflanzen) (cm : Nat) : Schaden :=
+  { musterSchaden with gegenstand := .garten, pflanzen := p, zaunCm := cm, vereitelt := .nein, sonstigeVorkehrung := .nein }
+
+/-- Geerntete, noch nicht eingebrachte Erzeugnisse, rechtzeitig und geschützt gelagert. -/
+def musterErnte : Schaden :=
+  { musterSchaden with gegenstand := .erntereif, einbringungFaellig := .nein, lagerungUngeschuetzt := .nein }
+
+example :
+    ersatz ⟨2026, 6, 1⟩ musterSchaden = some .ja ∧
+    ersatz ⟨2014, 1, 1⟩ musterSchaden = some .ja ∧
+    ersatz ⟨2013, 12, 31⟩ musterSchaden = none ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = none ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .sonstiges } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .wild .andere } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd } = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ (musterGarten .einjaehrig 80) = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ (musterGarten .einjaehrig 79) = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ (musterGarten .mehrjaehrig 120) = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ (musterGarten .mehrjaehrig 119) = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterGarten .mehrjaehrig 120 with vereitelt := .ja } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .erntereif, einbringungFaellig := .ja } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ musterErnte = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .erntereif } = some .offen := by
+  decide
+
+/-- Mitteilung am Montag, 1. Juni 2026: Die Woche endet am Montag, 8. Juni, zwei Wochen am Montag, 15. Juni, vier Wochen am
+    Montag, 29. Juni. -/
+example :
+    erklaerungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 8⟩ = .ja ∧ erklaerungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 9⟩ = .nein ∧
+    ausschreibungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .ja ∧ ausschreibungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .nein ∧
+    vertreterRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = .ja ∧ vertreterRechtzeitig false ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = .nein ∧
+    vertreterRechtzeitig true ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ = .ja := by
+  decide +kernel
+
+/-- Ohne Erklärung binnen der Woche, mit Betrag, solange der Schaden beurteilbar ist. -/
+def musterAnmeldung : Anmeldung :=
+  { mitgeteilt := true, keineEinigung := true, beziffert := true, wahrnehmbar := .ja }
+
+example :
+    anmeldungZulaessig musterAnmeldung = .ja ∧
+    anmeldungZulaessig { musterAnmeldung with mitgeteilt := false } = .nein ∧
+    anmeldungZulaessig { musterAnmeldung with beziffert := false } = .nein ∧
+    anmeldungZulaessig { musterAnmeldung with keineEinigung := false, gefaehrdet := .nein } = .nein ∧
+    anmeldungZulaessig { musterAnmeldung with keineEinigung := false, gefaehrdet := .ja } = .ja ∧
+    anmeldungZulaessig { musterAnmeldung with wahrnehmbar := .nein } = .nein ∧
+    gewahrt { musterAnmeldung with wahrnehmbar := .nein } .nein = .nein ∧
+    gewahrt { musterAnmeldung with wahrnehmbar := .nein } .ja = .ja := by
+  decide
+
+/-- Die Anmeldung hat keinen Kalendertag: Sie ist zulässig, solange der Schaden beurteilbar ist. -/
+theorem anmeldung_ohne_frist : anmeldungZulaessig musterAnmeldung = .ja := by decide
+
+example : anmeldungZulaessig { musterAnmeldung with beziffert := false } = .nein := ohne_betrag_nie _ rfl
+
+example : gemeindejagd true = .stadt ∧ gemeindejagd false = .paechter ∧ eigenjagd true = some .eigenjagd ∧
+    eigenjagd false = none := by decide
+
+example :
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := true, zuerkannt := 0, angeboten := none } = some true ∧
+    amtskostenTraeger { keinEinigungsversuch := true, abgewiesen := false, zuerkannt := 100, angeboten := none } = some true ∧
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := some 50000 } =
+      none ∧
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50001, angeboten := some 50000 } =
+      some false ∧
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := none } =
+      some false := by
+  decide
+
+end AustrianLawLean.WrJagdG.Wildschaden
