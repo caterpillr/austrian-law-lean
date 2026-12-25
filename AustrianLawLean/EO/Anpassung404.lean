@@ -76,7 +76,7 @@ Das Modul `Anpassung404` bildet §§ 404 und 405 EO in Definitionen und Sätzen 
 **Annahmen:**
 
 * **Übergangsrecht:** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Angenommen ist, dass der Antrag auf Anpassung nach dem 1. Jänner 2017 eingebracht oder über die Anpassung von Amts wegen danach entschieden wird (§ 498 Abs 4 EO).
-* Die vier Wochen und die weiteren Fristen sind Fristen für eine Handlung im Verfahren: § 126 Abs 2 ZPO über § 78 EO (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Der Widerspruch rechnet wie in `Unterlassung355.widerspruchRechtzeitig358`. Die Jahressperre des Abs 3 verschiebt sich nicht.
+* Die vier Wochen und die weiteren Fristen sind Fristen für eine Handlung im Verfahren: § 126 Abs 2 ZPO über § 78 EO (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Der Widerspruch rechnet wie in `Unterlassung355.widerspruchRechtzeitig358`, war er im Frühjahr 2020 unterbrochen aber ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG); dasselbe gilt für die vier Wochen. Die Jahressperre des Abs 3 verschiebt sich nicht.
 * ‚Einvernommen‘, ‚vergleichbare Wirkungen‘, ‚wesentlich‘ und die Glaubhaftmachung sind Wertungen oder Tatsachen als Eingabe.
 * Ein Antrag oder ein anzuwendender internationaler Rechtsakt sind die zwei Wege des § 404 Abs 1 Satz 1 (‚auf Antrag‘ als notwendige Bedingung, soweit nicht von Amts wegen).
 
@@ -161,7 +161,8 @@ def widerspruch404 (p : Partei404) (einvernommen : Bool) : Ausgang :=
   beide5b (widerspruchNach404 .nurNichtEinvernommene p einvernommen) (widerspruchNach404 .befugnisDesSatzes p einvernommen)
 
 /-- **§ 404 Abs 4 Satz 1:** Ist der Widerspruch wirksam erhoben? Die Befugnis (Eingabe) zusammen mit der Frist von vierzehn Tagen nach Zustellung des Beschlusses (gerechnet wie `Unterlassung355.widerspruchRechtzeitig358`, dazu der Neubeginn am 1. Mai 2020 nach § 1 Abs 1 1. COVID-19-JuBG): verspätet `ausgeschlossen`, rechtzeitig wie die Befugnis. Steht die Rechtzeitigkeit nicht fest (Eingang vor der Zustellung), ist er `offen`, außer die Befugnis fehlt schon.
-    * @key p404/abs4/satz1 -/
+    * @key p404/abs4/satz1
+    * @key 20011087/p1/abs1 -/
 def mitFrist404 (k : Fristkalender) (befugt : Ausgang) (zustellung einbringung : KalenderTag) : Ausgang :=
   match (if einbringung.val.toTag < zustellung.val.toTag then Wertung.offen
       else Wertung.ofBool (decide (einbringung.val.toTag ≤
@@ -226,7 +227,8 @@ def fristEnde405 (k : Fristkalender) (zustellung : KalenderTag) : Tag :=
   letzterTag (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a 28) zustellung.val.toTag
 
 /-- **§ 405 Abs 1 Satz 3 (Säumnis am Stichtag):** Ist die Person säumig? Frist von so vielen Tagen ab Zustellung (vier Wochen: `fristEnde405`; weitere Fristen bestimmt das Gericht; auch sie beginnen nach einer Unterbrechung im Frühjahr 2020 am 1. Mai 2020 neu, § 1 Abs 1 1. COVID-19-JuBG): ohne Abgabe nach dem Ende `ja`; rechtzeitige Abgabe `nein`; nach dem Ende, aber bis zum Stichtag abgegeben: `offen`. Eine Frist von null Tagen, ein Stichtag oder eine Abgabe vor der Zustellung: `none`.
-    * @key p405/abs1/satz3 -/
+    * @key p405/abs1/satz3
+    * @key 20011087/p1/abs1 -/
 def saeumig405 (k : Fristkalender) (zustellung : KalenderTag) (tage : Nat) (abgabe : Option KalenderTag) (stichtag : KalenderTag) :
     Option Wertung :=
   if tage = 0 ∨ stichtag.val.toTag < zustellung.val.toTag then none

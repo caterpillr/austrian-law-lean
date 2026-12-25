@@ -19,6 +19,11 @@ Die Fassung ab 22. März 2020 bis 4. April 2020 lautete an dieser Stelle ‚Sie 
 
 * **Freie Endtage vor dem Inkrafttreten:** ‚Noch nicht abgelaufen‘ fragt nach dem letzten Tag der Frist. Ist der rechnerische Endtag ein Samstag oder Sonntag (21. und 22. März 2020), endet die Frist erst am nächsten Werktag (§ 126 Abs 2 ZPO); der Baustein vergleicht deshalb den verschobenen letzten Tag (Lesart).
 
+## Befunde
+
+* **Befund:** Eine Gerichtsfrist, die am 22. März 2020 noch lief oder bis 30. April ausgelöst wurde, begann am 1. Mai 2020 von vorn: Aus zwei Wochen ab Anfang März wurde der 15. Mai (`gerichtsfrist_2020_beispiele`).
+* **Befund:** Was schon am 20. März abgelaufen war, blieb abgelaufen; ein rechnerisches Ende am Wochenende darauf zählte noch als offen (`gerichtsfrist_neubeginn_grenzen`).
+
 ## Annahmen
 
 * Das Gericht hat nichts nach § 1 Abs 2 ausgesprochen (keine neue angemessene Frist statt der Unterbrechung).

@@ -395,4 +395,9 @@ theorem monatsfrist131c_fruehjahr2020 :
     letzterTag (fun a => monatsfrist23 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.Grundlagen.Datum.ofTag a) 1) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) ∧
     letzterTag (fun a => monatsfrist23 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.Grundlagen.Datum.ofTag a) 1) (AustrianLawLean.AVG.Fristen.tagNr 2020 2 20) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) := by decide +kernel
 
+/-- **Frühjahr 2020, § 131c Abs 3:** Zustellung am 2. 3.: ein Monat bis 2. 6., zwei Monate bis 1. 7. -/
+theorem eigenfrist131c_fruehjahr2020 :
+    eigenfrist131c (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨false, .nein⟩ true = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) ∧
+    eigenfrist131c (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨true, .ja⟩ true = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 7 1) := by decide +kernel
+
 end AustrianLawLean.AussStrG.SchutzentscheidungenAusland

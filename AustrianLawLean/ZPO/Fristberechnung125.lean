@@ -516,4 +516,9 @@ theorem notfrist_fruehjahr2020_beispiele :
     notfristEndeTag (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) 14 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
     notfristEndeTag (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .rekurs .ohneHemmung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 1) 28 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) := by decide +kernel
 
+/-- **Frühjahr 2020, Hemmung nach § 222 ZPO im Rechtsmittelverfahren:** 80 Tage ab 20. 12. 2019 enden rechnerisch am 9. 3., mit der Winterhemmung am 23. 3., also noch offen: Die Frist läuft ab 1. 5. neu, bis 20. 7., und wird im Sommer noch einmal gehemmt. -/
+theorem notfristEnde_hemmung_fruehjahr2020 :
+    (notfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2019 12 20) 80).frueh = (AustrianLawLean.AVG.Fristen.tagNr 2020 8 24) ∧
+    (notfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2019 12 20) 66).frueh = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) := by decide +kernel
+
 end AustrianLawLean.ZPO.Fristberechnung125

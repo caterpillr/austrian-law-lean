@@ -5,6 +5,7 @@ import AustrianLawLean.ZPO.VersaeumungWiedereinsetzung
 import AustrianLawLean.ZPO.Revisionsrekurs526
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
+import AustrianLawLean.AHG.Haftung
 
 /-!
 # Versagung der Vollstreckung ohne Vollstreckbarerklärung (§ 418 EO)
@@ -45,6 +46,7 @@ Keine.
 
 ## Befunde
 
+* **Befund:** Beim Einstellungsantrag ist für das Frühjahr 2020 nicht entschieden, ob die acht Wochen neu liefen oder nur pausierten; dazwischen heißt die Antwort `offen` (`rechtzeitig418_fruehjahr2020`).
 * Der Anwendungsbereich des § 418 deckt sich mit den Akten, die nach §§ 403 und 417 keine Vollstreckbarerklärung brauchen: Für jeden Urheber und jeden Akt ist § 418 genau dann nicht ‚nicht geregelt‘, wenn `bedarf403` den Bedarf verneint (`anwendbar418_wie_403`).
 * Auch ein unverschuldetes oder leicht verschuldetes Unwissen verschiebt den Beginn nur, wenn ein unvorhergesehenes oder unabwendbares Ereignis die Kenntnis verhindert hat; bei höherem Verschulden bleibt es bei der Zustellung (`beginn418_verschulden`).
 * Endet die achtwöchige Frist am 25. Dezember, ist der Antrag bis 28. Dezember möglich (`rechtzeitig418_feiertag`).
@@ -55,8 +57,11 @@ Keine.
 * Die Frist läuft über § 125 Abs 1 und 2 ZPO (der Tag, mit dem sie beginnt, zählt nicht mit; acht Wochen sind 56 Tage) und ist eine Frist für eine Handlung im Verfahren: § 126 Abs 2 ZPO über § 78 EO verschiebt ihr Ende (`fristEnde418`). Die Fristen des Exekutionsverfahrens sind unerstreckbar, und eine Wiedereinsetzung findet nicht statt (`Saeumnis55a.wiedereinsetzung58`); Abs 3 ist der eigene Weg.
 * Ob ein Titel eine Vollstreckbarerklärung voraussetzt, rechnet `Vollstreckbarerklaerung403.bedarf403` (§§ 2, 403 und 417 EO). Akte supranationaler Organisationen, denen Österreich angehört, zählen daher auch dann als ausländische, wenn sie im Inland errichtet sind.
 * Ob ein Versagungsgrund vorliegt, ist Wertung; ein Ereignis des Abs 3 ebenso.
+* Für das Frühjahr 2020 ist nicht entschieden, ob der Antrag eine unterbrochene Frist wahrt (§ 1 1. COVID-19-JuBG, als Antrag in einem laufenden Verfahren die nähere Lesart) oder nach § 2 (‚ein Antrag zu erheben‘) nur gehemmt war; `rechtzeitig418` sagt zwischen den beiden Enden `offen`.
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `fristEnde418Gehemmt`, `rechtzeitig418`: 19 Mutanten, 13 gültig, 12 getötet, 1 überlebt, 6 ungültig. Der Überlebende ändert den Karfreitag-Schalter, der bei `zpo126` keine Wirkung hat (gleichwertig).
 
 Lauf am 22. Dezember 2026, nach dem Review (`-j 2`, Verzeichnis `~/scratch/mut/eo/Versagung418/`): 48 Mutanten, 34 gültig, 29 getötet, 5 überlebt, 14 ungültig (Fehler in einer Definition). Alle fünf Überlebenden sind gleichwertig: in `beginn418` vertauschte Glieder des Kleene-‚und‘ (kommutativ) und dreimal ‚≤‘ statt ‚<‘ zwischen Kenntnistag und Zustellung (bei Gleichheit sind beide Tage derselbe); in `fristEnde418` vertauschte Summanden von `ZPO.Bevollmaechtigte34.tagesfristEnde`. `revisionsrekurs418_bestaetigt` hat keinen Werkzeug-Mutanten (konstante Zweige); dafür zwei Handmutanten, beide getötet. Vier weitere zu `anwendbar418` und `beginn418`, darunter einer gegen `anwendbar418_wie_403`, sind ebenfalls getötet.
 
@@ -133,19 +138,28 @@ def beginn418 (zustellung : KalenderTag) : Tatsachen418 → Option (KalenderTag 
       | _ => some (fruehest, spaetest)
 
 /-- **§ 418 Abs 2 mit § 126 Abs 2 ZPO:** Der letzte Tag der acht Wochen (56 Tage) ab dem Beginn.
-    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert). Angenommen ist dabei, dass die Frist für den Einstellungsantrag eine verfahrensrechtliche ist; wäre sie nach § 2 1. COVID-19-JuBG nur gehemmt, ergäbe sich ein anderes Ende.
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert). Das ist das spätere der beiden möglichen Enden: Ob der Einstellungsantrag nach § 1 eine unterbrochene verfahrensrechtliche Frist wahrt oder nach § 2 (‚ein Antrag zu erheben‘) nur gehemmt war, ist nicht entschieden; das frühere gibt `fristEnde418Gehemmt`, das Urteil `rechtzeitig418`.
     * @key 10001700/p418/abs2
     * @key 20011087/p1/abs1 -/
 def fristEnde418 (k : Fristkalender) (beginn : KalenderTag) : Tag :=
   letzterTag (fun a => tagesfristEnde k a 56) beginn.val.toTag
 
-/-- **§ 418 Abs 2:** Ist die Einstellung wegen Verspätung ausgeschlossen (‚nur innerhalb‘)? Nach dem Ende `ausgeschlossen`, bis dahin nicht geregelt; weichen die beiden möglichen Beginne ab, `offen`; vor der Zustellung `offen`. Unmögliche Kenntnis: `none`.
+/-- **§ 418 Abs 2 mit § 2 1. COVID-19-JuBG:** Letzter Tag, wäre die Frist im Frühjahr 2020 nur gehemmt worden: Die Tage vom 22. März bis 30. April 2020, in die sie reicht, sind nicht eingerechnet (`AHG.Haftung.covidTage`); dann Verschiebung nach § 126 Abs 2 ZPO.
+    * @key 10001700/p418/abs2
+    * @key 20011087/p2 -/
+def fristEnde418Gehemmt (k : Fristkalender) (beginn : KalenderTag) : Tag :=
+  let a := beginn.val.toTag
+  tagesfristEnde k a (56 + AHG.Haftung.covidTage .zpo126 k true false a (a + 56))
+
+/-- **§ 418 Abs 2:** Ist die Einstellung wegen Verspätung ausgeschlossen (‚nur innerhalb‘)? Bis zum Ende bei bloßer Hemmung (`fristEnde418Gehemmt`) nicht geregelt, nach dem Ende nach § 1 (`fristEnde418`) `ausgeschlossen`, dazwischen `offen`; weichen die beiden möglichen Beginne ab, `offen`; vor der Zustellung `offen`. Unmögliche Kenntnis: `none`.
     * @key 10001700/p418/abs2
     * @key 10001700/p418/abs3/satz1 -/
 def rechtzeitig418 (k : Fristkalender) (zustellung einbringung : KalenderTag) (t : Tatsachen418) : Option Ausgang :=
   (beginn418 zustellung t).map (fun (a, b) =>
     let x (beg : KalenderTag) : Ausgang :=
-      if einbringung.val.toTag ≤ fristEnde418 k beg then .nichtGeregelt else .ausgeschlossen
+      if einbringung.val.toTag ≤ fristEnde418Gehemmt k beg then .nichtGeregelt
+      else if einbringung.val.toTag ≤ fristEnde418 k beg then .offen
+      else .ausgeschlossen
     if einbringung.val.toTag < zustellung.val.toTag then .offen
     else if x a = x b then x a else .offen)
 
@@ -297,5 +311,21 @@ theorem fristEnde418_fruehjahr2020 :
     fristEnde418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 24) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
     fristEnde418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 26) ∧
     fristEnde418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 26) := by decide +kernel
+
+/-- **Frühjahr 2020, § 418 Abs 2 bei beiden Einordnungen:** Beginn 27. 1.: bei Hemmung Ende 4. 5., nach § 1 bis 26. 6.; dazwischen offen. Beginn 10. 4.: 26. 6. in beiden. Beginn 24. 1.: am 20. 3. abgelaufen. -/
+theorem rechtzeitig418_fruehjahr2020 :
+    fristEnde418Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) ∧
+    rechtzeitig418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 4) .schonBekannt = some .nichtGeregelt ∧
+    rechtzeitig418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 5) .schonBekannt = some .offen ∧
+    rechtzeitig418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 6 26) .schonBekannt = some .offen ∧
+    rechtzeitig418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 27) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 6 27) .schonBekannt = some .ausgeschlossen ∧
+    fristEnde418Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 4 10) = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 25) ∧
+    fristEnde418Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 24) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) ∧
+    rechtzeitig418 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 24) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 21) .schonBekannt = some .ausgeschlossen := by decide +kernel
+
+/-- **§ 2 1. COVID-19-JuBG, Grenztage:** Acht Wochen ab 25. 1. enden rechnerisch am Samstag, 21. 3. (verschoben auf den 23. 3., nichts hinzugerechnet); ab 26. 1. rechnerisch am 22. 3.: 40 Tage dazu, letzter Tag 4. 5. -/
+theorem fristEnde418Gehemmt_grenze :
+    fristEnde418Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 25) = (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) ∧
+    fristEnde418Gehemmt (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 26) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) := by decide +kernel
 
 end AustrianLawLean.EO.Versagung418

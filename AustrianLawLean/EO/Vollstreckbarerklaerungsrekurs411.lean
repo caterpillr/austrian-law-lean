@@ -385,4 +385,11 @@ theorem fristEnde411_fruehjahr2020 :
     fristEnde411 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 22) 28 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 29) ∧
     fristEnde411 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 2) 56 = (AustrianLawLean.AVG.Fristen.tagNr 2020 6 26) := by decide +kernel
 
+/-- Ohne Antrag auf Verfahrenshilfe und ab der Zustellung ist der Rekurs genau dann rechtzeitig, wenn er nicht nach dem Fristende einlangt. -/
+theorem rekursRechtzeitig411_iff_fristende (k : Fristkalender) (i : Instanz411) (e : Erfolg411) (r : Rekurrent411) (s b : Bool)
+    (z t : KalenderTag) (h : z.val.toTag ≤ t.val.toTag) :
+    rekursRechtzeitig411 k i e r s b z t .keiner = .besteht ↔ t.val.toTag ≤ fristEnde411 k z (rekursfristTage411 i e r s b) := by
+  unfold rekursRechtzeitig411 fristEnde411
+  rw [ZPO.Rekursverfahren521.rechtzeitigNachFrist_keiner_iff _ _ _ _ _ _ h, ZPO.Fristberechnung125.notfristEndeTag_ohne_hemmung _ _ _ _ _ (by decide)]
+
 end AustrianLawLean.EO.Vollstreckbarerklaerungsrekurs411

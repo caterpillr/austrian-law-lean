@@ -136,3 +136,32 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Build, Gate und Beweise; Mutationszahlen; Trefferzahlen und die Durchsicht der 97 Entscheidungen im Paketbericht; Wortlaut der Fristparagraphen über die Änderung hinaus; die Kandidaten für das Folgepaket; § 7 1. COVID-19-JuBG.
+
+## Erledigung
+
+Stand 25. Dezember 2026. Alle zwölf Befunde am Normtext nachgeprüft; alle tragen (§ 2 1. COVID-19-JuBG im RIS gelesen, `NOR40221458`).
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `neueFristEnde` rechnet über `letzterTag`; Satz `ueberreichtAm_neueFrist_iff`. |
+| 2 | `uebersendungsfristEnde`, `einsichtsfristEnde` ebenso; Satz `einsichtRechtzeitig_iff_fristende`. |
+| 3 | `befolgungsfristEnde` ebenso; Satz `fristgerechtBefolgt_iff_fristende`. |
+| 4 | `mitteilungsfristEnde` ebenso; Satz `unmoeglichkeitMitgeteilt_iff_fristende`. |
+| 5 | Neu `fristende74Gehemmt` (§ 2 über `AHG.Haftung.covidTage`) und `rechtzeitig74`: bis zum früheren Ende `besteht`, dazwischen `offen`, danach `ausgeschlossen`. `fristende74` nennt das spätere Ende (§ 1). |
+| 6 | Neu `fristEnde418Gehemmt`; `rechtzeitig418` und damit `antrag418` sagen dazwischen `offen`. |
+| 7 | Beispiele für 2020 zu allen genannten Funktionen, meist mit dem Tag danach. |
+| 8 | Kopfsatz in fünf Modulen; `Gutachtenserstattung357` ist jetzt gerechnet. Klagefristen nur ausgewiesen, nicht gerechnet. |
+| 9 | Kopftexte in `Wechselmandat555`, `Anpassung404`, `Abaenderungsantrag` berichtigt. |
+| 10 | `CORRECTIONS.md`: Tabellenzeilen mit Datum und Quelle anstelle der drei Aufzählungspunkte. |
+| 11 | Abschnitt „Befunde“ im Kopf des Bausteins. |
+| 12 | `@key 20011087/p1/abs1` an den vier Funktionen. |
+
+Dazu (Zusatzfrage 4): `GBG.Rekursverfahren.rekursfristEnde123` (§ 123 GBG) und `MRG.Verfahren.rechtsmittelfristEnde` (§ 37 Abs 3 MRG) rechnen den Neubeginn. `klagerecht63MitZustellung` bleibt bei der Frist ohne Neubeginn, weil Anmerkungsgesuch und Klage unter § 2 fallen können.
+
+Eigene Suche nach halb umgestellten Paaren: `EO.Verfuegungsrekurs402.rekursfristEnde402` und `EO.Pfandrecht88.rekursfristEnde89` standen ohne Neubeginn neben einer Rechtzeitigkeit mit Neubeginn; beide umgestellt. Verbindende Sätze auch zu `rechtzeitigNachFrist`, `einwendungenRechtzeitig556`, § 402 und § 411 EO.
+
+**Mutation** (`-j 1`, nur geänderte und neue Definitionen): 75 Mutanten in neun Dateien, 54 gültig, 47 getötet im Endstand, 7 überlebt (alle gleichwertig: Karfreitag-Schalter bei `zpo126`, Jahresgrenze 2000 in `rekursfristEnde123`), 21 ungültig. `befolgungsfristEnde` und `neueFristEnde` hatten keinen gültigen Werkzeug-Mutanten; je ein Handmutant ohne Neubeginn bricht den Bau.
+
+**Geprüft:** die geänderten Module samt direkten Aufrufern mit `--wfail`; Quellenprüfung, Zitat-, Stellen-, Hinweis-, Kernlogik- und Hash-Gate, `test_ris.py`, `test_gesetze.py`. Kein Gesamtbau, kein Gate, keine Schnappschuss-Prüfung (sie verlangt den Gesamtbau).
+
+**Offen:** IO, `LiegTeilG`, `NO`, `AktG` (Folgearbeit); Klagefristen nach § 2 nicht gerechnet; die Einordnung bei § 74 AußStrG und § 418 EO bleibt unentschieden.

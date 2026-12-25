@@ -325,7 +325,8 @@ def rekursfristTage65 (s : Sicht5b) (art : Beschlussart521) : Nat :=
   | _, _ => ZPO.Rekursverfahren521.rekursfristTage art
 
 /-- **§ 65 Abs 1 mit § 521 ZPO (Fristende):** Die Rekursfrist endet `rekursfristTage65` Tage nach der Zustellung (der Tag der Zustellung zählt nicht mit); ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt nach § 126 Abs 2 ZPO auf den nächsten Werktag (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3 EO). Das ist das Ende ohne Antrag auf Beigebung eines Rechtsanwalts; einen solchen Antrag (§ 464 Abs 3 ZPO über § 521 Abs 3 ZPO) rechnet `rekursRechtzeitig65` (Satz `rekursfristEnde65_ohne_antrag`).
-    * @key p65/abs1 -/
+    * @key p65/abs1
+    * @key 20011087/p1/abs1 -/
 def rekursfristEnde65 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zustellung : KalenderTag) : Tag :=
   letzterTag (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a (rekursfristTage65 s art)) zustellung.val.toTag
 
@@ -764,5 +765,11 @@ theorem hemmung70_gegen_54c :
 theorem ersuchen69_beispiele :
     ersuchen69 .ja .nein = .besteht ∧ ersuchen69 .nein .ja = .besteht ∧ ersuchen69 .offen .nein = .offen ∧
     ersuchen69 .nein .nein = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020:** Zustellung am 9. 3., vierzehn Tage: Ende 15. 5.; am 16. 5. ist der Rekurs verspätet. -/
+theorem rekursfrist65_fruehjahr2020 :
+    rekursfristEnde65 .wortlaut (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .anderer (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    rekursRechtzeitig65 .wortlaut (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .anderer (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 15) .keiner = .besteht ∧
+    rekursRechtzeitig65 .wortlaut (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .anderer (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 16) .keiner = .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.EO.Rekurs65

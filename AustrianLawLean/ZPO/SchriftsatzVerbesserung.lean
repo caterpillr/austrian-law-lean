@@ -115,6 +115,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (3 Tre
 
 ## Befunde
 
+* **Befund:** Wer im Frühjahr 2020 Urkunden zu übersenden, einzusehen oder einen Schriftsatz zu verbessern hatte, bekam die Frist ab 1. Mai neu (`urkunden_und_verbesserung_fruehjahr2020`).
 * **Protokollarisches Anbringen (`protokoll_beispiele`):** Das Anbringen zu Protokoll hat dieselben Mängel wie ein Schriftsatz (`mangelProtokollarisch`); anwaltlich vertretenen Parteien steht die Form nicht zur Verfügung (OGH RS0133038).
 * **Beilagen (`beilagen_beispiele`):** Wird ein Exemplar zugestellt, sind Abschriften der Beilagen anzuschließen, nicht aber bei Urkundenvorlage in der Verhandlung (RS0131461); die zurückbehaltenen Urschriften sind dem Gegner auf Verlangen vorzulegen.
 * **Urkunden an den Gegner (`erfuellung_beispiele`, `uebersendung_frist_samstag`, `einsicht_frist_grenzen`):** Auf Verlangen sind Abschriften oder Urschriften innerhalb von drei Tagen zu übersenden beziehungsweise zu hinterlegen; die Einsichtsfrist beträgt drei Tage ab der Benachrichtigung. Fällt das Ende auf einen Samstag, rückt es auf den Montag.
@@ -126,6 +127,10 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 79 (3 Tre
 **Annahmen:** Alle Tatsachen sind Pflichtfelder; die Wertungen (Zumutbarkeit, Dringlichkeit, Missbrauch) sind `Wertung` ohne Voreinstellung. Die Fristen in Tagen rechnen nach `Regel.zpo126`; der Tag des auslösenden Ereignisses zählt nicht mit.
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): 7 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 3 ungültig; `neueFristEnde` ohne gültigen Werkzeug-Mutanten, der Handmutant ohne Neubeginn bricht `urkunden_und_verbesserung_fruehjahr2020`.
+
+Der folgende Lauf ist älter als die Umstellung; seine Aussagen zu den seither geänderten Fristfunktionen sind überholt.
 
 `tools/mutiere.py`: 105 Mutanten, 95 gültig, 89 getötet, 6 überlebt, 10 ungültig. Sätze ohne brechenden Mutanten (4 von 25: `erfuellung_monoton`, `kombiniere_kommutativ`, `formgebrechen_beispiele`, `neue_frist_ende_beispiele`); Definitionen ohne Killer: `neueFristEnde` (nur der gleichwertige Mutant). Die sechs Überlebenden sind gleichwertig: `uebersendungsfristEnde`, `einsichtsfristEnde`, `rueckgabefristEnde` und `neueFristEnde` vertauschen die Argumente von `Bevollmaechtigte34.tagesfristEnde` (sie gehen nur als Summe `ereignis + tage` ein, Addition kommutativ); `rechtsmittelGegen` vertauscht die Argumente von `kombiniere` (`kombiniere_kommutativ` zeigt die Kommutativität); `neuerlicherAntragImVerbesserungsverfahren` vertauscht die Argumente einer Und-Verknüpfung. Ohne gültigen Mutanten des Werkzeugs, deshalb von Hand mutiert (ein Zweig geändert) und von einem Satz des Moduls gebrochen: `mangelProtokollarisch` (`[]`, bricht `protokoll_beispiele`), `rechtsmittelWortlaut` und `rechtsmittelNachRS0036577` (brechen `rechtsmittel_beispiele`), `rechtsmittelNachRS0036534` und `kombiniere` (brechen `abweisung_offen`), `sofortVollstreckbar` (bricht `rueckgabe_beispiele`), `istFormgebrechen` (§ 77 auf `nichtGeregelt`, bricht `formgebrechen_beispiele`), `vorladungOderAuftrag` (Zweig `offen` auf `nichtGeregelt`, bricht `vorladung_beispiele`). Von Hand gebrochen sind auch: `verbesserungAnzuordnenWortlaut` (Zweig `offen` auf `nichtGeregelt`, bricht `verbesserung_beispiele`), `unterschriftPruefenVonAmtsWegen` (ohne Bedenken `nichtGeregelt`, bricht `verbesserung_beispiele`), der Mutant des Reviews `rueckgabefristEnde` (vereinbarte Frist verschoben, bricht `rueckgabe_vereinbarte_frist_unverschoben`), `verbesserungsfristBeginn` (ohne `Fristbeginn.alsBeginnMit`, bricht `verbesserungsfrist_beginn_beispiele`), `einsichtRechtzeitig` (vier statt drei Tage, bricht `einsicht_frist_grenzen`), `neueFristEnde` (`tage + 1`, bricht `neue_frist_ende_beispiele`), `erfuellung` (Zweig `offen` auf `abschriftenUebersenden`, bricht `erfuellung_monoton` und `erfuellung_beispiele`).
 
@@ -229,14 +234,18 @@ def pflichtZurUebersendung (bezugGenommen inHaenden gegnerVerlangt : Bool) : Aus
 
 /-- Das Ende der Dreitagesfrist zur Übersendung beziehungsweise Hinterlegung: drei Tage nach dem Verlangen, bei Ende an einem Samstag, Sonntag,
     Feiertag oder Karfreitag der nächste andere Tag (`Regel.zpo126`).
-    @key p82/abs1/satz1 (Frist) -/
+    @key p82/abs1/satz1 (Frist)
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    @key 20011087/p1/abs1 -/
 abbrev uebersendungsfristEnde (k : Fristkalender) (verlangtAm : Tag) : Tag :=
-  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k verlangtAm 3
+  letzterTag (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a 3) verlangtAm
 
 /-- Das Ende der Dreitagesfrist zur Einsicht: drei Tage nach der empfangenen Benachrichtigung, mit derselben Verschiebung.
-    @key p82/abs1/satz2 -/
+    @key p82/abs1/satz2
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    @key 20011087/p1/abs1 -/
 abbrev einsichtsfristEnde (k : Fristkalender) (benachrichtigtAm : Tag) : Tag :=
-  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k benachrichtigtAm 3
+  letzterTag (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a 3) benachrichtigtAm
 
 /-- Ist die Einsicht am Tag `tag` noch rechtzeitig? Wie die übrigen Tagesfristen (`VerfahrenshilfeFristlauf.rechtzeitig`). -/
 def einsichtRechtzeitig (k : Fristkalender) (benachrichtigtAm tag : Tag) : Bool :=
@@ -524,9 +533,11 @@ def vorladungOderAuftrag (formgebrechen : Ausgang) : Ausgang :=
 
 /-- Das Ende der neuerlichen Frist: Zustellung des Auftrags plus die gesetzte Länge in Tagen, bei Ende an einem Samstag, Sonntag, Feiertag oder
     Karfreitag der nächste andere Tag (`Regel.zpo126`). Die Länge setzt das Gericht.
-    @key p85/abs2/satz1 (Frist) -/
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    @key p85/abs2/satz1 (Frist)
+    @key 20011087/p1/abs1 -/
 abbrev neueFristEnde (k : Fristkalender) (auftragZugestellt : Tag) (tage : Nat) : Tag :=
-  AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k auftragZugestellt tage
+  letzterTag (fun a => AustrianLawLean.ZPO.Bevollmaechtigte34.tagesfristEnde k a tage) auftragZugestellt
 
 /-- Gilt der verbesserte Schriftsatz als am Tag seines ersten Einlangens überreicht? Wenn die Verbesserung innerhalb der neuerlichen Frist erfolgt
     (`some` Tag des ersten Einlangens); sonst sagt Satz 1 nichts (`none`).
@@ -607,5 +618,26 @@ theorem verspaetet_bleibt_verspaetet :
     rechtzeitigNachVerbesserung (tagNr 2026 12 2) (tagNr 2026 12 21) (tagNr 2026 12 21) (tagNr 2026 12 1) = .ausgeschlossen ∧
     rechtzeitigNachVerbesserung (tagNr 2026 12 1) (tagNr 2026 12 21) (tagNr 2026 12 21) (tagNr 2026 12 1) = .besteht := by
   decide +kernel
+
+/-- **Frühjahr 2020:** Verlangen oder Benachrichtigung am 23. 3.: die drei Tage beginnen am 1. 5. neu und enden am Montag, 4. 5.; ein Verbesserungsauftrag, zugestellt am 16. 3. mit 14 Tagen, endet am 15. 5., nicht schon am 30. 3. -/
+theorem urkunden_und_verbesserung_fruehjahr2020 :
+    uebersendungsfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) ∧
+    einsichtsfristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) ∧
+    einsichtRechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 4) = true ∧
+    einsichtRechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 23) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 5) = false ∧
+    neueFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) 14 = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    ueberreichtAm (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) (neueFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) 14) = some (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2) ∧
+    ueberreichtAm (AustrianLawLean.AVG.Fristen.tagNr 2020 3 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) (neueFristEnde (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 16) 14) = none := by decide +kernel
+
+/-- Die Einsicht ist genau dann rechtzeitig, wenn sie nicht nach dem Ende der Einsichtsfrist liegt. -/
+theorem einsichtRechtzeitig_iff_fristende (k : Fristkalender) (b t : Tag) :
+    einsichtRechtzeitig k b t = true ↔ t ≤ einsichtsfristEnde k b := by
+  simp [einsichtRechtzeitig, AustrianLawLean.ZPO.VerfahrenshilfeFristlauf.rechtzeitig, einsichtsfristEnde]
+
+/-- Der Schriftsatz gilt genau dann am ersten Einlangen als überreicht, wenn die Verbesserung nicht nach dem Ende der neuen Frist einlangt. -/
+theorem ueberreichtAm_neueFrist_iff (k : Fristkalender) (z e v : Tag) (n : Nat) :
+    ueberreichtAm e v (neueFristEnde k z n) = some e ↔ v ≤ neueFristEnde k z n := by
+  unfold ueberreichtAm
+  split <;> simp [*]
 
 end AustrianLawLean.ZPO.SchriftsatzVerbesserung

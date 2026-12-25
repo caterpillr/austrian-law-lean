@@ -456,4 +456,10 @@ theorem ausstr_anerkennung_rekursfrist_wie_46 (k : Fristkalender) (e z : Datum) 
     rekursfrist k e z none = some (.am (AustrianLawLean.AussStrG.Rekurs.rekursfristEnde46 k z.toTag)) ∧
     rekursfrist k e z (some (.ehe, ⟨true, false, .nein⟩)) = rekursfristAnerkennung k .ehe e z ⟨true, false, .nein⟩ := ⟨rfl, rfl⟩
 
+/-- **Frühjahr 2020:** Zustellung am 2. 3., ein Monat: neu ab 1. 5., rechnerisches Ende am Pfingstmontag, letzter Tag 2. 6.; einen Tag später verspätet. -/
+theorem anerkennung_rekursfrist_fruehjahr2020 :
+    rekursfristAnerkennung (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .ehe (⟨2020, 3, 1⟩ : AustrianLawLean.Grundlagen.Datum) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨false, true, .nein⟩ = some (.am (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2)) ∧
+    rechtzeitigAnerkennung (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .ehe (⟨2020, 3, 1⟩ : AustrianLawLean.Grundlagen.Datum) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨false, true, .nein⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) true = .ja ∧
+    rechtzeitigAnerkennung (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .ehe (⟨2020, 3, 1⟩ : AustrianLawLean.Grundlagen.Datum) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) ⟨false, true, .nein⟩ (AustrianLawLean.AVG.Fristen.tagNr 2020 6 3) (AustrianLawLean.AVG.Fristen.tagNr 2020 6 3) true = .nein := by decide +kernel
+
 end AustrianLawLean.AussStrG.AuslandsAnerkennung

@@ -4,6 +4,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Ediktsdatei71
 import AustrianLawLean.GBG.Eintragung
 import AustrianLawLean.EO.Fristart78
+import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
 
 /-!
 # Zwangsweise Pfandrechtsbegründung (§§ 88 bis 93 EO)
@@ -103,6 +104,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 
 ## Befunde
 
+* **Befund:** Auch die Rekursfrist gegen die zwangsweise Pfandrechtsbegründung begann am 1. Mai 2020 neu (`rekursfrist89_fruehjahr2020`).
 * **Bewilligung und Lasten (`bewilligung88_beispiele`, `last88_und_97`, `bewilligung88_wie_97`):** Ohne Last und ohne die Voraussetzung des § 97 Abs 4 rechnen die zwangsweise Pfandrechtsbegründung und die Zwangsverwaltung für alle Eingaben gleich; bei einem Veräußerungs- und Belastungsverbot ist nach der Rechtsprechung die Pfandrechtsbegründung ausgeschlossen (LG Eisenstadt, zweite Instanz), die Zwangsverwaltung nicht (OGH).
 * **Abgleich mit `GBG.Eintragung` (`eintragung89_unbedingt`):** Die Pfandrechtsbegründung ist genau bei den Objekten im öffentlichen Buch eine Einverleibung und wirkt dann als unbedingter Erwerb (§ 8 Z 1 GBG); beim Superädifikat wird das Pfandrecht durch pfandweise Beschreibung erworben (für alle Gegenstände).
 * **Abgleich mit `Rekurs65` (`rekursfrist89_wie_65`, `rekursfrist89_beispiele`, `rechtzeitig89_gegen_65`):** Die Rekursfrist nach § 89 Abs 2 endet für alle Zustelltage nach dem 30. April 2020 wie die allgemeine Rekursfrist der EO (`Rekurs65.rekursfristEnde65`, 14 Tage): Zustellung am 24. 11. 2026, rechnerisches Ende am Feiertag 8. 12.; ein Rekurs am 9. 12. ist nach beiden rechtzeitig. Eine Abweichung bleibt beim Antrag auf Beigebung eines Rechtsanwalts: Rekurs am 20. 12. nach Antrag und Beigebung ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Ohne die Maßgabe gälten die 30 Tage des § 123 Abs 1 GBG.
@@ -116,6 +118,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 * Tage als `KalenderTag`; Ränge als Zeitpunkte des Einlangens (Zahl, wie `GBG.Rangordnung`); Beträge in Cent.
 
 ## Mutationstest
+
+Nachlauf 25. Dezember 2026 (Fristen im Frühjahr 2020, nur die geänderten Definitionen, `-j 1`): `rekursfristEnde89`: 3 Mutanten, 2 gültig, 2 getötet, 0 überlebt, 1 ungültig.
 
 Dritter Nachlauf (22. Dezember 2026, dieselben beiden Definitionen, `-j 1`): Das Fristende steht seitdem fest (`Fristart78.ende78`, OGH 3 Ob 60/84). 9 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 4 ungültig. Der folgende Absatz beschreibt den früheren Stand mit offenem Rahmen.
 
@@ -138,6 +142,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.EO.Pfandrecht88
 
+open AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020 (beginnNach)
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende argKalender)
@@ -214,12 +219,15 @@ def rekursfristTage89 : Verfahren89 → Nat
   | .grundbuch123 => 30
 
 /-- **§ 89 Abs 2 mit § 81 Abs 1 GBG (Fristende):** Die Rekursfrist beginnt mit dem Tag nach der Zustellung; ihr rechnerisches Ende liegt `rekursfristTage89` Tage nach der Zustellung. Bei der zwangsweisen Pfandrechtsbegründung rückt ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag nach § 126 Abs 2 ZPO über § 78 EO auf den nächsten Werktag (OGH 3 Ob 60/84; Verfahrensfrist, `Fristart78.ende78`), ohne Hemmung. Die Frist des GBG ohne die Maßgabe rückt nach Art 5 EuFrÜb (OGH RS0060996).
-    * @key 10001700/p89/abs2 -/
+    * @key 10001700/p89/abs2
+    War die Frist im Frühjahr 2020 unterbrochen, läuft sie ab 1. Mai 2020 neu (§ 1 Abs 1 1. COVID-19-JuBG; eine abweichende Anordnung des Gerichts nach Abs 2 ist nicht modelliert).
+    * @key 20011087/p1/abs1 -/
 def rekursfristEnde89 (v : Verfahren89) (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  let rechnerisch := zustellung.val.toTag + rekursfristTage89 v
-  match v with
-  | .einverleibung89 => Fristart78.ende78 .verfahren k rechnerisch
-  | .grundbuch123 => Grundlagen.Fristende.Regel.art5.ende k rechnerisch
+  let ende : Tag → Grundlagen.Fristende.Ende := fun a =>
+    match v with
+    | .einverleibung89 => Fristart78.ende78 .verfahren k (a + rekursfristTage89 v)
+    | .grundbuch123 => Grundlagen.Fristende.Regel.art5.ende k (a + rekursfristTage89 v)
+  ende (beginnNach zustellung.val.toTag (ende zustellung.val.toTag).spaet)
 
 /-- **§ 89 Abs 2:** Ist der am Tag der Einbringung eingebrachte Rekurs gegen Bewilligung oder Vollzug der Einverleibung rechtzeitig? Zwei Lesarten, die sich nur beim Antrag auf Beigebung eines Rechtsanwalts unterscheiden (siehe Wortlautfragen): Mit dem Antrag rechnet `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit 14 Tagen im Rekursverfahren ohne Hemmung, mit Verschiebung nach § 126 Abs 2 ZPO und mit dem Antrag als Eingabe (§ 464 Abs 3 ZPO verschiebt den Beginn). Ohne Wirkung des Antrags zählt `rekursfristEnde89`. Stimmen beide überein, dieser Ausgang; sonst `offen`. Vor der Zustellung ‚nicht geregelt‘.
     * @key 10001700/p89/abs2 -/
@@ -397,8 +405,11 @@ theorem rekursfrist89_wie_65 (k : Fristkalender) (z : KalenderTag)
     (h30 : Grundlagen.GerichtsfristFruehjahr2020.unterbrochenBis < z.val.toTag) :
     rekursfristEnde89 .einverleibung89 k z = .am (Rekurs65.rekursfristEnde65 .wortlaut k .anderer z) := by
   have h := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k z.val.toTag 14
-  simpa [rekursfristEnde89, rekursfristTage89, Fristart78.ende78, Rekurs65.rekursfristEnde65, Rekurs65.rekursfristTage65,
-    ZPO.Rekursverfahren521.rekursfristTage, Grundlagen.GerichtsfristFruehjahr2020.letzterTag_nach_dem_30_april _ _ h30] using h
+  have hb : ∀ e, beginnNach z.val.toTag e = z.val.toTag := fun e =>
+    Grundlagen.GerichtsfristFruehjahr2020.beginnNach_nach_dem_30_april _ e h30
+  simp only [rekursfristEnde89, rekursfristTage89, Fristart78.ende78, hb, Rekurs65.rekursfristEnde65, Rekurs65.rekursfristTage65,
+    ZPO.Rekursverfahren521.rekursfristTage, Grundlagen.GerichtsfristFruehjahr2020.letzterTag_nach_dem_30_april _ _ h30]
+  exact h
 
 /-- **§ 89 Abs 2, Fristende am Feiertag:** Zustellung am 24. 11. 2026: die 14 Tage enden rechnerisch am Feiertag 8. 12. und rücken auf den 9. 12. (OGH 3 Ob 60/84). Rekurs am 8. und 9. 12. rechtzeitig, am 10. 12. nicht; vor der Zustellung ‚nicht geregelt‘; am Tag der Zustellung rechtzeitig. Ohne die Maßgabe (30 Tage, § 123 Abs 1 GBG) endete die Frist am Donnerstag, 24. 12. (kein freier Tag); bei Zustellung am 8. 11. am Feiertag 8. 12., verschoben auf den 9. 12.; bei Zustellung am 4. 3. am Karfreitag, 3. 4., offen bis 7. 4. (Art 5 EuFrÜb). -/
 theorem rekursfrist89_beispiele :
@@ -504,5 +515,11 @@ theorem beschreibung93_beispiele :
 theorem bekanntmachung93_umfang :
     bekanntmachung93 .ediktsdatei = .besteht ∧ bekanntmachung93 .zeitung = .nichtGeregelt ∧
     bekanntmachung93 .sonst = .nichtGeregelt ∧ Ediktsdatei71.bekanntmachung71 .zeitung false true = .nichtGeregelt := by decide
+
+/-- **Frühjahr 2020:** Zustellung am 9. 3.: Der Rekurs gegen die Einverleibung ist am 15. 5. rechtzeitig, am 16. 5. nicht. -/
+theorem rekursfrist89_fruehjahr2020 :
+    (rekursfristEnde89 .einverleibung89 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9)).rechtzeitig (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) = .ja ∧
+    rekursRechtzeitig89 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 15) .keiner = .besteht ∧
+    rekursRechtzeitig89 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 3 9) (AustrianLawLean.ZPO.UebergangRegel.kt 2020 5 16) .keiner = .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.EO.Pfandrecht88

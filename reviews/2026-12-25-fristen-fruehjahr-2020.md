@@ -27,11 +27,12 @@ Betroffen ist eine Frist, wenn sie eine verfahrensrechtliche Frist einer Partei 
 | ZPO/Bezirksgericht431 | `neuerlicheEinbringungFristEnde` | neuerliche Einbringung | ja | ja |
 | ZPO/EuropaeischesMahnverfahren252 | `namhaftmachungsfristEnde` | Namhaftmachung | ja | ja |
 | ZPO/Gutachtenserstattung357 | `mitwirkungsfristEnde` | Mitwirkung der Partei | ja | ja |
-| ZPO/Gutachtenserstattung357 | `mitteilungsfristEnde` | Mitteilung der sachverständigen Person | nicht als Parteifrist behandelt | nein |
+| ZPO/Gutachtenserstattung357 | `mitteilungsfristEnde` | Mitteilung der sachverständigen Person | ja | ja |
 | ZPO/Kostenentscheidung48 | `einwendungsfristEnde`, `ergaenzungsfristEnde` | Einwendungen, Ergänzung | ja | ja |
 | ZPO/Mahnverfahren245 | `einspruchFristEnde` | Einspruch | ja | ja |
 | ZPO/Prozessfaehigkeitsmangel | `gerichtlicheFristEnde` (auch Klagebeantwortung u. a.) | richterliche Fristen | ja | ja |
-| ZPO/SchriftsatzVerbesserung | `rueckgabefristEnde` (ohne Vereinbarung) | Verbesserung | ja | ja |
+| ZPO/SchriftsatzVerbesserung | `rueckgabefristEnde` (ohne Vereinbarung), `uebersendungsfristEnde`, `einsichtsfristEnde`, `neueFristEnde` | Übersendung, Einsicht, Verbesserung | ja | ja |
+| ZPO/Zustellungsbevollmaechtigter | `befolgungsfristEnde` | Namhaftmachung | ja | ja |
 | ZPO/Sicherheitsleistung56 | `fristEnde60` | Sicherheit | ja | ja |
 | ZPO/UnterbrechungWirkung163 | `fristendeNachAufnahme` | Lauf nach Aufnahme | ja | ja |
 | ZPO/Urteilsberichtigung419 | `ergaenzungsfristEnde` | Ergänzung | ja | ja |
@@ -57,7 +58,7 @@ Betroffen ist eine Frist, wenn sie eine verfahrensrechtliche Frist einer Partei 
 | AussStrG/Revisionsrekurs | `zulassungsfristEnde63`, `revisionsrekursfristEnde65` | Zulassungsvorstellung, Revisionsrekurs | ja | ja |
 | AussStrG/RevisionsrekursVerfahren | `beantwortungsfristEnde68` | Beantwortung | ja | ja |
 | AussStrG/Beschluesse | `ergaenzungsfrist41` | Ergänzung | ja | ja |
-| AussStrG/Abaenderungsantrag | `fristende74` | Abänderungsantrag (Notfrist) | ja | ja |
+| AussStrG/Abaenderungsantrag | `fristende74`, `fristende74Gehemmt`, `rechtzeitig74` | Abänderungsantrag (Notfrist) | § 1 oder § 2 nicht entschieden | ja, dazwischen `offen` |
 | AussStrG/VorlaeufigeMassnahmenKjht | `rekursfristEnde107a` | Rekurs | ja | ja |
 | AussStrG/AuslandsAnerkennung, SchutzentscheidungenAusland, Vollstreckbarerklaerung | `rekursfristAnerkennung`, `eigenfrist131c`, `eigenfrist114` | Rekurs | ja | ja |
 | AussStrG/VorlaeufigeMassnahmenKjht | `antragsfristEnde107a1`, `antragsfristEnde107a2` | verfahrenseinleitender Antrag | nein, § 2 (nicht modelliert) | nein |
@@ -67,13 +68,17 @@ Betroffen ist eine Frist, wenn sie eine verfahrensrechtliche Frist einer Partei 
 | AussStrG/Fristen | `tagesfrist23` u. a. | Grundbausteine (auch für UbG) | bewusst ohne Neubeginn | nur Satz `keine_hemmung` |
 | EO/Anpassung404 | `mitFrist404`, `fristEnde405`, `saeumig405` | Widerspruch, Erklärung | ja | ja |
 | EO/Vollstreckbarerklaerungsrekurs411 | `fristEnde411` | Rekurs | ja | ja |
-| EO/Versagung418 | `fristEnde418` | Einstellungsantrag | ja (Einordnung als Verfahrensfrist angenommen) | ja |
+| EO/Versagung418 | `fristEnde418`, `fristEnde418Gehemmt`, `rechtzeitig418` | Einstellungsantrag | § 1 oder § 2 nicht entschieden | ja, dazwischen `offen` |
 | EO/Rekurs65 | `rekursRechtzeitig65`, `rekursfristEnde65` | Rekurs (Modul setzt Anträge ab Juli 2021 voraus) | Folge des gemeinsamen Bausteins | ja |
+| EO/Verfuegungsrekurs402 | `rekursfristEnde402` | Rekurs (ebenso) | ja | ja |
+| EO/Pfandrecht88 | `rekursfristEnde89` | Rekurs (ebenso) | ja | ja |
+| GBG/Rekursverfahren | `rekursfristEnde123` (nicht `klagerecht63MitZustellung`) | Rekurs nach § 123 GBG | ja | ja |
+| MRG/Verfahren | `rechtsmittelfristEnde` | § 37 Abs 3 Z 15 und 16 MRG | ja | ja |
 | übrige EO-Module | | setzen Anträge ab Juli 2021 voraus | nein | nein |
 
 ## Geänderte Ergebnisse
 
-Alle Änderungen beruhen auf § 1 Abs 1 1. COVID-19-JuBG und betreffen nur Fristen, die am 22. März 2020 noch liefen oder bis 30. April 2020 ausgelöst wurden.
+Alle Änderungen beruhen auf § 1 Abs 1 (bei § 74 AußStrG und § 418 EO auch § 2) 1. COVID-19-JuBG und betreffen nur Fristen, die am 22. März 2020 noch liefen oder bis 30. April 2020 ausgelöst wurden.
 
 | Modul oder Norm | Beispiel | vorher | nachher |
 |---|---|---|---|
@@ -81,15 +86,20 @@ Alle Änderungen beruhen auf § 1 Abs 1 1. COVID-19-JuBG und betreffen nur Frist
 | Notfristen der ZPO, vier Wochen | Zustellung 1. März | 30. März | 29. Mai |
 | 14-Tage-Fristen der ZPO (§§ 248 ff., 461, 556, 562 u. a.) | Zustellung 7. März | 23. März | 15. Mai |
 | Einspruch nach § 248 ZPO | Zustellung 22. Februar | 23. März | 29. Mai |
+| Übersendung und Einsicht, § 82 ZPO | Verlangen 23. März | 26. März | 4. Mai |
+| Verbesserung § 85, Namhaftmachung § 98, Mitteilung § 357 ZPO | Zustellung 16. März, 14 Tage | 30. März | 15. Mai |
+| § 74 AußStrG | Ereignis 9. März | 6. April | bis 18. Mai rechtzeitig, bis 29. Mai `offen` |
+| § 123 GBG (Inland) | Zustellung 2. März | 1. April | rechtzeitig bis 2. Juni |
+| § 37 MRG | Zustellung 6. März | 3. April | 29. Mai |
 | AußStrG § 46 Rekurs und übrige 14-Tage-Fristen | Zustellung 7. März | 23. März | 15. Mai |
 | AußStrG § 131c, ein Monat | Zustellung 2. März | 2. April | 2. Juni |
 | EO § 405 | Zustellung 22. Februar | 23. März | 29. Mai |
 | EO § 411, acht Wochen | Zustellung 2. März | 27. April | 26. Juni |
-| EO § 418 | Beginn 27. Jänner | 23. März | 26. Juni |
+| EO § 418 | Beginn 27. Jänner | 23. März | bis 4. Mai nicht geregelt, bis 26. Juni `offen` |
 
 Grenztage: Ein Fristende am 20. März bleibt. Ein rechnerisches Ende am 21. oder 22. März (Wochenende) rückt auf den 23. März und ist damit noch offen. Ein Ereignis am 30. April ergibt dasselbe Ende wie eines am 1. Mai.
 
-Öffentliche Signaturen sind unverändert. Zwei Sätze haben eine zusätzliche Voraussetzung (Zustellung nach dem 30. April 2020): `EO.Bewilligungsverfahren54b.einspruchsfrist54c_wie_126` und `EO.Pfandrecht88.rekursfrist89_wie_65`.
+Bestehende öffentliche Signaturen sind unverändert, außer beim Satz `MRG.Verfahren.rechtsmittelfrist_wie_ausstrg` (Voraussetzung: Zustellung nach dem 30. April 2020) und beim Satz `GBG.Rekursverfahren.klagerecht63MitZustellung_ende` (rechte Seite). Neu sind `fristende74Gehemmt`, `rechtzeitig74` und `fristEnde418Gehemmt`. Zwei Sätze haben eine zusätzliche Voraussetzung (Zustellung nach dem 30. April 2020): `EO.Bewilligungsverfahren54b.einspruchsfrist54c_wie_126` und `EO.Pfandrecht88.rekursfrist89_wie_65`.
 
 ## Rechtsprechung
 
@@ -106,7 +116,7 @@ RIS Justiz, Abfragen am 25. Dezember 2026.
 
 Tragend:
 
-* OGH 10 ObS 45/20w (`ECLI:AT:OGH0002:2020:010OBS00045.20W.0526.000`): Die am 22. März 2020 noch offene Revisionsbeantwortungsfrist habe neu zu laufen begonnen, „Letzter Tag der Frist ist demnach der 29. 5. 2020.“
+* OGH 10 ObS 45/20w vom 26. Mai 2020 (zur selben Zahl gibt es eine zweite Entscheidung vom 28. Juli 2020) (`ECLI:AT:OGH0002:2020:010OBS00045.20W.0526.000`): Die am 22. März 2020 noch offene Revisionsbeantwortungsfrist habe neu zu laufen begonnen, „Letzter Tag der Frist ist demnach der 29. 5. 2020.“
 * OGH 8 Ob 74/20w (`ECLI:AT:OGH0002:2020:0080OB00074.20W.0928.000`): 14-tägige Rekursfrist, Zustellung 10. März, letztmöglicher Tag 15. Mai 2020.
 * OGH 10 ObS 141/20p: Die Klagefrist des § 67 Abs 2 ASGG ist nach § 2 nur gehemmt; die Entscheidung nennt auch die Besitzstörungsklage.
 * OGH 1 Ob 188/22m (`ECLI:AT:OGH0002:2022:0010OB00188.22M.1122.000`), nach EuGH C-18/21: Die Unterbrechung darf auch die Einspruchsfrist des Art 16 Abs 2 EuMahnVO erfassen.
@@ -121,12 +131,15 @@ Keine gefundene Entscheidung weicht vom Gerechneten ab; die Durchsicht der 97 Te
 
 Ohne gültigen Mutanten (der einzige Mutant vertauscht Argumente und ist typfalsch oder ungültig): `fristEnde411`, `mitteilungsfristEnde`, `neuerlicheEinbringungFristEnde`, `namhaftmachungsfristEnde`, `mitwirkungsfristEnde`, `fristEnde60`, `fristendeNachAufnahme`. Grenztage mit Beispielsätzen haben der Baustein, `notfristEndeTag`, § 46 AußStrG, §§ 248, 461 und 556 ZPO, die Monatsfrist des § 131c AußStrG und §§ 405, 411 und 418 EO; die übrigen umgestellten Funktionen haben keine eigenen Beispiele für 2020.
 
+Nachlauf nach dem Review (nur die dort geänderten und neuen Definitionen in neun Dateien, `-j 1`): 75 Mutanten, 54 gültig, 47 getötet, 7 gleichwertige Überlebende, 21 ungültig; Einzelheiten in den Modulköpfen.
+
 ## Offen und nicht geprüft
 
 * § 1 Abs 2 und 3 (abweichender Ausspruch des Gerichts) sind nur in `KartG` Eingabe, sonst angenommen: kein Ausspruch.
-* Ob eine Verordnung nach § 8 die Unterbrechung verlängert hat, wurde nicht abgefragt. Die angeführte Rechtsprechung rechnet ab 1. Mai 2020.
-* § 2 (Hemmung für Klagen, Anträge, Erklärungen) ist in den Klage- und Antragsfristen dieser drei Gesetze nicht umgesetzt.
-* `EO/Versagung418`: Wäre der Einstellungsantrag nach § 2 nur gehemmt, endete die Frist früher als gerechnet.
-* `ZPO/Gutachtenserstattung357.mitteilungsfristEnde` ist die 14-Tage-Frist der sachverständigen Person; § 1 spricht von allen verfahrensrechtlichen Fristen und erfasst sie wohl auch.
+* Eine Verlängerung der Unterbrechung durch Verordnung nach § 8 wurde vom Review im BGBl II gesucht; gefunden wurde keine. Die angeführte Rechtsprechung rechnet ab 1. Mai 2020.
+* § 2 (Hemmung für Klagen, Anträge, Erklärungen) ist nur für § 74 AußStrG und § 418 EO als zweite Lesart gerechnet, sonst in den Klage- und Antragsfristen nicht; die betroffenen Module sagen es im Kopf.
+* Nicht geändert, nicht geprüft (Folgearbeit): IO (dort zuerst § 7 1. COVID-19-JuBG), `LiegTeilG.Aufforderung`, `NO.Standesverfahren`, `AktG.Ueberpruefung225c`.
+* `GBG.Rekursverfahren.klagerecht63MitZustellung` (§ 63 GBG) rechnet Anmerkungsgesuch und Klage ohne Frühjahr 2020.
+* Die Einordnung bei § 74 AußStrG und § 418 EO ist offen und als solche im Ergebnis ausgewiesen.
 * `AussStrG/Erbantrittsverfahren.fristEnde158` blieb unverändert.
 * Die Lesart, dass ‚noch nicht abgelaufen‘ den verschobenen letzten Tag meint, ist nicht durch Rechtsprechung belegt.

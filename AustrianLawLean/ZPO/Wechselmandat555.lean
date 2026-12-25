@@ -120,7 +120,7 @@ Das Modul `Wechselmandat555` bildet §§ 555 bis 559 in Definitionen und Sätzen
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss). „Nur“ (§ 555 Abs 2) und „bis“ (§ 557 Abs 4) sind notwendige Bedingungen; „wenn“ ist hinreichend.
-* Die Voraussetzungen sind Wertungen ohne Voreinstellung; die 14-Tage-Frist (§ 556 Abs 3) rechnet über `Fristkalender` und `tagesfristEnde`, die Rechtzeitigkeit der Einwendungen über `rechtzeitigNachFrist` (§ 464 Abs 3 sinngemäß). Die Frist der Einwendungen ist keine Notfrist in einem Rechtsmittelverfahren; eine Hemmung nach § 222 Abs 1 rechnet sie nicht (`Rechtsmittelverfahren.anderes`; hätte sie eine, schlösse § 222 Abs 2 Satz 2 Z 1 für Wechselstreitigkeiten die Hemmung ohnehin aus, die Lage ist deshalb `wechselstreitigkeit`). Das Beispiel mit Fristende am Weihnachtstag in `frist556_beispiele` zeigt, dass der Zeitraum 24. Dezember bis 6. Jänner die Frist nicht verlängert.
+* Die Voraussetzungen sind Wertungen ohne Voreinstellung; die Zahlungsfrist (§ 556 Abs 3) rechnet über `Fristkalender` und `tagesfristEnde`, die Frist der Einwendungen (`einwendungsfristEnde556`) ebenso, aber mit dem Neubeginn am 1. Mai 2020 (§ 1 1. COVID-19-JuBG), die Rechtzeitigkeit der Einwendungen über `rechtzeitigNachFrist` (§ 464 Abs 3 sinngemäß). Die Frist der Einwendungen ist keine Notfrist in einem Rechtsmittelverfahren; eine Hemmung nach § 222 Abs 1 rechnet sie nicht (`Rechtsmittelverfahren.anderes`; hätte sie eine, schlösse § 222 Abs 2 Satz 2 Z 1 für Wechselstreitigkeiten die Hemmung ohnehin aus, die Lage ist deshalb `wechselstreitigkeit`). Das Beispiel mit Fristende am Weihnachtstag in `frist556_beispiele` zeigt, dass der Zeitraum 24. Dezember bis 6. Jänner die Frist nicht verlängert.
 * RS0044420 stützt sich auf Entscheidungen von 1960 bis 1975; ihre Geltung ist als Eingabe `rechtssatzGiltHeute` geführt.
 * Die dreitägige Leistungsfrist in OGH RS0044719 und RS0041313 stützt sich auf Entscheidungen von 1962 bis 1979; ob die Frist damals anders geregelt war, ist nicht geprüft (siehe Spannungen).
 
@@ -437,5 +437,11 @@ theorem einwendungsfrist556_fruehjahr2020 :
     einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 7) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
     einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 4 30) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
     einwendungsfristEnde556 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 5 1) = (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) := by decide +kernel
+
+/-- Ohne Antrag auf Verfahrenshilfe und ab der Zustellung sind die Einwendungen genau dann rechtzeitig, wenn sie nicht nach dem Fristende einlangen. -/
+theorem einwendungenRechtzeitig556_iff_fristende (k : Fristkalender) (z t : Tag) (v : Bool) (h : z ≤ t) :
+    einwendungenRechtzeitig556 k z t .keiner v = .besteht ↔ t ≤ einwendungsfristEnde556 k z := by
+  unfold einwendungenRechtzeitig556 einwendungsfristEnde556
+  rw [ZPO.Rekursverfahren521.rechtzeitigNachFrist_keiner_iff _ _ _ _ _ _ h, ZPO.Fristberechnung125.notfristEndeTag_ohne_hemmung _ _ _ _ _ (by decide)]
 
 end AustrianLawLean.ZPO.Wechselmandat555

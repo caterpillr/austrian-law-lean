@@ -307,4 +307,9 @@ theorem ausstr_vollstreck_geltungsbeginn :
     (zugleichEntscheiden114 ⟨2004, 12, 31⟩ true).isNone ∧ (zugleichEntscheiden114 ⟨2005, 1, 1⟩ true).isSome ∧
     (kostenersatz114 ⟨2004, 12, 31⟩ .anderes).isNone ∧ (kostenersatz114 ⟨2005, 1, 1⟩ .anderes).isSome := by decide
 
+/-- **Frühjahr 2020:** Zustellung am 2. 3.: ein Monat bis 2. 6., zwei Monate bis 1. 7. -/
+theorem eigenfrist114_fruehjahr2020 :
+    eigenfrist114 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) true ⟨true, false, true⟩ = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 6 2) ∧
+    eigenfrist114 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (⟨2020, 3, 2⟩ : AustrianLawLean.Grundlagen.Datum) true ⟨true, true, true⟩ = .endet (AustrianLawLean.AVG.Fristen.tagNr 2020 7 1) := by decide +kernel
+
 end AustrianLawLean.AussStrG.Vollstreckbarerklaerung

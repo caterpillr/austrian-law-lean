@@ -158,7 +158,8 @@ inductive Eigenfrist46 where
   deriving DecidableEq, Repr
 
 /-- **§ 46 Abs 1 mit § 23:** Ist der Rekurs rechtzeitig (Postlauf nach OGH RS0006096)? Eine eigene Rekursfrist des Verfahrens geht den vierzehn Tagen vor; ist sie unbekannt, offen.
-    * @key 20003047/p46/abs1/satz1 -/
+    * @key 20003047/p46/abs1/satz1
+    * @key 20011087/p1/abs1 -/
 def rekursRechtzeitig46 (k : Fristkalender) (eigen : Eigenfrist46) (zustellung aufgabe einlangen : Tag) (anZustaendigesGerichtAdressiert : Bool) : Wertung :=
   match eigen with
   | .keine => rechtzeitigBeiPost (rekursfristEnde46 k zustellung) aufgabe einlangen anZustaendigesGerichtAdressiert

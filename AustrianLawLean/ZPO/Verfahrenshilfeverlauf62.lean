@@ -544,4 +544,9 @@ theorem frist68_neubeginn_ab_rechtskraft (k : Fristkalender) (a : Frist68) (ha :
   · simp [fristEnde68, h']
   · exact absurd rfl ha
 
+/-- **Frühjahr 2020:** 14 Tage ab 9. 3. enden am 15. 5.; ab 6. 3. am 20. 3. (abgelaufen). -/
+theorem fristEnde68_fruehjahr2020 :
+    fristEnde68 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .klagebeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) 14 none none none = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) ∧
+    fristEnde68 (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) .klagebeantwortung (AustrianLawLean.AVG.Fristen.tagNr 2020 3 6) 14 none none none = .am (AustrianLawLean.AVG.Fristen.tagNr 2020 3 20) := by decide +kernel
+
 end AustrianLawLean.ZPO.Verfahrenshilfeverlauf62

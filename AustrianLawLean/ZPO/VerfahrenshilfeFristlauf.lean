@@ -317,4 +317,9 @@ theorem beginn_mit_beispiele :
     (Fristbeginn.fruehestensAn 5).alsBeginnMit = .mit 5 ∧ Fristbeginn.nochNichtBestimmt.alsBeginnMit = .nochNichtBestimmt ∧
     Fristbeginn.nichtGeregelt.alsBeginnMit = .nichtGeregelt := by decide
 
+/-- **Frühjahr 2020:** 14 Tage ab 9. 3.: am 15. 5. rechtzeitig, am 16. 5. nicht. -/
+theorem rechtzeitig_fruehjahr2020 :
+    rechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 5 15) = true ∧
+    rechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr 2020 3 9) 14 (AustrianLawLean.AVG.Fristen.tagNr 2020 5 16) = false := by decide +kernel
+
 end AustrianLawLean.ZPO.VerfahrenshilfeFristlauf
