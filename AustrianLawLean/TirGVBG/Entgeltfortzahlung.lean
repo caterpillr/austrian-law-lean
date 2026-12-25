@@ -185,10 +185,13 @@ def andererGrund (stichtag : Datum) (dienstMonate n : Nat) (wichtig verschuldet 
 def jahresablauf (beginn : Datum) : Datum := Datum.vortag (Datum.plusJahre beginn 1)
 
 /-- Lesart für rückwärts gerechnete Fristen: War am ersten freien Tag (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember)
-unmittelbar vor `handlung` die Handlung noch drei Monate vor `grenze`? Ob sich eine solche Frist verschiebt, sagt der Text nicht. -/
+unmittelbar vor `handlung` die Handlung noch drei Monate vor `grenze`? Ob sich eine solche Frist verschiebt, sagt der Text nicht.
+Vor 2000 zählt `Datum.toTag` nicht richtig; dort wird `true` geliefert, das Ergebnis bleibt also offen. -/
 def freierTagDavorRechtzeitig (handlung grenze : Datum) : Bool :=
-  let davor := vorangehenderTagAvg (argKalender .offen) (handlung.toTag - 1)
-  decide (davor + 1 < handlung.toTag) && Datum.le (Datum.plusMonate (Datum.ofTag (davor + 1)) 3) grenze
+  if handlung.jahr < 2000 then true
+  else
+    let davor := vorangehenderTagAvg (argKalender .offen) (handlung.toTag - 1)
+    decide (davor + 1 < handlung.toTag) && Datum.le (Datum.plusMonate (Datum.ofTag (davor + 1)) 3) grenze
 
 /-- § 70 Abs 8 Satz 3: Ist die Verständigung am `verstaendigung` rechtzeitig (spätestens drei Monate vor dem Ablauftag
 `ablauf`)? Offen, wenn die drei Monate genau am Tag nach dem Ablauf enden (Zählweise), und am ersten Werktag nach freien Tagen,
