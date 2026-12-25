@@ -60,7 +60,138 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean"
+        "AustrianLawLean/GemVBG/Endtermin.lean",
+        "AustrianLawLean/SbgGVBG/Dienstverhaeltnis.lean",
+        "AustrianLawLean/SbgGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40017939",
+      "hash": "sha256:6488a4d78461b0fc1014b07138afc13084eae34bf8c0c9dfe29f9c681a621ce7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "LSB40016139"
+      ],
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40031448",
+      "hash": "sha256:a5c1fd0d5adeab610c1a4a8b86b100ee424ae2ac7ad525242e172146ca7b7fb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LSB40022080",
+      "hash": "sha256:6714429c4a4cf293ba29d383e71bb35595a00fea43ef93192d6a05557b9e82ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40031449",
+      "hash": "sha256:f6ae51a7fcc12f9d55664354151934a356eacc66bb4b5a89a7fa787e549563db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LSB40031450",
+      "hash": "sha256:1f7b73abe018b2adddd7a7079d6c9c95e10551452d8a54768c3439a422971c3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "LSB40026969",
+      "hash": "sha256:e5439826114e6e1ce619c0057fdb6c74d1a79ff65e963516ad6e351f535aaafc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Entgeltfortzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "LSB40031491",
+      "hash": "sha256:334605d210c8a977b60acf214c8401063891631595e7915ee5528fee94c75f35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Ende.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "LSB40017982",
+      "hash": "sha256:b4a5004e788c91fb8c73903b9f94f426626080c15d1146bb37b2472c0cb2eee2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "Gem-VBG",
+      "gesetzesnummer": "20000153",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "LSB40026973",
+      "hash": "sha256:d8b835c43938918d0ccfa8f19a8f245e75441e2bf044bb29d83d12575f90032b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Ende.lean"
       ]
     }
   ]
