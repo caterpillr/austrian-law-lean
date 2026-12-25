@@ -18,11 +18,12 @@ open HGG.Sachleistungen in
 /-- **Frage:** Ich habe eine bundesweite Netzkarte vom Bundesheer. Kann ich daneben noch die übliche Fahrtkostenvergütung nach § 7 für meine Heimfahrten verlangen (nicht der Sonderfall nach § 7 Abs 1 Z 2)?
     **Antwort:** Nein, mit der Netzkarte gelten die Fahrtansprüche nach §§ 7 und 8 als abgegolten; ausgenommen sind nur die Ansprüche nach § 7 Abs 1 Z 2 und § 8 Abs 5 (§ 8a HGG 2001). -/
 theorem frage_netzkarte :
-    abgegolten ⟨2026, 7, 1⟩ true .verguetungP7 = some true ∧ abgegolten ⟨2026, 7, 1⟩ true .verguetungP7Abs1Z2 = some false := by
+    abgegolten ⟨2026, 7, 1⟩ true .verguetungP7 = some true ∧ abgegolten ⟨2026, 7, 1⟩ true .verguetungP7Abs1Z2 = some false ∧ abgegolten ⟨2026, 7, 1⟩ true .freifahrtP8 = some true ∧
+    abgegolten ⟨2026, 7, 1⟩ true .freifahrtP8Abs5 = some false := by
   decide
 
 open HGG.Sachleistungen in
-/-- **Frage:** Ich trete den Grundwehrdienst nicht zum ersten Mal an (schon früher Grundwehr- oder Ausbildungsdienst). Bekomme ich wieder die Sachen zur Pflege der Kleidung?
+/-- **Frage:** Ich habe früher schon Grundwehrdienst geleistet und trete ihn erneut an. Bekomme ich wieder die Sachen zur Pflege der Kleidung?
     **Antwort:** Nein, die gibt es nur beim erstmaligen Antritt des Grundwehrdienstes oder Ausbildungsdienstes (§ 12 Abs 2 letzter Satz HGG 2001). Gegenstände für den sonstigen persönlichen Bedarf können nach militärischem Interesse weiter ausgegeben werden. -/
 theorem frage_pflegemittel_zweimal :
     pflegegegenstaende ⟨2026, 7, 1⟩ true false ja = some nein ∧ bedarfsgegenstaende ⟨2026, 7, 1⟩ ja = some ja := by decide
@@ -38,7 +39,7 @@ open HGG.Gesundheit in
 /-- **Frage:** Ich gehe während des Grundwehrdienstes in meiner Freizeit zu meinem Privatarzt. Die Militärärzte könnten mich auch behandeln, und ich habe keine schriftliche Zustimmung. Bekomme ich das bezahlt?
     **Antwort:** Nein, diese Kosten sind selbst zu tragen, wenn keine schriftliche Zustimmung der militärischen Dienststelle vorliegt (§ 19 Abs 2 Z 1 und Abs 4 HGG 2001). Die Behandlung ist trotzdem zu melden. -/
 theorem frage_privatarzt_freizeit :
-    extern ⟨2026, 7, 1⟩ none true false = some true ∧ bundErsetztAbs2 ⟨2026, 7, 1⟩ none true false (some 3000) 5000 = some 0 := by
+    extern ⟨2026, 7, 1⟩ none true false = some true ∧ bundErsetztAbs2 ⟨2026, 7, 1⟩ none true false (some 3000) 5000 = some 0 ∧ meldepflicht ⟨2026, 7, 1⟩ none true = some true := by
   decide
 
 open HGG.Gesundheit in

@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.HGG.Gesundheit
 
 /-!
 # Heeresgebühren: Verfahren, Meldepflicht, Vorsorgebeitrag, Strafe und Aufschubpräsenzdienst (§§ 33, 34, 49b, 50, 51, 52 HGG 2001)
@@ -47,20 +48,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Lesarten
 
-0. § 33 Abs 2 Satz 2 ist auf Voraussetzungen bezogen, die schon beim Antritt vorliegen. Entstehen sie erst während des
-   Wehrdienstes, gilt § 24 Abs 1 und 3 (`HGG.Familienunterhalt.beginnBeiAenderung`).
+0. § 33 Abs 2 Satz 2 wird nur auf Voraussetzungen angewendet, die schon beim Antritt vorliegen. Was bei erst während des
+   Wehrdienstes entstandenen Voraussetzungen ohne Antrag gilt, ist offen: Der Wortlaut des § 33 Abs 2 unterscheidet nicht,
+   § 24 Abs 3 regelt die Kenntnisnahme nur für zuerkannte Ansprüche (Abs 2).
 1. § 33 Abs 2 Satz 2: „Später als drei Monate“ ist ein Tag nach dem Ende der Dreimonatsfrist (wie beim Antrag,
    `AustrianLawLean.HGG.Familienunterhalt.spaeterAlsDreiMonate`); eine Verschiebung auf den nächsten Werktag nimmt das Modell
    nicht an, weil keine Handlung an der Frist hängt. Für eine frühere Kenntnis sagt der Satz nichts (`none`).
-2. § 34 Abs 1: Die zwei Wochen enden rechnerisch 14 Tage nach der Kenntnis; ob ein Ende an einem freien Tag auf den nächsten
-   Werktag rückt (§ 33 Abs 2 AVG, Art 5 EuFrÜb oder gar nicht), ist nicht entschieden (`offen` dazwischen). „Ehestmöglich“
+2. § 34 Abs 1: Die zwei Wochen enden rechnerisch 14 Tage nach der Kenntnis; ein Ende am Samstag, Sonntag oder Feiertag rückt
+   auf den nächsten Werktag (§ 33 Abs 2 AVG, Art 5 EuFrÜb; `offen` nur, wo beide auseinandergehen). „Ehestmöglich“
    verlangt schon früher zu melden; wann das verletzt ist, ist Wertung.
 3. § 49b: Der Beitrag wird wie andere Beträge des Gesetzes kaufmännisch auf ganze Cent gerundet (§ 54 Abs 3).
 
 ## Befunde
 
 * § 33 Abs 2 ordnet die amtswegige Einleitung nur für Familienunterhalt und Partnerunterhalt an; zur Einleitung für die
-  Wohnkostenbeihilfe sagt er nichts (`wohnkosten_ohne_aussage`). Einen zuerkannten Anspruch hat die Behörde aber auch bei
+  Wohnkostenbeihilfe sagt er nichts (`amtswegig`). Einen zuerkannten Anspruch hat die Behörde aber auch bei
   der Wohnkostenbeihilfe von Amts wegen abzuändern (§ 24 Abs 2).
 
 ## Nicht modelliert
@@ -81,7 +83,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `wohnkosten_ohne_aussage`, `vorsorgebeitrag_monoton`, `verspaetete_kenntnis_monatserster`
+-- Modultabelle: §§ 33, 34, 49b, 50, 51 Abs 5, 52 HGG 2001 | `mitteilung_grenzen`, `vorsorgebeitrag_monoton`
 
 namespace AustrianLawLean.HGG.Pflichten
 
@@ -113,15 +115,18 @@ def amtswegig (stichtag : Datum) : Leistungsart → Option Bool
   | .partnerunterhalt => ab seit2010 stichtag true
   | .wohnkostenbeihilfe => none
 
+/-- Ausgewiesen (entfaltet `amtswegig`). -/
 theorem wohnkosten_ohne_aussage (s : Datum) : amtswegig s .wohnkostenbeihilfe = none := rfl
 
 /-- § 33 Abs 2 (Satz 2): Frühester Beginn des Anspruchs, wenn die Behörde erst später als drei Monate nach Antritt Kenntnis
-    erlangt: der auf die Kenntnisnahme folgende Monatserste (Lesart 1). Nur Familien- und Partnerunterhalt.
+    erlangt: der auf die Kenntnisnahme folgende Monatserste (Lesart 1). Nur Familien- und Partnerunterhalt. Annahme: Die
+    Voraussetzungen lagen schon beim Antritt vor (Lesart 0).
     @key 20001214/p33/abs2/satz2 -/
 def beginnVonAmtsWegen (antritt kenntnis : Datum) : Leistungsart → Option Datum
   | .wohnkostenbeihilfe => none
   | _ => if le seit2010 antritt && spaeterAlsDreiMonate antritt kenntnis then some (folgemonatserster kenntnis) else none
 
+/-- Ausgewiesen (entfaltet `beginnVonAmtsWegen`). -/
 theorem verspaetete_kenntnis_monatserster (antritt kenntnis : Datum) (h : spaeterAlsDreiMonate antritt kenntnis = true)
     (hs : le seit2010 antritt = true) :
     beginnVonAmtsWegen antritt kenntnis .familienunterhalt = some (folgemonatserster kenntnis) := by
@@ -169,16 +174,16 @@ example : aufschiebendeWirkung ⟨2026, 7, 1⟩ true nein ja = some ja ∧ aufsc
 def mitteilungInHoechstfrist (kenntnis mitteilung : Datum) : Option Wertung :=
   if le seit2010 kenntnis then
     let r := plusTage kenntnis 14
-    some (if lt mitteilung ⟨2000, 1, 1⟩ then offen else (Ende.aus r.toTag (endeAvgOderArt5 r).spaet).rechtzeitig mitteilung.toTag)
+    some (if lt mitteilung ⟨2000, 1, 1⟩ then offen else (endeAvgOderArt5 r).rechtzeitig mitteilung.toTag)
   else none
 
 /-- Kenntnis am Dienstag, 1. 6. 2027: rechnerisches Ende Dienstag, 15. 6. 2027 (rechtzeitig), am 16. 6. verspätet. Kenntnis am
-    Samstag, 5. 6. 2027: Ende Samstag, 19. 6., Montag, 21. 6. offen, Dienstag verspätet. -/
+    Samstag, 5. 6. 2027: Ende Samstag, 19. 6., Montag, 21. 6. rechtzeitig, Dienstag verspätet. -/
 theorem mitteilung_grenzen :
     mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = some ja ∧
     mitteilungInHoechstfrist ⟨2027, 6, 1⟩ ⟨2027, 6, 16⟩ = some nein ∧
     mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 19⟩ = some ja ∧
-    mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 21⟩ = some offen ∧
+    mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 21⟩ = some ja ∧
     mitteilungInHoechstfrist ⟨2027, 6, 5⟩ ⟨2027, 6, 22⟩ = some nein ∧
     mitteilungInHoechstfrist ⟨2009, 12, 1⟩ ⟨2009, 12, 2⟩ = none := by decide +kernel
 
@@ -213,7 +218,7 @@ def Vorsorgebasis.summe (b : Vorsorgebasis) : Nat :=
 def vorsorgebeitrag (stichtag : Datum) (ausbildungsdienstSeit : Option Datum) (b : Vorsorgebasis) : Option Nat :=
   ab seit2021 stichtag (match ausbildungsdienstSeit with
     | none => 0
-    | some a => if le (plusMonate a 12) stichtag then rundeKaufm (153 * b.summe) 10000 else 0)
+    | some a => if le (Gesundheit.dreizehnterMonat a) stichtag then rundeKaufm (153 * b.summe) 10000 else 0)
 
 /-- § 49b (Satz 3): Besteht noch ein aufrechtes Dienstverhältnis aus der Zeit davor, fließen die Beiträge an die BV-Kasse des
     letzten Arbeitgebers, sonst an die für den Bund zuständige.
@@ -241,6 +246,8 @@ theorem vorsorgebeitrag_monoton (s : Datum) (a : Option Datum) (x y : Vorsorgeba
 example : vorsorgebeitrag ⟨2027, 3, 2⟩ (some ⟨2026, 3, 2⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 1530 ∧
     vorsorgebeitrag ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 0 ∧
     vorsorgebeitrag ⟨2027, 3, 2⟩ none ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 0 ∧
+    vorsorgebeitrag ⟨2029, 2, 28⟩ (some ⟨2028, 2, 29⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 0 ∧
+    vorsorgebeitrag ⟨2029, 3, 1⟩ (some ⟨2028, 2, 29⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = some 1530 ∧
     vorsorgebeitrag ⟨2021, 7, 31⟩ (some ⟨2020, 3, 2⟩) ⟨100000, 0, 0, 0, 0, 0, 0, 0⟩ = none ∧
     bvKasse ⟨2026, 7, 1⟩ true = some "BV-Kasse des letzten Arbeitgebers" := by decide +kernel
 

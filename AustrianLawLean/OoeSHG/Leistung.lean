@@ -35,6 +35,8 @@ kam dazu. Die Funktionen antworten vor den genannten Tagen mit `none`; ältere F
 
 * § 17 Abs 5 Z 1: ‚vorwiegend auf Grund ihrer altersbedingten … Hilfebedürftigkeit‘ steht vor ‚nicht imstande …‘ und vor ‚oder besonderer
   Pflege bedarf‘. Ob besondere Pflege auch ohne Altersbedingtheit genügt, ist offen; darum gibt `besonderePflege` allein nur `offen`.
+* `antrag` ist der Tag des Einlangens. Die Aufgabe zur Post (§ 33 Abs 3 AVG) ist nicht modelliert; ein `nein` steht daher nur
+  für persönlich oder elektronisch Eingebrachtes fest.
 * § 61 Abs 2 Z 1: Ob die vier Monate eine Verfahrensfrist (AVG) oder eine materiellrechtliche Frist sind (Art 5 EuFrÜb), ist offen;
   wo beide dasselbe ergeben, steht die Antwort fest.
 
@@ -42,7 +44,7 @@ kam dazu. Die Funktionen antworten vor den genannten Tagen mit `none`; ältere F
 
 Abfragen (RIS, 25. Dezember 2026) beim VwGH: `§9` 30 Treffer (10 gelesen), `§17` 10, `§61` 2.
 
-* VwGH 9. 9. 2009, 2006/10/0026 (ECLI:AT:VWGH:2009:2006100026.X01): Kostenersatz nach § 61 nur für Hilfeleistungen, »für die soziale
+* VwGH 9. 9. 2009, 2006/10/0026 (ECLI:AT:VWGH:2009:2006100026.X01): Kostenersatz nach § 61 (ergangen zur Fassung LGBl. Nr. 68/2002) nur für Hilfeleistungen, »für die soziale
   Hilfe im Sinne des Gesetzes zu leisten gewesen wäre, somit nur dann und nur insoweit, als der Hilfeempfänger Anspruch auf
   Gewährung von sozialer Hilfe gehabt hätte«.
 * VwGH 5. 10. 2016, Ro 2014/10/0045 (ECLI:AT:VWGH:2016:RO2014100045.J02): »Es entspricht nicht dem Gesetz, die Familienbeihilfe in den
@@ -62,12 +64,13 @@ Abfragen (RIS, 25. Dezember 2026) beim VwGH: `§9` 30 Treffer (10 gelesen), `§1
 
 * § 9 Abs 1 (Einsatz der Mittel, Verordnung nach Abs 4), Abs 2 Satz 2 (Beitrag von Ehegatten), Abs 2a (Familienhilfe).
 * § 17 Abs 5 Satz 2 (Verfahren der Feststellung) und die Dringlichkeit.
+* Die allgemeinen Voraussetzungen des Heimanspruchs (§§ 6, 7, § 17 Abs 1): angenommen.
 * Wie die Voraussetzungen festzustellen sind (Eingaben).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 17 Abs 5 und 61 Oö. SHG 1998 (Kostenbeitrag, Heimanspruch, Kosten Dritter) | `beratung_frei`, `heim_ohne_zusicherung`, `antrag_vier_monate`
+-- Modultabelle: §§ 9, 17 Abs 5 und 61 Oö. SHG 1998 (Kostenbeitrag, Heimanspruch, Kosten Dritter) | `antrag_vier_monate`, `drittkosten_grenze`
 
 namespace AustrianLawLean.OoeSHG.Leistung
 
@@ -100,7 +103,7 @@ def beitragspflichtig (tag : Datum) (form : Hilfeform) (verordnungsausnahme : Bo
     | .persoenlich => some (!verordnungsausnahme)
     | .sonstige => none
 
-/-- **Beratung ist frei.** -/
+/-- **Beratung ist frei.** Ausgewiesen (entfaltet `beitragspflichtig`). -/
 theorem beratung_frei (t : Datum) (a : Bool) (h : ¬ Datum.lt t giltAb9 = true) :
     beitragspflichtig t .beratung a = some false := by
   simp [beitragspflichtig, h]
@@ -121,14 +124,15 @@ example : beitragImRahmen 5000 5000 = true ∧ beitragImRahmen 5001 5000 = false
 def giltAb17 : Datum := ⟨2025, 1, 1⟩
 
 /-- § 17 Abs 5 Z 1 bis 3: `altersbedingtUnselbststaendig` (Z 1) und `besonderePflege` (allein nur `offen`, Lesart im Kopf), `andereHilfenGenuegen` (Z 2: ist der
-    Bedarf durch andere Hilfen nach § 12 abdeckbar?), `zusicherung` der Einrichtung (Z 3). `none` vor 2025. -/
+    Bedarf durch andere Hilfen nach § 12 abdeckbar?), `zusicherung` der Einrichtung (Z 3). `ja` nur unter der Annahme, dass auch §§ 6, 7 und 17 Abs 1 erfüllt sind (persönliche
+    Voraussetzungen, soziale Notlage, Bedarf). `none` vor 2025. -/
 def rechtsanspruchHeim (tag : Datum) (altersbedingtUnselbststaendig besonderePflege andereHilfenGenuegen : Wertung)
     (zusicherung : Bool) : Option Wertung :=
   if Datum.lt tag giltAb17 then none
   else some (und (oder altersbedingtUnselbststaendig (und besonderePflege .offen))
     (und (andereHilfenGenuegen.nicht) (Wertung.ofBool zusicherung)))
 
-/-- **Ohne Zusicherung der Einrichtung kein Rechtsanspruch.** -/
+/-- **Ohne Zusicherung der Einrichtung kein Rechtsanspruch.** Ausgewiesen (entfaltet `rechtsanspruchHeim`). -/
 theorem heim_ohne_zusicherung (t : Datum) (a b c : Wertung) (h : ¬ Datum.lt t giltAb17 = true) :
     rechtsanspruchHeim t a b c false = some .nein := by
   unfold rechtsanspruchHeim
@@ -153,7 +157,7 @@ def antragRechtzeitig (beginn antrag : Datum) : Wertung :=
   rechtzeitigAvgOderArt5 (beginn.plusMonate 4) antrag
 
 /-- **Vier Monate:** Beginn der Hilfe am 2. März 2026: Antrag am 2. Juli rechtzeitig, am 3. Juli nicht. Beginn am 4. April 2026: Das
-    rechnerische Ende 4. August ist ein Dienstag, der 5. zu spät. -/
+    rechnerische Ende 4. August ist ein Dienstag, der 5. zu spät. Beginn am 7. März 2026: Antrag am 7. Juli rechtzeitig. -/
 theorem antrag_vier_monate :
     antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 2⟩ = .ja ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = .nein ∧
       antragRechtzeitig ⟨2026, 4, 4⟩ ⟨2026, 8, 5⟩ = .nein ∧ antragRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 7, 7⟩ = .ja := by

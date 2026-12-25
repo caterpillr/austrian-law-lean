@@ -261,12 +261,10 @@ def giltAbAbs4 : AustrianLawLean.Grundlagen.Datum := ⟨2020, 1, 1⟩
 def personenkreis1819Am (stichtag : AustrianLawLean.Grundlagen.Datum) (p : Person) : Option Wertung :=
   if AustrianLawLean.Grundlagen.Datum.lt stichtag giltAbAbs4 then none else some (personenkreis1819 p)
 
-/-- **Vor 2020 keine Antwort:** Am 31. Dezember 2019 rechnet das Modell nichts, am 1. Jänner 2020 die geltende Fassung. -/
-theorem personenkreis_vor_2020 (p : Person) :
-    personenkreis1819Am ⟨2019, 12, 31⟩ p = none ∧ personenkreis1819Am ⟨2020, 1, 1⟩ p = some (personenkreis1819 p) := by
-  have h1 : AustrianLawLean.Grundlagen.Datum.lt ⟨2019, 12, 31⟩ giltAbAbs4 = true := by decide
-  have h2 : AustrianLawLean.Grundlagen.Datum.lt ⟨2020, 1, 1⟩ giltAbAbs4 = false := by decide
-  simp [personenkreis1819Am, h1, h2]
+/-- **Vor 2020 keine Antwort** für jeden Stichtag vor dem 1. Jänner 2020. -/
+theorem personenkreis_vor_2020 (s : AustrianLawLean.Grundlagen.Datum) (p : Person)
+    (h : AustrianLawLean.Grundlagen.Datum.lt s giltAbAbs4 = true) : personenkreis1819Am s p = none := by
+  simp [personenkreis1819Am, h]
 
 example : personenkreis1819Am ⟨2019, 12, 31⟩ (musterFremd 24) = none ∧
     personenkreis1819Am ⟨2026, 1, 1⟩ (musterFremd 24) = some .nein ∧

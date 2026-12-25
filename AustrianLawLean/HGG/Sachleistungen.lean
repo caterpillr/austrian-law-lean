@@ -60,11 +60,16 @@ Z 2), was die Funktionen nicht prüfen.
 
 ## Lesarten
 
+0. § 12 Abs 2 letzter Satz: Ob ‚erstmalig‘ je Dienstart oder über Grundwehrdienst und Ausbildungsdienst zusammen zählt,
+   ist offen; das Ergebnis hängt an der Eingabe.
 1. § 8a: Abgegolten sind die Ansprüche nach § 7 und § 8 außer § 7 Abs 1 Z 2 und § 8 Abs 5 (Satz 2).
 2. § 14 Abs 1: Aus besonders rücksichtswürdigen persönlichen Interessen „ist“ die Zustimmung zu erteilen, soweit Interessen
    des Dienstbetriebes nicht entgegenstehen; ohne solche Interessen sagt der Satz nichts (`offen`, nicht „nein“).
 3. § 15 Abs 1: Übersteigt der Aufwand die Nächtigungsgebühr, kann ein Zuschuss nach § 13 Abs 7 der Reisegebührenvorschrift
    1955 dazukommen; dessen Höhe ist nicht modelliert.
+
+**Weitergaben.** Funktionen, die nur eine Person, eine Konstante oder eine Eingabe zurückgeben, tragen allein den
+Geltungstag ihrer Bestimmung (auch in `HGG/Gesundheit.lean`).
 
 ## Befunde
 

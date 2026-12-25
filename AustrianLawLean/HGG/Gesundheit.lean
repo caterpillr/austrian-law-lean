@@ -41,8 +41,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* Keine: Die Abfrage der Rechtssätze von OGH und VwGH zu ‚HGG 2001 §18, §19, §20, §21‘ am 25. 12. 2026 ergab keinen Treffer
-  (Entscheidungstexte nicht durchsucht).
+* BVwG 14. 3. 2017, W203 2121787-1 (ECLI:AT:BVWG:2017:W203.2121787.1.00), zu § 18 Abs 4: Die Beschwerde eines Teilnehmers
+  einer eintägigen Waffenübung, der erst am Folgetag beim Zahnarzt war, gegen die Ablehnung des Zahnersatzes wurde
+  abgewiesen. Die Funktionen rechnen daraus nichts.
+* BVwG 2. 8. 2018, W208 2200828-1 (ECLI:AT:BVWG:2018:W208.2200828.1.00), zur Sechsmonatsfrist des § 43 bei durchgehend
+  geleisteten Wehrdiensten; auf die Frist des § 18 Abs 4 (‚aus diesem Wehrdienst‘) nicht übertragen.
+* Keine Treffer: die Rechtssätze von OGH und VwGH zu ‚HGG 2001 §18, §19, §20, §21‘, abgefragt am 25. 12. 2026
+  (Entscheidungstexte dieser Gerichte nicht durchsucht).
 
 **Annahmen.** Die Person ist anspruchsberechtigt (§ 1 Abs 1) und die Zeit in die Dienstzeit einzurechnen (§ 2 Abs 1, Abs 2
 Z 2 bei Desertion); das prüfen die Funktionen nicht.
@@ -50,8 +55,9 @@ Z 2 bei Desertion); das prüfen die Funktionen nicht.
 ## Lesarten
 
 1. Sechs Monate (§ 18 Abs 4) und drei Jahre (§ 21 Abs 2) enden rechnerisch am gleich bezeichneten Tag (fehlt er, am
-   Monatsletzten); ob ein Ende an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG, Art 5 EuFrÜb oder gar
-   nicht), ist nicht entschieden: Dazwischen ist die Antwort `offen`.
+   Monatsletzten). Bei § 18 Abs 4 (eine Handlung) rückt ein Ende am Samstag, Sonntag oder Feiertag auf den nächsten Werktag
+   (§ 33 Abs 2 AVG, Art 5 EuFrÜb); am Karfreitag und 24. Dezember gehen beide auseinander (`offen`). Bei der Ausschlussfrist des
+   § 21 Abs 2 ist offen, ob überhaupt verschoben wird (§ 903 ABGB, Art 5 EuFrÜb oder gar nicht).
 2. § 19 Abs 5: Der 13. Monat beginnt zwölf Monate nach Beginn des Ausbildungsdienstes.
 3. § 19 Abs 4: Liegt eine Behandlung in der dienstfreien Zeit und mit schriftlicher Zustimmung, sagt der Text nicht, ob Z 1
    oder Z 2 die Kosten regelt (`none`); „jedenfalls mit schriftlicher Zustimmung“ spricht für Z 2, ist aber nicht entschieden.
@@ -59,7 +65,8 @@ Z 2 bei Desertion); das prüfen die Funktionen nicht.
 
 ## Befunde
 
-* Behandlungen außerhalb der Heeresanstalten in der dienstfreien Zeit sind selbst zu zahlen; mit Zustimmung ersetzt der Bund
+* Außerhalb der Fälle des § 19 Abs 1 ist eine Behandlung in der dienstfreien Zeit ohne schriftliche Zustimmung selbst zu
+  zahlen (`bundErsetztAbs2`); mit Zustimmung ersetzt der Bund
   höchstens den Kostensatz, ohne vorgesehenen Kostensatz die tatsächlichen Kosten (`zustimmung_hoechstens`).
 * Die Verweigerung der Zustimmung ist bei drohender schwerer Dauerschädigung und bei Fortsetzung einer vor dem Wehrdienst
   begonnenen Behandlung ausgeschlossen (`fortsetzung_nie_verweigern`).
@@ -81,7 +88,7 @@ Z 2 bei Desertion); das prüfen die Funktionen nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 bis 21 und 61 Abs 5 HGG 2001 | `ausbildungsdienst_ab_dem_13_monat`, `zustimmung_hoechstens`, `fortsetzung_nie_verweigern`
+-- Modultabelle: §§ 18 bis 21 und 61 Abs 5 HGG 2001 | `zahnersatz_wochenende`, `zustimmung_hoechstens`, `fortsetzung_nie_verweigern`
 
 namespace AustrianLawLean.HGG.Gesundheit
 
@@ -95,10 +102,17 @@ def seit2014 : Datum := ⟨2014, 1, 1⟩
 /-- `some w`, wenn der Stichtag ab dem Beginn liegt, sonst `none`. -/
 def ab (beginn stichtag : Datum) {α : Type} (w : α) : Option α := if le beginn stichtag then some w else none
 
-/-- Ob am Tag `tag` eine Frist mit rechnerischem Ende `rechnerisch` noch gewahrt ist (Lesart 1): `ja` bis zum rechnerischen
-    Ende, `nein` nach dem spätesten verschobenen Ende, dazwischen `offen`. -/
+/-- Ob am Tag `tag` eine Frist zu einer Handlung (§ 18 Abs 4) mit rechnerischem Ende `rechnerisch` noch gewahrt ist
+    (Lesart 1): Ein Ende am Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (§ 33 Abs 2 AVG, Art 5 EuFrÜb); `offen`
+    nur, wo beide auseinandergehen. -/
 def rechtzeitig (rechnerisch tag : Datum) : Wertung :=
-  if lt rechnerisch ⟨2000, 1, 1⟩ || lt tag ⟨2000, 1, 1⟩ then offen else (Ende.aus rechnerisch.toTag (endeAvgOderArt5 rechnerisch).spaet).rechtzeitig tag.toTag
+  if lt rechnerisch ⟨2000, 1, 1⟩ || lt tag ⟨2000, 1, 1⟩ then offen else (endeAvgOderArt5 rechnerisch).rechtzeitig tag.toTag
+
+/-- Wie `rechtzeitig`, aber für die Ausschlussfrist des § 21 Abs 2 (Lesart 1): Ob ein Ende an einem freien Tag rückt (§ 903
+    ABGB, Art 5 EuFrÜb oder gar nicht), ist nicht entschieden. -/
+def ausschlussRechtzeitig (rechnerisch tag : Datum) : Wertung :=
+  if lt rechnerisch ⟨2000, 1, 1⟩ || lt tag ⟨2000, 1, 1⟩ then offen
+  else (Ende.aus rechnerisch.toTag (endeAvgOderArt5 rechnerisch).spaet).rechtzeitig tag.toTag
 
 /-! ## § 18: ärztliche Behandlung -/
 
@@ -137,11 +151,7 @@ def freieBehandlung (stichtag : Datum) (ausbildungsdienstSeit : Option Datum) : 
     | none => true
     | some b => lt stichtag (dreizehnterMonat b))
 
-/-- § 18 Abs 1 (Satz 2) und § 19 Abs 1: Die Behandlung obliegt den Militärärzten; geht es nicht, nicht rechtzeitig oder nicht
-    in vollem Umfang, ist sie durch einen anderen Arzt oder in einer öffentlichen, wenn auch dies nicht geht, in einer privaten
-    Krankenanstalt durchzuführen.
-    @key 20001214/p18/abs1/satz2
-    @key 20001214/p19/abs1 -/
+/-- Wo behandelt werden kann. -/
 inductive Behandlungsort where
   | heereseigen
   | andererArzt
@@ -149,7 +159,13 @@ inductive Behandlungsort where
   | privateAnstalt
   deriving DecidableEq, Repr
 
-def zulaessig (stichtag : Datum) (ad : Option Datum) (militaerischMoeglich oeffentlichMoeglich : Bool) :
+/-- § 18 Abs 1 (Satz 2) und § 19 Abs 1: Die Behandlung obliegt den Militärärzten; geht es nicht, nicht rechtzeitig oder nicht
+    in vollem Umfang, ist sie durch einen anderen Arzt oder in einer öffentlichen, wenn auch dies nicht geht, in einer privaten
+    Krankenanstalt durchzuführen. Die Funktion bildet nur diesen Weg ab; ob der Anspruchsberechtigte von sich aus außerhalb
+    behandelt werden darf (§ 19 Abs 2), sagt `extern`.
+    @key 20001214/p18/abs1/satz2
+    @key 20001214/p19/abs1 -/
+def behandlungNachAbs1 (stichtag : Datum) (ad : Option Datum) (militaerischMoeglich oeffentlichMoeglich : Bool) :
     Behandlungsort → Option Bool :=
   fun o => anwendbar stichtag ad (match o with
     | .heereseigen => militaerischMoeglich
@@ -199,7 +215,7 @@ def behandlungsarten : List String := ["Krankenbehandlung und Anstaltspflege", "
 def anstaltspflege (stichtag : Datum) (ad : Option Datum) (artErfordertEs : Wertung) : Option Wertung :=
   anwendbar stichtag ad artErfordertEs
 
-/-- Nach zwölf Monaten Ausbildungsdienst endet die unentgeltliche Behandlung; bis zum letzten Tag davor besteht sie. -/
+/-- Ausgewiesen (entfaltet `freieBehandlung`): Nach zwölf Monaten Ausbildungsdienst endet die unentgeltliche Behandlung. -/
 theorem ausbildungsdienst_ab_dem_13_monat (b s : Datum) (h : le seit2014 s = true) :
     freieBehandlung s (some b) = some (lt s (dreizehnterMonat b)) := by
   simp [freieBehandlung, ab, h]
@@ -210,19 +226,20 @@ example : freieBehandlung ⟨2027, 3, 1⟩ (some ⟨2026, 3, 2⟩) = some true �
     freieBehandlung ⟨2026, 3, 2⟩ none = some true ∧ freieBehandlung ⟨2009, 12, 31⟩ none = none ∧
     freieBehandlung ⟨2013, 12, 31⟩ (some ⟨2013, 6, 1⟩) = none := by decide +kernel
 
-example : zulaessig ⟨2026, 7, 1⟩ none true true .andererArzt = some false ∧ zulaessig ⟨2026, 7, 1⟩ none false true .andererArzt = some true ∧
-    zulaessig ⟨2026, 7, 1⟩ none false true .privateAnstalt = some false ∧ zulaessig ⟨2026, 7, 1⟩ none false false .privateAnstalt = some true ∧
-    zulaessig ⟨2026, 7, 1⟩ none false true .oeffentlicheAnstalt = some true ∧ zulaessig ⟨2026, 7, 1⟩ none true true .heereseigen = some true ∧
+example : behandlungNachAbs1 ⟨2026, 7, 1⟩ none true true .andererArzt = some false ∧ behandlungNachAbs1 ⟨2026, 7, 1⟩ none false true .andererArzt = some true ∧
+    behandlungNachAbs1 ⟨2026, 7, 1⟩ none false true .privateAnstalt = some false ∧ behandlungNachAbs1 ⟨2026, 7, 1⟩ none false false .privateAnstalt = some true ∧
+    behandlungNachAbs1 ⟨2026, 7, 1⟩ none false true .oeffentlicheAnstalt = some true ∧ behandlungNachAbs1 ⟨2026, 7, 1⟩ none true true .heereseigen = some true ∧
     zahnersatzGebuehrt ⟨2026, 7, 1⟩ none nein ja = some ja ∧ zahnersatzGebuehrt ⟨2026, 7, 1⟩ none nein nein = some nein ∧
     entbindungstage ⟨2026, 7, 1⟩ none 7 = some 7 ∧ entbindungstage ⟨2026, 7, 1⟩ none 14 = some 10 ∧
     anstaltspflege ⟨2026, 7, 1⟩ none offen = some offen ∧ behandlungsarten.length = 3 := by decide
 
-/-- Entlassung am 30. 11. 2026: sechs Monate später ist Sonntag, der 30. 5. 2027. Bis dahin `ja`, am Montag `offen`,
-    am Dienstag `nein`. -/
+/-- Entlassung am 30. 11. 2026: sechs Monate später ist Sonntag, der 30. 5. 2027. Bis Montag, 31. 5., `ja`, am Dienstag
+    `nein`. Entlassung am 26. 9. 2026: Ende am Karfreitag, 26. 3. 2027; am Dienstag nach Ostern `offen`. -/
 theorem zahnersatz_wochenende :
     zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 5, 30⟩ = some ja ∧
-    zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 5, 31⟩ = some offen ∧
+    zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 5, 31⟩ = some ja ∧
     zahnersatzRechtzeitig none true ⟨2026, 11, 30⟩ ⟨2027, 6, 1⟩ = some nein ∧
+    zahnersatzRechtzeitig none true ⟨2026, 9, 26⟩ ⟨2027, 3, 30⟩ = some offen ∧
     zahnersatzRechtzeitig none false ⟨2026, 11, 30⟩ ⟨2027, 5, 30⟩ = none := by decide +kernel
 
 /-! ## § 19: Sonderfälle und Kosten -/
@@ -347,7 +364,8 @@ def ueberfuehrung (stichtag : Datum) (todImAusland ausDienstlichenGruenden besta
 /-- Wer aus dienstlichen Gründen im Ausland stirbt und im Inland oder am früheren Hauptwohnsitz bestattet wird, dessen
     Überführung trägt der Bund ganz. -/
 theorem ueberfuehrung_ganz (s : Datum) (h : le seit2001 s = true) (t b : Bool) :
-    ueberfuehrung s t true b true = some ⟨false, false⟩ ∧ ueberfuehrung s false t false b = some ⟨false, false⟩ := by
+    ueberfuehrung s t true b true = some ⟨false, false⟩ ∧ ueberfuehrung s false t false b = some ⟨false, false⟩ ∧
+    ueberfuehrung s t true false b = some ⟨false, false⟩ := by
   simp [ueberfuehrung, ab, h]
 
 example : ueberfuehrung ⟨2026, 7, 1⟩ true false false true = some ⟨true, false⟩ ∧
@@ -369,11 +387,13 @@ theorem uebergang_grenzen (s : Datum) (a w n : Nat) (h : uebergegangen s a w = s
 
 /-- § 21 Abs 2: Kann der Bund von seinem Organ Rückersatz begehren? Voraussetzung ist, dass der Bund durch Leistungen oder
     Kostentragung einen Schaden ersetzt hat, den der Geschädigte sonst nach dem Amtshaftungsgesetz hätte geltend machen können
-    (`amtshaftungsschadenErsetzt`; ohne das `none`). Nur bei vorsätzlicher oder grob fahrlässiger
+    (`amtshaftungsschadenErsetzt`; ohne das `nein`). Nur bei vorsätzlicher oder grob fahrlässiger
     Rechtsverletzung, binnen drei Jahren ab Eintritt des Ereignisses (Lesart 1).
     @key 20001214/p21/abs2/satz1 -/
 def rueckersatz (amtshaftungsschadenErsetzt : Bool) (vorsatzOderGrob : Wertung) (ereignis begehren : Datum) : Option Wertung :=
-  if amtshaftungsschadenErsetzt && le seit2010 ereignis then some (vorsatzOderGrob.und (rechtzeitig (plusJahre ereignis 3) begehren)) else none
+  if le seit2010 ereignis then
+    some (if amtshaftungsschadenErsetzt then vorsatzOderGrob.und (ausschlussRechtzeitig (plusJahre ereignis 3) begehren) else nein)
+  else none
 
 example : uebergegangen ⟨2026, 7, 1⟩ 800000 300000 = some 300000 ∧ uebergegangen ⟨2026, 7, 1⟩ 100000 300000 = some 100000 := by
   decide
@@ -382,7 +402,8 @@ example : uebergegangen ⟨2026, 7, 1⟩ 800000 300000 = some 300000 ∧ ueberge
     Fahrlässigkeit schließt den Rückersatz von vornherein aus. -/
 example : rueckersatz true ja ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some ja ∧ rueckersatz true ja ⟨2027, 6, 1⟩ ⟨2030, 6, 3⟩ = some offen ∧
     rueckersatz true ja ⟨2027, 6, 1⟩ ⟨2030, 6, 4⟩ = some nein ∧ rueckersatz true nein ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein ∧
-    rueckersatz false ja ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = none := by
+    rueckersatz false ja ⟨2027, 6, 1⟩ ⟨2030, 6, 1⟩ = some nein ∧
+    rueckersatz true ja ⟨2009, 6, 1⟩ ⟨2010, 6, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.HGG.Gesundheit

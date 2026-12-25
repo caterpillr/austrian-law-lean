@@ -33,6 +33,7 @@ zur Anzeige und zur Rückerstattung nehmen den Tag der Kenntnis oder des Bezugs 
 
 ## Lesarten
 
+* `anzeige` ist der Tag des Einlangens. Die Aufgabe zur Post (§ 33 Abs 3 AVG) ist nicht modelliert.
 * Die zwei Wochen beginnen mit der Kenntnis der Änderung (‚jede ihr bekannte Änderung … binnen zwei Wochen‘).
 * Ob ein Ende an einem freien Tag auf den nächsten Werktag rückt, ordnet § 28 nicht ausdrücklich an; § 23 verweist für das
   behördliche Verfahren auf das AVG. Zwischen dem rechnerischen Ende und dem Werktag nach § 33 Abs 2 AVG ist die Antwort offen.
@@ -61,7 +62,7 @@ Abfragen `judikatur "SHG Oö 1998 §27"` und `§28` beim VwGH (RIS, 25. Dezember
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27 und 28 Oö. SHG 1998 (Einstellung, Anzeige, Rückerstattung) | `ohne_ursache_keine`, `anzeige_zwei_wochen`, `umzug_heim`
+-- Modultabelle: §§ 27 und 28 Oö. SHG 1998 (Einstellung, Anzeige, Rückerstattung) | `anzeige_zwei_wochen`, `nachsicht_drei_gruende`
 
 namespace AustrianLawLean.OoeSHG.Rueckerstattung
 
@@ -80,13 +81,13 @@ inductive Folge where
 deriving DecidableEq
 
 /-- § 27: `voraussetzungWeg` (eine Anspruchsvoraussetzung fällt weg), `umzug` (Hauptwohnsitz oder Aufenthalt in einen anderen
-    Zuständigkeitsbereich), `heimhilfe` (Hilfe im Sinn des § 17 Abs 5), `ausmassGeaendert`. Die Einstellung geht vor. -/
-def folge (voraussetzungWeg umzug heimhilfe ausmassGeaendert : Bool) : Folge :=
-  if voraussetzungWeg || (umzug && !heimhilfe) then .einstellen
+    Zuständigkeitsbereich), `stationaerNach17Abs5` (Hilfe im Sinn des § 17 Abs 5, etwa im Heim), `ausmassGeaendert`. Die Einstellung geht vor. -/
+def folge (voraussetzungWeg umzug stationaerNach17Abs5 ausmassGeaendert : Bool) : Folge :=
+  if voraussetzungWeg || (umzug && !stationaerNach17Abs5) then .einstellen
   else if ausmassGeaendert then .neuBemessen
   else .weiter
 
-/-- **Heimhilfe folgt dem Umzug:** Bei Hilfe nach § 17 Abs 5 führt der Wechsel des Zuständigkeitsbereichs allein nicht zur
+/-- **Die Hilfe im Heim folgt dem Umzug** (ausgewiesen, entfaltet `folge`): Bei Hilfe nach § 17 Abs 5 führt der Wechsel des Zuständigkeitsbereichs allein nicht zur
     Einstellung. -/
 theorem umzug_heim (a : Bool) : folge false true true a ≠ .einstellen := by
   cases a <;> decide
@@ -125,7 +126,7 @@ def rueckerstattung (bezug : Datum) (zuUnrecht anzeigeVerletzt unwahr verschwieg
   if Datum.lt bezug Ersatz.giltAb then none
   else some (und zuUnrecht (oder anzeigeVerletzt (oder unwahr verschwiegen)))
 
-/-- **Ohne Ursache keine Rückerstattung nach Abs 2,** auch wenn die Hilfe zu Unrecht zukam; und ohne Unrecht keine, trotz Ursache. -/
+/-- Ausgewiesen (entfaltet `rueckerstattung`). **Ohne Ursache keine Rückerstattung nach Abs 2,** auch wenn die Hilfe zu Unrecht zukam; und ohne Unrecht keine, trotz Ursache. -/
 theorem ohne_ursache_keine (t : Datum) (u a w v : Wertung) (h : ¬ Datum.lt t Ersatz.giltAb = true) :
     rueckerstattung t u .nein .nein .nein = some .nein ∧ rueckerstattung t .nein a w v = some .nein := by
   unfold rueckerstattung

@@ -27,7 +27,8 @@ Zitate (wörtlich, Auszüge):
   die Vollendung des 18. Lebensjahres folgenden Monat geleistet wird, in dem Ausmaß Ersatz zu leisten, als sie für dieses Kind auf
   Grund gesetzlicher, vertraglicher oder statutarischer Bestimmungen auch über diesen Zeitpunkt hinaus Anspruch auf Leistungen
   haben oder solche Leistungen geltend machen können .“
-* **§ 49 Abs 1:** „gehen für den Zeitraum, in dem soziale Hilfe geleistet wurde, bis zur Höhe der aufgewendeten Kosten auf den
+* **§ 49 Abs 1:** „Vertraglich oder gerichtlich festgesetzte Ansprüche der Empfängerin bzw. des Empfängers sozialer Hilfe gegen
+  einen Dritten, die der Deckung jenes Bedarfes dienen, der die Leistung sozialer Hilfe erforderlich gemacht hat,“ … „gehen für den Zeitraum, in dem soziale Hilfe geleistet wurde, bis zur Höhe der aufgewendeten Kosten auf den
   Träger sozialer Hilfe über, sobald dieser dem Dritten hievon schriftlich Anzeige erstattet hat. Dies gilt nicht für Ansprüche auf
   laufende Ausgedingeleistungen gegenüber Kindern und Enkelkindern und deren jeweiligen Ehegatten oder eingetragenen Partnerinnen
   oder Partnern auf Grund eines Übergabsvertrages, sofern Hilfe in einer stationären Einrichtung oder nach Vollendung des
@@ -69,6 +70,25 @@ keine Entscheidung im Volltext gelesen.
 * VwGH 8. 10. 2014, 2013/10/0148 (ECLI:AT:VWGH:2014:2013100148.X01): »Voraussetzung für den Eintritt der in § 49 Abs. 1 OÖ SHG 1998
   normierten Legalzession ist eine diesbezügliche an den Dritten gerichtete schriftliche Anzeige durch den Träger sozialer Hilfe«.
 
+* OGH 28. 6. 2007, 2 Ob 39/07k (RS0122268), zu § 49 Abs 2 in der früheren Fassung: »Für einen Übergang von
+  Schadenersatzansprüchen gemäß § 49 Abs 2 Oö SHG auf den Träger sozialer Hilfe ist gemäß Abs 1 dieser Bestimmung auch erforderlich, dass sie vertraglich oder gerichtlich festgesetzt sind.«
+* OGH 30. 7. 2026, 5 Ob 10/25v (ECLI:AT:OGH0002:2026:0050OB00010.25V.0730.000), Entscheidungstext: »Ein Unterhaltsanspruch, der in einem Vergleich nicht beziffert, sondern nur durch einen Prozentsatz des (betragsmäßig nicht angeführten) Nettoeinkommens angegeben ist, ist daher (noch) nicht iSd § 49 Abs 1 Oö SHG „festgesetzt“ und kann daher nicht Gegenstand einer Legalzession nach dieser Bestimmung sein.«
+* Die Rechtssätze zu § 48 beim VwGH betreffen die frühere Regel für Geschenknehmer. Beim LVwG Oberösterreich zu den
+  §§ 45 bis 49 und 52 je 0 Treffer (25. Dezember 2026).
+
+## Spannungen
+
+### Schadenersatzansprüche gehen erst über, wenn sie festgesetzt sind
+**Art:** Ergänzung
+
+**Wortlaut:** § 49 Abs 2 „Abs. 1 gilt auch für Schadenersatzansprüche, die der Empfängerin bzw. dem Empfänger sozialer Hilfe auf
+Grund eines Unfalls oder eines sonstigen Ereignisses zustehen“ (`LOO40018746`)
+
+**Rechtsprechung:** OGH 2 Ob 39/07k, 28. 6. 2007, RS0122268: »ist gemäß Abs 1 dieser Bestimmung auch erforderlich, dass sie vertraglich oder gerichtlich festgesetzt sind«
+
+**Modell:** folgt dem OGH; ein zustehender, aber nicht festgesetzter Schadenersatzanspruch geht nicht über
+(`schadenersatz_nur_festgesetzt`).
+
 ## Befunde
 
 * **Vor 2018 ist nichts gerechnet (`vor_2018_none`).**
@@ -89,7 +109,7 @@ keine Entscheidung im Volltext gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 45 bis 49 und 52 Oö. SHG 1998 (Ersatz, Übergang von Ansprüchen) | `grosseltern_enkel_nie`, `kinder_nie_fuer_heim`, `existenz_sperrt`, `haerte_nachsicht`
+-- Modultabelle: §§ 45 bis 49 und 52 Oö. SHG 1998 (Ersatz, Übergang von Ansprüchen) | `grosseltern_enkel_nie`, `kinder_nie_fuer_heim`, `schadenersatz_nur_festgesetzt`
 
 namespace AustrianLawLean.OoeSHG.Ersatz
 
@@ -133,7 +153,8 @@ example : unterhaltsersatzCent 100000 40000 ≤ 100000 := (unterhaltsersatz_gren
     hinreichendes Einkommen hatte (beide Wege getrennt als Wertung, weil „hinreichend“ nach § 9 zu beurteilen ist). -/
 def empfaengerGrund (gelangt hatteNachtraeglichBekannt : Wertung) : Wertung := oder gelangt hatteNachtraeglichBekannt
 
-/-- § 46 mit dem Geltungsbeginn. -/
+/-- § 46 mit dem Geltungsbeginn. Nur der Grund nach § 46; der Rechtsanspruch (§ 45) und die Existenzgefährdung (§ 52) sind
+    gesondert. -/
 def empfaengerPflicht (entscheidung : Datum) (gelangt hatte : Wertung) : Option Wertung :=
   if Datum.lt entscheidung giltAb then none else some (empfaengerGrund gelangt hatte)
 
@@ -174,23 +195,22 @@ def angehoerigePflicht (entscheidung : Datum) (wer : Angehoerige) (stationaer : 
   else some (if ausgenommen wer stationaer then .nein
     else und unterhaltspflichtig (und (nicht sittlichNichtGerechtfertigt) (nicht erfolgGefaehrdet)))
 
-/-- **Großeltern und Enkel zahlen nie**, was immer die Wertungen sagen. -/
-theorem grosseltern_enkel_nie (s : Bool) (u g e : Wertung) (t : Datum) :
-    angehoerigePflicht t .grosselternteil s u g e ≠ some .ja ∧ angehoerigePflicht t .enkel s u g e ≠ some .ja := by
-  unfold angehoerigePflicht ausgenommen
-  by_cases h : Datum.lt t giltAb <;> simp [h]
+/-- **Als Angehörige nach § 47 Abs 1 zahlen Großeltern und Enkel nie,** was immer die Wertungen sagen (ein festgesetzter Anspruch
+    kann nach § 49 trotzdem übergehen). -/
+theorem grosseltern_enkel_nie (s : Bool) (u g e : Wertung) (t : Datum) (h : ¬ Datum.lt t giltAb = true) :
+    angehoerigePflicht t .grosselternteil s u g e = some .nein ∧ angehoerigePflicht t .enkel s u g e = some .nein := by
+  simp [angehoerigePflicht, ausgenommen, h]
 
-/-- **Für das Heim der Eltern zahlen die Kinder nie**, ob minderjährig oder volljährig. -/
-theorem kinder_nie_fuer_heim (m : Bool) (u g e : Wertung) (t : Datum) :
-    angehoerigePflicht t (.kind m) true u g e ≠ some .ja := by
-  unfold angehoerigePflicht ausgenommen
-  cases m <;> by_cases h : Datum.lt t giltAb <;> simp [h]
+/-- **Als Angehörige nach § 47 Abs 1 zahlen Kinder für das Heim der Eltern nie,** ob minderjährig oder volljährig (§ 49 bleibt). -/
+theorem kinder_nie_fuer_heim (m : Bool) (u g e : Wertung) (t : Datum) (h : ¬ Datum.lt t giltAb = true) :
+    angehoerigePflicht t (.kind m) true u g e = some .nein := by
+  cases m <;> simp [angehoerigePflicht, ausgenommen, h]
 
 /-- Beispiel zu beiden Sätzen. -/
-example : angehoerigePflicht ⟨2026, 5, 1⟩ (.kind false) true .ja .nein .nein ≠ some .ja :=
-  kinder_nie_fuer_heim false .ja .nein .nein ⟨2026, 5, 1⟩
-example : angehoerigePflicht ⟨2026, 5, 1⟩ .enkel false .ja .nein .nein ≠ some .ja :=
-  (grosseltern_enkel_nie false .ja .nein .nein ⟨2026, 5, 1⟩).2
+example : angehoerigePflicht ⟨2026, 5, 1⟩ (.kind false) true .ja .nein .nein = some .nein :=
+  kinder_nie_fuer_heim false .ja .nein .nein ⟨2026, 5, 1⟩ (by decide +kernel)
+example : angehoerigePflicht ⟨2026, 5, 1⟩ .enkel false .ja .nein .nein = some .nein :=
+  (grosseltern_enkel_nie false .ja .nein .nein ⟨2026, 5, 1⟩ (by decide +kernel)).2
 
 example : angehoerigePflicht ⟨2026, 5, 1⟩ (.kind false) false .ja .nein .nein = some .ja ∧
     angehoerigePflicht ⟨2026, 5, 1⟩ (.kind true) false .ja .nein .nein = some .nein ∧
@@ -212,7 +232,7 @@ def monatErfasst (geburt : Datum) (jahr monat : Nat) : Wertung :=
     decide (v.jahr < jahr ∨ (v.jahr = jahr ∧ v.monat < monat))
 
 /-- Betrag nach § 48 allein (`some 0` heißt: nach § 48 nichts; wie er sich zum Unterhaltsersatz nach § 47 verhält, sagt das Gesetz
-    nicht). § 48: Ersatz der Eltern in Höhe der Leistungen, die sie für das Kind noch beanspruchen können (`leistungen`, Eingabe, Cent), höchstens
+    nicht). Ob die Kosten nach § 45 ersatzfähig sind (`ersatzfaehig`) und § 52 sind gesondert. § 48: Ersatz der Eltern in Höhe der Leistungen, die sie für das Kind noch beanspruchen können (`leistungen`, Eingabe, Cent), höchstens
     der ersatzfähigen Kosten, für Hilfe in stationären Einrichtungen und spezifischen Wohnformen (`heim`). `none` vor 2018 und wenn
     die Lebensalter-Lesart offen ist. -/
 def elternersatzCent (entscheidung geburt : Datum) (jahr monat : Nat) (heim : Bool) (ersatzfaehig leistungen : Nat) : Option Nat :=
@@ -224,14 +244,13 @@ def elternersatzCent (entscheidung geburt : Datum) (jahr monat : Nat) (heim : Bo
     | .offen => if min ersatzfaehig leistungen = 0 then some 0 else none
 
 /-- **Ohne Leistungen für das Kind kein Ersatz:** Können die Eltern nichts mehr beanspruchen, ist nichts zu ersetzen. -/
-theorem eltern_ohne_leistungen (t g : Datum) (j m k : Nat) (h : Bool) :
-    elternersatzCent t g j m h k 0 = none ∨ elternersatzCent t g j m h k 0 = some 0 := by
+theorem eltern_ohne_leistungen (t g : Datum) (j m k : Nat) (h : Bool) (ht : ¬ Datum.lt t giltAb = true) :
+    elternersatzCent t g j m h k 0 = some 0 := by
   unfold elternersatzCent
+  rw [ite_eq_right ht]
   split
-  · exact Or.inl rfl
-  · split
-    · exact Or.inr rfl
-    · cases monatErfasst g j m <;> simp
+  · rfl
+  · cases monatErfasst g j m <;> simp
 
 example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000 30000 = some 30000 ∧
     elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 3 true 100000 30000 = some 0 ∧
@@ -242,19 +261,21 @@ example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000
     elternersatzCent ⟨2017, 12, 31⟩ ⟨1990, 1, 1⟩ 2017 6 true 100000 30000 = none := by decide +kernel
 
 /-- Beispiel: Anwendung von `eltern_ohne_leistungen`. -/
-example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000 0 = none ∨
-    elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000 0 = some 0 := eltern_ohne_leistungen _ _ _ _ _ _
+example : elternersatzCent ⟨2026, 5, 1⟩ ⟨2008, 3, 15⟩ 2026 4 true 100000 0 = some 0 :=
+  eltern_ohne_leistungen _ _ _ _ _ _ (by decide +kernel)
 
 /-! ## Übergang von Ansprüchen (§ 49) -/
 
 /-- Der Anspruch gegen den Dritten, der nach § 49 übergehen kann. -/
 inductive Anspruchsart where
-  /-- Vertraglich oder gerichtlich festgesetzter Anspruch, der denselben Bedarf deckt. -/
+  /-- Vertraglich oder gerichtlich festgesetzter Anspruch, der denselben Bedarf deckt. ‚Festgesetzt‘ heißt ziffernmäßig bestimmt;
+      ein Prozentsatz vom Einkommen genügt nicht (OGH 5 Ob 10/25v). -/
   | festgesetzt
   /-- Laufende Ausgedingeleistung aus einem Übergabsvertrag gegen Kinder, Enkel oder deren Ehegatten oder Partner. -/
   | ausgedinge
-  /-- Schadenersatz aus Unfall oder sonstigem Ereignis, ohne Schmerzengeld. -/
-  | schadenersatz
+  /-- Schadenersatz aus Unfall oder sonstigem Ereignis, ohne Schmerzengeld; `festgesetzt`: vertraglich oder gerichtlich
+      festgesetzt (OGH 2 Ob 39/07k). -/
+  | schadenersatz (festgesetzt : Bool)
   | schmerzengeld
   /-- Ein Anspruch, der weder festgesetzt noch Schadenersatz ist. -/
   | sonstiger
@@ -269,7 +290,8 @@ def gehtUeber (entscheidung : Datum) (art : Anspruchsart) (angezeigt stationaer 
   if Datum.lt entscheidung giltAb then none
   else
     let grund := angezeigt && match art with
-      | .festgesetzt | .schadenersatz => true
+      | .festgesetzt => true
+      | .schadenersatz f => f
       | .ausgedinge => !(stationaer || nach60)
       | .schmerzengeld | .sonstiger => false
     some (if !grund then .nein else if stationaer then nicht vermoegenszugriff else .ja)
@@ -288,10 +310,18 @@ example : gehtUeber ⟨2026, 5, 1⟩ .festgesetzt true false false .nein = some 
     gehtUeber ⟨2026, 5, 1⟩ .ausgedinge true false false .nein = some .ja ∧
     gehtUeber ⟨2026, 5, 1⟩ .ausgedinge true true false .nein = some .nein ∧
     gehtUeber ⟨2026, 5, 1⟩ .ausgedinge true false true .nein = some .nein ∧
-    gehtUeber ⟨2026, 5, 1⟩ .schadenersatz true false false .nein = some .ja ∧
+    gehtUeber ⟨2026, 5, 1⟩ (.schadenersatz true) true false false .nein = some .ja ∧
     gehtUeber ⟨2026, 5, 1⟩ .schmerzengeld true false false .nein = some .nein ∧
     gehtUeber ⟨2026, 5, 1⟩ .sonstiger true false false .nein = some .nein ∧
     gehtUeber ⟨2017, 12, 31⟩ .festgesetzt true false false .nein = none := by decide +kernel
+
+/-- **Ein nicht festgesetzter Schadenersatzanspruch geht nicht über** (OGH 2 Ob 39/07k), auch nicht nach der Anzeige. -/
+theorem schadenersatz_nur_festgesetzt (t : Datum) (a s n : Bool) (v : Wertung) (h : ¬ Datum.lt t giltAb = true) :
+    gehtUeber t (.schadenersatz false) a s n v = some .nein := by
+  cases a <;> simp [gehtUeber, h]
+
+example : gehtUeber ⟨2026, 5, 1⟩ (.schadenersatz false) true false false .nein = some .nein :=
+  schadenersatz_nur_festgesetzt _ _ _ _ _ (by decide +kernel)
 
 /-! ## Angehörige: alles zusammen (§§ 45, 47, 52 Abs 1) -/
 
@@ -311,7 +341,7 @@ example : angehoerigeSchuldet true false .nein .ja = .ja ∧ angehoerigeSchuldet
     Unterhaltsberechtigten oder der Lebenspartner gefährdet wird (Wertung). -/
 def geltendmachbar (existenzGefaehrdet : Wertung) : Wertung := nicht existenzGefaehrdet
 
-/-- **Existenzgefährdung sperrt die Geltendmachung.** -/
+/-- **Existenzgefährdung sperrt die Geltendmachung.** Ausgewiesen (entfaltet `geltendmachbar`). -/
 theorem existenz_sperrt : geltendmachbar .ja = .nein ∧ geltendmachbar .nein = .ja ∧ geltendmachbar .offen = .offen := by decide
 
 /-- § 52 Abs 5: Die Nachsicht ist zwingend (mindestens zum Teil), wenn eine der drei Voraussetzungen vorliegt. -/
@@ -329,7 +359,8 @@ def nachsicht (erfolgGefaehrdet haerte aufwand : Wertung) : Nachsicht :=
   | .nein => .keine
   | .offen => .offen
 
-/-- **Jede der drei Voraussetzungen genügt** für die zwingende Nachsicht; ohne alle drei gibt es keine nach Abs 5. -/
+/-- **Jede der drei Voraussetzungen genügt** für die zwingende Nachsicht; ohne alle drei gibt es keine nach Abs 5.
+    Ausgewiesen (entfaltet `nachsicht`). -/
 theorem haerte_nachsicht (a b : Wertung) :
     nachsicht .ja a b = .zwingend ∧ nachsicht a .ja b = .zwingend ∧ nachsicht a b .ja = .zwingend ∧
       nachsicht .nein .nein .nein = .keine := by
@@ -341,12 +372,12 @@ example : nachsicht .nein .offen .nein = .offen := by decide
 /-! ## Geltungsbeginn -/
 
 /-- **Vor dem 1. Jänner 2018 ist nichts gerechnet:** Die Funktionen mit Entscheidungstag antworten mit `none`. -/
-theorem vor_2018_none (t : Datum) (h : Datum.lt t giltAb = true) (w : Wertung) (a : Angehoerige) (s : Bool) (g : Datum)
+theorem vor_2018_none (t : Datum) (h : Datum.lt t giltAb = true) (w w2 w3 : Wertung) (a : Angehoerige) (s : Bool) (g : Datum)
     (j m k l : Nat) (art : Anspruchsart) (x y z : Bool) :
-    empfaengerPflicht t w w = none ∧ angehoerigePflicht t a s w w w = none ∧ elternersatzCent t g j m s k l = none ∧
+    empfaengerPflicht t w w2 = none ∧ angehoerigePflicht t a s w w2 w3 = none ∧ elternersatzCent t g j m s k l = none ∧
       gehtUeber t art x y z w = none := by
   simp [empfaengerPflicht, angehoerigePflicht, elternersatzCent, gehtUeber, h]
 
-example : empfaengerPflicht ⟨2017, 6, 30⟩ .ja .ja = none := (vor_2018_none _ (by decide +kernel) .ja .ehegatte false ⟨2000, 1, 1⟩ 2017 1 0 0 .festgesetzt false false false).1
+example : empfaengerPflicht ⟨2017, 6, 30⟩ .ja .ja = none := (vor_2018_none _ (by decide +kernel) .ja .ja .ja .ehegatte false ⟨2000, 1, 1⟩ 2017 1 0 0 .festgesetzt false false false).1
 
 end AustrianLawLean.OoeSHG.Ersatz
