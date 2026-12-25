@@ -30,9 +30,14 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/FMedG/Zulaessigkeit.lean",
-        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+        "AustrianLawLean/Faelle/Kinderwunsch.lean",
+        "AustrianLawLean/FMedG/Uebergang.lean"
       ],
-      "notiz": "Abs 1 und 2 zitiert"
+      "notiz": "Abs 1 und 2 zitiert",
+      "historisch": [
+        "NOR40112797",
+        "NOR40160923"
+      ]
     },
     {
       "kurz": "FMedG",
@@ -76,7 +81,12 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/FMedG/Zulaessigkeit.lean",
-        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+        "AustrianLawLean/Faelle/Kinderwunsch.lean",
+        "AustrianLawLean/FMedG/Uebergang.lean"
+      ],
+      "historisch": [
+        "NOR12036050",
+        "NOR40160924"
       ]
     },
     {
@@ -120,9 +130,13 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/FMedG/Verfahren.lean",
-        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+        "AustrianLawLean/Faelle/Kinderwunsch.lean",
+        "AustrianLawLean/FMedG/Uebergang.lean"
       ],
-      "notiz": "Abs 1, 3, 4 Satz 1 und 5 zitiert"
+      "notiz": "Abs 1, 3, 4 Satz 1 und 5 zitiert",
+      "historisch": [
+        "NOR40124518"
+      ]
     },
     {
       "kurz": "FMedG",
@@ -163,6 +177,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FMedG/Einrichtung.lean",
         "AustrianLawLean/FMedG/Spende.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
@@ -191,9 +206,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/FMedG/Spende.lean"
+        "AustrianLawLean/FMedG/Spende.lean",
+        "AustrianLawLean/FMedG/Uebergang.lean"
       ],
-      "notiz": "nur Abs 1 Satz 1 und 2 zitiert"
+      "notiz": "nur Abs 1 Satz 1 und 2 zitiert",
+      "historisch": [
+        "NOR40059102"
+      ]
     },
     {
       "kurz": "FMedG",
@@ -205,9 +224,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/FMedG/Aufzeichnungen.lean",
         "AustrianLawLean/FMedG/Spende.lean"
       ],
-      "notiz": "nur Abs 2 Satz 1 zitiert"
+      "notiz": "nur Abs 2 Satz 1 zitiert",
+      "historisch": [
+        "NOR12036067"
+      ]
     },
     {
       "kurz": "FMedG",
@@ -219,9 +242,157 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/FMedG/Spende.lean"
+        "AustrianLawLean/FMedG/Spende.lean",
+        "AustrianLawLean/FMedG/Strafen.lean"
       ],
-      "notiz": "Auszug aus Abs 1, Abs 2"
+      "notiz": "Auszug aus Abs 1, Abs 2",
+      "historisch": [
+        "NOR40021424"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40168509",
+      "hash": "sha256:51666dd11fd832be63a2b7b80ec7abf517ee57d9d738e43cf47b75077be4f618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40021425"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40168510",
+      "hash": "sha256:b14f4e569f6e3fbb00ae8e93fd4c277ea5dc6c4cb563a6d4ef97418387976aa3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Strafen.lean"
+      ],
+      "historisch": [
+        "NOR40021426"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40168511",
+      "hash": "sha256:991dbfec8138d27876fffb646a77d3c8f462ec5dd45baee42721f7c117fb7c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40204958",
+      "hash": "sha256:c17725c8d6be97e0fea306aa8ca9b591c248ef6e95f3980a678c9f6fd376f315",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Aufzeichnungen.lean",
+        "AustrianLawLean/FMedG/Uebergang.lean",
+        "AustrianLawLean/FMedG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40168496",
+      "hash": "sha256:26e361ad294537294bcebf23cf9cebc6817fd6ff389c84e1132306e79a630616",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40168505",
+      "hash": "sha256:036a77ea958862d6cd25620e4a3b7641a9451daef22bada3912ca2b79c0bc4ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Aufzeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40168507",
+      "hash": "sha256:1468bc8827cf561c6a10ecad2519b4a5d89e29a98cfd5e2ba8b3e959c5a597d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Aufzeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40096658",
+      "hash": "sha256:d9550be64da95e88184942691dcda7769a52a4d2365ed9ed3e307b153bb798b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Einrichtung.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40203414",
+      "hash": "sha256:8a2f9af56bdec5eaa08e589567c77393475e419169f2a7fefaf0569ba6ab1669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FMedG/Aufzeichnungen.lean"
+      ],
+      "historisch": [
+        "NOR40168502"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40203416",
+      "hash": "sha256:7eff503aa1139448a7180dc171ea7825596434c4dfab636bb54205656e2067fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "historisch": [
+        "NOR12036066"
+      ],
+      "dateien": [
+        "AustrianLawLean/FMedG/Aufzeichnungen.lean"
+      ]
     }
   ],
   "judikatur": [

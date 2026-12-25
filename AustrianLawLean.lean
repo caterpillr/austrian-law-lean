@@ -1511,7 +1511,11 @@ import AustrianLawLean.Flurverfassung.Fassung
 import AustrianLawLean.Flurverfassung.Umlage
 import AustrianLawLean.Flurverfassung.UVP
 import AustrianLawLean.Flurverfassung.Zustimmung
+import AustrianLawLean.FMedG.Aufzeichnungen
+import AustrianLawLean.FMedG.Einrichtung
 import AustrianLawLean.FMedG.Spende
+import AustrianLawLean.FMedG.Strafen
+import AustrianLawLean.FMedG.Uebergang
 import AustrianLawLean.FMedG.Verfahren
 import AustrianLawLean.FMedG.Zulaessigkeit
 import AustrianLawLean.FMGwG.Meldung
