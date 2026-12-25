@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.DatumZurueck
 
 /-!
 # Burgenländisches Leichen- und Bestattungswesengesetz 2019: Grab, Grabrecht und Bestattungsart
@@ -43,7 +44,8 @@ darf früher liegen.
 * Die Mindestruhefrist des § 27 Abs 1 Satz 2 steht nach Satz 1, der die behördlich angeordneten Enterdigungen ausnimmt. Ob
   sie auch für diese gilt, ist offen gelassen (`behoerdlich`).
 * „Mindestens sechs Monate vor Ablauf“ wird von beiden Enden gezählt (`mindestensMonateVor`): Stimmen die Rechnungen an
-  Monatsenden nicht überein, ist das Ergebnis `offen`.
+  Monatsenden nicht überein, ist das Ergebnis `offen`. Ob das zurückgerechnete Ende nach § 33 Abs 2 AVG auf den nächsten Werktag
+  rückt, sagt das Gesetz nicht: Zwischen beiden Enden ist das Ergebnis ebenfalls `offen`.
 * „Binnen drei Monaten“: Ende nach § 33 Abs 2 AVG verschoben (Verfahren nach dem AVG, § 35 Abs 1).
 * § 38 Abs 2 sagt wörtlich „sofern nicht eine nachweisliche Übergabe an eine oder einen neuen Benützungsberechtigten erfolgt
   oder es sich nicht um erhaltungswürdige Grabstellen handelt“. Die zweite Verneinung würde beim Wort genommen die Pflicht
@@ -83,12 +85,20 @@ def inKraft : Datum := ⟨2019, 1, 1⟩
 def abInKraft {α : Type} (stichtag : Datum) (f : α) : Option α :=
   if Datum.le inKraft stichtag then some f else none
 
+/-- Liegt `d` im Zählbereich von `Datum.toTag` (ab dem 1. Jänner 2000)? -/
+def zaehlbar (d : Datum) : Bool := decide (2000 ≤ d.jahr)
+
 /-- **Rückwärtsfrist ‚mindestens `n` Monate vor `ende`‘** (Lesart, siehe Kopf): `ja`, wenn `tag` sowohl von `tag` vorwärts als auch
-von `ende` rückwärts gezählt früh genug liegt, `nein`, wenn nach beiden Zählungen zu spät, sonst `offen`. -/
+von `ende` rückwärts gezählt früh genug liegt. `nein`, wenn nach beiden Zählungen zu spät und auch dann, wenn das zurückgerechnete
+Ende auf den nächsten Werktag rückte. Sonst `offen`. -/
 def mindestensMonateVor (n : Nat) (tag ende : Datum) : Wertung :=
   let vor := Datum.le (tag.plusMonate n) ende
-  let rueck := Datum.le tag (Datum.plusMonate ⟨ende.jahr - 1, ende.monat, ende.tag⟩ (12 - n))
-  if vor && rueck then .ja else if !vor && !rueck then .nein else .offen
+  let grenze := DatumZurueck.monateZurueck ende n
+  let rueck := Datum.le tag grenze
+  if vor && rueck then .ja
+  else if !vor && !rueck && zaehlbar grenze &&
+      decide ((Regel.avg33.ende (argKalender .offen) grenze.toTag).spaet < tag.toTag) then .nein
+  else .offen
 
 /-- Wie ein Antrag auf Enterdigung steht. -/
 inductive Enterdigung where
@@ -127,8 +137,8 @@ def freigabeFristGewahrt (stichtag letzteBestattung : Datum) : Option Bool :=
   abInKraft stichtag (Datum.le (letzteBestattung.plusJahre 30) stichtag)
 
 /-- § 35 Abs 2: Dauer in Jahren einer **Erneuerung** („zehn Jahre oder ein Vielfaches“). -/
-def erneuerungsdauer (jahre : Nat) : Bool :=
-  decide (0 < jahre) && decide (jahre % 10 = 0)
+def erneuerungsdauer (stichtag : Datum) (jahre : Nat) : Option Bool :=
+  abInKraft stichtag (decide (0 < jahre) && decide (jahre % 10 = 0))
 
 /-- § 37 Abs 2 Satz 1: Wurde das Erlöschen rechtzeitig (mindestens sechs Monate vorher) angezeigt? -/
 def anzeigeRechtzeitig (stichtag anzeige ablauf : Datum) : Option Wertung :=
@@ -138,7 +148,9 @@ def anzeigeRechtzeitig (stichtag anzeige ablauf : Datum) : Option Wertung :=
 Verfügbarkeit kundzumachen. -/
 def erneuerungBinnenFrist (stichtag anzeige erneuerung : Datum) : Option Wertung :=
   abInKraft stichtag
-    ((Regel.avg33.ende (argKalender .offen) (anzeige.plusMonate 3).toTag).rechtzeitig erneuerung.toTag)
+    (if zaehlbar anzeige && zaehlbar erneuerung then
+      (Regel.avg33.ende (argKalender .offen) (anzeige.plusMonate 3).toTag).rechtzeitig erneuerung.toTag
+     else .offen)
 
 /-- § 38 Abs 1: Lässt die bisher berechtigte Person die Leichenreste und Urnen nicht binnen sechs Monaten nach dem Erlöschen
 anderweitig beisetzen, dürfen sie in ein Gemeinschaftsgrab. Am letzten Tag der sechs Monate noch nicht. -/
@@ -255,8 +267,9 @@ theorem freigabe_grenze :
 
 /-- Eine Erneuerung auf 10 oder 20 Jahre ist möglich, auf 0, 5 oder 25 Jahre nicht. -/
 theorem erneuerung_vielfache :
-    erneuerungsdauer 10 = true ∧ erneuerungsdauer 20 = true ∧ erneuerungsdauer 0 = false ∧ erneuerungsdauer 5 = false ∧
-    erneuerungsdauer 25 = false := by decide
+    erneuerungsdauer ⟨2026, 1, 1⟩ 10 = some true ∧ erneuerungsdauer ⟨2026, 1, 1⟩ 20 = some true ∧
+    erneuerungsdauer ⟨2026, 1, 1⟩ 0 = some false ∧ erneuerungsdauer ⟨2026, 1, 1⟩ 5 = some false ∧
+    erneuerungsdauer ⟨2026, 1, 1⟩ 25 = some false ∧ erneuerungsdauer ⟨2018, 12, 31⟩ 10 = none := by decide
 
 /-- Sechs Monate vorher: Ablauf am 31. Dezember 2026, Anzeige am 30. Juni rechtzeitig, am 1. Juli nicht. An Monatsenden
 bleibt es offen: Ablauf am 28. Februar 2027, Anzeige am 31. August 2026. -/

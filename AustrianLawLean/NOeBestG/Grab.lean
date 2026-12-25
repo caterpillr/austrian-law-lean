@@ -43,6 +43,8 @@ nicht modelliert. § 30 gilt seit 1. Jänner 2015. § 44 Abs 2 führt die Rechte
 
 ## Rechnung (Lesarten)
 
+* „Mindestens sechs Monate vor dem Zeitablauf“: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das
+  zurückgerechnete Ende auf einen Werktag rücken könnte.
 * Zehn Jahre Mindestruhefrist: Die Frist endet mit dem Ablauf des Jahrestags der Beisetzung; die Friedhofsordnung kann sie
   verlängern (§ 24 Abs 3), nie verkürzen (`ruhejahre`).
 * Die Dauer zählt ab dem nächstfolgenden 1. Jänner in Kalenderjahren (§ 27 Abs 8): Das Recht endet mit dem 31. Dezember des
@@ -190,6 +192,7 @@ der nachweislichen Zustellung des Hinweises. Zahlung bis zum 31. Dezember des En
 nichts verloren (`offen`). Danach zählt der Monat ab der Zustellung; der Hinweis folgt erst auf die versäumte Jahresfrist,
 eine frühere Zustellung zählt nicht. Ohne Zustellung hat die Monatsfrist nicht begonnen: `offen`. -/
 def verlaengert (stichtag : Datum) (ende : Nat) (zahlung mahnung : Option Datum) : Option Wertung :=
+  if ende < 2000 then none else
   abInKraft stichtag <|
     match zahlung with
     | some z =>
@@ -231,6 +234,7 @@ structure Antrag where
 /-- § 28 Abs 2 Satz 1 und § 13 Abs 1 AVG (LVwG-AV-1073/001-2018): schriftlich und binnen dreier Monate nach dem Tod. -/
 def antragWirksam (tod : Datum) (a : Antrag) : Wertung :=
   if !a.schriftlich then .nein
+  else if !(BgldLBG.Grab.zaehlbar tod && BgldLBG.Grab.zaehlbar a.eingang) then .offen
   else (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).rechtzeitig a.eingang.toTag
 
 /-- Wem das Benützungsrecht nach dem Tod zuzuerkennen ist. -/
@@ -254,7 +258,7 @@ inductive Gebuehr where
 
 /-- Fällt das (verschobene) Ende der Antragsfrist in oder nach den 22. März 2020 und beginnt sie bis zum 30. April 2020? -/
 def covidBetroffen (tod : Datum) : Bool :=
-  decide ((⟨2020, 3, 22⟩ : Datum).toTag ≤ (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).spaet) &&
+  BgldLBG.Grab.zaehlbar tod && decide ((⟨2020, 3, 22⟩ : Datum).toTag ≤ (Regel.avg33.ende (argKalender .offen) (tod.plusMonate 3).toTag).spaet) &&
     Datum.le tod ⟨2020, 4, 30⟩
 
 /-- § 28 Abs 2. `gebuehr`: Stand der Grabstellen- oder Verlängerungsgebühr. -/
@@ -282,12 +286,13 @@ def ehrengrabBeschluss (dafuer anwesend : Nat) : Bool :=
 
 /-- § 33 Abs 1: Hält die Instandsetzungsfrist die Höchstdauer ein (vier Monate, in begründeten Fällen sechs)? Ob sie
 angemessen ist, prüft die Funktion nicht. -/
-def instandsetzungsfristZulaessig (monate : Nat) (begruendet : Bool) : Bool :=
-  decide (monate ≤ 4) || (begruendet && decide (monate ≤ 6))
+def instandsetzungsfristZulaessig (stichtag : Datum) (monate : Nat) (begruendet : Bool) : Option Bool :=
+  abInKraft stichtag (decide (monate ≤ 4) || (begruendet && decide (monate ≤ 6)))
 
 /-- § 33 Abs 5: Das Jahr, mit dessen Ablauf das Recht als entzogen gilt, wenn die Gebühr nach der nachweislichen Mahnung am
 Tag `mahnung` nicht binnen zwei Wochen bezahlt wird (Ende nach § 33 Abs 2 AVG). -/
 def entzugMitEndeVon (mahnung : Datum) : Option Nat :=
+  if !BgldLBG.Grab.zaehlbar mahnung then none else
   abInKraft mahnung
     (Datum.ofTag (Regel.avg33.ende (argKalender .offen) (mahnung.plusTage 14).toTag).spaet).jahr
 
@@ -351,10 +356,12 @@ theorem enterdigung_antrag :
     nurBestattungsunternehmen ⟨2031, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .leiche = some false ∧
     nurBestattungsunternehmen ⟨2025, 1, 2⟩ ⟨2020, 5, 3⟩ 10 .urne = some false := by decide
 
-/-- Die Verständigung sechs Monate vor dem 31. Dezember: am 30. Juni rechtzeitig, am 1. Juli nicht. -/
+/-- Die Verständigung sechs Monate vor dem 31. Dezember: am 30. Juni 2030 (einem Sonntag) rechtzeitig, am 1. Juli
+offen (das Ende könnte auf den Montag rücken), am 2. Juli nicht. -/
 theorem verstaendigung_grenze :
     verstaendigungRechtzeitig ⟨2030, 6, 30⟩ ⟨2030, 6, 30⟩ 2030 = some .ja ∧
-    verstaendigungRechtzeitig ⟨2030, 7, 1⟩ ⟨2030, 7, 1⟩ 2030 = some .nein := by decide
+    verstaendigungRechtzeitig ⟨2030, 7, 1⟩ ⟨2030, 7, 1⟩ 2030 = some .offen ∧
+    verstaendigungRechtzeitig ⟨2030, 7, 2⟩ ⟨2030, 7, 2⟩ 2030 = some .nein := by decide +kernel
 
 /-- Zahlung bis zum 31. Dezember verlängert, und vorher ist auch nach einer Zustellung nichts verloren; nach Zustellung am 10. Februar 2031 reicht sie bis zum 10. März 2031, am 11. März
 nicht mehr. Ohne Zustellung bleibt es offen. -/
@@ -395,8 +402,10 @@ theorem ehrengrab_und_instandsetzung :
     ehrengrabDauer (some 40) = true ∧ ehrengrabDauer (some 39) = false ∧ ehrengrabDauer none = true ∧
     ehrengrabBeschluss 15 20 = true ∧ ehrengrabBeschluss 14 20 = false ∧ ehrengrabBeschluss 0 0 = false ∧
     ehrengrabBeschluss 21 20 = false ∧
-    instandsetzungsfristZulaessig 4 false = true ∧ instandsetzungsfristZulaessig 5 false = false ∧
-    instandsetzungsfristZulaessig 6 true = true ∧ instandsetzungsfristZulaessig 7 true = false := by decide
+    instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 4 false = some true ∧
+    instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 5 false = some false ∧
+    instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 6 true = some true ∧
+    instandsetzungsfristZulaessig ⟨2026, 1, 1⟩ 7 true = some false := by decide
 
 /-- Eine am 18. Dezember 2026 zugestellte Mahnung: Die zwei Wochen enden am Neujahrstag, also erst 2027; das Recht gilt erst mit
 Ablauf des Jahres 2027 als entzogen. Eine Zustellung am 17. Dezember endet am 31. Dezember 2026 (ein Donnerstag). -/

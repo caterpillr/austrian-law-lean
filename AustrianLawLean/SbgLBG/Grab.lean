@@ -39,6 +39,8 @@ Die §§ 23, 29, 33 und 38 bis 40 gelten seit 1. Oktober 1986, § 32 seit 1. Apr
 
 ## Rechnung (Lesarten)
 
+* „Mindestens sechs Monate vor“: `BgldLBG.Grab.mindestensMonateVor`, mit offenem Bereich, wenn das zurückgerechnete Ende auf
+  einen Werktag rücken könnte.
 * § 29 Abs 4: Die Mindestruhefrist läuft ab der Bestattung; reicht die offene Dauer nicht bis zum Ablauf des zehnten
   Jahrestags, ist zu verlängern. Endet das Recht am Jahrestag selbst, reicht es.
 * §§ 39 und 40 sind Sollvorschriften: Die Funktionen heißen `…ImRahmen` und sagen nur, ob der Betrag die genannte Grenze
@@ -101,8 +103,8 @@ def enterdigung (stichtag : Datum) (behoerdlich : Bool) (bedenken : Wertung) : O
       | .offen => .offen
 
 /-- § 29 Abs 3: Zulässige Dauer in Jahren („zehn Jahre oder ein Vielfaches“), bei Verleihung und Erneuerung. -/
-def dauerZulaessig (jahre : Nat) : Bool :=
-  decide (0 < jahre) && decide (jahre % 10 = 0)
+def dauerZulaessig (stichtag : Datum) (jahre : Nat) : Option Bool :=
+  ab inKraft stichtag (decide (0 < jahre) && decide (jahre % 10 = 0))
 
 /-- § 29 Abs 4: Muss das Recht wegen einer Bestattung am Tag `bestattung` verlängert werden, weil es am Tag `ablauf` endet?
 In einer Aschengrabstelle nie. -/
@@ -212,7 +214,9 @@ theorem ruhefrist_verlaengern :
     verlaengerungNoetig ⟨2026, 3, 1⟩ ⟨2036, 3, 1⟩ false = some false ∧
     verlaengerungNoetig ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ true = some false ∧
     verlaengerungNoetig ⟨1986, 9, 30⟩ ⟨1987, 1, 1⟩ false = none ∧
-    dauerZulaessig 10 = true ∧ dauerZulaessig 30 = true ∧ dauerZulaessig 0 = false ∧ dauerZulaessig 15 = false := by decide
+    dauerZulaessig ⟨2026, 1, 1⟩ 10 = some true ∧ dauerZulaessig ⟨2026, 1, 1⟩ 30 = some true ∧
+    dauerZulaessig ⟨2026, 1, 1⟩ 0 = some false ∧ dauerZulaessig ⟨2026, 1, 1⟩ 15 = some false ∧
+    dauerZulaessig ⟨1986, 9, 30⟩ 10 = none := by decide
 
 /-- Enterdigung und Übertragung: ohne Zustimmung oder Neuverleihung unwirksam; die Pflicht zur Zustimmung braucht beides und
 einen offenen Friedhof. -/
