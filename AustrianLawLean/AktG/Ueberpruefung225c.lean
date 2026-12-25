@@ -1,5 +1,6 @@
 import AustrianLawLean.AktG.EinberufungFristen
 import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.UGB.FirmenbuchFuehrung
 
 /-!
 # Aktiengesellschaft: Überprüfung des Umtauschverhältnisses (§§ 225c bis 225e AktG)
@@ -74,10 +75,10 @@ in Rechtssätzen und Entscheidungstexten. VfGH: ‚G175/10‘ 1 Treffer.
 * **Der Anspruch steht jedem Aktionär zu, den Antrag kann nur stellen, wer dabei geblieben ist (`antragsberechtigt_225c`).** Wer die Aktien erst nach dem Beschluss gekauft hat, ist nicht antragsberechtigt.
 * **Wer verzichtet hat, ist draußen; das gilt auch für den Käufer seiner Aktien (`verzicht_225d`).**
 * **Seit 10. November 2011 zählt die Größe der Beteiligung nicht mehr (`mindestbeteiligung_225c`).**
-* **Ein Monat ab der Bekanntmachung der Eintragung, ein weiterer Monat ab der Bekanntmachung des Antrags (`antragsfrist_225e`).**
+* **Ein Monat ab der Bekanntmachung der Eintragung, ein weiterer Monat ab der Bekanntmachung des Antrags (`antragsfrist_225e`).** Bei Eintragungen vor dem 1. Dezember 2022 zählt der Tag der Bekanntmachung in der Ediktsdatei, nicht der Eintragung (`antragsfrist225e_vor2022`).
 * **Gegen die Entscheidung gibt es vier Wochen Rekurs, nicht die üblichen vierzehn Tage (`rekurs_225e`).**
 
-**Annahmen:** (1) Die Eintragung gilt mit ihrem Vollzugstag als bekannt gemacht (§ 10 UGB). (2) Ob das Verhältnis oder die Zuzahlung angemessen ist, ist eine Wertung.
+**Annahmen:** (1) Ab dem 1. Dezember 2022 gilt die Eintragung mit ihrem Vollzugstag als bekannt gemacht, davor mit der Bekanntmachung in der Ediktsdatei (§ 10 Abs 1 UGB). (2) Ob das Verhältnis oder die Zuzahlung angemessen ist, ist eine Wertung.
 
 ## Nicht modelliert
 
@@ -178,7 +179,7 @@ def aussStrGAnwendbar225e (tag : Datum) (paragraf : Nat) : Option Ausgang :=
   seitTag fassung225e tag (if 72 ≤ paragraf ∧ paragraf ≤ 77 then .ausgeschlossen
     else if 1 ≤ paragraf ∧ paragraf ≤ 80 then .besteht else .nichtGeregelt)
 
-/-- **§ 225e Abs 2 Satz 1 (rechnerisches Ende):** ein Monat ab dem Tag der Bekanntmachung (§ 10 UGB: Vollzugstag), ohne Verschiebung. -/
+/-- **§ 225e Abs 2 Satz 1 (rechnerisches Ende):** ein Monat ab dem Tag der Bekanntmachung (`UGB.FirmenbuchFuehrung.bekanntmachungstag10`), ohne Verschiebung. -/
 def monatsende225e (beginn : KalenderTag) : Tag := (Datum.plusMonate beginn.val 1).toTag
 
 /-- **§ 225e Abs 2 Satz 1 und 3:** Wahrt ein Antrag mit Postaufgabe und Einlangen die Monatsfrist ab `beginn`? Lesart materiell-rechtlich: Er muss bis zum (nach § 903 ABGB verschobenen) Ende einlangen. Lesart verfahrensrechtlich: § 126 ZPO verschiebt, und die Tage des Postlaufs zählen bei richtiger Adresse nicht (`AussStrG.Fristen.rechtzeitigBeiPost`). Stimmen beide überein, gilt das; sonst `offen` (OGH 6Ob317/03s ließ die Einordnung offen). Vor dem Beginn der Frist `none`. -/
@@ -189,13 +190,16 @@ def rechtzeitig225e (k : Fristkalender) (beginn : KalenderTag) (aufgabe einlange
       anZustaendigesGericht
     some (if materiell = verfahren then materiell else .offen)
 
-/-- **§ 225e Abs 2 Satz 1 und 3:** Ist der Antrag nach der Zeit zulässig? Im ersten Monat ab der Bekanntmachung der Eintragung; danach nur, wenn das Gericht einen Antrag bekannt gemacht hat, für einen Aktionär, der die Z 1 des § 225c Abs 3 erfüllt, im weiteren Monat ab dieser Bekanntmachung; danach unzulässig. Lesart: Wer nach dem ersten Monat, aber schon vor der Bekanntmachung eines fremden Antrags einbringt, ist bei erfüllter Z 1 `offen` (der Text nennt nur die Frist ‚nach dieser Bekanntmachung‘). Vor der Eintragung oder vor dem 1. August 2009 `none`.
+/-- **§ 225e Abs 2 Satz 1 und 3:** Ist der Antrag nach der Zeit zulässig? Im ersten Monat ab der Bekanntmachung der Eintragung; danach nur, wenn das Gericht einen Antrag bekannt gemacht hat, für einen Aktionär, der die Z 1 des § 225c Abs 3 erfüllt, im weiteren Monat ab dieser Bekanntmachung; danach unzulässig. Lesart: Wer nach dem ersten Monat, aber schon vor der Bekanntmachung eines fremden Antrags einbringt, ist bei erfüllter Z 1 `offen` (der Text nennt nur die Frist ‚nach dieser Bekanntmachung‘). Für Eintragungen vor dem 1. Dezember 2022 läuft der erste Monat ab der Bekanntmachung in der Ediktsdatei (`bekanntmachung`, § 10 Abs 1 UGB `NOR40069782`); ohne ihren Tag, vor Beginn der Frist oder vor dem 1. August 2009 `none`.
     * @key 10002070/p225e/abs2/satz1
     * @key 10002070/p225e/abs2/satz3 -/
-def antragRechtzeitig225e (k : Fristkalender) (eintragung : KalenderTag) (antragBekanntgemacht : Option KalenderTag) (erfuelltZ1 : Wertung)
+def antragRechtzeitig225e (k : Fristkalender) (eintragung : KalenderTag) (bekanntmachung antragBekanntgemacht : Option KalenderTag) (erfuelltZ1 : Wertung)
     (aufgabe einlangen : Tag) (anZustaendigesGericht : Bool) : Option Wertung :=
   if Datum.lt eintragung.val fassung225e then none else
-    (rechtzeitig225e k eintragung aufgabe einlangen anZustaendigesGericht).map (fun erste =>
+    ((AustrianLawLean.UGB.FirmenbuchFuehrung.bekanntmachungstag10 eintragung.val (bekanntmachung.map (·.val))).bind (fun b =>
+        (if b = eintragung.val then some eintragung else bekanntmachung).bind (fun beginn =>
+          rechtzeitig225e k beginn aufgabe einlangen anZustaendigesGericht))).map
+      (fun erste =>
       match antragBekanntgemacht with
       | none => erste
       | some b => Wertung.oder erste (Wertung.und erfuelltZ1
@@ -322,15 +326,23 @@ theorem ausstrg_225e :
 
 /-- **§ 225e Abs 2:** Eintragung am 10. März 2026 (bekannt gemacht), Ende Freitag 10. April: Einlangen an diesem Tag ja; Aufgabe am 10. und Einlangen am 13. April: je nach Einordnung, `offen`. Nach der Bekanntmachung eines Antrags am 15. April läuft der weitere Monat bis 15. Mai; ohne Z 1 oder ohne Bekanntmachung bleibt es beim Nein. -/
 theorem antragsfrist_225e :
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 10) (tagNr 2026 4 13) true = some .offen ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .ja ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .nein (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 18) (tagNr 2026 5 18) true = some .nein ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 6 1)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .offen ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 6 1)) .nein (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 3 9) (tagNr 2026 3 9) true = none := by
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 10) (tagNr 2026 4 10) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 10) (tagNr 2026 4 13) true = some .offen ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 4 11) (tagNr 2026 4 11) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 4 15)) .nein (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 4 15)) .ja (tagNr 2026 5 18) (tagNr 2026 5 18) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 6 1)) .ja (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .offen ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 6 1)) .nein (tagNr 2026 5 15) (tagNr 2026 5 15) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 3 9) (tagNr 2026 3 9) true = none := by
+  decide +kernel
+
+/-- Vor dem 1. Dezember 2022 läuft der Monat ab der Bekanntmachung in der Ediktsdatei: Eintragung am 5. Juli 2012, bekannt gemacht am 20. Juli. Ohne diesen
+    Tag keine Antwort. -/
+theorem antragsfrist225e_vor2022 :
+    antragRechtzeitig225e (argKalender .offen) (kt 2012 7 5) (some (kt 2012 7 20)) none .ja (tagNr 2012 8 20) (tagNr 2012 8 20) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2012 7 5) (some (kt 2012 7 20)) none .ja (tagNr 2012 8 21) (tagNr 2012 8 21) true = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2012 7 5) none none .ja (tagNr 2012 8 1) (tagNr 2012 8 1) true = none := by
   decide +kernel
 
 /-- **§ 225e Abs 3 und 4:** Ermächtigungsantrag nur in erster Instanz, Rekurs nur für die Genannten, keine Vorstellung. -/
@@ -383,11 +395,11 @@ theorem raender_225e :
     aussStrGAnwendbar225e ⟨2026, 12, 25⟩ 0 = some .nichtGeregelt ∧
     aussStrGAnwendbar225e ⟨2026, 12, 25⟩ 1 = some .besteht ∧
     aussStrGAnwendbar225e ⟨2026, 12, 25⟩ 80 = some .besteht ∧
-    (antragRechtzeitig225e (argKalender .offen) (kt 2009 8 1) none .ja (tagNr 2009 8 1) (tagNr 2009 8 1) true).isSome = true ∧
-    (antragRechtzeitig225e (argKalender .offen) (kt 2009 7 31) none .ja (tagNr 2009 8 3) (tagNr 2009 8 3) true).isNone = true ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none .ja (tagNr 2026 3 10) (tagNr 2026 3 10) true = some .ja ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 19) false = some .nein ∧
-    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 19) true = some .offen ∧
+    (antragRechtzeitig225e (argKalender .offen) (kt 2009 8 1) (some (kt 2009 8 1)) none .ja (tagNr 2009 8 1) (tagNr 2009 8 1) true).isSome = true ∧
+    (antragRechtzeitig225e (argKalender .offen) (kt 2009 7 31) (some (kt 2009 7 31)) none .ja (tagNr 2009 8 3) (tagNr 2009 8 3) true).isNone = true ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none none .ja (tagNr 2026 3 10) (tagNr 2026 3 10) true = some .ja ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 19) false = some .nein ∧
+    antragRechtzeitig225e (argKalender .offen) (kt 2026 3 10) none (some (kt 2026 4 15)) .ja (tagNr 2026 5 15) (tagNr 2026 5 19) true = some .offen ∧
     rekursRechtzeitig225e (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 30) (tagNr 2026 4 2) true = .offen ∧
     rekursRechtzeitig225e (argKalender .offen) (tagNr 2026 3 2) (tagNr 2026 3 30) (tagNr 2026 4 2) false = .nein := by
   decide +kernel
