@@ -256,8 +256,8 @@ hat das SchBG nicht. (3) In § 12 Abs 5 Z 2 werden lit. a und b zusammengezählt
   der Absetzbeträge bei getrennt lebenden Eltern (Abs 9 vorletzter Satz); der Absetzbetrag für den „zweiten
   Elternteil“ (Abs 9) ist ein Baustein, wie er in die gemeinsame Bemessungsgrundlage eingeht, bleibt offen.
 * Kürzung bei weniger als zehn Unterrichtsmonaten (§ 9 Abs 5, § 11 Abs 6, für die Fahrtkostenbeihilfe § 11a Abs 2),
-  Semester-Sonderformen, Erhöhung während des Jahres (§ 17), Wegfall (§ 18 Abs 2 Satz 1 und 2), Rückzahlung (§ 21),
-  Auszahlung (§ 18 Abs 1 und 5). Ob der Zehntelbetrag nach § 18 Abs 2 und 3 nochmals auf volle Euro gerundet wird
+  Semester-Sonderformen. Erhöhung während des Jahres (§ 17), Wegfall (§ 18 Abs 2) und Auszahlung (§ 18 Abs 5) stehen in
+  `SchBG/Aenderung.lean`, die Rückzahlung (§ 21) in `SchBG/Rueckzahlung.lean`; die Überweisung (§ 18 Abs 1) ist nicht modelliert. Ob der Zehntelbetrag nach § 18 Abs 2 und 3 nochmals auf volle Euro gerundet wird
   (§ 9 Abs 3 rundet die Beihilfe): im Modell nicht (Lesart).
 * Was nicht als Einkunft gilt (§ 23a: sonstige Bezüge bis 620 Euro, Zulagen und Zuschläge nach § 68 EStG 1988).
 * Besondere Schulbeihilfe siehe `SchBG/Besondere.lean`; Anspruch dem Grunde nach siehe `SchBG/Anspruch.lean`.
