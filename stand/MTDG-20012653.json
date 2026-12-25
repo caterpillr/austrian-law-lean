@@ -53,7 +53,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/MTDG/Berechtigung.lean"
+        "AustrianLawLean/MTDG/Berechtigung.lean",
+        "AustrianLawLean/MTDG/Pflichten.lean"
       ]
     },
     {
@@ -67,6 +68,71 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40264036",
+      "hash": "sha256:44c9efbe9d01127f2407aba120c54e5dd106cbe803c1a0508750574caabfd577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MTDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40264039",
+      "hash": "sha256:3f41314be29c5d768c54ec11cc0fce8054d746849dbd09e804f8031fa323d3fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MTDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40264042",
+      "hash": "sha256:b15f5705755b47c05929c85f71e315ffb24e222776abfc4a9c6fb8157b8f018d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MTDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40264043",
+      "hash": "sha256:01c90f6284911f00056825857898a30505de4bafb79749e12caf513f2a1b9323",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MTDG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40264045",
+      "hash": "sha256:7f023bfd489b1ce3e94035e01cacdf6a3186efa212481c867bec35140ddb8902",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MTDG/Pflichten.lean"
       ]
     }
   ],
