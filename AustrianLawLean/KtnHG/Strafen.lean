@@ -102,10 +102,13 @@ def strafbar (vollendet versucht : Bool) : Bool := vollendet || versucht
 
 example : strafbar false true = true ∧ strafbar false false = false := by decide
 
-/-- § 20 Abs 3: Eine Ersatzfreiheitsstrafe darf nicht verhängt werden. -/
-def ersatzfreiheitsstrafeTage (_ : Stufe) : Nat := 0
+/-- § 20 Abs 3: Eine Ersatzfreiheitsstrafe darf nicht verhängt werden; zulässig ist daher nur die Dauer 0. -/
+def ersatzfreiheitsstrafeErlaubt (tage : Nat) : Bool := decide (tage = 0)
 
-theorem keine_ersatzfreiheitsstrafe (s : Stufe) : ersatzfreiheitsstrafeTage s = 0 := rfl
+theorem keine_ersatzfreiheitsstrafe (n : Nat) (h : 0 < n) : ersatzfreiheitsstrafeErlaubt n = false := by
+  simp only [ersatzfreiheitsstrafeErlaubt, decide_eq_false_iff_not]; omega
+
+example : ersatzfreiheitsstrafeErlaubt 0 = true ∧ ersatzfreiheitsstrafeErlaubt 1 = false := by decide
 
 /-- § 20 Abs 4: Beim unzulässigen Betrieb (lit a Z 1 oder lit b Z 1) endet das strafbare Verhalten erst mit einem der genannten
     Ereignisse; `ereignisse`: die Tage, an denen eines davon eintrat. `none`: noch keines, das Verhalten dauert an. -/

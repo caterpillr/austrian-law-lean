@@ -34,10 +34,10 @@ Annahmen (Lesarten):
 
 ## Geltungsbeginn
 
-Das Gesetz trat am 1. Juli 2005 in Kraft (§ 53 Abs 1). § 7 Abs 7 lit e (Rundfunk und Internet) steht seit der Fassung ab
-10. Mai 2025 im Text; davor nur ‚Zugang zu einem Telefon‘. § 14 Abs 6 verlangte vor dem 1. September 2024 die Meldung der
-Einstellung sechs Monate vorher (nachgelesen in der Fassung ab 1. Jänner 2019; die Fassung davor ist gleichlautend nur an
-der Stelle geprüft, die im RIS zum 1. Jänner 2012 steht) und nannte den Trägerwechsel nicht.
+Das Gesetz trat am 1. Juli 2005 in Kraft (§ 53 Abs 1). § 7 Abs 7 lit e nennt Rundfunk und Internet seit der Fassung ab
+10. Mai 2025; davor nur ‚Zugang zu einem Telefon‘. § 14 Abs 6 verlangte vor dem 1. September 2024 die Meldung der
+Einstellung sechs Monate vorher und nannte den Trägerwechsel nicht; das Modell prüft diese Fassung ab 1. Jänner 2019. Die
+Frist selbst rechnet `TirHPG.Anzeige` (dort nur in der heutigen Fassung).
 
 ## Rechtsprechung
 
@@ -130,35 +130,37 @@ example : einberufungenGenuegen 1 = false ∧ einberufungenGenuegen 2 = true := 
 /-- § 7 Abs 6: Jemanden gegen seinen Willen ins Heim zu bringen oder am Verlassen zu hindern ist nur zulässig, soweit
     bundesgesetzliche Vorschriften die Beschränkung erlauben (`bundesrechtlichZulaessig`, Wertung; etwa nach dem
     Heimaufenthaltsgesetz, das das Modell nicht prüft). `gegenWillen`: Tatsache. -/
-def festhaltenZulaessig (gegenWillen : Bool) (bundesrechtlichZulaessig : Wertung) : Wertung :=
+def abs6StehtNichtEntgegen (gegenWillen : Bool) (bundesrechtlichZulaessig : Wertung) : Wertung :=
   if gegenWillen then bundesrechtlichZulaessig else .ja
 
 /-- **Ohne bundesrechtliche Grundlage nie:** Gegen den Willen ist es nur mit ihr zulässig; mit Zustimmung steht § 7 Abs 6 nicht
     entgegen. -/
 theorem freiheit_nur_mit_bundesrecht :
-    festhaltenZulaessig true .nein = .nein ∧ festhaltenZulaessig true .offen = .offen ∧ festhaltenZulaessig true .ja = .ja ∧
-      festhaltenZulaessig false .nein = .ja := by decide
+    abs6StehtNichtEntgegen true .nein = .nein ∧ abs6StehtNichtEntgegen true .offen = .offen ∧ abs6StehtNichtEntgegen true .ja = .ja ∧
+      abs6StehtNichtEntgegen false .nein = .ja := by decide
 
 /-! ## Ausstattung (§ 7 Abs 7 lit e) -/
 
 /-- Die Fassung des § 7 Abs 7 lit e, die Rundfunk und Internet nennt, gilt ab diesem Tag (`LTI40052266`). -/
 def rundfunkInternetAb : Datum := ⟨2025, 5, 10⟩
 
-/-- § 7 Abs 7 lit e: Welche Zugänge das Heim am `stichtag` sicherzustellen hat, als Paar (Telefon, Rundfunk und Internet). Vor dem
-    1. Juli 2005 (§ 53 Abs 1) gibt das Modell nichts an (`none`). -/
-def zugaenge (stichtag : Datum) : Option (Bool × Bool) :=
+/-- § 7 Abs 7 lit e: Welche Zugänge die Bestimmung am `stichtag` ausdrücklich nennt, als Paar (Telefon, Rundfunk und Internet).
+    `false` heißt nur ‚nicht genannt‘: Abs 7 zählt „insbesondere“ auf. Vor dem 1. Juli 2005 (§ 53 Abs 1) `none`. -/
+def genannteZugaenge (stichtag : Datum) : Option (Bool × Bool) :=
   if Datum.lt stichtag ⟨2005, 7, 1⟩ then none
   else some (true, Datum.le rundfunkInternetAb stichtag)
 
-/-- **Internet erst ab 10. Mai 2025:** Am Vortag nur das Telefon. -/
+/-- **Internet ausdrücklich erst ab 10. Mai 2025:** Am Vortag nennt lit e nur das Telefon. -/
 theorem internet_erst_ab_mai_2025 :
-    zugaenge ⟨2025, 5, 9⟩ = some (true, false) ∧ zugaenge ⟨2025, 5, 10⟩ = some (true, true) ∧
-      zugaenge ⟨2005, 6, 30⟩ = none := by decide +kernel
+    genannteZugaenge ⟨2025, 5, 9⟩ = some (true, false) ∧ genannteZugaenge ⟨2025, 5, 10⟩ = some (true, true) ∧
+      genannteZugaenge ⟨2005, 6, 30⟩ = none := by decide +kernel
 
 /-! ## Personal (§ 9 Abs 2 und 4) -/
 
 /-- § 9 Abs 2 und 4: Für Heime für mehr als 50 Personen sind ein Personalkonzept und eine Pflegedienstleitung mit der nötigen
-    Berufsberechtigung vorgesehen. Die Pflicht steht seit 2005 im Text (früher ‚Heimleiter‘ statt ‚Wirtschaftsleiter‘). -/
+    Berufsberechtigung vorgesehen. Die Pflicht steht seit 2005 im Text (früher ‚Heimleiter‘ statt ‚Wirtschaftsleiter‘).
+    `plaetze` sind die Personen, für die das Heim bestimmt ist (Lesart, Annahme 4; Abs 4 sagt ‚mit mehr als 50 Personen‘, was
+    auch die Belegung meinen könnte). -/
 def pflegedienstleitungNoetig (stichtag : Datum) (plaetze : Nat) : Option Bool :=
   if Datum.lt stichtag giltAb then none else some (decide (50 < plaetze))
 
@@ -210,8 +212,9 @@ theorem zehn_jahre_aufbewahren :
 /-- Die heutige Fassung des § 14 Abs 6 gilt ab diesem Tag (`LTI40051090`). -/
 def abs6Neu : Datum := ⟨2024, 9, 1⟩
 
-/-- § 14 Abs 6: Vorlaufzeit in Monaten für die Anzeige der geplanten Einstellung, je nach dem Tag (`stichtag`), an dem anzuzeigen
-    ist (Lesart). Vor dem 1. Jänner 2019 ist die Fassung nicht geprüft (`none`); vom 1. Jänner 2019 bis 31. August 2024 sechs
+/-- § 14 Abs 6: Vorlaufzeit in Monaten für die Anzeige der geplanten Einstellung, je nach dem Tag (`stichtag`) der Anzeige
+    (Lesart; welches Recht für eine Einstellung kurz nach dem 1. September 2024 galt, die vor und nach diesem Tag verschieden
+    anzuzeigen war, sagt der Text nicht). Vor dem 1. Jänner 2019 ist die Fassung nicht geprüft (`none`); vom 1. Jänner 2019 bis 31. August 2024 sechs
     Monate, seit 1. September 2024 vier. `traegerwechsel`: Seit der heutigen Fassung ist auch er anzuzeigen; davor nannte § 14
     Abs 6 ihn nicht (`some none`: nach dieser Bestimmung keine Frist). -/
 def vorlaufMonate (stichtag : Datum) (traegerwechsel : Bool) : Option (Option Nat) :=

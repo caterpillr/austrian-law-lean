@@ -2,10 +2,10 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Wiener Wohn- und Pflegeheimgesetz (WWPG): Bewohnerrechte, Bewohnervertretung, Statistikbericht, Geschenkverbot (§§ 4, 5, 6, 19, 27)
+# Wiener Wohn- und Pflegeheimgesetz (WWPG): Bewohnerrechte, Bewohnervertretung, Statistikbericht, Geschenkverbot (§§ 4, 5, 6, 17, 19, 27)
 
 Fassung: RIS, Landesrecht Wien, Fassung vom 25. Dezember 2026 (CC BY 4.0). Gesetzesnummer `20000277`, StF LGBl Nr 15/2005.
-Dokumentnummern: § 4 `LWI40005157`, § 5 `LWI40005158`, § 6 `LWI40005159`, § 19 `LWI40005172`, § 27 `LWI40005180`.
+Dokumentnummern: § 4 `LWI40005157`, § 5 `LWI40005158`, § 6 `LWI40005159`, § 17 `LWI40012846`, § 19 `LWI40005172`, § 27 `LWI40005180`.
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 4 Abs 2 Z 19 WWPG:** „Recht auf Abhaltung von Bewohnerversammlungen und Wahlen von Bewohnervertretern (bei Heimen ab 50 Personen)“
@@ -14,6 +14,7 @@ Zitate (wörtlich nach dem RIS-Text):
 * **§ 5 Abs 3 WWPG:** „Die mit der Wahrnehmung der Aufgaben der Direktion betraute Person hat sich zumindest monatlich bei der Bewohnerservicestelle über die Anliegen der Bewohner zu informieren.“
 * **§ 5 Abs 5 WWPG:** „in geheimer Wahl in einem Heim für jeweils 50 Bewohner eine Bewohnervertreterin oder ein Bewohnervertreter aus dem Kreis der Bewohner für zwei Jahre gewählt wird“
 * **§ 6 WWPG:** „Kann sich eine Bewohnerin oder ein Bewohner bei Beendigung des Heimaufenthalts nicht selbst versorgen und ist auch keine andere Betreuung und Pflege sichergestellt, hat sich der Heimträger, nachdem er von der beabsichtigten Beendigung des Heimaufenthalts Kenntnis erlangt hat, umgehend an den nach § 34 Wiener Sozialhilfegesetz – WSHG zuständigen Sozialhilfeträger zu wenden“
+* **§ 17 Abs 6 WWPG:** „Der Heimträger hat die Dokumentation über eine Bewohnerin oder einen Bewohner zehn Jahre nach Beendigung des Heimaufenthalts aufzubewahren.“
 * **§ 19 Abs 1 WWPG:** „Der Heimträger hat dem Magistrat jährlich bis spätestens Ende Februar des Folgejahres einen Statistikbericht über das vorangegangene Betriebsjahr vorzulegen.“
 * **§ 27 Abs 2 WWPG:** „Dies gilt nicht für Zuwendungen, die mittels gerichtlich oder notariell beglaubigter Dokumente für wohltätige oder gemeinnützige Zwecke gewährt werden und für Zuwendungen von geringem materiellen Wert.“
 
@@ -22,9 +23,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Annahmen (Lesarten):
 (1) ‚Für jeweils 50 Bewohner‘: Ob angebrochene Fünfziger einen Vertreter geben, sagt der Text nicht. Abgerundet und aufgerundet
     werden beide gerechnet; wo sie verschieden sind, ist die Zahl offen (`vertreterZahl`).
-(2) ‚Ende Februar des Folgejahres‘ ist der letzte Februartag, in Schaltjahren der 29. Eine Verschiebung bei einem freien Tag
-    nennt das Gesetz nicht; das Modell nimmt den rechnerischen Tag als frühestes Ende und lässt die Tage bis zum nächsten
-    Werktag offen.
+(2) ‚Ende Februar des Folgejahres‘ ist der letzte Februartag, in Schaltjahren der 29. Ob er sich an einem freien Tag
+    verschiebt, sagt das Gesetz nicht; das Modell gibt nur den rechnerischen Tag.
+(4) ‚Zumindest monatlich‘ (§ 5 Abs 3) heißt hier höchstens ein Monat Abstand zur letzten Information (Lesart; möglich wäre
+    auch einmal je Kalendermonat).
 (3) Der Wert ‚gering‘ ist eine Wertung.
 
 ## Geltungsbeginn
@@ -47,19 +49,19 @@ Im RIS abgefragt (Lvwg und Vwgh, Rechtssätze und Entscheidungstexte: ‚Wiener 
 ## Befunde
 
 * **Genau 50 Plätze (`genau_fuenfzig`):** Versammlungsrecht ja, Servicestelle nein.
-* **Bewohnervertreter: ab 50 Bewohnern immer mindestens einer, Zwischenwerte offen (`vertreter_zwischen_offen`).**
+* **Bewohnervertreter:** Bei vollen Fünfzigern ist die Zahl bestimmt, dazwischen offen (`vertreter_zwischen_offen`, an Beispielen).
 * **Ende Februar (`statistik_schaltjahr`):** 2028 endet die Frist am 29. Februar.
 
 ## Nicht modelliert
 
 Die einzelnen Rechte des § 4 Abs 2 (Katalog von Ansprüchen ohne Zahl), § 4 Abs 1, 3 und 4, § 5 Abs 2, 4, 6 und 7, § 7 und § 8
-(Inhalt der Betriebsbeschreibung und Heimordnung), § 9 bis § 18, § 20, § 21, § 24 bis § 26 und § 28 bis § 30. Die Anzeigen stehen in
+(Inhalt der Betriebsbeschreibung und Heimordnung), § 9 bis § 16, § 17 außer Abs 6, § 18, § 20, § 21, § 24 bis § 26 und § 28 bis § 30. Die Anzeigen stehen in
 `WrWWPG.Anzeige`, die Strafen in `WrWWPG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 Abs 2 Z 19, 5, 6, 19 Abs 1, 27 WWPG (Landesrecht Wien) | `genau_fuenfzig`, `vertreter_zwischen_offen`, `statistik_schaltjahr`, `vermoegen_annahme_ausnahmen`
+-- Modultabelle: §§ 4 Abs 2 Z 19, 5, 6, 17 Abs 6, 19 Abs 1, 27 WWPG (Landesrecht Wien) | `genau_fuenfzig`, `vertreter_zwischen_offen`, `statistik_schaltjahr`, `vermoegen_annahme_ausnahmen`
 
 namespace AustrianLawLean.WrWWPG.Bewohner
 
@@ -84,12 +86,13 @@ def versammlungsSchwelle (personen : Nat) : Bool := decide (50 ≤ personen)
 def servicestelleNoetig (stichtag : Datum) (bewohner : Nat) : Option Bool :=
   if Datum.lt stichtag giltAb then none else some (servicestelleSchwelle bewohner)
 
-/-- § 4 Abs 2 Z 19 am `stichtag`: `none` vor 2014. -/
-def versammlungsrecht (stichtag : Datum) (personen : Nat) : Option Bool :=
-  if Datum.lt stichtag giltAb then none else some (versammlungsSchwelle personen)
+/-- § 4 Abs 2 Z 19 am `stichtag`: ab 50 Personen ja; darunter offen, weil Abs 2 „insbesondere“ aufzählt und § 5 Abs 5 keine
+    Untergrenze nennt. `none` vor 2014. -/
+def versammlungsrecht (stichtag : Datum) (personen : Nat) : Option Wertung :=
+  if Datum.lt stichtag giltAb then none else some (if versammlungsSchwelle personen then .ja else .offen)
 
 example : servicestelleNoetig ⟨2013, 12, 31⟩ 80 = none ∧ servicestelleNoetig ⟨2014, 1, 1⟩ 80 = some true ∧
-    versammlungsrecht ⟨2026, 1, 1⟩ 50 = some true := by decide +kernel
+    versammlungsrecht ⟨2026, 1, 1⟩ 50 = some .ja ∧ versammlungsrecht ⟨2026, 1, 1⟩ 49 = some .offen := by decide +kernel
 
 /-- **Die Schwellen laufen auseinander:** Bei genau 50 gibt es das Versammlungsrecht, aber keine Servicestelle; bei 49 nichts, ab 51
     beides. -/
@@ -149,6 +152,19 @@ def statistikEnde (jahr : Nat) : Datum := ⟨jahr + 1, 2, if Datum.schaltjahr (j
 theorem statistik_schaltjahr :
     statistikEnde 2027 = ⟨2028, 2, 29⟩ ∧ statistikEnde 2026 = ⟨2027, 2, 28⟩ ∧ statistikEnde 2099 = ⟨2100, 2, 28⟩ := by
   decide +kernel
+
+/-! ## Dokumentation (§ 17 Abs 6) -/
+
+/-- § 17 Abs 6: Ist die Dokumentation am `tag` noch aufzubewahren? Zehn Jahre nach Beendigung des Heimaufenthalts `ende`, der
+    zehnte Jahrestag eingeschlossen (Lesart). `none` für ein Ende vor 2014. -/
+def dokumentationAufzubewahren (ende tag : Datum) : Option Bool :=
+  if Datum.lt ende giltAb then none else some (Datum.le tag (ende.plusJahre 10))
+
+/-- **Zehn Jahre:** Nach einem Ende am 1. März 2026 noch am 1. März 2036, am 2. März nicht mehr. -/
+theorem dokumentation_zehn_jahre :
+    dokumentationAufzubewahren ⟨2026, 3, 1⟩ ⟨2036, 3, 1⟩ = some true ∧
+      dokumentationAufzubewahren ⟨2026, 3, 1⟩ ⟨2036, 3, 2⟩ = some false ∧
+      dokumentationAufzubewahren ⟨2013, 3, 1⟩ ⟨2020, 1, 1⟩ = none := by decide +kernel
 
 /-! ## Vermögen (§ 27) -/
 

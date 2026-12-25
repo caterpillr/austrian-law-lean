@@ -2,10 +2,10 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
-# Tiroler Heim- und Pflegeleistungsgesetz (THPG): Hilfe zur Betreuung und Pflege (§§ 18, 19 Abs 1, 26, 27, 30)
+# Tiroler Heim- und Pflegeleistungsgesetz (THPG): Hilfe zur Betreuung und Pflege (§§ 18, 19, 24 Abs 2, 26, 27, 30)
 
 Fassung: RIS, Landesrecht Tirol, Fassung vom 25. Dezember 2026 (CC BY 4.0). Gesetzesnummer `20000318`. Dokumentnummern:
-§ 18 `LTI40047033`, § 19 `LTI40052219`, § 26 `LTI40051094`, § 27 `LTI40051095`, § 30 `LTI40051097`. Frühere Fassungen:
+§ 18 `LTI40047033`, § 19 `LTI40052219`, § 24 `LTI40051093`, § 26 `LTI40051094`, § 27 `LTI40051095`, § 30 `LTI40051097`. Frühere Fassungen:
 § 26 `LTI40047041`, § 27 `LTI40047042`, § 30 `LTI40047045` (jeweils 1. 1. 2022 bis 31. 8. 2024).
 
 Zitate (wörtlich nach dem RIS-Text):
@@ -24,7 +24,7 @@ Zitate (wörtlich nach dem RIS-Text):
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Annahmen (Lesarten):
-(1) Die Pflegegeldstufe ist `0`, wenn kein Pflegegeld bezogen wird. „Voraussichtlich weniger als sechs Monate“ ist eine Eingabe
+(1) Die Pflegegeldstufe ist `0`, wenn kein Pflegegeld bezogen wird; § 18 Abs 3 verlangt dann bei längerem Bedarf keine Betreuungsbedürftigkeit. „Voraussichtlich weniger als sechs Monate“ ist eine Eingabe
     (`kurz`).
 (2) Die „sechs Monate“ des § 26 Abs 1 enden rechnerisch am gleichen Kalendertag sechs Monate später (§ 902 Abs 2 ABGB als
     Lesart). Ob ein Ende an einem freien Tag rückt, ordnet das THPG nicht an: Zwischen dem rechnerischen und dem verschobenen
@@ -72,14 +72,14 @@ Stand 25. Dezember 2026): keine Treffer zu den §§ 18, 19, 26, 27 und 30.
 
 ## Nicht modelliert
 
-§ 17 (Ziele), § 19 Abs 2 bis 4 (gleichgestellte Personen und Ausnahmen, Katalog von Aufenthaltstiteln), §§ 20 bis 25 (Träger und
+§ 17 (Ziele), die Liste des § 19 Abs 2 (nur als Wertung), § 19 Abs 3 und 4, §§ 20 bis 23 und 25 (Träger und
 Arten), § 29, das Pflegeregress-Verbot nach Bundesrecht (nicht geprüft) sowie das Verfahren. Rückerstattung und Kostenersatz stehen
 in `TirHPG.Kostenersatz`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 19 Abs 1, 26, 27, 30 THPG (Landesrecht Tirol) | `betreuung_oder_pflege`, `antrag_in_frist`, `pflegegeld_freibetrag`, `sperre_stationaer_endet`
+-- Modultabelle: §§ 18, 19, 24 Abs 2, 26, 27, 30 THPG (Landesrecht Tirol) | `betreuung_oder_pflege`, `antrag_in_frist`, `pflegegeld_freibetrag`, `sperre_stationaer_endet`
 
 namespace AustrianLawLean.TirHPG.Hilfeleistung
 
@@ -112,9 +112,9 @@ def fassung2024 : Datum := ⟨2024, 9, 1⟩
 /-! ## Bedürftigkeit (§ 18 Abs 3 und 4) -/
 
 /-- § 18 Abs 3: Betreuungsbedürftig ist, wer altersbedingt der Betreuung bedarf (`bedarfBetreuung`, Wertung) und höchstens
-    Pflegegeld der Stufe 2 bezieht; bei voraussichtlich weniger als sechs Monaten (`kurz`) entfällt das Pflegegelderfordernis. -/
+    Pflegegeld der Stufe 2 bezieht (er muss Pflegegeld beziehen, Stufe 1 oder 2); bei voraussichtlich weniger als sechs Monaten (`kurz`) entfällt das Pflegegelderfordernis. -/
 def betreuungsBedarf (bedarfBetreuung : Wertung) (stufe : Nat) (kurz : Bool) : Wertung :=
-  und bedarfBetreuung (ofBool (kurz || decide (stufe ≤ 2)))
+  und bedarfBetreuung (ofBool (kurz || decide (1 ≤ stufe ∧ stufe ≤ 2)))
 
 /-- § 18 Abs 4: Pflegebedürftig ist, wer wegen Krankheit oder Gebrechen der Pflege bedarf (`bedarfPflege`, Wertung) und
     mindestens Pflegegeld der Stufe 3 bezieht; bei voraussichtlich kurzem Bedarf entfällt das Erfordernis. -/
@@ -125,7 +125,7 @@ def pflegeBedarf (bedarfPflege : Wertung) (stufe : Nat) (kurz : Bool) : Wertung 
     betreuungsbedürftig. -/
 theorem betreuung_oder_pflege (b p : Wertung) (stufe : Nat) :
     betreuungsBedarf b stufe false = .nein ∨ pflegeBedarf p stufe false = .nein := by
-  by_cases h : stufe ≤ 2
+  by_cases h : 1 ≤ stufe ∧ stufe ≤ 2
   · right
     have h3 : ¬ 3 ≤ stufe := by omega
     cases p <;> simp [pflegeBedarf, und, ofBool, h3]
@@ -135,7 +135,8 @@ theorem betreuung_oder_pflege (b p : Wertung) (stufe : Nat) :
 /-- **Beidseitig an der Grenze:** Stufe 2 und 3, kurz und lang. -/
 theorem betreuung_stufen :
     betreuungsBedarf .ja 2 false = .ja ∧ betreuungsBedarf .ja 3 false = .nein ∧ betreuungsBedarf .ja 3 true = .ja ∧
-      pflegeBedarf .ja 2 false = .nein ∧ pflegeBedarf .ja 3 false = .ja ∧ pflegeBedarf .ja 0 true = .ja := by
+      pflegeBedarf .ja 2 false = .nein ∧ pflegeBedarf .ja 3 false = .ja ∧ pflegeBedarf .ja 0 true = .ja ∧
+      betreuungsBedarf .ja 0 false = .nein ∧ betreuungsBedarf .ja 1 false = .ja ∧ betreuungsBedarf .ja 0 true = .ja := by
   decide
 
 /-- § 18 Abs 3 am `stichtag`: `none` vor 2022. -/
@@ -151,22 +152,28 @@ example : pflegebeduerftig ⟨2021, 12, 31⟩ .ja 3 false = none ∧ pflegebedue
 
 /-! ## Persönlicher Anwendungsbereich (§ 19 Abs 1) -/
 
-/-- § 19 Abs 1: Österreichern mit Hauptwohnsitz in Tirol oder, ohne einen Hauptwohnsitz, mit Aufenthalt in Tirol. `hauptwohnsitz`:
-    `none`, wenn die Person keinen Hauptwohnsitz hat; `some true`, wenn er in Tirol liegt. -/
-def persoenlichKreis (oesterreich : Bool) (hauptwohnsitz : Option Bool) (aufenthaltTirol : Bool) : Bool :=
-  oesterreich && (match hauptwohnsitz with | some inTirol => inTirol | none => aufenthaltTirol)
+/-- § 19 Abs 1 und 2: Österreichern mit Hauptwohnsitz in Tirol oder, ohne einen Hauptwohnsitz, mit Aufenthalt in Tirol, und den
+    ihnen Gleichgestellten (`gleichgestellt`, Wertung; die Liste des Abs 2 samt Aufenthaltsrecht prüft das Modell nicht). Ob für
+    Gleichgestellte dieselbe Wohnsitzregel gilt, ist die Lesart des Modells. `hauptwohnsitz`: `none`, wenn die Person keinen
+    Hauptwohnsitz hat; `some true`, wenn er in Tirol liegt. -/
+def persoenlichKreis (oesterreich : Bool) (gleichgestellt : Wertung) (hauptwohnsitz : Option Bool) (aufenthaltTirol : Bool) :
+    Wertung :=
+  und (oder (ofBool oesterreich) gleichgestellt)
+    (ofBool (match hauptwohnsitz with | some inTirol => inTirol | none => aufenthaltTirol))
 
-/-- **Aufenthalt nur ohne Hauptwohnsitz:** Wer den Hauptwohnsitz anderswo hat, ist trotz Aufenthalts in Tirol nicht erfasst. -/
+/-- **Aufenthalt nur ohne Hauptwohnsitz,** und wer nicht Österreicher ist, hängt an der Gleichstellung. -/
 theorem aufenthalt_nur_ohne_hauptwohnsitz :
-    persoenlichKreis true (some false) true = false ∧ persoenlichKreis true none true = true ∧
-      persoenlichKreis true (some true) false = true ∧ persoenlichKreis false (some true) true = false := by decide
+    persoenlichKreis true .nein (some false) true = .nein ∧ persoenlichKreis true .nein none true = .ja ∧
+      persoenlichKreis true .nein (some true) false = .ja ∧ persoenlichKreis false .nein (some true) true = .nein ∧
+      persoenlichKreis false .offen (some true) true = .offen ∧ persoenlichKreis false .ja (some true) true = .ja := by decide
 
-/-- § 19 Abs 1 am `stichtag`: `none` vor 2022. -/
-def persoenlichErfasst (stichtag : Datum) (oesterreich : Bool) (hauptwohnsitz : Option Bool) (aufenthaltTirol : Bool) :
-    Option Bool :=
-  if Datum.lt stichtag giltAb then none else some (persoenlichKreis oesterreich hauptwohnsitz aufenthaltTirol)
+/-- § 19 am `stichtag`: `none` vor 2022. -/
+def persoenlichErfasst (stichtag : Datum) (oesterreich : Bool) (gleichgestellt : Wertung) (hauptwohnsitz : Option Bool)
+    (aufenthaltTirol : Bool) : Option Wertung :=
+  if Datum.lt stichtag giltAb then none else some (persoenlichKreis oesterreich gleichgestellt hauptwohnsitz aufenthaltTirol)
 
-example : persoenlichErfasst ⟨2021, 12, 31⟩ true none true = none ∧ persoenlichErfasst ⟨2022, 1, 1⟩ true none true = some true := by
+example : persoenlichErfasst ⟨2021, 12, 31⟩ true .nein none true = none ∧
+    persoenlichErfasst ⟨2022, 1, 1⟩ true .nein none true = some .ja := by
   decide +kernel
 
 /-! ## Beginn des Anspruchs (§ 26 Abs 1) -/
@@ -223,6 +230,18 @@ theorem vertreter_verlaengert :
       anspruchsBeginn ⟨2026, 3, 2⟩ none ⟨2026, 12, 1⟩ = some .abAntrag := by
   decide +kernel
 
+/-! ## Qualifizierte Kurzzeitpflege (§ 24 Abs 2) -/
+
+/-- § 24 Abs 2: Wie viele Tage qualifizierte Kurzzeitpflege (Übergangspflege) im Kalenderjahr noch möglich sind („bis zu maximal
+    90 Tagen pro Kalenderjahr“), nach `bereits` verbrauchten Tagen. -/
+def uebergangspflegeRest (stichtag : Datum) (bereits : Nat) : Option Nat :=
+  if Datum.lt stichtag giltAb then none else some (90 - bereits)
+
+/-- **Höchstens 90 Tage:** Nach 89 Tagen bleibt einer, ab 90 keiner. -/
+theorem uebergangspflege_hoechstens :
+    uebergangspflegeRest ⟨2026, 1, 1⟩ 0 = some 90 ∧ uebergangspflegeRest ⟨2026, 1, 1⟩ 89 = some 1 ∧
+      uebergangspflegeRest ⟨2026, 1, 1⟩ 90 = some 0 ∧ uebergangspflegeRest ⟨2021, 12, 31⟩ 0 = none := by decide +kernel
+
 /-! ## Mobile Pflege, Kurzzeit- und Tagespflege (§ 26 Abs 2) -/
 
 /-- § 26 Abs 2: Voraussetzung für die Leistungen der §§ 23 bis 25. Bis 31. August 2024 ‚betreuungs- oder pflegebedürftig‘, seit
@@ -254,8 +273,9 @@ example : eigenmittelEinzusetzen ⟨2026, 1, 1⟩ .ambulant = some false ∧
     das Ergebnis ist der anzusetzende Teil in Zehntelcent. -/
 def angesetztRenteZehntel (nettoRente : Nat) : Nat := 10 * nettoRente - 2 * nettoRente
 
-/-- § 27 Abs 2 lit b: Vom ausgezahlten Pflegegeld (in Cent) bleiben 10 vH des Betrags der Stufe 3 (`stufe3`) außer Ansatz, dazu
-    die einbehaltenen Ruhensbeträge (`ruhen`, soweit im Betrag `pflegegeld` enthalten); Ergebnis in Zehntelcent. -/
+/-- § 27 Abs 2 lit b: Vom gebührenden Pflegegeld (in Cent, einschließlich des vom Pflegegeldträger einbehaltenen Teils) bleiben
+    10 vH des Betrags der Stufe 3 (`stufe3`) außer Ansatz, dazu die einbehaltenen Ruhensbeträge (`ruhen`); Ergebnis in
+    Zehntelcent. Wer den bereits gekürzten Auszahlungsbetrag eingibt, setzt `ruhen` auf 0. -/
 def angesetztPflegegeldZehntel (pflegegeld stufe3 ruhen : Nat) : Nat := 10 * pflegegeld - stufe3 - 10 * ruhen
 
 /-- **Freibetrag Pflegegeld:** Er hängt am Betrag der Stufe 3, nicht an der eigenen Stufe: Von 70 000 Cent Pflegegeld bei einem
