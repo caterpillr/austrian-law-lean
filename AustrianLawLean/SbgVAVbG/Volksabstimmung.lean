@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ARG.Feiertage
 import AustrianLawLean.Grundlagen.Fristende
@@ -433,11 +434,13 @@ def fristBeginn (art : Art) (anschlag zustellung : Datum) : Datum :=
 
 /-- § 16 Abs 2 und § 20: ist der Einspruch, der am Tag `einlangen` bei der Behörde ist, rechtzeitig? § 20 Abs 2 rechnet den Postlauf ein, es
     zählt also das Einlangen. Ende an einem Samstag, der kein Feiertag ist: bis zum folgenden Werktag `offen` (Annahme 4). `none`, wenn die Frist vor dem
-    1. September 2008 beginnt. -/
+    1. September 2008 beginnt. Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist die
+    Antwort offen (COVID-19-Hemmung nicht geprüft). -/
 def einspruchRechtzeitig (art : Art) (anschlag zustellung einlangen : Datum) : Option Wertung :=
   let beginn := fristBeginn art anschlag zustellung
   let ende := beginn.plusTage 14
   if !Datum.le geltungsbeginn beginn then none
+  else if GrundverkehrFrist.beruehrt2020 beginn ende then some .offen
   else if Datum.wochentag ende = 5 && !ARG.Feiertage.istFeiertag ende then some (Fristende.rechtzeitigMitOderOhneVerschiebung ende einlangen)
   else some (if Datum.le einlangen ende then .ja else .nein)
 
@@ -455,6 +458,7 @@ theorem einspruch_grenzen :
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 11⟩ ⟨2027, 12, 11⟩ ⟨2027, 12, 27⟩ = some .nein ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2027, 12, 11⟩ ⟨2027, 12, 11⟩ ⟨2027, 12, 28⟩ = some .nein ∧
     einspruchRechtzeitig .gesetzesbeschluss ⟨2008, 8, 31⟩ ⟨2008, 8, 31⟩ ⟨2008, 9, 1⟩ = none ∧
+    einspruchRechtzeitig .gesetzesbeschluss ⟨2020, 3, 16⟩ ⟨2020, 3, 16⟩ ⟨2020, 5, 4⟩ = some .offen ∧
     einspruchsberechtigt .gesetzesbeschluss .landtagspartei = true ∧
     einspruchsberechtigt .gesetzesbeschluss .bevollmaechtigterVertreter = false ∧
     einspruchsberechtigt .volksbegehren .bevollmaechtigterVertreter = true ∧

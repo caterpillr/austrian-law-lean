@@ -158,7 +158,8 @@ def formalErfuellt (e : Erklaerung) : Bool :=
 def besuchOhneAusweis (e : Erklaerung) : Bool :=
   e.besuch && !e.lichtbildausweis && !(!e.persoenlich && e.beglaubigt)
 
-/-- § 7 und § 8: Feststehende Mängel gehen offenen Zweifeln vor. -/
+/-- § 7 und § 8: Feststehende Mängel gehen offenen Zweifeln vor. **Lesart:** Beim Besuch (§ 7 Abs 2a) mit Belegen wird wie beim
+persönlichen Erscheinen gleichzeitig mit der Eintragung bestätigt, obwohl § 8 Abs 2 den Besuch nicht nennt. -/
 def bestaetigung (vorlage : Datum) (e : Erklaerung) : Option Ausgang :=
   if Datum.le geltungsbeginnVerfahren vorlage then
     some (if !formalErfuellt e then .verweigern

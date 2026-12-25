@@ -102,9 +102,9 @@ structure Antrag where
   landesgesetzgebung : Bool
   form : Form
   begruendungImAntragstext : Bool
-  /-- § 18 Abs 4: die Zahl der als Stellvertreter bezeichneten Antragsteller. -/
+  /-- § 18 Abs 4: die Zahl der als Stellvertreter bezeichneten weiteren Antragsteller (ohne den Bevollmächtigten). -/
   stellvertreter : Nat
-  /-- § 18 Abs 4: ein bevollmächtigter Vertreter ist bezeichnet. -/
+  /-- § 18 Abs 4: eines der Antragsteller ist als Bevollmächtigter bezeichnet (eine andere Person zählt nicht). -/
   vertreterBezeichnet : Bool
   /-- § 18 Abs 3 Satz 1: die erforderliche Zahl an Unterstützungen (`SbgVAVbG.Volksbegehren.antragReicht`). -/
   unterstuetzungen : Nat

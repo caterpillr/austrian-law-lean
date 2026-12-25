@@ -83,7 +83,8 @@ def standStrafen : Datum := ⟨2026, 2, 20⟩
 /-! ## Braucht es einen Fischereiaufseher? (§ 20 Abs 1 und 2) -/
 
 /-- § 20 Abs 1 und 2: Muss der Bewirtschafter eine andere Person bestellen? `selbst`: er will die Aufsicht selbst ausüben;
-`geeignet`: er erfüllt die Voraussetzungen nach Abs 3.
+`geeignet`: er erfüllt die Voraussetzungen nach Abs 3. Ob er bei eigener Aufsicht auch eine Bewilligung der Behörde braucht
+(Abs 2 Satz 2: §§ 21 und 22 sinngemäß), prüft die Funktion nicht; `nein` heißt nur, dass er keine andere Person bestellen muss.
 
 @key p20/abs1
 @key p20/abs2 -/
@@ -151,7 +152,7 @@ def bestellbar (bestellung : Datum) (b : Bewerber) : Option Wertung :=
   (verlaesslich bestellung b.vorgeschichte b.geeignet).map fun v =>
     und (ofBool (b.inlaender && b.fischerausweis && decide (18 ≤ Datum.lebensalter b.geburt bestellung))) (und v b.fachlich)
 
-/-- Ohne Staatsbürgerschaft keine Bestellung, auch wenn die Wertungen offen sind. -/
+/-- Ohne Staatsbürgerschaft keine Bestellung, auch wenn die Wertungen offen sind. (Ausgewiesen: entfaltet die Definition.) -/
 theorem bestellbar_kein_inlaender (t : Datum) (b : Bewerber) (h : b.inlaender = false) (hs : Datum.lt t standAufseher = false) :
     bestellbar t b = some nein := by
   simp [bestellbar, verlaesslich, hs, h, und, ofBool]
@@ -175,7 +176,8 @@ structure Betretung where
   ohneAusweis : Bool
   identitaetNichtFeststellbar : Bool
   verdachtFlucht : Wertung
-  verharrtTrotzAbmahnung : Bool
+  /-- § 22 Abs 4 lit c: verharrt trotz Abmahnung in der strafbaren Handlung oder sucht sie zu wiederholen. -/
+  verharrtOderVersuchtWiederholung : Bool
 
 /-- § 22 Abs 4: Darf der Aufseher zum Folgen zur Behörde auffordern? (Befugnis.)
 
@@ -184,15 +186,15 @@ def darfAuffordern (stichtag : Datum) (b : Betretung) : Option Wertung :=
   if Datum.lt stichtag standStrafen then none else some <|
     und (ofBool b.aufFrischerTat)
       (oder (ofBool (b.unbekannt && b.ohneAusweis && b.identitaetNichtFeststellbar))
-        (oder b.verdachtFlucht (ofBool b.verharrtTrotzAbmahnung)))
+        (oder b.verdachtFlucht (ofBool b.verharrtOderVersuchtWiederholung)))
 
 def musterBetretung : Betretung := ⟨true, true, true, false, nein, false⟩
 
 example : darfAuffordern ⟨2026, 6, 1⟩ musterBetretung = some nein ∧
     darfAuffordern ⟨2026, 6, 1⟩ { musterBetretung with identitaetNichtFeststellbar := true } = some ja ∧
     darfAuffordern ⟨2026, 6, 1⟩ { musterBetretung with verdachtFlucht := offen } = some offen ∧
-    darfAuffordern ⟨2026, 6, 1⟩ { musterBetretung with verharrtTrotzAbmahnung := true } = some ja ∧
-    darfAuffordern ⟨2026, 6, 1⟩ { musterBetretung with aufFrischerTat := false, verharrtTrotzAbmahnung := true } = some nein ∧
+    darfAuffordern ⟨2026, 6, 1⟩ { musterBetretung with verharrtOderVersuchtWiederholung := true } = some ja ∧
+    darfAuffordern ⟨2026, 6, 1⟩ { musterBetretung with aufFrischerTat := false, verharrtOderVersuchtWiederholung := true } = some nein ∧
     darfAuffordern ⟨2026, 2, 19⟩ musterBetretung = none := by decide
 
 /-! ## Strafen (§ 30) -/
@@ -213,7 +215,7 @@ def hoechststrafe (tattag : Datum) (gerichtlich : Bool) (lit : Litera) : Option 
     | .l | .m => some 1000
     | _ => some 5000
 
-/-- Keine Höchststrafe des § 30 übersteigt 5 000 Euro. -/
+/-- Keine Höchststrafe des § 30 übersteigt 5 000 Euro. (Ausgewiesen: entfaltet die Definition.) -/
 theorem hoechststrafe_hoechstens (d : Datum) (g : Bool) (lit : Litera) (h : Nat) (e : hoechststrafe d g lit = some h) : h ≤ 5000 := by
   unfold hoechststrafe at e
   split at e

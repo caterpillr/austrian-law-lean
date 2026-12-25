@@ -40,7 +40,8 @@ Abgefragt am 25. Dezember 2026 im RIS beim Verfassungsgerichtshof, beim Verwaltu
 **Annahmen (Lesarten):**
 (1) „vorliegt … im Sinne des Art. 31 Abs. 2 K-LVG“: mindestens 7 500 gültige Eintragungen einschließlich der Unterstützungserklärungen.
 (2) Alterklärungen nach § 22 Abs 4 kommen zu den vermerkten Unterstützungen hinzu; ob auch eine Person doppelt zählt, wenn sie alt und neu
-erklärt hat, sagt der Text nicht und ist nicht gerechnet: `gesamtzahl` nimmt die Alterklärungen nur als Zahl der Personen ohne neue Erklärung.
+erklärt hat, sagt der Text nicht und ist nicht gerechnet: `gesamtzahl` nimmt die Alterklärungen nur als Zahl der Personen ohne neue Erklärung
+und ohne Eintragung.
 
 ## Nicht modelliert
 
@@ -62,7 +63,7 @@ open AustrianLawLean.KtnVbegG.Volksbegehren
 def personenzahl (unterstuetzer eingetragene : List Nat) : Nat :=
   (unterstuetzer ++ eingetragene).eraseDups.length
 
-/-- § 22 Abs 4: mit den Alterklärungen (Personen ohne neue Erklärung). -/
+/-- § 22 Abs 4: mit den Alterklärungen (Personen ohne neue Erklärung und ohne Eintragung). -/
 def gesamtzahl (unterstuetzer eingetragene : List Nat) (alterklaerungen : Nat) : Nat :=
   personenzahl unterstuetzer eingetragene + alterklaerungen
 

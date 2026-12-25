@@ -185,7 +185,7 @@ def bestellbar (tag : Datum) (b : Bewerber) : Option Wertung :=
 
 def musterBewerber : Bewerber := ⟨true, true, ja, false, 0, 0, ja, ja⟩
 
-/-- Drei nicht getilgte Bestrafungen schließen aus. -/
+/-- Drei nicht getilgte Bestrafungen schließen aus. (Ausgewiesen: entfaltet die Definition.) -/
 theorem dreimal_nicht_getilgt (b : Bewerber) (h : 3 ≤ b.umweltStrafen) : vertrauenswuerdig b = nein := by
   simp [vertrauenswuerdig, h]
 
@@ -231,14 +231,18 @@ example : kenntnisseNachgewiesen ⟨2026, 1, 1⟩ true false true = some ja ∧
 def bescheinigungAktuell (ausgestellt ansuchen : Datum) : Option Bool :=
   if Datum.lt ansuchen standNeu then none else some (Datum.le ansuchen (Datum.plusMonate ausgestellt 3))
 
-/-- § 57c Abs 6: Ist die Wiederholung am `neu` zulässig (frühestens drei Monate nach dem letzten Antritt)?
+/-- § 57c Abs 6: Ist die Wiederholung am `neu` zulässig (frühestens nach drei Monaten)? Am Tag, an dem die drei Monate
+(§ 32 Abs 2 AVG) enden, ist es offen.
 
 @key p57c/abs6 -/
-def wiederholungZulaessig (letzterAntritt neu : Datum) : Option Bool :=
-  if Datum.lt letzterAntritt standNeu then none else some (Datum.le (Datum.plusMonate letzterAntritt 3) neu)
+def wiederholungZulaessig (letzterAntritt neu : Datum) : Option Wertung :=
+  if Datum.lt letzterAntritt standNeu then none
+  else if neu = Datum.plusMonate letzterAntritt 3 then some offen
+  else some (ofBool (Datum.lt (Datum.plusMonate letzterAntritt 3) neu))
 
 example : bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ bescheinigungAktuell ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false ∧
-    wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some true ∧ wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = some false := by
+    wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = some offen ∧ wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = some nein ∧
+    wiederholungZulaessig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some ja := by
   decide
 
 /-! ## Strafen (§ 64) -/
@@ -259,7 +263,7 @@ structure Tat where
 def hoechststrafe (tattag : Datum) (t : Tat) : Option Nat :=
   if Datum.lt tattag standNeu || t.gerichtlich then none else some (if t.erschwerend then 2100 else 1400)
 
-/-- Nie mehr als 2 100 Euro. -/
+/-- Nie mehr als 2 100 Euro. (Ausgewiesen: entfaltet die Definition.) -/
 theorem strafrahmen_hoechstens (d : Datum) (t : Tat) (h : Nat) (e : hoechststrafe d t = some h) : h ≤ 2100 := by
   unfold hoechststrafe at e
   split at e

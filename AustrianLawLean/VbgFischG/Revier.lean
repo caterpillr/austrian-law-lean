@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.GesbRAufloesung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -47,7 +48,8 @@ mit `none`.
 * **Vorlage einen Monat vor Beginn:** Der letzte Tag ist der Beginn minus ein Monat (`GesbR.minusMonate`, Klemmregel) oder, vom
   Ablauf des Vortags gerechnet, der Tag davor; dazwischen ist es offen. Fällt ein so gerechneter Tag auf einen nach § 33 Abs 2 AVG
   freien Tag, reicht die offene Spanne bis zum vorangehenden Werktag (`Fristfunktion.rueckwaertsBehoerde`).
-* **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht berücksichtigt; für Fristen in dieser Zeit gelten die Antworten nicht.
+* **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht gerechnet. Berührt eine Frist die Zeit vom 22. März bis
+  30. April 2020, antworten die Fristfunktionen mit `none` (bei rückwärts gerechneten Fristen: wenn ihr letzter Tag darin liegt).
 * **Beanstandung innerhalb eines Monats:** Die Frist der Behörde beginnt mit der Vorlage und endet nach § 32 Abs 2, § 33 Abs 2 AVG.
 * **Tod eines Mitpächters:** Sind weitere Mitpächter da, ist sein Tod als „Ausscheiden“ nach Abs 2 gelesen, sodass das Pachtverhältnis
   nicht erlischt; ebenso der Verlust der Pachtfähigkeit.
@@ -180,17 +182,19 @@ letzten Tag offen.
 
 @key p8/abs4/satz1 -/
 def vorlageRechtzeitig (k : Fristkalender) (vorlage beginn : Datum) : Option Wertung :=
-  if Datum.lt vorlage inKraft || Datum.lt beginn inKraft then none else
+  if Datum.lt vorlage inKraft || Datum.lt beginn inKraft
+      || GrundverkehrFrist.beruehrt2020 (minusMonate beginn 1) (minusMonate beginn 1) then none else
     let t := Datum.toTag (minusMonate beginn 1)
     some ((Ende.aus (Fristfunktion.rueckwaertsBehoerde.ende k (t - 1)).frueh
       (Fristfunktion.rueckwaertsBehoerde.ende k t).spaet).rechtzeitig (Datum.toTag vorlage))
 
-/-- Beginn am 1. Jänner 2027: bis 30. November 2026 sicher rechtzeitig, am 1. Dezember offen. Vor dem 1. Februar 2027 fällt der
-letzte Tag (1. Jänner) auf einen Feiertag. -/
+/-- Beginn am 1. Jänner 2027: bis 30. November 2026 sicher rechtzeitig, am 1. Dezember offen. Bei Beginn am 1. Februar 2027 fällt
+der letzte Tag (1. Jänner) auf einen Feiertag. -/
 example : vorlageRechtzeitig kalender2026 ⟨2026, 11, 30⟩ ⟨2027, 1, 1⟩ = some ja ∧
     vorlageRechtzeitig kalender2026 ⟨2026, 12, 1⟩ ⟨2027, 1, 1⟩ = some offen ∧
     vorlageRechtzeitig kalender2026 ⟨2026, 12, 2⟩ ⟨2027, 1, 1⟩ = some nein ∧
-    vorlageRechtzeitig kalender2026 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some offen := by decide +kernel
+    vorlageRechtzeitig kalender2026 ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = some offen ∧
+    vorlageRechtzeitig kalender2026 ⟨2020, 3, 2⟩ ⟨2020, 5, 1⟩ = none := by decide +kernel
 
 /-- § 8 Abs 4 Satz 2: Wird der vorgelegte Vertrag mit dem vereinbarten Zeitpunkt wirksam? `beanstandet` ist der Tag der
 Beanstandung (`none`: keine), `behoben` sagt, ob die Gründe in der gesetzten Frist behoben wurden. Eine Beanstandung nach Ablauf des
@@ -199,19 +203,24 @@ Monats zählt nicht. Die Frist der Behörde endet nach § 33 Abs 2 AVG am nächs
 @key p8/abs4/satz2
 @key p8/abs4/satz3 -/
 def vertragWirksam (k : Fristkalender) (vorlage : Datum) (beanstandet : Option Datum) (behoben : Bool) : Option Wertung :=
-  if Datum.lt vorlage inKraft || beanstandet.any (fun b => Datum.lt b vorlage) then none else some <|
+  if Datum.lt vorlage inKraft || beanstandet.any (fun b => Datum.lt b vorlage)
+      || GrundverkehrFrist.beruehrt2020 vorlage (Datum.plusMonate vorlage 1) then none else some <|
     match beanstandet with
     | none => ja
     | some b =>
       oder (ofBool behoben)
         (nicht ((Regel.avg33.ende k (Datum.toTag (Datum.plusMonate vorlage 1))).rechtzeitig (Datum.toTag b)))
 
-/-- Ohne Beanstandung ist der Vertrag im Modell wirksam, auch wenn er nicht behoben werden musste. -/
-theorem wirksam_ohne_beanstandung (k : Fristkalender) (vorlage : Datum) (h : Datum.lt vorlage inKraft = false) (b : Bool) :
+/-- Ohne Beanstandung ist der Vertrag im Modell wirksam (ausgewiesen: entfaltet die Definition). -/
+theorem wirksam_ohne_beanstandung (k : Fristkalender) (vorlage : Datum) (h : Datum.lt vorlage inKraft = false)
+    (hc : GrundverkehrFrist.beruehrt2020 vorlage (Datum.plusMonate vorlage 1) = false) (b : Bool) :
     vertragWirksam k vorlage none b = some ja := by
-  simp [vertragWirksam, h]
+  simp [vertragWirksam, h, hc]
 
 example : vertragWirksam kalender2026 ⟨2026, 10, 1⟩ none false = some ja := by decide +kernel
+
+/-- Frühjahr 2020: keine Antwort. -/
+example : vertragWirksam kalender2026 ⟨2020, 3, 2⟩ (some ⟨2020, 4, 20⟩) false = none := by decide +kernel
 
 /-- Vorgelegt am Freitag, 2. Oktober 2026: Der Monat endet am 2. November 2026. Eine Beanstandung an diesem Tag hindert, einen Tag
 später nicht; behobene Gründe schaden nicht. -/

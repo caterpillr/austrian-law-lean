@@ -77,7 +77,7 @@ structure Anmeldung where
   vertreterWahlberechtigt : Bool
   /-- § 3 Abs 3: Begründung samt allfälliger Unterlagen angeschlossen. -/
   begruendung : Bool
-  /-- § 3 Abs 6: Betrag, der bar erlegt wurde, in Cent. -/
+  /-- § 3 Abs 6: Betrag, der gleichzeitig mit der Anmeldung bar erlegt wurde, in Cent. -/
   erlegtCent : Nat
 
 /-- § 3 Abs 2 Z 2: eine Kurzbezeichnung mit höchstens drei Worten. -/
@@ -139,10 +139,14 @@ def letzterTagAntrag (anmeldung : Datum) : Datum := ⟨anmeldung.jahr + 1, 12, 3
 
 /-- § 4 Abs 7: Ist die Registrierung zu löschen? Ohne rechtzeitigen Antrag nach Ablauf des 31. Dezember des Folgejahres, oder wenn der
     Antrag unanfechtbar abgewiesen ist. `antrag` ist der Tag des Einleitungsantrags, falls gestellt. Ist der 31. Dezember ein freier Tag, ist
-    bis zum nächsten Werktag `offen` (§ 33 Abs 2 AVG, Lesart). Anmeldungen vor dem 1. Juli 2025 sind `offen`. -/
-def loeschung (anmeldung : Datum) (antrag : Option Datum) (abweisungUnanfechtbar : Bool) (heute : Datum) : Wertung :=
+    bis zum nächsten Werktag `offen` (§ 33 Abs 2 AVG, Lesart). Anmeldungen vor dem 1. Juli 2025 sind `offen`. Eine zurückgezogene
+    Anmeldung ist zu streichen (§ 4 Abs 6); was nach Rücknahme des Antrags (§ 5 Abs 4) gilt, sagt der Text nicht (`offen`). -/
+def loeschung (anmeldung : Datum) (anmeldungZurueckgezogen : Bool) (antrag : Option Datum)
+    (antragZurueckgezogen abweisungUnanfechtbar : Bool) (heute : Datum) : Wertung :=
   let verspaetet := (Fristende.rechtzeitigMitOderOhneVerschiebung (letzterTagAntrag anmeldung) (antrag.getD heute)).nicht
   if !Datum.le geltungsbeginn anmeldung then .offen
+  else if anmeldungZurueckgezogen then .ja
+  else if antragZurueckgezogen then .offen
   else match antrag with
     | none => verspaetet
     | some _ => if abweisungUnanfechtbar then .ja else verspaetet
@@ -150,14 +154,16 @@ def loeschung (anmeldung : Datum) (antrag : Option Datum) (abweisungUnanfechtbar
 /-- Anmeldung 2027: der 31. Dezember 2028 ist ein Sonntag, der 1. Jänner 2029 ein Feiertag: bis zum 2. Jänner 2029 ist `offen`, ab dem 3. ist
     ohne Antrag zu löschen. Anmeldung 2028 (31. Dezember 2029, ein Montag): ab dem 1. Jänner 2030 zu löschen. -/
 theorem loeschung_grenze :
-    loeschung ⟨2027, 1, 4⟩ none false ⟨2028, 12, 31⟩ = .nein ∧
-    loeschung ⟨2027, 1, 4⟩ none false ⟨2029, 1, 2⟩ = .offen ∧
-    loeschung ⟨2027, 1, 4⟩ none false ⟨2029, 1, 3⟩ = .ja ∧
-    loeschung ⟨2027, 12, 30⟩ none false ⟨2028, 12, 31⟩ = .nein ∧
-    loeschung ⟨2028, 1, 4⟩ none false ⟨2029, 12, 31⟩ = .nein ∧ loeschung ⟨2028, 1, 4⟩ none false ⟨2030, 1, 1⟩ = .ja ∧
-    loeschung ⟨2027, 1, 4⟩ (some ⟨2028, 12, 31⟩) false ⟨2029, 6, 1⟩ = .nein ∧
-    loeschung ⟨2027, 1, 4⟩ (some ⟨2027, 6, 1⟩) true ⟨2027, 7, 1⟩ = .ja ∧
-    loeschung ⟨2025, 6, 30⟩ none false ⟨2027, 1, 1⟩ = .offen := by
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2028, 12, 31⟩ = .nein ∧
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2029, 1, 2⟩ = .offen ∧
+    loeschung ⟨2027, 1, 4⟩ false none false false ⟨2029, 1, 3⟩ = .ja ∧
+    loeschung ⟨2027, 12, 30⟩ false none false false ⟨2028, 12, 31⟩ = .nein ∧
+    loeschung ⟨2028, 1, 4⟩ false none false false ⟨2029, 12, 31⟩ = .nein ∧ loeschung ⟨2028, 1, 4⟩ false none false false ⟨2030, 1, 1⟩ = .ja ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2028, 12, 31⟩) false false ⟨2029, 6, 1⟩ = .nein ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 6, 1⟩) false true ⟨2027, 7, 1⟩ = .ja ∧
+    loeschung ⟨2025, 6, 30⟩ false none false false ⟨2027, 1, 1⟩ = .offen ∧
+    loeschung ⟨2027, 1, 4⟩ true none false false ⟨2027, 3, 1⟩ = .ja ∧
+    loeschung ⟨2027, 1, 4⟩ false (some ⟨2027, 6, 1⟩) true false ⟨2027, 7, 1⟩ = .offen := by
   decide +kernel
 
 /-- Die Rücknahme der Anmeldung endet mit dem Antrag, die des Antrags mit der Entscheidung. -/

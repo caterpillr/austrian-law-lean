@@ -73,7 +73,7 @@ Nein. Sie gilt dreißig Tage ab Ausfolgung (§ 29 Abs 2). -/
 theorem frage_wien_gastkarte : gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 7, 15⟩ = some nein := by decide +kernel
 
 open AustrianLawLean.WrFischG.Aufsicht in
-/-- **Frage:** Gilt dieselbe Gastkarte noch am 1. Juli 2026, dem dreißigsten Tag nach der Ausfolgung? **Antwort:** Offen. Zählt
+/-- **Frage:** Gilt in Wien dieselbe Gastkarte noch am 1. Juli 2026, dem dreißigsten Tag nach der Ausfolgung? **Antwort:** Offen. Zählt
 der Tag der Ausfolgung mit, ist sie abgelaufen, sonst gilt sie noch. -/
 theorem frage_wien_gastkarte_grenze : gastkarteGilt ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = some offen := by decide +kernel
 

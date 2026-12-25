@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.GesbRAufloesung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -45,13 +46,16 @@ antworten die Funktionen mit `none`.
   Pachtende: diesen Tag minus die Monate (`GesbR.minusMonate`, Klemmregel), davon der Vortag. Bei Pachtende am 30. Juni ist der letzte
   Tag für drei Monate der 31. März. Fällt er auf einen freien Tag, ist zwischen ihm und dem vorangehenden Tag offen
   (`Fristfunktion.rueckwaertsBehoerde`).
+* **Randfall:** Bei Pachtende 30. Mai oder 30. Dezember liegen wegen der Klemmregel Tage (etwa der 28. Februar), die plus drei
+  Monate noch vor dem Ablauf liegen; das Modell zählt sie nach der genannten Rechnung als verspätet.
 * **Letztes Pachtjahr:** die zwölf Monate bis zum Pachtende; früher gestellt wirkt das Begehren nicht.
 * **„eines bereits zehn Jahre dauernden Pachtvertrages“ (§ 17 Abs 1):** Gemeint sein kann die vereinbarte Vertragsdauer oder die beim
   Einlangen verstrichene Zeit. Beide sind Eingaben; gehen sie auseinander, ist das Ergebnis offen.
 * **§ 13 Abs 1, „Ausnahmen hievon“:** Sicher erfasst sie die Mindestdauer. Ob sie auch die Teilung oder Sonderung erlaubt, ist offen.
 * **§ 13 Abs 3 bei Veränderungen:** Satz 1 setzt voraus, dass keine eingetreten sind; Satz 2 ordnet eine Neufestsetzung des Zinses an.
   Ob der Vertrag dann mit neuem Zins weiterläuft, ist offen.
-* **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht berücksichtigt; für Fristen in dieser Zeit gelten die Antworten nicht.
+* **COVID-19:** Die Fristenunterbrechung des Jahres 2020 ist nicht gerechnet. Berührt eine Frist die Zeit vom 22. März bis
+  30. April 2020, antworten die Fristfunktionen mit `none` (bei rückwärts gerechneten Fristen: wenn ihr letzter Tag darin liegt).
 
 ## Rechtsprechung
 
@@ -97,6 +101,9 @@ def giltAb13 : Datum := ⟨2019, 6, 29⟩
 def giltAb17 : Datum := ⟨2014, 1, 1⟩
 def giltAb18 : Datum := ⟨2014, 4, 16⟩
 
+/-- Liegt der Zeitraum von `von` bis `bis` ganz oder teilweise im Frühjahr 2020 (22. März bis 30. April)? -/
+def covidBeruehrt (von bis : Datum) : Bool := GrundverkehrFrist.beruehrt2020 von bis
+
 /-! ## Eigenreviere (§ 13) -/
 
 /-- § 13 Abs 1 Satz 1 und 2: Darf ein Eigenrevier zu diesen Bedingungen verpachtet werden? `ungeteilt` (ohne Sonderung der
@@ -118,7 +125,8 @@ theorem mindestdauer_laenger :
 
 @key p13/abs1/satz3 -/
 def ansuchenEnde (k : Fristkalender) (abschluss : Datum) : Option Ende :=
-  if Datum.lt abschluss giltAb13 then none else some (Regel.avg33.ende k (Datum.toTag (Datum.plusTage abschluss 28)))
+  if Datum.lt abschluss giltAb13 || covidBeruehrt abschluss (Datum.plusTage abschluss 28) then none
+  else some (Regel.avg33.ende k (Datum.toTag (Datum.plusTage abschluss 28)))
 
 /-- Abschluss am 7. April 2026: 5. Mai 2026. Abschluss am 27. November 2026: das rechnerische Ende ist der 25. Dezember 2026,
 die Frist endet am 28. Dezember 2026. -/
@@ -180,6 +188,7 @@ Frist einlangt.
 @key p17/abs1 -/
 def begehrenRechtzeitig (k : Fristkalender) (vertragsMonate verstrichenMonate : Nat) (eingang pachtende : Datum) : Option Wertung :=
   if Datum.lt eingang giltAb17 || Datum.lt pachtende giltAb17 then none else
+    if covidBeruehrt (Datum.ofTag (letzterTagVorAblauf pachtende 3)) (Datum.ofTag (letzterTagVorAblauf pachtende 3)) then none else
     some (und (zehnJahre vertragsMonate verstrichenMonate)
       (und (ofBool (Datum.le (minusMonate (Datum.plusTage pachtende 1) 12) eingang))
         ((Fristfunktion.rueckwaertsBehoerde.ende k (letzterTagVorAblauf pachtende 3)).rechtzeitig (Datum.toTag eingang))))
@@ -204,6 +213,7 @@ example : begehrenRechtzeitig kalender2026 144 141 ⟨2027, 3, 31⟩ ⟨2027, 6,
 @key p19 -/
 def ausscheidungsantragRechtzeitig (k : Fristkalender) (antrag pachtende : Datum) : Option Wertung :=
   if Datum.lt antrag giltAb17 || Datum.lt pachtende giltAb17 then none else
+    if covidBeruehrt (Datum.ofTag (letzterTagVorAblauf pachtende 6)) (Datum.ofTag (letzterTagVorAblauf pachtende 6)) then none else
     some ((Fristfunktion.rueckwaertsBehoerde.ende k (letzterTagVorAblauf pachtende 6)).rechtzeitig (Datum.toTag antrag))
 
 /-- Pachtende am 31. Dezember 2027: letzter Tag ist der 30. Juni 2027. Bei Pachtende am 27. Dezember 2026 wäre es der 27. Juni 2026,
@@ -226,7 +236,8 @@ Verschieberegel.
 
 @key p18/t1/satz1-3 -/
 def erlagEnde (k : Fristkalender) (r : Regel) (rechtskraft : Datum) : Option Ende :=
-  if Datum.lt rechtskraft giltAb18 then none else some (r.ende k (Datum.toTag (Datum.plusTage rechtskraft 14)))
+  if Datum.lt rechtskraft giltAb18 || covidBeruehrt rechtskraft (Datum.plusTage rechtskraft 14) then none
+  else some (r.ende k (Datum.toTag (Datum.plusTage rechtskraft 14)))
 
 /-- § 18 Satz 4: Sinkt der Betrag unter den einjährigen Pachtzins, ist er binnen zwei Wochen „auf die ursprüngliche Höhe“ zu
 ergänzen; der zu erlegende Betrag in Cent.
@@ -275,11 +286,15 @@ def binnenDreiMonaten (k : Fristkalender) (beginn erklaert : Datum) : Wertung :=
   (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate beginn 3))).rechtzeitig (Datum.toTag erklaert)
 
 /-- § 20 Abs 3 am Tag `heute`. Erklärungen und Einantwortung nach `heute` zählen noch nicht. Die Pacht erlischt erst mit Ablauf der
-jeweiligen Frist von drei Monaten. `none`: vor 2014, vor dem Tod oder wenn es auf die offene Wertung ankommt.
+jeweiligen Frist von drei Monaten. `none`: vor 2014, vor dem Tod, wenn eine Frist das Frühjahr 2020 berührt, wenn die Erben schon
+vor der Einantwortung erklärt haben (§ 20 Abs 3 verlangt die Erklärung „nach rechtskräftiger Einantwortung“; ob eine frühere wirkt,
+sagt der Text nicht) oder wenn es auf die offene Wertung ankommt.
 
 @key p20/abs3 -/
 def nachfolge (k : Fristkalender) (f : Todesfall) (heute : Datum) : Option Nachfolge :=
-  if Datum.lt f.tod giltAb17 || Datum.lt heute f.tod then none else
+  if Datum.lt f.tod giltAb17 || Datum.lt heute f.tod || covidBeruehrt f.tod (Datum.plusMonate f.tod 3)
+      || f.einantwortung.any (fun e => covidBeruehrt e (Datum.plusMonate e 3)) then none
+  else if f.erbenErklaert.any (fun d => f.einantwortung.any (fun e => Datum.lt d e && Datum.le e heute)) then none else
     let fristLaeuft (beginn : Datum) : Option Nachfolge :=
       if Datum.toTag heute ≤ (Regel.avg33.ende k (Datum.toTag (Datum.plusMonate beginn 3))).spaet then some .vorlaeufig
       else some .erloschen
@@ -323,15 +338,21 @@ example : erlischtMitUntergang ⟨2026, 1, 1⟩ true true = some true ∧ erlisc
 
 /-! ## Pachtzinsanteil (§ 21 Abs 4) -/
 
-/-- § 21 Abs 4: Ist das Verlangen nach dem Pachtzinsanteil rechtzeitig (sechs Monate ab dem Fälligkeitstermin)?
+/-- § 21 Abs 4: Ist das Verlangen nach dem Pachtzinsanteil rechtzeitig (sechs Monate ab dem Fälligkeitstermin)? Ein Verlangen vor der Fälligkeit ist offen;
+`none`, wenn die Frist das Frühjahr 2020 berührt.
 
 @key p21/abs4 -/
 def anteilVerlangenRechtzeitig (k : Fristkalender) (r : Regel) (faellig verlangt : Datum) : Option Wertung :=
-  if Datum.lt faellig giltAb18 || Datum.lt verlangt giltAb18 then none else
+  if Datum.lt faellig giltAb18 || Datum.lt verlangt giltAb18 || covidBeruehrt faellig (Datum.plusMonate faellig 6) then none else
+    if Datum.lt verlangt faellig then some offen else
     some ((r.ende k (Datum.toTag (Datum.plusMonate faellig 6))).rechtzeitig (Datum.toTag verlangt))
 
 /-- Fällig am 1. März 2026: Der 1. September 2026 ist der letzte Tag. -/
 example : anteilVerlangenRechtzeitig kalender2026 .avg33 ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some ja ∧
-    anteilVerlangenRechtzeitig kalender2026 .avg33 ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = some nein := by decide +kernel
+    anteilVerlangenRechtzeitig kalender2026 .avg33 ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ = some nein ∧
+    anteilVerlangenRechtzeitig kalender2026 .avg33 ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ = some offen ∧
+    anteilVerlangenRechtzeitig kalender2026 .avg33 ⟨2019, 10, 1⟩ ⟨2020, 4, 15⟩ = none ∧
+    nachfolge kalender2026 ⟨⟨2020, 1, 15⟩, none, none, none, nein⟩ ⟨2020, 6, 1⟩ = none ∧
+    nachfolge kalender2026 { musterTod with erbenErklaert := some ⟨2026, 6, 1⟩ } ⟨2026, 10, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.WrFischG.Pacht
