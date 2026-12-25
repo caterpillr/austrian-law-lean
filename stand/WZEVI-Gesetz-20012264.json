@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20012264",
+  "indizes": [
+    "56/04 Sonstiges Öffentliche Wirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "WZEVI-Gesetz",
+      "gesetzesnummer": "20012264",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40269681",
+      "hash": "sha256:ac86599d3e31333ffa4a11148e6ab6773d123c8e16e8e67dc268c3c6c4f9b061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    }
+  ]
+}
