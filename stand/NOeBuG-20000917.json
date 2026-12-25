@@ -55,11 +55,82 @@
       "nummer": "10",
       "dokumentnummer": "LNO40009132",
       "dateien": [
-        "AustrianLawLean/NOeBuG/Ausschank.lean"
+        "AustrianLawLean/NOeBuG/Ausschank.lean",
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
       ],
       "hash": "sha256:aaa59596cf8f62915e8223b595533f903dd79facce40c13117c88a15821c6dae",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "NOeBuG",
+      "gesetzesnummer": "20000917",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40009125",
+      "hash": "sha256:8b49c1d2a076e9bedf3b6ba7c53a39f0b7a3b91cd12d33fde0fa6549760b6874",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "gesetzesnummer": "20000917",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40009126",
+      "hash": "sha256:a56658481a2b049a977ceb1adb295e9d94567f8fd2c451eaaca8a91b729fb850",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "gesetzesnummer": "20000917",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40009127",
+      "hash": "sha256:9f150e38a41165e7fd2d2c1e902311bc18dad573523a20660ff20668a3604bb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "gesetzesnummer": "20000917",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40009133",
+      "hash": "sha256:76b4ccd32d7a2c9d342fc7766e1a7b98b8cd59ed8d4a427d0ffb23a113e124a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "gesetzesnummer": "20000917",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LNO40009135",
+      "hash": "sha256:60cbb9096201cfad50025d0ead0692845084f05e58025da752e0927df7aecc5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Betrieb.lean"
+      ]
     }
   ]
 }

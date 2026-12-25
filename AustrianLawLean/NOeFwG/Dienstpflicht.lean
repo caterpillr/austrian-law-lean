@@ -24,7 +24,7 @@ Ausschließungsgründe sind Tatsachen, die das Modell nicht erhebt.
 
 * Reservemitgliedschaft (§ 40 Abs 3, eigener Satz): Die Heranziehung von Reservemitgliedern zu Diensten ist mit ihrer
   Zustimmung möglich. Nicht modelliert.
-* Ausschluss nach § 76 NÖ FG 2015: nicht modelliert.
+* Der Ausschluss nach § 76 NÖ FG 2015 steht in `NOeFwG.Mitglieder`.
 
 ## Rechtsprechung
 

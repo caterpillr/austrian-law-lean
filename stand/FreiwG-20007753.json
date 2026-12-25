@@ -27,7 +27,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FreiwG/Dienste.lean"
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Organisation.lean"
       ]
     },
     {
@@ -134,8 +135,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
         "AustrianLawLean/FreiwG/Dienste.lean",
-        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+        "AustrianLawLean/FreiwG/Fahrtkosten.lean"
       ]
     },
     {
@@ -174,7 +176,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean",
         "AustrianLawLean/FreiwG/Traeger.lean"
+      ],
+      "historisch": [
+        "NOR40137452"
       ]
     },
     {
@@ -236,7 +242,8 @@
         "AustrianLawLean/FLAG/Freiwilligendienst.lean"
       ],
       "historisch": [
-        "NOR40137458"
+        "NOR40137458",
+        "NOR40222456"
       ],
       "notiz": "NOR40137458: Fassung vom 31.12.2012 (§ 27 Z 1: Gedenkdienst im In- und Ausland), zitiert in FLAG/Freiwilligendienst.lean und ZDG/Freiwilligendienst.lean"
     },
@@ -251,7 +258,242 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Geltung.lean",
         "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ],
+      "historisch": [
+        "NOR40235898"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40254759",
+      "hash": "sha256:4294a8d1db2ce0591d3a8f8b4b482db8bd3e72a103fa533089287af7684d039d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean"
+      ],
+      "historisch": [
+        "NOR40137434"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280199",
+      "hash": "sha256:c4bc43c348bf6b678d625d4d237f6466dfa4189f934cfc462c5272f93792a3d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean"
+      ],
+      "historisch": [
+        "NOR40254760",
+        "NOR40137435"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40254796",
+      "hash": "sha256:64045886dd468a1607be48a2b0a385eb1b45843f2fd7712061332efa655c8f5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40254797",
+      "hash": "sha256:b5b8cf1f1e4a7f20cd1a212f9ccb3b88df9f96c02178f3033c382cda31c69b83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40254800",
+      "hash": "sha256:9fe6ad42ece7cdf4050f46a9fa4921a9651e61ddeb2c9c98582785c0df9cb90f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean"
+      ],
+      "historisch": [
+        "NOR40176582",
+        "NOR40198301",
+        "NOR40222457",
+        "NOR40254780"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40254781",
+      "hash": "sha256:b8a0fc489afd0048009a328c84a956e79ba4f6104af161ec0eacc5716e9e5e8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Rat.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40254783",
+      "hash": "sha256:1b13c8c51193190a470b0d23aabaf2d5b5171a49b95734213b8f7d65eabaad0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Rat.lean"
+      ],
+      "historisch": [
+        "NOR40198302"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40254784",
+      "hash": "sha256:bba5c87ab2ccbc5088d298c73a849e723845f3083b24c5a5e460101f84395450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Rat.lean"
+      ],
+      "historisch": [
+        "NOR40137463"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40137464",
+      "hash": "sha256:4de44b2fefdab065832a41a0c94f18b5d04e503d5c19d5a6bda4ec77eb4deedf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Rat.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40137465",
+      "hash": "sha256:3d1c45c27cc6c43c4dc1cbd13e30052e0e15287b8796e0fbbc8eebbc78f0a2ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Rat.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40254786",
+      "hash": "sha256:e11fb50d4c5a55766dc6cc7c55b519c757c952ea2b3f9e366448e5db00186b9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Fonds.lean"
+      ],
+      "historisch": [
+        "NOR40222975"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40254787",
+      "hash": "sha256:e3404f6ae1172e526842936bd868af3f54cc949291fde09150d30d7669e5f93a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Fonds.lean"
+      ],
+      "historisch": [
+        "NOR40137468"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40254788",
+      "hash": "sha256:c9dd5da9089f23bb42149d54dcb6492cd2a2b4bb6c4f5ffdc1649b9482b06ade",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Fonds.lean"
+      ],
+      "historisch": [
+        "NOR40137469"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40254789",
+      "hash": "sha256:b7367712e5ab0b1a3809db69d0cdd8004cbb7e858f77da2add75afaf9c7f4268",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Fonds.lean"
+      ],
+      "historisch": [
+        "NOR40137470"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40254791",
+      "hash": "sha256:edd71de9dad870c403b06033b38c152cd068f1d37870186c38aaf8f7863955d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Organisation.lean",
+        "AustrianLawLean/FreiwG/Fonds.lean"
+      ],
+      "historisch": [
+        "NOR40222976",
+        "NOR40137472"
       ]
     }
   ],

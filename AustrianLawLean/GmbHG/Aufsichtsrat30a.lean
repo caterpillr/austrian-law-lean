@@ -119,7 +119,7 @@ Das Modul `Aufsichtsrat30a` bildet §§ 30a bis 30f in Definitionen und Sätzen 
 * **Entsendung (`entsendung30c_beispiele`, `entsendung30c_rechtsprechung`):** Einräumung nur bei vinkulierten Anteilen; Abberufung durch den Berechtigten jederzeit, durch Beschluss nur nach Wegfall der Voraussetzungen und mit einfacher Mehrheit.
 * **Gerichtliche Ergänzung (`ergaenzung30d_grenze`, `antrag30d_beispiele`, `unterbesetzt_nie_beschlussfaehig30d`):** Unterbesetzt seit 15. Jänner 2026: am 14. April keine Ergänzung, am 15. April offen, am 16. April Pflicht des Gerichts; § 30d und § 30g Abs 5 rechnen mit derselben Zahl.
 * **Unvereinbarkeit (`unvereinbar30e_beispiele`, `geschaeftsfuehrer_nie_aufsichtsrat30e`, `vertretung30e_grenzen`, `eintragung30e_rechtsprechung`):** Der Geschäftsführer der Gesellschaft ist nie zugleich Mitglied; das Tätigkeitsverbot des befristeten Vertreters gilt vom ersten bis zum letzten Tag des Zeitraums.
-* **Anmeldung und Haftung (`anmeldung30f_beispiele`, `verjaehrung30f_feiertag`):** Anmeldung am 8. Dezember 2021: Ende am 8. Dezember 2026 (Feiertag), verschoben auf den 9. Dezember; Anmeldung am 12. Dezember 2021: Ende am Samstag, nach Art 5 EuFrÜb Montag, 14. Dezember. Ansprüche Dritter verjähren nach § 1489 ABGB (drei Jahre ab Kenntnis), wie in § 26 Abs 2 Satz 2; eine Klage vor der Anmeldung ist unmöglich (`none`).
+* **Anmeldung und Haftung (`anmeldung30f_beispiele`, `verjaehrung30f_feiertag`):** Anmeldung am 8. Dezember 2021: Ende am 8. Dezember 2026 (Feiertag), verschoben auf den 9. Dezember; Anmeldung am 12. Dezember 2021: Ende am Samstag, nach Art 5 EuFrÜb Montag, 14. Dezember. Ansprüche Dritter verjähren nach § 1489 ABGB (drei Jahre ab Kenntnis), wie in § 26 Abs 2 Satz 2; eine Klage vor der Anmeldung ist unmöglich (`none`). Nach den fünf Jahren ist der Anspruch der Gesellschaft nur dann sicher verjährt, wenn eine Vorsatzstraftat ausscheidet.
 * **Vergleich mit älteren Modulen (`vergleich_aktg30e`):** Kein Modul des Projekts bildet §§ 30a bis 30f ab (Suche nach `30a` bis `30f` in `AustrianLawLean`). `AktG.Grundzuege.kannAufsichtsratSein` (§ 90 AktG) ist nur ein Gegenstück für die Aktiengesellschaft; es stimmt mit § 30e Abs 1 Satz 1 für den Geschäftsführer überein.
 
 **Annahmen:**
@@ -129,7 +129,7 @@ Das Modul `Aufsichtsrat30a` bildet §§ 30a bis 30f in Definitionen und Sätzen 
 * ‚ein Drittel‘ und ‚der dritte Teil‘ sind Mindestanteile (gleich viel genügt); ‚drei Viertel‘ ebenso; einfache Mehrheit heißt mehr als die Hälfte der abgegebenen Stimmen; Geldbeträge in Cent.
 * Geschäftsjahre in § 30b Abs 2 sind laufende Nummern; die Höchstdauer ist das Geschäftsjahr der Wahl plus vier.
 * Fristen über `Datum.plusJahre` und `Datum.plusMonate` (Klemmregel am Monatsende); Abkühlung, Unterbesetzung und Jahresfrist als bloßer Zeitablauf; nur das Verjährungsende nach § 30f Abs 2 wird verschoben, mit `Haftung25.fuenfJahreAb25` (offen zwischen § 903 Satz 3 ABGB und Art 5 EuFrÜb, wie bei § 25 Abs 6 und § 26 Abs 2).
-* § 30f Abs 2 wird über § 26 Abs 2 (`NOR12023013`) sinngemäß gelesen: Haftung zur ungeteilten Hand bei Verschulden und Schaden (je Wertung), Verjährung der Ansprüche der Gesellschaft in fünf Jahren nach der Anmeldung, der Ansprüche Dritter nach § 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, wie `Haftung25.klageRechtzeitig26`). Der Halbsatz zur Anschrift eines Gesellschafters hat in § 30f keinen Gegenstand.
+* § 30f Abs 2 wird über § 26 Abs 2 (`NOR12023013`) sinngemäß gelesen: Haftung zur ungeteilten Hand bei Verschulden und Schaden (je Wertung), Verjährung der Ansprüche der Gesellschaft in fünf Jahren nach der Anmeldung (danach bei möglicher Vorsatzstraftat offen, wie § 25 Abs 6), der Ansprüche Dritter nach § 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, wie `Haftung25.klageRechtzeitig26`). Der Halbsatz zur Anschrift eines Gesellschafters hat in § 30f keinen Gegenstand.
 * Ob ein Merkmal vorliegt (Beherrschung, konzernmäßige Verbindung, dauernde Verbindung, wichtiger Grund, Behinderung, Wegfall der Voraussetzungen, Verschulden, Schaden), ist je Merkmal eine Wertung ohne Voreinstellung.
 
 ## Mutationstest
@@ -619,7 +619,7 @@ def haftung30f (falscheAngabe verzoegerteEinreichung : Bool) (verschulden schade
 def verjaehrungsendeGesellschaft30f (k : Fristkalender) (anmeldung : Datum) : Ende :=
   Haftung25.fuenfJahreAb25 k anmeldung
 
-/-- **§ 30f Abs 2 iVm § 26 Abs 2 Satz 2:** Ist der Ersatzanspruch bei Klage am Tag `klage` verjährt? ‚sinngemäß‘ übernimmt beide Halbsätze des § 26 Abs 2 Satz 2: Ansprüche der Gesellschaft verjähren in fünf Jahren nach der Anmeldung (`nein` bis zum frühesten Ende, `ja` nach dem spätesten, `offen` dazwischen), Ansprüche Dritter nach den allgemeinen Verjährungsregeln (§ 1489 ABGB über `ABGB.VerjaehrungSchadenersatz`, Sachverhalt `f`). Gerechnet mit `Haftung25.klageRechtzeitig26`; eine Klage vor der Anmeldung (Gesellschaft) oder vor der schädigenden Handlung (Dritter) ist eine unmögliche Eingabe: `none`. Hemmung und Unterbrechung sind nicht gerechnet.
+/-- **§ 30f Abs 2 iVm § 26 Abs 2 Satz 2:** Ist der Ersatzanspruch bei Klage am Tag `klage` verjährt? ‚sinngemäß‘ übernimmt beide Halbsätze des § 26 Abs 2 Satz 2: Ansprüche der Gesellschaft verjähren in fünf Jahren nach der Anmeldung (`nein` bis zum frühesten Ende, dazwischen `offen`, nach dem spätesten `ja` nur, wenn eine Straftat nach § 1489 Satz 2 ABGB ausscheidet, sonst `offen`), Ansprüche Dritter nach den allgemeinen Verjährungsregeln (§ 1489 ABGB über `ABGB.VerjaehrungSchadenersatz`, Sachverhalt `f`). Gerechnet mit `Haftung25.klageRechtzeitig26`; eine Klage vor der Anmeldung (Gesellschaft) oder vor der schädigenden Handlung (Dritter) ist eine unmögliche Eingabe: `none`. Hemmung und Unterbrechung sind nicht gerechnet.
     * @key p30f/abs2 -/
 def verjaehrt30f (k : Fristkalender) (g : Haftung25.Glaeubiger26) (anmeldung : Datum) (f : ABGB.VerjaehrungSchadenersatz.Fall) (klage : Datum) : Option Wertung :=
   (Haftung25.klageRechtzeitig26 k g anmeldung f klage).map Wertung.nicht
@@ -910,19 +910,21 @@ theorem anmeldung30f_beispiele :
     am 10. Dezember: verjährt. Ohne jede Verschiebung wäre das Ende der 8. Dezember. Anmeldung am 12. Dezember 2021: Ende am Samstag, 12. Dezember
     2026; nach § 903 Satz 3 ABGB bleibt es dort, nach Art 5 EuFrÜb rückt es auf Montag, 14. Dezember: Klage am 12. nicht verjährt, am 14. `offen`,
     am 15. verjährt. Ansprüche Dritter (Sachverhalt `Haftung25.musterFall25`, Kenntnis am 2. März 2026): drei Jahre nach § 1489 ABGB, am 2. März 2029
-    nicht verjährt, am 3. März 2029 verjährt, während die Gesellschaft bei Anmeldung am 2. März 2026 noch bis 3. März 2031 klagen kann. Klage vor der
+    nicht verjährt, am 3. März 2029 verjährt, während die Gesellschaft bei Anmeldung am 2. März 2026 noch bis 3. März 2031 klagen kann. Nach den fünf Jahren ist es bei möglicher Straftat auch für die Gesellschaft `offen`. Klage vor der
     Anmeldung: `none`. -/
 theorem verjaehrung30f_feiertag :
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 9) = some .nein ∧
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 10) = some .ja ∧
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 9) = some .nein ∧
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 10) = some .ja ∧
     Haftung25.fuenfJahreAbNach25 .keine kalender2026 (tag30a 2021 12 8) = .am (tagNr 2026 12 8) ∧
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 12) = some .nein ∧
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 14) = some .offen ∧
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 15) = some .ja ∧
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 12) = some .nein ∧
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 14) = some .offen ∧
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2026 12 15) = some .ja ∧
     verjaehrt30f kalender2026 .dritter (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 2) = some .nein ∧
     verjaehrt30f kalender2026 .dritter (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 3) = some .ja ∧
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 3) = some .nein ∧
-    verjaehrt30f kalender2026 .gesellschaft (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2021 12 11) = none := by decide +kernel
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2026 3 2) Haftung25.musterFall25 (tag30a 2029 3 3) = some .nein ∧
+    verjaehrt30f kalender2026 (.gesellschaft .nein) (tag30a 2021 12 12) Haftung25.musterFall25 (tag30a 2021 12 11) = none ∧
+    verjaehrt30f kalender2026 (.gesellschaft .ja) (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 10) = some .offen ∧
+    verjaehrt30f kalender2026 (.gesellschaft .offen) (tag30a 2021 12 8) Haftung25.musterFall25 (tag30a 2026 12 10) = some .offen := by decide +kernel
 
 /-- **§ 30f Abs 2 und § 26 Abs 2 (`GmbHG.Haftung25`), für alle Eingaben:** Die Haftung für falsche oder verzögerte Angaben über die
     Aufsichtsratsmitglieder rechnet wie die Haftung des § 26 Abs 2 Satz 1 für eine Angabe außerhalb der Anschrift eines Gesellschafters (dort

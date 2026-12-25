@@ -15,7 +15,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean",
+        "AustrianLawLean/OoeFwG/Mitglieder.lean"
       ],
       "notiz": "Abs 3 Z 3 (16. Lebensjahr), Abs 5 (Reserve mit Ablauf des Jahres des 65. Lebensjahres)",
       "land": "Oberösterreich"
@@ -49,6 +50,118 @@
       ],
       "notiz": "nur zitiert (Funktionäre, nicht modelliert)",
       "land": "Oberösterreich"
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40025507",
+      "hash": "sha256:1a06cf3d63422bb40d5b4f4c9f28d17ca481b53008ae871d99563ff9cc4e1c6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LOO40026874",
+      "hash": "sha256:de5dd4766ed4723c30654773812c5c19b06b69719683e2b916704b71ccaad70c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40026875",
+      "hash": "sha256:991d901ead44849f52fc8f53bac46a58db924d57220eefad543053e0712de298",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LOO40020468",
+      "hash": "sha256:38308cd414da0bddf82287ede61bde16d51099b55228296a41a95a6957da6d87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40026870",
+      "hash": "sha256:828c3d42c6087de69a47ee22f245ab56e8d20766a2eb00fb374704fe40ec911d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40025504",
+      "hash": "sha256:9414bc3ae9e0a299fa08978e0bb35d6d4fc62c9818bc3240eb080082f2bc9d7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40026873",
+      "hash": "sha256:8016c9a39bd28b15ff23626161ff0b61b48d23fad287fb74b535dcdcc2afbd27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LOO40025527",
+      "hash": "sha256:330469c1ccdec266795ad77fb8d2a14073067198143354fd46770344fd52484d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Pflichten.lean"
+      ]
     }
   ]
 }

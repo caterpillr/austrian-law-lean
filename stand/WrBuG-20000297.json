@@ -13,7 +13,8 @@
       "nummer": "2",
       "dokumentnummer": "LWI40005436",
       "dateien": [
-        "AustrianLawLean/WrBuG/Ausschank.lean"
+        "AustrianLawLean/WrBuG/Ausschank.lean",
+        "AustrianLawLean/WrBuG/Betrieb.lean"
       ],
       "hash": "sha256:363f444d79b791ac895c87c0d1c3abbf94a0a6931459b5e0118456891410a6f0",
       "hash_art": "norm-text-v1",
@@ -27,7 +28,8 @@
       "nummer": "3",
       "dokumentnummer": "LWI40005437",
       "dateien": [
-        "AustrianLawLean/WrBuG/Ausschank.lean"
+        "AustrianLawLean/WrBuG/Ausschank.lean",
+        "AustrianLawLean/WrBuG/Betrieb.lean"
       ],
       "hash": "sha256:c812f383b3fe9321de900174b63e122989b686f51f2433223b245cdbbfd20ecf",
       "hash_art": "norm-text-v1",
@@ -41,7 +43,8 @@
       "nummer": "4",
       "dokumentnummer": "LWI40016048",
       "dateien": [
-        "AustrianLawLean/WrBuG/Ausschank.lean"
+        "AustrianLawLean/WrBuG/Ausschank.lean",
+        "AustrianLawLean/WrBuG/Standort.lean"
       ],
       "hash": "sha256:0fb64c95b1fd52daf82a59610dcf3b17b65be0de104ed9e6d5337c052545ee83",
       "hash_art": "norm-text-v1",
@@ -55,7 +58,9 @@
       "nummer": "5",
       "dokumentnummer": "LWI40005439",
       "dateien": [
-        "AustrianLawLean/WrBuG/Ausschank.lean"
+        "AustrianLawLean/WrBuG/Ausschank.lean",
+        "AustrianLawLean/WrBuG/Betrieb.lean",
+        "AustrianLawLean/WrBuG/Standort.lean"
       ],
       "hash": "sha256:ebf6e353a3e2010c0511fd6e8866e5a5fb43735dfadadab9ff23d28e10883014",
       "hash_art": "norm-text-v1",
@@ -69,7 +74,8 @@
       "nummer": "7",
       "dokumentnummer": "LWI40013321",
       "dateien": [
-        "AustrianLawLean/WrBuG/Ausschank.lean"
+        "AustrianLawLean/WrBuG/Ausschank.lean",
+        "AustrianLawLean/WrBuG/Standort.lean"
       ],
       "hash": "sha256:38215f7d34054f9dc880604c7dc2dab2b0d0be42a2e008195c6b10f1a40cd186",
       "hash_art": "norm-text-v1",
@@ -88,6 +94,48 @@
       "hash": "sha256:0840528c416df2f7e36de026c87b98e412ff077e16dc216cc6ec988402e162ee",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "WrBuG",
+      "gesetzesnummer": "20000297",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40005442",
+      "hash": "sha256:6374369cbfd03ad506a916fb741d2db28e75f3ff93f5543f0d76152fce0175af",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "gesetzesnummer": "20000297",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40013322",
+      "hash": "sha256:f4399e17509e36e436abf1f456e660e80bb72683a824f02b1b053e41bd8ca17f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "gesetzesnummer": "20000297",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40005446",
+      "hash": "sha256:9b5191d2730442918a1a10407df1e67b3ec7f12a643aa1c6ac9b75d3840cb18f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Betrieb.lean"
+      ]
     }
   ]
 }

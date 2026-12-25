@@ -344,9 +344,9 @@ open AktG.Fortsetzung215 in
 theorem frage_ag_fortsetzung :
     fortsetzbar215 ⟨2026, 12, 25⟩ .hauptversammlung false false = some .besteht ∧
     fortsetzbar215 ⟨2026, 12, 25⟩ .hauptversammlung true false = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 75 100 none .ja = some .nichtGeregelt ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 74 100 none .ja = some .ausgeschlossen ∧
-    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 79 100 (some ⟨4, 5⟩) .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 75 100 none .ja .ja = some .nichtGeregelt ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 74 100 none .ja .ja = some .ausgeschlossen ∧
+    fortsetzungsBeschluss215 ⟨2026, 12, 25⟩ 79 100 (some ⟨4, 5⟩) .ja .ja = some .ausgeschlossen ∧
     wirkung215 ⟨2026, 12, 25⟩ none = some .ausgeschlossen := by
   decide
 

@@ -42,7 +42,7 @@ Abgefragt am 24. Dezember 2026, Justiz: Rechtssätze ‚AktG §192‘ bis ‚§1
 
 * **Ermächtigung nach § 65:** § 65 Abs 1 Z 8 erlaubt der Hauptversammlung, den Vorstand zur Einziehung eigener Aktien ‚ohne weiteren Hauptversammlungsbeschluss‘ zu ermächtigen; § 192 Abs 4 Satz 1 sagt, nur die Hauptversammlung kann die Herabsetzung durch Einziehung beschließen. Gelesen wird die Ermächtigung als dieser Beschluss (`beschliessendesOrgan192`).
 * **Vereinfachte Einziehung und Zahlungssperre:** § 192 Abs 3 erlaubt, die Vorschriften über die ordentliche Herabsetzung nicht zu befolgen; die sinngemäße Geltung des § 178 Abs 2 steht in Abs 2 Satz 3. Ob sie auch im vereinfachten Weg gilt, sagt der Text nicht (`entgeltWirksam192` gibt vor Ablauf der Sperre `offen`).
-* **Einfache Mehrheit:** Abs 4 Satz 2 steht im Absatz über die vereinfachten Fälle; für die Einziehung nach den Regeln der ordentlichen Herabsetzung (Abs 2) gilt dagegen die Dreiviertelmehrheit des § 175.
+* **Einfache Mehrheit:** Abs 4 Satz 2 steht im Absatz über die vereinfachten Fälle; für die Einziehung nach den Regeln der ordentlichen Herabsetzung (Abs 2) gilt dagegen die Dreiviertelmehrheit des § 175, daneben die einfache Stimmenmehrheit (§ 121 Abs 2).
 
 ## Befunde
 
@@ -166,15 +166,19 @@ def stimmenQuote192 (satzung : Option (Nat × Nat)) (ja nein : Nat) : Bool :=
   | some (z, n) => decide (0 < n ∧ z * (ja + nein) ≤ n * ja)
 
 /-- **§ 192 Abs 4 Satz 2:** Ist der Beschluss der Hauptversammlung im Weg `w` gefasst? Ordentlich wie jede Kapitalherabsetzung
-    (§ 175), vereinfacht mit einfacher Stimmenmehrheit, die Satzung nur strenger, dazu die weiteren Erfordernisse der Satzung.
+    (§ 175: daneben die einfache Stimmenmehrheit nach `jaStimmen` und `neinStimmen`, bei mehreren Gattungen auch die der gesonderten
+    Abstimmungen, `gattungsStimmen`), vereinfacht mit einfacher Stimmenmehrheit, die Satzung nur strenger, dazu die weiteren
+    Erfordernisse der Satzung. `satzungStimmen` und die Stimmenquote gelten nur vereinfacht.
     @key 10002070/p192/abs4/satz2 -/
 def beschlussEinziehung192 (tag : Datum) (w : Weg192) (satzungKapital : Option (Nat × Nat)) (jaKapital vertreten : Nat)
     (gattungen : List Sonderabstimmung) (satzungStimmen : Option (Nat × Nat)) (jaStimmen neinStimmen : Nat)
-    (weitereErfordernisse : Wertung) : Option Wertung :=
+    (gattungsStimmen weitereErfordernisse : Wertung) : Option Wertung :=
   if Datum.lt tag ab192 then none else
     match w with
     | .ordentlich =>
-      Kapitalherabsetzung175.beschlussHerabsetzung175 tag satzungKapital jaKapital vertreten gattungen weitereErfordernisse
+      let gesamt := Wertung.ofBool (AktG.Grundzuege.einfacheMehrheit jaStimmen neinStimmen)
+      Kapitalherabsetzung175.beschlussHerabsetzung175 tag satzungKapital jaKapital vertreten gattungen
+        (if gattungen.length ≤ 1 then gesamt else Wertung.und gesamt gattungsStimmen) weitereErfordernisse
     | _ =>
       some (Wertung.und (Wertung.ofBool (AktG.Grundzuege.einfacheMehrheit jaStimmen neinStimmen
         && stimmenQuote192 satzungStimmen jaStimmen neinStimmen)) weitereErfordernisse)
@@ -225,11 +229,17 @@ theorem vereinfachte_einziehung_nur_voll_eingezahlt192 (u z : Bool) :
 
 /-- Sechs zu vier Stimmen genügen vereinfacht, im ordentlichen Weg entscheidet das Kapital: sechzig Prozent reichen nicht. -/
 theorem beschluss_vereinfacht_einfache_mehrheit192 :
-    beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] none 6 4 .ja = some .ja ∧
-      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 60 100 [] none 6 4 .ja = some .nein ∧
-      beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] none 5 5 .ja = some .nein ∧
-      beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] (some (3, 4)) 6 4 .ja = some .nein ∧
-      beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] (some (3, 4)) 9 3 .ja = some .ja := by decide
+    beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] none 6 4 .ja .ja = some .ja ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 60 100 [] none 6 4 .ja .ja = some .nein ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] none 5 5 .ja .ja = some .nein ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] (some (3, 4)) 6 4 .ja .ja = some .nein ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .unentgeltlich none 60 100 [] (some (3, 4)) 9 3 .ja .ja = some .ja ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 80 100 [] none 6 4 .ja .ja = some .ja ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 80 100 [] none 5 5 .ja .ja = some .nein ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 80 100 [] none 6 4 .nein .ja = some .ja ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 80 100 [some (80, 100)] none 6 4 .nein .ja = some .ja ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 80 100 [some (80, 100), some (80, 100)] none 6 4 .nein .ja = some .nein ∧
+      beschlussEinziehung192 ⟨2026, 1, 2⟩ .ordentlich none 80 100 [some (80, 100), some (80, 100)] none 6 4 .offen .ja = some .offen := by decide
 
 /-- In den vereinfachten Fällen geht der entfallende Betrag in die gebundene Rücklage. -/
 theorem ruecklage_bei_unentgeltlich192 :
@@ -248,8 +258,8 @@ theorem fassung_grenztage192 :
     (wege192 ⟨2015, 7, 20⟩ ⟨2016, 1, 1⟩ true true true).isSome ∧ (wege192 ⟨2015, 7, 19⟩ ⟨2016, 1, 1⟩ true true true).isNone ∧
     (wege192 ⟨2016, 6, 1⟩ ⟨2016, 1, 1⟩ true true true).isSome ∧ (wege192 ⟨2016, 6, 1⟩ ⟨2015, 12, 31⟩ true true true).isNone ∧
     (beschliessendesOrgan192 ⟨2015, 7, 20⟩ true true).isSome ∧ (beschliessendesOrgan192 ⟨2015, 7, 19⟩ true true).isNone ∧
-    (beschlussEinziehung192 ⟨2015, 7, 20⟩ .unentgeltlich none 1 1 [] none 2 1 .ja).isSome ∧
-    (beschlussEinziehung192 ⟨2015, 7, 19⟩ .unentgeltlich none 1 1 [] none 2 1 .ja).isNone ∧
+    (beschlussEinziehung192 ⟨2015, 7, 20⟩ .unentgeltlich none 1 1 [] none 2 1 .ja .ja).isSome ∧
+    (beschlussEinziehung192 ⟨2015, 7, 19⟩ .unentgeltlich none 1 1 [] none 2 1 .ja .ja).isNone ∧
     (zweckImBeschluss192 ⟨2015, 7, 20⟩ true).isSome ∧ (zweckImBeschluss192 ⟨2015, 7, 19⟩ true).isNone ∧
     (ruecklagenEinstellung192 ⟨2015, 7, 20⟩ .ordentlich 1).isSome ∧ (ruecklagenEinstellung192 ⟨2015, 7, 19⟩ .ordentlich 1).isNone ∧
     (herabgesetzt193 false false none none ⟨2009, 8, 1⟩).isSome ∧ (herabgesetzt193 false false none none ⟨2009, 7, 31⟩).isNone := by decide

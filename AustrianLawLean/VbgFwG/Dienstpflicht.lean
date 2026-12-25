@@ -32,16 +32,9 @@ sagt deshalb nur, ob jemand zum Personenkreis des § 15 Abs 1 gehört.
 
 ## Nicht modelliert
 
-* § 30 Abs 1 (III. Hauptstück): Die Feuerwehr besteht aus den nach § 15 Abs 1 dienstpflichtigen Männern
-  „sowie aus den männlichen Jugendlichen im Alter von 16 bis 18 Jahren und den Frauen im Alter von 16 bis 60 Jahren“,
-  die in der Gemeinde ständig wohnhaft sind und sich beim Bürgermeister zum Dienst gemeldet haben. Frauen von 16 bis 60 und männliche Jugendliche von 16 bis 18 können sich
-  also freiwillig melden; das ist die dritte „60“-Stelle (wieder „bis 60 Jahren“, ohne „vollendet“), und dort gilt dieselbe offene
-  Frage bei 60. Nicht modelliert.
-* §§ 14, 16 und 31 bis 38 (Feuerwehr, Gliederung, Mitglieder, Einsatz, Kosten; die Feuerwehr selbst steht im III. Hauptstück):
-  nicht modelliert.
-* § 16 Abs 1 (keine Dienstpflicht nach §§ 14 und 15 für Personen, die wegen körperlicher oder geistiger Gebrechen dazu
-  nicht fähig sind, und für Personen im Heeres-, öffentlichen Sicherheits-, Gesundheits- oder Seelsorgedienst): nicht
-  modelliert. Ein `.ja` von `vbgPersonenkreis` heißt deshalb nicht, dass die Person dienstpflichtig ist.
+* Die freiwillige Meldung (§ 30 Abs 1), die Befreiungen (§ 16 Abs 1), die Hilfspflicht (§ 14), die Heranziehung und der
+  Kommandant (§§ 36, 37) stehen in `VbgFwG.Mitglieder`. Ein `.ja` von `vbgPersonenkreis` heißt deshalb noch nicht, dass
+  die Person dienstpflichtig ist.
 * Die Verordnung zur Feuerwehrmedaille und die Durchführungsverordnung: nicht gelesen.
 
 ## Rechtsprechung

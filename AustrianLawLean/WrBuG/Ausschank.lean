@@ -37,10 +37,8 @@ Aufteilungsverfahren) betrifft das Familienrecht und ist hier nicht modelliert.
 
 ## Nicht modelliert
 
-* Ausschank außerhalb des Betriebsstandortes nach § 4 Abs 3a und 3b (Feste; Anmeldung drei Wochen vorher;
-  Untersagung binnen zwei Wochen) und nach § 4 Abs 3e (vier Tage je Kalenderwoche, 1 000 m², 8 bis 23 Uhr): nicht modelliert.
-* Erlöschen des Rechts nach § 5 Abs 2 (Zukauf, zwei Jahre) und die Pflichten nach §§ 6, 8, 9, 10.
-* Nachbarschaftsschutz nach § 7 Abs 4 bis 4d: Ob eine Belästigung zumutbar ist, ist Wertung und fehlt im Modell.
+* Feste und zusätzlicher Standort (§ 4 Abs 3a, 3e), Heurigengebiete und Nachbarschutz (§ 7 Abs 4): `WrBuG.Standort`.
+* Zukauf, Erlöschen (§ 5 Abs 2), Preisregel (§ 10) und Strafen (§ 12): `WrBuG.Betrieb`; §§ 6 und 9 sind nicht modelliert.
 * Die Lesart der Grenzen: beide Zeitgrenzen gelten als eingeschlossen (wie in `Grundlagen.Uhrzeit`), das Gesetz
   sagt dazu nichts. Der Tag 24:00 ist als Minute 1440 dargestellt.
 

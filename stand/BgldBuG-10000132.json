@@ -27,7 +27,8 @@
       "nummer": "8",
       "dokumentnummer": "LBG40020595",
       "dateien": [
-        "AustrianLawLean/BgldBuG/Ausschank.lean"
+        "AustrianLawLean/BgldBuG/Ausschank.lean",
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
       ],
       "hash": "sha256:5ce0b04e99007e7d7cf1bff8b7d13245d140335986e47468a6cd878f42fcfde3",
       "hash_art": "norm-text-v1",
@@ -46,6 +47,90 @@
       "hash": "sha256:75da6e77fef552cc388214a0d327184b8a5f963f1dd0ce7ee0c788ea68966867",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "BgldBuG",
+      "gesetzesnummer": "10000132",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40018228",
+      "hash": "sha256:ff1f889c9e402d46fddab9fb69c070c77f889f218ad3d6d7e8997492e1900508",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "gesetzesnummer": "10000132",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40020592",
+      "hash": "sha256:ef68040d38a2f1f000a18e9188bf1a262d8da5ddd7ec1d2909d794e296f69630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "gesetzesnummer": "10000132",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12002298",
+      "hash": "sha256:bcdf70d642cfede6f8bf3654a76a158510cc5394580ef32ceb3603a40c713be6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "gesetzesnummer": "10000132",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40020594",
+      "hash": "sha256:0c83abfe93d5292c32cb051cfc6046e9df59c5b787c99a58366293ed241a5ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "gesetzesnummer": "10000132",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LBG40002039",
+      "hash": "sha256:687d006504f5961c0eb4a9b06cc00bf225c29e6507c6c1e329d76dbeca404876",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "gesetzesnummer": "10000132",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40020596",
+      "hash": "sha256:7672a5c281bd2e3fc089a683c9d55cbd46edf24acb7f514221091c78ddb40cef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Betrieb.lean"
+      ]
     }
   ]
 }

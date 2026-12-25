@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean",
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
       ],
       "notiz": "Aufnahme ab 15; Grenze 60 offen (Lesart, Modell entscheidet nicht)",
       "land": "Kärnten"
@@ -49,6 +50,160 @@
       ],
       "notiz": "Abs 1: aktive Mitgliedschaft endet mit Ablauf des Jahres des 65. Lebensjahres",
       "land": "Kärnten"
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40015518",
+      "hash": "sha256:dcef469dcefa5e6be0e1d7f1ed1ae53299beabca098f2daacf59dd0301ff51d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40020511",
+      "hash": "sha256:668e57128be048178fc166c2aa2fa77839a6d7874c83751c486b20523fb0c47b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40020512",
+      "hash": "sha256:46a5d1491d82656899e699b0fb14ea34a8e29a8dd84c9e8d1822396b6a7e6c4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LKT40015568",
+      "hash": "sha256:375598e6feab4d10c19bbf1acfd3ec21177b089f6ca35172acbc7b4e4d0b854b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LKT40015570",
+      "hash": "sha256:842bf3bce0f1cdca59226b8712087ce1e2d83225c106b5f4f985080ca9f68c46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LKT40015576",
+      "hash": "sha256:a260d5284b789673e3c4d6b985f091c5cecbe1fc9e672fa9c7ab43954ceaab32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LKT40015585",
+      "hash": "sha256:a287846dd6f1f52f13baa99c894d6556667dc07ad7c0283854f36f506ee8065b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "LKT40015586",
+      "hash": "sha256:ea5575740ba78f287b2b4d35791ca9d273ed9d5ab6e8079a5504d4f7dde40485",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LKT40020518",
+      "hash": "sha256:cade86d8724514a32193f3256c5216a06d278fe295496853d027ab879cd87125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40020520",
+      "hash": "sha256:ad484984a799fdb94edfbbc49683c4f21919702f75925c1888ab67a45511e2ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "KtnFwG",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LKT40015583",
+      "hash": "sha256:f3d9ee688afd223dcd9d5fda009cfe07c561be1c0c1027204b08e7fff209266c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Pflichten.lean"
+      ]
     }
   ]
 }

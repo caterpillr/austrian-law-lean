@@ -90,8 +90,8 @@ für die Folgen in anderen Gesetzen: BVwG W213 2194699-1 (siehe `ZDG.Freiwillige
 * Die Unterlagen zum Antrag (§ 8 Abs 2), die Meldepflicht (§ 8 Abs 3), die Pflichten nach § 8 Abs 4 außer Z 6, die
   Zuständigkeit (§ 8 Abs 6, § 24 Z 1), das Verzeichnis (§ 8 Abs 7), die Einsatzbereiche als Liste (§ 9 Abs 1, § 24
   Z 3, § 27 Z 3 bis 5), die Arbeitsmarktneutralität (§ 9 Abs 2) außer als Teil von „geeignet“, die Vereinbarung
-  zwischen Träger und Einsatzstelle (§ 9 Abs 3) und die Höhe der Zuwendungen (§§ 21, 24 Z 6, 27a).
-* Befristung der Anerkennung; Übergangsrecht für frühere Träger nach dem ZDG (§ 46 Abs 4).
+  zwischen Träger und Einsatzstelle (§ 9 Abs 3) und die Höhe der Zuwendungen nach § 24 Z 6 (§§ 21 und 27a: `FreiwG.Organisation`).
+* Befristung der Anerkennung; das Übergangsrecht für frühere Träger nach dem ZDG (§ 46 Abs 4) steht in `FreiwG.Geltung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
