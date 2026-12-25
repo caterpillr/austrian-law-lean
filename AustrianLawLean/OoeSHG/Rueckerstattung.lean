@@ -46,8 +46,8 @@ Abfragen `judikatur "SHG Oö 1998 §27"` und `§28` beim VwGH (RIS, 25. Dezember
 ## Befunde
 
 * **Ohne eine der drei Ursachen keine Rückerstattung nach Abs 2 (`ohne_ursache_keine`)**, auch wenn die Hilfe zu Unrecht zukam.
-* **Nachsicht ist hier Ermessen (`nachsicht_nur_ermessen`):** Die Gründe sind dieselben wie in § 52 Abs 5 beim Kostenersatz, dort
-  aber zwingend (`Ersatz.haerte_nachsicht`).
+* **Drei Gründe für die Nachsicht (`nachsicht_drei_gruende`):** Jeder genügt. Nach dem Wortlaut ‚kann‘ § 28 Abs 6 nachsehen, § 52 Abs 5
+  beim Kostenersatz dagegen ‚ist nachzusehen‘.
 * **Umzug in einen anderen Bezirk beendet die Hilfe nicht beim Heim (`umzug_heim`).**
 
 ## Nicht modelliert
@@ -55,6 +55,7 @@ Abfragen `judikatur "SHG Oö 1998 §27"` und `§28` beim VwGH (RIS, 25. Dezember
 * § 28 Abs 3, 4 und 7 (Vergleich, Bescheid, Hinweis), § 26 (Beschwerdeverfahren), § 25 (Bescheide; nach § 25 Abs 3 braucht eine Neubemessung
   wegen Gesetzes-, Verordnungs- oder Pensionsanpassungen keinen Bescheid, § 27 Abs 2 lässt das unberührt: `folge` sagt nur, dass neu
   bemessen wird, nicht in welcher Form).
+* § 27 Abs 1 letzter Satz (eine endgültig nicht mehr in Anspruch genommene Leistung gilt als eingestellt).
 * Was „maßgeblich“ ist (Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
@@ -149,8 +150,8 @@ example : teilbetraegeErlaubt .ja .nein = .ja ∧ teilbetraegeErlaubt .nein .ja 
 /-- § 28 Abs 6: Nur ob eine Nachsicht erlaubt ist (die Behörde hat Ermessen, ein Anspruch auf Nachsicht folgt daraus nicht). -/
 def nachsichtErlaubt (erfolgGefaehrdet haerte aufwand : Wertung) : Wertung := oder erfolgGefaehrdet (oder haerte aufwand)
 
-/-- **Nachsicht ist hier nur erlaubt,** wenn einer der drei Gründe vorliegt. -/
-theorem nachsicht_nur_ermessen :
+/-- **Jeder der drei Gründe genügt,** dass die Nachsicht erlaubt ist. -/
+theorem nachsicht_drei_gruende :
     nachsichtErlaubt .nein .nein .nein = .nein ∧ nachsichtErlaubt .ja .nein .nein = .ja ∧
       nachsichtErlaubt .nein .ja .nein = .ja ∧ nachsichtErlaubt .nein .nein .ja = .ja := by decide
 

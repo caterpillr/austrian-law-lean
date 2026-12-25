@@ -46,8 +46,9 @@ Zitate (wörtlich, Auszüge):
 Alle Funktionen mit Datum nehmen den Tag, an dem über den Ersatz entschieden wird (`entscheidung`), und antworten vor dem
 1. Jänner 2018 mit `none`. Die frühere Fassung (bis 31. Dezember 2017, Dokumentnummern `LOO40011516` bis `LOO40011519`) kannte
 zusätzlich Ersatzpflichten der Erben und der Beschenkten, verlangte Ersatz auch aus Vermögen und zog den Stichtag der Vollendung
-beim Ersatz der Eltern bei 19 Jahren. **Dass der Entscheidungstag und nicht der Tag der Hilfeleistung die Fassung bestimmt, folgt
-der Rechtsprechung** (unten). Die Übergangsbestimmungen der Novelle LGBl. Nr. 39/2018 stehen nicht in der Gesamtfassung und sind
+beim Ersatz der Eltern bei 19 Jahren. **Lesart:** Dass der Entscheidungstag und nicht der Tag der Hilfeleistung die Fassung
+bestimmt, folgt einem Rechtssatz, der zur früheren Fassung (§ 46 Abs 1 Z 3, Vermögensverwertung) ergangen ist (unten); er gilt nach
+seinem Wortlaut für Kostenersatzpflichten überhaupt. Die Übergangsbestimmungen der Novelle LGBl. Nr. 39/2018 stehen nicht in der Gesamtfassung und sind
 nicht gelesen.
 
 **§ 330a ASVG** (Verfassungsbestimmung, seit 1. Jänner 2018) verbietet im Rahmen der Sozialhilfe den Zugriff auf das Vermögen von
@@ -71,16 +72,17 @@ keine Entscheidung im Volltext gelesen.
 ## Befunde
 
 * **Vor 2018 ist nichts gerechnet (`vor_2018_none`).**
-* **Großeltern und Enkel zahlen nie (`grosseltern_enkel_nie`), volljährige Kinder nicht für das Heim der Eltern
-  (`kinder_nie_fuer_heim`).** Für ambulante Hilfe an die Eltern schließt der Wortlaut volljährige Kinder nicht aus.
-* **Beratung kostet weder Beitrag noch Ersatz (`ohne_beitrag_kein_ersatz`):** § 45 nimmt Hilfen aus, für die Kostenbeiträge
-  ausgeschlossen sind.
+* **Als Angehörige nach § 47 zahlen Großeltern und Enkel nie (`grosseltern_enkel_nie`), volljährige Kinder nicht für das Heim der
+  Eltern (`kinder_nie_fuer_heim`).** § 47 Abs 2 gilt nur für Abs 1: Vertraglich oder gerichtlich festgesetzte Ansprüche können nach § 49
+  trotzdem übergehen (`gehtUeber`). Für ambulante Hilfe an die Eltern schließt der Wortlaut volljährige Kinder nicht aus.
+* **Wo ein Kostenbeitrag ausgeschlossen ist (nach § 9 Abs 3 bei Beratung), ist nach § 45 auch nichts zu ersetzen** (ausgewiesen in
+  `ersatzfaehigCent`).
 * **Existenzgefährdung sperrt jede Geltendmachung (`existenz_sperrt`), die Härte verlangt Nachsicht (`haerte_nachsicht`):**
   § 52 Abs 5 sagt „ist … nachzusehen“, anders als die „kann“-Vorschrift des § 28 Abs 6 für die Rückerstattung.
 
 ## Nicht modelliert
 
-* § 50 (Sozialversicherungsträger), § 52 Abs 2, 3 und 6 (Vergleich, Bescheid, Hinweis), die Verordnung nach § 52 Abs 1 Satz 2.
+* § 50 (Sozialversicherungsträger), § 52 Abs 2 bis 4 und 6 (Vergleich, Bescheid, Teilbeträge, Hinweis), die Verordnung nach § 52 Abs 1 Satz 2.
 * Die Höhe der Unterhaltspflicht (Eingabe) und der Ansprüche nach § 48 (Eingabe).
 * Ersatz nach den früheren Fassungen.
 
@@ -106,7 +108,7 @@ def giltAb : Datum := ⟨2018, 1, 1⟩
 def ersatzfaehigCent (rechtsanspruch beitragAusgeschlossen : Bool) (kosten beitrag : Nat) : Nat :=
   if rechtsanspruch && !beitragAusgeschlossen then kosten - beitrag else 0
 
-/-- **Ohne Beitrag kein Ersatz:** Ist der Kostenbeitrag ausgeschlossen oder besteht kein Rechtsanspruch, ist nichts zu ersetzen. -/
+/-- Ausgewiesen (entfaltet die Definition): Ist der Kostenbeitrag ausgeschlossen oder besteht kein Rechtsanspruch, ist nichts zu ersetzen. -/
 theorem ohne_beitrag_kein_ersatz (r : Bool) (k b : Nat) :
     ersatzfaehigCent r true k b = 0 ∧ ersatzfaehigCent false r k b = 0 := by
   simp [ersatzfaehigCent]
@@ -155,8 +157,8 @@ inductive Angehoerige where
   | sonstige
 deriving DecidableEq
 
-/-- § 47 Abs 2: Wer nicht herangezogen werden darf. `hilfeAnElternteil`: die Hilfe wurde der Person als Elternteil der angehörigen
-    Person geleistet; `stationaer`: in einer stationären Einrichtung. -/
+/-- § 47 Abs 2: Wer nicht nach Abs 1 herangezogen werden darf. Bei `kind` ist angenommen, dass die Hilfe dem Elternteil geleistet wurde;
+    `stationaer`: in einer stationären Einrichtung. -/
 def ausgenommen (wer : Angehoerige) (stationaer : Bool) : Bool :=
   match wer with
   | .grosselternteil | .enkel => true
@@ -209,7 +211,8 @@ def monatErfasst (geburt : Datum) (jahr monat : Nat) : Wertung :=
     let v := tag l geburt 18
     decide (v.jahr < jahr ∨ (v.jahr = jahr ∧ v.monat < monat))
 
-/-- § 48: Ersatz der Eltern in Höhe der Leistungen, die sie für das Kind noch beanspruchen können (`leistungen`, Eingabe, Cent), höchstens
+/-- Betrag nach § 48 allein (`some 0` heißt: nach § 48 nichts; wie er sich zum Unterhaltsersatz nach § 47 verhält, sagt das Gesetz
+    nicht). § 48: Ersatz der Eltern in Höhe der Leistungen, die sie für das Kind noch beanspruchen können (`leistungen`, Eingabe, Cent), höchstens
     der ersatzfähigen Kosten, für Hilfe in stationären Einrichtungen und spezifischen Wohnformen (`heim`). `none` vor 2018 und wenn
     die Lebensalter-Lesart offen ist. -/
 def elternersatzCent (entscheidung geburt : Datum) (jahr monat : Nat) (heim : Bool) (ersatzfaehig leistungen : Nat) : Option Nat :=
@@ -290,6 +293,18 @@ example : gehtUeber ⟨2026, 5, 1⟩ .festgesetzt true false false .nein = some 
     gehtUeber ⟨2026, 5, 1⟩ .sonstiger true false false .nein = some .nein ∧
     gehtUeber ⟨2017, 12, 31⟩ .festgesetzt true false false .nein = none := by decide +kernel
 
+/-! ## Angehörige: alles zusammen (§§ 45, 47, 52 Abs 1) -/
+
+/-- Schuldet eine angehörige Person Ersatz? `pflicht`: das Ergebnis von `angehoerigePflicht` (§ 47); dazu der Rechtsanspruch auf die
+    Leistung und kein ausgeschlossener Kostenbeitrag (§ 45), keine Existenzgefährdung (§ 52 Abs 1). Die Nachsicht nach § 52 Abs 5 und die
+    Höhe bleiben gesondert. -/
+def angehoerigeSchuldet (rechtsanspruch beitragAusgeschlossen : Bool) (existenzGefaehrdet pflicht : Wertung) : Wertung :=
+  und (Wertung.ofBool (rechtsanspruch && !beitragAusgeschlossen)) (und (nicht existenzGefaehrdet) pflicht)
+
+example : angehoerigeSchuldet true false .nein .ja = .ja ∧ angehoerigeSchuldet false false .nein .ja = .nein ∧
+    angehoerigeSchuldet true true .nein .ja = .nein ∧ angehoerigeSchuldet true false .ja .ja = .nein ∧
+    angehoerigeSchuldet true false .offen .ja = .offen := by decide
+
 /-! ## Geltendmachung und Nachsicht (§ 52) -/
 
 /-- § 52 Abs 1: Die Geltendmachung ist verboten, wenn dadurch die wirtschaftliche Existenz der Ersatzpflichtigen, der
@@ -326,10 +341,12 @@ example : nachsicht .nein .offen .nein = .offen := by decide
 /-! ## Geltungsbeginn -/
 
 /-- **Vor dem 1. Jänner 2018 ist nichts gerechnet:** Die Funktionen mit Entscheidungstag antworten mit `none`. -/
-theorem vor_2018_none (t : Datum) (h : Datum.lt t giltAb = true) (w : Wertung) (a : Angehoerige) (s : Bool) :
-    empfaengerPflicht t w w = none ∧ angehoerigePflicht t a s w w w = none := by
-  simp [empfaengerPflicht, angehoerigePflicht, h]
+theorem vor_2018_none (t : Datum) (h : Datum.lt t giltAb = true) (w : Wertung) (a : Angehoerige) (s : Bool) (g : Datum)
+    (j m k l : Nat) (art : Anspruchsart) (x y z : Bool) :
+    empfaengerPflicht t w w = none ∧ angehoerigePflicht t a s w w w = none ∧ elternersatzCent t g j m s k l = none ∧
+      gehtUeber t art x y z w = none := by
+  simp [empfaengerPflicht, angehoerigePflicht, elternersatzCent, gehtUeber, h]
 
-example : empfaengerPflicht ⟨2017, 6, 30⟩ .ja .ja = none := (vor_2018_none _ (by decide +kernel) .ja .ehegatte false).1
+example : empfaengerPflicht ⟨2017, 6, 30⟩ .ja .ja = none := (vor_2018_none _ (by decide +kernel) .ja .ehegatte false ⟨2000, 1, 1⟩ 2017 1 0 0 .festgesetzt false false false).1
 
 end AustrianLawLean.OoeSHG.Ersatz
