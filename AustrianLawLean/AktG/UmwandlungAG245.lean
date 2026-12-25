@@ -75,7 +75,6 @@ Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu §§ 245 bis 248, § 250
 ## Nicht modelliert
 
 * @nicht-modelliert p246/abs1: Namentliche Anführung der Zustimmenden in der Niederschrift; die Folge für Gründerstellung rechnet § 247 Abs 1.
-* @nicht-modelliert p246/abs3: Aufstellung der Bilanz durch die Geschäftsführer mit Verweis auf § 220 Abs 3; die Frist rechnet `bilanzRechtzeitig246`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

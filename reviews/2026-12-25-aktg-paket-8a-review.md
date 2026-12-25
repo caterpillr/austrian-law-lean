@@ -155,3 +155,32 @@ Nicht gemacht.
 ## Je Befund eine Zeile
 
 1 (K1) Annahmefrist vor 12/2022 ab Vollzug statt Bekanntmachung. 2 (K1) Ausschlussklausel bei AG→GmbH in Antwort und `anspruch244`. 3 (K1) `sicherheit96`-Signatur aus 7b bricht den Bau. 4 (K1) § 254 Abs 6 Umkehrschluss. 5 (K2) § 254 Abs 7 anders als § 107. 6 (K2) § 245 ohne Beurkundung und § 50 Abs 4, Doc-Text falsch. 7 (K2) § 99 Abs 4 und 6 fehlen. 8 (K2) § 240 bei § 234a fehlt. 9 (K2) Datumsgrenzen fehlen. 10 (K2) `@nicht-modelliert` mit Gehalt. 11 (K3) Fragesätze tragen die Antwort nicht ganz. 12 (K3) unmögliche Kapitalzahlen ergeben `.ja`. 13 (K4) Spannungsart und Format. 14 (K4) ‚Aktionär bleiben‘. 15 (K4) Kopf-Prosa. 16 (K4) VwGH nachtragen.
+
+## Erledigung
+
+Alle 16 Befunde am Normtext geprüft; alle trugen. Inoffiziell, keine Rechtsauskunft.
+
+1. Behoben in `annahmefrist234b`, `annahmeRechtzeitig234b` und, bei demselben Fehler auf main, `antragRechtzeitig225e`: Vor dem 1. Dezember 2022 ist der Tag der Bekanntmachung Eingabe (`FirmenbuchFuehrung.bekanntmachungstag10`), ohne ihn keine Antwort; der Fall 6 Ob 83/13v ist ein Satz (`annahme234b_vor2022`). Zeile in CORRECTIONS.md.
+2. Satz aus der Antwort gestrichen; `anspruch244` gibt bei Ausschluss oder Einschränkung `offen`, beide Lesarten im Kopf.
+3. `sicherheit96` mit `none` aufgerufen.
+4. `anmeldepflichtAbs6_254` rechnet wie `anmeldepflicht107Abs6` (`Ausgang`, andere Ereignisse ‚nicht geregelt‘).
+5. Der Wortlaut trägt `ausgeschlossen` (die Ausnahme steht im Text, Abs 1 nennt nur den Vorstand); `anmeldebefugt254` ruft `anmeldebefugt107` auf. Am GmbHG nichts geändert.
+6. `mehrheit245` ersetzt durch `beschluss245` (`beschlossen49`: Weg, Form, Mehrheit, weitere Erfordernisse, § 50 Abs 4 und 5).
+7. `vinkulierungZustimmung245` (Abs 4), `zustimmungAusserhalb245` (Abs 6), `wortlautfrage99_245` (Abs 3 und 5 `offen`).
+8. `angebotsunterlage234a`.
+9. Datumsgrenzen bei Annahme, Zahlung, Verjährung (§ 262 Abs 13) und `inNachgruendungsfrist247` (1. August 2009).
+10. Gerechnet: `fehlendeVeroeffentlichung249`, `bescheidEingereicht236`, `pruefberichtVorgelegt244`, `eintragungsangabe254`, `bericht253` und `pruefungNoetig253`. Doppelte Einträge (`@key` und `@nicht-modelliert`) entfernt, auch bei p246/abs3 (`bilanzRechtzeitig246`).
+11. Beide Fragen um die fehlenden Konjunktionen ergänzt.
+12. An der Quelle nicht geändert (viele Aufrufer); `beschluss236` und `beschluss237` geben bei unmöglichen Zahlen `none`. Folgearbeit im Paketbericht.
+13. Spannung im Format der Regel, Art ‚Einschränkung‘.
+14. Antwort ohne ‚Aktionär bleiben‘.
+15. ‚Position‘ und ‚wortgleich‘ berichtigt; § 262 Abs 44 erwähnt; `sicherheit243` rechnet wie `sicherheit96` (Eintragung vor dem 1. Dezember 2022: ab der Veröffentlichung, ohne ihren Tag keine Antwort).
+16. VwGH in den Köpfen zu §§ 245/250 und § 254 (Rechtssatz 90/13/0027 selbst gelesen, zu § 254 der Inhalt nach diesem Review).
+
+Zusatzfrage 8: `ersatzorgan234a` gestrichen (p234a/abs2/satz2 jetzt nicht modelliert); `grundlage235` und `vertragBeigefuegt237` geben eine Rechtsfolge (`Ausgang`); `prueferNoetig247` ohne den toten Parameter. Abschnitt 13: § 241 Satz 2 und § 250 Satz 2 rechnen mit `nachfolger241` und `nachfolger250`.
+
+Geänderte Signaturen: `annahmefrist234b` und `annahmeRechtzeitig234b` (Beschluss, Bekanntmachung, Ergebnis als `Option`), `zahlungFaellig234b` und `verjaehrungEnde234b` (Beschluss, `Option`), `inNachgruendungsfrist247` (`Option Bool`), `prueferNoetig247` (nur der Tag), `anmeldepflichtAbs6_254` (Ereignis, `Ausgang`), `grundlage235`, `vertragBeigefuegt237` (`Ausgang`), `antragRechtzeitig225e` (`bekanntmachung`), `mehrheit245` → `beschluss245`, `ersatzorgan234a` entfällt.
+
+Mutation der geänderten und neuen Definitionen (`-j 1`): § 10 UGB 9 von 9 gültigen getötet, § 225e 9/9, § 234b 20/20, §§ 235 bis 237 40/41, §§ 239 bis 244 34/35, §§ 245 bis 253 20/20, § 254 2/2. Überlebende: in `beschluss236` `≤` gegen `<` (gleichwertig: genau drei Viertel ist die gesetzliche Mehrheit); in `pruefberichtVorgelegt244` der Stichtag, mit einem Test am 1. August 2009 nachgetragen und nachgemessen (2/2). Ohne gültigen Mutanten: `prueferNoetig247`, `inNachgruendungsfrist247`, `anmeldepflichtAbs6_254`, `eintragungsangabe254` (von Sätzen abgedeckt, das Werkzeug erzeugt dort nur untypisierbare Varianten).
+
+Offen: die Folgearbeit zu `dreiViertelKapital`; Gate und Vollbau (Auftrag).

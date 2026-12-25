@@ -39,7 +39,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 234a (0 Treffer) und § 234b (2, beide gelesen), Suchworte ‚Barabfindung Umwandlung‘, ‚Angemessenheit der Barabfindung‘, ‚Widerspruch zur Niederschrift Barabfindung‘ in Rechtssätzen und Entscheidungstexten. VwGH und VfGH: nicht abgefragt.
+Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 234a (0 Treffer) und § 234b (2, beide gelesen), Suchworte ‚Barabfindung Umwandlung‘, ‚Angemessenheit der Barabfindung‘, ‚Widerspruch zur Niederschrift Barabfindung‘ in Rechtssätzen und Entscheidungstexten. VwGH und VfGH zu § 234b (Review, 25. Dezember 2026): keine Treffer.
 
 * § 234b Abs 3, OGH **RS0129030** (`ECLI:AT:OGH0002:2013:RS0129030`, 6Ob83/13v): »Bei der Frist gemäß § 234b Abs 3 Satz 2 AktG iVm § 244 Abs 4 AktG handelt es sich um eine materiell-rechtliche Frist« und der Zugang der Annahme innerhalb der Frist ist nötig; ein vor der Annahme gestellter Überprüfungsantrag wird durch die fristgerechte Annahme »saniert«. Gerechnet (`annahmeRechtzeitig234b`, `antrag234b`). Die Entscheidung betrifft eine Umwandlung (§ 244).
 * § 234b Abs 5, OGH **RS0129031** (`ECLI:AT:OGH0002:2013:RS0129031`, 6Ob83/13v): »Es ist dem Aktionär nicht gestattet, das Barabfindungsangebot nur für einen Teil seiner Anteile anzunehmen.« Gerechnet (`Annahme234b.teilweise`).

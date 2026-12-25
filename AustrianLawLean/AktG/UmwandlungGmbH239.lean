@@ -42,7 +42,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 239 (4), § 240 (1), § 241 (4), § 244 (1), alle gesichtet; § 242 und § 243 ohne Treffer. Suchworte ‚formwechselnde Umwandlung‘ (Rechtssätze 3, Entscheidungstexte 11) und ‚Barabfindung Umwandlung‘ (2 / 38). VwGH und VfGH: nicht abgefragt.
+Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 239 (4), § 240 (1), § 241 (4), § 244 (1), alle gesichtet; § 242 und § 243 ohne Treffer. Suchworte ‚formwechselnde Umwandlung‘ (Rechtssätze 3, Entscheidungstexte 11) und ‚Barabfindung Umwandlung‘ (2 / 38). VwGH und VfGH zu § 239 (Review, 25. Dezember 2026): keine Treffer; zu §§ 240 bis 244 nicht abgefragt.
 
 * § 239, § 241, OGH **RS0049496** (`ECLI:AT:OGH0002:1989:RS0049496`, 6Ob702/88): »Durch formwechselnde Umwandlung einer Aktiengesellschaft in eine GmbH gemäß § 239 AktG wird die Identität der Gesellschaft nicht berührt.« Gerechnet (`wirkung241`).
 * § 239, OGH **RS0122411** (`ECLI:AT:OGH0002:2007:RS0122411`, 2Ob105/07s): »werden beim Formwechsel die Rechtsverhältnisse, wie zum Beispiel aufrechte Arbeitsverhältnisse, als ident fortgesetzt.« Entspricht dem Fortbestand.
@@ -418,6 +418,7 @@ theorem bericht244_beispiele :
 theorem sinngemaess239_beispiele :
     pruefberichtVorgelegt244 ⟨2026, 1, 1⟩ false = some .ausgeschlossen ∧ pruefberichtVorgelegt244 ⟨2026, 1, 1⟩ true = some .nichtGeregelt ∧
       pruefberichtVorgelegt244 ⟨2009, 7, 31⟩ true = none ∧
+      pruefberichtVorgelegt244 ⟨2009, 8, 1⟩ true = some .nichtGeregelt ∧
       angebotsunterlage234a k26 ⟨2026, 6, 1⟩ true none ⟨2027, 4, 25⟩ = some .ausgeschlossen ∧
       angebotsunterlage234a k26 ⟨2026, 6, 1⟩ false none ⟨2027, 4, 25⟩ = some .nichtGeregelt ∧
       angebotsunterlage234a k26 ⟨2007, 12, 15⟩ true none ⟨2027, 4, 25⟩ = none ∧

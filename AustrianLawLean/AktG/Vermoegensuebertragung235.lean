@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 235 (2), § 236 (1), § 237 (3), alle gelesen; Suchworte ‚Übertragung des ganzen Gesellschaftsvermögens‘ (Rechtssätze 0, Entscheidungstexte 2) und ‚Holzmüller‘ (Rechtssätze 2, Entscheidungstexte 12). VwGH und VfGH: nicht abgefragt.
+Abgefragt am 25. Dezember 2026, Justiz: Rechtssätze zu § 235 (2), § 236 (1), § 237 (3), alle gelesen; Suchworte ‚Übertragung des ganzen Gesellschaftsvermögens‘ (Rechtssätze 0, Entscheidungstexte 2) und ‚Holzmüller‘ (Rechtssätze 2, Entscheidungstexte 12). VwGH und VfGH zu §§ 235 und 237 (Review, 25. Dezember 2026): keine Treffer; zu § 236 nicht abgefragt.
 
 * § 237, OGH **RS0103746** (`ECLI:AT:OGH0002:1996:RS0103746`, 1Ob566/95): »dabei reicht es aus, wenn der wesentliche Teil dieser Vermögensaktiven erfaßt ist.« Gerechnet (`erfasst237`, Sicht `rechtsprechung`).
 * § 237, OGH **RS0132063** (`ECLI:AT:OGH0002:2018:RS0132063`, 6Ob38/18h): »Mit „Übertragung“ ist nicht erst die (sachenrechtliche) Verfügung, sondern bereits das Verpflichtungsgeschäft, also der Veräußerungsvertrag gemeint.« Die Zustimmung der Hauptversammlung ist nach demselben Rechtssatz Voraussetzung der Wirksamkeit. Gerechnet (`wirksam237`).
