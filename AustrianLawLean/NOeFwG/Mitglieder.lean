@@ -133,6 +133,7 @@ def wahltagTermingerecht (e : Ebene) (tag : Datum) : Option Wertung :=
 /-- Rückwärtsfrist von `n` Tagen: rechtzeitig bis zum rechnerischen Tag, verspätet nach ihm; liegt er auf einem freien
 Tag, ist eine Handlung nach dem vorangehenden Werktag `offen` (Lesart). -/
 def rueckwaerts (n : Nat) (wahltag tag : Datum) : Wertung :=
+  if wahltag.jahr < 2000 || tag.jahr < 2000 then .offen else
   let grenze := wahltag.toTag - n
   if grenze < tag.toTag then .nein
   else if (vorangehenderTagAvg (argKalender .offen) grenze) < tag.toTag then .offen
@@ -206,10 +207,11 @@ ernennen; verstreicht die Frist ungenützt, gilt die Wahl als bestätigt, auch w
 einem freien Tag rückt, ist offen (§ 33 Abs 2 AVG oder Art 5 EuFrÜb); solange die Antwort aussteht und die Frist läuft,
 `offen`. -/
 def wahlBestaetigt (a : Antwort) (wahl stichtag : Datum) : Wertung :=
+  if wahl.jahr < 2000 || stichtag.jahr < 2000 then .offen else
   let frist := endeAvgOderArt5 (Datum.plusTage wahl 14)
   match a with
   | .zustimmung => .ja
-  | .eigeneErnennung am => Wertung.nicht (frist.rechtzeitig am.toTag)
+  | .eigeneErnennung am => if am.jahr < 2000 then .offen else Wertung.nicht (frist.rechtzeitig am.toTag)
   | .keine => if frist.rechtzeitig stichtag.toTag = .nein then .ja else .offen
 
 /-- § 72 Abs 2 und 6: passiv wahlberechtigt ist ein aktives Mitglied mit einer der sieben Funktionen, das noch nicht in
@@ -226,7 +228,7 @@ def ausbildungsfristJahre (erstwahl : Datum) : Nat :=
 /-- § 70 Abs 3: ist die Ausbildung am `abschluss` noch innerhalb der Frist? `nein` heißt: die Funktion ist erloschen.
 Vor dem 1. Jänner 2016 gewählte Personen erfasst das Modell nicht (`none`). -/
 def ausbildungRechtzeitig (erstwahl abschluss : Datum) : Option Wertung :=
-  if Datum.lt erstwahl ⟨2016, 1, 1⟩ then none else
+  if Datum.lt erstwahl ⟨2016, 1, 1⟩ || abschluss.jahr < 2000 then none else
   some ((endeAvgOderArt5 (Datum.plusJahre erstwahl (ausbildungsfristJahre erstwahl))).rechtzeitig abschluss.toTag)
 
 /-! ## Ende der Funktionen (§§ 68, 72 Abs 8) -/
@@ -239,7 +241,7 @@ def misstrauensantragGueltig (schriftlich : Bool) (unterschriften wahlberechtigt
 stimmberechtigten Mitglieder ohne die Betroffenen. Vor dem 5. April 2016 `none`. -/
 def misstrauenAusgesprochen (antragGueltig geheim : Bool) (jaStimmen stimmberechtigtOhneBetroffene : Nat)
     (antrag beschluss : Datum) : Option Wertung :=
-  if Datum.lt beschluss giltAbWahlen then none else
+  if Datum.lt beschluss giltAbWahlen || antrag.jahr < 2000 then none else
   let mehrheit := antragGueltig && geheim && decide (jaStimmen ≤ stimmberechtigtOhneBetroffene) &&
     decide (2 * stimmberechtigtOhneBetroffene ≤ 3 * jaStimmen) && decide (0 < stimmberechtigtOhneBetroffene)
   let tage := beschluss.toTag - antrag.toTag
@@ -260,7 +262,7 @@ def ersatzwahlAusschreibungRechtzeitig (ende ausschreibung : Datum) : Option Wer
 § 87 Abs 12 (13. März bis 30. Juni 2020), beginnt sie mit 1. Juli 2020 neu; für Funktionen, die vor dem 14. Februar 2020
 endeten und deren Durchführungsfrist in die Unterbrechung reicht, rechnet das Modell nicht (`none`). -/
 def ersatzwahlRechtzeitig (ende ausschreibung wahl : Datum) : Option Wertung :=
-  if Datum.lt ende giltAbWahlen then none else
+  if Datum.lt ende giltAbWahlen || wahl.jahr < 2000 then none else
   if Datum.lt ende ⟨2020, 2, 14⟩ && Datum.le ausschreibung ⟨2020, 6, 30⟩ &&
     (Datum.le ⟨2020, 3, 13⟩ (Datum.plusTage ausschreibung 14) || Datum.le ⟨2020, 3, 13⟩ (Datum.plusTage ende 42)) then none
   else
