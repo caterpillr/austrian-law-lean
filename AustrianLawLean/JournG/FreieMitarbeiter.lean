@@ -82,6 +82,7 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
 
 ## Nicht modelliert
 
+* Die Kosten der Kundmachung des Gesamtvertrags (§ 20 Abs 3 Satz 2).
 * Der Postlauf: `hinterlegung` und `anzeige` sind der für die Frist maßgebliche Tag. Ob die Tage der Beförderung nach § 33 Abs 3 AVG
   nicht einzurechnen sind (dann zählt die Postaufgabe) oder das Einlangen beim Bundesministerium zählt, entscheidet das Modul nicht.
   Wer nur das Einlangen kennt und eine frühere Postaufgabe nicht ausschließen kann, darf aus `nein` nicht auf Verspätung schließen.

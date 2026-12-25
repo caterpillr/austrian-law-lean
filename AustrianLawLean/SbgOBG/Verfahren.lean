@@ -194,19 +194,20 @@ inductive Zustand where
 § 9 Abs 1 Z 2, 3, 5 oder 6, auf die § 8 nicht anzuwenden ist. `none`: vor `geltungsbeginn`. -/
 def entfernenDarf (stichtag : Datum) (z : Zustand) (ausgenommenZ2356 : Bool) : Option Wertung :=
   geltend stichtag <|
-    if ausgenommenZ2356 then .nein
-    else match z with
-      | .ankuendigungOhneBerechtigung | .anlageOhneBewilligung | .abgelaufen => .ja
-      | .abweichend w => w
+    match z with
+      | .ankuendigungOhneBerechtigung => if ausgenommenZ2356 then .nein else .ja
+      | .anlageOhneBewilligung => if ausgenommenZ2356 then .offen else .ja
+      | .abgelaufen => if ausgenommenZ2356 then .nein else .ja
+      | .abweichend w => if ausgenommenZ2356 then .nein else w
       | .berechtigt => .nein
 
 /-- § 8 Satz 3: Sind die Rechte am Gegenstand am Tag `heute` erloschen? `zugestellt`: Zustellung der Aufforderung zur Übernahme,
-`none`: noch nicht zugestellt; `uebernommenAm`: Übernahme. `none`: `heute` vor `geltungsbeginn`. -/
+`none`: noch nicht zugestellt; `uebernommenAm`: Übernahme. Bei Zustellung vor 2000 rechnet die Tageszählung nicht: `offen`. `none`: `heute` vor `geltungsbeginn`. -/
 def rechteErloschen (zugestellt uebernommenAm : Option Datum) (heute : Datum) : Option Wertung :=
   geltend heute <|
     match zugestellt with
     | none => .nein
-    | some z => versaeumt (endeAvgOderArt5 (Datum.plusMonate z 1)) uebernommenAm heute
+    | some z => if z.jahr < 2000 then .offen else versaeumt (endeAvgOderArt5 (Datum.plusMonate z 1)) uebernommenAm heute
 
 /-- **Ohne Zustellung kein Erlöschen,** gleich wie lange der Gegenstand verwahrt wird. -/
 theorem ohne_zustellung_kein_erloeschen (u : Option Datum) (heute : Datum) (h : ¬ heute.toTag < geltungsbeginn.toTag) :
@@ -221,14 +222,11 @@ def entschaedigung (stichtag : Datum) (gehoerigeSorgfalt : Wertung) : Option Wer
 
 /-! ## § 10 Abs 2: Einzelbewilligung für Antennenmasten -/
 
-/-- § 10 Abs 2 Satz 1 und 3: Darf bewilligt werden („nur … wenn“: notwendige Bedingung, `nein` oder `offen`)? Nicht gestörtes Orts-, Straßen- oder Landschaftsbild, schriftliche Zustimmung
-des Verfügungsberechtigten (außer er selbst sucht an) und die Unterlagen. `none`: vor `geltungsbeginn`. -/
-def einzelbewilligungErteilbar (stichtag : Datum) (stoert : Wertung) (antragstellerVerfuegt zustimmung lageplan ansichten : Bool) :
-    Option Wertung :=
-  geltend stichtag <|
-    match Wertung.und (Wertung.ofBool ((antragstellerVerfuegt || zustimmung) && lageplan && ansichten)) (Wertung.nicht stoert) with
-    | .nein => .nein
-    | _ => .offen
+/-- § 10 Abs 2 Satz 1: Darf bewilligt werden („nur … wenn“: notwendige Bedingung, `nein` oder `offen`)? `stoert`: Das Orts-,
+Straßen- oder Landschaftsbild wird gestört. Die Beilagen nach Satz 3 („anzuschließen“: Zustimmung, Lageplan, Ansichten) sind
+ohne genannte Rechtsfolge und deshalb kein Ausschlussgrund. `none`: vor `geltungsbeginn`. -/
+def einzelbewilligungErteilbar (stichtag : Datum) (stoert : Wertung) : Option Wertung :=
+  geltend stichtag (match stoert with | .ja => .nein | _ => .offen)
 
 /-- § 10 Abs 2 Satz 4: Darf über das am `kundgemachtAm` kundgemachte Ansuchen am `entscheidungAm` entschieden werden? Erst nach
 Ablauf der vier Wochen. `none`: Kundmachung vor `geltungsbeginn`. -/
@@ -315,6 +313,8 @@ example : verlaengern ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2029, 1, 9⟩ true fa
 /-- § 8: Befugnis, Ausnahmen des § 9 Abs 3, Erlöschen der Rechte nach einem Monat (Zustellung Montag, 4. Jänner 2027). -/
 example : let t : Datum := ⟨2027, 1, 4⟩
     entfernenDarf t .abgelaufen false = some .ja ∧ entfernenDarf t .abgelaufen true = some .nein ∧
+    entfernenDarf t .anlageOhneBewilligung true = some .offen ∧
+    rechteErloschen (some ⟨1999, 6, 1⟩) (some ⟨2000, 3, 1⟩) ⟨2027, 1, 1⟩ = some .offen ∧
     entfernenDarf t .berechtigt false = some .nein ∧ entfernenDarf t (.abweichend .nein) false = some .nein ∧
     entfernenDarf t (.abweichend .offen) false = some .offen ∧
     rechteErloschen (some t) none ⟨2027, 2, 4⟩ = some .nein ∧ rechteErloschen (some t) none ⟨2027, 2, 5⟩ = some .ja ∧
@@ -332,10 +332,9 @@ example : let k : Datum := ⟨2027, 1, 4⟩
     aeusserungEinzubeziehen k false true ⟨2027, 1, 10⟩ = some .nein ∧
     aeusserungEinzubeziehen k true true ⟨2027, 1, 3⟩ = some .nein ∧ erhaltungsauftrag k .ja .ja = some .ja ∧
     erhaltungsauftrag k .nein .ja = some .nein ∧
-    einzelbewilligungErteilbar k .nein false true true true = some .offen ∧
-    einzelbewilligungErteilbar k .nein false false true true = some .nein ∧
-    einzelbewilligungErteilbar k .nein true false true true = some .offen ∧
-    einzelbewilligungErteilbar k .offen true false true true = some .offen ∧
+    einzelbewilligungErteilbar k .nein = some .offen ∧
+    einzelbewilligungErteilbar k .ja = some .nein ∧
+    einzelbewilligungErteilbar k .offen = some .offen ∧
     einzelbewilligungUnwirksam k none ⟨2030, 1, 4⟩ = some .nein ∧
     einzelbewilligungUnwirksam k none ⟨2030, 1, 8⟩ = some .ja ∧
     einzelbewilligungUnwirksam k (some ⟨2029, 12, 1⟩) ⟨2031, 1, 1⟩ = some .nein := by decide +kernel

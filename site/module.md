@@ -776,7 +776,7 @@
 | [`BSG/Strafen.lean`](AustrianLawLean/BSG/Strafen.lean) | §§ 20, 22, 29 BSG 1999: Strafrahmen, Entziehung der Betriebsbewilligung, Anwendungsbeginn | `bsg_weitere_strafe_hebt_z4_nicht_auf`, `entzug_lesarten_offen` |
 | [`BSpG/Begriffe.lean`](AustrianLawLean/BSpG/Begriffe.lean) | § 1 BSpG, OGH RS0119033 | `erfasst_nein_bei_fehlendem_bezug`, `erfasst_monoton`, `glaeubiger_unabhaengig` |
 | [`BSpG/Geschaeft.lean`](AustrianLawLean/BSpG/Geschaeft.lean) | §§ 2, 6, 8 Abs 3 und 9 BSpG | `fuenffach_grenze`, `anlage_bis_1997`, `fremdwaehrung_ohne_masse_nein` |
-| [`BSpG/Konzession.lean`](AustrianLawLean/BSpG/Konzession.lean) | §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `bausparkasse_zustimmung_unerheblich` |
+| [`BSpG/Konzession.lean`](AustrianLawLean/BSpG/Konzession.lean) | §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `ohne_bewilligung_unwirksam` |
 | [`BSpG/Sicherstellung.lean`](AustrianLawLean/BSpG/Sicherstellung.lean) | § 8 Abs 1, 2 und 4, § 10 BSpG | `vorlasten_grenze`, `beleihung_offen_gdw`, `zufuehrung_lesarten_unterscheiden_gdw` |
 | [`BSpG/Strafe.lean`](AustrianLawLean/BSpG/Strafe.lean) | § 15 BSpG samt früheren Fassungen | `hoechststrafe_grenzen`, `gerichtlich_strafbar_nie` |
 | [`BSpG/Zinsen.lean`](AustrianLawLean/BSpG/Zinsen.lean) | § 7 Abs 3, § 4 Abs 2 und 3 BSpG | `abs3_ja_gdw`, `ohne_erhoehung_nein`, `lesarten_unterscheiden_gdw` |

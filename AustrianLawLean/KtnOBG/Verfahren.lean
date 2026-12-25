@@ -57,7 +57,7 @@ dieser Zeit ist das Ergebnis nicht verlässlich.
 
 Wie in `KtnOBG.Bewilligung` (`KtnOBG.Bewilligung.geltungsbeginn`, 1. April 2014, LGBl. Nr. 11/2014). Vor diesem Tag geben alle
 Funktionen mit Stichtag `none`; die früheren Fassungen der §§ 5 und 10 sind nicht modelliert. Gelesen: die
-Übergangsbestimmungen in Anlage 1 (abgelaufene Fiktionen) und Art II LGBl. Nr. 11/2014 (siehe `KtnOBG.Bewilligung`).
+Übergangsbestimmungen in Anlage 1 (Fiktionen für Altbestand, die für alte lebende Einfriedungen gilt unbefristet) und Art II LGBl. Nr. 11/2014 (siehe `KtnOBG.Bewilligung`).
 
 ## Rechtsprechung
 
@@ -120,7 +120,7 @@ inductive Massnahme where
   | schilf
   /-- lit h: Ablagerungs- und Lagerplätze. -/
   | ablagerungsplatz
-  /-- lit i: Verkaufsstände; ausgenommen im Rahmen von Märkten. -/
+  /-- lit i: Verkaufsstände; ausgenommen im Rahmen von Märkten und marktähnlichen Veranstaltungen. -/
   | verkaufsstand (imMarkt : Bool)
   /-- lit j: Wohnwägen in Vorgärten. -/
   | wohnwagenImVorgarten
@@ -226,7 +226,7 @@ def hoehenbedingungZulaessig (stichtag : Datum) (lebend : Bool) : Option Wertung
   geltend stichtag (if lebend then .ja else .offen)
 
 /-- § 9 Abs 7: Hat der Bürgermeister eine Höhe festzulegen? Eine nicht lebende Einfriedung grenzt bereits ab, im räumlichen
-Zusammenhang wird eine Hecke angelegt, und ihre Höhe verletzt in weiterer Folge Interessen des Ortsbildschutzes. `none`: vor
+Zusammenhang wird eine Hecke angelegt, und ihre Höhe verletzt in weiterer Folge Interessen des Ortsbildschutzes. Die Antwort betrifft nur § 9 Abs 7, nicht Altbestand nach der Anlage. `none`: vor
 `geltungsbeginn`. -/
 def heckenhoeheFestzulegen (stichtag : Datum) (nichtLebendeAbgrenzung heckeImZusammenhang : Bool) (hoeheVerletzt : Wertung) :
     Option Wertung :=

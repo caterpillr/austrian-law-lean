@@ -139,7 +139,7 @@ theorem anschluss_gleich_unschaedlich (e h : Datum) (l s : Nat) (hl : l ≤ 1100
 inductive Art where
   | zubau
   | umbau
-  /-- Andere Maßnahme; `anlageAlternativlos` nur für Antennen- und Solaranlagen (lit c Z 1 und 4). -/
+  /-- Andere Maßnahme; `antenneOderSolar`: die Ausweichregel (`keineAlternative`) gilt nur für Antennen- und Solaranlagen (lit c Z 1 und 4). -/
   | sonstige (antenneOderSolar : Bool)
   deriving DecidableEq, Repr
 
@@ -170,6 +170,8 @@ inductive Zonenvorhaben where
   | umbauCharakteristisch
   /-- Kein Gebäudevorhaben der lit a bis c: nur die Gepräge-Voraussetzung. -/
   | sonstiges
+  /-- Andere bauliche Maßnahme (§ 17 Abs 1 lit d) an einem charakteristischen Gebäude: § 17 Abs 2 mit § 7 Abs 1 lit c. -/
+  | andereMassnahmeCharakteristisch
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 1 und § 20: Ist in der Schutzzone zu erteilen? Das Gepräge darf nicht beeinträchtigt sein, dazu lit a (`strassenbild`:
@@ -183,6 +185,7 @@ def erteilenZone (stichtag : Datum) (v : Zonenvorhaben) (ensembleschutzzone : Bo
       | .gebaeude => strassenbild
       | .zubauCharakteristisch | .umbauCharakteristisch => Wertung.und strassenbild gebaeude
       | .sonstiges => .ja
+      | .andereMassnahmeCharakteristisch => gebaeude
     let ensemble : Wertung := if ensembleschutzzone then sichtbeziehungenGewahrt else .ja
     Wertung.und (Wertung.und (Wertung.nicht beeintraechtigt) lit) ensemble
 
@@ -194,16 +197,19 @@ theorem zubau_braucht_strassenbild (stichtag : Datum) (e : Bool) (b g s : Wertun
   rw [ite_eq_right hg]
   cases e <;> cases b <;> cases g <;> cases s <;> rfl
 
-/-- § 19 Abs 2: Abbruch eines **nicht** charakteristischen Gebäudes in der Schutzzone. `denkmal`: denkmalgeschützt;
-`denkmalBewilligt`: rechtskräftige denkmalschutzrechtliche Bewilligung liegt vor. `none`: vor `geltungsbeginn`. -/
-def abbruchZone (stichtag : Datum) (denkmal denkmalBewilligt : Bool) (beeintraechtigt : Wertung) : Option Wertung :=
+/-- § 19 Abs 2 und § 20: Abbruch eines **nicht** charakteristischen Gebäudes in der Schutzzone oder Ensembleschutzzone. `denkmal`:
+denkmalgeschützt; `denkmalBewilligt`: rechtskräftige denkmalschutzrechtliche Bewilligung liegt vor; in der Ensembleschutzzone
+müssen auch Sichtbeziehungen und Raumwirkungen gewahrt sein. `none`: vor `geltungsbeginn`. -/
+def abbruchZone (stichtag : Datum) (denkmal denkmalBewilligt ensembleschutzzone : Bool)
+    (beeintraechtigt sichtbeziehungenGewahrt : Wertung) : Option Wertung :=
   geltend stichtag <|
-    if denkmal && !denkmalBewilligt then .nein else Wertung.nicht beeintraechtigt
+    if denkmal && !denkmalBewilligt then .nein
+    else Wertung.und (Wertung.nicht beeintraechtigt) (if ensembleschutzzone then sichtbeziehungenGewahrt else .ja)
 
 /-- **Denkmalschutz geht vor:** Ohne rechtskräftige Bewilligung darf nicht abgebrochen werden, auch wenn nichts beeinträchtigt
 wird. -/
-theorem denkmal_ohne_bewilligung (stichtag : Datum) (b : Wertung) (hg : ¬ stichtag.toTag < geltungsbeginn.toTag) :
-    abbruchZone stichtag true false b = some .nein := by
+theorem denkmal_ohne_bewilligung (stichtag : Datum) (e : Bool) (b s : Wertung) (hg : ¬ stichtag.toTag < geltungsbeginn.toTag) :
+    abbruchZone stichtag true false e b s = some .nein := by
   unfold abbruchZone geltend
   rw [ite_eq_right hg]
   rfl
@@ -211,7 +217,8 @@ theorem denkmal_ohne_bewilligung (stichtag : Datum) (b : Wertung) (hg : ¬ stich
 /-! ## § 21 Abs 3 und § 22 Abs 5 -/
 
 /-- § 21 Abs 3: Nach dem Erlöschen der Bewilligung sind bereits errichtete Teile zu beseitigen; kommt der Inhaber dem nicht nach,
-hat die Behörde es mit Bescheid aufzutragen. Ergebnis: Ist ein Auftrag zu erlassen? `none`: vor `geltungsbeginn`. -/
+hat die Behörde es mit Bescheid aufzutragen. Ergebnis: Ist ein Auftrag zu erlassen? Angenommen ist, dass kein Bau- oder
+Straßenbauverfahren geführt wird (§ 23 Abs 3). `none`: vor `geltungsbeginn`. -/
 def beseitigungsauftragNachErloeschen (stichtag : Datum) (erloschen errichteteTeile beseitigt wiederhergestellt : Bool) :
     Option Bool :=
   geltend stichtag (erloschen && errichteteTeile && !(beseitigt && wiederhergestellt))
@@ -240,8 +247,9 @@ inductive Auftrag where
   deriving DecidableEq, Repr
 
 /-- § 24 Abs 1: Ausführung ohne die erforderliche Bewilligung, **während sie läuft**. `untersagtAm`: Tag der Untersagung oder
-Einstellung, `none`: noch nicht; `angesuchtAm`: nachträgliches Ansuchen; `versagt`: die Bewilligung wurde versagt. `none`: vor
-`geltungsbeginn`. -/
+Einstellung, `none`: noch nicht; `angesuchtAm`: nachträgliches Ansuchen; `versagt`: die Bewilligung wurde versagt. Bei Untersagung vor 2000 rechnet die
+Tageszählung nicht: `offen`. Angenommen ist, dass kein Bau- oder Straßenbauverfahren geführt wird (§ 23 Abs 3: dann gilt an
+Stelle des § 24 das Baurecht). `none`: vor `geltungsbeginn`. -/
 def auftragBeiAusfuehrung (heute : Datum) (ohneBewilligung : Bool) (untersagtAm angesuchtAm : Option Datum)
     (versagt : Bool) : Option Auftrag :=
   geltend heute <|
@@ -250,6 +258,7 @@ def auftragBeiAusfuehrung (heute : Datum) (ohneBewilligung : Bool) (untersagtAm 
       | none => .untersagen
       | some u =>
         if versagt then .beseitigen
+        else if u.jahr < 2000 then .offen
         else match versaeumt (endeAvgOderArt5 (Datum.plusMonate u 1)) angesuchtAm heute with
           | .ja => .beseitigen
           | .nein => .abwarten
@@ -266,7 +275,8 @@ theorem ohne_untersagung_kein_auftrag (h : Datum) (a : Option Datum) (v : Bool) 
 /-- § 24 Abs 2 und 3: Das Vorhaben ist **ausgeführt**. `bewilligungsbeduerftigeAbweichung`: bei einer Abweichung von der
 Bewilligung, ob die Abweichung selbst eine Bewilligung nach § 17 Abs 1 oder § 18 Abs 1 gebraucht hätte (Abs 3; `true` auch für
 die Ausführung ganz ohne Bewilligung); `werbeeinrichtungLitF`: § 17 Abs 1 lit f. `fristBis`: von der Behörde gesetztes Fristende,
-`none`: noch nicht gesetzt. `none`: vor `geltungsbeginn`. -/
+`none`: noch nicht gesetzt. Bei Fristende vor 2000: `offen`. Angenommen ist, dass kein Bau- oder
+Straßenbauverfahren geführt wird (§ 23 Abs 3). `none`: vor `geltungsbeginn`. -/
 def auftragNachAusfuehrung (heute : Datum) (bewilligungsbeduerftigeAbweichung werbeeinrichtungLitF : Bool)
     (fristBis angesuchtAm : Option Datum) (versagt : Bool) : Option Auftrag :=
   geltend heute <|
@@ -276,6 +286,7 @@ def auftragNachAusfuehrung (heute : Datum) (bewilligungsbeduerftigeAbweichung we
     else match fristBis with
       | none => if angesuchtAm.isSome then .abwarten else .fristSetzen
       | some f =>
+        if f.jahr < 2000 then .offen else
         match versaeumt (endeAvgOderArt5 f) angesuchtAm heute with
         | .ja => .beseitigen
         | .nein => .abwarten
@@ -325,10 +336,12 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     erteilenZone t .gebaeude true .nein .ja .ja .nein = some .nein ∧
     erteilenZone t .sonstiges false .ja .ja .ja .ja = some .nein ∧
     erteilenZone t .gebaeude false .nein .offen .ja .ja = some .offen ∧
-    abbruchZone t false false .nein = some .ja ∧ abbruchZone t true true .nein = some .ja ∧
-    abbruchZone t false false .ja = some .nein := by decide +kernel
+    abbruchZone t false false false .nein .nein = some .ja ∧ abbruchZone t true true false .nein .nein = some .ja ∧
+    abbruchZone t false false false .ja .ja = some .nein ∧
+    abbruchZone t false false true .nein .nein = some .nein ∧
+    erteilenZone t .andereMassnahmeCharakteristisch false .nein .nein .nein .nein = some .nein := by decide +kernel
 
-example : abbruchZone ⟨2027, 1, 4⟩ true false .nein = some .nein := denkmal_ohne_bewilligung _ _ (by decide +kernel)
+example : abbruchZone ⟨2027, 1, 4⟩ true false false .nein .ja = some .nein := denkmal_ohne_bewilligung _ _ _ _ (by decide +kernel)
 
 example : erteilenGebaeude ⟨2027, 1, 4⟩ (.sonstige false) .ja .ja .nein .ja .ja
     = erteilenGebaeude ⟨2027, 1, 4⟩ (.sonstige false) .ja .ja .nein .nein .nein := ausweichregel_nur_anlagen _ _ _ _ _ _ _ _
@@ -367,7 +380,7 @@ example : let t : Datum := ⟨2027, 1, 4⟩
 
 /-- Grenztag des Geltungsbeginns: am 6. Juli 2026 nichts geregelt. -/
 theorem tir_verfahren_vor_geltungsbeginn_keine_antwort :
-    solarfiktion ⟨2026, 7, 6⟩ 5000 1 1 none ⟨2027, 1, 1⟩ = none ∧ abbruchZone ⟨2026, 7, 6⟩ true false .nein = none ∧
+    solarfiktion ⟨2026, 7, 6⟩ 5000 1 1 none ⟨2027, 1, 1⟩ = none ∧ abbruchZone ⟨2026, 7, 6⟩ true false false .nein .ja = none ∧
     auftragBeiAusfuehrung ⟨2026, 7, 6⟩ true none none false = none ∧
     erteilenZone ⟨2026, 7, 6⟩ .gebaeude false .nein .ja .ja .ja = none ∧
     erteilenZone ⟨2026, 7, 7⟩ .gebaeude false .nein .ja .ja .ja = some .ja := by decide +kernel

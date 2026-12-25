@@ -43,8 +43,8 @@ wiedergegeben, nicht wörtlich zitiert.
 * § 8 Abs 3 Z 1: bis 31. März 2012 nur Zwischendarlehen. § 9 Abs 1: bis 31. Dezember 1998 ‚in fremder Währung‘ mit Ausnahme
   für österreichische Zollausschlussgebiete (`NOR12052577`). Abs 2: Absehen durch den Bundesminister für Finanzen
   (`NOR12056743`), seit 1. April 2002 durch die FMA (`NOR40020805`).
-* Bis 7. Juli 2022: Das Emissionsgeschäft nach § 1 Abs 1 Z 9 BWG war nicht oder nur eingeschränkt genannt; die geltende
-  Liste gilt ab 8. Juli 2022 (§ 18 Abs 1i).
+* Bis 7. Juli 2022 (`NOR40155590` Z 4): Das Emissionsgeschäft nach § 1 Abs 1 Z 9 BWG war ‚eingeschränkt auf die Ausgabe von
+  Pfandbriefen und fundierten Bankschuldverschreibungen‘; die geltende Liste gilt ab 8. Juli 2022 (§ 18 Abs 1i).
 
 ## Wie das Modell liest
 

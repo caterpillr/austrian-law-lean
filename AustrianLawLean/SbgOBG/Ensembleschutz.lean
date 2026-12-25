@@ -143,10 +143,10 @@ def aenderungZulaessig (stichtag : Datum) (ohneBedeutung fuegtSichEin : Wertung)
   geltend stichtag (match Wertung.und ohneBedeutung fuegtSichEin with | .nein => .nein | _ => .offen)
 
 /-- § 31 Abs 1: Bedarf es einer Bewilligung der Baubehörde? Beseitigung erhaltener Bauteile (auch Abbruch) und im Orts- oder
-Stadtbild wahrnehmbare Änderungen eines charakteristischen Baues. `none`: vor `geltungsbeginn` oder der Bau ist nicht
-charakteristisch (dann regelt § 31 nichts). -/
+Stadtbild wahrnehmbare Änderungen eines charakteristischen Baues („jedenfalls“). `none`: vor `geltungsbeginn` oder § 31
+sagt dazu nichts (nicht charakteristisch, oder weder Beseitigung noch wahrnehmbare Änderung). -/
 def baubewilligungNoetig (stichtag : Datum) (charakteristisch beseitigt aenderungWahrnehmbar : Bool) : Option Bool :=
-  geltend stichtag (if charakteristisch then some (beseitigt || aenderungWahrnehmbar) else none) |>.join
+  geltend stichtag (if charakteristisch && (beseitigt || aenderungWahrnehmbar) then some true else none) |>.join
 
 /-- § 32 Abs 2: Darf für Neubauten, Erneuerung, Zu- und Aufbauten bewilligt werden? Nur wenn die harmonische Einfügung
 sichergestellt erscheint (notwendige Bedingung: `nein` oder `offen`). `none`: vor
@@ -198,7 +198,7 @@ example : let t : Datum := ⟨2027, 1, 4⟩
     ausserhalbBeseitigungsverbot t .abbruchBau .offen .nein .nein = some .offen ∧
     aenderungZulaessig t .ja .ja = some .offen ∧ aenderungZulaessig t .ja .nein = some .nein ∧
     aenderungZulaessig t .nein .ja = some .nein ∧
-    baubewilligungNoetig t true false true = some true ∧ baubewilligungNoetig t true false false = some false ∧
+    baubewilligungNoetig t true false true = some true ∧ baubewilligungNoetig t true false false = none ∧
     baubewilligungNoetig t false true true = none ∧ erhaltungspflichtCharakteristisch t .ja true .nein = some .ja ∧
     erhaltungspflichtCharakteristisch t .ja false .nein = some .nein ∧
     neubauBewilligen t .offen = some .offen ∧ gestaltungsbeirat t true false = some .pflicht ∧

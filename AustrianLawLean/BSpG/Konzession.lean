@@ -77,8 +77,8 @@ abgefragt.
 ## Nicht modelliert
 
 * § 4 Abs 1 erster Halbsatz (Aushändigung bei Vertragsabschluss) und Abs 2 (Tarifangebote auf Verlangen).
-* § 7 Abs 1 Satz 3 (Bewilligung mit Wirkung für bestehende Verträge) und § 13 Abs 2 Satz 2 und 3, Abs 3 (Bewilligungsmaßstab
-  im Einzelnen, Veröffentlichung, Übergang der Rechte).
+* § 7 Abs 1 Satz 3 (Bewilligung mit Wirkung für bestehende Verträge) und § 13 Abs 2 Satz 3, Abs 3 (Veröffentlichung,
+  Übergang der Rechte).
 * § 16 Abs 1 und 3 (Fortgeltung bestehender Konzessionen, Einreichung binnen sechs Monaten ab 1. Jänner 1994).
 * §§ 11, 12 und 14 (Verordnungsermächtigung, Jahresabschluss, Staatskommissär). Verordnungen der FMA nach § 11 Abs 1 können
   auch in bestehende Verträge eingreifen und damit Ergebnisse dieses Modells ändern.
@@ -86,7 +86,7 @@ abgefragt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `bausparkasse_zustimmung_unerheblich`
+-- Modultabelle: §§ 3, 4, 5, 7 Abs 1 und 2, 13 BSpG | `monatsende_offen`, `mangel_bedingungen_hindert_konzession`, `ohne_bewilligung_unwirksam`
 
 set_option autoImplicit false
 
@@ -151,7 +151,9 @@ example : bedingungsMaengel false (fun b => b != .gebuehren) = [.gebuehren] := b
 
 /-- § 4 Abs 1 Z 3 in der Fassung bis 10. Dezember 2021: Die Mindestwartezeit darf 18 Monate nicht unterschreiten. Die
     geltende Fassung verlangt das nicht mehr. `none`: Stichtag vor 1998 (Fassung nicht gelesen). `monate` ist die in den
-    Bedingungen angeführte Mindestwartezeit. -/
+    Bedingungen angeführte Mindestwartezeit.
+
+    @nicht-modelliert 10004829/p4/abs3: Effektivverzinsung in der Werbung, modelliert in `BSpG.Zinsen.werbungErfuelltPflicht`. -/
 def mindestwartezeitOk (stichtag : Datum) (monate : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨1998, 1, 1⟩ then none
   else if Datum.lt stichtag ⟨2021, 12, 11⟩ then some (18 ≤ monate)
@@ -161,16 +163,6 @@ theorem mindestwartezeit_grenzen :
     mindestwartezeitOk ⟨2021, 12, 10⟩ 17 = some false ∧ mindestwartezeitOk ⟨2021, 12, 10⟩ 18 = some true ∧
     mindestwartezeitOk ⟨2021, 12, 11⟩ 0 = some true ∧ mindestwartezeitOk ⟨1997, 12, 31⟩ 24 = none ∧
     mindestwartezeitOk ⟨1998, 1, 1⟩ 17 = some false := by decide
-
-/-- § 4 Abs 3: Fehlt der Werbung eine vorgeschriebene Angabe? Nur Werbung mit Zahlenangaben über den Einlagenzinssatz muss die
-    Effektivverzinsung nennen.
-
-    @key 10004829/p4/abs3 -/
-def werbungOhneEffektivzins (zinsZahlen effektivzins : Bool) : Bool := zinsZahlen && !effektivzins
-
-theorem werbung_faelle :
-    werbungOhneEffektivzins true false = true ∧ werbungOhneEffektivzins true true = false ∧
-    werbungOhneEffektivzins false false = false := by decide
 
 /-! ## § 5: Konzession -/
 
@@ -332,6 +324,7 @@ theorem monatsende_offen :
 def uebertragungWirksam (aufBausparkasse schriftlicherVertrag bewilligtDurchFma _zustimmung : Bool) : Bool :=
   aufBausparkasse && schriftlicherVertrag && bewilligtDurchFma
 
+/-- Ausgewiesen (folgt aus der Definition): Die Zustimmung der Bausparer wird nicht gelesen. -/
 theorem bausparkasse_zustimmung_unerheblich (a v b : Bool) : uebertragungWirksam a v b true = uebertragungWirksam a v b false := rfl
 
 theorem ohne_bewilligung_unwirksam (a v z : Bool) : uebertragungWirksam a v false z = false := by

@@ -48,7 +48,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Wie das Modell liest
 
 * **Funktionen ohne Tag** (`abschlussWirksam`, `gesetzlicheVertretungBefugt`, `sondervereinbarungZulaessigNach17`,
-  `erloeschenstag`, `kostenanteil`) gelten für die Fassung seit 1. September 1999.
+  `erloeschenstag`) gelten für die Fassung seit 1. September 1999.
 * **§ 19 Abs 3 nach Betriebsübergang:** Der Dritte nach § 18 Abs 2 wird wie ein vertragsangehöriges Unternehmen behandelt
   (**Lesart**: Der Gesamtvertrag „erstreckt sich der Gesamtvertrag auch auf diesen“).
 * **Zeitraum:** Die Fassung gilt seit 1. September 1999. Die Funktionen mit Tagen beantworten erst Tage ab diesem Datum (vorher
@@ -68,7 +68,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 §§ 16 bis 23 gelten in der geltenden Fassung seit 1. September 1999 (§ 24 Abs 3, BGBl. I Nr. 178/1999). Für frühere Tage
-antworten die Funktionen `none`. Gelesen: § 24; er enthält keine Übergangsregel für bestehende Gesamtverträge.
+antworten `erstrecktSich`, `giltFuerMitarbeiter` und `wirktNach` mit `none`; `erloeschenstag` und
+`erloeschensKundmachungRechtzeitig` prüfen diesen Stichtag nicht. Gelesen: § 24; er enthält keine Übergangsregel für bestehende Gesamtverträge.
 
 ## Rechtsprechung
 
@@ -276,15 +277,6 @@ theorem kundmachungskosten_faelle :
 theorem kundmachung_samstag :
     erloeschensKundmachungRechtzeitig .offen ⟨2027, 2, 27⟩ ⟨2027, 3, 8⟩ = some .ja ∧
     erloeschensKundmachungRechtzeitig .offen ⟨2027, 2, 27⟩ ⟨2027, 3, 9⟩ = some .nein := by decide +kernel
-
-/-- § 22 Abs 5 Satz 2: Die Kosten tragen die Vertragsparteien zu gleichen Teilen (`parteien` sind alle Vertragsparteien des
-    erloschenen Vertrags). `none`: ohne Parteien. -/
-def kostenanteil (kostenCent parteien : Nat) : Option (Nat × Nat) :=
-  if parteien = 0 then none else some (kostenCent / parteien, kostenCent % parteien)
-
-/-- Bei zwei Parteien je die Hälfte; ein unteilbarer Cent bleibt als Rest (den das Gesetz nicht verteilt). -/
-theorem kosten_faelle :
-    kostenanteil 10000 2 = some (5000, 0) ∧ kostenanteil 10001 2 = some (5000, 1) ∧ kostenanteil 100 0 = none := by decide
 
 /-! ## § 23: Nachwirkung -/
 

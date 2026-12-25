@@ -208,7 +208,7 @@ def bewilligenImSchutzgebiet (tag : Datum) (beeintraechtigt wahrnehmbarkeitVermi
   geltend tag (if Wertung.oder beeintraechtigt wahrnehmbarkeitVermindert = .ja then .nein else .offen)
 
 /-- § 5 Abs 1 erster Satz: Untersagt wird, was das Ortsbild stören oder verunstalten würde; außer im Ensembleschutzgebiet der
-Stadt Salzburg, wo § 34 Abs 2 einen strengeren Maßstab setzt (nicht modelliert). `none`: vor `geltungsbeginn`. -/
+Stadt Salzburg, wo § 34 Abs 2 einen strengeren Maßstab setzt (`SbgOBG.Ensembleschutz.ankuendigungZuUntersagen`). `none`: vor `geltungsbeginn`. -/
 def zuUntersagen (tag : Datum) (stoert verunstaltet : Wertung) : Option Wertung := geltend tag (Wertung.oder stoert verunstaltet)
 
 /-- § 6 Abs 3, außerhalb des Ortsbildschutzgebiets (dort `bewilligenImSchutzgebiet`) und außerhalb des Ensembleschutzgebiets

@@ -48,7 +48,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 22. 12. 2026 (`OrtsbildpflegeG Krnt` bei `Vwgh`, 71 Treffer; `OrtsbildpflegeG Krnt 1990` bei `Lvwg`, 11; bei
 `Vfgh`, 2).
 
-* VwGH 6. 7. 2010, 2009/05/0231, und VwGH 11. 5. 2010, 2008/05/0004, betreffen § 10 und § 4; nicht modelliert.
+* VwGH 6. 7. 2010, 2009/05/0231, und VwGH 11. 5. 2010, 2008/05/0004, betreffen § 10 und § 4; zu § 10 siehe `KtnOBG.Verfahren`.
 * Zur Übergangsbestimmung des Art II Abs 4 OrtsbildpflegeÄG 1990 (halbes Jahr Bewilligungsfiktion für alte Werbungen): VwGH
   23. 2. 1993, 92/05/0014; die Frist ist abgelaufen, sie wird nicht modelliert.
 
@@ -65,8 +65,8 @@ Abgefragt am 22. 12. 2026 (`OrtsbildpflegeG Krnt` bei `Vwgh`, 71 Treffer; `Ortsb
 * § 1, § 2 (Begriff Ortsbild), § 9 Abs 1 und 4, § 11 und § 13. Die §§ 5, 7 Abs 2 und 3, 8, 9 Abs 3, 6 und 7, 10, 12 und 14
   stehen in `KtnOBG.Verfahren` (§ 5 Abs 3 nur als Eingabe).
 * § 4 Abs 1 lit a und b (Abfälle, Verwahrlosung) sind nur als Verstoß in `KtnOBG.Strafen` genannt; § 4 Abs 2 (Bauordnung).
-* Übergangsbestimmungen (Anlage, Art IV der Kundmachung LGBl. Nr. 32/1990 und Art II LGBl. Nr. 15/1990): abgelaufene
-  Fiktionen für damals bestehende Anlagen.
+* Übergangsbestimmungen (Anlage, Art IV der Kundmachung LGBl. Nr. 32/1990 und Art II LGBl. Nr. 15/1990): Fiktionen für damals
+  bestehende Anlagen, darunter die unbefristet geltende für alte lebende Einfriedungen (Anlage Abs 2 LGBl. Nr. 15/1990).
 * Art II Abs 2 und 3 LGBl. Nr. 11/2014: Beim Inkrafttreten bestehende rechtskräftige Bewilligungen für nicht ortsfeste
   Plakatständer bleiben unberührt (das Ergebnis `anzeige` gilt für sie nicht), anhängige Bewilligungsverfahren laufen als
   Anzeigeverfahren weiter.
