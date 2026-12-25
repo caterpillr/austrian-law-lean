@@ -34,7 +34,7 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 * **Ein Bodenbelag ist eine bauliche Anlage (`bodenbelag_anlage`):** nach VwGH Ra 2024/06/0105 zulässig nur, soweit er unter eine Ausnahme fällt (die Einordnung als Anlage ist Rechtsprechung, die Folge ergibt sich aus § 9 Abs 1).
 * **Seit Juli 2026 sind Unterbauten und Anbauten nicht mehr an den Eingang gebunden (`anbau_eingang`).**
 
-**Annahmen (Lesarten):** (1) Bei § 9 Abs 2 sind kurze Unterbrechungen Teil der Tagezahl. (2) ‚Bauteil‘ und seine Eigenschaften (Fundamente, demontierbar, Lage) sind Tatsachen des Aufrufers; die Flächengrenzen (`VbgCampG.Bewilligung`, § 2 Abs 7 und eine Verordnung nach § 2 Abs 8) prüft dieses Modul nicht. (3) § 12 Abs 2 lit a erfasst auch ‚Teile desselben‘; das Modell spricht von der Sperre des Betroffenen.
+**Annahmen (Lesarten):** (1) Bei § 9 Abs 2 sind kurze Unterbrechungen Teil der Tagezahl. (2) ‚Bauteil‘ und seine Eigenschaften (Fundamente, demontierbar, Lage) sind Tatsachen des Aufrufers; die Flächengrenzen (`VbgCampG.Bewilligung`, § 2 Abs 7 und eine Verordnung nach § 2 Abs 8) prüft dieses Modul nicht. (3) § 12 Abs 2 lit a erfasst auch ‚Teile desselben‘; das Modell spricht von der Sperre des Betroffenen. (4) Ob ‚sofern sie keine Fundamente haben und demontierbar sind‘ auch Unterbauten (lit a) und Anbauten (lit b) betrifft, ist nach dem Satzbau nicht eindeutig; fehlt die Bedingung, ist die Zulässigkeit dort `offen` (VwGH Ra 2024/06/0105 nennt betonierte Fundamente bei Anbauten, zur früheren Fassung, nicht erlaubt).
 
 ## Nicht modelliert
 
@@ -60,7 +60,7 @@ structure Inhaber where
   urteilNachLitA : Bool
   getilgt : Bool
   beschraenkteAuskunft : Bool
-  /-- Zahl der Bestrafungen nach diesem Gesetz. -/
+  /-- Zahl der Bestrafungen nach diesem Gesetz. Getilgte zählen nicht (§ 55 VStG). -/
   bestrafungen : Nat
   /-- Ist weiteres vorschriftswidriges Verhalten zu befürchten? (Wertung.) -/
   weiteresBefuerchtet : Wertung
@@ -150,10 +150,11 @@ theorem dauer_grenze :
 
 /-- Was auf einem Standplatz gebaut werden soll. -/
 inductive Bauteil where
-  /-- Fester Unterbau innerhalb eines Vorzelts zu einem Wohnwagen. -/
-  | unterbauImVorzelt (imEingangsbereich : Bool)
+  /-- Fester Unterbau innerhalb eines Vorzelts zu einem Wohnwagen. `ohneFundamentDemontierbar`: keine Fundamente (außer kleinen Punktfundamenten) und
+      demontierbar. -/
+  | unterbauImVorzelt (imEingangsbereich ohneFundamentDemontierbar : Bool)
   /-- Fester Anbau an einen Wohnwagen. -/
-  | anbau (imEingangsbereich : Bool)
+  | anbau (imEingangsbereich ohneFundamentDemontierbar : Bool)
   /-- Festes flaches Schutzdach für Wohnwagen oder Anbau. -/
   | schutzdach (fundamente punktfundamenteNur leichtDemontierbar demontierbar : Bool)
   /-- Sonstige feste An-, Unter- oder Überbauten, auch ein Bodenbelag ohne Ausnahme. -/
@@ -164,37 +165,42 @@ inductive Bauteil where
 
 /-- § 9 Abs 1 und 3: Ist der Bauteil zulässig? Heutige Fassung seit 11. Juli 2026; davor (seit 2021) nur im Eingangsbereich und mit leicht
     demontierbaren Dächern. Früher `none`. -/
-def bauteilZulaessig (stichtag : Datum) (b : Bauteil) : Option Bool :=
+def bauteilZulaessig (stichtag : Datum) (b : Bauteil) : Option Wertung :=
   if Datum.lt stichtag ⟨2021, 1, 1⟩ then none
   else
     let neu := !Datum.lt stichtag ⟨2026, 7, 11⟩
     some (match b with
-      | .unterbauImVorzelt eingang => neu || eingang
-      | .anbau eingang => neu || eingang
+      | .unterbauImVorzelt eingang ohne | .anbau eingang ohne =>
+        if !(neu || eingang) then .nein else if ohne then .ja else .offen
       | .schutzdach fundamente punkt leicht demontierbar =>
-        (!fundamente || punkt) && (if neu then demontierbar else leicht)
-      | .sonstigeAnlage => false
-      | .einfriedung => false)
+        Wertung.ofBool ((!fundamente || punkt) && (if neu then demontierbar else leicht))
+      | .sonstigeAnlage => .nein
+      | .einfriedung => .nein)
 
 theorem anbau_eingang :
-    bauteilZulaessig ⟨2026, 7, 11⟩ (.anbau false) = some true ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false) = some false ∧
-      bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau true) = some true ∧ bauteilZulaessig ⟨2026, 7, 11⟩ (.unterbauImVorzelt false) = some true ∧
-      bauteilZulaessig ⟨2026, 7, 10⟩ (.unterbauImVorzelt false) = some false ∧ bauteilZulaessig ⟨2020, 12, 31⟩ (.anbau true) = none := by
+    bauteilZulaessig ⟨2026, 7, 11⟩ (.anbau false true) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false true) = some .nein ∧
+      bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau true true) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 11⟩ (.unterbauImVorzelt false true) = some .ja ∧
+      bauteilZulaessig ⟨2026, 7, 10⟩ (.unterbauImVorzelt false true) = some .nein ∧ bauteilZulaessig ⟨2020, 12, 31⟩ (.anbau true true) = none := by
+  decide
+
+/-- Mit Fundament oder nicht demontierbar ist beim Anbau und Unterbau offen, ob der Nachsatz zu lit c auch hier gilt (Annahme 4). -/
+theorem anbau_fundament_offen :
+    bauteilZulaessig ⟨2026, 8, 1⟩ (.anbau false false) = some .offen ∧ bauteilZulaessig ⟨2026, 8, 1⟩ (.unterbauImVorzelt false false) = some .offen := by
   decide
 
 theorem dach_fundamente :
-    bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach true true false true) = some true ∧
-      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach true false true true) = some false ∧
-      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach false false false true) = some true ∧
-      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach false false false true) = some false ∧
-      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach false false true true) = some true ∧
-      bauteilZulaessig ⟨2026, 8, 1⟩ .einfriedung = some false := by
+    bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach true true false true) = some .ja ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach true false true true) = some .nein ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ (.schutzdach false false false true) = some .ja ∧
+      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach false false false true) = some .nein ∧
+      bauteilZulaessig ⟨2025, 8, 1⟩ (.schutzdach false false true true) = some .ja ∧
+      bauteilZulaessig ⟨2026, 8, 1⟩ .einfriedung = some .nein := by
   decide
 
 /-- VwGH Ra 2024/06/0105: ein Bodenbelag ist eine bauliche Anlage; er ist nur zulässig, soweit er unter eine Ausnahme fällt (der Rechtssatz nennt
     als Beispiel aus den Materialien den Sitzplatz mit Bodenbelag im Eingangsbereich als Anbau nach lit b). Ausgewiesen: folgt aus der Definition. -/
 theorem bodenbelag_anlage :
-    bauteilZulaessig ⟨2025, 1, 1⟩ .sonstigeAnlage = some false ∧ bauteilZulaessig ⟨2025, 1, 1⟩ (.anbau true) = some true := by
+    bauteilZulaessig ⟨2025, 1, 1⟩ .sonstigeAnlage = some .nein ∧ bauteilZulaessig ⟨2025, 1, 1⟩ (.anbau true true) = some .ja := by
   decide
 
 /-! ## Mängel und Sperre (§ 12) -/
@@ -203,7 +209,8 @@ theorem bodenbelag_anlage :
 structure Lage where
   /-- Entspricht der Platz nicht dem Gesetz, den Verordnungen oder Entscheidungen? -/
   mangelhaft : Bool
-  /-- Wurde dem Auftrag zur Behebung (nach Fristablauf) entsprochen? `none`: es gibt noch keinen Auftrag oder die Frist läuft. -/
+  /-- Wurde dem Auftrag zur Behebung (nach Fristablauf) entsprochen? `none`: es gibt noch keinen Auftrag oder die Frist läuft. Besteht trotz
+      `some true` ein Mangel, ist er neu zu beauftragen. -/
   auftragEntsprochen : Option Bool
   ohneBewilligung : Bool
   inhaberUntersagt : Bool
@@ -232,13 +239,13 @@ def massnahme (stichtag : Datum) (l : Lage) : Option Massnahme :=
         if !l.mangelhaft then .keine
         else match l.auftragEntsprochen with
           | some false => .sperren
-          | some true => .keine
+          | some true => .auftragErteilen
           | none => .auftragErteilen)
 
 theorem sperre_stufen :
     massnahme ⟨2026, 1, 1⟩ ⟨true, none, false, false, .nein⟩ = some .auftragErteilen ∧
       massnahme ⟨2026, 1, 1⟩ ⟨true, some false, false, false, .nein⟩ = some .sperren ∧
-      massnahme ⟨2026, 1, 1⟩ ⟨true, some true, false, false, .nein⟩ = some .keine ∧
+      massnahme ⟨2026, 1, 1⟩ ⟨true, some true, false, false, .nein⟩ = some .auftragErteilen ∧
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, true, false, .nein⟩ = some .sperren ∧
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, false, true, .nein⟩ = some .sperren ∧
       massnahme ⟨2026, 1, 1⟩ ⟨false, none, false, false, .ja⟩ = some .sperren ∧

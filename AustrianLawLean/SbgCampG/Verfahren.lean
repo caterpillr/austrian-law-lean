@@ -31,7 +31,7 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 * **Vier Wochen für Wohnmobil-Campingplätze (`wohnmobil_vier_wochen`).**
 * **Alte Anlagen dürfen während des Verfahrens weiterbetrieben werden (`uebergang_vorlaeufig`):** nur bei Ansuchen bis 1. Dezember 2026. Wer noch kein Ansuchen gestellt hat, ist in der offenen Frist `offen`.
 
-**Annahmen (Lesarten):** (1) Ein Fristende an einem Wochenende oder Feiertag: ob es sich verschiebt, ist offen (beide Enden, dazwischen `offen`). (2) Mehr als drei Jahre heißt mehr als 36 Monate. (3) Bei § 11 Abs 3 Z 4 zählen Bestrafungen für Taten ab dem 1. August 2026 sicher; ältere (nach den damaligen Strafgruppen) sind `offen`. (4) Die Einstellung nach § 11 Abs 3 bleibt Ermessen: `ja` heißt nur, dass ein Grund vorliegt.
+**Annahmen (Lesarten):** (1) Ein Fristende an einem Wochenende oder Feiertag: ob es sich verschiebt, ist offen (beide Enden, dazwischen `offen`). (2) Mehr als drei Jahre heißt mehr als 36 angefangene Monate: genau drei Jahre sind 36, jeder Tag darüber beginnt den 37. (3) Bei § 11 Abs 3 Z 4 zählen Bestrafungen für Taten ab dem 1. August 2026 sicher; ältere (nach den damaligen Strafgruppen) sind `offen`. (4) Die Einstellung nach § 11 Abs 3 bleibt Ermessen: `ja` heißt nur, dass ein Grund vorliegt.
 
 ## Nicht modelliert
 
@@ -83,7 +83,7 @@ structure Gruende where
   ohneBewilligung : Bool
   /-- Ein Wohnmobil-Campingplatz braucht keine Bewilligung (§ 12a Abs 1): Z 3 greift dann nicht. -/
   wohnmobilPlatz : Bool
-  /-- Z 4: Bestrafungen mit Rahmen 10 000 Euro für Taten ab dem 1. August 2026. -/
+  /-- Z 4: Bestrafungen (ohne getilgte, § 55 VStG) mit Rahmen 10 000 Euro für Taten ab dem 1. August 2026. -/
   strafen10 : Nat
   /-- Z 4: Bestrafungen mit Rahmen 25 000 Euro für Taten ab dem 1. August 2026. -/
   strafen25 : Nat
@@ -132,7 +132,7 @@ theorem andere_gruende :
 
 /-! ## Erlöschen des Betriebsrechts (§ 12) -/
 
-/-- § 12 Abs 1: warum das Betriebsrecht erlöschen kann. `nichtAusgeuebt` zählt volle Monate, `verlaengert` die Verlängerung nach Abs 3. -/
+/-- § 12 Abs 1: warum das Betriebsrecht erlöschen kann. `nichtAusgeuebt` zählt angefangene Monate (drei Jahre und ein Tag sind 37), `verlaengert` die Verlängerung nach Abs 3. -/
 inductive Anlass where
   | verzicht
   | einstellungAngeordnet (gaenzlich befristet : Bool)
@@ -242,7 +242,7 @@ def vorlaeufigZulaessig (altbetrieb : Bool) (tag : Datum) (angesucht entschieden
   else some (
     match angesucht with
     | some a =>
-      if Datum.lt ansuchenEnde a then .nein
+      if Datum.lt ansuchenEnde a then (if Datum.lt ansuchenEnde tag then .nein else .offen)
       else match entschieden with
         | some e => if Datum.lt e tag then .nein else .ja
         | none => .ja
@@ -252,6 +252,7 @@ theorem uebergang_vorlaeufig :
     ansuchenEnde = ⟨2026, 12, 1⟩ ∧
       vorlaeufigZulaessig true ⟨2027, 3, 1⟩ (some ⟨2026, 12, 1⟩) none = some .ja ∧
       vorlaeufigZulaessig true ⟨2027, 3, 1⟩ (some ⟨2026, 12, 2⟩) none = some .nein ∧
+      vorlaeufigZulaessig true ⟨2026, 11, 30⟩ (some ⟨2026, 12, 2⟩) none = some .offen ∧
       vorlaeufigZulaessig true ⟨2027, 3, 1⟩ (some ⟨2026, 10, 1⟩) (some ⟨2027, 2, 1⟩) = some .nein ∧
       vorlaeufigZulaessig true ⟨2026, 11, 30⟩ none none = some .offen ∧
       vorlaeufigZulaessig true ⟨2026, 12, 2⟩ none none = some .nein ∧

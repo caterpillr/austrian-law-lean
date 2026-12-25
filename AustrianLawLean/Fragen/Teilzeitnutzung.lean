@@ -120,7 +120,8 @@ open TNG.Werbung TNG.Begriffe in
 /-- **Frage:** Ein Urlaubsclub preist im März 2027 seine Teilzeitnutzungsrechte als gute Geldanlage an. Darf er das?
     **Antwort:** Nein. § 3 Abs 2 TNG 2011 verbietet es, Teilzeitnutzungs- und Nutzungsvergünstigungsverträge als
     Geldanlage zu bewerben oder anzubieten. Angenommen ist, dass der Club ein Unternehmer ist und sich an Verbraucher
-    wendet. Bestraft wird nach § 18 Abs 1 Z 2, wer so „bewirbt oder verkauft“, mit bis zu 1 450 Euro. -/
+    wendet. Bestraft wird nach § 18 Abs 1 Z 2, wer so „bewirbt oder verkauft“, mit bis zu 1 450 Euro, sofern die Tat nicht gerichtlich strafbar
+    oder nach anderen Verwaltungsstrafbestimmungen strenger bedroht ist. -/
 theorem frage_geldanlage :
     geldanlageVerbot ⟨2027, 3, 1⟩ .teilzeitnutzung ⟨true, true, false⟩ = .verboten ∧
     tatbestandZ2 ⟨2027, 3, 1⟩ .teilzeitnutzung ⟨true, true, false⟩ = some .ja := by decide
@@ -145,7 +146,8 @@ open TNG.Vertrag in
 /-- **Frage:** Ich wohne in Österreich, bin Italienerin und soll im Juli 2027 einen Timesharing-Vertrag unterschreiben.
     Kann ich ihn auf Italienisch verlangen?
     **Antwort:** Ja. Nach § 7 Abs 1 TNG 2011 wählt die Verbraucherin zwischen den Sprachen des Wohnsitzstaats und denen
-    des Staats, dem sie angehört, soweit sie Amtssprachen der Europäischen Union sind: hier Deutsch oder Italienisch.
+    des Staats, dem sie angehört, soweit sie Amtssprachen der Europäischen Union sind: hier Deutsch oder Italienisch
+    (angenommen ist, dass keine weiteren Amtssprachen dieser Staaten in Betracht kommen).
     Wählt sie Italienisch und gibt es das Dokument nur auf Deutsch, ist die Wahl nicht gewahrt. -/
 theorem frage_vertrag_italienisch :
     waehlbar beispielAmtssprache musterVerbraucherin = ["de", "it"] ∧
@@ -155,7 +157,8 @@ open TNG.Vertrag in
 /-- **Frage:** Der Vertrag über eine bestimmte Ferienwohnung in Italien ist nur auf Deutsch, ich wohne in Österreich.
     Bekomme ich eine Übersetzung?
     **Antwort:** Ja. Nach § 7 Abs 2 TNG 2011 ist zusätzlich eine beglaubigte Übersetzung in eine Amtssprache der Union
-    des Staats zur Verfügung zu stellen, in dem die Wohnung liegt, hier Italienisch. -/
+    des Staats zur Verfügung zu stellen, in dem die Wohnung liegt, hier Italienisch (angenommen ist, dass dort keine weitere
+    Amtssprache der Union gilt). -/
 theorem frage_uebersetzung :
     uebersetzungNach7 ⟨2027, 7, 10⟩ beispielAmtssprache true true (some ["it"]) ["de"] = .pflicht ["it"] := by decide
 

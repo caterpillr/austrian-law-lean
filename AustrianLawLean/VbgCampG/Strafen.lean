@@ -22,7 +22,7 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 ## Befunde
 
 * **Drei Strafgruppen (`gruppen`):** 14 000 Euro für die Übertretungen der lit a bis e, 3 000 Euro für lit h, 700 Euro für lit f und g. Lit h (Zutritt der Überwachung) ist höher als lit f (Benützer).
-* **Dauerdelikt (`dauerdelikt_liste`):** lit a bis c, f und g, nicht d, e und h. Die Tat dauert dann an, solange der rechtswidrige Zustand anhält.
+* **Dauerdelikt (`dauerdelikt_liste`):** lit a bis c, f und g. Lit d, e und h nennt Abs 4 nicht; ob sie nach allgemeinem Verwaltungsstrafrecht andauern, bleibt offen. Die Tat dauert dann an, solange der rechtswidrige Zustand anhält.
 
 **Annahmen (Lesarten):** (1) Die Buchstaben sind Eingabe; ob der Tatbestand erfüllt ist, prüft das Modell nicht. (2) ‚Dauerdelikt‘ sagt nur, dass die Tat andauert, nicht wann die Verjährung beginnt.
 
@@ -55,12 +55,12 @@ def gruppe : Litera → Kategorie
 def hoechststrafe (stichtag : Datum) (l : Litera) : Option Nat :=
   strafeEuro stichtag (gruppe l)
 
-/-- § 19 Abs 4: Dauerdelikt, solange der rechtswidrige Zustand anhält; vor 2018 `none` (die ältere Fassung hat diesen Absatz nicht). -/
+/-- § 19 Abs 4: Dauerdelikt, solange der rechtswidrige Zustand anhält. `none` für lit d, e und h (Abs 4 nennt sie nicht) und vor 2018. -/
 def dauerdelikt (stichtag : Datum) (l : Litera) : Option Bool :=
   if Datum.lt stichtag ⟨2018, 1, 1⟩ then none
-  else some (match l with
-    | .a | .b | .c | .f | .g => true
-    | .d | .e | .h => false)
+  else match l with
+    | .a | .b | .c | .f | .g => some true
+    | .d | .e | .h => none
 
 theorem gruppen :
     hoechststrafe ⟨2026, 1, 1⟩ .a = some 14000 ∧ hoechststrafe ⟨2026, 1, 1⟩ .e = some 14000 ∧
@@ -70,7 +70,7 @@ theorem gruppen :
 
 theorem dauerdelikt_liste :
     [Litera.a, .b, .c, .d, .e, .f, .g, .h].map (dauerdelikt ⟨2026, 1, 1⟩) =
-        [some true, some true, some true, some false, some false, some true, some true, some false] ∧
+        [some true, some true, some true, none, none, some true, some true, none] ∧
       dauerdelikt ⟨2015, 1, 1⟩ .a = none := by
   decide
 

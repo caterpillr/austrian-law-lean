@@ -17,7 +17,7 @@ Das Gesetz gilt seit 1. Juni 2001 (§ 18 Abs 1); Stichtag ist der Tag der Tat (�
 
 ## Rechtsprechung
 
-Abgefragt am 25. Dezember 2026 im RIS (LVwG Tirol, Norm ‚CampingG Tir 2001 §16‘, drei Treffer). Zu lit c auch **LVwG-2025/15/3075-1, 22. Dezember 2025** (ein Parkplatz ohne campingtypische Einrichtung ist kein Campingplatz), zu lit d LVwG-2021/22/2370-13.
+Abgefragt am 25. Dezember 2026 im RIS (LVwG Tirol, Norm ‚CampingG Tir 2001 §16‘, drei Treffer). Zu lit c auch **LVwG-2025/15/3075-1, 22. Dezember 2025** (ein Parkplatz ohne campingtypische Einrichtung ist kein Campingplatz; ordentliche Revision zugelassen), zu lit d LVwG-2021/22/2370-13.
 
 * **LVwG Tirol LVwG-2024/18/1327-2, 11. Juli 2024** (ECLI:AT:LVWGTI:2024:LVwG.2024.18.1327.2): Die seit dem LGBl. Nr. 48/2021 bestehende Anzeigepflicht für Mobilheime hat keinen Straftatbestand; lit c erfasst nur den Campingplatz. Das Straferkenntnis wurde behoben und das Verfahren eingestellt (§ 45 Abs 1 Z 1 VStG). Das Gericht: »Da sohin der Tatvorwurf mangels Strafbestimmung nicht sanktionierbar ist«.
 

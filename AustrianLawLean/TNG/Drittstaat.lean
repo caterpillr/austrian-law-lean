@@ -29,7 +29,7 @@ beiden Fälle entsprechen ihm; die Richtlinie spricht vom Recht in der Umsetzung
 
 * **Eine unbewegliche Sache in der Union genügt (`objekt_in_union_genuegt`):** Die Tätigkeit des Unternehmers ist dann
   gleichgültig.
-* **Lücke bei Objekten außerhalb der Union (`objekt_ausserhalb_unmittelbar`):** Bezieht sich der Vertrag unmittelbar auf
+* **§ 17 allein hilft bei Objekten außerhalb der Union nicht (`objekt_ausserhalb_unmittelbar`):** Bezieht sich der Vertrag unmittelbar auf
   eine unbewegliche Sache und liegt keine in der Union, gibt § 17 keine Rechte, auch wenn der Unternehmer seine
   Tätigkeit auf Österreich ausrichtet. Andere Schutzvorschriften (etwa des internationalen Privatrechts) sind nicht
   modelliert.
@@ -111,7 +111,7 @@ theorem objekt_in_union_genuegt (t : Datum) (l : Lage) (ht : inGeltung t = true)
     schutz t l = .ausParagraph17 .ja := by
   cases hf : taetigkeitsfall l <;> simp [schutz, ht, hr, h, hf, ofBool, oder]
 
-/-- **Lücke:** Bezieht sich der Vertrag unmittelbar auf eine unbewegliche Sache und liegt keine unbewegliche Sache in der
+/-- **§ 17 allein:** Bezieht sich der Vertrag unmittelbar auf eine unbewegliche Sache und liegt keine unbewegliche Sache in der
     Union, gibt § 17 keine Rechte, wie auch immer die Tätigkeit des Unternehmers steht. -/
 theorem objekt_ausserhalb_unmittelbar (t : Datum) (l : Lage) (ht : inGeltung t = true)
     (hr : l.rechtEinesMitgliedstaats = false) (h : objektInUnion l.objekte = false)

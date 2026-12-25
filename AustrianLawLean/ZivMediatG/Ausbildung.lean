@@ -55,6 +55,9 @@ und Lehrgänge seit dem auf die Kundmachung folgenden Tag. § 34 ZivMediatG (Üb
 Abgefragt am 25. 12. 2026: VwGH zu `ZivMediatG 2003 §29` (4 Rechtssätze), `§34` (7), `ZivMediat-AV` (2); BVwG und Justiz zu §§ 29 (0).
 
 * **VwGH 2006/06/0220, 23. 6. 2010** (`ECLI:AT:VWGH:2010:2006060220.X03`; §§ 11, 29, 34): »Der Umfang der geforderten inhaltlich gleichartigen Ausbildung ist dabei auf 200 Ausbildungseinheiten reduziert (statt sonst geforderter Einheiten von insgesamt 300 bis 500 Ausbildungseinheiten).« Weiter: »dass es sich bei den nachzuweisenden Ausbildungseinheiten um solche handeln muss, die einen besonderen Mediationskontext aufweisen.«
+* **VwGH 2006/06/0220** (`ECLI:AT:VWGH:2010:2006060220.X02`; §§ 9, 10, 29, 34): Die Eintragungserfordernisse sind im Sinn der Grundsätze
+  des § 5 ZivMediat-AV auszulegen, gerade auch bei § 34. Ob das die 200 Einheiten des § 34 berührt, sagt der Rechtssatz nicht; das Modell
+  nimmt auf die 200 keine Anrechnung vor (**Lesart**).
 * **VwGH 2006/06/0220** (`ECLI:AT:VWGH:2010:2006060220.X05`): »dass auch ein Antragsteller nach § 34 eine Ausbildung (in Mediation) nachweisen muss, die grundsätzlich den Ausbildungsinhalten des § 29 Abs. 2 Z. 1 und 2 gleichzuhalten ist«. Das Modell führt die inhaltliche Gleichwertigkeit als Wertung; nur Einheiten mit Mediationszusammenhang zählen (Eingabe).
 * **VwGH 2006/06/0220** (`ECLI:AT:VWGH:2010:2006060220.X04`; § 10 Abs 2): »Daraus kann nicht abgeleitet werden, dass die Ausbildung zu einem solchen Beruf die Ausbildung zum Mediator gänzlich oder weitgehend ersetzen könnte.«
 

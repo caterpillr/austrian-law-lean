@@ -24,7 +24,8 @@ Abgefragt am 25. Dezember 2026 im RIS (VwGH, VfGH und LVwG, Suchwort ‚Campingp
 ## Befunde
 
 * **Ohne Bewilligung bauen ist die schwerste Gruppe (`rahmen_heute`).**
-* **Das Dauervermieten von Stellplätzen wird erst seit Oktober 2022 bestraft (`andere_rechte_seit_2022`).**
+* **Der eigene Tatbestand zu den Bestandrechten gilt seit Oktober 2022 (`andere_rechte_seit_2022`):** Bestraft wird, an einzelnen Stellplätzen andere als Bestandrechte oder solche zu nichttouristischen Zwecken einzuräumen (§ 8a Abs 1); die touristische Dauermiete ist erlaubt.
+* **Ohne eigenen Tatbestand bleibt die Antwort offen (`pruefung_entfallen`):** Die erhöhte Mobilheimüberschreitung (Oktober 2022 bis Juli 2026) und ein unerlaubter Wohnmobil-Campingplatz (vor August 2026) können unter die allgemeinen Tatbestände gefallen sein.
 * **Die Überprüfungspflicht des § 10 Abs 2 ist seit August 2026 aus dem Gesetz gestrichen (`pruefung_entfallen`).**
 * **§ 15 Abs 1 Z 7 bestraft nach dem Wortlaut das Sorgen (`verantwortlicher_offen`):** Der Halbsatz zu § 9 Abs 2 lautet ‚dafür sorgt, dass ein Verantwortlicher erreichbar ist‘ statt ‚nicht dafür sorgt‘, seit 2013 in allen drei Fassungen. Offensichtlich ein Redaktionsversehen; ob die Unerreichbarkeit nach dem verunglückten Wortlaut strafbar ist, lässt das Modell `offen`. Als zweite Grundlage kommt § 15 Abs 1 Z 9 iVm § 10 in Betracht (‚Vorgaben dieses Gesetz‘, 10 000 Euro); ob er diese Pflicht erfasst, ist nicht entschieden.
 
@@ -80,7 +81,7 @@ inductive Gruppe where
 inductive Ergebnis where
   | gruppe (g : Gruppe)
   | nichtStrafbar
-  /-- Der Wortlaut bestraft das Gegenteil (§ 15 Abs 1 Z 7 zweiter Fall). -/
+  /-- Der Wortlaut bestraft das Gegenteil (§ 15 Abs 1 Z 7 zweiter Fall), oder es fehlt nur der eigene Tatbestand und ein allgemeiner kommt in Betracht. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -106,9 +107,9 @@ def ergebnis (stichtag : Datum) (v : Verstoss) : Option Ergebnis :=
       | .ohneBewilligung => .gruppe .hoch
       | .betriebTrotzErloeschen => .gruppe .hoch
       | .andereRechte => if v22 then .gruppe .hoch else .nichtStrafbar
-      | .mobilheimGrenzeErhoeht => if v26 then .gruppe .mittel else .nichtStrafbar
+      | .mobilheimGrenzeErhoeht => if v26 then .gruppe .mittel else if v22 then .offen else .nichtStrafbar
       | .verzeichnisFehlt => if v26 then .gruppe .gering else .nichtStrafbar
-      | .wohnmobilPlatzUnerlaubt => if v26 then .gruppe .mittel else .nichtStrafbar
+      | .wohnmobilPlatzUnerlaubt => if v26 then .gruppe .mittel else .offen
       | .betriebVorFertigstellung => .gruppe .mittel
       | .fertigstellungNichtAngezeigt => .gruppe .mittel
       | .instandhaltung => .gruppe .mittel
@@ -136,7 +137,8 @@ theorem pruefung_entfallen :
     ergebnis ⟨2026, 7, 31⟩ .ueberpruefungNicht = some (.gruppe .mittel) ∧
       ergebnis ⟨2026, 8, 1⟩ .ueberpruefungNicht = some .nichtStrafbar ∧
       ergebnis ⟨2026, 7, 31⟩ .verzeichnisFehlt = some .nichtStrafbar ∧ ergebnis ⟨2026, 8, 1⟩ .verzeichnisFehlt = some (.gruppe .gering) ∧
-      ergebnis ⟨2026, 7, 31⟩ .wohnmobilPlatzUnerlaubt = some .nichtStrafbar ∧
+      ergebnis ⟨2026, 7, 31⟩ .wohnmobilPlatzUnerlaubt = some .offen ∧
+      ergebnis ⟨2026, 7, 31⟩ .mobilheimGrenzeErhoeht = some .offen ∧ ergebnis ⟨2022, 9, 30⟩ .mobilheimGrenzeErhoeht = some .nichtStrafbar ∧
       ergebnis ⟨2026, 8, 1⟩ .mobilheimGrenzeErhoeht = some (.gruppe .mittel) := by
   decide
 

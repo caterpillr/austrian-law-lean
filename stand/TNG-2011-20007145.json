@@ -45,9 +45,10 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/TNG/OhneDokument.lean",
-        "AustrianLawLean/TNG/Ruecktritt.lean"
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/TNG/Vertrag.lean"
       ],
-      "notiz": "nur Abs 4 und 5 zitiert",
+      "notiz": "Abs 1 bis 6 (Form, Inhalt, Unterzeichnung, Abschrift), Abs 4 und 5 auch zitiert",
       "historisch": [
         "NOR40126619"
       ]
@@ -193,7 +194,7 @@
         "AustrianLawLean/TNG/Werbung.lean",
         "AustrianLawLean/TNG/Zahlung.lean"
       ],
-      "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
+      "notiz": "Abs 1 Z 1 bis 6 und Strafdrohung, Abs 2 nur zitiert"
     },
     {
       "kurz": "TNG 2011",

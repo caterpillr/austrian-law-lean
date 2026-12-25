@@ -97,7 +97,7 @@ theorem frage_fortbildung_2020 :
 open ZivMediatG.Ausbildungseinrichtung in
 /-- **Frage:** Wir sind eine eingetragene Ausbildungseinrichtung. Reicht es, wenn unser Bericht über 2028 am 2. Juli 2029 einlangt?
     **Antwort:** Ja, am Montag, 2. Juli 2029, ist er noch rechtzeitig: Die Frist läuft bis 1. Juli (§ 27 ZivMediatG), und weil das ein Sonntag ist, endet sie nach der Lesart des Modells erst am Montag (§ 33 Abs 2 AVG bzw. Art 5 EuFrÜb). -/
-theorem frage_jahresbericht : berichtRechtzeitig 2028 ⟨2029, 7, 2⟩ = some .ja := by decide +kernel
+theorem frage_jahresbericht : berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 2⟩ = some .ja := by decide +kernel
 
 open ZivMediatG.Ausbildungseinrichtung in
 /-- **Frage:** Wir führen nur einen eingetragenen Lehrgang, keine Einrichtung. Können wir ihn für weitere zehn Jahre verlängern lassen?

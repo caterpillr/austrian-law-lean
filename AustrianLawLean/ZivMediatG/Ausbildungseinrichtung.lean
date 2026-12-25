@@ -27,6 +27,8 @@ VI. Abschnitt seit 1. Jänner 2004 (§ 33 Abs 3), unveränderte Fassung.
   derselben Funktion `ZivMediatG.Eintragung.antragRechtzeitigW` (freier Tag am letzten Tag: `offen`, siehe dort).
 * **Nur Einrichtungen:** § 25 Abs 1 und § 27 nennen nur die Ausbildungseinrichtung. Ob ein Lehrgang die Aufrechterhaltung begehren kann
   oder berichten muss, sagt der Text nicht; das Modell gibt für Lehrgänge `none` (nicht geregelt), nicht `nein`.
+  Ebenso `offen` bleibt, ob ein Antrag eines Lehrgangs die Streichung wegen Fristablaufs hindert (§ 28 Abs 2 verweist auch beim Lehrgang
+  auf die „Frist (§ 25 Abs. 1)“).
 * **§ 28 Abs 1, „eine Ausbildungseinrichtung … oder die Nachhaltigkeit ihrer Tätigkeit“:** Die Gründe Berichtspflicht und
   Nachhaltigkeit gelten nur für Einrichtungen; die ersten drei Gründe für beide.
 * **Bericht „bis längstens 1. Juli“:** Fällt der Tag auf ein Wochenende, verschiebt sich das Ende nach § 33 Abs 2 AVG wie nach Art 5
@@ -128,7 +130,7 @@ def antragRechtzeitig (art : Art) (ende antrag : Datum) : Option Wertung :=
   | .einrichtung => some (ZivMediatG.Eintragung.antragRechtzeitigW ende antrag)
   | .lehrgang => none
 
-/-- Lehrgänge sind von § 25 Abs 1 nicht erfasst. -/
+/-- Lehrgänge sind von § 25 Abs 1 nicht erfasst (ausgewiesen: folgt aus der Definition). -/
 theorem lehrgang_nicht_geregelt (ende antrag : Datum) : antragRechtzeitig .lehrgang ende antrag = none := rfl
 
 /-- **Fenster (beide Seiten):** Endet die Eintragung am 15. 6. 2032, ist ein Antrag am 15. 6. 2031 und am 15. 3. 2032 (Montag)
@@ -164,10 +166,17 @@ def Lage.streichungAbs1 (l : Lage) : Wertung :=
       (Wertung.oder l.zeugnisseUnrichtig
         (if l.art = .einrichtung then Wertung.oder (Wertung.ofBool l.berichtTrotzMahnung) l.nachhaltigkeitFehlt else .nein)))
 
-/-- § 28 Abs 2: Verzicht oder Ablauf der Frist. Der Ablauf ist der Tag nach dem Ende; ein fristgerecht gestellter, noch nicht
-    entschiedener Antrag auf Aufrechterhaltung hält die Einrichtung in der Liste (§ 25 Abs 1 Satz 2; Lehrgänge haben keinen). -/
-def streichungAbs2 (art : Art) (verzicht : Bool) (ende stichtag : Datum) (antragUnentschieden : Bool) : Bool :=
-  verzicht || (Datum.lt ende stichtag && !(antragUnentschieden && art == .einrichtung))
+/-- § 28 Abs 2: Ist wegen Verzichts oder Ablaufs der Frist zu streichen? Der Ablauf ist der Tag nach dem Ende. Ein fristgerecht
+    gestellter, noch nicht entschiedener Antrag auf Aufrechterhaltung hält die Einrichtung in der Liste (§ 25 Abs 1 Satz 2). Für den
+    Lehrgang ist das `offen`: § 25 Abs 1 nennt nur die Einrichtung, § 28 Abs 2 spricht aber auch beim Lehrgang vom „Ablaufs der
+    Frist (§ 25 Abs. 1)“. -/
+def streichungAbs2 (art : Art) (verzicht : Bool) (ende stichtag : Datum) (fristgerechterAntragUnentschieden : Bool) : Wertung :=
+  if verzicht then .ja
+  else if !Datum.lt ende stichtag then .nein
+  else if !fristgerechterAntragUnentschieden then .ja
+  else match art with
+    | .einrichtung => .nein
+    | .lehrgang => .offen
 
 /-- Eine unbeanstandete Lage (alle Gründe verneint). -/
 def sauber (a : Art) : Lage :=
@@ -190,42 +199,51 @@ theorem gruende_beide :
   refine ⟨fun a => ?_, by decide⟩
   cases a <;> decide
 
-/-- **Ablauf (beide Seiten):** Am letzten Tag ist nicht zu streichen, am Tag danach schon; ein offener Antrag hält nur eine
-    Einrichtung; der Verzicht streicht immer. -/
+/-- **Ablauf (beide Seiten):** Am letzten Tag ist nicht zu streichen, am Tag danach schon; ein anhängiger Antrag hält die
+    Einrichtung, beim Lehrgang bleibt es offen; der Verzicht streicht immer. -/
 theorem ablauf_grenzen :
-    streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 1⟩ false = false ∧
-    streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ false = true ∧
-    streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ true = false ∧
-    streichungAbs2 .lehrgang false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ true = true ∧
-    streichungAbs2 .einrichtung true ⟨2031, 3, 1⟩ ⟨2026, 1, 1⟩ true = true := by decide
+    streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 1⟩ false = .nein ∧
+    streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ false = .ja ∧
+    streichungAbs2 .einrichtung false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ true = .nein ∧
+    streichungAbs2 .lehrgang false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ true = .offen ∧
+    streichungAbs2 .lehrgang false ⟨2031, 3, 1⟩ ⟨2031, 3, 2⟩ false = .ja ∧
+    streichungAbs2 .einrichtung true ⟨2031, 3, 1⟩ ⟨2026, 1, 1⟩ true = .ja := by decide
 
 /-- § 25 Abs 2: Ist die Eintragung einer Einrichtung aufrechtzuerhalten? `ja`, wenn die Berichte die Eignung belegen und kein Grund
-    nach § 28 Abs 1 vorliegt; `nein`, wenn ein Grund feststeht; sonst `offen`. Für Lehrgänge `none` (§ 25 nennt sie nicht). -/
-def Lage.aufrechterhaltung (l : Lage) (eignungAusBerichten : Wertung) : Option Wertung :=
+    nach § 28 vorliegt und die Aufrechterhaltung schriftlich und rechtzeitig begehrt ist (`begehren`, § 25 Abs 1); `nein`, wenn ein
+    Grund nach § 28 Abs 1 feststeht, verzichtet wurde (§ 28 Abs 2) oder ein solches Begehren fehlt; sonst `offen`. Für Lehrgänge
+    `none` (§ 25 nennt sie nicht). -/
+def Lage.aufrechterhaltung (l : Lage) (eignungAusBerichten begehren : Wertung) (verzicht : Bool) : Option Wertung :=
   if l.art = .lehrgang then none
-  else if l.streichungAbs1 = .ja then some .nein
-  else if Wertung.und eignungAusBerichten (Wertung.nicht l.streichungAbs1) = .ja then some .ja
+  else if l.streichungAbs1 = .ja || verzicht || begehren = .nein then some .nein
+  else if Wertung.und begehren (Wertung.und eignungAusBerichten (Wertung.nicht l.streichungAbs1)) = .ja then some .ja
   else some .offen
 
 theorem aufrechterhaltung_faelle :
-    (sauber .einrichtung).aufrechterhaltung .ja = some .ja ∧ (sauber .einrichtung).aufrechterhaltung .nein = some .offen ∧
-    (sauber .einrichtung).aufrechterhaltung .offen = some .offen ∧
-    { sauber .einrichtung with zieleVerfehlt := .ja }.aufrechterhaltung .ja = some .nein ∧
-    { sauber .einrichtung with zieleVerfehlt := .offen }.aufrechterhaltung .ja = some .offen ∧
-    (sauber .lehrgang).aufrechterhaltung .ja = none := by decide
+    (sauber .einrichtung).aufrechterhaltung .ja .ja false = some .ja ∧
+    (sauber .einrichtung).aufrechterhaltung .nein .ja false = some .offen ∧
+    (sauber .einrichtung).aufrechterhaltung .offen .ja false = some .offen ∧
+    (sauber .einrichtung).aufrechterhaltung .ja .offen false = some .offen ∧
+    (sauber .einrichtung).aufrechterhaltung .ja .nein false = some .nein ∧
+    (sauber .einrichtung).aufrechterhaltung .ja .ja true = some .nein ∧
+    { sauber .einrichtung with zieleVerfehlt := .ja }.aufrechterhaltung .ja .ja false = some .nein ∧
+    { sauber .einrichtung with zieleVerfehlt := .offen }.aufrechterhaltung .ja .ja false = some .offen ∧
+    (sauber .lehrgang).aufrechterhaltung .ja .ja false = none := by decide
 
 /-! ## Jahresbericht (§ 27) -/
 
 /-- § 27: Ist der Bericht über das Jahr `jahr` am `eingang` rechtzeitig? Frist: 1. Juli des Folgejahres, an freien Tagen verschoben.
-    Für Jahre vor 2004 (der VI. Abschnitt gilt seit 1. Jänner 2004) `none`. -/
-def berichtRechtzeitig (jahr : Nat) (eingang : Datum) : Option Wertung :=
-  if jahr < 2004 then none else some (Fristende.rechtzeitigAvgOderArt5 ⟨jahr + 1, 7, 1⟩ eingang)
+    `eingang` ist der Tag des Einlangens (der Postlauf nach § 33 Abs 3 AVG ist nicht modelliert). `none` für Lehrgänge (§ 27 nennt nur
+    die Ausbildungseinrichtung) und für Jahre vor 2004 (der VI. Abschnitt gilt seit 1. Jänner 2004). -/
+def berichtRechtzeitig (art : Art) (jahr : Nat) (eingang : Datum) : Option Wertung :=
+  if art = .lehrgang ∨ jahr < 2004 then none else some (Fristende.rechtzeitigAvgOderArt5 ⟨jahr + 1, 7, 1⟩ eingang)
 
 /-- **Grenzen (beide Seiten):** Für das Jahr 2025 ist der 1. 7. 2026 (Mittwoch) rechtzeitig, der 2. 7. zu spät. Der 1. 7. 2029 ist
     ein Sonntag: am Montag, 2. 7., noch rechtzeitig, am 3. 7. zu spät. -/
 theorem bericht_grenzen :
-    berichtRechtzeitig 2025 ⟨2026, 7, 1⟩ = some .ja ∧ berichtRechtzeitig 2025 ⟨2026, 7, 2⟩ = some .nein ∧
-    berichtRechtzeitig 2028 ⟨2029, 7, 2⟩ = some .ja ∧ berichtRechtzeitig 2028 ⟨2029, 7, 3⟩ = some .nein ∧
-    berichtRechtzeitig 2003 ⟨2004, 7, 1⟩ = none ∧ berichtRechtzeitig 2004 ⟨2005, 7, 1⟩ = some .ja := by decide +kernel
+    berichtRechtzeitig .einrichtung 2025 ⟨2026, 7, 1⟩ = some .ja ∧ berichtRechtzeitig .einrichtung 2025 ⟨2026, 7, 2⟩ = some .nein ∧
+    berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 2⟩ = some .ja ∧ berichtRechtzeitig .einrichtung 2028 ⟨2029, 7, 3⟩ = some .nein ∧
+    berichtRechtzeitig .einrichtung 2003 ⟨2004, 7, 1⟩ = none ∧ berichtRechtzeitig .einrichtung 2004 ⟨2005, 7, 1⟩ = some .ja ∧
+    berichtRechtzeitig .lehrgang 2025 ⟨2026, 7, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.ZivMediatG.Ausbildungseinrichtung

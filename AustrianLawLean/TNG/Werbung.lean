@@ -267,6 +267,8 @@ def Pflichtstand.unterlassen : Pflichtstand → Wertung
 
 /-- § 18 Abs 1 Z 1: Wurde es unterlassen, die in § 3 Abs 1 und § 4 vorgeschriebenen Informationen und Hinweise zu geben?
     `einladung` und `information` sind die Ergebnisse von `einladungsPflicht` und `informationsPflicht`.
+    Angenommen ist für `nenntErhaeltlich` und `nenntStelle`, dass es eine Werbung gibt (§ 3 Abs 1); bei einer
+    Veranstaltung ohne Werbung sind beide `true` zu setzen.
 
     @key 20007145/p18/abs1/z1 -/
 def tatbestandZ1 (tag : Datum) (nenntErhaeltlich nenntStelle : Bool) (einladung information : Pflichtstand) :

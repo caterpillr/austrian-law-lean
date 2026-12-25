@@ -38,7 +38,7 @@ Abgefragt am 25. Dezember 2026 im RIS (LVwG, Suchworte ‚Campinggesetz‘; LVwG
 
 ## Nicht modelliert
 
-Die Unterlagen nach § 4 Abs 2, 3 und 11, die elektronische Einbringung (§ 4a), die Hinterlegung (§ 4 Abs 6), die Herstellung des früheren Zustandes außerhalb der genannten Fälle, § 4 Abs 9 zweiter Satz (Wiederherstellung nach Untersagung eines vorzeitig begonnenen Vorhabens) und Abs 10, die Befugnisse der §§ 7 und 8, die Aufhebung der Untersagung (§ 9 Abs 2), § 11 (dingliche Wirkung) und § 17 Abs 1 und 2.
+Die Unterlagen nach § 4 Abs 2, 3 und 11, die elektronische Einbringung (§ 4a; nach einer Zurückweisung gemäß § 4a Abs 3 ist die Ausführung `offen`, weil § 4 Abs 5 sie nicht nennt), die Hinterlegung (§ 4 Abs 6), die Herstellung des früheren Zustandes außerhalb der genannten Fälle, § 4 Abs 9 zweiter Satz (Wiederherstellung nach Untersagung eines vorzeitig begonnenen Vorhabens) und Abs 10, die Befugnisse der §§ 7 und 8, die Aufhebung der Untersagung (§ 9 Abs 2), § 11 (dingliche Wirkung) und § 17 Abs 1 und 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,6 +78,8 @@ inductive Erledigung where
   | kenntnis
   | bescheidMitVorbehalt
   | untersagung
+  /-- Zurückweisung der elektronischen Anzeige (§ 4a Abs 3). -/
+  | zurueckweisung
   deriving DecidableEq, Repr
 
 /-- Darf das Vorhaben am Stichtag ausgeführt werden? -/
@@ -117,6 +119,7 @@ def ausfuehrung (vollstaendig tag : Datum) (erledigung : Erledigung) (erledigtAm
           | _ => .offen
         else ohneErledigung
       | .kenntnis | .bescheidMitVorbehalt => if zugestellt then .erlaubt else ohneErledigung
+      | .zurueckweisung => if zugestellt then .offen else ohneErledigung
       | .keine => ohneErledigung
 
 /-- Anzeige am 2. März 2026 (Montag): die Frist endet am 2. Juli 2026. -/
@@ -141,6 +144,10 @@ theorem untersagung_in_der_frist :
 theorem spaete_untersagung :
     ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 8, 1⟩ .untersagung ⟨2026, 7, 3⟩ false false = .offen ∧
       ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 1⟩ .untersagung ⟨2026, 7, 3⟩ false false = .verboten := by
+  decide +kernel
+
+theorem zurueckweisung_offen :
+    ausfuehrung ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ .zurueckweisung ⟨2026, 5, 4⟩ false false = .offen := by
   decide +kernel
 
 /-- Die Anzeige am 4. März 2026: das rechnerische Ende 4. Juli 2026 ist ein Samstag; am Montag, 6. Juli, ist die Ausführung offen. -/

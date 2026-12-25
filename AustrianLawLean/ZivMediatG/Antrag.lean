@@ -107,6 +107,11 @@ theorem strafregister_grenzen :
     strafregisterGenuegt false (some { musterBescheinigung with zweifelhafteVerurteilung := .offen }) ⟨2026, 9, 20⟩ = some .offen := by
   decide
 
+/-- **Die Lesart „Antragstag“ macht einen Unterschied:** Eine Bescheinigung vom 15. 9. 2026 ist beim Antrag am 15. 12. 2026 nicht zu
+    alt, am 20. 1. 2027 (möglicher Tag der Entscheidung) wäre sie es. -/
+theorem lesart_antragstag :
+    nichtZuAlt ⟨2026, 9, 15⟩ ⟨2026, 12, 15⟩ = true ∧ nichtZuAlt ⟨2026, 9, 15⟩ ⟨2027, 1, 20⟩ = false := by decide
+
 /-! ## Inhalt und Beilagen des Antrags (§ 8, § 9 Abs 2, § 11) -/
 
 /-- Der Antrag auf Eintragung; die Angaben nach § 8 (Satz 2), § 9 Abs 2 und die Beilagen nach § 11. -/
@@ -209,12 +214,15 @@ theorem gutachten_faelle : gutachtenBefugnis false = some true ∧ gutachtenBefu
 
 /-! ## Wirksamkeit der Eintragung (§ 33 Abs 4) -/
 
-/-- § 33 Abs 4: Ab wann wirkt eine am `bewilligt` bewilligte Eintragung? Nie vor dem 1. Mai 2004. -/
-def wirksamAb (bewilligt : Datum) : Datum := if Datum.lt bewilligt ⟨2004, 5, 1⟩ then ⟨2004, 5, 1⟩ else bewilligt
+/-- § 33 Abs 4: Ab wann wirkt eine am `bewilligt` bewilligte Eintragung? Nie vor dem 1. Mai 2004; `none` für eine Bewilligung vor
+    dem 1. März 2004, die das Gesetz nicht vorsieht. -/
+def wirksamAb (bewilligt : Datum) : Option Datum :=
+  if Datum.lt bewilligt ⟨2004, 3, 1⟩ then none
+  else if Datum.lt bewilligt ⟨2004, 5, 1⟩ then some ⟨2004, 5, 1⟩ else some bewilligt
 
 theorem wirksam_grenzen :
-    wirksamAb ⟨2004, 4, 30⟩ = ⟨2004, 5, 1⟩ ∧ wirksamAb ⟨2004, 3, 1⟩ = ⟨2004, 5, 1⟩ ∧
-    wirksamAb ⟨2004, 5, 1⟩ = ⟨2004, 5, 1⟩ ∧ wirksamAb ⟨2026, 12, 14⟩ = ⟨2026, 12, 14⟩ := by decide
+    wirksamAb ⟨2004, 2, 29⟩ = none ∧ wirksamAb ⟨2004, 3, 1⟩ = some ⟨2004, 5, 1⟩ ∧ wirksamAb ⟨2004, 4, 30⟩ = some ⟨2004, 5, 1⟩ ∧
+    wirksamAb ⟨2004, 5, 1⟩ = some ⟨2004, 5, 1⟩ ∧ wirksamAb ⟨2026, 12, 14⟩ = some ⟨2026, 12, 14⟩ := by decide
 
 /-! ## Fortbildungszeitraum: Verlängerung 2020 (§ 20 zweiter Satz, § 33 Abs 6) -/
 

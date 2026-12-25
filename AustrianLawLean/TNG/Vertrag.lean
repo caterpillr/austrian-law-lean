@@ -92,8 +92,6 @@ SigG‘ statt eIDAS-Verordnung und SVG); die Voraussetzung ist im Modell dieselb
 
 ## Befunde
 
-* **Die Anhänge laufen nicht in der Reihenfolge der Vertragsarten (`formblatt_anhang_reihenfolge`):** Tauschsystem
-  Anhang IV, Vermittlung Anhang III.
 * **Eine Sprache, die nicht Amtssprache der Union ist, steht nie zur Wahl (`waehlbar_nur_amtssprachen`).**
 * **Die gesonderte Unterzeichnung hat keinen sicheren Straftatbestand (`gesonderte_unterschrift_strafe_offen`).**
 * **Eine Änderung braucht immer Hinweis im Vertrag und gesonderte Mitteilung (`aenderung_ohne_hinweis`,
@@ -110,7 +108,7 @@ SigG‘ statt eIDAS-Verordnung und SVG); die Voraussetzung ist im Modell dieselb
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 7, 18 Abs 1 Z 3 bis 6 TNG 2011: Formblatt, Vertragsform, Änderungen, Sprache, Übersetzung | `formblatt_anhang_reihenfolge`, `waehlbar_nur_amtssprachen`, `aenderung_ohne_hinweis`, `gesonderte_unterschrift_strafe_offen`
+-- Modultabelle: §§ 5, 6, 7, 18 Abs 1 Z 3 bis 6 TNG 2011: Formblatt, Vertragsform, Änderungen, Sprache, Übersetzung | `waehlbar_nur_amtssprachen`, `aenderung_ohne_hinweis`, `gesonderte_unterschrift_strafe_offen`
 
 namespace AustrianLawLean.TNG.Vertrag
 
@@ -191,7 +189,8 @@ def formblattAnhang : Vertragsart → Nat
 theorem formblatt_anhang_injektiv (a b : Vertragsart) (h : formblattAnhang a = formblattAnhang b) : a = b := by
   cases a <;> cases b <;> simp_all [formblattAnhang]
 
-/-- **Tauschsystem (IV) und Vermittlung (III)** stehen in umgekehrter Reihenfolge wie im Gesetzestext des § 1. -/
+/-- Tauschsystem (Anhang IV) und Vermittlung (Anhang III) stehen in umgekehrter Reihenfolge wie in § 1 (ausgewiesen:
+    vergleicht nur die Werte von `formblattAnhang`). -/
 theorem formblatt_anhang_reihenfolge : formblattAnhang .vermittlung < formblattAnhang .tauschsystem := by decide
 
 example : formblattAnhang .tauschsystem = 4 ∧ formblattAnhang .vermittlung = 3 ∧
@@ -207,8 +206,10 @@ structure Formblatt where
   kostenfrei : Bool
   /-- In Papierform oder auf einem anderen dauerhaften, leicht zugänglichen Datenträger? -/
   traeger : Wertung
-  /-- Die Informationen deutlich und verständlich erteilt? -/
+  /-- Die Informationen deutlich erteilt? -/
   deutlich : Wertung
+  /-- Die Informationen verständlich erteilt? -/
+  verstaendlich : Wertung
   /-- Enthält das Formblatt die darin vorgeschriebenen Informationen? -/
   vollstaendig : Wertung
   deriving DecidableEq, Repr
@@ -220,7 +221,7 @@ structure Formblatt where
 def formblattGenuegt (stichtag : Datum) (art : Vertragsart) (f : Formblatt) : Option Wertung :=
   if inGeltung stichtag then
     some (und (ofBool (decide (f.anhang = formblattAnhang art) && f.kostenfrei))
-      (und f.vollstaendig (und f.rechtzeitig (und f.traeger f.deutlich))))
+      (und f.vollstaendig (und f.rechtzeitig (und f.traeger (und f.deutlich f.verstaendlich)))))
   else none
 
 /-- **Das falsche Formblatt genügt nie**, gleich wie die Wertungen stehen. -/
@@ -234,7 +235,7 @@ theorem entgeltliches_formblatt (t : Datum) (ht : inGeltung t = true) (art : Ver
   simp [formblattGenuegt, ht, h, ofBool, und]
 
 /-- Musterformblatt eines Teilzeitnutzungsvertrags, richtig übergeben. -/
-def musterFormblatt : Formblatt := ⟨1, .ja, true, .ja, .ja, .ja⟩
+def musterFormblatt : Formblatt := ⟨1, .ja, true, .ja, .ja, .ja, .ja⟩
 
 example : formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung musterFormblatt = some .ja ∧
     formblattGenuegt ⟨2027, 7, 10⟩ .teilzeitnutzung { musterFormblatt with deutlich := .offen } = some .offen ∧
@@ -260,7 +261,7 @@ def tatbestandZ3 (stichtag : Datum) (art : Vertragsart) (ausgehaendigt spracheEi
   if inGeltung stichtag then
     some (oder (ofBool (!ausgehaendigt || decide (f.anhang ≠ formblattAnhang art) || !spracheEingehalten))
       (oder (nicht f.vollstaendig) (oder (nicht f.rechtzeitig) (oder (nicht f.traeger)
-        (oder (zweifel f.deutlich) (zweifel (ofBool f.kostenfrei)))))))
+        (oder (zweifel f.deutlich) (oder (zweifel f.verstaendlich) (zweifel (ofBool f.kostenfrei))))))))
   else none
 
 example : tatbestandZ3 ⟨2027, 7, 10⟩ .teilzeitnutzung true true musterFormblatt = some .nein ∧
@@ -299,6 +300,8 @@ structure Dokument where
   gesondertUnterzeichnet : Bool
   /-- Abs 6: unmittelbar nach Abschluss eine Ausfertigung in Papierform oder auf dauerhaftem Datenträger. -/
   ausfertigung : Wertung
+  /-- Abs 2: Enthält das Dokument die nach § 5 erteilten Informationen (sie sind Vertragsbestandteil)? -/
+  informationenEnthalten : Wertung
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1 Satz 1: Ist die Unterschriftsform gewahrt? `none` für Verträge vor dem 23. Februar 2011. `some false`: Dem
@@ -340,7 +343,7 @@ inductive Mangel where
   | gesonderteUnterschriftFehlt
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 3 bis 5: die feststehenden Mängel; `none` vor dem 23. Februar 2011.
+/-- § 6 Abs 1 Satz 1 und Abs 3 bis 5: die feststehenden Mängel; `none` vor dem 23. Februar 2011.
 
     @key 20007145/p6/abs3
     @key 20007145/p6/abs4
@@ -366,7 +369,7 @@ def strafziffer : Mangel → Option Nat
   | .gesonderteUnterschriftFehlt => none
 
 /-- Musterdokument ohne Mangel. -/
-def musterDokument : Dokument := ⟨true, true, .ja, true, true, true, true, true, true, .ja⟩
+def musterDokument : Dokument := ⟨true, true, .ja, true, true, true, true, true, true, .ja, .ja⟩
 
 example : maengel ⟨2027, 7, 10⟩ musterDokument = some [] ∧
     maengel ⟨2011, 2, 22⟩ musterDokument = none ∧
@@ -390,7 +393,8 @@ example : unterschriftenFormGewahrt ⟨2027, 7, 10⟩ musterDokument = some true
 theorem gesonderte_unterschrift_strafe_offen :
     strafziffer .gesonderteUnterschriftFehlt = none ∧ strafziffer .hinweisFehlt = some 5 := by decide
 
-/-- **Jeder andere Mangel** des § 6 hat eine Ziffer. -/
+/-- **Jeder andere in `Mangel` geführte Mangel** hat eine Ziffer. Abs 1 Satz 2 (dauerhafter Datenträger), Abs 2 und Abs 6
+    (Ausfertigung) stehen nicht in dieser Liste. -/
 theorem andere_maengel_haben_ziffer (m : Mangel) (h : m ≠ .gesonderteUnterschriftFehlt) : (strafziffer m).isSome := by
   cases m <;> simp_all [strafziffer]
 
@@ -399,11 +403,14 @@ example : (strafziffer .datumFehlt).isSome ∧ strafziffer .unterschriftFehlt = 
 
 /-- § 18 Abs 1 Z 4: Wurde es unterlassen, ein Vertragsdokument mit den Inhalten des § 6 in der gewählten Sprache zur
     Verfügung zu stellen? Fehlt das Dokument, die Sprache oder ein Inhalt, ist er erfüllt. Datenträger, unverzügliche
-    Ausfertigung und gesonderte Unterzeichnung nennt die Ziffer nicht sicher; dort bleibt er offen. -/
+    Ausfertigung und gesonderte Unterzeichnung nennt die Ziffer nicht sicher; dort bleibt er offen. Ebenso offen bleibt
+    er, wenn die Informationen nach § 5 nicht im Dokument stehen: Nach § 6 Abs 2 sind sie Vertragsbestandteil, ob sie
+    deshalb im Dokument stehen müssen, sagt der Text nicht ausdrücklich (Lesart). -/
 def tatbestandZ4 (stichtag : Datum) (ausgehaendigt spracheEingehalten : Bool) (d : Dokument) : Option Wertung :=
   (maengel stichtag d).map fun ms =>
     oder (ofBool (!ausgehaendigt || !spracheEingehalten || ms.any (fun m => strafziffer m == some 4)))
-      (oder (zweifel d.dauerhaft) (oder (zweifel d.ausfertigung) (zweifel (ofBool d.gesondertUnterzeichnet))))
+      (oder (zweifel d.dauerhaft) (oder (zweifel d.ausfertigung)
+        (oder (zweifel d.informationenEnthalten) (zweifel (ofBool d.gesondertUnterzeichnet)))))
 
 example : tatbestandZ4 ⟨2027, 7, 10⟩ true true musterDokument = some .nein ∧
     tatbestandZ4 ⟨2027, 7, 10⟩ false true musterDokument = some .ja ∧
@@ -413,6 +420,7 @@ example : tatbestandZ4 ⟨2027, 7, 10⟩ true true musterDokument = some .nein �
     tatbestandZ4 ⟨2027, 7, 10⟩ true true { musterDokument with dauerhaft := .nein } = some .offen ∧
     tatbestandZ4 ⟨2027, 7, 10⟩ true true { musterDokument with ausfertigung := .nein } = some .offen ∧
     tatbestandZ4 ⟨2027, 7, 10⟩ true true { musterDokument with gesondertUnterzeichnet := false } = some .offen ∧
+    tatbestandZ4 ⟨2027, 7, 10⟩ true true { musterDokument with informationenEnthalten := .nein } = some .offen ∧
     tatbestandZ4 ⟨2011, 2, 22⟩ false false musterDokument = none := by decide
 
 /-- § 6 Abs 6: die Ausfertigung unmittelbar nach Vertragsabschluss. Ohne Ausfertigung `nein`.

@@ -45,9 +45,10 @@ theorem frage_vbg_acht_wochen :
 
 open AustrianLawLean.VbgCampG.Verfahren in
 /-- **Frage:** Darf ich in Vorarlberg neben meinen Wohnwagen einen festen Anbau bauen, der nicht beim Eingang steht?
-    **Antwort:** Ja, seit 11. Juli 2026 (LGBl.Nr. 34/2026); vorher nur im Eingangsbereich. Die Flächengrenzen prüft diese Antwort nicht. -/
+    **Antwort:** Ja, seit 11. Juli 2026 (LGBl.Nr. 34/2026), wenn er keine Fundamente (außer kleinen Punktfundamenten) hat und demontierbar ist; vorher nur im Eingangsbereich. Mit Betonfundament ist es offen, und der VwGH hat es zur früheren Fassung verneint. Die Flächengrenzen prüft diese Antwort nicht. -/
 theorem frage_vbg_anbau :
-    bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false) = some true ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false) = some false := by decide
+    bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false true) = some .ja ∧ bauteilZulaessig ⟨2026, 7, 10⟩ (.anbau false true) = some .nein ∧
+      bauteilZulaessig ⟨2026, 12, 25⟩ (.anbau false false) = some .offen := by decide
 
 open AustrianLawLean.VbgCampG.Strafen in
 /-- **Frage:** Ein Gast stellt trotz Untersagung des Bürgermeisters ein Zelt außerhalb des Campingplatzes in Vorarlberg auf. Droht ihm höchstens 700 Euro Strafe, solange das Zelt steht?
@@ -66,7 +67,7 @@ theorem frage_sbg_uebergang :
 
 open AustrianLawLean.SbgCampG.Verfahren in
 /-- **Frage:** Mein Salzburger Campingplatz war vier Jahre geschlossen. Ist mein Betriebsrecht deshalb schon erloschen?
-    **Antwort:** Nein, solange die Behörde das nicht mit Bescheid festgestellt hat. Mit Bescheid ist es nach mehr als drei Jahren erloschen, ohne Verlängerung (§ 12 Abs 1 lit c). -/
+    **Antwort:** Nein, solange die Behörde das nicht mit Bescheid festgestellt hat. Mit Bescheid ist es nach mehr als drei Jahren erloschen (jeder Tag über drei Jahre genügt), ohne Verlängerung (§ 12 Abs 1 lit c). -/
 theorem frage_sbg_erloschen :
     betriebsrechtErloschen (.nichtAusgeuebt 48 false false) = .nein ∧ betriebsrechtErloschen (.nichtAusgeuebt 48 true false) = .ja := by decide
 
