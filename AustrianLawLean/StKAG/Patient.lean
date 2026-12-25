@@ -106,16 +106,17 @@ theorem aufbewahrung_grenze :
 /-- § 68 Abs 1 und 2. -/
 def begleitperson (stichtag : Datum) (gemeinsamNoetig raeumlichMoeglich : Bool) : Begleitung :=
   if Datum.lt stichtag inKraft then .offen
-  else if gemeinsamNoetig || raeumlichMoeglich then .muss else .nichtZulaessig
+  else if gemeinsamNoetig || raeumlichMoeglich then .muss else .keinePflicht
 
-/-- Mit Platz, ohne Notwendigkeit, ohne Einwilligung: Steiermark muss aufnehmen, Salzburg darf nicht. -/
+/-- Mit Platz, ohne Notwendigkeit, ohne Einwilligung: Steiermark muss aufnehmen, Salzburg darf nicht. Ohne Platz
+sagt § 68 Abs 2 nur, dass keine Pflicht besteht. -/
 theorem begleitung_steiermark_salzburg :
     begleitperson ⟨2026, 1, 7⟩ false true = .muss ∧
       SKAG.Patient.begleitperson ⟨2026, 1, 7⟩ false .ja false true = .nichtZulaessig := by
   decide +kernel
 
 theorem begleitung_faelle :
-    begleitperson ⟨2026, 1, 7⟩ true false = .muss ∧ begleitperson ⟨2026, 1, 7⟩ false false = .nichtZulaessig ∧
+    begleitperson ⟨2026, 1, 7⟩ true false = .muss ∧ begleitperson ⟨2026, 1, 7⟩ false false = .keinePflicht ∧
       begleitperson ⟨2012, 1, 7⟩ true true = .offen := by
   decide +kernel
 
@@ -143,7 +144,7 @@ theorem verstoss_unerheblich (s : Datum) (b v v' : Wertung) (u : Bool) : entlass
 
 theorem verstoss_kein_grund :
     entlassung ⟨2026, 1, 7⟩ .nein false .ja = .keinGrundInP70 ∧
-      SKAG.Patient.zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein⟩ = .ja := by
+      SKAG.Patient.zuEntlassen ⟨2026, 1, 7⟩ ⟨.nein, false, .ja, .nein, false⟩ = .ja := by
   decide +kernel
 
 theorem entlassung_faelle :

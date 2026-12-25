@@ -1,7 +1,7 @@
 import AustrianLawLean.SKAG.Gebuehren
 
 /-!
-# Steiermärkisches Krankenanstaltengesetz 2012: Vorauszahlung, Gebührenrechnung, Einspruch, Vollstreckbarkeit (§§ 83 bis 85 StKAG)
+# Steiermärkisches Krankenanstaltengesetz 2012: Vorauszahlung, Gebührenrechnung, Einspruch, Vollstreckbarkeit (§§ 83 und 85 StKAG)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -63,12 +63,12 @@ Siehe ‚Stichtage‘.
 
 ## Nicht modelliert
 
-Die Erhebungen bei der Aufnahme und die Einbringung durch die Hauptanstalt (§ 83 Abs 1 und 3 bis 4), die Teilbeträge und Stundung
+Die Erhebungen bei der Aufnahme und die Einbringung durch die Hauptanstalt (§ 83 Abs 1 und 3), die Kostentragungspflicht (§ 84), die Teilbeträge und Stundung
 und die Blutabnahme (§ 85 Abs 1 im Übrigen), der Inhalt der Rechnung (§ 85 Abs 2), die Vollstreckbarkeitsbestätigung und die
 Vollstreckung im Verwaltungsweg (§ 85 Abs 5).
 -/
 
--- Modultabelle: §§ 83 bis 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden`
+-- Modultabelle: §§ 83 und 85 StKAG (Vorauszahlung, Zahlungsfrist, Einspruch, Vollstreckbarkeit) | `dritte_nicht_gebunden`
 
 namespace AustrianLawLean.StKAG.Gebuehren
 
@@ -233,18 +233,20 @@ def Ereignis.sperrtag : Ereignis → Datum
   | .teilbetrag f => Datum.plusTage f 14
   | .entscheidung r => Datum.plusTage r 14
 
-/-- Vollstreckbar am `tag`?
+/-- Vollstreckbar am `tag`? Erst nach Ablauf der zwei Wochen; ist offen, ob sich ihr Ende verschiebt (`rahmen`), ist es auch die
+Vollstreckbarkeit.
 @key 20000106/p85/abs4 -/
-def vollstreckbar (e : Ereignis) (tag : Datum) : Wertung :=
-  if Datum.lt e.sperrtag inKraft then .offen else .ofBool (Datum.lt e.sperrtag tag)
+def vollstreckbar (e : Ereignis) (tag : Datum) (rahmen : Option Regel) (k : Fristkalender) : Wertung :=
+  if Datum.lt e.sperrtag inKraft then .offen else (handlungRechtzeitig e.sperrtag tag rahmen k).nicht
 
 theorem vollstreckbar_grenzen :
-    vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) ⟨2026, 3, 16⟩ = .nein ∧
-      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ = .ja ∧
-      vollstreckbar (.erstreckt ⟨2026, 4, 1⟩) ⟨2026, 4, 15⟩ = .nein ∧
-      vollstreckbar (.teilbetrag ⟨2026, 4, 1⟩) ⟨2026, 4, 16⟩ = .ja ∧
-      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) ⟨2026, 4, 16⟩ = .ja ∧
-      vollstreckbar (.entscheidung ⟨2011, 4, 1⟩) ⟨2026, 4, 16⟩ = .offen := by
+    vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) ⟨2026, 3, 16⟩ none argKalender = .nein ∧
+      vollstreckbar (.zahlungsfrist ⟨2026, 3, 2⟩) ⟨2026, 3, 17⟩ none argKalender = .ja ∧
+      vollstreckbar (.erstreckt ⟨2026, 4, 1⟩) ⟨2026, 4, 15⟩ none argKalender = .nein ∧
+      vollstreckbar (.teilbetrag ⟨2026, 4, 1⟩) ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar (.entscheidung ⟨2026, 4, 1⟩) ⟨2026, 4, 16⟩ none argKalender = .ja ∧
+      vollstreckbar (.entscheidung ⟨2011, 4, 1⟩) ⟨2026, 4, 16⟩ none argKalender = .offen ∧
+      vollstreckbar (.zahlungsfrist ⟨2026, 5, 9⟩) ⟨2026, 5, 25⟩ none argKalender = .offen := by
   decide +kernel
 
 example : wirksamerEinspruch ⟨2026, 5, 4⟩ ⟨⟨2026, 5, 5⟩, true, true, true, true⟩ none argKalender = .nein :=
