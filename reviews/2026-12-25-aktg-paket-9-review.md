@@ -112,3 +112,27 @@ Bau, Gate, Mutation; Webseite; `stand/`; Richtlinientexte; 6Ob167/00b, 8Ob595/90
 Klasse 1: 2. Klasse 2: 1. Klasse 3: 3. Klasse 4: 7.
 
 **Urteil: nach kleinem Fix** (1 bis 4 vor dem Merge).
+
+## Erledigung
+
+Stand 25. 12. 2026. Kein Gate, kein Vollbau.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | Behoben. Die Frage trennt Schilling, Papier und Beteiligung und sagt nichts zum Wert; der Satz `frage_aktien_in_schilling_ag_a10` belegt auch `urkundeKraftlos262` und `giltAlsNamensaktie262` aus `AktG/Inhaberaktien`. § 67 steht über die Verweisung in § 262 Abs 33 dahinter; er nimmt nur die Urkunde, nicht die Beteiligung (Abs 28: Namensaktie). Die Aussage zum Anteil gilt für das nach Abs 33 ungültige Papier, nicht für 200-S-Aktien nach § 263 Abs 2. |
+| 2 | Behoben. `altesRecht17_1996` und `erklaerung17_1996` sagen für Anmeldungen vor dem 1. Juli 1996 nichts; Grenztests 30. 6. und 1. 7. 1996. Die Beschlüsse nach § 2 UmwG vor dem 1. Juli rechnet weiter `altesRechtUmwandlung17_1996`. |
+| 3 | Am RIS (`NOR12160209`) bestätigt. Neu `anwendung23_91AktG` mit eigenen Fällen für § 120 JN (Abs 2 und 3) und Art. 6 Nr. 7 (Abs 2); ‚gleicher Wortlaut‘ gestrichen; Docstring in `GmbHG/Uebergang1991` auf ‚Art. III‘ (Ergebnis dort unverändert); RIS-Abweichung im Paketbericht unter RIS-Kandidaten. |
+| 4 | Behoben. ‚Offen‘ überall, wo das Modell offen ist; die Geschäfte in Worten; die Aussage zum 31. Dezember 1983 und zu den ‚alten Grenzen‘ gestrichen. |
+| 5 | Behoben: beide Bedingungen (Nennbetragsaktien, Eintragung bis 31. Dezember 2001) stehen in Kopf und Befund. |
+| 6 | Behoben mit der neuen Frage: keine ‚Gründungsurkunde‘, ‚Sie‘ nur als Anrede, AG von 1999 bis 2001 genannt. Die Beträge stehen nicht mehr in der Antwort. |
+| 7 | Behoben: Die Ausnahme für vor dem 1. Juli 1996 beschlossene Umwandlungen steht im Befund. |
+| 8 | Behoben: Konjunkt zur Gewährung von Krediten mit `zustimmungspflichtig95` im Satz. |
+| 9 | Behoben: `ausVorgabe` wird nur mit einer Vorgabe gelesen; vor dem 27. Juli 2017 zählt sie, danach nicht. Signatur unverändert, ein Ergebnis des neuen Moduls ändert sich (ohne Vorgabe zählt `ausVorgabe` nicht mehr). |
+| 10 | Behoben für die AG: `aufsichtsratBeibehalten10p3z4` gibt für den 1. und 2. Jänner 2001 `offen`; Annahme im Kopf. Die Funktion im UGB-Modul ist nicht geändert (Folgearbeit). |
+| 11 | Behoben: Groschen statt Cent; Annahme zum 1. Juli 1999 nennt Abs 9 und 12. |
+| 12 | Am RIS (§ 263, Fassung 1998) bestätigt; Halbsatz im Befund und Annahme. |
+| 13 | Behoben: Kapitalbeschluss am 31. Dezember 2001 (§ 4), Z 1, 2 und 5 bei Art. 5/1982; `ziffern_a12_1997` prüft zusätzlich die Zuordnung zu Abs 3 und 11. |
+
+Mutation der geänderten und neuen Definitionen: 72 Mutanten, 61 gültig, 58 getötet, 3 gleichwertig überlebt (Einzelheiten im Paketbericht).
+
+Offen: das Verhältnis von Art. 5 Abs 3/1982 zum heutigen § 95 Abs 5; der 1. und 2. Jänner 2001 im UGB-Modul; das BGBl. Nr. 10/1991 wurde beim Fix nicht selbst gelesen.
