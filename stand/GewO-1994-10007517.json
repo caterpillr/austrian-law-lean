@@ -258,7 +258,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
-        "AustrianLawLean/GewO/Gastgarten76a.lean"
+        "AustrianLawLean/GewO/Gastgarten76a.lean",
+        "AustrianLawLean/GewO/Zwangsmassnahmen360.lean"
       ],
       "historisch": [
         "NOR40164179"
@@ -3145,6 +3146,428 @@
       "kurz": "GewO 1994",
       "gesetzesnummer": "10007517",
       "art": "§",
+      "nummer": "358a",
+      "dokumentnummer": "NOR40281323",
+      "hash": "sha256:da4be84bd9c8933c68d824abedbf74c4016ce7541a189fbe389bf63d7041a0fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Aussenaggregat358a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "359",
+      "dokumentnummer": "NOR40150294",
+      "hash": "sha256:3490741ea848f3364522826d5ce6af9e5750e3199eb0449b5bca7f69b75662bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungsbescheid359.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "359a",
+      "dokumentnummer": "NOR40194335",
+      "hash": "sha256:f1bbd1e85dafaecc62e32f01922b46ef2dd3fc9ed0c2831a19d33a22145a51cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungsbescheid359.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "359c",
+      "dokumentnummer": "NOR40150297",
+      "hash": "sha256:5f721c5f336b0930d08ac4c16731226c9dcfa392376f6e070b05b93eff82c356",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Genehmigungsbescheid359.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "359b",
+      "dokumentnummer": "NOR40254243",
+      "hash": "sha256:5e853743635059c5d5c9973c616f391597440b1365eb8c552c65bb376f25d6f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Vereinfacht359b.lean"
+      ],
+      "historisch": [
+        "NOR40194306"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "360",
+      "dokumentnummer": "NOR40273281",
+      "hash": "sha256:96c45fe1d70a4269a2c1097d3eb47e198674d448338ba12c2ad76586bc86d72b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Zwangsmassnahmen360.lean"
+      ],
+      "historisch": [
+        "NOR40150298"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "360a",
+      "dokumentnummer": "NOR40212639",
+      "hash": "sha256:ea5b521b8f57cb3dfd4f6b1daa9ad3be2b67798ed533ee01114d6bcb991581ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Veroeffentlichung360a.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "361",
+      "dokumentnummer": "NOR40150299",
+      "hash": "sha256:cfa79d3bb080a6e60811c2520214912e13193fed60e9c7759dba6cc44e3e7f74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nichtigkeit361.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "362",
+      "dokumentnummer": "NOR12082631",
+      "hash": "sha256:dabc8c246da652d94dfe4c2e4661e6fe1237abcb21f6ea5532fefa44bb7f2920",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nichtigkeit361.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "363",
+      "dokumentnummer": "NOR40263425",
+      "hash": "sha256:48475474a0c1d9c6aa70b78ffcb2ec1bb967eae9725d829dc4f1d9f8aec86295",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nichtigkeit361.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "364",
+      "dokumentnummer": "NOR40247754",
+      "hash": "sha256:f486c8ff01916612ec8d314d9461e983cbf859ff524c06b913a1376181932b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Nichtigkeit361.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365",
+      "dokumentnummer": "NOR40204192",
+      "hash": "sha256:5f30c9d782e7eb336aa8c936d4369df1c31ea44b543f6a7058f93494e07c1271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gisa365.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365a",
+      "dokumentnummer": "NOR40263426",
+      "hash": "sha256:0e8930588c9c2cb8cc155cd8754e41e1b77f65914401673db6011a0da9bd0e16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gisa365.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365b",
+      "dokumentnummer": "NOR40263427",
+      "hash": "sha256:66a93f4774b15832fcce4c41ae10c7dbfe484747063545619b67d9659034ef78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gisa365.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365d",
+      "dokumentnummer": "NOR40204200",
+      "hash": "sha256:3b48b58b67a28f0c16548467fe818f36a1250b8b7fdc58c2b4b6608d77d94d42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Gisa365.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365c",
+      "dokumentnummer": "NOR40194336",
+      "hash": "sha256:db4c6c9c979ca149bd3841c5924ac55af7ee406f1dbd3e5c1042aedc069e6515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365e",
+      "dokumentnummer": "NOR40263428",
+      "hash": "sha256:fe1335228b526ee485af852afe6318d3e8bd46bd0124d7e16c19959c23b8fed0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365f",
+      "dokumentnummer": "NOR40191091",
+      "hash": "sha256:ba0a45e4bec232de0a5db605728fe056f14b12e258ed389cb1e548bb38edcaa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365g",
+      "dokumentnummer": "NOR40262239",
+      "hash": "sha256:a2d3bfd363ad0b39af5208a08cd73776161b31cd1c50afa942ca29efa45dcd8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365i",
+      "dokumentnummer": "NOR40011061",
+      "hash": "sha256:990c7a1bd68c062025226c3fdda9db67467ebe1f41ba4f20e932e5e458a2201f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365j",
+      "dokumentnummer": "NOR12088857",
+      "hash": "sha256:e1f1b754c4667c4be2ddd577c83734026c77d8a8ad9b827887cd2b5b21f12cb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365m",
+      "dokumentnummer": "NOR40266353",
+      "hash": "sha256:0178e640753159a7dd793c6f3a56c1b7eab290cdb20483f6f3fe9a7814f5895a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Geldwaesche365m.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365n",
+      "dokumentnummer": "NOR40266355",
+      "hash": "sha256:6926a71d75cd1d5734a1b42244d737dea6f39be16719046d69be02ad8b587125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Geldwaesche365m.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365o",
+      "dokumentnummer": "NOR40224728",
+      "hash": "sha256:4d7c43baf6a9b1a8d31f82477eae89f80334756dd32c2625fc5c6aab73693e32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365r",
+      "dokumentnummer": "NOR40272182",
+      "hash": "sha256:c6cccf0a0a512f07399e0b86a616de9928d2144e87ae51cad7b98f383a79a695",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365k",
+      "dokumentnummer": "NOR12088858",
+      "hash": "sha256:82d1043ce3c280f3d83210b654159c327c0c26ec6573a5563da3f49d995e1e27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/GisaAuskunft365c.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365p",
+      "dokumentnummer": "NOR40224729",
+      "hash": "sha256:64c7cc5d12296c614247c3592beeb03a73f9890d2208ed1fd4e3239703b66519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365q",
+      "dokumentnummer": "NOR40224730",
+      "hash": "sha256:0741509125bd53d83f14aeeb76ade236d950e124e55567941294a26120caaab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365s",
+      "dokumentnummer": "NOR40272183",
+      "hash": "sha256:4a71da65dd2638bd6f799401700d34b8649487a3313059412b91ee04a3dcf67e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365n1",
+      "dokumentnummer": "NOR40266356",
+      "hash": "sha256:73f62163fd69684dc2b580940148fb6749427a95f785339f07c9f00815a10355",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Geldwaesche365m.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365m1",
+      "dokumentnummer": "NOR40272181",
+      "hash": "sha256:c883381b75bf01a560f7ffe58b04bb309621ba2715127a54cb4d384fef60cd41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Geldwaesche365m.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
+      "nummer": "365s1",
+      "dokumentnummer": "NOR40224744",
+      "hash": "sha256:573f7e8db4ec1e4592aa0fc7c343d2f16786ad7a85668ba33b280a2bbd38b866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
+      ]
+    },
+    {
+      "kurz": "GewO 1994",
+      "gesetzesnummer": "10007517",
+      "art": "§",
       "nummer": "149",
       "dokumentnummer": "NOR40194290",
       "hash": "sha256:e06c8accae21c7d7f5c5ea880ee071fb8b64cb4fbaa7dfeb6b426d84e5a69036",
@@ -3556,6 +3979,28 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GewO/Nebenrechte32.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2019040038_20220428L01@2026-12-25",
+        "JWR_2020040179_20211011L01@2026-12-25",
+        "JWR_2020040179_20211011L02@2026-12-25"
+      ],
+      "norm": "GewO 1994 §359b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Vereinfacht359b.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2023040269_20250116L01@2026-12-25"
+      ],
+      "norm": "GewO 1994 §365s1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GewO/Sorgfalt365o.lean"
       ]
     },
     {

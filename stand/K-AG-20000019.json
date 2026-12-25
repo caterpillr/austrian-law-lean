@@ -16,9 +16,94 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean",
         "AustrianLawLean/KtnAG/Pruefung.lean"
       ],
       "notiz": "Abs 3 zitiert; Fassung gültig ab 01.01.2014"
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40006522",
+      "hash": "sha256:7f367b0e7bafbcd596cfee667f8b2bc81fa636785f28735165bcc3e447cc7129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40009166",
+      "hash": "sha256:7751980ddb334c0d48c0d43225eb1728397577874460b3b31812a6eebc9b11a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "LKT40006512",
+      "hash": "sha256:8960dca77e1cbc55de7e9b0b7647273dd49223e2946e235c1fcff74086eadf22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40006525",
+      "hash": "sha256:cbd14096d74e9ef4161ee0b2dab569dfda23476321b3648b7fcaa7bcc2565844",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40009167",
+      "hash": "sha256:2e0fe97cd9d169e569fa51f1ea141ae9d512d4f2c19e94f280902f0fc687d748",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40006531",
+      "hash": "sha256:08fb83fbb6cc1bbdf76cbff2e55cc4401f258c10d1445d00cd49b1fb8a788b0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Betrieb.lean"
+      ]
     }
   ]
 }
