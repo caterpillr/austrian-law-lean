@@ -15,9 +15,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Abfall.lean"
+        "AustrianLawLean/GemeindeAbg/Abfall.lean",
+        "AustrianLawLean/OoeAWG/Gemeinde.lean"
       ],
-      "land": "Oberösterreich"
+      "land": "Oberösterreich",
+      "notiz": "Gebührenpflicht (Abs 1, 10)."
     },
     {
       "kurz": "Oö. AWG 2009",
@@ -30,8 +32,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/OoeAWG/Gemeinde.lean",
         "AustrianLawLean/OoeAWG/Sammlung.lean"
-      ]
+      ],
+      "notiz": "Jahresmeldung (Abs 8)."
     },
     {
       "kurz": "Oö. AWG 2009",
@@ -58,7 +62,62 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeAWG/Strafen.lean"
+        "AustrianLawLean/OoeAWG/Strafen.lean",
+        "AustrianLawLean/OoeAWG/Tatbestaende.lean"
+      ],
+      "notiz": "Tatbestände und Absätze.",
+      "historisch": [
+        "LOO40022865"
+      ]
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LOO40022848",
+      "hash": "sha256:46594e8dc9fc8ad6f063f90a0fee9b78c768b7c8f7356ce5040a2f5f8c773596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeAWG/Veranstaltung.lean",
+        "AustrianLawLean/OoeAWG/Tatbestaende.lean"
+      ],
+      "notiz": "Abfallvermeidung bei Veranstaltungen, ab 1. 1. 2022."
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40022854",
+      "hash": "sha256:e8d0e51dab0a99af3e98eda2e0222c7dbb3de2d5b5434c7fcf5a15be5acc1a0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeAWG/Gemeinde.lean"
+      ],
+      "notiz": "Erweiterter Sonderbereich (Abs 3, 4)."
+    },
+    {
+      "kurz": "Oö. AWG 2009",
+      "gesetzesnummer": "20000574",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40022862",
+      "hash": "sha256:1c23f83a1acbb061f97da39fe5dcafba702b2e998c580d5273b4da1064bcc593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeAWG/Gemeinde.lean",
+        "AustrianLawLean/OoeAWG/Tatbestaende.lean"
+      ],
+      "notiz": "Abbruchmeldung; vor dem 18. 8. 2021 ohne Mengenschwelle (LOO40009684).",
+      "historisch": [
+        "LOO40009684"
       ]
     }
   ]

@@ -32,6 +32,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
         "AustrianLawLean/WrTanzG/Bewilligung.lean"
       ]
     },
@@ -46,6 +47,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
         "AustrianLawLean/WrTanzG/Bewilligung.lean"
       ]
     },
@@ -60,7 +62,134 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean",
         "AustrianLawLean/WrTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017087",
+      "hash": "sha256:90e3dd5dd9f546f733d1a89ecd146a6deb15ae1a8360857eee62cb0150cf89c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40017089",
+      "hash": "sha256:fe0ab6b18b3ed73978fe7b118fa145ad6f5ef0e0bfa5a1eaceed150a3b101baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40017094",
+      "hash": "sha256:0800447835fb3249fdbeb950e27c44eac915405104b958b2770d7aa2ecb42fc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017095",
+      "hash": "sha256:678b64e7e98e732245878d9397734f532fba61a24cf641a333f1ff448ef7e8fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40017096",
+      "hash": "sha256:f2f12ff06dfebcbf433834c9e7ba43fd196ae188d246c9d776447dfcdfb8065c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017098",
+      "hash": "sha256:6d2c9e9c207eabad42c241d324cf279f289714381e0394194e1cb06322e4c54d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40017115",
+      "hash": "sha256:9e9829ea17d1e705fab227c72a862d5dccd1be8df4fff582ac0397ffd578fe87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40017105",
+      "hash": "sha256:4cb2577acc7f69e1de65efcdd7b700cd620090895d88a0d235a284a935c3778a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LWI40017106",
+      "hash": "sha256:10cd5142ec4026f320036024e531c095d9dfc7ca953ba58f339654b5139f22bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Betrieb.lean"
       ]
     }
   ]
