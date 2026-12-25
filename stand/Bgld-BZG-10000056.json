@@ -44,7 +44,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/BgldBZG/Bienenstand.lean"
+        "AustrianLawLean/BgldBZG/Bienenstand.lean",
+        "AustrianLawLean/BgldBZG/Wanderung.lean"
       ]
     },
     {
@@ -59,6 +60,118 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/BgldBZG/Bienenstand.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40002032",
+      "hash": "sha256:139f0b21a47763fa27e227f376594ee904e172468e252760e0a4c4ef0c5d846d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12000899",
+      "hash": "sha256:befe6047b76111fee7504bc03ea4506dc7613c4e937ec081050cacbb551afb54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG12000902",
+      "hash": "sha256:b0b7066a80cb45b8ab28e565e7e9e222f20aa79e3a6e44b03e9b27a28cc1cfe5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG12000903",
+      "hash": "sha256:23305b80d99de205803c60c8a8473de2b4381ad44ef46c3bc26e1754d89fcf7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LBG12000905",
+      "hash": "sha256:0d6ea16e1d4dfee92bbb75aa4d56c622cc2bffa4cfceaacef45e515111f960fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LBG12000906",
+      "hash": "sha256:4936be3dd3110f949731731b19a3650e06664eed9118cb56e6e96c77f367f0b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Wanderung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG12000907",
+      "hash": "sha256:2ba22c9222080e7bcf1724fde969f19798a0e2388c704813f5a6ee9f9da6a277",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Zucht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld BZG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000056",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40009483",
+      "hash": "sha256:a72f2f518b575324ff28f0d24de3c7f8e82330e3c434124b60f9e292a2690b1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/BgldBZG/Zucht.lean"
       ]
     }
   ]

@@ -1,0 +1,35 @@
+digraph "Was verlangt mein Bundesland?" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was verlangt mein Bundesland?"; labelloc=t; fontname="Helvetica";
+  "land" [label="In welchem\nBundesland wohnen Sie?", URL="docs/AustrianLawLean/Hundehaltung/DiagrammAnschaffung.html#AustrianLawLean.Hundehaltung.DiagrammAnschaffung.zweig", tooltip="In welchem Bundesland wohnen Sie?", fillcolor="#dbe9f7"];
+  "frage Wien" [label="Listenhund?", URL="docs/AustrianLawLean/Hundehaltung/DiagrammAnschaffung.html#AustrianLawLean.Hundehaltung.DiagrammAnschaffung.zweig", tooltip="Listenhund?", fillcolor="#f2f2f2"];
+  "frage Niederösterreich" [label="Listenhund?", URL="docs/AustrianLawLean/Hundehaltung/DiagrammAnschaffung.html#AustrianLawLean.Hundehaltung.DiagrammAnschaffung.zweig", tooltip="Listenhund?", fillcolor="#f2f2f2"];
+  "frage Oberösterreich" [label="Listenrasse, oder ab\n40 cm oder 20 kg?", URL="docs/AustrianLawLean/Hundehaltung/DiagrammAnschaffung.html#AustrianLawLean.Hundehaltung.DiagrammAnschaffung.zweig", tooltip="Listenrasse, oder ab 40 cm oder 20 kg?", fillcolor="#f2f2f2"];
+  "frage Vorarlberg" [label="Kampfhunderasse?", URL="docs/AustrianLawLean/Hundehaltung/DiagrammAnschaffung.html#AustrianLawLean.Hundehaltung.DiagrammAnschaffung.zweig", tooltip="Kampfhunderasse?", fillcolor="#f2f2f2"];
+  "wienListe" [label="Hundeführschein machen,\nversichern, anmelden.\nDraußen Leine und Maulkorb.", URL="docs/AustrianLawLean/Hundehaltung.html#AustrianLawLean.Hundehaltung.listenhundNachweis", tooltip="Hundeführschein machen, versichern, anmelden. Draußen Leine und Maulkorb.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016668/LWI40016668.html", fillcolor="#d0d0d0", peripheries=2];
+  "wien" [label="Vorher Sachkunde nachweisen,\nversichern, anmelden.", URL="docs/AustrianLawLean/WrTHG/Sachkunde.html#AustrianLawLean.WrTHG.Sachkunde.nachweisNoetig", tooltip="Vorher Sachkunde nachweisen, versichern, anmelden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016667/LWI40016667.html", fillcolor="#d0d0d0", peripheries=2];
+  "noeListe" [label="Kurs 3 Stunden und\n10 Stunden mit dem Hund,\nversichern, sofort melden.\nIm Ort Leine und Maulkorb.", URL="docs/AustrianLawLean/Hundehaltung.html#AustrianLawLean.Hundehaltung.listenhundNachweis", tooltip="Kurs 3 Stunden und 10 Stunden mit dem Hund, versichern, sofort melden. Im Ort Leine und Maulkorb.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40062823/LNO40062823.html", fillcolor="#d0d0d0", peripheries=2];
+  "noe" [label="Kurs 3 Stunden,\nversichern, sofort melden.", URL="docs/AustrianLawLean/NOeHHG/Fuehren.html#AustrianLawLean.NOeHHG.Fuehren.allgemeineSachkundeStunden", tooltip="Kurs 3 Stunden, versichern, sofort melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40062823/LNO40062823.html", fillcolor="#d0d0d0", peripheries=2];
+  "ooeGross" [label="Kurs 6 Stunden, versichern,\nbinnen 5 Werktagen melden,\nPrüfung mit dem Hund.\nListenrasse ab 12 Monaten:\nLeine und Maulkorb.", URL="docs/AustrianLawLean/OoeHHG/Hundehaltung.html#AustrianLawLean.OoeHHG.Hundehaltung.grosserHund", tooltip="Kurs 6 Stunden, versichern, binnen 5 Werktagen melden, Prüfung mit dem Hund. Listenrasse ab 12 Monaten: Leine und Maulkorb.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025294/LOO40025294.html", fillcolor="#d0d0d0", peripheries=2];
+  "ooe" [label="Kurs 6 Stunden, versichern,\nbinnen 5 Werktagen melden.", URL="docs/AustrianLawLean/OoeHHG/Hundehaltung.html#AustrianLawLean.OoeHHG.Hundehaltung.sachkundeStunden", tooltip="Kurs 6 Stunden, versichern, binnen 5 Werktagen melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025292/LOO40025292.html", fillcolor="#d0d0d0", peripheries=2];
+  "vbgListe" [label="Vor der Anschaffung\nbraucht es eine Bewilligung\nder Gemeinde.", URL="docs/AustrianLawLean/VbgLSG/Hundehaltung.html#AustrianLawLean.VbgLSG.Hundehaltung.kampfhundBewilligungNoetig", tooltip="Vor der Anschaffung braucht es eine Bewilligung der Gemeinde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40003466/LVB40003466.html", fillcolor="#d0d0d0", peripheries=2];
+  "vbg" [label="Kein Landeskurs im Gesetz.\nBei der Gemeinde nach\nMeldung und Regeln fragen.", URL="docs/AustrianLawLean/VbgLSG/Hundehaltung.html#AustrianLawLean.VbgLSG.Hundehaltung.sachkunde", tooltip="Kein Landeskurs im Gesetz. Bei der Gemeinde nach Meldung und Regeln fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40003455/LVB40003455.html", fillcolor="#ffe9a8", peripheries=2];
+  "mitKurs" [label="Kurs des Landes,\nversichern, melden.", URL="docs/AustrianLawLean/Hundehaltung/Uebersicht.html#AustrianLawLean.Hundehaltung.Uebersicht.sachkunde", tooltip="Kurs des Landes, versichern, melden.", fillcolor="#d0d0d0", peripheries=2];
+  "ohneKurs" [label="Kein Landeskurs für\ngewöhnliche Hunde.\nBei der Gemeinde melden.", URL="docs/AustrianLawLean/Hundehaltung/Uebersicht.html#AustrianLawLean.Hundehaltung.Uebersicht.sachkunde", tooltip="Kein Landeskurs für gewöhnliche Hunde. Bei der Gemeinde melden.", fillcolor="#d0d0d0", peripheries=2];
+  "land" -> "frage Wien" [label="Wien"];
+  "land" -> "frage Niederösterreich" [label="Niederösterreich"];
+  "land" -> "frage Oberösterreich" [label="Oberösterreich"];
+  "land" -> "frage Vorarlberg" [label="Vorarlberg"];
+  "land" -> "mitKurs" [label="Salzburg, Steiermark,\nTirol"];
+  "land" -> "ohneKurs" [label="Kärnten,\nBurgenland"];
+  "frage Wien" -> "wienListe" [label="ja"];
+  "frage Wien" -> "wien" [label="nein"];
+  "frage Niederösterreich" -> "noeListe" [label="ja"];
+  "frage Niederösterreich" -> "noe" [label="nein"];
+  "frage Oberösterreich" -> "ooeGross" [label="ja"];
+  "frage Oberösterreich" -> "ooe" [label="nein"];
+  "frage Vorarlberg" -> "vbgListe" [label="ja"];
+  "frage Vorarlberg" -> "vbg" [label="nein"];
+}

@@ -1,3 +1,5 @@
+import AustrianLawLean.GemeindeAbg.Hundeabgabe
+
 /-!
 # Wiener Hundeabgabegesetz: Abgabepflicht und Höchstbeträge (§§ 1, 2, 3, 5 HAG)
 
@@ -40,6 +42,20 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Dazu die Wiener Hundeabgabeverordnung des Gemeinderates (Gemeinderecht, RIS-Dokument
+`GEMRE_WI_90101_F060_020_2024`, abgerufen am 25. Dezember 2026; `stand/` kennt Gemeinderecht nicht,
+das Zitat-Gate prüft diese Stellen daher nicht; sie stehen in ‚…‘):
+* **§ 1:** ‚Für das Halten von Hunden, mit Ausnahme von Blindenführhunden, wird nach Maßgabe der folgenden
+  Bestimmungen im Gebiet der Stadt Wien eine Abgabe erhoben.‘
+* **§ 3 Abs 1** (Auszug): ‚Die Hundehalter haben Hunde innerhalb von 14 Tagen, nachdem diese das Alter von drei
+  Monaten erreicht haben beziehungsweise in das Gebiet der Stadt Wien gebracht wurden, beim Magistrat
+  anzumelden‘.
+* **§ 5 Abs 1:** von der Abgabepflicht ausgenommen sind Bund und Gemeinde Wien (Z 1), Völkerrecht (Z 2),
+  Tierschutzvereine (Z 3), Tierhändler (Z 4), Halter von Hunden zum Schutz hilfloser Personen, zur
+  Kompensierung einer Behinderung oder zur Therapie (Z 5), Rettungshunde (Z 6) und ab 1. Jänner 2023 aus Wiener
+  Tierheimen erworbene Hunde für die ersten drei Kalenderjahre (Z 7). § 5 Abs 6: nach freiwillig
+  bestandenem Hundeführschein ein Jahr befreit, je Hund einmal.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "Hundeabgabegesetz §3"`, `"HundeabgabeG Wr §3"` und `"Wr HundeabgabeG §3"`
@@ -75,8 +91,9 @@ einigen Tagen gilt im Modell noch als nicht abgabepflichtig).
 
 * Die Valorisierung nach § 3 Abs 2 und 3 (VPI-Schwelle, Rundung auf 10 Cent): Der künftige Betrag
   hängt vom Index ab.
-* Beginn und Ende der Abgabepflicht (§ 2 Abs 4), Ausnahmen und Befreiungen (§ 4, § 4a), Verfahren
-  (formlose Zahlungsaufforderung), die Verordnung der Gemeinde, die Abgabe für Hunde, die nicht als
+* Beginn und Ende der Abgabepflicht (§ 2 Abs 4), Ausnahmen und Befreiungen des Gesetzes (§ 4, § 4a), die
+  Sätze und Ermäßigungen der Verordnung, Verfahren
+  (formlose Zahlungsaufforderung), die Abgabe für Hunde, die nicht als
   Wach- oder Berufshunde gehalten werden (§ 5 Abs 3, Verweis auf § 7 Abs 5 F-VG), Ersatzfreiheitsstrafen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -166,5 +183,24 @@ example :
     eigentuemerGesamtschuldner false = true ∧ eigentuemerGesamtschuldner true = false ∧
     hoechststrafe true = 350000 ∧ hoechststrafe false = 42000 := by
   decide
+
+/-- Wiener Hundeabgabeverordnung § 3 Abs 1: Anmeldung binnen so vieler Tage, nachdem der Hund drei Monate alt ist
+    oder nach Wien gebracht wurde. -/
+def meldefristTage : Nat := 14
+
+/-- Wiener Hundeabgabeverordnung § 3 Abs 1: ab diesem Alter in Monaten wird gemeldet. -/
+def meldealterMonate : Nat := 3
+
+/-- Wiener Hundeabgabeverordnung § 1 und § 5 Abs 1: wer ausgenommen ist (ohne Sätze und Nachweise). -/
+def befreiungenVerordnung : List GemeindeAbg.Hundeabgabe.Grund :=
+  [.blindenOderHilflose, .assistenz, .therapie, .rettungshund, .tierheimUebernahme, .tierschutzverein, .tierhaendler,
+   .verwaltung, .voelkerrecht]
+
+/-- Wiener Hundeabgabeverordnung § 5 Abs 6: Jahre ohne Abgabe nach dem freiwilligen Hundeführschein. -/
+def befreiungsjahreNachHundefuehrschein : Nat := 1
+
+/-- Beispiel: die Zahlen der Verordnung. -/
+example : meldefristTage = 14 ∧ meldealterMonate = 3 ∧ befreiungenVerordnung.length = 9 ∧
+    befreiungsjahreNachHundefuehrschein = 1 := by decide
 
 end AustrianLawLean.HAG.Hundeabgabe

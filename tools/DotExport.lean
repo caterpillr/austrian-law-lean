@@ -13,7 +13,9 @@ import AustrianLawLean.StPO.DiagrammRechtsmittel
 import AustrianLawLean.StPO.DiagrammVerweise
 import AustrianLawLean.StPO.DiagrammZustaendigkeit
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
+import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.MedienG.DiagrammPflichtexemplare
+import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -36,6 +38,7 @@ def beispiele : List (String × Diagramm) :=
     ("abgb-verzug", ABGB.Verzug.ablaufBeispiel),
     ("kschg-ruecktritt", KSchG.RuecktrittAblauf.diagrammBeispiel),
     ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
+    ("darf-das-weg", Aufbewahrung.DiagrammDarfDasWeg.diagramm),
     ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
     ("stufenbau-konflikt", Grundlagen.StufenbauDiagramm.konfliktBeispiel),
     ("stufenbau-fehlerkalkuel", Grundlagen.StufenbauDiagramm.fehlerkalkuelBeispiel),
@@ -53,7 +56,9 @@ def beispiele : List (String × Diagramm) :=
     ("stpo-verweise", StPO.DiagrammVerweise.verweisDiagramm),
     ("kurzzeitvermietung", WrBO.DiagrammKurzzeitvermietung.diagramm),
     ("pflichtexemplare", MedienG.DiagrammPflichtexemplare.diagramm),
-    ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm) ]
+    ("pflichtexemplare-stellen", MedienG.DiagrammPflichtexemplare.stellenDiagramm),
+    ("hund-bundeskurs", Hundehaltung.DiagrammAnschaffung.kursDiagramm),
+    ("hund-land", Hundehaltung.DiagrammAnschaffung.landDiagramm) ]
 
 def main (args : List String) : IO Unit := do
   let verz := args.headD "site/dot"

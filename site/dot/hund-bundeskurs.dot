@@ -1,0 +1,26 @@
+digraph "Brauche ich den Kurs\ndes Bundes?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Brauche ich den Kurs\ndes Bundes?"; labelloc=t; fontname="Helvetica";
+  "alter" [label="Sind Sie unter 16?", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.abgabeVerstoss", tooltip="Sind Sie unter 16?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245985/NOR40245985.html", fillcolor="#dbe9f7"];
+  "jung" [label="Ohne Einwilligung der\nErziehungsberechtigten\nbekommen Sie keinen Hund.\nOberösterreich: halten erst\nab 16. Eine erwachsene Person\nsoll den Hund halten.", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.abgabeVerstoss", tooltip="Ohne Einwilligung der Erziehungsberechtigten bekommen Sie keinen Hund. Oberösterreich: halten erst ab 16. Eine erwachsene Person soll den Hund halten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245985/NOR40245985.html", fillcolor="#d0d0d0", peripheries=2];
+  "abnahme" [label="Hat Ihnen die Behörde\nschon einmal einen Hund\nabgenommen?", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.kursBefreit", tooltip="Hat Ihnen die Behörde schon einmal einen Hund abgenommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278569/NOR40278569.html", fillcolor="#f2f2f2"];
+  "haelt" [label="Haben Sie jetzt schon\neinen gemeldeten Hund?", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.kursBefreit", tooltip="Haben Sie jetzt schon einen gemeldeten Hund?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278569/NOR40278569.html", fillcolor="#f2f2f2"];
+  "frueher" [label="Hatten Sie einen gemeldeten\nHund mindestens 2 Jahre,\nund das endete vor höchstens\n2 Jahren?", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.haltungGenuegt", tooltip="Hatten Sie einen gemeldeten Hund mindestens 2 Jahre, und das endete vor höchstens 2 Jahren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278569/NOR40278569.html", fillcolor="#f2f2f2"];
+  "andere" [label="Sind Sie vom Fach\n(etwa Tierärztin,\nHundetrainer,\nDiensthundeführerin)?", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.kursBefreit", tooltip="Sind Sie vom Fach (etwa Tierärztin, Hundetrainer, Diensthundeführerin)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278569/NOR40278569.html", fillcolor="#f2f2f2"];
+  "frei" [label="Kein Bundeskurs nötig.\nDer Kurs Ihres Landes\nkann trotzdem gelten.", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.kursBefreit", tooltip="Kein Bundeskurs nötig. Der Kurs Ihres Landes kann trotzdem gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278569/NOR40278569.html", fillcolor="#c7e9c0", peripheries=2];
+  "kurs" [label="Bundeskurs vor der\nAnschaffung machen\n(4 Einheiten).\nAb 6 Monaten: dazu\nPraxis mit dem Hund.", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.sachkunde", tooltip="Bundeskurs vor der Anschaffung machen (4 Einheiten). Ab 6 Monaten: dazu Praxis mit dem Hund.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263309/NOR40263309.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="OFFEN\nVor der Anschaffung beim\nKursanbieter nachfragen.", URL="docs/AustrianLawLean/TSchG/Hundehaltung.html#AustrianLawLean.TSchG.Hundehaltung.kursBefreit", tooltip="OFFEN Vor der Anschaffung beim Kursanbieter nachfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278569/NOR40278569.html", fillcolor="#ffe9a8", peripheries=2];
+  "alter" -> "jung" [label="ja"];
+  "alter" -> "abnahme" [label="nein"];
+  "abnahme" -> "kurs" [label="ja"];
+  "abnahme" -> "haelt" [label="nein"];
+  "haelt" -> "frei" [label="ja"];
+  "haelt" -> "frueher" [label="nein"];
+  "frueher" -> "frei" [label="ja"];
+  "frueher" -> "andere" [label="nein"];
+  "andere" -> "frei" [label="ja"];
+  "andere" -> "kurs" [label="nein"];
+  "andere" -> "offen" [label="weiß nicht"];
+}
