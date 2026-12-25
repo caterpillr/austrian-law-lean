@@ -2108,7 +2108,14 @@ import AustrianLawLean.GemeindeWahl.Gemeinsam
 import AustrianLawLean.GemVBG.Frist
 import AustrianLawLean.GemVBG.Vergleich
 import AustrianLawLean.GenG.Genossenschaft
+import AustrianLawLean.GewO.AusserHaus50
+import AustrianLawLean.GewO.Bestellungen54
+import AustrianLawLean.GewO.Betriebsstaetten46
+import AustrianLawLean.GewO.Bezeichnung63
+import AustrianLawLean.GewO.Feilbieten53
+import AustrianLawLean.GewO.FortbetriebDauer42
 import AustrianLawLean.GewO.Gewerbe
+import AustrianLawLean.GewO.Schutz69
 import AustrianLawLean.GGG.Akteneinsicht
 import AustrianLawLean.GGG.Bemessung
 import AustrianLawLean.GGG.Eintragungsgebuehr

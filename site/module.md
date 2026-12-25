@@ -1679,7 +1679,14 @@
 | [`GemeindeWahl/Gemeinsam.lean`](AustrianLawLean/GemeindeWahl/Gemeinsam.lean) | § 19a GWO Bgld, § 36 SGWO, § 41 GWO Stmk (Alter am Wahltag, Ausschluss von der Wählbarkeit durch Verurteilung) | `unbedingt_gdw`, `sechs_monate_und_ein_tag`, `kein_ausschluss` |
 | [`GemVBG/Vergleich.lean`](AustrianLawLean/GemVBG/Vergleich.lean) | Vergleich der Kündigungsfristen, Probezeit und Begründungsschwelle der Gemeinde-Vertragsbedienstetengesetze Salzburg, Tirol und Steiermark | `probezeit_unterschied_beispiel`, `befristung_unterschied_beispiel`, `begruendung_schwelle_beispiel` |
 | [`GenG/Genossenschaft.lean`](AustrianLawLean/GenG/Genossenschaft.lean) | §§ 1 bis 4, 24, 27, 33, 76 GenG, § 1 GenRevG, OGH RS0134481 | `nie_mehr_als_hoechstbetrag`, `ausschluss_nur_einlage`, `zweidrittel_strenger_als_einfach`, `ab_vierzig_arbeitnehmern_jaehrliche_revision` |
+| [`GewO/AusserHaus50.lean`](AustrianLawLean/GewO/AusserHaus50.lean) | §§ 50 bis 52, § 62 Abs 8 GewO | `versand_verboten`, `alkoholautomat`, `linsen_im_automaten` |
+| [`GewO/Bestellungen54.lean`](AustrianLawLean/GewO/Bestellungen54.lean) | §§ 54, 57 bis 59, 61, 62, 62a GewO | `verbotene_warengruppen`, `werbeveranstaltung_verboten`, `bestellung_werbeveranstaltung`, `anzeige_vier_wochen`, `keine_untersagung` |
+| [`GewO/Betriebsstaetten46.lean`](AustrianLawLean/GewO/Betriebsstaetten46.lean) | §§ 46 bis 48 GewO | `anzeige_am_tag`, `abholstation_keine_anzeige`, `erloschen_ab_einlangen` |
+| [`GewO/Bezeichnung63.lean`](AustrianLawLean/GewO/Bezeichnung63.lean) | §§ 63, 64, 66 bis 68 GewO | `website_name_und_standort`, `nur_kontakt`, `wappen_ohne_auszeichnung` |
+| [`GewO/Feilbieten53.lean`](AustrianLawLean/GewO/Feilbieten53.lean) | §§ 53, 53a GewO | `ohne_grundlage`, `landwirt_mehr_waren`, `gemeindeGrundlage` |
+| [`GewO/FortbetriebDauer42.lean`](AustrianLawLean/GewO/FortbetriebDauer42.lean) | §§ 42 bis 45, 65 GewO | `fruehester_entscheidet`, `kein_ueberlapp`, `verzicht_wochenende`, `zwangspaechter_nicht_genannt` |
 | [`GewO/Gewerbe.lean`](AustrianLawLean/GewO/Gewerbe.lean) | §§ 1, 2, 5, 13, 16, 94, 339 GewO, VwGH Ra 2024/04/0338 | `ausschluss_geht_vor`, `freies_gewerbe_nur_anmeldung`, `grenze_drei_monate` |
+| [`GewO/Schutz69.lean`](AustrianLawLean/GewO/Schutz69.lean) | §§ 69 bis 71b GewO | `fachkraft_pflicht`, `maschine_ohne_erklaerung`, `behoerde_nur_ohne_verordnung` |
 | [`GGG/Akteneinsicht.lean`](AustrianLawLean/GGG/Akteneinsicht.lean) | § 29a GGG | `ggg29a_akteneinsicht` |
 | [`GGG/Bemessung.lean`](AustrianLawLean/GGG/Bemessung.lean) | §§ 14–17 und 29 GGG, VwGH Ra 2024/16/0023 | `ggg15_teil_gegen_jn`, `ggg14_reihenfolge` |
 | [`GGG/Eintragungsgebuehr.lean`](AustrianLawLean/GGG/Eintragungsgebuehr.lean) | TP 9 lit b, §§ 26, 26a GGG | `pfandrecht_teurer_als_eigentum`, `beguenstigt_nie_teurer`, `eigentumsgebuehr_monoton` |
