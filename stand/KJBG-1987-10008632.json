@@ -71,6 +71,19 @@
       "dateien": [
         "AustrianLawLean/KJBG/Altersgrenzen.lean"
       ]
+    },
+    {
+      "kurz": "KJBG 1987",
+      "gesetzesnummer": "10008632",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40044560",
+      "hash": "sha256:3fb9cee10e361a164b340e2204292b363462e152eb83fd2990a07becdf4f9cc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/KJBG/Altersgrenzen.lean"
+      ]
     }
   ]
 }

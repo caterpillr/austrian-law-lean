@@ -33,7 +33,14 @@ Abfrage am 25. Dezember 2026 nach Norm zu § 22 (Justiz, VwGH): kein Rechtssatz,
 
 ## Spannungen
 
-* **Sonderbericht:** Nach § 22 Abs 3 Satz 4 ist nur der Jahresbericht „schriftlich zu erstatten“. Die Erläuterungen sagen das auch vom Sonderbericht. Das Modell antwortet beim Sonderbericht mit `offen` (`schriftlich`).
+### Muss der Sonderbericht schriftlich sein?
+**Art:** Materialien
+
+**Wortlaut:** Nach § 22 Abs 3 Satz 4 GenG ist nur der Jahresbericht „schriftlich zu erstatten“ (`NOR40275603`).
+
+**Materialien:** ErläutRV 467 BlgNR XXIII. GP, S. 40, zu § 22 GenG: Berichte im Quartal können mündlich sein, »während der Jahresbericht und der Sonderbericht schriftlich zu erstatten sind«. So stand es auch im Text der Regierungsvorlage, nicht aber im beschlossenen Gesetz.
+
+**Modell:** `schriftlich` antwortet beim Sonderbericht mit `offen` (`geng_berichte`).
 
 ## Auslegung
 
@@ -57,7 +64,7 @@ Ohne Datum rechnen `ort`, `pruefer`, `konzernpruefer`, `verordnungGilt` und `str
 * @nicht-modelliert p22/abs5/satz2: Verweis auf das Arbeitsverfassungsgesetz (Konzernabschluss an den Betriebsrat).
 * @nicht-modelliert p22/abs5/satz3: Fortsetzung dieses Verweises.
 * @nicht-modelliert p94o/abs1/satz2: Übergang der Verweise nach § 908 UGB (siehe `UGB.UebergangNachhaltigkeitsbericht`).
-* @nicht-modelliert p94o/abs2: Übergang zu den Strafen des § 87 (Paket 3).
+* @nicht-modelliert p94o/abs2: Übergang zu den Strafen des § 87 (gerechnet in `GenG.Strafen`).
 * Was ein Rechnungswesen oder ein Kontrollsystem im Einzelnen können muss, und die Regeln des UGB selbst (Verzeichnis `UGB`).
 * Bestellung und Aufgaben des Revisors (GenRevG).
 

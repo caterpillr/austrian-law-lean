@@ -59,17 +59,23 @@ Abfrage am 24. Dezember 2026 nach Norm (Justiz), IO/KO: § 186 1/9, § 187 0/14,
 
 ### Entschuldigtes Fehlen bei der zweiten Tagsatzung
 
-* **Art:** Materialien
-* **Wortlaut:** „Nimmt er neuerlich nicht teil, so gilt die angemeldete Forderung als anerkannt.“ Auf eine Entschuldigung kommt es danach nicht an.
-* **Rechtsprechung:** Keine Entscheidung gefunden. Nach ErläutRV 770 BlgNR XXVII. GP gilt das, wenn der Schuldner ‚neuerlich unentschuldigt nicht an der Tagsatzung teilnimmt‘.
-* **Modell:** `ergebnis` gibt `offen`, wenn er entschuldigt gefehlt hat.
+**Art:** Materialien
+
+**Wortlaut:** „Nimmt er neuerlich nicht teil, so gilt die angemeldete Forderung als anerkannt.“ Auf eine Entschuldigung kommt es danach nicht an.
+
+**Rechtsprechung:** Keine Entscheidung gefunden. Nach ErläutRV 770 BlgNR XXVII. GP gilt das, wenn der Schuldner ‚neuerlich unentschuldigt nicht an der Tagsatzung teilnimmt‘.
+
+**Modell:** `ergebnis` gibt `offen`, wenn er entschuldigt gefehlt hat.
 
 ### Verkauf beweglicher Sachen durch den Schuldner
 
-* **Art:** Materialien
-* **Wortlaut:** „Die beweglichen Sachen sind vom Gerichtsvollzieher zu verwerten“ (§ 190 Abs 3). § 187 Abs 1 Z 3 lässt den Schuldner mit Zustimmung verfügen und Z 6 verbietet ihm nur, die „kridamäßige Verwertung“ zu beantragen.
-* **Rechtsprechung:** Zur Fassung seit 2021 keine Entscheidung gefunden. ErläutRV 770 BlgNR XXVII. GP: Diese Handlungen ‚können also nicht vom Schuldner vorgenommen werden‘. ErläutRV 950 BlgNR XXVII. GP, wenige Monate später: Dem Schuldner ‚soll zwar das Recht zustehen, bewegliche Sachen freihändig zu verwerten‘.
-* **Modell:** `darf` und `kannVornehmen` geben für den Schuldner in Eigenverwaltung auch mit Zustimmung `offen`.
+**Art:** Materialien
+
+**Wortlaut:** „Die beweglichen Sachen sind vom Gerichtsvollzieher zu verwerten“ (§ 190 Abs 3). § 187 Abs 1 Z 3 lässt den Schuldner mit Zustimmung verfügen und Z 6 verbietet ihm nur, die „kridamäßige Verwertung“ zu beantragen.
+
+**Rechtsprechung:** Zur Fassung seit 2021 keine Entscheidung gefunden. ErläutRV 770 BlgNR XXVII. GP: Diese Handlungen ‚können also nicht vom Schuldner vorgenommen werden‘. ErläutRV 950 BlgNR XXVII. GP, wenige Monate später: Dem Schuldner ‚soll zwar das Recht zustehen, bewegliche Sachen freihändig zu verwerten‘.
+
+**Modell:** `darf` und `kannVornehmen` geben für den Schuldner in Eigenverwaltung auch mit Zustimmung `offen`.
 
 ## Zeitlicher Bereich
 

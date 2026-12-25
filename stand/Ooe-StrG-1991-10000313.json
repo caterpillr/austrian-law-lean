@@ -91,8 +91,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/OoeStrG/Anrainer.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/OoeStrG/Pflichten.lean"
       ]
     },
     {
@@ -106,8 +107,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/Fragen/Strassen.lean",
         "AustrianLawLean/OoeStrG/Enteignung.lean",
-        "AustrianLawLean/Fragen/Strassen.lean"
+        "AustrianLawLean/OoeStrG/Pflichten.lean"
       ],
       "historisch": [
         "LOO12008000"
@@ -126,6 +128,78 @@
       "dateien": [
         "AustrianLawLean/OoeStrG/Strafen.lean",
         "AustrianLawLean/Fragen/Strassen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO12004008",
+      "hash": "sha256:410ecdc1c5dda425f015d247772790aa08e2bd8146284173fcd09d17846be450",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Pflichten.lean",
+        "AustrianLawLean/Fragen/StrassenPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LOO40024703",
+      "hash": "sha256:be5cba9b232d1502b824f8c449c5faddf1769cf13e69b4e68835185e384065c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LOO40024704",
+      "hash": "sha256:938e9dce06bb2fa1eba69ace4506e203fab7bfaeaab9f4c4ac62695679ee95c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LOO12007999",
+      "hash": "sha256:8d7dd0e80a49214a6966cd485633b00d8c93b6ac3bf47db1b05a75fbf952d755",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Pflichten.lean",
+        "AustrianLawLean/Fragen/StrassenPflichten.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. StrG 1991",
+      "gesetzesnummer": "10000313",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "LOO40014633",
+      "hash": "sha256:c4506c85ee2560d93a17f5efdbd0af0bdcbcdcb513be29ecbc8ea3f9dbf001fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/OoeStrG/Pflichten.lean"
       ]
     }
   ]

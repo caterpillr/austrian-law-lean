@@ -68,16 +68,16 @@ VwGH 2006/06/0230 betrifft die Straßengrenze und nennt § 24 nicht. Zum Gegenst
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000068/p24/abs1/z1: Baufluchtlinie an Durchzugsstrecken nur, soweit festgesetzt; das Modell kennt keine Festsetzung
 * **Baufluchtlinie (§ 24 Abs 1 Z 1):** Sie gilt nur an Durchzugsstrecken und nur, soweit sie festgesetzt ist; das Modell kennt keine
   Festsetzung.
 * **Straßenbegriffe (§ 7 Abs 1):** welche Straße Landesstraße oder Gemeindestraße ist, ist eine Tatsachenfrage; das Modell nimmt die
   Art der Straße als Eingabe.
 * **Ob die Rücksichten beeinträchtigt werden:** Die drei Wertungen sind Eingaben, das Modell prüft sie nicht.
 * **Ob eine Einfriedung zugleich bauliche Anlage ist und ob ein Zaun die Ablagerung von Schnee behindert:** Tatsachen- und Rechtsfragen des Aufrufers; das Modell nimmt die Art der Anlage als Eingabe.
-* **§ 24 Abs 1 Z 4 (Ersatzentscheidung der Landesregierung bzw. Gemeinde nach sechs Wochen):** Das Verfahren ist nicht modelliert;
-  über die Ausnahmebewilligung kann dann auch ohne Zustimmung der Straßenverwaltung entschieden werden.
+* **§ 24 Abs 1 Z 4 (Ersatzentscheidung der Landesregierung bzw. Gemeinde nach sechs Wochen):** steht in `StmkStrG.Pflichten`.
 * **Straßengattungen (§ 7):** Eisenbahn-Zufahrtstraßen, Konkurrenzstraßen, Interessentenwege u. Ä. kennt das Modell nicht; es unterscheidet nur Landes- und Gemeindestraßen.
-* **§ 24 Abs 3 (Beseitigung auf Kosten des Verursachers)** und **§ 24 Abs 1 Z 5** (straßenpolizeiliche Vorschriften bleiben unberührt).
+* **§ 24 Abs 3 (Beseitigung auf Kosten des Verursachers):** steht in `StmkStrG.Pflichten`; § 24 Abs 1 Z 5 (straßenpolizeiliche Vorschriften bleiben unberührt) ist nicht modelliert.
 * **§§ 25 und 26 (Äcker, Hecken und lebende Zäune neben der Straße):** Pflügen, Hecken, Waldräumung und Anschlüsse (§ 25a) stehen in `StmkStrG.Anrainer`.
 * **Die Bauordnung der Steiermark:** nicht berührt; das Modell sagt nichts über die Baubewilligung.
 -/
@@ -187,7 +187,10 @@ theorem beeintraechtigt_einmalig : Einmalig beeintraechtigtAusdruck := by
     (intro i hi; simp only [variablen, List.mem_singleton, List.mem_append] at hi ⊢; omega)
 
 /-- § 24 Abs 1 Z 2 und Z 3 mit der gebildeten Wertung ‚beeintraechtigt‘ (`ja`: Rücksichten werden beeinträchtigt). Innerhalb der sicheren Grenze entscheidet die Wertung;
-    zwischen sicherer und äußerster Grenze hängt es von der Lesart ab (`lesartOffen`); außerhalb der äußersten Grenze gilt keine Zeile. -/
+    zwischen sicherer und äußerster Grenze hängt es von der Lesart ab (`lesartOffen`); außerhalb der äußersten Grenze gilt keine Zeile.
+    @key 20000068/p24/abs1/satz1
+    @key 20000068/p24/abs1/z2
+    @key 20000068/p24/abs1/z3 -/
 def pruefeW (strasse : Strasse) (anlage : Anlage) (abstand : Nat) (beeintraechtigt : Wertung) : Ergebnis :=
   match sichereGrenze strasse anlage with
   | some g =>

@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20006731",
+  "indizes": [
+    "50/01 Gewerbeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "Solarien-Maßnahmen-V",
+      "gesetzesnummer": "20006731",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40116925",
+      "hash": "sha256:8e8ddb53ffeb37b1be310030f565120736aeb1a1699bdf2eb11a57d07d992a7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/GewO/Koerper.lean"
+      ]
+    }
+  ]
+}

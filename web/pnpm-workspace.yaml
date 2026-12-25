@@ -10,3 +10,6 @@ ignoredOptionalDependencies:
 # Seite lässt keine SVGs von Astro optimieren. Entfernen, sobald astro/svgo selbst css-what ≥ 8.1.0 ziehen.
 overrides:
   css-what: 8.1.0
+  # Dependabot Nr. 4 (domutils < 4.1.0, quadratische Laufzeit bei tief verschachtelten Dokumenten): ebenso über svgo → astro,
+  # nur beim Bau. Entfernen, sobald astro/svgo selbst domutils ≥ 4.1.0 ziehen.
+  domutils: 4.1.0
