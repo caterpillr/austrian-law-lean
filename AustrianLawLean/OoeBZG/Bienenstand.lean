@@ -39,7 +39,9 @@ Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Bienenzucht‘ und �
 
 ## Nicht modelliert
 
-§ 1, § 2 (Begriffe), § 4 bis § 7, § 10 bis § 19; das Verfahren nach § 3 Abs 3 (Stellungnahme, Gutachten, Parteistellung) und die Voraussetzungen der Bewilligung (lit a und b), die der Bescheid schon geprüft hat.
+§ 1, § 2 (Begriffe), § 4 bis § 6, § 12 (Anerkennung), § 15, § 16, § 18, § 19; das Verfahren nach § 3 Abs 3 (Stellungnahme, Gutachten,
+Parteistellung) und die Voraussetzungen der Bewilligung (lit a und b), die der Bescheid schon geprüft hat. Anzeige, Untersagung,
+Schutzgebiet und Strafen stehen in `OoeBZG.Wanderung`, `OoeBZG.Zucht` und `OoeBZG.Strafen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -107,7 +107,6 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 * @nicht-modelliert 20012578/p52/abs3: Streichung und Aufbewahrung der Daten.
 * @nicht-modelliert 20012578/p52/abs4: Tod: Streichung.
 * @nicht-modelliert 20012578/p52/abs5: Wahrnehmung von Amts wegen.
-* @nicht-modelliert 20012578/p53/abs1: Gründe des Ruhens (Verzicht oder Maßnahme nach § 54 Abs 6 Z 11 oder 12).
 * @nicht-modelliert 20012578/p53/abs3: Wiederausübung nach Meldung der Rücknahme oder nach Ablauf des Verzichts.
 * @nicht-modelliert 20012578/p53/abs4: Verbot der Berufsausübung während einer Maßnahme.
 * @nicht-modelliert 20012578/p53/abs5: Vermerk in der Berufsliste.
@@ -126,9 +125,7 @@ Vertrauenswürdigkeit eine Wertung, die der Aufrufer trifft:
 
 * @nicht-modelliert 20012578/p24/abs1: Antrag und Nachweise zur Eintragung.
 * @nicht-modelliert 20012578/p24/abs2/satz1: Angabe des Berufssitzes im Antrag.
-* @nicht-modelliert 20012578/p24/abs3: Zeugnisse zur Eignung.
-* @nicht-modelliert 20012578/p24/abs4: Nachweis der Vertrauenswürdigkeit.
-* @nicht-modelliert 20012578/p24/abs5: Sprachnachweis.
+* § 24 Abs 3 bis 5 und § 53 Abs 1 stehen in `PsychThG/Eintragung.lean`.
 * @nicht-modelliert 20012578/p24/abs6: Prüfung durch die Behörde.
 * @nicht-modelliert 20012578/p24/abs7: Aufbewahrung der Antragsdaten.
 
