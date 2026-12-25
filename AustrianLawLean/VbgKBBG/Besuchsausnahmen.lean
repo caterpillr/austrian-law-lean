@@ -80,7 +80,7 @@ Abgefragt am 24.12.2026 (LVwG, Suchworte ‚Kindergartenpflicht UND Vorarlberg�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26 Abs 1 bis 6 und 27 Abs 1, 3 Vbg KBBG: Ausnahmegründe, Antrag bis Ende Mai, Bescheidverlangen binnen vierzehn Tagen, Widerruf, Fernbleiben, Zeiten der Besuchspflicht | `ausnahmegrund`, `antragRechtzeitig`, `ausnahmeAufrecht`, `fernbleibenGerechtfertigt`
+-- Modultabelle: §§ 26 Abs 1 bis 6 und 27 Abs 1, 3 Vbg KBBG: Ausnahmegründe, Antrag bis Ende Mai, Bescheidverlangen binnen vierzehn Tagen, Widerruf, Fernbleiben, Zeiten der Besuchspflicht | `ausnahmegrund`, `antragRechtzeitig`, `ausnahmeWirkt`, `fernbleibenGerechtfertigt`
 
 namespace AustrianLawLean.VbgKBBG.Besuchsausnahmen
 
