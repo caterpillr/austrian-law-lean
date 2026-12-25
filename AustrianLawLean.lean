@@ -751,6 +751,9 @@ import AustrianLawLean.BPGG.UebergangLaenderBPGG
 import AustrianLawLean.BPGG.UebergangNovellenBPGG
 import AustrianLawLean.BPraesWG.Briefwahl
 import AustrianLawLean.BPraesWG.Ergebnis
+import AustrianLawLean.BPraesWG.Stimmzettel
+import AustrianLawLean.BPraesWG.Verfahren
+import AustrianLawLean.BPraesWG.Wahlkarte
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.BRPG.AnerkennungAllaussagen
 import AustrianLawLean.BRPG.Pruefung
@@ -1638,6 +1641,7 @@ import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
+import AustrianLawLean.Fragen.BPraesWahlTag
 import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
