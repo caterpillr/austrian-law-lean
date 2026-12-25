@@ -30,8 +30,9 @@ open BgldJagdG.Wildschaden in
     Bekomme ich den ganzen Wildschaden?
     **Antwort:** Nein, 90 %; und nur, soweit die Beiträge des Reviers die Höchsthaftungsgrenze nicht übersteigen (§ 105 Abs 2). -/
 theorem frage_bgld_prozent :
-    hundertsatz { siedlungsnah := false, pachtvertrag := none, bewirtschafterSaeumig := false, jaegerSaeumig := false } =
-      some 90 := by
+    hundertsatz ⟨2026, 6, 1⟩
+      { siedlungsnah := false, pachtvertrag := none, bewirtschafterSaeumig := false, jaegerSaeumig := false } = some 90 ∧
+    aliquot 1500000 2000000 90000 < 90000 := by
   decide
 
 /-! ## Steiermark -/
@@ -48,12 +49,16 @@ theorem frage_stmk_hundert :
 
 open StmkJagdG.Wildschaden in
 /-- **Frage:** Der Schaden entstand auf einem Golfplatz in der Steiermark. Ist damit jeder Ersatz ausgeschlossen?
-    **Antwort:** Nein, sagt nur das Jagdgesetz nichts zu ersetzen (§ 64 Abs 1 lit b); eine Haftung wegen Verschuldens nach dem
-    ABGB bleibt möglich (OGH 9Ob9/11f). -/
+    **Antwort:** Nein. Ausgeschlossen ist nach dem Jagdgesetz nur der Wildschaden (§ 64 Abs 1 lit b); ein Jagdschaden durch
+    Jägerinnen, Jäger, Jagdgäste oder Jagdhunde ist auch dort zu ersetzen (lit a). Für den Wildschaden bleibt eine Haftung wegen
+    Verschuldens nach dem ABGB möglich (OGH 9Ob9/11f). -/
 theorem frage_stmk_golfplatz :
     haftet ⟨2026, 6, 1⟩ {
       verursacher := .wild, anGrundOderErzeugnissen := true, imJagdgebiet := true, jagdRuht := false,
-      golfplatz := true, wildMitJagdzeit := true } = some .nichtNachJagdgesetz := by
+      golfplatz := true, wildMitJagdzeit := true } = some .nichtNachJagdgesetz ∧
+    haftet ⟨2026, 6, 1⟩ {
+      verursacher := .jagdpersonen, anGrundOderErzeugnissen := true, imJagdgebiet := true, jagdRuht := false,
+      golfplatz := true, wildMitJagdzeit := true } = some .nachJagdgesetz := by
   decide
 
 /-! ## Tirol -/
@@ -92,10 +97,10 @@ theorem frage_vbg_hase :
   decide
 
 open VbgJagdG.Wildschaden in
-/-- **Frage:** Ich habe das Gutachten des Schlichters in Vorarlberg am 1. Juni 2026 erhalten und mich bis zum 2. Juli nicht
-    gerührt, die Gegenseite auch nicht. Gibt es jetzt einen Vergleich?
+/-- **Frage:** Die Jagdseite und ich haben das Gutachten des Schlichters in Vorarlberg beide am 1. Juni 2026 erhalten, und bis
+    zum 2. Juli hat sich niemand gerührt. Gibt es jetzt einen Vergleich?
     **Antwort:** Ja, das gilt als Zustimmung zu einem Vergleich auf der Grundlage des Gutachtens (§ 60 Abs 4). -/
-theorem frage_vbg_schweigen : vergleich ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none = .ja := by
+theorem frage_vbg_schweigen : vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.WildschadenWest

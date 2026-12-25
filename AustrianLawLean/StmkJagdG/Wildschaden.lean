@@ -7,8 +7,8 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Steiermärkisch
 § 63 (`LST40032051`, ab 6. Februar 2024), § 64 (`LST40036284`, ab 7. Juli 2026), § 71 (`LST40034291`, ab 14. Mai 2025), § 72
 (`LST40012146`, ab 3. April 1986). Frühere Fassungen: § 63 `LST40012137` (bis 5. Februar 2024: Einbinden mit Stroh statt
 Stammschutzhüllen, Geflecht mit ‚Breite‘ von 1,50 m), § 64 `LST40018218` (ab 6. Februar 2015: statt ‚Jagdzeiten‘ stand
-‚Schußzeiten‘), § 71 `LST40032052` (ab 6. Februar 2024: ohne die Untergrenze von 100 Euro) und `LST40018223` (davor: Meldung
-schriftlich gegen Empfangsbestätigung oder eingeschrieben durch die Post).
+‚Schußzeiten‘), § 71 `LST40032052` (6. Februar 2024 bis 13. Mai 2025: Abs 1 Satz 1 lautet schon wie heute) und `LST40018223`
+(davor: ohne die Untergrenze von 100 Euro; Meldung schriftlich gegen Empfangsbestätigung oder eingeschrieben durch die Post).
 
 Zitate:
 * **§ 64 Abs 3:** „Die/Der Jagdausübungsberechtigte haftet nur für Schäden, welche vom Wild, für das gemäß § 49 Jagdzeiten
@@ -26,8 +26,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 64 gilt in der modellierten Form ab 6. Februar 2015, § 71 in dieser Gestalt ebenfalls ab 2015 (mit den Änderungen 2024 und
-2025), § 63 ab 6. Februar 2024. §§ 82 bis 85 (Übergang, Inkrafttreten) sind durchgesehen; eine Übergangsregel für Schäden
+§ 64 gilt in der modellierten Form ab 6. Februar 2015, § 71 ebenfalls ab 2015 (seit 6. Februar 2024 mit der Untergrenze von
+100 Euro und dem sonstigen Nachweis; die Änderung vom 14. Mai 2025 betrifft Abs 1 Satz 2 und 3, nicht die Grenze), § 63 ab
+6. Februar 2024. §§ 82 bis 85 (Übergang, Inkrafttreten) sind durchgesehen; eine Übergangsregel für Schäden
 oder Meldefristen steht dort nicht. Vor dem jeweiligen Beginn: `none`.
 
 ## Rechtsprechung
@@ -38,10 +39,10 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 
 ## Befunde
 
-* **100 Euro genügen nicht (`bagatellgrenze`):** Ab dem 14. Mai 2025 muss der Schaden 100 Euro übersteigen; ein Schaden von
-  genau 100 Euro wird nach § 71 nicht ersetzt, davor gab es keine Grenze.
-* **Kein Nein über das Jagdgesetz hinaus (`ausschluss_laesst_abgb_offen`):** Wo § 64 nicht greift, sagt das Modell
-  `nichtNachJagdgesetz`; die Verschuldenshaftung nach dem ABGB bleibt möglich (RS0126981).
+* **100 Euro genügen nicht:** Seit dem 6. Februar 2024 muss der Schaden 100 Euro übersteigen; ein Schaden von genau 100 Euro
+  wird nach § 71 nicht ersetzt, davor gab es keine Grenze.
+* **Kein Nein über das Jagdgesetz hinaus:** Wo § 64 nicht greift, sagt das Modell `nichtNachJagdgesetz`; die
+  Verschuldenshaftung nach dem ABGB bleibt möglich (RS0126981).
 
 ## Nicht modelliert
 
@@ -50,6 +51,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
   (ortsübliches Einfrieden intensiver Kulturen: keine genannte Rechtsfolge), Vorkehrungen gegen Wildschäden (§ 62).
 * Schadensermittlung (§§ 68, 69), Schiedsrichter (§ 70), Besichtigung und ihre Fristen (§ 71 Abs 2 Satz 2 bis 5, Abs 3), Kosten
   (§ 71 Abs 4 letzte Sätze), einstweilige Verfügung (§ 73).
+* `haftet` prüft die Vorkehrungen nach § 63 nicht („nur dann zu ersetzen“): `baumschutzGenuegt` und `zaunGenuegt` stehen für
+  sich.
 * Unterbrechung und Hemmung der Verjährung nach § 72; welche Fassung für einen Schaden gilt, ist nach dem Tag des Schadens
   gerechnet (**Lesart**, § 5 ABGB; eine Übergangsregel zu § 71 nennt § 84 nicht).
 * Die Fristenunterbrechungen und -hemmungen des Jahres 2020 wegen COVID-19: nicht gelesen und nicht gerechnet.
@@ -58,20 +61,18 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `bagatellgrenze`, `ausschluss_laesst_abgb_offen`, `ohne_meldung_in_zwei_wochen`
+-- Modultabelle: §§ 63, 64, 71, 72 Steiermärkisches Jagdgesetz 1986 | `ausschluss_nach_jagdgesetz`
 
 namespace AustrianLawLean.StmkJagdG.Wildschaden
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion Ende)
 
 /-- Beginn der ältesten modellierten Fassung (§§ 64 und 71). -/
 def beginn2015 : Datum := ⟨2015, 2, 6⟩
-/-- § 71 in der Fassung LGBl. Nr. 21/2024 (auch ein sonstiger Nachweis). -/
+/-- § 71 in der Fassung LGBl. Nr. 21/2024 (100 Euro, auch ein sonstiger Nachweis). -/
 def beginn2024 : Datum := ⟨2024, 2, 6⟩
-/-- § 71 Abs 1 Satz 1 (100 Euro), LGBl. Nr. 31/2025. -/
-def beginnUntergrenze : Datum := ⟨2025, 5, 14⟩
 
 /-! ## Haftung (§ 64) -/
 
@@ -108,7 +109,7 @@ inductive Haftung where
   deriving DecidableEq, Repr
 
 /-- § 64 Abs 1 und 3: Haftung am Tag `tag` des Schadens; `none` vor dem 6. Februar 2015. Abs 3 spricht von Schäden, „welche vom
-    Wild“ verursacht wurden, und trifft darum nur lit b. -/
+    Wild“ verursacht wurden, und trifft darum nur lit b. Die Vorkehrungen nach § 63 sind hier nicht geprüft. -/
 def haftet (tag : Datum) (s : Schaden) : Option Haftung :=
   if Datum.lt tag beginn2015 then none
   else some <|
@@ -162,7 +163,7 @@ def formGenuegt (tag : Datum) : Form → Bool
 
 /-- § 71 Abs 1 Satz 1: Übersteigt der Schaden die Untergrenze? -/
 def ueberUntergrenze (tag : Datum) (schadenCent : Nat) : Bool :=
-  Datum.lt tag beginnUntergrenze || decide (10000 < schadenCent)
+  Datum.lt tag beginn2024 || decide (10000 < schadenCent)
 
 /-- Die Meldung eines Schadens an die Jagdausübungsberechtigte oder den Jagdausübungsberechtigten. -/
 structure Meldung where
@@ -186,6 +187,12 @@ def gewahrt (m : Meldung) : Option Wertung :=
     if !ueberUntergrenze m.schadenstag m.schadenCent || !formGenuegt m.schadenstag m.form then .nein
     else bis (m.kenntnis.plusTage 14) m.gemeldet
 
+/-- Höchst- und Verjährungsfrist: Ob ein Ende an einem freien Tag vorrückt, ist offen (**Lesart** mit Gegenlesart). `ja` bis zum
+    rechnerischen Ende `ende`, `nein` nach dem verschobenen, dazwischen `offen`. -/
+def bisHoechst (ende tag : Datum) : Wertung :=
+  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
+  else (Ende.aus ende.toTag (Fristfunktion.zivilrecht.ende argKalender ende.toTag).spaet).rechtzeitig tag.toTag
+
 /-- § 71 Abs 2 Satz 1: Ohne Einigung ist binnen 2 Wochen ab Geltendmachung ein Schiedsrichter zu verständigen. -/
 def schiedsrichterRechtzeitig (geltendGemacht verstaendigt : Datum) : Wertung :=
   bis (geltendGemacht.plusTage 14) verstaendigt
@@ -203,31 +210,33 @@ def vergleich (verstaendigt : Datum) (jaegerAnerkannt geschaedigteAnerkannt : Op
 def rechtsweg (ablehnungOderFristUngenutzt : Bool) (verstaendigt heute : Datum) (schiedsrichterUntaetig : Bool) : Wertung :=
   if ablehnungOderFristUngenutzt then .ja
   else if !schiedsrichterUntaetig then .nein
-  else (bis (verstaendigt.plusMonate 6) heute).nicht
+  else (bisHoechst (verstaendigt.plusMonate 6) heute).nicht
 
 /-- § 72: Ist der Anspruch am Tag `heute` verjährt (3 Jahre ab Kenntnis, Landwirtschaft wie Wald)? Ohne Unterbrechung oder
     Hemmung. -/
-def verjaehrt (kenntnis heute : Datum) : Wertung := (bis (kenntnis.plusJahre 3) heute).nicht
+def verjaehrt (kenntnis heute : Datum) : Wertung := (bisHoechst (kenntnis.plusJahre 3) heute).nicht
 
 /-! ## Sätze -/
 
-/-- Ab dem 14. Mai 2025 wahrt auch die beste Meldung keinen Anspruch auf einen Schaden von höchstens 100 Euro. -/
+/-- Ab dem 6. Februar 2024 wahrt auch die beste Meldung keinen Anspruch auf einen Schaden von höchstens 100 Euro (ausgewiesen:
+    entfaltet die Definition). -/
 theorem bagatellgrenze (m : Meldung) (h : Datum.lt m.schadenstag beginn2015 = false)
-    (hu : Datum.lt m.schadenstag beginnUntergrenze = false) (hs : m.schadenCent ≤ 10000) :
+    (hu : Datum.lt m.schadenstag beginn2024 = false) (hs : m.schadenCent ≤ 10000) :
     gewahrt m = some .nein := by
   have : ueberUntergrenze m.schadenstag m.schadenCent = false := by
     simp [ueberUntergrenze, hu, Nat.not_lt.mpr hs]
   simp [gewahrt, h, this]
 
-/-- Wer die zwei Wochen versäumt, verliert den Anspruch; eine Entschuldigung kennt § 71 nicht. -/
+/-- Wer die zwei Wochen versäumt, verliert den Anspruch; eine Entschuldigung kennt § 71 nicht (ausgewiesen: entfaltet die
+    Definition). -/
 theorem ohne_meldung_in_zwei_wochen (m : Meldung) (h : Datum.lt m.schadenstag beginn2015 = false)
     (hs : bis (m.kenntnis.plusTage 14) m.gemeldet = .nein) : gewahrt m = some .nein := by
   unfold gewahrt
   simp only [h, hs, Bool.false_eq_true, ↓reduceIte, ite_self]
 
 /-- Ein Schaden durch Wild ohne Jagdzeit, auf dem Golfplatz oder während des Ruhens der Jagd fällt nicht unter § 64; das ist
-    kein Nein zu jedem Ersatz. -/
-theorem ausschluss_laesst_abgb_offen (tag : Datum) (s : Schaden) (h : Datum.lt tag beginn2015 = false)
+    Aussage nur über das Jagdgesetz, nicht über das ABGB. -/
+theorem ausschluss_nach_jagdgesetz (tag : Datum) (s : Schaden) (h : Datum.lt tag beginn2015 = false)
     (hw : s.verursacher = .wild) (ha : s.wildMitJagdzeit = false ∨ s.golfplatz = true ∨ s.jagdRuht = true) :
     haftet tag s = some .nichtNachJagdgesetz := by
   unfold haftet
@@ -253,7 +262,7 @@ example :
 
 /-- Anwendung des Satzes über die Ausschlüsse. -/
 example : haftet ⟨2026, 6, 1⟩ { musterSchaden with wildMitJagdzeit := false } = some .nichtNachJagdgesetz :=
-  ausschluss_laesst_abgb_offen _ _ (by decide) rfl (.inl rfl)
+  ausschluss_nach_jagdgesetz _ _ (by decide) rfl (.inl rfl)
 
 example :
     baumschutzGenuegt ⟨2026, 6, 1⟩ 120 false = some true ∧ baumschutzGenuegt ⟨2026, 6, 1⟩ 119 false = some false ∧
@@ -278,14 +287,14 @@ example :
     gewahrt { musterMeldung with form := .empfangsbestaetigung } = some .ja := by
   decide +kernel
 
-/-- Die Fassungen: Untergrenze erst ab dem 14. Mai 2025, der sonstige Nachweis erst ab dem 6. Februar 2024. -/
+/-- Die Fassungen: Untergrenze und sonstiger Nachweis erst ab dem 6. Februar 2024. -/
 def altMeldung (tag : Datum) (f : Form) (cent : Nat) : Meldung :=
   { schadenstag := tag, kenntnis := tag, gemeldet := tag, form := f, schadenCent := cent }
 
 example :
-    gewahrt (altMeldung ⟨2025, 5, 13⟩ .empfangsbestaetigung 5000) = some .ja ∧
-    gewahrt (altMeldung ⟨2025, 5, 14⟩ .empfangsbestaetigung 5000) = some .nein ∧
-    gewahrt (altMeldung ⟨2024, 2, 6⟩ .sonstigerNachweis 5000) = some .ja ∧
+    gewahrt (altMeldung ⟨2024, 2, 5⟩ .empfangsbestaetigung 5000) = some .ja ∧
+    gewahrt (altMeldung ⟨2024, 2, 6⟩ .empfangsbestaetigung 5000) = some .nein ∧
+    gewahrt (altMeldung ⟨2024, 2, 6⟩ .sonstigerNachweis 10001) = some .ja ∧
     gewahrt (altMeldung ⟨2024, 2, 5⟩ .sonstigerNachweis 5000) = some .nein ∧
     gewahrt (altMeldung ⟨2024, 2, 5⟩ .einschreiben 5000) = some .ja ∧
     gewahrt (altMeldung ⟨2015, 2, 5⟩ .einschreiben 5000) = none := by
@@ -309,8 +318,11 @@ example :
     rechtsweg false ⟨2026, 6, 1⟩ ⟨2027, 6, 1⟩ false = .nein := by
   decide +kernel
 
-/-- § 72: Kenntnis am 1. Juni 2026, drei Jahre enden am Freitag, 1. Juni 2029. -/
-example : verjaehrt ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ = .nein ∧ verjaehrt ⟨2026, 6, 1⟩ ⟨2029, 6, 2⟩ = .ja := by
+/-- § 72: Kenntnis am 1. Juni 2026, drei Jahre enden am Freitag, 1. Juni 2029; ab 2. Juni 2026 am Samstag, 2. Juni 2029 (ob
+    auf Montag, 4. Juni, verschoben, ist offen). -/
+example : verjaehrt ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ = .nein ∧ verjaehrt ⟨2026, 6, 1⟩ ⟨2029, 6, 2⟩ = .ja ∧
+    verjaehrt ⟨2026, 6, 2⟩ ⟨2029, 6, 2⟩ = .nein ∧ verjaehrt ⟨2026, 6, 2⟩ ⟨2029, 6, 4⟩ = .offen ∧
+    verjaehrt ⟨2026, 6, 2⟩ ⟨2029, 6, 5⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.StmkJagdG.Wildschaden

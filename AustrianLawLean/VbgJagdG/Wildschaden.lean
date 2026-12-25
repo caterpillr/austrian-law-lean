@@ -37,7 +37,7 @@ Jagdgesetz Schalenwild‘: 0 Treffer), 25. Dezember 2026. Keine zitiert.
   durch Hasen und Dachse an Feldfrüchten.
 * **Folge der versäumten drei Monate offen:** § 60 Abs 1 nennt eine Frist, aber keine Rechtsfolge; `meldungRechtzeitig` sagt nur,
   ob sie eingehalten ist.
-* **Schweigen ist Zustimmung (`schweigen_ist_vergleich`):** Teilt niemand binnen eines Monats nach Erhalt des Gutachtens mit, dass
+* **Schweigen ist Zustimmung:** Teilt niemand binnen eines Monats nach seinem Erhalt des Gutachtens mit, dass
   er mit der Schadenshöhe nicht einverstanden ist, gilt der Vergleich als geschlossen.
 
 ## Nicht modelliert
@@ -45,6 +45,8 @@ Jagdgesetz Schalenwild‘: 0 Treffer), 25. Dezember 2026. Keine zitiert.
 * Anrechnung nach § 59 Abs 5, die Streitentscheidung der Behörde nach § 59 Abs 3 Satz 2.
 * Bestellung der Schlichter (§ 60 Abs 2), Besichtigungen (Abs 3), Höhe der Gebühren (Abs 5 Satz 1), Zahlungsanspruch nach dem
   Rechtsweg; Verjährung nach dem ABGB.
+* `rechtsweg` prüft nicht, ob der Schlichtungsantrag binnen vier Monaten kam (`antragRechtzeitig` steht für sich).
+* § 60 Abs 4 Satz 2 (Hinweis des Schlichters auf die Rechtswirkung): Was gilt, wenn er unterbleibt, sagt der Text nicht.
 * Abweichende Vereinbarungen (§ 59 Abs 1): `none`.
 * Die Fristenunterbrechungen und -hemmungen des Jahres 2020 wegen COVID-19: nicht gelesen und nicht gerechnet.
 * Schäden vor dem 1. Oktober 2008: `none`.
@@ -52,13 +54,13 @@ Jagdgesetz Schalenwild‘: 0 Treffer), 25. Dezember 2026. Keine zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 59, 60 Vorarlberger Jagdgesetz | `nur_schalenwild_hasen_dachse`, `schweigen_ist_vergleich`, `rechtsweg_nie_nach_drei_jahren`
+-- Modultabelle: §§ 59, 60 Vorarlberger Jagdgesetz | `nur_schalenwild_hasen_dachse`
 
 namespace AustrianLawLean.VbgJagdG.Wildschaden
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion)
+open AustrianLawLean.Grundlagen.Fristende (argKalender Fristfunktion Ende)
 
 /-- Beginn der modellierten Fassung. -/
 def geltungsbeginn : Datum := ⟨2008, 10, 1⟩
@@ -111,21 +113,21 @@ structure Schaden where
   gartenOderBaumschule : Bool
   /-- Die üblichen Vorkehrungen waren getroffen (Abs 2). -/
   ueblichGeschuetzt : Wertung := .offen
-  /-- Abs 3: Der Jagdnutzungsberechtigte hat auf Verlangen Schutzmittel beigestellt, und sie wurden nicht oder nicht fachgerecht
-      angebracht. -/
+  /-- Abs 3 (nur besonders gefährdeter forstlicher Bewuchs): Der Jagdnutzungsberechtigte hat auf Verlangen Schutzmittel
+      beigestellt, und sie wurden nicht oder nicht fachgerecht angebracht. -/
   schutzmittelNichtAngebracht : Bool
   /-- Abs 4: Der Geschädigte macht rechtmäßige Abwehrmaßnahmen unwirksam. -/
   massnahmeUnwirksam : Bool
   deriving DecidableEq, Repr
 
 /-- § 59: Ist der Schaden zu ersetzen? `none` vor dem 1. Oktober 2008 und bei anderer Vereinbarung. Abs 2 bis 4 betreffen nur
-    Wildschäden. -/
+    Wildschäden; die Befreiung nach Abs 3 greift nur bei `sonstigerBewuchs`, nie bei Feldfrüchten. -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
   if Datum.lt tag geltungsbeginn || s.vereinbarung then none
   else some <|
     if !erfasst s.verursacher s.gegenstand then .nein
     else if s.verursacher == .jagd then .ja
-    else if s.massnahmeUnwirksam || s.schutzmittelNichtAngebracht then .nein
+    else if s.massnahmeUnwirksam || (s.gegenstand == .sonstigerBewuchs && s.schutzmittelNichtAngebracht) then .nein
     else if s.gartenOderBaumschule then s.ueblichGeschuetzt else .ja
 
 /-! ## Verfahren (§ 60) -/
@@ -134,6 +136,12 @@ def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
 def bis (ende tag : Datum) : Wertung :=
   if ende.jahr < 2000 || tag.jahr < 2000 then .offen
   else (Fristfunktion.zivilrecht.ende argKalender ende.toTag).rechtzeitig tag.toTag
+
+/-- Höchst- und Verjährungsfrist: Ob ein Ende an einem freien Tag vorrückt, ist offen (**Lesart** mit Gegenlesart). `ja` bis zum
+    rechnerischen Ende `ende`, `nein` nach dem verschobenen, dazwischen `offen`. -/
+def bisHoechst (ende tag : Datum) : Wertung :=
+  if ende.jahr < 2000 || tag.jahr < 2000 then .offen
+  else (Ende.aus ende.toTag (Fristfunktion.zivilrecht.ende argKalender ende.toTag).spaet).rechtzeitig tag.toTag
 
 /-- § 60 Abs 1: schriftlich binnen drei Monaten ab Kenntnis. Die Rechtsfolge einer Versäumung nennt der Text nicht. -/
 def meldungRechtzeitig (kenntnis gemeldet : Datum) (schriftlich : Bool) : Wertung :=
@@ -148,14 +156,20 @@ def ernteanzeigeRechtzeitig (ernte verstaendigt : Datum) : Wertung :=
   if ernte.jahr < 2000 || verstaendigt.jahr < 2000 then .offen
   else (Fristfunktion.rueckwaerts.ende argKalender (ernte.toTag - 7)).rechtzeitig verstaendigt.toTag
 
-/-- § 60 Abs 4: Ist am Tag `heute` der Vergleich durch Schweigen zustande gekommen? `widerspruch`: der Tag, an dem eine Seite dem
-    Schlichter mitgeteilt hat, nicht einverstanden zu sein (`none`: keine Mitteilung). Vor Ablauf des Monats ist er noch offen
-    (`nein`). -/
-def vergleich (erhalten heute : Datum) (widerspruch : Option Datum) : Wertung :=
+/-- § 60 Abs 4: Gilt eine Seite am Tag `heute` durch Schweigen als zustimmend? `erhalten`: ihr Empfang des Gutachtens;
+    `widerspruch`: der Tag, an dem sie dem Schlichter mitgeteilt hat, nicht einverstanden zu sein (`none`: keine Mitteilung). Vor
+    Ablauf ihres Monats ist das `nein`. -/
+def zugestimmt (erhalten heute : Datum) (widerspruch : Option Datum) : Wertung :=
   let abgelaufen := (bis (erhalten.plusMonate 1) heute).nicht
   match widerspruch with
   | none => abgelaufen
   | some w => abgelaufen.und (bis (erhalten.plusMonate 1) w).nicht
+
+/-- § 60 Abs 4: Der Vergleich ist geschlossen, wenn Jagdnutzungsberechtigter und Geschädigter zugestimmt haben; jeder Monat läuft
+    ab dem eigenen Empfang. -/
+def vergleich (erhaltenJaeger erhaltenGeschaedigt heute : Datum) (widerspruchJaeger widerspruchGeschaedigt : Option Datum) :
+    Wertung :=
+  (zugestimmt erhaltenJaeger heute widerspruchJaeger).und (zugestimmt erhaltenGeschaedigt heute widerspruchGeschaedigt)
 
 /-- § 60 Abs 5: Anteil des Geschädigten an den Gebühren in Hälften (0 oder 1). `verglichen` und `angeboten` in Cent; das Angebot
     ist das schriftliche im Verfahren nach Abs 1. -/
@@ -178,13 +192,14 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- § 60 Abs 6: Ordentlicher Rechtsweg, wenn seit dem Eintritt des Schadens weniger als drei Jahre verstrichen sind und lit a, b
-    oder c zutrifft. `antrag`: Einbringung des Antrags. -/
-def rechtsweg (eintritt antrag heute : Datum) (stand : Ausgang) : Bool :=
-  Datum.lt heute (eintritt.plusJahre 3) && match stand with
-    | .verneint => true
-    | .keinVergleich => true
-    | .ausstehend => Datum.le (antrag.plusMonate 9) heute
-    | .vergleich => false
+    oder c zutrifft (`antrag`: Einbringung des Antrags). Ein Ende an einem freien Tag bleibt offen. Die vier Monate für den
+    Antrag sind hier nicht geprüft. -/
+def rechtsweg (eintritt antrag heute : Datum) (stand : Ausgang) : Wertung :=
+  (bisHoechst (eintritt.plusJahre 3) heute).und <| match stand with
+    | .verneint => .ja
+    | .keinVergleich => .ja
+    | .ausstehend => (bisHoechst (antrag.plusMonate 9) heute).nicht
+    | .vergleich => .nein
 
 /-! ## Sätze -/
 
@@ -193,15 +208,15 @@ theorem nur_schalenwild_hasen_dachse (g : Gegenstand) :
     erfasst .anderesWild g = false ∧ (erfasst .haseOderDachs g = true ↔ g = .feldfrucht) := by
   cases g <;> simp [erfasst]
 
-/-- Ohne Widerspruch ist nach Ablauf des Monats der Vergleich geschlossen. -/
-theorem schweigen_ist_vergleich (erhalten heute : Datum) (h : bis (erhalten.plusMonate 1) heute = .nein) :
-    vergleich erhalten heute none = .ja := by
-  simp only [vergleich, h]; rfl
+/-- Widerspricht keine Seite, ist nach Ablauf beider Monate der Vergleich geschlossen (ausgewiesen: entfaltet die Definition). -/
+theorem schweigen_ist_vergleich (j g heute : Datum) (hj : bis (j.plusMonate 1) heute = .nein)
+    (hg : bis (g.plusMonate 1) heute = .nein) : vergleich j g heute none none = .ja := by
+  simp only [vergleich, zugestimmt, hj, hg]; rfl
 
-/-- Drei Jahre nach dem Eintritt ist der Weg des § 60 Abs 6 in jedem Stand zu. -/
+/-- Nach Ablauf der drei Jahre ist der Weg des § 60 Abs 6 in jedem Stand zu (ausgewiesen: entfaltet die Definition). -/
 theorem rechtsweg_nie_nach_drei_jahren (eintritt antrag heute : Datum) (stand : Ausgang)
-    (h : Datum.lt heute (eintritt.plusJahre 3) = false) : rechtsweg eintritt antrag heute stand = false := by
-  simp [rechtsweg, h]
+    (h : bisHoechst (eintritt.plusJahre 3) heute = .nein) : rechtsweg eintritt antrag heute stand = .nein := by
+  simp only [rechtsweg, h]; cases stand <;> rfl
 
 /-! ## Beispiele -/
 
@@ -220,7 +235,8 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .haustier } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with verursacher := .jagd, gegenstand := .haustier } = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with massnahmeUnwirksam := true } = some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with schutzmittelNichtAngebracht := true } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with schutzmittelNichtAngebracht := true } = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .sonstigerBewuchs, schutzmittelNichtAngebracht := true } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gartenOderBaumschule := true } = some .offen := by
   decide
 
@@ -233,14 +249,19 @@ example :
     ernteanzeigeRechtzeitig ⟨2026, 9, 20⟩ ⟨2026, 9, 13⟩ = .offen := by
   decide +kernel
 
-/-- Gutachten erhalten am 1. Juni 2026; der Monat endet am Mittwoch, 1. Juli. -/
+/-- Beide erhalten das Gutachten am 1. Juni 2026: Der Monat endet am Mittwoch, 1. Juli. Erhält die Jagdseite es erst am
+    10. Juni, läuft ihr Monat bis Freitag, 10. Juli. -/
 example :
-    vergleich ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none = .nein ∧ vergleich ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none = .ja ∧
-    vergleich ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ (some ⟨2026, 7, 1⟩) = .nein ∧
-    vergleich ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ (some ⟨2026, 7, 2⟩) = .ja := by
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none none = .nein ∧
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .ja ∧
+    vergleich ⟨2026, 6, 10⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .nein ∧
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ (some ⟨2026, 7, 1⟩) none = .nein ∧
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none (some ⟨2026, 7, 1⟩) = .nein ∧
+    vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none (some ⟨2026, 7, 2⟩) = .ja := by
   decide +kernel
 
-example : vergleich ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none = .ja := schweigen_ist_vergleich _ _ (by decide +kernel)
+example : vergleich ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ none none = .ja :=
+  schweigen_ist_vergleich _ _ _ (by decide +kernel) (by decide +kernel)
 
 example :
     gebuehrenHaelftenGeschaedigter true none none = 1 ∧
@@ -250,17 +271,20 @@ example :
     gebuehrenHaelftenGeschaedigter false none (some 50000) = 0 := by
   decide
 
-/-- Schaden am 1. Juni 2026, Antrag am 1. August: neun Monate enden am 1. Mai 2027, drei Jahre am 1. Juni 2029. -/
+/-- Schaden am 1. Juni 2026, Antrag am 1. August: Neun Monate enden rechnerisch am Samstag (Feiertag), 1. Mai 2027, drei Jahre
+    am Freitag, 1. Juni 2029. Schaden am 2. Juni 2026: drei Jahre enden am Samstag, 2. Juni 2029. -/
 example :
-    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ .verneint = true ∧
-    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2027, 4, 30⟩ .ausstehend = false ∧
-    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2027, 5, 1⟩ .ausstehend = true ∧
-    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 5, 31⟩ .keinVergleich = true ∧
-    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 1⟩ .keinVergleich = false ∧
-    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ .vergleich = false := by
-  decide
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ .verneint = .ja ∧
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2027, 5, 1⟩ .ausstehend = .nein ∧
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2027, 5, 2⟩ .ausstehend = .offen ∧
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2027, 5, 4⟩ .ausstehend = .ja ∧
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 1⟩ .keinVergleich = .ja ∧
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 2⟩ .keinVergleich = .nein ∧
+    rechtsweg ⟨2026, 6, 2⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 4⟩ .keinVergleich = .offen ∧
+    rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ .vergleich = .nein := by
+  decide +kernel
 
-example : rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 1⟩ .verneint = false :=
-  rechtsweg_nie_nach_drei_jahren _ _ _ _ (by decide)
+example : rechtsweg ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ ⟨2029, 6, 2⟩ .verneint = .nein :=
+  rechtsweg_nie_nach_drei_jahren _ _ _ _ (by decide +kernel)
 
 end AustrianLawLean.VbgJagdG.Wildschaden
