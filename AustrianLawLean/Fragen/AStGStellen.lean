@@ -49,7 +49,7 @@ theorem frage_unternehmer_steigt_aus :
     Ablehnung.zuSchliessen ⟨2027, 3, 1⟩ { Ablehnung.laufend with unternehmerSteigtAus := true } = some .ja := by decide
 
 /-- **Frage:** Brauche ich für das Schlichtungsverfahren einen Rechtsanwalt?
-    **Antwort:** Nein. Sie dürfen sich in jedem Stadium vertreten lassen, „aber nicht verpflichtend“ (§ 12 Abs 3 AStG). -/
+    **Antwort:** Nein. Sie können sich in jedem Stadium vertreten lassen, müssen es aber nicht (§ 12 Abs 3 AStG). -/
 theorem frage_rechtsanwalt :
     Parteien.vertretungZulaessig ⟨2027, 3, 1⟩ .niemand = some .ja ∧
     Parteien.vertretungZulaessig ⟨2027, 3, 1⟩ .rechtsanwalt = some .ja := by decide
