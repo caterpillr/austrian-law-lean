@@ -42,8 +42,8 @@ Abfrage der Rechtssätze (`ris.py judikatur "JagdG Stmk §64"`: 1 Treffer; `"Jag
 * **100 Euro genügen nicht:** Seit dem 6. Februar 2024 muss der Schaden 100 Euro übersteigen; ein Schaden von genau 100 Euro
   wird nach § 71 nicht ersetzt, davor gab es keine Grenze.
 * **Neuere Zäune zwischen 1 m und 1,50 m offen:** § 63 Abs 1 Satz 4 verlangt für den Anspruch 1 m hasendichte Einfriedung,
-  Satz 6 für neu errichtete Einfriedungen ein Geflecht von 1,50 m Höhe, ohne eine Folge zu nennen. **Lesart:** nach Satz 4
-  genügt 1 m; die Gegenlesart verlangt die Höhe des Satzes 6. `zaunGenuegt` gibt dort `offen`.
+  Satz 6 für neu errichtete Einfriedungen ein Zaungeflecht „mit einer Breite von 1,50 m“, ohne eine Folge zu nennen. **Lesart:** nach Satz 4
+  genügt 1 m; die Gegenlesart verlangt die 1,50 m des Satzes 6. `zaunGenuegt` gibt dort `offen`.
 * **Kein Nein über das Jagdgesetz hinaus:** Wo § 64 nicht greift, sagt das Modell `nichtNachJagdgesetz`; die
   Verschuldenshaftung nach dem ABGB bleibt möglich (RS0126981).
 
@@ -134,7 +134,7 @@ def baumschutzGenuegt (tag : Datum) (hoeheCm : Nat) (wildKommtAnDenStamm : Bool)
     Inkrafttreten dieses Gesetzes“ errichtet, ist Zaungeflecht von 1,50 m Höhe zu verwenden. `errichtetNachInkrafttreten` ist eine
     Wertung, weil der Satz nicht sagt, welches Inkrafttreten (Wiederverlautbarung 1986 oder das Stammgesetz) er meint. Satz 6
     nennt keine Folge: Ein neuerer Zaun ab 1 m und unter 1,50 m ist `offen` (**Lesart** mit Gegenlesart: nach Satz 4 genügt 1 m
-    für den Anspruch; die andere verlangt von neuen Einfriedungen die Höhe des Satzes 6). `none` vor
+    für den Anspruch; die andere verlangt von neuen Einfriedungen die 1,50 m des Satzes 6). `none` vor
     dem 6. Februar 2024 (frühere Fassung: ‚Breite‘ statt Höhe des Geflechts). -/
 def zaunGenuegt (tag : Datum) (hasendicht : Bool) (hoeheCm : Nat) (errichtetNachInkrafttreten : Wertung) : Option Wertung :=
   if Datum.lt tag beginn2024 then none
