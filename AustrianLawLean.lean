@@ -4949,6 +4949,7 @@ import AustrianLawLean.ZivMediatG.Eintragung
 import AustrianLawLean.ZivMediatG.Gremien
 import AustrianLawLean.ZivMediatG.Hemmung
 import AustrianLawLean.ZivMediatG.Pflichten
+import AustrianLawLean.ZLPV.Mindestalter
 import AustrianLawLean.ZPO.Akten218
 import AustrianLawLean.ZPO.Anwaltspflicht27
 import AustrianLawLean.ZPO.Aufkuendigung560
