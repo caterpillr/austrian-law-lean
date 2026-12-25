@@ -4,7 +4,7 @@ import AustrianLawLean.ZDG.Zivildiensterklaerung
 # Dauer und Altersgrenze des ordentlichen Zivildienstes (§ 1 Abs 5, § 7 ZDG)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. ZDG § 1 (`NOR40249159`), § 7
-(`NOR40263249`). Die künftige Fassung wurde für § 1 mit `--datum 2028-01-01` geprüft: unverändert.
+(`NOR40263249`), § 21 (`NOR40221549`, Abs 3 Altersgrenze). Die künftige Fassung wurde für § 1 mit `--datum 2028-01-01` geprüft: unverändert.
 
 Zitate:
 * **§ 1 Abs 5 Z 1 bis 3 ZDG** (so im RIS an Abs 5 angefügt): „1. Für Zivildienstpflichtige, die nach dem
@@ -26,6 +26,8 @@ Zitate:
   Kaderübungen zu leisten hätten; in diesen Fällen ist ordentlicher Zivildienst auch nach Vollendung
   des 35. Lebensjahres zu leisten.“
 
+* **§ 21 Abs 3 ZDG:** „Die Pflicht, außerordentlichen Zivildienst zu leisten, erlischt mit der Vollendung des 50. Lebensjahres.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -37,6 +39,8 @@ Abgefragt: `ris.py judikatur "ZDG 1986 §7"` und `"… §7 Abs1"` beim VwGH (16 
 
 ## Befunde
 
+* **Bis 50 bei Katastrophen (`ausserordentlich_bis_50`):** Zum außerordentlichen Zivildienst kann man noch bis zum 50. Geburtstag
+  herangezogen werden, auch wenn der ordentliche mit 35 nicht mehr verlangt wird.
 * **Neun Monate, mit Präsenzdienst nie länger (`neun_monate_ohne_praesenzdienst`,
   `praesenzdienst_nie_laenger`).** Geleisteter Präsenzdienst kürzt den ordentlichen Zivildienst, aber
   nicht unter vier Monate (`mindestens_vier_monate`).
@@ -77,7 +81,8 @@ Vollendung des 35. Lebensjahres zu leisten“ wie heute. Materialien zu spätere
 
 ## Nicht modelliert
 
-* Unterbrechungen (§ 7 Abs 4), Dauer des außerordentlichen Zivildienstes (§ 21) und Einberufung dazu. Teilung (§ 7 Abs 3), Befreiung und
+* Unterbrechungen (§ 7 Abs 4), Dauer des außerordentlichen Zivildienstes und Einberufung dazu (§ 21; modelliert ist nur die Altersgrenze
+  des Abs 3). Teilung (§ 7 Abs 3), Befreiung und
   Aufschub siehe `ZDG.Aufschub`, Verlängerung nach § 16 siehe `ZDG.Dienstfreistellung`.
 * Wie die Zivildienstkommission entscheidet (§ 1 Abs 5 Z 3 verlangt nur die Dauer von acht Monaten),
   Zuweisung und Einrichtungen (§§ 4, 8; die Zuweisung selbst teilweise in `ZDG.Zuweisung`).
@@ -128,6 +133,16 @@ def dauerMonate (d : Dienst) : Nat :=
     wurde (ganz oder teilweise; Annahme 3 zu „in diesen Fällen“, Fassungsvergleich). -/
 def ordentlicherZivildienstPflicht (geburt zuweisung : Datum) (praesenzdienstGeleistet : Bool) : Bool :=
   praesenzdienstGeleistet || !vollendetAmAnfang geburt zuweisung 35
+
+/-- § 21 Abs 3: Außerordentlicher Zivildienst (Katastrophen) kann nur bis zur Vollendung des 50. Lebensjahres verlangt werden
+(Annahme: Vollendung ab Beginn des Geburtstags). -/
+def ausserordentlicheZivildienstPflicht (geburt stichtag : Datum) : Bool :=
+  !vollendetAmAnfang geburt stichtag 50
+
+/-- Am Tag vor dem 50. Geburtstag besteht die Pflicht noch, am Geburtstag nicht mehr. -/
+theorem ausserordentlich_bis_50 :
+    ausserordentlicheZivildienstPflicht ⟨1980, 5, 10⟩ ⟨2030, 5, 9⟩ = true ∧
+    ausserordentlicheZivildienstPflicht ⟨1980, 5, 10⟩ ⟨2030, 5, 10⟩ = false := by decide
 
 /-- Beispiele: neun Monate heute, zwölf vor 2006, acht bei Verfügung der Kommission; mit drei Monaten
     Präsenzdienst noch sechs; mit vollständigem Grundwehrdienst und zwei Monaten Restübungen vier. -/

@@ -593,6 +593,8 @@ prüfbar und aussagekräftig** ist:
      dort genau einmal (der Bau prüft es); neue Seiten kommen in eine der fünf Gruppen, nicht als eigener Punkt in den Kopf.
      Ein Eintrag kann als vierten Teil ein Untermenü (dritte Ebene) tragen; es klappt im Kopf seitlich auf, mobil per Knopf, und fehlt auf der
      Startseite. „Kleine Vorschriften“ bezieht seines aus `site/gesetzesgruppen.json` (Feld `menuename`, sonst `name`), nicht von Hand.
+     Übersichtsseiten (eine Frage quer über Gesetze oder Länder) stehen nur in `UEBERSICHT_SEITEN` in `site/build.py` (Quelle, Ausgabe,
+     Menüname, Satz); daraus kommen Bau, Untermenü „Übersichten“ und die Tabelle auf `uebersichten.html`.
    * **Wort „Bestimmung“ (Haralds Entscheidung 17. 12. 2026):** Auf der Webseite heißen die gezählten Einheiten des RIS (Paragraph, Artikel,
      Anlage, Kopf „§ 0“) **Bestimmungen**, nicht „Dokumente“ (z. B. „9 528 von 269 513 Bestimmungen“); auf `gesetze.html` und `karte.html` steht einmal, was das heißt.
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.
