@@ -1,4 +1,5 @@
 import AustrianLawLean.AktG.FormKonzern
+import AustrianLawLean.AktG.Inkrafttreten262
 
 /-!
 # Aktiengesellschaft: Namens- und Inhaberaktien, alte Aktienurkunden und die Depotbestätigung (§§ 9, 10, 10a, 262 Abs 28 und 33 AktG)
@@ -107,13 +108,13 @@ open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn notwendigeBedingun
 open AustrianLawLean.AktG.GruenderFirma (seit fassung2009 fassung2011)
 
 /-- Beginn der gelesenen Fassung des § 10. -/
-def fassung10 : Datum := ⟨2019, 1, 1⟩
+def fassung10 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs40
 
 /-- Beginn der Fassung des § 10a ohne Wertpapierfirma (`NOR40130128`). -/
-def fassung10aAlt : Datum := ⟨2014, 1, 1⟩
+def fassung10aAlt : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs23Satz2
 
 /-- Beginn der geltenden Fassung des § 10a. -/
-def fassung10aNeu : Datum := ⟨2026, 6, 30⟩
+def fassung10aNeu : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs48
 
 /-- Ab diesem Tag gelten die Folgen des § 262 Abs 28 (Umtausch, Namensaktien). -/
 def beginnUebergang262 : Datum := ⟨2014, 1, 1⟩

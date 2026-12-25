@@ -1,6 +1,7 @@
 import AustrianLawLean.AktG.VorstandBezuege
 import AustrianLawLean.GmbHG.Aufsichtsrat30a
 import AustrianLawLean.AktG.FormKonzern
+import AustrianLawLean.AktG.Inkrafttreten262
 
 /-!
 # Aktiengesellschaft: Wahl, Entsendung, Abberufung und gerichtliche Ergänzung des Aufsichtsrats (§§ 87 bis 89, 91 AktG)
@@ -112,9 +113,10 @@ open AustrianLawLean.GmbHG.Aufsichtsrat30a (Wahlgang30b drittelJeWahlgang30b dri
   abberufungGerichtlichBestellter30d)
 
 /-- Beginn der gelesenen Fassung des § 87. -/
-def beginn87 : Datum := ⟨2012, 7, 1⟩
+def beginn87 : Datum := AktG.Inkrafttreten262.inKraftAb262 .abs31
 
-/-- Beginn der Fassungen der §§ 88, 89 und 91. -/
+/-- Beginn der Fassungen der §§ 88, 89 und 91: 1. August 2009, nach den RIS-Metadaten (`NOR40109225`, `NOR40109226`, `NOR40109228`);
+    § 262 Abs 15 nennt nur § 88 Abs 1 und 4. -/
 def beginn88 : Datum := ⟨2009, 8, 1⟩
 
 /-! ## Vor und bei der Wahl (§ 87 Abs 1 bis 3) -/
@@ -151,7 +153,7 @@ inductive Beachtung87 where
     * @key p262/abs31/satz2 -/
 def nichtBeachtet87 (wahltag : Datum) (boersennotiert qualifikation ausgewogen diversitaet internationalitaet unbescholten : Bool) :
     Option (List Beachtung87) :=
-  if !Datum.lt ⟨2012, 8, 31⟩ wahltag then none
+  if AktG.Inkrafttreten262.anwendbarNach262 .abs31Satz2 wahltag ≠ .besteht then none
   else some ((if qualifikation then [] else [.qualifikation]) ++ (if ausgewogen then [] else [.ausgewogenheit])
     ++ (if diversitaet then [] else [.diversitaet]) ++ (if boersennotiert && !internationalitaet then [.internationalitaet] else [])
     ++ (if unbescholten then [] else [.unbescholtenheit]))

@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.AktG.Grundzuege
+import AustrianLawLean.AktG.Kapitalerhoehung149
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
@@ -68,12 +69,12 @@ Das genehmigte Kapital ist eine Ermächtigung in der Satzung, mit der der Vorsta
 
 * **Fünf Jahre ab Eintragung (`ermaechtigung_hoechstens_fuenf_jahre`):** Die Frist läuft von der Eintragung der Gesellschaft oder der Satzungsänderung, nicht vom Beschluss. Vor der Eintragung gibt es die Ermächtigung nicht, nach dem letzten Tag erlischt sie ohne Verschiebung.
 * **Halbes Grundkapital (`hoechstausmass_halb`):** Maßgebend ist das Grundkapital bei Eintragung der Ermächtigung, nicht das bei der Ausgabe.
-* **Mehrheit nur verschärfbar (`mehrheit_nur_groesser169`):** Die Satzung kann die Dreiviertelmehrheit hier nur durch eine größere ersetzen; bei mehreren Aktiengattungen muss jede gesondert zustimmen.
+* **Mehrheit nur verschärfbar (`mehrheit_nur_groesser169`, `beschluss169_alle_voraussetzungen`):** Die Satzung kann die Dreiviertelmehrheit hier nur durch eine größere ersetzen; dazu braucht es die einfache Stimmenmehrheit, und bei mehreren Aktiengattungen muss jede gesondert zustimmen.
 * **Bericht vor dem Ausschluss des Bezugsrechts:** Entscheidet der Vorstand, dass die bisherigen Aktionäre keine neuen Aktien beziehen dürfen (Bezugsrechtsausschluss), muss er spätestens zwei Wochen vor dem Beschluss des Aufsichtsrats berichten (`berichtRechtzeitig171`).
 * **Ausstehende Einlagen:** Solange auf das alte Kapital noch Einlagen geleistet werden können, gibt es keine neuen Aktien, außer sie sind verhältnismäßig unerheblich (`hindertAusgabe170`).
 * **Sacheinlagen (`sacheinlage_unwirksam_nach_eintragung`):** Ohne die vorgeschriebene Festsetzung sind sie gegenüber der Gesellschaft unwirksam; nach Eintragung bleibt die Erhöhung gültig, der Aktionär muss aber Geld zahlen.
 
-**Annahmen:** (1) Beträge in Cent. (2) Das Fristende nach § 169 ist der entsprechende Tag nach § 902 Abs 2 ABGB, ohne Verschiebung: Die Zeit läuft bloß ab. (3) Die Mehrheit ist die Kapitalmehrheit; die daneben nötige Stimmenmehrheit (§ 121 Abs 2) rechnet das Modul nicht. (4) Ohne die Ermächtigung darf der Vorstand das Bezugsrecht nicht ausschließen, weil § 153 den Ausschluss sonst der Hauptversammlung vorbehält. (5) Gelesen ist nur die Fassung ab 1. August 2009; davor geben die Funktionen `none`.
+**Annahmen:** (1) Beträge in Cent. (2) Das Fristende nach § 169 ist der entsprechende Tag nach § 902 Abs 2 ABGB, ohne Verschiebung: Die Zeit läuft bloß ab. (3) Die nötige Stimmenmehrheit (§ 121 Abs 2) neben der Kapitalmehrheit ist die Eingabe `stimmenmehrheit`; sie umfasst auch die gesonderten Abstimmungen der Gattungen. Eine Klausel zur Kapitalmehrheit mit Nenner oder Zähler null gibt keine Antwort (ein Zähler null zählt hier als kleinere Klausel), eine über eins `offen`. (4) Ohne die Ermächtigung darf der Vorstand das Bezugsrecht nicht ausschließen, weil § 153 den Ausschluss sonst der Hauptversammlung vorbehält. (5) Gelesen ist nur die Fassung ab 1. August 2009; davor geben die Funktionen `none`.
 
 ## Nicht modelliert
 
@@ -94,6 +95,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Fristfunktion Ende)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.AktG.Kapitalerhoehung149 (Kapitalmehrheit kapitalErreicht nurGroesser)
 
 /-- Erster Tag der gelesenen Fassungen der §§ 169 bis 173. -/
 def ab169 : Datum := ⟨2009, 8, 1⟩
@@ -110,29 +112,36 @@ inductive Aenderbarkeit where
   | andere
   deriving DecidableEq
 
-/-- Kapitalmehrheit: mindestens drei Viertel des bei der Beschlussfassung vertretenen Grundkapitals; ersetzt die Satzung
-    sie (Zähler und Nenner der Quote), so zählt bei ‚größer‘ die strengere, bei ‚andere‘ die Satzungsquote.
-    * Keine Stelle allein; Baustein für die §§ 169, 174, 175 und 203. -/
-def kapitalMehrheit (a : Aenderbarkeit) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat) : Bool :=
-  match satzung with
-  | none => AktG.Grundzuege.dreiViertelKapital jaKapital vertreten
-  | some (z, n) =>
-    let quote := decide (0 < vertreten ∧ 0 < n ∧ z * vertreten ≤ n * jaKapital)
-    match a with
-    | .nurGroessere => AktG.Grundzuege.dreiViertelKapital jaKapital vertreten && quote
-    | .andere => quote
+/-- Die Satzungsklausel der §§ 169, 175 und 203 als Bruch; ohne Klausel gilt das Gesetz.
+    * Keine Stelle allein; Baustein. -/
+def klausel169 : Option (Nat × Nat) → Kapitalmehrheit
+  | none => .gesetzlich
+  | some (z, n) => .bruch z n
+
+/-- **Die Kapitalmehrheit** der Beschlüsse nach §§ 169, 175, 203 (`.nurGroessere`) und 174 (`.andere`), gerechnet mit dem gemeinsamen Baustein
+    `Kapitalerhoehung149.kapitalErreicht`: ohne Klausel drei Viertel; bei ‚größere‘ ist eine kleinere Klausel unbeachtlich
+    (`Kapitalerhoehung149.nurGroesser`); bei ‚andere‘ gilt sie wie bei § 149 Abs 1 (einfache Mehrheit oder Bruch: bis zur Hälfte keine
+    Kapitalmehrheit, ab drei Vierteln ja, dazwischen `offen`). Nenner oder Zähler null: `none` (bei ‚größere‘ zählt ein Zähler null als kleinere
+    Klausel); Quote über eins: `offen`. Mehr Ja-Kapital als vertretenes: `none`.
+    * Keine Stelle allein; die Stellen tragen die Funktionen, die den Baustein verwenden. -/
+def kapitalMehrheit (a : Aenderbarkeit) (satzung : Kapitalmehrheit) (jaKapital vertreten : Nat) : Option Wertung :=
+  kapitalErreicht (match a with
+    | .nurGroessere => nurGroesser satzung
+    | .andere => satzung) jaKapital vertreten
 
 /-- Ja-Kapital und vertretenes Kapital einer gesonderten Abstimmung; `none`: nicht abgestimmt. -/
 abbrev Sonderabstimmung := Option (Nat × Nat)
 
 /-- Alle Gattungen stimmen mit der erforderlichen Mehrheit gesondert zu; bei nur einer Gattung (leere Liste oder ein Eintrag)
-    braucht es keine gesonderte Abstimmung.
+    braucht es keine gesonderte Abstimmung. Eine nicht abstimmende Gattung (`none` als Eintrag) verhindert den Beschluss; eine unmögliche
+    Abstimmung oder eine Klausel mit Nenner oder Zähler null gibt `none`, eine Quote über eins `offen`. Die Stimmenmehrheit je Gattung ist Teil der
+    Eingabe `stimmenmehrheit` der Beschlussfunktion.
     * Keine Stelle allein; Baustein für § 149 Abs 2 sinngemäß und § 175 Abs 2. -/
-def alleGattungen (a : Aenderbarkeit) (satzung : Option (Nat × Nat)) (gattungen : List Sonderabstimmung) : Bool :=
-  decide (gattungen.length ≤ 1) ||
-    gattungen.all (fun g => match g with
-      | none => false
-      | some (ja, v) => kapitalMehrheit a satzung ja v)
+def alleGattungen (a : Aenderbarkeit) (satzung : Kapitalmehrheit) (gattungen : List Sonderabstimmung) : Option Wertung :=
+  if gattungen.length ≤ 1 then some .ja
+  else (gattungen.mapM (fun g => match g with
+      | none => some Wertung.nein
+      | some (ja, v) => kapitalMehrheit a satzung ja v)).map (fun (ws : List Wertung) => ws.foldl Wertung.und .ja)
 
 /-! ## Ermächtigung (§ 169) -/
 
@@ -151,14 +160,15 @@ def ermaechtigungAusuebbar169 (eintragung : Option Datum) (monate : Nat) (tag : 
 
 /-- **§ 169 Abs 2 Satz 2 und 3:** Ist der Beschluss über die Ermächtigung durch Satzungsänderung gefasst? Mehrheit des vertretenen
     Grundkapitals (die Satzung kann nur eine größere verlangen), Zustimmung jeder Aktiengattung (§ 149 Abs 2 sinngemäß) und die
-    weiteren Erfordernisse der Satzung.
+    weiteren Erfordernisse der Satzung. Daneben die einfache Mehrheit der abgegebenen Stimmen (§ 121 Abs 2): `stimmenmehrheit` ist sie
+    für den Beschluss und jede gesonderte Abstimmung zusammen.
     @key 10002070/p169/abs2/satz2
     @key 10002070/p169/abs2/satz3 -/
 def beschlussErmaechtigung169 (tag : Datum) (satzung : Option (Nat × Nat)) (jaKapital vertreten : Nat)
-    (gattungen : List Sonderabstimmung) (weitereErfordernisse : Wertung) : Option Wertung :=
-  gelesen tag
-    (Wertung.und (Wertung.ofBool (kapitalMehrheit .nurGroessere satzung jaKapital vertreten
-      && alleGattungen .nurGroessere satzung gattungen)) weitereErfordernisse)
+    (gattungen : List Sonderabstimmung) (stimmenmehrheit weitereErfordernisse : Wertung) : Option Wertung :=
+  (kapitalMehrheit .nurGroessere (klausel169 satzung) jaKapital vertreten).bind fun k =>
+    (alleGattungen .nurGroessere (klausel169 satzung) gattungen).bind fun g =>
+      gelesen tag (Wertung.und (Wertung.und (Wertung.und k g) stimmenmehrheit) weitereErfordernisse)
 
 /-- **§ 169 Abs 3 Satz 1:** Ist der Nennbetrag des genehmigten Kapitals zulässig? Höchstens die Hälfte des Grundkapitals zur Zeit
     der Ermächtigung (nach RS0109375 bei der Eintragung).
@@ -347,14 +357,43 @@ theorem hoechstausmass_halb (gk : Nat) :
   constructor <;> simp [nennbetragZulaessig169, gelesen, h] <;> omega
 
 /-- Eine Satzung, die weniger als drei Viertel verlangt, senkt die Mehrheit beim genehmigten Kapital nicht. -/
-theorem mehrheit_nur_groesser169 (ja v z n : Nat) (h : kapitalMehrheit .nurGroessere (some (z, n)) ja v = true) :
-    AktG.Grundzuege.dreiViertelKapital ja v = true := by
-  unfold kapitalMehrheit at h
-  exact (Bool.and_eq_true _ _ |>.mp h).1
+theorem mehrheit_nur_groesser169 (ja v z n : Nat) (h : kapitalMehrheit .nurGroessere (.bruch z n) ja v = some .ja) :
+    AktG.Grundzuege.dreiViertelKapital ja v = some true := by
+  have hwahr : ∀ b : Bool, Wertung.ofBool b = .ja → b = true := by decide
+  by_cases hv : v < ja
+  · simp [kapitalMehrheit, kapitalErreicht, hv] at h
+  have hd : AktG.Grundzuege.dreiViertelKapital ja v = some (decide (0 < v) && decide (3 * v ≤ 4 * ja)) := by
+    simp [AktG.Grundzuege.dreiViertelKapital, hv]
+  rw [hd]
+  by_cases h34 : 3 * n ≤ 4 * z
+  · have hg : nurGroesser (.bruch z n) = .bruch z n := by simp [nurGroesser, h34]
+    simp only [kapitalMehrheit, hg, kapitalErreicht, hv, ite_false] at h
+    by_cases h0 : n = 0
+    · simp [h0] at h
+    by_cases hzn : n < z
+    · simp [h0, hzn] at h
+    have h1 : z ≠ 0 := by omega
+    have h2 : ¬ 2 * z ≤ n := by omega
+    simp only [h0, hzn, h1, h2, ite_false, Option.some.injEq] at h
+    have h' := hwahr _ h
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at h'
+    have hle : n * (3 * v) ≤ n * (4 * ja) := by
+      calc n * (3 * v) = (3 * n) * v := by rw [Nat.mul_left_comm, Nat.mul_assoc]
+        _ ≤ (4 * z) * v := Nat.mul_le_mul_right _ h34
+        _ = 4 * (z * v) := Nat.mul_assoc _ _ _
+        _ ≤ 4 * (n * ja) := Nat.mul_le_mul_left _ h'.2
+        _ = n * (4 * ja) := Nat.mul_left_comm _ _ _
+    have h3 := Nat.le_of_mul_le_mul_left hle (Nat.pos_of_ne_zero h0)
+    simp [h'.1, h3]
+  · have hg : nurGroesser (.bruch z n) = .gesetzlich := by simp [nurGroesser, h34]
+    simp only [kapitalMehrheit, hg, kapitalErreicht, hv, ite_false, hd, Option.map_some, Option.some.injEq] at h
+    rw [hwahr _ h]
 
-/-- Bei ‚andere Kapitalmehrheit‘ kann die Satzung dagegen eine kleinere Quote setzen: einfache Mehrheit des Kapitals genügt. -/
+/-- Bei ‚andere Kapitalmehrheit‘ kann die Satzung dagegen eine kleinere Quote setzen: zwei Drittel genügen dann; beim genehmigten Kapital
+    bleibt es bei drei Vierteln. Die Hälfte des vertretenen Kapitals ist keine Kapitalmehrheit, dazwischen (60 von 100) ist offen. -/
 theorem andere_quote_kann_kleiner_sein :
-    kapitalMehrheit .andere (some (1, 2)) 60 100 = true ∧ kapitalMehrheit .nurGroessere (some (1, 2)) 60 100 = false := by decide
+    kapitalMehrheit .andere (.bruch 2 3) 70 100 = some .ja ∧ kapitalMehrheit .nurGroessere (.bruch 2 3) 70 100 = some .nein ∧
+      kapitalMehrheit .andere (.bruch 1 2) 60 100 = some .offen ∧ kapitalMehrheit .andere (.bruch 1 2) 50 100 = some .nein := by decide
 
 /-- Nach der Eintragung bleibt die Erhöhung gültig, der Aktionär zahlt bar, die Satzung heilt nichts. -/
 theorem sacheinlage_unwirksam_nach_eintragung :
@@ -365,7 +404,7 @@ theorem sacheinlage_unwirksam_nach_eintragung :
 /-- Beide Grenztage der gelesenen Fassungen: am 1. August 2009 antworten die Funktionen, am Vortag nicht. -/
 theorem fassung_grenztage169 :
     (ermaechtigungAusuebbar169 none 60 ⟨2009, 8, 1⟩).isSome ∧ (ermaechtigungAusuebbar169 none 60 ⟨2009, 7, 31⟩).isNone ∧
-    (beschlussErmaechtigung169 ⟨2009, 8, 1⟩ none 3 4 [] .ja).isSome ∧ (beschlussErmaechtigung169 ⟨2009, 7, 31⟩ none 3 4 [] .ja).isNone ∧
+    (beschlussErmaechtigung169 ⟨2009, 8, 1⟩ none 3 4 [] .ja .ja).isSome ∧ (beschlussErmaechtigung169 ⟨2009, 7, 31⟩ none 3 4 [] .ja .ja).isNone ∧
     (nennbetragZulaessig169 ⟨2009, 8, 1⟩ 1 2).isSome ∧ (nennbetragZulaessig169 ⟨2009, 7, 31⟩ 1 2).isNone ∧
     (ausgabeMitZustimmung169 ⟨2009, 8, 1⟩ true).isSome ∧ (ausgabeMitZustimmung169 ⟨2009, 7, 31⟩ true).isNone ∧
     (stueckzahlGewahrt169 ⟨2009, 8, 1⟩ 1 1 1 1).isSome ∧ (stueckzahlGewahrt169 ⟨2009, 7, 31⟩ 1 1 1 1).isNone ∧
@@ -392,22 +431,35 @@ theorem ermaechtigung_raender169 :
 
 /-- Kapitalmehrheit und Gattungen an den Rändern. -/
 theorem kapitalmehrheit_raender :
-    kapitalMehrheit .nurGroessere none 3 4 = true ∧ kapitalMehrheit .nurGroessere none 4 3 = true ∧
-    kapitalMehrheit .nurGroessere none 2 4 = false ∧ kapitalMehrheit .andere (some (1, 1)) 1 1 = true ∧
-    kapitalMehrheit .andere (some (1, 2)) 50 100 = true ∧ kapitalMehrheit .andere (some (0, 1)) 0 0 = false ∧
-    kapitalMehrheit .andere (some (0, 0)) 1 1 = false ∧ kapitalMehrheit .andere (some (2, 3)) 1 3 = false ∧
-    alleGattungen .nurGroessere none [] = true ∧ alleGattungen .nurGroessere none [none] = true ∧
-    alleGattungen .nurGroessere none [none, none] = false ∧
-    alleGattungen .nurGroessere none [some (3, 4), some (3, 4)] = true ∧
-    alleGattungen .nurGroessere none [some (3, 4), some (2, 4)] = false := by decide
+    kapitalMehrheit .nurGroessere .gesetzlich 3 4 = some .ja ∧ kapitalMehrheit .nurGroessere .gesetzlich 74999999 100000000 = some .nein ∧
+    kapitalMehrheit .nurGroessere .gesetzlich 4 3 = none ∧ kapitalMehrheit .nurGroessere .gesetzlich 0 0 = some .nein ∧
+    kapitalMehrheit .nurGroessere .gesetzlich 2 4 = some .nein ∧ kapitalMehrheit .andere (.bruch 1 1) 1 1 = some .ja ∧
+    kapitalMehrheit .andere (.bruch 1 2) 3 4 = some .ja ∧ kapitalMehrheit .andere (.bruch 0 1) 0 0 = none ∧
+    kapitalMehrheit .andere (.bruch 0 0) 1 1 = none ∧ kapitalMehrheit .andere (.bruch 2 3) 1 3 = some .nein ∧
+    kapitalMehrheit .nurGroessere (.bruch 0 0) 3 4 = none ∧ kapitalMehrheit .nurGroessere (.bruch 5 4) 3 4 = some .offen ∧
+    kapitalMehrheit .nurGroessere (.bruch 1 0) 3 4 = none ∧ kapitalMehrheit .andere (.bruch 5 4) 3 4 = some .offen ∧
+    kapitalMehrheit .andere .einfach 60 100 = some .ja ∧ kapitalMehrheit .andere .einfach 50 100 = some .nein ∧
+    kapitalMehrheit .nurGroessere .einfach 60 100 = some .nein ∧
+    kapitalMehrheit .nurGroessere (.bruch 9 10) 3 4 = some .nein ∧
+    alleGattungen .nurGroessere .gesetzlich [] = some .ja ∧ alleGattungen .nurGroessere .gesetzlich [none] = some .ja ∧
+    alleGattungen .nurGroessere .gesetzlich [none, none] = some .nein ∧
+    alleGattungen .nurGroessere .gesetzlich [some (3, 4), some (3, 4)] = some .ja ∧
+    alleGattungen .nurGroessere .gesetzlich [some (3, 4), some (2, 4)] = some .nein ∧
+    alleGattungen .nurGroessere .gesetzlich [some (3, 4), some (5, 4)] = none ∧
+    alleGattungen .nurGroessere (.bruch 5 4) [some (3, 4), some (3, 4)] = some .offen ∧
+    alleGattungen .andere (.bruch 1 2) [some (3, 4), some (60, 100)] = some .offen := by decide
 
 /-- Der Beschluss braucht Mehrheit, Gattungen und die weiteren Erfordernisse zugleich. -/
 theorem beschluss169_alle_voraussetzungen :
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [] .ja = some .ja ∧
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 2 4 [] .ja = some .nein ∧
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [] .nein = some .nein ∧
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [none, none] .ja = some .nein ∧
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [some (60, 100), some (60, 100)] .ja = some .nein := by decide
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [] .ja .ja = some .ja ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 2 4 [] .ja .ja = some .nein ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [] .ja .nein = some .nein ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [none, none] .ja .ja = some .nein ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [some (60, 100), some (60, 100)] .ja .ja = some .nein ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 4 3 [] .ja .ja = none ∧ beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [some (5, 4), some (3, 4)] .ja .ja = none  ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [] .nein .ja = some .nein ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ none 3 4 [] .offen .ja = some .offen ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (5, 4)) 3 4 [] .ja .ja = some .offen := by decide
 
 /-- Zustimmung, Stückzahl, Bezugsrecht. -/
 theorem ausgabe169_und170 :
@@ -427,6 +479,12 @@ theorem einlagen_hindern170 :
     hindertAusgabe170 ⟨2026, 1, 2⟩ true true true .nein = some .nein ∧
     hindertAusgabe170 ⟨2026, 1, 2⟩ true true false .nein = some .ja ∧
     hindertAusgabe170 ⟨2026, 1, 2⟩ true false true .nein = some .ja := by decide
+
+/-- **§ 170 Abs 3 und § 149 Abs 4** sagen zu ausstehenden Einlagen dasselbe: Die ausstehende Einlage hindert die Ausgabe genau dann, wenn sie die Erhöhung sperrt. Gezeigt für die gekoppelte Eingabe, in der `leistbar` (ein `Bool`) zugleich bestimmt, ob etwas aussteht; den Fall, dass die Leistbarkeit offen ist (`.offen` bei § 149), kann § 170 nicht ausdrücken. -/
+theorem einlagen170_wie_149 (leistbar versicherung satzung : Bool) (unerheblich : Wertung) :
+    (hindertAusgabe170 ⟨2027, 1, 1⟩ leistbar versicherung satzung unerheblich).map ZPO.Revisionszulaessigkeit502.ausschlussWenn =
+      AktG.Kapitalerhoehung149.ausstehendeSperren149 ⟨2027, 1, 1⟩ (if leistbar then 1 else 0) (Wertung.ofBool leistbar) unerheblich versicherung satzung := by
+  cases leistbar <;> cases versicherung <;> cases satzung <;> cases unerheblich <;> decide
 
 /-- Vorstandsentscheidungen des § 171. -/
 theorem vorstand171 :
@@ -463,7 +521,7 @@ theorem sacheinlagen172 :
 
 /-- Die Satzung kann die Kapitalmehrheit beim genehmigten Kapital nur erhöhen, für den Beschluss wie für jede Gattung. -/
 theorem satzung_nur_groessere_mehrheit169 :
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [] .ja = some .nein ∧
-    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (1, 2)) 3 4 [some (60, 100), some (60, 100)] .ja = some .nein := by decide
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (1, 2)) 60 100 [] .ja .ja = some .nein ∧
+    beschlussErmaechtigung169 ⟨2026, 1, 2⟩ (some (1, 2)) 3 4 [some (60, 100), some (60, 100)] .ja .ja = some .nein := by decide
 
 end AustrianLawLean.AktG.GenehmigtesKapital169
