@@ -121,12 +121,17 @@ def fruehesterBeginn (ansuchen meldung : Datum) : Datum :=
   let spaeter := if Datum.lt ansuchen meldung then meldung else ansuchen
   ⟨spaeter.jahr, spaeter.monat, 1⟩
 
-/-- § 34 Abs 1 Satz 2: Rückwirkung bis zu sechs Monate vor der Antragstellung, wenn glaubhaft gemacht wird, dass ein
-    unvorhergesehenes oder unabwendbares Ereignis ohne Verschulden hinderte. `beginn` ist der begehrte Beginn, `antrag` der
-    Tag der Antragstellung; die sechs Monate werden vom Antrag zurückgerechnet und nicht auf einen Werktag verschoben. -/
-def rueckwirkendZulaessig (beginn antrag : Datum) (glaubhaft : Wertung) : Wertung :=
-  if Datum.le antrag beginn then .ja
-  else if Datum.lt beginn (monateZurueck antrag 6) then .nein else glaubhaft
+/-- § 34 Abs 1: Ist der begehrte `beginn` zulässig? Ab dem frühesten Beginn (`fruehesterBeginn`) ja. Davor gibt es
+    nach Satz 2 Rückwirkung bis zu sechs Monate vor der Antragstellung, wenn glaubhaft gemacht wird, dass ein
+    unvorhergesehenes oder unabwendbares Ereignis ohne Verschulden hinderte; die sechs Monate werden vom Antrag
+    zurückgerechnet und nicht auf einen Werktag verschoben. Fehlt im begehrten Monat die Hauptwohnsitzmeldung, sagt
+    Satz 2 nichts dazu, ob er sie ersetzt (`offen`). -/
+def rueckwirkendZulaessig (beginn antrag meldung : Datum) (glaubhaft : Wertung) : Wertung :=
+  if Datum.le (fruehesterBeginn antrag meldung) beginn then .ja
+  else if Datum.lt beginn (monateZurueck antrag 6) then .nein
+  else if Datum.le ⟨antrag.jahr, antrag.monat, 1⟩ beginn then .offen
+  else if Datum.le ⟨meldung.jahr, meldung.monat, 1⟩ beginn then glaubhaft
+  else Wertung.und glaubhaft .offen
 
 /-- § 34 Abs 1: Höchstdauer je Gewährung: drei Jahre, vom ersten Tag `beginn` bis zum letzten Tag `letzterTag`. -/
 def dauerZulaessig (beginn letzterTag : Datum) : Bool := Datum.lt letzterTag (beginn.plusJahre 3)
@@ -136,7 +141,8 @@ def einstellungAb (aenderung : Datum) : Datum :=
   let n := aenderung.plusMonate 1
   ⟨n.jahr, n.monat, 1⟩
 
-/-- § 34 Abs 5: Ende der Meldefrist von einem Monat nach Bekanntwerden; ob Sa, So oder Feiertag verschieben, ist offen. -/
+/-- § 34 Abs 5: Ende der Meldefrist von einem Monat nach Bekanntwerden; offen ist der Tag nur, wo die
+    Verschiebung nach § 33 Abs 2 AVG und nach dem EuFrÜb auseinandergehen (etwa Karfreitag, 24. Dezember). -/
 def meldefristEnde (bekannt : Datum) : Ende := endeAvgOderArt5 (bekannt.plusMonate 1)
 
 /-- § 34 Abs 6: Ende der Rückzahlungsfrist von vier Wochen; ohne bekannten Beginn keine Aussage. -/
@@ -200,11 +206,18 @@ theorem erweiterte_je_voraussetzung :
 theorem rueckwirkend_sechs_monate :
     fruehesterBeginn ⟨2026, 3, 20⟩ ⟨2026, 3, 5⟩ = ⟨2026, 3, 1⟩ ∧
     fruehesterBeginn ⟨2026, 3, 20⟩ ⟨2026, 4, 5⟩ = ⟨2026, 4, 1⟩ ∧
-    rueckwirkendZulaessig ⟨2026, 8, 31⟩ ⟨2026, 8, 31⟩ .nein = .ja ∧
-    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ .ja = .ja ∧
-    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ .offen = .offen ∧
-    rueckwirkendZulaessig ⟨2026, 2, 27⟩ ⟨2026, 8, 31⟩ .ja = .nein ∧
+    rueckwirkendZulaessig ⟨2026, 8, 31⟩ ⟨2026, 8, 31⟩ ⟨2025, 1, 1⟩ .nein = .ja ∧
+    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ ⟨2025, 1, 1⟩ .ja = .ja ∧
+    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 8, 31⟩ ⟨2025, 1, 1⟩ .offen = .offen ∧
+    rueckwirkendZulaessig ⟨2026, 2, 27⟩ ⟨2026, 8, 31⟩ ⟨2025, 1, 1⟩ .ja = .nein ∧
     dauerZulaessig ⟨2026, 1, 1⟩ ⟨2028, 12, 31⟩ = true ∧ dauerZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ = false := by decide
+
+/-- § 34 Abs 1: Antrag am 20. März mit Meldung: der 1. März ist zulässig, der 28. Februar nur mit Glaubhaftmachung; fehlt
+    die Meldung bis April, bleibt der März offen. -/
+theorem antragsmonat :
+    rueckwirkendZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 20⟩ ⟨2026, 3, 5⟩ .nein = .ja ∧
+    rueckwirkendZulaessig ⟨2026, 2, 28⟩ ⟨2026, 3, 20⟩ ⟨2025, 1, 1⟩ .nein = .nein ∧
+    rueckwirkendZulaessig ⟨2026, 3, 1⟩ ⟨2026, 3, 20⟩ ⟨2026, 4, 2⟩ .nein = .offen := by decide
 
 /-- § 34 Abs 3: Auch eine Änderung am Monatsersten wirkt erst ab dem nächsten Monat. -/
 theorem einstellung_folgemonat :

@@ -34,8 +34,8 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu §§ 17
 * **Bei Mietwohnungen kann mehr zurückzuzahlen sein, als gewährt wurde** (`mehr_als_zuschuss`): Außerhalb der Eigentumsförderung
   ist das Eineinhalbfache des anteiligen Betrags zurückzuzahlen; solange weniger als 100 der 300 Monate abgelaufen sind, ist das mehr
   als der Zuschuss (bei Auflösung im ersten Monat 150 %; der Satz ist für Vielfache von 6 € bewiesen, damit die Rundung nicht spielt).
-* **Die Eigentumsförderung springt um das fünfte Jahr** (`sprung_nach_fuenf_jahren`): bis 48 Monate voll, im fünften Jahr offen,
-  ab 60 Monaten der Anteil der Restlaufzeit (bei 60 Monaten 80 %).
+* **Die Eigentumsförderung springt um das fünfte Jahr** (`sprung_nach_fuenf_jahren`): unter 48 vollendeten Monaten voll, von 48 bis 60
+  offen, ab 61 der Anteil der Restlaufzeit.
 * **Der anteilige Betrag steigt mit der Zeit nie und ist nach 25 Jahren null** (`rueckzahlung_monoton`, `nach_25_jahren_null`).
 
 ## Nicht modelliert
@@ -49,8 +49,8 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu §§ 17
 
 * **Lesart: ‚Verhältnis der Gesamt- zur Restlaufzeit‘ ist der Anteil Restlaufzeit durch Gesamtlaufzeit.** Wörtlich gelesen
   (Gesamt durch Rest) wäre der Betrag höher als der Zuschuss und wüchse ins Unermessliche; anteilig heißt hier der Rest.
-* **Lesart: ‚bis zum fünften Jahr‘ lässt das fünfte Jahr offen.** Bis zu 48 abgelaufenen Monaten ist voll zurückzuzahlen, ab 60
-  anteilig, dazwischen gibt das Modell beide Beträge (Materialien nicht gelesen).
+* **Lesart: ‚bis zum fünften Jahr‘ lässt das fünfte Jahr offen.** Unter 48 vollendeten Monaten ist voll zurückzuzahlen, ab 61
+  anteilig, dazwischen (auch an beiden Jahrestagen) gibt das Modell beide Beträge (Materialien nicht gelesen).
 * **Lesart: Rundung ist nicht geregelt**, das Modell rundet Cent ab; die Beispiele gehen auf.
 * **Lesart: Monate sind vollendete Monate seit der Auszahlung** (§ 3 Abs 1 Z 15 knüpft an die Auszahlung an).
 -/
@@ -83,8 +83,8 @@ def anteilCent (zuschuss dauer monate : Nat) : Nat := zuschuss * restMonate daue
     Eigentumsförderung, `mietkauf` die Ausübung der Mietkaufoption. -/
 def nichtRueckzahlbar (eigentum mietkauf : Bool) (zuschuss dauer monate : Nat) : Nat × Nat :=
   if eigentum then
-    if monate ≤ 48 then (zuschuss, zuschuss)
-    else if monate < 60 then (anteilCent zuschuss dauer monate, zuschuss)
+    if monate < 48 then (zuschuss, zuschuss)
+    else if monate ≤ 60 then (anteilCent zuschuss dauer monate, zuschuss)
     else (anteilCent zuschuss dauer monate, anteilCent zuschuss dauer monate)
   else if mietkauf then (anteilCent zuschuss dauer monate, anteilCent zuschuss dauer monate)
   else (anteilCent zuschuss dauer monate * 3 / 2, anteilCent zuschuss dauer monate * 3 / 2)
@@ -155,7 +155,8 @@ inductive Vorrecht where
   | sonstiges
   deriving Repr
 
-/-- § 17 Abs 2: Darf das Recht dem Grundpfand über den Zuschuss `zuschuss` vorangehen? Bei Festbetragspfandrechten ist der Betrag
+/-- § 17 Abs 2: Darf das Recht dem Grundpfand über den Zuschuss `zuschuss` vorangehen? Bei den Festbeträgen ist
+    vorausgesetzt, dass es sich um Einmalkredite zur Finanzierung förderbarer Maßnahmen handelt. Bei Festbetragspfandrechten ist der Betrag
     die Summe aller vorrangigen Festbeträge dieser Art (Lesart: die Grenze gilt für sie zusammen). Zweck der Finanzierung ist
     Tatsache. -/
 def darfVorangehen (zuschuss : Nat) : Vorrecht → Bool
@@ -215,12 +216,14 @@ theorem mietrueckzahlung_beispiel :
     nichtRueckzahlbar false false 3000000 300 100 = (3000000, 3000000) ∧
     nichtRueckzahlbar false true 3000000 300 0 = (3000000, 3000000) := by decide
 
-/-- § 19 Abs 1 Z 1 lit a: Zuschuss 30.000 €: bis 48 Monate voll, im fünften Jahr offen zwischen Anteil und voll, ab 60 Monaten 80 %. -/
+/-- § 19 Abs 1 Z 1 lit a: Zuschuss 30.000 €: unter 48 Monaten voll, von 48 bis 60 offen zwischen Anteil und voll, danach anteilig. -/
 theorem sprung_nach_fuenf_jahren :
-    nichtRueckzahlbar true false 3000000 300 48 = (3000000, 3000000) ∧
+    nichtRueckzahlbar true false 3000000 300 47 = (3000000, 3000000) ∧
+    nichtRueckzahlbar true false 3000000 300 48 = (2520000, 3000000) ∧
     nichtRueckzahlbar true false 3000000 300 49 = (2510000, 3000000) ∧
     nichtRueckzahlbar true false 3000000 300 59 = (2410000, 3000000) ∧
-    nichtRueckzahlbar true false 3000000 300 60 = (2400000, 2400000) := by decide
+    nichtRueckzahlbar true false 3000000 300 60 = (2400000, 3000000) ∧
+    nichtRueckzahlbar true false 3000000 300 61 = (2390000, 2390000) := by decide
 
 /-- § 3 Abs 1 Z 15: Am 25. Jahrestag der Auszahlung noch gefördert, am Tag danach nicht; bei Sanierung fünf Jahre; ein
     rückzahlbarer Zuschuss bis zur vollen Rückzahlung. -/
@@ -257,7 +260,7 @@ theorem pfand_und_uebernahme :
 /-- Vor 2025 keine Aussage, danach der Betrag. -/
 theorem betrag_ab_2025 :
     betrag ⟨2019, 12, 31⟩ ⟨2024, 12, 31⟩ true false 3000000 300 = none ∧
-    betrag ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ true false 3000000 300 = some (2400000, 2400000) ∧
+    betrag ⟨2020, 1, 1⟩ ⟨2025, 1, 1⟩ true false 3000000 300 = some (2400000, 3000000) ∧
     betrag ⟨2020, 1, 2⟩ ⟨2025, 1, 1⟩ true false 3000000 300 = some (2410000, 3000000) := by decide
 
 end AustrianLawLean.SbgWFG.Rueckzahlung

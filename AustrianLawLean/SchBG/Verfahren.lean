@@ -158,19 +158,28 @@ inductive Antragsform where
   | maengelbehebung
   deriving DecidableEq, Repr
 
+/-- Wer den Antrag einbringt. -/
+inductive Einbringer where
+  | schueler
+  | erziehungsberechtigte
+  | andere
+  deriving DecidableEq, Repr
+
 /-- § 14 Abs 2: Ist der Schüler minderjährig, bringen die Erziehungsberechtigten den Antrag ein. Fehlt das, ist es
 ein Formgebrechen (VwGH 95/10/0195, zur Berufung; **Anwendung** auf den Antrag).
 
 @key 10009531/art2p14/abs2 -/
-def antragsform (minderjaehrig vonErziehungsberechtigten : Bool) : Antragsform :=
-  if minderjaehrig then (if vonErziehungsberechtigten then .wirksam else .maengelbehebung)
-  else if vonErziehungsberechtigten then .nichtGeregelt else .wirksam
+def antragsform (minderjaehrig : Bool) : Einbringer → Antragsform
+  | .erziehungsberechtigte => if minderjaehrig then .wirksam else .nichtGeregelt
+  | .schueler => if minderjaehrig then .maengelbehebung else .wirksam
+  | .andere => if minderjaehrig then .maengelbehebung else .nichtGeregelt
 
 /-- **Satz (ausgewiesen):** Ein volljähriger Schüler kann selbst einbringen; ein minderjähriger braucht die
 Erziehungsberechtigten. -/
 theorem antragsform_faelle :
-    antragsform false false = .wirksam ∧ antragsform false true = .nichtGeregelt ∧
-    antragsform true true = .wirksam ∧ antragsform true false = .maengelbehebung := by decide
+    antragsform false .schueler = .wirksam ∧ antragsform false .erziehungsberechtigte = .nichtGeregelt ∧
+    antragsform false .andere = .nichtGeregelt ∧ antragsform true .erziehungsberechtigte = .wirksam ∧
+    antragsform true .schueler = .maengelbehebung ∧ antragsform true .andere = .maengelbehebung := by decide
 
 /-- § 14 Abs 5 Satz 2: Muss ein Elternteil die Angaben zu Familie und Einkommen unterfertigen?
 

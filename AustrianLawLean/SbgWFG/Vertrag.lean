@@ -93,11 +93,17 @@ inductive Bestimmung where
   | foerderungsvoraussetzungen
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 1: Gilt die Bestimmung dieses Gesetzes für eine Förderung, die am Tag `beantragt` beantragt, zugesagt oder
-    zugesichert wurde? Vor 2025 nur die Bestimmungen der Z 1; die übrigen Fälle bleiben beim S.WFG 2015. Die Fenster der Z 3 bis 5
-    sind hier nicht berücksichtigt (Z 3: `objektfoerderungNachAltemRecht`). -/
-def gilt2025 (b : Bestimmung) (beantragt : Datum) : Bool :=
-  gilt beantragt || decide (b ≠ .foerderungsvoraussetzungen)
+/-- § 50 Abs 1 und 4: Gilt die Bestimmung dieses Gesetzes für eine Förderung, die am Tag `beantragt` beantragt, zugesagt
+    oder zugesichert wurde? Ab 2025 ja. Davor: die Förderungsvoraussetzungen nicht. `aeltererAls2015`: die Förderung stammt
+    aus einem Gesetz vor dem S.WFG 2015; dafür regelt Abs 1 nichts und Abs 4 gibt für Rechtsnachfolge und Kündigung nur eine
+    Befugnis ohne Schlechterstellung (`offen`). Sonst gelten die Bestimmungen der Z 1. Die Fenster der Z 3 bis 5 sind hier
+    nicht berücksichtigt (Z 3: `objektfoerderungNachAltemRecht`); ob für vor 2025 begonnene Wohnbeihilfen Z 2 Satz 2 der
+    Z 1 bei § 34 vorgeht, ist nicht entschieden, das Modell folgt Z 1 (**Lesart**). -/
+def gilt2025 (b : Bestimmung) (beantragt : Datum) (aeltererAls2015 : Bool) : Wertung :=
+  if gilt beantragt then .ja
+  else if b = .foerderungsvoraussetzungen then .nein
+  else if aeltererAls2015 then .offen
+  else .ja
 
 /-- § 50 Abs 1 Z 3: Objektförderungen, die bis 31. Jänner 2025 beantragt werden und deren Baubeginn bis 31. Mai 2025 erfolgt,
     fallen ebenfalls unter das S.WFG 2015. -/
@@ -134,7 +140,7 @@ inductive Grund where
   | nichtNach25Vermietet
   | zuHoherMietzins
   /-- Z 4: die alte Wohnung wird nicht aufgegeben. -/
-  | alteNichtAufgegeben (mietwohnung : Bool) (androhung : Option Datum) (aufgegeben absehen : Bool) (bezug : Datum) (fristMonate : Nat)
+  | alteNichtAufgegeben (mietwohnung : Bool) (androhung : Option Datum) (aufgegeben absehen aufgekuendigt : Bool) (bezug : Datum) (fristMonate : Nat)
   /-- Z 5: nicht in Benützung genommen; `frist`: Tag der Übergabe oder Räumung, `erstreckt`: Erstreckung in Monaten. -/
   | nichtBezogen (uebergabe : Datum) (erstrecktMonate : Nat)
   | pflichtenOderAuflagen
@@ -151,10 +157,12 @@ def abgelaufen (ende stichtag : Datum) : Wertung :=
 
 /-- § 39 Abs 1 Z 4: Die Rechte an der alten Wohnung werden entgegen § 8 Abs 1 Z 5 und Abs 3 nicht aufgegeben: nicht aufgegeben, kein
     Absehen nach Abs 3, und die Frist ab Bezug (ein Jahr, erstreckt auf insgesamt höchstens drei) ist abgelaufen. Bei Mietwohnungen
-    muss die Auflösung außerdem schriftlich angedroht worden sein und sechs Monate ab Androhung verstrichen sein. -/
-def z4Erfuellt (mietwohnung : Bool) (androhung : Option Datum) (aufgegeben absehen : Bool) (bezug : Datum) (fristMonate : Nat)
+    muss die Auflösung außerdem schriftlich angedroht worden sein und sechs Monate ab Androhung verstrichen sein, ohne dass der
+    Zuschussempfänger das Mietverhältnis aufgekündigt hat (`aufgekuendigt`). `aufgegeben` und `aufgekuendigt` meinen: innerhalb
+    der jeweiligen Frist. -/
+def z4Erfuellt (mietwohnung : Bool) (androhung : Option Datum) (aufgegeben absehen aufgekuendigt : Bool) (bezug : Datum) (fristMonate : Nat)
     (stichtag : Datum) : Wertung :=
-  if aufgegeben || absehen then .nein
+  if aufgegeben || absehen || (mietwohnung && aufgekuendigt) then .nein
   else Wertung.und (abgelaufen (bezug.plusMonate (max 12 (min 36 fristMonate))) stichtag)
     (if !mietwohnung then .ja else match androhung with
       | some a => abgelaufen (a.plusMonate 6) stichtag
@@ -173,8 +181,8 @@ def grundLiegtVor (sanierung : Bool) (stichtag : Datum) : Grund → Wertung
   | .nichtVerwendet abwesend => .ofBool (!sanierung && !abwesend)
   | .nichtNach25Vermietet => .ofBool (!sanierung)
   | .zuHoherMietzins => .ofBool (!sanierung)
-  | .alteNichtAufgegeben miet androhung aufgegeben absehen bezug frist =>
-      if sanierung then .nein else z4Erfuellt miet androhung aufgegeben absehen bezug frist stichtag
+  | .alteNichtAufgegeben miet androhung aufgegeben absehen aufgekuendigt bezug frist =>
+      if sanierung then .nein else z4Erfuellt miet androhung aufgegeben absehen aufgekuendigt bezug frist stichtag
   | .nichtBezogen u e => if sanierung then .nein else bezugsfristAbgelaufen u e stichtag
   | .pflichtenOderAuflagen => .ja
   | .zuschussZweckwidrig => .ja
@@ -203,9 +211,10 @@ def kuendigungsfristEnde (kuendigung : Datum) : Option Ende :=
 
 /-- § 50 Abs 1: Kündigung, Vertrag, Rückzahlung und Wohnbeihilfe gelten auch für Altfälle, die Förderungsvoraussetzungen nicht. -/
 theorem altfall_kuendigung :
-    gilt2025 .kuendigung ⟨2019, 5, 1⟩ = true ∧ gilt2025 .vertrag ⟨2019, 5, 1⟩ = true ∧
-    gilt2025 .rueckzahlungZ1 ⟨2019, 5, 1⟩ = true ∧ gilt2025 .wohnbeihilfe34 ⟨2019, 5, 1⟩ = true ∧ gilt2025 .foerderungsvoraussetzungen ⟨2024, 12, 31⟩ = false ∧
-    gilt2025 .foerderungsvoraussetzungen ⟨2025, 1, 1⟩ = true := by decide
+    gilt2025 .kuendigung ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .vertrag ⟨2019, 5, 1⟩ false = .ja ∧
+    gilt2025 .rueckzahlungZ1 ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .wohnbeihilfe34 ⟨2019, 5, 1⟩ false = .ja ∧ gilt2025 .foerderungsvoraussetzungen ⟨2024, 12, 31⟩ false = .nein ∧
+    gilt2025 .foerderungsvoraussetzungen ⟨2025, 1, 1⟩ false = .ja ∧
+    gilt2025 .kuendigung ⟨1995, 1, 1⟩ true = .offen := by decide
 
 /-- § 50 Abs 1 Z 3: Antrag bis 31. Jänner 2025 und Baubeginn bis 31. Mai 2025 bleibt beim alten Recht. -/
 theorem objektfoerderung_uebergang :
@@ -235,14 +244,15 @@ theorem annahme_samstag :
 /-- § 39 Abs 1 Z 4: Bezug am 2. März 2026, ein Jahr: am 2. März 2027 noch kein Grund, am 3. schon; wer aufgegeben hat oder absehen
     darf, nie; bei Mietwohnungen ohne Androhung nie, mit Androhung erst nach dem sechsten Monat. -/
 theorem z4_miete_androhung :
-    z4Erfuellt false none false false ⟨2026, 3, 2⟩ 12 ⟨2027, 3, 2⟩ = .nein ∧
-    z4Erfuellt false none false false ⟨2026, 3, 2⟩ 12 ⟨2027, 3, 3⟩ = .ja ∧
-    z4Erfuellt false none true false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 1⟩ = .nein ∧
-    z4Erfuellt false none false true ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 1⟩ = .nein ∧
-    z4Erfuellt false none false false ⟨2026, 3, 2⟩ 36 ⟨2028, 1, 1⟩ = .nein ∧
-    z4Erfuellt true none false false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 3⟩ = .nein ∧
-    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 1⟩ = .nein ∧
-    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 4⟩ = .ja := by decide +kernel
+    z4Erfuellt false none false false false ⟨2026, 3, 2⟩ 12 ⟨2027, 3, 2⟩ = .nein ∧
+    z4Erfuellt false none false false false ⟨2026, 3, 2⟩ 12 ⟨2027, 3, 3⟩ = .ja ∧
+    z4Erfuellt false none true false false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 1⟩ = .nein ∧
+    z4Erfuellt false none false true false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 1⟩ = .nein ∧
+    z4Erfuellt false none false false false ⟨2026, 3, 2⟩ 36 ⟨2028, 1, 1⟩ = .nein ∧
+    z4Erfuellt true none false false false ⟨2026, 3, 2⟩ 12 ⟨2028, 1, 3⟩ = .nein ∧
+    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false false ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 1⟩ = .nein ∧
+    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false false ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 4⟩ = .ja ∧
+    z4Erfuellt true (some ⟨2027, 4, 1⟩) false false true ⟨2026, 3, 2⟩ 12 ⟨2027, 10, 4⟩ = .nein := by decide +kernel
 
 /-- § 39 Abs 1 Z 5: Übergabe 15. Jänner 2026, sechs Monate: am 15. Juli kein Grund, am 16. schon; bei einer Erstreckung um 36
     Monate gehen die Lesarten nach 36 und vor 42 Monaten auseinander (`offen`). -/
@@ -252,9 +262,9 @@ theorem bezugsfrist_grenzen :
     bezugsfristAbgelaufen ⟨2026, 1, 15⟩ 30 ⟨2029, 1, 10⟩ = .nein := by decide +kernel
 
 /-- § 39 Abs 2 Satz 2: Bei Sanierungsförderungen ist keiner der Gründe Z 1 bis 5 ein Grund, die Z 6 bis 8 immer. -/
-theorem sanierung_nur_z6_bis_8 (t u b : Datum) (e f : Nat) (w m a x : Bool) (d : Option Datum) :
+theorem sanierung_nur_z6_bis_8 (t u b : Datum) (e f : Nat) (w m a x y : Bool) (d : Option Datum) :
     grundLiegtVor true t (.nichtVerwendet w) = .nein ∧ grundLiegtVor true t .nichtNach25Vermietet = .nein ∧
-    grundLiegtVor true t .zuHoherMietzins = .nein ∧ grundLiegtVor true t (.alteNichtAufgegeben m d a x b f) = .nein ∧
+    grundLiegtVor true t .zuHoherMietzins = .nein ∧ grundLiegtVor true t (.alteNichtAufgegeben m d a x y b f) = .nein ∧
     grundLiegtVor true t (.nichtBezogen u e) = .nein ∧ grundLiegtVor true t .pflichtenOderAuflagen = .ja ∧
     grundLiegtVor true t .zuschussZweckwidrig = .ja ∧ grundLiegtVor true t .umgewidmetOderVeraendert = .ja := by
   simp [grundLiegtVor, Wertung.ofBool]

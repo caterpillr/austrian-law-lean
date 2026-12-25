@@ -42,16 +42,18 @@ Rückzahlung der Beihilfen.“ nach dem ersten Satz); das Modell liest ihn als W
   Abbruch (§ 21 Abs 1 Z 2, § 18 Abs 2).
 * **VwGH 25. 9. 1995, 95/10/0165** (ECLI:AT:VWGH:1995:1995100165.X02): Die Mitteilung, dem Antrag auf außerordentliche
   Unterstützung nach § 20a werde nicht näher getreten, ist kein Bescheid.
-* **VwGH 6. 5. 1996, 95/10/0195** (ECLI:AT:VWGH:1996:1995100195.X02): Die Haftung der nach § 14 Abs 2
-  Einbringenden im Rückzahlungsfall (§ 21 Abs 1 und 4).
+* **VwGH 6. 5. 1996, 95/10/0195** (ECLI:AT:VWGH:1996:1995100195.X02): Nutzt die Haftung der nach § 14 Abs 2
+  Einbringenden im Rückzahlungsfall (§ 21 Abs 1 und 4) als Argument, § 14 Abs 2 auch auf die Berufung zu beziehen;
+  über die Haftung selbst entscheidet der Rechtssatz nicht.
 * Abfragen vom 25. 12. 2026 (`"SchBeihG 1983 §21"`): VwGH ein Rechtssatz (oben), BVwG fünf Entscheidungen; `§20` und
   `§23` beim VwGH ohne Rechtssatz; `§20a` beim VwGH ein Rechtssatz (oben).
 
 ## Befunde
 
-* **War die Beihilfe in voller Höhe richtig, ist auch bei unwahren Angaben nichts zurückzuzahlen
-  (`nichts_zurueck_wenn_richtig`); stand nur ein Teil zu, lässt das Modell den Betrag bei Z 1 offen.** Beides ist
-  eine **Lesart** des Wortes „veranlaßt“.
+* **War die Beihilfe in voller Höhe richtig und nicht erschlichen, ist auch bei unwahren Angaben nichts
+  zurückzuzahlen (`nichts_zurueck_wenn_richtig`); stand nur ein Teil zu, lässt das Modell den Betrag bei Z 1 offen.**
+  Beides ist eine **Lesart** des Wortes „veranlaßt“. Bei Erschleichung ist alles Empfangene zurückzuzahlen (§§ 16
+  Abs 5, 21 Abs 3).
 * **Die Begünstigungen entfallen nur bei Erschleichung, nicht schon, weil die Angaben unwahr waren
   (`begünstigung_ohne_erschleichung`).** Z 1 nennt „veranlaßt oder erschlichen“; Abs 3 nur die Erschleichung.
 * **Die Verjährung endet ohne Auslandsaufenthalt drei Jahre nach dem Jahr der letzten Rate
@@ -134,8 +136,11 @@ theorem rahmen_2026 :
 
 /-- Der Grund der Rückzahlung. -/
 inductive Grund where
-  /-- Z 1: Gewährung durch unvollständige oder unwahre Angaben maßgebender Tatsachen veranlasst oder erschlichen. -/
+  /-- Z 1: Gewährung durch unvollständige oder unwahre Angaben maßgebender Tatsachen veranlasst, ohne
+  Erschleichung. -/
   | unwahreAngaben
+  /-- Z 1: Die Beihilfe wurde erschlichen. -/
+  | erschlichen
   /-- Z 2: Minderungsgrund oder Nichtbestehen eines Anspruches nach § 18 Abs 2. -/
   | minderungOderWegfall
   /-- Z 3: Steuerbescheide nachträglich abgeändert. -/
@@ -147,7 +152,8 @@ inductive Grund where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1: Rückzuzahlender Betrag in Cent. `empfangen` = ausbezahlt, `gebuehrt` = was richtigerweise zustand.
-Z 2 bis 4: das zu viel Empfangene. Z 1 erfasst die Beihilfen, deren Gewährung die Angaben „veranlaßt“ haben: Stand die
+Z 2 bis 4: das zu viel Empfangene. Bei Erschleichung ist der Bescheid nichtig (§ 16 Abs 5) und § 21 Abs 3 spricht
+von den „empfangenen Beträgen“: alles Empfangene (**Lesart** dieser beiden Sätze). Ohne Erschleichung erfasst Z 1 die Beihilfen, deren Gewährung die Angaben „veranlaßt“ haben: Stand die
 Beihilfe auch richtigerweise zu, ist nichts veranlasst (`0`); stand nichts zu, alles; stand ein Teil zu, sagt der
 Text nicht, ob alles oder nur der Überschuss zurückzuzahlen ist (`none`).
 
@@ -157,6 +163,7 @@ def rueckzahlungCent (g : Grund) (empfangen gebuehrt : Nat) : Option Nat :=
   | .unwahreAngaben =>
     if empfangen ≤ gebuehrt then some 0 else if gebuehrt = 0 then some empfangen else none
   | .minderungOderWegfall | .steuerbescheid | .hoehererUnterhalt => some (empfangen - gebuehrt)
+  | .erschlichen => some empfangen
   | .keiner => some 0
 
 /-- **Ausgewiesen (entfaltet die Definition):** Ohne einen der vier Gründe keine Rückzahlung, auch wenn mehr empfangen
@@ -174,9 +181,10 @@ theorem hoechstens_das_empfangene (r : Grund) (e g b : Nat) (h : rueckzahlungCen
       · cases h
   all_goals (simp at h; omega)
 
-/-- **Satz:** War die Beihilfe in voller Höhe richtig, gibt es aus keinem Grund etwas zurückzuzahlen. -/
-theorem nichts_zurueck_wenn_richtig (r : Grund) (e g : Nat) (h : e ≤ g) : rueckzahlungCent r e g = some 0 := by
-  cases r <;> simp [rueckzahlungCent, h]
+/-- **Satz:** War die Beihilfe in voller Höhe richtig und nicht erschlichen, gibt es nichts zurückzuzahlen. -/
+theorem nichts_zurueck_wenn_richtig (r : Grund) (e g : Nat) (hr : r ≠ .erschlichen) (h : e ≤ g) :
+    rueckzahlungCent r e g = some 0 := by
+  cases r <;> simp_all [rueckzahlungCent]
 
 /-- **Rechtsprechung, BVwG W203 2232967-2:** Heimbeihilfe 735 Euro im Schuljahr, Abbruch mit Ende des
 Wintersemesters (sechs Zehntel nach § 18 Abs 2, also 441 Euro): 294 Euro zurück. -/
@@ -188,9 +196,10 @@ example : rueckzahlungCent .steuerbescheid 100000 120000 = some 0 := by decide
 example : rueckzahlungCent .unwahreAngaben 100000 100000 = some 0 := by decide
 example : rueckzahlungCent .unwahreAngaben 100000 0 = some 100000 := by decide
 example : rueckzahlungCent .unwahreAngaben 100000 60000 = none := by decide
+example : rueckzahlungCent .erschlichen 100000 100000 = some 100000 := by decide
 example : rueckzahlungCent .hoehererUnterhalt 100000 60000 = some 40000 := by decide
 example : (40000 : Nat) ≤ 100000 := hoechstens_das_empfangene .hoehererUnterhalt 100000 60000 _ (by decide)
-example : rueckzahlungCent .unwahreAngaben 5 9 = some 0 := nichts_zurueck_wenn_richtig _ _ _ (by decide)
+example : rueckzahlungCent .unwahreAngaben 5 9 = some 0 := nichts_zurueck_wenn_richtig _ _ _ (by decide) (by decide)
 
 /-! ## Begünstigungen und Zinsen (§ 21 Abs 2 und 3) -/
 
@@ -207,7 +216,8 @@ inductive Einbringung where
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 2 und 3. `neuerAnspruch`: es gibt einen neuen Beihilfenanspruch; `aufrechnungTunlich`: Aufrechnung
-möglich und tunlich. Ohne neuen Anspruch ist eine Aufrechnung nicht möglich (**Lesart**: dann Stundung oder Raten).
+möglich und tunlich. Satz 1 setzt einen neuen Anspruch voraus; ob Satz 2 (Stundung oder Raten) auch ohne ihn gilt,
+sagt der Text nicht (`offen`).
 
 @key 10009531/art2p21/abs2
 @key 10009531/art2p21/abs3/satz1 -/
@@ -216,7 +226,7 @@ def einbringung (erschlichen : Wertung) (neuerAnspruch : Bool) (aufrechnungTunli
   | .ja => .ohneBeguenstigung
   | .offen => .offen
   | .nein =>
-    if !neuerAnspruch then .stundungOderRaten
+    if !neuerAnspruch then .offen
     else match aufrechnungTunlich with
       | .ja => .aufrechnung
       | .nein => .stundungOderRaten
@@ -229,21 +239,21 @@ theorem begünstigung_ohne_erschleichung (e a : Wertung) (n : Bool) :
   cases e <;> cases n <;> cases a <;> simp [einbringung]
 
 example : einbringung .nein true .ja = .aufrechnung ∧ einbringung .nein true .nein = .stundungOderRaten ∧
-    einbringung .nein false .ja = .stundungOderRaten ∧ einbringung .nein true .offen = .offen ∧
+    einbringung .nein false .ja = .offen ∧ einbringung .nein true .offen = .offen ∧
     einbringung .offen false .nein = .offen := by decide
 
 /-- § 21 Abs 3 Satz 2: Zinsen in Cent für volle Jahre ab Erhalt, 4 vH je Jahr, ohne Zinseszins (**Lesart**: „vH“ je
-Jahr, der Text nennt keinen Zeitraum); nur bei Erschleichung, `none`, solange offen ist, ob erschlichen wurde.
+Jahr, der Text nennt keinen Zeitraum); nur bei Erschleichung, `none`, solange offen ist, ob erschlichen wurde, und vor dem ersten vollen Jahr (Teiljahre sind nicht gerechnet).
 
 @key 10009531/art2p21/abs3/satz2 -/
 def zinsenCent (erschlichen : Wertung) (betragCent volleJahre : Nat) : Option Nat :=
   match erschlichen with
-  | .ja => some (betragCent * 4 * volleJahre / 100)
+  | .ja => if volleJahre = 0 then none else some (betragCent * 4 * volleJahre / 100)
   | .nein => some 0
   | .offen => none
 
 example : zinsenCent .ja 100000 3 = some 12000 ∧ zinsenCent .nein 100000 3 = some 0 ∧
-    zinsenCent .ja 100000 0 = some 0 ∧ zinsenCent .offen 100000 3 = none := by decide
+    zinsenCent .ja 100000 0 = none ∧ zinsenCent .offen 100000 3 = none := by decide
 
 /-- § 21 Abs 3 Satz 2: Fälligkeit bei Erschleichung, zwei Wochen nach Rechtskraft, als Paar: rechnerischer Tag und
 Tag nach Verschiebung an freien Tagen (§ 33 Abs 2 AVG); welcher gilt, sagt das Modell nicht (**Lesart**: Zahlungsfrist).

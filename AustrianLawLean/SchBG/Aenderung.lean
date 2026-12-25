@@ -51,7 +51,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Wegfall und später Antrag wirken zusammen (`zehntel_ohne_ereignis`, `zehntel_antrag_und_abbruch`):** Ohne
   Ereignis rechnet das Modell wie `SchBG/Hoehe.lean`; bei spätem Antrag und Abbruch bleiben nur die Monate vom
   Antrag bis zum Ereignis.
-* **Eine nachträglich höhere Unterhaltsleistung ist nicht zu melden (`meldepflichtig_ohne_unterhalt`):** § 19
+* **§ 19 verlangt für eine nachträglich höhere Unterhaltsleistung keine Meldung (`meldepflichtig_ohne_unterhalt`):** § 19
   nennt § 21 Abs 1 Z 3, nicht Z 4. Andere Pflichten, etwa die Wahrheitspflicht des § 15 Abs 4, bleiben unberührt.
 * **Die Erhöhung kann eine Beihilfe nicht senken (`erhoehung_nie_negativ`):** Angerechnet wird höchstens bis null.
 
@@ -89,8 +89,11 @@ open SchBG.Hoehe (Antrag gebuehrendeZehntel)
 
 /-- Was das Einkommen vermindert hat (§ 17 Abs 1). -/
 inductive Ereignisart where
-  /-- Tod, schwere Erkrankung oder Pensionierung (Berentung). -/
+  /-- Tod, schwere Erkrankung oder Pensionierung (Berentung) wegen Krankheit, Unfall oder Erreichung der
+  Altersgrenze. -/
   | todKrankheitPension
+  /-- Pensionierung aus einem anderen Grund. -/
+  | pensionAndererGrund
   /-- Arbeitslosigkeit oder ein gleich schweres, von außen kommendes Ereignis. -/
   | arbeitslosigkeitOderGleichSchwer
   /-- Aufgabe oder Einschränkung der Berufstätigkeit durch den Schüler. -/
@@ -113,9 +116,11 @@ inductive Person where
 
 /-- § 17 Abs 1: Gehört das Ereignis bei dieser Person zu den Anlässen? `offen`, wo der Satz nicht sagt, wen die
 Arbeitslosigkeit oder das gleich schwere Ereignis treffen muss, und die Person weder Elternteil noch Partner ist
-(**Lesart**: bei Eltern und Partnern `ja`). `none` vor dem 9. September 1983 (Stammfassung). -/
+(**Lesart**: bei Eltern und Partnern `ja`). Eine Pensionierung aus anderem Grund ist `offen`: Sie ist kein genannter
+Anlass, kann aber ein gleich schweres, von außen kommendes Ereignis sein. `none` vor dem 1. September 1988 (älteste
+gelesene Fassung). -/
 def anlass (a : Ereignisart) (p : Person) (stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag ⟨1983, 9, 9⟩ then none
+  if Datum.lt stichtag ⟨1988, 9, 1⟩ then none
   else
     let partnerAb2010 := !Datum.lt stichtag ⟨2010, 1, 1⟩
     some <| match a, p with
@@ -123,6 +128,10 @@ def anlass (a : Ereignisart) (p : Person) (stichtag : Datum) : Option Wertung :=
     | .todKrankheitPension, .ehepartner => .ja
     | .todKrankheitPension, .eingetragenerPartner => Wertung.ofBool partnerAb2010
     | .todKrankheitPension, _ => .nein
+    | .pensionAndererGrund, .elternteil => .offen
+    | .pensionAndererGrund, .ehepartner => .offen
+    | .pensionAndererGrund, .eingetragenerPartner => if partnerAb2010 then .offen else .nein
+    | .pensionAndererGrund, _ => .offen
     | .arbeitslosigkeitOderGleichSchwer, .elternteil => .ja
     | .arbeitslosigkeitOderGleichSchwer, .ehepartner => .ja
     | .arbeitslosigkeitOderGleichSchwer, .eingetragenerPartner => if partnerAb2010 then .ja else .offen
@@ -161,6 +170,11 @@ example : erhoehungBeantragbar .todKrankheitPension .elternteil .ja false false 
 example : erhoehungBeantragbar .todKrankheitPension .sonstige .ja true false ⟨2026, 11, 3⟩ = some .nein := by decide
 example : erhoehungBeantragbar .arbeitslosigkeitOderGleichSchwer .sonstige .ja true false ⟨2026, 11, 3⟩ =
     some .offen := by decide
+/-- Pensionierung aus anderem Grund bleibt offen; vor dem 1. September 1988 keine Antwort. -/
+example :
+    erhoehungBeantragbar .pensionAndererGrund .elternteil .ja true false ⟨2026, 11, 3⟩ = some .offen ∧
+    anlass .todKrankheitPension .elternteil ⟨1988, 8, 31⟩ = none ∧
+    anlass .todKrankheitPension .elternteil ⟨1988, 9, 1⟩ = some .ja := by decide
 example : erhoehungBeantragbar .berufsaufgabeSchueler .schueler .offen true false ⟨2026, 11, 3⟩ = some .offen := by
   decide
 /-- Grenze 2010: am 31. Dezember 2009 zählt der eingetragene Partner nicht, am 1. Jänner 2010 schon; Grenze 2013
@@ -367,12 +381,18 @@ inductive Grundlage where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 20: Ist zu mindern? Beide Wege setzen die Bewilligung wegen Aufgabe oder Einschränkung der Berufstätigkeit
-voraus (**Lesart** des Satzbaus), und die Berufstätigkeit muss wieder aufgenommen oder ausgeweitet sein.
+/-- § 20: Ist zu mindern? Die Berufstätigkeit muss wieder aufgenommen oder ausgeweitet sein, und die Beihilfe muss
+auf einer Schätzung oder auf § 17 beruhen. Bei § 17 verlangt der Satz die Bewilligung wegen Aufgabe oder
+Einschränkung der Berufstätigkeit. Ob dieser Zusatz auch für die Schätzung gilt, lässt der Satzbau offen; ohne ihn ist
+die Schätzung darum `offen`.
 
 @key 10009531/art2p20 -/
-def minderungGeboten (g : Grundlage) (wegenBerufsaufgabe wiederBerufstaetig : Bool) : Bool :=
-  g != .andere && wegenBerufsaufgabe && wiederBerufstaetig
+def minderungGeboten (g : Grundlage) (wegenBerufsaufgabe wiederBerufstaetig : Bool) : Wertung :=
+  if !wiederBerufstaetig then .nein
+  else match g with
+    | .andere => .nein
+    | .erhoehung17 => Wertung.ofBool wegenBerufsaufgabe
+    | .schaetzung => if wegenBerufsaufgabe then .ja else .offen
 
 /-- § 20 mit § 17 Abs 2 sinngemäß: Minderung in Cent: je ein Zehntel des Unterschieds zwischen bisheriger und
 entsprechend geminderter Jahresbeihilfe für jeden zählenden Monat nach dem Monat der Wiederaufnahme (**Lesart** von
@@ -389,13 +409,13 @@ theorem minderung_beispiel :
     minderungCent false 2000 1400 6 alleMonate = some 24000 ∧ minderungCent false 1400 2000 6 alleMonate = some 0 ∧
     minderungCent true 2000 1400 6 alleMonate = none := by decide +kernel
 
-/-- **Satz:** Geboten ist die Minderung genau, wenn alle drei Voraussetzungen vorliegen. -/
+/-- **Satz:** Fest steht die Minderung genau, wenn die Grundlage passt und beide Umstände vorliegen. -/
 theorem minderung_gdw (g : Grundlage) (a w : Bool) :
-    minderungGeboten g a w = true ↔ g ≠ .andere ∧ a = true ∧ w = true := by
-  cases g <;> simp [minderungGeboten]
+    minderungGeboten g a w = .ja ↔ g ≠ .andere ∧ a = true ∧ w = true := by
+  cases g <;> cases a <;> cases w <;> simp [minderungGeboten, Wertung.ofBool]
 
-example : minderungGeboten .schaetzung true true = true ∧ minderungGeboten .erhoehung17 true true = true ∧
-    minderungGeboten .andere true true = false ∧ minderungGeboten .schaetzung false true = false ∧
-    minderungGeboten .schaetzung true false = false := by decide
+example : minderungGeboten .schaetzung true true = .ja ∧ minderungGeboten .erhoehung17 true true = .ja ∧
+    minderungGeboten .andere true true = .nein ∧ minderungGeboten .schaetzung false true = .offen ∧
+    minderungGeboten .erhoehung17 false true = .nein ∧ minderungGeboten .schaetzung true false = .nein := by decide
 
 end AustrianLawLean.SchBG.Aenderung

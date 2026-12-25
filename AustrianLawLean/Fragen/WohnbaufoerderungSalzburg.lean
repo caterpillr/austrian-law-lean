@@ -34,20 +34,21 @@ theorem frage_wachsende_familie : Personen.flaecheWachsendeFamilie 3 0 = 100 := 
 
 /-- **Frage:** Ich erziehe allein zwei Kinder. Sind das in Salzburg 90 m²?
     **Antwort:** Offen: § 11 Abs 2 Z 2 gibt Alleinerziehern 80 m² und 10 m² je weiterer „sonstiger“ nahestehender Person; ob ein
-    zweites Kind zählt, sagt der Text nicht (das Modell gibt 80 bis 90 m²). -/
+    zweites Kind zählt, sagt der Text nicht. Förderbar sind also 80 m² sicher und vielleicht 90 m². Vorausgesetzt ist, dass die
+    Kinder die einzigen weiteren Personen im Haushalt sind. -/
 theorem frage_alleinerzieherin : Personen.flaecheAlleinerzieher 2 0 = (80, 90) := by decide
 
 /-! ## Rückzahlung -/
 
 /-- **Frage:** Ich löse meinen Förderungsvertrag für eine Eigentumswohnung nach zehn Jahren auf; der Zuschuss war 30.000 € und
     nicht rückzahlbar. Muss ich alles zurückzahlen?
-    **Antwort:** Nein, anteilig 18.000 € (§ 19 Abs 1 Z 1 lit a; Lesart: Anteil der Restlaufzeit von 180 der 300 Monate an der
-    Gesamtlaufzeit). -/
+    **Antwort:** Nein, anteilig 18.000 €: Es zählt der Teil der Förderungsdauer, der noch offen ist, hier 180 von 300 Monaten
+    (§ 19 Abs 1 Z 1 lit a). Vorausgesetzt ist eine Förderungsdauer von 25 Jahren. -/
 theorem frage_rueckzahlung_eigentum :
     Rueckzahlung.nichtRueckzahlbar true false 3000000 300 120 = (1800000, 1800000) := by decide
 
 /-- **Frage:** Kann man bei einer geförderten Mietwohnanlage mehr zurückzahlen müssen, als man bekommen hat?
-    **Antwort:** Ja: Außerhalb der Eigentumsförderung ist das Eineinhalbfache des anteiligen Betrags zurückzuzahlen, im ersten Monat
+    **Antwort:** Ja, bei einem nicht rückzahlbaren Zuschuss: Außerhalb der Eigentumsförderung ist das Eineinhalbfache des anteiligen Betrags zurückzuzahlen, im ersten Monat
     also 150 % des Zuschusses (§ 19 Abs 1 Z 1 lit b); mit Ausübung der Mietkaufoption entfällt die Vervielfachung. -/
 theorem frage_eineinhalbfach :
     Rueckzahlung.nichtRueckzahlbar false false 3000000 300 0 = (4500000, 4500000) ∧
@@ -61,13 +62,15 @@ theorem frage_eineinhalbfach :
 theorem frage_hausstand : Mietwohnung.hausstandBefristungJahre ⟨2026, 8, 1⟩ = some 5 := by decide
 
 /-- **Frage:** Darf mein Vermieter in einer geförderten Wohnung vier Bruttomonatsmieten Kaution verlangen?
-    **Antwort:** Nein, höchstens drei; erlaubt ist sie, wenn kein Finanzierungsbeitrag nach § 17 WGG eingehoben wird (§ 25 Abs 5; mit
-    Beitrag liest das Modell sie als ausgeschlossen). -/
+    **Antwort:** Nein, höchstens drei; erlaubt ist sie, wenn kein Finanzierungsbeitrag nach § 17 WGG eingehoben wird (§ 25 Abs 5); wird einer
+    eingehoben, verstehen wir die Kaution als ausgeschlossen. Vorausgesetzt ist, dass die Wohnung nach dem Gesetz von 2025
+    gefördert wurde; für ältere Förderungen gilt das frühere Recht. -/
 theorem frage_kaution : Mietwohnung.kautionZulaessig 240000 60000 false = false := by decide
 
 /-- **Frage:** Kann mir trotz Wohnbeihilfe mehr als ein Viertel meines Haushaltseinkommens an Wohnkosten bleiben?
     **Antwort:** Ja: Die höchstens 25 % gelten nur für den Aufwand, der auf die förderbare Fläche entfällt. Bei 600 € Aufwand,
-    80 m² statt 65 m² und 1.500 € Einkommen sind es 187,50 € Beihilfe, selbst bleiben 412,50 € (27,5 %). -/
+    80 m² statt 65 m² und 1.500 € Einkommen sind es 187,50 € Beihilfe, selbst bleiben 412,50 € (27,5 %). Vorausgesetzt ist, dass Ihnen 20 % des Einkommens zumutbar sind (die Verordnung
+    bestimmt den Satz). -/
 theorem frage_eigenanteil :
     Wohnbeihilfe.hoehe ⟨2026, 1, 1⟩ 60000 80 65 0 150000 20 none = some 18750 ∧ 150000 * 25 / 100 < 60000 - 18750 := by
   decide
@@ -75,7 +78,7 @@ theorem frage_eigenanteil :
 /-- **Frage:** Ich habe das Ansuchen um Wohnbeihilfe erst spät gestellt. Bekomme ich sie rückwirkend für ein Jahr?
     **Antwort:** Nein, rückwirkend höchstens sechs Monate, und nur wenn ein unvorhergesehenes oder unabwendbares Ereignis ohne
     Verschulden glaubhaft gemacht wird (§ 34 Abs 1). -/
-theorem frage_rueckwirkend : Wohnbeihilfe.rueckwirkendZulaessig ⟨2025, 9, 1⟩ ⟨2026, 9, 1⟩ .ja = .nein := by decide
+theorem frage_rueckwirkend : Wohnbeihilfe.rueckwirkendZulaessig ⟨2025, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2025, 1, 1⟩ .ja = .nein := by decide
 
 /-! ## Vertrag und Kündigung -/
 
@@ -85,9 +88,10 @@ theorem frage_zusicherung : Vertrag.annahmeRechtzeitig ⟨2026, 3, 2⟩ ⟨2027,
 
 /-- **Frage:** Meine Förderung stammt von 2019. Gelten für die Kündigung die neuen Regeln von 2025?
     **Antwort:** Ja, für die Kündigung (§ 39) sind nach § 50 Abs 1 Z 1 die neuen Bestimmungen anzuwenden (wie auch für einige
-    andere); die Förderungsvoraussetzungen bleiben die alten. -/
+    andere); die Förderungsvoraussetzungen bleiben die alten. Vorausgesetzt ist eine Förderung nach dem
+    Wohnbauförderungsgesetz 2015. -/
 theorem frage_altfall :
-    Vertrag.gilt2025 .kuendigung ⟨2019, 6, 1⟩ = true ∧
-    Vertrag.gilt2025 .foerderungsvoraussetzungen ⟨2019, 6, 1⟩ = false := by decide
+    Vertrag.gilt2025 .kuendigung ⟨2019, 6, 1⟩ false = .ja ∧
+    Vertrag.gilt2025 .foerderungsvoraussetzungen ⟨2019, 6, 1⟩ false = .nein := by decide
 
 end AustrianLawLean.Fragen.WohnbaufoerderungSalzburg

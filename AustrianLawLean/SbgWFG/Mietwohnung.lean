@@ -25,8 +25,9 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 2025 (§ 49 Abs 1), für früher beantragte Förderungen nach § 50 Abs 1 das S.WFG 2015 (mit
-Ausnahmen, `SbgWFG.Vertrag.gilt2025`). §§ 25 und 27 haben seit dem 16. Juli 2026 eine neue Fassung (LGBl Nr 63/2026): Die
-Funktionen nehmen den Tag des Vertrags oder Ansuchens als `stichtag` und geben für die Zeit vor 2025 `none`.
+Ausnahmen, `SbgWFG.Vertrag.gilt2025`). §§ 25 und 27 haben seit dem 16. Juli 2026 eine neue Fassung (LGBl Nr 63/2026): `errichtungFoerderbar`,
+`hausstandBefristungJahre`, `wohnheimFoerderbar` und `sanierungFoerderbar` nehmen den Tag als `stichtag` und geben für die Zeit
+vor 2025 `none`. Die übrigen Funktionen setzen eine Förderung nach dem S.WFG 2025 voraus und prüfen keinen Tag.
 
 ## Rechtsprechung
 
@@ -41,6 +42,10 @@ Abgefragt (25. 12. 2026), siehe `SbgWFG.Personen`: keine Entscheidung zu diesen 
 * **Die Sanierungsfrist von 15 Jahren gilt nicht für barrierefreie Maßnahmen** (`sanierung_15_jahre`).
 
 ## Nicht modelliert
+
+* § 6 Abs 1 (die behördlichen Genehmigungen müssen vorliegen): Ein `ja` von `errichtungFoerderbar`, `wohnheimFoerderbar` und
+  `sanierungFoerderbar` heißt nur, dass die modellierten Voraussetzungen erfüllt sind.
+* § 50 Abs 1 Z 3: Der 31. Mai 2025 war ein Samstag; bei Baubeginn bis Montag, 2. Juni 2025, macht das Modell keine Aussage.
 
 * § 6 Abs 3 (offene Mängel nach dem WGG), § 20 (Baubeginn vor dem Förderungsvertrag), § 29 Abs 1 (Antragsberechtigte, Zustimmung
   bei Reihenhäusern), § 25 Abs 3 Z 2 Satz 2 (Umwandlung nur mit Nachweis der Gemeinschaft), § 51 Abs 2 (höchstens fünfzehn Jahre
@@ -81,10 +86,10 @@ def grundOk (grundeigentum : Bool) (baurechtJahre : Option Nat) (vertrag : Datum
 
 /-- § 23 Abs 1 und 2: Mindestens drei Wohnungen, Grund (Z 1) und die Vermietungspflicht nach § 25 (Z 4). Die Höchstgrenzen
     (Z 2 und 3) sind Wertungen. Vor 2025 und im Fenster des § 50 Abs 1 Z 3 (Ansuchen bis 31. Jänner 2025, Baubeginn bis 31. Mai
-    2025: S.WFG 2015) `none`. Baubeginn vor Vertrag (§ 20) und offene Mängel (§ 6 Abs 3) prüft das Modell nicht. -/
+    2025: S.WFG 2015; wegen des Samstags bis 2. Juni) `none`. Baubeginn vor Vertrag (§ 20) und offene Mängel (§ 6 Abs 3) prüft das Modell nicht. -/
 def errichtungFoerderbar (stichtag baubeginn : Datum) (wohnungen : Nat) (grund vermietungspflicht : Bool)
     (grundkostenInGrenze mietzinsInGrenze : Wertung) : Option Wertung :=
-  if !gilt stichtag || (Datum.le stichtag ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 5, 31⟩) then none
+  if !gilt stichtag || (Datum.le stichtag ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 6, 2⟩) then none
   else some (if wohnungen < 3 || !grund || !vermietungspflicht then .nein
     else Wertung.und grundkostenInGrenze mietzinsInGrenze)
 
@@ -109,7 +114,7 @@ def hausstandBefristungJahre (stichtag : Datum) : Option Nat :=
   if !gilt stichtag then none else some (if Datum.lt stichtag novelle2026 then 4 else 5)
 
 /-- § 25 Abs 3 Z 3: Befristung sonstiger Wohnungen, vom ersten Miettag `beginn` bis zum letzten `letzterTag`. Zehn Jahre (bis
-    zum Vortag des zehnten Jahrestags; Lesart) oder bis zum Ende der Förderung (`foerderungsende`) sind zulässig; kürzer nur mit
+    zum Vortag des zehnten Jahrestags; Lesart, bei Beginn am 29. Februar ist das der 27. Februar) oder bis zum Ende der Förderung (`foerderungsende`) sind zulässig; kürzer nur mit
     Verlangen der Landesregierung zur Erreichung des Förderungszwecks oder in begründeten Ausnahmefällen mit ihrer Zustimmung
     (`ausnahme`); zu anderen längeren Dauern schweigt der Text. -/
 def befristungZulaessig (beginn letzterTag foerderungsende : Datum) (ausnahme : Wertung) : Wertung :=
@@ -151,10 +156,10 @@ inductive Werber where
 
 /-- § 27 Abs 1 und 2 mit § 50 Abs 2: Wer Wohnheime gefördert errichten kann. Vor dem 16. Juli 2026 fehlen sonstige juristische
     Personen des Privatrechts und natürliche Personen. Die 66 Jahre gelten nur für Baurechtsverträge ab 2025 (`vertrag`); für ältere
-    kürzere nennt das Gesetz keine Ersatzdauer (`offen`). -/
-def wohnheimFoerderbar (stichtag : Datum) (w : Werber) (grundeigentum : Bool) (baurechtJahre : Option Nat) (vertrag : Datum) :
+    kürzere nennt das Gesetz keine Ersatzdauer (`offen`). Im Fenster des § 50 Abs 1 Z 3 `none`. -/
+def wohnheimFoerderbar (stichtag baubeginn : Datum) (w : Werber) (grundeigentum : Bool) (baurechtJahre : Option Nat) (vertrag : Datum) :
     Option Wertung :=
-  if !gilt stichtag then none
+  if !gilt stichtag || (Datum.le stichtag ⟨2025, 1, 31⟩ && Datum.le baubeginn ⟨2025, 6, 2⟩) then none
   else
     let werber := match w with
       | .sonstigeJuristischePerson | .natuerlichePerson => !Datum.lt stichtag novelle2026
@@ -212,14 +217,19 @@ theorem hausstand_fassungen :
 /-- § 27 mit § 50 Abs 2: Natürliche und andere juristische Personen ab 16. Juli 2026; Baurecht unter 66 Jahren bei Verträgen ab 2025
     nein, bei älteren offen. -/
 theorem wohnheim_fassungen :
-    wohnheimFoerderbar ⟨2026, 7, 15⟩ .natuerlichePerson true none ⟨2026, 1, 1⟩ = some .nein ∧
-    wohnheimFoerderbar ⟨2026, 7, 16⟩ .natuerlichePerson true none ⟨2026, 1, 1⟩ = some .ja ∧
-    wohnheimFoerderbar ⟨2026, 7, 15⟩ .sonstigeJuristischePerson true none ⟨2026, 1, 1⟩ = some .nein ∧
-    wohnheimFoerderbar ⟨2026, 7, 15⟩ .bautraeger false (some 66) ⟨2026, 1, 1⟩ = some .ja ∧
-    wohnheimFoerderbar ⟨2026, 7, 15⟩ .gemeinde false (some 65) ⟨2025, 1, 1⟩ = some .nein ∧
-    wohnheimFoerderbar ⟨2026, 7, 15⟩ .gemeinde false (some 50) ⟨2024, 12, 31⟩ = some .offen ∧
-    wohnheimFoerderbar ⟨2026, 7, 15⟩ .gemeinde false none ⟨2024, 1, 1⟩ = some .nein ∧
-    wohnheimFoerderbar ⟨2024, 1, 1⟩ .gemeinde true none ⟨2024, 1, 1⟩ = none := by decide
+    wohnheimFoerderbar ⟨2026, 7, 15⟩ ⟨2026, 8, 1⟩ .natuerlichePerson true none ⟨2026, 1, 1⟩ = some .nein ∧
+    wohnheimFoerderbar ⟨2026, 7, 16⟩ ⟨2026, 8, 1⟩ .natuerlichePerson true none ⟨2026, 1, 1⟩ = some .ja ∧
+    wohnheimFoerderbar ⟨2026, 7, 15⟩ ⟨2026, 8, 1⟩ .sonstigeJuristischePerson true none ⟨2026, 1, 1⟩ = some .nein ∧
+    wohnheimFoerderbar ⟨2026, 7, 15⟩ ⟨2026, 8, 1⟩ .bautraeger false (some 66) ⟨2026, 1, 1⟩ = some .ja ∧
+    wohnheimFoerderbar ⟨2026, 7, 15⟩ ⟨2026, 8, 1⟩ .gemeinde false (some 65) ⟨2025, 1, 1⟩ = some .nein ∧
+    wohnheimFoerderbar ⟨2026, 7, 15⟩ ⟨2026, 8, 1⟩ .gemeinde false (some 50) ⟨2024, 12, 31⟩ = some .offen ∧
+    wohnheimFoerderbar ⟨2026, 7, 15⟩ ⟨2026, 8, 1⟩ .gemeinde false none ⟨2024, 1, 1⟩ = some .nein ∧
+    wohnheimFoerderbar ⟨2024, 1, 1⟩ ⟨2026, 8, 1⟩ .gemeinde true none ⟨2024, 1, 1⟩ = none := by decide
+
+/-- § 50 Abs 1 Z 3: Ansuchen im Jänner 2025 und Baubeginn im März 2025: keine Aussage. -/
+theorem wohnheim_uebergang :
+    wohnheimFoerderbar ⟨2025, 1, 15⟩ ⟨2025, 3, 1⟩ .bautraeger true none ⟨2024, 1, 1⟩ = none ∧
+    wohnheimFoerderbar ⟨2025, 1, 15⟩ ⟨2025, 6, 3⟩ .bautraeger true none ⟨2024, 1, 1⟩ = some .ja := by decide
 
 /-- § 23 Abs 2 Z 1 mit § 50 Abs 2: 66 Jahre; bei Verträgen vor 2025 genügen 40. -/
 theorem baurecht_uebergang :
@@ -229,7 +239,7 @@ theorem baurecht_uebergang :
 
 /-- § 23 Abs 1: Zwei Wohnungen reichen nicht, auch bei sonst offenen Grenzen. -/
 theorem drei_wohnungen (s b : Datum) (g v : Bool) (k m : Wertung) (h : gilt s = true)
-    (h3 : (Datum.le s ⟨2025, 1, 31⟩ && Datum.le b ⟨2025, 5, 31⟩) = false) :
+    (h3 : (Datum.le s ⟨2025, 1, 31⟩ && Datum.le b ⟨2025, 6, 2⟩) = false) :
     errichtungFoerderbar s b 2 g v k m = some .nein := by
   unfold errichtungFoerderbar
   simp [h, h3]
@@ -243,7 +253,8 @@ theorem errichtung_beispiele :
     errichtungFoerderbar ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ 3 true false .ja .ja = some .nein ∧
     errichtungFoerderbar ⟨2024, 1, 1⟩ ⟨2026, 3, 1⟩ 3 true true .ja .ja = none ∧
     errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 5, 31⟩ 3 true true .ja .ja = none ∧
-    errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 6, 1⟩ 3 true true .ja .ja = some .ja ∧
+    errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 6, 2⟩ 3 true true .ja .ja = none ∧
+    errichtungFoerderbar ⟨2025, 1, 31⟩ ⟨2025, 6, 3⟩ 3 true true .ja .ja = some .ja ∧
     errichtungFoerderbar ⟨2025, 2, 1⟩ ⟨2025, 5, 1⟩ 3 true true .ja .ja = some .ja := by decide
 
 /-- § 25 Abs 2: Begünstigte ja, andere nein, Nahestehende auch dann nein, wenn sie begünstigt sind. -/
