@@ -38,6 +38,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu § 37f (Justiz, VwGH, 
 
 ## Nicht modelliert
 
+* @nicht-modelliert p37f/abs5: Bei einem Einkaufskartell gelten Abs 1 bis 4 sinngemäß für Lieferanten. Dieselben Funktionen gelten dann mit vertauschten Rollen; den Preisschaden rechnet `preisschadenCent` für beide Seiten.
 * Wie die Höhe von Aufschlag und Weitergabe geschätzt wird (§ 273 ZPO).
 
 Keine Rechtsauskunft. Siehe README.
@@ -64,8 +65,7 @@ inductive Seite where
   | einkauf
   deriving DecidableEq, Repr
 
-/-- § 37f Abs 1 und 5: Der Schaden aus dem Preis allein. `tatsaechlich`: der vereinbarte Preis, `wettbewerb`: der Preis ohne den Verstoß, beide in Cent.
-    * @key p37f/abs5 -/
+/-- § 37f Abs 1 und 5: Der Schaden aus dem Preis allein, für beide Seiten des Markts. `tatsaechlich`: der vereinbarte Preis, `wettbewerb`: der Preis ohne den Verstoß, beide in Cent. -/
 def preisschadenCent (s : Seite) (tatsaechlich wettbewerb : Nat) : Nat :=
   match s with
   | .verkauf => tatsaechlich - wettbewerb
@@ -119,20 +119,20 @@ def streitverkuendung (klaeger empfaenger : Abnehmer) : Ausgang :=
   | .offen, _ | _, .offen => .offen
   | _, _ => .nichtGeregelt
 
-/-- § 37f Abs 4 Schlussteil: Ist der Abnehmer, dem der Streit verkündet wurde, an die rechtskräftige Entscheidung über die Weitergabe gebunden? `rechtzeitig`: Der Streit wurde ihm rechtzeitig verkündet. `nurVermutung`: Das Gericht hat die Weitergabe nur wegen der Vermutung des Abs 3 angenommen.
+/-- § 37f Abs 4 Schlussteil: Ist der Abnehmer, dem der Streit verkündet wurde, an die rechtskräftige Entscheidung über die Weitergabe gebunden? `rechtzeitig`: Der Streit wurde ihm rechtzeitig verkündet. `nurVermutung`: Das Gericht hat die Weitergabe nur wegen der Vermutung des Abs 3 angenommen; die gibt es nur, wenn ein mittelbarer Abnehmer klagt.
     * @key p37f/abs4/satz1, p37f/abs4/s1 -/
 def gebunden (klaeger empfaenger : Abnehmer) (rechtzeitig : Wertung) (rechtskraeftig nurVermutung : Bool) : Ausgang :=
   match streitverkuendung klaeger empfaenger with
   | .besteht => match rechtzeitig, rechtskraeftig with
     | .nein, _ | _, false => .nichtGeregelt
     | .offen, true => .offen
-    | .ja, true => if nurVermutung then .offen else .besteht
+    | .ja, true => if nurVermutung && klaeger = .mittelbar then .offen else .besteht
   | a => a
 
-/-- Klagt der Händler, kann das Kartellmitglied dessen Kunden den Streit verkünden. Der Kunde ist dann an das Urteil gebunden, wenn das rechtzeitig war. Wurde die Weitergabe nur vermutet, ist die Bindung offen. -/
+/-- Klagt der Händler, kann das Kartellmitglied dessen Kunden den Streit verkünden. Der Kunde ist dann an das Urteil gebunden, wenn das rechtzeitig war. Klagt der Kunde und wurde die Weitergabe nur vermutet, ist offen, ob das den Händler bindet. -/
 theorem kartg_streitverkuendung_bindung :
     streitverkuendung .unmittelbar .mittelbar = .besteht ∧ streitverkuendung .mittelbar .unmittelbar = .besteht ∧ streitverkuendung .mittelbar .mittelbar = .nichtGeregelt ∧ streitverkuendung .unmittelbar .unmittelbar = .nichtGeregelt ∧ streitverkuendung .unmittelbar .keiner = .nichtGeregelt ∧ streitverkuendung .offen .mittelbar = .offen ∧ streitverkuendung .unmittelbar .offen = .offen ∧
-    gebunden .unmittelbar .mittelbar .ja true false = .besteht ∧ gebunden .unmittelbar .mittelbar .nein true false = .nichtGeregelt ∧ gebunden .unmittelbar .mittelbar .ja false false = .nichtGeregelt ∧ gebunden .unmittelbar .mittelbar .offen true false = .offen ∧ gebunden .mittelbar .unmittelbar .ja true true = .offen ∧ gebunden .mittelbar .mittelbar .ja true false = .nichtGeregelt := by
+    gebunden .unmittelbar .mittelbar .ja true false = .besteht ∧ gebunden .unmittelbar .mittelbar .nein true false = .nichtGeregelt ∧ gebunden .unmittelbar .mittelbar .ja false false = .nichtGeregelt ∧ gebunden .unmittelbar .mittelbar .offen true false = .offen ∧ gebunden .mittelbar .unmittelbar .ja true true = .offen ∧ gebunden .mittelbar .unmittelbar .ja true false = .besteht ∧ gebunden .unmittelbar .mittelbar .ja true true = .besteht ∧ gebunden .mittelbar .mittelbar .ja true false = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.KartG.Schadensueberwaelzung

@@ -1,3 +1,4 @@
+import AustrianLawLean.AHG.Haftung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.ZPO.UebergangRegel
 
@@ -39,10 +40,11 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 50 bis 57 (Justiz
 
 ## Auslegung
 
-* **§ 50 Z 5:** In Verfahren von 1. März 2013 bis 30. April 2017 zählt nach 16 Ok 7/14m auch ein Rekurs gegen den Hausdurchsuchungsbefehl. In Verfahren ab 1. Mai 2017 zählt nur noch der Widerspruch gegen die Einsicht oder Beschlagnahme. Ohne ihn gibt es auch keine Gebühr als sonstiges Verfahren; die Erläuterungen wollten diesen Fall gebührenfrei stellen.
+* **§ 50 Z 5:** In Verfahren von 1. März 2013 bis 30. April 2017 zählt nach 16 Ok 7/14m auch ein Rekurs gegen den Hausdurchsuchungsbefehl. In Verfahren ab 1. Mai 2017 zählt nur noch der Widerspruch gegen die Einsicht oder Beschlagnahme. Ohne ihn gibt es auch keine Gebühr als sonstiges Verfahren; das folgt aus dem Wortlaut und daraus, dass die Erläuterungen die Gebühr „auf Widerspruchsverfahren“ einschränken wollten. Den Fall, dass jemand nur Rekurs erhebt, nennen sie nicht eigens.
 * **§ 50 Z 6:** Seit 1. März 2013 fallen Verfahren über geänderte Auflagen (§ 12 Abs 3) nach dem Wortlaut unter die sonstigen Verfahren. Eine Entscheidung dazu ist nicht bekannt.
-* **§ 52 Abs 1:** Dass bei Feststellungen nach § 28 Abs 2 der Antragsteller zahlt, steht seit 10. September 2021 im Gesetz. Nach den Erläuterungen hat die Rechtsprechung das schon vorher so gesehen.
+* **§ 52 Abs 1:** Dass bei Feststellungen nach § 28 Abs 2 der Antragsteller zahlt, steht seit 10. September 2021 im Gesetz. Davor teilte § 52 Abs 2 auch diese Gebühr „nach Maßgabe des Verfahrenserfolgs“ auf. Das Modell lässt trotzdem auch für diese Zeit den Antragsteller zahlen, weil die Rechtsprechung das nach den Erläuterungen schon vorher so gesehen hat; eine Entscheidung nennen sie nicht.
 * **§ 54 Satz 2:** Fällt das Ende der zwei Jahre auf einen freien Tag, ist nicht geklärt, ob ein Antrag am nächsten Werktag noch reicht (`offen`). In Verfahren vor dem 1. Mai 2017 ist `offen`, ob ein ruhendes Verfahren abgerechnet werden konnte.
+* **§ 54 Satz 2 im Frühjahr 2020:** Liefen die zwei Jahre damals, enden sie später. Nach § 2 des 1. COVID-19-Justiz-Begleitgesetzes (`NOR40221458`) zählen die Tage vom 22. März bis 30. April 2020 nicht mit, wenn bei Gericht ein Antrag zu stellen ist. Sieht man die Frist als verfahrensrechtlich an, begann sie nach § 1 (`NOR40222702`) sogar neu und endete erst am 2. Mai 2022. Dazwischen ist es `offen`.
 * **Fortsetzung nach der Abrechnung:** Nach den Erläuterungen ist eine schon festgesetzte Gebühr bei der späteren zu berücksichtigen.
 
 ## Zeitlicher Bereich
@@ -59,7 +61,7 @@ Abfrage am 25. Dezember 2026 nach Norm und im Volltext zu §§ 50 bis 57 (Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 50 bis 57 KartG, OGH RS0130274, RS0130275, RS0123284, RS0130061, RS0123672, RS0123279, RS0127778, 16 Ok 1/19m (Rahmengebühren beim Kartellgericht, Zahlungspflicht nach Erfolg, gemeinsame Haftung, Festsetzung) | `kartg_gebuehr_hoechstbetrag`, `kartg_gebuehr_frueher`, `kartg_gebuehr_hausdurchsuchung`, `kartg_gebuehr_mehrere_verstoesse`, `kartg_gebuehr_keine_weiteren`, `kartg_gebuehr_wer_zahlt`, `kartg_gebuehr_amtspartei`, `kartg_gebuehr_gemeinsam`, `kartg_gebuehr_ruhen`
+-- Modultabelle: §§ 50 bis 57 KartG, OGH RS0130274, RS0130275, RS0123284, RS0130061, RS0123672, RS0123279, RS0127778, 16 Ok 1/19m (Rahmengebühren beim Kartellgericht, Zahlungspflicht nach Erfolg, gemeinsame Haftung, Festsetzung) | `kartg_gebuehr_hoechstbetrag`, `kartg_gebuehr_frueher`, `kartg_gebuehr_hausdurchsuchung`, `kartg_gebuehr_mehrere_verstoesse`, `kartg_gebuehr_keine_weiteren`, `kartg_gebuehr_wer_zahlt`, `kartg_gebuehr_zahlung_hoechstens`, `kartg_gebuehr_amtspartei`, `kartg_gebuehr_gemeinsam`, `kartg_gebuehr_ruhen`, `kartg_gebuehr_ruhen_fruehjahr_2020`
 
 namespace AustrianLawLean.KartG.Gerichtsgebuehren
 
@@ -159,6 +161,21 @@ theorem kartg_gebuehr_keine_weiteren :
 
 /-! ## Wer zahlt (§§ 52, 53 und 55) -/
 
+/-- Worum es bei der Zahlung geht. -/
+inductive Posten where
+  /-- Die Rahmengebühr. `antrag`: Tag des Antrags, mit dem das Verfahren begann. `verstoesse`: Zahl der Verstöße ohne inneren Zusammenhang, sonst 1. -/
+  | gebuehr (antrag : KalenderTag) (verstoesse : Nat)
+  /-- Übrige Kosten des Gerichts, zum Beispiel für Sachverständige (§ 55). -/
+  | barauslagen
+  deriving DecidableEq, Repr
+
+/-- Kann dieser Posten im Verfahren so hoch sein? Die Gebühr hat einen Höchstbetrag (§ 50), die übrigen Kosten nicht. -/
+def Posten.moeglich (p : Posten) (v : Verfahren) (betragCent : Nat) : Bool := match p with
+  | .barauslagen => true
+  | .gebuehr antrag verstoesse => match v.hoechstbetragMehrere antrag verstoesse with
+    | some h => decide (betragCent ≤ h)
+    | none => false
+
 /-- Was jeder Beteiligte zahlt, in Cent. Was fehlt, trägt der Bund. -/
 structure Zahlung where
   /-- Wer den Zusammenschluss angemeldet hat. -/
@@ -167,10 +184,10 @@ structure Zahlung where
   gegner : Nat
   deriving DecidableEq, Repr
 
-/-- §§ 52 und 55: Wer zahlt die Gebühr und die übrigen Kosten des Gerichts, zum Beispiel für Sachverständige? `gewonnen` von `gesamt` Teilen ist der Erfolg des Antragstellers. `antragstellerAmtspartei`: Den Antrag hat die Bundeswettbewerbsbehörde oder der Bundeskartellanwalt gestellt. `none`: Die Teile sind unmöglich.
+/-- §§ 52 und 55: Wer zahlt die Gebühr und die übrigen Kosten des Gerichts, zum Beispiel für Sachverständige? `gewonnen` von `gesamt` Teilen ist der Erfolg des Antragstellers. `antragstellerAmtspartei`: Den Antrag hat die Bundeswettbewerbsbehörde oder der Bundeskartellanwalt gestellt. `none`: Die Teile sind unmöglich, oder die Gebühr ist höher als der Höchstbetrag.
     * @key p52/abs1, p52/abs2, p52/abs3, p55/t1 -/
-def Verfahren.zahlung (v : Verfahren) (betragCent gewonnen gesamt : Nat) (antragstellerAmtspartei : Bool) : Option Zahlung :=
-  if gesamt == 0 || decide (gesamt < gewonnen) then none else
+def Verfahren.zahlung (v : Verfahren) (p : Posten) (betragCent gewonnen gesamt : Nat) (antragstellerAmtspartei : Bool) : Option Zahlung :=
+  if gesamt == 0 || decide (gesamt < gewonnen) || !p.moeglich v betragCent then none else
   let befreit (cent : Nat) : Nat := if antragstellerAmtspartei then 0 else cent
   some (match v with
   | .zusammenschluss => ⟨betragCent, 0, 0⟩
@@ -179,14 +196,20 @@ def Verfahren.zahlung (v : Verfahren) (betragCent gewonnen gesamt : Nat) (antrag
 
 /-- Setzt das Gericht 12.000 Euro fest, zahlt sie der Verlierer; bei halbem Erfolg zahlt jeder 6.000 Euro. Für eine Feststellung nach § 28 Abs 2 zahlt der Antragsteller auch, wenn er recht bekommt. Bei einem Zusammenschluss zahlt der Anmelder, egal wie die Prüfung ausgeht. -/
 theorem kartg_gebuehr_wer_zahlt :
-    Verfahren.verstoss.zahlung 1200000 1 1 false = some ⟨0, 0, 1200000⟩ ∧ Verfahren.verstoss.zahlung 1200000 0 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.verstoss.zahlung 1200000 1 2 false = some ⟨0, 600000, 600000⟩ ∧ Verfahren.verstoss.zahlung 1200000 3 4 false = some ⟨0, 300000, 900000⟩ ∧
-    Verfahren.feststellung.zahlung 1200000 1 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.zusammenschluss.zahlung 1200000 0 1 true = some ⟨1200000, 0, 0⟩ ∧ Verfahren.zusammenschluss.zahlung 1200000 1 1 true = some ⟨1200000, 0, 0⟩ ∧
-    Verfahren.verstoss.zahlung 1200000 2 1 false = none ∧ Verfahren.verstoss.zahlung 1200000 0 0 false = none := by
+    Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 1 false = some ⟨0, 0, 1200000⟩ ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 0 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 2 false = some ⟨0, 600000, 600000⟩ ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 3 4 false = some ⟨0, 300000, 900000⟩ ∧
+    Verfahren.feststellung.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.zusammenschluss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 0 1 true = some ⟨1200000, 0, 0⟩ ∧ Verfahren.zusammenschluss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 1 true = some ⟨1200000, 0, 0⟩ ∧
+    Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 2 1 false = none ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 0 0 false = none := by
   decide
 
 /-- Verliert die Bundeswettbewerbsbehörde, zahlt niemand: Die Kosten bleiben beim Bund. Gewinnt sie, zahlt der Gegner. -/
 theorem kartg_gebuehr_amtspartei :
-    (Verfahren.geldbusse false).zahlung 1200000 0 1 true = some ⟨0, 0, 0⟩ ∧ (Verfahren.geldbusse false).zahlung 1200000 1 1 true = some ⟨0, 0, 1200000⟩ ∧ (Verfahren.geldbusse false).zahlung 1200000 1 4 true = some ⟨0, 0, 300000⟩ ∧ Verfahren.feststellung.zahlung 1200000 1 1 true = some ⟨0, 0, 0⟩ := by
+    (Verfahren.geldbusse false).zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 0 1 true = some ⟨0, 0, 0⟩ ∧ (Verfahren.geldbusse false).zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 1 true = some ⟨0, 0, 1200000⟩ ∧ (Verfahren.geldbusse false).zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 4 true = some ⟨0, 0, 300000⟩ ∧ Verfahren.feststellung.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 1 true = some ⟨0, 0, 0⟩ := by
+  decide
+
+/-- Mehr als den Höchstbetrag muss niemand als Gebühr zahlen, und bei einem Verfahren nach § 28a gar nichts. Die Kosten für Sachverständige können höher sein. -/
+theorem kartg_gebuehr_zahlung_hoechstens :
+    Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 3400000 1 1 false = some ⟨0, 0, 3400000⟩ ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 3400001 1 1 false = none ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 2) 3400001 1 1 false = some ⟨0, 0, 3400001⟩ ∧
+    Verfahren.digitalerMarkt.zahlung (.gebuehr (kt 2026 3 2) 1) 1 1 1 false = none ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2005 12 31) 1) 1 1 1 false = none ∧ Verfahren.digitalerMarkt.zahlung .barauslagen 5000000 1 1 false = some ⟨0, 0, 5000000⟩ := by
   decide
 
 /-- § 53: Wie viel kann der Bund noch von jedem Einzelnen verlangen, wenn mehrere denselben Betrag schulden? `schonGezahltCent`: was einer oder mehrere von ihnen schon gezahlt haben.
@@ -217,7 +240,10 @@ def Stand.gebuehrFestsetzbar (s : Stand) (k : Fristkalender) (antrag heute : Kal
   | .ruht seit fortsetzungsantrag =>
     if antrag.val.lt (kt 2017 5 1).val then .offen else
     let ende := (seit.val.plusJahre 2).toTag
-    let spaetestens := AussStrG.Fristen.monatsfrist23 k seit.val 24
+    let zweiJahre := AussStrG.Fristen.monatsfrist23 k seit.val 24
+    let imFruehjahr := decide (seit.val.toTag ≤ AHG.Haftung.covidBis) && decide (AHG.Haftung.covidVon ≤ zweiJahre)
+    let spaetestens := if imFruehjahr then AussStrG.Fristen.monatsfrist23 k (kt 2020 5 1).val 24 else zweiJahre
+    let ende := ende + AHG.Haftung.covidTage .zivilrecht k false false seit.val.toTag ende
     let gestellt := match fortsetzungsantrag with
       | some a => if a.val.toTag ≤ heute.val.toTag then some a.val.toTag else none
       | none => none
@@ -233,6 +259,12 @@ theorem kartg_gebuehr_ruhen :
     (Stand.ruht (kt 2024 3 7) none).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 9) = .offen ∧ (Stand.ruht (kt 2024 3 7) none).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 10) = .besteht ∧
     (Stand.ruht (kt 2024 3 7) (some (kt 2026 3 9))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 6 1) = .offen ∧
     (Stand.ruht (kt 2024 3 4) (some (kt 2026 3 4))).gebuehrFestsetzbar (argKalender .nein) (kt 2023 5 8) (kt 2026 3 3) = .ausgeschlossen ∧ (Stand.ruht (kt 2017 6 6) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 4 30) (kt 2020 3 9) = .offen ∧ (Stand.ruht (kt 2017 6 6) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 1) (kt 2020 3 9) = .besteht := by
+  decide +kernel
+
+/-- Ruhte das Verfahren seit 4. Juni 2018, liefen die zwei Jahre im Frühjahr 2020. Sie endeten frühestens am 14. Juli 2020, nach der anderen Lesart erst am 2. Mai 2022. -/
+theorem kartg_gebuehr_ruhen_fruehjahr_2020 :
+    (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 7 14) = .ausgeschlossen ∧ (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 7 15) = .offen ∧ (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 2) = .offen ∧ (Stand.ruht (kt 2018 6 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 3) = .besteht ∧
+    (Stand.ruht (kt 2018 3 20) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2020 3 23) = .besteht ∧ (Stand.ruht (kt 2020 4 30) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 2) = .offen ∧ (Stand.ruht (kt 2020 5 4) none).gebuehrFestsetzbar (argKalender .nein) (kt 2017 5 8) (kt 2022 5 5) = .besteht := by
   decide +kernel
 
 end AustrianLawLean.KartG.Gerichtsgebuehren

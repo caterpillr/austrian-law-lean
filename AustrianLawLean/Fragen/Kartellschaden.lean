@@ -32,7 +32,7 @@ theorem frage_kartell_schaden_beweisen :
 
 open KartG.SchadenVergleichVerjaehrung ZPO.UebergangRegel Grundlagen.Fristende in
 /-- **Frage:** Sie haben am 4. Mai 2020 wegen eines Kartells zu viel gezahlt. Das Kartell endete am 30. September 2022, am 10. Februar 2023 haben Sie alles darüber erfahren. Können Sie noch im Jahr 2028 klagen?
-    **Antwort:** Zum Teil. Sie haben fünf Jahre ab dem Tag, an dem Sie alles wussten, also bis 10. Februar 2028. Lief dazwischen ein Verfahren der Wettbewerbsbehörde bis 26. Mai 2027, können Sie jedenfalls bis 26. Mai 2028 klagen. Ob danach noch Zeit bleibt, ist nicht geklärt. (§ 37h KartG) -/
+    **Antwort:** Ja, sicher bis 10. Februar 2028. Sie haben fünf Jahre ab dem Tag, an dem Sie alles wussten. Lief dazwischen ein Verfahren der Wettbewerbsbehörde bis 26. Mai 2027, können Sie jedenfalls bis 26. Mai 2028 klagen. Ob danach noch Zeit bleibt, ist nicht geklärt. (§ 37h KartG) -/
 theorem frage_kartell_verjaehrung :
     let f : Fall := ⟨kt 2020 5 4, some (kt 2023 2 10), some (kt 2022 9 30), false, []⟩
     let v : Fall := { f with hemmungen := [⟨.behoerdenverfahren, kt 2024 6 3, some (kt 2027 5 26)⟩] }
@@ -40,10 +40,10 @@ theorem frage_kartell_verjaehrung :
   decide +kernel
 
 open KartG.SchadenVergleichVerjaehrung ZPO.UebergangRegel in
-/-- **Frage:** Ihr Schaden aus einem Kartell beträgt 20.000 Euro. Ein Beteiligter, der die Hälfte zu verantworten hat, bietet Ihnen 8.000 Euro als Vergleich. Können Sie die übrigen 12.000 Euro von den anderen verlangen?
+/-- **Frage:** Im Mai 2024 haben Sie wegen eines Kartells 20.000 Euro Schaden erlitten. Ein Beteiligter, der die Hälfte zu verantworten hat, bietet Ihnen 8.000 Euro als Vergleich. Können Sie die übrigen 12.000 Euro von den anderen verlangen?
     **Antwort:** Nein, nur 10.000 Euro. Nach dem Vergleich zählt nicht, wie viel er zahlt, sondern wie viel er zu verantworten hat. Zahlen die anderen nicht, muss er bis zu diesen 10.000 Euro einspringen, außer der Vergleich schließt das aus. (§ 37g Abs 1 und 2 KartG) -/
 theorem frage_kartell_vergleich :
-    restanspruchCent (kt 2024 5 6) 2000000 50 = some 1000000 ∧ ausfallCent 1000000 1000000 false = 1000000 ∧ ausfallCent 1000000 0 false = 0 ∧ ausfallCent 1000000 1000000 true = 0 := by
+    restanspruchCent (kt 2024 5 6) 2000000 50 = some 1000000 ∧ ausfallCent (kt 2024 5 6) 1000000 1000000 false = some 1000000 ∧ ausfallCent (kt 2024 5 6) 1000000 0 false = some 0 ∧ ausfallCent (kt 2024 5 6) 1000000 1000000 true = some 0 := by
   decide
 
 /-! ## Beweise und Akteneinsicht -/
@@ -58,7 +58,7 @@ theorem frage_kartell_preislisten :
 
 open KartG.Gerichtsverfahren ZPO.UebergangRegel in
 /-- **Frage:** Das Kartellgericht hat gegen Ihren Lieferanten eine Geldbuße verhängt. Sie waren nicht Partei. Dürfen Sie in den Akt sehen, um Ihre Klage vorzubereiten?
-    **Antwort:** Nein, außer alle Parteien stimmen zu. Ohne Zustimmung geht es nur, wenn Sie darlegen, dass Sie sonst praktisch keinen Ersatz bekämen, und Ihre Interessen überwiegen. Daran scheiterten Geschädigte in mehreren Entscheidungen, weil ihnen die veröffentlichte Entscheidung für eine Klage reichte. Kronzeugenerklärungen sehen Sie auch mit Zustimmung nicht. (§ 39 Abs 2 KartG, OGH 16 Ok 1/24v) -/
+    **Antwort:** Zum Teil. Sie bekommen Einsicht, wenn alle Parteien zustimmen, ohne Zustimmung nur, wenn Sie darlegen, dass Sie sonst praktisch keinen Ersatz bekämen, und Ihre Interessen überwiegen. Daran scheiterten Geschädigte in mehreren Entscheidungen, weil ihnen die veröffentlichte Entscheidung für eine Klage reichte. Kronzeugenerklärungen sehen Sie auch mit Zustimmung nicht. (§ 39 Abs 2 KartG, OGH 16 Ok 1/24v) -/
 theorem frage_kartellakt_einsehen :
     akteneinsicht (.aussenstehend false .ja .nein .ja) false (kt 2026 3 2) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend true .ja .nein .ja) false (kt 2026 3 2) = .besteht ∧ akteneinsicht (.aussenstehend false .ja .ja .ja) false (kt 2026 3 2) = .besteht ∧
     akteneinsicht (.aussenstehend false .ja .ja .nein) false (kt 2026 3 2) = .ausgeschlossen ∧ akteneinsicht (.aussenstehend true .ja .ja .ja) true (kt 2026 3 2) = .ausgeschlossen := by
@@ -71,7 +71,7 @@ open KartG.Gerichtsverfahren KartG.Gerichtsgebuehren ZPO.UebergangRegel in
     **Antwort:** Nein, außer Sie haben das Verfahren mutwillig geführt. Sie zahlen aber die Gerichtsgebühr von höchstens 34.000 Euro; bei einem Teilerfolg nur einen Teil. Auch die Kosten des Gerichts, zum Beispiel für Sachverständige, treffen den Verlierer. (§§ 41, 50, 52 und 55 KartG) -/
 theorem frage_kartellgericht_kosten :
     vertretungskosten .abstellung .nein = .ausgeschlossen ∧ vertretungskosten .abstellung .ja = .besteht ∧ Verfahren.verstoss.hoechstgebuehrCent (kt 2026 3 2) = some 3400000 ∧
-    Verfahren.verstoss.zahlung 1200000 0 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.verstoss.zahlung 1200000 1 2 false = some ⟨0, 600000, 600000⟩ := by
+    Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 0 1 false = some ⟨0, 1200000, 0⟩ ∧ Verfahren.verstoss.zahlung (.gebuehr (kt 2026 3 2) 1) 1200000 1 2 false = some ⟨0, 600000, 600000⟩ ∧ Verfahren.verstoss.zahlung .barauslagen 5000000 0 1 false = some ⟨0, 5000000, 0⟩ := by
   decide
 
 open KartG.Gerichtsverfahren ZPO.UebergangRegel Grundlagen.Fristende in
