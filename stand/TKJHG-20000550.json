@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/TKJHG/JungeErwachsene.lean"
+        "AustrianLawLean/TKJHG/JungeErwachsene.lean",
+        "AustrianLawLean/TKJHG/Pflege.lean"
       ]
     },
     {
@@ -60,6 +61,217 @@
       "hash_stand": "2026-12-24",
       "dateien": [
         "AustrianLawLean/TKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40045534",
+      "hash": "sha256:5feeafd133f27929eb614aa2d3661e78ad0485792e465b988963b3ea0866a109",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "LTI40045556",
+      "hash": "sha256:7e6a4a25f5bcac849a9950914f8a094d85457dcdd6d10f41a8d58554421349fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40052701",
+      "hash": "sha256:2e1b6000395d535efda27fadfb6f6c4f0d2dad17ae7cdbd87ea46d150e890eb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40045538",
+      "hash": "sha256:30e40024924fc63ffe5a1c4fa94c48d631d00fba86aaf111c567c42c291fc001",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40045540",
+      "hash": "sha256:c1069f580e0ba671a60fb3e0fd6d91811fe3a274999feb55d8dff29907697563",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22c",
+      "dokumentnummer": "LTI40045559",
+      "hash": "sha256:17def1acf216258c106bfbca57732e1f0613a651c2660f6686f6fc36b03cd2c1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40038087",
+      "hash": "sha256:30d1d43a554269de17ad069043ba09157c8cf20916dbe0caefa88fc1355620b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40045544",
+      "hash": "sha256:ad643475e06955581635ae989c2c9daa4947b0861ed59654be96eaf6ebac7317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflege.lean",
+        "AustrianLawLean/TKJHG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40035496",
+      "hash": "sha256:e8f23e0fd7328fb46b5efc898ab2cc9c1cf3e50a5b6b14519d16435b631ae116",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40052702",
+      "hash": "sha256:43d20efa889759febbb52657a1e5aee6f84ba905b8616dc122d4e5ee5dab5804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Auskunft.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40035500",
+      "hash": "sha256:8dabbb409c9d0adc17d46a04029fd69c8f7cc921dee5d15b2d271c8e83abf6c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40045553",
+      "hash": "sha256:02455b2fbe811750630e82b18a151ca09d78503c49123650b1e5845efa0f72ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "LTI40045557",
+      "hash": "sha256:77ab4c8cc3ff8546a56d5d865864bd2b191a9cb1284ae1b8e3bf4414e7a74657",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40045542",
+      "hash": "sha256:b53f189d4158108770bc986ab8022d72e0939b72f7cddab74f30703c1bac4fc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflege.lean"
+      ]
+    },
+    {
+      "kurz": "TKJHG",
+      "gesetzesnummer": "20000550",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LTI40045555",
+      "hash": "sha256:65a0d495a63323e485723140a23f1006aa2710d34172f75317f2124c5ad6c411",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/TKJHG/Pflege.lean"
       ]
     }
   ]

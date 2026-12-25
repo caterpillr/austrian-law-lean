@@ -1935,6 +1935,70 @@
       "dateien": [
         "AustrianLawLean/SchBG/Aenderung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litc",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Verlaengerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litd",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ueberbrueckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 lite",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ueberbrueckung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litg",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Verlaengerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 liti",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Verlaengerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litj",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Verlaengerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litk",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Verlaengerung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Ausschluss.lean"
+      ]
     }
   ]
 }
