@@ -199,4 +199,9 @@ theorem beispiele_verjaehrung :
     ausschlussVerbindlich false false = false := by
   decide
 
+/-- Befund (§ 933b Abs 3 Satz 2): Eine Streitverkündigung am letzten Tag der Frist (hier 20. Jänner 2028) hemmt noch. -/
+theorem streitverkuendung_am_letzten_tag :
+    verjaehrungEndeMitStreit ⟨2027, 10, 20⟩ ⟨2026, 10, 30⟩ ⟨2028, 1, 20⟩ ⟨2028, 1, 30⟩ =
+      verjaehrungEndeTag ⟨2027, 10, 20⟩ ⟨2026, 10, 30⟩ + 10 := by decide
+
 end AustrianLawLean.VGG.Rueckgriff

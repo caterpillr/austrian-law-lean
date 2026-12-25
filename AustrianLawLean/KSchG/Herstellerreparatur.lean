@@ -178,4 +178,11 @@ theorem waschmaschine_faellt_darunter : inAnhangII .waschmaschineOderWaschtrockn
 /-- **Befund:** Ein Fahrrad ohne Batterie ist nicht genannt. -/
 theorem fahrrad_nicht_genannt : inAnhangII .sonstige = false := by decide
 
+/-- **Befund:** Wer weder herstellt noch herstellen lässt, ist in keiner Lesart Hersteller, auch mit eigener Marke; wer
+    selbst herstellt und vermarktet, in beiden. -/
+theorem nur_marke_kein_hersteller :
+    istHersteller .vermarktenFuerBeide false false true = false ∧ istHersteller .vermarktenNurBeiAuftrag false false true = false ∧
+    istHersteller .vermarktenFuerBeide true false true = true ∧ istHersteller .vermarktenNurBeiAuftrag true false true = true := by
+  decide
+
 end AustrianLawLean.KSchG.Herstellerreparatur

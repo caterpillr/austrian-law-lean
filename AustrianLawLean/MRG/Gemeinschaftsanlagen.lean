@@ -94,4 +94,9 @@ def pauschaleEinhebbar (energiekostenZuordenbar : Bool) : Wertung := if energiek
 /-- **Befund:** Münzautomat bei zuordenbaren Kosten. -/
 theorem muenzautomat_zulaessig : pauschaleEinhebbar true = .ja ∧ pauschaleEinhebbar false = .offen := by decide
 
+/-- **Befund (RS0069987):** Gemeinsame Benützung allein genügt nicht, sie muss jedem Mieter freistehen. -/
+theorem nur_beides_ist_gemeinschaftsanlage :
+    istGemeinschaftsanlage .ja .ja = .ja ∧ istGemeinschaftsanlage .ja .nein = .nein ∧ istGemeinschaftsanlage .nein .ja = .nein := by
+  decide
+
 end AustrianLawLean.MRG.Gemeinschaftsanlagen

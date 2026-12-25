@@ -147,4 +147,7 @@ def zulaessig (gewaltOderLeid : Wertung) : Wertung :=
 /-- **Befund:** Gewalt oder zugefügtes Leid ist unzulässig. -/
 theorem gewalt_unzulaessig : zulaessig .ja = .nein ∧ zulaessig .nein = .offen := by decide
 
+/-- **Befund:** Bleibt offen, ob Gewalt vorliegt, bleibt auch die Zulässigkeit offen. -/
+theorem gewalt_offen : zulaessig .offen = .offen := by decide
+
 end AustrianLawLean.ABGB.VerwandtschaftGrade

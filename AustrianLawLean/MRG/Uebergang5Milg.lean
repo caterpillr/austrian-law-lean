@@ -89,4 +89,9 @@ theorem abschluss_wie_mietvertragscheck (d : Datum) :
 /-- **Befund (Abs 5):** Die Grenze für das Verfahren. -/
 theorem verfahren_grenze : neueFassung37 ⟨2025, 12, 31⟩ = false ∧ neueFassung37 ⟨2026, 1, 1⟩ = true := by decide
 
+/-- **Befund (Abs 4):** Eine Erneuerung am 1. Jänner 2026 bringt die neue Fassung, am 31. Dezember 2025 noch nicht. -/
+theorem erneuerung_am_stichtag :
+    neueFassung29 ⟨2023, 5, 1⟩ (some ⟨2026, 1, 1⟩) = true ∧ neueFassung29 ⟨2023, 5, 1⟩ (some ⟨2025, 12, 31⟩) = false := by
+  decide
+
 end AustrianLawLean.MRG.Uebergang5Milg

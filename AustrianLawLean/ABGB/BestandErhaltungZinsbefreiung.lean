@@ -200,4 +200,7 @@ theorem zustand_beispiele :
     zustand false false = .wieUebernommen ∧ zustand false true = .nachInventar ∧ zustand true true = .wirtschaftlicheKultur := by
   decide
 
+/-- **Befund:** Ist die Überwälzung im Formblatt sachlich gerechtfertigt, trägt der Bestandnehmer. -/
+theorem formblatt_gerechtfertigt_wirksam : erhaltung false true true .ja = .bestandnehmer := by decide
+
 end AustrianLawLean.ABGB.BestandErhaltungZinsbefreiung

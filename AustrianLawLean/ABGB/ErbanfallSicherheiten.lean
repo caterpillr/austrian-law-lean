@@ -125,4 +125,7 @@ def buergeTauglich (angemessenesVermoegen imInlandKlagbar : Wertung) : Wertung :
 theorem buerge_braucht_beides :
     buergeTauglich .ja .ja = .ja ∧ buergeTauglich .ja .nein = .nein ∧ buergeTauglich .nein .ja = .nein := by decide
 
+/-- **Befund (Annahme 3):** Stirbt der mögliche Erbe am Tag des Erbanfalls, bleibt es offen. -/
+theorem selber_tag_offen : erwirbt (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = .offen := by decide
+
 end AustrianLawLean.ABGB.ErbanfallSicherheiten

@@ -253,4 +253,11 @@ theorem regelwerk_beispiele :
     regelwerk { verbrauchergeschaeft := true, gegenstand := .lebendesTier } ⟨2022, 1, 1⟩ = .abgb ∧
     regelwerk { verbrauchergeschaeft := true, gegenstand := .ware } ⟨2021, 12, 31⟩ = .abgbVor2022 := by decide
 
+/-- Digitale Leistung: beim Verbraucher VGG, zwischen Unternehmern ABGB (nur die Aktualisierungspflicht nach § 7 VGG
+    bleibt); ein unmöglicher Austausch allein nimmt den Anspruch auf Austausch. -/
+theorem regelwerk_und_austausch_beispiele :
+    regelwerk { verbrauchergeschaeft := true, gegenstand := .digitaleLeistung, gegenZahlung := true } ⟨2026, 5, 1⟩ = .vgg ∧
+    regelwerk { verbrauchergeschaeft := false, gegenstand := .digitaleLeistung, gegenZahlung := true } ⟨2026, 5, 1⟩ = .abgb ∧
+    stehtZu { keinGrund with austauschUnmoeglich := .ja } .nein .austausch = .nein := by decide
+
 end AustrianLawLean.ABGB.Gewaehrleistung
