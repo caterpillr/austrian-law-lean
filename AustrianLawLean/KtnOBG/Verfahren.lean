@@ -5,7 +5,7 @@ import AustrianLawLean.Ortsbild.Fristablauf
 # Kärntner Ortsbildpflegegesetz 1990 (K-OBG): Verordnung, Erstreckung, Beseitigung und Kommission
 
 Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 10000128, abgerufen am 25. Dezember 2026. § 5 (`LKT40009800`), § 7
-(`LKT12001609`), § 8 (`LKT12001610`), § 9 (`LKT12001611`), § 10 (`LKT40009803`), § 11 (`LKT40009804`), § 12 (`LKT12001614`),
+(`LKT12001609`), § 8 (`LKT12001610`), § 9 (`LKT12001611`), § 10 (`LKT40009803`), § 12 (`LKT12001614`),
 § 14 (`LKT12001616`).
 
 **Geltungsbeginn:** wie in `KtnOBG.Bewilligung` (`KtnOBG.Bewilligung.geltungsbeginn`, 1. April 2014). Vor diesem Tag geben alle
