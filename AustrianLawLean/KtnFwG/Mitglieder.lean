@@ -15,12 +15,13 @@ abgerufen am 25. Dezember 2026, letzte Änderung LGBl. Nr. 53/2025. Dokumente: �
 
 §§ 7 bis 9 gelten seit 1. April 2021; §§ 10 und 11 in der modellierten Fassung seit 1. August 2025 (LGBl. Nr. 53/2025),
 der Wahlabschnitt (7. Abschnitt) seit 1. Jänner 2022 (§ 75 Abs 2). Die Funktionen mit Stichtag geben für frühere Tage
-`none`. Bis 31. Juli 2025 durften Jugendliche erst ab dem vollendeten 10. Lebensjahr in die Jugendgruppe aufgenommen
+`none` (`jugendAlter` vor dem 1. April 2021 `offen`). Bis 31. Juli 2025 durften Jugendliche erst ab dem vollendeten 10. Lebensjahr in die Jugendgruppe aufgenommen
 werden (die Landesregierung konnte das Alter durch Verordnung senken); § 10 Abs 2 unterschied sich nur im Verweis.
 Wer beim Inkrafttreten Kommandant war, gilt als gewählt (§ 74 Abs 1).
 
 Verglichen am 25. Dezember 2026 mit den Fassungen vom 31. Juli 2025: § 10 erhielt nur einen Klammerverweis; die Funktionen
-ohne Stichtag bilden Regeln ab, die seit dem 1. April 2021 unverändert sind. Das frühere Gesetz (1990) ist nicht modelliert.
+ohne Stichtag bilden Regeln ab, die seit dem 1. April 2021 unverändert sind, die des Wahlabschnitts seit dem
+1. Jänner 2022. Das frühere Gesetz (1990) ist nicht modelliert.
 
 **§ 8 Abs 2 Z 3 K-FWG 2021 (Auszug):** „… zu einer mehr als einjährigen Freiheitsstrafe rechtskräftig verurteilt worden
 ist; dieser Ausschluss endet nach fünf Jahren; die Frist beginnt, sobald die Strafe vollstreckt ist …“
@@ -40,6 +41,7 @@ wenn mindestens ein Drittel der wahlberechtigten Mitglieder anwesend ist.“
 
 ## Nicht modelliert
 
+* § 59 Abs 6 (Ausscheiden aus der Funktion beim Verlust der Wählbarkeit).
 * § 8 Abs 4 (Strafregisternachweis), § 9 Abs 2 bis 5, § 11 Abs 2, 4, 4a (außer dem Ausschluss) und 5,
   §§ 56, 58 (Wahlabschnitt, Funktionsperiode bis zur nächsten Wahl), 60 bis 64, 66.
 * Welche Gründe „sonstige schwerwiegende Gründe“ sind (§§ 10 Abs 2, 65 Abs 2), ob Lehrgänge „erforderlich“ sind.
@@ -94,14 +96,15 @@ structure Verurteilung where
   widerrufen : Bool
   /-- Rechtsfolgen ausgeschlossen, erloschen oder nachgesehen (Abs 3 Satz 1). -/
   rechtsfolgenWeg : Bool
-  /-- Beginn der Fünfjahresfrist: Vollstreckung (bei bloßer Anrechnung der Vorhaft die Rechtskraft), `none` solange
-  nicht vollstreckt. -/
+  /-- Beginn der Fünfjahresfrist: die Strafe ist vollstreckt und mit Freiheitsentziehung verbundene vorbeugende
+  Maßnahmen sind vollzogen oder weggefallen (bei Verbüßung nur durch Anrechnung der Vorhaft die Rechtskraft); `none`,
+  solange das nicht so ist. -/
   fristBeginn : Option Datum
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 2 Z 3 und Abs 3: Schließt die Verurteilung am `stichtag` von der Aufnahme aus? Bei bedingter Nachsicht nur
-nach dem Widerruf; „mit dem Tag der Rechtskraft dieses Beschlusses“ ist der Widerrufstag der Fristbeginn nicht, sondern
-der Beginn des Ausschlusses, dessen Ende die Frist der Z 3 bestimmt. -/
+nach dem Widerruf. Der Widerruf lässt den Ausschluss eintreten; wann er endet, bestimmt die Frist der Z 3. Eine
+teilbedingte Nachsicht ist mit den Eingaben nicht darstellbar und nicht modelliert (`bedingt` meint die ganze Strafe). -/
 def schliesstAus (v : Verurteilung) (stichtag : Datum) : Bool :=
   v.vorsatz && (decide (12 < v.monate) || (v.monate == 12 && decide (0 < v.zusatzTage))) &&
     !v.rechtsfolgenWeg && (!v.bedingt || v.widerrufen) &&
@@ -115,6 +118,8 @@ structure Bewerber where
   alter : Nat
   eignung : Wertung := .offen
   hauptwohnsitzGemeinde : Bool
+  /-- § 8 Abs 5: ein Wohnsitz (auch Nebenwohnsitz) in der Gemeinde. -/
+  wohnsitzGemeinde : Bool
   wohnsitzAngrenzend : Bool
   rechtmaessigInOesterreich : Bool
   deutschAusreichend : Wertung := .offen
@@ -123,10 +128,12 @@ structure Bewerber where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1 Z 2, Abs 2 Z 1 und Abs 5: die Wohnsitzvoraussetzung. Hat die Feuerwehr mindestens 20 Mitglieder mit
-Hauptwohnsitz in der Gemeinde, genügt auch eine angrenzende Gemeinde; die rechtmäßige Aufenthaltsvoraussetzung bleibt. -/
+Hauptwohnsitz in der Gemeinde, genügt ein Wohnsitz in der Gemeinde oder in einer angrenzenden Gemeinde; die Voraussetzung
+des rechtmäßigen Aufenthalts bleibt. -/
 def wohnsitzErfuellt (b : Bewerber) (mitgliederMitHauptwohnsitz : Nat) : Bool :=
   b.rechtmaessigInOesterreich &&
-    (b.hauptwohnsitzGemeinde || (decide (20 ≤ mitgliederMitHauptwohnsitz) && b.wohnsitzAngrenzend))
+    (b.hauptwohnsitzGemeinde ||
+      (decide (20 ≤ mitgliederMitHauptwohnsitz) && (b.wohnsitzGemeinde || b.wohnsitzAngrenzend)))
 
 /-- § 8 Abs 1 und 2: Darf die Person am `stichtag` auf Probe aufgenommen werden? Alter nach `ktnAufnahme`, bei
 Minderjährigen die ausdrückliche Zustimmung des gesetzlichen Vertreters. Vor dem 1. April 2021 `none`. -/
@@ -139,9 +146,10 @@ def aufnahme (b : Bewerber) (mitgliederMitHauptwohnsitz : Nat) (stichtag : Datum
 
 /-- § 7 Abs 3: Nach Ablauf eines Jahres wird das Probemitglied aktiv, wenn die Ausbildung erfolgreich abgeschlossen ist.
 Wer schon aktives Mitglied einer Betriebs-, Berufs- oder Freiwilligen Feuerwehr war, beginnt mit der Aufnahme als
-aktives Mitglied. -/
-def aktivAb (aufnahme stichtag : Datum) (ausbildungAbgeschlossen schonAktivGewesen : Bool) : Bool :=
-  schonAktivGewesen || (ausbildungAbgeschlossen && Datum.lt (Datum.plusJahre aufnahme 1) stichtag)
+aktives Mitglied. Vor dem 1. April 2021 `none`. -/
+def aktivAb (aufnahme stichtag : Datum) (ausbildungAbgeschlossen schonAktivGewesen : Bool) : Option Bool :=
+  if Datum.lt stichtag giltAb then none else
+  some (schonAktivGewesen || (ausbildungAbgeschlossen && Datum.lt (Datum.plusJahre aufnahme 1) stichtag))
 
 /-! ## Feuerwehrjugendgruppe (§ 11) -/
 
@@ -160,10 +168,10 @@ def leiterUngeeignet (gekennzeichneteVerurteilung : Bool) (stichtag : Datum) : O
 
 /-- § 11 Abs 6: Der Gemeinderat **kann** die Bewilligung widerrufen, wenn die Mitgliederzahl während mehr als sechs
 Monaten unter vier liegt oder die Voraussetzungen des Abs 4 Z 1 oder 3 wegfallen. `true` ist eine Befugnis. Vor dem
-1. August 2025 **musste** widerrufen werden. -/
-def widerrufMoeglich (mitglieder monateUnterVier : Nat) (voraussetzungenWeg : Bool) (stichtag : Datum) : Option Bool :=
+1. August 2025 **musste** widerrufen werden. Gezählt werden angefangene Monate: sechs Monate und ein Tag sind sieben. -/
+def widerrufMoeglich (mitglieder angefangeneMonateUnterVier : Nat) (voraussetzungenWeg : Bool) (stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag giltAbNovelle2025 then none
-  else some (voraussetzungenWeg || (decide (mitglieder < 4) && decide (6 < monateUnterVier)))
+  else some (voraussetzungenWeg || (decide (mitglieder < 4) && decide (6 < angefangeneMonateUnterVier)))
 
 /-! ## Ruhen und Ende (§ 10) -/
 
@@ -273,7 +281,7 @@ theorem ausschluss_grenzen :
     schliesstAus ⟨true, 18, 0, true, true, false, none⟩ ⟨2026, 1, 1⟩ = true ∧
     schliesstAus ⟨true, 18, 0, false, false, true, none⟩ ⟨2026, 1, 1⟩ = false := by decide
 
-private def muster : Bewerber := ⟨30, .ja, true, false, true, .ja, [], false⟩
+private def muster : Bewerber := ⟨30, .ja, true, true, false, true, .ja, [], false⟩
 
 /-- Die Voraussetzungen der Aufnahme: jede fehlende schließt aus, die offene Altersgrenze 60 bleibt `offen`. -/
 theorem aufnahme_beispiele :
@@ -281,15 +289,21 @@ theorem aufnahme_beispiele :
     aufnahme { muster with alter := 17 } 5 ⟨2026, 1, 1⟩ = some .nein ∧
     aufnahme { muster with alter := 17, zustimmungVertreter := true } 5 ⟨2026, 1, 1⟩ = some .ja ∧
     aufnahme { muster with alter := 60 } 5 ⟨2026, 1, 1⟩ = some .offen ∧
-    aufnahme { muster with hauptwohnsitzGemeinde := false, wohnsitzAngrenzend := true } 19 ⟨2026, 1, 1⟩ = some .nein ∧
-    aufnahme { muster with hauptwohnsitzGemeinde := false, wohnsitzAngrenzend := true } 20 ⟨2026, 1, 1⟩ = some .ja ∧
+    aufnahme { muster with hauptwohnsitzGemeinde := false } 19 ⟨2026, 1, 1⟩ = some .nein ∧
+    aufnahme { muster with hauptwohnsitzGemeinde := false } 20 ⟨2026, 1, 1⟩ = some .ja ∧
+    aufnahme { muster with hauptwohnsitzGemeinde := false, wohnsitzGemeinde := false, wohnsitzAngrenzend := true } 19
+      ⟨2026, 1, 1⟩ = some .nein ∧
+    aufnahme { muster with hauptwohnsitzGemeinde := false, wohnsitzGemeinde := false, wohnsitzAngrenzend := true } 20
+      ⟨2026, 1, 1⟩ = some .ja ∧
+    aufnahme { muster with hauptwohnsitzGemeinde := false, wohnsitzGemeinde := false } 20 ⟨2026, 1, 1⟩ = some .nein ∧
     aufnahme { muster with deutschAusreichend := .nein } 5 ⟨2026, 1, 1⟩ = some .nein ∧
     aufnahme muster 5 ⟨2021, 3, 31⟩ = none := by decide
 
 /-- Probejahr: erst nach Ablauf eines Jahres aktiv, frühere Aktive sofort. -/
 theorem probejahr_grenze :
-    aktivAb ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ true false = false ∧ aktivAb ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ true false = true ∧
-    aktivAb ⟨2025, 3, 1⟩ ⟨2030, 1, 1⟩ false false = false ∧ aktivAb ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ false true = true := by
+    aktivAb ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ true false = some false ∧ aktivAb ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ true false = some true ∧
+    aktivAb ⟨2025, 3, 1⟩ ⟨2030, 1, 1⟩ false false = some false ∧
+    aktivAb ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ false true = some true ∧ aktivAb ⟨2015, 3, 1⟩ ⟨2016, 3, 2⟩ true false = none := by
   decide
 
 /-- **Ab sechs statt ab zehn:** seit 1. August 2025 dürfen Sechsjährige in die Jugendgruppe, davor war unter zehn nur mit

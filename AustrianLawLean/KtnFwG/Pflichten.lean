@@ -59,7 +59,7 @@ inductive Einsatzart where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1 und 2: Ist die Hilfeleistung nach § 23 unentgeltlich? Nur der Einsatz von Hubschraubern und Flugzeugen
-ist ausgenommen. -/
+ist ausgenommen. Ansprüche nach Abs 5 bestehen daneben (`schadenersatzBleibt`). -/
 def unentgeltlich (art : Einsatzart) (einsatz : Datum) : Option Bool :=
   if Datum.lt einsatz giltAbNovelle2025 then none else some (decide (art = .sonstige))
 
@@ -73,7 +73,8 @@ structure Verursachung where
 /-- § 28 Abs 5 Satz 1: Ersatzansprüche wegen Verschuldens bleiben neben der Unentgeltlichkeit bestehen. -/
 def schadenersatzBleibt (v : Verursachung) : Wertung := v.verschulden
 
-/-- § 28 Abs 5 Satz 2: Pflicht zum Kostenersatz ohne hinreichenden Grund; das Absehen ist eine Befugnis der Gemeinde. -/
+/-- § 28 Abs 5 Satz 2: Pflicht zum Kostenersatz ohne hinreichenden Grund; das Absehen ist eine Befugnis der Gemeinde.
+`nein` betrifft nur diesen Satz; Ansprüche wegen Verschuldens bestehen daneben (`schadenersatzBleibt`). -/
 def kostenersatzPflicht (v : Verursachung) (einsatz : Datum) : Option Wertung :=
   if Datum.lt einsatz giltAbNovelle2025 then none else some v.ohneHinreichendenGrund
 
@@ -87,11 +88,12 @@ Feuerwehr darf sie nur in ihrem Gemeindegebiet erbringen, außer die örtlich zu
 def leistungErlaubt (imEigenenGemeindegebiet oertlicheAusserstande : Bool) : Bool :=
   imEigenenGemeindegebiet || oertlicheAusserstande
 
-/-- § 31 Abs 1: Verdienstentgang ersetzt die Gemeinde des Einsatzes, soweit nicht Bund, Land oder Gemeinden ihn tragen;
+/-- § 31 Abs 1: Verdienstentgang ersetzt die Gemeinde des Einsatzes, soweit nicht Bund, Land oder Gemeinden ihn tragen
+(`vollAnderweitigGetragen`: ganz getragen; bei teilweiser Deckung bleibt ein Anspruch auf den Rest, also `false`);
 für Betriebsfeuerwehren nur bei Einsatz außerhalb des Betriebes. Nur im Fall von Einsätzen und auf Antrag. -/
 def verdienstentgangAnspruch (freiwilligeFeuerwehr betriebsfeuerwehrAusserhalb einsatz antrag
-    anderweitigGetragen : Bool) : Bool :=
-  (freiwilligeFeuerwehr || betriebsfeuerwehrAusserhalb) && einsatz && antrag && !anderweitigGetragen
+    vollAnderweitigGetragen : Bool) : Bool :=
+  (freiwilligeFeuerwehr || betriebsfeuerwehrAusserhalb) && einsatz && antrag && !vollAnderweitigGetragen
 
 /-- § 31 Abs 2: Ein festgelegter Tagessatz (in Cent) des Auslagenersatzes für die Teilnahme an Schulungsveranstaltungen
 liegt im Rahmen von 35 bis 50 Euro. -/
