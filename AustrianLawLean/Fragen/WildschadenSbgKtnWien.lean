@@ -63,11 +63,12 @@ theorem frage_wien_art :
 
 open WrJagdG.Wildschaden in
 /-- **Frage:** Hasen haben im Juni 2026 in Wien meinen Gemüsegarten mit einjährigen Pflanzen geschädigt, der von einem
-    hasensicheren, 80 cm hohen Zaun umgeben ist, und niemand hat den Zweck vereitelt. Muss Ersatz geleistet werden?
+    hasensicheren, 80 cm hohen Zaun umgeben ist; der Pächter hat keine Vorkehrungen getroffen, und das Grundstück gehört zu
+    keiner Eigenjagd. Muss Ersatz geleistet werden?
     **Antwort:** Ja, der Zaun gilt nach § 99 Abs 2 als Vorkehrung. Ein 79 cm hoher Zaun allein genügt nicht. -/
 theorem frage_wien_garten :
-    ersatz ⟨2026, 6, 1⟩ (musterGarten .einjaehrig 80) = some .ja ∧
-    ersatz ⟨2026, 6, 1⟩ (musterGarten .einjaehrig 79) = some .nein := by
+    ersatz ⟨2026, 6, 1⟩ { musterGarten .einjaehrig 80 with verursacher := .wild .feldhase } = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ { musterGarten .einjaehrig 79 with verursacher := .wild .feldhase } = some .nein := by
   decide
 
 end AustrianLawLean.Fragen.WildschadenSbgKtnWien

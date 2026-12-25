@@ -26,8 +26,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Fassung gilt seit 1. Jänner 2014 (Fassungsdatum im RIS; LGBl Nr 34/2013 und 46/2013). Die Funktionen mit Datum geben für
-frühere Schäden `none`.
+Die Fassung gilt seit 1. Jänner 2014 (Fassungsdatum im RIS; LGBl Nr 34/2013 und 46/2013). `ersatz` gibt für frühere Schäden `none`; die Fristfunktionen kennen keinen
+Stichtag.
 
 ## Annahmen
 
@@ -38,18 +38,24 @@ frühere Schäden `none`.
 ## Rechtsprechung
 
 Abfrage der Rechtssätze (`ris.py judikatur "JagdG Wr §106"`: 1 LVwG-Treffer, Justiz und VwGH 0; `"JagdG Wr §99"`: 0),
-25. Dezember 2026. Keine zitiert.
+25. Dezember 2026.
+
+* **LVwG Wien VGW-101/014/6465/2020, 1. Juli 2020** (ECLI:AT:LVWGWI:2020:VGW.101.014.6465.2020, zur gleichlautenden
+  Bestimmung): Die Kommission kann nur der Geschädigte anrufen; die Weiterleitung eines an den Jagdausübungsberechtigten
+  gerichteten Anspruchs ist keine Anrufung, und ohne rechtzeitige Anmeldung beim Vorsitzenden erlischt der Anspruch.
 
 ## Befunde
 
 * **Enger Kreis der Wildarten (`andere_arten_nie`):** Wildschaden ersetzt das Gesetz nur für die in § 97 Abs 1 genannten Arten.
-* **Kein fester Anmeldetag (`anmeldung_ohne_frist`):** Ob die Anmeldung beim Vorsitzenden rechtzeitig war, hängt nicht vom
-  Kalender ab.
+* **Ohne Betrag keine Anmeldung (`ohne_betrag_nie`):** Die Kommission kann nur mit genau beziffertem Anspruch angerufen
+  werden.
 
 ## Nicht modelliert
 
 * Wie viel Schaden nach § 101 Abs 1, 2, 4 und 5 zu ersetzen ist, die Vorkehrungen des Pächters (§ 100 Abs 1) und die
   Befugnis zum Fernhalten (§ 99 Abs 3 bis 5).
+* § 99 Abs 2 Satz 2: die Pflicht, bei bedrohlichem Anwachsen der Schneehöhe aufmerksam zu machen (Rechtsfolge nennt der Text
+  nicht).
 * Die Haftung mehrerer zur ungeteilten Hand und der Rückgriff (§ 95 Abs 4 und 5).
 * Das Verfahren vor der Kommission (§§ 102 bis 104, 109 bis 111, 113, 114), die Beschwerde an das Verwaltungsgericht Wien
   (§ 115) und § 119.
@@ -102,8 +108,6 @@ inductive Gegenstand where
   | grundOderErzeugnis
   /-- § 99 Abs 1 Satz 2: Obst-, Gemüse-, Ziergärten, Baumschulen, gartenmäßig bewirtschaftete Grundstücke, einzelne Bäume. -/
   | garten
-  /-- § 101 Abs 3: erntereife oder geerntete, noch nicht eingebrachte Erzeugnisse. -/
-  | erntereif
   /-- Etwas anderes, etwa Haustiere. -/
   | sonstiges
   deriving DecidableEq, Repr
@@ -127,6 +131,12 @@ structure Schaden where
   verursacher : Verursacher
   /-- Beschädigter Gegenstand. -/
   gegenstand : Gegenstand
+  /-- Grundstück des Eigenjagdgebiets selbst (nicht Abrundung oder Jagdeinschluss, § 95 Abs 3): Rechtsverhältnis. -/
+  eigenjagd : Bool
+  /-- § 101 Abs 3: erntereife oder geerntete, noch nicht eingebrachte Erzeugnisse. -/
+  erntereif : Bool
+  /-- § 100: Der Pächter hat Vorkehrungen gegen Wildschäden getroffen. -/
+  paechterVorkehrungen : Bool
   /-- Grundstück, auf dem die Jagd ruht. -/
   jagdRuht : Bool
   /-- Ein- oder mehrjährige Pflanzen (nur bei Gärten). -/
@@ -139,27 +149,30 @@ structure Schaden where
   einbringungFaellig : Wertung := .offen
   /-- § 101 Abs 3: Die üblichen Vorkehrungen für im Freien aufbewahrte Erzeugnisse fehlten. -/
   lagerungUngeschuetzt : Wertung := .offen
-  /-- § 100 Abs 2: Der Verpflichtete beweist, dass der Geschädigte den Zweck seiner Vorkehrungen schuldhaft vereitelt hat. -/
+  /-- § 100 Abs 2: Der Verpflichtete beweist, dass der Geschädigte den Zweck der Vorkehrungen des Pächters schuldhaft vereitelt
+      hat. -/
   vereitelt : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- § 99 Abs 1 und 2: Hat der Geschädigte Vorkehrungen getroffen? Ein hinreichend hoher hasensicherer Zaun genügt jedenfalls. -/
 def geschuetzt (s : Schaden) : Wertung := if mindestZaunCm s.pflanzen ≤ s.zaunCm then .ja else s.sonstigeVorkehrung
 
-/-- §§ 95 bis 101: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor 2014 und auf Grundstücken, auf denen die Jagd
+/-- §§ 95 bis 101: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor 2014, im Eigenjagdgebiet (§ 95 Abs 3) und auf
+    Grundstücken, auf denen die Jagd
     ruht (§ 95 Abs 1 nimmt sie von der Ersatzpflicht nach diesem Abschnitt aus; was dann gilt, sagt er nicht). -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
-  if Datum.lt tag geltungsbeginn || s.jagdRuht then none
+  if Datum.lt tag geltungsbeginn || s.jagdRuht || s.eigenjagd then none
   else if s.gegenstand == .sonstiges then some .nein
   else
     match s.verursacher with
     | .jagd => some .ja
     | .wild art =>
       if !gelisteteArt art then some .nein
-      else some <| match s.gegenstand with
-        | .garten => (geschuetzt s).und s.vereitelt.nicht
-        | .erntereif => (s.einbringungFaellig.nicht).und s.lagerungUngeschuetzt.nicht
-        | _ => .ja
+      else
+        let paechter := if s.paechterVorkehrungen then s.vereitelt.nicht else .ja
+        let garten := if s.gegenstand == .garten then geschuetzt s else .ja
+        let ernte := if s.erntereif then (s.einbringungFaellig.nicht).und s.lagerungUngeschuetzt.nicht else .ja
+        some ((paechter.und garten).und ernte)
 
 /-- § 95 Abs 1 bis 3: Wer den Schaden an einem Jagdgebiet ersetzen muss. -/
 inductive Haftender where
@@ -198,18 +211,33 @@ structure Anmeldung where
   gefaehrdet : Wertung := .offen
   /-- Der Schadenersatzanspruch ist genau beziffert. -/
   beziffert : Bool
+  /-- Der Geschädigte selbst hat den Anspruch beim Vorsitzenden geltend gemacht; eine Weiterleitung durch den
+      Jagdausübungsberechtigten genügt nicht (LVwG Wien VGW-101/014/6465/2020). -/
+  vomGeschaedigten : Bool
   /-- Bei der Anmeldung konnte der Schaden noch wahrgenommen und beurteilt werden. -/
   wahrnehmbar : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- § 106 Abs 1: Darf die Kommission angerufen werden und ist der Anspruch rechtzeitig angemeldet? -/
 def anmeldungZulaessig (a : Anmeldung) : Wertung :=
-  if !a.mitgeteilt || !a.beziffert then .nein
+  if !a.mitgeteilt || !a.beziffert || !a.vomGeschaedigten then .nein
   else a.wahrnehmbar.und ((Wertung.ofBool a.keineEinigung).oder a.gefaehrdet)
 
-/-- § 106 Abs 2: Ist der Anspruch erloschen? Nein, wenn er rechtzeitig angemeldet ist oder ein unverschuldetes
-    unvorhergesehenes oder unabwendbares Ereignis hinderte (vom Geschädigten nachzuweisen). -/
-def gewahrt (a : Anmeldung) (entschuldigt : Wertung := .offen) : Wertung := (anmeldungZulaessig a).oder entschuldigt
+/-- § 106 Abs 2: Ist der Anspruch gewahrt? Es kommt nur auf die rechtzeitige Anmeldung beim Vorsitzenden an (durch den
+    Geschädigten, beziffert, solange der Schaden beurteilbar ist), oder auf ein unverschuldetes unvorhergesehenes oder
+    unabwendbares Ereignis (vom Geschädigten nachzuweisen). Eine versäumte Mitteilung hat hier keine Folge, nur bei den Kosten
+    (§ 112 Abs 2 lit b). -/
+def gewahrt (a : Anmeldung) (entschuldigt : Wertung := .offen) : Wertung :=
+  (a.wahrnehmbar.und (Wertung.ofBool (a.beziffert && a.vomGeschaedigten))).oder entschuldigt
+
+/-- § 110 Abs 1: Ist die neuerliche Verhandlung nach dem Ausspruch der Kommission noch vor Beginn der Ernte beantragt? Am Tag
+    des Erntebeginns selbst bleibt es offen. -/
+def ansuchenRechtzeitig (erntebeginn angesucht : Datum) : Wertung :=
+  if Datum.lt angesucht erntebeginn then .ja else if Datum.lt erntebeginn angesucht then .nein else .offen
+
+/-- § 110 Abs 3 mit § 106 Abs 2: Bei nicht rechtzeitigem Ansuchen erlischt der Anspruch, außer bei Entschuldigung. -/
+def neuerlichGewahrt (erntebeginn angesucht : Datum) (entschuldigt : Wertung := .offen) : Wertung :=
+  (ansuchenRechtzeitig erntebeginn angesucht).oder entschuldigt
 
 /-- § 107 Abs 1: Der Vorsitzende schreibt die Verhandlung binnen zwei Wochen nach der Anmeldung aus. -/
 def ausschreibungRechtzeitig (angemeldet ausgeschrieben : Datum) : Wertung := bis (angemeldet.plusTage 14) ausgeschrieben
@@ -230,12 +258,14 @@ structure Ausgang where
   zuerkannt : Nat
   /-- Vergeblich angebotener Betrag in Cent. -/
   angeboten : Option Nat
+  /-- § 112 Abs 2 lit b: Der Gegner stimmt einer anderen Kostenentscheidung zu. -/
+  gegnerStimmtAndererZu : Bool
   deriving DecidableEq, Repr
 
 /-- § 112 Abs 2 lit a und b: Wer die Amtskosten trägt (`some true`: der den Anspruch Erhebende). `none`: nach lit c hängt es
     vom Verlangen des Gegners und vom Ermessen ab, oder nach lit b von der Zustimmung des Gegners zu anderem. -/
 def amtskostenTraeger (a : Ausgang) : Option Bool :=
-  if a.keinEinigungsversuch || a.abgewiesen then some true
+  if a.keinEinigungsversuch || a.abgewiesen then (if a.gegnerStimmtAndererZu then none else some true)
   else match a.angeboten with
     | some angebot => if a.zuerkannt ≤ angebot then none else some false
     | none => some false
@@ -264,15 +294,15 @@ theorem ohne_betrag_nie (a : Anmeldung) (h : a.beziffert = false) : anmeldungZul
 /-- Verbiss an einem Acker durch Rehwild. -/
 def musterSchaden : Schaden :=
   { verursacher := .wild .rehwild, gegenstand := .grundOderErzeugnis, jagdRuht := false, pflanzen := .einjaehrig,
-    zaunCm := 0 }
+    zaunCm := 0, eigenjagd := false, erntereif := false, paechterVorkehrungen := false }
 
 /-- Gartenschaden hinter einem Zaun von `cm` Zentimetern. -/
 def musterGarten (p : Pflanzen) (cm : Nat) : Schaden :=
-  { musterSchaden with gegenstand := .garten, pflanzen := p, zaunCm := cm, vereitelt := .nein, sonstigeVorkehrung := .nein }
+  { musterSchaden with gegenstand := .garten, pflanzen := p, zaunCm := cm, sonstigeVorkehrung := .nein }
 
 /-- Geerntete, noch nicht eingebrachte Erzeugnisse, rechtzeitig und geschützt gelagert. -/
 def musterErnte : Schaden :=
-  { musterSchaden with gegenstand := .erntereif, einbringungFaellig := .nein, lagerungUngeschuetzt := .nein }
+  { musterSchaden with erntereif := true, einbringungFaellig := .nein, lagerungUngeschuetzt := .nein }
 
 example :
     ersatz ⟨2026, 6, 1⟩ musterSchaden = some .ja ∧
@@ -286,10 +316,13 @@ example :
     ersatz ⟨2026, 6, 1⟩ (musterGarten .einjaehrig 79) = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ (musterGarten .mehrjaehrig 120) = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ (musterGarten .mehrjaehrig 119) = some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterGarten .mehrjaehrig 120 with vereitelt := .ja } = some .nein ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .erntereif, einbringungFaellig := .ja } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with paechterVorkehrungen := true, vereitelt := .ja } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with paechterVorkehrungen := true } = some .offen ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with vereitelt := .ja } = some .ja ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with eigenjagd := true } = none ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true, einbringungFaellig := .ja } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ musterErnte = some .ja ∧
-    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .erntereif } = some .offen := by
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with erntereif := true } = some .offen := by
   decide
 
 /-- Mitteilung am Montag, 1. Juni 2026: Die Woche endet am Montag, 8. Juni, zwei Wochen am Montag, 15. Juni, vier Wochen am
@@ -303,7 +336,7 @@ example :
 
 /-- Ohne Erklärung binnen der Woche, mit Betrag, solange der Schaden beurteilbar ist. -/
 def musterAnmeldung : Anmeldung :=
-  { mitgeteilt := true, keineEinigung := true, beziffert := true, wahrnehmbar := .ja }
+  { mitgeteilt := true, keineEinigung := true, beziffert := true, vomGeschaedigten := true, wahrnehmbar := .ja }
 
 example :
     anmeldungZulaessig musterAnmeldung = .ja ∧
@@ -313,11 +346,21 @@ example :
     anmeldungZulaessig { musterAnmeldung with keineEinigung := false, gefaehrdet := .ja } = .ja ∧
     anmeldungZulaessig { musterAnmeldung with wahrnehmbar := .nein } = .nein ∧
     gewahrt { musterAnmeldung with wahrnehmbar := .nein } .nein = .nein ∧
-    gewahrt { musterAnmeldung with wahrnehmbar := .nein } .ja = .ja := by
+    gewahrt { musterAnmeldung with wahrnehmbar := .nein } .ja = .ja ∧
+    gewahrt { musterAnmeldung with mitgeteilt := false } .nein = .ja ∧
+    gewahrt { musterAnmeldung with vomGeschaedigten := false } .nein = .nein ∧
+    anmeldungZulaessig { musterAnmeldung with vomGeschaedigten := false } = .nein := by
   decide
 
-/-- Die Anmeldung hat keinen Kalendertag: Sie ist zulässig, solange der Schaden beurteilbar ist. -/
-theorem anmeldung_ohne_frist : anmeldungZulaessig musterAnmeldung = .ja := by decide
+example :
+    ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 6, 30⟩ = .ja ∧ ansuchenRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ = .offen ∧
+    neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ .nein = .nein ∧ neuerlichGewahrt ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ .ja = .ja := by
+  decide +kernel
+
+/-- Mitteilung am Samstag, 2. Mai 2026: Die Woche endet rechnerisch am Samstag, 9. Mai, verschoben am Montag, 11. Mai. -/
+example :
+    erklaerungRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 11⟩ = .ja ∧ erklaerungRechtzeitig ⟨2026, 5, 2⟩ ⟨2026, 5, 12⟩ = .nein := by
+  decide +kernel
 
 example : anmeldungZulaessig { musterAnmeldung with beziffert := false } = .nein := ohne_betrag_nie _ rfl
 
@@ -325,14 +368,16 @@ example : gemeindejagd true = .stadt ∧ gemeindejagd false = .paechter ∧ eige
     eigenjagd false = none := by decide
 
 example :
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := true, zuerkannt := 0, angeboten := none } = some true ∧
-    amtskostenTraeger { keinEinigungsversuch := true, abgewiesen := false, zuerkannt := 100, angeboten := none } = some true ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := some 50000 } =
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := true, zuerkannt := 0, angeboten := none, gegnerStimmtAndererZu := false } = some true ∧
+    amtskostenTraeger { keinEinigungsversuch := true, abgewiesen := false, zuerkannt := 100, angeboten := none, gegnerStimmtAndererZu := false } = some true ∧
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := some 50000, gegnerStimmtAndererZu := false } =
       none ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50001, angeboten := some 50000 } =
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50001, angeboten := some 50000, gegnerStimmtAndererZu := false } =
       some false ∧
-    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := none } =
-      some false := by
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := false, zuerkannt := 50000, angeboten := none, gegnerStimmtAndererZu := false } =
+      some false ∧
+    amtskostenTraeger { keinEinigungsversuch := false, abgewiesen := true, zuerkannt := 0, angeboten := none,
+                        gegnerStimmtAndererZu := true } = none := by
   decide
 
 end AustrianLawLean.WrJagdG.Wildschaden

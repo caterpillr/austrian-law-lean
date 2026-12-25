@@ -8,8 +8,9 @@ Fassung: RIS, geltende Fassung am 25. Dezember 2026 (CC BY 4.0). Kärntner Jagdg
 (`LKT40004259`), Anlage 1 (Übergangsrecht, `LKT40020222`).
 
 Frühere Fassungen: § 74 (`LKT40004254`) und § 75 (`LKT40004255`) galten bis 2018 und kannten weder den Ausschluss geschützter
-Wildarten noch Abs 3a; die Fassungen von 2018 (`LKT40012056`, `LKT40012057`) nahmen alle ganzjährig geschonten Arten aus.
-Die Funktionen mit Datum geben deshalb vor dem 18. März 2025 `none`.
+Wildarten noch Abs 3a; die Fassungen von 2018 (`LKT40012056`, `LKT40012057`) nahmen in § 74 Abs 2 Z 1 alle ganzjährig geschonten
+Arten aus.
+`ersatz` gibt deshalb vor dem 18. März 2025 `none`; die Fristfunktionen kennen keinen Stichtag.
 
 Zitate:
 * **§ 74 Abs 4:** „Die gesetzliche Ersatzpflicht gemäß Abs. 2 Z 1 und Abs. 3 gilt nicht“, falls Bär, Luchs, Wolf, Biber,
@@ -41,7 +42,7 @@ LVwG 6 und 6), 25. Dezember 2026.
 * **VwGH Ra 2021/03/0043, 5. Oktober 2021** (ECLI:AT:VWGH:2021:RA2021030043.L03): Die Frist des § 76 ist eine
   materiell-rechtliche, das Erlöschen betreffende Frist.
 * **VwGH Ro 2014/03/0073, 24. März 2015:** Die Haftung ist, außer für Schäden an Grundstücken, auf denen die Jagd ruht,
-  verschuldensunabhängig; zur damaligen Fassung zählte auch geschontes Wild. Seit 2018 bzw. 2025 sagt § 74 Abs 4 anderes.
+  verschuldensunabhängig; zur damaligen Fassung zählte auch geschontes Wild. Seit 2018 (damals in Abs 2 Z 1) bzw. 2025 (§ 74 Abs 4) sagt das Gesetz anderes.
 
 ## Befunde
 
@@ -56,9 +57,8 @@ LVwG 6 und 6), 25. Dezember 2026.
   (§§ 77, 78) und der Zuständigkeitswechsel zum Landesverwaltungsgericht.
 * Der Anspruch auf Ersatz nach ABGB für Grundstücke, auf denen die Jagd ruht (§ 75 Abs 6): `none`.
 * Die Fiktionen des § 74 Abs 3 über Rechtsverhältnisse bei Eigenjagd: Vereinbarungen gibt der Aufrufer in `vereinbarung` ein.
-* § 75 Abs 3a Satz 2 (Ausnahme vom Schutzerfordernis in Almschutzgebieten und auf Weiden wegen des Wolfes): Der Wolf ist nach
-  § 74 Abs 4 Z 1 ohnehin ausgenommen.
-* § 75 Abs 5 Satz 2: das Ausmaß des Verlusts („in dem Umfang“); das Modell sagt nur, ob ein Verlust droht.
+* § 75 Abs 3a Satz 2: ob Alm oder Weide darunter fällt (Wertung `almWeideAusnahme`), samt der Bedingung zum Wolf.
+* § 75 Abs 5 Satz 2: das Ausmaß des Verlusts („in dem Umfang“); bei Mitverursachung gibt das Modell `offen`.
 * Die COVID-19-Fristenhemmung des Jahres 2020 und Schäden vor dem 18. März 2025 (`none`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -109,6 +109,14 @@ structure Schaden where
   gegenstand : Gegenstand
   /-- Anderweitige Vereinbarung (§ 74 Abs 1). -/
   vereinbarung : Bool
+  /-- Das Grundstück gehört zum Eigenjagdgebiet selbst (nicht angeschlossen, § 74 Abs 3 Satz 1 und 2): Die Ersatzpflicht richtet
+      sich nach dem Rechtsverhältnis (`eigenjagdHaftung`). -/
+  eigenjagd : Bool
+  /-- § 75 Abs 3a Satz 2: Almschutzgebiet oder Weide im Anwendungsbereich des Alm- und Weideschutzgesetzes, wo die
+      Vorkehrungen nicht verlangt werden (die Bedingung zum Wolf ist mitentschieden). -/
+  almWeideAusnahme : Wertung
+  /-- § 75 Abs 5 Satz 2: Maßnahmen oder Unterlassungen des Geschädigten haben den Schaden mitverursacht. -/
+  mitverursacht : Wertung
   /-- Grundstück, auf dem die Jagd ruht. -/
   jagdRuht : Bool
   /-- Alle üblichen (§ 75 Abs 3) bzw. wirtschaftlich zumutbaren (Abs 3a) Vorkehrungen getroffen. -/
@@ -124,11 +132,13 @@ structure Schaden where
 /-- § 75 Abs 3 Satz 2 samt Anlage 1 Art VI Abs 14: Mindesthöhe der Einfriedung in Zentimetern. -/
 def mindestZaunCm (vor2005 : Bool) : Nat := if vor2005 then 120 else 150
 
-/-- §§ 74 und 75: Ist der Schaden nach dem Jagdgesetz zu ersetzen? `none` vor dem 18. März 2025, bei anderer Vereinbarung und
+/-- §§ 74 und 75: Ist der Schaden nach dem Jagdgesetz zu ersetzen? Eine Mitverursachung lässt den Anspruch nur in ihrem Umfang
+    entfallen, den das Modell nicht kennt (`offen`). `none` vor dem 18. März 2025, bei anderer Vereinbarung, im Eigenjagdgebiet und
     bei ruhender Jagd für Jagdschäden (§ 75 Abs 6: Ersatz nach dem ABGB). -/
 def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
-  if Datum.lt tag geltungsbeginn || s.vereinbarung then none
+  if Datum.lt tag geltungsbeginn || s.vereinbarung || s.eigenjagd then none
   else
+    let teil : Wertung := if s.mitverursacht == .nein then .ja else .offen
     match s.verursacher with
     | .jagd =>
       if s.gegenstand == .tier then some .nein
@@ -139,10 +149,10 @@ def ersatz (tag : Datum) (s : Schaden) : Option Wertung :=
     | .wild =>
       if s.jagdRuht then (if s.gegenstand == .tier then some .nein else none)
       else if s.massnahmeVereitelt then some .nein
-      else some <| match s.gegenstand with
+      else some <| Wertung.und teil <| match s.gegenstand with
         | .grundOderErzeugnis => .ja
         | .wertkultur => s.vorkehrungen
-        | .tier => s.vorkehrungen
+        | .tier => s.vorkehrungen.oder s.almWeideAusnahme
         | .baumschule => if mindestZaunCm s.einfriedungVor2005 ≤ s.zaunCm then s.vorkehrungen else .nein
 
 /-- § 74 Abs 3: Wer für den Wildschaden an einem Gemeindejagdgebiet haftet. -/
@@ -156,7 +166,7 @@ inductive Haftender where
 /-- § 74 Abs 3 letzter Satz. -/
 def gemeindejagd (jagdverwalter : Bool) : Haftender := if jagdverwalter then .gemeinde else .paechter
 
-/-- § 74 Abs 3 Satz 2: Bei Grundstücken des Eigenjagdgebiets selbst haftet der Jagdausübungsberechtigte ohne anderweitige
+/-- § 74 Abs 3 Satz 2, vorbehaltlich § 74 Abs 1 und 4: Bei Grundstücken des Eigenjagdgebiets selbst haftet der Jagdausübungsberechtigte ohne anderweitige
     Regelung nur, wenn er den Schaden durch unzureichenden Abschuss verschuldet hat; bei angeschlossenen Grundstücken stets
     (Satz 3). Rechtsverhältnis und Vereinbarung gibt der Aufrufer an. -/
 def eigenjagdHaftung (angeschlossen : Bool) (anderesBestimmt : Option Bool) (unzureichenderAbschuss : Wertung) : Wertung :=
@@ -177,7 +187,7 @@ def bis (ende tag : Datum) : Wertung :=
 def kenntnisTag (kenntnis erkennbar : Datum) : Datum := if Datum.lt erkennbar kenntnis then erkennbar else kenntnis
 
 /-- § 76 Satz 1: Anzeige beim Jagdausübungsberechtigten oder Anmeldung bei der Gemeinde binnen 14 Tagen, bei Wildschäden an
-    Wald binnen sechs Monaten. -/
+    Wald binnen sechs Monaten. `wald`: ein **Wildschaden** an Wald; Jagdschäden auch am Wald haben 14 Tage. -/
 def anmeldungRechtzeitig (wald : Bool) (kenntnis erkennbar gemeldet : Datum) : Wertung :=
   let t := kenntnisTag kenntnis erkennbar
   bis (if wald then t.plusMonate 6 else t.plusTage 14) gemeldet
@@ -217,6 +227,7 @@ theorem rechtzeitig_gewahrt (wald : Bool) (a b c : Datum) (e : Wertung) (h : anm
 /-- Verbiss an einer Wiese durch Rotwild. -/
 def musterSchaden : Schaden :=
   { verursacher := .wild, gegenstand := .grundOderErzeugnis, vereinbarung := false, jagdRuht := false, zaunCm := 0,
+    eigenjagd := false, almWeideAusnahme := .nein, mitverursacht := .nein,
     einfriedungVor2005 := false, massnahmeVereitelt := false }
 
 example :
@@ -232,6 +243,10 @@ example :
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true } = none ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with jagdRuht := true, gegenstand := .tier } = some .nein ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with massnahmeVereitelt := true } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with eigenjagd := true } = none ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with mitverursacht := .ja } = some .offen ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .tier, vorkehrungen := .nein } = some .nein ∧
+    ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .tier, vorkehrungen := .nein, almWeideAusnahme := .ja } = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .tier } = some .offen ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .wertkultur, vorkehrungen := .ja } = some .ja ∧
     ersatz ⟨2026, 6, 1⟩ { musterSchaden with gegenstand := .baumschule, zaunCm := 150, vorkehrungen := .ja } = some .ja ∧
