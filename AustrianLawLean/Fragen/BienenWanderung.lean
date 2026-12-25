@@ -40,8 +40,8 @@ theorem frage_bgld_keine_untersagung :
 
 /-- **Frage:** Mein Bienenstand liegt 4,5 km von einer anerkannten Belegstelle mit 4-km-Schutzgebiet im Burgenland. Muss ich ihn
 wegbringen?
-**Antwort:** Nein, außerhalb des festgelegten Radius ordnet § 17 nichts an. Die Verordnung kann den Radius zwischen 4 und 5 km
-wählen; bei 5 km läge der Stand darin. -/
+**Antwort:** Nein, außerhalb des festgelegten Radius ordnet § 17 nichts an. Die Landesregierung legt den Radius zwischen 4 und 5 km
+fest; bei 5 km läge der Stand darin. -/
 theorem frage_bgld_radius :
     AustrianLawLean.BgldBZG.Zucht.imSchutzgebiet 4000 4500 = some false ∧
     AustrianLawLean.BgldBZG.Zucht.imSchutzgebiet 5000 4500 = some true := by decide
@@ -49,7 +49,8 @@ theorem frage_bgld_radius :
 /-- **Frage:** Kann man im Burgenland bestraft werden, wenn man ohne Vereinbarung näher als 600 m an einen fremden
 Hausbienenstand wandert?
 **Antwort:** Ja, § 9 Abs 2 steht im Strafkatalog: Geldstrafe bis 220 Euro, bei Uneinbringlichkeit Arrest bis zwei Wochen
-(§ 19 Abs 1). Ob ein Verstoß vorliegt, entscheidet der Abstand; eine Vereinbarung nach § 9 Abs 3 schließt ihn aus. -/
+(§ 19 Abs 1). Annahme: Weder eine Vereinbarung (§ 9 Abs 3) noch eine Zulassung des Bürgermeisters (Abs 4) noch der fünfjährige
+Bestandsschutz eines alten Wanderplatzes (Abs 2 Satz 2) greift. -/
 theorem frage_bgld_strafe :
     AustrianLawLean.BgldBZG.Strafen.strafrahmen ⟨2027, 6, 1⟩ ⟨9, 2⟩ = some ⟨220, 2⟩ := by decide
 
@@ -70,7 +71,7 @@ theorem frage_ooe_heimstand_im_schutzgebiet :
 
 /-- **Frage:** Wird in Oberösterreich eine einmalige Verletzung der Zuchtbedingungen bestraft?
 **Antwort:** Nein, § 17 Abs 1 lit. e verlangt bei Zuchtbedingungen und Betriebsvorschriften einen wiederholten Verstoß; die
-Auflagen des Anerkennungsbescheides sind dort ohne diesen Zusatz genannt. -/
+Auflagen des Anerkennungsbescheides liest das Modell ohne dieses Erfordernis. -/
 theorem frage_ooe_zuchtbedingungen :
     AustrianLawLean.OoeBZG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ (.zuchtbedingungen false) = none ∧
     AustrianLawLean.OoeBZG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ .auflagenAnerkennung = some 720 := by decide
@@ -85,8 +86,8 @@ theorem frage_stmk_trachtfeld :
     AustrianLawLean.StmkBZG.Wanderung.trachtschutzZustimmungNoetig true 15000 2000 false = true := by decide
 
 /-- **Frage:** Darf ich in der Steiermark Bienen halten, die nicht zur Rasse Carnica gehören?
-**Antwort:** Nein. Nach § 22 ist ausschließlich die Verbreitung der Carnica-Rasse zulässig; nach VwGH 2008/07/0130 verwirklicht
-schon die Imkerei mit nicht reinrassigen Völkern das Tatbild, die Strafe reicht bis 750 Euro oder zwei Monate Arrest (§ 24
+**Antwort:** Nein. Nach § 22 ist ausschließlich die Verbreitung der Carnica-Rasse zulässig; im Fall VwGH 2008/07/0130 wies
+schon die Imkerei mit mehreren nicht reinrassigen Völkern auf die Verbreitung hin; die Strafe reicht bis 750 Euro oder zwei Monate Arrest (§ 24
 Abs 1). -/
 theorem frage_stmk_andere_rasse :
     AustrianLawLean.StmkBZG.Strafen.verbreitungZulaessig false = false ∧
@@ -105,7 +106,7 @@ theorem frage_stmk_grossbekaempfung :
 /-- **Frage:** Mein Stand liegt 6 km von einer neuen Reinzuchtbelegstelle in Tirol und war schon vorher da. Darf ich ihn
 behalten?
 **Antwort:** Offen nach dem Gelände: Das Verbot des Haltens gilt für bestehende Stände nicht, wenn der Zuflug fremder Drohnen
-topographisch oder klimatisch ausgeschlossen ist (§ 8 Abs 3 letzter Satz); sonst ist er verboten. -/
+topographisch oder klimatisch ausgeschlossen ist (§ 8 Abs 3 letzter Satz); sonst ist er verboten, außer die Bezirksverwaltungsbehörde bewilligt eine Ausnahme (Abs 4). -/
 theorem frage_tirol_alter_stand :
     AustrianLawLean.TirBWG.Zucht.verboten ⟨2027, 1, 1⟩ ⟨6000, false, true, true, false⟩ .halten = some false ∧
     AustrianLawLean.TirBWG.Zucht.verboten ⟨2027, 1, 1⟩ ⟨6000, false, true, false, false⟩ .halten = some true := by decide
@@ -115,7 +116,7 @@ kennzeichne?
 **Antwort:** Bis 500 Euro (§ 12 Abs 2 lit a in Verbindung mit § 6 Abs 1). Ja, strafbar; die 2 000 Euro gelten für Abstände und
 Verbote. -/
 theorem frage_tirol_kennzeichnung :
-    AustrianLawLean.TirBWG.Wanderung.maengel ⟨2027, 1, 1⟩ ⟨true, true, false, true, true, false, true⟩ = some [.kennzeichnung] ∧
+    AustrianLawLean.TirBWG.Wanderung.maengel ⟨2027, 1, 1⟩ ⟨true, true, false, true, true, true, false, true⟩ = some [.kennzeichnung] ∧
     AustrianLawLean.TirBWG.Strafen.hoechststrafe ⟨2027, 1, 1⟩ .pflicht6 = some 500 := by decide
 
 /-! ## Vorarlberg -/

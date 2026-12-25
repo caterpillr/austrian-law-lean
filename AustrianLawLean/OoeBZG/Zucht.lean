@@ -27,7 +27,8 @@ die Zulässigerklärung der Bezirksverwaltungsbehörde ersetzt werden, wenn die 
 
 ## Geltungsbeginn
 
-§§ 12 bis 14 gelten seit 1. September 1983. Für frühere Tage ist das Ergebnis `none`.
+§§ 12 bis 14 gelten seit 1. September 1983. Die Fristrechnungen antworten für frühere Tage `none`; die übrigen Rechnungen haben
+keinen Tag als Eingabe und beschreiben die Fassung vom 25. Dezember 2026.
 
 ## Nicht modelliert
 
@@ -77,17 +78,18 @@ def zulaessig (imGebiet zustimmung erklaert : Bool) (_h : Handlung) : Bool := !i
 wird. -/
 def erklaerungSoll (reinzuchtBeeintraechtigt : Wertung) : Wertung := reinzuchtBeeintraechtigt.nicht
 
-/-- § 13 Abs 2 lit. b: Neue Wanderbienenstände sind im Schutzgebiet unzulässig. -/
-def neuerWanderstandZulaessig (meter : Nat) : Bool := !imSchutzgebiet meter
+/-- § 13 Abs 2 lit. b: Ist ein neuer Wanderbienenstand wegen des Schutzgebiets unzulässig? `false` heißt nicht zulässig:
+§§ 8 bis 11 gelten daneben. -/
+def neuerWanderstandVerboten (meter : Nat) : Bool := imSchutzgebiet meter
 
 /-- § 14: Die Anerkennung kann widerrufen werden, wenn die Voraussetzungen wegfallen oder der Halter wiederholt gegen
 Bedingungen oder Auflagen verstößt. -/
 def widerrufbar (voraussetzungenFehlen wiederholtVerstoss : Bool) : Bool := voraussetzungenFehlen || wiederholtVerstoss
 
-/-- Vier Kilometer: 4 000 m liegen im Schutzgebiet, 4 001 m nicht; neue Wanderstände sind nur außerhalb zulässig. -/
+/-- Vier Kilometer: 4 000 m liegen im Schutzgebiet, 4 001 m nicht; neue Wanderstände sind im Schutzgebiet verboten. -/
 theorem ooe_schutzgebiet_vier_km :
     imSchutzgebiet 4000 = true ∧ imSchutzgebiet 4001 = false ∧
-    neuerWanderstandZulaessig 4000 = false ∧ neuerWanderstandZulaessig 4001 = true := by decide
+    neuerWanderstandVerboten 4000 = true ∧ neuerWanderstandVerboten 4001 = false := by decide
 
 /-- § 13 Abs 3: Im Schutzgebiet braucht jede genannte Handlung die Zustimmung oder die Erklärung. -/
 theorem ooe_neuaufstellung_braucht_zustimmung (h : Handlung) :

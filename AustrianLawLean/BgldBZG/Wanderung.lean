@@ -29,7 +29,8 @@ Vwgh, Lvwg, Justiz, Vfgh; nur Rechtssätze bzw. Trefferlisten): zum Burgenland n
 heißt bis einschließlich desselben Tages neun Monate später. (2) ‚Ausstellungsjahr‘ ist das Kalenderjahr der Ausstellung und
 gilt für die Aufstellung. (3) Die Frist von 8 Tagen ist eine Höchstfrist der Behörde; ob ihr Ende auf einem freien Tag rückt,
 ist offen. (4) § 15 gilt nur für Stände, die unter Umgehung des Gesetzes aufgestellt sind; das Wegbringen durch den Verein ist
-nicht Teil der Rechnung.
+nicht Teil der Rechnung. (5) `rechtAusFristablauf` setzt eine Anmeldung mit den Nachweisen des § 11 Abs 1 voraus; ob auch eine
+mangelhafte Anmeldung die Frist auslöst, sagt Abs 3 nicht.
 
 ## Geltungsbeginn
 
@@ -94,7 +95,7 @@ def untersagungRechtzeitig (meldung zustellung : Datum) : Option Wertung :=
   if le geltungsbeginn meldung && le meldung zustellung then bisW (plusTage meldung 8) zustellung else none
 
 /-- § 11 Abs 3: Hat die Partei das Recht, die Wandervölker aufzustellen, weil keine Untersagung rechtzeitig zugestellt wurde?
-`zustellung = none`: bis heute keine Untersagung (nach Ablauf der Frist). Für die Zeit vor Ablauf sagt Abs 3 nichts. -/
+Vorausgesetzt ist eine Anmeldung nach Abs 1. `zustellung = none`: bis heute keine Untersagung (nach Ablauf der Frist). Für die Zeit vor Ablauf sagt Abs 3 nichts. -/
 def rechtAusFristablauf (meldung heute : Datum) (zustellung : Option Datum) : Option Wertung :=
   match zustellung with
   | some z => (untersagungRechtzeitig meldung z).map Wertung.nicht
@@ -128,6 +129,9 @@ wenn sie jünger als neun Monate ist. -/
 theorem bgld_bescheinigung_alter :
     bescheinigungTaugt ⟨2027, 2, 10⟩ ⟨2027, 11, 10⟩ ⟨2027, 11, 20⟩ = true ∧
     bescheinigungTaugt ⟨2027, 2, 10⟩ ⟨2027, 11, 11⟩ ⟨2027, 11, 20⟩ = false ∧
+    -- Lesart: gemessen am Tag der Anmeldung; am Tag der Aufstellung wäre die Bescheinigung hier älter als 9 Monate.
+    bescheinigungTaugt ⟨2027, 2, 10⟩ ⟨2027, 11, 3⟩ ⟨2027, 12, 20⟩ = true ∧
+    le ⟨2027, 12, 20⟩ (plusMonate ⟨2027, 2, 10⟩ 9) = false ∧
     bescheinigungTaugt ⟨2026, 12, 20⟩ ⟨2027, 1, 10⟩ ⟨2027, 1, 20⟩ = false := by decide +kernel
 
 /-- § 11 Abs 3: Zustellung am achten Tag (Dienstag, 11. Mai 2027) rechtzeitig, am neunten nicht; ohne Untersagung entsteht das

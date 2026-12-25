@@ -29,7 +29,8 @@ bienengefährlich‘ stellt der Aufrufer fest. (4) Die Verständigung mindestens
 
 ## Geltungsbeginn
 
-§§ 20, 21 und 23 gelten seit 17. März 1998. Für frühere Tage ist das Ergebnis `none`.
+§§ 20, 21 und 23 gelten seit 17. März 1998. Die Fristrechnungen antworten für frühere Tage `none`; die übrigen Rechnungen
+haben keinen Tag als Eingabe und beschreiben die Fassung vom 25. Dezember 2026.
 
 ## Nicht modelliert
 
@@ -54,6 +55,13 @@ def geltungsbeginn : Datum := ⟨1998, 3, 17⟩
 /-- § 21 Abs 1: Liegt ein Ort `meter` von der Belegstelle im Schutzgebiet? -/
 def imSchutzgebiet (meter : Nat) : Bool := decide (meter ≤ 4000)
 
+/-- § 23 Abs 1 Z 2: die Einstufung des Mittels. -/
+inductive Mittel where
+  | bienengefaehrlich
+  | minderBienengefaehrlich
+  | sonstiges
+  deriving DecidableEq, Repr
+
 /-- § 21 Abs 2 bis 4: Was für ein Volk im Schutzgebiet gilt. -/
 inductive Anordnung where
   | keine
@@ -63,13 +71,16 @@ inductive Anordnung where
   | wanderungUnzulaessig
   /-- Standvolk (Abs 3): verbringen oder umweiseln binnen eines Jahres. -/
   | verbringenOderUmweiseln
+  /-- Neu aufgestelltes Standvolk (Abs 4): braucht die Zustimmung des Belegstelleninhabers (`zulassung`). -/
+  | zustimmungNoetig
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 2 und 3. -/
+/-- § 21 Abs 2 bis 4. `schonDa`: Das Volk war bei der Erklärung schon im Gebiet. -/
 def anordnung (im wandervolk schonDa : Bool) : Anordnung :=
   if !im then .keine
   else if wandervolk then (if schonDa then .nachTrachtAbziehen else .wanderungUnzulaessig)
-  else .verbringenOderUmweiseln
+  else if schonDa then .verbringenOderUmweiseln
+  else .zustimmungNoetig
 
 /-- § 21 Abs 3 Satz 1: Ist am Tag `umgesetzt` verbracht oder umgeweiselt rechtzeitig? -/
 def umsetzungRechtzeitig (festlegung umgesetzt : Datum) : Option Wertung :=
@@ -77,17 +88,22 @@ def umsetzungRechtzeitig (festlegung umgesetzt : Datum) : Option Wertung :=
 
 /-- § 21 Abs 4: Neuaufstellung oder Erweiterung im Schutzgebiet: zulässig mit Zustimmung; sonst entscheidet die
 Bezirksverwaltungsbehörde endgültig, und die Zulassung „ist auszusprechen“, wenn verbürgt ist, dass die Völker dem gezüchteten
-Stamm angehören. `stammVerbuergt`: Wertung der Behörde. -/
+Stamm angehören. Das ist ein hinreichender Grund; was sonst gilt, sagt Abs 4 nicht (`offen`). `stammVerbuergt`: Wertung der
+Behörde. -/
 def zulassung (zustimmung : Bool) (stammVerbuergt : Wertung) : Wertung :=
-  if zustimmung then .ja else stammVerbuergt
+  if zustimmung || stammVerbuergt == .ja then .ja else .offen
 
-/-- § 23 Abs 1 Z 1 und Abs 2: Ist das Ausbringen eines bienenschädlichen Mittels auf blühenden Pflanzen verboten? -/
-def blueteVerboten (rebenOderKartoffeln versuchsanstalt ausnahmeBewilligt : Bool) : Bool :=
-  !(rebenOderKartoffeln || versuchsanstalt || ausnahmeBewilligt)
+/-- § 23 Abs 1 Z 1 und Abs 2 (`wissenschaftlicherVersuch`: ein wissenschaftlicher Versuch der für Pflanzenschutzaufgaben
+zuständigen Versuchsanstalt): Ist das Ausbringen eines bienenschädlichen Mittels auf blühenden Pflanzen verboten? -/
+def blueteVerboten (rebenOderKartoffeln wissenschaftlicherVersuch ausnahmeBewilligt : Bool) : Bool :=
+  !(rebenOderKartoffeln || wissenschaftlicherVersuch || ausnahmeBewilligt)
 
 /-- § 23 Abs 1 Z 2: Unter- und Zwischenkulturen mit beflogenen blühenden Pflanzen: bienengefährliche Mittel nie, minder
-bienengefährliche nur außerhalb der Hauptflugzeit. `true`: zulässig. -/
-def unterkulturZulaessig (bienengefaehrlich hauptflugzeit : Bool) : Bool := !bienengefaehrlich && !hauptflugzeit
+bienengefährliche nur außerhalb der Hauptflugzeit; über andere Mittel sagt Z 2 nichts. `true`: nach Z 2 nicht verboten. -/
+def unterkulturZulaessig : Mittel → Bool → Bool
+  | .bienengefaehrlich, _ => false
+  | .minderBienengefaehrlich, hauptflugzeit => !hauptflugzeit
+  | .sonstiges, _ => true
 
 /-- § 23 Abs 1 Z 3: Pflanzen bis 30 m von Bienenstöcken kurz vor oder nach der Blüte: bienenschädliche Mittel nur außerhalb der
 Flugzeit. `true`: zulässig nach Z 3 (Z 1 gilt daneben für die Blüte selbst). -/
@@ -102,8 +118,8 @@ def verstaendigungRechtzeitig (verstaendigt aktion : Datum) : Option Wertung :=
 theorem stmk_schutzgebiet :
     imSchutzgebiet 4000 = true ∧ imSchutzgebiet 4001 = false ∧
     anordnung false true true = .keine ∧ anordnung true true true = .nachTrachtAbziehen ∧
-    anordnung true true false = .wanderungUnzulaessig ∧ anordnung true false true = .verbringenOderUmweiseln ∧
-    zulassung true .nein = .ja ∧ zulassung false .ja = .ja ∧ zulassung false .nein = .nein ∧ zulassung false .offen = .offen := by
+    anordnung true true false = .wanderungUnzulaessig ∧ anordnung true false true = .verbringenOderUmweiseln ∧ anordnung true false false = .zustimmungNoetig ∧
+    zulassung true .nein = .ja ∧ zulassung false .ja = .ja ∧ zulassung false .nein = .offen ∧ zulassung false .offen = .offen := by
   decide
 
 /-- § 21 Abs 3: ein Jahr ab Festlegung. -/
@@ -116,8 +132,8 @@ binden zusammen. -/
 theorem stmk_spritzverbot :
     blueteVerboten false false false = true ∧ blueteVerboten true false false = false ∧
     blueteVerboten false true false = false ∧ blueteVerboten false false true = false ∧
-    unterkulturZulaessig false false = true ∧ unterkulturZulaessig true false = false ∧
-    unterkulturZulaessig false true = false ∧ nahStockZulaessig 30 true true = false ∧
+    unterkulturZulaessig .minderBienengefaehrlich false = true ∧ unterkulturZulaessig .bienengefaehrlich false = false ∧
+    unterkulturZulaessig .minderBienengefaehrlich true = false ∧ unterkulturZulaessig .sonstiges true = true ∧ nahStockZulaessig 30 true true = false ∧
     nahStockZulaessig 31 true true = true ∧ nahStockZulaessig 30 false true = true ∧ nahStockZulaessig 30 true false = true := by
   decide
 

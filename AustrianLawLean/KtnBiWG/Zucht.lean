@@ -32,6 +32,8 @@ ist eine Höchstfrist; ob sie auf einem freien Tag rückt (der 1. Mai ist ein Fe
 
 § 12 (`LKT40009220`) gilt seit 1. Jänner 2014, § 13 seit 1. Jänner 2008. Die Rechnungen zu § 12 antworten ab 1. Jänner 2014,
 die zu § 13 ab 1. Jänner 2008; für frühere Tage `none`.
+Rechnungen ohne Tag als Eingabe (Radius im Reinzuchtgebiet, Wanderstände, Nachweis) beschreiben die Fassung vom
+25. Dezember 2026.
 
 ## Nicht modelliert
 
@@ -71,12 +73,13 @@ structure Volk where
   gekoert : Bool
 
 /-- § 12 Abs 7 und 8: Darf das Volk im Schutzgebiet gehalten werden? `bienenfrei`: die Belegstelle wurde in einem bienenfreien
-Gebiet bewilligt (dann nur die Völker des Betreibers); sonst nur gekörte Bienen der Rasse Carnica. `none` vor dem 1. Jänner
+Gebiet bewilligt (dann nur die Völker des Betreibers, und im Schutzgebiet nur Carnica, § 2 lit i, § 12 Abs 1); sonst nur
+gekörte Bienen der Rasse Carnica. `none` vor dem 1. Jänner
 2014. -/
 def haltenZulaessig (tag : Datum) (bienenfrei : Bool) (v : Volk) : Option Bool :=
-  if le geltungsbeginn tag then some (if bienenfrei then v.betreiber else v.carnica && v.gekoert) else none
+  if le geltungsbeginn tag then some (if bienenfrei then v.betreiber && v.carnica else v.carnica && v.gekoert) else none
 
-/-- § 12 Abs 10: Ist die Entfernung am Tag `entfernt` bis 1. Mai des Jahres `jahr` erfolgt? -/
+/-- § 12 Abs 10 (vorausgesetzt ist die Aufforderung der Bezirksverwaltungsbehörde): Ist die Entfernung am Tag `entfernt` bis 1. Mai des Jahres `jahr` erfolgt? -/
 def entfernungRechtzeitig (jahr : Nat) (entfernt : Datum) : Option Wertung :=
   if le geltungsbeginn entfernt then bisW ⟨jahr, 5, 1⟩ entfernt else none
 
@@ -110,10 +113,11 @@ theorem ktn_reinzucht_monoton (m : Nat) (h : reinzuchtradiusZulaessig m false = 
 
 example : reinzuchtradiusZulaessig 11000 true = true := ktn_reinzucht_monoton _ (by decide)
 
-/-- § 12 Abs 7 bis 10: In bienenfreien Gebieten zählt nur der Betreiber, sonst gekörte Carnica; Wanderstände nie in ein
+/-- § 12 Abs 7 bis 10: In bienenfreien Gebieten nur Carnica des Betreibers, sonst gekörte Carnica; Wanderstände nie in ein
 Schutzgebiet. -/
 theorem ktn_halten_im_schutzgebiet :
-    haltenZulaessig ⟨2027, 1, 1⟩ true ⟨true, false, false⟩ = some true ∧
+    haltenZulaessig ⟨2027, 1, 1⟩ true ⟨true, true, false⟩ = some true ∧
+    haltenZulaessig ⟨2027, 1, 1⟩ true ⟨true, false, false⟩ = some false ∧
     haltenZulaessig ⟨2027, 1, 1⟩ true ⟨false, true, true⟩ = some false ∧
     haltenZulaessig ⟨2027, 1, 1⟩ false ⟨false, true, true⟩ = some true ∧
     haltenZulaessig ⟨2027, 1, 1⟩ false ⟨false, true, false⟩ = some false ∧

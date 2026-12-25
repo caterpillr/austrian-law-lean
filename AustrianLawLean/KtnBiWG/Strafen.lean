@@ -25,7 +25,8 @@ Rasse ist nach den zur Tatzeit maßgeblichen Kriterien der Fachleute festzustell
 
 **Annahmen (Lesarten):** (1) Ob ein Volk der Rasse Carnica angehört und ob eine andere Strafbestimmung strenger ist, stellt der
 Aufrufer fest. (2) Die Voraussetzungen des § 11 Abs 2 lit a bis d sind kumulativ; lit. b bis d sind Wertungen. (3) Bei der
-Straffreiheit des § 19 Abs 6 Satz 2 müssen die drei Bedingungen lit. a bis c alle erfüllt sein.
+Straffreiheit des § 19 Abs 6 Satz 2 müssen die drei Bedingungen lit. a bis c alle erfüllt sein. (4) ‚Innerhalb von fünf Jahren … von einer Bestrafung abzusehen‘ bezieht das Modell auf
+den Tattag; nach der Gegenlesart zählt der Tag der Bestrafung.
 
 ## Geltungsbeginn
 
@@ -35,7 +36,8 @@ frühere Tage `none`). § 11 gilt seit 1. Jänner 2008; § 19 Abs 6 betrifft die
 ## Nicht modelliert
 
 Die Bewilligungsbedingungen (§ 11 Abs 3 bis 5), die Straftatbestände des § 17 Abs 1 lit. a bis j im Einzelnen (Eingabe: ob ein
-Tatbestand erfüllt ist), § 18 (Herstellung), § 19 Abs 5 (Anzeige; nur für die Straffreiheit benutzt).
+Tatbestand erfüllt ist), § 18 (Herstellung), § 19 Abs 5 (Anzeige; nur für die Straffreiheit benutzt), § 19 Abs 6 Satz 1 (Straffreiheit während des
+Bewilligungs- und Herstellungsverfahrens) und die allgemeine Subsidiarität zum gerichtlichen Strafrecht nach dem VStG.
 
 Keine Rechtsauskunft. Siehe README.
 -/

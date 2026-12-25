@@ -58,20 +58,37 @@ def befoerderungZulaessig (stichtag : Datum) (bienendicht : Bool) : Option Bool 
 
 /-- Die Verstöße gegen § 5. -/
 inductive Mangel where
+  | ursacheNichtFestgestellt
   | ursacheNichtBeseitigt
   | aussenVerfuettert
   | offenAufbewahrt
   | raeubereiFortgesetzt
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 bis 4: `ursacheImEigenenStand`: die Ursache des Befalls liegt im eigenen Stand. -/
-def maengel (stichtag : Datum) (ursacheImEigenenStand beseitigt aussenVerfuettert offenAufbewahrt raeubereiVerhindert : Bool) :
-    Option (List Mangel) :=
-  if le geltungsbeginn stichtag then some ((if ursacheImEigenenStand && !beseitigt then [.ursacheNichtBeseitigt] else [])
-    ++ (if aussenVerfuettert then [.aussenVerfuettert] else [])
-    ++ (if offenAufbewahrt then [.offenAufbewahrt] else [])
-    ++ (if raeubereiVerhindert then [] else [.raeubereiFortgesetzt]))
+/-- Die Lage zu § 5. `befallen`: der eigene Stand wird von Raubbienen befallen; `ursacheImEigenenStand`: die Ursache liegt
+dort; `raubbienenFliegenAus`: vom eigenen Stand fliegen Raubbienen aus. -/
+structure Raeuberei where
+  befallen : Bool
+  ursacheFestgestellt : Bool
+  ursacheImEigenenStand : Bool
+  beseitigt : Bool
+  aussenVerfuettert : Bool
+  offenAufbewahrt : Bool
+  raubbienenFliegenAus : Bool
+  raeubereiVerhindert : Bool
+
+/-- § 5 Abs 1 bis 4: die verletzten Pflichten. Abs 1 trifft den Eigentümer des befallenen Standes, Abs 4 den, von dessen Stand
+die Raubbienen ausfliegen. -/
+def maengel (stichtag : Datum) (r : Raeuberei) : Option (List Mangel) :=
+  if le geltungsbeginn stichtag then some ((if r.befallen && !r.ursacheFestgestellt then [.ursacheNichtFestgestellt] else [])
+    ++ (if r.befallen && r.ursacheImEigenenStand && !r.beseitigt then [.ursacheNichtBeseitigt] else [])
+    ++ (if r.aussenVerfuettert then [.aussenVerfuettert] else [])
+    ++ (if r.offenAufbewahrt then [.offenAufbewahrt] else [])
+    ++ (if r.raubbienenFliegenAus && !r.raeubereiVerhindert then [.raeubereiFortgesetzt] else []))
   else none
+
+/-- Musterfall: kein Befall, nichts falsch gemacht. -/
+def musterRaeuberei : Raeuberei := ⟨false, false, false, false, false, false, false, false⟩
 
 /-- § 6 Abs 4: Liegt ein Stand `meter` von der anerkannten Reinzuchtbelegstelle im Schutzgebiet? -/
 def imSchutzgebiet (meter : Nat) : Bool := decide (meter ≤ 4000)
@@ -108,14 +125,18 @@ theorem vbg_heimstand_bewilligung :
     aufstellung ⟨2027, 1, 1⟩ 100 true true = some .ja ∧ aufstellung ⟨2027, 1, 1⟩ 100 true false = some .nein ∧
     bewilligungSoll .nein = .ja ∧ bewilligungSoll .ja = .nein ∧ bewilligungSoll .offen = .offen := by decide
 
-/-- § 4 und § 5: nur bienendicht; die eigene Ursache muss beseitigt werden, eine fremde nicht; wer Räuberei nicht verhindert,
-verletzt Abs 4. -/
+/-- § 4 und § 5: nur bienendicht; der Befallene stellt die Ursache fest und beseitigt die eigene; die Räuberei verhindern muss
+nur, wer die Raubbienen ausfliegen lässt. -/
 theorem vbg_raeuberei :
     befoerderungZulaessig ⟨2027, 1, 1⟩ true = some true ∧ befoerderungZulaessig ⟨2027, 1, 1⟩ false = some false ∧
-    befoerderungZulaessig ⟨2013, 12, 31⟩ true = none ∧ maengel ⟨2027, 1, 1⟩ false false false false true = some [] ∧
-    maengel ⟨2027, 1, 1⟩ true false false false true = some [.ursacheNichtBeseitigt] ∧
-    maengel ⟨2027, 1, 1⟩ true true true true false = some [.aussenVerfuettert, .offenAufbewahrt, .raeubereiFortgesetzt] ∧
-    maengel ⟨2018, 6, 14⟩ false false false false true = none ∧
+    befoerderungZulaessig ⟨2013, 12, 31⟩ true = none ∧ maengel ⟨2027, 1, 1⟩ musterRaeuberei = some [] ∧
+    maengel ⟨2027, 1, 1⟩ { musterRaeuberei with befallen := true } = some [.ursacheNichtFestgestellt] ∧
+    maengel ⟨2027, 1, 1⟩ { musterRaeuberei with befallen := true, ursacheFestgestellt := true } = some [] ∧
+    maengel ⟨2027, 1, 1⟩ { musterRaeuberei with befallen := true, ursacheFestgestellt := true, ursacheImEigenenStand := true } =
+      some [.ursacheNichtBeseitigt] ∧
+    maengel ⟨2027, 1, 1⟩ { musterRaeuberei with aussenVerfuettert := true, offenAufbewahrt := true, raubbienenFliegenAus := true } =
+      some [.aussenVerfuettert, .offenAufbewahrt, .raeubereiFortgesetzt] ∧
+    maengel ⟨2018, 6, 14⟩ musterRaeuberei = none ∧
     entfernenNachTracht ⟨2027, 1, 1⟩ 100 true true = some true ∧ entfernenNachTracht ⟨2027, 1, 1⟩ 100 true false = some false ∧
     anerkanntNachGesetz true false = true ∧ anerkanntNachGesetz false false = false := by decide
 

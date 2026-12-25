@@ -47,15 +47,18 @@ open AustrianLawLean.Grundlagen.Datum
 /-- Geltungsbeginn des TBWG 2019. -/
 def geltungsbeginn : Datum := ⟨2020, 2, 1⟩
 
-/-- § 5: Ist die Wanderung gestattet? `entgegenstehend`: veterinär- oder pflanzenschutzrechtliche Vorschriften stehen entgegen. -/
-def wanderungGestattet (stichtag : Datum) (entgegenstehend : Bool) : Option Bool :=
-  if le geltungsbeginn stichtag then some (!entgegenstehend) else none
+/-- § 5: Ist die Wanderung gestattet? `entgegenstehend`: veterinär- oder pflanzenschutzrechtliche Vorschriften stehen entgegen;
+`gebietsverbot`: Aufstellen oder Wandern ist am Ziel nach § 8 Abs 3 oder § 9a Abs 2 verboten (`TirBWG.Zucht`). -/
+def wanderungGestattet (stichtag : Datum) (entgegenstehend gebietsverbot : Bool) : Option Bool :=
+  if le geltungsbeginn stichtag then some (!entgegenstehend && !gebietsverbot) else none
 
 /-- Die Lage eines Bienenstandes für die Pflichten des § 6. -/
 structure Stand where
   nameVermerkt : Bool
   adresseVermerkt : Bool
   telefonVermerkt : Bool
+  /-- „an gut sichtbarer Stelle in deutlich lesbarer Form dauerhaft“. -/
+  angabenDauerhaftLesbar : Bool
   beaufsichtigt : Bool
   traenke : Bool
   natuerlichesWasser : Bool
@@ -72,7 +75,7 @@ inductive Mangel where
 /-- § 6 Abs 1 bis 4: die verletzten Pflichten. -/
 def maengel (stichtag : Datum) (s : Stand) : Option (List Mangel) :=
   if le geltungsbeginn stichtag then some (
-  (if s.nameVermerkt && s.adresseVermerkt && s.telefonVermerkt then [] else [.kennzeichnung])
+  (if s.nameVermerkt && s.adresseVermerkt && s.telefonVermerkt && s.angabenDauerhaftLesbar then [] else [.kennzeichnung])
     ++ (if s.beaufsichtigt then [] else [.aufsicht])
     ++ (if s.traenke || s.natuerlichesWasser then [] else [.traenke])
     ++ (if s.befoerderungBienendicht then [] else [.befoerderung]))
@@ -94,12 +97,13 @@ def zulaessig : Massnahme → Bool
   | .unbesiedeltOffenLassen => false
 
 /-- Musterfall: alles erfüllt. -/
-def musterStand : Stand := ⟨true, true, true, true, true, false, true⟩
+def musterStand : Stand := ⟨true, true, true, true, true, true, false, true⟩
 
 /-- § 6: Ohne Telefonnummer ist die Kennzeichnung unvollständig; die natürliche Wasserversorgung ersetzt die Tränke. -/
 theorem tirol_pflichten_maengel :
     maengel ⟨2027, 1, 1⟩ musterStand = some [] ∧
     maengel ⟨2027, 1, 1⟩ { musterStand with telefonVermerkt := false } = some [.kennzeichnung] ∧
+    maengel ⟨2027, 1, 1⟩ { musterStand with angabenDauerhaftLesbar := false } = some [.kennzeichnung] ∧
     maengel ⟨2027, 1, 1⟩ { musterStand with traenke := false, natuerlichesWasser := true } = some [] ∧
     maengel ⟨2027, 1, 1⟩ { musterStand with traenke := false } = some [.traenke] ∧
     maengel ⟨2027, 1, 1⟩ { musterStand with beaufsichtigt := false, befoerderungBienendicht := false } =
@@ -110,7 +114,8 @@ theorem tirol_pflichten_maengel :
 Veterinär- oder Pflanzenschutzrecht. -/
 theorem tirol_raubbienen :
     zulaessig .fortsetzungVerhindern = true ∧ zulaessig .toeten = false ∧ zulaessig .honigAussenVerfuettern = false ∧
-    zulaessig .unbesiedeltOffenLassen = false ∧ wanderungGestattet ⟨2027, 1, 1⟩ false = some true ∧
-    wanderungGestattet ⟨2027, 1, 1⟩ true = some false ∧ wanderungGestattet ⟨2019, 1, 1⟩ false = none := by decide
+    zulaessig .unbesiedeltOffenLassen = false ∧ wanderungGestattet ⟨2027, 1, 1⟩ false false = some true ∧
+    wanderungGestattet ⟨2027, 1, 1⟩ true false = some false ∧ wanderungGestattet ⟨2027, 1, 1⟩ false true = some false ∧
+    wanderungGestattet ⟨2019, 1, 1⟩ false false = none := by decide
 
 end AustrianLawLean.TirBWG.Wanderung
