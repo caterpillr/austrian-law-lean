@@ -92,12 +92,13 @@ def propaedeutikumAbschliessbar (a : Ausbildung) (abschluss : Datum) : Option Bo
 
 /-- § 60 Abs 2, 3: Wer ab dem Inkrafttreten das alte Propädeutikum absolviert, braucht die Handlungsfähigkeit und die
     Voraussetzungen eines Bachelorstudiums; Personen nach Abs 1 Z 1 und 2 (Beginn vorher oder Voraussetzungen nach altem § 10
-    Abs 1 Z 2, 4 oder 5) brauchen die zweite nicht. `none`, wenn es vor dem Inkrafttreten begonnen wurde.
+    Abs 1 Z 2, 4 oder 5) brauchen die zweite nicht. `tag` ist der Tag des Absolvierens; `none` vor dem Inkrafttreten.
     @key 20012578/p60/abs2
     @key 20012578/p60/abs3 -/
-def propaedeutikumVoraussetzungenErfuellt (beginn : Datum) (handlungsfaehig bachelorReif altVoraussetzungen : Bool) : Option Bool :=
-  if Datum.lt beginn inkraft then none
-  else some (handlungsfaehig && (bachelorReif || altVoraussetzungen))
+def propaedeutikumVoraussetzungenErfuellt (tag beginn : Datum) (handlungsfaehig bachelorReif altVoraussetzungen : Bool) :
+    Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (handlungsfaehig && (bachelorReif || Datum.lt beginn inkraft || altVoraussetzungen))
 
 /-- Ergebnis für den Abschluss des Fachspezifikums nach altem Recht. -/
 inductive Erfasst where
@@ -138,7 +139,7 @@ structure Stand where
     zu melden und in die Berufsliste (Fachausbildung) einzutragen.
     @key 20012578/p60/abs7 -/
 def meldungNach60Abs7 (s : Stand) : Bool :=
-  s.praktikum * 3 ≥ s.praktikumSoll * 2 && s.selbsterfahrung * 2 ≥ s.selbsterfahrungSoll && s.theorie * 2 ≥ s.theorieSoll
+  0 < s.praktikumSoll && 0 < s.selbsterfahrungSoll && 0 < s.theorieSoll && s.praktikum * 3 ≥ s.praktikumSoll * 2 && s.selbsterfahrung * 2 ≥ s.selbsterfahrungSoll && s.theorie * 2 ≥ s.theorieSoll
 
 /-- § 60 Abs 8: Bei 300 ECTS Studium der Psychotherapiewissenschaften entfallen § 10 Abs 1 Z 1 und 2 bis 30. September 2030.
     @key 20012578/p60/abs8 -/
@@ -146,11 +147,13 @@ def studiumErsetzt (ects : Nat) (tag : Datum) : Bool :=
   ects ≥ 300 && Datum.le inkraft tag && Datum.le tag ⟨2030, 9, 30⟩
 
 /-- § 61 Abs 1: Anbieten des Propädeutikums bis 30. September 2030, Abs 2: des Fachspezifikums bis 30. September 2038.
-    Das Anerkennungsverfahren (Z 2: Aufnahme binnen sechs Monaten) steckt in `anerkannt`.
+    `anerkannt` heißt: nach Z 1 anerkannt, oder nach Z 2 im Verfahren und binnen sechs Monaten ab der Anerkennung mit der
+    Ausbildung begonnen (diese Frist ist Teil der Eingabe). `none` vor dem Inkrafttreten.
     @key 20012578/p61/abs1
     @key 20012578/p61/abs2 -/
-def angebotZulaessig (fachspezifikum anerkannt : Bool) (tag : Datum) : Bool :=
-  anerkannt && Datum.le inkraft tag && Datum.le tag (if fachspezifikum then ⟨2038, 9, 30⟩ else ⟨2030, 9, 30⟩)
+def angebotZulaessig (fachspezifikum anerkannt : Bool) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (anerkannt && Datum.le tag (if fachspezifikum then ⟨2038, 9, 30⟩ else ⟨2030, 9, 30⟩))
 
 /-- § 61 Abs 3: Neuaufnahme in das Fachspezifikum nur bis längstens 1. Oktober 2030.
     @key 20012578/p61/abs3 -/
@@ -198,10 +201,12 @@ example : propaedeutikumAbschliessbar ⟨some ⟨2024, 1, 1⟩, none, none⟩ �
   rw [propaedeutikum_bis_2030 _ ⟨2024, 1, 1⟩ rfl]; decide
 example : propaedeutikumAbschliessbar ⟨some ⟨2024, 1, 1⟩, none, none⟩ ⟨2030, 10, 1⟩ = some false := by decide
 example : propaedeutikumAbschliessbar ⟨none, none, none⟩ ⟨2026, 1, 1⟩ = none := by decide
-example : propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ true true false = some true ∧
-    propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ true false true = some true ∧
-    propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ true false false = some false ∧
-    propaedeutikumVoraussetzungenErfuellt ⟨2024, 12, 31⟩ true true true = none := by decide
+example : propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ true true false = some true ∧
+    propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ true false true = some true ∧
+    propaedeutikumVoraussetzungenErfuellt ⟨2025, 1, 1⟩ ⟨2025, 1, 1⟩ true false false = some false ∧
+    propaedeutikumVoraussetzungenErfuellt ⟨2025, 3, 1⟩ ⟨2024, 10, 1⟩ true false false = some true ∧
+    propaedeutikumVoraussetzungenErfuellt ⟨2025, 3, 1⟩ ⟨2024, 10, 1⟩ false true true = some false ∧
+    propaedeutikumVoraussetzungenErfuellt ⟨2024, 12, 31⟩ ⟨2024, 10, 1⟩ true true true = none := by decide
 example : fachspezifikumBis ⟨none, some ⟨2024, 6, 1⟩, some ⟨2025, 6, 1⟩⟩ = .nichtGeregelt :=
   vorAbgeschlossenNichtGeregelt _ _ _ rfl rfl (by decide) (by decide) (by decide)
 example : fachspezifikumBis ⟨none, some ⟨2025, 6, 1⟩, some ⟨2025, 9, 1⟩⟩ = .bis ⟨2038, 9, 30⟩ := by decide
@@ -217,8 +222,9 @@ example : meldungNach60Abs7 ⟨200, 300, 100, 200, 300, 600⟩ = true ∧ meldun
   decide
 example : studiumErsetzt 300 ⟨2030, 9, 30⟩ = true ∧ studiumErsetzt 300 ⟨2030, 10, 1⟩ = false ∧
     studiumErsetzt 299 ⟨2026, 1, 1⟩ = false := by decide
-example : angebotZulaessig false true ⟨2030, 9, 30⟩ = true ∧ angebotZulaessig false true ⟨2030, 10, 1⟩ = false ∧
-    angebotZulaessig true true ⟨2038, 9, 30⟩ = true ∧ angebotZulaessig true false ⟨2030, 1, 1⟩ = false := by decide
+example : angebotZulaessig false true ⟨2030, 9, 30⟩ = some true ∧ angebotZulaessig false true ⟨2030, 10, 1⟩ = some false ∧
+    angebotZulaessig true true ⟨2038, 9, 30⟩ = some true ∧ angebotZulaessig true false ⟨2030, 1, 1⟩ = some false ∧
+    angebotZulaessig true true ⟨2024, 12, 31⟩ = none := by decide
 example : antragOhneQualifikationsnachweis false ⟨2030, 1, 1⟩ = false := by decide
 example : altesVerfahrenZulaessig ⟨2024, 12, 31⟩ = true ∧ altesVerfahrenZulaessig ⟨2025, 1, 1⟩ = false := by decide
 

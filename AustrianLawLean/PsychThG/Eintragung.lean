@@ -41,11 +41,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 seither in der Stammfassung. Die Funktionen mit einem Tag geben vorher `none`. Wer am Tag des Inkrafttretens in der alten
 Psychotherapeutenliste stand, ist nach § 59 Abs 1 eingetragen und berechtigt (`Person.altListe`).
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 62 und § 25 Abs 2 Satz 2 lassen eine Eintragung ohne Qualifikationsnachweis zu; § 22 Abs 1 Z 3 verlangt für die Berechtigung
+  einen Qualifikationsnachweis nach §§ 26 oder 27. Ob so Eingetragene berechtigt sind, lässt das Modell offen (`Person.ohneNachweisEingetragen`).
+
 ## Lesarten
 
 * **Drei Monate (§ 24 Abs 3, 4):** Ein Nachweis mit Datum `d` ist am Antragstag `a` nicht älter als drei Monate, wenn `a` nicht nach
   `d` plus drei Kalendermonate liegt (Klemmregel am Monatsende). Ein Alterserfordernis an einen Nachweis, keine Frist: Es wird nicht
-  auf einen Werktag verschoben.
+  auf einen Werktag verschoben. Gegenlesart: Verschiebung eines auf Samstag, Sonntag oder Feiertag fallenden letzten Tages wie bei
+  einer Frist (§ 33 Abs 2 AVG); dann wäre der Nachweis noch am folgenden Werktag tauglich.
 * **Jahresgrenze (§ 25 Abs 2):** Am Jahrestag selbst lässt das Modell offen, ob „zumindest ein Jahr verstrichen“ ist und ob ein Besuch
   genau ein Jahr vorher noch „innerhalb des letzten Jahres“ liegt.
 * **Strafregister (§ 24 Abs 4):** Jeder Staat mit mehr als sechs Monaten Aufenthalt braucht seinen eigenen Nachweis; auf die
@@ -64,6 +72,7 @@ Tätigkeit des Betreffenden nicht bestehen muss«). Im Modell bleibt sie eine We
 * @nicht-modelliert 20012578/p22/abs2: Inhaltliche Gebiete der Ausbildung „in angemessenem Umfang“: ohne Zahl; der Inhalt ist Katalog.
 * @nicht-modelliert 20012578/p27/abs1: Anerkennung einer Berufsqualifikation aus EU/EWR/Schweiz nach der Richtlinie 2005/36/EG; die Entsprechung ist Tatsache.
 * @nicht-modelliert 20012578/p27/abs2: Gleichstellung der Drittstaatsangehörigen: Aussage über den Personenkreis, hier in `drittland` vorausgesetzt.
+* @nicht-modelliert 20012578/p27/abs4: Wann die Bedingung zu stellen ist (wesentliche Unterschiede) und das Wahlrecht: Wertung; die Höchstdauer in `lehrgangZulaessig`.
 * @nicht-modelliert 20012578/p27/abs5: Begriff der wesentlichen Unterschiede: Wertung.
 * @nicht-modelliert 20012578/p27/abs6: Verhältnismäßigkeit: Wertung.
 * @nicht-modelliert 20012578/p67/abs1: Inkrafttreten mit 1. Jänner 2025; als `inkraft` in den Funktionen berücksichtigt.
@@ -94,6 +103,8 @@ structure Person where
   vertrauenswuerdig : Wertung := .offen
   /-- Z 3 (§§ 26, 27). -/
   qualifikation : Bool
+  /-- Ohne Qualifikationsnachweis eingetragen (§ 62 oder § 25 Abs 2 Satz 2). -/
+  ohneNachweisEingetragen : Bool
   /-- Z 4. -/
   sprache : Bool
   /-- Z 5. -/
@@ -116,8 +127,9 @@ def berechtigt (p : Person) (tag : Datum) : Option Wertung :=
   else if p.ruht then some .nein
   else if p.altListe then some .ja
   else some <|
-    Wertung.und (Wertung.ofBool (p.handlungsfaehig && p.qualifikation && p.sprache && p.versichert && p.eingetragen))
-      (Wertung.und p.eignung p.vertrauenswuerdig)
+    Wertung.und (Wertung.ofBool (p.handlungsfaehig && p.sprache && p.versichert && p.eingetragen))
+      (Wertung.und (if p.qualifikation then .ja else if p.ohneNachweisEingetragen then .offen else .nein)
+        (Wertung.und p.eignung p.vertrauenswuerdig))
 
 /-- Qualifikationsnachweis (§ 22 Abs 1 Z 3): im Inland das Abschlusszertifikat der Approbationsprüfung (§ 26), sonst eine
     Anerkennung nach § 27.
@@ -162,10 +174,11 @@ structure Aufenthalt where
 /-- „jeweils mehr als sechs Monate“ (§ 24 Abs 4 Satz 1). -/
 def mehrAlsSechsMonate (a : Aufenthalt) : Bool := a.monate > 6 || (a.monate == 6 && a.resttage > 0)
 
-/-- § 24 Abs 4 Satz 1: Von jedem Staat mit mehr als sechs Monaten Aufenthalt liegt ein Nachweis vor.
+/-- § 24 Abs 4 Satz 1: Zumindest eine Bescheinigung ist vorgelegt, und von jedem Staat mit mehr als sechs Monaten Aufenthalt liegt ein Nachweis vor.
+    Die Liste führt auch Österreich mit der Strafregisterbescheinigung.
     @key 20012578/p24/abs4/satz1 -/
 def nachweiseVollstaendig (l : List Aufenthalt) : Bool :=
-  l.all (fun a => !mehrAlsSechsMonate a || a.nachweis)
+  l.any (fun a => a.nachweis) && l.all (fun a => !mehrAlsSechsMonate a || a.nachweis)
 
 /-- § 24 Abs 4 Satz 1 und 3: vollständige Nachweise, keine hindernde Verurteilung, Vorkommnisse der Fachausbildung einbezogen.
     Ob eine Verurteilung eine verlässliche Ausübung nicht erwarten lässt, ist Wertung; feststeht „nein“ bei fehlendem Nachweis.
@@ -182,11 +195,14 @@ structure Sprachlage where
   absolviertesStudiumInSprache : Bool
   maturaInSprache : Bool
 
-/-- § 24 Abs 5: Der Nachweis ist erbracht oder entfällt.
+/-- § 24 Abs 5: Mit Zertifikat oder aus den Unterlagen ist der Nachweis erbracht. Bei den vier Ausnahmen „kann“ er entfallen
+    (Ermessen: offen), sonst fehlt er.
     @key 20012578/p24/abs5 -/
-def sprachnachweis (s : Sprachlage) : Bool :=
-  s.zertifikatB2 || s.ausUnterlagen || s.psychotherapieAusbildungInSprache || s.hochschulstudiumInSprache ||
-    s.absolviertesStudiumInSprache || s.maturaInSprache
+def sprachnachweis (s : Sprachlage) : Wertung :=
+  if s.zertifikatB2 || s.ausUnterlagen then .ja
+  else if s.psychotherapieAusbildungInSprache || s.hochschulstudiumInSprache || s.absolviertesStudiumInSprache ||
+      s.maturaInSprache then .offen
+  else .nein
 
 /-- Berufssitz und Versicherung bei der Eintragung. -/
 structure Ausstattung where
@@ -232,17 +248,19 @@ def fortbildungFuerWiedereintragung (streichung antrag : Datum) (l : List Besuch
     else some genug
 
 /-- § 25 Abs 2: Nachzuweisen sind § 22 Abs 1 Z 1, 2, 3 und 5 (nicht die Sprachkenntnisse der Z 4) und die Fortbildung.
-    Satz 2: Statt des Qualifikationsnachweises genügen die Ausbildungsnachweise nach dem alten § 17 Abs 2.
+    Satz 2: Statt des Qualifikationsnachweises genügen die Ausbildungsnachweise nach dem alten § 17 Abs 2. Fehlt die
+    Versicherung und ist die Nichtausübung gemeldet, bleibt offen, ob § 24 Abs 2 auch hier den Verzicht zulässt.
     @key 20012578/p25/abs2/satz2 -/
-def wiedereintragung (p : Person) (altAusbildungsnachweise : Bool) (streichung antrag : Datum) (l : List Besuch) :
-    Option Wertung :=
+def wiedereintragung (p : Person) (altAusbildungsnachweise nichtausuebungGemeldet : Bool) (streichung antrag : Datum)
+    (l : List Besuch) : Option Wertung :=
   (fortbildungFuerWiedereintragung streichung antrag l).map fun f =>
-    Wertung.und (Wertung.ofBool (p.handlungsfaehig && (p.qualifikation || altAusbildungsnachweise) && p.versichert))
-      (Wertung.und (Wertung.und p.eignung p.vertrauenswuerdig) f)
+    Wertung.und (Wertung.ofBool (p.handlungsfaehig && (p.qualifikation || altAusbildungsnachweise)))
+      (Wertung.und (if p.versichert then .ja else if nichtausuebungGemeldet then .offen else .nein)
+        (Wertung.und (Wertung.und p.eignung p.vertrauenswuerdig) f))
 
-/-- § 25 Abs 3: Ist die Unterbrechung länger als fünf Jahre, braucht es innerhalb des letzten Jahres vor Aufnahme 2,5 ECTS
+/-- § 25 Abs 3: Das Ergebnis „ja“ heißt: kein weiterer Nachweis nach dieser Bestimmung. Ist die Unterbrechung länger als fünf Jahre, braucht es innerhalb des letzten Jahres vor Aufnahme 2,5 ECTS
     (in Zehnteln: 25). Unter fünf Jahren wird nichts verlangt. Am Jahrestag des Besuchs bleibt es offen. `none` vor dem
-    Inkrafttreten. Die Einheiten stehen als Zehntel-ECTS in `Besuch.einheiten`.
+    Inkrafttreten. Die Für diese Funktion stehen in `Besuch.einheiten` Zehntel-ECTS statt Fortbildungseinheiten.
     @key 20012578/p25/abs3 -/
 def wiederaufnahme (beginnUnterbrechung aufnahme : Datum) (l : List Besuch) : Option Wertung :=
   if Datum.lt aufnahme inkraft then none
@@ -251,14 +269,21 @@ def wiederaufnahme (beginnUnterbrechung aufnahme : Datum) (l : List Besuch) : Op
   else if einheitenMitJahrestag l aufnahme ≥ 25 then some .offen
   else some .nein
 
+/-- Ausgang des Verfahrens nach § 25 Abs 1. -/
+inductive Bescheid where
+  | eintragen
+  | versagen
+  | offen
+  deriving DecidableEq
+
 /-- § 25 Abs 1: Wer die Voraussetzungen erfüllt, ist einzutragen; wer nicht, dem ist die Eintragung bescheidmäßig zu versagen.
     Ein offenes Ergebnis lässt die Entscheidung offen.
     @key 20012578/p25/abs1 -/
-def bescheid (voraussetzungen : Wertung) : String :=
+def bescheid (voraussetzungen : Wertung) : Bescheid :=
   match voraussetzungen with
-  | .ja => "eintragen"
-  | .nein => "versagen"
-  | .offen => "offen"
+  | .ja => .eintragen
+  | .nein => .versagen
+  | .offen => .offen
 
 /-! ## Anerkennung aus dem Ausland (§ 27) -/
 
@@ -269,7 +294,7 @@ def drittland (berechtigtImEwr : Bool) (bescheinigteMonate : Nat) : Bool := bere
 
 /-- § 27 Abs 4: Die Bedingung ist ein Anpassungslehrgang von höchstens drei Jahren oder eine Eignungsprüfung; die Wahl steht der
     Antragstellerin bei Niveau nach Art 11 lit c, d oder e zu.
-    @key 20012578/p27/abs4 -/
+    Hier nur die Höchstdauer; wann die Bedingung zu stellen ist (wesentliche Unterschiede), ist Wertung. -/
 def lehrgangZulaessig (monate : Nat) : Bool := monate ≤ 36
 
 /-- § 27 Abs 7: Aus einem Staat ohne Reglementierung zählt der Nachweis, wenn die Ausbildung reglementiert war oder der Beruf in den
@@ -317,8 +342,8 @@ theorem wiedereintragung_vor_jahr_ohne_fortbildung (streichung antrag : Datum) (
   simp [fortbildungFuerWiedereintragung, h0, h]
 
 /-- Bei der Wiedereintragung zählen die Sprachkenntnisse nicht (§ 25 Abs 2 nennt Z 4 nicht). -/
-theorem sprache_unerheblich (p : Person) (a : Bool) (s t : Datum) (l : List Besuch) :
-    wiedereintragung { p with sprache := false } a s t l = wiedereintragung { p with sprache := true } a s t l := rfl
+theorem sprache_unerheblich (p : Person) (a n : Bool) (s t : Datum) (l : List Besuch) :
+    wiedereintragung { p with sprache := false } a n s t l = wiedereintragung { p with sprache := true } a n s t l := rfl
 
 /-- Unterbrechung bis einschließlich fünf Jahre verlangt nichts. -/
 theorem fuenf_jahre_nichts (b a : Datum) (l : List Besuch) (h0 : Datum.lt a inkraft = false)
@@ -330,10 +355,13 @@ theorem fuenf_jahre_nichts (b a : Datum) (l : List Besuch) (h0 : Datum.lt a inkr
 /-- Muster: alle Voraussetzungen erfüllt. -/
 def musterPerson : Person :=
   { handlungsfaehig := true, eignung := .ja, vertrauenswuerdig := .ja, qualifikation := true, sprache := true,
-    versichert := true, eingetragen := true, ruht := false, altListe := false }
+    versichert := true, eingetragen := true, ohneNachweisEingetragen := false, ruht := false, altListe := false }
 
 example : berechtigt musterPerson ⟨2026, 10, 1⟩ = some .ja := by decide
 example : berechtigt { musterPerson with vertrauenswuerdig := .offen } ⟨2026, 10, 1⟩ = some .offen := by decide
+example : berechtigt { musterPerson with qualifikation := false, ohneNachweisEingetragen := true } ⟨2031, 1, 1⟩ = some .offen := by
+  decide
+example : berechtigt { musterPerson with qualifikation := false } ⟨2031, 1, 1⟩ = some .nein := by decide
 example : berechtigt { musterPerson with eingetragen := false } ⟨2026, 10, 1⟩ = some .nein :=
   ohne_eintragung_nein _ _ rfl rfl (by decide)
 example : berechtigt { musterPerson with versichert := false, eignung := .offen } ⟨2026, 10, 1⟩ = some .nein :=
@@ -355,12 +383,13 @@ example : nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = true �
     nichtAelterAlsDreiMonate ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = false := by decide
 example : mehrAlsSechsMonate ⟨6, 0, false⟩ = false ∧ mehrAlsSechsMonate ⟨6, 1, false⟩ = true ∧
     mehrAlsSechsMonate ⟨7, 0, false⟩ = true := by decide
-example : nachweiseVollstaendig [⟨6, 0, false⟩, ⟨40, 0, true⟩] = true ∧ nachweiseVollstaendig [⟨6, 1, false⟩] = false := by
-  decide
+example : nachweiseVollstaendig [⟨6, 0, false⟩, ⟨40, 0, true⟩] = true ∧ nachweiseVollstaendig [⟨6, 1, false⟩, ⟨40, 0, true⟩] = false ∧
+    nachweiseVollstaendig [] = false ∧ nachweiseVollstaendig [⟨3, 0, false⟩] = false := by decide
 example : vertrauensnachweis [⟨60, 0, true⟩] .ja .ja = .ja ∧ vertrauensnachweis [⟨60, 0, true⟩] .offen .ja = .offen ∧
     vertrauensnachweis [⟨60, 0, false⟩] .offen .ja = .nein := by decide
-example : sprachnachweis ⟨false, false, false, false, false, true⟩ = true ∧
-    sprachnachweis ⟨false, false, false, false, false, false⟩ = false := by decide
+example : sprachnachweis ⟨true, false, false, false, false, false⟩ = .ja ∧
+    sprachnachweis ⟨false, false, false, false, false, true⟩ = .offen ∧
+    sprachnachweis ⟨false, false, false, false, false, false⟩ = .nein := by decide
 example : ausstattungGenuegt ⟨true, true, false⟩ = .ja ∧ ausstattungGenuegt ⟨false, false, true⟩ = .offen ∧
     ausstattungGenuegt ⟨true, false, false⟩ = .nein := by decide
 -- Fortbildung zur Wiedereintragung: Streichung am 1. 3. 2025, Antrag am 1. 6. 2026.
@@ -373,16 +402,18 @@ example : fortbildungFuerWiedereintragung ⟨2025, 3, 1⟩ ⟨2026, 2, 28⟩ [] 
 example : fortbildungFuerWiedereintragung ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ [] = some .offen := by decide
 example : fortbildungFuerWiedereintragung ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ [] = some .nein := by decide
 example : fortbildungFuerWiedereintragung ⟨2023, 3, 1⟩ ⟨2024, 12, 31⟩ [] = none := by decide
-example : wiedereintragung { musterPerson with qualifikation := false, sprache := false } true ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] =
+example : wiedereintragung { musterPerson with qualifikation := false, sprache := false } true false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] =
     some .ja := by decide
-example : wiedereintragung musterPerson false ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ [] = some .nein := by decide
+example : wiedereintragung musterPerson false false ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ [] = some .nein := by decide
+example : wiedereintragung { musterPerson with versichert := false } false true ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .offen ∧
+    wiedereintragung { musterPerson with versichert := false } false false ⟨2025, 3, 1⟩ ⟨2026, 2, 1⟩ [] = some .nein := by decide
 -- Wiederaufnahme nach Unterbrechung seit 1. 6. 2021.
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 1⟩ [] = some .ja := fuenf_jahre_nichts _ _ _ (by decide) (by decide)
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ [] = some .nein := by decide
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ [⟨⟨2026, 1, 1⟩, 25⟩] = some .ja := by decide
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ [⟨⟨2026, 1, 1⟩, 24⟩] = some .nein := by decide
 example : wiederaufnahme ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ [⟨⟨2025, 6, 2⟩, 25⟩] = some .offen := by decide
-example : bescheid .ja = "eintragen" ∧ bescheid .nein = "versagen" ∧ bescheid .offen = "offen" := by decide
+example : bescheid .ja = .eintragen ∧ bescheid .nein = .versagen ∧ bescheid .offen = .offen := by decide
 example : drittland true 36 = true ∧ drittland true 35 = false ∧ drittland false 120 = false := by decide
 example : lehrgangZulaessig 36 = true ∧ lehrgangZulaessig 37 = false := by decide
 example : nichtReglementiert false 12 = true ∧ nichtReglementiert false 11 = false ∧ nichtReglementiert true 0 = true := by decide

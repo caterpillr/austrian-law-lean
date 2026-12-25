@@ -14,10 +14,9 @@ namespace AustrianLawLean.Fragen.PsychotherapieAusbildung
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 open AustrianLawLean.PsychThG.AusbildungUebergang in
-/-- **Frage:** Ich habe das alte Propädeutikum im Jahr 2024 begonnen. Kann ich es im Herbst 2030 noch nach altem Recht abschließen?
-    **Antwort:** Nein. Der Abschluss nach altem Recht geht bis längstens 30. September 2030 (§ 60 Abs 1 PThG 2024); am
-    1. Oktober 2030 ist es zu spät. -/
-theorem frage_propaedeutikum_herbst_2030 :
+/-- **Frage:** Ich habe das alte Propädeutikum im Jahr 2024 begonnen. Kann ich es am 1. Oktober 2030 noch nach altem Recht abschließen?
+    **Antwort:** Nein. Der Abschluss nach altem Recht geht bis längstens 30. September 2030 (§ 60 Abs 1 PThG 2024). -/
+theorem frage_propaedeutikum_oktober_2030 :
     propaedeutikumAbschliessbar ⟨some ⟨2024, 3, 1⟩, none, none⟩ ⟨2030, 10, 1⟩ = some false := by decide
 
 open AustrianLawLean.PsychThG.AusbildungUebergang in
@@ -35,7 +34,7 @@ theorem frage_neuaufnahme_november_2030 : neuaufnahmeZulaessig ⟨2030, 11, 2⟩
 
 open AustrianLawLean.PsychThG.Ausbildung in
 /-- **Frage:** Ich habe einen Bachelor in Psychologie mit 180 ECTS. Ist damit der erste Ausbildungsabschnitt erledigt?
-    **Antwort:** Ja (§ 10 Abs 2 Z 2 PThG 2024), im Modell ab dem 1. Oktober 2026. Den zweiten Abschnitt, das Masterstudium der
+    **Antwort:** Ja (§ 10 Abs 2 Z 2 PThG 2024; § 10 gilt seit 1. Oktober 2026, geprüft wird hier nur die Vorbildung). Den zweiten Abschnitt, das Masterstudium der
     Psychotherapie, ersetzt er nicht. -/
 theorem frage_psychologie_bachelor :
     abschnittEins { musterVorbildung with bachelorPsychologie := 180 } = true ∧
