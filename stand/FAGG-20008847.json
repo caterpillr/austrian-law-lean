@@ -73,6 +73,7 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/FAGG/OnlineRuecktritt.lean",
+        "AustrianLawLean/FAGG/Ruecktrittsfrist.lean",
         "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },

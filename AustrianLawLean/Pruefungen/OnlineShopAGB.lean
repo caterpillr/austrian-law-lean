@@ -80,7 +80,7 @@ theorem gegenbeispiel_gutschein_und_gebuehr :
   decide
 
 /-- Gegenbeispiel 2 (Fehlende Rücktrittsbelehrung): Fällt in Stufe 1 durch — und verlängert die
-    Rücktrittsfrist des Kunden von 14 auf 379 Tage (12 Monate + 14 Tage), bei gleichzeitigem
+    Rücktrittsfrist des Kunden um zwölf Monate (bei Lieferung am 2. November 2026 auf 379 Tage, mit einem 29. Februar dazwischen 380), bei gleichzeitigem
     Wegfall jeder Wertersatzhaftung (§§ 12 Abs 1 und 15 Abs 4 Satz 2 FAGG). Die Rücksendekosten
     (§ 15 Abs 2) entfallen erst, wenn auch die Kosteninformation (§ 4 Abs 1 Z 9) fehlt. -/
 def entwurfOhneBelehrung : OnlineShopAGB :=
@@ -92,7 +92,7 @@ theorem gegenbeispiel_ohne_belehrung :
     ruecktrittsfristTage
       { verbraucher := true, ort := .fernabsatz, erstabschluss := true,
         unerbetenerBesuchUnterDruck := false, ausnahme := .keine,
-        ueberRuecktrittsrechtBelehrt := false, ueberRuecksendekostenBelehrt := true } = 379 := by
+        ueberRuecktrittsrechtBelehrt := false, ueberRuecksendekostenBelehrt := true } ⟨2026, 11, 2⟩ = (379, 379) := by
   decide
 
 /-- Gegenbeispiel 3 („Auf B-Ware/Gebrauchtware nur 1 Jahr Gewährleistung“ in AGB + „nur Reparatur“):

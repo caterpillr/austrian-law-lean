@@ -21,6 +21,11 @@ import AustrianLawLean.MRG.Mietzins
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.EheG.Scheidung
+import AustrianLawLean.ZPO.Besitzstoerung454
+import AustrianLawLean.StPO.Beendigung
+import AustrianLawLean.KSchG.Immobiliengeschaefte
+import AustrianLawLean.ABGB.DienstvertragAufloesung
+import AustrianLawLean.AussStrG.Rekurs
 
 /-!
 # Fristen im Alltag: die Zeilen der Übersichtsseite
@@ -34,21 +39,43 @@ beweist ein Satz, dass das Fristende der Fachfunktion die Dauer aus der Tabelle 
 Fachfunktion macht, wenn die Frist rechnerisch am 24. Dezember 2026 (Donnerstag) endet. Je Lebensbereich ein durchgerechnetes Beispiel
 (`beispiel`, `beispiel_…`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
+Nur gelesen, ohne Lean-Rechnung zum freien Tag: die Zellen ‚hier nicht geprüft‘ (Arbeitnehmerveranlagung, Verbraucherkredit,
+Kündigungsentschädigung) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
+
+## Rechtsprechung
+
+Gelesen am 25. Dezember 2026 (RIS Justiz).
+
+* **OGH RS0034350** (`ECLI:AT:OGH0002:1973:RS0034350`): »Die dreijährige Verjährungsfrist des § 1487 ABGB für die Vertragsanfechtung wegen
+  eines Irrtums, wobei sich der andere vertragschließende Teil keiner List schuldig gemacht hat, beginnt schon mit dem Vertragsabschluss zu
+  laufen«. Darum steht bei der Irrtumsanfechtung ‚Vertragsabschluss‘.
+* **OGH RS0017550** (`ECLI:AT:OGH0002:1965:RS0017550`): »Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf
+  Verjährungsfristen anzuwenden«.
+* **OGH RS0038465** (`ECLI:AT:OGH0002:1990:RS0038465`): »§ 902 ABGB sieht eine Verlängerung der Frist um den Postenlauf nicht vor.«
+* **OGH RS0020832** (`ECLI:AT:OGH0002:1993:RS0020832`): »Wo das Gesetz eine materiellrechtliche Frist für die Einbringung einer Klage setzt,
+  weil es damit die Abgabe einer bestimmten Willenserklärung fingiert, muß die KLage innerhalb der Frist bereits bei Gericht eingelangt sein.«
+* **OGH RS0133859** (`ECLI:AT:OGH0002:2021:RS0133859`): »Die kurze Verjährungsfrist des § 1487a ABGB beginnt für Pflichtteilsansprüche
+  frühestens ein Jahr nach dem Tod des Erblassers zu laufen.«
+* **OGH RS0034533** (`ECLI:AT:OGH0002:1986:RS0034533`): »Verfallsklauseln in Kollektivverträgen sind nach ständiger Rechtsprechung nichtig,
+  wenn sie a) durch eine unangemessen kurze Ausschlussfrist die Geltendmachung von Ansprüchen ohne sachlichen Grund übermäßig erschweren«.
+  Daher der Hinweis auf kurze Verfallsfristen bei „Arbeit“.
+
 ## Befunde
 
-* Drei Regeln für den 24. Dezember stehen nebeneinander: Verwaltung und Finanzamt verschieben ihn (§ 33 Abs 2 AVG, § 108 Abs 3 BAO), die
-  Zivilprozessordnung und die Fristen des bürgerlichen Rechts nicht (§ 126 Abs 2 ZPO, § 903 ABGB, Art 5 EuFrÜb); Notfristen im Rechtsmittel
-  sind vom 24. Dezember bis 6. Jänner gehemmt (§ 222 ZPO).
+* **Befund:** Der 24. Dezember verschiebt eine Frist bei Behörden und beim Finanzamt, bei Gericht und im bürgerlichen Recht nicht
+  (`frei_passt_verwaltung`, `frei_passt_privatrecht`).
+* **Befund:** Die Weihnachtspause verlängert Berufung und Rekurs im gewöhnlichen Zivilprozess (`frei_passt_gericht`).
 
 ## Nicht modelliert
 
 * Fristen ohne gerechnetes Fristende: Versicherung (§ 5c VersVG), Garantie, Probezeit, Kündigungsfristen im Dienstverhältnis, Erbantritt,
-  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG). Sie stehen auf der Seite ohne Verweis auf ein Modell.
+  befristete Miete (§ 29 Abs 2 MRG), Anfechtung der Entlassung (§ 106 ArbVG), Rücktritt nach § 3 KSchG, Klagen gegen Bescheide der
+  Sozialversicherung (§ 67 ASGG), Revision und Beschwerde an den Verfassungsgerichtshof. Sie stehen auf der Seite ohne Verweis auf ein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -75,19 +102,25 @@ inductive Zeile
   | berufung
   | rekurs
   | wiedereinsetzung
+  | besitzstoerung
+  | strafurteil
   | onlineKauf
-  | haustuerRuecktritt
+  | ruecktrittUmstaende
   | kreditRuecktritt
   | gewaehrleistungWare
   | gewaehrleistungImmobilie
+  | gewaehrleistungSonstige
   | mieterKuendigung
   | aufkuendigungEinwendungen
   | mietzinsUeberpruefung
+  | wohnungszusage
   | kuendigungsanfechtung
   | urlaubVerjaehrt
+  | kuendigungsentschaedigung
   | pflichtteil
   | scheidungVerschulden
   | anfechtungIrrtum
+  | rekursAusserstreit
   | schadenersatz
   | rechnungen
   | allgemeineVerjaehrung
@@ -121,19 +154,25 @@ def dauer : Zeile → Dauer
   | .berufung => .wochen 4
   | .rekurs => .tage 14
   | .wiedereinsetzung => .tage 14
+  | .besitzstoerung => .tage 30
+  | .strafurteil => .tage 3
   | .onlineKauf => .tage 14
-  | .haustuerRuecktritt => .tage 14
+  | .ruecktrittUmstaende => .wochen 1
   | .kreditRuecktritt => .tage 14
   | .gewaehrleistungWare => .jahre 2
   | .gewaehrleistungImmobilie => .jahre 3
+  | .gewaehrleistungSonstige => .jahre 2
   | .mieterKuendigung => .monate 1
   | .aufkuendigungEinwendungen => .wochen 4
   | .mietzinsUeberpruefung => .jahre 3
+  | .wohnungszusage => .wochen 1
   | .kuendigungsanfechtung => .wochen 2
   | .urlaubVerjaehrt => .jahre 2
+  | .kuendigungsentschaedigung => .monate 6
   | .pflichtteil => .jahre 3
   | .scheidungVerschulden => .monate 6
   | .anfechtungIrrtum => .jahre 3
+  | .rekursAusserstreit => .tage 14
   | .schadenersatz => .jahre 3
   | .rechnungen => .jahre 3
   | .allgemeineVerjaehrung => .jahre 30
@@ -153,7 +192,7 @@ inductive Zusatz
   deriving DecidableEq, Repr
 
 def zusatz : Zeile → Zusatz
-  | .gewaehrleistungWare | .gewaehrleistungImmobilie => .danach (.monate 3)
+  | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige => .danach (.monate 3)
   | .pflichtteil | .schadenersatz => .hoechstens (.jahre 30)
   | .scheidungVerschulden => .hoechstens (.jahre 10)
   | _ => .keiner
@@ -171,46 +210,59 @@ def Zusatz.hoechst : Zusatz → Option Dauer
 /-- Womit die Frist beginnt. -/
 inductive Beginn
   | zustellung
+  | zustellungOderVerkuendung
   | ausfertigung
   | uebergabeMandat
   | bekanntgabe
   | zustellungUrteil
   | wegfallHindernis
+  | kenntnisStoerung
+  | verkuendung
   | erhaltWare
-  | urkunde
+  | erkennenUndBelehrung
   | vertragOderInfo
   | uebergabeSache
   | kuendigungstermin
   | mietzinsvereinbarung
+  | zusage
   | zugangKuendigung
   | urlaubsjahrEnde
-  | kenntnis
-  /-- § 1487 ABGB nennt keinen Beginn. -/
-  | nichtGenannt
+  | anspruchErhebbar
+  | kenntnisTatsachen
+  | kenntnisScheidungsgrund
+  | vertragsabschluss
+  | kenntnisSchaden
   | rechnung
   | nichtgebrauch
   | jahresende
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn
-  | .bescheidbeschwerde | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag => .zustellung
+  | .bescheidbeschwerde => .zustellungOderVerkuendung
+  | .einspruchStrafverfuegung | .vorstellung | .vorlageantrag => .zustellung
   | .anonymverfuegung => .ausfertigung
   | .organmandat => .uebergabeMandat
   | .finanzamtBeschwerde | .finanzamtVorlage => .bekanntgabe
   | .arbeitnehmerveranlagung => .jahresende
-  | .zahlungsbefehl | .klagebeantwortung | .rekurs | .aufkuendigungEinwendungen => .zustellung
+  | .zahlungsbefehl | .klagebeantwortung | .rekurs | .aufkuendigungEinwendungen | .rekursAusserstreit => .zustellung
   | .berufung => .zustellungUrteil
   | .wiedereinsetzung => .wegfallHindernis
+  | .besitzstoerung => .kenntnisStoerung
+  | .strafurteil => .verkuendung
   | .onlineKauf => .erhaltWare
-  | .haustuerRuecktritt => .urkunde
+  | .ruecktrittUmstaende => .erkennenUndBelehrung
   | .kreditRuecktritt => .vertragOderInfo
-  | .gewaehrleistungWare | .gewaehrleistungImmobilie => .uebergabeSache
+  | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige => .uebergabeSache
   | .mieterKuendigung => .kuendigungstermin
   | .mietzinsUeberpruefung => .mietzinsvereinbarung
+  | .wohnungszusage => .zusage
   | .kuendigungsanfechtung => .zugangKuendigung
   | .urlaubVerjaehrt => .urlaubsjahrEnde
-  | .pflichtteil | .scheidungVerschulden | .schadenersatz => .kenntnis
-  | .anfechtungIrrtum => .nichtGenannt
+  | .kuendigungsentschaedigung => .anspruchErhebbar
+  | .pflichtteil => .kenntnisTatsachen
+  | .scheidungVerschulden => .kenntnisScheidungsgrund
+  | .anfechtungIrrtum => .vertragsabschluss
+  | .schadenersatz => .kenntnisSchaden
   | .rechnungen => .rechnung
   | .allgemeineVerjaehrung => .nichtgebrauch
 
@@ -231,13 +283,14 @@ inductive Frei
 def frei : Zeile → Frei
   | .bescheidbeschwerde | .einspruchStrafverfuegung | .anonymverfuegung | .organmandat | .vorstellung | .vorlageantrag
   | .finanzamtBeschwerde | .finanzamtVorlage | .kuendigungsanfechtung => .auchHeiligabend
-  | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen => .ohneHeiligabend
+  | .zahlungsbefehl | .klagebeantwortung | .wiedereinsetzung | .aufkuendigungEinwendungen | .besitzstoerung | .strafurteil
+  | .rekursAusserstreit => .ohneHeiligabend
   | .berufung | .rekurs => .ruht
-  | .onlineKauf | .haustuerRuecktritt | .gewaehrleistungWare | .gewaehrleistungImmobilie | .mietzinsUeberpruefung
-  | .urlaubVerjaehrt | .pflichtteil | .scheidungVerschulden | .anfechtungIrrtum | .schadenersatz | .rechnungen
-  | .allgemeineVerjaehrung => .ohneHeiligabend
+  | .onlineKauf | .ruecktrittUmstaende | .gewaehrleistungWare | .gewaehrleistungImmobilie | .gewaehrleistungSonstige
+  | .mietzinsUeberpruefung | .wohnungszusage | .urlaubVerjaehrt | .pflichtteil | .scheidungVerschulden | .anfechtungIrrtum
+  | .schadenersatz | .rechnungen | .allgemeineVerjaehrung => .ohneHeiligabend
   | .mieterKuendigung => .keine
-  | .arbeitnehmerveranlagung | .kreditRuecktritt => .nichtErfasst
+  | .arbeitnehmerveranlagung | .kreditRuecktritt | .kuendigungsentschaedigung => .nichtErfasst
 
 /-! ## Die Fristen der Zeilen sind die der Fachfunktionen -/
 
@@ -281,21 +334,36 @@ theorem wirkt_gericht (k : Grundlagen.Fristende.Fristkalender) (l : ZPO.Fristber
         (fun a => ZPO.Bevollmaechtigte34.tagesfristEnde k a (7 * (dauer .aufkuendigungEinwendungen).zahl)) z :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
 
-/-- Kauf: 14 Tage beim Online-, Haustür- und Kreditvertrag; Gewährleistung zwei Jahre (Ware) und drei (unbewegliche Sache), dann drei
-    Monate Verjährung. -/
+/-- Kauf: 14 Tage beim Online- und Kreditvertrag, eine Woche nach § 3a KSchG; Gewährleistung zwei Jahre (Ware, bewegliche Sache) und drei
+    (unbewegliche Sache), dann drei Monate Verjährung. -/
 theorem wirkt_kauf (u : Datum) (k : Grundlagen.Fristende.Fristkalender) :
     FAGG.Ruecktrittsfrist.rechnerisch u .rechtzeitig = (u.toTag + (dauer .onlineKauf).zahl, u.toTag + (dauer .onlineKauf).zahl) ∧
-    (u.toTag ≤ (Datum.plusMonate u 12).toTag →
-      KSchG.RuecktrittFristende.rechnerisch .tageZuerst u (some u) = u.toTag + (dauer .haustuerRuecktritt).zahl) ∧
+    KSchG.RuecktrittFristende.wochenfrist k u =
+      Grundlagen.Fristende.Regel.zivilrecht.ende k (u.toTag + 7 * (dauer .ruecktrittUmstaende).zahl) ∧
     VKrG.Verbraucherkredit.ruecktrittsfristTage = (dauer .kreditRuecktritt).zahl ∧
     VGG.Frist.fristEnde u (12 * (dauer .gewaehrleistungWare).zahl) = Datum.plusMonate u (12 * 2) ∧
     VGG.Frist.verjaehrungEnde u 24 .zivilrecht k =
       Grundlagen.Fristende.Regel.zivilrecht.ende k
         (Datum.plusMonate (VGG.Frist.fristEnde u 24) 3).toTag ∧
     ABGB.VerjaehrungHemmung.verjaehrungEnde .unbeweglich u =
-      (Datum.plusMonate (Datum.plusJahre u (dauer .gewaehrleistungImmobilie).zahl) 3).toTag := by
-  refine ⟨rfl, fun h => ?_, rfl, rfl, rfl, rfl⟩
-  simp [KSchG.RuecktrittFristende.rechnerisch, h, dauer, Dauer.zahl]
+      (Datum.plusMonate (Datum.plusJahre u (dauer .gewaehrleistungImmobilie).zahl) 3).toTag ∧
+    ABGB.VerjaehrungHemmung.verjaehrungEnde .beweglich u =
+      (Datum.plusMonate (Datum.plusJahre u (dauer .gewaehrleistungSonstige).zahl) 3).toTag :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- Die neuen Zeilen: dreißig Tage (Besitzstörung), drei Tage (Strafurteil), eine Woche (Wohnungszusage), sechs Monate
+    (Kündigungsentschädigung), vierzehn Tage (Rekurs außer Streitsachen). -/
+theorem wirkt_neue (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fristende.Fristkalender) (t : Tag) (e v b d : Datum) :
+    ZPO.Besitzstoerung454.besitzstoerungsklageFristEnde r k t =
+      Grundlagen.HemmungFruehjahr2020.ende r k t (t + (dauer .besitzstoerung).zahl) ∧
+    StPO.Beendigung.anmeldefristTage .bezirksgericht .berufung = some (dauer .strafurteil).zahl ∧
+    KSchG.Immobiliengeschaefte.wochenfristEnde ⟨e, v, some b⟩ =
+      some (Datum.plusTage (KSchG.Immobiliengeschaefte.spaeter v b) (7 * (dauer .wohnungszusage).zahl)) ∧
+    ABGB.DienstvertragAufloesung.fristendeA d = d.plusMonate (dauer .kuendigungsentschaedigung).zahl ∧
+    AussStrG.Rekurs.rekursfristEnde46 k t =
+      Grundlagen.GerichtsfristFruehjahr2020.letzterTag
+        (fun a => AussStrG.Fristen.tagesfrist23 k a (dauer .rekursAusserstreit).zahl) t :=
+  ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Wohnen: ein Monat Kündigungsfrist (monatlicher Zins), drei Jahre zur Überprüfung. -/
 theorem wirkt_wohnen (k : Grundlagen.Fristende.Fristkalender) (v a : Datum) :
@@ -371,8 +439,7 @@ theorem dauer_passt_gericht :
 theorem dauer_passt_vertrag :
     FAGG.Ruecktrittsfrist.rechnerisch ⟨2027, 1, 11⟩ .rechtzeitig =
       (((dauer .onlineKauf).ab ⟨2027, 1, 11⟩).toTag, ((dauer .onlineKauf).ab ⟨2027, 1, 11⟩).toTag) ∧
-    KSchG.RuecktrittFristende.rechnerisch .tageZuerst ⟨2027, 1, 11⟩ (some ⟨2027, 1, 11⟩) =
-      ((dauer .haustuerRuecktritt).ab ⟨2027, 1, 11⟩).toTag ∧
+    KSchG.RuecktrittFristende.wochenfrist argKalender ⟨2027, 1, 11⟩ = .am ((dauer .ruecktrittUmstaende).ab ⟨2027, 1, 11⟩).toTag ∧
     Datum.ofTag (tagNr 2027 1 11 + VKrG.Verbraucherkredit.ruecktrittsfristTage) = (dauer .kreditRuecktritt).ab ⟨2027, 1, 11⟩ ∧
     VGG.Frist.fristEnde ⟨2027, 1, 11⟩ 24 = (dauer .gewaehrleistungWare).ab ⟨2027, 1, 11⟩ ∧
     (zusatz .gewaehrleistungWare).nach.map (fun d => Grundlagen.Fristende.Ende.am (d.ab ((dauer .gewaehrleistungWare).ab ⟨2027, 1, 11⟩)).toTag) =
@@ -387,7 +454,23 @@ theorem dauer_passt_vertrag :
       (Datum.ofTag (((dauer .mietzinsUeberpruefung).ab ⟨2027, 1, 11⟩).toTag + 1)) false = .nein ∧
     ArbVG.Kuendigungsverfahren.anfechtungsfrist AVG.Fristen.kalender2026 .betriebsratBesteht .arbeitnehmer .keineStellungnahme false
       ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ = .bis ((dauer .kuendigungsanfechtung).ab ⟨2027, 1, 11⟩) ∧
-    UrlG.Verjaehrung.letzterTagMonate ⟨2027, 1, 11⟩ 0 = (dauer .urlaubVerjaehrt).ab ⟨2027, 1, 11⟩ := by decide +kernel
+    UrlG.Verjaehrung.letzterTagMonate ⟨2027, 1, 11⟩ 0 = (dauer .urlaubVerjaehrt).ab ⟨2027, 1, 11⟩ ∧
+    ABGB.DienstvertragAufloesung.fristendeA ⟨2027, 1, 11⟩ = (dauer .kuendigungsentschaedigung).ab ⟨2027, 1, 11⟩ ∧
+    (zusatz .gewaehrleistungSonstige).nach.map (fun d => (d.ab ((dauer .gewaehrleistungSonstige).ab ⟨2027, 1, 11⟩)).toTag) =
+      some (ABGB.VerjaehrungHemmung.verjaehrungEnde .beweglich ⟨2027, 1, 11⟩) := by decide +kernel
+
+/-- Die neuen Zeilen, Beginn am Montag, 11. Jänner 2027: Die Frist endet genau nach Zahl und Einheit der Tabelle. -/
+theorem dauer_passt_neue :
+    ZPO.Besitzstoerung454.besitzstoerungsklageFristEnde Grundlagen.Fristende.Regel.zivilrecht argKalender (tagNr 2027 1 11) =
+      .am ((dauer .besitzstoerung).ab ⟨2027, 1, 11⟩).toTag ∧
+    StPO.Beendigung.anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2027 1 11) (tagNr 2027 1 11)
+      ((dauer .strafurteil).ab ⟨2027, 1, 11⟩).toTag = some true ∧
+    StPO.Beendigung.anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2027 1 11) (tagNr 2027 1 11)
+      (((dauer .strafurteil).ab ⟨2027, 1, 11⟩).toTag + 1) = some false ∧
+    KSchG.Immobiliengeschaefte.wochenfristEnde ⟨⟨2027, 1, 11⟩, ⟨2027, 1, 11⟩, some ⟨2027, 1, 11⟩⟩ =
+      some ((dauer .wohnungszusage).ab ⟨2027, 1, 11⟩) ∧
+    AussStrG.Rekurs.rekursfristEnde46 Grundlagen.Fristende.kalender2026 (tagNr 2027 1 11) =
+      ((dauer .rekursAusserstreit).ab ⟨2027, 1, 11⟩).toTag := by decide +kernel
 
 /-- Familie, Schaden, Verjährung: kurze Frist und Höchstfrist. -/
 theorem dauer_passt_verjaehrung :
@@ -448,31 +531,66 @@ theorem frei_passt_gericht :
     some (ZPO.Rekursverfahren521.rekursfristEnde Grundlagen.Fristende.kalender2026 ZPO.Fristberechnung125.Notfristlage.gewoehnlich .anderer
       (tagNr 2026 12 10)) = (frei .rekurs).nachHeiligabend := by decide +kernel
 
-/-- Bürgerliches Recht: Der 24. Dezember bleibt Endtag, der 28. ist zu spät. Die Verjährung wegen Irrtums, von Rechnungen und die lange
-    Verjährung prüft dieselbe Funktion `inKlagefrist`. -/
+/-- Bürgerliches Recht: Der 24. Dezember 2026 bleibt Endtag, der 28. ist zu spät. Je Zeile ein Aufruf der Fachfunktion. -/
 theorem frei_passt_privatrecht :
     FAGG.Ruecktrittsfrist.fristende argKalender ⟨2026, 12, 10⟩ .dienstleistung .rechtzeitig =
       (frei .onlineKauf).nachHeiligabend.map .am ∧
-    (frei .haustuerRuecktritt).nachHeiligabend = some (tagNr 2026 12 24) ∧
-    KSchG.RuecktrittFristende.rechtzeitig ⟨2026, 12, 10⟩ .keineWare (some ⟨2026, 12, 10⟩) ⟨2026, 12, 24⟩ = some .ja ∧
-    KSchG.RuecktrittFristende.rechtzeitig ⟨2026, 12, 10⟩ .keineWare (some ⟨2026, 12, 10⟩) ⟨2026, 12, 28⟩ = some .nein ∧
+    KSchG.RuecktrittFristende.rechtzeitig3a ⟨2026, 12, 1⟩ ⟨2026, 12, 17⟩ (some ⟨2026, 12, 17⟩) none ⟨2026, 12, 24⟩ = some .ja ∧
+    KSchG.RuecktrittFristende.rechtzeitig3a ⟨2026, 12, 1⟩ ⟨2026, 12, 17⟩ (some ⟨2026, 12, 17⟩) none ⟨2026, 12, 28⟩ = some .nein ∧
     some (VGG.Frist.verjaehrungEnde ⟨2024, 9, 24⟩ 24) = (frei .gewaehrleistungWare).nachHeiligabend.map .am ∧
     (frei .gewaehrleistungImmobilie).nachHeiligabend = some (ABGB.VerjaehrungHemmung.verjaehrungEnde .unbeweglich ⟨2023, 9, 24⟩) ∧
     ABGB.VerjaehrungHemmung.rechtzeitigZivil argKalender
       (ABGB.VerjaehrungHemmung.verjaehrungEnde .unbeweglich ⟨2023, 9, 24⟩) (tagNr 2026 12 28) = .nein ∧
-    (frei .mietzinsUeberpruefung).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    (frei .gewaehrleistungSonstige).nachHeiligabend = some (ABGB.VerjaehrungHemmung.verjaehrungEnde .beweglich ⟨2024, 9, 24⟩) ∧
+    MRG.Mietzins.geltendmachungRechtzeitig argKalender (some false) ⟨2023, 12, 24⟩ .laeuft ⟨2026, 12, 24⟩ false = .ja ∧
     MRG.Mietzins.geltendmachungRechtzeitig argKalender (some false) ⟨2023, 12, 24⟩ .laeuft ⟨2026, 12, 28⟩ false = .nein ∧
-    (frei .urlaubVerjaehrt).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    UrlG.Verjaehrung.verjaehrt argKalender ⟨2024, 12, 24⟩ ⟨2026, 12, 24⟩ none false = .nein ∧
     UrlG.Verjaehrung.verjaehrt argKalender ⟨2024, 12, 24⟩ ⟨2026, 12, 28⟩ none false = .ja ∧
-    (frei .pflichtteil).nachHeiligabend = some (tagNr 2026 12 24) ∧
-    (frei .schadenersatz).nachHeiligabend = some (tagNr 2026 12 24) ∧
-    (frei .anfechtungIrrtum).nachHeiligabend = some (tagNr 2026 12 24) ∧
-    (frei .rechnungen).nachHeiligabend = some (tagNr 2026 12 24) ∧
-    (frei .allgemeineVerjaehrung).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender ⟨2023, 12, 24⟩ ⟨2026, 12, 24⟩ ⟨2026, 12, 24⟩ = .ja ∧
     ABGB.VerjaehrungKlage.inKlagefrist argKalender ⟨2023, 12, 24⟩ ⟨2026, 12, 24⟩ ⟨2026, 12, 28⟩ = .nein ∧
-    (frei .scheidungVerschulden).nachHeiligabend = some (tagNr 2026 12 24) ∧
+    EheG.Scheidung.verschuldensklageZulaessig argKalender ⟨2026, 6, 24⟩ 0 none ⟨2026, 6, 1⟩ ⟨2026, 12, 24⟩ false = .ja ∧
     EheG.Scheidung.verschuldensklageZulaessig argKalender ⟨2026, 6, 24⟩ 0 none ⟨2026, 6, 1⟩ ⟨2026, 12, 28⟩ false = .nein := by
   decide +kernel
+
+/-- Die neuen Zeilen der Gerichte, des Wohnens und des Arbeitens am letzten Tag und am Tag danach. Besitzstörung: Kenntnis am 5. November 2026,
+    dreißig Tage enden am Samstag, 5. Dezember, also am Montag, 7. Dezember. Strafurteil: verkündet am Mittwoch, 23. Dezember, drei Tage enden
+    am Samstag, 26. Dezember, also am Montag, 28. Dezember. Wohnungszusage am 28. November, eine Woche endet am Samstag, 5. Dezember, also am
+    Montag, 7. Dezember. Kündigungsentschädigung: Anspruch am 11. Jänner 2027 (ohne Kalender). Außerstreit: Zustellung am 10. Dezember,
+    vierzehn Tage enden am 24. Dezember, der 24. bleibt. -/
+theorem grenze_neue_zeilen :
+    ZPO.Besitzstoerung454.klageFristgerecht Grundlagen.Fristende.Regel.zivilrecht argKalender (tagNr 2026 11 5) (tagNr 2026 12 7) = .ja ∧
+    ZPO.Besitzstoerung454.klageFristgerecht Grundlagen.Fristende.Regel.zivilrecht argKalender (tagNr 2026 11 5) (tagNr 2026 12 8) = .nein ∧
+    StPO.Beendigung.anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2026 12 23) (tagNr 2026 12 23)
+      (tagNr 2026 12 28) = some true ∧
+    StPO.Beendigung.anmeldungRechtzeitig (argKalender .offen) .bezirksgericht .berufung true (tagNr 2026 12 23) (tagNr 2026 12 23)
+      (tagNr 2026 12 29) = some false ∧
+    KSchG.Immobiliengeschaefte.kannErklaeren ⟨⟨2026, 11, 28⟩, ⟨2026, 11, 28⟩, some ⟨2026, 11, 28⟩⟩ ⟨2026, 12, 7⟩ = .ja ∧
+    KSchG.Immobiliengeschaefte.kannErklaeren ⟨⟨2026, 11, 28⟩, ⟨2026, 11, 28⟩, some ⟨2026, 11, 28⟩⟩ ⟨2026, 12, 8⟩ = .nein ∧
+    ABGB.DienstvertragAufloesung.rechtzeitig1162d (ABGB.DienstvertragAufloesung.fristendeA ⟨2027, 1, 11⟩) ⟨2027, 7, 11⟩ = true ∧
+    ABGB.DienstvertragAufloesung.rechtzeitig1162d (ABGB.DienstvertragAufloesung.fristendeA ⟨2027, 1, 11⟩) ⟨2027, 7, 12⟩ = false ∧
+    AussStrG.Rekurs.rekursfristEnde46 Grundlagen.Fristende.kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 24 := by decide +kernel
+
+/-- Bürgerliches Recht an einem freien Endtag (Art 5 EuFrÜb): Die Frist endet rechnerisch am Samstag, 5. Dezember 2026, also am Montag, 7.
+    Dezember; am 8. ist es zu spät. -/
+theorem grenze_privatrecht :
+    FAGG.Ruecktrittsfrist.rechtzeitig argKalender ⟨2026, 11, 21⟩ .dienstleistung .rechtzeitig ⟨2026, 12, 7⟩ = some .ja ∧
+    FAGG.Ruecktrittsfrist.rechtzeitig argKalender ⟨2026, 11, 21⟩ .dienstleistung .rechtzeitig ⟨2026, 12, 8⟩ = some .nein ∧
+    KSchG.RuecktrittFristende.rechtzeitig3a ⟨2026, 11, 1⟩ ⟨2026, 11, 28⟩ (some ⟨2026, 11, 28⟩) none ⟨2026, 12, 7⟩ = some .ja ∧
+    KSchG.RuecktrittFristende.rechtzeitig3a ⟨2026, 11, 1⟩ ⟨2026, 11, 28⟩ (some ⟨2026, 11, 28⟩) none ⟨2026, 12, 8⟩ = some .nein ∧
+    VGG.Frist.verjaehrungEnde ⟨2024, 9, 5⟩ 24 = .am (tagNr 2026 12 7) ∧
+    ABGB.VerjaehrungHemmung.rechtzeitigZivil argKalender
+      (ABGB.VerjaehrungHemmung.verjaehrungEnde .beweglich ⟨2024, 9, 5⟩) (tagNr 2026 12 7) = .ja ∧
+    ABGB.VerjaehrungHemmung.rechtzeitigZivil argKalender
+      (ABGB.VerjaehrungHemmung.verjaehrungEnde .unbeweglich ⟨2023, 9, 5⟩) (tagNr 2026 12 8) = .nein ∧
+    MRG.Mietzins.geltendmachungRechtzeitig argKalender (some false) ⟨2023, 12, 5⟩ .laeuft ⟨2026, 12, 7⟩ false = .ja ∧
+    UrlG.Verjaehrung.verjaehrt argKalender ⟨2024, 12, 5⟩ ⟨2026, 12, 7⟩ none false = .nein ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender ⟨2023, 12, 5⟩ ⟨2026, 12, 5⟩ ⟨2026, 12, 7⟩ = .ja ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender ⟨2023, 12, 5⟩ ⟨2026, 12, 5⟩ ⟨2026, 12, 8⟩ = .nein ∧
+    EheG.Scheidung.verschuldensklageZulaessig argKalender ⟨2026, 6, 5⟩ 0 none ⟨2026, 6, 1⟩ ⟨2026, 12, 7⟩ false = .ja ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig argKalender
+      { handlung := ⟨2023, 12, 5⟩, schadenseintritt := ⟨2023, 12, 5⟩, schaden := { tatsaechlich := some ⟨2023, 12, 5⟩ },
+        schaediger := { tatsaechlich := some ⟨2023, 12, 5⟩ }, ursache := { tatsaechlich := some ⟨2023, 12, 5⟩ },
+        geburt := .volljaehrig, hindernis := .keines } ⟨2026, 12, 7⟩ false = .ja := by decide +kernel
 
 /-- Die Aufkündigungsfrist rückt nicht: Zum 31. August 2027 ist der letzte Tag der Zustellung Samstag, der 31. Juli. -/
 theorem frei_passt_kuendigung :
@@ -496,7 +614,7 @@ inductive Bereich
   | kauf
   | wohnen
   | arbeit
-  | familie
+  | familieErbe
   | schaden
   deriving DecidableEq, Repr
 
@@ -507,7 +625,7 @@ def beispiel : Bereich → Datum × Datum
   | .kauf => (⟨2027, 3, 12⟩, ⟨2027, 3, 30⟩)
   | .wohnen => (⟨2027, 1, 31⟩, ⟨2026, 12, 31⟩)
   | .arbeit => (⟨2024, 12, 31⟩, ⟨2026, 12, 31⟩)
-  | .familie => (⟨2027, 3, 10⟩, ⟨2030, 3, 10⟩)
+  | .familieErbe => (⟨2027, 3, 12⟩, ⟨2030, 3, 12⟩)
   | .schaden => (⟨2026, 12, 3⟩, ⟨2029, 12, 3⟩)
 
 /-- Strafverfügung, zugestellt am 10. Dezember 2026: zwei Wochen enden rechnerisch am 24., der Einspruch ist bis 28. Dezember rechtzeitig. -/
@@ -525,25 +643,29 @@ theorem beispiel_gericht :
 /-- Online-Kauf, Ware am Freitag, 12. März 2027: 14 Tage enden am Karfreitag, 26. März; ist der Karfreitag notifiziert, rückt das Ende auf
     Dienstag, 30. März. Offen ist nur, ob er noch als notifiziert gilt. -/
 theorem beispiel_kauf :
-    (FAGG.Ruecktrittsfrist.fristende argKalender (beispiel .kauf).1 (.ware (some (beispiel .kauf).1)) .rechtzeitig).map Ende.spaet =
-      some (beispiel .kauf).2.toTag := by decide +kernel
+    FAGG.Ruecktrittsfrist.fristende argKalender (beispiel .kauf).1 (.ware (some (beispiel .kauf).1)) .rechtzeitig =
+      some (.offen (tagNr 2027 3 26) (beispiel .kauf).2.toTag) := by decide +kernel
 
 /-- Aufkündigung zum 31. Jänner 2027 (Monatszins): Sie muss spätestens am 31. Dezember 2026 zugestellt sein. -/
 theorem beispiel_wohnen :
     ZPO.Aufkuendigung560.letzterZustelltag560 (.wohnungsmiete true) (beispiel .wohnen).1 = .am (beispiel .wohnen).2.toTag := by
   decide +kernel
 
-/-- Urlaubsjahr bis 31. Dezember 2024: Am 31. Dezember 2026 ist der Urlaub noch nicht verjährt, am 4. Jänner 2027 schon. -/
+/-- Urlaubsjahr bis 31. Dezember 2024: Am 31. Dezember 2026 ist der Urlaub noch nicht verjährt, am 1. Jänner 2027 schon. -/
 theorem beispiel_arbeit :
     UrlG.Verjaehrung.verjaehrt argKalender (beispiel .arbeit).1 (beispiel .arbeit).2 none false = .nein ∧
-    UrlG.Verjaehrung.verjaehrt argKalender (beispiel .arbeit).1 ⟨2027, 1, 4⟩ none false = .ja := by decide +kernel
+    UrlG.Verjaehrung.verjaehrt argKalender (beispiel .arbeit).1 ⟨2027, 1, 1⟩ none false = .ja := by decide +kernel
 
-/-- Todesfall am 10. März 2026, die Tatsachen waren schon bekannt: Die drei Jahre für den Pflichtteil beginnen frühestens ein Jahr nach dem
-    Tod, am 10. März 2027, und enden am 10. März 2030. -/
-theorem beispiel_familie :
-    ABGB.VerjaehrungKurzeFristen.ende .wortlaut ⟨⟨2026, 3, 10⟩, some ⟨2026, 4, 1⟩, true, false⟩ = some (beispiel .familie).2 ∧
-    ABGB.VerjaehrungKurzeFristen.kurzBeginn ⟨⟨2026, 3, 10⟩, some ⟨2026, 4, 1⟩, true, false⟩ = some (beispiel .familie).1 := by
-  decide +kernel
+/-- Todesfall am 12. März 2026, die Tatsachen waren schon bekannt: Die drei Jahre für den Pflichtteil beginnen frühestens ein Jahr nach dem
+    Tod, am 12. März 2027, und enden am Dienstag, 12. März 2030. Wäre der Todestag der 10. März 2026, fiele das Ende auf den Sonntag, 10. März
+    2030, und rückte auf Montag, 11. März. -/
+theorem beispiel_familieErbe :
+    ABGB.VerjaehrungKurzeFristen.kurzBeginn ⟨⟨2026, 3, 12⟩, some ⟨2026, 4, 1⟩, true, false⟩ = some (beispiel .familieErbe).1 ∧
+    ABGB.VerjaehrungKurzeFristen.endeKurz ⟨⟨2026, 3, 12⟩, some ⟨2026, 4, 1⟩, true, false⟩ = some (beispiel .familieErbe).2 ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender (beispiel .familieErbe).1 (beispiel .familieErbe).2 (beispiel .familieErbe).2 = .ja ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender (beispiel .familieErbe).1 (beispiel .familieErbe).2 ⟨2030, 3, 13⟩ = .nein ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender ⟨2027, 3, 10⟩ ⟨2030, 3, 10⟩ ⟨2030, 3, 11⟩ = .ja ∧
+    ABGB.VerjaehrungKlage.inKlagefrist argKalender ⟨2027, 3, 10⟩ ⟨2030, 3, 10⟩ ⟨2030, 3, 12⟩ = .nein := by decide +kernel
 
 /-- Unfall am 3. Dezember 2026, Schaden und Schädiger gleich bekannt: Klage bis 3. Dezember 2029. -/
 theorem beispiel_schaden :

@@ -160,3 +160,54 @@ K1: 1 · K2: 11 · K3: 3 · K4: 8
 23 K4 Beispielsätze, Legende
 
 **Urteil: nicht reif.** Die Zahlen der Tabellen stimmen weitgehend; mehrere Stellen legen aber längere oder falsch beginnende Fristen nahe (2 bis 7, 10, 11).
+
+## Erledigung
+
+Alle 23 Befunde am Normtext geprüft (RIS, 25. Dezember 2026); alle tragen. Geändert:
+
+1. Beispiel mit Todestag 12. März 2026 (Ende Dienstag, 12. März 2030); der Satz `beispiel_familieErbe` rechnet mit Kalender und zeigt auch
+   den Sonntagsfall (10. März 2030 → 11. März).
+2. ‚Vertragsabschluss‘ (RS0034350, im Modulkopf); Drohung als nicht geprüft genannt.
+3. Zelle ‚Pause im Sommer und zu Weihnachten nur in manchen Verfahren‘, Ausnahmen darunter; `ZPO.Fristberechnung125` nennt § 39 Abs 4 ASGG
+   unter „Nicht modelliert“.
+4. Zeile ‚wenn Gesetz oder Vertrag nichts Kürzeres bestimmt‘, Hinweis auf drei Jahre nach § 1486, Warnung vor Verfallsfristen vor der
+   Tabelle „Arbeit“.
+5. 1. Jänner 2027 im Beispiel, in der Frage und im Satz.
+6. Hinweise zu Postlauf bei Klagen und zur Gutschrift am Konto; Beginn ‚Übergabe oder Hinterlassen am Tatort‘.
+7. Satz zur Aufforderung nach § 57 Abs 1 EheG.
+8. Hinweise zu gebrauchten Waren und Verkäufen unter Privaten; neue Zeile für Handwerkerarbeiten und Privatkauf.
+9. Hinweise zum Beginn und zu den Ausnahmen (§ 18, § 1 FAGG).
+10. Zeile ‚nicht Wohnkredit‘ und Hinweis zu § 13 HIKrG.
+11. Hinweis zu Amtshaftung und Produkthaftung; ‚Kenntnis‘ je Zeile genauer.
+12. ‚Zustellung oder mündliche Verkündung‘.
+13. Seitentest hält Anlass, Folge, Paragraph, Dokumentnummern und Modulpfade je Zeile sowie Zahlen und Belege der Hinweise fest.
+14. Selbstvergleiche durch Aufrufe der Fachfunktionen ersetzt (`frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`).
+    Die Zellen ‚hier nicht geprüft‘ sind nur gelesen (Modulkopf).
+15. a) Rechtsprechung (RS0133171, RS0134625, RS0135514, EuGH C-565/22); b) vor dem 13. Juni 2014 `none`; c) Nachholung am freien Ende
+    der zwölf Monate `offen`; d) § 11 Abs 2 Z 3 modelliert; e) `ruecktrittsfristTage` rechnet nach dem Kalender (CORRECTIONS.md).
+16. ‚Erlagschein‘ entfernt.
+17. ‚Tag, an dem eine Rechnung möglich war‘.
+18. ‚hier nicht geprüft, früher handeln‘ (statt ‚absenden‘, weil auch Klagen darunter fallen).
+19. KSchG-§-3-Zeile zu einem Hinweis gekürzt.
+20. Nicht geändert: Die ab 1. Jänner 2027 geltenden Fassungen werden nicht vorgezogen (siehe Paketbericht).
+21. § 107 ArbVG und Vorgehen bei Widerspruch ergänzt.
+22. Anwaltspflicht (§ 27 ZPO) genannt; Mietkündigung mit Vorbehalt in der Zeile, § 33 Abs 1 MRG verlinkt.
+23. `beispiel_kauf` prüft beide Tage; Satzname `beispiel_familieErbe`; Legende nennt den Karfreitag.
+
+Fehlende Zeilen: 1 bis 7 aus Frage 3 aufgenommen (Besitzstörung, Strafurteil, Wohnungszusage, Kündigungsentschädigung, Rekurs in
+Außerstreitsachen, § 3a KSchG, sonstige Gewährleistung); Klagen gegen Bescheide der Sozialversicherung als Hinweis.
+
+Negativprobe: Die sieben Änderungen aus Befund 13 (Versäumt, fremde Dokumentnummer, fremdes Modul, Sommerruhe, ‚vierzehn Monate‘,
+Wiedereinsetzung ‚zwei Monate‘, ‚Straferkenntnis‘) machen den Seitentest jetzt rot; danach zurückgenommen.
+
+Mutation (`-j 1`):
+
+* `FAGG/Ruecktrittsfrist.lean`: 56 von 60 gültigen getötet; die vier Überlebenden in `endeAb` waren gleichwertig. Zwei davon entfielen
+  durch Vereinfachung; `endeAb` danach 8 von 10, die zwei Überlebenden (untere Grenze der Nachholung) ändern kein Ergebnis.
+* `FAGG.Verbraucherkauf.ruecktrittsfristTage`: nach einem zusätzlichen Satz 10 von 10.
+* `Alltagsfristen/Uebersicht.lean`: 147 von 181 gültigen; `dauer` nach `dauer_passt_neue` 108 von 108 (samt Zahlen). Überlebende: 27 in
+  der Spalte „Ab wann“ und zwei in „Freie Tage“ (Beschriftungen, die der Seitentest hält), einer im Hilfswert für den 24. Dezember (Monat 0
+  ergibt denselben Tag).
+
+Offen: Seite nicht gebaut und nicht im Browser angesehen; kein Vollbau, kein Gate; Links zu § 245 BAO und § 41 EStG nach dem 1. Jänner 2027
+nachziehen.
