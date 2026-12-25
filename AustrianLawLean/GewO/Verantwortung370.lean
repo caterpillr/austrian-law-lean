@@ -50,7 +50,8 @@ VwGH, Rechtssätze, abgefragt nach der Norm: § 369 3 Treffer (alle), § 370 50 
 Keine Ablehnungsbeschlüsse und keine Landesverwaltungsgerichte abgefragt.
 
 * VwGH 16. 12. 2024, Ra 2021/04/0110 (`ECLI:AT:VWGH:2024:RA2021040110.L00`, `.L01`, Volltext Rz 14 f): Die Bestellung eines gewerberechtlichen Geschäftsführers schließt die
-  Verantwortlichkeit der Vertretungsorgane nach § 9 VStG aus; § 9 Abs 2 VStG ist im Gewerberecht nicht anwendbar. Nur ohne Geschäftsführer ist das Vertretungsorgan verantwortlich.
+  Verantwortlichkeit der Vertretungsorgane nach § 9 VStG aus; § 9 Abs 2 VStG ist wegen der Sondernormen der GewO nicht anwendbar. Nur ohne Geschäftsführer ist verantwortlich
+  »das zur Vertretung nach außen berufene Organ der juristischen Person nach § 9 VStG (bzw. allenfalls der nach § 9 Abs. 2 VStG bestellte verantwortliche Beauftragte)«.
 * VwGH 12. 9. 2016, Ra 2016/04/0055 (`ECLI:AT:VWGH:2016:RA2016040055.L03`, `.L04`): Die Verantwortung nach § 370 Abs 1 betrifft nur die gewerberechtlichen Vorschriften; eine unbefugte,
   sachlich zusammenhängende Tätigkeit trifft den Geschäftsführer mit.
 * VwGH 23. 1. 2023, Ra 2020/04/0075 (`ECLI:AT:VWGH:2023:RA2020040075.L02`): Auch der Insolvenzverwalter, der in die Funktion des Geschäftsführers eintritt, ist verantwortlich.
@@ -143,16 +144,18 @@ inductive Strafadressat where
   | geschaeftsfuehrer
   /-- Ohne Geschäftsführer bei juristischen Personen und Personengemeinschaften: das nach außen berufene Organ (§ 9 VStG). -/
   | vertretungsorgan
+  /-- Ohne Geschäftsführer, aber mit einem nach § 9 Abs 2 VStG bestellten verantwortlichen Beauftragten (VwGH Ra 2021/04/0110: ‚allenfalls‘). -/
+  | verantwortlicherBeauftragter
   | nichtNachDieserStelle
   deriving DecidableEq, Repr
 
 /-- **§ 370 Abs 1:** Ist die Bestellung eines Geschäftsführers angezeigt oder genehmigt, wird gegen ihn gestraft, soweit es um gewerberechtliche Vorschriften geht.
     * @key 10007517/p370/abs1 -/
-def strafadressat (tag : Datum) (gfAngezeigtOderGenehmigt gewerberechtlicheVorschrift juristischePersonOderGemeinschaft : Bool) : Option Strafadressat :=
+def strafadressat (tag : Datum) (gfAngezeigtOderGenehmigt gewerberechtlicheVorschrift juristischePersonOderGemeinschaft beauftragterNach9Abs2Bestellt : Bool) : Option Strafadressat :=
   seit fassung369 tag
     (if !gewerberechtlicheVorschrift then .nichtNachDieserStelle
      else if gfAngezeigtOderGenehmigt then .geschaeftsfuehrer
-     else if juristischePersonOderGemeinschaft then .vertretungsorgan
+     else if juristischePersonOderGemeinschaft then (if beauftragterNach9Abs2Bestellt then .verantwortlicherBeauftragter else .vertretungsorgan)
      else .nichtNachDieserStelle)
 
 /-- **§ 370 Abs 2:** Der Geschäftsführer ist trotz Verstoßes nicht verantwortlich, wenn er auf besondere Weisung des Inhabers handelte und die Unzumutbarkeit glaubhaft macht.
@@ -284,12 +287,14 @@ theorem berufsgegenstaende_bleiben :
     verfallZulaessig ⟨2026, 12, 25⟩ (.nach367 .z15) .automat true = some false := by decide
 
 theorem gf_statt_inhaber :
-    strafadressat ⟨2026, 12, 25⟩ true true true = some .geschaeftsfuehrer ∧
-    strafadressat ⟨2026, 12, 25⟩ true true false = some .geschaeftsfuehrer ∧
-    strafadressat ⟨2026, 12, 25⟩ false true true = some .vertretungsorgan ∧
-    strafadressat ⟨2026, 12, 25⟩ false true false = some .nichtNachDieserStelle ∧
-    strafadressat ⟨2026, 12, 25⟩ true false true = some .nichtNachDieserStelle ∧
-    strafadressat ⟨2008, 2, 26⟩ true true true = none := by decide
+    strafadressat ⟨2026, 12, 25⟩ true true true false = some .geschaeftsfuehrer ∧
+    strafadressat ⟨2026, 12, 25⟩ true true true true = some .geschaeftsfuehrer ∧
+    strafadressat ⟨2026, 12, 25⟩ true true false false = some .geschaeftsfuehrer ∧
+    strafadressat ⟨2026, 12, 25⟩ false true true false = some .vertretungsorgan ∧
+    strafadressat ⟨2026, 12, 25⟩ false true true true = some .verantwortlicherBeauftragter ∧
+    strafadressat ⟨2026, 12, 25⟩ false true false true = some .nichtNachDieserStelle ∧
+    strafadressat ⟨2026, 12, 25⟩ true false true true = some .nichtNachDieserStelle ∧
+    strafadressat ⟨2008, 2, 26⟩ true true true false = none := by decide
 
 theorem inhaber_daneben :
     inhaberNebenGf ⟨2026, 12, 25⟩ .ja .nein = some .ja ∧
@@ -312,7 +317,7 @@ theorem zustellung_ohne_wohnsitz :
     zustellort ⟨2026, 12, 25⟩ .anderes .geschaeftsfuehrer true false = some .nichtNachDieserStelle ∧
     zustellort ⟨2026, 12, 25⟩ .strafbescheid .anderer true false = some .nichtNachDieserStelle := by decide
 
-theorem gericht_verdraengt :
+theorem gericht_verdraengt_verwaltungsstrafe :
     verwaltungsuebertretungEntfaellt ⟨2026, 12, 25⟩ true true = some (.gilt true) ∧
     verwaltungsuebertretungEntfaellt ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
     verwaltungsuebertretungEntfaellt ⟨2026, 12, 25⟩ false true = some .nichtGeregelt ∧
@@ -338,11 +343,11 @@ theorem kammer_und_betriebsanlagen :
     verwendungZulaessig ⟨2026, 12, 25⟩ .wirtschaftsfoerderung = some true := by decide
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_369 :
     (verfallZulaessig ⟨2008, 2, 26⟩ .nach366 .ware false).isNone = true ∧
     (verfallZulaessig ⟨2008, 2, 27⟩ .nach366 .ware false).isSome = true ∧
-    (strafadressat ⟨2008, 2, 26⟩ true true true).isNone = true ∧
-    (strafadressat ⟨2008, 2, 27⟩ true true true).isSome = true ∧
+    (strafadressat ⟨2008, 2, 26⟩ true true true false).isNone = true ∧
+    (strafadressat ⟨2008, 2, 27⟩ true true true false).isSome = true ∧
     (gfEntlastet ⟨2008, 2, 26⟩ true .ja).isNone = true ∧
     (gfEntlastet ⟨2008, 2, 27⟩ true .ja).isSome = true ∧
     (inhaberNebenGf ⟨2008, 2, 26⟩ .ja .ja).isNone = true ∧

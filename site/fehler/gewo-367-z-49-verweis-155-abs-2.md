@@ -20,7 +20,7 @@ allerdings schon § 367 Z 43, sodass für Pfandleiher keine Lücke entsteht.
 
 ## Woher der Verweis stammt
 
-Er steht so im Bundesgesetzblatt: BGBl. I Nr. 111/2002 enthält Z 43 und Z 49 in dieser Form. Es ist also kein Fehler der Wiedergabe im RIS. Ob ein früherer Entwurf anders lautete, haben wir nicht geprüft.
+Er steht so im Bundesgesetzblatt: BGBl. I Nr. 111/2002 enthält den Verweis auf § 155 Abs. 2 schon so (die damalige Z 49 nennt § 119 Abs. 4, § 130 Abs. 5 und § 155 Abs. 2, noch nicht § 160 Abs. 1). Es ist also kein Fehler der Wiedergabe im RIS. Ob ein früherer Entwurf anders lautete, haben wir nicht geprüft.
 
 ## Aussage der Materialien
 

@@ -11,7 +11,8 @@ import AustrianLawLean.GewO.Pruefung82b
 Wer ohne Berechtigung ein Gewerbe ausübt oder eine genehmigungspflichtige Betriebsanlage ohne Genehmigung errichtet oder betreibt, dem droht eine Geldstrafe bis zu
 3 600 Euro (§ 366), für die übrigen aufgezählten Verstöße bis zu 2 180 Euro (§ 367), für den Alkoholausschank an Jugendliche von 180 bis 3 600 Euro (§ 367a) und für
 alle anderen Verstöße gegen die Gewerbeordnung bis zu 1 090 Euro (§ 368). Das Modul sagt, welche Strafbestimmung für die gewöhnliche Schwarzarbeit gilt, rechnet den
-Strafrahmen und die Tatbestände mit eigenen Bedingungen und führt die übrigen Ziffern als Katalog mit der verletzten Norm.
+Strafrahmen und die Tatbestände mit eigenen Bedingungen (§ 366 Abs 1 Z 1, 3b, 8, 10; § 367 Z 6, 8, 16, 24a, 24b, 25a, 54 und die Vorbehalte der Z 15, 17, 18, 58). Die übrigen Ziffern sind nur als
+Katalog mit der verletzten Norm geführt und werden nicht gerechnet.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 366 (`NOR40281314`) und § 367 (`NOR40281315`), beide seit
 30. Oktober 2026 (BGBl I Nr. 100/2026); § 366a (`NOR12082639`), seit 19. März 1994; § 367a (`NOR40096374`) und § 368 (`NOR40096375`), seit 27. Februar 2008. Vor diesen
@@ -123,13 +124,10 @@ VwGH, Rechtssätze, abgefragt nach der Norm (Volltext der Rechtssätze, nicht di
 `z8Erfuellt`: Der Wortlaut verlangt die Eintragung in einem Mitgliedstaat im Sinne der Richtlinie 2002/92/EG. Diese Richtlinie wurde durch die Richtlinie (EU) 2016/97 ersetzt. Ob der
 Verweis als Verweis auf die Nachfolgerin zu lesen ist, sagt die Gewerbeordnung nicht; das Modell nimmt die Eintragung als Eingabe. Amtliche Materialien sind nicht gelesen.
 
-### § 367 Z 49 nennt § 155 Abs 2 statt Abs 3 Z 3
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-**Art:** Wortlaut
-
-`norm`: Als Verschwiegenheitspflicht nennt Z 49 unter anderem § 155 Abs 2; dieser Absatz regelt die Geschäftsordnung der Pfandleiher. Das Stillschweigen ist in § 155 Abs 3 Z 3 geregelt, und
-Z 43 erfasst Verstöße gegen die Pflichten des § 155 Abs 3 ohnehin. So steht es schon im Bundesgesetzblatt (BGBl I Nr. 111/2002). Das Modell lässt Z 49 auf die im Text genannten
-Stellen verweisen und rechnet keine Rechtsfolge daraus. Siehe die Seite zu den Fehlern.
+* § 367 Z 49 nennt unter den Verschwiegenheitspflichten § 155 Abs 2; dieser Absatz regelt die Geschäftsordnung der Pfandleiher, das Stillschweigen steht in § 155 Abs 3 Z 3, und Z 43 erfasst die Pflichten des
+  § 155 Abs 3 ohnehin. So steht es schon im Bundesgesetzblatt (BGBl I Nr. 111/2002). Das Modell lässt Z 49 auf die im Text genannten Stellen verweisen (`norm`) und rechnet keine Rechtsfolge daraus. Siehe die Seite zu den Fehlern.
 
 ## Befunde
 
@@ -146,7 +144,63 @@ Stellen verweisen und rechnet keine Rechtsfolge daraus. Siehe die Seite zu den F
 
 ## Nicht modelliert
 
-* Die Voraussetzungen der Ziffern, die nur als Katalog geführt werden (`Z366.norm`, `Z367.norm`): sie stehen in den genannten Normen.
+* Die Tatbilder der Ziffern, die nur als Katalog geführt werden (`Z366.norm`, `Z367.norm`), werden nicht gerechnet; ihre Voraussetzungen stehen in den genannten Normen. Bei § 367 Z 15, 17, 18 und 58 rechnet das Modell nur den Vorbehalt (`trittZurueck`).
+* @nicht-modelliert 10007517/p366/abs1/z2: Nur Katalog (genehmigungspflichtige Betriebsanlage ohne Genehmigung).
+* @nicht-modelliert 10007517/p366/abs1/z3: Nur Katalog (Änderung ohne Genehmigung).
+* @nicht-modelliert 10007517/p366/abs1/z3a: Nur Katalog (Gastgarten entgegen Bescheid).
+* @nicht-modelliert 10007517/p366/abs1/z4: Nur Katalog (Inverkehrbringen von Maschinen).
+* @nicht-modelliert 10007517/p366/abs1/z5: Nur Katalog (Übereinstimmungserklärung oder Zeichen).
+* @nicht-modelliert 10007517/p366/abs1/z6: Nur Katalog (Hinweispflicht nach § 71 Abs 7).
+* @nicht-modelliert 10007517/p366/abs1/z6a: Nur Katalog (Verpflichtungen nach der Verordnung (EU) 2019/1020).
+* @nicht-modelliert 10007517/p366/abs1/z7: Nur Katalog (Maßnahmen gegen schwere Unfälle).
+* @nicht-modelliert 10007517/p366/abs1/z9: Nur Katalog (Reiseleistungen ohne Berechtigung).
+* @nicht-modelliert 10007517/p366/abs1/z11: Nur Katalog (Maßnahmen nach § 358a Abs 3 nicht getroffen).
+* @nicht-modelliert 10007517/p367/z1: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z2: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z3: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z4: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z5: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z7: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z9: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z10: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z11: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z14: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z19: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z20: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z20a: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z20b: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z21: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z22: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z23: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z24: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z24c: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z24d: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z25: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z26: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z27: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z28: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z31: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z33: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z35: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z36: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z37: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z39: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z40: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z42: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z43: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z44: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z45: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z46: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z47: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z49: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z50: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z51: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z52: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z55: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z56: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z57: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z57a: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
+* @nicht-modelliert 10007517/p367/z59: Nur Katalog (`Z367.norm`), Tatbild nicht gerechnet.
 * Die Strafbarkeit selbst (Verschulden, Verjährung, Kumulation) richtet sich nach dem VStG.
 
 Keine Rechtsauskunft. Siehe README.
@@ -181,22 +235,11 @@ inductive Z367 where
   | z39 | z40 | z42 | z43 | z44 | z45 | z46 | z47 | z49 | z50 | z51 | z52 | z54 | z55 | z56 | z57 | z57a | z58 | z59
   deriving DecidableEq, Repr
 
-/-- **§ 366 Abs 1:** Die verletzte Norm je Ziffer (Katalog; Bedingungen dort).
-    * @key 10007517/p366/abs1/z2
-    * @key 10007517/p366/abs1/z3
-    * @key 10007517/p366/abs1/z3a
-    * @key 10007517/p366/abs1/z3b
-    * @key 10007517/p366/abs1/z4
-    * @key 10007517/p366/abs1/z5
-    * @key 10007517/p366/abs1/z6
-    * @key 10007517/p366/abs1/z6a
-    * @key 10007517/p366/abs1/z7
-    * @key 10007517/p366/abs1/z9
-    * @key 10007517/p366/abs1/z11 -/
+/-- **§ 366 Abs 1:** Die verletzte Norm je Ziffer (Katalog; Bedingungen dort, hier nicht gerechnet). -/
 def Z366.norm : Z366 → String
-  | .z1 => "Gewerbeberechtigung (§§ 1, 5, 339, 340)"
+  | .z1 => "Gewerbeberechtigung (Z 1 nennt keine Bestimmung)"
   | .z2 => "§ 74"
-  | .z3 => "§§ 81, 81f"
+  | .z3 => "§§ 81f"
   | .z3a => "§ 76a Abs 4 oder 5"
   | .z3b => "§§ 76b Abs 2, 80a Abs 2"
   | .z4 => "§§ 69 Abs 1, 71"
@@ -205,64 +248,15 @@ def Z366.norm : Z366 → String
   | .z6a => "VO (EU) 2019/1020, § 338 Abs 9"
   | .z7 => "§ 84c"
   | .z8 => "§ 137 Abs 1"
-  | .z9 => "Reiseleistungsausübungsberechtigung (§ 126)"
-  | .z10 => "freies Gewerbe, § 367 Z 8"
+  | .z9 => "Reiseleistungsausübungsberechtigung"
+  | .z10 => "freies Gewerbe, Gewerbelizenz"
   | .z11 => "§ 358a Abs 3"
 
-/-- **§ 367:** Die verletzte Norm je Ziffer (Katalog; Bedingungen dort). Module: § 76a in `GewO.Gastgarten76a`, § 82b in `GewO.Pruefung82b`, § 46 in `GewO.Betriebsstaetten46`,
-    §§ 111 bis 114 in `GewO.Gastgewerbe111`, § 69 in `GewO.Schutz69`.
-    * @key 10007517/p367/z1
-    * @key 10007517/p367/z2
-    * @key 10007517/p367/z3
-    * @key 10007517/p367/z4
-    * @key 10007517/p367/z5
-    * @key 10007517/p367/z7
-    * @key 10007517/p367/z9
-    * @key 10007517/p367/z10
-    * @key 10007517/p367/z11
-    * @key 10007517/p367/z14
-    * @key 10007517/p367/z16
-    * @key 10007517/p367/z19
-    * @key 10007517/p367/z20
-    * @key 10007517/p367/z20a
-    * @key 10007517/p367/z20b
-    * @key 10007517/p367/z21
-    * @key 10007517/p367/z22
-    * @key 10007517/p367/z23
-    * @key 10007517/p367/z24
-    * @key 10007517/p367/z24a
-    * @key 10007517/p367/z24c
-    * @key 10007517/p367/z24d
-    * @key 10007517/p367/z25
-    * @key 10007517/p367/z25a
-    * @key 10007517/p367/z26
-    * @key 10007517/p367/z27
-    * @key 10007517/p367/z28
-    * @key 10007517/p367/z31
-    * @key 10007517/p367/z33
-    * @key 10007517/p367/z35
-    * @key 10007517/p367/z36
-    * @key 10007517/p367/z37
-    * @key 10007517/p367/z39
-    * @key 10007517/p367/z40
-    * @key 10007517/p367/z42
-    * @key 10007517/p367/z43
-    * @key 10007517/p367/z44
-    * @key 10007517/p367/z45
-    * @key 10007517/p367/z46
-    * @key 10007517/p367/z47
-    * @key 10007517/p367/z49
-    * @key 10007517/p367/z50
-    * @key 10007517/p367/z51
-    * @key 10007517/p367/z52
-    * @key 10007517/p367/z55
-    * @key 10007517/p367/z56
-    * @key 10007517/p367/z57
-    * @key 10007517/p367/z57a
-    * @key 10007517/p367/z59 -/
+/-- **§ 367:** Die verletzte Norm je Ziffer (Katalog; Bedingungen dort, hier nicht gerechnet). Module: § 76a in `GewO.Gastgarten76a`, § 82b in `GewO.Pruefung82b`, § 46 in `GewO.Betriebsstaetten46`,
+    §§ 111 bis 114 in `GewO.Gastgewerbe111`, § 69 in `GewO.Schutz69`. -/
 def Z367.norm : Z367 → String
-  | .z1 => "§§ 8 Abs 2, 3, 9, 16 Abs 1, 39 Abs 4"
-  | .z2 => "§§ 39 Abs 1, 95"
+  | .z1 => "§§ 8 Abs 2, 3, 9, 16 Abs 1, 39 Abs 2, 4"
+  | .z2 => "§§ 8 Abs 2, 3, 9, 16 Abs 1, 39 Abs 1, 95"
   | .z3 => "§ 21 Abs 4"
   | .z4 => "§ 22 Abs 3"
   | .z5 => "§ 39 Abs 2"
@@ -284,7 +278,7 @@ def Z367.norm : Z367 → String
   | .z21 => "§ 68 Abs 1, 5"
   | .z22 => "§ 69 Abs 1, 2, 4"
   | .z23 => "§ 70 Abs 1"
-  | .z24 => "§ 72"
+  | .z24 => "§ 72 Abs 1, 2"
   | .z24a => "§ 76a Abs 3"
   | .z24b => "§§ 76b Abs 3, 4, 80a Abs 3, 4, 376 Z 73"
   | .z24c => "§ 81b Abs 1"
@@ -295,7 +289,7 @@ def Z367.norm : Z367 → String
   | .z27 => "§ 84"
   | .z28 => "§ 92 Abs 1"
   | .z31 => "§§ 101 Abs 4, 125 Abs 1"
-  | .z33 => "§§ 32 Abs 1 Z 9, 98 Abs 1, 99 Abs 2, 104 Abs 5, 106 Abs 4, 108 Abs 7, 116 Abs 5, 119 Abs 3, 130 Abs 8, 137b Abs 1"
+  | .z33 => "§§ 32 Abs 1 Z 9, Abs 2, 3, 98 Abs 1, 99 Abs 2, 104 Abs 5, 106 Abs 4, 108 Abs 7, 116 Abs 5, 119 Abs 3, 130 Abs 8, 137b Abs 1"
   | .z35 => "§ 112 Abs 5"
   | .z36 => "§ 112 Abs 2"
   | .z37 => "§ 154 Abs 2"
@@ -305,7 +299,7 @@ def Z367.norm : Z367 → String
   | .z43 => "§ 155 Abs 2, 3"
   | .z44 => "§§ 117 Abs 2 Z 6, 158 Abs 1, 3"
   | .z45 => "§ 141 Abs 2"
-  | .z46 => "§ 143"
+  | .z46 => "§ 143 Abs 1 bis 3"
   | .z47 => "§§ 139 Abs 3, 4, 144 Abs 4"
   | .z49 => "§§ 119 Abs 4, 130 Abs 5, 155 Abs 2, 160 Abs 1"
   | .z50 => "§§ 106 Abs 4, 116 Abs 5, 130 Abs 8"
@@ -334,7 +328,7 @@ structure Rahmen where
     * @key 10007517/p366/abs1/satz1
     * @key 10007517/p367/t1/satz1
     * @key 10007517/p367a/t1
-    * @key 10007517/p368/t1/satz1 -/
+    * @key 10007517/p368/t1 -/
 def strafrahmen (tag : Datum) (b : Bestimmung) : Option Rahmen :=
   seit (match b with | .p366 | .p367 => fassung366 | .p367a | .p368 => fassung367a) tag
     (match b with
@@ -407,6 +401,22 @@ def industrieAusnahme (tag : Datum) (f : Industriefall) : Option Wertung :=
 def z8Erfuellt (tag : Datum) (vermittelt eingetragenInMitgliedstaat ruhendVermerkt z1Trifft : Bool) : Option Bool :=
   seit fassung366 tag (vermittelt && !z1Trifft && (!eingetragenInMitgliedstaat || ruhendVermerkt))
 
+/-- Eine Ladestation, Photovoltaikanlage oder ein Batteriespeicher, der errichtet wird (§ 366 Abs 1 Z 3b). -/
+structure Errichtung3b where
+  /-- Errichtet wird ein Gerät im Sinne der Stelle (E-Ladestation, Photovoltaikanlage oder Batteriespeicher nach Anhang 1 Z 16 lit c oder Z 17 lit c EABG). -/
+  erfasstesGeraet : Bool
+  /-- Gegenstand oder Bestandteil einer gewerblichen Betriebsanlage. -/
+  teilDerBetriebsanlage : Bool
+  /-- Geplant und errichtet von einem uneingeschränkt zur Elektrotechnik oder zum Baumeistergewerbe befugten Gewerbetreibenden. -/
+  vonBefugtemGeplantUndErrichtet : Bool
+
+/-- **§ 366 Abs 1 Z 3b:** Errichtung ohne Planung und Errichtung durch Befugte. `errichtet` ist der Tag der Errichtung.
+    Die Bedingung ‚nach dem in § 382 Abs. 122 bestimmten Zeitpunkt‘ ist für jeden Tag der gelesenen Fassung (ab 30. Oktober 2026) erfüllt, nach dem Wortlaut (19. Mai 2026) wie nach
+    der anderen Lesart mit § 382 Abs 123 (29. Oktober 2026); deshalb steht kein eigener Vergleich in der Funktion (`zeitbedingung_3b_erfuellt`).
+    * @key 10007517/p366/abs1/z3b -/
+def z3bErfuellt (errichtet : Datum) (e : Errichtung3b) : Option Bool :=
+  seit fassung366 errichtet (e.erfasstesGeraet && e.teilDerBetriebsanlage && !e.vonBefugtemGeplantUndErrichtet)
+
 /-! ## Bedingte Ziffern des § 367 -/
 
 /-- **§ 367 Z 6:** Alte Geschäftsführer (am 1. Juli 1993 bestellt) bei mehr als zwei Gewerbetreibenden.
@@ -469,14 +479,19 @@ def trittZurueck (tag : Datum) (z : Z367) (s : Schon) : Option Bool :=
 
 /-! ## Die Verknüpfung mit anderen Modulen -/
 
-/-- **§ 367 Z 16:** Die Anzeige nach § 46 Abs 2 ist nicht rechtzeitig erstattet. `rechtzeitig` kommt aus `GewO.Betriebsstaetten46.anzeigeRechtzeitig`. -/
-def z16Erfuellt (rechtzeitig : Wertung) : Wertung := Wertung.nicht rechtzeitig
+/-- **§ 367 Z 16:** Ein Gewerbe in einer weiteren Betriebsstätte oder an einem neuen Standort ausüben, ohne die Anzeige nach § 46 Abs 2 rechtzeitig erstattet zu haben.
+    `rechtzeitig` kommt aus `GewO.Betriebsstaetten46.anzeigeRechtzeitig`.
+    * @key 10007517/p367/z16 -/
+def z16Erfuellt (tag : Datum) (uebtDortAus : Bool) (rechtzeitig : Wertung) : Option Wertung :=
+  seit fassung366 tag (Wertung.und (Wertung.ofBool uebtDortAus) (Wertung.nicht rechtzeitig))
 
-/-- **§ 367 Z 24a:** Der Gastgarten ist nicht angezeigt worden; `vorher` kommt aus `GewO.Gastgarten76a.anzeigeVorher`. -/
-def z24aErfuellt (vorher : Wertung) : Wertung := Wertung.nicht vorher
+/-- **§ 367 Z 24a:** Der Betrieb des Gastgartens ist nicht angezeigt worden; `vorher` kommt aus `GewO.Gastgarten76a.anzeigeVorher`.
+    * @key 10007517/p367/z24a -/
+def z24aErfuellt (tag : Datum) (vorher : Wertung) : Option Wertung := seit fassung366 tag (Wertung.nicht vorher)
 
-/-- **§ 367 Z 25a:** Die Prüfbescheinigung ist nicht oder unvollständig erstellt oder enthält unrichtige Angaben; die Vollständigkeit kommt aus `GewO.Pruefung82b.bescheinigungVollstaendig`. -/
-def z25aErfuellt (vollstaendig unrichtigeAngaben : Bool) : Bool := !vollstaendig || unrichtigeAngaben
+/-- **§ 367 Z 25a:** Die Prüfbescheinigung ist nicht oder unvollständig erstellt oder enthält unrichtige Angaben; die Vollständigkeit kommt aus `GewO.Pruefung82b.bescheinigungVollstaendig`.
+    * @key 10007517/p367/z25a -/
+def z25aErfuellt (tag : Datum) (vollstaendig unrichtigeAngaben : Bool) : Option Bool := seit fassung366 tag (!vollstaendig || unrichtigeAngaben)
 
 /-- **§ 367a:** Alkohol entgegen § 114 ausgeschenkt, abgegeben oder ausschenken oder abgeben lassen. Verboten sein muss es (`GewO.Gastgewerbe111.alkoholAbgabeVerboten`), und
     tatsächlich geschehen.
@@ -485,7 +500,7 @@ def z367aErfuellt (tag : Datum) (tatsaechlichAbgegeben verbotenNach114 : Bool) :
   seit fassung367a tag (tatsaechlichAbgegeben && verbotenNach114)
 
 /-- **§ 368:** Auffangtatbestand für andere Gebote und Verbote des Gesetzes, seiner Verordnungen und Bescheide.
-    * @key 10007517/p368/t1/satz1 -/
+    * @key 10007517/p368/t1 -/
 def p368Erfuellt (tag : Datum) (gebotOderVerbotVerletzt inP366p367OderP367a : Bool) : Option Bool :=
   seit fassung367a tag (gebotOderVerbotVerletzt && !inP366p367OderP367a)
 
@@ -572,16 +587,28 @@ theorem vorbehalte :
     trittZurueck ⟨2026, 12, 25⟩ .z16 .z366_1 = some false := by decide
 
 theorem gastgarten_anzeige :
-    Gastgarten76a.anzeigeVorher ⟨2026, 12, 25⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩ = some .nein ∧
-    z24aErfuellt .nein = .ja ∧ z24aErfuellt .ja = .nein ∧ z24aErfuellt .offen = .offen := by decide
+    (Gastgarten76a.anzeigeVorher ⟨2026, 12, 25⟩ ⟨2026, 5, 2⟩ ⟨2026, 5, 1⟩).bind (z24aErfuellt ⟨2026, 12, 25⟩) = some .ja ∧
+    (Gastgarten76a.anzeigeVorher ⟨2026, 12, 25⟩ ⟨2026, 4, 30⟩ ⟨2026, 5, 1⟩).bind (z24aErfuellt ⟨2026, 12, 25⟩) = some .nein ∧
+    z24aErfuellt ⟨2026, 12, 25⟩ .offen = some .offen := by decide
 
 theorem weitere_betriebsstaette_anzeige :
-    z16Erfuellt .nein = .ja ∧ z16Erfuellt .ja = .nein ∧ z16Erfuellt .offen = .offen ∧
-    Betriebsstaetten46.anzeigeRechtzeitig ⟨2026, 12, 25⟩ .beginnWeitere ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩⟩ ⟨2027, 3, 5⟩ = some .nein := by decide +kernel
+    (Betriebsstaetten46.anzeigeRechtzeitig ⟨2026, 12, 25⟩ .beginnWeitere ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩⟩ ⟨2027, 3, 5⟩).bind (z16Erfuellt ⟨2027, 3, 5⟩ true) = some .ja ∧
+    (Betriebsstaetten46.anzeigeRechtzeitig ⟨2026, 12, 25⟩ .beginnWeitere ⟨⟨2027, 3, 1⟩, ⟨2027, 3, 1⟩⟩ ⟨2027, 3, 5⟩).bind (z16Erfuellt ⟨2027, 3, 5⟩ false) = some .nein ∧
+    z16Erfuellt ⟨2026, 12, 25⟩ true .ja = some .nein ∧ z16Erfuellt ⟨2026, 12, 25⟩ true .offen = some .offen := by decide +kernel
 
 theorem pruefbescheinigung :
-    Pruefung82b.bescheinigungVollstaendig ⟨2026, 12, 25⟩ true false = some false ∧
-    z25aErfuellt false false = true ∧ z25aErfuellt true true = true ∧ z25aErfuellt true false = false := by decide
+    (Pruefung82b.bescheinigungVollstaendig ⟨2026, 12, 25⟩ true false).bind (z25aErfuellt ⟨2026, 12, 25⟩ · false) = some true ∧
+    z25aErfuellt ⟨2026, 12, 25⟩ false false = some true ∧ z25aErfuellt ⟨2026, 12, 25⟩ true true = some true ∧ z25aErfuellt ⟨2026, 12, 25⟩ true false = some false := by decide
+
+theorem ladestation_ohne_befugte :
+    z3bErfuellt ⟨2026, 12, 25⟩ ⟨true, true, false⟩ = some true ∧
+    z3bErfuellt ⟨2026, 12, 25⟩ ⟨true, true, true⟩ = some false ∧
+    z3bErfuellt ⟨2026, 12, 25⟩ ⟨true, false, false⟩ = some false ∧
+    z3bErfuellt ⟨2026, 12, 25⟩ ⟨false, true, false⟩ = some false := by decide
+
+/-- Beide Lesarten des § 382-Verweises liegen vor dem ersten Tag der gelesenen Fassung. -/
+theorem zeitbedingung_3b_erfuellt :
+    Datum.lt ⟨2026, 5, 19⟩ fassung366 = true ∧ Datum.lt ⟨2026, 10, 29⟩ fassung366 = true := by decide
 
 theorem alkohol_an_jugendliche :
     Gastgewerbe111.alkoholAbgabeVerboten ⟨2026, 12, 25⟩ .wien 15 .spirituose = some true ∧
@@ -601,11 +628,16 @@ theorem daten_an_die_behoerde :
     datenbekanntgabeRecht ⟨2026, 12, 25⟩ .gemeinde false = some .nichtGeregelt ∧
     datenbekanntgabeRecht ⟨2026, 12, 25⟩ .andere true = some .nichtGeregelt := by decide
 
-theorem katalog_nennt_die_stelle :
-    Z367.norm .z49 = "§§ 119 Abs 4, 130 Abs 5, 155 Abs 2, 160 Abs 1" ∧ Z366.norm .z8 = "§ 137 Abs 1" := by decide
-
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_366 :
+    (z3bErfuellt ⟨2026, 10, 29⟩ ⟨true, true, false⟩).isNone = true ∧
+    (z3bErfuellt ⟨2026, 10, 30⟩ ⟨true, true, false⟩).isSome = true ∧
+    (z16Erfuellt ⟨2026, 10, 29⟩ true .nein).isNone = true ∧
+    (z16Erfuellt ⟨2026, 10, 30⟩ true .nein).isSome = true ∧
+    (z24aErfuellt ⟨2026, 10, 29⟩ .nein).isNone = true ∧
+    (z24aErfuellt ⟨2026, 10, 30⟩ .nein).isSome = true ∧
+    (z25aErfuellt ⟨2026, 10, 29⟩ false false).isNone = true ∧
+    (z25aErfuellt ⟨2026, 10, 30⟩ false false).isSome = true ∧
     (strafrahmen ⟨2026, 10, 29⟩ .p366).isNone = true ∧
     (strafrahmen ⟨2026, 10, 30⟩ .p366).isSome = true ∧
     (strafrahmen ⟨2026, 10, 29⟩ .p367).isNone = true ∧

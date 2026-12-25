@@ -193,7 +193,8 @@ inductive Partner where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 373i2 Abs 6:** Darf für die Geldwäscheverhinderung ausgetauscht werden?
+/-- **§ 373i2 Abs 6:** Darf für die Geldwäscheverhinderung ausgetauscht werden? Mit Behörden anderer Staaten ist es zulässig, wenn die gleichwertige Geheimhaltung gewährleistet ist; ohne sie
+    sagt die Stelle nichts.
     * @key 10007517/p373i2/abs6/satz1
     * @key 10007517/p373i2/abs6/z1
     * @key 10007517/p373i2/abs6/z2
@@ -206,7 +207,7 @@ def austauschZulaessig (tag : Datum) (p : Partner) : Option (GewO.Aussage Bool) 
   seit fassung373i2 tag
     (match p with
      | .andere => .nichtGeregelt
-     | .vergleichbareAuslandsbehoerde g => .gilt g
+     | .vergleichbareAuslandsbehoerde g => if g then .gilt true else .nichtGeregelt
      | _ => .gilt true)
 
 /-- Zweck eines Austauschs mit Strafverfolgung, Staatsanwaltschaft oder Gericht. -/
@@ -251,7 +252,7 @@ theorem nur_zusammengefasst :
 theorem austausch_partner :
     austauschZulaessig ⟨2026, 12, 25⟩ .fma = some (.gilt true) ∧
     austauschZulaessig ⟨2026, 12, 25⟩ (.vergleichbareAuslandsbehoerde true) = some (.gilt true) ∧
-    austauschZulaessig ⟨2026, 12, 25⟩ (.vergleichbareAuslandsbehoerde false) = some (.gilt false) ∧
+    austauschZulaessig ⟨2026, 12, 25⟩ (.vergleichbareAuslandsbehoerde false) = some .nichtGeregelt ∧
     austauschZulaessig ⟨2026, 12, 25⟩ .andere = some .nichtGeregelt ∧
     verwendungZulaessig ⟨2026, 12, 25⟩ .rechtsmittelverfahren = some true ∧
     verwendungZulaessig ⟨2026, 12, 25⟩ .anderer = some false ∧
@@ -262,7 +263,7 @@ theorem austausch_partner :
     zugangZulaessig ⟨2026, 12, 25⟩ false true = some false := by decide
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_373i :
     (ablehnungZulaessig ⟨2025, 10, 31⟩ .sonstiger).isNone = true ∧
     (ablehnungZulaessig ⟨2025, 11, 1⟩ .sonstiger).isSome = true ∧
     (berufsgeheimnis ⟨2020, 7, 21⟩ .andere).isNone = true ∧

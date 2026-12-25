@@ -518,6 +518,7 @@ theorem frage_elektriker_ohne_gewerbeschein :
     strafrahmen ⟨2026, 12, 25⟩ .p366 = some ⟨0, 360000⟩ ∧
     z54Erfuellt ⟨2026, 12, 25⟩ ⟨true, .nein, .ja, .nein⟩ = some .ja ∧
     z54Erfuellt ⟨2026, 12, 25⟩ ⟨true, .ja, .ja, .nein⟩ = some .nein ∧
+    z54Erfuellt ⟨2026, 12, 25⟩ ⟨true, .nein, .nein, .nein⟩ = some .nein ∧
     strafrahmen ⟨2026, 12, 25⟩ .p367 = some ⟨0, 218000⟩ := by
   decide
 
@@ -525,7 +526,7 @@ open GewO.Verantwortung370 in
 /-- **Frage:** Ihr angemeldeter Geschäftsführer verstößt gegen die Gewerbeordnung. Werden auch Sie bestraft?
     **Antwort:** Nein, grundsätzlich trifft die Geldstrafe den Geschäftsführer. Sie zahlen aber zusätzlich, wenn Sie den Verstoß wissentlich dulden. Dasselbe gilt, wenn Sie ihn nicht sorgfältig ausgewählt haben. -/
 theorem frage_geschaeftsfuehrer_fehler :
-    strafadressat ⟨2026, 12, 25⟩ true true true = some .geschaeftsfuehrer ∧
+    strafadressat ⟨2026, 12, 25⟩ true true true false = some .geschaeftsfuehrer ∧
     inhaberNebenGf ⟨2026, 12, 25⟩ .nein .nein = some .nein ∧
     inhaberNebenGf ⟨2026, 12, 25⟩ .ja .nein = some .ja ∧
     inhaberNebenGf ⟨2026, 12, 25⟩ .nein .ja = some .ja := by
@@ -533,29 +534,32 @@ theorem frage_geschaeftsfuehrer_fehler :
 
 open GewO.BeratungStattStrafe371b in
 /-- **Frage:** Sie halten in Ihrer Betriebsanlage eine Auflage knapp nicht ein. Muss die Behörde sofort strafen?
-    **Antwort:** Nein, sie muss zuerst beraten, wenn die Sache wenig wiegt und Ihre Schuld leicht ist. Sie setzt Ihnen dann eine Frist zur Behebung. Halten Sie diese ein, wird das Behobene nicht mehr verfolgt. Das gilt nicht, wenn Menschen oder Sachen geschädigt wurden. Auch eine Beratung dazu in den letzten drei Jahren schließt es aus. -/
+    **Antwort:** Nein, zuerst muss sie beraten, wenn die Sache wenig wiegt und Ihre Schuld leicht ist. Halten Sie dann die gesetzte Frist zur Behebung ein, wird das Behobene nicht mehr verfolgt. Das gilt nicht, wenn Menschen oder Sachen geschädigt wurden. Es gilt auch nicht bei einer einschlägigen Vorstrafe oder einer Beratung dazu in den letzten drei Jahren. Es gibt weitere Ausnahmen. -/
 theorem frage_kleiner_verstoss_beraten :
     beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ohneAusschluss = some .ja ∧
     verfolgungUnzulaessig .ja true = .ja ∧
     intensitaetGering .ja true .ja = .nein ∧
-    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, some ⟨2025, 1, 1⟩, false, false, false⟩ = some .nein := by
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, some ⟨2025, 1, 1⟩, false, false, false⟩ = some .nein ∧
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, none, true, false, false⟩ = some .nein ∧
+    beratungNoetig ⟨2026, 12, 25⟩ (.nach367 .z25) .ja .ja .ja ⟨false, none, false, true, false⟩ = some .nein := by
   decide +kernel
 
 open GewO.Dienstleistung373a in
 /-- **Frage:** Darf ein Handwerker aus Bayern gelegentlich in Salzburg arbeiten?
-    **Antwort:** Ja, vorübergehend und gelegentlich. Den österreichischen Befähigungsnachweis braucht er nicht, wenn sein Beruf in Deutschland reglementiert ist. Sonst reicht ein Jahr Ausübung in den letzten zehn Jahren. Bei reglementierten Gewerben muss er die Tätigkeit vorher beim Ministerium anzeigen. Bei manchen davon muss er erst die Antwort abwarten. -/
+    **Antwort:** Ja, vorübergehend und gelegentlich. Den österreichischen Befähigungsnachweis braucht er nicht, wenn sein Beruf in Deutschland reglementiert ist. Sonst reicht ein Jahr Ausübung in den letzten zehn Jahren. Bei reglementierten Gewerben muss er die Tätigkeit vorher beim Ministerium anzeigen. Bei manchen davon muss er erst die Antwort abwarten; kommt zwei Monate nach den vollständigen Unterlagen keine, darf er anfangen. -/
 theorem frage_handwerker_aus_bayern :
     darfDienstleisten ⟨2026, 12, 25⟩ ⟨.ewrStaatsangehoeriger, true, .ja, 20⟩ = some .ja ∧
     befaehigungsnachweisEntfaellt ⟨2026, 12, 25⟩ true 0 = some (.gilt true) ∧
     befaehigungsnachweisEntfaellt ⟨2026, 12, 25⟩ false 12 = some (.gilt true) ∧
     anzeigeNoetig ⟨2026, 12, 25⟩ true false = some true ∧
     pruefpflichtig ⟨2026, 12, 25⟩ ⟨62, false, false, true, false⟩ = some true ∧
-    darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ .keine = some .nein := by
+    darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ .keine = some .nein ∧
+    darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ .keine = some .ja := by
   decide +kernel
 
 open GewO.Verdachtsmeldung365t in
 /-- **Frage:** Darf Ihr Goldhändler Ihnen sagen, dass er Sie wegen Geldwäscheverdachts gemeldet hat?
-    **Antwort:** Nein. Ein Händler, der zur Geldwäschevorsorge verpflichtet ist, darf weder Ihnen noch Dritten davon erzählen. An die Behörde darf er sich wenden. Wer in gutem Glauben meldet, haftet dafür nicht. -/
+    **Antwort:** Nein. Ein Händler, der zur Geldwäschevorsorge verpflichtet ist, darf weder Ihnen noch Dritten davon erzählen. Die Behörde darf er informieren. Wer in gutem Glauben meldet, haftet dafür nicht. -/
 theorem frage_meldung_verraten :
     weitergabe ⟨2026, 12, 25⟩ .andererGewerbetreibender .kunde = some .verboten ∧
     weitergabe ⟨2026, 12, 25⟩ .andererGewerbetreibender .dritter = some .verboten ∧

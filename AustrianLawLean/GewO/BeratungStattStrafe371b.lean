@@ -211,7 +211,7 @@ theorem verfolgung_je_tat :
     verfolgungUnzulaessig .ja true = .ja ∧ verfolgungUnzulaessig .ja false = .nein ∧ verfolgungUnzulaessig .nein true = .nein ∧ verfolgungUnzulaessig .offen true = .offen := by decide
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_371b :
     (aufforderungNoetig371b ⟨2018, 4, 30⟩ true true true).isNone = true ∧
     (aufforderungNoetig371b ⟨2018, 5, 1⟩ true true true).isSome = true ∧
     (fristgerecht371b ⟨2018, 4, 30⟩ ⟨2018, 4, 30⟩ none).isNone = true ∧

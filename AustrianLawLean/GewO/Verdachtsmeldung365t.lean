@@ -657,7 +657,7 @@ theorem fuenf_werktage_mit_samstag_und_feiertag :
       .offen (Datum.toTag ⟨2027, 5, 10⟩) (Datum.toTag ⟨2027, 5, 11⟩) := by decide +kernel
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_365t :
     (meldepflicht ⟨2020, 7, 21⟩ musterNichts .anderes).isNone = true ∧
     (meldepflicht ⟨2020, 7, 22⟩ musterNichts .anderes).isSome = true ∧
     (trifft ⟨2020, 7, 21⟩ .weiterleiten ⟨true, true, true⟩).isNone = true ∧

@@ -1718,7 +1718,7 @@
 | [`GewO/Anmeldung339.lean`](AustrianLawLean/GewO/Anmeldung339.lean) | §§ 339 bis 341 GewO 1994 | `anmeldestelle`, `tagDerAnmeldung`, `erledigung`, `darfBeginnen` |
 | [`GewO/Anzeigen345.lean`](AustrianLawLean/GewO/Anzeigen345.lean) | § 345 GewO 1994 | `anzeigeStelle`, `erledigungAnzeige`, `betriebDerAenderungErlaubt` |
 | [`GewO/Arbeitskraefte135.lean`](AustrianLawLean/GewO/Arbeitskraefte135.lean) | § 135 GewO | `sommerverleih`, `hoechstdauer_135`, `weitere_ausnahmen`, `staatsangehoerigkeit_135`, `zuverlaessigkeit_und_entzug`, `kammern` |
-| [`GewO/Aufbewahrung365y.lean`](AustrianLawLean/GewO/Aufbewahrung365y.lean) | §§ 365y bis 365z1 GewO (Aufbewahrung und Löschung, Gruppen, Drittländer, Beschwerden) | `fuenf_jahre_grenze`, `laengere_pflicht_verhindert_loeschen`, `kommerz_verboten` |
+| [`GewO/Aufbewahrung365y.lean`](AustrianLawLean/GewO/Aufbewahrung365y.lean) | §§ 365y bis 365z1 GewO (Aufbewahrung und Löschung, Auskunft, Gruppen, Drittländer, Beschwerden) | `aufbewahrung_fuenf_jahre`, `laengere_pflicht_verhindert_loeschen`, `kommerz_verboten`, `beschwerde_an_fma` |
 | [`GewO/Ausnahmen3.lean`](AustrianLawLean/GewO/Ausnahmen3.lean) | §§ 3, 4, 34 GewO, VwGH Ra 2017/04/0056, 2006/04/0131 | `garage_grenze`, `arbeitgeber_vor`, `erfinder_ausnahmen` |
 | [`GewO/Aussenaggregat358a.lean`](AustrianLawLean/GewO/Aussenaggregat358a.lean) | § 358a GewO 1994 | `andere_auswirkungen_genehmigungspflichtig`, `aussenaggregat_zurueckweisung_geht_vor`, `genehmigung_hebt_feststellung_auf` |
 | [`GewO/AusserHaus50.lean`](AustrianLawLean/GewO/AusserHaus50.lean) | §§ 50 bis 52, § 62 Abs 8 GewO | `versand_verboten`, `versand_aus_dem_ausland`, `alkoholautomat`, `linsen_im_automaten` |

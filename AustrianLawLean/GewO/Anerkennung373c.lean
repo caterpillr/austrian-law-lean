@@ -94,12 +94,8 @@ VwGH, Rechtssätze, abgefragt nach der Norm: § 373c 16 Treffer (10 gelesen), §
 
 * § 373g verweist auf die Richtlinie 89/646/EWG, die aufgehoben und durch spätere Richtlinien ersetzt ist. Das Modell lässt nur die Verweisung auf das Bankwesengesetz gelten.
 
-### § 373f Abs 2 verweist für „Meister“ auf § 20
-
-**Art:** Wortlaut
-
-`titelFuehren`: Bis Ende 2017 regelte § 20 die Bezeichnung „Meister“; seit dem 1. Jänner 2018 steht sie in § 21 Abs 3, und § 20 handelt von den Prüfungszielen. Das Modell gibt den Verweis
-wieder, wie er lautet (`Fuehren.nach20`), und rechnet die Voraussetzungen nicht. Siehe die Seite zu den Fehlern.
+* § 373f Abs 2 verweist für „Meister“ auf § 20. Bis Ende 2017 regelte § 20 diese Bezeichnung; seit dem 1. Jänner 2018 steht sie in § 21 Abs 3, und § 20 handelt von den Prüfungszielen. Das Modell
+  gibt den Verweis wieder, wie er lautet, und rechnet die Voraussetzungen der Bezeichnung nicht (`titelFuehren`). Siehe die Seite zu den Fehlern.
 
 ## Befunde
 
@@ -409,7 +405,7 @@ theorem anerkennung_wege :
     zulaessigeBescheinigung ⟨2026, 12, 25⟩ .leitendeStellung = some true ∧
     zulaessigeBescheinigung ⟨2026, 12, 25⟩ .andere = some false := by decide
 
-theorem nachweise :
+theorem nachweise_373d :
     nachweisTauglich ⟨2026, 12, 25⟩ ⟨true, true, true, true, false, 0⟩ = some true ∧
     nachweisTauglich ⟨2026, 12, 25⟩ ⟨true, true, false, true, false, 24⟩ = some false ∧
     nachweisTauglich ⟨2026, 12, 25⟩ ⟨true, false, false, true, false, 12⟩ = some true ∧
@@ -489,7 +485,7 @@ theorem finanzinstitute_und_bescheinigungen :
     bescheinigung373h ⟨2026, 12, 25⟩ false .dienstleistung = some .nichtGeregelt := by decide
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_373c :
     (zulaessigeBescheinigung ⟨2016, 1, 17⟩ .ausbildung).isNone = true ∧
     (zulaessigeBescheinigung ⟨2016, 1, 18⟩ .ausbildung).isSome = true ∧
     (anerkennung ⟨2016, 1, 17⟩ true .ja true).isNone = true ∧

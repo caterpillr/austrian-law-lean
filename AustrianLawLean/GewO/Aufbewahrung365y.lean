@@ -3,10 +3,11 @@ import AustrianLawLean.GewO.Aussage
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Gewerbeordnung: Aufbewahrung, Datenschutz, Gruppenstrategien und Beschwerden zur Geldwäschevorsorge (§§ 365y bis 365z1 GewO 1994)
+# Gewerbeordnung: Aufbewahrung, Datenverarbeitung, Gruppen und Beschwerden über Versicherungsvermittler (§§ 365y bis 365z1 GewO 1994)
 
-Kopien und Belege werden fünf Jahre nach dem Ende der Geschäftsbeziehung oder nach dem Gelegenheitsgeschäft aufbewahrt und dann gelöscht, außer ein anderes
-Gesetz verlangt eine längere Frist. Die Daten dürfen nur zur Geldwäschevorsorge verwendet werden. Gruppen haben gemeinsame Regeln, auch in Drittländern.
+Kopien und Belege werden fünf Jahre aufbewahrt, die personenbezogenen Daten danach gelöscht, außer andere Bestimmungen verlangen eine längere Speicherung. Gewerbetreibende
+müssen Anfragen der Geldwäschemeldestelle beantworten können. Gruppen haben gemeinsame Regeln, auch in Drittländern. Beschwerden über Versicherungsvermittler nimmt das
+Wirtschaftsministerium entgegen.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 365y (`NOR40224736`), seit 22. Juli 2020;
 § 365z (`NOR40272184`), seit 1. November 2025 (BGBl I Nr. 66/2025); § 365z1 (`NOR40096579`, im RIS unter der Bezeichnung § 365za geführt), seit 27. Februar 2008.
@@ -76,56 +77,49 @@ Nicht abgefragt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* Nach Ablauf der fünf Jahre sind die Daten zu löschen, ‚sofern nicht Vorschriften anderer Bundesgesetze eine längere Aufbewahrungsfrist vorsehen‘. Für Bücher und Belege
-  gelten sieben Jahre (§ 212 UGB, § 132 BAO). Ob eine längere Frist greift, ist Eingabe (`Unterlage.laengerePflicht`); das Modell rechnet sie nicht selbst.
-* § 365y Abs 5 Z 3 nennt ‚die Aufbewahrungsfrist‘, ohne zu sagen, welche; nicht modelliert.
+* § 365y Abs 2 behält nur längere Speicherpflichten ‚nach anderen Bestimmungen‘ vor, ohne sie zu nennen (für Bücher und Belege etwa sieben Jahre, § 212 UGB, § 132 BAO). Ob eine
+  längere Pflicht besteht, ist Eingabe (`Unterlage`); das Modell rechnet sie nicht selbst.
+* § 365z Abs 3 sagt ‚soweit das Recht des Drittlandes dies zulässt‘; das Modell führt die Zulässigkeit als Wertung.
 
 ## Befunde
 
-* **Am fünften Jahrestag wird noch aufbewahrt, am Tag danach gelöscht (`fuenf_jahre_grenze`).**
-* **Eine längere Pflicht nach anderem Recht verdrängt die Löschung (`laengere_pflicht_verhindert_loeschen`).**
-* **Gewinnorientierte Verwendung der Geldwäschedaten ist verboten (`kommerz_verboten`).**
+* **Am fünften Jahrestag wird noch aufbewahrt, am Tag danach gelöscht (`aufbewahrung_fuenf_jahre`).**
+* **Beschwerden über Versicherungsvermittler nimmt das Ministerium entgegen; nur bei Kreditinstituten und Versicherungsunternehmen als Vermittlern erfährt auch die FMA davon (`beschwerde_an_fma`).**
 
 ## Annahmen
 
 * Die fünf Jahre laufen vom Ende der Geschäftsbeziehung oder vom Zeitpunkt der gelegentlichen Transaktion; am gleichen Kalendertag fünf Jahre später läuft die Frist noch.
-* Abs 3 (‚während eines Zeitraums von fünf Jahren vor Erhalt des Auskunftsersuchens‘): eine Beziehung, die genau fünf Jahre vor dem Ersuchen endete, zählt noch.
+* Abs 3 (‚während eines Zeitraums von fünf Jahren vor der Anfrage‘): eine Beziehung, die genau fünf Jahre vor der Anfrage endete, zählt noch.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10007517/p365y/abs4/satz1: Verweist auf das geltende Datenschutzrecht; dessen Inhalt steht in DSGVO und DSG.
-* @nicht-modelliert 10007517/p365y/abs5/satz1: Liste der Gegenstände, über die die betroffene Person Auskunft verlangt; die Auskunft selbst richtet sich nach Art. 15 DSGVO.
-* @nicht-modelliert 10007517/p365y/abs5/z1: Gegenstand der Auskunft.
-* @nicht-modelliert 10007517/p365y/abs5/z2: Gegenstand der Auskunft.
-* @nicht-modelliert 10007517/p365y/abs5/z3: Gegenstand der Auskunft.
-* @nicht-modelliert 10007517/p365y/abs5/z4: Gegenstand der Auskunft.
-* @nicht-modelliert 10007517/p365y/abs9/satz1: Pflicht der Behörde zu Statistiken (Berichtswesen).
-* @nicht-modelliert 10007517/p365y/abs10/satz1: Inhalt der Statistiken.
-* @nicht-modelliert 10007517/p365y/abs10/z1: Inhalt der Statistiken.
-* @nicht-modelliert 10007517/p365y/abs10/z2: Inhalt der Statistiken.
-* @nicht-modelliert 10007517/p365y/abs11/satz1: Pflicht der Behörde zur Veröffentlichung und Übermittlung der Statistiken.
-* @nicht-modelliert 10007517/p365z/abs4/satz1: Pflicht der Behörde, die anderen Mitgliedstaaten und Aufsichtsbehörden zu unterrichten.
-* @nicht-modelliert 10007517/p365z/abs4a/satz1: Pflicht der Behörde zur Konsultation der Europäischen Aufsichtsbehörden.
-* @nicht-modelliert 10007517/p365z/abs8/satz1: Pflicht der Behörde zur Information über Methoden der Geldwäsche (Berichtswesen).
-* @nicht-modelliert 10007517/p365z/abs9/satz1: Rückmeldung der Behörde über Wirksamkeit und Maßnahmen (Berichtswesen).
-* @nicht-modelliert 10007517/p365y/abs9/satz2: Überprüfungsmaßnahmen der Behörde (Aufsicht, ohne Bedingung).
-* @nicht-modelliert 10007517/p365y/abs9/satz3: Einleitung der Statistikinhalte.
+* @nicht-modelliert 10007517/p365y/abs4: Einordnung der Verarbeitung als Angelegenheit von öffentlichem Interesse nach der DSGVO; keine eigene Voraussetzung oder Rechtsfolge in diesem Gesetz.
+* @nicht-modelliert 10007517/p365y/abs5: Verweist für die Verarbeitung auf Datenschutz-Grundverordnung und Datenschutzgesetz; deren Inhalt steht dort.
+* @nicht-modelliert 10007517/p365y/abs9/satz1: Statistiken, die die Behörde zur Überprüfung ihrer Systeme führt (Berichtswesen).
+* @nicht-modelliert 10007517/p365y/abs9/satz2: Überprüfungsmaßnahmen der Behörde, ohne Bedingung.
+* @nicht-modelliert 10007517/p365y/abs9/satz3: Einleitung zum Inhalt der Statistiken.
 * @nicht-modelliert 10007517/p365y/abs9/z1: Inhalt der Statistiken.
 * @nicht-modelliert 10007517/p365y/abs9/z2: Inhalt der Statistiken.
 * @nicht-modelliert 10007517/p365y/abs9/z3: Inhalt der Statistiken.
 * @nicht-modelliert 10007517/p365y/abs9/z4: Inhalt der Statistiken.
 * @nicht-modelliert 10007517/p365y/abs9/z5: Inhalt der Statistiken.
 * @nicht-modelliert 10007517/p365y/abs9/z6: Inhalt der Statistiken.
-* @nicht-modelliert 10007517/p365y/abs9/s1: Übermittlung der Statistiken an den Minister.
-* @nicht-modelliert 10007517/p365z/abs4/satz2: Beurteilungsmaßstab der Behörde für die Unterrichtung.
+* @nicht-modelliert 10007517/p365y/abs9/s1: Vorlage der Statistiken an den Bundesminister (Berichtswesen).
+* @nicht-modelliert 10007517/p365y/abs10: Übermittlung der Statistiken an den Bundesminister für Finanzen (Berichtswesen).
+* @nicht-modelliert 10007517/p365y/abs11: Liste der zuständigen Behörden mit Kontaktdaten an die Europäische Kommission (Berichtswesen).
+* @nicht-modelliert 10007517/p365z/abs4/satz1: Die Behörde unterrichtet die EBA über Fälle, in denen das Drittlandrecht die Strategien nicht zulässt (Behördenpflicht gegenüber der EBA).
+* @nicht-modelliert 10007517/p365z/abs4/satz2: Beurteilungsmaßstab der Behörde für diese Unterrichtung.
+* @nicht-modelliert 10007517/p365z/abs4a/satz1: Die Behörde beaufsichtigt bestimmte Versicherungsvermittler in Gruppen (Zuständigkeit).
 * @nicht-modelliert 10007517/p365z/abs4a/satz2: Zusammenarbeit der Behörden.
-* @nicht-modelliert 10007517/p365z/abs8/satz2: Information durch die Wirtschaftskammer Österreich (Berichtswesen).
-* @nicht-modelliert 10007517/p365z1/abs2: Verweis auf die Behandlung nach § 365z1 Abs 1 und das Verfahren vor anderen Stellen; keine eigene Bedingung.
+* @nicht-modelliert 10007517/p365z/abs8/satz1: Die Geldwäschemeldestelle gibt der Wirtschaftskammer Österreich Informationen über Methoden und Anhaltspunkte (Berichtswesen).
+* @nicht-modelliert 10007517/p365z/abs8/satz2: Die Wirtschaftskammer Österreich informiert die Gewerbetreibenden (Berichtswesen).
+* @nicht-modelliert 10007517/p365z/abs9: Rückmeldung der Geldwäschemeldestelle über Verdachtsmeldungen, soweit praktikabel (Berichtswesen).
+* @nicht-modelliert 10007517/p365z1/abs2: Zusammenarbeit des Ministeriums bei grenzüberschreitenden Streitigkeiten und Förderung der Zusammenarbeit anderer Stellen; ohne Voraussetzung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 365y bis 365z1 GewO (Aufbewahrung und Löschung, Gruppen, Drittländer, Beschwerden) | `fuenf_jahre_grenze`, `laengere_pflicht_verhindert_loeschen`, `kommerz_verboten`
+-- Modultabelle: §§ 365y bis 365z1 GewO (Aufbewahrung und Löschung, Auskunft, Gruppen, Drittländer, Beschwerden) | `aufbewahrung_fuenf_jahre`, `laengere_pflicht_verhindert_loeschen`, `kommerz_verboten`, `beschwerde_an_fma`
 
 namespace AustrianLawLean.GewO.Aufbewahrung365y
 
@@ -156,7 +150,7 @@ inductive Unterlagenart where
 structure Unterlage where
   art : Unterlagenart
   fristbeginn : Datum
-  /-- Ein anderes Bundesgesetz verlangt eine längere Aufbewahrung, die noch läuft. -/
+  /-- Nach anderen Bestimmungen besteht eine Verpflichtung zur längeren Speicherung der Daten, die noch läuft. -/
   laengerePflicht : Bool
 
 /-- Was mit der Unterlage geschieht. -/
@@ -169,9 +163,8 @@ inductive Umgang where
 /-- **§ 365y Abs 1 und 2:** Fünf Jahre aufbewahren, dann löschen, außer eine längere Pflicht greift.
     * @key 10007517/p365y/abs1/satz1
     * @key 10007517/p365y/abs1/z1
-    * @key 10007517/p365y/abs1/z2
-    * @key 10007517/p365y/abs2/satz1
-    * @key 10007517/p365y/abs2/satz2 -/
+    * @key 10007517/p365y/abs1/z2/satz1
+    * @key 10007517/p365y/abs2 -/
 def umgang (tag : Datum) (u : Unterlage) : Option Umgang :=
   seit fassung365y tag
     (match u.art with
@@ -181,21 +174,35 @@ def umgang (tag : Datum) (u : Unterlage) : Option Umgang :=
        else if u.laengerePflicht then .aufbewahren
        else .loeschen)
 
-/-- Eine Geschäftsbeziehung mit der Person, nach der die Meldestelle fragt. -/
+/-- **§ 365y Abs 1 Z 2 Satz 2:** Einer Anforderung der Geldwäschemeldestelle im Rahmen ihrer Aufgaben ist zu entsprechen, auch wenn keine vorherige Meldung nach § 365t erstattet wurde
+    (darum kommt die Meldung nicht vor).
+    * @key 10007517/p365y/abs1/z2/satz2 -/
+def anforderungZuEntsprechen (tag : Datum) (vonDerMeldestelle imRahmenDerAufgaben : Bool) : Option (GewO.Aussage Bool) :=
+  seit fassung365y tag (if vonDerMeldestelle && imRahmenDerAufgaben then .gilt true else .nichtGeregelt)
+
+/-- Eine Geschäftsbeziehung mit der Person, nach der gefragt wird. -/
 inductive Beziehung where
   | laufend
   | beendet (am : Datum)
   | keine
   deriving DecidableEq, Repr
 
-/-- **§ 365y Abs 3:** Die Informationssysteme müssen Auskunft über laufende und in den letzten fünf Jahren beendete Beziehungen erlauben, auch ohne vorherige Meldung.
-    * @key 10007517/p365y/abs3/satz1 -/
-def auskunftsfaehigNoetig (tag : Datum) (b : Beziehung) : Option Bool :=
+/-- Was auf die Anfrage zu antworten ist. -/
+inductive Auskunft where
+  /-- Ja, samt der Art der Geschäftsbeziehung. -/
+  | beziehungMitArt
+  /-- Nein: weder laufend noch in den letzten fünf Jahren vor der Anfrage. -/
+  | keineImZeitraum
+  deriving DecidableEq, Repr
+
+/-- **§ 365y Abs 3:** Die Systeme müssen auf Anfrage Auskunft darüber geben, ob eine Beziehung besteht oder in den fünf Jahren vor der Anfrage bestand, samt ihrer Art. `tag` ist der Tag der Anfrage.
+    * @key 10007517/p365y/abs3 -/
+def auskunftAufAnfrage (tag : Datum) (b : Beziehung) : Option Auskunft :=
   seit fassung365y tag
     (match b with
-     | .laufend => true
-     | .beendet e => Datum.le tag (Datum.plusJahre e 5)
-     | .keine => false)
+     | .laufend => .beziehungMitArt
+     | .beendet e => if Datum.le tag (Datum.plusJahre e 5) then .beziehungMitArt else .keineImZeitraum
+     | .keine => .keineImZeitraum)
 
 /-- Wozu Daten verwendet werden sollen. -/
 inductive Zweck where
@@ -221,8 +228,8 @@ def kundeninformationGenuegt (tag : Datum) (neuerKunde vorDemGeschaeft informati
   seit fassung365y tag
     (if !neuerKunde then .nichtGeregelt else .gilt (vorDemGeschaeft && informationenGegeben && hinweisPflichten))
 
-/-- **§ 365y Abs 8:** Die Auskunft an die betroffene Person darf verweigert werden, soweit das notwendig und verhältnismäßig ist: Z 1 damit die Pflichten ordnungsgemäß erfüllt werden,
-    Z 2 damit Verfahren und Ermittlungen nicht behindert werden.
+/-- **§ 365y Abs 8:** In Anwendung des Verbots der Informationsweitergabe (§ 365w Abs 1) kann die Verweigerung einer Auskunft gerechtfertigt sein, wenn sie erforderlich und verhältnismäßig ist,
+    um (Z 1) dem Gewerbetreibenden oder der Behörde die ordnungsgemäße Wahrnehmung der Aufgaben zu ermöglichen oder (Z 2) Ermittlungen und Verfahren nicht zu behindern.
     * @key 10007517/p365y/abs8/satz1
     * @key 10007517/p365y/abs8/z1
     * @key 10007517/p365y/abs8/z2 -/
@@ -249,31 +256,34 @@ def gruppenstrategieNoetig (tag : Datum) (g : Gruppe) : Option (GewO.Aussage Boo
 def niederlassungsrechtEinzuhalten (tag : Datum) (niederlassungAnderesMitglied : Bool) : Option (GewO.Aussage Bool) :=
   seit fassung365z tag (if niederlassungAnderesMitglied then .gilt true else .nichtGeregelt)
 
-/-- Ein Drittland mit weniger strengen Anforderungen als den österreichischen (§ 365z Abs 3 und 5). -/
-structure Drittland where
-  wenigerStreng : Bool
-  /-- Das Recht des Drittlands lässt die österreichischen Anforderungen zu. -/
-  rechtLaesstZu : Wertung
-
-/-- Was in einem solchen Drittland zu tun ist. -/
+/-- Was in einem Drittland zu tun ist. -/
 inductive Massnahme where
-  /-- Die österreichischen Anforderungen anwenden, soweit das dortige Recht es zulässt. -/
+  /-- Die Anforderungen nach diesem Gesetz anwenden, soweit das dortige Recht es zulässt. -/
   | oesterreichischeAnforderungen
-  /-- Zusätzliche Maßnahmen setzen und die Behörde informieren. -/
+  /-- Zusätzliche Maßnahmen setzen und die Behörde unterrichten. -/
   | zusatzmassnahmenUndMeldung
   | nichtNachDieserStelle
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 365z Abs 3 und 5:** Weniger strenge Drittländer.
-    * @key 10007517/p365z/abs3/satz1
-    * @key 10007517/p365z/abs5/satz1 -/
-def drittlandMassnahme (tag : Datum) (d : Drittland) : Option Massnahme :=
+/-- **§ 365z Abs 3:** Zweigstellen und Töchter in einem Drittland mit weniger strengen Mindestanforderungen wenden die Anforderungen nach diesem Gesetz an, soweit das Drittlandrecht das zulässt.
+    * @key 10007517/p365z/abs3 -/
+def drittlandAnforderungen (tag : Datum) (hatEinheitImDrittland wenigerStreng : Bool) (rechtLaesstZu : Wertung) : Option Massnahme :=
   seit fassung365z tag
-    (if !d.wenigerStreng then .nichtNachDieserStelle
-     else match d.rechtLaesstZu with
+    (if !hatEinheitImDrittland || !wenigerStreng then .nichtNachDieserStelle
+     else match rechtLaesstZu with
        | .ja => .oesterreichischeAnforderungen
-       | .nein => .zusatzmassnahmenUndMeldung
+       | .nein => .nichtNachDieserStelle
+       | .offen => .offen)
+
+/-- **§ 365z Abs 5 Satz 1:** Ist die Umsetzung der Strategien nach Abs 1 nach dem Recht eines Drittlandes nicht zulässig, sind dort zusätzliche Maßnahmen anzuwenden und die Behörde zu unterrichten.
+    * @key 10007517/p365z/abs5/satz1 -/
+def drittlandZusatz (tag : Datum) (hatEinheitImDrittland : Bool) (strategienDortUnzulaessig : Wertung) : Option Massnahme :=
+  seit fassung365z tag
+    (if !hatEinheitImDrittland then .nichtNachDieserStelle
+     else match strategienDortUnzulaessig with
+       | .ja => .zusatzmassnahmenUndMeldung
+       | .nein => .nichtNachDieserStelle
        | .offen => .offen)
 
 /-- **§ 365z Abs 5 Satz 2:** Reichen die Zusatzmaßnahmen nicht, soll die Behörde zusätzliche Aufsichtsmaßnahmen ergreifen, erforderlichenfalls Verbot oder Beendigung von
@@ -291,37 +301,42 @@ def gruppenaustausch (tag : Datum) (g : Gruppe) (verdachtsangabe meldestelleAnde
      | .einzelbetrieb => .nichtGeregelt
      | .gruppenangehoerig => .gilt (!(verdachtsangabe && meldestelleAndereAnweisung)))
 
-/-- **§ 365z Abs 7:** Beschäftigte mit den Bestimmungen vertraut machen, samt Datenschutz.
+/-- **§ 365z Abs 7:** Durch angemessene Maßnahmen, auch fortlaufende Fortbildungen, sicherstellen, dass die Angestellten die Vorschriften samt Datenschutz kennen.
     * @key 10007517/p365z/abs7/satz1
     * @key 10007517/p365z/abs7/satz2 -/
 def schulungPflicht (tag : Datum) (hatAngestellte : Bool) : Option (GewO.Aussage Bool) :=
   seit fassung365z tag (if hatAngestellte then .gilt true else .nichtGeregelt)
 
-/-! ## § 365z1: Beschwerden -/
+/-! ## § 365z1: Beschwerden über Versicherungsvermittler -/
 
-/-- Wer sich beschwert. -/
-inductive Beschwerdegegner where
-  | kreditinstitut | versicherungsunternehmen | andererGewerbetreibender
+/-- Wer der Versicherungsvermittler ist. -/
+inductive Vermittlerart where
+  | kreditinstitut | versicherungsunternehmen | sonstiger
   deriving DecidableEq, Repr
 
-/-- Was beim Eingang einer Beschwerde Pflicht ist (§ 365z1 Abs 1). -/
+/-- Was das Bundesministerium für Wirtschaft und Arbeit zu tun hat (§ 365z1 Abs 1). -/
 structure Beschwerdepflicht where
   unentgeltlichEntgegennehmen : Bool
   behandelnUndBeantworten : Bool
+  /-- ‚Nach Möglichkeit‘ auf eine Vermittlung hinwirken. -/
   vermitteln : Wertung
-  zusaetzlichAnFma : Bool
+  anFmaZurKenntnis : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 365z1 Abs 1:** Beschwerden über einen Verstoß gegen die Geldwäschebestimmungen: unentgeltlich, behandeln und beantworten, nach Möglichkeit vermitteln; Kreditinstitute und
-    Versicherungsunternehmen leiten auch an die FMA weiter.
-    * @key 10007517/p365z1/abs1 -/
-def beschwerdepflicht (tag : Datum) (g : Beschwerdegegner) (vermittlungMoeglich : Wertung) : Option Beschwerdepflicht :=
+/-- **§ 365z1 Abs 1:** Pflichten des Ministeriums bei Beschwerden von Kunden und anderen Betroffenen über Versicherungsvermittler; bei Kreditinstituten und Versicherungsunternehmen als
+    Versicherungsvermittlern auch Kenntnisgabe an die FMA.
+    * @key 10007517/p365z1/abs1/satz1
+    * @key 10007517/p365z1/abs1/satz2
+    * @key 10007517/p365z1/abs1/satz3
+    * @key 10007517/p365z1/abs1/satz4 -/
+def beschwerde (tag : Datum) (vonKundenOderBetroffenen ueberVersicherungsvermittler : Bool) (art : Vermittlerart) (vermittlungMoeglich : Wertung) :
+    Option (GewO.Aussage Beschwerdepflicht) :=
   seit fassung365z1 tag
-    ⟨true, true, vermittlungMoeglich, match g with | .andererGewerbetreibender => false | _ => true⟩
+    (if vonKundenOderBetroffenen && ueberVersicherungsvermittler then .gilt ⟨true, true, vermittlungMoeglich, art != .sonstiger⟩ else .nichtGeregelt)
 
 /-! ## Sätze -/
 
-theorem fuenf_jahre_grenze :
+theorem aufbewahrung_fuenf_jahre :
     umgang ⟨2027, 3, 1⟩ ⟨.identifizierung, ⟨2022, 3, 1⟩, false⟩ = some .aufbewahren ∧
     umgang ⟨2027, 3, 2⟩ ⟨.identifizierung, ⟨2022, 3, 1⟩, false⟩ = some .loeschen ∧
     umgang ⟨2027, 3, 2⟩ ⟨.transaktionsbeleg, ⟨2022, 3, 1⟩, false⟩ = some .loeschen ∧
@@ -332,10 +347,15 @@ theorem laengere_pflicht_verhindert_loeschen :
     umgang ⟨2028, 1, 1⟩ ⟨.transaktionsbeleg, ⟨2022, 3, 1⟩, true⟩ = some .aufbewahren := by decide +kernel
 
 theorem auskunft_fuenf_jahre :
-    auskunftsfaehigNoetig ⟨2027, 3, 1⟩ (.beendet ⟨2022, 3, 1⟩) = some true ∧
-    auskunftsfaehigNoetig ⟨2027, 3, 2⟩ (.beendet ⟨2022, 3, 1⟩) = some false ∧
-    auskunftsfaehigNoetig ⟨2026, 12, 25⟩ .laufend = some true ∧
-    auskunftsfaehigNoetig ⟨2026, 12, 25⟩ .keine = some false := by decide +kernel
+    auskunftAufAnfrage ⟨2027, 3, 1⟩ (.beendet ⟨2022, 3, 1⟩) = some .beziehungMitArt ∧
+    auskunftAufAnfrage ⟨2027, 3, 2⟩ (.beendet ⟨2022, 3, 1⟩) = some .keineImZeitraum ∧
+    auskunftAufAnfrage ⟨2026, 12, 25⟩ .laufend = some .beziehungMitArt ∧
+    auskunftAufAnfrage ⟨2026, 12, 25⟩ .keine = some .keineImZeitraum := by decide +kernel
+
+theorem anforderung_ohne_meldung :
+    anforderungZuEntsprechen ⟨2026, 12, 25⟩ true true = some (.gilt true) ∧
+    anforderungZuEntsprechen ⟨2026, 12, 25⟩ true false = some .nichtGeregelt ∧
+    anforderungZuEntsprechen ⟨2026, 12, 25⟩ false true = some .nichtGeregelt := by decide
 
 theorem kommerz_verboten :
     verwendungErlaubt ⟨2026, 12, 25⟩ .kommerziell = some (.gilt false) ∧
@@ -359,10 +379,15 @@ theorem gruppen_und_drittland :
     gruppenstrategieNoetig ⟨2025, 10, 31⟩ .gruppenangehoerig = none ∧
     niederlassungsrechtEinzuhalten ⟨2026, 12, 25⟩ true = some (.gilt true) ∧
     niederlassungsrechtEinzuhalten ⟨2026, 12, 25⟩ false = some .nichtGeregelt ∧
-    drittlandMassnahme ⟨2026, 12, 25⟩ ⟨true, .ja⟩ = some .oesterreichischeAnforderungen ∧
-    drittlandMassnahme ⟨2026, 12, 25⟩ ⟨true, .nein⟩ = some .zusatzmassnahmenUndMeldung ∧
-    drittlandMassnahme ⟨2026, 12, 25⟩ ⟨true, .offen⟩ = some .offen ∧
-    drittlandMassnahme ⟨2026, 12, 25⟩ ⟨false, .nein⟩ = some .nichtNachDieserStelle ∧
+    drittlandAnforderungen ⟨2026, 12, 25⟩ true true .ja = some .oesterreichischeAnforderungen ∧
+    drittlandAnforderungen ⟨2026, 12, 25⟩ true true .nein = some .nichtNachDieserStelle ∧
+    drittlandAnforderungen ⟨2026, 12, 25⟩ true true .offen = some .offen ∧
+    drittlandAnforderungen ⟨2026, 12, 25⟩ true false .ja = some .nichtNachDieserStelle ∧
+    drittlandAnforderungen ⟨2026, 12, 25⟩ false true .ja = some .nichtNachDieserStelle ∧
+    drittlandZusatz ⟨2026, 12, 25⟩ true .ja = some .zusatzmassnahmenUndMeldung ∧
+    drittlandZusatz ⟨2026, 12, 25⟩ true .nein = some .nichtNachDieserStelle ∧
+    drittlandZusatz ⟨2026, 12, 25⟩ true .offen = some .offen ∧
+    drittlandZusatz ⟨2026, 12, 25⟩ false .ja = some .nichtNachDieserStelle ∧
     behoerdeGreiftEin ⟨2026, 12, 25⟩ .nein = some .ja ∧
     behoerdeGreiftEin ⟨2026, 12, 25⟩ .ja = some .nein := by decide
 
@@ -375,17 +400,21 @@ theorem austausch_und_schulung :
     schulungPflicht ⟨2026, 12, 25⟩ false = some .nichtGeregelt := by decide
 
 theorem beschwerde_an_fma :
-    beschwerdepflicht ⟨2026, 12, 25⟩ .kreditinstitut .ja = some ⟨true, true, .ja, true⟩ ∧
-    beschwerdepflicht ⟨2026, 12, 25⟩ .versicherungsunternehmen .nein = some ⟨true, true, .nein, true⟩ ∧
-    beschwerdepflicht ⟨2026, 12, 25⟩ .andererGewerbetreibender .offen = some ⟨true, true, .offen, false⟩ ∧
-    beschwerdepflicht ⟨2008, 2, 26⟩ .kreditinstitut .ja = none := by decide
+    beschwerde ⟨2026, 12, 25⟩ true true .kreditinstitut .ja = some (.gilt ⟨true, true, .ja, true⟩) ∧
+    beschwerde ⟨2026, 12, 25⟩ true true .versicherungsunternehmen .nein = some (.gilt ⟨true, true, .nein, true⟩) ∧
+    beschwerde ⟨2026, 12, 25⟩ true true .sonstiger .offen = some (.gilt ⟨true, true, .offen, false⟩) ∧
+    beschwerde ⟨2026, 12, 25⟩ false true .kreditinstitut .ja = some .nichtGeregelt ∧
+    beschwerde ⟨2026, 12, 25⟩ true false .kreditinstitut .ja = some .nichtGeregelt ∧
+    beschwerde ⟨2008, 2, 26⟩ true true .kreditinstitut .ja = none := by decide
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_365y :
     (umgang ⟨2020, 7, 21⟩ ⟨.andere, ⟨2010, 1, 1⟩, false⟩).isNone = true ∧
     (umgang ⟨2020, 7, 22⟩ ⟨.andere, ⟨2010, 1, 1⟩, false⟩).isSome = true ∧
-    (auskunftsfaehigNoetig ⟨2020, 7, 21⟩ .keine).isNone = true ∧
-    (auskunftsfaehigNoetig ⟨2020, 7, 22⟩ .keine).isSome = true ∧
+    (auskunftAufAnfrage ⟨2020, 7, 21⟩ .keine).isNone = true ∧
+    (auskunftAufAnfrage ⟨2020, 7, 22⟩ .keine).isSome = true ∧
+    (anforderungZuEntsprechen ⟨2020, 7, 21⟩ true true).isNone = true ∧
+    (anforderungZuEntsprechen ⟨2020, 7, 22⟩ true true).isSome = true ∧
     (verwendungErlaubt ⟨2020, 7, 21⟩ .anderer).isNone = true ∧
     (verwendungErlaubt ⟨2020, 7, 22⟩ .anderer).isSome = true ∧
     (kundeninformationGenuegt ⟨2020, 7, 21⟩ true true true true).isNone = true ∧
@@ -396,15 +425,17 @@ theorem fassungsgrenzen :
     (gruppenstrategieNoetig ⟨2025, 11, 1⟩ .einzelbetrieb).isSome = true ∧
     (niederlassungsrechtEinzuhalten ⟨2025, 10, 31⟩ true).isNone = true ∧
     (niederlassungsrechtEinzuhalten ⟨2025, 11, 1⟩ true).isSome = true ∧
-    (drittlandMassnahme ⟨2025, 10, 31⟩ ⟨true, .ja⟩).isNone = true ∧
-    (drittlandMassnahme ⟨2025, 11, 1⟩ ⟨true, .ja⟩).isSome = true ∧
+    (drittlandAnforderungen ⟨2025, 10, 31⟩ true true .ja).isNone = true ∧
+    (drittlandAnforderungen ⟨2025, 11, 1⟩ true true .ja).isSome = true ∧
+    (drittlandZusatz ⟨2025, 10, 31⟩ true .ja).isNone = true ∧
+    (drittlandZusatz ⟨2025, 11, 1⟩ true .ja).isSome = true ∧
     (behoerdeGreiftEin ⟨2025, 10, 31⟩ .nein).isNone = true ∧
     (behoerdeGreiftEin ⟨2025, 11, 1⟩ .nein).isSome = true ∧
     (gruppenaustausch ⟨2025, 10, 31⟩ .einzelbetrieb true true).isNone = true ∧
     (gruppenaustausch ⟨2025, 11, 1⟩ .einzelbetrieb true true).isSome = true ∧
     (schulungPflicht ⟨2025, 10, 31⟩ true).isNone = true ∧
     (schulungPflicht ⟨2025, 11, 1⟩ true).isSome = true ∧
-    (beschwerdepflicht ⟨2008, 2, 26⟩ .kreditinstitut .ja).isNone = true ∧
-    (beschwerdepflicht ⟨2008, 2, 27⟩ .kreditinstitut .ja).isSome = true := by decide +kernel
+    (beschwerde ⟨2008, 2, 26⟩ true true .kreditinstitut .ja).isNone = true ∧
+    (beschwerde ⟨2008, 2, 27⟩ true true .kreditinstitut .ja).isSome = true := by decide +kernel
 
 end AustrianLawLean.GewO.Aufbewahrung365y

@@ -77,7 +77,7 @@ VwGH, Rechtssätze, abgefragt nach der Norm: § 370 50 Treffer (20 gelesen; sie 
 
 * **§ 366b Abs 3 erfasst nicht jede Pflicht (`abs3_nicht_jede_norm`): §§ 365m1, 365n, 365n1, 365o, 365s1, 365v und 365w fehlen in seiner Aufzählung.**
 * **Höhere Höchstbeträge gelten für Versicherungsvermittler (`vermittler_hoeher`).**
-* **Die juristische Person zahlt nur bei Geldwäschepflichten (`verband_nur_geldwaesche`).**
+* **Nach § 370 Abs 1a und 1b trifft die Geldstrafe die juristische Person nur bei Pflichten zur Geldwäschevorsorge (`verband_nur_geldwaesche`).**
 
 ## Annahmen
 
@@ -173,38 +173,44 @@ def vermittlerStrafe (tag : Datum) (p : Person) (strafe : Nat) : Option Wertung 
 
 /-! ## § 366b Abs 5 und 6: Bekanntmachung -/
 
+/-- Die Entscheidung, über deren Bekanntmachung die Behörde befindet. -/
+structure Entscheidung where
+  rechtskraeftig : Bool
+  /-- Wegen eines Verstoßes gegen die §§ 365m1 bis 365z Abs 7 oder wegen Nichtumsetzung oder Umgehung gezielter finanzieller Sanktionen. -/
+  erfassterVerstoss : Bool
+  /-- Maßnahme mit Ermittlungscharakter. -/
+  ermittlungsmassnahme : Bool
+
 /-- Wie die Entscheidung bekanntgemacht wird. -/
 inductive Bekanntmachung where
   /-- Unverzüglich nach Unterrichtung, mit Art des Verstoßes und Identität. -/
   | mitIdentitaet
-  /-- Z 1 bis 3: die Behörde verschiebt, anonymisiert oder unterlässt. -/
-  | sonderverfahren
-  /-- Für Maßnahmen mit Ermittlungscharakter keine Bekanntmachung nach dieser Stelle. -/
+  /-- Z 1: Die Gründe für die Nichtbekanntmachung sind weggefallen; jetzt wird bekanntgemacht. -/
+  | nachAufschub
+  /-- Z 1 oder 2: aufschieben; anonym bekanntmachen kann die Behörde, wenn das die Daten wirksam schützt. -/
+  | aufschiebenOderAnonym (anonymZulaessig : Wertung)
+  /-- Nach dieser Stelle keine Bekanntmachung: nicht rechtskräftig, kein erfasster Verstoß oder Maßnahme mit Ermittlungscharakter. -/
   | keineNachDieserStelle
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 366b Abs 5 Satz 1 bis 4:** Welches Verfahren? Das Sonderverfahren, wenn die Veröffentlichung der Identität unverhältnismäßig ist oder die Finanzstabilität oder laufende Ermittlungen gefährdet.
+/-- **§ 366b Abs 5:** Welches Verfahren? Erfasst sind nur rechtskräftige Entscheidungen wegen der genannten Verstöße. Ist die Veröffentlichung der Identität unverhältnismäßig oder gefährdet sie
+    die Finanzstabilität oder laufende Ermittlungen, wird nach Z 1 aufgeschoben oder nach Z 2 anonym bekanntgemacht (Z 3: `absehenZulaessig`).
     * @key 10007517/p366b/abs3/z1
     * @key 10007517/p366b/abs5/satz1
     * @key 10007517/p366b/abs5/satz2
     * @key 10007517/p366b/abs5/satz3
-    * @key 10007517/p366b/abs5/satz4 -/
-def bekanntmachung (tag : Datum) (ermittlungsmassnahme : Bool) (identitaetUnverhaeltnismaessig gefaehrdetStabilitaetOderErmittlungen : Wertung) : Option Bekanntmachung :=
-  seit fassung366b tag
-    (if ermittlungsmassnahme then .keineNachDieserStelle
-     else match Wertung.oder identitaetUnverhaeltnismaessig gefaehrdetStabilitaetOderErmittlungen with
-       | .ja => .sonderverfahren
-       | .nein => .mitIdentitaet
-       | .offen => .offen)
-
-/-- **§ 366b Abs 5 Z 1:** Aufgeschoben bekanntmachen, sobald die Gründe für die Nichtbekanntmachung weggefallen sind.
-    * @key 10007517/p366b/abs5/z1 -/
-def aufgeschobenBekanntzumachen (tag : Datum) (gruendeWeggefallen : Bool) : Option Bool := seit fassung366b tag gruendeWeggefallen
-
-/-- **§ 366b Abs 5 Z 2:** Anonym nur, wenn das die Daten wirksam schützt.
+    * @key 10007517/p366b/abs5/satz4
+    * @key 10007517/p366b/abs5/z1
     * @key 10007517/p366b/abs5/z2 -/
-def anonymZulaessig (tag : Datum) (schutzWirksam : Wertung) : Option Wertung := seit fassung366b tag schutzWirksam
+def bekanntmachung (tag : Datum) (e : Entscheidung) (identitaetUnverhaeltnismaessig gefaehrdetStabilitaetOderErmittlungen : Wertung) (gruendeWeggefallen : Bool)
+    (anonymSchuetztWirksam : Wertung) : Option Bekanntmachung :=
+  seit fassung366b tag
+    (if !e.rechtskraeftig || !e.erfassterVerstoss || e.ermittlungsmassnahme then .keineNachDieserStelle
+     else match Wertung.oder identitaetUnverhaeltnismaessig gefaehrdetStabilitaetOderErmittlungen with
+       | .nein => .mitIdentitaet
+       | .ja => if gruendeWeggefallen then .nachAufschub else .aufschiebenOderAnonym anonymSchuetztWirksam
+       | .offen => .offen)
 
 /-- **§ 366b Abs 5 Z 3:** Absehen, wenn Z 1 und 2 nicht reichen: für die Finanzstabilität oder bei geringfügigen Maßnahmen für die Verhältnismäßigkeit.
     * @key 10007517/p366b/abs5/z3 -/
@@ -376,14 +382,18 @@ theorem vermittler_hoeher :
     vermittlerStrafe ⟨2026, 12, 25⟩ (.juristisch (some 100000000)) 5000000 = some .ja ∧
     vermittlerStrafe ⟨2026, 12, 25⟩ (.juristisch none) 5000001 = some .offen := by decide
 
+/-- Muster: rechtskräftige Entscheidung wegen eines erfassten Verstoßes. -/
+def musterEntscheidung : Entscheidung := ⟨true, true, false⟩
+
 theorem bekanntmachung_wege :
-    bekanntmachung ⟨2026, 12, 25⟩ false .nein .nein = some .mitIdentitaet ∧
-    bekanntmachung ⟨2026, 12, 25⟩ false .ja .nein = some .sonderverfahren ∧
-    bekanntmachung ⟨2026, 12, 25⟩ false .nein .ja = some .sonderverfahren ∧
-    bekanntmachung ⟨2026, 12, 25⟩ false .offen .nein = some .offen ∧
-    bekanntmachung ⟨2026, 12, 25⟩ true .ja .ja = some .keineNachDieserStelle ∧
-    aufgeschobenBekanntzumachen ⟨2026, 12, 25⟩ true = some true ∧
-    anonymZulaessig ⟨2026, 12, 25⟩ .nein = some .nein ∧
+    bekanntmachung ⟨2026, 12, 25⟩ musterEntscheidung .nein .nein false .nein = some .mitIdentitaet ∧
+    bekanntmachung ⟨2026, 12, 25⟩ musterEntscheidung .ja .nein false .ja = some (.aufschiebenOderAnonym .ja) ∧
+    bekanntmachung ⟨2026, 12, 25⟩ musterEntscheidung .nein .ja false .nein = some (.aufschiebenOderAnonym .nein) ∧
+    bekanntmachung ⟨2026, 12, 25⟩ musterEntscheidung .ja .nein true .ja = some .nachAufschub ∧
+    bekanntmachung ⟨2026, 12, 25⟩ musterEntscheidung .offen .nein false .ja = some .offen ∧
+    bekanntmachung ⟨2026, 12, 25⟩ ⟨false, true, false⟩ .nein .nein false .nein = some .keineNachDieserStelle ∧
+    bekanntmachung ⟨2026, 12, 25⟩ ⟨true, false, false⟩ .nein .nein false .nein = some .keineNachDieserStelle ∧
+    bekanntmachung ⟨2026, 12, 25⟩ ⟨true, true, true⟩ .ja .ja false .ja = some .keineNachDieserStelle ∧
     absehenZulaessig ⟨2026, 12, 25⟩ .ja false .nein = some .ja ∧
     absehenZulaessig ⟨2026, 12, 25⟩ .nein true .ja = some .ja ∧
     absehenZulaessig ⟨2026, 12, 25⟩ .nein false .ja = some .nein := by decide
@@ -458,7 +468,7 @@ theorem grenzbetraege :
     strafe366c ⟨2026, 12, 25⟩ .natuerlich (some 100000) 700001 = some .nein := by decide
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_366b :
     (grundHoechstbetrag ⟨2025, 10, 31⟩ musterMeldung).isNone = true ∧
     (grundHoechstbetrag ⟨2025, 11, 1⟩ musterMeldung).isSome = true ∧
     (abs3Massnahmen ⟨2025, 10, 31⟩ musterMeldung).isNone = true ∧
@@ -467,12 +477,8 @@ theorem fassungsgrenzen :
     (abs3Strafe ⟨2025, 11, 1⟩ none 1).isSome = true ∧
     (vermittlerStrafe ⟨2025, 10, 31⟩ .natuerlich 1).isNone = true ∧
     (vermittlerStrafe ⟨2025, 11, 1⟩ .natuerlich 1).isSome = true ∧
-    (bekanntmachung ⟨2025, 10, 31⟩ true .nein .nein).isNone = true ∧
-    (bekanntmachung ⟨2025, 11, 1⟩ true .nein .nein).isSome = true ∧
-    (aufgeschobenBekanntzumachen ⟨2025, 10, 31⟩ true).isNone = true ∧
-    (aufgeschobenBekanntzumachen ⟨2025, 11, 1⟩ true).isSome = true ∧
-    (anonymZulaessig ⟨2025, 10, 31⟩ .ja).isNone = true ∧
-    (anonymZulaessig ⟨2025, 11, 1⟩ .ja).isSome = true ∧
+    (bekanntmachung ⟨2025, 10, 31⟩ musterEntscheidung .nein .nein false .nein).isNone = true ∧
+    (bekanntmachung ⟨2025, 11, 1⟩ musterEntscheidung .nein .nein false .nein).isSome = true ∧
     (absehenZulaessig ⟨2025, 10, 31⟩ .ja true .ja).isNone = true ∧
     (absehenZulaessig ⟨2025, 11, 1⟩ .ja true .ja).isSome = true ∧
     (mussZugaenglichBleiben ⟨2025, 10, 31⟩ ⟨2025, 10, 31⟩ false false).isNone = true ∧

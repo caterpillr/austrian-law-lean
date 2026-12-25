@@ -149,3 +149,33 @@ Build, Gate, Mutation; Vollständigkeit der Kataloge §§ 366, 367 gegen RIS; di
 ## Zahl je Klasse
 
 Klasse 1: 5. Klasse 2: 4. Klasse 3: 4. Klasse 4: 7.
+
+## Erledigung
+
+Alle 20 Befunde wurden am Normtext nachgeprüft und tragen.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `beschwerde`: Pflichten des Ministeriums bei Beschwerden über Versicherungsvermittler, samt Verständigung der FMA; `andererGewerbetreibender` entfallen. |
+| 2 | Abs 3 und Abs 5 getrennt: `drittlandAnforderungen` und `drittlandZusatz`; Abs 5 hängt nur an der Unzulässigkeit. |
+| 3 | `strafadressat` kennt den verantwortlichen Beauftragten; Rechtssatz mit Klammer zitiert. |
+| 4, 11 | `bekanntmachung` verlangt Rechtskraft und erfassten Verstoß oder Ermittlungsmaßnahme und rechnet Aufschub und Anonymität nach Z 1 und 2; die zwei durchreichenden Funktionen sind weg. |
+| 5 | Frage nennt Schädigung, Vorstrafe und frühere Beratung als Ausschlüsse. |
+| 6 | „Nicht modelliert“ aus dem geltenden Wortlaut neu geschrieben, erfundene Schlüssel entfernt. |
+| 7 | Neue Funktion `anforderungZuEntsprechen`. |
+| 8 | Nur gerechnete Ziffern tragen @key; die übrigen sind als nicht gerechnet ausgewiesen; § 366 Abs 1 Z 3b ist gerechnet (`z3bErfuellt`). |
+| 9, 13 | `z16Erfuellt` hat die Ausübung als Eingabe; zwei Tests geschärft, `katalog_nennt_die_stelle` gestrichen. |
+| 10 | `auskunftAufAnfrage` liefert den Inhalt der Auskunft, auch „keine Beziehung im Zeitraum“. |
+| 12 | Ohne gleichwertige Geheimhaltung `nichtGeregelt`. |
+| 14 | Zitate auf den Wortlaut berichtigt. |
+| 15, 16 | Reine Wortlautfragen als Stichpunkte; Codename ersetzt. |
+| 17 | Normangabe zu § 367 Z 2 vervollständigt. |
+| 18 | Fehlerseite genau gefasst. |
+| 19 | `z16Erfuellt`, `z24aErfuellt`, `z25aErfuellt` haben `tag`. |
+| 20 | Frage nennt die Zwei-Monats-Frist, mit Beweis. |
+
+Nachgeholt: Kataloge §§ 366 bis 368 und Doc-Texte verglichen (Ergebnis im Paketbericht). Doppelte Satznamen beseitigt (`fassungsgrenzen_…`, `behoerdenfristen_373a`, `aufbewahrung_fuenf_jahre`, `gericht_verdraengt_verwaltungsstrafe`, `nachweise_373d`).
+
+**Offen:** Lesart „welche“ in § 366 Abs 1 Z 3b; § 367 Z 15, 17, 18, 58 nur Vorbehalt; einige Modulköpfe haben mehr als zwei Befund-Zeilen. Gate und Vollbau nicht gelaufen.
+
+**Mutation** der geänderten Definitionen: 87 Mutanten, 76 gültig, 74 getötet, 2 überlebt (vertauschte Argumente, gleichwertig), 11 ungültig.

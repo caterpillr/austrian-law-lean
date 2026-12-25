@@ -182,6 +182,7 @@ structure Lage where
   arbeitstageImKalenderjahr : Nat
 
 /-- **§ 373a Abs 1 Satz 1 und § 373b Abs 1 Satz 1:** Darf die Tätigkeit unter den gleichen Voraussetzungen wie von Inländern ausgeübt werden? Die übrigen Voraussetzungen (Anzeige, Prüfung) stehen unten.
+    `.nein` heißt: Diese Freiheit greift nicht; ob die Tätigkeit aus anderem Grund erlaubt ist, sagt die Stelle nicht.
     * @key 10007517/p373a/abs1/satz1
     * @key 10007517/p373b/abs1/satz1 -/
 def darfDienstleisten (tag : Datum) (l : Lage) : Option Wertung :=
@@ -212,7 +213,7 @@ inductive Verbot where
   | keinesNachDieserStelle
   deriving DecidableEq, Repr
 
-/-- **§ 373a Abs 1 Schlussteil:** Verbot, wenn Voraussetzungen fehlen oder ein Entziehungsgrund (§ 87 Abs 1), der Endigungsgrund des § 85 Z 2 oder der des § 135 Abs 5 vorliegt; Untersagung möglich bei fehlender Meldung oder verletzter Information.
+/-- **§ 373a Abs 1 Schlussteil:** Verbot, wenn Voraussetzungen fehlen oder ein Entziehungsgrund des § 87 Abs 1, der Endigungsgrund des § 85 Z 2 oder der Entziehungsgrund des § 135 Abs 5 vorliegt; Untersagung möglich bei fehlender Meldung oder verletzter Information.
     * @key 10007517/p373a/abs1/s1/satz1
     * @key 10007517/p373a/abs1/s1/satz2 -/
 def verbot (tag : Datum) (voraussetzungenErfuellt : Bool) (entziehungsOderEndigungsgrund meldungFehltOderInfoVerletzt : Bool) : Option Verbot :=
@@ -537,7 +538,7 @@ theorem schweigen_zwei_monate :
     darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.eignungspruefungVerlangt false) = some .nein ∧
     darfBeginnen ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ (.eignungspruefungVerlangt true) = some .ja := by decide +kernel
 
-theorem behoerdenfristen :
+theorem behoerdenfristen_373a :
     behoerdeRechtzeitig .empfangsbestaetigung ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
     behoerdeRechtzeitig .empfangsbestaetigung ⟨2027, 6, 1⟩ ⟨2027, 7, 2⟩ = some .nein ∧
     behoerdeRechtzeitig .entscheidungBeiVerzoegerung ⟨2027, 6, 1⟩ ⟨2027, 8, 2⟩ = some .offen ∧
@@ -569,7 +570,7 @@ theorem gepruefte_ziffern :
       [2, 4, 14, 23, 32, 33, 34, 41, 46, 48, 55, 62, 69, 81] := by decide +kernel
 
 /-- Jede Antwort beginnt mit der gelesenen Fassung: am Vortag keine, am Stichtag eine. -/
-theorem fassungsgrenzen :
+theorem fassungsgrenzen_373a :
     (darfDienstleisten ⟨2018, 5, 24⟩ musterEwr).isNone = true ∧
     (darfDienstleisten ⟨2018, 5, 25⟩ musterEwr).isSome = true ∧
     (befaehigungsnachweisEntfaellt ⟨2018, 5, 24⟩ true 0).isNone = true ∧
