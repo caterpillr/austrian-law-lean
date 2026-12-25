@@ -19,6 +19,11 @@ Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 25. Dezember 2026, Geset
 Die Funktionen geben für einen Tag vor der Fassung ihrer Bestimmung `none` aus: § 10 vor dem 1. 12. 2018, § 12 vor dem
 31. 12. 2013, § 13 vor dem 1. 10. 1998, § 21 vor dem 1. 12. 2018. Die früheren Fassungen sind nicht gelesen.
 
+## Rechtsprechung
+
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Slbg‘ bei Vwgh, Lvwg und Justiz): keine Entscheidung zu den hier
+modellierten Bestimmungen in der geltenden Fassung.
+
 ## Befunde
 
 * **Die Aufsichtsquote ist zwischen ganzen Fünfzehnergruppen offen (`sbg_quote_grenze`):** Bei 30 Lehrkräften sind zwei
@@ -28,11 +33,13 @@ Die Funktionen geben für einen Tag vor der Fassung ihrer Bestimmung `none` aus:
   Ausnahme kurzfristig ist; abseits markierter Pisten nie mehr als acht, auch wenn die Sicherheit es zuließe.
 * **Die Untersagungsfrist rückt nicht sicher (`sbg_untersagung_grenze`):** Endet die Frist von sechs Wochen an einem freien Tag,
   ist eine Untersagung zwischen dem rechnerischen Ende und dem nächsten Werktag `offen`.
-* **Die Betriebspflicht hat unscharfe Ränder:** 24. bis 26. Dezember und die zweite Woche nach Ostern sind `offen`
+* **Die Betriebspflicht hat unscharfe Ränder:** 24. bis 26. Dezember und die Woche nach Ostern sind `offen`
   (**Lesart** ‚zwischen Weihnachten und der Woche nach Ostern‘).
 
 ## Nicht modelliert
 
+* Die Fortbildung alle drei Jahre trifft nach § 21 nur die übrigen dem Verband angehörenden Personen (Annahme beim Aufruf mit
+  `schulleiter := false`).
 * § 10 Abs 1, 2, 4 und 5 (Bezeichnung, Standort, Filiale), § 11 (in `SbgSSchG.Erloeschen`), § 12 Abs 4 (in `lehrkraft`),
   § 13 Abs 1 und 4 (Unterrichtsgrundsätze, Rücksicht), § 14 (Hilfeleistung), § 21 Abs 3 (Inhalt).
 * § 12 Abs 3 Satz 2 (Gleichwertigkeit) ist Teil der Eingabe `qualifiziert`.
@@ -60,11 +67,12 @@ def bisEndeOffen (rechnerisch tag : Datum) : Wertung :=
     Zeit galten Sonderregeln des Bundes (COVID-19), die hier nicht modelliert sind. -/
 def beruehrtCovid2020 (von ende : Datum) : Bool := Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
-/-- § 10 Abs 3: Kann die Behörde am `tag` noch untersagen (sechs Wochen ab der Anzeige)? `none` vor dem 1. 12. 2018 und wenn
+/-- § 10 Abs 3: Kann die Behörde am `tag` noch untersagen (sechs Wochen ab der Anzeige, wenn das
+    öffentliche Interesse am geordneten Schischulwesen beeinträchtigt würde: `beeintraechtigt`; Ermessen, ‚kann‘)? `none` vor dem 1. 12. 2018 und wenn
     die Frist den Zeitraum vom 22. März bis 30. April 2020 berührt. -/
-def untersagungMoeglich (anzeige tag : Datum) : Option Wertung :=
+def untersagungMoeglich (anzeige tag : Datum) (beeintraechtigt : Wertung) : Option Wertung :=
   if Datum.lt anzeige ⟨2018, 12, 1⟩ || beruehrtCovid2020 anzeige (anzeige.plusTage 42) then none
-  else some (bisEndeOffen (anzeige.plusTage 42) tag)
+  else some (und beeintraechtigt (bisEndeOffen (anzeige.plusTage 42) tag))
 
 /-- Die Ausbildungsstufe einer Lehrkraft im Sinn des § 12 Abs 1. -/
 inductive Lehrerstand where
@@ -82,11 +90,15 @@ inductive Lehrerstand where
 
 /-- § 12 Abs 1 und 4: Darf die Person als Lehrkraft eingesetzt werden? `untersagt`: Verbot nach § 21 Abs 4 oder § 33 Abs 2.
     `keineVerfuegbar` und `geringfuegig` gelten für Personen in Ausbildung (‚vorübergehend und in geringfügigem Ausmaß‘).
-    Snowboard-Anwärter nur im Bereich markierter Pisten. `none` vor dem 31. 12. 2013. -/
-def lehrkraft (tag : Datum) (sport : Sportart) (stand : Lehrerstand) (nahePiste untersagt keineVerfuegbar : Bool)
+    Snowboard-Anwärter nur im Bereich markierter Pisten. `snowboardschule`: In ihr dürfen nur die Personen des § 12 Abs 1 Z 2
+    unterrichten (§ 15b Abs 2); für Schiunterricht dort sagt das Gesetz nichts (`offen`). `none` vor dem 31. 12. 2013. -/
+def lehrkraft (tag : Datum) (sport : Sportart) (stand : Lehrerstand)
+    (snowboardschule nahePiste untersagt keineVerfuegbar : Bool)
     (geringfuegig : Wertung) : Option Wertung :=
   if Datum.lt tag ⟨2013, 12, 31⟩ then none
   else if untersagt then some nein
+  else if snowboardschule && sport = .schi then some offen
+  else if snowboardschule && stand = .inAusbildung then some nein
   else some <| match stand with
     | .inAusbildung => und (ofBool keineVerfuegbar) geringfuegig
     | .landesschilehrerOderHoeher | .schiAnwaerter => ofBool (sport = .schi)
@@ -115,7 +127,7 @@ def gruppeZulaessig (tag : Datum) (schueler : Nat) (nahePiste : Bool) (besondere
     else nein
 
 /-- § 13 Abs 2: Ist der Betrieb am `tag` aufrechtzuerhalten? Nur bei Schneelage und Nachfrage; 27. Dezember bis Ostersonntag
-    fest, 24. bis 26. Dezember und die zwei Wochen nach Ostern `offen`, sonst `nein`. `none` vor dem 1. 10. 1998. -/
+    fest, 24. bis 26. Dezember und die Woche nach Ostern `offen`, sonst `nein`. `none` vor dem 1. 10. 1998. -/
 def betriebspflicht (tag : Datum) (schneelage nachfrage : Wertung) : Option Wertung :=
   if Datum.lt tag ⟨1998, 10, 1⟩ then none
   else
@@ -123,7 +135,7 @@ def betriebspflicht (tag : Datum) (schneelage nachfrage : Wertung) : Option Wert
     let t := tag.toTag
     let zeit : Wertung :=
       if (tag.monat == 12 && decide (27 ≤ tag.tag)) || decide (t ≤ ostern) then ja
-      else if (tag.monat == 12 && decide (24 ≤ tag.tag)) || decide (t ≤ ostern + 14) then offen
+      else if (tag.monat == 12 && decide (24 ≤ tag.tag)) || decide (t ≤ ostern + 7) then offen
       else nein
     some (und zeit (und schneelage nachfrage))
 
@@ -175,10 +187,11 @@ theorem sbg_gruppe_grenze :
 /-- Anzeige am 1. März 2026: sechs Wochen enden am Sonntag, 12. April. Die Untersagung ist bis dahin sicher möglich, am
     Montag, 13. April, `offen`, am 14. April nicht mehr. -/
 theorem sbg_untersagung_grenze :
-    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 12⟩ = some ja ∧
-    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 13⟩ = some offen ∧
-    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 14⟩ = some nein ∧
-    untersagungMoeglich ⟨2018, 11, 30⟩ ⟨2019, 1, 1⟩ = none := by
+    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 12⟩ ja = some ja ∧
+    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 13⟩ ja = some offen ∧
+    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 14⟩ ja = some nein ∧
+    untersagungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ nein = some nein ∧
+    untersagungMoeglich ⟨2018, 11, 30⟩ ⟨2019, 1, 1⟩ ja = none := by
   decide +kernel
 
 /-- Betriebspflicht in der Saison 2026/27 (Ostersonntag 28. März 2027): 24. Dezember `offen`, 27. Dezember und Ostersonntag
@@ -186,7 +199,7 @@ theorem sbg_untersagung_grenze :
 theorem sbg_betriebspflicht_grenze :
     betriebspflicht ⟨2026, 12, 23⟩ ja ja = some nein ∧ betriebspflicht ⟨2026, 12, 24⟩ ja ja = some offen ∧
     betriebspflicht ⟨2026, 12, 27⟩ ja ja = some ja ∧ betriebspflicht ⟨2027, 3, 28⟩ ja ja = some ja ∧
-    betriebspflicht ⟨2027, 4, 11⟩ ja ja = some offen ∧ betriebspflicht ⟨2027, 4, 12⟩ ja ja = some nein ∧
+    betriebspflicht ⟨2027, 4, 4⟩ ja ja = some offen ∧ betriebspflicht ⟨2027, 4, 5⟩ ja ja = some nein ∧
     betriebspflicht ⟨2027, 1, 15⟩ nein ja = some nein ∧ betriebspflicht ⟨2027, 1, 15⟩ ja nein = some nein ∧
     betriebspflicht ⟨2027, 1, 15⟩ offen ja = some offen := by
   decide +kernel
@@ -211,14 +224,17 @@ theorem sbg_meldung_grenze :
 
 /-- Lehrkräfte: Anwärter im Schi- und im Snowboardunterricht (dort nur auf markierten Pisten); untersagt nie. -/
 theorem sbg_lehrkraft_beispiele :
-    lehrkraft ⟨2026, 1, 1⟩ .schi .schiAnwaerter false false false nein = some ja ∧
-    lehrkraft ⟨2026, 1, 1⟩ .snowboard .snowboardAnwaerter false false false nein = some nein ∧
-    lehrkraft ⟨2026, 1, 1⟩ .snowboard .snowboardAnwaerter true false false nein = some ja ∧
-    lehrkraft ⟨2026, 1, 1⟩ .schi .snowboardlehrer true false false nein = some nein ∧
-    lehrkraft ⟨2026, 1, 1⟩ .schi .landesschilehrerOderHoeher true true false nein = some nein ∧
-    lehrkraft ⟨2026, 1, 1⟩ .schi .inAusbildung true false true ja = some ja ∧
-    lehrkraft ⟨2026, 1, 1⟩ .schi .inAusbildung true false false ja = some nein ∧
-    lehrkraft ⟨2026, 1, 1⟩ .snowboard .inAusbildung true false true offen = some offen := by
+    lehrkraft ⟨2026, 1, 1⟩ .schi .schiAnwaerter false false false false nein = some ja ∧
+    lehrkraft ⟨2026, 1, 1⟩ .snowboard .snowboardAnwaerter false false false false nein = some nein ∧
+    lehrkraft ⟨2026, 1, 1⟩ .snowboard .snowboardAnwaerter false true false false nein = some ja ∧
+    lehrkraft ⟨2026, 1, 1⟩ .schi .snowboardlehrer false true false false nein = some nein ∧
+    lehrkraft ⟨2026, 1, 1⟩ .schi .landesschilehrerOderHoeher false true true false nein = some nein ∧
+    lehrkraft ⟨2026, 1, 1⟩ .schi .inAusbildung false true false true ja = some ja ∧
+    lehrkraft ⟨2026, 1, 1⟩ .schi .inAusbildung false true false false ja = some nein ∧
+    lehrkraft ⟨2026, 1, 1⟩ .snowboard .inAusbildung false true false true offen = some offen ∧
+    lehrkraft ⟨2026, 1, 1⟩ .snowboard .inAusbildung true true false true ja = some nein ∧
+    lehrkraft ⟨2026, 1, 1⟩ .snowboard .snowboardlehrer true true false false ja = some ja ∧
+    lehrkraft ⟨2026, 1, 1⟩ .schi .landesschilehrerOderHoeher true true false false ja = some offen := by
   decide
 
 end AustrianLawLean.SbgSSchG.Betrieb

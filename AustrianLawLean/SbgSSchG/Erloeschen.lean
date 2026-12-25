@@ -20,8 +20,9 @@ gelesen. Am 1. Dezember 2018 anhängige Verfahren sind nach dem früheren Recht 
 
 ## Rechtsprechung
 
-VwGH AW 2013/10/0063, Beschluss 19. 2. 2014 (`ECLI:AT:VWGH:2014:AW2013100063.A01`): aufschiebende Wirkung gegen die
-Entziehung nach § 15 Abs 3 lit a; keine Aussage zur Sache (Abfrage am 25. Dezember 2026, Suchworte ‚Schischulbewilligung‘).
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Slbg‘ bei Vwgh, Lvwg und Justiz): zu § 15 Abs 3 nur VwGH 19. 2.
+2014, AW 2013/10/0063 (ECLI:AT:VWGH:2014:AW2013100063.A01), über die aufschiebende Wirkung; in der Sache entscheidet er nichts
+über die Gründe. Sonst keine Entscheidung zu den hier modellierten Bestimmungen in der geltenden Fassung.
 
 ## Befunde
 
@@ -34,7 +35,7 @@ Entziehung nach § 15 Abs 3 lit a; keine Aussage zur Sache (Abfrage am 25. Dezem
 
 ## Nicht modelliert
 
-* § 9 Abs 1, 2 (Antrag, Stellungnahmen, Auflagen; Unterlagenalter in `SbgSSchG.Schibegleiter.unterlagenAktuell`), Abs 3
+* § 9 Abs 1, 2 (Antrag, Stellungnahmen, Auflagen; Unterlagenalter nicht modelliert), Abs 3
   (Verzeichnis), Abs 2a Satz 3 und 4 (Zustellung ins Ausland).
 * § 11 Abs 1 (Grundsatz), Abs 2 (Anforderungen an den Stellvertreter: nur als Eingabe), Abs 4 (Antrag; Fiktion wie § 9 Abs 2a).
 * § 15 Abs 3: die Wertungen ‚längerer Zeitraum‘, ‚grob geschädigt‘, ‚wiederholt‘ sind Eingaben; Abs 5 (Stellungnahmen).
@@ -107,11 +108,13 @@ def stellvertretung (tag : Datum) (geeignet : Bool) (g : Grund) : Option Stellve
 
 /-- § 15 Abs 2: Ist der Fortbetrieb nach dem Tod zulässig? `volleSaisonen`: seit dem Tod abgelaufene volle Wintersaisonen.
     `erbeBefugt`: Verlassenschaft, Ehegatte oder eingetragener Partner, Kinder, Wahlkinder oder deren Kinder führen weiter.
-    `verlaengert`: bewilligte weitere Saisonen (höchstens zwei). `stellvertreter`: Er ist bestellt und erfüllt § 7 Abs 1.
+    `verlaengert`: bewilligte weitere Saisonen (höchstens zwei). `stellvertreter`: Er ist bestellt und erfüllt § 7 Abs 1; fehlt er, ist offen, ob die Bewilligung
+    dadurch erlischt (der Text verlangt ihn, nennt aber keine Folge).
     `none` vor dem 1. 12. 2018. -/
-def fortbetriebZulaessig (tag : Datum) (erbeBefugt stellvertreter : Bool) (volleSaisonen verlaengert : Nat) : Option Bool :=
+def fortbetriebZulaessig (tag : Datum) (erbeBefugt stellvertreter : Bool) (volleSaisonen verlaengert : Nat) : Option Wertung :=
   if Datum.lt tag fassungSeit then none
-  else some (erbeBefugt && stellvertreter && decide (volleSaisonen < 2 + min verlaengert 2))
+  else some <|
+    und (ofBool (erbeBefugt && decide (volleSaisonen < 2 + min verlaengert 2))) (if stellvertreter then ja else offen)
 
 /-- § 15 Abs 2 letzter Satz: Darf die Behörde verlängern? Bei ordnungsgemäßer Führung, wenn keiner der Berechtigten die
     persönlichen Voraussetzungen trotz zeitgerechten Bemühens erlangen kann (Ermessen, `kann`). -/
@@ -143,8 +146,8 @@ def entziehen (tag : Datum) (v : Verhalten) : Option Wertung :=
       (oder (ofBool v.saisonNichtAusgeuebt) (oder (ofBool v.maengelNichtBehoben) (oder v.grobGeschaedigt v.wiederholterVerstoss)))))
 
 /-- § 15 Abs 1 und 2: Erlischt die Bewilligung? Verzicht, Entziehung, oder Tod ohne zulässigen Fortbetrieb. -/
-def erlischt (verzicht entzogen tod : Bool) (fortbetrieb : Bool) : Bool :=
-  verzicht || entzogen || (tod && !fortbetrieb)
+def erlischt (verzicht entzogen tod : Bool) (fortbetrieb : Wertung) : Wertung :=
+  oder (ofBool (verzicht || entzogen)) (und (ofBool tod) (nicht fortbetrieb))
 
 /-- § 15 Abs 4 (ebenso § 26 Abs 3): Muss das jährliche ärztliche Zeugnis vorgelegt werden? Ab dem vollendeten 65. Lebensjahr.
     `none` vor dem 1. 12. 2018. -/
@@ -168,14 +171,14 @@ theorem sbg_fiktion_grenze :
 /-- Fortbetrieb: ein oder zwei Saisonen sind noch erfasst (0 und 1 abgelaufen), die dritte nur mit Verlängerung; mehr als zwei
     weitere gibt es nicht; ohne Stellvertreter nie. -/
 theorem sbg_fortbetrieb_grenze :
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 1 0 = some true ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 2 0 = some false ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 2 1 = some true ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 3 2 = some true ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 4 2 = some false ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 4 5 = some false ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ true false 0 0 = some false ∧
-    fortbetriebZulaessig ⟨2026, 1, 1⟩ false true 0 0 = some false := by
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 1 0 = some ja ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 2 0 = some nein ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 2 1 = some ja ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 3 2 = some ja ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 4 2 = some nein ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true true 4 5 = some nein ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ true false 0 0 = some offen ∧
+    fortbetriebZulaessig ⟨2026, 1, 1⟩ false true 0 0 = some nein := by
   decide
 
 /-- Ein versäumter Kurs entzieht nicht, zwei schon; ein offenes ‚wiederholt‘ lässt das Ergebnis offen. -/
@@ -208,8 +211,8 @@ theorem sbg_stellvertretung_beispiele :
   decide
 
 /-- § 15 Abs 1: Verzicht und Entziehung lassen erlöschen; der Tod nur ohne Fortbetrieb. -/
-example : erlischt true false false false = true ∧ erlischt false true false true = true ∧
-    erlischt false false true false = true ∧ erlischt false false true true = false ∧ erlischt false false false false = false := by
+example : erlischt true false false nein = ja ∧ erlischt false true false ja = ja ∧
+    erlischt false false true nein = ja ∧ erlischt false false true ja = nein ∧ erlischt false false false nein = nein := by
   decide
 
 /-- § 15 Abs 2: Verlängerung nur bei ordnungsgemäßer Führung und vergeblichem Bemühen. -/

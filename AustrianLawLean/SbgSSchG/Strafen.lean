@@ -16,16 +16,23 @@ Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 25. Dezember 2026, Geset
 `strafrahmen` gibt für eine Tat vor dem 19. November 2015 `none` aus (§ 1 Abs 2 VStG: es gilt das zur Zeit der Tat geltende
 Recht). Die früheren Fassungen sind nicht gelesen.
 
+## Rechtsprechung
+
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Slbg‘ bei Vwgh, Lvwg und Justiz): keine Entscheidung zu den hier
+modellierten Bestimmungen in der geltenden Fassung.
+
 ## Befunde
 
 * **Drei Pflichten des Abschnitts stehen nicht in der Strafliste (`sbg_nicht_in_z4`):** Die Aufsichtsquote (§ 12 Abs 3), die
-  Betriebspflicht (§ 13 Abs 2) und die jährliche Zeugnispflicht der Schulleiter (§ 15 Abs 4) sind in Z 4 nicht genannt. Für
+  Betriebspflicht der Schischulen (§ 13 Abs 2; bei Snowboardschulen kann § 15b greifen, der in Z 4 steht) und die jährliche Zeugnispflicht der Schulleiter (§ 15 Abs 4) sind in Z 4 nicht genannt. Für
   Schibegleiter ist die Zeugnispflicht (§ 26 Abs 3) dagegen genannt. Ob ein anderer Tatbestand greift, ist damit nicht gesagt;
   ein wiederholter Verstoß kann zur Entziehung führen (§ 15 Abs 3 lit g, `SbgSSchG.Erloeschen.entziehen`).
 
 ## Nicht modelliert
 
 * § 33 Abs 4 (Bezeichnungen: Verweis auf das Salzburger Landes-Polizeistrafgesetz), Abs 5 (Widmung der Strafgelder).
+* § 27 Abs 3 und 5 sind seit LGBl Nr 76/2018 entfallen; § 33 Abs 1 Z 4 nennt sie weiter. § 32 Abs 4 und 5 (Befugnisse der
+  Kontrollorgane).
 * Verjährung nach § 31 VStG (ein Jahr ab Abschluss der strafbaren Tätigkeit), Strafbemessung, Versuch.
 
 Keine Rechtsauskunft. Siehe README.
@@ -93,7 +100,8 @@ def strafrahmen (tat : Datum) (t : Tat) : Option Rahmen :=
   | .verstoss b => if inZ4 b then some ⟨500000, 7⟩ else none
 
 /-- Ausgewiesen (entfaltet die Definition). § 33 Abs 2: Das Verbot ist auszusprechen, wenn die Schädigung zu erwarten ist. -/
-def verbotAuszusprechen (schaedigungZuErwarten : Wertung) : Wertung := schaedigungZuErwarten
+def verbotAuszusprechen (lehrkraftOderBegleiter geldstrafe : Bool) (schaedigungZuErwarten : Wertung) : Wertung :=
+  und (ofBool (lehrkraftOderBegleiter && geldstrafe)) schaedigungZuErwarten
 
 /-- § 33 Abs 2: Ein Verbot von `monate` Monaten hält den Höchstrahmen ein. -/
 def verbotsdauerZulaessig (monate : Nat) : Bool := decide (0 < monate) && decide (monate ≤ 24)

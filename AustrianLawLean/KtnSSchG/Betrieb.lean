@@ -23,17 +23,26 @@ gelesen.
 
 ## Befunde
 
-* **Die Unterbrechung ab Mai rückt bis Dezember (`ktn_nachfolger_grenze`):** Wer im Mai ausscheidet, muss bis 1. Dezember ersetzt
-  sein, wer im November ausscheidet, binnen eines Monats.
+* **Nach dem Ausscheiden im Sommer bis 1. Dezember (`ktn_nachfolger_grenze`):** Scheidet der Geschäftsführer oder Leiter von
+  Mai bis Oktober aus, ist bis 1. Dezember zu bestellen, sonst gilt ein Monat; die Landesregierung kann ihn verlängern.
+  **Lesarten:** Dass bis zum 1. Dezember auch ohne Nachfolger unterrichtet werden darf, sagt Satz 2 nicht ausdrücklich; die vier
+  Monate des § 11 Abs 2 laufen ab der Anzeige.
 * **Fortbildung auf den Tag (`ktn_fortbildung_grenze`):** Am zweiten Jahrestag ist die Teilnahme noch nicht länger als zwei Jahre
-  her, am Tag danach schon; ein unverschuldetes Ereignis (Abs 2) hebt das Verbot auf.
+  her, am Tag danach schon; die Verhinderung nach Abs 2 (unabwendbar, unvorhergesehen, ohne Verschulden; dann ist der
+  nächste Lehrgang zu besuchen) hebt das Verbot auf. **Lesarten:** Der Zeitablauf wird nicht auf einen Werktag verschoben; ein
+  Geburtstag am 29. Februar zählt nach `Datum.vollendetAmAnfang`.
+
+## Rechtsprechung
+
+Abfrage im RIS am 25. Dezember 2026 (Normsuche ‚SchischulG Krnt‘ bei Vwgh, Lvwg und Justiz): keine Entscheidung zu den hier
+modellierten Bestimmungen in der geltenden Fassung.
 
 ## Nicht modelliert
 
-* § 7 Abs 3 (Anzeigen), Abs 5 und 6 (Tod und Gesellschaften: `KtnSSchG.Erloeschen`), § 8 Abs 5 bis 7 (Sicherheit, Erste Hilfe).
+* § 7 Abs 3 (Anzeigen), Abs 5 und 6 (Tod: `KtnSSchG.Erloeschen`; Gesellschaften nicht modelliert), § 8 Abs 5 bis 7 (Sicherheit, Erste Hilfe).
 * § 9 Abs 4, 5 und § 9a Abs 2a, 3 (Anerkennung, Ersatz des Lehrganges).
 * § 11 Abs 1, 3, 5 (persönliche Leitung, Unfall, Schitouren) und Abs 4.
-* Was eine Schisaison ist (§ 7 Abs 1) sagt nur § 7 Abs 4 (ihr Beginn am 1. Dezember); ihr Ende ist eine Eingabe.
+* § 7 Abs 1 Satz 2 (die Vertretung endet mit Ablauf der Schisaison): nicht modelliert; das Gesetz nennt nur ihren Beginn (1. Dezember).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,36 +88,49 @@ def nachfolgeFrist (ausscheiden : Datum) : Option Datum :=
   else some <|
     if 5 ≤ ausscheiden.monat ∧ ausscheiden.monat ≤ 10 then ⟨ausscheiden.jahr, 12, 1⟩ else ausscheiden.plusMonate 1
 
-/-- § 7 Abs 4 Satz 3: Die Verlängerung der Monatsfrist bis zum Beginn der folgenden Schisaison (1. Dezember), in
-    berücksichtigungswürdigen Fällen (Ermessen: `kann`). -/
-def verlaengertBis (ausscheiden : Datum) : Datum :=
-  if ausscheiden.monat = 12 then ⟨ausscheiden.jahr + 1, 12, 1⟩ else ⟨ausscheiden.jahr, 12, 1⟩
+/-- § 7 Abs 4 Satz 3: Bis zu welchem Tag kann die Landesregierung die Monatsfrist verlängern? Bis zum Beginn der folgenden
+    Schisaison (1. Dezember). Liegt dieser nicht nach dem Ende der Monatsfrist (Ausscheiden im November), ist nicht sicher,
+    welcher 1. Dezember gemeint ist: `none` (eine Verlängerung verkürzt nie). Ebenso `none` vor dem 9. 8. 2022. -/
+def verlaengertBis (ausscheiden : Datum) : Option Datum :=
+  if Datum.lt ausscheiden fassungSeit then none
+  else
+    let d : Datum := if ausscheiden.monat = 12 then ⟨ausscheiden.jahr + 1, 12, 1⟩ else ⟨ausscheiden.jahr, 12, 1⟩
+    if Datum.le d (ausscheiden.plusMonate 1) then none else some d
 
 /-- § 7 Abs 4: Ist der Nachfolger, der am `bestellt` bestellt wird, rechtzeitig? Bis zum rechnerischen Ende `ja`; fällt es auf
-    einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen` (der Text ordnet keine Verschiebung an). -/
-def bestellungRechtzeitig (ausscheiden bestellt : Datum) : Option Wertung :=
+    einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen` (der Text ordnet keine Verschiebung an). Danach bis
+    zum Verlängerungsende zählt, ob die Landesregierung verlängert hat (`verlaengert`, Satz 3). -/
+def bestellungRechtzeitig (ausscheiden bestellt : Datum) (verlaengert : Wertung) : Option Wertung :=
   (nachfolgeFrist ausscheiden).map fun ende =>
-    if Datum.le bestellt ende then ja
-    else if Datum.le bestellt (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 ende) then offen
-    else nein
+    let grund : Wertung :=
+      if Datum.le bestellt ende then ja
+      else if Datum.le bestellt (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 ende) then offen
+      else nein
+    let spaet : Wertung :=
+      match verlaengertBis ausscheiden with
+      | some d => if Datum.le bestellt d then verlaengert else nein
+      | none => nein
+    oder grund spaet
 
 /-- Was die Lehrkraft nach § 8 nachweist. -/
 inductive Stufe where
   /-- Schilehrer; `voraussetzungen`: § 3 Abs 1 Z 3, 5 und 9 (verläßlich, geeignet, Deutschkenntnisse). -/
   | schilehrer (voraussetzungen : Wertung)
   /-- Diplomschilehrer, Schiführer, Landesschilehrer oder Spartenprüfung, je im Bereich der Ausbildung. -/
-  | sparte (imEigenenBereich : Bool)
+  | sparte (imEigenenBereich : Bool) (voraussetzungen : Wertung)
   /-- Anwärter: erster Teil der Landesschilehrerausbildung und Verläßlichkeit. -/
   | anwaerter (ersterTeil : Bool) (verlaesslich : Wertung)
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 1 und 2: Darf der Inhaber die Person als Lehrkraft verwenden? Anwärter nur als Hilfskraft bei Mangel an
-    Lehrkräften. `none` vor dem 9. 8. 2022. -/
+    Lehrkräften. **Offene Lesart:** Die Voraussetzungen des § 3 Abs 1 Z 3, 5 und 9 nennt Abs 1 nur für Schilehrer; fehlen sie
+    bei Diplomschilehrern und den anderen geprüften Personen, ist das Ergebnis `offen`. Daneben gilt § 10 Abs 3
+    (`unterweisungErlaubt`), den diese Funktion nicht prüft. `none` vor dem 9. 8. 2022. -/
 def lehrkraft (tag : Datum) (s : Stufe) (mangel : Wertung) : Option Wertung :=
   if Datum.lt tag fassungSeit then none
   else some <| match s with
     | .schilehrer v => v
-    | .sparte bereich => ofBool bereich
+    | .sparte bereich v => if bereich then (if v = ja then ja else offen) else nein
     | .anwaerter teil verl => und (ofBool teil) (und verl mangel)
 
 /-- § 8 Abs 3: Schitouren außerhalb des Übungsgebietes nur mit Schiführerprüfung. -/
@@ -173,7 +195,8 @@ theorem ktn_nachfolger_grenze :
     nachfolgeFrist ⟨2026, 5, 1⟩ = some ⟨2026, 12, 1⟩ ∧ nachfolgeFrist ⟨2026, 10, 31⟩ = some ⟨2026, 12, 1⟩ ∧
     nachfolgeFrist ⟨2026, 4, 30⟩ = some ⟨2026, 5, 30⟩ ∧ nachfolgeFrist ⟨2026, 11, 1⟩ = some ⟨2026, 12, 1⟩ ∧
     nachfolgeFrist ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧ nachfolgeFrist ⟨2022, 8, 8⟩ = none ∧
-    verlaengertBis ⟨2027, 1, 15⟩ = ⟨2027, 12, 1⟩ ∧ verlaengertBis ⟨2026, 12, 15⟩ = ⟨2027, 12, 1⟩ := by
+    verlaengertBis ⟨2027, 1, 15⟩ = some ⟨2027, 12, 1⟩ ∧ verlaengertBis ⟨2026, 12, 15⟩ = some ⟨2027, 12, 1⟩ ∧
+    verlaengertBis ⟨2026, 11, 15⟩ = none ∧ verlaengertBis ⟨2026, 10, 31⟩ = some ⟨2026, 12, 1⟩ ∧ verlaengertBis ⟨2022, 8, 8⟩ = none := by
   decide
 
 /-- 14 Tage: Vertretungspflicht; die Gründe der lit a bis c, sonst keine Vertretung. -/
@@ -209,11 +232,12 @@ theorem ktn_verlegung_grenze :
     untersagung ⟨2026, 9, 1⟩ ⟨2027, 1, 5⟩ ja = some nein ∧ untersagung ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ nein = some nein := by
   decide +kernel
 
-/-- Lehrkräfte: Anwärter nur mit erstem Teil, verläßlich und bei Mangel; Spartenprüfung nur im eigenen Bereich. Touren nur mit
-    Schiführerprüfung. -/
+/-- Lehrkräfte: Anwärter nur mit erstem Teil, verläßlich und bei Mangel; Spartenprüfung nur im eigenen Bereich. Touren außerhalb des
+    Übungsgebietes nur mit Schiführerprüfung. -/
 example :
     lehrkraft ⟨2026, 1, 1⟩ (.schilehrer ja) nein = some ja ∧ lehrkraft ⟨2026, 1, 1⟩ (.schilehrer offen) nein = some offen ∧
-    lehrkraft ⟨2026, 1, 1⟩ (.sparte false) ja = some nein ∧ lehrkraft ⟨2026, 1, 1⟩ (.anwaerter true ja) ja = some ja ∧
+    lehrkraft ⟨2026, 1, 1⟩ (.sparte false ja) ja = some nein ∧ lehrkraft ⟨2026, 1, 1⟩ (.sparte true ja) nein = some ja ∧
+    lehrkraft ⟨2026, 1, 1⟩ (.sparte true nein) nein = some offen ∧ lehrkraft ⟨2026, 1, 1⟩ (.anwaerter true ja) ja = some ja ∧
     lehrkraft ⟨2026, 1, 1⟩ (.anwaerter true ja) nein = some nein ∧ lehrkraft ⟨2026, 1, 1⟩ (.anwaerter false ja) ja = some nein ∧
     lehrkraft ⟨2026, 1, 1⟩ (.anwaerter true nein) ja = some nein ∧ lehrkraft ⟨2022, 8, 8⟩ (.schilehrer ja) ja = none ∧
     tourFuehren ⟨2026, 1, 1⟩ false = some false ∧ tourFuehren ⟨2026, 1, 1⟩ true = some true := by
@@ -222,8 +246,10 @@ example :
 /-- Nachfolger: Ausscheiden am 1. November 2025 gibt bis 1. Dezember (Montag); Ausscheiden am 7. November 2026 bis Montag, den
     7. Dezember; das Ende am 6. Dezember 2026 (Sonntag, Ausscheiden 6. November) lässt den 7. `offen`. -/
 example :
-    bestellungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 12, 7⟩ = some ja ∧ bestellungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 12, 9⟩ = some nein ∧
-    bestellungRechtzeitig ⟨2026, 11, 6⟩ ⟨2026, 12, 7⟩ = some offen ∧ bestellungRechtzeitig ⟨2026, 11, 6⟩ ⟨2026, 12, 9⟩ = some nein := by
+    bestellungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 12, 7⟩ nein = some ja ∧ bestellungRechtzeitig ⟨2026, 11, 7⟩ ⟨2026, 12, 9⟩ nein = some nein ∧
+    bestellungRechtzeitig ⟨2026, 11, 6⟩ ⟨2026, 12, 7⟩ nein = some offen ∧ bestellungRechtzeitig ⟨2026, 11, 6⟩ ⟨2026, 12, 9⟩ nein = some nein ∧
+    bestellungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 1⟩ ja = some ja ∧ bestellungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 1⟩ offen = some offen ∧
+    bestellungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 6, 1⟩ nein = some nein ∧ bestellungRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 12, 2⟩ ja = some nein := by
   decide +kernel
 
 end AustrianLawLean.KtnSSchG.Betrieb
