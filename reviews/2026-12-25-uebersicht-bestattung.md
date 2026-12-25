@@ -71,3 +71,7 @@ Die Befunde des Reviews und ihre Erledigung stehen in `reviews/2026-12-25-uebers
 
 Mutation (`tools/mutiere.py -j 1`, sieben neue Module): 75 gültige Mutanten, alle getötet. Seite: 14 Änderungen an Zellen,
 Zahlen, Links, NOR, Modulpfad, Ländern und eine gelöschte Zeile, alle erkannt. Nach der Behebung siehe den Review-Bericht.
+
+## Gate
+
+Volles Gate am 25. Dezember 2026 auf `6ccb7ab9f`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
