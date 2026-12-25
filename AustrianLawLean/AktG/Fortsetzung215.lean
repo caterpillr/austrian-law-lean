@@ -1,4 +1,5 @@
 import AustrianLawLean.AktG.ErwerbFinanzierung
+import AustrianLawLean.AktG.Inkrafttreten262
 
 /-!
 # Aktiengesellschaft: Fortsetzung einer aufgelösten Gesellschaft (§ 215 AktG)
@@ -76,9 +77,6 @@ inductive Aufhebung215 where
   | andere
   deriving DecidableEq, Repr
 
-/-- Letzter Eröffnungstag, für den die alte Fassung des § 215 Abs 2 weitergilt (§ 262 Abs 21 Satz 2 AktG). -/
-def alteInsolvenzBis215 : Datum := ⟨2010, 6, 30⟩
-
 /-- Wodurch die Gesellschaft aufgelöst wurde. -/
 inductive Grund215 where
   /-- Zeitablauf. -/
@@ -91,13 +89,19 @@ inductive Grund215 where
   | andererGrund
   deriving DecidableEq, Repr
 
+/-- **§ 262 Abs 21 Satz 2:** Gilt noch die alte Fassung des § 215 Abs 2? Bei einem Konkurs, wenn das Verfahren nicht nach dem 30. Juni 2010 eröffnet oder
+    wiederaufgenommen wurde (`Inkrafttreten262.anwendbarNach262 .abs21Satz2`). -/
+def altesInsolvenzrecht215 : Grund215 → Bool
+  | .konkurs e _ => decide (Inkrafttreten262.anwendbarNach262 .abs21Satz2 e ≠ .besteht)
+  | _ => false
+
 /-- **§ 215 Abs 1 Satz 1 und Abs 2:** Kann die Hauptversammlung die Fortsetzung beschließen? Nach der Löschung `ausgeschlossen` (OGH RS0120497). Für die genannten Gründe: bis mit der
     Verteilung begonnen ist `besteht`, danach `ausgeschlossen`. Für andere Gründe und andere Aufhebungen des Konkursverfahrens `offen`: § 215 sagt nichts. Ein bis 30. Juni 2010
     eröffnetes Insolvenzverfahren: `none` (§ 262 Abs 21 Satz 2, alte Fassung).
     * @key 10002070/p215/abs1/satz1
     * @key 10002070/p215/abs2 -/
 def fortsetzbar215 (tag : Datum) (g : Grund215) (verteilungBegonnen geloescht : Bool) : Option Ausgang :=
-  if (match g with | .konkurs e _ => !Datum.lt alteInsolvenzBis215 e | _ => false) then none
+  if altesInsolvenzrecht215 g then none
   else giltAb ab215 tag (
     if geloescht then .ausgeschlossen
     else match g with

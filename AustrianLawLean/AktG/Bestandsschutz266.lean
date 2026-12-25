@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Aktiengesellschaft: Bestandschutz, Verweisungen und Vollziehung (§§ 266, 268, 271 Satz 1, 273 AktG, Art. 8 AktG)
 
 **Bestandschutz** heißt: Was bei Inkrafttreten des Gesetzes (1. Jänner 1966) erlaubt und eingetragen war, darf bleiben, auch wenn das neue Gesetz
-strengere Regeln hat. Das Modul erfasst den alten Sitz, die alte Höchstzahl der Aufsichtsratsmitglieder, die Auslegung alter Verweisungen und die
-Vollziehung. Jede Funktion mit Zeitbezug antwortet ab der gelesenen Fassung (1. August 2009, sonst `none`).
+strengere Regeln hat. Das Modul erfasst den alten Sitz, die alte Höchstzahl der Aufsichtsratsmitglieder, die Auslegung alter Verweisungen. Die
+Vollziehung (§ 273) ist nur zitiert. Jede Funktion mit Zeitbezug antwortet ab der gelesenen Fassung (1. August 2009, sonst `none`).
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 266 (`NOR40109421`), § 268 (`NOR40109422`), § 271
 (`NOR40109423`), § 273 (`NOR12027518`), Art. 8 (`NOR40034187`), Art. 8 § 1 (`NOR40061661`). Frühere Fassungen: § 266 `NOR12038762`, § 268
@@ -27,12 +27,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen (25. Dezember 2026), Justiz: ‚AktG §266‘, ‚§268‘, ‚§271‘, ‚§273‘ und ‚Art. 8‘ kein Rechtssatz; in Entscheidungstexten ‚§ 271 AktG‘ 1
 Treffer (1Ob216/75, zu einer früheren Fassung, nicht gelesen).
 
-## Spannungen
-
-### `vollzieher273`: Schreibweise im RIS
-
-§ 273 schreibt im RIS ‚Bundesminsterium‘ (ohne i) und § 268 ‚Ausichtsratsmitglieder‘; zitiert ist der Text wie im RIS.
-
 ## Befunde
 
 * **Der alte Sitz darf bleiben (`sitzBestand266_faelle`):** Wer am 1. Jänner 1966 mit diesem Sitz eingetragen war, darf ihn behalten, auch wenn er
@@ -44,13 +38,14 @@ Treffer (1Ob216/75, zu einer früheren Fassung, nicht gelesen).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p273/t1: Zuweisung der Vollziehung an das Justizministerium (im RIS ‚Bundesminsterium‘); daraus folgt keine Regel des Modells.
 * @nicht-modelliert art8@NOR40034187/t1: Umsetzungshinweis zur Richtlinie 2000/35/EG ohne eigene Rechtsfolge.
 * @nicht-modelliert art8p1/t1: Umsetzungshinweis zu EU-Rechtsakten ohne eigene Rechtsfolge.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 266, 268, 271, 273, Art. 8 AktG | `sitzBestand266_faelle`, `aufsichtsratGroesse268_grenzen`, `verweis_vollziehung_faelle`
+-- Modultabelle: §§ 266, 268, 271, 273, Art. 8 AktG | `sitzBestand266_faelle`, `aufsichtsratGroesse268_grenzen`, `verweis271_faelle`
 
 namespace AustrianLawLean.AktG.Bestandsschutz266
 
@@ -84,7 +79,7 @@ def aufsichtsratGroesse268 (tag : Datum) (anzahl : Nat) (fruehereHoechstzahl : O
     | some h => decide (3 ≤ anzahl) && decide (anzahl ≤ h)
     | none => false)
 
-/-! ## § 271 Satz 1 und § 273 -/
+/-! ## § 271 Satz 1 -/
 
 /-- **§ 271 Satz 1:** Erhält ein Verweis in einem anderen Bundesgesetz seinen Inhalt aus den entsprechenden Bestimmungen dieses Gesetzes? Wenn er auf eine
     Bestimmung verweist, die durch dieses Gesetz abgeändert oder aufgehoben wird; sonst ‚nicht geregelt‘. Ab der gelesenen Fassung, davor `none`.
@@ -92,19 +87,6 @@ def aufsichtsratGroesse268 (tag : Datum) (anzahl : Nat) (fruehereHoechstzahl : O
 def verweisInhalt271 (tag : Datum) (inAnderemBundesgesetz zielDurchDiesesGesetzGeaendertOderAufgehoben : Bool) : Option Ausgang :=
   if Datum.lt tag fassung266 then none
   else some (if inAnderemBundesgesetz && zielDurchDiesesGesetzGeaendertOderAufgehoben then .besteht else .nichtGeregelt)
-
-/-- Wer das Gesetz vollzieht. -/
-inductive Vollzieher273 where
-  /-- Das Bundesministerium für Justiz (im RIS: ‚Bundesminsterium‘). -/
-  | justizministerium
-  /-- Die im Gesetz sonst genannte Stelle. -/
-  | andereStelle
-  deriving DecidableEq, Repr
-
-/-- **§ 273:** Mit der Vollziehung ist das Justizministerium betraut, ‚soweit‘ im Gesetz nichts anderes bestimmt ist. `anderesBestimmt`: das Gesetz
-    bestimmt für die betreffende Frage eine andere Stelle.
-    * @key p273/t1 -/
-def vollzieher273 (anderesBestimmt : Bool) : Vollzieher273 := if anderesBestimmt then .andereStelle else .justizministerium
 
 /-! ## Sätze -/
 
@@ -121,11 +103,10 @@ theorem aufsichtsratGroesse268_grenzen :
     aufsichtsratGroesse268 ⟨2026, 1, 1⟩ 2 (some 30) = some false ∧ aufsichtsratGroesse268 ⟨2026, 1, 1⟩ 3 none = some true ∧
     aufsichtsratGroesse268 ⟨2009, 7, 31⟩ 5 none = none := by decide
 
-/-- § 271 Satz 1 und § 273. -/
-theorem verweis_vollziehung_faelle :
+/-- § 271 Satz 1. -/
+theorem verweis271_faelle :
     verweisInhalt271 ⟨2026, 1, 1⟩ true true = some .besteht ∧ verweisInhalt271 ⟨2026, 1, 1⟩ false true = some .nichtGeregelt ∧
-    verweisInhalt271 ⟨2026, 1, 1⟩ true false = some .nichtGeregelt ∧ verweisInhalt271 ⟨2009, 7, 31⟩ true true = none ∧
-    vollzieher273 false = .justizministerium ∧ vollzieher273 true = .andereStelle := by decide
+    verweisInhalt271 ⟨2026, 1, 1⟩ true false = some .nichtGeregelt ∧ verweisInhalt271 ⟨2009, 7, 31⟩ true true = none := by decide
 
 /-- Der erste Tag der gelesenen Fassung zählt schon. -/
 theorem fassung266_erster_tag :

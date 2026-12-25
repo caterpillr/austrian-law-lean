@@ -8,10 +8,13 @@ import AustrianLawLean.WGG.UebergangBestand
 
 § 262 regelt, ab wann die einzelnen Änderungen des Aktiengesetzes gelten und was für alte Sachverhalte weiter gilt. Eine **Novelle** ist ein Gesetz,
 das ein bestehendes Gesetz ändert. Das Modul gibt für jede Novelle des § 262 den Tag des Inkrafttretens und des Außerkrafttretens (Tabellen
-`Novelle262` und `Aufhebung262`) und rechnet die Übergangsregeln, die nicht schon in einem anderen Modul gerechnet sind.
+`Novelle262` und `Aufhebung262`) und rechnet die Übergangsregeln: Sätze, die nur an einem Stichtag hängen, über eine Tabelle (`Stichtag262`) und einen
+Rechenkern (`anwendbarNach262`), die übrigen mit eigenen Funktionen.
 
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, AktG (Gesetzesnummer `10002070`): § 262 (`NOR40279674`). Kundmachung des BGBl. I Nr. 6/2026
 am 18. Februar 2026 (Abs 47) und des BGBl. I Nr. 61/2026 am 29. Juli 2026 (Abs 49), laut RIS (Bundesgesetzblatt).
+
+Zum Vergleich im RIS gelesen: § 262 in der Fassung vom 1. Juni 2010, also Abs 19 und 20 vor der Novelle 2011.
 
 Zitate (die Sätze des § 262):
   * § 262 Abs 1: „Dieses Bundesgesetz tritt am 1. Jänner 1966 nach Maßgabe der folgenden Bestimmungen in Kraft.“
@@ -121,19 +124,25 @@ AktRÄG 2009‘ kein passender Rechtssatz.
 
 ## Spannungen
 
-### `paragraf90_262_10`: Text und Rechtsprechung
+### § 90 Abs 1 erfasst ein bestehendes Mandat in der Muttergesellschaft nicht
 
-Abs 10 Satz 2 nennt nur § 86; der OGH erstreckt die Regel auf § 90 Abs 1 für bestehende Mandate.
+**Art:** Einschränkung
 
-### `paragraf86_262_10`: der 1. Jänner 2006
+**Wortlaut:** § 262 Abs 10 Satz 2: „§ 86 ist nur auf nach diesem Zeitpunkt gewählte oder entsandte Aufsichtsratsmitglieder anzuwenden.“ (`NOR40279674`)
 
-Satz 2 sagt ‚nach diesem Zeitpunkt‘; der 1. Jänner 2006 selbst ist nicht entschieden.
+**Rechtsprechung:** OGH RS0122606 (6Ob20/07w), 13. September 2007: »§ 262 Abs 10 Satz 1 und 2 AktG sind dahin auszulegen, dass ein am 1.1.2006 bestehendes Aufsichtsratsmandat einer Muttergesellschaft von § 90 Abs 1 AktG idF BGBl I 59/2005(und § 86 Abs 2 Z 2 AktG idF BGBl I 59/2005) nicht erfasst ist.«
+
+**Modell:** folgt dem Rechtssatz und nur für das Mandat in der Muttergesellschaft (`paragraf90_262_10`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* Abs 10 Satz 2 sagt ‚nach diesem Zeitpunkt‘; der 1. Jänner 2006 selbst ist nicht entschieden (`paragraf86_262_10`).
 
 ## Befunde
 
 * **Anpassung 1966 (`abs2_262_grenzen`):** Nur eine widersprechende Satzung musste angepasst und bis 31. Dezember 1966 (einem Samstag) eingereicht werden.
-* **Der Aufsichtsratsübergang 2005 (`stichtage_262_grenzen`):** § 86 gilt nur für Wahlen und Entsendungen nach dem 1. Jänner 2006.
-* **Geschlechterquote (`abs36_49_262_grenzen`):** Ab 2027 ist sie für neue Wahlen zu beachten; bestehende Mandate bleiben, das Nachrücken eines
+* **Der Aufsichtsratsübergang 2005 (`aufsichtsrat_262_10_grenzen`):** § 86 gilt nur für Wahlen und Entsendungen nach dem 1. Jänner 2006.
+* **Geschlechterquote (`anteilsgebot_262_grenzen`):** Ab 2027 gilt die neue Fassung für neue Wahlen; bestehende Mandate bleiben, das Nachrücken eines
   Ersatzmitglieds, das nicht an ein bestimmtes Mitglied geknüpft ist, zählt.
 * **Inhaberaktien 2011 (`inhaberaktien_262_grenzen`):** Alte Regelungen in der Satzung berechtigten noch bis Ende 2013.
 
@@ -142,15 +151,15 @@ nicht einem Zeitraum zuordnet, `offen`.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p262/abs42/satz1: Verfahren nach § 225g: gerechnet im Gremium-Modul zu § 225g.
-* @nicht-modelliert p262/abs42/satz2: wie Satz 1.
+* @nicht-modelliert p262/abs42/satz2: Verfahren nach § 225g: gerechnet im Gremium-Modul zu § 225g (`Gremium225g.regime225`); das Inkrafttreten
+  (Satz 1) steht in `inKraftAb262`.
 * @nicht-modelliert p262/abs2/satz3: Anmerkung des RIS zur Aufhebung, kein Rechtssatz.
 * @nicht-modelliert p262/abs29/satz2: Anmerkung des RIS zur Aufhebung des Abs 30, kein Rechtssatz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 262 AktG, OGH RS0122606 | `inKraft262_grenztage`, `nochInKraft262_grenztage`, `abs2_262_grenzen`, `inhaberaktien_262_grenzen`, `abs36_49_262_grenzen`
+-- Modultabelle: § 262 AktG, OGH RS0122606 | `inKraft262_grenztage`, `nochInKraft262_grenztage`, `abs2_262_grenzen`, `inhaberaktien_262_grenzen`, `anteilsgebot_262_grenzen`
 
 namespace AustrianLawLean.AktG.Inkrafttreten262
 
@@ -353,16 +362,13 @@ def nochInKraft262 (a : Aufhebung262) (tag : Datum) : Ausgang := if Datum.le tag
 
 /-! ## Abs 2: Anpassung der Satzung bis Ende 1966 -/
 
-/-- **§ 262 Abs 2 Satz 1:** Muss die Anpassung beschlossen und zum Firmenbuch eingereicht werden? Nur soweit die Satzung dem Gesetz nicht entspricht.
-    Sonst ‚nicht geregelt‘.
+/-- **§ 262 Abs 2 Satz 1:** Wurde rechtzeitig eingereicht (bis zum 31. Dezember 1966)? Nur soweit die Satzung dem Gesetz nicht entspricht, muss angepasst
+    werden; sonst `none` (der Satz verlangt nichts). Bis zum Tag selbst ja; danach entscheidet die Verschiebung eines freien Endtags (der 31. Dezember 1966
+    war ein Samstag), deshalb bis zum nächsten Werktag `offen`, danach nein. Vor 2000 gilt der Kalender der GmbH-Novelle 1980
+    (`WGG.UebergangBestand.fristBis`).
     * @key p262/abs2/satz1 -/
-def anpassungNoetig262 (satzungEntsprichtNicht : Bool) : Ausgang := if satzungEntsprichtNicht then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 2 Satz 1:** Wurde rechtzeitig eingereicht (bis zum 31. Dezember 1966)? Bis dahin ja; danach entscheidet die Verschiebung eines freien
-    Endtags (der 31. Dezember 1966 war ein Samstag), deshalb bis zum nächsten Werktag `offen`, danach nein. Vor 2000 gilt der Kalender der
-    GmbH-Novelle 1980 (`WGG.UebergangBestand.fristBis`).
-    * @key p262/abs2/satz1 -/
-def einreichungRechtzeitig262 (tag : Datum) : Wertung := WGG.UebergangBestand.fristBis ⟨1967, 1, 1⟩ ⟨1966, 12, 31⟩ tag
+def einreichungRechtzeitig262 (satzungEntsprichtNicht : Bool) (tag : Datum) : Option Wertung :=
+  if satzungEntsprichtNicht then some (WGG.UebergangBestand.fristBis ⟨1967, 1, 1⟩ ⟨1966, 12, 31⟩ tag) else none
 
 /-- **§ 262 Abs 2 Satz 2 Halbsatz 1:** Genügt das Ja-Kapital für den Anpassungsbeschluss? ‚Die einfache Mehrheit des bei der Beschlußfassung vertretenen
     Grundkapitals‘: mehr als die Hälfte des vertretenen Kapitals (Enthaltungen zählen als nicht zugestimmt); ohne vertretenes Kapital nie. Halbsatz 2
@@ -370,18 +376,145 @@ def einreichungRechtzeitig262 (tag : Datum) : Wertung := WGG.UebergangBestand.fr
     * @key p262/abs2/satz2 -/
 def anpassungsbeschlussMehrheit262 (jaKapital vertretenesKapital : Nat) : Bool := decide (vertretenesKapital < 2 * jaKapital)
 
-/-! ## Abs 6, 7, 10 und 46: Stichtage, ab denen neue Regeln anzuwenden sind -/
+/-! ## Stichtagsregeln: eine Tabelle, ein Rechenkern (Abs 6, 7, 10 Satz 5, 13, 14, 21, 24, 25, 36, 37, 41, 46, 49) -/
 
-/-- **§ 262 Abs 6:** Sind die §§ 95 und 98 in der Fassung dieses Gesetzes zu beachten? Wenn auf Grund bereits erteilter Rückkaufsermächtigungen Optionen
-    an Arbeitnehmer, leitende Angestellte oder Organmitglieder nach dem 31. Dezember 2001 eingeräumt werden sollen. Sonst ‚nicht geregelt‘.
+/-- Die Sätze des § 262, die an einem Stichtag hängen. -/
+inductive Stichtag262 where
+  /-- Abs 6: Optionen auf Grund bereits erteilter Rückkaufsermächtigungen. -/
+  | abs6
+  /-- Abs 7: Gründungsprüfungen. -/
+  | abs7
+  /-- Abs 10 Satz 5: Konzernabschluss. -/
+  | abs10Satz5
+  /-- Abs 13 Satz 2 und 4: Verschmelzungs- und Umwandlungsbeschlüsse. -/
+  | abs13Satz2und4
+  /-- Abs 13 Satz 3: Ausschluss oder Einschränkung der Barabfindung. -/
+  | abs13Satz3
+  /-- Abs 14 Satz 3: Verträge (§ 95 Abs 5 Z 13). -/
+  | abs14Satz3
+  /-- Abs 14 Satz 4: Geschäftsjahre. -/
+  | abs14Satz4
+  /-- Abs 14 Satz 5: Bestellungen. -/
+  | abs14Satz5
+  /-- Abs 21 Satz 2: Insolvenzverfahren (§ 215 Abs 2). -/
+  | abs21Satz2
+  /-- Abs 21 Satz 3: Anträge (§ 225m Abs 6). -/
+  | abs21Satz3
+  /-- Abs 21 Satz 4: Gutachten (§ 225m Abs 6 vorletzter Satz). -/
+  | abs21Satz4
+  /-- Abs 24 Satz 1: altes Recht bei früher Einberufung oder Bereitstellung. -/
+  | abs24Satz1
+  /-- Abs 24 Satz 2: Internetseite ohne Eintragung. -/
+  | abs24Satz2
+  /-- Abs 25: Inhaberaktien auf Grund alter Satzungsregeln. -/
+  | abs25
+  /-- Abs 36 Halbsatz 2: zusätzlicher Bericht. -/
+  | abs36
+  /-- Abs 37: Unterlagen. -/
+  | abs37
+  /-- Abs 41 Satz 5: Geschäfte mit nahestehenden Rechtsträgern (§ 95a). -/
+  | abs41Satz5
+  /-- Abs 46: Verurteilungen (§ 75 Abs 2a bis 2c). -/
+  | abs46
+  /-- Abs 49 Satz 1 Halbsatz 2: Informationen nach §§ 78f bis 78h. -/
+  | abs49
+  deriving DecidableEq, Repr
+
+/-- Wie der Satz an den Tag anknüpft. -/
+inductive Richtung262 where
+  /-- Anzuwenden auf Tage nach `stichtag`; davor und an ihm die Folge `davor`. -/
+  | nach (stichtag : Datum) (davor : Ausgang)
+  /-- Anzuwenden auf Tage vor `stichtag`; sonst ‚nicht geregelt‘. -/
+  | vor (stichtag : Datum)
+  /-- Befristet: ab dem Inkrafttreten der Novelle `n` bis einschließlich `ende`; sonst ‚nicht geregelt‘. -/
+  | bis (n : Novelle262) (ende : Datum)
+  deriving DecidableEq, Repr
+
+/-- Stichtag, Richtung und Folge je Satz. ‚Erstmals‘ (Abs 36, 37) heißt: davor nicht (`ausgeschlossen`); sonst sagt der Satz zu früheren Tagen nichts.
+    * @key p262/abs6
+    * @key p262/abs7
+    * @key p262/abs10/satz5
+    * @key p262/abs13/satz2
+    * @key p262/abs13/satz3
+    * @key p262/abs13/satz4
+    * @key p262/abs14/satz3
+    * @key p262/abs14/satz4
+    * @key p262/abs14/satz5
+    * @key p262/abs21/satz2
+    * @key p262/abs21/satz3
+    * @key p262/abs21/satz4
+    * @key p262/abs24/satz1
+    * @key p262/abs24/satz2
+    * @key p262/abs25
+    * @key p262/abs36
+    * @key p262/abs37
+    * @key p262/abs41/satz5
+    * @key p262/abs46
+    * @key p262/abs49/satz1 -/
+def stichtag262 : Stichtag262 → Richtung262
+  | .abs6 => .nach ⟨2001, 12, 31⟩ .nichtGeregelt
+  | .abs7 => .nach ⟨2002, 12, 31⟩ .nichtGeregelt
+  | .abs10Satz5 => .nach ⟨2005, 12, 31⟩ .nichtGeregelt
+  | .abs13Satz2und4 => .nach ⟨2007, 12, 15⟩ .nichtGeregelt
+  | .abs13Satz3 => .bis .abs13 ⟨2008, 12, 31⟩
+  | .abs14Satz3 => .nach ⟨2008, 5, 31⟩ .nichtGeregelt
+  | .abs14Satz4 => .nach ⟨2008, 12, 31⟩ .nichtGeregelt
+  | .abs14Satz5 => .nach ⟨2008, 5, 31⟩ .nichtGeregelt
+  | .abs21Satz2 => .nach ⟨2010, 6, 30⟩ .nichtGeregelt
+  | .abs21Satz3 => .nach ⟨2010, 7, 31⟩ .nichtGeregelt
+  | .abs21Satz4 => .nach ⟨2010, 7, 31⟩ .nichtGeregelt
+  | .abs24Satz1 => .vor ⟨2011, 8, 1⟩
+  | .abs24Satz2 => .bis .abs23Satz1 ⟨2012, 7, 31⟩
+  | .abs25 => .bis .abs23Satz1 ⟨2013, 12, 31⟩
+  | .abs36 => .nach ⟨2016, 6, 16⟩ .ausgeschlossen
+  | .abs37 => .nach ⟨2016, 12, 31⟩ .ausgeschlossen
+  | .abs41Satz5 => .nach ⟨2019, 7, 31⟩ .nichtGeregelt
+  | .abs46 => .nach ⟨2023, 12, 31⟩ .nichtGeregelt
+  | .abs49 => .nach ⟨2030, 1, 9⟩ .nichtGeregelt
+
+/-- **Ist die Regel des Satzes `s` auf den Tag `tag` anzuwenden?** `tag` ist der Tag, an den der Satz anknüpft (Einräumung, Bericht, Beschluss, Antrag,
+    Gutachten, Bereitstellung, Vertragsabschluss, Beginn des Geschäftsjahrs, Rechtskraft, Veröffentlichung). Der eine Rechenkern für alle Stichtagsregeln. -/
+def anwendbarNach262 (s : Stichtag262) (tag : Datum) : Ausgang :=
+  match stichtag262 s with
+  | .nach d davor => if Datum.lt d tag then .besteht else davor
+  | .vor d => if Datum.lt tag d then .besteht else .nichtGeregelt
+  | .bis n ende => if Datum.le (inKraftAb262 n) tag && Datum.le tag ende then .besteht else .nichtGeregelt
+
+/-- **§ 262 Abs 6:** Sind die §§ 95 und 98 in der Fassung dieses Gesetzes zu beachten? Nur für Optionen auf Grund bereits erteilter Rückkaufsermächtigungen
+    (`anwendbarNach262 .abs6`), sonst ‚nicht geregelt‘.
     * @key p262/abs6 -/
 def optionen262_6 (ermaechtigungBereitsErteilt : Bool) (einraeumung : Datum) : Ausgang :=
-  if ermaechtigungBereitsErteilt && Datum.lt ⟨2001, 12, 31⟩ einraeumung then .besteht else .nichtGeregelt
+  if ermaechtigungBereitsErteilt then anwendbarNach262 .abs6 einraeumung else .nichtGeregelt
 
-/-- **§ 262 Abs 7:** Ist § 42 auf eine Gründungsprüfung anzuwenden? Wenn der Bericht nach dem 31. Dezember 2002 erstattet wird; sonst ‚nicht geregelt‘.
-    * @key p262/abs7 -/
-def gruendungspruefung262_7 (berichtErstattet : Datum) : Ausgang :=
-  if Datum.lt ⟨2002, 12, 31⟩ berichtErstattet then .besteht else .nichtGeregelt
+/-- **§ 262 Abs 13 Satz 3:** Gelten für eine Änderung des Gesellschaftsvertrags, die das Recht auf angemessene Barabfindung ausschließt oder einschränkt
+    (§ 234b Abs 4, § 253), die Beschlusserfordernisse für die Verschmelzung bzw Umwandlung? Ab dem 15. Dezember 2007 bis 31. Dezember 2008; sonst
+    ‚nicht geregelt‘.
+    * @key p262/abs13/satz3 -/
+def barabfindungsklausel262 (schliesstAusOderBeschraenkt : Bool) (tag : Datum) : Ausgang :=
+  if schliesstAusOderBeschraenkt then anwendbarNach262 .abs13Satz3 tag else .nichtGeregelt
+
+/-- **§ 262 Abs 24 Satz 2:** Darf eine börsennotierte Gesellschaft ihre Informationspflicht auf der Internetseite auch ohne Eintragung der Seite im
+    Firmenbuch erfüllen? Ab 1. August 2011 bis 31. Juli 2012; sonst und für andere Gesellschaften ‚nicht geregelt‘.
+    * @key p262/abs24/satz2 -/
+def internetseiteOhneEintragung262 (boersennotiert : Bool) (tag : Datum) : Ausgang :=
+  if boersennotiert then anwendbarNach262 .abs24Satz2 tag else .nichtGeregelt
+
+/-- **§ 262 Abs 24 Satz 1 (Verschmelzung):** Sind die bis dahin geltenden Bestimmungen weiter anzuwenden? Wenn die Unterlagen (§ 221a Abs 2) vor dem
+    1. August 2011 bereitgestellt wurden oder ein Verzicht darauf vorher wirksam wurde (`none`: nicht geschehen); sonst ‚nicht geregelt‘. Maßgeblich sind
+    diese Tage, nicht der Tag, an dem gefragt wird.
+    * @key p262/abs24/satz1 -/
+def altesRechtVerschmelzung262_24 (bereitstellung verzichtWirksam : Option Datum) : Ausgang :=
+  let vorher (d : Option Datum) : Bool := match d with | some x => decide (anwendbarNach262 .abs24Satz1 x = .besteht) | none => false
+  if vorher bereitstellung || vorher verzichtWirksam then .besteht else .nichtGeregelt
+
+/-- **§ 262 Abs 25:** Berechtigt eine Satzungsregelung zur Ausgabe von Inhaberaktien, obwohl die Voraussetzungen des § 10 Abs 1 (2011) fehlen? Wenn sie vor
+    dem 1. August 2011 beschlossen und vor dem 31. Dezember 2011 zur Eintragung angemeldet wurde, ab Inkrafttreten bis zum 31. Dezember 2013; sonst
+    ‚nicht geregelt‘ (danach gilt Abs 28, siehe `Inhaberaktien`).
+    * @key p262/abs25 -/
+def inhaberaktienUebergang262 (beschlossen angemeldet tag : Datum) : Ausgang :=
+  if Datum.lt beschlossen ⟨2011, 8, 1⟩ && Datum.lt angemeldet ⟨2011, 12, 31⟩ then anwendbarNach262 .abs25 tag else .nichtGeregelt
+
+/-! ## Abs 10 Satz 2 bis 4: Aufsichtsrat ab 2006 -/
 
 /-- **§ 262 Abs 10 Satz 2:** § 86 (in der Fassung 2005) ist ‚nur‘ auf nach dem 1. Jänner 2006 gewählte oder entsandte Aufsichtsratsmitglieder anzuwenden:
     davor `ausgeschlossen`, danach `besteht`. Am 1. Jänner 2006 selbst lässt der Wortlaut ‚nach diesem Zeitpunkt‘ es `offen`.
@@ -390,11 +523,12 @@ def paragraf86_262_10 (wahlOderEntsendung : Datum) : Ausgang :=
   if Datum.lt ⟨2006, 1, 1⟩ wahlOderEntsendung then .besteht
   else if Datum.lt wahlOderEntsendung ⟨2006, 1, 1⟩ then .ausgeschlossen else .offen
 
-/-- **OGH RS0122606 (6Ob20/07w) zu § 262 Abs 10 Satz 1 und 2:** Ist § 90 Abs 1 (in der Fassung 2005) auf ein Aufsichtsratsmandat in einer
-    Muttergesellschaft anzuwenden, das am 1. Jänner 2006 bestand? Nein (`ausgeschlossen`), obwohl der Text nur § 86 nennt. Für später begründete Mandate
-    sagt der Rechtssatz nichts (‚nicht geregelt‘). -/
-def paragraf90_262_10 (mandatBestandAm1Jaenner2006 : Bool) : Ausgang :=
-  if mandatBestandAm1Jaenner2006 then .ausgeschlossen else .nichtGeregelt
+/-- **§ 262 Abs 10 Satz 1 und OGH RS0122606 (6Ob20/07w):** Ist § 90 Abs 1 (in der Fassung 2005) auf ein Aufsichtsratsmandat anzuwenden? Nicht auf ein am
+    1. Jänner 2006 bestehendes Mandat in einer Muttergesellschaft (`ausgeschlossen`; so der Rechtssatz, der Text nennt das nicht); sonst gilt § 90 Abs 1
+    nach dem Inkrafttreten (`besteht`).
+    * @key p262/abs10/satz1 -/
+def paragraf90_262_10 (mandatBestandAm1Jaenner2006 mandatInMuttergesellschaft : Bool) : Ausgang :=
+  if mandatBestandAm1Jaenner2006 && mandatInMuttergesellschaft then .ausgeschlossen else .besteht
 
 /-- Welche Fassung des § 92 Abs 4 und 4a für Geschäftsjahre und Wahlen ab 2006 gilt. -/
 inductive Fassung92_262 where
@@ -408,27 +542,16 @@ inductive Fassung92_262 where
 
 /-- **§ 262 Abs 10 Satz 3 und 4:** § 92 Abs 4a ist anzuwenden, sobald nach dem 1. Jänner 2006 ein Aufsichtsratsmitglied gewählt wird; bis dahin § 92
     Abs 4 in der alten Fassung. `ersteWahlNach2006`: der Tag der ersten solchen Wahl (`none`: noch keine). Am Wahltag selbst `offen`. Vor 2006 `none`.
+    Für Geschäftsjahre, die nach dem 31. Dezember 2008 beginnen, ersetzt Abs 14 Satz 2 die Regel (`paragraf92Abs4a262_14`): dann `none`.
     * @key p262/abs10/satz3
     * @key p262/abs10/satz4 -/
-def paragraf92_262_10 (tag : Datum) (ersteWahlNach2006 : Option Datum) : Option Fassung92_262 :=
-  if Datum.lt tag ⟨2006, 1, 1⟩ then none
+def paragraf92_262_10 (tag : Datum) (ersteWahlNach2006 : Option Datum) (geschaeftsjahrsbeginn : Datum) : Option Fassung92_262 :=
+  if Datum.lt tag ⟨2006, 1, 1⟩ || Datum.lt ⟨2008, 12, 31⟩ geschaeftsjahrsbeginn then none
   else some (match ersteWahlNach2006 with
     | none => .abs4Bisher
     | some w =>
       if Datum.le w ⟨2006, 1, 1⟩ then .abs4Bisher
       else if Datum.lt tag w then .abs4Bisher else if Datum.lt w tag then .abs4a2005 else .offen)
-
-/-- **§ 262 Abs 10 Satz 5:** Gelten § 93 Abs 1, § 96 Abs 3, § 125 Abs 1 und § 127 Abs 3 (2005) für den Konzernabschluss und Konzernlagebericht? Für
-    Geschäftsjahre, die nach dem 31. Dezember 2005 beginnen. Sonst ‚nicht geregelt‘.
-    * @key p262/abs10/satz5 -/
-def konzernabschluss262_10 (geschaeftsjahrsbeginn : Datum) : Ausgang :=
-  if Datum.lt ⟨2005, 12, 31⟩ geschaeftsjahrsbeginn then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 46:** Sind § 75 Abs 2a bis 2c auf eine Verurteilung anzuwenden? Wenn die Rechtskraft nach dem 31. Dezember 2023 eingetreten ist; sonst
-    ‚nicht geregelt‘.
-    * @key p262/abs46 -/
-def verurteilung262_46 (rechtskraft : Datum) : Ausgang :=
-  if Datum.lt ⟨2023, 12, 31⟩ rechtskraft then .besteht else .nichtGeregelt
 
 /-! ## Abs 11 und 15: § 3 und § 130 -/
 
@@ -452,10 +575,11 @@ def verweisAuf130_262 (tag : Datum) (inAnderemBundesgesetz verweistAufAlteFassun
 
 /-! ## Abs 18: Vorab-Anmeldung -/
 
-/-- **§ 262 Abs 18 Halbsatz 1:** Darf ein Satzungsanpassungsbeschluss an das Aktienrechts-Änderungsgesetz 2009 schon vor dessen Inkrafttreten angemeldet
-    werden? Für Anpassungsbeschlüsse ja; für andere sagt der Satz nichts.
+/-- **§ 262 Abs 18 Halbsatz 1:** Darf ein Satzungsanpassungsbeschluss an das Aktienrechts-Änderungsgesetz 2009 am Tag `anmeldung`, also schon vor dessen
+    Inkrafttreten, angemeldet werden? Für Anpassungsbeschlüsse ja; für andere und für Anmeldungen ab dem 1. August 2009 sagt der Satz nichts.
     * @key p262/abs18 -/
-def vorabAnmeldung262_18 (anpassungAnAktRAeG2009 : Bool) : Ausgang := if anpassungAnAktRAeG2009 then .besteht else .nichtGeregelt
+def vorabAnmeldung262_18 (anpassungAnAktRAeG2009 : Bool) (anmeldung : Datum) : Ausgang :=
+  if anpassungAnAktRAeG2009 && Datum.lt anmeldung (inKraftAb262 .abs15) then .besteht else .nichtGeregelt
 
 /-- **§ 262 Abs 18 Halbsatz 2:** Darf der angemeldete Beschluss schon vor dem 1. August 2009 wirksam werden? Nein (`ausgeschlossen`); ab diesem Tag sagt
     der Satz nichts (‚nicht geregelt‘, die Wirksamkeit richtet sich nach den übrigen Regeln).
@@ -463,87 +587,36 @@ def vorabAnmeldung262_18 (anpassungAnAktRAeG2009 : Bool) : Ausgang := if anpassu
 def wirksamVorInkrafttreten262_18 (anpassungAnAktRAeG2009 : Bool) (wirksamAm : Datum) : Ausgang :=
   if anpassungAnAktRAeG2009 && Datum.lt wirksamAm (inKraftAb262 .abs15) then .ausgeschlossen else .nichtGeregelt
 
-/-! ## Abs 19, 20 und 24 Satz 2: befristete Erlaubnisse -/
+/-! ## Abs 19 und 20: befristete Erlaubnisse -/
 
 /-- **§ 262 Abs 19 Satz 1:** Kann in der Einberufung am Tag `tag` festgelegt werden, dass Depotbestätigungen und Erklärungen nach § 114 Abs 1 Satz 4 auch
-    per Telefax entgegengenommen werden? Bis 31. Dezember 2016; danach gibt Abs 19 diese Befugnis nicht mehr (‚nicht geregelt‘).
+    per Telefax entgegengenommen werden? Seit dem 1. August 2009 (die Befugnis gab es vorher nicht) bis 31. Dezember 2016; sonst ‚nicht geregelt‘.
     * @key p262/abs19/satz1 -/
-def telefax262_19 (tag : Datum) : Ausgang := if Datum.le tag ⟨2016, 12, 31⟩ then .besteht else .nichtGeregelt
+def telefax262_19 (tag : Datum) : Ausgang :=
+  if Datum.le (inKraftAb262 .abs15) tag && Datum.le tag ⟨2016, 12, 31⟩ then .besteht else .nichtGeregelt
 
 /-- **§ 262 Abs 20 Satz 1:** Kann eine börsennotierte Gesellschaft festlegen, dass sie diese Erklärungen nicht über das gesicherte Kommunikationsnetz der
-    Kreditinstitute entgegennimmt? Bis 31. Dezember 2013 und ‚sofern‘ sie einen anderen elektronischen Weg eröffnet. Fehlt dieser Weg, `ausgeschlossen`;
-    sonst außerhalb der Voraussetzungen ‚nicht geregelt‘.
+    Kreditinstitute entgegennimmt? Seit dem 1. August 2009, bis 31. Dezember 2013 (in der Fassung vor dem 1. August 2011: bis 31. Dezember 2011, was für
+    Tage bis dahin dasselbe ergibt) und ‚sofern‘ sie einen anderen elektronischen Weg eröffnet. Fehlt dieser Weg, `ausgeschlossen`; sonst ‚nicht geregelt‘.
     * @key p262/abs20/satz1 -/
 def andererWeg262_20 (tag : Datum) (boersennotiert andererElektronischerWegEroeffnet : Bool) : Ausgang :=
-  if !boersennotiert || Datum.lt ⟨2013, 12, 31⟩ tag then .nichtGeregelt
+  if !boersennotiert || Datum.lt tag (inKraftAb262 .abs15) || Datum.lt ⟨2013, 12, 31⟩ tag then .nichtGeregelt
   else if andererElektronischerWegEroeffnet then .besteht else .ausgeschlossen
 
 /-- **§ 262 Abs 19 Satz 2 und Abs 20 Satz 2 (gleicher Wortlaut):** Gilt eine solche Festlegung am Tag `tag`? Ab dem Tag der Festlegung bis zur Einberufung
-    der nächsten Hauptversammlung (`naechsteEinberufung`; `none`: noch keine), ‚sofern‘ sie durchgehend auf der eingetragenen Internetseite zugänglich ist.
-    Vorher und nach der nächsten Einberufung oder ohne durchgehenden Zugang `ausgeschlossen`; am Tag der nächsten Einberufung selbst `offen`.
+    der nächsten Hauptversammlung (`naechsteEinberufung`; `none`: noch keine), ‚sofern‘ sie durchgehend auf der Internetseite der Gesellschaft (seit 1. August
+    2011: der im Firmenbuch eingetragenen) zugänglich ist. Vorher und nach der nächsten Einberufung oder ohne durchgehenden Zugang `ausgeschlossen`; am Tag
+    der nächsten Einberufung selbst `offen`. Vor dem 1. August 2009 gab es die Festlegung nicht (‚nicht geregelt‘).
     * @key p262/abs19/satz2
     * @key p262/abs20/satz2 -/
 def festlegungGilt262 (festgelegt : Datum) (naechsteEinberufung : Option Datum) (durchgehendZugaenglich : Bool) (tag : Datum) : Ausgang :=
-  if !durchgehendZugaenglich || Datum.lt tag festgelegt then .ausgeschlossen
+  if Datum.lt festgelegt (inKraftAb262 .abs15) then .nichtGeregelt
+  else if !durchgehendZugaenglich || Datum.lt tag festgelegt then .ausgeschlossen
   else match naechsteEinberufung with
     | none => .besteht
     | some n => if Datum.lt tag n then .besteht else if Datum.lt n tag then .ausgeschlossen else .offen
 
-/-- **§ 262 Abs 24 Satz 2:** Darf eine börsennotierte Gesellschaft ihre Informationspflicht auf der Internetseite auch ohne Eintragung der Seite im
-    Firmenbuch erfüllen? Bis 31. Juli 2012; danach ‚nicht geregelt‘. Für andere Gesellschaften ‚nicht geregelt‘.
-    * @key p262/abs24/satz2 -/
-def internetseiteOhneEintragung262 (boersennotiert : Bool) (tag : Datum) : Ausgang :=
-  if boersennotiert && Datum.le tag ⟨2012, 7, 31⟩ then .besteht else .nichtGeregelt
-
-/-! ## Abs 21 und 24 Satz 1: altes oder neues Recht -/
-
-/-- **§ 262 Abs 21 Satz 2:** Ist § 215 Abs 2 in der Fassung 2010 anzuwenden? Wenn das Insolvenzverfahren nach dem 30. Juni 2010 eröffnet oder wieder
-    aufgenommen wurde; sonst ‚nicht geregelt‘.
-    * @key p262/abs21/satz2 -/
-def paragraf215_262 (eroeffnetOderWiederaufgenommen : Datum) : Ausgang :=
-  if Datum.lt ⟨2010, 6, 30⟩ eroeffnetOderWiederaufgenommen then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 21 Satz 3:** Ist § 225m Abs 6 (2010, ohne den vorletzten Satz) anzuwenden? Wenn der Antrag auf Überprüfung des Umtauschverhältnisses
-    nach dem 31. Juli 2010 bei Gericht eingelangt ist; sonst ‚nicht geregelt‘.
-    * @key p262/abs21/satz3 -/
-def paragraf225mAntrag262 (antragEingelangt : Datum) : Ausgang :=
-  if Datum.lt ⟨2010, 7, 31⟩ antragEingelangt then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 21 Satz 4:** Ist der vorletzte Satz des § 225m Abs 6 (2010) anzuwenden? Wenn das Gutachten nach § 225g Abs 1 nach dem 31. Juli 2010
-    erstattet wurde; sonst ‚nicht geregelt‘.
-    * @key p262/abs21/satz4 -/
-def paragraf225mGutachten262 (gutachtenErstattet : Datum) : Ausgang :=
-  if Datum.lt ⟨2010, 7, 31⟩ gutachtenErstattet then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 24 Satz 1 (Hauptversammlung):** Sind die bis dahin geltenden Bestimmungen weiter anzuwenden? Wenn die Einberufung vor dem 1. August 2011
-    bekannt gemacht wurde; sonst ‚nicht geregelt‘.
-    * @key p262/abs24/satz1 -/
-def altesRechtHV262_24 (einberufungBekanntgemacht : Datum) : Ausgang :=
-  if Datum.lt einberufungBekanntgemacht ⟨2011, 8, 1⟩ then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 24 Satz 1 (Verschmelzung):** Sind die bis dahin geltenden Bestimmungen weiter anzuwenden? Wenn die Unterlagen (§ 221a Abs 2) vor dem
-    1. August 2011 bereitgestellt wurden oder ein Verzicht darauf vorher wirksam wurde (`none`: nicht geschehen); sonst ‚nicht geregelt‘.
-    * @key p262/abs24/satz1 -/
-def altesRechtVerschmelzung262_24 (bereitstellung verzichtWirksam : Option Datum) : Ausgang :=
-  let vorher (d : Option Datum) : Bool := match d with | some x => Datum.lt x ⟨2011, 8, 1⟩ | none => false
-  if vorher bereitstellung || vorher verzichtWirksam then .besteht else .nichtGeregelt
-
-/-! ## Abs 13: Verschmelzungen und Umwandlungen 2007 -/
-
-/-- **§ 262 Abs 13 Satz 2 und 4:** Sind die neuen §§ 234a, 234b (Verschmelzung, Beschluss in der übertragenden Gesellschaft) bzw §§ 244, 253
-    (Umwandlung) anzuwenden? Wenn der jeweilige Beschluss nach dem 15. Dezember 2007 gefasst wurde; sonst ‚nicht geregelt‘.
-    * @key p262/abs13/satz2
-    * @key p262/abs13/satz4 -/
-def beschlussNach2007_262 (beschluss : Datum) : Ausgang :=
-  if Datum.lt ⟨2007, 12, 15⟩ beschluss then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 13 Satz 3:** Gelten für eine Änderung des Gesellschaftsvertrags, die das Recht auf angemessene Barabfindung ausschließt oder einschränkt
-    (§ 234b Abs 4, § 253), die Beschlusserfordernisse für die Verschmelzung bzw Umwandlung? Bis 31. Dezember 2008; danach ‚nicht geregelt‘.
-    * @key p262/abs13/satz3 -/
-def barabfindungsklausel262 (schliesstAusOderBeschraenkt : Bool) (tag : Datum) : Ausgang :=
-  if schliesstAusOderBeschraenkt && Datum.le tag ⟨2008, 12, 31⟩ then .besteht else .nichtGeregelt
-
-/-! ## Abs 14: Novelle 2008 -/
+/-! ## Abs 14 Satz 2: § 92 Abs 4a -/
 
 /-- **§ 262 Abs 14 Satz 2:** Für welche Geschäftsjahre gilt § 92 Abs 4a in der Fassung 2008? Für die, die nach dem 31. Dezember 2008 beginnen
     (`true`); bis dahin die bisher geltende Fassung (`false`). Ab der Geltung der Novelle am 1. Juni 2008, davor `none`.
@@ -551,68 +624,36 @@ def barabfindungsklausel262 (schliesstAusOderBeschraenkt : Bool) (tag : Datum) :
 def paragraf92Abs4a262_14 (geschaeftsjahrsbeginn : Datum) (tag : Datum) : Option Bool :=
   if Datum.lt tag (inKraftAb262 .abs14) then none else some (Datum.lt ⟨2008, 12, 31⟩ geschaeftsjahrsbeginn)
 
-/-- **§ 262 Abs 14 Satz 4:** Gelten §§ 96 Abs 1 und 2, 127 Abs 1 und 2, 211 Abs 1, 221a Abs 2 Z 2 (2008) für das Geschäftsjahr? Für die, die nach dem
-    31. Dezember 2008 beginnen; sonst ‚nicht geregelt‘.
-    * @key p262/abs14/satz4 -/
-def geschaeftsjahr262_14 (geschaeftsjahrsbeginn : Datum) : Ausgang :=
-  if Datum.lt ⟨2008, 12, 31⟩ geschaeftsjahrsbeginn then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 14 Satz 5:** Sind §§ 25 Abs 5, 220b Abs 3 und 225f Abs 3 (2008) anzuwenden? Wenn die Bestellung nach dem 31. Mai 2008 erfolgt; sonst
-    ‚nicht geregelt‘. Die Stichtagsregel für Verträge (Satz 3) steht in `vertrag262_14`.
-    * @key p262/abs14/satz5 -/
-def bestellung262_14 (bestellung : Datum) : Ausgang :=
-  if Datum.lt ⟨2008, 5, 31⟩ bestellung then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 14 Satz 3:** Ist § 95 Abs 5 Z 13 (2008) auf einen Vertrag anzuwenden? Wenn er nach dem 31. Mai 2008 geschlossen wird; sonst ‚nicht
-    geregelt‘. Die Zustimmungspflicht selbst rechnet `AufsichtsratAufgaben.leitendeStellung95` in der Fassung ab 2018.
-    * @key p262/abs14/satz3 -/
-def vertrag262_14 (abschluss : Datum) : Ausgang :=
-  if Datum.lt ⟨2008, 5, 31⟩ abschluss then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 41 Satz 5:** Ist § 95a (2019) auf ein Geschäft mit einem nahestehenden Rechtsträger anzuwenden? Wenn es nach dem 31. Juli 2019
-    abgeschlossen wird; sonst ‚nicht geregelt‘. `NahestehendeGeschaefte` rechnet § 95a erst in der Fassung ab 1. August 2023.
-    * @key p262/abs41/satz5 -/
-def geschaeft262_41 (abschluss : Datum) : Ausgang :=
-  if Datum.lt ⟨2019, 7, 31⟩ abschluss then .besteht else .nichtGeregelt
-
-/-! ## Abs 25 bis 29: Inhaberaktien -/
-
-/-- **§ 262 Abs 25:** Berechtigt eine Satzungsregelung zur Ausgabe von Inhaberaktien, obwohl die Voraussetzungen des § 10 Abs 1 (2011) fehlen? Wenn sie vor
-    dem 1. August 2011 beschlossen und vor dem 31. Dezember 2011 zur Eintragung angemeldet wurde, bis zum 31. Dezember 2013; sonst ‚nicht geregelt‘
-    (danach gilt Abs 28, siehe `Inhaberaktien`).
-    * @key p262/abs25 -/
-def inhaberaktienUebergang262 (beschlossen angemeldet tag : Datum) : Ausgang :=
-  if Datum.lt beschlossen ⟨2011, 8, 1⟩ && Datum.lt angemeldet ⟨2011, 12, 31⟩ && Datum.le tag ⟨2013, 12, 31⟩ then .besteht else .nichtGeregelt
+/-! ## Abs 26, 27 und 29: Inhaberaktien, Aktienbuch, Satzungsanpassung -/
 
 /-- **§ 262 Abs 26:** Wurden die zusätzlichen Angaben nach § 61 Abs 1 Z 3 und 4 rechtzeitig im Aktienbuch eingetragen (bis 1. Jänner 2013)? Bis dahin ja.
     Der 1. Jänner ist ein Feiertag: Am 2. Jänner 2013 `offen` (die Verschiebung auf den nächsten Werktag ist nicht entschieden), danach nein.
     * @key p262/abs26 -/
 def aktienbuchAngaben262_26 (tag : Datum) : Wertung := WGG.UebergangBestand.fristBis ⟨2013, 1, 2⟩ ⟨2013, 1, 1⟩ tag
 
-/-- **§ 262 Abs 27 Satz 1:** Muss eine am 1. August 2011 bestehende AG ihre Satzung bis 31. Dezember 2013 an die §§ 9 und 10 (2011) anpassen? Ja
-    (`besteht`), später gegründete sagt der Satz nicht (‚nicht geregelt‘).
+/-- **§ 262 Abs 27 Satz 1:** Hat eine am 1. August 2011 bestehende AG ihre Satzung rechtzeitig (bis zum 31. Dezember 2013, ein Dienstag) an die §§ 9 und 10
+    (2011) angepasst? Für später gegründete sagt der Satz nichts (`none`).
     * @key p262/abs27/satz1 -/
-def anpassungsPflicht262_27 (bestandAm1August2011 : Bool) : Ausgang := if bestandAm1August2011 then .besteht else .nichtGeregelt
-
-/-- **§ 262 Abs 27 Satz 1:** Wurde die Anpassung bis zum 31. Dezember 2013 (ein Dienstag) vorgenommen?
-    * @key p262/abs27/satz1 -/
-def anpassungRechtzeitig262_27 (tag : Datum) : Bool := Datum.le tag ⟨2013, 12, 31⟩
+def anpassungRechtzeitig262_27 (bestandAm1August2011 : Bool) (tag : Datum) : Option Bool :=
+  if bestandAm1August2011 then some (Datum.le tag ⟨2013, 12, 31⟩) else none
 
 /-- **§ 262 Abs 27 Satz 2 Halbsatz 1:** Müssen Vorstand und Aufsichtsrat der Hauptversammlung am Tag `hauptversammlung` eine Satzungsänderung vorschlagen?
     Wenn die Anpassungspflicht besteht, die Satzung noch nicht angepasst ist und die Versammlung ‚vor diesem Zeitpunkt‘ (31. Dezember 2013) stattfindet; am
-    31. Dezember selbst `offen`.
+    31. Dezember selbst `offen`. Vor dem 1. August 2011 gab es die Pflicht nicht (‚nicht geregelt‘).
     * @key p262/abs27/satz2 -/
 def vorschlagspflicht262_27 (bestandAm1August2011 angepasst : Bool) (hauptversammlung : Datum) : Ausgang :=
-  if !bestandAm1August2011 || angepasst then .nichtGeregelt
+  if !bestandAm1August2011 || angepasst || Datum.lt hauptversammlung (inKraftAb262 .abs23Satz1) then .nichtGeregelt
   else if Datum.lt hauptversammlung ⟨2013, 12, 31⟩ then .besteht
   else if Datum.lt ⟨2013, 12, 31⟩ hauptversammlung then .nichtGeregelt else .offen
 
-/-- **§ 262 Abs 27 Satz 2 Halbsatz 2:** Gilt die Vorschlagspflicht sinngemäß für eine Hauptversammlung, die innerhalb eines Jahres nach dem Verlust der
-    Börsennotierung (§ 10 Abs 3) stattfindet? Ja, bis zum Jahrestag; am Tag des Verlusts und davor `ausgeschlossen`, danach ‚nicht geregelt‘.
+/-- **§ 262 Abs 27 Satz 2 Halbsatz 2:** Die Vorschlagspflicht gilt ‚sinngemäß‘ für eine Hauptversammlung, die innerhalb eines Jahres nach dem Verlust der
+    Börsennotierung (§ 10 Abs 3) stattfindet. Sinngemäß übernommen sind die Voraussetzungen des ersten Halbsatzes (am 1. August 2011 bestehende AG, Satzung
+    noch nicht angepasst). Liegt die Versammlung nach dem Verlust und bis zum Jahrestag, `besteht`; sonst ‚nicht geregelt‘ (für Versammlungen am oder vor dem
+    Verlust sagt Halbsatz 2 nichts; Halbsatz 1 kann sie erfassen).
     * @key p262/abs27/satz2 -/
-def vorschlagNachBoersenverlust262_27 (verlust hauptversammlung : Datum) : Ausgang :=
-  if Datum.le hauptversammlung verlust then .ausgeschlossen
-  else if Datum.le hauptversammlung (verlust.plusMonate 12) then .besteht else .nichtGeregelt
+def vorschlagNachBoersenverlust262_27 (bestandAm1August2011 angepasst : Bool) (verlust hauptversammlung : Datum) : Ausgang :=
+  if !bestandAm1August2011 || angepasst || Datum.lt hauptversammlung (inKraftAb262 .abs23Satz1) then .nichtGeregelt
+  else if Datum.lt verlust hauptversammlung && Datum.le hauptversammlung (verlust.plusMonate 12) then .besteht else .nichtGeregelt
 
 /-- **§ 262 Abs 29 Satz 1:** Können ausgegebene Inhaberaktien und Zwischenscheine nach § 67 für kraftlos erklärt werden? Wenn sie wegen der Novelle 2011 oder
     einer deshalb beschlossenen Satzungsänderung unzulässig geworden sind; sonst ‚nicht geregelt‘.
@@ -620,45 +661,34 @@ def vorschlagNachBoersenverlust262_27 (verlust hauptversammlung : Datum) : Ausga
 def kraftloserklaerung262_29 (unzulaessigGeworden wegenNovelle2011 : Bool) : Ausgang :=
   if unzulaessigGeworden && wegenNovelle2011 then .besteht else .nichtGeregelt
 
-/-! ## Abs 36, 37, 38 und 48: Geschäftsjahre, Wahlen, Versammlungen -/
+/-! ## Abs 38 und 48: Mindestanteilsgebot im Aufsichtsrat -/
 
-/-- **§ 262 Abs 36 Halbsatz 2:** Ist der zusätzliche Bericht nach § 92 Abs 4a Z 2 erster Satz zu erstellen? Erstmals über die Prüfung von Geschäftsjahren,
-    die nach dem 16. Juni 2016 beginnen; davor `ausgeschlossen`.
-    * @key p262/abs36 -/
-def zusatzbericht262_36 (geschaeftsjahrsbeginn : Datum) : Ausgang :=
-  if Datum.lt ⟨2016, 6, 16⟩ geschaeftsjahrsbeginn then .besteht else .ausgeschlossen
+/-- Welche Fassung des Mindestanteilsgebots (§ 86 Abs 6a bis 9) anzuwenden ist. -/
+inductive Anteilsfassung262 where
+  /-- Keines: die Regeln sind auf diese Wahl nicht anzuwenden. -/
+  | keine
+  /-- § 86 Abs 7 bis 9 in der Fassung BGBl I 104/2017. -/
+  | fassung2017
+  /-- § 86 Abs 6a bis 8 in der Fassung BGBl I 25/2026. -/
+  | fassung2026
+  deriving DecidableEq, Repr
 
-/-- **§ 262 Abs 37:** Sind §§ 96 Abs 1 bis 3 und 104 Abs 1 (2017) auf die Unterlagen eines Geschäftsjahrs anzuwenden? Erstmals für Geschäftsjahre, die nach
-    dem 31. Dezember 2016 beginnen; davor `ausgeschlossen`.
-    * @key p262/abs37 -/
-def unterlagen262_37 (geschaeftsjahrsbeginn : Datum) : Ausgang :=
-  if Datum.lt ⟨2016, 12, 31⟩ geschaeftsjahrsbeginn then .besteht else .ausgeschlossen
-
-/-- **§ 262 Abs 38 Satz 2 und 3:** Ist das Mindestanteilsgebot der §§ 86 Abs 7 bis 9 (2017) zu beachten? Für Wahlen und Entsendungen nach dem 31. Dezember
-    2017 `besteht`; bestehende Mandate bleiben unberührt. Beim Nachrücken eines vor dem 1. Jänner 2018 gewählten oder entsandten Ersatzmitglieds ist das
-    Gebot zu beachten. Sonst `ausgeschlossen`.
+/-- **§ 262 Abs 38 Satz 2 und 3, Abs 48 Satz 2 und 3:** Welches Mindestanteilsgebot ist auf eine Wahl oder Entsendung am Tag `wahlOderEntsendung` bzw beim
+    Nachrücken eines an diesem Tag gewählten Ersatzmitglieds anzuwenden?
+    * Wahlen nach dem 31. Dezember 2026: die Fassung 2026 (Abs 48 Satz 2).
+    * Nachrücken eines vor dem 1. Jänner 2027 gewählten Ersatzmitglieds, ‚sofern‘ nicht an das Ausscheiden eines bestimmten Mitglieds geknüpft: die Fassung
+      2026 (Abs 48 Satz 3).
+    * Sonst Wahlen nach dem 31. Dezember 2017 und jedes Nachrücken früher gewählter Ersatzmitglieder: die Fassung 2017 (Abs 38 Satz 2 und 3).
+    * Sonst keines (Abs 38 Satz 3: bestehende Mandate bleiben unberührt).
     * @key p262/abs38/satz2
-    * @key p262/abs38/satz3 -/
-def anteilsgebot262_38 (wahlOderEntsendung : Datum) (nachrueckenErsatzmitglied : Bool) : Ausgang :=
-  if Datum.lt ⟨2017, 12, 31⟩ wahlOderEntsendung then .besteht
-  else if nachrueckenErsatzmitglied then .besteht else .ausgeschlossen
-
-/-- **§ 262 Abs 48 Satz 2 und 3:** Ist § 86 Abs 6a, 7 und 8 (2026) auf eine Wahl oder Entsendung anzuwenden bzw das Mindestanteilsgebot beim Nachrücken zu
-    beachten? Nach dem 31. Dezember 2026 `besteht`; bestehende Mandate bleiben unberührt. Für ein Nachrücken eines vor dem 1. Jänner 2027 gewählten
-    oder entsandten Ersatzmitglieds `besteht`, ‚sofern‘ das Nachrücken nicht an das Ausscheiden eines bestimmten Mitglieds geknüpft ist; ist es geknüpft,
-    greift die Regel nicht (‚nicht geregelt‘). Sonst `ausgeschlossen`.
+    * @key p262/abs38/satz3
     * @key p262/abs48/satz2
     * @key p262/abs48/satz3 -/
-def anteilsgebot262_48 (wahlOderEntsendung : Datum) (nachrueckenErsatzmitglied anAusscheidenEinesBestimmtenGeknuepft : Bool) : Ausgang :=
-  if Datum.lt ⟨2026, 12, 31⟩ wahlOderEntsendung then .besteht
-  else if nachrueckenErsatzmitglied then (if anAusscheidenEinesBestimmtenGeknuepft then .nichtGeregelt else .besteht)
-  else .ausgeschlossen
-
-/-- **§ 262 Abs 49 Satz 1 Halbsatz 2:** Sind §§ 78f bis 78h auf eine Information anzuwenden? Wenn sie nach dem 9. Jänner 2030 zu veröffentlichen ist;
-    sonst ‚nicht geregelt‘. Die Berechnung steht auch in `ZugangsportalVorstand` (dort `none`).
-    * @key p262/abs49/satz1 -/
-def esapInformation262 (zuVeroeffentlichen : Datum) : Ausgang :=
-  if Datum.lt ⟨2030, 1, 9⟩ zuVeroeffentlichen then .besteht else .nichtGeregelt
+def anteilsgebot262 (wahlOderEntsendung : Datum) (nachrueckenErsatzmitglied anAusscheidenEinesBestimmtenGeknuepft : Bool) : Anteilsfassung262 :=
+  if Datum.lt ⟨2026, 12, 31⟩ wahlOderEntsendung then .fassung2026
+  else if nachrueckenErsatzmitglied && !anAusscheidenEinesBestimmtenGeknuepft then .fassung2026
+  else if Datum.lt ⟨2017, 12, 31⟩ wahlOderEntsendung || nachrueckenErsatzmitglied then .fassung2017
+  else .keine
 
 /-! ## Sätze -/
 
@@ -733,26 +763,86 @@ theorem nochInKraft262_grenztage_2 :
 
 /-- Abs 2: Anpassung nur bei Widerspruch; Frist am 31. Dezember 1966 (ein Samstag) und die freien Tage danach; Mehrheit beim vertretenen Kapital. -/
 theorem abs2_262_grenzen :
-    anpassungNoetig262 true = .besteht ∧ anpassungNoetig262 false = .nichtGeregelt ∧
-    einreichungRechtzeitig262 ⟨1966, 12, 31⟩ = .ja ∧ einreichungRechtzeitig262 ⟨1967, 1, 1⟩ = .offen ∧
-    einreichungRechtzeitig262 ⟨1967, 1, 2⟩ = .offen ∧ einreichungRechtzeitig262 ⟨1967, 1, 3⟩ = .nein ∧
+    einreichungRechtzeitig262 false ⟨1966, 12, 31⟩ = none ∧
+    einreichungRechtzeitig262 true ⟨1966, 12, 31⟩ = some .ja ∧ einreichungRechtzeitig262 true ⟨1967, 1, 1⟩ = some .offen ∧
+    einreichungRechtzeitig262 true ⟨1967, 1, 2⟩ = some .offen ∧ einreichungRechtzeitig262 true ⟨1967, 1, 3⟩ = some .nein ∧
     anpassungsbeschlussMehrheit262 51 100 = true ∧ anpassungsbeschlussMehrheit262 50 100 = false ∧ anpassungsbeschlussMehrheit262 0 0 = false := by
   decide
 
-/-- Abs 6, 7, 10 und 46: beide Grenztage. -/
+/-- Die Stichtagsregeln ‚nach dem‘: am Stichtag selbst noch nicht, am Tag danach ja (Abs 6, 7, 10, 13, 14, 21). -/
 theorem stichtage_262_grenzen :
-    paragraf92_262_10 ⟨2006, 1, 3⟩ (some ⟨2006, 1, 2⟩) = some .abs4a2005 ∧
-    optionen262_6 true ⟨2001, 12, 31⟩ = .nichtGeregelt ∧ optionen262_6 true ⟨2002, 1, 1⟩ = .besteht ∧ optionen262_6 false ⟨2002, 1, 1⟩ = .nichtGeregelt ∧
-    gruendungspruefung262_7 ⟨2002, 12, 31⟩ = .nichtGeregelt ∧ gruendungspruefung262_7 ⟨2003, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs6 ⟨2001, 12, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs6 ⟨2002, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs7 ⟨2002, 12, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs7 ⟨2003, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs10Satz5 ⟨2005, 12, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs10Satz5 ⟨2006, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs13Satz2und4 ⟨2007, 12, 15⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs13Satz2und4 ⟨2007, 12, 16⟩ = .besteht ∧
+    anwendbarNach262 .abs14Satz3 ⟨2008, 5, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs14Satz3 ⟨2008, 6, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs14Satz4 ⟨2008, 12, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs14Satz4 ⟨2009, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs14Satz5 ⟨2008, 5, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs14Satz5 ⟨2008, 6, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs21Satz2 ⟨2010, 6, 30⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs21Satz2 ⟨2010, 7, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs21Satz3 ⟨2010, 7, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs21Satz3 ⟨2010, 8, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs21Satz4 ⟨2010, 7, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs21Satz4 ⟨2010, 8, 1⟩ = .besteht := by decide
+
+/-- Die Stichtagsregeln ab 2011: ‚vor dem‘, befristet (mit Untergrenze beim Inkrafttreten) und ‚erstmals‘ (davor ausgeschlossen). -/
+theorem stichtage_262_grenzen_2 :
+    anwendbarNach262 .abs24Satz1 ⟨2011, 7, 31⟩ = .besteht ∧ anwendbarNach262 .abs24Satz1 ⟨2011, 8, 1⟩ = .nichtGeregelt ∧
+    anwendbarNach262 .abs36 ⟨2016, 6, 16⟩ = .ausgeschlossen ∧ anwendbarNach262 .abs36 ⟨2016, 6, 17⟩ = .besteht ∧
+    anwendbarNach262 .abs37 ⟨2016, 12, 31⟩ = .ausgeschlossen ∧ anwendbarNach262 .abs37 ⟨2017, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs41Satz5 ⟨2019, 7, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs41Satz5 ⟨2019, 8, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs46 ⟨2023, 12, 31⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs46 ⟨2024, 1, 1⟩ = .besteht ∧
+    anwendbarNach262 .abs49 ⟨2030, 1, 9⟩ = .nichtGeregelt ∧ anwendbarNach262 .abs49 ⟨2030, 1, 10⟩ = .besteht := by decide
+
+/-- Vor dem Inkrafttreten der Novelle gibt keine befristete Regel etwas her; an den Grenztagen (Abs 13 Satz 3, 19, 20, 24 Satz 2, 25, 27). -/
+theorem befristet_262_grenzen :
+    barabfindungsklausel262 true ⟨2007, 12, 14⟩ = .nichtGeregelt ∧ barabfindungsklausel262 true ⟨2007, 12, 15⟩ = .besteht ∧
+    barabfindungsklausel262 true ⟨2008, 12, 31⟩ = .besteht ∧ barabfindungsklausel262 true ⟨2009, 1, 1⟩ = .nichtGeregelt ∧
+    barabfindungsklausel262 false ⟨2008, 12, 31⟩ = .nichtGeregelt ∧
+    telefax262_19 ⟨2009, 7, 31⟩ = .nichtGeregelt ∧ telefax262_19 ⟨2009, 8, 1⟩ = .besteht ∧
+    telefax262_19 ⟨2016, 12, 31⟩ = .besteht ∧ telefax262_19 ⟨2017, 1, 1⟩ = .nichtGeregelt ∧
+    andererWeg262_20 ⟨2009, 7, 31⟩ true true = .nichtGeregelt ∧ andererWeg262_20 ⟨2009, 8, 1⟩ true true = .besteht ∧
+    andererWeg262_20 ⟨2013, 12, 31⟩ true true = .besteht ∧ andererWeg262_20 ⟨2014, 1, 1⟩ true true = .nichtGeregelt ∧
+    andererWeg262_20 ⟨2013, 12, 31⟩ true false = .ausgeschlossen ∧ andererWeg262_20 ⟨2013, 12, 31⟩ false true = .nichtGeregelt ∧
+    internetseiteOhneEintragung262 true ⟨2011, 7, 31⟩ = .nichtGeregelt ∧ internetseiteOhneEintragung262 true ⟨2011, 8, 1⟩ = .besteht ∧
+    internetseiteOhneEintragung262 true ⟨2012, 7, 31⟩ = .besteht ∧ internetseiteOhneEintragung262 true ⟨2012, 8, 1⟩ = .nichtGeregelt ∧
+    internetseiteOhneEintragung262 false ⟨2012, 7, 31⟩ = .nichtGeregelt := by decide
+
+/-- Abs 19 und 20 Satz 2: Geltung der Festlegung bis zur nächsten Einberufung; vor August 2009 nichts. -/
+theorem festlegung_262_grenzen :
+    festlegungGilt262 ⟨2009, 7, 31⟩ none true ⟨2010, 1, 1⟩ = .nichtGeregelt ∧
+    festlegungGilt262 ⟨2009, 8, 1⟩ none true ⟨2010, 1, 1⟩ = .besteht ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2012, 2, 29⟩ = .ausgeschlossen ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2012, 3, 1⟩ = .besteht ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2013, 4, 1⟩ = .besteht ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2013, 4, 2⟩ = .offen ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2013, 4, 3⟩ = .ausgeschlossen ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ none true ⟨2026, 1, 1⟩ = .besteht ∧
+    festlegungGilt262 ⟨2012, 3, 1⟩ none false ⟨2012, 3, 2⟩ = .ausgeschlossen := by decide
+
+/-- Abs 10 Satz 2 bis 4 und RS0122606: Aufsichtsrat 2006. -/
+theorem aufsichtsrat_262_10_grenzen :
     paragraf86_262_10 ⟨2005, 12, 31⟩ = .ausgeschlossen ∧ paragraf86_262_10 ⟨2006, 1, 1⟩ = .offen ∧ paragraf86_262_10 ⟨2006, 1, 2⟩ = .besteht ∧
-    paragraf90_262_10 true = .ausgeschlossen ∧ paragraf90_262_10 false = .nichtGeregelt ∧
-    paragraf92_262_10 ⟨2005, 12, 31⟩ none = none ∧ paragraf92_262_10 ⟨2006, 1, 1⟩ none = some .abs4Bisher ∧
-    paragraf92_262_10 ⟨2007, 1, 1⟩ (some ⟨2006, 1, 1⟩) = some .abs4Bisher ∧
-    paragraf92_262_10 ⟨2006, 5, 9⟩ (some ⟨2006, 5, 10⟩) = some .abs4Bisher ∧
-    paragraf92_262_10 ⟨2006, 5, 10⟩ (some ⟨2006, 5, 10⟩) = some .offen ∧
-    paragraf92_262_10 ⟨2006, 5, 11⟩ (some ⟨2006, 5, 10⟩) = some .abs4a2005 ∧
-    konzernabschluss262_10 ⟨2005, 12, 31⟩ = .nichtGeregelt ∧ konzernabschluss262_10 ⟨2006, 1, 1⟩ = .besteht ∧
-    verurteilung262_46 ⟨2023, 12, 31⟩ = .nichtGeregelt ∧ verurteilung262_46 ⟨2024, 1, 1⟩ = .besteht := by decide
+    paragraf90_262_10 true true = .ausgeschlossen ∧ paragraf90_262_10 true false = .besteht ∧ paragraf90_262_10 false true = .besteht ∧
+    paragraf90_262_10 false false = .besteht ∧
+    paragraf92_262_10 ⟨2005, 12, 31⟩ none ⟨2006, 1, 1⟩ = none ∧ paragraf92_262_10 ⟨2006, 1, 1⟩ none ⟨2006, 1, 1⟩ = some .abs4Bisher ∧
+    paragraf92_262_10 ⟨2007, 1, 1⟩ (some ⟨2006, 1, 1⟩) ⟨2007, 1, 1⟩ = some .abs4Bisher ∧
+    paragraf92_262_10 ⟨2006, 1, 3⟩ (some ⟨2006, 1, 2⟩) ⟨2006, 1, 1⟩ = some .abs4a2005 ∧
+    paragraf92_262_10 ⟨2006, 5, 9⟩ (some ⟨2006, 5, 10⟩) ⟨2006, 1, 1⟩ = some .abs4Bisher ∧
+    paragraf92_262_10 ⟨2006, 5, 10⟩ (some ⟨2006, 5, 10⟩) ⟨2006, 1, 1⟩ = some .offen ∧
+    paragraf92_262_10 ⟨2006, 5, 11⟩ (some ⟨2006, 5, 10⟩) ⟨2006, 1, 1⟩ = some .abs4a2005 ∧
+    paragraf92_262_10 ⟨2009, 5, 11⟩ (some ⟨2006, 5, 10⟩) ⟨2008, 12, 31⟩ = some .abs4a2005 ∧
+    paragraf92_262_10 ⟨2009, 5, 11⟩ (some ⟨2006, 5, 10⟩) ⟨2009, 1, 1⟩ = none := by decide
+
+/-- Die Regel des Abs 10 widerspricht Abs 14 Satz 2 nicht: Wo sie antwortet, verlangt Abs 14 nicht schon die neue Fassung. -/
+theorem paragraf92_262_10_vertraeglich (tag : Datum) (w : Option Datum) (gj : Datum) (x : Fassung92_262)
+    (h : paragraf92_262_10 tag w gj = some x) : paragraf92Abs4a262_14 gj tag ≠ some true := by
+  unfold paragraf92_262_10 at h
+  unfold paragraf92Abs4a262_14
+  split at h
+  · exact absurd h (by simp)
+  · rename_i hc
+    simp only [Bool.or_eq_true, not_or, Bool.not_eq_true] at hc
+    split
+    · simp
+    · simp [hc.2]
 
 /-- § 3 über die Jahre und die Verweise auf § 130. -/
 theorem abs11_15_262_grenzen :
@@ -761,75 +851,64 @@ theorem abs11_15_262_grenzen :
     verweisAuf130_262 ⟨2009, 8, 1⟩ true true = .besteht ∧ verweisAuf130_262 ⟨2009, 7, 31⟩ true true = .nichtGeregelt ∧
     verweisAuf130_262 ⟨2009, 8, 1⟩ false true = .nichtGeregelt ∧ verweisAuf130_262 ⟨2009, 8, 1⟩ true false = .nichtGeregelt := by decide
 
-/-- Abs 18: anmelden ja, wirksam vor dem 1. August 2009 nie. -/
+/-- Abs 18: vorab anmelden ja, wirksam vor dem 1. August 2009 nie. -/
 theorem abs18_262_grenzen :
-    vorabAnmeldung262_18 true = .besteht ∧ vorabAnmeldung262_18 false = .nichtGeregelt ∧
+    vorabAnmeldung262_18 true ⟨2009, 7, 31⟩ = .besteht ∧ vorabAnmeldung262_18 true ⟨2009, 8, 1⟩ = .nichtGeregelt ∧
+    vorabAnmeldung262_18 false ⟨2009, 7, 31⟩ = .nichtGeregelt ∧
     wirksamVorInkrafttreten262_18 true ⟨2009, 7, 31⟩ = .ausgeschlossen ∧ wirksamVorInkrafttreten262_18 true ⟨2009, 8, 1⟩ = .nichtGeregelt ∧
     wirksamVorInkrafttreten262_18 false ⟨2009, 7, 31⟩ = .nichtGeregelt := by decide
 
-/-- Abs 19, 20 und 24 Satz 2: befristete Erlaubnisse an beiden Grenztagen; Geltung der Festlegung bis zur nächsten Einberufung. -/
-theorem befristet_262_grenzen :
-    telefax262_19 ⟨2016, 12, 31⟩ = .besteht ∧ telefax262_19 ⟨2017, 1, 1⟩ = .nichtGeregelt ∧
-    andererWeg262_20 ⟨2013, 12, 31⟩ true true = .besteht ∧ andererWeg262_20 ⟨2014, 1, 1⟩ true true = .nichtGeregelt ∧
-    andererWeg262_20 ⟨2013, 12, 31⟩ true false = .ausgeschlossen ∧ andererWeg262_20 ⟨2013, 12, 31⟩ false true = .nichtGeregelt ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2012, 2, 29⟩ = .ausgeschlossen ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2012, 3, 1⟩ = .besteht ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2013, 4, 1⟩ = .besteht ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2013, 4, 2⟩ = .offen ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ (some ⟨2013, 4, 2⟩) true ⟨2013, 4, 3⟩ = .ausgeschlossen ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ none true ⟨2026, 1, 1⟩ = .besteht ∧
-    festlegungGilt262 ⟨2012, 3, 1⟩ none false ⟨2012, 3, 2⟩ = .ausgeschlossen ∧
-    internetseiteOhneEintragung262 true ⟨2012, 7, 31⟩ = .besteht ∧ internetseiteOhneEintragung262 true ⟨2012, 8, 1⟩ = .nichtGeregelt ∧
-    internetseiteOhneEintragung262 false ⟨2012, 7, 31⟩ = .nichtGeregelt := by decide
-
-/-- Abs 21 und 24 Satz 1: Insolvenz, Antrag, Gutachten, Hauptversammlung und Verschmelzung je an ihrem eigenen Tag. -/
-theorem abs21_24_262_grenzen :
-    paragraf215_262 ⟨2010, 6, 30⟩ = .nichtGeregelt ∧ paragraf215_262 ⟨2010, 7, 1⟩ = .besteht ∧
-    paragraf225mAntrag262 ⟨2010, 7, 31⟩ = .nichtGeregelt ∧ paragraf225mAntrag262 ⟨2010, 8, 1⟩ = .besteht ∧
-    paragraf225mGutachten262 ⟨2010, 7, 31⟩ = .nichtGeregelt ∧ paragraf225mGutachten262 ⟨2010, 8, 1⟩ = .besteht ∧
-    altesRechtHV262_24 ⟨2011, 7, 31⟩ = .besteht ∧ altesRechtHV262_24 ⟨2011, 8, 1⟩ = .nichtGeregelt ∧
+/-- Abs 6, 13 Satz 3, 14 Satz 2 und 24 Satz 1 (Verschmelzung). -/
+theorem abs6_14_24_262_faelle :
+    optionen262_6 true ⟨2002, 1, 1⟩ = .besteht ∧ optionen262_6 false ⟨2002, 1, 1⟩ = .nichtGeregelt ∧
+    paragraf92Abs4a262_14 ⟨2008, 12, 31⟩ ⟨2008, 6, 1⟩ = some false ∧ paragraf92Abs4a262_14 ⟨2009, 1, 1⟩ ⟨2009, 1, 1⟩ = some true ∧
+    paragraf92Abs4a262_14 ⟨2009, 1, 1⟩ ⟨2008, 5, 31⟩ = none ∧
     altesRechtVerschmelzung262_24 (some ⟨2011, 7, 31⟩) none = .besteht ∧ altesRechtVerschmelzung262_24 none (some ⟨2011, 7, 31⟩) = .besteht ∧
     altesRechtVerschmelzung262_24 (some ⟨2011, 8, 1⟩) none = .nichtGeregelt ∧ altesRechtVerschmelzung262_24 none none = .nichtGeregelt := by decide
 
-/-- Abs 13 und 14: Beschlusstag, Klauseln bis 2008, Geschäftsjahr und Bestellung. -/
-theorem abs13_14_262_grenzen :
-    vertrag262_14 ⟨2008, 5, 31⟩ = .nichtGeregelt ∧ vertrag262_14 ⟨2008, 6, 1⟩ = .besteht ∧
-    geschaeft262_41 ⟨2019, 7, 31⟩ = .nichtGeregelt ∧ geschaeft262_41 ⟨2019, 8, 1⟩ = .besteht ∧
-    beschlussNach2007_262 ⟨2007, 12, 15⟩ = .nichtGeregelt ∧ beschlussNach2007_262 ⟨2007, 12, 16⟩ = .besteht ∧
-    barabfindungsklausel262 true ⟨2008, 12, 31⟩ = .besteht ∧ barabfindungsklausel262 true ⟨2009, 1, 1⟩ = .nichtGeregelt ∧
-    barabfindungsklausel262 false ⟨2008, 12, 31⟩ = .nichtGeregelt ∧
-    paragraf92Abs4a262_14 ⟨2008, 12, 31⟩ ⟨2008, 6, 1⟩ = some false ∧ paragraf92Abs4a262_14 ⟨2009, 1, 1⟩ ⟨2009, 1, 1⟩ = some true ∧
-    paragraf92Abs4a262_14 ⟨2009, 1, 1⟩ ⟨2008, 5, 31⟩ = none ∧
-    geschaeftsjahr262_14 ⟨2008, 12, 31⟩ = .nichtGeregelt ∧ geschaeftsjahr262_14 ⟨2009, 1, 1⟩ = .besteht ∧
-    bestellung262_14 ⟨2008, 5, 31⟩ = .nichtGeregelt ∧ bestellung262_14 ⟨2008, 6, 1⟩ = .besteht := by decide
-
-/-- Abs 25 bis 29: alle drei Grenztage der Inhaber-Übergangsregel, Aktienbuch (1. Jänner 2013 ein Feiertag), Anpassung, Vorschlag, Börsenverlust. -/
+/-- Abs 25 bis 29: alle Grenztage der Inhaber-Übergangsregel, Aktienbuch (1. Jänner 2013 ein Feiertag), Anpassung und Vorschlag. -/
 theorem inhaberaktien_262_grenzen :
     inhaberaktienUebergang262 ⟨2011, 7, 31⟩ ⟨2011, 12, 30⟩ ⟨2013, 12, 31⟩ = .besteht ∧
+    inhaberaktienUebergang262 ⟨2011, 7, 31⟩ ⟨2011, 12, 30⟩ ⟨2011, 8, 1⟩ = .besteht ∧
+    inhaberaktienUebergang262 ⟨2011, 7, 31⟩ ⟨2011, 12, 30⟩ ⟨2011, 7, 31⟩ = .nichtGeregelt ∧
     inhaberaktienUebergang262 ⟨2011, 8, 1⟩ ⟨2011, 12, 30⟩ ⟨2013, 12, 31⟩ = .nichtGeregelt ∧
     inhaberaktienUebergang262 ⟨2011, 7, 31⟩ ⟨2011, 12, 31⟩ ⟨2013, 12, 31⟩ = .nichtGeregelt ∧
     inhaberaktienUebergang262 ⟨2011, 7, 31⟩ ⟨2011, 12, 30⟩ ⟨2014, 1, 1⟩ = .nichtGeregelt ∧
     aktienbuchAngaben262_26 ⟨2013, 1, 1⟩ = .ja ∧ aktienbuchAngaben262_26 ⟨2013, 1, 2⟩ = .offen ∧ aktienbuchAngaben262_26 ⟨2013, 1, 3⟩ = .nein ∧
-    anpassungsPflicht262_27 true = .besteht ∧ anpassungsPflicht262_27 false = .nichtGeregelt ∧
-    anpassungRechtzeitig262_27 ⟨2013, 12, 31⟩ = true ∧ anpassungRechtzeitig262_27 ⟨2014, 1, 1⟩ = false ∧
+    anpassungRechtzeitig262_27 true ⟨2013, 12, 31⟩ = some true ∧ anpassungRechtzeitig262_27 true ⟨2014, 1, 1⟩ = some false ∧
+    anpassungRechtzeitig262_27 false ⟨2013, 1, 1⟩ = none ∧
+    vorschlagspflicht262_27 true false ⟨2011, 7, 31⟩ = .nichtGeregelt ∧ vorschlagspflicht262_27 true false ⟨2011, 8, 1⟩ = .besteht ∧
     vorschlagspflicht262_27 true false ⟨2013, 12, 30⟩ = .besteht ∧ vorschlagspflicht262_27 true false ⟨2013, 12, 31⟩ = .offen ∧
     vorschlagspflicht262_27 true false ⟨2014, 1, 1⟩ = .nichtGeregelt ∧ vorschlagspflicht262_27 true true ⟨2013, 1, 1⟩ = .nichtGeregelt ∧
     vorschlagspflicht262_27 false false ⟨2013, 1, 1⟩ = .nichtGeregelt ∧
-    vorschlagNachBoersenverlust262_27 ⟨2012, 5, 10⟩ ⟨2012, 5, 10⟩ = .ausgeschlossen ∧
-    vorschlagNachBoersenverlust262_27 ⟨2012, 5, 10⟩ ⟨2013, 5, 10⟩ = .besteht ∧
-    vorschlagNachBoersenverlust262_27 ⟨2012, 5, 10⟩ ⟨2013, 5, 11⟩ = .nichtGeregelt ∧
     kraftloserklaerung262_29 true true = .besteht ∧ kraftloserklaerung262_29 true false = .nichtGeregelt ∧
     kraftloserklaerung262_29 false true = .nichtGeregelt := by decide
 
-/-- Abs 36, 37, 38, 48 und 49: erstmalige Anwendung je Geschäftsjahr, Wahl und Versammlung; die Ausnahme des Nachrückens. -/
-theorem abs36_49_262_grenzen :
-    zusatzbericht262_36 ⟨2016, 6, 16⟩ = .ausgeschlossen ∧ zusatzbericht262_36 ⟨2016, 6, 17⟩ = .besteht ∧
-    unterlagen262_37 ⟨2016, 12, 31⟩ = .ausgeschlossen ∧ unterlagen262_37 ⟨2017, 1, 1⟩ = .besteht ∧
-    anteilsgebot262_38 ⟨2017, 12, 31⟩ false = .ausgeschlossen ∧ anteilsgebot262_38 ⟨2018, 1, 1⟩ false = .besteht ∧
-    anteilsgebot262_38 ⟨2017, 12, 31⟩ true = .besteht ∧
-    anteilsgebot262_48 ⟨2026, 12, 31⟩ false false = .ausgeschlossen ∧ anteilsgebot262_48 ⟨2027, 1, 1⟩ false false = .besteht ∧
-    anteilsgebot262_48 ⟨2026, 12, 31⟩ true false = .besteht ∧ anteilsgebot262_48 ⟨2026, 12, 31⟩ true true = .nichtGeregelt ∧
-    anteilsgebot262_48 ⟨2027, 1, 1⟩ true true = .besteht ∧
-    esapInformation262 ⟨2030, 1, 9⟩ = .nichtGeregelt ∧ esapInformation262 ⟨2030, 1, 10⟩ = .besteht := by decide
+/-- Börsenverlust (10. Mai 2012): nach dem Verlust bis zum Jahrestag besteht die Pflicht, sonst sagt Halbsatz 2 nichts; die Voraussetzungen des ersten
+    Halbsatzes gelten mit. -/
+theorem boersenverlust_262_grenzen :
+    vorschlagNachBoersenverlust262_27 true false ⟨2012, 5, 10⟩ ⟨2012, 5, 10⟩ = .nichtGeregelt ∧
+    vorschlagNachBoersenverlust262_27 true false ⟨2012, 5, 10⟩ ⟨2012, 5, 11⟩ = .besteht ∧
+    vorschlagNachBoersenverlust262_27 true false ⟨2012, 5, 10⟩ ⟨2013, 5, 10⟩ = .besteht ∧
+    vorschlagNachBoersenverlust262_27 true false ⟨2012, 5, 10⟩ ⟨2013, 5, 11⟩ = .nichtGeregelt ∧
+    vorschlagNachBoersenverlust262_27 false false ⟨2012, 5, 10⟩ ⟨2012, 5, 11⟩ = .nichtGeregelt ∧
+    vorschlagNachBoersenverlust262_27 true true ⟨2012, 5, 10⟩ ⟨2012, 5, 11⟩ = .nichtGeregelt ∧
+    vorschlagNachBoersenverlust262_27 true false ⟨2011, 5, 10⟩ ⟨2011, 7, 31⟩ = .nichtGeregelt ∧
+    vorschlagNachBoersenverlust262_27 true false ⟨2011, 5, 10⟩ ⟨2011, 8, 1⟩ = .besteht := by decide
+
+/-- Halbsatz 2 schließt eine Vorschlagspflicht nie aus; er widerspricht also Halbsatz 1 nicht. -/
+theorem boersenverlust_262_nie_ausgeschlossen (b a : Bool) (v h : Datum) :
+    vorschlagNachBoersenverlust262_27 b a v h ≠ .ausgeschlossen := by
+  unfold vorschlagNachBoersenverlust262_27
+  split <;> (try split) <;> simp
+
+/-- Abs 38 und 48: eine Antwort nennt die anzuwendende Fassung. -/
+theorem anteilsgebot_262_grenzen :
+    anteilsgebot262 ⟨2017, 12, 31⟩ false false = .keine ∧ anteilsgebot262 ⟨2018, 1, 1⟩ false false = .fassung2017 ∧
+    anteilsgebot262 ⟨2026, 12, 31⟩ false false = .fassung2017 ∧ anteilsgebot262 ⟨2027, 1, 1⟩ false false = .fassung2026 ∧
+    anteilsgebot262 ⟨2027, 1, 1⟩ true true = .fassung2026 ∧
+    anteilsgebot262 ⟨2020, 1, 1⟩ true false = .fassung2026 ∧ anteilsgebot262 ⟨2020, 1, 1⟩ true true = .fassung2017 ∧
+    anteilsgebot262 ⟨2016, 1, 1⟩ true false = .fassung2026 ∧ anteilsgebot262 ⟨2016, 1, 1⟩ true true = .fassung2017 ∧
+    anteilsgebot262 ⟨2016, 1, 1⟩ false true = .keine := by decide
 
 end AustrianLawLean.AktG.Inkrafttreten262

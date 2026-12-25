@@ -443,6 +443,7 @@ theorem frage_zwangsstrafe_vorstand :
     betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360000 = some .besteht ∧
     betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .klein 1 360001 = some .ausgeschlossen ∧
     betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 3 2160000 = some .besteht ∧
+    betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .ja .gross 2 360001 = some .ausgeschlossen ∧
     betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .nein .ja .klein 1 100 = some .ausgeschlossen ∧
     betrag258 ⟨2026, 3, 1⟩ false .vorstandsmitglied .p96Abs1 .ja .nein .klein 1 100 = some .ausgeschlossen := by
   decide

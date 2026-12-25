@@ -2,12 +2,13 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.GmbHG.Schlussbestimmungen121
+import AustrianLawLean.UGB.UeberwachungUebermittlungspflicht
 
 /-!
 # Aktiengesellschaft: Zwangsstrafen (§ 258 und § 271 Satz 2 AktG)
 
 Eine **Zwangsstrafe** ist eine Geldstrafe, mit der das Firmenbuchgericht (das Gericht, das das Firmenbuch, also das öffentliche Verzeichnis der
-Unternehmen, führt) zur Erfüllung einer Pflicht anhält. Sie soll die Pflicht durchsetzen, nicht vergangenes Verhalten bestrafen. Das Modul erfasst,
+Unternehmen, führt) zur Erfüllung einer Pflicht anhält. Sie dient dazu, die Pflicht durchzusetzen. Das Modul erfasst,
 für welche Pflichten § 258 gilt, wen die Strafe trifft, wie hoch sie sein darf, das Verfahren mit § 24 FBG (Firmenbuchgesetz), welche Fassung
 für welchen Verstoß gilt (§ 262 Abs 22, 32, 34, 41), welche Anmeldungen nicht erzwungen werden und den Verweis des § 271 Satz 2.
 
@@ -21,6 +22,7 @@ Zitate:
   * § 258 Abs 1 Satz 2: „§ 24 Abs. 2 bis 5 FBG ist anzuwenden.“
   * § 258 Abs 2: „Die Anmeldungen zum Firmenbuch nach den §§ 28, 45, 46, 148 Abs. 1, §§ 151, 155, 162, 176, 192 Abs. 4, §§ 215, 225 Abs. 1 erster Satz, § 233 Abs. 5, §§ 240, 248 werden nicht erzwungen.“
   * § 271 Satz 2: „Für Ordnungsstrafen nach dem Aktiengesetz festgesetzte Bestimmungen gelten sinngemäß für die Zwangsstrafen (§ 258).“
+  * § 262 Abs 15 Satz 1 (Auszug): „§ 251 und § 258 Abs. 1 in der Fassung des Aktienrechts-Änderungsgesetzes 2009, BGBl. I Nr. 71/2009, treten mit 1. August 2009 in Kraft.“
   * § 262 Abs 22: „§ 258 in der Fassung des Budgetbegleitgesetzes 2011, BGBl. I Nr. 111/2010, ist auf Verstöße gegen die in § 258 Abs. 1 genannten Pflichten anzuwenden, die nach dem 1. Jänner 2011 gesetzt werden.“
   * § 262 Abs 32 Satz 3: „§ 258 Abs. 1 in der nunmehrigen Fassung ist auf Sachverhalte anzuwenden, die sich nach dem 30. September 2014 ereignen.“
   * § 262 Abs 34 Satz 3: „§ 258 Abs. 1 ist auf Verstöße gegen die in § 258 Abs. 1 genannten Pflichten anzuwenden, die nach dem 19. Juli 2015 gesetzt werden oder fortdauern.“
@@ -38,8 +40,9 @@ Doppelbestrafung‘ und ‚§ 24 FBG Zwangsstrafe Aktiengesellschaft‘ in Recht
   »Für die Verhängung von Zwangsstrafen reicht bloße - auch leichte - Fahrlässigkeit aus.« Im Modell: `nurBeiVerschulden258`.
 * **OLG Graz 4R6/25x** (19. Februar 2025), zu § 258 Abs 1 mit § 104 Abs 1: Die Strafe erfordert Verschulden; wenn die Handlung auf keinen Fall
   gesetzt werden kann (dort: Niederschrift ohne abgehaltene Hauptversammlung), sind keine Zwangsmittel anzuwenden (mit Verweis auf 6 Ob 33/08h).
-  Im Modell: Eingaben `verschulden` und `moeglich`. Dieselbe Entscheidung erzwingt die Einreichung der Niederschrift (§ 120 Abs 4) nach § 24 FBG;
-  § 120 Abs 4 steht nicht in der Liste des § 258 Abs 1 (`anzuhalten258` antwortet dort ‚nicht geregelt‘).
+  Im Modell: Eingaben `verschulden` und `moeglich`. Der Spruch hebt die Zwangsstrafe zum Hauptversammlungsprotokoll ersatzlos auf und stellt das Verfahren
+  ein. Die Entscheidung hält die Einreichung der Niederschrift (§ 120 Abs 4) nur grundsätzlich für nach § 24 FBG erzwingbar; § 120 Abs 4 steht nicht in der
+  Liste des § 258 Abs 1 (`anzuhalten258` antwortet dort ‚nicht geregelt‘).
 * **OGH 6Ob130/11b** und **6Ob133/11v** (14. September 2011): Die Offenlegung nach § 277 UGB wird nach § 283 UGB erzwungen, nicht nach § 258 AktG
   und § 125 GmbHG (`zwangsstrafe258_und_283`).
 * **OGH 6Ob155/11d** (12. Jänner 2012): Die Zwangsstrafen nach § 258 Abs 1 mit § 118 Abs 1 werden im außerstreitigen Verfahren verhängt. Nicht
@@ -48,15 +51,21 @@ Doppelbestrafung‘ und ‚§ 24 FBG Zwangsstrafe Aktiengesellschaft‘ in Recht
 
 ## Spannungen
 
-### `fassung258`: zwei Zeitregeln nebeneinander
+### Zwangsstrafen setzen Verschulden und Möglichkeit voraus, was der Text nicht sagt
 
-§ 262 Abs 34 Satz 1 wendet § 258 Abs 1 der Fassung 2015 erstmalig auf Geschäftsjahre an, die nach dem 31. Dezember 2015 beginnen; Satz 3 auf
-Verstöße, die nach dem 19. Juli 2015 gesetzt werden oder fortdauern. Gerechnet ist Satz 3 als die besondere Regel für Verstöße. Für die Fassung
-2019 gibt es nur das Inkrafttreten (Abs 41 Satz 7) ohne Anwendungsregel: gerechnet wird nach dem Tag des Verstoßes.
+**Art:** Ergänzung
 
-### `nurBeiVerschulden258`: nicht im Gesetzestext
+**Wortlaut:** § 258 Abs 1 Satz 1: „vom Gericht durch Zwangsstrafen bis zu 3 600 Euro anzuhalten“ (`NOR40216760`); Verschulden und Unmöglichkeit nennt der Satz nicht.
 
-§ 258 und § 24 Abs 2 bis 5 FBG sagen nichts von Verschulden oder Unmöglichkeit; die Rechtsprechung verlangt beides.
+**Rechtsprechung:** OGH RS0123571 (6Ob33/08h): »Für die Verhängung von Zwangsstrafen reicht bloße - auch leichte - Fahrlässigkeit aus.«
+
+**Modell:** folgt der Rechtsprechung (`nurBeiVerschulden258`): ohne Verschulden oder bei Unmöglichkeit keine Strafe.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 262 Abs 34 Satz 1 wendet § 258 Abs 1 der Fassung 2015 erstmalig auf Geschäftsjahre an, die nach dem 31. Dezember 2015 beginnen; Satz 3 auf Verstöße, die
+  nach dem 19. Juli 2015 gesetzt werden oder fortdauern. Gerechnet ist Satz 3 als die besondere Regel für Verstöße. Für die Fassung 2019 gibt es nur das
+  Inkrafttreten (Abs 41 Satz 7) ohne Anwendungsregel: gerechnet wird nach dem Tag des Verstoßes (`fassung258`).
 
 ## Befunde
 
@@ -73,7 +82,10 @@ Verstöße, die nach dem 19. Juli 2015 gesetzt werden oder fortdauern. Gerechnet
 ## Nicht modelliert
 
 * Die Zuständigkeit und das Außerstreitverfahren selbst, Rechtsmittel, Zustellung, Vollstreckung im Einzelnen.
-* Verstöße am 1. Jänner 2011 und davor (keine angeordnete Fassung, `none`).
+* Verstöße vor dem 1. August 2009 (keine gelesene Fassung, `none`).
+* Rechtsfolgen für Verstöße vom 1. August 2009 bis 1. Jänner 2011: Die Fassung 2009 verweist auf § 283 Abs 2 bis 4 UGB in der damaligen Fassung, nicht auf
+  § 24 FBG; `betrag258` und die übrigen Folgen geben dort `none`.
+* Die Übergangsregeln des § 262 Abs 11, 12 und 15, soweit sie § 258 vor August 2009 betrafen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -149,7 +161,9 @@ def kundmachung63_2019 : Datum := ⟨2019, 7, 23⟩
     * Sonst bei einem Verstoß nach dem 19. Juli 2015 oder einem, der danach fortdauerte: BGBl I 22/2015 (Abs 34 Satz 3).
     * Sonst nach dem 30. September 2014: Budgetbegleitgesetz 2014 (Abs 32 Satz 3).
     * Sonst nach dem 1. Jänner 2011: Budgetbegleitgesetz 2011 (Abs 22).
-    * Am 1. Jänner 2011 und davor ordnet § 262 keine Fassung an (`none`).
+    * Sonst ab dem 1. August 2009: die Fassung des Aktienrechts-Änderungsgesetzes 2009 (Abs 15 Satz 1, `NOR40109417`).
+    * Vor dem 1. August 2009: `none`.
+    * @key p262/abs15/satz1
     * @key p262/abs22
     * @key p262/abs32/satz3
     * @key p262/abs34/satz3
@@ -159,6 +173,7 @@ def fassung258 (verstoss : Datum) (dauertNach19Juli2015 : Bool) : Option Fassung
   else if Datum.lt ⟨2015, 7, 19⟩ verstoss || dauertNach19Juli2015 then some .raeg2014
   else if Datum.lt ⟨2014, 9, 30⟩ verstoss then some .bbg2014
   else if Datum.lt ⟨2011, 1, 1⟩ verstoss then some .bbg2011
+  else if Datum.le ⟨2009, 8, 1⟩ verstoss then some .aktraeg2009
   else none
 
 /-! ## Wer und wofür (§ 258 Abs 1 Satz 1) -/
@@ -172,12 +187,13 @@ def anzuhalten258 (verstoss : Datum) (dauertNach19Juli2015 : Bool) (o : Organ258
   (fassung258 verstoss dauertNach19Juli2015).map (fun f =>
     if genannt258 f p && decide (o ≠ .aufsichtsratsmitglied) then .besteht else .nichtGeregelt)
 
-/-- Nur wenn die Pflicht nach § 258 Abs 1 erzwingbar ist, gelten die Folgen; sonst ‚nicht geregelt‘. -/
+/-- Nur wenn die Pflicht nach § 258 Abs 1 erzwingbar ist, gelten die Folgen; sonst ‚nicht geregelt‘. Die Folgen rechnen § 24 Abs 2 bis 5 FBG; die
+    Fassung 2009 verweist stattdessen auf § 283 UGB, deshalb dort `none`. -/
 def wennAngehalten258 (verstoss : Datum) (dauertNach19Juli2015 : Bool) (o : Organ258) (p : Pflicht258) (folge : Option Ausgang) :
     Option Ausgang :=
   match anzuhalten258 verstoss dauertNach19Juli2015 o p with
   | none => none
-  | some .besteht => folge
+  | some .besteht => if fassung258 verstoss dauertNach19Juli2015 = some .aktraeg2009 then none else folge
   | some _ => some .nichtGeregelt
 
 /-! ## Verschulden und Unmöglichkeit (Rechtsprechung zu § 24 FBG) -/
@@ -255,13 +271,16 @@ def erzwungen258 (tag : Datum) (a : Anmeldung258) : Option Ausgang :=
 
 /-! ## Verweise (§ 271 Satz 2) -/
 
-/-- **§ 271 Satz 2:** Gelten Bestimmungen, die für Ordnungsstrafen nach dem Aktiengesetz festgesetzt wurden, sinngemäß für die Zwangsstrafen des § 258?
-    `fuerOrdnungsstrafenNachAktG`: die Bestimmung wurde für diese Ordnungsstrafen festgesetzt. Sonst ‚nicht geregelt‘. Ab dem 1. August 2009 (geltende
-    Fassung des § 271), davor `none`.
+/-- **§ 271 Satz 2:** Gelten Bestimmungen, die für Ordnungsstrafen nach dem Aktiengesetz festgesetzt wurden, sinngemäß für die Zwangsstrafe wegen dieser
+    Pflicht? Nur für Zwangsstrafen des § 258 (`anzuhalten258`); `fuerOrdnungsstrafenNachAktG`: die Bestimmung wurde für diese Ordnungsstrafen festgesetzt.
+    Sonst ‚nicht geregelt‘. Ab dem 1. August 2009, davor `none`.
     * @key p271/t1/satz2 -/
-def ordnungsstrafenRegel271 (tag : Datum) (fuerOrdnungsstrafenNachAktG : Bool) : Option Ausgang :=
-  if Datum.lt tag ⟨2009, 8, 1⟩ then none
-  else some (if fuerOrdnungsstrafenNachAktG then .besteht else .nichtGeregelt)
+def ordnungsstrafenRegel271 (verstoss : Datum) (dauertNach19Juli2015 : Bool) (o : Organ258) (p : Pflicht258)
+    (fuerOrdnungsstrafenNachAktG : Bool) : Option Ausgang :=
+  match anzuhalten258 verstoss dauertNach19Juli2015 o p with
+  | none => none
+  | some .besteht => some (if fuerOrdnungsstrafenNachAktG then .besteht else .nichtGeregelt)
+  | some _ => some .nichtGeregelt
 
 /-! ## Sätze -/
 
@@ -277,14 +296,15 @@ theorem genannt258_beispiele :
 
 /-- Grenztage aller vier Übergangsregeln (§ 262 Abs 22, 32, 34 und 41). -/
 theorem fassung258_grenztage :
-    fassung258 ⟨2011, 1, 1⟩ false = none ∧ fassung258 ⟨2011, 1, 2⟩ false = some .bbg2011 ∧
+    fassung258 ⟨2009, 7, 31⟩ false = none ∧ fassung258 ⟨2009, 8, 1⟩ false = some .aktraeg2009 ∧
+    fassung258 ⟨2011, 1, 1⟩ false = some .aktraeg2009 ∧ fassung258 ⟨2011, 1, 2⟩ false = some .bbg2011 ∧
     fassung258 ⟨2014, 9, 30⟩ false = some .bbg2011 ∧ fassung258 ⟨2014, 10, 1⟩ false = some .bbg2014 ∧
     fassung258 ⟨2015, 7, 19⟩ false = some .bbg2014 ∧ fassung258 ⟨2015, 7, 20⟩ false = some .raeg2014 ∧
     fassung258 ⟨2010, 3, 1⟩ true = some .raeg2014 ∧ fassung258 ⟨2015, 7, 19⟩ true = some .raeg2014 ∧
     fassung258 ⟨2019, 7, 23⟩ false = some .raeg2014 ∧ fassung258 ⟨2019, 7, 24⟩ false = some .aktraeg2019 ∧
     fassung258 ⟨2019, 7, 24⟩ true = some .aktraeg2019 := by decide
 
-/-- Vorstand und Abwickler ja, Aufsichtsrat nie, auch nicht für genannte Pflichten; ohne angeordnete Fassung keine Antwort. -/
+/-- Vorstand und Abwickler ja, Aufsichtsrat nie, auch nicht für genannte Pflichten; vor August 2009 keine Antwort. -/
 theorem anzuhalten258_beispiele :
     anzuhalten258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p96Abs1 = some .besteht ∧
     anzuhalten258 ⟨2024, 3, 1⟩ false .abwickler .p211Abs2 = some .besteht ∧
@@ -293,7 +313,8 @@ theorem anzuhalten258_beispiele :
     anzuhalten258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p78Abs1 = some .nichtGeregelt ∧
     anzuhalten258 ⟨2018, 3, 1⟩ false .vorstandsmitglied .p95aAbs5 = some .nichtGeregelt ∧
     anzuhalten258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p95aAbs5 = some .besteht ∧
-    anzuhalten258 ⟨2010, 3, 1⟩ false .vorstandsmitglied .p96Abs1 = none := by decide
+    anzuhalten258 ⟨2010, 3, 1⟩ false .vorstandsmitglied .p96Abs1 = some .besteht ∧
+    anzuhalten258 ⟨2009, 7, 31⟩ false .vorstandsmitglied .p96Abs1 = none := by decide
 
 /-- Höchstbetrag 3 600 Euro je Strafe, ab der dritten bei mittelgroßen das Dreifache, bei großen das Sechsfache; ohne Tatbestand keine Strafe nach § 258. -/
 theorem betrag258_grenzen :
@@ -307,7 +328,10 @@ theorem betrag258_grenzen :
     betrag258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 1 = some .besteht ∧
     betrag258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p81 .ja .ja .klein 0 100 = none ∧
     betrag258 ⟨2024, 3, 1⟩ false .aufsichtsratsmitglied .p81 .ja .ja .klein 1 100 = some .nichtGeregelt ∧
-    betrag258 ⟨2010, 3, 1⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 100 = none := by decide
+    betrag258 ⟨2010, 3, 1⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 100 = none ∧
+    betrag258 ⟨2009, 7, 31⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 100 = none ∧
+    betrag258 ⟨2011, 1, 1⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 100 = none ∧
+    betrag258 ⟨2011, 1, 2⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 100 = some .besteht := by decide
 
 /-- § 24 FBG über § 258: Strafverfügung nur bei naheliegendem Verstoß, Veröffentlichung ab der dritten Strafe, Vollstreckung jedenfalls; ohne Tatbestand nichts davon. -/
 theorem verfahren258_beispiele :
@@ -339,15 +363,20 @@ theorem erzwungen258_beispiele :
     erzwungen258 ⟨2026, 1, 1⟩ .p148Abs2 = some .nichtGeregelt ∧ erzwungen258 ⟨2026, 1, 1⟩ .p225Abs1Satz2 = some .nichtGeregelt ∧
     erzwungen258 ⟨2009, 8, 1⟩ .p28 = some .ausgeschlossen ∧ erzwungen258 ⟨2009, 7, 31⟩ .p28 = none := by decide
 
-/-- § 271 Satz 2: nur für Ordnungsstrafen-Bestimmungen nach dem AktG; Grenztag. -/
+/-- § 271 Satz 2: nur für Zwangsstrafen nach § 258 und Ordnungsstrafen-Bestimmungen nach dem AktG; Grenztag. -/
 theorem ordnungsstrafen271_beispiele :
-    ordnungsstrafenRegel271 ⟨2026, 1, 1⟩ true = some .besteht ∧ ordnungsstrafenRegel271 ⟨2026, 1, 1⟩ false = some .nichtGeregelt ∧
-    ordnungsstrafenRegel271 ⟨2009, 8, 1⟩ true = some .besteht ∧ ordnungsstrafenRegel271 ⟨2009, 7, 31⟩ true = none := by decide
+    ordnungsstrafenRegel271 ⟨2026, 1, 1⟩ false .vorstandsmitglied .p81 true = some .besteht ∧
+    ordnungsstrafenRegel271 ⟨2026, 1, 1⟩ false .vorstandsmitglied .p81 false = some .nichtGeregelt ∧
+    ordnungsstrafenRegel271 ⟨2026, 1, 1⟩ false .aufsichtsratsmitglied .p81 true = some .nichtGeregelt ∧
+    ordnungsstrafenRegel271 ⟨2009, 8, 1⟩ false .vorstandsmitglied .p81 true = some .besteht ∧
+    ordnungsstrafenRegel271 ⟨2009, 7, 31⟩ false .vorstandsmitglied .p81 true = none := by decide
 
-/-- Unterschied zu § 283 UGB: § 258 kennt keine Untergrenze (1 Cent ist zulässig), § 283 Abs 1 UGB verlangt wenigstens 700 Euro, und die Offenlegung nach
-    § 277 UGB steht nicht in der Liste. -/
+/-- Unterschied zu § 283 UGB: § 258 kennt keine Untergrenze (1 Cent ist zulässig), § 283 Abs 1 UGB verlangt wenigstens 700 Euro
+    (`UGB.UeberwachungUebermittlungspflicht.ordentlichZulaessig`), und die Offenlegung nach § 277 UGB steht nicht in der Liste des § 258. -/
 theorem zwangsstrafe258_und_283 :
-    betrag258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p81 .ja .ja .gross 1 1 = some .besteht ∧
+    betrag258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .p81 .ja .ja .klein 1 1 = some .besteht ∧
+    UGB.UeberwachungUebermittlungspflicht.ordentlichZulaessig .klein 1 false = false ∧
+    UGB.UeberwachungUebermittlungspflicht.ordentlichZulaessig .klein 70000 false = true ∧
     anzuhalten258 ⟨2024, 3, 1⟩ false .vorstandsmitglied .ugb277Abs1 = some .nichtGeregelt := by decide
 
 /-- Ohne Verschulden oder bei Unmöglichkeit keine Strafe, offen bleibt offen; ohne Tatbestand ändert sich nichts. -/
