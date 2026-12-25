@@ -16,7 +16,7 @@ zuzuführen.“
 
 * **Vier Gruppen in fester Reihenfolge:** Ehegattin bzw. Ehegatte und eingetragene Partnerin bzw. eingetragener Partner (eine
   Gruppe), volljährige Kinder, Eltern, sonstige nahestehende Person im Haushalt. Jede Gruppe geht der folgenden vor; innerhalb
-  einer Gruppe gilt: Die volljährigen Kinder sind „dem Alter nach“ gereiht, das Modell bildet diese Reihung nicht ab; für die
+  einer Gruppe gilt: Die volljährigen Kinder sind „dem Alter nach“ gereiht (`aeltestesKind`); für die
   Eltern und die Haushaltsperson sagt der Wortlaut nichts zur Reihung innerhalb der Gruppe.
 * **Eltern und Haushaltsperson als eigene Stufen (Lesart):** Der Wortlaut verbindet beide mit „bzw.“ („den Eltern der/des
   Verstorbenen bzw. einer sonstigen … Person“). Das Modell liest „in dieser Reihenfolge“ so, dass die Haushaltsperson nach den
@@ -80,6 +80,13 @@ inductive Bestimmung where
 /-- Die Reihenfolge des § 17 Abs 1 („in dieser Reihenfolge“). -/
 def rangfolge : List Gruppe :=
   [.ehegatteOderPartner, .volljaehrigeKinder, .eltern, .haushaltsgemeinschaft]
+
+/-- § 17 Abs 1: Die volljährigen Kinder kommen „dem Alter nach“; das älteste geht vor. `alterTage`: Alter in Tagen. -/
+def aeltestesKind (alterTage : List Nat) : Option Nat := alterTage.max?
+
+/-- § 17 Abs 1: Unter mehreren Kindern geht das an Jahren älteste vor. -/
+theorem stmk_das_aelteste_kind :
+    aeltestesKind [9000, 12000, 11000] = some 12000 ∧ aeltestesKind [] = none := by decide
 
 /-- Die erste vorhandene Gruppe in der Reihenfolge (`none`, wenn keine vorhanden ist). -/
 def ersteVorhandene (vorhanden : Gruppe → Bool) : Option Gruppe :=

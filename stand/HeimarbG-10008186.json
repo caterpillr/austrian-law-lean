@@ -150,6 +150,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/HeimarbG/Nachweise.lean",
         "AustrianLawLean/HeimarbG/Pflichten.lean"
       ]
     },
@@ -176,6 +177,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/HeimarbG/Ausgabe.lean",
         "AustrianLawLean/HeimarbG/Pflichten.lean"
       ]
     },
@@ -260,6 +262,271 @@
       "dateien": [
         "AustrianLawLean/HeimarbG/Aufloesung.lean"
       ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40264540",
+      "hash": "sha256:fa200f8f0617977b013eb3a82c883062d985eead36d44021f19f06253c9a4cec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Nachweise.lean"
+      ],
+      "historisch": [
+        "NOR40260826",
+        "NOR12094744",
+        "NOR40192248"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40108507",
+      "hash": "sha256:ef95f8868670ac0003cf461a9ef69e74f3e4a5c4d82536d808ea6d95509baa7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Nachweise.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40181303",
+      "hash": "sha256:b392f5c33aa5e3b4aebf4fde5bf0cfa467845612dfc83299ddea4405cdda8d88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Nachweise.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40108513",
+      "hash": "sha256:ae2acd9ff384b990b104a71c0e5227ae63d4fcc8ff8af2b1bc997e4e9d73738e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Ausgabe.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40108515",
+      "hash": "sha256:81a82109e471c843a54f86384e99779fafd324b853da13ae9f265d17aafab20a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Ausgabe.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40181309",
+      "hash": "sha256:44978016ce44097ebec18854f272abac3a6ad99501cd06d76a18d9cd656d8ed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Ausgabe.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40108532",
+      "hash": "sha256:4fc4a6685c33be597317d13cdcbad937d0504dd1f86c7ce686136ac7d8591015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40181305",
+      "hash": "sha256:0a135a9bc3a7a14dad8fa0670fc9454e5189993b12f9ede85cfc3f9aafa8c1fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40108538",
+      "hash": "sha256:9120f1df6bcdd5ce2d26e4ec258da2d0426c0856861cfaf9eca660b7fdb3430a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40108539",
+      "hash": "sha256:58698d43ce4c30cfb390c9202cc6a7cb0c8ce6a883551c50f6cc492d2a74ec44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12094799",
+      "hash": "sha256:2c22d59cf1ae69c9ea8df2d4b0a6b664c1a19025a93937cc33b93f8944f6efe4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40108546",
+      "hash": "sha256:001eae59ddb31a166e511c3870e87dff26281d40fb7ec77fb184498c9ea7436d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40108547",
+      "hash": "sha256:f384b8a01de080f804a4f81e2cf6a49b58220372729e017ef9ce841e0fe1c829",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40108548",
+      "hash": "sha256:e32a5e1ed1f699fee90715d9f4dbc14563141bb1d2b32dcba3e6aeec38d0b374",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40108549",
+      "hash": "sha256:1d716a73df58aaf5d0ad68f5c8e38a7b0667d395fd6c6c8a1a7d39b7dd7f8e42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40181306",
+      "hash": "sha256:633fcf32b7288a276dfc510764fccf7beb42e0a6ee6704ad128804f51fb6c7cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12094789",
+      "hash": "sha256:09699d3e5701de678bf15f4b5491af9d24236ca724834d3385bd8d272ec83757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40181307",
+      "hash": "sha256:7b9e633e39a49087234e54fc568ed3e2f0ff091fe654d7bf1c13a105246843d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12094791",
+      "hash": "sha256:dfe9ac42b180ba3f161fbdd76af7bf7342113d9a0103a1d4e1cf60a6fa3aedb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40260827",
+      "hash": "sha256:8ae2182197d8c448b410a20d04c0927b9add9642905b94156fc672c291fc3a50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Nachweise.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -268,9 +535,13 @@
       "norm": "HeimarbG",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/HeimarbG/Ausgabe.lean",
         "AustrianLawLean/HeimarbG/Entgelt.lean",
-        "AustrianLawLean/HeimarbG/Urlaub.lean",
-        "AustrianLawLean/HeimarbG/Pflichten.lean"
+        "AustrianLawLean/HeimarbG/Gesamtvertrag.lean",
+        "AustrianLawLean/HeimarbG/Nachweise.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean",
+        "AustrianLawLean/HeimarbG/Tarif.lean",
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
       ]
     },
     {

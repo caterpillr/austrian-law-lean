@@ -191,6 +191,36 @@
       "historisch": [
         "LVB40005489"
       ]
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40005450",
+      "hash": "sha256:429a161af6e9d3e7d176dc32cbdb99a31a5b15752f4afe9b6df9db6f617b1e43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 2 und 6: Bestimmungsrecht und Reihenfolge"
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40005467",
+      "hash": "sha256:0daa50a6ee21c2cddb24b36ecef4df62c7d83be22da3c010fa7c8aaf1b92cb9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Bestimmung.lean"
+      ],
+      "notiz": "Abs 7: Urne außerhalb eines Friedhofes"
     }
   ]
 }

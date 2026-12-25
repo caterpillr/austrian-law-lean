@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20007539",
+  "indizes": [
+    "50/02 Sonstiges Gewerberecht"
+  ],
+  "normen": [
+    {
+      "kurz": "DLG",
+      "gesetzesnummer": "20007539",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40202675",
+      "hash": "sha256:49807618ceb52e1ebde7d86667831177bea1a11b764903c84ef87379f4426757",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-25",
+      "dateien": [
+        "AustrianLawLean/MTDG/Anerkennung.lean"
+      ]
+    }
+  ]
+}
