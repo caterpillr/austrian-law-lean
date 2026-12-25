@@ -5,9 +5,8 @@ import AustrianLawLean.SchFG.Zulassung
 /-!
 # Befähigungszeugnisse: Pflicht, Weitergeltung alter Ausweise, Entziehung, Prüfung (Schifffahrtsgesetz 1997, §§ 117, 119, 121, 126, 134 und 156 SchFG)
 
-Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer 10012703), Stand 25. Dezember 2026. § 117
-`NOR40270561` (gültig ab 24. Juli 2025); § 119 `NOR40240197`, § 121 `NOR40240199`, § 126 `NOR40240204`, § 134 `NOR40240212`,
-§ 156 `NOR40240241` (ab 17. Jänner 2022). CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes (RIS).
+Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer `10012703`), Stand 25. Dezember 2026. § 117 (`NOR40270561`) (gültig ab 24. Juli 2025); § 119 (`NOR40240197`), § 121 (`NOR40240199`), § 126 (`NOR40240204`), § 134 (`NOR40240212`),
+§ 156 (`NOR40240241`) (ab 17. Jänner 2022). CC BY 4.0, Quelle: Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):
 * **§ 117 Abs 2 Z 1 und 2:** „Fahrzeuge mit einer Länge von 20 m oder mehr;“, „Fahrzeuge, deren Produkt aus Länge, Breite

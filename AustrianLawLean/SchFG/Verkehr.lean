@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Eignung, Alkohol und Besatzung an Bord (Schifffahrtsgesetz 1997, §§ 5, 6 und 125 Abs 2 SchFG)
 
-Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer 10012703), Stand 25. Dezember 2026. § 5 `NOR40240172`
-und § 6 `NOR40240173` (beide gültig ab 17. Jänner 2022), § 125 `NOR40240203` (gültig ab 17. Jänner 2022). CC BY 4.0, Quelle:
+Fassung: RIS, Gesamtfassung des Schifffahrtsgesetzes (Gesetzesnummer `10012703`), Stand 25. Dezember 2026. § 5 (`NOR40240172`)
+und § 6 (`NOR40240173`) (beide gültig ab 17. Jänner 2022), § 125 (`NOR40240203`) (gültig ab 17. Jänner 2022). CC BY 4.0, Quelle:
 Rechtsinformationssystem des Bundes (RIS).
 
 Zitate (Wortlaut RIS):
