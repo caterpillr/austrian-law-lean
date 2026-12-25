@@ -19,6 +19,34 @@
         "AustrianLawLean/NOeStrG/Bauabstand.lean",
         "AustrianLawLean/Fragen/StrassenRest.lean"
       ]
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40007537",
+      "hash": "sha256:be8d8092e90699302d7c9a90db7b883cd0f9806f0ac825e20888bf158c9902ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Enteignung.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LNO40007538",
+      "hash": "sha256:10c46369c6a5d7d831423a53afcae5e0d62eb0b9555517b34371cccb272f860f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Enteignung.lean"
+      ],
+      "land": "Niederösterreich"
     }
   ]
 }

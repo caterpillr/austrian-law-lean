@@ -88,6 +88,93 @@
         "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40011832",
+      "hash": "sha256:697a87cf76255eac77730def58844614c37a39c9495ec139a6ca4eb0e57b3257",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40011833",
+      "hash": "sha256:2f5d86eaea4a8f2863919434392f1bb899dd9868c6773e45981698c5bef5b4b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LKT40011851",
+      "hash": "sha256:6c1d1b1bf30432512758c67885c4da6f103f4491afd8eddba662225b96eba8ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Rueckzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LKT40011852",
+      "hash": "sha256:9eb9606a8ad160e76134c205258d55a7348fa70b8b55060b882288b803f9da0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Rueckzahlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LKT40019922",
+      "hash": "sha256:59c466a194acd9cd45252057f75e7c72b77664f3fb91a0188eb9717317d0b3ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Rueckzahlung.lean"
+      ],
+      "historisch": [
+        "LKT40011866"
+      ]
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LKT40019637",
+      "hash": "sha256:26a39c4076976b83ff4775de8933f983e8e854cadca63d5af3622d61958c64d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Kuendigung.lean"
+      ]
     }
   ]
 }
