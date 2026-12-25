@@ -245,7 +245,8 @@ inductive Ergebnis where
   /-- § 61 Abs 1 erfasst den Fall nicht (Dauer unter der Schutzfrist). -/
   | nichtGeregelt
   /-- Rechtsunwirksam nach § 60 Abs 4 (fehlende Schriftform, fehlende Grundangabe, oder der Grund liegt nicht vor), aber
-  nach § 61 Abs 3 wirksam, wenn sie nicht binnen eines Monats nach Zugang bei Gericht angefochten wird. -/
+  nach § 61 Abs 3 wirksam, wenn sie nicht binnen eines Monats nach Zugang bei Gericht angefochten wird. Das ist nur
+  die Folge nach diesem Gesetz; greift `besondererSchutz`, kann die Kündigung aus jenem Grund auch ohne Anfechtung unwirksam sein. -/
   | anfechtbar
   /-- Die Kündigung wirkt, weil Form, Angabe und Grund vorliegen und kein besonderer Kündigungsschutz greift. Annahme: Der Dienstgeber hat
   nicht unbegründet zugewartet (Verwirkung, siehe Kopf). -/
