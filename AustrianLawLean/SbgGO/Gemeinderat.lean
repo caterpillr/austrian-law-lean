@@ -9,7 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 Das Gesetz nennt das Gemeindeorgan „Gemeindevertretung“, nicht „Gemeinderat“. Das Modul folgt dem Gesetz.
 
 Quelle: RIS, Salzburger Gemeindeordnung 2019, Gesetzesnummer 20001240, Fassung vom 21. Dezember 2026, CC BY 4.0.
-Die Bestimmungen (Dokumentnummern `LSB…`):
+Die Bestimmungen (Dokumentnummern `LSB…`). § 30 gilt seit dem 23. Dezember 2026 in der Fassung `LSB40032154`; die hier
+wiedergegebenen Stellen (Abs 1, 3 Z 1 und 4) lauten darin wie in der früheren Fassung `LSB40023445` (Stand 25. Dezember 2026):
 
 * **§ 30 Abs 1** (`LSB40023445`): die Bürgermeisterin oder der Bürgermeister muss die Gemeindevertretung „unverzüglich, spätestens
   jedoch für einen Tag in den nächsten zwei Wochen einberufen, wenn es unter Angabe des begehrten Verhandlungsgegenstandes von
