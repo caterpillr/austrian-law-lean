@@ -45,12 +45,12 @@ kennt deshalb keine Eingabe zum Verschulden.
   Kinderabsetzbetrag (§ 33 Abs 3 EStG 1988), die Haftung nach § 26 Abs 3 dem Verfahren nach (BAO § 224).
 * Der Ermessensmaßstab der Anrechnung nach § 26 Abs 2 („können“): Die Funktion rechnet die Anrechnung, wenn sie vorgenommen
   wird.
-* Eine Mindestdauer der Meldung bei Änderungen von Name und Anschrift ist nicht gesondert geregelt; Folgen einer versäumten
+* Folgen einer versäumten
   Meldung (§ 29: Verwaltungsübertretung) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 25, 26 FLAG 1967: Meldefrist, Rückforderung, Anrechnung, Haftung | `rueckzahlung_nie_negativ`, `anrechnung_nie_mehr`
+-- Modultabelle: §§ 25, 26 FLAG 1967: Meldefrist, Rückforderung, Anrechnung, Haftung | `rueckzahlung_hoechstens_bezogen`, `anrechnung_nie_mehr`
 
 namespace AustrianLawLean.FLAG.Rueckforderung
 
@@ -95,7 +95,7 @@ def absehen (unbillig : Wertung) : Wertung :=
   | _ => .offen
 
 /-- Die Rückzahlung ist nie höher als das Bezogene. -/
-theorem rueckzahlung_nie_negativ (s : Datum) (bezogen zustehend r : Nat)
+theorem rueckzahlung_hoechstens_bezogen (s : Datum) (bezogen zustehend r : Nat)
     (h : rueckzahlungCent s bezogen zustehend = some r) : r ≤ bezogen := by
   unfold rueckzahlungCent at h
   split at h
@@ -110,7 +110,7 @@ theorem anrechnung_nie_mehr (offen faellig : Nat) :
 
 example : rueckzahlungCent ⟨2026, 1, 1⟩ 240480 0 = some 240480 ∧ rueckzahlungCent ⟨2026, 1, 1⟩ 100 250 = some 0 ∧
     rueckzahlungCent ⟨2020, 6, 1⟩ 100 0 = none ∧ rueckzahlungCent ⟨2020, 7, 1⟩ 100 0 = some 100 := by decide
-example : (140480 : Nat) ≤ 240480 := rueckzahlung_nie_negativ ⟨2026, 1, 1⟩ 240480 100000 140480 (by decide)
+example : (140480 : Nat) ≤ 240480 := rueckzahlung_hoechstens_bezogen ⟨2026, 1, 1⟩ 240480 100000 140480 (by decide)
 example : anrechnung 30000 20040 = (0, 9960) ∧ anrechnung 10000 20040 = (10040, 0) := by decide
 example : 20040 - (anrechnung 30000 20040).1 + (anrechnung 30000 20040).2 = 30000 := anrechnung_nie_mehr _ _
 example : anderElternteilHaftet true true = true ∧ anderElternteilHaftet true false = false ∧

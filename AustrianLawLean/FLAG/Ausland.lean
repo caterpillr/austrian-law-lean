@@ -40,8 +40,11 @@ geltende Wortlaut, frühere Fassungen nicht gelesen.
 Abgefragt: `ris.py judikatur "FamLAG 1967 §4 Abs2" --gericht Vwgh` (15 Treffer, 10 gezeigt).
 **VwGH Ra 2021/15/0067, 6. 4. 2022** (`ECLI:AT:VWGH:2022:RA2021150067.L01`): Bei einer vergleichbaren ausländischen Beihilfe
 besteht kein Anspruch auf Familienbeihilfe (Abs 1) oder nur ein verminderter im Ausmaß einer Ausgleichszahlung
-(Unterschiedsbetrag, Abs 2 bis 7). Zum Unionsrecht liegen Erkenntnisse vor (etwa VwGH 2009/15/0205, 23. 2. 2010, mit EuGH
-C-363/08, Slanina); die Koordinierung nach Unionsrecht ist nicht modelliert.
+(Unterschiedsbetrag, Abs 2 bis 7).
+**VwGH 2008/15/0002, 19. 3. 2008** (`ECLI:AT:VWGH:2008:2008150002.X02`): § 4 Abs 2 ordnet die Ausgleichszahlung für das
+Zusammentreffen mit einem Anspruch auf eine gleichartige ausländische Beihilfe an. Ohne einen solchen Anspruch (`auslandCent =
+none`) gibt `ausgleichszahlungCent` deshalb 0. Zum Unionsrecht liegen Erkenntnisse vor (etwa VwGH 2009/15/0205, 23. 2. 2010, mit EuGH
+C-363/08); die Koordinierung nach Unionsrecht ist nicht modelliert.
 
 ## Befunde
 
@@ -59,6 +62,9 @@ C-363/08, Slanina); die Koordinierung nach Unionsrecht ist nicht modelliert.
 * Unionsrecht (Verordnung (EG) 883/2004, EU- und EWR-Staaten), das § 4 und § 5 Abs 3 überlagert: Die Funktionen rechnen nur
   das FLAG.
 * Die Gleichstellung nach § 53 Abs 2 (Amtssitzabkommen), die Lage von Drittstaatsangehörigen mit Unionsrechten (§ 3).
+* Die Schweiz (Freizügigkeitsabkommen) und zwischenstaatliche Abkommen: `kindAusgeschlossen` gibt für den Aufenthalt dort `none`.
+* § 4 Abs 4 (die Ausgleichszahlung wird jährlich nach Ablauf des Kalenderjahres, oder nach Erlöschen des ausländischen
+  Anspruchs, über Antrag gewährt).
 * Die Umrechnung ausländischer Währungen (§ 4 Abs 5; die Beträge sind Eingaben in Cent), § 4 Abs 6 (Ausgleichszahlung als
   Familienbeihilfe), der Übergang auf die Kinder nach § 4 Abs 7 dem Grunde nach (nur die Teilung).
 * Frühere Fassungen der §§ 4 und 5.
@@ -82,40 +88,45 @@ inductive Staat where
 inductive Aufenthalt where
   | inland
   | ewrStaat
+  | schweiz
   | drittstaat
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 2 gilt in dieser Fassung ab 1. März 2023 (§ 55 Abs 60 FLAG). -/
 def abParagraf4 : Datum := ⟨2023, 3, 1⟩
 
-/-- § 4 Abs 1 und § 5 Abs 4: Wer Anspruch auf eine gleichartige ausländische Beihilfe hat, hat keine Familienbeihilfe.
+/-- § 4 Abs 1 und § 5 Abs 2 bis 4: Ist die Familienbeihilfe ausgeschlossen? Für den Aufenthalt in der Schweiz gibt das Modell
+    ohne anderen Ausschlussgrund keine Antwort (`none`). Der Aufenthalt in einem EWR-Staat steht dem Inland gleich.
 
     @key 10008220/p4/abs1
-    @key 10008220/p5/abs4/satz1 -/
-def familienbeihilfeAusgeschlossen (auslandsbeihilfe : Bool) : Bool := auslandsbeihilfe
-
-/-- § 5 Abs 2 bis 4: Die Ausschlussgründe auf Seite des Kindes.
-    Die Familienbeihilfe ist ausgeschlossen, wenn einer vorliegt.
-
     @key 10008220/p5/abs2
     @key 10008220/p5/abs3
     @key 10008220/p5/abs4
     @key 10008220/p53/abs1/satz2 -/
-def kindAusgeschlossen (unterhaltVomEhegattenZuLeisten : Bool) (aufenthalt : Aufenthalt) (auslandsbeihilfe : Bool) : Bool :=
-  unterhaltVomEhegattenZuLeisten || aufenthalt == .drittstaat || auslandsbeihilfe
+def kindAusgeschlossen (unterhaltVomEhegattenZuLeisten : Bool) (aufenthalt : Aufenthalt) (auslandsbeihilfe : Bool) :
+    Option Bool :=
+  if unterhaltVomEhegattenZuLeisten || auslandsbeihilfe then some true
+  else match aufenthalt with
+    | .drittstaat => some true
+    | .schweiz => none
+    | _ => some false
 
-/-- § 4 Abs 2 und 3: Die Ausgleichszahlung in Cent. `ausgeschlossen` heißt: nach § 4 Abs 1 oder § 5 Abs 3 ausgeschlossen.
-    `none`: vor dem 1. März 2023 oder weder österreichisch noch EWR.
+/-- § 4 Abs 2 und 3: Die Ausgleichszahlung in Cent. `ausgeschlossen` heißt: nach § 4 Abs 1, § 5 Abs 3 oder § 5 Abs 4 (auch wenn
+    die ausländische Beihilfe einer anderen Person zusteht) ausgeschlossen. `auslandCent`: die ausländische Beihilfe, `none`,
+    wenn weder die Person noch eine andere einen Anspruch darauf hat. Ergebnis `none`: vor dem 1. März 2023 oder weder österreichisch noch EWR.
 
     @key 10008220/p4/abs2
     @key 10008220/p4/abs3
     @key 10008220/p53/abs1/satz1 -/
-def ausgleichszahlungCent (stichtag : Datum) (staat : Staat) (ausgeschlossen : Bool) (inlandCent auslandCent : Nat) :
+def ausgleichszahlungCent (stichtag : Datum) (staat : Staat) (ausgeschlossen : Bool) (inlandCent : Nat) (auslandCent : Option Nat) :
     Option Nat :=
   if Datum.lt stichtag abParagraf4 || staat == .sonstiger then none
-  else some (if ausgeschlossen && decide (auslandCent < inlandCent) then inlandCent - auslandCent else 0)
+  else match auslandCent with
+    | none => some 0
+    | some a => some (if ausgeschlossen && decide (a < inlandCent) then inlandCent - a else 0)
 
-/-- § 4 Abs 7 Satz 2: Bei mehreren Kindern wird die Zahlung durch die Anzahl der Kinder geteilt. Das Gesetz regelt die Rundung
+/-- § 4 Abs 7 Satz 2: Stirbt der Anspruchsberechtigte vor der rechtzeitigen Geltendmachung, geht der Anspruch auf die Kinder über;
+    bei mehreren Kindern wird die Zahlung durch die Anzahl der Kinder geteilt. Das Gesetz regelt die Rundung
     nicht; bei einem Rest ist das Ergebnis `none`.
 
     @key 10008220/p4/abs7/satz2 -/
@@ -124,7 +135,7 @@ def anteilCent (betrag kinder : Nat) : Option Nat :=
 
 /-- Ausländische Beihilfe und Ausgleichszahlung zusammen erreichen mindestens die inländische Familienbeihilfe. -/
 theorem summe_nie_weniger (s : Datum) (inland ausland : Nat) (hs : Datum.lt s abParagraf4 = false) :
-    ∃ a, ausgleichszahlungCent s .oesterreich true inland ausland = some a ∧ inland ≤ ausland + a := by
+    ∃ a, ausgleichszahlungCent s .oesterreich true inland (some ausland) = some a ∧ inland ≤ ausland + a := by
   refine ⟨if decide (ausland < inland) = true then inland - ausland else 0, ?_, ?_⟩
   · simp [ausgleichszahlungCent, hs]
   · split
@@ -133,17 +144,17 @@ theorem summe_nie_weniger (s : Datum) (inland ausland : Nat) (hs : Datum.lt s ab
 
 /-- Ist die ausländische Beihilfe mindestens gleich hoch, gibt es keine Ausgleichszahlung. -/
 theorem gleiche_hoehe_nichts (s : Datum) (inland ausland : Nat) (hs : Datum.lt s abParagraf4 = false)
-    (h : inland ≤ ausland) : ausgleichszahlungCent s .oesterreich true inland ausland = some 0 := by
+    (h : inland ≤ ausland) : ausgleichszahlungCent s .oesterreich true inland (some ausland) = some 0 := by
   have : ¬ ausland < inland := by omega
   simp [ausgleichszahlungCent, hs, this]
 
 /-- Für andere als österreichische und EWR-Staatsbürger macht das Modell keine Aussage. -/
-theorem drittstaat_nicht_geregelt (s : Datum) (a : Bool) (i l : Nat) :
+theorem drittstaat_nicht_geregelt (s : Datum) (a : Bool) (i : Nat) (l : Option Nat) :
     ausgleichszahlungCent s .sonstiger a i l = none := by
   simp [ausgleichszahlungCent]
 
 /-- EWR-Bürger stehen Österreichern gleich (§ 53 Abs 1). -/
-theorem ewr_wie_oesterreich (s : Datum) (a : Bool) (i l : Nat) :
+theorem ewr_wie_oesterreich (s : Datum) (a : Bool) (i : Nat) (l : Option Nat) :
     ausgleichszahlungCent s .ewr a i l = ausgleichszahlungCent s .oesterreich a i l := by
   simp [ausgleichszahlungCent]
 
@@ -152,21 +163,23 @@ theorem ewr_aufenthalt_kein_ausschluss (u b : Bool) :
     kindAusgeschlossen u .ewrStaat b = kindAusgeschlossen u .inland b := by
   cases u <;> cases b <;> decide
 
-example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 15000 = some 5040 := by decide
-example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 20039 = some 1 := by decide
-example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 20040 = some 0 :=
+example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some 15000) = some 5040 := by decide
+example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some 20039) = some 1 := by decide
+example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 (some 20040) = some 0 :=
   gleiche_hoehe_nichts _ _ _ (by decide) (by decide)
-example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich false 20040 0 = some 0 := by decide
-example : ausgleichszahlungCent ⟨2023, 2, 28⟩ .oesterreich true 20040 0 = none := by decide
-example : ausgleichszahlungCent ⟨2023, 3, 1⟩ .oesterreich true 20040 0 = some 20040 := by decide
-example : ∃ a, ausgleichszahlungCent ⟨2026, 1, 1⟩ .oesterreich true 17180 5000 = some a ∧ 17180 ≤ 5000 + a :=
+example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich false 20040 (some 0) = some 0 := by decide
+/-- Ohne Anspruch auf eine ausländische Beihilfe keine Ausgleichszahlung. -/
+example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .oesterreich true 20040 none = some 0 := by decide
+example : ausgleichszahlungCent ⟨2023, 2, 28⟩ .oesterreich true 20040 (some 0) = none := by decide
+example : ausgleichszahlungCent ⟨2023, 3, 1⟩ .oesterreich true 20040 (some 0) = some 20040 := by decide
+example : ∃ a, ausgleichszahlungCent ⟨2026, 1, 1⟩ .oesterreich true 17180 (some 5000) = some a ∧ 17180 ≤ 5000 + a :=
   summe_nie_weniger _ _ _ (by decide)
 example : anteilCent 900 3 = some 300 ∧ anteilCent 1000 3 = none ∧ anteilCent 5 0 = none := by decide
-example : kindAusgeschlossen false .inland false = false ∧ kindAusgeschlossen true .inland false = true ∧
-    kindAusgeschlossen false .drittstaat false = true ∧ kindAusgeschlossen false .ewrStaat false = false ∧
-    kindAusgeschlossen false .inland true = true := by decide
-example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .sonstiger true 20040 0 = none ∧
-    ausgleichszahlungCent ⟨2026, 12, 25⟩ .ewr true 20040 15000 = some 5040 := by decide
-example : familienbeihilfeAusgeschlossen true = true := rfl
+example : kindAusgeschlossen false .inland false = some false ∧ kindAusgeschlossen true .inland false = some true ∧
+    kindAusgeschlossen false .drittstaat false = some true ∧ kindAusgeschlossen false .ewrStaat false = some false ∧
+    kindAusgeschlossen false .inland true = some true ∧ kindAusgeschlossen false .schweiz false = none ∧
+    kindAusgeschlossen true .schweiz false = some true := by decide
+example : ausgleichszahlungCent ⟨2026, 12, 25⟩ .sonstiger true 20040 (some 0) = none ∧
+    ausgleichszahlungCent ⟨2026, 12, 25⟩ .ewr true 20040 (some 15000) = some 5040 := by decide
 
 end AustrianLawLean.FLAG.Ausland

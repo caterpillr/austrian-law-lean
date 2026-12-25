@@ -42,13 +42,13 @@ Abgefragt: `ris.py judikatur "FamLAG 1967 §9a" --gericht Vwgh` (0 Treffer in de
 * **Zählung der Kinder:** § 9 nennt „jedes ständig im Bundesgebiet lebende dritte und weitere Kind“. Ob ein im Ausland
   lebendes Kind (außerhalb des EWR, § 53 Abs 1), für das Beihilfe gewährt wird, bei der Reihenfolge mitzählt, sagt der Wortlaut nicht. `anzahlZuschlaege` gibt
   die Zahl nur, wenn beide Zählweisen dasselbe ergeben, sonst `none`.
-* **‚Verlustausgleich nicht zulässig‘:** Negatives Einkommen eines Partners zählt als 0 (`einkommenSummeEuro`).
+* **‚Verlustausgleich nicht zulässig‘:** Negatives Einkommen eines Partners zählt als 0 (`einkommenSummeCent`).
 
 ## Befunde
 
 * **Fallbeil bei 55 000 € (`grenze_fallbeil`):** Ein Euro mehr Einkommen über der Grenze nimmt den ganzen Zuschlag, für drei
   Kinder also 292,80 € im Jahr.
-* **Partner erst ab sieben Monaten (`partner_bis_sechs_monate_bleibt_aussen`):** Hat der Partner im Vorjahr höchstens sechs
+* **Partner erst bei mehr als sechs Monaten (`partner_bis_sechs_monate_bleibt_aussen`):** Hat der Partner im Vorjahr höchstens sechs
   Monate im Haushalt gelebt, zählt sein Einkommen nicht, so hoch es ist.
 * **Weniger als drei Kinder nie (`unter_drei_nie`).**
 
@@ -85,20 +85,20 @@ def anzahlZuschlaege (kinder : List Kind) : Option Nat :=
   let mit_ := min inland (alle - 2)
   if ohne = mit_ then some ohne else none
 
-/-- § 9a Abs 1 und 2: Das maßgebliche Einkommen des Vorjahres in Euro. Verluste zählen nicht (Abs 2); das Einkommen des Partners
-    zählt nur, wenn er im Vorjahr mehr als sechs Monate im Haushalt gelebt hat.
+/-- § 9a Abs 1 und 2: Das maßgebliche Einkommen des Vorjahres in Cent. Verluste zählen nicht (Abs 2); das Einkommen des Partners
+    zählt nur, wenn er im Vorjahr mehr als sechs Monate im Haushalt gelebt hat (`mehrAlsSechsMonate`).
 
     @key 10008220/p9a/abs1/satz3
     @key 10008220/p9a/abs2 -/
-def einkommenSummeEuro (eigenes : Int) (partner : Option (Int × Nat)) : Nat :=
+def einkommenSummeCent (eigenes : Int) (partner : Option (Int × Bool)) : Nat :=
   eigenes.toNat + match partner with
-    | some (e, monate) => if 6 < monate then e.toNat else 0
+    | some (e, mehrAlsSechsMonate) => if mehrAlsSechsMonate then e.toNat else 0
     | none => 0
 
 /-- § 9a Abs 1 Satz 2: Die Grenze von 55 000 € („nicht übersteigt“).
 
     @key 10008220/p9a/abs1/satz2 -/
-def einkommenErlaubt (summeEuro : Nat) : Bool := decide (summeEuro ≤ 55000)
+def einkommenErlaubt (summeCent : Nat) : Bool := decide (summeCent ≤ 5500000)
 
 /-- § 9 Satz 3: Der Monatsbetrag je berechtigtem Kind für einen Monat (Stichtag) von 2026 oder 2027.
 
@@ -107,9 +107,9 @@ def betragCent (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag ⟨2026, 1, 1⟩ || Datum.le ⟨2028, 1, 1⟩ stichtag then none else some 2440
 
 /-- Der Zuschlag je Monat in Cent. -/
-def monatsbetragCent (stichtag : Datum) (summeEuro : Nat) (kinder : List Kind) : Option Nat :=
+def monatsbetragCent (stichtag : Datum) (summeCent : Nat) (kinder : List Kind) : Option Nat :=
   match betragCent stichtag, anzahlZuschlaege kinder with
-  | some b, some n => some (if einkommenErlaubt summeEuro then n * b else 0)
+  | some b, some n => some (if einkommenErlaubt summeCent then n * b else 0)
   | _, _ => none
 
 /-- § 9b Satz 1: Rückwirkend höchstens fünf Jahre vom Beginn des Monats der Antragstellung. `monat` ist der Monatserste des
@@ -122,16 +122,15 @@ def monatGewaehrbar (antrag monat : Datum) : Bool :=
 /-- Ein Kind, für das Beihilfe gewährt wird und das im Inland lebt. -/
 def inlandsKind : Kind := ⟨true, true⟩
 
-/-- An der Grenze: 55 000 € geben den Zuschlag, 55 001 € nichts. -/
+/-- An der Grenze: 55 000 € geben den Zuschlag, ein Cent mehr nichts. -/
 theorem grenze_fallbeil :
-    monatsbetragCent ⟨2026, 1, 1⟩ 55000 [inlandsKind, inlandsKind, inlandsKind] = some 2440 ∧
-    monatsbetragCent ⟨2026, 1, 1⟩ 55001 [inlandsKind, inlandsKind, inlandsKind] = some 0 := by decide
+    monatsbetragCent ⟨2026, 1, 1⟩ 5500000 [inlandsKind, inlandsKind, inlandsKind] = some 2440 ∧
+    monatsbetragCent ⟨2026, 1, 1⟩ 5500001 [inlandsKind, inlandsKind, inlandsKind] = some 0 := by decide
 
 /-- Bis sechs Monate im Haushalt zählt das Einkommen des Partners nicht. -/
-theorem partner_bis_sechs_monate_bleibt_aussen (e p : Int) (m : Nat) (h : m ≤ 6) :
-    einkommenSummeEuro e (some (p, m)) = e.toNat := by
-  have : ¬ 6 < m := by omega
-  simp [einkommenSummeEuro, this]
+theorem partner_bis_sechs_monate_bleibt_aussen (e p : Int) :
+    einkommenSummeCent e (some (p, false)) = e.toNat := by
+  simp [einkommenSummeCent]
 
 /-- Bei höchstens zwei Kindern mit Beihilfe gibt es keinen Zuschlag. -/
 theorem unter_drei_nie (kinder : List Kind) (h : (kinder.filter fun k => k.familienbeihilfe).length ≤ 2) :
@@ -150,12 +149,12 @@ theorem unter_drei_nie (kinder : List Kind) (h : (kinder.filter fun k => k.famil
   have e2 : (kinder.filter fun k => k.familienbeihilfe).length - 2 = 0 := by omega
   simp [anzahlZuschlaege, e1, e2]
 
-example : einkommenSummeEuro 30000 (some (25000, 6)) = 30000 :=
-  partner_bis_sechs_monate_bleibt_aussen _ _ _ (by decide)
-example : einkommenSummeEuro 30000 (some (25000, 7)) = 55000 := by decide
-example : einkommenSummeEuro 60000 (some (-10000, 12)) = 60000 := by decide
-example : einkommenSummeEuro (-10000) (some (60000, 12)) = 60000 := by decide
-example : einkommenSummeEuro 50000 none = 50000 := by decide
+example : einkommenSummeCent 3000000 (some (2500000, false)) = 3000000 :=
+  partner_bis_sechs_monate_bleibt_aussen _ _
+example : einkommenSummeCent 3000000 (some (2500000, true)) = 5500000 := by decide
+example : einkommenSummeCent 6000000 (some (-1000000, true)) = 6000000 := by decide
+example : einkommenSummeCent (-1000000) (some (6000000, true)) = 6000000 := by decide
+example : einkommenSummeCent 5000000 none = 5000000 := by decide
 example : anzahlZuschlaege [inlandsKind, inlandsKind] = some 0 := unter_drei_nie _ (by decide)
 example : anzahlZuschlaege [inlandsKind, inlandsKind, inlandsKind, inlandsKind] = some 2 := by decide
 example : anzahlZuschlaege [⟨true, false⟩, inlandsKind, inlandsKind] = none := by decide

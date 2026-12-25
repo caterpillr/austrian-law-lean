@@ -33,18 +33,19 @@ Unterbrechungen nicht beseitigt. Ob ein gemeinsamer Haushalt besteht, ist deshal
 
 * **Vermutung zugunsten der Mutter (`ohne_nachweis_mutter`):** Ohne Nachweis geht der Anspruch der Mutter vor, auch wenn der
   Vater den Haushalt führt, solange das nicht nachgewiesen ist.
-* **Verzicht nicht für schon bezogene Monate (`verzicht_nie_fuer_bezogene`):** Ein rückwirkender Verzicht erfasst keinen
-  Zeitraum, für den die Beihilfe schon bezogen wurde.
+* **Verzicht dreht den Vorrang (`verzicht_dreht`):** Ein Verzicht gibt den Vorrang dem anderen Elternteil, der Widerruf stellt
+  ihn wieder her. Ob für den Monat noch verzichtet werden konnte (§ 2a Abs 2 Satz 2), prüft `verzichtZulaessig` getrennt; der
+  Aufrufer setzt `verzichtet` nur, wenn das zutrifft.
 
 ## Nicht modelliert
 
-* Eltern, von denen keiner die Mutter ist (die Vermutung nennt nur die Mutter): `vorrang` gibt dafür `none`.
+* Eltern, von denen keiner die Mutter ist (die Vermutung nennt nur die Mutter): Der Typ `Elternteil` stellt diesen Fall nicht dar.
 * Der Wechsel des Haushalts innerhalb eines Monats (VwGH Ra 2023/16/0018, Analogie), die Frage, ob eine Erklärung ein Verzicht ist
   (VwGH 2012/16/0047), und Unionsrecht (Verordnung (EG) 883/2004), das eine andere Rangfolge ergeben kann.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 2a FLAG 1967: Vorrang bei gemeinsamem Haushalt, Verzicht | `ohne_nachweis_mutter`, `verzicht_nie_fuer_bezogene`
+-- Modultabelle: § 2a FLAG 1967: Vorrang bei gemeinsamem Haushalt, Verzicht | `ohne_nachweis_mutter`, `verzicht_dreht`
 
 namespace AustrianLawLean.FLAG.Anspruchsberechtigte
 
@@ -98,7 +99,7 @@ theorem verzicht_dreht (s : Datum) (n : Option Elternteil) (hs : Datum.lt s abFa
     vorrang s ⟨true, n, true⟩ = (vorrang s ⟨true, n, false⟩).map Elternteil.anderer := by
   simp [vorrang, hs, fuehrt]
 
-/-- Kein Verzicht für schon bezogene Monate. -/
+/-- Ausgewiesen (entfaltet nur `verzichtZulaessig`): kein Verzicht für schon bezogene Monate. -/
 theorem verzicht_nie_fuer_bezogene : verzichtZulaessig true = false ∧ verzichtZulaessig false = true := ⟨rfl, rfl⟩
 
 example : vorrang ⟨2026, 12, 25⟩ ⟨true, none, false⟩ = some .mutter :=
